@@ -98,7 +98,7 @@ structure Setup where
   /-- The projection of `T` to `U`. -/
   bU : T ⟶ U
   /-- `f` is a universal homeomorphism. -/
-  hf : UniversalHomeomorphism f
+  hf : AlgebraicGeometry.UniversalHomeomorphism f
   /-- `w` is étale. -/
   hw : Etale w
   /-- `w` is surjective. -/
@@ -123,7 +123,7 @@ namespace Setup
 variable (S : Setup.{u})
 
 /-- `f` is a universal homeomorphism. -/
-instance : UniversalHomeomorphism S.f := S.hf
+instance : AlgebraicGeometry.UniversalHomeomorphism S.f := S.hf
 /-- `w` is étale. -/
 instance : Etale S.w := S.hw
 /-- `w` is surjective. -/
@@ -159,7 +159,7 @@ lemma aV_comp : S.aV ≫ S.v ≫ S.w = S.τ ≫ S.πX ≫ S.f := by
 
 /-- The base change of `f` along a morphism `g : Z ⟶ Y` is a universal homeomorphism. -/
 theorem universalHomeomorphism_pullbackFst {Z : Scheme.{u}} (g : Z ⟶ S.Y) :
-    UniversalHomeomorphism (pullback.fst g S.f) :=
+    AlgebraicGeometry.UniversalHomeomorphism (pullback.fst g S.f) :=
   universalHomeomorphism_of_isPullback (IsPullback.of_hasPullback g S.f)
 
 /-- The base change of `f` along a morphism `g : Z ⟶ Y` is surjective on points. -/
@@ -172,11 +172,11 @@ theorem surjective_pullbackFst {Z : Scheme.{u}} (g : Z ⟶ S.Y) :
 theorem injective_pullbackFst {Z : Scheme.{u}} (g : Z ⟶ S.Y) :
     Function.Injective (pullback.fst g S.f).base :=
   have := S.universalHomeomorphism_pullbackFst g
-  (UniversalHomeomorphism.universally_isHomeomorph _ _ _ IsPullback.of_id_snd).injective
+  (AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _ IsPullback.of_id_snd).injective
 
 /-- The base change along `f` of a morphism of schemes over `Y`. -/
 def baseMap {Z Z' : Scheme.{u}} (g : Z ⟶ S.Y) (k : Z' ⟶ Z) :
-    (pullback (k ≫ g) S.f : Scheme.{u}) ⟶ (pullback g S.f : Scheme.{u}) :=
+    (Limits.pullback (k ≫ g) S.f : Scheme.{u}) ⟶ (Limits.pullback g S.f : Scheme.{u}) :=
   pullback.lift (pullback.fst (k ≫ g) S.f ≫ k) (pullback.snd (k ≫ g) S.f)
     (by rw [Category.assoc]; exact pullback.condition)
 
@@ -199,7 +199,7 @@ variable {Z Z' : Scheme.{u}}
 /-- **The point of `T` named by a point of `V`.** Reading `T` as `V ×_Y X`, a point `a` of `V`
 over `Z` and the canonical point of `X` on the base change `Z ×_Y X` name a point of `T`. -/
 def tLift (g : Z ⟶ S.Y) (a : Z ⟶ S.V) (ha : a ≫ S.v ≫ S.w = g) :
-    (pullback g S.f : Scheme.{u}) ⟶ S.T :=
+    (Limits.pullback g S.f : Scheme.{u}) ⟶ S.T :=
   S.isPullback_V.lift (pullback.fst g S.f ≫ a) (pullback.snd g S.f)
     (by rw [Category.assoc, ha]; exact pullback.condition)
 
@@ -218,7 +218,7 @@ lemma tLift_comp_proj (g : Z ⟶ S.Y) (a : Z ⟶ S.V) (ha : a ≫ S.v ≫ S.w = 
 /-- **The `U`-coordinate of a point of `V`.** Reading `T` both as `V ×_Y X` and as `U ×_X W_X`,
 a point of `V` over `Z` determines a point of `U` over the base change `Z ×_Y X`. -/
 def uOf (g : Z ⟶ S.Y) (a : Z ⟶ S.V) (ha : a ≫ S.v ≫ S.w = g) :
-    (pullback g S.f : Scheme.{u}) ⟶ S.U :=
+    (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U :=
   S.tLift g a ha ≫ S.bU
 
 /-- The `U`-coordinate of a point of `V` lies over the canonical point of `X` on `Z ×_Y X`. -/
@@ -228,7 +228,7 @@ lemma uOf_comp_p (g : Z ⟶ S.Y) (a : Z ⟶ S.V) (ha : a ≫ S.v ≫ S.w = g) :
 
 /-- The `T`-point named by a point of `V` is determined by its two coordinates. -/
 lemma tLift_eq (g : Z ⟶ S.Y) (a : Z ⟶ S.V) (ha : a ≫ S.v ≫ S.w = g)
-    (t : (pullback g S.f : Scheme.{u}) ⟶ S.T) (ht₁ : t ≫ S.aV = pullback.fst g S.f ≫ a)
+    (t : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.T) (ht₁ : t ≫ S.aV = pullback.fst g S.f ≫ a)
     (ht₂ : t ≫ (S.τ ≫ S.πX) = pullback.snd g S.f) : t = S.tLift g a ha :=
   S.isPullback_V.hom_ext (by rw [ht₁, tLift_comp_aV]) (by rw [ht₂, tLift_comp_proj])
 
@@ -249,35 +249,35 @@ theorem hom_ext_of_uOf (g : Z ⟶ S.Y) (a a' : Z ⟶ S.V) (ha : a ≫ S.v ≫ S.
 
 /-- The point of `T = U ×_X W_X` named by a `U`-coordinate over `Z ×_Y X` and a point of `W`
 over `Z`. -/
-def tLift' (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+def tLift' (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
-    (pullback g S.f : Scheme.{u}) ⟶ S.T :=
+    (Limits.pullback g S.f : Scheme.{u}) ⟶ S.T :=
   S.isPullback_U.lift c (pullback.fst g S.f ≫ x)
     (by rw [← Category.assoc, hc, Category.assoc, hx]; exact pullback.condition.symm)
 
 /-- The `U`-component of `tLift' g c hc x hx` is `c`. -/
 @[simp]
-lemma tLift'_comp_bU (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+lemma tLift'_comp_bU (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
     S.tLift' g c hc x hx ≫ S.bU = c :=
   S.isPullback_U.lift_fst _ _ _
 
 /-- The `W`-component of `tLift' g c hc x hx` is `x` read on `Z ×_Y X`. -/
 @[simp]
-lemma tLift'_comp_proj (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+lemma tLift'_comp_proj (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
     S.tLift' g c hc x hx ≫ (S.τ ≫ S.πW) = pullback.fst g S.f ≫ x :=
   S.isPullback_U.lift_snd _ _ _
 
 /-- The `X`-component of `tLift' g c hc x hx` is the canonical point of `X` on `Z ×_Y X`. -/
-lemma tLift'_comp_projX (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+lemma tLift'_comp_projX (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
     S.tLift' g c hc x hx ≫ (S.τ ≫ S.πX) = pullback.snd g S.f := by
   rw [← S.hU.w, ← Category.assoc, tLift'_comp_bU, hc]
 
 /-- There is a point `b` of `V` over `x` whose base change to `Z ×_Y X` is the `V`-component of
 `tLift' g c hc x hx`. -/
-lemma exists_actOf (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+lemma exists_actOf (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
     ∃ b : Z ⟶ S.V, b ≫ S.v = x ∧
       pullback.fst g S.f ≫ b = S.tLift' g c hc x hx ≫ S.aV := by
@@ -294,24 +294,24 @@ lemma exists_actOf (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
   rw [← Category.assoc, hb₂, Category.assoc, S.hV.w, S.tLift'_comp_proj g c hc x hx]
 
 /-- **The point of `V` with a prescribed `U`-coordinate lying over a prescribed point of `W`.** -/
-def actOf (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+def actOf (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) : Z ⟶ S.V :=
   (S.exists_actOf g c hc x hx).choose
 
 /-- `actOf g c hc x hx` lies over `x`. -/
-lemma actOf_comp_v (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+lemma actOf_comp_v (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
     S.actOf g c hc x hx ≫ S.v = x :=
   (S.exists_actOf g c hc x hx).choose_spec.1
 
 /-- `actOf g c hc x hx` lies over `g`. -/
-lemma actOf_comp_hom (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+lemma actOf_comp_hom (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
     S.actOf g c hc x hx ≫ S.v ≫ S.w = g := by
   rw [← Category.assoc, actOf_comp_v, hx]
 
 /-- The `U`-coordinate of `actOf g c hc x hx` is `c`. -/
-lemma uOf_actOf (g : Z ⟶ S.Y) (c : (pullback g S.f : Scheme.{u}) ⟶ S.U)
+lemma uOf_actOf (g : Z ⟶ S.Y) (c : (Limits.pullback g S.f : Scheme.{u}) ⟶ S.U)
     (hc : c ≫ S.p = pullback.snd g S.f) (x : Z ⟶ S.W) (hx : x ≫ S.w = g) :
     S.uOf g (S.actOf g c hc x hx) (S.actOf_comp_hom g c hc x hx) = c := by
   rw [uOf, ← S.tLift_eq g _ (S.actOf_comp_hom g c hc x hx) (S.tLift' g c hc x hx)
@@ -400,16 +400,16 @@ lemma act_congr {g g' : Z ⟶ S.Y} {a a' : Z ⟶ S.V} {x x' : Z ⟶ S.W}
 /-! ### The gluing isomorphism over `W ×_Y W` -/
 
 /-- The universal point of `V` on `V ×_Y W`. -/
-abbrev gfst : (pullback (S.v ≫ S.w) S.w : Scheme.{u}) ⟶ S.V := pullback.fst (S.v ≫ S.w) S.w
+abbrev gfst : (Limits.pullback (S.v ≫ S.w) S.w : Scheme.{u}) ⟶ S.V := pullback.fst (S.v ≫ S.w) S.w
 
 /-- The universal point of `W` on `V ×_Y W`. -/
-abbrev gsnd : (pullback (S.v ≫ S.w) S.w : Scheme.{u}) ⟶ S.W := pullback.snd (S.v ≫ S.w) S.w
+abbrev gsnd : (Limits.pullback (S.v ≫ S.w) S.w : Scheme.{u}) ⟶ S.W := pullback.snd (S.v ≫ S.w) S.w
 
 /-- The universal point of `W` on `W ×_Y V`. -/
-abbrev hfst : (pullback S.w (S.v ≫ S.w) : Scheme.{u}) ⟶ S.W := pullback.fst S.w (S.v ≫ S.w)
+abbrev hfst : (Limits.pullback S.w (S.v ≫ S.w) : Scheme.{u}) ⟶ S.W := pullback.fst S.w (S.v ≫ S.w)
 
 /-- The universal point of `V` on `W ×_Y V`. -/
-abbrev hsnd : (pullback S.w (S.v ≫ S.w) : Scheme.{u}) ⟶ S.V := pullback.snd S.w (S.v ≫ S.w)
+abbrev hsnd : (Limits.pullback S.w (S.v ≫ S.w) : Scheme.{u}) ⟶ S.V := pullback.snd S.w (S.v ≫ S.w)
 
 /-- The two universal points on `V ×_Y W` lie over the same point of `Y`. -/
 lemma gcond : S.gfst ≫ S.v ≫ S.w = S.gsnd ≫ S.w := pullback.condition
@@ -420,7 +420,7 @@ lemma hcond : S.hsnd ≫ S.v ≫ S.w = S.hfst ≫ S.w := pullback.condition.symm
 /-- **The gluing isomorphism over `W ×_Y W`, as a morphism `V ×_Y W ⟶ W ×_Y V`.** It carries the
 universal pair `(a, x)` to the pair `(a ≫ v, a · x)`. -/
 def gluingHom :
-    (pullback (S.v ≫ S.w) S.w : Scheme.{u}) ⟶ (pullback S.w (S.v ≫ S.w) : Scheme.{u}) :=
+    (Limits.pullback (S.v ≫ S.w) S.w : Scheme.{u}) ⟶ (Limits.pullback S.w (S.v ≫ S.w) : Scheme.{u}) :=
   pullback.lift (S.gfst ≫ S.v) (S.act (S.gsnd ≫ S.w) S.gfst S.gcond S.gsnd rfl)
     (by rw [Category.assoc, S.gcond, S.act_comp_hom])
 
@@ -438,7 +438,7 @@ lemma gluingHom_comp_snd :
 /-- **The gluing isomorphism over `W ×_Y W`, the other way round.** It carries the universal pair
 `(x, b)` to the pair `(b · x, b ≫ v)`. -/
 def gluingInv :
-    (pullback S.w (S.v ≫ S.w) : Scheme.{u}) ⟶ (pullback (S.v ≫ S.w) S.w : Scheme.{u}) :=
+    (Limits.pullback S.w (S.v ≫ S.w) : Scheme.{u}) ⟶ (Limits.pullback (S.v ≫ S.w) S.w : Scheme.{u}) :=
   pullback.lift (S.act (S.hfst ≫ S.w) S.hsnd S.hcond S.hfst rfl) (S.hsnd ≫ S.v)
     (by rw [S.act_comp_hom, Category.assoc, S.hcond])
 
@@ -482,7 +482,7 @@ lemma gluingInv_comp_gluingHom : S.gluingInv ≫ S.gluingHom = 𝟙 _ := by
 
 /-- **The gluing isomorphism over `W ×_Y W`.** -/
 def gluingIso :
-    (pullback (S.v ≫ S.w) S.w : Scheme.{u}) ≅ (pullback S.w (S.v ≫ S.w) : Scheme.{u}) where
+    (Limits.pullback (S.v ≫ S.w) S.w : Scheme.{u}) ≅ (Limits.pullback S.w (S.v ≫ S.w) : Scheme.{u}) where
   hom := S.gluingHom
   inv := S.gluingInv
   hom_inv_id := S.gluingHom_comp_gluingInv
@@ -508,22 +508,22 @@ lemma gluingIso_hom_snd :
 
 /-- **The action of the gluing isomorphism is the action of points.** -/
 lemma actPullback_gluingIso (a : Z ⟶ S.V) (x : Z ⟶ S.W) (h : a ≫ S.v ≫ S.w = x ≫ S.w) :
-    DescentDatum.actPullback (Over.mk S.v) S.gluingIso.hom a x h =
+    AlgebraicGeometry.DescentDatum.actPullback (Over.mk S.v) S.gluingIso.hom a x h =
       S.act (x ≫ S.w) a h x rfl := by
   have key : S.gluingIso.hom ≫ pullback.snd S.w (S.v ≫ S.w) =
       S.act (S.gsnd ≫ S.w) S.gfst S.gcond S.gsnd rfl := S.gluingHom_comp_snd
-  rw [DescentDatum.actPullback]
+  rw [AlgebraicGeometry.DescentDatum.actPullback]
   simp only [Over.mk_hom]
   rw [key, S.comp_act (S.gsnd ≫ S.w) (pullback.lift a x h) S.gfst S.gcond S.gsnd rfl]
   exact S.act_congr _ _ _ _ (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
 
 /-- **The cocycle condition.** The action of the gluing isomorphism satisfies
 `AlgebraicGeometry.DescentDatum.ActPullbackLaw`: acting twice is acting once. -/
-lemma actPullbackLaw : DescentDatum.ActPullbackLaw (Over.mk S.v) S.gluingIso.hom := by
+lemma actPullbackLaw : AlgebraicGeometry.DescentDatum.ActPullbackLaw (Over.mk S.v) S.gluingIso.hom := by
   intro Z' a x y hv hw hvx
   have ha' : S.act (y ≫ S.w) a (hv.trans hw) x hw ≫ S.v ≫ S.w = y ≫ S.w :=
     S.act_comp_hom (y ≫ S.w) a (hv.trans hw) x hw
-  have hA : DescentDatum.actPullback (Over.mk S.v) S.gluingIso.hom a x hv =
+  have hA : AlgebraicGeometry.DescentDatum.actPullback (Over.mk S.v) S.gluingIso.hom a x hv =
       S.act (y ≫ S.w) a (hv.trans hw) x hw :=
     (S.actPullback_gluingIso a x hv).trans
       (S.act_base_irrel (x ≫ S.w) (y ≫ S.w) a hv (hv.trans hw) x rfl hw)
@@ -532,8 +532,8 @@ lemma actPullbackLaw : DescentDatum.ActPullbackLaw (Over.mk S.v) S.gluingIso.hom
     (S.act_act (y ≫ S.w) a (hv.trans hw) x hw y rfl)
 
 /-- **The descent datum of `V` relative to `W/Y`.** -/
-def datum : DescentDatum S.w :=
-  DescentDatum.ofPullbackIso (Over.mk S.v) S.gluingIso S.gluingIso_hom_fst S.gluingIso_hom_snd
+def datum : AlgebraicGeometry.DescentDatum S.w :=
+  AlgebraicGeometry.DescentDatum.ofPullbackIso (Over.mk S.v) S.gluingIso S.gluingIso_hom_fst S.gluingIso_hom_snd
     S.actPullbackLaw
 
 /-- The scheme over `W` underlying `datum` is `V`. -/
@@ -545,9 +545,9 @@ lemma datum_over : S.datum.over = Over.mk S.v := rfl
 /-- The action of the descent datum on generalized points is the action of points. -/
 lemma datum_act_left {Z' : Over S.Y} (v' : Z' ⟶ (Over.map S.w).obj S.datum.over)
     (x' : Z' ⟶ Over.mk S.w) :
-    (S.datum.act v' x').left = DescentDatum.actPullback (Over.mk S.v) S.gluingIso.hom
+    (S.datum.act v' x').left = AlgebraicGeometry.DescentDatum.actPullback (Over.mk S.v) S.gluingIso.hom
       v'.left x'.left ((Over.w v').trans (Over.w x').symm) :=
-  DescentDatum.left_gluingAction_gluingHomOfPullbackHom (Over.mk S.v) S.gluingIso.hom
+  AlgebraicGeometry.DescentDatum.left_gluingAction_gluingHomOfPullbackHom (Over.mk S.v) S.gluingIso.hom
     S.gluingIso_hom_fst v' x'
 
 /-- **A morphism out of `V` invariant for the action of the descent datum on generalized points
@@ -576,22 +576,22 @@ theorem exists_descended :
       IsPullback θ S.v q S.w ∧
         ∀ {Z : Scheme.{u}} (g : Z ⟶ S.Y) (a : Z ⟶ S.V) (ha : a ≫ S.v ≫ S.w = g)
           (x : Z ⟶ S.W) (hx : x ≫ S.w = g), S.act g a ha x hx ≫ θ = a ≫ θ := by
-  obtain ⟨W₀, ⟨ε⟩⟩ := DescentDatum.isEffective_of_isAffineHom S.datum
+  obtain ⟨W₀, ⟨ε⟩⟩ := AlgebraicGeometry.DescentDatum.isEffective_of_isAffineHom S.datum
     (inferInstanceAs (IsAffineHom S.v))
-  obtain ⟨ι, hπ⟩ := DescentData.exists_iso_canonical_over S.w W₀
+  obtain ⟨ι, hπ⟩ := AlgebraicGeometry.DescentData.exists_iso_canonical_over S.w W₀
   obtain ⟨cv, hcv⟩ : ∃ cv : (Over.mk S.v : Over S.W) ⟶
-      DescentDatum.over ((DescentData.canonicalFunctor S.w).obj W₀),
-      cv = (DescentDatum.forget S.w).map ε.inv := ⟨_, rfl⟩
+      AlgebraicGeometry.DescentDatum.over ((AlgebraicGeometry.DescentData.canonicalFunctor S.w).obj W₀),
+      cv = (AlgebraicGeometry.DescentDatum.forget S.w).map ε.inv := ⟨_, rfl⟩
   obtain ⟨θ, hθ⟩ : ∃ θ : S.V ⟶ W₀.left,
       θ = cv.left ≫ ι.hom.left ≫ pullback.fst W₀.hom S.w := ⟨_, rfl⟩
   have hcvIso : IsIso cv := by
-    rw [hcv]; exact ((DescentDatum.forget S.w).mapIso ε.symm).isIso_hom
+    rw [hcv]; exact ((AlgebraicGeometry.DescentDatum.forget S.w).mapIso ε.symm).isIso_hom
   have : IsIso cv.left := ((Over.forget S.W).mapIso (asIso cv)).isIso_hom
   have : IsIso ι.hom.left := ((Over.forget S.W).mapIso ι).isIso_hom
   have hv'' : (cv.left ≫ ι.hom.left) ≫ pullback.snd W₀.hom S.w = S.v := by
     have h1 : ι.hom.left ≫ pullback.snd W₀.hom S.w =
-        (DescentDatum.over ((DescentData.canonicalFunctor S.w).obj W₀)).hom := Over.w ι.hom
-    have h2 : cv.left ≫ (DescentDatum.over ((DescentData.canonicalFunctor S.w).obj W₀)).hom =
+        (AlgebraicGeometry.DescentDatum.over ((AlgebraicGeometry.DescentData.canonicalFunctor S.w).obj W₀)).hom := Over.w ι.hom
+    have h2 : cv.left ≫ (AlgebraicGeometry.DescentDatum.over ((AlgebraicGeometry.DescentData.canonicalFunctor S.w).obj W₀)).hom =
         (Over.mk S.v).hom := Over.w cv
     rw [Category.assoc, h1, h2]
     rfl
@@ -612,9 +612,9 @@ theorem exists_descended :
       ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩ hsndEtale
   have hequiv : ∀ {Z' : Over S.Y} (v' : Z' ⟶ (Over.map S.w).obj S.datum.over)
       (x' : Z' ⟶ Over.mk S.w), S.datum.act v' x' ≫ (Over.map S.w).map cv =
-        DescentDatum.act ((DescentData.canonicalFunctor S.w).obj W₀)
+        AlgebraicGeometry.DescentDatum.act ((AlgebraicGeometry.DescentData.canonicalFunctor S.w).obj W₀)
           (v' ≫ (Over.map S.w).map cv) x' :=
-    (DescentDatum.hom_comm_iff S.datum ((DescentData.canonicalFunctor S.w).obj W₀) cv).mp
+    (AlgebraicGeometry.DescentDatum.hom_comm_iff S.datum ((AlgebraicGeometry.DescentData.canonicalFunctor S.w).obj W₀) cv).mp
       (by rw [hcv]; exact ε.inv.comm () ())
   have hinv : ∀ {Z' : Over S.Y} (v' : Z' ⟶ (Over.map S.w).obj S.datum.over)
       (x' : Z' ⟶ Over.mk S.w), (S.datum.act v' x').left ≫ θ = v'.left ≫ θ := by
@@ -625,7 +625,7 @@ theorem exists_descended :
           rw [hθ]; exact (Category.assoc _ _ _).symm
       _ = (S.datum.act v' x' ≫ (Over.map S.w).map cv).left ≫
             ι.hom.left ≫ pullback.fst W₀.hom S.w := rfl
-      _ = (DescentDatum.act ((DescentData.canonicalFunctor S.w).obj W₀)
+      _ = (AlgebraicGeometry.DescentDatum.act ((AlgebraicGeometry.DescentData.canonicalFunctor S.w).obj W₀)
             (v' ≫ (Over.map S.w).map cv) x').left ≫
             ι.hom.left ≫ pullback.fst W₀.hom S.w := by rw [hequiv v' x']
       _ = (v' ≫ (Over.map S.w).map cv).left ≫ ι.hom.left ≫ pullback.fst W₀.hom S.w :=
@@ -662,7 +662,7 @@ instance : QuasiCompact S.bU :=
 
 /-- The canonical section `Z ⟶ Z ×_Y X` of the base change of `f`, for a scheme `Z` over `X`
 via `r`. -/
-def xSection {Z : Scheme.{u}} (r : Z ⟶ S.X) : Z ⟶ (pullback (r ≫ S.f) S.f : Scheme.{u}) :=
+def xSection {Z : Scheme.{u}} (r : Z ⟶ S.X) : Z ⟶ (Limits.pullback (r ≫ S.f) S.f : Scheme.{u}) :=
   pullback.lift (𝟙 Z) r (Category.id_comp _)
 
 /-- `xSection r` is a section of the projection `Z ×_Y X ⟶ Z`. -/
@@ -784,9 +784,9 @@ theorem exists_etale_pullback :
     simpa only [Category.assoc] using S.comp_aV_comp_eq_of_comp_bU
       (pullback.fst S.bU S.bU ≫ S.τ ≫ S.πX) (pullback.fst S.bU S.bU)
       (pullback.snd S.bU S.bU) rfl hrr pullback.condition θ hθinv
-  obtain ⟨δ, hδ⟩ := exists_desc_of_surjective_flat_quasiCompact' S.bU (S.aV ≫ θ) hinv
+  obtain ⟨δ, hδ⟩ := AlgebraicGeometry.exists_desc_of_surjective_flat_quasiCompact' S.bU (S.aV ≫ θ) hinv
   have hδq : δ ≫ q = S.p ≫ S.f := by
-    refine eq_of_comp_eq_of_surjective_of_flat S.bU ?_
+    refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_flat S.bU ?_
     rw [← Category.assoc, hδ, Category.assoc, hθq, S.aV_comp, ← Category.assoc, ← S.hU.w,
       Category.assoc]
   have hTpb : IsPullback S.τ (S.aV ≫ θ) (S.πX ≫ S.f) q := by
@@ -794,7 +794,7 @@ theorem exists_etale_pullback :
     rwa [S.hWX.w] at h
   have hcond : (S.aV ≫ θ) ≫ q = (S.τ ≫ S.πX) ≫ S.f := by
     rw [← hTpb.w]; simp only [Category.assoc]
-  obtain ⟨b₂, hb₂fst, hb₂snd⟩ : ∃ b₂ : S.T ⟶ (pullback q S.f : Scheme.{u}),
+  obtain ⟨b₂, hb₂fst, hb₂snd⟩ : ∃ b₂ : S.T ⟶ (Limits.pullback q S.f : Scheme.{u}),
       b₂ ≫ pullback.fst q S.f = S.aV ≫ θ ∧ b₂ ≫ pullback.snd q S.f = S.τ ≫ S.πX :=
     ⟨pullback.lift (S.aV ≫ θ) (S.τ ≫ S.πX) hcond, pullback.lift_fst _ _ _,
       pullback.lift_snd _ _ _⟩
@@ -817,16 +817,16 @@ theorem exists_etale_pullback :
     rw [← hb₂fst]
     simp only [← Category.assoc]
     rw [pullback.condition]
-  obtain ⟨n, hn⟩ := exists_desc_of_surjective_flat_quasiCompact' b₂ S.bU hinv₂
+  obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_desc_of_surjective_flat_quasiCompact' b₂ S.bU hinv₂
   have hbm : S.bU ≫ pullback.lift δ S.p hδq = b₂ := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, pullback.lift_fst, hδ, hb₂fst]
     · rw [Category.assoc, pullback.lift_snd, S.hU.w, hb₂snd]
   have : IsIso (pullback.lift δ S.p hδq) := by
     refine ⟨n, ?_, ?_⟩
-    · refine eq_of_comp_eq_of_surjective_of_flat S.bU ?_
+    · refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_flat S.bU ?_
       rw [← Category.assoc, hbm, hn, Category.comp_id]
-    · refine eq_of_comp_eq_of_surjective_of_flat b₂ ?_
+    · refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_flat b₂ ?_
       rw [← Category.assoc, hn, hbm, Category.comp_id]
   exact ⟨V₀, q, hq, δ, IsPullback.of_iso_pullback ⟨hδq⟩
     (asIso (pullback.lift δ S.p hδq)) (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)⟩

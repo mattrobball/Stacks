@@ -45,9 +45,10 @@ values in any category).
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t s
 
@@ -59,7 +60,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 section
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
 
 /-- The scheme below the source of an arrow lying over an étale morphism, as an object of the
 small étale site of the scheme below its target. -/
@@ -281,3 +282,4 @@ end
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -121,7 +121,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 /-! ### The ascending chain condition for quasi-coherent ideal sheaves -/
 
@@ -139,7 +139,7 @@ sheaves agreeing on an affine cover are equal.
 This is the input the Noetherian induction of Stacks 088C needs, for which the source cites
 Stacks 01Y8. -/
 @[sga "3 VIB 6.5.3" "partial", sga "3 XI 6.9" "partial"]
-public theorem wellFoundedGT_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X] :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.wellFoundedGT_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X] :
     WellFoundedGT X.IdealSheafData := by
   classical
   rw [wellFoundedGT_iff_monotone_chain_condition]
@@ -210,7 +210,7 @@ This is well-founded induction along the strict-superset relation on `X.IdealShe
 well-founded by `AlgebraicGeometry.Scheme.IdealSheafData.wellFoundedGT_of_isNoetherian`. The
 source runs the same induction in contrapositive form, choosing an ideal sheaf maximal outside
 the family `Ξ`. -/
-public theorem essImage_completionFunctor_of_devissage (X : Scheme.{u}) [IsNoetherian X]
+public theorem essImage_completionFunctor_of_devissage (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (J : X.IdealSheafData)
     (hDev : ∀ K : X.IdealSheafData,
       (∀ K' : X.IdealSheafData, K < K' →
@@ -271,7 +271,7 @@ public theorem isEquivalence_completionFunctor_of_devissage
     (completionFunctor X (baseIdealSheaf A I f)).IsEquivalence := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let _ : IsNoetherian X := { }
+  let _ : AlgebraicGeometry.IsNoetherian X := { }
   obtain ⟨hff⟩ := fullyFaithful_completionFunctor A I f hFF
   let _ := hff.full
   let _ := hff.faithful

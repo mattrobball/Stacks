@@ -59,13 +59,13 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 /-- **Compact `G`-modules form an abelian category**, being anti-equivalent to the abelian
 category of discrete `G`-modules. -/
 instance compactGModuleAbelian : Abelian (CompactGModule.{u, v} G) :=
-  (compactDualEquivalence.{u, v} G).abelianOfAntiEquivalence
+  (CategoryTheory.Equivalence.abelianOfAntiEquivalence (compactDualEquivalence.{u, v} G))
 
 /-- **Compact `G`-modules have enough projectives**: the anti-equivalence with discrete
 `G`-modules takes injectives to projectives, and discrete `G`-modules have enough injectives. -/
 @[stacks 03VI "compact G-modules have enough projectives"]
 instance compactGModuleEnoughProjectives : EnoughProjectives (CompactGModule.{u, max u v} G) :=
-  (compactDualEquivalence.{u, max u v} G).enoughProjectives_of_antiEquivalence
+  (CategoryTheory.Equivalence.enoughProjectives_of_antiEquivalence (compactDualEquivalence.{u, max u v} G))
 
 end Category
 
@@ -94,7 +94,7 @@ abbrev derivedCoinvariantsFunctor [HasDerivedCategory (CompactGModule.{u, max u 
     [HasDerivedCategory CompactAddCommGrp.{max u v}ᵒᵖ] :
     DerivedCategory.Plus (CompactGModule.{u, max u v} G)ᵒᵖ ⥤
       DerivedCategory.Plus CompactAddCommGrp.{max u v}ᵒᵖ :=
-  (compactCoinvariantsFunctor.{u, max u v} G).leftDerivedFunctorMinusOfOp
+  (CategoryTheory.Functor.leftDerivedFunctorMinusOfOp (compactCoinvariantsFunctor.{u, max u v} G))
 
 end Homology
 
@@ -117,7 +117,7 @@ abbrev derivedNormalCoinvariantsFunctor [HasDerivedCategory (CompactGModule.{u, 
     [HasDerivedCategory (CompactGModule.{u, max u v} (Γ ⧸ N))ᵒᵖ] :
     DerivedCategory.Plus (CompactGModule.{u, max u v} Γ)ᵒᵖ ⥤
       DerivedCategory.Plus (CompactGModule.{u, max u v} (Γ ⧸ N))ᵒᵖ :=
-  (normalCoinvariantsFunctor.{u, max u v} N).leftDerivedFunctorMinusOfOp
+  (CategoryTheory.Functor.leftDerivedFunctorMinusOfOp (normalCoinvariantsFunctor.{u, max u v} N))
 
 end Normal
 

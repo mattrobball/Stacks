@@ -39,13 +39,15 @@ Stacks 05YQ applies it in.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra.Carrier
+open scoped _root_.AlgebraicGeometry
 
 variable {R S' : Type u} [CommRing R] [CommRing S'] [Algebra R S'] {d : ℕ} [NeZero d]
 
@@ -54,13 +56,14 @@ spectrum of the structure obtained by extending the scalars of `m` along `R → 
 product of the spectrum of `m` with `Spec S'` over `Spec R`. -/
 theorem isPullback_specCover_baseChange (m : FiniteFreeAlgebra R d) :
     IsPullback
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap S' (Carrier (map (algebraMap R S') m)))))
-      (Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap R S') m)))
-      (Spec.map (CommRingCat.ofHom (algebraMap R S')))
-      (Spec.map (CommRingCat.ofHom (algebraMap R (Carrier m)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap R S') m)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S')))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Carrier m)))) :=
   (isPullback_specCover_map (algebraMap R S') m).flip
 
 end AlgebraicGeometry.FiniteFreeAlgebra.Carrier
 
 end
+end Stacks

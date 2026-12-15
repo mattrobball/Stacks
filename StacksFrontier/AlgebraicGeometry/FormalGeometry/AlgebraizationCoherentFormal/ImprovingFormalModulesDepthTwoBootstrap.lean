@@ -44,7 +44,7 @@ universe u
 
 namespace Stacks.Algebraization
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData} {U : X.Opens}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData} {U : X.Opens}
   (hU : IsAffineOpen U)
 
 omit [AlgebraicGeometry.IsNoetherian X] in

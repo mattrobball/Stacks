@@ -78,7 +78,7 @@ the inverse of that identification.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjCoherentII (twistedToShiftedSections
   twistedToShiftedComponent)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality

@@ -18,6 +18,7 @@ field, and *is part of* one if those images are linearly independent.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {n : ℕ}
@@ -65,3 +66,4 @@ theorem IsRegularSystemOfParameters.isPartOfRegularSystemOfParameters
     {y : Fin n → maximalIdeal R} (h : IsRegularSystemOfParameters y) :
     IsPartOfRegularSystemOfParameters y :=
   h.1
+end Stacks

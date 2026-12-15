@@ -30,7 +30,9 @@ than restated here, so that the two tags speak about literally the same notions.
 
 @[expose] public section
 
+namespace Stacks
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -110,12 +112,12 @@ by sobriety (which open subspaces inherit). Deleting from `U` the components tha
 finite union of closed subsets of `U` — leaves such a `V`: any `y ∈ V` lies in a component that
 also contains `x₀`, and the generic point of that component specializes to both. -/
 lemma noetherian_sober_common_specialization [QuasiSober X] [T0Space X] (U : Set X) (hU : IsOpen U)
-    (hNS : NoetherianSpace U) (x₀ : X) (hx₀ : x₀ ∈ U) :
+    (hNS : TopologicalSpace.NoetherianSpace U) (x₀ : X) (hx₀ : x₀ ∈ U) :
     ∃ V : Set X,
       IsOpen V ∧
         x₀ ∈ V ∧ V ⊆ U ∧ ∀ y ∈ V, ∃ η : X, η ∈ U ∧ Specializes η x₀ ∧ Specializes η y := by
   have hQS_U : QuasiSober U := (hU.isOpenEmbedding_subtypeVal).quasiSober
-  have hfin : (irreducibleComponents U).Finite := NoetherianSpace.finite_irreducibleComponents
+  have hfin : (irreducibleComponents U).Finite := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
   set x₀U : U := ⟨x₀, hx₀⟩
   set bad := {C ∈ irreducibleComponents U | x₀U ∉ C}
   have hbad_fin : bad.Finite := hfin.subset (fun C hC => hC.1)
@@ -173,3 +175,4 @@ theorem DimensionFunction.isLocallyConstant_sub [QuasiSober X] [T0Space X]
   linarith
 
 end TopologicalSpace
+end Stacks

@@ -61,17 +61,19 @@ cartesian projection `V ×_Y X ⟶ V` being `g`, and this property forces the sq
 * [Stacks Project, Tag 04M4](https://stacks.math.columbia.edu/tag/04M4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u₁ v₁ u₂ v₂
 
 /-! ### The ringed spaces-étale site and its functoriality -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The spaces-étale site of an algebraic space has all finite limits. -/
 instance hasFiniteLimits_spacesEtale (X : AlgebraicSpaces B S hS) :
@@ -101,12 +103,12 @@ attribute [local instance] spacesEtaleLocalization_isContinuous
 
 /-- The localization equivalence of Stacks 04LY is a morphism of sites. -/
 theorem spacesEtaleLocalization_isMorphismOfSites (p : U ⟶ X) (hp : IsEtale B S hS p.hom) :
-    (spacesEtaleLocalization B S hS p hp).functor.IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (spacesEtaleLocalization B S hS p hp).functor
       (SpacesEtale.topology B S hS U)
-      ((SpacesEtale.topology B S hS X).over (etaleObject B S hS p hp)) := by
+      ((SpacesEtale.topology B S hS X).over (etaleObject B S hS p hp))) := by
   have : (spacesEtaleLocalization B S hS p hp).functor.IsRightAdjoint :=
     ⟨_, ⟨(spacesEtaleLocalization B S hS p hp).symm.toAdjunction⟩⟩
-  exact Functor.isMorphismOfSites_of_representablyFlat _ _ _
+  exact CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 /-- The identification of Stacks 04LZ of the ringed spaces-étale site of an algebraic space `U`
 étale over `X` with the localization of the ringed spaces-étale site of `X` at `U`, as a
@@ -431,7 +433,7 @@ noncomputable def relocalizedUnderlyingIso :
       ((SpacesEtale.topology B S hS Y).over (etaleObject B S hS q hq))
       ((SpacesEtale.topology B S hS X).over
         ((spacesBaseChange B S hS f).functor.obj (etaleObject B S hS q hq))) :=
-    (Functor.isMorphismOfSites_overPost_of_isMorphismOfSites
+    (CategoryTheory.Functor.isMorphismOfSites_overPost_of_isMorphismOfSites
       (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X)
       (spacesBaseChange B S hS f).functor (etaleObject B S hS q hq)
       (spacesBaseChange_isMorphismOfSites B S hS f)).isContinuous
@@ -565,3 +567,4 @@ noncomputable def spacesEtaleRelocalizedTwoIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

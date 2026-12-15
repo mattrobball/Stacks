@@ -74,7 +74,7 @@ namespace CategoryTheory.CatCenter
 
 /-- **For the linear structure attached to a ring map into the centre, the central element a
 scalar defines is its image.** -/
-theorem algebraMap_ofRingMorphism {R : Type*} [CommRing R] {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.CatCenter.algebraMap_ofRingMorphism {R : Type*} [CommRing R] {C : Type u} [Category.{v} C]
     [Preadditive C] (φ : R →+* CatCenter C) (r : R) :
     letI := Linear.ofRingMorphism φ
     algebraMap R (CatCenter C) r = φ r := by
@@ -86,12 +86,12 @@ theorem algebraMap_ofRingMorphism {R : Type*} [CommRing R] {C : Type u} [Categor
 scalar acts on `Y` by the component at `Y` of the central element it defines; if that central
 element is a unit of the centre, composing with the component of its inverse turns the vanishing
 of that component into the vanishing of the identity of `Y`. -/
-theorem isZero_of_isUnit_algebraMap {R : Type*} [CommRing R] {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.CatCenter.isZero_of_isUnit_algebraMap {R : Type*} [CommRing R] {C : Type u} [Category.{v} C]
     [Preadditive C] [Linear R C] {Y : C} {r : R}
     (hr : IsUnit (algebraMap R (CatCenter C) r)) (hzero : r • 𝟙 Y = 0) : IsZero Y := by
   obtain ⟨u, hu⟩ := hr
   have happ : (algebraMap R (CatCenter C) r).app Y = 0 := by
-    rw [algebraMap_app]
+    rw [Stacks.CategoryTheory.CatCenter.algebraMap_app]
     exact hzero
   have hmul : (((u⁻¹ : (CatCenter C)ˣ) : CatCenter C) *
       ((u : (CatCenter C)ˣ) : CatCenter C)).app Y = 0 := by
@@ -103,20 +103,20 @@ theorem isZero_of_isUnit_algebraMap {R : Type*} [CommRing R] {C : Type u} [Categ
 category.** The central element the scalar defines acts degreewise on cochain complexes and
 descends to the localization; both operations take the central element of a scalar to the
 central element of the same scalar, and both are ring maps, so they carry a unit to a unit. -/
-theorem isUnit_algebraMap_derivedCategory {R : Type*} [CommRing R] {C : Type u}
+theorem _root_.Stacks.CategoryTheory.CatCenter.isUnit_algebraMap_derivedCategory {R : Type*} [CommRing R] {C : Type u}
     [Category.{v} C] [Abelian C] [Linear R C] [HasDerivedCategory.{w} C] {r : R}
     (hr : IsUnit (algebraMap R (CatCenter C) r)) :
     IsUnit (algebraMap R (CatCenter (DerivedCategory C)) r) := by
   have hcx : IsUnit (algebraMap R (CatCenter (CochainComplex C ℤ)) r) := by
-    rw [← (homologicalComplexAlgHom (C := C) (ComplexShape.up ℤ) R).commutes r]
-    exact hr.map (homologicalComplexAlgHom (C := C) (ComplexShape.up ℤ) R).toRingHom
+    rw [← (Stacks.CategoryTheory.CatCenter.homologicalComplexAlgHom (C := C) (ComplexShape.up ℤ) R).commutes r]
+    exact hr.map (Stacks.CategoryTheory.CatCenter.homologicalComplexAlgHom (C := C) (ComplexShape.up ℤ) R).toRingHom
   have hloc := hcx.map (localizationRingHom (DerivedCategory.Q (C := C))
     (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)))
   rwa [show localizationRingHom (DerivedCategory.Q (C := C))
       (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
       (algebraMap R (CatCenter (CochainComplex C ℤ)) r) =
       algebraMap R (CatCenter (DerivedCategory C)) r from
-    localization_algebraMap _ _ R r] at hloc
+    Stacks.CategoryTheory.CatCenter.localization_algebraMap _ _ R r] at hloc
 
 end CategoryTheory.CatCenter
 
@@ -128,9 +128,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 of the centre of the category of modules.** -/
 theorem isUnit_algebraMap_catCenter_modules (Y : Scheme.{u}) (A : Type u) [CommRing A]
     (φ : A →+* Γ(Y, ⊤)) {a : A} (ha : IsUnit (φ a)) :
-    letI : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
+    letI : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
     IsUnit (algebraMap A (CatCenter Y.Modules) a) := by
-  let : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
+  let : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
   let T : Γ(Y, ⊤) →+* CatCenter Y.Modules :=
     Stacks.SheafOfModules.terminalSectionRingHom Y.ringCatSheaf ⊤ isTerminalTop
   have hT : algebraMap A (CatCenter Y.Modules) a = T (φ a) :=
@@ -158,12 +158,12 @@ over the basic open the scalar has become a unit, so it acts invertibly. -/
 theorem isZero_derivedRestrict_basicOpen_of_smul_id_eq_zero {X : Scheme.{u}} (a : Γ(X, ⊤))
     (E : DerivedCategory X.Modules)
     (h : letI : Linear Γ(X, ⊤) X.Modules :=
-        Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
+        AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
       a • 𝟙 E = 0) :
     IsZero ((Scheme.Modules.restrictFunctor (X.basicOpen a).ι).mapDerivedCategory.obj E) := by
-  let : Linear Γ(X, ⊤) X.Modules := Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
+  let : Linear Γ(X, ⊤) X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
   let : Linear Γ(X, ⊤) (X.basicOpen a).toScheme.Modules :=
-    Scheme.linearOfRingHom (X.basicOpen a).toScheme Γ(X, ⊤)
+    AlgebraicGeometry.Scheme.linearOfRingHom (X.basicOpen a).toScheme Γ(X, ⊤)
       (((X.basicOpen a).ι.appTop).hom.comp (RingHom.id Γ(X, ⊤)))
   let : Functor.Linear Γ(X, ⊤) (derivedRestrict (X.basicOpen a).ι) :=
     derivedRestrict_linear (X.basicOpen a).ι (RingHom.id Γ(X, ⊤))
@@ -177,17 +177,17 @@ theorem isZero_derivedRestrict_basicOpen_of_smul_id_eq_zero {X : Scheme.{u}} (a 
     isUnit_algebraMap_catCenter_modules (X.basicOpen a).toScheme Γ(X, ⊤)
       (((X.basicOpen a).ι.appTop).hom.comp (RingHom.id Γ(X, ⊤)))
       (isUnit_ι_appTop_basicOpen a)
-  exact CatCenter.isZero_of_isUnit_algebraMap
-    (CatCenter.isUnit_algebraMap_derivedCategory hunit) hzero
+  exact CategoryTheory.CatCenter.isZero_of_isUnit_algebraMap
+    (CategoryTheory.CatCenter.isUnit_algebraMap_derivedCategory hunit) hzero
 
 /-- **A derived module killed by a global section has its cohomology supported on the zero locus
 of that section.** -/
 theorem cohomologySupportedOn_compl_basicOpen_of_smul_id_eq_zero {X : Scheme.{u}} (a : Γ(X, ⊤))
     (E : DerivedCategory X.Modules)
     (h : letI : Linear Γ(X, ⊤) X.Modules :=
-        Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
+        AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
       a • 𝟙 E = 0) :
-    CohomologySupportedOn X.ringCatSheaf ((X.basicOpen a : Set X)ᶜ) E :=
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((X.basicOpen a : Set X)ᶜ) E :=
   cohomologySupportedOn_compl_opens_of_isZero_derivedRestrict (X.basicOpen a) E
     (isZero_derivedRestrict_basicOpen_of_smul_id_eq_zero a E h)
 
@@ -199,10 +199,10 @@ each. -/
 theorem cohomologySupportedOn_zeroLocus_of_smul_id_eq_zero {X : Scheme.{u}}
     (s : Set Γ(X, ⊤)) (E : DerivedCategory X.Modules)
     (h : letI : Linear Γ(X, ⊤) X.Modules :=
-        Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
+        AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
       ∀ f ∈ s, ∃ k : ℕ, f ^ k • 𝟙 E = 0) :
-    CohomologySupportedOn X.ringCatSheaf (X.zeroLocus (U := ⊤) s) E := by
-  let : Linear Γ(X, ⊤) X.Modules := Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf (X.zeroLocus (U := ⊤) s) E := by
+  let : Linear Γ(X, ⊤) X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
   intro n x hx
   obtain ⟨f, hfs, hxf⟩ : ∃ f ∈ s, x ∈ X.basicOpen f := by
     by_contra hcon

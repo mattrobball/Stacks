@@ -49,9 +49,10 @@ direct image `Ra_*`.
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CategoryTheory.Hypercovering
 
 attribute [local instance] HasDerivedCategory.standard
@@ -220,3 +221,4 @@ end Terminal
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

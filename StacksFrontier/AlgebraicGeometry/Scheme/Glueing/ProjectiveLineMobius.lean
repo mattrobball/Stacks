@@ -42,11 +42,13 @@ Conversely, every automorphism of `ℙ¹_R` over `R` which sends the section `�
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R]
 
@@ -109,10 +111,10 @@ variable {M : Matrix (Fin 2) (Fin 2) R} (hM : IsUnit M.det)
 charts. -/
 theorem projectiveLineMobius_overlap :
     projectiveLinePuncturedChart R ≫
-        projectiveLineHomogeneousPoint C (mobiusFst C M X 1) (mobiusSnd C M X 1)
+        projectiveLineHomogeneousPoint C (mobiusFst C M Polynomial.X 1) (mobiusSnd C M Polynomial.X 1)
           (isCoprime_mobius C hM isCoprime_one_right) =
-      Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate R).toRingHom) ≫
-        projectiveLineHomogeneousPoint C (mobiusFst C M 1 X) (mobiusSnd C M 1 X)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate R).toRingHom) ≫
+        projectiveLineHomogeneousPoint C (mobiusFst C M 1 Polynomial.X) (mobiusSnd C M 1 Polynomial.X)
           (isCoprime_mobius C hM isCoprime_one_left) := by
   rw [projectiveLinePuncturedChart, Spec_map_comp_projectiveLineHomogeneousPoint,
     Spec_map_comp_projectiveLineHomogeneousPoint]
@@ -137,9 +139,9 @@ theorem projectiveLineMobius_overlap :
 on the second chart the point `[a + b y : c + d y]`. -/
 def projectiveLineMobius : projectiveLine R ⟶ projectiveLine R :=
   projectiveLineDesc
-    (projectiveLineHomogeneousPoint C (mobiusFst C M X 1) (mobiusSnd C M X 1)
+    (projectiveLineHomogeneousPoint C (mobiusFst C M Polynomial.X 1) (mobiusSnd C M Polynomial.X 1)
       (isCoprime_mobius C hM isCoprime_one_right))
-    (projectiveLineHomogeneousPoint C (mobiusFst C M 1 X) (mobiusSnd C M 1 X)
+    (projectiveLineHomogeneousPoint C (mobiusFst C M 1 Polynomial.X) (mobiusSnd C M 1 Polynomial.X)
       (isCoprime_mobius C hM isCoprime_one_left))
     (projectiveLineMobius_overlap hM)
 
@@ -147,7 +149,7 @@ def projectiveLineMobius : projectiveLine R ⟶ projectiveLine R :=
 @[reassoc (attr := simp)]
 theorem projectiveLineXChart_comp_projectiveLineMobius :
     projectiveLineXChart R ≫ projectiveLineMobius hM =
-      projectiveLineHomogeneousPoint C (mobiusFst C M X 1) (mobiusSnd C M X 1)
+      projectiveLineHomogeneousPoint C (mobiusFst C M Polynomial.X 1) (mobiusSnd C M Polynomial.X 1)
         (isCoprime_mobius C hM isCoprime_one_right) :=
   projectiveLineXChart_comp_desc _ _ _
 
@@ -155,7 +157,7 @@ theorem projectiveLineXChart_comp_projectiveLineMobius :
 @[reassoc (attr := simp)]
 theorem projectiveLineYChart_comp_projectiveLineMobius :
     projectiveLineYChart R ≫ projectiveLineMobius hM =
-      projectiveLineHomogeneousPoint C (mobiusFst C M 1 X) (mobiusSnd C M 1 X)
+      projectiveLineHomogeneousPoint C (mobiusFst C M 1 Polynomial.X) (mobiusSnd C M 1 Polynomial.X)
         (isCoprime_mobius C hM isCoprime_one_left) :=
   projectiveLineYChart_comp_desc _ _ _
 
@@ -189,11 +191,11 @@ theorem projectiveLineHomogeneousPoint_comp_projectiveLineMobius {B : Type u} [C
 
 /-- Morphisms out of `ℙ¹_R` are determined by their composites with the points `[x : 1]` and
 `[1 : y]`. -/
-theorem projectiveLine_hom_ext_point {Y : Scheme.{u}} {g h : projectiveLine R ⟶ Y}
-    (hX : projectiveLineHomogeneousPoint (C : R →+* R[X]) X 1 isCoprime_one_right ≫ g =
-      projectiveLineHomogeneousPoint (C : R →+* R[X]) X 1 isCoprime_one_right ≫ h)
-    (hY : projectiveLineHomogeneousPoint (C : R →+* R[X]) 1 X isCoprime_one_left ≫ g =
-      projectiveLineHomogeneousPoint (C : R →+* R[X]) 1 X isCoprime_one_left ≫ h) : g = h := by
+theorem projectiveLine_hom_ext_point {Y : AlgebraicGeometry.Scheme.{u}} {g h : projectiveLine R ⟶ Y}
+    (hX : projectiveLineHomogeneousPoint (C : R →+* R[X]) Polynomial.X 1 isCoprime_one_right ≫ g =
+      projectiveLineHomogeneousPoint (C : R →+* R[X]) Polynomial.X 1 isCoprime_one_right ≫ h)
+    (hY : projectiveLineHomogeneousPoint (C : R →+* R[X]) 1 Polynomial.X isCoprime_one_left ≫ g =
+      projectiveLineHomogeneousPoint (C : R →+* R[X]) 1 Polynomial.X isCoprime_one_left ≫ h) : g = h := by
   rw [projectiveLineHomogeneousPoint_X_one] at hX
   rw [projectiveLineHomogeneousPoint_one_X] at hY
   exact projectiveLine_hom_ext hX hY
@@ -245,8 +247,8 @@ theorem projectiveLineMobius_smul {w : R} (hw : IsUnit w) (hwM : IsUnit (w • M
 /-- **A Möbius map lies over `Spec R`.** -/
 @[reassoc (attr := simp)]
 theorem projectiveLineMobius_comp_structureMorphism :
-    projectiveLineMobius hM ≫ (projectiveLine R ↘ Spec (.of R)) =
-      projectiveLine R ↘ Spec (.of R) := by
+    projectiveLineMobius hM ≫ (projectiveLine R ↘ AlgebraicGeometry.Spec (.of R)) =
+      projectiveLine R ↘ AlgebraicGeometry.Spec (.of R) := by
   refine projectiveLine_hom_ext ?_ ?_
   · rw [projectiveLineXChart_comp_projectiveLineMobius_assoc,
       projectiveLineHomogeneousPoint_comp_structureMorphism,
@@ -294,7 +296,7 @@ theorem projectiveLineMobiusIso_hom :
     (projectiveLineMobiusIso hM).hom = projectiveLineMobius hM := rfl
 
 /-- If `s ≫ ψ = s ≫ μ_M`, then `s` is fixed by `ψ` followed by the inverse of `μ_M`. -/
-private theorem comp_trans_projectiveLineMobiusIso_symm_hom {X : Scheme.{u}}
+private theorem comp_trans_projectiveLineMobiusIso_symm_hom {X : AlgebraicGeometry.Scheme.{u}}
     {s : X ⟶ projectiveLine R} (ψ : projectiveLine R ≅ projectiveLine R)
     (h : s ≫ ψ.hom = s ≫ projectiveLineMobius hM) :
     s ≫ (ψ ≪≫ (projectiveLineMobiusIso hM).symm).hom = s := by
@@ -327,12 +329,12 @@ theorem projectiveLineScaling_eq_projectiveLineMobius (w : Rˣ)
       ← Spec_map_id_comp (projectiveLineHomogeneousPoint _ _ _ _),
       Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right _ (RingHom.id _)
           (by simp [mobiusSnd])
-        (C (w : R) * X) (by simp [mobiusFst, mobiusSnd])]
+        (C (w : R) * Polynomial.X) (by simp [mobiusFst, mobiusSnd])]
   · rw [projectiveLineScaling, projectiveLineYChart_comp_projectiveLineHom,
       projectiveLineYChart_comp_projectiveLineMobius,
       ← Spec_map_id_comp (projectiveLineHomogeneousPoint _ _ _ _),
       Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left _ (RingHom.id _)
-        (by simp [mobiusFst]) (C (↑w⁻¹ : R) * X)
+        (by simp [mobiusFst]) (C (↑w⁻¹ : R) * Polynomial.X)
         (by
           simp only [mobiusFst, mobiusSnd, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, map_zero, zero_mul,
@@ -384,8 +386,8 @@ theorem projectiveLineMobius_eq_iff {N : Matrix (Fin 2) (Fin 2) R} (hN : IsUnit 
 /-- The composite `0 ⟶ ℙ¹_R` of the origin of the first chart with a chart endomorphism
 `x ↦ p(x)` is the point `x = p(0)`. -/
 theorem affineLineOriginHom_comp_Spec_map_eval₂RingHom (p : R[X]) :
-    affineLineOriginHom R ≫ Spec.map (CommRingCat.ofHom (eval₂RingHom C p)) =
-      Spec.map (CommRingCat.ofHom (eval₂RingHom (RingHom.id R) (p.eval 0))) := by
+    affineLineOriginHom R ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eval₂RingHom C p)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eval₂RingHom (RingHom.id R) (p.eval 0))) := by
   rw [affineLineOriginHom, Spec_map_ofHom_comp_Spec_map_ofHom]
   congr 2
   exact Polynomial.ringHom_ext (fun r ↦ by simp) (by simp)
@@ -393,7 +395,7 @@ theorem affineLineOriginHom_comp_Spec_map_eval₂RingHom (p : R[X]) :
 /-- **An automorphism of `ℙ¹_R` over `R` sending `∞` to a point `[a : c]` with `a, c ∈ R` is a
 Möbius map.** -/
 theorem exists_eq_projectiveLineMobius (χ : projectiveLine R ≅ projectiveLine R)
-    (hχ : χ.hom ≫ (projectiveLine R ↘ Spec (.of R)) = projectiveLine R ↘ Spec (.of R))
+    (hχ : χ.hom ≫ (projectiveLine R ↘ AlgebraicGeometry.Spec (.of R)) = projectiveLine R ↘ AlgebraicGeometry.Spec (.of R))
     {a c : R} (hac : IsCoprime a c)
     (hinf : projectiveLineInfinitySection R ≫ χ.hom =
         projectiveLineHomogeneousPoint (RingHom.id R) a c hac) :
@@ -410,7 +412,7 @@ theorem exists_eq_projectiveLineMobius (χ : projectiveLine R ≅ projectiveLine
     exact projectiveLineHomogeneousPoint_congr _ _ _ (by simp [M₁, mobiusFst])
         (by simp [M₁, mobiusSnd])
   let ψ₁ := χ ≪≫ (projectiveLineMobiusIso hM₁).symm
-  have hψ₁ : ψ₁.hom ≫ (projectiveLine R ↘ Spec (.of R)) = projectiveLine R ↘ Spec (.of R) := by
+  have hψ₁ : ψ₁.hom ≫ (projectiveLine R ↘ AlgebraicGeometry.Spec (.of R)) = projectiveLine R ↘ AlgebraicGeometry.Spec (.of R) := by
     simp [ψ₁, projectiveLineMobiusIso, hχ]
   have hinf₁ : projectiveLineInfinitySection R ≫ ψ₁.hom = projectiveLineInfinitySection R := by
     exact comp_trans_projectiveLineMobiusIso_symm_hom hM₁ χ e₁.symm
@@ -418,14 +420,14 @@ theorem exists_eq_projectiveLineMobius (χ : projectiveLine R ≅ projectiveLine
     (range_comp_subset_of_fix _ _ range_projectiveLineXChart_eq_compl ψ₁ hinf₁)
   have eφ := ringHom_eq_eval₂RingHom_of_chart (projectiveLineXChart_comp_structureMorphism R)
     hψ₁ hφ
-  set b := (φ.hom X).eval 0
+  set b := (φ.hom Polynomial.X).eval 0
   let M₂ : Matrix (Fin 2) (Fin 2) R := !![1, b; 0, 1]
   have hM₂ : IsUnit M₂.det := by simp [M₂, Matrix.det_fin_two_of]
   have h0₁ : projectiveLineZeroSection R ≫ ψ₁.hom =
       projectiveLineZeroSection R ≫ projectiveLineMobius hM₂ := by
     rw [projectiveLineZeroSection_comp_projectiveLineMobius, projectiveLineZeroSection,
       Category.assoc, ← hφ, ← Category.assoc]
-    have : φ = CommRingCat.ofHom (eval₂RingHom C (φ.hom X)) := by ext1; exact eφ
+    have : φ = CommRingCat.ofHom (eval₂RingHom C (φ.hom Polynomial.X)) := by ext1; exact eφ
     rw [this, affineLineOriginHom_comp_Spec_map_eval₂RingHom,
       ← Spec_map_id_comp (projectiveLineHomogeneousPoint _ _ _ _),
       Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right _ (RingHom.id _)
@@ -437,7 +439,7 @@ theorem exists_eq_projectiveLineMobius (χ : projectiveLine R ≅ projectiveLine
     exact projectiveLineHomogeneousPoint_congr _ _ _ (by simp [M₂, mobiusFst])
         (by simp [M₂, mobiusSnd])
   let ψ₂ := ψ₁ ≪≫ (projectiveLineMobiusIso hM₂).symm
-  have hψ₂ : ψ₂.hom ≫ (projectiveLine R ↘ Spec (.of R)) = projectiveLine R ↘ Spec (.of R) := by
+  have hψ₂ : ψ₂.hom ≫ (projectiveLine R ↘ AlgebraicGeometry.Spec (.of R)) = projectiveLine R ↘ AlgebraicGeometry.Spec (.of R) := by
     simp only [ψ₂, Iso.trans_hom, Iso.symm_hom, Category.assoc]
     rw [show (projectiveLineMobiusIso hM₂).inv =
         projectiveLineMobius (Matrix.isUnit_nonsing_inv_det _ hM₂) from rfl,
@@ -460,3 +462,4 @@ theorem exists_eq_projectiveLineMobius (χ : projectiveLine R ≅ projectiveLine
     projectiveLineMobius_comp hM₂ hD hM₂D, projectiveLineMobius_comp hM₁ hM₂D hM₁M₂D]
 
 end AlgebraicGeometry
+end Stacks

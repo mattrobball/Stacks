@@ -106,6 +106,7 @@ available; they replace the source's standing convention that a site admits shea
 * [Stacks Project, Tag 05R7](https://stacks.math.columbia.edu/tag/05R7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -113,6 +114,7 @@ open CategoryTheory
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -184,3 +186,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

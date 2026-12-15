@@ -40,13 +40,15 @@ whose polarized family over `X₀` is isomorphic to the given one: the functor
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {X₀ : CartesianProperFlatSpaces B integerBase B.contains_integerBase}
   {hc : Space.ModulePushforwardCoherence B integerBase B.contains_integerBase}
@@ -117,7 +119,7 @@ abbrev essModule :
     (essTotal c)).functor.obj (essPolarizationQcoh c)).obj
 
 /-- The module on the represented algebraic space of the total space is quasi-coherent. -/
-theorem isQuasicoherentOnSite_essModule : (essModule c).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_essModule : (SheafOfModules.IsQuasicoherentOnSite (essModule c)) :=
   ((Space.representedQuasicoherentSchemeEquivalence B integerBase B.contains_integerBase
     (essTotal c)).functor.obj (essPolarizationQcoh c)).property
 
@@ -132,14 +134,14 @@ def essModuleZariskiIso :
 theorem isInvertibleModule_essModule :
     Space.IsInvertibleModule (schemeSpace (essTotal c)) (essModule c) := by
   have : Stacks.SheafOfModules.IsInvertible
-      ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj
-        (essTotal c)).zariskiRingedSite.O.obj
+      (Scheme.zariskiRingedSite ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj
+        (essTotal c))).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj
-          (essTotal c)).zariskiRingedSite.O).property c.left.lineBundle := c.left.invertible
+        (Scheme.zariskiRingedSite ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj
+          (essTotal c))).O).property c.left.lineBundle := c.left.invertible
   have h1 : RingedSite.IsFiniteLocallyFreeOfRank
-      ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj
-        (essTotal c)).zariskiRingedSite c.left.lineBundle 1 :=
+      (Scheme.zariskiRingedSite ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj
+        (essTotal c))) c.left.lineBundle 1 :=
     RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible' _ _
       (Stacks.Picard.ZariskiSite.schemeRingedSite_isLocallyRinged _)
   have h2 := SmallEtale.isFiniteLocallyFreeOfRank_associatedModule (associatedBigEtaleSite B)
@@ -304,10 +306,10 @@ def essModuleComparison :
 variable (hc) in
 /-- The comparison of polarizations of the scheme model with the given polarization. -/
 def essLineBundleIso :
-    (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (essTotalMap hc c).left)).obj c.left.lineBundle ≅
       ampleModelLineBundle (picardAmple_essObject hc c) :=
-  (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
+  (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
       (essTotalMap hc c).left)).mapIso (essModuleZariskiIso c).symm ≪≫
     Space.representedZariskiModulePullbackIso B integerBase B.contains_integerBase
       (essTotalMap hc c)
@@ -336,7 +338,7 @@ theorem isIso_essPolarizedHom : IsIso (essPolarizedHom hc c) := by
     (inferInstance : IsIso (𝟙 c.left.base))
   have : (polarizedProjection B).IsStronglyCartesian
       ((polarizedProjection B).map (essPolarizedHom hc c)) (essPolarizedHom hc c) :=
-    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
+    CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
       polarizedProjection_isFiberedInGroupoids_unconditional _ (essPolarizedHom hc c)
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso (polarizedProjection B)
     ((polarizedProjection B).map (essPolarizedHom hc c)) (essPolarizedHom hc c)
@@ -426,10 +428,11 @@ theorem amplePolarizedFunctor_comp_projection :
     change Over.mk _ = Over.mk h
     congr 1
     apply ObjectProperty.hom_ext
-    exact specULiftZIsTerminal.hom_ext _ _
+    exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
   refine CategoryTheory.Functor.ext (fun A => hobj A.obj.T.left) (fun A C m => ?_)
   exact schemeOverIntegers_map_left m.hom.base.left (hobj _) (hobj _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

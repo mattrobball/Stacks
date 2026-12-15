@@ -36,34 +36,36 @@ These are the chart statements of [Stacks, Tag 0CX9], over variable spaces.
 * `AlgebraicGeometry.Space.surjective_and_ker_homology_derivedSections_map_of_isIso`: (b).
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {T T₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {T T₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
   {X X₀ U₀ : AlgebraicSpaces B S hS}
   (h : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
   (h₀ : X₀ ⟶ ⟨yoneda.obj T₀, isAlgebraicSpace_yoneda B S hS T₀⟩)
   (g₀ : T₀ ⟶ T) (i₀ : X₀ ⟶ X) (w₀ : i₀ ≫ h = h₀ ≫ representedSpaceMap B S hS g₀)
   (hi₀ : IsAffineHom B S hS i₀.hom)
-  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : F.IsQuasicoherentOnSite)
-  (hFqc : ((modulePushforward B S hS i₀).obj F).IsQuasicoherentOnSite)
+  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+  (hFqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS i₀).obj F)))
   (Uc : SmallEtale B S hS X.obj)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj Uc))]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj Uc))]
   (g : (SmallEtale.toOver B S hS X.obj).obj Uc ⟶ T)
   (wg : representedChartToSpace X Uc ≫ h = representedSpaceMap B S hS g)
   (j₀ : U₀ ⟶ X₀)
@@ -187,10 +189,11 @@ theorem surjective_and_ker_homology_derivedSections_map_of_isIso
       (ModuleCat.{u} ((structurePresheaf B S hS X.obj).obj (op Uc))) 0).map x))
     ((DerivedCategory.homologyFunctor _ 0).map
       ((ModuleCat.restrictScalars ρ).mapDerivedCategory.map x))
-    (((ModuleCat.restrictScalars ρ).mapDerivedCategoryHomologyIso 0).app _).symm
-    (((ModuleCat.restrictScalars ρ).mapDerivedCategoryHomologyIso 0).app _).symm
-    (((ModuleCat.restrictScalars ρ).mapDerivedCategoryHomologyIso 0).inv.naturality x) _ h₂.1 h₂.2
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars ρ) 0)).app _).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars ρ) 0)).app _).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars ρ) 0)).inv.naturality x) _ h₂.1 h₂.2
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

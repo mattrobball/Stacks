@@ -99,42 +99,42 @@ variable (k M : Type u) [Field k] [AddCommGroup M] [Module k M]
 /-- A homogeneous element of degree `n` of the symmetric algebra lies in the degree-zero piece of
 the `n`-th shift of the regular graded module, which is the grading the twisting sheaf `𝒪(n)` is
 built from. -/
-public theorem mem_twistGrading_zero_of_mem (n : ℕ) (x : SymmetricAlgebra k M)
-    (hx : x ∈ symmetricGrading k M n) :
-    x ∈ twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ) 0 := by
-  simp [twistGrading, integerGrading, homogeneousSubmodule, hx]
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.mem_twistGrading_zero_of_mem (n : ℕ) (x : SymmetricAlgebra k M)
+    (hx : x ∈ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M n) :
+    x ∈ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ) 0 := by
+  simp [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.homogeneousSubmodule, hx]
 
 /-- **The global section of `𝒪(n)` attached to a homogeneous element is additive** in that
 element. -/
-public theorem degreeSection_add (n : ℕ) (a b : symmetricGrading k M n) :
-    degreeSection (symmetricGrading k M) n (a + b) =
-      degreeSection (symmetricGrading k M) n a + degreeSection (symmetricGrading k M) n b :=
-  map_add (degreeZeroToGlobalSections (symmetricGrading k M)
-      (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ)))
-    ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩
-    ⟨(b : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n b b.property⟩
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.degreeSection_add (n : ℕ) (a b : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M n) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) n (a + b) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) n a + Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) n b :=
+  map_add (degreeZeroToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ)))
+    ⟨(a : SymmetricAlgebra k M), Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.mem_twistGrading_zero_of_mem k M n a a.property⟩
+    ⟨(b : SymmetricAlgebra k M), Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.mem_twistGrading_zero_of_mem k M n b b.property⟩
 
 /-- **The global section of `𝒪(n)` attached to the zero homogeneous element is zero.** -/
-public theorem degreeSection_zero (n : ℕ) :
-    degreeSection (symmetricGrading k M) n 0 = 0 :=
-  map_zero (degreeZeroToGlobalSections (symmetricGrading k M)
-    (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ)))
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.degreeSection_zero (n : ℕ) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) n 0 = 0 :=
+  map_zero (degreeZeroToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ)))
 
 /-- The degree-zero homogeneous element `r • 1` of `Sym_k M` attached to a scalar `r : k`. It is
 the degree-zero scalar through which a `k`-scaling of a homogeneous element is seen by the
 degree-`n` section map. -/
-public def scalarUnit (r : k) : symmetricGrading k M 0 :=
-  r • ⟨1, SetLike.one_mem_graded (symmetricGrading k M)⟩
+public def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit (r : k) : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M 0 :=
+  r • ⟨1, SetLike.one_mem_graded (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M)⟩
 
 /-- **Scaling a homogeneous element by `r : k` is the action of the degree-zero element
 `r • 1`**: the only arithmetic behind the linearity of the section map, namely
 `(r • 1) * a = r • a`. -/
-public theorem scalarUnit_smul (n : ℕ) (r : k) (a : symmetricGrading k M n) :
-    scalarUnit k M r •
-      (⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩ :
-        twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ) 0) =
-      ⟨((r • a : symmetricGrading k M n) : SymmetricAlgebra k M),
-        mem_twistGrading_zero_of_mem k M n _ (r • a).property⟩ := by
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit_smul (n : ℕ) (r : k) (a : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M n) :
+    Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit k M r •
+      (⟨(a : SymmetricAlgebra k M), Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.mem_twistGrading_zero_of_mem k M n a a.property⟩ :
+        Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ) 0) =
+      ⟨((r • a : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M n) : SymmetricAlgebra k M),
+        Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.mem_twistGrading_zero_of_mem k M n _ (r • a).property⟩ := by
   apply Subtype.ext
   change (r • (1 : SymmetricAlgebra k M)) • (a : SymmetricAlgebra k M) =
     r • (a : SymmetricAlgebra k M)
@@ -142,93 +142,93 @@ public theorem scalarUnit_smul (n : ℕ) (r : k) (a : symmetricGrading k M n) :
 
 /-- **The global section of `𝒪(n)` attached to a homogeneous element scaled by `r : k` is the
 structure-sheaf function `r / 1` times the original section.** -/
-public theorem degreeSection_smul (n : ℕ) (r : k) (a : symmetricGrading k M n) :
-    degreeSection (symmetricGrading k M) n (r • a) =
-      degreeZeroRingToGlobalSections (symmetricGrading k M) (scalarUnit k M r) •
-        degreeSection (symmetricGrading k M) n a := by
-  let : Module ↥(symmetricGrading k M 0)
-      ((associatedModuleSheaf (symmetricGrading k M)
-        (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ))).val.obj
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.degreeSection_smul (n : ℕ) (r : k) (a : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M n) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) n (r • a) =
+      degreeZeroRingToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit k M r) •
+        Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) n a := by
+  let : Module ↥(Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M 0)
+      ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ))).val.obj
           (op ⊤)) :=
-    Module.compHom _ (degreeZeroRingToGlobalSections (symmetricGrading k M))
-  have h : degreeZeroToGlobalSections (symmetricGrading k M)
-        (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ))
-        (scalarUnit k M r •
-          ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩) =
-      scalarUnit k M r • degreeZeroToGlobalSections (symmetricGrading k M)
-        (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ))
-        ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩ :=
+    Module.compHom _ (degreeZeroRingToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M))
+  have h : degreeZeroToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ))
+        (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit k M r •
+          ⟨(a : SymmetricAlgebra k M), Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.mem_twistGrading_zero_of_mem k M n a a.property⟩) =
+      Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit k M r • degreeZeroToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ))
+        ⟨(a : SymmetricAlgebra k M), Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.mem_twistGrading_zero_of_mem k M n a a.property⟩ :=
     LinearMap.map_smul _ _ _
-  exact (congrArg (fun x => degreeZeroToGlobalSections (symmetricGrading k M)
-    (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ)) x)
-    (scalarUnit_smul k M n r a).symm).trans h
+  exact (congrArg (fun x => degreeZeroToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := SymmetricAlgebra k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (n : ℤ)) x)
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit_smul k M n r a).symm).trans h
 
 /-! ### The tautological section as a linear function of the vector -/
 
 /-- A vector of `M` read as a degree-one homogeneous element of `Sym_k M`: the linear form `v`
 itself, which is what the tautological section of `𝒪(1)` is built from. -/
-public def ιOne (v : M) : symmetricGrading k M 1 :=
-  ⟨SymmetricAlgebra.ι k M v, ι_mem_symmetricPower_one k M v⟩
+public def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne (v : M) : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M 1 :=
+  ⟨SymmetricAlgebra.ι k M v, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k M v⟩
 
 /-- The global function `r / 1` on `𝐏(M)` attached to a scalar `r : k`: the image of the
 degree-zero element `r • 1` under the canonical ring map to the global sections of the structure
 sheaf. -/
-public def scalarGlobalFunction (r : k) :
-    (projectiveSpaceOfModule k M).ringCatSheaf.obj.obj (op ⊤) :=
-  degreeZeroRingToGlobalSections (symmetricGrading k M) (scalarUnit k M r)
+public def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarGlobalFunction (r : k) :
+    (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M).ringCatSheaf.obj.obj (op ⊤) :=
+  degreeZeroRingToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit k M r)
 
 /-- The function `r / 1` on `𝐏(M)` restricted to an open `U`: the scalar of `𝒪(U)` by which the
 tautological section of a scaled vector differs from the tautological section. -/
-public def scalarFunction (r : k) (U : (Opens ↥(projectiveSpaceOfModule k M))ᵒᵖ) :
-    (projectiveSpaceOfModule k M).ringCatSheaf.obj.obj U :=
-  ((projectiveSpaceOfModule k M).ringCatSheaf.obj.map
-    (homOfLE (le_top (a := U.unop))).op).hom (scalarGlobalFunction k M r)
+public def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarFunction (r : k) (U : (Opens ↥(Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M))ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M).ringCatSheaf.obj.obj U :=
+  ((Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M).ringCatSheaf.obj.map
+    (homOfLE (le_top (a := U.unop))).op).hom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarGlobalFunction k M r)
 
 /-- The value of the tautological section over an open is the restriction of the global section
 of `𝒪(1)` attached to the degree-one element `ι v`. -/
-public theorem tautologicalSection_evalOp (v : M)
-    (U : (Opens ↥(projectiveSpaceOfModule k M))ᵒᵖ) :
-    (tautologicalSection k M v).eval U =
-      (tautologicalModule k M).val.restrictₛₗ (homOfLE (le_top (a := U.unop))).op
-        (degreeSection (symmetricGrading k M) 1 (ιOne k M v)) := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp (v : M)
+    (U : (Opens ↥(Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M))ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v).eval U =
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M).val.restrictₛₗ (homOfLE (le_top (a := U.unop))).op
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) 1 (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M v)) := rfl
 
 /-- **The value of the tautological section over an open is additive in the vector.** -/
-public theorem tautologicalSection_evalOp_add (v w : M)
-    (U : (Opens ↥(projectiveSpaceOfModule k M))ᵒᵖ) :
-    (tautologicalSection k M (v + w)).eval U =
-      (tautologicalSection k M v).eval U + (tautologicalSection k M w).eval U := by
-  have h : degreeSection (symmetricGrading k M) 1 (ιOne k M (v + w)) =
-      degreeSection (symmetricGrading k M) 1 (ιOne k M v) +
-        degreeSection (symmetricGrading k M) 1 (ιOne k M w) := by
-    rw [show ιOne k M (v + w) = ιOne k M v + ιOne k M w from
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp_add (v w : M)
+    (U : (Opens ↥(Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M))ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M (v + w)).eval U =
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v).eval U + (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M w).eval U := by
+  have h : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) 1 (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M (v + w)) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) 1 (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M v) +
+        Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) 1 (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M w) := by
+    rw [show Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M (v + w) = Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M v + Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M w from
       Subtype.ext (map_add (SymmetricAlgebra.ι k M) v w)]
-    exact degreeSection_add k M 1 _ _
-  rw [tautologicalSection_evalOp, tautologicalSection_evalOp, tautologicalSection_evalOp, h]
+    exact Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.degreeSection_add k M 1 _ _
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp, h]
   exact map_add _ _ _
 
 /-- **The value of the tautological section over an open scales by the function `r / 1` when the
 vector is scaled by `r`.** -/
-public theorem tautologicalSection_evalOp_smul (r : k) (v : M)
-    (U : (Opens ↥(projectiveSpaceOfModule k M))ᵒᵖ) :
-    (tautologicalSection k M (r • v)).eval U =
-      scalarFunction k M r U • (tautologicalSection k M v).eval U := by
-  have h : degreeSection (symmetricGrading k M) 1 (ιOne k M (r • v)) =
-      degreeZeroRingToGlobalSections (symmetricGrading k M) (scalarUnit k M r) •
-        degreeSection (symmetricGrading k M) 1 (ιOne k M v) := by
-    rw [show ιOne k M (r • v) = r • ιOne k M v from
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp_smul (r : k) (v : M)
+    (U : (Opens ↥(Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M))ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M (r • v)).eval U =
+      Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarFunction k M r U • (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v).eval U := by
+  have h : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) 1 (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M (r • v)) =
+      degreeZeroRingToGlobalSections (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarUnit k M r) •
+        Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) 1 (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M v) := by
+    rw [show Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M (r • v) = r • Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M v from
       Subtype.ext (map_smul (SymmetricAlgebra.ι k M) r v)]
-    exact degreeSection_smul k M 1 r _
-  rw [tautologicalSection_evalOp, tautologicalSection_evalOp, h]
+    exact Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.degreeSection_smul k M 1 r _
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp, h]
   exact LinearMap.map_smulₛₗ _ _ _
 
 /-- **The tautological section of the zero vector vanishes over every open.** -/
-public theorem tautologicalSection_evalOp_zero
-    (U : (Opens ↥(projectiveSpaceOfModule k M))ᵒᵖ) :
-    (tautologicalSection k M (0 : M)).eval U = 0 := by
-  have h : degreeSection (symmetricGrading k M) 1 (ιOne k M 0) = 0 := by
-    rw [show ιOne k M (0 : M) = 0 from Subtype.ext (map_zero (SymmetricAlgebra.ι k M))]
-    exact degreeSection_zero k M 1
-  rw [tautologicalSection_evalOp, h]
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp_zero
+    (U : (Opens ↥(Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M))ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M (0 : M)).eval U = 0 := by
+  have h : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.symmetricGrading k M) 1 (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M 0) = 0 := by
+    rw [show Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ιOne k M (0 : M) = 0 from Subtype.ext (map_zero (SymmetricAlgebra.ι k M))]
+    exact Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.degreeSection_zero k M 1
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp, h]
   exact map_zero _
 
 /-! ### The pullback of the tautological section along a morphism of schemes -/
@@ -237,87 +237,87 @@ variable {T : Scheme.{u}}
 
 /-- The pullback along a morphism of schemes `f : T ⟶ 𝐏(M)` of the tautological section of
 `𝒪(1)` attached to a vector. -/
-public def pullbackTautSection (f : T ⟶ projectiveSpaceOfModule k M) (v : M) :
-    ((Scheme.Modules.pullback f).obj (tautologicalModule k M)).sections :=
-  Stacks.SheafOfModules.modulePullbackSection f.toLRSHom (tautologicalModule k M)
-    (tautologicalSection k M v)
+public def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection (f : T ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M) (v : M) :
+    ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M)).sections :=
+  Stacks.SheafOfModules.modulePullbackSection f.toLRSHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M)
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v)
 
 /-- The pullback along `f` of the function `r / 1`, restricted to an open of `T`. -/
-public def pullbackScalarFunction (f : T ⟶ projectiveSpaceOfModule k M) (r : k)
+public def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackScalarFunction (f : T ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M) (r : k)
     (U : (Opens ↥T)ᵒᵖ) : T.ringCatSheaf.obj.obj U :=
   (T.ringCatSheaf.obj.map (homOfLE (le_top (a := U.unop))).op).hom
-    (Stacks.RingedSpace.sharp f.toLRSHom.toShHom (op ⊤) (scalarGlobalFunction k M r))
+    (Stacks.RingedSpace.sharp f.toLRSHom.toShHom (op ⊤) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarGlobalFunction k M r))
 
 /-- The value of a pulled-back tautological section over an open is the restriction of the image
 of the global value of the section under the unit of `f^* ⊣ f_*`. -/
-public theorem pullbackTautSection_eval (f : T ⟶ projectiveSpaceOfModule k M) (v : M)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval (f : T ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M) (v : M)
     (U : (Opens ↥T)ᵒᵖ) :
-    (pullbackTautSection k M f v).eval U =
-      ((Scheme.Modules.pullback f).obj (tautologicalModule k M)).val.restrictₛₗ
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f v).eval U =
+      ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M)).val.restrictₛₗ
         (homOfLE (le_top (a := U.unop))).op
-        (Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (tautologicalModule k M) (op ⊤)
-          ((tautologicalSection k M v).eval (op ⊤))) := rfl
+        (Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (op ⊤)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v).eval (op ⊤))) := rfl
 
 /-- **The value of a pulled-back tautological section over an open is additive in the
 vector.** -/
-public theorem pullbackTautSection_eval_add (f : T ⟶ projectiveSpaceOfModule k M) (v w : M)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval_add (f : T ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M) (v w : M)
     (U : (Opens ↥T)ᵒᵖ) :
-    (pullbackTautSection k M f (v + w)).eval U =
-      (pullbackTautSection k M f v).eval U + (pullbackTautSection k M f w).eval U := by
-  have h : Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (tautologicalModule k M) (op ⊤)
-        ((tautologicalSection k M (v + w)).eval (op ⊤)) =
-      Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (tautologicalModule k M) (op ⊤)
-          ((tautologicalSection k M v).eval (op ⊤)) +
-        Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (tautologicalModule k M) (op ⊤)
-          ((tautologicalSection k M w).eval (op ⊤)) := by
-    rw [tautologicalSection_evalOp_add k M v w (op ⊤)]
-    exact Stacks.RingedSpace.pullbackUnit_add f.toLRSHom.toShHom (tautologicalModule k M)
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f (v + w)).eval U =
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f v).eval U + (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f w).eval U := by
+  have h : Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (op ⊤)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M (v + w)).eval (op ⊤)) =
+      Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (op ⊤)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v).eval (op ⊤)) +
+        Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (op ⊤)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M w).eval (op ⊤)) := by
+    rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp_add k M v w (op ⊤)]
+    exact Stacks.RingedSpace.pullbackUnit_add f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M)
       (op ⊤) _ _
-  rw [pullbackTautSection_eval, pullbackTautSection_eval, pullbackTautSection_eval, h]
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval, h]
   exact map_add _ _ _
 
 /-- **The value of a pulled-back tautological section over an open scales by the pulled-back
 function `r / 1` when the vector is scaled by `r`.** -/
-public theorem pullbackTautSection_eval_smul (f : T ⟶ projectiveSpaceOfModule k M) (r : k)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval_smul (f : T ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M) (r : k)
     (v : M) (U : (Opens ↥T)ᵒᵖ) :
-    (pullbackTautSection k M f (r • v)).eval U =
-      pullbackScalarFunction k M f r U • (pullbackTautSection k M f v).eval U := by
-  have h : Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (tautologicalModule k M) (op ⊤)
-        ((tautologicalSection k M (r • v)).eval (op ⊤)) =
-      Stacks.RingedSpace.sharp f.toLRSHom.toShHom (op ⊤) (scalarGlobalFunction k M r) •
-        Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (tautologicalModule k M) (op ⊤)
-          ((tautologicalSection k M v).eval (op ⊤)) := by
-    rw [tautologicalSection_evalOp_smul k M r v (op ⊤)]
-    exact Stacks.RingedSpace.pullbackUnit_smul f.toLRSHom.toShHom (tautologicalModule k M)
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f (r • v)).eval U =
+      Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackScalarFunction k M f r U • (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f v).eval U := by
+  have h : Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (op ⊤)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M (r • v)).eval (op ⊤)) =
+      Stacks.RingedSpace.sharp f.toLRSHom.toShHom (op ⊤) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.scalarGlobalFunction k M r) •
+        Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (op ⊤)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v).eval (op ⊤)) := by
+    rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp_smul k M r v (op ⊤)]
+    exact Stacks.RingedSpace.pullbackUnit_smul f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M)
       (op ⊤) _ _
-  rw [pullbackTautSection_eval, pullbackTautSection_eval, h]
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval, h]
   exact LinearMap.map_smulₛₗ _ _ _
 
 /-- **A pulled-back tautological section of the zero vector vanishes over every open.** -/
-public theorem pullbackTautSection_eval_zero (f : T ⟶ projectiveSpaceOfModule k M)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval_zero (f : T ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M)
     (U : (Opens ↥T)ᵒᵖ) :
-    (pullbackTautSection k M f (0 : M)).eval U = 0 := by
-  have h : Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (tautologicalModule k M) (op ⊤)
-      ((tautologicalSection k M (0 : M)).eval (op ⊤)) = 0 := by
-    rw [tautologicalSection_evalOp_zero k M (op ⊤)]
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f (0 : M)).eval U = 0 := by
+  have h : Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (op ⊤)
+      ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M (0 : M)).eval (op ⊤)) = 0 := by
+    rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection_evalOp_zero k M (op ⊤)]
     exact map_zero _
-  rw [pullbackTautSection_eval, h]
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection_eval, h]
   exact map_zero _
 
 /-- **The nonvanishing locus of a pulled-back tautological section is the preimage of the
 nonvanishing locus** of the tautological section ([Stacks, Tag 0H78]). -/
-public theorem nonvanishingLocus_pullbackTautSection (f : T ⟶ projectiveSpaceOfModule k M)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.nonvanishingLocus_pullbackTautSection (f : T ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M)
     (v : M) :
     Stacks.SheafOfModules.nonvanishingLocus (X := T.toRingedSpace)
-        ((Scheme.Modules.pullback f).obj (tautologicalModule k M))
-        (pullbackTautSection k M f v) =
+        ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M))
+        (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pullbackTautSection k M f v) =
       f.base ⁻¹' Stacks.SheafOfModules.nonvanishingLocus
-        (X := (projectiveSpaceOfModule k M).toRingedSpace)
-        (tautologicalModule k M) (tautologicalSection k M v) := by
-  have hinv := isInvertible_tautologicalModule k M
+        (X := (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k M).toRingedSpace)
+        (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v) := by
+  have hinv := Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isInvertible_tautologicalModule k M
   exact (congrArg (fun U : T.Opens => (U : Set T))
-    (Stacks.SheafOfModules.preimage_nonvanishingOpen f (tautologicalModule k M)
-      (tautologicalSection k M v))).symm
+    (Stacks.SheafOfModules.preimage_nonvanishingOpen f (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalModule k M)
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.tautologicalSection k M v))).symm
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 

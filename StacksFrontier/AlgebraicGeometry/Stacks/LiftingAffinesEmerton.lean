@@ -43,9 +43,10 @@ that to the gerbe and band properties of `𝒞`.
 * [Stacks Project, Tag 0CK0](https://stacks.math.columbia.edu/tag/0CK0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Bicategory
 
@@ -64,10 +65,11 @@ theorem nonempty_isTwoFibreProduct_of_fst_eq {ℬ : Type*} [Bicategory ℬ] {X Y
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace AlgebraicStacks
 
@@ -110,9 +112,9 @@ theorem exists_lift_of_fiber_final (hW : Space.IsAffineSpace B S hS W.obj)
       (x' : (algebraicSpaceStackFunctor B S hS).obj W' ⟶ 𝒳')
       (α : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'),
       AlgebraicStacks.IsSmooth B S hS x' ∧
-        Nonempty (IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x')) ∧
+            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x')) ∧
         Space.IsAffineSpace B S hS W'.obj := by
   obtain ⟨ζ, hζ⟩ := ξ
   have hthick := isThickeningHom_inclusion ζ
@@ -125,7 +127,7 @@ theorem exists_lift_of_fiber_final (hW : Space.IsAffineSpace B S hS W.obj)
     exact (congrArg (· ≫ x) ((algebraicSpaceStackFunctor B S hS).map_id W)).trans
       (Category.id_comp x)
   refine ⟨ambient, inclusion, ambientMap, eqToIso (congrArg (· ≫ ι) hid.symm) ≪≫ comm, hsm,
-    nonempty_isTwoFibreProduct_of_fst_eq hid comm htw, ?_⟩
+    CategoryTheory.Bicategory.nonempty_isTwoFibreProduct_of_fst_eq hid comm htw, ?_⟩
   exact Space.isAffineSpace_of_isClosedImmersion_of_isSurjective_of_isAffineSpace B S hS
     inclusion.hom W.property ambient.property hthick.isClosedImmersion
     hthick.surjective_pointsMap hW
@@ -137,12 +139,12 @@ positive-degree Čech cohomology vanishes on finite affine covering families of 
 charts (which holds for the quasi-coherent band of Stacks 0CKG), then for `W` affine there is a
 cartesian square as in Stacks 0CKI with `x'` smooth and `W'` affine. -/
 theorem exists_lift_of_isGerbe_of_cechVanishing (hW : Space.IsAffineSpace B S hS W.obj)
-    (hst : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsStack
-      (Space.SpacesEtale.topology B S hS W))
-    (hne : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyNonempty
-      (Space.SpacesEtale.topology B S hS W))
-    (hlc : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyConnected
-      (Space.SpacesEtale.topology B S hS W))
+    (hst : (CategoryTheory.Functor.IsStack (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)))
+    (hne : (CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)))
+    (hlc : (CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)))
     (hband : haveI : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsFibered :=
         isFiberedInGroupoids_proj.isFibered
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
@@ -151,7 +153,7 @@ theorem exists_lift_of_isGerbe_of_cechVanishing (hW : Space.IsAffineSpace B S hS
         (θ : ∀ (U : Space.SpacesEtale B S hS W)
           (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
           (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-            (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf y y ⋙
+            (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y y) ⋙
               uliftFunctor.{u + 1, u + 1}),
         ((∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -162,19 +164,19 @@ theorem exists_lift_of_isGerbe_of_cechVanishing (hW : Space.IsAffineSpace B S hS
               (y z : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (φ : y ⟶ z)
               (g : Over U) (a : 𝒢.obj.obj (op g.left)),
             ((θ U z).hom.app (op g) a).down =
-              Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-                ((θ U y).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom) ∧
+              CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+                ((θ U y).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom) ∧
           ∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
             (a : 𝒢.obj.obj (op g.left)),
             ((θ U y).hom.app (op g) a).down =
-              (Functor.pullbackFiberIdIso
-                  ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y g.hom)).inv ≫
-                ((θ g.left ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                    g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-                  (Functor.pullbackFiberIdIso
-                    ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                      g.hom)).hom) ∧
+              (CategoryTheory.Functor.pullbackFiberIdIso
+                  ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y g.hom))).inv ≫
+                ((θ g.left ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                    g.hom))).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
+                  (CategoryTheory.Functor.pullbackFiberIdIso
+                    ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                      g.hom))).hom) ∧
         Space.SpacesEtale.CechVanishing
           ((sheafCompose (Space.SpacesEtale.topology B S hS W)
             commGroupAddCommGroupEquivalence.{u + 1}.functor).obj 𝒢)) :
@@ -182,9 +184,9 @@ theorem exists_lift_of_isGerbe_of_cechVanishing (hW : Space.IsAffineSpace B S hS
       (x' : (algebraicSpaceStackFunctor B S hS).obj W' ⟶ 𝒳')
       (α : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'),
       AlgebraicStacks.IsSmooth B S hS x' ∧
-        Nonempty (IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x')) ∧
+            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x')) ∧
         Space.IsAffineSpace B S hS W'.obj := by
   obtain ⟨𝒢, θ, hθ, hCech⟩ := hband
   obtain ⟨ξ⟩ := Space.SpacesEtale.nonempty_fiber_final_of_cechVanishing
@@ -198,12 +200,12 @@ band `𝒢` of the gerbe in the sense of Stacks 0CJY which is a quasi-coherent `
 whose restriction to the small étale site of `W` (Stacks 03G1) is the underlying abelian sheaf of
 a quasi-coherent `𝒪_W`-module. -/
 theorem exists_lift_of_isGerbe_of_isQuasicoherent (hW : Space.IsAffineSpace B S hS W.obj)
-    (hst : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsStack
-      (Space.SpacesEtale.topology B S hS W))
-    (hne : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyNonempty
-      (Space.SpacesEtale.topology B S hS W))
-    (hlc : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyConnected
-      (Space.SpacesEtale.topology B S hS W))
+    (hst : (CategoryTheory.Functor.IsStack (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)))
+    (hne : (CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)))
+    (hlc : (CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)))
     (hband : haveI : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsFibered :=
         isFiberedInGroupoids_proj.isFibered
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
@@ -212,7 +214,7 @@ theorem exists_lift_of_isGerbe_of_isQuasicoherent (hW : Space.IsAffineSpace B S 
         (θ : ∀ (U : Space.SpacesEtale B S hS W)
           (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
           (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-            (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf y y ⋙
+            (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y y) ⋙
               uliftFunctor.{u + 1, u + 1}),
         (∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -223,21 +225,21 @@ theorem exists_lift_of_isGerbe_of_isQuasicoherent (hW : Space.IsAffineSpace B S 
               (y z : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (φ : y ⟶ z)
               (g : Over U) (a : 𝒢.obj.obj (op g.left)),
             ((θ U z).hom.app (op g) a).down =
-              Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-                ((θ U y).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom) ∧
+              CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+                ((θ U y).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom) ∧
           (∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
             (a : 𝒢.obj.obj (op g.left)),
             ((θ U y).hom.app (op g) a).down =
-              (Functor.pullbackFiberIdIso
-                  ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y g.hom)).inv ≫
-                ((θ g.left ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                    g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-                  (Functor.pullbackFiberIdIso
-                    ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                      g.hom)).hom) ∧
+              (CategoryTheory.Functor.pullbackFiberIdIso
+                  ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y g.hom))).inv ≫
+                ((θ g.left ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                    g.hom))).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
+                  (CategoryTheory.Functor.pullbackFiberIdIso
+                    ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                      g.hom))).hom) ∧
           ∃ M : SheafOfModules.{u + 1} (Space.structureRingSheaf B S hS W),
-            M.IsQuasicoherentOnSite ∧
+            (SheafOfModules.IsQuasicoherentOnSite M) ∧
               Nonempty ((Space.spacesEtaleAbelianRestriction B S hS W).obj
                 ((sheafCompose _ commGroupAddCommGroupEquivalence.{u + 1}.functor).obj 𝒢) ≅
                 (SheafOfModules.toSheaf _).obj M)) :
@@ -245,9 +247,9 @@ theorem exists_lift_of_isGerbe_of_isQuasicoherent (hW : Space.IsAffineSpace B S 
       (x' : (algebraicSpaceStackFunctor B S hS).obj W' ⟶ 𝒳')
       (α : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'),
       AlgebraicStacks.IsSmooth B S hS x' ∧
-        Nonempty (IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x')) ∧
+            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x')) ∧
         Space.IsAffineSpace B S hS W'.obj := by
   obtain ⟨𝒢, θ, h₁, h₂, h₃, M, hM, ⟨e⟩⟩ := hband
   exact exists_lift_of_isGerbe_of_cechVanishing hW hst hne hlc
@@ -259,3 +261,4 @@ end EtaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

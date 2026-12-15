@@ -40,7 +40,8 @@ sheaves and carries no module structure on the nose.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -158,3 +159,4 @@ theorem isFlatOver_restrict_of_subset_flatLocus {X S : Scheme.{u}} (f : X ⟶ S)
   fun x => (isFlatOverAt_restrict_iff U.ι f F x).mpr (hU x.property)
 
 end AlgebraicGeometry
+end Stacks

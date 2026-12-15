@@ -73,15 +73,17 @@ surjectivity of `|X| → |Y|` by Stacks 03H5.
 * [Stacks Project, Tag 0ABY](https://stacks.math.columbia.edu/tag/0ABY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Morphism
 
@@ -108,7 +110,7 @@ theorem isDecentSpace_of_isDecent (hX : IsAlgebraicSpace B S hS X)
   set T := r.siteObject with hT
   set g : yoneda.obj T ⟶ Y := fieldMorphism B S hS Y r with hg
   have hTalg : IsAlgebraicSpace B S hS (yoneda.obj T) := isAlgebraicSpace_yoneda B S hS T
-  have hPalg : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f hTalg hX hY
   -- the two points lying over the same point of `Y` come from a point of `Spec k ×_Y X`
   have hcompat : pointsMap B S hS (yoneda.obj T) g
@@ -125,7 +127,7 @@ theorem isDecentSpace_of_isDecent (hX : IsAlgebraicSpace B S hS X)
     isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback g f) hrqc
   -- a representative of the point of the fibre product, pushed to `X`
   obtain ⟨s, hs, hsmono, hsqc⟩ := hfdecent T g w
-  refine ⟨FieldValuedPoint.map B S hS (pullback g f) (pullback.snd g f) s, ?_, ?_, ?_⟩
+  refine ⟨FieldValuedPoint.map B S hS (Limits.pullback g f) (pullback.snd g f) s, ?_, ?_, ?_⟩
   · rw [← pointsMap_class, hs]
     exact hwX
   · rw [fieldMorphism_map]
@@ -182,3 +184,4 @@ end Morphism
 end AlgebraicGeometry.Space
 
 end
+end Stacks

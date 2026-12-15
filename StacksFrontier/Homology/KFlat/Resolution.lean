@@ -21,6 +21,7 @@ public import StacksFrontier.Homology.KFlat.Triangle
 public import StacksFrontier.RingTheory.Flat.DirectLimit
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -73,13 +74,14 @@ distinguished triangle to which the two-out-of-three property of Stacks 06Y2 app
 * [The Stacks Project, Tag 0G6M](https://stacks.math.columbia.edu/tag/0G6M)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w x
 
 open Stacks.HomologyColimit
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-! ### K-flat resolutions (Stacks 06Y4) -/
 
@@ -126,7 +128,7 @@ quasi-isomorphism from a K-flat complex with flat terms. -/
 theorem exists_kFlat_resolution {R : Type u} [CommRing R]
     (M : CochainComplex (ModuleCat.{max u v} R) ℤ) :
     ∃ (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (f : K ⟶ M),
-      K.KFlat ∧
+      (KFlat K) ∧
         (∀ n : ℤ, Module.Flat R (K.X n)) ∧
         QuasiIso f ∧
         ∀ n : ℤ, Function.Surjective (f.f n).hom := by
@@ -165,12 +167,12 @@ theorem exists_kFlat_resolution {R : Type u} [CommRing R]
   have hQflat : ∀ n i, Module.Flat R ((Q n).X i) := fun n i => by
     let : Projective ((Q n).X i) := hflat n i
     infer_instance
-  have hkQ : ∀ n, (Q n).KFlat := by
+  have hkQ : ∀ n, (KFlat (Q n)) := by
     intro n
     let : (Q n).IsStrictlyLE (n : ℤ) := hle n
     let := hQflat n
     exact kFlat_of_flat (Q n) n
-  have hk : c.pt.KFlat := kFlat_colimit D hkQ
+  have hk : (KFlat c.pt) := kFlat_colimit D hkQ
   have hterms : ∀ i : ℤ, Module.Flat R (c.pt.X i) := by
     intro i
     have ht : Module.Flat R (colimit (D ⋙ HomologicalComplex.eval _ _ i) : ModuleCat R) :=
@@ -225,7 +227,7 @@ theorem exists_kFlat_representative {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
     (X : DerivedCategory (ModuleCat.{max u v} R)) :
     ∃ P : CochainComplex (ModuleCat.{max u v} R) ℤ,
-      P.KFlat ∧ Nonempty (DerivedCategory.Q.obj P ≅ X) := by
+      (KFlat P) ∧ Nonempty (DerivedCategory.Q.obj P ≅ X) := by
   obtain ⟨P, f, hP, -, hf, -⟩ :=
     exists_kFlat_resolution (DerivedCategory.Q.objPreimage X)
   have := hf
@@ -242,8 +244,8 @@ open Pretriangulated
 
 section Glue
 
-open _root_.CochainComplex
-open Category Preadditive HomologicalComplex Limits
+open _root_.CochainComplex _root_.Stacks.CochainComplex
+open Category Preadditive _root_.HomologicalComplex Limits
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -308,9 +310,9 @@ complex can be chosen with flat terms. -/
 @[stacks 0G6M]
 theorem exists_kFlat_factorization_up_to_homotopy
     {R : Type u} [CommRing R] {K L : CochainComplex (ModuleCat.{u} R) ℤ} (a : K ⟶ L)
-    (hK : K.KFlat) :
+    (hK : (KFlat K)) :
     ∃ (N : CochainComplex (ModuleCat.{u} R) ℤ) (b : K ⟶ N) (c : N ⟶ L),
-      N.KFlat ∧
+      (KFlat N) ∧
         QuasiIso c ∧
         Nonempty (Homotopy a (b ≫ c)) ∧
         ((∀ n : ℤ, Module.Flat R (K.X n)) → ∀ n : ℤ, Module.Flat R (N.X n)) := by
@@ -337,3 +339,4 @@ end Factorization
 end CochainComplex.KFlat
 
 end
+end Stacks

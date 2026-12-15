@@ -773,9 +773,9 @@ add_to_ega "II 6.4.1" "partial" Matrix.charpoly_mulVecLin
 add_to_ega "II 6.4.1" "σ_n(u) = det u" Matrix.det_eq_sign_charpoly_coeff
 add_to_ega "II 6.4.1" "σ_1(u) = Tr u" Matrix.trace_eq_neg_charpoly_coeff
 add_to_ega "II 6.4.1" "σ_1(u) = Tr u" Matrix.trace_eq_neg_charpoly_nextCoeff
-add_to_ega "II 6.4.1" "more general" Polynomial.Monic.nextCoeff_det_polyTomatrix
+add_to_ega "II 6.4.1" "more general" Stacks.Polynomial.Monic.nextCoeff_det_polyTomatrix
 add_to_ega "II 6.4.1" "more general" Polynomial.coeff_det_X_add_C_card
-add_to_ega "II 6.4.1" "more general" Polynomial.coeff_det_polyTomatrix_natDegree_prod_card
+add_to_ega "II 6.4.1" "more general" Stacks.Polynomial.coeff_det_polyTomatrix_natDegree_prod_card
 add_to_ega "II 6.4.1" "more general" Polynomial.leadingCoeff_det_X_one_add_C
 add_to_ega "II 6.4.2" "partial" LinearMap.aeval_self_charpoly
 add_to_ega "II 6.4.2" LinearMap.baseChange
@@ -892,7 +892,7 @@ add_to_ega "II 6.5.1" "special case" Algebra.lmul
 add_to_ega "II 6.5.1" "special case" Algebra.lsmul
 add_to_ega "II 6.5.1" "special case" Algebra.norm
 add_to_ega "II 6.5.1" "special case" Algebra.norm_apply
-add_to_ega "II 6.5.1" "special case" Algebra.rmul
+add_to_ega "II 6.5.1" "special case" Stacks.Algebra.rmul
 add_to_ega "II 6.5.1" "special case" AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
 add_to_ega "II 6.5.1" "special case" IsArtinianRing.equivPi
 add_to_ega "II 6.5.1" "special case" IsArtinianRing.quotNilradicalEquivPi

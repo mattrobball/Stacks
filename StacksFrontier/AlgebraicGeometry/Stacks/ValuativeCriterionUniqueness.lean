@@ -39,9 +39,10 @@ or a setoid with exactly one isomorphism class.
   exactly when a diagonal 1-morphism exists.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
 
@@ -121,7 +122,7 @@ theorem valuativeCriterionUniqueness_comp
       (D.γ ≫ (α_ D.x f.hom g.hom).inv) → ValuativeDiagram B S hS 𝒳 𝒴 f :=
     fun q => { D with y := q.a, γ := q.α }
   let p := CategoryTheory.DottedArrow.compose D.x D.j f.hom g.hom D.y D.γ
-  have hp : p.IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) :=
     CategoryTheory.DottedArrow.compose_isFiberedInGroupoids D.x D.j f.hom g.hom D.y D.γ
   have hfibre : ∀ q : CategoryTheory.DottedArrow (D.x ≫ f.hom) D.j g.hom D.y
       (D.γ ≫ (α_ D.x f.hom g.hom).inv),
@@ -203,3 +204,4 @@ theorem nonempty_dottedArrow_iff_exists_diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

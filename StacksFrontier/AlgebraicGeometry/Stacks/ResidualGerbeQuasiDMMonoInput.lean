@@ -39,15 +39,17 @@ place of the final object; it is
 * [Stacks Project, Tag 06UI](https://stacks.math.columbia.edu/tag/06UI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -62,7 +64,7 @@ its space of points is discrete and it is reasonable, `f` is locally of finite t
 monomorphism into a locally Artinian scheme, hence locally quasi-finite (**Stacks 0463**), and the
 composite is locally quasi-finite (**Stacks 03XK**). -/
 theorem isLocallyQuasiFinite_comp_of_mono_to_field {k : Type u} [Field k]
-    {K : BigFppfOver B S hS} (eK : (BigFppfOver.toScheme B S hS).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B S hS} (eK : (BigFppfOver.toScheme B S hS).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) [Mono f]
     (q : Y ⟶ yoneda.obj K) (hq : IsLocallyQuasiFinite B S hS q) :
@@ -74,10 +76,10 @@ theorem isLocallyQuasiFinite_comp_of_mono_to_field {k : Type u} [Field k]
   -- `Y` is a scheme whose underlying scheme is locally Artinian
   have : Y.IsRepresentable := isRepresentable_of_isLocallyQuasiFinite_to_field B S hS eK hY q hq
   let gY : Y.reprX ⟶ K := yoneda.preimage (Y.reprW.hom ≫ q)
-  have : LocallyQuasiFinite (T.map gY) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (T.map gY) :=
     (prop_toScheme_map_of_holdsOnEveryEtaleChart B S hS hq Y.reprW.hom
       (presheaf_etale_of_iso B S hS Y.reprW) (t := gY) (yoneda.map_preimage _)).2
-  have : IsLocallyArtinian (T.obj Y.reprX) := .of_locallyQuasiFinite (T.map gY ≫ eK.hom)
+  have : AlgebraicGeometry.IsLocallyArtinian (T.obj Y.reprX) := .of_locallyQuasiFinite (T.map gY ≫ eK.hom)
   -- `X` is a scheme: its point space is discrete and it is reasonable
   have := discreteTopology_points_of_isLocallyQuasiFinite B S hS hY hK q hq
   have hdiscX : DiscreteTopology (points B S hS X) :=
@@ -113,8 +115,9 @@ theorem isLocallyQuasiFinite_comp_of_mono_to_field {k : Type u} [Field k]
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The input `AlgebraicGeometry.Stack.MonoLocallyQuasiFiniteOverField`, proved.** It is
 **Stacks 06S1** over the field object of a `AlgebraicGeometry.Stack.FieldSpectrum`,
@@ -135,7 +138,7 @@ Stacks 06S1 input supplied by `AlgebraicGeometry.Stack.monoLocallyQuasiFiniteOve
 argument `hpresentation` is stated in the shape of the theorem that proves it,
 `hasQuasiDMPresentation_of_isAbsolutelyQuasiDM`. -/
 theorem exists_isResidualGerbeAt_of_isAbsolutelyQuasiDM_of_hasQuasiDMPresentation
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hpresentation : ∀ (𝒳 : AlgebraicStacks.{u, w} B S hS),
       AlgebraicStacks.IsAbsolutelyQuasiDM B S hS hZ 𝒳 → HasQuasiDMPresentation.{u, w} B S hS 𝒳)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -148,3 +151,4 @@ theorem exists_isResidualGerbeAt_of_isAbsolutelyQuasiDM_of_hasQuasiDMPresentatio
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

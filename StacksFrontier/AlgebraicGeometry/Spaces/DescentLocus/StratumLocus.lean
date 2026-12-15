@@ -34,6 +34,7 @@ constructible.
   étale locally constructible.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -42,17 +43,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 open BottomRankLocus
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Base change of the hypotheses on `f` -/
 
@@ -239,10 +241,10 @@ abbrev stratumCounit :
 
 /-- **The locus `C = |f₀|(Supp Coker φ)`** in `|Y₀|`. -/
 def stratumLocus : Set (points B S hS Y₀.obj) :=
-  pointsMap B S hS (pullback f q).obj (pullback.snd f q).hom ''
-    supportOfSheaf B S hS (pullback f q).obj ((SheafOfModules.toSheaf _).obj
-      (cokernel (stratumCounit f E q) : Modules.{u, u} B S hS (pullback f q).obj
-          (pullback f q).property))
+  pointsMap B S hS (Limits.pullback f q).obj (pullback.snd f q).hom ''
+    supportOfSheaf B S hS (Limits.pullback f q).obj ((SheafOfModules.toSheaf _).obj
+      (cokernel (stratumCounit f E q) : Modules.{u, u} B S hS (Limits.pullback f q).obj
+          (Limits.pullback f q).property))
 
 variable (hP : IsProper B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
   (hE : SheafOfModules.IsFiniteLocallyFree E)
@@ -355,3 +357,4 @@ end Derived
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

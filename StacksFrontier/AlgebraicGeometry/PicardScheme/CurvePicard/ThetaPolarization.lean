@@ -37,8 +37,8 @@ nonempty open of `J`, so its difference set is `J(k)`: these are the hypotheses 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -50,11 +50,11 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k]
 
@@ -63,11 +63,11 @@ attribute [local instance] isAbelianVariety_jacobian
 /-! ### The universal class and the theta family -/
 
 /-- The Jacobian as an object of the site. -/
-abbrev jacObj : BigFppfOver B (Spec (.of k)) hk := picardSchemeDegreeComponent B hX hk f σ hσ 0
+abbrev jacObj : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk := picardSchemeDegreeComponent B hX hk f σ hσ 0
 
 /-- The morphism of test schemes to the base point `C^0`. -/
-abbrev toPointObj (T : BigFppfOver B (Spec (.of k)) hk) : T ⟶ powerObj B hX hk f 0 :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage
+abbrev toPointObj (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) : T ⟶ powerObj B hX hk f 0 :=
+  (AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage
     (toUnit ((Over.post (X := B.obj hk) B.inclusion).obj T))
 
 /-- **The universal class** on `X ×_k J`: its classifying map is the identity of `J`. -/
@@ -88,19 +88,19 @@ theorem classifyingMap_jacUniversalClass :
   (exists_classifyingMap_eq B hX hk f σ hσ (jacObj B hX hk f σ hσ) (𝟙 _)).choose_spec.choose_spec
 
 /-- The constant family `{c₀} × T` on `X ×_k T`. -/
-abbrev pointFamily (T : BigFppfOver B (Spec (.of k)) hk) : picardAt B hX hk f T :=
+abbrev pointFamily (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) : picardAt B hX hk f T :=
   picardMap B hX hk f (toPointObj B hX hk f T) (pointP B hX hk f σ hσ)
 
 /-- **The theta family** `θ = -ξ + (g - 1)[c₀]` on `X ×_k J`. -/
 abbrev thetaFamily : picardAt B hX hk f (jacObj B hX hk f σ hσ) :=
   -jacUniversalClass B hX hk f σ hσ +
-    ((genus (B.inclusion.map f) : ℤ) - 1) • pointFamily B hX hk f σ hσ (jacObj B hX hk f σ hσ)
+    ((AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) - 1) • pointFamily B hX hk f σ hσ (jacObj B hX hk f σ hσ)
 
 /-! ### Fibre degrees -/
 
 /-- The fibre degree, as an additive map on classes. -/
-def fibreDegreeHom (T : BigFppfOver B (Spec (.of k)) hk)
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : picardAt B hX hk f T →+ ℤ :=
+def fibreDegreeHom (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : picardAt B hX hk f T →+ ℤ :=
   AddMonoidHom.mk' (fun x => curveFibreDegree B hX hk f σ hσ T (toPicardFunctorHom B hX hk f T x) t)
     fun x y => by
       simp only [curveFibreDegree]
@@ -109,8 +109,8 @@ def fibreDegreeHom (T : BigFppfOver B (Spec (.of k)) hk)
 omit [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- The fibre degree of the pullback of a class along `g : T' ⟶ T` at `t` is the fibre degree of
 the class at the image of `t`. -/
-theorem fibreDegree_picardMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
-    (x : picardAt B hX hk f T) (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T') :
+theorem fibreDegree_picardMap {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
+    (x : picardAt B hX hk f T) (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T') :
     curveFibreDegree B hX hk f σ hσ T'
         (toPicardFunctorHom B hX hk f T' (picardMap B hX hk f g x)) t =
       curveFibreDegree B hX hk f σ hσ T (toPicardFunctorHom B hX hk f T x)
@@ -122,7 +122,7 @@ theorem fibreDegree_picardMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' �
 
 omit [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- The point class has fibre degree one. -/
-theorem fibreDegree_pointP (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+theorem fibreDegree_pointP (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
     (powerObj B hX hk f 0)) :
     curveFibreDegree B hX hk f σ hσ _ (toPicardFunctorHom B hX hk f _ (pointP B hX hk f σ hσ)) t =
       1 := by
@@ -132,10 +132,10 @@ theorem fibreDegree_pointP (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj
 
 omit [IsAlgClosed k] in
 /-- **The theta family has fibre degree `g - 1`.** -/
-theorem fibreDegree_thetaFamily (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+theorem fibreDegree_thetaFamily (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
     (jacObj B hX hk f σ hσ)) :
     fibreDegreeHom B hX hk f σ hσ _ t (thetaFamily B hX hk f σ hσ) =
-      (genus (B.inclusion.map f) : ℤ) - 1 := by
+      (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) - 1 := by
   simp only [thetaFamily, map_add, map_neg, map_zsmul]
   have h0 : fibreDegreeHom B hX hk f σ hσ _ t (jacUniversalClass B hX hk f σ hσ) = 0 :=
     hasDegreeZero_jacUniversalClass B hX hk f σ hσ t
@@ -147,13 +147,13 @@ theorem fibreDegree_thetaFamily (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).
 
 omit [IsAlgClosed k] in
 /-- **The theta family has fibre Euler characteristic zero**: `h⁰ = h¹` on every fibre. -/
-theorem finrank_fibreCohomology_thetaFamily (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+theorem finrank_fibreCohomology_thetaFamily (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
     (jacObj B hX hk f σ hσ)) :
-    Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+    Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
         (jacObj B hX hk f σ hσ)).residueField t)
         (fibreCohomology (baseChangeProj B hX hk f _) (Stacks.PicardCurve.rep
           (thetaFamily B hX hk f σ hσ)) t 0) =
-      Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+      Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
         (jacObj B hX hk f σ hσ)).residueField t)
         (fibreCohomology (baseChangeProj B hX hk f _) (Stacks.PicardCurve.rep
           (thetaFamily B hX hk f σ hσ)) t 1) := by
@@ -163,7 +163,7 @@ theorem finrank_fibreCohomology_thetaFamily (t : (BigFppfOver.toScheme B (Spec (
   change fibreEuler B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) _
       (toPicardFunctorHom B hX hk f _ (thetaFamily B hX hk f σ hσ)) t -
     fibreEuler B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) _ 0 t =
-      (genus (B.inclusion.map f) : ℤ) - 1 at hd
+      (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) - 1 at hd
   rw [he] at hd
   have hE : fibreEuler B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) _
       (toPicardFunctorHom B hX hk f _ (thetaFamily B hX hk f σ hσ)) t = 0 := by omega
@@ -192,8 +192,8 @@ abbrev fromCurve : X ⟶ (curveOver B hX hk f ⊗ power (curveOver B hX hk f) 0)
 abbrev classOnX (w : picardAt B hX hk f (powerObj B hX hk f 0)) : Stacks.Picard.ofScheme X :=
   Stacks.Picard.schemePullbackClass (fromCurve B hX hk f) w
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- The base change of `X ⟶ C^0`, followed by the projection `C^1 ⟶ X`, is the first projection
 `X ×_k X ⟶ X`. -/
@@ -205,8 +205,8 @@ theorem baseChangeMap_curveToPoint_fst :
   rw [baseChangeMap, pullback.lift_fst, Category.comp_id]
   rfl
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- The base change of `X ⟶ C^0` is the first projection `X ×_k X ⟶ X` followed by the
 isomorphism `X ⟶ C^1`. -/
@@ -215,8 +215,8 @@ theorem baseChangeMap_curveToPoint :
       pullback.fst (B.inclusion.map f) (B.inclusion.map f) ≫ fromCurve B hX hk f := by
   rw [← baseChangeMap_curveToPoint_fst, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- **Pulling a class on `C^1` back to `X ×_k X` along `X ⟶ C^0`** is pulling back its
 reading on `X` along the first projection. -/
@@ -226,8 +226,8 @@ theorem picardMap_curveToPoint (w : picardAt B hX hk f (powerObj B hX hk f 0)) :
         (classOnX B hX hk f w) := by
   rw [picardMap, baseChangeMap_curveToPoint, ← Stacks.Picard.schemePullbackClass_comp]
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- The square formed by `X ⟶ C^1`, the structure maps of `X` and `C^1` over `k`, and the
 identity of `Spec k` is a pullback. -/
@@ -252,22 +252,22 @@ theorem isPullback_fromCurve :
   rw [h3] at h2
   exact h2.trans (Category.comp_id _).symm
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- **Normalized classes on `C^1` give normalized modules on `X`**, fibre by fibre. -/
 theorem finrank_fibreCohomology_classOnX (w : picardAt B hX hk f (powerObj B hX hk f 0))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (powerObj B hX hk f 0)) (n : ℕ) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (powerObj B hX hk f 0)) (n : ℕ) :
     Module.finrank ((Spec (.of k)).residueField t)
         (fibreCohomology (B.inclusion.map f) (Stacks.PicardCurve.rep (classOnX B hX hk f w)) t n) =
-      Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+      Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
           (powerObj B hX hk f 0)).residueField t)
         (fibreCohomology (baseChangeProj B hX hk f (powerObj B hX hk f 0))
           (Stacks.PicardCurve.rep w) t n) := by
   obtain ⟨e⟩ := Stacks.PicardCurve.nonempty_rep_schemePullbackClass_iso (fromCurve B hX hk f) w
   exact finrank_fibreCohomology_eq_of_isPullback _ _ _ _ _ (isPullback_fromCurve B hX hk f) _ e t n
 
-omit [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- **The point class pulled back to `X ×_k X` is the constant family `{c₀} × X`.** -/
 theorem picardMap_curveToPoint_pointP :
@@ -317,7 +317,7 @@ abbrev ajSub (x : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ h�
 /-- `aj - x` as a morphism of test schemes. -/
 abbrev ajSubObj (x : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X) :
     curveObj B hX hk f ⟶ jacObj B hX hk f σ hσ :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage (ajSub B hX hk f σ hσ x)
+  (AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage (ajSub B hX hk f σ hσ x)
 
 end Theta
 
@@ -326,7 +326,7 @@ theorem ajSubObj_comp_toPointObj
     (x : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X) :
     ajSubObj B hX hk f σ hσ x ≫ toPointObj B hX hk f (jacObj B hX hk f σ hσ) =
       curveToPoint B hX hk f :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).map_injective
+  (AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).map_injective
     (Subsingleton.elim (α := _ ⟶ 𝟙_ (Over (Spec (.of k)))) _ _)
 
 /-- The diagonal class `[Δ]` on `X ×_k X`. -/
@@ -347,7 +347,7 @@ theorem exists_picardMap_thetaFamily_sub
       Stacks.Picard.schemePullbackClass (baseChangeProj B hX hk f (curveObj B hX hk f)) n =
         picardMap B hX hk f (ajSubObj B hX hk f σ hσ x) (thetaFamily B hX hk f σ hσ) -
           (picardMap B hX hk f (curveToPoint B hX hk f)
-              (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) -
+              (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) -
             diagCurveP B hX hk f) := by
   have hξ := hasDegreeZero_jacUniversalClass B hX hk f σ hσ
   have hP := hasDegreeZero_picardMap B hX hk f σ hσ (ajSubObj B hX hk f σ hσ x) hξ
@@ -379,15 +379,15 @@ theorem exists_picardMap_thetaFamily_sub
     exact picardMap_curveToPoint_pointP B hX hk f σ hσ
   have hθ : picardMap B hX hk f (ajSubObj B hX hk f σ hσ x) (thetaFamily B hX hk f σ hσ) =
       -picardMap B hX hk f (ajSubObj B hX hk f σ hσ x) (jacUniversalClass B hX hk f σ hσ) +
-        ((genus (B.inclusion.map f) : ℤ) - 1) • constCurveP B hX hk f σ hσ := by
+        ((AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) - 1) • constCurveP B hX hk f σ hσ := by
     rw [← hF]
     change picardMapHom B hX hk f _ (-_ + _ • _) = _
     rw [map_add, map_neg, map_zsmul]
     rfl
   have hw : picardMap B hX hk f (curveToPoint B hX hk f)
-      (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) =
+      (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) =
       picardMap B hX hk f (curveToPoint B hX hk f) z +
-        (genus (B.inclusion.map f) : ℤ) • constCurveP B hX hk f σ hσ := by
+        (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • constCurveP B hX hk f σ hσ := by
     rw [show constCurveP B hX hk f σ hσ = picardMap B hX hk f (curveToPoint B hX hk f)
       (pointP B hX hk f σ hσ) from (picardMap_curveToPoint_pointP B hX hk f σ hσ).symm]
     change picardMapHom B hX hk f _ (_ + _ • _) = _
@@ -421,26 +421,26 @@ theorem thetaDivisor_comap
     (x : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X)
     (z : picardAt B hX hk f (powerObj B hX hk f 0)) (hz : HasDegreeZero B hX hk f σ hσ _ z)
     (hzx : classifyingMap B hX hk f σ hσ _ z hz = x)
-    (hN : ∀ t, Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+    (hN : ∀ t, Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
           (powerObj B hX hk f 0)).residueField t)
         (fibreCohomology (baseChangeProj B hX hk f _) (Stacks.PicardCurve.rep
-          (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) t 1) = 0 ∧
-      Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+          (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) t 1) = 0 ∧
+      Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
           (powerObj B hX hk f 0)).residueField t)
         (fibreCohomology (baseChangeProj B hX hk f _) (Stacks.PicardCurve.rep
-          (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) t 0) = 1)
+          (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) t 0) = 1)
     (s : Γ(Stacks.PicardCurve.rep (classOnX B hX hk f
-      (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)), ⊤)) (hs : s ≠ 0) :
+      (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)), ⊤)) (hs : s ≠ 0) :
     (thetaDivisorJ B hX hk f σ hσ U hU hUaff).comap (ajSub B hX hk f σ hσ x).left =
       AlgebraicGeometry.zeroScheme X (Stacks.PicardCurve.rep (classOnX B hX hk f
-        (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ))) s := by
+        (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ))) s := by
   rw [show (ajSub B hX hk f σ hσ x).left = B.inclusion.map (ajSubObj B hX hk f σ hσ x).left from
     (congrArg Over.Hom.left
-      ((fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).map_preimage
+      ((AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).map_preimage
         (X := curveObj B hX hk f) (Y := jacObj B hX hk f σ hσ) (ajSub B hX hk f σ hσ x))).symm]
   have : IsSeparated (B.inclusion.map f) := inferInstance
   have : SmoothOfRelativeDimension 1 (B.inclusion.map f) :=
-    smoothOfRelativeDimension_one_of_isCurve k _
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k _
   obtain ⟨e⟩ := Stacks.PicardCurve.nonempty_rep_schemePullbackClass_iso
     (baseChangeMap B hX hk f (ajSubObj B hX hk f σ hσ x)) (thetaFamily B hX hk f σ hσ)
   have htT : B.inclusion.map (ajSubObj B hX hk f σ hσ x).left ≫
@@ -451,7 +451,7 @@ theorem thetaDivisor_comap
   obtain ⟨n, hn⟩ := exists_picardMap_thetaFamily_sub B hX hk f σ hσ x z hz hzx
   have hA : picardMap B hX hk f (ajSubObj B hX hk f σ hσ x) (thetaFamily B hX hk f σ hσ) =
       (picardMap B hX hk f (curveToPoint B hX hk f)
-          (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) - diagCurveP B hX hk f) +
+          (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) - diagCurveP B hX hk f) +
         Stacks.Picard.schemePullbackClass (baseChangeProj B hX hk f (curveObj B hX hk f)) n := by
     rw [hn]; abel
   change Stacks.FamilyFitting.familyFitting (B.inclusion.map f) U hU hUaff (B.inclusion.map f)
@@ -474,7 +474,7 @@ end ThetaComap
 
 /-! ### Auxiliary facts on sections and supports -/
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 /-- **A module on `X` with one-dimensional `H⁰` on its fibre over `k` has a nonzero section.** -/
 theorem exists_section_ne_zero (U : Stacks.TwoAffineCech.Cover.{u} → X.Opens)
@@ -519,7 +519,7 @@ theorem exists_section_ne_zero (U : Stacks.TwoAffineCech.Cover.{u} → X.Opens)
   exact one_ne_zero (e1.symm.trans (h.trans (e2.symm.trans e3)))
 
 /-- An effective Cartier divisor on a nonempty integral scheme is not supported everywhere. -/
-theorem exists_not_mem_support {Y : Scheme.{u}} [IsIntegral Y] (D : Y.IdealSheafData)
+theorem exists_not_mem_support {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (D : Y.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] : ∃ y : Y, y ∉ D.support := by
   obtain ⟨y₀⟩ : Nonempty Y := inferInstance
   obtain ⟨V, hy₀, g, hg, hgen⟩ :=
@@ -544,14 +544,14 @@ variable (U : Stacks.TwoAffineCech.Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) 
 
 /-- The normalization hypothesis on `z + g[c₀]`, on the fibre of `C^1 ⟶ C^0`. -/
 abbrev NormalizedAt (w : picardAt B hX hk f (powerObj B hX hk f 0)) : Prop :=
-  ∀ t, Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+  ∀ t, Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
           (powerObj B hX hk f 0)).residueField t)
         (fibreCohomology (baseChangeProj B hX hk f _) (Stacks.PicardCurve.rep w) t 1) = 0 ∧
-      Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+      Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
           (powerObj B hX hk f 0)).residueField t)
         (fibreCohomology (baseChangeProj B hX hk f _) (Stacks.PicardCurve.rep w) t 0) = 1
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 include U hU hUaff in
 /-- If `w` is normalized, its reading on `X` has a nonzero global section. -/
@@ -568,15 +568,15 @@ private theorem exists_comap_thetaDivisor_eq_zeroScheme
     (x : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X)
     (z : picardAt B hX hk f (powerObj B hX hk f 0)) (hz : HasDegreeZero B hX hk f σ hσ _ z)
     (hzx : classifyingMap B hX hk f σ hσ _ z hz = x)
-    (hN : NormalizedAt B hX hk f (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) :
+    (hN : NormalizedAt B hX hk f (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) :
     ∃ (s : Γ(Stacks.PicardCurve.rep (classOnX B hX hk f
-        (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)), ⊤)) (_ : s ≠ 0),
+        (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)), ⊤)) (_ : s ≠ 0),
       (thetaDivisorJ B hX hk f σ hσ U hU hUaff).comap (ajSub B hX hk f σ hσ x).left =
         AlgebraicGeometry.zeroScheme X (Stacks.PicardCurve.rep (classOnX B hX hk f
-          (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ))) s ∧
+          (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ))) s ∧
       Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme X
         (Stacks.PicardCurve.rep (classOnX B hX hk f
-          (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ))) s) := by
+          (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ))) s) := by
   obtain ⟨s, hs⟩ := exists_section_classOnX B hX hk f U hU hUaff _ hN
   exact ⟨s, hs, thetaDivisor_comap B hX hk f σ hσ U hU hUaff x z hz hzx hN s hs,
     AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ s hs⟩
@@ -587,10 +587,10 @@ theorem isEffectiveCartierDivisor_thetaDivisor
     (x : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X)
     (z : picardAt B hX hk f (powerObj B hX hk f 0)) (hz : HasDegreeZero B hX hk f σ hσ _ z)
     (hzx : classifyingMap B hX hk f σ hσ _ z hz = x)
-    (hN : NormalizedAt B hX hk f (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) :
+    (hN : NormalizedAt B hX hk f (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (thetaDivisorJ B hX hk f σ hσ U hU hUaff) := by
-  have : IsIntegral (B.inclusion.obj (jacObj B hX hk f σ hσ).left) :=
-    (inferInstance : IsIntegral (jacobianGrp B hX hk f σ hσ).X.left)
+  have : AlgebraicGeometry.IsIntegral (B.inclusion.obj (jacObj B hX hk f σ hσ).left) :=
+    (inferInstance : AlgebraicGeometry.IsIntegral (jacobianGrp B hX hk f σ hσ).X.left)
   obtain ⟨s, hs, hcomap, this⟩ :=
     exists_comap_thetaDivisor_eq_zeroScheme B hX hk f σ hσ U hU hUaff x z hz hzx hN
   obtain ⟨c, hc⟩ := exists_not_mem_support (AlgebraicGeometry.zeroScheme X _ s)
@@ -625,13 +625,13 @@ theorem classQ_thetaDivisor
     (x : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X)
     (z : picardAt B hX hk f (powerObj B hX hk f 0)) (hz : HasDegreeZero B hX hk f σ hσ _ z)
     (hzx : classifyingMap B hX hk f σ hσ _ z hz = x)
-    (hN : NormalizedAt B hX hk f (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) :
+    (hN : NormalizedAt B hX hk f (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)) :
     classQ (jacobianGrp B hX hk f σ hσ).X
         (Stacks.Divisors.invertibleSheaf' (thetaDivisorJ B hX hk f σ hσ U hU hUaff))
         (Stacks.Divisors.isInvertible_invertibleSheaf_picard
           (thetaDivisorJ B hX hk f σ hσ U hU hUaff))
         (ajOne B hX hk f σ hσ + pointConst B hX hk f σ hσ x⁻¹) =
-      z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ := by
+      z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ := by
   obtain ⟨s, hs, hcomap, hZe⟩ :=
     exists_comap_thetaDivisor_eq_zeroScheme B hX hk f σ hσ U hU hUaff x z hz hzx hN
   have := hZe
@@ -661,7 +661,7 @@ theorem classQ_thetaDivisor
     Stacks.Divisors.schemePullbackClass_picardClass]
   have hZ : @Stacks.Divisors.picardClass _
       ((thetaDivisorJ B hX hk f σ hσ U hU hUaff).comap (ajSub B hX hk f σ hσ x).left) hcE =
-      classOnX B hX hk f (z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) :=
+      classOnX B hX hk f (z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ) :=
     (@Stacks.Divisors.picardClass_congr _ _ _ hcomap hcE hZe).trans
       ((@AlgebraicGeometry.picardClass_zeroScheme _ _
         (Stacks.Picard.picardRepresentative _ _).property _ s hZe).trans

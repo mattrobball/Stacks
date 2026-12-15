@@ -60,15 +60,17 @@ comparison of the slice of `X_{spaces, étale}` at `W` with the slice of `Y_{spa
 * [Stacks Project, Tag 03FT](https://stacks.math.columbia.edu/tag/03FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Postcomposition of an object étale over `X` with an étale morphism `f : X ⟶ Y`, as a
@@ -144,3 +146,4 @@ instance isContinuous_spacesEtalePostcomp (f : X ⟶ Y) (hf : IsEtale B S hS f.h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

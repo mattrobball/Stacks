@@ -41,15 +41,17 @@ every statement about `ω_{X/S}` is a statement about each of them.
 * [Stacks Project, Tag 0E6Y](https://stacks.math.columbia.edu/tag/0E6Y)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -116,3 +118,5 @@ theorem isPullback_fibre {X : CurveFamily B hZ}
 end C1764Prereq
 
 end AlgebraicGeometry
+end
+end Stacks

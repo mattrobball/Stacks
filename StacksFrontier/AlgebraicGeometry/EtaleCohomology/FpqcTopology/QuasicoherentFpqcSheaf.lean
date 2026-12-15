@@ -115,7 +115,7 @@ public noncomputable def fpqcAssociatedPresheafOfModules :
 /-- The underlying abelian presheaf of `Fᵃ` is the presheaf of pullback sections of Tag 03DS. -/
 @[simp]
 public theorem fpqcAssociatedPresheafOfModules_presheaf :
-    (fpqcAssociatedPresheafOfModules S F).presheaf = quasiCoherentPresheafFunctor S F := rfl
+    (fpqcAssociatedPresheafOfModules S F).presheaf = AlgebraicGeometry.quasiCoherentPresheafFunctor S F := rfl
 
 /-- The sections of `Fᵃ` over a scheme `T` over `S` are the global sections of the pullback of
 `F` to `T`. -/
@@ -125,7 +125,7 @@ public theorem fpqcAssociatedPresheafOfModules_presheaf_obj (T : (Over S)ᵒᵖ)
 
 /-- The restriction maps of `Fᵃ` are the pullback maps on global sections. -/
 public theorem fpqcAssociatedPresheafOfModules_presheaf_map {T U : (Over S)ᵒᵖ} (g : T ⟶ U) :
-    (fpqcAssociatedPresheafOfModules S F).presheaf.map g = pullbackSectionsMap F g.unop := rfl
+    (fpqcAssociatedPresheafOfModules S F).presheaf.map g = AlgebraicGeometry.pullbackSectionsMap F g.unop := rfl
 
 /-- The `𝒪`-module of sections of `Fᵃ` over a scheme `T` over `S` is the module `Γ(T, f⁺ F)` of
 global sections of the pullback of `F`, with its action of the global functions `Γ(T, 𝒪_T)`. -/
@@ -140,7 +140,7 @@ sheaf condition for the fpqc topology on the schemes over `S`. -/
 public theorem isSheaf_fpqcAssociatedPresheafOfModules :
     Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S)
       (fpqcAssociatedPresheafOfModules S F).presheaf :=
-  quasiCoherentPresheaf_isSheaf_fpqc' S F
+  AlgebraicGeometry.quasiCoherentPresheaf_isSheaf_fpqc' S F
 
 /-- The associated module `Fᵃ` of a quasi-coherent module `F` on `S`, as a sheaf of
 `𝒪`-modules on the big fpqc site of `S`.  This packages the two assertions of Tag 03OG; no

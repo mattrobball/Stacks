@@ -110,23 +110,23 @@ private theorem hasGlobalPresentation_mapOf {C' : Type u} [Category.{v} C']
     {F₀ : _root_.SheafOfModules.{w} R ⥤ _root_.SheafOfModules.{w} R'}
     {F : _root_.SheafOfModules.{max u v w} R ⥤ _root_.SheafOfModules.{max u v w} R'}
     [PreservesColimitsOfSize.{max u v w, max u v w} F] [Functor.PreservesZeroMorphisms F]
-    (η₁ : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+    (η₁ : F.obj (uliftForPresentation.{u, v, w, w, max u v w}
         (_root_.SheafOfModules.unit R)) ≅
-      _root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+      uliftForPresentation.{u, v, w, w, max u v w}
         (_root_.SheafOfModules.unit R'))
-    (ηM : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M) ≅
-      _root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} (F₀.obj M)) :
-    M.HasGlobalPresentation → (F₀.obj M).HasGlobalPresentation := by
+    (ηM : F.obj (uliftForPresentation.{u, v, w, w, max u v w} M) ≅
+      uliftForPresentation.{u, v, w, w, max u v w} (F₀.obj M)) :
+    (HasGlobalPresentation M) → (HasGlobalPresentation (F₀.obj M)) := by
   classical
   let _ : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink F
   rintro ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩
   have hcof : ∀ {I : Type (max u v w)} {P : _root_.SheafOfModules.{max u v w} R}
-      (ι : ∀ _ : I, _root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+      (ι : ∀ _ : I, uliftForPresentation.{u, v, w, w, max u v w}
         (_root_.SheafOfModules.unit R) ⟶ P), IsColimit (Cofan.mk P ι) →
       IsColimit (Cofan.mk (F.obj P) fun i => η₁.inv ≫ F.map (ι i)) := fun ι h =>
     isColimitCofanCompIso η₁.symm _
       ((Cofan.isColimitMapCoconeEquiv F _ (Cofan.mk _ ι)).toFun (isColimitOfPreserves F h))
-  let b' : F.obj P ⟶ _root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+  let b' : F.obj P ⟶ uliftForPresentation.{u, v, w, w, max u v w}
       (F₀.obj M) := F.map b ≫ ηM.hom
   have hab' : F.map a ≫ b' = 0 := by simp [b', ← F.map_comp_assoc, hab]
   refine ⟨I, K, F.obj P, F.obj Q, _, _, ⟨hcof ι hP.some⟩, ⟨hcof κ hQ.some⟩, F.map a, b', hab',
@@ -154,8 +154,8 @@ private noncomputable def pushforwardUliftComparison {C' : Type u} [Category.{v}
     (φ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{w} J' J).obj R)
     (N : _root_.SheafOfModules.{w} R) :
     (_root_.SheafOfModules.pushforward.{max u v w} φ).obj
-        (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} N) ≅
-      _root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+        (uliftForPresentation.{u, v, w, w, max u v w} N) ≅
+      uliftForPresentation.{u, v, w, w, max u v w}
         ((_root_.SheafOfModules.pushforward.{w} φ).obj N) :=
   (_root_.SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk (fun _ => Iso.refl _) (by intro X Y f; ext x; rfl))
@@ -206,8 +206,8 @@ Unlike `Stacks.SheafOfModules.hasGlobalPresentation_iteratedSlice` the module is
 iterated slice rather than a second restriction of a module on the ambient site, which is the form
 quasi-coherence of a module given only on a slice site supplies. -/
 theorem hasGlobalPresentation_iteratedSliceLeft (U : C) (f : Over U)
-    (N : _root_.SheafOfModules.{w} ((R.over U).over f)) (h : N.HasGlobalPresentation) :
-    (iteratedSliceLeft R U f N).HasGlobalPresentation := by
+    (N : _root_.SheafOfModules.{w} ((R.over U).over f)) (h : (HasGlobalPresentation N)) :
+    (HasGlobalPresentation (iteratedSliceLeft R U f N)) := by
   let ψ := iteratedSliceCompatibility R U f
   let F := _root_.SheafOfModules.pushforward.{max u v w} ψ
   let _ : F.IsLeftAdjoint :=

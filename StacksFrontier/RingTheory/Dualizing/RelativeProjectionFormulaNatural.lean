@@ -90,11 +90,12 @@ each side's normal form as a `have` with an ascribed statement, and composing th
 * [Stacks Project, Tag 0E2C](https://stacks.math.columbia.edu/tag/0E2C)
 * [Stacks Project, Tag 0E2D](https://stacks.math.columbia.edu/tag/0E2D)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -283,7 +284,7 @@ variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] [Module.Flat R A
 
 /-- K-flatness as a predicate on cochain complexes, spelled so that the descent lemmas of
 `ModuleSystemRlimTensor` can consume it. -/
-abbrev kFlatProp : CochainComplex (ModuleCat.{u} A) ℤ → Prop := fun L => L.KFlat
+abbrev kFlatProp : CochainComplex (ModuleCat.{u} A) ℤ → Prop := fun L => (Stacks.CochainComplex.KFlat L)
 
 /-- Every cochain complex of `A`-modules has a K-flat resolution, [stacks 06Y4]. -/
 lemma exists_kFlat (M : CochainComplex (ModuleCat.{u} A) ℤ) :
@@ -313,7 +314,7 @@ noncomputable def diagonalRestrictTensorFunctor (M : DerivedCategory (ModuleCat.
 /-- On a K-flat complex, the derived base change along the left coprojection is computed by the
 chain-level base change. -/
 noncomputable def diagonalExtensionKFlatIso (Z : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hZ : Z.KFlat) :
+    (hZ : (Stacks.CochainComplex.KFlat Z)) :
     (diagonalDerivedExtension R A).obj (DerivedCategory.Q.obj Z) ≅
       DerivedCategory.Q.obj
         ((CochainComplex.extendScalars
@@ -328,7 +329,7 @@ noncomputable def diagonalExtensionKFlatIso (Z : CochainComplex (ModuleCat.{u} A
 /-- The chain-level computation of the derived base change along the left coprojection is natural
 in chain maps between K-flat complexes. -/
 private lemma diagonalExtensionKFlatIso_naturality (Z Z' : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hZ : Z.KFlat) (hZ' : Z'.KFlat) (g : Z ⟶ Z') :
+    (hZ : (Stacks.CochainComplex.KFlat Z)) (hZ' : (Stacks.CochainComplex.KFlat Z')) (g : Z ⟶ Z') :
     (diagonalDerivedExtension R A).map (DerivedCategory.Q.map g) ≫
         (diagonalExtensionKFlatIso R A Z' hZ').hom =
       (diagonalExtensionKFlatIso R A Z hZ).hom ≫
@@ -366,7 +367,7 @@ private lemma diagonalExtensionKFlatIso_naturality (Z Z' : CochainComplex (Modul
 
 /-- The inverse of `Dualizing.diagonalExtensionKFlatIso` is natural as well. -/
 private lemma diagonalExtensionKFlatIso_inv_naturality
-    (Z Z' : CochainComplex (ModuleCat.{u} A) ℤ) (hZ : Z.KFlat) (hZ' : Z'.KFlat) (g : Z ⟶ Z') :
+    (Z Z' : CochainComplex (ModuleCat.{u} A) ℤ) (hZ : (Stacks.CochainComplex.KFlat Z)) (hZ' : (Stacks.CochainComplex.KFlat Z')) (g : Z ⟶ Z') :
     DerivedCategory.Q.map
           ((CochainComplex.extendScalars
             (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] A)).map g) ≫
@@ -379,7 +380,7 @@ private lemma diagonalExtensionKFlatIso_inv_naturality
 factor. -/
 private lemma tensorIso_naturality_whiskerLeft {S : Type u} [CommRing S]
     (d : StacksDraft.DerivedHom.DerivedHomData S) (P : CochainComplex (ModuleCat.{u} S) ℤ)
-    {Z Z' : CochainComplex (ModuleCat.{u} S) ℤ} (hZ : Z.KFlat) (hZ' : Z'.KFlat) (g : Z ⟶ Z') :
+    {Z Z' : CochainComplex (ModuleCat.{u} S) ℤ} (hZ : (Stacks.CochainComplex.KFlat Z)) (hZ' : (Stacks.CochainComplex.KFlat Z')) (g : Z ⟶ Z') :
     d.tensor.map (show ((DerivedCategory.Q.obj P, DerivedCategory.Q.obj Z) :
           DerivedCategory (ModuleCat.{u} S) × DerivedCategory (ModuleCat.{u} S)) ⟶
         (DerivedCategory.Q.obj P, DerivedCategory.Q.obj Z') from
@@ -396,7 +397,7 @@ of `A`-modules and a K-flat complex `Z`,
 
 every derived functor in sight being computed by its chain-level model. -/
 noncomputable def diagonalProjectionComponent (P Z : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hZ : Z.KFlat) :
+    (hZ : (Stacks.CochainComplex.KFlat Z)) :
     (diagonalTensorRestrictFunctor R A (DerivedCategory.Q.obj P)).obj
         (DerivedCategory.Q.obj Z) ≅
       (diagonalRestrictTensorFunctor R A (DerivedCategory.Q.obj P)).obj
@@ -588,3 +589,4 @@ end
 end Dualizing
 
 end
+end Stacks

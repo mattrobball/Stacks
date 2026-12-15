@@ -35,13 +35,15 @@ suitable big ph site.
 * [Stacks Project, Tag 0DE5](https://stacks.math.columbia.edu/tag/0DE5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.ComparingTopologies
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -74,3 +76,4 @@ public theorem isIso_phEtaleTorsionDerivedSmallEtaleUnit (X : (phAssociatedBigEt
 end AlgebraicGeometry
 
 end
+end Stacks

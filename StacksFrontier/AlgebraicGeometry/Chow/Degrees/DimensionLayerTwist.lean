@@ -74,7 +74,7 @@ with `dim_δ(Supp ℱ) ≤ k + 1`. Then the element `[ℱ ⊗ ℒ] - [ℱ]` of
 Only the membership is proved, not the cap-product identity that Tag 02SX also asserts; see the
 module docstring. -/
 theorem coherentDimensionKZeroMk_layerMkTensor_sub_mem (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (L : X.Modules)
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     {k : ℤ}
     (hdim : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt)) :
@@ -84,11 +84,12 @@ theorem coherentDimensionKZeroMk_layerMkTensor_sub_mem (C : ChowSituation.{u}) {
   have hXN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   -- the greatest nowhere dense coherent subsheaf of Tag 02OL, and the quotient by it
   obtain ⟨K, hK, hmax⟩ := exists_greatest_isNowhereDenseCoherentSubobject F
-  have hKcoh : (K : X.Modules).IsCoherent := hK.1
-  have hQcoh : (cokernel K.arrow).IsCoherent := isCoherent_cokernel K.arrow
-  have hQemb : HasNoEmbeddedAssociatedPoints (cokernel K.arrow) :=
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
+  let Q : X.Modules := cokernel K.arrow
+  letI : Root.SheafOfModules.IsCoherent Q := AlgebraicGeometry.isCoherent_cokernel K.arrow
+  have hQemb : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints Q :=
     cokernel_hasNoEmbeddedAssociatedPoints F K hK hmax
-  have hKTcoh : (tensorModules (K : X.Modules) L).IsCoherent :=
+  have hKTcoh : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tensorModules (K : X.Modules) L)) :=
     isCoherent_tensorModules_of_isInvertible (K : X.Modules) L hL
   -- the two support bounds
   have hKdimk : schemeDeltaDimension C ((reducedSupport (K : X.Modules)).subschemeι ≫ f) ≤
@@ -97,24 +98,24 @@ theorem coherentDimensionKZeroMk_layerMkTensor_sub_mem (C : ChowSituation.{u}) {
   have hKdim : schemeDeltaDimension C ((reducedSupport (K : X.Modules)).subschemeι ≫ f) ≤
       ((k + 1 : ℤ) : EInt) :=
     hKdimk.trans (WithBotTop.coe_le_coe.mpr (by omega))
-  have hsuppQ : SheafOfModules.supp (cokernel K.arrow) = SheafOfModules.supp F :=
+  have hsuppQ : SheafOfModules.supp Q = SheafOfModules.supp F :=
     supp_cokernel_eq F K hK
-  have hQdim : schemeDeltaDimension C ((reducedSupport (cokernel K.arrow)).subschemeι ≫ f) ≤
+  have hQdim : schemeDeltaDimension C ((reducedSupport Q).subschemeι ≫ f) ≤
       ((k + 1 : ℤ) : EInt) :=
-    schemeDeltaDimension_reducedSupport_le C f (cokernel K.arrow) fun x hx =>
+    schemeDeltaDimension_reducedSupport_le C f Q fun x hx =>
       relativeDimension_le_of_mem_supp C f F hdim (hsuppQ ▸ hx)
   -- the short exact sequence `0 ⟶ 𝒦 ⟶ ℱ ⟶ ℱ' ⟶ 0` and its twist
   have hSES : (ShortComplex.mk K.arrow (cokernel.π K.arrow)
       (cokernel.condition K.arrow)).ShortExact :=
-    ShortComplex.shortExact_mk_cokernel_π K.arrow
+    CategoryTheory.ShortComplex.shortExact_mk_cokernel_π K.arrow
   have hadd : coherentDimensionKZeroMk C f (k - 1) (k + 1) (layerMk C f (k + 1) F hdim) =
       coherentDimensionKZeroMk C f (k - 1) (k + 1)
           (layerMk C f (k + 1) (K : X.Modules) hKdim) +
         coherentDimensionKZeroMk C f (k - 1) (k + 1)
-          (layerMk C f (k + 1) (cokernel K.arrow) hQdim) :=
+          (layerMk C f (k + 1) Q hQdim) :=
     coherentDimensionKZeroMk_add_of_modules C f (k - 1) (k + 1)
       (A := layerMk C f (k + 1) (K : X.Modules) hKdim) (B := layerMk C f (k + 1) F hdim)
-      (D := layerMk C f (k + 1) (cokernel K.arrow) hQdim)
+      (D := layerMk C f (k + 1) Q hQdim)
       K.arrow (cokernel.π K.arrow) (cokernel.condition K.arrow) hSES
   have haddT := coherentDimensionKZeroMk_layerMkTensor_add_of_modules C f (k - 1) (k + 1)
     K.arrow (cokernel.π K.arrow) (cokernel.condition K.arrow) hSES L hL hKdim hdim hQdim
@@ -125,7 +126,7 @@ theorem coherentDimensionKZeroMk_layerMkTensor_sub_mem (C : ChowSituation.{u}) {
     (layerMkTensor C f (k + 1) (K : X.Modules) L hL hKdim)
     (schemeDeltaDimension_reducedSupport_tensorModules_le C f (K : X.Modules) L hKdimk)
   have hmemQ := coherentDimensionKZeroMk_layerMkTensor_sub_mem_of_hasNoEmbeddedAssociatedPoints
-    C f (cokernel K.arrow) hQemb L hL hQdim
+    C f Q hQemb L hL hQdim
   -- split the difference along the sequence
   have hkey : coherentDimensionKZeroMk C f (k - 1) (k + 1)
         (layerMkTensor C f (k + 1) F L hL hdim) -
@@ -135,9 +136,9 @@ theorem coherentDimensionKZeroMk_layerMkTensor_sub_mem (C : ChowSituation.{u}) {
           coherentDimensionKZeroMk C f (k - 1) (k + 1)
             (layerMk C f (k + 1) (K : X.Modules) hKdim)) +
         (coherentDimensionKZeroMk C f (k - 1) (k + 1)
-            (layerMkTensor C f (k + 1) (cokernel K.arrow) L hL hQdim) -
+            (layerMkTensor C f (k + 1) Q L hL hQdim) -
           coherentDimensionKZeroMk C f (k - 1) (k + 1)
-            (layerMk C f (k + 1) (cokernel K.arrow) hQdim)) := by
+            (layerMk C f (k + 1) Q hQdim)) := by
     rw [hadd, haddT]
     abel
   rw [hkey]

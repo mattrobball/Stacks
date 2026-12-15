@@ -336,7 +336,7 @@ private theorem germ_eq_transport {X : Scheme.{u}} (W : X.Opens) {x y : X}
 private theorem fiber_regular_of_nonzero_differential
     {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] (x : X)
     (h : X.presheaf.stalk x) (hdh : HasNonzeroRelativeDifferential f x h) :
-    IsRegular (((f.fiberι (f x)).stalkMap (f.asFiber x)).hom
+    _root_.IsRegular (((f.fiberι (f x)).stalkMap (f.asFiber x)).hom
       ((f.fiberι_asFiber x).symm ▸ h)) := by
   obtain ⟨W, hxW, a, ha, hxIW, hne, -⟩ :=
     fiberImage_ne_zero_of_hasNonzeroRelativeDifferential f x h hdh

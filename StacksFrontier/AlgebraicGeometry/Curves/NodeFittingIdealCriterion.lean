@@ -78,7 +78,7 @@ theorem stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation
     letI := Stacks.Smooth.algebraAppLE f hUV
     ∀ {n m : ℕ} (P : Algebra.Presentation Γ(S, V) Γ(X, U.val) (Fin n) (Fin m))
       (_hv : ∀ i, P.val i ∈ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal),
-      (IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
+      (AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
           maximalIdeal (X.presheaf.stalk x) ↔
         HasNodalQuadraticRelation (X.presheaf.stalk x)) := by
   let := Stacks.Smooth.algebraAppLE f hUV
@@ -110,7 +110,7 @@ theorem stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation
         (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin n) (R := K)) := by
     rw [Ideal.map_span, ← Set.range_comp]
     rfl
-  exact (stalk_fittingIdeal_eq_maximalIdeal_iff_jacobianMinorIdealModulo f 1 x U hxU hx
+  exact (AlgebraicGeometry.stalk_fittingIdeal_eq_maximalIdeal_iff_jacobianMinorIdealModulo f 1 x U hxU hx
       hV hUV K e P hv hJ).trans
     ((jacobianMinorIdealModulo_eq_maximalIdeal_iff_hasNodalQuadraticRelation_of_le_maximalIdeal
         ((Ideal.span (Set.range fun j =>
@@ -145,8 +145,8 @@ theorem isNodalAlgebra_stalk_iff_isReduced_and_stalk_fittingIdeal_eq_maximalIdea
       (_hv : ∀ i, P.val i ∈ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal),
       (IsNodalAlgebra k (X.presheaf.stalk x) ↔
         Algebra.IsTranscendentalSeparable k (ResidueField (X.presheaf.stalk x)) ∧
-          IsReduced (X.presheaf.stalk x) ∧
-            IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
+          _root_.IsReduced (X.presheaf.stalk x) ∧
+            AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
               maximalIdeal (X.presheaf.stalk x)) := by
   let := Stacks.Smooth.algebraAppLE f hUV
   intro n m P hv

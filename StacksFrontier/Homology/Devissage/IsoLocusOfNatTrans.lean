@@ -32,10 +32,11 @@ of the generators, rather than at the generators only.
 * [The Stacks Project, Tag 09SN](https://stacks.math.columbia.edu/tag/09SN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 
 namespace StacksDraft.CompactDevissage
 
@@ -106,13 +107,13 @@ lemma isIso_app_obj₃_of_isIso_shift (T : Triangle D) (hT : T ∈ distTriang D)
     have hw : (w ≫ τ.app T.obj₂) ≫ G.map T.mor₂ = 0 := by
       rw [Category.assoc, ← τ.naturality, ← Category.assoc, hx]
     obtain ⟨v, hv⟩ := exists_comp_map_mor₁_of_comp_map_mor₂ T hT (F := G) _ hw
-    have hw' : w = (v ≫ inv (τ.app T.obj₁)) ≫ F.map T.mor₁ := by
+    have hw' : w = (v ≫ CategoryTheory.inv (τ.app T.obj₁)) ≫ F.map T.mor₁ := by
       rw [← cancel_mono (τ.app T.obj₂), hv, Category.assoc, Category.assoc, τ.naturality,
         IsIso.inv_hom_id_assoc]
     rw [hw', Category.assoc, ← F.map_comp, comp_distTriang_mor_zero₁₂ T hT, F.map_zero,
       comp_zero]
   · -- surjectivity, by correcting a first preimage
-    have hz : (y ≫ G.map T.mor₃ ≫ inv (τ.app (T.obj₁⟦(1 : ℤ)⟧))) ≫
+    have hz : (y ≫ G.map T.mor₃ ≫ CategoryTheory.inv (τ.app (T.obj₁⟦(1 : ℤ)⟧))) ≫
         F.map (T.mor₁⟦(1 : ℤ)⟧') = 0 := by
       rw [← cancel_mono (τ.app (T.obj₂⟦(1 : ℤ)⟧)), Category.assoc, Category.assoc,
         Category.assoc, τ.naturality, IsIso.inv_hom_id_assoc, ← G.map_comp,
@@ -122,7 +123,7 @@ lemma isIso_app_obj₃_of_isIso_shift (T : Triangle D) (hT : T ∈ distTriang D)
       rw [Preadditive.sub_comp, Category.assoc, ← τ.naturality, ← Category.assoc, ← hv,
         Category.assoc, Category.assoc, IsIso.inv_hom_id, Category.comp_id, sub_self]
     obtain ⟨w, hw⟩ := exists_comp_map_mor₂_of_comp_map_mor₃ (F := G) T hT _ hd
-    refine ⟨v + (w ≫ inv (τ.app T.obj₂)) ≫ F.map T.mor₂, ?_⟩
+    refine ⟨v + (w ≫ CategoryTheory.inv (τ.app T.obj₂)) ≫ F.map T.mor₂, ?_⟩
     dsimp only
     rw [Preadditive.add_comp, Category.assoc, Category.assoc, τ.naturality,
       IsIso.inv_hom_id_assoc, ← hw, add_sub_cancel]
@@ -170,7 +171,7 @@ which is invertible at every shift of every `E i` is invertible at every object 
 theorem isIso_app_of_isCompactlyGenerated_of_forall_shift [HasCoproducts.{v} D]
     [∀ J : Type v, PreservesColimitsOfShape (Discrete J) F]
     [∀ J : Type v, PreservesColimitsOfShape (Discrete J) G] {ι : Type v}
-    (E : ι → D) (hEc : ∀ i, IsCompactObject.{v} (E i))
+    (E : ι → D) (hEc : ∀ i, CategoryTheory.IsCompactObject.{v} (E i))
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
     (hτ : ∀ i (n : ℤ), IsIso (τ.app ((E i)⟦n⟧))) (X : D) : IsIso (τ.app X) := by
   have := hEc
@@ -183,7 +184,7 @@ theorem isIso_app_of_isCompactlyGenerated_of_forall_shift [HasCoproducts.{v} D]
     obtain ⟨W, m, e, ⟨i⟩⟩ := p.prop_diag_obj j
     exact isoLocus_of_iso τ e.symm (isoLocus_shift τ (fun n => hτ i n) m)
   obtain ⟨W, hcolim, h₀, hstep⟩ :=
-    Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated E hE X
+    CategoryTheory.Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated E hE X
   have hW : ∀ n : ℕ, isoLocus τ (W.obj n) := by
     intro n
     induction n with
@@ -209,3 +210,4 @@ end Triangulated
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

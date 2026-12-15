@@ -46,19 +46,21 @@ statement for contractions of exceptional curves of the first kind ([Stacks, Tag
 * [Stacks Project, Tag 01W6](https://stacks.math.columbia.edu/tag/01W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local rings of the blowup of a regular closed point of dimension two are normal at
 every point lying over the centre. -/
-public theorem isNormalRing_stalk_blowUp_of_mapsTo {X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem isNormalRing_stalk_blowUp_of_mapsTo {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (z : X) (hz : IsClosed ({z} : Set X))
-    (hI : I = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
+    (hI : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk z))
     (hdim : ringKrullDim (X.presheaf.stalk z) = 2)
     (y : AlgebraicGeometry.blowUp I) (hy : AlgebraicGeometry.blowUpToBase I y = z) :
@@ -74,8 +76,8 @@ public theorem isNormalRing_stalk_blowUp_of_mapsTo {X : Scheme.{u}} (I : X.Ideal
 every point `y` of `Y` either lies in an open over which `f` restricts to an isomorphism, or has a
 normal local ring together with a preimage at which `f` is quasi-finite. Then `f` is an
 isomorphism. -/
-public theorem isIso_of_isBirational_of_forall_isNormal_quasiFiniteAt {X Y : Scheme.{u}}
-    [IsNoetherian Y] [IsReduced X] (f : X ⟶ Y) [IsProper f] (hf : IsBirational f)
+public theorem isIso_of_isBirational_of_forall_isNormal_quasiFiniteAt {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsReduced X] (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (hf : IsBirational f)
     (h : ∀ y : Y, (∃ V : Y.Opens, y ∈ V ∧ IsIso (f ∣_ V)) ∨
       (IsNormalRing (Y.presheaf.stalk y) ∧ ∃ x : X, f.base x = y ∧ quasiFiniteAt f x)) :
     IsIso f := by
@@ -95,11 +97,11 @@ two, `f : X ⟶ Y` proper with `X` reduced, and `g : X ⟶ Bl_z Y` birational wi
 the blowup morphism equal to `f`. If `g` is quasi-finite somewhere over each point of the
 exceptional curve and is locally an isomorphism over every point off that curve, then `g` is an
 isomorphism. -/
-public theorem isIso_of_comp_blowUpToBase_eq_of_isBirational {X Y : Scheme.{u}} [IsNoetherian Y]
-    [IsReduced X] (I : Y.IdealSheafData) (z : Y) (hz : IsClosed ({z} : Set Y))
-    (hI : I = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Y))
+public theorem isIso_of_comp_blowUpToBase_eq_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsReduced X] (I : Y.IdealSheafData) (z : Y) (hz : IsClosed ({z} : Set Y))
+    (hI : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Y))
     (hreg : IsRegularLocalRing (Y.presheaf.stalk z))
-    (hdim : ringKrullDim (Y.presheaf.stalk z) = 2) (f : X ⟶ Y) [IsProper f]
+    (hdim : ringKrullDim (Y.presheaf.stalk z) = 2) (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
     (g : X ⟶ AlgebraicGeometry.blowUp I)
     (hg : g ≫ AlgebraicGeometry.blowUpToBase I = f) (hbir : IsBirational g)
     (hqf : ∀ w : AlgebraicGeometry.blowUp I, AlgebraicGeometry.blowUpToBase I w = z →
@@ -107,12 +109,12 @@ public theorem isIso_of_comp_blowUpToBase_eq_of_isBirational {X Y : Scheme.{u}} 
     (hres : ∀ w : AlgebraicGeometry.blowUp I, AlgebraicGeometry.blowUpToBase I w ≠ z →
       ∃ V : (AlgebraicGeometry.blowUp I).Opens, w ∈ V ∧ IsIso (g ∣_ V)) :
     IsIso g := by
-  have : IsNoetherian (AlgebraicGeometry.blowUp I) :=
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp I) :=
     Stacks.ResolutionOfSurfaces.isNoetherian_blowUp I
-  have : IsSeparated (AlgebraicGeometry.blowUpToBase I) :=
+  have : AlgebraicGeometry.IsSeparated (AlgebraicGeometry.blowUpToBase I) :=
     Stacks.RelativeProj.Situation.isSeparated_relativeProjToBase _
-  have : IsProper (g ≫ AlgebraicGeometry.blowUpToBase I) := hg ▸ inferInstance
-  have hproper : IsProper g := .of_comp g (AlgebraicGeometry.blowUpToBase I)
+  have : AlgebraicGeometry.IsProper (g ≫ AlgebraicGeometry.blowUpToBase I) := hg ▸ inferInstance
+  have hproper : AlgebraicGeometry.IsProper g := .of_comp g (AlgebraicGeometry.blowUpToBase I)
   refine isIso_of_isBirational_of_forall_isNormal_quasiFiniteAt g hbir fun w ↦ ?_
   by_cases hw : AlgebraicGeometry.blowUpToBase I w = z
   · obtain ⟨x, hx, hqfx⟩ := hqf w hw
@@ -122,12 +124,12 @@ public theorem isIso_of_comp_blowUpToBase_eq_of_isBirational {X Y : Scheme.{u}} 
 
 /-- The variant of `AlgebraicGeometry.isIso_of_comp_blowUpToBase_eq_of_isBirational` for integral
 `X` and `Y` and a nonzero centre, with birationality asked of `f` rather than of `g`. -/
-public theorem isIso_of_comp_blowUpToBase_eq_of_isBirational_of_isIntegral {X Y : Scheme.{u}}
-    [IsNoetherian Y] [IsIntegral X] [IsIntegral Y] (I : Y.IdealSheafData) (hI0 : I ≠ ⊥) (z : Y)
+public theorem isIso_of_comp_blowUpToBase_eq_of_isBirational_of_isIntegral {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (I : Y.IdealSheafData) (hI0 : I ≠ ⊥) (z : Y)
     (hz : IsClosed ({z} : Set Y))
-    (hI : I = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Y))
+    (hI : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Y))
     (hreg : IsRegularLocalRing (Y.presheaf.stalk z))
-    (hdim : ringKrullDim (Y.presheaf.stalk z) = 2) (f : X ⟶ Y) [IsProper f]
+    (hdim : ringKrullDim (Y.presheaf.stalk z) = 2) (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
     (hbir : IsBirational f) (g : X ⟶ AlgebraicGeometry.blowUp I)
     (hg : g ≫ AlgebraicGeometry.blowUpToBase I = f)
     (hqf : ∀ w : AlgebraicGeometry.blowUp I, AlgebraicGeometry.blowUpToBase I w = z →
@@ -144,38 +146,38 @@ integral with the centre nonzero, `f` is birational, and every classifying morph
 blowup is quasi-finite somewhere over each point of the exceptional curve and locally an
 isomorphism over every point off that curve. -/
 public theorem exists_isContractionOfExceptionalCurve_of_isBirational_blowUpClassifying
-    {X Y : Scheme.{u}} [IsNoetherian Y] [IsIntegral X] [IsIntegral Y] {D : X.IdealSheafData}
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {D : X.IdealSheafData}
     {k : Type u} [Field k] {e : projectiveLineProj k ≅ D.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (hbir : IsBirational f) (y : Y)
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (hbir : IsBirational f) (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
     (hfibre : ∀ hy : IsClosed ({y} : Set Y),
-      D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+      D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (hI0 : ∀ hy : IsClosed ({y} : Set Y),
-      Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ≠ ⊥)
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ≠ ⊥)
     (hqf : ∀ (hy : IsClosed ({y} : Set Y)) (g : X ⟶ AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
       g ≫ AlgebraicGeometry.blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f →
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f →
       ∀ w : AlgebraicGeometry.blowUp
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
         AlgebraicGeometry.blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
         ∃ x : X, g.base x = w ∧ g.QuasiFiniteAt x)
     (hres : ∀ (hy : IsClosed ({y} : Set Y)) (g : X ⟶ AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
       g ≫ AlgebraicGeometry.blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f →
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f →
       ∀ w : AlgebraicGeometry.blowUp
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
         AlgebraicGeometry.blowUpToBase
-            (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w ≠ y →
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w ≠ y →
         ∃ V : (AlgebraicGeometry.blowUp
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).Opens,
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).Opens,
           w ∈ V ∧ IsIso (g ∣_ V)) :
-    ∃ (Z : Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b :=
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b :=
   exists_isContractionOfExceptionalCurve_of_isProper_of_isIso_blowUpClassifying hE f y hmaps
     hreg hdim hfibre fun hy g hgf ↦
       isIso_of_comp_blowUpToBase_eq_of_isBirational_of_isIntegral _ (hI0 hy) y hy rfl hreg hdim
@@ -184,3 +186,4 @@ public theorem exists_isContractionOfExceptionalCurve_of_isBirational_blowUpClas
 end AlgebraicGeometry
 
 end
+end Stacks

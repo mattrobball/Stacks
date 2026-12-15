@@ -27,7 +27,7 @@ the Koszul filtration of `𝐏(E)` to that of `𝐏(E')`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
 open scoped TensorProduct
@@ -80,7 +80,7 @@ public theorem twistPullbackIso_pullbackUnit (d : ℤ)
         (op (bundleMap hfree hfree' e ⁻¹ᵁ U))
         ((twistPiece D d).val.presheaf.map
           (homOfLE ((bundleMap hfree hfree' e).image_preimage_le U)).op s) := by
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
   refine congrArg (((bundleTwistIso hfree hfree' e D D').hom.app d).val.app _) ?_
   refine Eq.trans (congrArg (((Scheme.Modules.restrictFunctorIsoPullback
     (bundleMap hfree hfree' e)).app _).inv.val.app _)

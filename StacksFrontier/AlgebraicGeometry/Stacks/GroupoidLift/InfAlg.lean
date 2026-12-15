@@ -16,6 +16,7 @@ For `c₁ c₂ ∈ C'` the map `(a, b, d) ↦ a + c₁ (b - a) + c₂ (d - a)` i
   `fib3Proj`, `fib3Diag`, `fib3Sigma`, `fib3Lift`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -196,3 +197,4 @@ theorem fib3Diag_comp {Q : Type u} [CommRing Q] [Algebra A' Q] (f : Q →ₐ[A']
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

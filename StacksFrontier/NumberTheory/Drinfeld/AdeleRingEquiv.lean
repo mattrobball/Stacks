@@ -45,7 +45,7 @@ variable {R S : Type*} [Field R] [Field S] {Γ₀ Γ₀' : Type*} [LinearOrdered
 
 /-- An isomorphism of fields carrying a valuation `v` to a valuation equivalent to `w` is
 uniformly continuous for the valuation uniformities. -/
-public theorem Valuation.uniformContinuous_congr_of_isEquiv_comap {v : Valuation R Γ₀}
+public theorem _root_.Stacks.Valuation.uniformContinuous_congr_of_isEquiv_comap {v : Valuation R Γ₀}
     {w : Valuation S Γ₀'} (f : R ≃+* S) (h : v.IsEquiv (w.comap f.toRingHom)) :
     UniformContinuous (WithVal.congr v w f) := by
   refine uniformContinuous_of_continuousAt_zero (WithVal.congr v w f) ?_

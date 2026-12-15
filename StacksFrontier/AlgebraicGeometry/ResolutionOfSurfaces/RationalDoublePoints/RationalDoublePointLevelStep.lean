@@ -46,13 +46,15 @@ the local rings of the blowup, through the identification
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Case I is carried along ring isomorphisms. -/
 theorem IsCaseOne.of_ringEquiv {R R' : Type*} [CommRing R] [IsLocalRing R] [CommRing R']
@@ -311,3 +313,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -90,7 +90,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -99,7 +99,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **The source of the projection formula map**, as a bifunctor: the derived pushforward in the
 first variable followed by the derived tensor product of [Stacks, Tag 06YU] on `D(𝒪_𝒟)`,
@@ -204,7 +204,7 @@ is [Stacks, Tag 0944]. -/
 here as an isomorphism of the two functors of the complex on the source"]
 theorem isIso_projectionFormulaNatTransSource
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (hK : RingedSite.IsPerfect Y K) :
+    (hK : AlgebraicGeometry.RingedSite.IsPerfect Y K) :
     IsIso (projectionFormulaNatTransSource f K) :=
   @NatIso.isIso_of_isIso_app _ _ _ _ _ _ (projectionFormulaNatTransSource f K) fun E => by
     rw [projectionFormulaNatTransSource_app]

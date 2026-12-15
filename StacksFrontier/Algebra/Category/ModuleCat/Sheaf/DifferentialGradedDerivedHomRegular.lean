@@ -58,11 +58,13 @@ ringed site and for `N` the shift `M[n]` of the homotopy category this reads
 * [Stacks Project, Tag 0FSX](https://stacks.math.columbia.edu/tag/0FSX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -85,7 +87,7 @@ private theorem castHom_eq_of_heq (X : ℤ → SheafOfModules.{a} R) {i j k : �
 
 private theorem homSections_f_castHom {K L : CochainComplex (SheafOfModules.{a} R) ℤ}
     (f : K ⟶ L) {i j : ℤ} (h : i = j) (U : Cᵒᵖ) (x : (K.X i).val.obj U) :
-    castHom L.X h U (homSections (f.f i) U x) = homSections (f.f j) U (castHom K.X h U x) := by
+    castHom L.X h U (Root.SheafOfModules.homSections (f.f i) U x) = Root.SheafOfModules.homSections (f.f j) U (castHom K.X h U x) := by
   subst h; rfl
 
 /-- The unit of a sheaf of differential graded algebras, as a global section in degree zero of
@@ -114,7 +116,7 @@ out of the regular right differential graded module takes the unit to. -/
 def evalOne {M : DifferentialGradedModule.{t, a, a} A} (f : regularModule A ⟶ M) :
     (M.complex.X 0).sections :=
   PresheafOfModules.sectionsMk
-    (fun U => homSections (f.toHomologicalComplex.f 0) U ((regularOne A).eval U))
+    (fun U => Root.SheafOfModules.homSections (f.toHomologicalComplex.f 0) U ((regularOne A).eval U))
     (fun {U V} g => by
       rw [homSections_naturality (f.toHomologicalComplex.f 0) g ((regularOne A).eval U)]
       exact congrArg _ (PresheafOfModules.sections_property (regularOne A) g))
@@ -155,7 +157,7 @@ noncomputable def actionSheafHom {M : DifferentialGradedModule.{t, a, a} A} {k :
 /-- On sections, `actionSheafHom z n` is right multiplication by `z` through the action of `M`. -/
 theorem homSections_actionSheafHom {M : DifferentialGradedModule.{t, a, a} A} {k : ℤ}
     (z : (M.complex.X k).sections) (n : ℤ) (U : Cᵒᵖ) (y : (A.complex.X n).val.obj U) :
-    homSections (actionSheafHom z n) U y = (M.mul k n).app U (z.eval U) y := rfl
+    Root.SheafOfModules.homSections (actionSheafHom z n) U y = (M.mul k n).app U (z.eval U) y := rfl
 
 /-- Right multiplication by a global section of `M` in degree zero, as a morphism from the
 degree-`n` piece of the algebra to the degree-`n` piece of `M`. -/
@@ -167,7 +169,7 @@ noncomputable def actionHom {M : DifferentialGradedModule.{t, a, a} A}
 degree `0 + n` with degree `n`. -/
 theorem homSections_actionHom {M : DifferentialGradedModule.{t, a, a} A}
     (z : (M.complex.X 0).sections) (n : ℤ) (U : Cᵒᵖ) (y : (A.complex.X n).val.obj U) :
-    homSections (actionHom z n) U y
+    Root.SheafOfModules.homSections (actionHom z n) U y
       = castHom M.complex.X (zero_add n) U ((M.mul 0 n).app U (z.eval U) y) := by
   rw [actionHom, homSections_comp, homSections_degCastHom, homSections_actionSheafHom]
 
@@ -198,8 +200,8 @@ algebra. -/
 theorem actionHom_mul {M : DifferentialGradedModule.{t, a, a} A}
     (z : (M.complex.X 0).sections) (n i : ℤ) (U : Cᵒᵖ)
     (x : (A.complex.X n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    homSections (actionHom z (n + i)) U ((A.mul n i).app U x y)
-      = (M.mul n i).app U (homSections (actionHom z n) U x) y := by
+    Root.SheafOfModules.homSections (actionHom z (n + i)) U ((A.mul n i).app U x y)
+      = (M.mul n i).app U (Root.SheafOfModules.homSections (actionHom z n) U x) y := by
   rw [homSections_actionHom, homSections_actionHom, mul_castHom_left]
   exact (castHom_eq_of_heq M.complex.X _ _ U (M.mul_assoc 0 n i U (z.eval U) x y)).symm
 
@@ -237,7 +239,7 @@ theorem ofSection_evalOne {M : DifferentialGradedModule.{t, a, a} A}
       (((regularModule A).mul 0 n).app U ((regularOne A).eval U) y) = y :=
     castHom_eq_of_heq _ (zero_add n) rfl U (A.one_mul n U y)
   have key : (M.mul 0 n).app U ((evalOne f).eval U) y
-      = homSections (f.toHomologicalComplex.f (0 + n)) U
+      = Root.SheafOfModules.homSections (f.toHomologicalComplex.f (0 + n)) U
         (((regularModule A).mul 0 n).app U ((regularOne A).eval U) y) :=
     (f.map_mul 0 n U ((regularOne A).eval U) y).symm
   rw [key, homSections_f_castHom f.toHomologicalComplex (zero_add n) U, hone]
@@ -396,3 +398,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

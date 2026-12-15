@@ -148,7 +148,7 @@ the instance path of `Quiver.Hom.op`, underneath Tag 01NO's comparison applied t
 and the kernel would evaluate that comparison to identify them. -/
 public theorem chartLeg_homOfLE (U : S.Opens) {Y : Scheme.{u}}
     (g : Y ⟶ AlgebraicGeometry.Proj (A.grading U)) [IsOpenImmersion g]
-    (M : type_of% (twistingSheaf (A.grading U) 0)) {N : Y.Modules}
+    (M : type_of% (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) 0)) {N : Y.Modules}
     (e : (Scheme.Modules.restrictFunctor g).obj M ≅ N) {T : Y.Opens}
     {T₀ : (AlgebraicGeometry.Proj (A.grading U)).Opens} (hle : g ''ᵁ T ≤ T₀)
     (t : M.val.obj (op T₀)) :
@@ -174,7 +174,7 @@ opens it is instantiated at is the transport of
 `Stacks.AlgebraicGeometry.NestedCocycleReduction.chart_preimage_eq`; which inclusion is used does
 not matter, since morphisms between opens are unique. -/
 public theorem pushNested_app_val (V : (relativeProj A).scheme.Opens)
-    (s : (twistingSheaf (A.grading U) n).val.obj
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V))) :
     (pushNested A W U h hW hU n).val.app (op V) s =
       chartLeg (projInclusionMap A W U h hW hU) (restrictTwistIso A W U h hW hU n)
@@ -182,7 +182,7 @@ public theorem pushNested_app_val (V : (relativeProj A).scheme.Opens)
   (pushNested_app_val_of A W U h hW hU n V (eqToHom (chart_preimage_eq A W U h hW hU V))
     (fun y => pushNestedTail_hom_val_app A W U h hW hU n V
       (eqToHom (chart_preimage_eq A W U h hW hU V)) y) s).trans
-    (chartLeg_homOfLE A U (projInclusionMap A W U h hW hU) (twistingSheaf (A.grading U) n)
+    (chartLeg_homOfLE A U (projInclusionMap A W U h hW hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
       (restrictTwistIso A W U h hW hU n) (image_preimage_le_preimage A W U h hW hU V) s).symm
 
 /-- The same, read through
@@ -190,7 +190,7 @@ public theorem pushNested_app_val (V : (relativeProj A).scheme.Opens)
 is stated over. -/
 public theorem cmpNested_app_val (V : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
-    (s : (twistingSheaf (A.grading U) n).val.obj
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V))) :
     (cmpNested A W U h hW hU n).app V hV s =
       chartLeg (projInclusionMap A W U h hW hU) (restrictTwistIso A W U h hW hU n)

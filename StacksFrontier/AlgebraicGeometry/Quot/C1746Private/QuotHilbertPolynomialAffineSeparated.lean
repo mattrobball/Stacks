@@ -38,16 +38,18 @@ latter by a scheme separated and of finite presentation over `W` is its hypothes
 * [Stacks Project, Tag 0DP4](https://stacks.math.columbia.edu/tag/0DP4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase
 attribute [local instance] AlgebraicGeometry.Space.QuotSituation.isInvertible_projectiveTwist
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace Stacks.AmpleProjectiveImmersion
 
@@ -78,7 +80,7 @@ theorem exists_immersion_projectiveSite_of_isRelativelyAmple
     (hf : IsFinitePresentation B integerBase ℤS f.hom)
     {L : Modules.{u, u} B integerBase ℤS X.obj X.property} (hL : IsRelativelyAmple B
         integerBase ℤS f L)
-    (W U : BigFppfOver B integerBase ℤS) (hW : IsAffine ((𝒯).obj W))
+    (W U : BigFppfOver B integerBase ℤS) (hW : AlgebraicGeometry.IsAffine ((𝒯).obj W))
     (ξ : yoneda.obj W ⟶ Y.obj) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ W)
     (hsq : IsPullback p (yoneda.map q) f.hom ξ) :
     ∃ _ : Stacks.Ample.IsInvertibleModule ((𝒯).obj U) (baseChangeModule B integerBase ℤS L U p),
@@ -87,11 +89,11 @@ theorem exists_immersion_projectiveSite_of_isRelativelyAmple
         i ≫ projectiveSiteStructure B n W = q ∧
         Nonempty (Stacks.Ample.tensorPowModule ((𝒯).obj U)
             (baseChangeModule B integerBase ℤS L U p) (d : ℤ) ≅
-          (Scheme.Modules.pullback ((𝒯).map i)).obj
+          (AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map i)).obj
             (projectiveSpaceTwistingSheaf n ((𝒯).obj W))) := by
   obtain ⟨hinv, hamp⟩ := isAmple_baseChangeModule_of_isRelativelyAmple hL W U hW ξ p q hsq
   have hq := isFinitePresentation_yoneda_map_of_isPullback hf hsq
-  have : LocallyOfFiniteType ((𝒯).map q) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((𝒯).map q) :=
     (isLocallyOfFiniteType_yoneda_map_iff B integerBase ℤS q).1
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B integerBase ℤS hq.1)
   obtain ⟨d₀, hd₀, h⟩ := Stacks.StalkwiseGeneration.exists_immersion_projectiveSpaceOver_of_isAmple
@@ -141,27 +143,27 @@ the hypothesis `hA`, `Quot^{P, M₀}_{F/U/W}` is represented over `W` for every 
 quasi-coherent `F` on `h_U`. -/
 private theorem isRepresented_schemeQuotSituation_of_tensorPowModule
     (hA : ∀ (W' U' : BigFppfOver B integerBase ℤS) (n : ℕ) (q : U' ⟶ W')
-      (i : U' ⟶ projectiveSite B n W'), IsAffine ((𝒯).obj W') →
+      (i : U' ⟶ projectiveSite B n W'), AlgebraicGeometry.IsAffine ((𝒯).obj W') →
       _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i) →
       i ≫ projectiveSiteStructure B n W' = q →
       ∀ (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
         (F' : Modules.{u, u} B integerBase ℤS (schemeSpace U').obj (schemeSpace U').property)
-        (hF' : F'.IsQuasicoherentOnSite), SheafOfModules.IsFinitePresentationOnSite F' →
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')), SheafOfModules.IsFinitePresentationOnSite F' →
       ∀ (P' : ℤ → ℤ) (p' : Polynomial ℚ), (∀ m : ℤ, p'.eval (m : ℚ) = (P' m : ℚ)) →
         (schemeQuotSituation q hq F' hF').IsRepresentedSeparatedFinitePresentation W' (𝟙 _)
           ((schemeQuotSituation q hq F' hF').hilbertPolynomialQuot (projectiveTwist i) P'))
     {W U : BigFppfOver B integerBase ℤS} {n : ℕ} {q : U ⟶ W} {i : U ⟶ projectiveSite B n W}
-    (hW : IsAffine ((𝒯).obj W)) (hi : _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i))
+    (hW : AlgebraicGeometry.IsAffine ((𝒯).obj W)) (hi : _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i))
     (hiq : i ≫ projectiveSiteStructure B n W = q)
     (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
     (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-    (hF : F.IsQuasicoherentOnSite) (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (M₀ : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
     [hM₀ : Stacks.SheafOfModules.IsInvertible
       (structurePresheaf B integerBase ℤS (schemeSpace U).obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B integerBase ℤS
         (schemeSpace U).obj (schemeSpace U).property).O)).property M₀]
-    (hM₀qc : M₀.IsQuasicoherentOnSite)
+    (hM₀qc : (SheafOfModules.IsQuasicoherentOnSite M₀))
     [hN : Stacks.Ample.IsInvertibleModule ((𝒯).obj U)
       (restrictToChartScheme B integerBase ℤS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B integerBase ℤS U) M₀ (idEtaleChart B integerBase ℤS U))]
@@ -170,7 +172,7 @@ private theorem isRepresented_schemeQuotSituation_of_tensorPowModule
         (restrictToChartScheme B integerBase ℤS (yoneda.obj U)
           (isAlgebraicSpace_yoneda B integerBase ℤS U) M₀ (idEtaleChart B integerBase ℤS U))
         (d : ℤ) ≅
-      (Scheme.Modules.pullback ((𝒯).map i)).obj (projectiveSpaceTwistingSheaf n ((𝒯).obj W)))
+      (AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map i)).obj (projectiveSpaceTwistingSheaf n ((𝒯).obj W)))
     {P : ℤ → ℤ} {p : Polynomial ℚ} (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) :
     (schemeQuotSituation q hq F hF).IsRepresentedSeparatedFinitePresentation W (𝟙 _)
       ((schemeQuotSituation q hq F hF).hilbertPolynomialQuot M₀ (hL := hM₀) P) := by
@@ -183,7 +185,7 @@ private theorem isRepresented_schemeQuotSituation_of_tensorPowModule
             (productSpace n (schemeSpace W)).property).O)).property M :=
     stacksIsInvertible_modulePullback_obj B integerBase ℤS
       (productFst n (schemeSpace W)) (twistingModuleBase B n)
-  have hMqc : M.IsQuasicoherentOnSite :=
+  have hMqc : (SheafOfModules.IsQuasicoherentOnSite M) :=
     isQuasicoherentOnSite_of_isInvertible B integerBase ℤS _ M
       (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hM)
   have hM₀' : Stacks.SheafOfModules.IsInvertible
@@ -224,7 +226,7 @@ private theorem isRepresented_canonicalBaseChanged_of_isPullback
     (x : yoneda.obj U ⟶ D.X.obj) (q : U ⟶ W) (hsq : IsPullback x (yoneda.map q) D.f.hom ξ)
     (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
     (h : ∀ (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-      (hF : F.IsQuasicoherentOnSite), SheafOfModules.IsFinitePresentationOnSite F →
+      (hF : (SheafOfModules.IsQuasicoherentOnSite F)), SheafOfModules.IsFinitePresentationOnSite F →
       (schemeQuotSituation q hq F hF).IsRepresentedSeparatedFinitePresentation W (𝟙 _)
         ((schemeQuotSituation q hq F hF).hilbertPolynomialQuot
           ((modulePullback B integerBase ℤS (ObjectProperty.homMk x : schemeSpace U ⟶ D.X)).obj L)
@@ -298,12 +300,12 @@ presentation and quasi-compact over `W'`. Then for every affine scheme `W` with 
 is `Quot^{P, L_W}_{F_W/X_W/W}`. -/
 theorem isRepresentedSeparatedFinitePresentation_canonicalBaseChanged
     (hA : ∀ (W' U' : BigFppfOver B integerBase ℤS) (n : ℕ) (q : U' ⟶ W')
-      (i : U' ⟶ projectiveSite B n W'), IsAffine ((𝒯).obj W') →
+      (i : U' ⟶ projectiveSite B n W'), AlgebraicGeometry.IsAffine ((𝒯).obj W') →
       _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i) →
       i ≫ projectiveSiteStructure B n W' = q →
       ∀ (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
         (F' : Modules.{u, u} B integerBase ℤS (schemeSpace U').obj (schemeSpace U').property)
-        (hF' : F'.IsQuasicoherentOnSite), SheafOfModules.IsFinitePresentationOnSite F' →
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')), SheafOfModules.IsFinitePresentationOnSite F' →
       ∀ (P' : ℤ → ℤ) (p' : Polynomial ℚ), (∀ m : ℤ, p'.eval (m : ℚ) = (P' m : ℚ)) →
         (schemeQuotSituation q hq F' hF').IsRepresentedSeparatedFinitePresentation W' (𝟙 _)
           ((schemeQuotSituation q hq F' hF').hilbertPolynomialQuot (projectiveTwist i) P'))
@@ -316,7 +318,7 @@ theorem isRepresentedSeparatedFinitePresentation_canonicalBaseChanged
     (hamp : IsRelativelyAmple B integerBase ℤS D.f L)
     {P : ℤ → ℤ} {p : Polynomial ℚ} (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ))
     (W : BigFppfOver B integerBase ℤS) (ξ : yoneda.obj W ⟶ D.Y.obj)
-    (hW : IsAffine ((𝒯).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((𝒯).obj W)) :
     IsRepresentedSeparatedFinitePresentation
       (D.canonicalBaseChanged (ObjectProperty.homMk (Y := D.Y) (X := schemeSpace W) ξ)) W (𝟙 _)
       (@hilbertPolynomialQuot B integerBase ℤS
@@ -347,12 +349,12 @@ affine statement `hA` for immersions into `ℙⁿ`), `Quot^{P, L}_{F/X/B}` is an
 separated and of finite presentation over `B` (the reduction to affine bases is Stacks 03KG). -/
 theorem isSeparatedFinitePresentationAlgebraicSpaceOver_hilbertPolynomialQuot_of_immersion
     (hA : ∀ (W' U' : BigFppfOver B integerBase ℤS) (n : ℕ) (q : U' ⟶ W')
-      (i : U' ⟶ projectiveSite B n W'), IsAffine ((𝒯).obj W') →
+      (i : U' ⟶ projectiveSite B n W'), AlgebraicGeometry.IsAffine ((𝒯).obj W') →
       _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i) →
       i ≫ projectiveSiteStructure B n W' = q →
       ∀ (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
         (F' : Modules.{u, u} B integerBase ℤS (schemeSpace U').obj (schemeSpace U').property)
-        (hF' : F'.IsQuasicoherentOnSite), SheafOfModules.IsFinitePresentationOnSite F' →
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')), SheafOfModules.IsFinitePresentationOnSite F' →
       ∀ (P' : ℤ → ℤ) (p' : Polynomial ℚ), (∀ m : ℤ, p'.eval (m : ℚ) = (P' m : ℚ)) →
         (schemeQuotSituation q hq F' hF').IsRepresentedSeparatedFinitePresentation W' (𝟙 _)
           ((schemeQuotSituation q hq F' hF').hilbertPolynomialQuot (projectiveTwist i) P'))
@@ -375,3 +377,4 @@ theorem isSeparatedFinitePresentationAlgebraicSpaceOver_hilbertPolynomialQuot_of
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

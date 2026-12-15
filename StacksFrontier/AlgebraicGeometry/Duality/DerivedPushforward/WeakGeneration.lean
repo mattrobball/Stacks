@@ -85,7 +85,7 @@ Tags 0GZ0 and 0GZZ on the other route. A tag here would report an open tag as fo
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -123,7 +123,7 @@ theorem isLeftAdjoint_quasiCoherentDerivedPushforward_of_generating
     (Stacks.Duality.quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint := by
   have hsum := hasCoproducts_quasiCoherentDerivedCategory X
   obtain ⟨_, adj, _, _⟩ :=
-    Pretriangulated.exists_isTriangulated_rightAdjoint_of_generating_of_factorsThroughSigma
+    CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_generating_of_factorsThroughSigma
       (Stacks.Duality.quasiCoherentDerivedPushforward f hpush) E hE hE'
   exact adj.isLeftAdjoint
 

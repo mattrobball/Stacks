@@ -44,7 +44,7 @@ and for its right t-exactness; the universe of the derived category stays indepe
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u d
 

@@ -50,6 +50,7 @@ same parity as `n`.
 * [The Stacks Project, Tag 09KN](https://stacks.math.columbia.edu/tag/09KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DifferentialGraded.NativeCover
@@ -653,3 +654,4 @@ theorem shiftDG_isDirectSumOfShifts
 end DifferentialGraded.NativeCover
 
 end
+end Stacks

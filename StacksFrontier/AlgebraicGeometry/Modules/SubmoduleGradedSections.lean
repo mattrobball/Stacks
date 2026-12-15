@@ -41,9 +41,10 @@ the inclusion is sectionwise the inclusion of a submodule, and
 open.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -76,7 +77,7 @@ definitionally equal; this is the respelling that lets a statement about the sub
 be read as a statement about a submodule of `Γ(ℱ, U)`, which is where the ring-level filtration
 theory lives. -/
 def sectionsSubmoduleEquiv (N : F.Submodule) (U : X.Opens) :
-    Γ(N.asModules, U) ≃ₗ[Γ(X, U)] ↥(sectionsSubmodule N U) where
+    Γ((SheafOfModules.Submodule.asModules N), U) ≃ₗ[Γ(X, U)] ↥(sectionsSubmodule N U) where
   toFun s := ⟨s.val, s.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -87,7 +88,7 @@ def sectionsSubmoduleEquiv (N : F.Submodule) (U : X.Opens) :
 /-- The respelling carries the range of the sections of an inclusion of subsheaves onto the part
 of the smaller subsheaf's sections lying inside the larger's. -/
 theorem map_range_sectionsSubmoduleEquiv {N N' : F.Submodule} (hle : N ≤ N') (U : X.Opens) :
-    Submodule.map (sectionsSubmoduleEquiv N' U : Γ(N'.asModules, U) →ₗ[Γ(X, U)] _)
+    Submodule.map (sectionsSubmoduleEquiv N' U : Γ((SheafOfModules.Submodule.asModules N'), U) →ₗ[Γ(X, U)] _)
         (LinearMap.range (Scheme.Modules.sectionsLinearMap
           (SheafOfModules.Submodule.homOfLEModules hle) U))
       = Submodule.comap (sectionsSubmodule N' U).subtype (sectionsSubmodule N U) := by
@@ -100,7 +101,7 @@ theorem map_range_sectionsSubmoduleEquiv {N N' : F.Submodule} (hle : N ≤ N') (
 For `V` affine and both subsheaves quasi-coherent, `Γ(𝒩'/𝒩, V)` is the ring-level graded piece
 `Stacks.FittingFiltration.gradedQuot (𝒩(V)) (𝒩'(V))`, which for `𝒩 ≤ 𝒩'` is `𝒩'(V)/𝒩(V)`. -/
 def submoduleGradedSectionsEquiv {N N' : F.Submodule} (hle : N ≤ N')
-    [N.asModules.IsQuasicoherent] [N'.asModules.IsQuasicoherent] (V : X.affineOpens) :
+    [(SheafOfModules.Submodule.asModules N).IsQuasicoherent] [(SheafOfModules.Submodule.asModules N').IsQuasicoherent] (V : X.affineOpens) :
     Stacks.FittingFiltration.gradedQuot (sectionsSubmodule N V.val) (sectionsSubmodule N' V.val)
       ≃ₗ[Γ(X, V.val)] Γ(submoduleGraded hle, V.val) :=
   (Submodule.Quotient.equiv _ _ (sectionsSubmoduleEquiv N' V.val).symm
@@ -110,3 +111,4 @@ def submoduleGradedSectionsEquiv {N N' : F.Submodule} (hle : N ≤ N')
 end AlgebraicGeometry
 
 end
+end Stacks

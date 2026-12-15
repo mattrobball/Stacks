@@ -52,9 +52,10 @@ by `Set.encard`, whose value is infinity exactly when the set is infinite.
 * [The Stacks Project, Tag 0C26](https://stacks.math.columbia.edu/tag/0C26)
 -/
 
+namespace Stacks
 universe u v
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A local ring is unibranch if its reduction is a domain and the integral closure of its
 reduction in its field of fractions is local. -/
@@ -107,3 +108,4 @@ noncomputable def numberOfGeometricBranches (A : Type u) (ksep : Type v) (Ash : 
     [IsSepClosure (IsLocalRing.ResidueField A) ksep] [CommRing Ash] [IsLocalRing Ash]
     [Algebra A Ash] [IsLocalRing.IsHenselization A ksep Ash] : ℕ∞ :=
   (minimalPrimes Ash).encard
+end Stacks

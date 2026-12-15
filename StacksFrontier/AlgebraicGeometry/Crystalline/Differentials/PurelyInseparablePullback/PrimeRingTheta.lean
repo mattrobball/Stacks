@@ -38,11 +38,12 @@ proof of Tag 07N1, its free `B`-module basis `z^i ξ^[n]` with `0 ≤ i < p` and
 * [Stacks Project, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -57,19 +58,19 @@ public abbrev XiAlg : Type u := DividedPowerAlgebra (B : Type u) (Unit →₀ (B
 
 /-- `B⟨ξ⟩` as a divided power ring, with divided power ideal `J B⟨ξ⟩ + B⟨ξ⟩₊`. -/
 public abbrev xiRing : DividedPowerRing.{u} :=
-  dividedPowerPolynomialDividedPowerRing B Unit
+  DividedPowers.dividedPowerPolynomialDividedPowerRing B Unit
 
 /-- The divided power variable `ξ`. -/
-public def xi : XiAlg B := dividedPowerPolynomialVariable (B : Type u) ()
+public def xi : XiAlg B := DividedPowers.dividedPowerPolynomialVariable (B : Type u) ()
 
 /-- The divided power monomial `ξ^[n]`. -/
 public def xiMonomial (n : ℕ) : XiAlg B :=
-  dividedPowerPolynomialVariableMonomial (B : Type u) () n
+  DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type u) () n
 
 /-- The divided powers of `ξ` are the divided power monomials `ξ^[n]`. -/
 public theorem dpow_xi (n : ℕ) :
     (xiRing B).dividedPowers.dpow n (xi B) = xiMonomial B n :=
-  dividedPowerPolynomialDividedPowers_dpow_variable B Unit () n
+  DividedPowers.dividedPowerPolynomialDividedPowers_dpow_variable B Unit () n
 
 /-- The reindexing `(Unit →₀ ℕ) ≃ ℕ` of the exponents of one divided power variable. -/
 public def unitFinsuppEquiv : (Unit →₀ ℕ) ≃ ℕ :=
@@ -77,23 +78,23 @@ public def unitFinsuppEquiv : (Unit →₀ ℕ) ≃ ℕ :=
 
 /-- `B⟨ξ⟩` is free as a `B`-module on the divided power monomials `ξ^[n]`. -/
 public def basisXi : Module.Basis ℕ (B : Type u) (XiAlg B) :=
-  (dividedPowerPolynomialMonomialBasis (B : Type u) Unit).reindex unitFinsuppEquiv
+  (DividedPowers.dividedPowerPolynomialMonomialBasis (B : Type u) Unit).reindex unitFinsuppEquiv
 
 /-- The `n`-th basis vector of `B⟨ξ⟩` over `B` is the divided power monomial `ξ^[n]`. -/
 @[simp] public theorem basisXi_apply (n : ℕ) : basisXi B n = xiMonomial B n := by
   classical
-  rw [basisXi, Module.Basis.reindex_apply, dividedPowerPolynomialMonomialBasis_apply]
+  rw [basisXi, Module.Basis.reindex_apply, DividedPowers.dividedPowerPolynomialMonomialBasis_apply]
   have h : unitFinsuppEquiv.symm n = Finsupp.single () n := by
     ext
     simp [unitFinsuppEquiv]
-  rw [h, xiMonomial, dividedPowerPolynomialVariableMonomial,
-    dividedPowerPolynomialMonomial, Finsupp.prod_single_index]
+  rw [h, xiMonomial, DividedPowers.dividedPowerPolynomialVariableMonomial,
+    DividedPowers.dividedPowerPolynomialMonomial, Finsupp.prod_single_index]
   exact DividedPowerAlgebra.dp_zero
 
 /-- `B⟨ξ⟩` is nontrivial whenever `B` is, because the augmentation splits `B → B⟨ξ⟩`. -/
 public theorem nontrivial_xiAlg [Nontrivial (B : Type u)] : Nontrivial (XiAlg B) := by
   refine ⟨1, 0, fun h ↦ ?_⟩
-  have h1 := congrArg (dividedPowerPolynomialAugmentation (B : Type u) Unit) h
+  have h1 := congrArg (DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit) h
   rw [map_one, map_zero] at h1
   exact one_ne_zero h1
 
@@ -184,7 +185,7 @@ public def basisZXi [Nontrivial (XiAlg B)] (hp : p ≠ 0) :
 /-- The basis vector indexed by `(0, 0)` is `1`. -/
 public theorem basisZXi_zero [Nontrivial (XiAlg B)] (hp : p ≠ 0) :
     basisZXi B p lam hp (0, ⟨0, Nat.pos_of_ne_zero hp⟩) = 1 := by
-  rw [basisZXi_apply, xiMonomial, dividedPowerPolynomialVariableMonomial]
+  rw [basisZXi_apply, xiMonomial, DividedPowers.dividedPowerPolynomialVariableMonomial]
   simp [DividedPowerAlgebra.dp_zero]
 
 /-- The `B`-linear coordinate of `z^0 ξ^[0] = 1`, a retraction of `B → B[z]⟨ξ⟩/(ξ - (z^p - λ))`.
@@ -232,7 +233,7 @@ public theorem basisZXi_eq_xiElt [Nontrivial (XiAlg B)] (hp : p ≠ 0) (n : ℕ)
 
 /-- `ξ^[0] z^i` is the ordinary power `z^i`. -/
 public theorem xiElt_zero_left (i : ℕ) : xiElt B p lam 0 i = zElt B p lam ^ i := by
-  rw [xiElt, xiMonomial, dividedPowerPolynomialVariableMonomial]
+  rw [xiElt, xiMonomial, DividedPowers.dividedPowerPolynomialVariableMonomial]
   simp [DividedPowerAlgebra.dp_zero]
 
 /-- `ξ^[n] z^0` is the image of the divided power monomial `ξ^[n]`. -/
@@ -359,7 +360,7 @@ public theorem linearMap_ext_xiElt [Nontrivial (XiAlg B)] (hp : p ≠ 0) {N : Ty
 
 section AtPrime
 
-variable [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)]
+variable [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
 
 /-- A natural number prime to `p` is invertible in any `ℤ_(p)`-algebra. -/
 public theorem isUnit_natCast_of_not_dvd {k : ℕ} (hk : ¬ p ∣ k) :
@@ -370,14 +371,14 @@ public theorem isUnit_natCast_of_not_dvd {k : ℕ} (hk : ¬ p ∣ k) :
   have hmem : (k : ℤ) ∈ (Ideal.span ({(p : ℤ)} : Set ℤ)).primeCompl := by
     change (k : ℤ) ∉ Ideal.span ({(p : ℤ)} : Set ℤ)
     simpa only [Ideal.mem_span_singleton, Int.natCast_dvd_natCast] using hk
-  have h1 : IsUnit (algebraMap ℤ (IntegersAtPrime p) (k : ℤ)) :=
-    (IsLocalization.AtPrime.isUnit_to_map_iff (IntegersAtPrime p)
+  have h1 : IsUnit (algebraMap ℤ (DividedPowers.IntegersAtPrime p) (k : ℤ)) :=
+    (IsLocalization.AtPrime.isUnit_to_map_iff (DividedPowers.IntegersAtPrime p)
       (Ideal.span ({(p : ℤ)} : Set ℤ)) (k : ℤ)).2 hmem
-  have h2 : IsUnit ((k : IntegersAtPrime p)) := by
-    have hcast : algebraMap ℤ (IntegersAtPrime p) (k : ℤ) = ((k : ℕ) : IntegersAtPrime p) := by
+  have h2 : IsUnit ((k : DividedPowers.IntegersAtPrime p)) := by
+    have hcast : algebraMap ℤ (DividedPowers.IntegersAtPrime p) (k : ℤ) = ((k : ℕ) : DividedPowers.IntegersAtPrime p) := by
       simp
     rwa [hcast] at h1
-  simpa only [map_natCast] using h2.map (algebraMap (IntegersAtPrime p) (B : Type u))
+  simpa only [map_natCast] using h2.map (algebraMap (DividedPowers.IntegersAtPrime p) (B : Type u))
 
 end AtPrime
 
@@ -390,13 +391,13 @@ public theorem not_dvd_add_mul {i m : ℕ} (hi : 1 ≤ i) (hip : i < p) : ¬ p �
   exact absurd (Nat.le_of_dvd hi h1) (by omega)
 
 /-- A natural number `i` with `1 ≤ i < p` is invertible in any `ℤ_(p)`-algebra. -/
-public theorem isUnit_natCast_of_lt [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)]
+public theorem isUnit_natCast_of_lt [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
     {i : ℕ} (hi : 1 ≤ i) (hip : i < p) : IsUnit ((i : (B : Type u))) :=
   isUnit_natCast_of_not_dvd B p (Nat.not_dvd_of_pos_of_lt hi hip)
 
 /-- A natural number `i + p m` with `1 ≤ i < p` is invertible in any `ℤ_(p)`-algebra. -/
 public theorem isUnit_natCast_add_mul [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)] {i m : ℕ} (hi : 1 ≤ i) (hip : i < p) :
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] {i m : ℕ} (hi : 1 ≤ i) (hip : i < p) :
     IsUnit (((i + p * m : ℕ) : (B : Type u))) :=
   isUnit_natCast_of_not_dvd B p (not_dvd_add_mul p hi hip)
 
@@ -458,7 +459,7 @@ public theorem theta_partialZ_one [Nontrivial (XiAlg B)] (hp : p ≠ 0)
 /-- `θ(∂_z z^j) = p z^j` for `1 ≤ j < p`, since `∂_z z^j = j z^{j-1}` and
 `θ(z^{j-1}) = p z^j / j`. -/
 public theorem theta_partialZ_pow [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
     {pz : primeRing B p lam →ₗ[(B : Type u)] primeRing B p lam}
     (hpz : PartialZValues B p lam pz) (j : ℕ) (hj1 : 1 ≤ j) (hj : j < p) :
     theta B p lam hp (pz (xiElt B p lam 0 j)) =
@@ -498,7 +499,7 @@ public theorem theta_partialZ_xiMonomial [Nontrivial (XiAlg B)] (hp : p ≠ 0)
 /-- `θ(∂_z (z^j ξ^[n+1])) = p z^j ξ^[n+1]` for `1 ≤ j < p`: the two terms of `∂_z (z^j ξ^[n+1])`
 are matched exactly by the defining recursion of `θ` on `z^{j-1} ξ^[n+1]`. -/
 public theorem theta_partialZ_xiElt_succ [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
     {pz : primeRing B p lam →ₗ[(B : Type u)] primeRing B p lam}
     (hpz : PartialZValues B p lam pz) (n j : ℕ) (hj1 : 1 ≤ j) (hj : j < p) :
     theta B p lam hp (pz (xiElt B p lam (n + 1) j)) =
@@ -513,7 +514,7 @@ public theorem theta_partialZ_xiElt_succ [Nontrivial (XiAlg B)] [Fact p.Prime]
 /-- **Assumption (07Q5) on a basis vector.** The remainder `p z^j ξ^[n] - θ(∂_z (z^j ξ^[n]))` is
 the image of `ε(z^j ξ^[n]) ∈ B`. -/
 public theorem smul_sub_theta_partialZ_xiElt [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
     {pz : primeRing B p lam →ₗ[(B : Type u)] primeRing B p lam}
     (hpz : PartialZValues B p lam pz) (n j : ℕ) (hj : j < p) :
     ((p : ℕ) : (B : Type u)) • xiElt B p lam n j -
@@ -543,7 +544,7 @@ public theorem smul_sub_theta_partialZ_xiElt [Nontrivial (XiAlg B)] [Fact p.Prim
 footnote of the source: the remainder `p f - θ(∂_z f)` is the image of the element
 `epsilon f` of `B`, which is `p` on `1`, `-p λ` on `ξ` and zero on every other basis vector. -/
 public theorem smul_sub_theta_partialZ [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
     {pz : primeRing B p lam →ₗ[(B : Type u)] primeRing B p lam}
     (hpz : PartialZValues B p lam pz) (f : primeRing B p lam) :
     ((p : ℕ) : (B : Type u)) • f - theta B p lam hp (pz f) =
@@ -559,7 +560,7 @@ public theorem smul_sub_theta_partialZ [Nontrivial (XiAlg B)] [Fact p.Prime]
 /-- The values of `θ` on the free basis satisfy `∂_z(θ(z^i ξ^[n])) = p z^i ξ^[n]`, by induction
 on `n` and case distinction on whether `i` is the top power `p - 1` of `z`. -/
 public theorem partialZ_thetaBasis [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
     {pz : primeRing B p lam →ₗ[(B : Type u)] primeRing B p lam}
     (hpz : PartialZValues B p lam pz) (n : ℕ) (i : Fin p) :
     pz (thetaBasis B p lam n i) = ((p : ℕ) : (B : Type u)) • xiElt B p lam n (i : ℕ) := by
@@ -609,7 +610,7 @@ public theorem partialZ_thetaBasis [Fact p.Prime]
 /-- **Assumption (07Q3) of Lemma 07Q7 for the extension of Tag 07N1.**  The composite
 `∂_z ∘ θ` is multiplication by `p`. -/
 public theorem partialZ_theta [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (hp : p ≠ 0)
     {pz : primeRing B p lam →ₗ[(B : Type u)] primeRing B p lam}
     (hpz : PartialZValues B p lam pz) (f : primeRing B p lam) :
     pz (theta B p lam hp f) = ((p : ℕ) : (B : Type u)) • f := by
@@ -629,3 +630,4 @@ end Crystalline.PthRootExtension
 end
 
 end
+end Stacks

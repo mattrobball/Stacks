@@ -118,8 +118,8 @@ identity with the identity functor. -/
 private theorem pullbackId_hom_val_app_pullbackSection {Z : Scheme.{u}} (M : Z.Modules)
     (U : Z.Opens) (h : U ≤ (𝟙 Z) ⁻¹ᵁ U) (s : M.val.obj (op U)) :
     (((Scheme.Modules.pullbackId Z).hom.app M).val.app (op U))
-        (Scheme.Modules.pullbackSection (𝟙 Z) M U U h s) = s := by
-  rw [show Scheme.Modules.pullbackSection (𝟙 Z) M U U h s =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 Z) M U U h s) = s := by
+  rw [show AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 Z) M U U h s =
       (((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 Z)).unit.app M).val.app (op U)) s from
     Stacks.Conormal.pullbackSection_self (𝟙 Z) M U s]
   have key := congrArg (fun q : M ⟶ (Scheme.Modules.pushforward (𝟙 Z)).obj M =>
@@ -169,17 +169,17 @@ noncomputable def retractionIso (hp : i ≫ p = 𝟙 Z) (M : Z.Modules) :
 private theorem retractionComparisonInv_app_pullbackSection (hp : i ≫ p = 𝟙 Z)
     (M : Z.Modules) (U : Z.Opens) (s : M.val.obj (op U)) :
     (Scheme.Modules.Hom.app (retractionComparisonInv i p hp M) U)
-        (Scheme.Modules.pullbackSection i ((Scheme.Modules.pullback p).obj M) (p ⁻¹ᵁ U) U
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i ((Scheme.Modules.pullback p).obj M) (p ⁻¹ᵁ U) U
           (le_preimage_preimage i p hp U)
-          (Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl s)) = s := by
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl s)) = s := by
   have h₁ : U ≤ (i ≫ p) ⁻¹ᵁ U := by rw [hp]; exact le_rfl
   have h₂ : U ≤ (𝟙 Z) ⁻¹ᵁ U := le_rfl
   change (((Scheme.Modules.pullbackId Z).hom.app M).val.app (op U))
     ((((Scheme.Modules.pullbackCongr hp).hom.app M).val.app (op U))
       ((((Scheme.Modules.pullbackComp i p).hom.app M).val.app (op U)) _)) = s
-  rw [Scheme.Modules.pullbackSection_comp i p M U (p ⁻¹ᵁ U) U le_rfl
+  rw [AlgebraicGeometry.Scheme.Modules.pullbackSection_comp i p M U (p ⁻¹ᵁ U) U le_rfl
       (le_preimage_preimage i p hp U) h₁ s,
-    Scheme.Modules.pullbackSection_congr hp M U U h₁ h₂ s]
+    AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hp M U U h₁ h₂ s]
   exact pullbackId_hom_val_app_pullbackSection M U h₂ s
 
 /-- **The comparison map of a retraction, on sections.**  For `i ≫ p = 𝟙 Z` the map
@@ -188,9 +188,9 @@ private theorem retractionComparisonInv_app_pullbackSection (hp : i ≫ p = 𝟙
 theorem retractionComparison_val_app (hp : i ≫ p = 𝟙 Z) (M : Z.Modules) (U : Z.Opens)
     (s : M.val.obj (op U)) :
     ((retractionComparison i p hp M).val.app (op U)) s =
-      Scheme.Modules.pullbackSection i ((Scheme.Modules.pullback p).obj M) (p ⁻¹ᵁ U) U
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i ((Scheme.Modules.pullback p).obj M) (p ⁻¹ᵁ U) U
         (le_preimage_preimage i p hp U)
-        (Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl s) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl s) := by
   refine (ConcreteCategory.bijective_of_isIso
     (Scheme.Modules.Hom.app (retractionComparisonInv i p hp M) U)).injective ?_
   rw [retractionComparisonInv_app_pullbackSection i p hp M U s]
@@ -209,9 +209,9 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 /-- Pulling a section of the structure sheaf back is additive. -/
 private theorem pullbackSection_sub {Z C : Scheme.{u}} (a : Z ⟶ C) (F : C.Modules)
     (U : C.Opens) (V : Z.Opens) (h : V ≤ a ⁻¹ᵁ U) (x y : F.val.obj (op U)) :
-    Scheme.Modules.pullbackSection a F U V h (x - y) =
-      Scheme.Modules.pullbackSection a F U V h x -
-        Scheme.Modules.pullbackSection a F U V h y :=
+    AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h (x - y) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h x -
+        AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h y :=
   (congrArg
       (ConcreteCategory.hom (((Scheme.Modules.pullback a).obj F).val.map (homOfLE h).op))
       (map_sub (ConcreteCategory.hom
@@ -227,8 +227,8 @@ theorem diagonal_comp_structureMorphism :
 `Δ^* Ω_{X ×_S X/S} ⟶ Ω_{X/S}` of [Stacks, Tag 01UV]. -/
 noncomputable def diagonalDifferentialsMap :
     (Scheme.Modules.pullback (pullback.diagonal f)).obj
-        (relativeDifferentials (pullback.fst f f ≫ f)) ⟶ relativeDifferentials f :=
-  relativeDifferentialsMap (pullback.diagonal f) (pullback.fst f f ≫ f) f (𝟙 S)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (pullback.diagonal f) (pullback.fst f f ≫ f) f (𝟙 S)
     (diagonal_comp_structureMorphism f)
 
 /-- **The inclusion of a projection**: for a morphism `p : X ×_S X ⟶ X` over `S` which is a left
@@ -236,11 +236,11 @@ inverse of the diagonal, the composite of the comparison `Ω_{X/S} ≅ Δ^* p^* 
 pullback along `Δ` of the canonical map `p^* Ω_{X/S} ⟶ Ω_{X ×_S X/S}` of [Stacks, Tag 01UV]. -/
 noncomputable def projInclusion (p : pullback f f ⟶ X)
     (hp : pullback.diagonal f ≫ p = 𝟙 X) (hpf : p ≫ f = pullback.fst f f ≫ f) :
-    relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
-      (relativeDifferentials (pullback.fst f f ≫ f)) :=
-  retractionComparison (pullback.diagonal f) p hp (relativeDifferentials f) ≫
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) :=
+  retractionComparison (pullback.diagonal f) p hp (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≫
     (Scheme.Modules.pullback (pullback.diagonal f)).map
-      (relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
         (hpf.trans (Category.comp_id _).symm))
 
 /-- **Each projection inclusion is a section of the second arrow.**  This is the splitting of
@@ -248,28 +248,28 @@ noncomputable def projInclusion (p : pullback f f ⟶ X)
 explicit form of the identity `pr_i ∘ Δ = id` on differentials. -/
 theorem projInclusion_comp_diagonalDifferentialsMap (p : pullback f f ⟶ X)
     (hp : pullback.diagonal f ≫ p = 𝟙 X) (hpf : p ≫ f = pullback.fst f f ≫ f) :
-    projInclusion f p hp hpf ≫ diagonalDifferentialsMap f = 𝟙 (relativeDifferentials f) := by
-  have hA : IsRelativeDifferentialsMap p f (pullback.fst f f ≫ f)
-      (relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
+    projInclusion f p hp hpf ≫ diagonalDifferentialsMap f = 𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) := by
+  have hA : AlgebraicGeometry.Scheme.Hom.IsRelativeDifferentialsMap p f (pullback.fst f f ≫ f)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
         (hpf.trans (Category.comp_id _).symm)) :=
-    (isRelativeDifferentialsMap_iff_eq p f (pullback.fst f f ≫ f) (𝟙 S) _ _).mpr rfl
-  have hB : IsRelativeDifferentialsMap (pullback.diagonal f) (pullback.fst f f ≫ f) f
+    (AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_iff_eq p f (pullback.fst f f ≫ f) (𝟙 S) _ _).mpr rfl
+  have hB : AlgebraicGeometry.Scheme.Hom.IsRelativeDifferentialsMap (pullback.diagonal f) (pullback.fst f f ≫ f) f
       (diagonalDifferentialsMap f) :=
-    (isRelativeDifferentialsMap_iff_eq (pullback.diagonal f) (pullback.fst f f ≫ f) f (𝟙 S)
+    (AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_iff_eq (pullback.diagonal f) (pullback.fst f f ≫ f) f (𝟙 S)
       (diagonal_comp_structureMorphism f) _).mpr rfl
   have e1 := ((hA.comp hB).congr_left hp).unique (𝟙 S) (by simp)
-    (isRelativeDifferentialsMap_id f)
+    (AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_id f)
   rw [projInclusion, diagonalDifferentialsMap, retractionComparison]
   simp only [Category.assoc]
-  rw [show (Scheme.Modules.pullbackCongr hp).inv.app (relativeDifferentials f) ≫
-      (Scheme.Modules.pullbackComp (pullback.diagonal f) p).inv.app (relativeDifferentials f) ≫
+  rw [show (Scheme.Modules.pullbackCongr hp).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≫
+      (Scheme.Modules.pullbackComp (pullback.diagonal f) p).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≫
         (Scheme.Modules.pullback (pullback.diagonal f)).map
-          (relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
             (hpf.trans (Category.comp_id _).symm)) ≫
-        relativeDifferentialsMap (pullback.diagonal f) (pullback.fst f f ≫ f) f (𝟙 S)
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (pullback.diagonal f) (pullback.fst f f ≫ f) f (𝟙 S)
           (diagonal_comp_structureMorphism f) =
-      (Scheme.Modules.pullbackId X).hom.app (relativeDifferentials f) from e1]
-  exact (Scheme.Modules.pullbackId X).inv_hom_id_app (relativeDifferentials f)
+      (Scheme.Modules.pullbackId X).hom.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) from e1]
+  exact (Scheme.Modules.pullbackId X).inv_hom_id_app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
 
 /-- **The projection inclusion, on sections.**  It carries the universal differential `d b` of a
 local section `b` of `𝒪_X` over `U` to the pullback along `Δ` of the universal differential of
@@ -277,57 +277,57 @@ local section `b` of `𝒪_X` over `U` to the pullback along `Δ` of the univers
 theorem projInclusion_val_app_d (p : pullback f f ⟶ X)
     (hp : pullback.diagonal f ≫ p = 𝟙 X) (hpf : p ≫ f = pullback.fst f f ≫ f)
     (U : X.Opens) (b : Γ(X, U)) :
-    ((projInclusion f p hp hpf).val.app (op U)) ((universalRelativeDerivation f).d b) =
-      Scheme.Modules.pullbackSection (pullback.diagonal f)
-        (relativeDifferentials (pullback.fst f f ≫ f)) (p ⁻¹ᵁ U) U
+    ((projInclusion f p hp hpf).val.app (op U)) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.diagonal f)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (p ⁻¹ᵁ U) U
         (le_preimage_preimage (pullback.diagonal f) p hp U)
-        ((universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b)) := by
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b)) := by
   change ((((Scheme.Modules.pullback (pullback.diagonal f)).map
-      (relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap p f (pullback.fst f f ≫ f) (𝟙 S)
         (hpf.trans (Category.comp_id _).symm))).val.app (op U)))
     (((retractionComparison (pullback.diagonal f) p hp
-      (relativeDifferentials f)).val.app (op U))
-        ((universalRelativeDerivation f).d b)) = _
-  rw [retractionComparison_val_app, Scheme.Modules.pullbackSection_naturality,
-    Scheme.Hom.relativeDifferentialsMap_pullbackSection, Scheme.Hom.appLE_preimage_self]
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).val.app (op U))
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b)) = _
+  rw [retractionComparison_val_app, AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality,
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_pullbackSection, AlgebraicGeometry.Scheme.Hom.appLE_preimage_self]
 
 /-! ### The direct sum decomposition of the pullback along the diagonal -/
 
 /-- The inclusion `Ω_{X/S} ⟶ Δ^* Ω_{X ×_S X/S}` attached to the first projection. -/
 noncomputable def fstInclusion :
-    relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
-      (relativeDifferentials (pullback.fst f f ≫ f)) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) :=
   projInclusion f (pullback.fst f f) (pullback.diagonal_fst f) rfl
 
 /-- The inclusion `Ω_{X/S} ⟶ Δ^* Ω_{X ×_S X/S}` attached to the second projection. -/
 noncomputable def sndInclusion :
-    relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
-      (relativeDifferentials (pullback.fst f f ≫ f)) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) :=
   projInclusion f (pullback.snd f f) (pullback.diagonal_snd f) pullback.condition.symm
 
 /-- The map `Ω_{X/S} ⊕ Ω_{X/S} ⟶ Δ^* Ω_{X ×_S X/S}` given by the two projection inclusions is
 an isomorphism. -/
 instance isIso_biprodDesc_inclusion :
     IsIso (biprod.desc (fstInclusion f) (sndInclusion f)) := by
-  have h01V1 := isIso_biprodDesc_relativeDifferentialsMap (pullback.fst f f)
+  have h01V1 := AlgebraicGeometry.Scheme.Hom.isIso_biprodDesc_relativeDifferentialsMap (pullback.fst f f)
     (pullback.snd f f) f f (IsPullback.of_hasPullback f f)
   have hpres : PreservesBinaryBiproduct
-      ((Scheme.Modules.pullback (pullback.fst f f)).obj (relativeDifferentials f))
-      ((Scheme.Modules.pullback (pullback.snd f f)).obj (relativeDifferentials f))
+      ((Scheme.Modules.pullback (pullback.fst f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
+      ((Scheme.Modules.pullback (pullback.snd f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
       (Scheme.Modules.pullback (pullback.diagonal f)) :=
     preservesBinaryBiproduct_of_preservesBinaryCoproduct _
   rw [show biprod.desc (fstInclusion f) (sndInclusion f) =
       (biprod.mapIso
             (retractionIso (pullback.diagonal f) (pullback.fst f f)
-              (pullback.diagonal_fst f) (relativeDifferentials f))
+              (pullback.diagonal_fst f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
             (retractionIso (pullback.diagonal f) (pullback.snd f f)
-              (pullback.diagonal_snd f) (relativeDifferentials f))).hom ≫
+              (pullback.diagonal_snd f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))).hom ≫
         ((Scheme.Modules.pullback (pullback.diagonal f)).mapBiprod _ _).inv ≫
           (Scheme.Modules.pullback (pullback.diagonal f)).map
             (biprod.desc
-              (relativeDifferentialsMap (pullback.fst f f) f (pullback.fst f f ≫ f) (𝟙 S)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (pullback.fst f f) f (pullback.fst f f ≫ f) (𝟙 S)
                 (Category.comp_id _).symm)
-              (relativeDifferentialsMap (pullback.snd f f) f (pullback.fst f f ≫ f) (𝟙 S)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (pullback.snd f f) f (pullback.fst f f ≫ f) (𝟙 S)
                 (pullback.condition.symm.trans (Category.comp_id _).symm))) from ?_]
   · infer_instance
   · rw [Limits.biprod.mapBiprod_inv_map_desc]
@@ -339,9 +339,9 @@ decomposition `Ω_{X ×_S X/S} = pr_1^* Ω_{X/S} ⊕ pr_2^* Ω_{X/S}` of [Stacks
 back along the diagonal: the two summands become `Ω_{X/S}` because `Δ ≫ pr_i = id`. -/
 @[stacks 060N "the middle term: Δ^*Ω_{X ×_S X/S} = Ω_{X/S} ⊕ Ω_{X/S}"]
 noncomputable def diagonalBiprodIso :
-    relativeDifferentials f ⊞ relativeDifferentials f ≅
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⊞ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ≅
       (Scheme.Modules.pullback (pullback.diagonal f)).obj
-        (relativeDifferentials (pullback.fst f f ≫ f)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) :=
   asIso (biprod.desc (fstInclusion f) (sndInclusion f))
 
 /-- **[Stacks, Tag 060N]: the right arrow is `(1, 1)`.**  Under the identification
@@ -350,7 +350,7 @@ noncomputable def diagonalBiprodIso :
 @[stacks 060N "the right arrow is (1,1)"]
 theorem diagonalBiprodIso_hom_comp_diagonalDifferentialsMap :
     (diagonalBiprodIso f).hom ≫ diagonalDifferentialsMap f =
-      biprod.desc (𝟙 (relativeDifferentials f)) (𝟙 (relativeDifferentials f)) := by
+      biprod.desc (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) := by
   refine biprod.hom_ext' _ _ ?_ ?_ <;>
     simp [diagonalBiprodIso, fstInclusion, sndInclusion,
       projInclusion_comp_diagonalDifferentialsMap]
@@ -368,15 +368,15 @@ instance isSplitEpi_diagonalDifferentialsMap : IsSplitEpi (diagonalDifferentials
 `Δ^* Ω_{X ×_S X/S}` through the identification
 `Stacks.DiagonalSplitSequence.diagonalBiprodIso`. -/
 noncomputable def leftArrow :
-    relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
-      (relativeDifferentials (pullback.fst f f ≫ f)) :=
-  biprod.lift (-𝟙 (relativeDifferentials f)) (𝟙 (relativeDifferentials f)) ≫
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ (Scheme.Modules.pullback (pullback.diagonal f)).obj
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) :=
+  biprod.lift (-𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) ≫
     (diagonalBiprodIso f).hom
 
 /-- The second projection of the direct sum decomposition, a retraction of the left arrow. -/
 noncomputable def middleToDiff :
     (Scheme.Modules.pullback (pullback.diagonal f)).obj
-        (relativeDifferentials (pullback.fst f f ≫ f)) ⟶ relativeDifferentials f :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f :=
   (diagonalBiprodIso f).inv ≫ biprod.snd
 
 /-- **The map `(-1, 1)` is the difference of the two projection inclusions.**  Written through
@@ -393,7 +393,7 @@ theorem leftArrow_eq : leftArrow f = sndInclusion f - fstInclusion f := by
 /-- `Stacks.DiagonalSplitSequence.middleToDiff` is a retraction of
 `Stacks.DiagonalSplitSequence.leftArrow`. -/
 theorem leftArrow_comp_middleToDiff :
-    leftArrow f ≫ middleToDiff f = 𝟙 (relativeDifferentials f) := by
+    leftArrow f ≫ middleToDiff f = 𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) := by
   rw [leftArrow, middleToDiff, Category.assoc, ← Category.assoc (diagonalBiprodIso f).hom,
     Iso.hom_inv_id, Category.id_comp, biprod.lift_snd]
 
@@ -413,50 +413,50 @@ theorem leftArrow_comp_diagonalDifferentialsMap :
 universal differential and pulling that back along the diagonal, changes nothing. -/
 private theorem pullbackSection_d_appLE (p : pullback f f ⟶ X) (hp : pullback.diagonal f ≫ p = 𝟙 X)
     (U : X.Opens) (e : Stacks.Diagonal.prodOpen f U ≤ p ⁻¹ᵁ U) (b : Γ(X, U)) :
-    Scheme.Modules.pullbackSection (pullback.diagonal f)
-        (relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U
+    AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.diagonal f)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U
         (Stacks.Diagonal.le_diagonal_preimage_prodOpen f U)
-        ((universalRelativeDerivation (pullback.fst f f ≫ f)).d
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d
           ((p.appLE U (Stacks.Diagonal.prodOpen f U) e).hom b)) =
-      Scheme.Modules.pullbackSection (pullback.diagonal f)
-        (relativeDifferentials (pullback.fst f f ≫ f)) (p ⁻¹ᵁ U) U
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.diagonal f)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (p ⁻¹ᵁ U) U
         (le_preimage_preimage (pullback.diagonal f) p hp U)
-        ((universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b)) := by
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b)) := by
   have happ : (p.appLE U (Stacks.Diagonal.prodOpen f U) e).hom b =
       ((pullback f f).presheaf.map (homOfLE e).op).hom ((p.app U).hom b) := by
     rw [Scheme.Hom.appLE]
     exact CommRingCat.comp_apply (p.app U)
       ((pullback f f).presheaf.map (homOfLE e).op) b
-  have hdm : (universalRelativeDerivation (pullback.fst f f ≫ f)).d
+  have hdm : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d
         (((pullback f f).presheaf.map (homOfLE e).op).hom ((p.app U).hom b)) =
-      ((relativeDifferentials (pullback.fst f f ≫ f)).val.map (homOfLE e).op)
-        ((universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b)) :=
-    (universalRelativeDerivation (pullback.fst f f ≫ f)).d_map (homOfLE e).op ((p.app U).hom b)
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)).val.map (homOfLE e).op)
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b)) :=
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d_map (homOfLE e).op ((p.app U).hom b)
   rw [happ, hdm]
   exact (Stacks.Conormal.pullbackSection_restrict_source (pullback.diagonal f)
-    (relativeDifferentials (pullback.fst f f ≫ f)) (p ⁻¹ᵁ U)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (p ⁻¹ᵁ U)
     (Stacks.Diagonal.prodOpen f U) e U
     (Stacks.Diagonal.le_diagonal_preimage_prodOpen f U)
-    ((universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b))).symm
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d ((p.app U).hom b))).symm
 
 /-- The pullback along the diagonal of the universal differential of a difference. -/
 private theorem pullbackSection_d_sub (U : X.Opens)
     (hd : U ≤ pullback.diagonal f ⁻¹ᵁ Stacks.Diagonal.prodOpen f U)
     (x y : Γ(pullback f f, Stacks.Diagonal.prodOpen f U)) :
-    Scheme.Modules.pullbackSection (pullback.diagonal f)
-        (relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd
-        ((universalRelativeDerivation (pullback.fst f f ≫ f)).d (x - y)) =
-      Scheme.Modules.pullbackSection (pullback.diagonal f)
-          (relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd
-          ((universalRelativeDerivation (pullback.fst f f ≫ f)).d x) -
-        Scheme.Modules.pullbackSection (pullback.diagonal f)
-          (relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd
-          ((universalRelativeDerivation (pullback.fst f f ≫ f)).d y) := by
-  rw [show (universalRelativeDerivation (pullback.fst f f ≫ f)).d (x - y) =
-      (universalRelativeDerivation (pullback.fst f f ≫ f)).d x -
-        (universalRelativeDerivation (pullback.fst f f ≫ f)).d y from map_sub _ _ _]
+    AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.diagonal f)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d (x - y)) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.diagonal f)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d x) -
+        AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.diagonal f)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d y) := by
+  rw [show (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d (x - y) =
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d x -
+        (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d y from map_sub _ _ _]
   exact pullbackSection_sub (pullback.diagonal f)
-    (relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd _ _
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U hd _ _
 
 /-- **[Stacks, Tag 060N], the footnote.**  The local section `d_{X/S} b = p_2^♯ b - p_1^♯ b` of
 the ideal sheaf of the diagonal is carried by `d_{X ×_S X/S}`, pulled back along `Δ`, to
@@ -464,15 +464,15 @@ the ideal sheaf of the diagonal is carried by `d_{X ×_S X/S}`, pulled back alon
 `(-1, 1)` of the direct sum decomposition.  This is what fixes the sign of the left arrow. -/
 @[stacks 060N "the footnote: the left arrow on sections"]
 theorem pullbackSection_d_diffSection (U : X.Opens) (b : Γ(X, U)) :
-    Scheme.Modules.pullbackSection (pullback.diagonal f)
-        (relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U
+    AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.diagonal f)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f)) (Stacks.Diagonal.prodOpen f U) U
         (Stacks.Diagonal.le_diagonal_preimage_prodOpen f U)
-        ((universalRelativeDerivation (pullback.fst f f ≫ f)).d
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (pullback.fst f f ≫ f)).d
           (Stacks.Diagonal.diffSection f U b)) =
-      ((leftArrow f).val.app (op U)) ((universalRelativeDerivation f).d b) := by
+      ((leftArrow f).val.app (op U)) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) := by
   rw [leftArrow_eq]
-  change _ = ((sndInclusion f).val.app (op U)) ((universalRelativeDerivation f).d b) -
-    ((fstInclusion f).val.app (op U)) ((universalRelativeDerivation f).d b)
+  change _ = ((sndInclusion f).val.app (op U)) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) -
+    ((fstInclusion f).val.app (op U)) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b)
   rw [sndInclusion, fstInclusion, projInclusion_val_app_d, projInclusion_val_app_d]
   unfold Stacks.Diagonal.diffSection
   rw [pullbackSection_d_sub,
@@ -497,8 +497,8 @@ conormal sheaf nor the canonical maps; the canonical sequence of [Stacks, Tag 06
 conormal sequence `Stacks.ConormalSequenceRight.conormalShortComplex` of the diagonal, and
 `Stacks.DiagonalSplitSequence.diagonalShortComplexIso` identifies the two. -/
 noncomputable def shortComplex : ShortComplex X.Modules :=
-  ShortComplex.mk (biprod.lift (-𝟙 (relativeDifferentials f)) (𝟙 (relativeDifferentials f)))
-    (biprod.desc (𝟙 (relativeDifferentials f)) (𝟙 (relativeDifferentials f)))
+  ShortComplex.mk (biprod.lift (-𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)))
+    (biprod.desc (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)))
     (by rw [biprod.lift_desc, Preadditive.neg_comp, Category.id_comp, neg_add_cancel])
 
 /-- **The model sequence is split.**  The retraction of the left arrow is the
@@ -509,7 +509,7 @@ noncomputable def splitting : (shortComplex f).Splitting where
   s := biprod.inl
   f_r := by simp [shortComplex]
   s_g := by simp [shortComplex]
-  id := biprod_snd_lift_add_desc_inl (relativeDifferentials f)
+  id := biprod_snd_lift_add_desc_inl (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
 
 /-- The model sequence `Ω_{X/S} → Ω_{X/S} ⊕ Ω_{X/S} → Ω_{X/S}` is short exact.  This holds for
 any object of an additive category in place of `Ω_{X/S}`; the short exactness of the canonical

@@ -40,6 +40,7 @@ Let `X^{(1)} = X ×_{S₀, F_{S₀}} S₀` be the Frobenius twist and `E^{(1)}` 
 * [Stacks Project, Tag 07IU](https://stacks.math.columbia.edu/tag/07IU)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,7 +53,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Frobenius
 
 universe u
@@ -93,7 +94,7 @@ theorem isFiniteLocallyFreeQuasicoherentCrystal_sigmaModulePullback
   hE.changeBaseModulePullback
 
 /-- **The base change `E^{(1)}` of an F-crystal is a crystal in finite locally free modules.** -/
-theorem _root_.Crystalline.FCrystal.isFiniteLocallyFreeQuasicoherentCrystal_sigmaModulePullback
+theorem _root_.Stacks.Crystalline.FCrystal.isFiniteLocallyFreeQuasicoherentCrystal_sigmaModulePullback
     {T : FCrystalSituation.{u}} (E : Crystalline.FCrystal T) :
     IsFiniteLocallyFreeQuasicoherentCrystal (T.sigmaModulePullback.obj E.crystal) :=
   T.isFiniteLocallyFreeQuasicoherentCrystal_sigmaModulePullback
@@ -134,3 +135,5 @@ theorem isAdicComplete_frobeniusTwistSituation_iff :
   Iff.rfl
 
 end Crystalline.FCrystalSituation
+end
+end Stacks

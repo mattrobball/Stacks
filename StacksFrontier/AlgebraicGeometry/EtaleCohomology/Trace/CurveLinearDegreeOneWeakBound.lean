@@ -28,7 +28,7 @@ behind the weak bound on the local invariants in Weil II 1.8.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Filter Asymptotics
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Filter Asymptotics
 
 universe u
 
@@ -91,7 +91,7 @@ public theorem norm_map_finsum_trace_pow_le_mul_pow {E : Type*} [Field E] (ι : 
 section Coinvariants
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} [ConnectedSpace X] [CompactSpace X]
-  [Nonempty X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : GeometricPoint X)
+  [Nonempty X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : AlgebraicGeometry.GeometricPoint X)
 
 /-- **The weights of Frobenius on the geometric coinvariants, for real weights and coefficients in
 a field `E`.**  If `σ` is mixed of real weights `≤ w'` along `ι'` at the Frobenius elements and
@@ -100,14 +100,14 @@ polynomial of `φ` on the geometric coinvariants of `σ` has absolute value at m
 `q ^ (w' / 2)`. -/
 public theorem norm_le_of_isRoot_coinvariantsFrobenius_of_mixed (p n : ℕ) [Fact p.Prime]
     [CharP k p] (hcard : Fintype.card k = p ^ n) {E : Type*} [Field E] {m : ℕ}
-    (σ : EtaleFundamentalGroup X x →* GL (Fin m) E) (ι' : E →+* ℂ) {w' : ℝ}
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin m) E) (ι' : E →+* ℂ) {w' : ℝ}
     (hmix : ∀ (y : closedPoints X) (z : ℂ),
       ((σ (geometricFrobeniusFamily f x y)).val.charpoly.map ι').IsRoot z →
         ‖z‖ ≤ ((p ^ n : ℕ) : ℝ) ^ ((residueDegree f y.val : ℝ) * w' / 2))
-    (φ : EtaleFundamentalGroup X x)
-    (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p n hcard (x.map f))⁻¹)
+    (φ : AlgebraicGeometry.EtaleFundamentalGroup X x)
+    (hφ : AlgebraicGeometry.etaleFundamentalGroupMap f x φ = (AlgebraicGeometry.finiteFieldFrobenius p n hcard (x.map f))⁻¹)
     {z : ℂ} (hz : ((LinearMap.charpoly (coinvariantsFrobenius
-      (etaleFundamentalGroupMap f x).toMonoidHom.ker σ φ)).map ι').IsRoot z) :
+      (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker σ φ)).map ι').IsRoot z) :
     ‖z‖ ≤ ((p ^ n : ℕ) : ℝ) ^ (w' / 2) := by
   classical
   obtain ⟨y0, -, hy0⟩ := (isClosed_univ (X := X)).exists_closed_singleton Set.univ_nonempty
@@ -126,27 +126,27 @@ end Coinvariants
 
 section Cohomology
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+  [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
   (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosure k kbar]
   [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
   (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n)
-  (x : GeometricPoint U.obj)
+  (x : AlgebraicGeometry.GeometricPoint U.obj)
   (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
   (hσ : Continuous (restrictScalarsRep b σ))
 
 /-- **The weak bound on `H¹_c` of a curve, `E`-linearly.**  Let `σ` be mixed of real weights
@@ -261,8 +261,8 @@ public theorem norm_le_of_isRoot_rationalGeometricCompactlySupportedFrobenius_tw
     (hmix : ∀ (y : closedPoints U.obj) (z : ℂ),
       ((σ (geometricFrobeniusFamily f x y)).val.charpoly.map ι').IsRoot z →
         ‖z‖ ≤ ((p ^ n : ℕ) : ℝ) ^ ((residueDegree f y.val : ℝ) * w' / 2))
-    (φ : EtaleFundamentalGroup U.obj x)
-    (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p n hcard (x.map f))⁻¹)
+    (φ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x)
+    (hφ : AlgebraicGeometry.etaleFundamentalGroupMap f x φ = (AlgebraicGeometry.finiteFieldFrobenius p n hcard (x.map f))⁻¹)
     [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j
       kbar (restrictScalarsRepCoefficientSheaf B U x b σ hσ).toLAdicSheaf 2)] :
     letI := (restrictScalarsRepCoefficientSheaf B U x b σ hσ).rationalCohomologyModule f j kbar 2 E
@@ -275,11 +275,11 @@ public theorem norm_le_of_isRoot_rationalGeometricCompactlySupportedFrobenius_tw
     ∀ (e : LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j kbar
         (restrictScalarsRepCoefficientSheaf B U x b σ hσ).toLAdicSheaf 2 ≃ₗ[E]
         Representation.Coinvariants ((matrixRepresentation σ).comp
-          (etaleFundamentalGroupMap f x).toMonoidHom.ker.subtype)),
+          (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker.subtype)),
       (∀ v, e ((restrictScalarsRepCoefficientSheaf
           B U x b σ hσ).rationalGeometricCompactlySupportedFrobenius
           f j kbar 2 E p n hcard v) = ((p ^ n : ℕ) : E) •
-            coinvariantsFrobenius (etaleFundamentalGroupMap f x).toMonoidHom.ker σ φ (e v)) →
+            coinvariantsFrobenius (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker σ φ (e v)) →
       ∀ z : ℂ, (((restrictScalarsRepCoefficientSheaf
           B U x b σ hσ).rationalGeometricCompactlySupportedFrobenius
         f j kbar 2 E p n hcard).charpoly.map ι').IsRoot z →
@@ -293,9 +293,9 @@ public theorem norm_le_of_isRoot_rationalGeometricCompactlySupportedFrobenius_tw
     Module.Finite.of_restrictScalars_finite ℚ_[ℓ] E _
   intro e he z hz
   have : CharZero E := charZero_of_injective_algebraMap (algebraMap ℚ_[ℓ] E).injective
-  set g := coinvariantsFrobenius (etaleFundamentalGroupMap f x).toMonoidHom.ker σ φ
+  set g := coinvariantsFrobenius (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker σ φ
   have : FiniteDimensional E (Representation.Coinvariants ((matrixRepresentation σ).comp
-      (etaleFundamentalGroupMap f x).toMonoidHom.ker.subtype)) := e.finiteDimensional
+      (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker.subtype)) := e.finiteDimensional
   have hπ : (restrictScalarsRepCoefficientSheaf
       B U x b σ hσ).rationalGeometricCompactlySupportedFrobenius
       f j kbar 2 E p n hcard = e.symm.conj (((p ^ n : ℕ) : E) • g) := by

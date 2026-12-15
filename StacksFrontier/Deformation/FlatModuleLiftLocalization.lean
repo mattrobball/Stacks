@@ -188,11 +188,12 @@ tensor form into the `extendScalars` form.
 * [Stacks Project, Tag 087Q](https://stacks.math.columbia.edu/tag/087Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -1203,3 +1204,4 @@ theorem hasFlatModuleLift_of_obstructionIndependentOfLift
 end Deformation
 
 end
+end Stacks

@@ -32,6 +32,7 @@ isomorphism of pro-objects, the later level is `n + c` with `c` independent of `
 * [Stacks Project, Tag 0GA5](https://stacks.math.columbia.edu/tag/0GA5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -166,3 +167,4 @@ theorem HasUniformInverses.whiskerRight {D : Type u'} [Category.{v'} D] {α : X 
 end CategoryTheory.InverseSequence
 
 end
+end Stacks

@@ -27,11 +27,13 @@ the class `ξ = γ^{0,0}(1)` of a section in `Hⁿ(X, Ωⁿ_{X/A})`, and an iden
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type u} [CommRing A] {N : Type v} [AddCommGroup N] [Module A N]
 
@@ -103,3 +105,4 @@ theorem eq_zero_of_diagonal_identity (ξ : N) (hξ : Submodule.span A {ξ} = ⊤
   exact eq_zero_of_tmul_eq_zero_of_span_eq_top ξ hξ _ (hκ (h'.trans (map_zero κ).symm))
 
 end Module
+end Stacks

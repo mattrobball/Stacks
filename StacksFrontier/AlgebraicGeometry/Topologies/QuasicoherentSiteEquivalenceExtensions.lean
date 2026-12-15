@@ -64,10 +64,10 @@ theorem hasGlobalPresentation_reindex_ofUniv
     {J : GrothendieckTopology C} {J' : GrothendieckTopology C'}
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
     (R : Sheaf J RingCat.{w}) (M : SheafOfModules.{w} R)
-    (h : M.HasGlobalPresentation) :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).HasGlobalPresentation := by
-  have hup : (SheafOfModules.uliftForPresentation.{u, v, w, w,
-      max u v u' v' w} M).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M)) := by
+  have hup : (Stacks.SheafOfModules.HasGlobalPresentation (SheafOfModules.uliftForPresentation.{u, v, w, w,
+      max u v u' v' w} M)) :=
     SheafOfModules.hasGlobalPresentation_uliftForPresentation'.{u, v, w, w,
       max u v u' v' w} h
   have hmid := SiteTransport.hasGlobalPresentation_transport.{u, v, u', v', w, w}
@@ -85,8 +85,8 @@ theorem hasGlobalPresentation_of_reindex_ofUniv
     {J : GrothendieckTopology C} {J' : GrothendieckTopology C'}
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
     (R : Sheaf J RingCat.{w}) (M : SheafOfModules.{w} R)
-    (h : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).HasGlobalPresentation) : M.HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.HasGlobalPresentation M) := by
   have hup := SheafOfModules.hasGlobalPresentation_uliftForPresentation'.{u', v', w, w,
     max u v u' v' w} h
   have hmid := SheafOfModules.HasGlobalPresentation.of_iso
@@ -123,9 +123,9 @@ theorem hasGlobalPresentation_over_reindex_ofUniv
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
     (R : Sheaf J RingCat.{w})
     [e.inverse.IsDenseSubsite J J'] (M : SheafOfModules.{w} R) (V : C')
-    (h : (M.over (e.functor.obj V)).HasGlobalPresentation) :
-    (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (e.functor.obj V)))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V)) := by
   rw [over_reindex_eq_ofUniv]
   exact hasGlobalPresentation_reindex_ofUniv
     (SiteTransport.transportOverEquivalence e V) (R.over (e.functor.obj V))
@@ -141,8 +141,8 @@ theorem hasGlobalPresentation_of_over_reindex_ofUniv
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
     (R : Sheaf J RingCat.{w})
     [e.inverse.IsDenseSubsite J J'] (M : SheafOfModules.{w} R) (V : C')
-    (h : (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasGlobalPresentation) : (M.over (e.functor.obj V)).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V))) : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (e.functor.obj V))) := by
   rw [over_reindex_eq_ofUniv] at h
   exact hasGlobalPresentation_of_reindex_ofUniv
     (SiteTransport.transportOverEquivalence e V) (R.over (e.functor.obj V))
@@ -158,9 +158,9 @@ theorem isQuasicoherentOnSite_reindex_ofUniv
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
     (R : Sheaf J RingCat.{w})
     [e.inverse.IsDenseSubsite J J'] (M : SheafOfModules.{w} R)
-    [hM : M.IsQuasicoherentOnSite] :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsQuasicoherentOnSite := by
+    [hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) := by
   obtain ⟨I, W, hW, hP⟩ :=
     (isQuasicoherentOnSite_iff_coversTop_hasGlobalPresentation M).mp hM
   refine isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation' _
@@ -179,8 +179,8 @@ theorem isQuasicoherentOnSite_of_reindex_ofUniv
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
     (R : Sheaf J RingCat.{w})
     [e.inverse.IsDenseSubsite J J'] (M : SheafOfModules.{w} R)
-    (hN : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsQuasicoherentOnSite) : M.IsQuasicoherentOnSite := by
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   obtain ⟨I, V, hV, hP⟩ :=
     (isQuasicoherentOnSite_iff_coversTop_hasGlobalPresentation _).mp hN
   refine isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation' M
@@ -200,8 +200,8 @@ theorem isQuasicoherentOnSite_reindex_iff_ofUniv
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
     (R : Sheaf J RingCat.{w})
     [e.inverse.IsDenseSubsite J J'] (M : SheafOfModules.{w} R) :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsQuasicoherentOnSite ↔ M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   ⟨fun h ↦ isQuasicoherentOnSite_of_reindex_ofUniv e R M h,
     fun _ ↦ isQuasicoherentOnSite_reindex_ofUniv e R M⟩
 

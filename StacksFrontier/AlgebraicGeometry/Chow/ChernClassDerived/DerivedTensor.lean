@@ -134,10 +134,10 @@ and `(f', 𝓕^•)` of `F`, the envelope `Y ×_X Y' ⟶ X` and the total tensor
 pullbacks of `𝓔^•` and `𝓕^•` to `Y ×_X Y'` present `E ⊗^L F`. -/
 def EnvelopePresentation.tensor (H : EnvelopePresentation E) (H' : EnvelopePresentation F) :
     EnvelopePresentation (((derivedTensorProductFunctor X.sheaf).obj E).obj F) where
-  Y := pullback H.f H'.f
+  Y := Limits.pullback H.f H'.f
   f := pullback.fst H.f H'.f ≫ H.f
-  envelope := isEnvelope_comp H.f _ H.envelope
-    (isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H.f H'.f).flip
+  envelope := AlgebraicGeometry.isEnvelope_comp H.f _ H.envelope
+    (AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H.f H'.f).flip
       H'.envelope)
   P := tensorTotal (pullbackComplex (pullback.fst H.f H'.f) H.P)
     (pullbackComplex (pullback.snd H.f H'.f) H'.P)
@@ -147,7 +147,7 @@ def EnvelopePresentation.tensor (H : EnvelopePresentation E) (H' : EnvelopePrese
   representation := ⟨derivedPullbackDerivedTensorIso _ E F ≪≫
     derivedTensorMapIso (H.pullbackRepresentation (pullback.fst H.f H'.f))
       ((eqToIso (Cohomology.DerivedPullbackAlongIso.derivedPullback_eq_of_eq
-        (congrArg (fun m : pullback H.f H'.f ⟶ X ↦ m.toLRSHom.toShHom)
+        (congrArg (fun m : Limits.pullback H.f H'.f ⟶ X ↦ m.toLRSHom.toShHom)
           (pullback.condition (f := H.f) (g := H'.f))))).app F ≪≫
         H'.pullbackRepresentation (pullback.snd H.f H'.f)) ≪≫
     derivedTensorQIso _ _
@@ -173,7 +173,7 @@ theorem hasDefinedChernClasses_derivedTensor (hE : HasDefinedChernClasses E)
 `Y ×_X Y' ⟶ X`, the pullback of `𝓔^•` presents `E`. -/
 def EnvelopePresentation.tensorLeft (H : EnvelopePresentation E) (H' : EnvelopePresentation F) :
     EnvelopePresentation E where
-  Y := pullback H.f H'.f
+  Y := Limits.pullback H.f H'.f
   f := pullback.fst H.f H'.f ≫ H.f
   envelope := (H.tensor H').envelope
   P := pullbackComplex (pullback.fst H.f H'.f) H.P
@@ -185,14 +185,14 @@ def EnvelopePresentation.tensorLeft (H : EnvelopePresentation E) (H' : EnvelopeP
 `Y ×_X Y' ⟶ X`, the pullback of `𝓕^•` presents `F`. -/
 def EnvelopePresentation.tensorRight (H : EnvelopePresentation E) (H' : EnvelopePresentation F) :
     EnvelopePresentation F where
-  Y := pullback H.f H'.f
+  Y := Limits.pullback H.f H'.f
   f := pullback.fst H.f H'.f ≫ H.f
   envelope := (H.tensor H').envelope
   P := pullbackComplex (pullback.snd H.f H'.f) H'.P
   locallyBounded :=
     Stacks.BlowUpComplexes.isLocallyBoundedFiniteLocallyFree_pullback _ H'.P H'.locallyBounded
   representation := ⟨(eqToIso (Cohomology.DerivedPullbackAlongIso.derivedPullback_eq_of_eq
-      (congrArg (fun m : pullback H.f H'.f ⟶ X ↦ m.toLRSHom.toShHom)
+      (congrArg (fun m : Limits.pullback H.f H'.f ⟶ X ↦ m.toLRSHom.toShHom)
         (pullback.condition (f := H.f) (g := H'.f))))).app F ≪≫
     H'.pullbackRepresentation (pullback.snd H.f H'.f)⟩
 
@@ -272,11 +272,11 @@ variable {X : Scheme.{u}}
 a complex of finite locally free modules of constant ranks `ρ`, the Euler characteristic of the
 derived fibre of `E` at the image of every point is the alternating rank `∑ (-1)^a ρ(a)`. -/
 theorem chiDerivedFibre_eq_alternatingRank {T : Scheme.{u}} (E : DerivedCategory X.Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (φ : T ⟶ X)
+    (hE : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (φ : T ⟶ X)
     (K : CochainComplex T.Modules ℤ) (ρ : ℤ →₀ ℕ)
     (hK : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (K.X n) (ρ n))
     (e : (derivedPullback φ.toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj K) (t : T) :
-    DerivedFibreBetti.chiDerivedFibre X E hE (φ.base t) = alternatingRank ρ := by
+    AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E hE (φ.base t) = alternatingRank ρ := by
   have hbounded : {i : ℤ | ¬ IsZero (K.X i)}.Finite := by
     refine ρ.support.finite_toSet.subset fun n hn ↦ ?_
     rw [Finset.mem_coe, Finsupp.mem_support_iff]
@@ -284,28 +284,28 @@ theorem chiDerivedFibre_eq_alternatingRank {T : Scheme.{u}} (E : DerivedCategory
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (K.X n) 0 :=
       h0 ▸ hK n
     exact hn (isZero_of_isFiniteLocallyFreeOfRank_zero _)
-  refine (congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback φ E hE) t).symm.trans ?_
-  have hpcK := DerivedFibreBetti.isPseudoCoherent_Q_of_bounded_finiteLocallyFree T K hbounded
+  refine (congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback φ E hE) t).symm.trans ?_
+  have hpcK := AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_Q_of_bounded_finiteLocallyFree T K hbounded
     fun i ↦ AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (K.X i)
       (ρ i) (hM := hK i)
-  refine (congrFun (DerivedFibreBetti.chiDerivedFibre_congr T _ hpcK e) t).trans ?_
+  refine (congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_congr T _ hpcK e) t).trans ?_
   rw [alternatingRank_eq_finsum]
-  exact DerivedFibreBetti.chiDerivedFibre_eq_of_bounded_finiteLocallyFreeOfRank T K hbounded ρ hK
+  exact AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_eq_of_bounded_finiteLocallyFreeOfRank T K hbounded ρ hK
     _ t
 
 /-- The derived-fibre Euler characteristic of a perfect object, as a locally constant
 function (Stacks 0BDJ). -/
-def perfectRank (E : DerivedCategory X.Modules) (perfect : RingedSpace.IsPerfect.{u, u + 1} E) :
+def perfectRank (E : DerivedCategory X.Modules) (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E) :
     LocallyConstant X ℤ :=
-  ⟨DerivedFibreBetti.chiDerivedFibre X E
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect),
-    DerivedFibreBetti.isLocallyConstant_chiDerivedFibre X E perfect⟩
+  ⟨AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect),
+    AlgebraicGeometry.DerivedFibreBetti.isLocallyConstant_chiDerivedFibre X E perfect⟩
 
 /-- The rank function evaluates to the derived-fibre Euler characteristic. -/
 theorem perfectRank_apply (E : DerivedCategory X.Modules)
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} E) (x : X) :
-    perfectRank E perfect x = DerivedFibreBetti.chiDerivedFibre X E
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x :=
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E) (x : X) :
+    perfectRank E perfect x = AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x :=
   rfl
 
 end Rank
@@ -320,7 +320,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 
 /-- **The rank `r(E) = P_0(E)` of a perfect object** is the class of the locally constant
 function `x ↦ χ(E ⊗^L κ(x))`, the Euler characteristic of the derived fibre. -/
-theorem perfectPowerSum_zero_eq_ofLocallyConstant (perfect : RingedSpace.IsPerfect.{u, u + 1} E) :
+theorem perfectPowerSum_zero_eq_ofLocallyConstant (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E) :
     perfectPowerSum C sX hE 0 = ofLocallyConstant C sX (perfectRank E perfect) := by
   set H := hE.some
   refine res_injective_of_isEnvelope H.f H.envelope rfl ?_
@@ -394,7 +394,7 @@ ch(F) in A^*(X) tensor Q is the consequence of this identity obtained by dividin
 not stated separately"]
 theorem perfectPowerSum_derivedTensor (p : ℕ) :
     perfectPowerSum C sX hEF p =
-      ∑ q ∈ antidiagonal p, (p.choose q.1 : ℤ) •
+      ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : ℤ) •
         (perfectPowerSum C sX hE q.1 * perfectPowerSum C sX hF q.2) := by
   set H₁ := hE.some
   set H₂ := hF.some
@@ -437,8 +437,8 @@ perfectPowerSum_zero_eq_ofLocallyConstant; on the open and closed subscheme wher
 these are the integers r and C(r, 2), as in Remark 0FA7.  The products are those of \
 TotalChowClass C sX, written in the order of the source.  The source's 'and so on for higher \
 Chern classes' is not a precise assertion and is not formalized"]
-theorem perfectChernClass_derivedTensor_two (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectF : RingedSpace.IsPerfect.{u, u + 1} F) :
+theorem perfectChernClass_derivedTensor_two (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectF : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} F) :
     TotalChowClass.homComponent 2 (perfectChernClass C sX hEF) =
       perfectPowerSum C sX hE 0 * TotalChowClass.homComponent 2 (perfectChernClass C sX hF) +
         perfectPowerSum C sX hF 0 * TotalChowClass.homComponent 2 (perfectChernClass C sX hE) +
@@ -480,12 +480,12 @@ theorem perfectChernClass_derivedTensor_two (perfectE : RingedSpace.IsPerfect.{u
   have hχE : ∀ t, (perfectRank E perfectE).map (fun k ↦ Ring.choose k 2) ((g ≫ f).base t) =
       Ring.choose (alternatingRank ρ) 2 := fun t ↦
     congrArg (fun k ↦ Ring.choose k 2) (chiDerivedFibre_eq_alternatingRank E
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfectE) (g ≫ f) _ ρ hρ
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfectE) (g ≫ f) _ ρ hρ
         ((H₁.tensorLeft H₂).pullbackRepresentation g) t)
   have hχF : ∀ t, (perfectRank F perfectF).map (fun k ↦ Ring.choose k 2) ((g ≫ f).base t) =
       Ring.choose (alternatingRank σ) 2 := fun t ↦
     congrArg (fun k ↦ Ring.choose k 2) (chiDerivedFibre_eq_alternatingRank F
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect F perfectF) (g ≫ f) _ σ hσ
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect F perfectF) (g ≫ f) _ σ hσ
         ((H₁.tensorRight H₂).pullbackRepresentation g) t)
   refine (TotalChowClass.res_homComponent g hs 2 _).trans ((congrArg (TotalChowClass.homComponent 2)
     (res_complexChern_eq_complexChernBounded C _ _ g hs (tensorRank ρ σ) hτ)).trans
@@ -508,7 +508,7 @@ objects `E`, `F` of constant ranks `r` and `s` whose Chern classes are defined,
 
 the binomial coefficients being those of the integers. -/
 theorem perfectChernClass_derivedTensor_two_of_constantRank
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} E) (perfectF : RingedSpace.IsPerfect.{u, u + 1} F)
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E) (perfectF : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} F)
     (r s : ℤ) (hr : ∀ x, perfectRank E perfectE x = r) (hs : ∀ x, perfectRank F perfectF x = s) :
     TotalChowClass.homComponent 2 (perfectChernClass C sX hEF) =
       r • TotalChowClass.homComponent 2 (perfectChernClass C sX hF) +

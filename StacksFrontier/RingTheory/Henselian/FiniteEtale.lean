@@ -779,7 +779,7 @@ Mathlib's `CommAlgCat.FiniteEtale.equivOfIsSepClosed`. See the module docstring.
   ega "IV 18.5.15" "henselian local ring",
   sga "3 VIIB 1.6.E" "(b), special case",
   sga "7 IX 2.2.4" "more general"]
-public instance CommAlgCat.FiniteEtale.isEquivalence_baseChange_residueField (R : Type u)
+public instance _root_.Stacks.CommAlgCat.FiniteEtale.isEquivalence_baseChange_residueField (R : Type u)
     [CommRing R] [HenselianLocalRing R] :
     (CommAlgCat.FiniteEtale.baseChange.{u, u, u} R (ResidueField R)).IsEquivalence := by
   apply Stacks.Henselian.FiniteEtaleEquivalence.solution

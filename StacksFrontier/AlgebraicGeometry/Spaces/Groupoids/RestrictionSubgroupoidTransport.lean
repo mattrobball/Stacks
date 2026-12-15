@@ -62,15 +62,15 @@ namespace Stacks.Groupoids.GroupoidScheme
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left) {X : Over S}
-  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicSpaces C S hS)
+  (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S}
+  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicGeometry.AlgebraicSpaces C S hS)
   (g : U' ⟶ (G.realization C hS hU hR hP).objects)
   (e : yoneda.obj (schemeSiteObject C hS hX) ≅ U'.obj)
   (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hX hU p))
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
 
 /-! ### Finiteness on the inverse image of an open of the chosen arrow scheme -/
@@ -115,13 +115,13 @@ the open subscheme cut out by the arrows of an open finite subgroupoid of the re
 realization.** -/
 theorem isFinite_openArrowSource_preimage
     (R' : AlgebraicGeometry.GroupoidScheme.Restriction G p)
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
     AlgebraicGeometry.IsFinite
       (openArrowSource ((eqToHom R'.arrows_eq).left ⁻¹ᵁ
         arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA P.arrows P.arrows_open)).left := by
-  have hfin : Space.IsFinite C S hS (P.arrows.ι ≫
-      (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP) g).hom) :=
+  have hfin : AlgebraicGeometry.Space.IsFinite C S hS (P.arrows.ι ≫
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP) g).hom) :=
     P.source_finite
   exact isFinite_openOverι_comp_preimage G p R'
     (arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA P.arrows P.arrows_open)
@@ -134,13 +134,13 @@ the open subscheme cut out by the arrows of an open finite subgroupoid of the re
 realization.** -/
 theorem isFinite_openArrowTarget_preimage
     (R' : AlgebraicGeometry.GroupoidScheme.Restriction G p)
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
     AlgebraicGeometry.IsFinite
       (openArrowTarget ((eqToHom R'.arrows_eq).left ⁻¹ᵁ
         arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA P.arrows P.arrows_open)).left := by
-  have hfin : Space.IsFinite C S hS (P.arrows.ι ≫
-      (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP) g).hom) :=
+  have hfin : AlgebraicGeometry.Space.IsFinite C S hS (P.arrows.ι ≫
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP) g).hom) :=
     P.target_finite
   exact isFinite_openOverι_comp_preimage G p R'
     (arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA P.arrows P.arrows_open)
@@ -153,8 +153,8 @@ one of any groupoid scheme realizing the restriction**, as soon as the open subs
 on the arrow scheme of that realization is stable under the groupoid operations. -/
 theorem nonempty_openFiniteSubgroupoid_of_isArrowSubgroupoid
     (R' : AlgebraicGeometry.GroupoidScheme.Restriction G p)
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     (hclos : Stacks.Groupoids.GroupoidScheme.IsArrowSubgroupoid
       ((eqToHom R'.arrows_eq).left ⁻¹ᵁ
         arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA P.arrows P.arrows_open)) :

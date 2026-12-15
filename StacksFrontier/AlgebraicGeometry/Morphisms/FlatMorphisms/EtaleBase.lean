@@ -47,7 +47,8 @@ underlying morphisms of ringed spaces of the schemes.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 universe u
 
@@ -65,7 +66,7 @@ private lemma isOpenImmersion_graph {X T S : Scheme.{u}} (f : X ⟶ T)
   have : IsOpenImmersion (pullback.mapDesc f (𝟙 T) g) :=
     MorphismProperty.of_isPullback (pullback_map_diagonal_isPullback f (𝟙 T) g)
       (AlgebraicGeometry.Unramified.isOpenImmersion_diagonal g)
-  let i : X ⟶ pullback (f ≫ g) g :=
+  let i : X ⟶ Limits.pullback (f ≫ g) g :=
     pullback.lift (𝟙 X) f (by simp : 𝟙 X ≫ f ≫ g = f ≫ g)
   let e := pullback.congrHom (f₁ := f ≫ g) (f₂ := f ≫ g)
     (g₁ := g) (g₂ := 𝟙 T ≫ g) rfl (Category.id_comp g)
@@ -105,7 +106,7 @@ public theorem isFlatOverAt_comp_iff_of_etale [Etale g] (x : X) :
   · intro hF
     have : AlgebraicGeometry.Unramified g := ⟨fun y =>
       ((etaleAt_iff_smoothAt_and_unramifiedAt g y).mp ((etale_iff_forall_etaleAt g).mp ‹_› y)).2⟩
-    let P := pullback (f ≫ g) g
+    let P := Limits.pullback (f ≫ g) g
     let p₁ : P ⟶ X := pullback.fst (f ≫ g) g
     let p₂ : P ⟶ T := pullback.snd (f ≫ g) g
     let i : X ⟶ P := pullback.lift (𝟙 X) f (by simp : 𝟙 X ≫ (f ≫ g) = f ≫ g)
@@ -156,3 +157,4 @@ public theorem isFlatOver_comp_iff_of_etale [Etale g] :
 end Pointwise
 
 end AlgebraicGeometry
+end Stacks

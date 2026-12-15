@@ -48,6 +48,7 @@ the successive quotients `F (i + 1) / F i` with the `ℒ i`, indexed by `Fin r`.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
@@ -57,13 +58,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
 
 /-- The abelian structure of the `𝒪_X`-modules, at the universe of the schemes. -/
 local instance : Abelian (Modules.{u, u} B S hS X.obj X.property) :=
@@ -102,7 +104,7 @@ theorem isFiniteLocallyFreeOfRank_of_filtration {r : ℕ} {E : Modules.{u, u} B 
     (F : Fin (r + 1) → Subobject E) (hF : Monotone F) (h0 : F 0 = ⊥) (hr : F (Fin.last r) = ⊤)
     (e : ∀ i : Fin r, cokernel (ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)) ≅ L i) :
     RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r :=
-  Abelian.Subobject.prop_of_filtration
+  CategoryTheory.Abelian.Subobject.prop_of_filtration
     (fun r E ↦
         RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     (IsInvertibleModule X) (fun _ ↦ RingedSite.isFiniteLocallyFreeOfRank_zero_of_isZero _)
@@ -129,7 +131,7 @@ theorem eq_prod_of_filtration_of_mul {M : Type w} [Monoid M]
     (F : Fin (r + 1) → Subobject E) (hF : Monotone F) (h0 : F 0 = ⊥) (hr : F (Fin.last r) = ⊤)
     (e : ∀ i : Fin r, cokernel (ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)) ≅ L i) :
     c r E hE = (List.ofFn fun i ↦ y (L i) (hL i)).prod :=
-  Abelian.Subobject.eq_prod_of_filtration _ (IsInvertibleModule X) c y
+  CategoryTheory.Abelian.Subobject.eq_prod_of_filtration _ (IsInvertibleModule X) c y
     (fun _ ↦ RingedSite.isFiniteLocallyFreeOfRank_zero_of_isZero _) hc₀
     (fun r _ ↦ isFiniteLocallyFreeOfRank_succ_of_shortExact X r) hc hE L hL F
     hF h0 hr e
@@ -137,3 +139,4 @@ theorem eq_prod_of_filtration_of_mul {M : Type w} [Monoid M]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

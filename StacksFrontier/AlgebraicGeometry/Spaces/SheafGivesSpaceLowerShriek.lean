@@ -46,15 +46,17 @@ object to `W` itself.
 * [Stacks Project, Tag 04D3](https://stacks.math.columbia.edu/tag/04D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section LowerShriek
 
@@ -190,22 +192,22 @@ theorem exists_epi_of_satisfiesSetTheoreticCondition {Y : AlgebraicSpaces B S hS
   let cV := (comparisonFunctor B S hS Y).obj V
   let H := (presheafToSheaf K (Type (u + 1))).obj (yoneda.obj cV)
   let J := SmallEtale.topology B S hS Y.obj
-  let s₀ : F.obj.obj (op V) := Sheaf.sectionEquiv J e₀
+  let s₀ : F.obj.obj (op V) := CategoryTheory.Sheaf.sectionEquiv J e₀
   let t : (Φ.inverse.obj F).obj.obj (op cV) := (Φ.counitIso.inv.app F).hom.app (op V) s₀
   let e : H ⟶ Φ.inverse.obj F :=
     ((sheafificationAdjunction K (Type (u + 1))).homEquiv _ _).symm (yonedaEquiv.symm t)
   refine ⟨V, e, ?_⟩
   let τ : (Φ.functor.obj H).obj.obj (op V) := (toSheafify K (yoneda.obj cV)).app (op cV) (𝟙 cV)
-  let m : (Sheaf.sheafifiedYoneda J).obj V ⟶ Φ.functor.obj H :=
-    (Sheaf.sectionEquiv J).symm τ
+  let m : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V ⟶ Φ.functor.obj H :=
+    (CategoryTheory.Sheaf.sectionEquiv J).symm τ
   have het : e.hom.app (op cV) τ = t := by
     have h : (sheafificationAdjunction K (Type (u + 1))).homEquiv _ _ e = yonedaEquiv.symm t :=
       Equiv.apply_symm_apply _ _
     rw [Adjunction.homEquiv_unit, sheafificationAdjunction_unit_app] at h
     simpa [τ] using congrArg (fun k => k.app (op cV) (𝟙 cV)) h
   have hfac : m ≫ Φ.functor.map e ≫ Φ.counitIso.hom.app F = e₀ := by
-    apply (Sheaf.sectionEquiv J).injective
-    rw [Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
+    apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+    rw [CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
     change (Φ.counitIso.hom.app F).hom.app (op V) (e.hom.app (op cV) τ) = s₀
     rw [het]
     change ((Φ.counitIso.inv.app F ≫ Φ.counitIso.hom.app F).hom.app (op V)) s₀ = s₀
@@ -225,3 +227,4 @@ end SheafGivesSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

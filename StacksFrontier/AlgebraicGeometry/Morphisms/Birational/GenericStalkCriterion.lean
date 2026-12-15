@@ -33,6 +33,7 @@ rings is asked to respect their structure maps.
   `StacksFrontier.AlgebraicGeometry.Morphisms.Birational.GenericStalkCriterionDominant`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -40,6 +41,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If the transport of `f ≫ e.hom` along `h : a = b` equals `g`, then `g ≫ e.inv` is `f`
 precomposed with the identification `P b ⟶ P a` induced by `h`. -/
@@ -73,7 +75,7 @@ lemma isIso_of_heq_of_eq {C : Type u} [CategoryTheory.Category C]
 
 /-- The generic-point context of Tag 0BX8 for an irreducible source, with its unique
 irreducible component. -/
-noncomputable abbrev genericPointContext {S X Y : Scheme.{u}} [IrreducibleSpace X]
+noncomputable abbrev genericPointContext {S X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (sX : X ⟶ S) (sY : Y ⟶ S) : GenericPointMapContext :=
   { S := S
     X := X
@@ -95,14 +97,14 @@ noncomputable abbrev genericPointContext {S X Y : Scheme.{u}} [IrreducibleSpace 
     isGenericPoint := fun _ => genericPoint_spec X }
 
 /-- A nonempty open subscheme of an irreducible scheme is irreducible. -/
-private theorem irreducibleSpace_opens {X : Scheme.{u}} [IrreducibleSpace X] (U : X.Opens)
+private theorem irreducibleSpace_opens {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (U : X.Opens)
     (hU : (U : Set X).Nonempty) : IrreducibleSpace U.toScheme :=
   have : Nonempty ((TopologicalSpace.Opens.toTopCat _).obj U) := hU.to_subtype
   U.isOpenEmbedding.irreducibleSpace
 
 /-- The generic point of an irreducible open subscheme is the generic point of the ambient
 irreducible scheme. -/
-private theorem genericPoint_opens_val {X : Scheme.{u}} [IrreducibleSpace X] (U : X.Opens)
+private theorem genericPoint_opens_val {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (U : X.Opens)
     [IrreducibleSpace U.toScheme] : (genericPoint U.toScheme).val = genericPoint X := by
   have hd : Dense (U : Set X) := U.is_open'.dense ⟨_, (genericPoint U.toScheme).property⟩
   have h := (genericPoint_spec U.toScheme).image U.ι.continuous
@@ -115,9 +117,9 @@ is witnessed by an isomorphism of nonempty open subschemes over that base. This 
 of the definition; Stacks' Tag 0BAD, with `S`-birationality in the sense of Tag 0A20, is
 `AlgebraicGeometry.Scheme.dominantBirationalOver_tfae_generic_stalk_iso`. -/
 public theorem birationalOver_iff_exists_nonempty_open_iso
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
     [IrreducibleSpace X] [IrreducibleSpace Y] :
-    Scheme.BirationalOver sX sY ↔
+    AlgebraicGeometry.Scheme.BirationalOver sX sY ↔
       ∃ (U : X.Opens) (V : Y.Opens),
         (U : Set X).Nonempty ∧ (V : Set Y).Nonempty ∧
           ∃ e : U.toScheme ≅ V.toScheme,
@@ -137,10 +139,10 @@ Stacks' Tag 0BAD, with `S`-birationality in the sense of Tag 0A20, is
 `AlgebraicGeometry.Scheme.dominantBirationalOver_tfae_generic_stalk_iso`. -/
 @[ega "I 6.5.4" "(ii), special case"]
 public theorem birationalOver_iff_generic_stalk_iso
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
     [IrreducibleSpace X] [IrreducibleSpace Y]
-    [LocallyOfFinitePresentation sX] [LocallyOfFinitePresentation sY] :
-    Scheme.BirationalOver sX sY ↔
+    [AlgebraicGeometry.LocallyOfFinitePresentation sX] [AlgebraicGeometry.LocallyOfFinitePresentation sY] :
+    AlgebraicGeometry.Scheme.BirationalOver sX sY ↔
       ∃ (h : sX (genericPoint X) = sY (genericPoint Y))
         (e : X.presheaf.stalk (genericPoint X) ≅
           Y.presheaf.stalk (genericPoint Y)),
@@ -177,13 +179,13 @@ public theorem birationalOver_iff_generic_stalk_iso
     have hxC : C.genericPoint i0 ∈ pmap.domain := by
       simpa [C, i0, pmap] using hx
     have hpEq : pmap.hom ≫ sY = pmap.domain.ι ≫ sX := by
-      simpa [pmap, Category.assoc, Scheme.PartialIso.IsOver] using hp
-    let : LocallyOfFinitePresentation C.toBaseTarget := by
-      change LocallyOfFinitePresentation sY
+      simpa [pmap, Category.assoc, AlgebraicGeometry.Scheme.PartialIso.IsOver] using hp
+    let : AlgebraicGeometry.LocallyOfFinitePresentation C.toBaseTarget := by
+      change AlgebraicGeometry.LocallyOfFinitePresentation sY
       infer_instance
     have : pmap.IsOver C.toBaseSource C.toBaseTarget := ⟨hpEq⟩
     let r : C.RationalMapsOver :=
-      ⟨pmap.toRationalMap, Scheme.RationalMap.isOver_iff.mp inferInstance⟩
+      ⟨pmap.toRationalMap, AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mp inferInstance⟩
     generalize hd : C.genericPointMapForRationalMaps r i0 = data
     have hPointAux : data.point = pmap.hom ⟨C.genericPoint i0, hxC⟩ := by
       rw [← hd]
@@ -203,10 +205,10 @@ public theorem birationalOver_iff_generic_stalk_iso
     have hStalkIso : IsIso φ := by
       have hPartialStalk : IsIso (pmap.hom.stalkMap x0) := by
         change IsIso ((p.iso.hom ≫ p.target.ι).stalkMap x0)
-        rw [Scheme.Hom.stalkMap_comp]
+        rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
         let : IsIso (p.iso.hom.stalkMap x0) := inferInstance
         let : IsIso (p.target.ι.stalkMap (p.iso.hom x0)) := by
-          rw [← Scheme.Opens.stalkIso_inv (U := p.target) (x := p.iso.hom x0)]
+          rw [← AlgebraicGeometry.Scheme.Opens.stalkIso_inv (U := p.target) (x := p.iso.hom x0)]
           exact CategoryTheory.Iso.isIso_inv _
         exact (isIso_comp_left_iff
           (p.target.ι.stalkMap (p.iso.hom x0))
@@ -250,8 +252,8 @@ public theorem birationalOver_iff_generic_stalk_iso
         commutes := transport_comp_inv C.S.presheaf.stalk h
           (C.toBaseSource.stalkMap (C.genericPoint i)) e
           (C.toBaseTarget.stalkMap (genericPoint Y)) H }
-    let : LocallyOfFinitePresentation C.toBaseTarget := by
-      change LocallyOfFinitePresentation sY
+    let : AlgebraicGeometry.LocallyOfFinitePresentation C.toBaseTarget := by
+      change AlgebraicGeometry.LocallyOfFinitePresentation sY
       infer_instance
     have hbij :=
       GenericPointMapContext.bijective_genericPointMapForRationalMaps_of_locallyOfFinitePresentation
@@ -264,7 +266,7 @@ public theorem birationalOver_iff_generic_stalk_iso
       change IrreducibleSpace Y
       infer_instance
     have : r.val.IsOver C.toBaseSource C.toBaseTarget :=
-      Scheme.RationalMap.isOver_iff.mpr r.property
+      AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mpr r.property
     obtain ⟨g, hgOver, hgR⟩ := r.val.exists_partialMap_over C.toBaseSource C.toBaseTarget
     let i0 : Fin C.numberOfComponents := ⟨0, by simp [C]⟩
     have hxmem : C.genericPoint i0 ∈ g.domain := by
@@ -324,18 +326,19 @@ public theorem birationalOver_iff_generic_stalk_iso
       rw [irreducibleComponents_eq_singleton]
       infer_instance
     have hgOverEq : g.hom ≫ C.toBaseTarget = g.domain.ι ≫ C.toBaseSource := hgOver.over
-    let : LocallyOfFinitePresentation (g.hom ≫ C.toBaseTarget) := by
+    let : AlgebraicGeometry.LocallyOfFinitePresentation (g.hom ≫ C.toBaseTarget) := by
       rw [hgOverEq]
       infer_instance
-    have hloc : LocallyOfFinitePresentation g.hom :=
+    have hloc : AlgebraicGeometry.LocallyOfFinitePresentation g.hom :=
       locallyOfFinitePresentation_of_comp g.hom C.toBaseTarget
-    have hUY : Scheme.BirationalOver (U.ι ≫ C.toBaseSource) C.toBaseTarget :=
+    have hUY : AlgebraicGeometry.Scheme.BirationalOver (U.ι ≫ C.toBaseSource) C.toBaseTarget :=
       birationalOver_of_isBirational (U.ι ≫ C.toBaseSource) C.toBaseTarget g.hom
         hbir hgOverEq (Or.inr hloc)
-    change Scheme.BirationalOver sX sY
+    change AlgebraicGeometry.Scheme.BirationalOver sX sY
     exact (U.birationalOver_of_dense C.toBaseSource g.dense_domain).symm.trans hUY
 
 
 end AlgebraicGeometry
 
 end
+end Stacks

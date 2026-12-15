@@ -48,7 +48,7 @@ The proof works with the underlying topological spaces of the fibres.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AssociatedGraded Polynomial Topology
+open AlgebraicGeometry _root_.Stacks.AssociatedGraded Polynomial Topology
 
 universe u
 
@@ -118,7 +118,7 @@ theorem reesToGradedRingHom_of_mem {n : ℕ} {x : reesAlgebra I}
 
 /-- **The graded surjection `π : ⨁ Iⁿ → ⨁ Iⁿ/Iⁿ⁺¹`** from the Rees algebra onto the associated
 graded ring, as a graded ring homomorphism. -/
-def reesToGraded : Stacks.Blowup.reesGrading I →+*ᵍ grading I where
+def reesToGraded : Stacks.Blowup.reesGrading I →+*ᵍ AssociatedGraded.grading I where
   toRingHom := reesToGradedRingHom I
   map_mem hx := by
     rw [reesToGradedRingHom_of_mem I hx]
@@ -167,14 +167,14 @@ theorem reesToGraded_algebraMap (a : A) :
 /-- `π` commutes with taking homogeneous components. -/
 theorem reesToGraded_proj (w : reesAlgebra I) (n : ℕ) :
     reesToGraded I (GradedRing.proj (Stacks.Blowup.reesGrading I) n w) =
-      GradedRing.proj (grading I) n (reesToGraded I w) := by
+      GradedRing.proj (AssociatedGraded.grading I) n (reesToGraded I w) := by
   simp only [GradedRing.proj_apply]
   exact (reesToGraded I).map_directSumDecompose
 
 /-- `π` maps the irrelevant ideal of `⨁ Iⁿ` into the irrelevant ideal of `Gr_I(A)`. -/
 theorem irrelevant_le_comap_reesToGraded :
     (HomogeneousIdeal.irrelevant (Stacks.Blowup.reesGrading I)).toIdeal ≤
-      (HomogeneousIdeal.irrelevant (grading I)).toIdeal.comap (reesToGraded I) := by
+      (HomogeneousIdeal.irrelevant (AssociatedGraded.grading I)).toIdeal.comap (reesToGraded I) := by
   intro f hf
   rw [Ideal.mem_comap, HomogeneousIdeal.mem_iff, HomogeneousIdeal.mem_irrelevant_iff,
     ← reesToGraded_proj, (HomogeneousIdeal.mem_irrelevant_iff _ f).1 hf, map_zero]
@@ -182,7 +182,7 @@ theorem irrelevant_le_comap_reesToGraded :
 /-- The irrelevant ideal of `Gr_I(A)` is the image of the irrelevant ideal of `⨁ Iⁿ`; this is the
 hypothesis under which `π` induces a map `Proj(Gr_I(A)) → Proj(⨁ Iⁿ)`. -/
 theorem irrelevant_le_map_reesToGraded :
-    HomogeneousIdeal.irrelevant (grading I) ≤
+    HomogeneousIdeal.irrelevant (AssociatedGraded.grading I) ≤
       (HomogeneousIdeal.irrelevant (Stacks.Blowup.reesGrading I)).map (reesToGraded I) := by
   intro z hz
   obtain ⟨w, rfl⟩ := reesToGraded_surjective I z
@@ -261,11 +261,11 @@ theorem mem_of_reesToGraded_mem_map {P : HomogeneousIdeal (Stacks.Blowup.reesGra
 
 /-- The map `Spec(Gr_I(A)₀) → Spec A` induced by `A → A/I ≅ Gr_I(A)₀`; it identifies
 `Spec(Gr_I(A)₀)` with `V(I)`. -/
-abbrev gradeZeroToSpec : Spec (.of (grading I 0)) ⟶ Spec (CommRingCat.of A) :=
+abbrev gradeZeroToSpec : Spec (.of (AssociatedGraded.grading I 0)) ⟶ Spec (CommRingCat.of A) :=
   Spec.map (CommRingCat.ofHom (gradeZeroHom I))
 
 /-- `Spec(Gr_I(A)₀) → Spec A` on points is the pullback along `A → Gr_I(A)₀`. -/
-theorem mem_gradeZeroToSpec_iff (y : Spec (.of (grading I 0))) (a : A) :
+theorem mem_gradeZeroToSpec_iff (y : Spec (.of (AssociatedGraded.grading I 0))) (a : A) :
     a ∈ PrimeSpectrum.asIdeal (gradeZeroToSpec I y) ↔ gradeZeroHom I a ∈ y.asIdeal :=
   Iff.rfl
 
@@ -285,10 +285,10 @@ theorem mem_toSpec_iff (x : AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading I)
   rw [SetLike.GradeZero.coe_algebraMap]
 
 /-- The structure map `Proj(Gr_I(A)) → Spec(Gr_I(A)₀)` on points: `c ∈ g(𝔮)` iff `c ∈ 𝔮`. -/
-theorem mem_toSpecGradeZero_iff (y : projGr I) (c : grading I 0) :
+theorem mem_toSpecGradeZero_iff (y : projGr I) (c : AssociatedGraded.grading I 0) :
     c ∈ PrimeSpectrum.asIdeal (toSpecGradeZero I y) ↔
       (c : gradedRing I) ∈ y.asHomogeneousIdeal := by
-  have h := Stacks.AlgebraicGeometry.ProjToSpecZero.toSpecZero_apply (grading I) y
+  have h := Stacks.AlgebraicGeometry.ProjToSpecZero.toSpecZero_apply (AssociatedGraded.grading I) y
   rw [toSpecGradeZero, h]
   rfl
 
@@ -297,7 +297,7 @@ theorem mem_toSpecGradeZero_iff (y : projGr I) (c : grading I 0) :
 /-- The map `Proj(Gr_I(A)) → Proj(⨁ Iⁿ)` on homogeneous primes, pulling back along the graded
 surjection `π`, as a continuous map of homogeneous spectra. -/
 def grToBlowupCont :
-    C(ProjectiveSpectrum (grading I), ProjectiveSpectrum (Stacks.Blowup.reesGrading I)) :=
+    C(ProjectiveSpectrum (AssociatedGraded.grading I), ProjectiveSpectrum (Stacks.Blowup.reesGrading I)) :=
   ProjectiveSpectrum.comap (reesToGraded I) (irrelevant_le_map_reesToGraded I)
 
 /-- Pulling back along the surjection `π` is injective on homogeneous primes. -/
@@ -314,7 +314,7 @@ theorem isInducing_grToBlowupCont : IsInducing (grToBlowupCont I) := by
   refine ⟨TopologicalSpace.ext_iff_isClosed.mpr fun U => ?_⟩
   rw [isClosed_induced_iff]
   refine ⟨fun hU => ?_, ?_⟩
-  · obtain ⟨t, rfl⟩ := (ProjectiveSpectrum.isClosed_iff_zeroLocus (grading I) U).1 hU
+  · obtain ⟨t, rfl⟩ := (ProjectiveSpectrum.isClosed_iff_zeroLocus (AssociatedGraded.grading I) U).1 hU
     refine ⟨ProjectiveSpectrum.zeroLocus _ (reesToGraded I ⁻¹' t),
       ProjectiveSpectrum.isClosed_zeroLocus _ _, ?_⟩
     ext x
@@ -357,7 +357,7 @@ theorem toSpec_grToBlowup (x : projGr I) :
 homogeneous prime of `Gr_I(A)`. -/
 def blowupToGrPt (w : ProjectiveSpectrum (Stacks.Blowup.reesGrading I))
     (hw : ∀ a ∈ I, algebraMap A (reesAlgebra I) a ∈ w.asHomogeneousIdeal) :
-    ProjectiveSpectrum (grading I) where
+    ProjectiveSpectrum (AssociatedGraded.grading I) where
   asHomogeneousIdeal := w.asHomogeneousIdeal.map (reesToGraded I)
   isPrime := by
     have := w.isPrime
@@ -387,7 +387,7 @@ theorem grToBlowup_blowupToGr (w : AlgebraicGeometry.Proj (Stacks.Blowup.reesGra
 
 /-- A point of the blowup lying over `V(I)` contains `I` in degree `0`. -/
 theorem algebraMap_mem_of_toSpec_eq (w : AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading I))
-    (y : Spec (.of (grading I 0))) (hwy : Stacks.Blowup.toSpec I w = gradeZeroToSpec I y) :
+    (y : Spec (.of (AssociatedGraded.grading I 0))) (hwy : Stacks.Blowup.toSpec I w = gradeZeroToSpec I y) :
     ∀ a ∈ I, algebraMap A (reesAlgebra I) a ∈ w.asHomogeneousIdeal := by
   intro a ha
   rw [← mem_toSpec_iff, hwy, mem_gradeZeroToSpec_iff, (gradeZeroHom_eq_zero_iff I a).2 ha]
@@ -397,7 +397,7 @@ theorem algebraMap_mem_of_toSpec_eq (w : AlgebraicGeometry.Proj (Stacks.Blowup.r
 `Proj(Gr_I(A)) → Spec(Gr_I(A)₀)` over `y`. -/
 theorem toSpecGradeZero_blowupToGr (w : AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading I))
     (hw : ∀ a ∈ I, algebraMap A (reesAlgebra I) a ∈ w.asHomogeneousIdeal)
-    (y : Spec (.of (grading I 0))) (hwy : Stacks.Blowup.toSpec I w = gradeZeroToSpec I y) :
+    (y : Spec (.of (AssociatedGraded.grading I 0))) (hwy : Stacks.Blowup.toSpec I w = gradeZeroToSpec I y) :
     toSpecGradeZero I (blowupToGr I w hw) = y := by
   refine PrimeSpectrum.ext (Ideal.ext fun c => ?_)
   obtain ⟨a, rfl⟩ := gradeZeroHom_surjective I c
@@ -407,14 +407,14 @@ theorem toSpecGradeZero_blowupToGr (w : AlgebraicGeometry.Proj (Stacks.Blowup.re
 
 /-- `grToBlowup` restricted to the fibre of `Proj(Gr_I(A)) → Spec(Gr_I(A)₀)` over `y`, landing in
 the fibre of the blowup over the image of `y` in `Spec A`. -/
-def fiberGrToBlowup (y : Spec (.of (grading I 0))) :
+def fiberGrToBlowup (y : Spec (.of (AssociatedGraded.grading I 0))) :
     (toSpecGradeZero I) ⁻¹' {y} → (Stacks.Blowup.toSpec I) ⁻¹' {gradeZeroToSpec I y} :=
   fun z => ⟨grToBlowup I z.val,
     (toSpec_grToBlowup I z.val).trans (congrArg _ (Set.mem_singleton_iff.1 z.property))⟩
 
 /-- `fiberGrToBlowup` is a homeomorphism: it is an injective inducing map, and surjective by
 `blowupToGr`. -/
-theorem isHomeomorph_fiberGrToBlowup (y : Spec (.of (grading I 0))) :
+theorem isHomeomorph_fiberGrToBlowup (y : Spec (.of (AssociatedGraded.grading I 0))) :
     IsHomeomorph (fiberGrToBlowup I y) := by
   rw [isHomeomorph_iff_isEmbedding_surjective]
   refine ⟨⟨?_, ?_⟩, ?_⟩
@@ -439,7 +439,7 @@ private theorem topologicalKrullDim_fiber_eq {X Y : Scheme} (f : X ⟶ Y) (y : Y
 /-- **The fibres over `V(I)`**: the fibre of the blowup over the image in `Spec A` of a point
 `y ∈ Spec(A/I)` has the same dimension as the fibre of `Proj(Gr_I(A)) → Spec(Gr_I(A)₀)` over
 `y`; the two are homeomorphic. -/
-theorem topologicalKrullDim_fiber_toSpec_eq (y : Spec (.of (grading I 0))) :
+theorem topologicalKrullDim_fiber_toSpec_eq (y : Spec (.of (AssociatedGraded.grading I 0))) :
     topologicalKrullDim ((Stacks.Blowup.toSpec I).fiber (gradeZeroToSpec I y)) =
       topologicalKrullDim ((toSpecGradeZero I).fiber y) := by
   rw [topologicalKrullDim_fiber_eq, topologicalKrullDim_fiber_eq]
@@ -543,7 +543,7 @@ theorem dInvariant_eq_fibreDim [IsNoetherianRing A] :
       rw [Nat.cast_le]
       refine fibreDim_le I fun s => ?_
       by_cases hs : I ≤ PrimeSpectrum.asIdeal s
-      · obtain ⟨y, rfl⟩ : ∃ y : Spec (.of (grading I 0)), gradeZeroToSpec I y = s := by
+      · obtain ⟨y, rfl⟩ : ∃ y : Spec (.of (AssociatedGraded.grading I 0)), gradeZeroToSpec I y = s := by
           have : (s : PrimeSpectrum A) ∈ Set.range (PrimeSpectrum.comap (gradeZeroHom I)) := by
             rw [range_comap_of_surjective _ (gradeZeroHom I) (gradeZeroHom_surjective I),
               ker_gradeZeroHom]

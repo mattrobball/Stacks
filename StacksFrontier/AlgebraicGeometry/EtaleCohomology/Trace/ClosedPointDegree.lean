@@ -55,7 +55,7 @@ namespace Stacks.EtaleCohomology
 /-- The degree `deg x = [κ(x) : k]` of a point of a scheme over a field `k`. -/
 public def residueDegree {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (x : X) : ℕ :=
-  letI : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  letI : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   Module.finrank k (X.residueField x)
 
 /-- If `S` is a localization of `R` at a maximal ideal, the composite `R → S → κ(S)` onto the
@@ -101,10 +101,10 @@ as the restriction of the structure morphism followed by evaluation at `x`. -/
 public theorem fieldToResidue_eq_appLE_comp_evaluation {k : Type u} [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {U : X.Opens}
     (hle : U ≤ f ⁻¹ᵁ (⊤ : (Spec (CommRingCat.of k)).Opens)) (x : X) (hxU : x ∈ U) :
-    fieldToResidue f x
+    AlgebraicGeometry.fieldToResidue f x
       = ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appLE ⊤ U hle)
         ≫ X.evaluation U x hxU := by
-  rw [fieldToResidue, fieldToStalk, Scheme.Hom.appLE, ← Scheme.germ_residue]
+  rw [AlgebraicGeometry.fieldToResidue, AlgebraicGeometry.fieldToStalk, Scheme.Hom.appLE, ← Scheme.germ_residue]
   simp only [Category.assoc, X.presheaf.germ_res_assoc]
   rfl
 
@@ -122,7 +122,7 @@ private theorem finiteType_inv_comp_appLE {k : Type u} [Field k] {X : Scheme.{u}
 finite-type `k`-algebra. -/
 public theorem finiteType_fieldToResidue {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
-    (fieldToResidue f x).hom.FiniteType := by
+    (AlgebraicGeometry.fieldToResidue f x).hom.FiniteType := by
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
   have hle : U ≤ f ⁻¹ᵁ (⊤ : (Spec (CommRingCat.of k)).Opens) := by simp
   rw [fieldToResidue_eq_appLE_comp_evaluation f hle x hxU, CommRingCat.hom_comp]
@@ -133,7 +133,7 @@ degree. -/
 public theorem residueDegree_pos {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
     0 < residueDegree f x := by
-  let _ : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let _ : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have : Algebra.FiniteType k (X.residueField x) := finiteType_fieldToResidue f x hx
   have : Module.Finite k (X.residueField x) :=
     finite_of_finite_type_of_isJacobsonRing k (X.residueField x)
@@ -242,9 +242,9 @@ public theorem finrank_quotient_primeIdealOf {k : Type u} [Field k] {X : Scheme.
     (f : X ⟶ Spec (.of k)) {U : X.Opens} (hU : IsAffineOpen U) (x : X) (hxU : x ∈ U)
     (hx : IsClosed ({x} : Set X)) [Algebra k Γ(X, U)]
     (hcomp : (X.evaluation U x hxU).hom.comp (algebraMap k Γ(X, U))
-      = (fieldToResidue f x).hom) :
+      = (AlgebraicGeometry.fieldToResidue f x).hom) :
     Module.finrank k (Γ(X, U) ⧸ (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) = residueDegree f x := by
-  let _ : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let _ : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   let ψ : Γ(X, U) →ₐ[k] X.residueField x :=
     { (X.evaluation U x hxU).hom with commutes' := fun c => congr($hcomp c) }
   have hker : RingHom.ker ψ = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal := ker_evaluation hU x hxU
@@ -267,7 +267,7 @@ public theorem finite_setOf_residueDegree_le {k : Type u} [Field k] [Finite k] {
   have hft : Algebra.FiniteType k Γ(X, U) := by
     exact finiteType_inv_comp_appLE f hU hle
   have hcomp : ∀ (x : X) (hxU : x ∈ U), (X.evaluation U x hxU).hom.comp (algebraMap k Γ(X, U))
-      = (fieldToResidue f x).hom := by
+      = (AlgebraicGeometry.fieldToResidue f x).hom := by
     intro x hxU
     rw [fieldToResidue_eq_appLE_comp_evaluation f hle x hxU, CommRingCat.hom_comp]
     rfl

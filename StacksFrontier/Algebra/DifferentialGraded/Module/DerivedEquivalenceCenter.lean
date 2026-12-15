@@ -60,17 +60,18 @@ of `S` (`DifferentialGradedModule.exists_derivedEquivalence_carries_center`).
 * J. Rickard, *Derived equivalences as derived functors*, Proposition 9.2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 namespace DifferentialGradedModule
 
-open DifferentialGradedAlgebra DifferentialGraded.Bimodule CategoryTheory.ObjectProperty
+open DifferentialGradedAlgebra DifferentialGraded.Bimodule _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type u} [CommRing R]
 
@@ -135,21 +136,21 @@ end Center
 
 /-- The component of a central element at an object is its component at an isomorphic object,
 conjugated by the isomorphism. -/
-theorem _root_.CategoryTheory.CatCenter.app_eq_conj_of_iso {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.CatCenter.app_eq_conj_of_iso {C : Type*} [Category C]
     (z : CatCenter C) {X Y : C} (e : X ≅ Y) : z.app X = e.hom ≫ z.app Y ≫ e.inv := by
   have h : e.hom ≫ z.app Y = z.app X ≫ e.hom := z.naturality e.hom
   rw [← Category.assoc, h, Category.assoc, e.hom_inv_id, Category.comp_id]
 
 /-- Two central elements which agree at an object agree at every isomorphic object. -/
-theorem _root_.CategoryTheory.CatCenter.app_eq_app_of_iso {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.CatCenter.app_eq_app_of_iso {C : Type*} [Category C]
     (z z' : CatCenter C) {X Y : C} (e : X ≅ Y) (h : z.app Y = z'.app Y) : z.app X = z'.app X := by
-  rw [z.app_eq_conj_of_iso e, z'.app_eq_conj_of_iso e, h]
+  rw [(CategoryTheory.CatCenter.app_eq_conj_of_iso z e), (CategoryTheory.CatCenter.app_eq_conj_of_iso z' e), h]
 
 /-- A central element of a preadditive category which vanishes at an object vanishes at every
 isomorphic object. -/
-theorem _root_.CategoryTheory.CatCenter.app_eq_zero_of_iso_of_app_eq_zero {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.CatCenter.app_eq_zero_of_iso_of_app_eq_zero {C : Type*} [Category C]
     [Preadditive C] (z : CatCenter C) {X Y : C} (e : X ≅ Y) (h : z.app Y = 0) : z.app X = 0 := by
-  rw [z.app_eq_conj_of_iso e, h, zero_comp, comp_zero]
+  rw [(CategoryTheory.CatCenter.app_eq_conj_of_iso z e), h, zero_comp, comp_zero]
 
 /-! ### The tilting objects -/
 
@@ -158,7 +159,7 @@ compact, weakly generates, has no self-extensions in nonzero degrees and has `S`
 endomorphism `R`-algebra: the conditions of [Stacks, Tag 09S8] (2). -/
 def IsTiltingObject (S : Type u) [Ring S] [Algebra R S] {T : Type u} [Ring T] [Algebra R T]
     (X : derivedCategory' (degreeZero R T)) : Prop :=
-  IsCompactObject.{u} X ∧
+  CategoryTheory.IsCompactObject.{u} X ∧
     (∀ N : derivedCategory' (degreeZero R T), (∀ (i : ℤ) (f : X ⟶ N⟦i⟧), f = 0) → IsZero N) ∧
       (∀ i : ℤ, i ≠ 0 → ∀ f : X ⟶ X⟦i⟧, f = 0) ∧ Nonempty (S ≃ₐ[R] End X)
 
@@ -168,17 +169,17 @@ theorem isTiltingObject_functor_obj_regularObj {S T : Type u} [Ring S] [Algebra 
     [Algebra R T] (G : derivedCategory' (degreeZero R S) ≌ derivedCategory' (degreeZero R T))
     [G.functor.Additive] [G.functor.Linear R] [G.functor.CommShift ℤ] :
     IsTiltingObject S (G.functor.obj (regularObj S)) := by
-  refine ⟨(isCompactObject_iff_isCompactObject_obj G.functor _).1
+  refine ⟨(CategoryTheory.isCompactObject_iff_isCompactObject_obj G.functor _).1
     (isCompactObject_q_regularModule (degreeZero R S)), ?_, ?_, ?_⟩
-  · exact (isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1
-      (isWeakTriangulatedGenerator_obj_of_equivalence G _
+  · exact (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1
+      (CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_obj_of_equivalence G _
         (isWeakTriangulatedGenerator_q_regularModule _))
   · intro i hi f
     exact (cohomologyEquivShiftHomFunctorObjRegularModule G i).symm.injective
       (@Subsingleton.elim _ ((degreeZero R S).subsingleton_cohomology
         (grading_degreeZero_eq_bot S) hi) _ _)
   · exact ⟨(regularEndAlgEquiv (degreeZero R S) (grading_degreeZero_eq_bot S)).trans
-      (G.fullyFaithfulFunctor.algEquivEndOfFullyFaithful (R := R) _)⟩
+      ((CategoryTheory.Functor.FullyFaithful.algEquivEndOfFullyFaithful G.fullyFaithfulFunctor (R := R) _))⟩
 
 /-! ### The construction -/
 
@@ -299,11 +300,11 @@ theorem exists_derivedEquivalence_carries_center (S : Type u) [Ring S] [Algebra 
       (α : Subalgebra.center R T →ₐ[R] Subalgebra.center R S),
       Nonempty (Φ.functor.obj (regularObj S) ≅ X) ∧
         IsTiltingObject T (Φ.inverse.obj (regularObj T)) ∧
-          ∀ w, CatCenter.Carries Φ.functor (centerDerived S (α w)) (centerDerived T w) := by
+          ∀ w, CategoryTheory.CatCenter.Carries Φ.functor (centerDerived S (α w)) (centerDerived T w) := by
   obtain ⟨hcompact, hgen, hvan, ⟨ea⟩⟩ := hX
   obtain ⟨Q, hQ, ⟨eQ⟩⟩ := exists_propertyPFiltration_model (degreeZero R T) X
-  have hwQ := isWeakTriangulatedGenerator_singleton_of_iso eQ.symm
-    ((isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero X).2 hgen)
+  have hwQ := CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_of_iso eQ.symm
+    ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero X).2 hgen)
   have hvanish : ∀ k : ℤ, k ≠ 0 →
       ∀ f : (toHomotopyCategory (degreeZero R T) ⋙ (quasiIsomorphisms' (degreeZero R T)).Q).obj Q
         ⟶ (toHomotopyCategory (degreeZero R T) ⋙
@@ -313,13 +314,13 @@ theorem exists_derivedEquivalence_carries_center (S : Type u) [Ring S] [Algebra 
       ((hvan k hk _).trans (hvan k hk _).symm)
   obtain ⟨θ, hθ⟩ := exists_hom_nonpositiveEndomorphismDGA_to_concentrated (degreeZero R S)
     (degreeZero R T) (grading_degreeZero_eq_bot S) Q hQ hvanish
-    (ea.trans (Iso.endAlgEquiv (R := R) eQ.symm))
+    (ea.trans (CategoryTheory.Iso.endAlgEquiv (R := R) eQ.symm))
   obtain ⟨ψ, hψ, hψf⟩ := exists_hom_nonpositiveEndomorphismDGA_bijective_cohomologyMap_algebraHom
     (degreeZero R T) Q hQ (fun k hk => hvanish k hk.ne')
-  have : IsCompactObject.{u} ((toHomotopyCategory (degreeZero R T) ⋙
+  have : CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory (degreeZero R T) ⋙
       (quasiIsomorphisms' (degreeZero R T)).Q).obj
-        (endomorphism (degreeZero R T) Q).rightModule) := isCompactObject_of_iso eQ hcompact
-  have h2 := (isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1 hwQ
+        (endomorphism (degreeZero R T) Q).rightModule) := CategoryTheory.isCompactObject_of_iso eQ hcompact
+  have h2 := (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1 hwQ
   have h3 := bijective_cohomologyEndomorphismComparison_endomorphism (degreeZero R T) Q hQ
   let Eth := derivedExtensionEquivalence θ hθ
   let Eps := derivedExtensionEquivalence ψ hψ
@@ -366,7 +367,7 @@ theorem exists_derivedEquivalence_carries_center (S : Type u) [Ring S] [Algebra 
         (dgCategory.{u, u, u} (degreeZero R T))) Q).algebraHom 0).symm (truncatedCentralSMul Q w))
       rw [LinearEquiv.apply_symm_apply] at h
       exact congrArg Subtype.val ((LinearEquiv.eq_symm_apply _).2 h)
-    have hEQ : CatCenter.Carries EQ.functor (derivedCentralSMul hr)
+    have hEQ : CategoryTheory.CatCenter.Carries EQ.functor (derivedCentralSMul hr)
         (centerDerived T w) := by
       refine carries_derivedTensorFunctor (endomorphism (degreeZero R T) Q) hr
         (isCentralCocycle_degreeZero T w) fun y => ?_
@@ -375,18 +376,18 @@ theorem exists_derivedEquivalence_carries_center (S : Type u) [Ring S] [Algebra 
         (degreeZero R T) Q 0).symm (centralSMulHomogeneous _ Q))).val y = _
       rw [LinearEquiv.apply_symm_apply]
       rfl
-    have hEps : CatCenter.Carries Eps.functor (derivedCentralSMul hr') (derivedCentralSMul hr) := by
+    have hEps : CategoryTheory.CatCenter.Carries Eps.functor (derivedCentralSMul hr') (derivedCentralSMul hr) := by
       refine carries_derivedTensorFunctor (DifferentialGraded.Bimodule.regular ψ) hr' hr
         fun y => (regular_leftMultiplication_zero ⟨_, hr'.mem⟩ (fun b => ?_) y).trans ?_
       · rw [hψw]
         exact hr.comm b
       · change MulOpposite.op (ψ.toAlgebraHom (truncatedElement Q w)) • y = _
         rw [hψw]
-    have hEth : CatCenter.Carries Eth.functor (derivedCentralSMul hr')
+    have hEth : CategoryTheory.CatCenter.Carries Eth.functor (derivedCentralSMul hr')
         (derivedCentralSMul hθw) := by
       exact carries_derivedTensorFunctor (DifferentialGraded.Bimodule.regular θ) hr' hθw
         fun y => regular_leftMultiplication_zero ⟨_, hr'.mem⟩ (fun b => hθw.comm b) y
-    exact (CatCenter.Carries.inverse Eth hEth).comp (hEps.comp hEQ)
+    exact (CategoryTheory.CatCenter.Carries.inverse Eth hEth).comp (hEps.comp hEQ)
 
 end Construction
 
@@ -412,23 +413,23 @@ theorem nonempty_centerAlgEquiv_of_derivedEquivalence (S T : Type u) [Ring S] [A
       apply eq_zero_of_centerDerived_app_regularObj T
       apply Φ₂.functor.map_injective
       rw [hβ s, Functor.map_zero]
-      exact (centerDerived S s).app_eq_zero_of_iso_of_app_eq_zero e₂ hs
+      exact (CategoryTheory.CatCenter.app_eq_zero_of_iso_of_app_eq_zero (centerDerived S s) e₂ hs)
     apply eq_zero_of_centerDerived_app_regularObj S
-    refine (centerDerived S s).app_eq_zero_of_iso_of_app_eq_zero
-      (Φ₂.counitIso.app (regularObj S)).symm ?_
+    refine (CategoryTheory.CatCenter.app_eq_zero_of_iso_of_app_eq_zero (centerDerived S s)
+      (Φ₂.counitIso.app (regularObj S)).symm) ?_
     change (centerDerived S s).app (Φ₂.functor.obj (Φ₂.inverse.obj (regularObj S))) = 0
     rw [← hβ s, hβs, map_zero, CatCenter.app_zero, Functor.map_zero]
   have hinj : Function.Injective α := by
     rw [injective_iff_map_eq_zero]
     intro w hw
     apply eq_zero_of_centerDerived_app_regularObj T
-    refine (centerDerived T w).app_eq_zero_of_iso_of_app_eq_zero
-      (Φ.counitIso.app (regularObj T)).symm ?_
+    refine (CategoryTheory.CatCenter.app_eq_zero_of_iso_of_app_eq_zero (centerDerived T w)
+      (Φ.counitIso.app (regularObj T)).symm) ?_
     change (centerDerived T w).app (Φ.functor.obj (Φ.inverse.obj (regularObj T))) = 0
     rw [← hα w, hw, map_zero, CatCenter.app_zero, Functor.map_zero]
   have hsurj : Function.Surjective α := by
     intro s
-    let ξ := CatCenter.transport Φ (centerDerived S s)
+    let ξ := CategoryTheory.CatCenter.transport Φ (centerDerived S s)
     let rT := regularEndAlgEquiv (degreeZero R T) (grading_degreeZero_eq_bot T)
     have hw : rT.symm (End.of (ξ.app (regularObj T))) ∈ Subalgebra.center R T := by
       rw [Subalgebra.mem_center_iff]
@@ -441,13 +442,13 @@ theorem nonempty_centerAlgEquiv_of_derivedEquivalence (S T : Type u) [Ring S] [A
     have hwT : (centerDerived T w).app (regularObj T) = ξ.app (regularObj T) := by
       rw [centerDerived_app_regularObj]
       exact congrArg End.asHom (rT.apply_symm_apply _)
-    have h1 := CatCenter.app_eq_app_of_iso (centerDerived T w) ξ
+    have h1 := CategoryTheory.CatCenter.app_eq_app_of_iso (centerDerived T w) ξ
       (Φ.counitIso.app (regularObj T)) hwT
     have h2 : (centerDerived S (α w)).app (Φ.inverse.obj (regularObj T)) =
         (centerDerived S s).app (Φ.inverse.obj (regularObj T)) := by
       apply Φ.functor.map_injective
       rw [hα w]
-      exact h1.trans (CatCenter.transport_app_functor Φ _ _)
+      exact h1.trans (CategoryTheory.CatCenter.transport_app_functor Φ _ _)
     have h3 := hL (s - α w) (by rw [map_sub, CatCenter.app_sub, h2, sub_self])
     exact (sub_eq_zero.1 h3).symm
   exact ⟨(AlgEquiv.ofBijective α ⟨hinj, hsurj⟩).symm⟩
@@ -455,3 +456,4 @@ theorem nonempty_centerAlgEquiv_of_derivedEquivalence (S T : Type u) [Ring S] [A
 end DifferentialGradedModule
 
 end
+end Stacks

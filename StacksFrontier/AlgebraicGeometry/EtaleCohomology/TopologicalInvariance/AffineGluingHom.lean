@@ -81,14 +81,14 @@ Tag 04DZ.** Let `f : X ⟶ Y` be a universal homeomorphism, let `w : W ⟶ Y`, `
 This is the gluing morphism of the descent datum for `V` relative to `w : W ⟶ Y` which the
 source descends; the two displayed equations say exactly that it lies over `W ×_Y W`. -/
 theorem exists_gluing_hom_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] (p : U ⟶ X) [Etale p] (q : V ⟶ W) [Etale q]
+    [AlgebraicGeometry.UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] (p : U ⟶ X) [Etale p] (q : V ⟶ W) [Etale q]
     (e : pullback q (pullback.snd f w) ≅ pullback p (pullback.fst f w))
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd q (pullback.snd f w)) :
     ∃ b : pullback (q ≫ w) w ⟶ pullback w (q ≫ w),
       b ≫ pullback.fst w (q ≫ w) = pullback.fst (q ≫ w) w ≫ q ∧
       b ≫ pullback.snd w (q ≫ w) ≫ q = pullback.snd (q ≫ w) w := by
   have hfsurj : Surjective f :=
-    ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance).2.2
+    ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance).2.2
   -- the two cartesian squares over which everything is computed
   have hM : IsPullback (pullback.snd f w) (pullback.fst f w) w f :=
     (IsPullback.of_hasPullback f w).flip
@@ -172,7 +172,7 @@ theorem exists_gluing_hom_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X ⟶ Y
   -- a morphism into `W` is determined after base change along `f`, since `w` is étale
   have key : ∀ (y : pullback w (q ≫ w) ⟶ W) (z : pullback (q ≫ w) w ⟶ W),
       y ≫ w = v₂ → z ≫ w = v₁ → pullback.fst v₁ f ≫ b ≫ y = pullback.fst v₁ f ≫ z → b ≫ y = z :=
-    fun y z hy hz h => _root_.AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale w
+    fun y z hy hz h => AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale w
       (pullback.fst v₁ f) _ _ (by rw [Category.assoc, hy, hb₁, hz]) h
   refine ⟨b, key _ _ hv₂.symm (by rw [hv₁, Category.assoc, ← pullback.condition]) ?_,
     key _ _ (by rw [hv₂, Category.assoc, ← pullback.condition]) hv₁.symm ?_⟩

@@ -35,7 +35,8 @@ derived extension of scalars and under cones, and the derived Nakayama lemma.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
   CochainComplex.DerivedExtensionScalars StacksDraft.DerivedModel
 open scoped ZeroObject
 
@@ -256,3 +257,4 @@ theorem IsPseudoCoherentIn.isIso_of_isIso_derivedExtensionScalars_quotient_map
 end ExtensionScalars
 
 end StacksDraft.PseudoCoherence
+end Stacks

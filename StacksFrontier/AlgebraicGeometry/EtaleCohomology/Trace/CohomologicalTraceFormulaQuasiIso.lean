@@ -28,7 +28,7 @@ are defined there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -41,7 +41,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 variable {Λ : Type} [Ring Λ]
 
 /-- **The étale stalk preserves quasi-isomorphisms**: it is an exact functor. -/
-theorem quasiIso_sheafFiber_map {X : Scheme.{u}} (s : GeometricPoint X)
+theorem quasiIso_sheafFiber_map {X : Scheme.{u}} (s : AlgebraicGeometry.GeometricPoint X)
     {K K' : CochainComplex (EtaleModules.{u, 0} Λ X) ℤ} (φ : K ⟶ K') [QuasiIso φ] :
     QuasiIso ((((Scheme.pointSmallEtale s.hom).sheafFiber
       (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
@@ -57,7 +57,7 @@ theorem quasiIso_sheafFiber_map {X : Scheme.{u}} (s : GeometricPoint X)
 theorem hasPerfectStalks_iff_of_quasiIso {X : Scheme.{u}}
     {K K' : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)} (φ : K ⟶ K') [QuasiIso φ.hom] :
     HasPerfectStalks Λ K ↔ HasPerfectStalks Λ K' := by
-  have hiso : ∀ s : GeometricPoint X, IsIso (DerivedCategory.Q.map
+  have hiso : ∀ s : AlgebraicGeometry.GeometricPoint X, IsIso (DerivedCategory.Q.map
       ((((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex (ComplexShape.up ℤ)).map φ.hom)) :=
     fun s => (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 (quasiIso_sheafFiber_map s φ.hom)

@@ -62,9 +62,10 @@ cohomology side the two successive restrictions are collapsed by
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -132,9 +133,9 @@ def gammaRightDerivedCohomologyOverFieldIso [QuasiCompact f] [QuasiSeparated f] 
   have e2 := ModuleCat.restrictScalarsComp'App
     (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom f.appTop.hom
     ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop).hom rfl
-    (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj F)
+    (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj F)
   have e3 := (ModuleCat.restrictScalarsCongr (comp_appTop_hom_eq_comp_appLE_hom' k f)).app
-    (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj F)
+    (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj F)
   exact e1.symm ≪≫ e2.symm ≪≫ e3
 
 /-- **Global sections over `Spec(k)` of the `n`-th higher direct image of the structure sheaf is
@@ -158,3 +159,4 @@ def gammaRightDerivedLinearEquiv [QuasiCompact f] [QuasiSeparated f] (n : ℕ) :
 end AlgebraicGeometry.CurveDuality
 
 end
+end Stacks

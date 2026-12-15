@@ -65,6 +65,7 @@ presented by `CategoryTheory.Functor.mapDerivedCategory`.
 * [Stacks Project, Tag 08FI](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.BigEtaleSpaceSite.bigEtaleRingedSiteHom_additive
 attribute [local instance] AlgebraicGeometry.BigEtaleSpaceSite.smallEtaleRingedSiteHom_additive
 attribute [local instance]
@@ -72,7 +73,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.Localization (overPullback overPushforward homotopyToDerived
   derivedOverPushforwardBaseChangeIso derivedModulesPushforwardBaseChangeIso isKInjective_overMap)
 open Stacks.Cohomology.DerivedPushforwardCompositionOnTopoi (isRightDerivedFunctor_comp
@@ -84,8 +85,9 @@ open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (derivedPushforward
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -633,3 +635,4 @@ def derivedSmallEtaleModuleBaseChangeIso (f : Y ⟶ X) (g : X' ⟶ X) (g' : Y' �
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

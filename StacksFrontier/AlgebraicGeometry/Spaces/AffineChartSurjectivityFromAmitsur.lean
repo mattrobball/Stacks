@@ -74,16 +74,18 @@ family (`SheafOfModules.jointlyDetectsRange_of_familyCechH1Vanishing`), which
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v r m u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -142,13 +144,14 @@ theorem exists_restrictₛₗ_eq_of_isPullback (M : SheafOfModules.{r} R) {W : C
         exact M.val.congr_map_apply (congrArg Quiver.Hom.op h) x
     change M.val.restrictₛₗ gi.op (p i) = M.val.restrictₛₗ gj.op (p j)
     rw [← hres _ _ h1, ← hres _ _ h2, hp i j]
-  exact ((Presieve.isSheafFor_arrows_iff _ a).1 (M.isSheafFor_ofArrows a ha) p hcompat).exists
+  exact ((Presieve.isSheafFor_arrows_iff _ a).1 ((isSheafFor_ofArrows M a ha)) p hcompat).exists
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- Restricting chart sections along `b` and then `a` is restricting along any `c = a ≫ b`. -/
@@ -173,9 +176,9 @@ with a double overlap. -/
 theorem SmallEtale.exists_ringEquivTensorChartRing_of_isPullback
     {W Y Z Pb : SmallEtale B S hS F} {fst : Pb ⟶ Y} {snd : Pb ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W}
     (h : IsPullback fst snd f g)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hY : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hY : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
     letI := chartAlgebra (hF := hF) f
     letI := chartAlgebra (hF := hF) g
     ∃ ψ : TensorProduct (chartRing B S hS F hF W) (chartRing B S hS F hF Y)
@@ -201,9 +204,9 @@ theorem SmallEtale.exists_ringEquivTensorChartRing_of_isPullback
 fibre products, with their projections, the fibre product squares, the commutations between the
 projections, and the affineness of every overlap. -/
 theorem SmallEtale.exists_familyCechOverlaps {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {ι : Type*} {Y : ι → SmallEtale B S hS F} (g : ∀ i, Y i ⟶ W)
-    (hY : ∀ i, IsAffine
+    (hY : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i))) :
     ∃ (Pb : ι → ι → SmallEtale B S hS F) (Pb₃ : ι → ι → ι → SmallEtale B S hS F)
       (pr₁ : ∀ i j, Pb i j ⟶ Y i) (pr₂ : ∀ i j, Pb i j ⟶ Y j)
@@ -215,9 +218,9 @@ theorem SmallEtale.exists_familyCechOverlaps {W : SmallEtale B S hS F}
       (∀ i j k, s₂ i j k ≫ pr₁ i k = qq i j k) ∧
       (∀ i j k, s₃ i j k ≫ pr₂ i j = s₁ i j k ≫ pr₁ j k) ∧
       (∀ i j k, s₂ i j k ≫ pr₂ i k = s₁ i j k ≫ pr₂ j k) ∧
-      (∀ i j, IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+      (∀ i j, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
         (Pb i j))) ∧
-      (∀ i j k, IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+      (∀ i j k, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
         (Pb₃ i j k))) := by
   have hpb : ∀ i j, IsPullback (pullback.fst (g i) (g j)) (pullback.snd (g i) (g j))
       (g i) (g j) := fun i j ↦ IsPullback.of_hasPullback (g i) (g j)
@@ -225,8 +228,8 @@ theorem SmallEtale.exists_familyCechOverlaps {W : SmallEtale B S hS F}
       (pullback.fst (g i) (pullback.fst (g j) (g k) ≫ g j))
       (pullback.snd (g i) (pullback.fst (g j) (g k) ≫ g j))
       (g i) (pullback.fst (g j) (g k) ≫ g j) := fun i j k ↦ IsPullback.of_hasPullback _ _
-  obtain ⟨t₁₂, t₁₃, hq₁₂, hq₁₃, hc₂, hc₃⟩ := IsPullback.exists_familyCechProjections hpb hpb₃
-  have hPbaff : ∀ i j, IsAffine ((SmallEtale.toOver B S hS F ⋙
+  obtain ⟨t₁₂, t₁₃, hq₁₂, hq₁₃, hc₂, hc₃⟩ := CategoryTheory.IsPullback.exists_familyCechProjections hpb hpb₃
+  have hPbaff : ∀ i j, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙
       BigFppfOver.toScheme B S hS).obj (pullback (g i) (g j))) := fun i j ↦
     SmallEtale.isAffine_of_isPullback_charts (hpb i j) hW (hY i) (hY j)
   exact ⟨fun i j ↦ pullback (g i) (g j),
@@ -259,14 +262,14 @@ of the rings of the members is faithfully flat over the ring of the chart
 theorem SmallEtale.exists_overlaps_familyCechH1Vanishing
     {K : Modules.{u, u} B S hS F hF} (hK : IsCartesianOnAffineCharts K)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {ι : Type*} [Finite ι] (Y : ι → SmallEtale B S hS F) (g : ∀ i, Y i ⟶ W)
-    (hY : ∀ i, IsAffine
+    (hY : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
     (hfppf : Presieve.ofArrows
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i))
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (g i)) ∈
-      Scheme.fppfPrecoverage
+      AlgebraicGeometry.Scheme.fppfPrecoverage
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     ∃ (Pb : ι → ι → SmallEtale B S hS F) (Pb₃ : ι → ι → ι → SmallEtale B S hS F)
       (pr₁ : ∀ i j, Pb i j ⟶ Y i) (pr₂ : ∀ i j, Pb i j ⟶ Y j)
@@ -365,7 +368,7 @@ and `SheafOfModules.injective_restrict` for the target. -/
 theorem surjective_val_app_of_epi_of_isCartesianOnAffineCharts_kernel
     {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q) (hq : Epi q)
     (hker : IsCartesianOnAffineCharts (kernel q)) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (q.val.app (op W)) := by
   have hab : (kernel.ι q).val ≫ q.val = 0 := by
     rw [← SheafOfModules.comp_val, kernel.condition q]
@@ -421,3 +424,4 @@ theorem surjective_val_app_of_epi_of_isCartesianOnAffineCharts_kernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

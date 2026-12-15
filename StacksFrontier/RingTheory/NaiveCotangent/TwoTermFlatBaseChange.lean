@@ -51,6 +51,7 @@ and a proof by `TensorProduct.inductionOn` does not reduce the right-hand side.
   tensor product.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
@@ -243,3 +244,4 @@ end Flat
 end NaiveCotangent
 
 end
+end Stacks

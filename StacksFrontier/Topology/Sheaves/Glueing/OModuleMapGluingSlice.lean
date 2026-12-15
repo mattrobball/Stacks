@@ -138,12 +138,12 @@ This is the form in which `Stacks.SheafOfModules.existsUnique_hom_of_over` can b
 compatibility that is only available over a distinguished basis — the basic opens of an affine
 scheme, say, which is the only place where the almost blowup square of [Stacks, Example 0EVH] is
 again a two-generator square. -/
-theorem app_eq_of_isBasis
+theorem _root_.Stacks.TopCat.Sheaf.LocalModuleHom.app_eq_of_isBasis
     (hN : CategoryTheory.Presheaf.IsSheaf
       (Opens.grothendieckTopology (X : TopCat)) N.presheaf)
     {B : Set (Opens (X : TopCat))} (hB : Opens.IsBasis B)
-    {U U' : Opens (X : TopCat)} (f : TopCat.Sheaf.LocalModuleHom M N U)
-    (g : TopCat.Sheaf.LocalModuleHom M N U')
+    {U U' : Opens (X : TopCat)} (f : Stacks.TopCat.Sheaf.LocalModuleHom M N U)
+    (g : Stacks.TopCat.Sheaf.LocalModuleHom M N U')
     (h : ∀ W ∈ B, ∀ (hWU : W ≤ U) (hWU' : W ≤ U'), f.app W hWU = g.app W hWU')
     {V : Opens (X : TopCat)} (hVU : V ≤ U) (hVU' : V ≤ U') :
     f.app V hVU = g.app V hVU' := by
@@ -152,7 +152,7 @@ theorem app_eq_of_isBasis
     intro x hx
     obtain ⟨W, hWB, hxW, hWV⟩ := Opens.isBasis_iff_nbhd.mp hB hx
     exact Opens.mem_iSup.mpr ⟨⟨W, hWB, hWV⟩, hxW⟩
-  refine TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf hN
+  refine Stacks.TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf hN
     (fun k : {W : Opens (X : TopCat) // W ∈ B ∧ W ≤ V} => (k : Opens (X : TopCat)))
     (fun k => k.property.2) hcov fun k => ?_
   rw [← f.naturality hVU k.property.2 s, ← g.naturality hVU' k.property.2 s,

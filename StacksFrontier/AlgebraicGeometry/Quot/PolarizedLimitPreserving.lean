@@ -126,15 +126,17 @@ pullback.
 * [Stacks Project, Tag 0893](https://stacks.math.columbia.edu/tag/0893)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w uC vC uX vX
 
 /-! ### Reindexing a category over `C` to the slice of `C` at a terminal object -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒮 : Type*} [Category 𝒮] {C : Type*} [Category C] {T : C}
 
@@ -152,22 +154,22 @@ def sliceAtTerminal (p : 𝒮 ⥤ C) (hT : IsTerminal T) : 𝒮 ⥤ Over T :=
 to the terminal object `T`. -/
 @[simp]
 theorem sliceAtTerminal_obj (p : 𝒮 ⥤ C) (hT : IsTerminal T) (x : 𝒮) :
-    (p.sliceAtTerminal hT).obj x = Over.mk (hT.from (p.obj x)) := rfl
+    ((Functor.sliceAtTerminal p hT)).obj x = Over.mk (hT.from (p.obj x)) := rfl
 
 /-- The underlying object of the image of `x` under `p.sliceAtTerminal hT` is `p.obj x`. -/
 @[simp]
 theorem sliceAtTerminal_obj_left (p : 𝒮 ⥤ C) (hT : IsTerminal T) (x : 𝒮) :
-    ((p.sliceAtTerminal hT).obj x).left = p.obj x := rfl
+    (((Functor.sliceAtTerminal p hT)).obj x).left = p.obj x := rfl
 
 /-- The underlying morphism of the image of `f` under `p.sliceAtTerminal hT` is `p.map f`. -/
 @[simp]
 theorem sliceAtTerminal_map_left (p : 𝒮 ⥤ C) (hT : IsTerminal T) {x y : 𝒮} (f : x ⟶ y) :
-    ((p.sliceAtTerminal hT).map f).left = p.map f := rfl
+    (((Functor.sliceAtTerminal p hT)).map f).left = p.map f := rfl
 
 /-- An object of `𝒮` lies over an object `V` of the slice exactly when it lies over the underlying
 object of `V`: two morphisms to a terminal object agree. -/
 theorem sliceAtTerminal_obj_eq (p : 𝒮 ⥤ C) (hT : IsTerminal T) {x : 𝒮} {V : Over T}
-    (h : p.obj x = V.left) : (p.sliceAtTerminal hT).obj x = V := by
+    (h : p.obj x = V.left) : ((Functor.sliceAtTerminal p hT)).obj x = V := by
   change Over.mk (hT.from (p.obj x)) = V
   rw [h]
   exact congrArg Over.mk (hT.hom_ext _ _)
@@ -175,13 +177,13 @@ theorem sliceAtTerminal_obj_eq (p : 𝒮 ⥤ C) (hT : IsTerminal T) {x : 𝒮} {
 /-- **Stacks 003S for a terminal slice.** A category fibred in groupoids over `C` is fibred in
 groupoids over the slice of `C` at a terminal object: a lift of a morphism of the slice is a lift
 of its underlying morphism, and a fill-in is determined by its underlying morphism. -/
-theorem IsFiberedInGroupoids.sliceAtTerminal {p : 𝒮 ⥤ C} (hp : p.IsFiberedInGroupoids)
-    (hT : IsTerminal T) : (p.sliceAtTerminal hT).IsFiberedInGroupoids where
+theorem IsFiberedInGroupoids.sliceAtTerminal {p : 𝒮 ⥤ C} (hp : (IsFiberedInGroupoids p))
+    (hT : IsTerminal T) : (IsFiberedInGroupoids ((Functor.sliceAtTerminal p hT))) where
   exists_lift {V U} f x hx := by
     obtain ⟨y, φ, hφ⟩ := hp.exists_lift f.left x (congrArg Comma.left hx)
     have := hφ
     refine ⟨y, φ, IsHomLift.of_fac' _ f φ
-      (p.sliceAtTerminal_obj_eq hT (IsHomLift.domain_eq p f.left φ)) hx ?_⟩
+      ((Functor.sliceAtTerminal_obj_eq p hT (IsHomLift.domain_eq p f.left φ))) hx ?_⟩
     apply Over.OverMorphism.ext
     rw [Over.comp_left, Over.comp_left, Over.eqToHom_left, Over.eqToHom_left,
       sliceAtTerminal_map_left]
@@ -200,7 +202,7 @@ namespace Deformation.Artin
 section EssSurj
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.chosenPullbacks
+  CategoryTheory.Functor.chosenPullbacks
 
 variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
   (p : X ⥤ C) [p.IsFibered] {I : Type v} [Category.{w} I] (D : I ⥤ C) (c : Cone D)
@@ -213,7 +215,7 @@ stage fibres is essentially surjective.
 This is the converse of the reduction used for the outward implication Stacks 07XN. -/
 theorem essSurj_colimitComparison_of_exists_stage_iso
     (h : ∀ x : p.Fiber c.pt, ∃ (i : I) (xᵢ : p.Fiber (D.obj i)),
-      Nonempty ((Functor.chosenPullbacks p).obj (c.π.app i) xᵢ ≅ x)) :
+      Nonempty ((CategoryTheory.Functor.chosenPullbacks p).obj (c.π.app i) xᵢ ≅ x)) :
     (colimitComparison p D c).EssSurj where
   mem_essImage x := by
     obtain ⟨i, xᵢ, ⟨ex⟩⟩ := h x
@@ -221,8 +223,8 @@ theorem essSurj_colimitComparison_of_exists_stage_iso
       (AsSmall.up.{vX, max (max uC uX) vC, max v w}.obj
         ⟨D.obj i, xᵢ, 𝟙 (D.obj i)⟩), ⟨?_⟩⟩
     exact (colimitComparisonStageIso p D c i).app _ ≪≫
-      ((Functor.chosenPullbacks p).pullbackFunctor (c.π.app i)).mapIso
-        (Functor.pullbackFiberIdIso xᵢ) ≪≫ ex
+      ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor (c.π.app i)).mapIso
+        (CategoryTheory.Functor.pullbackFiberIdIso xᵢ) ≪≫ ex
 
 /-- **Essential surjectivity of the comparison of Stacks 07XL from descent to a stage.** For a
 category fibred in groupoids, if every object over the vertex of the cone admits a morphism, lying
@@ -232,7 +234,7 @@ colimit of the stage fibres is essentially surjective.
 This is the shape in which a limit-descent argument supplies the condition: the morphism is
 strongly cartesian because the category is fibred in groupoids, so its source is canonically
 isomorphic in the fibre to the chosen pullback of its target. -/
-theorem essSurj_colimitComparison_of_exists_stage_lift (hp : p.IsFiberedInGroupoids)
+theorem essSurj_colimitComparison_of_exists_stage_lift (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (h : ∀ x : p.Fiber c.pt, ∃ (i : I) (xᵢ : p.Fiber (D.obj i)) (φ : x.val ⟶ xᵢ.val),
       p.IsHomLift (c.π.app i) φ) :
     (colimitComparison p D c).EssSurj :=
@@ -241,10 +243,10 @@ theorem essSurj_colimitComparison_of_exists_stage_lift (hp : p.IsFiberedInGroupo
     have := hφ
     have hcart : p.IsStronglyCartesian (c.π.app i) φ :=
       hp.isStronglyCartesian_homLift (c.π.app i) φ
-    have hchosen : p.IsStronglyCartesian (c.π.app i) ((Functor.chosenPullbacks p).map
-        (c.π.app i) xᵢ) := (Functor.chosenPullbacks p).isStronglyCartesian (c.π.app i) xᵢ
-    exact ⟨i, xᵢ, ⟨Functor.fiberIsoOfCartesian (c.π.app i)
-      ((Functor.chosenPullbacks p).map (c.π.app i) xᵢ) φ inferInstance inferInstance⟩⟩
+    have hchosen : p.IsStronglyCartesian (c.π.app i) ((CategoryTheory.Functor.chosenPullbacks p).map
+        (c.π.app i) xᵢ) := (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian (c.π.app i) xᵢ
+    exact ⟨i, xᵢ, ⟨CategoryTheory.Functor.fiberIsoOfCartesian (c.π.app i)
+      ((CategoryTheory.Functor.chosenPullbacks p).map (c.π.app i) xᵢ) φ inferInstance inferInstance⟩⟩
 
 end EssSurj
 
@@ -253,39 +255,40 @@ end Deformation.Artin
 /-! ### `𝒫olarized` over the big fppf site of a terminal base -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- `Spec(ℤ)` is terminal in the underlying category of a big fppf site containing it: the
 inclusion into all schemes is fully faithful, and `Spec(ℤ)` is terminal in all schemes. -/
 def isTerminal_obj_specULiftZ
-    (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ)))) : IsTerminal (B.obj hZ) :=
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) : IsTerminal (B.obj hZ) :=
   IsTerminal.ofUniqueHom
-    (fun Y => B.inclusion.preimage (specULiftZIsTerminal.from (B.inclusion.obj Y)))
+    (fun Y => B.inclusion.preimage (AlgebraicGeometry.specULiftZIsTerminal.from (B.inclusion.obj Y)))
     (fun Y m => B.inclusion.map_injective (by
       rw [Functor.map_preimage]
-      exact specULiftZIsTerminal.hom_ext _ _))
+      exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 /-- **Stacks 0D1M.** The category of polarized families read as a category over the big fppf site
 of a terminal base scheme `S`, by sending a polarized family to the unique morphism from its base
 to `S`. -/
 def polarizedSliceProjection (hT : IsTerminal (B.obj hS)) :
     PolarizedFamily B ⥤ BigFppfOver B S hS :=
-  (polarizedProjection B).sliceAtTerminal hT
+  (CategoryTheory.Functor.sliceAtTerminal (polarizedProjection B) hT)
 
 /-- A polarized family whose base is the underlying scheme of an object `V` of the big fppf site
 over a terminal `S`, read as an object of the fibre of `𝒫olarized` over `V`. -/
 def polarizedFiberMk (hT : IsTerminal (B.obj hS)) (x : PolarizedFamily B)
     {V : BigFppfOver B S hS} (h : x.base = V.left) :
     (polarizedSliceProjection B hS hT).Fiber V :=
-  Functor.Fiber.mk ((polarizedProjection B).sliceAtTerminal_obj_eq hT h)
+  Functor.Fiber.mk ((CategoryTheory.Functor.sliceAtTerminal_obj_eq (polarizedProjection B) hT h))
 
 /-- **Stacks 0D1M and 003S, given Stacks 0893.** `𝒫olarized` as an object of the 2-category of
 categories fibred in groupoids over the big fppf site of a terminal base scheme. -/
 def polarizedStack (hbc : Scheme.Modules.RelativelyAmpleBaseChange.{u})
     (hT : IsTerminal (B.obj hS)) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedSliceProjection B hS hT))
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedSliceProjection B hS hT))
     ((polarizedProjection_isFiberedInGroupoids hbc).sliceAtTerminal hT)
 
 /-- **Stacks 0D43.** The stack in groupoids `𝒫olarized` of polarized proper schemes is limit
@@ -299,3 +302,4 @@ abbrev IsLimitPreservingPolarized (hbc : Scheme.Modules.RelativelyAmpleBaseChang
 end AlgebraicGeometry
 
 end
+end Stacks

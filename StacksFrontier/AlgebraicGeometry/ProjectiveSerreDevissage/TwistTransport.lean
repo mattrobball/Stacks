@@ -60,9 +60,9 @@ sheaves of `ℙⁿ_R` is the inverse image, along the comparison of the two mode
 twisting sheaves. -/
 def tensorTwistingSheafPullbackIso (k d : ℤ)
     (ek : (Scheme.Modules.pullback (projModelIso S n).inv).obj
-        (twistingSheaf (polyGrading S n) k) ≅ projectiveTwistingSheaf (R := S) n k)
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) k) ≅ projectiveTwistingSheaf (R := S) n k)
     (ed : (Scheme.Modules.pullback (projModelIso S n).inv).obj
-        (twistingSheaf (polyGrading S n) d) ≅ projectiveTwistingSheaf (R := S) n d) :
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d) ≅ projectiveTwistingSheaf (R := S) n d) :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨(((AlgebraicGeometry.projectiveSpaceOverRing n
             (CommRingCat.of S)).toSheafedSpace)).presheaf,
@@ -73,7 +73,7 @@ def tensorTwistingSheafPullbackIso (k d : ℤ)
         (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(((AlgebraicGeometry.Proj (polyGrading S n)).toSheafedSpace)).presheaf,
               (((AlgebraicGeometry.Proj (polyGrading S n)).toSheafedSpace)).IsSheaf⟩))).obj
-          (twistingSheaf (polyGrading S n) k, twistingSheaf (polyGrading S n) d)) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) k, ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) :=
   ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(((AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of S)).toSheafedSpace)).presheaf,
         (((AlgebraicGeometry.projectiveSpaceOverRing n
@@ -81,7 +81,7 @@ def tensorTwistingSheafPullbackIso (k d : ℤ)
       (Iso.prod ek.symm ed.symm) ≪≫
     ((Stacks.RingedSpace.comparisonBifunctorIso
         (projModelIso S n).inv.toLRSHom.toShHom).app
-      (twistingSheaf (polyGrading S n) k, twistingSheaf (polyGrading S n) d)).symm
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) k, ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)).symm
 
 /-- **Serre vanishing for the twisting sheaves of `ℙⁿ_R`, given the transport of `𝒪(d)` between
 the two models of projective space.** For an arbitrary commutative ring `S` and each `k`, the
@@ -100,7 +100,7 @@ theorem hasEventuallyAcyclicProjectiveTwists_of_hasPolyTwistTransport
     (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨(((AlgebraicGeometry.Proj (polyGrading S n)).toSheafedSpace)).presheaf,
           (((AlgebraicGeometry.Proj (polyGrading S n)).toSheafedSpace)).IsSheaf⟩))).obj
-      (twistingSheaf (polyGrading S n) k, twistingSheaf (polyGrading S n) d)) m).2
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) k, ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) m).2
       (hd₀ d hd m hm)).of_iso
     ((Hfunctor (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of S)).ringCatSheaf
       ⊤ m).mapIso (tensorTwistingSheafPullbackIso S n k d ek.symm ed.symm))

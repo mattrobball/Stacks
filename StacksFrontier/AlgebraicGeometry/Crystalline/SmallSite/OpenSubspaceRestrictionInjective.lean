@@ -40,6 +40,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07ML](https://stacks.math.columbia.edu/tag/07ML)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,7 +53,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -77,7 +78,7 @@ theorem range_toX_subset_of_hom {A B : CrystallineThickening S} (g : A ⟶ B)
 
 end CrystallineThickening
 
-open _root_.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
+open _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 
 /-- **The slice functors of the inclusion `Cris(V/S) ⥤ Cris(X/S)` are essentially surjective**:
 an object of `Cris(X/S)` over `u(B)` lies over `V`, hence comes from `Cris(V/S)`, and the
@@ -152,3 +153,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

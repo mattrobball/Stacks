@@ -86,7 +86,7 @@ abbrev situationExceptionalIdeal : (situationBlowUp S).IdealSheafData :=
   Stacks.Blowup.exceptionalIdeal (Stacks.LocalCohomology.specIdealSheaf S.A S.I)
 
 /-- The blowup of a Noetherian affine scheme is Noetherian. -/
-instance isNoetherian_situationBlowUp : IsNoetherian (situationBlowUp S) := by
+instance isNoetherian_situationBlowUp : AlgebraicGeometry.IsNoetherian (situationBlowUp S) := by
   have : IsLocallyNoetherian (situationBlowUp S) :=
     LocallyOfFiniteType.isLocallyNoetherian (situationBlowUpToBase S)
   have : CompactSpace (situationBlowUp S) :=

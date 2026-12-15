@@ -17,20 +17,22 @@ denominators of `t` over `V` is `{a : a c ∈ 𝒪_X(V)}`; the numerator of a de
 * `AlgebraicGeometry.Space.meromorphicDenominatorNumerator_eq_smul_of_free`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property)
   (t : MeromorphicSection.{u, u} B S hS X.obj X.property L) (V : SmallEtale B S hS X.obj)
   (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
@@ -98,3 +100,4 @@ theorem meromorphicDenominatorNumerator_eq_smul_of_free {a : chartRing B S hS X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

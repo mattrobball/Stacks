@@ -69,17 +69,19 @@ source.
 * [Stacks Project, Tag 0GHG](https://stacks.math.columbia.edu/tag/0GHG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport along an equality of sets of points -/
 
@@ -184,7 +186,7 @@ attribute [local instance] Space.pointTopology
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-! ### The components of the pullback of a triple -/
@@ -326,3 +328,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

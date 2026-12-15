@@ -21,7 +21,7 @@ shifts are invertible: `Stacks.Duality.isIso_comparisonMap_of_isAffine`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -41,8 +41,8 @@ of quasi-compact and quasi-separated schemes, let `g : Y' ⟶ Y` be a morphism o
 base change map `L(g')^* a(K) ⟶ a'(Lg^*K)` of [Stacks, Tag 0AA6] is an isomorphism for every
 `K ∈ D_QCoh(𝒪_Y)`. -/
 theorem isIso_twistedInverseImageBaseChangeMap_app_of_perfect (sq : IsPullback g' f' f g)
-    [IsAffine Y] [IsAffine Y'] [IsProper f] [AlgebraicGeometry.Perfect f] [IsNoetherian Y]
-    (hTor : TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
+    [IsAffine Y] [IsAffine Y'] [IsProper f] [AlgebraicGeometry.Perfect f] [AlgebraicGeometry.IsNoetherian Y]
+    (hTor : AlgebraicGeometry.TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
     IsIso ((twistedInverseImageBaseChangeMap g' f' f g
       (isQuasicoherent_homology_derivedPushforward_of_qcqs g')

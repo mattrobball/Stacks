@@ -31,15 +31,17 @@ structure morphism `D ⟶ S` is flat.  Then for every `g : S' ⟶ S` the inverse
 * [Stacks Project, Tag 01WS](https://stacks.math.columbia.edu/tag/01WS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Divisors Stacks.RingTheory.SpreadingOut
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The nonzerodivisor of the divisor stays one after base change.**  If `a ∈ B` is a
 nonzerodivisor and `B ⧸ (a)` is flat over `A`, then the image of `a` in `A' ⊗_A B` is a
@@ -120,10 +122,10 @@ theorem ker_eq_map_ker_of_pushout {R B C P : CommRingCat.{u}}
 /-- A relative effective Cartier divisor stays effective Cartier under arbitrary base
 change. -/
 @[stacks 056Q, ega "IV 21.15.9" "partial"]
-theorem isEffectiveCartierDivisor_comap_pullback {X S S' : Scheme.{u}}
+theorem isEffectiveCartierDivisor_comap_pullback {X S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (I : X.IdealSheafData)
     (hI : IsEffectiveCartierDivisor I)
-    [Flat (I.subschemeι ≫ f)] :
+    [AlgebraicGeometry.Flat (I.subschemeι ≫ f)] :
     IsEffectiveCartierDivisor
       (I.comap (pullback.snd g f)) := by
   classical
@@ -132,13 +134,13 @@ theorem isEffectiveCartierDivisor_comap_pullback {X S S' : Scheme.{u}}
   apply (isEffectiveCartierDivisor_iff_affineLocal J).2
   intro x hx
   obtain ⟨z', hz'⟩ : x ∈ Set.range J.subschemeι := by
-    simpa only [Scheme.IdealSheafData.range_subschemeι] using
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] using
       show x ∈ (J.support : Set _) from J.mem_supportSet_iff_mem_support.mpr hx
   let z : I.subscheme :=
     pullback.snd p I.subschemeι ((I.comapIso p).hom z')
   have hfst : J.subschemeι z' =
       pullback.fst p I.subschemeι ((I.comapIso p).hom z') :=
-    (congrArg (fun k => k z') (Scheme.IdealSheafData.comapIso_hom_fst (I := I) p)).symm
+    (congrArg (fun k => k z') (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst (I := I) p)).symm
   have hpb : p (pullback.fst p I.subschemeι ((I.comapIso p).hom z')) =
       I.subschemeι z := by
     have hh := congrArg (fun k => k ((I.comapIso p).hom z'))
@@ -150,7 +152,7 @@ theorem isEffectiveCartierDivisor_comap_pullback {X S S' : Scheme.{u}}
       _ = p (pullback.fst p I.subschemeι ((I.comapIso p).hom z')) := congrArg p hfst
       _ = I.subschemeι z := hpb
   have hxI_support : p x ∈ (I.support : Set _) := by
-    rw [← Scheme.IdealSheafData.range_subschemeι]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨z, hzx.symm⟩
   have hxI : p x ∈ I.supportSet := I.mem_supportSet_iff_mem_support.mpr hxI_support
   obtain ⟨U₀, hU₀, hxU₀, a, ha, e, he⟩ :=
@@ -159,12 +161,12 @@ theorem isEffectiveCartierDivisor_comap_pullback {X S S' : Scheme.{u}}
   let s : S' := pullback.fst g f x
   have hs : g s = f (p x) := by
     have hh := congrArg (fun k => k x) (pullback.condition (f := g) (g := f))
-    simpa [s, Scheme.Hom.comp_apply] using hh
+    simpa [s, AlgebraicGeometry.Scheme.Hom.comp_apply] using hh
   obtain ⟨V₀, hV₀, hfxV, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S) (U := ⊤) (x := f (p x)) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (U := ⊤) (x := f (p x)) (by simp)
   let V : S.affineOpens := ⟨V₀, hV₀⟩
   obtain ⟨V'₀, hV'₀, hsV', hV'sub⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S') (U := g ⁻¹ᵁ V.val) (x := s)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S') (U := g ⁻¹ᵁ V.val) (x := s)
       (by simpa [hs] using hfxV)
   let V' : S'.affineOpens := ⟨V'₀, hV'₀⟩
   have hV'V : V'.val ≤ g ⁻¹ᵁ V.val := fun y hy => hV'sub hy
@@ -186,15 +188,15 @@ theorem isEffectiveCartierDivisor_comap_pullback {X S S' : Scheme.{u}}
       ((pullback.fst g f).resLE V'.val W (by simp [W]))
       ((pullback.snd g f).resLE U.val W (by simp [W]))
       (g.resLE V.val V'.val hV'V) (f.resLE V.val U.val hUV) := by
-    simpa [W] using Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback g f)
+    simpa [W] using AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback g f)
       (US := V.val) (UT := U.val) (UX := V'.val) hUV hV'V (UY := W) (by rfl)
-  let _ : IsAffine V'.val.toScheme := V'.property
-  let _ : IsAffine V.val.toScheme := V.property
-  let _ : IsAffine U.val.toScheme := U.property
+  let _ : AlgebraicGeometry.IsAffine V'.val.toScheme := V'.property
+  let _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  let _ : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   let Waff : Y.affineOpens := ⟨W, by
-    change IsAffine W.toScheme
-    let _ : IsAffineHom (g.resLE V.val V'.val hV'V) := inferInstance
-    exact IsAffine.of_isPullback hPB.flip⟩
+    change AlgebraicGeometry.IsAffine W.toScheme
+    let _ : AlgebraicGeometry.IsAffineHom (g.resLE V.val V'.val hV'V) := inferInstance
+    exact AlgebraicGeometry.IsAffine.of_isPullback hPB.flip⟩
   have hxW : x ∈ W := by
     change pullback.fst g f x ∈ V'.val ∧ pullback.snd g f x ∈ U.val
     exact ⟨hsV', hxU⟩
@@ -224,12 +226,12 @@ theorem isEffectiveCartierDivisor_comap_pullback {X S S' : Scheme.{u}}
   have hPush : IsPushout
       (f.appLE V U hUV) (g.appLE V V' hV'V) (p.appLE U Waff hWU)
       ((pullback.fst g f).appLE V' Waff (by intro y hy; exact hy.1)) := by
-    let _ : IsAffine W.toScheme := Waff.property
-    let hp := isPushout_appTop_of_isPullback hPB.flip
-    let eTop := arrowResLEAppIso f V.val U.val hUV
-    let eLeft := arrowResLEAppIso g V.val V'.val hV'V
-    let eRight := arrowResLEAppIso p U.val W inf_le_right
-    let eBottom := arrowResLEAppIso (pullback.fst g f) V'.val W inf_le_left
+    let _ : AlgebraicGeometry.IsAffine W.toScheme := Waff.property
+    let hp := AlgebraicGeometry.isPushout_appTop_of_isPullback hPB.flip
+    let eTop := AlgebraicGeometry.arrowResLEAppIso f V.val U.val hUV
+    let eLeft := AlgebraicGeometry.arrowResLEAppIso g V.val V'.val hV'V
+    let eRight := AlgebraicGeometry.arrowResLEAppIso p U.val W inf_le_right
+    let eBottom := AlgebraicGeometry.arrowResLEAppIso (pullback.fst g f) V'.val W inf_le_left
     exact CategoryTheory.IsPushout.of_iso hp
       V.val.topIso U.val.topIso V'.val.topIso W.topIso
       eTop.hom.w.symm eLeft.hom.w.symm eRight.hom.w.symm eBottom.hom.w.symm
@@ -278,3 +280,4 @@ theorem isEffectiveCartierDivisor_comap_pullback {X S S' : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

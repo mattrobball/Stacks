@@ -26,53 +26,55 @@ twist is reduced. Then the relative Frobenius `F_{X/k} : X ⟶ X^{(p)}` has degr
 * [Stacks Project, Tag 0CCF](https://stacks.math.columbia.edu/tag/0CCF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field at a point of a scheme locally of finite type over a field is essentially
 of finite type over that field. -/
-private theorem essFiniteType_residueField {k : Type u} [Field k] {X : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) [LocallyOfFiniteType pX] (x : X) :
+private theorem essFiniteType_residueField {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType pX] (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Algebra.EssFiniteType k (X.residueField x) := by
   let _ : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let φ₁ : k →+* (Spec (.of k)).residueField (pX x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (pX x)).hom
-  let φ₂ : (Spec (.of k)).residueField (pX x) →+* X.residueField x :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  let φ₁ : k →+* (AlgebraicGeometry.Spec (.of k)).residueField (pX x) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (pX x)).hom
+  let φ₂ : (AlgebraicGeometry.Spec (.of k)).residueField (pX x) →+* X.residueField x :=
     (pX.residueFieldMap x).hom
   have h₁ : φ₁.EssFiniteType :=
     (RingHom.FiniteType.of_surjective φ₁ (spec_field_evaluation_surjective (pX x))).essFiniteType
   have h₂ : φ₂.EssFiniteType :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap pX x)
-  have he : ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (pX x)) ≫
-      pX.residueFieldMap x = (Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x := by
-    rw [Category.assoc, Scheme.Γevaluation_naturality]
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap pX x)
+  have he : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (pX x)) ≫
+      pX.residueFieldMap x = (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x := by
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Γevaluation_naturality]
   have hcomp : φ₂.comp φ₁ = algebraMap k (X.residueField x) := congrArg CommRingCat.Hom.hom he
   exact RingHom.essFiniteType_algebraMap.mp (hcomp ▸ RingHom.EssFiniteType.comp h₁ h₂)
 
 /-- For a geometrically reduced integral scheme over a field, the residue field at the generic
 point is formally smooth over the base field. -/
 @[ega "0 21.5.1" "more general", ega "IV 4.6.12" "(a), special case"]
-private theorem formallySmooth_residueField_genericPoint {k : Type u} [Field k] {X : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) [IsIntegral X] (hgeom : GeometricallyReduced pX) :
+private theorem formallySmooth_residueField_genericPoint {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X] (hgeom : AlgebraicGeometry.GeometricallyReduced pX) :
     letI : Algebra k (X.residueField (genericPoint X)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
         X.Γevaluation (genericPoint X)).hom.toAlgebra
     Algebra.FormallySmooth k (X.residueField (genericPoint X)) := by
   let _ : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let _ : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   let _ : Algebra k X.functionField :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.germToFunctionField ⊤).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.germToFunctionField ⊤).hom.toAlgebra
   have _ : Algebra.FormallySmooth k X.functionField :=
     (Algebra.FormallySmooth.iff_isTranscendentalSeparable k X.functionField).mpr
       ((geometricallyReduced_iff_isTranscendentalSeparable_functionField pX).mp hgeom)
@@ -84,16 +86,16 @@ locally of finite type over a field `k` of characteristic `p`, the residue degre
 relative Frobenius at the generic point is `p ^ d`. -/
 @[stacks 0CCF "frobenius_degree, as the residue degree at the generic point"]
 theorem residueDegree_relativeFrobenius_genericPoint
-    {k : Type u} [Field k] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-    (p : ℕ) [Fact p.Prime] [CharP k p] [IsIntegral X] [LocallyOfFiniteType pX]
-    (hS : IsInCharacteristic (Spec (.of k)) p) (hgeom : GeometricallyReduced pX)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (p : ℕ) [Fact p.Prime] [CharP k p] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.LocallyOfFiniteType pX]
+    (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p) (hgeom : AlgebraicGeometry.GeometricallyReduced pX)
     (d : ℕ) (hd : topologicalKrullDim X = d) :
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left.residueDegree (genericPoint X) =
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left.residueDegree (genericPoint X) =
       p ^ d := by
   classical
   let η := genericPoint X
   let _ : Algebra k (X.residueField η) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
   have _ : CharP (X.residueField η) p := charP_residueField_of_over p pX η
   have _ : Algebra.EssFiniteType k (X.residueField η) := essFiniteType_residueField pX η
   have _ : Algebra.FormallySmooth k (X.residueField η) :=
@@ -112,8 +114,8 @@ theorem residueDegree_relativeFrobenius_genericPoint
 
 /-- The residue degree of a dominant morphism of integral schemes at the generic point is its
 degree in the sense of Stacks Tag 02NY, the degree of the extension of function fields. -/
-theorem residueDegree_genericPoint_eq_degreeOver {Z T : Scheme.{u}} (h : Z ⟶ T)
-    [IsIntegral Z] [IsIntegral T] [LocallyOfFiniteType h] [IsDominant h] :
+theorem residueDegree_genericPoint_eq_degreeOver {Z T : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ T)
+    [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.LocallyOfFiniteType h] [AlgebraicGeometry.IsDominant h] :
     h.residueDegree (genericPoint Z) = degreeOver h := by
   have hff : functionFieldMap h = dominantFunctionFieldMap h :=
     (congrArg CommRingCat.Hom.hom
@@ -130,16 +132,16 @@ characteristic `p` whose Frobenius twist is reduced, the relative Frobenius of `
 `p ^ d` over the twist. -/
 @[stacks 0CCF "frobenius_degree"]
 theorem degreeOver_relativeFrobenius
-    {k : Type u} [Field k] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsVariety k pX]
-    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (Spec (.of k)) p)
-    (hred : IsReduced (((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).left))
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k pX]
+    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p)
+    (hred : AlgebraicGeometry.IsReduced (((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).left))
     (d : ℕ) (hd : topologicalKrullDim X = d) :
-    letI : LocallyOfFiniteType (Over.mk pX).hom := inferInstanceAs (LocallyOfFiniteType pX)
-    letI : IsVariety k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType (Over.mk pX).hom := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType pX)
+    letI : IsVariety k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
       isVariety_frobeniusTwist_of_isReduced pX p hred
-    degreeOver (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left = p ^ d := by
-  let : LocallyOfFiniteType (Over.mk pX).hom := inferInstanceAs (LocallyOfFiniteType pX)
-  let : IsVariety k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+    degreeOver (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left = p ^ d := by
+  let : AlgebraicGeometry.LocallyOfFiniteType (Over.mk pX).hom := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType pX)
+  let : IsVariety k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
     isVariety_frobeniusTwist_of_isReduced pX p hred
   rw [← residueDegree_genericPoint_eq_degreeOver]
   exact residueDegree_relativeFrobenius_genericPoint pX p hS
@@ -148,3 +150,4 @@ theorem degreeOver_relativeFrobenius
 end AlgebraicGeometry
 
 end
+end Stacks

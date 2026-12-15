@@ -72,26 +72,28 @@ it. This is what makes `deRhamAlgebras_exterior` and `deRhamComplex_X` hold by d
 * [Stacks Project, Section 50.2](https://stacks.math.columbia.edu/tag/0FL5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The tensor, exterior and symmetric algebras of the sheaf of relative differentials
 `Ω_{X/S}` of a morphism of schemes, as the package of Stacks Section 17.21 attached to it by
 `AlgebraicGeometry.SheafOfModules.differentialAlgebras`. Its exterior powers are the sheaves of
 relative differential forms. -/
 noncomputable abbrev deRhamAlgebras :
-    _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) (relativeDifferentials f) :=
   AlgebraicGeometry.SheafOfModules.differentialAlgebras (inverseImageStructureMap f)
 
@@ -155,3 +157,4 @@ theorem deRhamComplex_degreeZero (U : (X.Opens)ᵒᵖ) (b : X.sheaf.obj.obj U) :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

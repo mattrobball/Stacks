@@ -62,11 +62,13 @@ universal injectivity over `A^h` into injectivity of `u' ⊗_A Q` for every `A`-
 
 @[expose] public section
 
-open TensorProduct IsLocalRing
+namespace Stacks
+open _root_.TensorProduct _root_.IsLocalRing
 
 universe u₁ u₂ u₃ u₄ w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace HenselizationReduction
 
@@ -330,3 +332,4 @@ theorem universallyInjective_and_finitePresentation_and_flat_of_linearMap
     injectiveModuloMaximalIdealConclusion_of_henselianLocalRing T
 
 end AlgebraicGeometry
+end Stacks

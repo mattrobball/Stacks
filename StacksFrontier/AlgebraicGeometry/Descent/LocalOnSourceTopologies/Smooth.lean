@@ -38,34 +38,37 @@ jointly surjective families of smooth morphisms.
 * [Stacks Project, Tag 036U](https://stacks.math.columbia.edu/tag/036U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 036U.** Being a smooth morphism of schemes is local on the source for
 the smooth topology. -/
 @[stacks 036U]
 instance smooth_isLocalAtSource :
-    MorphismProperty.IsLocalAtSource (@Smooth.{u}) (Scheme.precoverage (@Smooth.{u})) := by
-  have : IsZariskiLocalAtSource (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
-  have : IsZariskiLocalAtTarget (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth.{u}) (Q := RingHom.Smooth)
-  have : MorphismProperty.RespectsLeft (@Smooth.{u}) (@Smooth.{u}) :=
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Smooth.{u}) (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u})) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth.{u}) (Q := RingHom.Smooth)
+  have : MorphismProperty.RespectsLeft (@AlgebraicGeometry.Smooth.{u}) (@AlgebraicGeometry.Smooth.{u}) :=
     ⟨fun g hg f hf ↦ by
-      have : Smooth g := hg
-      have : Smooth f := hf
+      have : AlgebraicGeometry.Smooth g := hg
+      have : AlgebraicGeometry.Smooth f := hf
       exact inferInstance⟩
   refine isLocalAtSource_smooth_of_affine_descent _ fun g f hg hgs hcomp ↦ ?_
-  have : Surjective g := hg
-  have : Smooth g := hgs
-  have : Smooth (g ≫ f) := hcomp
+  have : AlgebraicGeometry.Surjective g := hg
+  have : AlgebraicGeometry.Smooth g := hgs
+  have : AlgebraicGeometry.Smooth (g ≫ f) := hcomp
   exact Stacks.Smooth.smooth_of_comp_surjective_smooth g f
 
 end AlgebraicGeometry
 
 end
+end Stacks

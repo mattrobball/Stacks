@@ -217,7 +217,7 @@ private theorem app_sum {M N : SheafOfModules.{u} (projRingSheaf (polyGrading R 
 families of elements of the fibres, and addition is pointwise. -/
 private def twistEvalAt (d : ℤ) (U : Opens (ProjectiveSpectrum.top (polyGrading R n)))
     (x : U) :
-    (twistingSheaf (polyGrading R n) d).val.obj (op U) →+
+    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d).val.obj (op U) →+
       ProjectiveSpectrum.Proj.ModuleFiber (M := MvPolynomial (Fin (n + 1)) R)
         (polyGrading R n) x.val where
   toFun σ := σ.val x
@@ -227,14 +227,14 @@ private def twistEvalAt (d : ℤ) (U : Opens (ProjectiveSpectrum.top (polyGradin
 /-- The value at a point of a finite sum of sections of a twist is the sum of the values. -/
 private theorem twist_sum_apply {ι : Type*} (s : Finset ι) (d : ℤ)
     (U : Opens (ProjectiveSpectrum.top (polyGrading R n))) (x : U)
-    (σ : ι → (twistingSheaf (polyGrading R n) d).val.obj (op U)) :
+    (σ : ι → (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d).val.obj (op U)) :
     (∑ j ∈ s, σ j).val x = ∑ j ∈ s, (σ j).val x :=
   map_sum (twistEvalAt R n d U x) σ s
 
 /-- Two sections of a twist with the same value at every point are equal. -/
 private theorem twist_sections_ext {d : ℤ}
     {U : Opens (ProjectiveSpectrum.top (polyGrading R n))}
-    {a b : (twistingSheaf (polyGrading R n) d).val.obj (op U)}
+    {a b : (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d).val.obj (op U)}
     (h : ∀ x : U, a.val x = b.val x) : a = b :=
   Subtype.ext (funext h)
 

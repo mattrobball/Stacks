@@ -53,19 +53,21 @@ build a new isomorphism, it proves that an existing morphism is invertible.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse of the comparison between an iterated base change and the direct base change
 carries the composite of the two first projections to the single first projection.  This is the
 inverse form of `AlgebraicGeometry.overPullbackCompIso_fst`, and it is what makes
 fst-compatibility composable along a stage change. -/
-lemma overPullbackCompIso_inv_fst {S S' T : Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T)
+lemma overPullbackCompIso_inv_fst {S S' T : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T)
     (h : q ≫ p = r) (X : Over T) :
     (overPullbackCompIso p q r h X).inv.left ≫
         pullback.fst ((Over.pullback p).obj X).hom q ≫ pullback.fst X.hom p =
@@ -78,8 +80,8 @@ lemma overPullbackCompIso_inv_fst {S S' T : Scheme.{u}} (p : S ⟶ T) (q : S' �
 section
 
 variable {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 include hc in
@@ -128,9 +130,9 @@ theorem exists_iso_after_baseChange_compat (i : I) (X Y : Over (D.obj i))
     compactSpace_and_quasiSeparatedSpace_left ((Over.pullback (D.map e)).obj X) hXj
   obtain ⟨hYjc, hYjq⟩ :=
     compactSpace_and_quasiSeparatedSpace_left ((Over.pullback (D.map e)).obj Y) hYj
-  have : LocallyOfFinitePresentation ((Over.pullback (D.map e)).obj Y).hom := hYj.1
-  have : LocallyOfFinitePresentation g.left := by
-    have : LocallyOfFinitePresentation (g.left ≫ ((Over.pullback (D.map e)).obj Y).hom) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((Over.pullback (D.map e)).obj Y).hom := hYj.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g.left := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (g.left ≫ ((Over.pullback (D.map e)).obj Y).hom) := by
       rw [Over.w g]; exact hXj.1
     exact locallyOfFinitePresentation_of_comp g.left ((Over.pullback (D.map e)).obj Y).hom
   obtain ⟨k, m, hk⟩ := exists_isIso_baseChange_of_isIso_limitBaseChange D c hc j
@@ -191,3 +193,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

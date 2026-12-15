@@ -45,9 +45,10 @@ Artinian base. The component square specifies the canonical isomorphism uniquely
 * [Stacks Project, Tag 06SL](https://stacks.math.columbia.edu/tag/06SL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 -- Several steps below identify a component of the 2-cell with a pushforward arrow, which
 -- means seeing through the definition of a restricted representable category down to the
@@ -104,7 +105,7 @@ private lemma vertical_isIso
     · exact congrArg Opposite.op (IsHomLift.domain_eq p (𝟙 A) φ)
     · simpa using congrArg Quiver.Hom.op (IsHomLift.fac p (𝟙 A) φ)
   let : IsIso φ.op :=
-    Functor.isIso_of_fiber_isGroupoid (hp.fiber_isGroupoid (Opposite.op A)) φ.op hOp
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid (hp.fiber_isGroupoid (Opposite.op A)) φ.op hOp
   exact isIso_of_op φ
 
 private noncomputable def verticalIso
@@ -466,3 +467,4 @@ public theorem associatedMorphism_map_unique
 end Deformation
 
 end
+end Stacks

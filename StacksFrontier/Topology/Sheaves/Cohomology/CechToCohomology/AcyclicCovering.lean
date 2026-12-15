@@ -64,7 +64,7 @@ open Stacks.Cohomology.CechDerived
 open Stacks.Cohomology.CechTotalComparison (exactAt_mapHomologicalComplex extendXIso_naturality
   isIso_kernelLift_of_mono_of_exact mono_iso_hom resolutionAug
   resolutionAug_comp_d isIso_kernelLift_resolutionAug exactAt_cochainComplex)
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe u
 
@@ -176,7 +176,7 @@ lemma exactAt_overSections_cochainComplex (Y : Over U)
         ((O.obj.map ((Over.forget U).op.map
           (Over.mkIdTerminal.op.to (op Y)))).hom)).PreservesHomology :=
     preservesHomology_restrictScalars _
-  have h0 := InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex
+  have h0 := CategoryTheory.InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex
     (SheafOfModules.evaluation.{u} O (op ((Over.forget U).obj Y))) J hY q hq
   rw [HomologicalComplex.exactAt_iff] at h0
   have h1 : (((J.cochainComplex.sc q).map
@@ -221,13 +221,13 @@ def cechTermFunctorIso (n : ℕ) :
           (isLimitFan (coverObject Ui hU) (sectionsPresheaf U G) n)
           (limit.isLimit ((cechEvalFamily O U Ui hU n).obj G))).hom ≫
         limit.π ((cechEvalFamily O U Ui hU n).obj G) (Discrete.mk x) =
-          π (coverObject Ui hU) (sectionsPresheaf U G) n x :=
+          CategoryTheory.CechComplex.π (coverObject Ui hU) (sectionsPresheaf U G) n x :=
       IsLimit.conePointUniqueUpToIso_hom_comp _ _ _
     have hF : (IsLimit.conePointUniqueUpToIso
           (isLimitFan (coverObject Ui hU) (sectionsPresheaf U F) n)
           (limit.isLimit ((cechEvalFamily O U Ui hU n).obj F))).hom ≫
         limit.π ((cechEvalFamily O U Ui hU n).obj F) (Discrete.mk x) =
-          π (coverObject Ui hU) (sectionsPresheaf U F) n x :=
+          CategoryTheory.CechComplex.π (coverObject Ui hU) (sectionsPresheaf U F) n x :=
       IsLimit.conePointUniqueUpToIso_hom_comp _ _ _
     have hlim : (cechEvalFamily O U Ui hU n ⋙ lim).map f ≫
           limit.π ((cechEvalFamily O U Ui hU n).obj G) (Discrete.mk x) =
@@ -293,7 +293,7 @@ lemma exactAt_cechTerm_cochainComplex (n : ℕ)
     have hx := exactAt_overSections_cochainComplex O U (inter (coverObject Ui hU) x) J hY q hq
     rwa [HomologicalComplex.exactAt_iff] at hx
   have hfam : ((J.cochainComplex.sc q).map (cechEvalFamily O U Ui hU n)).Exact := by
-    refine ShortComplex.exact_of_app_discrete _ fun j => ?_
+    refine CategoryTheory.ShortComplex.exact_of_app_discrete _ fun j => ?_
     obtain ⟨x⟩ := j
     exact hfactor x
   have hlim : (((J.cochainComplex.sc q).map (cechEvalFamily O U Ui hU n)).map

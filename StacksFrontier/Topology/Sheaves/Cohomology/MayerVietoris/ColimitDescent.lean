@@ -179,8 +179,8 @@ structure MVFunctor (J : GrothendieckTopology C) [HasWeakSheafify J (Type v)]
   isPushout (i : Iᵒᵖ) :
     ((functor.obj i).map (yoneda ⋙ presheafToSheaf J (Type v))).IsPushout
 
-open CochainComplex.FilteredInjective.Hom (biprod_map_id)
-open CochainComplex.FilteredInjective.TermwiseSplit (biprod_map_comp_map)
+open _root_.Stacks.CochainComplex.FilteredInjective.Hom (biprod_map_id)
+open _root_.Stacks.CochainComplex.FilteredInjective.TermwiseSplit (biprod_map_comp_map)
 
 namespace MVFunctor
 

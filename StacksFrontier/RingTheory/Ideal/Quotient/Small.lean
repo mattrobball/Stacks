@@ -22,6 +22,7 @@ finitely generated (`Submodule.finite_quotient_smul`), and deduces that `R ⧸ I
   small when each quotient is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -64,3 +65,4 @@ public theorem Ideal.small_quotient_iInf {R : Type*} [Ring R] {ι : Type*} [Smal
   small_of_injective (Ideal.quotientInfToPiQuotient_inj J)
 
 end
+end Stacks

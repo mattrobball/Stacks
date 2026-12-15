@@ -17,9 +17,10 @@ image preserves the colimit, and it carries `j_*𝒪` on `ℙⁿ_ℤ` to `j_*�
 ([Stacks, Tag 02KG]).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,8 +69,8 @@ def isColimitCoconeP : IsColimit (coconeP n S i) :=
 
 /-- **The telescope on `ℙⁿ_S` is short exact.** -/
 theorem shortExact_telescopeP :
-    (ShortComplex.mk (telescopeDiff (seqP n S i)) (telescopeπ (coconeP n S i))
-      (telescopeDiff_desc (coconeP n S i))).ShortExact :=
+    (ShortComplex.mk (CategoryTheory.Limits.telescopeDiff (seqP n S i)) (CategoryTheory.Limits.telescopeπ (coconeP n S i))
+      (CategoryTheory.Limits.telescopeDiff_desc (coconeP n S i))).ShortExact :=
   AlgebraicGeometry.SheafOfModules.shortExact_telescope (seqP n S i) (isColimitCoconeP n S i)
 
 /-- The terms of the sequence are the twists. -/
@@ -118,3 +119,4 @@ def coconePPtIso : (coconeP n S i).pt ≅
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherence
 
 end
+end Stacks

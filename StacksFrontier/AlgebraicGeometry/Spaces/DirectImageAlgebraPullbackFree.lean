@@ -62,17 +62,19 @@ that implication of Descent, Proposition 03DX(2) is proved in this tree as
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **The quasi-inverse of Stacks 08AI at the unit module**: `𝒪_Y ⊗_{f⁻¹𝒜} f⁻¹𝒜 ≅ 𝒪_Y`, for
@@ -117,9 +119,9 @@ noncomputable def directImageAlgebraPullbackFreeIso (f : Y ⟶ X) (I : Type u) :
 `𝒪_Y`-module**, for an arbitrary index type and with no hypothesis on `f`: it is the free
 `𝒪_Y`-module on the same type, which is cartesian on affine charts and hence quasi-coherent. -/
 theorem isQuasicoherentOnSite_directImageAlgebraPullback_free (f : Y ⟶ X) (I : Type u) :
-    ((directImageAlgebraPullback B S hS f).obj
+    (SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraPullback B S hS f).obj
       (SheafOfModules.free.{u} (R := structureRingSheafDirectImage B S hS f)
-        I)).IsQuasicoherentOnSite :=
+        I))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (directImageAlgebraPullbackFreeIso B S hS f I).symm
     (isQuasicoherentOnSite_of_isCartesianOnAffineCharts _ (isCartesianOnAffineCharts_free I))
@@ -127,3 +129,4 @@ theorem isQuasicoherentOnSite_directImageAlgebraPullback_free (f : Y ⟶ X) (I :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

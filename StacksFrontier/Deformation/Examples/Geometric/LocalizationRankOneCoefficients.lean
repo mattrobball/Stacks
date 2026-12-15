@@ -58,10 +58,11 @@ are contrapositives of each other: a prime meets `S` exactly when it lies in `V(
 * [Stacks Project, Tag 0GPV](https://stacks.math.columbia.edu/tag/0GPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Stacks.Deformation
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe w
 
@@ -241,3 +242,4 @@ end ExtOne
 end Deformation.Examples
 
 end
+end Stacks

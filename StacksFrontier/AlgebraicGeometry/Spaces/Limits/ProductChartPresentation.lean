@@ -29,15 +29,17 @@ presentations of the base changes `h_{T j} ⨯ X₀`.
   `V ⟶ T i₀` preserves a cartesian square of schemes over `h_{T i₀} ⨯ X₀`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -108,10 +110,10 @@ structure ProductChartData where
   U₀ : BigFppfOver B S hS
   /-- The chart morphism. -/
   a₀ : yoneda.obj U₀ ⟶ (productSpace X₀ (T.obj i₀)).obj
-  isAffine : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)
-  etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  isAffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)
+  etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a₀
-  surjective : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  surjective : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a₀
   /-- The kernel pair. -/
   R₀ : BigFppfOver B S hS
@@ -137,7 +139,7 @@ structure ProductChartData where
 /-- A representable object isomorphic to a pullback of representables is the vertex of a cartesian
 square whose projections come from morphisms of schemes. -/
 private theorem isPullback_yoneda_map_preimage_of_iso {P Q K : BigFppfOver B S hS} {Z}
-    (f : yoneda.obj P ⟶ Z) (g : yoneda.obj Q ⟶ Z) (e : yoneda.obj K ≅ pullback f g) :
+    (f : yoneda.obj P ⟶ Z) (g : yoneda.obj Q ⟶ Z) (e : yoneda.obj K ≅ Limits.pullback f g) :
     IsPullback (yoneda.map (Yoneda.fullyFaithful.preimage (e.hom ≫ pullback.fst f g)))
       (yoneda.map (Yoneda.fullyFaithful.preimage (e.hom ≫ pullback.snd f g))) f g := by
   rw [Functor.FullyFaithful.map_preimage, Functor.FullyFaithful.map_preimage]
@@ -145,7 +147,7 @@ private theorem isPullback_yoneda_map_preimage_of_iso {P Q K : BigFppfOver B S h
     e rfl rfl
 
 /-- **Presentation data exist** for a quasi-compact and quasi-separated base change. -/
-theorem nonempty_productChartData (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem nonempty_productChartData (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS (productSpace X₀ (T.obj i₀)).obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ (productSpace X₀ (T.obj i₀)).obj) :
     Nonempty (ProductChartData X₀ T i₀) := by
@@ -184,3 +186,4 @@ theorem nonempty_productChartData (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

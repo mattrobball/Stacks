@@ -91,13 +91,15 @@ category by `DerivedCategory.singleFunctor`.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopCat TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 section Stalk
 
@@ -207,3 +209,4 @@ end Derived
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -266,7 +266,7 @@ theorem eq_zero_of_eval_split {m : ℕ} (F : MvPolynomial (Fin (m + 1)) ℚ)
     simp only [Fin.cons_zero, Fin.cons_succ] at h
     rw [← hx] at h
     have e : (fun j : Fin (m + 1) => R.coeff (j : ℕ)) = fun j => algebraMap ℚ K (r j : ℚ) :=
-      funext fun j => hRcoeff j
+      _root_.funext fun j => hRcoeff j
     have key : MvPolynomial.aeval (fun j => algebraMap ℚ K (r j : ℚ)) F =
         algebraMap ℚ K (MvPolynomial.eval (fun j => (r j : ℚ)) F) := by
       rw [MvPolynomial.aeval_def, MvPolynomial.eval, MvPolynomial.coe_eval₂Hom,

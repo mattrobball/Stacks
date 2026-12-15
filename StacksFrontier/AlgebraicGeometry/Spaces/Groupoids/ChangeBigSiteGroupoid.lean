@@ -108,15 +108,17 @@ For the same reason every proof past that point is a term rather than a rewrite.
 * [Stacks Project, Tag 06K3](https://stacks.math.columbia.edu/tag/06K3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The identity map of a groupoid in algebraic spaces, as a morphism of the underlying
@@ -365,7 +367,7 @@ def groupoidObject (G : GroupoidInAlgebraicSpaces C S hS B) :
 
 section ChangeOfBigSite
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- The underlying presheaf square of the fibre product of two morphisms of algebraic spaces
@@ -571,3 +573,4 @@ end ChangeOfBigSite
 end AlgebraicGeometry
 
 end
+end Stacks

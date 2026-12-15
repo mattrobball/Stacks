@@ -82,19 +82,21 @@ pairs is not constructed here either.
 * [Stacks Project, Tag 03PL](https://stacks.math.columbia.edu/tag/03PL)
 * [Stacks Project, Tag 03AJ](https://stacks.math.columbia.edu/tag/03AJ)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 open Stacks.Cohomology.Torsors
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w t v u
 
 /-- On a scheme, multiplication on the sections of the structure sheaf is commutative. The
 tensor-power API of `StacksFrontier.AlgebraicGeometry.EtaleCohomology.KummerTheory.Basic` is
 elaborated against this instance, which is `local` there and so has to be named again here. -/
-local instance structureSections_isMulCommutative (S : Scheme.{u}) :
+local instance structureSections_isMulCommutative (S : AlgebraicGeometry.Scheme.{u}) :
     ∀ U, IsMulCommutative ((ringSheaf S).obj.obj U) :=
   fun U => inferInstanceAs (IsMulCommutative (S.presheaf.obj U))
 
@@ -255,27 +257,27 @@ variable {C : Type v} [Category.{u} C]
 
 /-- A global unit on the scheme attached to an object of the site, as a section of the sheaf of
 units there. -/
-def unitsSection (F : C ⥤ Scheme.{u}) (T : C)
-    (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) : (unitsPresheaf F).obj (op T) :=
+def unitsSection (F : C ⥤ AlgebraicGeometry.Scheme.{u}) (T : C)
+    (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) : (unitsPresheaf F).obj (op T) :=
   Additive.ofMul a
 
 /-- The second map of the Kummer complex is the `n`th power map on sections. -/
-theorem kummerSequence_g_app (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
+theorem kummerSequence_g_app (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
     (hF : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ) (T : C)
     (a : (unitsPresheaf F).obj (op T)) :
     (kummerSequence J F hF n).g.hom.app (op T) a = n • a :=
   rfl
 
-variable (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
+variable (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
   (hF : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
   [HasSheafify J AddCommGrpCat.{u}] [HasExt.{w} (Sheaf J AddCommGrpCat.{u})]
 
 /-- Over an object of the site, a section of the sheaf of units is an `n`th multiple exactly
 when the corresponding global unit is an `n`th power. -/
-theorem exists_nsmul_unitsSection_iff (F : C ⥤ Scheme.{u}) (n : ℕ) (T : C)
-    (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem exists_nsmul_unitsSection_iff (F : C ⥤ AlgebraicGeometry.Scheme.{u}) (n : ℕ) (T : C)
+    (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     (∃ y : (unitsPresheaf F).obj (op T), n • y = unitsSection F T a) ↔
-      ∃ b : (Scheme.Γ.obj (op (F.obj T)))ˣ, a = b ^ n := by
+      ∃ b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ, a = b ^ n := by
   constructor
   · rintro ⟨y, hy⟩
     refine ⟨Additive.toMul y, ?_⟩
@@ -291,9 +293,9 @@ sheaf of units are the global units of the scheme attached to it. -/
 @[sga "7 IX 9.4.3" "special case"]
 theorem kummerTerminalBoundary_eq_zero_iff
     (hS : (kummerSequence J F hF n).ShortExact) {T : C} (hT : IsTerminal T)
-    (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+    (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     terminalBoundary (kummerSequence J F hF n) hS hT (unitsSection F T a) = 0 ↔
-      ∃ b : (Scheme.Γ.obj (op (F.obj T)))ˣ, a = b ^ n :=
+      ∃ b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ, a = b ^ n :=
   Iff.trans (terminalBoundary_eq_zero_iff (kummerSequence J F hF n) hS hT
     (unitsSection F T a)) (exists_nsmul_unitsSection_iff F n T a)
 
@@ -301,13 +303,13 @@ variable (hS : (kummerSequence J F hF n).ShortExact) {T : C} (hT : IsTerminal T)
 
 /-- The first cohomology class of a global unit under the Kummer boundary map: the class of the
 torsor of its `n`th roots. -/
-def kummerBoundary (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+def kummerBoundary (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     Sheaf.H (kummerSequence J F hF n).X₁ 1 :=
   terminalBoundary (kummerSequence J F hF n) hS hT (unitsSection F T a)
 
 /-- **The Kummer boundary is a homomorphism** from the global units to first cohomology of the
 roots of unity. -/
-theorem kummerBoundary_mul (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem kummerBoundary_mul (a b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     kummerBoundary J F hF n hS hT (a * b) =
       kummerBoundary J F hF n hS hT a + kummerBoundary J F hF n hS hT b :=
   terminalBoundary_add (kummerSequence J F hF n) hS hT
@@ -315,22 +317,22 @@ theorem kummerBoundary_mul (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
 
 /-- **The Kummer boundary of a global unit vanishes exactly when the unit is an `n`th power.**
 -/
-theorem kummerBoundary_eq_zero_iff (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem kummerBoundary_eq_zero_iff (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     kummerBoundary J F hF n hS hT a = 0 ↔
-      ∃ b : (Scheme.Γ.obj (op (F.obj T)))ˣ, a = b ^ n :=
+      ∃ b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ, a = b ^ n :=
   kummerTerminalBoundary_eq_zero_iff J F hF n hS hT a
 
 /-- Splitting off a unit from the Kummer boundary. -/
-theorem kummerBoundary_split (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem kummerBoundary_split (a b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     kummerBoundary J F hF n hS hT a =
       kummerBoundary J F hF n hS hT (a * b⁻¹) + kummerBoundary J F hF n hS hT b :=
   (congrArg (kummerBoundary J F hF n hS hT) (inv_mul_cancel_right a b)).symm.trans
     (kummerBoundary_mul J F hF n hS hT (a * b⁻¹) b)
 
 /-- **The Kummer boundary separates global units modulo `n`th powers.** -/
-theorem kummerBoundary_eq_iff (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem kummerBoundary_eq_iff (a b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     kummerBoundary J F hF n hS hT a = kummerBoundary J F hF n hS hT b ↔
-      ∃ u : (Scheme.Γ.obj (op (F.obj T)))ˣ, a = u ^ n * b := by
+      ∃ u : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ, a = u ^ n * b := by
   rw [kummerBoundary_split J F hF n hS hT a b, add_eq_right, kummerBoundary_eq_zero_iff]
   exact exists_congr fun u => mul_inv_eq_iff_eq_mul
 
@@ -338,7 +340,7 @@ theorem kummerBoundary_eq_iff (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
 additively, to the first cohomology of the sheaf of `n`th roots of unity. -/
 @[sga "7 IX 9.4.3"]
 def kummerBoundaryHom :
-    Additive (Scheme.Γ.obj (op (F.obj T)))ˣ →+ Sheaf.H (kummerSequence J F hF n).X₁ 1 where
+    Additive (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ →+ Sheaf.H (kummerSequence J F hF n).X₁ 1 where
   toFun x := kummerBoundary J F hF n hS hT (Additive.toMul x)
   map_zero' := (kummerBoundary_eq_zero_iff J F hF n hS hT 1).2 ⟨1, (one_pow n).symm⟩
   map_add' x y := kummerBoundary_mul J F hF n hS hT (Additive.toMul x) (Additive.toMul y)
@@ -356,7 +358,7 @@ a pair to the class of its torsor of trivializations, on any site over the base 
 terminal object and a short exact Kummer sequence (by 040N and 03PL: fppf, syntomic, and etale \
 for n invertible on the base); pairs with a nontrivial invertible sheaf, and surjectivity onto \
 H^1, are not covered", sga "7 IX 9.4.3" "special case"]
-theorem pairIso_iff_kummerBoundary_eq (f g : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem pairIso_iff_kummerBoundary_eq (f g : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     Nonempty (PairIso (unitPair (F.obj T) n f) (unitPair (F.obj T) n g)) ↔
       kummerBoundary J F hF n hS hT f = kummerBoundary J F hF n hS hT g :=
   (pairIso_unitPair_iff (F.obj T) n f g).trans (kummerBoundary_eq_iff J F hF n hS hT f g).symm
@@ -371,11 +373,11 @@ assumption on `n` beyond positivity: the Kummer sequence is short exact there by
 `S / S` is the terminal object. -/
 @[stacks 040Q "the fppf case of the trivial-invertible-sheaf part, with the terminal object \
 and the short exactness of the Kummer sequence discharged", sga "7 IX 9.4.3" "special case"]
-theorem pairIso_iff_kummerBoundary_eq_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem pairIso_iff_kummerBoundary_eq_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (n : ℕ) (hn : 0 < n)
     [HasSheafify (BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
-    (f g : (Scheme.Γ.obj (op S))ˣ) :
+    (f g : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     Nonempty (PairIso (unitPair S n f) (unitPair S n g)) ↔
       kummerBoundary (BigFppfOver.topology B S hS) (BigFppfOver.toScheme B S hS)
           (unitsPresheaf_isSheaf_fppf B S hS) n
@@ -392,11 +394,11 @@ theorem pairIso_iff_kummerBoundary_eq_fppf (B : BigFppfSite.{u}) (S : Scheme.{u}
 /-- **Stacks Project, Tag 040Q on the big syntomic site.** -/
 @[stacks 040Q "the syntomic case of the trivial-invertible-sheaf part, with the terminal \
 object and the short exactness of the Kummer sequence discharged"]
-theorem pairIso_iff_kummerBoundary_eq_syntomic (B : BigSyntomicSite.{u}) (S : Scheme.{u})
+theorem pairIso_iff_kummerBoundary_eq_syntomic (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (n : ℕ) (hn : 0 < n)
     [HasSheafify (BigSyntomicOver.topology B S hS) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigSyntomicOver.topology B S hS) AddCommGrpCat.{u})]
-    (f g : (Scheme.Γ.obj (op S))ˣ) :
+    (f g : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     Nonempty (PairIso (unitPair S n f) (unitPair S n g)) ↔
       kummerBoundary (BigSyntomicOver.topology B S hS) (BigSyntomicOver.toScheme B S hS)
           (unitsPresheaf_isSheaf_syntomic B S hS) n
@@ -414,11 +416,11 @@ theorem pairIso_iff_kummerBoundary_eq_syntomic (B : BigSyntomicSite.{u}) (S : Sc
 /-- **Stacks Project, Tag 040Q on the big étale site**, for `n` invertible on `S`. -/
 @[stacks 040Q "the big etale case of the trivial-invertible-sheaf part, for n invertible on \
 the base, with the terminal object and the short exactness of the Kummer sequence discharged"]
-theorem pairIso_iff_kummerBoundary_eq_bigEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (n : ℕ) (hn : IsUnit (n : Scheme.Γ.obj (op S)))
+theorem pairIso_iff_kummerBoundary_eq_bigEtale (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (n : ℕ) (hn : IsUnit (n : AlgebraicGeometry.Scheme.Γ.obj (op S)))
     [HasSheafify (BigEtaleOver.topology B S hS) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigEtaleOver.topology B S hS) AddCommGrpCat.{u})]
-    (f g : (Scheme.Γ.obj (op S))ˣ) :
+    (f g : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     Nonempty (PairIso (unitPair S n f) (unitPair S n g)) ↔
       kummerBoundary (BigEtaleOver.topology B S hS) (BigEtaleOver.toScheme B S hS)
           (unitsPresheaf_isSheaf_bigEtale B S hS) n
@@ -435,11 +437,11 @@ theorem pairIso_iff_kummerBoundary_eq_bigEtale (B : BigEtaleSite.{u}) (S : Schem
 /-- **Stacks Project, Tag 040Q on the small étale site**, for `n` invertible on `S`. -/
 @[stacks 040Q "the small etale case of the trivial-invertible-sheaf part, for n invertible on \
 the base, with the terminal object and the short exactness of the Kummer sequence discharged"]
-theorem pairIso_iff_kummerBoundary_eq_smallEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (n : ℕ) (hn : IsUnit (n : Scheme.Γ.obj (op S)))
+theorem pairIso_iff_kummerBoundary_eq_smallEtale (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (n : ℕ) (hn : IsUnit (n : AlgebraicGeometry.Scheme.Γ.obj (op S)))
     [HasSheafify (SmallEtale.topology B S hS) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u})]
-    (f g : (Scheme.Γ.obj (op S))ˣ) :
+    (f g : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     Nonempty (PairIso (unitPair S n f) (unitPair S n g)) ↔
       kummerBoundary (SmallEtale.topology B S hS) (SmallEtale.toScheme B S hS)
           (unitsPresheaf_isSheaf_smallEtale B S hS) n
@@ -459,3 +461,4 @@ end Sites
 end AlgebraicGeometry
 
 end
+end Stacks

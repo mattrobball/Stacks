@@ -41,19 +41,21 @@ are supplied here; they hold because the small étale site is essentially small 
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.UniverseLift
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules in
 /-- **Module cohomology of a filtered colimit on a quasi-compact and quasi-separated algebraic
@@ -61,7 +63,7 @@ space.**  If the `n`-th cohomology of every term of a filtered diagram of `𝒪_
 so does that of its colimit.  This is Stacks 073E read for modules at the universe of the
 structure rings. -/
 theorem isZero_rightDerived_globalSectionsFunctor_of_isColimit
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     {I : Type u} [SmallCategory I] [IsFiltered I] (D : I ⥤ Modules.{u, u} B S hS X hX)
@@ -102,3 +104,4 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isColimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

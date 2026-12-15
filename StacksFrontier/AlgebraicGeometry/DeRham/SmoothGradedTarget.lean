@@ -95,7 +95,7 @@ re-indexes and re-signs.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 
 universe u
 
@@ -108,7 +108,7 @@ as a sheaf of `f^{-1}𝒪_Y`-modules on `X`. The inverse image is the module pul
 projection `(X, f^{-1}𝒪_Y) ⟶ (Y, 𝒪_Y)`, whose structure sheaf on the source is `f^{-1}𝒪_Y`
 itself. -/
 abbrev pulledBackTargetForms (k : ℕ) : Modules (inverseImageBase f) :=
-  (_root_.pullback (inverseImageBaseProjection f)).obj
+  (pullback (inverseImageBaseProjection f)).obj
     (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ))
 
 /-- Tensoring sheaves of `f^{-1}𝒪_Y`-modules on `X` with `f^{-1}Ω^k_{Y/S}`, as an endofunctor.

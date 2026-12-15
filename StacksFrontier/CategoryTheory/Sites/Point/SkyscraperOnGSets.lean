@@ -80,7 +80,7 @@ universes.
 
 namespace Stacks.Sites.GSets
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 

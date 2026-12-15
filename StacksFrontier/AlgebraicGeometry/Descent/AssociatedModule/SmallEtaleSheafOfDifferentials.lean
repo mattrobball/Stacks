@@ -63,13 +63,15 @@ site of `Y` to that of `X`, so `Y_étale` has to exist.
   étale ringed topoi of a morphism of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v₁ u₁ w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Presheaf
 
@@ -204,3 +206,4 @@ public noncomputable def sheafOfDifferentialsCorepresentableBy :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

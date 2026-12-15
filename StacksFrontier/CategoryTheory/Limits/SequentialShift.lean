@@ -38,6 +38,7 @@ morphism `m ⟶ n + m` and no coherence to check — every comparison of transit
 `Subsingleton.elim`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -45,6 +46,7 @@ open CategoryTheory
 universe v u
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] (F : ℕ ⥤ C)
 
@@ -75,18 +77,18 @@ lemma comp_map_succ_step {R : C} {a b : ℕ} (t : R ⟶ F.obj a) (u : a ⟶ b) (
 Keeping that one spelling of the source is what lets `rw` work below: `(natShift n ⋙ F).obj m`
 is the same object, but a goal mixing the two is not type-correct under the `implicit`
 transparency level and every rewrite in it fails. -/
-def shiftLeg (n : ℕ) (t : Cocone (natShift n ⋙ F)) (m : ℕ) : F.obj (n + m) ⟶ t.pt :=
+def shiftLeg (n : ℕ) (t : Limits.Cocone (natShift n ⋙ F)) (m : ℕ) : F.obj (n + m) ⟶ t.pt :=
   t.ι.app m
 
 /-- The legs `shiftLeg F n t` are compatible with the transitions `n + m ⟶ n + m'` of `F`. -/
-lemma shiftLeg_w (n : ℕ) (t : Cocone (natShift n ⋙ F)) {m m' : ℕ} (g : m ⟶ m') :
+lemma shiftLeg_w (n : ℕ) (t : Limits.Cocone (natShift n ⋙ F)) {m m' : ℕ} (g : m ⟶ m') :
     F.map (homOfLE (Nat.add_le_add_left (leOfHom g) n)) ≫ shiftLeg F n t m' =
       shiftLeg F n t m :=
   t.w g
 
 /-- The cocone on `F` whose leg at `m` is the transition `m ⟶ n + m` followed by the leg at `m`
 of a cocone on the shifted diagram. -/
-noncomputable def unshiftCocone (n : ℕ) (t : Cocone (natShift n ⋙ F)) : Cocone F where
+noncomputable def unshiftCocone (n : ℕ) (t : Limits.Cocone (natShift n ⋙ F)) : Limits.Cocone F where
   pt := t.pt
   ι :=
     { app := fun m => F.map (homOfLE (Nat.le_add_left m n)) ≫ shiftLeg F n t m
@@ -101,7 +103,7 @@ noncomputable def unshiftCocone (n : ℕ) (t : Cocone (natShift n ⋙ F)) : Coco
         exact main.trans (Category.comp_id _).symm }
 
 /-- The leg of `unshiftCocone F n t` at `n + j` is the leg `shiftLeg F n t j`. -/
-lemma unshiftCocone_ι_app_add (n : ℕ) (t : Cocone (natShift n ⋙ F)) (j : ℕ) :
+lemma unshiftCocone_ι_app_add (n : ℕ) (t : Limits.Cocone (natShift n ⋙ F)) (j : ℕ) :
     (unshiftCocone F n t).ι.app (n + j) = shiftLeg F n t j := by
   have key : homOfLE (Nat.le_add_left (n + j) n) =
       homOfLE (Nat.add_le_add_left (leOfHom (homOfLE (Nat.le_add_left j n))) n) :=
@@ -113,8 +115,8 @@ lemma unshiftCocone_ι_app_add (n : ℕ) (t : Cocone (natShift n ⋙ F)) (j : �
 
 /-- **Shifting the index of a colimit cocone on a sequential diagram keeps it colimiting.** The
 leg of `c.whisker (natShift n)` at `j` is the leg of `c` at `n + j`. -/
-noncomputable def isColimitWhiskerNatShift {c : Cocone F} (hc : IsColimit c) (n : ℕ) :
-    IsColimit (c.whisker (natShift n)) where
+noncomputable def isColimitWhiskerNatShift {c : Limits.Cocone F} (hc : Limits.IsColimit c) (n : ℕ) :
+    Limits.IsColimit (c.whisker (natShift n)) where
   desc t := hc.desc (unshiftCocone F n t)
   fac t j := by
     have h : c.ι.app (n + j) ≫ hc.desc (unshiftCocone F n t) =
@@ -132,3 +134,4 @@ noncomputable def isColimitWhiskerNatShift {c : Cocone F} (hc : IsColimit c) (n 
 end CategoryTheory.Limits
 
 end
+end Stacks

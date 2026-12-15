@@ -33,15 +33,17 @@ an object of the site. The set-theoretic condition is derived, not assumed.
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIS for a directed colimit of formal algebraic spaces along representable
 thickenings, with an admissible cofinal family of stages.** If `ι : K → Λ` is cofinal and `K`
@@ -118,3 +120,4 @@ theorem isFormalAlgebraicSpace_of_colimit_closedImmersions_of_cofinal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

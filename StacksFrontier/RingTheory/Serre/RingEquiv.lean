@@ -39,6 +39,7 @@ two suprema then bound one another. For the predicate, a prime `p` of the target
 * [Stacks Project, Tag 031P](https://stacks.math.columbia.edu/tag/031P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -83,3 +84,4 @@ public theorem propertySkRing_iff_of_ringEquiv {A : Type u} {B : Type v}
   ⟨propertySkRing_of_ringEquiv e k, propertySkRing_of_ringEquiv e.symm k⟩
 
 end
+end Stacks

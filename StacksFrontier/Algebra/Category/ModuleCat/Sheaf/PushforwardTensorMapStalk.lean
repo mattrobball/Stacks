@@ -110,12 +110,12 @@ the adjunction of the underlying topoi. -/
 lemma moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit
     (M : SheafOfModules.{w}
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
       ((inverseImageAdjDirectImageModules f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).counit.app M) =
       f.toToposHom.adj.counit.app
-        (Sheaf.moduleSheaf
+        (CategoryTheory.Sheaf.moduleSheaf
             (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) M) := by
   have h₁ : (inverseImageAdjDirectImageModules f.toToposHom
@@ -136,7 +136,7 @@ lemma moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit
   refine (congrArg _ (h₁.trans h₂)).trans ?_
   refine (moduleSheafFunctor_map_toposModulesHomEquiv_symm f.toToposHom _ _).trans ?_
   refine (congrArg (f.toToposHom.adj.homEquiv _ _).symm
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_id _)).trans ?_
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_id _)).trans ?_
   exact (Adjunction.homEquiv_counit _ _ _ _).trans
     ((congrArg (· ≫ _) (CategoryTheory.Functor.map_id _ _)).trans (Category.id_comp _))
 
@@ -157,13 +157,13 @@ is the counit of the adjunction of the underlying topoi**: the unit `f⁻¹G ⟶
 extension of scalars followed by the counit `f^*f_*M ⟶ M` is `f⁻¹f_*M ⟶ M`. -/
 lemma moduleSheafFunctor_map_unit_comp_counit (M : SheafOfModules.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
       ((fSharpAdjunction f).unit.app ((inverseImageModules f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj ((pushforwardModules f).obj M))) ≫
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
       ((pullbackAdjPushforwardModules f).counit.app M) =
-    f.toToposHom.adj.counit.app (Sheaf.moduleSheaf
+    f.toToposHom.adj.counit.app (CategoryTheory.Sheaf.moduleSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) := by
   have h₃ : (fSharpAdjunction f).unit.app ((inverseImageModules f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj ((pushforwardModules f).obj M)) ≫
@@ -174,10 +174,10 @@ lemma moduleSheafFunctor_map_unit_comp_counit (M : SheafOfModules.{w}
         ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj M) :=
     unit_comp_map_comp_counit (inverseImageAdjDirectImageModules f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (fSharpAdjunction f) M
-  exact (((Sheaf.moduleSheafFunctor
+  exact (((CategoryTheory.Sheaf.moduleSheafFunctor
       (inverseImageRingSheaf f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map_comp _ _).symm.trans
-    (congrArg (Sheaf.moduleSheafFunctor
+    (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor
       (inverseImageRingSheaf f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map h₃)).trans
     (moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit f _)
@@ -255,13 +255,13 @@ def pushforwardStalkHom (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ri
 lemma pushforwardStalkHom_moduleStalkComparison (N : SheafOfModules.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (x : (Ψ.sheafFiber (A := Type w)).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           ((pushforwardModules f).obj N))) :
     pushforwardStalkHom f Φ Ψ e N (moduleStalkComparison Ψ
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) _ x) =
       moduleStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N
         ((f.toToposHom.pushforwardFiberMap Φ Ψ e).app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) x) := by
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) x) := by
   have h := stalkModuleMap_moduleStalkComparison f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) Φ Ψ e
     ((pushforwardModules f).obj N) x
@@ -285,7 +285,7 @@ omit [LocallySmall.{w} Y.C] [X.J.HasSheafCompose (forget₂ CommRingCat.{w} Ring
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The comparison of stalks of the underlying sheaves of sets of sheaves of rings is natural. -/
 lemma ringStalkComparison_naturality {R R' : Sheaf X.J RingCat.{w}} (α : R ⟶ R')
-    (y : (Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf R)) :
+    (y : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf R)) :
     Stacks.Sheaves.StalkTransport.ringStalkComparison Φ R' ((Φ.sheafFiber (A := Type w)).map
         ((sheafCompose X.J (forget RingCat.{w})).map α) y) =
       (Φ.presheafFiber (A := RingCat.{w})).map α.hom
@@ -309,7 +309,7 @@ lemma toRingFiber_stalkRingMap (r : Stacks.ringFiber Ψ Y.O.obj) :
   have h₁ : Stacks.toRingFiber Ψ Y.O.obj (Stacks.ringGerm Ψ Y.O.obj V v t) =
       Stacks.Sheaves.StalkTransport.ringStalkComparison Ψ
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Ψ.toPresheafFiber V v
-            (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj t) :=
+            (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj t) :=
     (Stacks.toRingFiber_germ V v t).trans
       (ringStalkComparison_germ Ψ (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V v t).symm
   refine (congrArg (Stacks.toRingFiber Φ X.O.obj)
@@ -384,7 +384,7 @@ section Pairing
 
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
 
-open AlgebraicGeometry.SheafOfModules Stacks.SheafOfModules.RingedToposPullback
+open _root_.AlgebraicGeometry.SheafOfModules Stacks.SheafOfModules.RingedToposPullback
 open scoped CategoryTheory.Prod
 
 variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
@@ -474,10 +474,10 @@ lemma pushforwardTensorMap_app_unit_tmul (V : Y.Cᵒᵖ) (a : G.val.obj V)
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
               ((f.pullbackModules).obj G, F))
           (tensorCounit f G F))))
-  exact congrArg (fun q : Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+  exact congrArg (fun q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj F) ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
           ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj
             ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
@@ -490,7 +490,7 @@ section PairingStalk
 
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
 
-open AlgebraicGeometry.SheafOfModules Stacks.SheafOfModules.RingedToposPullback
+open _root_.AlgebraicGeometry.SheafOfModules Stacks.SheafOfModules.RingedToposPullback
 open scoped CategoryTheory.Prod
 
 variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
@@ -542,10 +542,10 @@ omit [LocallySmall.{w} Y.C] [HasWeakSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- The stalk of the pairing of steps 4 to 6 of Stacks 03EL on the germ of a pair of sections. -/
 lemma tensorSheafModuleFiberIso_hom_germ_invChainPairing (W : X.C) (w : Φ.fiber.obj W)
-    (a : (Sheaf.sectionsFunctor X.J (op W)).obj (Sheaf.moduleSheaf
+    (a : (CategoryTheory.Sheaf.sectionsFunctor X.J (op W)).obj (CategoryTheory.Sheaf.moduleSheaf
       (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G)))
-    (b : (Sheaf.sectionsFunctor X.J (op W)).obj (Sheaf.moduleSheaf
+    (b : (CategoryTheory.Sheaf.sectionsFunctor X.J (op W)).obj (CategoryTheory.Sheaf.moduleSheaf
       (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
         ((pushforwardModules f).obj F)))) :
@@ -588,9 +588,9 @@ omit [LocallySmall.{w} Y.C] [HasWeakSheafify Y.J AddCommGrpCat.{w}]
 first in `(f^*G)_Φ` and the image of the second under the counit `f⁻¹f_*F ⟶ F`. -/
 lemma tensorSheafModuleFiberIso_hom_map_invChainPairing
     (xa : (Φ.sheafFiber (A := Type w)).obj (f.toToposHom.inverseImage.obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)))
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)))
     (xb : (Φ.sheafFiber (A := Type w)).obj (f.toToposHom.inverseImage.obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           ((pushforwardModules f).obj F)))) :
     (Stacks.tensorSheafModuleFiberIso Φ X.O ((f.pullbackModules).obj G) F).hom
         (moduleStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
@@ -601,7 +601,7 @@ lemma tensorSheafModuleFiberIso_hom_map_invChainPairing
               ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
                   ((f.pullbackModules).obj G, F))
               (tensorCounit f G F)).val
-            (Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) xa xb))) =
+            (CategoryTheory.Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) xa xb))) =
       (show (Stacks.sheafModuleFiberOfCommRing Φ X.O).obj ((f.pullbackModules).obj G) from
           (Stacks.sheafModuleFiber Φ (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map ((fSharpAdjunction f).unit.app
@@ -616,13 +616,13 @@ lemma tensorSheafModuleFiberIso_hom_map_invChainPairing
           moduleStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
             ((Φ.sheafFiber (A := Type w)).map
               (f.toToposHom.adj.counit.app
-                  (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)) xb)) := by
+                  (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)) xb)) := by
   obtain ⟨W₁, w₁, a₁, rfl⟩ := Φ.toPresheafFiber_jointly_surjective
     (P := (f.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).obj) xa
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).obj) xa
   obtain ⟨W₂, w₂, b₂, rfl⟩ := Φ.toPresheafFiber_jointly_surjective
     (P := (f.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
       ((pushforwardModules f).obj F))).obj) xb
   obtain ⟨W, w, i, j, hi, hj⟩ := Stacks.exists_common_nbhd (Φ := Φ) w₁ w₂
   subst hi hj
@@ -636,14 +636,14 @@ lemma tensorSheafModuleFiberIso_hom_map_invChainPairing
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
               ((f.pullbackModules).obj G, F))
           (tensorCounit f G F)).val)
-      (Φ.prodObjMk_toPresheafFiber W w _ _)).trans
+      ((CategoryTheory.GrothendieckTopology.Point.prodObjMk_toPresheafFiber Φ W w _ _))).trans
       (Φ.toPresheafFiber_naturality_apply _ W w _))).trans ?_
   refine (congrArg (Stacks.tensorSheafModuleFiberIso Φ X.O ((f.pullbackModules).obj G) F).hom
     (moduleStalkComparison_germ Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O) _ W w _)).trans ?_
   refine (tensorSheafModuleFiberIso_hom_germ_invChainPairing f Φ G F W w _ _).trans ?_
   have hc := congrArg (fun φ => φ.hom.app (op W)
       ((f.toToposHom.inverseImage.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj F))).obj.map j.op b₂))
     (moduleSheafFunctor_map_unit_comp_counit f F)
   refine congrArg₂ (fun x y => x ⊗ₜ[Stacks.ringFiber Φ X.O.obj] y) ?_ ?_
@@ -664,9 +664,9 @@ into the direct image, is read off the transpose of that pairing. -/
 lemma pushforwardStalkHom_germ_pairingApp (H : SheafOfModules.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (β : Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯ Sheaf.moduleSheaf
+    (β : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯ CategoryTheory.Sheaf.moduleSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) H ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj M))
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj M))
     (V : Y.C) (v : Ψ.fiber.obj V) (a : G.val.obj (op V)) (b : H.val.obj (op V)) :
     pushforwardStalkHom f Φ Ψ e M (Stacks.toPresheafModuleFiber Ψ ((pushforwardModules f).obj M).val
         V v (Stacks.SheafOfModules.pairingApp (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) β
@@ -674,18 +674,18 @@ lemma pushforwardStalkHom_germ_pairingApp (H : SheafOfModules.{w}
       moduleStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
         ((Φ.sheafFiber (A := Type w)).map ((f.toToposHom.adj.homEquiv _ _).symm β)
           (e.hom.app _ (Ψ.toPresheafFiber V v
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
-              Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) H).obj
-            (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w} Y.J (op V)) a b)))) := by
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
+              CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) H).obj
+            (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} Y.J (op V)) a b)))) := by
   have h₁ : Stacks.toPresheafModuleFiber Ψ ((pushforwardModules f).obj M).val
         V v (Stacks.SheafOfModules.pairingApp (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) β
             (op V) a b) =
       moduleStalkComparison Ψ (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj M)
         ((Ψ.sheafFiber (A := Type w)).map β (Ψ.toPresheafFiber V v
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
-              Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) H).obj
-            (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w} Y.J (op V)) a b))) :=
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
+              CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) H).obj
+            (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} Y.J (op V)) a b))) :=
     (moduleStalkComparison_germ Ψ (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) _ V v _).symm.trans
       (congrArg (moduleStalkComparison Ψ (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) _)
         (Ψ.toPresheafFiber_naturality_apply β.hom V v _).symm)
@@ -752,12 +752,12 @@ lemma tensorSheafModuleFiberIso_hom_pushforwardStalkHom_map_pushforwardTensorMap
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
             ((f.pullbackModules).obj G, F))
         (tensorCounit f G F)).val _)).trans ?_
-  have hz := (Ψ.prodObjMk_toPresheafFiber
-      (P := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
-    (Q := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-        ((pushforwardModules f).obj F)) V v a b).symm
+  have hz := ((CategoryTheory.GrothendieckTopology.Point.prodObjMk_toPresheafFiber Ψ
+      (P := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
+    (Q := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        ((pushforwardModules f).obj F)) V v a b)).symm
   rw [hz]
-  erw [Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+  erw [CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
   refine (tensorSheafModuleFiberIso_hom_map_invChainPairing f Φ G F _ _).trans ?_
   refine congrArg₂ (fun x y => x ⊗ₜ[Stacks.ringFiber Φ X.O.obj] y) ?_ ?_
   · refine congrArg ((Stacks.sheafModuleFiber Φ (inverseImageRingSheaf f.toToposHom
@@ -778,7 +778,7 @@ end PairingStalk
 
 section Criterion
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
@@ -818,13 +818,13 @@ maps `MorphismOfTopoi.pushforwardFiberMap` at the points `Φ i`. -/
 lemma pushforwardStalkPiHom_moduleStalkComparison (N : SheafOfModules.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (x : (Ψ.sheafFiber (A := Type w)).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           ((pushforwardModules f).obj N))) :
     pushforwardStalkPiHom f Ψ Φ e N (moduleStalkComparison Ψ
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) _ x) =
       fun i => moduleStalkComparison (Φ i) (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N
         ((f.toToposHom.pushforwardFiberMap (Φ i) Ψ (e i)).app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) x) :=
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) x) :=
   funext fun i => pushforwardStalkHom_moduleStalkComparison f (Φ i) Ψ (e i) N x
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -841,10 +841,10 @@ lemma bijective_pushforwardStalkPiHom
       moduleStalkComparison Ψ (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj N) =
       (fun (y : ∀ i, (Φ i).sheafFiber.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) i =>
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) i =>
         moduleStalkComparison (Φ i) (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N (y i)) ∘
       (fun z i => (f.toToposHom.pushforwardFiberMap (Φ i) Ψ (e i)).app
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) z) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) z) :=
     funext fun x => pushforwardStalkPiHom_moduleStalkComparison f Ψ Φ e N x
   have h₂ := (Function.Bijective.piMap fun i => bijective_moduleStalkComparison (Φ i) _ N).comp
     (h _)

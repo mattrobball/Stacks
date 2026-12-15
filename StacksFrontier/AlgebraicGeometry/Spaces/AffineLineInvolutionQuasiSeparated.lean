@@ -47,38 +47,40 @@ representability this gives is enough to get surjectivity and étaleness of the 
 * [Stacks Project, Tag 07S4](https://stacks.math.columbia.edu/tag/07S4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- **Stacks 02Z1.** The first projection `R ⟶ U` of the involution relation is
 quasi-compact, being affine.  This is the counterpart for the target map of
 `AlgebraicGeometry.AffineLineInvolution.quasiCompact_source`. -/
-theorem quasiCompact_target : QuasiCompact (involutionRelation k).target.left :=
+theorem quasiCompact_target : AlgebraicGeometry.QuasiCompact (involutionRelation k).target.left :=
   have := isAffineHom_target k
   inferInstance
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+variable (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)]
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- The affine line, as an object of the big fppf site, is quasi-separated over `Spec ℤ`:
 it is an affine scheme. -/
 theorem quasiSeparated_affineLineChart :
-    QuasiSeparated (B.inclusion.map (affineLineChart k B hS).hom ≫
-      terminal.from (Spec (.of k))) := by
-  have h := (quasiSeparatedSpace_iff_quasiSeparated
-    ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj (affineLineChart k B hS))).mp
+    AlgebraicGeometry.QuasiSeparated (B.inclusion.map (affineLineChart k B hS).hom ≫
+      terminal.from (AlgebraicGeometry.Spec (.of k))) := by
+  have h := (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).obj (affineLineChart k B hS))).mp
       (inferInstance)
   rwa [terminal.hom_ext
-    (terminal.from ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj (affineLineChart k B hS)))
-    (B.inclusion.map (affineLineChart k B hS).hom ≫ terminal.from (Spec (.of k)))] at h
+    (terminal.from ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).obj (affineLineChart k B hS)))
+    (B.inclusion.map (affineLineChart k B hS).hom ≫ terminal.from (AlgebraicGeometry.Spec (.of k)))] at h
 
 /-- The kernel pair of the chart `𝔸¹_k ⟶ X` of the involution quotient is represented by an
 object of the site whose second projection is quasi-compact.
@@ -87,31 +89,31 @@ The object is the base change of the relation along the target map, which is aff
 square is `AlgebraicGeometry.Space.exists_isPullback_quotientChart` at the lifted point
 `𝟙 U`. -/
 theorem exists_isPullback_quotientChart_involutionRelation [NeZero (2 : k)] :
-    ∃ (d : BigFppfOver B (Spec (.of k)) hS)
+    ∃ (d : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)
       (p₁ p₂ : d ⟶ affineLineChart k B hS),
       IsPullback (yoneda.map p₁) (yoneda.map p₂)
-        (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+        (quotientChart (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Over.post B.inclusion)
           (affineLineChart k B hS) (involutionRelation k))
-        (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+        (quotientChart (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Over.post B.inclusion)
           (affineLineChart k B hS) (involutionRelation k)) ∧
-      QuasiCompact ((BigFppfOver.toScheme B (Spec (.of k)) hS).map p₂) := by
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).map p₂) := by
   have : IsEtaleEquivalenceRelation
       (R := relationScheme k)
       (U := (Over.post B.inclusion).obj (affineLineChart k B hS))
       (involutionRelation k) := isEtaleEquivalenceRelation k
   obtain ⟨d, p₁, p₂, hpb, ⟨w, hw⟩, -⟩ :=
-    Space.exists_isPullback_quotientChart B (Spec (.of k)) hS (affineLineChart k B hS)
+    Space.exists_isPullback_quotientChart B (AlgebraicGeometry.Spec (.of k)) hS (affineLineChart k B hS)
       (involutionRelation k) (affineLineChart k B hS) (𝟙 _)
   have hid : yoneda.map (𝟙 (affineLineChart k B hS)) ≫
-      quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+      quotientChart (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Over.post B.inclusion)
         (affineLineChart k B hS) (involutionRelation k) =
-      quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+      quotientChart (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Over.post B.inclusion)
         (affineLineChart k B hS) (involutionRelation k) := by
     rw [CategoryTheory.Functor.map_id]
     exact Category.id_comp _
   rw [hid] at hpb
   exact ⟨d, p₁, p₂, hpb,
-    MorphismProperty.of_isPullback (P := @QuasiCompact.{u}) hw (quasiCompact_target k)⟩
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact.{u}) hw (quasiCompact_target k)⟩
 
 /-- **Stacks 02Z1, quasi-separatedness.** Away from characteristic two, the quotient of the
 affine line by the punctured graph of negation is a quasi-separated algebraic space.
@@ -126,8 +128,8 @@ both follow, is supplied unconditionally by
 `AlgebraicGeometry.Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft`. -/
 @[stacks 02Z1 "quasi_separated"]
 theorem isAbsolutelyQuasiSeparated_involutionQuotient (hchar : (2 : k) ≠ 0)
-    (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of k)) hS hZ
       (involutionQuotient k B hS).obj := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have : IsEtaleEquivalenceRelation
@@ -136,17 +138,18 @@ theorem isAbsolutelyQuasiSeparated_involutionQuotient (hchar : (2 : k) ≠ 0)
       (involutionRelation k) := isEtaleEquivalenceRelation k
   obtain ⟨d, p₁, p₂, hpb, hqc⟩ :=
     exists_isPullback_quotientChart_involutionRelation k B hS
-  have hdiagRep := Space.relativelyRepresentable_diag_quotientSheaf B (Spec (.of k)) hS
+  have hdiagRep := Space.relativelyRepresentable_diag_quotientSheaf B (AlgebraicGeometry.Spec (.of k)) hS
     (affineLineChart k B hS) (involutionRelation k)
-    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (Spec (.of k)) hS)
+    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (AlgebraicGeometry.Spec (.of k)) hS)
   exact Space.isAbsolutelyQuasiSeparated_of_etaleAtlas_quasiCompact_projection
-    B (Spec (.of k)) hS hZ (isAlgebraicSpace_involutionQuotient k hchar B hS)
-    (Space.presheaf_surjective_quotientChart_of_relativelyRepresentable_diag B (Spec (.of k)) hS
+    B (AlgebraicGeometry.Spec (.of k)) hS hZ (isAlgebraicSpace_involutionQuotient k hchar B hS)
+    (Space.presheaf_surjective_quotientChart_of_relativelyRepresentable_diag B (AlgebraicGeometry.Spec (.of k)) hS
       (affineLineChart k B hS) (involutionRelation k) hdiagRep)
-    (Space.presheaf_etale_quotientChart_of_relativelyRepresentable_diag B (Spec (.of k)) hS
+    (Space.presheaf_etale_quotientChart_of_relativelyRepresentable_diag B (AlgebraicGeometry.Spec (.of k)) hS
       (affineLineChart k B hS) (involutionRelation k) hdiagRep)
     (quasiSeparated_affineLineChart k B hS) hpb hqc
 
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

@@ -38,15 +38,17 @@ target.
 * [Stacks Project, Tag 041U](https://stacks.math.columbia.edu/tag/041U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being locally of finite type is, for morphisms of algebraic spaces over `S`, local on the
 base for the fpqc topology. -/
@@ -56,7 +58,7 @@ instance locallyOfFiniteType_isLocalAtTarget_fpqc :
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) => IsLocallyOfFiniteType B S hS f.hom)
       (Topology.precoverage.{u, v} .fpqc B S hS) :=
   isLocalAtTarget_fpqc_of_schemes B S hS
-    (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     fun _ hg => have := hg; inferInstance
 
@@ -74,3 +76,4 @@ instance finiteType_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

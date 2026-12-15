@@ -35,6 +35,7 @@ so that `Γ(g_* Q) ⟶ Γ(R¹g_*𝒪_{X'})` is onto; surjectivity of
 * [Stacks Project, Tag 01F2](https://stacks.math.columbia.edu/tag/01F2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,17 +47,18 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- In a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of sheaves of modules with `H¹(X, B) = 0` and
 `H²(X, A) = 0`, also `H¹(X, C) = 0`. -/
-theorem isZero_firstCohomology_of_shortExact {X : Scheme.{u}}
+theorem isZero_firstCohomology_of_shortExact {X : AlgebraicGeometry.Scheme.{u}}
     {S : ShortComplex (SheafOfModules.{u} X.ringCatSheaf)} (hS : S.ShortExact)
     (h1 : IsZero (((Scheme.sectionsFunctor X).rightDerived 1).obj S.X₂))
     (h2 : IsZero (((Scheme.sectionsFunctor X).rightDerived 2).obj S.X₁)) :
@@ -69,7 +71,7 @@ theorem isZero_firstCohomology_of_shortExact {X : Scheme.{u}}
 
 /-- In a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of sheaves of modules with `H¹(X, A) = 0`,
 if `Γ(X, A) ⟶ Γ(X, B)` is onto then `Γ(X, C) = 0`. -/
-theorem subsingleton_sections_of_shortExact {X : Scheme.{u}}
+theorem subsingleton_sections_of_shortExact {X : AlgebraicGeometry.Scheme.{u}}
     {S : ShortComplex (SheafOfModules.{u} X.ringCatSheaf)} (hS : S.ShortExact)
     (h1 : IsZero (((Scheme.sectionsFunctor X).rightDerived 1).obj S.X₁))
     (hf : Function.Surjective ((Scheme.sectionsFunctor X).map S.f).hom) :
@@ -100,7 +102,7 @@ theorem subsingleton_sections_of_shortExact {X : Scheme.{u}}
 `g : X' ⟶ X` be a morphism of schemes with `g^♯` an isomorphism and `H²(X, 𝒪_X) = 0`. There is
 an injective map `H¹(X, 𝒪_X) ⟶ H¹(X', 𝒪_{X'})`, semilinear along `g^♯`, and if it is onto then
 `R¹g_*𝒪_{X'}` has no nonzero global section. -/
-theorem exists_injective_firstCohomology_and_sections_rightDerived_eq_zero {X X' : Scheme.{u}}
+theorem exists_injective_firstCohomology_and_sections_rightDerived_eq_zero {X X' : AlgebraicGeometry.Scheme.{u}}
     (g : X' ⟶ X) [IsIso g.c]
     (hH2 : IsZero (((Scheme.sectionsFunctor X).rightDerived 2).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
@@ -109,7 +111,7 @@ theorem exists_injective_firstCohomology_and_sections_rightDerived_eq_zero {X X'
         ((Scheme.sectionsFunctor X').rightDerived 1).obj (SheafOfModules.unit X'.ringCatSheaf),
       Function.Injective θ ∧ (Function.Surjective θ →
         Subsingleton ((Scheme.sectionsFunctor X).obj
-          (((Scheme.Modules.pushforward g).rightDerived 1).obj
+          (((AlgebraicGeometry.Scheme.Modules.pushforward g).rightDerived 1).obj
             (SheafOfModules.unit X'.ringCatSheaf)))) := by
   let Γ := Scheme.sectionsFunctor X
   let Γ' := Scheme.sectionsFunctor X'
@@ -123,9 +125,9 @@ theorem exists_injective_firstCohomology_and_sections_rightDerived_eq_zero {X X'
   have hS₂ : (ShortComplex.cokernelSequence ι).ShortExact :=
     { exact := ShortComplex.cokernelSequence_exact _
       mono_f := Injective.ι_mono G }
-  have : P.IsRightAdjoint := (Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
+  have : P.IsRightAdjoint := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
   have : PreservesFiniteLimits P := inferInstance
-  have : P.Additive := inferInstanceAs (Scheme.Modules.pushforward g).Additive
+  have : P.Additive := inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward g).Additive
   obtain ⟨hexact, hmonoP⟩ :=
     (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono P).1 inferInstance _ hS₂
   have hS₁ : (ShortComplex.cokernelSequence (P.map ι)).ShortExact :=
@@ -238,7 +240,7 @@ theorem exists_injective_firstCohomology_and_sections_rightDerived_eq_zero {X X'
 
 /-- A sheaf of modules on a scheme whose global sections form a subsingleton has a subsingleton
 type of sections. -/
-theorem subsingleton_sections_of_subsingleton {X : Scheme.{u}}
+theorem subsingleton_sections_of_subsingleton {X : AlgebraicGeometry.Scheme.{u}}
     (M : SheafOfModules.{u} X.ringCatSheaf)
     (h : Subsingleton ((Scheme.sectionsFunctor X).obj M)) : Subsingleton M.sections := by
   refine ⟨fun s t => Subtype.ext (funext fun U => ?_)⟩
@@ -257,10 +259,10 @@ theorem lerayFirstCohomologyExact_of_ringKrullDim_eq_two (A : Type u) [CommRing 
   intro X X' f g hX hX' hf hgf
   have := hX
   have := hX'
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsIntegral X' := hgf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X' := hgf.source_isIntegral
   have hg : IsModification g := SeparableGoUp.isModification_of_comp hf hgf
-  have : IsProper g := hg.isProper
+  have : AlgebraicGeometry.IsProper g := hg.isProper
   have : IsIso g.c := isIso_c_of_isBirational_of_isNormal g hg.isBirational
   have hH2 : IsZero (((Scheme.sectionsFunctor X).rightDerived 2).obj
       (SheafOfModules.unit X.ringCatSheaf)) := by
@@ -279,3 +281,5 @@ theorem lerayFirstCohomologyExact_of_ringKrullDim_eq_two (A : Type u) [CommRing 
     fun hs => subsingleton_sections_of_subsingleton _ (hsurj hs)⟩
 
 end AlgebraicGeometry
+end
+end Stacks

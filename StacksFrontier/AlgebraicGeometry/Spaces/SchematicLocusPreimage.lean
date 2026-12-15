@@ -59,15 +59,17 @@ and `schematicLocus G` is a scheme by the unconditional form of Stacks 03JH,
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An algebraic space which is affine over a scheme is a scheme.
@@ -104,8 +106,9 @@ theorem preimage_schematicLocus_le (f : F ⟶ G) (hF : IsAlgebraicSpace B S hS F
   exact isRepresentable_of_isAffineHom B S hS
     ((schematicLocus B S hS G).fromPreimage f) hV.1 hUopen.1
     (isAffineHom_of_isPullback' B S hS
-      (Subfunctor.isPullback_preimage f (schematicLocus B S hS G)).flip hf)
+      (CategoryTheory.Subfunctor.isPullback_preimage f (schematicLocus B S hS G)).flip hf)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

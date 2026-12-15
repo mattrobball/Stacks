@@ -66,15 +66,17 @@ the former.
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -104,7 +106,7 @@ theorem isFinite_pullback_fst_fieldMorphism_of_isQuasiCompact
     {φ : yoneda.obj U ⟶ F} (hφ : IsEtale B S hS φ) :
     IsFinite B S hS (pullback.fst (fieldMorphism B S hS F p) φ) := by
   have hφp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ := presheaf_etale_of_isEtale B S hS hφ
   have sqW := hφp.rep.isPullback (fieldMorphism B S hS F p)
   have hWet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
@@ -155,3 +157,4 @@ end HasQuasiCompactMonomorphicFieldRepresentative
 end AlgebraicGeometry.Space
 
 end
+end Stacks

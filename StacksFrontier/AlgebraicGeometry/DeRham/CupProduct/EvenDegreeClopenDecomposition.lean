@@ -49,7 +49,7 @@ include hF in
 /-- **A finite family of maps of direct sums acting componentwise is jointly bijective once it is
 so in every component**: if `F j` acts on the `k`-th summand by `φ j k` and every
 `z ↦ (φ j k z)_j` is bijective, then so is `x ↦ (F j x)_j`. -/
-theorem bijective_pi_of_bijective_apply [Finite J]
+theorem _root_.Stacks.DirectSum.bijective_pi_of_bijective_apply [Finite J]
     (hφ : ∀ k, Function.Bijective fun z : M k => fun j => φ j k z) :
     Function.Bijective fun x : ⨁ k, M k => fun j => F j x := by
   classical
@@ -74,7 +74,7 @@ theorem bijective_pi_of_bijective_apply [Finite J]
 include hF in
 /-- **A family of maps of direct sums acting componentwise and jointly injectively in every
 component reflects homogeneity**: if every `F j x` lies in the `n`-th summand, so does `x`. -/
-theorem mem_range_of_of_apply [DecidableEq κ]
+theorem _root_.Stacks.DirectSum.mem_range_of_of_apply [DecidableEq κ]
     (hφ : ∀ k, Function.Injective fun z : M k => fun j => φ j k z) (x : ⨁ k, M k) (n : κ)
     (h : ∀ j, F j x ∈ (DirectSum.of (N j) n).range) :
     x ∈ (DirectSum.of M n).range := by
@@ -128,19 +128,19 @@ by modules carrying the cup product: the pullbacks along the inclusions identify
 `H^m_{dR}(X/B)` with `∏ᵢ H^m_{dR}(U i/B)`. -/
 theorem bijective_deRhamPullbackSquare (m : ℤ) :
     Function.Bijective fun z : AlgebraicGeometry.SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras p)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) m =>
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) m =>
       fun i => deRhamPullbackSquare (U i).ι ((U i).ι ≫ p) p (𝟙 B)
         (Category.comp_id _).symm m z := by
   have hX := ConcreteCategory.bijective_of_isIso
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras p)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) m).inv
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) m).inv
   have hP := Function.Bijective.piMap fun i => ConcreteCategory.bijective_of_isIso
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))) m).hom
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))) m).hom
   exact (hP.comp (bijective_deRhamCohomologyPullback p U hU hdisj hcov m)).comp hX
 
 include hU hdisj hcov in

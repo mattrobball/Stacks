@@ -42,15 +42,17 @@ case `Wt = I`, the dependent product of the identity being `X` itself.
 * [Stacks Project, Tag 0DEG](https://stacks.math.columbia.edu/tag/0DEG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cartesian squares, read on sections -/
 
@@ -659,3 +661,4 @@ end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
 
+end Stacks

@@ -58,15 +58,17 @@ under a `letI`, in the style of
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Multiplicativity of the length at a geometric point along a flat morphism, Stacks 02M1.**
@@ -111,3 +113,4 @@ theorem geometricLength_mul_length_quotient_extendedMaximalIdeal (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

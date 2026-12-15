@@ -106,7 +106,7 @@ theorem isStalkBasis_germ_top_of_mem_nonvanishingLocus {X : Scheme.{u}} (L : X.M
 Away from `E` the canonical section generates `𝒪_X(E)`, by
 `Stacks.Divisors.nonvanishingLocus_canonicalSections`, and the generic value of its germ there is
 its generic value. -/
-theorem isCoordinateAt_one_divisorSheafGlobalSection {X : Scheme.{u}} [IsIntegral X]
+theorem isCoordinateAt_one_divisorSheafGlobalSection {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (E : X.IdealSheafData) [IsEffectiveCartierDivisor E] {ξ : X}
     (hξ : ξ ∉ (E.support : Set X)) :
     IsCoordinateAt (divisorSheaf E) ξ
@@ -126,7 +126,7 @@ theorem isCoordinateAt_one_divisorSheafGlobalSection {X : Scheme.{u}} [IsIntegra
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)
@@ -307,7 +307,7 @@ end KeyFormulaSituation
 section Divisor
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] [IsLocallyNoetherian X] (E : X.IdealSheafData)
+  [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (E : X.IdealSheafData)
   [IsEffectiveCartierDivisor E] {N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
 

@@ -55,17 +55,19 @@ found by instance search, from
 * [Stacks Project, Tag 06VT](https://stacks.math.columbia.edu/tag/06VT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.DerivedQCoh
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The derived equivalence of the abelian categories of quasi-coherent modules -/
 
@@ -88,3 +90,4 @@ end Abelian
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

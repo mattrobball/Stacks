@@ -67,16 +67,18 @@ assertion remains unproved for a general `𝒪_S`-module (it is proved for a qua
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The exactness assertion of Stacks 08H8.**  The associated-module functor
 `ε^* = (𝓕 ↦ 𝓕^a)` of Stacks 03DU (4) at `τ = étale` is left exact.
@@ -116,3 +118,4 @@ public instance preservesFiniteLimits_associatedModuleOfSheaf :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

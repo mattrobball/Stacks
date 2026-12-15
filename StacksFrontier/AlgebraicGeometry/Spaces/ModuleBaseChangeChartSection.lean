@@ -34,15 +34,17 @@ by `AlgebraicGeometry.Space.spanSieve_modulePullbackChart_mem`.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
     (g : Y' ⟶ Y)
@@ -82,3 +84,4 @@ theorem val_app_modulePullbackUnitSection_moduleBaseChangeMap (comm : i ≫ f = 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

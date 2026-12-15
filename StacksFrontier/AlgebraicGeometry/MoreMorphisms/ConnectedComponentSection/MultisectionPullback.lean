@@ -50,18 +50,20 @@ sectioned locus expects.
 * [Stacks Project, Tag 057I](https://stacks.math.columbia.edu/tag/057I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ConnectedComponentSection
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite locally free morphism of schemes is open and closed on underlying spaces. -/
 @[sga "3 VIA 2.4.1" "more general"]
 theorem finiteLocallyFree_isOpenMap_and_isClosedMap
-    {T S : Scheme.{u}} (h : T ⟶ S) [IsFiniteLocallyFree h] :
+    {T S : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S) [IsFiniteLocallyFree h] :
     IsOpenMap h ∧ IsClosedMap h := by
   obtain ⟨_, _, _⟩ :=
     (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation h).mp inferInstance
@@ -71,20 +73,20 @@ theorem finiteLocallyFree_isOpenMap_and_isClosedMap
 canonical equivalence relation of that morphism descends to a compact open of the target, of
 which it is the full preimage. -/
 theorem compact_open_image_of_pullback_compatible_open
-    {E B : Scheme.{u}} (p : E ⟶ B) (A : Set E)
+    {E B : AlgebraicGeometry.Scheme.{u}} (p : E ⟶ B) (A : Set E)
     (hp : IsOpenMap p) (hopen : IsOpen A) (hcompact : IsCompact A)
-    (hcompat : ∀ r : (pullback p p : Scheme),
+    (hcompat : ∀ r : (pullback p p : AlgebraicGeometry.Scheme),
       (pullback.fst p p) r ∈ A ↔ (pullback.snd p p) r ∈ A) :
     IsOpen (p '' A) ∧ IsCompact (p '' A) ∧ p ⁻¹' (p '' A) = A := by
   obtain ⟨himage, hpreimage⟩ :=
     open_image_eq_of_descent_relation p (pullback.fst p p) (pullback.snd p p)
-      A hp hopen hcompat Scheme.Pullback.exists_preimage_pullback
+      A hp hopen hcompat AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
   exact ⟨himage, hcompact.image p.continuous, hpreimage⟩
 
 /-- The comparison map from the fibre of `U.ι ≫ f` to the fibre of `f` sits in a cartesian
 square over the open immersion `U.ι`. -/
 theorem open_fiber_comparison_isPullback
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (y : Y) :
     IsPullback
       (pullback.map (U.ι ≫ f) (Y.fromSpecResidueField y)
         f (Y.fromSpecResidueField y) U.ι (𝟙 _) (𝟙 Y) (by simp) (by simp))
@@ -104,18 +106,18 @@ theorem open_fiber_comparison_isPullback
 
 /-- The comparison map from the fibre of `U.ι ≫ f` to the fibre of `f` is an open embedding. -/
 theorem open_fiber_comparison_isOpenEmbedding
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (y : Y) :
     IsOpenEmbedding
       (pullback.map (U.ι ≫ f) (Y.fromSpecResidueField y)
         f (Y.fromSpecResidueField y) U.ι (𝟙 _) (𝟙 Y) (by simp) (by simp)) := by
-  have := MorphismProperty.of_isPullback (P := @IsOpenImmersion)
-    (open_fiber_comparison_isPullback f U y).flip (inferInstance : IsOpenImmersion U.ι)
-  exact Scheme.Hom.isOpenEmbedding _
+  have := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
+    (open_fiber_comparison_isPullback f U y).flip (inferInstance : AlgebraicGeometry.IsOpenImmersion U.ι)
+  exact AlgebraicGeometry.Scheme.Hom.isOpenEmbedding _
 
 /-- The image of the comparison map from the fibre of `U.ι ≫ f` to the fibre of `f` is the
 preimage of `U` under the fibre inclusion. -/
 theorem open_fiber_comparison_range
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (y : Y) :
     Set.range (pullback.map (U.ι ≫ f) (Y.fromSpecResidueField y)
       f (Y.fromSpecResidueField y) U.ι (𝟙 _) (𝟙 Y) (by simp) (by simp)) =
       (f.fiberι y) ⁻¹' (U : Set X) := by
@@ -130,7 +132,7 @@ theorem open_fiber_comparison_range
     rw [← U.range_ι]
     exact ⟨_, hw.symm⟩
   · obtain ⟨u, hu⟩ : f.fiberι y x ∈ Set.range U.ι := by rwa [U.range_ι]
-    obtain ⟨w, hw₀, -⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨w, hw₀, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := f.fiberι y) (g := U.ι) x u hu.symm
     refine ⟨h.isoPullback.inv w, ?_⟩
     have hw := congrArg (fun φ : pullback (f.fiberι y) U.ι ⟶ f.fiber y => φ w)
@@ -140,7 +142,7 @@ theorem open_fiber_comparison_range
 
 /-- Base changing `f` along `π ≫ g` rather than along `g` is cartesian over `π`. -/
 theorem pullback_map_isPullback_over_base
-    {X Y Z P : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (π : P ⟶ Z) :
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (π : P ⟶ Z) :
     IsPullback
       (pullback.map f (π ≫ g) f g (𝟙 X) π (𝟙 Y) (by simp) (by simp))
       (pullback.snd f (π ≫ g)) (pullback.snd f g) π := by
@@ -157,7 +159,7 @@ theorem pullback_map_isPullback_over_base
 
 /-- The comparison map of a pullback base change is compatible with the first projections. -/
 theorem pullback_map_fst
-    {X Y Z P : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (π : P ⟶ Z) :
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (π : P ⟶ Z) :
     (pullback.map f (π ≫ g) f g (𝟙 X) π (𝟙 Y) (by simp) (by simp)) ≫ pullback.fst f g =
       pullback.fst f (π ≫ g) := by
   dsimp [pullback.map]
@@ -168,7 +170,7 @@ theorem pullback_map_fst
 morphism equal to
 `π ≫ g`, which is how the two projections of a double multisection occur. -/
 theorem pullback_map_isPullback_over_base_of_eq
-    {X Y Z P : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (π : P ⟶ Z) (k : P ⟶ Y) (hk : k = π ≫ g)
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (π : P ⟶ Z) (k : P ⟶ Y) (hk : k = π ≫ g)
     (w₁ : 𝟙 X ≫ f = f ≫ 𝟙 Y) (w₂ : k ≫ 𝟙 Y = π ≫ g) :
     IsPullback (pullback.map f k f g (𝟙 X) π (𝟙 Y) w₁ w₂) (pullback.snd f k)
         (pullback.snd f g) π ∧
@@ -179,7 +181,7 @@ theorem pullback_map_isPullback_over_base_of_eq
 /-- The canonical relation of the first projection `X ×_Y Z ⟶ X` maps to the double
 multisection `Z ×_Y Z`, compatibly with the two projections. -/
 theorem exists_double_base_map
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) :
     ∃ q : pullback (pullback.fst f g) (pullback.fst f g) ⟶ pullback g g,
       q ≫ pullback.fst g g =
         pullback.fst (pullback.fst f g) (pullback.fst f g) ≫ pullback.snd f g ∧
@@ -191,7 +193,7 @@ theorem exists_double_base_map
 /-- A pair of maps into `X ×_Y Z` agreeing on `X` and covered over `Z ×_Y Z` factors through
 the base change of `f` along `Z ×_Y Z ⟶ Y`, as the two base changes of that factorization. -/
 theorem double_base_lift
-    {X Y Z P R : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y)
+    {X Y Z P R : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y)
     (r₀ r₁ : R ⟶ pullback f g) (q : R ⟶ P) (π₀ π₁ : P ⟶ Z)
     (hr : r₀ ≫ pullback.fst f g = r₁ ≫ pullback.fst f g)
     (hq₀ : q ≫ π₀ = r₀ ≫ pullback.snd f g)
@@ -220,7 +222,7 @@ theorem double_base_lift
 base changes, along the two projections of `Z ×_Y Z`, of a single map into the base change of
 `f` along `Z ×_Y Z ⟶ Y`. -/
 theorem exists_relation_factorization
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) :
     ∃ h : pullback (pullback.fst f g) (pullback.fst f g) ⟶
         pullback f (pullback.fst g g ≫ g),
       h ≫ (pullback.map f (pullback.fst g g ≫ g) f g
@@ -240,7 +242,7 @@ theorem exists_relation_factorization
 /-- The data the descent of the sectioned locus along `X ×_Y Z ⟶ X` runs on: the two base
 changes of `X ×_Y Z` along the two projections of `Z ×_Y Z`, each presented by its universal
 property, together with the factorization of the canonical relation through them. -/
-theorem exists_base_change_maps {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) :
+theorem exists_base_change_maps {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) :
     ∃ m₀ m₁ : pullback f (pullback.fst g g ≫ g) ⟶ pullback f g,
       IsPullback m₀ (pullback.snd f (pullback.fst g g ≫ g)) (pullback.snd f g)
           (pullback.fst g g) ∧
@@ -263,3 +265,4 @@ theorem exists_base_change_maps {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y)
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

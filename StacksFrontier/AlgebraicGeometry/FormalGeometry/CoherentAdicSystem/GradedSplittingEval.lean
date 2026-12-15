@@ -75,11 +75,11 @@ produced from its action on sections by
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace
 open Stacks.Algebraization Stacks.Cohomology.FormalFunctions Stacks.ReesAlgebra
 open scoped AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -134,7 +134,7 @@ composes `Ψ σ` with the inclusion that equality provides. -/
 public def gradedSplittingComponentAt (Ψ : GradedSplittingComponents A J fX F r d)
     {n : ℕ} {σ : Fin r →₀ ℕ} (hσ : Finsupp.degree σ = n) :
     asModules (idealPowerMultiple (baseIdealSheaf A J fX) (n * d) F) ⟶ F :=
-  _root_.SheafOfModules.Submodule.homOfLE
+  Root.SheafOfModules.Submodule.homOfLE
       (le_of_eq (congrArg
         (fun k => idealPowerMultiple (baseIdealSheaf A J fX) (k * d) F) hσ.symm)) ≫ Ψ σ
 

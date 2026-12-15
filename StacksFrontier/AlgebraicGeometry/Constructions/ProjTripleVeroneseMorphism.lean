@@ -173,7 +173,7 @@ theorem appLE_awayToSection_pow {ξ : Y ⟶ AlgebraicGeometry.Proj 𝒜} {f : A}
           (Away.mk 𝒜 hfk n (a * f ^ (k' * n)) hxmem))
       = ξ.appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f) V hV'
         (AlgebraicGeometry.Proj.awayToSection 𝒜 f (Away.mk 𝒜 hf n a ha)) := by
-  have hg : f ^ k' ∈ 𝒜 (k' * d) := pow_mem hf k'
+  have hg : f ^ k' ∈ 𝒜 (k' * d) := MorphismToProj.HomogeneousRatios.pow_mem hf k'
   have hx : f ^ (k' + 1) = f * f ^ k' := by rw [pow_succ, mul_comm]
   have hmap : awayMap 𝒜 hg hx (Away.mk 𝒜 hf n a ha)
       = Away.mk 𝒜 hfk n (a * f ^ (k' * n)) hxmem := by
@@ -230,7 +230,7 @@ theorem resTop_toFun_mul_pow (ψ : VeroneseSections 𝒜 d L) {f : A} (hf : f �
       = c • resTop (natTensorPow L m) (ψ.pow hf m) V := by
   subst hm
   have hprod : ψ.toFun (n + j) b = mulSections L (ψ.toFun n ⟨a, han⟩) (ψ.pow hf j) :=
-    ψ.map_mul n j ⟨a, han⟩ ⟨f ^ j, pow_mem hf j⟩ b hb
+    ψ.map_mul n j ⟨a, han⟩ ⟨f ^ j, MorphismToProj.HomogeneousRatios.pow_mem hf j⟩ b hb
   rw [hprod, ← ψ.mulSections_pow hf n j]
   exact resTop_mulSections_smul_left L (ψ.pow hf j) h
 
@@ -268,8 +268,8 @@ theorem resTop_of_isCompatible_veroneseRestrict {ψ : VeroneseSections 𝒜 d L}
           (AlgebraicGeometry.Proj.awayToSection 𝒜 (f ^ k) (Away.mk 𝒜 hfk n x hx))
         • resTop (natTensorPow L (k * n)) (ψ.pow hf (k * n)) V := by
   have e := resTop_veroneseRestrict 𝒜 ψ k n V b b' (hb'.trans hbx.symm)
-  have e' := resTop_veroneseRestrict 𝒜 ψ k n V ⟨(f ^ k) ^ n, pow_mem hfk n⟩
-    ⟨f ^ (k * n), pow_mem hf (k * n)⟩ (pow_mul f k n)
+  have e' := resTop_veroneseRestrict 𝒜 ψ k n V ⟨(f ^ k) ^ n, MorphismToProj.HomogeneousRatios.pow_mem hfk n⟩
+    ⟨f ^ (k * n), MorphismToProj.HomogeneousRatios.pow_mem hf (k * n)⟩ (pow_mul f k n)
   have h2 := congrArg (fun z => (ProjVeroneseRestrict.powVeroneseIso L k n).hom.app V z)
     (hq.2 ⟨f ^ k, hfk⟩ V hV n x hx b hbx)
   simp only [Scheme.Modules.Hom.app_smul] at h2
@@ -295,13 +295,13 @@ theorem appLE_eq_veroneseRestrict {ψ : VeroneseSections 𝒜 d L} {k' : ℕ}
         (AlgebraicGeometry.Proj.awayToSection 𝒜 (f : A) (Away.mk 𝒜 f.property n a ha))
       = (toProj 𝒜 q.1).appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A)) V hVq
         (AlgebraicGeometry.Proj.awayToSection 𝒜 (f : A) (Away.mk 𝒜 f.property n a ha)) := by
-  have hfk : (f : A) ^ (k' + 1) ∈ 𝒜 ((k' + 1) * d) := pow_mem f.property (k' + 1)
+  have hfk : (f : A) ^ (k' + 1) ∈ 𝒜 ((k' + 1) * d) := MorphismToProj.HomogeneousRatios.pow_mem f.property (k' + 1)
   have hVq' : V ≤ toProj 𝒜 q.1 ⁻¹ᵁ
       AlgebraicGeometry.Proj.basicOpen 𝒜 ((f : A) ^ (k' + 1)) := by
     rw [AlgebraicGeometry.Proj.basicOpen_pow 𝒜 _ (k' + 1) (Nat.succ_pos k')]
     exact hVq
   have han : a ∈ 𝒜 (n * d) := by simpa [smul_eq_mul] using ha
-  have hmul := SetLike.mul_mem_graded han (pow_mem f.property (k' * n))
+  have hmul := SetLike.mul_mem_graded han (MorphismToProj.HomogeneousRatios.pow_mem f.property (k' * n))
   have hmem : ∀ N, n * d + k' * n * d = N → a * (f : A) ^ (k' * n) ∈ 𝒜 N := fun N h =>
     ProjVeroneseRestrict.mem_graded_of_eq 𝒜 h hmul
   have hbmem := hmem ((k' + 1) * n * d) (by ring)
@@ -337,7 +337,7 @@ theorem classifyingMorphism_veroneseRestrict (t : Triple 𝒜 Y) (k : ℕ) (hk :
             (ProjVeroneseRestrict.veroneseRestrict 𝒜 t.psi (k' + 1))
             (ProjVeroneseRestrict.iSup_nonvanishingOpen_veroneseRestrict 𝒜 t.psi (k' + 1)
               t.generated)).1 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) := fun f => by
-    have hfk : (f : A) ^ (k' + 1) ∈ 𝒜 ((k' + 1) * t.deg) := pow_mem f.property (k' + 1)
+    have hfk : (f : A) ^ (k' + 1) ∈ 𝒜 ((k' + 1) * t.deg) := MorphismToProj.HomogeneousRatios.pow_mem f.property (k' + 1)
     rw [← AlgebraicGeometry.Proj.basicOpen_pow 𝒜 (f : A) (k' + 1) (Nat.succ_pos k'),
       preimage_basicOpen_eq 𝒜 hq ⟨(f : A) ^ (k' + 1), hfk⟩,
       nonvanishingOpen_psiSection_veroneseRestrict 𝒜 t.psi (k' + 1) f.property hfk,

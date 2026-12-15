@@ -68,7 +68,7 @@ namespace Stacks.Sheaves.GradedAlgebraPullback
 
 universe w v u
 
-variable {X Y : RingedSite.{u, v, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]

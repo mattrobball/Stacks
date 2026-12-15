@@ -197,12 +197,12 @@ fibres of `Spec B → Spec A` are geometrically integral then so are those of
 `AlgebraicGeometry.GeometricallyIntegral` is stable under base change. -/
 theorem geometricallyIntegral_tensorProduct_right (A B R : Type u) [CommRing A] [CommRing B]
     [CommRing R] [Algebra A B] [Algebra A R]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] :
     letI : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap R (B ⊗[A] R)))) := by
+    AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R (B ⊗[A] R)))) := by
   let : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @GeometricallyIntegral)
+    (P := @AlgebraicGeometry.GeometricallyIntegral)
     (AlgebraicGeometry.isPullback_SpecMap_of_isPushout (ofHom (algebraMap A B))
       (ofHom (algebraMap A R))
       (ofHom (S := CommRingCat.of (B ⊗[A] R)) Algebra.TensorProduct.includeLeftRingHom)
@@ -221,11 +221,11 @@ of `Stacks.Flatness.isPrime_map_algebraMap_of_surjective`, and it is what lets S
 applied to a dévissage stage over a varying local `A`-algebra. -/
 theorem closedFiberIdeal_tensorProduct_isPrime (A B R : Type u) [CommRing A] [CommRing B]
     [CommRing R] [IsLocalRing R] [Algebra A B] [Algebra A R]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] :
     letI : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
     (Algebra.closedFiberIdeal R (B ⊗[A] R)).IsPrime := by
   let : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
-  have : GeometricallyIntegral (Spec.map (ofHom (algebraMap R (B ⊗[A] R)))) :=
+  have : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R (B ⊗[A] R)))) :=
     geometricallyIntegral_tensorProduct_right A B R
   exact Algebra.closedFiberIdeal_isPrime R (B ⊗[A] R)
 
@@ -238,13 +238,13 @@ hypothesis of Stacks Tag 05FT, so it discharges the `Module.Projective R (B ⊗[
 of `Module.flat_localizedModule_tfae_of_projective'` over the new base. -/
 theorem isGeometricallyIntegral_fiber_tensorProduct_right (A B R : Type u) [CommRing A]
     [CommRing B] [CommRing R] [Algebra A B] [Algebra A R]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] (p : Ideal R) [p.IsPrime] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] (p : Ideal R) [p.IsPrime] :
     letI : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
     letI : Algebra p.ResidueField ((B ⊗[A] R) ⊗[R] p.ResidueField) :=
       Algebra.TensorProduct.rightAlgebra
     Algebra.IsGeometricallyIntegral p.ResidueField ((B ⊗[A] R) ⊗[R] p.ResidueField) := by
   let : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
-  have : GeometricallyIntegral (Spec.map (ofHom (algebraMap R (B ⊗[A] R)))) :=
+  have : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R (B ⊗[A] R)))) :=
     geometricallyIntegral_tensorProduct_right A B R
   exact Algebra.isGeometricallyIntegral_tensorProduct_residueField R (B ⊗[A] R) p
 
@@ -367,7 +367,7 @@ base; `Stacks.Flatness.closedFiberIdeal_tensorProduct_isPrime` is the first. -/
 noncomputable def closedFiberResidueFieldMap (A B R : Type u) [CommRing A] [CommRing B]
     [CommRing R] [IsLocalRing A] [IsLocalRing R] [Algebra A B] [Algebra A R]
     [IsLocalHom (algebraMap A R)] [(Algebra.closedFiberIdeal A B).IsPrime]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))] :
     letI : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
     haveI : (Algebra.closedFiberIdeal R (B ⊗[A] R)).IsPrime :=
       closedFiberIdeal_tensorProduct_isPrime A B R

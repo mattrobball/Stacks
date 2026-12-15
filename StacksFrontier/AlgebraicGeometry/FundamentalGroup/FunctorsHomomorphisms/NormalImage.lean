@@ -33,7 +33,8 @@ of any terminal object mapping to the image; the coproduct condition uses
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 
 universe u' v' u'' v'' w
@@ -313,3 +314,4 @@ public theorem normal_range_iff_connected_image_finite_coproduct_of_terminal
     simpa [mul_assoc] using U.inv_mem (QuotientGroup.eq.mp hq0)
 
 end CategoryTheory
+end Stacks

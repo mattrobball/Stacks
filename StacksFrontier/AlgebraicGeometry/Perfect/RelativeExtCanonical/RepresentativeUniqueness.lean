@@ -83,7 +83,7 @@ theorem exists_hom_comp_truncGEπ (L : DerivedCategory X.Modules)
     (fun n : ℕ ↦ truncMap L n)
     (fun n ↦ Stacks.Cohomology.HypercohomologyEdge.truncGEπ_comp_truncGETower_map L
       (homOfLE (Nat.le_succ n)).op)
-    fun L₀ f p δ' hT hcn ↦ isIso_of_isDerivedLimit_truncGETower X L hL L₀ f p δ' hT hcn
+    fun L₀ f p δ' hT hcn ↦ AlgebraicGeometry.isIso_of_isDerivedLimit_truncGETower X L hL L₀ f p δ' hT hcn
   have hw : (Pi.lift x) ≫ (Pi.lift fun n : ℕ ↦
       Pi.π (fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower X.Modules L).obj ⟨n⟩) n -
         Pi.π (fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower X.Modules L).obj ⟨n⟩) (n + 1) ≫
@@ -201,7 +201,7 @@ def boundedBelowQuasicoherent (X : Scheme.{u}) : ObjectProperty (DerivedCategory
 theorem boundedBelowQuasicoherent_truncGE (L : DerivedCategory X.Modules)
     (hL : ∀ q : ℤ, ((DerivedCategory.homologyFunctor X.Modules q).obj L).IsQuasicoherent)
     (n : ℤ) : boundedBelowQuasicoherent X ((DerivedCategory.TStructure.t.truncGE n).obj L) :=
-  ⟨⟨n, inferInstance⟩, fun i ↦ isQuasicoherent_homology_truncGE X L hL n i⟩
+  ⟨⟨n, inferInstance⟩, fun i ↦ AlgebraicGeometry.isQuasicoherent_homology_truncGE X L hL n i⟩
 
 /-- **A representing object on `D^+_{QCoh}` is unique up to an isomorphism inducing the
 identification.** Let `Φ : D(𝒪_X) ⥤ 𝒟` be a functor and `E` an object of `𝒟`. Let `L`, `L'` be

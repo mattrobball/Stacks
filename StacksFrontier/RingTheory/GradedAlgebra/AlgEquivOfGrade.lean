@@ -20,9 +20,11 @@ an isomorphism of algebras `A ≃ B` carrying `𝒜ᵢ` onto `ℬᵢ`
 * `GradedAlgebra.map_algEquivOfGrade`: it carries `𝒜ᵢ` onto `ℬᵢ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 open DirectSum
 
@@ -88,3 +90,4 @@ theorem map_algEquivOfGrade (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i) (hmul) (hone) (i
 end GradedAlgebra
 
 end
+end Stacks

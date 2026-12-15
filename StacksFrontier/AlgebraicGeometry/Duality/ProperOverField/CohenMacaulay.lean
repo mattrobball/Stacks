@@ -68,13 +68,13 @@ with coherence from [Stacks, Tag 0FVV], and parts (3) and (4) are part (5) of [S
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open StacksDraft.DerivedHom.HomModuleBaseChange (postcompLinearEquiv)
+open _root_.Stacks.StacksDraft.DerivedHom.HomModuleBaseChange (postcompLinearEquiv)
 
 universe u
 
@@ -82,11 +82,11 @@ universe u
 The dimension of a space is the supremum of the dimensions of its irreducible components, and on
 an equidimensional space these are all equal. -/
 @[ega "0 14.1.3"]
-theorem TopologicalSpace.Equidimensional.topologicalKrullDim_eq_of_mem_irreducibleComponents
-    {T : Type*} [TopologicalSpace T] (h : TopologicalSpace.Equidimensional T) {C : Set T}
+theorem _root_.Stacks.TopologicalSpace.Equidimensional.topologicalKrullDim_eq_of_mem_irreducibleComponents
+    {T : Type*} [TopologicalSpace T] (h : Stacks.TopologicalSpace.Equidimensional T) {C : Set T}
     (hC : C ∈ irreducibleComponents T) :
     topologicalKrullDim C = topologicalKrullDim T := by
-  rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_irreducibleComponents T]
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_eq_iSup_irreducibleComponents T]
   exact le_antisymm (le_iSup₂_of_le C hC le_rfl) (iSup₂_le fun W hW => (h W hW C hC).le)
 
 namespace Stacks.Duality
@@ -108,7 +108,7 @@ by part (2) of [Stacks, Tag 0FVV] its support is the union of the irreducible co
 dimension `dim X`, which are all of them. -/
 theorem supp_relativeDualizingModule_eq_univ_of_isProper
     (hequi : TopologicalSpace.Equidimensional X) :
-    _root_.SheafOfModules.supp ωM = Set.univ := by
+    SheafOfModules.supp ωM = Set.univ := by
   rw [(relativeDualizingModule_of_isProper f).2.2]
   have : {C ∈ irreducibleComponents X | topologicalKrullDim C = topologicalKrullDim X} =
       irreducibleComponents X :=
@@ -119,7 +119,7 @@ theorem supp_relativeDualizingModule_eq_univ_of_isProper
 /-- The stalks of `ω_X` are nontrivial when `X` is equidimensional, since `ω_X` has full support. -/
 private theorem nontrivial_stalk_relativeDualizingModule
     (hequi : TopologicalSpace.Equidimensional X) (y : X) : Nontrivial ((ωM).presheaf.stalk y) :=
-  (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ y).mp
+  (SheafOfModules.mem_supp_iff_nontrivial_stalk _ y).mp
     (supp_relativeDualizingModule_eq_univ_of_isProper f hequi ▸ Set.mem_univ y)
 
 /-- On a Cohen--Macaulay equidimensional proper scheme over a field the cohomology sheaves of
@@ -217,8 +217,8 @@ coherent Cohen--Macaulay `𝒪_X`-module whose support is `X`. -/
 @[stacks 0FVZ "part (2): ω_X is a coherent Cohen-Macaulay module whose support is X"]
 theorem relativeDualizingModule_isCoherent_cohenMacaulay_supp_of_isProper
     (hCM : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X) :
-    (ωM).IsCoherent ∧ AlgebraicGeometry.SheafIsCohenMacaulay X ωM ∧
-      _root_.SheafOfModules.supp ωM = Set.univ := by
+    (Root.SheafOfModules.IsCoherent (ωM)) ∧ AlgebraicGeometry.SheafIsCohenMacaulay X ωM ∧
+      SheafOfModules.supp ωM = Set.univ := by
   let := LocallyOfFiniteType.isLocallyNoetherian f
   refine ⟨(relativeDualizingModule_of_isProper f).1, ?_,
     supp_relativeDualizingModule_eq_univ_of_isProper f hequi⟩
@@ -230,7 +230,7 @@ theorem relativeDualizingModule_isCoherent_cohenMacaulay_supp_of_isProper
 
 /-- `H⁰(X, -) = H⁰ ∘ RΓ(X, -)` on `D(𝒪_X)`, with values in `k`-vector spaces; its shift sequence
 is `H^n(X, -) = H^n ∘ RΓ(X, -)`. -/
-local notation "HX" => derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat k) 0
+local notation "HX" => AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat k) 0
 
 /-- **[Stacks, Tag 0FVZ], part (3), the isomorphisms.** Let `X` be a proper scheme over a field `k`
 which is Cohen--Macaulay and equidimensional of dimension `d`. For `K` in `D_QCoh(𝒪_X)` and every
@@ -245,11 +245,11 @@ triangles (`Stacks.Duality.dualityEquivShiftOfIsProper_shiftedHomComp`,
 def dualityEquivShiftOfIsProper (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (K : quasiCoherentDerivedCategory X) (i : ℤ) :
-    letI := Scheme.linearOver f
-    DerivedCategory.Ext K.obj (((DerivedCategory.singleFunctor X.Modules 0).obj ωM)⟦(d : ℤ)⟧) i
+    letI := AlgebraicGeometry.Scheme.linearOver f
+    CategoryTheory.DerivedCategory.Ext K.obj (((DerivedCategory.singleFunctor X.Modules 0).obj ωM)⟦(d : ℤ)⟧) i
       ≃ₗ[k] ((DerivedCategory.homologyFunctor (ModuleCat k) (-i)).obj
-        ((derivedGlobalSectionsOver f).obj K.obj) →ₗ[k] k) :=
-  letI := Scheme.linearOver f
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj) →ₗ[k] k) :=
+  letI := AlgebraicGeometry.Scheme.linearOver f
   postcompLinearEquiv k K.obj ((shiftFunctor (DerivedCategory X.Modules) i).mapIso
       (relativeDualizingComplexIsoShiftOfIsProper f hCM hequi d hd).symm) ≪≫ₗ
     dualityEquiv f K i
@@ -259,11 +259,11 @@ def dualityEquivShiftOfIsProper (hCM : AlgebraicGeometry.IsCohenMacaulay X)
 theorem dualityEquivShiftOfIsProper_apply (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (K : quasiCoherentDerivedCategory X) (i : ℤ)
-    (α : DerivedCategory.Ext K.obj
+    (α : CategoryTheory.DerivedCategory.Ext K.obj
       (((DerivedCategory.singleFunctor X.Modules 0).obj ωM)⟦(d : ℤ)⟧) i)
     (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-i)).obj
-      ((derivedGlobalSectionsOver f).obj K.obj)) :
-    letI := Scheme.linearOver f
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj)) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualityEquivShiftOfIsProper f hCM hequi d hd K i α x =
       dualityEquiv f K i (α ≫ (shiftFunctor (DerivedCategory X.Modules) i).map
         (relativeDualizingComplexIsoShiftOfIsProper f hCM hequi d hd).inv) x := by
@@ -276,21 +276,21 @@ attached to `α` precomposed with `H^{-i}(X, g)`. -/
 theorem dualityEquivShiftOfIsProper_comp (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (K L : quasiCoherentDerivedCategory X) (i : ℤ) (g : K.obj ⟶ L.obj)
-    (α : DerivedCategory.Ext L.obj
+    (α : CategoryTheory.DerivedCategory.Ext L.obj
       (((DerivedCategory.singleFunctor X.Modules 0).obj ωM)⟦(d : ℤ)⟧) i)
     (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-i)).obj
-      ((derivedGlobalSectionsOver f).obj K.obj)) :
-    letI := Scheme.linearOver f
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj)) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualityEquivShiftOfIsProper f hCM hequi d hd K i (g ≫ α) x =
       dualityEquivShiftOfIsProper f hCM hequi d hd L i α
         ((DerivedCategory.homologyFunctor (ModuleCat k) (-i)).map
-          ((derivedGlobalSectionsOver f).map g) x) := by
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) x) := by
   exact (congrArg (fun a => dualityEquiv f K i a x) (Category.assoc _ _ _)).trans
     (dualityEquiv_comp f K L i g _ x)
 
 /-- Composition with `ω_X[d] ≅ ω_X^•` commutes with precomposition by a shifted morphism. -/
 theorem shiftedHomComp_comp_shift_map {L K Y Z : DerivedCategory X.Modules} {i j c : ℤ}
-    (β : DerivedCategory.Ext L K j) (α : DerivedCategory.Ext K Y i) (h : i + j = c)
+    (β : CategoryTheory.DerivedCategory.Ext L K j) (α : CategoryTheory.DerivedCategory.Ext K Y i) (h : i + j = c)
     (e : Y ⟶ Z) :
     (β.comp α h) ≫ (shiftFunctor (DerivedCategory X.Modules) c).map e =
       β.comp (α ≫ (shiftFunctor (DerivedCategory X.Modules) i).map e) h := by
@@ -307,13 +307,13 @@ theorem shiftedHomComp_comp_shift_map {L K Y Z : DerivedCategory X.Modules} {i j
 theorem dualityEquivShiftOfIsProper_shiftedHomComp (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (K L : quasiCoherentDerivedCategory X) {i j c : ℤ}
-    (β : DerivedCategory.Ext L.obj K.obj j)
-    (α : DerivedCategory.Ext K.obj
+    (β : CategoryTheory.DerivedCategory.Ext L.obj K.obj j)
+    (α : CategoryTheory.DerivedCategory.Ext K.obj
       (((DerivedCategory.singleFunctor X.Modules 0).obj ωM)⟦(d : ℤ)⟧) i)
     (h : i + j = c)
     (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-c)).obj
-      ((derivedGlobalSectionsOver f).obj L.obj)) :
-    letI := Scheme.linearOver f
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj L.obj)) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualityEquivShiftOfIsProper f hCM hequi d hd L c (β.comp α h) x =
       dualityEquivShiftOfIsProper f hCM hequi d hd K i α
         ((HX).shiftMap β (-c) (-i) (by omega) x) := by
@@ -327,18 +327,18 @@ theorem dualityEquivShiftOfIsProper_shiftedHomComp (hCM : AlgebraicGeometry.IsCo
 theorem dualityEquivShiftOfIsProper_shift (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (K : quasiCoherentDerivedCategory X) (i n : ℤ)
-    (α : DerivedCategory.Ext K.obj
+    (α : CategoryTheory.DerivedCategory.Ext K.obj
       (((DerivedCategory.singleFunctor X.Modules 0).obj ωM)⟦(d : ℤ)⟧) i)
     (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-(i + n))).obj
-      ((derivedGlobalSectionsOver f).obj (K.obj⟦n⟧))) :
-    letI := Scheme.linearOver f
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj (K.obj⟦n⟧))) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualityEquivShiftOfIsProper f hCM hequi d hd
         ⟨K.obj⟦n⟧, ObjectProperty.le_shift _ n K.obj K.property⟩ (i + n)
         (ShiftedHom.comp (𝟙 (K.obj⟦n⟧)) α rfl) x =
       dualityEquivShiftOfIsProper f hCM hequi d hd K i α
         (((HX).shiftIso n (-(i + n)) (-i) (by omega)).hom.app K.obj x) := by
   rw [dualityEquivShiftOfIsProper_shiftedHomComp f hCM hequi d hd K _ _ α rfl,
-    Functor.shiftMap_id]
+    CategoryTheory.Functor.shiftMap_id]
 
 /-- **[Stacks, Tag 0FVZ], part (3), compatibility with distinguished triangles.** For a triangle
 `K ⟶ L ⟶ M ⟶ K⟦1⟧` in `D_QCoh(𝒪_X)`, the isomorphisms intertwine composition with its third
@@ -353,13 +353,13 @@ theorem dualityEquivShiftOfIsProper_triangle (hCM : AlgebraicGeometry.IsCohenMac
     (h₃ : DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) T.obj₃)
     (i : ℤ)
-    (α : DerivedCategory.Ext T.obj₁
+    (α : CategoryTheory.DerivedCategory.Ext T.obj₁
       (((DerivedCategory.singleFunctor X.Modules 0).obj ωM)⟦(d : ℤ)⟧) i)
     (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-(i + 1))).obj
-      ((derivedGlobalSectionsOver f).obj T.obj₃)) :
-    letI := Scheme.linearOver f
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj T.obj₃)) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualityEquivShiftOfIsProper f hCM hequi d hd ⟨T.obj₃, h₃⟩ (i + 1)
-        (ShiftedHom.comp (T.mor₃ : DerivedCategory.Ext T.obj₃ T.obj₁ 1) α rfl) x =
+        (ShiftedHom.comp (T.mor₃ : CategoryTheory.DerivedCategory.Ext T.obj₃ T.obj₁ 1) α rfl) x =
       dualityEquivShiftOfIsProper f hCM hequi d hd ⟨T.obj₁, h₁⟩ i α
         ((HX).homologySequenceδ T (-(i + 1)) (-i) (by omega) x) := by
   rw [dualityEquivShiftOfIsProper_shiftedHomComp f hCM hequi d hd ⟨T.obj₁, h₁⟩ ⟨T.obj₃, h₃⟩ _ α
@@ -378,9 +378,9 @@ are `k`-linear isomorphisms `Ext^{d-i}_X(F, ω_X) ≅ Hom_k(H^i(X, F), k)`, natu
 def dualizingModuleExtEquivOfIsProper (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (F : X.Modules) [F.IsQuasicoherent] (i : ℕ) :
-    letI := Scheme.linearOver f
-    Abelian.zExt F ωM ((d : ℤ) - i) ≃ₗ[k] (cohomologyOverField k f F i →ₗ[k] k) :=
-  letI := Scheme.linearOver f
+    letI := AlgebraicGeometry.Scheme.linearOver f
+    CategoryTheory.Abelian.zExt F ωM ((d : ℤ) - i) ≃ₗ[k] (AlgebraicGeometry.cohomologyOverField k f F i →ₗ[k] k) :=
+  letI := AlgebraicGeometry.Scheme.linearOver f
   postcompLinearEquiv k ((DerivedCategory.singleFunctor X.Modules 0).obj F)
       ((shiftFunctorAdd' (DerivedCategory X.Modules) (d : ℤ) (-(i : ℤ)) ((d : ℤ) - i)
         (by omega)).app ((DerivedCategory.singleFunctor X.Modules 0).obj ωM)) ≪≫ₗ
@@ -395,13 +395,13 @@ attached to `φ ≫ α` is the one attached to `α` precomposed with `H^i(X, φ)
 theorem dualizingModuleExtEquivOfIsProper_comp (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) (i : ℕ)
-    (α : Abelian.zExt G ωM ((d : ℤ) - i)) (x : cohomologyOverField k f F i) :
-    letI := Scheme.linearOver f
+    (α : CategoryTheory.Abelian.zExt G ωM ((d : ℤ) - i)) (x : AlgebraicGeometry.cohomologyOverField k f F i) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualizingModuleExtEquivOfIsProper f hCM hequi d hd F i
         ((DerivedCategory.singleFunctor X.Modules 0).map φ ≫ α) x =
       dualizingModuleExtEquivOfIsProper f hCM hequi d hd G i α
-        ((cohomologyOverFieldFunctor k f i).map φ x) := by
-  let := Scheme.linearOver f
+        ((AlgebraicGeometry.cohomologyOverFieldFunctor k f i).map φ x) := by
+  let := AlgebraicGeometry.Scheme.linearOver f
   have h₂ := congrArg (fun y ↦ y.hom x) ((hypercohomologyNegNegIso f i).inv.naturality φ)
   exact (congrArg (fun a => dualityEquivShiftOfIsProper f hCM hequi d hd
       (singleQuasiCoherentDegreeZero F) (-(i : ℤ)) a

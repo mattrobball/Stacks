@@ -117,8 +117,8 @@ end Stacks.AlgebraicGeometry.IdealPowerSmul
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-! ### The transport step at an affine chart -/
 
@@ -129,21 +129,21 @@ Here `P` is the étale chart which `V` cuts out, `g` is a surjective ring map fr
 `V` to the sections of `𝒪_F` over `P`, `e` is an additive comparison of the sections of the
 module on `V` with the sections of `𝒢` over `P`, semilinear over `g`, and `J` is an ideal of the
 functions on `V` carried by `g` onto the ideal of sections of `ℐ` over `P`. -/
-theorem mem_pow_ideal_smul_top_of_mem_chartSubmodule
-    (ℐ : IdealSheaves B S hS F hF) (hℐ : ℐ.toSheafOfModules.IsQuasicoherentOnSite)
-    (𝒢 : Modules.{u, u} B S hS F hF) (h𝒢 : 𝒢.IsQuasicoherentOnSite) (k : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_pow_ideal_smul_top_of_mem_chartSubmodule
+    (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (hℐ : (Stacks.SheafOfModules.IsQuasicoherentOnSite ℐ.toSheafOfModules))
+    (𝒢 : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (h𝒢 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝒢)) (k : ℕ)
     {T : Scheme.{u}} (Mc : T.Modules) {V : T.Opens}
-    (P : SmallEtale B S hS F)
-    (hP : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj P))
-    (g : Γ(T, V) →+* chartRing B S hS F hF P) (hg : Function.Surjective g)
+    (P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (hP : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P))
+    (g : Γ(T, V) →+* Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF P) (hg : Function.Surjective g)
     (e : Γ(Mc, V) ≃+ 𝒢.val.obj (op P))
     (he : ∀ (r : Γ(T, V)) (y : Γ(Mc, V)), e (r • y) = g r • e y)
-    (J : Ideal Γ(T, V)) (hJ : Ideal.map g J = chartSectionIdeal B S hS F hF ℐ P)
+    (J : Ideal Γ(T, V)) (hJ : Ideal.map g J = Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS F hF ℐ P)
     {x : Γ(Mc, V)}
-    (hx : e x ∈ chartSubmodule B S hS F hF (idealPowSubmodule ℐ k 𝒢) P) :
+    (hx : e x ∈ Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS F hF (Stacks.AlgebraicGeometry.Space.idealPowSubmodule ℐ k 𝒢) P) :
     x ∈ J ^ k • (⊤ : Submodule Γ(T, V) Γ(Mc, V)) := by
   refine Stacks.Submodule.mem_pow_smul_top_of_mem_map_pow_smul_top g hg e he J k ?_
-  rwa [hJ, ← chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite B S hS F hF ℐ k 𝒢
+  rwa [hJ, ← Stacks.AlgebraicGeometry.Space.chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite B S hS F hF ℐ k 𝒢
     h𝒢 hℐ P hP]
 
 /-! ### The two steps together -/
@@ -152,28 +152,28 @@ theorem mem_pow_ideal_smul_top_of_mem_chartSubmodule
 for every affine open `W` inside `U`, its comparison lies in the sections of `ℐᵏ𝒢` over the
 affine étale chart that `W` cuts out. The chart data is indexed by the affine opens contained in
 `U`. -/
-theorem mem_obj_idealPowSmul_of_forall_chart
-    (ℐ : IdealSheaves B S hS F hF) (hℐ : ℐ.toSheafOfModules.IsQuasicoherentOnSite)
-    (𝒢 : Modules.{u, u} B S hS F hF) (h𝒢 : 𝒢.IsQuasicoherentOnSite) (k : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_obj_idealPowSmul_of_forall_chart
+    (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (hℐ : (Stacks.SheafOfModules.IsQuasicoherentOnSite ℐ.toSheafOfModules))
+    (𝒢 : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (h𝒢 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝒢)) (k : ℕ)
     {T : Scheme.{u}} (I : T.IdealSheafData) (Mc : T.Modules) [Mc.IsQuasicoherent]
     {U : T.Opens} {x : Γ(Mc, U)}
-    (P : ∀ W : T.affineOpens, W.val ≤ U → SmallEtale B S hS F)
+    (P : ∀ W : T.affineOpens, W.val ≤ U → Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
     (hP : ∀ (W : T.affineOpens) (hW : W.val ≤ U),
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (P W hW)))
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (P W hW)))
     (g : ∀ (W : T.affineOpens) (hW : W.val ≤ U),
-      Γ(T, W.val) →+* chartRing B S hS F hF (P W hW))
+      Γ(T, W.val) →+* Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (P W hW))
     (hg : ∀ (W : T.affineOpens) (hW : W.val ≤ U), Function.Surjective (g W hW))
     (e : ∀ (W : T.affineOpens) (hW : W.val ≤ U), Γ(Mc, W.val) ≃+ 𝒢.val.obj (op (P W hW)))
     (he : ∀ (W : T.affineOpens) (hW : W.val ≤ U) (r : Γ(T, W.val)) (y : Γ(Mc, W.val)),
       e W hW (r • y) = g W hW r • e W hW y)
     (hJ : ∀ (W : T.affineOpens) (hW : W.val ≤ U),
-      Ideal.map (g W hW) (I.ideal W) = chartSectionIdeal B S hS F hF ℐ (P W hW))
+      Ideal.map (g W hW) (I.ideal W) = Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS F hF ℐ (P W hW))
     (hx : ∀ (W : T.affineOpens) (hW : W.val ≤ U),
       e W hW (Mc.presheaf.map (homOfLE hW).op x)
-        ∈ chartSubmodule B S hS F hF (idealPowSubmodule ℐ k 𝒢) (P W hW)) :
+        ∈ Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS F hF (Stacks.AlgebraicGeometry.Space.idealPowSubmodule ℐ k 𝒢) (P W hW)) :
     x ∈ (Stacks.AlgebraicGeometry.IdealPowerSmul.idealPowSmul I k Mc).toSubmodule.obj (op U) :=
   Stacks.AlgebraicGeometry.IdealPowerSmul.mem_obj_idealPowSmul_of_forall_affineOpens I k Mc
-    fun W hW => mem_pow_ideal_smul_top_of_mem_chartSubmodule B S hS F hF ℐ hℐ 𝒢 h𝒢 k Mc
+    fun W hW => Stacks.AlgebraicGeometry.Space.mem_pow_ideal_smul_top_of_mem_chartSubmodule B S hS F hF ℐ hℐ 𝒢 h𝒢 k Mc
       (P W hW) (hP W hW) (g W hW) (hg W hW) (e W hW) (he W hW) (I.ideal W) (hJ W hW) (hx W hW)
 
 end AlgebraicGeometry.Space

@@ -20,13 +20,15 @@ The sections of `f^*M` over an étale chart `U` of `X` are those of `M` over the
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **Étale restriction preserves scalar faithfulness.** A section `s` of `𝒪_X` over `U` killing
 every section of `f^*M` over charts above `U` kills every section of `M` over charts of `Y` above
@@ -90,3 +92,4 @@ theorem isScalarFaithful_modulePullback (f : X ⟶ Y) (hf : IsEtale B S hS f.hom
     ((modulePullbackIsoEtaleModulePullback B S hS f hf).app M).symm
 
 end AlgebraicGeometry.Space
+end Stacks

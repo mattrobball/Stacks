@@ -70,17 +70,19 @@ equivalence here together with the two conclusions of Tag 0ABJ there.
 * [Stacks Project, Tag 04CD](https://stacks.math.columbia.edu/tag/04CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed point sets of represented presheaves -/
 
@@ -150,7 +152,7 @@ theorem isClosedImmersion_of_isClosed_range_pointsMap (i : Z ⟶ X)
     (hclosed : IsClosed (Set.range (pointsMap B S hS Z i))) :
     IsClosedImmersion B S hS i := by
   have hRI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative_of_snd hi.rep fun {A} g => ?_
@@ -173,3 +175,4 @@ theorem isClosedImmersion_iff_isClosed_range_pointsMap (hX : IsAlgebraicSpace B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

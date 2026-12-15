@@ -75,10 +75,10 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 
 omit [EnoughInjectives C] in
 /-- The base change isomorphism `β : I ⋙ g ≅ g' ⋙ G`, degreewise, is natural in the complex. -/
-lemma baseChangePlusIso_hom_naturality {M M' : CochainComplex.Plus A} (φ : M ⟶ M') :
+lemma _root_.Stacks.CategoryTheory.Functor.baseChangePlusIso_hom_naturality {M M' : CochainComplex.Plus A} (φ : M ⟶ M') :
     g.mapCochainComplexPlus.map (I.mapCochainComplexPlus.map φ) ≫
-        (baseChangePlusIso G I g g' β M').hom =
-      (baseChangePlusIso G I g g' β M).hom ≫
+        (Stacks.CategoryTheory.Functor.baseChangePlusIso G I g g' β M').hom =
+      (Stacks.CategoryTheory.Functor.baseChangePlusIso G I g g' β M).hom ≫
         G.mapCochainComplexPlus.map (g'.mapCochainComplexPlus.map φ) := by
   ext n : 2
   exact β.hom.naturality (φ.hom.f n)
@@ -87,17 +87,17 @@ lemma baseChangePlusIso_hom_naturality {M M' : CochainComplex.Plus A} (φ : M �
 carries the twist `tw : g ⟶ g ⋙ P` to the twist `G(tw') ≫ ρ`, then on `RF₂(RF₁(-))` the
 isomorphism induced by `β` carries the derived twisted endomorphism attached to `tw` to the one
 attached to `G(tw') ≫ ρ`. -/
-lemma derivedTwistEndo_baseChangePlusIso
+lemma _root_.Stacks.CategoryTheory.Functor.derivedTwistEndo_baseChangePlusIso
     (hβ : ∀ X, β.hom.app X ≫ G.map (tw'.app X) ≫ ρ.app (g'.obj X) =
       tw.app (I.obj X) ≫ P.map (β.hom.app X)) (M : CochainComplex.Plus A) :
-    derivedTwistEndo P F₁ F₂ θ (g.mapCochainComplexPlus.obj (I.mapCochainComplexPlus.obj M))
+    Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ (g.mapCochainComplexPlus.obj (I.mapCochainComplexPlus.obj M))
         (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex tw (ComplexShape.up ℤ)).app
           (I.mapCochainComplexPlus.obj M).obj)) ≫
       F₂.rightDerivedFunctorPlus.map (F₁.rightDerivedFunctorPlus.map
-        (DerivedCategory.Plus.Q.map (baseChangePlusIso G I g g' β M).hom)) =
+        (DerivedCategory.Plus.Q.map (Stacks.CategoryTheory.Functor.baseChangePlusIso G I g g' β M).hom)) =
     F₂.rightDerivedFunctorPlus.map (F₁.rightDerivedFunctorPlus.map
-        (DerivedCategory.Plus.Q.map (baseChangePlusIso G I g g' β M).hom)) ≫
-      derivedTwistEndo P F₁ F₂ θ (G.mapCochainComplexPlus.obj (g'.mapCochainComplexPlus.obj M))
+        (DerivedCategory.Plus.Q.map (Stacks.CategoryTheory.Functor.baseChangePlusIso G I g g' β M).hom)) ≫
+      Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ (G.mapCochainComplexPlus.obj (g'.mapCochainComplexPlus.obj M))
         (G.mapCochainComplexPlus.map (ObjectProperty.homMk (X := g'.mapCochainComplexPlus.obj M)
           (Y := P'.mapCochainComplexPlus.obj (g'.mapCochainComplexPlus.obj M))
           ((NatTrans.mapHomologicalComplex tw' (ComplexShape.up ℤ)).app M.obj)) ≫
@@ -107,7 +107,7 @@ lemma derivedTwistEndo_baseChangePlusIso
             (Y := P.mapCochainComplexPlus.obj (G.mapCochainComplexPlus.obj
               (g'.mapCochainComplexPlus.obj M)))
             ((NatTrans.mapHomologicalComplex ρ _).app (g'.mapCochainComplexPlus.obj M).obj)) := by
-  refine derivedTwistEndo_naturality P F₁ F₂ θ _ _ _ (congrArg DerivedCategory.Plus.Q.map ?_)
+  refine Stacks.CategoryTheory.Functor.derivedTwistEndo_naturality P F₁ F₂ θ _ _ _ (congrArg DerivedCategory.Plus.Q.map ?_)
   ext n : 2
   exact (hβ (M.obj.X n)).symm
 
@@ -133,7 +133,7 @@ def integralFieldBaseChangeComplexIso (M : CochainComplex.Plus (EtaleModules.{u,
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M) :=
   haveI := isIso_etaleModuleBaseChange_fieldBaseChangeMap_of_isIntegralHom Λ i kbar
-  Functor.baseChangePlusIso (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
+  CategoryTheory.Functor.baseChangePlusIso (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
     (etaleModuleDirectImage.{u, 0} Λ i.left)
     (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))
     (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar))
@@ -151,7 +151,7 @@ lemma integralFieldBaseChangeComplexIso_hom_naturality
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.map
           φ) := by
   have := isIso_etaleModuleBaseChange_fieldBaseChangeMap_of_isIntegralHom Λ i kbar
-  exact Functor.baseChangePlusIso_hom_naturality _ _ _ _ _ φ
+  exact CategoryTheory.Functor.baseChangePlusIso_hom_naturality _ _ _ _ _ φ
 
 /-- The base change to `k̄` of an integral morphism over `k` is integral. -/
 lemma isIntegralHom_fieldBaseChangeMap : IsIntegralHom (fieldBaseChangeMap i kbar) :=
@@ -182,7 +182,7 @@ def frobeniusRestrictionDirectImageIso (M : CochainComplex.Plus (EtaleModules.{u
   haveI : PreservesFiniteColimits (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar)) :=
     ((exactFunctor_iff _).1
       (etaleModuleDirectImage_exact_of_isIntegralHom Λ (fieldBaseChangeMap i kbar))).2
-  Functor.twistTransportIso
+  CategoryTheory.Functor.twistTransportIso
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
@@ -223,7 +223,7 @@ theorem frobeniusRestrictionDirectImageIso_hom_naturality
             ((etaleModuleDirectImage.{u, 0} Λ i.left).mapCochainComplexPlus.map φ))) := by
   have := isIntegralHom_fieldBaseChangeMap i kbar
   obtain ⟨_, _⟩ := preservesFiniteLimits_and_colimits_directImage Λ (fieldBaseChangeMap i kbar)
-  have hT := Functor.twistTransportIso_hom_naturality
+  have hT := CategoryTheory.Functor.twistTransportIso_hom_naturality
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
     (Φ := etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
@@ -285,7 +285,7 @@ theorem frobeniusRestrictionDirectImageIso_hom_frobenius
   obtain ⟨_, _⟩ := preservesFiniteLimits_and_colimits_directImage Λ (fieldBaseChangeMap i kbar)
   rw [frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo,
     frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo]
-  have hT := Functor.derivedTwistEndo_transport
+  have hT := CategoryTheory.Functor.derivedTwistEndo_transport
     (P := etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -313,7 +313,7 @@ theorem frobeniusRestrictionDirectImageIso_hom_frobenius
     ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj M)
     (zTwist Λ kbar p q hcard M)
   have := isIso_etaleModuleBaseChange_fieldBaseChangeMap_of_isIntegralHom Λ i kbar
-  have hN := Functor.derivedTwistEndo_baseChangePlusIso
+  have hN := CategoryTheory.Functor.derivedTwistEndo_baseChangePlusIso
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -341,7 +341,7 @@ end Integral
 section Closed
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) [QuasiCompact f] (j : CompactificationOf (Over.mk f)) {Z : Scheme.{u}}
+  (f : X ⟶ Spec (.of k)) [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) {Z : Scheme.{u}}
   (i : Z ⟶ X) [IsClosedImmersion i] (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- The closure `ι : Z̄ ⟶ X̄` of `Z` in the compactification, as a morphism over `k`. -/

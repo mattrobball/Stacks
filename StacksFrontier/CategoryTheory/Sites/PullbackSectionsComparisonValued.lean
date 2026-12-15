@@ -27,9 +27,10 @@ direct image along `i`. This file proves this for sheaves with values in an arbi
   `CategoryTheory.sheafPullbackIsoOfInitialValued` through the units of the two adjunctions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₅ u₁ u₂ u₃ u₅
 
@@ -168,3 +169,4 @@ end Canonical
 end CategoryTheory
 
 end
+end Stacks

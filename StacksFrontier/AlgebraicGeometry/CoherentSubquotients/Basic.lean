@@ -64,8 +64,8 @@ namespace Stacks.AlgebraicGeometry.CoherentSubquotients
 locally Noetherian scheme is coherent. -/
 @[stacks 01Y1 "quasi_coherent_quotient", ega "I 9.6.4" "quotient, B = O_X"]
 theorem isCoherent_of_epi {X : Scheme.{u}} [IsLocallyNoetherian X]
-    {F G : X.Modules} [hF : F.IsCoherent] [G.IsQuasicoherent]
-    (f : F ⟶ G) [Epi f] : G.IsCoherent := by
+    {F G : X.Modules} [hF : (Root.SheafOfModules.IsCoherent F)] [G.IsQuasicoherent]
+    (f : F ⟶ G) [Epi f] : (Root.SheafOfModules.IsCoherent G) := by
   obtain ⟨σ, hσ⟩ := hF.isFiniteType.exists_localGeneratorsData
   have hepi (i : σ.I) : Epi (f.over (σ.X i)) :=
     Stacks.SheafOfModules.EpiMono.epi_over (hp := ‹Epi f›) f (σ.X i)
@@ -118,7 +118,7 @@ of sections: `F` restricts to `M ~` for some finite `M`, and `Γ(U, G)` embeds i
 `moduleSpecΓFunctor` preserves monomorphisms, so it is a submodule of a finite module over a
 Noetherian ring. -/
 private theorem mono_quasicoherent_isFiniteTildeOn {X : Scheme.{u}}
-    [IsLocallyNoetherian X] {F G : X.Modules} [hF : F.IsCoherent]
+    [IsLocallyNoetherian X] {F G : X.Modules} [hF : (Root.SheafOfModules.IsCoherent F)]
     [G.IsQuasicoherent] (f : G ⟶ F) [Mono f]
     (U : X.Opens) (hU : IsAffineOpen U) :
     IsFiniteTildeOn G U hU := by
@@ -189,8 +189,8 @@ private theorem mono_quasicoherent_isFiniteTildeOn {X : Scheme.{u}}
 locally Noetherian scheme is coherent. -/
 @[stacks 01Y1 "quasi_coherent_submodule"]
 theorem isCoherent_of_mono {X : Scheme.{u}} [IsLocallyNoetherian X]
-    {F G : X.Modules} [F.IsCoherent] [G.IsQuasicoherent]
-    (f : G ⟶ F) [Mono f] : G.IsCoherent :=
+    {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [G.IsQuasicoherent]
+    (f : G ⟶ F) [Mono f] : (Root.SheafOfModules.IsCoherent G) :=
   ((coherent_tfae X G).out 1 4).mpr
     (mono_quasicoherent_isFiniteTildeOn f)
 

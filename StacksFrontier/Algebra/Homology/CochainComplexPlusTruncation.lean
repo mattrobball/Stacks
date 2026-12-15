@@ -29,16 +29,18 @@ on `CochainComplex.Plus C`, together with:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Abelian C]
 
 /-- **The canonical truncation `τ_{≤ n}` of a complex `≥ a` is `≥ a`.** -/
 theorem isStrictlyGE_truncLE (K : CochainComplex C ℤ) (a n : ℤ) [K.IsStrictlyGE a] :
     (K.truncLE n).IsStrictlyGE a := by
-  rw [isStrictlyGE_iff]
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro i hi
   rcases lt_trichotomy i n with h | rfl | h
   · exact (K.isZero_of_isStrictlyGE a i hi).of_iso (K.truncLEXIso n i h)
@@ -73,6 +75,7 @@ theorem isoSingleOfIsStrictly_hom_naturality {M M' : CochainComplex C ℤ} (φ :
   simp [isoSingleOfIsStrictly, single_map_f_self]
 
 namespace Plus
+open scoped _root_.CochainComplex.Plus
 
 /-- **The canonical truncation `τ_{≥ n}`** on bounded below complexes. -/
 def truncGEFunctor (n : ℤ) : CochainComplex.Plus C ⥤ CochainComplex.Plus C :=
@@ -101,12 +104,12 @@ instance (n : ℤ) (K : CochainComplex.Plus C) : ((gradedFunctor n).obj K).obj.I
 /-- `K ⟶ τ_{≥ n} K`. -/
 def πTruncGE (n : ℤ) : 𝟭 (CochainComplex.Plus C) ⟶ truncGEFunctor n where
   app K := ObjectProperty.homMk (K.obj.πTruncGE n)
-  naturality _ _ φ := ObjectProperty.hom_ext _ (πTruncGE_naturality φ.hom n).symm
+  naturality _ _ φ := ObjectProperty.hom_ext _ (_root_.CochainComplex.πTruncGE_naturality φ.hom n).symm
 
 /-- `τ_{≤ n} τ_{≥ n} K ⟶ τ_{≥ n} K`. -/
 def ιGraded (n : ℤ) : gradedFunctor n ⟶ truncGEFunctor (C := C) n where
   app K := ObjectProperty.homMk ((K.obj.truncGE n).ιTruncLE n)
-  naturality _ _ φ := ObjectProperty.hom_ext _ (ιTruncLE_naturality (truncGEMap φ.hom n) n)
+  naturality _ _ φ := ObjectProperty.hom_ext _ (_root_.CochainComplex.ιTruncLE_naturality (_root_.CochainComplex.truncGEMap φ.hom n) n)
 
 /-- `τ_{≥ n} K ⟶ τ_{≥ n'} τ_{≥ n} K`. -/
 def πTruncGEComp (n n' : ℤ) : truncGEFunctor (C := C) n ⟶ truncGEFunctor n ⋙ truncGEFunctor n' :=
@@ -120,8 +123,8 @@ def truncGEπTruncGE (n n' : ℤ) :
 /-- `τ_{≥ n'} K ⟶ τ_{≥ n'} τ_{≥ n} K` is a quasi-isomorphism for `n ≤ n'`. -/
 theorem quasiIso_truncGEπTruncGE (n n' : ℤ) (h : n ≤ n') (K : CochainComplex.Plus C) :
     QuasiIso ((truncGEπTruncGE n n').app K).hom := by
-  change QuasiIso (truncGEMap (K.obj.πTruncGE n) n')
-  rw [quasiIso_truncGEMap_iff]
+  change QuasiIso (_root_.CochainComplex.truncGEMap (K.obj.πTruncGE n) n')
+  rw [_root_.CochainComplex.quasiIso_truncGEMap_iff]
   intro i hi
   exact K.obj.quasiIsoAt_πTruncGE n i (by lia)
 
@@ -182,3 +185,4 @@ def gradedXIsoHomology (n : ℤ) :
 end Plus
 
 end CochainComplex
+end Stacks

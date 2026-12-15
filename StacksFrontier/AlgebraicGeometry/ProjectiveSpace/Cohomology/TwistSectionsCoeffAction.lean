@@ -51,7 +51,7 @@ each point, so that the general statements are available for any spelling of the
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (twistingSheaf twistSheafOfModules twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistScalarSheafMap twistSheafScalarMap
   twistedSectionsComponent homogeneousScalarTwistedSections twistedDegree_zero

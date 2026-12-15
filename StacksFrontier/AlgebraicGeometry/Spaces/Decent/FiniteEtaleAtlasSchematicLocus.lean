@@ -46,17 +46,19 @@ descent statement of Stacks 03JO.
 * [Stacks Project, Tag 03JA](https://stacks.math.columbia.edu/tag/03JA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space over `S` admitting a finite surjective morphism from a scheme over `S`
 is reasonable.
@@ -73,22 +75,22 @@ theorem isReasonableSpace_of_finite_surjective_chart
   obtain ⟨V, p, i, hVaff, -, hcart⟩ := hfin W hW φ
   -- The chart `i` of the atlas is a base change of the chart `φ`, hence étale.
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hi : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i :=
     hbc.of_isPullback hcart.flip hφ
   let : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage i)) :=
     prop_preimage_of_presheaf B S hS
       AlgebraicGeometry.Etale.etale_isStableUnderBaseChange i hi
-  let : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage i)) :=
+  let : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage i)) :=
     (AlgebraicGeometry.locallyQuasiFinite_of_etale _).1
-  let : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (yoneda.preimage i)) :=
+  let : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (yoneda.preimage i)) :=
     (AlgebraicGeometry.locallyQuasiFinite_of_etale _).2
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   -- Stacks 03JA: an étale morphism out of an affine scheme has universally bounded fibres.
   have hbnd : HasUniversallyBoundedFibers B S hS V i := by
     have h := (hasUniversallyBoundedFibers_yoneda_map_iff B S hS (yoneda.preimage i)).2
@@ -116,3 +118,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_finite_etale_cover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

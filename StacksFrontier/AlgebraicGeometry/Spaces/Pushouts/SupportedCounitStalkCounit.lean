@@ -57,11 +57,13 @@ disabled: they leave universe constraints unsolved on these categories.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
@@ -76,11 +78,12 @@ theorem counit_app_eq_conjugateIso {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (
       ((conjugateIsoEquiv adj₂ adj₁).symm e.symm).hom.app (R₂.obj d) ≫ adj₂.counit.app d := by
   have h := conjugateEquiv_counit_symm adj₂ adj₁ e.inv d
   change _ = _ ≫ ((conjugateEquiv adj₂ adj₁).symm e.inv).app (R₂.obj d) ≫ adj₂.counit.app d
-  rw [← h, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, Functor.map_id, Category.id_comp]
+  rw [← h, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
 
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -109,10 +112,11 @@ theorem isIso_mapDerivedCategory_map_Qh_map_quotient_map_iff {K L : CochainCompl
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Counit
 
@@ -139,7 +143,7 @@ theorem ringedToposCounit_app_eq (M : Modules.{u, u} B S hS Y.obj Y.property) :
         (ringedToposPullbackIsoModulePullback B S hS f).hom.app
           ((modulePushforward B S hS f).obj M) ≫
         (modulePullbackAdjunction B S hS f).counit.app M :=
-  Adjunction.counit_app_eq_conjugateIso _ _ _ M
+  CategoryTheory.Adjunction.counit_app_eq_conjugateIso _ _ _ M
 
 /-- The fibre at a geometric point `ȳ` of `f^*f_*M`, for the pullback of the ringed topoi, is
 `𝒪_{Y,ȳ} ⊗ (f_*M)_x̄`, naturally in `M` (Stacks 05V5). -/
@@ -384,3 +388,4 @@ end Counit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,7 +64,7 @@ def toGenericStalkₗ [IrreducibleSpace X] (F : X.Modules) (x : X) :
   letI := genericStalkModule F x
   { toFun := F.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial)
     map_add' := map_add _
-    map_smul' := fun r m => Scheme.Modules.stalkSpecializes_smul F _ r m }
+    map_smul' := fun r m => AlgebraicGeometry.Scheme.Modules.stalkSpecializes_smul F _ r m }
 
 /-- The specialization map to the generic stalk sends the germ of a section at a point to its
 germ at the generic point. -/
@@ -76,7 +76,7 @@ theorem toGenericStalkₗ_germ [IrreducibleSpace X] (F : X.Modules) (x : X) (U :
 
 /-- On an affine open of an integral scheme the complement of the prime corresponding to the
 generic point is the set of nonzerodivisors of the ring of functions. -/
-theorem primeCompl_genericPoint_eq_nonZeroDivisors [IsIntegral X] {U : X.Opens}
+theorem primeCompl_genericPoint_eq_nonZeroDivisors [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hU : IsAffineOpen U) [Nonempty U] :
     (hU.primeIdealOf ⟨genericPoint X, genericPoint_mem_of_nonempty U⟩).asIdeal.primeCompl =
       nonZeroDivisors Γ(X, U) := by
@@ -92,7 +92,7 @@ theorem primeCompl_genericPoint_eq_nonZeroDivisors [IsIntegral X] {U : X.Opens}
 /-- On an integral scheme the specialization map `F_x → F_η` of a quasi-coherent module exhibits
 the generic stalk as the localization of the stalk at `x` at the nonzerodivisors of the local
 ring there. -/
-theorem isLocalizedModule_toGenericStalkₗ [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+theorem isLocalizedModule_toGenericStalkₗ [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (x : X) :
     letI := genericStalkModule F x
     IsLocalizedModule (nonZeroDivisors (X.presheaf.stalk x)) (toGenericStalkₗ F x) := by
@@ -103,8 +103,8 @@ theorem isLocalizedModule_toGenericStalkₗ [IsIntegral X] (F : X.Modules) [F.Is
   let p := (hU.primeIdealOf ⟨x, hxU⟩).asIdeal
   let : Algebra Γ(X, U) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
   let : IsLocalization p.primeCompl (X.presheaf.stalk x) := hU.isLocalization_stalk ⟨x, hxU⟩
-  let := affineStalkModule F U x hxU
-  let := affineStalkModule F U (genericPoint X) hη
+  let := AlgebraicGeometry.affineStalkModule F U x hxU
+  let := AlgebraicGeometry.affineStalkModule F U (genericPoint X) hη
   let : IsScalarTower Γ(X, U) (X.presheaf.stalk x) (F.presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let : IsScalarTower Γ(X, U) (X.presheaf.stalk x)
@@ -119,14 +119,14 @@ theorem isLocalizedModule_toGenericStalkₗ [IsIntegral X] (F : X.Modules) [F.Is
     mem_nonZeroDivisors_iff_ne_zero.mpr fun h0 => ha (h0 ▸ Submodule.zero_mem p)
   have hsections : IsLocalizedModule (nonZeroDivisors Γ(X, U))
       ((toGenericStalkₗ F x).restrictScalars Γ(X, U)) := by
-    have h1 : IsLocalizedModule p.primeCompl (affineGerm F U x hxU) :=
-      affineGerm_isLocalized F U hU x hxU
+    have h1 : IsLocalizedModule p.primeCompl (AlgebraicGeometry.affineGerm F U x hxU) :=
+      AlgebraicGeometry.affineGerm_isLocalized F U hU x hxU
     have h2 : IsLocalizedModule (nonZeroDivisors Γ(X, U))
-        (affineGerm F U (genericPoint X) hη) := by
+        (AlgebraicGeometry.affineGerm F U (genericPoint X) hη) := by
       rw [← primeCompl_genericPoint_eq_nonZeroDivisors hU]
-      exact affineGerm_isLocalized F U hU (genericPoint X) hη
-    exact Stacks.Localization.isLocalizedModule_of_comp hle (affineGerm F U x hxU)
-      (affineGerm F U (genericPoint X) hη) _
+      exact AlgebraicGeometry.affineGerm_isLocalized F U hU (genericPoint X) hη
+    exact Stacks.Localization.isLocalizedModule_of_comp hle (AlgebraicGeometry.affineGerm F U x hxU)
+      (AlgebraicGeometry.affineGerm F U (genericPoint X) hη) _
       fun m => toGenericStalkₗ_germ F x U hxU hη m
   have hlocal : IsLocalizedModule
       (Algebra.algebraMapSubmonoid (X.presheaf.stalk x) (nonZeroDivisors Γ(X, U)))

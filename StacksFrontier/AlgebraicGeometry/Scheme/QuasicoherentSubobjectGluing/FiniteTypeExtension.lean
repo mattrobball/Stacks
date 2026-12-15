@@ -61,13 +61,15 @@ derived from them, exactly as in the proof of 01PF, through retrocompactness of 
 * [Stacks Project, Tag 0BK0](https://stacks.math.columbia.edu/tag/0BK0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The finite type assertion of [Stacks, Tag 0G41].** Let `X` be a quasi-compact and
 quasi-separated scheme and `U ⊆ X` a quasi-compact open. Every quasi-coherent `𝒪_U`-module of
@@ -78,12 +80,12 @@ type.
 isomorphism makes `G` a quasi-coherent subobject of `H|_U` of finite type, and [Stacks, Tag 01PF]
 extends that subobject to a finite type quasi-coherent subobject of `H` restricting to it. -/
 @[ega "I 9.4.5" "special case", ega "I 9.4.8" "more general"]
-theorem exists_isFiniteType_quasicoherent_restrict_iso {X : Scheme.{u}}
+theorem exists_isFiniteType_quasicoherent_restrict_iso {X : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact (U : Set X))
     (G : U.toScheme.Modules) [G.IsQuasicoherent] [G.IsFiniteType] :
     ∃ F : X.Modules, F.IsQuasicoherent ∧ F.IsFiniteType ∧
       Nonempty (F.restrict U.ι ≅ G) := by
-  have hQC : QuasiCompact U.ι := quasiCompact_iff_isSpectralMap.mpr
+  have hQC : AlgebraicGeometry.QuasiCompact U.ι := AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr
     (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp (hU.isRetrocompact U.is_open'))
   obtain ⟨H, _, ⟨e⟩⟩ := exists_quasicoherent_restrict_iso U.ι G
   have hGiso : ((Subobject.mk e.inv : Subobject (H.restrict U.ι)) : U.toScheme.Modules) ≅ G :=
@@ -108,15 +110,15 @@ Coherence on a locally Noetherian scheme is quasi-coherence together with finite
 `AlgebraicGeometry.exists_isFiniteType_quasicoherent_restrict_iso` read through that equivalence,
 on `U` to feed it and on `X` to state the conclusion. -/
 @[ega "I 9.4.8" "special case"]
-theorem exists_isCoherent_restrict_iso {X : Scheme.{u}}
-    [CompactSpace X] [QuasiSeparatedSpace X] [IsLocallyNoetherian X]
+theorem exists_isCoherent_restrict_iso {X : AlgebraicGeometry.Scheme.{u}}
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.IsLocallyNoetherian X]
     (U : X.Opens) (hU : IsCompact (U : Set X))
-    (G : U.toScheme.Modules) [G.IsCoherent] :
-    ∃ F : X.Modules, F.IsCoherent ∧ Nonempty (F.restrict U.ι ≅ G) := by
+    (G : U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)] :
+    ∃ F : X.Modules, (Root.SheafOfModules.IsCoherent F) ∧ Nonempty (F.restrict U.ι ≅ G) := by
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G
   obtain ⟨F, _, _, he⟩ := exists_isFiniteType_quasicoherent_restrict_iso U hU G
-  have hFcoh : F.IsCoherent :=
+  have hFcoh : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType F
   exact ⟨F, hFcoh, he⟩
 
@@ -132,12 +134,12 @@ the resulting coherent module is `AlgebraicGeometry.moduleFinite_of_isFiniteType
 module being quasi-coherent and of finite type. -/
 @[ega "I 9.4.8" "special case"]
 theorem exists_isCoherent_module_finite_sections_restrict_iso (R : CommRingCat.{u})
-    [IsNoetherianRing R] (V : (Spec R).Opens) (G : V.toScheme.Modules) [G.IsCoherent] :
-    ∃ F : (Spec R).Modules, F.IsCoherent ∧
-      Module.Finite (ToType R) Γ(F, (⊤ : (Spec R).Opens)) ∧
+    [IsNoetherianRing R] (V : (AlgebraicGeometry.Spec R).Opens) (G : V.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)] :
+    ∃ F : (AlgebraicGeometry.Spec R).Modules, (Root.SheafOfModules.IsCoherent F) ∧
+      Module.Finite (ToType R) Γ(F, (⊤ : (AlgebraicGeometry.Spec R).Opens)) ∧
       Nonempty (F.restrict V.ι ≅ G) := by
-  have hVc : IsCompact (V : Set (Spec R)) :=
-    TopologicalSpace.NoetherianSpace.isCompact (V : Set (Spec R))
+  have hVc : IsCompact (V : Set (AlgebraicGeometry.Spec R)) :=
+    TopologicalSpace.NoetherianSpace.isCompact (V : Set (AlgebraicGeometry.Spec R))
   obtain ⟨F, hFcoh, he⟩ := exists_isCoherent_restrict_iso V hVc G
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
@@ -146,3 +148,4 @@ theorem exists_isCoherent_module_finite_sections_restrict_iso (R : CommRingCat.{
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,7 +44,8 @@ reduction of the weight bound of Weil II ([Tag 03VH](https://stacks.math.columbi
 
 public section
 
-open TensorProduct Polynomial Pointwise
+namespace Stacks
+open TensorProduct _root_.Polynomial Pointwise
 
 universe u
 
@@ -457,3 +458,4 @@ theorem exists_etale_divisor_of_locally_isStandardSmooth [IsDomain A] [IsNoether
   exact Algebra.IsIntegral.finite
 
 end Polynomial
+end Stacks

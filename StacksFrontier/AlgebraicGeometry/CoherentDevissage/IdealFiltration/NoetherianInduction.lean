@@ -131,7 +131,7 @@ private def idealActionSection {X : RingedSpace.{u, u}}
     (J : (SheafOfModules.unit (structureSheafRing X)).Submodule)
     (F : _root_.SheafOfModules.{u} (structureSheafRing X))
     (U : TopologicalSpace.Opens X) (s : F.val.obj (op U)) :
-    (sheafHom X J.toSheafOfModules F).val.obj (op U) where
+    (SheafOfModules.OnSpace.sheafHom X J.toSheafOfModules F).val.obj (op U) where
   app V := ModuleCat.ofHom
     { toFun := fun r => idealValue J V r • Stacks.SheafOfModules.OnSpace.resSection X F V s
       map_add' := fun _ _ => add_smul _ _ _
@@ -160,13 +160,13 @@ section `s` to the endomorphism `r ↦ r • s`. -/
 private def idealAction {X : RingedSpace.{u, u}}
     (J : (SheafOfModules.unit (structureSheafRing X)).Submodule)
     (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
-    F ⟶ sheafHom X J.toSheafOfModules F where
+    F ⟶ SheafOfModules.OnSpace.sheafHom X J.toSheafOfModules F where
   val := {
     app U := by
       letI := (F.val.obj U).isModule
-      letI := ((sheafHom X J.toSheafOfModules F).val.obj U).isModule
+      letI := ((SheafOfModules.OnSpace.sheafHom X J.toSheafOfModules F).val.obj U).isModule
       exact ModuleCat.ofHom (X := F.val.obj U)
-        (Y := (sheafHom X J.toSheafOfModules F).val.obj U) {
+        (Y := (SheafOfModules.OnSpace.sheafHom X J.toSheafOfModules F).val.obj U) {
       toFun := idealActionSection J F U.unop
       map_add' := by
         intro s t
@@ -224,7 +224,7 @@ private def iteratedIdealHom {X : RingedSpace.{u, u}}
     (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
     ℕ → _root_.SheafOfModules.{u} (structureSheafRing X)
   | 0 => F
-  | n + 1 => sheafHom X J.toSheafOfModules (iteratedIdealHom J F n)
+  | n + 1 => SheafOfModules.OnSpace.sheafHom X J.toSheafOfModules (iteratedIdealHom J F n)
 
 /-- The `n`-fold iterated action of `J`, whose kernel is the subsheaf of sections annihilated
 by `J ^ n`. -/
@@ -240,8 +240,8 @@ module is of finite presentation. -/
 private theorem iteratedIdealHom_isCoherent {X : RingedSpace.{u, u}}
     (J : (SheafOfModules.unit (structureSheafRing X)).Submodule)
     (F : _root_.SheafOfModules.{u} (structureSheafRing X))
-    (hJ : J.toSheafOfModules.IsCoherent) (hF : F.IsCoherent) (n : ℕ) :
-    (iteratedIdealHom J F n).IsCoherent := by
+    (hJ : (Root.SheafOfModules.IsCoherent J.toSheafOfModules)) (hF : (Root.SheafOfModules.IsCoherent F)) (n : ℕ) :
+    (Root.SheafOfModules.IsCoherent (iteratedIdealHom J F n)) := by
   induction n with
   | zero => exact hF
   | succ n ih =>
@@ -459,7 +459,7 @@ the kernel of the map from the structure sheaf to the direct image of the struct
 subscheme, both of which are coherent. -/
 private theorem definingIdeal_isCoherent {X Z : Scheme.{u}} [IsLocallyNoetherian X]
     (i : Z ⟶ X) [IsClosedImmersion i] :
-    (definingIdealOfHom i).toSheafOfModules.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (definingIdealOfHom i).toSheafOfModules) := by
   let : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
   let : (SheafOfModules.unit Z.ringCatSheaf).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
@@ -475,8 +475,8 @@ private theorem definingIdeal_isCoherent {X Z : Scheme.{u}} [IsLocallyNoetherian
 coherent, being the kernel of a morphism of coherent modules. -/
 private theorem idealAnnihilator_isCoherent {X : Scheme.{u}}
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule) (F : X.Modules)
-    (hJ : J.toSheafOfModules.IsCoherent) (hF : F.IsCoherent) (n : ℕ) :
-    (idealAnnihilator (X := X.toRingedSpace) J F n).toSheafOfModules.IsCoherent :=
+    (hJ : (Root.SheafOfModules.IsCoherent J.toSheafOfModules)) (hF : (Root.SheafOfModules.IsCoherent F)) (n : ℕ) :
+    (Root.SheafOfModules.IsCoherent (idealAnnihilator (X := X.toRingedSpace) J F n).toSheafOfModules) :=
   @isCoherent_of_iso _ _ _ _ _ (kernelSubmoduleIso (iteratedIdealAction J F n))
     (ProperMapping.isCoherent_kernel hF (iteratedIdealHom_isCoherent J F hJ hF n) _)
 
@@ -504,20 +504,20 @@ theorem supp_subset_of_mono {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) [Mo
 `F` then `F` is filtered by the subsheaves annihilated by the powers of `J`, each successive
 quotient is killed by `J`, and the hypothesis `hgood` filters those. -/
 private theorem exists_integralFiltrationData_of_nilpotent
-    {X : Scheme.{u}} [IsNoetherian X]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule)
-    (hJ : J.toSheafOfModules.IsCoherent)
+    (hJ : (Root.SheafOfModules.IsCoherent J.toSheafOfModules))
     (T : Set X)
-    (hgood : ∀ (G : X.Modules), G.IsCoherent → SheafOfModules.supp G ⊆ T →
+    (hgood : ∀ (G : X.Modules), (Root.SheafOfModules.IsCoherent G) → SheafOfModules.supp G ⊆ T →
       IdealAnnihilates (X := X.toRingedSpace) J G → Nonempty (IntegralFiltrationData G))
-    (F : X.Modules) [hFc : F.IsCoherent] (hF : SheafOfModules.supp F ⊆ T)
+    (F : X.Modules) [hFc : (Root.SheafOfModules.IsCoherent F)] (hF : SheafOfModules.supp F ⊆ T)
     (n : ℕ)
     (hn : ∀ (U : (TopologicalSpace.Opens X.toRingedSpace)ᵒᵖ) (s : F.val.obj U),
       (iteratedIdealAction (X := X.toRingedSpace) J F n).val.app U s = 0) :
     Nonempty (IntegralFiltrationData F) := by
   classical
   let A (k : ℕ) := idealAnnihilator (X := X.toRingedSpace) J F k
-  have hA (k : ℕ) : (A k).toSheafOfModules.IsCoherent :=
+  have hA (k : ℕ) : (Root.SheafOfModules.IsCoherent (A k).toSheafOfModules) :=
     idealAnnihilator_isCoherent J F hJ hFc k
   have hD (k : ℕ) : Nonempty (IntegralFiltrationData (A k).toSheafOfModules) := by
     induction k with
@@ -530,7 +530,7 @@ private theorem exists_integralFiltrationData_of_nilpotent
         (inferInstanceAs (Mono (PresheafOfModules.Submodule.homOfLE
           (idealAnnihilator_le_succ J F k))))
       have hepi : Epi (cokernel.π f) := inferInstance
-      have hQ : (cokernel f).IsCoherent :=
+      have hQ : (Root.SheafOfModules.IsCoherent (cokernel f)) :=
         ProperMapping.isCoherent_cokernel (hA k) (hA (k + 1)) f
       have hQT : SheafOfModules.supp (cokernel f) ⊆ T :=
         (supp_subset_of_epi (cokernel.π f) hepi).trans
@@ -550,11 +550,11 @@ irreducible closed set `T` is filtered: the defining ideal of the reduced induce
 `T` is coherent and acts nilpotently on the module by [Stacks, Tag 01Y9], and the modules it
 kills are handled by `integralFiltrationData_of_generic_annihilation`. -/
 private theorem exists_integralFiltrationData_of_irreducible_support
-    {X : Scheme.{u}} [IsNoetherian X] (T : TopologicalSpace.Closeds X)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (T : TopologicalSpace.Closeds X)
     (hT : IsIrreducible (T : Set X))
-    (ih : ∀ (G : X.Modules), G.IsCoherent → SheafOfModules.supp G ⊂ (T : Set X) →
+    (ih : ∀ (G : X.Modules), (Root.SheafOfModules.IsCoherent G) → SheafOfModules.supp G ⊂ (T : Set X) →
       Nonempty (IntegralFiltrationData G))
-    (F : X.Modules) [F.IsCoherent] (hF : SheafOfModules.supp F = (T : Set X)) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : SheafOfModules.supp F = (T : Set X)) :
     Nonempty (IntegralFiltrationData F) := by
   classical
   let I := Scheme.IdealSheafData.vanishingIdeal T
@@ -565,12 +565,12 @@ private theorem exists_integralFiltrationData_of_irreducible_support
   have : IrreducibleSpace I.subscheme := by
     have : IrreducibleSpace (Set.range i) := Subtype.irreducibleSpace (hi.symm ▸ hT)
     exact i.isClosedEmbedding.isEmbedding.toHomeomorph.irreducibleSpace_iff.mpr inferInstance
-  have : IsIntegral I.subscheme :=
+  have : AlgebraicGeometry.IsIntegral I.subscheme :=
     (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
   let ξ := genericPoint I.subscheme
   have hξ := genericPoint_spec I.subscheme
   let J := definingIdealOfHom i
-  have hJ : J.toSheafOfModules.IsCoherent := definingIdeal_isCoherent i
+  have hJ : (Root.SheafOfModules.IsCoherent J.toSheafOfModules) := definingIdeal_isCoherent i
   obtain ⟨n, hn⟩ :=
     (Stacks.IdealPowerSupport.exists_idealPowerMultiple_eq_bot_iff_supp_subset F I).mpr
       (by simp [I, hF])
@@ -589,19 +589,19 @@ private theorem exists_integralFiltrationData_of_irreducible_support
 scheme has a filtration: an empty support means the module vanishes, an irreducible support is
 the previous step, and a reducible support is split into two strictly smaller closed pieces by
 [Stacks, Tag 01YD]. -/
-private theorem exists_integralFiltrationData {X : Scheme.{u}} [IsNoetherian X]
-    (F : X.Modules) [F.IsCoherent] : Nonempty (IntegralFiltrationData F) := by
+private theorem exists_integralFiltrationData {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : Nonempty (IntegralFiltrationData F) := by
   classical
   have hAll : ∀ T : TopologicalSpace.Closeds X, ∀ G : X.Modules,
-      G.IsCoherent → SheafOfModules.supp G = (T : Set X) →
+      (Root.SheafOfModules.IsCoherent G) → SheafOfModules.supp G = (T : Set X) →
       Nonempty (IntegralFiltrationData G) := by
     intro T
     refine (wellFounded_lt : WellFounded ((· < ·) :
       TopologicalSpace.Closeds X → TopologicalSpace.Closeds X → Prop)).induction
-        (C := fun T => ∀ G : X.Modules, G.IsCoherent →
+        (C := fun T => ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) →
           SheafOfModules.supp G = (T : Set X) → Nonempty (IntegralFiltrationData G)) T ?_
     intro T ih G hG hs
-    have hsmall : ∀ H : X.Modules, H.IsCoherent →
+    have hsmall : ∀ H : X.Modules, (Root.SheafOfModules.IsCoherent H) →
         SheafOfModules.supp H ⊂ (T : Set X) → Nonempty (IntegralFiltrationData H) := by
       intro H hH hsub
       exact ih ⟨SheafOfModules.supp H, isClosed_supp_of_isCoherent H hH⟩ hsub H hH rfl
@@ -636,14 +636,14 @@ coherent submodules, starting at `⊥` and ending at `⊤`, whose successive quo
 images of nonzero coherent sheaves of ideals on integral closed subschemes. -/
 @[stacks 01YF]
 public theorem exists_filtration_by_integral_ideal_pushforwards
-    (X : Scheme.{u}) [IsNoetherian X] (F : X.Modules) [F.IsCoherent] :
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (n : ℕ) (G : Fin (n + 1) → Subobject F) (hG : Monotone G),
       G 0 = ⊥ ∧ G (Fin.last n) = ⊤ ∧
-      (∀ j : Fin (n + 1), (G j : X.Modules).IsCoherent) ∧
+      (∀ j : Fin (n + 1), (Root.SheafOfModules.IsCoherent (G j : X.Modules))) ∧
       ∀ j : Fin n,
-        ∃ (Z : Scheme.{u}) (i : Z ⟶ X) (_ : IsClosedImmersion i) (_ : IsIntegral Z)
+        ∃ (Z : Scheme.{u}) (i : Z ⟶ X) (_ : IsClosedImmersion i) (_ : AlgebraicGeometry.IsIntegral Z)
           (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
-          I.toSheafOfModules.IsCoherent ∧ ¬ IsZero I.toSheafOfModules ∧
+          (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧ ¬ IsZero I.toSheafOfModules ∧
           Nonempty (cokernel (Subobject.ofLE (G j.castSucc) (G j.succ)
             (hG j.castSucc_le_succ)) ≅
             (Scheme.Modules.pushforward i).obj I.toSheafOfModules) := by
@@ -654,8 +654,8 @@ public theorem exists_filtration_by_integral_ideal_pushforwards
 [Stacks, Tag 01YF] in the form the dévissage engine of [Stacks, Tag 01YG] consumes: the chain of
 subobjects produced above is reindexed by `ℕ` and the coherence of its successive quotients,
 which `HasIdealFiltration` carries, is derived from the coherence of its terms. -/
-public theorem hasIdealFiltration (X : Scheme.{u}) [IsNoetherian X] (F : X.Modules)
-    [F.IsCoherent] : HasIdealFiltration F := by
+public theorem hasIdealFiltration (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] : HasIdealFiltration F := by
   obtain ⟨n, G, hG, hbot, htop, hcoh, hquot⟩ :=
     exists_filtration_by_integral_ideal_pushforwards X F
   exact hasIdealFiltration_of_subobjectFiltration n G hG hbot htop hcoh hquot

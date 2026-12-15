@@ -40,15 +40,17 @@ for every `𝒪_Y`-module.
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0CUT.** Let `f : X ⟶ Y` be a finite flat morphism of algebraic spaces over a
@@ -73,3 +75,4 @@ theorem isWeaklyAssociatedPoint_modulePullback_iff_of_isFinite_of_isFlat (f : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

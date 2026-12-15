@@ -74,12 +74,12 @@ open AlgebraicGeometry.Space
 
 section Site
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor to schemes takes the inclusion of an open of an object of the big fppf site to
 the open immersion of the corresponding open subscheme. -/
-theorem toScheme_map_openSubHom (T : BigFppfOver B S hS) (Q : T.left.obj.Opens) :
-    (BigFppfOver.toScheme B S hS).map (BigFppfOver.openSubHom B S hS T Q) = Q.ι := rfl
+theorem toScheme_map_openSubHom (T : AlgebraicGeometry.BigFppfOver B S hS) (Q : T.left.obj.Opens) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (AlgebraicGeometry.BigFppfOver.openSubHom B S hS T Q) = Q.ι := rfl
 
 /-- **Finiteness read through an open immersion of the site whose image is the inverse image of
 an open subspace.**  Let `R` identify a chart `yoneda.obj V` with an algebraic space carrying an
@@ -88,14 +88,14 @@ be an open immersion of the site whose Yoneda image has as its image exactly the
 of `A` along `R`.  If `R.hom ≫ sp` is a morphism `q` of the chart followed by an isomorphism,
 then `q` is finite on the source of `i`. -/
 private theorem isFinite_yoneda_map_of_range_eq_preimage
-    {F Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V W : BigFppfOver B S hS}
+    {F Y Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V W : AlgebraicGeometry.BigFppfOver B S hS}
     (R : yoneda.obj V ≅ F) (A : Subfunctor F) (sp : F ⟶ Y) (i : W ⟶ V)
     (q : yoneda.obj V ⟶ Z) (d : Z ≅ Y) (hq : R.hom ≫ sp = q ≫ d.hom)
-    (hoi : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i))
+    (hoi : _root_.AlgebraicGeometry.IsOpenImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
     (hrange : Subfunctor.range (yoneda.map i) = A.preimage R.hom)
-    (hfin : Space.IsFinite B S hS (A.ι ≫ sp)) :
-    Space.IsFinite B S hS (yoneda.map i ≫ q) := by
-  have hoim : IsOpenImmersion B S hS (yoneda.map i) :=
+    (hfin : AlgebraicGeometry.Space.IsFinite B S hS (A.ι ≫ sp)) :
+    AlgebraicGeometry.Space.IsFinite B S hS (yoneda.map i ≫ q) := by
+  have hoim : AlgebraicGeometry.Space.IsOpenImmersion B S hS (yoneda.map i) :=
     (presheaf_yoneda_map_iff B S hS inferInstance i).2 hoi
   have _ : Mono (yoneda.map i) := mono_of_presheaf_isOpenImmersion hoim
   have gen : ∀ Zt : Subfunctor (yoneda.obj V), Subfunctor.range (yoneda.map i) = Zt →
@@ -109,15 +109,15 @@ private theorem isFinite_yoneda_map_of_range_eq_preimage
   have hw : (subfunctorIsoPreimage R.symm A).hom ≫ ((A.preimage R.hom).ι ≫ R.hom ≫ sp) =
       A.ι ≫ sp := by
     rw [← Category.assoc, hpre, Category.assoc, Iso.inv_hom_id_assoc]
-  have h1 : Space.IsFinite B S hS ((A.preimage R.hom).ι ≫ R.hom ≫ sp) :=
+  have h1 : AlgebraicGeometry.Space.IsFinite B S hS ((A.preimage R.hom).ι ≫ R.hom ≫ sp) :=
     isFinite_of_sourceIso B S hS (subfunctorIsoPreimage R.symm A) (A.ι ≫ sp) _ hw hfin
   have hw2 : j.symm.hom ≫ (yoneda.map i ≫ R.hom ≫ sp) =
       (A.preimage R.hom).ι ≫ R.hom ≫ sp := by
     rw [Iso.symm_hom, ← Category.assoc, hj]
-  have h2 : Space.IsFinite B S hS (yoneda.map i ≫ R.hom ≫ sp) :=
+  have h2 : AlgebraicGeometry.Space.IsFinite B S hS (yoneda.map i ≫ R.hom ≫ sp) :=
     isFinite_of_sourceIso B S hS j.symm _ _ hw2 h1
   rw [hq] at h2
-  have h3 : Space.IsFinite B S hS ((yoneda.map i ≫ q ≫ d.hom) ≫ d.inv) :=
+  have h3 : AlgebraicGeometry.Space.IsFinite B S hS ((yoneda.map i ≫ q ≫ d.hom) ≫ d.inv) :=
     isFinite_postcomp_iso B S hS (yoneda.map i ≫ q ≫ d.hom) d.symm h2
   have heq : (yoneda.map i ≫ q ≫ d.hom) ≫ d.inv = yoneda.map i ≫ q := by
     rw [Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id]
@@ -127,25 +127,25 @@ end Site
 
 /-! ### The source and the target on the open subscheme -/
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left) {X : Over S}
-  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicSpaces C S hS)
+  (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S}
+  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicGeometry.AlgebraicSpaces C S hS)
   (g : U' ⟶ (G.realization C hS hU hR hP).objects)
   (e : yoneda.obj (schemeSiteObject C hS hX) ≅ U'.obj)
   (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hX hU p))
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
   (A : Subfunctor
-    (GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj)
-  (hAo : Space.IsOpenSubspace C S hS A)
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj)
+  (hAo : IsOpenSubspace C S hS A)
 
 /-- The inclusion of the open subscheme `Stacks.Groupoids.GroupoidScheme.arrowOpens` of the site
 is an open immersion of schemes. -/
 private theorem isOpenImmersion_toScheme_map_openSubHom_arrowOpens :
     _root_.AlgebraicGeometry.IsOpenImmersion
-      ((BigFppfOver.toScheme C S hS).map (BigFppfOver.openSubHom C S hS
+      ((AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (AlgebraicGeometry.BigFppfOver.openSubHom C S hS
         (schemeSiteObject C hS hRA)
         (arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA A hAo))) :=
   inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion
@@ -156,7 +156,7 @@ include he hAo in
 `Stacks.Groupoids.GroupoidScheme.arrowOpens` is the inverse image of the open subspace along
 the comparison isomorphism. -/
 private theorem range_yoneda_map_openSubHom_arrowOpens :
-    Subfunctor.range (yoneda.map (BigFppfOver.openSubHom C S hS (schemeSiteObject C hS hRA)
+    Subfunctor.range (yoneda.map (AlgebraicGeometry.BigFppfOver.openSubHom C S hS (schemeSiteObject C hS hRA)
         (arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA A hAo))) =
       A.preimage (restrictionArrowsIsoOfIso G C hS hU hR hP hX p U' g e he hA hB hRA).hom := by
   refine (range_yoneda_map_eq_subspaceOfOpens C S hS _
@@ -174,16 +174,16 @@ is finite.**  This is the common content of
 `Stacks.Groupoids.GroupoidScheme.isFinite_arrowOpens_source` and
 `isFinite_arrowOpens_target`; the hypothesis `hsp` is the de-realization of the projection. -/
 private theorem isFinite_arrowOpens_comp (f : AlgebraicGeometry.restrictionArrows G p ⟶ X)
-    (sp : (GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj ⟶
+    (sp : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj ⟶
       U'.obj)
     (hsp : (restrictionArrowsIsoOfIso G C hS hU hR hP hX p U' g e he hA hB hRA).hom ≫ sp =
       yoneda.map (schemeSiteMap C hS hRA hX f) ≫ e.hom)
-    (hfin : Space.IsFinite C S hS (A.ι ≫ sp)) :
+    (hfin : AlgebraicGeometry.Space.IsFinite C S hS (A.ι ≫ sp)) :
     AlgebraicGeometry.IsFinite
       ((arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA A hAo).ι ≫ f.left) := by
   have hcore := isFinite_yoneda_map_of_range_eq_preimage C S hS
     (restrictionArrowsIsoOfIso G C hS hU hR hP hX p U' g e he hA hB hRA) A sp
-    (BigFppfOver.openSubHom C S hS (schemeSiteObject C hS hRA)
+    (AlgebraicGeometry.BigFppfOver.openSubHom C S hS (schemeSiteObject C hS hRA)
       (arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA A hAo))
     (yoneda.map (schemeSiteMap C hS hRA hX f)) e hsp
     (isOpenImmersion_toScheme_map_openSubHom_arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA
@@ -201,8 +201,8 @@ include he hAo in
 /-- **The source of the restriction of the groupoid scheme is finite on the open subscheme cut
 out by an open subspace on which the source of the restricted realization is finite.** -/
 theorem isFinite_arrowOpens_source
-    (hfin : Space.IsFinite C S hS
-      (A.ι ≫ (GroupoidInAlgebraicSpaces.restrictionSource
+    (hfin : AlgebraicGeometry.Space.IsFinite C S hS
+      (A.ι ≫ (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource
         (G.realization C hS hU hR hP) g).hom)) :
     AlgebraicGeometry.IsFinite
       ((arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA A hAo).ι ≫
@@ -215,8 +215,8 @@ include he hAo in
 /-- **The target of the restriction of the groupoid scheme is finite on the open subscheme cut
 out by an open subspace on which the target of the restricted realization is finite.** -/
 theorem isFinite_arrowOpens_target
-    (hfin : Space.IsFinite C S hS
-      (A.ι ≫ (GroupoidInAlgebraicSpaces.restrictionTarget
+    (hfin : AlgebraicGeometry.Space.IsFinite C S hS
+      (A.ι ≫ (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget
         (G.realization C hS hU hR hP) g).hom)) :
     AlgebraicGeometry.IsFinite
       ((arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA A hAo).ι ≫

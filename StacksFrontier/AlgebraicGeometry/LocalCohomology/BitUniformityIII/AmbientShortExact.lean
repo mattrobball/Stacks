@@ -159,7 +159,7 @@ theorem exact_whiskerRight_thickeningIdealι (n q : ℕ) :
     (blowupScheme I).toRingedSpace
     (ShortComplex.mk (thickeningIdealι I n) (thickeningProj I n)
       (kernel.condition (thickeningProj I n))) (blowupTwist I q)
-    (ShortComplex.shortExact_mk_kernel_ι (thickeningProj I n)).exact
+    (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι (thickeningProj I n)).exact
     (epi_thickeningProj I n)
   exact exact_mk_of_eq (whiskerRight_eq_tensorSheafMap I _ _).symm
     (whiskerRight_eq_tensorSheafMap I _ _).symm hex
@@ -173,7 +173,7 @@ theorem isIso_kernelLift_whiskerRight_thickeningIdealι (n q : ℕ) :
       (whiskerRight_thickeningIdealι_comp_eq_zero I n q)) :=
   @Stacks.Cohomology.CechSpectral.isIso_kernelLift_of_mono_of_exact _ _ _ _ _ _ _ _ _
     (mono_whiskerRight_blowupTwist I (thickeningIdealι I n)
-      (ShortComplex.shortExact_mk_kernel_ι (thickeningProj I n)).mono_f q)
+      (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι (thickeningProj I n)).mono_f q)
     (exact_whiskerRight_thickeningIdealι I n q)
 
 /-- **`ℐ_{Yₙ} ⊗ 𝒪_X(q)` is the kernel of `𝒪_X(q) ⟶ 𝒪_{Yₙ}(q)`.** The whiskered sequence read

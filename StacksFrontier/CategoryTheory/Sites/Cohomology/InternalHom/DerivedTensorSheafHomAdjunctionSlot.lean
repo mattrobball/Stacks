@@ -114,9 +114,10 @@ abstract bifunctor in `StacksFrontier/CategoryTheory/Adjunction/TensorHomDiagona
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.DerivedTensor.RingedSite
 
 namespace AlgebraicGeometry.RingedSite
@@ -125,11 +126,11 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor
+  Stacks.SheafOfModules.monoidalPreadditiveSheafTensor
+  Stacks.SheafOfModules.monoidalClosedSheafTensor
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -220,7 +221,7 @@ def curryTensorHomDiagonal
         (((derivedSheafHomBifunctor X).obj (op M)).obj L) ⟶
       ((derivedSheafHomBifunctor X).obj (op M)).obj
         (((derivedTensorProductFunctor X.O).obj K).obj L) :=
-  Adjunction.tensorHomDiagonal (interfaceDerivedTensorSheafHomAdjunction X M)
+  CategoryTheory.Adjunction.tensorHomDiagonal (interfaceDerivedTensorSheafHomAdjunction X M)
     (DerivedTensorProduct.middleSwapIso X (canonicalDerivedTensorProduct X.O) M K
       (((derivedSheafHomBifunctor X).obj (op M)).obj L)).hom
 
@@ -236,7 +237,7 @@ theorem curryTensorHomDiagonal_mate
             (((derivedSheafHomBifunctor X).obj (op M)).obj L)).hom ≫
         ((derivedTensorProductFunctor X.O).obj K).map
           ((interfaceDerivedTensorSheafHomAdjunction X M).counit.app L) :=
-  Adjunction.tensorHomDiagonal_mate (interfaceDerivedTensorSheafHomAdjunction X M) _
+  CategoryTheory.Adjunction.tensorHomDiagonal_mate (interfaceDerivedTensorSheafHomAdjunction X M) _
 
 /-- **The adjunction equation determines the diagonal built from [Stacks, Tag 08J8].** No other
 morphism of its type satisfies `curryTensorHomDiagonal_mate`.
@@ -258,7 +259,7 @@ theorem eq_curryTensorHomDiagonal
           ((derivedTensorProductFunctor X.O).obj K).map
             ((interfaceDerivedTensorSheafHomAdjunction X M).counit.app L)) :
     φ = curryTensorHomDiagonal X M K L :=
-  Adjunction.eq_tensorHomDiagonal (interfaceDerivedTensorSheafHomAdjunction X M) _ hφ
+  CategoryTheory.Adjunction.eq_tensorHomDiagonal (interfaceDerivedTensorSheafHomAdjunction X M) _ hφ
 
 /-- **The diagonal built from [Stacks, Tag 08J8] is functorial in the target of the internal
 Hom.** It comes from the naturality of the interchange,
@@ -274,7 +275,7 @@ theorem curryTensorHomDiagonal_natural_right
       curryTensorHomDiagonal X M K L ≫
         ((derivedSheafHomBifunctor X).obj (op M)).map
           (((derivedTensorProductFunctor X.O).obj K).map g) :=
-  Adjunction.tensorHomDiagonal_natural_right
+  CategoryTheory.Adjunction.tensorHomDiagonal_natural_right
     (interfaceDerivedTensorSheafHomAdjunction X M) g _ _
     (DerivedTensorProduct.middleSwapIso_hom_naturality_right X
       (canonicalDerivedTensorProduct X.O) M K
@@ -283,3 +284,4 @@ theorem curryTensorHomDiagonal_natural_right
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

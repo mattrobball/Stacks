@@ -99,7 +99,7 @@ No `@[stacks]` attribute appears below; the covering set for Tag 08D4 is placed 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -158,7 +158,7 @@ bounded below right derived functor
 is `R^p F`. -/
 private lemma isLE_obj_single_of_vanishing [R.CommShift ℤ]
     (M : A) (d : ℤ)
-    (hM : ∀ p : ℤ, d < p → IsZero ((F.rightDerivedPlus p).obj M)) (n : ℤ) :
+    (hM : ∀ p : ℤ, d < p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M)) (n : ℤ) :
     (R.obj ((DerivedCategory.singleFunctor A n).obj M)).IsLE (n + d) := by
   obtain ⟨e⟩ := Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus
     F R β hcomp ((DerivedCategory.Plus.singleFunctor A 0).obj M) 0 (by
@@ -371,7 +371,7 @@ private lemma isLE_of_isDerivedLimit {B : Type*} [Category B] [Abelian B]
     [HasExactLimitsOfShape (Discrete ℕ) B]
     [HasProductsOfShape ℕ (DerivedCategory B)]
     (E : ℕᵒᵖ ⥤ DerivedCategory B) (L : DerivedCategory B)
-    (hL : IsDerivedLimit E L) (b : ℤ) (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsLE b) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit E L) (b : ℤ) (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsLE b) :
     L.IsLE (b + 1) := by
   obtain ⟨p, δ, hT⟩ := hL
   have hp := isLE_product (fun n : ℕ ↦ E.obj ⟨n⟩) b hE
@@ -411,7 +411,7 @@ private lemma isLE_obj_of_quasicoherent {B : Type*} [Category* B] [Abelian B]
     [R.IsRightDerivedFunctor α (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
     (N : ℕ)
     (hv : ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-      IsZero ((F.rightDerivedPlus p).obj M))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory X.Modules)
     (hE : ∀ i, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (b : ℤ) (hLE : E.IsLE b) : (R.obj E).IsLE (b + N - 1) := by
@@ -450,7 +450,7 @@ private lemma isLE_obj_of_quasicoherent {B : Type*} [Category* B] [Abelian B]
       (F := F) (RF := R) (α := α) (DerivedLimit.truncGETower X.Modules K) K p
       ⟨δ₀, hp_triangle⟩
     let := hp'
-    have hlim' : IsDerivedLimit (DerivedLimit.truncGETower X.Modules K ⋙ R) (R.obj K) :=
+    have hlim' : CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedLimit.truncGETower X.Modules K ⋙ R) (R.obj K) :=
       ⟨_, δ, hδ⟩
     have hbound (n : ℕ) : (R.obj ((DerivedLimit.truncGETower X.Modules K).obj ⟨n⟩)).IsLE
         (c + ((N : ℤ) - 1)) := by
@@ -513,7 +513,7 @@ theorem isLE_obj_of_isZero {B : Type*} [Category* B] [Abelian B]
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
     (N : ℕ)
     (hRF : ∀ (M : X.Modules), M.IsQuasicoherent → ∀ (p : ℤ), (N : ℤ) ≤ p →
-      IsZero ((F.rightDerivedPlus p).obj M))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -581,7 +581,7 @@ theorem isIso_homology_map_truncGE_of_isZero {B : Type*} [Category* B] [Abelian 
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
     (N : ℕ)
     (hRF : ∀ (M : X.Modules), M.IsQuasicoherent → ∀ (p : ℤ), (N : ℤ) ≤ p →
-      IsZero ((F.rightDerivedPlus p).obj M))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory X.Modules)
     (hE : ∀ j : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)

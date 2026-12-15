@@ -56,7 +56,7 @@ the two squares, which are invertible by Tor independence ([Stacks, Tag 08IB]).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -111,7 +111,7 @@ variable {X' X Y' Y Z' Z : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'
 vertically, each Tor independent, is invertible: it is the vertical pasting of those of the two
 squares. -/
 theorem isIso_twoSquare_of_paste_vert (sqT : IsPullback k f' f l) (sqB : IsPullback l g' g m)
-    (hT : TorIndependent f l) (hB : TorIndependent g m) :
+    (hT : AlgebraicGeometry.TorIndependent f l) (hB : AlgebraicGeometry.TorIndependent g m) :
     IsIso (Stacks.CategoryTheory.BaseChange.twoSquare
       (quasiCoherentDerivedAdjunction (f ≫ g) (isQuasicoherent_homology_derivedPullback' _)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs (f ≫ g)))
@@ -133,8 +133,8 @@ squares of quasi-compact and quasi-separated schemes stacked vertically with `f`
 independent and `g`, `m` Tor independent; here `c`, `c'` are the right adjoints of
 `R(f ≫ g)_*`, `R(f' ≫ g')_*`. -/
 theorem isIso_twistedInverseImagePushforwardBaseChange_of_paste_vert
-    (sqT : IsPullback k f' f l) (sqB : IsPullback l g' g m) (hT : TorIndependent f l)
-    (hB : TorIndependent g m) :
+    (sqT : IsPullback k f' f l) (sqB : IsPullback l g' g m) (hT : AlgebraicGeometry.TorIndependent f l)
+    (hB : AlgebraicGeometry.TorIndependent g m) :
     IsIso (twistedInverseImagePushforwardBaseChange k (f' ≫ g') (f ≫ g) m
       (isQuasicoherent_homology_derivedPushforward_of_qcqs k)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (f ≫ g))
@@ -173,7 +173,7 @@ because its `ξ` is invertible,
 `Stacks.Duality.isIso_twistedInverseImagePushforwardBaseChange_of_paste_vert`. -/
 @[stacks 0ATQ]
 theorem twistedInverseImageBaseChangeMap_paste_vert_app (sqT : IsPullback k f' f l)
-    (sqB : IsPullback l g' g m) (hT : TorIndependent f l) (hB : TorIndependent g m)
+    (sqB : IsPullback l g' g m) (hT : AlgebraicGeometry.TorIndependent f l) (hB : AlgebraicGeometry.TorIndependent g m)
     (K : quasiCoherentDerivedCategory Z) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_paste_vert sqT sqB hT hB
     (twistedInverseImageBaseChangeMap k (f' ≫ g') (f ≫ g) m

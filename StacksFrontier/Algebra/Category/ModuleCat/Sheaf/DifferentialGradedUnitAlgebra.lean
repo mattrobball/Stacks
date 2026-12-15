@@ -46,24 +46,26 @@ nothing else to act. This is the identification `Mod(O, 0) = Comp(O)`.
 * [Stacks Project, Tag 0FRF](https://stacks.math.columbia.edu/tag/0FRF)
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] (Osharp : Sheaf J CommRingCat.{t})
 
 /-- The category of sheaves of `O`-modules has a zero object. -/
 noncomputable instance unitDGAlgebra.hasZeroObject :
-    HasZeroObject (SheafOfModules.{t} (toRingCat J Osharp)) :=
+    HasZeroObject (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
   hasZeroObject_of_hasTerminal_object
 
 /-- The complex `O[0]`: the structure sheaf in degree zero and zero elsewhere. -/
-noncomputable abbrev unitComplex : CochainComplex (SheafOfModules.{t} (toRingCat J Osharp)) ℤ :=
+noncomputable abbrev unitComplex : CochainComplex (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ :=
   (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj (SheafOfModules.unit _)
 
 namespace unitDGAlgebra
@@ -71,31 +73,31 @@ namespace unitDGAlgebra
 variable {Osharp}
 
 /-- Equal morphisms of sheaves of modules act equally on local sections. -/
-private theorem app_apply_congr {X Y : SheafOfModules.{t} (toRingCat J Osharp)}
+private theorem app_apply_congr {X Y : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {f g : X ⟶ Y} (h : f = g) (U : Cᵒᵖ) (x : X.val.obj U) : f.val.app U x = g.val.app U x := by
   rw [h]
 
 /-- The identification of the degree-`i` piece of `O[0]` with `O`, for `i = 0`. -/
 noncomputable abbrev unitXIso {i : ℤ} (h : i = 0) :
-    (unitComplex Osharp).X i ≅ SheafOfModules.unit (toRingCat J Osharp) :=
+    (unitComplex Osharp).X i ≅ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   HomologicalComplex.singleObjXIsoOfEq (ComplexShape.up ℤ) 0
-    (SheafOfModules.unit (toRingCat J Osharp)) i h
+    (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) i h
 
 /-- A degree-zero local section of `O[0]`, read as a local section of `O`. -/
 noncomputable def toScalar {i : ℤ} (h : i = 0) (U : Cᵒᵖ) :
-    ((unitComplex Osharp).X i).val.obj U →ₗ[(toRingCat J Osharp).obj.obj U]
-      (toRingCat J Osharp).obj.obj U :=
+    ((unitComplex Osharp).X i).val.obj U →ₗ[(CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U]
+      (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U :=
   ((unitXIso h).hom.val.app U).hom
 
 /-- A local section of `O`, read as a degree-zero local section of `O[0]`. -/
 noncomputable def ofScalar {i : ℤ} (h : i = 0) (U : Cᵒᵖ) :
-    (toRingCat J Osharp).obj.obj U →ₗ[(toRingCat J Osharp).obj.obj U]
+    (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U →ₗ[(CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U]
       ((unitComplex Osharp).X i).val.obj U :=
   ((unitXIso h).inv.val.app U).hom
 
 /-- Reading a local section of `O` into degree zero of `O[0]` and back is the identity. -/
 @[simp] theorem toScalar_ofScalar {i : ℤ} (h : i = 0) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) : toScalar h U (ofScalar h U r) = r :=
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) : toScalar h U (ofScalar h U r) = r :=
   app_apply_congr (unitXIso (Osharp := Osharp) h).inv_hom_id U r
 
 /-- Reading a degree-zero local section of `O[0]` as a section of `O` and back is the identity. -/
@@ -107,14 +109,14 @@ noncomputable def ofScalar {i : ℤ} (h : i = 0) (U : Cᵒᵖ) :
 theorem toScalar_naturality {i : ℤ} (h : i = 0) {U V : Cᵒᵖ} (f : U ⟶ V)
     (x : ((unitComplex Osharp).X i).val.obj U) :
     toScalar h V (Stacks.sectionRestrict ((unitComplex Osharp).X i).val f x) =
-      (toRingCat J Osharp).obj.map f (toScalar h U x) :=
+      (CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f (toScalar h U x) :=
   PresheafOfModules.naturality_apply (unitXIso (Osharp := Osharp) h).hom.val f x
 
 /-- `ofScalar` commutes with restriction of local sections. -/
 theorem ofScalar_naturality {i : ℤ} (h : i = 0) {U V : Cᵒᵖ} (f : U ⟶ V)
-    (r : (toRingCat J Osharp).obj.obj U) :
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :
     Stacks.sectionRestrict ((unitComplex Osharp).X i).val f (ofScalar h U r) =
-      ofScalar h V ((toRingCat J Osharp).obj.map f r) :=
+      ofScalar h V ((CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f r) :=
   (PresheafOfModules.naturality_apply (unitXIso (Osharp := Osharp) h).inv.val f r).symm
 
 /-- Reading a degree-zero local section of `O[0]` as a section of `O` and back into a possibly
@@ -145,7 +147,7 @@ theorem toScalar_congr {i i' : ℤ} (h : i = 0) (h' : i' = 0) (U : Cᵒᵖ)
 /-- A local section of `O` read into two indices `i = 0` and `i' = 0` of `O[0]` gives
 heterogeneously equal sections. -/
 theorem ofScalar_heq {i i' : ℤ} (h : i = 0) (h' : i' = 0) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) : HEq (ofScalar h U r) (ofScalar h' U r) := by
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) : HEq (ofScalar h U r) (ofScalar h' U r) := by
   subst h h'
   rfl
 
@@ -153,7 +155,7 @@ theorem ofScalar_heq {i i' : ℤ} (h : i = 0) (h' : i' = 0) (U : Cᵒᵖ)
 theorem eq_zero {i : ℤ} (h : i ≠ 0) (U : Cᵒᵖ) (x : ((unitComplex Osharp).X i).val.obj U) :
     x = 0 := by
   have hz := HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0
-    (SheafOfModules.unit (toRingCat J Osharp)) i h
+    (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) i h
   have e : 𝟙 ((unitComplex Osharp).X i) = 0 := hz.eq_of_src _ _
   exact app_apply_congr e U x
 
@@ -194,7 +196,7 @@ open unitDGAlgebra in
 /-- **The sheaf of differential graded algebras `(O, 0)`**: the structure sheaf in degree zero,
 zero in every other degree, with zero differential and the multiplication of `O`. A right
 differential graded module over it is a cochain complex of `O`-modules. -/
-noncomputable abbrev unitDGAlgebra : DifferentialGradedAlgebra.{t, t} (toRingCat J Osharp) where
+noncomputable abbrev unitDGAlgebra : DifferentialGradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   complex := unitComplex Osharp
   mul n i :=
     { app U := mulApp n i U
@@ -282,7 +284,7 @@ theorem mul_app (n i : ℤ) (U : Cᵒᵖ) (x : ((unitComplex Osharp).X n).val.ob
 
 /-- The degree-zero piece of `(O, 0)` is `O`. -/
 noncomputable def pieceZeroIso :
-    (unitDGAlgebra Osharp).complex.X 0 ≅ SheafOfModules.unit (toRingCat J Osharp) :=
+    (unitDGAlgebra Osharp).complex.X 0 ≅ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   HomologicalComplex.singleObjXSelf _ 0 _
 
 /-- Every piece of `(O, 0)` in a nonzero degree is zero. -/
@@ -404,7 +406,7 @@ instance toCochainComplex_unit_full : (toCochainComplex.{t, t, m} (unitDGAlgebra
 
 /-- The action of `(O, 0)` on a cochain complex of `O`-modules: scalar multiplication in degree
 zero. -/
-noncomputable def ofComplexMulApp (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ)
+noncomputable def ofComplexMulApp (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ)
     (n i : ℤ) (U : Cᵒᵖ) :
     (K.X n).val.obj U →+ ((unitComplex Osharp).X i).val.obj U →+ (K.X (n + i)).val.obj U :=
   if h : i = 0 then
@@ -415,7 +417,7 @@ noncomputable def ofComplexMulApp (K : CochainComplex (SheafOfModules.{m} (toRin
   else 0
 
 /-- In degree zero, `ofComplexMulApp` is scalar multiplication by the section of `O`. -/
-theorem ofComplexMulApp_of (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ)
+theorem ofComplexMulApp_of (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ)
     {n i : ℤ} (h : i = 0) (U : Cᵒᵖ) (x : (K.X n).val.obj U)
     (y : ((unitComplex Osharp).X i).val.obj U) :
     ofComplexMulApp K n i U x y = castHom K.X (show n = n + i by omega) U (toScalar h U y • x) := by
@@ -423,7 +425,7 @@ theorem ofComplexMulApp_of (K : CochainComplex (SheafOfModules.{m} (toRingCat J 
   rfl
 
 /-- In a nonzero degree, `ofComplexMulApp` is zero. -/
-theorem ofComplexMulApp_of_ne (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ)
+theorem ofComplexMulApp_of_ne (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ)
     {n i : ℤ} (h : i ≠ 0) (U : Cᵒᵖ) (x : (K.X n).val.obj U)
     (y : ((unitComplex Osharp).X i).val.obj U) : ofComplexMulApp K n i U x y = 0 := by
   rw [ofComplexMulApp, dite_eq_right h]
@@ -431,8 +433,8 @@ theorem ofComplexMulApp_of_ne (K : CochainComplex (SheafOfModules.{m} (toRingCat
 
 /-- `ofComplexMulApp` is `O`-linear in its first argument. -/
 theorem ofComplexMulApp_smul_left
-    (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ) (n i : ℤ) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) (x : (K.X n).val.obj U)
+    (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ) (n i : ℤ) (U : Cᵒᵖ)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (x : (K.X n).val.obj U)
     (y : ((unitComplex Osharp).X i).val.obj U) :
     ofComplexMulApp K n i U (r • x) y = r • ofComplexMulApp K n i U x y := by
   by_cases h : i = 0
@@ -441,8 +443,8 @@ theorem ofComplexMulApp_smul_left
 
 /-- `ofComplexMulApp` is `O`-linear in its second argument. -/
 theorem ofComplexMulApp_smul_right
-    (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ) (n i : ℤ) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) (x : (K.X n).val.obj U)
+    (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ) (n i : ℤ) (U : Cᵒᵖ)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (x : (K.X n).val.obj U)
     (y : ((unitComplex Osharp).X i).val.obj U) :
     ofComplexMulApp K n i U x (r • y) = r • ofComplexMulApp K n i U x y := by
   by_cases h : i = 0
@@ -452,7 +454,7 @@ theorem ofComplexMulApp_smul_right
 
 /-- `ofComplexMulApp` commutes with restriction of local sections. -/
 theorem ofComplexMulApp_naturality
-    (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ) (n i : ℤ) {U V : Cᵒᵖ}
+    (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ) (n i : ℤ) {U V : Cᵒᵖ}
     (f : U ⟶ V) (x : (K.X n).val.obj U) (y : ((unitComplex Osharp).X i).val.obj U) :
     Stacks.sectionRestrict (K.X (n + i)).val f (ofComplexMulApp K n i U x y) =
       ofComplexMulApp K n i V (Stacks.sectionRestrict (K.X n).val f x)
@@ -465,7 +467,7 @@ theorem ofComplexMulApp_naturality
 
 /-- **A cochain complex of `O`-modules, regarded as a right differential graded
 `(O, 0)`-module**: a local section `r` of `O` in degree zero acts by scalar multiplication. -/
-noncomputable def ofComplex (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ) :
+noncomputable def ofComplex (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ) :
     DifferentialGradedModule.{t, t, m} (unitDGAlgebra Osharp) where
   complex := K
   mul n i :=
@@ -512,19 +514,19 @@ noncomputable def ofComplex (K : CochainComplex (SheafOfModules.{m} (toRingCat J
 
 /-- The underlying complex of `ofComplex K` is `K`. -/
 @[simp] theorem ofComplex_complex
-    (K : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ) :
+    (K : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ) :
     (ofComplex K).complex = K := rfl
 
 /-- A morphism of cochain complexes, regarded as a morphism between the two right differential
 graded `(O, 0)`-modules. -/
-noncomputable def ofComplexMap {K L : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ}
+noncomputable def ofComplexMap {K L : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ}
     (φ : K ⟶ L) : ofComplex K ⟶ ofComplex L :=
   homMk φ
 
 /-- **Cochain complexes of `O`-modules, regarded as right differential graded
 `(O, 0)`-modules.** -/
 noncomputable def ofComplexFunctor :
-    CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ ⥤
+    CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ ⥤
       DifferentialGradedModule.{t, t, m} (unitDGAlgebra Osharp) where
   obj := ofComplex
   map := ofComplexMap
@@ -546,7 +548,7 @@ variable {Osharp}
 regarded as a right differential graded `(O, 0)`-module. Its flatness as a graded
 `(O, 0)`-module and its K-flatness are flatness as a graded `O`-module and K-flatness as a
 complex of `O`-modules. -/
-noncomputable abbrev toUnitModule (B : DifferentialGradedAlgebra.{t, t} (toRingCat J Osharp)) :
+noncomputable abbrev toUnitModule (B : DifferentialGradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     DifferentialGradedModule.{t, t, t} (unitDGAlgebra Osharp) :=
   DifferentialGradedModule.ofComplex B.complex
 
@@ -555,3 +557,4 @@ end DifferentialGradedAlgebra
 end SheafOfModules
 
 end
+end Stacks

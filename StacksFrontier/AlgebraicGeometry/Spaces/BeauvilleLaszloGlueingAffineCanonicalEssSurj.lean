@@ -78,9 +78,10 @@ isomorphisms as local hypotheses and compares only those.
 * [Stacks Project, Tag 0F9N](https://stacks.math.columbia.edu/tag/0F9N)
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ v₁
 
@@ -93,7 +94,7 @@ of `Spec A` over `Spec R` along `Spec R₂ ⟶ Spec R` is identified with `Spec 
 then the identification is the canonical one
 (`AlgebraicGeometry.BigFppfOver.pullbackSpecOverIso`) for a pushout square of rings completing
 `φ` and `ρ`. -/
-private theorem exists_isPushout_of_pullbackIso (B : BigFppfSite.{u})
+private theorem exists_isPushout_of_pullbackIso (B : AlgebraicGeometry.BigFppfSite.{u})
     {R A R₂ A₂ : CommRingCat.{u}}
     (hX : B.Contains (Spec R)) (hA : B.Contains (Spec A))
     (hX₂ : B.Contains (Spec R₂)) (hA₂ : B.Contains (Spec A₂))
@@ -102,7 +103,7 @@ private theorem exists_isPushout_of_pullbackIso (B : BigFppfSite.{u})
           (specOver B hX hA φ) ≅ specOver B hX₂ hA₂ φ₂) :
     ∃ (ψ : A ⟶ A₂) (hpo : IsPushout φ ρ ψ φ₂),
       pullbackSpecOverIso B hX hA hX₂ hA₂ φ ρ φ₂ ψ hpo = e := by
-  let i : B.obj hA₂ ≅ pullback (ObjectProperty.homMk (Spec.map φ) : B.obj hA ⟶ B.obj hX)
+  let i : B.obj hA₂ ≅ Limits.pullback (ObjectProperty.homMk (Spec.map φ) : B.obj hA ⟶ B.obj hX)
       (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX) :=
     { hom := e.inv.left
       inv := e.hom.left
@@ -223,34 +224,34 @@ private theorem yoneda_hom_ext {C : Type u₁} [Category.{v₁} C] {X : C} {F : 
   exact hab
 
 /-- **Restriction along a composite depends only on the composite.** -/
-private theorem relocalizeRestrict_iter_eq (B : BigFppfSite.{u})
+private theorem relocalizeRestrict_iter_eq (B : AlgebraicGeometry.BigFppfSite.{u})
     {S M₁ M₂ T : Scheme.{u}} (hS : B.Contains S) (hM₁ : B.Contains M₁)
     (hM₂ : B.Contains M₂) (hT : B.Contains T)
     (a₁ : B.obj hS ⟶ B.obj hM₁) (b₁ : B.obj hM₁ ⟶ B.obj hT)
     (a₂ : B.obj hS ⟶ B.obj hM₂) (b₂ : B.obj hM₂ ⟶ B.obj hT)
-    (hbase : a₁ ≫ b₁ = a₂ ≫ b₂) (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizeRestrict a₁).obj ((OverShriek.relocalizeRestrict b₁).obj F) =
-      (OverShriek.relocalizeRestrict a₂).obj ((OverShriek.relocalizeRestrict b₂).obj F) := by
+    (hbase : a₁ ≫ b₁ = a₂ ≫ b₂) (F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
+    (CategoryTheory.OverShriek.relocalizeRestrict a₁).obj ((CategoryTheory.OverShriek.relocalizeRestrict b₁).obj F) =
+      (CategoryTheory.OverShriek.relocalizeRestrict a₂).obj ((CategoryTheory.OverShriek.relocalizeRestrict b₂).obj F) := by
   change (Over.map a₁ ⋙ Over.map b₁).op ⋙ F = (Over.map a₂ ⋙ Over.map b₂).op ⋙ F
   rw [← Over.mapComp_eq, ← Over.mapComp_eq, hbase]
 
 /-- The effect on a section of the cast identifying two iterated restrictions along morphisms
 with equal composite: it does not change the underlying morphism of schemes. The morphism of
 presheaves preceding the cast is kept abstract, so that no large term has to be unfolded. -/
-private theorem comp_eqToHom_iter_app_left (B : BigFppfSite.{u})
+private theorem comp_eqToHom_iter_app_left (B : AlgebraicGeometry.BigFppfSite.{u})
     {S M₁ M₂ T : Scheme.{u}} (hS : B.Contains S) (hM₁ : B.Contains M₁)
     (hM₂ : B.Contains M₂) (hT : B.Contains T)
     (a₁ : B.obj hS ⟶ B.obj hM₁) (b₁ : B.obj hM₁ ⟶ B.obj hT)
     (a₂ : B.obj hS ⟶ B.obj hM₂) (b₂ : B.obj hM₂ ⟶ B.obj hT)
-    (V : BigFppfOver B T hT) (W : BigFppfOver B S hS)
+    (V : AlgebraicGeometry.BigFppfOver B T hT) (W : AlgebraicGeometry.BigFppfOver B S hS)
     (hW : (W.hom ≫ a₁) ≫ b₁ = (W.hom ≫ a₂) ≫ b₂)
-    (h : (OverShriek.relocalizeRestrict a₁).obj
-          ((OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V)) =
-        (OverShriek.relocalizeRestrict a₂).obj
-          ((OverShriek.relocalizeRestrict b₂).obj (yoneda.obj V)))
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (a : F ⟶ (OverShriek.relocalizeRestrict a₁).obj
-      ((OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V)))
+    (h : (CategoryTheory.OverShriek.relocalizeRestrict a₁).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V)) =
+        (CategoryTheory.OverShriek.relocalizeRestrict a₂).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict b₂).obj (yoneda.obj V)))
+    (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (a : F ⟶ (CategoryTheory.OverShriek.relocalizeRestrict a₁).obj
+      ((CategoryTheory.OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V)))
     (t : F.obj (Opposite.op W)) :
     (((a ≫ eqToHom h).app (Opposite.op W)) t).left = ((a.app (Opposite.op W)) t).left := by
   rw [NatTrans.comp_app_apply, eqToHom_app]
@@ -259,7 +260,7 @@ private theorem comp_eqToHom_iter_app_left (B : BigFppfSite.{u})
 /-- **The ring map underlying a single base-change identification.** Transporting the identity
 section of `Spec A₂` back through the canonical base-change isomorphism attached to a pushout
 square of rings gives the morphism of schemes `Spec.map ψ`. -/
-private theorem relocalizeRestrictSpecOverIso_section_one (B : BigFppfSite.{u})
+private theorem relocalizeRestrictSpecOverIso_section_one (B : AlgebraicGeometry.BigFppfSite.{u})
     {R A R₂ A₂ : CommRingCat.{u}}
     (hX : B.Contains (Spec R)) (hA : B.Contains (Spec A))
     (hX₂ : B.Contains (Spec R₂)) (hA₂ : B.Contains (Spec A₂))
@@ -271,13 +272,13 @@ private theorem relocalizeRestrictSpecOverIso_section_one (B : BigFppfSite.{u})
       Spec.map ψ := by
   have hinv : (relocalizeRestrictSpecOverIso B hX hA hX₂ hA₂ φ ρ φ₂ ψ hpo).inv =
       yoneda.map (pullbackSpecOverIso B hX hA hX₂ hA₂ φ ρ φ₂ ψ hpo).inv ≫
-        (OverShriek.restrictYonedaIso
+        (CategoryTheory.OverShriek.restrictYonedaIso
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX)
           (specOver B hX hA φ)).hom := rfl
   rw [hinv]
   simp only [NatTrans.comp_app_apply, yoneda_map_app, ConcreteCategory.hom_ofHom,
     TypeCat.Fun.coe_mk, Category.id_comp]
-  rw [OverShriek.restrictYonedaIso_hom_app_left]
+  rw [CategoryTheory.OverShriek.restrictYonedaIso_hom_app_left]
   exact (B.inclusion.map_comp _ _).trans
     (toScheme_map_pullbackSpecOverIso_inv_fst B hX hA hX₂ hA₂ φ ρ φ₂ ψ hpo)
 
@@ -290,31 +291,31 @@ the identity section of `Spec A₂` to `Spec.map ψ`.
 The identification is an argument rather than a result, so that a consumer works with its own
 local isomorphism throughout and never mentions
 `AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso`. -/
-private theorem exists_isPushout_section_of_iso (B : BigFppfSite.{u})
+private theorem exists_isPushout_section_of_iso (B : AlgebraicGeometry.BigFppfSite.{u})
     {R A R₂ A₂ : CommRingCat.{u}}
     (hX : B.Contains (Spec R)) (hA : B.Contains (Spec A))
     (hX₂ : B.Contains (Spec R₂)) (hA₂ : B.Contains (Spec A₂))
     (φ : R ⟶ A) (ρ : R ⟶ R₂) (φ₂ : R₂ ⟶ A₂)
-    (K : (OverShriek.relocalizeRestrict
+    (K : (CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX)).obj
           (yoneda.obj (specOver B hX hA φ)) ≅ yoneda.obj (specOver B hX₂ hA₂ φ₂)) :
     ∃ ψ : A ⟶ A₂, IsPushout φ ρ ψ φ₂ ∧
       B.inclusion.map ((K.inv.app (Opposite.op (specOver B hX₂ hA₂ φ₂)))
         (𝟙 (specOver B hX₂ hA₂ φ₂))).left = Spec.map ψ := by
   obtain ⟨ψ, hpo, hpso⟩ := exists_isPushout_of_pullbackIso B hX hA hX₂ hA₂ φ ρ φ₂
-    (yoneda.preimageIso ((OverShriek.restrictYonedaIso
+    (yoneda.preimageIso ((CategoryTheory.OverShriek.restrictYonedaIso
       (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX)
       (specOver B hX hA φ)) ≪≫ K))
   refine ⟨ψ, hpo, ?_⟩
   have hmap : yoneda.mapIso (pullbackSpecOverIso B hX hA hX₂ hA₂ φ ρ φ₂ ψ hpo) =
-      (OverShriek.restrictYonedaIso
+      (CategoryTheory.OverShriek.restrictYonedaIso
         (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX)
         (specOver B hX hA φ)) ≪≫ K := by
     rw [hpso]
     exact Iso.ext (yoneda.map_preimage _)
   have hK : relocalizeRestrictSpecOverIso B hX hA hX₂ hA₂ φ ρ φ₂ ψ hpo = K := by
     apply Iso.ext
-    change ((OverShriek.restrictYonedaIso
+    change ((CategoryTheory.OverShriek.restrictYonedaIso
         (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX)
         (specOver B hX hA φ)).symm ≪≫
       yoneda.mapIso (pullbackSpecOverIso B hX hA hX₂ hA₂ φ ρ φ₂ ψ hpo)).hom = K.hom
@@ -328,13 +329,13 @@ private theorem exists_isPushout_section_of_iso (B : BigFppfSite.{u})
 /-- **Existence form of `BeauvilleLaszlo.Space.relocalizeRestrictSpecOverIso_section_one`.**
 A pushout square of rings yields a base-change identification, as data, together with the
 morphism of schemes it induces on the identity section. -/
-private theorem exists_relocIso_section_one (B : BigFppfSite.{u})
+private theorem exists_relocIso_section_one (B : AlgebraicGeometry.BigFppfSite.{u})
     {R A R₂ A₂ : CommRingCat.{u}}
     (hX : B.Contains (Spec R)) (hA : B.Contains (Spec A))
     (hX₂ : B.Contains (Spec R₂)) (hA₂ : B.Contains (Spec A₂))
     (φ : R ⟶ A) (ρ : R ⟶ R₂) (φ₂ : R₂ ⟶ A₂) (ψ : A ⟶ A₂)
     (hpo : IsPushout φ ρ ψ φ₂) :
-    ∃ I : (OverShriek.relocalizeRestrict
+    ∃ I : (CategoryTheory.OverShriek.relocalizeRestrict
         (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX)).obj
         (yoneda.obj (specOver B hX hA φ)) ≅ yoneda.obj (specOver B hX₂ hA₂ φ₂),
       B.inclusion.map ((I.inv.app (Opposite.op (specOver B hX₂ hA₂ φ₂)))
@@ -344,13 +345,13 @@ private theorem exists_relocIso_section_one (B : BigFppfSite.{u})
 
 /-- **Composing two base-change identifications on the identity section.** All four presheaves
 are variables here, which is what keeps the comparison cheap. -/
-private theorem section_comp (B : BigFppfSite.{u})
+private theorem section_comp (B : AlgebraicGeometry.BigFppfSite.{u})
     {S M T : Scheme.{u}} (hS : B.Contains S) (hM : B.Contains M) (hT : B.Contains T)
     (a : B.obj hS ⟶ B.obj hM) (b : B.obj hM ⟶ B.obj hT)
-    (V : BigFppfOver B T hT) (V₁ : BigFppfOver B M hM) (W : BigFppfOver B S hS)
-    (I : (OverShriek.relocalizeRestrict b).obj (yoneda.obj V) ≅ yoneda.obj V₁)
-    (J : (OverShriek.relocalizeRestrict a).obj (yoneda.obj V₁) ≅ yoneda.obj W) :
-    B.inclusion.map (((J.inv ≫ (OverShriek.relocalizeRestrict a).map I.inv).app
+    (V : AlgebraicGeometry.BigFppfOver B T hT) (V₁ : AlgebraicGeometry.BigFppfOver B M hM) (W : AlgebraicGeometry.BigFppfOver B S hS)
+    (I : (CategoryTheory.OverShriek.relocalizeRestrict b).obj (yoneda.obj V) ≅ yoneda.obj V₁)
+    (J : (CategoryTheory.OverShriek.relocalizeRestrict a).obj (yoneda.obj V₁) ≅ yoneda.obj W) :
+    B.inclusion.map (((J.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict a).map I.inv).app
           (Opposite.op W)) (𝟙 W)).left =
       B.inclusion.map ((J.inv.app (Opposite.op W)) (𝟙 W)).left ≫
         B.inclusion.map ((I.inv.app (Opposite.op V₁)) (𝟙 V₁)).left := by
@@ -360,8 +361,8 @@ private theorem section_comp (B : BigFppfSite.{u})
     Functor.op_obj, Opposite.unop_op, yoneda_obj_map, Quiver.Hom.unop_op,
     ConcreteCategory.hom_ofHom, TypeCat.Fun.coe_mk, Category.comp_id] at hnat ⊢
   have hobj : ∀ (t : (Over.map a).obj W ⟶ V₁)
-      (x : ((OverShriek.relocalizeRestrict b).obj (yoneda.obj V)).obj (Opposite.op V₁)),
-      (((OverShriek.relocalizeRestrict b).obj (yoneda.obj V)).map (Quiver.Hom.op t)) x =
+      (x : ((CategoryTheory.OverShriek.relocalizeRestrict b).obj (yoneda.obj V)).obj (Opposite.op V₁)),
+      (((CategoryTheory.OverShriek.relocalizeRestrict b).obj (yoneda.obj V)).map (Quiver.Hom.op t)) x =
         (Over.map b).map t ≫ x := fun _ _ => rfl
   rw [hnat, hobj]
   simp only [Over.comp_left, Over.map_map_left, Functor.map_comp]
@@ -370,7 +371,7 @@ private theorem section_comp (B : BigFppfSite.{u})
 identity section of `Spec A₃` back through the two canonical base-change isomorphisms of
 `AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso` for the pushout squares `P` and
 `Q` yields the morphism of schemes `Spec (ψ ≫ χ)`. -/
-private theorem relocalizeRestrictSpecOverIso_section_left (B : BigFppfSite.{u})
+private theorem relocalizeRestrictSpecOverIso_section_left (B : AlgebraicGeometry.BigFppfSite.{u})
     {R A R₂ A₂ R₃ A₃ : CommRingCat.{u}}
     (hX : B.Contains (Spec R)) (hA : B.Contains (Spec A))
     (hX₂ : B.Contains (Spec R₂)) (hA₂ : B.Contains (Spec A₂))
@@ -380,7 +381,7 @@ private theorem relocalizeRestrictSpecOverIso_section_left (B : BigFppfSite.{u})
     (P : IsPushout φ ρ ψ φ₂) (Q : IsPushout φ₂ σ χ φ₃) :
     B.inclusion.map
       (((relocalizeRestrictSpecOverIso B hX₂ hA₂ hX₃ hA₃ φ₂ σ φ₃ χ Q).inv ≫
-            (OverShriek.relocalizeRestrict
+            (CategoryTheory.OverShriek.relocalizeRestrict
               (ObjectProperty.homMk (Spec.map σ) : B.obj hX₃ ⟶ B.obj hX₂)).map
             (relocalizeRestrictSpecOverIso B hX hA hX₂ hA₂ φ ρ φ₂ ψ P).inv).app
           (Opposite.op (specOver B hX₃ hA₃ φ₃)) (𝟙 (specOver B hX₃ hA₃ φ₃))).left =
@@ -394,7 +395,7 @@ private theorem relocalizeRestrictSpecOverIso_section_left (B : BigFppfSite.{u})
 The two base-change isomorphisms are returned as data, so that a consumer obtains them as
 local hypotheses and never mentions
 `AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso` itself. -/
-private theorem exists_relocIso_pair (B : BigFppfSite.{u})
+private theorem exists_relocIso_pair (B : AlgebraicGeometry.BigFppfSite.{u})
     {R A R₂ A₂ R₃ A₃ : CommRingCat.{u}}
     (hX : B.Contains (Spec R)) (hA : B.Contains (Spec A))
     (hX₂ : B.Contains (Spec R₂)) (hA₂ : B.Contains (Spec A₂))
@@ -402,14 +403,14 @@ private theorem exists_relocIso_pair (B : BigFppfSite.{u})
     (φ : R ⟶ A) (ρ : R ⟶ R₂) (σ : R₂ ⟶ R₃) (φ₂ : R₂ ⟶ A₂) (φ₃ : R₃ ⟶ A₃)
     (ψ : A ⟶ A₂) (χ : A₂ ⟶ A₃)
     (P : IsPushout φ ρ ψ φ₂) (Q : IsPushout φ₂ σ χ φ₃) :
-    ∃ (I : (OverShriek.relocalizeRestrict
+    ∃ (I : (CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map ρ) : B.obj hX₂ ⟶ B.obj hX)).obj
             (yoneda.obj (specOver B hX hA φ)) ≅ yoneda.obj (specOver B hX₂ hA₂ φ₂))
-      (J : (OverShriek.relocalizeRestrict
+      (J : (CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map σ) : B.obj hX₃ ⟶ B.obj hX₂)).obj
             (yoneda.obj (specOver B hX₂ hA₂ φ₂)) ≅ yoneda.obj (specOver B hX₃ hA₃ φ₃)),
-      (BigFppfOver.toScheme B (Spec R) hX).map
-          ((J.inv ≫ (OverShriek.relocalizeRestrict
+      (toScheme B (Spec R) hX).map
+          ((J.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict
               (ObjectProperty.homMk (Spec.map σ) : B.obj hX₃ ⟶ B.obj hX₂)).map I.inv).app
             (Opposite.op (specOver B hX₃ hA₃ φ₃)) (𝟙 (specOver B hX₃ hA₃ φ₃))) =
         Spec.map (ψ ≫ χ) :=
@@ -423,12 +424,12 @@ the canonical cast.** Stated and proved with the four morphisms of the square as
 cast's two sides are definitionally comparable only through the morphisms of the square, so
 with those abstract the comparison is immediate, where with `AlgebraicGeometry.Spec.map`s
 substituted it is not. -/
-private theorem squareBaseChangeIso_hom_app (B : BigFppfSite.{u})
+private theorem squareBaseChangeIso_hom_app (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
     (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
-    (hcomm : gU ≫ jU = gX' ≫ jX') (Y : AlgebraicSpaces B X hX)
+    (hcomm : gU ≫ jU = gX' ≫ jX') (Y : AlgebraicGeometry.AlgebraicSpaces B X hX)
     (h : (baseChange B U' U hU' hU gU).obj ((baseChange B U X hU hX jU).obj Y) =
       (baseChange B U' X' hU' hX' gX').obj ((baseChange B X' X hX' hX jX').obj Y)) :
     (squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).hom.app Y =
@@ -445,31 +446,31 @@ private theorem squareBaseChangeIso_hom_app (B : BigFppfSite.{u})
 /-- **The comparison isomorphism of the square does not change the underlying morphism of a
 section.** Again with the four morphisms of the square as variables. This is the only fact about
 `BeauvilleLaszlo.Space.squareBaseChangeIso` that the outer square of a glueing triple needs. -/
-private theorem squareBaseChangeIso_section_left (B : BigFppfSite.{u})
+private theorem squareBaseChangeIso_section_left (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
     (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
-    (T : BigFppfOver B X hX) (W : BigFppfOver B U' hU')
-    (u : yoneda.obj W ⟶ (OverShriek.relocalizeRestrict gX').obj
-      ((OverShriek.relocalizeRestrict jX').obj (yoneda.obj T))) :
+    (T : AlgebraicGeometry.BigFppfOver B X hX) (W : AlgebraicGeometry.BigFppfOver B U' hU')
+    (u : yoneda.obj W ⟶ (CategoryTheory.OverShriek.relocalizeRestrict gX').obj
+      ((CategoryTheory.OverShriek.relocalizeRestrict jX').obj (yoneda.obj T))) :
     B.inclusion.map (((u ≫ ((squareBaseChangeIso B U' U X' X hU' hU hX' hX
-              gU gX' jU jX' hcomm).inv.app (schemeSpace T)).hom).app
+              gU gX' jU jX' hcomm).inv.app (AlgebraicGeometry.schemeSpace T)).hom).app
           (Opposite.op W)) (𝟙 W)).left =
       B.inclusion.map ((u.app (Opposite.op W)) (𝟙 W)).left := by
   have hobj : (baseChange B U' U hU' hU gU).obj ((baseChange B U X hU hX jU).obj
-        (schemeSpace T)) =
+        (AlgebraicGeometry.schemeSpace T)) =
       (baseChange B U' X' hU' hX' gX').obj ((baseChange B X' X hX' hX jX').obj
-        (schemeSpace T)) :=
-    congrArg (fun k => (baseChange B U' X hU' hX k).obj (schemeSpace T)) hcomm
+        (AlgebraicGeometry.schemeSpace T)) :=
+    congrArg (fun k => (baseChange B U' X hU' hX k).obj (AlgebraicGeometry.schemeSpace T)) hcomm
   have hinv : (squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).inv.app
-      (schemeSpace T) = eqToHom hobj.symm := by
+      (AlgebraicGeometry.schemeSpace T) = eqToHom hobj.symm := by
     refine eq_eqToHom_symm hobj _ ?_
     rw [← squareBaseChangeIso_hom_app B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm
-      (schemeSpace T) hobj]
+      (AlgebraicGeometry.schemeSpace T) hobj]
     exact (squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX'
-      hcomm).hom_inv_id_app (schemeSpace T)
+      hcomm).hom_inv_id_app (AlgebraicGeometry.schemeSpace T)
   rw [hinv, fullSubcategory_eqToHom_hom hobj.symm]
   exact congrArg (fun t => B.inclusion.map t)
     (comp_eqToHom_iter_app_left B hU' hX' hU hX gX' jX' gU jU T W
@@ -483,32 +484,32 @@ intermediate bases `M₁` and `M₂`, with `yoneda.obj W` over `S`; suppose a co
 isomorphism `c` of the two double restrictions does not change the underlying morphism of a
 section over `W`, and suppose the two chains carry the identity section of `W` to the same
 morphism of schemes. Then the two chains agree up to `c`. -/
-private theorem square_of_section_left (B : BigFppfSite.{u})
+private theorem square_of_section_left (B : AlgebraicGeometry.BigFppfSite.{u})
     {S M₁ M₂ T : Scheme.{u}} (hS : B.Contains S) (hM₁ : B.Contains M₁)
     (hM₂ : B.Contains M₂) (hT : B.Contains T)
     (a₁ : B.obj hS ⟶ B.obj hM₁) (b₁ : B.obj hM₁ ⟶ B.obj hT)
     (a₂ : B.obj hS ⟶ B.obj hM₂) (b₂ : B.obj hM₂ ⟶ B.obj hT)
-    (V : BigFppfOver B T hT) (W : BigFppfOver B S hS)
-    {G₁ : (BigFppfOver B M₁ hM₁)ᵒᵖ ⥤ Type u} {G₂ : (BigFppfOver B M₂ hM₂)ᵒᵖ ⥤ Type u}
-    (I₁ : (OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V) ≅ G₁)
-    (I₂ : (OverShriek.relocalizeRestrict b₂).obj (yoneda.obj V) ≅ G₂)
-    (I₃ : (OverShriek.relocalizeRestrict a₁).obj G₁ ≅ yoneda.obj W)
-    (I₄ : (OverShriek.relocalizeRestrict a₂).obj G₂ ≅ yoneda.obj W)
-    (c : (OverShriek.relocalizeRestrict a₁).obj
-          ((OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V)) ≅
-      (OverShriek.relocalizeRestrict a₂).obj
-          ((OverShriek.relocalizeRestrict b₂).obj (yoneda.obj V)))
-    (hsec : ((I₃.inv ≫ (OverShriek.relocalizeRestrict a₁).map I₁.inv).app
+    (V : AlgebraicGeometry.BigFppfOver B T hT) (W : AlgebraicGeometry.BigFppfOver B S hS)
+    {G₁ : (AlgebraicGeometry.BigFppfOver B M₁ hM₁)ᵒᵖ ⥤ Type u} {G₂ : (AlgebraicGeometry.BigFppfOver B M₂ hM₂)ᵒᵖ ⥤ Type u}
+    (I₁ : (CategoryTheory.OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V) ≅ G₁)
+    (I₂ : (CategoryTheory.OverShriek.relocalizeRestrict b₂).obj (yoneda.obj V) ≅ G₂)
+    (I₃ : (CategoryTheory.OverShriek.relocalizeRestrict a₁).obj G₁ ≅ yoneda.obj W)
+    (I₄ : (CategoryTheory.OverShriek.relocalizeRestrict a₂).obj G₂ ≅ yoneda.obj W)
+    (c : (CategoryTheory.OverShriek.relocalizeRestrict a₁).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict b₁).obj (yoneda.obj V)) ≅
+      (CategoryTheory.OverShriek.relocalizeRestrict a₂).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict b₂).obj (yoneda.obj V)))
+    (hsec : ((I₃.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict a₁).map I₁.inv).app
           (Opposite.op W)) (𝟙 W) =
-      (((I₄.inv ≫ (OverShriek.relocalizeRestrict a₂).map I₂.inv) ≫ c.inv).app
+      (((I₄.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict a₂).map I₂.inv) ≫ c.inv).app
           (Opposite.op W)) (𝟙 W)) :
-    (OverShriek.relocalizeRestrict a₁).map I₁.hom ≫ I₃.hom =
-      c.hom ≫ ((OverShriek.relocalizeRestrict a₂).map I₂.hom ≫ I₄.hom) := by
+    (CategoryTheory.OverShriek.relocalizeRestrict a₁).map I₁.hom ≫ I₃.hom =
+      c.hom ≫ ((CategoryTheory.OverShriek.relocalizeRestrict a₂).map I₂.hom ≫ I₄.hom) := by
   refine (Iso.inv_eq_inv
-    ((OverShriek.relocalizeRestrict a₁).mapIso I₁ ≪≫ I₃)
-    (c ≪≫ ((OverShriek.relocalizeRestrict a₂).mapIso I₂ ≪≫ I₄))).mp ?_
-  change I₃.inv ≫ (OverShriek.relocalizeRestrict a₁).map I₁.inv =
-    (I₄.inv ≫ (OverShriek.relocalizeRestrict a₂).map I₂.inv) ≫ c.inv
+    ((CategoryTheory.OverShriek.relocalizeRestrict a₁).mapIso I₁ ≪≫ I₃)
+    (c ≪≫ ((CategoryTheory.OverShriek.relocalizeRestrict a₂).mapIso I₂ ≪≫ I₄))).mp ?_
+  change I₃.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict a₁).map I₁.inv =
+    (I₄.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict a₂).map I₂.inv) ≫ c.inv
   exact yoneda_hom_ext _ _ hsec
 
 
@@ -523,13 +524,13 @@ the middle component as the conjugate of the `U`-component.
 
 Stated with the four morphisms of the square as variables, so that no definitional comparison
 here meets a term built from `AlgebraicGeometry.Spec.map`. -/
-private noncomputable def glueingTripleIso (B : BigFppfSite.{u})
+private noncomputable def glueingTripleIso (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
     (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
-    (Y : AlgebraicSpaces B X hX) (Z : GlueingData B U' U X' hU' hU hX' gU gX')
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) (Z : GlueingData B U' U X' hU' hU hX' gU gX')
     (eU : (baseChange B U X hU hX jU).obj Y ≅
       (overU B U' U X' hU' hU hX' gU gX').obj Z)
     (eX' : (baseChange B X' X hX' hX jX').obj Y ≅
@@ -550,12 +551,12 @@ private noncomputable def glueingTripleIso (B : BigFppfSite.{u})
 
 /-- The comparison isomorphism of the two iterated base changes of a commutative square, read
 on presheaves. -/
-private noncomputable def squareBaseChangeIsoObj (B : BigFppfSite.{u})
+private noncomputable def squareBaseChangeIsoObj (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
     (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
-    (hcomm : gU ≫ jU = gX' ≫ jX') (Y : AlgebraicSpaces B X hX) :
+    (hcomm : gU ≫ jU = gX' ≫ jX') (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     ((baseChange B U' U hU' hU gU).obj ((baseChange B U X hU hX jU).obj Y)).obj ≅
       ((baseChange B U' X' hU' hX' gX').obj ((baseChange B X' X hX' hX jX').obj Y)).obj where
   hom := ((squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).hom.app Y).hom
@@ -576,22 +577,22 @@ The translation is a `rfl`, but a `rfl` between the `BeauvilleLaszlo.Space.baseC
 it where the four morphisms of the square are composites of `AlgebraicGeometry.Spec.map`s costs
 the consumer its whole heartbeat budget and then defeats the kernel. Here the four are
 variables and it is immediate. -/
-private noncomputable def glueingTripleIsoOfPresheafIso (B : BigFppfSite.{u})
+private noncomputable def glueingTripleIsoOfPresheafIso (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
     (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
-    (Y : AlgebraicSpaces B X hX) (Z : GlueingData B U' U X' hU' hU hX' gU gX')
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) (Z : GlueingData B U' U X' hU' hU hX' gU gX')
     (eU : ((baseChange B U X hU hX jU).obj Y).obj ≅
       ((overU B U' U X' hU' hU hX' gU gX').obj Z).obj)
     (eX' : ((baseChange B X' X hX' hX jX').obj Y).obj ≅
       ((overX' B U' U X' hU' hU hX' gU gX').obj Z).obj)
     (hsq : haveI : IsIso Z.obj.left.hom := Z.property.1
-      (OverShriek.relocalizeRestrict gU).map eU.hom ≫
+      (CategoryTheory.OverShriek.relocalizeRestrict gU).map eU.hom ≫
           (inv Z.obj.left.hom).hom ≫ Z.obj.hom.hom =
         (squareBaseChangeIsoObj B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm Y).hom ≫
-          (OverShriek.relocalizeRestrict gX').map eX'.hom) :
+          (CategoryTheory.OverShriek.relocalizeRestrict gX').map eX'.hom) :
     (canonicalGlueingDataFunctor B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).obj Y ≅ Z :=
   glueingTripleIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm Y Z
     (ObjectProperty.isoMk _ eU) (ObjectProperty.isoMk _ eX')
@@ -611,35 +612,35 @@ statement and not the consumer's that pays for the comparison of the two spellin
 restriction. The comparison isomorphism comes with its defining equation rather than written
 out, so that the consumer's goal and this conclusion agree on the nose: matching them up to
 that one unfolding instead is what defeats the kernel. -/
-private theorem section_square_of_section_comp (B : BigFppfSite.{u})
+private theorem section_square_of_section_comp (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
     (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
-    (V : BigFppfOver B X hX) (V₁ : BigFppfOver B U hU) (V₂ : BigFppfOver B X' hX')
-    (W : BigFppfOver B U' hU')
-    (I₁ : (OverShriek.relocalizeRestrict jU).obj (yoneda.obj V) ≅ yoneda.obj V₁)
-    (I₂ : (OverShriek.relocalizeRestrict jX').obj (yoneda.obj V) ≅ yoneda.obj V₂)
-    (K₁ : (OverShriek.relocalizeRestrict gU).obj (yoneda.obj V₁) ≅ yoneda.obj W)
-    (K₂ : (OverShriek.relocalizeRestrict gX').obj (yoneda.obj V₂) ≅ yoneda.obj W)
-    (c : (OverShriek.relocalizeRestrict gU).obj
-          ((OverShriek.relocalizeRestrict jU).obj (yoneda.obj V)) ≅
-        (OverShriek.relocalizeRestrict gX').obj
-          ((OverShriek.relocalizeRestrict jX').obj (yoneda.obj V)))
+    (V : AlgebraicGeometry.BigFppfOver B X hX) (V₁ : AlgebraicGeometry.BigFppfOver B U hU) (V₂ : AlgebraicGeometry.BigFppfOver B X' hX')
+    (W : AlgebraicGeometry.BigFppfOver B U' hU')
+    (I₁ : (CategoryTheory.OverShriek.relocalizeRestrict jU).obj (yoneda.obj V) ≅ yoneda.obj V₁)
+    (I₂ : (CategoryTheory.OverShriek.relocalizeRestrict jX').obj (yoneda.obj V) ≅ yoneda.obj V₂)
+    (K₁ : (CategoryTheory.OverShriek.relocalizeRestrict gU).obj (yoneda.obj V₁) ≅ yoneda.obj W)
+    (K₂ : (CategoryTheory.OverShriek.relocalizeRestrict gX').obj (yoneda.obj V₂) ≅ yoneda.obj W)
+    (c : (CategoryTheory.OverShriek.relocalizeRestrict gU).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict jU).obj (yoneda.obj V)) ≅
+        (CategoryTheory.OverShriek.relocalizeRestrict gX').obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict jX').obj (yoneda.obj V)))
     (hc : c = squareBaseChangeIsoObj B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm
-      (schemeSpace V))
+      (AlgebraicGeometry.schemeSpace V))
     (hchain : B.inclusion.map ((K₁.inv.app (Opposite.op W)) (𝟙 W)).left ≫
           B.inclusion.map ((I₁.inv.app (Opposite.op V₁)) (𝟙 V₁)).left =
         B.inclusion.map ((K₂.inv.app (Opposite.op W)) (𝟙 W)).left ≫
           B.inclusion.map ((I₂.inv.app (Opposite.op V₂)) (𝟙 V₂)).left) :
-    ((K₁.inv ≫ (OverShriek.relocalizeRestrict gU).map I₁.inv).app (Opposite.op W)) (𝟙 W) =
-      (((K₂.inv ≫ (OverShriek.relocalizeRestrict gX').map I₂.inv) ≫ c.inv).app
+    ((K₁.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict gU).map I₁.inv).app (Opposite.op W)) (𝟙 W) =
+      (((K₂.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict gX').map I₂.inv) ≫ c.inv).app
         (Opposite.op W)) (𝟙 W) := by
   subst hc
   refine Over.OverMorphism.ext (B.inclusion.map_injective (Eq.trans ?_
     (squareBaseChangeIso_section_left B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm V W
-      (K₂.inv ≫ (OverShriek.relocalizeRestrict gX').map I₂.inv)).symm))
+      (K₂.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict gX').map I₂.inv)).symm))
   rw [section_comp B hU' hU hX gU jU V V₁ W I₁ K₁,
     section_comp B hU' hX' hX gX' jX' V V₂ W I₂ K₂]
   exact hchain
@@ -649,13 +650,13 @@ private theorem section_square_of_section_comp (B : BigFppfSite.{u})
 `Γ(Spec A, ⊤)` is the one transported from `A` along `AlgebraicGeometry.Scheme.ΓSpecIso`, by
 that isomorphism's naturality, so the two glueability statements correspond. -/
 private theorem isGlueableGlobalSections_specOver {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
     (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) [Algebra R ↥A]
     (αA : CommRingCat.of R ⟶ A) (hαA : αA.hom = algebraMap R ↥A)
     (h : letI : Algebra R R' := g.toAlgebra
       BeauvilleLaszlo.IsGlueableFor (S := R') ↥A f) :
     AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX
-      (BigFppfOver.specOver B hX hA αA) := by
+      (AlgebraicGeometry.BigFppfOver.specOver B hX hA αA) := by
   -- `let`, not `have`: the statement of
   -- `AlgebraicGeometry.Space.IsGlueableGlobalSections` carries these two instances in its own
   -- body, so the goal only matches while they are transparent here.
@@ -674,21 +675,21 @@ private theorem isGlueableGlobalSections_specOver {R R' : Type u} [CommRing R] [
 /-- **Essential surjectivity of the Beauville--Laszlo glueing functor on affine glueable
 algebraic spaces**, the remaining clause of Stacks 0F9Q. -/
 public theorem canonicalAffineGlueableRestriction_essSurj {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u})
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
     (hcomm : canGU g f B hU' hU ≫ canJU f B hU hX = canGX' g f B hU' hX' ≫ canJX' g B hX' hX)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) :
+    (hglue : IsGlueingPair g f) :
     (canonicalAffineGlueableRestriction g f B hU' hU hX' hX hcomm).EssSurj := by
   constructor
   intro Z
   obtain ⟨TU, hTUaff, ⟨iU⟩⟩ := Z.property.1
   obtain ⟨TM, hTMaff, ⟨iM⟩⟩ := Z.property.2.1
   obtain ⟨TX', hTX'aff, ⟨iX'⟩⟩ := Z.property.2.2
-  obtain ⟨A₁, hA₁, φ₁, ⟨kU⟩⟩ := BigFppfOver.exists_specOver B hU TU hTUaff
-  obtain ⟨A'', hA'', μ, ⟨kM⟩⟩ := BigFppfOver.exists_specOver B hU' TM hTMaff
-  obtain ⟨A', hA', φ', ⟨kX'⟩⟩ := BigFppfOver.exists_specOver B hX' TX' hTX'aff
+  obtain ⟨A₁, hA₁, φ₁, ⟨kU⟩⟩ := exists_specOver B hU TU hTUaff
+  obtain ⟨A'', hA'', μ, ⟨kM⟩⟩ := exists_specOver B hU' TM hTMaff
+  obtain ⟨A', hA', φ', ⟨kX'⟩⟩ := exists_specOver B hX' TX' hTX'aff
   have : IsIso Z.obj.obj.left.hom := Z.obj.property.1
   have : IsIso Z.obj.obj.hom := Z.obj.property.2
   obtain ⟨cU, hcU⟩ : ∃ c : ((overU B _ _ _ hU' hU hX' (canGU g f B hU' hU)
@@ -702,27 +703,27 @@ public theorem canonicalAffineGlueableRestriction_essSurj {R R' : Type u} [CommR
       c = iX' ≪≫ yoneda.mapIso kX' := ⟨_, rfl⟩
   obtain ⟨θL, hθL⟩ : ∃ t : ((overU' B _ _ _ hU' hU hX' (canGU g f B hU' hU)
         (canGX' g f B hU' hX')).obj Z.obj).obj ≅
-      (OverShriek.relocalizeRestrict (canGU g f B hU' hU)).obj
+      (CategoryTheory.OverShriek.relocalizeRestrict (canGU g f B hU' hU)).obj
         (((overU B _ _ _ hU' hU hX' (canGU g f B hU' hU)
           (canGX' g f B hU' hX')).obj Z.obj).obj),
       t = (ObjectProperty.ι _).mapIso (asIso Z.obj.obj.left.hom) := ⟨_, rfl⟩
   obtain ⟨θR, hθR⟩ : ∃ t : ((overU' B _ _ _ hU' hU hX' (canGU g f B hU' hU)
         (canGX' g f B hU' hX')).obj Z.obj).obj ≅
-      (OverShriek.relocalizeRestrict (canGX' g f B hU' hX')).obj
+      (CategoryTheory.OverShriek.relocalizeRestrict (canGX' g f B hU' hX')).obj
         (((overX' B _ _ _ hU' hU hX' (canGU g f B hU' hU)
           (canGX' g f B hU' hX')).obj Z.obj).obj),
       t = (ObjectProperty.ι _).mapIso (asIso Z.obj.obj.hom) := ⟨_, rfl⟩
-  obtain ⟨K₁, hK₁⟩ : ∃ K : (OverShriek.relocalizeRestrict (ObjectProperty.homMk
+  obtain ⟨K₁, hK₁⟩ : ∃ K : (CategoryTheory.OverShriek.relocalizeRestrict (ObjectProperty.homMk
         (Spec.map (CommRingCat.ofHom (Localization.awayMap g f))) :
         B.obj hU' ⟶ B.obj hU)).obj (yoneda.obj (specOver B hU hA₁ φ₁)) ≅
       yoneda.obj (specOver B hU' hA'' μ),
-      K = (OverShriek.relocalizeRestrict (canGU g f B hU' hU)).mapIso cU.symm ≪≫
+      K = (CategoryTheory.OverShriek.relocalizeRestrict (canGU g f B hU' hU)).mapIso cU.symm ≪≫
         θL.symm ≪≫ cM := ⟨_, rfl⟩
-  obtain ⟨K₂, hK₂⟩ : ∃ K : (OverShriek.relocalizeRestrict (ObjectProperty.homMk
+  obtain ⟨K₂, hK₂⟩ : ∃ K : (CategoryTheory.OverShriek.relocalizeRestrict (ObjectProperty.homMk
         (Spec.map (CommRingCat.ofHom (algebraMap R' (Localization.Away (g f))))) :
         B.obj hU' ⟶ B.obj hX')).obj (yoneda.obj (specOver B hX' hA' φ')) ≅
       yoneda.obj (specOver B hU' hA'' μ),
-      K = (OverShriek.relocalizeRestrict (canGX' g f B hU' hX')).mapIso cX'.symm ≪≫
+      K = (CategoryTheory.OverShriek.relocalizeRestrict (canGX' g f B hU' hX')).mapIso cX'.symm ≪≫
         θR.symm ≪≫ cM := ⟨_, rfl⟩
   obtain ⟨ψ₁, P₃, hs₃⟩ := exists_isPushout_section_of_iso B hU hA₁ hU' hA'' φ₁
     (CommRingCat.ofHom (Localization.awayMap g f)) μ K₁
@@ -832,7 +833,7 @@ public theorem canonicalAffineGlueableRestriction_essSurj {R R' : Type u} [CommR
   obtain ⟨I₂, hI₂⟩ := exists_relocIso_section_one B hX hAcont hX' hA' _ _ φ' _
     (CommRingCat.isPushout_of_isPushout R
       ↥(BeauvilleLaszlo.glueingSubalgebra R ↥A' ↥A₁ ↥A'') R' ↥A')
-  refine ⟨⟨schemeSpace (BigFppfOver.specOver B hX hAcont (CommRingCat.ofHom
+  refine ⟨⟨AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hAcont (CommRingCat.ofHom
       (algebraMap R ↥(BeauvilleLaszlo.glueingSubalgebra R ↥A' ↥A₁ ↥A'')))), ?_, ?_⟩, ⟨?_⟩⟩
   · exact AlgebraicGeometry.Space.isAffineSpace_yoneda B _ hX _ inferInstance
   · exact isGlueableAlgebraicSpace_schemeSpace g f B hX hglue _ inferInstance
@@ -850,12 +851,12 @@ public theorem canonicalAffineGlueableRestriction_essSurj {R R' : Type u} [CommR
     · exact I₂ ≪≫ cX'.symm
     have key := square_of_section_left B hU' hU hX' hX (canGU g f B hU' hU)
       (canJU f B hU hX) (canGX' g f B hU' hX') (canJX' g B hX' hX)
-      (BigFppfOver.specOver B hX hAcont (CommRingCat.ofHom
+      (AlgebraicGeometry.BigFppfOver.specOver B hX hAcont (CommRingCat.ofHom
         (algebraMap R ↥(BeauvilleLaszlo.glueingSubalgebra R ↥A' ↥A₁ ↥A''))))
-      (BigFppfOver.specOver B hU' hA'' μ) I₁ I₂ K₁ K₂
+      (AlgebraicGeometry.BigFppfOver.specOver B hU' hA'' μ) I₁ I₂ K₁ K₂
       (squareBaseChangeIsoObj B _ _ _ _ hU' hU hX' hX (canGU g f B hU' hU)
         (canGX' g f B hU' hX') (canJU f B hU hX) (canJX' g B hX' hX) hcomm
-        (schemeSpace (BigFppfOver.specOver B hX hAcont (CommRingCat.ofHom
+        (AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hAcont (CommRingCat.ofHom
           (algebraMap R ↥(BeauvilleLaszlo.glueingSubalgebra R ↥A' ↥A₁ ↥A'')))))) ?_
     · have e1 : (inv Z.obj.obj.left.hom).hom = θL.inv := by rw [hθL]; rfl
       have e2 : Z.obj.obj.hom.hom = θR.hom := by rw [hθR]; rfl
@@ -863,8 +864,8 @@ public theorem canonicalAffineGlueableRestriction_essSurj {R R' : Type u} [CommR
       simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom] at key
       rw [e1, e2]
       exact comp_eq_of_comp_iso_eq _ _ _ _ _ _ _ _ θR cM
-        ((OverShriek.relocalizeRestrict (canGU g f B hU' hU)).map_comp I₁.hom cU.inv)
-        ((OverShriek.relocalizeRestrict (canGX' g f B hU' hX')).map_comp I₂.hom cX'.inv) key
+        ((CategoryTheory.OverShriek.relocalizeRestrict (canGU g f B hU' hU)).map_comp I₁.hom cU.inv)
+        ((CategoryTheory.OverShriek.relocalizeRestrict (canGX' g f B hU' hX')).map_comp I₂.hom cX'.inv) key
     · have hglueeq : CommRingCat.ofHom
             (algebraMap ↥(BeauvilleLaszlo.glueingSubalgebra R ↥A' ↥A₁ ↥A'') ↥A₁) ≫ ψ₁ =
           CommRingCat.ofHom
@@ -881,3 +882,4 @@ public theorem canonicalAffineGlueableRestriction_essSurj {R R' : Type u} [CommR
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

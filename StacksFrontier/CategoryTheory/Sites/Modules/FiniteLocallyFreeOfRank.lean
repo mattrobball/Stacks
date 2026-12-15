@@ -49,7 +49,8 @@ notions are not interchangeable on a site without a final object.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -82,3 +83,4 @@ theorem IsFiniteLocallyFreeOfRank.isFiniteLocallyFreeOnSite
     exact ⟨I, V, f, hf, fun i => ⟨r, hfree i⟩⟩
 
 end AlgebraicGeometry.RingedSite
+end Stacks

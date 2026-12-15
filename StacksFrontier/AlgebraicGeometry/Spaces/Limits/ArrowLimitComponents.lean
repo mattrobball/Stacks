@@ -29,6 +29,7 @@ hand: the source functor is right adjoint to `X ↦ 𝟙 X`, and the target func
   `T` has an initial object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -36,6 +37,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w w' v u
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 variable {T : Type u} [Category.{v} T]
 
@@ -105,3 +107,4 @@ def isLimitRightOfIsLimit {I : T} (hI : IsInitial I) (hc : IsLimit c) :
 end CategoryTheory.Arrow
 
 end
+end Stacks

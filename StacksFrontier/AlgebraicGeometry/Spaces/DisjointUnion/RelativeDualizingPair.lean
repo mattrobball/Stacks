@@ -35,6 +35,7 @@ no global `HasDerivedCategory` instance applies to the categories of `𝒪`-modu
 étale sites here (`#synth HasDerivedCategory (Modules.{u, u} B S hS Z.1 Z.2)` fails without it).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
@@ -43,11 +44,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -57,7 +59,7 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
   Stacks.hasSheafCompose_forget₂_commRingCat RingedSite.sliceHasSheafify
   RingedSite.sliceWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {ι : Type u} {X : ι → AlgebraicSpaces B S hS} {Z : AlgebraicSpaces B S hS}
   {j : ∀ i, X i ⟶ Z}
 
@@ -123,3 +125,4 @@ theorem exists_relativeDualizingPair_of_isColimit_cofan
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,14 +41,15 @@ with a morphism `a : Q' ⟶ T` over `X`.  If over every affine étale chart `W` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 /-- **A commutative square of commutative rings is a pushout as soon as some additive bijection
 `A ⊗[R] B ≃ C` sends `a ⊗ b` to `i a * j b`.**  Such a bijection agrees with the canonical ring map
 `a ⊗ b ↦ i a * j b` on pure tensors, hence everywhere, which is therefore a ring isomorphism. -/
-theorem _root_.CommRingCat.isPushout_of_tensorAddEquiv {R A B C : CommRingCat.{u}}
+theorem _root_.Stacks.CommRingCat.isPushout_of_tensorAddEquiv {R A B C : CommRingCat.{u}}
     (f : R ⟶ A) (g : R ⟶ B) (i : A ⟶ C) (j : B ⟶ C) (w : f ≫ i = g ≫ j)
     (e : letI := f.hom.toAlgebra; letI := g.hom.toAlgebra; TensorProduct R A B ≃+ C)
     (he : letI := f.hom.toAlgebra; letI := g.hom.toAlgebra;
@@ -90,7 +91,7 @@ morphism induced by `a : Q' ⟶ T` and `g : Q' ⟶ Q`, and let `E = Q' ×_Q W` b
 along `w : W ⟶ Q`.  If `E` with its maps `eQ ≫ a` and `eW` is also a fibre product of `T` and
 `W` over `X`, then the base change of `L` along `W ×_Q (T ×_X Q) ⟶ T ×_X Q` is an
 isomorphism. -/
-theorem _root_.CategoryTheory.Limits.isIso_pullback_snd_lift_of_isPullback {C : Type*}
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_pullback_snd_lift_of_isPullback {C : Type*}
     [Category C] [HasPullbacks C] {Xo Qo Q'o To Wo Eo : C} (h₀ : To ⟶ Xo) (q : Qo ⟶ Xo)
     (g : Q'o ⟶ Qo) (a : Q'o ⟶ To) (ha : a ≫ h₀ = g ≫ q) (w : Wo ⟶ Qo) (eQ : Eo ⟶ Q'o)
     (eW : Eo ⟶ Wo) (hA : IsPullback eQ eW g w) (hD : IsPullback (eQ ≫ a) eW h₀ (w ≫ q)) :
@@ -99,7 +100,7 @@ theorem _root_.CategoryTheory.Limits.isIso_pullback_snd_lift_of_isPullback {C : 
   let s := pullback.snd h₀ q
   have hLs : L ≫ s = g := pullback.lift_snd _ _ _
   have hLf : L ≫ pullback.fst h₀ q = a := pullback.lift_fst _ _ _
-  let c : Eo ⟶ pullback w s := pullback.lift eW (eQ ≫ L) (by
+  let c : Eo ⟶ Limits.pullback w s := pullback.lift eW (eQ ≫ L) (by
     rw [Category.assoc, hLs, hA.w])
   have hcf : c ≫ pullback.fst w s = eW := pullback.lift_fst _ _ _
   have hcs : c ≫ pullback.snd w s = eQ ≫ L := pullback.lift_snd _ _ _
@@ -122,8 +123,9 @@ theorem _root_.CategoryTheory.Limits.isIso_pullback_snd_lift_of_isPullback {C : 
   infer_instance
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Q Q' : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -143,18 +145,18 @@ functions is a pushout, the tensor map being bijective by hypothesis; so the squ
 is cartesian, and so is its image under the Yoneda embedding. -/
 theorem isPullback_baseChangeChart_of_bijective_tensor (q : Q ⟶ X) (g : Q' ⟶ Q)
     (hg : IsAffineHom B S hS g.hom) (Z₀ : SmallEtale B S hS X.obj) [IsIso Z₀.obj.hom]
-    [IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (τ : T ⟶ (SmallEtale.toOver B S hS X.obj).obj Z₀) (a : Q' ⟶ schemeSpace T)
     (ha : a.hom ≫ yoneda.map τ ≫ Z₀.obj.hom = g.hom ≫ q.hom)
     (hμ : ∀ (W : SmallEtale B S hS Q.obj)
-      (_ : IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W)),
+      (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W)),
       letI : Algebra (chartRing B S hS X.obj X.property Z₀)
           (chartRing B S hS Q.obj Q.property W) :=
         chartDiagramAlgebra B S hS q (isoChartDiagram B S hS q Z₀ W)
       letI : Algebra (chartRing B S hS X.obj X.property Z₀)
           Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
       ∃ e : TensorProduct (chartRing B S hS X.obj X.property Z₀)
           (chartRing B S hS Q.obj Q.property W) Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ≃+
           chartRing B S hS Q'.obj Q'.property
@@ -172,7 +174,7 @@ theorem isPullback_baseChangeChart_of_bijective_tensor (q : Q ⟶ X) (g : Q' ⟶
                 (op ((smallBaseChange B S hS g
                   (relativelyRepresentable_of_isAffineHom B S hS g hg)).obj W))))
     (W : SmallEtale B S hS Q.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     IsPullback (((smallBaseChange B S hS g
         (relativelyRepresentable_of_isAffineHom B S hS g hg)).obj W).obj.hom ≫ a.hom)
       (yoneda.map ((relativelyRepresentable_of_isAffineHom B S hS g hg).snd W.obj.hom))
@@ -198,21 +200,21 @@ theorem isPullback_baseChangeChart_of_bijective_tensor (q : Q ⟶ X) (g : Q' ⟶
       rw [Functor.map_comp, Category.assoc, haE]
       exact (Category.assoc _ _ _).trans (congrArg (E.obj.hom ≫ ·) ha)
     exact h1.trans h2.symm
-  have : IsAffine (F.obj ((SmallEtale.toOver B S hS Q'.obj).obj E)) :=
+  have : AlgebraicGeometry.IsAffine (F.obj ((SmallEtale.toOver B S hS Q'.obj).obj E)) :=
     isAffine_smallBaseChange_obj B S hS g hrep hg W hW
-  have : IsAffine (F.obj ((SmallEtale.toOver B S hS Q.obj).obj W)) := hW
-  have : IsAffine (F.obj ((SmallEtale.toOver B S hS X.obj).obj Z₀)) :=
-    inferInstanceAs (IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ F).obj Z₀))
+  have : AlgebraicGeometry.IsAffine (F.obj ((SmallEtale.toOver B S hS Q.obj).obj W)) := hW
+  have : AlgebraicGeometry.IsAffine (F.obj ((SmallEtale.toOver B S hS X.obj).obj Z₀)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ F).obj Z₀))
   have hpush : IsPushout (F.map gW).appTop (F.map τ).appTop (F.map sE).appTop
       (F.map aE).appTop := by
     obtain ⟨e, he⟩ := hμ W hW
     exact CommRingCat.isPushout_of_tensorAddEquiv _ _ _ _
       (congrArg (fun k => (F.map k).appTop) hw) e he
-  have : IsAffine (F.obj T) := ‹IsAffine ((BigFppfOver.toScheme B S hS).obj T)›
-  have : IsAffine (F.obj W.obj.left) := hW
-  have : IsAffine (F.obj Z₀.obj.left) :=
-    inferInstanceAs (IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ F).obj Z₀))
-  have : IsAffine (F.obj (hrep.pullback W.obj.hom)) :=
+  have : AlgebraicGeometry.IsAffine (F.obj T) := ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)›
+  have : AlgebraicGeometry.IsAffine (F.obj W.obj.left) := hW
+  have : AlgebraicGeometry.IsAffine (F.obj Z₀.obj.left) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ F).obj Z₀))
+  have : AlgebraicGeometry.IsAffine (F.obj (hrep.pullback W.obj.hom)) :=
     isAffine_smallBaseChange_obj B S hS g hrep hg W hW
   have hsq : IsPullback (F.map aE) (F.map sE) (F.map τ) (F.map gW) :=
     isPullback_of_isPushout_appTop hpush.flip
@@ -233,7 +235,7 @@ private theorem isIso_pullbackLift_of_isFpqcCovering {Y : AlgebraicSpaces B S hS
     (hcovW : IsFpqcCovering B S hS (fun p => (wι p).hom))
     (hloc : ∀ p, IsIso (pullback.snd (pullback.lift a.hom g.hom ha)
       (pullback.snd (wι p).hom (pullback.snd h.hom q.hom)))) :
-    IsIso (pullback.lift a.hom g.hom ha : Q'.obj ⟶ pullback h.hom q.hom) := by
+    IsIso (pullback.lift a.hom g.hom ha : Q'.obj ⟶ Limits.pullback h.hom q.hom) := by
   let P' := AlgebraicSpaces.fiberProduct B S hS h q
   let sndP : P' ⟶ Q := ObjectProperty.homMk (pullback.snd h.hom q.hom)
   let L : Q' ⟶ P' := ObjectProperty.homMk (pullback.lift a.hom g.hom ha)
@@ -268,18 +270,18 @@ over every affine étale chart `W` of `Q` the map `Γ(W) ⊗_{Γ(Z₀)} Γ(T) �
 `w ⊗ t ↦ w · a^*(t)`, is bijective, then `Q' ⟶ T ×_X Q` is an isomorphism. -/
 theorem isIso_pullbackLift_of_bijective_tensor (q : Q ⟶ X) (g : Q' ⟶ Q)
     (hg : IsAffineHom B S hS g.hom) (Z₀ : SmallEtale B S hS X.obj) [IsIso Z₀.obj.hom]
-    [IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (τ : T ⟶ (SmallEtale.toOver B S hS X.obj).obj Z₀) (a : Q' ⟶ schemeSpace T)
     (ha : a.hom ≫ yoneda.map τ ≫ Z₀.obj.hom = g.hom ≫ q.hom)
     (hμ : ∀ (W : SmallEtale B S hS Q.obj)
-      (_ : IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W)),
+      (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W)),
       letI : Algebra (chartRing B S hS X.obj X.property Z₀)
           (chartRing B S hS Q.obj Q.property W) :=
         chartDiagramAlgebra B S hS q (isoChartDiagram B S hS q Z₀ W)
       letI : Algebra (chartRing B S hS X.obj X.property Z₀)
           Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
       ∃ e : TensorProduct (chartRing B S hS X.obj X.property Z₀)
           (chartRing B S hS Q.obj Q.property W) Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ≃+
           chartRing B S hS Q'.obj Q'.property
@@ -296,7 +298,7 @@ theorem isIso_pullbackLift_of_bijective_tensor (q : Q ⟶ X) (g : Q' ⟶ Q)
               (pullbackToGlobalFunctions B S hS Q' T a t).val
                 (op ((smallBaseChange B S hS g
                   (relativelyRepresentable_of_isAffineHom B S hS g hg)).obj W)))) :
-    IsIso (pullback.lift a.hom g.hom ha : Q'.obj ⟶ pullback (yoneda.map τ ≫ Z₀.obj.hom) q.hom) := by
+    IsIso (pullback.lift a.hom g.hom ha : Q'.obj ⟶ Limits.pullback (yoneda.map τ ≫ Z₀.obj.hom) q.hom) := by
   let hrep := relativelyRepresentable_of_isAffineHom B S hS g hg
   let h₀ : yoneda.obj T ⟶ X.obj := yoneda.map τ ≫ Z₀.obj.hom
   obtain ⟨U, f, hfs, hfe⟩ := Q.property.exists_atlas
@@ -305,7 +307,7 @@ theorem isIso_pullbackLift_of_bijective_tensor (q : Q ⟶ X) (g : Q' ⟶ Q)
     (fun _ i => yoneda.obj (V i)) (fun _ => f) (fun _ i => yoneda.map (π i))
     (isFppfCovering_atlas B S hS Q.property hfs hfe)
     (fun _ => isFppfCovering_of_isEtaleCovering B S hS hVcov)
-  have hπ : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hπ : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (π i) := fun i =>
     (presheaf_yoneda_map_etale_iff B S hS (π i)).1
       ((isEtale_iff_presheaf_of_yoneda B S hS _).1 (hVcov.etale i))
@@ -316,10 +318,11 @@ theorem isIso_pullbackLift_of_bijective_tensor (q : Q ⟶ X) (g : Q' ⟶ Q)
     fun p => ObjectProperty.homMk (Wc p).obj.hom
   exact isIso_pullbackLift_of_isFpqcCovering B S hS (Y := schemeSpace T) (ObjectProperty.homMk h₀)
     q g a ha wι (isFpqcCovering_of_isFppfCovering B S hS _ _ hcomp) fun p =>
-    isIso_pullback_snd_lift_of_isPullback h₀ q.hom g.hom a.hom ha (Wc p).obj.hom
+    CategoryTheory.Limits.isIso_pullback_snd_lift_of_isPullback h₀ q.hom g.hom a.hom ha (Wc p).obj.hom
       ((smallBaseChange B S hS g hrep).obj (Wc p)).obj.hom
       (yoneda.map (hrep.snd (Wc p).obj.hom)) (hrep.isPullback (Wc p).obj.hom)
       (isPullback_baseChangeChart_of_bijective_tensor B S hS q g hg Z₀ τ a ha hμ (Wc p)
         (hVaff p.2))
 
 end AlgebraicGeometry.Space
+end Stacks

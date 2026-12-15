@@ -44,16 +44,16 @@ variable {C D : Type*} [Category* C] [Abelian C] [HasDerivedCategory C] [Categor
 /-- **A faithful exact functor is conservative on bounded below derived categories**: a
 morphism of `D⁺(C)` whose image in `D⁺(D)` is invertible is itself invertible. -/
 theorem isIso_of_isIso_mapDerivedCategoryPlus_map_of_faithful {X Y : DerivedCategory.Plus C}
-    (f : X ⟶ Y) (hf : IsIso (F.mapDerivedCategoryPlus.map f)) : IsIso f := by
+    (f : X ⟶ Y) (hf : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus F).map f)) : IsIso f := by
   have : IsIso (F.mapDerivedCategory.map (DerivedCategory.Plus.ι.map f)) :=
-    inferInstanceAs (IsIso (DerivedCategory.Plus.ι.map (F.mapDerivedCategoryPlus.map f)))
+    inferInstanceAs (IsIso (DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlus F).map f)))
   have := isIso_of_isIso_mapDerivedCategory_map_of_faithful F _ this
   exact isIso_of_reflects_iso f DerivedCategory.Plus.ι
 
 /-- **A morphism of `D⁺(C)` is invertible if and only if its image under a faithful exact functor
 is.** -/
 theorem isIso_mapDerivedCategoryPlus_map_iff_of_faithful {X Y : DerivedCategory.Plus C}
-    (f : X ⟶ Y) : IsIso (F.mapDerivedCategoryPlus.map f) ↔ IsIso f :=
+    (f : X ⟶ Y) : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus F).map f) ↔ IsIso f :=
   ⟨isIso_of_isIso_mapDerivedCategoryPlus_map_of_faithful F f, fun _ => inferInstance⟩
 
 /-- **A morphism of `D⁺(Mod_A)` is an isomorphism if and only if its image in `D⁺(Ab)` is**,
@@ -61,7 +61,7 @@ the image being taken along the exact and faithful forgetful functor. -/
 theorem isIso_forget₂_mapDerivedCategoryPlus_map_iff {A : Type u} [Ring A]
     [HasDerivedCategory (ModuleCat.{v} A)] [HasDerivedCategory AddCommGrpCat.{v}]
     {X Y : DerivedCategory.Plus (ModuleCat.{v} A)} (f : X ⟶ Y) :
-    IsIso ((forget₂ (ModuleCat.{v} A) AddCommGrpCat.{v}).mapDerivedCategoryPlus.map f) ↔
+    IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{v} A) AddCommGrpCat.{v})).map f) ↔
       IsIso f :=
   isIso_mapDerivedCategoryPlus_map_iff_of_faithful _ f
 

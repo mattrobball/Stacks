@@ -85,14 +85,14 @@ def pullbackHomogeneousSections : HomogeneousSections (pullbackGradedAlg 𝒜 f)
           ((pullbackSpecSection 𝒜 f b').eval (op ⊤)) :=
       (PresheafOfModules.sections_property (pullbackSpecSection 𝒜 f b') hU).symm
     -- the identity over `⊤`
-    have htop : _root_.SheafOfModules.castHom (pullbackGradedAlg 𝒜 f).piece hdeg (op ⊤)
+    have htop : SheafOfModules.castHom (pullbackGradedAlg 𝒜 f).piece hdeg (op ⊤)
           (((pullbackGradedAlg 𝒜 f).mul (l : ℤ) (k : ℤ)).app (op ⊤)
             ((pullbackSpecSection 𝒜 f b').eval (op ⊤))
             ((pullbackSpecSection 𝒜 f b).eval (op ⊤))) =
         (pullbackSpecSection 𝒜 f
           (GradedMonoid.GMul.mul (A := fun n : ℕ => ↥(𝒜 n)) b b')).eval (op ⊤) := by
       refine Eq.trans (congrArg
-        (_root_.SheafOfModules.castHom (pullbackGradedAlg 𝒜 f).piece hdeg (op ⊤))
+        (SheafOfModules.castHom (pullbackGradedAlg 𝒜 f).piece hdeg (op ⊤))
         (Stacks.Conormal.gradedPullback_mul_pullbackSection f (specGradedAlg 𝒜) (l : ℤ) (k : ℤ)
           ⊤ ((specSection 𝒜 b').eval (op ⊤)) ((specSection 𝒜 b).eval (op ⊤)))) ?_
       refine Eq.trans (castHom_pullbackSection f (specGradedAlg 𝒜).piece hdeg ⊤

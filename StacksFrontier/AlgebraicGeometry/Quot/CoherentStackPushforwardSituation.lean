@@ -42,22 +42,24 @@ cartesian.
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A quasi-finite morphism `π : X ⟶ Y` of algebraic spaces over `S` which are separated and of
 finite presentation over an algebraic space `base`. The structure morphism of `X` is the
 composite `π ≫ f`. -/
-structure CoherentPushforwardSituation (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure CoherentPushforwardSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) where
   /-- The base algebraic space `B`. -/
   base : AlgebraicSpaces B S hS
@@ -155,3 +157,4 @@ end CoherentPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

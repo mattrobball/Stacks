@@ -31,7 +31,9 @@ verticality, `lift_whiskerRight_psi`), and any other factorisation is 2-isomorph
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
@@ -41,8 +43,8 @@ does not unfold `fst`, `structureFunctor` and `lift`, so for instance
 below. -/
 attribute [local implicit_reducible] fst structureFunctor lift
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
   {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒮} {G : 𝒴 ⥤ 𝒮}
 
 /-- **Stacks 02XQ, universal property in `Fib/𝒞`.** Let `F : 𝒳 ⥤ 𝒮` and `G : 𝒴 ⥤ 𝒮` be
@@ -57,7 +59,7 @@ Fibredness of `p𝒳`, `p𝒴`, `p𝒮` and `pW` is not used, so the statement i
 @[stacks 02XQ "universal property in Fib/C"]
 theorem lift_isFibredOneMorphism
     (hF : Functor.IsFibredOneMorphism p𝒳 p𝒮 F) (hG : Functor.IsFibredOneMorphism p𝒴 p𝒮 G)
-    {W : Type u₅} [Category.{v₅} W] {pW : W ⥤ 𝒞} {H : W ⥤ 𝒳} {K : W ⥤ 𝒴}
+    {W : Type u₅} [CategoryTheory.Category.{v₅} W] {pW : W ⥤ 𝒞} {H : W ⥤ 𝒳} {K : W ⥤ 𝒴}
     (hH : Functor.IsFibredOneMorphism pW p𝒳 H) (hK : Functor.IsFibredOneMorphism pW p𝒴 K)
     (t : H ⋙ F ≅ K ⋙ G) (ht : ∀ w, p𝒮.IsHomLift (𝟙 (pW.obj w)) (t.hom.app w)) :
     Functor.IsFibredOneMorphism pW (structureFunctor p𝒳 p𝒴 p𝒮 F G)
@@ -78,13 +80,13 @@ each of its components lies over an identity of `𝒞` for the structure functor
 whose 2-morphisms are those of the 2-category of categories over `𝒞`. -/
 @[stacks 02XQ "uniqueness of the factorisation"]
 theorem liftIso_hom_app_isHomLift
-    {W : Type u₅} [Category.{v₅} W] {pW : W ⥤ 𝒞} {H : W ⥤ 𝒳} {K : W ⥤ 𝒴}
+    {W : Type u₅} [CategoryTheory.Category.{v₅} W] {pW : W ⥤ 𝒞} {H : W ⥤ 𝒳} {K : W ⥤ 𝒴}
     {t : H ⋙ F ≅ K ⋙ G} (γ : W ⥤ TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G)
     (a : γ ⋙ fst p𝒳 p𝒴 p𝒮 F G ≅ H) (b : γ ⋙ snd p𝒳 p𝒴 p𝒮 F G ≅ K)
     (ha : ∀ w, p𝒳.IsHomLift (𝟙 (pW.obj w)) (a.hom.app w))
     (hb : ∀ w, p𝒴.IsHomLift (𝟙 (pW.obj w)) (b.hom.app w))
-    (hab : Functor.whiskerRight a.hom F ≫ t.hom =
-      Functor.whiskerLeft γ (psiIso p𝒳 p𝒴 p𝒮 F G).hom ≫ Functor.whiskerRight b.hom G)
+    (hab : CategoryTheory.Functor.whiskerRight a.hom F ≫ t.hom =
+      CategoryTheory.Functor.whiskerLeft γ (psiIso p𝒳 p𝒴 p𝒮 F G).hom ≫ CategoryTheory.Functor.whiskerRight b.hom G)
     (hH : H ⋙ p𝒳 = pW) (hK : K ⋙ p𝒴 = pW)
     (ht : ∀ w, p𝒮.IsHomLift (𝟙 (pW.obj w)) (t.hom.app w)) (w : W) :
     (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsHomLift (𝟙 (pW.obj w))
@@ -92,13 +94,14 @@ theorem liftIso_hom_app_isHomLift
   -- The base morphism of the component is induced by its `𝒳`-component `a.hom.app w`, which is
   -- vertical.
   have := ha w
-  refine IsHomLift.of_fac _ _ _
-    ((γ.obj w).hx.symm.trans (IsHomLift.domain_eq p𝒳 (𝟙 (pW.obj w)) (a.hom.app w)))
+  refine CategoryTheory.IsHomLift.of_fac _ _ _
+    ((γ.obj w).hx.symm.trans (CategoryTheory.IsHomLift.domain_eq p𝒳 (𝟙 (pW.obj w)) (a.hom.app w)))
     (((lift p𝒳 p𝒴 p𝒮 F G pW H K hH hK t ht).obj w).hx.symm.trans
-      (IsHomLift.codomain_eq p𝒳 (𝟙 (pW.obj w)) (a.hom.app w))) ?_
-  refine (IsHomLift.fac p𝒳 (𝟙 (pW.obj w)) (a.hom.app w)).trans ?_
+      (CategoryTheory.IsHomLift.codomain_eq p𝒳 (𝟙 (pW.obj w)) (a.hom.app w))) ?_
+  refine (CategoryTheory.IsHomLift.fac p𝒳 (𝟙 (pW.obj w)) (a.hom.app w)).trans ?_
   rw [structureFunctor_map, Hom.hbase_eq,
     show ((liftIso γ a b ha hb hab hH hK ht).hom.app w).a = a.hom.app w from rfl]
   simp
 
 end CategoryTheory.TwoFibreProductOver
+end Stacks

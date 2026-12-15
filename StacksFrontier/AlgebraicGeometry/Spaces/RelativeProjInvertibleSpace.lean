@@ -82,9 +82,10 @@ the statements below more general.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -102,8 +103,9 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
 namespace AlgebraicGeometry.Space.GradedAlgebraRestriction
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Â : ∀ T : BigFppfOver B S hS, (yoneda.obj T ⟶ X) →
       SheafGradedAlgebra ((BigFppfOver.toScheme B S hS).obj T)}
@@ -136,6 +138,7 @@ theorem epi_squareTwisting_app_iff (i : ℤ) :
 end AlgebraicGeometry.Space.GradedAlgebraRestriction
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
   {X : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} (f : X ⟶ s.space.obj)
@@ -229,7 +232,7 @@ theorem eq_top_of_mem_fieldPoint
     {y : (BigFppfOver.toScheme s.site s.base s.containsBase).obj p.siteObject} (hy : y ∈ O) :
     O = ⊤ := by
   have : Subsingleton ((BigFppfOver.toScheme s.site s.base s.containsBase).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   exact top_unique fun z _ => by rwa [Subsingleton.elim z y]
 
 /-- A field-valued point of `X` lies in `U(ψ)`: the open that `U(ψ)` cuts on it is everything. -/
@@ -239,7 +242,7 @@ def FieldPointMem (p : FieldValuedPoint s.site s.base s.containsBase X) : Prop :
 /-- The preimage of an open under a morphism out of the spectrum of a field is everything exactly
 when the image of the closed point lies in the open. -/
 private theorem preimage_eq_top_iff_closedPoint_mem
-    (p : FieldValuedPoint s.site s.base s.containsBase X) {Z : Scheme.{u}}
+    (p : FieldValuedPoint s.site s.base s.containsBase X) {Z : AlgebraicGeometry.Scheme.{u}}
     (φ : (BigFppfOver.toScheme s.site s.base s.containsBase).obj p.siteObject ⟶ Z) (O : Z.Opens) :
     φ ⁻¹ᵁ O = ⊤ ↔ φ (IsLocalRing.closedPoint p.carrier) ∈ O :=
   ⟨fun h => show _ ∈ φ ⁻¹ᵁ O by rw [h]; trivial, fun h => eq_top_of_mem_fieldPoint p _ h⟩
@@ -364,7 +367,7 @@ theorem mem_subspaceOfOpens_of_locusOpen {T T' : BigFppfOver s.site s.base s.con
 
 omit R in
 /-- If `O` is the top open of `Z`, then its preimage under `q : Y ⟶ Z` is the top open of `Y`. -/
-theorem preimage_eq_top_of_eq_top {Y Z : Scheme.{u}} (q : Y ⟶ Z) {O : Z.Opens} (h : O = ⊤) :
+theorem preimage_eq_top_of_eq_top {Y Z : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ Z) {O : Z.Opens} (h : O = ⊤) :
     q ⁻¹ᵁ O = ⊤ :=
   top_unique fun y _ => by
     have hy : q y ∈ O := by rw [h]; trivial
@@ -645,7 +648,7 @@ theorem eq_invertibleMorphism (Φ : R.locus.toFunctor ⟶ s.relativeProjFunctor)
   have hO : IsOpenCover O := by
     change ⨆ p, O p = ⊤
     rwa [← GradedPowerMap.coveringOpen_eq_iSup]
-  refine Scheme.Cover.hom_ext
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext
     (((BigFppfOver.toScheme s.site s.base s.containsBase).obj T).openCoverOfIsOpenCover O hO) _ _
     fun (p : PositiveSection (s.relativeProjPoints.algebra T (x ≫ f))) => ?_
   change (O p).ι ≫ _ = (O p).ι ≫ _
@@ -790,3 +793,4 @@ end InvertibleTwistingRestriction
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

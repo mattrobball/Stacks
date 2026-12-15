@@ -26,21 +26,23 @@ transports the relative properties of Properties of Stacks, Section 04XB, from t
   relative property of `I_𝒳 ⟶ 𝒳` holds for `I_{𝒳/S} ⟶ 𝒳`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- An automorphism of an object of `𝒳` maps to an identity under the structure 1-morphism
 exactly when it lies over an identity of the site. -/
 theorem structureMorphism_map_eq_id_iff {x : 𝒳.val.val.obj} (α : x ⟶ x) :
-    (CatFiberedInGroupoids.homFunctor (structureMorphism B S hS 𝒳).hom).map α = 𝟙 _ ↔
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMorphism B S hS 𝒳).hom).map α = 𝟙 _ ↔
       𝒳.val.val.p.map α = 𝟙 _ :=
   let e := (Over.iteratedSliceEquiv (Over.mk (𝟙 (B.obj hS)))).inverse
   ⟨fun h => e.map_injective (h.trans (e.map_id _).symm),
@@ -59,8 +61,8 @@ def relativeInertiaStructureMorphismToInertia :
 
 /-- The comparison `relativeInertiaStructureMorphismToInertia` is faithful. -/
 instance : (relativeInertiaStructureMorphismToInertia B S hS 𝒳).toFunctor.Faithful where
-  map_injective {_ _} _ _ h := RelativeInertiaHom.ext
-    (congrArg RelativeInertiaHom.hom h : _)
+  map_injective {_ _} _ _ h := CategoryTheory.RelativeInertiaHom.ext
+    (congrArg CategoryTheory.RelativeInertiaHom.hom h : _)
 
 /-- The comparison `relativeInertiaStructureMorphismToInertia` is full. -/
 instance : (relativeInertiaStructureMorphismToInertia B S hS 𝒳).toFunctor.Full where
@@ -84,10 +86,10 @@ theorem relativeProperty_relativeInertiaProjection_structureMorphism
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) (inertiaAlgebraicStack B S hS 𝒳).val.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (inertiaAlgebraicStack B S hS 𝒳).val.val.p
           𝒳.val.val.p y
-          (CatFiberedInGroupoids.homFunctor (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -96,12 +98,12 @@ theorem relativeProperty_relativeInertiaProjection_structureMorphism
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
           (relativeInertiaStack B S hS (structureMorphism B S hS 𝒳)).val.val.p
           𝒳.val.val.p y
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (relativeInertiaProjection B S hS (structureMorphism B S hS 𝒳)).hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) := by
   have : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
@@ -115,3 +117,4 @@ theorem relativeProperty_relativeInertiaProjection_structureMorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

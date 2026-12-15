@@ -60,7 +60,7 @@ theorem additive_of_exists_quasiIso_isKInjective
       I.IsKInjective ∧ QuasiIso f) :
     RF.Additive := by
   obtain ⟨-, hiso⟩ :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F hA
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F hA
   have key : ∀ {I J : CochainComplex A ℤ}, I.IsKInjective → J.IsKInjective →
       ∀ u v : DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I) ⟶
         DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj J),

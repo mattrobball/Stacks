@@ -41,8 +41,8 @@ system (4) is strictly pro-isomorphic to system (1) whenever it is strictly pro-
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.InverseSequence
-  CategoryTheory.MonoidalCategory Stacks.AdicSystem.DerivedReductionProIso LiftAcyclic
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.InverseSequence
+  CategoryTheory.MonoidalCategory Stacks.AdicSystem.DerivedReductionProIso _root_.Stacks.LiftAcyclic
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -78,7 +78,7 @@ theorem resolutionSystemπ_app (X : ℕᵒᵖ ⥤ ModuleCat.{u} P) (n : ℕ) :
 
 /-- Every term of `resolutionSystem X` is a K-flat complex. -/
 theorem kFlat_resolutionSystem_obj (X : ℕᵒᵖ ⥤ ModuleCat.{u} P) (n : ℕᵒᵖ) :
-    ((resolutionSystem X).obj n).KFlat :=
+    (Stacks.CochainComplex.KFlat ((resolutionSystem X).obj n)) :=
   CochainComplex.KFlat.kFlat_projectiveResolution _
 
 /-- Each component of `resolutionSystemπ X` is a quasi-isomorphism. -/
@@ -103,7 +103,7 @@ noncomputable def extendScalarsLargeIdIso :
 invertible on K-flat complexes.** -/
 theorem isIso_alphaG_app_of_kFlat
     (T : CochainComplex.DerivedTensor.DerivedTensorChangeOfRings.{u, u, u} f M)
-    (X : CochainComplex (ModuleCat.{u} A) ℤ) (hX : X.KFlat) : IsIso (T.alphaG.app X) := by
+    (X : CochainComplex (ModuleCat.{u} A) ℤ) (hX : (Stacks.CochainComplex.KFlat X)) : IsIso (T.alphaG.app X) := by
   let T' := changeOfRings (RingHom.id A) M
   let τ : CochainComplex.tensorRightLarge.{u, u} M ⋙ DerivedCategory.Q ≅
       T'.directTensor ⋙ DerivedCategory.Q :=
@@ -204,7 +204,7 @@ theorem hasUniformInverses_tensorResolution_reduction [IsNoetherianRing A] (I : 
     have := (hPfin i).2
     exact ⟨(hPfin i).1, inferInstance⟩
   have : ∀ i, Module.Flat A (Pc.X i) := fun i ↦ (hPflat i).2
-  have hPk : Pc.KFlat := CochainComplex.KFlat.kFlat_of_flat Pc b
+  have hPk : (Stacks.CochainComplex.KFlat Pc) := CochainComplex.KFlat.kFlat_of_flat Pc b
   have hq : QuasiIso p := (DerivedCategory.isIso_Q_map_iff_quasiIso _ p).1 hp
   let X := quotientModuleSystem I
   let S := quotientSingleSystem I

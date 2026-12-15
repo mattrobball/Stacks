@@ -149,7 +149,7 @@ translation of the conormal inclusion is in the transitivity file itself.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Immersion Stacks.ClosedImmersion.IdealSheafAffine
 open Stacks.ClosedImmersion.AffineConormal
 

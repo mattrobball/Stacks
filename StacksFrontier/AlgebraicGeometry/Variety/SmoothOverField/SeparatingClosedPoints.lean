@@ -33,32 +33,34 @@ the blowup at once rather than after reducing to a connected `X`.
 * [Stacks Project, Tag 0FIS](https://stacks.math.columbia.edu/tag/0FIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finitely many separable closed points in a dense open detect global functions.** For `X`
 smooth and proper over a field `k` and `U ⊆ X` dense open, there are finitely many closed points
 of `X` in `U`, each with finite separable residue field over `k`, such that evaluation at them is
 injective on `Γ(X, 𝒪_X)`. -/
 theorem exists_separableClosedPoints_injective_Γevaluation {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [IsProper f] (U : X.Opens)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] (U : X.Opens)
     (hU : Dense (U : Set X)) :
     ∃ (ι : Type u) (_ : Finite ι) (x : ι → X),
       (∀ j, x j ∈ U ∧ x j ∈ closedPoints X ∧
-        letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x j)).hom.toAlgebra
+        letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x j)).hom.toAlgebra
         Module.Finite k (X.residueField (x j)) ∧ Algebra.IsSeparable k (X.residueField (x j))) ∧
       Function.Injective fun s : Γ(X, ⊤) => fun j => (X.Γevaluation (x j)).hom s := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   classical
   have : Module.Finite k Γ(X, ⊤) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.moduleFinite_globalSections_of_isProper k f
   have : IsArtinianRing Γ(X, ⊤) := isArtinian_of_tower k inferInstance
-  have : IsReduced X := isReduced_of_smooth f
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_smooth f
   have : _root_.IsReduced Γ(X, ⊤) := inferInstance
   let A := Γ(X, ⊤)
   let φ := IsArtinianRing.equivPi A
@@ -86,7 +88,7 @@ theorem exists_separableClosedPoints_injective_Γevaluation {k : Type u} [Field 
   -- choose a point in each `U ∩ X_{e_𝔪}`
   have hdense := dense_closedPoints_with_finite_separable_residueField_of_smooth f
   have hpt : ∀ m : MaximalSpectrum A, ∃ y : X, y ∈ U ∧ y ∈ X.basicOpen (e m) ∧ y ∈ closedPoints X ∧
-      let := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation y).hom.toAlgebra
+      let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation y).hom.toAlgebra
       Module.Finite k (X.residueField y) ∧ Algebra.IsSeparable k (X.residueField y) := by
     intro m
     have hne : e m ≠ 0 := by
@@ -97,7 +99,7 @@ theorem exists_separableClosedPoints_injective_Γevaluation {k : Type u} [Field 
     have hbo : (X.basicOpen (e m) : Set X).Nonempty := by
       by_contra hemp
       rw [Set.not_nonempty_iff_eq_empty] at hemp
-      exact hne ((basicOpen_eq_bot_iff (e m)).mp (SetLike.coe_injective (by simpa using hemp)))
+      exact hne ((AlgebraicGeometry.basicOpen_eq_bot_iff (e m)).mp (SetLike.coe_injective (by simpa using hemp)))
     obtain ⟨z, hzU, hzb⟩ := hU.inter_open_nonempty _ (X.basicOpen (e m)).isOpen hbo
     obtain ⟨y, hyO, hy⟩ := hdense.inter_open_nonempty ((U : Set X) ∩ X.basicOpen (e m))
       (U.isOpen.inter (X.basicOpen (e m)).isOpen) ⟨z, hzb, hzU⟩
@@ -114,3 +116,4 @@ theorem exists_separableClosedPoints_injective_Γevaluation {k : Type u} [Field 
 end AlgebraicGeometry
 
 end
+end Stacks

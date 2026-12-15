@@ -67,8 +67,8 @@ private theorem specPullbackSectionsIso_natural
     [G.IsQuasicoherent] [H.IsQuasicoherent] (g : G ⟶ H) :
     (moduleSpecΓFunctor (R := S)).map
         ((Scheme.Modules.pullback (Spec.map φ)).map g) ≫
-        (specPullbackSectionsIso R S φ H).hom =
-        (specPullbackSectionsIso R S φ G).hom ≫
+        (AlgebraicGeometry.specPullbackSectionsIso R S φ H).hom =
+        (AlgebraicGeometry.specPullbackSectionsIso R S φ G).hom ≫
         (ModuleCat.extendScalars φ.hom).map ((moduleSpecΓFunctor (R := R)).map g) := by
   have hnatInv : (asIso G.fromTildeΓ).inv ≫
       (tilde.functor (R := R)).map ((moduleSpecΓFunctor (R := R)).map g) =
@@ -173,7 +173,7 @@ private noncomputable def closedFibreQuotientIso
       ModuleCat.of A (((moduleSpecΓFunctor (R := .of A)).obj G) ⧸
         Ideal.span {f} • (⊤ : Submodule A ((moduleSpecΓFunctor (R := .of A)).obj G))) :=
   (restrictScalarsQuot A f).mapIso
-      (specPullbackSectionsIso (.of A) (.of (A ⧸ Ideal.span {f}))
+      (AlgebraicGeometry.specPullbackSectionsIso (.of A) (.of (A ⧸ Ideal.span {f}))
         (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f}))) G) ≪≫
     extendScalarsQuotIso A f ((moduleSpecΓFunctor (R := .of A)).obj G)
 
@@ -196,7 +196,7 @@ private lemma closedFibreQuotientIso_naturality
       (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f}))) g,
     Functor.map_comp, Category.assoc, Category.assoc]
   refine congrArg (fun morphism => (restrictScalarsQuot A f).map
-    (specPullbackSectionsIso (.of A) (.of (A ⧸ Ideal.span {f}))
+    (AlgebraicGeometry.specPullbackSectionsIso (.of A) (.of (A ⧸ Ideal.span {f}))
       (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f}))) G).hom ≫ morphism) ?_
   apply ModuleCat.hom_ext
   with_unfolding_all
@@ -217,7 +217,7 @@ private lemma closedFibreQuotientIso_naturality
 private lemma ambient_refinement_mono
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (f : A) (hf : f ∈ IsLocalRing.maximalIdeal A)
-    {G H : (baseScheme A).Modules} [G.IsCoherent] [H.IsCoherent]
+    {G H : (baseScheme A).Modules} [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent H)]
     (g : G ⟶ H)
     (hregG : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map
@@ -226,11 +226,11 @@ private lemma ambient_refinement_mono
       (Stacks.Divisors.puncturedSpectrum A).ι).map g)) : Mono g := by
   let R := Scheme.Modules.restrictFunctor (Stacks.Divisors.puncturedSpectrum A).ι
   have : IsIso (R.map g) := hg
-  have : (kernel g).IsCoherent := SheafOfModules.kernel_isCoherent g
+  have hcohker : Root.SheafOfModules.IsCoherent (kernel g) := SheafOfModules.kernel_isCoherent g
   have hzero : IsZero (R.obj (kernel g)) :=
     (isZero_kernel_of_mono (R.map g)).of_iso (PreservesKernel.iso R g)
   obtain ⟨n, hn⟩ := maximalIdealPower_smul_top_eq_bot A (kernel g)
-    (SheafOfModules.kernel_isCoherent g) hzero
+    hcohker hzero
   have hreg := regular_of_mono A f (kernel.ι g) hregG ⊤
   have hpow : IsSMulRegular ((moduleSpecΓFunctor (R := .of A)).obj (kernel g)) (f ^ n) :=
     IsSMulRegular.pow n hreg
@@ -246,7 +246,8 @@ private lemma ambient_refinement_mono
     exact (hz value).trans (hz other).symm
   have hzΓ : IsZero ((moduleSpecΓFunctor (R := .of A)).obj (kernel g)) :=
     ModuleCat.isZero_iff_subsingleton.mpr inferInstance
-  have : (kernel g).IsQuasicoherent := isQuasicoherent_of_isCoherent _
+  have : (kernel g).IsQuasicoherent :=
+    @isQuasicoherent_of_isCoherent _ _ _ (kernel g : (baseScheme A).Modules) hcohker
   have := additive_tildeFunctor (.of A)
   have hzker : IsZero (kernel g) :=
     ((tilde.functor (.of A)).map_isZero hzΓ).of_iso (asIso (kernel g).fromTildeΓ).symm
@@ -254,7 +255,7 @@ private lemma ambient_refinement_mono
 
 private lemma ambient_refinement_cokernel_finiteLength
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    {G H : (baseScheme A).Modules} [G.IsCoherent] [H.IsCoherent]
+    {G H : (baseScheme A).Modules} [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent H)]
     (g : G ⟶ H)
     (hg : IsIso ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).map g)) :
@@ -265,7 +266,7 @@ private lemma ambient_refinement_cokernel_finiteLength
   have : IsIso (R.map g) := hg
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   have : H.IsQuasicoherent := isQuasicoherent_of_isCoherent H
-  have : (cokernel g).IsCoherent := SheafOfModules.cokernel_isCoherent g
+  have : (Root.SheafOfModules.IsCoherent (cokernel g)) := SheafOfModules.cokernel_isCoherent g
   have hzero : IsZero (R.obj (cokernel g)) :=
     (isZero_cokernel_of_epi (R.map g)).of_iso (PreservesCokernel.iso R g)
   exact ModuleCat.isFiniteLength_of_iso
@@ -375,7 +376,7 @@ private lemma closedFibre_refinement_index_and_finiteLength
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (f : A) (hf : f ∈ IsLocalRing.maximalIdeal A)
     (T : CoherentTriple A f) (P : PreparedExtension A f T)
-    (G : (baseScheme A).Modules) [G.IsCoherent] (a : G ⟶ P.F')
+    (G : (baseScheme A).Modules) [(Root.SheafOfModules.IsCoherent G)] (a : G ⟶ P.F')
     (hregG : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map
         (homOfLE (le_top : V ≤ ⊤)).op ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))
@@ -389,7 +390,7 @@ private lemma closedFibre_refinement_index_and_finiteLength
           LinearMap.range reduced.hom)).toNat : ℤ) -
         ((Module.length A (LinearMap.ker reduced.hom)).toNat : ℤ) = 0 := by
   intro reduced
-  have : P.F'.IsCoherent := P.coherent
+  have : (Root.SheafOfModules.IsCoherent P.F') := P.coherent
   have : P.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : Mono a := ambient_refinement_mono A f hf a hregG ha
@@ -434,7 +435,7 @@ public theorem preparedExtension_lengthIndex_eq
         ((Module.length A (kernel Q.closedFibreMap).carrier).toNat : ℤ) := by
   obtain ⟨G, a, b, hG, hregG, ha, hb, hopen, hclosed⟩ :=
     exists_compatible_coherent_refinement A f T P Q
-  have : G.IsCoherent := hG
+  have : (Root.SheafOfModules.IsCoherent G) := hG
   let reducedA := (closedFibreSectionsFunctor A f).map a
   let reducedB := (closedFibreSectionsFunctor A f).map b
   obtain ⟨hka, hca, hia⟩ :=

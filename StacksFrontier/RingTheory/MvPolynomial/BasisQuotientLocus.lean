@@ -32,8 +32,8 @@ open MvPolynomial TensorProduct Module
 universe u
 
 /-- A finite locally free module is finite. -/
-theorem Module.IsFiniteLocallyFreeOfRank.moduleFinite {A : Type u} [CommRing A] {M : Type u}
-    [AddCommGroup M] [Module A M] {d : ℕ} (h : Module.IsFiniteLocallyFreeOfRank A M d) :
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.moduleFinite {A : Type u} [CommRing A] {M : Type u}
+    [AddCommGroup M] [Module A M] {d : ℕ} (h : Stacks.Module.IsFiniteLocallyFreeOfRank A M d) :
     Module.Finite A M := by
   obtain ⟨ι, f, hspan, hbasis⟩ := h
   refine Module.Finite.of_localizationSpan (Set.range f) hspan ?_
@@ -148,7 +148,7 @@ end BaseChange
 
 /-- A spanning family in a vector space of dimension `d` has a spanning subfamily indexed by
 `Fin d`. -/
-private theorem _root_.Submodule.exists_fin_span_range_comp_eq_top {K P X : Type*} [Field K]
+private theorem _root_.Stacks.Submodule.exists_fin_span_range_comp_eq_top {K P X : Type*} [Field K]
     [AddCommGroup P] [Module K P] [Module.Finite K P] {d : ℕ} (hd : finrank K P = d)
     (v : X → P) (hv : Submodule.span K (Set.range v) = ⊤) :
     ∃ α : Fin d → X, Submodule.span K (Set.range (v ∘ α)) = ⊤ := by
@@ -163,7 +163,7 @@ private theorem _root_.Submodule.exists_fin_span_range_comp_eq_top {K P X : Type
   let e : Fin d ≃ b := (Fintype.equivFinOfCardEq hcard).symm
   choose α hα using fun l ↦ hbsub (e l).property
   refine ⟨α, ?_⟩
-  rw [show v ∘ α = Subtype.val ∘ e from funext hα, EquivLike.range_comp, Subtype.range_coe, hb]
+  rw [show v ∘ α = Subtype.val ∘ e from _root_.funext hα, EquivLike.range_comp, Subtype.range_coe, hb]
 
 section Locus
 
@@ -249,7 +249,7 @@ theorem span_eq_top_away_of_surjective (g : A)
 
 /-- A spanning family of `d` elements of a module surjecting onto a finite locally free module of
 rank `d` is linearly independent. -/
-theorem _root_.LinearIndependent.of_span_eq_top_of_surjective {B : Type u} [CommRing B]
+theorem _root_.Stacks.LinearIndependent.of_span_eq_top_of_surjective {B : Type u} [CommRing B]
     {N P : Type u} [AddCommGroup N] [Module B N] [AddCommGroup P] [Module B P]
     (σ : N →ₗ[B] P) (hσ : Function.Surjective σ) (hP : Module.IsFiniteLocallyFreeOfRank B P d)
     (v : Fin d → N) (hv : Submodule.span B (Set.range v) = ⊤) : LinearIndependent B v :=
@@ -303,7 +303,7 @@ theorem exists_isBasisIdeal_away_monomial
   classical
   have := hM.moduleFinite
   let κ := p.ResidueField
-  obtain ⟨hfin, hrank⟩ := IsFiniteLocallyFreeOfRank.finite_and_finrank_eq (hM.baseChange κ)
+  obtain ⟨hfin, hrank⟩ := Stacks.Module.IsFiniteLocallyFreeOfRank.finite_and_finrank_eq (hM.baseChange κ)
   obtain ⟨α, hα⟩ := Submodule.exists_fin_span_range_comp_eq_top hrank _
     (span_range_tmul_mk_monomial_eq_top (B := κ) J)
   let fm : Fin d → MvPolynomial ι R := fun l ↦ monomial (α l) 1

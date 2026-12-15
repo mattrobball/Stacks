@@ -63,9 +63,10 @@ nonempty open of the irreducible `Y_{n,d}` and is therefore dense.
 * [Stacks Project, Tag 024Y](https://stacks.math.columbia.edu/tag/024Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry
 
@@ -230,7 +231,7 @@ private theorem quasiFinite_away (b : universalQuotientRing n d) (hb : AwayCond 
 presentation with as many relations as variables, which is a relative global complete
 intersection because the fibres of a quasi-finite algebra are zero-dimensional. -/
 private theorem syntomic_away (b : universalQuotientRing n d) (hb : AwayCond n d b) :
-    (algebraMap (universalCoefficientRing n d) (Localization.Away b)).Syntomic := by
+    (RingHom.Syntomic (algebraMap (universalCoefficientRing n d) (Localization.Away b))) := by
   rw [RingHom.syntomic_iff,
     show (algebraMap (universalCoefficientRing n d) (Localization.Away b)).toAlgebra
       = (inferInstance : Algebra (universalCoefficientRing n d) (Localization.Away b)) from
@@ -249,7 +250,7 @@ private theorem syntomic_away (b : universalQuotientRing n d) (hb : AwayCond n d
       ((Equiv.optionEquivSumPUnit _).trans (Equiv.sumComm _ _))
   have : Algebra.IsRelativeGlobalCompleteIntersection (universalCoefficientRing n d)
       (Localization.Away b) := ⟨⟨n + 1, n + 1,
-        (Q.localizationAwayComp c (Localization.Away b)).reindex eqv eqv,
+        ((Algebra.Presentation.localizationAwayComp Q c (Localization.Away b))).reindex eqv eqv,
         Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_quasiFinite _ rfl⟩⟩
   exact Algebra.Syntomic.of_isRelativeGlobalCompleteIntersection _ _
 
@@ -441,3 +442,4 @@ theorem exists_dense_opens_etale_universalQuasiFiniteMorphism
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,6 +44,7 @@ horizontal **isomorphism** induces an isomorphism of complexes.
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,8 +54,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe uD uM uO uI
 
@@ -72,7 +73,7 @@ variable (p : ℕ) (D : Type uD) [CommRing D] (M : Type uM) [AddCommGroup M] [Mo
 `D`-linear map `e : M → N`**: the completion of `e ⊗ 1 : M ⊗_D Ω^i_D → N ⊗_D Ω^i_D`. -/
 def horizontalTerm (i : ℕ) :
     CompletedTensor p D (Om i) M →+ CompletedTensor p D (Om i) N :=
-  (AdicCompletion.map (pAdicIdeal (A := D) p)
+  (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
     (TensorProduct.map e (LinearMap.id (R := D) (M := Om i)))).toAddMonoidHom
 
 /-- The degree-`i` component on the image of an uncompleted pure tensor: `m ⊗ ω ↦ e m ⊗ ω`. -/
@@ -94,7 +95,7 @@ variable (wedge : ∀ i, Om i →ₗ[D] Om 1 →ₗ[D] Om (i + 1)) (deRham : ∀
   (nablaN : CompletedConnection p D (Om 1) dmap N)
   (hleib : IsGradedLeibniz D Om wedge deRham dmap)
   (hnabla : ∀ m : M, nablaN (e m) =
-    AdicCompletion.map (pAdicIdeal (A := D) p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e (LinearMap.id (R := D) (M := Om 1))) (nablaM m))
 
 include hnabla in
@@ -144,7 +145,7 @@ variable (p : ℕ) (D : Type uD) [CommRing D] (M : Type uM) [AddCommGroup M] [Mo
 /-- The degree-`i` component of the map induced by a `D`-linear equivalence is bijective. -/
 theorem horizontalTerm_bijective (i : ℕ) :
     Function.Bijective (horizontalTerm p D M N Om (e : M →ₗ[D] N) i) :=
-  (AdicCompletion.congr (pAdicIdeal (A := D) p)
+  (AdicCompletion.congr (DividedPowers.pAdicIdeal (A := D) p)
     (TensorProduct.congr e (LinearEquiv.refl D (Om i)))).bijective
 
 variable (wedge : ∀ i, Om i →ₗ[D] Om 1 →ₗ[D] Om (i + 1)) (deRham : ∀ i, Om i →+ Om (i + 1))
@@ -152,7 +153,7 @@ variable (wedge : ∀ i, Om i →ₗ[D] Om 1 →ₗ[D] Om (i + 1)) (deRham : ∀
   (nablaN : CompletedConnection p D (Om 1) dmap N)
   (hleib : IsGradedLeibniz D Om wedge deRham dmap)
   (hnabla : ∀ m : M, nablaN (e m) =
-    AdicCompletion.map (pAdicIdeal (A := D) p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map (e : M →ₗ[D] N) (LinearMap.id (R := D) (M := Om 1))) (nablaM m))
 
 include hnabla in
@@ -230,3 +231,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

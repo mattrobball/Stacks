@@ -48,23 +48,25 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 08JQ](https://stacks.math.columbia.edu/tag/08JQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The derived pullbacks of algebraic spaces are stated on the standard model of the derived
 category, so the comparisons with them must be too. -/
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The comparison from the derived to the degreewise pullback of a complex is the comparison
 `CategoryTheory.PullbackData.complexComparison` of the inverse image of modules. -/
@@ -87,7 +89,7 @@ theorem singleComparison_toposPullbackData_eq {X X' : AlgebraicSpaces B S hS} (g
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj N) ≫
         DerivedCategory.Q.map ((HomologicalComplex.singleMapHomologicalComplex
           ((toposPullbackData B S hS).pull g) (ComplexShape.up ℤ) 0).hom.app N) :=
-  PullbackData.singleComparison_eq_complexComparison_comp _ _ _ g N
+  CategoryTheory.PullbackData.singleComparison_eq_complexComparison_comp _ _ _ g N
 
 /-- **`Q(g^*(N[0])) ≅ (g^*N)[0]`**, with the degreewise pullback on the left spelled through
 `AlgebraicGeometry.Space.modulePullback` and the pullback on the right that of the pullback
@@ -142,7 +144,7 @@ theorem smallEtaleDerivedModulePullbackQComparison_single_comp {X X' : Algebraic
 section RelHom
 
 variable {I : Type*} [Category* I] {π : I ⥤ AlgebraicSpaces B S hS} {X : AlgebraicSpaces B S hS}
-  (κ : PullbackData.ConeTo π X) (E : toposDerived B S hS X) {F : toposModules B S hS X}
+  (κ : CategoryTheory.PullbackData.ConeTo π X) (E : toposDerived B S hS X) {F : toposModules B S hS X}
   (α : E ⟶ (DerivedCategory.singleFunctor (toposModules B S hS X) 0).obj F)
   [hZ : ∀ i : I, ((smallEtaleDerivedModulePullback B S hS (κ.leg i)).obj E).IsLE 0]
   [hθ : ∀ i : I, IsIso ((toposPullbackData B S hS).degreeZeroCompare
@@ -189,7 +191,7 @@ theorem bijective_relHomDegreeZero_toposPullbackData_app_iff (G : toposModules B
             ((DerivedCategory.singleFunctor (toposModules B S hS X) 0).obj G) =>
         ψ ≫ smallEtaleDerivedModulePullbackQComparison (κ.leg i)
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)) := by
-  rw [PullbackData.bijective_relHomDegreeZero_app_iff (toposPullbackData B S hS)
+  rw [CategoryTheory.PullbackData.bijective_relHomDegreeZero_app_iff (toposPullbackData B S hS)
     (fun f => smallEtaleDerivedModulePullback B S hS f)
     (fun f => smallEtaleDerivedModulePullbackComparison B S hS f)
     (hL := fun f => isLeftDerivedFunctor_smallEtaleDerivedModulePullback f)
@@ -197,10 +199,11 @@ theorem bijective_relHomDegreeZero_toposPullbackData_app_iff (G : toposModules B
     (hid := fun X => isIso_smallEtaleDerivedIdLift X) κ E α
     (toposPullbackData_isCoherent B S hS) G i,
     ← smallEtaleDerivedModulePullbackQComparison_single_comp]
-  exact Iso.bijective_comp_comp_hom_iff _ _
+  exact CategoryTheory.Iso.bijective_comp_comp_hom_iff _ _
 
 end RelHom
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

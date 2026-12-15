@@ -44,11 +44,13 @@ target is the canonical map obtained from the universal property of localization
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 private lemma localization_generalizingMap (A : Type u) [CommRing A]
@@ -74,13 +76,13 @@ private lemma localization_generalizingMap (A : Type u) [CommRing A]
 private lemma localization_isPullback (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B] (S : Submonoid A) :
     IsPullback
-      (Scheme.Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap B (Localization (S.map (algebraMap A B))))).op)
-      (Scheme.Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (IsLocalization.map (Localization (S.map (algebraMap A B)))
           (algebraMap A B) S.le_comap_map)).op)
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op) := by
   let : Algebra (Localization S) (Localization (S.map (algebraMap A B))) :=
     (IsLocalization.map (Localization (S.map (algebraMap A B))) (algebraMap A B)
       S.le_comap_map).toAlgebra
@@ -93,89 +95,89 @@ private lemma localization_isPullback (A B : Type u) [CommRing A] [CommRing B]
   have hp : Algebra.IsPushout A B (Localization S)
       (Localization (S.map (algebraMap A B))) :=
     Algebra.isPushout_of_isLocalization S (Localization S) B _
-  exact isPullback_SpecMap_of_isPushout _ _ _ _
+  exact AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_of_isPushout A B (Localization S)
       (Localization (S.map (algebraMap A B))))
 
 private lemma localization_isDominant (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (S : Submonoid A) :
     let f : Localization S →+* Localization (S.map (algebraMap A B)) :=
       IsLocalization.map (Localization (S.map (algebraMap A B))) (algebraMap A B)
         S.le_comap_map
     let _ : Algebra (Localization S) (Localization (S.map (algebraMap A B))) := f.toAlgebra
-    IsDominant (Scheme.Spec.map (CommRingCat.ofHom f).op) := by
+    AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op) := by
   let f : Localization S →+* Localization (S.map (algebraMap A B)) :=
     IsLocalization.map (Localization (S.map (algebraMap A B))) (algebraMap A B)
       S.le_comap_map
   let : Algebra (Localization S) (Localization (S.map (algebraMap A B))) := f.toAlgebra
-  let g := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op
-  let q := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let g := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op
+  let q := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
   have sq := localization_isPullback A B S
-  have : IsDominant q := h
-  have hpb : IsDominant (pullback.snd q g) :=
+  have : AlgebraicGeometry.IsDominant q := h
+  have hpb : AlgebraicGeometry.IsDominant (pullback.snd q g) :=
     isDominant_pullback_snd_of_generalizingMap q g (localization_generalizingMap A S)
-  have hcomp : IsDominant (sq.isoPullback.hom ≫ pullback.snd q g) := inferInstance
+  have hcomp : AlgebraicGeometry.IsDominant (sq.isoPullback.hom ≫ pullback.snd q g) := inferInstance
   rwa [sq.isoPullback_hom_snd] at hcomp
 
 /-- `Spec` of a composite of ring maps is the composite of the `Spec` maps. -/
 private theorem spec_map_comp_ofHom {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
     (f : R →+* S) (g : S →+* T) :
-    Scheme.Spec.map (CommRingCat.ofHom g).op ≫ Scheme.Spec.map (CommRingCat.ofHom f).op =
-      Scheme.Spec.map (CommRingCat.ofHom (g.comp f)).op := by
-  rw [← Scheme.Spec.map_comp]
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op =
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (g.comp f)).op := by
+  rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
   congr 1
 
 private theorem bot_specMap_universalHomeomorphism
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A (⊥ : Subalgebra A B))).op) := by
   let R : Subalgebra A B := ⊥
   let f : CommRingCat.of A ⟶ CommRingCat.of R := CommRingCat.ofHom (algebraMap A R)
   let g : CommRingCat.of R ⟶ CommRingCat.of B := CommRingCat.ofHom R.val.toRingHom
-  let F := Scheme.Spec.map f.op
-  let G := Scheme.Spec.map g.op
+  let F := AlgebraicGeometry.Scheme.Spec.map f.op
+  let G := AlgebraicGeometry.Scheme.Spec.map g.op
   have hs : Function.Surjective (algebraMap A R) := fun x => by
     obtain ⟨a, ha⟩ : (x : B) ∈ Set.range (algebraMap A B) := x.property
     exact ⟨a, Subtype.ext ha⟩
-  have hfactor : G ≫ F = Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
+  have hfactor : G ≫ F = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
     exact spec_map_comp_ofHom (algebraMap A R) R.val.toRingHom
-  have hdomF : IsDominant F := by
-    have : IsDominant (G ≫ F) := hfactor ▸ h
-    exact IsDominant.of_comp G F
-  have : IsClosedImmersion F := IsClosedImmersion.spec_of_surjective f hs
+  have hdomF : AlgebraicGeometry.IsDominant F := by
+    have : AlgebraicGeometry.IsDominant (G ≫ F) := hfactor ▸ h
+    exact AlgebraicGeometry.IsDominant.of_comp G F
+  have : AlgebraicGeometry.IsClosedImmersion F := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective f hs
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective F).mpr
-    ⟨IsIntegralHom.SpecMap_iff.mpr
+    ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr
         (algebraMap_isIntegral_iff.mpr (Algebra.isIntegral_of_surjective hs)),
       inferInstance,
-      surjective_of_isDominant_of_isClosed_range F
-        (Scheme.Hom.isClosedEmbedding F).isClosed_range⟩
+      AlgebraicGeometry.surjective_of_isDominant_of_isClosed_range F
+        (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding F).isClosed_range⟩
 
 private theorem bot_subalgebra_to_target_universalHomeomorphism
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (h : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom ((⊥ : Subalgebra A B).val.toRingHom)).op) := by
   let A0 : Subalgebra A B := ⊥
   let f0 : A →+* A0 := algebraMap A A0
   let g0 : A0 →+* B := A0.val.toRingHom
   have hfg : g0.comp f0 = algebraMap A B := RingHom.ext fun _ => rfl
   have h' : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (g0.comp f0)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (g0.comp f0)).op) := by
     rwa [hfg]
   have : MorphismProperty.HasOfPostcompProperty
       (@UniversalHomeomorphism.{u}) (@UniversalHomeomorphism.{u}) :=
     universalHomeomorphism_hasTwoOutOfThreeProperty.toHasOfPostcompProperty
   exact MorphismProperty.of_postcomp (@UniversalHomeomorphism.{u})
-    (Scheme.Spec.map (CommRingCat.ofHom g0).op)
-    (Scheme.Spec.map (CommRingCat.ofHom f0).op)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g0).op)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f0).op)
     (bot_specMap_universalHomeomorphism A B hdom) (spec_map_comp_ofHom f0 g0 ▸ h')
 
 private lemma clear_special_step {B : Type u} [CommRing B] (E : Subring B)
@@ -346,14 +348,14 @@ private theorem localized_subalgebra_range_eq_adjoin {A B : Type u}
 
 private theorem localized_relativeWeakNormalization_isUniversalHomeomorphism
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (S : Submonoid A) :
     let C := relativeWeakNormalization A B
     let _ : Algebra A C := inferInstance
     let g : Localization S →+* Localization (S.map (algebraMap A C)) :=
       localized_base_map S C
     let _ : Algebra (Localization S) (Localization (S.map (algebraMap A C))) := g.toAlgebra
-    UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom g).op) := by
+    UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op) := by
   let C := relativeWeakNormalization A B
   let g : Localization S →+* Localization (S.map (algebraMap A C)) :=
     localized_base_map S C
@@ -364,7 +366,7 @@ private theorem localized_relativeWeakNormalization_isUniversalHomeomorphism
 
 private theorem localized_original_relativeWeakNormalization_le
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (S : Submonoid A) :
     let f : Localization S →+* Localization (S.map (algebraMap A B)) :=
       IsLocalization.map (Localization (S.map (algebraMap A B))) (algebraMap A B)
@@ -383,10 +385,10 @@ private theorem localized_original_relativeWeakNormalization_le
   let CLoc := Localization (S.map (algebraMap A C))
   let : Algebra (Localization S) CLoc := (localized_base_map S C).toAlgebra
   let g := localized_subalgebra_algHom S C
-  have hdom : IsDominant (Scheme.Spec.map (CommRingCat.ofHom f).op) := by
+  have hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op) := by
     simpa [f] using localization_isDominant A B h S
   have hUH : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (localized_base_map S C)).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (localized_base_map S C)).op) :=
     localized_relativeWeakNormalization_isUniversalHomeomorphism A B h S
   change Algebra.adjoin (Localization S)
       (algebraMap B (Localization (S.map (algebraMap A B))) ''
@@ -470,7 +472,7 @@ private theorem adjoin_special_isUniversalHomeomorphism
       ∃ p : ℕ, p.Prime ∧ (p : B) * y ∈ E ∧ y ^ p ∈ E)) :
     let X := Algebra.adjoin E ({y} : Set B)
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap E X)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap E X)).op) := by
   let X := Algebra.adjoin E ({y} : Set B)
   have hinj : Function.Injective (algebraMap E X) := fun _ _ hab =>
     Subtype.ext (congrArg (fun z : X => (z : B)) hab)
@@ -495,7 +497,7 @@ private theorem adjoin_special_isUniversalHomeomorphism
 
 private theorem special_element_mem_relativeWeakNormalization
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (y : B)
     (hy : ((y ^ 2 ∈ relativeWeakNormalization A B ∧
         y ^ 3 ∈ relativeWeakNormalization A B) ∨
@@ -510,8 +512,8 @@ private theorem special_element_mem_relativeWeakNormalization
   have : MorphismProperty.IsStableUnderComposition (@UniversalHomeomorphism.{u}) :=
     universalHomeomorphism_hasTwoOutOfThreeProperty.toIsStableUnderComposition
   have hcomp := MorphismProperty.comp_mem (@UniversalHomeomorphism.{u})
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap C X)).op)
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C X)).op)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)
     (adjoin_special_isUniversalHomeomorphism C y hy)
     (relativeWeakNormalization_isUniversalHomeomorphism A B h)
   rw [spec_map_comp_ofHom] at hcomp
@@ -526,7 +528,7 @@ private theorem special_element_mem_relativeWeakNormalization
 
 private theorem localized_relativeWeakNormalization_le_adjoin
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (S : Submonoid A) :
     let f : Localization S →+* Localization (S.map (algebraMap A B)) :=
       IsLocalization.map (Localization (S.map (algebraMap A B))) (algebraMap A B)
@@ -551,10 +553,10 @@ private theorem localized_relativeWeakNormalization_le_adjoin
       simpa [R, RB, H] using localized_subalgebra_range_eq_adjoin S C]
     ext x
     simp [localized_subalgebra_algHom]
-  have hD : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op) :=
+  have hD : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op) :=
     relativeWeakNormalization_isUniversalHomeomorphism R RB
       (by simpa [f, R, RB] using localization_isDominant A B h S)
-  have : Surjective (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op) :=
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op) :=
     ((universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp hD).2.2
   let A0 : Subalgebra R D := ⊥
   have : IsScalarTower R A0 D := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun _ => rfl)
@@ -596,7 +598,7 @@ private theorem localized_relativeWeakNormalization_le_adjoin
 S⁻¹B' = (S⁻¹B)' as S⁻¹A-subalgebras of S⁻¹B, for Spec B → Spec A dominant"]
 public theorem relativeWeakNormalization_localization
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (S : Submonoid A) :
     let f : Localization S →+* Localization (S.map (algebraMap A B)) :=
       IsLocalization.map (Localization (S.map (algebraMap A B))) (algebraMap A B)
@@ -611,3 +613,4 @@ public theorem relativeWeakNormalization_localization
     (localized_relativeWeakNormalization_le_adjoin (A := A) (B := B) h S)
 
 end AlgebraicGeometry
+end Stacks

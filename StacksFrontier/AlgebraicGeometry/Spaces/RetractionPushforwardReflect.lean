@@ -27,18 +27,20 @@ quasi-coherent module.
   isomorphic, compatibly with the identifications with `𝒢`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] isContinuous_smallBaseChange
 
@@ -69,7 +71,7 @@ include hs in
 /-- **On an affine chart, a function of `X'` is a function of `X₀` plus a combination of the
 `ι v` with coefficients functions of `X₀`.** -/
 theorem exists_eq_sharp_add_sum (U : SmallEtale B S hS X₀.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (a : (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X'.obj X'.property).O).obj.obj
         (op ((smallBaseChange B S hS r hrep).obj U))) :
@@ -133,7 +135,7 @@ theorem exists_eq_sharp_add_sum (U : SmallEtale B S hS X₀.obj)
 omit [Field k] in
 /-- An additive map commuting with the actions of the elements `σ b` and `e w` commutes with the
 action of every element `σ b + ∑ e (v l) * σ (c l)`. -/
-theorem _root_.AddMonoidHom.map_smul_of_generators {R A W N₁ N₂ : Type*} [CommRing R] [CommRing A]
+theorem _root_.Stacks.AddMonoidHom.map_smul_of_generators {R A W N₁ N₂ : Type*} [CommRing R] [CommRing A]
     [AddCommGroup N₁] [AddCommGroup N₂] [Module R N₁] [Module R N₂] (σ : A →+* R) (e : W → R)
     (g : N₁ →+ N₂) (hlin : ∀ b y, g (σ b • y) = σ b • g y) (hι : ∀ w y, g (e w • y) = e w • g y)
     (b : A) {n : ℕ} (v : Fin n → W) (c : Fin n → A) (x : N₁) :
@@ -153,7 +155,7 @@ theorem retractionPushforward_hom_smul_of_isAffine
     (hφ : ∀ v : ↥M, retractionMultiplication B S hS r hrep M ι F₁ v ≫ φ =
       φ ≫ retractionMultiplication B S hS r hrep M ι F₂ v)
     (U : SmallEtale B S hS X₀.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (g : F₁.val.obj (op ((smallBaseChange B S hS r hrep).obj U)) →+
       F₂.val.obj (op ((smallBaseChange B S hS r hrep).obj U)))
     (hg : ∀ x, g x = φ.val.app (op U) x)
@@ -173,13 +175,13 @@ theorem retractionPushforward_hom_smul_of_isAffine
         (ι w).val (op ((smallBaseChange B S hS r hrep).obj U)) • g y := fun w y =>
     ((hg _).trans (congrArg (fun ψ => ψ.val.app (op U) y) (hφ w))).trans
       (congrArg (fun z => (ι w).val (op ((smallBaseChange B S hS r hrep).obj U)) • z) (hg y).symm)
-  exact g.map_smul_of_generators (sharpChart B S hS r hrep U)
-    (fun w => (ι w).val (op ((smallBaseChange B S hS r hrep).obj U))) hlin hι b v c x
+  exact (AddMonoidHom.map_smul_of_generators (g := g) (sharpChart B S hS r hrep U)
+    (fun w => (ι w).val (op ((smallBaseChange B S hS r hrep).obj U))) hlin hι b v c x)
 
 omit [Field k] in
 /-- For an adjunction whose counit is invertible at `M` and `N`, every morphism `R M ⟶ R N` is the
 image of a morphism `M ⟶ N`. -/
-theorem _root_.CategoryTheory.Adjunction.map_preimage_of_isIso_counit {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_preimage_of_isIso_counit {C D : Type*} [Category C]
     [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) {M N : D} [IsIso (adj.counit.app M)]
     [IsIso (adj.counit.app N)] (g : R.obj M ⟶ R.obj N) :
     R.map (inv (adj.counit.app M) ≫ L.map g ≫ adj.counit.app N) = g := by
@@ -196,7 +198,7 @@ theorem _root_.CategoryTheory.Adjunction.map_preimage_of_isIso_counit {C D : Typ
 omit [Field k] in
 /-- For an adjunction whose counit is invertible at `M`, the right adjoint is injective on
 morphisms out of `M`. -/
-theorem _root_.CategoryTheory.Adjunction.map_injective_of_isIso_counit {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_injective_of_isIso_counit {C D : Type*} [Category C]
     [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) {M N : D} [IsIso (adj.counit.app M)]
     {θ θ' : M ⟶ N} (h : R.map θ = R.map θ') : θ = θ' := by
   have e : ∀ t : M ⟶ N, t = inv (adj.counit.app M) ≫ L.map (R.map t) ≫ adj.counit.app N :=
@@ -212,7 +214,7 @@ charts do. -/
 theorem modules_section_ext_of_isAffine {Z : AlgebraicSpaces B S hS}
     (N : Modules.{u, u} B S hS Z.obj Z.property) {U : SmallEtale B S hS Z.obj} (x
         y : N.val.obj (op U))
-    (h : ∀ (V : SmallEtale B S hS Z.obj) (j : V ⟶ U), IsAffine (chartScheme V) →
+    (h : ∀ (V : SmallEtale B S hS Z.obj) (j : V ⟶ U), AlgebraicGeometry.IsAffine (chartScheme V) →
       N.val.map j.op x = N.val.map j.op y) : x = y :=
   SmallEtale.C1573.eq_of_forall_isAffine B S hS Z.obj Z.property
     (C1573.isSheaf_forget_factor B S hS Z.obj Z.property N) h
@@ -283,7 +285,7 @@ include hs in
 quasi-coherent modules commuting with the square-zero functions is the direct image of a
 morphism. -/
 theorem exists_retractionPushforward_map_eq (hr : IsAffineHom B S hS r.hom)
-    (hF₁ : F₁.IsQuasicoherentOnSite) (hF₂ : F₂.IsQuasicoherentOnSite)
+    (hF₁ : (SheafOfModules.IsQuasicoherentOnSite F₁)) (hF₂ : (SheafOfModules.IsQuasicoherentOnSite F₂))
     (φ : (retractionPushforward B S hS r hrep).obj F₁ ⟶
       (retractionPushforward B S hS r hrep).obj F₂)
     (hφ : ∀ v : ↥M, retractionMultiplication B S hS r hrep M ι F₁ v ≫ φ =
@@ -296,7 +298,7 @@ theorem exists_retractionPushforward_map_eq (hr : IsAffineHom B S hS r.hom)
   refine ⟨inv (adj.counit.app F₁) ≫ ((directImageRingEquivalence B S hS r hrep).functor ⋙
     directImageAlgebraPullback B S hS r).map g ≫ adj.counit.app F₂, ?_⟩
   ext U x
-  exact congrArg (fun t => t.val.app U x) (adj.map_preimage_of_isIso_counit g)
+  exact congrArg (fun t => t.val.app U x) ((CategoryTheory.Adjunction.map_preimage_of_isIso_counit adj g))
 
 omit [Field k] in
 variable (r hrep) in
@@ -316,21 +318,21 @@ variable (r hrep) in
 /-- The direct image along small-chart base change is faithful on morphisms out of a
 quasi-coherent module, for an affine morphism. -/
 theorem retractionPushforward_map_injective (hr : IsAffineHom B S hS r.hom)
-    {G₁ G₂ : Modules.{u, u} B S hS X'.obj X'.property} (hG₁ : G₁.IsQuasicoherentOnSite)
+    {G₁ G₂ : Modules.{u, u} B S hS X'.obj X'.property} (hG₁ : (SheafOfModules.IsQuasicoherentOnSite G₁))
     {t t' : G₁ ⟶ G₂}
     (h : (retractionPushforward B S hS r hrep).map t =
       (retractionPushforward B S hS r hrep).map t') :
     t = t' := by
   have := isIso_siteAdjunction_counit_app B S hS r hr hrep G₁ hG₁
-  exact (siteAdjunction B S hS r hrep).map_injective_of_isIso_counit
-    (siteDirectImage_map_eq_of_retractionPushforward_map_eq B S hS r hrep h)
+  exact (CategoryTheory.Adjunction.map_injective_of_isIso_counit (siteAdjunction B S hS r hrep)
+    (siteDirectImage_map_eq_of_retractionPushforward_map_eq B S hS r hrep h))
 
 variable (r) in
 include hs in
 /-- **An isomorphism of direct images commuting with the square-zero functions is the direct
 image of an isomorphism.** -/
 theorem exists_iso_retractionPushforward_map_eq (hr : IsAffineHom B S hS r.hom)
-    (hF₁ : F₁.IsQuasicoherentOnSite) (hF₂ : F₂.IsQuasicoherentOnSite)
+    (hF₁ : (SheafOfModules.IsQuasicoherentOnSite F₁)) (hF₂ : (SheafOfModules.IsQuasicoherentOnSite F₂))
     (φ : (retractionPushforward B S hS r hrep).obj F₁ ≅
       (retractionPushforward B S hS r hrep).obj F₂)
     (hφ : ∀ v : ↥M, retractionMultiplication B S hS r hrep M ι F₁ v ≫ φ.hom =
@@ -356,9 +358,9 @@ variable {i₂ : X₀ ⟶ X'} {hi₂ : i₂ ≫ r = 𝟙 X₀}
   (hs₂ : IsSplitThickeningBy B S hS r hrep i₂ hi₂ M ψ₀ ψ'₂ ι₂)
   {G : Modules.{u, u} B S hS X₀.obj X₀.property}
   (ψ₁ : (modulePullback B S hS i).obj F₁ ≅ G) (ψ₂ : (modulePullback B S hS i₂).obj F₂ ≅ G)
-  (hF₁ : F₁.IsQuasicoherentOnSite) (hF₂ : F₂.IsQuasicoherentOnSite)
+  (hF₁ : (SheafOfModules.IsQuasicoherentOnSite F₁)) (hF₂ : (SheafOfModules.IsQuasicoherentOnSite F₂))
   (hflat₁ : ∀ U : SmallEtale B S hS X₀.obj,
-    IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
     ∀ n : Fin (Module.finrank k M) → F₁.val.obj (op (retractionChartDiagram B S hS r hrep i
       hi U).V),
       ∑ j, (ι (Deformation.ModuleDeformation.stdBasis M j)).val
@@ -369,7 +371,7 @@ variable {i₂ : X₀ ⟶ X'} {hi₂ : i₂ ≫ r = 𝟙 X₀}
                 (retractionChartDiagram B S hS r hrep i hi U).V)
               (F₁.val.obj (op (retractionChartDiagram B S hS r hrep i hi U).V))))
   (hflat₂ : ∀ U : SmallEtale B S hS X₀.obj,
-    IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
     ∀ n : Fin (Module.finrank k M) → F₂.val.obj (op (retractionChartDiagram B S hS r hrep i₂
       hi₂ U).V),
       ∑ j, (ι₂ (Deformation.ModuleDeformation.stdBasis M j)).val
@@ -430,3 +432,4 @@ end Injective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

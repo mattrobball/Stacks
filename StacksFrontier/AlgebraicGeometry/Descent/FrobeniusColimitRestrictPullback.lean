@@ -79,16 +79,18 @@ here.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (V : X.Opens)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (V : X.Opens)
   (hV : IsInCharacteristic V.toScheme p)
 
 /-- **Restriction of a `colim_F 𝒪_X`-module to the open subscheme `V`, presented through the
@@ -102,7 +104,7 @@ supplied by hand because the composite is definitionally, not syntactically, the
 functor. -/
 noncomputable def frobeniusColimitModuleRestrictIsoSiteRestrict :
     frobeniusColimitModuleRestrict X p hX V hV ≅ frobeniusColimitSiteRestrict X p hX V hV := by
-  let H : Topology.IsOpenEmbedding (TopCat.Hom.hom V.ι.base) := Scheme.Hom.isOpenEmbedding V.ι
+  let H : Topology.IsOpenEmbedding (TopCat.Hom.hom V.ι.base) := AlgebraicGeometry.Scheme.Hom.isOpenEmbedding V.ι
   letI : H.isOpenMap.functor.IsContinuous
       (Opens.grothendieckTopology (V.toScheme : TopCat))
       (Opens.grothendieckTopology (X : TopCat)) := H.functor_isContinuous
@@ -181,3 +183,4 @@ theorem exists_cover_free_frobeniusColimitPullback
 end AlgebraicGeometry
 
 end
+end Stacks

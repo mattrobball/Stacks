@@ -43,14 +43,16 @@ is then reindexed into cohomological degrees by `HomologicalComplex.extendMap`.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open scoped ChangeOfRings TensorProduct
 
 universe u v w
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {A' : Type w} [CommRing A']
   {B : CommAlgCat.{max u w v} A} {B' : CommAlgCat.{max u w v} A'}
@@ -273,3 +275,4 @@ theorem squareFunctoriality_resolution_comp {A A' A'' : Type u} [CommRing A] [Co
 end CommAlgCat
 
 end
+end Stacks

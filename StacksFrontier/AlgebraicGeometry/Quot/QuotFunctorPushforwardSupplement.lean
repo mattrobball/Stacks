@@ -26,18 +26,20 @@ a morphism of Quot functors `Quot_{F/X/B} ⟶ Quot_{G/Y/B}`.
   `Quot_{F/X/B}(T)` lies in `Quot_{G/Y/B}(T)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotPushforwardSituation
 
@@ -49,7 +51,7 @@ affine morphism `π` is quasi-coherent.
 This is the form of Stacks 07U8 with no hypothesis,
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional`. -/
 theorem isQuasicoherentOnSite_pushforwardModule' :
-    D.pushforwardModule.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite D.pushforwardModule) :=
   isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS D.π D.affine
     D.F D.quasicoherent
 
@@ -70,7 +72,7 @@ the comparison `G_T ≅ π_{T,*}F_T`, recorded — as the quotients themselves a
 def pushforwardQuotient' (c : PushforwardComparison D) (T : SchemesOver D.base)
     (K : Subobject (D.sourceSituation.baseChangeModule T)) :
     Subobject (D.targetSituation'.baseChangeModule T) :=
-  Functor.conjSubobject (c.iso T) K
+  CategoryTheory.Functor.conjSubobject (c.iso T) K
 
 /-- **The quotient of `G_T` by the direct image of a quotient is the direct image of that
 quotient**: the quotient of `G_T` by `pushforwardQuotient c T K` is `π_{T,*}(F_T/K)`. -/
@@ -80,7 +82,7 @@ def pushforwardQuotientCokernelIso' (c : PushforwardComparison D) (T : SchemesOv
       (modulePushforward B S hS (D.baseChangeOfMap T)).obj
         (D.sourceSituation.quotientModule T K) :=
   letI := c.preservesEpimorphisms T
-  Functor.conjSubobjectCokernelIso (c.iso T) K
+  CategoryTheory.Functor.conjSubobjectCokernelIso (c.iso T) K
 
 /-- **The inputs the morphism of Stacks 0DP1 is built from**, bundled: the base-change assertion
 of Stacks 07U8 with the exactness of the direct image along an affine morphism, the morphism of
@@ -142,3 +144,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

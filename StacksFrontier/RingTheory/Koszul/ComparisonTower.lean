@@ -43,6 +43,7 @@ Koszul algebra of the sequence alone.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
@@ -102,3 +103,4 @@ theorem nonempty_koszulRetractData {N t : ℕ} (hNt : t ≤ N) :
                      D.carrier)) }⟩
 
 end Koszul
+end Stacks

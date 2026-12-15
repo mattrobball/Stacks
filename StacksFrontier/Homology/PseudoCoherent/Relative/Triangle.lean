@@ -32,6 +32,7 @@ imports it directly.
 * [The Stacks Project, Lemma 15.82.6 (0674)](https://stacks.math.columbia.edu/tag/0674)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Pretriangulated
 
 namespace PseudoCoherence
@@ -97,3 +98,4 @@ public theorem isRelativelyPseudoCoherent_of_distinguished
     fun hL hM i => by simpa using proveThree (i - 1) (by simpa using hL i) (hM (i - 1))⟩
 
 end PseudoCoherence
+end Stacks

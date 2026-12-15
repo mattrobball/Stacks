@@ -26,22 +26,24 @@ right-hand object identifies the resulting short exact sequence canonically.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 /-- The pushout of the left-hand map in a short exact sequence is again a short exact sequence,
 with the same right-hand object. -/
 @[stacks 0G9U]
 theorem exists_shortExact_pushout
-    {C : Type u} [Category C] [Abelian C]
+    {C : Type u} [CategoryTheory.Category C] [CategoryTheory.Abelian C]
     {K P M K' : C} {i : K ⟶ P} {p : P ⟶ M}
-    (hip : i ≫ p = 0) (h : (ShortComplex.mk i p hip).ShortExact) (a : K ⟶ K') :
+    (hip : i ≫ p = 0) (h : (CategoryTheory.ShortComplex.mk i p hip).ShortExact) (a : K ⟶ K') :
     ∃ (E : C) (j : P ⟶ E) (i' : K' ⟶ E) (q : E ⟶ M)
       (hi'q : i' ≫ q = 0),
-      IsPushout i a j i' ∧ j ≫ q = p ∧ (ShortComplex.mk i' q hi'q).ShortExact := by
+      CategoryTheory.IsPushout i a j i' ∧ j ≫ q = p ∧ (CategoryTheory.ShortComplex.mk i' q hi'q).ShortExact := by
   let E := pushout i a
   let j : P ⟶ E := pushout.inl i a
   let i' : K' ⟶ E := pushout.inr i a
@@ -49,19 +51,20 @@ theorem exists_shortExact_pushout
   have hi'q : i' ≫ q = 0 := pushout.inr_desc _ _ _
   have hjq : j ≫ q = p := pushout.inl_desc _ _ _
   have := h.epi_g
-  have : Epi q := epi_of_epi_fac hjq
+  have : CategoryTheory.Epi q := CategoryTheory.epi_of_epi_fac hjq
   have hq : IsColimit (CokernelCofork.ofπ q hi'q) :=
     CokernelCofork.IsColimit.ofπ' q hi'q (fun {X} f hf ↦ by
       let d := CokernelCofork.IsColimit.desc' h.gIsCokernel (j ≫ f) (by
-        rw [← Category.assoc, show i ≫ j = a ≫ i' from pushout.condition]
+        rw [← CategoryTheory.Category.assoc, show i ≫ j = a ≫ i' from pushout.condition]
         simp [hf])
       refine ⟨d.val, pushout.hom_ext ?_ ?_⟩
-      · rw [← Category.assoc, hjq]
+      · rw [← CategoryTheory.Category.assoc, hjq]
         exact d.property
-      · rw [← Category.assoc, hi'q, zero_comp, hf])
+      · rw [← CategoryTheory.Category.assoc, hi'q, zero_comp, hf])
   have := h.mono_f
-  exact ⟨E, j, i', q, hi'q, IsPushout.of_hasPushout i a, hjq,
-    ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ hq)
+  exact ⟨E, j, i', q, hi'q, CategoryTheory.IsPushout.of_hasPushout i a, hjq,
+    CategoryTheory.ShortComplex.ShortExact.mk' (CategoryTheory.ShortComplex.exact_of_g_is_cokernel _ hq)
       (by dsimp [i']; infer_instance) inferInstance⟩
 
 end CategoryTheory
+end Stacks

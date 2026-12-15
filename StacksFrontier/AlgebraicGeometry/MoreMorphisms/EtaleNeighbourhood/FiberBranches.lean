@@ -55,13 +55,15 @@ distinguished point" is again written as unique existence in the subtype
 * [Stacks Project, Tag 0CB5](https://stacks.math.columbia.edu/tag/0CB5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Irreducible components through a point and open embeddings -/
 
@@ -113,38 +115,38 @@ private theorem encard_irreducibleComponents_through_eq_of_isOpenEmbedding
 /-! ### Fibres of étale neighbourhoods as étale neighbourhoods of the fibre -/
 
 /-- A preimmersion induces an isomorphism of residue fields at every point of its source. -/
-private lemma residueFieldMap_isIso_of_isPreimmersion {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsPreimmersion g] (x : X) : IsIso (g.residueFieldMap x) := by
+private lemma residueFieldMap_isIso_of_isPreimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.IsPreimmersion g] (x : X) : IsIso (g.residueFieldMap x) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨(g.residueFieldMap x).hom.injective, fun b => ?_⟩
   obtain ⟨a, ha⟩ := X.residue_surjective x b
   obtain ⟨c, hc⟩ := g.stalkMap_surjective x a
   refine ⟨Y.residue (g x) c, ?_⟩
   change (g.residueFieldMap x).hom ((Y.residue (g x)).hom c) = b
-  rw [← RingHom.comp_apply, ← CommRingCat.hom_comp, Scheme.residue_residueFieldMap g x,
+  rw [← RingHom.comp_apply, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.residue_residueFieldMap g x,
     CommRingCat.hom_comp, RingHom.comp_apply, hc, ha]
 
 /-- If `f` has an isomorphism on residue fields at `x`, then so does `f ≫ g` exactly when `g`
 does at `f x`. -/
-private lemma isIso_residueFieldMap_comp_iff_left {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private lemma isIso_residueFieldMap_comp_iff_left {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (x : X) [IsIso (f.residueFieldMap x)] :
     IsIso ((f ≫ g).residueFieldMap x) ↔ IsIso (g.residueFieldMap (f x)) := by
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   change IsIso (g.residueFieldMap (f x) ≫ f.residueFieldMap x) ↔ _
   exact ⟨fun _ => IsIso.of_isIso_comp_right _ (f.residueFieldMap x), fun _ => inferInstance⟩
 
 /-- If `g` has an isomorphism on residue fields at `f x`, then so does `f ≫ g` at `x` exactly
 when `f` does. -/
-private lemma isIso_residueFieldMap_comp_iff_right {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private lemma isIso_residueFieldMap_comp_iff_right {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (x : X) [IsIso (g.residueFieldMap (f x))] :
     IsIso ((f ≫ g).residueFieldMap x) ↔ IsIso (f.residueFieldMap x) := by
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   change IsIso (g.residueFieldMap (f x) ≫ f.residueFieldMap x) ↔ _
   exact ⟨fun _ => IsIso.of_isIso_comp_left (g.residueFieldMap (f x)) _, fun _ => inferInstance⟩
 
 /-- In a commutative square `a ≫ b = c ≫ d` whose legs `a` and `d` are isomorphisms on residue
 fields at the relevant points, `b` is one at `a w` exactly when `c` is one at `w`. -/
-private lemma isIso_residueFieldMap_iff_of_comm {W X Y Z : Scheme.{u}} {a : W ⟶ X} {b : X ⟶ Z}
+private lemma isIso_residueFieldMap_iff_of_comm {W X Y Z : AlgebraicGeometry.Scheme.{u}} {a : W ⟶ X} {b : X ⟶ Z}
     {c : W ⟶ Y} {d : Y ⟶ Z} (h : a ≫ b = c ≫ d) (w : W) [IsIso (a.residueFieldMap w)]
     [IsIso (d.residueFieldMap (c w))] :
     IsIso (b.residueFieldMap (a w)) ↔ IsIso (c.residueFieldMap w) := by
@@ -152,7 +154,7 @@ private lemma isIso_residueFieldMap_iff_of_comm {W X Y Z : Scheme.{u}} {a : W �
 
 /-- The map from the fibre of `U.toBase ≫ f` over `f x` to the fibre of `f` over `f x`, for an
 étale neighbourhood `U` of `x`. -/
-private noncomputable def fiberCompToFiber {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+private noncomputable def fiberCompToFiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (U : EtaleNeighborhood X x) : (U.toBase ≫ f).fiber (f x) ⟶ f.fiber (f x) :=
   ((pullbackRightPullbackFstIso f (S.fromSpecResidueField (f x)) U.toBase).symm ≪≫
       pullbackSymmetry U.toBase (pullback.fst f (S.fromSpecResidueField (f x)))).hom ≫
@@ -160,7 +162,7 @@ private noncomputable def fiberCompToFiber {X S : Scheme.{u}} (f : X ⟶ S) (x :
 
 /-- The fibre of `U.toBase ≫ f` over `f x` is the pullback of the fibre of `f` along
 `U.toBase`. -/
-private lemma isPullback_fiberCompToFiber {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+private lemma isPullback_fiberCompToFiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (U : EtaleNeighborhood X x) :
     IsPullback ((U.toBase ≫ f).fiberι (f x)) (fiberCompToFiber f x U) U.toBase
       (f.fiberι (f x)) := by
@@ -174,36 +176,36 @@ private lemma isPullback_fiberCompToFiber {X S : Scheme.{u}} (f : X ⟶ S) (x : 
   · dsimp [e]
     simp only [Iso.trans_hom, Category.assoc, pullbackSymmetry_hom_comp_snd,
       Iso.symm_hom, pullbackRightPullbackFstIso_inv_fst,
-      Scheme.Hom.fiberι, Scheme.Hom.fiber, g, Category.comp_id]
+      AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiber, g, Category.comp_id]
   · rfl
   · simp
   · simp
 
 /-- The fibre over `f x` of an étale neighbourhood of `x` in `X` is an étale neighbourhood of
 `f.asFiber x` in the fibre `f.fiber (f x)`. -/
-private noncomputable def etaleNeighborhoodOfFiber {X S : Scheme.{u}}
+private noncomputable def etaleNeighborhoodOfFiber {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (x : X) (U : EtaleNeighborhood X x) :
     EtaleNeighborhood (f.fiber (f x)) (f.asFiber x) := by
   let g : U.scheme ⟶ S := U.toBase ≫ f
   let p : g.fiber (f x) ⟶ f.fiber (f x) := fiberCompToFiber f x U
   have hpull : IsPullback (g.fiberι (f x)) p U.toBase (f.fiberι (f x)) :=
     isPullback_fiberCompToFiber f x U
-  have : Etale p := MorphismProperty.of_isPullback hpull inferInstance
+  have : AlgebraicGeometry.Etale p := MorphismProperty.of_isPullback hpull inferInstance
   have hu : g U.point = f x := by simp [g, U.map_point]
   let u : g.fiber (f x) :=
     (g.fiberHomeo (f x)).symm ⟨U.point, by simpa [g] using hu⟩
   have huPoint : g.fiberι (f x) u = U.point :=
-    Scheme.Hom.fiberι_fiberHomeo_symm g (f x) ⟨U.point, by simpa [g] using hu⟩
+    AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm g (f x) ⟨U.point, by simpa [g] using hu⟩
   refine ⟨g.fiber (f x), u, p, ?_⟩
   apply (f.fiberι (f x)).isEmbedding.injective
   change (p ≫ f.fiberι (f x)) u = (f.fiberι (f x)) (f.asFiber x)
-  rw [Scheme.Hom.fiberι_asFiber, ← hpull.w]
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber, ← hpull.w]
   change U.toBase (g.fiberι (f x) u) = x
   rw [huPoint, U.map_point]
 
 /-- The fibre of an elementary étale neighbourhood is an elementary étale neighbourhood of the
 fibre. -/
-private theorem etaleNeighborhoodOfFiber_isElementary {X S : Scheme.{u}}
+private theorem etaleNeighborhoodOfFiber_isElementary {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (x : X) (U : EtaleNeighborhood X x) (hU : U.IsElementary) :
     (etaleNeighborhoodOfFiber f x U).IsElementary := by
   let g : U.scheme ⟶ S := U.toBase ≫ f
@@ -213,7 +215,7 @@ private theorem etaleNeighborhoodOfFiber_isElementary {X S : Scheme.{u}}
   have hu : g U.point = f x := by simp [g, U.map_point]
   let u : g.fiber (f x) := (g.fiberHomeo (f x)).symm ⟨U.point, by simpa [g] using hu⟩
   have huPoint : g.fiberι (f x) u = U.point :=
-    Scheme.Hom.fiberι_fiberHomeo_symm g (f x) ⟨U.point, by simpa [g] using hu⟩
+    AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm g (f x) ⟨U.point, by simpa [g] using hu⟩
   have := residueFieldMap_isIso_of_isPreimmersion (g.fiberι (f x)) u
   have := residueFieldMap_isIso_of_isPreimmersion (f.fiberι (f x)) (p u)
   have hbase : IsIso (U.toBase.residueFieldMap (g.fiberι (f x) u)) := by
@@ -227,7 +229,7 @@ private theorem etaleNeighborhoodOfFiber_isElementary {X S : Scheme.{u}}
 /-- If an étale neighbourhood of `x` in `X` has a fibre which refines an elementary étale
 neighbourhood of `f.asFiber x` in the fibre, then that neighbourhood of `x` is itself
 elementary. -/
-private theorem elementary_of_fiber_openImmersion {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+private theorem elementary_of_fiber_openImmersion {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (V : EtaleNeighborhood (f.fiber (f x)) (f.asFiber x)) (hV : V.IsElementary)
     (U : EtaleNeighborhood X x) (u : (U.toBase ≫ f).fiber (f x))
     (p : (U.toBase ≫ f).fiber (f x) ⟶ f.fiber (f x))
@@ -235,7 +237,7 @@ private theorem elementary_of_fiber_openImmersion {X S : Scheme.{u}} (f : X ⟶ 
     (huι : (U.toBase ≫ f).fiberι (f x) u = U.point)
     (hpι : p ≫ f.fiberι (f x) = (U.toBase ≫ f).fiberι (f x) ≫ U.toBase)
     (hq : q ≫ V.toBase = p) (hqu : q u = V.point)
-    (hqOpen : IsOpenImmersion q) : U.IsElementary := by
+    (hqOpen : AlgebraicGeometry.IsOpenImmersion q) : U.IsElementary := by
   have : IsIso (q.residueFieldMap u) := inferInstance
   have hVbase : IsIso (V.toBase.residueFieldMap (q u)) := by
     rw [hqu]
@@ -253,7 +255,7 @@ private theorem elementary_of_fiber_openImmersion {X S : Scheme.{u}} (f : X ⟶ 
 /-- Counting irreducible components through the image of a point `u` of the fibre of an étale
 neighbourhood over the distinguished point, an open embedding out of the fibre does not increase
 the count. -/
-private theorem encard_irreducibleComponents_through_le_fiber {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem encard_irreducibleComponents_through_le_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (x : X) (U : EtaleNeighborhood X x) (u : (U.toBase ≫ f).fiber (f x))
     (huι : (U.toBase ≫ f).fiberι (f x) u = U.point) {W : Type u} [TopologicalSpace W]
     (q : (U.toBase ≫ f).fiber (f x) → W) (hq : Topology.IsOpenEmbedding q) :
@@ -263,7 +265,7 @@ private theorem encard_irreducibleComponents_through_le_fiber {X S : Scheme.{u}}
           ((U.toBase ≫ f).fiberHomeo (f x)).symm ⟨U.point, by simp [U.map_point]⟩ ∈ Z} := by
   have hwu : ((U.toBase ≫ f).fiberHomeo (f x)).symm ⟨U.point, by simp [U.map_point]⟩ = u := by
     apply ((U.toBase ≫ f).fiberι (f x)).isEmbedding.injective
-    rw [Scheme.Hom.fiberι_fiberHomeo_symm, huι]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, huι]
   rw [hwu]
   exact (encard_irreducibleComponents_through_eq_of_isOpenEmbedding q hq u).symm.le
 
@@ -272,7 +274,7 @@ irreducible components through the distinguished points of fibres of
 elementary étale neighborhoods. -/
 @[stacks 0CB5 "fibre_branches"]
 public theorem numberOfBranches_fiber_eq_iSup_encard_irreducibleComponentsThrough
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     numberOfBranches (f.fiber (f x)) (f.asFiber x) =
       ⨆ (U : EtaleNeighborhood X x) (_ : U.IsElementary),
         Set.encard
@@ -298,7 +300,7 @@ irreducible components through the distinguished points of fibres of étale
 neighbourhoods. -/
 @[stacks 0CB5 "fibre_geometric_branches"]
 public theorem numberOfGeometricBranches_fiber_eq_iSup_encard
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     numberOfGeometricBranches (f.fiber (f x)) (f.asFiber x) =
       ⨆ U : EtaleNeighborhood X x,
         Set.encard
@@ -323,7 +325,7 @@ elementary étale neighbourhood of the point in the total space there is exactly
 component of its fibre passing through the distinguished point. -/
 @[stacks 0CB5 "fibre_unibranch_iff"]
 public theorem isUnibranchAt_fiber_iff_existsUnique_irreducibleComponent
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     IsUnibranchAt (f.fiber (f x)) (f.asFiber x) ↔
       ∀ U : EtaleNeighborhood X x, U.IsElementary →
         ∃! Z : irreducibleComponents ((U.toBase ≫ f).fiber (f x)),
@@ -357,7 +359,7 @@ refutes the literal statement about `X`, so the reading about the fibre proved h
 true one. -/
 @[stacks 0CB5 "fibre_geometrically_unibranch_iff"]
 public theorem isGeometricallyUnibranchAt_fiber_iff_existsUnique_irreducibleComponent
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     IsGeometricallyUnibranchAt (f.fiber (f x)) (f.asFiber x) ↔
       ∀ U : EtaleNeighborhood X x,
         ∃! Z : irreducibleComponents ((U.toBase ≫ f).fiber (f x)),
@@ -374,3 +376,4 @@ public theorem isGeometricallyUnibranchAt_fiber_iff_existsUnique_irreducibleComp
 end AlgebraicGeometry
 
 end
+end Stacks

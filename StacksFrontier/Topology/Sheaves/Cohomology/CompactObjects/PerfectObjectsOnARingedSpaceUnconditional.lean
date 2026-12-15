@@ -68,8 +68,8 @@ diagonal `u` used here.
 * [Stacks Project, Tag 08DQ](https://stacks.math.columbia.edu/tag/08DQ)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -86,7 +86,7 @@ variable (X : RingedSpace.{u, u})
 
 /-- The top open set is a final object of the site of opens: there is exactly one morphism into
 it from every open, the opens forming a poset with a greatest element. -/
-def isTerminal_top : IsTerminal (⊤ : (RingedSpace.ringedSite X).C) :=
+def isTerminal_top : IsTerminal (⊤ : (AlgebraicGeometry.RingedSpace.ringedSite X).C) :=
   IsTerminal.ofUniqueHom (fun _ => homOfLE le_top) (fun _ _ => Subsingleton.elim _ _)
 
 /-- `⊗_{O_X}` is additive in its first variable, pinned by hand: the library instance ties the
@@ -94,26 +94,26 @@ sections universe to the site universes as `max u v`, which instance synthesis c
 against the diagonal `u` of this cluster. -/
 local instance opensSheafTensorAdditive :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (RingedSpace.ringedSite X).O).Additive :=
+      (AlgebraicGeometry.RingedSpace.ringedSite X).O).Additive :=
   Stacks.SheafOfModules.Tensor.sheafTensor_additive
     (J := Opens.grothendieckTopology X.carrier) X.sheaf
 
 /-- `ℱ ⊗_{O_X} -` is additive, pinned for the same reason. -/
 local instance opensSheafTensorObjAdditive
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (RingedSpace.ringedSite X).O).obj M).Additive :=
+      (AlgebraicGeometry.RingedSpace.ringedSite X).O).obj M).Additive :=
   Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive
     (J := Opens.grothendieckTopology X.carrier) X.sheaf M
 
 /-- The total complexes of the tensor double complexes exist, pinned for the same reason. -/
 local instance opensHasMapBifunctor
     (K₁ K₂ : HomologicalComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (RingedSpace.ringedSite X).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (AlgebraicGeometry.RingedSpace.ringedSite X).O))
       (ComplexShape.up ℤ)) :
     HomologicalComplex.HasMapBifunctor K₁ K₂
-      (Stacks.SheafOfModules.Tensor.sheafTensor (RingedSpace.ringedSite X).O)
+      (Stacks.SheafOfModules.Tensor.sheafTensor (AlgebraicGeometry.RingedSpace.ringedSite X).O)
       (ComplexShape.up ℤ) :=
   Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor
     (J := Opens.grothendieckTopology X.carrier) X.sheaf K₁ K₂
@@ -139,31 +139,31 @@ theorem isCompactObject_of_isPerfect_of_finiteCohomDim [CompactSpace X.carrier]
     (hBasis : PrespectralSpace X.carrier)
     (hInter : QuasiSeparatedSpace X.carrier)
     (K : DerivedCategory (_root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)))
-    (hK : (RingedSpace.ringedSite X).IsPerfect K)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)))
+    (hK : (AlgebraicGeometry.RingedSpace.ringedSite X).IsPerfect K)
     (hcd : ∃ d : ℤ, ∀ (p : ℕ) (F : _root_.SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)),
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)),
       d < (p : ℤ) → IsZero (Hgroup
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O) ⊤ p F)) :
-    IsCompactObject.{u} K := by
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O) ⊤ p F)) :
+    CategoryTheory.IsCompactObject.{u} K := by
   have hvanish : ∃ d : ℤ, ∀ (p : ℕ)
       (F : _root_.SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)), d < (p : ℤ) →
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)), d < (p : ℤ) →
       IsZero (((_root_.SheafOfModules.evaluation.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)
-        (op (⊤ : (RingedSpace.ringedSite X).C))).rightDerived p).obj F) := by
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)
+        (op (⊤ : (AlgebraicGeometry.RingedSpace.ringedSite X).C))).rightDerived p).obj F) := by
     obtain ⟨d, hd⟩ := hcd
     exact ⟨d, fun p F hp =>
       (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O) ⊤ p F).2 (hd p F hp)⟩
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O) ⊤ p F).2 (hd p F hp)⟩
   have hsums : ∀ (p : ℕ) (I : Type u), PreservesColimitsOfShape (Discrete I)
       ((_root_.SheafOfModules.evaluation.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)
-        (op (⊤ : (RingedSpace.ringedSite X).C))).rightDerived p) := fun p I =>
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)
+        (op (⊤ : (AlgebraicGeometry.RingedSpace.ringedSite X).C))).rightDerived p) := fun p I =>
     preservesColimitsOfShape_discrete_rightDerived_evaluation
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O) hBasis hInter ⊤
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O) hBasis hInter ⊤
       (by simpa using CompactSpace.isCompact_univ) p I
-  exact RingedSite.isCompactObject_of_isPerfect_of_isTerminal (RingedSpace.ringedSite X)
+  exact AlgebraicGeometry.RingedSite.isCompactObject_of_isPerfect_of_isTerminal (AlgebraicGeometry.RingedSpace.ringedSite X)
     ⊤ (isTerminal_top X) K hK hvanish hsums
 
 
@@ -177,22 +177,22 @@ theorem hom_coproduct_bijective_of_isPerfect_of_hasFiniteTorDimension [CompactSp
     (hBasis : PrespectralSpace X.carrier)
     (hInter : QuasiSeparatedSpace X.carrier)
     (K : DerivedCategory (_root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)))
-    (hK : (RingedSpace.ringedSite X).IsPerfect K)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)))
+    (hK : (AlgebraicGeometry.RingedSpace.ringedSite X).IsPerfect K)
     (hdual : Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct
-        (RingedSpace.ringedSite X))
-      (RingedSite.derivedDual (RingedSpace.ringedSite X) K))
+        (AlgebraicGeometry.RingedSpace.ringedSite X))
+      (AlgebraicGeometry.RingedSite.derivedDual (AlgebraicGeometry.RingedSpace.ringedSite X) K))
     {I : Type u} [DecidableEq I]
     (M : I → DerivedCategory (_root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O))) [HasCoproduct M]
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O))) [HasCoproduct M]
     (hplus : DerivedCategoryB.IsBoundedBelow (∐ M)) :
     Function.Bijective
       (DirectSum.toAddMonoid fun j => Preadditive.rightComp K (Limits.Sigma.ι M j)) := by
   have hcpt : IsCompact (((⊤ : Opens X.carrier) : Set X.carrier)) := by
     simpa using CompactSpace.isCompact_univ (X := (X.carrier : Type u))
-  exact RingedSite.hom_coproduct_bijective_of_isPerfect_of_hasFiniteTorDimension
-    (RingedSpace.ringedSite X) _
+  exact AlgebraicGeometry.RingedSite.hom_coproduct_bijective_of_isPerfect_of_hasFiniteTorDimension
+    (AlgebraicGeometry.RingedSpace.ringedSite X) _
     (Stacks.Cohomology.Basis.compactOpens (X.carrier : Type u))
     (fun U => compactHypercovers U)
     (fun _ E hE => sieve₀_mem_of_mem_compactHypercovers E hE)
@@ -225,17 +225,17 @@ theorem hom_coproduct_bijective_of_isPerfect_of_compactSpace [CompactSpace X.car
     (hBasis : PrespectralSpace X.carrier)
     (hInter : QuasiSeparatedSpace X.carrier)
     (K : DerivedCategory (_root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)))
-    (hK : (RingedSpace.ringedSite X).IsPerfect K)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)))
+    (hK : (AlgebraicGeometry.RingedSpace.ringedSite X).IsPerfect K)
     {I : Type u} [DecidableEq I]
     (M : I → DerivedCategory (_root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O))) [HasCoproduct M]
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O))) [HasCoproduct M]
     (hplus : DerivedCategoryB.IsBoundedBelow (∐ M)) :
     Function.Bijective
       (DirectSum.toAddMonoid fun j => Preadditive.rightComp K (Limits.Sigma.ι M j)) :=
   hom_coproduct_bijective_of_isPerfect_of_hasFiniteTorDimension X hBasis hInter K hK
     (Stacks.Cohomology.TorAmplitude.hasFiniteTorDimension_of_ringedSite_isPerfect X _ _
-      (AlgebraicGeometry.RingedSite.isPerfect_derivedDual (RingedSpace.ringedSite X) K hK))
+      (AlgebraicGeometry.RingedSite.isPerfect_derivedDual (AlgebraicGeometry.RingedSpace.ringedSite X) K hK))
     M hplus
 
 end Stacks.Cohomology.RingedSpaceCompact

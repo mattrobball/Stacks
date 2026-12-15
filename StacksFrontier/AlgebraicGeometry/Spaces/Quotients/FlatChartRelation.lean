@@ -66,9 +66,10 @@ condition (1) to condition (2), not either condition.
 * [Stacks Project, Tag 0463](https://stacks.math.columbia.edu/tag/0463)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -115,7 +116,7 @@ private theorem isFlat_and_isLocallyOfFinitePresentation_of_isIso
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
   isFlat_and_isLocallyOfFinitePresentation_of_presheaf_etale f
-    (MorphismProperty.presheaf_of_isIso _ f)
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ f)
 
 /-- A composite of morphisms of algebraic spaces which are flat and locally of finite
 presentation is again flat and locally of finite presentation. -/
@@ -208,11 +209,11 @@ theorem exists_flatSiteRelation_of_chart (j : PreRelation R U)
   set σ := pullback.fst p q with hσ
   set ρ := pullback.snd p q with hρ
   -- each stage is an algebraic space
-  have hP₀ : IsAlgebraicSpace B S hS (pullback a t) :=
+  have hP₀ : IsAlgebraicSpace B S hS (Limits.pullback a t) :=
     isAlgebraicSpace_pullback B S hS a t hyU hR hU
-  have hQ₀ : IsAlgebraicSpace B S hS (pullback s a) :=
+  have hQ₀ : IsAlgebraicSpace B S hS (Limits.pullback s a) :=
     isAlgebraicSpace_pullback B S hS s a hR hyU hU
-  have hR₀ : IsAlgebraicSpace B S hS (pullback p q) :=
+  have hR₀ : IsAlgebraicSpace B S hS (Limits.pullback p q) :=
     isAlgebraicSpace_pullback B S hS p q hP₀ hQ₀ hR
   -- the comparison maps of the stages are étale after every representable base change
   have hpet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
@@ -257,7 +258,7 @@ theorem exists_flatSiteRelation_of_chart (j : PreRelation R U)
   have hd' : IsPullback d₁ d₂ j.source g := IsPullback.of_map_of_faithful (Over.forget Z) hQ
   have hp' : IsPullback p₁ p₂ a₂ d₁ := IsPullback.of_map_of_faithful (Over.forget Z) hR3
   have hfin : IsPullback (prod.lift (p₁ ≫ a₁) (p₂ ≫ d₂)) (p₁ ≫ a₂) (prod.map g g) j := by
-    have h := isPullback_prodLift_of_isPullback ha' hd' hp'
+    have h := CategoryTheory.Limits.isPullback_prodLift_of_isPullback ha' hd' hp'
     have hj : (prod.lift j.target j.source : R ⟶ U ⨯ U) = j :=
       prod.hom_ext (by simp) (by simp)
     rwa [hj] at h
@@ -275,7 +276,7 @@ theorem exists_flatSiteRelation_of_chart (j : PreRelation R U)
       rw [PreRelation.source, ← Category.assoc, hfst, prod.lift_snd]
     simpa [p₂, d₂] using congrArg (fun k : PO ⟶ chartInSlice U a => k.left) h
   -- the restricted relation is an algebraic space with flat, finitely presented legs
-  set e₀ : (PreRelation.restriction j g).left ≅ pullback p q :=
+  set e₀ : (PreRelation.restriction j g).left ≅ Limits.pullback p q :=
     ((Over.forget Z).mapIso iso).symm with he₀
   have he₀hom : e₀.inv = iso.hom.left := rfl
   have hA : IsAlgebraicSpace B S hS (PreRelation.restriction j g).left :=
@@ -296,7 +297,7 @@ theorem exists_flatSiteRelation_of_chart (j : PreRelation R U)
   -- the restricted relation is a monomorphism, locally of finite type, hence representable
   have hrel' : IsEquivalenceRelation (PreRelation.restrict j g).target.left
       (PreRelation.restrict j g).source.left :=
-    isEquivalenceRelation_left _ _ inferInstance
+    CategoryTheory.isEquivalenceRelation_left _ _ inferInstance
   obtain ⟨erel⟩ := hrel'.nonempty_equivalenceRelation
   have hjm : JointlyMono₂ (PreRelation.restrict j g).target.left
       (PreRelation.restrict j g).source.left := ⟨erel.right_cancellation⟩
@@ -356,7 +357,7 @@ theorem exists_flatSiteRelation_of_chart (j : PreRelation R U)
   obtain ⟨hsF, hsP⟩ := flat_and_locallyOfFinitePresentation_of_yoneda_map_eq hA hyU e s₀
     _ hms hAs
   refine ⟨R₀, t₀, s₀, e, ?_, htF, htP, hsF, hsP, hetgt, hesrc⟩
-  refine isEquivalenceRelation_of_map_of_iso yoneda e t₀ s₀ ?_
+  refine CategoryTheory.isEquivalenceRelation_of_map_of_iso yoneda e t₀ s₀ ?_
   rw [← hetgt, ← hesrc]
   exact hrel'
 
@@ -417,3 +418,4 @@ theorem bootstrap04S6QuotientSheaf_of_siteRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

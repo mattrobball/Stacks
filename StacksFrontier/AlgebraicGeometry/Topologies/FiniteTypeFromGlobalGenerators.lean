@@ -98,13 +98,13 @@ This is the converse of `SheafOfModules.epi_powDesc`.  The given coproduct is id
 universe lifts of morphisms out of the structure sheaf, and the resulting epimorphism is read
 on sections through `SheafOfModules.powMk_coord`. -/
 theorem exists_sections_of_hasFiniteGlobalGenerators (N : SheafOfModules.{w} R)
-    (h : N.HasFiniteGlobalGenerators) :
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators N)) :
     ∃ (n : ℕ) (σ : Fin n → N.sections), ∀ (V : C) (x : N.val.obj (op V)),
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
         ∃ c : Fin n → R.obj.obj (op B),
           ∑ i, c i • (σ i).eval (op B) = N.val.map g.op x := by
   have hsh : HasSheafify J AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
   have hlb : J.WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} J
   obtain ⟨n, P, ι, ⟨hP⟩, π, hπ⟩ := h
@@ -158,7 +158,7 @@ A global section of the restriction is evaluated at the terminal object of the s
 covering sieves of the slice topology are the covering sieves of the ambient topology by
 `CategoryTheory.GrothendieckTopology.mem_over_iff`. -/
 theorem exists_generates_of_hasFiniteGlobalGenerators_over (M : SheafOfModules.{w} R) (Z : C)
-    (h : (M.over Z).HasFiniteGlobalGenerators) :
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators (M.over Z))) :
     ∃ (n : ℕ) (s : Fin n → M.val.obj (op Z)), PresheafOfModules.Generates J M.val s := by
   obtain ⟨n, σ, hgen⟩ := exists_sections_of_hasFiniteGlobalGenerators (M.over Z) h
   refine ⟨n, fun i => (σ i).eval (op (Over.mk (𝟙 Z))), fun W f t => ?_⟩
@@ -192,7 +192,7 @@ without sheafifying anything.  They are needed only to pass from here to Mathlib
 `SheafOfModules.IsFiniteType`, in
 `Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite`. -/
 theorem presheaf_isFiniteType_of_isFiniteTypeOnSite (M : SheafOfModules.{w} R)
-    (h : M.IsFiniteTypeOnSite) : PresheafOfModules.IsFiniteType J M.val := by
+    (h : (IsFiniteTypeOnSite M)) : PresheafOfModules.IsFiniteType J M.val := by
   refine ⟨{Z : C // ∃ (n : ℕ) (s : Fin n → M.val.obj (op Z)),
       PresheafOfModules.Generates J M.val s}, Subtype.val, fun U => ?_, fun i => i.property⟩
   obtain ⟨I, V, f, hf, hgg⟩ := h.locally_finitelyGenerated U
@@ -209,7 +209,7 @@ condition by `SheafOfModules.isFiniteType_of_presheaf_isFiniteType`. -/
 theorem isFiniteType_of_isFiniteTypeOnSite (M : SheafOfModules.{w} R)
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (h : M.IsFiniteTypeOnSite) : M.IsFiniteType :=
+    (h : (IsFiniteTypeOnSite M)) : M.IsFiniteType :=
   SheafOfModules.isFiniteType_of_presheaf_isFiniteType M
     (presheaf_isFiniteType_of_isFiniteTypeOnSite M h)
 

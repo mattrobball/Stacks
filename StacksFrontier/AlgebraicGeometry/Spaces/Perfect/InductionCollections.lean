@@ -58,9 +58,10 @@ smallest such collection, by
 * [Stacks Project, Tag 08GR](https://stacks.math.columbia.edu/tag/08GR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -108,7 +109,7 @@ private noncomputable def relocalizedYonedaRepresentableBy'
     (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS ⟶ B.obj hS')
     (U : BigFppfOver B S hS) :
-    ((OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U)).RepresentableBy
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U)).RepresentableBy
       (Over.mk (U.hom ≫ g)) := by
   refine ⟨?_, ?_⟩
   · intro W
@@ -192,7 +193,7 @@ private theorem isSeparated_yoneda_affine
   have hpb : IsPullback prod.fst prod.snd (yoneda.map f) (yoneda.map f) := by
     convert IsPullback.of_is_product' (prodIsProd (yoneda.obj T) (yoneda.obj T))
       hYonedaT₀ using 1 <;> exact hYonedaT₀.hom_ext _ _
-  let e : pullback (yoneda.map f) (yoneda.map f) ≅
+  let e : Limits.pullback (yoneda.map f) (yoneda.map f) ≅
       yoneda.obj T ⨯ yoneda.obj T := hpb.isoPullback.symm
   let : IsIso e.hom := e.isIso_hom
   have he : pullback.diagonal (yoneda.map f) ≫ e.hom = diag (yoneda.obj T) := by
@@ -213,7 +214,7 @@ private theorem isAbsolutelySeparated_of_isAffineSpace_aux
   let Tz : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (T.hom ≫ g)
   have hTz : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Tz) := hTaff
   have hRepSep := isSeparated_yoneda_affine B hZ Tz hTz
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   have eReloc : (R.obj (yoneda.obj T)) ≅ yoneda.obj Tz :=
     (relocalizedYonedaRepresentableBy' B S (⊤_ Scheme.{u}) hS hZ g T).toIso.symm
   exact isSeparatedOver_of_iso B (⊤_ Scheme.{u}) hZ (R.mapIso e).symm
@@ -308,7 +309,7 @@ public theorem qcqs_induction_on_quasiCompactSeparated
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom) :
     ∀ W : SpacesEtale B S hS X,
@@ -327,7 +328,7 @@ private alias mono_of_isOpenImmersion' := mono_of_isOpenImmersion
 private lemma mono_relocalize_map
     {C : Type*} [Category.{u} C] {U V : C} (f : V ⟶ U)
     {F G : (Over V)ᵒᵖ ⥤ Type u} (i : F ⟶ G) [Mono i] :
-    Mono ((OverShriek.relocalizePresheafFunctor f).map i) := by
+    Mono ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).map i) := by
   rw [NatTrans.mono_iff_mono_app]
   intro T
   rw [CategoryTheory.mono_iff_injective]
@@ -431,7 +432,7 @@ public theorem IsQuasiCompactWithAffineDiagonal.isAbsolutelyQuasiSeparated
     isAffineHom_of_affine_source_of_isAffineHom_diag B S hS hZ ⟨U, hU⟩ f hW.2
   obtain ⟨T, p, q, hpb⟩ := hf ⟨V, hV⟩ g
   let T₀ := (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj T
-  let e : yoneda.obj T₀ ≅ pullback f g :=
+  let e : yoneda.obj T₀ ≅ Limits.pullback f g :=
     hpb.isoIsPullback _ _ (IsPullback.of_hasPullback f g)
   exact ⟨T₀, @AlgebraicGeometry.Scheme.compactSpace_of_isAffine _ T.property, ⟨e⟩⟩
 
@@ -452,7 +453,7 @@ public theorem IsQuasiCompactWithAffineDiagonal.of_openImmersion
   refine ⟨hUqc, ?_⟩
   let : Mono i := mono_of_isOpenImmersion' B S hS i hi
   let f : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let j := (OverShriek.relocalizePresheafFunctor f).map i
+  let j := (CategoryTheory.OverShriek.relocalizePresheafFunctor f).map i
   let : Mono j := mono_relocalize_map f i
   exact affineDiagonal_of_mono B (⊤_ Scheme.{u}) hZ j hW.2
 
@@ -483,7 +484,7 @@ private theorem isAbsolutelyQuasiSeparated_of_openImmersion_aux
   have : IsIso (pullback.diagonal f) := (pullback.isIso_diagonal_iff f).2 hmono
   have hdiag : IsQuasiCompact B S hS (pullback.diagonal f) := by
     intro Z hZ' hZqc g
-    let e : pullback g (pullback.diagonal f) ≅ Z := asIso (pullback.fst g (pullback.diagonal f))
+    let e : Limits.pullback g (pullback.diagonal f) ≅ Z := asIso (pullback.fst g (pullback.diagonal f))
     exact isQuasiCompactSpace_of_iso_aux B S hS e.symm hZqc
   have hfqs : IsQuasiSeparated B S hS f := hdiag
   exact isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hF hGqs hfqs
@@ -639,3 +640,4 @@ public theorem IsAdmissibleCollection.mem_of_isBasicEtaleObject
 end AlgebraicGeometry.Space
 
 end
+end Stacks

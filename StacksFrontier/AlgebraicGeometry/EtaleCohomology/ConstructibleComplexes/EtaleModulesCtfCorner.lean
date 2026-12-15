@@ -54,13 +54,13 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] [Abelian C] {p : 𝟭 C ⟶ 𝟭 C}
 
 /-- A morphism killed by `𝟙 - p` factors through the summand cut out by `p`. -/
-def idempotentPartLift {X A : C} (f : X ⟶ A) (hf : f ≫ (𝟙 A - p.app' A) = 0) :
-    X ⟶ (idempotentPart p).obj A :=
+def _root_.Stacks.CategoryTheory.idempotentPartLift {X A : C} (f : X ⟶ A) (hf : f ≫ (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) = 0) :
+    X ⟶ (Stacks.CategoryTheory.idempotentPart p).obj A :=
   kernel.lift _ f hf
 
 /-- The lift `idempotentPartLift f hf` composed with the inclusion of the summand is `f`. -/
-theorem idempotentPartLift_ι {X A : C} (f : X ⟶ A) (hf : f ≫ (𝟙 A - p.app' A) = 0) :
-    idempotentPartLift f hf ≫ (idempotentPartι p).app A = f :=
+theorem _root_.Stacks.CategoryTheory.idempotentPartLift_ι {X A : C} (f : X ⟶ A) (hf : f ≫ (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) = 0) :
+    Stacks.CategoryTheory.idempotentPartLift f hf ≫ (Stacks.CategoryTheory.idempotentPartι p).app A = f :=
   kernel.lift_ι _ _ _
 
 section Retract
@@ -69,50 +69,50 @@ variable {P : C ⥤ C} (i : P ⟶ 𝟭 C) (π : 𝟭 C ⟶ P) (hiπ : i ≫ π =
 
 include hiπ hπi in
 /-- If `i ≫ π = 𝟙` and `π ≫ i = p`, then `i` is killed by `𝟙 - p`. -/
-theorem retract_comp_sub (A : C) : i.app A ≫ (𝟙 A - p.app' A) = 0 := by
+theorem _root_.Stacks.CategoryTheory.retract_comp_sub (A : C) : i.app A ≫ (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) = 0 := by
   have h1 : i.app A ≫ π.app A = 𝟙 _ := NatTrans.congr_app hiπ A
-  have h2 : π.app A ≫ i.app A = p.app' A := NatTrans.congr_app hπi A
-  have h3 : i.app A ≫ p.app' A = i.app A := by
+  have h2 : π.app A ≫ i.app A = (Stacks.CategoryTheory.NatTrans.app' p A) := NatTrans.congr_app hπi A
+  have h3 : i.app A ≫ (Stacks.CategoryTheory.NatTrans.app' p A) = i.app A := by
     rw [← h2, ← Category.assoc, h1, Category.id_comp]
   rw [Preadditive.comp_sub, h3]
   exact sub_eq_zero.2 (Category.comp_id _)
 
 /-- The comparison from a retract of the identity to the summand of its idempotent. -/
-def idempotentPartOfRetract : P ⟶ idempotentPart p where
-  app A := idempotentPartLift (i.app A) (retract_comp_sub i π hiπ hπi A)
+def _root_.Stacks.CategoryTheory.idempotentPartOfRetract : P ⟶ Stacks.CategoryTheory.idempotentPart p where
+  app A := Stacks.CategoryTheory.idempotentPartLift (i.app A) (Stacks.CategoryTheory.retract_comp_sub i π hiπ hπi A)
   naturality A B f := by
-    refine (cancel_mono ((idempotentPartι p).app B)).1 ?_
-    rw [Category.assoc, idempotentPartLift_ι, Category.assoc, idempotentPart_map_ι,
-      ← Category.assoc, idempotentPartLift_ι]
+    refine (cancel_mono ((Stacks.CategoryTheory.idempotentPartι p).app B)).1 ?_
+    rw [Category.assoc, Stacks.CategoryTheory.idempotentPartLift_ι, Category.assoc, Stacks.CategoryTheory.idempotentPart_map_ι,
+      ← Category.assoc, Stacks.CategoryTheory.idempotentPartLift_ι]
     exact i.naturality f
 
 /-- The comparison `idempotentPartOfRetract` composed with the inclusion of the summand is `i`. -/
-theorem idempotentPartOfRetract_ι (A : C) :
-    (idempotentPartOfRetract i π hiπ hπi).app A ≫ (idempotentPartι p).app A = i.app A :=
-  idempotentPartLift_ι _ _
+theorem _root_.Stacks.CategoryTheory.idempotentPartOfRetract_ι (A : C) :
+    (Stacks.CategoryTheory.idempotentPartOfRetract i π hiπ hπi).app A ≫ (Stacks.CategoryTheory.idempotentPartι p).app A = i.app A :=
+  Stacks.CategoryTheory.idempotentPartLift_ι _ _
 
 /-- **A retract of the identity functor is the summand of its idempotent.** If `i ≫ π = 𝟙` and
 `π ≫ i = p`, the functor `P` is the summand `CategoryTheory.idempotentPart p`. -/
-def idempotentPartIsoOfRetract : P ≅ idempotentPart p where
-  hom := idempotentPartOfRetract i π hiπ hπi
-  inv := idempotentPartι p ≫ π
+def _root_.Stacks.CategoryTheory.idempotentPartIsoOfRetract : P ≅ Stacks.CategoryTheory.idempotentPart p where
+  hom := Stacks.CategoryTheory.idempotentPartOfRetract i π hiπ hπi
+  inv := Stacks.CategoryTheory.idempotentPartι p ≫ π
   hom_inv_id := by
     ext A
     simp only [NatTrans.comp_app, NatTrans.id_app]
-    rw [← Category.assoc, idempotentPartOfRetract_ι]
+    rw [← Category.assoc, Stacks.CategoryTheory.idempotentPartOfRetract_ι]
     exact congrArg (fun t => t.app A) hiπ
   inv_hom_id := by
     ext A
     simp only [NatTrans.comp_app, NatTrans.id_app]
-    refine (cancel_mono ((idempotentPartι p).app A)).1 ?_
-    rw [Category.assoc, Category.assoc, idempotentPartOfRetract_ι, Category.id_comp,
+    refine (cancel_mono ((Stacks.CategoryTheory.idempotentPartι p).app A)).1 ?_
+    rw [Category.assoc, Category.assoc, Stacks.CategoryTheory.idempotentPartOfRetract_ι, Category.id_comp,
       show π.app A ≫ i.app A = p.app A from congrArg (fun t => t.app A) hπi]
-    exact idempotentPartι_comp_app A
+    exact Stacks.CategoryTheory.idempotentPartι_comp_app A
 
 end Retract
 
 /-- An endomorphism of the identity functor acts degreewise on homological complexes. -/
-def homologicalComplexEndo {ι : Type*} (c : ComplexShape ι) (q : 𝟭 C ⟶ 𝟭 C) :
+def _root_.Stacks.CategoryTheory.homologicalComplexEndo {ι : Type*} (c : ComplexShape ι) (q : 𝟭 C ⟶ 𝟭 C) :
     𝟭 (HomologicalComplex C c) ⟶ 𝟭 _ where
   app K :=
     { f := fun n => q.app (K.X n)
@@ -184,7 +184,7 @@ theorem cornerRingHom_idem : cornerRingHom he hc e = 1 :=
 
 /-- A module over the target of a surjective ring homomorphism which is finite over the source is
 finite over the target. -/
-theorem _root_.ModuleCat.finite_of_finite_restrictScalars {R : Type*} {S : Type*} [Ring R]
+theorem _root_.Stacks.ModuleCat.finite_of_finite_restrictScalars {R : Type*} {S : Type*} [Ring R]
     [Ring S] (f : R →+* S) (N : ModuleCat.{v} S)
     [h : Module.Finite R ((ModuleCat.restrictScalars f).obj N)] : Module.Finite S N := by
   let N' := (ModuleCat.restrictScalars f).obj N
@@ -392,11 +392,11 @@ abbrev sheafCornerRestrict : Sheaf J (ModuleCat.{v} he.Corner) ⥤ Sheaf J (Modu
 
 /-- `F ↦ eF` is left adjoint to restriction of scalars. -/
 def sheafCornerAdj : sheafCorner.{v} he hc J ⊣ sheafCornerRestrict.{v} he hc J :=
-  SmallEtale.sheafComposeAdjunction J (cornerAdj.{v} he hc)
+  AlgebraicGeometry.SmallEtale.sheafComposeAdjunction J (cornerAdj.{v} he hc)
 
 /-- Restriction of scalars is left adjoint to `F ↦ eF`. -/
 def sheafCornerRestrictAdj : sheafCornerRestrict.{v} he hc J ⊣ sheafCorner.{v} he hc J :=
-  SmallEtale.sheafComposeAdjunction J (cornerRestrictAdj.{v} he hc)
+  AlgebraicGeometry.SmallEtale.sheafComposeAdjunction J (cornerRestrictAdj.{v} he hc)
 
 /-- `F ↦ eF` is a left adjoint. -/
 instance sheafCorner_isLeftAdjoint : (sheafCorner.{v} he hc J).IsLeftAdjoint :=
@@ -449,8 +449,8 @@ theorem sheafCornerπ_ι :
 `e`.** -/
 def sheafCornerRestrictIso [HasSheafify J (ModuleCat.{v} Λ)] :
     sheafCorner.{v} he hc J ⋙ sheafCornerRestrict.{v} he hc J ≅
-      idempotentPart (sheafCentralEndo e hc J) :=
-  idempotentPartIsoOfRetract _ _ (sheafCornerι_π he hc J) (sheafCornerπ_ι he hc J)
+      CategoryTheory.idempotentPart (sheafCentralEndo e hc J) :=
+  CategoryTheory.idempotentPartIsoOfRetract _ _ (sheafCornerι_π he hc J) (sheafCornerπ_ι he hc J)
 
 variable {D' : Type*} [Category* D'] {K : GrothendieckTopology D'} (G : D ⥤ D')
   [G.IsContinuous J K]
@@ -504,15 +504,15 @@ theorem isFiniteProjectiveLocallyConstant_sheafCorner {D : Type u₁} [Category.
   exact ⟨(cornerModule.{v} he hc).obj E, hfin', hproj',
     ⟨e₁ ≪≫ (sheafCorner.{v} he hc (J.over (V i))).mapIso eE ≪≫ e₂⟩⟩
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **`eF` is constructible flat over `eΛ`** when `F` is constructible flat over `Λ`, on the small
 étale site of Stacks 021B: the same stratification works. -/
-theorem isConstructibleFlatModuleSheaf_sheafCorner (B : BigEtaleSite.{u}) (X : B.Scheme)
-    {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
-    (hF : IsConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X Λ F) :
-    IsConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X he.Corner
+theorem isConstructibleFlatModuleSheaf_sheafCorner (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    {F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X Λ F) :
+    AlgebraicGeometry.IsConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X he.Corner
       ((sheafCorner he hc _).obj F) := by
   intro U
   obtain ⟨s, hs⟩ := hF U
@@ -528,7 +528,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 /-- **`eF` is constructible flat over `eΛ`** when `F` is constructible flat over `Λ`, on Mathlib's
 small étale site. -/
-theorem IsConstructibleFlatEtaleModule.corner {B : BigEtaleSite.{u}} {X : B.Scheme}
+theorem IsConstructibleFlatEtaleModule.corner {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme}
     {F : EtaleModules.{u, r} Λ X.obj} (hF : IsConstructibleFlatEtaleModule B X Λ F) :
     IsConstructibleFlatEtaleModule B X he.Corner
       ((sheafCorner he hc X.obj.smallEtaleTopology).obj F) :=
@@ -537,7 +537,7 @@ theorem IsConstructibleFlatEtaleModule.corner {B : BigEtaleSite.{u}} {X : B.Sche
 /-- **`eC` lies in `D_ctf(X, eΛ)`** when the complex `C` of sheaves of `Λ`-modules lies in
 `D_ctf(X, Λ)`, for a central idempotent `e` of `Λ`: `F ↦ eF` is exact, commutes with inverse
 images and keeps constructible flat sheaves constructible flat. -/
-theorem IsCtf.corner {B : BigEtaleSite.{u}} {X : B.Scheme}
+theorem IsCtf.corner {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme}
     {C : CochainComplex (EtaleModules.{u, r} Λ X.obj) ℤ}
     (hC : IsCtf B X Λ (DerivedCategory.Q.obj C)) :
     IsCtf B X he.Corner (DerivedCategory.Q.obj
@@ -579,7 +579,7 @@ variable {Λ : Type r} [Ring Λ] {D : Type*} [Category* D] (J : GrothendieckTopo
 complexes of sheaves of `Λ`-modules. -/
 abbrev cornerComplexEndo (i : ι) :
     𝟭 (HomologicalComplex (Sheaf J (ModuleCat.{v} Λ)) c) ⟶ 𝟭 _ :=
-  homologicalComplexEndo c (sheafCentralEndo (e i) (hc i) J)
+  CategoryTheory.homologicalComplexEndo c (sheafCentralEndo (e i) (hc i) J)
 
 /-- The summand `e_i C` of a complex `C` of sheaves of `Λ`-modules, as a complex of sheaves of
 `Λ`-modules: `F ↦ e_i F` degreewise. -/
@@ -591,8 +591,8 @@ abbrev cornerComplexPart (i : ι) :
 
 /-- The summand `e_i C`, as the summand cut out by the degreewise idempotent. -/
 def cornerComplexPartIso (i : ι) :
-    cornerComplexPart.{v} J he hc c i ≅ idempotentPart (cornerComplexEndo.{v} J hc c i) :=
-  idempotentPartIsoOfRetract
+    cornerComplexPart.{v} J he hc c i ≅ CategoryTheory.idempotentPart (cornerComplexEndo.{v} J hc c i) :=
+  CategoryTheory.idempotentPartIsoOfRetract
     (NatTrans.mapHomologicalComplex (sheafCornerι.{v} (he.idem i) (hc i) J) c ≫
       (Functor.mapHomologicalComplexIdIso _ c).hom)
     ((Functor.mapHomologicalComplexIdIso _ c).inv ≫
@@ -645,7 +645,7 @@ idempotents `e_i` of `Λ` with `e_i e_j = 0` for `i ≠ j` and `∑ e_i = 1`, ev
 sheaves of `Λ`-modules is the direct sum of its summands `e_i C`. -/
 def cornerDecompositionIso (C : HomologicalComplex (Sheaf J (ModuleCat.{v} Λ)) c) :
     C ≅ ⨁ fun i => (cornerComplexPart.{v} J he hc c i).obj C :=
-  idempotentDecompositionIso (cornerComplexEndo_idem.{v} J he hc c)
+  CategoryTheory.idempotentDecompositionIso (cornerComplexEndo_idem.{v} J he hc c)
       (cornerComplexEndo_ortho.{v} J he hc c) (cornerComplexEndo_sum.{v} J he hc c) C ≪≫
     biproduct.mapIso fun i => ((cornerComplexPartIso.{v} J he hc c i).app C).symm
 
@@ -658,7 +658,7 @@ theorem cornerDecompositionIso_hom_naturality
         biproduct.map fun i => (cornerComplexPart.{v} J he hc c i).map f := by
   classical
   rw [cornerDecompositionIso, cornerDecompositionIso, Iso.trans_hom, Iso.trans_hom,
-    ← Category.assoc, idempotentDecompositionIso_hom_naturality, Category.assoc, Category.assoc]
+    ← Category.assoc, CategoryTheory.idempotentDecompositionIso_hom_naturality, Category.assoc, Category.assoc]
   congr 1
   refine biproduct.hom_ext' _ _ (fun i => ?_)
   simp only [biproduct.mapIso_hom, biproduct.ι_map_assoc, biproduct.ι_map, Iso.symm_hom,

@@ -28,9 +28,11 @@ it, transposition under `adj` is transposition under `adj₂` and then under `ad
 of the comparisons and the formula for the counit of a composite.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open scoped CategoryTheory.Prod
 
@@ -65,7 +67,7 @@ theorem adjunctionTensorMap_comp_ofNatIso
   have hε : (((adj₁.comp adj₂).ofNatIsoLeft lam).ofNatIsoRight ρ).counit.app G =
       L.map (ρ.inv.app G) ≫ lam.inv.app _ ≫ L₂.map (adj₁.counit.app (R₂.obj G)) ≫
         adj₂.counit.app G := by
-    simp [Adjunction.comp]
+    simp [CategoryTheory.Adjunction.comp]
   have inner : L₂.map (α₁.app (R₁.obj (R₂.obj G), H)) ≫
         L₂.map (A'.map (adj₁.counit.app (R₂.obj G) ×ₘ 𝟙 (L₁.obj H))) ≫
         α₂.app (R₂.obj G, L₁.obj H) ≫ B.map (adj₂.counit.app G ×ₘ 𝟙 (L₂.obj (L₁.obj H))) ≫
@@ -75,19 +77,20 @@ theorem adjunctionTensorMap_comp_ofNatIso
         B.map ((((adj₁.comp adj₂).ofNatIsoLeft lam).ofNatIsoRight ρ).counit.app G ×ₘ
           𝟙 (L.obj H)) := by
     rw [reassoc_of% nα, reassoc_of% (hα _ _), hε, reassoc_of% nα₂]
-    simp only [Functor.comp_obj, CategoryTheory.Functor.map_id, Category.id_comp,
-      Category.assoc, ← B.map_comp, prod_comp, Iso.hom_inv_id_app_assoc, Category.comp_id,
-      ← L.map_comp_assoc, Iso.hom_inv_id_app]
+    simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp,
+      CategoryTheory.Category.assoc, ← B.map_comp, CategoryTheory.prod_comp, CategoryTheory.Iso.hom_inv_id_app_assoc, CategoryTheory.Category.comp_id,
+      ← L.map_comp_assoc, CategoryTheory.Iso.hom_inv_id_app]
     simp
   unfold adjunctionTensorMap
-  rw [← Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_ofNatIsoRight_apply,
-    Adjunction.homEquiv_ofNatIsoLeft_apply, Adjunction.comp_homEquiv, Equiv.trans_apply,
-    ← ρ.hom.naturality, Functor.comp_map, ← R₁.map_comp_assoc,
-    ← Adjunction.homEquiv_naturality_right, ← Category.assoc,
-    ← Adjunction.homEquiv_naturality_right, ← Adjunction.homEquiv_naturality_left]
-  simp only [Category.assoc, Functor.map_comp, Functor.comp_obj]
+  rw [← CategoryTheory.Adjunction.homEquiv_naturality_left, CategoryTheory.Adjunction.homEquiv_ofNatIsoRight_apply,
+    CategoryTheory.Adjunction.homEquiv_ofNatIsoLeft_apply, CategoryTheory.Adjunction.comp_homEquiv, Equiv.trans_apply,
+    ← ρ.hom.naturality, CategoryTheory.Functor.comp_map, ← R₁.map_comp_assoc,
+    ← CategoryTheory.Adjunction.homEquiv_naturality_right, ← CategoryTheory.Category.assoc,
+    ← CategoryTheory.Adjunction.homEquiv_naturality_right, ← CategoryTheory.Adjunction.homEquiv_naturality_left]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.comp_obj]
   rw [inner]
 
 end CategoryTheory
 
 end
+end Stacks

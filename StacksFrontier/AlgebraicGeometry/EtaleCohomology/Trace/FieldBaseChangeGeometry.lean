@@ -29,24 +29,26 @@ Formula chapter, where `K = k^{sep}` or `K = k̄`:
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Stacks.Frobenius
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (K : Type u) [Field K]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K]
   [Algebra k K]
 
 include f in
 /-- The base field of a nonempty scheme over it is no larger than the size of the scheme: it
 embeds in every local ring. -/
-theorem mk_le_size_of_nonempty [Nonempty X] : #k ≤ X.size := by
+theorem mk_le_size_of_nonempty [Nonempty X] : #k ≤ (AlgebraicGeometry.Scheme.size X) := by
   obtain ⟨x⟩ := ‹Nonempty X›
   let φ : k →+* X.presheaf.stalk x :=
     (X.presheaf.germ ⊤ x trivial).hom.comp
-      (f.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom)
-  exact (mk_le_of_injective φ.injective).trans (X.mk_stalk_le_size x)
+      (f.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom)
+  exact (mk_le_of_injective φ.injective).trans ((AlgebraicGeometry.Scheme.mk_stalk_le_size X x))
 
 /-- **The base change of a nonempty scheme of a big étale site to an algebraic extension of the
 base field lies in the big étale site.** The extension field is no larger than `max ℵ₀ #k`, which
@@ -54,37 +56,38 @@ is at most the size of `X`, so `Spec K` lies in the site by Stacks 000R (9), and
 fibre product by Stacks 000R (1). -/
 theorem contains_fieldBaseChange (B : BigEtaleSite.{u}) (hX : B.Contains X) [Nonempty X]
     [Algebra.IsAlgebraic k K] : B.Contains (fieldBaseChange (Over.mk f) K) := by
-  have hK : #K ≤ X.size ^ ℵ₀ :=
+  have hK : #K ≤ (AlgebraicGeometry.Scheme.size X) ^ ℵ₀ :=
     (Algebra.IsAlgebraic.cardinalMk_le_max k K).trans
-      ((max_le (mk_le_size_of_nonempty f) X.aleph0_le_size).trans
+      ((max_le (mk_le_size_of_nonempty f) (AlgebraicGeometry.Scheme.aleph0_le_size X)).trans
         (self_le_power _ one_le_aleph0))
-  have hSpec : (Spec (.of K)).size < B.cutoff :=
+  have hSpec : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of K))) < B.cutoff :=
     Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (.of K) hX hK
   exact Scheme.size_pullback_lt _ _ hX hSpec
 
 /-- **The base change to an extension field of a geometrically connected scheme is
 connected.** -/
-theorem connectedSpace_fieldBaseChange [GeometricallyConnected f] :
+theorem connectedSpace_fieldBaseChange [AlgebraicGeometry.GeometricallyConnected f] :
     ConnectedSpace (fieldBaseChange (Over.mk f) K) :=
-  have : GeometricallyConnected (Over.mk f).hom := ‹GeometricallyConnected f›
-  GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _)
+  have : AlgebraicGeometry.GeometricallyConnected (Over.mk f).hom := ‹AlgebraicGeometry.GeometricallyConnected f›
+  AlgebraicGeometry.GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _)
 
 /-- **Properness descends along a field extension** (Tag 02L1): if `X_K` is proper over `K` then
 `X` is proper over `k`, `Spec K ⟶ Spec k` being surjective, flat and quasi-compact. -/
 theorem isProper_of_isProper_fieldBaseChange
-    (h : IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k K))) : IsProper f := by
+    (h : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k K))) : AlgebraicGeometry.IsProper f := by
   have := isProper_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
-  refine MorphismProperty.of_isPullback_of_descendsAlong (P := @IsProper)
-    (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
+  refine MorphismProperty.of_isPullback_of_descendsAlong (P := @AlgebraicGeometry.IsProper)
+    (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)
     (IsPullback.of_hasPullback (Over.mk f).hom (specAlgebraMap k K)).flip ?_ h
   refine ⟨⟨?_, ?_⟩, ?_⟩ <;> infer_instance
 
 /-- **The base change to an extension field of a smooth geometrically connected scheme is
 integral.** It is smooth over `K`, hence normal, and connected. -/
-theorem isIntegral_fieldBaseChange [Smooth f] [GeometricallyConnected f] :
-    IsIntegral (fieldBaseChange (Over.mk f) K) :=
+theorem isIntegral_fieldBaseChange [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] :
+    AlgebraicGeometry.IsIntegral (fieldBaseChange (Over.mk f) K) :=
   have := connectedSpace_fieldBaseChange f K
-  have : Smooth (Over.mk f).hom := ‹Smooth f›
+  have : AlgebraicGeometry.Smooth (Over.mk f).hom := ‹AlgebraicGeometry.Smooth f›
   isIntegral_of_smooth_of_connectedSpace (pullback.snd (Over.mk f).hom (specAlgebraMap k K))
 
 end AlgebraicGeometry
+end Stacks

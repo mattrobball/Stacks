@@ -251,7 +251,7 @@ built: both send `M` to the presheaf `X ↦ M(X) ⊗ G(X)` with the same restric
 comparison is the identity in each degree. -/
 def tensorRightIsoTensorBifunctorFlip (G : _root_.PresheafOfModules.{u} (ringPresheaf O)) :
     PresheafOfModules.tensorRight.{u, u, u, u, u} G ≅
-      (_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O).flip.obj G :=
+      (PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O).flip.obj G :=
   NatIso.ofComponents
     (fun M ↦ _root_.PresheafOfModules.isoMk (fun _ ↦ Iso.refl _) (by
       intro X Y f
@@ -271,7 +271,7 @@ def tensorRightIsoTensorBifunctorFlip (G : _root_.PresheafOfModules.{u} (ringPre
 /-- The right tensor functor `· ⊗ G` of `PresheafOfModules.tensorBifunctor` is additive, being
 isomorphic to the objectwise tensor functor `· ⊗ G`, which is. -/
 theorem additive_tensorBifunctor_flip_obj (G : _root_.PresheafOfModules.{u} (ringPresheaf O)) :
-    ((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O).flip.obj G).Additive :=
+    ((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O).flip.obj G).Additive :=
   Functor.additive_of_iso (tensorRightIsoTensorBifunctorFlip G)
 
 /-- **Stacks 03EX for presheaves of modules.** If the final term of a short exact sequence of
@@ -300,9 +300,9 @@ theorem shortExact_map_tensorRight
   -- the right tensor functors of `PresheafOfModules.tensorBifunctor`, the presheaf tensor product
   -- out of which `sheafTensor` is built
   let TF : _root_.PresheafOfModules.{u} R.obj ⥤ _root_.PresheafOfModules.{u} R.obj :=
-    (_root_.PresheafOfModules.tensorBifunctor O'.obj).flip.obj S'.X₃
+    (PresheafOfModules.tensorBifunctor O'.obj).flip.obj S'.X₃
   let TG : _root_.PresheafOfModules.{u} R.obj ⥤ _root_.PresheafOfModules.{u} R.obj :=
-    (_root_.PresheafOfModules.tensorBifunctor O'.obj).flip.obj G'
+    (PresheafOfModules.tensorBifunctor O'.obj).flip.obj G'
   have hTGadd : TG.Additive := additive_tensorBifunctor_flip_obj G
   have hTGzero : TG.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_additive TG
   have hTF : exactFunctor _ _ TF :=
@@ -326,7 +326,7 @@ theorem shortExact_map_tensorRight
     ShortComplex.shortExact_of_iso ((S'.map TG).mapNatIso iso) (hh.map_of_exact e.inverse)
   have hTG' :
       (S.map
-        ((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O).flip.obj G)).ShortExact :=
+        ((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O).flip.obj G)).ShortExact :=
     hTG
   have := additive_tensorBifunctor_flip_obj G
   exact ShortComplex.shortExact_of_iso (S.mapNatIso (tensorRightIsoTensorBifunctorFlip G).symm) hTG'

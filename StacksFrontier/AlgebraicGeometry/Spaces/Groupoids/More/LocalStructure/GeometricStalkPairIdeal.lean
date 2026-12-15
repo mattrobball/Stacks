@@ -40,10 +40,11 @@ because `t - ι (ε (φ t))` lies in `ker (ε ∘ φ)` for every `t`.
 * [Stacks Project, Tag 092H](https://stacks.math.columbia.edu/tag/092H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -209,3 +210,4 @@ theorem ker_eq_sup_map_of_weaklyEtale_tensor
 end StacksDraft
 
 end
+end Stacks

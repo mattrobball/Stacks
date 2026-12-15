@@ -156,7 +156,7 @@ theorem isCohenMacaulay_of_isDualizingComplex_single (omegaX : X.Modules)
 `ω_X[0]` is a dualizing complex on `X`, then `X` is a Cohen–Macaulay scheme. -/
 @[stacks 0AWU]
 theorem isCohenMacaulay_of_exists_coherent_dualizingModule
-    (h : ∃ omegaX : X.Modules, _root_.SheafOfModules.IsCoherent omegaX ∧
+    (h : ∃ omegaX : X.Modules, Root.SheafOfModules.IsCoherent omegaX ∧
       IsDualizingComplex ((DerivedCategory.singleFunctor X.Modules 0).obj omegaX)) :
     AlgebraicGeometry.IsCohenMacaulay X := by
   obtain ⟨omegaX, -, hdual⟩ := h

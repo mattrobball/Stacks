@@ -75,61 +75,61 @@ open CategoryTheory.Abelian.Pseudoelement
 variable {D : Type*} [Category D] [Abelian D]
 
 /-- The map `coker b → coker (b ≫ a)` induced by `a`. -/
-noncomputable def jmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
+noncomputable def _root_.Stacks.CokSES.jmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
     cokernel b ⟶ cokernel (b ≫ a) := cokernel.map b (b ≫ a) (𝟙 Y) a (by simp)
 
 /-- The canonical surjection `coker (b ≫ a) → coker a`. -/
-noncomputable def canmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
+noncomputable def _root_.Stacks.CokSES.canmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
     cokernel (b ≫ a) ⟶ cokernel a :=
   cokernel.desc _ (cokernel.π a) (by rw [Category.assoc, cokernel.condition, comp_zero])
 
 /-- `π_b ≫ jmap b a = a ≫ π_{b ≫ a}`. -/
-theorem jmap_pi {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
-    cokernel.π b ≫ jmap b a = a ≫ cokernel.π (b ≫ a) := by simp [jmap, cokernel.map]
+theorem _root_.Stacks.CokSES.jmap_pi {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
+    cokernel.π b ≫ Stacks.CokSES.jmap b a = a ≫ cokernel.π (b ≫ a) := by simp [Stacks.CokSES.jmap, cokernel.map]
 
 /-- `π_{b ≫ a} ≫ canmap b a = π_a`. -/
-theorem canmap_pi {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
-    cokernel.π (b ≫ a) ≫ canmap b a = cokernel.π a := by simp [canmap]
+theorem _root_.Stacks.CokSES.canmap_pi {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
+    cokernel.π (b ≫ a) ≫ Stacks.CokSES.canmap b a = cokernel.π a := by simp [Stacks.CokSES.canmap]
 
 /-- The composite `coker b → coker (b ≫ a) → coker a` is zero. -/
-theorem jmap_canmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) : jmap b a ≫ canmap b a = 0 := by
+theorem _root_.Stacks.CokSES.jmap_canmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) : Stacks.CokSES.jmap b a ≫ Stacks.CokSES.canmap b a = 0 := by
   apply (cancel_epi (cokernel.π b)).1
-  rw [← Category.assoc, jmap_pi, Category.assoc, canmap_pi, comp_zero, cokernel.condition]
+  rw [← Category.assoc, Stacks.CokSES.jmap_pi, Category.assoc, Stacks.CokSES.canmap_pi, comp_zero, cokernel.condition]
 
 /-- `canmap b a` is an epimorphism. -/
-theorem epi_canmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) : Epi (canmap b a) :=
-  epi_of_epi_fac (canmap_pi b a)
+theorem _root_.Stacks.CokSES.epi_canmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) : Epi (Stacks.CokSES.canmap b a) :=
+  epi_of_epi_fac (Stacks.CokSES.canmap_pi b a)
 
 /-- If `a` is a monomorphism then so is `jmap b a`. -/
-theorem mono_jmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) [Mono a] : Mono (jmap b a) := by
+theorem _root_.Stacks.CokSES.mono_jmap {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) [Mono a] : Mono (Stacks.CokSES.jmap b a) := by
   apply mono_of_zero_of_map_zero
   intro x hx
   obtain ⟨m, rfl⟩ := pseudo_surjective_of_epi (cokernel.π b) x
-  rw [← Abelian.Pseudoelement.comp_apply, jmap_pi, Abelian.Pseudoelement.comp_apply] at hx
+  rw [← Abelian.Pseudoelement.comp_apply, Stacks.CokSES.jmap_pi, Abelian.Pseudoelement.comp_apply] at hx
   obtain ⟨y, hy⟩ := pseudo_exact_of_exact (ShortComplex.exact_cokernel (b ≫ a)) (pseudoApply a m) hx
   rw [Abelian.Pseudoelement.comp_apply] at hy
   have hbym : pseudoApply b y = m := pseudo_injective_of_mono a hy
-  rw [← hbym, ← Abelian.Pseudoelement.comp_apply, cokernel.condition]; exact zero_apply _ _
+  rw [← hbym, ← Abelian.Pseudoelement.comp_apply, cokernel.condition]; exact Abelian.Pseudoelement.zero_apply _ _
 
 /-- `canmap` is the cokernel of `jmap`. -/
-noncomputable def canIsCokernel {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
-    IsColimit (CokernelCofork.ofπ (canmap b a) (jmap_canmap b a)) :=
+noncomputable def _root_.Stacks.CokSES.canIsCokernel {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) :
+    IsColimit (CokernelCofork.ofπ (Stacks.CokSES.canmap b a) (Stacks.CokSES.jmap_canmap b a)) :=
   CokernelCofork.IsColimit.ofπ _ _
     (fun {W} t ht => cokernel.desc a (cokernel.π (b ≫ a) ≫ t) (by
-        rw [← Category.assoc, ← jmap_pi, Category.assoc, ht, comp_zero]))
+        rw [← Category.assoc, ← Stacks.CokSES.jmap_pi, Category.assoc, ht, comp_zero]))
     (fun {W} t ht => by
-        apply (cancel_epi (cokernel.π (b ≫ a))).1; rw [← Category.assoc, canmap_pi]; simp)
+        apply (cancel_epi (cokernel.π (b ≫ a))).1; rw [← Category.assoc, Stacks.CokSES.canmap_pi]; simp)
     (fun {W} t ht m hm => by
-        have := epi_canmap b a
-        apply (cancel_epi (canmap b a)).1; rw [hm]; symm
-        apply (cancel_epi (cokernel.π (b ≫ a))).1; rw [← Category.assoc, canmap_pi]; simp)
+        have := Stacks.CokSES.epi_canmap b a
+        apply (cancel_epi (Stacks.CokSES.canmap b a)).1; rw [hm]; symm
+        apply (cancel_epi (cokernel.π (b ≫ a))).1; rw [← Category.assoc, Stacks.CokSES.canmap_pi]; simp)
 
 /-- The third-isomorphism short exact sequence for composable monos. -/
-theorem compMono_shortExact {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) [Mono a] [Mono (b ≫ a)] :
-    (ShortComplex.mk (jmap b a) (canmap b a) (jmap_canmap b a)).ShortExact := by
-  have := mono_jmap b a; have := epi_canmap b a
-  exact ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ (canIsCokernel b a))
-    (mono_jmap b a) (epi_canmap b a)
+theorem _root_.Stacks.CokSES.compMono_shortExact {Y X Z : D} (b : Y ⟶ X) (a : X ⟶ Z) [Mono a] [Mono (b ≫ a)] :
+    (ShortComplex.mk (Stacks.CokSES.jmap b a) (Stacks.CokSES.canmap b a) (Stacks.CokSES.jmap_canmap b a)).ShortExact := by
+  have := Stacks.CokSES.mono_jmap b a; have := Stacks.CokSES.epi_canmap b a
+  exact ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ (Stacks.CokSES.canIsCokernel b a))
+    (Stacks.CokSES.mono_jmap b a) (Stacks.CokSES.epi_canmap b a)
 
 end CokSES
 
@@ -143,34 +143,34 @@ open CategoryTheory.Abelian.Pseudoelement
 variable {D : Type*} [Category D] [Abelian D]
 
 /-- The canonical inclusion `ker a → ker (a ≫ b)`. -/
-noncomputable def kincl {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
+noncomputable def _root_.Stacks.KerSES.kincl {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
     kernel a ⟶ kernel (a ≫ b) :=
   kernel.lift (a ≫ b) (kernel.ι a) (by rw [← Category.assoc, kernel.condition, zero_comp])
 
 /-- The map `ker (a ≫ b) → ker b` induced by `a`. -/
-noncomputable def kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
+noncomputable def _root_.Stacks.KerSES.kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
     kernel (a ≫ b) ⟶ kernel b :=
   kernel.lift b (kernel.ι (a ≫ b) ≫ a) (by rw [Category.assoc, kernel.condition])
 
 /-- `kincl a b ≫ ι_{a ≫ b} = ι_a`. -/
-theorem ι_kincl {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
-    kincl a b ≫ kernel.ι (a ≫ b) = kernel.ι a := by simp [kincl]
+theorem _root_.Stacks.KerSES.ι_kincl {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
+    Stacks.KerSES.kincl a b ≫ kernel.ι (a ≫ b) = kernel.ι a := by simp [Stacks.KerSES.kincl]
 
 /-- `kjmap a b ≫ ι_b = ι_{a ≫ b} ≫ a`. -/
-theorem ι_kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
-    kjmap a b ≫ kernel.ι b = kernel.ι (a ≫ b) ≫ a := by simp [kjmap]
+theorem _root_.Stacks.KerSES.ι_kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
+    Stacks.KerSES.kjmap a b ≫ kernel.ι b = kernel.ι (a ≫ b) ≫ a := by simp [Stacks.KerSES.kjmap]
 
 /-- The composite `ker a → ker (a ≫ b) → ker b` is zero. -/
-theorem kincl_kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) : kincl a b ≫ kjmap a b = 0 := by
+theorem _root_.Stacks.KerSES.kincl_kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) : Stacks.KerSES.kincl a b ≫ Stacks.KerSES.kjmap a b = 0 := by
   apply (cancel_mono (kernel.ι b)).1
-  rw [Category.assoc, ι_kjmap, ← Category.assoc, ι_kincl, kernel.condition, zero_comp]
+  rw [Category.assoc, Stacks.KerSES.ι_kjmap, ← Category.assoc, Stacks.KerSES.ι_kincl, kernel.condition, zero_comp]
 
 /-- `kincl a b` is a monomorphism. -/
-theorem mono_kincl {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) : Mono (kincl a b) :=
-  mono_of_mono_fac (ι_kincl a b)
+theorem _root_.Stacks.KerSES.mono_kincl {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) : Mono (Stacks.KerSES.kincl a b) :=
+  mono_of_mono_fac (Stacks.KerSES.ι_kincl a b)
 
 /-- If `a` is an epimorphism then so is `kjmap a b`. -/
-theorem epi_kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) [Epi a] : Epi (kjmap a b) := by
+theorem _root_.Stacks.KerSES.epi_kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) [Epi a] : Epi (Stacks.KerSES.kjmap a b) := by
   apply epi_of_pseudo_surjective
   intro y
   obtain ⟨x, hx⟩ := pseudo_surjective_of_epi a (pseudoApply (kernel.ι b) y)
@@ -180,29 +180,29 @@ theorem epi_kjmap {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) [Epi a] : Epi (kjmap a
   obtain ⟨x', hx'⟩ := pseudo_exact_of_exact (ShortComplex.exact_kernel (a ≫ b)) x hab
   refine ⟨x', ?_⟩
   apply pseudo_injective_of_mono (kernel.ι b)
-  rw [← Abelian.Pseudoelement.comp_apply, ι_kjmap, Abelian.Pseudoelement.comp_apply, hx', hx]
+  rw [← Abelian.Pseudoelement.comp_apply, Stacks.KerSES.ι_kjmap, Abelian.Pseudoelement.comp_apply, hx', hx]
 
 /-- `kincl` is the kernel of `kjmap`. -/
-noncomputable def kinclIsKernel {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
-    IsLimit (KernelFork.ofι (kincl a b) (kincl_kjmap a b)) :=
+noncomputable def _root_.Stacks.KerSES.kinclIsKernel {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) :
+    IsLimit (KernelFork.ofι (Stacks.KerSES.kincl a b) (Stacks.KerSES.kincl_kjmap a b)) :=
   KernelFork.IsLimit.ofι _ _
     (fun {T} t ht => kernel.lift a (t ≫ kernel.ι (a ≫ b)) (by
-        rw [Category.assoc, ← ι_kjmap, ← Category.assoc, ht, zero_comp]))
+        rw [Category.assoc, ← Stacks.KerSES.ι_kjmap, ← Category.assoc, ht, zero_comp]))
     (fun {T} t ht => by
         apply (cancel_mono (kernel.ι (a ≫ b))).1
-        rw [Category.assoc, ι_kincl]; simp)
+        rw [Category.assoc, Stacks.KerSES.ι_kincl]; simp)
     (fun {T} t ht m hm => by
-        have := mono_kincl a b
-        apply (cancel_mono (kincl a b)).1; rw [hm]; symm
+        have := Stacks.KerSES.mono_kincl a b
+        apply (cancel_mono (Stacks.KerSES.kincl a b)).1; rw [hm]; symm
         apply (cancel_mono (kernel.ι (a ≫ b))).1
-        rw [Category.assoc, ι_kincl]; simp)
+        rw [Category.assoc, Stacks.KerSES.ι_kincl]; simp)
 
 /-- The third-isomorphism short exact sequence for composable epis. -/
-theorem compEpi_shortExact {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) [Epi a] [Epi (a ≫ b)] :
-    (ShortComplex.mk (kincl a b) (kjmap a b) (kincl_kjmap a b)).ShortExact := by
-  have := mono_kincl a b; have := epi_kjmap a b
-  exact ShortComplex.ShortExact.mk' (ShortComplex.exact_of_f_is_kernel _ (kinclIsKernel a b))
-    (mono_kincl a b) (epi_kjmap a b)
+theorem _root_.Stacks.KerSES.compEpi_shortExact {W X Y : D} (a : W ⟶ X) (b : X ⟶ Y) [Epi a] [Epi (a ≫ b)] :
+    (ShortComplex.mk (Stacks.KerSES.kincl a b) (Stacks.KerSES.kjmap a b) (Stacks.KerSES.kincl_kjmap a b)).ShortExact := by
+  have := Stacks.KerSES.mono_kincl a b; have := Stacks.KerSES.epi_kjmap a b
+  exact ShortComplex.ShortExact.mk' (ShortComplex.exact_of_f_is_kernel _ (Stacks.KerSES.kinclIsKernel a b))
+    (Stacks.KerSES.mono_kincl a b) (Stacks.KerSES.epi_kjmap a b)
 
 end KerSES
 

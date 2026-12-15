@@ -54,22 +54,24 @@ that tag is registered on the general statement.
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒴 : AlgebraicStacks.{u, w} B S hS} (U : BigFppfOver B S hS)
-  (p : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : Bicategory.TwoCommSq p p)
+  (p : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq p p)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (R : BigFppfOver B S hS) (c : yoneda.obj R ⟶ F)
 
 /-- **A leg of a charted square computes the map on points it induces.** If `r` is a point of
@@ -107,9 +109,9 @@ Then every point `u` of the scheme `U` is the image under *both* legs
 **Stacks 04XH** lifts the pair `(u, u)`, whose two images in `|𝒴|` under `p` agree trivially, to
 a point of `|P.pt|`; that point is pulled back to the representing presheaf and then along the
 chart. -/
-theorem exists_point_chartLeg_eq (hP : Bicategory.IsTwoFibreProduct P)
+theorem exists_point_chartLeg_eq (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hcsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (u : (BigFppfOver.toScheme B S hS).obj U) :
     ∃ r : (BigFppfOver.toScheme B S hS).obj R,
@@ -128,3 +130,4 @@ theorem exists_point_chartLeg_eq (hP : Bicategory.IsTwoFibreProduct P)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

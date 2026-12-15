@@ -285,7 +285,7 @@ def rightDerivedInvariantsToAbIso (n : ℕ) :
     (invariantsToAb.{u, v, w} R G).rightDerived n ≅
       (continuousModuleInvariants.{u, v, max u v w} R G).rightDerived n ⋙
         forget₂ (ModuleCat.{max u v w} R) AddCommGrpCat.{max u v w} :=
-  Functor.rightDerivedCompIso (continuousModuleInvariants.{u, v, max u v w} R G)
+  CategoryTheory.Functor.rightDerivedCompIso (continuousModuleInvariants.{u, v, max u v w} R G)
     (forget₂ (ModuleCat.{max u v w} R) AddCommGrpCat.{max u v w}) n
 
 /-- For `M` finite projective over `R`,

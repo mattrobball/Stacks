@@ -19,20 +19,22 @@ records the embedding in that form, with `V = kᴺ⁺¹`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A projective variety embeds in `𝐏(kᴺ⁺¹)` over `k`.** The structure morphism of a projective
 variety is H-projective: it factors as a closed immersion into `ℙᴺ_k` followed by the structure
 morphism of `ℙᴺ_k`, and the standard basis of `kᴺ⁺¹` identifies `ℙᴺ_k` with `𝐏(kᴺ⁺¹)` over `k`
 (`AlgebraicGeometry.basisProjectiveSpaceIso`). -/
 public theorem exists_isClosedImmersion_projectiveSpaceOfModule_of_isProjectiveVariety
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProjectiveVariety k p] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsProjectiveVariety k p] :
     ∃ (N : ℕ) (iX : X ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k)),
-      IsClosedImmersion iX ∧ iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p ∧
+      AlgebraicGeometry.IsClosedImmersion iX ∧ iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p ∧
         Module.finrank k (Fin (N + 1) → k) = N + 1 := by
   obtain ⟨N, i, hi, hip⟩ : IsProjectiveMorphism p := IsProjectiveVariety.isProjective
   refine ⟨N, i ≫ (basisProjectiveSpaceIso (Pi.basisFun k (Fin (N + 1)))).hom, ?_, ?_,
@@ -43,3 +45,4 @@ public theorem exists_isClosedImmersion_projectiveSpaceOfModule_of_isProjectiveV
     rfl
 
 end AlgebraicGeometry
+end Stacks

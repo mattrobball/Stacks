@@ -41,7 +41,7 @@ the attribute.
 namespace AlgebraicGeometry.LimitFPObjectDescent
 
 add_to_stacks 01ZA
-  AlgebraicGeometry.LimitFPObjectDescent.finiteTypeSchemeApproximation
+  Stacks.AlgebraicGeometry.LimitFPObjectDescent.finiteTypeSchemeApproximation
 
 end AlgebraicGeometry.LimitFPObjectDescent
 

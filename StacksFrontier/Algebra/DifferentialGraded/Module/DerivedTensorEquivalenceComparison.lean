@@ -195,9 +195,10 @@ compactness is `IsCompactObject.{u}`, matching Tags 09R9 and 09S7.
   [Tag 014A](https://stacks.math.columbia.edu/tag/014A) for the five lemma used at the cone.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -359,7 +360,7 @@ theorem coprodComparison_naturality {ι κ : Type u}
     {X : ι → derivedCategory' A} {Y : κ → derivedCategory' A}
     (α : ∀ i, (derivedTensorFunctor N).obj (X i) ≅ F.obj (X i))
     (β : ∀ j, (derivedTensorFunctor N).obj (Y j) ≅ F.obj (Y j))
-    (hX : ∀ i, IsCompactObject.{u} (X i))
+    (hX : ∀ i, CategoryTheory.IsCompactObject.{u} (X i))
     (hnat : ∀ (i : ι) (j : κ) (f : X i ⟶ Y j),
       (α i).hom ≫ F.map f = (derivedTensorFunctor N).map f ≫ (β j).hom)
     (f : (∐ X) ⟶ (∐ Y)) :
@@ -370,14 +371,14 @@ theorem coprodComparison_naturality {ι κ : Type u}
       (α i).hom ≫ F.map h =
         (derivedTensorFunctor N).map h ≫ (coprodComparison F β).hom := by
     intro i h
-    obtain ⟨x, hx⟩ := (bijective_cofanMap (X i) (hX i) (Limits.Sigma.ι Y)
+    obtain ⟨x, hx⟩ := (CategoryTheory.bijective_cofanMap (X i) (hX i) (Limits.Sigma.ι Y)
       (coproductIsCoproduct Y)).2 h
     subst hx
     induction x using DirectSum.induction_on with
     | zero =>
       rw [map_zero, Functor.map_zero, Functor.map_zero, comp_zero, zero_comp]
     | of j y =>
-      rw [cofanMap_of, Functor.map_comp, Functor.map_comp, Category.assoc,
+      rw [CategoryTheory.cofanMap_of, Functor.map_comp, Functor.map_comp, Category.assoc,
         map_sigmaι_comp_coprodComparison, ← Category.assoc, ← Category.assoc, hnat i j y]
     | add x y hx hy =>
       rw [map_add, Functor.map_add, Functor.map_add, Preadditive.comp_add,
@@ -509,7 +510,7 @@ theorem shiftsComparison_naturality
     (shiftsComparison F e k).hom ≫ F.map f =
       (derivedTensorFunctor N).map f ≫ (shiftsComparison F e l).hom :=
   coprodComparison_naturality F _ _
-    (fun i => isCompactObject_shift (isCompactObject_q_regularModule A) (k i))
+    (fun i => CategoryTheory.isCompactObject_shift (isCompactObject_q_regularModule A) (k i))
     (fun _ _ g => shiftComparison_naturality F e hA he g) f
 
 /-! ### The functorial comparison -/
@@ -795,3 +796,4 @@ end
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -109,7 +109,7 @@ namespace AlgebraicGeometry.SmallEtale
 
 open Stacks.ColimitTransfer
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-! ### The comparison `(r_*𝓕)^a ⟶ (ε_a)_*(𝓕^a)` -/
 
@@ -123,30 +123,30 @@ naturality is the naturality of the unit, of the square and of the counit, which
 spelled out rather than obtained from
 `AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso`: that isomorphism carries a
 quasi-coherence hypothesis and so defines no natural transformation. -/
-def associatedModulePushforwardNatTrans :
-    Scheme.Modules.pushforward (schemeHom B a) ⋙ associatedModule B Y.obj Y.property ⟶
-      associatedModule B X.obj X.property ⋙
-        SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) :=
-  (CategoryTheory.mateEquiv (associatedModuleAdjunction B X.obj X.property)
-    (associatedModuleAdjunction B Y.obj Y.property)).symm
-      (restrictModulePushforwardSquareIso B a).inv
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans :
+    Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a) ⋙ Stacks.AlgebraicGeometry.SmallEtale.associatedModule B Y.obj Y.property ⟶
+      Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a) :=
+  (CategoryTheory.mateEquiv (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B Y.obj Y.property)).symm
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePushforwardSquareIso B a).inv
 
 /-- The comparison `(r_*𝓕)^a ⟶ (ε_a)_*(𝓕^a)` is the inverse of
 `AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso` at a quasi-coherent module. -/
-theorem associatedModulePushforwardNatTrans_app_eq [IsAffineHom (schemeHom B a)]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans_app_eq [IsAffineHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) (h𝓕 : SheafOfModules.IsQuasicoherent (R := X.obj.ringCatSheaf) 𝓕) :
-    (associatedModulePushforwardNatTrans B a).app 𝓕 =
-      (pushforwardAssociatedModuleIso B a 𝓕 h𝓕).inv := by
-  simp [associatedModulePushforwardNatTrans, CategoryTheory.mateEquiv,
-    pushforwardAssociatedModuleIso, restrictModulePushforwardObjIso]
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans B a).app 𝓕 =
+      (Stacks.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso B a 𝓕 h𝓕).inv := by
+  simp [Stacks.AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans, CategoryTheory.mateEquiv,
+    Stacks.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso, Stacks.AlgebraicGeometry.SmallEtale.restrictModulePushforwardObjIso]
 
 /-- **The comparison `(r_*𝓕)^a ⟶ (ε_a)_*(𝓕^a)` is invertible at a quasi-coherent module**, for an
 affine morphism: it is there the inverse of
 `AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso`. -/
-theorem isIso_associatedModulePushforwardNatTrans_app [IsAffineHom (schemeHom B a)]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_associatedModulePushforwardNatTrans_app [IsAffineHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) (h𝓕 : SheafOfModules.IsQuasicoherent (R := X.obj.ringCatSheaf) 𝓕) :
-    IsIso ((associatedModulePushforwardNatTrans B a).app 𝓕) := by
-  rw [associatedModulePushforwardNatTrans_app_eq B a 𝓕 h𝓕]
+    IsIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans B a).app 𝓕) := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans_app_eq B a 𝓕 h𝓕]
   infer_instance
 
 /-! ### The colimit statement -/
@@ -166,40 +166,40 @@ Zariski restriction is a diagram of quasi-coherent `𝒪_X`-modules whose colimi
 image preserves, `r` being affine; and the comparison
 `AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans` is invertible at every module
 of that diagram and at its colimit. -/
-theorem preservesColimit_pushforward_of_isAffineHom [IsAffineHom (schemeHom B a)]
-    {D : K ⥤ SheafOfModules.{u} (structureSheaf B X.obj X.property)}
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    PreservesColimit D (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)) := by
-  have hD' : ∀ k, ((D ⋙ restrictModule B X.obj X.property).obj k).IsQuasicoherent := fun k ↦
-    isQuasicoherent_restrictModule B X.obj X.property (D.obj k) (hD k)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesColimit_pushforward_of_isAffineHom [IsAffineHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
+    {D : K ⥤ SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property)}
+    (hD : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    PreservesColimit D (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)) := by
+  have hD' : ∀ k, ((D ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property).obj k).IsQuasicoherent := fun k ↦
+    Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule B X.obj X.property (D.obj k) (hD k)
   -- the diagram is the associated module of its Zariski restriction
-  let α : (D ⋙ restrictModule B X.obj X.property) ⋙ associatedModule B X.obj X.property ≅ D :=
+  let α : (D ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property) ⋙ Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property ≅ D :=
     NatIso.ofComponents
       (fun k ↦ @asIso _ _ _ _ _
-        (isIso_counit B X.obj X.property (D.obj k) (hD k) (hD' k)))
-      fun φ ↦ (associatedModuleAdjunction B X.obj X.property).counit.naturality (D.map φ)
-  have hqc : (colimit (D ⋙ restrictModule B X.obj X.property)).IsQuasicoherent :=
+        (Stacks.AlgebraicGeometry.SmallEtale.isIso_counit B X.obj X.property (D.obj k) (hD k) (hD' k)))
+      fun φ ↦ (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property).counit.naturality (D.map φ)
+  have hqc : (colimit (D ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property)).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_colimit _ hD'
-  have hpf : PreservesColimit (D ⋙ restrictModule B X.obj X.property)
-      (Scheme.Modules.pushforward (schemeHom B a)) :=
+  have hpf : PreservesColimit (D ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property)
+      (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) :=
     Stacks.AlgebraicGeometry.PushforwardColimits.preservesColimit_pushforward_of_isAffineHom
-      (schemeHom B a) hD'
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a) hD'
   -- the colimit of the Zariski restriction, pushed up
   have key : PreservesColimit
-      ((D ⋙ restrictModule B X.obj X.property) ⋙ associatedModule B X.obj X.property)
-      (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)) :=
+      ((D ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property) ⋙ Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property)
+      (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)) :=
     preservesColimit_of_preserves_colimit_cocone
-      (isColimitOfPreserves (associatedModule B X.obj X.property)
-        (colimit.isColimit (D ⋙ restrictModule B X.obj X.property)))
+      (isColimitOfPreserves (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property)
+        (colimit.isColimit (D ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property)))
       (isColimitMapCoconeOfNatTrans
-        (Scheme.Modules.pushforward (schemeHom B a) ⋙ associatedModule B Y.obj Y.property)
-        (associatedModule B X.obj X.property ⋙
-          SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
-        (associatedModulePushforwardNatTrans B a)
-        (fun k ↦ isIso_associatedModulePushforwardNatTrans_app B a _ (hD' k))
-        (isIso_associatedModulePushforwardNatTrans_app B a _ hqc)
+        (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a) ⋙ Stacks.AlgebraicGeometry.SmallEtale.associatedModule B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property ⋙
+          SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a))
+        (Stacks.AlgebraicGeometry.SmallEtale.associatedModulePushforwardNatTrans B a)
+        (fun k ↦ Stacks.AlgebraicGeometry.SmallEtale.isIso_associatedModulePushforwardNatTrans_app B a _ (hD' k))
+        (Stacks.AlgebraicGeometry.SmallEtale.isIso_associatedModulePushforwardNatTrans_app B a _ hqc)
         (isColimitOfPreserves _
-          (colimit.isColimit (D ⋙ restrictModule B X.obj X.property))))
+          (colimit.isColimit (D ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property))))
   exact preservesColimit_of_iso_diagram _ α
 
 end AlgebraicGeometry.SmallEtale

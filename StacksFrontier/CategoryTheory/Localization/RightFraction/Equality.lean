@@ -51,6 +51,7 @@ for `S`.
 -/
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MorphismProperty
 
 /-- For a right multiplicative system `W` on `C` and a localization functor `L : C ⥤ D` at `W`,
@@ -68,6 +69,7 @@ theorem map_eq_iff_rightFractionRel {C D : Type*} [Category C] [Category D] (L :
   grind
 
 namespace CategoryTheory.MorphismProperty.RightFraction
+open scoped _root_.CategoryTheory.MorphismProperty.RightFraction
 
 /-- **Stacks 04VJ.** Let `W` be a right multiplicative system on `C` and `L : C ⥤ D` a
 localization functor at `W`. For two right fractions `(f : X' ⟶ Y, s : X' ⟶ X)` and
@@ -103,3 +105,4 @@ theorem map_mk_eq_map_mk_tfae {C D : Type*} [Category C] [Category D] (L : C ⥤
   tfae_finish
 
 end CategoryTheory.MorphismProperty.RightFraction
+end Stacks

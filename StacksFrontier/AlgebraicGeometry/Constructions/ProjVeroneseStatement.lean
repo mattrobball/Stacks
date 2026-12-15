@@ -181,22 +181,22 @@ theorem tag0B5J (d : ℕ) (hd : 1 ≤ d) :
           (hvf : veronesePower 𝒮 d f hf ∈ veroneseGrading 𝒮 d e)
           (z : GradedModuleDegreeZeroLocalization (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒨 d) (veronesePower 𝒮 d f hf)),
-          ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
+          AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
               ((veroneseAssociatedSheafIso 𝒮 𝒨 d hd).inv.val.app (op (Proj.basicOpen 𝒮 f))
                 (veroneseProjIso_basicOpen 𝒮 d hd f he hf ▸
                   ((SheafOfModules.pullbackPushforwardAdjunction.{max u v}
                         (veroneseProjIso 𝒮 d hd).hom.toRingCatSheafHom).unit.app
-                      (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+                      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
                         (veroneseModuleGrading 𝒮 𝒨 d))).val.app
                     (op (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf)))
-                    ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+                    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
                         (veroneseGrading 𝒮 d) (veroneseModuleGrading 𝒮 𝒨 d)
                         hvf he).symm z))) =
             veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd z) ∧
       -- assertion (2), as the source derives it from (1) at `M = S(nd)`
-      (∀ n : ℤ, ∃ E : ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d) ≅
+      (∀ n : ℤ, ∃ E : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d) ≅
           (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-            (ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n),
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n),
         E.hom =
           (associatedModuleSheafVeroneseIso 𝒮 (twistGradingAddSubgroup 𝒮 (n * d)) d hd).hom ≫
             (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).map
@@ -222,43 +222,43 @@ theorem tag0B5J (d : ℕ) (hd : 1 ≤ d) :
               (ProjectiveSpectrum.top (veroneseGrading 𝒮 d)))
               (forget₂ CommRingCat.{u} RingCat.{u})).obj
               (ProjectiveSpectrum.Proj.structureSheaf (veroneseGrading 𝒮 d)))) (n m : ℤ)
-          (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)).val.obj (op ⊤))
-          (t : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (pullbackProjModule 𝒮
+          (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)).val.obj (op ⊤))
+          (t : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (pullbackProjModule 𝒮
             (veroneseGrading 𝒮 d) (veroneseProjIso 𝒮 d hd).hom F') (m * d)).val.obj (op ⊤))
-          (s' : (ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n).val.obj (op ⊤))
-          (t' : (ProjectiveSpectrum.Proj.twistSheafOfModules (veroneseGrading 𝒮 d) F' m).val.obj
+          (s' : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n).val.obj (op ⊤))
+          (t' : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (veroneseGrading 𝒮 d) F' m).val.obj
             (op ⊤)),
         ((veroneseTwistingSheafIso 𝒮 d hd n).hom.val.app (op ⊤)).hom s =
             Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-              (ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n) ⊤ s' →
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n) ⊤ s' →
         ((veroneseTwistedModuleIso 𝒮 d hd F' m).hom.val.app (op ⊤)).hom t =
             Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-              (ProjectiveSpectrum.Proj.twistSheafOfModules (veroneseGrading 𝒮 d) F' m) ⊤ t' →
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (veroneseGrading 𝒮 d) F' m) ⊤ t' →
         ((veroneseTwistedModuleIso 𝒮 d hd F' (n + m)).hom.val.app (op ⊤)).hom
-            (((eqToHom (congrArg (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮
+            (((eqToHom (congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮
                 (pullbackProjModule 𝒮 (veroneseGrading 𝒮 d) (veroneseProjIso 𝒮 d hd).hom F'))
                 (add_mul n m (d : ℤ)).symm)).val.app (op ⊤)).hom
-              (ProjectiveSpectrum.Proj.multiplyHomogeneousSections' 𝒮
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections' 𝒮
                 (pullbackProjModule 𝒮 (veroneseGrading 𝒮 d) (veroneseProjIso 𝒮 d hd).hom F')
                 (n * d) (m * d) s t)) =
           Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-            (ProjectiveSpectrum.Proj.twistSheafOfModules (veroneseGrading 𝒮 d) F' (n + m)) ⊤
-            (ProjectiveSpectrum.Proj.multiplyHomogeneousSections' (veroneseGrading 𝒮 d) F' n m
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (veroneseGrading 𝒮 d) F' (n + m)) ⊤
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections' (veroneseGrading 𝒮 d) F' n m
               s' t')) ∧
       -- "and hence with (01MP)": `S → ⨁ₙ Γ(X, 𝒪_X(n))` against `S' → ⨁ₙ Γ(X', 𝒪_{X'}(n))`
-      (letI := (ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).gradedRing
-       letI := (ProjectiveSpectrum.Proj.globalSectionsRingMap (veroneseGrading 𝒮 d)).gradedRing
+      (letI := (AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).gradedRing
+       letI := (AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap (veroneseGrading 𝒮 d)).gradedRing
        ∀ (n : ℕ) (a : veroneseSubring 𝒮 d),
         (veroneseTwistingSheafIso 𝒮 d hd n).hom.val.app (op ⊤)
-            ((eqToHom (congrArg (ProjectiveSpectrum.Proj.twistingSheaf 𝒮)
+            ((eqToHom (congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮)
               (Nat.cast_mul n d))).val.app (op ⊤)
-              (DirectSum.component ℤ ℕ (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (n * d)
-                ((ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).hom (a : S)))) =
+              (DirectSum.component ℤ ℕ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (n * d)
+                ((AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).hom (a : S)))) =
           Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-            (ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n) ⊤
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n) ⊤
             (DirectSum.component ℤ ℕ
-              (ProjectiveSpectrum.Proj.twistGlobalSections (veroneseGrading 𝒮 d)) n
-              ((ProjectiveSpectrum.Proj.globalSectionsRingMap (veroneseGrading 𝒮 d)).hom a))) ∧
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (veroneseGrading 𝒮 d)) n
+              ((AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap (veroneseGrading 𝒮 d)).hom a))) ∧
       -- "and hence with (01MQ)": `M̃ ⊗ 𝒪_X(nd) ⟶ M(nd)~` against `M'~ ⊗ 𝒪_{X'}(n) ⟶ M'(n)~`
       (∀ (M : Type u) [AddCommGroup M] [Module S M] (𝒨 : ℤ → AddSubgroup M)
           [Decomposition 𝒨] [SetLike.GradedSMul 𝒮 𝒨] (n : ℤ),
@@ -273,7 +273,7 @@ theorem tag0B5J (d : ℕ) (hd : 1 ≤ d) :
               ((Stacks.AlgebraicGeometry.ProjShiftedSections.globalSectionsModuleMap 𝒮 𝒨).hom
                 (m : M))) =
           pullbackUnitAny (veroneseProjIso 𝒮 d hd).hom
-            (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
               (shiftedGrading (veroneseModuleGrading 𝒮 𝒨 d) n)) ⊤
             (DirectSum.component ℤ ℤ _ n
               ((Stacks.AlgebraicGeometry.ProjShiftedSections.globalSectionsModuleMap

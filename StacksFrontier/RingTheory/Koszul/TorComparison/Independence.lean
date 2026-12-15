@@ -47,9 +47,10 @@ bounded above flat resolution loses no information.
 * [Stacks Project, Tag 0623](https://stacks.math.columbia.edu/tag/0623)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -74,8 +75,8 @@ theorem quasiIso_tensorModuleRight_map_of_flat (N : ModuleCat.{u} R)
     (π : X ⟶ Y) [QuasiIso π] :
     QuasiIso (((StacksDraft.TorAmplitude.tensorModuleRight N).mapHomologicalComplex
       (ComplexShape.up ℤ)).map π) := by
-  have hXk : X.KFlat := CochainComplex.KFlat.kFlat_of_flat X dX
-  have hYk : Y.KFlat := CochainComplex.KFlat.kFlat_of_flat Y dY
+  have hXk : (Stacks.CochainComplex.KFlat X) := CochainComplex.KFlat.kFlat_of_flat X dX
+  have hYk : (Stacks.CochainComplex.KFlat Y) := CochainComplex.KFlat.kFlat_of_flat Y dY
   exact StacksDraft.TorAmplitude.quasiIso_tensorModuleRight_map N π hXk hYk
 
 /-! ### The Koszul complex as a bounded above cochain complex -/
@@ -107,7 +108,7 @@ instance instFlatSeqCochainX (f : Fin r → R) (n : ℤ) :
 
 /-- **The Koszul complex is K-flat.** It is bounded above and its terms are free, hence flat, so
 [Stacks, Tag 064K] applies. -/
-theorem seqCochain_kFlat (f : Fin r → R) : (seqCochain f).KFlat :=
+theorem seqCochain_kFlat (f : Fin r → R) : Stacks.CochainComplex.KFlat.{u, u} (seqCochain f) :=
   CochainComplex.KFlat.kFlat_of_flat (seqCochain f) 0
 
 /-! ### The Koszul resolution as a cochain complex -/
@@ -143,3 +144,4 @@ theorem seqCochainAugmentation_quasiIso (f : Fin r → R) (hf : Koszul.IsKoszulR
 end Koszul
 
 end
+end Stacks

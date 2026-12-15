@@ -43,14 +43,16 @@ fibre of `C_𝔭` is the base change of `R(X)/R(Y)`.
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -58,7 +60,7 @@ attribute [local instance] pointTopology
 
 section Norm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y) (p : X ⟶ Y)
@@ -122,10 +124,10 @@ end Norm
 
 section ChartOrder
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    (V : SmallEtale B S hS F) [IsAffine V.obj.left.left.obj] [IsReduced V.obj.left.left.obj]
-    [IsLocallyNoetherian V.obj.left.left.obj] (v : V.obj.left.left.obj)
+    (V : SmallEtale B S hS F) [AlgebraicGeometry.IsAffine V.obj.left.left.obj] [AlgebraicGeometry.IsReduced V.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.obj.left.left.obj] (v : V.obj.left.left.obj)
     [Ring.KrullDimLE 1 (V.obj.left.left.obj.presheaf.stalk v)]
     [IsNoetherianRing (chartRing B S hS F hF V)]
 
@@ -133,7 +135,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 localization of the ring of the chart at the prime of the point.** -/
 theorem ordTotalFracInt_chartPointRationalFunctionMap_eq_localization
     (g : (rationalFunctions B S hS hF)ˣ) :
-    haveI := @krullDimLE_localization_chartPrimeAt B S hS F hF V ‹IsAffine V.obj.left.left.obj› v 1
+    haveI := @krullDimLE_localization_chartPrimeAt B S hS F hF V ‹AlgebraicGeometry.IsAffine V.obj.left.left.obj› v 1
       ‹Ring.KrullDimLE 1 (V.obj.left.left.obj.presheaf.stalk v)›
     Ring.ordTotalFracInt (V.obj.left.left.obj.presheaf.stalk v)
         (chartPointRationalFunctionMap B S hS hF V v (g : rationalFunctions B S hS hF))
@@ -145,13 +147,13 @@ theorem ordTotalFracInt_chartPointRationalFunctionMap_eq_localization
             ((isEtale_iff_presheaf_of_yoneda B S hS V.obj.hom).2 V.property)
             (g : rationalFunctions B S hS hF)))
         ((g.isUnit.map _).map _) := by
-  have := @krullDimLE_localization_chartPrimeAt B S hS F hF V ‹IsAffine V.obj.left.left.obj› v 1
+  have := @krullDimLE_localization_chartPrimeAt B S hS F hF V ‹AlgebraicGeometry.IsAffine V.obj.left.left.obj› v 1
       ‹Ring.KrullDimLE 1 (V.obj.left.left.obj.presheaf.stalk v)›
   let : Algebra (chartRing B S hS F hF V) (V.obj.left.left.obj.presheaf.stalk v) :=
     (chartGermHom B S hS hF V v).toAlgebra
   have : IsLocalization (chartPrimeAt B S hS hF V v).primeCompl
       (V.obj.left.left.obj.presheaf.stalk v) :=
-    isLocalization_stalk_chartPrimeAt B S hS hF V ‹IsAffine V.obj.left.left.obj› v
+    isLocalization_stalk_chartPrimeAt B S hS hF V ‹AlgebraicGeometry.IsAffine V.obj.left.left.obj› v
   have key := Stacks.NormBranches.ordTotalFracInt_eq_of_isLocalization_atPrime
     (R := chartRing B S hS F hF V) (R₁ := V.obj.left.left.obj.presheaf.stalk v)
     (R₂ := Localization.AtPrime (chartPrimeAt B S hS hF V v)) (chartPrimeAt B S hS hF V v)
@@ -160,7 +162,7 @@ theorem ordTotalFracInt_chartPointRationalFunctionMap_eq_localization
     ((g.isUnit.map _).map _) ((g.isUnit.map _).map _)
   exact key
 
-omit [IsReduced V.obj.left.left.obj] [IsLocallyNoetherian V.obj.left.left.obj]
+omit [AlgebraicGeometry.IsReduced V.obj.left.left.obj] [AlgebraicGeometry.IsLocallyNoetherian V.obj.left.left.obj]
   [Ring.KrullDimLE 1 (V.obj.left.left.obj.presheaf.stalk v)]
   [IsNoetherianRing (chartRing B S hS F hF V)] in
 /-- At a point of an affine chart over the generic point of a prime divisor, the localization of
@@ -173,7 +175,7 @@ theorem ringKrullDim_localization_chartPrimeAt_eq_one (hdec : IsDecentSpace B S 
     (chartGermHom B S hS hF V v).toAlgebra
   have : IsLocalization (chartPrimeAt B S hS hF V v).primeCompl
       (V.obj.left.left.obj.presheaf.stalk v) :=
-    isLocalization_stalk_chartPrimeAt B S hS hF V ‹IsAffine V.obj.left.left.obj› v
+    isLocalization_stalk_chartPrimeAt B S hS hF V ‹AlgebraicGeometry.IsAffine V.obj.left.left.obj› v
   rw [ringKrullDim_eq_of_ringEquiv (IsLocalization.algEquiv
     (chartPrimeAt B S hS hF V v).primeCompl (Localization.AtPrime (chartPrimeAt B S hS hF V v))
     (V.obj.left.left.obj.presheaf.stalk v)).toRingEquiv]
@@ -190,7 +192,7 @@ theorem ordTotalFracInt_chartPointRationalFunctionMap_eq_ordAtPrime
         (rationalFunctionsToTotalFractionRing B S hS hF V.obj.left V.obj.hom
           ((isEtale_iff_presheaf_of_yoneda B S hS V.obj.hom).2 V.property)
           (g : rationalFunctions B S hS hF)) := by
-  have := @krullDimLE_localization_chartPrimeAt B S hS F hF V ‹IsAffine V.obj.left.left.obj› v 1
+  have := @krullDimLE_localization_chartPrimeAt B S hS F hF V ‹AlgebraicGeometry.IsAffine V.obj.left.left.obj› v 1
       ‹Ring.KrullDimLE 1 (V.obj.left.left.obj.presheaf.stalk v)›
   unfold Stacks.NormBranches.ordAtPrime
   rw [dite_eq_left ⟨inferInstance, (g.isUnit.map _).map _⟩]
@@ -215,15 +217,15 @@ of an affine étale chart `V` of `Y` over the generic point of a prime divisor `
 theorem rationalFunctionPrincipalDivisorCycle_primeDivisor_eq_localization {n : ℤ}
     (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt))
     (W : PrimeDivisor D.site D.base D.base_mem Y) (V : SmallEtale D.site D.base D.base_mem Y)
-    [IsAffine V.obj.left.left.obj] [IsReduced V.obj.left.left.obj]
-    [IsLocallyNoetherian V.obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine V.obj.left.left.obj] [AlgebraicGeometry.IsReduced V.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.obj.left.left.obj]
     [IsNoetherianRing (chartRing D.site D.base D.base_mem Y hY.1 V)] (e : V.obj.left.left.obj)
     (he : chartSchemeToPoints D.site D.base D.base_mem Y V e =
       W.genericPoint D.site D.base D.base_mem Y)
     (g : (rationalFunctions D.site D.base D.base_mem hY.1)ˣ) :
     haveI := W.krullDimLE_chartStalk D.site D.base D.base_mem hY.1 hintY.isDecentSpace V e he
     haveI := @krullDimLE_localization_chartPrimeAt D.site D.base D.base_mem Y hY.1 V
-      ‹IsAffine V.obj.left.left.obj› e 1
+      ‹AlgebraicGeometry.IsAffine V.obj.left.left.obj› e 1
       (W.krullDimLE_chartStalk D.site D.base D.base_mem hY.1 hintY.isDecentSpace V e he)
     (rationalFunctionPrincipalDivisorCycle D sY hY hintY hnY g).val
         (W.toIntegralClosedSubspace D.site D.base D.base_mem) =
@@ -258,8 +260,8 @@ theorem rationalFunctionPrincipalDivisorCycle_integralClosedSubspaceOfPoint_eq_o
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt))
     (W : PrimeDivisor D.site D.base D.base_mem Y) (V : SmallEtale D.site D.base D.base_mem X)
-    [IsAffine V.obj.left.left.obj] [IsReduced V.obj.left.left.obj]
-    [IsLocallyNoetherian V.obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine V.obj.left.left.obj] [AlgebraicGeometry.IsReduced V.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.obj.left.left.obj]
     [IsNoetherianRing (chartRing D.site D.base D.base_mem X hX.1 V)]
     [_root_.IsReduced (chartRing D.site D.base D.base_mem X hX.1 V)] (v : V.obj.left.left.obj)
     (hv : pointsMap D.site D.base D.base_mem X p
@@ -305,14 +307,14 @@ end Coefficients
 
 section ChartPrimes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The points of a chart over a point of the base chart are the primes over its prime.** For
 a diagram of affine étale charts over `φ`, the points `w` of `U` over a point `e` of `V`
 correspond, through their primes, to the primes of `Γ(U)` contracting to the prime of `e`. -/
 theorem finsum_mem_chartScheme_fibre_eq_finsum_mem_primeSpectrum {Z Y : AlgebraicSpaces B S hS}
-    (φ : Z ⟶ Y) (d : ChartDiagram B S hS Z.obj Y.obj φ.hom) (hU : IsAffine (chartScheme d.U))
-    (hV : IsAffine (chartScheme d.V)) (e : chartScheme d.V)
+    (φ : Z ⟶ Y) (d : ChartDiagram B S hS Z.obj Y.obj φ.hom) (hU : AlgebraicGeometry.IsAffine (chartScheme d.U))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V)) (e : chartScheme d.V)
     (G : PrimeSpectrum (chartRing B S hS Z.obj Z.property d.U) → ℤ) :
     ∑ᶠ w ∈ {w : chartScheme d.U | ((BigFppfOver.toScheme B S hS).map d.g).base w = e},
         G ⟨chartPrimeAt B S hS Z.property d.U w, inferInstance⟩ =
@@ -349,9 +351,9 @@ variable (D : BaseSpaceDimensionSituation.{u})
 
 attribute [local instance] chartRingAlgebra
 
-variable [IsAffine d.U.obj.left.left.obj] [IsAffine d.V.obj.left.left.obj]
-  [IsReduced d.U.obj.left.left.obj] [IsReduced d.V.obj.left.left.obj]
-  [IsLocallyNoetherian d.U.obj.left.left.obj] [IsLocallyNoetherian d.V.obj.left.left.obj]
+variable [AlgebraicGeometry.IsAffine d.U.obj.left.left.obj] [AlgebraicGeometry.IsAffine d.V.obj.left.left.obj]
+  [AlgebraicGeometry.IsReduced d.U.obj.left.left.obj] [AlgebraicGeometry.IsReduced d.V.obj.left.left.obj]
+  [AlgebraicGeometry.IsLocallyNoetherian d.U.obj.left.left.obj] [AlgebraicGeometry.IsLocallyNoetherian d.V.obj.left.left.obj]
 
 /-- **Stacks 0EQ4 on one chart, in the rings of the chart.** Let `d` be a cartesian square of
 affine étale charts of `p` with `Γ(U)` finite over `Γ(V)`, both reduced and Noetherian, the
@@ -456,18 +458,18 @@ theorem finsum_chartFibre_mul_cycleResidueDegree_eq (hpB : p ≫ sY = sX)
   have hXdec := D.isDecentSpace_of_isGood sX hX
   have hYdec := D.isDecentSpace_of_isGood sY hY
   have hdim := hnX.trans hnY.symm
-  have hUa : IsAffine (chartScheme d.U) := ‹IsAffine d.U.obj.left.left.obj›
-  have hVa : IsAffine (chartScheme d.V) := ‹IsAffine d.V.obj.left.left.obj›
-  have : IsLocallyNoetherian (chartScheme d.U) := ‹IsLocallyNoetherian d.U.obj.left.left.obj›
-  have : IsLocallyNoetherian (chartScheme d.V) := ‹IsLocallyNoetherian d.V.obj.left.left.obj›
+  have hUa : AlgebraicGeometry.IsAffine (chartScheme d.U) := ‹AlgebraicGeometry.IsAffine d.U.obj.left.left.obj›
+  have hVa : AlgebraicGeometry.IsAffine (chartScheme d.V) := ‹AlgebraicGeometry.IsAffine d.V.obj.left.left.obj›
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme d.U) := ‹AlgebraicGeometry.IsLocallyNoetherian d.U.obj.left.left.obj›
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme d.V) := ‹AlgebraicGeometry.IsLocallyNoetherian d.V.obj.left.left.obj›
   have := hfinite
   have : Module.Finite Γ(chartScheme d.V, ⊤) Γ(chartScheme d.U, ⊤) :=
-    (Scheme.Hom.finite_appTop ((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g) :
+    (AlgebraicGeometry.Scheme.Hom.finite_appTop ((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g) :
       (algebraMap Γ(chartScheme d.V, ⊤) Γ(chartScheme d.U, ⊤)).Finite)
   have hVN : IsNoetherianRing Γ(chartScheme d.V, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hUN : IsNoetherianRing Γ(chartScheme d.U, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hVR : _root_.IsReduced Γ(chartScheme d.V, ⊤) :=
     isReduced_chartRing_of_isIntegralSpace D.site D.base D.base_mem ⟨Y, hY.1⟩ hintY d.V
   have hUR : _root_.IsReduced Γ(chartScheme d.U, ⊤) :=
@@ -522,9 +524,9 @@ variable (D : BaseSpaceDimensionSituation.{u})
 
 /-- An étale-local property of schemes holding on an atlas of an algebraic space holds on every
 étale chart. -/
-private theorem property_of_hasEtaleLocalProperty (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (hF : IsAlgebraicSpace B S hS F)
+private theorem property_of_hasEtaleLocalProperty (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] (hF : IsAlgebraicSpace B S hS F)
     (hP : HasEtaleLocalProperty B S hS F P) (V : SmallEtale B S hS F) : P V.obj.left.left.obj :=
   (exists_atlas_iff_forall_etale B S hS F P hF).mp hP V.obj.left V.obj.hom V.property
 
@@ -599,19 +601,19 @@ theorem finsum_rationalFunctionPrincipalDivisorCycle_mul_properCycleMult_eq {p :
   obtain ⟨d, e, hd, hV, hU, hfinite, he, huniq, hmono⟩ :=
     exists_finite_affine_chartDiagram D.site D.base D.base_mem hXdec hYdec
       (goodSpacesHom D sX hX sY hY p) hproper (W.genericPoint D.site D.base D.base_mem Y) hfib
-  have : IsAffine d.U.obj.left.left.obj := hU
-  have : IsAffine d.V.obj.left.left.obj := hV
-  have : IsReduced d.U.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site D.base
-    D.base_mem (fun T : Scheme.{u} => IsReduced T) hX.1
+  have : AlgebraicGeometry.IsAffine d.U.obj.left.left.obj := hU
+  have : AlgebraicGeometry.IsAffine d.V.obj.left.left.obj := hV
+  have : AlgebraicGeometry.IsReduced d.U.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site D.base
+    D.base_mem (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hX.1
     (IsIntegralSpace.hasEtaleLocalProperty_isReduced D.site D.base D.base_mem X hintX) d.U
-  have : IsReduced d.V.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site D.base
-    D.base_mem (fun T : Scheme.{u} => IsReduced T) hY.1
+  have : AlgebraicGeometry.IsReduced d.V.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site D.base
+    D.base_mem (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hY.1
     (IsIntegralSpace.hasEtaleLocalProperty_isReduced D.site D.base D.base_mem Y hintY) d.V
-  have : IsLocallyNoetherian d.U.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site
-    D.base D.base_mem (fun T : Scheme.{u} => IsLocallyNoetherian T) hX.1
+  have : AlgebraicGeometry.IsLocallyNoetherian d.U.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site
+    D.base D.base_mem (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX.1
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sX hX) d.U
-  have : IsLocallyNoetherian d.V.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site
-    D.base D.base_mem (fun T : Scheme.{u} => IsLocallyNoetherian T) hY.1
+  have : AlgebraicGeometry.IsLocallyNoetherian d.V.obj.left.left.obj := property_of_hasEtaleLocalProperty D.site
+    D.base D.base_mem (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hY.1
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sY hY) d.V
   have hbijOn := bijOn_chartSchemeToPoints_fibre D.site D.base D.base_mem
     (goodSpacesHom D sX hX sY hY p) d hd _ e he huniq hmono
@@ -665,3 +667,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

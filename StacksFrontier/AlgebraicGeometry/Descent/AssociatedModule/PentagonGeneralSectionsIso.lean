@@ -34,17 +34,19 @@ associated module with restriction to an object `T`, the mate of
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of sections, in terms of the mate with respect to the other adjunction of
 restriction to an object.** The two adjunctions
@@ -59,7 +61,7 @@ public theorem objRestrictSectionsIso_eq (T : BigFppfOver B S hS) :
           (restrictModule B S hS) ≪≫
         conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp
             (objRestrictAdjunction B S hS T))
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
             (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)))
           (associatedModuleObjRestrictNatIso B S hS T) := by
   have hrefl : Adjunction.rightAdjointUniq (associatedModuleAdjunction B S hS)
@@ -68,12 +70,12 @@ public theorem objRestrictSectionsIso_eq (T : BigFppfOver B S hS) :
   refine Eq.trans (Stacks.Mates.conjugateIsoEquiv_congr_target
     ((associatedModuleAdjunction B S hS).comp (objRestrictAdjunction B S hS T))
     ((associatedModuleAdjunction B S hS).comp (objRestrictOverPullbackAdjunction B S hS T))
-    ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
       (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)))
     (associatedModuleObjRestrictNatIso B S hS T)) ?_
   refine congrArg (fun x => x ≪≫ conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp
       (objRestrictAdjunction B S hS T))
-    ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
       (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)))
     (associatedModuleObjRestrictNatIso B S hS T)) ?_
   refine Eq.trans (Stacks.Mates.conjugateIsoEquiv_refl _ _) ?_
@@ -101,14 +103,14 @@ public theorem objRestrictSectionsIso_eq_overMapStar (T : BigFppfOver B S hS) :
             (J := B.topology) T.hom B.structureSheaf).symm (restrictModule B S hS) ≪≫
         conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp
             (objRestrictAdjunction B S hS T))
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
             (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)))
           (associatedModuleObjRestrictNatIso B S hS T) :=
   Eq.trans (objRestrictSectionsIso_eq B S hS T)
     (congrArg (fun x => Functor.isoWhiskerRight (Iso.symm x) (restrictModule B S hS) ≪≫
         conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp
             (objRestrictAdjunction B S hS T))
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
             (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)))
           (associatedModuleObjRestrictNatIso B S hS T))
       (objRestrictRightAdjointIso_eq B S hS T))
@@ -147,7 +149,7 @@ public theorem objRestrictSectionsIso_eq_explicit (T : BigFppfOver B S hS) :
               (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
               (objEquiv B S hS T) ((structureSheaf B S hS).over T)).inverse
                   (SheafOfModules.pushforward.{u} (objSliceStructureMap B S hS T))
-                  (Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
+                  (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
               (Functor.isoWhiskerRight
                 ((Functor.leftUnitor
                         (restrictModule B (objScheme B S hS T)
@@ -169,7 +171,7 @@ public theorem objRestrictSectionsIso_eq_explicit (T : BigFppfOver B S hS) :
                           (objReindexSharp B S hS T) ≪≫
                         SheafOfModules.pushforwardCongr.{u}
                           (objSliceStructureMap_eq B S hS T).symm))
-                (Scheme.Modules.pushforward (objHom B S hS T))).symm) :=
+                (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm) :=
   Eq.trans (objRestrictSectionsIso_eq_overMapStar B S hS T)
     (congrArg (fun x => Functor.isoWhiskerRight (overMapStarPushforwardIsoOverPullback
           (J := B.topology) T.hom B.structureSheaf).symm (restrictModule B S hS) ≪≫ x)
@@ -178,3 +180,4 @@ public theorem objRestrictSectionsIso_eq_explicit (T : BigFppfOver B S hS) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

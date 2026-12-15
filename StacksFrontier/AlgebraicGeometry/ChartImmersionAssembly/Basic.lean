@@ -122,7 +122,7 @@ open Stacks.SectionsToProjectiveSpace
 
 namespace Stacks.ChartImmersionAssembly
 
-open _root_.AlgebraicGeometry.ProjectiveSpace (standardOpen iSup_standardOpen_eq_top)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpace (standardOpen iSup_standardOpen_eq_top)
 
 universe u
 
@@ -142,9 +142,9 @@ theorem chartOpen_eq_baseChangeOpen (R : Type u) [CommRing R] (i : Fin (n + 1)) 
 /-- **The `i`-th standard chart of `ℙⁿ_S` cut down over an open `V` of `S`.** This is the family
 step 4 of [Stacks, Tag 01VS] uses, and unlike
 `standardOpen` it does **not** cover `ℙⁿ_S`. -/
-def chartOpenOver (i : Fin (n + 1)) (V : S.Opens) : (projectiveSpaceOver n S).Opens :=
+def chartOpenOver (i : Fin (n + 1)) (V : S.Opens) : (AlgebraicGeometry.projectiveSpaceOver n S).Opens :=
   standardOpen n S i ⊓
-    pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) ⁻¹ᵁ V
+    pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ⁻¹ᵁ V
 
 /-! ### A cover of the source gives a cover of the range -/
 
@@ -187,15 +187,15 @@ needs. It holds for the cheapest possible reason: on `X_{sᵢ}` the `i`-th ratio
 `sᵢ/sᵢ = 1` (`Stacks.ProjectiveFromSections.chartRatio_self`), whose nonvanishing open is
 everything. -/
 theorem nvCover_le_preimage_chartOpen {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
-    (p : X ⟶ projectiveSpaceOver n S) (i : Fin (n + 1))
-    (hchart : (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (i : Fin (n + 1))
+    (hchart : (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) :
     nvCover s i ≤ p ⁻¹ᵁ standardOpen n S i := by
   have h2 : toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i) ⁻¹ᵁ
       AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) = ⊤ := by
     rw [preimage_basicOpen, chartRatio_self, Scheme.basicOpen_one]
   have key : (nvCover s i).ι ⁻¹ᵁ (p ⁻¹ᵁ standardOpen n S i) = ⊤ :=
-    (congrArg (fun q : (nvCover s i).toScheme ⟶ projectiveSpaceAtUniverse.{u} n =>
+    (congrArg (fun q : (nvCover s i).toScheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n =>
       q ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n)
         (MvPolynomial.X i)) hchart).trans h2
   intro x hx
@@ -215,7 +215,7 @@ This is `AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top` at
 `Stacks.ChartImmersionAssembly.iSup_standardOpen_eq_top`; the range form of the glue is not needed
 here, because the full charts do cover `ℙⁿ_S`. -/
 theorem isImmersion_of_isImmersion_chartRestrict {n : ℕ} {S : Scheme.{u}}
-    (p : X ⟶ projectiveSpaceOver n S) (himm : ∀ i, IsImmersion (p ∣_ standardOpen n S i)) :
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (himm : ∀ i, IsImmersion (p ∣_ standardOpen n S i)) :
     IsImmersion p :=
   IsZariskiLocalAtTarget.of_iSup_eq_top _ (iSup_standardOpen_eq_top n S) himm
 
@@ -231,10 +231,10 @@ The family of opens of `ℙⁿ_S` here covers only the range of `p`, which is wh
 hypothesis other than the chart-local immersion is supplied by
 `Stacks.AmpleChartsOverBase.exists_generating_hom_over_of_isAmple` from ampleness alone. -/
 theorem isImmersion_of_isImmersion_chartOverRestrict {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤))
-    (hs : GeneratesStalks s) {S : Scheme.{u}} {f : X ⟶ S} (p : X ⟶ projectiveSpaceOver n S)
+    (hs : GeneratesStalks s) {S : Scheme.{u}} {f : X ⟶ S} (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
-    (hchart : ∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
+    (hchart : ∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     (V : Fin (n + 1) → S.Opens) (hV : ∀ i, nvCover s i ≤ f ⁻¹ᵁ V i)
     (himm : ∀ i, IsImmersion (p ∣_ chartOpenOver n S i (V i))) :
@@ -302,7 +302,7 @@ needed. -/
 theorem chartImmersion_projCompare_fst :
     (Stacks.FiniteMorphismProjective.chartImmersion R A m a ≫ projCompare R m) ≫
         pullback.fst (terminal.from (Spec (CommRingCat.of R)))
-          (terminal.from (projectiveSpaceAtUniverse.{u} m)) =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)) =
       Spec.map (CommRingCat.ofHom (algebraMap R A)) := by
   rw [Category.assoc, projCompare_fst,
     Stacks.FiniteMorphismProjective.chartImmersion_projToSpecCoeff]

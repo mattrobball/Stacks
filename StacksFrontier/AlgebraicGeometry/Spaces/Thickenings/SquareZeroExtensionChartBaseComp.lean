@@ -28,15 +28,17 @@ the composed algebra structure over `(f ≫ g)⁻¹𝒪_Z`
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f) (g : Y ⟶ Z)
   (e : ChartDiagram B S hS Y.obj Z.obj g.hom) {U : SmallEtale B S hS X.obj}
   (a : (SmallEtale.toOver B S hS X.obj).obj U ⟶ (SmallEtale.toOver B S hS Y.obj).obj e.U)
@@ -85,10 +87,10 @@ theorem restrictChartOpens_chartDiagram_comp_comm (O : (chartScheme e.V).Opens) 
   change (chartScheme U).homOfLE (preimage_chartDiagram_comp_le g e a ha O) ≫
       (((BigFppfOver.toScheme B S hS).map a ∣_ (e.schemeMap ⁻¹ᵁ O)) ≫ (e.schemeMap ∣_ O)) =
     ((BigFppfOver.toScheme B S hS).map (a ≫ e.g) ∣_ O)
-  refine (cancel_mono (Scheme.Opens.ι O)).1 ?_
-  simp only [Category.assoc, morphismRestrict_ι, morphismRestrict_ι_assoc]
-  refine (Scheme.homOfLE_ι_assoc _ _ _).trans (Eq.trans ?_
-    (morphismRestrict_ι ((BigFppfOver.toScheme B S hS).map (a ≫ e.g)) O).symm)
+  refine (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι O)).1 ?_
+  simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι_assoc]
+  refine (AlgebraicGeometry.Scheme.homOfLE_ι_assoc _ _ _).trans (Eq.trans ?_
+    (AlgebraicGeometry.morphismRestrict_ι ((BigFppfOver.toScheme B S hS).map (a ≫ e.g)) O).symm)
   exact congrArg (_ ≫ ·) ((BigFppfOver.toScheme B S hS).map_comp a e.g).symm
 
 omit E in
@@ -155,7 +157,7 @@ theorem chartRealizedSchemeToBase_comp_schemeMap :
     E.chartRealizedSchemeToBase E.toBase E.toBase_π ⟨U, e.U, a, ha⟩ ≫ e.schemeMap =
       E.chartRealizedSchemeToBase (E.compToBase g) (E.compToBase_π g)
         (ChartDiagram.comp B S hS f g a e.g ha e.comm) := by
-  refine Scheme.Hom.ext ?_ (fun O ↦ ?_)
+  refine AlgebraicGeometry.Scheme.Hom.ext ?_ (fun O ↦ ?_)
   · exact congrArg (·.base) (schemeMap_chartDiagram_comp g e a ha).symm
   ext x
   refine Eq.trans ?_ (E.chartBaseRingHom_compToBase g e a ha O x).symm
@@ -179,3 +181,4 @@ theorem chartRealizedSchemeToBase_comp_toBase {V : SmallEtale B S hS Y.obj}
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

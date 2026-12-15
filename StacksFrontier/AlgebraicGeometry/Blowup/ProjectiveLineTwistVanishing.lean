@@ -95,7 +95,7 @@ over.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.AlgebraicGeometry.ProjTwistFunctor (twistFunctor)
 open Stacks.AlgebraicGeometry.TwistFlatness
   (shortExact_map_twistFunctor_of_adjoin_degree_one)
@@ -144,7 +144,7 @@ theorem isZero_Hgroup_one_twistSheafOfModules_pushforward_unit_of_neg_one_le
   have hse : (ShortComplex.mk (kernel.ι (projSpaceQuotientMap x hx hspan))
       (projSpaceQuotientMap x hx hspan)
       (kernel.condition (projSpaceQuotientMap x hx hspan))).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι _
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _
   have hseT := shortExact_map_twistFunctor_of_adjoin_degree_one (polyGrading A 1)
     (Stacks.ProjectiveSpace.SerreVanishing.adjoin_range_one_polyGrading A 1) d hse
   -- `H¹(𝐏¹_A, 𝒪(d)) = 0` since `d ≥ -1`.
@@ -255,7 +255,7 @@ theorem isZero_Hgroup_one_of_generatingSections
   have hfree : (SheafOfModules.free σ.I : (blowUpSpec I).Modules).IsQuasicoherent :=
     inferInstance
   have hse : (ShortComplex.mk (kernel.ι σ.π) σ.π (kernel.condition σ.π)).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι _
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _
   -- `H¹(X, 𝒪_X) = 0`, which is the twist vanishing at `n = 0`.
   have hunit : IsZero (Hgroup (blowUpSpec I).ringCatSheaf ⊤ 1
       (SheafOfModules.unit (blowUpSpec I).ringCatSheaf)) :=
@@ -271,7 +271,7 @@ theorem isZero_Hgroup_one_of_generatingSections
   have hleft : IsZero (Hgroup (blowUpSpec I).ringCatSheaf ⊤ 1 (SheafOfModules.free σ.I)) :=
     (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
       (blowUpSpec I).ringCatSheaf ⊤ 1 (SheafOfModules.free σ.I)).1
-      (isZero_rightDerived_sectionsFunctor_coproduct (blowUpSpec I)
+      (AlgebraicGeometry.isZero_rightDerived_sectionsFunctor_coproduct (blowUpSpec I)
         (fun _ : σ.I => SheafOfModules.unit (blowUpSpec I).ringCatSheaf) 1 hsummand)
   have hkerqc : (kernel σ.π).IsQuasicoherent :=
     @Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel (blowUpSpec I)

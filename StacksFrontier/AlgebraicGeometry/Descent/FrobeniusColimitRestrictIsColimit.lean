@@ -53,10 +53,11 @@ the *target* is harmless.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
@@ -73,9 +74,10 @@ lemma comp_comp_inv_eq_of_comp_hom_eq {D : Type u₂} [Category.{v₂} D] {W V Y
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
-  (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+  (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
 
 /-! ### The apex -/
 
@@ -85,11 +87,11 @@ restriction of scalars disappears, and the extension of scalars is read through
 `Stacks.SheafOfModules.pullbackObjToSheafIso`, as in
 `AlgebraicGeometry.frobeniusRestrictExtendToSheafIso`. -/
 noncomputable def frobeniusStageRestrictToSheafIso (n : ℕ) :
-    (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).obj
+    (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).obj
         ((frobeniusStageRestrictScalars X p hX n).obj
           ((frobeniusStageExtendScalars X p hX n).obj G)) ≅
       (presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u}).obj
-        ((PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj).obj
+        ((PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj).obj
           (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
             (frobeniusRingPresheafι X p hX n) G.val)) :=
   eqToIso (Functor.congr_obj (frobeniusStageRestrictScalars_comp_toSheaf X p hX n)
@@ -118,30 +120,30 @@ followed by the leg read as a morphism out of the pullback along `φ^j`. Both si
 abelian sheaves, where the `j`-fold restriction of scalars along Frobenius and the one along the
 stage-`n + j` coprojection both disappear. -/
 theorem toSheaf_map_frobeniusStageRestrictLeg_comp (n j : ℕ) :
-    (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+    (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
           (frobeniusStageRestrictLeg X p hX n j G) ≫
         eqToHom (Functor.congr_obj (frobeniusStageRestrictScalars_comp_toSheaf X p hX n)
           ((frobeniusStageExtendScalars X p hX n).obj G)) =
       eqToHom (Functor.congr_obj (endoIter_frobeniusRestrictScalars_comp_toSheaf X p hX j)
-          (((frobeniusExtendScalars X p hX).endoIter j).obj G)) ≫
-        (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+          (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G)) ≫
+        (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
             ((frobeniusExtendScalarsIterIso X p hX j).hom.app G) ≫
-          (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+          (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
               (frobeniusIterStageHom X p hX n j G) ≫
             eqToHom (Functor.congr_obj
               (frobeniusStageRestrictScalars_comp_toSheaf X p hX (n + j))
               ((frobeniusStageExtendScalars X p hX n).obj G)) := by
-  have hL : (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+  have hL : (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
         (frobeniusStageRestrictLeg X p hX n j G) =
-      (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
-          (((frobeniusRestrictScalars X p hX).endoIter j).map
+      (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
+          (((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).map
             ((frobeniusStageExtendScalarsAdjunction X p hX (n + j)).unit.app
-                (((frobeniusExtendScalars X p hX).endoIter j).obj G) ≫
+                (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) ≫
               (frobeniusStageRestrictScalars X p hX (n + j)).map
                 ((Adjunction.leftAdjointUniq
                   (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
                   (frobeniusStageExtendScalarsAdjunction X p hX n)).hom.app G))) ≫
-        eqToHom (congrArg (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).obj
+        eqToHom (congrArg (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).obj
           (Functor.congr_obj (pushforward_frobeniusStage_comp_iter X p hX n j)
             ((frobeniusStageExtendScalars X p hX n).obj G))) :=
     CategoryTheory.map_comp_eqToHom _ _ _
@@ -153,7 +155,7 @@ theorem toSheaf_map_frobeniusStageRestrictLeg_comp (n j : ℕ) :
     (CategoryTheory.eqToHom_comp_map_comp
       (endoIter_frobeniusRestrictScalars_comp_toSheaf X p hX j) _)
     (CategoryTheory.map_comp_eq_map_of_iso
-      (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens)
+      (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
       ((frobeniusExtendScalarsIterIso X p hX j).app G) _ rfl)
 
 /-- The leg of the objectwise cocone of Stacks Tag 0EXB, with its source and target spelled as
@@ -184,11 +186,11 @@ lemma presheafToSheaf_comp_map_restrictExtendObj (n j : ℕ)
     (m : (frobeniusPresheafDiagram X p hX G.val).obj j ⟶
       Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
         (frobeniusRingPresheafι X p hX n) G.val) :
-    (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj ⋙
+    (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⋙
           presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u}).map m =
       (presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u}).map
         (@CategoryTheory.Functor.map _ _ _ _
-          (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj)
+          (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
           (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
             (frobeniusRingSheafIter X p hX j).hom G.val)
           (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
@@ -199,7 +201,7 @@ lemma presheafToSheaf_comp_map_restrictExtendObj (n j : ℕ)
 presheaf and its sheafification. -/
 lemma presheafToSheaf_map_frobeniusPresheafCocone_ι_app (n j : ℕ) :
     @CategoryTheory.Functor.map _ _ _ _
-        (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj ⋙
+        (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⋙
           presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u})
         ((frobeniusPresheafDiagram X p hX G.val).obj j)
         (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
@@ -207,7 +209,7 @@ lemma presheafToSheaf_map_frobeniusPresheafCocone_ι_app (n j : ℕ) :
         ((frobeniusPresheafCocone X p hX G.val n).ι.app j) =
       (presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u}).map
         (@CategoryTheory.Functor.map _ _ _ _
-          (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj)
+          (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
           (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
             (frobeniusRingSheafIter X p hX j).hom G.val)
           (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
@@ -220,18 +222,18 @@ lemma presheafToSheaf_map_frobeniusPresheafCocone_ι_app (n j : ℕ) :
   (presheafToSheaf_comp_map_restrictExtendObj X p hX G n j
       ((frobeniusPresheafCocone X p hX G.val n).ι.app j)).trans
     (congrArg (fun q ↦ (presheafToSheaf (Opens.grothendieckTopology (X : TopCat))
-        AddCommGrpCat.{u}).map ((PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj).map q))
+        AddCommGrpCat.{u}).map ((PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj).map q))
       (frobeniusPresheafCocone_ι_app' X p hX G n j))
 
 /-- **The leg of the cocone of Stacks Tag 0EXB becomes, on the underlying abelian sheaves, the
 sheafification of the objectwise base change along the stage-`n + j` coprojection.** -/
 theorem toSheaf_map_frobeniusStageRestrictLeg (n j : ℕ) :
-    (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+    (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
           (frobeniusStageRestrictLeg X p hX n j G) ≫
         (frobeniusStageRestrictToSheafIso X p hX G n).hom =
       (frobeniusRestrictExtendToSheafIso X p hX G j).hom ≫
         @CategoryTheory.Functor.map _ _ _ _
-          (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj ⋙
+          (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⋙
             presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u})
           ((frobeniusPresheafDiagram X p hX G.val).obj j)
           (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
@@ -241,7 +243,7 @@ theorem toSheaf_map_frobeniusStageRestrictLeg (n j : ℕ) :
     frobeniusStageRestrictToSheafIso_hom, frobeniusRestrictExtendToSheafIso_hom]
   exact CategoryTheory.comp_comp_eq_of_square
     (Stacks.SheafOfModules.pullbackObjToSheafIso_comp_baseChangeTo_of_pushforward
-      (frobeniusSelfIterStructureMap X p hX j) (𝟙 X.ringSheafOnOpens.obj)
+      (frobeniusSelfIterStructureMap X p hX j) (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
       (frobeniusRingSheafIter X p hX j).hom (restrictScalars_frobeniusRingSheafIter_comp X p hX j)
       (frobeniusStageStructureMap X p hX n) (toFrobeniusColimitRingSheaf X p hX)
       (frobeniusRingPresheafι X p hX n) (restrictScalars_frobeniusRingPresheafι_comp X p hX n)
@@ -260,23 +262,23 @@ diagrams. This is `AlgebraicGeometry.toSheaf_map_frobeniusStageRestrictLeg` in t
 `CategoryTheory.Limits.Cocone.ext` asks for. -/
 theorem frobeniusStageRestrictCocone_precompose_ι_app (n j : ℕ) :
     ((Cocone.precompose (frobeniusRestrictExtendDiagramToSheafIso X p hX G).hom).obj
-          ((PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj ⋙
+          ((PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⋙
               presheafToSheaf (Opens.grothendieckTopology (X : TopCat))
                 AddCommGrpCat.{u}).mapCocone
             (frobeniusPresheafCocone X p hX G.val n))).ι.app j ≫
         (frobeniusStageRestrictToSheafIso X p hX G n).symm.hom =
-      ((_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).mapCocone
+      ((_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).mapCocone
         (frobeniusStageRestrictCocone X p hX n G)).ι.app j := by
   change ((frobeniusRestrictExtendDiagramToSheafIso X p hX G).hom.app j ≫
         @CategoryTheory.Functor.map _ _ _ _
-          (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj ⋙
+          (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⋙
             presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u})
           ((frobeniusPresheafDiagram X p hX G.val).obj j)
           (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
             (frobeniusRingPresheafι X p hX n) G.val)
           ((frobeniusPresheafCocone X p hX G.val n).ι.app j)) ≫
       (frobeniusStageRestrictToSheafIso X p hX G n).inv =
-    (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+    (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
       (frobeniusStageRestrictLeg X p hX n j G)
   refine CategoryTheory.comp_comp_inv_eq_of_comp_hom_eq ?_
   rw [frobeniusRestrictExtendDiagramToSheafIso_hom_app]
@@ -298,7 +300,7 @@ noncomputable def isColimit_frobeniusStageRestrictCocone (n : ℕ) :
   isColimit_frobeniusStageRestrictCocone_of_toSheaf X p hX n G
     (IsColimit.ofIsoColimit
       ((IsColimit.precomposeHomEquiv (frobeniusRestrictExtendDiagramToSheafIso X p hX G)
-            ((PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj ⋙
+            ((PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⋙
                 presheafToSheaf (Opens.grothendieckTopology (X : TopCat))
                   AddCommGrpCat.{u}).mapCocone
               (frobeniusPresheafCocone X p hX G.val n))).symm
@@ -309,3 +311,4 @@ noncomputable def isColimit_frobeniusStageRestrictCocone (n : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

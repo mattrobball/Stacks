@@ -31,9 +31,11 @@ the restricted transformation satisfies the compatibility hypothesis of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {M₀ : Type*} [Category* M₀] [Abelian M₀] [HasDerivedCategory M₀]
   {M₁ : Type*} [Category* M₁] [Abelian M₁] [HasDerivedCategory M₁]
@@ -61,8 +63,8 @@ def mapDerivedCategoryCompFactorsh (r₂ : M₂ ⥤ M₁) (r₁ : M₁ ⥤ M₀)
     DerivedCategory.Qh ⋙ r₂.mapDerivedCategory ⋙ r₁.mapDerivedCategory ≅
       (r₂.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ r₁.mapHomotopyCategory (ComplexShape.up ℤ)) ⋙
         DerivedCategory.Qh :=
-  (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight r₂.mapDerivedCategoryFactorsh _ ≪≫
-    Functor.associator _ _ _ ≪≫ isoWhiskerLeft _ r₁.mapDerivedCategoryFactorsh ≪≫
+  (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight r₂.mapDerivedCategoryFactorsh _ ≪≫
+    Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ r₁.mapDerivedCategoryFactorsh ≪≫
     (Functor.associator _ _ _).symm
 
 /-- The value of `mapDerivedCategoryCompFactorsh`. -/
@@ -95,7 +97,7 @@ def mapDerivedCategoryCompIsoh (e : r₂ ⋙ r₁ ≅ r) :
     ((r₂.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ r₁.mapHomotopyCategory (ComplexShape.up ℤ)) ⋙
       DerivedCategory.Qh)
     (r.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) _ _
-    (isoWhiskerRight (Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ))
+    (Functor.isoWhiskerRight (Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ))
       DerivedCategory.Qh)
 
 /-- The value of `mapDerivedCategoryCompIsoh` at the image of an object of the homotopy
@@ -118,7 +120,7 @@ theorem mapDerivedCategoryCompIsoh_hom_app_Qh (e : r₂ ⋙ r₁ ≅ r)
 /-- **`r̄₂ ⋙ r̄₁ ≅ r̄` on bounded below derived categories**: `mapDerivedCategoryCompIsoh`
 restricted along the fully faithful inclusion. -/
 def mapDerivedCategoryPlusCompIsoh (e : r₂ ⋙ r₁ ≅ r) :
-    r₂.mapDerivedCategoryPlus ⋙ r₁.mapDerivedCategoryPlus ≅ r.mapDerivedCategoryPlus :=
+    (mapDerivedCategoryPlus r₂) ⋙ (mapDerivedCategoryPlus r₁) ≅ (mapDerivedCategoryPlus r) :=
   (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
     (Functor.isoWhiskerLeft DerivedCategory.Plus.ι (mapDerivedCategoryCompIsoh e))
 
@@ -137,11 +139,11 @@ theorem ι_map_mapDerivedCategoryPlusCompIsoh_hom_app (e : r₂ ⋙ r₁ ≅ r)
 transformation `mapDerivedCategoryPlusCompIsoh e` and the underived `e.hom`. -/
 theorem mapDerivedCategoryPlusCompIsoh_compatible (e : r₂ ⋙ r₁ ≅ r)
     (L : HomotopyCategory.Plus M₂) :
-    r₁.mapDerivedCategoryPlusFactorsh.inv.app (r₂.mapHomotopyCategoryPlus.obj L) ≫
-        r₁.mapDerivedCategoryPlus.map (r₂.mapDerivedCategoryPlusFactorsh.inv.app L) ≫
+    (mapDerivedCategoryPlusFactorsh r₁).inv.app (r₂.mapHomotopyCategoryPlus.obj L) ≫
+        (mapDerivedCategoryPlus r₁).map ((mapDerivedCategoryPlusFactorsh r₂).inv.app L) ≫
           (mapDerivedCategoryPlusCompIsoh e).hom.app (DerivedCategory.Plus.Qh.obj L) =
       DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans e.hom).app L) ≫
-        r.mapDerivedCategoryPlusFactorsh.inv.app L := by
+        (mapDerivedCategoryPlusFactorsh r).inv.app L := by
   apply DerivedCategory.Plus.ι.map_injective
   simp only [Functor.map_comp]
   rw [ι_map_mapDerivedCategoryPlusCompIsoh_hom_app]
@@ -159,3 +161,4 @@ theorem mapDerivedCategoryPlusCompIsoh_compatible (e : r₂ ⋙ r₁ ≅ r)
       (congrArg DerivedCategory.Qh.map (mapHomotopyCategoryCompIso_hom_app_eq e L.obj))
 
 end CategoryTheory.Functor
+end Stacks

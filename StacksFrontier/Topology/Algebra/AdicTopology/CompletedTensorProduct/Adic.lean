@@ -29,6 +29,7 @@ topology, and is Noetherian when the inputs are.
 * [Stacks Project, Tag 0GB4](https://stacks.math.columbia.edu/tag/0GB4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -36,7 +37,7 @@ namespace TopologicalRing
 section
 
 open TopologicalRing
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 /-- If `I` is an ideal of definition and some ideal of definition `L` is adic, then the powers
 of `I` form a basis of neighbourhoods of `0`. -/
@@ -401,7 +402,7 @@ end
 section
 
 open Filter
-open scoped Topology TensorProduct
+open scoped Topology _root_.TensorProduct
 open TopologicalRing
 
 private lemma topologicalNilradical_isIdealOfDefinition_of_noetherian
@@ -780,7 +781,7 @@ end
 section
 
 open Filter
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 /-- The `n`-th power of the closure of an ideal lies in the closure of its `n`-th power. -/
 public theorem closure_pow_le_closure_pow {R : Type*} [CommRing R]
@@ -939,7 +940,7 @@ end
 section
 
 open Filter
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 
 set_option synthInstance.maxHeartbeats 200000 in
@@ -982,3 +983,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

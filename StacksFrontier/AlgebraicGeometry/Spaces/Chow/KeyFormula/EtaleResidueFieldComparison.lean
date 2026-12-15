@@ -57,38 +57,40 @@ residue-field point of `(U, u)` is a monomorphism into `X`, so such a morphism i
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The value in `K` of a section pulled back along `Spec K → T` is the image of its germ under
 `AlgebraicGeometry.Scheme.stalkClosedPointTo`. -/
-theorem ΓSpecIso_appLE_eq_stalkClosedPointTo {T : Scheme.{u}} {K : Type u} [Field K]
-    (f : Spec (.of K) ⟶ T) (W : T.Opens) (hW : f (closedPoint K) ∈ W)
-    (hle : (⊤ : (Spec (.of K)).Opens) ≤ f ⁻¹ᵁ W) (a : Γ(T, W)) :
-    (ΓSpecIso (.of K)).hom (f.appLE W ⊤ hle a) =
-      stalkClosedPointTo f (T.presheaf.germ W (f (closedPoint K)) hW a) := by
-  have h := ConcreteCategory.congr_hom (germ_stalkClosedPointTo f W hW) a
+theorem ΓSpecIso_appLE_eq_stalkClosedPointTo {T : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ T) (W : T.Opens) (hW : f (closedPoint K) ∈ W)
+    (hle : (⊤ : (AlgebraicGeometry.Spec (.of K)).Opens) ≤ f ⁻¹ᵁ W) (a : Γ(T, W)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom (f.appLE W ⊤ hle a) =
+      AlgebraicGeometry.Scheme.stalkClosedPointTo f (T.presheaf.germ W (f (closedPoint K)) hW a) := by
+  have h := ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.germ_stalkClosedPointTo f W hW) a
   refine Eq.trans ?_ h.symm
-  simp [Scheme.Hom.appLE]
+  simp [AlgebraicGeometry.Scheme.Hom.appLE]
   rfl
 
 /-- **Pulling back along a morphism `Spec K → T` through `Spec κ(x)` is evaluation at `x`**: for
 `f = Spec ψ ≫ (Spec κ(x) → T)`, the value in `K` of the pullback of a section is `ψ` of its residue
 at `x`. -/
-theorem ΓSpecIso_appLE_eq_residue {T : Scheme.{u}} {K : Type u} [Field K]
-    (f : Spec (.of K) ⟶ T) (x : T) (ψ : T.residueField x ⟶ .of K)
-    (hf : f = Spec.map ψ ≫ T.fromSpecResidueField x) (W : T.Opens) (hx : x ∈ W)
-    (hle : (⊤ : (Spec (.of K)).Opens) ≤ f ⁻¹ᵁ W) (a : Γ(T, W)) :
-    (ΓSpecIso (.of K)).hom (f.appLE W ⊤ hle a) = ψ (T.residue x (T.presheaf.germ W x hx a)) := by
+theorem ΓSpecIso_appLE_eq_residue {T : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ T) (x : T) (ψ : T.residueField x ⟶ .of K)
+    (hf : f = AlgebraicGeometry.Spec.map ψ ≫ T.fromSpecResidueField x) (W : T.Opens) (hx : x ∈ W)
+    (hle : (⊤ : (AlgebraicGeometry.Spec (.of K)).Opens) ≤ f ⁻¹ᵁ W) (a : Γ(T, W)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom (f.appLE W ⊤ hle a) = ψ (T.residue x (T.presheaf.germ W x hx a)) := by
   subst hf
-  have hW : (Spec.map ψ ≫ T.fromSpecResidueField x) (closedPoint K) ∈ W := hle trivial
+  have hW : (AlgebraicGeometry.Spec.map ψ ≫ T.fromSpecResidueField x) (closedPoint K) ∈ W := hle trivial
   rw [ΓSpecIso_appLE_eq_stalkClosedPointTo _ W hW]
-  have he : Spec.map ψ ≫ T.fromSpecResidueField x =
-      Spec.map (T.residue x ≫ ψ) ≫ T.fromSpecStalk x := by
-    rw [Spec.map_comp, Category.assoc]
+  have he : AlgebraicGeometry.Spec.map ψ ≫ T.fromSpecResidueField x =
+      AlgebraicGeometry.Spec.map (T.residue x ≫ ψ) ≫ T.fromSpecStalk x := by
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
     rfl
   have : IsLocalHom ψ.hom :=
     ⟨fun b hb ↦ isUnit_iff_ne_zero.mpr fun h0 ↦ by simp [h0] at hb⟩
@@ -97,27 +99,28 @@ theorem ΓSpecIso_appLE_eq_residue {T : Scheme.{u}} {K : Type u} [Field K]
       inferInstanceAs (IsLocalHom (IsLocalRing.residue (T.presheaf.stalk x)))
     rw [CommRingCat.hom_comp]
     exact RingHom.isLocalHom_comp _ _
-  have key : ∀ (g : Spec (.of K) ⟶ T)
-      (_ : g = Spec.map (T.residue x ≫ ψ) ≫ T.fromSpecStalk x) (hg : g (closedPoint K) ∈ W),
-      stalkClosedPointTo g (T.presheaf.germ W (g (closedPoint K)) hg a) =
+  have key : ∀ (g : AlgebraicGeometry.Spec (.of K) ⟶ T)
+      (_ : g = AlgebraicGeometry.Spec.map (T.residue x ≫ ψ) ≫ T.fromSpecStalk x) (hg : g (closedPoint K) ∈ W),
+      AlgebraicGeometry.Scheme.stalkClosedPointTo g (T.presheaf.germ W (g (closedPoint K)) hg a) =
         ψ (T.residue x (T.presheaf.germ W x hx a)) := by
     rintro g rfl hg
     exact ConcreteCategory.congr_hom
-      (germ_stalkClosedPointTo_Spec_fromSpecStalk (T.residue x ≫ ψ) W hg) a
+      (AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk (T.residue x ≫ ψ) W hg) a
   exact key _ he hW
 
 /-- A morphism `Spec K → T` sending the closed point to `x` factors through `Spec κ(x) → T`. -/
-theorem exists_eq_SpecMap_comp_fromSpecResidueField {T : Scheme.{u}} {K : Type u} [Field K]
-    (f : Spec (.of K) ⟶ T) {x : T} (hx : f (closedPoint K) = x) :
-    ∃ ψ : T.residueField x ⟶ .of K, f = Spec.map ψ ≫ T.fromSpecResidueField x := by
+theorem exists_eq_SpecMap_comp_fromSpecResidueField {T : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ T) {x : T} (hx : f (closedPoint K) = x) :
+    ∃ ψ : T.residueField x ⟶ .of K, f = AlgebraicGeometry.Spec.map ψ ≫ T.fromSpecResidueField x := by
   subst hx
-  exact ⟨_, (descResidueField_stalkClosedPointTo_fromSpecResidueField K T f).symm⟩
+  exact ⟨_, (AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K T f).symm⟩
 
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **Geometric evaluation on the chart leg.**  For a small étale neighbourhood `N` of `x̄` whose
@@ -127,7 +130,7 @@ theorem geometricEval_chartStalkToEtaleLocalRing {x : GeometricPoint B S hS X}
     (N : SmallEtaleNeighborhood x) {p : chartScheme N.chart} (hp : chartPoint B S hS X N = p)
     (ψ : (chartScheme N.chart).residueField p ⟶ .of x.val.carrier)
     (hψ : (BigFppfOver.toScheme B S hS).map N.point =
-      Spec.map ψ ≫ (chartScheme N.chart).fromSpecResidueField p)
+      AlgebraicGeometry.Spec.map ψ ≫ (chartScheme N.chart).fromSpecResidueField p)
     (r : (chartScheme N.chart).presheaf.stalk p) :
     geometricEval B S hS X x (chartStalkToEtaleLocalRing B S hS hX N hp r) =
       ψ ((chartScheme N.chart).residue p r) := by
@@ -136,7 +139,7 @@ theorem geometricEval_chartStalkToEtaleLocalRing {x : GeometricPoint B S hS X}
   rw [chartStalkToEtaleLocalRing_rfl]
   have hle : (⊤ : ((BigFppfOver.toScheme B S hS).obj x.val.siteObject).Opens) ≤
       (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W :=
-    (Scheme.preimage_eq_top_of_closedPoint_mem _ hpW).ge
+    (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem _ hpW).ge
   rw [geometricEval_chartLocalRingToEtaleLocalRing_germ B S hS hX N W hpW hle a]
   exact Scheme.ΓSpecIso_appLE_eq_residue _ _ ψ hψ W hpW hle a
 
@@ -184,7 +187,7 @@ theorem etaleResidueFieldEval_map_chartStalkToEtaleLocalRing {x : GeometricPoint
     (N : SmallEtaleNeighborhood x) {p : chartScheme N.chart} (hp : chartPoint B S hS X N = p)
     (ψ : (chartScheme N.chart).residueField p ⟶ .of x.val.carrier)
     (hψ : (BigFppfOver.toScheme B S hS).map N.point =
-      Spec.map ψ ≫ (chartScheme N.chart).fromSpecResidueField p)
+      AlgebraicGeometry.Spec.map ψ ≫ (chartScheme N.chart).fromSpecResidueField p)
     (c : (chartScheme N.chart).residueField p) :
     letI := isLocalRing_etaleLocalRing B S hS X hX x
     haveI := isLocalHom_chartStalkToEtaleLocalRing B S hS hX N hp
@@ -212,7 +215,7 @@ def PrimeDivisor.genericResidueFieldToGeometric :
 `Spec κ(u) → U`. -/
 theorem PrimeDivisor.toScheme_map_genericChartNeighborhood_point :
     (BigFppfOver.toScheme B S hS).map (Z.genericChartNeighborhood B S hS hX hdec hxbar).point =
-      Spec.map (CommRingCat.ofHom (Z.genericResidueFieldToGeometric B S hS hX hdec hxbar)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Z.genericResidueFieldToGeometric B S hS hX hdec hxbar)) ≫
         (chartScheme (Z.genericChartNeighborhood B S hS hX hdec hxbar).chart).fromSpecResidueField
           (Z.genericChart B S hS hX hdec).point := by
   refine ((BigFppfOver.toScheme B S hS).map_comp
@@ -256,39 +259,39 @@ theorem exists_siteHom_toScheme_map_eq {A A' : BigFppfOver B S hS}
 theorem fieldValuedPointHom_eq_of_SpecMap {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p q : FieldValuedPoint B S hS F) (g : p.siteObject B S hS F ⟶ q.siteObject B S hS F)
     (φ : q.carrier →+* p.carrier)
-    (h : Spec.map (CommRingCat.ofHom φ) = (BigFppfOver.toScheme B S hS).map g) :
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = (BigFppfOver.toScheme B S hS).map g) :
     fieldValuedPointHom B S hS F p q g = φ :=
   congrArg CommRingCat.Hom.hom
-    (Spec.map_injective ((spec_fieldValuedPointHom B S hS F p q g).trans h.symm))
+    (AlgebraicGeometry.Spec.map_injective ((spec_fieldValuedPointHom B S hS F p q g).trans h.symm))
 
 /-- `Spec` of `κ(q') ≅ κ(q)` followed by `Spec κ(q') → W' → V` is `Spec κ(q) → V`. -/
 theorem PrimeDivisor.SpecMap_baseChangeChartResidueFieldEquiv_symm (V : SmallEtale B S hS X)
     (q' : chartScheme (Z.baseChangeChart B S hS hX V)) {K : Type u} [Field K]
     (ψ : (chartScheme V).residueField (Z.baseChangeChartProj B S hS hX V q') ⟶ .of K) :
-    Spec.map (CommRingCat.ofHom (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom ≫
         ψ) ≫ (chartScheme (Z.baseChangeChart B S hS hX V)).fromSpecResidueField q' ≫
           Z.baseChangeChartProj B S hS hX V =
-      Spec.map ψ ≫ (chartScheme V).fromSpecResidueField (Z.baseChangeChartProj B S hS hX V q') := by
+      AlgebraicGeometry.Spec.map ψ ≫ (chartScheme V).fromSpecResidueField (Z.baseChangeChartProj B S hS hX V q') := by
   have := Z.isClosedImmersion_baseChangeChartProj B S hS hX V
   have := residueFieldMap_isIso_of_isClosedImmersion (Z.baseChangeChartProj B S hS hX V) q'
   have h : (Z.baseChangeChartProj B S hS hX V).residueFieldMap q' ≫
       CommRingCat.ofHom (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom = 𝟙 _ :=
     (asIso ((Z.baseChangeChartProj B S hS hX V).residueFieldMap q')).hom_inv_id
-  have e := Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
+  have e := AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
     (Z.baseChangeChartProj B S hS hX V) q'
-  have step : Spec.map (CommRingCat.ofHom
+  have step : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom) ≫
         (chartScheme (Z.baseChangeChart B S hS hX V)).fromSpecResidueField q' ≫
           Z.baseChangeChartProj B S hS hX V =
       (chartScheme V).fromSpecResidueField (Z.baseChangeChartProj B S hS hX V q') := by
-    refine (congrArg (Spec.map (CommRingCat.ofHom
+    refine (congrArg (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom) ≫ ·) e.symm).trans ?_
-    rw [← Category.assoc, ← Spec.map_comp]
-    refine (congrArg (fun t ↦ Spec.map t ≫ (chartScheme V).fromSpecResidueField
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
+    refine (congrArg (fun t ↦ AlgebraicGeometry.Spec.map t ≫ (chartScheme V).fromSpecResidueField
       (Z.baseChangeChartProj B S hS hX V q')) h).trans ?_
-    rw [Spec.map_id]
+    rw [AlgebraicGeometry.Spec.map_id]
     exact Category.id_comp _
-  rw [Spec.map_comp, Category.assoc, step]
+  rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, step]
 
 /-! ### The two maps `κ(u) → κ(𝒪_{X, x̄})` -/
 
@@ -334,8 +337,8 @@ private theorem PrimeDivisor.SpecMap_comp_baseChangeChartFieldPoint_hom
       .of (chartGeometricPointAt B S hS hX V (Z.baseChangeChartProj B S hS hX V q')).val.carrier)
     (hψ : (BigFppfOver.toScheme B S hS).map
         (chartNeighborhoodAt B S hS hX V (Z.baseChangeChartProj B S hS hX V q')).point =
-      Spec.map ψ ≫ (chartScheme V).fromSpecResidueField (Z.baseChangeChartProj B S hS hX V q')) :
-    Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map ψ ≫ (chartScheme V).fromSpecResidueField (Z.baseChangeChartProj B S hS hX V q')) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom ≫ ψ) ≫
       B.inclusion.map ((Z.baseChangeChartFieldPoint B S hS hX V q').siteObject B S hS
         Z.subspace.toFunctor).hom =
@@ -352,7 +355,7 @@ private theorem PrimeDivisor.SpecMap_comp_baseChangeChartFieldPoint_hom
           (Z.baseChangeChartDiagram B S hS hX V).U).hom :=
     (Functor.map_comp _ _ _).trans (congrArg (· ≫ _) (map_siteMapOfSchemeMap B S hS _ _ _))
   rw [e3]
-  refine (congrArg (fun t ↦ Spec.map (CommRingCat.ofHom
+  refine (congrArg (fun t ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom ≫ ψ) ≫
     (chartScheme (Z.baseChangeChart B S hS hX V)).fromSpecResidueField q' ≫ t) h2.symm).trans ?_
   refine Eq.trans ?_ h1
@@ -436,14 +439,14 @@ theorem PrimeDivisor.genericResidueFieldToGeometric_eq_comp
       .of (chartGeometricPointAt B S hS hX V (Z.baseChangeChartProj B S hS hX V q')).val.carrier)
     (hψ : (BigFppfOver.toScheme B S hS).map
         (chartNeighborhoodAt B S hS hX V (Z.baseChangeChartProj B S hS hX V q')).point =
-      Spec.map ψ ≫ (chartScheme V).fromSpecResidueField (Z.baseChangeChartProj B S hS hX V q')) :
+      AlgebraicGeometry.Spec.map ψ ≫ (chartScheme V).fromSpecResidueField (Z.baseChangeChartProj B S hS hX V q')) :
     Z.genericResidueFieldToGeometric B S hS hX hdec
         (Z.liesOver_chartGeometricPointAt_baseChangeChartProj B S hS hX V q' hq') =
       ψ.hom.comp ((Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom.comp
         (Z.genericResidueFieldToFieldPoint B S hS hX hdec
           (Z.baseChangeChartFieldPoint B S hS hX V q')
           (Z.class_baseChangeChartFieldPoint B S hS hX V q' hq'))) := by
-  have key : Spec.map (CommRingCat.ofHom
+  have key : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom ≫ ψ) ≫
       (chartScheme (Z.baseChangeChart B S hS hX V)).fromSpecResidueField q' ≫
       Z.baseChangeChartProj B S hS hX V = (BigFppfOver.toScheme B S hS).map
@@ -453,7 +456,7 @@ theorem PrimeDivisor.genericResidueFieldToGeometric_eq_comp
     (A := (chartGeometricPointAt B S hS hX V
       (Z.baseChangeChartProj B S hS hX V q')).val.siteObject B S hS X)
     (A' := (Z.baseChangeChartFieldPoint B S hS hX V q').siteObject B S hS Z.subspace.toFunctor)
-    (Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Z.baseChangeChartResidueFieldEquiv B S hS hX V q').symm.toRingHom ≫ ψ))
     (Z.SpecMap_comp_baseChangeChartFieldPoint_hom B S hS hX V q' ψ hψ)
   set F := Z.genericFieldPointFactor B S hS hX hdec (Z.baseChangeChartFieldPoint B S hS hX V q')
@@ -476,7 +479,7 @@ theorem PrimeDivisor.genericResidueFieldToGeometric_eq_comp
   refine fieldValuedPointHom_eq_of_SpecMap B S hS _ _ _ _ ?_
   refine Eq.trans ?_ (congrArg (BigFppfOver.toScheme B S hS).map hcF)
   rw [Functor.map_comp, hc]
-  erw [← spec_fieldValuedPointHom B S hS Z.subspace.toFunctor _ _ F, ← Spec.map_comp]
+  erw [← spec_fieldValuedPointHom B S hS Z.subspace.toFunctor _ _ F, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- **(K): the two maps `κ(u) → κ(𝒪_{X, x̄})` agree.** -/
@@ -525,3 +528,4 @@ theorem PrimeDivisor.chartResidueFieldToEtale_baseChangeChartRationalReading
   exact Z.chartResidueFieldToEtale_genericResidueFieldToFieldPoint B S hS hX hdec V q' hq' _
 
 end AlgebraicGeometry.Space
+end Stacks

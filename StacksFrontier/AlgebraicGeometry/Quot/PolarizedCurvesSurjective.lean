@@ -56,15 +56,17 @@ the representing isomorphism, through Stacks 03ZM and the identity charts of Sta
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Represented
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the site whose Yoneda image is of finite presentation and proper is of finite
 presentation.** Local finite presentation is read on the identity charts (Stacks 03MJ), and
@@ -89,7 +91,7 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 scheme of the site, read over `Spec(ℤ)` (Stacks 0ADD, as
 `AlgebraicGeometry.CurveFamily.isRepresentable_total_of_base_eq`). -/
 theorem CurveFamily.exists_iso_yoneda_schemeOverIntegers (y : CurveFamily B hZ) {K : Type u}
-    [Field K] (hK : (BigFppfOver.toScheme B integerBase hZ).obj y.base = Spec (.of K)) :
+    [Field K] (hK : (BigFppfOver.toScheme B integerBase hZ).obj y.base = AlgebraicGeometry.Spec (.of K)) :
     ∃ X : B.Schemes, Nonempty (yoneda.obj ((schemeOverIntegers B).obj X) ≅ y.total.obj) := by
   have := y.isRepresentable_total_of_base_eq hK
   refine ⟨y.total.obj.reprX.left, ⟨yoneda.mapIso (eqToIso ?_) ≪≫ y.total.obj.reprW⟩⟩
@@ -100,7 +102,7 @@ has dimension at most one: its local rings are those of the total space, which h
 most one (`AlgebraicGeometry.CurveFamily.localRingDimension_le_one_of_base_eq`), and the
 dimension of a scheme is the supremum of the dimensions of its local rings (Stacks 04MU). -/
 theorem CurveFamily.topologicalKrullDim_le_one_of_iso (y : CurveFamily B hZ) {K : Type u}
-    [Field K] (hK : (BigFppfOver.toScheme B integerBase hZ).obj y.base = Spec (.of K))
+    [Field K] (hK : (BigFppfOver.toScheme B integerBase hZ).obj y.base = AlgebraicGeometry.Spec (.of K))
     (U : BigFppfOver B integerBase hZ) (e : yoneda.obj U ≅ y.total.obj) :
     topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj U) ≤ 1 := by
   rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
@@ -118,14 +120,14 @@ an ample invertible module `L` (Stacks 09NZ, the input of Stacks 0A26), which is
 over the one-point affine base (Stacks 01VT). So `(X ⟶ V, L)` is a polarized curve, and its
 family of curves is identified with `y` over the identity of `V`. -/
 theorem CurveFamily.exists_polarizedCurve_hom (Vs : B.Schemes) {K : Type u} [Field K]
-    (hVs : Vs.obj = Spec (.of K)) (y : CurveFamily B hZ)
+    (hVs : Vs.obj = AlgebraicGeometry.Spec (.of K)) (y : CurveFamily B hZ)
     (hy : y.base = (schemeOverIntegers B).obj Vs) :
     ∃ (P : (isPolarizedCurve B).FullSubcategory) (c : P.obj.toCurveFamily hZ P.property ⟶ y),
       (curvesProjectionOver B hZ).IsHomLift (𝟙 y.base) c := by
   obtain ⟨base, total, toBase, hflat, hproper, hfp, hdim⟩ := y
   subst hy
   have hK : (BigFppfOver.toScheme B integerBase hZ).obj ((schemeOverIntegers B).obj Vs) =
-      Spec (.of K) := hVs
+      AlgebraicGeometry.Spec (.of K) := hVs
   obtain ⟨X, ⟨e⟩⟩ := CurveFamily.exists_iso_yoneda_schemeOverIntegers
     ⟨(schemeOverIntegers B).obj Vs, total, toBase, hflat, hproper, hfp, hdim⟩ hK
   let t : (schemeOverIntegers B).obj X ⟶ (schemeOverIntegers B).obj Vs :=
@@ -151,21 +153,21 @@ theorem CurveFamily.exists_polarizedCurve_hom (Vs : B.Schemes) {K : Type u} [Fie
       φ.hom inferInstance
       ⟨⟨hfp, hflat, hproper⟩, hdim⟩
   let g : X.obj ⟶ Vs.obj := (BigFppfOver.toScheme B integerBase hZ).map t
-  have hgp : IsProper g := Space.isProper_toScheme_map_of_isProper_yoneda_map _ _ _ t hc.1.2.2
-  have hgf : Flat g := Space.flat_of_isFlat_yoneda _ _ _ _ _ t hc.1.2.1
+  have hgp : AlgebraicGeometry.IsProper g := Space.isProper_toScheme_map_of_isProper_yoneda_map _ _ _ t hc.1.2.2
+  have hgf : AlgebraicGeometry.Flat g := Space.flat_of_isFlat_yoneda _ _ _ _ _ t hc.1.2.1
   have hgfp : FinitePresentation g :=
     Space.finitePresentation_toScheme_map_of_yoneda_map _ _ _ t hc.1.1 hc.1.2.2
   have hdimX : topologicalKrullDim X.obj ≤ 1 :=
     CurveFamily.topologicalKrullDim_le_one_of_iso
       ⟨(schemeOverIntegers B).obj Vs, total, toBase, hflat, hproper, hfp, hdim⟩ hK _ e
-  let gK : X.obj ⟶ Spec (.of K) := g ≫ eqToHom hVs
-  have : IsProper gK := inferInstance
-  have : IsNoetherian X.obj := isNoetherian_of_locallyOfFiniteType gK
+  let gK : X.obj ⟶ AlgebraicGeometry.Spec (.of K) := g ≫ eqToHom hVs
+  have : AlgebraicGeometry.IsProper gK := inferInstance
+  have : AlgebraicGeometry.IsNoetherian X.obj := isNoetherian_of_locallyOfFiniteType gK
   have : X.obj.IsSeparated := Scheme.IsSeparated.of_isSeparated gK
   obtain ⟨L, hL, hamp⟩ :=
     Stacks.AmpleNoetherianDimensionOne.exists_isAmple_of_isNoetherian_of_topologicalKrullDim_le_one
       X.obj hdimX
-  have : IsAffine Vs.obj := by rw [hVs]; infer_instance
+  have : AlgebraicGeometry.IsAffine Vs.obj := by rw [hVs]; infer_instance
   have : Subsingleton Vs.obj := by rw [hVs]; infer_instance
   let P : PolarizedFamily B :=
     { base := Vs
@@ -202,12 +204,12 @@ theorem isSurjectiveOnObjects_polarizedCurvesToCurves :
       (polarizedCurvesFiberedCategory B hZ
         (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).val.p
       (curvesFiberedCategory B hZ).val.p
-      (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
         (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).snd) := by
   intro U hU y hy
   obtain ⟨K, hK, ⟨eU⟩⟩ := hU
   let := hK
-  have hcont : B.Contains (Spec (.of K)) := by
+  have hcont : B.Contains (AlgebraicGeometry.Spec (.of K)) := by
     rw [BigFppfSite.Contains, ← Scheme.size_congr eU]
     exact U.left.property
   let Vs : B.Schemes := B.obj hcont
@@ -225,3 +227,4 @@ theorem isSurjectiveOnObjects_polarizedCurvesToCurves :
   exact IsHomLift.comp_lift_id_left' (p := (curvesFiberedCategory B hZ).val.p) y'.base c f b
 
 end AlgebraicGeometry
+end Stacks

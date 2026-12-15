@@ -73,7 +73,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 /-- The zero submodule of a sheaf of modules is local, hence a subsheaf: a section whose
 restrictions along a covering family all vanish is itself zero, because the ambient presheaf is
 a sheaf. -/
-def zero (M : SheafOfModules.{w} R) : M.Submodule where
+def _root_.Stacks.SheafOfModules.Submodule.zero (M : SheafOfModules.{w} R) : M.Submodule where
   toSubmodule := ⊥
   isSheaf := by
     intro U s hs
@@ -93,23 +93,23 @@ def zero (M : SheafOfModules.{w} R) : M.Submodule where
 /-- The ideal of sections of the bottom subsheaf of a sheaf of modules is zero over every object
 of the site. -/
 @[simp]
-lemma bot_obj (M : SheafOfModules.{w} R) (U : Cᵒᵖ) : (⊥ : M.Submodule).obj U = ⊥ :=
-  le_antisymm (le_iff.mp (bot_le : (⊥ : M.Submodule) ≤ zero M) U) bot_le
+lemma _root_.Stacks.SheafOfModules.Submodule.bot_obj (M : SheafOfModules.{w} R) (U : Cᵒᵖ) : (⊥ : M.Submodule).obj U = ⊥ :=
+  le_antisymm (le_iff.mp (bot_le : (⊥ : M.Submodule) ≤ Stacks.SheafOfModules.Submodule.zero M) U) bot_le
 
 /-- **The bottom subsheaf of a sheaf of modules is a zero object.** Its sections vanish over
 every object of the site, so its identity is the zero morphism. -/
-theorem isZero_toSheafOfModules_bot (M : SheafOfModules.{w} R) :
+theorem _root_.Stacks.SheafOfModules.Submodule.isZero_toSheafOfModules_bot (M : SheafOfModules.{w} R) :
     Limits.IsZero (⊥ : M.Submodule).toSheafOfModules := by
   rw [Limits.IsZero.iff_id_eq_zero]
   ext U x
   have : Subsingleton ((⊥ : M.Submodule).toSheafOfModules.val.obj U) :=
-    (show Subsingleton ((⊥ : M.Submodule).obj U) by rw [bot_obj]; infer_instance)
+    (show Subsingleton ((⊥ : M.Submodule).obj U) by rw [Stacks.SheafOfModules.Submodule.bot_obj]; infer_instance)
   exact Subsingleton.elim _ _
 
 /-- A submodule of a sheaf of modules which is the bottom one is a zero object. -/
-theorem isZero_toSheafOfModules_of_eq_bot {M : SheafOfModules.{w} R} {N : M.Submodule}
+theorem _root_.Stacks.SheafOfModules.Submodule.isZero_toSheafOfModules_of_eq_bot {M : SheafOfModules.{w} R} {N : M.Submodule}
     (h : N = ⊥) : Limits.IsZero N.toSheafOfModules :=
-  h ▸ isZero_toSheafOfModules_bot M
+  h ▸ Stacks.SheafOfModules.Submodule.isZero_toSheafOfModules_bot M
 
 end SheafOfModules.Submodule
 

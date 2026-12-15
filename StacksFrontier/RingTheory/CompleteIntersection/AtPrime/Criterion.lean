@@ -31,11 +31,12 @@ five equivalent conditions (`Algebra.Generators.tfae_isGlobalCompleteIntersectio
 See `StacksFrontier.RingTheory.CompleteIntersection.AtPrime` for the overview and references.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open IsLocalRing RingTheory.Sequence
+open IsLocalRing _root_.RingTheory.Sequence
 
 variable {A : Type*} [CommRing A]
 
@@ -507,7 +508,7 @@ theorem Algebra.Generators.tfae_isGlobalCompleteIntersection_away
               (P.ker.map (algebraMap P.Ring A)).Cotangent ∧
           Module.finrank (A ⧸ P.ker.map (algebraMap P.Ring A))
             (P.ker.map (algebraMap P.Ring A)).Cotangent = c,
-        ∃ rs : List A, IsRegular A rs ∧
+        ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧
           Ideal.ofList rs = P.ker.map (algebraMap P.Ring A)] := by
   have hrl : IsRegularLocalRing A :=
     IsRegularRing.isRegularLocalRing_of_isLocalization
@@ -531,9 +532,9 @@ theorem Algebra.Generators.tfae_isGlobalCompleteIntersection_away
     rfl
   have hlocal := hA.tfae_spanFinrank_cotangent hI c hcA
   tfae_have 1 → 2 := fun hg =>
-    P.spanFinrank_ker_map_le_of_exists_isGlobalCompleteIntersection_away k S q c hc A hg
+    (spanFinrank_ker_map_le_of_exists_isGlobalCompleteIntersection_away (P := P) k S q c hc A hg)
   tfae_have 2 → 1 := fun hsp =>
-    P.exists_isGlobalCompleteIntersection_away_of_spanFinrank_ker_map_le k S q c hc A hsp
+    (exists_isGlobalCompleteIntersection_away_of_spanFinrank_ker_map_le (P := P) k S q c hc A hsp)
   tfae_have 2 → 3 := (hlocal.out 1 2).mp
   tfae_have 3 → 4 := (hlocal.out 2 3).mp
   tfae_have 4 → 5 := (hlocal.out 3 4).mp
@@ -541,3 +542,4 @@ theorem Algebra.Generators.tfae_isGlobalCompleteIntersection_away
   tfae_finish
 
 end
+end Stacks

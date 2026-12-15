@@ -78,10 +78,11 @@ expected type, implicit ones included, so `fun i j hi hj => ...` binds `hi` to t
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -326,3 +327,4 @@ end TwoOpensGlue
 end AlgebraicGeometry
 
 end
+end Stacks

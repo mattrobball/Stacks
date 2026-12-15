@@ -31,17 +31,19 @@ pullback along `τ` of the reading of `a`.
 * [Stacks Project, Tag 085L](https://stacks.math.columbia.edu/tag/085L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.SectionsBaseChange (pullbackSectionsHom le_preimage_top
   pullbackSectionsHom_top)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **The comparison of restricted algebras on the pullback of a global section is the
 restriction map.**  The comparison `τ^*(f^*𝒜) ⟶ (f ∘ τ)^*𝒜` is the transpose of the restriction
@@ -97,3 +99,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

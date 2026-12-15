@@ -107,7 +107,7 @@ category of modules over a ring by `Stacks.DerivedProducts.hasProductsOfShape_de
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen)
 
 universe u
@@ -190,9 +190,9 @@ product of the images is part of the conclusion. -/
 theorem isDerivedLimit_map_derivedSectionsOver
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ (derivedSectionsOver X ρ).obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit (DerivedCategory (ModuleCat.{u} A)) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (ModuleCat.{u} A)) _ _ _ _ _ _
         (K ⋙ derivedSectionsOver X ρ) h ((derivedSectionsOver X ρ).obj L) := by
   obtain ⟨p, δ, hT⟩ := hL
   have _ := SheafOfModules.isGrothendieckAbelianU (structureSheafRing X)
@@ -216,7 +216,7 @@ The product of the images is taken as a hypothesis here, as it is in the general
 theorem exists_shortExact_homology_derivedSectionsOver
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     let F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) := K ⋙ derivedSectionsOver X ρ
     let Y : ℕ → DerivedCategory (ModuleCat.{u} A) := fun n ↦ F.obj (op n)
     let d : (∏ᶜ Y) ⟶ ∏ᶜ Y := Pi.lift fun n : ℕ ↦
@@ -341,7 +341,7 @@ right-hand column of the source's diagram is the identity on the Tate module.) -
 theorem exists_shortExact_homology_derivedSections_principalKoszulTower (f : A)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     (Ehat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hEhat : IsDerivedLimit (principalKoszulTower X ρ f E) Ehat) :
+    (hEhat : CategoryTheory.Pretriangulated.IsDerivedLimit (principalKoszulTower X ρ f E) Ehat) :
     let F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) :=
       principalKoszulTower X ρ f E ⋙ derivedSectionsOver X ρ
     let Y : ℕ → DerivedCategory (ModuleCat.{u} A) := fun n ↦ F.obj (op n)

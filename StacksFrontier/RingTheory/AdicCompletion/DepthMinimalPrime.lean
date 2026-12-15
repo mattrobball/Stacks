@@ -37,11 +37,13 @@ Jacobson radical; the existence statement is recorded here in general form.
   completion at a minimal prime of the fibre.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- Over a faithfully flat algebra `R → S`, every prime `q` of `R` is the contraction of some
 prime of `S` that is *minimal* over the extension `q S`. Faithful flatness provides some prime
@@ -75,6 +77,7 @@ public theorem isArtinianRing_localizationAtPrime_quotient_of_mem_minimalPrimes
 end Ideal
 
 namespace Module
+open scoped _root_.Module
 
 /-- In a Noetherian local ring `R`, a proper ideal `J` whose quotient `R ⧸ J` is Artinian has
 depth zero along the maximal ideal. The quotient is a nonzero finite module, so Nakayama's
@@ -132,3 +135,4 @@ public theorem depth_localized_adicCompletion_eq_of_mem_minimalPrimes
 end Module
 
 end
+end Stacks

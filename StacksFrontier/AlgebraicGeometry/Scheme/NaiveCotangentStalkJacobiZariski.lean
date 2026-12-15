@@ -92,7 +92,7 @@ open Stacks.NaiveCotangentAffineStalkLegs
 open Stacks.NaiveCotangentStalkBaseChange
 open Stacks.NaiveCotangentTowerStalk
 open Stacks.RelativeDifferentialStalk (algebraStalk)
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 open Stacks.Sites.Conormal (stalkIsScalarTowerSquareBase stalkIsScalarTowerSquareTarget)
 
 universe u
@@ -120,7 +120,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.NaiveCotangentStalkJacobiZariski
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable {T : TopCat.{u}}
   (A B C : CategoryTheory.Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})

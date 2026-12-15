@@ -30,15 +30,17 @@ The proof is `AlgebraicGeometry.Space.exists_isFlatteningBlowup`, whose only inp
 * [Stacks Project, Tag 07VR](https://stacks.math.columbia.edu/tag/07VR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Flattening by blowing up for algebraic spaces.** Let `A` be a quasi-compact and
 quasi-separated algebraic space over `S`, let `f : X ⟶ A` be locally of finite presentation with
@@ -54,9 +56,9 @@ theorem exists_isFlatteningBlowup_of_isLocallyOfFinitePresentation
     (U : OpenSubspaces B S hS A.obj) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     {X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -69,3 +71,4 @@ theorem exists_isFlatteningBlowup_of_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

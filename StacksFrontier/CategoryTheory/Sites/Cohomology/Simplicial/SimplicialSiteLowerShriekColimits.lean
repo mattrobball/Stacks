@@ -79,7 +79,7 @@ theorem isIso_derivedAbelianLowerShriek_map_app_colimit
     IsIso ((simplicialSituation B).derivedAbelianLowerShriek.map (α.app (colimit K))) := by
   have : PreservesColimitsOfShape J (simplicialSituation B).derivedAbelianLowerShriek :=
     (preservesColimitsOfSize_derivedAbelianLowerShriek B h).preservesColimitsOfShape
-  exact NatTrans.isIso_app_colimit
+  exact CategoryTheory.NatTrans.isIso_app_colimit
     (Functor.whiskerRight α (simplicialSituation B).derivedAbelianLowerShriek) K hα
 
 end Stacks.SimplicialModules

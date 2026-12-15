@@ -120,7 +120,7 @@ rewriting, being a reduction.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorRestrictScalars (laxComparison epi_laxComparison)
 open Stacks.SheafOfModules.Tensor (sheafTensor ringSheaf)
 
@@ -157,21 +157,21 @@ end Stacks.CategoryTheory
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
   {F : _root_.SheafOfModules.{u}
-    (Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
-  (iF : F ⟶ moduleOfDifferentials.{u, u, u} φ)
+  (iF : F ⟶ Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ)
   (P : CochainComplex (_root_.SheafOfModules.{u} (ringSheaf A)) ℕ)
-  (ι : P ⟶ deRhamComplex B D)
+  (ι : P ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D)
   (c : ∀ i : ℕ, P.X i ⟶
-    (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).obj
+    (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).obj
       (AF.exteriorPower i))
   (hc : ∀ i : ℕ, ι.f i = c i ≫
-    (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
+    (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
       ((AF.exterior_isExteriorAlgebra.map B.exterior_isExteriorAlgebra iF).app (i : ℤ)))
 
 /-! The abelian structures of the two categories of sheaves of modules, named rather than
@@ -179,13 +179,13 @@ searched for: these are the instances the two filtrations are elaborated against
 `StacksFrontier.AlgebraicGeometry.DeRham.ExteriorPowerFiltration` and in
 `StacksFrontier.AlgebraicGeometry.DeRham.WedgeFiltration`. -/
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
-attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.abelianModules
 
 /-! The two binders of `Stacks.SheafOfModules.Tensor.sheafTensor` on the open-cover site, and the
 transparency settings, under which `StacksFrontier.AlgebraicGeometry.DeRham.WedgeFiltration`
 elaborates the wedge maps; the statements below are read against those elaborations. -/
-attribute [local instance] AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
-  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
+  Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 /-! ### The summand of the wedge map, read through the exterior powers of `F` -/
 
@@ -193,13 +193,13 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
 transport of exterior powers.** Both sides are the transport of `⋀^•Ω_{X/S}` along `i + j = m`;
 on the left it is formed in sheaves of `A`-modules and on the right in sheaves of
 `𝒪_X`-modules. -/
-theorem deRhamComplex_XIsoOfEq_hom {i j m : ℕ} (h : i + j = m) :
-    ((deRhamComplex B D).XIsoOfEq h).hom =
-      (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex_XIsoOfEq_hom {i j m : ℕ} (h : i + j = m) :
+    ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom =
+      (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
         (eqToHom (congrArg (fun t : ℕ => B.exteriorPower t) h)) := by
   subst h
   exact ((congrArg
-    (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
+    (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
       (eqToHom_refl _ _)).trans (_root_.CategoryTheory.Functor.map_id _ _)).symm
 
 include hc in
@@ -213,56 +213,56 @@ is `c i ⊗ 1`, the lax comparison
 of `SheafOfModules.prodWedgeHom`. Both sides are checked on a local pure tensor `x ⊗ y`, where
 each is the product of the image of `x` in `⋀^iΩ_{X/S}` with `y` in the exterior algebra of
 `Ω_{X/S}`. -/
-theorem summand_eq_laxComparison_comp (i j : ℕ) :
-    ((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-        exteriorProductComponent B i j =
-      ((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((deRhamComplex B D).X j) ≫
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.summand_eq_laxComparison_comp (i j : ℕ) :
+    ((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j =
+      ((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
         laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j) ≫
-          (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-            (_root_.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j) := by
-  refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := A) (F := P.X i)
-    (G := deRhamTerm B j) (Q := deRhamTerm B (i + j)) fun U x y => ?_
-  refine Eq.trans (congrArg ((exteriorProductComponent B i j).val.app U)
-    (tensorFunctor_map_unit_apply (ι.f i) U x y)) ?_
-  refine Eq.trans (exteriorProductComponent_unit_apply B i j U ((ι.f i).val.app U x) y) ?_
+          (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+            (Stacks.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j) := by
+  refine Stacks.PresheafOfModules.tensorSheaf_hom_ext (Osharp := A) (F := P.X i)
+    (G := Stacks.AlgebraicGeometry.SheafOfModules.deRhamTerm B j) (Q := Stacks.AlgebraicGeometry.SheafOfModules.deRhamTerm B (i + j)) fun U x y => ?_
+  refine Eq.trans (congrArg ((Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j).val.app U)
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorFunctor_map_unit_apply (ι.f i) U x y)) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent_unit_apply B i j U ((ι.f i).val.app U x) y) ?_
   refine Eq.symm (Eq.trans (congrArg
-    (fun z => (_root_.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j).val.app U
+    (fun z => (Stacks.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j).val.app U
       ((laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j)).val.app U z))
-    (tensorFunctor_map_unit_apply (c i) U x y)) ?_)
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorFunctor_map_unit_apply (c i) U x y)) ?_)
   refine Eq.trans (congrArg
-    ((_root_.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j).val.app U)
-    (laxComparison_val_app_tensorSheafUnit (φ := φ) (AF.exteriorPower i) (B.exteriorPower j)
+    ((Stacks.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j).val.app U)
+    (Stacks.AlgebraicGeometry.SheafOfModules.laxComparison_val_app_tensorSheafUnit (φ := φ) (AF.exteriorPower i) (B.exteriorPower j)
       U ((c i).val.app U x) y)) ?_
-  refine Eq.trans (_root_.SheafOfModules.prodWedgeHomIdRight_val_app_tensorSheafUnit
+  refine Eq.trans (Stacks.SheafOfModules.prodWedgeHomIdRight_val_app_tensorSheafUnit
     AF B iF i j U ((c i).val.app U x) y) ?_
   exact congrArg (fun t => (B.exterior.mul (i : ℤ) (j : ℤ)).app U t y)
-    (congrArg (fun t : P.X i ⟶ deRhamTerm B i => t.val.app U x) (hc i)).symm
+    (congrArg (fun t : P.X i ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamTerm B i => t.val.app U x) (hc i)).symm
 
 include hc in
 /-- `AlgebraicGeometry.SheafOfModules.summand_eq_laxComparison_comp` with the total degree named
 by a hypothesis, which is the shape the summands of the wedge filtration are written in. -/
-theorem summandOfEq_eq_laxComparison_comp (i j m : ℕ) (h : i + j = m) :
-    ((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-        exteriorProductComponent B i j ≫ ((deRhamComplex B D).XIsoOfEq h).hom =
-      ((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((deRhamComplex B D).X j) ≫
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_eq_laxComparison_comp (i j m : ℕ) (h : i + j = m) :
+    ((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom =
+      ((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
         laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j) ≫
-          (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-            (_root_.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h) := by
+          (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+            (Stacks.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h) := by
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (congrArg (· ≫ ((deRhamComplex B D).XIsoOfEq h).hom)
-    (summand_eq_laxComparison_comp B D AF iF P ι c hc i j)) ?_
+  refine Eq.trans (congrArg (· ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom)
+    (Stacks.AlgebraicGeometry.SheafOfModules.summand_eq_laxComparison_comp B D AF iF P ι c hc i j)) ?_
   refine Eq.trans (congrArg (fun t => (((sheafTensor.{u,u,u,u,u} A).map (c i)).app
-        ((deRhamComplex B D).X j) ≫
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
       laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j) ≫
-        (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-          (_root_.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j)) ≫ t)
-    (deRhamComplex_XIsoOfEq_hom B D h)) ?_
+        (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+          (Stacks.SheafOfModules.prodWedgeHom AF B B iF (𝟙 _) i j)) ≫ t)
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex_XIsoOfEq_hom B D h)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  refine congrArg (((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((deRhamComplex B D).X j) ≫ ·) ?_
+  refine congrArg (((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫ ·) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine congrArg (laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j) ≫ ·) ?_
   exact (_root_.CategoryTheory.Functor.map_comp (_root_.SheafOfModules.restrictScalars
-    (underlyingRingHom (φ := φ))) _ _).symm
+    (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))) _ _).symm
 
 /-! ### Restriction of scalars on the subobject lattices -/
 
@@ -273,40 +273,40 @@ carries a sheaf of `𝒪_X`-submodules of `⋀^mΩ_{X/S}` to the same subsheaf, 
 type propagates the category instances of the two subobject lattices while a theorem statement
 does not: written inline in a statement, the hom universe of the lattice of subobjects is left
 undetermined and instance search for its category structure fails. -/
-def exteriorPowerSubobjectRestriction (m : ℕ) :
-    Subobject (B.exteriorPower m) ⥤ Subobject (deRhamTerm B m) :=
-  mapSubobjects (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))) _
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction (m : ℕ) :
+    Subobject (B.exteriorPower m) ⥤ Subobject (Stacks.AlgebraicGeometry.SheafOfModules.deRhamTerm B m) :=
+  Stacks.mapSubobjects (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))) _
 
 /-- **Restriction of scalars does not change the image of a morphism**: the image of the
 restricted morphism is the restriction of the image, restriction of scalars being exact. This is
 `Stacks.SheafOfModules.ChangeOfRings.imageSubobject_map_restrictScalars` at the binders of the de
 Rham complex. -/
-theorem exteriorPowerSubobjectRestriction_imageSubobject (m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_imageSubobject (m : ℕ)
     {M : _root_.SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
     (f : M ⟶ B.exteriorPower m) :
     imageSubobject ((_root_.SheafOfModules.restrictScalars.{u}
-        (underlyingRingHom (φ := φ))).map f) =
-      (exteriorPowerSubobjectRestriction B m).obj (imageSubobject f) :=
+        (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map f) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj (imageSubobject f) :=
   Stacks.SheafOfModules.ChangeOfRings.imageSubobject_map_restrictScalars _ f
 
 /-- **Restriction of scalars is monotone on subobjects**: it is a functor between the two
 lattices, read as categories. -/
-theorem exteriorPowerSubobjectRestriction_monotone (m : ℕ) :
-    Monotone (exteriorPowerSubobjectRestriction B m).obj :=
-  fun _ _ h => leOfHom ((exteriorPowerSubobjectRestriction B m).map (homOfLE h))
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_monotone (m : ℕ) :
+    Monotone (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj :=
+  fun _ _ h => leOfHom ((Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).map (homOfLE h))
 
 /-- The degree-`m` step at `i` of the exterior-power filtration, read over the base ring sheaf,
 is the image of the restriction of scalars of the wedge map cutting it out. -/
-theorem exteriorPowerSubobjectRestriction_exteriorImageFiltration (i j m : ℕ) (h : i + j = m) :
-    (exteriorPowerSubobjectRestriction B m).obj
-        (_root_.SheafOfModules.exteriorImageFiltration AF B iF m i) =
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_exteriorImageFiltration (i j m : ℕ) (h : i + j = m) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj
+        (Stacks.SheafOfModules.exteriorImageFiltration AF B iF m i) =
       imageSubobject ((_root_.SheafOfModules.restrictScalars.{u}
-          (underlyingRingHom (φ := φ))).map
-        (_root_.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h)) :=
-  (congrArg (exteriorPowerSubobjectRestriction B m).obj
-      (_root_.SheafOfModules.exteriorImageFiltration_eq_imageSubobject AF B iF i j m h)).trans
-    (exteriorPowerSubobjectRestriction_imageSubobject B m _).symm
+          (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+        (Stacks.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h)) :=
+  (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj
+      (Stacks.SheafOfModules.exteriorImageFiltration_eq_imageSubobject AF B iF i j m h)).trans
+    (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_imageSubobject B m _).symm
 
 /-! ### The image of the summand -/
 
@@ -316,19 +316,19 @@ exterior-power filtration**, read over the base ring sheaf. The summand factors 
 wedge map `⋀^iF ⊗_{𝒪_X} ⋀^jΩ_{X/S} ⟶ ⋀^mΩ_{X/S}` cutting out that step, by
 `AlgebraicGeometry.SheafOfModules.summandOfEq_eq_laxComparison_comp`, and the lax comparison —
 being an epimorphism — does not change the image. -/
-theorem imageSubobject_summand_le_exteriorImageFiltration (i j m : ℕ) (h : i + j = m) :
-    imageSubobject (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-        exteriorProductComponent B i j ≫ ((deRhamComplex B D).XIsoOfEq h).hom) ≤
-      (exteriorPowerSubobjectRestriction B m).obj
-        (_root_.SheafOfModules.exteriorImageFiltration AF B iF m i) := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_le_exteriorImageFiltration (i j m : ℕ) (h : i + j = m) :
+    imageSubobject (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom) ≤
+      (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj
+        (Stacks.SheafOfModules.exteriorImageFiltration AF B iF m i) := by
   refine le_of_le_of_eq ?_
-    (exteriorPowerSubobjectRestriction_exteriorImageFiltration B AF iF i j m h).symm
+    (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_exteriorImageFiltration B AF iF i j m h).symm
   refine le_of_le_of_eq (Stacks.CategoryTheory.imageSubobject_le_imageSubobject_of_eq_comp _
-    (((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((deRhamComplex B D).X j))
+    (((sheafTensor.{u,u,u,u,u} A).map (c i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j))
     (laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j) ≫
-      (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-        (_root_.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h))
-    (summandOfEq_eq_laxComparison_comp B D AF iF P ι c hc i j m h)) ?_
+      (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+        (Stacks.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h))
+    (Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_eq_laxComparison_comp B D AF iF P ι c hc i j m h)) ?_
   exact Stacks.CategoryTheory.Subobject.imageSubobject_epi_comp _
     (epi_laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j)) _
 
@@ -338,18 +338,18 @@ filtration**, read over the base ring sheaf, as soon as `c i ⊗ 1` followed by 
 is an epimorphism. That hypothesis is Section 50.12's surjection
 `f^{-1}Ω^i_{Y/S} ⊗_A Ω^j_{X/S} ⟶ (f^*Ω^i_{Y/S} ⊗_{𝒪_X} Ω^j_{X/S})|_A`; see the implementation
 notes. -/
-theorem imageSubobject_summand_eq_exteriorImageFiltration (i j m : ℕ) (h : i + j = m)
-    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c i)).app ((deRhamComplex B D).X j) ≫
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_eq_exteriorImageFiltration (i j m : ℕ) (h : i + j = m)
+    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
       laxComparison A X.sheaf φ (AF.exteriorPower i) (B.exteriorPower j))) :
-    imageSubobject (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-        exteriorProductComponent B i j ≫ ((deRhamComplex B D).XIsoOfEq h).hom) =
-      (exteriorPowerSubobjectRestriction B m).obj
-        (_root_.SheafOfModules.exteriorImageFiltration AF B iF m i) := by
+    imageSubobject (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj
+        (Stacks.SheafOfModules.exteriorImageFiltration AF B iF m i) := by
   refine Eq.trans ?_
-    (exteriorPowerSubobjectRestriction_exteriorImageFiltration B AF iF i j m h).symm
-  refine Eq.trans (CategoryTheory.Abelian.SpectralObject.imageSubobject_congr
-    (summandOfEq_eq_laxComparison_comp B D AF iF P ι c hc i j m h)) ?_
-  refine Eq.trans (CategoryTheory.Abelian.SpectralObject.imageSubobject_congr
+    (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_exteriorImageFiltration B AF iF i j m h).symm
+  refine Eq.trans (Stacks.CategoryTheory.Abelian.SpectralObject.imageSubobject_congr
+    (Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_eq_laxComparison_comp B D AF iF P ι c hc i j m h)) ?_
+  refine Eq.trans (Stacks.CategoryTheory.Abelian.SpectralObject.imageSubobject_congr
     (Category.assoc _ _ _).symm) ?_
   exact Stacks.CategoryTheory.Subobject.imageSubobject_epi_comp _ hepi _
 
@@ -362,21 +362,21 @@ image of the `(i, j)` summand of the degree-`m` wedge map is contained in the im
 filtration, which is contained in its step at `k` because that filtration decreases, and the
 second *is* the step at `k` under the epimorphy hypothesis. This is the dominance hypothesis of
 `AlgebraicGeometry.SheafOfModules.imageSubobject_wedgeAlongBrutal_eq_of_le_summand`. -/
-theorem imageSubobject_summand_le_summand (k i j m : ℕ) (hk : k ≤ i) (h : i + j = m)
-    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c k)).app ((deRhamComplex B D).X (m - k)) ≫
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_le_summand (k i j m : ℕ) (hk : k ≤ i) (h : i + j = m)
+    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c k)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X (m - k)) ≫
       laxComparison A X.sheaf φ (AF.exteriorPower k) (B.exteriorPower (m - k)))) :
-    imageSubobject (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-        exteriorProductComponent B i j ≫ ((deRhamComplex B D).XIsoOfEq h).hom) ≤
+    imageSubobject (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom) ≤
       imageSubobject (((sheafTensor.{u,u,u,u,u} A).map (ι.f k)).app
-          ((deRhamComplex B D).X (m - k)) ≫
-        exteriorProductComponent B k (m - k) ≫
-        ((deRhamComplex B D).XIsoOfEq (show k + (m - k) = m by omega)).hom) := by
-  refine le_of_le_of_eq ?_ (imageSubobject_summand_eq_exteriorImageFiltration B D AF iF P ι c hc
+          ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X (m - k)) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B k (m - k) ≫
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq (show k + (m - k) = m by omega)).hom) := by
+  refine le_of_le_of_eq ?_ (Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_eq_exteriorImageFiltration B D AF iF P ι c hc
     k (m - k) m (by omega) hepi).symm
   refine le_trans
-    (imageSubobject_summand_le_exteriorImageFiltration B D AF iF P ι c hc i j m h) ?_
-  exact exteriorPowerSubobjectRestriction_monotone B m
-    (_root_.SheafOfModules.exteriorImageFiltration_antitone AF B iF m hk)
+    (Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_le_exteriorImageFiltration B D AF iF P ι c hc i j m h) ?_
+  exact Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_monotone B m
+    (Stacks.SheafOfModules.exteriorImageFiltration_antitone AF B iF m hk)
 
 include hc in
 /-- **The degree-`m` step of the complex-level wedge filtration is the degree-`m` step of the
@@ -390,18 +390,18 @@ identification of the graded pieces on the filtration of the complex: the summan
 map above the cut are dominated by the one at `i = k`
 (`AlgebraicGeometry.SheafOfModules.imageSubobject_summand_le_summand`), the ones below it vanish,
 and the surviving one cuts out the step of the exterior-power filtration. -/
-theorem imageSubobject_wedgeAlongBrutal_eq_exteriorImageFiltration (k m : ℕ) (hk : k ≤ m)
-    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c k)).app ((deRhamComplex B D).X (m - k)) ≫
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_wedgeAlongBrutal_eq_exteriorImageFiltration (k m : ℕ) (hk : k ≤ m)
+    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c k)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X (m - k)) ≫
       laxComparison A X.sheaf φ (AF.exteriorPower k) (B.exteriorPower (m - k)))) :
-    imageSubobject ((CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (wedgeProduct B D)
-          (CochainComplex.brutal P k) (CochainComplex.ιBrutal P k ≫ ι)).f m) =
-      (exteriorPowerSubobjectRestriction B m).obj
-        (_root_.SheafOfModules.exteriorImageFiltration AF B iF m k) := by
-  refine Eq.trans (imageSubobject_wedgeAlongBrutal_eq_of_le_summand B D P ι k m hk
-    fun i j hik h => imageSubobject_summand_le_summand B D AF iF P ι c hc k i j m hik h hepi) ?_
-  refine Eq.trans (imageSubobject_ιMapBifunctor_wedgeAlongBrutal_eq_of_le B D P ι k k (m - k) m
+    imageSubobject ((Stacks.CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (Stacks.AlgebraicGeometry.SheafOfModules.wedgeProduct B D)
+          (Stacks.CochainComplex.brutal P k) (Stacks.CochainComplex.ιBrutal P k ≫ ι)).f m) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj
+        (Stacks.SheafOfModules.exteriorImageFiltration AF B iF m k) := by
+  refine Eq.trans (Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_wedgeAlongBrutal_eq_of_le_summand B D P ι k m hk
+    fun i j hik h => Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_le_summand B D AF iF P ι c hc k i j m hik h hepi) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_ιMapBifunctor_wedgeAlongBrutal_eq_of_le B D P ι k k (m - k) m
     le_rfl (show k + (m - k) = m by omega)) ?_
-  exact imageSubobject_summand_eq_exteriorImageFiltration B D AF iF P ι c hc k (m - k) m
+  exact Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_eq_exteriorImageFiltration B D AF iF P ι c hc k (m - k) m
     (by omega) hepi
 
 include hc in
@@ -414,21 +414,21 @@ the de Rham complex along `HomologicalComplex.extendXIso`.
 
 This is the identification the complex-level statement of Section 0FMK needs: it is what lets
 the sheaf-level computation of `gr^kΩ^m_{X/S}` be read on the filtered complex. -/
-theorem mapSubobjects_wedgeFiltrationStep_eq_exteriorImageFiltration (k m : ℕ) (hk0 : 0 < k)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.mapSubobjects_wedgeFiltrationStep_eq_exteriorImageFiltration (k m : ℕ) (hk0 : 0 < k)
     (hk : k ≤ m)
-    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c k)).app ((deRhamComplex B D).X (m - k)) ≫
+    (hepi : Epi (((sheafTensor.{u, u, u, u, u} A).map (c k)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X (m - k)) ≫
       laxComparison A X.sheaf φ (AF.exteriorPower k) (B.exteriorPower (m - k)))) :
-    (mapSubobjects (HomologicalComplex.eval _ (ComplexShape.up ℤ) (m : ℤ))
-          (deRhamComplexInt B D)).obj (wedgeFiltrationStep B D P ι (k : ℤ)) =
+    (Stacks.mapSubobjects (HomologicalComplex.eval _ (ComplexShape.up ℤ) (m : ℤ))
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt B D)).obj (Stacks.AlgebraicGeometry.SheafOfModules.wedgeFiltrationStep B D P ι (k : ℤ)) =
       (_root_.CategoryTheory.Subobject.map
-            ((deRhamComplex B D).extendXIso ComplexShape.embeddingUpNat
+            ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).extendXIso ComplexShape.embeddingUpNat
               (i := m) (i' := (m : ℤ)) rfl).inv).obj
-        ((exteriorPowerSubobjectRestriction B m).obj
-          (_root_.SheafOfModules.exteriorImageFiltration AF B iF m k)) := by
-  rw [mapSubobjects_wedgeFiltrationStep B D P ι (k : ℤ) (by exact_mod_cast hk0) (m : ℤ),
-    ← imageSubobject_wedgeAlongBrutal_eq_exteriorImageFiltration B D AF iF P ι c hc k m hk hepi,
+        ((Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction B m).obj
+          (Stacks.SheafOfModules.exteriorImageFiltration AF B iF m k)) := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.mapSubobjects_wedgeFiltrationStep B D P ι (k : ℤ) (by exact_mod_cast hk0) (m : ℤ),
+    ← Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_wedgeAlongBrutal_eq_exteriorImageFiltration B D AF iF P ι c hc k m hk hepi,
     Stacks.CategoryTheory.map_imageSubobject]
-  exact (CategoryTheory.Abelian.SpectralObject.imageSubobject_congr
+  exact (Stacks.CategoryTheory.Abelian.SpectralObject.imageSubobject_congr
     (HomologicalComplex.extendMap_f _ ComplexShape.embeddingUpNat (i := m) (i' := (m : ℤ))
       rfl)).trans (Stacks.CategoryTheory.imageSubobject_isoHom_comp _ _)
 

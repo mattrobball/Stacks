@@ -24,7 +24,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology.QcqsLimitCohomology
 
-open AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
+open _root_.AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
 
 section Opens
@@ -51,7 +51,7 @@ def objOfAffineOpenOver {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
     AlgebraicGeometry.SmallAffineEtale B S hS :=
   haveI : IsAffine (O : Scheme.{u}) := hO
   ⟨mkObj B hS (O : Scheme.{u}) (O.ι ≫ p)
-      (Scheme.size_lt_of_isOpenImmersion O.ι hY) inferInstance,
+      (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion O.ι hY) inferInstance,
     by change AlgebraicGeometry.IsAffine (O : Scheme.{u}); infer_instance⟩
 
 /-- The structure morphism of the object attached to an affine open of `Y`. -/

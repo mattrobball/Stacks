@@ -36,15 +36,17 @@ functions on `T ×_X V`, followed by pullback along the graph `T ⟶ T ×_X V` o
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section ChartEval
 
@@ -87,7 +89,7 @@ chart readings produce it. -/
 theorem appTop_map_comp_appTop_map {T₁ T₂ T₃ : BigFppfOver B S hS} (f : T₁ ⟶ T₂) (g : T₂ ⟶ T₃) :
     ((BigFppfOver.toScheme B S hS).map g).appTop ≫ ((BigFppfOver.toScheme B S hS).map f).appTop =
       ((BigFppfOver.toScheme B S hS).map (f ≫ g)).appTop := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
 
 /-- The component of `compPushforwardAlgebraMap α f` at a chart is the component of `α` followed by
 that of the map of direct images. -/
@@ -294,3 +296,4 @@ end ChartEval
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -66,8 +66,9 @@ statements are instantiated.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open CategoryTheory.Functor
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -91,7 +92,7 @@ public instance hasPointwiseRightDerivedFunctor_schemeModules {Z : Scheme.{u}}
     (F : HomotopyCategory (SheafOfModules.{u} Z.ringCatSheaf) (ComplexShape.up ℤ) ⥤ H) :
     F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} Z.ringCatSheaf) (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
     u + 1, u + 1, u + 1, u + 1, u + 1} F (exists_isKInjective_quasiIso Z)).1
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
@@ -306,3 +307,4 @@ public theorem derivedHomSheaf_comp_derivedRestriction_iso :
     (derivedInternalHomPushforward f) (derivedInternalHomPushforwardUnit f)
 
 end AlgebraicGeometry
+end Stacks

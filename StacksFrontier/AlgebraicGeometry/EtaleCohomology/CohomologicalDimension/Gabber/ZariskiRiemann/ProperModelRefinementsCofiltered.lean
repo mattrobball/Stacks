@@ -23,13 +23,15 @@ equalizer model (`ProperModel.eqLocus`) of the two composites out of the fibre p
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Two refinements of a proper model have a common refinement** with equal composites, for
 every domain `B`: the cospan property of the cofiltered category of proper models. -/
@@ -43,3 +45,4 @@ theorem refinementsCofiltered (B : Type u) [CommRing B] [IsDomain B] :
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

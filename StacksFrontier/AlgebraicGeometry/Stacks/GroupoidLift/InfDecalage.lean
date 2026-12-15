@@ -23,6 +23,7 @@ descent arrow, and the décalage maps are the flat base change along the face `0
 * `AlgebraicGeometry.Stack.GroupoidLift.NerveDatum.infDecalage`: the décalage.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -551,3 +552,4 @@ end NerveDatum
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

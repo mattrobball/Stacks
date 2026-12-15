@@ -85,6 +85,7 @@ presentation is local on a covering.
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
@@ -93,13 +94,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -116,7 +118,7 @@ abbrev IsFlatOverOpenOnCharts {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     AlgebraicGeometry.IsFlatOver
       (((BigFppfOver.toScheme B S hS).map d.g) ∣_
         chartOpenOfOpenSubspace B S hS V hV d.V).toLRSHom.toShHom
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ
         chartOpenOfOpenSubspace B S hS V hV d.V).ι).obj (chartModule B S hS hX F d.U))
 
 /-! ### Hypotheses over an open subspace, read on charts -/
@@ -128,17 +130,17 @@ monomorphism is: it is the base change of that composite along the monomorphism.
 theorem presheaf_etale_of_comp_mono {P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (m : P ⟶ Q)
     [Mono m] {Y : BigFppfOver B S hS} (g : yoneda.obj Y ⟶ P)
     (h : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf (g ≫ m)) :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf (g ≫ m)) :
     (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g :=
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
     (IsPullback.of_horiz_isIso_mono (fst := 𝟙 _) (snd := g) (f := g ≫ m) (g := m)
       ⟨Category.id_comp _⟩) h
 
 /-- A scheme property containing isomorphisms holds, on the presheaf level, for any isomorphism
 out of a representable presheaf. -/
-private theorem presheaf_inverseImage_of_isIso (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hP : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), IsIso g → P g) {T : BigFppfOver B S hS}
+private theorem presheaf_inverseImage_of_isIso (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    (hP : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), IsIso g → P g) {T : BigFppfOver B S hS}
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : yoneda.obj T ⟶ Q) [IsIso g] :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf g := by
   have hid := presheaf_id_of_iso B S hS (MorphismProperty.inverseImage P
@@ -162,7 +164,7 @@ theorem range_pointsMap_chartOpens_chartPreimageOpen_subset :
   rw [pointsMap_comp, Function.comp_apply,
     pointsMap_hom_eq_pointOfEtaleChart_chartSchemeMap (chartOpensHom B S hS X d.U _) y,
     ← pointOfEtaleChart_map_g]
-  have hmem : ∀ x : ((chartPreimageOpen f U d : (chartScheme d.U).Opens) : Scheme.{u}),
+  have hmem : ∀ x : ((chartPreimageOpen f U d : (chartScheme d.U).Opens) : AlgebraicGeometry.Scheme.{u}),
       (chartPreimageOpen f U d).ι x ∈ chartPreimageOpen f U d := fun x => x.property
   exact hmem _
 
@@ -175,7 +177,7 @@ theorem range_pointsMap_chartOpens_chartOpenOfOpenSubspace_subset :
   rw [pointsMap_hom_eq_pointOfEtaleChart_chartSchemeMap (chartOpensHom B S hS A d.V _) y]
   have hmem : ∀ x : ((chartOpenOfOpenSubspace B S hS U.val U.property
       d.V : (chartScheme d.V).Opens) :
-      Scheme.{u}), (chartOpenOfOpenSubspace B S hS U.val U.property d.V).ι x ∈
+      AlgebraicGeometry.Scheme.{u}), (chartOpenOfOpenSubspace B S hS U.val U.property d.V).ι x ∈
         chartOpenOfOpenSubspace B S hS U.val U.property d.V := fun x => x.property
   exact hmem _
 
@@ -245,7 +247,7 @@ noncomputable def chartPreimageOpenHom : chartOpenOver B S hS d.U (chartPreimage
       change (_ ∣_ _) ≫ (chartOpenOfOpenSubspace B S hS U.val U.property d.V).ι ≫
           B.inclusion.map d.V.obj.left.hom =
         (chartPreimageOpen f U d).ι ≫ B.inclusion.map d.U.obj.left.hom
-      rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+      rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
       exact congrArg ((chartPreimageOpen f U d).ι ≫ ·)
         (congrArg B.inclusion.map (Over.w d.g)))
 
@@ -255,7 +257,7 @@ theorem chartPreimageOpenHom_comp_chartOpenOverι :
     chartPreimageOpenHom f U d ≫
         chartOpenOverι B S hS d.V (chartOpenOfOpenSubspace B S hS U.val U.property d.V) =
       chartOpenOverι B S hS d.U (chartPreimageOpen f U d) ≫ d.g :=
-  (BigFppfOver.toScheme B S hS).map_injective (morphismRestrict_ι _ _)
+  (BigFppfOver.toScheme B S hS).map_injective (AlgebraicGeometry.morphismRestrict_ι _ _)
 
 /-- **The square of charts of `X ×_A U ⟶ U` cut out by `U` in a square of charts of `f`.** -/
 noncomputable def restrictOverChartDiagram :
@@ -284,20 +286,20 @@ noncomputable def restrictOverChartDiagram :
           d.comm.symm).trans (Category.assoc _ _ _).symm)))))
     exact h1.trans h2.symm
 
-variable (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
+variable (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
 
 include hFqc in
 /-- The restriction of `F` to the open of a chart of `X` over `U` is the restriction of
 `F|_{X ×_A U}` to the corresponding chart of `X ×_A U`. -/
 theorem nonempty_pullback_chartPreimageOpen_iso_restrictToChart :
-    Nonempty ((Scheme.Modules.pullback (chartPreimageOpen f U d).ι).obj
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (chartPreimageOpen f U d).ι).obj
         (chartModule B S hS X.property F d.U) ≅
       restrictToChart B S hS (restrictOver f U).property
         ((modulePullback B S hS (restrictOverι f U)).obj F) (restrictOverChart f U d)) := by
   obtain ⟨e1⟩ := nonempty_pullback_opens_restrictToChart B S hS X F hFqc d.U
     (chartPreimageOpen f U d)
-  exact ⟨e1 ≪≫ ((Scheme.Modules.pullbackCongr ((BigFppfOver.toScheme B S hS).map_id _) ≪≫
-      Scheme.Modules.pullbackId _).app _).symm ≪≫
+  exact ⟨e1 ≪≫ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr ((BigFppfOver.toScheme B S hS).map_id _) ≪≫
+      AlgebraicGeometry.Scheme.Modules.pullbackId _).app _).symm ≪≫
     chartRestrictionBaseChangeIso B S hS (restrictOverι f U) F hFqc
       ((chartOpens B S hS d.U).obj (chartPreimageOpen f U d)) (restrictOverChart f U d) (𝟙 _)
       (by simp only [restrictOverChart]; exact (pullback.lift_fst _ _ _).symm)⟩
@@ -305,7 +307,7 @@ theorem nonempty_pullback_chartPreimageOpen_iso_restrictToChart :
 include hFqc in
 /-- **Finite presentation of `F|_{X ×_A U}` gives finite presentation over `U` on charts.** -/
 theorem isFinitePresentationOverOpenOnCharts_of_isFinitePresentationOnSite
-    (hFU : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite) :
+    (hFU : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F))) :
     IsFinitePresentationOverOpenOnCharts B S hS X.property f.hom F U.val U.property := fun d => by
   obtain ⟨e⟩ := nonempty_pullback_chartPreimageOpen_iso_restrictToChart f U d F hFqc
   exact Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso e.symm
@@ -334,15 +336,15 @@ is of finite presentation and flat over `A'`. -/
 theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS}
     (hA : IsAffineSpace B S hS A.obj) (f : X ⟶ A) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
     (U : OpenSubspaces B S hS A.obj) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
       IsFlatteningBlowup f F U Z b := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   have hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj :=
     isAbsolutelyQuasiSeparated_of_isAffineSpace B S hS hZ hA
   obtain ⟨T, hTaff, ⟨eA⟩⟩ := hA
@@ -350,16 +352,16 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
   let e : yoneda.obj T ≅ A.obj := eA.symm
   -- an affine surjective étale chart `V` of `X`, and `T` as a chart of `A`
   obtain ⟨V₀, v, hv, hvsurj⟩ := exists_affine_isSurjective_etaleChart B S hS _ X.property hXqc
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj V₀)) := V₀.property
   let cV : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk v, hv⟩
   have hTet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf e.hom :=
-    presheaf_inverseImage_of_isIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf e.hom :=
+    presheaf_inverseImage_of_isIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun g _ => inferInstanceAs (AlgebraicGeometry.Etale g)) _
   have hTsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf e.hom :=
-    presheaf_inverseImage_of_isIso (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf e.hom :=
+    presheaf_inverseImage_of_isIso (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun g _ => inferInstanceAs (AlgebraicGeometry.Surjective g)) _
   let cWA : SmallEtale B S hS A.obj := ⟨CostructuredArrow.mk e.hom, hTet⟩
   let p : (BigAffineFppf.inclusion B S hS).obj V₀ ⟶ T :=
@@ -392,7 +394,7 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
   have hGfp := isFinitePresentationOverOpenOnCharts_of_isFinitePresentationOnSite f U F hFqc
     hFUfp d₀
   have hGflat := isFlatOverOpenOnCharts_of_isFlatOver f U F hFqc hFUflat d₀
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) :=
     locallyOfFinitePresentation_chartDiagram B S hS hf d₀
   have := hGqc
   have := hGft
@@ -461,7 +463,7 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
       IsPullback.of_vert_isIso ⟨by rw [Category.comp_id]; exact he''.symm⟩
     have h := hsq1.paste_vert (IsPullback.of_hasPullback e.hom b.hom)
     rwa [Category.id_comp] at h
-  have hT : B.Contains (pullback ((BigFppfOver.toScheme B S hS).map p)
+  have hT : B.Contains (Limits.pullback ((BigFppfOver.toScheme B S hS).map p)
       ((BigFppfOver.toScheme B S hS).map b₀)) :=
     Scheme.size_pullback_lt _ _ ((BigAffineFppf.inclusion B S hS).obj V₀).left.property
       (blowUpObj T I).left.property
@@ -481,7 +483,7 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
   have hOqc : IsQuasiCompact B S hS
       (openComplement B S hS (exceptionalPreimage B S hS f b (Z.val.preimage b.hom))).ι := by
     rw [← openComplement_preimage]
-    exact isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage _ _) hOE
+    exact isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage _ _) hOE
   have hK := (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS _
     (strictTransformPullback B S hS f b).property _).mp
     (isQuasicoherentOnSite_supportedSectionsSubmodule B S hS
@@ -532,10 +534,10 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
         AlgebraicGeometry.blowUpToBase I ⁻¹' I.support := by
       change ((I.comap (AlgebraicGeometry.blowUpToBase I)).support :
         Set (AlgebraicGeometry.blowUp I)) = _
-      rw [Scheme.IdealSheafData.support_comap]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
       rfl
     refine (Set.ext_iff.mp hsupp _).trans (Iff.of_eq (congrArg (· ∈ I.support) ?_))
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
   obtain ⟨ι⟩ := nonempty_strictTransformSheaf_iso_restrictToChart (f := f) (b := b) (cV := cV)
     (cW := e.hom) (cW' := cW') (p := p) (b₀ := b₀) hT hp hbW hsq (Z.val.preimage b.hom) F
@@ -545,7 +547,7 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
     (strictTransformPullback B S hS f b).property _).mp
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (strictTransformPullbackToSource B S hS f b) _ hFqc)
-  have hHqc : (strictTransformSheaf B S hS f b (Z.val.preimage b.hom) F).IsQuasicoherentOnSite :=
+  have hHqc : (SheafOfModules.IsQuasicoherentOnSite (strictTransformSheaf B S hS f b (Z.val.preimage b.hom) F)) :=
     isQuasicoherentOnSite_cokernel_of_cartesian _ hK hGcart
   -- the conclusions of Stacks 0815, along the structure morphism of the blowup object
   have hb₀ : (BigFppfOver.toScheme B S hS).map b₀ = AlgebraicGeometry.blowUpToBase I := rfl
@@ -567,13 +569,13 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
         cT hTcov Y)
     rintro Y' g ⟨i, hi⟩
     exact ⟨PUnit.unit, hi⟩
-  refine ⟨SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _ (h := hfp), ?_⟩
+  refine ⟨Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _ (h := hfp), ?_⟩
   -- flatness, read on the chart diagram `V ×_T T' ⟶ T'`
   have : IsIso cW' :=
     IsIso.comp_isIso' (Iso.isIso_hom e') (pullback_snd_iso_of_left_iso e.hom b.hom)
   have hEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf cW' :=
-    presheaf_inverseImage_of_isIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf cW' :=
+    presheaf_inverseImage_of_isIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun g _ => inferInstanceAs (AlgebraicGeometry.Etale g)) _
   let d₁ : ChartDiagram B S hS _ A'.obj (strictTransformPullbackToBlowUp B S hS f b).hom :=
     { U := cT
@@ -588,3 +590,4 @@ theorem exists_isFlatteningBlowup_of_isAffineSpace {A X : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

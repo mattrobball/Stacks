@@ -49,10 +49,11 @@ the residue field of the image point.
 * [Stacks Project, Tag 03BL](https://stacks.math.columbia.edu/tag/03BL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Stacks.Groupoids Stacks.Morphisms
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory Stacks.Groupoids Stacks.Morphisms
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -454,3 +455,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

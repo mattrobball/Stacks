@@ -57,15 +57,17 @@ The size estimates are the ones collected in `StacksFrontier.AlgebraicGeometry.S
 * [Stacks Project, Tag 021A](https://stacks.math.columbia.edu/tag/021A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
-open MvPolynomial TopologicalSpace PrimeSpectrum Cardinal
+open MvPolynomial TopologicalSpace _root_.PrimeSpectrum _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism to the spectrum of a field has compact source as soon as its base change to the
 affine space indexed by an affine cover of that source is a closed map: the complement of the
@@ -73,18 +75,18 @@ union, over the index set, of the intersection of a coordinate basic open with t
 corresponding cover member is closed, and its image misses a suitable point, which forces
 finitely many cover members to suffice. -/
 private theorem compactSpace_of_affineCoverPolynomial_closed
-    {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
+    {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
     (hclosed : IsClosedMap
-      (pullback.snd f (Spec.map (CommRingCat.ofHom
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MvPolynomial.C : K →+* MvPolynomial X.directedAffineCover.I₀ K))))) :
     CompactSpace X := by
   classical
   let 𝒰 : X.OpenCover := X.directedAffineCover
-  have (i : 𝒰.I₀) : IsAffine (𝒰.X i) := i.property
-  have (i : 𝒰.I₀) : CompactSpace (𝒰.X i) := Scheme.compactSpace_of_isAffine _
+  have (i : 𝒰.I₀) : AlgebraicGeometry.IsAffine (𝒰.X i) := i.property
+  have (i : 𝒰.I₀) : CompactSpace (𝒰.X i) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   let U (i : 𝒰.I₀) : X.Opens := (𝒰.f i).opensRange
-  let T : Scheme := Spec (.of <| MvPolynomial 𝒰.I₀ K)
-  let q : T ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom MvPolynomial.C)
+  let T : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of <| MvPolynomial 𝒰.I₀ K)
+  let q : T ⟶ AlgebraicGeometry.Spec (.of K) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C)
   let Ti (i : 𝒰.I₀) : T.Opens := basicOpen (MvPolynomial.X i)
   let fT : pullback f q ⟶ T := pullback.snd f q
   let p : pullback f q ⟶ X := pullback.fst f q
@@ -96,7 +98,7 @@ private theorem compactSpace_of_affineCoverPolynomial_closed
       (p.continuous.isOpen_preimage _ (U i).is_open')
   let Zc : T.Opens := ⟨(fT '' Z)ᶜ, (hclosed _ hZ).isOpen_compl⟩
   let ψ : MvPolynomial 𝒰.I₀ K →ₐ[K] K := MvPolynomial.aeval (fun _ ↦ 1)
-  let t : T := Spec.map (CommRingCat.ofHom ψ.toRingHom) default
+  let t : T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) default
   have ht (i : 𝒰.I₀) : t ∈ Ti i := show ψ (.X i) ≠ 0 by simp [ψ]
   have htZc : t ∈ Zc := by
     rintro ⟨z, hz, hzt⟩
@@ -114,7 +116,7 @@ private theorem compactSpace_of_affineCoverPolynomial_closed
   let σ : Finset 𝒰.I₀ := MvPolynomial.vars g
   let φ : MvPolynomial 𝒰.I₀ K →+* MvPolynomial 𝒰.I₀ K :=
     (MvPolynomial.aeval fun i : 𝒰.I₀ ↦ if i ∈ σ then MvPolynomial.X i else 0).toRingHom
-  let t' : T := Spec.map (CommRingCat.ofHom φ) t
+  let t' : T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) t
   have ht'g : t' ∈ PrimeSpectrum.basicOpen g :=
     show φ g ∉ t.asIdeal from
       (show φ g = g from aeval_ite_mem_eq_self g subset_rfl).symm ▸ htU'
@@ -125,7 +127,7 @@ private theorem compactSpace_of_affineCoverPolynomial_closed
   contrapose! h
   obtain ⟨x, hx⟩ := h
   obtain ⟨z, rfl, hzr⟩ :=
-    Scheme.Pullback.exists_preimage_pullback x t' (Subsingleton.elim (f x) (q t'))
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x t' (Subsingleton.elim (f x) (q t'))
   suffices ∀ i, t' ∉ Ti i ∨ p z ∉ U i from ⟨z, by simpa [Z, p, fT, hzr]⟩
   refine fun i ↦ not_and_or.mp fun ⟨hi₁, hi₂⟩ ↦ ?_
   have hi₁ : t ∈ (Ti i).comap ⟨_, continuous_comap φ⟩ := hi₁
@@ -144,12 +146,12 @@ site, so that a closedness condition quantified inside the site applies to it. I
 by `AlgebraicGeometry.universallyClosed_of_bounded_closed_baseChanges` below, for schemes, and
 by `AlgebraicGeometry.Space.isQuasiCompact_of_universallyClosed`, for algebraic spaces. -/
 theorem affineCoverPolynomial_size_lt (B : BigFppfSite.{u})
-    {X : Scheme.{u}} (hX : X.size < B.cutoff)
-    (K : Type u) [CommRing K] (hK : (Spec (.of K)).size < B.cutoff) :
-    (Spec (.of (MvPolynomial X.directedAffineCover.I₀ K))).size < B.cutoff := by
-  let A : ULift.{u} WalkingPair → Scheme.{u} := fun i => i.down.casesOn X (Spec (.of K))
-  let Wsum : Scheme := ∐ A
-  have hWsum : Wsum.size < B.cutoff := by
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : (AlgebraicGeometry.Scheme.size X) < B.cutoff)
+    (K : Type u) [CommRing K] (hK : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of K))) < B.cutoff) :
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (MvPolynomial X.directedAffineCover.I₀ K)))) < B.cutoff := by
+  let A : ULift.{u} WalkingPair → AlgebraicGeometry.Scheme.{u} := fun i => i.down.casesOn X (AlgebraicGeometry.Spec (.of K))
+  let Wsum : AlgebraicGeometry.Scheme := ∐ A
+  have hWsum : (AlgebraicGeometry.Scheme.size Wsum) < B.cutoff := by
     apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       (ι := ULift.{u} WalkingPair) (Y := A) (by simp)
     intro b
@@ -157,25 +159,25 @@ theorem affineCoverPolynomial_size_lt (B : BigFppfSite.{u})
     cases b with
     | left => simpa [A] using hX
     | right => simpa [A] using hK
-  let W : Scheme := X ⨿ Spec (.of K)
-  have hW : W.size < B.cutoff := by
-    rwa [Scheme.size_congr (coprodIsoSigma X (Spec (.of K)))]
-  have hXW : X.size ≤ W.size :=
+  let W : AlgebraicGeometry.Scheme := X ⨿ AlgebraicGeometry.Spec (.of K)
+  have hW : (AlgebraicGeometry.Scheme.size W) < B.cutoff := by
+    rwa [Scheme.size_congr (AlgebraicGeometry.coprodIsoSigma X (AlgebraicGeometry.Spec (.of K)))]
+  have hXW : (AlgebraicGeometry.Scheme.size X) ≤ (AlgebraicGeometry.Scheme.size W) :=
     Scheme.size_le_of_mono_locallyOfFinitePresentation (coprod.inl : X ⟶ W)
-  have hKW : (Spec (.of K)).size ≤ W.size :=
-    Scheme.size_le_of_mono_locallyOfFinitePresentation (coprod.inr : Spec (.of K) ⟶ W)
-  have hKcard : Cardinal.mk K ≤ W.size := by
+  have hKW : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of K))) ≤ (AlgebraicGeometry.Scheme.size W) :=
+    Scheme.size_le_of_mono_locallyOfFinitePresentation (coprod.inr : AlgebraicGeometry.Spec (.of K) ⟶ W)
+  have hKcard : Cardinal.mk K ≤ (AlgebraicGeometry.Scheme.size W) := by
     rw [Scheme.size_Spec] at hKW
     exact (le_max_right _ _).trans hKW
-  have hIcard : Cardinal.mk X.directedAffineCover.I₀ ≤ W.size :=
-    X.mk_affineOpens_le_size.trans hXW
-  have hpoly : Cardinal.mk (MvPolynomial X.directedAffineCover.I₀ K) ≤ W.size ^ ℵ₀ := by
+  have hIcard : Cardinal.mk X.directedAffineCover.I₀ ≤ (AlgebraicGeometry.Scheme.size W) :=
+    (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X).trans hXW
+  have hpoly : Cardinal.mk (MvPolynomial X.directedAffineCover.I₀ K) ≤ (AlgebraicGeometry.Scheme.size W) ^ ℵ₀ := by
     calc
       Cardinal.mk (MvPolynomial X.directedAffineCover.I₀ K) ≤
           Cardinal.mk K ⊔ Cardinal.mk X.directedAffineCover.I₀ ⊔ ℵ₀ :=
             MvPolynomial.cardinalMk_le_max
-      _ ≤ W.size := sup_le (sup_le hKcard hIcard) W.aleph0_le_size
-      _ ≤ W.size ^ ℵ₀ := Cardinal.self_le_power _ one_le_aleph0
+      _ ≤ (AlgebraicGeometry.Scheme.size W) := sup_le (sup_le hKcard hIcard) (AlgebraicGeometry.Scheme.aleph0_le_size W)
+      _ ≤ (AlgebraicGeometry.Scheme.size W) ^ ℵ₀ := Cardinal.self_le_power _ one_le_aleph0
   exact Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (CommRingCat.of (MvPolynomial X.directedAffineCover.I₀ K)) hW hpoly
 
@@ -184,21 +186,21 @@ product of that scheme with the spectrum of a polynomial ring over `ℤ` in `n` 
 is of finite type over `Spec ℤ`, and the cutoff is a strong prelimit closed under fibre
 products. -/
 theorem BigFppfSite.contains_affineSpace (B : BigFppfSite.{u})
-    {X : Scheme.{u}} (hX : B.Contains X) (n : ℕ) :
-    B.Contains (AffineSpace (ULift.{u} (Fin n)) X) := by
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (n : ℕ) :
+    B.Contains (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) X) := by
   let R : Type u := ULift ℤ
   let A : Type u := MvPolynomial (ULift.{u} (Fin n)) R
-  have hR : (Spec (.of R)).size < B.cutoff := by
+  have hR : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) < B.cutoff := by
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
-  have hA : (Spec (.of A)).size < B.cutoff :=
+  have hA : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) < B.cutoff :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R A hR
-  change (pullback (terminal.from X) (terminal.from (Spec (.of A)))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (pullback (terminal.from X) (terminal.from (AlgebraicGeometry.Spec (.of A))))) < B.cutoff
   exact Scheme.size_pullback_lt _ _ hX hA
 
 /-- If the base change of `f` along `g` is a closed map, so is the second projection of any
 pullback square on `f` and `g`. -/
-private theorem isClosedMap_of_isPullback {X Y Z P : Scheme.{u}} {f : X ⟶ Y} {g : Z ⟶ Y}
+private theorem isClosedMap_of_isPullback {X Y Z P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Z ⟶ Y}
     {a : P ⟶ X} {b : P ⟶ Z} (sq : IsPullback a b f g)
     (h : IsClosedMap (pullback.snd f g)) : IsClosedMap b := by
   rw [← sq.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback f g)]
@@ -212,10 +214,10 @@ schemes.
 This is what makes a point-set closedness condition quantified over algebraic spaces over `S`,
 as in **Stacks 03HI**, strong enough to give Mathlib's `UniversallyClosed`. -/
 theorem universallyClosed_of_bounded_closed_baseChanges
-    (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : B.Contains X) (hY : B.Contains Y)
-    (hclosed : ∀ (Z : Scheme.{u}) (_ : B.Contains Z) (g : Z ⟶ Y),
-      IsClosedMap (pullback.snd f g)) : UniversallyClosed f := by
+    (hclosed : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains Z) (g : Z ⟶ Y),
+      IsClosedMap (pullback.snd f g)) : AlgebraicGeometry.UniversallyClosed f := by
   classical
   have hclosedF : IsClosedMap f :=
     isClosedMap_of_isPullback (IsPullback.of_horiz_isIso (by simp) : IsPullback (𝟙 X) f f (𝟙 Y))
@@ -224,32 +226,33 @@ theorem universallyClosed_of_bounded_closed_baseChanges
     let K := Y.residueField y
     let fy := Y.fromSpecResidueField y
     let F := pullback f fy
-    have hK : B.Contains (Spec (.of K)) := (Scheme.size_le_of_mono_quasiCompact fy).trans_lt hY
+    have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := (Scheme.size_le_of_mono_quasiCompact fy).trans_lt hY
     have hF : B.Contains F := Scheme.size_pullback_lt f fy hX hK
-    let q : Spec (.of (MvPolynomial F.directedAffineCover.I₀ K)) ⟶ Spec (.of K) :=
-      Spec.map (CommRingCat.ofHom (MvPolynomial.C : K →+* MvPolynomial F.directedAffineCover.I₀ K))
-    have hq : B.Contains (Spec (.of (MvPolynomial F.directedAffineCover.I₀ K))) :=
+    let q : AlgebraicGeometry.Spec (.of (MvPolynomial F.directedAffineCover.I₀ K)) ⟶ AlgebraicGeometry.Spec (.of K) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C : K →+* MvPolynomial F.directedAffineCover.I₀ K))
+    have hq : B.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial F.directedAffineCover.I₀ K))) :=
       affineCoverPolynomial_size_lt B hF K hK
     have hclosedPoly : IsClosedMap (pullback.snd (pullback.snd f fy) q) := by
       exact isClosedMap_of_isPullback ((IsPullback.of_hasPullback _ q).paste_horiz
         (IsPullback.of_hasPullback f fy)) (hclosed _ hq (q ≫ fy))
     have : CompactSpace F :=
       compactSpace_of_affineCoverPolynomial_closed (pullback.snd f fy) hclosedPoly
-    rw [← Scheme.range_fromSpecResidueField, ← Scheme.Pullback.range_fst]
-    exact isCompact_range (Scheme.Hom.continuous (pullback.fst f fy))
+    rw [← AlgebraicGeometry.Scheme.range_fromSpecResidueField, ← AlgebraicGeometry.Scheme.Pullback.range_fst]
+    exact isCompact_range (AlgebraicGeometry.Scheme.Hom.continuous (pullback.fst f fy))
   have hproper : IsProperMap (f : X → Y) :=
     (isProperMap_iff_isClosedMap_and_compact_fibers).2
       ⟨f.continuous, hclosedF, hcompactFiber⟩
-  have : QuasiCompact f := ⟨fun _ _ hK => hproper.isCompact_preimage hK⟩
-  have htest : ∀ n : ℕ, IsClosedMap (AffineSpace.map (ULift.{u} (Fin n)) f) := by
+  have : AlgebraicGeometry.QuasiCompact f := ⟨fun _ _ hK => hproper.isCompact_preimage hK⟩
+  have htest : ∀ n : ℕ, IsClosedMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f) := by
     intro n
-    let Z := AffineSpace (ULift.{u} (Fin n)) Y
-    let proj : Z ⟶ Y := AffineSpace (ULift.{u} (Fin n)) Y ↘ Y
+    let Z := AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y
+    let proj : Z ⟶ Y := AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y
     have hZ : B.Contains Z := B.contains_affineSpace hY n
-    exact isClosedMap_of_isPullback (AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) f).flip
+    exact isClosedMap_of_isPullback (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) f).flip
       (hclosed Z hZ proj)
   exact ((universallyClosed_tfae f).out 3 1).mp htest
 
 end AlgebraicGeometry
 
 end
+end Stacks

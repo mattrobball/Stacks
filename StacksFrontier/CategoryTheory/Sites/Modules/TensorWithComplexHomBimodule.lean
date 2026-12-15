@@ -40,7 +40,8 @@ categories `Φ : Mod^dg_(A, d) ⥤ Mod^dg_(B, d)`, and `Φ(A) = Hom(L, A ⊗_A K
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 universe u v w t s
 
@@ -338,3 +339,4 @@ def complexHomBimoduleIsoRegular (K L : CochainComplex (ModO.{u, v, w, t} X) ℤ
     exact rep_map_regularPure_comp_inv.{u, v, w, t, s} X R K L
 
 end AlgebraicGeometry.RingedSite
+end Stacks

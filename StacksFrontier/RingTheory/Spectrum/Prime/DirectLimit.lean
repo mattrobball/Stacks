@@ -28,11 +28,13 @@ from a single stage, and an equation in the colimit between elements of a stage 
 some later stage.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {A : Type u} [CommRing A] {ι : Type u} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
   (G : ι → Type u) [∀ i, CommRing (G i)] [∀ i, Algebra A (G i)]
@@ -92,13 +94,13 @@ include hf hof in
 /-- The image of the spectrum of a directed colimit of `A`-algebras is the intersection of the
 images of the spectra of the stages. -/
 theorem range_comap_algebraMap_directLimit :
-    Set.range (comap (algebraMap A (Ring.DirectLimit G fun i j h ↦ f i j h))) =
-      ⋂ i, Set.range (comap (algebraMap A (G i))) := by
+    Set.range (PrimeSpectrum.comap (algebraMap A (Ring.DirectLimit G fun i j h ↦ f i j h))) =
+      ⋂ i, Set.range (PrimeSpectrum.comap (algebraMap A (G i))) := by
   refine Set.Subset.antisymm (Set.subset_iInter fun i ↦ ?_) fun p hp ↦ ?_
-  · rw [← hof i, comap_comp]
+  · rw [← hof i, PrimeSpectrum.comap_comp]
     exact Set.range_comp_subset_range _ _
   · rw [Set.mem_iInter] at hp
-    rw [mem_range_comap_iff]
+    rw [PrimeSpectrum.mem_range_comap_iff]
     refine le_antisymm (fun a ha ↦ ?_) Ideal.le_comap_map
     obtain ⟨i, y, hy, hm⟩ := exists_of_mem_map_directLimit G f hf hof p.asIdeal ha
     have hzero : Ring.DirectLimit.of G (fun i j h ↦ f i j h) i
@@ -112,10 +114,11 @@ theorem range_comap_algebraMap_directLimit :
       rw [← congrArg (fun g : A →+* _ ↦ g a) (hf i j hij)]
       simpa only [RingHom.coe_comp, Function.comp_apply, hval] using
         map_le_map_of_le G f hf p.asIdeal hij (Ideal.mem_map_of_mem _ hm)
-    exact ((mem_range_comap_iff _).mp (hp j)).le hmem
+    exact ((PrimeSpectrum.mem_range_comap_iff _).mp (hp j)).le hmem
 
 end
 
 end PrimeSpectrum
 
 end
+end Stacks

@@ -32,17 +32,19 @@ functor and its compatibility with the simplicial degrees.
 * [Stacks Project, Tag 0D96](https://stacks.math.columbia.edu/tag/0D96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Pseudofunctor (CoGrothendieck)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Pseudofunctor (CoGrothendieck)
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 open EtaleComponent
@@ -64,7 +66,7 @@ abbrev etaleToSlice (n : SimplexCategory) : EtaleComponent A n ⥤ Over (A.left.
 
 /-- Two morphisms of the total category with objects `V/U_n` agree as soon as their simplex maps
 and their underlying morphisms of algebraic spaces do. -/
-theorem slicesHom_ext {X Y : Grothendieck (SimplicialOver.slices A.left)} (f g : X ⟶ Y)
+theorem slicesHom_ext {X Y : Grothendieck (CategoryTheory.SimplicialOver.slices A.left)} (f g : X ⟶ Y)
     (hb : f.base = g.base) (hf : f.fiber.left = g.fiber.left) : f = g := by
   obtain ⟨fb, ff⟩ := f
   obtain ⟨gb, gf⟩ := g
@@ -76,7 +78,7 @@ theorem slicesHom_ext {X Y : Grothendieck (SimplicialOver.slices A.left)} (f g :
 /-- In the total category with objects `V/U_n`, the underlying morphism of a composite is the
 composite of the underlying morphisms. -/
 @[simp]
-theorem slicesHom_comp_fiber_left {X Y Z : Grothendieck (SimplicialOver.slices A.left)}
+theorem slicesHom_comp_fiber_left {X Y Z : Grothendieck (CategoryTheory.SimplicialOver.slices A.left)}
     (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).fiber.left = f.fiber.left ≫ g.fiber.left := by
   rw [Grothendieck.comp_fiber, Over.comp_left, Over.comp_left, Over.eqToHom_left]
   simp
@@ -84,7 +86,7 @@ theorem slicesHom_comp_fiber_left {X Y Z : Grothendieck (SimplicialOver.slices A
 /-- In the total category with objects `V/U_n`, the underlying morphism of an identity is the
 identity. -/
 @[simp]
-theorem slicesHom_id_fiber_left (X : Grothendieck (SimplicialOver.slices A.left)) :
+theorem slicesHom_id_fiber_left (X : Grothendieck (CategoryTheory.SimplicialOver.slices A.left)) :
     (Grothendieck.Hom.fiber (𝟙 X)).left = 𝟙 _ := by
   rw [Grothendieck.id_fiber, Over.eqToHom_left]
   simp
@@ -111,7 +113,7 @@ theorem etaleTotalHomLeft_id (X : CoGrothendieck (etaleSimplicialSite A).totalPs
   refine (congrArg (fun t ↦ _ ≫ t) (comparison_id' x)).trans ?_
   refine (congrArg (· ≫ _) ((congrArg (fun t ↦ Over.Hom.left (InducedCategory.Hom.hom
     (InducedCategory.Hom.hom t)))
-    (SimplicialSite.Morphism.totalPseudofunctor_mapId_inv_app (etaleSimplicialSite A) (op n)
+    (CategoryTheory.SimplicialSite.Morphism.totalPseudofunctor_mapId_inv_app (etaleSimplicialSite A) (op n)
       x)).trans (etaleComponent_eqToHom_left _))).trans ?_
   exact (eqToHom_trans _ _).trans (eqToHom_refl _ _)
 
@@ -123,7 +125,7 @@ theorem etaleTotalPseudofunctor_mapComp_inv_left {l m n : SimplexCategory} (ψ :
         φ.op.op.toLoc).inv.toNatTrans.app z).hom.hom.left =
       eqToHom (congrArg (fun x : Index A n ↦ (realize x).obj.left)
         (Index.push_comp ψ φ z).symm) := by
-  simp only [SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapComp, eqToIso.inv,
+  simp only [CategoryTheory.SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapComp, eqToIso.inv,
     Cat.Hom₂.eqToHom_toNatTrans, eqToHom_app]
   exact etaleComponent_eqToHom_left (A := A) _
 
@@ -141,7 +143,7 @@ the underlying morphisms. -/
 theorem etaleTotalHomLeft_comp {X Y Z : CoGrothendieck (etaleSimplicialSite A).totalPseudofunctor}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
     etaleTotalHomLeft A (f ≫ g) = etaleTotalHomLeft A f ≫ etaleTotalHomLeft A g := by
-  change (f.fiber.hom.hom.left ≫ ((transition f.base.unop).map g.fiber).hom.hom.left ≫
+  change (f.fiber.hom.hom.left ≫ ((Space.EtaleComponent.transition f.base.unop).map g.fiber).hom.hom.left ≫
       (((etaleSimplicialSite A).totalPseudofunctor.mapComp g.base.unop.op.op.toLoc
         f.base.unop.op.op.toLoc).inv.toNatTrans.app Z.fiber).hom.hom.left) ≫
       comparison (g.base.unop ≫ f.base.unop) Z.fiber =
@@ -184,7 +186,7 @@ theorem etaleTotalHomLeft_ι_map {n : SimplexCategory} {x y : EtaleComponent A n
 total category with objects `V/U_n` is that morphism. -/
 theorem slices_ι_map_fiber_left {n : SimplexCategoryᵒᵖ} {V W : Over (A.left.obj n)}
     (f : V ⟶ W) :
-    ((Grothendieck.ι (SimplicialOver.slices A.left) n).map f).fiber.left = f.left := by
+    ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) n).map f).fiber.left = f.left := by
   rw [Grothendieck.ι_map, Over.comp_left, Over.eqToHom_left]
   simp only [eqToHom_refl, Category.id_comp]
   rfl
@@ -194,7 +196,7 @@ of `U_étale` goes to its underlying morphism `V ⟶ W` of algebraic spaces, whi
 `U(φ) : U_n ⟶ U_m`. -/
 def etaleToSlicesTotal :
     CoGrothendieck (etaleSimplicialSite A).totalPseudofunctor ⥤
-      Grothendieck (SimplicialOver.slices A.left) where
+      Grothendieck (CategoryTheory.SimplicialOver.slices A.left) where
   obj X := ⟨X.base, (realize X.fiber).obj⟩
   map f := ⟨f.base, Over.homMk (etaleTotalHomLeft A f) (etaleTotalHomLeft_w A f)⟩
   map_id X := slicesHom_ext A _ _ rfl ((etaleTotalHomLeft_id A X).trans
@@ -222,18 +224,18 @@ underlying morphism in the component of degree `n` of `(Spaces/U)_total`. -/
 theorem etaleToSlicesTotal_map_ι {n : SimplexCategory} {x y : EtaleComponent A n} (f : x ⟶ y) :
     (etaleToSlicesTotal A).map
         ((CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n)).map f) =
-      (Grothendieck.ι (SimplicialOver.slices A.left) (op n)).map ((etaleToSlice A n).map f) :=
+      (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).map ((etaleToSlice A n).map f) :=
   slicesHom_ext A _ _ rfl ((etaleTotalHomLeft_ι_map A f).trans
     (slices_ι_map_fiber_left A ((etaleToSlice A n).map f)).symm)
 
 /-- The square of component inclusions commutes on the nose: both composites send an object `V`
 of the component of degree `n` to `V/U_n`. -/
 theorem etaleToSlice_comp_ι (n : SimplexCategory) :
-    etaleToSlice A n ⋙ Grothendieck.ι (SimplicialOver.slices A.left) (op n) =
+    etaleToSlice A n ⋙ Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n) =
       CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n) ⋙
         etaleToSlicesTotal A :=
   CategoryTheory.Functor.ext (fun _ ↦ rfl) fun x y f ↦ by
-    change (Grothendieck.ι (SimplicialOver.slices A.left) (op n)).map ((etaleToSlice A n).map f) =
+    change (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).map ((etaleToSlice A n).map f) =
       𝟙 _ ≫ (etaleToSlicesTotal A).map
         ((CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n)).map f) ≫ 𝟙 _
     rw [Category.id_comp, Category.comp_id]
@@ -243,11 +245,11 @@ theorem etaleToSlice_comp_ι (n : SimplexCategory) :
 def etaleToSlicesSquare (n : SimplexCategory) :
     TwoSquare (etaleToSlice A n)
       (CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n))
-      (Grothendieck.ι (SimplicialOver.slices A.left) (op n)) (etaleToSlicesTotal A) :=
+      (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)) (etaleToSlicesTotal A) :=
   TwoSquare.mk _ _ _ _
     { app := fun _ ↦ 𝟙 _
       naturality := fun x y f ↦ by
-        change (Grothendieck.ι (SimplicialOver.slices A.left) (op n)).map
+        change (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).map
             ((etaleToSlice A n).map f) ≫ 𝟙 _ =
           𝟙 _ ≫ (etaleToSlicesTotal A).map
             ((CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n)).map f)
@@ -270,7 +272,7 @@ theorem etaleToSlicesSquare_factor_base {n : SimplexCategory} {W : Over (A.left.
     (a : W ⟶ (etaleToSlice A n).obj x)
     (b : (CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n)).obj x ⟶ Y) :
     CategoryTheory.Grothendieck.Hom.base
-        ((Grothendieck.ι (SimplicialOver.slices A.left) (op n)).map a ≫
+        ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).map a ≫
           (etaleToSlicesSquare A n).app x ≫ (etaleToSlicesTotal A).map b) = b.base := by
   rw [etaleToSlicesSquare_app]
   exact (Category.id_comp _).trans (Category.id_comp _)
@@ -281,16 +283,16 @@ theorem etaleToSlicesSquare_factor_left {n : SimplexCategory} {W : Over (A.left.
     (a : W ⟶ (etaleToSlice A n).obj x)
     (b : (CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n)).obj x ⟶ Y) :
     Over.Hom.left (CategoryTheory.Grothendieck.Hom.fiber
-      ((Grothendieck.ι (SimplicialOver.slices A.left) (op n)).map a ≫
+      ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).map a ≫
         (etaleToSlicesSquare A n).app x ≫ (etaleToSlicesTotal A).map b)) =
       a.left ≫ etaleTotalHomLeft A b := by
   rw [etaleToSlicesSquare_app]
   refine (slicesHom_comp_fiber_left A _ _).trans ?_
   refine (congrArg (· ≫ _) (slices_ι_map_fiber_left A a)).trans ?_
   have h1 := slicesHom_id_fiber_left A
-    ((etaleToSlice A n ⋙ Grothendieck.ι (SimplicialOver.slices A.left) (op n)).obj x)
+    ((etaleToSlice A n ⋙ Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).obj x)
   have h2 := slicesHom_comp_fiber_left A
-    (𝟙 ((etaleToSlice A n ⋙ Grothendieck.ι (SimplicialOver.slices A.left) (op n)).obj x))
+    (𝟙 ((etaleToSlice A n ⋙ Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).obj x))
     ((etaleToSlicesTotal A).map b)
   exact congrArg (fun t ↦ a.left ≫ t) (h2.trans ((congrArg (· ≫ _) h1).trans
     (Category.id_comp _)))
@@ -313,7 +315,7 @@ instance guitartExact_etaleToSlicesSquare (n : SimplexCategory) :
   let bP : (CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n)).obj x₁ ⟶ Y :=
     ⟨g.base, 𝟙 _⟩
   have h3 : etaleTotalHomLeft A bP = comparison g.base.unop Y.fiber := Category.id_comp _
-  have comm : (Grothendieck.ι (SimplicialOver.slices A.left) (op n)).map aP ≫
+  have comm : (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).map aP ≫
       (etaleToSlicesSquare A n).app x₁ ≫ (etaleToSlicesTotal A).map bP = g :=
     slicesHom_ext A _ _ (etaleToSlicesSquare_factor_base A aP bP)
       ((etaleToSlicesSquare_factor_left A aP bP).trans
@@ -352,3 +354,4 @@ end EtaleToSlices
 end AlgebraicGeometry.Space
 
 end
+end Stacks

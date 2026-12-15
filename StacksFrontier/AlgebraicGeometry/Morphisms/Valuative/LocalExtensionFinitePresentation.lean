@@ -46,15 +46,17 @@ already placed, on the finite-type case in the module named above.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 private lemma exists_germ_comp_of_finitePresentation
-    {X : Scheme.{u}} {x : X} {R A : CommRingCat.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}} {x : X} {R A : CommRingCat.{u}}
     (φ : A →+* X.presheaf.stalk x) (φRA : R →+* A) (φRX : R →+* Γ(X, ⊤))
     (hfp : φRA.FinitePresentation)
     (e : φ.comp φRA = (X.presheaf.germ ⊤ x trivial).hom.comp φRX) :
@@ -112,14 +114,14 @@ private lemma exists_germ_comp_of_finitePresentation
   exact ⟨i.unop.val, i.unop.property, ψ.hom, congrArg CommRingCat.Hom.hom hφ, hh⟩
 
 private lemma exists_lift_of_finitePresentation
-    {X : Scheme.{u}} {x : X} {R A : CommRingCat.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}} {x : X} {R A : CommRingCat.{u}}
     (φ : A →+* X.presheaf.stalk x) (φRA : R →+* A) (φRX : R →+* Γ(X, ⊤))
     (hfp : φRA.FinitePresentation)
     (e : φ.comp φRA = (X.presheaf.germ ⊤ x trivial).hom.comp φRX) :
     ∃ (V : X.Opens) (hxV : x ∈ V) (φ' : A →+* Γ(X, V)),
       φ = (X.presheaf.germ V x hxV).hom.comp φ' ∧
       (X.presheaf.map (homOfLE (show V ≤ ⊤ from le_top)).op).hom.comp φRX =
-        φ'.comp φRA ∧ IsAffineOpen V := by
+        φ'.comp φRA ∧ AlgebraicGeometry.IsAffineOpen V := by
   obtain ⟨V₀, hxV₀, ψ, h₁, h₂⟩ := exists_germ_comp_of_finitePresentation φ φRA φRX hfp e
   obtain ⟨_, ⟨V : X.Opens, hV, rfl⟩, hxV, iVV₀⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxV₀ V₀.is_open'
@@ -138,64 +140,64 @@ private lemma exists_lift_of_finitePresentation
       rw [← CommRingCat.hom_comp, ← X.presheaf.map_comp (homOfLE _).op (homOfLE iVV₀).op]; rfl
     rw [← hmapcomp, RingHom.comp_assoc, RingHom.comp_assoc, h₂]
 
-private lemma fromSpecStalk_comp_of_SpecMap_germ_eq {Y Z : Scheme.{u}} {V : Y.Opens}
-    (hV : IsAffineOpen V) {y : Y} (hyV : y ∈ V) {z : Z} {W : Z.Opens} (hzW : z ∈ W)
+private lemma fromSpecStalk_comp_of_SpecMap_germ_eq {Y Z : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {y : Y} (hyV : y ∈ V) {z : Z} {W : Z.Opens} (hzW : z ∈ W)
     (χ : Γ(Y, V) ⟶ Γ(Z, W)) (θ : Y.presheaf.stalk y ⟶ Z.presheaf.stalk z)
-    (hSpecRing : Spec.map θ ≫ Spec.map (Y.presheaf.germ V y hyV) =
-      Spec.map (Z.presheaf.germ W z hzW) ≫ Spec.map χ) :
-    Spec.map θ ≫ Y.fromSpecStalk y =
-      W.fromSpecStalkOfMem z hzW ≫ (W.toSpecΓ ≫ Spec.map χ ≫ hV.fromSpec) := by
+    (hSpecRing : AlgebraicGeometry.Spec.map θ ≫ AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hyV) =
+      AlgebraicGeometry.Spec.map (Z.presheaf.germ W z hzW) ≫ AlgebraicGeometry.Spec.map χ) :
+    AlgebraicGeometry.Spec.map θ ≫ Y.fromSpecStalk y =
+      W.fromSpecStalkOfMem z hzW ≫ (W.toSpecΓ ≫ AlgebraicGeometry.Spec.map χ ≫ hV.fromSpec) := by
   calc
-    _ = Spec.map θ ≫ hV.fromSpecStalk hyV := by
+    _ = AlgebraicGeometry.Spec.map θ ≫ hV.fromSpecStalk hyV := by
       rw [hV.fromSpecStalk_eq_fromSpecStalk]
-    _ = Spec.map θ ≫ Spec.map (Y.presheaf.germ V y hyV) ≫ hV.fromSpec := by
-      simp [IsAffineOpen.fromSpecStalk]
-    _ = Spec.map (Z.presheaf.germ W z hzW) ≫ Spec.map χ ≫ hV.fromSpec :=
+    _ = AlgebraicGeometry.Spec.map θ ≫ AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hyV) ≫ hV.fromSpec := by
+      simp [AlgebraicGeometry.IsAffineOpen.fromSpecStalk]
+    _ = AlgebraicGeometry.Spec.map (Z.presheaf.germ W z hzW) ≫ AlgebraicGeometry.Spec.map χ ≫ hV.fromSpec :=
       congrArg (· ≫ hV.fromSpec) hSpecRing
     _ = _ := by rw [← W.fromSpecStalkOfMem_toSpecΓ_assoc z hzW]
 
 /-- The germ at `x` over an open `U`, followed by the inverse of the stalk isomorphism of the open
 subscheme `U`, is the germ over `⊤` of `U` precomposed with the restriction along `U.ι`. -/
-lemma Scheme.Opens.germ_comp_stalkIso_inv_eq_appLE {X : Scheme.{u}} (U : X.Opens) {x : X}
+lemma Scheme.Opens.germ_comp_stalkIso_inv_eq_appLE {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) {x : X}
     (hx : x ∈ U) (eU : (⊤ : U.toScheme.Opens) ≤ U.ι ⁻¹ᵁ U) :
     X.presheaf.germ U x hx ≫ (U.stalkIso ⟨x, hx⟩).inv =
       U.ι.appLE U ⊤ eU ≫ U.toScheme.presheaf.germ ⊤ ⟨x, hx⟩ trivial := by
   calc
     _ = X.presheaf.germ U x hx ≫ U.ι.stalkMap ⟨x, hx⟩ := by rw [U.stalkIso_inv]
     _ = U.ι.app U ≫ U.toScheme.presheaf.germ (U.ι ⁻¹ᵁ U) ⟨x, hx⟩ hx := by
-      simpa using Scheme.Hom.germ_stalkMap U.ι U ⟨x, hx⟩ hx
+      simpa using AlgebraicGeometry.Scheme.Hom.germ_stalkMap U.ι U ⟨x, hx⟩ hx
     _ = _ := by
-      simpa only [Scheme.Hom.appLE, Category.assoc] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc] using
         (congrArg (U.ι.app U ≫ ·)
           (U.toScheme.presheaf.germ_res (homOfLE eU) ⟨x, hx⟩ trivial)).symm
 
 /-- For an open subscheme `U`, the stalk isomorphism intertwines `U.fromSpecStalk x ≫ U.ι` with
 `X.fromSpecStalk x`. -/
-lemma Scheme.Opens.SpecMap_stalkIso_hom_fromSpecStalk_ι {X : Scheme.{u}} (U : X.Opens) (x : U) :
-    Spec.map (U.stalkIso x).hom ≫ U.toScheme.fromSpecStalk x ≫ U.ι =
+lemma Scheme.Opens.SpecMap_stalkIso_hom_fromSpecStalk_ι {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : U) :
+    AlgebraicGeometry.Spec.map (U.stalkIso x).hom ≫ U.toScheme.fromSpecStalk x ≫ U.ι =
       X.fromSpecStalk (U.ι x) := by
   have hcomp : U.ι.stalkMap x ≫ (U.stalkIso x).hom = 𝟙 _ := by
     rw [← U.stalkIso_inv]
     exact (U.stalkIso x).inv_hom_id
-  have hcancel : Spec.map (U.stalkIso x).hom ≫ Spec.map (U.ι.stalkMap x) = 𝟙 _ := by
-    rw [← Spec.map_comp, hcomp]
+  have hcancel : AlgebraicGeometry.Spec.map (U.stalkIso x).hom ≫ AlgebraicGeometry.Spec.map (U.ι.stalkMap x) = 𝟙 _ := by
+    rw [← AlgebraicGeometry.Spec.map_comp, hcomp]
     simp
-  rw [← Scheme.SpecMap_stalkMap_fromSpecStalk (f := U.ι) (x := x), ← Category.assoc, hcancel]
+  rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk (f := U.ι) (x := x), ← Category.assoc, hcancel]
   simp
 
 /-- Over an affine base, a morphism `W ⟶ Y` built from a ring map `ψ : Γ(Y, V) ⟶ Γ(X, W)`
 compatible with the base is a morphism over the base. -/
-lemma toSpecΓ_SpecMap_fromSpec_comp_of_appLE_eq {S X Y : Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
-    {T : S.Opens} (hT : IsAffineOpen T) {V : Y.Opens} (hV : IsAffineOpen V) (hVT : V ≤ q ⁻¹ᵁ T)
-    {W : X.Opens} (hW : IsAffineOpen W) (hWT : W ≤ p ⁻¹ᵁ T) (ψ : Γ(Y, V) ⟶ Γ(X, W))
+lemma toSpecΓ_SpecMap_fromSpec_comp_of_appLE_eq {S X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
+    {T : S.Opens} (hT : AlgebraicGeometry.IsAffineOpen T) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVT : V ≤ q ⁻¹ᵁ T)
+    {W : X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hWT : W ≤ p ⁻¹ᵁ T) (ψ : Γ(Y, V) ⟶ Γ(X, W))
     (h : p.appLE T W hWT = q.appLE T V hVT ≫ ψ) :
-    W.toSpecΓ ≫ Spec.map ψ ≫ hV.fromSpec ≫ q = W.ι ≫ p := by
-  rw [← IsAffineOpen.SpecMap_appLE_fromSpec q hT hV hVT, ← Spec.map_comp_assoc, ← h,
-    IsAffineOpen.SpecMap_appLE_fromSpec p hT hW hWT, ← Category.assoc, hW.toSpecΓ_fromSpec]
+    W.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ ≫ hV.fromSpec ≫ q = W.ι ≫ p := by
+  rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec q hT hV hVT, ← AlgebraicGeometry.Spec.map_comp_assoc, ← h,
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec p hT hW hWT, ← Category.assoc, hW.toSpecΓ_fromSpec]
 
 /-- A map of stalks compatible over the base `S` matches the germs over an affine open `T` of `S`
 and an open `V ≤ pY ⁻¹ᵁ T`. -/
-lemma appLE_germ_comp_eq_app_germ {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S) {x : X} {y : Y}
+lemma appLE_germ_comp_eq_app_germ {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S) {x : X} {y : Y}
     (e : pX x = pY y) (φ : Y.presheaf.stalk y ⟶ X.presheaf.stalk x)
     (hφ : pY.stalkMap y ≫ φ =
       S.presheaf.stalkSpecializes (Inseparable.of_eq e).specializes ≫ pX.stalkMap x)
@@ -203,17 +205,17 @@ lemma appLE_germ_comp_eq_app_germ {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y �
     pY.appLE T V hVT ≫ Y.presheaf.germ V y hyV ≫ φ =
       pX.app T ≫ X.presheaf.germ (pX ⁻¹ᵁ T) x hxT := by
   have hyT : pY y ∈ T := hVT hyV
-  rw [Scheme.Hom.appLE, Category.assoc, Y.presheaf.germ_res_assoc]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc, Y.presheaf.germ_res_assoc]
   calc
     _ = S.presheaf.germ T (pY y) hyT ≫ pY.stalkMap y ≫ φ := by
-      simpa only [Category.assoc] using (Scheme.Hom.germ_stalkMap_assoc pY T y hyT φ).symm
+      simpa only [Category.assoc] using (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_assoc pY T y hyT φ).symm
     _ = _ := by
       rw [hφ, TopCat.Presheaf.germ_stalkSpecializes_assoc]
-      exact Scheme.Hom.germ_stalkMap pX T x hxT
+      exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap pX T x hxT
 
 /-- Composing with the inverse of the stalk isomorphism of `pX ⁻¹ᵁ T`, a map of stalks compatible
 over the base matches the germs over `V` and over the whole open subscheme `pX ⁻¹ᵁ T`. -/
-lemma appLE_germ_comp_stalkIso_inv_eq_appLE_germ {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+lemma appLE_germ_comp_stalkIso_inv_eq_appLE_germ {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     {x : X} {y : Y} (e : pX x = pY y) (φ : Y.presheaf.stalk y ⟶ X.presheaf.stalk x)
     (hφ : pY.stalkMap y ≫ φ =
       S.presheaf.stalkSpecializes (Inseparable.of_eq e).specializes ≫ pX.stalkMap x)
@@ -230,35 +232,35 @@ lemma appLE_germ_comp_stalkIso_inv_eq_appLE_germ {S X Y : Scheme.{u}} (pX : X �
         Scheme.Opens.germ_comp_stalkIso_inv_eq_appLE (pX ⁻¹ᵁ T) hxT (fun z _ ↦ z.property),
         ← Category.assoc]
       exact congrArg (· ≫ _)
-        (Scheme.Hom.appLE_comp_appLE (pX ⁻¹ᵁ T).ι pX T (pX ⁻¹ᵁ T) ⊤ le_rfl _)
+        (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE (pX ⁻¹ᵁ T).ι pX T (pX ⁻¹ᵁ T) ⊤ le_rfl _)
 
 /-- A factorisation of `Spec.map (φ ≫ (U.stalkIso x).inv) ≫ Y.fromSpecStalk y` through an open
 `W` of the open subscheme `U` transports to the image of `W` in `X`. -/
-lemma SpecMap_fromSpecStalk_eq_isoImage_inv_comp {X Y : Scheme.{u}} {U : X.Opens} {x : U}
+lemma SpecMap_fromSpecStalk_eq_isoImage_inv_comp {X Y : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} {x : U}
     {W : U.toScheme.Opens} (hxW : x ∈ W) (hxU : x.val ∈ U.ι ''ᵁ W) {y : Y}
     (φ : Y.presheaf.stalk y ⟶ X.presheaf.stalk x.val) (f : W.toScheme ⟶ Y)
-    (h : Spec.map (φ ≫ (U.stalkIso x).inv) ≫ Y.fromSpecStalk y =
+    (h : AlgebraicGeometry.Spec.map (φ ≫ (U.stalkIso x).inv) ≫ Y.fromSpecStalk y =
       W.fromSpecStalkOfMem x hxW ≫ f) :
-    Spec.map φ ≫ Y.fromSpecStalk y =
+    AlgebraicGeometry.Spec.map φ ≫ Y.fromSpecStalk y =
       (U.ι ''ᵁ W).fromSpecStalkOfMem x.val hxU ≫ (U.ι.isoImage W).inv ≫ f := by
-  have hfrom : Spec.map (U.stalkIso x).hom ≫ W.fromSpecStalkOfMem x hxW ≫
+  have hfrom : AlgebraicGeometry.Spec.map (U.stalkIso x).hom ≫ W.fromSpecStalkOfMem x hxW ≫
       (U.ι.isoImage W).hom = (U.ι ''ᵁ W).fromSpecStalkOfMem x.val hxU := by
     apply (cancel_mono (U.ι ''ᵁ W).ι).mp
     calc
-      _ = Spec.map (U.stalkIso x).hom ≫ W.fromSpecStalkOfMem x hxW ≫
+      _ = AlgebraicGeometry.Spec.map (U.stalkIso x).hom ≫ W.fromSpecStalkOfMem x hxW ≫
           ((U.ι.isoImage W).hom ≫ (U.ι ''ᵁ W).ι) := by simp [Category.assoc]
-      _ = Spec.map (U.stalkIso x).hom ≫ (W.fromSpecStalkOfMem x hxW ≫ W.ι) ≫ U.ι := by
-        rw [Scheme.Hom.isoImage_hom_ι, Category.assoc]
+      _ = AlgebraicGeometry.Spec.map (U.stalkIso x).hom ≫ (W.fromSpecStalkOfMem x hxW ≫ W.ι) ≫ U.ι := by
+        rw [AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι, Category.assoc]
       _ = X.fromSpecStalk x.val := by
-        rw [Scheme.Opens.fromSpecStalkOfMem_ι W x hxW]
+        rw [AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι W x hxW]
         exact Scheme.Opens.SpecMap_stalkIso_hom_fromSpecStalk_ι U x
-      _ = _ := (Scheme.Opens.fromSpecStalkOfMem_ι _ _ hxU).symm
-  have hspecMap : Spec.map φ =
-      Spec.map (U.stalkIso x).hom ≫ Spec.map (φ ≫ (U.stalkIso x).inv) := by
-    rw [← Spec.map_comp]
+      _ = _ := (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ hxU).symm
+  have hspecMap : AlgebraicGeometry.Spec.map φ =
+      AlgebraicGeometry.Spec.map (U.stalkIso x).hom ≫ AlgebraicGeometry.Spec.map (φ ≫ (U.stalkIso x).inv) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     simp
-  have hfrom' : Spec.map (U.stalkIso x).hom ≫ W.fromSpecStalkOfMem x hxW =
+  have hfrom' : AlgebraicGeometry.Spec.map (U.stalkIso x).hom ≫ W.fromSpecStalkOfMem x hxW =
       (U.ι ''ᵁ W).fromSpecStalkOfMem x.val hxU ≫ (U.ι.isoImage W).inv := by
     rw [← hfrom]
     simp
@@ -268,7 +270,7 @@ lemma SpecMap_fromSpecStalk_eq_isoImage_inv_comp {X Y : Scheme.{u}} {U : X.Opens
 local homomorphism of local rings is induced by a morphism on an open neighbourhood. -/
 @[stacks 0BX6 "local_extension", ega "I 6.5.1" "(ii)"]
 public lemma exists_open_morphism_inducing_localHom_of_locallyOfFinitePresentation
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     (s : S) (x : X) (y : Y) (hx : pX x = s) (hy : pY y = s)
     (phi : Y.presheaf.stalk y →+* X.presheaf.stalk x)
     (hphi : IsLocalHom phi)
@@ -277,8 +279,8 @@ public lemma exists_open_morphism_inducing_localHom_of_locallyOfFinitePresentati
           (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hy).symm).hom) =
       (pX.stalkMap x).hom.comp
         (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hx).symm).hom)
-    (hfin : LocallyOfFinitePresentation pY) :
-    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : Scheme.{u}) ⟶ Y)
+    (hfin : AlgebraicGeometry.LocallyOfFinitePresentation pY) :
+    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
       (_hf : f ≫ pY = U.ι ≫ pX)
       (hfy : f ⟨x, hxU⟩ = y),
       ((U.stalkIso ⟨x, hxU⟩).hom.hom.comp
@@ -290,7 +292,7 @@ public lemma exists_open_morphism_inducing_localHom_of_locallyOfFinitePresentati
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
   have hxT : pX x ∈ T := by rwa [hx]
   have hyT : pY y ∈ T := by rwa [hy]
-  obtain ⟨_, ⟨V : Y.Opens, hVaff : IsAffineOpen V, rfl⟩, hyV, iVU⟩ :=
+  obtain ⟨_, ⟨V : Y.Opens, hVaff : AlgebraicGeometry.IsAffineOpen V, rfl⟩, hyV, iVU⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open hyT (pY ⁻¹ᵁ T).is_open'
   let U₀ : X.Opens := pX ⁻¹ᵁ T
   let x₀ : U₀ := ⟨x, hxT⟩
@@ -315,13 +317,13 @@ public lemma exists_open_morphism_inducing_localHom_of_locallyOfFinitePresentati
   have hbaseW : pX₀.appLE T W iW = β ≫ CommRingCat.ofHom ψ := by
     rw [← happW]
     exact CommRingCat.hom_ext h₂
-  let f₀ : W.toScheme ⟶ Y := W.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψ) ≫ hVaff.fromSpec
+  let f₀ : W.toScheme ⟶ Y := W.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ hVaff.fromSpec
   have h₁cat : Y.presheaf.germ V y hyV ≫ φ₀ =
       CommRingCat.ofHom ψ ≫ U₀.toScheme.presheaf.germ W x₀ hxW := CommRingCat.hom_ext h₁
-  have hSpecRing : Spec.map φ₀ ≫ Spec.map (Y.presheaf.germ V y hyV) =
-      Spec.map (U₀.toScheme.presheaf.germ W x₀ hxW) ≫ Spec.map (CommRingCat.ofHom ψ) :=
-    (Spec.map_comp _ _).symm.trans ((congrArg Spec.map h₁cat).trans (Spec.map_comp _ _))
-  have hspec₀ : Spec.map φ₀ ≫ Y.fromSpecStalk y = W.fromSpecStalkOfMem x₀ hxW ≫ f₀ :=
+  have hSpecRing : AlgebraicGeometry.Spec.map φ₀ ≫ AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hyV) =
+      AlgebraicGeometry.Spec.map (U₀.toScheme.presheaf.germ W x₀ hxW) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) :=
+    (AlgebraicGeometry.Spec.map_comp _ _).symm.trans ((congrArg AlgebraicGeometry.Spec.map h₁cat).trans (AlgebraicGeometry.Spec.map_comp _ _))
+  have hspec₀ : AlgebraicGeometry.Spec.map φ₀ ≫ Y.fromSpecStalk y = W.fromSpecStalkOfMem x₀ hxW ≫ f₀ :=
     fromSpecStalk_comp_of_SpecMap_germ_eq hVaff hyV hxW (CommRingCat.ofHom ψ) φ₀ hSpecRing
   have hxU : x ∈ U₀.ι ''ᵁ W := ⟨x₀, hxW, rfl⟩
   have hf : ((U₀.ι.isoImage W).inv ≫ f₀) ≫ pY = (U₀.ι ''ᵁ W).ι ≫ pX := by
@@ -334,3 +336,4 @@ public lemma exists_open_morphism_inducing_localHom_of_locallyOfFinitePresentati
     (SpecMap_fromSpecStalk_eq_isoImage_inv_comp hxW hxU φ f₀ hspec₀) hf⟩
 
 end AlgebraicGeometry
+end Stacks

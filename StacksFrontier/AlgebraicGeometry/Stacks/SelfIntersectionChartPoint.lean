@@ -43,9 +43,10 @@ The ring map onto `L` itself need not be surjective: `L` is a residue field of
 * [Stacks Project, Tag 0DSB](https://stacks.math.columbia.edu/tag/0DSB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -173,14 +174,14 @@ residue field there. -/
 theorem exists_etaleChart_point_affineChart_selfIntersection (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (V : BigFppfOver B S hS) (g : schemeStack.{u, w} B S hS V ⟶ 𝒳)
-    (T : Bicategory.TwoCommSq g g) (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (T : CategoryTheory.Bicategory.TwoCommSq g g) (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hQ : IsAlgebraicSpace B S hS Q)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (schemeStack.{u, w} B S hS V).val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (eQ : StacksRepresentableCFG.EquivalenceOver
-      T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+      T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
     {Λ l : Type u} [CommRing Λ] [Field l] [Algebra Λ l] [Algebra.FiniteType Λ l]
     {iΛ : Spec (.of Λ) ⟶ S} [_root_.AlgebraicGeometry.IsOpenImmersion iΛ]
     (u₀ : Over V)
@@ -248,3 +249,4 @@ theorem exists_etaleChart_point_affineChart_selfIntersection (B : BigFppfSite.{u
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

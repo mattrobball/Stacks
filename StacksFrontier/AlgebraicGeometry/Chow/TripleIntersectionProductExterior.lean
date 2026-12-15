@@ -128,7 +128,7 @@ namespace Stacks.Chow
 is a morphism over `S`. -/
 theorem pullbackIso_hom_comp_structureMorphism {S Y Z T V : Scheme.{u}} (sY : Y ⟶ S)
     (sZ : Z ⟶ S) (u : Y ⟶ Z) (hu : u ≫ sZ = sY) (h : T ⟶ Z) (sT : T ⟶ S) (hT : h ≫ sZ = sT)
-    (sV : V ⟶ S) (v : V ⟶ T) (hV : v ≫ sT = sV) (θ : (pullback u h : Scheme.{u}) ≅ V)
+    (sV : V ⟶ S) (v : V ⟶ T) (hV : v ≫ sT = sV) (θ : (Limits.pullback u h : Scheme.{u}) ≅ V)
     (hθ : θ.hom ≫ v = pullback.snd u h) : θ.hom ≫ sV = pullback.fst u h ≫ sY := by
   rw [← hV, ← Category.assoc, hθ, ← hT, ← Category.assoc, ← pullback.condition, Category.assoc,
     hu]
@@ -140,7 +140,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) (hgys : G.IsNaturalUnderBas
   [LocallyOfFiniteType sZ] (u : Y ⟶ Z) [LocallyOfFiniteType u] (hu : u ≫ sZ = sY) (p : ℤ)
   (c : BivariantClass C G sY sZ u hu p) (h : T ⟶ Z) [LocallyOfFiniteType h]
   (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (v : V ⟶ T) [LocallyOfFiniteType v]
-  (hV : v ≫ (h ≫ sZ) = sV) (θ : (pullback u h : Scheme.{u}) ≅ V)
+  (hV : v ≫ (h ≫ sZ) = sV) (θ : (Limits.pullback u h : Scheme.{u}) ≅ V)
   (hθ : θ.hom ≫ v = pullback.snd u h)
 
 /-- **Stacks 0F9Z, read on an isomorphic scheme.** The restriction of a bivariant class
@@ -201,7 +201,7 @@ variable (k : Type u) [Field k] {X Y Z T V : Scheme.{u}} (sX : X ⟶ (fieldChowS
   (h : T ⟶ Z) [LocallyOfFiniteType h] (sT : T ⟶ (fieldChowSituation k).S)
   [LocallyOfFiniteType sT] (hT : h ≫ sZ = sT) (sV : V ⟶ (fieldChowSituation k).S)
   [LocallyOfFiniteType sV] (v : V ⟶ T) [LocallyOfFiniteType v] (hV : v ≫ sT = sV)
-  (θ : (pullback u h : Scheme.{u}) ≅ V) (hθ : θ.hom ≫ v = pullback.snd u h)
+  (θ : (Limits.pullback u h : Scheme.{u}) ≅ V) (hθ : θ.hom ≫ v = pullback.snd u h)
 
 /-- **Stacks 0FBY for a restricted class, in the second variable.** Let `c ∈ A^p(Y ⟶ Z)` be a
 bivariant class over a field, `h : T ⟶ Z`, and `V ≅ Y ×_Z T` over `T`. Then for `α ∈ CH_n(X)` and
@@ -295,8 +295,8 @@ variable {Y P T : Scheme.{u}} (Δ : Y ⟶ P) (t₁ t₂ : T ⟶ P)
 `Δ : Y ⟶ P`: a point `(y₂, (y₁, x))` of `Y ×_P (Y ×_P T)` with `Δ y₁ = t₂ x` and `Δ y₂ = t₁ x`
 is sent to `(y₁, (y₂, x))`. -/
 def pullbackPullbackSwap :
-    (pullback Δ (pullback.snd Δ t₂ ≫ t₁) : Scheme.{u}) ⟶
-      (pullback Δ (pullback.snd Δ t₁ ≫ t₂) : Scheme.{u}) :=
+    (Limits.pullback Δ (pullback.snd Δ t₂ ≫ t₁) : Scheme.{u}) ⟶
+      (Limits.pullback Δ (pullback.snd Δ t₁ ≫ t₂) : Scheme.{u}) :=
   pullback.lift (pullback.snd Δ (pullback.snd Δ t₂ ≫ t₁) ≫ pullback.fst Δ t₂)
     (pullback.lift (pullback.fst Δ (pullback.snd Δ t₂ ≫ t₁))
       (pullback.snd Δ (pullback.snd Δ t₂ ≫ t₁) ≫ pullback.snd Δ t₂)
@@ -430,8 +430,8 @@ theorem chowPushforwardOfIso_cap_cap_eq_of_bivariantCommute
         (hv := pullbackSnd_comp_structureMorphism_eq C sX sP Δ hΔ t₂) (hv' := rfl) d
         (bivariantRestriction C G sX sP Δ hΔ t₂ d hgys Dc)))
     {V : Scheme.{u}} (sV : V ⟶ C.S) [LocallyOfFiniteType sV]
-    (Θ₁ : (pullback Δ (pullback.snd Δ t₁ ≫ t₂) : Scheme.{u}) ⟶ V) [IsIso Θ₁]
-    (Θ₂ : (pullback Δ (pullback.snd Δ t₂ ≫ t₁) : Scheme.{u}) ⟶ V) [IsIso Θ₂]
+    (Θ₁ : (Limits.pullback Δ (pullback.snd Δ t₁ ≫ t₂) : Scheme.{u}) ⟶ V) [IsIso Θ₁]
+    (Θ₂ : (Limits.pullback Δ (pullback.snd Δ t₂ ≫ t₁) : Scheme.{u}) ⟶ V) [IsIso Θ₂]
     (hΘ₁ : Θ₁ ≫ sV = pullback.fst Δ (pullback.snd Δ t₁ ≫ t₂) ≫ sX)
     (hΘ₂ : Θ₂ ≫ sV = pullback.fst Δ (pullback.snd Δ t₂ ≫ t₁) ≫ sX)
     (hΘ : pullbackPullbackSwap Δ t₁ t₂ ≫ Θ₁ = Θ₂) (k : ℤ) (x : chowGroup C (t₁ ≫ sP) k) :
@@ -1051,7 +1051,7 @@ restriction (Stacks 0F9Z) along `h` of the Gysin class `Δ^! = c(Y ⟶ U, 𝒩) 
 commutes with every bivariant class over `T`. -/
 theorem diagonalGysinClass_bivariantRestriction_commutesWithEveryClass (C : ChowSituation.{u})
     {Y Z T : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (g : Y ⟶ Z) [Smooth g] {d : ℕ}
-    (hd : RelativeDimension g d) (h : T ⟶ pullback g g) [LocallyOfFiniteType h] :
+    (hd : AlgebraicGeometry.RelativeDimension g d) (h : T ⟶ Limits.pullback g g) [LocallyOfFiniteType h] :
     (bivariantRestriction C (gysinSystemOfInvertible C)
       (pullback.diagonal g ≫ (pullback.fst g g ≫ sY)) (pullback.fst g g ≫ sY)
       (pullback.diagonal g) rfl h d (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
@@ -1074,7 +1074,7 @@ section Canonical
 
 variable (k : Type u) [Field k] (hpp : ProperPushforwardDescends (fieldChowSituation k))
   {X Y Z W : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX]
-  [Smooth sX] {d : ℕ} (hd : RelativeDimension sX d)
+  [Smooth sX] {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension sX d)
   (a : Y ⟶ X) [LocallyOfFiniteType a] (b : Z ⟶ X) [LocallyOfFiniteType b]
   (g : W ⟶ X) [LocallyOfFiniteType g] (n m l : ℤ)
 
@@ -1137,7 +1137,7 @@ section DimParts
 
 open Stacks.WeilCohomology (dimPart partBase relativeDimension_partBase)
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Smooth sX]
   (Δ : ∀ d : ℕ, BivariantClass C G (partBase sX d) (selfProductStructure C (partBase sX d))

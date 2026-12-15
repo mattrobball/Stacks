@@ -59,7 +59,7 @@ c^dR_{i-j}(E) is nonzero. The analogue of Lemma 0FI7 is \
 exists_injective_pull_hasInvertibleFiltration"]
 theorem IsDeRhamTotalChernClass.apply_classOf_tensorObj_invertible_of_any
     {c : ∀ X : (QCQSScheme (Spec (CommRingCat.of ℤ))).FullSubcategory,
-      VectorBundleKZero ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left → ℕ →
+      AlgebraicGeometry.VectorBundleKZero ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left → ℕ →
         evenDeRhamRing ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).hom}
     (hc : IsDeRhamTotalChernClass (QCQSScheme (Spec (CommRingCat.of ℤ))).ι c)
     (X : (QCQSScheme (Spec (CommRingCat.of ℤ))).FullSubcategory)
@@ -69,11 +69,11 @@ theorem IsDeRhamTotalChernClass.apply_classOf_tensorObj_invertible_of_any
       ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left.presheaf
       ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left.ringCatSheaf.property L)
     (i : ℕ) :
-    c X (VectorBundleKZero.classOf _
-        (Scheme.Modules.tensorObjRingedSpace
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf _
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace
           ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left E L)) i =
       ∑ j ∈ Finset.range (i + 1), (r + j - i).choose j •
-        (c X (VectorBundleKZero.classOf _ E) (i - j) *
+        (c X (AlgebraicGeometry.VectorBundleKZero.classOf _ E) (i - j) *
           c₁ (QCQSScheme (Spec (CommRingCat.of ℤ))).ι X
             (picardClassOf ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left L hL) ^ j) :=
   ((isTotalChernClassOnLocallyFree_chernSetup_iff (QCQSScheme (Spec (CommRingCat.of ℤ))).ι

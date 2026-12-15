@@ -356,7 +356,7 @@ automatic. Strictly henselian is `HenselianLocalRing R` with `IsSepClosed (Resid
 hypothesis is weakened from `Algebra.Unramified R S` to finite type together with
 `Algebra.IsUnramifiedIn S 𝔪`, which is what the proof uses; the source's hypothesis implies it by
 `Algebra.unramified_iff_forall`. See the module docstring."]
-public theorem Algebra.IsUnramifiedIn.exists_algEquiv_prod_quotient
+public theorem _root_.Stacks.Algebra.IsUnramifiedIn.exists_algEquiv_prod_quotient
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)]
     (S : Type v) [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
     (hS : Algebra.IsUnramifiedIn S (maximalIdeal R)) :

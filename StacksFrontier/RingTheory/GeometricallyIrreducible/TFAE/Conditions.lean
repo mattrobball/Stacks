@@ -102,6 +102,7 @@ condition 1.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
@@ -791,3 +792,4 @@ theorem geomIrred_fg_baseChange_localization_ker
   have hx0 : x = 0 := hψinj (by rw [hx, map_zero])
   rw [hx0]
   exact zero_mem _
+end Stacks

@@ -60,6 +60,7 @@ Nothing here is a result of the Stacks project: it is the compatibility of the m
 correspondence with the localization of categories.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Category
@@ -225,3 +226,4 @@ end Localization
 end CategoryTheory
 
 end
+end Stacks

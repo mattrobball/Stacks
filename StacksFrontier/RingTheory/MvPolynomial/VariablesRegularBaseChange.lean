@@ -25,7 +25,8 @@ restricting the vector bundle to any closed subscheme of the base.
 
 @[expose] public section
 
-open MvPolynomial RingTheory.Sequence TensorProduct
+namespace Stacks
+open _root_.MvPolynomial RingTheory.Sequence TensorProduct
 
 namespace MvPolynomial
 
@@ -98,3 +99,4 @@ theorem isWeaklyRegular_quotient_ofFn_X_inl (χ : B ≃+* MvPolynomial (Fin e �
     at h4
 
 end MvPolynomial
+end Stacks

@@ -290,7 +290,7 @@ degree zero — `H⁰(X, N)` is a finite `R`-module, hence a finite `Γ(X, ⊤)`
 `R`-action factors through `Γ(X, ⊤)` — transported along the carrier comparison
 `schemeGlobalSectionsLinearEquiv`. -/
 theorem moduleFinite_unitHom (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (N : X.Modules)
-    [_root_.SheafOfModules.IsCoherent N] :
+    [Root.SheafOfModules.IsCoherent N] :
     Module.Finite Γ(X, ⊤) (𝟙_ X.Modules ⟶ N) := by
   let : Module R (cohomologyOf X 0 N) := Module.compHom _ (specAlgebraRingHom R f)
   have : Module.Finite R (cohomologyOf X 0 N) :=
@@ -309,7 +309,7 @@ theorem moduleFinite_unitHom (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (N
 /-- **A finite spanning set**: under the hypotheses of `moduleFinite_unitHom`, there is a finite
 set of morphisms out of the monoidal unit whose `Γ(X, ⊤)`-span is everything. -/
 theorem exists_finset_span_eq_top (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f]
-    (N : X.Modules) [_root_.SheafOfModules.IsCoherent N] :
+    (N : X.Modules) [Root.SheafOfModules.IsCoherent N] :
     ∃ s : Finset (𝟙_ X.Modules ⟶ N),
       Submodule.span Γ(X, ⊤) (s : Set (𝟙_ X.Modules ⟶ N)) = ⊤ :=
   have := moduleFinite_unitHom f N

@@ -64,15 +64,17 @@ algebraizations and the empty covering, is in
 * [Stacks Project, Tag 0APV](https://stacks.math.columbia.edu/tag/0APV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
@@ -198,7 +200,7 @@ theorem exists_isPullback_completionSheafRestrict_sigma {X : (BigFppfOver B S hS
     intro p
     rw [hφ, hφ]
     exact hsq p
-  refine ⟨φ, hφ, Sheaf.isPullback_of_isColimit_cofan (BigFppfOver.topology B S hS) _ hcV _ hcR φ
+  refine ⟨φ, hφ, CategoryTheory.Sheaf.isPullback_of_isColimit_cofan (BigFppfOver.topology B S hS) _ hcV _ hcR φ
     _ _ hsq' _ _ (fun p ↦ ?_) (fun p ↦ ?_)⟩
   · exact completionSheafRestrict_comp_comm (congrArg (fun m ↦ m.hom) (ht p))
   · exact completionSheafRestrict_comp_comm (congrArg (fun m ↦ m.hom) (hs p))
@@ -256,7 +258,7 @@ theorem isEtale_of_isRepresentableEtale_completionSheafMap {X N M : (BigFppfOver
     (hX : IsAlgebraicSpace B S hS X) (hN : IsAlgebraicSpace B S hS N)
     (hM : IsAlgebraicSpace B S hS M)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (T : Set (Space.points B S hS X)) (hT : IsClosed T) (f : N ⟶ M) (n : N ⟶ X) (m : M ⟶ X)
     (hf : f ≫ m = n) (hnft : Space.IsLocallyOfFiniteType B S hS n)
     (hmft : Space.IsLocallyOfFiniteType B S hS m)
@@ -350,13 +352,13 @@ theorem isPullback_openSubspaceOfPointsRestrict_sigma {X : (BigFppfOver B S hS)�
   let jV : V' ⟶ V := ObjectProperty.homMk (Space.openSubspaceOfPoints B S hS _ _).ι
   let jR : R' ⟶ R := ObjectProperty.homMk (Space.openSubspaceOfPoints B S hS _ _).ι
   have hV' : IsColimit (Cofan.mk V' ιV') :=
-    (Sheaf.nonempty_isColimit_cofanMk_of_isPullback J ιV hV jV ιV'
+    (CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J ιV hV jV ιV'
       (fun k ↦ ObjectProperty.homMk (Space.openSubspaceOfPoints B S hS _ _).ι) fun k ↦
         hlift _ _ _ _ (isPullback_ι_openSubspaceOfPoints_compl B S hS (ιV k).hom _ _
           (Space.openSubspaceOfPointsRestrict_comp_ι B S hS _ _ _
             (by rw [Set.preimage_compl]))).flip).some
   have hR' : IsColimit (Cofan.mk R' κ') :=
-    (Sheaf.nonempty_isColimit_cofanMk_of_isPullback J κ hR jR κ'
+    (CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J κ hR jR κ'
       (fun p ↦ ObjectProperty.homMk (Space.openSubspaceOfPoints B S hS _ _).ι) fun p ↦
         hlift _ _ _ _ (isPullback_ι_openSubspaceOfPoints_compl B S hS (κ p).hom _ _
           (Space.openSubspaceOfPointsRestrict_comp_ι B S hS _ _ _
@@ -446,7 +448,7 @@ theorem isPullback_openSubspaceOfPointsRestrict_sigma {X : (BigFppfOver B S hS)�
     refine IsPullback.of_vert_isIso ⟨?_⟩
     rw [← Category.assoc, ← ht'', Category.assoc, ← hst, ← Category.assoc, hs'',
       Category.assoc]
-  exact (Sheaf.isPullback_of_isColimit_cofan J ιV' hV' κ' hR' φ fst' snd' hsq t' s' ht''
+  exact (CategoryTheory.Sheaf.isPullback_of_isColimit_cofan J ιV' hV' κ' hR' φ fst' snd' hsq t' s' ht''
     hs'').map P
 
 /-! ### The quotient by an étale equivalence relation over `X` -/
@@ -475,7 +477,7 @@ theorem exists_quotient_of_isEquivalenceRelation {X : (BigFppfOver B S hS)ᵒᵖ
   have hsj : j.source = sb := prod.lift_snd _ _
   have hj : IsEquivalenceRelation j.target j.source := by
     rw [htj, hsj]
-    exact isEquivalenceRelation_of_left tb sb (h := hrel)
+    exact CategoryTheory.isEquivalenceRelation_of_left tb sb (h := hrel)
   have hpb := Space.isPullback_toQuotientSheaf j hj R.property V.property
   rw [htj, hsj] at hpb
   let Q : Sheaf J (Type u) := Space.quotientSheaf j
@@ -507,8 +509,8 @@ theorem isEtaleCovering_of_isColimit_cofan {I : Type u}
   have ho : ∀ i, Space.IsOpenSubspace B S hS (O i) := fun i ↦
     Space.isOpenSubspace_range_of_isAlgebraicSpace B S hS (hA i) (ι i).hom (hι i)
   let k : (∐ fun i ↦ (A i).obj) ⟶ (∐ fun i ↦ (O i).toFunctor) :=
-    Sigma.desc fun i ↦ Subfunctor.toRange (ι i).hom ≫ Sigma.ι (fun i ↦ (O i).toFunctor) i
-  have hfac : k ≫ Sigma.desc (fun i ↦ (O i).ι) = Sigma.desc (fun i ↦ (ι i).hom) := by
+    Limits.Sigma.desc fun i ↦ Subfunctor.toRange (ι i).hom ≫ Sigma.ι (fun i ↦ (O i).toFunctor) i
+  have hfac : k ≫ Limits.Sigma.desc (fun i ↦ (O i).ι) = Limits.Sigma.desc (fun i ↦ (ι i).hom) := by
     apply Sigma.hom_ext
     intro i
     simp [k, O, Subfunctor.toRange_ι]
@@ -791,7 +793,7 @@ theorem isIso_pullback_snd_of_isPullback_quotient {X : (BigFppfOver B S hS)ᵒ�
     have hπl : Presheaf.IsLocallySurjective J π.hom :=
       (Sheaf.isLocallySurjective_iff_epi π).mpr inferInstance
     have : Sheaf.IsLocallySurjective πS :=
-      Presheaf.isLocallySurjective_of_isPullback J hP1.flip
+      CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J hP1.flip
     exact Sheaf.epi_of_isLocallySurjective πS
   have : Epi φS := by
     have : IsSplitEpi φS := ⟨⟨ObjectProperty.homMk σ, P.map_injective hσ⟩⟩
@@ -815,3 +817,4 @@ theorem isIso_pullback_snd_of_isPullback_quotient {X : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

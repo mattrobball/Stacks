@@ -91,17 +91,19 @@ the site is the only size bookkeeping involved; it is
 * [Stacks Project, Tag 086U](https://stacks.math.columbia.edu/tag/086U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Decency from the two hypotheses -/
 
@@ -182,7 +184,7 @@ theorem mem_range_pointsMap_ι_of_localRingDimension_eq_zero
     x ∈ Set.range (pointsMap B S hS G.toFunctor G.ι) := by
   obtain ⟨W, b, hWaff, hbEt, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X hX x
   have hb : IsEtale B S hS b := isEtale_of_presheaf_etale B S hS hbEt
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj W) := inferInstance
   have hfinW : (irreducibleComponents ((BigFppfOver.toScheme B S hS).obj W)).Finite :=
     finite_irreducibleComponents_chart_of_hasLocallyFiniteIrreducibleComponents B S hS hfin W b hb
@@ -259,7 +261,7 @@ variable {B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : CodimensionZe
 noncomputable abbrev chart : yoneda.obj P.scheme ⟶ X := P.iso.hom ≫ P.sub.ι
 
 /-- The scheme presenting the dense open subspace. -/
-noncomputable abbrev schemeObj : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj P.scheme
+noncomputable abbrev schemeObj : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj P.scheme
 
 variable {x : points B S hS X} (hx : localRingDimension B S hS x = 0)
 
@@ -298,7 +300,7 @@ variable (B S hS)
 /-- **The spectrum of a stalk of an object of the site is again an object of the site.** -/
 theorem contains_Spec_stalk (U : BigFppfOver B S hS)
     (z : (BigFppfOver.toScheme B S hS).obj U) :
-    B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk z)) :=
+    B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk z)) :=
   Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ U.left.property
     ((Scheme.mk_stalk_le_size _ z).trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
 
@@ -398,3 +400,4 @@ theorem codimensionZero_mem_schematicLocus_of_hasLocallyFiniteIrreducibleCompone
 end AlgebraicGeometry.Space
 
 end
+end Stacks

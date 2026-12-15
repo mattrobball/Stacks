@@ -108,9 +108,10 @@ routes. That is the content of Remark 0GQA at the module level.
 * [Stacks Project, Tag 06WJ](https://stacks.math.columbia.edu/tag/06WJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
 
@@ -128,8 +129,8 @@ the identity; it is spelled as a transport because the equality of the two schem
 equality of syntactic terms. -/
 noncomputable def transportSmallEtale {T T' : Scheme.{u}} (h : T = T')
     (hT : E.Contains T) (hT' : E.Contains T')
-    {D : Type u₁} [Category.{v₁} D] (eqv : _root_.AlgebraicGeometry.SmallEtale E T' hT' ≌ D) :
-    _root_.AlgebraicGeometry.SmallEtale E T hT ≌ D := by
+    {D : Type u₁} [Category.{v₁} D] (eqv : AlgebraicGeometry.SmallEtale E T' hT' ≌ D) :
+    AlgebraicGeometry.SmallEtale E T hT ≌ D := by
   subst h
   exact eqv
 
@@ -137,10 +138,10 @@ noncomputable def transportSmallEtale {T T' : Scheme.{u}} (h : T = T')
 theorem isContinuous_transportSmallEtale_functor {T T' : Scheme.{u}} (h : T = T')
     (hT : E.Contains T) (hT' : E.Contains T')
     {D : Type u₁} [Category.{v₁} D] (JD : GrothendieckTopology D)
-    (eqv : _root_.AlgebraicGeometry.SmallEtale E T' hT' ≌ D)
-    (hcont : eqv.functor.IsContinuous (_root_.AlgebraicGeometry.SmallEtale.topology E T' hT') JD) :
+    (eqv : AlgebraicGeometry.SmallEtale E T' hT' ≌ D)
+    (hcont : eqv.functor.IsContinuous (AlgebraicGeometry.SmallEtale.topology E T' hT') JD) :
     (transportSmallEtale E h hT hT' eqv).functor.IsContinuous
-      (_root_.AlgebraicGeometry.SmallEtale.topology E T hT) JD := by
+      (AlgebraicGeometry.SmallEtale.topology E T hT) JD := by
   subst h
   exact hcont
 
@@ -148,10 +149,10 @@ theorem isContinuous_transportSmallEtale_functor {T T' : Scheme.{u}} (h : T = T'
 theorem isContinuous_transportSmallEtale_inverse {T T' : Scheme.{u}} (h : T = T')
     (hT : E.Contains T) (hT' : E.Contains T')
     {D : Type u₁} [Category.{v₁} D] (JD : GrothendieckTopology D)
-    (eqv : _root_.AlgebraicGeometry.SmallEtale E T' hT' ≌ D)
-    (hcont : eqv.inverse.IsContinuous JD (_root_.AlgebraicGeometry.SmallEtale.topology E T' hT')) :
+    (eqv : AlgebraicGeometry.SmallEtale E T' hT' ≌ D)
+    (hcont : eqv.inverse.IsContinuous JD (AlgebraicGeometry.SmallEtale.topology E T' hT')) :
     (transportSmallEtale E h hT hT' eqv).inverse.IsContinuous JD
-      (_root_.AlgebraicGeometry.SmallEtale.topology E T hT) := by
+      (AlgebraicGeometry.SmallEtale.topology E T hT) := by
   subst h
   exact hcont
 
@@ -160,16 +161,16 @@ carried along the transport. -/
 theorem reindexRing_transportSmallEtale {T T' : Scheme.{u}} (h : T = T')
     (hT : E.Contains T) (hT' : E.Contains T')
     {D : Type (u + 1)} [Category.{u} D] (JD : GrothendieckTopology D)
-    (eqv : _root_.AlgebraicGeometry.SmallEtale E T' hT' ≌ D) (R : Sheaf JD RingCat.{u})
-    (hcont : eqv.functor.IsContinuous (_root_.AlgebraicGeometry.SmallEtale.topology E T' hT') JD)
+    (eqv : AlgebraicGeometry.SmallEtale E T' hT' ≌ D) (R : Sheaf JD RingCat.{u})
+    (hcont : eqv.functor.IsContinuous (AlgebraicGeometry.SmallEtale.topology E T' hT') JD)
     (hR : @Stacks.SheafOfModules.reindexRing _ _ _ _ _
-        (_root_.AlgebraicGeometry.SmallEtale.topology E T' hT') eqv hcont R =
-      _root_.AlgebraicGeometry.SmallEtale.structureSheaf E T' hT') :
+        (AlgebraicGeometry.SmallEtale.topology E T' hT') eqv hcont R =
+      AlgebraicGeometry.SmallEtale.structureSheaf E T' hT') :
     @Stacks.SheafOfModules.reindexRing _ _ _ _ _
-        (_root_.AlgebraicGeometry.SmallEtale.topology E T hT)
+        (AlgebraicGeometry.SmallEtale.topology E T hT)
         (transportSmallEtale E h hT hT' eqv)
         (isContinuous_transportSmallEtale_functor E h hT hT' JD eqv hcont) R =
-      _root_.AlgebraicGeometry.SmallEtale.structureSheaf E T hT := by
+      AlgebraicGeometry.SmallEtale.structureSheaf E T hT := by
   subst h
   exact hR
 
@@ -218,28 +219,28 @@ quasi-coherence with the universe of the module sections independent of the univ
 sections of the structure sheaf. -/
 theorem isQuasicoherentOnSite_of_forall_chart (hF : IsAlgebraicSpace B S hS U.obj)
     (M : Modules.{u, m} B S hS U.obj hF)
-    (h : ∀ W : (smallEtaleRingedSite B S hS U.obj hF).C, (M.over W).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (h : ∀ W : (smallEtaleRingedSite B S hS U.obj hF).C, (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over W))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_forall_over M h
 
 /-- The object of `𝒳` attached to an étale chart of the algebraic space `U` representing `𝒳`:
 the value at that chart of the functor `u_U : U_étale ⥤ 𝒳` of Stacks 073M. -/
 noncomputable abbrev restrictionChartObject
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (W : SmallEtale B S hS U.obj) : 𝒳 :=
   (restrictionFunctor B S hS U.obj p e).obj W
 
 /-- The restriction `ℱ|_{U_étale}` of Stacks 06WJ at the object of `𝒳` attached to an étale
 chart, as a sheaf of modules on the small étale site of the scheme below that object. The sheaf
 condition is the one local quasi-coherence asserts. -/
-noncomputable def restrictionChartModule (hp : p.IsFiberedInGroupoids)
+noncomputable def restrictionChartModule (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (ℱ : inheritedEtaleModules B S hS p hp)
     (hℱ : Stack.IsLocallyQuasicoherent B E hE S hS p hp ℱ.val)
     (W : SmallEtale B S hS U.obj) :
-    SheafOfModules.{m} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf E
+    SheafOfModules.{m} (AlgebraicGeometry.SmallEtale.structureSheaf E
       (p.obj (restrictionChartObject B S hS U p e W)).left.obj
       (Stack.contains_base B E hE S hS p (restrictionChartObject B S hS U p e W))) :=
   ⟨Stack.restrictModuleToSmallEtale B E hE S hS p hp (restrictionChartObject B S hS U p e W)
@@ -248,13 +249,13 @@ noncomputable def restrictionChartModule (hp : p.IsFiberedInGroupoids)
 
 /-- Local quasi-coherence says exactly that `AlgebraicGeometry.Space.restrictionChartModule` is
 quasi-coherent at every étale chart. -/
-theorem isQuasicoherentOnSite_restrictionChartModule (hp : p.IsFiberedInGroupoids)
+theorem isQuasicoherentOnSite_restrictionChartModule (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (ℱ : inheritedEtaleModules B S hS p hp)
     (hℱ : Stack.IsLocallyQuasicoherent B E hE S hS p hp ℱ.val)
     (W : SmallEtale B S hS U.obj) :
-    (restrictionChartModule B E hE S hS U p hp e ℱ hℱ W).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (restrictionChartModule B E hE S hS U p hp e ℱ hℱ W)) :=
   (hℱ.2 (restrictionChartObject B S hS U p e W)).choose_spec
 
 end ChartData
@@ -262,8 +263,8 @@ end ChartData
 /-- Quasi-coherence travels along an equality of the sheaf of rings of coefficients. -/
 private theorem isQuasicoherentOnSite_cast {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R R' : Sheaf J RingCat.{w}} (h : R = R')
-    (M : SheafOfModules.{m} R) (hM : M.IsQuasicoherentOnSite) :
-    (h ▸ M).IsQuasicoherentOnSite := by
+    (M : SheafOfModules.{m} R) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (h ▸ M)) := by
   subst h
   exact hM
 
@@ -281,14 +282,14 @@ noncomputable abbrev chartOverObject (W : SmallEtale B S hS U.obj) : BigFppfOver
 /-- The small étale site of the scheme underlying an étale chart `W` of `U`, taken in the big
 étale site associated with the big fppf site. -/
 noncomputable abbrev chartSchemeSite (W : SmallEtale B S hS U.obj) :=
-  _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W))
     (chartOverObject B S hS U W).left.property
 
 /-- The small étale topology on `AlgebraicGeometry.Space.chartSchemeSite`. -/
 noncomputable abbrev chartSchemeTopology (W : SmallEtale B S hS U.obj) :
     GrothendieckTopology (chartSchemeSite B S hS U W) :=
-  _root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W))
     (chartOverObject B S hS U W).left.property
 
@@ -347,7 +348,7 @@ theorem chartSchemeEquivalence_ringSheaf (W : SmallEtale B S hS U.obj) :
         (isContinuous_chartSchemeEquivalence_functor B S hS U W)
         (((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS U.obj U.property).O)).over W) =
-      _root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W))
         (chartOverObject B S hS U W).left.property :=
   rfl
@@ -355,7 +356,7 @@ theorem chartSchemeEquivalence_ringSheaf (W : SmallEtale B S hS U.obj) :
 /-! ### The chart-local equivalence at the object of `𝒳` attached to a chart -/
 
 variable (e : StacksRepresentableCFG.EquivalenceOver p
-  (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
 
 /-- The scheme below the object of `𝒳` attached to an étale chart `W` of `U` is the scheme
 underlying `W`: the functor `u_U : U_étale ⥤ 𝒳` of Stacks 073M is over the base. -/
@@ -373,7 +374,7 @@ This is `AlgebraicGeometry.Space.chartSchemeEquivalence` transported along
 `AlgebraicGeometry.Space.restrictionChartObject_base_eq`, which identifies that scheme with the
 scheme underlying the chart. -/
 noncomputable def chartLocalSiteEquivalence (W : SmallEtale B S hS U.obj) :
-    _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W)) ≌ Over W :=
@@ -384,7 +385,7 @@ noncomputable def chartLocalSiteEquivalence (W : SmallEtale B S hS U.obj) :
 /-- The functor of the chart-local identification of sites is continuous. -/
 instance isContinuous_chartLocalSiteEquivalence_functor (W : SmallEtale B S hS U.obj) :
     (chartLocalSiteEquivalence B S hS U p e W).functor.IsContinuous
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W)))
@@ -398,7 +399,7 @@ instance isContinuous_chartLocalSiteEquivalence_functor (W : SmallEtale B S hS U
 instance isContinuous_chartLocalSiteEquivalence_inverse (W : SmallEtale B S hS U.obj) :
     (chartLocalSiteEquivalence B S hS U p e W).inverse.IsContinuous
       ((SmallEtale.topology B S hS U.obj).over W)
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W))) :=
@@ -412,7 +413,7 @@ is the form in which quasi-coherence is transported. -/
 instance isDenseSubsite_chartLocalSiteEquivalence_inverse (W : SmallEtale B S hS U.obj) :
     (chartLocalSiteEquivalence B S hS U p e W).inverse.IsDenseSubsite
       ((SmallEtale.topology B S hS U.obj).over W)
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W))) :=
@@ -426,7 +427,7 @@ attached to a chart.** This is
 `AlgebraicGeometry.Space.restrictionChartObject_base_eq`. -/
 theorem chartLocalSiteEquivalence_ringSheaf (W : SmallEtale B S hS U.obj) :
     @Stacks.SheafOfModules.reindexRing _ _ _ _ _
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           (p.obj (restrictionChartObject B S hS U p e W)).left.obj
           (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
             (restrictionChartObject B S hS U p e W)))
@@ -434,7 +435,7 @@ theorem chartLocalSiteEquivalence_ringSheaf (W : SmallEtale B S hS U.obj) :
         (isContinuous_chartLocalSiteEquivalence_functor B S hS U p e W)
         (((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS U.obj U.property).O)).over W) =
-      _root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W)) :=
@@ -457,7 +458,7 @@ of Stacks 0GQC. This is the same restatement that
 `AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over` makes for sheafification. -/
 noncomputable abbrev chartLocalSiteEquivalenceOver
     (W : (smallEtaleRingedSite B S hS U.obj U.property).C) :
-    _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W)) ≌ Over W :=
@@ -468,7 +469,7 @@ the topology of the ringed site. -/
 theorem isContinuous_chartLocalSiteEquivalenceOver_functor
     (W : (smallEtaleRingedSite B S hS U.obj U.property).C) :
     (chartLocalSiteEquivalenceOver B S hS U p e W).functor.IsContinuous
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W)))
@@ -483,20 +484,20 @@ attribute [local instance]
 theorem chartLocalSiteEquivalenceOver_ringSheaf
     (W : (smallEtaleRingedSite B S hS U.obj U.property).C) :
     Stacks.SheafOfModules.reindexRing
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           (p.obj (restrictionChartObject B S hS U p e W)).left.obj
           (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
             (restrictionChartObject B S hS U p e W)))
         (chartLocalSiteEquivalenceOver B S hS U p e W)
         (((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS U.obj U.property).O)).over W) =
-      _root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W)) :=
   chartLocalSiteEquivalence_ringSheaf B S hS U p e W
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 0GQC, with the chart-local identification of restrictions reduced to its
 module-level half.** Let `𝒳 ⥤ (Sch/S)_{fppf}` be a category fibred in groupoids representable by
@@ -523,7 +524,7 @@ theorem isQuasicoherentOnSite_of_chartLocalModuleIdentification
     (hℱ : Stack.IsLocallyQuasicoherent B (associatedBigEtaleSite B) rfl S hS p hp ℱ.val)
     (hiso : ∀ W : (smallEtaleRingedSite B S hS U.obj U.property).C,
       (SheafOfModules.pushforward.{m} (𝟙 (Stacks.SheafOfModules.reindexRing
-          (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
             (p.obj (restrictionChartObject B S hS U p e W)).left.obj
             (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
               (restrictionChartObject B S hS U p e W)))
@@ -531,11 +532,11 @@ theorem isQuasicoherentOnSite_of_chartLocalModuleIdentification
           (((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS U.obj U.property).O)).over W)))).obj
         ((etaleRestrictedModuleInverseImage B S hS p p hp hp e (𝟭 𝒳)
-          (Functor.IsFibredOneMorphism.id p) ℱ).over W) ≅
+          (CategoryTheory.Functor.IsFibredOneMorphism.id p) ℱ).over W) ≅
       (chartLocalSiteEquivalenceOver_ringSheaf B S hS U p e W).symm ▸
         restrictionChartModule B (associatedBigEtaleSite B) rfl S hS U p hp e ℱ hℱ W) :
-    (etaleRestrictedModuleInverseImage B S hS p p hp hp e (𝟭 𝒳)
-      (Functor.IsFibredOneMorphism.id p) ℱ).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (etaleRestrictedModuleInverseImage B S hS p p hp hp e (𝟭 𝒳)
+      (CategoryTheory.Functor.IsFibredOneMorphism.id p) ℱ)) := by
   refine isQuasicoherentOnSite_of_forall_chart B S hS U U.property _ fun W => ?_
   have hq := isQuasicoherentOnSite_cast
     (chartLocalSiteEquivalenceOver_ringSheaf B S hS U p e W).symm
@@ -544,7 +545,7 @@ theorem isQuasicoherentOnSite_of_chartLocalModuleIdentification
       e ℱ hℱ W)
   have : (chartLocalSiteEquivalenceOver B S hS U p e W).inverse.IsDenseSubsite
       ((smallEtaleRingedSite B S hS U.obj U.property).J.over W)
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         (p.obj (restrictionChartObject B S hS U p e W)).left.obj
         (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
           (restrictionChartObject B S hS U p e W))) :=
@@ -556,3 +557,4 @@ theorem isQuasicoherentOnSite_of_chartLocalModuleIdentification
 end AlgebraicGeometry.Space
 
 end
+end Stacks

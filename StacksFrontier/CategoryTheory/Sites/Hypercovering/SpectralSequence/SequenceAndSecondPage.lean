@@ -242,7 +242,7 @@ def extendUpNatMapHomologyNatIso {A : Type*} [Category* A] [Abelian A] {B : Type
   Functor.isoWhiskerRight (Functor.mapExtendNatIso G ComplexShape.embeddingUpNat)
       (HomologicalComplex.homologyFunctor B (ComplexShape.up ℤ) (n : ℤ)) ≪≫
     Functor.isoWhiskerLeft (G.mapHomologicalComplex (ComplexShape.up ℕ))
-      (ComplexShape.embeddingUpNat.extendFunctorHomologyIso B n (n : ℤ) rfl)
+      ((ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat B n (n : ℤ) rfl))
 
 omit [Preadditive A] in
 /-- **The cosimplicial object of sections of a simplicial formal coproduct is contravariantly
@@ -343,7 +343,7 @@ abbrev augmentedPresheafOf : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type (max u
 extended by zero is the Hom complex of the free abelian sheaves of `K` extended by zero. -/
 def hypercoverCochainIntIso :
     hypercoverCochainIntFunctor.{w} J X K ≅
-      freeAbelianSheafHomCxZ J.toGrothendieck (augmentedPresheafOf.{w} X K) :=
+      CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCxZ J.toGrothendieck (augmentedPresheafOf.{w} X K) :=
   Functor.isoWhiskerRight (hypercoverCochainIsoHomFreeAbelianSheafComplexFunctor J X K)
     (ComplexShape.embeddingUpNat.extendFunctor AddCommGrpCat.{max u v w})
 
@@ -355,7 +355,7 @@ functor by definition. -/
 @[sga "4 XVIII 1.4.24" "(a), special case"]
 def sheafSectionsIsoFreeAbelianSheafSections :
     sheafSectionsFunctor.{w} J X ≅
-      freeAbelianSheafSections J.toGrothendieck (augmentedPresheafOf.{w} X K) :=
+      CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J.toGrothendieck (augmentedPresheafOf.{w} X K) :=
   evaluationIsoFreeAbelianSheafSections J.toGrothendieck K
 
 /-- **The augmentation `Γ(X, -)[0] ⟶ s(-(K))`**, as a natural transformation of functors of the
@@ -368,7 +368,7 @@ def sectionsEpsNatTrans :
       hypercoverCochainIntFunctor.{w} J X K :=
   Functor.whiskerRight (sheafSectionsIsoFreeAbelianSheafSections J X K).hom
       (HomologicalComplex.single AddCommGrpCat.{max u v w} (ComplexShape.up ℤ) 0) ≫
-    freeAbelianSheafEpsNatTrans J.toGrothendieck (augmentedPresheafOf.{w} X K) ≫
+    CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsNatTrans J.toGrothendieck (augmentedPresheafOf.{w} X K) ≫
       (hypercoverCochainIntIso J X K).inv
 
 /-- The augmentation at a single coefficient sheaf. -/
@@ -384,7 +384,7 @@ lemma sectionsEps_eq (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) :
     sectionsEps J X K F =
       (HomologicalComplex.single AddCommGrpCat.{max u v w} (ComplexShape.up ℤ) 0).map
           ((sheafSectionsIsoFreeAbelianSheafSections J X K).hom.app F) ≫
-        freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F ≫
+        CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F ≫
           (hypercoverCochainIntIso J X K).inv.app F :=
   rfl
 
@@ -406,7 +406,7 @@ lemma sectionsEps_conj (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) :
     (HomologicalComplex.single AddCommGrpCat.{max u v w} (ComplexShape.up ℤ) 0).map
           ((sheafSectionsIsoFreeAbelianSheafSections J X K).inv.app F) ≫
         sectionsEps J X K F =
-      freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F ≫
+      CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F ≫
         (hypercoverCochainIntIso J X K).inv.app F := by
   rw [sectionsEps_eq, ← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id_app,
     CategoryTheory.Functor.map_id, Category.id_comp]
@@ -420,11 +420,11 @@ theorem quasiIso_sectionsEps (hK : IsHypercovering J K)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) [Injective F] :
     QuasiIso (sectionsEps J X K F) := by
   have h := isLocallySurjective_of_isHypercovering.{w} J K hK
-  have hq : QuasiIso (freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F) :=
-    quasiIso_freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K)
+  have hq : QuasiIso (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F) :=
+    CategoryTheory.SimplicialObject.Augmented.quasiIso_freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K)
       h.1 h.2.1 h.2.2 F
   exact quasiIso_of_arrow_mk_iso
-    (freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F)
+    (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEps J.toGrothendieck (augmentedPresheafOf.{w} X K) F)
     (sectionsEps J X K F)
     (Arrow.isoMk
       ((HomologicalComplex.single AddCommGrpCat.{max u v w} (ComplexShape.up ℤ) 0).mapIso
@@ -511,8 +511,8 @@ def hypercoverDoubleHomologyNatIso (p : ℕ) (q : ℤ) :
         Functor.isoWhiskerLeft
           (HomologicalComplex.homologyFunctor
             (CochainComplex AddCommGrpCat.{max u v w} ℕ) (ComplexShape.up ℤ) q)
-          (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-            AddCommGrpCat.{max u v w} p (p : ℤ) rfl)) ≪≫
+          ((ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+            AddCommGrpCat.{max u v w}) p (p : ℤ) rfl)) ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft
         ((sectionsOnOverFunctor.{w} J X).mapHomologicalComplex (ComplexShape.up ℤ))

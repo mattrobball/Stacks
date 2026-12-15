@@ -49,11 +49,13 @@ right adjoint of derived pullback -- so every coherence has to be transported in
 Mathlib does not cover.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₀ v₁ v₂ u₀ u₁ u₂
 
@@ -67,12 +69,12 @@ exhibits `R` as a right adjoint of `𝟭`, so uniqueness of a right adjoint comp
 the mate of that comparison, `CategoryTheory.Adjunction.leftAdjointIdIso`, is `eL` again. -/
 theorem leftAdjointIdIso_rightAdjointUniq_ofNatIsoLeft {L R : C₀ ⥤ C₀} (adj : L ⊣ R)
     (eL : L ≅ 𝟭 C₀) :
-    leftAdjointIdIso adj (rightAdjointUniq (adj.ofNatIsoLeft eL) Adjunction.id) = eL := by
+    Adjunction.leftAdjointIdIso adj (Adjunction.rightAdjointUniq (adj.ofNatIsoLeft eL) Adjunction.id) = eL := by
   refine Iso.ext ((conjugateEquiv Adjunction.id adj).injective ?_)
-  rw [conjugateEquiv_leftAdjointIdIso_hom]
+  rw [Adjunction.conjugateEquiv_leftAdjointIdIso_hom]
   change _ = conjugateEquiv Adjunction.id adj eL.hom
   ext c
-  simp [conjugateEquiv, Adjunction.ofNatIsoLeft, Adjunction.id, mateEquiv, rightAdjointUniq]
+  simp [conjugateEquiv, Adjunction.ofNatIsoLeft, Adjunction.id, mateEquiv, Adjunction.rightAdjointUniq]
 
 variable {L₀₁ : C₀ ⥤ C₁} {R₁₀ : C₁ ⥤ C₀} {L₁₂ : C₁ ⥤ C₂} {R₂₁ : C₂ ⥤ C₁}
   {L₀₂ : C₀ ⥤ C₂} {R₂₀ : C₂ ⥤ C₀}
@@ -84,7 +86,7 @@ uniqueness of a right adjoint then compares it with `R₂₀`, and that comparis
 mate of `e`. -/
 theorem rightAdjointUniq_ofNatIsoLeft_comp_inv (adj₀₁ : L₀₁ ⊣ R₁₀) (adj₁₂ : L₁₂ ⊣ R₂₁)
     (adj₀₂ : L₀₂ ⊣ R₂₀) (e : L₀₁ ⋙ L₁₂ ≅ L₀₂) :
-    (rightAdjointUniq ((adj₀₁.comp adj₁₂).ofNatIsoLeft e) adj₀₂).inv =
+    (Adjunction.rightAdjointUniq ((adj₀₁.comp adj₁₂).ofNatIsoLeft e) adj₀₂).inv =
       rightAdjointCompNatTrans adj₀₁ adj₁₂ adj₀₂ e.hom := by
   ext K
   simp [rightAdjointCompNatTrans, Adjunction.rightAdjointUniq, Adjunction.ofNatIsoLeft,
@@ -93,7 +95,7 @@ theorem rightAdjointUniq_ofNatIsoLeft_comp_inv (adj₀₁ : L₀₁ ⊣ R₁₀)
 /-- The mate of `τ` is `e.inv` when `τ` is the hom of an iso equal to `leftAdjointCompIso e`. -/
 private theorem rightAdjointCompNatTrans_eq_inv {adj₀₁ : L₀₁ ⊣ R₁₀} {adj₁₂ : L₁₂ ⊣ R₂₁}
     {adj₀₂ : L₀₂ ⊣ R₂₀} {e : R₂₁ ⋙ R₁₀ ≅ R₂₀} {τ : L₀₁ ⋙ L₁₂ ⟶ L₀₂} {i : L₀₁ ⋙ L₁₂ ≅ L₀₂}
-    (key : leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e = i) (h : τ = i.hom) :
+    (key : Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e = i) (h : τ = i.hom) :
     rightAdjointCompNatTrans adj₀₁ adj₁₂ adj₀₂ τ = e.inv := by
   subst h key
   exact (conjugateEquiv _ _).apply_symm_apply _
@@ -108,10 +110,10 @@ it: the mate operation is the bijection `CategoryTheory.conjugateEquiv`, and tha
 isomorphism named on the right-hand side is sent by its inverse to `τ`. -/
 theorem rightAdjointCompNatTrans_comp_id {L₁₁' : C₁ ⥤ C₁} {R₁'₁ : C₁ ⥤ C₁}
     (adj₀₁ : L₀₁ ⊣ R₁₀) (adj₁₁' : L₁₁' ⊣ R₁'₁) (eR : R₁'₁ ≅ 𝟭 C₁) (τ : L₀₁ ⋙ L₁₁' ⟶ L₀₁)
-    (h : τ = (isoWhiskerLeft L₀₁ (leftAdjointIdIso adj₁₁' eR) ≪≫ rightUnitor L₀₁).hom) :
+    (h : τ = (isoWhiskerLeft L₀₁ (Adjunction.leftAdjointIdIso adj₁₁' eR) ≪≫ rightUnitor L₀₁).hom) :
     rightAdjointCompNatTrans adj₀₁ adj₁₁' adj₀₁ τ =
       (isoWhiskerRight eR R₁₀ ≪≫ leftUnitor R₁₀).inv := by
-  exact rightAdjointCompNatTrans_eq_inv (leftAdjointCompIso_comp_id adj₀₁ adj₁₁' _ eR rfl) h
+  exact rightAdjointCompNatTrans_eq_inv (Adjunction.leftAdjointCompIso_comp_id adj₀₁ adj₁₁' _ eR rfl) h
 
 /-- **The left unit law passes from a compositor of left adjoints to its mate.** If the
 compositor `τ : L₀₀' ⋙ L₀'₁ ⟶ L₀'₁` is the identification of the outer left adjoint with the
@@ -123,11 +125,12 @@ way. -/
 theorem rightAdjointCompNatTrans_id_comp {L₀₀' : C₀ ⥤ C₀} {R₀'₀ : C₀ ⥤ C₀} {L₀'₁ : C₀ ⥤ C₁}
     {R₁₀' : C₁ ⥤ C₀} (adj₀₀' : L₀₀' ⊣ R₀'₀) (adj₀'₁ : L₀'₁ ⊣ R₁₀') (eR : R₀'₀ ≅ 𝟭 C₀)
     (τ : L₀₀' ⋙ L₀'₁ ⟶ L₀'₁)
-    (h : τ = (isoWhiskerRight (leftAdjointIdIso adj₀₀' eR) L₀'₁ ≪≫ leftUnitor L₀'₁).hom) :
+    (h : τ = (isoWhiskerRight (Adjunction.leftAdjointIdIso adj₀₀' eR) L₀'₁ ≪≫ leftUnitor L₀'₁).hom) :
     rightAdjointCompNatTrans adj₀₀' adj₀'₁ adj₀'₁ τ =
       (isoWhiskerLeft R₁₀' eR ≪≫ rightUnitor R₁₀').inv := by
-  exact rightAdjointCompNatTrans_eq_inv (leftAdjointCompIso_id_comp adj₀₀' adj₀'₁ _ eR rfl) h
+  exact rightAdjointCompNatTrans_eq_inv (Adjunction.leftAdjointCompIso_id_comp adj₀₀' adj₀'₁ _ eR rfl) h
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

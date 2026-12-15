@@ -222,13 +222,13 @@ omit [IsNoetherianRing A] in
 stalk being a `Γ(U, 𝒪_U)`-module through the germ map. -/
 theorem stalk_complementScalar_apply (f : A) (G : (complementZeroLocus A a : Scheme).Modules)
     (x : (complementZeroLocus A a : Scheme)) (z : G.presheaf.stalk x) :
-    letI := affineStalkModule G ⊤ x trivial
+    letI := AlgebraicGeometry.affineStalkModule G ⊤ x trivial
     ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map
       (Scheme.Modules.Hom.mapPresheaf (((Stacks.SheafOfModules.terminalSectionToEnd
           (complementZeroLocus A a : Scheme).ringCatSheaf ⊤ isTerminalTop (complementTopScalars a
           f))).asHom.app G))) z =
         complementTopScalars a f • z := by
-  let := affineStalkModule G ⊤ x trivial
+  let := AlgebraicGeometry.affineStalkModule G ⊤ x trivial
   let : Module ((complementZeroLocus A a : Scheme).presheaf.stalk x) (G.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := (complementZeroLocus A a : Scheme).presheaf) G.val x
@@ -267,7 +267,7 @@ theorem injective_stalk_complementMul (f : A) (G : (complementZeroLocus A a : Sc
           (complementZeroLocus A a : Scheme).ringCatSheaf ⊤ isTerminalTop (complementTopScalars a
           f))).asHom.app G))) :
         G.presheaf.stalk x → G.presheaf.stalk x) := by
-  let := affineStalkModule G ⊤ x trivial
+  let := AlgebraicGeometry.affineStalkModule G ⊤ x trivial
   let : Module ((complementZeroLocus A a : Scheme).presheaf.stalk x) (G.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := (complementZeroLocus A a : Scheme).presheaf) G.val x
@@ -293,9 +293,9 @@ theorem mono_complementMul_app (f : A) (G : (complementZeroLocus A a : Scheme).M
     (hAss : ∀ x ∈ Stacks.Divisors.associatedPoints G, f ∉ x.val.asIdeal) :
     Mono (((Stacks.SheafOfModules.terminalSectionToEnd (complementZeroLocus A a :
         Scheme).ringCatSheaf ⊤ isTerminalTop (complementTopScalars a f))).asHom.app G) := by
-  refine mono_of_stalk_injective_on_weaklyAssociatedPoints (F := G) (G := G) _ fun x => ?_
+  refine AlgebraicGeometry.mono_of_stalk_injective_on_weaklyAssociatedPoints (F := G) (G := G) _ fun x => ?_
   by_cases hx : x ∈ Stacks.Divisors.weaklyAssociatedPoints G
-  · rw [← associatedPoints_eq_weaklyAssociatedPoints] at hx
+  · rw [← AlgebraicGeometry.associatedPoints_eq_weaklyAssociatedPoints] at hx
     exact Or.inl (injective_stalk_complementMul A a f G x (hAss x hx))
   · exact Or.inr hx
 
@@ -321,7 +321,7 @@ theorem exists_smul_eq_zero_of_germ_eq_zero (G : (complementZeroLocus A a : Sche
   have hgerm : H.presheaf.germ ⊤ (j x) trivial s = 0 := by
     rw [← H.presheaf.germ_res_apply (homOfLE le_top) (j x)
       ((j.apply_mem_image_iff).2 hxV) s, hH, map_zero]
-  obtain ⟨b, hb, hbs⟩ := (germ_eq_zero_iff_exists_smul_eq_zero H s (j x)).1 hgerm
+  obtain ⟨b, hb, hbs⟩ := (AlgebraicGeometry.germ_eq_zero_iff_exists_smul_eq_zero H s (j x)).1 hgerm
   refine ⟨b, hb, ?_⟩
   have e : (⊤ : (Spec (CommRingCat.of A)).Opens).leTop.op = 𝟙 _ := Subsingleton.elim _ _
   have hbs' :=
@@ -334,10 +334,10 @@ global section after multiplication by an element of `A` outside the prime of `x
 `Spec A`. -/
 theorem exists_smul_eq_germ (G : (complementZeroLocus A a : Scheme).Modules)
     [G.IsQuasicoherent] (x : (complementZeroLocus A a : Scheme)) (z : G.presheaf.stalk x) :
-    letI := affineStalkModule G ⊤ x trivial
+    letI := AlgebraicGeometry.affineStalkModule G ⊤ x trivial
     ∃ b : A, b ∉ x.val.asIdeal ∧ ∃ m : Γ(G, ⊤),
       complementTopScalars a b • z = G.presheaf.germ ⊤ x trivial m := by
-  let := affineStalkModule G ⊤ x trivial
+  let := AlgebraicGeometry.affineStalkModule G ⊤ x trivial
   let : Module ((complementZeroLocus A a : Scheme).presheaf.stalk x) (G.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := (complementZeroLocus A a : Scheme).presheaf) G.val x
@@ -353,7 +353,7 @@ theorem exists_smul_eq_germ (G : (complementZeroLocus A a : Scheme).Modules)
   have hle : j ⁻¹ᵁ W ≤ V := (j.preimage_image_eq V).le
   let tG : Γ(G, j ⁻¹ᵁ W) := G.presheaf.map (homOfLE hle).op t
   let t' : Γ(H, W) := tG
-  obtain ⟨b, hb, m, hm⟩ := spec_exists_global_multiple H (j x) (H.presheaf.germ W (j x) hyW t')
+  obtain ⟨b, hb, m, hm⟩ := AlgebraicGeometry.spec_exists_global_multiple H (j x) (H.presheaf.germ W (j x) hyW t')
   refine ⟨b, hb, m, ?_⟩
   let c : Γ(Spec (CommRingCat.of A), ⊤) := (Scheme.ΓSpecIso (CommRingCat.of A)).inv b
   let cW : Γ(Spec (CommRingCat.of A), W) :=
@@ -507,12 +507,12 @@ module structures on the stalks through the germ map. -/
 theorem stalk_map_smul {G K : (complementZeroLocus A a : Scheme).Modules} (ψ : G ⟶ K)
     (x : (complementZeroLocus A a : Scheme)) (r : Γ((complementZeroLocus A a : Scheme), ⊤))
     (z : G.presheaf.stalk x) :
-    letI := affineStalkModule G ⊤ x trivial
-    letI := affineStalkModule K ⊤ x trivial
+    letI := AlgebraicGeometry.affineStalkModule G ⊤ x trivial
+    letI := AlgebraicGeometry.affineStalkModule K ⊤ x trivial
     ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map ψ.mapPresheaf) (r • z) =
       r • @id (K.presheaf.stalk x)
         (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map ψ.mapPresheaf) z) :=
-  (schemeStalkLinearMap ψ x).map_smul _ z
+  (AlgebraicGeometry.schemeStalkLinearMap ψ x).map_smul _ z
 
 /-- **The reductions are surjective near the formal locus, up to `f`.** At a point `x` of
 `U ∩ V(f)`, every element `y` of the limit `N` becomes, after multiplication by an element of
@@ -521,7 +521,7 @@ of `f`. The image of `y` in `Γ(U, G/fG)` is locally the image of a section of `
 `G ⟶ G/fG` is surjective on stalks; that section extends to `U` after multiplication by an
 element outside the prime; and the two global sections of `G/fG` then agree after a further such
 multiplication. What is left over lies in the kernel of the first projection, which is `f N`. -/
-theorem exists_smul_mem_range_complementReduction_sup [G.IsCoherent]
+theorem exists_smul_mem_range_complementReduction_sup [(Root.SheafOfModules.IsCoherent G)]
     (x : (complementZeroLocus A a : Scheme))
     (y : (complementAdicSystem A a f hcomplete G hG hfin).M) :
     ∃ s ∉ x.val.asIdeal, s • y ∈
@@ -533,14 +533,14 @@ theorem exists_smul_mem_range_complementReduction_sup [G.IsCoherent]
       Scheme).Modules := powQuotient ((Stacks.SheafOfModules.terminalSectionToEnd
       (complementZeroLocus A a : Scheme).ringCatSheaf ⊤ isTerminalTop (complementTopScalars a
       f))) G 1
-  have : ((𝟭 (SheafOfModules.{u} (complementZeroLocus A a : Scheme).ringCatSheaf)).obj
-      G).IsCoherent :=
-    ‹G.IsCoherent›
-  have : P0.IsCoherent := SheafOfModules.cokernel_isCoherent _
+  have : (Root.SheafOfModules.IsCoherent ((𝟭 (SheafOfModules.{u} (complementZeroLocus A a : Scheme).ringCatSheaf)).obj
+      G)) :=
+    ‹(Root.SheafOfModules.IsCoherent G)›
+  have : (Root.SheafOfModules.IsCoherent P0) := SheafOfModules.cokernel_isCoherent _
   have : P0.IsQuasicoherent := isQuasicoherent_of_isCoherent P0
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
-  let := affineStalkModule G ⊤ x trivial
-  let := affineStalkModule P0 ⊤ x trivial
+  let := AlgebraicGeometry.affineStalkModule G ⊤ x trivial
+  let := AlgebraicGeometry.affineStalkModule P0 ⊤ x trivial
   let π0 := (limit.π S.globalSectionsSystem (op 0)).hom
   let n1 : Γ(P0, ⊤) := π0 y
   let ρ : G ⟶ P0 := complementProj A a f G 0
@@ -556,7 +556,7 @@ theorem exists_smul_mem_range_complementReduction_sup [G.IsCoherent]
     rw [← hm]
     refine (stalk_map_smul A a ρ x (complementTopScalars a b) z).trans ?_
     refine (congrArg (fun w : P0.presheaf.stalk x => complementTopScalars a b • w) hz).trans ?_
-    exact ((affineGerm P0 ⊤ x trivial).map_smul _ n1).symm
+    exact ((AlgebraicGeometry.affineGerm P0 ⊤ x trivial).map_smul _ n1).symm
   have h2 : P0.presheaf.germ ⊤ x trivial
       (Scheme.Modules.Hom.app ρ ⊤ m - complementTopScalars a b • n1) = 0 := by
     rw [map_sub, h1, sub_self]
@@ -590,7 +590,7 @@ theorem exists_smul_mem_range_complementReduction_sup [G.IsCoherent]
 global section of `G` after multiplication by an element of `A` outside the prime of `x`: this
 is `exists_smul_mem_range_complementReduction_sup` and Nakayama's lemma, `N` being finite by
 Stacks 0BLB. -/
-theorem exists_smul_eq_complementReduction [G.IsCoherent]
+theorem exists_smul_eq_complementReduction [(Root.SheafOfModules.IsCoherent G)]
     (x : (complementZeroLocus A a : Scheme)) (hx : f ∈ x.val.asIdeal)
     (y : (complementAdicSystem A a f hcomplete G hG hfin).M) :
     ∃ s ∉ x.val.asIdeal, ∃ m : complementSections A a G,
@@ -654,7 +654,7 @@ theorem comparisonAt_top_eq_zero_of_complementReduction_eq_zero (k : complementS
 whose reductions modulo every `f^(n+1)` vanish has vanishing germ at every point of `U ∩ V(f)`,
 by Krull's intersection theorem in the form
 `Stacks.Algebraization.germ_eq_zero_of_comparisonAt_apply_eq_zero`. -/
-theorem germ_eq_zero_of_complementReduction_eq_zero [G.IsCoherent]
+theorem germ_eq_zero_of_complementReduction_eq_zero [(Root.SheafOfModules.IsCoherent G)]
     (k : complementSections A a G) (hk : (complementReduction A a f hcomplete G hG hfin).hom k = 0)
     (x : (complementZeroLocus A a : Scheme)) (hx : f ∈ x.val.asIdeal) :
     G.presheaf.germ ⊤ x trivial k = 0 :=
@@ -717,7 +717,7 @@ so finitely many such opens cover it; on the overlaps the local solutions differ
 whose reductions all vanish, which vanish near the formal locus by Krull's intersection theorem,
 so after shrinking each open to where these finitely many differences vanish the local solutions
 glue. -/
-theorem exists_section_complementProj_eq [G.IsCoherent]
+theorem exists_section_complementProj_eq [(Root.SheafOfModules.IsCoherent G)]
     (x : (complementAdicSystem A a f hcomplete G hG hfin).M) :
     ∃ (V : (complementZeroLocus A a : Scheme).Opens) (t : Γ(G, V)),
       (∀ y : (complementZeroLocus A a : Scheme), f ∈ y.val.asIdeal → y ∈ V) ∧
@@ -743,7 +743,7 @@ theorem exists_section_complementProj_eq [G.IsCoherent]
   have hkk : ∀ i j, φM (kk i j) = 0 := fun i j => by
     simp only [kk, map_sub, map_smul, hm _ i.property, hm _ j.property, smul_smul, mul_comm,
         sub_self]
-  let O : T × T → 𝒳.Opens := fun ij => germVanishingOpens G ⊤ (kk ij.1 ij.2)
+  let O : T × T → 𝒳.Opens := fun ij => AlgebraicGeometry.germVanishingOpens G ⊤ (kk ij.1 ij.2)
   let V0 : 𝒳.Opens := (⨆ i, W i) ⊓ ⨅ ij, O ij
   have hV0 : ∀ y : 𝒳, f ∈ y.val.asIdeal → y ∈ V0 := by
     intro y hy
@@ -809,8 +809,8 @@ theorem exists_section_complementProj_eq [G.IsCoherent]
       rw [map_mul, mul_smul, hrestrict j Q hQj, hres_smul]
     change _ • G.presheaf.map (homOfLE hQi).op (t i) = _ • G.presheaf.map (homOfLE hQj).op (t j)
     rw [e1, e2, ← sub_eq_zero]
-    have hO : Q ≤ germVanishingOpens G ⊤ (kk i j) := hQi.trans (hViO i j)
-    have h0 := res_germVanishingOpens_eq_zero G ⊤ (kk i j)
+    have hO : Q ≤ AlgebraicGeometry.germVanishingOpens G ⊤ (kk i j) := hQi.trans (hViO i j)
+    have h0 := AlgebraicGeometry.res_germVanishingOpens_eq_zero G ⊤ (kk i j)
     have h2 : G.presheaf.map (homOfLE (le_top : Q ≤ ⊤)).op (kk i j) = 0 :=
       presheaf_map_eq_zero_of_le (homOfLE hO) _ _ h0
     change G.presheaf.map (homOfLE (le_top : Q ≤ ⊤)).op (σ j • mm i) -
@@ -852,18 +852,18 @@ theorem exists_section_complementProj_eq [G.IsCoherent]
 a finite `A`-module. -/
 theorem finite_sections_powQuotient_one_of_isCoherent (f : A)
     (G : (complementZeroLocus A a : Scheme).Modules)
-    (hcoh : ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
-      ((quotientSystemNearVanishing A (Ideal.span {f}) a G).obj (op 1))).IsCoherent) :
+    (hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
+      ((quotientSystemNearVanishing A (Ideal.span {f}) a G).obj (op 1))))) :
     Module.Finite A ((ModuleCat.restrictScalars (complementTopScalars a)).obj
       ((_root_.SheafOfModules.evaluation (complementZeroLocus A a : Scheme).ringCatSheaf
         (op ⊤)).obj (powQuotient ((Stacks.SheafOfModules.terminalSectionToEnd (complementZeroLocus A
             a : Scheme).ringCatSheaf ⊤ isTerminalTop (complementTopScalars a f))) G 1))) := by
   let Q := (quotientSystemNearVanishing A (Ideal.span {f}) a G).obj (op 1)
   let H := (Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj Q
-  have : H.IsCoherent := hcoh
+  have : (Root.SheafOfModules.IsCoherent H) := hcoh
   obtain ⟨hHq, hHf⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent H
-  have hH := moduleFinite_of_isFiniteType_qc (CommRingCat.of A) H
+  have hH := AlgebraicGeometry.moduleFinite_of_isFiniteType_qc (CommRingCat.of A) H
   let e1 := pushforwardGlobalSectionsIsoApp (⟨A, a, a, le_rfl⟩ : AlgebraizationSituation) Q
   have hQ : Module.Finite A ((ModuleCat.restrictScalars (complementTopScalars a)).obj
       ((_root_.SheafOfModules.evaluation (complementZeroLocus A a : Scheme).ringCatSheaf
@@ -891,10 +891,10 @@ quotient in the source. -/
 theorem isIso_comparisonMap_span_singleton_of_isCoherent_pushforward
     (A : Type u) [CommRing A] [IsNoetherianRing A] (a : Ideal A) (f : A)
     (hcomplete : IsAdicComplete (Ideal.span {f}) A)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x ∈ Stacks.Divisors.associatedPoints F, f ∉ x.val.asIdeal)
-    (hcoh : ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
-      ((quotientSystemNearVanishing A (Ideal.span {f}) a F).obj (op 1))).IsCoherent) :
+    (hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
+      ((quotientSystemNearVanishing A (Ideal.span {f}) a F).obj (op 1))))) :
     IsIso (comparisonMap A (Ideal.span {f}) a F) := by
   classical
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F

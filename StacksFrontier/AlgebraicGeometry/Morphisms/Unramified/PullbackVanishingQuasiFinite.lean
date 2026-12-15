@@ -150,17 +150,17 @@ zero objects, so the stalk at `z` of the pullback vanishes; by [Stacks, Tag 0098
 local homomorphism, so Nakayama along it gives the conclusion. Finiteness of the differentials
 stalk is [Stacks, Tag 01V2]. -/
 public theorem subsingleton_relativeDifferentialStalk_of_isZero_pullback
-    (hzero : IsZero ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials f)))
+    (hzero : IsZero ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)))
     (z : Z) : Subsingleton (relativeDifferentialStalk f (i.base z)) := by
   have h0 : Subsingleton (Stacks.ModuleSkyscraper.stalkObj
-      ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials f)).val z) :=
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).val z) :=
     ModuleCat.isZero_iff_subsingleton.mp
       (Functor.map_isZero (Stacks.ModuleSkyscraper.modulesStalkFunctor Z z) hzero)
   have h1 : Subsingleton ((ModuleCat.extendScalars (Scheme.Hom.stalkMap i z).hom).obj
-      (Stacks.ModuleSkyscraper.stalkObj (Scheme.Hom.relativeDifferentials f).val
+      (Stacks.ModuleSkyscraper.stalkObj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val
         (i.base z))) :=
     @Equiv.subsingleton _ _ (Stacks.ModuleSkyscraper.pullbackStalkLinearEquiv i z
-      (Scheme.Hom.relativeDifferentials f)).toEquiv h0
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).toEquiv h0
   exact @subsingleton_of_subsingleton_tensorProduct_of_surjective _ _ _ _ _ _ _ _
     (relativeDifferentialStalkModule f (i.base z))
     (Stacks.RelativeDifferentialStalkMap.finite_relativeDifferentialStalk f (i.base z))
@@ -172,16 +172,16 @@ result gives the vanishing of the differentials stalk, and that is unramifiednes
 by the implication (3) ⟹ (1) of [Stacks, Tag 02GF]. -/
 @[sga "3 XI 1.3" "(i)(c)⇒(a)"]
 public theorem unramifiedAt_of_isZero_pullback_relativeDifferentials
-    (hzero : IsZero ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials f)))
-    (z : Z) : UnramifiedAt f (i.base z) :=
-  unramifiedAt_of_subsingleton_relativeDifferentialStalk f
+    (hzero : IsZero ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)))
+    (z : Z) : AlgebraicGeometry.UnramifiedAt f (i.base z) :=
+  AlgebraicGeometry.unramifiedAt_of_subsingleton_relativeDifferentialStalk f
     (subsingleton_relativeDifferentialStalk_of_isZero_pullback i f hzero z)
 
 /-- **`i^* Ω_{X/Y} = 0` makes `f` quasi-finite at every point of the image of `i`.** This is the
 previous result followed by `AlgebraicGeometry.quasiFiniteAt_of_unramifiedAt`
 ([Stacks, Tag 02V5]). -/
 public theorem quasiFiniteAt_of_isZero_pullback_relativeDifferentials
-    (hzero : IsZero ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials f)))
+    (hzero : IsZero ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)))
     (z : Z) : f.QuasiFiniteAt (i.base z) :=
   (AlgebraicGeometry.quasiFiniteAt_of_unramifiedAt f
     (unramifiedAt_of_isZero_pullback_relativeDifferentials i f hzero z)).2

@@ -86,7 +86,7 @@ theorem countable_closure_empty {F : Type w} [Ring F] :
 /-- **A field integral over a countable subring is small.**  If every element of a field `F` is
 integral over a countable subring, then `F` is `u`-small, whatever universe `F` lives in. -/
 theorem small_of_isIntegral_subring {F : Type w} [Field F] (A : Subring F) [Countable A]
-    (h : ∀ x : F, IsIntegral A x) : Small.{u} F := by
+    (h : ∀ x : F, _root_.IsIntegral A x) : Small.{u} F := by
   have halg : Algebra.IsAlgebraic A F := ⟨fun x => (h x).isAlgebraic⟩
   have hc : Cardinal.mk A ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0_iff.mpr ‹Countable A›
   have hF : Cardinal.mk F ≤ Cardinal.aleph0 :=
@@ -121,7 +121,7 @@ theorem stageToField_comp_stageMap {T T' : Finset F} (h : T ≤ T') :
 integral over the base stage's subring — the prime subring of `F`. -/
 theorem isIntegral_of_isIntegral_stageMap
     (h : ∀ (T T' : Finset F) (hT : T ≤ T'), RingHom.IsIntegral (stageMap F hT)) (x : F) :
-    IsIntegral (Subring.closure ((∅ : Finset F) : Set F)) x := by
+    _root_.IsIntegral (Subring.closure ((∅ : Finset F) : Set F)) x := by
   obtain ⟨p, hp, hpx⟩ :=
     h ∅ {x} (by simp)
       ((stageEquiv F {x}).symm ⟨x, Subring.subset_closure (by simp)⟩)

@@ -67,7 +67,7 @@ complete.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.Sites TopologicalSpace
 
 attribute [local instance] Stacks.Sites.AbelianPullback.cartesianMonoidalCategorySheaf
   Stacks.Sites.AbelianPullback.braidedCategorySheaf

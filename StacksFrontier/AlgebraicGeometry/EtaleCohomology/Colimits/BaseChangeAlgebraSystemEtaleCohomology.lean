@@ -103,7 +103,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open Stacks.WeakSites.ColimitSiteCohomology
 

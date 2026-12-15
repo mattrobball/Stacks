@@ -48,6 +48,7 @@ admissibility is a property and the splittings are produced from it.
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedModule
 
 open CategoryTheory
@@ -184,3 +185,4 @@ theorem isDistinguishedTriangle_gradedSplit (δ : Hom Z (shift X 1))
 end
 
 end DifferentialGradedModule
+end Stacks

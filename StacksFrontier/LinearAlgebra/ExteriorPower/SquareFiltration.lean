@@ -92,7 +92,7 @@ variable {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M] [AddCommGrou
   [Module A N]
 
 /-- The `n`-th exterior power of `c • f` is `c ^ n` times the `n`-th exterior power of `f`. -/
-theorem map_smul_eq_pow_smul (n : ℕ) (c : A) (f : M →ₗ[A] N) :
+theorem _root_.Stacks.exteriorPower.map_smul_eq_pow_smul (n : ℕ) (c : A) (f : M →ₗ[A] N) :
     map n (c • f) = c ^ n • map n f := by
   refine linearMap_ext (AlternatingMap.ext fun m => ?_)
   simp only [LinearMap.compAlternatingMap_apply, map_apply_ιMulti, LinearMap.smul_apply]

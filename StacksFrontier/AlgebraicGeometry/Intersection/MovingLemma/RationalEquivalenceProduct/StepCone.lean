@@ -21,7 +21,7 @@ one of the `W`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula AlgebraicGeometry.ProjectiveSpaceOfModule
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule
 
 universe u
 
@@ -53,17 +53,17 @@ theorem topologicalKrullDim_eq_of_isOpenImmersion (k : Type u) [Field k] {X Y : 
 
 /-- A point of projective space whose closure has dimension `m` has relative dimension `m`. -/
 theorem relativeDimension_eq_of_topologicalKrullDim_closure (k : Type u) [Field k] [IsAlgClosed k]
-    (N : ℕ) (w : projectiveSpaceOfModule k (Fin (N + 1) → k)) {m : ℕ}
-    (h : topologicalKrullDim ↥(closure ({w} : Set (projectiveSpaceOfModule k (Fin (N + 1) → k)))) =
+    (N : ℕ) (w : AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) {m : ℕ}
+    (h : topologicalKrullDim ↥(closure ({w} : Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)))) =
       (m : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction
-      (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w = m := by
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w = m := by
   rw [topologicalKrullDim_closure_eq
-    (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))] at h
+    (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))] at h
   have := Stacks.Chow.BertiniChain.relativeDimension_nonneg_of_field k
-    (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w
+    (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w
   have h' : m = (relativeDimension (fieldChowSituation k).dimensionFunction
-      (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w).toNat := by
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w).toNat := by
     exact_mod_cast h.symm
   omega
 
@@ -71,47 +71,47 @@ theorem relativeDimension_eq_of_topologicalKrullDim_closure (k : Type u) [Field 
 theorem relativeDimension_genericPoint_projectiveSpaceOfModule (k : Type u) [Field k]
     [IsAlgClosed k] (N : ℕ) :
     relativeDimension (fieldChowSituation k).dimensionFunction
-      (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
-      (genericPoint (projectiveSpaceOfModule k (Fin (N + 1) → k))) = N :=
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+      (genericPoint (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k))) = N :=
   relativeDimension_eq_of_topologicalKrullDim_closure k N _ (by
     rw [genericPoint_closure, topologicalKrullDim_univ]
-    exact topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq (Module.finrank_fin_fun k))
+    exact AlgebraicGeometry.topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq (Module.finrank_fin_fun k))
 
 /-- The image of the generic point of an irreducible closed subscheme `X` of `𝐏(V)` has relative
 dimension `dim X`. -/
 theorem relativeDimension_image_genericPoint (k : Type u) [Field k] [IsAlgClosed k] (N : ℕ)
-    {X : Scheme.{u}} (iX : X ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
+    {X : Scheme.{u}} (iX : X ⟶ AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
     [IrreducibleSpace X] {n : ℕ} (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction
-      (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (iX.base (genericPoint X)) = n :=
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (iX.base (genericPoint X)) = n :=
   relativeDimension_eq_of_topologicalKrullDim_closure k N _ (by
     rw [← image_closure_singleton_eq, genericPoint_closure,
-      topologicalKrullDim_image_eq_of_isEmbedding iX.isClosedEmbedding.isEmbedding,
+      AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding iX.isClosedEmbedding.isEmbedding,
       topologicalKrullDim_univ, hn])
 
 open scoped Classical in
 /-- If two points of projective space intersect properly, every point of the intersection of their
 closures satisfies the relative dimension bound of a proper intersection. -/
 theorem relativeDimension_add_le_of_intersectProperly (k : Type u) [Field k] [IsAlgClosed k]
-    (N : ℕ) {c x : projectiveSpaceOfModule k (Fin (N + 1) → k)}
-    (hprop : AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single c (1 : ℤ))
+    (N : ℕ) {c x : AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)}
+    (hprop : AlgebraicGeometry.AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single c (1 : ℤ))
       (Function.locallyFinsuppWithin.single x (1 : ℤ))) :
-    ∀ w ∈ closure ({c} : Set (projectiveSpaceOfModule k (Fin (N + 1) → k))) ∩
-        closure ({x} : Set (projectiveSpaceOfModule k (Fin (N + 1) → k))),
+    ∀ w ∈ closure ({c} : Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k))) ∩
+        closure ({x} : Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k))),
       relativeDimension (fieldChowSituation k).dimensionFunction
-          (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
-          (genericPoint (projectiveSpaceOfModule k (Fin (N + 1) → k))) +
+          (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+          (genericPoint (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k))) +
         relativeDimension (fieldChowSituation k).dimensionFunction
-          (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w ≤
+          (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w ≤
       relativeDimension (fieldChowSituation k).dimensionFunction
-          (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) c +
+          (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) c +
         relativeDimension (fieldChowSituation k).dimensionFunction
-          (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) x := by
+          (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) x := by
   intro w hw
-  have hdP : topologicalKrullDim (projectiveSpaceOfModule k (Fin (N + 1) → k)) =
+  have hdP : topologicalKrullDim (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) =
       (N : WithBot ℕ∞) :=
-    topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq (Module.finrank_fin_fun k)
-  have hset := AlgebraicCycle.IntersectProperly.of_ne_zero hprop (x := c) (y := x)
+    AlgebraicGeometry.topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq (Module.finrank_fin_fun k)
+  have hset := AlgebraicGeometry.AlgebraicCycle.IntersectProperly.of_ne_zero hprop (x := c) (y := x)
     (by simp [Function.locallyFinsuppWithin.single_apply])
     (by simp [Function.locallyFinsuppWithin.single_apply])
   rw [AlgebraicGeometry.intersectProperly_iff] at hset
@@ -119,24 +119,24 @@ theorem relativeDimension_add_le_of_intersectProperly (k : Type u) [Field k] [Is
       topologicalKrullDim _ ≤
     topologicalKrullDim ↥(closure ({c} : Set _)) + topologicalKrullDim ↥(closure ({x} : Set _))
     at hset
-  have hwle : topologicalKrullDim ↥(closure ({w} : Set (projectiveSpaceOfModule k
+  have hwle : topologicalKrullDim ↥(closure ({w} : Set (AlgebraicGeometry.projectiveSpaceOfModule k
       (Fin (N + 1) → k)))) ≤ topologicalKrullDim ↥(closure ({c} : Set _) ∩ closure ({x} : Set _)) :=
     topologicalKrullDim_le_of_subset
       ((isClosed_closure.inter isClosed_closure).closure_subset_iff.mpr
         (Set.singleton_subset_iff.mpr hw))
   have h₂ := (add_le_add_left hwle _).trans hset
-  have hcl := topologicalKrullDim_closure_eq (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+  have hcl := topologicalKrullDim_closure_eq (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
   rw [hcl, hcl, hcl, hdP] at h₂
   have h₃ : ((relativeDimension (fieldChowSituation k).dimensionFunction
-      (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w).toNat + N : ℕ) ≤
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) w).toNat + N : ℕ) ≤
       (relativeDimension (fieldChowSituation k).dimensionFunction
-        (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) c).toNat +
+        (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) c).toNat +
       (relativeDimension (fieldChowSituation k).dimensionFunction
-        (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) x).toNat := by
+        (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) x).toNat := by
     exact_mod_cast h₂
   have := relativeDimension_genericPoint_projectiveSpaceOfModule k N
   have hnn := Stacks.Chow.BertiniChain.relativeDimension_nonneg_of_field k
-    (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+    (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
   have := hnn w
   have := hnn c
   have := hnn x
@@ -240,30 +240,30 @@ theorem mem_closure_or_exists_mem_of_apply_ne_zero {Y : Scheme.{u}} (z : Y)
 open scoped Classical in
 /-- **The cone of Tag 0B0E, read on an open subvariety `Y` of `X̄`.** -/
 theorem exists_cone_data (k : Type u) [Field k] [IsAlgClosed k] {Xb : Scheme.{u}} (N : ℕ)
-    (iX : Xb ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
-    [IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))]
+    (iX : Xb ⟶ AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
+    [AlgebraicGeometry.IsVariety k (iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))]
     {n r s : ℕ} (hn : topologicalKrullDim Xb = (n : WithBot ℕ∞)) (hs : s < n) (hr : r < n)
     {Y : Scheme.{u}} (j₀ : Y ⟶ Xb) [IsOpenImmersion j₀]
-    (hU : Set.range j₀.base ⊆ regularLocus Xb)
+    (hU : Set.range j₀.base ⊆ AlgebraicGeometry.regularLocus Xb)
     (z : Y) (hz : topologicalKrullDim (closure ({z} : Set Y)) = (s : WithBot ℕ∞))
     {κ : Type*} [Finite κ] (T : κ → IrreducibleCloseds Y)
     (hTd : ∀ i, topologicalKrullDim (T i : Set Y) = (r : WithBot ℕ∞)) :
-    ∃ (C : IrreducibleCloseds (projectiveSpaceOfModule k (Fin (N + 1) → k)))
+    ∃ (C : IrreducibleCloseds (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)))
       (S : Finset (IrreducibleCloseds Y)) (mW : IrreducibleCloseds Y → ℤ),
       cycleComap j₀ j₀.isOpenEmbedding.injective
           (cycleComap iX iX.isClosedEmbedding.injective
             (torFormulaCycleIntersectionProduct (fieldChowSituation k)
-              (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+              (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
               (isRegular_projectiveSpaceOfModule k _) (s : ℤ)
               (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint 1)
               (Function.locallyFinsuppWithin.single (iX.base (genericPoint Xb)) 1))) =
         Function.locallyFinsuppWithin.single z 1 +
           ∑ W ∈ S, mW W • Function.locallyFinsuppWithin.single W.isIrreducible.genericPoint 1 ∧
-      AlgebraicCycle.IntersectProperly
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly
           (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint (1 : ℤ))
           (Function.locallyFinsuppWithin.single (iX.base (genericPoint Xb)) (1 : ℤ)) ∧
       relativeDimension (fieldChowSituation k).dimensionFunction
-          (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) C.isIrreducible.genericPoint +
+          (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) C.isIrreducible.genericPoint +
             (n : ℤ) = (N : ℤ) + s ∧
       (∀ W ∈ S, topologicalKrullDim (W : Set Y) = (s : WithBot ℕ∞) ∧
         ∀ i, (topologicalKrullDim ↥((W : Set Y) ∩ (T i : Set Y)) ≤
@@ -281,17 +281,17 @@ theorem exists_cone_data (k : Type u) [Field k] [IsAlgClosed k] {Xb : Scheme.{u}
   obtain ⟨XC, hXC, hXgen⟩ := exists_irreducibleCloseds_eq_range iX
   obtain ⟨C, S, m, hprop, hdisp, -, hZS, -, hdimW, hleW, hltW⟩ :=
     exists_intersectProperly_cycleComap_torFormulaCycleIntersectionProduct_eq k
-      (Fin (N + 1) → k) hV iX hn hs j₀ hU (IrreducibleCloseds.closureSingleton z) hz T
+      (Fin (N + 1) → k) hV iX hn hs j₀ hU (TopologicalSpace.IrreducibleCloseds.closureSingleton z) hz T
       (d' := fun _ => r) (fun _ => hr) hTd XC hXC
   rw [hXgen] at hprop hdisp
-  rw [AlgebraicCycle.genericPoint_closureSingleton] at hdisp
+  rw [AlgebraicGeometry.AlgebraicCycle.genericPoint_closureSingleton] at hdisp
   set Pd := torFormulaCycleIntersectionProduct (fieldChowSituation k)
-      (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
       (isRegular_projectiveSpaceOfModule k _) (s : ℤ)
       (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint 1)
       (Function.locallyFinsuppWithin.single (iX.base (genericPoint Xb)) 1)
   have hWne : ∀ W ∈ S, W.isIrreducible.genericPoint ≠ z := fun W hW h =>
-    hZS (by rwa [← h, AlgebraicCycle.closureSingleton_genericPoint])
+    hZS (by rwa [← h, AlgebraicGeometry.AlgebraicCycle.closureSingleton_genericPoint])
   have hdispAt : ∀ y : Y, Pd (iX.base (j₀.base y)) =
       (Function.locallyFinsuppWithin.single z (1 : ℤ) +
         ∑ W ∈ S, m W • Function.locallyFinsuppWithin.single W.isIrreducible.genericPoint 1 :
@@ -301,12 +301,12 @@ theorem exists_cone_data (k : Type u) [Field k] [IsAlgClosed k] {Xb : Scheme.{u}
     rw [hdispAt, single_add_sum_smul_single_apply_of_forall_ne z z S m
       fun W hW => (hWne W hW).symm]
     simp
-  have hdP := topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV
+  have hdP := AlgebraicGeometry.topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV
   obtain ⟨hz₀, hz₀s⟩ := Stacks.Intersection.mem_inter_of_torFormula_single_single_ne_zero k
-    (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (isRegular_projectiveSpaceOfModule k _)
+    (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (isRegular_projectiveSpaceOfModule k _)
     hdP (s : ℤ) _ _ _ hcoef
   obtain ⟨hG1, hG2⟩ := add_eq_and_forall_exists_apply_ne_zero
-    (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (isRegular_projectiveSpaceOfModule k _)
+    (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (isRegular_projectiveSpaceOfModule k _)
     (s : ℤ) hcoef hz₀ hz₀s (relativeDimension_add_le_of_intersectProperly k N hprop) N hdP.le
   refine ⟨C, S, m, hdisp, hprop,
     by linarith [hG1, relativeDimension_image_genericPoint k N iX hn,
@@ -319,7 +319,7 @@ theorem exists_cone_data (k : Type u) [Field k] [IsAlgClosed k] {Xb : Scheme.{u}
     change topologicalKrullDim ↥(closure ({z} : Set Y) ∩ (T i : Set Y)) + topologicalKrullDim Y ≤
       topologicalKrullDim ↥(closure ({z} : Set Y)) + topologicalKrullDim ↥(T i : Set Y) at hip
     rwa [topologicalKrullDim_eq_of_isOpenImmersion k
-      (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) j₀, hn, hz, hTd i,
+      (iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) j₀, hn, hz, hTd i,
       ← Nat.cast_add] at hip
   · intro y hy
     obtain ⟨y', hyy', -, hPz'⟩ := exists_mem_closure_of_forall_mem_inter iX j₀ hG2

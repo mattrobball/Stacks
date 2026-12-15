@@ -64,7 +64,8 @@ enlarges a carrier by the universe of the target ring.
 * [Stacks Project, Tag 066W](https://stacks.math.columbia.edu/tag/066W)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe uA uB u v
 
@@ -277,3 +278,4 @@ theorem isPerfect_derivedExtensionScalars (f : A →+* B)
 end CanonicalExtendScalars
 
 end StacksDraft.Perfect
+end Stacks

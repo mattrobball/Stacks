@@ -35,13 +35,15 @@ action on sections over `U` alone: only the former is stable under restriction, 
 submodule of a presheaf of modules has to be. For a sheaf of commutative rings the two agree.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v v₁ u₁ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -94,7 +96,7 @@ theorem mem_annihilatorObj_of_locally (M : SheafOfModules.{v} R) {U : Cᵒᵖ}
 /-- **The annihilator of a sheaf of modules**, the sheaf of ideals of `R` whose sections over `U`
 are the sections of `R` over `U` annihilating `M`. -/
 @[ega "0 5.3.7"]
-noncomputable def annihilator (M : SheafOfModules.{v} R) : (unit R).Submodule where
+noncomputable def annihilator (M : SheafOfModules.{v} R) : (_root_.SheafOfModules.unit R).Submodule where
   obj U := annihilatorObj M U
   map f a ha := map_mem_annihilatorObj M f (a := a) ha
   isSheaf {_U} a ha := mem_annihilatorObj_of_locally M a ha fun _ _ hf => hf
@@ -114,3 +116,4 @@ theorem smul_eq_zero_of_mem_annihilator (M : SheafOfModules.{v} R) {U : Cᵒᵖ}
 end SheafOfModules
 
 end
+end Stacks

@@ -41,7 +41,7 @@ universe u v w x
 
 /-- Finite presentation transports along a ring isomorphism with a compatible additive
 equivalence. -/
-theorem Module.FinitePresentation.of_addEquiv {R : Type u} {R' : Type v} {M : Type w}
+theorem _root_.Stacks.Module.FinitePresentation.of_addEquiv {R : Type u} {R' : Type v} {M : Type w}
     {M' : Type x} [CommRing R] [CommRing R'] [AddCommGroup M] [Module R M] [AddCommGroup M']
     [Module R' M'] (σ : R ≃+* R') (e : M ≃+ M')
     (he : ∀ (r : R) (x : M), e (r • x) = σ r • e x) (h : Module.FinitePresentation R M) :

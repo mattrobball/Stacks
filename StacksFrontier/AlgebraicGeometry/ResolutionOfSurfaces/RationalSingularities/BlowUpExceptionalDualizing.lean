@@ -79,9 +79,10 @@ dualizing module, and the consequences of identifying `ω_E` with the dualizing 
 * [Stacks Project, Tag 0B8K](https://stacks.math.columbia.edu/tag/0B8K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -89,6 +90,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -125,10 +127,10 @@ variable [IsNoetherianRing A]
 the restriction of `AlgebraicGeometry.BlowUpDualizing.twistNegOneIsoDivisorSheaf`, pullback
 commuting with the tensor powers of an invertible module. -/
 def normalSheafIsoCurveTwistSheaf :
-    (Scheme.Modules.pullback (exceptionalImmersion A)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj
         (Stacks.Divisors.divisorSheaf (exceptionalIdeal (centre A))) ≅
       curveTwistSheaf A (-1) :=
-  (Scheme.Modules.pullback (exceptionalImmersion A)).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).mapIso
       (twistNegOneIsoDivisorSheaf A).symm ≪≫
     pullbackTwistSheafIso A (-1)
 
@@ -155,7 +157,7 @@ as `i^* 𝒪_X(E) ⊗ i^* ω_X`, and
 `𝒪_E(-1)`. -/
 theorem nonempty_exceptionalDualizingModule_iso_curveTwist (ωX : (blowUpScheme A).Modules) :
     Nonempty (exceptionalDualizingModule A ωX ≅
-      curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) := by
+      curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) := by
   obtain ⟨e⟩ := Stacks.Divisors.nonempty_homologyOne_derivedSheafHomExactSupport_iso
     (exceptionalIdeal (centre A)) ωX
   refine ⟨e ≪≫ Stacks.SheafOfModules.tensorSheafBraiding (exceptionalCurve A).presheaf
@@ -168,3 +170,4 @@ end Noetherian
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

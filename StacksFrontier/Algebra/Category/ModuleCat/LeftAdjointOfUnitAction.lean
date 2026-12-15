@@ -29,6 +29,7 @@ with other functors `M ↦ 𝒪_X ⊗_A M` defined differently: it suffices to c
 * `ModuleCat.rightAdjointIsoOfSectionsHomEquiv`, `ModuleCat.leftAdjointIsoOfSectionsHomEquiv`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -38,6 +39,7 @@ universe u w₁ w₂
 variable {A : Type u} [CommRing A] {𝒞 : Type w₁} [Category.{w₂} 𝒞] [Preadditive 𝒞]
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {Φ : ModuleCat.{u} A ⥤ 𝒞} [Φ.Additive] {G : 𝒞 ⥤ ModuleCat.{u} A} (adj : Φ ⊣ G)
   {U : 𝒞} (θ : Φ.obj (ModuleCat.of A A) ≅ U)
@@ -80,14 +82,14 @@ omit [Preadditive 𝒞] [Φ.Additive] in
 /-- The section `x` goes to `θ.inv` followed by the morphism adjoint to
 `moduleCatSingletonHom x`. -/
 theorem moduleCatSectionsHomEquiv_apply (F : 𝒞) (x : G.obj F) :
-    adj.moduleCatSectionsHomEquiv θ F x =
+    (Adjunction.moduleCatSectionsHomEquiv adj θ F x) =
       θ.inv ≫ (adj.homEquiv _ _).symm (moduleCatSingletonHom x) := rfl
 
 omit [Preadditive 𝒞] [Φ.Additive] in
 /-- `moduleCatSectionsHomEquiv` is natural in `F`: applying `G(f)` to a section is postcomposing
 with `f`. -/
 theorem moduleCatSectionsHomEquiv_naturality {F F' : 𝒞} (f : F ⟶ F') (x : G.obj F) :
-    adj.moduleCatSectionsHomEquiv θ F' (G.map f x) = adj.moduleCatSectionsHomEquiv θ F x ≫ f := by
+    (Adjunction.moduleCatSectionsHomEquiv adj θ F' (G.map f x)) = (Adjunction.moduleCatSectionsHomEquiv adj θ F x) ≫ f := by
   rw [moduleCatSectionsHomEquiv_apply, moduleCatSectionsHomEquiv_apply, Category.assoc,
     ← Adjunction.homEquiv_naturality_right_symm]
   congr 2
@@ -95,8 +97,8 @@ theorem moduleCatSectionsHomEquiv_naturality {F F' : 𝒞} (f : F ⟶ F') (x : G
 
 /-- `moduleCatSectionsHomEquiv` is additive: a sum of sections goes to the sum of morphisms. -/
 theorem moduleCatSectionsHomEquiv_add (F : 𝒞) (x y : G.obj F) :
-    adj.moduleCatSectionsHomEquiv θ F (x + y) =
-      adj.moduleCatSectionsHomEquiv θ F x + adj.moduleCatSectionsHomEquiv θ F y := by
+    (Adjunction.moduleCatSectionsHomEquiv adj θ F (x + y)) =
+      (Adjunction.moduleCatSectionsHomEquiv adj θ F x) + (Adjunction.moduleCatSectionsHomEquiv adj θ F y) := by
   rw [moduleCatSectionsHomEquiv_apply, moduleCatSectionsHomEquiv_apply,
     moduleCatSectionsHomEquiv_apply, ← Preadditive.comp_add, ← Adjunction.homAddEquiv_symm_add]
   congr 2
@@ -106,8 +108,8 @@ omit [Preadditive 𝒞] [Φ.Additive] in
 /-- `moduleCatSectionsHomEquiv` turns the action of `a ∈ A` on sections into precomposition with
 `moduleCatUnitAction θ a`. -/
 theorem moduleCatSectionsHomEquiv_smul (F : 𝒞) (a : A) (x : G.obj F) :
-    adj.moduleCatSectionsHomEquiv θ F (a • x) =
-      moduleCatUnitAction θ a ≫ adj.moduleCatSectionsHomEquiv θ F x := by
+    (Adjunction.moduleCatSectionsHomEquiv adj θ F (a • x)) =
+      moduleCatUnitAction θ a ≫ (Adjunction.moduleCatSectionsHomEquiv adj θ F x) := by
   rw [moduleCatSectionsHomEquiv_apply, moduleCatSectionsHomEquiv_apply, moduleCatUnitAction,
     Category.assoc, Category.assoc, Iso.hom_inv_id_assoc,
     ← Adjunction.homEquiv_naturality_left_symm]
@@ -117,6 +119,7 @@ theorem moduleCatSectionsHomEquiv_smul (F : 𝒞) (a : A) (x : G.obj F) :
 end CategoryTheory.Adjunction
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {G₁ G₂ : 𝒞 ⥤ ModuleCat.{u} A} {U : 𝒞} (μ : A → (U ⟶ U))
   (β₁ : ∀ F, G₁.obj F ≃ (U ⟶ F)) (β₂ : ∀ F, G₂.obj F ≃ (U ⟶ F))
@@ -159,3 +162,4 @@ def leftAdjointIsoOfSectionsHomEquiv {Φ₁ Φ₂ : ModuleCat.{u} A ⥤ 𝒞} (a
 end ModuleCat
 
 end
+end Stacks

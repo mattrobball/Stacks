@@ -10,13 +10,13 @@ public import StacksFrontier.AlgebraicGeometry.TopDegreeBaseChange.TopDegreeTens
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Perfect.SupportedFraction (supportPush)
@@ -240,7 +240,7 @@ theorem transverse_res_final_chain {𝒞 : Type*} [Category 𝒞]
 
 section Excision
 
-open StacksDraft.DerivedCategoryHomology (mapDerivedCategoryHomologyIso)
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology (mapDerivedCategoryHomologyIso)
 
 variable {Y' Y : RingedSpace.{u, u}} (f : Y' ⟶ Y) [SheafedSpace.IsOpenImmersion f]
   (T : Set Y.carrier) (hT : IsClosed T)

@@ -59,16 +59,18 @@ source, which works with an extension of `K` to `X` instead of `D_U K`.
 * [Stacks Project, Tag 0G5A](https://stacks.math.columbia.edu/tag/0G5A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Duality
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {U : Scheme.{u}} (p : U ⟶ Spec (CommRingCat.of k))
-  [IsSeparated p] [LocallyOfFiniteType p] [QuasiCompact p] (c : CompactificationOf (Over.mk p))
+variable {k : Type u} [Field k] {U : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+  [AlgebraicGeometry.IsSeparated p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] (c : CompactificationOf (Over.mk p))
 
 /-- **The `k`-linear duality isomorphism of [Stacks, Tag 0G5A]**
 `Hom_k(H^i(U, K), k) ≃ H^{-i}_c(U, R𝓗om(K, ω_{U/k}^•))`, for the compactification `c` at which
@@ -119,7 +121,7 @@ def compactSupportDualityEquiv (K : BoundedCoherentDerived U) (i : ℤ) :
   haveI := isNoetherian_of_locallyOfFiniteType p
   letI := Module.Dual.limitTopology k ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).obj
         ((derivedGlobalSectionsOver p).obj K.obj))
-  (compactSupportDualityLinearEquiv p c K i).toContinuousLinearEquivOfIsHomeomorph
+  (LinearEquiv.toContinuousLinearEquivOfIsHomeomorph (compactSupportDualityLinearEquiv p c K i))
     (isHomeomorph_compactSupportDualityOfPoints c _ (-i) _)
 
 /-- **Stacks Project, Tag 0G5A, functoriality.** The isomorphisms of
@@ -152,3 +154,4 @@ theorem compactSupportDualityEquiv_naturality {K K' : BoundedCoherentDerived U} 
 end AlgebraicGeometry
 
 end
+end Stacks

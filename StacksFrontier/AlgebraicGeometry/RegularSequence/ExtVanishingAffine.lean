@@ -298,7 +298,7 @@ theorem subsingleton_ext_of_isAffine_of_iso_free
   refine subsingleton_ext_of_isWeaklyRegularOn N rs E hann ?_ q hq
   refine IsWeaklyRegularOn.of_iso _ ?_ h2
   exact (Scheme.Modules.restrictFunctor X.isoSpec.hom).mapIso (tildeFinsupp ι) ≪≫
-    (Scheme.Modules.restrictFreeIso X.isoSpec.hom ι).symm ≪≫ e.symm
+    (AlgebraicGeometry.Scheme.Modules.restrictFreeIso X.isoSpec.hom ι).symm ≪≫ e.symm
 
 end Stacks.RegularSequence
 

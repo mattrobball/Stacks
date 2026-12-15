@@ -52,15 +52,17 @@ All names are in the namespace `AlgebraicGeometry.Space.FormalGlueingSituation`.
 * [Stacks Project, Tag 000P](https://stacks.math.columbia.edu/tag/000P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -79,7 +81,7 @@ section AffineLine
 variable (B S hS)
 
 /-- The affine line `𝔸¹_S` is contained in the big fppf site of `S`. -/
-theorem contains_affineSpace_punit (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+theorem contains_affineSpace_punit (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     B.Contains 𝔸(PUnit.{u + 1}; S) :=
   (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact (𝔸(PUnit.{u + 1}; S) ↘ S)).trans_lt hS
 
@@ -91,24 +93,24 @@ noncomputable abbrev affineLineSite : BigFppfOver B S hS :=
 theorem mk_sections_le_mk_hom_affineLineSite (W : BigFppfOver B S hS) :
     #Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) ≤ #(W ⟶ affineLineSite B S hS) := by
   refine Cardinal.mk_le_of_injective (f := fun s => Over.homMk
-    (ObjectProperty.homMk (AffineSpace.homOfVector (B.inclusion.map W.hom) fun _ => s))
-    (ObjectProperty.hom_ext _ (AffineSpace.homOfVector_over _ _))) ?_
+    (ObjectProperty.homMk (AlgebraicGeometry.AffineSpace.homOfVector (B.inclusion.map W.hom) fun _ => s))
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.AffineSpace.homOfVector_over _ _))) ?_
   intro s s' h
   have := congrArg (fun g : W ⟶ affineLineSite B S hS =>
-    g.left.hom.appTop (AffineSpace.coord S PUnit.unit)) h
+    g.left.hom.appTop (AlgebraicGeometry.AffineSpace.coord S PUnit.unit)) h
   simp only [Over.homMk_left, ObjectProperty.homMk_hom] at this
-  rwa [AffineSpace.homOfVector_appTop_coord, AffineSpace.homOfVector_appTop_coord] at this
+  rwa [AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord] at this
 
 /-- A morphism to the affine line is determined by a global section. -/
 theorem mk_hom_affineLineSite_le_mk_sections (W : BigFppfOver B S hS) :
     #(W ⟶ affineLineSite B S hS) ≤ #Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) := by
   refine Cardinal.mk_le_of_injective
-    (f := fun g : W ⟶ affineLineSite B S hS => g.left.hom.appTop (AffineSpace.coord S PUnit.unit))
+    (f := fun g : W ⟶ affineLineSite B S hS => g.left.hom.appTop (AlgebraicGeometry.AffineSpace.coord S PUnit.unit))
     ?_
   intro g g' h
   have hw : ∀ k : W ⟶ affineLineSite B S hS, k.left.hom ≫ (𝔸(PUnit.{u + 1}; S) ↘ S) =
       (B.inclusion.map W.hom) := fun k => congrArg (fun t => t.hom) (Over.w k)
-  refine Over.OverMorphism.ext (ObjectProperty.hom_ext _ (AffineSpace.hom_ext ?_ ?_))
+  refine Over.OverMorphism.ext (ObjectProperty.hom_ext _ (AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_))
   · rw [hw, hw]
   · intro i
     exact h
@@ -185,28 +187,28 @@ which morphisms from `W ×_X J` to sheaves can be tested: `E` is `W ×_P A` for 
 theorem exists_legBound (D : FormalGlueingSituation B S hS)
     {P J : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (π : P ⟶ D.X) (j : J ⟶ D.X)
     (hJ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) J)
-    (hQ : IsAlgebraicSpace B S hS (pullback π j)) {U : BigFppfOver B S hS}
+    (hQ : IsAlgebraicSpace B S hS (Limits.pullback π j)) {U : BigFppfOver B S hS}
     (x : yoneda.obj U ⟶ D.X) :
     ∃ μ : Cardinal.{u}, μ < B.cutoff ∧ ∀ (V : BigFppfOver B S hS) (v : V ⟶ U),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map v) →
       ∀ (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ P) (q : W ⟶ V),
         IsPullback p (yoneda.map q) π (yoneda.map v ≫ x) →
         ∃ (E : BigFppfOver B S hS) (e : E ⟶ W),
-          ((BigFppfOver.toScheme B S hS).obj E).size ≤ μ ∧
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj E)) ≤ μ ∧
           ∀ {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u},
             Presheaf.IsSheaf (BigFppfOver.topology B S hS) T →
             ∀ (a b : yoneda.obj W ⟶ T), yoneda.map e ≫ a = yoneda.map e ≫ b →
               pullback.fst (p ≫ π) j ≫ a = pullback.fst (p ≫ π) j ≫ b := by
   have := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-    (@Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   obtain ⟨A, c, hcs, hce⟩ := hQ.exists_atlas
   let r : yoneda.obj A ⟶ P := c ≫ pullback.fst π j
   obtain ⟨M, m₁, m₂, hM⟩ := exists_isPullback_yoneda D.algebraicSpace_X x (r ≫ π)
-  refine ⟨((BigFppfOver.toScheme B S hS).obj M).size, M.left.property, ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj M)), M.left.property, ?_⟩
   intro V v hv W p q hpb
   obtain ⟨E, f₁, s, hE⟩ := exists_isPullback_yoneda D.algebraicSpace_X (yoneda.map v ≫ x) (r ≫ π)
   -- the object `E` maps to `W`, and is `W ×_P A`
@@ -227,7 +229,7 @@ theorem exists_legBound (D : FormalGlueingSituation B S hS)
     inferInstance v).2 hv
   have hko := (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hk.flip hvo
   have hko' := prop_preimage_of_presheaf B S hS
     inferInstance k hko
@@ -238,13 +240,13 @@ theorem exists_legBound (D : FormalGlueingSituation B S hS)
     fun {T} hT a b hab => ?_⟩
   rw [Functor.map_preimage] at hab
   -- the base change of the atlas to `W ×_X J`
-  let κ : pullback (p ≫ π) j ⟶ pullback π j :=
+  let κ : Limits.pullback (p ≫ π) j ⟶ Limits.pullback π j :=
     pullback.lift (pullback.fst _ _ ≫ p) (pullback.snd _ _) (by
       rw [Category.assoc, pullback.condition])
   have hbot : IsPullback (pullback.fst (p ≫ π) j) κ p (pullback.fst π j) :=
     IsPullback.of_bot (by rw [pullback.lift_snd]; exact IsPullback.of_hasPullback _ _)
       (pullback.lift_fst _ _ _).symm (IsPullback.of_hasPullback π j)
-  let ε : yoneda.obj E ⟶ pullback (p ≫ π) j :=
+  let ε : yoneda.obj E ⟶ Limits.pullback (p ≫ π) j :=
     pullback.lift e' (s ≫ c ≫ pullback.snd π j) (by
       rw [← Category.assoc, he'p, Category.assoc, Category.assoc, Category.assoc,
         pullback.condition, Category.assoc])
@@ -256,13 +258,13 @@ theorem exists_legBound (D : FormalGlueingSituation B S hS)
   have hε : IsPullback ε s κ c :=
     IsPullback.of_right (by rw [pullback.lift_fst]; exact hEW) hεκ hbot
   have hεs := (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hε.flip hcs
   have hεe := (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hε.flip hce
-  have hK : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback (p ≫ π) j) :=
-    Presheaf.isSheaf_pullback _ (p ≫ π) j (isAlgebraicSpace_yoneda B S hS W).isSheaf hJ
+  have hK : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback (p ≫ π) j) :=
+    CategoryTheory.Presheaf.isSheaf_pullback _ (p ≫ π) j (isAlgebraicSpace_yoneda B S hS W).isSheaf hJ
       D.algebraicSpace_X.isSheaf
   refine hom_ext_of_etale_atlas B S hS hK hT ε hεs hεe ?_
   rw [← Category.assoc, ← Category.assoc, pullback.lift_fst, hab]
@@ -284,9 +286,9 @@ theorem homPresheafSizeBound (hA : AffineBaseEssSurj B S hS)
     (D : FormalGlueingSituation B S hS) (G : glueingData D) (hG : affineLegs D G)
     {U : BigFppfOver B S hS} (x : yoneda.obj U ⟶ D.X) : HomPresheafSizeBound D G x := by
   let π := homPresheafProjection D G
-  have hQU : IsAlgebraicSpace B S hS (pullback π D.U.ι) :=
+  have hQU : IsAlgebraicSpace B S hS (Limits.pullback π D.U.ι) :=
     G.property.2.1.of_iso (@asIso _ _ _ _ (legEvalU D G) (isIso_legEvalU hA D G hG)).symm
-  have hQY : IsAlgebraicSpace B S hS (pullback π D.f) :=
+  have hQY : IsAlgebraicSpace B S hS (Limits.pullback π D.f) :=
     G.property.2.2.of_iso (@asIso _ _ _ _ (legEvalY D G) (isIso_legEvalY hA D G hG)).symm
   obtain ⟨μU, hμU, hlegU⟩ := exists_legBound D π D.U.ι (isOpenSubspace_U D).1.isSheaf hQU x
   obtain ⟨μY, hμY, hlegY⟩ := exists_legBound D π D.f D.algebraicSpace_Y.isSheaf hQY x
@@ -301,9 +303,9 @@ theorem homPresheafSizeBound (hA : AffineBaseEssSurj B S hS)
     (yoneda.map v ≫ x)
   let eW : W ≅ (BigAffineFppf.inclusion B S hS).obj W' :=
     Yoneda.fullyFaithful.preimageIso (hpb.isoIsPullback _ _ hpb')
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W')) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W')) :=
     W'.property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
     .of_isIso ((BigFppfOver.toScheme B S hS).map eW.hom)
   rw [Scheme.size_of_isAffine]
   refine max_le_max le_rfl ?_
@@ -367,3 +369,4 @@ theorem isEquivalence_finiteGlueingFunctor_of_affineBaseEssSurj (hA : AffineBase
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

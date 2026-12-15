@@ -32,11 +32,11 @@ on which the first rests.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.DeRham.CohomologicalGysin
 open Stacks.DeRham.GysinCupHodge
 open Stacks.SheafOfModules.Tensor (sheafTensor)
-open AlgebraicGeometry.SheafOfModules (canonicalPairingModule)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (canonicalPairingModule)
 open scoped Stacks.StandardDerivedModel
 
 universe u
@@ -100,33 +100,33 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Is
 with a class of `H^{0+c}(W, Ω^{0+c}_{W/A})`, both read through `hgroupModuleShiftIso`, the second
 after the identification of the degree of the forms. -/
 def cupOnProduct (p q c : ℕ)
-    (a : Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ q
-      (relativeDifferentialForms (prodStructure f) (p : ℤ)))
-    (b : Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + c)
-      (relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + (c : ℤ)))) :=
+    (a : Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ q
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (p : ℤ)))
+    (b : Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + c)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + (c : ℤ)))) :=
   (hodgeCupStructureSheaf (prodStructure f) p c q c).hom
-    ((hgroupModuleShiftIso (X := (pullback f f).toRingedSpace)
-      (relativeDifferentialForms (prodStructure f) (p : ℤ)) 0 q q (by simp)).hom a ⊗ₜ
-    (hgroupModuleShiftIso (X := (pullback f f).toRingedSpace)
-      (relativeDifferentialForms (prodStructure f) (c : ℤ)) 0 (0 + c) c (by push_cast; ring)).hom
-      ((Hfunctor (pullback f f).ringCatSheaf ⊤ (0 + c)).map
-        (eqToHom (congrArg (relativeDifferentialForms (prodStructure f)) (by push_cast; ring))) b))
+    ((hgroupModuleShiftIso (X := (Limits.pullback f f).toRingedSpace)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (p : ℤ)) 0 q q (by simp)).hom a ⊗ₜ
+    (hgroupModuleShiftIso (X := (Limits.pullback f f).toRingedSpace)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (c : ℤ)) 0 (0 + c) c (by push_cast; ring)).hom
+      ((Hfunctor (Limits.pullback f f).ringCatSheaf ⊤ (0 + c)).map
+        (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f)) (by push_cast; ring))) b))
 
 /-- **`p₁^*` on classes of forms**, the pullback of [Stacks, Tag 01F9] along the canonical map
 `Ωᵖ_{X/A} ⟶ p₁_*Ωᵖ_{W/A}`. -/
 def fstPullback (p q : ℕ) :
-    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (relativeDifferentialForms f (p : ℤ)) ⟶
-      Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ q
-        (relativeDifferentialForms (prodStructure f) (p : ℤ)) :=
+    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ⟶
+      Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ q
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (p : ℤ)) :=
   pullbackHgroup (CohomologyPullbackComparison.canonical (pullback.fst f f).toLRSHom.toShHom)
     0 (q : ℤ) q (by simp) (formsBaseChangeHom (pullback.fst f f) f (prodStructure f) (𝟙 _)
       (fst_comp_eq_prodStructure f) (p : ℤ))
 
 /-- **`p₂^*` on classes of forms.** -/
 def sndPullback (p q : ℕ) :
-    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (relativeDifferentialForms f (p : ℤ)) ⟶
-      Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ q
-        (relativeDifferentialForms (prodStructure f) (p : ℤ)) :=
+    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ⟶
+      Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ q
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (p : ℤ)) :=
   pullbackHgroup (CohomologyPullbackComparison.canonical (pullback.snd f f).toLRSHom.toShHom)
     0 (q : ℤ) q (by simp) (formsBaseChangeHom (pullback.snd f f) f (prodStructure f) (𝟙 _)
       (snd_comp_eq_prodStructure f) (p : ℤ))
@@ -135,8 +135,8 @@ variable (e : ℕ) [SmoothOfRelativeDimension (e + 1) f]
 
 /-- **The Gysin class `η = γ_Δ(1) ∈ Hⁿ(W, Ωⁿ_{W/A})` of the diagonal.** -/
 def diagonalClass :
-    Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + (e + 1))
-      (relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) :=
+    Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + (e + 1))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) :=
   haveI := smooth_prodStructure f (e + 1)
   gysinUnitClass (pullback.diagonal f) (prodStructure f)
     (diagonal_koszul_and_conormalRank f (e + 1)).1 (diagonal_koszul_and_conormalRank f (e + 1)).2
@@ -147,8 +147,8 @@ variable (σ : Spec (.of A) ⟶ X) [IsClosedImmersion σ] [LocallyOfFinitePresen
 /-- **`p₁^*ξ`**, in the spelling of
 `Stacks.DeRham.CohomologicalGysin.pullbackHgroup_sectionGysinClass_fst`. -/
 def fstSectionClass :
-    Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + (e + 1))
-      (relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) :=
+    Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + (e + 1))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) :=
   haveI : Smooth f := SmoothOfRelativeDimension.smooth (e + 1) f
   (pullbackHgroup (CohomologyPullbackComparison.canonical (pullback.fst f f).toLRSHom.toShHom)
     (0 : ℤ) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)) (0 + (e + 1)) (by omega)
@@ -159,8 +159,8 @@ def fstSectionClass :
 /-- **`p₂^*ξ`**, in the spelling of
 `Stacks.DeRham.CohomologicalGysin.pullbackHgroup_sectionGysinClass_snd`. -/
 def sndSectionClass :
-    Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + (e + 1))
-      (relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) :=
+    Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + (e + 1))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) :=
   haveI : Smooth f := SmoothOfRelativeDimension.smooth (e + 1) f
   (pullbackHgroup (CohomologyPullbackComparison.canonical (pullback.snd f f).toLRSHom.toShHom)
     (0 : ℤ) (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)) (0 + (e + 1)) (by omega)
@@ -173,7 +173,7 @@ def sndSectionClass :
 `H^{2n}(W, Ω^{2n-1}_{W/A})`. -/
 def StarIdentity : Prop :=
   ∀ θ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (e + 1)
-      (relativeDifferentialForms f (e : ℤ)),
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)),
     cupOnProduct f e (e + 1) (e + 1) ((fstPullback f e (e + 1)).hom θ) (diagonalClass f e) =
       cupOnProduct f e (e + 1) (e + 1) ((fstPullback f e (e + 1)).hom θ)
           (sndSectionClass f e σ) +
@@ -184,17 +184,17 @@ def StarIdentity : Prop :=
 `Hⁿ(X, Ωⁿ_{X/A})`. -/
 def CupTopInjective : Prop :=
   ∀ x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (e + 1)
-      (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)),
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)),
     cupOnProduct f (e + 1) (e + 1) (e + 1) ((sndPullback f (e + 1) (e + 1)).hom x)
         (fstSectionClass f e σ) = 0 → x = 0
 
 /-- The two instances of `CupFactorsThroughSection` the identity `(★)` rests on typecheck. -/
 example (hσ : σ ≫ f = 𝟙 _) : Prop :=
   CupFactorsThroughSection (pullback.fst f f) (pullback.snd f f) (sectionFst f σ hσ)
-      (relativeDifferentialForms f (e : ℤ)) (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
       (e + 1) ∧
     CupFactorsThroughSection (pullback.snd f f) (pullback.fst f f) (sectionSnd f σ hσ)
-      (relativeDifferentialForms f (e : ℤ)) (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
       (e + 1)
 
 end Stacks.WeilDeRham

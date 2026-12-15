@@ -49,33 +49,35 @@ subspaces of one algebraic space.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- On an affine scheme, the composite of the identity open with itself under a morphism is the
 morphism on global sections. -/
-theorem Scheme.Hom.appLE_top_top {X Y : Scheme.{u}} (f : X ⟶ Y) (h : (⊤ : X.Opens) ≤ f ⁻¹ᵁ ⊤) :
+theorem Scheme.Hom.appLE_top_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (h : (⊤ : X.Opens) ≤ f ⁻¹ᵁ ⊤) :
     f.appLE ⊤ ⊤ h = f.appTop := by
-  rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
   rfl
 
 variable (Y : AlgebraicSpaces B S hS) {V : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {φ : yoneda.obj V ⟶ Y.obj}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {φ : yoneda.obj V ⟶ Y.obj}
   (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
 
 /-- **The chart ideal is the ideal of global functions of the chart ideal sheaf.** -/
 theorem chartIdealAt_eq_ideal_chartKer (Z : ClosedSubspaces B S hS Y.obj) :
     chartIdealAt B S hS Y he Z =
-      (chartKer B S hS Y Z φ).ideal ⟨⊤, (isAffineOpen_top _ : IsAffineOpen _)⟩ := by
-  rw [chartIdealAt, definingIdealAt_eq_ker, chartKer, Scheme.Hom.ker_apply]
+      (chartKer B S hS Y Z φ).ideal ⟨⊤, (AlgebraicGeometry.isAffineOpen_top _ : AlgebraicGeometry.IsAffineOpen _)⟩ := by
+  rw [chartIdealAt, definingIdealAt_eq_ker, chartKer, AlgebraicGeometry.Scheme.Hom.ker_apply]
   rfl
 
 /-- **The chart ideal of an intersection of closed subspaces is contained in the sum of their
@@ -87,8 +89,8 @@ theorem chartIdealAt_iInf_le {ι : Sort*} (Z : ι → ClosedSubspaces B S hS Y.o
     chartIdealAt B S hS Y he ⟨⨅ i, (Z i).val, hZ⟩ ≤ ⨆ i, chartIdealAt B S hS Y he (Z i) := by
   let K := ⨆ i, chartIdealAt B S hS Y he (Z i)
   let U := chartOfSurjectiveEtale B S hS Y he
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
   have hK := ker_Γ_idealChartι B S hS K
   have hmem : U.obj.hom.app (op (idealChart B S hS K)) (idealChartι B S hS K) ∈
       (⨅ i, (Z i).val).obj (op (idealChart B S hS K)) := by
@@ -98,7 +100,7 @@ theorem chartIdealAt_iInf_le {ι : Sort*} (Z : ι → ClosedSubspaces B S hS Y.o
   exact ((mem_obj_iff_definingIdealAt_le B S hS Y ⟨⨅ i, (Z i).val, hZ⟩ U
     (idealChartι B S hS K)).1 hmem).trans hK.le
 
-variable {R : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
+variable {R : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
   {t s : R ⟶ V}
 
 /-- **The extension of the chart ideal along a morphism of charts** `q : R ⟶ V` is the chart ideal
@@ -106,9 +108,9 @@ of `Z` on the chart `R ⟶ V ⟶ Y`. -/
 theorem map_chartIdealAt_eq_ideal_chartKer (Z : ClosedSubspaces B S hS Y.obj) (q : R ⟶ V) :
     (chartIdealAt B S hS Y he Z).map ((BigFppfOver.toScheme B S hS).map q).appTop.hom =
       (chartKer B S hS Y Z (yoneda.map q ≫ φ)).ideal
-        ⟨⊤, (isAffineOpen_top _ : IsAffineOpen _)⟩ := by
+        ⟨⊤, (AlgebraicGeometry.isAffineOpen_top _ : AlgebraicGeometry.IsAffineOpen _)⟩ := by
   rw [← comap_chartKer B S hS Y Z φ q _ rfl, Stacks.Divisors.ideal_comap_appLE _ _ ⊤
-    (isAffineOpen_top _) ⊤ (isAffineOpen_top _) le_top, chartIdealAt_eq_ideal_chartKer]
+    (AlgebraicGeometry.isAffineOpen_top _) ⊤ (AlgebraicGeometry.isAffineOpen_top _) le_top, chartIdealAt_eq_ideal_chartKer]
   exact congrArg (fun f => Ideal.map (CommRingCat.Hom.hom f) _)
     (Scheme.Hom.appLE_top_top _ _).symm
 
@@ -121,25 +123,25 @@ theorem map_chartIdealAt_eq (hts : yoneda.map t ≫ φ = yoneda.map s ≫ φ)
       (chartIdealAt B S hS Y he Z).map ((BigFppfOver.toScheme B S hS).map s).appTop.hom := by
   rw [map_chartIdealAt_eq_ideal_chartKer, map_chartIdealAt_eq_ideal_chartKer, hts]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj R)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)] in
 /-- **A quasi-compact separated algebraic space has an affine surjective étale chart with affine
 relation.** There is an affine scheme `V` with a surjective étale `φ : V ⟶ Y` (Stacks 03H6), and
 `R = V ×_Y V` is affine because `Y` is separated. -/
-theorem exists_affine_chart_affine_relation (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_affine_chart_affine_relation (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYsep : IsAbsolutelySeparated B S hS hZ Y.obj) :
     ∃ (V R : BigFppfOver B S hS) (φ : yoneda.obj V ⟶ Y.obj) (t s : R ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj R) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
       IsPullback (yoneda.map t) (yoneda.map s) φ φ := by
   obtain ⟨U, f, het, hsurj⟩ := exists_affine_isSurjective_etaleChart B S hS Y.obj Y.property hYqc
   have het' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f := het
-  have hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U)) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f := het
+  have hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U)) :=
     U.property
   have hpb := het'.rep.isPullback' f
   exact ⟨_, _, f, het'.rep.fst' f, het'.rep.snd f, hU,
@@ -151,7 +153,7 @@ theorem exists_affine_chart_affine_relation (hZ : B.Contains (⊤_ Scheme.{u}))
 section ClosedChart
 
 variable (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
   (hts : yoneda.map t ≫ φ = yoneda.map s ≫ φ)
 
 /-- **The chart data of a closed subspace.** For a closed subspace `Z` of `Y`, an affine
@@ -163,17 +165,17 @@ structure ClosedChartData (Z : ClosedSubspaces B S hS Y.obj) where
   /-- The relation of the chart of `Z`. -/
   R' : BigFppfOver B S hS
   /-- The chart of `Z` is affine. -/
-  isAffine_V' : IsAffine ((BigFppfOver.toScheme B S hS).obj V')
+  isAffine_V' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')
   /-- The relation of the chart of `Z` is affine. -/
-  isAffine_R' : IsAffine ((BigFppfOver.toScheme B S hS).obj R')
+  isAffine_R' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R')
   /-- The chart map. -/
   f : yoneda.obj V' ⟶ Z.val.toFunctor
   /-- The chart map is surjective. -/
   surj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f
   /-- The chart map is étale. -/
   etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f
   /-- The first projection of the relation. -/
   t'' : R' ⟶ V'
   /-- The second projection of the relation. -/
@@ -199,7 +201,7 @@ variable {Y he} (hR : IsPullback (yoneda.map t) (yoneda.map s) φ φ)
 
 /-- Pullback of global functions along a closed immersion into an affine scheme identifies the
 global functions of the source with those of the target modulo the kernel. -/
-noncomputable def appTopQuotientEquiv {X W : Scheme.{u}} [IsAffine W] (i : X ⟶ W)
+noncomputable def appTopQuotientEquiv {X W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] (i : X ⟶ W)
     [_root_.AlgebraicGeometry.IsClosedImmersion i] (K : Ideal Γ(W, ⊤))
     (hK : RingHom.ker i.appTop.hom = K) :
     Γ(X, ⊤) ≃+* Γ(W, ⊤) ⧸ K :=
@@ -209,7 +211,7 @@ noncomputable def appTopQuotientEquiv {X W : Scheme.{u}} [IsAffine W] (i : X ⟶
 
 /-- `appTopQuotientEquiv` sends the pullback of a global function `c` of the target to the class
 of `c` modulo the kernel. -/
-theorem appTopQuotientEquiv_appTop {X W : Scheme.{u}} [IsAffine W] (i : X ⟶ W)
+theorem appTopQuotientEquiv_appTop {X W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] (i : X ⟶ W)
     [_root_.AlgebraicGeometry.IsClosedImmersion i] (K : Ideal Γ(W, ⊤))
     (hK : RingHom.ker i.appTop.hom = K) (c : Γ(W, ⊤)) :
     appTopQuotientEquiv i K hK (i.appTop.hom c) = Ideal.Quotient.mk K c := by
@@ -224,11 +226,11 @@ theorem appTopQuotientEquiv_appTop {X W : Scheme.{u}} [IsAffine W] (i : X ⟶ W)
 /-- The kernel of global sections of the base change `V ×_Y Z ⟶ V` of a chart `φ'` is the ideal
 of global functions of `chartKer`. -/
 private theorem ker_appTop_snd_eq_ideal_chartKer (Z : ClosedSubspaces B S hS Y.obj)
-    {W : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    {W : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (φ' : yoneda.obj W ⟶ Y.obj) :
     RingHom.ker ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd φ')).appTop.hom =
-      (chartKer B S hS Y Z φ').ideal ⟨⊤, (isAffineOpen_top _ : IsAffineOpen _)⟩ := by
-  rw [chartKer, Scheme.Hom.ker_apply]
+      (chartKer B S hS Y Z φ').ideal ⟨⊤, (AlgebraicGeometry.isAffineOpen_top _ : AlgebraicGeometry.IsAffineOpen _)⟩ := by
+  rw [chartKer, AlgebraicGeometry.Scheme.Hom.ker_apply]
   rfl
 
 include hsurj hR in
@@ -274,9 +276,9 @@ theorem nonempty_closedChartData (Z : ClosedSubspaces B S hS Y.obj) :
     isClosedImmersion_rep_snd B S hS Y Z φ
   have : _root_.AlgebraicGeometry.IsClosedImmersion (G.map rZ) :=
     isClosedImmersion_rep_snd B S hS Y Z _
-  have hV' : IsAffine (G.obj V') :=
+  have hV' : AlgebraicGeometry.IsAffine (G.obj V') :=
     (_root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (G.map vZ)).1
-  have hR' : IsAffine (G.obj R') :=
+  have hR' : AlgebraicGeometry.IsAffine (G.obj R') :=
     (_root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (G.map rZ)).1
   have hkerV : RingHom.ker (G.map vZ).appTop.hom = chartIdealAt B S hS Y he Z :=
     (ker_appTop_snd_eq_ideal_chartKer Z φ).trans (chartIdealAt_eq_ideal_chartKer Y he Z).symm
@@ -291,8 +293,8 @@ theorem nonempty_closedChartData (Z : ClosedSubspaces B S hS Y.obj) :
         Ideal.quotientMap _ (G.map q').appTop.hom h (eV x) := by
     obtain ⟨c, rfl⟩ :=
       (_root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (G.map vZ)).2 x
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, ← Functor.map_comp, hq,
-      Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, hq,
+      Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
       appTopQuotientEquiv_appTop, appTopQuotientEquiv_appTop]
     rfl
   exact ⟨⟨V', R', hV', hR', f, presheaf_of_isPullback B S hS h1.flip hsurj,
@@ -311,13 +313,13 @@ projections `t, s`. Then with `A = Γ(F)` the ring map `A → Γ(V)` is étale a
 `Γ(V) ⊗_A Γ(V) → Γ(R)`, `x ⊗ y ↦ s^*x · t^*y`, is bijective. -/
 theorem exists_etale_faithfullyFlat_bijective_tensorLift {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAffineSpace B S hS F) {V R : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
     (f : yoneda.obj V ⟶ F)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (het : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     {t s : R ⟶ V} (hR : IsPullback (yoneda.map t) (yoneda.map s) f f) :
     ∃ (A : Type u) (_ : CommRing A) (_ : Algebra A Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)),
       Algebra.Etale A Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ∧
@@ -336,9 +338,9 @@ theorem exists_etale_faithfullyFlat_bijective_tensorLift {F : (BigFppfOver B S h
   have hsq : IsPullback (𝟙 (yoneda.obj V)) (yoneda.map a) f e.inv :=
     IsPullback.of_horiz_isIso ⟨by rw [ha, Category.assoc, e.hom_inv_id, Category.comp_id,
       Category.id_comp]⟩
-  have hEt : Etale (G.map a) :=
+  have hEt : AlgebraicGeometry.Etale (G.map a) :=
     (presheaf_yoneda_map_iff B S hS inferInstance a).1 (presheaf_of_isPullback B S hS hsq het)
-  have hSu : Surjective (G.map a) :=
+  have hSu : AlgebraicGeometry.Surjective (G.map a) :=
     (presheaf_yoneda_map_iff B S hS inferInstance a).1 (presheaf_of_isPullback B S hS hsq hsurj)
   let : Algebra Γ(G.obj T, ⊤) Γ(G.obj V, ⊤) := (G.map a).appTop.hom.toAlgebra
   -- the cartesian square of schemes
@@ -349,22 +351,22 @@ theorem exists_etale_faithfullyFlat_bijective_tensorLift {F : (BigFppfOver B S h
   have _ : PreservesLimitsOfShape WalkingCospan G :=
     preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hpbS : IsPullback (G.map s) (G.map t) (G.map a) (G.map a) := hpbC.map G
-  have hpo := isPushout_appTop_of_isPullback hpbS
+  have hpo := AlgebraicGeometry.isPushout_appTop_of_isPullback hpbS
   have hst : (G.map s).appTop.hom.comp (algebraMap Γ(G.obj T, ⊤) Γ(G.obj V, ⊤)) =
       (G.map t).appTop.hom.comp (algebraMap Γ(G.obj T, ⊤) Γ(G.obj V, ⊤)) := by
     have hw : G.map s ≫ G.map a = G.map t ≫ G.map a := by
       rw [← G.map_comp, ← G.map_comp, hpbC.w]
-    have := congrArg (fun m => (Scheme.Hom.appTop m).hom) hw
+    have := congrArg (fun m => (AlgebraicGeometry.Scheme.Hom.appTop m).hom) hw
     change (G.map s).appTop.hom.comp (G.map a).appTop.hom =
       (G.map t).appTop.hom.comp (G.map a).appTop.hom
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using this
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using this
   refine ⟨Γ(G.obj T, ⊤), inferInstance, inferInstance, ?_, ?_, hst, ?_⟩
-  · exact HasRingHomProperty.appTop (P := @Etale) _ hEt
+  · exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) _ hEt
   · have hFF : (G.map a).appTop.hom.FaithfullyFlat := by
-      rw [← flat_and_surjective_SpecMap_iff]
-      exact ⟨(HasRingHomProperty.Spec_iff (P := @Flat)).2 (Scheme.Hom.flat_appTop (G.map a)),
-        (MorphismProperty.arrow_mk_iso_iff (P := @Surjective)
-          (arrowIsoSpecΓOfIsAffine (G.map a))).1 hSu⟩
+      rw [← AlgebraicGeometry.flat_and_surjective_SpecMap_iff]
+      exact ⟨(AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).2 (AlgebraicGeometry.Scheme.Hom.flat_appTop (G.map a)),
+        (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.Surjective)
+          (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (G.map a))).1 hSu⟩
     exact hFF
   · have htp := CommRingCat.isPushout_tensorProduct Γ(G.obj T, ⊤) Γ(G.obj V, ⊤) Γ(G.obj V, ⊤)
     let i := htp.isoIsPushout _ _ hpo
@@ -468,3 +470,4 @@ end AffineClosed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

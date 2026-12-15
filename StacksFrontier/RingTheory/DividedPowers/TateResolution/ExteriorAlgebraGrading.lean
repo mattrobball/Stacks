@@ -35,11 +35,13 @@ positive exterior powers of a subsingleton module vanish.
 * [Stacks Project, Tag 09PH](https://stacks.math.columbia.edu/tag/09PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
-open scoped ExteriorAlgebra
+open scoped ExteriorAlgebra _root_.ExteriorAlgebra
 open DividedPowers.TateResolution
 
 universe u v w
@@ -54,34 +56,34 @@ public theorem zunits_neg_one_pow_smul (k : ℕ) (z : ExteriorAlgebra R M) :
   rfl
 
 /-- The image of a vector lies in the first exterior power. -/
-public theorem ι_mem_exteriorPower_one (x : M) : ι R x ∈ ⋀[R]^1 M := by
-  simp [exteriorPower]
+public theorem ι_mem_exteriorPower_one (x : M) : _root_.ExteriorAlgebra.ι R x ∈ ⋀[R]^1 M := by
+  simp [_root_.ExteriorAlgebra.exteriorPower]
 
 /-- The Koszul commutation rule: elements of exterior degrees `i` and `j` commute up to the
 sign `(-1) ^ (i * j)`. -/
 public theorem mul_comm_exteriorPower {i j : ℕ} {x y : ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^i M) (hy : y ∈ ⋀[R]^j M) :
     x * y = (-1 : R) ^ (i * j) • (y * x) := by
-  rw [← (Submodule.ext_iff.mp (ιMulti_span_fixedDegree R i))] at hx
-  rw [← (Submodule.ext_iff.mp (ιMulti_span_fixedDegree R j))] at hy
+  rw [← (Submodule.ext_iff.mp (_root_.ExteriorAlgebra.ιMulti_span_fixedDegree R i))] at hx
+  rw [← (Submodule.ext_iff.mp (_root_.ExteriorAlgebra.ιMulti_span_fixedDegree R j))] at hy
   refine Submodule.span_induction₂ (p := fun x y _ _ ↦
     x * y = (-1 : R) ^ (i * j) • (y * x)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ hx hy
   · rintro x y ⟨u, rfl⟩ ⟨v, rfl⟩
-    rw [ιMulti_mul_ιMulti_anticomm R u v, zunits_neg_one_pow_smul, Nat.mul_comm j i]
+    rw [_root_.ExteriorAlgebra.ιMulti_mul_ιMulti_anticomm R u v, zunits_neg_one_pow_smul, Nat.mul_comm j i]
   all_goals simp +contextual [add_mul, mul_add, smul_add, smul_smul, mul_comm]
 
 /-- An element of odd exterior degree squares to zero. -/
 public theorem sq_eq_zero_of_mem_odd_exteriorPower {d : ℕ} {x : ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^(2 * d + 1) M) : x ^ 2 = 0 := by
-  have hspan := Submodule.ext_iff.mp (ιMulti_span_fixedDegree R (2 * d + 1) (M := M))
-  have key : ∀ y ∈ Submodule.span R (Set.range (ιMulti R (2 * d + 1) (M := M))),
+  have hspan := Submodule.ext_iff.mp (_root_.ExteriorAlgebra.ιMulti_span_fixedDegree R (2 * d + 1) (M := M))
+  have key : ∀ y ∈ Submodule.span R (Set.range (_root_.ExteriorAlgebra.ιMulti R (2 * d + 1) (M := M))),
       y * y = 0 := by
     intro y hy
     induction hy using Submodule.span_induction with
     | mem z hz =>
       obtain ⟨u, rfl⟩ := hz
-      rw [ιMulti_mul_ιMulti]
-      refine ιMulti_eq_zero_of_not_inj fun hinj => ?_
+      rw [_root_.ExteriorAlgebra.ιMulti_mul_ιMulti]
+      refine _root_.ExteriorAlgebra.ιMulti_eq_zero_of_not_inj fun hinj => ?_
       simpa [Fin.ext_iff] using
         @hinj (Fin.castAdd (2 * d + 1) 0) (Fin.natAdd (2 * d + 1) 0)
           (by rw [Fin.append_left, Fin.append_right])
@@ -107,12 +109,12 @@ variable {N : Type w} [AddCommGroup N] [Module R N]
 
 /-- `ExteriorAlgebra.map` preserves exterior degree. -/
 public theorem map_mem_exteriorPower (f : M →ₗ[R] N) {m : ℕ} {x : ExteriorAlgebra R M}
-    (hx : x ∈ ⋀[R]^m M) : map f x ∈ ⋀[R]^m N := by
-  rw [← (Submodule.ext_iff.mp (ιMulti_span_fixedDegree R m))] at hx
+    (hx : x ∈ ⋀[R]^m M) : _root_.ExteriorAlgebra.map f x ∈ ⋀[R]^m N := by
+  rw [← (Submodule.ext_iff.mp (_root_.ExteriorAlgebra.ιMulti_span_fixedDegree R m))] at hx
   induction hx using Submodule.span_induction with
   | mem z hz =>
     obtain ⟨u, rfl⟩ := hz
-    rw [map_apply_ιMulti, ← (Submodule.ext_iff.mp (ιMulti_span_fixedDegree R m))]
+    rw [_root_.ExteriorAlgebra.map_apply_ιMulti, ← (Submodule.ext_iff.mp (_root_.ExteriorAlgebra.ιMulti_span_fixedDegree R m))]
     exact Submodule.subset_span ⟨f ∘ u, rfl⟩
   | zero => simp
   | add a b _ _ iha ihb => simpa using Submodule.add_mem _ iha ihb
@@ -121,23 +123,24 @@ public theorem map_mem_exteriorPower (f : M →ₗ[R] N) {m : ℕ} {x : Exterior
 /-- The algebra equivalence of exterior algebras induced by a linear equivalence. -/
 public noncomputable def mapAlgEquiv (e : M ≃ₗ[R] N) :
     ExteriorAlgebra R M ≃ₐ[R] ExteriorAlgebra R N :=
-  AlgEquiv.ofAlgHom (map (e : M →ₗ[R] N)) (map (e.symm : N →ₗ[R] M))
-    (by rw [map_comp_map]; simp)
-    (by rw [map_comp_map]; simp)
+  AlgEquiv.ofAlgHom (_root_.ExteriorAlgebra.map (e : M →ₗ[R] N)) (_root_.ExteriorAlgebra.map (e.symm : N →ₗ[R] M))
+    (by rw [_root_.ExteriorAlgebra.map_comp_map]; simp)
+    (by rw [_root_.ExteriorAlgebra.map_comp_map]; simp)
 
 /-- `ExteriorAlgebra.mapAlgEquiv e` acts as `ExteriorAlgebra.map e`. -/
 @[simp]
 public theorem mapAlgEquiv_apply (e : M ≃ₗ[R] N) (x : ExteriorAlgebra R M) :
-    mapAlgEquiv e x = map (e : M →ₗ[R] N) x := rfl
+    mapAlgEquiv e x = _root_.ExteriorAlgebra.map (e : M →ₗ[R] N) x := rfl
 
 end Map
 
 /-- Every positive exterior power of a subsingleton module vanishes. -/
 public theorem exteriorPower_eq_bot [Subsingleton M] (m : ℕ) :
     ⋀[R]^(m + 1) M = ⊥ := by
-  rw [exteriorPower, LinearMap.range_eq_bot.mpr (LinearMap.ext fun x => by
+  rw [_root_.ExteriorAlgebra.exteriorPower, LinearMap.range_eq_bot.mpr (LinearMap.ext fun x => by
     simp [Subsingleton.elim x 0]), Submodule.bot_pow (Nat.succ_ne_zero m)]
 
 end ExteriorAlgebra
 
 end
+end Stacks

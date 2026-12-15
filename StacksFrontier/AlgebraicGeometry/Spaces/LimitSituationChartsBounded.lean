@@ -20,18 +20,20 @@ Results on `AlgebraicGeometry.Space.LimitSituation` under the bounded-charts hyp
 `StacksFrontier.AlgebraicGeometry.Spaces.LimitSituation` is unchanged.
 -/
 
+namespace Stacks
 universe v u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 namespace LimitSituation
 
@@ -71,3 +73,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

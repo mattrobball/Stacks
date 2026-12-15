@@ -45,7 +45,7 @@ universe w v u d
 
 namespace Stacks.DerivedCategory
 
-open _root_.DerivedCategory
+open _root_.DerivedCategory _root_.Stacks.DerivedCategory
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 

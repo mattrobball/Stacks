@@ -71,7 +71,7 @@ The corresponding prime of the chart ring is written as `(p.map (algebraMap A A[
 
 namespace Stacks.GradedLaurent
 
-open HomogeneousLocalization Polynomial Ideal
+open _root_.HomogeneousLocalization Polynomial Ideal
 open scoped TensorProduct
 
 universe u v

@@ -124,15 +124,17 @@ longer part of the obstruction; on this point it supersedes the implementation n
 * [Stacks Project, Tag 03FV](https://stacks.math.columbia.edu/tag/03FV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0863, part (1).** Let `Z ⊆ 𝔅` be a closed subspace of an algebraic space over `S`,
 let `b : 𝔅' ⟶ 𝔅` be the blowup of `𝔅` in `Z` and let `f : X ⟶ 𝔅` be an algebraic space over
@@ -268,3 +270,4 @@ theorem exists_isEtale_strictTransformSheaf_restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

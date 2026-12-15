@@ -69,15 +69,17 @@ free.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 attribute [local instance 10] nestedModulesEquivalence_functor_additive
 
@@ -85,7 +87,7 @@ attribute [local instance 10] nestedModulesEquivalence_functor_additive
 
 /-- `𝒪_X^{⊕ n}` is the free `𝒪_X`-module on `ULift (Fin n)`: the `n`-fold biproduct of the
 structure module is the coproduct over a type in the module universe with `n` elements. -/
-def finiteFreeIsoFree (X : RingedSpace.{u, u}) (n : ℕ) :
+def finiteFreeIsoFree (X : AlgebraicGeometry.RingedSpace.{u, u}) (n : ℕ) :
     finiteFree X n ≅
       SheafOfModules.free (R := structureSheafOfRings X) (ULift.{u} (Fin n)) :=
   (biproduct.whiskerEquiv (Equiv.ulift.{u, 0}.symm : Fin n ≃ ULift.{u} (Fin n))
@@ -163,7 +165,7 @@ theorem isFiniteLocallyFree_of_iso {M N : OXMod.{u, u} X} (e : M ≅ N)
     exact generatingSectionsComp_isFiniteType _ _ (hfinite.isFiniteType i)
 
 /-- `𝒪_X^{⊕ n}` is finite locally free: it is free, and its basis is finite. -/
-theorem isFiniteLocallyFree_finiteFree (X : RingedSpace.{u, u}) (n : ℕ) :
+theorem isFiniteLocallyFree_finiteFree (X : AlgebraicGeometry.RingedSpace.{u, u}) (n : ℕ) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := structureSheafOfRings X)
       (finiteFree X n) := by
   have hfree : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := structureSheafOfRings X)
@@ -403,3 +405,4 @@ theorem isPerfect_of_hasFiniteFreeRepresentation [HasDerivedCategory.{d} (OXMod.
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

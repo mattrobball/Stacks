@@ -90,9 +90,9 @@ theorem fst_comp_diagonal_comp_fst_comp :
 is composition with the corresponding `eqToHom`. -/
 private theorem relativeDifferentialsMap_comp_eqToHom {Z Y T : Scheme.{u}} (i : Z ⟶ Y)
     (p : Y ⟶ T) {q q' : Z ⟶ T} (hq : q = q') (h : i ≫ p = q ≫ 𝟙 T) (h' : i ≫ p = q' ≫ 𝟙 T) :
-    relativeDifferentialsMap i p q (𝟙 T) h ≫
-        eqToHom (congrArg Scheme.Hom.relativeDifferentials hq) =
-      relativeDifferentialsMap i p q' (𝟙 T) h' := by
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p q (𝟙 T) h ≫
+        eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials hq) =
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p q' (𝟙 T) h' := by
   subst hq
   simp
 
@@ -100,10 +100,10 @@ private theorem relativeDifferentialsMap_comp_eqToHom {Z Y T : Scheme.{u}} (i : 
 read on a composite. -/
 private theorem comp_relativeDifferentialsMap_eq {Z Y T : Scheme.{u}} (i : Z ⟶ Y)
     (p : Y ⟶ T) {q q' : Z ⟶ T} (hq : q = q') (h : i ≫ p = q ≫ 𝟙 T) (h' : i ≫ p = q' ≫ 𝟙 T)
-    {M : Z.Modules} (e : M ⟶ (Scheme.Modules.pullback i).obj (relativeDifferentials p))
-    (d : M ⟶ relativeDifferentials q') (H : e ≫ relativeDifferentialsMap i p q' (𝟙 T) h' = d) :
-    e ≫ relativeDifferentialsMap i p q (𝟙 T) h =
-      d ≫ eqToHom (congrArg Scheme.Hom.relativeDifferentials hq).symm := by
+    {M : Z.Modules} (e : M ⟶ (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))
+    (d : M ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials q') (H : e ≫ AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p q' (𝟙 T) h' = d) :
+    e ≫ AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p q (𝟙 T) h =
+      d ≫ eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials hq).symm := by
   subst hq
   simpa using H
 
@@ -113,7 +113,7 @@ private theorem comp_relativeDifferentialsMap_eq {Z Y T : Scheme.{u}} (i : Z ⟶
 theorem conormalShortComplex_g_comp_eqToHom :
     (Stacks.ConormalSequenceRight.conormalShortComplex (pullback.diagonal f)
         (pullback.fst f f ≫ f)).g ≫
-        eqToHom (congrArg Scheme.Hom.relativeDifferentials (diagonal_comp_fst_comp f)) =
+        eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials (diagonal_comp_fst_comp f)) =
       diagonalDifferentialsMap f :=
   relativeDifferentialsMap_comp_eqToHom _ _ (diagonal_comp_fst_comp f) (by simp) _
 
@@ -158,7 +158,7 @@ theorem relativeDifferentialsIsoDiagonalConormal_hom_comp_conormalDifferential :
   refine hnat.trans ?_
   exact congrArg (fun z => (ConcreteCategory.hom
     (((Scheme.Modules.pullback (pullback.diagonal f)).obj
-      (relativeDifferentials (pullback.fst f f ≫ f))).val.map (homOfLE hV).op)) z) h2
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.fst f f ≫ f))).val.map (homOfLE hV).op)) z) h2
 
 
 /-- **[Stacks, Tag 060N]: the canonical short exact sequence.**  The conormal sequence
@@ -189,7 +189,7 @@ noncomputable def conormalShortComplexDiagonalSplitting :
 /-- The identification `Ω_{X/S} ≅ 𝒞_{X/X ×_S X}` of [Stacks, Tag 08S2], landing in the
 conormal sheaf through which the first arrow of the conormal sequence is defined. -/
 noncomputable def relativeDifferentialsIsoConormalSheaf :
-    relativeDifferentials f ≅
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ≅
       (Stacks.AlgebraicGeometry.RegularIdealSheaf.conormalSheaf (pullback.diagonal f) :
         X.Modules) :=
   Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f ≪≫
@@ -210,8 +210,8 @@ theorem diagonalBiprodIso_hom_comp_conormalShortComplex_g :
     (diagonalBiprodIso f).hom ≫
         (Stacks.ConormalSequenceRight.conormalShortComplex (pullback.diagonal f)
           (pullback.fst f f ≫ f)).g =
-      biprod.desc (𝟙 (relativeDifferentials f)) (𝟙 (relativeDifferentials f)) ≫
-        eqToHom (congrArg Scheme.Hom.relativeDifferentials (diagonal_comp_fst_comp f)).symm := by
+      biprod.desc (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) ≫
+        eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials (diagonal_comp_fst_comp f)).symm := by
   exact comp_relativeDifferentialsMap_eq _ _ (diagonal_comp_fst_comp f) (by simp) _ _ _
     (diagonalBiprodIso_hom_comp_diagonalDifferentialsMap f)
 
@@ -232,7 +232,7 @@ noncomputable def diagonalShortComplexIso :
     shortComplex f ≅ Stacks.ConormalSequenceRight.conormalShortComplex (pullback.diagonal f)
       (pullback.fst f f ≫ f) :=
   ShortComplex.isoMk (relativeDifferentialsIsoConormalSheaf f) (diagonalBiprodIso f)
-    (eqToIso (congrArg Scheme.Hom.relativeDifferentials (diagonal_comp_fst_comp f)).symm)
+    (eqToIso (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials (diagonal_comp_fst_comp f)).symm)
     (by exact relativeDifferentialsIsoConormalSheaf_hom_comp_conormalDifferential f)
     (by exact diagonalBiprodIso_hom_comp_conormalShortComplex_g f)
 

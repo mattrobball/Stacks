@@ -61,7 +61,7 @@ the unit of `A⁰(X)`; the definition covers that case with no special provision
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StrictlyPerfect
+open AlgebraicGeometry CategoryTheory _root_.Stacks.StrictlyPerfect
 
 universe u
 

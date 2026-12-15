@@ -38,7 +38,8 @@ subsets, and permanence facts for blowups and open subspaces of algebraic spaces
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -128,13 +129,14 @@ end CategoryTheory.Limits
 /-! ### Separating two disjoint closed sets by constructible ones -/
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- Two disjoint closed subsets of a compact, quasi-separated, prespectral space are contained
 in disjoint constructible closed subsets. -/
 theorem exists_isConstructible_isClosed_supersets_of_disjoint {X : Type*} [TopologicalSpace X]
     [CompactSpace X] [QuasiSeparatedSpace X] [PrespectralSpace X] {T T' : Set X}
     (hT : IsClosed T) (hT' : IsClosed T') (hd : Disjoint T T') :
-    ∃ Tc T'c : Set X, IsClosed Tc ∧ IsClosed T'c ∧ IsConstructible Tc ∧ IsConstructible T'c ∧
+    ∃ Tc T'c : Set X, IsClosed Tc ∧ IsClosed T'c ∧ Topology.IsConstructible Tc ∧ Topology.IsConstructible T'c ∧
       T ⊆ Tc ∧ T' ⊆ T'c ∧ Disjoint Tc T'c := by
   obtain ⟨W, hWc, hWo, hT'W, hWT⟩ := PrespectralSpace.exists_isCompact_and_isOpen_between
     hT'.isCompact hT.isOpen_compl (Set.subset_compl_iff_disjoint_left.2 hd)
@@ -148,17 +150,18 @@ theorem exists_isConstructible_isClosed_supersets_of_disjoint {X : Type*} [Topol
 end Topology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Preliminaries -/
 
 /-- The source of the blowup of a quasi-compact and quasi-separated algebraic space in a closed
 subspace of finite presentation is quasi-compact and quasi-separated. -/
 theorem isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_of_isBlowupAlong
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X X' : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X X' : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {Zc : ClosedSubspaces B S hS X.obj} (hfp : IsFinitePresentation B S hS Zc.val.ι) {b : X' ⟶ X}
     (hb : IsBlowupAlong B S hS Zc b) :
@@ -173,7 +176,7 @@ larger one. -/
 theorem isIso_pullbackSnd_of_le {P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : P ⟶ Q)
     {U U' : Subfunctor Q} (hUU' : U' ≤ U) (hU : IsIso (pullback.snd g U.ι)) :
     IsIso (pullback.snd g U'.ι) :=
-  isIso_pullbackSnd_of_eq_comp g U.ι _ (Subfunctor.homOfLe_ι hUU').symm hU
+  CategoryTheory.Limits.isIso_pullbackSnd_of_eq_comp g U.ι _ (Subfunctor.homOfLe_ι hUU').symm hU
 
 /-- An open subspace whose points lie among those of another open subspace is contained in it
 (Stacks 03BZ). -/
@@ -213,6 +216,7 @@ theorem exists_isPullback_of_eq_preimage {P₀ P : (BigFppfOver B S hS)ᵒᵖ �
     (can : P₀ ⟶ P) {A : Subfunctor P₀} {B' : Subfunctor P} (h : A = B'.preimage can) :
     ∃ φ : A.toFunctor ⟶ B'.toFunctor, IsPullback φ A.ι B'.ι can := by
   subst h
-  exact ⟨_, Subfunctor.isPullback_preimage can B'⟩
+  exact ⟨_, CategoryTheory.Subfunctor.isPullback_preimage can B'⟩
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -29,9 +29,11 @@ A scheme over `k` is represented by its structure morphism to `Spec k`. Given
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -39,15 +41,16 @@ universe u
 connected scheme, then it is geometrically connected. -/
 @[stacks 056R]
 public lemma geometricallyConnected_of_comp_of_connectedSpace
-    (k : Type u) [Field k] {T X : Scheme.{u}} (f : T ⟶ X)
-    (p : X ⟶ Spec (.of k)) [GeometricallyConnected (f ≫ p)] [ConnectedSpace X] :
-    GeometricallyConnected p := by
+    (k : Type u) [Field k] {T X : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ X)
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.GeometricallyConnected (f ≫ p)] [ConnectedSpace X] :
+    AlgebraicGeometry.GeometricallyConnected p := by
   let K := SeparableClosure k
   apply (geometricallyConnected_iff_connectedSpace_baseChange k K p).2
   by_contra h
   exact (not_connectedSpace_of_galois_baseChange k K f p
     (AlgebraicGeometry.pullback_of_geometrically
-      (inferInstance : GeometricallyConnected (f ≫ p)).geometrically_connectedSpace K
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))) h) ‹ConnectedSpace X›
+      (inferInstance : AlgebraicGeometry.GeometricallyConnected (f ≫ p)).geometrically_connectedSpace K
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) h) ‹ConnectedSpace X›
 
 end AlgebraicGeometry
+end Stacks

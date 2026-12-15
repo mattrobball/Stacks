@@ -43,9 +43,10 @@ no comparison is needed once the composite has been split.
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -111,3 +112,4 @@ theorem isFlatMapULift_iff_isFlatMap {O O' : Sheaf J CommRingCat.{u}} (f : O ⟶
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

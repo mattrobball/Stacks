@@ -68,66 +68,68 @@ universes.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 /-- A functor `p : 𝒮 ⥤ 𝒞` is *fibred in sets* iff for every morphism
 `f : V ⟶ U` in `𝒞` and every object `x ∈ 𝒮` with `p.obj x = U`, there exists a unique
 pair `(y, φ)` of an object `y ∈ 𝒮` with `p.obj y = V` and a morphism `φ : y ⟶ x` in
 `𝒮` whose image under `p` equals `f` (after transporting along the propositional
 equalities `p.obj y = V` and `p.obj x = U` via `eqToHom`). -/
-class IsFiberedInSets {𝒮 : Type u₂} [Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞) : Prop where
+class IsFiberedInSets {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞) : Prop where
   existsUnique_lift : ∀ {U V : 𝒞} (f : V ⟶ U) (x : 𝒮) (hx : p.obj x = U),
     ∃! yφ : Σ y : 𝒮, y ⟶ x,
       ∃ hy : p.obj yφ.1 = V,
-        p.map yφ.2 = eqToHom hy ≫ f ≫ eqToHom hx.symm
+        p.map yφ.2 = CategoryTheory.eqToHom hy ≫ f ≫ CategoryTheory.eqToHom hx.symm
 
 section Helpers
 
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮] {𝒮' : Type u₃} [Category.{v₃} 𝒮']
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] {𝒮' : Type u₃} [CategoryTheory.Category.{v₃} 𝒮']
 
 /-- Two lifts of the same morphism with the same target in a category fibred in sets have equal
 sources and heterogeneously equal morphisms. -/
-private lemma lift_unique (p' : 𝒮' ⥤ 𝒞) [p'.IsFiberedInSets] {U V : 𝒞} (f : V ⟶ U)
+private lemma lift_unique (p' : 𝒮' ⥤ 𝒞) [(Functor.IsFiberedInSets p')] {U V : 𝒞} (f : V ⟶ U)
     {x y z : 𝒮'} (hx : p'.obj x = U) (φ : y ⟶ x) (ψ : z ⟶ x) (hy : p'.obj y = V)
-    (hz : p'.obj z = V) (hφ : p'.map φ = eqToHom hy ≫ f ≫ eqToHom hx.symm)
-    (hψ : p'.map ψ = eqToHom hz ≫ f ≫ eqToHom hx.symm) : y = z ∧ HEq φ ψ :=
+    (hz : p'.obj z = V) (hφ : p'.map φ = CategoryTheory.eqToHom hy ≫ f ≫ CategoryTheory.eqToHom hx.symm)
+    (hψ : p'.map ψ = CategoryTheory.eqToHom hz ≫ f ≫ CategoryTheory.eqToHom hx.symm) : y = z ∧ HEq φ ψ :=
   Sigma.mk.inj_iff.mp
     ((IsFiberedInSets.existsUnique_lift (p := p') f x hx).unique ⟨hy, hφ⟩ ⟨hz, hψ⟩)
 
 /-- Two functors over `𝒞` into a category fibred in sets related by a vertical natural
 transformation agree on objects. -/
 private lemma obj_eq_of_vertical
-    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [p'.IsFiberedInSets]
+    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [(Functor.IsFiberedInSets p')]
     (F G : 𝒮 ⥤ 𝒮') (hF : F ⋙ p' = p) (hG : G ⋙ p' = p) (η : F ⟶ G)
     (hη : ∀ x, HEq (p'.map (η.app x)) (𝟙 (p.obj x))) (x : 𝒮) :
     F.obj x = G.obj x :=
-  (lift_unique p' (𝟙 (p.obj x)) (Functor.congr_obj hG x) (η.app x) (𝟙 (G.obj x))
-    (Functor.congr_obj hF x) (Functor.congr_obj hG x)
-    (by grind only [comp_eqToHom_heq, eqToHom_comp_heq]) (by simp)).1
+  (lift_unique p' (𝟙 (p.obj x)) (CategoryTheory.Functor.congr_obj hG x) (η.app x) (𝟙 (G.obj x))
+    (CategoryTheory.Functor.congr_obj hF x) (CategoryTheory.Functor.congr_obj hG x)
+    (by grind only [CategoryTheory.comp_eqToHom_heq, CategoryTheory.eqToHom_comp_heq]) (by simp)).1
 
 /-- Two 1-morphisms over `𝒞` into a category fibred in sets which agree on objects agree on
 morphisms, modulo the `eqToHom` transport along the object equalities. -/
 lemma IsFiberedInSets.map_eq_of_obj_eq
-    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [p'.IsFiberedInSets]
+    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [(Functor.IsFiberedInSets p')]
     (F G : 𝒮 ⥤ 𝒮') (hF : F ⋙ p' = p) (hG : G ⋙ p' = p)
     (hobj : ∀ x, F.obj x = G.obj x) {x y : 𝒮} (φ : x ⟶ y) :
-    F.map φ = eqToHom (hobj x) ≫ G.map φ ≫ eqToHom (hobj y).symm :=
-  eq_of_heq (lift_unique p' (p.map φ) (Functor.congr_obj hF y) (F.map φ)
-    (eqToHom (hobj x) ≫ G.map φ ≫ eqToHom (hobj y).symm) (Functor.congr_obj hF x)
-    (Functor.congr_obj hF x) (Functor.congr_hom hF φ)
-    (by grind only [comp_eqToHom_heq, eqToHom_comp_heq, = comp_map])).2
+    F.map φ = CategoryTheory.eqToHom (hobj x) ≫ G.map φ ≫ CategoryTheory.eqToHom (hobj y).symm :=
+  eq_of_heq (lift_unique p' (p.map φ) (CategoryTheory.Functor.congr_obj hF y) (F.map φ)
+    (CategoryTheory.eqToHom (hobj x) ≫ G.map φ ≫ CategoryTheory.eqToHom (hobj y).symm) (CategoryTheory.Functor.congr_obj hF x)
+    (CategoryTheory.Functor.congr_obj hF x) (CategoryTheory.Functor.congr_hom hF φ)
+    (by grind only [CategoryTheory.comp_eqToHom_heq, CategoryTheory.eqToHom_comp_heq, = CategoryTheory.Functor.comp_map])).2
 
 /-- A 1-morphism over `𝒞` into a category fibred in sets is determined by its action on
 objects. -/
 lemma IsFiberedInSets.eq_of_obj_eq
-    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [p'.IsFiberedInSets]
+    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [(Functor.IsFiberedInSets p')]
     (F G : 𝒮 ⥤ 𝒮') (hF : F ⋙ p' = p) (hG : G ⋙ p' = p)
     (hobj : ∀ x, F.obj x = G.obj x) : F = G :=
-  Functor.ext hobj fun _ _ φ ↦ IsFiberedInSets.map_eq_of_obj_eq p p' F G hF hG hobj φ
+  CategoryTheory.Functor.ext hobj fun _ _ φ ↦ IsFiberedInSets.map_eq_of_obj_eq p p' F G hF hG hobj φ
 
 end Helpers
 
@@ -137,8 +139,8 @@ lemma (every 2-morphism is an identity, and the equivalence between presheaves o
 categories fibred in sets) is `CategoryTheory.CatFiberedInSets.exists_eq_eqToHom` and
 `CategoryTheory.CatFiberedInSets.presheafEquivalence`. -/
 theorem twoMorphisms_are_identity
-    {𝒮 : Type u₂} [Category.{v₂} 𝒮] {𝒮' : Type u₃} [Category.{v₃} 𝒮']
-    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [p'.IsFiberedInSets]
+    {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] {𝒮' : Type u₃} [CategoryTheory.Category.{v₃} 𝒮']
+    (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) [(Functor.IsFiberedInSets p')]
     (F G : 𝒮 ⥤ 𝒮') (hF : F ⋙ p' = p) (hG : G ⋙ p' = p)
     (η : F ⟶ G)
     (hη : ∀ x, HEq (p'.map (η.app x)) (𝟙 (p.obj x))) :
@@ -146,3 +148,4 @@ theorem twoMorphisms_are_identity
   IsFiberedInSets.eq_of_obj_eq p p' F G hF hG (obj_eq_of_vertical p p' F G hF hG η hη)
 
 end CategoryTheory.Functor
+end Stacks

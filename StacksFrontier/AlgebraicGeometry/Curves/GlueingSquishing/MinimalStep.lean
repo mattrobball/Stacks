@@ -263,7 +263,7 @@ theorem exists_sub_stalkConstMap_mem_maximalIdeal {k : Type u} [Field k] {X : Sc
   have hc : (Scheme.stalkClosedPointTo x).hom
       ((stalkConstMap X (basePoint x)).hom
         ((Scheme.stalkClosedPointTo x).hom a)) = (Scheme.stalkClosedPointTo x).hom a :=
-    sectionAt_constHom x hx ⊤ trivial (by simp) _
+    AlgebraicGeometry.sectionAt_constHom x hx ⊤ trivial (by simp) _
   have hzero : (Scheme.stalkClosedPointTo x).hom
       (a - (stalkConstMap X (basePoint x)).hom
         ((Scheme.stalkClosedPointTo x).hom a)) = 0 := by
@@ -343,7 +343,7 @@ theorem stalkClosedPointTo_stalkConstMap {k : Type u} [Field k] {X : Scheme.{u}}
     [X.Over (Spec (.of k))] (x : Spec (.of k) ⟶ X) (hx : x.IsOver (Spec (.of k))) (c : k) :
     (Scheme.stalkClosedPointTo x).hom
         ((stalkConstMap X (basePoint x)).hom c) = c :=
-  sectionAt_constHom x hx ⊤ trivial (by simp) c
+  AlgebraicGeometry.sectionAt_constHom x hx ⊤ trivial (by simp) c
 
 /-- The maximal ideal of the stalk at a rational point is killed by evaluation at that point:
 `AlgebraicGeometry.Scheme.stalkClosedPointTo` is a local homomorphism into a field. -/
@@ -512,7 +512,7 @@ theorem germ_stalkClosedPointTo_pointOfStalkHom {R : Type u} [CommRing R] [IsLoc
     rw [IsAffineOpen.SpecMap_appLE_fromSpec a (hU.preimage f)
         (isAffineOpen_top (Spec (CommRingCat.of R))) hle,
       IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, Spec.map_comp, Category.assoc, ← hfac]
-  rw [germ_stalkClosedPointTo_appLE a (f ⁻¹ᵁ U)
+  rw [AlgebraicGeometry.germ_stalkClosedPointTo_appLE a (f ⁻¹ᵁ U)
       (pointOfStalkHom_mem_preimage f hU hx χ (IsLocalRing.closedPoint R)),
     happ, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
@@ -645,8 +645,8 @@ theorem isOver_of_comp_eq {k : Type u} [Field k] {X' X : Scheme.{u}} [X'.Over (S
 theorem comp_structureMorphism_of_comp_eq {k : Type u} [Field k] {X' X : Scheme.{u}}
     [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))] {f : X' ⟶ X}
     (hf : f.IsOver (Spec (.of k))) {x : Spec (.of k) ⟶ X} (hx : x.IsOver (Spec (.of k)))
-    {θ : Spec (.of (DualNumber k)) ⟶ X'} (hθ : θ ≫ f = dualNumberToBase k ≫ x) :
-    θ ≫ (X' ↘ Spec (.of k)) = dualNumberToBase k := by
+    {θ : Spec (.of (DualNumber k)) ⟶ X'} (hθ : θ ≫ f = AlgebraicGeometry.dualNumberToBase k ≫ x) :
+    θ ≫ (X' ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k := by
   have hself : (Spec (.of k) ↘ Spec (.of k)) = 𝟙 (Spec (.of k)) := rfl
   rw [← hf.comp_over, ← Category.assoc, hθ, Category.assoc, hx.comp_over, hself, Category.comp_id]
 
@@ -812,11 +812,11 @@ theorem exists_tangentVector_of_stalkHom {k : Type u} [Field k] {X' X : Scheme.{
       CommRingCat.of (DualNumber k))
     (hχ : stalkPushforwardMap f (basePoint x) ≫ χ =
       Scheme.stalkClosedPointTo x ≫ CommRingCat.ofHom (algebraMap k (DualNumber k))) :
-    ∃ θ : Spec (.of (DualNumber k)) ⟶ X', θ ≫ f = dualNumberToBase k ≫ x ∧
-      θ ≫ (X' ↘ Spec (.of k)) = dualNumberToBase k := by
+    ∃ θ : Spec (.of (DualNumber k)) ⟶ X', θ ≫ f = AlgebraicGeometry.dualNumberToBase k ≫ x ∧
+      θ ≫ (X' ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k := by
   obtain ⟨V, hV, hxV, -⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
     (show basePoint x ∈ (⊤ : X.Opens) from trivial)
-  have hcontract : pointOfStalkHom f hV hxV χ ≫ f = dualNumberToBase k ≫ x :=
+  have hcontract : pointOfStalkHom f hV hxV χ ≫ f = AlgebraicGeometry.dualNumberToBase k ≫ x :=
     pointOfStalkHom_comp f x hV hxV _ χ hχ
   exact ⟨_, hcontract, comp_structureMorphism_of_comp_eq hf hx hcontract⟩
 
@@ -953,8 +953,8 @@ theorem exists_tangentVector_of_fibre_algEquiv_dualNumber {k : Type u} [Field k]
     (((f.base _* X'.presheaf).stalk (basePoint x) ⧸
         stalkFibreIdeal f (basePoint x)) ≃ₐ[k]
             DualNumber k) →
-      ∃ θ : Spec (.of (DualNumber k)) ⟶ X', θ ≫ f = dualNumberToBase k ≫ x ∧
-        θ ≫ (X' ↘ Spec (.of k)) = dualNumberToBase k := by
+      ∃ θ : Spec (.of (DualNumber k)) ⟶ X', θ ≫ f = AlgebraicGeometry.dualNumberToBase k ≫ x ∧
+        θ ≫ (X' ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k := by
   let : Algebra (X.presheaf.stalk (basePoint x))
       ((f.base _* X'.presheaf).stalk (basePoint x)) :=
     (stalkPushforwardMap f (basePoint x)).hom.toAlgebra
@@ -1001,8 +1001,8 @@ theorem exists_glueing_or_squishing_data_of_minimal {k : Type u} [Field k] [IsAl
         ((f.base _* X'.presheaf).stalk (basePoint x)), E = ⊥ ∨ E = ⊤) →
       (∃ a b : Spec (.of k) ⟶ X', a ≠ b ∧ a ≫ f = x ∧ b ≫ f = x ∧
           a.IsOver (Spec (.of k)) ∧ b.IsOver (Spec (.of k))) ∨
-        ∃ θ : Spec (.of (DualNumber k)) ⟶ X', θ ≫ f = dualNumberToBase k ≫ x ∧
-          θ ≫ (X' ↘ Spec (.of k)) = dualNumberToBase k := by
+        ∃ θ : Spec (.of (DualNumber k)) ⟶ X', θ ≫ f = AlgebraicGeometry.dualNumberToBase k ≫ x ∧
+          θ ≫ (X' ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k := by
   let : Algebra (X.presheaf.stalk (basePoint x))
       ((f.base _* X'.presheaf).stalk (basePoint x)) :=
     (stalkPushforwardMap f (basePoint x)).hom.toAlgebra
@@ -1062,7 +1062,7 @@ theorem exists_isGlueingTwoPoints_of_fibre_algEquiv_prod {k : Type u} [Field k] 
         ((f.base _* X'.presheaf).stalk (basePoint x)), E = ⊥ ∨ E = ⊤) →
       (((f.base _* X'.presheaf).stalk (basePoint x) ⧸
           stalkFibreIdeal f (basePoint x)) ≃ₐ[k] k × k) →
-      ∃ a b : Spec (.of k) ⟶ X', IsGlueingTwoPoints f a b := by
+      ∃ a b : Spec (.of k) ⟶ X', AlgebraicGeometry.IsGlueingTwoPoints f a b := by
   let : Algebra (X.presheaf.stalk (basePoint x))
       ((f.base _* X'.presheaf).stalk (basePoint x)) :=
     (stalkPushforwardMap f (basePoint x)).hom.toAlgebra
@@ -1125,7 +1125,7 @@ theorem exists_isGlueingTwoPoints_of_mono_of_fibre_algEquiv_prod {k : Type u} [F
         ((f.base _* X'.presheaf).stalk (basePoint x)), E = ⊥ ∨ E = ⊤) →
       (((f.base _* X'.presheaf).stalk (basePoint x) ⧸
           stalkFibreIdeal f (basePoint x)) ≃ₐ[k] k × k) →
-      ∃ a b : Spec (.of k) ⟶ X', IsGlueingTwoPoints f a b := by
+      ∃ a b : Spec (.of k) ⟶ X', AlgebraicGeometry.IsGlueingTwoPoints f a b := by
   let : Algebra (X.presheaf.stalk (basePoint x))
       ((f.base _* X'.presheaf).stalk (basePoint x)) :=
     (stalkPushforwardMap f (basePoint x)).hom.toAlgebra

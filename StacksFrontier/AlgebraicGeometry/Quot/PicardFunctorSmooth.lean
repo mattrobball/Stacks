@@ -62,15 +62,17 @@ small model.
 * [Stacks Project, Tag 0D2C](https://stacks.math.columbia.edu/tag/0D2C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace PicardSituation
 
@@ -224,3 +226,4 @@ theorem isAlgebraicSpaceOver_and_isSmooth_picardFunctor {X Y : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

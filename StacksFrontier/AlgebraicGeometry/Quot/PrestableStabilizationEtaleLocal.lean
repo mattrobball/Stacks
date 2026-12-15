@@ -29,11 +29,13 @@ descend along étale coverings
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -49,7 +51,7 @@ schemes of the site. If the base change of `c` along every `T ⟶ S` factoring a
 has `c'_*𝒪 = 𝒪` and `R¹c'_*𝒪 = 0`, then `c` satisfies condition (1) of Stacks 0E8A. -/
 theorem isUniversalStructureContraction_of_etale {X Y : CurveFamily B hZ} {hb : Y.base = X.base}
     {c : X.total ⟶ Y.total} {ι : Type u} {W : ι → BigFppfOver B integerBase hZ}
-    (φ : ∀ i, W i ⟶ X.base) (hφ : ∀ i, Etale ((𝒯).map (φ i)))
+    (φ : ∀ i, W i ⟶ X.base) (hφ : ∀ i, AlgebraicGeometry.Etale ((𝒯).map (φ i)))
     (hsurj : ∀ x : (𝒯).obj X.base, ∃ i, x ∈ Set.range ((𝒯).map (φ i)))
     (h : ∀ (i : ι) (T : BigFppfOver B integerBase hZ) (t : T ⟶ W i)
       (X' Y' : AlgebraicSpaces B integerBase hZ) (pX' : X' ⟶ X.total) (fX' : X' ⟶ schemeSpace T)
@@ -63,10 +65,10 @@ theorem isUniversalStructureContraction_of_etale {X Y : CurveFamily B hZ} {hb : 
   intro T k X' Y' pX' fX' pY' fY' c' sqX sqY hcY hcf
   have := hasPullbacks_bigFppfOver B integerBase hZ
   -- the étale covering `{Tᵢ = Wᵢ ×_S T ⟶ T}` of `T`
-  let Tᵢ : ι → BigFppfOver B integerBase hZ := fun i => pullback (φ i) k
+  let Tᵢ : ι → BigFppfOver B integerBase hZ := fun i => Limits.pullback (φ i) k
   let τ : ∀ i, Tᵢ i ⟶ T := fun i => pullback.snd (φ i) k
   let t : ∀ i, Tᵢ i ⟶ W i := fun i => pullback.fst (φ i) k
-  have hτ : ∀ i, Etale ((𝒯).map (τ i)) := fun i =>
+  have hτ : ∀ i, AlgebraicGeometry.Etale ((𝒯).map (τ i)) := fun i =>
     Artin.ContractionSituation.etale_pullback_snd (φ i) k (hφ i)
   have hτsurj : ∀ x : (𝒯).obj T, ∃ i, x ∈ Set.range ((𝒯).map (τ i)) := by
     intro x
@@ -151,3 +153,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

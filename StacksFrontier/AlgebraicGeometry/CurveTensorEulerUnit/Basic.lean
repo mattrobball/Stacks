@@ -62,20 +62,22 @@ finite locally free sheaf — the exactness half of Tag 05P2 (4) ⟹ (1) — is
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Tensoring with the structure sheaf does not change the Euler characteristic.** -/
-theorem eulerCharacteristic_tensor_unit [IsProper f] (E : X.Modules)
-    [hE : SheafOfModules.IsCoherent E]
-    [hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
+theorem eulerCharacteristic_tensor_unit [AlgebraicGeometry.IsProper f] (E : X.Modules)
+    [hE : Root.SheafOfModules.IsCoherent E]
+    [hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
     @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj
@@ -89,11 +91,11 @@ theorem eulerCharacteristic_tensor_unit [IsProper f] (E : X.Modules)
 /-- **The formula of Tag 0AYV at `ℱ = 𝒪_X`**: the rank of the structure sheaf at the generic
 point is `1`, and the formula is then the definition of the degree. This is the first base case
 of the dévissage by which Tag 0AYV is proved. -/
-theorem eulerCharacteristic_tensor_unit_eq_curveDegree_add [IsProper f]
+theorem eulerCharacteristic_tensor_unit_eq_curveDegree_add [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    [hE : SheafOfModules.IsCoherent E]
-    [hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
+    [hE : Root.SheafOfModules.IsCoherent E]
+    [hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
     @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj
@@ -106,14 +108,14 @@ theorem eulerCharacteristic_tensor_unit_eq_curveDegree_add [IsProper f]
 
 /-- The formula of Tag 0AYV at `ℱ = 𝒪_X`, in the existential shape of that tag, which also
 supplies coherence of the tensor product. -/
-theorem exists_eulerCharacteristic_tensor_unit_eq_curveDegree_add [IsProper f]
+theorem exists_eulerCharacteristic_tensor_unit_eq_curveDegree_add [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    [SheafOfModules.IsCoherent E]
-    [SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    [Root.SheafOfModules.IsCoherent E]
+    [Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
+    ∃ h : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj
-        ((SheafOfModules.unit X.ringCatSheaf)))).IsCoherent,
+        ((SheafOfModules.unit X.ringCatSheaf))))),
       @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj
@@ -125,3 +127,4 @@ theorem exists_eulerCharacteristic_tensor_unit_eq_curveDegree_add [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

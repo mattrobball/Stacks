@@ -130,12 +130,12 @@ spelling.  This is
 `Stacks.SheafOfModules.derivedInternalHom`. -/
 theorem strictlyPerfectHomComparison_naturality_target
     (E F F' : CochainComplex (SheafOfModules.{u} (Tensor.ringSheaf Rc)) ℤ) (g : F ⟶ F') :
-    DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 E) g) ≫
+    DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 E) g) ≫
         strictlyPerfectHomComparison Rc E F' =
       strictlyPerfectHomComparison Rc E F ≫
         ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj E))).map
           (DerivedCategory.Q.map g) :=
-  RingedSite.strictlyPerfectHomComparison_naturality_target (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_naturality_target (ringedSite Rc)
     (derivedInternalHom Rc) E F F' g
 
 /-- **Naturality of the derived currying isomorphism of Stacks 08DJ in its target**: this is
@@ -150,17 +150,17 @@ theorem derivedCurryIso_naturality_target
         ((derivedSheafHom Rc).obj (op (((derivedTensor Rc).obj K).obj L))).map m := by
   have h := derivedCurryIso_natural Rc (𝟙 K) (𝟙 L) m
   have e₁ : derivedSheafHomMap Rc (𝟙 L) m = ((derivedSheafHom Rc).obj (op L)).map m :=
-    RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) L m
+    AlgebraicGeometry.RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) L m
   have e₂ : derivedSheafHomMap Rc (𝟙 K) (((derivedSheafHom Rc).obj (op L)).map m) =
       ((derivedSheafHom Rc).obj (op K)).map (((derivedSheafHom Rc).obj (op L)).map m) :=
-    RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) K _
+    AlgebraicGeometry.RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) K _
   have e₃ : derivedTensorMap Rc (𝟙 K) (𝟙 L) = 𝟙 (((derivedTensor Rc).obj K).obj L) :=
-    (RingedSite.derivedTensorMap_id_left (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.derivedTensorMap_id_left (ringedSite Rc)
         (canonicalDerivedTensorProduct (ringedSite Rc)) K (𝟙 L)).trans
       (CategoryTheory.Functor.map_id ((derivedTensor Rc).obj K) L)
   have e₄ : derivedSheafHomMap Rc (𝟙 (((derivedTensor Rc).obj K).obj L)) m =
       ((derivedSheafHom Rc).obj (op (((derivedTensor Rc).obj K).obj L))).map m :=
-    RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) _ m
+    AlgebraicGeometry.RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) _ m
   rw [e₁, e₂, e₃, e₄] at h
   exact h
 
@@ -179,40 +179,40 @@ model identifications are exactly the composites that occur here. -/
 theorem strictlyPerfectHomComparison_derivedCurryIso_of_isKInjective
     (A B C : CochainComplex (SheafOfModules.{u} (Tensor.ringSheaf Rc)) ℤ) (hB : IsKFlat Rc B)
     [hC : C.IsKInjective] :
-    strictlyPerfectHomComparison Rc A (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ≫
+    strictlyPerfectHomComparison Rc A (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ≫
         ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj A))).map
             (strictlyPerfectHomComparison Rc B C) ≫
           (derivedCurryIso Rc (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
             (DerivedCategory.Q.obj C)).hom =
-      DerivedCategory.Q.map (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
         strictlyPerfectHomComparison Rc (((Tensor.tensorComplex Rc).obj A).obj B) C ≫
           ((derivedSheafHom Rc).map
               ((canonicalDerivedTensorProduct (ringedSite Rc)).comparisonRight A B
                 hB).hom.op).app
             (DerivedCategory.Q.obj C) := by
-  have hHom := RingedSite.isKInjective_sheafHomComplex_of_isKFlat (ringedSite Rc) B C hB
+  have hHom := AlgebraicGeometry.RingedSite.isKInjective_sheafHomComplex_of_isKFlat (ringedSite Rc) B C hB
   have hσ : ∀ (E F : CochainComplex (SheafOfModules.{u} (Tensor.ringSheaf Rc)) ℤ)
       [hF : F.IsKInjective], strictlyPerfectHomComparison Rc E F =
         (derivedSheafHomComparison Rc E F (hI := hF)).inv := fun E F _ =>
-    RingedSite.strictlyPerfectHomComparison_eq_homComparison_inv (ringedSite Rc)
+    AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_eq_homComparison_inv (ringedSite Rc)
       (derivedInternalHom Rc) E F
-  have hiter : (RingedSite.iteratedHomRepresentativeIso (ringedSite Rc) A B C hB).inv =
+  have hiter : (AlgebraicGeometry.RingedSite.iteratedHomRepresentativeIso (ringedSite Rc) A B C hB).inv =
       (derivedSheafHomComparison Rc A
-            (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj (hI := hHom)).inv ≫
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj (hI := hHom)).inv ≫
         ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj A))).map
           (derivedSheafHomComparison Rc B C (hI := hC)).inv := rfl
-  have htens : (RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A B C hB).inv =
+  have htens : (AlgebraicGeometry.RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A B C hB).inv =
       (derivedSheafHomComparison Rc (((Tensor.tensorComplex Rc).obj A).obj B) C (hI := hC)).inv ≫
         ((derivedSheafHom Rc).map
             ((canonicalDerivedTensorProduct (ringedSite Rc)).comparisonRight A B
               hB).hom.op).app
           (DerivedCategory.Q.obj C) := rfl
   have h := derivedCurryIso_comparison Rc A B C hB
-  have key : (RingedSite.iteratedHomRepresentativeIso (ringedSite Rc) A B C hB).inv ≫
+  have key : (AlgebraicGeometry.RingedSite.iteratedHomRepresentativeIso (ringedSite Rc) A B C hB).inv ≫
         (derivedCurryIso Rc (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
           (DerivedCategory.Q.obj C)).hom =
-      DerivedCategory.Q.map (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
-        (RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A B C hB).inv :=
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
+        (AlgebraicGeometry.RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A B C hB).inv :=
     (Iso.inv_comp_eq _).2 (((Iso.eq_comp_inv _).2 h).trans (Category.assoc _ _ _))
   rw [hiter, htens, ← hσ, ← hσ, ← hσ] at key
   exact (Category.assoc _ _ _).symm.trans key
@@ -242,7 +242,7 @@ the inner internal Hom complex, the same for the outer one, and the naturality o
 currying isomorphism of Stacks 08DJ in its target. -/
 private lemma curryComparisonLeft_naturality_target
     (A B C C' : CochainComplex (SheafOfModules.{u} (Tensor.ringSheaf Rc)) ℤ) (j : C ⟶ C') :
-    (strictlyPerfectHomComparison Rc A (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ≫
+    (strictlyPerfectHomComparison Rc A (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ≫
           ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj A))).map
               (strictlyPerfectHomComparison Rc B C) ≫
             (derivedCurryIso Rc (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
@@ -250,19 +250,19 @@ private lemma curryComparisonLeft_naturality_target
         ((derivedSheafHom Rc).obj
             (op (((derivedTensor Rc).obj (DerivedCategory.Q.obj A)).obj
               (DerivedCategory.Q.obj B)))).map (DerivedCategory.Q.map j) =
-      DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 A)
-          (RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 A)
+          (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫
         strictlyPerfectHomComparison Rc A
-            (RingedSite.sheafHomComplex (ringedSite Rc) B C').obj ≫
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C').obj ≫
           ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj A))).map
               (strictlyPerfectHomComparison Rc B C') ≫
             (derivedCurryIso Rc (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
               (DerivedCategory.Q.obj C')).hom := by
   have hinner := strictlyPerfectHomComparison_naturality_target Rc B C C' j
   have houter := strictlyPerfectHomComparison_naturality_target Rc A
-    (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj
-    (RingedSite.sheafHomComplex (ringedSite Rc) B C').obj
-    (RingedSite.homMap (ringedSite Rc) (𝟙 B) j)
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C').obj
+    (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 B) j)
   have hcurry := derivedCurryIso_naturality_target Rc (DerivedCategory.Q.obj A)
     (DerivedCategory.Q.obj B) (DerivedCategory.Q.map j)
   have hmid :=
@@ -279,7 +279,7 @@ derived tensor product. -/
 private lemma curryComparisonRight_naturality_target
     (A B C C' : CochainComplex (SheafOfModules.{u} (Tensor.ringSheaf Rc)) ℤ) (hB : IsKFlat Rc B)
     (j : C ⟶ C') :
-    (DerivedCategory.Q.map (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
+    (DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
           strictlyPerfectHomComparison Rc (((Tensor.tensorComplex Rc).obj A).obj B) C ≫
             ((derivedSheafHom Rc).map
                 ((canonicalDerivedTensorProduct (ringedSite Rc)).comparisonRight A B
@@ -288,15 +288,15 @@ private lemma curryComparisonRight_naturality_target
         ((derivedSheafHom Rc).obj
             (op (((derivedTensor Rc).obj (DerivedCategory.Q.obj A)).obj
               (DerivedCategory.Q.obj B)))).map (DerivedCategory.Q.map j) =
-      DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 A)
-          (RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫
-        DerivedCategory.Q.map (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C').hom ≫
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 A)
+          (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C').hom ≫
           strictlyPerfectHomComparison Rc (((Tensor.tensorComplex Rc).obj A).obj B) C' ≫
             ((derivedSheafHom Rc).map
                 ((canonicalDerivedTensorProduct (ringedSite Rc)).comparisonRight A B
                   hB).hom.op).app
               (DerivedCategory.Q.obj C') := by
-  have hnat := RingedSite.sheafHomTensorCurryIso_natural (ringedSite Rc) (𝟙 A) (𝟙 B) j
+  have hnat := AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso_natural (ringedSite Rc) (𝟙 A) (𝟙 B) j
   have hid : ((Tensor.tensorComplex Rc).map (𝟙 A)).app B ≫
       ((Tensor.tensorComplex Rc).obj A).map (𝟙 B) =
         𝟙 (((Tensor.tensorComplex Rc).obj A).obj B) := by
@@ -309,13 +309,13 @@ private lemma curryComparisonRight_naturality_target
     exact Category.comp_id _
   rw [hid] at hnat
   have hleft : DerivedCategory.Q.map
-        (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
-          DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
+          DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc)
             (𝟙 (((Tensor.tensorComplex Rc).obj A).obj B)) j) =
-      DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 A)
-          (RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 A)
+          (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫
         DerivedCategory.Q.map
-          (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C').hom := by
+          (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C').hom := by
     rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, hnat]
   have hmid := strictlyPerfectHomComparison_naturality_target Rc
     (((Tensor.tensorComplex Rc).obj A).obj B) C C' j
@@ -349,19 +349,19 @@ complex-level statement itself — it is what makes `Tot(A ⊗_{O_X} B)` compute
 product — and so is never released. -/
 theorem strictlyPerfectHomComparison_derivedCurryIso
     (A B C : CochainComplex (SheafOfModules.{u} (Tensor.ringSheaf Rc)) ℤ) (hB : IsKFlat Rc B) :
-    strictlyPerfectHomComparison Rc A (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ≫
+    strictlyPerfectHomComparison Rc A (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ≫
         ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj A))).map
             (strictlyPerfectHomComparison Rc B C) ≫
           (derivedCurryIso Rc (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
             (DerivedCategory.Q.obj C)).hom =
-      DerivedCategory.Q.map (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B C).hom ≫
         strictlyPerfectHomComparison Rc (((Tensor.tensorComplex Rc).obj A).obj B) C ≫
           ((derivedSheafHom Rc).map
               ((canonicalDerivedTensorProduct (ringedSite Rc)).comparisonRight A B
                 hB).hom.op).app
             (DerivedCategory.Q.obj C) := by
-  obtain ⟨j, hj⟩ : ∃ j : C ⟶ (RingedSite.kInjectiveResolution (ringedSite Rc)).obj C,
-      j = (RingedSite.kInjectiveAugmentation (ringedSite Rc)).app C := ⟨_, rfl⟩
+  obtain ⟨j, hj⟩ : ∃ j : C ⟶ (AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj C,
+      j = (AlgebraicGeometry.RingedSite.kInjectiveAugmentation (ringedSite Rc)).app C := ⟨_, rfl⟩
   have hqi : QuasiIso j := by rw [hj]; infer_instance
   have resolutionIsIso : IsIso (DerivedCategory.Q.map j) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 hqi
@@ -373,10 +373,10 @@ theorem strictlyPerfectHomComparison_derivedCurryIso
       (@asIso _ _ _ _ (DerivedCategory.Q.map j) resolutionIsIso)).isIso_hom
   refine (cancel_mono (targetFunctor.map (DerivedCategory.Q.map j))).1 ?_
   refine (curryComparisonLeft_naturality_target Rc A B C _ j).trans
-    (((congrArg (fun t => DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 A)
-        (RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫ t)
+    (((congrArg (fun t => DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 A)
+        (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 B) j)) ≫ t)
       (strictlyPerfectHomComparison_derivedCurryIso_of_isKInjective Rc A B
-        ((RingedSite.kInjectiveResolution (ringedSite Rc)).obj C) hB))).trans
+        ((AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj C) hB))).trans
       (curryComparisonRight_naturality_target Rc A B C _ hB j).symm)
 
 end Stacks.SheafOfModules

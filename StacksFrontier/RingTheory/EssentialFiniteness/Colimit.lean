@@ -92,7 +92,7 @@ directed set. Essentially of finite type over `ℤ` is `(Int.castRingHom A).EssF
 universe u
 
 /-- The `IsLocalization.lift` of an injective ring hom is injective. -/
-private theorem lift_injective_of_injective {A S P : Type*} [CommRing A] [CommRing S]
+private theorem _root_.Stacks.lift_injective_of_injective {A S P : Type*} [CommRing A] [CommRing S]
     [CommRing P] [Algebra A S] {M : Submonoid A} [IsLocalization M S] {g : A →+* P}
     (hg : ∀ y : M, IsUnit (g y)) (hinj : Function.Injective g) :
     Function.Injective (IsLocalization.lift hg : S →+* P) :=
@@ -447,7 +447,7 @@ Condition (1) is encoded by the existence of ring isomorphisms
 `eR : colim R_λ ≃+* R` and `eS : colim S_λ ≃+* S` identifying the colimit map
 `Ring.DirectLimit.map ψ hψ` with `φ`, i.e. `φ ∘ eR = eS ∘ (colim ψ)`. -/
 @[stacks 00QT]
-theorem exists_essFiniteType_directedSystem_colimit
+theorem _root_.Stacks.exists_essFiniteType_directedSystem_colimit
     (R S : Type u) [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     (φ : R →+* S) [IsLocalHom φ] :
     ∃ (Λ : Type u) (instP : Preorder Λ),
@@ -1358,7 +1358,7 @@ essentially of finite type over `ℤ`, each `S_λ` is essentially of finite type
 over `R_λ`, and for `λ ≤ μ` the map `S_λ ⊗_{R_λ} R_μ → S_μ` realizes `S_μ` as a
 localization of a quotient of `S_λ ⊗_{R_λ} R_μ`. -/
 @[stacks 00QU]
-theorem exists_colimit_presentation_of_essFiniteType
+theorem _root_.Stacks.exists_colimit_presentation_of_essFiniteType
     (R S : Type) [CommRing R] [CommRing S] [Algebra R S]
     [IsLocalRing R] [IsLocalRing S] (hφ : IsLocalHom (algebraMap R S))
     (hft : Algebra.EssFiniteType R S) :

@@ -78,9 +78,10 @@ isomorphism in `D(O_X)`, so applying `H⁰(U, -)` to it gives the comparison ove
 * [Stacks Project, Tag 07A5](https://stacks.math.columbia.edu/tag/07A5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -347,3 +348,4 @@ theorem derivedSheafHomSectionsEquiv_restriction
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

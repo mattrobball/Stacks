@@ -67,15 +67,17 @@ arbitrary universe of the objects and of the morphisms of `𝒳` rather than onl
 * [Stacks Project, Tag 07B8](https://stacks.math.columbia.edu/tag/07B8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The identity functor is continuous from the `τ`-site of `𝒳` to its fppf site, because the
@@ -84,7 +86,7 @@ fppf sheaf is a `τ` sheaf. -/
 public instance isContinuous_id_associatedTopology (τ : SiteKind) :
     (𝟭 𝒳).IsContinuous (BigFppfOver.associatedTopology B S hS p τ)
       (BigFppfOver.associatedTopology B S hS p .fppf) :=
-  Functor.isContinuous_id_of_le _ _ (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
+  CategoryTheory.Functor.isContinuous_id_of_le _ _ (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
 
 /-- **The comparison morphism of topoi `ε : Sh(𝒳_fppf) ⟶ Sh(𝒳_τ)`** of a category over the big
 fppf category of schemes over `S`, for any of the five topologies.
@@ -98,7 +100,7 @@ public def comparisonMorphismOfTopoi (τ : SiteKind) :
     MorphismOfTopoi
       (Sheaf (BigFppfOver.associatedTopology B S hS p .fppf) (Type (u + 1)))
       (Sheaf (BigFppfOver.associatedTopology B S hS p τ) (Type (u + 1))) :=
-  changeOfTopologyMorphism 𝒳 (BigFppfOver.associatedTopology B S hS p τ)
+  CategoryTheory.changeOfTopologyMorphism 𝒳 (BigFppfOver.associatedTopology B S hS p τ)
     (BigFppfOver.associatedTopology B S hS p .fppf)
 
 /-- **`ε_*` does not move the underlying presheaf**: the direct image of the comparison morphism
@@ -108,7 +110,7 @@ public theorem comparisonPushforward_comp_sheafToPresheaf (τ : SiteKind) :
     (comparisonMorphismOfTopoi B S hS p τ).pushforward ⋙
         sheafToPresheaf (BigFppfOver.associatedTopology B S hS p τ) (Type (u + 1)) =
       sheafToPresheaf (BigFppfOver.associatedTopology B S hS p .fppf) (Type (u + 1)) :=
-  changeOfTopologyMorphism_pushforward_comp_sheafToPresheaf 𝒳 _ _
+  CategoryTheory.changeOfTopologyMorphism_pushforward_comp_sheafToPresheaf 𝒳 _ _
 
 /-- **`ε⁻¹` is fppf sheafification** of the underlying presheaf of a `τ` sheaf. In particular the
 inverse image is not the identity: it is a genuine localization, left adjoint to `ε_*`. -/
@@ -116,7 +118,7 @@ public def comparisonInverseImageIso (τ : SiteKind) :
     (comparisonMorphismOfTopoi B S hS p τ).inverseImage ≅
       sheafToPresheaf (BigFppfOver.associatedTopology B S hS p τ) (Type (u + 1)) ⋙
         presheafToSheaf (BigFppfOver.associatedTopology B S hS p .fppf) (Type (u + 1)) :=
-  changeOfTopologyMorphism_inverseImageIso 𝒳 _ _
+  CategoryTheory.changeOfTopologyMorphism_inverseImageIso 𝒳 _ _
 
 /-- `ε_*` is faithful, being the identity on underlying presheaves. -/
 public instance faithful_comparisonPushforward (τ : SiteKind) :
@@ -147,3 +149,4 @@ public def fullyFaithful_comparisonPushforward (τ : SiteKind) :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

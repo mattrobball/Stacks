@@ -281,13 +281,15 @@ algebraic stacks, through
 * [Stacks Project, Tag 0CN4](https://stacks.math.columbia.edu/tag/0CN4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### Equivalences of categories over the site, relative to a 1-morphism -/
 
 namespace CategoryTheory.BasedCategory
+open scoped _root_.CategoryTheory.BasedCategory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
@@ -302,7 +304,7 @@ def isoWhiskerLeft {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : BasedCategor
     F.comp G ≅ F.comp H :=
   BasedNatIso.mkNatIso
     (Functor.isoWhiskerLeft F.toFunctor ((BasedNatTrans.forgetful 𝒴 𝒵).mapIso α))
-    fun a ↦ (whiskerLeft F α.hom).isHomLift' a
+    fun a ↦ (CategoryTheory.BasedCategory.whiskerLeft F α.hom).isHomLift' a
 
 /-- Right-whiskering an isomorphism of based functors by a based functor. -/
 def isoWhiskerRight {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
@@ -310,7 +312,7 @@ def isoWhiskerRight {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : BasedCatego
     F.comp H ≅ G.comp H :=
   BasedNatIso.mkNatIso
     (Functor.isoWhiskerRight ((BasedNatTrans.forgetful 𝒳 𝒴).mapIso α) H.toFunctor)
-    fun a ↦ (whiskerRight α.hom H).isHomLift' a
+    fun a ↦ (CategoryTheory.BasedCategory.whiskerRight α.hom H).isHomLift' a
 
 /-- The composite of two equivalences of categories over `𝒮`. Composition of based functors is
 strictly associative and unital, so the composites to be compared are equal and only the unit and
@@ -356,6 +358,7 @@ def EquivalenceOver.trans {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : Based
 end CategoryTheory.BasedCategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -370,8 +373,8 @@ diagram on the cofiltered category `Iᵒᵖ`. That is simultaneously the indexin
 whose three clauses are what Stacks 0CN4 descends along, and of the covariant form of
 Stacks 0CN2, `AlgebraicGeometry.Space.MorphismDescentSystem.exists_isSmooth_mapAt_op`; a
 directed preorder is filtered, so `Iᵒᵖ` is cofiltered. -/
-structure StackDescentSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
+structure StackDescentSystem (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I] where
   /-- The inverse system `(X_i)` of presheaves on the big fppf site over `S`, carried as a
   covariant diagram on the cofiltered category `Iᵒᵖ`. -/
@@ -391,8 +394,8 @@ structure StackDescentSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
 
 namespace StackDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
     (C : StackDescentSystem B S hS hZ I)
 
@@ -413,7 +416,7 @@ theorem limit_quasiCompact : Space.IsQuasiCompactSpace B S hS (limit C.diagram) 
   have hqc : Space.IsQuasiCompact B S hS (limit.π C.diagram i) :=
     Space.isQuasiCompact_of_isAffineHom' B S hS (limit.π C.diagram i)
       C.limit_isAlgebraicSpace (C.stage_isAlgebraicSpace i) (C.limitπ_isAffineHom i)
-  let e : pullback (𝟙 (C.diagram.obj i)) (limit.π C.diagram i) ≅ limit C.diagram :=
+  let e : Limits.pullback (𝟙 (C.diagram.obj i)) (limit.π C.diagram i) ≅ limit C.diagram :=
     asIso (pullback.snd (𝟙 (C.diagram.obj i)) (limit.π C.diagram i))
   exact Space.isQuasiCompactSpace_of_iso B S hS e
     (hqc (C.diagram.obj i) (C.stage_isAlgebraicSpace i) (C.stage_quasiCompact i)
@@ -569,8 +572,8 @@ end StackDescentSystem
 
 /-! ### The carried inputs -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A 2-isomorphism of 1-morphisms of algebraic stacks over `S` from an isomorphism of the
 underlying based functors: the 2-category of algebraic stacks is induced, twice over, from the
@@ -584,7 +587,7 @@ the 2-category of algebraic stacks of Stacks 03YP: that 2-category is a full sub
 2-category of categories over the site, so the unit and the counit transfer, and the triangle
 identity is supplied by `CategoryTheory.Bicategory.Equivalence.mkOfAdjointifyCounit`. -/
 noncomputable def equivalenceOfBasedEquivalence {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
-    (e : BasedCategory.Equivalence 𝒳.val.val 𝒴.val.val) : Bicategory.Equivalence 𝒳 𝒴 :=
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val.val 𝒴.val.val) : Bicategory.Equivalence 𝒳 𝒴 :=
   Bicategory.Equivalence.mkOfAdjointifyCounit
     (f := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom e.functor))
     (g := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom e.inverse))
@@ -594,7 +597,7 @@ noncomputable def equivalenceOfBasedEquivalence {𝒳 𝒴 : AlgebraicStacks.{u,
 forward based functor of the given equivalence. -/
 @[simp]
 theorem equivalenceOfBasedEquivalence_hom {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
-    (e : BasedCategory.Equivalence 𝒳.val.val 𝒴.val.val) :
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val.val 𝒴.val.val) :
     (equivalenceOfBasedEquivalence.{u, w} B S hS e).hom.hom.hom = e.functor :=
   rfl
 
@@ -617,7 +620,7 @@ structure SmoothPresentationOverBase {Y : AlgebraicSpaces B S hS}
   /-- Its arrow space is of finite presentation over `Y`. -/
   arrows_finitePresentation : Space.IsFinitePresentation B S hS groupoid.arrowsToBase.hom
   /-- The equivalence `𝒳 ≅ [U/R]` over `Y`. -/
-  equivOver : BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase groupoid)
+  equivOver : CategoryTheory.BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase groupoid)
 
 /-- **Stacks 04YC together with Stacks 04T4 (4), (5) and Stacks 04T5 (2).** Every algebraic stack
 of finite presentation over a quasi-compact quasi-separated algebraic space `Y` over `S` has a
@@ -717,7 +720,7 @@ abbrev SmoothGroupoidDescendsToStage : Prop :=
       GroupoidInAlgebraicSpaces.IsSmooth B S hS Gᵢ ∧
         Space.IsFinitePresentation B S hS Gᵢ.objectsToBase.hom ∧
         Space.IsFinitePresentation B S hS Gᵢ.arrowsToBase.hom ∧
-        Nonempty (BasedCategory.EquivalenceOver (quotientStackToBase G)
+        Nonempty (CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G)
           (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid))
 
 /-- **What remains of Stacks 07SK and Stacks 0CN2 for a groupoid object once its object and arrow
@@ -754,7 +757,7 @@ abbrev GroupoidStructureDescendsToStage : Prop :=
       GroupoidInAlgebraicSpaces.IsSmooth B S hS Gᵢ ∧
         Space.IsFinitePresentation B S hS Gᵢ.objectsToBase.hom ∧
         Space.IsFinitePresentation B S hS Gᵢ.arrowsToBase.hom ∧
-        Nonempty (BasedCategory.EquivalenceOver (quotientStackToBase G)
+        Nonempty (CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G)
           (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid))
 
 /-- **The essential-surjectivity half of Stacks 07SK for a groupoid object, discharged.** Given
@@ -785,7 +788,7 @@ structure QuotientStackModel (i : Iᵒᵖ)
   /-- Its structure 1-morphism to the stage. -/
   structureMorphism : stack ⟶ C.stageStack.{u, w} i
   /-- The identification with the quotient stack, over the stage. -/
-  equivOver : BasedCategory.EquivalenceOver (quotientStackToBase Gᵢ)
+  equivOver : CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase Gᵢ)
     structureMorphism.hom.hom
 
 /-- **The universe-lifting datum for a quotient stack.** Every algebraic quotient stack of a
@@ -833,7 +836,7 @@ products by Stacks 04Y1. Stacks 04Y1 is formalized as
 abbrev ModelBaseChangeComparison : Prop :=
   ∀ (i : Iᵒᵖ) (Gᵢ : GroupoidInAlgebraicSpaces B S hS (C.stageSpace i))
     (M : C.QuotientStackModel.{u, w} i Gᵢ),
-    Nonempty (BasedCategory.EquivalenceOver
+    Nonempty (CategoryTheory.BasedCategory.EquivalenceOver
       (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid)
       (twoFibreProductSquareAlgebraicStacks.{u, w} B S hS M.structureMorphism
         (C.limitStackProjection.{u, w} i)).snd.hom.hom)
@@ -849,7 +852,7 @@ abbrev StageModelOfSmoothGroupoid : Prop :=
     Space.IsFinitePresentation B S hS Gᵢ.arrowsToBase.hom →
     ∃ (𝒳ᵢ : AlgebraicStacks.{u, w} B S hS) (fᵢ : 𝒳ᵢ ⟶ C.stageStack.{u, w} i),
       AlgebraicStacks.IsFinitePresentation B S hS fᵢ ∧
-        Nonempty (BasedCategory.EquivalenceOver
+        Nonempty (CategoryTheory.BasedCategory.EquivalenceOver
           (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid)
           (twoFibreProductSquareAlgebraicStacks.{u, w} B S hS fᵢ
             (C.limitStackProjection.{u, w} i)).snd.hom.hom)
@@ -917,3 +920,4 @@ end StackDescentSystem
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

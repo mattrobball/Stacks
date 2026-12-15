@@ -31,30 +31,32 @@ exact; then `Z = V(Ker(𝒪_P ⟶ ℱ))`.
 * [Stacks Project, Tag 08BG](https://stacks.math.columbia.edu/tag/08BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- The component at level `n` of an isomorphism of systems along a tower. -/
 private def towerSystemAppIso {C : ℕ → Type*} [∀ n, Category (C n)]
-    {P : ∀ n, ObjectProperty (C n)} {T : ∀ n, C (n + 1) ⥤ C n} {G G' : TowerSystem P T}
+    {P : ∀ n, ObjectProperty (C n)} {T : ∀ n, C (n + 1) ⥤ C n} {G G' : CategoryTheory.TowerSystem P T}
     (e : G ≅ G') (n : ℕ) : (G.term n).obj ≅ (G'.term n).obj where
   hom := e.hom.app n
   inv := e.inv.app n
-  hom_inv_id := by rw [← TowerSystem.comp_app, e.hom_inv_id, TowerSystem.id_app]
-  inv_hom_id := by rw [← TowerSystem.comp_app, e.inv_hom_id, TowerSystem.id_app]
+  hom_inv_id := by rw [← CategoryTheory.TowerSystem.comp_app, e.hom_inv_id, CategoryTheory.TowerSystem.id_app]
+  inv_hom_id := by rw [← CategoryTheory.TowerSystem.comp_app, e.inv_hom_id, CategoryTheory.TowerSystem.id_app]
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hA : B.Contains (Spec (.of A)))
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- **The adic fibres of an algebraic space over `P` are its base changes along `P_n ⟶ P`.** -/
-theorem isPullback_adicFibreMap_adicFibreFst {P Q : AlgebraicSpaces B (Spec (.of A)) hA}
+theorem isPullback_adicFibreMap_adicFibreFst {P Q : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
     (g : P.obj ⟶ yoneda.obj (baseObject A B hA)) (j : Q ⟶ P) (n : ℕ) :
     IsPullback (adicFibreFst A I B hA Q.property (j.hom ≫ g) n).hom
       (adicFibreMap A I B hA (contains_adicThickening A I B hA) j.hom rfl n)
@@ -72,95 +74,95 @@ systems with proper support (`hES`, Stacks 08BE) and bijective on maps into modu
 support (`hFF`, Stacks 08B9), there is a closed subspace `j : Z ⟶ P`, proper over `Spec A`, whose
 adic fibres are the `Z_n`, compatibly with the inclusions into the `P_n`. -/
 theorem exists_closedSubspace_algebraization_of_existence [IsNoetherianRing A]
-    {P : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-    (hP : IsAlgebraicSpace B (Spec (.of A)) hA P) (g : P ⟶ yoneda.obj (baseObject A B hA))
-    (hsep : IsSeparated B (Spec (.of A)) hA g) (hft : IsFiniteType B (Spec (.of A)) hA g)
+    {P : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (hP : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA P) (g : P ⟶ yoneda.obj (baseObject A B hA))
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA g) (hft : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA g)
     (hES : letI := fact_hasEtaleLocalProperty_isLocallyNoetherian_of_baseObject A B hA hP g hft.1
-      (completionFunctorProperOver B (Spec (.of A)) hA P (yoneda.obj (baseObject A B hA)) hP
-        (isAlgebraicSpace_yoneda B (Spec (.of A)) hA (baseObject A B hA)) g hft.1
+      (completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hA P (yoneda.obj (baseObject A B hA)) hP
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)) g hft.1
         (baseIdealSheaf A ⟨P, hP⟩ I) (isQuasicoherentOnSite_baseIdealSheaf A ⟨P, hP⟩ I)).EssSurj)
-    (hFF : ∀ M N : CoherentModules.{u, u} B (Spec (.of A)) hA P hP,
-      HasProperSupport B (Spec (.of A)) hA hP (isAlgebraicSpace_yoneda B _ hA _) g hft.1
+    (hFF : ∀ M N : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA P hP,
+      HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA hP (isAlgebraicSpace_yoneda B _ hA _) g hft.1
         ((SheafOfModules.toSheaf _).obj N.obj) →
       letI := fact_hasEtaleLocalProperty_isLocallyNoetherian_of_baseObject A B hA hP g hft.1
-      Function.Bijective (fun a : M ⟶ N => (completionFunctor B (Spec (.of A)) hA P hP
+      Function.Bijective (fun a : M ⟶ N => (completionFunctor B (AlgebraicGeometry.Spec (.of A)) hA P hP
         (baseIdealSheaf A ⟨P, hP⟩ I) (isQuasicoherentOnSite_baseIdealSheaf A ⟨P, hP⟩ I)).map a))
-    (Zn : ℕ → AlgebraicSpaces B (Spec (.of A)) hA)
+    (Zn : ℕ → AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
     (z : ∀ n, Zn n ⟶ adicFibreSpace A I B hA hP g n) (tZ : ∀ n, Zn n ⟶ Zn (n + 1))
     (hcart : ∀ n, IsPullback (tZ n) (z n) (z (n + 1)) (adicFibreSuccHom A I B hA hP g n))
-    (hci : ∀ n, IsClosedImmersion B (Spec (.of A)) hA (z n).hom)
-    (hproper : IsProper B (Spec (.of A)) hA ((z 0).hom ≫ adicFibreSnd A I B hA g 0)) :
-    ∃ (Z : AlgebraicSpaces B (Spec (.of A)) hA) (j : Z ⟶ ⟨P, hP⟩),
-      IsClosedImmersion B (Spec (.of A)) hA j.hom ∧ IsProper B (Spec (.of A)) hA (j.hom ≫ g) ∧
+    (hci : ∀ n, IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA (z n).hom)
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hA ((z 0).hom ≫ adicFibreSnd A I B hA g 0)) :
+    ∃ (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) (j : Z ⟶ ⟨P, hP⟩),
+      IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA j.hom ∧ IsProper B (AlgebraicGeometry.Spec (.of A)) hA (j.hom ≫ g) ∧
       ∃ e : ∀ n, Zn n ≅ adicFibreSpace A I B hA Z.property (j.hom ≫ g) n,
         ∀ n, (e n).hom.hom ≫ adicFibreMap A I B hA (contains_adicThickening A I B hA) j.hom rfl n =
           (z n).hom := by
   let := fact_hasEtaleLocalProperty_isLocallyNoetherian_of_baseObject A B hA hP g hft.1
-  let Pa : AlgebraicSpaces B (Spec (.of A)) hA := ⟨P, hP⟩
-  have hO : IsCoherent B (Spec (.of A)) hA P hP
-      (SheafOfModules.unit (structureRingSheaf B (Spec (.of A)) hA Pa)) :=
-    isCoherent_structureSheaf B (Spec (.of A)) hA P hP
+  let Pa : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA := ⟨P, hP⟩
+  have hO : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA P hP
+      (SheafOfModules.unit (structureRingSheaf B (AlgebraicGeometry.Spec (.of A)) hA Pa)) :=
+    isCoherent_structureSheaf B (AlgebraicGeometry.Spec (.of A)) hA P hP
   have hcoh := isCoherent_closedTowerAffine A I B hA hP g Zn z hci hft.1
-  let σ := affineTowerUnitHom B (Spec (.of A)) hA (X := Pa) (adicFibreFstHom A I B hA hP g)
+  let σ := affineTowerUnitHom B (AlgebraicGeometry.Spec (.of A)) hA (X := Pa) (adicFibreFstHom A I B hA hP g)
     (adicFibreSuccHom A I B hA hP g) (adicFibreSuccHom_comp_adicFibreFstHom A I B hA hP g)
     (hasEtaleLocalProperty_isLocallyNoetherian_adicFibre A I B hA hP g hft.1)
     (closedTowerAffine A I B hA hP g Zn z hci) tZ hcart hcoh hO
-  have hσapp := affineTowerUnitHom_app B (Spec (.of A)) hA (X := Pa) (adicFibreFstHom A I B hA hP g)
+  have hσapp := affineTowerUnitHom_app B (AlgebraicGeometry.Spec (.of A)) hA (X := Pa) (adicFibreFstHom A I B hA hP g)
       (adicFibreSuccHom A I B hA hP g) (adicFibreSuccHom_comp_adicFibreFstHom A I B hA hP g)
       (hasEtaleLocalProperty_isLocallyNoetherian_adicFibre A I B hA hP g hft.1)
       (closedTowerAffine A I B hA hP g Zn z hci) tZ hcart hcoh hO
   have hσ : ∀ n, Epi (σ.app n) := fun n => by
     have h : Epi
-        ((modulePullbackUnitIso B (Spec (.of A)) hA (adicFibreFstHom A I B hA hP g n)).hom ≫
+        ((modulePullbackUnitIso B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFstHom A I B hA hP g n)).hom ≫
           AlgebraSheaf.unitToUnderlyingModule
-            (pushforwardAlgebra B (Spec (.of A)) hA (Over.mk (z n)))) :=
+            (pushforwardAlgebra B (AlgebraicGeometry.Spec (.of A)) hA (Over.mk (z n)))) :=
       @epi_comp _ _ _ _ _ _ (IsIso.epi_of_iso _) _
-        (epi_unitToUnderlyingModule_pushforwardAlgebra B (Spec (.of A)) hA (z n) (hci n))
+        (epi_unitToUnderlyingModule_pushforwardAlgebra B (AlgebraicGeometry.Spec (.of A)) hA (z n) (hci n))
     exact hσapp n ▸ h
   obtain ⟨M, s, eM, hM, hs, hsσ⟩ := exists_epi_of_epi_adicFibreRestriction A I B hA hP g hft.1
     hES hFF (closedTowerSystem A I B hA hP g Zn z tZ hcart hci hft.1)
     (hasProperSupport_closedTowerSystem A I B hA hP g Zn z tZ hcart hci hft.1 hsep hproper)
-    (unitCoherentModule B (Spec (.of A)) hA (X := Pa) hO) σ hσ
-  obtain ⟨Zc, eZ, heZ⟩ := exists_closedSubspace_of_epi B (Spec (.of A)) hA Pa
+    (unitCoherentModule B (AlgebraicGeometry.Spec (.of A)) hA (X := Pa) hO) σ hσ
+  obtain ⟨Zc, eZ, heZ⟩ := exists_closedSubspace_of_epi B (AlgebraicGeometry.Spec (.of A)) hA Pa
     M.property.toIsQuasicoherentOnSite s.hom hs
-  let j := closedSubspaceInclusion B (Spec (.of A)) hA Pa Zc
-  refine ⟨closedSubspaceToSpace B (Spec (.of A)) hA Pa Zc, j, Zc.property.2,
-    isProper_ι_comp_of_hasProperSupport B (Spec (.of A)) hA Pa _ g hft.1 Zc eZ hM, ?_⟩
+  let j := closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of A)) hA Pa Zc
+  refine ⟨closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of A)) hA Pa Zc, j, Zc.property.2,
+    isProper_ι_comp_of_hasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA Pa _ g hft.1 Zc eZ hM, ?_⟩
   have hn : ∀ n, ∃ e : Zn n ≅ adicFibreSpace A I B hA
-      (closedSubspaceToSpace B (Spec (.of A)) hA Pa Zc).property (j.hom ≫ g) n,
+      (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of A)) hA Pa Zc).property (j.hom ≫ g) n,
       e.hom.hom ≫ adicFibreMap A I B hA (contains_adicThickening A I B hA) j.hom rfl n =
         (z n).hom := by
     intro n
     let ιn := adicFibreFstHom A I B hA hP g n
     -- the level-`n` component of the identification `Φ(ℱ) ≅ (ℱ_n)`
-    let eN := (modulePullback B (Spec (.of A)) hA ιn).mapIso eZ ≪≫ towerSystemAppIso eM n ≪≫
-      pushforwardAlgebraUnderlyingIso B (Spec (.of A)) hA (z n) (hci n)
-    have h1 : (modulePullback B (Spec (.of A)) hA ιn).map s.hom ≫ eM.hom.app n = σ.app n :=
-      congrArg (fun a => TowerSystem.Hom.app a n) hsσ
-    have h2 : (modulePullbackUnitIso B (Spec (.of A)) hA ιn).inv ≫ σ.app n =
+    let eN := (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).mapIso eZ ≪≫ towerSystemAppIso eM n ≪≫
+      pushforwardAlgebraUnderlyingIso B (AlgebraicGeometry.Spec (.of A)) hA (z n) (hci n)
+    have h1 : (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).map s.hom ≫ eM.hom.app n = σ.app n :=
+      congrArg (fun a => CategoryTheory.TowerSystem.Hom.app a n) hsσ
+    have h2 : (modulePullbackUnitIso B (AlgebraicGeometry.Spec (.of A)) hA ιn).inv ≫ σ.app n =
         AlgebraSheaf.unitToUnderlyingModule
-          (pushforwardAlgebra B (Spec (.of A)) hA (Over.mk (z n))) := by
+          (pushforwardAlgebra B (AlgebraicGeometry.Spec (.of A)) hA (Over.mk (z n))) := by
       rw [hσapp n]
       exact Iso.inv_hom_id_assoc _ _
-    have h3 := unitToUnderlyingModule_comp_pushforwardAlgebraUnderlyingIso B (Spec (.of A)) hA
+    have h3 := unitToUnderlyingModule_comp_pushforwardAlgebraUnderlyingIso B (AlgebraicGeometry.Spec (.of A)) hA
       (z n) (hci n)
-    have heN : (modulePullbackUnitIso B (Spec (.of A)) hA ιn).inv ≫
-        (modulePullback B (Spec (.of A)) hA ιn).map (pushforwardStructureProjection B
-          (Spec (.of A)) hA j) ≫ eN.hom =
-        pushforwardStructureProjection B (Spec (.of A)) hA (z n) := by
-      have h4 : (modulePullback B (Spec (.of A)) hA ιn).map (pushforwardStructureProjection B
-          (Spec (.of A)) hA j) ≫ (modulePullback B (Spec (.of A)) hA ιn).map eZ.hom =
-          (modulePullback B (Spec (.of A)) hA ιn).map s.hom :=
-        ((modulePullback B (Spec (.of A)) hA ιn).map_comp _ _).symm.trans
-          (congrArg (modulePullback B (Spec (.of A)) hA ιn).map heZ)
+    have heN : (modulePullbackUnitIso B (AlgebraicGeometry.Spec (.of A)) hA ιn).inv ≫
+        (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).map (pushforwardStructureProjection B
+          (AlgebraicGeometry.Spec (.of A)) hA j) ≫ eN.hom =
+        pushforwardStructureProjection B (AlgebraicGeometry.Spec (.of A)) hA (z n) := by
+      have h4 : (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).map (pushforwardStructureProjection B
+          (AlgebraicGeometry.Spec (.of A)) hA j) ≫ (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).map eZ.hom =
+          (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).map s.hom :=
+        ((modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).map_comp _ _).symm.trans
+          (congrArg (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA ιn).map heZ)
       refine Eq.trans ?_ h3
-      refine Eq.trans ?_ (congrArg (· ≫ (pushforwardAlgebraUnderlyingIso B (Spec (.of A)) hA (z n)
+      refine Eq.trans ?_ (congrArg (· ≫ (pushforwardAlgebraUnderlyingIso B (AlgebraicGeometry.Spec (.of A)) hA (z n)
         (hci n)).hom) h2)
       refine Eq.trans ?_ (Category.assoc _ _ _).symm
-      refine congrArg ((modulePullbackUnitIso B (Spec (.of A)) hA ιn).inv ≫ ·) ?_
-      refine Eq.trans ?_ (congrArg (· ≫ (pushforwardAlgebraUnderlyingIso B (Spec (.of A)) hA (z n)
+      refine congrArg ((modulePullbackUnitIso B (AlgebraicGeometry.Spec (.of A)) hA ιn).inv ≫ ·) ?_
+      refine Eq.trans ?_ (congrArg (· ≫ (pushforwardAlgebraUnderlyingIso B (AlgebraicGeometry.Spec (.of A)) hA (z n)
         (hci n)).hom) h1)
-      refine Eq.trans ?_ (congrArg (· ≫ (pushforwardAlgebraUnderlyingIso B (Spec (.of A)) hA (z n)
+      refine Eq.trans ?_ (congrArg (· ≫ (pushforwardAlgebraUnderlyingIso B (AlgebraicGeometry.Spec (.of A)) hA (z n)
         (hci n)).hom) (congrArg (· ≫ eM.hom.app n) h4))
       simp only [eN, Iso.trans_hom, Functor.mapIso_hom]
       rfl
@@ -168,8 +170,8 @@ theorem exists_closedSubspace_algebraization_of_existence [IsNoetherianRing A]
       ιn (z n) (hci n) eN heN
     have hsq := isPullback_adicFibreMap_adicFibreFst A I B hA g j n
     let h := (IsPullback.of_hasPullback j.hom ιn.hom).isoIsPullback _ _ hsq
-    let h' : AlgebraicSpaces.fiberProduct B (Spec (.of A)) hA j ιn ≅ adicFibreSpace A I B hA
-        (closedSubspaceToSpace B (Spec (.of A)) hA Pa Zc).property (j.hom ≫ g) n :=
+    let h' : AlgebraicSpaces.fiberProduct B (AlgebraicGeometry.Spec (.of A)) hA j ιn ≅ adicFibreSpace A I B hA
+        (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of A)) hA Pa Zc).property (j.hom ≫ g) n :=
       (ObjectProperty.fullyFaithfulι _).preimageIso h
     refine ⟨e' ≪≫ h', ?_⟩
     have hh : h.hom ≫ adicFibreMap A I B hA (contains_adicThickening A I B hA) j.hom rfl n =
@@ -184,3 +186,4 @@ theorem exists_closedSubspace_algebraization_of_existence [IsNoetherianRing A]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

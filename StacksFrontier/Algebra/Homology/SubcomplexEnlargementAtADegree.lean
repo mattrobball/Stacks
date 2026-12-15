@@ -65,6 +65,7 @@ beyond counting generators.
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -72,6 +73,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -294,3 +296,4 @@ theorem exists_enlarged_subcomplex (θ : K ⟶ M) (hθ : ∀ n, Mono (θ.f n)) (
 end CochainComplex
 
 end
+end Stacks

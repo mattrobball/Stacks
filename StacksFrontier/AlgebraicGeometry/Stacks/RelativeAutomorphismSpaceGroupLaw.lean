@@ -76,12 +76,14 @@ substituting its base equality away, or by a proof term.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack.RelativeAutomorphismSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -90,7 +92,7 @@ attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.RelativeInertia.π CategoryTheory.TwoFibreProductOver.structureFunctor
   CategoryTheory.TwoFibreProductOver.fst
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 variable (f : 𝒳 ⟶ 𝒴) (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳)
@@ -166,7 +168,7 @@ noncomputable def inertiaObj
 automorphisms to `Z ×_{x, 𝒳} ℐ_{𝒳/𝒴}`: a relative automorphism `φ` of `x` at a point `a` of `Z`
 is sent to the triple `(a, (x(a), φ), 𝟙)`. -/
 noncomputable def comparison :
-    (presheafOfCategories (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj ⥤
+    (CategoryTheory.presheafOfCategories (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj ⥤
       (relativeAutomorphismSpaceOverSpace B S hS Z hZ f x).val.obj where
   obj M :=
     { base := (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.obj M.base
@@ -207,19 +209,19 @@ noncomputable def comparison :
 
 /-- The point of `Z` underlying the image of `M` under `comparison` is the base of `M`. -/
 @[simp] lemma comparison_obj_x
-    (M : (presheafOfCategories (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj) :
+    (M : (CategoryTheory.presheafOfCategories (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj) :
     ((comparison B S hS Z hZ f x).obj M).x = M.base := rfl
 
 /-- The morphism of `Z` underlying the image of `u` under `comparison` is the base of `u`. -/
 @[simp] lemma comparison_map_a
-    {M N : (presheafOfCategories
+    {M N : (CategoryTheory.presheafOfCategories
       (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj} (u : M ⟶ N) :
     ((comparison B S hS Z hZ f x).map u).a = u.base := rfl
 
 /-- The morphism of the inertia underlying the image of `u` under `comparison` is `x` applied to
 the base of `u`. -/
 @[simp] lemma comparison_map_b_hom
-    {M N : (presheafOfCategories
+    {M N : (CategoryTheory.presheafOfCategories
       (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj} (u : M ⟶ N) :
     ((comparison B S hS Z hZ f x).map u).b.hom =
       x.hom.hom.toFunctor.map u.base := rfl
@@ -230,7 +232,7 @@ relative automorphisms. -/
 lemma comparison_comp_proj :
     comparison B S hS Z hZ f x ⋙
         (relativeAutomorphismSpaceOverSpaceProj B S hS Z hZ f x).toFunctor =
-      PresheafOfCategories.discreteProjection
+      CategoryTheory.PresheafOfCategories.discreteProjection
         (relativeAutomorphismPresheaf B S hS Z hZ f x) :=
   rfl
 
@@ -267,7 +269,7 @@ instance : (comparison B S hS Z hZ f x).Full where
 object of `Z ×_{x, 𝒳} ℐ_{𝒳/𝒴}`: its point of `Z` together with the relative automorphism of `x`
 it carries there. -/
 def objElement (A : (relativeAutomorphismSpaceOverSpace B S hS Z hZ f x).val.obj) :
-    (presheafOfCategories (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj :=
+    (CategoryTheory.presheafOfCategories (relativeAutomorphismPresheaf B S hS Z hZ f x ⋙ typeToCat)).obj :=
   ⟨A.x, Discrete.mk (objAutomorphism B S hS Z hZ f x A)⟩
 
 /-- The identity of the point of `Z` underlying an object `A` of `Z ×_{x, 𝒳} ℐ_{𝒳/𝒴}` lies over
@@ -380,7 +382,7 @@ automorphisms of `x` (`AlgebraicGeometry.Stack.relativeAutomorphismGroupPresheaf
 @[stacks 06PP "part (1): the group structure on Isom_{X/Y}(x, x) over Z"]
 theorem nonempty_isEquivalenceOver_comparison :
     Nonempty (CategoryTheory.IsEquivalenceOver
-      (PresheafOfCategories.discreteProjection (relativeAutomorphismPresheaf B S hS Z hZ f x))
+      (CategoryTheory.PresheafOfCategories.discreteProjection (relativeAutomorphismPresheaf B S hS Z hZ f x))
       (relativeAutomorphismSpaceOverSpaceProj B S hS Z hZ f x).toFunctor
       (comparison B S hS Z hZ f x)) :=
   CategoryTheory.nonempty_isEquivalenceOver_of_forall_verticalObjPreimage _ _ _
@@ -395,7 +397,7 @@ elements of the presheaf of relative automorphisms of `x` to the projection
 @[stacks 06PP "part (1): Isom_{X/Y}(x, x) is the presheaf of groups of relative automorphisms"]
 theorem nonempty_equivalenceOver_comparison :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (PresheafOfCategories.discreteProjection (relativeAutomorphismPresheaf B S hS Z hZ f x))
+      (CategoryTheory.PresheafOfCategories.discreteProjection (relativeAutomorphismPresheaf B S hS Z hZ f x))
       (relativeAutomorphismSpaceOverSpaceProj B S hS Z hZ f x).toFunctor) :=
   (nonempty_isEquivalenceOver_comparison B S hS Z hZ f x).map
     StacksRepresentableCFG.EquivalenceOver.ofIsEquivalenceOver
@@ -468,3 +470,4 @@ theorem inertiaObj_inv {a : (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.obj
 end AlgebraicGeometry.Stack.RelativeAutomorphismSpace
 
 end
+end Stacks

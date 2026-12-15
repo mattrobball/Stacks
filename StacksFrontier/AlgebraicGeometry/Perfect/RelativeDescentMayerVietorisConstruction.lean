@@ -112,7 +112,7 @@ morphism over `U₀ ∪ V₀`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -202,23 +202,23 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
-variable (K₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (K₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-! ### Restriction to a smaller quasi-compact open as a group homomorphism -/
 
 section Smaller
 
-variable (L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
   (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
   (V₀ : D.X₀.left.Opens) (hV₀ : IsCompact (V₀ : Set D.X₀.left)) (hVU : V₀ ≤ U₀)
 
 /-- Restriction from `U₀` to a smaller quasi-compact open `V₀` on the derived morphism sets of
 the restricted situations at a stage, as a group homomorphism. -/
-def restrictHomSmaller (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomSmaller (i : D.LaterIndex) :
     D.restrictHomStage K₀ U₀ hU₀ L₀ i →+ D.restrictHomStage K₀ V₀ hV₀ L₀ i :=
   Stacks.DerivedPullback.schemeFactorTowerAddHom (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i)
     ((D.restrict U₀ hU₀).toFixedStage i) U₀.ι ((D.restrict V₀ hV₀).toFixedStage i) V₀.ι
@@ -226,7 +226,7 @@ def restrictHomSmaller (i : D.LaterIndex) :
 
 /-- Restriction from `U₀` to a smaller quasi-compact open `V₀` on the derived morphism sets of
 the restricted situations at the limit, as a group homomorphism. -/
-def restrictHomSmallerLimit :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomSmallerLimit :
     D.restrictHomLimit K₀ U₀ hU₀ L₀ →+ D.restrictHomLimit K₀ V₀ hV₀ L₀ :=
   Stacks.DerivedPullback.schemeFactorTowerAddHom (D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU)
     (D.restrict U₀ hU₀).limitToFixedStage U₀.ι (D.restrict V₀ hV₀).limitToFixedStage V₀.ι
@@ -234,20 +234,20 @@ def restrictHomSmallerLimit :
 
 /-- Restriction to a smaller quasi-compact open is the map of derived morphism sets
 `homRestrictToSmaller`. -/
-theorem restrictHomSmaller_apply (i : D.LaterIndex) (x : D.restrictHomStage K₀ U₀ hU₀ L₀ i) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomSmaller_apply (i : D.LaterIndex) (x : D.restrictHomStage K₀ U₀ hU₀ L₀ i) :
     D.restrictHomSmaller K₀ L₀ U₀ hU₀ V₀ hV₀ hVU i x =
       D.homRestrictToSmaller K₀ L₀ U₀ hU₀ V₀ hV₀ hVU i x :=
   rfl
 
 /-- Restriction to a smaller quasi-compact open at the limit is the map of derived morphism sets
 `homRestrictToSmallerLimit`. -/
-theorem restrictHomSmallerLimit_apply (x : D.restrictHomLimit K₀ U₀ hU₀ L₀) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomSmallerLimit_apply (x : D.restrictHomLimit K₀ U₀ hU₀ L₀) :
     D.restrictHomSmallerLimit K₀ L₀ U₀ hU₀ V₀ hV₀ hVU x =
       D.homRestrictToSmallerLimit K₀ L₀ U₀ hU₀ V₀ hV₀ hVU x :=
   rfl
 
 /-- **Restriction to a smaller quasi-compact open is natural in the stage.** -/
-theorem restrictHomTransition_restrictHomSmaller (i j : D.LaterIndex) (h : i ≤ j)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomTransition_restrictHomSmaller (i j : D.LaterIndex) (h : i ≤ j)
     (x : D.restrictHomStage K₀ U₀ hU₀ L₀ i) :
     D.restrictHomTransition K₀ V₀ hV₀ L₀ i j h
         (D.restrictHomSmaller K₀ L₀ U₀ hU₀ V₀ hV₀ hVU i x) =
@@ -257,7 +257,7 @@ theorem restrictHomTransition_restrictHomSmaller (i j : D.LaterIndex) (h : i ≤
 
 /-- **Restriction to a smaller quasi-compact open commutes with the comparison maps to the
 limits.** -/
-theorem restrictHomComparison_restrictHomSmaller (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomComparison_restrictHomSmaller (i : D.LaterIndex)
     (x : D.restrictHomStage K₀ U₀ hU₀ L₀ i) :
     D.restrictHomComparison K₀ V₀ hV₀ L₀ i
         (D.restrictHomSmaller K₀ L₀ U₀ hU₀ V₀ hV₀ hVU i x) =
@@ -270,13 +270,13 @@ theorem restrictHomComparison_restrictHomSmaller (i : D.LaterIndex)
 /-- The inclusion of the open range of `Vᵢ ⟶ Uᵢ`, followed by the map of `Uᵢ` to `U₀`. This is
 the edge along which the Mayer--Vietoris Ext sequence of Stacks 08BW restricts, `U₀` being the
 base over which the derived morphism sets are taken. -/
-abbrev restrictRangeToFixedStage (i : D.LaterIndex) :
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictRangeToFixedStage (i : D.LaterIndex) :
     (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i).opensRange.toScheme ⟶ U₀.toScheme :=
   (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i).opensRange.ι ≫ (D.restrict U₀ hU₀).toFixedStage i
 
 /-- The inclusion of the open range of `Vᵢ ⟶ Uᵢ` lies over `X₀`, trivially: the two ways of
 bracketing the composite down to `X₀` agree. -/
-theorem opensRange_ι_comp_restrictRangeToFixedStage_comp_ι (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_ι_comp_restrictRangeToFixedStage_comp_ι (i : D.LaterIndex) :
     (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i).opensRange.ι ≫
         (D.restrict U₀ hU₀).toFixedStage i ≫ U₀.ι =
       D.restrictRangeToFixedStage U₀ hU₀ V₀ hV₀ hVU i ≫ U₀.ι :=
@@ -284,11 +284,11 @@ theorem opensRange_ι_comp_restrictRangeToFixedStage_comp_ι (i : D.LaterIndex) 
 
 /-- **`Vᵢ` is the open subscheme of `Uᵢ` cut out by the range of `Vᵢ ⟶ Uᵢ`, over `X₀`.** The
 canonical isomorphism onto that open range is a morphism of the two towers down to `X₀`. -/
-theorem isoOpensRange_hom_comp_restrictRangeToFixedStage_comp_ι (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isoOpensRange_hom_comp_restrictRangeToFixedStage_comp_ι (i : D.LaterIndex) :
     (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i).isoOpensRange.hom ≫
         D.restrictRangeToFixedStage U₀ hU₀ V₀ hV₀ hVU i ≫ U₀.ι =
       (D.restrict V₀ hV₀).toFixedStage i ≫ V₀.ι := by
-  simp only [restrictRangeToFixedStage, Category.assoc]
+  simp only [Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictRangeToFixedStage, Category.assoc]
   rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
   exact D.restrictToLarger_comp_toFixedStage_comp_ι U₀ hU₀ V₀ hV₀ hVU i
 
@@ -296,7 +296,7 @@ theorem isoOpensRange_hom_comp_restrictRangeToFixedStage_comp_ι (i : D.LaterInd
 inclusion of an open subscheme, followed by a bijection.** The first step restricts to the open
 range of `Vᵢ ⟶ Uᵢ`, which is the form Stacks 08BW is stated in; the second transports along the
 canonical isomorphism of `Vᵢ` with that open range. -/
-theorem homRestrictToSmaller_eq_schemeFactorTowerHom_isoOpensRange (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmaller_eq_schemeFactorTowerHom_isoOpensRange (i : D.LaterIndex)
     (φ : (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
@@ -327,7 +327,7 @@ theorem homRestrictToSmaller_eq_schemeFactorTowerHom_isoOpensRange (i : D.LaterI
 `homRestrictToSmaller_eq_schemeFactorTowerHom_isoOpensRange` this says that the restriction map
 of the system of derived morphism sets and the restriction map of Stacks 08BW differ by a
 bijection of groups, so exactness transports between them. -/
-theorem bijective_schemeFactorTowerHom_isoOpensRange (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_schemeFactorTowerHom_isoOpensRange (i : D.LaterIndex) :
     Function.Bijective (Stacks.DerivedPullback.schemeFactorTowerHom
       (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i).isoOpensRange.hom
       (D.restrictRangeToFixedStage U₀ hU₀ V₀ hV₀ hVU i) U₀.ι
@@ -346,7 +346,7 @@ section Cover
 
 /-- Pulling back `U` and `V` along the inclusion of `U ⊔ V` and then along any morphism gives two
 opens that cover the source. -/
-private theorem preimage_sup_ι_preimage_eq_top {X Y : Scheme.{u}} (U V : Y.Opens)
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.preimage_sup_ι_preimage_eq_top {X Y : Scheme.{u}} (U V : Y.Opens)
     (f : X ⟶ (U ⊔ V).toScheme) :
     f ⁻¹ᵁ (U ⊔ V).ι ⁻¹ᵁ U ⊔ f ⁻¹ᵁ (U ⊔ V).ι ⁻¹ᵁ V = ⊤ :=
   (congrArg (f ⁻¹ᵁ ·) (U ⊔ V).ι_preimage_self).trans (Scheme.Hom.preimage_top _)
@@ -358,21 +358,21 @@ variable (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.l
 /-- **The preimages of `U₀` and of `V₀` cover the stage of the situation restricted to
 `U₀ ∪ V₀`.** This is the hypothesis `U ⊔ V = ⊤` under which the Mayer--Vietoris sequence of
 Stacks 08BW is available, for the two opens of `(U₀ ∪ V₀)ᵢ` cut out by `U₀` and by `V₀`. -/
-theorem opensRange_restrictToLarger_sup_opensRange_restrictToLarger (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_restrictToLarger_sup_opensRange_restrictToLarger (i : D.LaterIndex) :
     (D.restrictToLarger (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left i).opensRange ⊔
         (D.restrictToLarger (U₀ ⊔ V₀) hsup V₀ hV₀ le_sup_right i).opensRange = ⊤ := by
   rw [D.opensRange_restrictToLarger (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left i,
     D.opensRange_restrictToLarger (U₀ ⊔ V₀) hsup V₀ hV₀ le_sup_right i]
-  exact preimage_sup_ι_preimage_eq_top _ _ _
+  exact Stacks.AlgebraicGeometry.RelativeDescentSituation.preimage_sup_ι_preimage_eq_top _ _ _
 
 /-- **The preimages of `U₀` and of `V₀` cover the limit of the situation restricted to
 `U₀ ∪ V₀`.** -/
-theorem opensRange_restrictToLargerLimit_sup_opensRange_restrictToLargerLimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_restrictToLargerLimit_sup_opensRange_restrictToLargerLimit :
     (D.restrictToLargerLimit (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left).opensRange ⊔
         (D.restrictToLargerLimit (U₀ ⊔ V₀) hsup V₀ hV₀ le_sup_right).opensRange = ⊤ := by
   rw [D.opensRange_restrictToLargerLimit (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left,
     D.opensRange_restrictToLargerLimit (U₀ ⊔ V₀) hsup V₀ hV₀ le_sup_right]
-  exact preimage_sup_ι_preimage_eq_top _ _ _
+  exact Stacks.AlgebraicGeometry.RelativeDescentSituation.preimage_sup_ι_preimage_eq_top _ _ _
 
 end Cover
 
@@ -380,7 +380,7 @@ end Cover
 
 section Sup
 
-variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
   (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
   (hV₀ : IsCompact (V₀ : Set D.X₀.left))
   (hinf : IsCompact ((U₀ ⊓ V₀ : D.X₀.left.Opens) : Set D.X₀.left))
@@ -388,7 +388,7 @@ variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (structureSheafRing D.
 
 /-- The restriction map of the Mayer--Vietoris sequence at a stage: the pair of the restrictions
 from `U₀ ∪ V₀` to `U₀` and to `V₀`. -/
-def mayerVietorisStageRestriction (n : ℤ) (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisStageRestriction (n : ℤ) (i : D.LaterIndex) :
     D.restrictHomStage K₀ (U₀ ⊔ V₀) hsup (L n) i →+
       D.restrictHomStage K₀ U₀ hU₀ (L n) i × D.restrictHomStage K₀ V₀ hV₀ (L n) i :=
   (D.restrictHomSmaller K₀ (L n) (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left i).prod
@@ -396,7 +396,7 @@ def mayerVietorisStageRestriction (n : ℤ) (i : D.LaterIndex) :
 
 /-- The restriction map of the Mayer--Vietoris sequence at a stage sends a morphism to the pair
 of its two restrictions. -/
-theorem mayerVietorisStageRestriction_apply (n : ℤ) (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisStageRestriction_apply (n : ℤ) (i : D.LaterIndex)
     (x : D.restrictHomStage K₀ (U₀ ⊔ V₀) hsup (L n) i) :
     D.mayerVietorisStageRestriction K₀ L U₀ V₀ hU₀ hV₀ hsup n i x =
       (D.restrictHomSmaller K₀ (L n) (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left i x,
@@ -405,7 +405,7 @@ theorem mayerVietorisStageRestriction_apply (n : ℤ) (i : D.LaterIndex)
 
 /-- The difference map of the Mayer--Vietoris sequence at a stage: the difference of the two
 restrictions to `U₀ ∩ V₀`. -/
-def mayerVietorisStageDifference (n : ℤ) (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisStageDifference (n : ℤ) (i : D.LaterIndex) :
     (D.restrictHomStage K₀ U₀ hU₀ (L n) i × D.restrictHomStage K₀ V₀ hV₀ (L n) i) →+
       D.restrictHomStage K₀ (U₀ ⊓ V₀) hinf (L n) i :=
   AddMonoidHom.mk'
@@ -417,7 +417,7 @@ def mayerVietorisStageDifference (n : ℤ) (i : D.LaterIndex) :
 
 /-- The difference map of the Mayer--Vietoris sequence at a stage sends a pair of morphisms to
 the difference of their restrictions to `U₀ ∩ V₀`. -/
-theorem mayerVietorisStageDifference_apply (n : ℤ) (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisStageDifference_apply (n : ℤ) (i : D.LaterIndex)
     (y : D.restrictHomStage K₀ U₀ hU₀ (L n) i × D.restrictHomStage K₀ V₀ hV₀ (L n) i) :
     D.mayerVietorisStageDifference K₀ L U₀ V₀ hU₀ hV₀ hinf n i y =
       D.restrictHomSmaller K₀ (L n) U₀ hU₀ (U₀ ⊓ V₀) hinf inf_le_left i y.1 -
@@ -425,7 +425,7 @@ theorem mayerVietorisStageDifference_apply (n : ℤ) (i : D.LaterIndex)
   rfl
 
 /-- The restriction map of the Mayer--Vietoris sequence at the limit. -/
-def mayerVietorisLimitRestriction (n : ℤ) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisLimitRestriction (n : ℤ) :
     D.restrictHomLimit K₀ (U₀ ⊔ V₀) hsup (L n) →+
       D.restrictHomLimit K₀ U₀ hU₀ (L n) × D.restrictHomLimit K₀ V₀ hV₀ (L n) :=
   (D.restrictHomSmallerLimit K₀ (L n) (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left).prod
@@ -433,7 +433,7 @@ def mayerVietorisLimitRestriction (n : ℤ) :
 
 /-- The restriction map of the Mayer--Vietoris sequence at the limit sends a morphism to the pair
 of its two restrictions. -/
-theorem mayerVietorisLimitRestriction_apply (n : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisLimitRestriction_apply (n : ℤ)
     (x : D.restrictHomLimit K₀ (U₀ ⊔ V₀) hsup (L n)) :
     D.mayerVietorisLimitRestriction K₀ L U₀ V₀ hU₀ hV₀ hsup n x =
       (D.restrictHomSmallerLimit K₀ (L n) (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left x,
@@ -441,7 +441,7 @@ theorem mayerVietorisLimitRestriction_apply (n : ℤ)
   rfl
 
 /-- The difference map of the Mayer--Vietoris sequence at the limit. -/
-def mayerVietorisLimitDifference (n : ℤ) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisLimitDifference (n : ℤ) :
     (D.restrictHomLimit K₀ U₀ hU₀ (L n) × D.restrictHomLimit K₀ V₀ hV₀ (L n)) →+
       D.restrictHomLimit K₀ (U₀ ⊓ V₀) hinf (L n) :=
   AddMonoidHom.mk'
@@ -453,7 +453,7 @@ def mayerVietorisLimitDifference (n : ℤ) :
 
 /-- The difference map of the Mayer--Vietoris sequence at the limit sends a pair of morphisms to
 the difference of their restrictions to `U₀ ∩ V₀`. -/
-theorem mayerVietorisLimitDifference_apply (n : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisLimitDifference_apply (n : ℤ)
     (y : D.restrictHomLimit K₀ U₀ hU₀ (L n) × D.restrictHomLimit K₀ V₀ hV₀ (L n)) :
     D.mayerVietorisLimitDifference K₀ L U₀ V₀ hU₀ hV₀ hinf n y =
       D.restrictHomSmallerLimit K₀ (L n) U₀ hU₀ (U₀ ⊓ V₀) hinf inf_le_left y.1 -
@@ -461,7 +461,7 @@ theorem mayerVietorisLimitDifference_apply (n : ℤ)
   rfl
 
 /-- **The restriction map of the Mayer--Vietoris sequence is natural in the stage.** -/
-theorem mayerVietorisStageRestriction_transition (n : ℤ) (i j : D.LaterIndex) (h : i ≤ j)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisStageRestriction_transition (n : ℤ) (i j : D.LaterIndex) (h : i ≤ j)
     (x : D.restrictHomStage K₀ (U₀ ⊔ V₀) hsup (L n) i) :
     D.mayerVietorisStageRestriction K₀ L U₀ V₀ hU₀ hV₀ hsup n j
         (D.restrictHomTransition K₀ (U₀ ⊔ V₀) hsup (L n) i j h x) =
@@ -476,7 +476,7 @@ theorem mayerVietorisStageRestriction_transition (n : ℤ) (i j : D.LaterIndex) 
       i j h x).symm
 
 /-- **The difference map of the Mayer--Vietoris sequence is natural in the stage.** -/
-theorem mayerVietorisStageDifference_transition (n : ℤ) (i j : D.LaterIndex) (h : i ≤ j)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisStageDifference_transition (n : ℤ) (i j : D.LaterIndex) (h : i ≤ j)
     (y : D.restrictHomStage K₀ U₀ hU₀ (L n) i × D.restrictHomStage K₀ V₀ hV₀ (L n) i) :
     D.mayerVietorisStageDifference K₀ L U₀ V₀ hU₀ hV₀ hinf n j
         (D.restrictHomTransition K₀ U₀ hU₀ (L n) i j h y.1,
@@ -493,7 +493,7 @@ theorem mayerVietorisStageDifference_transition (n : ℤ) (i j : D.LaterIndex) (
 
 /-- **The comparison maps commute with the restriction maps of the Mayer--Vietoris
 sequence.** -/
-theorem mayerVietorisLimitRestriction_comparison (n : ℤ) (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisLimitRestriction_comparison (n : ℤ) (i : D.LaterIndex)
     (x : D.restrictHomStage K₀ (U₀ ⊔ V₀) hsup (L n) i) :
     (D.restrictHomComparison K₀ U₀ hU₀ (L n) i
           (D.mayerVietorisStageRestriction K₀ L U₀ V₀ hU₀ hV₀ hsup n i x).1,
@@ -506,7 +506,7 @@ theorem mayerVietorisLimitRestriction_comparison (n : ℤ) (i : D.LaterIndex)
     (D.restrictHomComparison_restrictHomSmaller K₀ (L n) (U₀ ⊔ V₀) hsup V₀ hV₀ le_sup_right i x)
 
 /-- **The comparison maps commute with the difference maps of the Mayer--Vietoris sequence.** -/
-theorem mayerVietorisLimitDifference_comparison (n : ℤ) (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisLimitDifference_comparison (n : ℤ) (i : D.LaterIndex)
     (y : D.restrictHomStage K₀ U₀ hU₀ (L n) i × D.restrictHomStage K₀ V₀ hV₀ (L n) i) :
     D.restrictHomComparison K₀ (U₀ ⊓ V₀) hinf (L n) i
         (D.mayerVietorisStageDifference K₀ L U₀ V₀ hU₀ hV₀ hinf n i y) =
@@ -528,7 +528,7 @@ limit, are restriction along the inclusions of `U₀`, `V₀` and `U₀ ∩ V₀
 one another, and their naturality in the stage and compatibility with the comparison maps is
 that of restriction; what is left to supply is the two connecting homomorphisms together with
 their own naturality and the six exactness statements. -/
-def mayerVietorisHomSequenceOfBoundary
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.mayerVietorisHomSequenceOfBoundary
     (stageBoundary : ∀ (n₀ n₁ : ℤ), n₀ + 1 = n₁ → ∀ i : D.LaterIndex,
       D.restrictHomStage K₀ (U₀ ⊓ V₀) hinf (L n₀) i →+
         D.restrictHomStage K₀ (U₀ ⊔ V₀) hsup (L n₁) i)

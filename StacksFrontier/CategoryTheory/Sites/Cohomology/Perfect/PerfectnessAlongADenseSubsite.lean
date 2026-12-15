@@ -40,13 +40,15 @@ Comparison Lemma commutes with restriction to slices on the nose
 * [Stacks Project, Tag 03A0](https://stacks.math.columbia.edu/tag/03A0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.DenseSubsiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.DenseSubsiteModules
 
 universe uX vX uY vY w dX dY
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **The ringed site induced on a dense subsite.**  For `v : C ⥤ C'` with `(C, J)` a dense
 subsite of the site of the ringed site `Y`, the site `(C, J)` with the restriction of the structure
@@ -287,3 +289,4 @@ end RingIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

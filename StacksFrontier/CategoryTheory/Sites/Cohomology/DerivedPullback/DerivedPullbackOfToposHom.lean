@@ -182,7 +182,7 @@ include hP hinv in
 /-- Resolutions by `P` compute the derived pullback pointwise. -/
 theorem pullbackOnHomotopy_hasPointwiseLeftDerivedFunctor :
     (pullbackOnHomotopy f).HasPointwiseLeftDerivedFunctor (quasiIsoTarget (Y := Y)) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
     (quasiIsoTarget (Y := Y)) P hP (pullbackOnHomotopy f) hinv
 
 include hP hinv in
@@ -253,7 +253,7 @@ theorem isIso_derivedPullbackComparison_app
       (ComplexShape.up ℤ))
     (hK : P K) :
     IsIso ((derivedPullbackComparison f).app K) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsoTarget (Y := Y)) P hP
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsoTarget (Y := Y)) P hP
     (pullbackOnHomotopy f) hinv DerivedCategory.Qh (derivedPullback f)
     (derivedPullbackComparison f) K hK
 

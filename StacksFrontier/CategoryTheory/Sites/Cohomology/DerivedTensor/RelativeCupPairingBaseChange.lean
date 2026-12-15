@@ -91,7 +91,7 @@ theorem adjunctionCupProduct_baseChange_comp (E : T) {E' : T'} (u : Lg'.obj E �
     have h2 : B'.map (u.hom ×ₘ u.hom) ≫ B'.map (u.inv ×ₘ u.inv) = 𝟙 _ :=
       (B'.mapIso (u.prod u)).hom_inv_id
     rw [reassoc_of% h2, Iso.hom_inv_id_app_assoc]
-  rw [bifunctor_map_comp_both, Category.assoc, reassoc_of% hnat, reassoc_of% hcup,
+  rw [CategoryTheory.bifunctor_map_comp_both, Category.assoc, reassoc_of% hnat, reassoc_of% hcup,
     ← Rf'.map_comp_assoc, ← Rf'.map_comp, Category.assoc, hinner, Functor.map_comp,
     Functor.map_comp, Category.assoc, reassoc_of% hbc]
 

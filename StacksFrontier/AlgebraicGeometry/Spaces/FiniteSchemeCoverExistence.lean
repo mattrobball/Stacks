@@ -54,15 +54,17 @@ out directly as a closed subspace of finite presentation of `\underline{Spec}_X(
 * [Stacks Project, Tag 0GUL](https://stacks.math.columbia.edu/tag/0GUL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -70,25 +72,25 @@ attribute [local instance] pointTopology
 Let `X` be a quasi-compact and quasi-separated algebraic space and `ℳ` a quasi-coherent
 `𝒪_X`-module. Finitely many sections `σ x` of `ℳ` over affine étale charts `T x` of `X` lie in the
 image of a morphism `𝒢 ⟶ ℳ` from a quasi-coherent `𝒪_X`-module `𝒢` of finite presentation. -/
-theorem exists_isFinitePresentationOnSite_hom_forall_mem_range (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFinitePresentationOnSite_hom_forall_mem_range (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (M : Modules.{u, u} B S hS X hX) (hM : M.IsQuasicoherentOnSite) {α : Type*}
-    (t : Finset α) (T : α → SmallEtale B S hS X) (hT : ∀ x, IsAffine (chartScheme (T x)))
+    (M : Modules.{u, u} B S hS X hX) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {α : Type*}
+    (t : Finset α) (T : α → SmallEtale B S hS X) (hT : ∀ x, AlgebraicGeometry.IsAffine (chartScheme (T x)))
     (σ : ∀ x, M.val.obj (op (T x))) :
-    ∃ G : Modules.{u, u} B S hS X hX, G.IsQuasicoherentOnSite ∧ G.IsFinitePresentationOnSite ∧
+    ∃ G : Modules.{u, u} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite G) ∧ (SheafOfModules.IsFinitePresentationOnSite G) ∧
       ∃ γ : G ⟶ M, ∀ x ∈ t, ∃ y, γ.val.app (op (T x)) y = σ x := by
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX M hM
   obtain ⟨D, hD⟩ := (chartExtensionProperty_id (hX := hX) hZ hXqc hXqs hcart).exists_forall_mem
     hcart t T (fun x => (T x).obj.hom) (fun _ => Category.comp_id _) hT σ
   let N := D.toSubmodule M
-  have : N.toSheafOfModules.IsFiniteTypeOnSite := D.isFiniteTypeOnSite_toSubmodule hcart
-  have hNqc : N.toSheafOfModules.IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules) := D.isFiniteTypeOnSite_toSubmodule hcart
+  have hNqc : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules) :=
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X hX _).2
       (D.isCartesianOnAffineCharts_toSubmodule hcart)
   obtain ⟨G, hG, p, hp⟩ := exists_epi_of_isFinitePresentationOnSite_of_isFiniteType B S hS hZ hX
     hXqc hXqs N.toSheafOfModules hNqc
-  have hGqc : G.IsQuasicoherentOnSite :=
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) :=
     SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite G
   refine ⟨G, hGqc, hG, p ≫ N.ι, fun x hx => ?_⟩
   obtain ⟨y, hy⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite p hp hGqc hNqc (T x) (hT x)
@@ -100,7 +102,7 @@ theorem exists_isFinitePresentationOnSite_hom_forall_mem_range (hZ : B.Contains 
 
 section Tag
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Clause (2) of Stacks 0GUN for an affine chart.** For a surjective étale `p : h_V ⟶ X` with
 `V` affine, there is a finite and finitely presented scheme cover of `X`, finite étale over a
@@ -109,7 +111,7 @@ theorem exists_finiteSchemeCover_refining_of_isAffine {X : (BigFppfOver B S hS)�
     (hX : IsAlgebraicSpace B S hS X) (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (hcomp : (irreducibleComponents (points B S hS X)).Finite)
-    {V : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : yoneda.obj V ⟶ X) (hpsurj : IsSurjective B S hS p) (hp : IsEtale B S hS p) :
     ∃ (Y : BigFppfOver B S hS) (f : yoneda.obj Y ⟶ X) (U : Subfunctor X),
       IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U ∧
@@ -123,7 +125,7 @@ theorem exists_finiteSchemeCover_refining_of_isAffine {X : (BigFppfOver B S hS)�
   let 𝒜 := pushforwardAlgebra B S hS (Over.mk (ObjectProperty.homMk π :
     Ya ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)))
   let M : Modules.{u, u} B S hS X hX := AlgebraSheaf.underlyingModule 𝒜
-  have hM : M.IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite M) :=
     isQuasicoherent_pushforwardAlgebra_of_isAffineHom' B S hS _
       (isAffineHom_of_isIntegralHom π hπint)
   let Tc : {x // x ∈ s} ⊕ {x // x ∈ s'} → SmallEtale B S hS X := Sum.elim (fun _ => Vs) fun _ => Us
@@ -187,3 +189,4 @@ end Tag
 end AlgebraicGeometry.Space
 
 end
+end Stacks

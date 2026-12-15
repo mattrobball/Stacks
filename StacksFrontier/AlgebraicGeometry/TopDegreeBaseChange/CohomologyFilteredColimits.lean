@@ -167,7 +167,7 @@ theorem preservesColimitsOfShape_rightDerivedPlus_evaluation_of_isCompact
     (U : Opens X) (hU : IsCompact (U : Set X)) (q : ℕ)
     (I : Type u) [SmallCategory I] [IsFiltered I] :
     PreservesColimitsOfShape I
-      ((_root_.SheafOfModules.evaluation R (op U)).rightDerivedPlus (q : ℤ)) := by
+      ((CategoryTheory.Functor.rightDerivedPlus (_root_.SheafOfModules.evaluation R (op U)) (q : ℤ))) := by
   have h := preservesColimitsOfShape_rightDerived_evaluation_of_isCompact R hBasis hInter U hU q I
   exact @preservesColimitsOfShape_of_natIso _ _ _ _ _ _ _ _
     (Stacks.DerivedIndexing.rightDerivedIso (_root_.SheafOfModules.evaluation R (op U)) q) h
@@ -193,7 +193,7 @@ statement; a coproduct is not a filtered colimit, so neither statement implies t
 directly. -/
 theorem preservesColimitsOfShape_rightDerived_moduleGlobalSections_of_isFiltered
     (q : ℕ) (I : Type u) [SmallCategory I] [IsFiltered I] :
-    PreservesColimitsOfShape I ((moduleGlobalSections X).rightDerived q) :=
+    PreservesColimitsOfShape I ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q) :=
   Stacks.Cohomology.ModuleColimit.preservesColimitsOfShape_rightDerived_evaluation_of_isCompact
     X.ringCatSheaf (hasBasisOfCompactOpens_scheme X) (interCompactOpenIsCompact_scheme X) ⊤
     (by simpa using CompactSpace.isCompact_univ) q I
@@ -202,7 +202,7 @@ theorem preservesColimitsOfShape_rightDerived_moduleGlobalSections_of_isFiltered
 the map `colimᵢ Hᑫ(X, Fᵢ) ⟶ Hᑫ(X, colimᵢ Fᵢ)` of `Γ(X, ⊤)`-modules is an isomorphism. -/
 theorem isIso_colimit_post_rightDerived_moduleGlobalSections
     (q : ℕ) {I : Type u} [SmallCategory I] [IsFiltered I] (F : I ⥤ X.Modules) :
-    IsIso (colimit.post F ((moduleGlobalSections X).rightDerived q)) := by
+    IsIso (colimit.post F ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q)) := by
   have := preservesColimitsOfShape_rightDerived_moduleGlobalSections_of_isFiltered X q I
   infer_instance
 
@@ -210,7 +210,7 @@ theorem isIso_colimit_post_rightDerived_moduleGlobalSections
 [Stacks, Tag 0E7D] and [Stacks, Tag 0EX3] statements in this directory use. -/
 theorem preservesColimitsOfShape_rightDerivedPlus_moduleGlobalSections_of_isFiltered
     (q : ℕ) (I : Type u) [SmallCategory I] [IsFiltered I] :
-    PreservesColimitsOfShape I ((moduleGlobalSections X).rightDerivedPlus (q : ℤ)) :=
+    PreservesColimitsOfShape I ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))) :=
   Stacks.Cohomology.ModuleColimit.preservesColimitsOfShape_rightDerivedPlus_evaluation_of_isCompact
     X.ringCatSheaf (hasBasisOfCompactOpens_scheme X) (interCompactOpenIsCompact_scheme X) ⊤
     (by simpa using CompactSpace.isCompact_univ) q I
@@ -226,12 +226,12 @@ of coherent submodules inherits their vanishing. The hypothesis is on
 stated in. -/
 theorem isZero_rightDerivedPlus_moduleGlobalSections_colimit_of_forall_isZero
     (q : ℕ) {I : Type u} [SmallCategory I] [IsFiltered I] (F : I ⥤ X.Modules)
-    (h : ∀ i, IsZero (((moduleGlobalSections X).rightDerivedPlus (q : ℤ)).obj (F.obj i))) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus (q : ℤ)).obj (colimit F)) := by
+    (h : ∀ i, IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))).obj (F.obj i))) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))).obj (colimit F)) := by
   have hp := preservesColimitsOfShape_rightDerivedPlus_moduleGlobalSections_of_isFiltered X q I
   exact (Stacks.Cohomology.ModuleColimit.isZero_colimit_of_isZero
-      (F ⋙ (moduleGlobalSections X).rightDerivedPlus (q : ℤ)) h).of_iso
-    (preservesColimitIso ((moduleGlobalSections X).rightDerivedPlus (q : ℤ)) F)
+      (F ⋙ (CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))) h).of_iso
+    (preservesColimitIso ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))) F)
 
 /-- **Vanishing for modules of finite presentation gives vanishing for all quasi-coherent
 modules.** On a quasi-compact quasi-separated scheme, if `Hᑫ(X, G)` vanishes for every module
@@ -248,14 +248,14 @@ the source's word "coherent" enters; no Noetherian hypothesis is needed here. -/
 theorem isZero_rightDerivedPlus_moduleGlobalSections_of_forall_isFinitePresentation (q : ℕ)
     (F : X.Modules) [F.IsQuasicoherent]
     (h : ∀ G : X.Modules, G.IsFinitePresentation →
-      IsZero (((moduleGlobalSections X).rightDerivedPlus (q : ℤ)).obj G)) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus (q : ℤ)).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))).obj G)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))).obj F) := by
   obtain ⟨I, hPO, hNE, hDir, D, φ, hFP, ⟨hc⟩⟩ :=
-    _root_.AlgebraicGeometry.exists_directed_system_of_isFinitePresentation X F
+    exists_directed_system_of_isFinitePresentation X F
   have : HasColimit D := ⟨⟨_, hc⟩⟩
   exact (isZero_rightDerivedPlus_moduleGlobalSections_colimit_of_forall_isZero X q D
     (fun i => h (D.obj i) (hFP i))).of_iso
-    (((moduleGlobalSections X).rightDerivedPlus (q : ℤ)).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))).mapIso
       (hc.coconePointUniqueUpToIso (colimit.isColimit D)))
 
 end

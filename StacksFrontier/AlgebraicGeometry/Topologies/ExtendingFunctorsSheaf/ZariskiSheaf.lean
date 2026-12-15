@@ -16,15 +16,17 @@ It contains the projections `extensionπ` of the limit computing the extension a
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 section Extension
 
@@ -126,12 +128,12 @@ lemma range_le_of_comp {Z Z' X : Over S} (k : Z' ⟶ Z) (g : Z ⟶ X) (W : X.lef
   exact h (Set.mem_range_self (k.left y))
 
 /-- A finite affine refinement of the preimage of an open covering, for a quasi-compact source. -/
-private lemma exists_finite_affine_refinement_preimage {Z Y : Scheme.{u}} [CompactSpace Z]
+private lemma exists_finite_affine_refinement_preimage {Z Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Z]
     (f : Z ⟶ Y) {ι : Type u} (U : ι → Y.Opens) (hU : ⨆ i, U i = ⊤) :
     ∃ (κ : Type u) (_ : Finite κ) (A : κ → Z.Opens) (c : κ → ι),
-      (∀ a, IsAffineOpen (A a)) ∧ (∀ a, A a ≤ f ⁻¹ᵁ U (c a)) ∧ ⨆ a, A a = ⊤ :=
+      (∀ a, AlgebraicGeometry.IsAffineOpen (A a)) ∧ (∀ a, A a ≤ f ⁻¹ᵁ U (c a)) ∧ ⨆ a, A a = ⊤ :=
   exists_finite_affine_refinement (fun i => f ⁻¹ᵁ U i)
-    (by rw [← Scheme.Hom.preimage_iSup, hU]; simp)
+    (by rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hU]; simp)
 
 /-- **The separatedness of the colimit formula on affine objects.** Two sections over an affine
 object of `Sch/S` lying over an affine open of `S` which agree on the members of a finite
@@ -139,7 +141,7 @@ covering by affine opens are equal. -/
 theorem affineExtension_ext (hP1 : HasAffineOpens P) (hP2 : HasFinitePresentationAffines P)
     (haF : IsZariskiSheafOnSubcategory P F) {Y : Over S} (hY : IsAffineOverAffineOpen Y)
     {κ : Type u} [Finite κ] (U : κ → Y.left.Opens) (hcov : ⨆ a, U a = ⊤)
-    (haff : ∀ a, IsAffineOpen (U a)) (x x' : (affineExtension P F).obj (op Y))
+    (haff : ∀ a, AlgebraicGeometry.IsAffineOpen (U a)) (x x' : (affineExtension P F).obj (op Y))
     (h : ∀ a, (affineExtension P F).map (overOpenι Y (U a)).op x
       = (affineExtension P F).map (overOpenι Y (U a)).op x') : x = x' := by
   obtain ⟨t, -, huniq⟩ := isSheafForOpens_affineExtension hP1 hP2 haF Y hY U hcov haff
@@ -212,10 +214,10 @@ theorem isZariskiSheaf_extension (hP1 : HasAffineOpens P)
       hsecCongr i Z' hZ' (k ≫ g) g' e hrk hrg', hsecAgr i j Z' hZ' g' hrg' hr']
   have hrefine : ∀ (W : Over S), IsAffineOverAffineOpen W → ∀ (f : W ⟶ X),
       ∃ (κ : Type u) (_ : Finite κ) (Wa : κ → W.left.Opens) (cc : κ → ι),
-        (∀ a, IsAffineOpen (Wa a)) ∧ (⨆ a, Wa a = ⊤) ∧
+        (∀ a, AlgebraicGeometry.IsAffineOpen (Wa a)) ∧ (⨆ a, Wa a = ⊤) ∧
         ∀ a, Set.range (⇑(overOpenι W (Wa a) ≫ f).left) ⊆ (V (cc a) : Set X.left) := by
     intro W hW f
-    have hWaff : IsAffine W.left := hW.1
+    have hWaff : AlgebraicGeometry.IsAffine W.left := hW.1
     obtain ⟨κ, hκ, Wa, cc, haff, hle, hcovWa⟩ :=
       exists_finite_affine_refinement_preimage f.left V hV
     refine ⟨κ, hκ, Wa, cc, haff, hcovWa, fun a => ?_⟩
@@ -227,7 +229,7 @@ theorem isZariskiSheaf_extension (hP1 : HasAffineOpens P)
           (hr : Set.range (⇑(g ≫ f).left) ⊆ (V i : Set X.left)),
           (affineExtension P F).map g.op t = sec i Z hZ (g ≫ f) hr := by
     intro W hW f
-    have hWaff : IsAffine W.left := hW.1
+    have hWaff : AlgebraicGeometry.IsAffine W.left := hW.1
     obtain ⟨κ, hκ, Wa, cc, haffWa, hcovWa, hrWa⟩ := hrefine W hW f
     have hcompat : ∀ a b, (affineExtension P F).map
           (overOpenLE W (inf_le_left : Wa a ⊓ Wa b ≤ Wa a)).op
@@ -262,7 +264,7 @@ theorem isZariskiSheaf_extension (hP1 : HasAffineOpens P)
       hcompat
     refine ⟨t, ?_⟩
     intro Z hZ g i hr
-    have hZaff : IsAffine Z.left := hZ.1
+    have hZaff : AlgebraicGeometry.IsAffine Z.left := hZ.1
     obtain ⟨κ', hκ', Za, cc', haffZa, hleZa, hcovZa⟩ :=
       exists_finite_affine_refinement_preimage g.left Wa hcovWa
     refine affineExtension_ext P F hP1 hP2 haF hZ Za hcovZa haffZa _ _ (fun d => ?_)
@@ -288,7 +290,7 @@ theorem isZariskiSheaf_extension (hP1 : HasAffineOpens P)
       (hW' : IsAffineOverAffineOpen W') (f : W ⟶ X) (k : W' ⟶ W),
       (affineExtension P F).map k.op (T W hW f) = T W' hW' (k ≫ f) := by
     intro W W' hW hW' f k
-    have hW'aff : IsAffine W'.left := hW'.1
+    have hW'aff : AlgebraicGeometry.IsAffine W'.left := hW'.1
     obtain ⟨κ, hκ, Wa, cc, haffWa, hcovWa, hrWa⟩ := hrefine W' hW' (k ≫ f)
     refine affineExtension_ext P F hP1 hP2 haF hW' Wa hcovWa haffWa _ _ (fun a => ?_)
     have hiWa : IsAffineOverAffineOpen (overOpen W' (Wa a)) :=
@@ -337,3 +339,4 @@ end Extension
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

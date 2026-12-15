@@ -41,7 +41,8 @@ through `Ψ` and `Φ` as its right adjoint mate `fᘁ : Aᘁ ⟶ A₁ᘁ`
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 universe u v w
 
@@ -253,3 +254,4 @@ def SerreEquivalence.ofTensorInvertible (P : ObjectProperty C) [P.IsClosedUnderI
     exact SerreTrace.pairing_comp_right Z τ f.hom g.hom h.hom
 
 end CategoryTheory
+end Stacks

@@ -29,8 +29,8 @@ identifies `R^q f_* 𝐙/p` with that kernel, which is therefore constructible.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -69,7 +69,7 @@ theorem exists_rightDerived_artinSchreierMap_arrowIso (m : ℕ)
     Preadditive.comp_sub, Category.id_comp, Category.comp_id,
     higherDirectImageAdditiveIso_frobenius f U hU hUaff z hz hT' hp hS a w hw]
 
-variable (B : BigEtaleSite.{u}) (hBS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hBS : B.Contains S)
 
 include hU hUaff B hBS in
 /-- **The Artin–Schreier map induces an epimorphism on `Rᵐ f_* 𝐆_a`.** -/
@@ -89,8 +89,8 @@ include hU hUaff hp hS in
 theorem isConstructibleAbelianSheaf_rightDerived_constantZMod_of_free [Fact p.Prime] (q : ℕ)
     (hfree : ∀ m : ℕ, Module.Free Γ(S, ⊤) ((baseCech f U).homology m) ∧
       Module.Finite Γ(S, ⊤) ((baseCech f U).homology m)) :
-    IsConstructibleAbelianSheaf B (B.obj S hBS)
-      ((SmallEtale.sheafEquiv B S hBS AddCommGrpCat.{u + 1}).inverse.obj
+    AlgebraicGeometry.IsConstructibleAbelianSheaf B (B.obj S hBS)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hBS AddCommGrpCat.{u + 1}).inverse.obj
         (((etaleAbelianDirectImage.{u, 0} f).rightDerived q).obj
           ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
             (AddCommGrpCat.of (ULift.{u + 1} (ZMod p)))))) := by
@@ -106,8 +106,8 @@ theorem isConstructibleAbelianSheaf_rightDerived_constantZMod_of_free [Fact p.Pr
   obtain ⟨r, a, e, he⟩ := exists_rightDerived_artinSchreierMap_arrowIso f U hU hUaff hp hS q
   let e2 : kernel ((Δ.functor q).map (constantArtinSchreierSequence.{u, 0} X hp hX).g) ≅
       kernel (frobMatrixMap S hp hS a - 𝟙 _) := kernel.mapIso _ _ e e he
-  exact isConstructibleAbelianSheaf_congr B (B.obj S hBS)
-    ((SmallEtale.sheafEquiv B S hBS AddCommGrpCat.{u + 1}).inverse.mapIso (e1 ≪≫ e2)).symm
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_congr B (B.obj S hBS)
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hBS AddCommGrpCat.{u + 1}).inverse.mapIso (e1 ≪≫ e2)).symm
     (isConstructibleAbelianSheaf_kernel_frobMatrixMap_sub_id B S hBS r hp hS a)
 
 end Stacks.ArtinSchreier

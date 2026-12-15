@@ -26,6 +26,7 @@ finite type algebra over a henselian local ring as a product `A × B` with `A` m
 `B` not quasi-finite at any prime over the maximal ideal (`exists_prod_finite_not_quasiFiniteAt`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -627,3 +628,4 @@ theorem exists_prod_finite_not_quasiFiniteAt (R : Type u) [CommRing R] [Henselia
   · exact ⟨e.trans (AlgEquiv.prodCongr ULift.algEquiv.symm ULift.algEquiv.symm)⟩
 
 end
+end Stacks

@@ -65,7 +65,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{0, 0, 0}}
+variable {Z : AlgebraicGeometry.RingedSite.{0, 0, 0}}
   [HasSheafify Z.J AddCommGrpCat.{0}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{0}]
@@ -74,29 +74,29 @@ variable {Z : RingedSite.{0, 0, 0}}
   [∀ (U : Z.C) (W : Over U),
     ((Z.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{0}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
   critIterHasSheafify critIterWEq critTripleHasSheafify critTripleWEq
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} Z)]
-  [∀ U : Z.C, HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} (Z.over U))]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Z)]
+  [∀ U : Z.C, HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (Z.over U))]
   [∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} ((Z.over U).over W))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over U).over W))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
   critIterDerived critIterRingSheafDerived
 
 omit [∀ (U : Z.C) (W : Over U), HasSheafify ((Z.J.over U).over W) AddCommGrpCat.{0}]
   [∀ (U : Z.C) (W : Over U),
     ((Z.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{0}]
-  [∀ U : Z.C, HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} (Z.over U))]
+  [∀ U : Z.C, HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (Z.over U))]
   [∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} ((Z.over U).over W))] in
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over U).over W))] in
 /-- **Perfectness of an object of `D(O)` transports along an isomorphism.**
 `AlgebraicGeometry.RingedSite.IsPerfect K` asserts that some perfect complex has `K` as the
 image of its class, so an isomorphism `K ≅ L` is composed onto that one. -/
-theorem isPerfect_of_iso {K L : RingedSite.DerivedModules.{0, 0, 0, d} Z} (e : K ≅ L)
+theorem isPerfect_of_iso {K L : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} Z} (e : K ≅ L)
     (hK : Z.IsPerfect K) : Z.IsPerfect L := by
   obtain ⟨E, hE, ⟨f⟩⟩ := hK
   exact ⟨E, hE, ⟨f ≪≫ e⟩⟩
@@ -104,7 +104,7 @@ theorem isPerfect_of_iso {K L : RingedSite.DerivedModules.{0, 0, 0, d} Z} (e : K
 variable [∀ U : Z.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0} (Z.over U).O).Additive]
   [∀ (U : Z.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0} (Z.over U).O).obj M).Additive]
-  [∀ (U : Z.C) (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} (Z.over U)) ℤ),
+  [∀ (U : Z.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (Z.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (Z.over U).O) (ComplexShape.up ℤ)]
   [∀ (U : Z.C) (W : (Z.over U).C),
@@ -113,7 +113,7 @@ variable [∀ U : Z.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0} (Z.ov
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0}
       ((Z.over U).over W).O).obj M).Additive]
   [∀ (U : Z.C) (W : (Z.over U).C)
-    (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} ((Z.over U).over W)) ℤ),
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over U).over W)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over U).over W).O) (ComplexShape.up ℤ)]
 
@@ -131,9 +131,9 @@ the decomposition by `isPerfect_of_iso`.
 This is the conclusion half of the direct-summand step of the proof of the first assertion of
 Stacks 0FPV, where `M` is exhibited as a retract of a finitely generated subcomplex of a
 representative of itself. -/
-theorem isPerfect_of_retract {M K : RingedSite.DerivedModules.{0, 0, 0, d} Z}
+theorem isPerfect_of_retract {M K : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} Z}
     (i : M ⟶ K) (r : K ⟶ M) (hir : i ≫ r = 𝟙 M) (hK : Z.IsPerfect K) : Z.IsPerfect M := by
-  obtain ⟨W, e, -⟩ := exists_iso_biprod_of_retraction i r hir
+  obtain ⟨W, e, -⟩ := CategoryTheory.Pretriangulated.exists_iso_biprod_of_retraction i r hir
   exact isPerfect_left_of_biprod M W (isPerfect_of_iso e hK)
 
 end Stacks.SheafOfModules.DerivedTensorProduct

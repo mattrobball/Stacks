@@ -71,15 +71,17 @@ instance search does not reduce such a maximum, so the terms are named and passe
 * [Stacks Project, Tag 0436](https://stacks.math.columbia.edu/tag/0436)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor Opposite Deformation
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor Opposite Deformation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -87,20 +89,20 @@ variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Sche
 sends a `T`-point of `U` to the corresponding `i T`-point of `f⁻¹U`, and on arrows a `T`-point of
 `R` to the corresponding `i T`-point of `f⁻¹R`. -/
 def changeBigSitePointwiseMap :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤
-      (presheafOfGroupoids (evaluationGroupoidFunctor
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
         (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors)).obj :=
   (pointwiseMap (changeBigSiteGroupoidHom B B' h S hS G)).toFunctor ⋙
-    PresheafOfCategories.restrictionComparison (inclusionOver h S hS)
+    CategoryTheory.PresheafOfCategories.restrictionComparison (inclusionOver h S hS)
       (evaluationGroupoidFunctor
         (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat)
 
 /-- The map of pointwise groupoid fibrations covers the localized inclusion. -/
 theorem changeBigSitePointwiseMap_comp :
     changeBigSitePointwiseMap B B' h S hS G ⋙
-        (presheafOfGroupoids (evaluationGroupoidFunctor
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
           (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors)).p =
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p ⋙
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p ⋙
         inclusionOver h S hS := rfl
 
 /-- **The map of pointwise groupoid fibrations on objects**: a `W`-point of the object space of
@@ -131,9 +133,9 @@ theorem changeBigSitePrestackMap_comp :
 
 /-- The category structure of the pushforward `f_*[f⁻¹U/f⁻¹R]` along the localized inclusion. -/
 instance categoryQuotientStackPushforward :
-    Category.{u + 1, u + 1} (StrictPullback (inclusionOver h S hS)
+    Category.{u + 1, u + 1} (CategoryTheory.StrictPullback (inclusionOver h S hS)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p) :=
-  StrictPullback.instCategory
+  CategoryTheory.StrictPullback.instCategory
 
 /-- The quotient stack of the pulled-back groupoid is a fibred category over the enlarged
 localized big fppf site. -/
@@ -151,7 +153,7 @@ private theorem isContinuous_inclusionOver_topology :
 /-- **Stacks 04WD** for the quotient stack of the pulled-back groupoid: the pushforward
 `f_*[f⁻¹U/f⁻¹R]` satisfies descent for the fppf topology of the smaller localized big site. -/
 theorem isStack_quotientStackPushforward :
-    Functor.IsStack (StrictPullback.structureFunctor (inclusionOver h S hS)
+    CategoryTheory.Functor.IsStack (CategoryTheory.StrictPullback.structureFunctor (inclusionOver h S hS)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p)
       (BigFppfOver.topology B S hS) := by
   have : HasFiniteLimits B.Schemes := hasFiniteLimits_siteCategory (τ := .fppf) B
@@ -159,28 +161,28 @@ theorem isStack_quotientStackPushforward :
   have : PreservesLimitsOfShape WalkingCospan (inclusionOver h S hS) :=
     (inclusionOver_preservesFiniteLimits (τ := .fppf) B B' h S hS).preservesFiniteLimits _
   have := isContinuous_inclusionOver_topology B B' h S hS
-  exact StrictPullback.isStack_structureFunctor _ _ _ _
+  exact CategoryTheory.StrictPullback.isStack_structureFunctor _ _ _ _
     (isStack_quotientStack (changeBigSiteGroupoid B B' h S hS G))
 
 /-- **Stacks 04WD** for the quotient stack of the pulled-back groupoid: the pushforward
 `f_*[f⁻¹U/f⁻¹R]` is fibred in groupoids over the smaller localized big site. -/
 theorem isFiberedInGroupoids_quotientStackPushforward :
-    (StrictPullback.structureFunctor (inclusionOver h S hS)
-      (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p).IsFiberedInGroupoids :=
-  StrictPullback.isFiberedInGroupoids_structureFunctor _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.StrictPullback.structureFunctor (inclusionOver h S hS)
+      (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p)) :=
+  CategoryTheory.StrictPullback.isFiberedInGroupoids_structureFunctor _ _
     (isFiberedInGroupoids_quotientStack (changeBigSiteGroupoid B B' h S hS G))
 
 /-- The 1-morphism from the pointwise groupoid fibration of `G` to the pushforward
 `f_*[f⁻¹U/f⁻¹R]`, over the smaller localized big site. -/
 def prestackToPushforward :
-    (quotientPrestack G).obj ⥤ StrictPullback (inclusionOver h S hS)
+    (quotientPrestack G).obj ⥤ CategoryTheory.StrictPullback (inclusionOver h S hS)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p :=
-  StrictPullback.liftFib (quotientPrestack G).p (changeBigSitePrestackMap B B' h S hS G)
+  CategoryTheory.StrictPullback.liftFib (quotientPrestack G).p (changeBigSitePrestackMap B B' h S hS G)
     (changeBigSitePrestackMap_comp B B' h S hS G)
 
 /-- That 1-morphism is strictly over the smaller localized big site. -/
 theorem prestackToPushforward_comp :
-    prestackToPushforward B B' h S hS G ⋙ StrictPullback.structureFunctor
+    prestackToPushforward B B' h S hS G ⋙ CategoryTheory.StrictPullback.structureFunctor
         (inclusionOver h S hS)
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p =
       (quotientPrestack G).p := rfl
@@ -188,9 +190,9 @@ theorem prestackToPushforward_comp :
 /-- The extension of `prestackToPushforward` along the stackification `[U/_p R] ⟶ [U/R]`,
 by the universal property of Stacks 0436. -/
 def quotientToPushforward :
-    (quotientStack G).obj ⥤ StrictPullback (inclusionOver h S hS)
+    (quotientStack G).obj ⥤ CategoryTheory.StrictPullback (inclusionOver h S hS)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p :=
-  Functor.Stackification.extendGroupoid (isFiberedInGroupoids_quotientPrestack G)
+  CategoryTheory.Functor.Stackification.extendGroupoid (isFiberedInGroupoids_quotientPrestack G)
     (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G)
     (isFiberedInGroupoids_quotientStackPushforward B B' h S hS G)
     (isStack_quotientStackPushforward B B' h S hS G)
@@ -200,11 +202,11 @@ def quotientToPushforward :
 
 /-- The extension is strictly over the smaller localized big site. -/
 theorem quotientToPushforward_comp :
-    quotientToPushforward B B' h S hS G ⋙ StrictPullback.structureFunctor
+    quotientToPushforward B B' h S hS G ⋙ CategoryTheory.StrictPullback.structureFunctor
         (inclusionOver h S hS)
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p =
       (quotientStack G).p :=
-  Functor.Stackification.extendGroupoid_comp_eq (isFiberedInGroupoids_quotientPrestack G)
+  CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq (isFiberedInGroupoids_quotientPrestack G)
     (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G)
     (isFiberedInGroupoids_quotientStackPushforward B B' h S hS G)
     (isStack_quotientStackPushforward B B' h S hS G)
@@ -217,7 +219,7 @@ the transport of sections along the stackification, read through the projection 
 pushforward. -/
 def changeBigSiteQuotientMap :
     (quotientStack G).obj ⥤ (quotientStack (changeBigSiteGroupoid B B' h S hS G)).obj :=
-  quotientToPushforward B B' h S hS G ⋙ StrictPullback.pr (inclusionOver h S hS)
+  quotientToPushforward B B' h S hS G ⋙ CategoryTheory.StrictPullback.pr (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
 
 /-- The 1-morphism `[U/R] ⟶ [f⁻¹U/f⁻¹R]` covers the localized inclusion. -/
@@ -226,7 +228,7 @@ theorem changeBigSiteQuotientMap_comp :
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p =
       (quotientStack G).p ⋙ inclusionOver h S hS :=
   (congrArg (fun F => quotientToPushforward B B' h S hS G ⋙ F)
-      (StrictPullback.pr_comp_eq (inclusionOver h S hS)
+      (CategoryTheory.StrictPullback.pr_comp_eq (inclusionOver h S hS)
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p)).trans
     (congrArg (fun F => F ⋙ inclusionOver h S hS)
       (quotientToPushforward_comp B B' h S hS G))
@@ -238,14 +240,14 @@ def changeBigSiteQuotientMapUnit :
     toQuotientStack G ⋙ changeBigSiteQuotientMap B B' h S hS G ≅
       changeBigSitePrestackMap B B' h S hS G :=
   Functor.isoWhiskerRight
-    (Functor.Stackification.unitGroupoid (isFiberedInGroupoids_quotientPrestack G)
+    (CategoryTheory.Functor.Stackification.unitGroupoid (isFiberedInGroupoids_quotientPrestack G)
       (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G)
       (isFiberedInGroupoids_quotientStackPushforward B B' h S hS G)
       (isStack_quotientStackPushforward B B' h S hS G)
       (isFibredOneMorphism_toQuotientStack G).comp_eq
       (prestackToPushforward_comp B B' h S hS G)
       (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G))
-    (StrictPullback.pr (inclusionOver h S hS)
+    (CategoryTheory.StrictPullback.pr (inclusionOver h S hS)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p)
 
 /-- Every component of that 2-isomorphism lies over an identity of the enlarged localized big
@@ -254,7 +256,7 @@ theorem isHomLift_changeBigSiteQuotientMapUnit_hom_app (z : (quotientPrestack G)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift
       (𝟙 ((inclusionOver h S hS).obj ((quotientPrestack G).p.obj z)))
       ((changeBigSiteQuotientMapUnit B B' h S hS G).hom.app z) := by
-  have hv := Functor.Stackification.isHomLift_unitGroupoid_app
+  have hv := CategoryTheory.Functor.Stackification.isHomLift_unitGroupoid_app
     (isFiberedInGroupoids_quotientPrestack G)
     (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G)
     (isFiberedInGroupoids_quotientStackPushforward B B' h S hS G)
@@ -262,23 +264,23 @@ theorem isHomLift_changeBigSiteQuotientMapUnit_hom_app (z : (quotientPrestack G)
     (isFibredOneMorphism_toQuotientStack G).comp_eq
     (prestackToPushforward_comp B B' h S hS G)
     (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G) z
-  set f := (Functor.Stackification.unitGroupoid (isFiberedInGroupoids_quotientPrestack G)
+  set f := (CategoryTheory.Functor.Stackification.unitGroupoid (isFiberedInGroupoids_quotientPrestack G)
       (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G)
       (isFiberedInGroupoids_quotientStackPushforward B B' h S hS G)
       (isStack_quotientStackPushforward B B' h S hS G)
       (isFibredOneMorphism_toQuotientStack G).comp_eq
       (prestackToPushforward_comp B B' h S hS G)
       (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G)).hom.app z
-  have hd := @IsHomLift.domain_eq _ _ _ _ (StrictPullback.structureFunctor
+  have hd := @IsHomLift.domain_eq _ _ _ _ (CategoryTheory.StrictPullback.structureFunctor
       (inclusionOver h S hS)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p) _ _ _ _
     (𝟙 ((quotientPrestack G).p.obj z)) f hv
-  have hc := @IsHomLift.codomain_eq _ _ _ _ (StrictPullback.structureFunctor
+  have hc := @IsHomLift.codomain_eq _ _ _ _ (CategoryTheory.StrictPullback.structureFunctor
       (inclusionOver h S hS)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p) _ _ _ _
     (𝟙 ((quotientPrestack G).p.obj z)) f hv
-  have hmain := StrictPullback.isHomLift_fib_of_base_id f (hd.trans hc.symm)
-    ((StrictPullback.base_eq_eqToHom hd hc f hv).trans (eqToHom_trans _ _))
+  have hmain := CategoryTheory.StrictPullback.isHomLift_fib_of_base_id f (hd.trans hc.symm)
+    ((CategoryTheory.StrictPullback.base_eq_eqToHom hd hc f hv).trans (eqToHom_trans _ _))
   exact Eq.mp (congrArg
     (fun V => (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift
       (𝟙 ((inclusionOver h S hS).obj V)) f.fib) hd) hmain
@@ -293,11 +295,11 @@ theorem isStronglyCartesian_changeBigSiteQuotientMap_map
   have h1 : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift
       (((quotientStack G).p ⋙ inclusionOver h S hS).map α)
       ((changeBigSiteQuotientMap B B' h S hS G).map α) :=
-    @Functor.isHomLift_map_of_comp_eq _ _ _ _ _ _ _ _ _
+    @CategoryTheory.Functor.isHomLift_map_of_comp_eq _ _ _ _ _ _ _ _ _
       (changeBigSiteQuotientMap_comp B B' h S hS G) _ _
       (((quotientStack G).p ⋙ inclusionOver h S hS).map α) _ _ α
       (Functor.IsHomLift.map α)
-  exact @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
+  exact @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
     (isFiberedInGroupoids_quotientStack (changeBigSiteGroupoid B B' h S hS G)) _ _ _ _
     (((quotientStack G).p ⋙ inclusionOver h S hS).map α)
     ((changeBigSiteQuotientMap B B' h S hS G).map α) h1
@@ -306,9 +308,9 @@ theorem isStronglyCartesian_changeBigSiteQuotientMap_map
 site, the transpose of `changeBigSiteQuotientMap` under the adjunction of Stacks 04WI. On a
 presentation `(T', φ : T' ⟶ i T, x)` it is the chosen pullback of the image of `x` along `φ`. -/
 def changeBigSiteQuotientComparison :
-    Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS) ⥤
+    CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS) ⥤
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).obj :=
-  @PullbackAdjunction.leftToRight _ _ _ _ _ _ _ _
+  @CategoryTheory.PullbackAdjunction.leftToRight _ _ _ _ _ _ _ _
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
@@ -318,10 +320,10 @@ def changeBigSiteQuotientComparison :
 /-- The comparison is a 1-morphism of fibred categories over the enlarged localized big fppf
 site. -/
 theorem isFibredOneMorphism_changeBigSiteQuotientComparison :
-    (Comma.pullbackProj (quotientStack G).p (inclusionOver h S hS)).IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.Comma.pullbackProj (quotientStack G).p (inclusionOver h S hS))
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
-      (changeBigSiteQuotientComparison B B' h S hS G) :=
-  @PullbackAdjunction.isFibredOneMorphism_leftToRight _ _ _ _ _ _ _ _
+      (changeBigSiteQuotientComparison B B' h S hS G)) :=
+  @CategoryTheory.PullbackAdjunction.isFibredOneMorphism_leftToRight _ _ _ _ _ _ _ _
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
@@ -348,14 +350,14 @@ theorem changeBigSiteQuotientComparison_obj_localization
     (Z : Comma (𝟭 (BigFppfOver B' S (largerContains h hS)))
       ((quotientStack G).p ⋙ inclusionOver h S hS)) :
     (changeBigSiteQuotientComparison B B' h S hS G).obj
-        ((Comma.idBaseStronglyCartesian (quotientStack G).p (inclusionOver h S hS)).Q.obj Z)
-      = @PullbackAdjunction.leftToRightObj _ _ _ _ _ _ _ _
+        ((CategoryTheory.Comma.idBaseStronglyCartesian (quotientStack G).p (inclusionOver h S hS)).Q.obj Z)
+      = @CategoryTheory.PullbackAdjunction.leftToRightObj _ _ _ _ _ _ _ _
           (quotientStack G).p (inclusionOver h S hS)
           (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
           (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
           (changeBigSiteQuotientMap B B' h S hS G)
           (changeBigSiteQuotientMap_comp B B' h S hS G) Z :=
-  Functor.congr_obj (@PullbackAdjunction.leftToRight_fac _ _ _ _ _ _ _ _
+  Functor.congr_obj (@CategoryTheory.PullbackAdjunction.leftToRight_fac _ _ _ _ _ _ _ _
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
@@ -366,3 +368,4 @@ theorem changeBigSiteQuotientComparison_obj_localization
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

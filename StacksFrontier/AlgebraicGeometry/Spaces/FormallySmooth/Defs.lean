@@ -37,20 +37,22 @@ in these terms.
 * [Stacks Project, Tag 049S](https://stacks.math.columbia.edu/tag/049S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A closed immersion of objects over `S` defined by a square-zero ideal. -/
 public abbrev IsSquareZeroClosedImmersion {T T' : BigFppfOver B S hS} (i : T ⟶ T') : Prop :=
   let f := (BigFppfOver.toScheme B S hS).map i
-  IsClosedImmersion f ∧ f.ker ^ 2 = ⊥
+  AlgebraicGeometry.IsClosedImmersion f ∧ f.ker ^ 2 = ⊥
 
 variable {B S hS}
 
@@ -66,8 +68,8 @@ square-zero closed immersion admits a lift. -/
   stacks 060G "formal smoothness of a morphism of algebraic spaces",
   sga "3 XI 1.6" "formally smooth"]
 public abbrev FormallySmooth {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (a : F ⟶ G) : Prop :=
-  ∀ (T T' : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ (i : T ⟶ T'),
+  ∀ (T T' : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ (i : T ⟶ T'),
       IsSquareZeroClosedImmersion B S hS i → ∀ (x : F.obj (op T)) (y : G.obj (op T')),
         a.app (op T) x = G.map i.op y → ∃ z : F.obj (op T'), IsLift a i x y z
 
@@ -77,8 +79,8 @@ square-zero closed immersion admits exactly one lift. -/
   stacks 04GC "formally étale for a morphism of algebraic spaces",
   sga "3 XI 1.6" "formally étale"]
 public abbrev FormallyEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (a : F ⟶ G) : Prop :=
-  ∀ (T T' : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ (i : T ⟶ T'),
+  ∀ (T T' : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ (i : T ⟶ T'),
       IsSquareZeroClosedImmersion B S hS i → ∀ (x : F.obj (op T)) (y : G.obj (op T')),
         a.app (op T) x = G.map i.op y → ∃! z : F.obj (op T'), IsLift a i x y z
 
@@ -89,8 +91,8 @@ square-zero closed immersion admits at most one lift. -/
   sga "3 XI 1.6" "formally unramified"]
 public abbrev FormallyUnramified {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (a : F ⟶ G) :
     Prop :=
-  ∀ (T T' : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ (i : T ⟶ T'),
+  ∀ (T T' : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ (i : T ⟶ T'),
       IsSquareZeroClosedImmersion B S hS i → ∀ (x : F.obj (op T)) (y : G.obj (op T')),
         a.app (op T) x = G.map i.op y → ∀ z₁ z₂ : F.obj (op T'),
           IsLift a i x y z₁ → IsLift a i x y z₂ → z₁ = z₂
@@ -98,3 +100,4 @@ public abbrev FormallyUnramified {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,7 +72,7 @@ is what `not_exists_irrelevant_pow_mul_X_one_mem` refutes membership in.
 
 namespace Stacks.WeightedProjSaturation
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-! ### The ring, its grading, and the ideal -/
 

@@ -34,13 +34,15 @@ has the given sheaf as its inverse image.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_addCommGrpCat
 
@@ -55,7 +57,7 @@ def moduleShriekConstantMapIso (X : B.Scheme) {U U' : SmallEtale B X.obj X.prope
   moduleShriekConstantIsoCopower B X Λ U ≪≫
     (Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
       (ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) (u + 1)} Λ)))).mapIso
-        ((Sheaf.sheafifiedUliftYoneda.{u + 1} (SmallEtale.topology B X.obj X.property)).mapIso e) ≪≫
+        ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{u + 1} (SmallEtale.topology B X.obj X.property)).mapIso e) ≪≫
     (moduleShriekConstantIsoCopower B X Λ U').symm
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -75,36 +77,36 @@ pulls back to the given sheaf, inverse image being right exact. -/
 @[stacks 09YU "clause (3), the essential surjectivity assertion",
   sga "4 IX 2.7.4" "partial, special case"]
 theorem smallEtaleStagesEssSurj_isConstructibleModuleSheaf [IsNoetherianRing Λ] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
       (fun Y => IsConstructibleModuleSheaf B Y Λ) := by
   intro F hF
-  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) := fun e => haff e
+  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) := fun e => haff e
   have : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
   have : CompactSpace (B.obj c.pt hX).obj :=
-    Scheme.compactSpace_of_isLimit (Dg ⋙ B.inclusion) c hc
+    AlgebraicGeometry.Scheme.compactSpace_of_isLimit (Dg ⋙ B.inclusion) c hc
   let i₀ : I := Classical.arbitrary I
   have : QuasiSeparatedSpace (B.obj c.pt hX).obj := by
     have := hqs i₀
-    have : IsAffineHom (c.π.app (op i₀)) := isAffineHom_π_app (Dg ⋙ B.inclusion) c hc (op i₀)
+    have : AlgebraicGeometry.IsAffineHom (c.π.app (op i₀)) := AlgebraicGeometry.isAffineHom_π_app (Dg ⋙ B.inclusion) c hc (op i₀)
     have : QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj (op i₀)) := hqs i₀
-    exact quasiSeparatedSpace_of_quasiSeparated (c.π.app (op i₀))
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (c.π.app (op i₀))
   let Xs := B.obj c.pt hX
   obtain ⟨n, V, hV, p, hp⟩ :=
     exists_finite_epi_sigma_moduleShriekConstant_affine_of_isConstructibleModuleSheaf B Xs Λ F hF
   have hP0 := isConstructibleModuleSheaf_sigma_moduleShriekConstant.{u, u + 1} B Xs Λ V hV
   let Q : ObjectProperty (Sheaf (SmallEtale.topology B Xs.obj Xs.property)
       (ModuleCat.{u + 1} Λ)) := fun H => IsConstructibleModuleSheaf B Xs Λ H
-  let _ : Q.IsWeakSerreClass :=
+  let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B _ Λ
   have hK : IsConstructibleModuleSheaf B Xs Λ (kernel p) := Q.prop_kernel p hP0 hF
   obtain ⟨m, W, hW, q, hq⟩ :=
     exists_finite_epi_sigma_moduleShriekConstant_affine_of_isConstructibleModuleSheaf B Xs Λ
       (kernel p) hK
   let Z : ULift.{u} (Fin n ⊕ Fin m) → SmallEtale B c.pt hX := fun t => Sum.elim V W t.down
-  have hZ : ∀ t, IsAffine (B.inclusion.obj (Z t).obj.left) := by
+  have hZ : ∀ t, AlgebraicGeometry.IsAffine (B.inclusion.obj (Z t).obj.left) := by
     rintro ⟨k | l⟩
     exacts [hV k, hW l]
   obtain ⟨i, -, Y, hYaff, hYiso⟩ :=
@@ -140,7 +142,7 @@ theorem smallEtaleStagesEssSurj_isConstructibleModuleSheaf [IsNoetherianRing Λ]
   let Qj : ObjectProperty (Sheaf (SmallEtale.topology B (Dg.obj (op j)).obj
       (Dg.obj (op j)).property) (ModuleCat.{u + 1} Λ)) :=
     fun H => IsConstructibleModuleSheaf B (Dg.obj (op j)) Λ H
-  let _ : Qj.IsWeakSerreClass :=
+  let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass Qj) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B _ Λ
   refine ⟨j, cokernel b, Qj.prop_cokernel b (isConstructibleModuleSheaf_pullback B Λ _ _ hC)
     (isConstructibleModuleSheaf_pullback B Λ _ _ hA), ⟨?_⟩⟩
@@ -171,7 +173,7 @@ Nothing is assumed beyond the source's hypotheses: a nonempty directed index, a 
 affine transition morphisms, and quasi-compact quasi-separated stages. -/
 @[stacks 09YU "clause (3)"]
 theorem smallEtaleStagesColimit_isConstructibleModuleSheaf [IsNoetherianRing Λ] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -181,3 +183,4 @@ theorem smallEtaleStagesColimit_isConstructibleModuleSheaf [IsNoetherianRing Λ]
   essSurj := smallEtaleStagesEssSurj_isConstructibleModuleSheaf B Λ Dg c hX hc haff hqc hqs
 
 end AlgebraicGeometry
+end Stacks

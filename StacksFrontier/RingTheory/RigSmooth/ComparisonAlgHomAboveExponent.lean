@@ -35,9 +35,10 @@ of dual situations given at the thicknesses `m ≥ c`, are bundled as
 * [Stacks Project, Tag 0GAR](https://stacks.math.columbia.edu/tag/0GAR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.LocalCohomology.UniformityIII
+open _root_.CategoryTheory Stacks.LocalCohomology.UniformityIII
 
 universe u
 
@@ -254,3 +255,4 @@ end Full
 end Rig.PerturbedPresentation
 
 end
+end Stacks

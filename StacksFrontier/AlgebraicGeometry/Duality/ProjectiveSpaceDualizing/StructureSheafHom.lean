@@ -65,7 +65,7 @@ shift which the adjunction induces from that of `Rf_*`
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -163,12 +163,12 @@ The unit of `Lf^* ⊣ Rf_*` at `𝒪_S[a]` is invertible: `Rf_* Lf^*(𝒪_S[a]) 
 𝒪_S[a]` and endomorphisms of `𝒪_S[a]` commute (`Stacks.Adjunction.isIso_unit_app_of_iso_of_comm`).
 So `Rf_*` is bijective on the morphisms out of `Lf^*(𝒪_S[a]) ≅ 𝒪_{ℙⁿ_S}[a]`. -/
 theorem bijective_derivedPushforward_map_unit (a : ℤ)
-    (K : DerivedCategory (projectiveSpaceOver (m + 1) S).Modules) :
+    (K : DerivedCategory (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules) :
     Function.Bijective (fun s : (DerivedCategory.singleFunctor
-        (projectiveSpaceOver (m + 1) S).Modules a).obj
-        (SheafOfModules.unit (projectiveSpaceOver (m + 1) S).ringCatSheaf) ⟶ K =>
-      (derivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)).map s) := by
-  set g := projectiveSpaceOver (m + 1) S ↘ S
+        (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules a).obj
+        (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).ringCatSheaf) ⟶ K =>
+      (derivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).map s) := by
+  set g := AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S
   set φ := derivedPullbackSingleUnitIso g a
   have hU : IsIso ((derivedAdjunction g).unit.app
       ((DerivedCategory.singleFunctor S.Modules a).obj (SheafOfModules.unit S.ringCatSheaf))) :=

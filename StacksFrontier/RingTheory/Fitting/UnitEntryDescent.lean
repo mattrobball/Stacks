@@ -65,7 +65,7 @@ universe u
 
 namespace Stacks.ScaledPresentation
 
-open Matrix
+open _root_.Matrix
 
 variable {R : Type u} [CommRing R]
 

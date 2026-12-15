@@ -44,6 +44,7 @@ live there.
 * [Stacks Project, Tag 086P](https://stacks.math.columbia.edu/tag/086P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,6 +52,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Situation 086P.** A directed inverse system `(S_i)_{i ∈ I}` of quasi-compact and
 quasi-separated schemes with affine transition morphisms, indexed by a directed *set* `I`,
@@ -75,21 +77,21 @@ structure SmallDescentSituation (I : Type v) [Preorder I] [IsDirected I (· ≤ 
 morphisms indexed in the scheme universe preserves them for any index category that is small in
 and locally small over that universe. -/
 private theorem preservesLimit_of_small_index
-    {C : Type w} [Category C] (G : Scheme.{u} ⥤ C)
+    {C : Type w} [Category C] (G : AlgebraicGeometry.Scheme.{u} ⥤ C)
     (h : ∀ {K : Type u} [Category.{u} K] [IsCofiltered K]
-      (F : K ⥤ Scheme.{u}) [∀ {i j : K} (f : i ⟶ j), IsAffineHom (F.map f)],
+      (F : K ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : K} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map f)],
       PreservesLimit F G)
     {J : Type v} [Small.{u} J] [Category.{v} J] [LocallySmall.{u} J]
-    [IsCofiltered J] (F : J ⥤ Scheme.{u})
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (F.map f)] :
+    [IsCofiltered J] (F : J ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map f)] :
     PreservesLimit F G := by
   have : Small.{u} (ShrinkHoms J) := by
     change Small.{u} J
     infer_instance
   let E := (ShrinkHoms.equivalence J).trans (Shrink.equivalence.{u} (ShrinkHoms J))
-  let F' : Shrink.{u} (ShrinkHoms J) ⥤ Scheme.{u} := E.inverse ⋙ F
+  let F' : Shrink.{u} (ShrinkHoms J) ⥤ AlgebraicGeometry.Scheme.{u} := E.inverse ⋙ F
   have : IsCofiltered (Shrink.{u} (ShrinkHoms J)) := IsCofiltered.of_equivalence E
-  have : ∀ {i j : Shrink.{u} (ShrinkHoms J)} (f : i ⟶ j), IsAffineHom (F'.map f) := by
+  have : ∀ {i j : Shrink.{u} (ShrinkHoms J)} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (F'.map f) := by
     intro i j f
     dsimp only [F', Functor.comp_map]
     infer_instance
@@ -113,15 +115,15 @@ private theorem specializes_of_induced_iInf
 /-- A functor out of schemes that preserves cofiltered limits with affine transition morphisms
 sends the chosen limit cone of a descent situation to a limit cone. -/
 private theorem nonempty_isLimit_mapCone_of_preservesLimit
-    {C : Type w} [Category C] (G : Scheme.{u} ⥤ C)
+    {C : Type w} [Category C] (G : AlgebraicGeometry.Scheme.{u} ⥤ C)
     (h : ∀ {K : Type u} [Category.{u} K] [IsCofiltered K]
-      (F : K ⥤ Scheme.{u}) [∀ {i j : K} (f : i ⟶ j), IsAffineHom (F.map f)],
+      (F : K ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : K} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map f)],
       PreservesLimit F G)
     {I : Type v} [Small.{u} I] [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation.{v, u} I) :
     Nonempty (IsLimit (G.mapCone D.limitCone)) := by
   have : Nonempty I := ⟨D.base⟩
-  have : ∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.system.map f) := D.transition_affine
+  have : ∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.system.map f) := D.transition_affine
   have := preservesLimit_of_small_index G h D.system
   exact ⟨isLimitOfPreserves G D.isLimit⟩
 
@@ -131,8 +133,8 @@ descent situation is a limit cone. -/
 theorem nonempty_isLimit_forget_mapCone
     {I : Type v} [Small.{u} I] [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation.{v, u} I) :
-    Nonempty (IsLimit (Scheme.forget.mapCone D.limitCone)) :=
-  nonempty_isLimit_mapCone_of_preservesLimit Scheme.forget
+    Nonempty (IsLimit (AlgebraicGeometry.Scheme.forget.mapCone D.limitCone)) :=
+  nonempty_isLimit_mapCone_of_preservesLimit AlgebraicGeometry.Scheme.forget
     preservesLimit_forget_of_isCofiltered_of_isAffineHom D
 
 /-- **Stacks Project, Tag 01YY, part (2).** The underlying topological-space cone of the chosen
@@ -141,8 +143,8 @@ limit in the descent situation is a limit cone. -/
 theorem nonempty_isLimit_forgetToTop_mapCone
     {I : Type v} [Small.{u} I] [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation.{v, u} I) :
-    Nonempty (IsLimit (Scheme.forgetToTop.mapCone D.limitCone)) :=
-  nonempty_isLimit_mapCone_of_preservesLimit Scheme.forgetToTop
+    Nonempty (IsLimit (AlgebraicGeometry.Scheme.forgetToTop.mapCone D.limitCone)) :=
+  nonempty_isLimit_mapCone_of_preservesLimit AlgebraicGeometry.Scheme.forgetToTop
     preservesLimit_forgetToTop_of_isCofiltered_of_isAffineHom D
 
 /-- **Stacks Project, Tag 01YY, part (3).** If one point of the limiting scheme does not
@@ -156,7 +158,7 @@ theorem exists_not_specializes_map_of_not_specializes
     ∃ i : I, ¬Specializes
       (D.limitCone.π.app (Opposite.op i) s)
       (D.limitCone.π.app (Opposite.op i) s') := by
-  have ht := TopCat.induced_of_isLimit (Scheme.forgetToTop.mapCone D.limitCone)
+  have ht := TopCat.induced_of_isLimit (AlgebraicGeometry.Scheme.forgetToTop.mapCone D.limitCone)
     (nonempty_isLimit_forgetToTop_mapCone D).some
   change (inferInstance : TopologicalSpace D.limitCone.pt) =
     ⨅ i : Iᵒᵖ, TopologicalSpace.induced
@@ -170,3 +172,4 @@ theorem exists_not_specializes_map_of_not_specializes
 end AlgebraicGeometry
 
 end
+end Stacks

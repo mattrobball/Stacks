@@ -39,9 +39,10 @@ zero of that form, contradicting that every nonzero element of a division ring i
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u v w
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 
 private noncomputable def matrixPoly {K D E : Type*} [Field K] [Field E] [DivisionRing D]
@@ -317,7 +318,7 @@ theorem brauerGroup_eq_one_of_isCField (K : Type u) [Field K]
     have : IsArtinianRing A := IsArtinianRing.of_finite K A
     obtain ⟨n, hn, D, _, _, _, ⟨e⟩⟩ :=
       IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite K A
-    have : Algebra.IsCentral K D := .of_matrix (h := .of_algEquiv K _ _ e)
+    have : Algebra.IsCentral K D := Stacks.Algebra.IsCentral.of_matrix (h := .of_algEquiv K _ _ e)
     have hdim : Module.finrank K D = 1 := by
       rw [← Algebra.IsCentralSimple.degree_sq_eq_finrank K D, cOne_degree_eq_one hK, one_pow]
     have hbij : Function.Bijective (algebraMap K D) :=
@@ -330,3 +331,4 @@ theorem brauerGroup_eq_one_of_isCField (K : Type u) [Field K]
         BrauerGroup.mk_congr (AlgEquiv.mapMatrix ed.symm)
       _ = 1 := BrauerGroup.mk_matrix_eq_one (k := K) (Fin n)
 
+end Stacks

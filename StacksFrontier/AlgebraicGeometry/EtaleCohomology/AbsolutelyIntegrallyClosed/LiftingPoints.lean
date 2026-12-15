@@ -32,7 +32,8 @@ surjective on points.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 
 /-- Every point of the target of the monogenic map lifts over an absolutely
@@ -105,3 +106,4 @@ public theorem surjective_precomp_localizationMap_of_isAbsolutelyIntegrallyClose
       simp [f]
     rw [← Polynomial.aeval_algHom_apply, hgX, hΦb]
 
+end Stacks

@@ -79,7 +79,7 @@ equidimensional of dimension `e`. On the piece `Y ×_X X_d` both sides are
 on `X_d`, the right because capping with the fundamental class commutes with restriction to an
 open subscheme. -/
 theorem regularImmersionGysin_totalChowClassCapFundamental (e : ℕ)
-    (hY : RelativeDimension (i ≫ sX) e) (c : TotalChowClass (fieldChowSituation k) sX) (q : ℕ) :
+    (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (c : TotalChowClass (fieldChowSituation k) sX) (q : ℕ) :
     regularImmersionGysin sX i hreg e q (totalChowClassCapFundamental sX c q) =
       chowCohomologyCapFundamentalClass (fieldChowSituation k)
         (gysinSystemOfInvertible (fieldChowSituation k)) (i ≫ sX) e q

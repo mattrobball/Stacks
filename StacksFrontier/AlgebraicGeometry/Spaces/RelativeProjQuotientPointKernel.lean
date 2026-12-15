@@ -35,15 +35,17 @@ killing `ℱ`, so it kills the ideal `ℱ` generates.
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 open Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- The product of the zero section with any section of a sheaf of graded algebras is zero. -/
 theorem mul_app_zero_left {C : Type*} [Category C] {J : GrothendieckTopology C}
@@ -54,7 +56,7 @@ theorem mul_app_zero_left {C : Type*} [Category C] {J : GrothendieckTopology C}
 
 /-- For an adjunction between categories with zero morphisms, a morphism `g` composed with the
 adjunct of `q` vanishes as soon as `F g ≫ q` does. -/
-theorem _root_.CategoryTheory.Adjunction.comp_homEquiv_eq_zero_of_map_comp {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_homEquiv_eq_zero_of_map_comp {C D : Type*}
     [Category C] [Category D] [HasZeroMorphisms C] [HasZeroMorphisms D] {F : C ⥤ D} {G : D ⥤ C}
     (adj : F ⊣ G) {A A' : C} {B : D} (g : A' ⟶ A) (q : F.obj A ⟶ B) (h : F.map g ≫ q = 0) :
     g ≫ adj.homEquiv _ _ q = 0 := by
@@ -101,7 +103,7 @@ variable (s : RelativeProjSituation.{u, u})
 /-- The degree-`n` component of the re-presentation of the quotient homomorphism is the quotient
 homomorphism itself, read through the comparisons of the two re-presented algebras. -/
 theorem shrinkMap_quotientHom_app (ℐ : s.MulStableGradedSubmodule)
-    (hℐ : ∀ n : ℤ, (ℐ.piece n).toSheafOfModules.IsQuasicoherentOnSite) (n : ℤ) :
+    (hℐ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (ℐ.piece n).toSheafOfModules)) (n : ℤ) :
     (shrinkMap s.mul_comm s.negative_isZero s.isQuasicoherent s.sections_hasCardinalLT
       (s.quotient ℐ hℐ).mul_comm (s.quotient ℐ hℐ).negative_isZero
       (s.quotient ℐ hℐ).isQuasicoherent (s.quotient ℐ hℐ).sections_hasCardinalLT
@@ -162,7 +164,7 @@ theorem pullback_ι_quotientMkApp_eq_zero {d : ℤ} (ℱ : (s.algebra.piece d).S
 theorem pointQuotientAdjunct_app_ι {d : ℤ} (ℱ : (s.algebra.piece d).Submodule) :
     (ℱ.ι ≫ (s.smallAlgebraPieceIso d).inv) ≫ (s.pointQuotientAdjunct f ℱ).app d = 0 := by
   rw [pointQuotientAdjunct_app]
-  refine _root_.CategoryTheory.Adjunction.comp_homEquiv_eq_zero_of_map_comp _ _ _ ?_
+  refine CategoryTheory.Adjunction.comp_homEquiv_eq_zero_of_map_comp _ _ _ ?_
   ext V x
   exact (s.pullback_ι_quotientMkApp_eq_zero f ℱ V x).trans rfl
 
@@ -201,3 +203,4 @@ theorem pointQuotientAdjunct_app_eq_zero {d : ℤ} (ℱ : (s.algebra.piece d).Su
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

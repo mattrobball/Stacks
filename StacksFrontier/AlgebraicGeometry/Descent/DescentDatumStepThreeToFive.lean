@@ -84,21 +84,23 @@ the affine single-morphism case; Tag 0APJ, Tag 023N and Tag 03N0 are carried els
 * [Stacks Project, Tag 023N](https://stacks.math.columbia.edu/tag/023N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two one-sided inclusions from invariance of the subset -/
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
 
 /-- **The hypothesis `h₁` of steps 4 and 5 of the proof of
 [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK), from invariance of `E`.**  The
@@ -122,12 +124,12 @@ end DescentDatum
 
 This is `AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine` read through
 the algebra structure that the consumer has installed on `f.appTop`. -/
-theorem faithfullyFlat_of_algebraMap_eq_appTop {S X : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine S] [IsAffine X] [Flat f] [Surjective f] [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)]
+theorem faithfullyFlat_of_algebraMap_eq_appTop {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop) :
     Module.FaithfullyFlat ↥Γ(S, ⊤) ↥Γ(X, ⊤) := by
   have h : f.appTop.hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).1 ⟨‹Flat f›, ‹Surjective f›⟩
+    (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).1 ⟨‹AlgebraicGeometry.Flat f›, ‹AlgebraicGeometry.Surjective f›⟩
   rw [← RingHom.faithfullyFlat_algebraMap_iff,
     show (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop.hom from congrArg CommRingCat.Hom.hom hRA]
   exact h
@@ -139,7 +141,7 @@ This is the composite of `AlgebraicGeometry.isIndQuasiAffine_of_isIndQuasiAffine
 `AlgebraicGeometry.quasiSeparatedSpace_of_isIndQuasiAffine`; it is the instance
 `QuasiSeparatedSpace` that steps 4 and 5 of the proof of
 [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK) ask for. -/
-theorem quasiSeparatedSpace_of_isIndQuasiAffineHom_hom {X : Scheme.{u}} [IsAffine X]
+theorem quasiSeparatedSpace_of_isIndQuasiAffineHom_hom {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (V : Over X) [IsIndQuasiAffineHom V.hom] :
     QuasiSeparatedSpace V.left :=
   have : IsIndQuasiAffine V.left := isIndQuasiAffine_of_isIndQuasiAffineHom_hom V
@@ -158,7 +160,7 @@ with each member of its family of open subsets packaged with its openness; the c
 subsets is definitional, so the equation `hE` is unchanged.  It is the shape that steps 4 and 5
 consume. -/
 theorem exists_mem_isTransitionInvariant_invariantSet_opens_descentDatum
-    {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) [IsAffine X] [Flat f] [QuasiCompact f]
+    {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
     [IsIndQuasiAffineHom D.over.hom] (v : D.over.left) :
     ∃ (W : D.over.left.Opens) (E : Set D.over.left) (I : Type u) (_ : Nonempty I)
         (U : I → D.over.left.Opens),
@@ -173,16 +175,16 @@ theorem exists_mem_isTransitionInvariant_invariantSet_opens_descentDatum
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
-    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
+    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      (D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E)
-    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      D.over.hom.appTop ≫ D.over.left.topToSubset E)
-    [IsAffine S] [IsAffine X] [Flat f] [Surjective f]
+    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      (D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
     [QuasiSeparatedSpace D.over.left]
     {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
     (hU : ∀ i, IsCompact (U i : Set D.over.left)) (hE : E = ⋂ i, (U i : Set D.over.left))
@@ -199,7 +201,7 @@ one-sided inclusions replaced by the invariance of `E` which step 3 produces, an
 faithful-flatness hypothesis discharged from `[Flat f]` and `[Surjective f]`.  The subalgebra is
 the ring called `R'` in the source and the pushout property is the isomorphism `χ`. -/
 theorem isPushout_descentInvariants_of_invariantSet
-    (hkey : ∀ c : ↥(D.over.left.sectionsRingOnSubset E),
+    (hkey : ∀ c : ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)),
       LinearMap.lTensor ↥Γ(X, ⊤)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE
@@ -210,17 +212,17 @@ theorem isPushout_descentInvariants_of_invariantSet
               (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
               (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)) c) =
         LinearMap.lTensor ↥Γ(X, ⊤)
-          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E) 1)
+          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) 1)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE
               (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
               (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)) c)) :
     Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-      (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)
+      (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
         (D.descentAlgebraTransition E hRA hRC hAC U hU hE
           (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
           (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)))
-      ↥(D.over.left.sectionsRingOnSubset E) :=
+      ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) :=
   have : Module.FaithfullyFlat ↥Γ(S, ⊤) ↥Γ(X, ⊤) := faithfullyFlat_of_algebraMap_eq_appTop f hRA
   D.isPushout_descentInvariants_of_cocycle E hRA hRC hAC U hU hE _ _ hkey
 
@@ -242,7 +244,7 @@ invariant open `W` of step 3, available from
 `AlgebraicGeometry.DescentDatum.exists_mem_isTransitionInvariant_subsetΓSpecOpens` below; the
 compatibility of its two preimages is not proved in this development. -/
 theorem exists_subalgebra_isPushout_and_existsUnique_opens_of_invariant
-    (hkey : ∀ c : ↥(D.over.left.sectionsRingOnSubset E),
+    (hkey : ∀ c : ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)),
       LinearMap.lTensor ↥Γ(X, ⊤)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE
@@ -253,27 +255,27 @@ theorem exists_subalgebra_isPushout_and_existsUnique_opens_of_invariant
               (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
               (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)) c) =
         LinearMap.lTensor ↥Γ(X, ⊤)
-          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E) 1)
+          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) 1)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE
               (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
               (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)) c)) :
-    ∃ C₀ : Subalgebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E),
-      Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤) C₀ ↥(D.over.left.sectionsRingOnSubset E) ∧
-        ∀ W' : (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E))).Opens,
-          (pullback.fst (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))
-                (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))).base ⁻¹'
+    ∃ C₀ : Subalgebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)),
+      Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤) C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) ∧
+        ∀ W' : (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))).Opens,
+          (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))).base ⁻¹'
               (W' : Set _) =
-            (pullback.snd (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))
-                (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))).base ⁻¹'
+            (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))).base ⁻¹'
               (W' : Set _) →
-          ∃! W : (Spec (CommRingCat.of C₀)).Opens,
-            Spec.map (CommRingCat.ofHom
-              (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))) ⁻¹ᵁ W = W' :=
+          ∃! W : (AlgebraicGeometry.Spec (CommRingCat.of C₀)).Opens,
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+              (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) ⁻¹ᵁ W = W' :=
   have : Module.FaithfullyFlat ↥Γ(S, ⊤) ↥Γ(X, ⊤) := faithfullyFlat_of_algebraMap_eq_appTop f hRA
   D.exists_subalgebra_isPushout_and_existsUnique_opens_preimage_eq E hRA hRC hAC U hU hE _ _ hkey
 
@@ -283,7 +285,7 @@ end DescentDatum
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-- **Step 3 of the proof of [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 together with the open subscheme that step 5 descends.**  Every point `v` of the scheme `V`
@@ -297,15 +299,15 @@ Both halves are already proved —
 `AlgebraicGeometry.DescentDatum.exists_opens_coe_eq_subsetΓSpecImage` — and this is their
 composition, which is the complete input of step 5 apart from the compatibility of the two
 preimages of `j(W)`. -/
-theorem exists_mem_isTransitionInvariant_subsetΓSpecOpens [IsAffine X] [Flat f] [QuasiCompact f]
+theorem exists_mem_isTransitionInvariant_subsetΓSpecOpens [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
     [IsIndQuasiAffineHom D.over.hom] (v : D.over.left) :
     ∃ (W : D.over.left.Opens) (E : Set D.over.left) (I : Type u) (_ : Nonempty I)
         (U : I → D.over.left.Opens),
       D.IsTransitionInvariant W ∧ (∀ i, IsCompact (U i : Set D.over.left)) ∧
         E = ⋂ i, (U i : Set D.over.left) ∧ D.IsTransitionInvariantSet E ∧
           v ∈ W ∧ (W : Set D.over.left) ⊆ E ∧
-            ∃ W₀ : (Spec (D.over.left.sectionsRingOnSubset E)).Opens,
-              (W₀ : Set (Spec (D.over.left.sectionsRingOnSubset E))) =
+            ∃ W₀ : (AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))).Opens,
+              (W₀ : Set (AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) =
                 subsetΓSpecImage D.over.left E (W : Set D.over.left) := by
   obtain ⟨W, E, I, hI, U, hWinv, hU, hEeq, hEinv, hv, hWE⟩ :=
     exists_mem_isTransitionInvariant_invariantSet_opens_descentDatum D v
@@ -319,3 +321,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

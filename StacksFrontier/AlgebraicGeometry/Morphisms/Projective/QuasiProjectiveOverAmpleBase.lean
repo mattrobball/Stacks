@@ -99,16 +99,18 @@ composite of that open immersion with a projective morphism.
 * [Stacks Project, Tag 0892](https://stacks.math.columbia.edu/tag/0892)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.Tag01VMVeryAmple
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### An ample module on the source -/
 
@@ -131,8 +133,8 @@ theorem exists_isAmple_of_isQuasiProjective (f : X ⟶ S) (M : S.Modules)
 /-- **A morphism of finite type whose source carries an ample invertible module is
 H-quasi-projective.** [Stacks, Tag 01VS] produces an immersion `i : X ⟶ ℙⁿ_S` over `S`, and it is
 quasi-compact because `f` is and `ℙⁿ_S ⟶ S` is separated. No hypothesis on the base is used. -/
-theorem isHQuasiProjective_of_exists_isAmple (f : X ⟶ S) (hft : LocallyOfFiniteType f)
-    (hqc : QuasiCompact f)
+theorem isHQuasiProjective_of_exists_isAmple (f : X ⟶ S) (hft : AlgebraicGeometry.LocallyOfFiniteType f)
+    (hqc : AlgebraicGeometry.QuasiCompact f)
     (h : ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
       letI : Stacks.Ample.IsInvertibleModule X L := hL
       Stacks.Ample.IsAmple X L) :
@@ -170,14 +172,14 @@ instance synthesis does not unfold it. -/
 theorem exists_isRelativelyVeryAmple_of_immersion_projectiveBundle (f : X ⟶ S) (E : S.Modules)
     [E.IsQuasicoherent]
     (k : X ⟶ (Stacks.AlgebraicGeometry.RelativeProj.relativeProj
-      (Stacks.Tag01VMRelativeVeryAmple.symAlgebra E)).scheme) (hk : IsImmersion k)
+      (Stacks.Tag01VMRelativeVeryAmple.symAlgebra E)).scheme) (hk : AlgebraicGeometry.IsImmersion k)
     (hover : k ≫ (Stacks.AlgebraicGeometry.RelativeProj.relativeProj
       (Stacks.Tag01VMRelativeVeryAmple.symAlgebra E)).toBase = f) :
     ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
       letI : Stacks.Ample.IsInvertibleModule X L := hL
       Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L := by
   let := hk
-  exact ⟨(Scheme.Modules.pullback k).obj (Stacks.Tag01VMVeryAmple.twistOne E), inferInstance,
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullback k).obj (Stacks.Tag01VMVeryAmple.twistOne E), inferInstance,
     Stacks.Tag01VMVeryAmple.isRelativelyVeryAmple_of_immersion f _ E k hk hover (Iso.refl _)⟩
 
 /-! ### Stacks Tag 087S -/
@@ -190,7 +192,7 @@ it needs no hypothesis on the base at all: quasi-projectivity is [Stacks, Tag 07
 `AlgebraicGeometry.IsProjective.isProper`, and both are proved in this repository with no
 condition on `S`. -/
 theorem IsProjective.isQuasiProjective_and_isProper {f : X ⟶ S} (hf : IsProjective f) :
-    IsQuasiProjective f ∧ IsProper f :=
+    IsQuasiProjective f ∧ AlgebraicGeometry.IsProper f :=
   ⟨hf.isQuasiProjective, hf.isProper⟩
 
 /-- **Stacks Project, Tag 087S, part (2). Over a base carrying an ample invertible module, a
@@ -242,13 +244,13 @@ theorem isQuasiProjective_tfae_of_exists_isAmple (f : X ⟶ S)
     List.TFAE
       [IsQuasiProjective f,
         IsHQuasiProjective f,
-        ∃ (X' : Scheme.{u}) (p : X' ⟶ S) (j : X ⟶ X'),
-          IsOpenImmersion j ∧ QuasiCompact j ∧ j ≫ p = f ∧ IsProjective p,
-        (LocallyOfFiniteType f ∧ QuasiCompact f) ∧
+        ∃ (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ S) (j : X ⟶ X'),
+          AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.QuasiCompact j ∧ j ≫ p = f ∧ IsProjective p,
+        (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Ample.IsAmple X L,
-        (LocallyOfFiniteType f ∧ QuasiCompact f) ∧
+        (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L] := by
@@ -262,16 +264,16 @@ theorem isQuasiProjective_tfae_of_exists_isAmple (f : X ⟶ S)
     obtain ⟨X', j, p, hj, hp, hjp⟩ :=
       exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective hf
     have := isProper_of_isProjectiveMorphism p hp
-    have : QuasiCompact (j ≫ p) := hjp ▸ hf.quasiCompact
-    exact ⟨X', p, j, hj, QuasiCompact.of_comp j p, hjp, hp.isProjective⟩
+    have : AlgebraicGeometry.QuasiCompact (j ≫ p) := hjp ▸ hf.quasiCompact
+    exact ⟨X', p, j, hj, AlgebraicGeometry.QuasiCompact.of_comp j p, hjp, hp.isProjective⟩
   tfae_have 3 → 5 := by
     rintro ⟨X', p, j, hj, hjqc, hjp, hp⟩
     have := hp.locallyOfFiniteType
     have := hp.quasiCompact
     obtain ⟨E, hq, -, hqc, i, hi, hip⟩ := hp
     have : E.IsQuasicoherent := hq
-    have : IsClosedImmersion i := hi
-    have himm : IsImmersion (j ≫ i) := inferInstance
+    have : AlgebraicGeometry.IsClosedImmersion i := hi
+    have himm : AlgebraicGeometry.IsImmersion (j ≫ i) := inferInstance
     have hover : (j ≫ i) ≫ (Stacks.SymGraded.schemeProjectiveBundle E hqc).toBase = f := by
       rw [Category.assoc, hip, hjp]
     exact ⟨hjp ▸ ⟨inferInstance, inferInstance⟩,
@@ -287,3 +289,4 @@ theorem isQuasiProjective_tfae_of_exists_isAmple (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -64,7 +64,7 @@ variable {X : Scheme.{u}}
 closed subscheme `I ⊆ X` with inclusion `i`, an `𝒪_X`-module `L` and a global section `s`, the
 sequence `0 ⟶ 𝒪_X ⟶ L ⟶ i_* i^* L ⟶ 0` is short exact, with the first map multiplication by `s`
 and the second the unit of the pullback–pushforward adjunction. -/
-def IsShortExactUnitSequence (I : X.IdealSheafData) (L : X.Modules) (s : L.sections) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.IsShortExactUnitSequence (I : X.IdealSheafData) (L : X.Modules) (s : L.sections) : Prop :=
   let i := I.subschemeι
   let O : X.Modules := SheafOfModules.unit X.ringCatSheaf
   let f : O ⟶ L := L.unitHomEquiv.symm s
@@ -73,11 +73,11 @@ def IsShortExactUnitSequence (I : X.IdealSheafData) (L : X.Modules) (s : L.secti
   ∃ h : f ≫ g = 0, (ShortComplex.mk f g h).ShortExact
 
 /-- **[Stacks, Tag 0C6K], second assertion, as `IsShortExactUnitSequence`.** -/
-theorem isShortExactUnitSequence_zeroScheme (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
-    (hs : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s) :
-    IsShortExactUnitSequence (zeroScheme X L (s.eval (op ⊤))) L s :=
-  shortExact_zeroScheme_of_isRegularSection X L s hs
+theorem _root_.Stacks.AlgebraicGeometry.isShortExactUnitSequence_zeroScheme (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
+    (hs : Stacks.AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property s) :
+    Stacks.AlgebraicGeometry.IsShortExactUnitSequence (Stacks.AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))) L s :=
+  Stacks.AlgebraicGeometry.shortExact_zeroScheme_of_isRegularSection X L s hs
 
 end AlgebraicGeometry
 
@@ -142,16 +142,16 @@ theorem ideal_zeroScheme_canonicalSection_eq_of_evalPairing_eq_one (V : X.affine
     (w : Γ(modulesInvertibleSheaf D, V.val)) (v : (negativeTwist D).val.obj (op V.val))
     (hone : evalPairing D V.val w v = 1)
     (hbij : Function.Bijective fun c : Γ(X, V.val) => c • w) :
-    (zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D)).ideal V = D.ideal V := by
+    (AlgebraicGeometry.zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D)).ideal V = D.ideal V := by
   obtain ⟨r, hr⟩ := hbij.2 ((canonicalSections D).eval (op V.val))
   have hr' : r • w = (canonicalSections D).eval (op V.val) := hr
   have hpair : ∀ b, idealInclusionValue D V.val b = r * evalPairing D V.val w b := fun b => by
     rw [← evalPairing_canonicalSections, ← hr', evalPairing_smul, smul_eq_mul]
-  have hzs : (zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D)).ideal V
+  have hzs : (AlgebraicGeometry.zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D)).ideal V
       = Ideal.span {r} := by
     let e := LinearEquiv.ofBijective
       (LinearMap.toSpanSingleton Γ(X, V.val) Γ(modulesInvertibleSheaf D, V.val) w) hbij
-    exact zeroScheme_ideal_of_trivialization X (modulesInvertibleSheaf D) (canonicalSection D)
+    exact AlgebraicGeometry.zeroScheme_ideal_of_trivialization X (modulesInvertibleSheaf D) (canonicalSection D)
       V e.symm _ (by
         change e.symm ((canonicalSections D).eval (op V.val)) = r
         rw [← hr']; exact e.symm_apply_apply _)
@@ -168,7 +168,7 @@ theorem ideal_zeroScheme_canonicalSection_eq_of_evalPairing_eq_one (V : X.affine
 /-- **Every point has an affine neighbourhood on which `ℐ_{Z(1_D)}` and `ℐ_D` agree.** -/
 theorem exists_affineOpen_ideal_zeroScheme_canonicalSection_eq (x : X) :
     ∃ V : X.affineOpens, x ∈ V.val ∧
-      (zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D)).ideal V = D.ideal V := by
+      (AlgebraicGeometry.zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D)).ideal V = D.ideal V := by
   have hlocal : ∀ z : X.toRingedSpace.carrier, IsLocalRing (ringStalk X.toRingedSpace z) :=
     fun z => X.isLocalRing z
   have hinv := stacksIsInvertible_negativeTwist D
@@ -194,22 +194,22 @@ theorem exists_affineOpen_ideal_zeroScheme_canonicalSection_eq (x : X) :
 composite `D ↦ (𝒪_X(D), 1_D) ↦ Z(1_D)` is the identity. -/
 @[stacks 01X0 "zeroScheme_canonicalSection"]
 theorem zeroScheme_canonicalSection' :
-    zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D) = D := by
+    AlgebraicGeometry.zeroScheme X (modulesInvertibleSheaf D) (canonicalSection D) = D := by
   choose V hV hideal using exists_affineOpen_ideal_zeroScheme_canonicalSection_eq D
   exact Scheme.IdealSheafData.ext_of_iSup_eq_top V
     (top_le_iff.mp fun z _ => TopologicalSpace.Opens.mem_iSup.mpr ⟨z, hV z⟩) hideal
 
 /-- `Z(1_D) = D`, with the section in the `PresheafOfModules.sections` form. -/
 theorem zeroScheme_canonicalSections :
-    zeroScheme X (modulesInvertibleSheaf D) ((canonicalSections D).eval (op ⊤)) = D := by
+    AlgebraicGeometry.zeroScheme X (modulesInvertibleSheaf D) ((canonicalSections D).eval (op ⊤)) = D := by
   rw [canonicalSections_eval_top, zeroScheme_canonicalSection' D]
 
 /-- The canonical section `1_D` of `𝒪_X(D)` is a regular section, i.e. a nonzerodivisor
 ([Stacks, Tag 01WY]). -/
 @[stacks 01X0 "canonical_section_regular"]
 theorem isRegularSection_canonicalSections :
-    IsRegularSection X.sheaf.obj X.ringCatSheaf.property (canonicalSections D) := by
-  refine (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X
+    AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property (canonicalSections D) := by
+  refine (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X
     (modulesInvertibleSheaf D) (canonicalSections D)).mp ?_
   rwa [zeroScheme_canonicalSections D]
 
@@ -220,8 +220,8 @@ inclusion `i`, the sequence
 
 is short exact, the first map being multiplication by the canonical section `1_D`. -/
 theorem isShortExactUnitSequence_canonicalSections :
-    IsShortExactUnitSequence D (modulesInvertibleSheaf D) (canonicalSections D) := by
-  have key := isShortExactUnitSequence_zeroScheme (modulesInvertibleSheaf D) (canonicalSections D)
+    AlgebraicGeometry.IsShortExactUnitSequence D (modulesInvertibleSheaf D) (canonicalSections D) := by
+  have key := AlgebraicGeometry.isShortExactUnitSequence_zeroScheme (modulesInvertibleSheaf D) (canonicalSections D)
     (isRegularSection_canonicalSections D)
   rwa [zeroScheme_canonicalSections D] at key
 

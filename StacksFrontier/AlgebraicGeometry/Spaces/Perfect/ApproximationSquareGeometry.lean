@@ -36,13 +36,15 @@ the step of the proof of Stacks 08HN:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -56,7 +58,7 @@ theorem isCompact_preimage_range_of_isQuasiCompact {X Y : (BigFppfOver B S hS)�
     (hG : IsOpenSubspace B S hS G) (hGqc : IsQuasiCompact B S hS G.ι) :
     IsCompact (pointsMap B S hS Y f ⁻¹' Set.range (pointsMap B S hS G.toFunctor G.ι)) := by
   have hq' : IsQuasiCompactSpace B S hS (G.preimage f).toFunctor :=
-    isQuasiCompactSpace_of_iso B S hS (Subfunctor.isPullback_preimage f G).flip.isoPullback.symm
+    isQuasiCompactSpace_of_iso B S hS (CategoryTheory.Subfunctor.isPullback_preimage f G).flip.isoPullback.symm
       (hGqc Y hY hYqc f)
   have := compactSpace_points_of_isQuasiCompactSpace B S hS
     (isOpenSubspace_preimage B S hS f G hX hY hG).1 hq'
@@ -116,7 +118,7 @@ theorem isQuasiCompact_openSubspacesOrderIso_symm_preimage
     (by simpa only [Set.preimage_compl] using hT'.isOpen_compl)
   simp only [Set.preimage_compl] at heq
   rw [heq]
-  exact isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage f _) hTqc
+  exact isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage f _) hTqc
 
 section Square
 
@@ -130,7 +132,7 @@ quasi-compact open `O` of `V₀`, compatibly with the projection `U ×_X V ⟶ V
 `O`. -/
 theorem exists_eds_represented (hVaff : IsAffineSpace B S hS Ve)
     (hUVqc : IsQuasiCompactSpace B S hS (edsInter B S hS hsq).obj) :
-    ∃ (V₀ : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    ∃ (V₀ : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
       (O : ((BigFppfOver.toScheme B S hS).obj V₀).Opens)
       (_ : IsCompact (O : Set ((BigFppfOver.toScheme B S hS).obj V₀)))
       (eV : edsEtale B S hS hsq ≅ ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩)
@@ -147,7 +149,7 @@ theorem exists_eds_represented (hVaff : IsAffineSpace B S hS Ve)
   let O := ((BigFppfOver.toScheme B S hS).map j).opensRange
   let isoS := ((BigFppfOver.toScheme B S hS).map j).isoOpensRange
   have hS₁ : isoS.hom ≫ O.ι = (BigFppfOver.toScheme B S hS).map j :=
-    Scheme.Hom.isoOpensRange_hom_ι _
+    AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι _
   let isoB : (BigFppfOver.forget B S hS).obj V' ≅
       (BigFppfOver.forget B S hS).obj (openObj B S hS V₀ O) :=
     ObjectProperty.isoMk _ isoS
@@ -159,12 +161,12 @@ theorem exists_eds_represented (hVaff : IsAffineSpace B S hS Ve)
   have hisoBig : isoBig.hom ≫ openIncl B S hS V₀ O = j := by
     ext
     exact hS₁
-  have hsqG := Subfunctor.isPullback_preimage (e₀.inv ≫ fV) Uo
+  have hsqG := CategoryTheory.Subfunctor.isPullback_preimage (e₀.inv ≫ fV) Uo
   have hsqI : IsPullback (pullback.fst Uo.ι fV) (pullback.snd Uo.ι fV ≫ e₀.hom) Uo.ι
       (e₀.inv ≫ fV) :=
     IsPullback.of_iso (IsPullback.of_hasPullback Uo.ι fV) (Iso.refl _) (Iso.refl _) e₀
       (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
-  let isoP : pullback Uo.ι fV ≅ G.toFunctor := hsqI.isoIsPullback _ _ hsqG
+  let isoP : Limits.pullback Uo.ι fV ≅ G.toFunctor := hsqI.isoIsPullback _ _ hsqG
   have hP : isoP.hom ≫ G.ι = pullback.snd Uo.ι fV ≫ e₀.hom := hsqI.isoIsPullback_hom_snd _ _ hsqG
   let eI : edsInter B S hS hsq ≅
       ⟨yoneda.obj (openObj B S hS V₀ O), isAlgebraicSpace_yoneda B S hS _⟩ :=
@@ -234,3 +236,4 @@ theorem supportedLiftProperty_edsSnd (hVaff : IsAffineSpace B S hS Ve)
 end Square
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -71,18 +71,20 @@ underlying graded algebra.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 namespace RelativeTensor
 
@@ -147,7 +149,7 @@ definition is `SheafOfModules.IsGoodToposBaseChange` of
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/FreeDifferentialGradedModuleToposPullback.lean`,
 whose first conjunct this discharges for `A` over itself. -/
 theorem isGradedFlat_ofDifferentialGraded_regularModule
-    (A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)) :
+    (A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     IsGradedFlat
       (GradedModule.ofDifferentialGraded (DifferentialGradedModule.regularModule A)) :=
   isGradedFlat_regularModule A.toGradedAlgebra
@@ -165,7 +167,7 @@ differential graded algebras is K-flat as a right differential graded module ove
 This is one clause of the definition of goodness and so carries no tag of its own; the
 definition is `SheafOfModules.IsGoodToposBaseChange`, whose second conjunct this discharges for
 `A` over itself. -/
-theorem isKFlat_regularModule (A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)) :
+theorem isKFlat_regularModule (A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     IsKFlat (DifferentialGradedModule.regularModule A) :=
   fun N hN i ↦ (hN i).of_iso (dgUnitorIso N).symm
 
@@ -174,3 +176,4 @@ end KFlat
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

@@ -28,6 +28,7 @@ the fibre product `U ×_S U`, rather than the fibre product of the underlying sc
 * [Stacks Project, Tag 0231](https://stacks.math.columbia.edu/tag/0231)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -35,8 +36,9 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The groupoid scheme `(U, U ×_S U, pr₁, pr₀, pr₀₂)` on an `S`-scheme `U`, in which every
 pair of points of `U` is an arrow. -/
@@ -128,3 +130,4 @@ lemma groupoidPreRelationHom_mapArrows (G : GroupoidScheme S) :
 end AlgebraicGeometry
 
 end
+end Stacks

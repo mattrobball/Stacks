@@ -32,9 +32,10 @@ point of `B`.
 * [Stacks Project, Tag 0DLY](https://stacks.math.columbia.edu/tag/0DLY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
@@ -63,7 +64,7 @@ morphisms.** If `q` is faithful, the presheaf `relVertHomPresheaf` of vertical m
 `Y₁ ⟶ Y₂` lying over the comparison isomorphism of `Y` is the presheaf of all vertical morphisms
 `Y₁ ⟶ Y₂`, the fibre of the absolute diagonal of `X` along the pair of components of `Y`. -/
 noncomputable def relVertHomPresheafIsoOfFaithful [q.Faithful]
-    (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+    (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     relVertHomPresheaf hq hp hY hF ≅ VertHom.presheaf hp (h1' hY) (h2' hY) :=
   NatIso.ofComponents
@@ -77,3 +78,4 @@ noncomputable def relVertHomPresheafIsoOfFaithful [q.Faithful]
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 end
+end Stacks

@@ -11,6 +11,7 @@ public import StacksFrontier.AlgebraicGeometry.Duality.DualizingComplexLocalShif
 # Two objects of `D(𝒪_X)` which are shifts of each other on étale charts
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAssociatedModule
@@ -20,14 +21,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- `K'` restricts to a shift of `K` on the étale chart `c`. -/
 def IsShiftOnChart (K K' : @DerivedCategory (Modules.{u, u} B S hS X.obj X.property) _ _
@@ -136,7 +138,7 @@ variable (B S hS X) in
 /-- **On a locally Noetherian algebraic space, two dualizing complexes are, on a covering of every
 étale chart, shifts of each other.** -/
 theorem isShiftOnChart_covering
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (K K' : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
     (hK : IsDualizingComplexOnSpace B S hS X.obj X.property hN K)
     (hK' : IsDualizingComplexOnSpace B S hS X.obj X.property hN K') (c : SmallEtale B S hS X.obj) :
@@ -144,7 +146,7 @@ theorem isShiftOnChart_covering
         fun {_ _} {_} h g => h.of_hom g⟩ : Sieve c) ∈ SmallEtale.topology B S hS X.obj c := by
   refine smallEtale_sieve_of_pointwise_covering B S hS X.obj c _ fun z => ?_
   let T := BigFppfOver.toScheme B S hS
-  have : IsLocallyNoetherian (T.obj c.obj.left) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj c.obj.left) :=
     isLocallyNoetherian_of_etaleChart B S hS X.obj X.property hN c.obj.left c.obj.hom c.property
   obtain ⟨ωa, ha, ⟨ea⟩⟩ := hK c.obj.left c.obj.hom c.property
   obtain ⟨ωb, hb, ⟨eb⟩⟩ := hK' c.obj.left c.obj.hom c.property
@@ -191,3 +193,5 @@ theorem isShiftOnChart_covering
     rfl
 
 end AlgebraicGeometry.Space
+end
+end Stacks

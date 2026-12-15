@@ -53,7 +53,7 @@ nowhere, and a chart of the first kind is inside `U` already.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open Stacks.SheafOfModules RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

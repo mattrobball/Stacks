@@ -52,8 +52,8 @@ namespace CategoryTheory.Over
 /-- The morphism from `Y` to the terminal object `Over.mk (𝟙 X)` of `Over X` is
 `Over.homMk Y.hom`, so that restricting along it is restricting along `Y.hom`. -/
 @[simp]
-theorem isTerminalMkId_from {C : Type*} [Category C] (X : C) (Y : Over X) :
-    (isTerminalMkId X).from Y = Over.homMk Y.hom (Category.comp_id _) :=
+theorem _root_.Stacks.CategoryTheory.Over.isTerminalMkId_from {C : Type*} [Category C] (X : C) (Y : Over X) :
+    (Stacks.CategoryTheory.Over.isTerminalMkId X).from Y = Over.homMk Y.hom (Category.comp_id _) :=
   rfl
 
 end CategoryTheory.Over
@@ -63,7 +63,7 @@ namespace PresheafOfModules
 /-! ### Presheaves of modules with bases restricted from a terminal object -/
 
 /-- Restricting a section over the terminal object `T` to `T` itself does nothing. -/
-private theorem map_from_terminal_self {D : Type*} [Category D] {R : Dᵒᵖ ⥤ RingCat.{u}} {T : D}
+private theorem _root_.Stacks.PresheafOfModules.map_from_terminal_self {D : Type*} [Category D] {R : Dᵒᵖ ⥤ RingCat.{u}} {T : D}
     (hT : IsTerminal T) (P : PresheafOfModules.{v} R) (z : P.obj (op T)) :
     P.map (hT.from T).op z = z := by
   have h : (hT.from T).op = 𝟙 (op T) := Quiver.Hom.unop_inj (hT.hom_ext _ _)
@@ -78,42 +78,42 @@ variable {D : Type*} [Category D] {R : Dᵒᵖ ⥤ RingCat.{u}} {T : D} (hT : Is
 
 include hb in
 /-- The bases are carried into each other by the restriction maps. -/
-theorem map_basis_of_isTerminal {V W : Dᵒᵖ} (f : V ⟶ W) (s : S) : P.map f (b V s) = b W s := by
+theorem _root_.Stacks.PresheafOfModules.map_basis_of_isTerminal {V W : Dᵒᵖ} (f : V ⟶ W) (s : S) : P.map f (b V s) = b W s := by
   rw [← hb V s, ← P.map_comp_apply, ← hb W s]
   exact P.congr_map_apply (Quiver.Hom.unop_inj (hT.hom_ext _ _)) _
 
 /-- **A presheaf of modules with bases restricted from a terminal object is free.** A family of
 sections of `Q` over the terminal object `T`, indexed by the basis, extends to the morphism
 `P ⟶ Q` sending the basis vector `b V s` to the restriction of the given section to `V`. -/
-noncomputable def descOfBasis (q : S → Q.obj (op T)) : P ⟶ Q where
+noncomputable def _root_.Stacks.PresheafOfModules.descOfBasis (q : S → Q.obj (op T)) : P ⟶ Q where
   app V := ModuleCat.ofHom ((b V).constr ℕ fun s => Q.map (hT.from V.unop).op (q s))
   naturality {V W} f := by
     refine ModuleCat.hom_ext ((b V).ext fun s => ?_)
     change (b W).constr ℕ (fun s => Q.map (hT.from W.unop).op (q s)) (P.map f (b V s)) =
       Q.map f ((b V).constr ℕ (fun s => Q.map (hT.from V.unop).op (q s)) (b V s))
-    rw [map_basis_of_isTerminal hT b hb f s, Module.Basis.constr_basis,
+    rw [Stacks.PresheafOfModules.map_basis_of_isTerminal hT b hb f s, Module.Basis.constr_basis,
       Module.Basis.constr_basis, ← Q.map_comp_apply]
     exact Q.congr_map_apply (Quiver.Hom.unop_inj (hT.hom_ext _ _)) _
 
 /-- The morphism `descOfBasis hT b hb q` sends the basis vector `b V s` to the restriction of
 `q s` to `V`. -/
-theorem descOfBasis_app_basis (q : S → Q.obj (op T)) (V : Dᵒᵖ) (s : S) :
-    (descOfBasis hT b hb q).app V (b V s) = Q.map (hT.from V.unop).op (q s) :=
+theorem _root_.Stacks.PresheafOfModules.descOfBasis_app_basis (q : S → Q.obj (op T)) (V : Dᵒᵖ) (s : S) :
+    (Stacks.PresheafOfModules.descOfBasis hT b hb q).app V (b V s) = Q.map (hT.from V.unop).op (q s) :=
   (b V).constr_basis ℕ _ s
 
 include hb in
 /-- **Morphisms out of a presheaf of modules with bases restricted from a terminal object are
 families of sections over the terminal object**: a morphism `φ : P ⟶ Q` is determined by the
 values `φ_T(b_T s)`, and every family of values occurs. -/
-theorem bijective_evalBasis :
+theorem _root_.Stacks.PresheafOfModules.bijective_evalBasis :
     Function.Bijective (fun φ : P ⟶ Q => fun s => φ.app (op T) (b (op T) s)) := by
-  refine ⟨fun φ ψ h => ?_, fun q => ⟨descOfBasis hT b hb q, funext fun s => ?_⟩⟩
+  refine ⟨fun φ ψ h => ?_, fun q => ⟨Stacks.PresheafOfModules.descOfBasis hT b hb q, funext fun s => ?_⟩⟩
   · refine PresheafOfModules.hom_ext fun V => ModuleCat.hom_ext ((b V).ext fun s => ?_)
     change φ.app V (b V s) = ψ.app V (b V s)
     rw [← hb V s, naturality_apply, naturality_apply]
     exact congrArg _ (congrFun h s)
-  · change (descOfBasis hT b hb q).app (op T) (b (op T) s) = q s
-    rw [descOfBasis_app_basis, map_from_terminal_self]
+  · change (Stacks.PresheafOfModules.descOfBasis hT b hb q).app (op T) (b (op T) s) = q s
+    rw [Stacks.PresheafOfModules.descOfBasis_app_basis, Stacks.PresheafOfModules.map_from_terminal_self]
 
 end FreeOnTerminal
 
@@ -129,7 +129,7 @@ variable {D : Type*} [Category D] {K : GrothendieckTopology D} {R : Sheaf K Ring
 /-- **Multiplication by a section over the terminal object.** For a sheaf of graded algebras `E`
 and a section `x` of `E_i` over the terminal object `T`, the morphism of sheaves of modules
 `E_j ⟶ E_{i + j}` given on sections over `V` by `y ↦ x|_V · y`. -/
-noncomputable def mulSection (E : GradedAlgebra R) (i j : ℤ) (x : (E.piece i).val.obj (op T)) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.mulSection (E : Stacks.SheafOfModules.GradedAlgebra R) (i j : ℤ) (x : (E.piece i).val.obj (op T)) :
     E.piece j ⟶ E.piece (i + j) where
   val :=
     { app V := ModuleCat.ofHom
@@ -148,22 +148,22 @@ noncomputable def mulSection (E : GradedAlgebra R) (i j : ℤ) (x : (E.piece i).
         exact (E.piece i).val.congr_map_apply (Quiver.Hom.unop_inj (hT.hom_ext _ _)) x }
 
 /-- On sections over `V`, `mulSection hT E i j x` is `y ↦ x|_V · y`. -/
-theorem mulSection_app (E : GradedAlgebra R) (i j : ℤ) (x : (E.piece i).val.obj (op T))
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSection_app (E : Stacks.SheafOfModules.GradedAlgebra R) (i j : ℤ) (x : (E.piece i).val.obj (op T))
     (V : Dᵒᵖ) (y : (E.piece j).val.obj V) :
-    (mulSection hT E i j x).val.app V y =
+    (Stacks.SheafOfModules.GradedAlgebra.mulSection hT E i j x).val.app V y =
       (E.mul i j).app V ((E.piece i).val.map (hT.from V.unop).op x) y :=
   rfl
 
 /-- **Transport along a multiplicative isomorphism.** If degreewise isomorphisms `e_i`, `e_j`,
 `e_{i+j}` between two sheaves of graded algebras are compatible with the multiplications, then
 multiplication by the image of `x` is multiplication by `x` conjugated by the isomorphisms. -/
-theorem mulSection_iso {E E' : GradedAlgebra R} {i j : ℤ} (ei : E.piece i ≅ E'.piece i)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSection_iso {E E' : Stacks.SheafOfModules.GradedAlgebra R} {i j : ℤ} (ei : E.piece i ≅ E'.piece i)
     (ej : E.piece j ≅ E'.piece j) (eij : E.piece (i + j) ≅ E'.piece (i + j))
     (he : ∀ (V : Dᵒᵖ) (x : (E.piece i).val.obj V) (y : (E.piece j).val.obj V),
       eij.hom.val.app V ((E.mul i j).app V x y) =
         (E'.mul i j).app V (ei.hom.val.app V x) (ej.hom.val.app V y))
     (x : (E.piece i).val.obj (op T)) :
-    mulSection hT E' i j (ei.hom.val.app (op T) x) = ej.inv ≫ mulSection hT E i j x ≫ eij.hom := by
+    Stacks.SheafOfModules.GradedAlgebra.mulSection hT E' i j (ei.hom.val.app (op T) x) = ej.inv ≫ Stacks.SheafOfModules.GradedAlgebra.mulSection hT E i j x ≫ eij.hom := by
   ext V y
   change (E'.mul i j).app V ((E'.piece i).val.map (hT.from V.unop).op
       (ei.hom.val.app (op T) x)) y =
@@ -175,13 +175,13 @@ theorem mulSection_iso {E E' : GradedAlgebra R} {i j : ℤ} (ei : E.piece i ≅ 
 
 /-- **Bijectivity of multiplication by global sections is invariant under multiplicative
 isomorphisms.** -/
-theorem bijective_mulSection_iff_of_iso {E E' : GradedAlgebra R} {i j : ℤ}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.bijective_mulSection_iff_of_iso {E E' : Stacks.SheafOfModules.GradedAlgebra R} {i j : ℤ}
     (ei : E.piece i ≅ E'.piece i) (ej : E.piece j ≅ E'.piece j)
     (eij : E.piece (i + j) ≅ E'.piece (i + j))
     (he : ∀ (V : Dᵒᵖ) (x : (E.piece i).val.obj V) (y : (E.piece j).val.obj V),
       eij.hom.val.app V ((E.mul i j).app V x y) =
         (E'.mul i j).app V (ei.hom.val.app V x) (ej.hom.val.app V y)) :
-    Function.Bijective (mulSection hT E i j) ↔ Function.Bijective (mulSection hT E' i j) := by
+    Function.Bijective (Stacks.SheafOfModules.GradedAlgebra.mulSection hT E i j) ↔ Function.Bijective (Stacks.SheafOfModules.GradedAlgebra.mulSection hT E' i j) := by
   let c : (E.piece j ⟶ E.piece (i + j)) ≃ (E'.piece j ⟶ E'.piece (i + j)) :=
     { toFun g := ej.inv ≫ g ≫ eij.hom
       invFun g := ej.hom ≫ g ≫ eij.inv
@@ -192,8 +192,8 @@ theorem bijective_mulSection_iff_of_iso {E E' : GradedAlgebra R} {i j : ℤ}
       invFun x := ei.inv.val.app (op T) x
       left_inv x := congrArg (fun g => g.val.app (op T) x) ei.hom_inv_id
       right_inv x := congrArg (fun g => g.val.app (op T) x) ei.inv_hom_id }
-  have h : mulSection hT E' i j ∘ eX = c ∘ mulSection hT E i j :=
-    funext fun x => mulSection_iso hT ei ej eij he x
+  have h : Stacks.SheafOfModules.GradedAlgebra.mulSection hT E' i j ∘ eX = c ∘ Stacks.SheafOfModules.GradedAlgebra.mulSection hT E i j :=
+    funext fun x => Stacks.SheafOfModules.GradedAlgebra.mulSection_iso hT ei ej eij he x
   rw [← Function.Bijective.of_comp_iff _ eX.bijective, h,
     Function.Bijective.of_comp_iff' c.bijective]
 
@@ -213,9 +213,9 @@ variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R₀ : Cᵒᵖ �
 /-- **The sheafification unit is invertible at a presheaf of modules isomorphic to a sheaf.** The
 counit of the sheafification adjunction is invertible, so by the triangle identity the unit is
 invertible at the underlying presheaf of a sheaf, and the unit is natural. -/
-theorem isIso_sheafifyUnit_of_iso {M : PresheafOfModules R₀} {G : SheafOfModules R}
+theorem _root_.Stacks.PresheafOfModules.isIso_sheafifyUnit_of_iso {M : PresheafOfModules R₀} {G : SheafOfModules R}
     (e : M ≅ (SheafOfModules.forget R ⋙ restrictScalars α).obj G) :
-    IsIso (sheafifyUnit α M) := by
+    IsIso (Stacks.PresheafOfModules.sheafifyUnit α M) := by
   let adj := sheafificationAdjunction α
   let Rf := SheafOfModules.forget R ⋙ restrictScalars α
   have h1 : IsIso (adj.unit.app (Rf.obj G)) := by
@@ -240,7 +240,7 @@ namespace Stacks.SheafOfModules.WedgeDuality
 
 /-! ### The free case -/
 
-open CategoryTheory.Sheaf _root_.SheafOfModules.GradedAlgebra
+open _root_.CategoryTheory.Sheaf _root_.SheafOfModules.GradedAlgebra
 
 variable {D : Type u₁} [Category.{v} D] (K : GrothendieckTopology D)
   [K.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] {Osharp : Sheaf K CommRingCat.{u}}
@@ -251,12 +251,12 @@ omit [Fintype ι] in
 /-- The sectionwise exterior powers of a finite free sheaf of modules are already sheaves, so the
 sheafification unit is invertible at them. -/
 theorem isIso_sheafifyUnit_extPow_free [Finite ι] (k : ℕ) :
-    IsIso (PresheafOfModules.sheafifyUnit (toRingCatMap K (𝟙 Osharp.obj))
-      (PresheafOfModules.extPow k (_root_.SheafOfModules.valPresheaf K
-        (_root_.SheafOfModules.free (R := toRingCat K Osharp) ι)))) :=
+    IsIso (PresheafOfModules.sheafifyUnit (CategoryTheory.Sheaf.toRingCatMap K (𝟙 Osharp.obj))
+      (PresheafOfModules.extPow k (valPresheaf K
+        (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) ι)))) :=
   PresheafOfModules.isIso_sheafifyUnit_of_iso _
-    (G := _root_.SheafOfModules.free (R := toRingCat K Osharp) (Set.powersetCard ι k))
-    (extPowFreeIso (toRingCat K Osharp).property k)
+    (G := _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) (Set.powersetCard ι k))
+    (extPowFreeIso (CategoryTheory.Sheaf.toRingCat K Osharp).property k)
 
 /-- **The wedge pairing is perfect for a finite free sheaf of modules, over a terminal object.**
 On a site with a terminal object `T`, for the exterior algebra of `free ι` with `a + b = #ι`,
@@ -269,18 +269,18 @@ multiplication with the wedge product; the sheafification adjunction and the nat
 sectionwise exterior power reduce a morphism `⋀ᵇ ⟶ ⋀ᵃ⁺ᵇ` to its values on the basis over `T`,
 and `exteriorPower.wedgeBasisMap_bijective` concludes. -/
 theorem bijective_mulSection_algebras_free {a b : ℕ} (hab : a + b = Fintype.card ι) :
-    Function.Bijective (mulSection hT
-      (_root_.SheafOfModules.algebras K
-        (_root_.SheafOfModules.free (R := toRingCat K Osharp) ι)).exterior
+    Function.Bijective (SheafOfModules.GradedAlgebra.mulSection hT
+      (algebras K
+        (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) ι)).exterior
       (a : ℤ) (b : ℤ)) := by
   classical
-  let E := (_root_.SheafOfModules.algebras K
-    (_root_.SheafOfModules.free (R := toRingCat K Osharp) ι)).exterior
-  let α := toRingCatMap K (𝟙 Osharp.obj)
+  let E := (algebras K
+    (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) ι)).exterior
+  let α := CategoryTheory.Sheaf.toRingCatMap K (𝟙 Osharp.obj)
   let P : ℕ → PresheafOfModules _ := fun k => PresheafOfModules.extPow k
-    (_root_.SheafOfModules.valPresheaf K (_root_.SheafOfModules.free (R := toRingCat K Osharp) ι))
+    (valPresheaf K (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) ι))
   let adj := PresheafOfModules.sheafificationAdjunction α
-  let hO := (toRingCat K Osharp).property
+  let hO := (CategoryTheory.Sheaf.toRingCat K Osharp).property
   have hu : ∀ (k : ℕ) (V : Dᵒᵖ),
       Function.Bijective ((PresheafOfModules.sheafifyUnit α (P k)).app V) := fun k V => by
     have := isIso_sheafifyUnit_extPow_free K (Osharp := Osharp) ι k
@@ -299,14 +299,14 @@ theorem bijective_mulSection_algebras_free {a b : ℕ} (hab : a + b = Fintype.ca
   let W := exteriorPower.wedgeBasisMap (freeCoordBasis hO (ι := ι) (op T)) a b
   have hW : Function.Bijective W := exteriorPower.wedgeBasisMap_bijective _ hab
   have key : ∀ x₀ : (P a).obj (op T),
-      Ψ (adj.homEquiv _ _ (mulSection hT E a b
+      Ψ (adj.homEquiv _ _ (SheafOfModules.GradedAlgebra.mulSection hT E a b
         ((PresheafOfModules.sheafifyUnit α (P a)).app (op T) x₀))) =
       fun s => (PresheafOfModules.sheafifyUnit α (P (a + b))).app (op T) (W x₀ s) := by
     intro x₀
     funext s
     have h2 := Stacks.GradedAlgebra.sheafify_mul_unit α
-      (PresheafOfModules.extPowGradedAlgebra (_root_.SheafOfModules.valPresheaf K
-        (_root_.SheafOfModules.free (R := toRingCat K Osharp) ι))).extend (a : ℤ) (b : ℤ)
+      (PresheafOfModules.extPowGradedAlgebra (valPresheaf K
+        (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) ι))).extend (a : ℤ) (b : ℤ)
       (op T) x₀ (e (op T) s)
     simp only [Ψ]
     change (E.mul (a : ℤ) (b : ℤ)).app (op T) ((E.piece (a : ℤ)).val.map (hT.from T).op
@@ -321,7 +321,7 @@ theorem bijective_mulSection_algebras_free {a b : ℕ} (hab : a + b = Fintype.ca
     (show Function.Bijective (fun z : Set.powersetCard ι b → (P (a + b)).obj (op T) => fun s =>
       (PresheafOfModules.sheafifyUnit α (P (a + b))).app (op T) (z s)) from
       ⟨(hu (a + b) (op T)).1.comp_left, (hu (a + b) (op T)).2.comp_left⟩).comp hW
-  have h2 : (Ψ ∘ adj.homEquiv _ _) ∘ mulSection hT E a b ∘
+  have h2 : (Ψ ∘ adj.homEquiv _ _) ∘ SheafOfModules.GradedAlgebra.mulSection hT E a b ∘
       (PresheafOfModules.sheafifyUnit α (P a)).app (op T) =
       (fun z => fun s => (PresheafOfModules.sheafifyUnit α (P (a + b))).app (op T) (z s)) ∘ W :=
     funext key
@@ -334,18 +334,18 @@ a finite free one, over a terminal object.** The exterior algebra `E` is compare
 exterior algebra of `free ι` by the canonical isomorphism of exterior algebras, which is
 multiplicative, and `bijective_mulSection_algebras_free` applies to the latter. -/
 theorem bijective_mulSection_of_iso_free
-    {M : _root_.SheafOfModules.{u} (toRingCat K Osharp)}
-    {E : _root_.SheafOfModules.GradedAlgebra.{u, u} (toRingCat K Osharp)} {gen : M ⟶ E.piece 1}
-    (hE : IsExteriorAlgebra E gen)
-    (e : M ≅ _root_.SheafOfModules.free (R := toRingCat K Osharp) ι) {a b : ℕ}
+    {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Osharp)}
+    {E : SheafOfModules.GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Osharp)} {gen : M ⟶ E.piece 1}
+    (hE : SheafOfModules.GradedAlgebra.IsExteriorAlgebra E gen)
+    (e : M ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) ι) {a b : ℕ}
     (hab : a + b = Fintype.card ι) :
-    Function.Bijective (mulSection hT E (a : ℤ) (b : ℤ)) := by
-  let B := _root_.SheafOfModules.algebras K (_root_.SheafOfModules.free (R := toRingCat K Osharp) ι)
-  have hE' : IsExteriorAlgebra E (e.inv ≫ gen) := hE.comp_iso e.inv inferInstance
+    Function.Bijective (SheafOfModules.GradedAlgebra.mulSection hT E (a : ℤ) (b : ℤ)) := by
+  let B := algebras K (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat K Osharp) ι)
+  have hE' : SheafOfModules.GradedAlgebra.IsExteriorAlgebra E (e.inv ≫ gen) := hE.comp_iso e.inv inferInstance
   have hB := B.exterior_isExteriorAlgebra
-  rw [bijective_mulSection_iff_of_iso hT (hE'.pieceIso hB (a : ℤ)) (hE'.pieceIso hB (b : ℤ))
+  rw [SheafOfModules.GradedAlgebra.bijective_mulSection_iff_of_iso hT (hE'.pieceIso hB (a : ℤ)) (hE'.pieceIso hB (b : ℤ))
     (hE'.pieceIso hB ((a : ℤ) + (b : ℤ)))
-    (fun V x y => IsUniversal.pieceIso_mul hE' hB (a : ℤ) (b : ℤ) V x y)]
+    (fun V x y => SheafOfModules.GradedAlgebra.IsUniversal.pieceIso_mul hE' hB (a : ℤ) (b : ℤ) V x y)]
   exact bijective_mulSection_algebras_free K hT ι hab
 
 end Stacks.SheafOfModules.WedgeDuality
@@ -354,7 +354,7 @@ namespace Stacks.SheafOfModules.WedgeDuality
 
 /-! ### Over an object trivialising the sheaf of modules -/
 
-open CategoryTheory.Sheaf _root_.SheafOfModules.GradedAlgebra
+open _root_.CategoryTheory.Sheaf _root_.SheafOfModules.GradedAlgebra
 
 variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] {Osharp : Sheaf J CommRingCat.{u}}
@@ -372,13 +372,13 @@ theorem bijective_mulSection_over (U : C)
     [(J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify (J.over U) AddCommGrpCat.{u}]
-    {F : _root_.SheafOfModules.{u} (toRingCat J Osharp)}
-    {E : _root_.SheafOfModules.GradedAlgebra.{u, u} (toRingCat J Osharp)} {gen : F ⟶ E.piece 1}
-    (hE : IsExteriorAlgebra E gen) (ι : Type u) [LinearOrder ι] [Fintype ι]
-    (e : F.over U ≅ _root_.SheafOfModules.free (R := (toRingCat J Osharp).over U) ι) {a b : ℕ}
+    {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {E : SheafOfModules.GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)} {gen : F ⟶ E.piece 1}
+    (hE : SheafOfModules.GradedAlgebra.IsExteriorAlgebra E gen) (ι : Type u) [LinearOrder ι] [Fintype ι]
+    (e : F.over U ≅ _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over U) ι) {a b : ℕ}
     (hab : a + b = Fintype.card ι) :
-    Function.Bijective (mulSection (Over.isTerminalMkId U) (E.over U) (a : ℤ) (b : ℤ)) :=
-  bijective_mulSection_of_iso_free (J.over U) (Osharp := Osharp.over U) (Over.isTerminalMkId U) ι
+    Function.Bijective (SheafOfModules.GradedAlgebra.mulSection (CategoryTheory.Over.isTerminalMkId U) (E.over U) (a : ℤ) (b : ℤ)) :=
+  bijective_mulSection_of_iso_free (J.over U) (Osharp := Osharp.over U) (CategoryTheory.Over.isTerminalMkId U) ι
     (Stacks.SheafOfModules.SliceExterior.isExteriorAlgebra_over U F E gen hE) e hab
 
 end Stacks.SheafOfModules.WedgeDuality
@@ -389,7 +389,7 @@ namespace Stacks.SheafOfModules.WedgeDuality
 
 section Global
 
-open CategoryTheory.Sheaf _root_.SheafOfModules.GradedAlgebra _root_.AlgebraicGeometry
+open _root_.CategoryTheory.Sheaf _root_.SheafOfModules.GradedAlgebra _root_.AlgebraicGeometry
 
 -- The sections of `AlgebraicGeometry.RingedSite.internalHomSheaf` are modules over
 -- `Stacks.SheafOfModules.Tensor.ringSheaf O`, a `def` whose underlying presheaf is
@@ -403,16 +403,16 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 variable (J Osharp) in
 /-- The site `(C, J)` with the sheaf of commutative rings `O♯`, as a ringed site. -/
-abbrev toRingedSite : RingedSite.{u, u, u} := ⟨C, J, Osharp⟩
+abbrev toRingedSite : AlgebraicGeometry.RingedSite.{u, u, u} := ⟨C, J, Osharp⟩
 
-variable (E : _root_.SheafOfModules.GradedAlgebra.{u, u} (toRingCat J Osharp)) (i j : ℤ)
+variable (E : SheafOfModules.GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)) (i j : ℤ)
 
 /-- The section of `SheafHom(E_j, E_{i+j})` over `U` given by multiplication by a section `x` of
 `E_i` over `U`: on the slice site over `U` it is `y ↦ x|_V · y`. -/
 noncomputable def wedgeHomApp (U : C) (x : (E.piece i).val.obj (op U)) :
-    (RingedSite.internalHomSheaf (toRingedSite J Osharp) (E.piece j)
+    (AlgebraicGeometry.RingedSite.internalHomSheaf (toRingedSite J Osharp) (E.piece j)
       (E.piece (i + j))).val.obj (op U) :=
-  (mulSection (Over.isTerminalMkId U) (E.over U) i j x).val
+  (SheafOfModules.GradedAlgebra.mulSection (CategoryTheory.Over.isTerminalMkId U) (E.over U) i j x).val
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat] in
 /-- On sections over an object `V` of the slice over `U`, `wedgeHomApp E i j U x` is
@@ -439,7 +439,7 @@ theorem wedgeHomApp_add (U : C) (x x' : (E.piece i).val.obj (op U)) :
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat] in
 /-- `wedgeHomApp E i j U` is linear over the sections of the structure sheaf over `U`. -/
-theorem wedgeHomApp_smul (U : C) (r : (toRingCat J Osharp).obj.obj (op U))
+theorem wedgeHomApp_smul (U : C) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj (op U))
     (x : (E.piece i).val.obj (op U)) :
     letI := homModule (toRingedSite J Osharp).O.obj
       ((toRingedSite J Osharp).valOf (E.piece j))
@@ -449,10 +449,10 @@ theorem wedgeHomApp_smul (U : C) (r : (toRingCat J Osharp).obj.obj (op U))
     ((toRingedSite J Osharp).valOf (E.piece j)) ((toRingedSite J Osharp).valOf (E.piece (i + j))) U
   refine PresheafOfModules.hom_ext fun V => ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
   change (E.mul i j).app (op V.unop.left) ((E.piece i).val.map V.unop.hom.op (r • x)) y =
-    ((toRingCat J Osharp).obj.map V.unop.hom.op).hom r •
+    ((CategoryTheory.Sheaf.toRingCat J Osharp).obj.map V.unop.hom.op).hom r •
       (E.mul i j).app (op V.unop.left) ((E.piece i).val.map V.unop.hom.op x) y
   have h : (E.piece i).val.map V.unop.hom.op (r • x) =
-      ((toRingCat J Osharp).obj.map V.unop.hom.op).hom r • (E.piece i).val.map V.unop.hom.op x :=
+      ((CategoryTheory.Sheaf.toRingCat J Osharp).obj.map V.unop.hom.op).hom r • (E.piece i).val.map V.unop.hom.op x :=
     (E.piece i).val.map_smul _ r x
   exact (congrArg (fun z => (E.mul i j).app (op V.unop.left) z y) h).trans
     ((E.mul i j).map_smul_left _ _ _ y)
@@ -462,7 +462,7 @@ theorem wedgeHomApp_smul (U : C) (r : (toRingCat J Osharp).obj.obj (op U))
 `AlgebraicGeometry.RingedSite.internalHomSheaf`, the one the derived internal hom is built from. -/
 noncomputable def wedgeHom :
     E.piece i ⟶
-      RingedSite.internalHomSheaf (toRingedSite J Osharp) (E.piece j) (E.piece (i + j)) where
+      AlgebraicGeometry.RingedSite.internalHomSheaf (toRingedSite J Osharp) (E.piece j) (E.piece (i + j)) where
   val :=
     { app U :=
         letI := homModule (toRingedSite J Osharp).O.obj ((toRingedSite J Osharp).valOf (E.piece j))
@@ -485,7 +485,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat]
 over `U`. -/
 theorem wedgeHom_val_app (U : C) (x : (E.piece i).val.obj (op U)) :
     (wedgeHom E i j).val.app (op U) x =
-      (mulSection (Over.isTerminalMkId U) (E.over U) i j x).val :=
+      (SheafOfModules.GradedAlgebra.mulSection (CategoryTheory.Over.isTerminalMkId U) (E.over U) i j x).val :=
   rfl
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat] in
@@ -506,12 +506,12 @@ noncomputable def overMapFreeIso {X Y : C} (g : X ⟶ Y) (I : Type u)
     [(J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify (J.over Y) AddCommGrpCat.{u}]
     [(J.over Y).WEqualsLocallyBijective AddCommGrpCat.{u}] :
-    (_root_.SheafOfModules.overMap (toRingCat J Osharp) g).obj
-        (_root_.SheafOfModules.free (R := (toRingCat J Osharp).over Y) I) ≅
-      _root_.SheafOfModules.free (R := (toRingCat J Osharp).over X) I :=
-  haveI := Stacks.SheafOfModules.overMap_preservesColimits.{u, u, u, u} (toRingCat J Osharp) g
-  PreservesCoproduct.iso (_root_.SheafOfModules.overMap (toRingCat J Osharp) g)
-      (fun _ : I => _root_.SheafOfModules.unit ((toRingCat J Osharp).over Y)) ≪≫
+    (_root_.SheafOfModules.overMap (CategoryTheory.Sheaf.toRingCat J Osharp) g).obj
+        (_root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over Y) I) ≅
+      _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over X) I :=
+  haveI := Stacks.SheafOfModules.overMap_preservesColimits.{u, u, u, u} (CategoryTheory.Sheaf.toRingCat J Osharp) g
+  PreservesCoproduct.iso (_root_.SheafOfModules.overMap (CategoryTheory.Sheaf.toRingCat J Osharp) g)
+      (fun _ : I => _root_.SheafOfModules.unit ((CategoryTheory.Sheaf.toRingCat J Osharp).over Y)) ≪≫
     Sigma.mapIso fun _ => _root_.SheafOfModules.overMapUnitIso g
 
 /-- **For a sheaf of modules `F` locally free of rank `a + b`, the wedge pairing identifies `⋀ᵃ F`
@@ -523,9 +523,9 @@ sections over `W` the wedge pairing is the bijection `bijective_mulSection_over`
 theorem isIso_wedgeHom [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{u}]
-    {F : _root_.SheafOfModules.{u} (toRingCat J Osharp)} {gen : F ⟶ E.piece 1}
-    (hE : IsExteriorAlgebra E gen) (a b : ℕ)
-    [hF : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F (a + b)] :
+    {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)} {gen : F ⟶ E.piece 1}
+    (hE : SheafOfModules.GradedAlgebra.IsExteriorAlgebra E gen) (a b : ℕ)
+    [hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F (a + b)] :
     IsIso (wedgeHom E (a : ℤ) (b : ℤ)) := by
   classical
   obtain ⟨q, hq, hr⟩ := hF.exists_isFiniteLocallyFreeOfRankData
@@ -533,9 +533,9 @@ theorem isIso_wedgeHom [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRin
     fun k W g => ?_
   have : IsIso (q.generators k).π := hq.isIso k
   let I := (q.generators k).I
-  let eW : F.over W ≅ _root_.SheafOfModules.free (R := (toRingCat J Osharp).over W) I :=
-    ((_root_.SheafOfModules.overFunctorMap (toRingCat J Osharp) g).app F).symm ≪≫
-      (_root_.SheafOfModules.overMap (toRingCat J Osharp) g).mapIso
+  let eW : F.over W ≅ _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over W) I :=
+    ((_root_.SheafOfModules.overFunctorMap (CategoryTheory.Sheaf.toRingCat J Osharp) g).app F).symm ≪≫
+      (_root_.SheafOfModules.overMap (CategoryTheory.Sheaf.toRingCat J Osharp) g).mapIso
         (asIso (q.generators k).π).symm ≪≫ overMapFreeIso g I
   let _ : LinearOrder I := IsWellOrder.linearOrder WellOrderingRel
   let _ : Fintype I := Fintype.ofEquiv _ (hr k).some.symm
@@ -548,7 +548,7 @@ theorem isIso_wedgeHom [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRin
   rw [ConcreteCategory.isIso_iff_bijective]
   exact (show Function.Bijective ((fun φ : (E.over W).piece (b : ℤ) ⟶
       (E.over W).piece ((a : ℤ) + (b : ℤ)) => φ.val) ∘
-        mulSection (Over.isTerminalMkId W) (E.over W) (a : ℤ) (b : ℤ)) from hval.comp hb)
+        SheafOfModules.GradedAlgebra.mulSection (CategoryTheory.Over.isTerminalMkId W) (E.over W) (a : ℤ) (b : ℤ)) from hval.comp hb)
 
 end Global
 

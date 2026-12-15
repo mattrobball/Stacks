@@ -59,13 +59,15 @@ in Tag 0D9G.
 * [Stacks Project, Tag 0D9G](https://stacks.math.columbia.edu/tag/0D9G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Sites
 
 universe u v
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A functor applied to an identity, composed with a morphism and an identity, is that
 morphism. -/
@@ -466,3 +468,4 @@ theorem isCartesianDerived_iff_forall_isCartesianAbSheaf_homology'
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

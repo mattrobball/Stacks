@@ -139,7 +139,7 @@ end Arithmetic
 `𝒪_X(X_k)` is trivial, because the special fibre is cut out by the single global function
 determined by a uniformizer. -/
 theorem picardClass_specialFiberIdeal (S : RegularProperModelSituation.{u}) :
-    picardClass S.specialFiberIdeal = 0 := by
+    Divisors.picardClass S.specialFiberIdeal = 0 := by
   have e : invertibleSheaf' S.specialFiberIdeal ≅
       _root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf
         S.X.presheaf (structureIsSheaf S.X.toRingedSpace)) :=
@@ -162,7 +162,7 @@ variable (S : RegularProperModelSituation.{u}) {ι : Type*} (s : Finset ι)
 @[stacks 0C67 "O_X(D) has order dividing d in Pic(X), given a decomposition of X_k"]
 theorem zsmul_picardClass_reducedSpecialFibre
     (hdec : S.specialFiberIdeal = ∏ i ∈ s, C i ^ m i) :
-    ((s.gcd m : ℕ) : ℤ) • picardClass (reducedSpecialFibre s C m) = 0 := by
+    ((s.gcd m : ℕ) : ℤ) • Divisors.picardClass (reducedSpecialFibre s C m) = 0 := by
   have hD : reducedSpecialFibre s C m ^ s.gcd m = S.specialFiberIdeal :=
     (reducedSpecialFibre_pow_gcd s C m).trans hdec.symm
   refine Eq.trans (picardClass_pow (reducedSpecialFibre s C m) (s.gcd m)).symm ?_
@@ -184,7 +184,7 @@ theorem isInvertible_immersionConormalSheaf_reducedSpecialFibre :
 @[stacks 0C67 "the conormal class has order dividing d in Pic(D)"]
 theorem zsmul_picardClass_immersionConormalSheaf_reducedSpecialFibre
     (hdec : S.specialFiberIdeal = ∏ i ∈ s, C i ^ m i) :
-    ((s.gcd m : ℕ) : ℤ) • picardClass (reducedSpecialFibre s C m).subscheme.presheaf
+    ((s.gcd m : ℕ) : ℤ) • SheafOfModules.picardClass (reducedSpecialFibre s C m).subscheme.presheaf
         (structureIsSheaf (reducedSpecialFibre s C m).subscheme.toRingedSpace)
         (Stacks.Thickenings.immersionConormalSheaf (reducedSpecialFibre s C m).subschemeι)
         (isInvertible_immersionConormalSheaf (reducedSpecialFibre s C m)) = 0 := by
@@ -205,11 +205,11 @@ theorem reducedSpecialFibre_order_dvd_gcd
     (hC : ∀ i ∈ s, IsEffectiveCartierDivisor (C i))
     (hdec : S.specialFiberIdeal = ∏ i ∈ s, C i ^ m i) :
     IsEffectiveCartierDivisor (reducedSpecialFibre s C m) ∧
-      ((s.gcd m : ℕ) : ℤ) • picardClass (reducedSpecialFibre s C m) = 0 ∧
+      ((s.gcd m : ℕ) : ℤ) • Divisors.picardClass (reducedSpecialFibre s C m) = 0 ∧
       IsInvertible (reducedSpecialFibre s C m).subscheme.presheaf
         (structureIsSheaf (reducedSpecialFibre s C m).subscheme.toRingedSpace)
         (Stacks.Thickenings.immersionConormalSheaf (reducedSpecialFibre s C m).subschemeι) ∧
-      ((s.gcd m : ℕ) : ℤ) • picardClass (reducedSpecialFibre s C m).subscheme.presheaf
+      ((s.gcd m : ℕ) : ℤ) • SheafOfModules.picardClass (reducedSpecialFibre s C m).subscheme.presheaf
         (structureIsSheaf (reducedSpecialFibre s C m).subscheme.toRingedSpace)
         (Stacks.Thickenings.immersionConormalSheaf (reducedSpecialFibre s C m).subschemeι)
         (isInvertible_immersionConormalSheaf (reducedSpecialFibre s C m)) = 0 :=
@@ -222,7 +222,7 @@ theorem reducedSpecialFibre_order_dvd_gcd
 in `Pic(X)` has order dividing `d = gcd(mᵢ)`. -/
 theorem addOrderOf_picardClass_reducedSpecialFibre_dvd
     (hdec : S.specialFiberIdeal = ∏ i ∈ s, C i ^ m i) :
-    addOrderOf (picardClass (reducedSpecialFibre s C m)) ∣ s.gcd m := by
+    addOrderOf (Divisors.picardClass (reducedSpecialFibre s C m)) ∣ s.gcd m := by
   refine addOrderOf_dvd_iff_nsmul_eq_zero.2 ?_
   rw [← natCast_zsmul]
   exact zsmul_picardClass_reducedSpecialFibre S s C m hdec
@@ -231,7 +231,7 @@ theorem addOrderOf_picardClass_reducedSpecialFibre_dvd
 in `Pic(D)` has order dividing `d = gcd(mᵢ)`. -/
 theorem addOrderOf_picardClass_immersionConormalSheaf_reducedSpecialFibre_dvd
     (hdec : S.specialFiberIdeal = ∏ i ∈ s, C i ^ m i) :
-    addOrderOf (picardClass (reducedSpecialFibre s C m).subscheme.presheaf
+    addOrderOf (SheafOfModules.picardClass (reducedSpecialFibre s C m).subscheme.presheaf
         (structureIsSheaf (reducedSpecialFibre s C m).subscheme.toRingedSpace)
         (Stacks.Thickenings.immersionConormalSheaf (reducedSpecialFibre s C m).subschemeι)
         (isInvertible_immersionConormalSheaf (reducedSpecialFibre s C m))) ∣ s.gcd m := by

@@ -45,17 +45,19 @@ closed subschemes is finitely presented by
 * [Stacks Project, Tag 01TP](https://stacks.math.columbia.edu/tag/01TP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite intersection of closed subschemes of finite presentation is of finite
 presentation. -/
-private theorem finitePresentation_subscheme_finsetSup {S : Scheme.{u}}
+private theorem finitePresentation_subscheme_finsetSup {S : AlgebraicGeometry.Scheme.{u}}
     {ι : Type*} (J : ι → S.IdealSheafData) (a : Finset ι)
     (hJ : ∀ i ∈ a, FinitePresentation (J i).subschemeι) :
     FinitePresentation (a.sup J).subschemeι := by
@@ -72,18 +74,18 @@ private theorem finitePresentation_subscheme_finsetSup {S : Scheme.{u}}
 
 /-- The set of points of `X` above which the pullback of `F` to the base change along a closed
 immersion is flat is open. -/
-private theorem isOpen_forall_flatOverAt_above {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f]
+private theorem isOpen_forall_flatOverAt_above {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
     (I : S.IdealSheafData) :
-    IsOpen {x : X | ∀ y : (pullback f I.subschemeι : Scheme.{u}),
+    IsOpen {x : X | ∀ y : (Limits.pullback f I.subschemeι : AlgebraicGeometry.Scheme.{u}),
       pullback.fst f I.subschemeι y = x →
       AlgebraicGeometry.IsFlatOverAt (pullback.snd f I.subschemeι).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst f I.subschemeι)).obj F) y} := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f I.subschemeι)).obj F) y} := by
   classical
-  have hopen : IsOpen {y : (pullback f I.subschemeι : Scheme.{u}) |
+  have hopen : IsOpen {y : (Limits.pullback f I.subschemeι : AlgebraicGeometry.Scheme.{u}) |
       AlgebraicGeometry.IsFlatOverAt (pullback.snd f I.subschemeι).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst f I.subschemeι)).obj F) y} :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f I.subschemeι)).obj F) y} :=
     @AlgebraicGeometry.isOpen_setOf_isFlatOverAt_modulePullback _ _ _ _ _ _ _ _
       (IsPullback.of_hasPullback f I.subschemeι) F ‹F.IsQuasicoherent›
       ‹F.IsFinitePresentation› inferInstance
@@ -96,55 +98,55 @@ private theorem isOpen_forall_flatOverAt_above {X S : Scheme.{u}}
 /-- The canonical morphism from the spectrum of the stalk at the closed point of the spectrum of
 a local ring is an isomorphism. -/
 private theorem isIso_fromSpecStalk_closedPoint (R : CommRingCat.{u}) [IsLocalRing R] :
-    IsIso ((Spec R).fromSpecStalk (IsLocalRing.closedPoint R)) := by
-  rw [← Spec_stalkClosedPointIso R]
+    IsIso ((AlgebraicGeometry.Spec R).fromSpecStalk (IsLocalRing.closedPoint R)) := by
+  rw [← AlgebraicGeometry.Spec_stalkClosedPointIso R]
   infer_instance
 
 /-- A nonempty closed subscheme of the spectrum of a local ring has a point over the closed
 point at which the canonical morphism from the spectrum of the local ring is an
 isomorphism. -/
 private theorem exists_closedPoint_iso_stalk {A : Type u} [CommRing A] [IsLocalRing A]
-    {T : Scheme.{u}} (i : T ⟶ Spec (.of A)) [IsClosedImmersion i] [Nonempty T] :
+    {T : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsClosedImmersion i] [Nonempty T] :
     ∃ t : T, i t = IsLocalRing.closedPoint A ∧ IsIso (T.fromSpecStalk t) := by
-  have : IsAffine T := isAffine_of_isAffineHom i
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.isAffine_of_isAffineHom i
   have : Nonempty (⊤ : T.Opens) := ⟨⟨Classical.choice inferInstance, trivial⟩⟩
-  let φ : CommRingCat.of A ⟶ Γ(T, ⊤) := (Scheme.ΓSpecIso (.of A)).inv ≫ i.appTop
+  let φ : CommRingCat.of A ⟶ Γ(T, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ i.appTop
   have hφ : Function.Surjective φ :=
-    (i.app_surjective ⊤ (isAffineOpen_top _)).comp
-      (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective
+    (i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top _)).comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective
   have : IsLocalRing Γ(T, ⊤) := IsLocalRing.of_surjective' φ.hom hφ
   have : IsLocalHom φ.hom := IsLocalHom.of_surjective φ.hom hφ
-  let p : Spec Γ(T, ⊤) := IsLocalRing.closedPoint Γ(T, ⊤)
+  let p : AlgebraicGeometry.Spec Γ(T, ⊤) := IsLocalRing.closedPoint Γ(T, ⊤)
   let t : T := T.isoSpec.inv p
   refine ⟨t, ?_, ?_⟩
   · change (T.isoSpec.inv ≫ i) p = _
-    rw [← Scheme.isoSpec_inv_naturality, Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
+    rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, AlgebraicGeometry.Scheme.isoSpec_Spec_inv, ← AlgebraicGeometry.Spec.map_comp]
     exact AlgebraicGeometry.Spec_closedPoint (f := φ)
   · have := isIso_fromSpecStalk_closedPoint Γ(T, ⊤)
-    have : IsIso (Spec.map (T.isoSpec.inv.stalkMap p) ≫ T.fromSpecStalk t) := by
-      rw [Scheme.SpecMap_stalkMap_fromSpecStalk T.isoSpec.inv (x := p)]
+    have : IsIso (AlgebraicGeometry.Spec.map (T.isoSpec.inv.stalkMap p) ≫ T.fromSpecStalk t) := by
+      rw [AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk T.isoSpec.inv (x := p)]
       infer_instance
-    exact IsIso.of_isIso_comp_left (Spec.map (T.isoSpec.inv.stalkMap p)) _
+    exact IsIso.of_isIso_comp_left (AlgebraicGeometry.Spec.map (T.isoSpec.inv.stalkMap p)) _
 
 /-- If `Spec O_{Z, t} ⟶ S` factors through a closed subscheme `I` for every point `t` of a
 closed subscheme `J` over the closed point, then `I` contains `J`. -/
 private theorem le_of_pointed_stalk_factors {A : Type u} [CommRing A] [IsLocalRing A]
-    (I J : (Spec (.of A)).IdealSheafData)
+    (I J : (AlgebraicGeometry.Spec (.of A)).IdealSheafData)
     (H : ∀ t : J.subscheme, J.subschemeι t = IsLocalRing.closedPoint A →
-      ∃ h : Spec (J.subscheme.presheaf.stalk t) ⟶ I.subscheme,
+      ∃ h : AlgebraicGeometry.Spec (J.subscheme.presheaf.stalk t) ⟶ I.subscheme,
         h ≫ I.subschemeι = J.subscheme.fromSpecStalk t ≫ J.subschemeι) : I ≤ J := by
   cases isEmpty_or_nonempty J.subscheme with
   | inl h =>
     have : J = ⊤ := by
-      rw [← Scheme.IdealSheafData.support_eq_bot_iff]
+      rw [← AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff]
       exact SetLike.coe_injective <| J.range_subschemeι.symm.trans (Set.range_eq_empty_iff.mpr h)
     simp [this]
   | inr h =>
     obtain ⟨t, ht, h_iso⟩ := exists_closedPoint_iso_stalk J.subschemeι
     obtain ⟨a, ha⟩ := H t ht
-    have hle := Scheme.Hom.le_ker_comp a I.subschemeι
-    rwa [Scheme.IdealSheafData.ker_subschemeι, ha,
-      Scheme.Hom.ker_comp_of_isIso, Scheme.IdealSheafData.ker_subschemeι] at hle
+    have hle := AlgebraicGeometry.Scheme.Hom.le_ker_comp a I.subschemeι
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, ha,
+      AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] at hle
 
 /-- **Stacks Project, Tag 05PI.** When the morphism and the module are in addition locally of
 finite presentation and the chosen subset of the closed fibre is closed and quasi-compact, the
@@ -153,50 +155,50 @@ of finite presentation. -/
 @[stacks 05PI "finite-presentation refinement"]
 theorem exists_finitePresentation_closedSubscheme_flatOverAt_iff_factors
     (A : Type u) [CommRing A] [HenselianLocalRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    [LocallyOfFinitePresentation f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
     [F.IsFinitePresentation]
     (E : Set (f.fiber (IsLocalRing.closedPoint A)))
     (_ : IsClosed E) (hEcompact : IsCompact E) :
-    ∃ I : (Spec (.of A)).IdealSheafData,
+    ∃ I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData,
       FinitePresentation I.subschemeι ∧
-      ∀ (T : Scheme.{u}) (g : T ⟶ Spec (.of A)) (t : T)
+      ∀ (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ AlgebraicGeometry.Spec (.of A)) (t : T)
         (_ : g t = IsLocalRing.closedPoint A),
-        (∀ y : (pullback f g : Scheme.{u}),
+        (∀ y : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}),
           (pullback.snd f g) y = t →
           (pullback.fst f g) y ∈
             (f.fiberι (IsLocalRing.closedPoint A)) '' E →
           AlgebraicGeometry.IsFlatOverAt (pullback.snd f g).toLRSHom.toShHom
-            ((Scheme.Modules.pullback (pullback.fst f g)).obj F) y) ↔
-        ∃ h : Spec (T.presheaf.stalk t) ⟶ I.subscheme,
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) y) ↔
+        ∃ h : AlgebraicGeometry.Spec (T.presheaf.stalk t) ⟶ I.subscheme,
           h ≫ I.subschemeι = T.fromSpecStalk t ≫ g := by
   classical
-  let s : Spec (.of A) := IsLocalRing.closedPoint A
+  let s : AlgebraicGeometry.Spec (.of A) := IsLocalRing.closedPoint A
   have := isIso_fromSpecStalk_closedPoint (.of A)
-  have : HenselianLocalRing ((Spec (.of A)).presheaf.stalk s) :=
+  have : HenselianLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s) :=
     henselianLocalRing_stalk_closedPoint A
   have hfp (x : X) : FinitePresentationAt f x := by
     let V : X.affineOpens :=
       ⟨(X.affineCover.f (X.affineCover.idx x)).opensRange,
-        isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x))⟩
-    exact ⟨⟨⊤, isAffineOpen_top _⟩, V, X.affineCover.covers x, by simp,
-      f.finitePresentation_appLE (isAffineOpen_top _) V.property _⟩
+        AlgebraicGeometry.isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x))⟩
+    exact ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, V, X.affineCover.covers x, by simp,
+      f.finitePresentation_appLE (AlgebraicGeometry.isAffineOpen_top _) V.property _⟩
   have H (z : E) :=
     exists_finitePresentation_closedSubscheme_flatOverAt_iff_factorStalk
-      f F (f.fiberι s z) s (f.apply_fiberι s z) (hfp _)
+      f F (f.fiberι s z) s ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s z)) (hfp _)
       (@Stacks.SheafOfModules.finitePresentation_stalk _ F ‹F.IsFinitePresentation› _)
   choose J hJfp hJ using H
-  let U (z : E) : Set X := {w | ∀ y : (pullback f (J z).subschemeι : Scheme.{u}),
+  let U (z : E) : Set X := {w | ∀ y : (Limits.pullback f (J z).subschemeι : AlgebraicGeometry.Scheme.{u}),
     pullback.fst f (J z).subschemeι y = w →
     AlgebraicGeometry.IsFlatOverAt (pullback.snd f (J z).subschemeι).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f (J z).subschemeι)).obj F) y}
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (J z).subschemeι)).obj F) y}
   have hUopen (z : E) : IsOpen (U z) := isOpen_forall_flatOverAt_above f F (J z)
   have hzU (z : E) : f.fiberι s z ∈ U z := by
     intro y hy
     have ht : (J z).subschemeι (pullback.snd f (J z).subschemeι y) = s := by
-      rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply, hy]
-      exact f.apply_fiberι s z
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply, hy]
+      exact (AlgebraicGeometry.Scheme.Hom.apply_fiberι f s z)
     exact (hJ z (J z).subschemeι _ ht).mpr
       ⟨(J z).subscheme.fromSpecStalk _, rfl⟩ y rfl hy
   have hle (z w : E) (hw : f.fiberι s w ∈ U z) : J w ≤ J z :=
@@ -220,3 +222,4 @@ theorem exists_finitePresentation_closedSubscheme_flatOverAt_iff_factors
 end AlgebraicGeometry
 
 end
+end Stacks

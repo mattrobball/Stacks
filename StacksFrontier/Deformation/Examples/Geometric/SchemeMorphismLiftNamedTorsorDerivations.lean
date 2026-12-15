@@ -100,9 +100,10 @@ inside one spelling. No bridge is needed and none is introduced.
 * [Stacks Project, Tag 0CK1](https://stacks.math.columbia.edu/tag/0CK1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (SDerivation)
 open Stacks.Thickenings (immersionConormalSheaf)
@@ -284,3 +285,4 @@ end NamedTorsor
 end Deformation.Examples
 
 end
+end Stacks

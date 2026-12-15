@@ -35,6 +35,7 @@ defines a surjection `(R ⧸ J)ᵏ → (R ⧸ J)ᵐ`, split by `C`, and the rank
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Koszul
@@ -84,3 +85,4 @@ theorem length_le_of_span_eq {m k : ℕ} (f : Fin m → R) (g : Fin k → R)
     ⟨C'.mulVec z, by simp [Matrix.mulVec_mulVec, hBC']⟩
 
 end Koszul
+end Stacks

@@ -82,7 +82,7 @@ universe u v r m t w i
 
 /-- Flatness of morphisms of schemes, named as a `MorphismProperty` so that the stability
 instances of its precoverage can be located by instance search. -/
-private abbrev AlgebraicGeometry.flatProperty : MorphismProperty Scheme.{u} :=
+private abbrev _root_.Stacks.AlgebraicGeometry.flatProperty : MorphismProperty Scheme.{u} :=
   @AlgebraicGeometry.Flat
 
 namespace AlgebraicGeometry.Scheme
@@ -91,12 +91,12 @@ namespace AlgebraicGeometry.Scheme
 functions.**  The product map on global functions is flat because each component is, and it is
 surjective on primes because the covering is surjective on points. -/
 @[sga "3 VIB 11.9.1" "partial"]
-theorem faithfullyFlat_pi_appTop {U : Scheme.{u}} [IsAffine U]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop {U : Scheme.{u}} [IsAffine U]
     {I : Type v} [Finite I] (V : I → Scheme.{u}) [∀ i, IsAffine (V i)]
     (f : ∀ i, V i ⟶ U) [∀ i, Flat (f i)]
     (hcover : ∀ x : U, ∃ i, ∃ y : V i, f i y = x) :
     (RingHom.pi (fun i => (f i).appTop.hom)).FaithfullyFlat := by
-  apply RingHom.FaithfullyFlat.pi _ (fun i => (f i).flat_appTop)
+  apply Stacks.RingHom.FaithfullyFlat.pi _ (fun i => (f i).flat_appTop)
   intro p
   obtain ⟨i, y, hy⟩ := hcover (U.isoSpec.inv p)
   refine ⟨i, (V i).isoSpec.hom y, ?_⟩

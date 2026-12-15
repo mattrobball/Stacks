@@ -54,9 +54,10 @@ through it and `change` is what is needed.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor CategoryTheory.Bicategory
+open _root_.CategoryTheory Functor CategoryTheory.Bicategory
 
 universe u
 
@@ -130,7 +131,7 @@ theorem componentCatMapComp_assoc {k l m n : SimplexCategory}
           (canonicalCompositionComparison S ψ φ).inv.app
               ((S.transitionMorphism χ).inverseImage.obj (ULift.down X)) ≫
             (canonicalCompositionComparison S χ (ψ ≫ φ)).inv.app (ULift.down X) = _
-  rw [Category.id_comp, hlaw, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, Functor.map_id,
+  rw [Category.id_comp, hlaw, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
     Category.id_comp, Iso.hom_inv_id_app_assoc]
   simp only [inverseImageCongr, eqToIso.hom, eqToHom_app, Cat.eqToHom_app]
   exact (eqToHom_down _).symm
@@ -196,3 +197,4 @@ theorem componentPseudofunctor_compositionComparison_isCanonical {l m n : Simple
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

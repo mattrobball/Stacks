@@ -26,9 +26,10 @@ the computation of the kernel map of a morphism of deformations in the proof of 
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
@@ -55,13 +56,13 @@ theorem ringOneHom_comp_map_comp_inclSheafSets_eq_of_incl (P : AlgebraExtension 
     (h : ∀ U : Cᵒᵖ, P.incl (w.val.app U
         (1 : ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O).obj.obj U)) =
       ι.val.app U (w'.val.app U (1 : R.obj.obj U))) :
-    ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+    CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           w ≫ P.inclSheafSets =
-      ringOneHom R ≫ (moduleSheafFunctor ((sheafCompose J
+      CategoryTheory.Sheaf.ringOneHom R ≫ (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J
         (forget₂ CommRingCat.{u} RingCat.{u})).obj P.extension)).map
           ((SheafOfModules.restrictScalars φ).map w' ≫ ι) :=
-  hom_ext_sections fun U _ => h U
+  CategoryTheory.Sheaf.hom_ext_sections fun U _ => h U
 
 
 /-- **A global section of the kernel read in the middle term, sectionwise**: the image in the
@@ -70,15 +71,15 @@ of the value of `w` at `1` is the value of `z`, over every object. -/
 theorem ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall (P : AlgebraExtension a M)
     (w : SheafOfModules.unit ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ⟶ M)
     (z : ⊤_ Sheaf J (Type u) ⟶
-      Sheaf.ringSheaf ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj P.extension))
-    (h : ∀ (U : Cᵒᵖ) (p : (sectionsFunctor J U).obj (⊤_ Sheaf J (Type u))),
+      CategoryTheory.Sheaf.ringSheaf ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj P.extension))
+    (h : ∀ (U : Cᵒᵖ) (p : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (⊤_ Sheaf J (Type u))),
       P.incl (w.val.app U
         (1 : ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O).obj.obj U)) =
-        (sectionsFunctor J U).map z p) :
-    ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+        (CategoryTheory.Sheaf.sectionsFunctor J U).map z p) :
+    CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           w ≫ P.inclSheafSets = z :=
-  hom_ext_sections fun U p => h U p
+  CategoryTheory.Sheaf.hom_ext_sections fun U p => h U p
 
 
 /-- `Deformation.AlgebraExtension.ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall`, with the
@@ -87,42 +88,43 @@ theorem ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall_commRing
     [J.HasSheafCompose (forget CommRingCat.{u})] (P : AlgebraExtension a M)
     (w : SheafOfModules.unit ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ⟶ M)
     (z : ⊤_ Sheaf J (Type u) ⟶ (sheafCompose J (forget CommRingCat.{u})).obj P.extension)
-    (h : ∀ (U : Cᵒᵖ) (p : (sectionsFunctor J U).obj (⊤_ Sheaf J (Type u))),
+    (h : ∀ (U : Cᵒᵖ) (p : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (⊤_ Sheaf J (Type u))),
       P.incl (w.val.app U
         (1 : ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O).obj.obj U)) =
-        (sectionsFunctor J U).map z p) :
-    ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+        (CategoryTheory.Sheaf.sectionsFunctor J U).map z p) :
+    CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           w ≫ P.inclSheafSets = z :=
-  hom_ext_sections fun U p => h U p
+  CategoryTheory.Sheaf.hom_ext_sections fun U p => h U p
 
 /-- The converse reading: if the image in the middle term of a global section `w` of the kernel
 is `z`, the inclusion of the value of `w` at `1` is the value of `z`, over every object. -/
 theorem incl_eq_of_ringOneHom_comp_map_comp_inclSheafSets_eq (P : AlgebraExtension a M)
     (w : SheafOfModules.unit ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ⟶ M)
     (z : ⊤_ Sheaf J (Type u) ⟶
-      Sheaf.ringSheaf ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj P.extension))
-    (h : ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+      CategoryTheory.Sheaf.ringSheaf ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj P.extension))
+    (h : CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           w ≫ P.inclSheafSets = z)
-    (U : Cᵒᵖ) (p : (sectionsFunctor J U).obj (⊤_ Sheaf J (Type u))) :
+    (U : Cᵒᵖ) (p : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (⊤_ Sheaf J (Type u))) :
     P.incl (w.val.app U
         (1 : ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O).obj.obj U)) =
-      (sectionsFunctor J U).map z p :=
-  sectionsFunctor_map_congr h U p
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map z p :=
+  CategoryTheory.Sheaf.sectionsFunctor_map_congr h U p
 
 end Deformation.AlgebraExtension
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) y₀ hy₀)
   (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
 
@@ -194,11 +196,11 @@ theorem
     ringOneHom_comp_map_baseRingTensorSection_comp_deformationTensorAlgebraExtension_inclSheafSets
     {Y : AlgebraicSpaces B S hS} (g : deformationSpace B S hS x ⟶ Y)
     (a : deformationBaseKernel B S hS x hsq) :
-    ringOneHom ((sheafCompose (SmallEtale.topology B S hS
+    CategoryTheory.Sheaf.ringOneHom ((sheafCompose (SmallEtale.topology B S hS
           (deformationThickening B S hS x hsq).val.toFunctor)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
           (smallEtaleRingedTopos B S hS (deformationFibreSpace B S hS x hsq)).O) ≫
-        (moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS
           (deformationThickening B S hS x hsq).val.toFunctor)
           (forget₂ CommRingCat.{u} RingCat.{u})).obj
             (smallEtaleRingedTopos B S hS (deformationFibreSpace B S hS x hsq)).O)).map
@@ -206,11 +208,11 @@ theorem
             (baseRingHomOfMap (deformationFibreBaseProjection B S hS x hsq))
             (deformationBaseKernel B S hS x hsq) a) ≫
         (deformationTensorAlgebraExtension B S hS x hsq g).inclSheafSets =
-      (thickeningToposHom B S hS (deformationThickening B S hS x hsq)).inverseImage.globalSectionMap
-        (ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
-          (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
+      (CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS (deformationThickening B S hS x hsq)).inverseImage
+        (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
             (unitModuleMul B S hS (deformationSpace B S hS x)
-              (globalFunctionsOfMap (deformationStructureMap B S hS x) a.val))) := by
+              (globalFunctionsOfMap (deformationStructureMap B S hS x) a.val)))) := by
   have hc := ringOneHom_comp_map_conormalInverseImageι_modulePullbackGlobalSection B S hS
     (deformationThickening B S hS x hsq)
     (isFirstOrderThickening_deformationThickening B S hS x hsq)
@@ -232,9 +234,9 @@ theorem
   have hm := congrArg (fun m : SheafOfModules.unit (structureRingSheaf B S hS
       (deformationSpace B S hS x)) ⟶ SheafOfModules.unit (structureRingSheaf B S hS
       (deformationSpace B S hS x)) =>
-    (thickeningToposHom B S hS (deformationThickening B S hS x hsq)).inverseImage.globalSectionMap
-      (ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map m)) hs'
+    (CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS (deformationThickening B S hS x hsq)).inverseImage
+      (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map m))) hs'
   refine Eq.trans ?_ (hc.trans hm)
   exact Deformation.AlgebraExtension.ringOneHom_comp_map_comp_inclSheafSets_eq_of_incl
     (deformationTensorAlgebraExtension B S hS x hsq g)
@@ -284,7 +286,7 @@ read in `Γ(Spec A)`, through `(e ≫ i)⁻¹𝒪_{X'} ≅ (i⁻¹𝒪_{X'})|_{X
 theorem incl_baseRingTensorSection_comp_deformationTensorLinearIdealIso_inv
     (v : RingHom.squareZeroKer (residueMap x.algebra) (residueMap_surjective' x.algebra) hsq)
     (V : (SmallEtale B S hS y₀.obj.obj.left.obj)ᵒᵖ)
-    (p : (sectionsFunctor _ V).obj
+    (p : (CategoryTheory.Sheaf.sectionsFunctor _ V).obj
       (⊤_ Sheaf (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (Type u))) :
     (deformationTensorBaseExtension B S hS hsq r hr).incl
         ((baseRingTensorSection B S hS y₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hy₀))
@@ -292,20 +294,20 @@ theorem incl_baseRingTensorSection_comp_deformationTensorLinearIdealIso_inv
               hsq) v ≫
             (deformationTensorLinearIdealIso B S hS x hsq).inv).val.app V
           (1 : (structureRingSheaf B S hS y₀.obj.obj.left).obj.obj V)) =
-      (sectionsFunctor _ V).map
-        ((smallEtaleSetRestriction B S hS (deformationThickeningIso B S hS x hsq).hom
-          (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))).globalSectionMap
-          ((smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS (deformationSpace B S hS x)
-              (deformationThickening B S hS x hsq))).toToposHom.inverseImage.globalSectionMap
-            (ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
-              (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
+      (CategoryTheory.Sheaf.sectionsFunctor _ V).map
+        ((CategoryTheory.Functor.globalSectionMap (smallEtaleSetRestriction B S hS (deformationThickeningIso B S hS x hsq).hom
+          (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq)))
+          ((CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS (deformationSpace B S hS x)
+              (deformationThickening B S hS x hsq))).toToposHom.inverseImage
+            (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
+              (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
                 (unitModuleMul B S hS (deformationSpace B S hS x)
                   (globalFunctionsOfMap (deformationStructureMap B S hS x)
                     ((RingHom.squareZeroKerRingEquivIso _ _ (deformationAlgebraEquiv B S hS x)
                       (baseResidueFieldEquiv B S hS hy₀) (deformationBaseImmersion_Γ_comp B S hS x)
                       (deformationBaseImmersion_Γ_surjective B S hS x)
                       (deformationBaseImmersion_Γ_ker_sq B S hS x hsq)
-                      (residueMap_surjective' x.algebra) hsq).inv.hom v).val))))) p := by
+                      (residueMap_surjective' x.algebra) hsq).inv.hom v).val))))))) p := by
   have hL := baseRingTensorSection_deformationTensorLinearIdealIso_inv B S hS x hsq v
   have hZ :=
     ringOneHom_comp_map_baseRingTensorSection_comp_deformationTensorAlgebraExtension_inclSheafSets
@@ -318,17 +320,17 @@ theorem incl_baseRingTensorSection_comp_deformationTensorLinearIdealIso_inv
   refine Eq.trans ?_ (sectionsFunctor_map_globalSectionMap_smallEtaleSetRestriction B S hS
     (deformationThickeningIso B S hS x hsq).hom
     (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))
-    ((smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS (deformationSpace B S hS x)
-              (deformationThickening B S hS x hsq))).toToposHom.inverseImage.globalSectionMap
-            (ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
-              (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
+    ((CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS (deformationSpace B S hS x)
+              (deformationThickening B S hS x hsq))).toToposHom.inverseImage
+            (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
+              (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
                 (unitModuleMul B S hS (deformationSpace B S hS x)
                   (globalFunctionsOfMap (deformationStructureMap B S hS x)
                     ((RingHom.squareZeroKerRingEquivIso _ _ (deformationAlgebraEquiv B S hS x)
                       (baseResidueFieldEquiv B S hS hy₀) (deformationBaseImmersion_Γ_comp B S hS x)
                       (deformationBaseImmersion_Γ_surjective B S hS x)
                       (deformationBaseImmersion_Γ_ker_sq B S hS x hsq)
-                      (residueMap_surjective' x.algebra) hsq).inv.hom v).val)))) V p).symm
+                      (residueMap_surjective' x.algebra) hsq).inv.hom v).val))))) V p).symm
   refine Eq.trans ?_
     (Deformation.AlgebraExtension.incl_eq_of_ringOneHom_comp_map_comp_inclSheafSets_eq _ _ _ hZ _ _)
   have hv := congrArg (fun m => m.val.app V
@@ -348,3 +350,4 @@ theorem incl_baseRingTensorSection_comp_deformationTensorLinearIdealIso_inv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

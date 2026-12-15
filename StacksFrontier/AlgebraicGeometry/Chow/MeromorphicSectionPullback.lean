@@ -256,11 +256,11 @@ end At
 
 /-- **A dominant morphism of integral schemes takes the generic point to the generic point.**
 This is clause (2) of Stacks 0CC1, `AlgebraicGeometry.tfae_isDominant_of_isIntegral`. -/
-theorem base_genericPoint_of_isDominant (p : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
+theorem base_genericPoint_of_isDominant (p : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [IsDominant p] : p.base (genericPoint X) = genericPoint Y :=
-  ((tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
+  ((AlgebraicGeometry.tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
 
-variable [IsIntegral X] [IsIntegral Y]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
 
 /-- **The pullback of a meromorphic section.** In the generic-stalk model a meromorphic section
 of `L` is an element of the stalk `L_{η_Y}`; along a dominant morphism `p : X ⟶ Y` of integral
@@ -287,7 +287,7 @@ the generic point transported along `p(η_X) = η_Y`. -/
 theorem genericStalkPullback_smul (p : X ⟶ Y) [IsDominant p] (L : Y.Modules)
     (r : Y.functionField) (s : L.presheaf.stalk (genericPoint Y)) :
     genericStalkPullback p L (r • s) =
-      dominantFunctionFieldMap p r • genericStalkPullback p L s :=
+      AlgebraicGeometry.dominantFunctionFieldMap p r • genericStalkPullback p L s :=
   pullbackStalkAt_smul p L (genericPoint X) (base_genericPoint_of_isDominant p) r s
 
 /-- **The pullback of a meromorphic section carries a stalk basis to a stalk basis.** -/
@@ -325,7 +325,7 @@ theorem IsCoordinateAt.pullback {p : X ⟶ Y} [IsDominant p] {L : Y.Modules} {x 
     {s : L.presheaf.stalk (genericPoint Y)} {a : Y.functionField}
     (ha : IsCoordinateAt L (p.base x) s a) :
     IsCoordinateAt ((Scheme.Modules.pullback p).obj L) x (genericStalkPullback p L s)
-      (dominantFunctionFieldMap p a) := by
+      (AlgebraicGeometry.dominantFunctionFieldMap p a) := by
   obtain ⟨m, hm, hsa⟩ := ha
   refine ⟨pullbackStalk p L x m, hm.pullbackStalk, ?_⟩
   rw [hsa, genericStalkPullback_smul, toGenericStalk_pullbackStalk]

@@ -7,6 +7,7 @@ public import StacksFrontier.CategoryTheory.Functor.Derived.Absolute
 public import StacksCore.Tactic.StacksAttribute
 
 /- Keep the admissible-sequence convention previously supplied by the global instance. -/
+namespace Stacks
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 /-! # Precomposition by a quasi-isomorphism is an isomorphism of derived Hom functors
@@ -66,7 +67,7 @@ conjugated by the unit, after which only isomorphisms separate the two.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -151,16 +152,16 @@ theorem derivedPrecomp_isIso
     exists_quasiIso_rightOrthogonal_acyclic_of_propertyI_resolutions B
       (exists_propertyI_resolution B)
   -- The localization functor is bijective on the morphisms into a right-orthogonal object.
-  have hbij : ∀ {I : HomotopyCategory B}, (acyclic' B).rightOrthogonal I →
-      ∀ Y : HomotopyCategory B, Function.Bijective ((quasiIsomorphisms' B).Q.map :
+  have hbij : ∀ {I : Stacks.DifferentialGradedModule.HomotopyCategory B}, (acyclic' B).rightOrthogonal I →
+      ∀ Y : Stacks.DifferentialGradedModule.HomotopyCategory B, Function.Bijective ((quasiIsomorphisms' B).Q.map :
         (Y ⟶ I) → ((quasiIsomorphisms' B).Q.obj Y ⟶ (quasiIsomorphisms' B).Q.obj I)) := by
     intro I hI Y
     have : (quasiIsomorphisms' B).Q.IsLocalization (acyclic' B).trW := by
       rw [acyclic_trW_eq_quasiIsomorphisms']; infer_instance
     exact ObjectProperty.rightOrthogonal.map_bijective_of_isTriangulated hI
       (quasiIsomorphisms' B).Q Y
-  have hcores : ∀ X : HomotopyCategory B, ∃ (I : HomotopyCategory B) (s : X ⟶ I),
-      quasiIsomorphisms' B s ∧ ∀ Y : HomotopyCategory B,
+  have hcores : ∀ X : Stacks.DifferentialGradedModule.HomotopyCategory B, ∃ (I : Stacks.DifferentialGradedModule.HomotopyCategory B) (s : X ⟶ I),
+      quasiIsomorphisms' B s ∧ ∀ Y : Stacks.DifferentialGradedModule.HomotopyCategory B,
         Function.Bijective ((quasiIsomorphisms' B).Q.map :
           (Y ⟶ I) → ((quasiIsomorphisms' B).Q.obj Y ⟶ (quasiIsomorphisms' B).Q.obj I)) := by
     intro X
@@ -175,11 +176,11 @@ theorem derivedPrecomp_isIso
       IsIso (D.comparison.app ((toHomotopyCategory B).obj I)) := by
     intro X D I hI
     have := D.isRightDerived
-    have := Functor.hasPointwiseRightDerivedFunctor_of_coresolutions (quasiIsomorphisms' B)
+    have := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_coresolutions (quasiIsomorphisms' B)
       (homToDerivedCategory A B X.rightModule X.leftAction) hcores
-    exact (Functor.LeftExtension.mk D.functor D.comparison).isIso_hom_app_of_bijective
+    exact (CategoryTheory.Functor.LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk D.functor D.comparison)
       (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor D.functor
-        D.comparison (quasiIsomorphisms' B) _) (hbij hI)
+        D.comparison (quasiIsomorphisms' B) _) (hbij hI))
   -- The transformation is invertible at the image of a right-orthogonal module.
   have hcore : ∀ I : DifferentialGradedModule B,
       (acyclic' B).rightOrthogonal ((toHomotopyCategory B).obj I) →
@@ -213,3 +214,4 @@ theorem derivedPrecomp_isIso
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

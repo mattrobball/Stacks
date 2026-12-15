@@ -103,11 +103,12 @@ becomes a unit in the dual numbers, since its image has invertible first compone
 
 * [Stacks Project, Tag 07XR](https://stacks.math.columbia.edu/tag/07XR)
 -/
+namespace Stacks
 @[expose] public section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory MvPolynomial
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.MvPolynomial
 
 noncomputable section
 
@@ -161,7 +162,7 @@ public theorem isAdmissible_of_ringHom {A A' : Type v} [CommRing A] [CommRing A'
 
 /-! ### Affine objects of the category -/
 
-variable (B : BigFppfSite.{u})
+variable (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
 
 /-- The unit of the global-sections adjunction at a ring is the inverse of the canonical
@@ -207,7 +208,7 @@ public theorem isArtinAxiomsObject_siteObject {A : Type u} [CommRing A]
     (hA : B.Contains (Spec (.of A)))
     (τ : Spec (.of A) ⟶ Spec (.of (MvPolynomial (Fin 2) k)))
     (h : @IsAdmissible k _ A _ (specAlgebra τ)) :
-    IsArtinAxiomsObject k B hS (siteObject B _ hS hA τ) := by
+    IsArtinAxiomsObject k B hS (AlgebraicGeometry.siteObject B _ hS hA τ) := by
   refine ⟨affineOpenCoverOfSpec A, fun i => ?_⟩
   refine isAdmissible_of_ringHom (specAlgebra τ) _ (Scheme.ΓSpecIso (.of A)).inv.hom ?_ h
   intro r
@@ -224,9 +225,9 @@ spectrum is a single point, so the member of the affine covering containing that
 whole spectrum. -/
 public theorem isAdmissible_of_isArtinAxiomsObject {A : Type u} [CommRing A]
     [IsArtinianRing A] [IsLocalRing A]
-    (T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
     (hT : IsArtinAxiomsObject k B hS T)
-    (e : (BigFppfOver.toScheme B _ hS).obj T ≅ Spec (.of A))
+    (e : (AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T ≅ Spec (.of A))
     (τ : Spec (.of A) ⟶ Spec (.of (MvPolynomial (Fin 2) k)))
     (hτ : B.inclusion.map T.hom = e.hom ≫ τ) :
     @IsAdmissible k _ A _ (specAlgebra τ) := by
@@ -281,7 +282,7 @@ public instance : IsClosedImmersion (sliceImmersion k) :=
 public theorem contains_spec_sliceRing
     (hS' : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :
     B.Contains (Spec (.of (sliceRing k))) :=
-  Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (sliceImmersion k) hS'
+  AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (sliceImmersion k) hS'
 
 /-- Evaluation of `k[s,t]/(s)` at the origin. -/
 public def sliceEval : sliceRing k →+* k :=
@@ -323,7 +324,7 @@ public abbrev artinAxiomsOver :
 /-- **The object `x` of `𝒳` over `U = Spec k[s,t]/(s)`.** Since `s = 0` on `U`, the slice
 is itself an object of the category of Tag 07XR. -/
 public def sliceObject : artinAxiomsCategory k B hS :=
-  ⟨siteObject B _ hS (contains_spec_sliceRing B hS) (sliceImmersion k),
+  ⟨AlgebraicGeometry.siteObject B _ hS (contains_spec_sliceRing B hS) (sliceImmersion k),
     isArtinAxiomsObject_siteObject B hS _ _
       (@isAdmissible_of_eq_zero k _ (sliceRing k) _ (specAlgebra (sliceImmersion k)) (by
         rw [specAlgebra_specMap]
@@ -476,7 +477,7 @@ private theorem exists_comp_sliceImmersion
 /-! ### Versality of the slice at the origin -/
 
 /-- An arrow into the slice object lies over the slice immersion. -/
-private theorem hom_left_comp_sliceImmersion (B : BigFppfSite.{u})
+private theorem hom_left_comp_sliceImmersion (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
     {y : artinAxiomsCategory k B hS} (b : y ⟶ sliceObject B hS) :
     (b.hom.left).hom ≫ sliceImmersion k = y.obj.hom.hom := by
@@ -485,7 +486,7 @@ private theorem hom_left_comp_sliceImmersion (B : BigFppfSite.{u})
 
 /-- Arrows into the slice object are unique: its structure morphism is a closed immersion,
 hence a monomorphism, and the site inclusion is faithful. -/
-private theorem hom_sliceObject_eq (B : BigFppfSite.{u})
+private theorem hom_sliceObject_eq (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
     {y : artinAxiomsCategory k B hS} (b₁ b₂ : y ⟶ sliceObject B hS) : b₁ = b₂ := by
   apply ObjectProperty.hom_ext
@@ -496,7 +497,7 @@ private theorem hom_sliceObject_eq (B : BigFppfSite.{u})
 
 /-- **The slice is versal at the origin.** -/
 @[stacks 07XR "the object x over U = Spec(k[s,t]/(s)) is versal at u_0 = (s,t)"]
-public theorem isVersalAt_sliceObject (B : BigFppfSite.{u})
+public theorem isVersalAt_sliceObject (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :
     IsVersalAt (Over.mk (sliceImmersion k)) (artinAxiomsOver B hS) (slicePoint k)
       (sliceObject B hS) (by delta sliceObject; rfl) := by
@@ -758,20 +759,20 @@ private theorem algebraMap_specAlgebra_sliceDualStruct :
       (sliceDualLift_germ u r)
 
 /-- `Spec κ(u)` lies on the site, being the residue-field point of the slice. -/
-private theorem contains_spec_sliceKappa (B : BigFppfSite.{u})
+private theorem contains_spec_sliceKappa (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :
     B.Contains (Spec (.of (sliceKappa u))) :=
-  Scheme.size_lt_of_mono_quasiCompact
+  AlgebraicGeometry.Scheme.size_lt_of_mono_quasiCompact
     ((Over.mk (sliceImmersion k)).left.fromSpecResidueField u) (contains_spec_sliceRing B hS)
 
 /-- `Spec κ(u)[ε]` lies on the site: its ring has the cardinality of `κ(u)`. -/
-private theorem contains_spec_sliceDual (B : BigFppfSite.{u})
+private theorem contains_spec_sliceDual (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :
     B.Contains (Spec (.of (sliceDual u))) := by
-  refine Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  refine AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (.of (sliceDual u)) (contains_spec_sliceKappa u B hS) ?_
   refine le_trans ?_ (Cardinal.self_le_power _ Cardinal.one_le_aleph0)
-  rw [Scheme.size_Spec]
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   calc Cardinal.mk ↥(CommRingCat.of (sliceDual u))
       = Cardinal.mk (sliceKappa u × sliceKappa u) :=
         Cardinal.mk_congr (Equiv.refl (sliceKappa u × sliceKappa u) :
@@ -832,7 +833,7 @@ private theorem spec_map_fst_comp_sliceDualStruct :
 /-- **The slice is not versal at any point where `t` does not vanish.** The lifting problem
 along `κ(u)[ε] → κ(u)`, with `s` acting as `ε`, has no solution: a solution would factor the
 structure morphism of `κ(u)[ε]` through the slice, forcing `s = 0` there. -/
-private theorem not_isVersalAt_of_mk_X_one_notMem (B : BigFppfSite.{u})
+private theorem not_isVersalAt_of_mk_X_one_notMem (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
     (hu : Ideal.Quotient.mk (Ideal.span {(X 0 : MvPolynomial (Fin 2) k)}) (X 1) ∉
       (u : PrimeSpectrum (sliceRing k)).asIdeal) :
@@ -840,10 +841,10 @@ private theorem not_isVersalAt_of_mk_X_one_notMem (B : BigFppfSite.{u})
       (sliceObject B hS) (by delta sliceObject; rfl) := by
   intro hv
   have hyobj : IsArtinAxiomsObject k B hS
-      (siteObject B _ hS (contains_spec_sliceKappa u B hS) (sliceFieldStruct u)) :=
+      (AlgebraicGeometry.siteObject B _ hS (contains_spec_sliceKappa u B hS) (sliceFieldStruct u)) :=
     isArtinAxiomsObject_siteObject B hS _ _ (isAdmissible_sliceKappa u)
   have hzobj : IsArtinAxiomsObject k B hS
-      (siteObject B _ hS (contains_spec_sliceDual u B hS) (sliceDualStruct u)) :=
+      (AlgebraicGeometry.siteObject B _ hS (contains_spec_sliceDual u B hS) (sliceDualStruct u)) :=
     isArtinAxiomsObject_siteObject B hS _ _ (isAdmissible_sliceDual u hu)
   obtain ⟨b, -⟩ := hv (sliceFieldObj u) (sliceDualObj u)
     (@twistedSquareZeroProjection _ _ (sliceKappa u) _
@@ -954,7 +955,7 @@ private theorem eq_slicePoint_of_mk_X_one_mem (u : ↥(Spec (.of (sliceRing k)))
 
 /-- **The slice is versal at no point other than the origin.** -/
 @[stacks 07XR "x is versal at no other point of U"]
-public theorem not_isVersalAt_sliceObject (B : BigFppfSite.{u})
+public theorem not_isVersalAt_sliceObject (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
     (hu : (u : PrimeSpectrum (sliceRing k)) ≠ slicePoint k) :
     ¬ IsVersalAt (Over.mk (sliceImmersion k)) (artinAxiomsOver B hS) u
@@ -992,17 +993,17 @@ private theorem exists_isClosed_singleton_mem_ne_slicePoint
 /-- The predicate negated below is the body of `Deformation.Artin.IsOpenVersality` for this
 category, written out. That predicate takes a proof that the structure functor is fibred in
 groupoids -- which the size-bounded site inclusion does not admit -- and does not use it. -/
-private theorem isOpenVersality_eq_written_out (B : BigFppfSite.{u})
+private theorem isOpenVersality_eq_written_out (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
-    (hq : (artinAxiomsOver B hS).IsFiberedInGroupoids) :
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids (artinAxiomsOver B hS))) :
     IsOpenVersality (artinAxiomsOver B hS) hq =
       ∀ (U : Over (Spec (.of (MvPolynomial (Fin 2) k)))), LocallyOfFiniteType U.hom →
         ∀ (x : artinAxiomsCategory k B hS)
           (hx : (artinAxiomsOver B hS).obj x = U) (u₀ : ↥U.left),
-          IsFiniteTypePoint u₀ →
+          AlgebraicGeometry.IsFiniteTypePoint u₀ →
           IsVersalAt U (artinAxiomsOver B hS) u₀ x hx →
           ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-            ∀ u ∈ V.carrier, IsFiniteTypePoint u →
+            ∀ u ∈ V.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
               IsVersalAt U (artinAxiomsOver B hS) u x hx := rfl
 
 /-- **Openness of versality fails for the category of Tag 07XR**, written out: the slice is
@@ -1010,28 +1011,28 @@ versal at the origin, which is a finite-type point, but every open neighbourhood
 origin contains a closed point at which it is not versal. Axiom [5] asks openness of
 versality of the category and of its diagonal, so this is the failure of axiom [5]. -/
 @[stacks 07XR "openness of versality fails for the category, hence axiom [5] fails"]
-public theorem not_isOpenVersality_artinAxiomsCategory (B : BigFppfSite.{u})
+public theorem not_isOpenVersality_artinAxiomsCategory (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :
     ¬ ∀ (U : Over (Spec (.of (MvPolynomial (Fin 2) k)))), LocallyOfFiniteType U.hom →
         ∀ (x : artinAxiomsCategory k B hS)
           (hx : (artinAxiomsOver B hS).obj x = U) (u₀ : ↥U.left),
-          IsFiniteTypePoint u₀ →
+          AlgebraicGeometry.IsFiniteTypePoint u₀ →
           IsVersalAt U (artinAxiomsOver B hS) u₀ x hx →
           ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-            ∀ u ∈ V.carrier, IsFiniteTypePoint u →
+            ∀ u ∈ V.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
               IsVersalAt U (artinAxiomsOver B hS) u x hx := by
   intro h
   obtain ⟨V, hu₀V, hV⟩ := h (Over.mk (sliceImmersion k))
     (inferInstanceAs (LocallyOfFiniteType (sliceImmersion k))) (sliceObject B hS)
     (by delta sliceObject; rfl) (slicePoint k)
-    (isFiniteTypePoint_of_isClosed_singleton
+    (AlgebraicGeometry.isFiniteTypePoint_of_isClosed_singleton
       ((PrimeSpectrum.isClosed_singleton_iff_isMaximal (slicePoint k)).mpr
         isMaximal_slicePoint))
     (isVersalAt_sliceObject B hS)
   obtain ⟨u, huV, hune, hucl⟩ :=
     exists_isClosed_singleton_mem_ne_slicePoint V.carrier V.is_open' hu₀V
   exact not_isVersalAt_sliceObject u B hS hune
-    (hV u huV (isFiniteTypePoint_of_isClosed_singleton hucl))
+    (hV u huV (AlgebraicGeometry.isFiniteTypePoint_of_isClosed_singleton hucl))
 
 end Nonversal
 
@@ -1040,3 +1041,4 @@ end
 end Deformation.Artin
 
 end
+end Stacks

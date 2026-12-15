@@ -98,10 +98,10 @@ universe. -/
 public theorem etaleAbelianDirectImage_preservesEpimorphisms_of_isIntegralHom
     (f : X ⟶ Y) [IsIntegralHom f] :
     (etaleAbelianDirectImage.{u, v} f).PreservesEpimorphisms :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-  haveI := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
-  haveI := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+  haveI := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} Y
   by
   have hset :
       ((smallEtaleBaseChange f).sheafPushforwardContinuous (Type (max (u + 1) v))
@@ -114,13 +114,13 @@ public theorem etaleAbelianDirectImage_preservesEpimorphisms_of_isIntegralHom
   have hset' : Epi (((smallEtaleBaseChange f).sheafPushforwardContinuous
       (Type (max (u + 1) v)) (smallEtaleTopology Y) (smallEtaleTopology X)).map
       ((sheafCompose (smallEtaleTopology X)
-        (forget AddCommGrpCat.{max (u + 1) v})).map φ)) :=
+        (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).map φ)) :=
     hset.preserves _
   have hforget : Epi ((sheafCompose (smallEtaleTopology Y)
-      (forget AddCommGrpCat.{max (u + 1) v})).map
+      (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).map
       ((etaleAbelianDirectImage.{u, v} f).map φ)) := hset'
   have hlocforget : Sheaf.IsLocallySurjective
-      ((sheafCompose (smallEtaleTopology Y) (forget AddCommGrpCat.{max (u + 1) v})).map
+      ((sheafCompose (smallEtaleTopology Y) (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).map
         ((etaleAbelianDirectImage.{u, v} f).map φ)) :=
     (Sheaf.isLocallySurjective_iff_epi _).2 hforget
   have : Sheaf.IsLocallySurjective ((etaleAbelianDirectImage.{u, v} f).map φ) :=
@@ -139,8 +139,8 @@ as well. -/
 public instance preservesFiniteColimits_etaleAbelianDirectImage_of_isIntegralHom
     (f : X ⟶ Y) [IsIntegralHom f] :
     PreservesFiniteColimits (etaleAbelianDirectImage.{u, v} f) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   by
   have hepi : (etaleAbelianDirectImage.{u, v} f).PreservesEpimorphisms :=
     etaleAbelianDirectImage_preservesEpimorphisms_of_isIntegralHom.{u, v} f
@@ -154,8 +154,8 @@ epimorphisms because `f` is integral. -/
 public theorem etaleAbelianDirectImage_preservesHomology_of_isIntegralHom
     (f : X ⟶ Y) [IsIntegralHom f] :
     (etaleAbelianDirectImage.{u, v} f).PreservesHomology :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   by
   have hepi : (etaleAbelianDirectImage.{u, v} f).PreservesEpimorphisms :=
     etaleAbelianDirectImage_preservesEpimorphisms_of_isIntegralHom.{u, v} f
@@ -178,11 +178,11 @@ gives a resolution again, so the homology of the image complex vanishes in posit
 public theorem isZero_rightDerived_etaleAbelianDirectImage_of_isIntegralHom
     (f : X ⟶ Y) [IsIntegralHom f]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ) (hq : 0 < q) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
     IsZero (((etaleAbelianDirectImage.{u, v} f).rightDerived q).obj F) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hq.ne'
   have hhom : (etaleAbelianDirectImage.{u, v} f).PreservesHomology :=
@@ -199,13 +199,13 @@ composite is isomorphic to the localization followed by the functor
 `CategoryTheory.Functor.mapDerivedCategory` induced by it, and a localization functor inverts
 the quasi-isomorphisms by definition. -/
 private theorem pushforwardToDerivedCategory_isInvertedBy :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
     (HomotopyCategory.quasiIso
         (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (ComplexShape.up ℤ)).IsInvertedBy
       (etaleAbelianPushforwardToDerivedCategory.{u, v} f) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   by
   have hcol : PreservesFiniteColimits (etaleAbelianDirectImage.{u, v} f) :=
     preservesFiniteColimits_etaleAbelianDirectImage_of_isIntegralHom.{u, v} f
@@ -230,11 +230,11 @@ inverts the quasi-isomorphisms, and degreewise direct image followed by the loca
 because direct image is exact. Nothing is assumed about the complex: this is a statement on the
 whole of the unbounded derived category, not on complexes bounded below. -/
 public theorem isIso_etaleAbelianDerivedDirectImageUnit_of_isIntegralHom :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
     IsIso (etaleAbelianDerivedDirectImageUnit.{u, v} f) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   Functor.isIso_of_isRightDerivedFunctor_of_inverts
     (etaleAbelianDerivedDirectImage.{u, v} f) (etaleAbelianDerivedDirectImageUnit.{u, v} f)
     (pushforwardToDerivedCategory_isInvertedBy.{u, v} f)
@@ -245,12 +245,12 @@ homotopy category of unbounded complexes: the derived direct image by constructi
 functor induced by the exact direct image because its structural comparison
 `CategoryTheory.Functor.mapDerivedCategoryFactorsh` is an isomorphism. -/
 public def etaleAbelianDerivedDirectImageIso_of_isIntegralHom :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
     etaleAbelianDerivedDirectImage.{u, v} f ≅
       (etaleAbelianDirectImage.{u, v} f).mapDerivedCategory :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   haveI : PreservesFiniteColimits (etaleAbelianDirectImage.{u, v} f) :=
     preservesFiniteColimits_etaleAbelianDirectImage_of_isIntegralHom.{u, v} f
   haveI : IsIso (etaleAbelianDerivedDirectImageUnit.{u, v} f) :=

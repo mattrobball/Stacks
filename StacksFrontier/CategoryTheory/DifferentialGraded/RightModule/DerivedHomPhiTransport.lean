@@ -83,10 +83,11 @@ place where the mathematics of the replacement proof still has to be done.
   categories.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 namespace DGCategory
 
@@ -310,3 +311,4 @@ theorem exists_derivedHomPhiQh :
 end DGCategory
 
 end
+end Stacks

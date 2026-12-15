@@ -22,10 +22,11 @@ kernel of a cobase change `inr : Z ⟶ Y ⊔_X Z` of `f : X ⟶ Y` along `g` is 
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0106 CategoryTheory.Abelian.image
 add_to_stacks 0106 CategoryTheory.Abelian.coimage
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 @[stacks 0107]
 lemma unique_factorThru {C : Type*} [Category* C] [Preadditive C] {X Y : C} (f : X ⟶ Y)
@@ -36,6 +37,7 @@ lemma unique_factorThru {C : Type*} [Category* C] [Preadditive C] {X Y : C} (f :
   rwa [cancel_epi, cancel_mono] at hφ
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] {P Q : C} (f : P ⟶ Q)
   [HasCokernel f] [HasKernel f] [HasKernel (cokernel.π f)] [HasCokernel (kernel.ι f)]
@@ -44,19 +46,20 @@ variable {C : Type*} [Category* C] [HasZeroMorphisms C] {P Q : C} (f : P ⟶ Q)
 canonical morphism `P ⟶ Im(f)`. -/
 @[reassoc (attr := simp)]
 theorem coimage_π_comp_coimageImageComparison :
-    coimage.π f ≫ coimageImageComparison f = Abelian.factorThruImage f := by
-  rw [← cancel_mono (Abelian.image.ι f), Category.assoc, coimage_image_factorisation, image.fac]
+    CategoryTheory.Abelian.coimage.π f ≫ CategoryTheory.Abelian.coimageImageComparison f = Abelian.factorThruImage f := by
+  rw [← cancel_mono (Abelian.image.ι f), Category.assoc, CategoryTheory.Abelian.coimage_image_factorisation, CategoryTheory.Abelian.image.fac]
 
 /-- The comparison `Coim(f) ⟶ Im(f)` followed by the inclusion of the image is the canonical
 morphism `Coim(f) ⟶ Q`. -/
 @[reassoc (attr := simp)]
 theorem coimageImageComparison_comp_image_ι :
-    coimageImageComparison f ≫ Abelian.image.ι f = Abelian.factorThruCoimage f := by
-  rw [← cancel_epi (coimage.π f), coimage_image_factorisation, coimage.fac]
+    CategoryTheory.Abelian.coimageImageComparison f ≫ Abelian.image.ι f = Abelian.factorThruCoimage f := by
+  rw [← cancel_epi (CategoryTheory.Abelian.coimage.π f), CategoryTheory.Abelian.coimage_image_factorisation, CategoryTheory.Abelian.coimage.fac]
 
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 variable {C : Type*} [Category* C] [Abelian C] {P X Y Z : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z}
   {g : Y ⟶ Z}
@@ -81,7 +84,7 @@ theorem imageSubobject_snd (h : IsPullback fst snd f g) :
 /-- The image of the base change `fst : X ×_Z Y ⟶ X` of `g` along `f` is `f⁻¹(Im g)`. -/
 theorem imageSubobject_fst (h : IsPullback fst snd f g) :
     imageSubobject fst = (Subobject.pullback f).obj (imageSubobject g) :=
-  h.flip.imageSubobject_snd
+  (CategoryTheory.IsPullback.imageSubobject_snd h.flip)
 
 /-- The Beck–Chevalley identity for a pullback square in an abelian category:
 `snd(fst⁻¹(X')) = g⁻¹(f(X'))` for every subobject `X'` of `X`. -/
@@ -89,27 +92,29 @@ theorem exists_pullback (h : IsPullback fst snd f g) (X' : Subobject X) :
     (Subobject.exists snd).obj ((Subobject.pullback fst).obj X') =
       (Subobject.pullback g).obj ((Subobject.exists f).obj X') := by
   rw [Subobject.exists_eq_imageSubobject, Subobject.exists_eq_imageSubobject]
-  exact ((Subobject.isPullback fst X').paste_vert h).imageSubobject_snd
+  exact (CategoryTheory.IsPullback.imageSubobject_snd ((Subobject.isPullback fst X').paste_vert h))
 
 end CategoryTheory.IsPullback
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category* C] [Abelian C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
 
 /-- In an abelian category, `Im(X ×_Z Y ⟶ Y) = g⁻¹(Im f)`. -/
 theorem imageSubobject_pullback_snd :
     imageSubobject (pullback.snd f g) = (Subobject.pullback g).obj (imageSubobject f) :=
-  (IsPullback.of_hasPullback f g).imageSubobject_snd
+  (CategoryTheory.IsPullback.imageSubobject_snd (IsPullback.of_hasPullback f g))
 
 /-- In an abelian category, `Im(X ×_Z Y ⟶ X) = f⁻¹(Im g)`. -/
 theorem imageSubobject_pullback_fst :
     imageSubobject (pullback.fst f g) = (Subobject.pullback f).obj (imageSubobject g) :=
-  (IsPullback.of_hasPullback f g).imageSubobject_fst
+  (CategoryTheory.IsPullback.imageSubobject_fst (IsPullback.of_hasPullback f g))
 
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -120,11 +125,12 @@ theorem kernelSubobject_eq_imageSubobject_of_isColimit {X Y Z : C} {k : X ⟶ Y}
   have hφ : cokernel.π k ≫ ((cokernelIsCokernel k).coconePointUniqueUpToIso hp).hom = p :=
     (cokernelIsCokernel k).comp_coconePointUniqueUpToIso_hom hp WalkingParallelPair.one
   rw [← hφ, kernelSubobject_comp_mono]
-  exact Subobject.mk_eq_mk_of_comm _ _ (imageIsoImage k) (imageIsoImage_hom_comp_image_ι k)
+  exact Subobject.mk_eq_mk_of_comm _ _ (CategoryTheory.Abelian.imageIsoImage k) (CategoryTheory.Abelian.imageIsoImage_hom_comp_image_ι k)
 
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.IsPushout
+open scoped _root_.CategoryTheory.IsPushout
 
 variable {C : Type*} [Category* C] [Abelian C] {X Y Z P : C} {f : X ⟶ Y} {g : X ⟶ Z} {inl : Y ⟶ P}
   {inr : Z ⟶ P}
@@ -146,7 +152,7 @@ theorem kernelSubobject_inr (h : IsPushout f g inl inr) :
   -- `Coim f ⊔_X Z ⟶ Y ⊔_X Z` is the cobase change of the monomorphism `Coim f ⟶ Y`, so a mono
   have : Mono (t.desc _ _ w) := Abelian.mono_inr_of_isColimit _ _ (h'.of_left' t).isColimit
   -- `Z ⟶ Coim f ⊔_X Z` is a cokernel of `Ker f ⟶ X ⟶ Z`, so its kernel is the image `g(Ker f)`
-  have hc := CokernelCofork.IsColimit.ofIsPushout (w := cokernel.condition (kernel.ι f)) t.flip
+  have hc := Limits.CokernelCofork.IsColimit.ofIsPushout (w := cokernel.condition (kernel.ι f)) t.flip
     (cokernelIsCokernel (kernel.ι f))
   rw [← t.inr_desc _ _ w, kernelSubobject_comp_mono,
     Abelian.kernelSubobject_eq_imageSubobject_of_isColimit hc,
@@ -155,7 +161,7 @@ theorem kernelSubobject_inr (h : IsPushout f g inl inr) :
 /-- The kernel of the cobase change `inl : Y ⟶ Y ⊔_X Z` of `g` along `f` is `f(Ker g)`. -/
 theorem kernelSubobject_inl (h : IsPushout f g inl inr) :
     kernelSubobject inl = (Subobject.exists f).obj (kernelSubobject g) :=
-  h.flip.kernelSubobject_inr
+  (CategoryTheory.IsPushout.kernelSubobject_inr h.flip)
 
 /-- The Beck–Chevalley identity for a pushout square in an abelian category:
 `inr⁻¹(inl(Y')) = g(f⁻¹(Y'))` for every subobject `Y'` of `Y`. The dual of
@@ -181,22 +187,24 @@ theorem pullback_exists (h : IsPushout f g inl inr) (Y' : Subobject Y) :
         (cokernelIsCokernel Y'.arrow), imageSubobject_mono, Subobject.mk_arrow]
   -- paste `t` to the right of `h` and take the kernel of the bottom composite
   rw [e₁, Subobject.pullback_kernelSubobject, e₂]
-  exact (h.paste_horiz t.flip).kernelSubobject_inr
+  exact (CategoryTheory.IsPushout.kernelSubobject_inr (h.paste_horiz t.flip))
 
 end CategoryTheory.IsPushout
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category* C] [Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z)
 
 /-- In an abelian category, `Ker(Z ⟶ Y ⊔_X Z) = g(Ker f)`. -/
 theorem kernelSubobject_pushout_inr :
     kernelSubobject (pushout.inr f g) = (Subobject.exists g).obj (kernelSubobject f) :=
-  (IsPushout.of_hasPushout f g).kernelSubobject_inr
+  (CategoryTheory.IsPushout.kernelSubobject_inr (IsPushout.of_hasPushout f g))
 
 /-- In an abelian category, `Ker(Y ⟶ Y ⊔_X Z) = f(Ker g)`. -/
 theorem kernelSubobject_pushout_inl :
     kernelSubobject (pushout.inl f g) = (Subobject.exists f).obj (kernelSubobject g) :=
-  (IsPushout.of_hasPushout f g).kernelSubobject_inl
+  (CategoryTheory.IsPushout.kernelSubobject_inl (IsPushout.of_hasPushout f g))
 
 end CategoryTheory.Abelian
+end Stacks

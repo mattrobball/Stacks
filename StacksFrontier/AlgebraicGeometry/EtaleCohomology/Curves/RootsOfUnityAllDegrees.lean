@@ -104,32 +104,34 @@ every such hypothesis is named in the attribute string.
 * [Stacks Project, Tag 0BA0](https://stacks.math.columbia.edu/tag/0BA0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 section Curve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   [IsCurve k f] [IsProjectiveVariety k f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
 /-- The constant sheaf `𝐙/n𝐙` on the small étale site of `X`, the coefficient sheaf of the
 second list of [Stacks, Tag 03RQ]. -/
-abbrev smallEtaleConstantZModSheaf (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+abbrev smallEtaleConstantZModSheaf (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (n : ℕ) : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u} :=
   (constantSheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u}).obj
     (AddCommGrpCat.of (ULift.{u} (ZMod n)))
 
 /-- For `n` invertible in `k`, cohomology of the constant sheaf `𝐙/n𝐙` is isomorphic to that of
 `μ_n`, in every degree. -/
-private theorem nonempty_etaleH_constantZMod_addEquiv_rootsOfUnity (g : X ⟶ Spec (.of k))
+private theorem nonempty_etaleH_constantZMod_addEquiv_rootsOfUnity (g : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hn : IsUnit (n : k)) (q : ℕ) :
     Nonempty (Sheaf.H (smallEtaleConstantZModSheaf B X hX n) q ≃+
       Sheaf.H (kummerSmallEtale B X hX n).X₁ q) :=
@@ -145,7 +147,7 @@ The hypotheses are those of `AlgebraicGeometry.etaleH2RootsOfUnityAddEquivZMod`,
 identification is asserted as the existence of an isomorphism, as the source's second list is
 noncanonical: the sheaf isomorphism it is transported along depends on a choice of isomorphism
 `𝐙/n𝐙 ≅ μ_n(k)`. -/
-theorem nonempty_etaleH2ConstantZModAddEquiv [Smooth f] (hn : IsUnit (n : k))
+theorem nonempty_etaleH2ConstantZModAddEquiv [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k))
     (hGm : Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ 2))
     (hdeg : Function.Surjective (curvePicardDegree k X f))
     (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x) :
@@ -159,7 +161,7 @@ include f in
 [Stacks, Tag 03RQ]: the constant sheaf is `μ_n`, whose cohomology vanishes in those degrees by
 `AlgebraicGeometry.subsingleton_etaleH_rootsOfUnity_of_three_le`. The hypothesis `hGm` is
 [Stacks, Tag 03RM] on this site. -/
-theorem subsingleton_etaleH_constantZMod_of_three_le [Smooth f] (hn : IsUnit (n : k))
+theorem subsingleton_etaleH_constantZMod_of_three_le [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k))
     (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ q))
     (q : ℕ) (hq : 3 ≤ q) :
     Subsingleton (Sheaf.H (smallEtaleConstantZModSheaf B X hX n) q) := by
@@ -179,7 +181,7 @@ that the `n`-torsion of `Pic⁰(X)` is `(𝐙/n𝐙)^{2g}`. That is the `n`-tors
 [Stacks, Tag 0BA0]; the library has neither, so it is carried rather than discharged, and this
 theorem is the statement that it is the only thing standing between the proved degree-one clause
 and the source's. -/
-theorem nonempty_etaleH1ConstantZModAddEquivGenusPow [Smooth f] (hn : IsUnit (n : k))
+theorem nonempty_etaleH1ConstantZModAddEquivGenusPow [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k))
     (hgenus : Nonempty (↥(curvePicardDegreeZeroTorsion k X f n) ≃+
       (Fin (2 * genus f) → ZMod n))) :
     Nonempty (Sheaf.H (smallEtaleConstantZModSheaf B X hX n) 1 ≃+
@@ -225,7 +227,7 @@ registration of Tag 03RQ for them.
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
 @[sga "4½ Arcata 3.3.5" "partial"]
-theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees [Smooth f]
+theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees [AlgebraicGeometry.Smooth f]
     (hn : IsUnit (n : k))
     (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ q))
     (hdeg : Function.Surjective (curvePicardDegree k X f))
@@ -271,7 +273,7 @@ where they are carried.
 
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
-theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_closedPoint [Smooth f]
+theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_closedPoint [AlgebraicGeometry.Smooth f]
     (hn : IsUnit (n : k))
     (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ q))
     (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x)
@@ -297,3 +299,4 @@ end Curve
 end AlgebraicGeometry
 
 end
+end Stacks

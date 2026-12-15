@@ -55,7 +55,8 @@ directly, and only its combinatorial representative has to be found.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
@@ -75,19 +76,20 @@ lemma CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent.map {C D : Type
     rfl
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private lemma size_lt_of_shrink {S : Scheme.{u}} (E : PreZeroHypercover.{v} S)
-    {κ : Cardinal.{u}} (hsize : ∀ i, (E.X i).size < κ) :
-    ∀ i, (E.shrink.X i).size < κ := by
+private lemma size_lt_of_shrink {S : AlgebraicGeometry.Scheme.{u}} (E : PreZeroHypercover.{v} S)
+    {κ : Cardinal.{u}} (hsize : ∀ i, (AlgebraicGeometry.Scheme.size (E.X i)) < κ) :
+    ∀ i, (AlgebraicGeometry.Scheme.size (E.shrink.X i)) < κ := by
   intro i
   obtain ⟨j, hX, _⟩ := Presieve.ofArrows_surj E.f _ i.property
-  change (i.val.1).size < κ
+  change (AlgebraicGeometry.Scheme.size (i.val.1)) < κ
   rw [← hX]
   exact hsize j
 
-private lemma tautologicallyEquivalent_shrink {S : Scheme.{u}}
+private lemma tautologicallyEquivalent_shrink {S : AlgebraicGeometry.Scheme.{u}}
     (E : PreZeroHypercover.{v} S) :
-    PreZeroHypercover.TautologicallyEquivalent E E.shrink := by
+    CategoryTheory.PreZeroHypercover.TautologicallyEquivalent E E.shrink := by
   constructor
   · refine ⟨E.toShrink.s₀, fun i => ⟨Iso.refl _, ?_⟩⟩
     simpa [PreZeroHypercover.toShrink] using E.toShrink.w₀ i
@@ -99,8 +101,8 @@ private lemma tautologicallyEquivalent_shrink {S : Scheme.{u}}
     convert E.fromShrink.w₀ i using 1
     rfl
 
-private lemma size_lt_of_smooth_affine_source {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffine X] [Smooth f] {κ : Cardinal.{u}} (hY : Y.size < κ) : X.size < κ :=
+private lemma size_lt_of_smooth_affine_source {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Smooth f] {κ : Cardinal.{u}} (hY : (AlgebraicGeometry.Scheme.size Y) < κ) : (AlgebraicGeometry.Scheme.size X) < κ :=
   (Scheme.size_le_of_locallyOfFiniteType f).trans_lt hY
 
 /-- A smooth covering family of an object of a big smooth site whose sources already lie below
@@ -108,28 +110,28 @@ the site's cutoff is tautologically equivalent to a chosen covering family. -/
 private theorem exists_site_cover_tautologicallyEquivalent
     (B : BigSmoothSite.{u}) {T : B.category}
     (E : PreZeroHypercover.{u + 1} T.obj)
-    (hE : E.presieve₀ ∈ Scheme.precoverage (@Smooth.{u}) T.obj)
-    (hsize : ∀ i, (E.X i).size < B.cutoff) :
+    (hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) T.obj)
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size (E.X i)) < B.cutoff) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent E (V.map (ObjectProperty.ι _)) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent E (V.map (ObjectProperty.ι _)) := by
   let W : PreZeroHypercover.{u + 1} T :=
     { I₀ := E.I₀
       X := fun i => ⟨E.X i, hsize i⟩
       f := fun i => ⟨E.f i⟩ }
   have hW : SmoothCovering B.cutoff ⟨T, W⟩ := by
     change (W.map (ObjectProperty.ι _)).presieve₀ ∈
-      Scheme.precoverage (@Smooth.{u}) T.obj
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) T.obj
     simpa [W, PreZeroHypercover.map] using hE
   obtain ⟨W', hW', ht, hcomb⟩ := B.has_coveringRepresentative ⟨T, W⟩ hW
   cases ht
   refine ⟨W'.2, hW', ?_⟩
-  change PreZeroHypercover.CombinatoriallyEquivalent W W'.2 at hcomb
+  change CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent W W'.2 at hcomb
   have hE : E = W.map (ObjectProperty.ι _) := by
     cases E
     rfl
   rw [hE]
-  exact PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent _ _
+  exact CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent _ _
     (hcomb.map (ObjectProperty.ι _))
 
 /-- A smooth covering family of an object of a big smooth site whose sources lie below the site's
@@ -137,14 +139,14 @@ cutoff is tautologically equivalent to a chosen covering family, whatever its in
 private theorem exists_site_cover_tautologicallyEquivalent_of_small
     (B : BigSmoothSite.{u}) {T : B.category}
     (E : PreZeroHypercover.{v} T.obj)
-    (hE : E.presieve₀ ∈ Scheme.precoverage (@Smooth.{u}) T.obj)
-    (hsize : ∀ i, (E.X i).size < B.cutoff) :
+    (hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) T.obj)
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size (E.X i)) < B.cutoff) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent E (V.map (ObjectProperty.ι _)) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent E (V.map (ObjectProperty.ι _)) := by
   obtain ⟨V, hV, hSV⟩ := exists_site_cover_tautologicallyEquivalent B E.shrink
     (by rwa [PreZeroHypercover.presieve₀_shrink]) (size_lt_of_shrink E hsize)
-  exact ⟨V, hV, PreZeroHypercover.tautologicallyEquivalent_trans E E.shrink _
+  exact ⟨V, hV, CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans E E.shrink _
     (tautologicallyEquivalent_shrink E) hSV⟩
 
 /-- **Stacks Project, Tag 03WZ, part (1).** Every smooth covering family of an object of a
@@ -153,32 +155,32 @@ big smooth site is refined by a covering family belonging to the site. -/
 public theorem exists_covering_refining_smooth_cover
     (B : BigSmoothSite.{u}) {T : B.category}
     (U : PreZeroHypercover.{v} ((ObjectProperty.ι _).obj T))
-    (hU : U.presieve₀ ∈ Scheme.precoverage (@Smooth.{u}) ((ObjectProperty.ι _).obj T)) :
+    (hU : U.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) ((ObjectProperty.ι _).obj T)) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧ Nonempty ((V.map (ObjectProperty.ι _)).Hom U) := by
   classical
   let S := (ObjectProperty.ι _).obj T
-  obtain ⟨hcover, hsm⟩ := (Scheme.presieve₀_mem_precoverage_iff U).mp hU
+  obtain ⟨hcover, hsm⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U).mp hU
   choose i hi using hcover
   choose y hy using fun x => Set.mem_range.mp (hi x)
   choose A hA hyA _ using fun x : S =>
-    exists_isAffineOpen_mem_and_subset (x := y x) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := y x) (U := ⊤) trivial
   let E : PreZeroHypercover.{u + 1} S :=
     { I₀ := ULift.{u + 1} (↥S)
       X := fun x => (A x.down).toScheme
       f := fun x => (A x.down).ι ≫ U.f (i x.down) }
-  have hE : E.presieve₀ ∈ Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}) S := by
-    apply (Scheme.presieve₀_mem_precoverage_iff E).2
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) S := by
+    apply (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff E).2
     refine ⟨fun x => ?_, fun x => ?_⟩
     · refine ⟨ULift.up x, ⟨y x, hyA x⟩, ?_⟩
       change U.f (i x) ((A x).ι.base ⟨y x, hyA x⟩) = x
       simpa using hy x
-    · have : Smooth (U.f (i x.down)) := hsm (i x.down)
+    · have : AlgebraicGeometry.Smooth (U.f (i x.down)) := hsm (i x.down)
       infer_instance
-  have hsize : ∀ x, (E.X x).size < B.cutoff := by
+  have hsize : ∀ x, (AlgebraicGeometry.Scheme.size (E.X x)) < B.cutoff := by
     intro x
-    have : IsAffine (E.X x) := hA x.down
-    have : Smooth (E.f x) := by
+    have : AlgebraicGeometry.IsAffine (E.X x) := hA x.down
+    have : AlgebraicGeometry.Smooth (E.f x) := by
       dsimp [E]
       infer_instance
     exact size_lt_of_smooth_affine_source (E.f x) T.property
@@ -192,20 +194,20 @@ big smooth site is tautologically equivalent to a covering family belonging to t
 @[stacks 03WZ "part (2)"]
 public theorem exists_covering_tautologicallyEquivalent_standardSmoothCover
     (B : BigSmoothSite.{u}) {T : B.category}
-    [IsAffine ((ObjectProperty.ι _).obj T)]
+    [AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj T)]
     (U : PreZeroHypercover.{v} ((ObjectProperty.ι _).obj T)) [Finite U.I₀]
-    [∀ i, IsAffine (U.X i)]
+    [∀ i, AlgebraicGeometry.IsAffine (U.X i)]
     (hU : IsStandardSmoothCovering (fun i ↦ U.X i) (fun i ↦ U.f i)) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U (V.map (ObjectProperty.ι _)) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U (V.map (ObjectProperty.ι _)) := by
   classical
-  have hsm (i) : Smooth (U.f i) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @Smooth)).2
+  have hsm (i) : AlgebraicGeometry.Smooth (U.f i) :=
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).2
       (RingHom.IsStandardSmooth.smooth (hU.1 i))
-  have hUmem : U.presieve₀ ∈ Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})
+  have hUmem : U.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((ObjectProperty.ι _).obj T) := by
-    refine (Scheme.presieve₀_mem_precoverage_iff U).2 ⟨fun x => ?_, hsm⟩
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U).2 ⟨fun x => ?_, hsm⟩
     have hx : x ∈ ⋃ i, Set.range (U.f i) := hU.2.symm ▸ Set.mem_univ x
     exact Set.mem_iUnion.mp hx
   exact exists_site_cover_tautologicallyEquivalent_of_small B U hUmem fun i =>
@@ -219,12 +221,13 @@ public theorem exists_covering_tautologicallyEquivalent_openCover
     (U : ((ObjectProperty.ι _).obj T).OpenCover.{v}) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U.toPreZeroHypercover
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U.toPreZeroHypercover
           (V.map (ObjectProperty.ι _)) := by
   classical
   refine exists_site_cover_tautologicallyEquivalent_of_small B U.toPreZeroHypercover ?_
     fun i => Scheme.size_lt_of_isOpenImmersion (U.f i) T.property
-  exact Scheme.precoverage_mono (P := @IsOpenImmersion) (Q := @Smooth)
+  exact AlgebraicGeometry.Scheme.precoverage_mono (P := @AlgebraicGeometry.IsOpenImmersion) (Q := @AlgebraicGeometry.Smooth)
     (fun _ _ _ _ => inferInstance) _ U.mem₀
 
 end AlgebraicGeometry
+end Stacks

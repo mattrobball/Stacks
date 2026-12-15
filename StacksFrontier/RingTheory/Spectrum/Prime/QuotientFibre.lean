@@ -37,6 +37,7 @@ is `Spec (A' ⧸ √(m A'))`, the spectrum of a quotient by a *radical* ideal.
   fibre over a closed point is the zero locus of the extended maximal ideal, and of its radical.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **A prime of `A'` contracts to a maximal ideal `m` of `A` exactly when it contains the
@@ -49,6 +50,7 @@ theorem Ideal.map_le_iff_comap_eq_of_isMaximal {A A' : Type*} [CommRing A] [Comm
   exact fun htop => (‹q.IsPrime›).ne_top (by simpa [Ideal.comap_eq_top_iff] using htop)
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {A A' : Type*} [CommRing A] [CommRing A']
 
@@ -56,7 +58,7 @@ variable {A A' : Type*} [CommRing A] [CommRing A']
 map is a bijection onto them, with inverse the extension of ideals. -/
 def quotientEquivSubtype (I : Ideal A) :
     PrimeSpectrum (A ⧸ I) ≃ {p : PrimeSpectrum A // I ≤ p.asIdeal} where
-  toFun q := ⟨comap (Ideal.Quotient.mk I) q, fun x hx => by
+  toFun q := ⟨_root_.PrimeSpectrum.comap (Ideal.Quotient.mk I) q, fun x hx => by
     change Ideal.Quotient.mk I x ∈ q.asIdeal
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr hx]
     exact q.asIdeal.zero_mem⟩
@@ -66,7 +68,7 @@ def quotientEquivSubtype (I : Ideal A) :
   left_inv q := PrimeSpectrum.ext
     (Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective q.asIdeal)
   right_inv p := Subtype.ext (PrimeSpectrum.ext (by
-    rw [comap_asIdeal, Ideal.comap_map_quotientMk]
+    rw [_root_.PrimeSpectrum.comap_asIdeal, Ideal.comap_map_quotientMk]
     exact sup_eq_right.mpr p.property))
 
 /-- The prime of `A` underlying `quotientEquivSubtype I q` is the contraction of `q` along the
@@ -74,27 +76,27 @@ quotient map. -/
 @[simp]
 theorem quotientEquivSubtype_apply_coe (I : Ideal A) (q : PrimeSpectrum (A ⧸ I)) :
     ((quotientEquivSubtype I q : {p : PrimeSpectrum A // I ≤ p.asIdeal}) :
-      PrimeSpectrum A) = comap (Ideal.Quotient.mk I) q :=
+      PrimeSpectrum A) = _root_.PrimeSpectrum.comap (Ideal.Quotient.mk I) q :=
   rfl
 
 /-- **Contraction along `φ`, restricted to the primes above `I'` and `I`.** -/
 def comapRestrict (φ : A →+* A') {I : Ideal A} {I' : Ideal A'} (hI : I ≤ I'.comap φ) :
     {q : PrimeSpectrum A' // I' ≤ q.asIdeal} → {p : PrimeSpectrum A // I ≤ p.asIdeal} :=
-  fun q => ⟨comap φ q.val, hI.trans (Ideal.comap_mono q.property)⟩
+  fun q => ⟨_root_.PrimeSpectrum.comap φ q.val, hI.trans (Ideal.comap_mono q.property)⟩
 
 /-- The prime of `A` underlying `comapRestrict φ hI q` is the contraction of `q` along `φ`. -/
 @[simp]
 theorem comapRestrict_coe (φ : A →+* A') {I : Ideal A} {I' : Ideal A'} (hI : I ≤ I'.comap φ)
     (q : {q : PrimeSpectrum A' // I' ≤ q.asIdeal}) :
     ((comapRestrict φ hI q : {p : PrimeSpectrum A // I ≤ p.asIdeal}) : PrimeSpectrum A) =
-      comap φ q.val :=
+      _root_.PrimeSpectrum.comap φ q.val :=
   rfl
 
 /-- **The identification of the spectra of the quotients with the zero loci is natural**: the
 spectral map of `A ⧸ I → A' ⧸ I'` is contraction along `φ` restricted to the two zero loci. -/
 theorem quotientEquivSubtype_comap_quotientMap (φ : A →+* A') {I : Ideal A} {I' : Ideal A'}
     (hI : I ≤ I'.comap φ) (q : PrimeSpectrum (A' ⧸ I')) :
-    quotientEquivSubtype I (comap (Ideal.quotientMap I' φ hI) q) =
+    quotientEquivSubtype I (_root_.PrimeSpectrum.comap (Ideal.quotientMap I' φ hI) q) =
       comapRestrict φ hI (quotientEquivSubtype I' q) := by
   refine Subtype.ext (PrimeSpectrum.ext ?_)
   change Ideal.comap (Ideal.Quotient.mk I) (Ideal.comap (Ideal.quotientMap I' φ hI) q.asIdeal) =
@@ -105,10 +107,10 @@ theorem quotientEquivSubtype_comap_quotientMap (φ : A →+* A') {I : Ideal A} {
 bijection from the primes above `I'` to the primes above `I`.** -/
 theorem bijective_comap_quotientMap_iff (φ : A →+* A') {I : Ideal A} {I' : Ideal A'}
     (hI : I ≤ I'.comap φ) :
-    Function.Bijective (comap (Ideal.quotientMap I' φ hI)) ↔
+    Function.Bijective (_root_.PrimeSpectrum.comap (Ideal.quotientMap I' φ hI)) ↔
       Function.Bijective (comapRestrict φ hI) := by
   have hcomm : comapRestrict φ hI =
-      (quotientEquivSubtype I) ∘ (comap (Ideal.quotientMap I' φ hI)) ∘
+      (quotientEquivSubtype I) ∘ (_root_.PrimeSpectrum.comap (Ideal.quotientMap I' φ hI)) ∘
         (quotientEquivSubtype I').symm := by
     refine funext fun q => ?_
     simp only [Function.comp_apply]
@@ -120,13 +122,14 @@ the extended ideal `m A'`.** -/
 @[ega "I 1.2.2" "special case"]
 theorem comap_eq_iff_radical_map_le (ψ : A →+* A') {p : PrimeSpectrum A}
     (hp : p.asIdeal.IsMaximal) (q : PrimeSpectrum A') :
-    comap ψ q = p ↔ (p.asIdeal.map ψ).radical ≤ q.asIdeal := by
-  rw [PrimeSpectrum.ext_iff, comap_asIdeal, q.isPrime.radical_le_iff]
+    _root_.PrimeSpectrum.comap ψ q = p ↔ (p.asIdeal.map ψ).radical ≤ q.asIdeal := by
+  rw [PrimeSpectrum.ext_iff, _root_.PrimeSpectrum.comap_asIdeal, q.isPrime.radical_le_iff]
   exact (Ideal.map_le_iff_comap_eq_of_isMaximal ψ hp q.asIdeal).symm
 
 end PrimeSpectrum
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A A' : Type*} [CommRing A] [CommRing A']
 
@@ -176,3 +179,4 @@ theorem bijective_quotientMap_of_bijective_comapRestrict (φ : A →+* A') {I : 
 end RingHom
 
 end
+end Stacks

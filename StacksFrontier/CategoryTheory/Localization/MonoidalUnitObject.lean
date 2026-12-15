@@ -72,16 +72,18 @@ the localization and the naturality of both unitors.
 * [The Stacks Project, Tag 05NA](https://stacks.math.columbia.edu/tag/05NA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v v' u u'
 
 namespace CategoryTheory.Localization.Monoidal
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Localization _root_.CategoryTheory.Localization.Monoidal
 
-open Category MonoidalCategory
+open _root_.CategoryTheory.Category _root_.CategoryTheory.MonoidalCategory
 
-variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
-  (L : C ⥤ D) (W : MorphismProperty C) [MonoidalCategory C]
+variable {C : Type u} {D : Type u'} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{v'} D]
+  (L : C ⥤ D) (W : CategoryTheory.MorphismProperty C) [CategoryTheory.MonoidalCategory C]
   [W.IsMonoidal] [L.IsLocalization W]
 
 section Core
@@ -96,34 +98,34 @@ mention `ε`**: the lift to the localization of the right unitor of `C`, as a na
 whiskered into the second factor, which is
 `CategoryTheory.Localization.Monoidal.rightUnitor_hom_app_eq_core`. -/
 def rightUnitorCore (ε : L.obj (𝟙_ C) ≅ unit) :
-    (tensorBifunctor L W ε).flip.obj ((toMonoidalCategory L W ε).obj (𝟙_ C)) ≅ 𝟭 _ :=
-  Localization.liftNatIso (toMonoidalCategory L W ε) W
-    (tensorRight (𝟙_ C) ⋙ toMonoidalCategory L W ε) (toMonoidalCategory L W ε)
-    ((tensorBifunctor L W ε).flip.obj ((toMonoidalCategory L W ε).obj (𝟙_ C))) (𝟭 _)
-    (Functor.isoWhiskerRight (rightUnitorNatIso C) _ ≪≫ L.leftUnitor)
+    (CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε).flip.obj ((CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε).obj (𝟙_ C)) ≅ 𝟭 _ :=
+  CategoryTheory.Localization.liftNatIso (CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε) W
+    (tensorRight (𝟙_ C) ⋙ CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε) (CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε)
+    ((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε).flip.obj ((CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε).obj (𝟙_ C))) (𝟭 _)
+    (CategoryTheory.Functor.isoWhiskerRight (rightUnitorNatIso C) _ ≪≫ L.leftUnitor)
 
 /-- **The part of the left unitor of `CategoryTheory.LocalizedMonoidal L W ε` that does not
 mention `ε`**, the companion of `CategoryTheory.Localization.Monoidal.rightUnitorCore`. -/
 def leftUnitorCore (ε : L.obj (𝟙_ C) ≅ unit) :
-    (tensorBifunctor L W ε).obj ((toMonoidalCategory L W ε).obj (𝟙_ C)) ≅ 𝟭 _ :=
-  Localization.liftNatIso (toMonoidalCategory L W ε) W
-    (tensorLeft (𝟙_ C) ⋙ toMonoidalCategory L W ε) (toMonoidalCategory L W ε)
-    ((tensorBifunctor L W ε).obj ((toMonoidalCategory L W ε).obj (𝟙_ C))) (𝟭 _)
-    (Functor.isoWhiskerRight (leftUnitorNatIso C) _ ≪≫ L.leftUnitor)
+    (CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε).obj ((CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε).obj (𝟙_ C)) ≅ 𝟭 _ :=
+  CategoryTheory.Localization.liftNatIso (CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε) W
+    (tensorLeft (𝟙_ C) ⋙ CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε) (CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε)
+    ((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε).obj ((CategoryTheory.Localization.Monoidal.toMonoidalCategory L W ε).obj (𝟙_ C))) (𝟭 _)
+    (CategoryTheory.Functor.isoWhiskerRight (leftUnitorNatIso C) _ ≪≫ L.leftUnitor)
 
 /-- **The right unitor split off against its core**: it is `ε⁻¹` whiskered into the second factor
 followed by `CategoryTheory.Localization.Monoidal.rightUnitorCore`. This is the definition of
 `CategoryTheory.Localization.Monoidal.rightUnitor`, read at an object. -/
 theorem rightUnitor_hom_app_eq_core (ε : L.obj (𝟙_ C) ≅ unit) (X : D) :
-    (@MonoidalCategoryStruct.rightUnitor _ _ (monoidalCategoryStruct L W ε) X).hom =
-      ((tensorBifunctor L W ε).obj X).map ε.inv ≫ (rightUnitorCore L W ε).hom.app X :=
+    (@rightUnitor _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε) X).hom =
+      ((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε).obj X).map ε.inv ≫ (rightUnitorCore L W ε).hom.app X :=
   rfl
 
 /-- **The left unitor split off against its core**, the companion of
 `CategoryTheory.Localization.Monoidal.rightUnitor_hom_app_eq_core`. -/
 theorem leftUnitor_hom_app_eq_core (ε : L.obj (𝟙_ C) ≅ unit) (X : D) :
-    (@MonoidalCategoryStruct.leftUnitor _ _ (monoidalCategoryStruct L W ε) X).hom =
-      ((tensorBifunctor L W ε).map ε.inv).app X ≫ (leftUnitorCore L W ε).hom.app X :=
+    (@leftUnitor _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε) X).hom =
+      ((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε).map ε.inv).app X ≫ (leftUnitorCore L W ε).hom.app X :=
   rfl
 
 end Core
@@ -150,32 +152,33 @@ Both unitors are their common core precomposed with a whiskered inverse unit com
 `CategoryTheory.Localization.Monoidal.rightUnitorCore_eq`), so this is the functoriality of
 `- ⊗ X` applied to `(ε₁⁻¹ ≫ ε₂) ≫ ε₂⁻¹ = ε₁⁻¹`. -/
 theorem rightUnitor_hom_eq_of_unitIso (X : D) :
-    (@MonoidalCategoryStruct.rightUnitor _ _ (monoidalCategoryStruct L W ε₁) X).hom =
-      (@MonoidalCategoryStruct.whiskerLeft _ _ (monoidalCategoryStruct L W ε₂)
+    (@rightUnitor _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε₁) X).hom =
+      (@whiskerLeft _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε₂)
           X unit₁ unit₂ (ε₁.inv ≫ ε₂.hom)) ≫
-        (@MonoidalCategoryStruct.rightUnitor _ _ (monoidalCategoryStruct L W ε₂) X).hom :=
+        (@rightUnitor _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε₂) X).hom :=
   Eq.trans
     (congrArg (fun f => f ≫ (rightUnitorCore L W ε₁).hom.app X)
-      ((congrArg (fun g => ((tensorBifunctor L W ε₁).obj X).map g)
+      ((congrArg (fun g => ((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε₁).obj X).map g)
             (unitIso_comp_inv L ε₁ ε₂)).symm.trans
-        (((tensorBifunctor L W ε₁).obj X).map_comp (ε₁.inv ≫ ε₂.hom) ε₂.inv)))
+        (((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε₁).obj X).map_comp (ε₁.inv ≫ ε₂.hom) ε₂.inv)))
     (assoc _ _ _)
 
 /-- **The left unitors of a localized monoidal structure at two choices of unit object**, the
 companion of `CategoryTheory.Localization.Monoidal.rightUnitor_hom_eq_of_unitIso`. -/
 theorem leftUnitor_hom_eq_of_unitIso (X : D) :
-    (@MonoidalCategoryStruct.leftUnitor _ _ (monoidalCategoryStruct L W ε₁) X).hom =
-      (@MonoidalCategoryStruct.whiskerRight _ _ (monoidalCategoryStruct L W ε₂)
+    (@leftUnitor _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε₁) X).hom =
+      (@whiskerRight _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε₂)
           unit₁ unit₂ (ε₁.inv ≫ ε₂.hom) X) ≫
-        (@MonoidalCategoryStruct.leftUnitor _ _ (monoidalCategoryStruct L W ε₂) X).hom :=
+        (@leftUnitor _ _ (CategoryTheory.Localization.Monoidal.monoidalCategoryStruct L W ε₂) X).hom :=
   Eq.trans
     (congrArg (fun f => f ≫ (leftUnitorCore L W ε₁).hom.app X)
-      ((congrArg (fun g => ((tensorBifunctor L W ε₁).map g).app X)
+      ((congrArg (fun g => ((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε₁).map g).app X)
             (unitIso_comp_inv L ε₁ ε₂)).symm.trans
-        (congrArg (fun θ => NatTrans.app θ X)
-          ((tensorBifunctor L W ε₁).map_comp (ε₁.inv ≫ ε₂.hom) ε₂.inv))))
+        (congrArg (fun θ => CategoryTheory.NatTrans.app θ X)
+          ((CategoryTheory.Localization.Monoidal.tensorBifunctor L W ε₁).map_comp (ε₁.inv ≫ ε₂.hom) ε₂.inv))))
     (assoc _ _ _)
 
 end CategoryTheory.Localization.Monoidal
 
 end
+end Stacks

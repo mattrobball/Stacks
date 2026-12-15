@@ -37,11 +37,12 @@ here under a primed name.
   property, is stable under composition.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open TensorProduct CategoryTheory CategoryTheory.Limits
+open _root_.TensorProduct _root_.CategoryTheory CategoryTheory.Limits
 
 section Transport
 
@@ -90,3 +91,4 @@ public theorem flat_isStableUnderCompositionNoetherian' :
 end TopologicalRing
 
 end
+end Stacks

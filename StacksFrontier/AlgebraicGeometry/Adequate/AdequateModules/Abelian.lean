@@ -88,7 +88,7 @@ namespace Stacks.Adequate
 
 open scoped ZeroObject
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-! ### Kernels and finite products of adequate modules -/
 
@@ -148,7 +148,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The affine object of the site underlying an algebra of the site over an affine `Spec A`. -/
 public instance isAffine_affineSpecOver_obj (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (Z : (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ) :
+    (Z : (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ) :
     IsAffine ((affineSpecOver B A f).obj Z).left.obj :=
   inferInstanceAs (IsAffine (Spec _))
 

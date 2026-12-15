@@ -80,7 +80,7 @@ theorem topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor {X : Scheme.{
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (hD : D ≠ ⊤) :
     topologicalKrullDim D.subscheme = (n : WithBot ℕ∞) := by
   have := Stacks.Divisors.nonempty_subscheme_of_ne_top D hD
-  exact (equidimensional_and_topologicalKrullDim_of_relativeDimension k (D.subschemeι ≫ p) n
+  exact (AlgebraicGeometry.equidimensional_and_topologicalKrullDim_of_relativeDimension k (D.subschemeι ≫ p) n
     (relativeDimension_subschemeι_of_isEffectiveCartierDivisor p n hp D)).2
 
 /-- A class of `CH_m(Y)`, `m = 0`, heterogeneously equal to a zero cycle class, has its degree. -/
@@ -100,8 +100,8 @@ theorem chowDegree_chowGroupDegreeEquiv_eq_of_heq {Y : Scheme.{u}} (sY : Y ⟶ S
 Stacks 02SO / 02TI. -/
 theorem chowCohomologyCapFundamentalClass_totalChernOfFiniteLocallyFree_one_heq
     (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (M : Y.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1]
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
+    (M : Y.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
     haveI := GenuineChern.isInvertible_of_rank_one M
     chowCohomologyCapFundamentalClass C (gysinSystemOfInvertible C) sY ((1 : ℕ) : ℤ) ((1 : ℕ) : ℤ)
         (totalChernOfFiniteLocallyFree C sY M 1) ≍
@@ -124,21 +124,21 @@ theorem chowDegree_invCap_fundamentalChowClass {Y : Scheme.{u}} (sY : Y ⟶ Spec
         ((invCap (fieldChowSituation k) sY M).capOnChow (fieldChowSituation k) sY ((0 : ℕ) : ℤ)
           (chowGroupCast (fieldChowSituation k) sY h
             (fundamentalChowClass (fieldChowSituation k) sY ((1 : ℕ) : ℤ)))) =
-      capDegree k sY (fun _ : Fin 1 => M)
+      AlgebraicGeometry.capDegree k sY (fun _ : Fin 1 => M)
         (fundamentalChowClass (fieldChowSituation k) sY ((1 : ℕ) : ℤ)) := by
-  rw [capDegree_succ, capDegree_zero]
+  rw [AlgebraicGeometry.capDegree_succ, AlgebraicGeometry.capDegree_zero]
 
 /-- The degree of `c₁(i^*𝓛) ∩ [Z]_1` on a closed subscheme `i : Z ⟶ X` is the degree of
 `c₁(𝓛) ∩ [Z]_1` on `X` (projection formula, Stacks 02SU). -/
 theorem capDegree_pullback_fundamentalChowClass {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsProper f] [Smooth f] (i : Z ⟶ X) [IsClosedImmersion i] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    capDegree k (i ≫ f) (fun _ : Fin 1 => (Scheme.Modules.pullback i).obj L)
+    AlgebraicGeometry.capDegree k (i ≫ f) (fun _ : Fin 1 => (Scheme.Modules.pullback i).obj L)
         (fundamentalChowClass (fieldChowSituation k) (i ≫ f) ((1 : ℕ) : ℤ)) =
-      capDegree k f (fun _ : Fin 1 => L)
+      AlgebraicGeometry.capDegree k f (fun _ : Fin 1 => L)
         (QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) f ((1 : ℕ) : ℤ))
           (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f i ((1 : ℕ) : ℤ))) := by
-  have h1 := capDegree_properChowPushforward k f (i ≫ f) i rfl (fun _ : Fin 1 => L)
+  have h1 := AlgebraicGeometry.capDegree_properChowPushforward k f (i ≫ f) i rfl (fun _ : Fin 1 => L)
     (fundamentalChowClass (fieldChowSituation k) (i ≫ f) ((1 : ℕ) : ℤ))
   rw [properChowPushforward_fundamentalChowClass_eq_mk] at h1
   exact h1
@@ -154,9 +154,9 @@ theorem codimensionDegree_closedSubschemeClass_mul_firstChernCap
     (hX : AlgebraicGeometry.RelativeDimension X.obj.hom 2) (D : X.obj.left.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (hD : D ≠ ⊤) (L : X.obj.left.Modules)
     [SheafOfModules.IsInvertible X.obj.left.presheaf X.obj.left.ringCatSheaf.property L]
-    (hL : Scheme.Modules.IsAmple X.obj.left L) :
-    haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
-      SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
+    (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X.obj.left L) :
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
         (hM := @GenuineChern.isFiniteLocallyFreeOfRank_one_of_isInvertible X.obj.left L ‹_›)
     haveI : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
     codimensionDegree X 2 (codimensionChowGroupCongr X.obj.hom (by norm_num)
@@ -164,13 +164,13 @@ theorem codimensionDegree_closedSubschemeClass_mul_firstChernCap
           (closedSubschemeClass X.obj.hom D.subschemeι 1)
           (totalChowClassCapFundamental X.obj.hom
             (totalChernKClass (fieldChowSituation k) X.obj.hom
-              (VectorBundleKZero.classOf X.obj.left L)) 1))) =
-      degreeWithRespectTo k X.obj.hom D.subschemeι 1
+              (AlgebraicGeometry.VectorBundleKZero.classOf X.obj.left L)) 1))) =
+      AlgebraicGeometry.degreeWithRespectTo k X.obj.hom D.subschemeι 1
         (topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor X.obj.hom 1 hX D hD) L hL := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     @GenuineChern.isFiniteLocallyFreeOfRank_one_of_isInvertible X.obj.left L ‹_›
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
   have : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
   set i := D.subschemeι
   have hreg := Stacks.AlgebraicGeometry.isRegularImmersion_subschemeι_of_isEffectiveCartierDivisor
@@ -178,13 +178,13 @@ theorem codimensionDegree_closedSubschemeClass_mul_firstChernCap
   have hY : AlgebraicGeometry.RelativeDimension (i ≫ X.obj.hom) 1 :=
     relativeDimension_subschemeι_of_isEffectiveCartierDivisor X.obj.hom 1 hX D
   set M := (Scheme.Modules.pullback i).obj L
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1 :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1 :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i L 1
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M 1
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M 1
   rw [codimensionIntersectionProduct_closedSubschemeClass X.obj.hom i hreg 1 hY 1 ((1 : ℕ) : ℤ),
     regularImmersionGysin_totalChowClassCapFundamental X.obj.hom i hreg 1 hY,
-    res_totalChernKClass, VectorBundleKZero.pullback_classOf, totalChernKClass_classOf,
+    res_totalChernKClass, AlgebraicGeometry.VectorBundleKZero.pullback_classOf, totalChernKClass_classOf,
     codimensionChowGroupCongr_chowGroupToCodimension,
     codimensionDegree_chowGroupToCodimension X hX (IsLocalRing.closedPoint k) (sub_self _)]
   refine (congrArg _ (properChowPushforward_chowGroupDegreeEquiv _ _ _ i rfl (sub_self _) _
@@ -197,7 +197,7 @@ theorem codimensionDegree_closedSubschemeClass_mul_firstChernCap
     (chowCohomologyCapFundamentalClass_totalChernOfFiniteLocallyFree_one_heq _ _ M)).trans ?_
   refine (chowDegree_invCap_fundamentalChowClass (i ≫ X.obj.hom) M _).trans ?_
   refine (capDegree_pullback_fundamentalChowClass X.obj.hom i L).trans ?_
-  exact (intersectionNumber_eq_chowDegree_iteratedFirstChernCap k X.obj.hom i 1
+  exact (AlgebraicGeometry.intersectionNumber_eq_chowDegree_iteratedFirstChernCap k X.obj.hom i 1
     (topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor X.obj.hom 1 hX D hD)
     (fun _ => L)).symm
 

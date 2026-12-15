@@ -38,16 +38,18 @@ quasi-separated algebraic space `T` to a quasi-separated algebraic space `Y` —
 * [Stacks Project, Lemma 75.8.3 (Tag 073B)](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u})) {T Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
   (hY : IsAlgebraicSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
   (t : D.system ⟶ (Functor.const Iᵒᵖ).obj Y) (g : D.limitCone.pt ⟶ Y)
@@ -93,12 +95,12 @@ def DescentSituation.baseChangeAlong : DescentSituation B S hS hZ I :=
 `Y`. -/
 theorem DescentSituation.baseChangeAlong_system_obj (j : Iᵒᵖ) :
     (D.baseChangeAlong B S hS hZ hY hYqs t g hg hT hTqc hTqs u).system.obj j =
-      pullback (t.app j) u := rfl
+      Limits.pullback (t.app j) u := rfl
 
 /-- The limit of the base change is the base change of the limit. -/
 theorem DescentSituation.baseChangeAlong_limitCone_pt :
     (D.baseChangeAlong B S hS hZ hY hYqs t g hg hT hTqc hTqs u).limitCone.pt =
-      pullback g u := rfl
+      Limits.pullback g u := rfl
 
 /-- The base change keeps the chosen index. -/
 theorem DescentSituation.baseChangeAlong_base :
@@ -127,3 +129,4 @@ end Stages
 end AlgebraicGeometry.Space
 
 end
+end Stacks

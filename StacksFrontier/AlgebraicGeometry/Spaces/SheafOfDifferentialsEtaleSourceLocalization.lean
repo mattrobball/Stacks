@@ -156,18 +156,20 @@ the complementary étale-base step; each is one `rfl` after extensionality.
   [Tag 03D7](https://stacks.math.columbia.edu/tag/03D7), the adjunction `a^* ⊣ a_*`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules (pushforwardModules pullbackAdjPushforwardModules
   inverseImageDerivationEquiv inverseImageDerivationEquiv_symm_postcomp)
-open AlgebraicGeometry.SheafOfModules (derivationEquivOfRingDataIso)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationEquivOfRingDataIso)
 
 universe t₀ w₀ v₀ u₀ u
 
 /-! ### Calculations with derivations -/
 
 namespace PresheafOfModulesOfCommRing.Derivation'
+open scoped _root_.PresheafOfModulesOfCommRing _root_.PresheafOfModulesOfCommRing.Derivation'
 
 variable {E : Type u₀} [Category.{v₀} E] {S₁ R : Eᵒᵖ ⥤ CommRingCat.{w₀}}
   {M N L : PresheafOfModules.{t₀} (R ⋙ forget₂ CommRingCat.{w₀} RingCat.{w₀})}
@@ -190,6 +192,7 @@ lemma postcomp_id (D : PresheafOfModulesOfCommRing.Derivation' M a₁) : D.postc
 end PresheafOfModulesOfCommRing.Derivation'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Transport of a relative derivation along an isomorphism of the ring data is natural in the
 coefficient module: both operations act on the underlying family of additive maps alone. -/
@@ -208,7 +211,7 @@ lemma derivationEquivOfRingDataIso_postcomp {E : Type u₀} [Category.{v₀} E]
   ext Z z
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U : AlgebraicSpaces B S hS}
 
 /-- The universal property of the sheaf of differentials is natural in the coefficient module:
@@ -496,3 +499,4 @@ theorem universalDerivation_etaleSourceLocalizationHom (a : U ⟶ X) (ha : IsEta
 end AlgebraicGeometry.Space
 
 end
+end Stacks

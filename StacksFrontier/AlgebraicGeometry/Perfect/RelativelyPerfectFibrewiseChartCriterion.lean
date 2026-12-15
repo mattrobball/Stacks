@@ -94,18 +94,20 @@ Nothing here is pinned to a universe: `X S : Scheme.{u}` and the rings of sectio
 * [Stacks Project, Lemma 20.55.3 (Tag 08IB)](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Relative perfectness from the chart reading of the fibrewise criterion.** Let `f : X ⟶ S`
 be flat and locally of finite presentation and let `E` be a pseudo-coherent object of `D(𝒪_X)`
@@ -147,11 +149,11 @@ module record where each stands:
   derived functor of sections, `Stacks.DerivedFunctor.isGE_totalRightDerived_obj`, asks `E` to be
   bounded below on the whole of `X`, and `X` is not assumed quasi-compact, so what is missing is
   that `RΓ(U, -)` annihilates an object whose restriction to `U` vanishes. -/
-public theorem isRelativelyPerfect_of_forall_chart_isBoundedBelow_and_fibres [Flat f]
-    [LocallyOfFinitePresentation f] (E : DerivedCategory X.Modules)
+public theorem isRelativelyPerfect_of_forall_chart_isBoundedBelow_and_fibres [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (hpc : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hchart : ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens) (_ : IsAffineOpen V)
+    (hchart : ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
       (e : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       (∃ a : ℤ, ((derivedSectionsUnbounded X U).obj E).IsGE a) ∧
@@ -160,9 +162,9 @@ public theorem isRelativelyPerfect_of_forall_chart_isBoundedBelow_and_fibres [Fl
               (algebraMap Γ(S, V) p.asIdeal.ResidueField)).functor.obj
             ((ModuleCat.restrictScalars (algebraMap Γ(S, V) Γ(X, U))).mapDerivedCategory.obj
               ((derivedSectionsUnbounded X U).obj E))).IsGE a) :
-    f.IsRelativelyPerfect E := by
+    (IsRelativelyPerfect f E) := by
   have hpcsec := ((pseudoCoherent_derivedSections_tfae f E hE).out 1 2).1 hpc
-  have hsec : ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+  have hsec : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (e : U ≤ f ⁻¹ᵁ V), SectionsRelativelyPerfect f E hV hU e := by
     intro U hU V hV e
     obtain ⟨hbdd, hfib⟩ := hchart U hU V hV e
@@ -181,3 +183,4 @@ public theorem isRelativelyPerfect_of_forall_chart_isBoundedBelow_and_fibres [Fl
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

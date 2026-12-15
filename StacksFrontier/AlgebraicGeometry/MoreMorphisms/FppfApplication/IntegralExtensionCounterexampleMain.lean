@@ -39,7 +39,9 @@ over the affine `S` always is after restriction to `U` — so no extension exist
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits Stacks.IntegralExtensionCounterexample
 
@@ -52,9 +54,9 @@ no integral morphism over `S` at all — surjective or not — has base change a
 isomorphic to `f` over `U`. (Only affineness of the morphism over `S` is used, so this is
 stronger than the failure of [Stacks, Tag 0CNX].) -/
 theorem exists_isIntegralHom_surjective_not_baseChange :
-    ∃ (S : Scheme.{u}) (U : S.Opens) (V : Scheme.{u}) (f : V ⟶ U.toScheme),
-      ¬ QuasiCompact U.ι ∧ IsIntegralHom f ∧ Surjective f ∧
-        ∀ (A : Scheme.{u}) (a : A ⟶ S), IsIntegralHom a →
+    ∃ (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (V : AlgebraicGeometry.Scheme.{u}) (f : V ⟶ U.toScheme),
+      ¬ AlgebraicGeometry.QuasiCompact U.ι ∧ AlgebraicGeometry.IsIntegralHom f ∧ AlgebraicGeometry.Surjective f ∧
+        ∀ (A : AlgebraicGeometry.Scheme.{u}) (a : A ⟶ S), AlgebraicGeometry.IsIntegralHom a →
           IsEmpty (Over.mk f ≅ (Over.pullback U.ι).obj (Over.mk a)) := by
   obtain ⟨G⟩ := nonempty_gluedCover.{u}
   refine ⟨Sch.{u}, Uo.{u}, G.carrier, G.str, not_quasiCompact_Uo, inferInstance, inferInstance,
@@ -67,9 +69,9 @@ So the hypothesis `[QuasiCompact U.ι]` of
 `AlgebraicGeometry.exists_integral_surjective_extension` — which says that `U` is retrocompact in
 `S` — cannot be dropped. -/
 theorem not_forall_exists_integral_surjective_extension :
-    ¬ ∀ (S : Scheme.{u}) (U : S.Opens) (V : Scheme.{u}) (f : V ⟶ U.toScheme),
-        IsIntegralHom f → Surjective f →
-        ∃ (W : Scheme.{u}) (g : W ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+    ¬ ∀ (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (V : AlgebraicGeometry.Scheme.{u}) (f : V ⟶ U.toScheme),
+        AlgebraicGeometry.IsIntegralHom f → AlgebraicGeometry.Surjective f →
+        ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
           Nonempty (Over.mk f ≅ (Over.pullback U.ι).obj (Over.mk g)) := by
   intro h
   obtain ⟨S, U, V, f, -, hi, hs, hno⟩ := exists_isIntegralHom_surjective_not_baseChange.{u}
@@ -97,15 +99,16 @@ shows this restriction cannot be removed. -/
 surjective integral V ⟶ U is the base change along U ↪ S of a surjective integral morphism \
 over S, as schemes over U; and the statement for an arbitrary open U is false"]
 theorem exists_integral_surjective_extension_and_not_forall :
-    (∀ (S : Scheme.{u}) (U : S.Opens) [QuasiCompact U.ι] (V : Scheme.{u}) (f : V ⟶ U.toScheme)
-        [IsIntegralHom f] [Surjective f],
-        ∃ (W : Scheme.{u}) (g : W ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+    (∀ (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) [AlgebraicGeometry.QuasiCompact U.ι] (V : AlgebraicGeometry.Scheme.{u}) (f : V ⟶ U.toScheme)
+        [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.Surjective f],
+        ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
           Nonempty (Over.mk f ≅ (Over.pullback U.ι).obj (Over.mk g))) ∧
-      ¬ ∀ (S : Scheme.{u}) (U : S.Opens) (V : Scheme.{u}) (f : V ⟶ U.toScheme),
-        IsIntegralHom f → Surjective f →
-        ∃ (W : Scheme.{u}) (g : W ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+      ¬ ∀ (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (V : AlgebraicGeometry.Scheme.{u}) (f : V ⟶ U.toScheme),
+        AlgebraicGeometry.IsIntegralHom f → AlgebraicGeometry.Surjective f →
+        ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
           Nonempty (Over.mk f ≅ (Over.pullback U.ι).obj (Over.mk g)) :=
   ⟨fun _ U _ _ f _ _ ↦ exists_integral_surjective_extension U f,
     not_forall_exists_integral_surjective_extension⟩
 
 end AlgebraicGeometry
+end Stacks

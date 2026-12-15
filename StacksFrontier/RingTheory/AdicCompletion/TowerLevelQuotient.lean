@@ -63,9 +63,10 @@ Everything is in the namespace `Crystalline.PAdicCompletion`.
 * [Stacks Project, Lemma 60.19.3, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u w w'
 
@@ -100,7 +101,7 @@ public theorem exists_nsmul_of_towerLevel_eq_zero
       ∃ u : M, rho (e + 1) x = (p ^ (N + e) : ℕ) • rho (e + 1) u)
     (hann : ∀ (e : ℕ) (z : P e), (p ^ (N + e) : ℕ) • z = 0)
     (hsep : ∀ x : M, (∀ e : ℕ, rho e x = 0) → x = 0)
-    [IsPrecomplete (pAdicIdeal (A := R) p) M]
+    [IsPrecomplete (DividedPowers.pAdicIdeal (A := R) p) M]
     (e : ℕ) (x : M) (hx : rho e x = 0) :
     ∃ y : M, x = (p ^ (N + e) : ℕ) • y := by
   classical
@@ -157,14 +158,14 @@ public theorem exists_nsmul_of_towerLevel_eq_zero
           hYsucc (j + k)
         rw [hstep', add_sub_right_comm, hw, smul_add, pow_nsmul_pow_nsmul]
   have hcauchy : ∀ {m n : ℕ}, m ≤ n →
-      Y m ≡ Y n [SMOD (pAdicIdeal (A := R) p ^ m • (⊤ : Submodule R M))] := by
+      Y m ≡ Y n [SMOD (DividedPowers.pAdicIdeal (A := R) p ^ m • (⊤ : Submodule R M))] := by
     intro m n hmn
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
     rw [SModEq.sub_mem]
     obtain ⟨w, hw⟩ := hdiff m k
     refine (mem_pow_smul_top_iff p R m _).mpr ⟨-w, ?_⟩
     rw [smul_neg, ← hw, neg_sub]
-  obtain ⟨L, hL⟩ := IsPrecomplete.prec' (I := pAdicIdeal (A := R) p) Y hcauchy
+  obtain ⟨L, hL⟩ := IsPrecomplete.prec' (I := DividedPowers.pAdicIdeal (A := R) p) Y hcauchy
   refine ⟨L, sub_eq_zero.mp (hsep (x - c • L) fun a => ?_)⟩
   obtain ⟨w, hw⟩ := (mem_pow_smul_top_iff p R (N + a + a) _).mp
     (SModEq.sub_mem.mp (hL (N + a + a)))
@@ -188,9 +189,9 @@ public theorem mem_pow_smul_top_iff_towerLevel_eq_zero
       ∃ u : M, rho (e + 1) x = (p ^ (N + e) : ℕ) • rho (e + 1) u)
     (hann : ∀ (e : ℕ) (z : P e), (p ^ (N + e) : ℕ) • z = 0)
     (hsep : ∀ x : M, (∀ e : ℕ, rho e x = 0) → x = 0)
-    [IsPrecomplete (pAdicIdeal (A := R) p) M]
+    [IsPrecomplete (DividedPowers.pAdicIdeal (A := R) p) M]
     (e : ℕ) (x : M) :
-    x ∈ (pAdicIdeal (A := R) p ^ (N + e) • (⊤ : Submodule R M)) ↔ rho e x = 0 := by
+    x ∈ (DividedPowers.pAdicIdeal (A := R) p ^ (N + e) • (⊤ : Submodule R M)) ↔ rho e x = 0 := by
   refine ⟨fun hx => ?_, fun hx => ?_⟩
   · obtain ⟨y, rfl⟩ := (mem_pow_smul_top_iff p R (N + e) x).mp hx
     rw [map_nsmul, hann e (rho e y)]
@@ -207,8 +208,8 @@ public noncomputable def towerLevelEquiv
     (hann : ∀ (e : ℕ) (z : P e), (p ^ (N + e) : ℕ) • z = 0)
     (hsep : ∀ x : M, (∀ e : ℕ, rho e x = 0) → x = 0)
     (hsurj : ∀ e : ℕ, Function.Surjective (rho e))
-    [IsPrecomplete (pAdicIdeal (A := R) p) M] (e : ℕ) :
-    (M ⧸ (pAdicIdeal (A := R) p ^ (N + e) • (⊤ : Submodule R M))) ≃ₗ[R] P e :=
+    [IsPrecomplete (DividedPowers.pAdicIdeal (A := R) p) M] (e : ℕ) :
+    (M ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ (N + e) • (⊤ : Submodule R M))) ≃ₗ[R] P e :=
   (Submodule.quotEquivOfEq _ (LinearMap.ker (rho e))
       (Submodule.ext fun z =>
         mem_pow_smul_top_iff_towerLevel_eq_zero p rho N hmono hstep hann hsep e z)).trans
@@ -222,7 +223,7 @@ public noncomputable def towerLevelEquiv
     (hann : ∀ (e : ℕ) (z : P e), (p ^ (N + e) : ℕ) • z = 0)
     (hsep : ∀ x : M, (∀ e : ℕ, rho e x = 0) → x = 0)
     (hsurj : ∀ e : ℕ, Function.Surjective (rho e))
-    [IsPrecomplete (pAdicIdeal (A := R) p) M] (e : ℕ) (x : M) :
+    [IsPrecomplete (DividedPowers.pAdicIdeal (A := R) p) M] (e : ℕ) (x : M) :
     towerLevelEquiv p rho N hmono hstep hann hsep hsurj e (Submodule.Quotient.mk x) =
       rho e x := rfl
 
@@ -236,12 +237,12 @@ public theorem towerLevelEquiv_transitionMap
     (hann : ∀ (e : ℕ) (z : P e), (p ^ (N + e) : ℕ) • z = 0)
     (hsep : ∀ x : M, (∀ e : ℕ, rho e x = 0) → x = 0)
     (hsurj : ∀ e : ℕ, Function.Surjective (rho e))
-    [IsPrecomplete (pAdicIdeal (A := R) p) M] {a b : ℕ} (hab : a ≤ b)
+    [IsPrecomplete (DividedPowers.pAdicIdeal (A := R) p) M] {a b : ℕ} (hab : a ≤ b)
     (pi : P b →ₗ[R] P a) (hpi : ∀ x : M, pi (rho b x) = rho a x)
-    (z : M ⧸ (pAdicIdeal (A := R) p ^ (N + b) • (⊤ : Submodule R M))) :
+    (z : M ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ (N + b) • (⊤ : Submodule R M))) :
     pi (towerLevelEquiv p rho N hmono hstep hann hsep hsurj b z) =
       towerLevelEquiv p rho N hmono hstep hann hsep hsurj a
-        (AdicCompletion.transitionMap (pAdicIdeal (A := R) p) M
+        (AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) M
           (Nat.add_le_add_left hab N) z) := by
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ z
   rw [towerLevelEquiv_mk, transitionMap_mk, towerLevelEquiv_mk, hpi]
@@ -253,3 +254,4 @@ end PAdicCompletion
 end Crystalline
 
 end
+end Stacks

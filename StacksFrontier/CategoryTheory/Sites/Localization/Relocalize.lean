@@ -71,7 +71,8 @@ Tags covered: 04IL.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v v' u u'
 
@@ -461,3 +462,4 @@ def relocalizeStructureMap (G : (Over V)ᵒᵖ ⥤ Type v) :
   naturality _ _ _ := by ext s; rfl
 
 end CategoryTheory.OverShriek
+end Stacks

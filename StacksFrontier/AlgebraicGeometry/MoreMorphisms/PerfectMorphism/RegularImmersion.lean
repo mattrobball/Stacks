@@ -60,14 +60,16 @@ canonical isomorphism into
 * [The Stacks Project, Definition 31.21.4 (063J)](https://stacks.math.columbia.edu/tag/063J)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A surjective ring homomorphism whose kernel is spanned by a Koszul-regular family is a local
 complete intersection homomorphism.
@@ -146,11 +148,11 @@ by Stacks 07EN. -/
   sga "6 VIII 1.7" "special case",
   sga "6 X 7.1" "more general",
   sga "6 X 7.12" "partial"]
-private theorem perfect_of_isKoszulRegularIdealSheaf_definingIdealOfHom {X Y : Scheme.{u}}
-    (j : X ⟶ Y) [IsClosedImmersion j]
+private theorem perfect_of_isKoszulRegularIdealSheaf_definingIdealOfHom {X Y : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j]
     (hj : IsKoszulRegularIdealSheaf Y.toRingedSpace (definingIdealOfHom j)) :
     Perfect j := by
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Perfect)
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Perfect)
     (fun V : {V : Y.affineOpens // j ⁻¹ᵁ V.val = ⊥ ∨
       ∃ (r : ℕ) (f : Fin r → Γ(Y, V.val)), Koszul.IsKoszulRegular f ∧
         RingHom.ker (j.app V.val).hom = Ideal.span (Set.range f)} => V.val.val) ?_ ?_
@@ -171,15 +173,15 @@ private theorem perfect_of_isKoszulRegularIdealSheaf_definingIdealOfHom {X Y : S
     · have : IsEmpty (j ⁻¹ᵁ V.val).toScheme :=
         ⟨fun x => by simpa [hVbot] using (j ⁻¹ᵁ V.val).range_ι.le ⟨x, rfl⟩⟩
       infer_instance
-    · have : IsAffine (j ⁻¹ᵁ V.val) := V.property.preimage j
-      refine HasRingHomProperty.of_iSup_eq_top (P := @Perfect)
-        (fun _ : PUnit.{u + 1} => ⟨⊤, isAffineOpen_top _⟩) iSup_const fun _ => ?_
-      refine (congrArg (fun φ => φ.hom.Perfect)
-        (morphismRestrict_appLE j V.val ⊤ ⊤ le_top)).mpr ?_
+    · have : AlgebraicGeometry.IsAffine (j ⁻¹ᵁ V.val) := V.property.preimage j
+      refine AlgebraicGeometry.HasRingHomProperty.of_iSup_eq_top (P := @Perfect)
+        (fun _ : PUnit.{u + 1} => ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) iSup_const fun _ => ?_
+      refine (congrArg (fun φ => (RingHom.Perfect φ.hom))
+        (AlgebraicGeometry.morphismRestrict_appLE j V.val ⊤ ⊤ le_top)).mpr ?_
       refine (j.appLE_congr _ V.val.ι_image_top (j ⁻¹ᵁ V.val).ι_image_top
-        fun φ => φ.hom.Perfect).mpr ?_
+        fun φ => (RingHom.Perfect φ.hom)).mpr ?_
       have happ : j.appLE V.val (j ⁻¹ᵁ V.val) le_rfl = j.app V.val :=
-        Scheme.Hom.appLE_eq_app j
+        AlgebraicGeometry.Scheme.Hom.appLE_eq_app j
       have hsurj : Function.Surjective (j.appLE V.val (j ⁻¹ᵁ V.val) le_rfl).hom := by
         rw [happ]
         exact j.app_surjective V.val V.property
@@ -198,7 +200,7 @@ presentation and hence perfect by Stacks 068A; perfectness composes by Stacks 06
   sga "6 VII 1.9" "more general",
   sga "6 VIII 1.7" "special case",
   sga "6 X 7.1" "partial"]
-theorem perfect_of_isKoszulRegularImmersion {X S : Scheme.{u}} (i : X ⟶ S) [IsImmersion i]
+theorem perfect_of_isKoszulRegularImmersion {X S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ S) [AlgebraicGeometry.IsImmersion i]
     (hi : IsKoszulRegularImmersion i) : Perfect i := by
   have h := @perfect_comp _ _ _ i.liftCoborder i.coborderRange.ι
     (perfect_of_isKoszulRegularIdealSheaf_definingIdealOfHom i.liftCoborder hi) inferInstance
@@ -211,10 +213,11 @@ immersion is Koszul-regular by Stacks 063K. -/
   sga "6 III 1.1.2",
   sga "6 VIII 1.7" "special case",
   sga "6 X 7.1" "partial"]
-theorem perfect_of_isRegularImmersion {X S : Scheme.{u}} (i : X ⟶ S) [IsImmersion i]
+theorem perfect_of_isRegularImmersion {X S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ S) [AlgebraicGeometry.IsImmersion i]
     (hi : IsRegularImmersion i) : Perfect i :=
   perfect_of_isKoszulRegularImmersion i (isKoszulRegularImmersion_of_isRegularImmersion i hi)
 
 end AlgebraicGeometry
 
 end
+end Stacks

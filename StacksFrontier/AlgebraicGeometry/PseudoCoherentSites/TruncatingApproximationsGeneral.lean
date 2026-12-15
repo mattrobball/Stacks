@@ -52,9 +52,10 @@ Only the `truncLE` half is restated: the `truncGE` half
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w
 
@@ -81,6 +82,7 @@ lemma IsDirectSummandOfFiniteFree.of_retract_general {F G : SheafOfModules.{w} R
   rw [Category.assoc, ← Category.assoc i, hir, Category.id_comp, ρ.retract]
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {R}
 
@@ -166,3 +168,4 @@ theorem exists_isStrictlyPerfect_boundedAbove_of_approximation_general
 end SheafOfModules
 
 end
+end Stacks

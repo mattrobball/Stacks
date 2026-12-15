@@ -55,11 +55,13 @@ specializations, and lifting of generizations — but the conclusions are about 
 quantities, and neither statement follows from the other.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- A continuous map of a quasi-sober space to a Kolmogorov space which identifies no two
 distinct points one of which specializes the other does not raise the Krull dimension: the
@@ -80,11 +82,11 @@ theorem topologicalKrullDim_le_of_injOn_specializes
   have hz : ∀ i : Fin p.length, z i.succ ⤳ z i.castSucc := fun i ↦
     (specializes_succ_castSucc_of_isGenericPoint p y hy i).map hf
   have hstrict (i : Fin p.length) :
-      IrreducibleCloseds.closureSingleton (z i.castSucc) <
-        IrreducibleCloseds.closureSingleton (z i.succ) := by
+      TopologicalSpace.IrreducibleCloseds.closureSingleton (z i.castSucc) <
+        TopologicalSpace.IrreducibleCloseds.closureSingleton (z i.succ) := by
     refine lt_of_le_of_ne ?_ ?_
-    · rw [← SetLike.coe_subset_coe, IrreducibleCloseds.coe_closureSingleton,
-        IrreducibleCloseds.coe_closureSingleton]
+    · rw [← SetLike.coe_subset_coe, TopologicalSpace.IrreducibleCloseds.coe_closureSingleton,
+        TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
       exact closure_minimal
         (Set.singleton_subset_iff.mpr (specializes_iff_mem_closure.mp (hz i))) isClosed_closure
     · intro heq
@@ -101,7 +103,7 @@ theorem topologicalKrullDim_le_of_injOn_specializes
       exact (ne_of_lt (p.step i)) (IrreducibleCloseds.ext hcar)
   exact le_iSup (fun r : LTSeries (IrreducibleCloseds Y) ↦ (r.length : WithBot ℕ∞))
     { length := p.length
-      toFun := fun i ↦ IrreducibleCloseds.closureSingleton (z i)
+      toFun := fun i ↦ TopologicalSpace.IrreducibleCloseds.closureSingleton (z i)
       step := hstrict }
 
 /-- An open generalizing map between quasi-sober spaces which identifies no two distinct points
@@ -150,7 +152,7 @@ theorem topologicalKrullDimAt_eq_of_isOpenMap_of_generalizingMap
       _ = topologicalKrullDim (↥(f '' (f ⁻¹' V.val))) :=
           topologicalKrullDim_image_eq_of_isOpen f hf hop hlift hnc (V.property.2.preimage hf)
       _ ≤ topologicalKrullDim (↥V.val) :=
-          (IsEmbedding.inclusion
+          (Topology.IsEmbedding.inclusion
             (Set.image_preimage_subset f V.val)).isInducing.topologicalKrullDim_le
   · calc (⨅ V : {V : Set Y // f a ∈ V ∧ IsOpen V}, topologicalKrullDim (↥V.val))
         ≤ topologicalKrullDim (↥(f '' W.val)) :=
@@ -162,3 +164,4 @@ theorem topologicalKrullDimAt_eq_of_isOpenMap_of_generalizingMap
 end Topology
 
 end
+end Stacks

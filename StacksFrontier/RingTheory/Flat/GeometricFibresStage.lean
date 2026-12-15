@@ -98,21 +98,23 @@ through `Spec`.
 * [Stacks Project, Tag 00R1](https://stacks.math.columbia.edu/tag/00R1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+open _root_.AlgebraicGeometry CategoryTheory CommRingCat
 open scoped TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The fibrewise form of geometric integrality for a ring map.** `Spec S ⟶ Spec R` is
 geometrically integral exactly when `S ⊗[R] K` is a domain for every field `K` carrying an
 `R`-algebra structure. -/
 theorem geometricallyIntegral_iff_forall_isDomain_tensorProduct (R S : Type u) [CommRing R]
     [CommRing S] [Algebra R S] :
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap R S))) ↔
+    AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S))) ↔
       ∀ (K : Type u) [Field K] [Algebra R K], IsDomain (S ⊗[R] K) := by
   rw [geometricallyIntegral_iff, geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   refine forall_congr' fun K => ?_
@@ -137,7 +139,7 @@ def geometricallyIntegralFibreLocus (A C : Type u) [CommRing A] [CommRing C] [Al
 geometrically integral fibre locus of `C`. -/
 theorem geometricallyIntegral_iff_forall_mem_geometricallyIntegralFibreLocus (A C : Type u)
     [CommRing A] [CommRing C] [Algebra A C] :
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap A C))) ↔
+    AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A C))) ↔
       ∀ p, p ∈ geometricallyIntegralFibreLocus A C := by
   rw [geometricallyIntegral_iff_forall_isDomain_tensorProduct]
   exact ⟨fun h p K _ _ _ => h K,
@@ -242,8 +244,8 @@ theorem mem_geometricallyIntegralFibreLocus_of_mem_rangeComap
 `Spec S ⟶ Spec R` is geometrically integral then so is `Spec S₀ ⟶ Spec A`. -/
 theorem geometricallyIntegral_of_comap_surjective
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap A R)))
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) :
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap A S₀))) := by
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) :
+    AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A S₀))) := by
   rw [geometricallyIntegral_iff_forall_isDomain_tensorProduct] at h
   rw [geometricallyIntegral_iff_forall_mem_geometricallyIntegralFibreLocus]
   exact fun p => mem_geometricallyIntegralFibreLocus_of_mem_rangeComap h p (hsurj p)
@@ -293,9 +295,9 @@ changes of those of `R_λ → S_λ`, so they are geometrically integral by
 `Algebra.mem_geometricallyIntegralFibreLocus_of_isPushout`. -/
 theorem exists_geometricallyIntegral_stage (i : Index R₀)
     (hopen : IsOpen (geometricallyIntegralFibreLocus (Base R₀ i) (Ring R₀ S₀ i)))
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))) :
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))) :
     ∃ j, i ≤ j ∧
-      GeometricallyIntegral (Spec.map (ofHom (algebraMap (Base R₀ j) (Ring R₀ S₀ j)))) := by
+      AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap (Base R₀ j) (Ring R₀ S₀ j)))) := by
   classical
   have : Algebra.IsPushout (Base R₀ i) A (Ring R₀ S₀ i) B := ringToRing_isPushout R₀ S₀ i
   have hS := (geometricallyIntegral_iff_forall_isDomain_tensorProduct A B).mp h
@@ -345,3 +347,4 @@ end FiniteTypeSystem
 end Algebra
 
 end
+end Stacks

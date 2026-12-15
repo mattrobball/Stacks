@@ -109,7 +109,7 @@ theorem isOpen_of_mem_irreducibleComponents_of_forall_exists_isIrreducible {C : 
   intro x hx
   obtain ⟨V, hVo, hxV, hVirr⟩ := h x
   obtain ⟨C', hC', hVC'⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible V hVirr
-  have hCC' : C = C' := component_eq_of_open_irreducible_nhd C C' hC hC' V hVo hVirr
+  have hCC' : C = C' := AlgebraicGeometry.component_eq_of_open_irreducible_nhd C C' hC hC' V hVo hVirr
     ⟨x, hx, hxV⟩ ⟨x, hVC' hxV, hxV⟩
   exact ⟨V, hCC' ▸ hVC', hVo, hxV⟩
 
@@ -119,7 +119,7 @@ theorem eq_of_mem_irreducibleComponents_of_forall_exists_isIrreducible {C C' : S
     (hC : C ∈ irreducibleComponents α) (hC' : C' ∈ irreducibleComponents α) {x : α}
     (hx : x ∈ C) (hx' : x ∈ C') : C = C' := by
   obtain ⟨V, hVo, hxV, hVirr⟩ := h x
-  exact component_eq_of_open_irreducible_nhd C C' hC hC' V hVo hVirr ⟨x, hx, hxV⟩ ⟨x, hx', hxV⟩
+  exact AlgebraicGeometry.component_eq_of_open_irreducible_nhd C C' hC hC' V hVo hVirr ⟨x, hx, hxV⟩ ⟨x, hx', hxV⟩
 
 end Components
 
@@ -184,8 +184,8 @@ theorem boundaryDivisorDualityInput : BoundaryDivisorDualityInput ℓ k := by
   have : LocallyOfFiniteType q := inferInstance
   have : LocallyOfFiniteType ((i ≫ fbar) ≫ q) := inferInstance
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian ((i ≫ fbar) ≫ q)
-  have : IsNoetherian Z := ⟨⟩
-  have hloc := exists_isOpen_isIrreducible_of_smooth ((i ≫ fbar) ≫ q)
+  have : AlgebraicGeometry.IsNoetherian Z := ⟨⟩
+  have hloc := AlgebraicGeometry.exists_isOpen_isIrreducible_of_smooth ((i ≫ fbar) ≫ q)
   let F := etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι
   let P := DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} (ZMod ℓ) Xbar) 0
   let Pi := etaleModuleDirectImage.{u, 0} (ZMod ℓ) i

@@ -72,9 +72,10 @@ directly.
 * [Stacks Project, Tag 02WG](https://stacks.math.columbia.edu/tag/02WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.MorphismProperty
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.MorphismProperty
 
 universe u
 
@@ -198,3 +199,4 @@ public instance universallySubmersive_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

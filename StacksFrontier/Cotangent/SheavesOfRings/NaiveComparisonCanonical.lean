@@ -46,47 +46,49 @@ the presentation `P₀ ⟶ B` and the naive cotangent complex `NL_{B/A}` of Tag 
 * [Stacks Project, Tag 08TW](https://stacks.math.columbia.edu/tag/08TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w v' u' w'
 
 /-! ### Morphisms of complexes concentrated in two degrees -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category C] [HasZeroMorphisms C] [HasZeroObject C]
   {ι : Type*} {c : ComplexShape ι} {i₀ i₁ : ι} (hi₀₁ : c.Rel i₀ i₁) (h : i₀ ≠ i₁)
 
 /-- The morphism `double f ⟶ double g` induced by a commuting square `f ≫ b = a ≫ g`. -/
 noncomputable def doubleMap {X₀ X₁ Y₀ Y₁ : C} (f : X₀ ⟶ X₁) (g : Y₀ ⟶ Y₁) (a : X₀ ⟶ Y₀)
-    (b : X₁ ⟶ Y₁) (comm : f ≫ b = a ≫ g) : double f hi₀₁ ⟶ double g hi₀₁ :=
-  mkHomFromDouble hi₀₁ h (a ≫ (doubleXIso₀ g hi₀₁).inv) (b ≫ (doubleXIso₁ g hi₀₁ h).inv)
-    (by rw [double_d g hi₀₁ h]; simp [reassoc_of% comm])
-    (fun k _ => by rw [double_d_eq_zero₀ _ _ _ _ h.symm, comp_zero])
+    (b : X₁ ⟶ Y₁) (comm : f ≫ b = a ≫ g) : HomologicalComplex.double f hi₀₁ ⟶ HomologicalComplex.double g hi₀₁ :=
+  HomologicalComplex.mkHomFromDouble hi₀₁ h (a ≫ (HomologicalComplex.doubleXIso₀ g hi₀₁).inv) (b ≫ (HomologicalComplex.doubleXIso₁ g hi₀₁ h).inv)
+    (by rw [HomologicalComplex.double_d g hi₀₁ h]; simp [reassoc_of% comm])
+    (fun k _ => by rw [HomologicalComplex.double_d_eq_zero₀ _ _ _ _ h.symm, comp_zero])
 
 /-- In the first degree `doubleMap` is the given map. -/
 @[simp]
 lemma doubleMap_f₀ {X₀ X₁ Y₀ Y₁ : C} (f : X₀ ⟶ X₁) (g : Y₀ ⟶ Y₁) (a : X₀ ⟶ Y₀)
     (b : X₁ ⟶ Y₁) (comm : f ≫ b = a ≫ g) :
     (doubleMap hi₀₁ h f g a b comm).f i₀ =
-      (doubleXIso₀ f hi₀₁).hom ≫ a ≫ (doubleXIso₀ g hi₀₁).inv :=
-  mkHomFromDouble_f₀ _ _ _ _ _ _
+      (HomologicalComplex.doubleXIso₀ f hi₀₁).hom ≫ a ≫ (HomologicalComplex.doubleXIso₀ g hi₀₁).inv :=
+  HomologicalComplex.mkHomFromDouble_f₀ _ _ _ _ _ _
 
 /-- In the second degree `doubleMap` is the given map. -/
 @[simp]
 lemma doubleMap_f₁ {X₀ X₁ Y₀ Y₁ : C} (f : X₀ ⟶ X₁) (g : Y₀ ⟶ Y₁) (a : X₀ ⟶ Y₀)
     (b : X₁ ⟶ Y₁) (comm : f ≫ b = a ≫ g) :
     (doubleMap hi₀₁ h f g a b comm).f i₁ =
-      (doubleXIso₁ f hi₀₁ h).hom ≫ b ≫ (doubleXIso₁ g hi₀₁ h).inv :=
-  mkHomFromDouble_f₁ _ _ _ _ _ _
+      (HomologicalComplex.doubleXIso₁ f hi₀₁ h).hom ≫ b ≫ (HomologicalComplex.doubleXIso₁ g hi₀₁ h).inv :=
+  HomologicalComplex.mkHomFromDouble_f₁ _ _ _ _ _ _
 
 /-- The isomorphism `double f ≅ double g` induced by isomorphisms of the two terms commuting with
 `f` and `g`. -/
 @[simps]
 noncomputable def doubleIsoOfIso {X₀ X₁ Y₀ Y₁ : C} (f : X₀ ⟶ X₁) (g : Y₀ ⟶ Y₁) (a : X₀ ≅ Y₀)
-    (b : X₁ ≅ Y₁) (comm : f ≫ b.hom = a.hom ≫ g) : double f hi₀₁ ≅ double g hi₀₁ where
+    (b : X₁ ≅ Y₁) (comm : f ≫ b.hom = a.hom ≫ g) : HomologicalComplex.double f hi₀₁ ≅ HomologicalComplex.double g hi₀₁ where
   hom := doubleMap hi₀₁ h f g a.hom b.hom comm
   inv := doubleMap hi₀₁ h g f a.inv b.inv (by
     rw [← cancel_epi a.hom, ← Category.assoc, ← comm]
@@ -97,6 +99,7 @@ noncomputable def doubleIsoOfIso {X₀ X₁ Y₀ Y₁ : C} (f : X₀ ⟶ X₁) (
 end HomologicalComplex
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -448,7 +451,7 @@ noncomputable def naiveCotangentComplexIsoCanonical :
     f.naiveCotangentComplex ≅
       Stacks.SheafOfModules.naiveCotangentComplex.{v, u, max u v w, u} X.J _ X.O
         f.fSharpInverseImage :=
-  Sheaf.naiveCotangentComplexIsoCanonical X.J f.fSharpInverseImage
+  CategoryTheory.Sheaf.naiveCotangentComplexIsoCanonical X.J f.fSharpInverseImage
 
 /-- **Stacks 08V2, the canonical map.** The canonical map `L_f ⟶ NL_f` of a morphism of ringed
 topoi `(f, f♯) : (Sh(C), 𝒪_C) ⟶ (Sh(D), 𝒪_D)`, into `NL_f = NL_{𝒪_C/f⁻¹𝒪_D}` of Tag 08TW: the
@@ -459,7 +462,7 @@ noncomputable def canonicalNaiveComparison :
     f.cotangentComplex ⟶
       Stacks.SheafOfModules.naiveCotangentComplex.{v, u, max u v w, u} X.J _ X.O
         f.fSharpInverseImage :=
-  Sheaf.canonicalNaiveComparison X.J f.fSharpInverseImage
+  CategoryTheory.Sheaf.canonicalNaiveComparison X.J f.fSharpInverseImage
 
 /-- **Stacks 08V2.** The canonical map `L_f ⟶ NL_f` is an isomorphism on the cohomology sheaf of
 every degree `≥ -1`; since `NL_f` has no terms outside degrees `-1` and `0`, it identifies the
@@ -468,11 +471,12 @@ naive cotangent complex with the truncation `τ_{≥ -1} L_f`. -/
 `τ_{≥ -1} L_f`: it is an isomorphism on the cohomology sheaf of every degree `≥ -1`, the naive
 complex having no terms outside degrees `-1` and `0`; the special case of Tag 08US"]
 theorem canonicalNaiveComparison_isIso_homologyMap (i : ℤ) (hi : -1 ≤ i) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     IsIso (HomologicalComplex.homologyMap f.canonicalNaiveComparison i) :=
-  Sheaf.canonicalNaiveComparison_isIso_homologyMap X.J f.fSharpInverseImage i hi
+  CategoryTheory.Sheaf.canonicalNaiveComparison_isIso_homologyMap X.J f.fSharpInverseImage i hi
 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

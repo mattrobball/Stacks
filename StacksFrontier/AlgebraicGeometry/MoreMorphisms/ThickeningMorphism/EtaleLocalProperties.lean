@@ -101,17 +101,17 @@ end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0BPJ, part (1).** Being locally quasi-finite is invariant under a cartesian
 morphism of thickenings of algebraic spaces whose two component maps are locally of finite
 type. -/
 @[stacks 0BPJ "locally_quasi_finite"]
-theorem isLocallyQuasiFinite_iff_of_cartesianMorphismOfThickenings
-    (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) :
-    IsLocallyQuasiFinite B S hS T.f ↔ IsLocallyQuasiFinite B S hS T.f' :=
-  holdsOnEveryEtaleChart_iff_of_cartesianMorphismOfThickenings B S hS T _
-    locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyQuasiFinite_iff_of_cartesianMorphismOfThickenings
+    (T : Stacks.AlgebraicGeometry.Space.CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) :
+    Stacks.AlgebraicGeometry.Space.IsLocallyQuasiFinite B S hS T.f ↔ Stacks.AlgebraicGeometry.Space.IsLocallyQuasiFinite B S hS T.f' :=
+  Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_iff_of_cartesianMorphismOfThickenings B S hS T _
+    Stacks.AlgebraicGeometry.locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
     fun E ↦ E.locallyQuasiFinite_iff
 
 /-- **Stacks 0BPJ, part (4).** In a cartesian morphism of thickenings of algebraic spaces whose
@@ -122,15 +122,15 @@ The vanishing of `Ω_{X/Y}` is expressed by the condition that the morphism of s
 commuting square of étale charts of `f` is formally unramified, which on an affine chart is the
 vanishing of the Kähler differentials of the corresponding ring map. -/
 @[stacks 0BPJ "vanishing_differentials"]
-theorem formallyUnramifiedCharts_iff_of_cartesianMorphismOfThickenings
-    (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) :
-    HoldsOnEveryEtaleChart B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.formallyUnramifiedCharts_iff_of_cartesianMorphismOfThickenings
+    (T : Stacks.AlgebraicGeometry.Space.CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS
         (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty Scheme.{u}) T.f ↔
-      HoldsOnEveryEtaleChart B S hS
+      Stacks.AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS
         (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty Scheme.{u}) T.f' := by
-  have h := isUnramified_iff_of_cartesianMorphismOfThickenings B S hS T
-  rw [isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramifiedCharts,
-    isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramifiedCharts] at h
+  have h := Stacks.AlgebraicGeometry.Space.isUnramified_iff_of_cartesianMorphismOfThickenings B S hS T
+  rw [Stacks.AlgebraicGeometry.Space.isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramifiedCharts,
+    Stacks.AlgebraicGeometry.Space.isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramifiedCharts] at h
   exact ⟨fun hf ↦ (h.mp ⟨T.locallyOfFiniteType_left, hf⟩).2,
     fun hf ↦ (h.mpr ⟨T.locallyOfFiniteType_right, hf⟩).2⟩
 

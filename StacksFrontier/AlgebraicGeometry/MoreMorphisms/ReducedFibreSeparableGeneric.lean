@@ -40,13 +40,15 @@ is formal smoothness of a map of residue fields, which is the separability of Ta
 * [Stacks Project, Tag 0320](https://stacks.math.columbia.edu/tag/0320)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Formal smoothness of a composite of ring maps whose second factor is an isomorphism. -/
 theorem formallySmooth_comp_iff_of_isIso_right {R S T : CommRingCat.{u}} (f : R ⟶ S)
@@ -61,18 +63,18 @@ theorem formallySmooth_comp_iff_of_isIso_left {R S T : CommRingCat.{u}} (f : R �
   exact RingHom.FormallySmooth.respectsIso.cancel_left_isIso f g
 
 /-- The local rings of the spectrum of a field are fields. -/
-theorem isField_stalk_Spec_field (K : Type u) [Field K] (x : Spec (.of K)) :
-    IsField ((Spec (.of K)).presheaf.stalk x) := by
-  let K' := (Spec.structureSheaf K).presheaf.stalk x
-  let : Algebra K K' := StructureSheaf.stalkAlgebra K x
+theorem isField_stalk_Spec_field (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (.of K)) :
+    IsField ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk x) := by
+  let K' := (AlgebraicGeometry.Spec.structureSheaf K).presheaf.stalk x
+  let : Algebra K K' := AlgebraicGeometry.StructureSheaf.stalkAlgebra K x
   have : x.asIdeal.IsPrime := x.isPrime
-  let : IsLocalization.AtPrime K' x.asIdeal := StructureSheaf.IsLocalization.to_stalk K x
+  let : IsLocalization.AtPrime K' x.asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk K x
   let e : K ≃ₐ[K] K' := IsLocalization.atUnits _ x.asIdeal.primeCompl
     (fun a ha ↦ by aesop (add simp IsUnit.mem_submonoid_iff))
   exact MulEquiv.isField (Field.toIsField K) e.toRingEquiv.symm.toMulEquiv
 
 /-- The residue map of a local ring of a scheme which is a field is an isomorphism. -/
-theorem Scheme.isIso_residue_of_isField (X : Scheme.{u}) (x : X)
+theorem Scheme.isIso_residue_of_isField (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hx : IsField (X.presheaf.stalk x)) : IsIso (X.residue x) := by
   refine (ConcreteCategory.isIso_iff_bijective _).2 ⟨?_, X.residue_surjective x⟩
   rw [injective_iff_map_eq_zero]
@@ -83,48 +85,48 @@ theorem Scheme.isIso_residue_of_isField (X : Scheme.{u}) (x : X)
 
 /-- Between local rings which are fields, a stalk map is formally smooth exactly when the
 residue field map is. -/
-theorem Scheme.Hom.formallySmooth_stalkMap_iff_residueFieldMap {X Y : Scheme.{u}} (φ : X ⟶ Y)
+theorem Scheme.Hom.formallySmooth_stalkMap_iff_residueFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y)
     (x : X) (hX : IsField (X.presheaf.stalk x)) (hY : IsField (Y.presheaf.stalk (φ x))) :
     (φ.stalkMap x).hom.FormallySmooth ↔ (φ.residueFieldMap x).hom.FormallySmooth := by
-  have := X.isIso_residue_of_isField x hX
-  have := Y.isIso_residue_of_isField (φ x) hY
+  have := (isIso_residue_of_isField X x hX)
+  have := (isIso_residue_of_isField Y (φ x) hY)
   rw [← formallySmooth_comp_iff_of_isIso_right (φ.stalkMap x) (X.residue x),
-    ← Scheme.residue_residueFieldMap, formallySmooth_comp_iff_of_isIso_left]
+    ← AlgebraicGeometry.Scheme.residue_residueFieldMap, formallySmooth_comp_iff_of_isIso_left]
 
 /-- Formal smoothness of the residue field map of a composite, the first residue field map being
 an isomorphism. -/
-theorem Scheme.Hom.formallySmooth_residueFieldMap_comp_iff_of_isIso_left {X Y Z : Scheme.{u}}
+theorem Scheme.Hom.formallySmooth_residueFieldMap_comp_iff_of_isIso_left {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (φ : X ⟶ Y) (ψ : Y ⟶ Z) (x : X) [IsIso (φ.residueFieldMap x)] :
     ((φ ≫ ψ).residueFieldMap x).hom.FormallySmooth ↔
       (ψ.residueFieldMap (φ x)).hom.FormallySmooth :=
-  by rw [Scheme.residueFieldMap_comp]; exact formallySmooth_comp_iff_of_isIso_right _ _
+  by rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]; exact formallySmooth_comp_iff_of_isIso_right _ _
 
 /-- Formal smoothness of the residue field map of a composite, the second residue field map
 being an isomorphism. -/
-theorem Scheme.Hom.formallySmooth_residueFieldMap_comp_iff_of_isIso_right {X Y Z : Scheme.{u}}
+theorem Scheme.Hom.formallySmooth_residueFieldMap_comp_iff_of_isIso_right {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (φ : X ⟶ Y) (ψ : Y ⟶ Z) (x : X) [IsIso (ψ.residueFieldMap (φ x))] :
     ((φ ≫ ψ).residueFieldMap x).hom.FormallySmooth ↔
       (φ.residueFieldMap x).hom.FormallySmooth :=
   by
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact formallySmooth_comp_iff_of_isIso_left (ψ.residueFieldMap _) _
 
 /-- Formal smoothness of a residue field map depends only on the morphism. -/
-theorem Scheme.Hom.formallySmooth_residueFieldMap_congr {X Y : Scheme.{u}} {φ ψ : X ⟶ Y}
+theorem Scheme.Hom.formallySmooth_residueFieldMap_congr {X Y : AlgebraicGeometry.Scheme.{u}} {φ ψ : X ⟶ Y}
     (e : φ = ψ) (x : X) :
     (φ.residueFieldMap x).hom.FormallySmooth ↔ (ψ.residueFieldMap x).hom.FormallySmooth := by
   subst e
   rfl
 
 /-- A preimmersion induces isomorphisms of residue fields. -/
-theorem Scheme.Hom.isIso_residueFieldMap_of_isPreimmersion {X Y : Scheme.{u}} (φ : X ⟶ Y)
-    [IsPreimmersion φ] (x : X) : IsIso (φ.residueFieldMap x) :=
+theorem Scheme.Hom.isIso_residueFieldMap_of_isPreimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y)
+    [AlgebraicGeometry.IsPreimmersion φ] (x : X) : IsIso (φ.residueFieldMap x) :=
   isIso_residueFieldMap_of_stalkMap_surjective φ x (φ.stalkMap_surjective x)
 
 /-- A surjective closed immersion carries generic points of irreducible components to generic
 points of irreducible components: it is a homeomorphism. -/
-theorem mem_genericPoints_of_isClosedImmersion_of_surjective {Z W : Scheme.{u}} (ρ : Z ⟶ W)
-    [IsClosedImmersion ρ] [Surjective ρ] {z : Z} (hz : z ∈ genericPoints Z) :
+theorem mem_genericPoints_of_isClosedImmersion_of_surjective {Z W : AlgebraicGeometry.Scheme.{u}} (ρ : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion ρ] [AlgebraicGeometry.Surjective ρ] {z : Z} (hz : z ∈ genericPoints Z) :
     ρ z ∈ genericPoints W := by
   refine mem_genericPoints_of_generalizingMap (f := ρ.base) (fun a w h => ?_) hz
   obtain ⟨a', rfl⟩ := ρ.surjective w
@@ -144,46 +146,46 @@ The smooth locus of the reduction contains every generic point, hence is dense. 
 @[ega "IV 17.15.12" "Second assertion"]
 theorem exists_dense_open_smooth_reduction_pullback_of_isTranscendentalSeparable {A : Type u}
     [CommRing A] [IsDomain A] (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hsep : ∀ x : X, x ∈ genericPoints X →
-      letI : Algebra ((Spec (.of A)).residueField (f x)) (X.residueField x) :=
+      letI : Algebra ((AlgebraicGeometry.Spec (.of A)).residueField (f x)) (X.residueField x) :=
         (f.residueFieldMap x).hom.toAlgebra
-      Algebra.IsTranscendentalSeparable ((Spec (.of A)).residueField (f x)) (X.residueField x)) :
-    let j : Spec (.of K) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A K))
-    ∃ (Z : Scheme.{u}) (ρ : Z ⟶ (pullback f j : Scheme.{u})),
-      IsClosedImmersion ρ ∧ Surjective ρ ∧ IsReduced Z ∧
-        ρ.ker = (pullback f j : Scheme.{u}).nilradical ∧
-        ∃ U : Z.Opens, Dense (U : Set Z) ∧ Smooth (U.ι ≫ ρ ≫ pullback.snd f j) := by
+      Algebra.IsTranscendentalSeparable ((AlgebraicGeometry.Spec (.of A)).residueField (f x)) (X.residueField x)) :
+    let j : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (ρ : Z ⟶ (Limits.pullback f j : AlgebraicGeometry.Scheme.{u})),
+      AlgebraicGeometry.IsClosedImmersion ρ ∧ AlgebraicGeometry.Surjective ρ ∧ AlgebraicGeometry.IsReduced Z ∧
+        ρ.ker = (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}).nilradical ∧
+        ∃ U : Z.Opens, Dense (U : Set Z) ∧ AlgebraicGeometry.Smooth (U.ι ≫ ρ ≫ pullback.snd f j) := by
   intro j
-  have : Flat j := flat_Spec_map_algebraMap_of_isFractionRing A K
-  have : IsPreimmersion j := IsPreimmersion.of_isLocalization (nonZeroDivisors A)
-  set I := Scheme.IdealSheafData.vanishingIdeal (X := (pullback f j : Scheme.{u}))
-    (⊤ : Closeds (pullback f j : Scheme.{u})) with hI
-  have hIn : I = (pullback f j : Scheme.{u}).nilradical := by simp [hI]
-  have hsurj : Surjective I.subschemeι := by
+  have : AlgebraicGeometry.Flat j := flat_Spec_map_algebraMap_of_isFractionRing A K
+  have : AlgebraicGeometry.IsPreimmersion j := AlgebraicGeometry.IsPreimmersion.of_isLocalization (nonZeroDivisors A)
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (X := (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}))
+    (⊤ : Closeds (Limits.pullback f j : AlgebraicGeometry.Scheme.{u})) with hI
+  have hIn : I = (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}).nilradical := by simp [hI]
+  have hsurj : AlgebraicGeometry.Surjective I.subschemeι := by
     refine ⟨?_⟩
-    rw [← Set.range_eq_univ, Scheme.IdealSheafData.range_subschemeι, hIn]
+    rw [← Set.range_eq_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hIn]
     simp
   set p := I.subschemeι ≫ pullback.snd f j with hp
   have hgen : ∀ z ∈ genericPoints I.subscheme, z ∈ p.smoothLocus := by
     intro z hz
     set w := I.subschemeι z
-    have hw : w ∈ genericPoints (pullback f j : Scheme.{u}) :=
+    have hw : w ∈ genericPoints (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}) :=
       mem_genericPoints_of_isClosedImmersion_of_surjective I.subschemeι hz
     have hx : pullback.fst f j w ∈ genericPoints X :=
-      mem_genericPoints_of_generalizingMap (Flat.generalizingMap _) hw
+      mem_genericPoints_of_generalizingMap (AlgebraicGeometry.Flat.generalizingMap _) hw
     have hfx : (f.residueFieldMap (pullback.fst f j w)).hom.FormallySmooth := by
-      let : Algebra ((Spec (.of A)).residueField (f (pullback.fst f j w)))
+      let : Algebra ((AlgebraicGeometry.Spec (.of A)).residueField (f (pullback.fst f j w)))
           (X.residueField (pullback.fst f j w)) :=
         (f.residueFieldMap (pullback.fst f j w)).hom.toAlgebra
       exact RingHom.formallySmooth_algebraMap.2
         ((Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).2 (hsep _ hx))
     have hZ : IsField (I.subscheme.presheaf.stalk z) :=
-      isField_stalk_of_closure_mem_irreducibleComponents _ z hz
-    have hK : IsField ((Spec (.of K)).presheaf.stalk (p z)) := isField_stalk_Spec_field K _
-    have := I.subschemeι.isIso_residueFieldMap_of_isPreimmersion z
-    have := j.isIso_residueFieldMap_of_isPreimmersion (pullback.snd f j w)
-    have := (pullback.fst f j).isIso_residueFieldMap_of_isPreimmersion w
+      AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents _ z hz
+    have hK : IsField ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk (p z)) := isField_stalk_Spec_field K _
+    have := (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_isPreimmersion I.subschemeι z)
+    have := (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_isPreimmersion j (pullback.snd f j w))
+    have := (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_isPreimmersion (pullback.fst f j) w)
     have h1 : ((pullback.fst f j ≫ f).residueFieldMap w).hom.FormallySmooth :=
       (Scheme.Hom.formallySmooth_residueFieldMap_comp_iff_of_isIso_left _ _ w).2 hfx
     have h2 : ((pullback.snd f j ≫ j).residueFieldMap w).hom.FormallySmooth :=
@@ -192,16 +194,17 @@ theorem exists_dense_open_smooth_reduction_pullback_of_isTranscendentalSeparable
       (Scheme.Hom.formallySmooth_residueFieldMap_comp_iff_of_isIso_right _ _ w).1 h2
     have h4 : ((I.subschemeι ≫ pullback.snd f j).residueFieldMap z).hom.FormallySmooth :=
       (Scheme.Hom.formallySmooth_residueFieldMap_comp_iff_of_isIso_left _ _ z).2 h3
-    rw [Scheme.Hom.mem_smoothLocus, p.formallySmooth_stalkMap_iff_residueFieldMap z hZ hK]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_smoothLocus, (AlgebraicGeometry.Scheme.Hom.formallySmooth_stalkMap_iff_residueFieldMap p z hZ hK)]
     exact h4
   refine ⟨I.subscheme, I.subschemeι, inferInstance, hsurj, inferInstance,
     ker_eq_nilradical_of_surjective _, p.smoothLocus,
     (dense_iff_closure_eq.mpr genericPoints.closure).mono hgen, ?_⟩
-  apply (Scheme.Hom.smoothLocus_eq_top_iff).mp
-  change Scheme.Hom.smoothLocus (p.smoothLocus.ι ≫ p) = ⊤
-  rw [← Scheme.Hom.preimage_smoothLocus_eq p.smoothLocus.ι p]
+  apply (AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff).mp
+  change AlgebraicGeometry.Scheme.Hom.smoothLocus (p.smoothLocus.ι ≫ p) = ⊤
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq p.smoothLocus.ι p]
   simp
 
 end AlgebraicGeometry
 
 end
+end Stacks

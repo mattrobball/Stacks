@@ -49,9 +49,11 @@ The statement is over `CommSemiring`, matching `Algebra.IsLocalIso`, rather than
 * [Stacks Project, Tag 096E](https://stacks.math.columbia.edu/tag/096E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- An algebra *identifies local rings* if for every prime `q` of the target the canonical map
 from the localization of the source at the preimage of `q` to the localization of the target at
@@ -89,3 +91,4 @@ theorem IdentifiesLocalRings.coe_localRingEquiv {R S : Type*} [CommSemiring R] [
 end Algebra
 
 end
+end Stacks

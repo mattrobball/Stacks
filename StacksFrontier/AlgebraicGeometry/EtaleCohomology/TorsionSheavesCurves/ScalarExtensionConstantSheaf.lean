@@ -30,8 +30,8 @@ the constant sheaf `E` to `X_{k'}` is bijective in a degree as soon as restricti
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -78,9 +78,9 @@ end RootsOfUnity
 section Constant
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
 
-omit [IsCurve k g] [Smooth g] [IsAlgClosed k'] in
+omit [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsAlgClosed k'] in
 /-- **Restriction of the cohomology of a constant sheaf cyclic of order `ℓ`** to `X_{k'}` is
 bijective in degree `q` once restriction of `μ_ℓ`-cohomology (moved along `π⁻¹ μ_ℓ ≅ μ_ℓ`) is:
 the two sheaves are isomorphic on `X`, `k` being algebraically closed. -/
@@ -130,10 +130,10 @@ theorem bijective_etaleCohomologyRestrictionMap_constantSheaf_scalarExtension
     (q : ℕ) (hq : 1 ≤ q) :
     Function.Bijective (etaleCohomologyRestrictionMap.{u, 0, u + 1} (scalarExtensionFst k k' g)
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) q) := by
-  rcases isAffine_or_isProjectiveMorphism k g with hX | hX
+  rcases AlgebraicGeometry.isAffine_or_isProjectiveMorphism k g with hX | hX
   · exact bijective_etaleCohomologyRestrictionMap_constantSheaf_of_rootsOfUnity g k' hℓ E hE q
       (bijective_rootsOfUnityRestriction_scalarExtension_of_isAffine g k' hℓ q hq)
-  · have := isProper_of_isProjectiveMorphism g hX
+  · have := AlgebraicGeometry.isProper_of_isProjectiveMorphism g hX
     exact bijective_etaleCohomologyRestrictionMap_constantSheaf_scalarExtension_of_isProper g k' hℓ
       E hE q hq
 

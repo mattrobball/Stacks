@@ -84,13 +84,15 @@ hypotheses carries them again, so the hypotheses are exactly those of Stacks 08J
 * [Stacks Project, Tag 08FI](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) (U : X.C)
 
@@ -507,3 +509,4 @@ end Restriction
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

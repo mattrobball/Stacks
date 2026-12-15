@@ -54,7 +54,7 @@ open TensorProduct
 
 universe u
 
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.Sheaves.FlatNeighbourhood
 
@@ -102,16 +102,16 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasSheafify J AddCommGrpCat] in
 /-- `φ(ℐ)𝒪'` is contained in `ℐ𝒪'`, objectwise. -/
 theorem extendIdealPresheaf_le :
     extendIdealPresheaf φ I ≤
-      (RingedSite.extendIdeal ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map φ)
+      (AlgebraicGeometry.RingedSite.extendIdeal ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map φ)
         I).toSubmodule := fun U ↦
-  Ideal.map_le_iff_le_comap.2 fun x hx ↦ RingedSite.mem_extendIdeal_of_mem _ I U x hx
+  Ideal.map_le_iff_le_comap.2 fun x hx ↦ AlgebraicGeometry.RingedSite.mem_extendIdeal_of_mem _ I U x hx
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasSheafify J AddCommGrpCat] in
 /-- **`ℐ𝒪'` consists of the sections of `𝒪'` lying locally in `φ(ℐ)𝒪'`.** -/
 theorem extendIdeal_eq_sheafify :
-    RingedSite.extendIdeal ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map φ) I =
+    AlgebraicGeometry.RingedSite.extendIdeal ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map φ) I =
       Stacks.SheafOfModules.Submodule.sheafify (extendIdealPresheaf φ I) := by
-  refine le_antisymm (RingedSite.extendIdeal_le _ I _ fun U x hx ↦ ?_) ?_
+  refine le_antisymm (AlgebraicGeometry.RingedSite.extendIdeal_le _ I _ fun U x hx ↦ ?_) ?_
   · exact Stacks.PresheafOfModules.Submodule.le_sheafify (J := J) (extendIdealPresheaf φ I) U
       (mem_extendIdealPresheaf_obj φ I hx)
   · exact _root_.SheafOfModules.Submodule.le_iff.2 fun U x hx ↦
@@ -188,7 +188,7 @@ abbrev ringSheafMap :
 abbrev extendedIdeal :
     _root_.SheafOfModules.Submodule
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O')) :=
-  RingedSite.extendIdeal (ringSheafMap φ) I
+  AlgebraicGeometry.RingedSite.extendIdeal (ringSheafMap φ) I
 
 /-- The unit of the sheafification of the presheaf tensor product `ℐ ⊗_𝒪 𝒪'`. -/
 abbrev tensorIdealSheafifyUnit :=
@@ -226,7 +226,7 @@ theorem tensorIdealUnitMap_unit_mem (Y : Cᵒᵖ)
       ((congrArg _ (map_add _ a b)).trans (map_add _ _ _)) (add_mem ha hb)
   | tmul x g =>
     have hx : (ringSheafMap φ).hom.app Y (I.ι.val.app Y x) ∈ (extendedIdeal φ I).obj Y :=
-      RingedSite.mem_extendIdeal_of_mem _ I Y _ x.property
+      AlgebraicGeometry.RingedSite.mem_extendIdeal_of_mem _ I Y _ x.property
     exact mem_extendedIdeal_of_eq φ I ((tensorIdealUnitMap_unit_tmul φ I Y x g).trans
       (mul_comm (show O'.obj.obj Y from (ringSheafMap φ).hom.app Y (I.ι.val.app Y x))
         (show O'.obj.obj Y from g)))

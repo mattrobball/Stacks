@@ -90,58 +90,58 @@ namespace AlgebraicGeometry.BigHOver
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (p : ℕ) [Fact p.Prime] (hSp : Stacks.Frobenius.IsInCharacteristic S p)
 
 include hSp in
 /-- Over a quasi-compact quasi-separated object every section of `X ↦ Γ(Xᵃʷⁿ, 𝒪)` is the stage `n`
 image of a global function, for some `n`. -/
-theorem exists_awnStageFun_eq_of_qcqs (X : BigHOver B S hS)
-    [CompactSpace ((BigHOver.toScheme B S hS).obj X)]
-    [QuasiSeparatedSpace ((BigHOver.toScheme B S hS).obj X)]
-    (y : Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤)) :
-    ∃ (n : ℕ) (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)), awnStageFun B S hS p hSp n X a = y := by
-  obtain ⟨x', hx'⟩ := (bijective_awnComparison_app B S hS p hSp X).2 y
-  obtain ⟨n, a, rfl⟩ := exists_colimitStage_eq B S hS p X x'
-  exact ⟨n, a, (awnComparison_colimitStage B S hS p hSp n X a).symm.trans hx'⟩
+theorem _root_.Stacks.AlgebraicGeometry.BigHOver.exists_awnStageFun_eq_of_qcqs (X : Stacks.AlgebraicGeometry.BigHOver B S hS)
+    [CompactSpace ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).obj X)]
+    [QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).obj X)]
+    (y : Γ((Stacks.AlgebraicGeometry.Scheme.absoluteWeakNormalization ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).obj X)), ⊤)) :
+    ∃ (n : ℕ) (a : Γ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).obj X, ⊤)), Stacks.AlgebraicGeometry.BigHOver.awnStageFun B S hS p hSp n X a = y := by
+  obtain ⟨x', hx'⟩ := (Stacks.AlgebraicGeometry.BigHOver.bijective_awnComparison_app B S hS p hSp X).2 y
+  obtain ⟨n, a, rfl⟩ := Stacks.AlgebraicGeometry.BigHOver.exists_colimitStage_eq B S hS p X x'
+  exact ⟨n, a, (Stacks.AlgebraicGeometry.BigHOver.awnComparison_colimitStage B S hS p hSp n X a).symm.trans hx'⟩
 
 include hSp in
 /-- **Restriction of `𝒪^{perf}` along a morphism to a quasi-compact quasi-separated object which
 is surjective on functions is surjective.** -/
-theorem surjective_awnSections_map_of_surjective_of_qcqs {V W : BigHOver B S hS} (f : W ⟶ V)
-    [CompactSpace ((BigHOver.toScheme B S hS).obj W)]
-    [QuasiSeparatedSpace ((BigHOver.toScheme B S hS).obj W)]
-    (hf : Function.Surjective ((BigHOver.toScheme B S hS).map f).appTop) :
-    Function.Surjective ((awnSections B S hS).map f.op) := by
+theorem _root_.Stacks.AlgebraicGeometry.BigHOver.surjective_awnSections_map_of_surjective_of_qcqs {V W : Stacks.AlgebraicGeometry.BigHOver B S hS} (f : W ⟶ V)
+    [CompactSpace ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).obj W)]
+    [QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).obj W)]
+    (hf : Function.Surjective ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).map f).appTop) :
+    Function.Surjective ((Stacks.AlgebraicGeometry.BigHOver.awnSections B S hS).map f.op) := by
   intro y
-  obtain ⟨n, b, hb⟩ := exists_awnStageFun_eq_of_qcqs p hSp W y
+  obtain ⟨n, b, hb⟩ := Stacks.AlgebraicGeometry.BigHOver.exists_awnStageFun_eq_of_qcqs p hSp W y
   obtain ⟨a, rfl⟩ := hf b
-  refine ⟨awnStageFun B S hS p hSp n V a, ?_⟩
-  have h := NatTrans.naturality_apply (perfectionStage B S hS p hSp n) f.op a
-  exact ((congrArg ((awnSections B S hS).map f.op)
-    (perfectionStage_app_apply B S hS p hSp n (op V) a).symm).trans h.symm).trans
-      ((perfectionStage_app_apply B S hS p hSp n (op W) _).trans hb)
+  refine ⟨Stacks.AlgebraicGeometry.BigHOver.awnStageFun B S hS p hSp n V a, ?_⟩
+  have h := NatTrans.naturality_apply (Stacks.AlgebraicGeometry.BigHOver.perfectionStage B S hS p hSp n) f.op a
+  exact ((congrArg ((Stacks.AlgebraicGeometry.BigHOver.awnSections B S hS).map f.op)
+    (Stacks.AlgebraicGeometry.BigHOver.perfectionStage_app_apply B S hS p hSp n (op V) a).symm).trans h.symm).trans
+      ((Stacks.AlgebraicGeometry.BigHOver.perfectionStage_app_apply B S hS p hSp n (op W) _).trans hb)
 
-variable [HasSheafify (fppfTopology B S hS) AddCommGrpCat.{u + 1}]
-  [(fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}]
-  [HasExt.{u + 1} (Sheaf (fppfTopology B S hS) AddCommGrpCat.{u + 1})]
-  [EnoughInjectives (Sheaf (fppfTopology B S hS) AddCommGrpCat.{u + 1})]
-  [EnoughInjectives (SheafOfModules.{u + 1} (perfectionRing B S hS))]
+variable [HasSheafify (Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS) AddCommGrpCat.{u + 1}]
+  [(Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}]
+  [HasExt.{u + 1} (Sheaf (Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS) AddCommGrpCat.{u + 1})]
+  [EnoughInjectives (Sheaf (Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS) AddCommGrpCat.{u + 1})]
+  [EnoughInjectives (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigHOver.perfectionRing B S hS))]
 
 include hSp in
 /-- **The squares of Example 0EVH.** At a square of the shape of More on Flatness, Example 0EVH,
 the canonical map of Stacks 0F16 at `𝒪^{perf}` is a quasi-isomorphism. -/
-theorem quasiIso_cSquare_perfectionModule_of_twoGenerator (sq : GeneratorAlmostBlowUpSquare B S hS)
-    (h : IsTwoGeneratorAlmostBlowUpModel ((BigHOver.toScheme B S hS).map sq.square.f₂₄)
-      ((BigHOver.toScheme B S hS).map sq.square.f₃₄))
-    (Rs : InjectiveResolution (perfectionModule B S hS)) :
+theorem _root_.Stacks.AlgebraicGeometry.BigHOver.quasiIso_cSquare_perfectionModule_of_twoGenerator (sq : Stacks.AlgebraicGeometry.GeneratorAlmostBlowUpSquare B S hS)
+    (h : Stacks.AlgebraicGeometry.IsTwoGeneratorAlmostBlowUpModel ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).map sq.square.f₂₄)
+      ((Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS).map sq.square.f₃₄))
+    (Rs : InjectiveResolution (Stacks.AlgebraicGeometry.BigHOver.perfectionModule B S hS)) :
     QuasiIso (Stacks.MayerVietoris.CanonicalMapOfComplexes.cSquare sq.square
       Rs.cochainComplex) := by
   obtain ⟨A, hA, f₁, f₂, iX, iX', iZ, hb, hz⟩ := h
   let := (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).modificationGraded
-  let K := BigHOver.toScheme B S hS
+  let K := Stacks.AlgebraicGeometry.BigHOver.toScheme B S hS
   obtain ⟨hm₀, hm₁, hmspan⟩ := Stacks.AlmostBlowUp.modification_two_charts A f₁ f₂
-  have := quasiIso_sections_map_ι'_of_iso_proj p hSp sq.square.X₂
+  have := Stacks.AlgebraicGeometry.BigHOver.quasiIso_sections_map_ι'_of_iso_proj p hSp sq.square.X₂
     (Stacks.AlmostBlowUp.modificationGrading A f₁ f₂) hm₀ hm₁ hmspan iX' Rs
   have hm := Stacks.AlmostBlowUp.twoGenerator_isPullback A f₁ f₂
   have hm' : IsPullback (Stacks.AlmostBlowUp.exceptionalToModification A f₁ f₂ ≫ iX'.inv)
@@ -155,16 +155,16 @@ theorem quasiIso_cSquare_perfectionModule_of_twoGenerator (sq : GeneratorAlmostB
       K.map sq.square.f₁₃ :=
     sq.isPullback.isoIsPullback_hom_snd _ _ hm'
   obtain ⟨he₀, he₁, hespan⟩ := Stacks.AlmostBlowUp.exceptional_two_charts A f₁ f₂
-  have := quasiIso_sections_map_ι'_of_iso_proj p hSp sq.square.X₁
+  have := Stacks.AlgebraicGeometry.BigHOver.quasiIso_sections_map_ι'_of_iso_proj p hSp sq.square.X₁
     (Stacks.AlmostBlowUp.exceptionalGrading A f₁ f₂) he₀ he₁ hespan eE Rs
-  have := quasiIso_sections_map_ι'_perfectionModule B S hS p hSp _ sq.isAffine_center Rs
-  have := quasiIso_sections_map_ι'_perfectionModule B S hS p hSp _ sq.isAffine_base Rs
+  have := Stacks.AlgebraicGeometry.BigHOver.quasiIso_sections_map_ι'_perfectionModule B S hS p hSp _ sq.isAffine_center Rs
+  have := Stacks.AlgebraicGeometry.BigHOver.quasiIso_sections_map_ι'_perfectionModule B S hS p hSp _ sq.isAffine_base Rs
   have hΓ : Function.Surjective (K.map sq.square.f₁₃).appTop := by
     rw [← heE, Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop]
     exact (ConcreteCategory.bijective_of_isIso (eE.hom.app ⊤)).2.comp
       ((Stacks.AlmostBlowUp.bijective_appTop_exceptionalToCenter A f₁ f₂).2.comp
         (ConcreteCategory.bijective_of_isIso (iZ.inv.app ⊤)).2)
-  have hcover := AlgebraicGeometry.Proj.basicOpen_sup_basicOpen_eq_top
+  have hcover := Stacks.AlgebraicGeometry.Proj.basicOpen_sup_basicOpen_eq_top
     (Stacks.AlmostBlowUp.exceptionalGrading A f₁ f₂) hespan
   have : CompactSpace (Proj (Stacks.AlmostBlowUp.exceptionalGrading A f₁ f₂)) := by
     refine ⟨?_⟩
@@ -179,8 +179,8 @@ theorem quasiIso_cSquare_perfectionModule_of_twoGenerator (sq : GeneratorAlmostB
   have : QuasiSeparatedSpace (K.obj sq.square.X₁) := eE.hom.isOpenEmbedding.quasiSeparatedSpace
   have : CompactSpace (K.obj sq.square.X₁) :=
     (Scheme.homeoOfIso eE.symm).surjective.compactSpace (Scheme.homeoOfIso eE.symm).continuous
-  have hsurj := surjective_awnSections_map_of_surjective_of_qcqs p hSp sq.square.f₁₃ hΓ
-  exact quasiIso_cSquare_perfectionModule sq Rs (fun d ↦ by
+  have hsurj := Stacks.AlgebraicGeometry.BigHOver.surjective_awnSections_map_of_surjective_of_qcqs p hSp sq.square.f₁₃ hΓ
+  exact Stacks.AlgebraicGeometry.BigHOver.quasiIso_cSquare_perfectionModule sq Rs (fun d ↦ by
     obtain ⟨b, hb⟩ := hsurj d
     exact ⟨b, 0, by rwa [map_zero, add_zero]⟩)
 

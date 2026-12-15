@@ -22,6 +22,7 @@ infimum is attained, i.e. that it really is Stacks' minimum.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 variable (X : Type*) [TopologicalSpace X]
@@ -137,7 +138,7 @@ private theorem topologicalKrullDimAt_le_of_isEmbedding_aux {f : X → Y}
 open embedding `f`, the dimensions at `x` and at `f x` agree. The two infima are cofinal in
 each other, since `f '' U` is an open neighbourhood of `f x` homeomorphic to `U`, and `f ⁻¹' V`
 is an open neighbourhood of `x` whose image `f '' (f ⁻¹' V)` is a subspace of `V`. -/
-theorem Topology.IsOpenEmbedding.topologicalKrullDimAt_eq {f : X → Y} (hf : IsOpenEmbedding f)
+theorem Topology.IsOpenEmbedding.topologicalKrullDimAt_eq {f : X → Y} (hf : Topology.IsOpenEmbedding f)
     (x : X) : topologicalKrullDimAt Y (f x) = topologicalKrullDimAt X x := by
   refine le_antisymm
     (le_iInf
@@ -150,7 +151,7 @@ theorem Topology.IsOpenEmbedding.topologicalKrullDimAt_eq {f : X → Y} (hf : Is
 `IsHomeomorph.topologicalKrullDim_eq`. -/
 theorem topologicalKrullDimAt_eq_of_homeomorph (e : X ≃ₜ Y) (x : X) :
     topologicalKrullDimAt X x = topologicalKrullDimAt Y (e x) :=
-  (e.isOpenEmbedding.topologicalKrullDimAt_eq x).symm
+  ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq e.isOpenEmbedding x)).symm
 
 end Homeomorph
 
@@ -196,3 +197,4 @@ theorem topologicalKrullDim_preimage_val (Y A : Set X) (hA : A ⊆ Y) :
 
 end Subspace
 
+end Stacks

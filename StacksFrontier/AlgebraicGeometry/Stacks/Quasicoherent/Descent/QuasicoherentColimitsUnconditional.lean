@@ -94,17 +94,19 @@ below are those statements over `hsurj`, and remain untagged for that reason alo
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uK u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GNC (2)** for `τ = fppf`, over essential surjectivity of `𝓕 ↦ 𝓕^a` alone:
 quasi-coherence of modules on the big fppf site of `S` is closed under colimits of shape `K`.
@@ -175,3 +177,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

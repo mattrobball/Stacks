@@ -35,15 +35,17 @@ It is a `def` rather than an `abbrev` deliberately: the consumers' instances are
 `inferInstanceAs` across the spelling, which is the behaviour a semireducible definition gives.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **`A`-linear global sections at the sheaf-of-modules spelling.** Global sections of a sheaf of
 `𝒪_X`-modules regarded as an `A`-module by restriction of scalars along
@@ -59,3 +61,4 @@ instance secsOver_additive : (secsOver f).Additive :=
 end AlgebraicGeometry
 
 end
+end Stacks

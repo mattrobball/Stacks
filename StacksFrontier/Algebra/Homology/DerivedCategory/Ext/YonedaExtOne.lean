@@ -39,13 +39,15 @@ uniquely.
 * [Stacks Project, Tag 0AUL](https://stacks.math.columbia.edu/tag/0AUL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
@@ -83,7 +85,7 @@ noncomputable def shortExactExtensionClass {S : ShortComplex C} (hS : S.ShortExa
 pullback in the first variable. -/
 structure ExtOneComparison where
   /-- The comparison between Yoneda extension classes and derived `Ext¹`. -/
-  equiv (B A : C) : YonedaExtOne B A ≃ Ext.{w} B A 1
+  equiv (B A : C) : YonedaExtOne B A ≃ Abelian.Ext.{w} B A 1
   /-- The map induced by pushing out an extension along a map of its extended objects. -/
   covariantMap {A A' B : C} (a : A ⟶ A') : YonedaExtOne B A → YonedaExtOne B A'
   /-- The map induced by pulling back an extension along a map of its quotient objects. -/
@@ -134,11 +136,11 @@ structure IsCanonicalExtOneComparison (c : ExtOneComparison (C := C)) : Prop whe
   /-- The comparison is natural in the covariant, extended object. -/
   covariant_naturality : ∀ {A A' B : C} (a : A ⟶ A') (x : YonedaExtOne B A),
     c.equiv B A' (c.covariantMap a x) =
-      (c.equiv B A x).comp (Ext.mk₀ a) (add_zero 1)
+      (c.equiv B A x).comp (Abelian.Ext.mk₀ a) (add_zero 1)
   /-- The comparison is natural in the contravariant, quotient object. -/
   contravariant_naturality : ∀ {A B B' : C} (b : B' ⟶ B) (x : YonedaExtOne B A),
     c.equiv B' A (c.contravariantMap b x) =
-      (Ext.mk₀ b).comp (c.equiv B A x) (zero_add 1)
+      (Abelian.Ext.mk₀ b).comp (c.equiv B A x) (zero_add 1)
   /-- The comparison takes a Baer sum to addition in derived `Ext¹`. -/
   map_baerSum : ∀ {A B E₁ E₂ E T : C}
       {i₁ : A ⟶ E₁} {p₁ : E₁ ⟶ B} {z₁ : i₁ ≫ p₁ = 0}
@@ -161,13 +163,13 @@ structure IsCanonicalExtOneComparison (c : ExtOneComparison (C := C)) : Prop whe
   covariant_boundary_commutes : ∀ {S : ShortComplex C} (hS : S.ShortExact) (X : C)
       (u : X ⟶ S.X₃),
     c.equiv X S.X₁ (yonedaCovariantBoundary c hS X u) =
-      hS.extClass.postcomp X rfl (Ext.mk₀ u)
+      hS.extClass.postcomp X rfl (Abelian.Ext.mk₀ u)
   /-- The pushout boundary in the Yoneda six-term sequence agrees with the boundary in the
   contravariant derived `Ext` long exact sequence. -/
   contravariant_boundary_commutes : ∀ {S : ShortComplex C} (hS : S.ShortExact) (Y : C)
       (u : S.X₁ ⟶ Y),
     c.equiv S.X₃ Y (yonedaContravariantBoundary c hS Y u) =
-      hS.extClass.precomp Y rfl (Ext.mk₀ u)
+      hS.extClass.precomp Y rfl (Abelian.Ext.mk₀ u)
 
 section Construction
 
@@ -182,7 +184,7 @@ equivalent extensions, so it descends to a bijection from `YonedaExtOne B A` ont
 `Ext^1_𝒜(B, A)`. -/
 @[sga "7 VII 3.2.5" "partial"]
 noncomputable def comparisonEquiv (B A : C) :
-    YonedaExtOne B A ≃ Ext.{w} B A 1 := by
+    YonedaExtOne B A ≃ Abelian.Ext.{w} B A 1 := by
   refine Equiv.ofBijective
     (_root_.Quotient.lift (extClassMap 0) fun _ _ hE => extClassMap_eq_of_equivalent hE)
     ⟨?_, ?_⟩
@@ -205,9 +207,9 @@ properties and `eq_comparison_of_isCanonical` their uniqueness"]
 noncomputable def comparison : ExtOneComparison (C := C) where
   equiv := comparisonEquiv
   covariantMap a x := (comparisonEquiv _ _).symm
-    ((comparisonEquiv _ _ x).comp (Ext.mk₀ a) (add_zero 1))
+    ((comparisonEquiv _ _ x).comp (Abelian.Ext.mk₀ a) (add_zero 1))
   contravariantMap b x := (comparisonEquiv _ _).symm
-    ((Ext.mk₀ b).comp (comparisonEquiv _ _ x) (zero_add 1))
+    ((Abelian.Ext.mk₀ b).comp (comparisonEquiv _ _ x) (zero_add 1))
 
 /-- `comparisonEquiv` sends the class of a short exact sequence to its derived extension
 class. -/
@@ -217,13 +219,13 @@ lemma comparisonEquiv_shortExact {S : ShortComplex C} (hS : S.ShortExact) :
 
 private lemma comparisonEquiv_covariantMap {A A' B : C} (a : A ⟶ A') (x : YonedaExtOne B A) :
     comparisonEquiv B A' (comparison.covariantMap a x) =
-      (comparisonEquiv B A x).comp (Ext.mk₀ a) (add_zero 1) :=
+      (comparisonEquiv B A x).comp (Abelian.Ext.mk₀ a) (add_zero 1) :=
   Equiv.apply_symm_apply _ _
 
 private lemma comparisonEquiv_contravariantMap {A B B' : C} (b : B' ⟶ B)
     (x : YonedaExtOne B A) :
     comparisonEquiv B' A (comparison.contravariantMap b x) =
-      (Ext.mk₀ b).comp (comparisonEquiv B A x) (zero_add 1) :=
+      (Abelian.Ext.mk₀ b).comp (comparisonEquiv B A x) (zero_add 1) :=
   Equiv.apply_symm_apply _ _
 
 private lemma quotient_eq_shortExact {B A : C} (E : YonedaExtension B A 0) :
@@ -315,3 +317,4 @@ end Construction
 end CategoryTheory.Abelian
 
 end
+end Stacks

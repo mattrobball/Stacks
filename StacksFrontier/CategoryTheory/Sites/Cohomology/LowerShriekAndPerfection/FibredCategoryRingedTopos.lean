@@ -43,7 +43,7 @@ base one.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sites.FibredCategory

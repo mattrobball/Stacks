@@ -32,13 +32,15 @@ coefficients killed by `n` vanishes above `d`) from one scheme to another:
 * [Stacks Project, Tag 09ZI](https://stacks.math.columbia.edu/tag/09ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 open Stacks.EtaleCohomology
 
@@ -75,7 +77,7 @@ open immersions with pairwise disjoint images covering `Y`. If `d` bounds the co
 `Uₖ` with coefficients killed by `n`, then it bounds that of `Y`. -/
 theorem isTorsionVanishingBound_of_disjoint_cover {Y : Scheme.{u}} {ι : Type} [Finite ι]
     {U : ι → Scheme.{u}} (j : ∀ k, U k ⟶ Y) [∀ k, IsOpenImmersion (j k)]
-    (hdisj : Pairwise fun k m => Disjoint (Set.range (j k).base) (Set.range (j m).base))
+    (hdisj : _root_.Pairwise fun k m => Disjoint (Set.range (j k).base) (Set.range (j m).base))
     (hcov : ⋃ k, Set.range (j k).base = Set.univ) {n : ℕ} {d : WithBot ℕ∞}
     (h : ∀ k, IsTorsionVanishingBound (U k) n d) : IsTorsionVanishingBound Y n d := by
   classical
@@ -138,3 +140,4 @@ theorem isTorsionVanishingBound_spec_of_henselianLocalRing (A : Type u) [CommRin
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

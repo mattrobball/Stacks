@@ -34,32 +34,35 @@ squares of charts. The scheme statement then applies on the nose.
 * [Stacks Project, Tag 03XF](https://stacks.math.columbia.edu/tag/03XF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An algebraic space over `S` locally of finite type over a locally Noetherian algebraic
 space is locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
-    HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) := by
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
+    HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) := by
   obtain ⟨V, b, hbSurj, hbEtale, hVnoeth⟩ := hN
   obtain ⟨U, a, h, haEtale, hcomm, haSurj, -⟩ :=
     exists_etale_chart_square_over B S hS hX hY f V b hbEtale
   refine ⟨U, a, haSurj hbSurj, haEtale, ?_⟩
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     hf U V a b h haEtale hbEtale hcomm
-  exact LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map h)
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map h)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

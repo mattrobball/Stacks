@@ -35,7 +35,7 @@ Tag 0DNK applies with the affine, hence quasi-separated, base `V`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.RelativeVeryAmple
 open Stacks.AmpleLocallyClosed (pullbackModule)
@@ -49,7 +49,7 @@ variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 /-- The pullback of the external tensor product `pr₁^* L ⊗ pr₂^* N` along a morphism
 `φ : W ⟶ X ×_S Y` is `(φ ≫ pr₁)^* L ⊗ (φ ≫ pr₂)^* N`: pullback commutes with the tensor product
 and with composition. -/
-def pullbackExternalTensorIso {W : Scheme.{u}} (φ : W ⟶ pullback f g) (L : X.Modules)
+def pullbackExternalTensorIso {W : Scheme.{u}} (φ : W ⟶ Limits.pullback f g) (L : X.Modules)
     (N : Y.Modules) :
     (modulePullback φ.toLRSHom.toShHom).obj (externalTensor f g L N) ≅
       tensorModules W ((modulePullback (φ ≫ pullback.fst f g).toLRSHom.toShHom).obj L)
@@ -104,13 +104,13 @@ theorem isRelativelyAmple_externalTensor (hL : Stacks.RelativeAmple.IsRelatively
   have : IsAffine V := hV
   let LV := pullbackModule (f ⁻¹ᵁ V).ι L
   let NV := pullbackModule (g ⁻¹ᵁ V).ι N
-  have hP : IsAmple (pullback (f ∣_ V) (g ∣_ V)) (externalTensor (f ∣_ V) (g ∣_ V) LV NV) :=
+  have hP : IsAmple (Limits.pullback (f ∣_ V) (g ∣_ V)) (externalTensor (f ∣_ V) (g ∣_ V) LV NV) :=
     isAmple_externalTensor (f ∣_ V) (g ∣_ V) LV NV (hL.2 V hV) (hN.2 V hV)
   let φ := pullback.map (f ∣_ V) (g ∣_ V) f g (f ⁻¹ᵁ V).ι (g ⁻¹ᵁ V).ι V.ι
     (morphismRestrict_ι f V) (morphismRestrict_ι g V)
-  let ε : ((pullback.fst f g ≫ f) ⁻¹ᵁ V).toScheme ≅ pullback (f ∣_ V) (g ∣_ V) :=
+  let ε : ((pullback.fst f g ≫ f) ⁻¹ᵁ V).toScheme ≅ Limits.pullback (f ∣_ V) (g ∣_ V) :=
     ((Scheme.Hom.isoOpensRange φ) ≪≫
-      (pullback f g).isoOfEq (opensRange_pullbackMap_morphismRestrict f g V)).symm
+      (Limits.pullback f g).isoOfEq (opensRange_pullbackMap_morphismRestrict f g V)).symm
   have hε : ε.hom ≫ φ = ((pullback.fst f g ≫ f) ⁻¹ᵁ V).ι := by
     have h₀ : (Scheme.Hom.isoOpensRange φ).inv ≫ φ = φ.opensRange.ι := by
       rw [Iso.inv_comp_eq, Scheme.Hom.isoOpensRange_hom_ι]

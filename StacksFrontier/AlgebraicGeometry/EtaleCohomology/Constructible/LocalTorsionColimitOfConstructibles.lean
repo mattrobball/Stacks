@@ -87,17 +87,19 @@ arbitrary preadditive category with cokernels.
 * [Stacks Project, Tag 0DDC](https://stacks.math.columbia.edu/tag/0DDC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-! ### Division by an integer -/
@@ -252,7 +254,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 private abbrev uliftIntSheafEquivalence (Z : B.Scheme) :
     Sheaf (SmallEtale.topology B Z.obj Z.property) AddCommGrpCat.{u + 1} ≌
       Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} (ULift.{u + 1} ℤ)) :=
-  Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
+  CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
     AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
 
 private theorem additive_uliftIntSheafEquivalence_functor (Z : B.Scheme) :
@@ -309,7 +311,7 @@ private theorem isFiniteLocallyConstant_of_nsmul_id_eq_zero (Z : B.Scheme) (n : 
       (ModuleCat.moduleFinite_restrictScalars_of_ringEquiv (ULift.ringEquiv (R := ℤ)).symm M)
   · exact (sheafCompose (SmallEtale.topology B Z.obj Z.property)
       ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}.inverse).mapIso eQ.symm ≪≫
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
       ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).unitIso.app
         ((Stacks.ConstantSheaf.intSheaf.{u, u + 1, 0}
           (SmallEtale.topology B Z.obj Z.property)).obj F)).symm
@@ -341,7 +343,7 @@ private theorem isConstructibleAbelianSheaf_inverse_modulo (n : ℕ) (hn : n ≠
   · exact nsmul_id_map_eq_zero ((smallEtaleBaseChange B (s.inclusion i)).sheafPullback
       AddCommGrpCat.{u + 1} (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B (s.piece i).obj (s.piece i).property)) hGzero
-  · exact (Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
+  · exact (CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
       (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}).app _ ≪≫
@@ -406,7 +408,7 @@ public theorem ind_isConstructibleAbelianSheaf_of_torsionSheafProperty
       ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} ℤ)
         (SmallEtale.topology B S.obj S.property)
         (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-    fun S T g => Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence
+    fun S T g => CategoryTheory.Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence
       (smallEtaleBaseChange B g) (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B T.obj T.property) AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
   let : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
@@ -469,3 +471,4 @@ end Compact
 end AlgebraicGeometry
 
 end
+end Stacks

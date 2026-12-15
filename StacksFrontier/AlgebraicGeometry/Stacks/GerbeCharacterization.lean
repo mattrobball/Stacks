@@ -60,18 +60,20 @@ trivial action, whose action groupoid is the one of Stacks 0444 attached to the 
 * [Stacks Project, Tag 06QH](https://stacks.math.columbia.edu/tag/06QH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- An algebraic space over `S`, read as an object of the 2-category of algebraic stacks over
 `S` by way of its fibred category of Stacks 0458, which is an algebraic stack. -/
-abbrev ofAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev ofAlgebraicSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : AlgebraicSpaces B S hS) : Stack.AlgebraicStacks.{u, w} B S hS :=
   ⟨fibredCategory B S hS U.obj,
     isAlgebraicStack_fibredCategory.{u, w} B S hS U.obj U.property⟩
@@ -83,7 +85,7 @@ of `f` along `g` is isomorphic, as an object over `U`, to the quotient stack `[U
 trivial action of `G` on `U`, then `f` makes `𝒳` a gerbe over `𝒴`. -/
 @[stacks 06QH "(2) implies (1); the converse needs Stacks 06QG"]
 theorem isGerbeOver_of_equivalenceOver_quotientStack
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (U : AlgebraicSpaces B S hS) (g : ofAlgebraicSpace.{u, w} B S hS U ⟶ 𝒴)
     (hgsurj : Stack.IsSurjective B S hS g) (hgflat : IsFlat B S hS g)
@@ -92,9 +94,9 @@ theorem isGerbeOver_of_equivalenceOver_quotientStack
     (_hGflat : Space.IsFlat B S hS G.hom)
     (_hGlfp : Space.IsLocallyOfFinitePresentation B S hS G.hom)
     (A : Space.ActionGroupoidConstruction U G (𝟙_ (Over U.obj)) hG U.property)
-    (P : Bicategory.TwoCommSq f g) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq f g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.homFunctor P.snd.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom)
       (quotientStackToBase A.groupoid).toFunctor) :
     IsGerbeOver B S hS f := by
   have hquot : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS)
@@ -108,3 +110,4 @@ theorem isGerbeOver_of_equivalenceOver_quotientStack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

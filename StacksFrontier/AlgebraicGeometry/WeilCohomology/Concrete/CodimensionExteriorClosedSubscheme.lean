@@ -103,19 +103,19 @@ variable (k : Type u) [Field k] {V W A B : Scheme.{u}} (sV : V ⟶ (fieldChowSit
 omit [IsProper sV] in
 /-- The inverse image `A ×_V V_N` of a closed subscheme of constant dimension `n` in the part of
 `V` of dimension `N` has every irreducible component of `δ`-dimension `n`, written `N - c`. -/
-theorem deltaDimension_pullback_dimPart {N n : ℕ} (hA : RelativeDimension (a ≫ sV) n) (d : ℕ)
+theorem deltaDimension_pullback_dimPart {N n : ℕ} (hA : AlgebraicGeometry.RelativeDimension (a ≫ sV) n) (d : ℕ)
     (hd : d = N) (c : ℤ) (hc : c = N - n)
-    (Z : irreducibleComponents (pullback a (dimPart sV d).ι : Scheme.{u})) :
+    (Z : irreducibleComponents (Limits.pullback a (dimPart sV d).ι : Scheme.{u})) :
     deltaDimension (fieldChowSituation k) (pullback.snd a (dimPart sV d).ι ≫ partBase sV d)
       ⟨Z, Z.property.1, isClosed_of_mem_irreducibleComponents _ Z.property⟩ = (d : ℤ) - c := by
   subst hd
-  have h : RelativeDimension (pullback.fst a (dimPart sV d).ι ≫ a ≫ sV) n :=
-    RelativeDimension.comp_isOpenImmersion _ _ hA
+  have h : AlgebraicGeometry.RelativeDimension (pullback.fst a (dimPart sV d).ι ≫ a ≫ sV) n :=
+    AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ hA
   have he : pullback.fst a (dimPart sV d).ι ≫ a ≫ sV =
       pullback.snd a (dimPart sV d).ι ≫ partBase sV d := by
     rw [pullback.condition_assoc]
   exact Stacks.WeilCohomology.deltaDimension_irreducibleComponent_of_relativeDimension_eq k _
-    (RelativeDimension.congr he h)
+    (AlgebraicGeometry.RelativeDimension.congr he h)
     (m := (d : ℤ) - c) (by omega) Z
 
 /-- **The exterior product of the classes of two closed subschemes is the class of their
@@ -123,8 +123,8 @@ product**, on Chow groups graded by codimension: for `V`, `W` smooth and proper 
 constant dimensions `N` and `M`, and closed subschemes `A ⊆ V`, `B ⊆ W` of constant dimensions
 `N - c` and `M - c'`, `[A] × [B] = [A ×_k B]` in `CH^{c+c'}(V ×_k W)` (Stacks 0FBV and 0FBU). -/
 theorem codimensionExteriorProduct_closedSubschemeClass {N M n m : ℕ}
-    (hV : RelativeDimension sV N) (hW : RelativeDimension sW M) (hA : RelativeDimension (a ≫ sV) n)
-    (hB : RelativeDimension (b ≫ sW) m) (c c' : ℤ) (hc : c = N - n) (hc' : c' = M - m) :
+    (hV : AlgebraicGeometry.RelativeDimension sV N) (hW : AlgebraicGeometry.RelativeDimension sW M) (hA : AlgebraicGeometry.RelativeDimension (a ≫ sV) n)
+    (hB : AlgebraicGeometry.RelativeDimension (b ≫ sW) m) (c c' : ℤ) (hc : c = N - n) (hc' : c' = M - m) :
     codimensionExteriorProduct k sV sW c c' (closedSubschemeClass sV a c)
         (closedSubschemeClass sW b c') =
       closedSubschemeClass (prodBase sV sW)
@@ -141,7 +141,7 @@ theorem codimensionExteriorProduct_closedSubschemeClass {N M n m : ℕ}
   -- off the part `V_N ×_k W_M` the piece is empty
   by_cases hdN : (d : ℕ) = N ∧ p - d = M
   swap
-  · have : IsEmpty (pullback (partBase sV d) (partBase sW (p - d)) : Scheme.{u}) := by
+  · have : IsEmpty (Limits.pullback (partBase sV d) (partBase sW (p - d)) : Scheme.{u}) := by
       rcases not_and_or.1 hdN with h | h
       · have := isEmpty_dimPart_of_ne sV hV h
         exact Function.isEmpty (pullback.fst (partBase sV d) (partBase sW (p - d))).base
@@ -152,7 +152,7 @@ theorem codimensionExteriorProduct_closedSubschemeClass {N M n m : ℕ}
     exact Subsingleton.elim _ _
   obtain ⟨hd, hpd⟩ := hdN
   -- the left-hand side: only the summand of `V_d ×_k W_{p-d}` survives
-  have hdisj : Pairwise fun x y : Fin (p + 1) ↦
+  have hdisj : _root_.Pairwise fun x y : Fin (p + 1) ↦
       Disjoint (Set.range (partProdIncl k sV sW p x).base)
         (Set.range (partProdIncl k sV sW p y).base) := fun x y hxy ↦ by
     simpa using TopologicalSpace.Opens.coe_disjoint.2

@@ -65,9 +65,10 @@ that define the integer-graded twist of a graded ring; Mathlib provides no such 
 * [Stacks Project, Tag 01M6](https://stacks.math.columbia.edu/tag/01M6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u w
 
@@ -133,6 +134,7 @@ public instance instGradedSMulToSubmodules :
 end GradedModule
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {A : Type u} {σ : Type w} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -198,3 +200,4 @@ public theorem finite_twistSections [Algebra.FiniteType (𝒜 0) A] {d : ℕ} (h
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

@@ -23,37 +23,41 @@ are collected here rather than restated wherever they are needed.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮] {p : 𝒮 ⥤ 𝒞}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] {p : 𝒮 ⥤ 𝒞}
 
 namespace Functor.IsStronglyCartesian
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsStronglyCartesian
 
 /-- Prepending an `eqToHom` to the base morphism preserves `IsStronglyCartesian`. -/
 lemma eqToHom_comp {R R' S : 𝒞} {a b : 𝒮} (hR : R' = R) (f : R ⟶ S)
     (φ : a ⟶ b) (hf : p.IsStronglyCartesian f φ) :
-    p.IsStronglyCartesian (eqToHom hR ≫ f) φ := by
+    p.IsStronglyCartesian (CategoryTheory.eqToHom hR ≫ f) φ := by
   subst hR; simpa using hf
 
 /-- Prepending an `eqToHom` to the base morphism reflects `IsStronglyCartesian`. -/
 lemma of_eqToHom_comp {R R' S : 𝒞} {a b : 𝒮} (hR : R' = R) (f : R ⟶ S)
-    (φ : a ⟶ b) (hf : p.IsStronglyCartesian (eqToHom hR ≫ f) φ) :
+    (φ : a ⟶ b) (hf : p.IsStronglyCartesian (CategoryTheory.eqToHom hR ≫ f) φ) :
     p.IsStronglyCartesian f φ := by
   subst hR; simpa using hf
 
 /-- Composing the base morphism with `eqToHom`s on both sides preserves `IsStronglyCartesian`. -/
 lemma eqToHom_comp_eqToHom {R S R' S' : 𝒞} {a b : 𝒮} (hR : R' = R) (hS : S = S') (f : R ⟶ S)
     (φ : a ⟶ b) (hf : p.IsStronglyCartesian f φ) :
-    p.IsStronglyCartesian (eqToHom hR ≫ f ≫ eqToHom hS) φ := by
+    p.IsStronglyCartesian (CategoryTheory.eqToHom hR ≫ f ≫ CategoryTheory.eqToHom hS) φ := by
   subst hR; subst hS; simpa using hf
 
 /-- Appending an `eqToHom` to the base morphism reflects `IsStronglyCartesian`. -/
 lemma of_comp_eqToHom {R S S' : 𝒞} {a b : 𝒮} (hS : S = S') (f : R ⟶ S) (φ : a ⟶ b)
-    (hf : p.IsStronglyCartesian (f ≫ eqToHom hS) φ) : p.IsStronglyCartesian f φ := by
+    (hf : p.IsStronglyCartesian (f ≫ CategoryTheory.eqToHom hS) φ) : p.IsStronglyCartesian f φ := by
   subst hS; simpa using hf
 
 end Functor.IsStronglyCartesian
 
 end CategoryTheory
+end Stacks

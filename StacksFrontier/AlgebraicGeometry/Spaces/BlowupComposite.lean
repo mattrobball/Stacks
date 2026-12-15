@@ -76,15 +76,17 @@ construction-data form.
 * [Stacks Project, Tag 083U](https://stacks.math.columbia.edu/tag/083U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X X' X'' : AlgebraicSpaces B S hS}
 
 /-- The inverse image of a sum of closed subspaces along `f` is an effective Cartier divisor
@@ -289,3 +291,4 @@ end Constructed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

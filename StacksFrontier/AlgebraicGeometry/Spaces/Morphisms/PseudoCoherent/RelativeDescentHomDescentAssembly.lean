@@ -71,6 +71,7 @@ universe `u`, that of Stacks 0DI7.
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -82,11 +83,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Pseudo-coherence on the affine model -/
 
@@ -94,7 +96,7 @@ section PseudoCoherence
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The shifts of a pseudo-coherent object of `D(𝒪_X)` are pseudo-coherent**: `E[n]` is
 `(m - n)`-pseudo-coherent when `E` is `m`-pseudo-coherent (Stacks 08FV), and pseudo-coherence is
@@ -136,12 +138,12 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 attribute [local instance 6000] preadditive_smallEtaleModules_model
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
 attribute [local instance] isDirected_laterIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : RelativeDescentSituation B S hS hZ I}
 
 /-- **The affine leaf of Stacks 0DKV on given Spec models**, from a comparison datum `Φ`.  Let
@@ -156,10 +158,10 @@ theorem homDescent_restrict_of_specModel
     (hg : IsEtale B S hS g) (hgflat : IsFlat B S hS g) (hgfp : IsFinitePresentation B S hS g)
     {V : AlgebraicSpaces B S hS} (w : V ⟶ D.initialTarget) (t : U₀ ⟶ V.obj)
     (hw : IsEtale B S hS w.hom) (ht : t ≫ w.hom = g ≫ D.p₀)
-    {R : Type u} [CommRing R] {hR : B.Contains (Spec (CommRingCat.of R))}
+    {R : Type u} [CommRing R] {hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))}
     {gR : B.obj hR ⟶ B.obj hS} {A : Type u} [CommRing A] [Algebra R A]
-    {hA : B.Contains (Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
-    (wA : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+    {hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
+    (wA : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
       B.obj hA ⟶ B.obj hR) ≫ gR = gA)
     (e₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (specAffineFppf hA gA)) ≅ U₀)
     (eV : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (specAffineFppf hR gR)) ≅ V.obj)
@@ -222,8 +224,8 @@ section Assembly
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 variable (I) in
 /-- **Stacks 0DKV from the comparison of derived pullbacks under `ε^*`**: the hom-descent output
@@ -292,3 +294,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

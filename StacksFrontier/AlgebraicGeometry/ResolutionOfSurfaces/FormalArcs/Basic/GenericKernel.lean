@@ -26,11 +26,13 @@ generators of the kernel at the generic point of the arc together with the power
 they satisfy.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -38,26 +40,26 @@ universe u
 compatible lifted arcs. -/
 structure ArcBlowupSequence (A R : Type u) [CommRing A] [CommRing R]
     [IsLocalRing R] (f : A →+* R) where
-  scheme : ℕ → Scheme.{u}
-  arc : ∀ i, Spec (.of R) ⟶ scheme i
-  base : scheme 0 ≅ Spec (.of A)
-  base_arc : arc 0 ≫ base.hom = Spec.map (CommRingCat.ofHom f)
+  scheme : ℕ → AlgebraicGeometry.Scheme.{u}
+  arc : ∀ i, AlgebraicGeometry.Spec (.of R) ⟶ scheme i
+  base : scheme 0 ≅ AlgebraicGeometry.Spec (.of A)
+  base_arc : arc 0 ≫ base.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)
   center_closed (i : ℕ) : IsClosed ({arc i (closedPoint R)} : Set (scheme i))
   step (i : ℕ) : scheme (i + 1) ⟶ scheme i
   step_arc (i : ℕ) : arc (i + 1) ≫ step i = arc i
   step_blowup (i : ℕ) :
     ∃ e : scheme (i + 1) ≅
-      blowUp (Scheme.IdealSheafData.vanishingIdeal
+      blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{arc i (closedPoint R)}, center_closed i⟩ : Closeds (scheme i))),
-      e.hom ≫ blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      e.hom ≫ blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{arc i (closedPoint R)}, center_closed i⟩ : Closeds (scheme i))) =
         step i
 
 /-- The underlying open of an element of `AlgebraicGeometry.Scheme.affineOpens` is affine. -/
-theorem isAffineOpen_coe {X : Scheme.{u}} (U : X.affineOpens) : IsAffineOpen U.val := U.property
+theorem isAffineOpen_coe {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens) : AlgebraicGeometry.IsAffineOpen U.val := U.property
 
 /-- Regularity of a scheme stalk transfers along an isomorphism of schemes. -/
-theorem regular_stalk_of_iso {X Y : Scheme.{u}} (e : X ≅ Y) (x : X)
+theorem regular_stalk_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) (x : X)
     (h : IsRegularLocalRing (Y.presheaf.stalk (e.hom x))) :
     IsRegularLocalRing (X.presheaf.stalk x) :=
   have := h
@@ -67,19 +69,19 @@ theorem regular_stalk_of_iso {X Y : Scheme.{u}} (e : X ≅ Y) (x : X)
 prime is. -/
 private theorem regular_stalk_iff_localization {A : Type u} [CommRing A]
     (p : PrimeSpectrum A) [p.asIdeal.IsPrime] :
-    IsRegularLocalRing ((Spec (.of A)).presheaf.stalk p) ↔
+    IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk p) ↔
       IsRegularLocalRing (Localization.AtPrime p.asIdeal) := by
-  let e := (Spec.stalkIso (.of A) p).commRingCatIsoToRingEquiv
+  let e := (AlgebraicGeometry.Spec.stalkIso (.of A) p).commRingCatIsoToRingEquiv
   exact ⟨fun h => have := h; .of_ringEquiv e, fun h => have := h; .of_ringEquiv e.symm⟩
 
 /-- The image of the generic point of `Spec R` under `Spec f` is the kernel prime of `f`. -/
 private theorem map_genericPoint_eq_ker {A R : Type u} [CommRing A] [CommRing R]
     [IsDomain R] (f : A →+* R) :
-    Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))) =
       ⟨RingHom.ker f, RingHom.ker_isPrime f⟩ := by
   apply PrimeSpectrum.ext
-  change (PrimeSpectrum.comap f (genericPoint (Spec (.of R)))).asIdeal = RingHom.ker f
-  rw [genericPoint_eq_bot_of_affine]
+  change (PrimeSpectrum.comap f (genericPoint (AlgebraicGeometry.Spec (.of R)))).asIdeal = RingHom.ker f
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   rfl
 
 /-- The generic point of the target arc maps to the kernel prime, whose scheme stalk is
@@ -87,8 +89,8 @@ the localization of the original ring at that prime. -/
 private theorem regular_generic_stalk_iff_localization_at_ker
     {A R : Type u} [CommRing A] [CommRing R] [IsDomain R]
     (f : A →+* R) :
-    IsRegularLocalRing ((Spec (.of A)).presheaf.stalk
-      (Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))))) ↔
+    IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))))) ↔
       (letI : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f;
         IsRegularLocalRing (Localization.AtPrime (RingHom.ker f))) := by
   rw [map_genericPoint_eq_ker f]
@@ -104,13 +106,13 @@ private theorem regular_generic_stalk_first
       IsRegularLocalRing (Localization.AtPrime (RingHom.ker f)))
     (s : ArcBlowupSequence A R f) :
     IsRegularLocalRing ((s.scheme 0).presheaf.stalk
-      (s.arc 0 (genericPoint (Spec (.of R))))) := by
-  have hgeneric : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk
-      (Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))))) :=
+      (s.arc 0 (genericPoint (AlgebraicGeometry.Spec (.of R))))) := by
+  have hgeneric : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))))) :=
     (regular_generic_stalk_iff_localization_at_ker f).mpr hkernel
-  have hpoint : s.base.hom (s.arc 0 (genericPoint (Spec (.of R)))) =
-      Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))) :=
-    congrArg (fun g : Spec (.of R) ⟶ Spec (.of A) => g (genericPoint (Spec (.of R)))) s.base_arc
+  have hpoint : s.base.hom (s.arc 0 (genericPoint (AlgebraicGeometry.Spec (.of R)))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))) :=
+    congrArg (fun g : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of A) => g (genericPoint (AlgebraicGeometry.Spec (.of R)))) s.base_arc
   exact regular_stalk_of_iso s.base _ (hpoint ▸ hgeneric)
 
 /-- Regularity of the stalk of `Spec A` at the kernel prime is regularity of the localization
@@ -118,8 +120,8 @@ of `A` at that prime. -/
 private theorem regular_localization_at_kernel
     {A R : Type u} [CommRing A] [CommRing R] [IsDomain R]
     (f : A →+* R)
-    (hgeneric : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk
-      (Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R)))))) :
+    (hgeneric : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R)))))) :
     (letI : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f;
       IsRegularLocalRing (Localization.AtPrime (RingHom.ker f))) :=
   (regular_generic_stalk_iff_localization_at_ker f).mp hgeneric
@@ -165,8 +167,8 @@ private theorem exists_generator_of_regular_generic_kernel
     [IsNoetherianRing A] [CommRing R] [IsDomain R] [IsLocalRing R]
     [IsDiscreteValuationRing R]
     (hA : ringKrullDim A = 2) (f : A →+* R) (hf : Function.Surjective f)
-    (hgeneric : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk
-      (Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R)))))) :
+    (hgeneric : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R)))))) :
     letI : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
     ∃ x₂ : A, x₂ ∈ RingHom.ker f ∧
       (RingHom.ker f).map (algebraMap A (Localization.AtPrime (RingHom.ker f))) =
@@ -238,8 +240,8 @@ theorem exists_generic_generator_in_family
     [IsNoetherianRing A] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Nonempty ι] (hA : ringKrullDim A = 2)
     (f : A →+* R) (hf : Function.Surjective f)
-    (hgeneric : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk
-      (Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))))))
+    (hgeneric : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))))))
     (x : ι → A) (hx : RingHom.ker f = Ideal.span (Set.range x)) :
     letI : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
     ∃ k : ι, (RingHom.ker f).map
@@ -427,3 +429,4 @@ theorem exists_balanced_power_relations
 end AlgebraicGeometry
 
 end
+end Stacks

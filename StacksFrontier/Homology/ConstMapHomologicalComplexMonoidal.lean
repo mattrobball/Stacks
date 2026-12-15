@@ -71,15 +71,17 @@ complexes.  That is a mathematical statement about K-flatness in a functor categ
 formal consequence of anything here, and it is not proved in this repository.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v₁ u₁ v₂ u₂ u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits MonoidalCategory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
-variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D]
+variable {J : Type u₁} [CategoryTheory.Category.{v₁} J] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- **`Functor.const J : D ⥤ (J ⥤ D)` is additive**: addition of natural transformations in
 `J ⥤ D` is computed objectwise, and `Functor.const` is the identity on morphisms in every
@@ -88,8 +90,8 @@ component.
 Mathlib records this only for the special case `J = Cᵒᵖ`, in
 `Mathlib/CategoryTheory/Sites/Abelian.lean`, where it is stated in a shape that typeclass
 inference cannot use for a general `J`. -/
-instance Functor.const_additive [Preadditive D] :
-    (Functor.const J : D ⥤ (J ⥤ D)).Additive where
+instance Functor.const_additive [CategoryTheory.Preadditive D] :
+    (CategoryTheory.Functor.const J : D ⥤ (J ⥤ D)).Additive where
   map_add := by
     intro _ _ _ _
     ext _
@@ -100,19 +102,19 @@ colimits: it is a left adjoint of the additive functor `Functor.const J`.
 
 `CategoryTheory.DeltaFunctor.colim_additive` is the same statement proved directly, but only
 for an abelian target. -/
-instance Limits.colim_additive [Preadditive D] [HasColimitsOfShape J D] :
+instance Limits.colim_additive [CategoryTheory.Preadditive D] [HasColimitsOfShape J D] :
     (colim (J := J) (C := D)).Additive :=
   (colimConstAdj (J := J) (C := D)).left_adjoint_additive
 
 section
 
-variable [MonoidalCategory D] [Preadditive D] [MonoidalPreadditive D] [HasZeroObject D]
+variable [CategoryTheory.MonoidalCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.MonoidalPreadditive D] [HasZeroObject D]
   {I : Type u} [AddMonoid I] {c : ComplexShape I} [c.TensorSigns] [DecidableEq I]
   [HasCoproducts.{u} D] [HasColimitsOfSize.{u, u} D] [HasInitial D]
   [∀ X : D, PreservesColimitsOfSize.{u, u} (tensorLeft X)]
   [∀ X : D, PreservesColimitsOfSize.{u, u} (tensorRight X)]
-  [∀ X : D, PreservesColimitsOfShape (Discrete PEmpty.{1}) (tensorLeft X)]
-  [∀ X : D, PreservesColimitsOfShape (Discrete PEmpty.{1}) (tensorRight X)]
+  [∀ X : D, PreservesColimitsOfShape (CategoryTheory.Discrete PEmpty.{1}) (tensorLeft X)]
+  [∀ X : D, PreservesColimitsOfShape (CategoryTheory.Discrete PEmpty.{1}) (tensorRight X)]
 
 /-- **Constant diagrams of complexes form a monoidal functor**
 
@@ -126,7 +128,7 @@ requires for the functor category `J ⥤ D` are supplied by
 `StacksFrontier.CategoryTheory.Monoidal.FunctorCategoryTensorColimits`. -/
 @[instance_reducible]
 def Functor.constMapHomologicalComplexMonoidal :
-    (((Functor.const J : D ⥤ (J ⥤ D))).mapHomologicalComplex c).Monoidal :=
+    (((CategoryTheory.Functor.const J : D ⥤ (J ⥤ D))).mapHomologicalComplex c).Monoidal :=
   inferInstance
 
 variable [HasColimitsOfShape J D]
@@ -135,7 +137,7 @@ variable [HasColimitsOfShape J D]
 obtained degreewise from `CategoryTheory.Limits.colimConstAdj`. -/
 def Limits.colimMapHomologicalComplexAdjunction :
     (colim (J := J) (C := D)).mapHomologicalComplex c ⊣
-      (Functor.const J : D ⥤ (J ⥤ D)).mapHomologicalComplex c :=
+      (CategoryTheory.Functor.const J : D ⥤ (J ⥤ D)).mapHomologicalComplex c :=
   Adjunction.mapHomologicalComplexAdjunction (colimConstAdj (J := J) (C := D)) c
 
 /-- **The colimit of complexes is oplax monoidal**: there is a canonical comparison morphism
@@ -160,3 +162,4 @@ end
 end CategoryTheory
 
 end
+end Stacks

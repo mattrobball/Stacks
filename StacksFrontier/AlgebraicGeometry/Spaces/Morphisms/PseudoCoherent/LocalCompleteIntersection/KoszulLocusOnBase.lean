@@ -73,17 +73,19 @@ outright, as `AlgebraicGeometry.Space.isOpen_setOf_koszulAt`.
 * [Stacks Project, Tag 069P](https://stacks.math.columbia.edu/tag/069P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -101,17 +103,17 @@ the chart criterion of Stacks 04RF identifies them once that property is étale 
 source and target. -/
 public theorem isLocalCompleteIntersection_iff_forall_koszulAt
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-        MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@IsLocalCompleteIntersectionMorphism.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsLocalCompleteIntersection B S hS f ↔
       ∀ x : points B S hS X, KoszulAt B S hS f x := by
   have hP := isEtaleLocalOnSourceAndTarget_isLocalCompleteIntersectionMorphism hsrc
   change HoldsOnEveryEtaleChart B S hS
-    (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-      MorphismProperty Scheme.{u}) f ↔ _
+    (@IsLocalCompleteIntersectionMorphism.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) f ↔ _
   rw [holdsOnEveryEtaleChart_iff_forall_atPoint B S hS _ hP hX hY f]
   refine forall_congr' fun x => ?_
   rw [holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS _ hP hX hY f x]
@@ -134,10 +136,10 @@ public def KoszulLocusStableUnderBaseChange : Prop :=
         IsFlat B S hS p → IsLocallyOfFinitePresentation B S hS p →
           IsFlat B S hS q → IsLocallyOfFinitePresentation B S hS q →
             ∀ (Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS Z' →
-              ∀ (g : Z' ⟶ Z) (x' : points B S hS (pullback p g)),
+              ∀ (g : Z' ⟶ Z) (x' : points B S hS (Limits.pullback p g)),
                 KoszulAt B S hS (baseChangeOverBase B S hS f p q hfq g) x' ↔
                   KoszulAt B S hS f
-                    (pointsMap B S hS (pullback p g) (pullback.fst p g) x')
+                    (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g) x')
 
 variable {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -189,9 +191,9 @@ base-change input reads the latter off from the Koszul property of `f` over the 
 and the two conditions then agree by a complementation. -/
 public theorem factorsThrough_koszulLocusOnBase_iff_isLocalCompleteIntersection
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-        MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@IsLocalCompleteIntersectionMorphism.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     (h06CA : KoszulLocusStableUnderBaseChange B S hS)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z) (hfq : f ≫ q = p)
@@ -203,11 +205,11 @@ public theorem factorsThrough_koszulLocusOnBase_iff_isLocalCompleteIntersection
         r ≫ (koszulLocusOnBase B S hS f p).ι = g) ↔
       IsLocalCompleteIntersection B S hS (baseChangeOverBase B S hS f p q hfq g) := by
   have hbc := h06CA hX hY hZ f p q hfq hpflat hplfp hqflat hqlfp Z' hZ' g
-  have hX' : IsAlgebraicSpace B S hS (pullback p g) :=
+  have hX' : IsAlgebraicSpace B S hS (Limits.pullback p g) :=
     isAlgebraicSpace_pullback B S hS p g hX hZ' hZ
-  have hY' : IsAlgebraicSpace B S hS (pullback q g) :=
+  have hY' : IsAlgebraicSpace B S hS (Limits.pullback q g) :=
     isAlgebraicSpace_pullback B S hS q g hY hZ' hZ
-  have hfibre : Set.range (pointsMap B S hS (pullback p g) (pullback.fst p g)) =
+  have hfibre : Set.range (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g)) =
       pointsMap B S hS X p ⁻¹' Set.range (pointsMap B S hS Z' g) := by
     rw [← Set.image_univ, ← Set.image_univ,
       preimage_image_pointsMap_of_isPullback B S hS (IsPullback.of_hasPullback p g).flip Set.univ,
@@ -226,7 +228,7 @@ public theorem factorsThrough_koszulLocusOnBase_iff_isLocalCompleteIntersection
   · intro hall z hz
     rintro ⟨x, hxbad, hx⟩
     obtain ⟨z', rfl⟩ := hz
-    obtain ⟨x', hx'⟩ : x ∈ Set.range (pointsMap B S hS (pullback p g) (pullback.fst p g)) := by
+    obtain ⟨x', hx'⟩ : x ∈ Set.range (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g)) := by
       rw [hfibre]
       exact ⟨z', hx.symm⟩
     exact hxbad (hx' ▸ (hbc x').mp (hall x'))
@@ -242,9 +244,9 @@ exactly when the base change of `f` along it is a local complete intersection mo
 The open subspace is `AlgebraicGeometry.Space.koszulLocusOnBase`. -/
 public theorem exists_isOpenSubspace_iff_isLocalCompleteIntersection_baseChange
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-        MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@IsLocalCompleteIntersectionMorphism.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     (h06CA : KoszulLocusStableUnderBaseChange B S hS)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z) (hfq : f ≫ q = p)
@@ -263,3 +265,4 @@ public theorem exists_isOpenSubspace_iff_isLocalCompleteIntersection_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

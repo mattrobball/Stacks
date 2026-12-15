@@ -90,7 +90,7 @@ public theorem condition1_iff_condition5 : Condition1 f x ↔ Condition5 f x := 
 map on sections. -/
 private theorem isStandardSmooth_resLE_iff {V : S.affineOpens} {U : X.affineOpens}
     (hUV : U.val ≤ f ⁻¹ᵁ V.val) :
-    IsStandardSmooth (f.resLE V.val U.val hUV) ↔ (f.appLE V.val U.val hUV).hom.IsStandardSmooth :=
+    AlgebraicGeometry.IsStandardSmooth (f.resLE V.val U.val hUV) ↔ (f.appLE V.val U.val hUV).hom.IsStandardSmooth :=
   RingHom.isStandardSmooth_respectsIso.arrow_mk_iso_iff (arrowResLEAppIso f V.val U.val hUV)
 
 /-- **Condition (5) of Tag 01V9 implies condition (6).** A standard smooth restriction is given

@@ -33,17 +33,19 @@ is bounded in terms of that of one fixed smooth surjective scheme chart `U₀ �
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `𝒳` be an algebraic stack over `S` which is quasi-DM over `S`, let `a₀ : U₀ ⟶ 𝒳` be a
 smooth surjective 1-morphism out of a scheme of the site, and let `x` be a finite type point of
@@ -61,14 +63,14 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS c ∧
       IsLocallyQuasiFinite B S hS c.hom ∧
       x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-      ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
         (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-          ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   classical
   obtain ⟨U, p, z, hpsmooth, hclosed, hpz, hUsize, -⟩ :=
     exists_isClosed_smoothChart_size_le_of_isFiniteTypePoint.{u, w} B S hS 𝒳 U₀ a₀ ha₀sm ha₀surj
       x hx
-  have hPfp : Bicategory.IsTwoFibreProduct
+  have hPfp : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS p p) :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS p p
   have hprep : IsRepresentableByAlgebraicSpaces B S hS p.hom.hom :=
@@ -84,10 +86,10 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
   obtain ⟨R, cR, hcRsurj, hcRetale⟩ := hF.exists_atlas
   have hab := smooth_chartLeg B S hS U p (twoFibreProductSquareAlgebraicStacks B S hS p p)
     F eF R cR hF hcRetale hpsmooth hPfp
-  have : Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p
       (twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
       (twoFibreProductSquareAlgebraicStacks B S hS p p).fst)) := hab.1
-  have : Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p
       (twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
       (twoFibreProductSquareAlgebraicStacks B S hS p p).snd)) := hab.2
   obtain ⟨r₀, har, hbr⟩ := exists_point_chartLeg_eq B S hS U p
@@ -141,12 +143,12 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
     B S hS U p (twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR hpsmooth
     Zsite Tsite ιsite jsite ksite hcommsite hkflat hklfp (fun ζ => hksurj ζ)
     (by
-      change Flat (jj ≫ (BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p
+      change AlgebraicGeometry.Flat (jj ≫ (BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p
         (twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS p p).snd))
       exact hbflat)
     (by
-      change LocallyOfFinitePresentation
+      change AlgebraicGeometry.LocallyOfFinitePresentation
         (jj ≫ (BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p
           (twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
           (twoFibreProductSquareAlgebraicStacks B S hS p p).snd))
@@ -186,7 +188,7 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
         (twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS p p).snd := by
     rw [← Category.assoc, hjsitefac]
-  have hbTlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+  have hbTlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       (jTsite ≫ jWsite ≫ chartLeg B S hS U p
         (twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS p p).snd)) := by
@@ -208,21 +210,22 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
     refine IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS) ?_
     rw [Functor.map_comp]
     exact hpbs
-  have hZsize : ((BigFppfOver.toScheme B S hS).obj Zsite).size ≤
+  have hZsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Zsite)) ≤
       (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
     refine (Scheme.size_le_of_mono ιZ).trans (max_le ?_ ?_)
     · exact power_le_power_left two_ne_zero
-        (((BigFppfOver.toScheme B S hS).obj U).mk_le_two_pow_size.trans
+        ((AlgebraicGeometry.Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B S hS).obj U)).trans
           (power_le_power_left two_ne_zero hUsize))
     · exact hUsize.trans ((Cardinal.cantor _).le.trans (Cardinal.cantor _).le)
   obtain ⟨Z', c', hflat, hlfp, hlqf, hrange, hsize⟩ :=
     exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_of_relationSlice.{u, w}
       B S hS U p hpsmooth F eF R cR hcRetale Zsite ιsite hcflat hclfp (kk t₀)
       ((pointsHomeomorphScheme B S hS Zsite).symm (kk t₀)) hzs x hy Wsite Tsite jWsite jTsite
-      ksite (inferInstanceAs (Etale jWs)) hpbsite inferInstance t₀ rfl hqfpt
+      ksite (inferInstanceAs (AlgebraicGeometry.Etale jWs)) hpbsite inferInstance t₀ rfl hqfpt
   exact ⟨Z', c', hflat, hlfp, hlqf, hrange, hsize.trans hZsize⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

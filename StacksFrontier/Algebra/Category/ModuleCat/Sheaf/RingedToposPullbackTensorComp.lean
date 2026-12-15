@@ -50,9 +50,10 @@ composite of `eqToHom`s and no unification between the two readings is ever atte
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -71,7 +72,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [Z.J.HasSheafCompose (forget AddCommGrpCat.{w''})]
 
 /-- Composing two adjunctions whose right adjoints were changed along isomorphisms. -/
-lemma _root_.CategoryTheory.Adjunction.comp_ofNatIsoRight {C D E : Type*} [Category C]
+lemma _root_.Stacks.CategoryTheory.Adjunction.comp_ofNatIsoRight {C D E : Type*} [Category C]
     [Category D] [Category E] {F : C ⥤ D} {G G' : D ⥤ C} {H : D ⥤ E} {I I' : E ⥤ D}
     (a : F ⊣ G) (b : H ⊣ I) (e₁ : G ≅ G') (e₂ : I ≅ I') :
     (a.ofNatIsoRight e₁).comp (b.ofNatIsoRight e₂) =
@@ -105,9 +106,9 @@ lemma eqToHom_comp_three {T : Type*} [Category T] {A B C D : T} (p : A = B) (q :
 /-- The underlying sheaves of sets of the two readings of the direct image agree. -/
 lemma moduleSheaf_toModulesPushforward_eq (f : RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
         ((pushforwardModules f).obj F) :=
   rfl
 
@@ -115,7 +116,7 @@ lemma moduleSheaf_toModulesPushforward_eq (f : RingedToposHom X Y)
 `eqToHom` of `moduleSheaf_toModulesPushforward_eq`. -/
 lemma moduleSheafFunctor_map_toModulesPushforwardIso_hom_app (f : RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (f.toModulesPushforwardIso.hom.app F) =
       eqToHom (moduleSheaf_toModulesPushforward_eq f F) :=
   Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_ofSheafHom _ _ _
@@ -124,7 +125,7 @@ lemma moduleSheafFunctor_map_toModulesPushforwardIso_hom_app (f : RingedToposHom
 `eqToHom` of the inverse of `moduleSheaf_toModulesPushforward_eq`. -/
 lemma moduleSheafFunctor_map_toModulesPushforwardIso_inv_app (f : RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (f.toModulesPushforwardIso.inv.app F) =
       eqToHom (moduleSheaf_toModulesPushforward_eq f F).symm :=
   Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_ofSheafHom _ _ _
@@ -134,9 +135,9 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 /-- The underlying sheaves of sets of the two sides of the composition isomorphism agree. -/
 lemma moduleSheaf_pushforwardModulesComp_eq (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((pushforwardModules (g.comp f)).obj F) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((pushforwardModules f ⋙ pushforwardModules g).obj F) :=
   rfl
 
@@ -145,7 +146,7 @@ lemma moduleSheaf_pushforwardModulesComp_eq (f : RingedToposHom X Y) (g : Ringed
 lemma moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app (f : RingedToposHom X Y)
     (g : RingedToposHom Y Z)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((pushforwardModulesCompIso f g).inv.app F) =
       eqToHom (moduleSheaf_pushforwardModulesComp_eq f g F).symm :=
   Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_ofSheafHom _ _ _
@@ -155,10 +156,10 @@ agree. -/
 lemma moduleSheaf_pushforwardModulesCompFour_eq (f : RingedToposHom X Y)
     (g : RingedToposHom Y Z)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom ⋙
           Stacks.Sheaves.RingedToposModules.pushforwardModules g.toModulesHom).obj F) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules (g.comp f).toModulesHom).obj F) :=
   rfl
 
@@ -167,7 +168,7 @@ direct images is the `eqToHom` of `moduleSheaf_pushforwardModulesCompFour_eq`. -
 lemma moduleSheafFunctor_map_pushforwardModulesCompIso_four_hom_app (f : RingedToposHom X Y)
     (g : RingedToposHom Y Z)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((Stacks.Sheaves.RingedToposModules.pushforwardModulesCompIso f.toModulesHom
           g.toModulesHom (g.comp f).toModulesHom (toModulesHomPushforwardIso f g)
           (fSharpSetComp_toModulesHomPushforwardIso f g)).hom.app F) =
@@ -215,7 +216,7 @@ lemma conjugateEquiv_pullbackModulesCompIso_hom_four (f : RingedToposHom X Y)
         (fSharpSetComp_toModulesHomPushforwardIso f g)).hom := by
   have h := conjugateEquiv_pullbackModulesCompIso_hom f g
   rw [pullbackAdjPushforwardModules, pullbackAdjPushforwardModules, pullbackAdjPushforwardModules,
-    Adjunction.comp_ofNatIsoRight, Stacks.CategoryTheory.conjugateEquiv_ofNatIsoRight] at h
+    CategoryTheory.Adjunction.comp_ofNatIsoRight, Stacks.CategoryTheory.conjugateEquiv_ofNatIsoRight] at h
   rw [← pushforwardModulesCompFourIso_comp]
   have h' := congrArg (fun t => (pushforwardModulesCompFourIso f g).hom ≫ t ≫
     (g.comp f).toModulesPushforwardIso.inv) h
@@ -300,3 +301,4 @@ theorem pullbackTensorIso_hom_app_comp_toModulesHom (f : RingedToposHom X Y)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -227,10 +227,11 @@ Stacks 07ZH), needs an import this file does not have.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
@@ -762,8 +763,8 @@ theorem presheaf_isOpenImmersion_ι_relativeMapSubfunctor :
   have hmono : Mono i := inverseImage_isOpenImmersion_le_monomorphisms i hi
   have hkey : Subfunctor.range (yoneda.map i) = hψ.relativeMapSubfunctor.preimage q :=
     hψ.range_yoneda_map_eq_preimage_relativeMapSubfunctor A q i hirange hiuniv
-  have hsq := Subfunctor.isPullback_fromPreimage hψ.relativeMapSubfunctor q
-  have hiso := Subfunctor.isIso_lift hkey.le hkey.ge
+  have hsq := CategoryTheory.Subfunctor.isPullback_fromPreimage hψ.relativeMapSubfunctor q
+  have hiso := CategoryTheory.Subfunctor.isIso_lift hkey.le hkey.ge
   refine ⟨b, Subfunctor.lift (yoneda.map i) hkey.le ≫
     hψ.relativeMapSubfunctor.fromPreimage q, i, ?_, hi⟩
   refine IsPullback.of_iso_pullback
@@ -794,7 +795,7 @@ theorem isSheaf_relativeMapSubfunctor
 algebraic space `Q` is representable. -/
 theorem isAlgebraicSpace_relativeMapSubfunctor (hQ : IsAlgebraicSpace B S hS Q) :
     IsAlgebraicSpace B S hS hψ.relativeMapSubfunctor.toFunctor :=
-  _root_.AlgebraicGeometry.isAlgebraicSpace_of_relativelyRepresentable B S hS
+  isAlgebraicSpace_of_relativelyRepresentable B S hS
     hψ.relativeMapSubfunctor.ι
     hψ.presheaf_isOpenImmersion_ι_relativeMapSubfunctor.rep hQ
 
@@ -1208,3 +1209,4 @@ end Composition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,9 +50,11 @@ none of the polynomial algebra machinery.
 
 @[expose] public section
 
+namespace Stacks
 open Finset
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 private noncomputable def primeDpow {A : Type*} [CommRing A] {I : Ideal A} (p : ℕ)
     (hp : p.Prime) (hA : ∀ n : ℕ, ¬p ∣ n → IsUnit (n : A)) (δ : I → I) :
@@ -217,3 +219,4 @@ public lemma existsUnique_of_prime_operation {A : Type*} [CommRing A] (I : Ideal
   exact (eq_iff_dpow_prime_eq p hp hA γ' γ).mpr (fun x ↦ (hγ' x).trans (hγ x).symm)
 
 end DividedPowers
+end Stacks

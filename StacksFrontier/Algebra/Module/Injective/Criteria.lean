@@ -58,6 +58,7 @@ proposition, so the criterion asserts that it is inhabited.
 * [Stacks Project, Tag 0AVF](https://stacks.math.columbia.edu/tag/0AVF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -174,3 +175,4 @@ add_to_stacks 0AVF "vanishing Ext^1 is equivalent to extending maps from ideals"
   ModuleCat.ext_quotient_one_subsingleton_iff
 
 end
+end Stacks

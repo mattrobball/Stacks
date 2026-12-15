@@ -58,6 +58,7 @@ this isomorphism, the composite of the base change maps along `D → D₁` and `
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,8 +68,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -79,7 +80,7 @@ namespace CompletedDeRham
 /-- A `p`-adic completion is `p`-adically complete: the ideal `(p)` is principal. -/
 instance instIsAdicCompletePAdic07Q9 (p : ℕ) (R : Type*) [CommRing R] (Y : Type*)
     [AddCommGroup Y] [Module R Y] :
-    IsAdicComplete (pAdicIdeal (A := R) p) (AdicCompletion (pAdicIdeal (A := R) p) Y) :=
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := R) p) (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) :=
   AdicCompletion.isAdicComplete (Submodule.fg_span_singleton _)
 
 /-- Comparisons along mutually inverse data are mutually inverse on completed tensor products:
@@ -274,22 +275,22 @@ def linearizeTensor07Q9 : D' ⊗[D] M →ₛₗ[τ] N where
     linearizeTensor07Q9 τ hρ mu (b ⊗ₜ m) = τ b • mu m :=
   rfl
 
-variable [IsAdicComplete (pAdicIdeal (A := D'') p) N]
+variable [IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) N]
 
 /-- **The linearisation `(D' ⊗_D M)^∧ → N`, `b ⊗ m ↦ τ b • μ m`**, of a map `μ : M → N`
 semilinear over `ρ = τ ∘ (D → D')` into a `p`-adically complete module: the completion of
 `Crystalline.CompletedDeRham.linearizeTensor07Q9`, read back in `N`. -/
 def linearize07Q9 : CompletedConnection.baseChangeCarrier p D D' M →ₛₗ[τ] N :=
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p) N).symm.toLinearMap.comp
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p) N).symm.toLinearMap.comp
     (adicCompletionMapₛₗ (linearizeTensor07Q9 τ hρ mu) (map_pAdicIdeal_le p τ))
 
 /-- The linearisation on the image of the uncompleted tensor product. -/
 theorem linearize07Q9_of (t : D' ⊗[D] M) :
-    linearize07Q9 p τ hρ mu (AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) t) =
+    linearize07Q9 p τ hρ mu (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) t) =
       linearizeTensor07Q9 τ hρ mu t := by
-  change (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p) N).symm
+  change (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p) N).symm
       (adicCompletionMapₛₗ (linearizeTensor07Q9 τ hρ mu) (map_pAdicIdeal_le p τ)
-        (AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) t)) = _
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) t)) = _
   rw [adicCompletionMapₛₗ_of, AdicCompletion.ofLinearEquiv_symm_of]
 
 /-- **The linearisation extends `μ`**: it carries `1 ⊗ m` to `μ m`. -/
@@ -304,9 +305,9 @@ theorem eq_linearize07Q9 (g : CompletedConnection.baseChangeCarrier p D D' M →
     (hg : ∀ (c : D') x, g (c • x) = τ c • g x)
     (h0 : ∀ m, g (CompletedConnection.baseChangeInclusion p D D' M m) = mu m)
     (x : CompletedConnection.baseChangeCarrier p D D' M) : g x = linearize07Q9 p τ hρ mu x := by
-  let e := AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p) N
+  let e := AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p) N
   let G : CompletedConnection.baseChangeCarrier p D D' M →+
-      AdicCompletion (pAdicIdeal (A := D'') p) N :=
+      AdicCompletion (DividedPowers.pAdicIdeal (A := D'') p) N :=
     e.toLinearMap.toAddMonoidHom.comp (g - (linearize07Q9 p τ hρ mu).toAddMonoidHom)
   have hG : G x = 0 := by
     refine eq_zero_of_baseChangeInclusion p τ G (fun c y ↦ ?_) (fun m ↦ ?_) x
@@ -344,7 +345,7 @@ variable (p : ℕ) (D : Type u) [CommRing D] (D' : Type u) [CommRing D'] [Algebr
   (D'' : Type u) [CommRing D''] (τ : D' →+* D'') (ρ : D →+* D'')
   (hρ : ∀ x : D, ρ x = τ (algebraMap D D' x))
   (M : Type u) [AddCommGroup M] [Module D M] (N : Type u) [AddCommGroup N] [Module D'' N]
-  [IsAdicComplete (pAdicIdeal (A := D'') p) N] (mu : M →ₛₗ[ρ] N)
+  [IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) N] (mu : M →ₛₗ[ρ] N)
   (Om : ℕ → Type u) [∀ i, AddCommGroup (Om i)] [∀ i, Module D (Om i)]
   (Om' : ℕ → Type u) [∀ i, AddCommGroup (Om' i)] [∀ i, Module D' (Om' i)]
   (Om'' : ℕ → Type u) [∀ i, AddCommGroup (Om'' i)] [∀ i, Module D'' (Om'' i)]
@@ -467,7 +468,7 @@ variable (p : ℕ) (D : Type u) [CommRing D] (D' : Type u) [CommRing D'] [Algebr
   (D'' : Type u) [CommRing D''] (τ : D' →+* D'') (ρ : D →+* D'')
   (hρ : ∀ x : D, ρ x = τ (algebraMap D D' x))
   (M : Type u) [AddCommGroup M] [Module D M] (N : Type u) [AddCommGroup N] [Module D'' N]
-  [IsAdicComplete (pAdicIdeal (A := D'') p) N] (mu : M →ₛₗ[ρ] N)
+  [IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) N] (mu : M →ₛₗ[ρ] N)
   (Om : ℕ → Type u) [∀ i, AddCommGroup (Om i)] [∀ i, Module D (Om i)]
   (Om' : ℕ → Type u) [∀ i, AddCommGroup (Om' i)] [∀ i, Module D' (Om' i)]
   (Om'' : ℕ → Type u) [∀ i, AddCommGroup (Om'' i)] [∀ i, Module D'' (Om'' i)]
@@ -670,7 +671,7 @@ section BaseChangeIso
 
 variable (p : ℕ) (D : Type u) [CommRing D] (D' : Type u) [CommRing D'] [Algebra D D']
   (M : Type u) [AddCommGroup M] [Module D M] (N : Type u) [AddCommGroup N] [Module D' N]
-  [IsAdicComplete (pAdicIdeal (A := D') p) N] (mu : M →ₛₗ[algebraMap D D'] N)
+  [IsAdicComplete (DividedPowers.pAdicIdeal (A := D') p) N] (mu : M →ₛₗ[algebraMap D D'] N)
 
 /-- **`μ : M → N` exhibits `N` as the completed base change of `M`**: the linearisation
 `(D' ⊗_D M)^∧ → N`, `b ⊗ m ↦ b • μ m`, is bijective. -/
@@ -1136,3 +1137,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

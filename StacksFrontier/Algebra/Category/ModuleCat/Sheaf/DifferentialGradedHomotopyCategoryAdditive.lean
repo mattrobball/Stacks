@@ -75,11 +75,13 @@ revisited once the shift functors exist.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -163,3 +165,4 @@ end HomotopyCategory
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

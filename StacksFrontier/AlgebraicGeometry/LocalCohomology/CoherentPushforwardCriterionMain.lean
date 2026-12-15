@@ -215,8 +215,8 @@ private theorem isCoherent_pushforward_structureSheaf_of_isFiniteType (R : CommR
       (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsQuasicoherent →
       ((Scheme.Modules.pushforward V.ι).obj
         (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsFiniteType) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj
+      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf))) := by
   have := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit V.toScheme
   have hqc := Stacks.AlgebraicGeometry.FlatBaseChange.isQuasicoherent_pushforward_of_qcqs V.ι
     (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)
@@ -234,8 +234,8 @@ coherence of the direct image is *equivalent* to finiteness of the sections. -/
 @[ega "IV 7.2.4" "(e)"]
 theorem isCoherent_pushforward_structureSheaf_of_module_finite_sections (R : CommRingCat.{u})
     [IsNoetherianRing R] (V : (Spec R).Opens) (h : Module.Finite (ToType R) Γ(Spec R, V)) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj
+      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf))) := by
   refine isCoherent_pushforward_structureSheaf_of_isFiniteType R V fun _ => ?_
   exact isFiniteType_of_moduleFinite_qc R
     ((Scheme.Modules.pushforward V.ι).obj (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf))
@@ -255,10 +255,10 @@ Noetherian local ring: the tag proves coherence after completing and descends it
 theorem isCoherent_pushforward_structureSheaf_of_flat_surjective {A B : CommRingCat.{u}}
     [IsNoetherianRing A] {φ : A ⟶ B} (hflat : Flat (Spec.map φ))
     (hsurj : Surjective (Spec.map φ)) (V : (Spec A).Opens)
-    (h : ((Scheme.Modules.pushforward (Spec.map φ ⁻¹ᵁ V).ι).obj
-      (SheafOfModules.unit.{u} (Spec.map φ ⁻¹ᵁ V).toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsCoherent := by
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Spec.map φ ⁻¹ᵁ V).ι).obj
+      (SheafOfModules.unit.{u} (Spec.map φ ⁻¹ᵁ V).toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj
+      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf))) := by
   have := hflat
   have := hsurj
   refine isCoherent_pushforward_structureSheaf_of_isFiniteType A V fun _ => ?_
@@ -334,10 +334,10 @@ theorem isCoherent_pushforward_structureSheaf_of_adicCompletion (A : Type u) [Co
     {U : (Spec (CommRingCat.of (AdicCompletion (maximalIdeal A) A))).Opens}
     (hU : U = Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (maximalIdeal A) A))) ⁻¹ᵁ V)
-    (h : ((Scheme.Modules.pushforward U.ι).obj
-      (SheafOfModules.unit.{u} U.toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsCoherent := by
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj
+      (SheafOfModules.unit.{u} U.toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj
+      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf))) := by
   subst hU
   exact isCoherent_pushforward_structureSheaf_of_flat_surjective
     (flat_specMap_adicCompletion A) (surjective_specMap_adicCompletion A) V h

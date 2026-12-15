@@ -23,13 +23,15 @@ centre `AlgebraicGeometry.BlowUpDualizing.centre A` (the kernel of the closed po
 * `AlgebraicGeometry.BlowUpDualizing.exists_isPullback_blowUpScheme`: the cartesian square.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -43,19 +45,19 @@ theorem centre_eq_maximalIdealSheaf : centre A = maximalIdealSheaf A := by
 For a closed point `p` of `X` and `e : A ≃+* 𝒪_{X, p}`, the blowup of `Spec A` in its maximal
 ideal is the base change of the blowup of `X` in `p` along `Spec A ⟶ X`, by a flat
 preimmersion. -/
-theorem exists_isPullback_blowUpScheme {X : Scheme.{u}} (p : X) (hp : IsClosed ({p} : Set X))
+theorem exists_isPullback_blowUpScheme {X : AlgebraicGeometry.Scheme.{u}} (p : X) (hp : IsClosed ({p} : Set X))
     (e : A ≃+* X.presheaf.stalk p) :
     ∃ h : blowUpScheme A ⟶
-        blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)),
+        blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)),
       IsPullback (blowUpToBase (centre A)) h (specToOfRingEquivStalk A p e)
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))) ∧
-      Flat h ∧ IsPreimmersion h := by
-  have key : ∀ I : (Spec (.of A)).IdealSheafData, I = maximalIdealSheaf A →
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))) ∧
+      AlgebraicGeometry.Flat h ∧ AlgebraicGeometry.IsPreimmersion h := by
+  have key : ∀ I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData, I = maximalIdealSheaf A →
       ∃ h : blowUp I ⟶
-          blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)),
+          blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)),
         IsPullback (blowUpToBase I) h (specToOfRingEquivStalk A p e)
-          (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))) ∧
-        Flat h ∧ IsPreimmersion h := by
+          (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))) ∧
+        AlgebraicGeometry.Flat h ∧ AlgebraicGeometry.IsPreimmersion h := by
     rintro I rfl
     exact exists_isPullback_blowUp_maximalIdealSheaf A p hp e
   exact key _ (centre_eq_maximalIdealSheaf A)
@@ -63,3 +65,4 @@ theorem exists_isPullback_blowUpScheme {X : Scheme.{u}} (p : X) (hp : IsClosed (
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

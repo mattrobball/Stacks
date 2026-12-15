@@ -26,9 +26,10 @@ idempotents `e_i`, which span the unit ideal, by Stacks 066Y.
 * [Stacks Project, Tag 066Y](https://stacks.math.columbia.edu/tag/066Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -173,3 +174,4 @@ theorem isPerfect_of_extendScalars_of_flat_of_comap_surjective {A : Type u} [Com
 end StacksDraft.Perfect
 
 end
+end Stacks

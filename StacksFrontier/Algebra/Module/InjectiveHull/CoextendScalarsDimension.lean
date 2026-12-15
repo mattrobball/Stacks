@@ -53,6 +53,7 @@ the functor preserves the relevant kernel; this avoids having to know that
 `coextendScalars f` is exact (it is not, in general).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -60,6 +61,7 @@ open CategoryTheory
 universe w v u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open Abelian Limits
 
@@ -78,19 +80,19 @@ private lemma exists_comp_eq_of_subsingleton_ext {C : Type u} [Category.{v} C] [
 /-- Coextension of scalars is a right adjoint, hence preserves finite limits. -/
 private noncomputable instance preservesFiniteLimitsCoextendScalars
     {R S : Type u} [Ring R] [Ring S] (f : R →+* S) :
-    PreservesFiniteLimits (coextendScalars.{u, u, u} f) := by
-  have := (restrictCoextendScalarsAdj.{u, u, u} f).rightAdjoint_preservesLimits
+    PreservesFiniteLimits (_root_.ModuleCat.coextendScalars.{u, u, u} f) := by
+  have := (_root_.ModuleCat.restrictCoextendScalarsAdj.{u, u, u} f).rightAdjoint_preservesLimits
   infer_instance
 
 /-- If every `R`-linear map `S → N` factors through `g : M ⟶ N`, then the induced map
 `Hom_R(S, M) ⟶ Hom_R(S, N)` of `S`-modules is an epimorphism. -/
 private lemma epi_coextendScalars_map {R S : Type u} [Ring R] [Ring S] (f : R →+* S)
     {M N : ModuleCat.{u} R} (g : M ⟶ N)
-    (h : ∀ u : (restrictScalars.{u, u, u} f).obj (of S S) ⟶ N, ∃ v : _ ⟶ M, v ≫ g = u) :
-    Epi ((coextendScalars.{u, u, u} f).map g) := by
+    (h : ∀ u : (_root_.ModuleCat.restrictScalars.{u, u, u} f).obj (_root_.ModuleCat.of S S) ⟶ N, ∃ v : _ ⟶ M, v ≫ g = u) :
+    Epi ((_root_.ModuleCat.coextendScalars.{u, u, u} f).map g) := by
   refine (ModuleCat.epi_iff_surjective _).2 fun y ↦ ?_
-  obtain ⟨v, hv⟩ := h (homEquiv.symm (CoextendScalars.equiv f N y))
-  refine ⟨(CoextendScalars.equiv f M).symm v.hom, CoextendScalars.ext (LinearMap.ext fun s ↦ ?_)⟩
+  obtain ⟨v, hv⟩ := h (_root_.ModuleCat.homEquiv.symm (_root_.ModuleCat.CoextendScalars.equiv f N y))
+  refine ⟨(_root_.ModuleCat.CoextendScalars.equiv f M).symm v.hom, _root_.ModuleCat.CoextendScalars.ext (LinearMap.ext fun s ↦ ?_)⟩
   exact congr($(hv).hom s)
 
 /-- Rees' change-of-rings theorem: if the `R`-module `Y` has injective dimension at most
@@ -106,7 +108,7 @@ public theorem hasInjectiveDimensionLE_coextendScalars
   induction d generalizing Y with
   | zero =>
     rw [← injective_iff_hasInjectiveDimensionLE_zero] at hY ⊢
-    exact Injective.injective_of_adjoint (restrictCoextendScalarsAdj.{u, u, u} f) Y
+    exact Injective.injective_of_adjoint (_root_.ModuleCat.restrictCoextendScalarsAdj.{u, u, u} f) Y
   | succ d ih =>
     let ip : InjectivePresentation Y := Classical.arbitrary _
     have hS : ip.shortComplex.ShortExact := ip.shortExact_shortComplex
@@ -114,29 +116,30 @@ public theorem hasInjectiveDimensionLE_coextendScalars
     have h₃ : HasInjectiveDimensionLE ip.shortComplex.X₃ d :=
       (hS.hasInjectiveDimensionLT_X₃_iff d inferInstance).mpr hY
     have hExt₃ : ∀ q : ℕ, Subsingleton (Ext
-        ((restrictScalars.{u, u, u} f).obj (of S S)) ip.shortComplex.X₃ (q + 1)) := by
+        ((_root_.ModuleCat.restrictScalars.{u, u, u} f).obj (_root_.ModuleCat.of S S)) ip.shortComplex.X₃ (q + 1)) := by
       intro q
       have := Ext.subsingleton_of_injective
-        ((restrictScalars.{u, u, u} f).obj (of S S)) ip.shortComplex.X₂ q
+        ((_root_.ModuleCat.restrictScalars.{u, u, u} f).obj (_root_.ModuleCat.of S S)) ip.shortComplex.X₂ q
       refine subsingleton_of_forall_eq 0 fun x₃ ↦ ?_
       obtain ⟨x₂, rfl⟩ := Ext.covariant_sequence_exact₃ _ hS x₃ (n₁ := q + 1 + 1) rfl
         (by have := hExt (q + 1); subsingleton)
       rw [show x₂ = 0 from Subsingleton.elim _ _, Ext.zero_comp]
-    have hepi : Epi ((coextendScalars.{u, u, u} f).map ip.shortComplex.g) :=
+    have hepi : Epi ((_root_.ModuleCat.coextendScalars.{u, u, u} f).map ip.shortComplex.g) :=
       have := hExt 0
       epi_coextendScalars_map f _ fun u ↦ exists_comp_eq_of_subsingleton_ext hS _ u
-    have hmono' : Mono ((coextendScalars.{u, u, u} f).map ip.shortComplex.f) := inferInstance
-    have hS' : (ip.shortComplex.map (coextendScalars.{u, u, u} f)).ShortExact :=
+    have hmono' : Mono ((_root_.ModuleCat.coextendScalars.{u, u, u} f).map ip.shortComplex.f) := inferInstance
+    have hS' : (ip.shortComplex.map (_root_.ModuleCat.coextendScalars.{u, u, u} f)).ShortExact :=
       { exact := ShortComplex.Exact.map_of_mono_of_preservesKernel hS.exact _ hmono inferInstance
         mono_f := hmono'
         epi_g := hepi }
-    have hinj : Injective ((coextendScalars.{u, u, u} f).obj ip.shortComplex.X₂) :=
-      Injective.injective_of_adjoint (restrictCoextendScalarsAdj.{u, u, u} f) _
+    have hinj : Injective ((_root_.ModuleCat.coextendScalars.{u, u, u} f).obj ip.shortComplex.X₂) :=
+      Injective.injective_of_adjoint (_root_.ModuleCat.restrictCoextendScalarsAdj.{u, u, u} f) _
     rw [injective_iff_hasInjectiveDimensionLE_zero] at hinj
     exact hS'.hasInjectiveDimensionLT_X₁ (d + 1) (ih _ h₃ hExt₃)
       (hasInjectiveDimensionLT_of_ge
-        ((coextendScalars.{u, u, u} f).obj ip.shortComplex.X₂) 1 (d + 2) (by lia))
+        ((_root_.ModuleCat.coextendScalars.{u, u, u} f).obj ip.shortComplex.X₂) 1 (d + 2) (by lia))
 
 end ModuleCat
 
 end
+end Stacks

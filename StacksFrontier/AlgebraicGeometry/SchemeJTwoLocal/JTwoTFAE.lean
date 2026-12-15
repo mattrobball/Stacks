@@ -44,77 +44,79 @@ the scheme-theoretic `IsJ2` shares their leaf name inside this namespace.
 * [Stacks Project, Tag 07R4](https://stacks.math.columbia.edu/tag/07R4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The regular locus of `Spec R` is open exactly when `R` is J-1. -/
 public theorem isOpen_regularLocus_spec_iff (R : Type u) [CommRing R] :
-    IsOpen (regularLocus (Spec (.of R))) ↔ _root_.IsJ1 R := by
-  have h : regularLocus (Spec (.of R)) =
+    IsOpen (regularLocus (AlgebraicGeometry.Spec (.of R))) ↔ IsJ1 R := by
+  have h : regularLocus (AlgebraicGeometry.Spec (.of R)) =
       {p : PrimeSpectrum R | IsRegularLocalRing (Localization.AtPrime p.asIdeal)} := by
     ext p
     let : p.asIdeal.IsPrime := p.isPrime
-    change IsRegularLocalRing ((Spec (.of R)).presheaf.stalk p) ↔
+    change IsRegularLocalRing ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk p) ↔
       IsRegularLocalRing (Localization.AtPrime p.asIdeal)
-    let e := (Spec.stalkIso (.of R) p).commRingCatIsoToRingEquiv
+    let e := (AlgebraicGeometry.Spec.stalkIso (.of R) p).commRingCatIsoToRingEquiv
     exact ⟨fun _ => .of_ringEquiv e, fun _ => .of_ringEquiv e.symm⟩
   rw [h]
   rfl
 
 /-- A locally Noetherian scheme locally of finite type over a locally Noetherian J-2 scheme is
 J-2. -/
-public theorem isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (hX : IsJ2 X) (f : Y ⟶ X)
-    [LocallyOfFiniteType f] : IsJ2 Y := by
+public theorem isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (hX : IsJ2 X) (f : Y ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] : IsJ2 Y := by
   refine IsJ2.mk fun Z g hg => ?_
-  let : LocallyOfFiniteType g := hg
-  let : LocallyOfFiniteType (g ≫ f) := locallyOfFiniteType_comp g f
+  let : AlgebraicGeometry.LocallyOfFiniteType g := hg
+  let : AlgebraicGeometry.LocallyOfFiniteType (g ≫ f) := AlgebraicGeometry.locallyOfFiniteType_comp g f
   exact hX.isOpen_regularLocus (g ≫ f)
 
 /-- If an affine open of a locally Noetherian scheme is J-2 as a scheme, its section ring is J-2
 as a ring. -/
-public theorem isJ2_sectionRing_of_isJ2_affineOpen {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (U : X.affineOpens) (hU : IsJ2 U.val.toScheme) : _root_.IsJ2 Γ(X, U.val) := by
+public theorem isJ2_sectionRing_of_isJ2_affineOpen {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (U : X.affineOpens) (hU : IsJ2 U.val.toScheme) : Stacks.IsJ2 Γ(X, U.val) := by
   intro A hA hAlg hFinite
   let : CommRing A := hA
   let : Algebra Γ(X, U.val) A := hAlg
   let : Algebra.FiniteType Γ(X, U.val) A := hFinite
   let φ : CommRingCat.of Γ(X, U.val) ⟶ CommRingCat.of A :=
     CommRingCat.ofHom (algebraMap Γ(X, U.val) A)
-  have : LocallyOfFiniteType (Spec.map φ) := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-  let g : Spec (.of A) ⟶ U.val.toScheme := Spec.map φ ≫ U.property.isoSpec.inv
-  have : IsOpenImmersion U.property.isoSpec.inv := by infer_instance
-  have : LocallyOfFiniteType U.property.isoSpec.inv := inferInstance
-  have : LocallyOfFiniteType g := locallyOfFiniteType_comp _ _
+  let g : AlgebraicGeometry.Spec (.of A) ⟶ U.val.toScheme := AlgebraicGeometry.Spec.map φ ≫ U.property.isoSpec.inv
+  have : AlgebraicGeometry.IsOpenImmersion U.property.isoSpec.inv := by infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType U.property.isoSpec.inv := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_comp _ _
   exact (isOpen_regularLocus_spec_iff A).mp (hU.isOpen_regularLocus g)
 
 /-- The section ring of every affine open of a J-2 scheme is J-2. -/
-public theorem isJ2_sectionRing_of_isJ2 {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (hX : IsJ2 X) (U : X.affineOpens) : _root_.IsJ2 Γ(X, U.val) :=
+public theorem isJ2_sectionRing_of_isJ2 {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (hX : IsJ2 X) (U : X.affineOpens) : Stacks.IsJ2 Γ(X, U.val) :=
   isJ2_sectionRing_of_isJ2_affineOpen U
     (isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian hX U.val.ι)
 
 /-- If a locally Noetherian scheme `X` has an affine open covering whose section rings are J-2,
 then the regular locus of any scheme locally of finite type over `X` is open. -/
 @[ega "IV 7.8.6" "more general"]
-public theorem isOpen_regularLocus_of_affineJ2_cover {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] {ι : Type u} (U : ι → X.affineOpens)
-    (hU : (⨆ i, (U i).val) = ⊤) (hJ2 : ∀ i, _root_.IsJ2 Γ(X, (U i).val))
-    (f : Y ⟶ X) [LocallyOfFiniteType f] : IsOpen (regularLocus Y) := by
-  have hJ1 : ∀ (i : ι) (W : Y.affineOpens), W.val ≤ f ⁻¹ᵁ (U i).val → _root_.IsJ1 Γ(Y, W.val) := by
+public theorem isOpen_regularLocus_of_affineJ2_cover {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] {ι : Type u} (U : ι → X.affineOpens)
+    (hU : (⨆ i, (U i).val) = ⊤) (hJ2 : ∀ i, Stacks.IsJ2 Γ(X, (U i).val))
+    (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] : IsOpen (regularLocus Y) := by
+  have hJ1 : ∀ (i : ι) (W : Y.affineOpens), W.val ≤ f ⁻¹ᵁ (U i).val → IsJ1 Γ(Y, W.val) := by
     intro i W e
     let : Algebra Γ(X, (U i).val) Γ(Y, W.val) := (f.appLE (U i).val W.val e).hom.toAlgebra
     let : Algebra.FiniteType Γ(X, (U i).val) Γ(Y,
         W.val) := f.finiteType_appLE (U i).property W.property e
     exact hJ2 i Γ(Y, W.val)
-  have hmem : ∀ y : Y, ∃ W : Y.affineOpens, y ∈ W.val ∧ _root_.IsJ1 Γ(Y, W.val) := by
+  have hmem : ∀ y : Y, ∃ W : Y.affineOpens, y ∈ W.val ∧ IsJ1 Γ(Y, W.val) := by
     intro y
     obtain ⟨i, hi⟩ := (IsOpenCover.mk hU).exists_mem (f.base y)
     obtain ⟨_, ⟨W : Y.Opens, hW, rfl⟩, hyW, hWf⟩ :=
@@ -134,14 +136,14 @@ public theorem isOpen_regularLocus_of_affineJ2_cover {X Y : Scheme.{u}}
 equivalent to holding on the members of an open covering, to the section ring of every affine
 open being J-2, and to that ring-theoretic condition holding on one affine open covering. -/
 @[stacks 07R4 "equivalent conditions"]
-public theorem isJ2_tfae (X : Scheme.{u}) [IsLocallyNoetherian X] :
+public theorem isJ2_tfae (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     List.TFAE [
       IsJ2 X,
       ∃ (I : Type u) (U : I → X.Opens),
         (⨆ i, U i) = ⊤ ∧ ∀ i, IsJ2 (U i).toScheme,
-      ∀ U : X.affineOpens, _root_.IsJ2 Γ(X, U.val),
+      ∀ U : X.affineOpens, Stacks.IsJ2 Γ(X, U.val),
       ∃ (I : Type u) (U : I → X.affineOpens),
-        (⨆ i, (U i).val) = ⊤ ∧ ∀ i, _root_.IsJ2 Γ(X, (U i).val)] := by
+        (⨆ i, (U i).val) = ⊤ ∧ ∀ i, Stacks.IsJ2 Γ(X, (U i).val)] := by
   tfae_have 1 → 2 := fun hX => ⟨PUnit.{u + 1}, fun _ => ⊤, by simp,
     fun _ => isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian hX (⊤ : X.Opens).ι⟩
   tfae_have 2 → 4 := by
@@ -162,22 +164,23 @@ public theorem isJ2_tfae (X : Scheme.{u}) [IsLocallyNoetherian X] :
   tfae_have 4 → 1 := by
     rintro ⟨I, U, hU, hJ⟩
     refine IsJ2.mk fun Y f hf => ?_
-    let : LocallyOfFiniteType f := hf
+    let : AlgebraicGeometry.LocallyOfFiniteType f := hf
     exact isOpen_regularLocus_of_affineJ2_cover U hU hJ f
   tfae_have 1 → 3 := fun hX U => isJ2_sectionRing_of_isJ2 hX U
-  tfae_have 3 → 4 := fun h => ⟨X.affineOpens, id, iSup_affineOpens_eq_top X, h⟩
+  tfae_have 3 → 4 := fun h => ⟨X.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top X, h⟩
   tfae_finish
 
 /-- **Stacks Project, Tag 07R4.** A scheme locally of finite type over a J-2 scheme is J-2.
 Local Noetherianity of the source is derived from that of the base rather than assumed. -/
 @[stacks 07R4 "locally finite type schemes"]
-public theorem isJ2_of_locallyOfFiniteType' {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    (hX : IsJ2 X) (f : Y ⟶ X) [LocallyOfFiniteType f] :
-    letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
+public theorem isJ2_of_locallyOfFiniteType' {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (hX : IsJ2 X) (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    letI : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
     IsJ2 Y := by
-  let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
+  let : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   exact isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian hX f
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

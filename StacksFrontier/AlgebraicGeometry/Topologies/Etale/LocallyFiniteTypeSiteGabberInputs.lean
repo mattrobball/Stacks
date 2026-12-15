@@ -56,13 +56,15 @@ not the bound needed in mixed characteristic.
 * J.-P. Serre, *Cohomologie galoisienne*, Chapter II, §4.2
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -73,7 +75,7 @@ For every Noetherian scheme `X` on which `n` is invertible and every function `c
 cohomology of `X` with coefficients killed by `n` vanishes above
 `sup_{x ∈ X} (c(x) + 2 dim 𝒪_{X, x})`. -/
 def LocalToGlobalVanishingBound (n : ℕ) : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
+  ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
     ∀ c : X → WithBot ℕ∞, (∀ x, IsTorsionVanishingBound (Spec (.of (X.residueField x))) n (c x)) →
       IsTorsionVanishingBound X n (⨆ x : X, (c x + 2 * ringKrullDim (X.presheaf.stalk x)))
 
@@ -98,6 +100,7 @@ def ResidueFieldVanishingBound (S : Scheme.{u}) (n : ℕ) : Prop :=
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}}
 
@@ -122,7 +125,7 @@ theorem gabberVanishing_of_inputs (hS : IsUnboundedDescentEtaleBase S) {n : ℕ}
   have : LocallyOfFiniteType V.obj.hom := V.property
   have : IsLocallyNoetherian V.obj.left := LocallyOfFiniteType.isLocallyNoetherian V.obj.hom
   have : CompactSpace V.obj.left := hV
-  have : IsNoetherian V.obj.left := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V.obj.left := ⟨⟩
   have hnV : IsUnit (n : Γ(V.obj.left, ⊤)) := by
     simpa only [map_natCast] using hn.map V.obj.hom.appTop.hom
   let f := V.obj.hom
@@ -144,3 +147,4 @@ theorem gabberVanishing_of_inputs (hS : IsUnboundedDescentEtaleBase S) {n : ℕ}
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

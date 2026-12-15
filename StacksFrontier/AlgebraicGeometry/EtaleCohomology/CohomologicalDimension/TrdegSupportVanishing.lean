@@ -56,13 +56,15 @@ quasi-separated scheme `X` (Stacks 03Q5, the form of Stacks 09YQ for a constant 
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -73,17 +75,17 @@ attribute [local instance high]
 /-- The set `E_a` of points `x` of a scheme `X` over a field `K` whose residue field has
 transcendence degree at most `a` over `K`, the residue field being a `K`-algebra through global
 sections and evaluation at `x`. -/
-def Scheme.trdegLESet (K : Type u) [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) (a : ℕ) :
+def Scheme.trdegLESet (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) (a : ℕ) :
     Set X :=
   {x | letI : Algebra K (X.residueField x) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.trdeg K (X.residueField x) ≤ a}
 
 /-- For a scheme locally of finite type over a field, the set `E_a` is stable under
 specialization: the transcendence degree of the residue field drops strictly along a nontrivial
 specialization (Stacks 0A21). -/
-theorem Scheme.stableUnderSpecialization_trdegLESet (K : Type u) [Field K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] (a : ℕ) :
+theorem Scheme.stableUnderSpecialization_trdegLESet (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f] (a : ℕ) :
     StableUnderSpecialization (Scheme.trdegLESet K f a) := by
   intro x x' hxx' hx
   by_cases hne : x = x'
@@ -114,18 +116,18 @@ number such that every affine scheme `Z` of finite type over `K` with `dim Z ≤
 contained in the set `E_a` of points `x` with `trdeg_K κ(x) ≤ a`. Then `H^b(X, 𝓕) = 0` for
 `b > a + cd(K)`. -/
 theorem subsingleton_H_of_smallEtaleSupport_subset_of_cdBound (K : Type u) [Field K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsAffine X] [LocallyOfFiniteType f] (a : ℕ)
-    (hV : ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of K)) [IsAffine Z] [LocallyOfFiniteType g],
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.LocallyOfFiniteType f] (a : ℕ)
+    (hV : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.LocallyOfFiniteType g],
       topologicalKrullDim Z ≤ a →
         Scheme.etaleCohomologicalDimension Z ≤
-          a + Scheme.etaleCohomologicalDimension (Spec (.of K)))
+          a + Scheme.etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : Stacks.EtaleCohomology.smallEtaleSupport F ⊆ Scheme.trdegLESet K f a)
-    (b : ℕ) (hb : (a : ℕ∞) + Scheme.etaleCohomologicalDimension (Spec (.of K)) < b) :
+    (b : ℕ) (hb : (a : ℕ∞) + Scheme.etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) < b) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} F b) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsNoetherian X := {}
   let E : Set X := Scheme.trdegLESet K f a
   have hE : StableUnderSpecialization E := Scheme.stableUnderSpecialization_trdegLESet K f a
   have hG := (smallEtaleSupport_subset_iff F E).1 hsupp
@@ -137,10 +139,10 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_cdBound (K : Type u) [Fiel
     intro i
     obtain ⟨W, hW, hWE, hWsupp⟩ := hD i
     have hmono : Mono (ι.app i) := hmonos i
-    let J := Scheme.IdealSheafData.vanishingIdeal (⟨W, hW⟩ : TopologicalSpace.Closeds X)
+    let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨W, hW⟩ : TopologicalSpace.Closeds X)
     let i₀ : J.subscheme ⟶ X := J.subschemeι
     have hrange : Set.range i₀ = W := by
-      rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
       rfl
     have hunit := isIso_smallEtaleAdjunctionAb_unit_app_of_isZero_stalk i₀ (D.obj i)
       (fun s hs => hWsupp s (by rwa [hrange] at hs))
@@ -151,7 +153,7 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_cdBound (K : Type u) [Fiel
       Stacks.Torsion.torsionSheafProperty_of_iso _
         ((smallEtalePullbackAbIsoEtaleAbelianInverseImage i₀).app (D.obj i)).symm
         (torsionSheafProperty_etaleAbelianInverseImage.{u, u + 1} i₀ (D.obj i) hDtors)
-    have : IsAffine J.subscheme := isAffine_of_isAffineHom i₀
+    have : AlgebraicGeometry.IsAffine J.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom i₀
     -- the closed subscheme has dimension at most `a`
     have hdim : topologicalKrullDim J.subscheme ≤ a := by
       rw [topologicalKrullDim_eq_iSup_trdeg_residueField K J.subscheme (i₀ ≫ f)]
@@ -190,3 +192,4 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_cdBound (K : Type u) [Fiel
 end AlgebraicGeometry
 
 end
+end Stacks

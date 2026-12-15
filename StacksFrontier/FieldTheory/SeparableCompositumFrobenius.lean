@@ -36,6 +36,7 @@ image of `k`, so `Subfield.toIntermediateField` turns it into one.
 * [Stacks Project, Tag 09HE](https://stacks.math.columbia.edu/tag/09HE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- An element of `K` that is integral over `k` is separable over `k` when `K/k` is a separable
@@ -168,3 +169,4 @@ theorem isSeparable_of_notMem_compositumFrobenius {k K E : Type*} [Field k] [Fie
   exact eq_top_iff.mpr fun x _ => descend m hm x
 
 end
+end Stacks

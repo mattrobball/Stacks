@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Homology.DerivedComplete
 public import StacksFrontier.Homology.DerivedComplete.CechCompletion
 
+namespace Stacks
 section
 
 /-!
@@ -41,7 +42,7 @@ universal property makes this choice unique up to the canonical isomorphism of r
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -83,3 +84,4 @@ end DerivedCompletion
 end
 
 end
+end Stacks

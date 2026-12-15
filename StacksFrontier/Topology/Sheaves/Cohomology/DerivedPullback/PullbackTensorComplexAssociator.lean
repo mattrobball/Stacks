@@ -125,7 +125,7 @@ monoidal lift of `f^*` to complexes.** -/
 theorem pullbackTensorComplexMu_eq_tensorator
     (K L : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ) :
     pullbackTensorComplexMu f K L =
-      (Functor.mapHomologicalComplexTensorator
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator
         (StacksDraft.KFlat.modulePullback f) K L).hom :=
   congrArg Iso.inv (pullbackTensorComplexIso_eq_tensorator f K L)
 
@@ -154,7 +154,7 @@ theorem pullbackTensorComplexIso_associator
         (pullbackComplex f).obj K ◁ pullbackTensorComplexMu f L M ≫
           pullbackTensorComplexMu f K (L ⊗ M) := by
   simp only [pullbackTensorComplexMu_eq_tensorator]
-  exact Functor.mapHomologicalComplexTensorator_associativity
+  exact CategoryTheory.Functor.mapHomologicalComplexTensorator_associativity
     (StacksDraft.KFlat.modulePullback f) K L M
 
 end Stacks.Cohomology.DerivedPullbackTensor

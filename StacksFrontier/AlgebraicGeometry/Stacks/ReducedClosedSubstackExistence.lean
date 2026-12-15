@@ -53,15 +53,17 @@ uniqueness, `AlgebraicGeometry.Stack.eq_of_isReducedStack_of_range_pointsMap_eq`
 * [Stacks Project, Tag 050C](https://stacks.math.columbia.edu/tag/050C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {W₀ : BigFppfOver B S hS}
   (f : (schemeFibredCategory B S hS W₀).val ⥤ᵇ 𝒳.val.val)
 
@@ -104,13 +106,13 @@ points. -/
 theorem chartPointMap_relationSourceMap_eq {R : AlgebraicSpaces B S hS}
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS W₀) 𝒳.val f).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
     (x : Space.points B S hS R.obj) :
     chartPointMap f (Space.pointsMap B S hS R.obj (SelfIntersection.relationSourceMap
-        (U := chartSpace W₀) (PresheafOfCategories.sliceElementsEquivalenceOver W₀) eR) x) =
+        (U := chartSpace W₀) (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W₀) eR) x) =
       chartPointMap f (Space.pointsMap B S hS R.obj (SelfIntersection.relationTargetMap
-        (U := chartSpace W₀) (PresheafOfCategories.sliceElementsEquivalenceOver W₀) eR) x) := by
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver W₀
+        (U := chartSpace W₀) (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W₀) eR) x) := by
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W₀
   obtain ⟨p, rfl⟩ := Quot.exists_rep x
   change spacePointMap B S hS (yoneda.obj W₀) 𝒳.val (chartSpaceMap f)
       ((Space.FieldValuedPoint.map B S hS R.obj
@@ -123,11 +125,11 @@ theorem chartPointMap_relationSourceMap_eq {R : AlgebraicSpaces B S hS}
   refine ⟨_, ⟨𝟙 _⟩, ⟨?_⟩⟩
   let Wp := p.siteObject
   let ρ := eR.inv.functor.obj (⟨Wp, Discrete.mk p.value⟩ :
-    (presheafOfCategories (R.obj ⋙ typeToCat)).obj)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).obj)
   have hρ : (SelfIntersection.relation B S hS (schemeFibredCategory B S hS W₀) 𝒳.val f).val.p.obj
       ρ = Wp := Functor.congr_obj eR.inv.w _
-  have hval : PresheafOfCategories.sectionOfObj eR ρ hρ = p.value :=
-    PresheafOfCategories.sectionOfObj_inv_obj eR _
+  have hval : CategoryTheory.PresheafOfCategories.sectionOfObj eR ρ hρ = p.value :=
+    CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eR _
   have hs := SelfIntersection.relationSourceMap_sectionOfObj (U := chartSpace W₀) eU eR ρ hρ
   rw [hval] at hs
   have ht := SelfIntersection.relationTargetMap_sectionOfObj (U := chartSpace W₀) eU eR ρ hρ
@@ -165,8 +167,8 @@ theorem isChartInvariant_chartReducedSubspace
     IsChartInvariant f (chartReducedSubspace f T hT) := by
   intro a b φ g hφ hb
   let eU : StacksRepresentableCFG.EquivalenceOver (schemeFibredCategory B S hS W₀).val.p
-      (presheafOfCategories ((chartSpace W₀).obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver W₀
+      (CategoryTheory.presheafOfCategories ((chartSpace W₀).obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W₀
   obtain ⟨Rsp, hRsp, ⟨eR⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack B S hS
       (schemeFibredCategory B S hS W₀) 𝒳.val f 𝒳.property
@@ -195,7 +197,7 @@ theorem isChartInvariant_chartReducedSubspace
       Space.preimage_reducedClosedSubspace_of_isSmooth B S hS hW R.property tR hsm_t]
     exact reducedClosedSubspace_congr R.property _ _ hpts
   let a' : Over W₀ := Over.mk (g ≫ b.hom)
-  have hfib : 𝒳.val.val.p.IsFiberedInGroupoids := 𝒳.val.property
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := 𝒳.val.property
   have hm := isHomLift_overHomMk b g
   have hψ : 𝒳.val.val.p.IsHomLift g (f.map (Over.homMk g rfl : a' ⟶ b)) :=
     BasedFunctor.preserves_isHomLift f g _
@@ -324,13 +326,13 @@ def subspaceToSlice (Z : Subfunctor (yoneda.obj W₀ : (BigFppfOver B S hS)ᵒ�
 instance (Z : Subfunctor (yoneda.obj W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :
     (subspaceToSlice W₀ Z).toFunctor.Faithful where
   map_injective {_ _} u v h :=
-    PresheafOfCategories.elements_hom_ext (G := Z.toFunctor) u v (congrArg CommaMorphism.left h)
+    CategoryTheory.PresheafOfCategories.elements_hom_ext (G := Z.toFunctor) u v (congrArg CommaMorphism.left h)
 
 /-- The functor underlying `subspaceToSlice W₀ Z` is full. -/
 instance (Z : Subfunctor (yoneda.obj W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :
     (subspaceToSlice W₀ Z).toFunctor.Full where
   map_surjective {X Y} g := by
-    refine ⟨(PresheafOfCategories.homEquiv (Z.toFunctor ⋙ typeToCat) X Y).symm
+    refine ⟨(CategoryTheory.PresheafOfCategories.homEquiv (Z.toFunctor ⋙ typeToCat) X Y).symm
       ⟨g.left, Discrete.eqToHom (Subtype.ext (Over.w g).symm)⟩, ?_⟩
     apply Over.OverMorphism.ext
     rfl
@@ -339,7 +341,7 @@ instance (Z : Subfunctor (yoneda.obj W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 algebraic stack. -/
 theorem isReducedStack_chartLocus {Z : Subfunctor (yoneda.obj W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     (hZ : IsChartInvariant f Z) (hZc : Space.IsClosedSubspace B S hS Z)
-    (hZr : Space.HasEtaleLocalProperty B S hS Z.toFunctor (fun X : Scheme.{u} => IsReduced X))
+    (hZr : Space.HasEtaleLocalProperty B S hS Z.toFunctor (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X))
     (hfS : AlgebraicStacks.IsSmooth B S hS
       (Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom f) :
         schemeStack.{u, w} B S hS W₀ ⟶ 𝒳))
@@ -357,7 +359,7 @@ theorem isReducedStack_chartLocus {Z : Subfunctor (yoneda.obj W₀ : (BigFppfOve
   have hsm : AlgebraicStacks.IsSmooth B S hS Q.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS fS incl Q hQ hfS
   have hsu : IsSurjective B S hS Q.fst :=
-    isSurjective_of_isTwoFibreProduct B S hS Q.swap (Bicategory.isTwoFibreProduct_swap hQ) hfSs
+    isSurjective_of_isTwoFibreProduct B S hS Q.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hfSs
   let K := subspaceToSlice W₀ Z
   have hmem : ∀ w, P (f.obj (K.obj w)) := fun w => (chartLocus_obj_iff hZ _).2 w.fiber.as.property
   let H : (fibredCategory B S hS Z.toFunctor).val.obj ⥤ P.FullSubcategory :=
@@ -370,7 +372,7 @@ theorem isReducedStack_chartLocus {Z : Subfunctor (yoneda.obj W₀ : (BigFppfOve
     Iso.refl _
   have ht : ∀ w, 𝒳.val.val.p.IsHomLift (𝟙 ((fibredCategory B S hS Z.toFunctor).val.p.obj w))
       (t.hom.app w) := fun w => IsHomLift.id (Functor.congr_obj hH w)
-  let eF := TwoFibreProductOver.lift (fullSubcategoryBased 𝒳 P).p
+  let eF := CategoryTheory.TwoFibreProductOver.lift (fullSubcategoryBased 𝒳 P).p
     (schemeFibredCategory B S hS W₀).val.p 𝒳.val.val.p
     (fullSubcategoryBasedInclusion 𝒳 P).toFunctor f.toFunctor
     (fibredCategory B S hS Z.toFunctor).val.p H K.toFunctor hH K.w t ht
@@ -388,12 +390,12 @@ theorem isReducedStack_chartLocus {Z : Subfunctor (yoneda.obj W₀ : (BigFppfOve
       { hbase := 𝟙 y.left
         a := ObjectProperty.homMk iso.inv
         b := 𝟙 y
-        ha := (Functor.isHomLift_comp_iff P.ι 𝒳.val.val.p _ _).2 hvi
+        ha := (CategoryTheory.Functor.isHomLift_comp_iff P.ι 𝒳.val.val.p _ _).2 hvi
         hb := IsHomLift.id rfl
         w := by
           change iso.inv ≫ iso.hom = 𝟙 _ ≫ f.map (𝟙 y)
           simp }
-    have : IsIso φ := TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ φ
+    have : IsIso φ := CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ φ
       (by
         change IsIso (ObjectProperty.homMk iso.inv : (⟨_, hmem w⟩ : P.FullSubcategory) ⟶ x)
         have : IsIso (P.ι.map (ObjectProperty.homMk iso.inv :
@@ -404,19 +406,19 @@ theorem isReducedStack_chartLocus {Z : Subfunctor (yoneda.obj W₀ : (BigFppfOve
       (by change IsIso (𝟙 y); infer_instance)
     exact ⟨w, ⟨asIso φ⟩⟩
   let eB : (fibredCategory B S hS Z.toFunctor).val ⥤ᵇ Q.pt.val.val :=
-    ⟨eF, TwoFibreProductOver.lift_comp_structureFunctor ..⟩
+    ⟨eF, CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..⟩
   let e : algebraicSpaceStack.{u, w} B S hS Z.toFunctor hZc.1 ⟶ Q.pt :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom eB)
-  have hfa : eF.Faithful := TwoFibreProductOver.faithful_lift _ _ _ _ _ _ _ _ _ _ _ _
+  have hfa : eF.Faithful := CategoryTheory.TwoFibreProductOver.faithful_lift _ _ _ _ _ _ _ _ _ _ _ _
   have : (fullSubcategoryBasedInclusion 𝒳 P).toFunctor.Faithful :=
     (inferInstance : P.ι.Faithful)
-  have hfu : eF.Full := TwoFibreProductOver.full_lift _ _ _ _ _ _ _ _ _ _ _ _
-  have he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom) :=
+  have hfu : eF.Full := CategoryTheory.TwoFibreProductOver.full_lift _ _ _ _ _ _ _ _ _ _ _ _
+  have he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) :=
     { faithful := hfa, full := hfu, essSurj := hess }
   have : e.hom.hom.toFunctor.EssSurj := hess
   have hes : IsSurjective B S hS e := pointsMap_surjective_of_essSurj B S hS _ _ e.hom.hom
   have hZred : IsReducedStack B S hS (algebraicSpaceStack.{u, w} B S hS Z.toFunctor hZc.1) :=
-    (scheme_atlas_iff_etaleLocalProperty B S hS (fun X : Scheme.{u} => IsReduced X)
+    (scheme_atlas_iff_etaleLocalProperty B S hS (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X)
       Z.toFunctor hZc.1).2 hZr
   obtain ⟨V, a, hasurj, hasmooth, hV⟩ :=
     isReducedStack_of_isEquivalence_stackMorphism e he hes hZred
@@ -462,7 +464,7 @@ theorem exists_isClosedSubstack_isReducedStack_range_pointsMap_eq
     Space.isClosedSubspace_reducedClosedSubspace B S hS (yoneda.obj W₀)
       (isAlgebraicSpace_yoneda B S hS W₀) _ _
   have hZr : Space.HasEtaleLocalProperty B S hS (chartReducedSubspace f T hT).toFunctor
-      (fun X : Scheme.{u} => IsReduced X) :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) :=
     Space.hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS (yoneda.obj W₀)
       (isAlgebraicSpace_yoneda B S hS W₀) _ _
   exact ⟨chartLocus f (chartReducedSubspace f T hT), isClosedSubstack_chartLocus hZ hZc hloc,
@@ -494,6 +496,7 @@ theorem exists_isClosedImmersion_range_pointsMap_eq
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -501,7 +504,7 @@ universe u w
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (T : Set (AlgebraicStacks.points B S hS 𝒳)) (hT : @IsClosed _ (pointTopology B S hS 𝒳.val) T)
 
@@ -544,3 +547,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

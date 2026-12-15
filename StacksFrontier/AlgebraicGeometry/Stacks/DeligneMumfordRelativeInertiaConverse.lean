@@ -147,18 +147,20 @@ property across the shear square.
 * [Stacks Project, Tag 0DSK](https://stacks.math.columbia.edu/tag/0DSK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Inertia
 
@@ -166,7 +168,7 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- The morphism property of algebraic spaces over `S` of holding on every étale chart for the
 scheme morphism property `Q`. -/
-private abbrev etaleChartProperty (Q : MorphismProperty Scheme.{u}) :
+private abbrev etaleChartProperty (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     MorphismProperty (AlgebraicSpaces B S hS) :=
   fun _ _ k => Space.HoldsOnEveryEtaleChart B S hS Q k.hom
 
@@ -175,10 +177,10 @@ algebraic spaces and descends along the self-base-change of a morphism locally o
 and the relative inertia projection of `f` has `Q` in the relative sense, then so does the
 relative diagonal of `f`. -/
 private theorem relativeProperty_relativeDiagonal_of_relativeInertiaProjection
-    (Q : MorphismProperty Scheme.{u})
-    (hBC : ∀ (S' : Scheme.{u}) (hS' : B.Contains S'),
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hBC : ∀ (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S'),
       (etaleChartProperty B S' hS' Q).IsStableUnderBaseChange)
-    (hdesc : ∀ {S' : Scheme.{u}} {hS' : B.Contains S'}
+    (hdesc : ∀ {S' : AlgebraicGeometry.Scheme.{u}} {hS' : B.Contains S'}
       {P V : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u},
       IsAlgebraicSpace B S' hS' P → IsAlgebraicSpace B S' hS' V → ∀ g : P ⟶ V,
       Space.IsLocallyOfFiniteType B S' hS' g → Space.HoldsOnEveryEtaleChart B S' hS' Q
@@ -228,18 +230,18 @@ private theorem relativeProperty_relativeDiagonal_of_relativeInertiaProjection
     𝒳.val (twoFibreProductAlgebraicStack B S hS f f).val 𝒳.val
     (relativeDiagonalAlgebraicStacks B S hS f).hom
     (relativeDiagonalAlgebraicStacks B S hS f).hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (relativeDiagonalAlgebraicStacks B S hS f).hom
       (relativeDiagonalAlgebraicStacks B S hS f).hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (relativeDiagonalAlgebraicStacks B S hS f).hom
       (relativeDiagonalAlgebraicStacks B S hS f).hom)
-    U (Y₂' y) (h2' hy)
-  obtain ⟨e⟩ := (nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
+    U (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.Y₂' y) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hy)
+  obtain ⟨e⟩ := (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids (diagPoint_comp_relProdP hy f.hom.hom.w) f.hom.hom.w
     (relVertHomPresheaf 𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       (diagPoint_comp_relProdP hy f.hom.hom.w) f.hom.hom.w)).mpr ⟨Iso.refl _⟩
-  have hGS := hpr U (Y₂' y) (h2' hy) _ hG ⟨E.trans e⟩
+  have hGS := hpr U (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.Y₂' y) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hy) _ hG ⟨E.trans e⟩
   have hGU : Space.HoldsOnEveryEtaleChart B U.left.obj U.left.property Q
       (terminal.from (relVertHomPresheaf 𝒴.val.isFiberedInGroupoids
         𝒳.val.isFiberedInGroupoids (diagPoint_comp_relProdP hy f.hom.hom.w) f.hom.hom.w)) := by
@@ -265,7 +267,7 @@ private theorem relativeProperty_relativeDiagonal_of_relativeInertiaProjection
         𝒳.val.isFiberedInGroupoids hy f.hom.hom.w))
     have sq' : IsPullback
         (ObjectProperty.homMk (pullback.fst _ _) :
-          (⟨pullback _ _, isAlgebraicSpace_pullback B U.left.obj U.left.property _ _ hG hR hT⟩ :
+          (⟨Limits.pullback _ _, isAlgebraicSpace_pullback B U.left.obj U.left.property _ _ hG hR hT⟩ :
             AlgebraicSpaces B U.left.obj U.left.property) ⟶ ⟨_, hG⟩)
         (ObjectProperty.homMk (pullback.snd _ _)) (ObjectProperty.homMk (terminal.from _))
         (ObjectProperty.homMk
@@ -295,7 +297,7 @@ private theorem relativeProperty_relativeDiagonal_of_relativeInertiaProjection
     (isLocallyOfFiniteType_relVertHomPresheaf_of_isAlgebraicStack B S hS 𝒳.val 𝒴.val
       f.hom 𝒳.property 𝒴.property U y hy) hsnd
   -- back to the statement of Section 04XB
-  obtain ⟨e₀⟩ := (nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
+  obtain ⟨e₀⟩ := (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids hy f.hom.hom.w F).mp hE
   refine (prop_algebraicSpaceMap_iff B S hS (etaleChartProperty B S hS Q) U F hF).mpr ?_
   refine (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B U.left.obj S
@@ -325,7 +327,7 @@ theorem isDM_of_isRelativelyUnramified_relativeInertiaProjection (f : 𝒳 ⟶ �
     IsDM B S hS f :=
   ⟨isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS f,
     relativeProperty_relativeDiagonal_of_relativeInertiaProjection B S hS
-      (@_root_.AlgebraicGeometry.Unramified.{u}) (Space.isUnramified_isStableUnderBaseChange B)
+      (@Unramified.{u}) (Space.isUnramified_isStableUnderBaseChange B)
       (fun hP hV g => Space.isUnramified_of_isUnramified_pullbackSnd B _ _ hP hV g) f hπ⟩
 
 /-- **Stacks 0CL0, part (5), the direction (a) ⇒ (b).** The quasi-DM twin of
@@ -389,3 +391,4 @@ end Inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -81,7 +81,7 @@ abbrev galoisBaseChangeComplex {Λ : Type} [Ring Λ]
 omit [QuasiCompact Y.hom] [QuasiSeparated Y.hom] in
 /-- The map `fieldStageSection` sends the zero section over a stage to zero. -/
 lemma fieldStageSection_zero {Λ' : Type} [Ring Λ'] (G : EtaleModules.{u, 0} Λ' Y.left)
-    (i : FExt k K) : fieldStageSection Λ' Y K G i 0 = 0 :=
+    (i : AlgebraicGeometry.FExt k K) : fieldStageSection Λ' Y K G i 0 = 0 :=
   left_eq_add.mp ((congrArg (fieldStageSection Λ' Y K G i) (add_zero 0)).symm.trans
     (fieldStageSection_add Λ' Y K G i 0 0))
 
@@ -89,7 +89,7 @@ lemma fieldStageSection_zero {Λ' : Type} [Ring Λ'] (G : EtaleModules.{u, 0} Λ
 theorem exists_fieldStageSection_eq_of_d_eq_zero
     (β : ((galoisHomOpE Y K L Kc).X 0).obj.obj.V)
     (hβ : ((galoisHomOpE Y K L Kc).d 0 1).hom.hom.hom.hom β = 0) :
-    ∃ (l : FExt k K) (c : ((etaleHomOpComplex Y L Kc).X 0).obj.obj
+    ∃ (l : AlgebraicGeometry.FExt k K) (c : ((etaleHomOpComplex Y L Kc).X 0).obj.obj
         (op ((fieldStageSystem Y K).obj (op l)))),
       ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj Y K)).obj
           ((etaleHomOpComplex Y L Kc).X 0)).ΓRes

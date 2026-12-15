@@ -25,18 +25,20 @@ each such file.
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 @[expose] public section
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 universe u v
 
 /-- **The cochain complex of a projective resolution is K-flat.** Its terms are projective,
 hence flat, and it is concentrated in nonpositive degrees, so Stacks 064K applies. -/
 public theorem kFlat_projectiveResolution {R : Type u} [CommRing R]
-    {X : ModuleCat.{max u v} R} (Q : ProjectiveResolution X) : Q.cochainComplex.KFlat := by
+    {X : ModuleCat.{max u v} R} (Q : ProjectiveResolution X) : (KFlat Q.cochainComplex) := by
   have : ∀ n : ℤ, Module.Flat R (Q.cochainComplex.X n) := fun n ↦ by
     have : Module.Projective R (Q.cochainComplex.X n) :=
       ModuleCat.projective_of_module_projective _
@@ -46,3 +48,4 @@ public theorem kFlat_projectiveResolution {R : Type u} [CommRing R]
 end CochainComplex.KFlat
 
 end
+end Stacks

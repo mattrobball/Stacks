@@ -132,13 +132,13 @@ namespace AlgebraicGeometry
 
 /-- A finite étale cover of a connected scheme is finite locally free of rank the cardinality of
 its fibre at a geometric point. -/
-theorem isFiniteLocallyFreeOfRank_natCard_finiteEtaleFiber {S : Scheme.{u}} [ConnectedSpace S]
-    (s : GeometricPoint S) (T : FiniteEtaleOver S) :
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_natCard_finiteEtaleFiber {S : Scheme.{u}} [ConnectedSpace S]
+    (s : Stacks.AlgebraicGeometry.GeometricPoint S) (T : Stacks.AlgebraicGeometry.FiniteEtaleOver S) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank T.hom
-      (Nat.card ((finiteEtaleFiberFunctor s).obj T)) := by
+      (Nat.card ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor s).obj T)) := by
   have _ := T.prop.1
   have _ := T.prop.2
-  have hcard : Nat.card ((finiteEtaleFiberFunctor s).obj T) =
+  have hcard : Nat.card ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor s).obj T) =
       Nat.card { σ : s.source ⟶ pullback T.hom s.hom //
         σ ≫ pullback.snd T.hom s.hom = 𝟙 _ } :=
     Nat.card_congr (Stacks.Morphisms.isPullbackSectionEquiv (.of_hasPullback _ _))

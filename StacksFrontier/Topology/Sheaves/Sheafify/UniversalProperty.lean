@@ -60,6 +60,7 @@ site is `sheafify_universal_property`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 
@@ -79,12 +80,13 @@ theorem sheafify_universal_property
     fun γ h => sheafifyLift_unique J η hG γ h⟩
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 open Opposite TopologicalSpace
 
 universe v
 
-variable {X : TopCat.{v}} (F : Presheaf (Type v) X)
+variable {X : TopCat.{v}} (F : _root_.TopCat.Presheaf (Type v) X)
 
 /-- Two sections of `F` with the same image in the sheafification `F^#` have the same germ at
 every point, hence agree on a neighbourhood of every point: `F.toSheafify` is locally injective
@@ -120,7 +122,7 @@ sheafification `TopCat.Presheaf.sheafify` of tag 007Y (sections that are locally
 @[stacks 0080 "The sheafification `F^#` is Mathlib's `TopCat.Presheaf.sheafify`, built from \
 locally-germ sections as in 007Y, with `toSheafify` the map to it. The factorization is \
 obtained from local injectivity and local surjectivity of `toSheafify` for open covers."]
-theorem existsUnique_toSheafify_comp_eq (G : Sheaf (Type v) X) (η : F ⟶ G.presheaf) :
+theorem existsUnique_toSheafify_comp_eq (G : _root_.TopCat.Sheaf (Type v) X) (η : F ⟶ G.presheaf) :
     ∃! γ : F.sheafify.presheaf ⟶ G.presheaf, F.toSheafify ≫ γ = η := by
   have hW : (Opens.grothendieckTopology X).W F.toSheafify :=
     (Opens.grothendieckTopology X).W_of_isLocallyBijective F.toSheafify
@@ -129,3 +131,4 @@ theorem existsUnique_toSheafify_comp_eq (G : Sheaf (Type v) X) (η : F ⟶ G.pre
   exact ⟨γ, hγ, fun γ' h => hb.1 (h.trans hγ.symm)⟩
 
 end TopCat.Presheaf
+end Stacks

@@ -42,6 +42,7 @@ auxiliary compatibilities for part (3) of [Stacks, Tag 07MW], which is not prove
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,7 +53,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u v w
 
@@ -231,3 +232,5 @@ end Situation07MW
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

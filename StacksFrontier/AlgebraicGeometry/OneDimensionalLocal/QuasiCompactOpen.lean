@@ -77,7 +77,7 @@ namespace AlgebraicGeometry
 /-- **Every prime of `Γ(X, U)`, for `U` an affine open, is the prime of a point of `U`.** The
 inverse of `AlgebraicGeometry.IsAffineOpen.isoSpec`, read on points: `IsAffineOpen.primeIdealOf`
 is that isomorphism on points, so it is surjective. -/
-theorem exists_primeIdealOf_eq {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.exists_primeIdealOf_eq {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
     (P : PrimeSpectrum Γ(X, U)) : ∃ x : U, hU.primeIdealOf x = P := by
   have h : ∀ y : (Spec Γ(X, U) : Scheme.{u}), hU.isoSpec.hom (hU.isoSpec.inv y) = y := by
     intro y
@@ -90,7 +90,7 @@ theorem exists_primeIdealOf_eq {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen
 /-- **On global sections, `Spec 𝒪_{X,x} ⟶ X` is the germ map read through `Γ(Spec -, ⊤) ≅ -`.**
 This is `AlgebraicGeometry.Scheme.fromSpecStalk_app` at `⊤`, with the two restrictions to `⊤`
 that appear there and in `Scheme.Hom.appLE` cancelled. -/
-theorem germ_comp_ΓSpecIso_inv_eq_appLE {X : Scheme.{u}} (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.germ_comp_ΓSpecIso_inv_eq_appLE {X : Scheme.{u}} (x : X)
     (h : (⊤ : (Spec (X.presheaf.stalk x)).Opens) ≤ (X.fromSpecStalk x) ⁻¹ᵁ (⊤ : X.Opens)) :
     (X.presheaf.germ ⊤ x trivial) ≫ (Scheme.ΓSpecIso (X.presheaf.stalk x)).inv
       = Scheme.Hom.appLE (X.fromSpecStalk x) ⊤ ⊤ h := by
@@ -107,15 +107,15 @@ a local ring, which on global sections is the localization at that prime.** The 
 
 The hypothesis `hloc` — that every open of the spectrum of every local ring of `X` is affine — is
 carried along rather than used, so that the caller may use it on the scheme produced. -/
-theorem exists_flat_isLocalization_of_prime {X : Scheme.{u}} [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.exists_flat_isLocalization_of_prime {X : Scheme.{u}} [IsAffine X]
     (hloc : ∀ x : X, ∀ W : (Spec (X.presheaf.stalk x)).Opens, IsAffineOpen W)
     (Q : PrimeSpectrum Γ(X, ⊤)) :
     ∃ (O : CommRingCat.{u}) (φ : Spec O ⟶ X), AlgebraicGeometry.Flat φ ∧
       (∀ W : (Spec O).Opens, IsAffineOpen W) ∧
       (letI := (φ.appLE ⊤ ⊤ (le_preimage_top φ ⊤)).hom.toAlgebra
        IsLocalization Q.asIdeal.primeCompl Γ(Spec O, ⊤)) := by
-  obtain ⟨x, hx⟩ := exists_primeIdealOf_eq (isAffineOpen_top X) Q
-  refine ⟨X.presheaf.stalk x.val, X.fromSpecStalk x.val, flat_fromSpecStalk X x.val, hloc x.val, ?_⟩
+  obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.exists_primeIdealOf_eq (isAffineOpen_top X) Q
+  refine ⟨X.presheaf.stalk x.val, X.fromSpecStalk x.val, Stacks.AlgebraicGeometry.flat_fromSpecStalk X x.val, hloc x.val, ?_⟩
   let algST : Algebra Γ(X, ⊤) Γ(Spec (X.presheaf.stalk x.val), ⊤) :=
     ((X.fromSpecStalk x.val).appLE ⊤ ⊤ (le_preimage_top (X.fromSpecStalk x.val) ⊤)).hom.toAlgebra
   let algRO : Algebra Γ(X,
@@ -127,7 +127,7 @@ theorem exists_flat_isLocalization_of_prime {X : Scheme.{u}} [IsAffine X]
       (Scheme.ΓSpecIso (X.presheaf.stalk x.val)).symm.commRingCatIsoToRingEquiv ?_)
   intro r
   rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra,
-    ← germ_comp_ΓSpecIso_inv_eq_appLE x.val (le_preimage_top _ ⊤)]
+    ← Stacks.AlgebraicGeometry.germ_comp_ΓSpecIso_inv_eq_appLE x.val (le_preimage_top _ ⊤)]
   rfl
 
 /-! ### Affineness of a quasi-compact open -/
@@ -136,7 +136,7 @@ theorem exists_flat_isLocalization_of_prime {X : Scheme.{u}} [IsAffine X]
 contained in `V` cover `V` because they form a basis
 (`AlgebraicGeometry.IsAffineOpen.exists_basicOpen_le`), and each of them is affine and is the
 basic open of the restriction to `V` of the function cutting it out. -/
-theorem iSup_basicOpen_isAffineOpen_eq {X : Scheme.{u}} [IsAffine X] (V : X.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.iSup_basicOpen_isAffineOpen_eq {X : Scheme.{u}} [IsAffine X] (V : X.Opens) :
     (⨆ f : {g : Γ(X, V) // IsAffineOpen (X.basicOpen g)}, X.basicOpen f.val) = V := by
   refine le_antisymm (iSup_le fun f ↦ X.basicOpen_le f.val) fun x hx ↦ ?_
   obtain ⟨r, hrV, hr⟩ := (isAffineOpen_top X).exists_basicOpen_le (V := V) ⟨x, hx⟩ (by trivial)
@@ -159,7 +159,7 @@ If the sections did not span they would lie in a maximal ideal `𝔫`; the contr
 `Algebra.isLocalization_iff_isPushout`). There the open is affine, so the images of the sections
 generate the unit ideal; but the image of `𝔫` is prime by
 `IsLocalization.isPrime_of_isPrime_disjoint`, hence proper. -/
-theorem span_eq_top_of_isCompact {X : Scheme.{u}} [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.span_eq_top_of_isCompact {X : Scheme.{u}} [IsAffine X]
     (hloc : ∀ x : X, ∀ W : (Spec (X.presheaf.stalk x)).Opens, IsAffineOpen W)
     (V : X.Opens) (hV : IsCompact (V : Set X))
     (s : Set Γ(X, V)) (hcover : (⨆ g : s, X.basicOpen g.val) = V) :
@@ -172,7 +172,7 @@ theorem span_eq_top_of_isCompact {X : Scheme.{u}} [IsAffine X]
   have : 𝔫.IsPrime := h𝔫.isPrime
   set Q : PrimeSpectrum Γ(X, ⊤) :=
     ⟨Ideal.comap (algebraMap Γ(X, ⊤) Γ(X, V)) 𝔫, Ideal.comap_isPrime _ _⟩ with hQdef
-  obtain ⟨O, φ, hflat, hWaff, hlocA⟩ := exists_flat_isLocalization_of_prime hloc Q
+  obtain ⟨O, φ, hflat, hWaff, hlocA⟩ := Stacks.AlgebraicGeometry.exists_flat_isLocalization_of_prime hloc Q
   have := hflat
   let algST : Algebra Γ(X, ⊤) Γ(Spec O, ⊤) :=
     (φ.appLE ⊤ ⊤ (le_preimage_top φ ⊤)).hom.toAlgebra
@@ -243,16 +243,16 @@ The sections of `𝒪_X` over `V` whose basic open is affine span `Γ(X, V)` by
 `AlgebraicGeometry.isAffineOpen_of_krullDimLE_one`, which makes every open of the spectrum of a
 local ring of `X` affine. -/
 @[stacks 09N9, ega "IV 21.12.9" "more general"]
-theorem isAffineOpen_of_isCompact_of_krullDimLE_one {X : Scheme.{u}} [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.isAffineOpen_of_isCompact_of_krullDimLE_one {X : Scheme.{u}} [IsAffine X]
     (hN : ∀ x : X, IsNoetherianRing (X.presheaf.stalk x))
     (hD : ∀ x : X, Ring.KrullDimLE 1 (X.presheaf.stalk x))
     (V : X.Opens) (hV : IsCompact (V : Set X)) : IsAffineOpen V := by
   refine isAffineOpen_of_isAffineOpen_basicOpen V
     {g : Γ(X, V) | IsAffineOpen (X.basicOpen g)} ?_ (fun g hg => hg)
-  refine span_eq_top_of_isCompact (fun x W => ?_) V hV _ (iSup_basicOpen_isAffineOpen_eq V)
+  refine Stacks.AlgebraicGeometry.span_eq_top_of_isCompact (fun x W => ?_) V hV _ (Stacks.AlgebraicGeometry.iSup_basicOpen_isAffineOpen_eq V)
   have := hN x
   have := hD x
-  exact isAffineOpen_of_krullDimLE_one (X.presheaf.stalk x) W
+  exact Stacks.AlgebraicGeometry.isAffineOpen_of_krullDimLE_one (X.presheaf.stalk x) W
 
 end AlgebraicGeometry
 
@@ -290,8 +290,8 @@ theorem cohomologyVanishingQuasiCompactOpenInAffine :
     isAffineOpen_of_isCompact_of_krullDimLE_one hN hD _ hrange
   have : IsAffine T :=
     IsAffine.of_isIso (IsOpenImmersion.isoOfRangeEq q (q.opensRange).ι (by simp)).hom
-  exact ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-    (moduleGlobalSections T) G).2 inferInstance).mp
+  exact ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (Cohomology.AffineBase.moduleGlobalSections T) G).2 inferInstance).mp
     (rightAcyclic_moduleGlobalSections T G) (n : ℤ) (by exact_mod_cast hn)
 
 end Stacks.AlgebraicGeometry.OneDimensionalLocal

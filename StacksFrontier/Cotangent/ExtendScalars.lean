@@ -37,6 +37,7 @@ differentials, which is all of `Ω[P⁄A]`. For the directly written base change
 is carried out inside the tensor product.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped ChangeOfRings TensorProduct
@@ -44,6 +45,7 @@ open scoped ChangeOfRings TensorProduct
 universe u v
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- The `S`-linear map on `S ⊗[R] X` corresponding to an `R`-linear map `g : X ⟶ Y` sends the
 pure tensor `s ⊗ₜ x` to `s • g x`. -/
@@ -51,7 +53,7 @@ theorem ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars_tmul
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S)
     {X : ModuleCat R} {Y : ModuleCat S} (g : X ⟶ (ModuleCat.restrictScalars f).obj Y)
     (s : S) (x : X) :
-    ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars f g (s ⊗ₜ[R,f] x) = s • (g x : Y) :=
+    _root_.ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars f g (s ⊗ₜ[R,f] x) = s • (g x : Y) :=
   rfl
 
 /-- Every Kähler differential lies in the span of the pure differentials `d p`. -/
@@ -122,3 +124,4 @@ theorem extendScalars_baseChange_kaehlerDifferential_hom_ext
 end ModuleCat
 
 end
+end Stacks

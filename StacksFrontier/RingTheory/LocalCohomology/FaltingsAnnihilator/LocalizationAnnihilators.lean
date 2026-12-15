@@ -21,7 +21,7 @@ universe u v w
 
 namespace Stacks.LocalCohomology
 
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 theorem annihilator_localization_iff_notMem_support_smul
     {A : Type u} [CommRing A] (M : Type u) [AddCommGroup M] [Module A M]
@@ -139,7 +139,7 @@ theorem exists_annihilator_localization_iff
     have he : (e Q).val = p.asIdeal := congrArg Subtype.val (e.apply_symm_apply _)
     have hc : PrimeSpectrum.comap (algebraMap A B) p' = p := PrimeSpectrum.ext he
     have hp'N : p' ∈ Module.support B N := by
-      rw [hbase.support_eq_preimage_comap]
+      rw [(IsBaseChange.support_eq_preimage_comap hbase)]
       change PrimeSpectrum.comap (algebraMap A B) p' ∈ Module.support A M
       rw [hc]
       exact hpM
@@ -162,7 +162,7 @@ theorem exists_annihilator_localization_iff
       have hpq : p.asIdeal ≤ q.asIdeal := (e ⟨Q, hprime⟩).property.2
       have hpM : p ∈ Module.support A M := by
         have hp'N : p' ∈ Module.support B N := Module.mem_support_iff_of_finite.mpr hQ
-        rw [hbase.support_eq_preimage_comap] at hp'N
+        rw [(IsBaseChange.support_eq_preimage_comap hbase)] at hp'N
         exact hp'N
       exact hT ((PrimeSpectrum.le_iff_specializes p r).mp hQr) (h p hpq hpM)
     · intro a ha

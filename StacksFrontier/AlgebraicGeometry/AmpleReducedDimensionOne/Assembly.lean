@@ -57,7 +57,7 @@ extends `CompactSpace`, so it is already there.
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.Topology.Irreducible
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -67,7 +67,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 groups. -/
 def unitOverAddEquiv (U : Opens ↥X) :
     ((SheafOfModules.unit (structureSheaf Rc)).over U ⟶ G.over U) ≃+ G.val.obj (op U) :=
-  { RingedSite.unitOverHomEquiv (ringedSite Rc) G U with map_add' := fun _ _ => rfl }
+  { AlgebraicGeometry.RingedSite.unitOverHomEquiv (ringedSite Rc) G U with map_add' := fun _ _ => rfl }
 
 /-- **The morphism attached to a section sends the unit section to a restriction of it.** For `b`
 a section of `G` over `U`, the morphism `O_U ⟶ G|_U` it names sends the unit section over an
@@ -135,7 +135,7 @@ def unitSheafHom : SheafHom Rc (SheafOfModules.unit (structureSheaf Rc)) G where
 /-- **The internal Hom sheaf out of the structure sheaf is the target:**
 `Hom_{O_X}(O_X, G) ≅ G`. -/
 def internalHomSheafUnitIso :
-    RingedSite.internalHomSheaf (ringedSite Rc) (SheafOfModules.unit (structureSheaf Rc)) G ≅ G :=
+    AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (SheafOfModules.unit (structureSheaf Rc)) G ≅ G :=
   SheafHom.objIso (internalHomSheafHom Rc (SheafOfModules.unit (structureSheaf Rc)) G)
     (unitSheafHom Rc G)
 
@@ -145,7 +145,7 @@ variable {F : SheafOfModules.{u} (structureSheaf Rc)}
 `Hom_{O_X}(F, G) ≅ G` for `F` isomorphic to the structure sheaf. The isomorphism is
 precomposition with the trivialisation. -/
 def internalHomSheafIsoOfIsoUnit (e : F ≅ SheafOfModules.unit (structureSheaf Rc)) :
-    RingedSite.internalHomSheaf (ringedSite Rc) F G ≅ G where
+    AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G ≅ G where
   hom := SheafHom.precomp e.inv (internalHomSheafHom Rc F G) (unitSheafHom Rc G)
   inv := SheafHom.precomp e.hom (unitSheafHom Rc G) (internalHomSheafHom Rc F G)
   hom_inv_id := by

@@ -93,29 +93,29 @@ def logPairTowerMap (A R R' : Type u) [CommRing A] [CommRing R] [CommRing R'] [A
     [Algebra A R'] [Algebra R R'] [IsScalarTower A R R'] (p : ℕ) :
     (⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])) →ₗ[A]
       (⋀[R']^(p + 1) (Ω[R'⁄A]) × ⋀[R']^p (Ω[R'⁄A])) :=
-  ((mapExteriorPower A R R' (p + 1)).restrictScalars A).prodMap
-    ((mapExteriorPower A R R' p).restrictScalars A)
+  ((KaehlerDifferential.mapExteriorPower A R R' (p + 1)).restrictScalars A).prodMap
+    ((KaehlerDifferential.mapExteriorPower A R R' p).restrictScalars A)
 
 /-- The map of the pair model along `R → R'` applies the maps of relative forms in each
 component. -/
 @[simp]
 theorem logPairTowerMap_apply (p : ℕ) (x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])) :
     logPairTowerMap A R R' p x =
-      (mapExteriorPower A R R' (p + 1) x.1, mapExteriorPower A R R' p x.2) := rfl
+      (KaehlerDifferential.mapExteriorPower A R R' (p + 1) x.1, KaehlerDifferential.mapExteriorPower A R R' p x.2) := rfl
 
 /-- The map of relative forms carries the map `(ω, η) ↦ t ω + dt ∧ η` of the pair model to the
 same map for the image equation. -/
 theorem mapExteriorPower_logPairMap {t : R} {s : R'} (hs : s = algebraMap R R' t) (p : ℕ)
     (x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])) :
-    mapExteriorPower A R R' (p + 1) (logPairMap A t p x) =
+    KaehlerDifferential.mapExteriorPower A R R' (p + 1) (logPairMap A t p x) =
       logPairMap A s p (logPairTowerMap A R R' p x) := by
   have hx : logPairMap A t p x =
       t • x.1 + exteriorPower.wedgeLeft (KaehlerDifferential.D A R t) p x.2 := rfl
   have hy : logPairMap A s p (logPairTowerMap A R R' p x) =
-      s • mapExteriorPower A R R' (p + 1) x.1 +
+      s • KaehlerDifferential.mapExteriorPower A R R' (p + 1) x.1 +
         exteriorPower.wedgeLeft (KaehlerDifferential.D A R' s) p
-          (mapExteriorPower A R R' p x.2) := rfl
-  rw [hx, hy, hs, map_add, map_smul, mapExteriorPower_wedgeLeft, KaehlerDifferential.map_D,
+          (KaehlerDifferential.mapExteriorPower A R R' p x.2) := rfl
+  rw [hx, hy, hs, map_add, map_smul, KaehlerDifferential.mapExteriorPower_wedgeLeft, KaehlerDifferential.map_D,
     algebraMap_smul]
 
 /-- **The relations of the pair model are carried into the relations for the image equation.**
@@ -125,7 +125,7 @@ map of the forms with a logarithmic pole well defined. -/
 theorem logPairTowerMap_mem_logRel {t : R} {s : R'} (hs : s = algebraMap R R' t) (p : ℕ)
     {x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])} (hx : x ∈ logRel A t p) :
     logPairTowerMap A R R' p x ∈ logRel A s p := by
-  have h : mapExteriorPower A R R' (p + 1) (logPairMap A t p x) = 0 := by
+  have h : KaehlerDifferential.mapExteriorPower A R R' (p + 1) (logPairMap A t p x) = 0 := by
     rw [show logPairMap A t p x = 0 from hx, map_zero]
   rw [mapExteriorPower_logPairMap hs p x] at h
   exact h
@@ -137,8 +137,8 @@ theorem logPairTowerMap_logPairD (p : ℕ) (x : ⋀[R]^(p + 1) (Ω[R⁄A]) × �
       logPairD A p (logPairTowerMap A R R' p x) := by
   rw [logPairD_apply, logPairTowerMap_apply, logPairTowerMap_apply, logPairD_apply]
   rw [Prod.mk.injEq]
-  refine ⟨mapExteriorPower_deRhamDifferential A R R' (p + 1) x.1, ?_⟩
-  rw [map_neg, mapExteriorPower_deRhamDifferential A R R' p x.2]
+  refine ⟨KaehlerDifferential.mapExteriorPower_deRhamDifferential A R R' (p + 1) x.1, ?_⟩
+  rw [map_neg, KaehlerDifferential.mapExteriorPower_deRhamDifferential A R R' p x.2]
 
 /-! ### The induced map of the complexes of log poles -/
 
@@ -159,7 +159,7 @@ def logFormsTowerMap {t : R} {s : R'} (hs : s = algebraMap R R' t)
     (_ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t)
     (_hs' : ∀ p : ℕ, IsSMulRegular (↥(⋀[R']^p (Ω[R'⁄A]))) s) :
     (p : ℕ) → (logFormsX A t p ⟶ logFormsX A s p)
-  | 0 => ModuleCat.ofHom ((mapExteriorPower A R R' 0).restrictScalars A)
+  | 0 => ModuleCat.ofHom ((KaehlerDifferential.mapExteriorPower A R R' 0).restrictScalars A)
   | p + 1 => ModuleCat.ofHom
       (Submodule.liftQ _
         ((Submodule.restrictScalars A (logRel A s p)).mkQ.comp (logPairTowerMap A R R' p))
@@ -170,7 +170,7 @@ def logFormsTowerMap {t : R} {s : R'} (hs : s = algebraMap R R' t)
 theorem logFormsTowerMap_zero_apply {t : R} {s : R'} (hs : s = algebraMap R R' t)
     (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t)
     (hs' : ∀ p : ℕ, IsSMulRegular (↥(⋀[R']^p (Ω[R'⁄A]))) s) (ω : ⋀[R]^0 (Ω[R⁄A])) :
-    (logFormsTowerMap hs ht hs' 0).hom ω = mapExteriorPower A R R' 0 ω := rfl
+    (logFormsTowerMap hs ht hs' 0).hom ω = KaehlerDifferential.mapExteriorPower A R R' 0 ω := rfl
 
 /-- In degree `p + 1` the map of the forms with a logarithmic pole sends the class of a pair
 `(ω, η)` to the class of `(ω|_{R'}, η|_{R'})`. -/
@@ -203,7 +203,7 @@ def logComplexTowerMap {t : R} {s : R'} (hs : s = algebraMap R R' t)
         refine congrArg (Submodule.Quotient.mk
           (p := Submodule.restrictScalars A (logRel A s 0))) ?_
         rw [logPairTowerMap_apply, Prod.mk.injEq]
-        exact ⟨mapExteriorPower_deRhamDifferential A R R' 0 ω, map_zero _⟩
+        exact ⟨KaehlerDifferential.mapExteriorPower_deRhamDifferential A R R' 0 ω, map_zero _⟩
     | succ q =>
         ext z
         obtain ⟨z, rfl⟩ : ∃ y : (⋀[R]^(q + 1) (Ω[R⁄A]) × ⋀[R]^q (Ω[R⁄A])) ⧸
@@ -262,7 +262,7 @@ theorem injective_logIncl_comp_logComplexTowerMap_f {t : R} {s : R'}
     (hs : s = algebraMap R R' t)
     (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t)
     (hs' : ∀ p : ℕ, IsSMulRegular (↥(⋀[R']^p (Ω[R'⁄A]))) s)
-    (hinj : ∀ p : ℕ, Function.Injective (mapExteriorPower A R R' p)) (p : ℕ) :
+    (hinj : ∀ p : ℕ, Function.Injective (KaehlerDifferential.mapExteriorPower A R R' p)) (p : ℕ) :
     Function.Injective ((logIncl ht ≫ logComplexTowerMap hs ht hs').f p).hom := by
   rw [logIncl_comp_logComplexTowerMap hs ht hs']
   intro x y hxy
@@ -293,8 +293,8 @@ theorem logPairTowerMap_logPairTowerMap (p : ℕ)
     logPairTowerMap A R' R'' p (logPairTowerMap A R R' p x) =
       logPairTowerMap A R R'' p x := by
   rw [logPairTowerMap_apply, logPairTowerMap_apply, logPairTowerMap_apply, Prod.mk.injEq]
-  exact ⟨mapExteriorPower_mapExteriorPower A R R' R'' (p + 1) x.1,
-    mapExteriorPower_mapExteriorPower A R R' R'' p x.2⟩
+  exact ⟨KaehlerDifferential.mapExteriorPower_mapExteriorPower A R R' R'' (p + 1) x.1,
+    KaehlerDifferential.mapExteriorPower_mapExteriorPower A R R' R'' p x.2⟩
 
 /-- **The induced maps of the complexes of log poles compose along a tower.** This is the
 presheaf law for the restriction maps of `Ω^•_{X/S}(log Y)`. -/
@@ -315,7 +315,7 @@ theorem logComplexTowerMap_comp {t : R} {s : R'} {w : R''} (hs : s = algebraMap 
           (logFormsTowerMap (eq_algebraMap_of_tower hs hw) ht hw' 0).hom ω
       rw [logFormsTowerMap_zero_apply, logFormsTowerMap_zero_apply,
         logFormsTowerMap_zero_apply]
-      exact mapExteriorPower_mapExteriorPower A R R' R'' 0 ω
+      exact KaehlerDifferential.mapExteriorPower_mapExteriorPower A R R' R'' 0 ω
   | succ q =>
       ext z
       obtain ⟨z, rfl⟩ : ∃ y : (⋀[R]^(q + 1) (Ω[R⁄A]) × ⋀[R]^q (Ω[R⁄A])) ⧸

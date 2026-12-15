@@ -42,16 +42,18 @@ by `AlgebraicGeometry.Abhyankar.isUnit_natCast_of_etale` and
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Polynomial Stacks.KummerExtension
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Polynomial Stacks.KummerExtension
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 /-- A subalgebra of a fraction field `L` of `B` which is algebraic over `K` and contains the image
 of `B` is everything. -/
-private theorem _root_.Subalgebra.eq_top_of_algebraMap_mem {K B L : Type*} [Field K] [CommRing B]
+private theorem _root_.Stacks.Subalgebra.eq_top_of_algebraMap_mem {K B L : Type*} [Field K] [CommRing B]
     [IsDomain B] [Field L] [Algebra K L] [Algebra B L] [IsFractionRing B L] (S : Subalgebra K L)
     (halg : ∀ x ∈ S, IsAlgebraic K x) (hS : ∀ b, algebraMap B L b ∈ S) : S = ⊤ := by
   rw [eq_top_iff]
@@ -77,8 +79,8 @@ theorem finiteDimensional_and_isSeparable_of_etale {R B K L : Type u} [CommRing 
     simp [g, Algebra.TensorProduct.lift_tmul]
   have : Module.Finite K g.range := Module.Finite.range g.toLinearMap
   have hsurj : Function.Surjective g := (AlgHom.range_eq_top g).mp <|
-    g.range.eq_top_of_algebraMap_mem (B := B) (fun x hx ↦
-      (Algebra.IsAlgebraic.isAlgebraic (R := K) (⟨x, hx⟩ : g.range)).algHom g.range.val)
+    (Subalgebra.eq_top_of_algebraMap_mem g.range (B := B) (fun x hx ↦
+      (Algebra.IsAlgebraic.isAlgebraic (R := K) (⟨x, hx⟩ : g.range)).algHom g.range.val))
       fun b ↦ ⟨1 ⊗ₜ b, hgB b⟩
   have : Module.Finite K L := Module.Finite.of_surjective g.toLinearMap hsurj
   have : Algebra.FormallyUnramified K L := Algebra.FormallyUnramified.of_surjective g hsurj
@@ -210,7 +212,7 @@ theorem exists_ringEquiv_of_isDomain
     (B : Type u) [CommRing B] [IsDomain B] [Algebra (Localization.Away φ) B]
     [Module.Finite (Localization.Away φ) B] [Algebra.Etale (Localization.Away φ) B]
     (htame : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (X := Spec (.of A)) (PrimeSpectrum.basicOpen φ))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of A)) (PrimeSpectrum.basicOpen φ))
       (AffineFieldFactors.coverMap (R := .of A) φ B)) :
     ∃ d : ℕ, 0 < d ∧ IsUnit (d : A) ∧ ∃ σ : Localization.Away
         (algebraMap A (standardTamelyRamifiedAlgebra A φ d) φ) ≃+* B,
@@ -223,10 +225,10 @@ theorem exists_ringEquiv_of_isDomain
   have : IsDomain (Localization.Away φ) :=
     IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors hφ0)
   -- The point `ξ = (φ)` and its local ring `O`, a discrete valuation ring with uniformizer `φ`.
-  let ξ : Spec (.of A) := ⟨Ideal.span {φ}, hp⟩
-  let O := (Spec (.of A)).presheaf.stalk ξ
-  let : Algebra A O := StructureSheaf.stalkAlgebra A ξ
-  have : IsLocalization.AtPrime O (Ideal.span {φ}) := StructureSheaf.IsLocalization.to_stalk A ξ
+  let ξ : AlgebraicGeometry.Spec (.of A) := ⟨Ideal.span {φ}, hp⟩
+  let O := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk ξ
+  let : Algebra A O := AlgebraicGeometry.StructureSheaf.stalkAlgebra A ξ
+  have : IsLocalization.AtPrime O (Ideal.span {φ}) := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A ξ
   have : IsNoetherianRing O := IsLocalization.isNoetherianRing (Ideal.span {φ}).primeCompl O
     inferInstance
   have : IsDomain O :=
@@ -280,11 +282,11 @@ theorem exists_ringEquiv_of_isDomain
     rfl
   -- `L` is a field factor of the cover at `ξ`, so it is tamely ramified over `O`.
   have hFF : Stacks.FundamentalGroup.IsFieldFactorAt
-      (Scheme.Opens.ι (X := Spec (.of A)) (PrimeSpectrum.basicOpen φ))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of A)) (PrimeSpectrum.basicOpen φ))
       (AffineFieldFactors.coverMap (R := .of A) φ B) ξ K L := by
     refine AffineFieldFactors.isFieldFactorAt_of_ringHom (R := .of A) ξ ?_
       (by rwa [← IsScalarTower.algebraMap_apply]) (algebraMap B L) ?_ ?_
-    · rw [Spec.fromSpecStalk_eq']
+    · rw [AlgebraicGeometry.Spec.fromSpecStalk_eq']
       rfl
     · exact fun r ↦ hBL r
     · have : Module.Finite K L := hLfin
@@ -293,7 +295,7 @@ theorem exists_ringEquiv_of_isDomain
   have hdim : ringKrullDim O = 1 := IsDiscreteValuationRing.ringKrullDim_eq_one O
   obtain ⟨Z, hZ⟩ := exists_primeDivisor_genericPoint_eq ξ hdim
   have hξU : ξ ∉ Set.range
-      (Scheme.Opens.ι (X := Spec (.of A)) (PrimeSpectrum.basicOpen φ)).base := by
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of A)) (PrimeSpectrum.basicOpen φ)).base := by
     rintro ⟨y, hy⟩
     have hy' : y.val = ξ := hy
     have h2 := y.property
@@ -416,3 +418,4 @@ theorem exists_ringEquiv_of_isDomain
     (natCast_notMem_of_dvd_of_isUnit_residueField (O := O) _ hde hue), σ, hσ⟩
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

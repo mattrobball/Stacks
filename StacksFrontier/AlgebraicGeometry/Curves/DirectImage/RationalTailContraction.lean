@@ -153,15 +153,15 @@ either misses the tail entirely, or contains all of it, and in the second case t
 is a global function on the tail and therefore determined by its value at the attaching
 point. -/
 theorem subschemeι_app_eq_zero_of_complementaryCurveι_app_eq_zero
-    (hC : IsRationalTail k X C) {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) (U : (complementaryCurve C).Opens)
+    (hC : AlgebraicGeometry.IsRationalTail k X C) {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) (U : (AlgebraicGeometry.complementaryCurve C).Opens)
     {t : Γ(X, c ⁻¹ᵁ U)}
-    (ht : (Scheme.Hom.app (complementaryCurveι C) (c ⁻¹ᵁ U)).hom t = 0) :
+    (ht : (Scheme.Hom.app (AlgebraicGeometry.complementaryCurveι C) (c ⁻¹ᵁ U)).hom t = 0) :
     (Scheme.Hom.app C.subschemeι (c ⁻¹ᵁ U)).hom t = 0 := by
   obtain ⟨p, hp, hjc⟩ := hc.2
   -- the preimage of `U` in the tail is the preimage of `p ⁻¹ᵁ U` under the canonical map
-  have hjV : C.subschemeι ⁻¹ᵁ (c ⁻¹ᵁ U) = canonicalMapToAttachingPoint hC ⁻¹ᵁ (p ⁻¹ᵁ U) := by
-    change (C.subschemeι ≫ c) ⁻¹ᵁ U = (canonicalMapToAttachingPoint hC ≫ p) ⁻¹ᵁ U
+  have hjV : C.subschemeι ⁻¹ᵁ (c ⁻¹ᵁ U) = AlgebraicGeometry.canonicalMapToAttachingPoint hC ⁻¹ᵁ (p ⁻¹ᵁ U) := by
+    change (C.subschemeι ≫ c) ⁻¹ᵁ U = (AlgebraicGeometry.canonicalMapToAttachingPoint hC ≫ p) ⁻¹ᵁ U
     rw [hjc]
   rcases eq_top_or_eq_bot_of_subsingleton (p ⁻¹ᵁ U) with hpU | hpU
   · -- the preimage contains the whole tail
@@ -169,16 +169,16 @@ theorem subschemeι_app_eq_zero_of_complementaryCurveι_app_eq_zero
     have hxtV : hC.attachingPoint ∈ C.subschemeι ⁻¹ᵁ (c ⁻¹ᵁ U) := hVtop ▸ trivial
     -- the attaching point lies on the closure of the complement as well
     obtain ⟨z⟩ : Nonempty (Spec (C.subscheme.residueField hC.attachingPoint)) := inferInstance
-    have hiy : complementaryCurveι C (p z) = C.subschemeι hC.attachingPoint := by
+    have hiy : AlgebraicGeometry.complementaryCurveι C (p z) = C.subschemeι hC.attachingPoint := by
       have h1 := congrArg
         (fun f : Spec (C.subscheme.residueField hC.attachingPoint) ⟶ X => f.base z) hp
       simpa [Scheme.fromSpecResidueField_apply] using h1
-    have hpzV : p z ∈ complementaryCurveι C ⁻¹ᵁ (c ⁻¹ᵁ U) := by
-      change complementaryCurveι C (p z) ∈ c ⁻¹ᵁ U
+    have hpzV : p z ∈ AlgebraicGeometry.complementaryCurveι C ⁻¹ᵁ (c ⁻¹ᵁ U) := by
+      change AlgebraicGeometry.complementaryCurveι C (p z) ∈ c ⁻¹ᵁ U
       rw [hiy]; exact hxtV
     -- the value of `t` at the attaching point, computed on the closure of the complement
-    have hval : (X.evaluation (c ⁻¹ᵁ U) (complementaryCurveι C (p z)) hpzV).hom t = 0 := by
-      have hnat := Scheme.evaluation_naturality_apply (complementaryCurveι C) (p z) hpzV t
+    have hval : (X.evaluation (c ⁻¹ᵁ U) (AlgebraicGeometry.complementaryCurveι C (p z)) hpzV).hom t = 0 := by
+      have hnat := Scheme.evaluation_naturality_apply (AlgebraicGeometry.complementaryCurveι C) (p z) hpzV t
       rw [ht, map_zero] at hnat
       exact eq_zero_of_residueFieldMap_eq_zero _ _ hnat
     have hval' :
@@ -196,28 +196,28 @@ theorem subschemeι_app_eq_zero_of_complementaryCurveι_app_eq_zero
 
 /-- A contraction of a rational tail of a reduced scheme induces an isomorphism on sections
 over every open subset of the closure of the complement. -/
-theorem isIso_app_of_isContractionOfRationalTail [IsReduced X] (hC : IsRationalTail k X C)
-    {c : X ⟶ complementaryCurve C} (hc : IsContractionOfRationalTail hC c)
-    (U : (complementaryCurve C).Opens) : IsIso (Scheme.Hom.app c U) := by
+theorem isIso_app_of_isContractionOfRationalTail [AlgebraicGeometry.IsReduced X] (hC : AlgebraicGeometry.IsRationalTail k X C)
+    {c : X ⟶ AlgebraicGeometry.complementaryCurve C} (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c)
+    (U : (AlgebraicGeometry.complementaryCurve C).Opens) : IsIso (Scheme.Hom.app c U) := by
   -- the contraction restricts to the identity, so the preimage of `U` pulls back to `U`
-  have hiV : complementaryCurveι C ⁻¹ᵁ (c ⁻¹ᵁ U) = U := by
-    change (complementaryCurveι C ≫ c) ⁻¹ᵁ U = U
+  have hiV : AlgebraicGeometry.complementaryCurveι C ⁻¹ᵁ (c ⁻¹ᵁ U) = U := by
+    change (AlgebraicGeometry.complementaryCurveι C ≫ c) ⁻¹ᵁ U = U
     rw [hc.1]; simp
   -- restriction along the closed immersion is a retraction of `c.app U`
   have hsplit : Scheme.Hom.app c U ≫
-      Scheme.Hom.appLE (complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge = 𝟙 _ := by
+      Scheme.Hom.appLE (AlgebraicGeometry.complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge = 𝟙 _ := by
     rw [← Scheme.Hom.appLE_eq_app, Scheme.Hom.appLE_comp_appLE]
     exact appLE_eq_id hc.1 U _
   -- and it is also a section of it
-  have hsection : Scheme.Hom.appLE (complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge ≫
+  have hsection : Scheme.Hom.appLE (AlgebraicGeometry.complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge ≫
       Scheme.Hom.app c U = 𝟙 _ := by
     ext s
-    have hid := congrArg (fun φ : Γ((complementaryCurve C), U) ⟶ _ => φ.hom
-      ((Scheme.Hom.appLE (complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge).hom s)) hsplit
+    have hid := congrArg (fun φ : Γ((AlgebraicGeometry.complementaryCurve C), U) ⟶ _ => φ.hom
+      ((Scheme.Hom.appLE (AlgebraicGeometry.complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge).hom s)) hsplit
     simp only [CommRingCat.comp_apply, CommRingCat.id_apply] at hid
-    have hres : (Scheme.Hom.app (complementaryCurveι C) (c ⁻¹ᵁ U)).hom
+    have hres : (Scheme.Hom.app (AlgebraicGeometry.complementaryCurveι C) (c ⁻¹ᵁ U)).hom
         ((Scheme.Hom.app c U).hom
-          ((Scheme.Hom.appLE (complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge).hom s) - s) = 0 := by
+          ((Scheme.Hom.appLE (AlgebraicGeometry.complementaryCurveι C) (c ⁻¹ᵁ U) U hiV.ge).hom s) - s) = 0 := by
       refine app_eq_zero_of_appLE_eq_zero _ hiV ?_
       rw [map_sub, hid, sub_self]
     have hzero := eq_zero_of_inf_eq_bot (inf_complementaryCurveIdeal_eq_bot C) _
@@ -228,17 +228,17 @@ theorem isIso_app_of_isContractionOfRationalTail [IsReduced X] (hC : IsRationalT
 
 /-- A contraction of a rational tail of a reduced scheme induces an isomorphism on global
 functions: `Γ(X', 𝒪_{X'}) ≅ Γ(X, 𝒪_X)`. -/
-theorem isIso_appTop_of_isContractionOfRationalTail [IsReduced X] (hC : IsRationalTail k X C)
-    {c : X ⟶ complementaryCurve C} (hc : IsContractionOfRationalTail hC c) :
+theorem isIso_appTop_of_isContractionOfRationalTail [AlgebraicGeometry.IsReduced X] (hC : AlgebraicGeometry.IsRationalTail k X C)
+    {c : X ⟶ AlgebraicGeometry.complementaryCurve C} (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
     IsIso c.appTop :=
   isIso_app_of_isContractionOfRationalTail hC hc ⊤
 
 /-- A contraction of a rational tail of a reduced scheme induces an isomorphism
 `𝒪_{X'} ⟶ c_*𝒪_X` of sheaves of rings. -/
-theorem isIso_structureSheaf_to_pushforward_of_isContraction [IsReduced X]
-    (hC : IsRationalTail k X C) {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) : IsIso c.toRingCatSheafHom := by
-  refine TopCat.Sheaf.isIso_iff_isIso_basis (B := id (α := (complementaryCurve C).Opens)) ?_ ?_
+theorem isIso_structureSheaf_to_pushforward_of_isContraction [AlgebraicGeometry.IsReduced X]
+    (hC : AlgebraicGeometry.IsRationalTail k X C) {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) : IsIso c.toRingCatSheafHom := by
+  refine TopCat.Sheaf.isIso_iff_isIso_basis (B := id (α := (AlgebraicGeometry.complementaryCurve C).Opens)) ?_ ?_
   · rw [Set.range_id]
     refine Opens.isBasis_iff_nbhd.2 ?_
     intro U x hx
@@ -257,9 +257,9 @@ theorem isIso_structureSheaf_to_pushforward (k : Type u) [Field k] (X : Scheme.{
     (_hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X) (C : X.IdealSheafData)
-    (hC : IsRationalTail k X C) {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) : IsIso c.toRingCatSheafHom := by
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+    (hC : AlgebraicGeometry.IsRationalTail k X C) {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) : IsIso c.toRingCatSheafHom := by
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   exact isIso_structureSheaf_to_pushforward_of_isContraction hC hc
 
 end Stacks.Curves

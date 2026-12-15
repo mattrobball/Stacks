@@ -42,7 +42,7 @@ handled in [Tag 03VH](https://stacks.math.columbia.edu/tag/03VH) (Laumon's Fouri
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale CategoryTheory.LAdicTower
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale _root_.Stacks.CategoryTheory.LAdicTower
 
 universe u
 
@@ -103,7 +103,7 @@ def isLimitRetractKernelFork {A B : C} (i : A ⟶ B) (r : B ⟶ A) (h : i ≫ r 
     (fun k hk m hm => by rw [← hm, Category.assoc, h, Category.comp_id])
 
 /-- **A weak Serre class is closed under retracts**. -/
-theorem prop_of_retract (P : ObjectProperty C) [P.IsWeakSerreClass] {A B : C} (i : A ⟶ B)
+theorem prop_of_retract (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {A B : C} (i : A ⟶ B)
     (r : B ⟶ A) (h : i ≫ r = 𝟙 A) (hB : P B) : P A :=
   P.prop_of_iso (IsLimit.conePointUniqueUpToIso (kernelIsKernel (𝟙 B - r ≫ i))
     (isLimitRetractKernelFork i r h)) (P.prop_kernel _ hB hB)
@@ -116,13 +116,13 @@ section LowerShriek
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) (Λ : Type) [Ring Λ]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [Ring Λ]
 
 /-- **Local constancy of all the `Rˢ f_!` along the closure**: if every `Rˢ f_! A` lies in a weak
 Serre class `P` for every `A` of `S`, then so does every `Rˢ f_! A` for `A` in
 `IsExtensionSummandClosure S`. -/
 theorem forall_prop_lowerShriekHomology_of_closure
-    (P : ObjectProperty (EtaleModules.{u, 0} Λ Y)) [P.IsWeakSerreClass]
+    (P : ObjectProperty (EtaleModules.{u, 0} Λ Y)) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     {S : ObjectProperty (EtaleModules.{u, 0} Λ X)}
     (hS : ∀ A, S A → ∀ s : ℤ, P ((lowerShriekHomology Λ f j s).obj A))
     {A : EtaleModules.{u, 0} Λ X} (hA : IsExtensionSummandClosure S A) (s : ℤ) :
@@ -155,21 +155,21 @@ end LowerShriek
 
 section LevelZero
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+  {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
   [IsSeparated (B.inclusion.map g)]
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
@@ -183,18 +183,18 @@ are the levels of `Rʳ g_! G`
 theorem LAdicSheaf.isLisse_higherDirectImageShriek_of_levelZero (G : LAdicSheaf B U ℓ)
     (h0 : ∀ s : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} ℤ_[ℓ]
       W.obj.smallEtaleTopology ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg s).obj
-        (towerObj (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ G)) 0)))
+        (CategoryTheory.towerObj (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ G)) 0)))
     (r : ℕ) : (LAdicSheaf.higherDirectImageShriek B ℓ g jg G r).IsLisse :=
   LAdicSheaf.isLisse_higherDirectImageShriek B ℓ g jg G r
     (LAdicSheaf.isFiniteTypeLocallyConstant_lowerShriekTower B ℓ g jg G h0 r)
 
 /-- **The level zero of the flat model of `G|_{U'}` is the restriction of that of `G`.** -/
-def LAdicSheaf.flatModelLevelZeroInverseImageIso {U' : B.Scheme} [IsNoetherian U'.obj]
+def LAdicSheaf.flatModelLevelZeroInverseImageIso {U' : B.Scheme} [AlgebraicGeometry.IsNoetherian U'.obj]
     (jU : U' ⟶ U) (G : LAdicSheaf B U ℓ) :
-    towerObj (LAdicSheaf.padicTower B U' ℓ
-      (LAdicSheaf.flatModel B ℓ (SmallEtale.LAdicSheaf.inverseImage jU G))) 0 ≅
+    CategoryTheory.towerObj (LAdicSheaf.padicTower B U' ℓ
+      (LAdicSheaf.flatModel B ℓ (AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImage jU G))) 0 ≅
       (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jU)).obj
-        (towerObj (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ G)) 0) :=
+        (CategoryTheory.towerObj (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ G)) 0) :=
   LAdicSheaf.padicTowerObjIsoOfLevelIso 0 (LAdicSheaf.flatModelInverseImageLevelZeroIso jU G) ≪≫
     ((LAdicSheaf.padicTowerInverseImageIso B ℓ jU (LAdicSheaf.flatModel B ℓ G)).app (op 0)).symm
 
@@ -206,12 +206,12 @@ section GenericLocus
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R]
-  (hR : schemeSizeBelow B.cutoff (Spec (.of R)))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R]
+  (hR : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of R)))
 
 /-- **`Rˢ f_! Q` is the `s`-th homology of `Rf_!` applied to `Q` placed in degree `0`.** -/
 def lowerShriekHomologyIsoHomologyDerivedLowerShriek (Λ : Type) [Ring Λ] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) (Q : EtaleModules.{u, 0} Λ X) (s : ℤ) :
+    (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Q : EtaleModules.{u, 0} Λ X) (s : ℤ) :
     (lowerShriekHomology Λ f j s).obj Q ≅ (DerivedCategory.Plus.homologyFunctor _ s).obj
       ((derivedLowerShriek.{u, 0} f j Λ).obj
         ((DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ X) 0).obj Q)) :=
@@ -221,7 +221,7 @@ def lowerShriekHomologyIsoHomologyDerivedLowerShriek (Λ : Type) [Ring Λ] {X Y 
 /-- **`Rˢ f_!` of a sheaf killed by some `m > 0` vanishes outside `[0, N]`**, for one `N` depending
 only on `f` and its compactification (Tag 0G2A). -/
 theorem exists_isZero_lowerShriekHomology_of_nsmul_id_eq_zero (Λ : Type) [Ring Λ]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) [CompactSpace Y] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) [CompactSpace Y] :
     ∃ N : ℕ, ∀ (Q : EtaleModules.{u, 0} Λ X) (m : ℕ), 0 < m → m • 𝟙 Q = 0 →
       ∀ s : ℤ, s < 0 ∨ (N : ℤ) < s → IsZero ((lowerShriekHomology Λ f j s).obj Q) := by
   obtain ⟨N, hN, -⟩ := exists_bounded_derivedLowerShriek Λ f j
@@ -245,9 +245,9 @@ theorem isFiniteTypeLocallyConstant_etaleModuleInverseImage_comp_of_bounded {Λ 
     {V' V W : B.Scheme} (jV' : V' ⟶ V) (o : V ⟶ W) (P : ℤ → EtaleModules.{u, 0} Λ W.obj) (N : ℕ)
     (hZ : ∀ s : ℤ, s < 0 ∨ (N : ℤ) < s → IsZero (P s))
     (hlc : ∀ n : ℕ, n ≤ N → Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-      (SmallEtale.topology B V.obj V.property)
+      (topology B V.obj V.property)
       (((AlgebraicGeometry.smallEtaleBaseChange B o).sheafPullback (ModuleCat.{u + 1} Λ)
-        (SmallEtale.topology B W.obj W.property) (SmallEtale.topology B V.obj V.property)).obj
+        (topology B W.obj W.property) (topology B V.obj V.property)).obj
           ((etaleModulesToSmallEtale B W Λ).obj (P n)))) (s : ℤ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} Λ V'.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ (B.inclusion.map (jV' ≫ o))).obj (P s)) := by
@@ -263,7 +263,7 @@ theorem isFiniteTypeLocallyConstant_etaleModuleInverseImage_comp_of_bounded {Λ 
 
 /-- A Noetherian scheme is compact and quasi-separated. -/
 private theorem compactSpace_and_quasiSeparatedSpace_of_isNoetherian {X : Scheme}
-    (h : IsNoetherian X) : CompactSpace X ∧ QuasiSeparatedSpace X :=
+    (h : AlgebraicGeometry.IsNoetherian X) : CompactSpace X ∧ QuasiSeparatedSpace X :=
   ⟨h.toCompactSpace, @IsLocallyNoetherian.quasiSeparatedSpace _ h.toIsLocallyNoetherian⟩
 
 /-- **A basic open over which the `Rˢ g_!` of finitely many constructible torsion sheaves are
@@ -276,17 +276,17 @@ type. Generic local constancy of the finitely many nonzero `Rˢ g_! Qᵢ` (Tag 0
 then proper base change (Tag 0F7L). -/
 theorem exists_ne_zero_forall_isFiniteTypeLocallyConstant_lowerShriekHomology {ℓ : ℕ}
     [Fact ℓ.Prime]
-    {U : B.Scheme} [IsNoetherian U.obj] (g : U ⟶ Stacks.ArtinSchreier.specObject R B hR)
+    {U : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] (g : U ⟶ Stacks.ArtinSchreier.specObject R B hR)
     [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
     [IsSeparated (B.inclusion.map g)] {ι : Type} [Finite ι]
     (Q : ι → EtaleModules.{u, 0} ℤ_[ℓ] U.obj)
     (hQc : ∀ i, IsBigSiteConstructibleEtaleModule B U ℤ_[ℓ] (Q i)) (m : ℕ) (hm : 0 < m)
     (hQ : ∀ i, m • 𝟙 (Q i) = 0) :
-    ∃ f : R, f ≠ 0 ∧ ∀ (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj]
+    ∃ f : R, f ≠ 0 ∧ ∀ (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
       (jV' : V' ⟶ Stacks.ArtinSchreier.specObject R B hR) (jU : U' ⟶ U) (g' : U' ⟶ V')
       [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
       [IsSeparated (B.inclusion.map g')]
-      (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+      (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
       Set.range (B.inclusion.map jV') ⊆ (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) →
       IsPullback (B.inclusion.map jU) (B.inclusion.map g') (B.inclusion.map g)
         (B.inclusion.map jV') →
@@ -296,12 +296,12 @@ theorem exists_ne_zero_forall_isFiniteTypeLocallyConstant_lowerShriekHomology {�
   classical
   have := Fintype.ofFinite ι
   let W := Stacks.ArtinSchreier.specObject R B hR
-  have : IsReduced W.obj := inferInstanceAs (IsReduced (Spec (.of R)))
-  have hNW' : IsNoetherian W.obj := inferInstanceAs (IsNoetherian (Spec (.of R)))
+  have : AlgebraicGeometry.IsReduced W.obj := inferInstanceAs (AlgebraicGeometry.IsReduced (Spec (.of R)))
+  have hNW' : AlgebraicGeometry.IsNoetherian W.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of R)))
   have : Nonempty W.obj := inferInstanceAs (Nonempty (PrimeSpectrum R))
   obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_of_isNoetherian
-    (show IsNoetherian (B.inclusion.obj W) from hNW')
-  obtain ⟨jg, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace (B.inclusion.map g)
+    (show AlgebraicGeometry.IsNoetherian (B.inclusion.obj W) from hNW')
+  obtain ⟨jg, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace (B.inclusion.map g)
   let P : ι → ℤ → EtaleModules.{u, 0} ℤ_[ℓ] W.obj := fun i s =>
     (lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg s).obj (Q i)
   have hQt : ∀ i, IsTorsionEtaleModule ℤ_[ℓ] U.obj (Q i) := fun i =>
@@ -312,7 +312,7 @@ theorem exists_ne_zero_forall_isFiniteTypeLocallyConstant_lowerShriekHomology {�
       (lowerShriekConstructibilityInput B (B.inclusion.map g) jg ℤ_[ℓ] (Q i) (hQc i) (hQt i) s)
   obtain ⟨N, hZ⟩ :=
     exists_isZero_lowerShriekHomology_of_nsmul_id_eq_zero ℤ_[ℓ] (B.inclusion.map g) jg
-  obtain ⟨V, o, ho, ⟨v⟩, hlc⟩ := exists_isOpenImmersion_forall_isFiniteTypeLocallyConstant B
+  obtain ⟨V, o, ho, ⟨v⟩, hlc⟩ := AlgebraicGeometry.exists_isOpenImmersion_forall_isFiniteTypeLocallyConstant B
     ℤ_[ℓ] (Finset.univ ×ˢ Finset.range (N + 1)) W
     (fun p : ι × ℕ => (etaleModulesToSmallEtale B W ℤ_[ℓ]).obj (P p.1 p.2))
     (fun p _ => hPc p.1 p.2)
@@ -324,7 +324,7 @@ theorem exists_ne_zero_forall_isFiniteTypeLocallyConstant_lowerShriekHomology {�
   refine ⟨f, fun h => hvf (h ▸ Ideal.zero_mem _),
     fun V' U' _ _ jV' jU g' _ _ _ jg' hrange hpb i s => ?_⟩
   obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_of_isNoetherian
-    (show IsNoetherian (B.inclusion.obj V') from ‹IsNoetherian V'.obj›)
+    (show AlgebraicGeometry.IsNoetherian (B.inclusion.obj V') from ‹AlgebraicGeometry.IsNoetherian V'.obj›)
   let jV'' : V' ⟶ V := ObjectProperty.homMk
     (IsOpenImmersion.lift (B.inclusion.map o) (B.inclusion.map jV') (hrange.trans hf))
   have hfac : jV'' ≫ o = jV' := by

@@ -98,7 +98,7 @@ namespace Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall
 
 universe u c
 
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex)
 open Stacks.Sites.ExtensionByZero.OfEssentiallySmall
 

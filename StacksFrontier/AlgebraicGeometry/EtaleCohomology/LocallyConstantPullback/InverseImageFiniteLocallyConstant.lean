@@ -198,7 +198,7 @@ public def constantSheafOverMapPullbackIso (f : X ⟶ Y) :
     constantSheaf (J.over Y) A ⋙ J.overMapPullback A f ≅ constantSheaf (J.over X) A :=
   haveI := (Over.mapPullbackAdj f).rightAdjoint_preservesLimits
   constantSheafIsoOfPushforward (J.over Y) (J.over X) A (Over.pullback f)
-    ((Over.mapPullbackAdj f).sheafPushforwardAdjunction A) (Iso.refl _)
+    ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) A)) (Iso.refl _)
     Over.mkIdTerminal Over.mkIdTerminal
     ((IsTerminal.isTerminalObj (Over.pullback f) _ Over.mkIdTerminal).uniqueUpToIso
       Over.mkIdTerminal)
@@ -379,7 +379,7 @@ public def overPullbackSheafPullbackIso (X : C) :
     Functor.isContinuous_comp _ _ J K (K.over (G.obj X))
   Adjunction.leftAdjointUniq
     (((G.sheafAdjunctionContinuous A J K).comp
-        ((Over.forgetAdjStar (G.obj X)).sheafPushforwardAdjunction A)).ofNatIsoRight
+        ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.forgetAdjStar (G.obj X))) A))).ofNatIsoRight
       (Functor.sheafPushforwardContinuousComp'
           (Iso.refl (G ⋙ Over.star (G.obj X))) A J K (K.over (G.obj X)) ≪≫
         (Functor.sheafPushforwardContinuousIso (starPostIso G X) A J
@@ -387,7 +387,7 @@ public def overPullbackSheafPullbackIso (X : C) :
         (Functor.sheafPushforwardContinuousComp'
           (Iso.refl (Over.star X ⋙ Over.post (X := X) G)) A J (J.over X)
           (K.over (G.obj X))).symm))
-    (((Over.forgetAdjStar X).sheafPushforwardAdjunction A).comp
+    (((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.forgetAdjStar X)) A)).comp
       ((Over.post (X := X) G).sheafAdjunctionContinuous A (J.over X) (K.over (G.obj X))))
 
 /-- **A constant value survives inverse image, with the same value.** If `F` restricted to `X` is

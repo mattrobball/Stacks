@@ -54,7 +54,7 @@ projective resolution of `ℳ` to a projective resolution of `ℳ(U)`
 
 open CategoryTheory CategoryTheory.Limits
 
-open StacksDraft.PolynomialLocalComplex (eq_zero_of_comp_iso eq_zero_of_iso_comp_comp_iso
+open _root_.Stacks.StacksDraft.PolynomialLocalComplex (eq_zero_of_comp_iso eq_zero_of_iso_comp_comp_iso
   homologyMap_map_eq_zero mapHomologicalComplexHomologyFunctorIso)
 
 universe u

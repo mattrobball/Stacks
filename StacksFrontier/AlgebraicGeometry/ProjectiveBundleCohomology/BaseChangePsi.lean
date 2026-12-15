@@ -27,7 +27,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topological
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.TwistExistence
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 
 universe u
 
@@ -336,7 +336,7 @@ public theorem psi_comp_thetaFlat (n : ℕ) :
   let y : (D'.algebra.piece (n : ℤ)).val.obj (op (bundleBaseChange g E hqc E' hqc' hE ⁻¹ᵁ
       ((relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U))) :=
     (D'.algebra.piece (n : ℤ)).val.map (eqToHom e).op ((D'.ψ n).val.app (op (g ⁻¹ᵁ U)) a)
-  have hy : ∀ i : OverIdx g U, (D'.algebra.piece (n : ℤ)).val.resLE inf_le_left y =
+  have hy : ∀ i : OverIdx g U, (PresheafOfModules.resLE (D'.algebra.piece (n : ℤ)).val inf_le_left y) =
       thetaLocFam g E hqc E' hqc' hE D D' U hU (n : ℤ)
         ((relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
         ((D.ψ n).val.app (op U) z) i := by

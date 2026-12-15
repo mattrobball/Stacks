@@ -96,18 +96,20 @@ conclusions of Stacks 0CWC are assembled.
 * [Stacks Project, Tag 09TP](https://stacks.math.columbia.edu/tag/09TP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Factoring through a subfunctor -/
 
@@ -149,8 +151,8 @@ theorem hom_comp_eq_yoneda_map_of_comp_eq_schemeSpaceMap {X : AlgebraicSpaces B 
 /-- **A chart with affine source over a quasi-separated structure morphism to an affine base is
 quasi-compact.** -/
 theorem isQuasiCompact_of_comp_eq_schemeSpaceMap {X : AlgebraicSpaces B S hS}
-    {V W : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (g : schemeSpace W ⟶ X)
+    {V W : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (g : schemeSpace W ⟶ X)
     (f : X ⟶ schemeSpace V) (hfqs : IsQuasiSeparated B S hS f.hom) (α : W ⟶ V)
     (htri : g ≫ f = schemeSpaceMap α) : IsQuasiCompact B S hS g.hom := by
   have _ := hV
@@ -162,8 +164,8 @@ theorem isQuasiCompact_of_comp_eq_schemeSpaceMap {X : AlgebraicSpaces B S hS}
 
 /-- **A chart with affine source over an affine base is quasi-separated.** -/
 theorem isQuasiSeparated_of_comp_eq_schemeSpaceMap {X : AlgebraicSpaces B S hS}
-    {V W : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (g : schemeSpace W ⟶ X)
+    {V W : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (g : schemeSpace W ⟶ X)
     (f : X ⟶ schemeSpace V) (α : W ⟶ V) (htri : g ≫ f = schemeSpaceMap α) :
     IsQuasiSeparated B S hS g.hom := by
   have _ := hV
@@ -248,8 +250,8 @@ theorem zeroSubfunctor_eq_of_forall_isZeroAt_iff (D : ModuleMapSituation.{u, u} 
 section Chart
 
 variable (D : ModuleMapSituation.{u, u} B S hS) {X' : AlgebraicSpaces B S hS} (g : X' ⟶ D.X)
-    (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)))
 
 /-- **The chart step of Stacks 0CWC at the support.**  Let `g : X' ⟶ X` be a flat morphism of
 algebraic spaces over `S` whose image contains the support of `𝒢`.  Then the vanishing locus of
@@ -383,8 +385,8 @@ subspace `Z` of the base through which a test scheme factors exactly when `g^*u`
 to zero at it. -/
 def HasFlatChartWithClosedZeroLocus (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
   ∃ (X' : AlgebraicSpaces B S hS) (g : X' ⟶ D.X)
-    (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)))
     (Z : Subfunctor D.Y.obj),
     IsFlat B S hS g.hom ∧
       supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.G) ⊆
@@ -401,8 +403,8 @@ chart whose image contains the support of `𝒢`, the vanishing subfunctor of th
 is a closed subspace exactly when that of the original situation is. -/
 theorem isClosedSubspace_pullbackSituation_zeroSubfunctor_iff
     (D : ModuleMapSituation.{u, u} B S hS) {X' : AlgebraicSpaces B S hS} (g : X' ⟶ D.X)
-    (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)))
     (hgflat : IsFlat B S hS g.hom) (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
     (hGsupp : supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.G) ⊆
       Set.range (pointsMap B S hS X'.obj g.hom)) :
@@ -417,8 +419,8 @@ theorem hasFlatChartWithClosedZeroLocus_iff (D : ModuleMapSituation.{u, u} B S h
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G) :
     D.HasFlatChartWithClosedZeroLocus ↔
       (∃ (X' : AlgebraicSpaces B S hS) (g : X' ⟶ D.X),
-        ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite ∧
-        ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite ∧
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)) ∧
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)) ∧
         IsFlat B S hS g.hom ∧
         supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.G) ⊆
           Set.range (pointsMap B S hS X'.obj g.hom)) ∧
@@ -457,14 +459,14 @@ of `g^*𝒢_V` are projective over the functions on `V`. -/
 def HasAffineFlatChartEtaleLocallyOnBase (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
   ∀ y : points B S hS D.Y.obj,
     ∃ (V : BigFppfOver B S hS) (b : schemeSpace V ⟶ D.Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       IsEtale B S hS b.hom ∧
       y ∈ Set.range (pointsMap B S hS (schemeSpace V).obj b.hom) ∧
       ∃ (W : BigFppfOver B S hS) (g : schemeSpace W ⟶ (D.baseChangeTarget b).X)
-        (_ : ((modulePullback B S hS g).obj (D.baseChangeTarget b).F).IsQuasicoherentOnSite)
-        (_ : ((modulePullback B S hS g).obj (D.baseChangeTarget b).G).IsQuasicoherentOnSite)
+        (_ : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj (D.baseChangeTarget b).F)))
+        (_ : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj (D.baseChangeTarget b).G)))
         (α : W ⟶ V),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
           IsFlat B S hS g.hom ∧
           g ≫ (D.baseChangeTarget b).f = schemeSpaceMap α ∧
           relativeWeaklyAssociatedPoints B S hS (D.baseChangeTarget b).f
@@ -477,11 +479,11 @@ of Stacks 0CWC, namely `f` of finite presentation and `𝒢` of finite presentat
 base and pure relative to it, has, étale locally on its base and over an affine, a flat chart
 with affine source whose image carries `Ass_{X/Y}(𝒢)` and along which the sections of `g^*𝒢`
 are projective over the functions on the base. -/
-def DevissageInput (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def DevissageInput (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (D : ModuleMapSituation.{u, u} B S hS),
     IsFinitePresentation B S hS D.f.hom →
     SheafOfModules.IsFinitePresentationOnSite D.G →
-    _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G →
+    IsFlatOver B S hS D.X.property D.f.hom D.G →
     ∀ (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
       (hGft : SheafOfModules.IsFiniteTypeOnSite D.G),
       (∀ y : points B S hS D.Y.obj,
@@ -492,18 +494,18 @@ def DevissageInput (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : 
 over an affine base, and along a flat chart with affine source along which the sections of
 `g^*𝒢` are projective over the functions on the base, the vanishing locus of the chart's map is
 a closed subspace of the base. -/
-def AffineChartZeroLocusClosed (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def AffineChartZeroLocusClosed (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (D : ModuleMapSituation.{u, u} B S hS) (V W : BigFppfOver B S hS),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
     ∀ (hDY : D.Y = schemeSpace V) (g : schemeSpace W ⟶ D.X)
-      (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-      (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite)
+      (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+      (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)))
       (α : W ⟶ V),
       IsFlat B S hS g.hom →
       SheafOfModules.IsFiniteTypeOnSite D.G →
-      _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G →
+      IsFlatOver B S hS D.X.property D.f.hom D.G →
       g ≫ D.f ≫ eqToHom hDY = schemeSpaceMap α →
       D.ChartSectionsProjective V W g α →
       IsClosedSubspace B S hS (D.pullbackSituation g hF hG).zeroSubfunctor
@@ -512,7 +514,7 @@ def AffineChartZeroLocusClosed (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Co
 étale local on the base.  If every point of `Y` lies in the image of an étale `b : Y' ⟶ Y` over
 which the vanishing subfunctor of the base change is a closed subspace, then the vanishing
 subfunctor of `Y` is a closed subspace. -/
-def ZeroLocusClosedEtaleLocalOnBase (B : BigFppfSite.{u}) (S : Scheme.{u})
+def ZeroLocusClosedEtaleLocalOnBase (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ (D : ModuleMapSituation.{u, u} B S hS),
     (∀ y : points B S hS D.Y.obj,
@@ -527,3 +529,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

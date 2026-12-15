@@ -47,7 +47,7 @@ difference between `R` and `A`: the counit `A ⊗_R N ⟶ N` is bijective for an
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 

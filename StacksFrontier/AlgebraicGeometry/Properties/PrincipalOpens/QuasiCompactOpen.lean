@@ -34,26 +34,29 @@ in the source.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a quasi-coherent module `F` on a quasi-compact open `U` of an affine scheme, the
 canonical map to `F` from the restriction to `U` of the sheaf associated to the global sections
 of `F` is an isomorphism. -/
 @[stacks 0EHM]
 theorem isIso_pullback_fromTildeΓ
-    (R : CommRingCat.{u}) (U : (Spec R).Opens)
-    (hU : IsCompact (U : Set (Spec R)))
+    (R : CommRingCat.{u}) (U : (AlgebraicGeometry.Spec R).Opens)
+    (hU : IsCompact (U : Set (AlgebraicGeometry.Spec R)))
     (F : U.toScheme.Modules) [F.IsQuasicoherent] :
-    IsIso ((Scheme.Modules.pullback U.ι).map
-      (Scheme.Modules.fromTildeΓ ((Scheme.Modules.pushforward U.ι).obj F)) ≫
-      (Scheme.Modules.pullbackPushforwardAdjunction U.ι).counit.app F) := by
-  have : QuasiCompact U.ι :=
-    quasiCompact_iff_isSpectralMap.mpr
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).map
+      (AlgebraicGeometry.Scheme.Modules.fromTildeΓ ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj F)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).counit.app F) := by
+  have : AlgebraicGeometry.QuasiCompact U.ι :=
+    AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr
       (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp (hU.isRetrocompact U.is_open'))
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

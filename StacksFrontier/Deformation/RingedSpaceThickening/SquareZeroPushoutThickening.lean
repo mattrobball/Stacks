@@ -70,8 +70,8 @@ square-zero pushout and `RingedSpace.{u, u}` both require.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.RingedSpaceThickening
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening
 
 universe u
 

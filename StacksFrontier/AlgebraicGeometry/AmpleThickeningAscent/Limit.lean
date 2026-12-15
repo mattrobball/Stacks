@@ -80,7 +80,7 @@ with affine transition morphisms.** See the module docstring. -/
 theorem isAmple_of_isThickening_of_descentSituation
     {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
     (d : AlgebraicGeometry.DescentSituation.{u, u} J)
-    (hN : ∀ j : Jᵒᵖ, IsNoetherian (d.system.obj j))
+    (hN : ∀ j : Jᵒᵖ, AlgebraicGeometry.IsNoetherian (d.system.obj j))
     {Z : Scheme.{u}} (i : Z ⟶ d.limitCone.pt) (hi : IsThickening i)
     (L : d.limitCone.pt.Modules) [IsInvertibleModule d.limitCone.pt L]
     (h : IsAmple Z (pullbackModule i L)) : IsAmple d.limitCone.pt L := by
@@ -182,7 +182,7 @@ theorem isAmple_of_isThickening_of_descentSituation
       exact hx'
     exact hmem
   -- the thickening `T ⟶ X_l` of the Noetherian stage
-  have hT : IsAmple (pullback g' (a.app (op j₁)))
+  have hT : IsAmple (Limits.pullback g' (a.app (op j₁)))
       (pullbackModule (pullback.fst g' (a.app (op j₁))) (pullbackModule g' L₁)) := by
     have h1 := Stacks.SectionRatioNoAmple.isAmple_modulePullback_of_isQuasiAffineHom
       (pullback.snd g' (a.app (op j₁))) _ hE''
@@ -222,9 +222,9 @@ theorem isAmple_of_isAmple_pullback_of_isThickening {Y Y' : Scheme.{u}} {k : Y �
   have : CompactSpace Y' := hk.homeomorph.compactSpace
   have : QuasiSeparatedSpace Y' := (quasiSeparatedSpace_congr hk.homeomorph).mp inferInstance
   obtain ⟨I, hpre, hne, hdir, F, cc, hAff, hFT, hQC, ⟨hcc⟩⟩ :=
-    Scheme.exists_isLimit_affine_locallyOfFiniteType Y'
+    AlgebraicGeometry.Scheme.exists_isLimit_affine_locallyOfFiniteType Y'
   let e : Iᵒᵖ ≌ Iᵒᵈ := (orderDualEquivalence I).symm
-  have (j : Iᵒᵖ) : IsNoetherian (F.obj (e.functor.obj j)) :=
+  have (j : Iᵒᵖ) : AlgebraicGeometry.IsNoetherian (F.obj (e.functor.obj j)) :=
     have := hFT (e.functor.obj j)
     have := hQC (e.functor.obj j)
     AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminal_from _
@@ -238,7 +238,7 @@ theorem isAmple_of_isAmple_pullback_of_isThickening {Y Y' : Scheme.{u}} {k : Y �
       isLimit := hcc.whiskerEquivalence e
       base := Classical.arbitrary I }
   exact isAmple_of_isThickening_of_descentSituation d
-    (fun j => inferInstanceAs (IsNoetherian (F.obj (e.functor.obj j)))) k hk L' h
+    (fun j => inferInstanceAs (AlgebraicGeometry.IsNoetherian (F.obj (e.functor.obj j)))) k hk L' h
 
 end Stacks.AmpleThickeningAscent
 

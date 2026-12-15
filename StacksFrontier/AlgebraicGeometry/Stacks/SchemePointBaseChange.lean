@@ -70,19 +70,21 @@ of elements induced by the structural morphism of the extension *is*
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 section Point
 
-variable {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- A scheme-valued point of `𝒴`, read as a 1-morphism from the big fppf site of `U` viewed as a
 category fibred in groupoids over the big fppf site of `S`. -/
@@ -93,17 +95,17 @@ def schemeSliceMap (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.ob
 /-- The functor underlying `AlgebraicGeometry.Stack.schemeSliceMap` is the given point. -/
 @[simp] lemma homFunctor_schemeSliceMap (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom) :
-    CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS U y hy) = y :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS U y hy) = y :=
   rfl
 
 end Point
 
 section SchemePoint
 
-variable {𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eG : StacksRepresentableCFG.EquivalenceOver 𝒵.val.p
-    (presheafOfCategories (G ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
 
 /-- The scheme-valued point of `𝒵` named by a section `a : h_U ⟶ G` of its representing
 presheaf: a 1-morphism from the big fppf site of `U` to `𝒵` whose induced morphism of
@@ -123,8 +125,8 @@ theorem representingMap_schemePointMap (a : yoneda.obj U ⟶ G) :
         (schemeSliceEquivalenceOver B S hS U) eG (schemePointMap B S hS U G eG a) = a := by
   set e := morphismSpaceEquiv B S hS (schemeSlice B S hS U) 𝒵 (yoneda.obj U) G
     (schemeSliceEquivalenceOver B S hS U) eG with he
-  have hout : (⟨CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U G eG a),
-      CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS U G eG a)⟩ :
+  have hout : (⟨CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U G eG a),
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS U G eG a)⟩ :
       {H : (schemeSlice B S hS U).val.obj ⥤ 𝒵.val.obj //
         H ⋙ 𝒵.val.p = (schemeSlice B S hS U).val.p}) = Quotient.out (e.symm a) :=
     Subtype.ext rfl
@@ -136,13 +138,13 @@ end SchemePoint
 
 section RelocalizeFibre
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
   (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
   (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
   (e : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f))
-    (presheafOfCategories (T ⋙ typeToCat)).p)
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
 
 /-- **The lower-shriek extension of a presheaf representing a base change represents it over the
 big fppf site of `S`.** A presheaf `T` on the big fppf site of `U` representing the first
@@ -150,19 +152,19 @@ projection of the 2-fibre product of `f` with a point `y : U → 𝒴` has its l
 `Λ_U T` of Stacks 03I5 representing the *structure functor* of that 2-fibre product. -/
 noncomputable def relocalizeFibreEquivalence :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-      (presheafOfCategories
-        ((OverShriek.relocalizePresheafFunctor U.hom).obj T ⋙ typeToCat)).p :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.presheafOfCategories
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T ⋙ typeToCat)).p :=
   ((e.compRight (Over.map U.hom)).trans
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver U.hom T)).ofEq
-      TwoFibreProductOver.fst_comp_eq
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver U.hom T)).ofEq
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- The forward 1-morphism of `AlgebraicGeometry.Stack.relocalizeFibreEquivalence` is the given
 one followed by `CategoryTheory.PresheafOfCategories.relocalizeToElements`. -/
 lemma relocalizeFibreEquivalence_hom_functor :
     (relocalizeFibreEquivalence B S hS U f y T e).hom.functor =
-      e.hom.functor ⋙ PresheafOfCategories.relocalizeToElements U.hom T :=
+      e.hom.functor ⋙ CategoryTheory.PresheafOfCategories.relocalizeToElements U.hom T :=
   StacksRepresentableCFG.EquivalenceOver.ofEq_hom_functor _ _
 
 /-- The commuting square of 1-morphisms behind
@@ -173,23 +175,23 @@ projection of the 2-fibre product followed by the forward 1-morphism of the equi
 presenting the big fppf site of `U` as a category of elements. -/
 lemma relocalizeFibreEquivalence_comp_elementsMap :
     (relocalizeFibreEquivalence B S hS U f y T e).hom.functor ⋙
-        PresheafOfCategories.elementsMap (OverShriek.relocalizeToYoneda U.hom T) =
-      TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f) ⋙
-        PresheafOfCategories.overMapToElements U.hom := by
+        CategoryTheory.PresheafOfCategories.elementsMap (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) =
+      CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f) ⋙
+        CategoryTheory.PresheafOfCategories.overMapToElements U.hom := by
   rw [relocalizeFibreEquivalence_hom_functor]
-  have h₁ : (e.hom.functor ⋙ PresheafOfCategories.relocalizeToElements U.hom T) ⋙
-        PresheafOfCategories.elementsMap (OverShriek.relocalizeToYoneda U.hom T) =
-      e.hom.functor ⋙ (presheafOfCategories (T ⋙ typeToCat)).p ⋙
-        PresheafOfCategories.overMapToElements U.hom :=
+  have h₁ : (e.hom.functor ⋙ CategoryTheory.PresheafOfCategories.relocalizeToElements U.hom T) ⋙
+        CategoryTheory.PresheafOfCategories.elementsMap (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) =
+      e.hom.functor ⋙ (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p ⋙
+        CategoryTheory.PresheafOfCategories.overMapToElements U.hom :=
     congrArg (fun k => e.hom.functor ⋙ k)
-      (PresheafOfCategories.relocalizeToElements_comp_elementsMap U.hom T)
-  have h₂ : e.hom.functor ⋙ (presheafOfCategories (T ⋙ typeToCat)).p ⋙
-        PresheafOfCategories.overMapToElements U.hom =
-      TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f) ⋙
-        PresheafOfCategories.overMapToElements U.hom :=
-    congrArg (fun k => k ⋙ PresheafOfCategories.overMapToElements U.hom) e.hom.w
+      (CategoryTheory.PresheafOfCategories.relocalizeToElements_comp_elementsMap U.hom T)
+  have h₂ : e.hom.functor ⋙ (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p ⋙
+        CategoryTheory.PresheafOfCategories.overMapToElements U.hom =
+      CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f) ⋙
+        CategoryTheory.PresheafOfCategories.overMapToElements U.hom :=
+    congrArg (fun k => k ⋙ CategoryTheory.PresheafOfCategories.overMapToElements U.hom) e.hom.w
   exact h₁.trans h₂
 
 /-- **Stacks 04SW for the base change along a scheme-valued point.** With the 2-fibre product of
@@ -198,15 +200,15 @@ morphism of representing presheaves induced by the first projection of the 2-fib
 structural morphism `Λ_U T ⟶ h_U` of the lower-shriek extension. -/
 theorem representingMap_relocalizeFibre (hy : y ⋙ 𝒴.val.p = Over.map U.hom) :
     representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS U y hy) f).pt
         (schemeSlice B S hS U)
-        ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
         (relocalizeFibreEquivalence B S hS U f y T e)
         (schemeSliceEquivalenceOver B S hS U)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS U y hy) f).fst =
-      OverShriek.relocalizeToYoneda U.hom T :=
+      CategoryTheory.OverShriek.relocalizeToYoneda U.hom T :=
   morphismSpaceEquiv_eq_of_comp_eq B S hS _ _ _ _ _ _ _ _
     (relocalizeFibreEquivalence_comp_elementsMap B S hS U f y T e)
 
@@ -215,3 +217,4 @@ end RelocalizeFibre
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

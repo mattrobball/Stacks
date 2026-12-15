@@ -59,15 +59,17 @@ rings of the ringed site, so the module universe here is the universe `u` of the
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m t u₁ v₁
 
 /-! ### Extremal submodules of a sheaf of modules -/
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{t}}
@@ -96,12 +98,12 @@ private theorem eq_zero_of_mem_bot_obj {M : SheafOfModules.{m} R} (X : Cᵒᵖ)
     {x : M.val.obj X} (hx : x ∈ (⊥ : M.Submodule).toSubmodule.obj X) : x = 0 :=
   (_root_.Submodule.mem_bot _).mp
     ((PresheafOfModules.Submodule.le_iff.mp
-      (le_iff.mp (bot_le : (⊥ : M.Submodule) ≤ zeroSubmodule M))) X hx)
+      (_root_.SheafOfModules.Submodule.le_iff.mp (bot_le : (⊥ : M.Submodule) ≤ zeroSubmodule M))) X hx)
 
 /-- Every section lies in the top submodule of a sheaf of modules. -/
 private theorem mem_top_obj {M : SheafOfModules.{m} R} (X : Cᵒᵖ) (x : M.val.obj X) :
     x ∈ (⊤ : M.Submodule).toSubmodule.obj X :=
-  (PresheafOfModules.Submodule.le_iff.mp (le_iff.mp (le_top : univSubmodule M ≤ ⊤))) X
+  (PresheafOfModules.Submodule.le_iff.mp (_root_.SheafOfModules.Submodule.le_iff.mp (le_top : univSubmodule M ≤ ⊤))) X
     _root_.Submodule.mem_top
 
 end SheafOfModules.Submodule
@@ -189,8 +191,9 @@ private theorem module_finite_of_one_eq_zero {A : Type u} [CommRing A] {M : Type
   infer_instance
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The chartwise reading of finite local freeness -/
@@ -198,13 +201,13 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- An étale chart of `F` whose underlying scheme is affine. -/
 private abbrev AffineChart :=
   {W : SmallEtale B S hS F //
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)}
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)}
 
 /-- The affine étale charts over which the sections of `G` form a finite locally free module of
 rank `r`, as a presieve on an étale chart. -/
 private def freeRankPresieve (G : Modules.{u, u} B S hS F hF) (r : ℕ)
     (U : SmallEtale B S hS F) : Presieve U :=
-  fun V _ => IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) ∧
+  fun V _ => AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) ∧
     Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF V) (G.val.obj (op V)) r
 
 /-- The chartwise Fitting ideal of the sections of `G` over an étale chart, extended by the zero
@@ -358,7 +361,7 @@ charts has its chartwise Fitting ideals carried into one another by restriction.
 private theorem mem_chartwiseFittingSubmodule_of_mem_fittingIdealOnChart
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G) (k : ℕ)
     {V : SmallEtale B S hS F}
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (b : chartRing B S hS F hF V)
     (hbfin : Module.Finite (chartRing B S hS F hF V) (G.val.obj (op V)))
     (hb : b ∈ @fittingIdealOnChart B S hS F hF G k V hbfin) :
@@ -444,7 +447,7 @@ disjunct `r = 0`, under which it is vacuous.  No finite type hypothesis is neede
 implementation notes. -/
 @[stacks 0CZ8]
 theorem isFiniteLocallyFreeOfRank_tfae_fittingIdeal
-    (G : Modules.{u, u} B S hS F hF) (hG : G.IsQuasicoherentOnSite) (r : ℕ) :
+    (G : Modules.{u, u} B S hS F hF) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (r : ℕ) :
     List.TFAE [
       RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) G r,
       (r = 0 ∨ fittingIdeal B S hS F hF G (r - 1) = ⊥) ∧
@@ -470,3 +473,4 @@ theorem isFiniteLocallyFreeOfRank_tfae_fittingIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

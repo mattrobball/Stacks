@@ -24,13 +24,15 @@ which is the second identity of Stacks 0ERE
 * [Stacks Project, Tag 0ERE](https://stacks.math.columbia.edu/tag/0ERE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X Y : D.Ambient}
   (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY : Y ⟶ D.space) (hY : D.IsGood sY)
@@ -81,3 +83,4 @@ theorem firstChernCapChow_flatPullbackChow_of_vanishingLocus
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

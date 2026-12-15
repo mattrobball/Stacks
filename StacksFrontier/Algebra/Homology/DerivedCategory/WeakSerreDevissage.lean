@@ -33,13 +33,14 @@ concentrated in one degree.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u v' u'
 
 namespace DerivedCategoryB
 
-open DerivedCategory ObjectProperty WeakSerre
+open _root_.DerivedCategory ObjectProperty WeakSerre
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory A]
   {A' : Type u'} [Category.{v'} A'] [Abelian A'] [HasDerivedCategory A']
@@ -84,7 +85,8 @@ theorem derivedCategoryB_map_obj_of_isGE_of_isLE [R.CommShift ℤ] [R.IsTriangul
   have := derivedCategoryB_inverseImage_isTriangulatedClosed₂ R B' hB'
   have : K.IsLE (a + ((b - a).toNat : ℤ)) :=
     DerivedCategory.TStructure.t.isLE_of_le K b _ (by omega)
-  exact prop_of_isGE_of_isLE ((derivedCategoryB B').inverseImage R) a (b - a).toNat K
+  exact CategoryTheory.ObjectProperty.prop_of_isGE_of_isLE ((derivedCategoryB B').inverseImage R) a (b - a).toNat K
     inferInstance this (fun q _ _ ↦ hR _ (hK q))
 
 end DerivedCategoryB
+end Stacks

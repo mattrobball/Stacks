@@ -71,6 +71,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -83,7 +84,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' w'' w''' u
 
@@ -201,7 +202,7 @@ theorem isIso_derivedZariskiDirectImageToAmbient_app_of_injective
     have : ∀ n : ℤ, Injective (Jh.obj.as.X n) := fun n => inferInstanceAs (Injective (J.X n))
     infer_instance
   have h2 : IsIso (DerivedCategory.Plus.Qh.map
-      ((Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app Jh)) :=
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app Jh)) :=
     Localization.inverts _ (HomotopyCategory.Plus.quasiIso _) _
       ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 hη)
   have h3 : IsIso ((ambientPushforward A).rightDerivedFunctorPlusUnith.app
@@ -277,7 +278,7 @@ section DeRham
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+variable {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
   (A : CrystallineThickening S)
   [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
   [haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme;
@@ -342,3 +343,6 @@ theorem isIso_crystallineToAmbientDeRham (hA : Function.Surjective A.obj.toX)
 end DeRham
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

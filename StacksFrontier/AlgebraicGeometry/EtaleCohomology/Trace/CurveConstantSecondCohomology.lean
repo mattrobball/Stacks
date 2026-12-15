@@ -33,10 +33,10 @@ universe u
 namespace Stacks.EtaleCohomology
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ : K}
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ : K}
   (hζ : IsPrimitiveRoot ζ n)
 
-omit [IsAlgClosed K] [IsCurve K q] [Smooth q] [IsProper q] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- The map on `Hᵐ` induced by `ψ ∘ φ` on constant sheaves is the composite of the maps induced by
 `φ` and by `ψ`. -/
 lemma sheafH_map_etaleConstantSheafMap_comp_apply {A B D : Type} [AddCommGroup A]
@@ -46,7 +46,7 @@ lemma sheafH_map_etaleConstantSheafMap_comp_apply {A B D : Type} [AddCommGroup A
       Sheaf.H.map (etaleConstantSheafMap C (ψ.comp φ)) m x := by
   rw [etaleConstantSheafMap_comp, Sheaf.H.map_comp_apply]
 
-omit [IsAlgClosed K] [IsCurve K q] [Smooth q] [IsProper q] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- The identity of `A` induces the identity on `Hᵐ(C, A)`. -/
 lemma sheafH_map_etaleConstantSheafMap_id_apply {A : Type} [AddCommGroup A] (m : ℕ)
     (x : Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} C A) m) :
@@ -164,12 +164,12 @@ theorem subsingleton_sheafH_three_etaleConstantSheaf (A : Type) [AddCommGroup A]
     { k := K
       X := C
       structureMorphism := q
-      dimension_le_one := (IsCurve.topologicalKrullDim_eq_one (f := q)).le
+      dimension_le_one := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := q)).le
       F := etaleConstantSheaf.{u, 0} C A
       isTorsion := Stacks.Torsion.torsionSheafProperty_constantSheaf _ _ }
   exact S.isVanishingAboveDegreeTwo 3 (by norm_num)
 
-omit [IsAlgClosed K] [IsCurve K q] [Smooth q] [IsProper q] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- **The constant sheaf functor is exact** on abelian groups: a short exact sequence of groups
 gives a short exact sequence of constant sheaves on `C_étale`. -/
 theorem shortExact_etaleConstantSheaf {A B D : Type} [AddCommGroup A] [AddCommGroup B]
@@ -217,14 +217,14 @@ variable {A : Type} [AddCommGroup A] (hA : ∀ a : A, n • a = 0)
 def zmodHomOfTorsion (a : A) : ZMod n →+ A :=
   ZMod.lift n ⟨zmultiplesHom A a, by simp [hA a]⟩
 
-omit [IsAlgClosed K] [IsCurve K q] [Smooth q] [IsProper q] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 include hA in
 /-- The map `zmodHomOfTorsion hA a` sends `1` to `a`. -/
 lemma zmodHomOfTorsion_one (a : A) : zmodHomOfTorsion hA a 1 = a := by
   rw [show (1 : ZMod n) = ((1 : ℤ) : ZMod n) by simp, zmodHomOfTorsion, ZMod.lift_coe]
   simp
 
-omit [IsAlgClosed K] [IsCurve K q] [Smooth q] [IsProper q] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- Two additive maps out of `ℤ/n` agreeing at `1` are equal. -/
 lemma zmod_addMonoidHom_ext {B : Type} [AddCommGroup B] {φ ψ : ZMod n →+ B} (h : φ 1 = ψ 1) :
     φ = ψ := by
@@ -236,7 +236,7 @@ lemma zmod_addMonoidHom_ext {B : Type} [AddCommGroup B] {φ ψ : ZMod n →+ B} 
 def zmodPresentation [Finite A] : (Fin (Nat.card A) → ZMod n) →+ A :=
   ∑ i, (zmodHomOfTorsion hA ((Finite.equivFin A).symm i)).comp (Pi.evalAddMonoidHom _ i)
 
-omit [IsAlgClosed K] [IsCurve K q] [Smooth q] [IsProper q] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 include hA in
 /-- The map `zmodPresentation hA : (ℤ/n)^{#A} → A` is surjective. -/
 lemma surjective_zmodPresentation [Finite A] [NeZero n] :

@@ -45,6 +45,7 @@ reads the prime-power case off a purely inseparable residue-field extension.
 * [Stacks Project, Tag 0CNC](https://stacks.math.columbia.edu/tag/0CNC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -53,6 +54,7 @@ open CategoryTheory.MorphismProperty
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem field_purelyInseparable_witness
     {F E : Type u} [Field F] [Field E] (f : F →+* E)
@@ -102,18 +104,18 @@ private theorem field_purelyInseparable_witness_of_not_iso
 private theorem exists_finite_proper_intermediate
     {B : Type u} [CommRing B] (A : Subring B)
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)] (hA : A ≠ ⊤) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)] (hA : A ≠ ⊤) :
     ∃ C : Subalgebra A B, Module.Finite A C ∧ C ≠ ⊥ ∧
       UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
   obtain ⟨b, hb⟩ : ∃ b : B, b ∉ A :=
     not_forall.mp fun h => hA (eq_top_iff.2 fun b _ => h b)
   let C : Subalgebra A B := Algebra.adjoin A {b}
   have hmap : (algebraMap A B) = A.subtype := RingHom.ext fun _ => rfl
   have hbase : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
     simpa [hmap] using (inferInstance : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom A.subtype).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom A.subtype).op))
   have hC : C ≠ ⊥ := fun hC => by
     obtain ⟨a, ha⟩ := Algebra.mem_bot.1
       (show b ∈ (⊥ : Subalgebra A B) from hC ▸ Algebra.self_mem_adjoin_singleton A b)
@@ -154,17 +156,17 @@ private theorem universalHomeomorphism_localization
     (M : Submonoid A) [IsLocalization M R]
     [IsLocalization (M.map (algebraMap A B)) S]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)] :
-    UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)] :
+    UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
       (IsLocalization.map (M := M) (S := R) (T := M.map (algebraMap A B)) S
         (algebraMap A B) M.le_comap_map)).op) := by
   let φ := IsLocalization.map (M := M) (S := R) (T := M.map (algebraMap A B)) S
     (algebraMap A B) M.le_comap_map
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-  have hsq : IsPullback (Scheme.Spec.map (CommRingCat.ofHom (algebraMap B S)).op)
-      (Scheme.Spec.map (CommRingCat.ofHom φ).op) f
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op) :=
-    isPullback_SpecMap_of_isPushout
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  have hsq : IsPullback (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap B S)).op)
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op) f
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op) :=
+    AlgebraicGeometry.isPullback_SpecMap_of_isPushout
       (CommRingCat.ofHom (algebraMap A B)) (CommRingCat.ofHom (algebraMap A R))
       (CommRingCat.ofHom (algebraMap B S)) (CommRingCat.ofHom φ)
       (CommRingCat.isPushout_of_isLocalization (algebraMap A B) φ
@@ -176,14 +178,14 @@ private theorem radical_map_eq_prime_over_maximal
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [IsLocalRing R]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
     (I : Ideal R) (hI : I.radical = IsLocalRing.maximalIdeal R) :
     ∃ q : PrimeSpectrum S,
       PrimeSpectrum.comap (algebraMap R S) q =
         ⟨IsLocalRing.maximalIdeal R,
           (IsLocalRing.maximalIdeal.isMaximal R).isPrime⟩ ∧
       (I.map (algebraMap R S)).radical = q.asIdeal := by
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op
   have hhomeo : IsHomeomorph f :=
     (inferInstance : UniversalHomeomorphism f).universally_isHomeomorph
       _ _ _ IsPullback.of_id_snd
@@ -393,18 +395,18 @@ private lemma exists_prime_pow_witness_of_residueField
 /-- Evaluation at a closed point of an affine scheme is surjective, with kernel the
 corresponding maximal ideal. -/
 private lemma Γevaluation_surjective_and_eq_zero_iff {R : Type u} [CommRing R]
-    (x : Spec (CommRingCat.of R)) [x.asIdeal.IsMaximal] :
-    Function.Surjective (CommRingCat.Hom.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-        (Spec (CommRingCat.of R)).Γevaluation x)) ∧
-      ∀ a, CommRingCat.Hom.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-        (Spec (CommRingCat.of R)).Γevaluation x) a = 0 ↔ a ∈ x.asIdeal := by
-  let e : (Spec (CommRingCat.of R)).residueField x ≃+* x.asIdeal.ResidueField :=
-    (Scheme.Spec.residueFieldIso (CommRingCat.of R) x).commRingCatIsoToRingEquiv
-  have hev : CommRingCat.Hom.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-      (Spec (CommRingCat.of R)).Γevaluation x) =
+    (x : AlgebraicGeometry.Spec (CommRingCat.of R)) [x.asIdeal.IsMaximal] :
+    Function.Surjective (CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of R)).Γevaluation x)) ∧
+      ∀ a, CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of R)).Γevaluation x) a = 0 ↔ a ∈ x.asIdeal := by
+  let e : (AlgebraicGeometry.Spec (CommRingCat.of R)).residueField x ≃+* x.asIdeal.ResidueField :=
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R) x).commRingCatIsoToRingEquiv
+  have hev : CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+      (AlgebraicGeometry.Spec (CommRingCat.of R)).Γevaluation x) =
       (e.symm.toRingHom).comp (algebraMap R x.asIdeal.ResidueField) := by
     have h := congrArg CommRingCat.Hom.hom
-      (Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of R) x)
+      (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of R) x)
     convert h.symm using 1 <;> ext y <;> rfl
   rw [hev]
   refine ⟨e.symm.surjective.comp (Ideal.algebraMap_residueField_surjective x.asIdeal),
@@ -416,26 +418,26 @@ private lemma Γevaluation_surjective_and_eq_zero_iff {R : Type u} [CommRing R]
 /-- The residue-field map of `Spec S → Spec R` is compatible with evaluation of global
 sections. -/
 private lemma residueFieldMap_Γevaluation_algebraMap {R S : Type u} [CommRing R]
-    [CommRing S] [Algebra R S] (x : Spec (CommRingCat.of S)) (a : R) :
+    [CommRing S] [Algebra R S] (x : AlgebraicGeometry.Spec (CommRingCat.of S)) (a : R) :
     CommRingCat.Hom.hom
-        ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).residueFieldMap x)
-        (CommRingCat.Hom.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-          (Spec (CommRingCat.of R)).Γevaluation
-            ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op) x)) a) =
-      CommRingCat.Hom.hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫
-        (Spec (CommRingCat.of S)).Γevaluation x) (algebraMap R S a) := by
-  have hEval := Scheme.Γevaluation_naturality_apply
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op) x
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)
-  have hΓ : (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).appTop
-      ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a) =
-      (Scheme.ΓSpecIso (CommRingCat.of S)).inv (algebraMap R S a) :=
+        ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).residueFieldMap x)
+        (CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+          (AlgebraicGeometry.Spec (CommRingCat.of R)).Γevaluation
+            ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op) x)) a) =
+      CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of S)).Γevaluation x) (algebraMap R S a) := by
+  have hEval := AlgebraicGeometry.Scheme.Γevaluation_naturality_apply
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op) x
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv a)
+  have hΓ : (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv a) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv (algebraMap R S a) :=
     (congrArg (fun k => k a)
-      (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R S)))).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R S)))).symm
   calc
-    _ = (Spec (CommRingCat.of S)).Γevaluation x
-        ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).appTop
-          ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) := by
+    _ = (AlgebraicGeometry.Spec (CommRingCat.of S)).Γevaluation x
+        ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).appTop
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) := by
       simpa using hEval
     _ = _ := by
       rw [hΓ]
@@ -456,7 +458,7 @@ instead of the tagged proof's ambient chain of local definitions. -/
 private lemma exists_prime_pow_witness_of_asIdeal_subset_range
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [IsLocalRing R]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
     (q : PrimeSpectrum S)
     (hq : PrimeSpectrum.comap (algebraMap R S) q =
       ⟨IsLocalRing.maximalIdeal R, (IsLocalRing.maximalIdeal.isMaximal R).isPrime⟩)
@@ -465,15 +467,15 @@ private lemma exists_prime_pow_witness_of_asIdeal_subset_range
     ∃ r : ℕ, Nat.Prime r ∧ ∃ c : S, c ∉ Set.range (algebraMap R S) ∧
       (r : S) * c ∈ Set.range (algebraMap R S) ∧
       c ^ r ∈ Set.range (algebraMap R S) := by
-  let fLoc := Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op
+  let fLoc := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op
   have : Algebra.IsIntegral R S :=
     universalHomeomorphism_algebra_isIntegral (A := R) (B := S)
   have hcomapmax : (q.asIdeal.comap (algebraMap R S)).IsMaximal := by
     rw [show q.asIdeal.comap (algebraMap R S) = IsLocalRing.maximalIdeal R by
       simpa using congrArg PrimeSpectrum.asIdeal hq]
     infer_instance
-  let qSpec : Spec (CommRingCat.of S) :=
-    (specOrderIsoPrimeSpectrum (CommRingCat.of S)).symm (OrderDual.toDual q)
+  let qSpec : AlgebraicGeometry.Spec (CommRingCat.of S) :=
+    (AlgebraicGeometry.specOrderIsoPrimeSpectrum (CommRingCat.of S)).symm (OrderDual.toDual q)
   have : (fLoc qSpec).asIdeal.IsMaximal := hcomapmax
   have : qSpec.asIdeal.IsMaximal :=
     Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := R) (S := S) q.asIdeal hcomapmax
@@ -489,7 +491,7 @@ two consecutive powers in it. -/
 private lemma exists_special_witness_of_radical_eq
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [IsLocalRing R]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
     (q : PrimeSpectrum S)
     (hq : PrimeSpectrum.comap (algebraMap R S) q =
       ⟨IsLocalRing.maximalIdeal R, (IsLocalRing.maximalIdeal.isMaximal R).isPrime⟩)
@@ -525,7 +527,7 @@ private lemma exists_localized_special_of_mem_minimalPrimes
     (p : Ideal A) [p.IsPrime] [IsLocalization p.primeCompl R]
     [IsLocalization (p.primeCompl.map (algebraMap A C)) S]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
     (hp : Nontrivial
       (LocalizedModule p.primeCompl (C ⧸ LinearMap.range (Algebra.linearMap A C))))
     (hmin : p ∈
@@ -553,19 +555,19 @@ private lemma exists_localized_special_of_mem_minimalPrimes
 element lies over the localization of `A` exactly when its image does. -/
 private lemma exists_ringHom_localization_mem_range_iff
     {B : Type u} [CommRing B] (A : Subring B) (C : Subalgebra A B) (M : Submonoid A) :
-    ∃ φ : Localization (M.map (algebraMap A C)) →+* Localization (M.map A.subtype),
-      ∀ c, φ c ∈ Set.range (IsLocalization.map (M := M) (S := Localization M)
-          (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map) ↔
-        c ∈ Set.range (IsLocalization.map (M := M) (S := Localization M)
-          (T := M.map (algebraMap A C)) (Localization (M.map (algebraMap A C)))
+    ∃ φ : _root_.Localization (M.map (algebraMap A C)) →+* _root_.Localization (M.map A.subtype),
+      ∀ c, φ c ∈ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+          (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map) ↔
+        c ∈ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+          (T := M.map (algebraMap A C)) (_root_.Localization (M.map (algebraMap A C)))
           (algebraMap A C) M.le_comap_map) := by
   let T : Submonoid C := M.map (algebraMap A C)
   let U : Submonoid B := M.map A.subtype
-  let Bₚ := Localization U
-  let locMap : Localization M →+* Localization T := IsLocalization.map (M := M)
-    (S := Localization M) (T := T) (Localization T) (algebraMap A C) M.le_comap_map
-  let baseLoc : Localization M →+* Bₚ := IsLocalization.map (M := M)
-    (S := Localization M) (T := U) Bₚ A.subtype M.le_comap_map
+  let Bₚ := _root_.Localization U
+  let locMap : _root_.Localization M →+* _root_.Localization T := IsLocalization.map (M := M)
+    (S := _root_.Localization M) (T := T) (_root_.Localization T) (algebraMap A C) M.le_comap_map
+  let baseLoc : _root_.Localization M →+* Bₚ := IsLocalization.map (M := M)
+    (S := _root_.Localization M) (T := U) Bₚ A.subtype M.le_comap_map
   have hTU : T.map C.val = U := by
     refine le_antisymm ?_ ?_
     · rintro _ ⟨_, ⟨a, ha, rfl⟩, rfl⟩
@@ -574,17 +576,17 @@ private lemma exists_ringHom_localization_mem_range_iff
       exact ⟨algebraMap A C a, ⟨a, ha, rfl⟩, rfl⟩
   have : IsLocalization (Submonoid.map (C.val : C →+* B) T) Bₚ :=
     hTU.symm ▸ (Localization.isLocalization (M := U))
-  let φ : Localization T →+* Bₚ := IsLocalization.map (M := T) (S := Localization T)
+  let φ : _root_.Localization T →+* Bₚ := IsLocalization.map (M := T) (S := _root_.Localization T)
     (T := Submonoid.map (C.val : C →+* B) T) Bₚ C.val T.le_comap_map
   have hφ : Function.Injective φ := IsLocalization.map_injective_of_injective (M := T)
-    (S := Localization T) (P := B) (g := C.val) (Q := Bₚ) Subtype.val_injective
+    (S := _root_.Localization T) (P := B) (g := C.val) (Q := Bₚ) Subtype.val_injective
   have hcomp : φ.comp locMap = baseLoc := by
     apply IsLocalization.ringHom_ext M
     ext a
     simp only [RingHom.comp_apply]
     rw [IsLocalization.map_eq
         (show M ≤ Submonoid.comap (algebraMap A C) T from M.le_comap_map) a,
-      IsLocalization.map_eq (M := T) (S := Localization T)
+      IsLocalization.map_eq (M := T) (S := _root_.Localization T)
         (T := Submonoid.map (C.val : C →+* B) T) (Q := Bₚ) T.le_comap_map (algebraMap A C a),
       IsLocalization.map_eq (show M ≤ Submonoid.comap A.subtype U from M.le_comap_map) a]
     rfl
@@ -599,14 +601,14 @@ private lemma exists_ringHom_localization_mem_range_iff
 it, yields such an element of `B` over `A`. -/
 private theorem exists_prime_pow_special_of_localization
     {B : Type u} [CommRing B] (A : Subring B) (M : Submonoid A) {r : ℕ} (hr : Nat.Prime r)
-    (z : Localization (M.map A.subtype))
-    (hz : z ∉ Set.range (IsLocalization.map (M := M) (S := Localization M)
-      (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map))
-    (hrz : (r : Localization (M.map A.subtype)) * z ∈ Set.range (IsLocalization.map (M := M)
-      (S := Localization M) (T := M.map A.subtype) (Localization (M.map A.subtype))
+    (z : _root_.Localization (M.map A.subtype))
+    (hz : z ∉ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+      (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map))
+    (hrz : (r : _root_.Localization (M.map A.subtype)) * z ∈ Set.range (IsLocalization.map (M := M)
+      (S := _root_.Localization M) (T := M.map A.subtype) (_root_.Localization (M.map A.subtype))
       A.subtype M.le_comap_map))
-    (hzr : z ^ r ∈ Set.range (IsLocalization.map (M := M) (S := Localization M)
-      (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map)) :
+    (hzr : z ^ r ∈ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+      (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map)) :
     ∃ y : B, y ∉ A ∧ (r : B) * y ∈ A ∧ y ^ r ∈ A := by
   have hrLower : 2 ≤ r := hr.two_le
   let i0 : Fin (r + 1) := ⟨0, by omega⟩
@@ -616,9 +618,9 @@ private theorem exists_prime_pow_special_of_localization
   have hne : ir ≠ i0 := fun h => hrsub (congrArg Fin.val h)
   let coeff : Fin (r + 1) → B := fun i =>
     if i = i0 then (r : B) else if i = ir then 1 else 0
-  have hcoeff : ∀ i, algebraMap B (Localization (M.map A.subtype)) (coeff i) *
-      z ^ (i.val + 1) ∈ Set.range (IsLocalization.map (M := M) (S := Localization M)
-        (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map) := by
+  have hcoeff : ∀ i, algebraMap B (_root_.Localization (M.map A.subtype)) (coeff i) *
+      z ^ (i.val + 1) ∈ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+        (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map) := by
     intro i
     by_cases hi0 : i = i0
     · subst i
@@ -638,22 +640,22 @@ private theorem exists_prime_pow_special_of_localization
 element of `B` outside `A` whose square and cube lie in `A`. -/
 private theorem exists_sq_cube_special_of_localization
     {B : Type u} [CommRing B] (A : Subring B) (M : Submonoid A)
-    (x : Localization (M.map A.subtype)) {n : ℕ} (hn : 2 ≤ n)
-    (hx : x ∉ Set.range (IsLocalization.map (M := M) (S := Localization M)
-      (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map))
-    (hxn : x ^ n ∈ Set.range (IsLocalization.map (M := M) (S := Localization M)
-      (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map))
-    (hxn1 : x ^ (n + 1) ∈ Set.range (IsLocalization.map (M := M) (S := Localization M)
-      (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map)) :
+    (x : _root_.Localization (M.map A.subtype)) {n : ℕ} (hn : 2 ≤ n)
+    (hx : x ∉ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+      (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map))
+    (hxn : x ^ n ∈ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+      (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map))
+    (hxn1 : x ^ (n + 1) ∈ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+      (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map)) :
     ∃ y : B, y ∉ A ∧ y ^ 2 ∈ A ∧ y ^ 3 ∈ A := by
   obtain ⟨z, hz, hz2, hz3⟩ :=
     Subring.exists_not_mem_and_sq_mem_and_cube_mem_of_pow_mem_of_succ_pow_mem
-      (IsLocalization.map (M := M) (S := Localization M) (T := M.map A.subtype)
-        (Localization (M.map A.subtype)) A.subtype M.le_comap_map).range hx hn hxn hxn1
+      (IsLocalization.map (M := M) (S := _root_.Localization M) (T := M.map A.subtype)
+        (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map).range hx hn hxn hxn1
   let coeff : Fin 3 → B := fun i => if i.val = 0 then 0 else 1
-  have hcoeff : ∀ i, algebraMap B (Localization (M.map A.subtype)) (coeff i) *
-      z ^ (i.val + 1) ∈ Set.range (IsLocalization.map (M := M) (S := Localization M)
-        (T := M.map A.subtype) (Localization (M.map A.subtype)) A.subtype M.le_comap_map) := by
+  have hcoeff : ∀ i, algebraMap B (_root_.Localization (M.map A.subtype)) (coeff i) *
+      z ^ (i.val + 1) ∈ Set.range (IsLocalization.map (M := M) (S := _root_.Localization M)
+        (T := M.map A.subtype) (_root_.Localization (M.map A.subtype)) A.subtype M.le_comap_map) := by
     intro i
     fin_cases i
     · exact ⟨0, by simp [coeff]⟩
@@ -668,13 +670,13 @@ universal homeomorphism on spectra. -/
 private lemma exists_special_element_of_finite_subalgebra
     {B : Type u} [CommRing B] (A : Subring B) (C : Subalgebra A B) [Module.Finite A C]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)]
     (hnot : ¬ Function.Surjective (algebraMap A C)) :
     (∃ b : B, b ∉ A ∧ b ^ 2 ∈ A ∧ b ^ 3 ∈ A) ∨
       (∃ p : ℕ, Nat.Prime p ∧ ∃ b : B, b ∉ A ∧ (p : B) * b ∈ A ∧ b ^ p ∈ A) := by
   obtain ⟨p, hpSupport, hpMinimal⟩ := exists_minimal_support_prime hnot
-  let Aₚ := Localization p.asIdeal.primeCompl
-  let Cₚ := Localization (p.asIdeal.primeCompl.map (algebraMap A C))
+  let Aₚ := _root_.Localization p.asIdeal.primeCompl
+  let Cₚ := _root_.Localization (p.asIdeal.primeCompl.map (algebraMap A C))
   let locMap : Aₚ →+* Cₚ := IsLocalization.map (M := p.asIdeal.primeCompl) (S := Aₚ)
     (T := p.asIdeal.primeCompl.map (algebraMap A C)) Cₚ (algebraMap A C)
     p.asIdeal.primeCompl.le_comap_map
@@ -685,7 +687,7 @@ private lemma exists_special_element_of_finite_subalgebra
       (T := p.asIdeal.primeCompl.map (algebraMap A C)) (Q := Cₚ)
       p.asIdeal.primeCompl.le_comap_map x).symm
   have : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₚ Cₚ)).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₚ Cₚ)).op) :=
     universalHomeomorphism_localization (A := A) (B := C) (R := Aₚ) (S := Cₚ)
       p.asIdeal.primeCompl
   obtain ⟨φ, hφ⟩ := exists_ringHom_localization_mem_range_iff A C p.asIdeal.primeCompl
@@ -703,13 +705,13 @@ spectra contains either a square-and-cube special element or a prime-power speci
 theorem exists_special_element_of_universalHomeomorphism
     {B : Type u} [CommRing B] (A : Subring B)
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)]
     (hA : A ≠ ⊤) :
     (∃ b : B, b ∉ A ∧ b ^ 2 ∈ A ∧ b ^ 3 ∈ A) ∨
       (∃ p : ℕ, Nat.Prime p ∧
         ∃ b : B, b ∉ A ∧ (p : B) * b ∈ A ∧ b ^ p ∈ A) := by
-  by_cases hres : ∀ x : Spec (CommRingCat.of B),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom A.subtype).op).residueFieldMap x)
+  by_cases hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of B),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom A.subtype).op).residueFieldMap x)
   · exact Or.inl
       (exists_not_mem_and_sq_mem_and_cube_mem_of_universalHomeomorphism_of_residueFieldMap_isIso
         A hres hA)
@@ -725,13 +727,13 @@ special element. -/
 lemma exists_special_element_over_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (C : Subalgebra A B)
     (hCB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op)) (hC : C ≠ ⊤) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op)) (hC : C ≠ ⊤) :
     (∃ b : B, b ∉ C ∧ b ^ 2 ∈ C ∧ b ^ 3 ∈ C) ∨
       (∃ p : ℕ, Nat.Prime p ∧ ∃ b : B, b ∉ C ∧ (p : B) * b ∈ C ∧ b ^ p ∈ C) := by
   have hC' : C.toSubring ≠ ⊤ := fun htop =>
     hC (Subalgebra.toSubring_injective (by simpa using htop))
   have : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op) :=
     universalHomeomorphism_specMap_to_subring C hCB
   simpa only [Subalgebra.mem_toSubring] using
     exists_special_element_of_universalHomeomorphism C.toSubring hC'
@@ -739,3 +741,4 @@ lemma exists_special_element_over_subalgebra
 end AlgebraicGeometry
 
 end
+end Stacks

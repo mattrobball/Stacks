@@ -37,6 +37,7 @@ is a linear left inverse.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- A ring map `R → S` is universally injective as a map of `R`-modules: for every `R`-module
@@ -44,7 +45,7 @@ universe u v
 @[stacks 08WL]
 def Algebra.UniversallyInjective (R : Type u) [CommRing R] (S : Type u) [CommRing S]
     [Algebra R S] : Prop :=
-  _root_.UniversallyInjective (Algebra.linearMap R S)
+  Stacks.UniversallyInjective (Algebra.linearMap R S)
 
 /-- A split injection of modules is universally injective. -/
 @[stacks 08WM "module maps"]
@@ -65,9 +66,10 @@ theorem Algebra.UniversallyInjective.of_split
     Algebra.UniversallyInjective R S := by
   have hg (r : R) : g (algebraMap R S r) = r := by
     simpa using congrArg (fun f : R →+* R => f r) h
-  refine _root_.UniversallyInjective.of_split (Algebra.linearMap R S)
+  refine Stacks.UniversallyInjective.of_split (Algebra.linearMap R S)
     { toFun := g, map_add' := g.map_add, map_smul' := ?_ } ?_
   · intro r s; simp [Algebra.smul_def, map_mul, hg]
   · exact LinearMap.ext hg
 
 add_to_stacks 08WP faithfullyFlat_universallyInjective
+end Stacks

@@ -33,7 +33,7 @@ variable (X : RingedSpace.{u, u})
 /-- The morphism `cocycleHom A s h` out of the unit complex depends only on the global section
 `s`: equal degree-`0` cocycles give equal morphisms. -/
 theorem cocycleHom_congr {T : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology T) CommRingCat.{u}}
-    (A : CochainComplex (Mod R) ℤ) {s₁ s₂ : (A.X 0).val.obj (op ⊤)}
+    (A : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ) {s₁ s₂ : (A.X 0).val.obj (op ⊤)}
     (h₁ : (A.d 0 1).val.app (op ⊤) s₁ = 0) (h₂ : (A.d 0 1).val.app (op ⊤) s₂ = 0) (h : s₁ = s₂) :
     cocycleHom A s₁ h₁ = cocycleHom A s₂ h₂ := by
   subst h
@@ -49,17 +49,17 @@ by K-flat complexes `M^•` and `N^•`, and let `x ∈ X`. There are an open `U
 sections `a` of the terms of `M^•` over `U` such that, for every open `W ≤ U` and every morphism
 of complexes `j : K ⟶ M^•` which stays injective after `- ⊗ N^•` in degree `1` and through which
 the restrictions of the `a` to `W` lift, `M|_W` is a retract of `K|_W` in `D(O_{X|_W})`. -/
-theorem exists_local_retract [HasDerivedCategory.{d} (Mod X.sheaf)]
-    [∀ W : Opens X, HasDerivedCategory.{d'} (Mod (X.restrict W.isOpenEmbedding).sheaf)]
+theorem exists_local_retract [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
+    [∀ W : Opens X, HasDerivedCategory.{d'} (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf)]
     (M N : DerivedModules X.sheaf)
     (pair : letI := derivedCategoryMonoidalCategory X; ExactPairing M N)
-    (Mc Nc : Complexes X.sheaf) (eM : DerivedCategory.Q.obj Mc ≅ M)
+    (Mc Nc : SheafOfModules.DerivedMonoidal.Complexes X.sheaf) (eM : DerivedCategory.Q.obj Mc ≅ M)
     (eN : DerivedCategory.Q.obj Nc ≅ N) (hM : KFlat X.sheaf Mc) (hN : KFlat X.sheaf Nc)
     (x : X) :
     letI := cochainComplexMonoidalCategory X
     ∃ U : Opens X, x ∈ U ∧ ∃ (S : Finset {ij : ℤ × ℤ // ij.1 + ij.2 = 0}) (n : S → ℕ)
       (a : ∀ (ij : S) (_ : Fin (n ij)), (Mc.X ij.val.val.1).val.obj (op U)),
-      ∀ (W : Opens X) (hW : W ≤ U) (K : Complexes X.sheaf) (j : K ⟶ Mc)
+      ∀ (W : Opens X) (hW : W ≤ U) (K : SheafOfModules.DerivedMonoidal.Complexes X.sheaf) (j : K ⟶ Mc)
         [Mono ((j ▷ Nc).f 1)],
         (∀ ij k, ∃ y : (K.X ij.val.val.1).val.obj (op (topOpen X W)),
           (j.f _).val.app _ y = res _ (le_topOpen_of_le X hW) (a ij k)) →

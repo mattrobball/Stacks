@@ -103,9 +103,10 @@ needed.
 * [Stacks Project, Tag 0D87](https://stacks.math.columbia.edu/tag/0D87)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory Opposite
 
 universe t u
 
@@ -295,3 +296,4 @@ end
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

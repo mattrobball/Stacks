@@ -60,7 +60,7 @@ algebraically closed field and let `Z, T ⊆ Y` be closed subvarieties with `Z �
 `dim Z + dim T ≤ dim Y + dim (Z ∩ T)`: an irreducible component of `Z ∩ T` has dimension at least
 `dim Z + dim T - dim Y`, and it is a subset of `Z ∩ T`. -/
 theorem add_topologicalKrullDim_le_add_topologicalKrullDim_inter (k : Type u) [Field k]
-    [IsAlgClosed k] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of k)) [IsVariety k p] (hY : IsRegular Y)
+    [IsAlgClosed k] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p] (hY : AlgebraicGeometry.IsRegular Y)
     (Z T : IrreducibleCloseds Y) (hZT : ((Z : Set Y) ∩ (T : Set Y)).Nonempty) :
     topologicalKrullDim (Z : Set Y) + topologicalKrullDim (T : Set Y) ≤
       topologicalKrullDim Y + topologicalKrullDim ↥((Z : Set Y) ∩ (T : Set Y)) := by
@@ -82,9 +82,9 @@ theorem add_topologicalKrullDim_le_add_topologicalKrullDim_inter (k : Type u) [F
   have h0AZP := add_topologicalKrullDim_le_add_topologicalKrullDim_of_irreducibleComponent
     p hY I J c hc
   have eZ : topologicalKrullDim I.subscheme = topologicalKrullDim (Z : Set Y) := by
-    rw [hI]; exact topologicalKrullDim_subscheme_vanishingIdeal _
+    rw [hI]; exact AlgebraicGeometry.topologicalKrullDim_subscheme_vanishingIdeal _
   have eT : topologicalKrullDim J.subscheme = topologicalKrullDim (T : Set Y) := by
-    rw [hJ]; exact topologicalKrullDim_subscheme_vanishingIdeal _
+    rw [hJ]; exact AlgebraicGeometry.topologicalKrullDim_subscheme_vanishingIdeal _
   rw [eZ, eT] at h0AZP
   refine h0AZP.trans (add_le_add le_rfl ?_)
   have hsub : topologicalKrullDim ↥c ≤
@@ -100,7 +100,7 @@ end Stacks.Intersection
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
 /-- In `WithBot ℕ∞`, a natural number can be cancelled from `a + n ≤ n + b`. -/
-private theorem le_of_add_natCast_le_natCast_add {a b : WithBot ℕ∞} {n : ℕ}
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.le_of_add_natCast_le_natCast_add {a b : WithBot ℕ∞} {n : ℕ}
     (h : a + (n : WithBot ℕ∞) ≤ (n : WithBot ℕ∞) + b) : a ≤ b := by
   induction a using WithBot.recBotCoe with
   | bot => exact bot_le
@@ -120,23 +120,23 @@ private theorem le_of_add_natCast_le_natCast_add {a b : WithBot ℕ∞} {n : ℕ
 
 /-- **The nonsingular locus of a closed subvariety of `𝐏(V)` is open.** A scheme of finite type
 over a field is J-2 (Tag 07PJ, Tag 07R5), so its regular locus is open. -/
-public theorem exists_opens_coe_eq_regularLocus (k V : Type u) [Field k] [AddCommGroup V]
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_opens_coe_eq_regularLocus (k V : Type u) [Field k] [AddCommGroup V]
     [Module k V] {X : Scheme.{u}}
-    (iX : X ⟶ projectiveSpaceOfModule k V) [IsClosedImmersion iX]
-    [IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k V)] :
-    ∃ R : X.Opens, (R : Set X) = regularLocus X := by
-  set sX : X ⟶ Spec (.of k) := iX ≫ projectiveSpaceOfModuleToSpec k V
+    (iX : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V) [IsClosedImmersion iX]
+    [Stacks.AlgebraicGeometry.IsVariety k (iX ≫ Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V)] :
+    ∃ R : X.Opens, (R : Set X) = Stacks.AlgebraicGeometry.regularLocus X := by
+  set sX : X ⟶ Spec (.of k) := iX ≫ Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  exact ⟨⟨regularLocus X,
-    (Scheme.isJ2_of_locallyOfFiniteType_over_field k sX).isOpen_regularLocus (𝟙 X)⟩, rfl⟩
+  exact ⟨⟨Stacks.AlgebraicGeometry.regularLocus X,
+    (Stacks.AlgebraicGeometry.Scheme.isJ2_of_locallyOfFiniteType_over_field k sX).isOpen_regularLocus (𝟙 X)⟩, rfl⟩
 
 /-- An open subscheme of `X` contained in the regular locus is regular. -/
-private theorem isRegular_toScheme_of_subset_regularLocus {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (R : X.Opens) (hR : (R : Set X) ⊆ regularLocus X) : IsRegular R.toScheme :=
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isRegular_toScheme_of_subset_regularLocus {X : Scheme.{u}} [IsLocallyNoetherian X]
+    (R : X.Opens) (hR : (R : Set X) ⊆ Stacks.AlgebraicGeometry.regularLocus X) : Stacks.AlgebraicGeometry.IsRegular R.toScheme :=
   have h : IsLocallyNoetherian R.toScheme ∧
       ∀ y : R.toScheme, IsRegularLocalRing (R.toScheme.presheaf.stalk y) :=
-    ⟨inferInstance, fun y => (mem_regularLocus_opens_iff R y).mpr (hR y.property)⟩
-  ((isRegular_tfae R.toScheme).out 1 2).mpr h
+    ⟨inferInstance, fun y => (Stacks.AlgebraicGeometry.mem_regularLocus_opens_iff R y).mpr (hR y.property)⟩
+  ((Stacks.AlgebraicGeometry.isRegular_tfae R.toScheme).out 1 2).mpr h
 
 /-- **Stacks Project, Remark 0B61: the moving lemma on the nonsingular locus.** Let `X ⊆ 𝐏(V)` be
 a closed subvariety of dimension `n` of the projective space of a vector space of dimension
@@ -183,43 +183,43 @@ Z ∩ T_i is empty Z_j is proved to meet T_i properly: the unguarded inequality 
 surface in 𝐏^3, recorded in errata.md). The strict clause is as the source has it. Together with \
 the quasi-projective Lemma 0B1U and Theorem 0B1V registered under this tag, this is the whole \
 remark"]
-public theorem exists_intersectProperly_cycleComap_regularLocus_eq
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_intersectProperly_cycleComap_regularLocus_eq
     (k V : Type u) [Field k] [IsAlgClosed k] [AddCommGroup V] [Module k V]
-    [FiniteDimensional k V] [Nontrivial V] [DecidableEq (projectiveSpaceOfModule k V)]
+    [FiniteDimensional k V] [Nontrivial V] [DecidableEq (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)]
     {N n d d' : ℕ} (hV : Module.finrank k V = N + 1)
-    {X : Scheme.{u}} (iX : X ⟶ projectiveSpaceOfModule k V) [IsClosedImmersion iX]
-    [IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k V)]
+    {X : Scheme.{u}} (iX : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V) [IsClosedImmersion iX]
+    [Stacks.AlgebraicGeometry.IsVariety k (iX ≫ Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V)]
     (hdimX : topologicalKrullDim X = (n : WithBot ℕ∞)) (hd : d < n) (hd' : d' < n)
-    (Xreg : X.Opens) (hXreg : (Xreg : Set X) = regularLocus X) [DecidableEq Xreg.toScheme]
+    (Xreg : X.Opens) (hXreg : (Xreg : Set X) = Stacks.AlgebraicGeometry.regularLocus X) [DecidableEq Xreg.toScheme]
     (Z : IrreducibleCloseds Xreg.toScheme)
     (hZd : topologicalKrullDim (Z : Set Xreg.toScheme) = (d : WithBot ℕ∞))
     {ι : Type*} [Finite ι] (T : ι → IrreducibleCloseds Xreg.toScheme)
     (hTd : ∀ i, topologicalKrullDim (T i : Set Xreg.toScheme) = (d' : WithBot ℕ∞))
-    (XC : IrreducibleCloseds (projectiveSpaceOfModule k V))
-    (hXC : (XC : Set (projectiveSpaceOfModule k V)) = Set.range iX.base) :
-    ∃ (C : IrreducibleCloseds (projectiveSpaceOfModule k V))
+    (XC : IrreducibleCloseds (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V))
+    (hXC : (XC : Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)) = Set.range iX.base) :
+    ∃ (C : IrreducibleCloseds (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V))
       (S : Finset (IrreducibleCloseds Xreg.toScheme)) (m : IrreducibleCloseds Xreg.toScheme → ℤ),
-      AlgebraicCycle.IntersectProperly
+      Stacks.AlgebraicGeometry.AlgebraicCycle.IntersectProperly
           (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint (1 : ℤ))
           (Function.locallyFinsuppWithin.single XC.isIrreducible.genericPoint (1 : ℤ)) ∧
         cycleComap Xreg.ι Xreg.ι.isOpenEmbedding.injective
             (cycleComap iX iX.isClosedEmbedding.injective
-              (TorFormula.torFormulaCycleIntersectionProduct (fieldChowSituation k)
-                (projectiveSpaceOfModuleToSpec k V) (isRegular_projectiveSpaceOfModule k V)
+              (Stacks.AlgebraicGeometry.TorFormula.torFormulaCycleIntersectionProduct (fieldChowSituation k)
+                (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isRegular_projectiveSpaceOfModule k V)
                 (d : ℤ)
                 (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint (1 : ℤ))
                 (Function.locallyFinsuppWithin.single XC.isIrreducible.genericPoint (1 : ℤ)))) =
           Function.locallyFinsuppWithin.single Z.isIrreducible.genericPoint (1 : ℤ) +
             ∑ W ∈ S, m W • Function.locallyFinsuppWithin.single
               W.isIrreducible.genericPoint (1 : ℤ) ∧
-        (∀ p : projectiveSpaceOfModule k V,
-          TorFormula.torFormulaCycleIntersectionProduct (fieldChowSituation k)
-              (projectiveSpaceOfModuleToSpec k V) (isRegular_projectiveSpaceOfModule k V) (d : ℤ)
+        (∀ p : Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V,
+          Stacks.AlgebraicGeometry.TorFormula.torFormulaCycleIntersectionProduct (fieldChowSituation k)
+              (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V) (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isRegular_projectiveSpaceOfModule k V) (d : ℤ)
               (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint (1 : ℤ))
               (Function.locallyFinsuppWithin.single XC.isIrreducible.genericPoint (1 : ℤ)) p ≠
               0 →
-            p ∈ (C : Set (projectiveSpaceOfModule k V)) ∩
-              (XC : Set (projectiveSpaceOfModule k V))) ∧
+            p ∈ (C : Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)) ∩
+              (XC : Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V))) ∧
         Z ∉ S ∧ (∀ W ∈ S, m W ≠ 0) ∧
         (∀ W ∈ S, topologicalKrullDim (W : Set Xreg.toScheme) = (d : WithBot ℕ∞)) ∧
         (∀ W ∈ S, ∀ i, ((Z : Set Xreg.toScheme) ∩ (T i : Set Xreg.toScheme)).Nonempty →
@@ -228,17 +228,17 @@ public theorem exists_intersectProperly_cycleComap_regularLocus_eq
         (∀ W ∈ S, ∀ i, (Z : Set Xreg.toScheme) ∩ (T i : Set Xreg.toScheme) = ∅ →
           topologicalKrullDim ↥((W : Set Xreg.toScheme) ∩ (T i : Set Xreg.toScheme)) +
               (n : WithBot ℕ∞) ≤ (d : WithBot ℕ∞) + (d' : WithBot ℕ∞)) ∧
-        (∀ W ∈ S, ∀ i, ¬ AlgebraicGeometry.IntersectProperly Z (T i) →
+        (∀ W ∈ S, ∀ i, ¬ Stacks.AlgebraicGeometry.IntersectProperly Z (T i) →
           topologicalKrullDim ↥((W : Set Xreg.toScheme) ∩ (T i : Set Xreg.toScheme)) <
             topologicalKrullDim ↥((Z : Set Xreg.toScheme) ∩ (T i : Set Xreg.toScheme))) := by
-  set sX : X ⟶ Spec (.of k) := iX ≫ projectiveSpaceOfModuleToSpec k V with hsX
+  set sX : X ⟶ Spec (.of k) := iX ≫ Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V with hsX
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  have hreg : IsRegular Xreg.toScheme :=
-    isRegular_toScheme_of_subset_regularLocus Xreg hXreg.le
-  have hU : Set.range Xreg.ι.base ⊆ regularLocus X := by
+  have hreg : Stacks.AlgebraicGeometry.IsRegular Xreg.toScheme :=
+    Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isRegular_toScheme_of_subset_regularLocus Xreg hXreg.le
+  have hU : Set.range Xreg.ι.base ⊆ Stacks.AlgebraicGeometry.regularLocus X := by
     rw [Scheme.Opens.range_ι, hXreg]
   obtain ⟨C, S, m, hCX, hdisp, hsupp, hZS, hm, hWd, hle, hlt⟩ :=
-    exists_intersectProperly_cycleComap_torFormulaCycleIntersectionProduct_eq k V hV iX hdimX hd
+    Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_intersectProperly_cycleComap_torFormulaCycleIntersectionProduct_eq k V hV iX hdimX hd
       Xreg.ι hU Z hZd T (d' := fun _ => d') (fun _ => hd') hTd XC hXC
   refine ⟨C, S, m, hCX, hdisp, hsupp, hZS, hm, hWd, ?_, ?_, hlt⟩
   · intro W hW i hne
@@ -252,12 +252,12 @@ public theorem exists_intersectProperly_cycleComap_regularLocus_eq
       have h0AZP := Stacks.Intersection.add_topologicalKrullDim_le_add_topologicalKrullDim_inter k
         (Xreg.ι ≫ sX) hreg Z (T i) hne
       rw [hZd, hTd i, hdimU] at h0AZP
-      exact le_of_add_natCast_le_natCast_add (h.trans h0AZP)
+      exact Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.le_of_add_natCast_le_natCast_add (h.trans h0AZP)
   · intro W hW i hempty
     rcases hle W hW i with h | h
     · have hbot : topologicalKrullDim ↥((Z : Set Xreg.toScheme) ∩ (T i : Set Xreg.toScheme)) =
           ⊥ := by
-        rw [topologicalKrullDim_eq_bot_iff_isEmpty, hempty]
+        rw [Stacks.topologicalKrullDim_eq_bot_iff_isEmpty, hempty]
         exact Set.isEmpty_coe_sort.mpr rfl
       rw [hbot, le_bot_iff] at h
       rw [h, WithBot.bot_add]

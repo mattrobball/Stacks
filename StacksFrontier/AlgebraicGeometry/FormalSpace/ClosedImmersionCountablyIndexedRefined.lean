@@ -25,23 +25,25 @@ and `g` identifies `A ⧸ ker g` with `C` topologically.
 * [Stacks Project, Tag 0AQI](https://stacks.math.columbia.edu/tag/0AQI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section CountablyIndexed
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end CountablyIndexed
 
 section Correspondence
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] sheaf_hasColimits
 
@@ -49,7 +51,7 @@ end Correspondence
 
 section Quotient
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
 
@@ -81,3 +83,4 @@ end Quotient
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

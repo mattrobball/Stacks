@@ -30,6 +30,7 @@ product of the determinants of multiplication by `x` on the localizations `T_ùî
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace FiniteLengthEndomorphism
@@ -201,3 +202,4 @@ theorem det_lsmul_eq_of_algEquiv_quotient {S : Type v} {C : Type w} [CommRing S]
   rw [det_lsmul_eq_of_algEquiv e s hS hU, h, lsmul_quotient_restrictScalars]
 
 end FiniteLengthEndomorphism
+end Stacks

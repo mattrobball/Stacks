@@ -81,7 +81,7 @@ carries a hypothesis that the tag does not have.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace Set
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -98,7 +98,7 @@ distinct members meet in the empty open, where a sheaf has at most one section.
 This is the `Pairwise`-disjoint companion of `Stacks.SheafOfModules.exists_sections_eval_eq`,
 which glues two sections over a two-open cover at the price of their agreeing on the overlap. -/
 theorem exists_sections_eval_eq_of_pairwise_disjoint {ι : Type*} (U : ι → Opens X.carrier)
-    (hcover : IsOpenCover U) (hdisj : Pairwise (Function.onFun Disjoint U))
+    (hcover : IsOpenCover U) (hdisj : _root_.Pairwise (Function.onFun Disjoint U))
     (a : ∀ i, L.val.obj (op (U i))) :
     ∃ s : L.val.sections, ∀ i, s.eval (op (U i)) = a i := by
   classical
@@ -142,7 +142,7 @@ theorem nonempty_iso_unit_of_discreteTopology (Z : Scheme.{u}) [DiscreteTopology
     fun z => ⟨{z}, isOpen_discrete _⟩ with hU
   have hUW : ∀ z, U z ≤ W z := fun z y (hy : y = z) => hy ▸ hzW z
   have hcover : IsOpenCover U := le_antisymm le_top fun x _ => Opens.mem_iSup.mpr ⟨x, rfl⟩
-  have hdisj : Pairwise (Function.onFun Disjoint U) := by
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint U) := by
     intro z z' h
     simp only [Function.onFun]
     refine disjoint_iff.mpr ?_

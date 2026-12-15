@@ -80,9 +80,9 @@ public theorem topologicalKrullDim_fiber_le_of_forall (f : X ⟶ Y) (y : Y) (d :
     (h : ∀ x : X, f x = y →
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞)) :
     topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞) := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z => ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   have hxy : f (f.fiberι y z) = y := by
     have h' := congrArg (fun q : f.fiber y ⟶ Y ↦ q z) (f.fiber_fac y)
     simpa [Scheme.Hom.comp_apply] using h'

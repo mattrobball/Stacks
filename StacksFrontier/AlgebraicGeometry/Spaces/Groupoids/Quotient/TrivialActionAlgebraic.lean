@@ -61,22 +61,24 @@ Stacks 06FI. That proof is `AlgebraicGeometry.Stack.isAlgebraicStack_quotientSta
 * [Stacks Project, Tag 06PL](https://stacks.math.columbia.edu/tag/06PL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- Conjugating a morphism of presheaves by the transports attached to equalities of its source
 and of its target does not change whether a property of scheme morphisms holds on every
 commuting square of étale charts of it. -/
-private theorem holdsOnEveryEtaleChart_eqToHom_conj_iff (P : MorphismProperty Scheme.{u})
+private theorem holdsOnEveryEtaleChart_eqToHom_conj_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F F' Y Y' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ Y) (h₁ : F' = F) (h₂ : Y = Y') :
     Space.HoldsOnEveryEtaleChart C S hS P (eqToHom h₁ ≫ f ≫ eqToHom h₂) ↔
       Space.HoldsOnEveryEtaleChart C S hS P f := by
@@ -92,7 +94,7 @@ theorem holdsOnEveryEtaleChart_trivialActionGroupoid_iff
     (B : AlgebraicSpaces C S hS) (G : Over B.obj) [GrpObj G]
     (hG : IsAlgebraicSpace C S hS G.left)
     (A : Space.ActionGroupoidConstruction B G (𝟙_ (Over B.obj)) hG B.property)
-    (P : MorphismProperty Scheme.{u}) (m : A.groupoid.arrows ⟶ A.groupoid.objects)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (m : A.groupoid.arrows ⟶ A.groupoid.objects)
     (hm : m ≫ A.groupoid.objectsToBase = A.groupoid.arrowsToBase) :
     Space.HoldsOnEveryEtaleChart C S hS P m.hom ↔
       Space.HoldsOnEveryEtaleChart C S hS P G.hom := by
@@ -152,3 +154,4 @@ theorem isAlgebraicStack_quotientStack_trivialAction
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

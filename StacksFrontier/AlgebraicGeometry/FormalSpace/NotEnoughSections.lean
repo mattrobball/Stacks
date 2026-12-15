@@ -45,9 +45,10 @@ vanishes either at every point or at none, and no regular function separates any
 * [Stacks Project, Tag 0AIC](https://stacks.math.columbia.edu/tag/0AIC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -103,14 +104,14 @@ private theorem isField_sections_of_presentations (X : FppfSheaf B S hS)
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (hfield : IsField (sectionDiagram B S hS D₀ ⋙ forget CommRingCat.{u}).sections)
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     IsField (sectionDiagram B S hS D₁ ⋙ forget CommRingCat.{u}).sections :=
   MulEquiv.isField hfield
     (sectionsRingEquivOfPresentations B S hS X I₀ D₀ hD₀ e₀ I₁ D₁ hD₁ e₁).symm.toMulEquiv
@@ -126,7 +127,7 @@ theorem not_hasSomeSurjectivePresentation_of_isField_of_infinite (X : FppfSheaf 
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (hfield : IsField (sectionDiagram B S hS D₀ ⋙ forget CommRingCat.{u}).sections)
     (i₀ : I₀) [Infinite ((BigAffineFppf.toScheme B S hS).obj (D₀.obj i₀))] :
     ¬ HasSomeSurjectivePresentation B S hS X := by
@@ -138,7 +139,7 @@ theorem not_hasSomeSurjectivePresentation_of_isField_of_infinite (X : FppfSheaf 
   have hfield₁ := isField_sections_of_presentations B S hS X I₀ D₀ hD₀ e₀ hfield I₁ D₁ hD₁ e₁
   obtain ⟨k, g, hg⟩ := exists_factor_to_affine_stage B S hS X I₁ D₁ hD₁ e₁ (D₀.obj i₀)
     (colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i₀ ≫ e₀.inv)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i₀ ≫ e₀.inv)
   have hthick : Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map g) :=
     isThickening_of_factor_stage B S hS X I₀ D₀ hD₀ e₀ I₁ D₁ hD₁ e₁ i₀ k g hg
   have : Infinite ((BigAffineFppf.toScheme B S hS).obj (D₁.obj k)) :=
@@ -165,16 +166,16 @@ noncomputable def pointsULiftEquivStage (X : FppfSheaf B S hS)
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (e : colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
     Space.pointsULift.{u + 1} B S hS X.obj ≃ (BigAffineFppf.toScheme B S hS).obj (D.obj i) :=
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda JT
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda JT
   let T₀ : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (D.obj i)
   let Tred : BigFppfOver B S hS := siteReduction B S hS T₀
   let ε : F ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
         (sheafToPresheaf JT (Type (u + 1))) ≪≫ JT.uliftYonedaCompSheafToPresheaf
   let α : (uliftYoneda.{u + 1}).obj Tred ≅ (F.obj Tred).obj := (ε.app Tred).symm
   let eα : Space.pointsULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj Tred) ≃
@@ -215,7 +216,7 @@ theorem exists_isAffineFormalAlgebraicSpace_not_enough_sections :
         (∀ ⦃i j : I⦄ (f : i ⟶ j),
           Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f))) →
         Nonempty (X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) →
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) →
         IsField (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections ∧
         (∀ i : I, Infinite ((BigAffineFppf.toScheme B S hS).obj (D.obj i))) ∧
         ∀ (f : (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections) (i : I)
@@ -224,8 +225,8 @@ theorem exists_isAffineFormalAlgebraicSpace_not_enough_sections :
             y ∈ ((BigAffineFppf.toScheme B S hS).obj (D.obj i)).basicOpen (f.val (op i))) ∧
       Infinite (Space.pointsULift.{u + 1} B S hS X.obj) ∧
       ∃ (T : BigFppfOver B S hS)
-        (ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
-        IsReduction B S hS X ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T) ι ∧
+        (ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
+        IsReduction B S hS X ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T) ι ∧
         Infinite ((BigFppfOver.toScheme B S hS).obj T) := by
   classical
   obtain ⟨B, S, hS, X, hAff, I₀, pre₀, hne₀, hdir₀, D₀, hD₀, ⟨e₀⟩, hfield, i₀, hinf⟩ :=
@@ -240,7 +241,7 @@ theorem exists_isAffineFormalAlgebraicSpace_not_enough_sections :
       (∀ ⦃i j : I⦄ (f : i ⟶ j),
         Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f))) →
       Nonempty (X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) →
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) →
       IsField (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections := by
     rintro I _ _ _ D hD ⟨e⟩
     exact isField_sections_of_presentations B S hS X I₀ D₀ hD₀ e₀ hfield I D hD e
@@ -263,3 +264,4 @@ theorem exists_isAffineFormalAlgebraicSpace_not_enough_sections :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

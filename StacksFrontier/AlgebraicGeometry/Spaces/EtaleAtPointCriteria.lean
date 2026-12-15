@@ -70,22 +70,24 @@ pointwise reading of unramifiedness of the base change is condition (2) of Stack
 * [Stacks Project, Tag 05W2](https://stacks.math.columbia.edu/tag/05W2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two properties of morphisms of schemes which are étale local on the source and target hold
 together on a representative of a morphism of germs as soon as each holds on one: restrict a
 representative carrying the first to a common open neighbourhood on which it agrees with a
 representative carrying the second. -/
 private theorem MorphismOfGerms.hasRepresentativeWithProperty_inf
-    (P Q : MorphismProperty Scheme.{u})
-    (hP : _root_.AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P)
-    (hQ : _root_.AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget Q)
+    (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P)
+    (hQ : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget Q)
     {X Y : GermOfScheme.{u}} (f : MorphismOfGerms X Y)
     (hp : MorphismOfGerms.HasRepresentativeWithProperty P f)
     (hq : MorphismOfGerms.HasRepresentativeWithProperty Q f) :
@@ -99,7 +101,7 @@ private theorem MorphismOfGerms.hasRepresentativeWithProperty_inf
       hom := X.scheme.homOfLE hWp ≫ p.hom
       map_point := by
         change p.hom (X.scheme.homOfLE hWp ⟨X.point, hxW⟩) = Y.point
-        rw [Scheme.homOfLE_apply']
+        rw [AlgebraicGeometry.Scheme.homOfLE_apply']
         exact p.map_point }
   refine ⟨r, ?_, ?_, ?_⟩
   · exact (MorphismOfGerms.mk_eq_mk_iff.mpr ⟨W, hxW, le_rfl, hWp, by simp [r]⟩).trans hp
@@ -110,7 +112,7 @@ private theorem MorphismOfGerms.hasRepresentativeWithProperty_inf
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section EtaleAtPoint
 
@@ -120,7 +122,7 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 every étale chart at a point as soon as it holds on every étale chart of an open subspace through
 the point. -/
 private theorem holdsOnEveryEtaleChartAtPoint_of_exists_open
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (x : points B S hS X)
     (h : ∃ U : Subfunctor X, IsOpenSubspace B S hS U ∧
@@ -142,21 +144,21 @@ theorem isEtaleAt_of_isSmoothAt_of_isUnramifiedAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (x : points B S hS X) (hsm : IsSmoothAt B S hS f x) (hur : IsUnramifiedAt B S hS f x) :
     IsEtaleAt B S hS f x := by
-  have hsm' := holdsOnEveryEtaleChartAtPoint_of_exists_open B S hS (@Smooth.{u})
+  have hsm' := holdsOnEveryEtaleChartAtPoint_of_exists_open B S hS (@AlgebraicGeometry.Smooth.{u})
     Smooth.isEtaleLocalOnSourceAndTarget hX hY f x hsm
   have hur' := holdsOnEveryEtaleChartAtPoint_of_exists_open B S hS (@Unramified.{u})
     Unramified.isEtaleLocalOnSourceAndTarget hX hY f x hur
   have he : HoldsOnEveryEtaleChartAtPoint B S hS
-      (MorphismOfGerms.HasRepresentativeWithProperty (@Etale.{u})) f x := by
+      (MorphismOfGerms.HasRepresentativeWithProperty (@AlgebraicGeometry.Etale.{u})) f x := by
     intro c
     obtain ⟨r, hr, hs, hu⟩ := MorphismOfGerms.hasRepresentativeWithProperty_inf
-      (@Smooth.{u}) (@Unramified.{u}) Smooth.isEtaleLocalOnSourceAndTarget
+      (@AlgebraicGeometry.Smooth.{u}) (@Unramified.{u}) Smooth.isEtaleLocalOnSourceAndTarget
       Unramified.isEtaleLocalOnSourceAndTarget _ (hsm' c) (hur' c)
     refine ⟨r, hr, (etale_iff_forall_etaleAt r.hom).mpr fun y => ?_⟩
     exact (etaleAt_iff_smoothAt_and_unramifiedAt r.hom y).mpr
-      ⟨⟨⊤, trivial, @instSmoothResLE _ _ r.hom ⊤ ⊤ le_top hs⟩, hu.unramifiedAt y⟩
+      ⟨⟨⊤, trivial, @AlgebraicGeometry.instSmoothResLE _ _ r.hom ⊤ ⊤ le_top hs⟩, hu.unramifiedAt y⟩
   obtain ⟨U, hU, ⟨y, hy⟩, heU⟩ :=
-    (holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS (@Etale.{u})
+    (holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS (@AlgebraicGeometry.Etale.{u})
       etale_isEtaleLocalOnSourceAndTarget hX hY f x).mp he
   exact ⟨U, hU, y, hy, (isEtale_iff_holdsOnEveryEtaleChart B S hS hU.1 hY _).mpr heU⟩
 
@@ -233,3 +235,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

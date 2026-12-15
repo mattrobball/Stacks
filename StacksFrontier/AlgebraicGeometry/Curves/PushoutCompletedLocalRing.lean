@@ -67,9 +67,10 @@ statement does.
 * [Stacks Project, Tag 0E27](https://stacks.math.columbia.edu/tag/0E27)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
@@ -1338,3 +1339,4 @@ public theorem exists_curvePushoutCompletedLocalRing_isPullback
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,7 +68,7 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -76,10 +76,10 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
   (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
   (A' : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-  [hA : A.IsWeakSerreClass] [hA' : A'.IsWeakSerreClass]
+  [hA : (CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [hA' : (CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (B : Set X.C)
   (basisCover : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{u} U,
     𝒰.sieve₀ ∈ X.J U ∧ ∀ i, 𝒰.X i ∈ B)

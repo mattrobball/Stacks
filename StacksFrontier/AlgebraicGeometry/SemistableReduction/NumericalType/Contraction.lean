@@ -40,7 +40,9 @@ so that the result is again a numerical type of the same genus.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The last component index of a numerical type. -/
 public def lastIndex (T : NumericalType) : Fin T.componentCount :=
@@ -994,3 +996,4 @@ public theorem IsContractionUpToWeight.isContraction {T T' : NumericalType}
   genus_eq := hT.genus_eq h
 
 end AlgebraicGeometry.NumericalType
+end Stacks

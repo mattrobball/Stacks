@@ -37,14 +37,14 @@ degreewise.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.ClosedEmbeddingProjectionFormulaComplexes (derivedPushforwardQIso)
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.DeRhamSmooth
 

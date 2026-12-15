@@ -72,16 +72,17 @@ as the descended modules they are by definition.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
 open Stacks.AlgebraicGeometry (Tag07ZGTwist.twistAlgebra GluedTwistAlgebra.twistDataOfGradedAlgebra)
 open Stacks.AlgebraicGeometry.GradedAlgebraPullbackComp
 open Stacks.AlgebraicGeometry.RelativeProjTwists (SchemeGradedAlgebra)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u m
 
@@ -165,9 +166,9 @@ uncurried bifunctor. -/
 theorem sheafTensor_whisker_eq_uncurry_map {W : Scheme.{u}} {A A' B B' : W.Modules}
     (a : A ⟶ A') (b : B ⟶ B') :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        W.zariskiRingedSite.toRingedTopos.O).map a).app B ≫
+        (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).map a).app B ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        W.zariskiRingedSite.toRingedTopos.O).obj A').map b =
+        (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).obj A').map b =
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
       ((a, b) : (_, _) ⟶ (_, _)) :=
@@ -658,3 +659,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

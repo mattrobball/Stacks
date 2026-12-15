@@ -66,7 +66,7 @@ attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPl
   Stacks.DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 variable {k : Type u} [Field k] {V : Scheme.{u}} (g : V ⟶ Spec (.of k))
-  (jc : CompactificationOf (Over.mk g)) (N : ℕ) (D₀ : EtaleModules.{u, 0} (ZMod N) V) (n : ℕ)
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk g)) (N : ℕ) (D₀ : EtaleModules.{u, 0} (ZMod N) V) (n : ℕ)
 
 /-- The comparison `Rj_!(D₀[0]) ⟶ (j_! D₀)[0][0]` through which `lowerShriekTrace` is defined is an
 isomorphism. -/
@@ -84,7 +84,7 @@ def lowerShriekTraceEquiv :
         (op ((DerivedCategory.Plus.singleFunctor _ 0).obj
           (ExtensionTorsor.unitSheaf (X := Spec (.of k)) N)))).obj
       (((DerivedCategory.Plus.singleFunctor _ 0).obj D₀)⟦(n : ℤ)⟧) ≃+
-    Ext (ExtensionTorsor.unitSheaf (X := jc.space) N)
+    Abelian.Ext (ExtensionTorsor.unitSheaf (X := jc.space) N)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion).obj D₀) n :=
   haveI := isIso_degreeZeroTheta_extensionByZero g jc N D₀
   haveI := HomologicalDuality.isIso_transferHom
@@ -106,7 +106,7 @@ def lowerShriekTraceEquiv :
 
 /-- **`lowerShriekTrace` is the trace read through `lowerShriekTraceEquiv`.** -/
 theorem lowerShriekTrace_eq_comp
-    (t : Ext (ExtensionTorsor.unitSheaf (X := jc.space) N)
+    (t : Abelian.Ext (ExtensionTorsor.unitSheaf (X := jc.space) N)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion).obj D₀) n →+ ZMod N) :
     lowerShriekTrace g jc N D₀ n t = t.comp (lowerShriekTraceEquiv g jc N D₀ n).toAddMonoidHom := by
   ext x
@@ -127,7 +127,7 @@ theorem lowerShriekTrace_comp_symm
 
 /-- **`H_V(D₀[0][n])` vanishes when `H^n_c(V, D₀) = Ext^n_X̄(Λ, j_! D₀)` does.** -/
 theorem subsingleton_lowerShriek_shift
-    (h : Subsingleton (Ext (ExtensionTorsor.unitSheaf (X := jc.space) N)
+    (h : Subsingleton (Abelian.Ext (ExtensionTorsor.unitSheaf (X := jc.space) N)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion).obj D₀) n)) :
     Subsingleton ((derivedLowerShriek.{u, 0} g jc (ZMod N) ⋙ preadditiveCoyoneda.obj
         (op ((DerivedCategory.Plus.singleFunctor _ 0).obj

@@ -8,6 +8,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Topology.Algebra.Module
 public import StacksFrontier.Topology.Algebra.Ring
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -165,3 +166,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

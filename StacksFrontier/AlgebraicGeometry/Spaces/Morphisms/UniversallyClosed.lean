@@ -200,17 +200,19 @@ statement nor the proof needs `X` to be an algebraic space, because
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, stated once: instance search for them
@@ -258,14 +260,14 @@ private theorem isClosedMorphism_pullback_fst_of_isOpenMap_cover
     {I : Type*} {D : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Z ⟶ Y)
     (a : ∀ i, D i ⟶ Z) (ha : ∀ i, IsOpenMap (pointsMap B S hS (D i) (a i)))
     (hcover : ∀ z, ∃ i w, pointsMap B S hS (D i) (a i) w = z)
-    (hr : ∀ i, IsClosedMap (pointsMap B S hS (pullback (a i) (pullback.fst g f))
+    (hr : ∀ i, IsClosedMap (pointsMap B S hS (Limits.pullback (a i) (pullback.fst g f))
       (pullback.fst (a i) (pullback.fst g f)))) :
     IsClosedMorphism B S hS (pullback.fst g f) :=
   isClosedMap_of_isOpenMap_family_cartesian
-    (pointsMap B S hS (pullback g f) (pullback.fst g f))
-    (fun i ↦ pointsMap B S hS (pullback (a i) (pullback.fst g f))
+    (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f))
+    (fun i ↦ pointsMap B S hS (Limits.pullback (a i) (pullback.fst g f))
       (pullback.snd (a i) (pullback.fst g f)))
-    (fun i ↦ pointsMap B S hS (pullback (a i) (pullback.fst g f))
+    (fun i ↦ pointsMap B S hS (Limits.pullback (a i) (pullback.fst g f))
       (pullback.fst (a i) (pullback.fst g f)))
     (fun i ↦ pointsMap B S hS (D i) (a i))
     (fun _ d ↦ pointsMap_apply_comm B S hS pullback.condition.symm d)
@@ -314,7 +316,7 @@ has the open inclusion as its underlying morphism of schemes. -/
 theorem presheaf_etale_yonedaMap_openSiteObjectHom (T : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map (openSiteObjectHom B S hS T W)) := by
   have hmul := isMultiplicative_presheaf_etale B S hS
@@ -331,7 +333,7 @@ theorem presheaf_etale_yonedaMap_openSiteObjectHom (T : BigFppfOver B S hS)
 closed, then the same holds for every object of the site. -/
 theorem isClosedMorphism_pullback_fst_of_affine (f : X ⟶ Y)
     (h : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
         IsClosedMorphism B S hS (pullback.fst g f))
     (T : BigFppfOver B S hS) (φ : yoneda.obj T ⟶ Y) :
     IsClosedMorphism B S hS (pullback.fst φ f) := by
@@ -357,13 +359,13 @@ theorem universallyClosed_of_etale_atlas (hY : IsAlgebraicSpace B S hS Y) (f : X
     (h : UniversallyClosed B S hS (pullback.fst φ f)) :
     UniversallyClosed B S hS f := by
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   intro Z hZ g
-  have hD : IsAlgebraicSpace B S hS (pullback g φ) :=
+  have hD : IsAlgebraicSpace B S hS (Limits.pullback g φ) :=
     isAlgebraicSpace_pullback B S hS g φ hZ (isAlgebraicSpace_yoneda B S hS V) hY
-  have hesurj : Function.Surjective (pointsMap B S hS (pullback g φ) (pullback.fst g φ)) := by
+  have hesurj : Function.Surjective (pointsMap B S hS (Limits.pullback g φ) (pullback.fst g φ)) := by
     intro z
     obtain ⟨v, hv⟩ := hφsurj (pointsMap B S hS Z g z)
     obtain ⟨d, hd, -⟩ := exists_points_of_isPullback B S hS
@@ -378,7 +380,7 @@ theorem universallyClosed_of_etale_atlas (hY : IsAlgebraicSpace B S hS Y) (f : X
     (fun z ↦ ⟨⟨⟩, hesurj z⟩)
     (fun _ ↦ isClosedMorphism_pullback_fst_of_comm B S hS f g φ (pullback.fst g φ)
       (pullback.snd g φ) pullback.condition
-      (h (pullback g φ) hD (pullback.snd g φ)))
+      (h (Limits.pullback g φ) hD (pullback.snd g φ)))
 
 /-! ### The Zariski-local test -/
 
@@ -389,12 +391,12 @@ theorem universallyClosed_of_isZariskiCover (hY : IsAlgebraicSpace B S hS Y) (f 
     (h : ∀ i, UniversallyClosed B S hS (pullback.fst (U i).ι f)) :
     UniversallyClosed B S hS f := by
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hcoverY := (isZariskiCover_iff_iUnion_points B S hS Y hY I U hU.1).mp hU
   intro Z hZ g
-  have hZi (i : I) : IsAlgebraicSpace B S hS (pullback g (U i).ι) :=
+  have hZi (i : I) : IsAlgebraicSpace B S hS (Limits.pullback g (U i).ι) :=
     isAlgebraicSpace_pullback B S hS g (U i).ι hZ (hU.1 i).1 hY
   have hietale (i : I) : IsEtale B S hS (pullback.fst g (U i).ι) :=
     isEtale_of_presheaf_etale B S hS (presheaf_etale_of_isOpenImmersion B S hS
@@ -406,7 +408,7 @@ theorem universallyClosed_of_isZariskiCover (hY : IsAlgebraicSpace B S hS Y) (f 
     (fun z ↦ ?_)
     (fun i ↦ isClosedMorphism_pullback_fst_of_comm B S hS f g (U i).ι
       (pullback.fst g (U i).ι) (pullback.snd g (U i).ι) pullback.condition
-      (h i (pullback g (U i).ι) (hZi i) (pullback.snd g (U i).ι)))
+      (h i (Limits.pullback g (U i).ι) (hZi i) (pullback.snd g (U i).ι)))
   obtain ⟨i, y, hy⟩ := Set.mem_iUnion.1 (hcoverY ▸ Set.mem_univ (pointsMap B S hS Z g z))
   obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS
     (IsPullback.of_hasPullback g (U i).ι) z y hy.symm
@@ -430,7 +432,7 @@ theorem universallyClosed_tfae (_hX : IsAlgebraicSpace B S hS X)
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
           IsClosedMorphism B S hS (pullback.fst g f),
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
             IsClosedMorphism B S hS (pullback.fst g f),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
           IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -470,7 +472,7 @@ theorem universallyClosed_tfae (_hX : IsAlgebraicSpace B S hS X)
 
 section QuasiCompact
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- **The point-set heart of Stacks 04XW.** Let `P` be a topological space covered by
 quasi-compact open subsets `C i` indexed by a type `ι`, let `T = Spec K[a_i; i ∈ ι]` be affine
@@ -483,15 +485,15 @@ scheme over `Spec K` and `Q` is its fibre product with `T`, with that fibre prod
 the abstract hypothesis on `Q`. -/
 private theorem compactSpace_of_isClosedMap_specMvPolynomial {K : Type u} [Field K]
     {ι : Type u} {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q] (π : Q → P)
-    (τ : Q → ↥(Spec (CommRingCat.of (MvPolynomial ι K)))) (hπ : Continuous π)
+    (τ : Q → ↥(AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial ι K)))) (hπ : Continuous π)
     (hτ : Continuous τ) (hclosed : IsClosedMap τ)
-    (hsurj : ∀ (x : P) (t : ↥(Spec (CommRingCat.of (MvPolynomial ι K)))),
+    (hsurj : ∀ (x : P) (t : ↥(AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial ι K)))),
       ∃ w, π w = x ∧ τ w = t)
     (C : ι → Set P) (hCopen : ∀ i, IsOpen (C i)) (hCcompact : ∀ i, IsCompact (C i))
     (hCcover : ∀ x, ∃ i, x ∈ C i) :
     CompactSpace P := by
   classical
-  let T : Scheme := Spec (CommRingCat.of (MvPolynomial ι K))
+  let T : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial ι K))
   let Ti (i : ι) : T.Opens := PrimeSpectrum.basicOpen (MvPolynomial.X i)
   let W : Set Q := (⋃ i, τ ⁻¹' (Ti i) ∩ π ⁻¹' C i)ᶜ
   have hWclosed : IsClosed W := by
@@ -499,7 +501,7 @@ private theorem compactSpace_of_isClosedMap_specMvPolynomial {K : Type u} [Field
     exact isOpen_iUnion fun i ↦ ((Ti i).is_open'.preimage hτ).inter ((hCopen i).preimage hπ)
   let Wc : T.Opens := ⟨(τ '' W)ᶜ, (hclosed _ hWclosed).isOpen_compl⟩
   let ψ : MvPolynomial ι K →ₐ[K] K := MvPolynomial.aeval fun _ ↦ 1
-  let t : T := Spec.map (CommRingCat.ofHom ψ.toRingHom) default
+  let t : T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) default
   have ht (i : ι) : t ∈ Ti i := show ψ (.X i) ≠ 0 by simp [ψ]
   have htWc : t ∈ Wc := by
     rintro ⟨w, hw, hwt⟩
@@ -510,7 +512,7 @@ private theorem compactSpace_of_isClosedMap_specMvPolynomial {K : Type u} [Field
   let σ : Finset ι := MvPolynomial.vars g
   let φ : MvPolynomial ι K →+* MvPolynomial ι K :=
     (MvPolynomial.aeval fun i : ι ↦ if i ∈ σ then MvPolynomial.X i else 0).toRingHom
-  let t' : T := Spec.map (CommRingCat.ofHom φ) t
+  let t' : T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) t
   have ht'g : t' ∈ PrimeSpectrum.basicOpen g :=
     show φ g ∉ t.asIdeal from (show φ g = g from aeval_ite_mem_eq_self g subset_rfl).symm ▸ htg
   have h : t' ∉ τ '' W := hgle ht'g
@@ -534,7 +536,7 @@ private theorem compactSpace_of_isClosedMap_specMvPolynomial {K : Type u} [Field
 indexed by the affine opens of a scheme inside the site. -/
 private theorem exists_isOpen_isCompact_cover_points
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F) :
-    ∃ (X : Scheme.{u}) (_ : B.Contains X)
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains X)
       (C : X.directedAffineCover.I₀ → Set (points B S hS F)),
       (∀ i, IsOpen (C i)) ∧ (∀ i, IsCompact (C i)) ∧ ∀ x, ∃ i, x ∈ C i := by
   classical
@@ -550,7 +552,7 @@ private theorem exists_isOpen_isCompact_cover_points
   set ui : ∀ i, Ui i ⟶ U := fun i ↦ Over.homMk (chartArrow i)
   have hmapui (i : 𝒰.I₀) : G.map (ui i) = 𝒰.f i := B.inclusion.map_preimage _
   have hetale (i : 𝒰.I₀) : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) G).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G).presheaf
       (yoneda.map (ui i) ≫ a) :=
     etale_comp_of_scheme B S hS (ui i) a (by rw [hmapui]; infer_instance) haetale
   refine ⟨G.obj U, U.left.property,
@@ -560,8 +562,8 @@ private theorem exists_isOpen_isCompact_cover_points
     rw [← Set.image_univ]
     exact isOpenMap_pointsMap_of_etale B S hS hF (Ui i) _ (hetale i) _ isOpen_univ
   · change IsCompact (Set.range (pointsMap B S hS (yoneda.obj (Ui i)) (yoneda.map (ui i) ≫ a)))
-    have : IsAffine (G.obj (Ui i)) := i.property
-    have : CompactSpace (G.obj (Ui i)) := Scheme.compactSpace_of_isAffine _
+    have : AlgebraicGeometry.IsAffine (G.obj (Ui i)) := i.property
+    have : CompactSpace (G.obj (Ui i)) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
     have : CompactSpace (points B S hS (yoneda.obj (Ui i))) :=
       compactSpace_points_yoneda B S hS (Ui i)
     exact isCompact_range (continuous_pointsMap B S hS _)
@@ -576,7 +578,7 @@ private theorem exists_isOpen_isCompact_cover_points
 /-- **The key case of Stacks 04XW.** An algebraic space over `S` which is universally closed
 over the spectrum of a field of the site has quasi-compact point space. -/
 private theorem compactSpace_points_of_universallyClosed_specField {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ S)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (f : F ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS) : BigFppfOver B S hS))
     (hf : UniversallyClosed B S hS f) :
@@ -584,7 +586,7 @@ private theorem compactSpace_points_of_universallyClosed_specField {K : Type u} 
   classical
   have hsubScheme : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS) : BigFppfOver B S hS)) :=
-    inferInstanceAs (Subsingleton ↥(Spec (CommRingCat.of K)))
+    inferInstanceAs (Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of K)))
   have hsub : Subsingleton (points B S hS
       (yoneda.obj (Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS) : BigFppfOver B S hS))) :=
     ⟨fun x y ↦ (schemePointsHomeomorph B S hS _).injective (Subsingleton.elim _ _)⟩
@@ -592,16 +594,16 @@ private theorem compactSpace_points_of_universallyClosed_specField {K : Type u} 
   obtain ⟨T, qT, ⟨eT⟩⟩ : ∃ (T : BigFppfOver B S hS)
       (_ : T ⟶ (Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS) : BigFppfOver B S hS)),
       Nonempty (points B S hS (yoneda.obj T) ≃ₜ
-        ↥(Spec (CommRingCat.of (MvPolynomial X.directedAffineCover.I₀ K)))) := by
+        ↥(AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial X.directedAffineCover.I₀ K)))) := by
     refine ⟨Over.mk (B.inclusion.preimage
       (show B.inclusion.obj (B.obj (affineCoverPolynomial_size_lt B hX K hK)) ⟶
           B.inclusion.obj (B.obj hK) from
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MvPolynomial.C : K →+* MvPolynomial X.directedAffineCover.I₀ K))) ≫
       (⟨b⟩ : B.obj hK ⟶ B.obj hS)), Over.homMk _ rfl, ⟨schemePointsHomeomorph B S hS _⟩⟩
   refine compactSpace_of_isClosedMap_specMvPolynomial
-    (pointsMap B S hS (pullback (yoneda.map qT) f) (pullback.snd (yoneda.map qT) f))
-    (fun w ↦ eT (pointsMap B S hS (pullback (yoneda.map qT) f)
+    (pointsMap B S hS (Limits.pullback (yoneda.map qT) f) (pullback.snd (yoneda.map qT) f))
+    (fun w ↦ eT (pointsMap B S hS (Limits.pullback (yoneda.map qT) f)
       (pullback.fst (yoneda.map qT) f) w))
     (continuous_pointsMap B S hS _)
     (eT.continuous.comp (continuous_pointsMap B S hS _))
@@ -625,7 +627,7 @@ theorem compactSpace_points_of_universallyClosed
     change IsCompact (pointsMap B S hS F f ⁻¹' {q.class B S hS G})
     have hsubScheme : Subsingleton ((BigFppfOver.toScheme B S hS).obj
         (FieldValuedPoint.siteObject B S hS G q)) :=
-      inferInstanceAs (Subsingleton ↥(Spec (CommRingCat.of q.carrier)))
+      inferInstanceAs (Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
     have hsub : Subsingleton
         (points B S hS (yoneda.obj (FieldValuedPoint.siteObject B S hS G q))) :=
       ⟨fun x y ↦ (schemePointsHomeomorph B S hS _).injective (Subsingleton.elim _ _)⟩
@@ -635,14 +637,14 @@ theorem compactSpace_points_of_universallyClosed
       rw [Subsingleton.elim z
         ((FieldValuedPoint.tautologicalPoint B S hS G q).class B S hS _)]
       exact pointsMap_fieldMorphism_tautologicalPoint B S hS G q
-    have : CompactSpace (points B S hS (pullback (fieldMorphism B S hS G q) f)) :=
+    have : CompactSpace (points B S hS (Limits.pullback (fieldMorphism B S hS G q) f)) :=
       compactSpace_points_of_universallyClosed_specField B S hS q.contained q.toBase
         (isAlgebraicSpace_pullback B S hS (fieldMorphism B S hS G q) f
           (isAlgebraicSpace_yoneda B S hS _) hF hG)
         (pullback.fst (fieldMorphism B S hS G q) f)
         (universallyClosed_pullback B S hS f (fieldMorphism B S hS G q) hf)
     have hrange : pointsMap B S hS F f ⁻¹' {q.class B S hS G} =
-        Set.range (pointsMap B S hS (pullback (fieldMorphism B S hS G q) f)
+        Set.range (pointsMap B S hS (Limits.pullback (fieldMorphism B S hS G q) f)
           (pullback.snd (fieldMorphism B S hS G q) f)) := by
       refine Set.eq_of_subset_of_subset (fun x hx ↦ ?_) (fun x hx ↦ ?_)
       · obtain ⟨w, -, hw⟩ := exists_points_of_isPullback B S hS
@@ -672,7 +674,7 @@ theorem isQuasiCompact_of_universallyClosed
     IsQuasiCompact B S hS f := by
   refine ((isQuasiCompact_tfae B S hS hF hG f).out 3 1).mp fun Z g hZ ↦ ?_
   have := hZ
-  have hbase : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hbase : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS Z) hF hG
   rw [isQuasiCompactSpace_iff_compactSpace_points B S hS _ hbase]
   exact compactSpace_points_of_universallyClosed B S hS hbase
@@ -697,9 +699,9 @@ theorem isSeparated_of_isSurjective_of_universallyClosed
     (hfsurj : IsSurjective B S hS f) (hfclosed : UniversallyClosed B S hS f)
     (hsep : IsSeparated B S hS (f ≫ g)) :
     IsSeparated B S hS g := by
-  have hXX : IsAlgebraicSpace B S hS (pullback (f ≫ g) (f ≫ g)) :=
+  have hXX : IsAlgebraicSpace B S hS (Limits.pullback (f ≫ g) (f ≫ g)) :=
     isAlgebraicSpace_pullback B S hS (f ≫ g) (f ≫ g) hX hX hT
-  have hYY : IsAlgebraicSpace B S hS (pullback g g) :=
+  have hYY : IsAlgebraicSpace B S hS (Limits.pullback g g) :=
     isAlgebraicSpace_pullback B S hS g g hY hY hT
   have hm : UniversallyClosed B S hS
       (pullback.map (f ≫ g) (f ≫ g) g g f f (𝟙 T) (by simp) (by simp)) :=
@@ -755,9 +757,9 @@ theorem isQuasiSeparated_of_isSurjective_of_universallyClosed
     (hfsurj : IsSurjective B S hS f) (hfclosed : UniversallyClosed B S hS f)
     (hqs : IsQuasiSeparated B S hS (f ≫ g)) :
     IsQuasiSeparated B S hS g := by
-  have hXX : IsAlgebraicSpace B S hS (pullback (f ≫ g) (f ≫ g)) :=
+  have hXX : IsAlgebraicSpace B S hS (Limits.pullback (f ≫ g) (f ≫ g)) :=
     isAlgebraicSpace_pullback B S hS (f ≫ g) (f ≫ g) hX hX hT
-  have hYY : IsAlgebraicSpace B S hS (pullback g g) :=
+  have hYY : IsAlgebraicSpace B S hS (Limits.pullback g g) :=
     isAlgebraicSpace_pullback B S hS g g hY hY hT
   have hm : IsQuasiCompact B S hS
       (pullback.map (f ≫ g) (f ≫ g) g g f f (𝟙 T) (by simp) (by simp)) :=
@@ -809,14 +811,14 @@ what this section supplies.
 
 section Relocalize
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
 
 /-- **Surjectivity survives a change of base scheme.** The map on points of the lower-shriek
 extension of a morphism along `k : S ⟶ S'` is the map on points of the morphism itself, read
 through the bijections of `AlgebraicGeometry.Space.relocalizedPointsEquiv`; it is therefore
 surjective as soon as the latter is. No algebraicity hypothesis is needed. -/
 theorem isSurjective_relocalize (f : X ⟶ Y) (hf : IsSurjective B S hS f) :
-    IsSurjective B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) := by
+    IsSurjective B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) := by
   intro y
   obtain ⟨y₀, rfl⟩ := relocalizedPointsMap_surjective B S S' hS hS' k Y y
   obtain ⟨x, rfl⟩ := hf y₀
@@ -827,7 +829,7 @@ theorem isSurjective_relocalize (f : X ⟶ Y) (hf : IsSurjective B S hS f) :
 fppf site of `S` is surjective exactly when its lower-shriek extension along `k : S ⟶ S'` is, the
 maps on points of the two being identified by `AlgebraicGeometry.Space.relocalizedPointsEquiv`. -/
 theorem isSurjective_relocalize_iff (f : X ⟶ Y) :
-    IsSurjective B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    IsSurjective B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       IsSurjective B S hS f := by
   refine ⟨fun h y => ?_, isSurjective_relocalize B S hS S' hS' k f⟩
   obtain ⟨x', hx'⟩ := h (relocalizedPointsMap B S S' hS hS' k Y y)
@@ -844,7 +846,7 @@ theorem pointTopology_eq_induced_relocalizedPointsMap
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     pointTopology B S hS F =
       TopologicalSpace.induced (relocalizedPointsMap B S S' hS hS' k F)
-        (pointTopology B S' hS' ((OverShriek.relocalizePresheafFunctor k).obj F)) :=
+        (pointTopology B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).obj F)) :=
   congrArg (fun T : PointTopologyFamily B S hS => T.topology F hF)
     (PointTopologyFamily.eq B S hS (pointTopologyFamily B S hS)
       (relocalizedPointTopologyFamily B S S' hS hS' k))
@@ -875,7 +877,7 @@ private theorem isClosedMap_of_topology_eq_induced {A C A' C' : Type*}
 morphism of algebraic spaces over `S` along `k : S ⟶ S'` is closed over `S'`. -/
 theorem isClosedMorphism_relocalize (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : IsClosedMorphism B S hS f) :
-    IsClosedMorphism B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) :=
+    IsClosedMorphism B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) :=
   isClosedMap_of_topology_eq_induced (relocalizedPointsMap B S S' hS hS' k X)
     (relocalizedPointsMap B S S' hS hS' k Y)
     (relocalizedPointsMap_surjective B S S' hS hS' k X)
@@ -889,13 +891,13 @@ universally closed morphism of algebraic spaces over `S` along `k : S ⟶ S'` is
 closed over `S'`. -/
 theorem universallyClosed_relocalize (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : UniversallyClosed B S hS f) :
-    UniversallyClosed B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) := by
-  set Λ := OverShriek.relocalizePresheafFunctor k with hΛdef
+    UniversallyClosed B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) := by
+  set Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor k with hΛdef
   refine universallyClosed_of_isClosedMorphism_yoneda B S' hS' (Λ.map f) ?_
   intro W a
   obtain ⟨U, e, b, rfl⟩ := exists_relocalized_yoneda_factorization B S S' hS hS' k Y W a
   have hUalg := isAlgebraicSpace_yoneda B S hS U
-  have hPalg : IsAlgebraicSpace B S hS (pullback b f) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback b f) :=
     isAlgebraicSpace_pullback B S hS b f hUalg hX hY
   have hclosed : IsClosedMorphism B S' hS' (Λ.map (pullback.fst b f)) :=
     isClosedMorphism_relocalize B S hS S' hS' k hPalg hUalg _ (hf _ hUalg b)
@@ -930,14 +932,14 @@ section Absolute
 /-- The terminal presheaf on the big fppf site of `T` is an algebraic space over `T`: it is
 isomorphic to the presheaf represented by the identity of `T`, which is an object of the
 site. -/
-theorem isAlgebraicSpace_terminal (T : Scheme.{u}) (hT : B.Contains T) :
+theorem isAlgebraicSpace_terminal (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) :
     IsAlgebraicSpace B T hT (⊤_ ((BigFppfOver B T hT)ᵒᵖ ⥤ Type u)) := by
   have hV : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hT)))) :=
     (Over.mkIdTerminal (X := B.obj hT)).isTerminalObj yoneda _
   exact isAlgebraicSpace_of_iso B T hT (hV.uniqueUpToIso terminalIsTerminal)
     (isAlgebraicSpace_yoneda B T hT (Over.mk (𝟙 (B.obj hT))))
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 05Z2, part (1).** Let `X ⟶ Y` be a surjective universally closed morphism of
 algebraic spaces over `S`. If `X` is quasi-separated, then so is `Y`.
@@ -953,12 +955,12 @@ theorem isAbsolutelyQuasiSeparated_of_isSurjective_of_universallyClosed
     (hfsurj : IsSurjective B S hS f) (hfclosed : UniversallyClosed B S hS f)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X) :
     IsAbsolutelyQuasiSeparated B S hS hZ Y :=
-  isQuasiSeparatedOver_of_isSurjective_of_universallyClosed B (⊤_ Scheme.{u}) hZ
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ ⟨terminal.from S⟩ X hX)
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ ⟨terminal.from S⟩ Y hY)
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) _
-    (isSurjective_relocalize B S hS (⊤_ Scheme.{u}) hZ ⟨terminal.from S⟩ f hfsurj)
-    (universallyClosed_relocalize B S hS (⊤_ Scheme.{u}) hZ ⟨terminal.from S⟩ hX hY f hfclosed)
+  isQuasiSeparatedOver_of_isSurjective_of_universallyClosed B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ ⟨terminal.from S⟩ X hX)
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ ⟨terminal.from S⟩ Y hY)
+    (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) _
+    (isSurjective_relocalize B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ⟨terminal.from S⟩ f hfsurj)
+    (universallyClosed_relocalize B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ⟨terminal.from S⟩ hX hY f hfclosed)
     hqs
 
 /-- **Stacks 05Z2, part (2).** Let `X ⟶ Y` be a surjective universally closed morphism of
@@ -975,12 +977,12 @@ theorem isAbsolutelySeparated_of_isSurjective_of_universallyClosed
     (hfsurj : IsSurjective B S hS f) (hfclosed : UniversallyClosed B S hS f)
     (hsep : IsAbsolutelySeparated B S hS hZ X) :
     IsAbsolutelySeparated B S hS hZ Y :=
-  isSeparatedOver_of_isSurjective_of_universallyClosed B (⊤_ Scheme.{u}) hZ
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ ⟨terminal.from S⟩ X hX)
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ ⟨terminal.from S⟩ Y hY)
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) _
-    (isSurjective_relocalize B S hS (⊤_ Scheme.{u}) hZ ⟨terminal.from S⟩ f hfsurj)
-    (universallyClosed_relocalize B S hS (⊤_ Scheme.{u}) hZ ⟨terminal.from S⟩ hX hY f hfclosed)
+  isSeparatedOver_of_isSurjective_of_universallyClosed B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ ⟨terminal.from S⟩ X hX)
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ ⟨terminal.from S⟩ Y hY)
+    (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) _
+    (isSurjective_relocalize B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ⟨terminal.from S⟩ f hfsurj)
+    (universallyClosed_relocalize B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ⟨terminal.from S⟩ hX hY f hfclosed)
     hsep
 
 end Absolute
@@ -1060,6 +1062,7 @@ end AlgebraicGeometry.Space
 /-! ### The strange universally closed morphism of Stacks 03IV -/
 
 namespace AlgebraicGeometry.AffineLineTranslation
+open scoped _root_.AlgebraicGeometry
 
 open AffineLineInvolution Stacks.Groupoids
 
@@ -1090,7 +1093,7 @@ private theorem eq_univ_of_isClosed_of_forall_int_translate_mem {K : Type u} [Fi
   rw [hzero g hg]
   exact x.asIdeal.zero_mem
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 attribute [local instance] Space.hasPullbacks_presheaf_universallyClosed
 attribute [local instance high] Space.hasPullback_presheaf_universallyClosed
@@ -1099,15 +1102,15 @@ attribute [local instance high] Space.hasPullback_presheaf_universallyClosed
 
 /-- The object of the big fppf site over `Spec k` given by the spectrum of a field `K` of the
 site, over the base along a prescribed morphism `Spec K ⟶ Spec k`. -/
-private noncomputable abbrev fieldObject {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
-    (b : Spec (.of K) ⟶ Spec (.of k)) : BigFppfOver B (Spec (.of k)) hS :=
+private noncomputable abbrev fieldObject {K : Type u} [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS :=
   Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS)
 
 /-- The tautological field-valued point of the presheaf represented by
 `AlgebraicGeometry.AffineLineTranslation.fieldObject`. -/
-private noncomputable abbrev fieldPoint {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
-    (b : Spec (.of K) ⟶ Spec (.of k)) :
-    Space.FieldValuedPoint B (Spec (.of k)) hS (yoneda.obj (fieldObject k B hS hK b)) where
+private noncomputable abbrev fieldPoint {K : Type u} [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) :
+    Space.FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj (fieldObject k B hS hK b)) where
   carrier := K
   contained := hK
   toBase := b
@@ -1117,42 +1120,42 @@ private noncomputable abbrev fieldPoint {K : Type u} [Field K] (hK : B.Contains 
 `Spec k` along a prescribed morphism `Spec K ⟶ Spec k`: it is the spectrum of `K[x]`, which
 satisfies the site's cutoff because `K[x]` is of finite type over `K`. -/
 private noncomputable def polynomialObject {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k)) :
-    BigFppfOver B (Spec (.of k)) hS :=
-  Over.mk (⟨Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b⟩ :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) :
+    BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS :=
+  Over.mk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b⟩ :
     B.obj (Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       K (Polynomial K) hK) ⟶ B.obj hS)
 
 /-- The structure morphism of the affine line over a field point of the site. -/
 private noncomputable def polynomialProjection {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k)) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) :
     polynomialObject k B hS hK b ⟶ fieldObject k B hS hK b :=
-  Over.homMk (⟨Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K))⟩)
+  Over.homMk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K))⟩)
 
 /-- Evaluating a polynomial at a scalar splits the inclusion of scalars. -/
 private theorem specMap_evalRingHom_comp_specMap_C {K : Type u} [CommRing K] (a : K) :
-    Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a)) ≫
-      Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) = 𝟙 (Spec (.of K)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) = 𝟙 (AlgebraicGeometry.Spec (.of K)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     show (Polynomial.evalRingHom a).comp Polynomial.C = RingHom.id K by ext x; simp]
-  exact Spec.map_id _
+  exact AlgebraicGeometry.Spec.map_id _
 
 /-- The `K`-point of the affine line over a field point of the site at a scalar `a`, the
 spectrum of evaluation at `a`. -/
 private noncomputable def polynomialEvaluation {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k)) (a : K) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) (a : K) :
     fieldObject k B hS hK b ⟶ polynomialObject k B hS hK b :=
-  Over.homMk (⟨Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a))⟩)
+  Over.homMk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a))⟩)
     (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a)) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b = b
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b = b
       rw [← Category.assoc, specMap_evalRingHom_comp_specMap_C, Category.id_comp])
 
 /-- Every `K`-point of the affine line over a field point of the site is a section of its
 structure morphism. -/
 private theorem polynomialEvaluation_comp_polynomialProjection {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k)) (a : K) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) (a : K) :
     polynomialEvaluation k B hS hK b a ≫ polynomialProjection k B hS hK b = 𝟙 _ :=
   Over.OverMorphism.ext (ObjectProperty.hom_ext _ (specMap_evalRingHom_comp_specMap_C a))
 
@@ -1162,25 +1165,25 @@ point `Spec K` of characteristic zero. If a closed set of points of `F` contains
 the `K`-point of `V` at `a + n` for every integer `n`, then it contains the image of the
 `K`-point at `0`. -/
 private theorem mem_of_isClosed_of_forall_int_translate_mem
-    {F : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u} {K : Type u} [Field K] [CharZero K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k))
+    {F : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u} {K : Type u} [Field K] [CharZero K]
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k))
     (l : yoneda.obj (polynomialObject k B hS hK b) ⟶ F)
-    (W : Set (Space.points B (Spec (.of k)) hS F)) (hW : IsClosed W) (a : K)
-    (h : ∀ n : ℤ, Space.pointsMap B (Spec (.of k)) hS _
+    (W : Set (Space.points B (AlgebraicGeometry.Spec (.of k)) hS F)) (hW : IsClosed W) (a : K)
+    (h : ∀ n : ℤ, Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _
       (yoneda.map (polynomialEvaluation k B hS hK b (a + n)) ≫ l)
-      ((fieldPoint k B hS hK b).class B (Spec (.of k)) hS _) ∈ W) :
-    Space.pointsMap B (Spec (.of k)) hS _
+      ((fieldPoint k B hS hK b).class B (AlgebraicGeometry.Spec (.of k)) hS _) ∈ W) :
+    Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _
       (yoneda.map (polynomialEvaluation k B hS hK b 0) ≫ l)
-      ((fieldPoint k B hS hK b).class B (Spec (.of k)) hS _) ∈ W := by
-  obtain ⟨V, hV, hmem⟩ := Space.exists_isClosed_schemePoint_mem_iff B (Spec (.of k)) hS
+      ((fieldPoint k B hS hK b).class B (AlgebraicGeometry.Spec (.of k)) hS _) ∈ W := by
+  obtain ⟨V, hV, hmem⟩ := Space.exists_isClosed_schemePoint_mem_iff B (AlgebraicGeometry.Spec (.of k)) hS
     (polynomialObject k B hS hK b)
-    (Space.pointsMap B (Spec (.of k)) hS _ l ⁻¹' W)
-    (hW.preimage (Space.continuous_pointsMap B (Spec (.of k)) hS l))
+    (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _ l ⁻¹' W)
+    (hW.preimage (Space.continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hS l))
   have hall : V = Set.univ := by
     refine eq_univ_of_isClosed_of_forall_int_translate_mem a V hV fun n ↦ ?_
-    exact (hmem (Space.FieldValuedPoint.map B (Spec (.of k)) hS _
+    exact (hmem (Space.FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hS _
       (yoneda.map (polynomialEvaluation k B hS hK b (a + n))) (fieldPoint k B hS hK b))).mp (h n)
-  refine (hmem (Space.FieldValuedPoint.map B (Spec (.of k)) hS _
+  refine (hmem (Space.FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hS _
     (yoneda.map (polynomialEvaluation k B hS hK b 0)) (fieldPoint k B hS hK b))).mpr ?_
   rw [hall]
   trivial
@@ -1194,88 +1197,88 @@ variable (hU : B.Contains (affineLine k).left)
 /-- The tautological `K[x]`-point of the affine line over `Spec k`, out of the affine line over
 a field point `Spec K` of the site: it sends the standard coordinate to the indeterminate. -/
 private noncomputable def polynomialToLine {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k)) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) :
     polynomialObject k B hS hK b ⟶ siteAffineLine k B hS hU :=
-  Over.homMk (⟨AffineSpace.homOfVector
-      (Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b)
-      (fun _ ↦ (Scheme.ΓSpecIso (.of (Polynomial K))).inv Polynomial.X)⟩)
-    (ObjectProperty.hom_ext _ (AffineSpace.homOfVector_over _ _))
+  Over.homMk (⟨AlgebraicGeometry.AffineSpace.homOfVector
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b)
+      (fun _ ↦ (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial K))).inv Polynomial.X)⟩)
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.AffineSpace.homOfVector_over _ _))
 
 /-- The zero section of the affine line over `Spec k`, as a morphism out of the terminal object
 of the big fppf site over `Spec k`. -/
 private noncomputable def zeroSectionLine :
-    (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (Spec (.of k)) hS) ⟶ siteAffineLine k B hS hU :=
-  Over.homMk (⟨AffineSpace.homOfVector (𝟙 _) (fun _ ↦ 0)⟩)
-    (ObjectProperty.hom_ext _ (AffineSpace.homOfVector_over _ _))
+    (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS) ⟶ siteAffineLine k B hS hU :=
+  Over.homMk (⟨AlgebraicGeometry.AffineSpace.homOfVector (𝟙 _) (fun _ ↦ 0)⟩)
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.AffineSpace.homOfVector_over _ _))
 
 /-- Translating the standard coordinate of a `K`-point `a` of the affine line by an integer `n`
 is evaluating the tautological `K[x]`-point at `a + n`. -/
 private theorem polynomialEvaluation_comp_polynomialToLine {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k))
     (a : fieldObject k B hS hK b ⟶ siteAffineLine k B hS hU) (n : ℤ) :
     (Over.post B.inclusion).map
       (polynomialEvaluation k B hS hK b
-        ((Scheme.ΓSpecIso (.of K)).hom
-          (a.left.hom.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit)) + n) ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom
+          (a.left.hom.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) + n) ≫
         polynomialToLine k B hS hU hK b) =
       (Over.post B.inclusion).map a ≫
         (translationAction k (Multiplicative.ofAdd n)).asIso.hom := by
   apply Over.OverMorphism.ext
-  apply AffineSpace.hom_ext
+  apply AlgebraicGeometry.AffineSpace.hom_ext
   · exact (Over.w _).trans (Over.w _).symm
   · intro i
     cases i
-    set f : Spec (.of K) ⟶ AffineSpace PUnit.{u + 1} (Spec (.of k)) := a.left.hom with hf
-    set v : Γ(Spec (.of K), ⊤) := f.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit) with hv
-    set c : K := (Scheme.ΓSpecIso (.of K)).hom v + (n : K) with hc
-    change (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c)) ≫
-      AffineSpace.homOfVector
-        (Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b)
-        (fun _ ↦ (Scheme.ΓSpecIso (.of (Polynomial K))).inv Polynomial.X)).appTop
-          (AffineSpace.coord (Spec (.of k)) PUnit.unit) =
+    set f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)) := a.left.hom with hf
+    set v : Γ(AlgebraicGeometry.Spec (.of K), ⊤) := f.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) with hv
+    set c : K := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom v + (n : K) with hc
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c)) ≫
+      AlgebraicGeometry.AffineSpace.homOfVector
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b)
+        (fun _ ↦ (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial K))).inv Polynomial.X)).appTop
+          (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) =
       (f ≫ (translationAction k (Multiplicative.ofAdd n)).asIso.hom.left).appTop
-        (AffineSpace.coord (Spec (.of k)) PUnit.unit)
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-      AffineSpace.homOfVector_appTop_coord]
+        (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+      AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
     calc
-      _ = (Scheme.ΓSpecIso (.of K)).inv ((Polynomial.evalRingHom c) Polynomial.X) := by
-        rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply,
+      _ = (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ((Polynomial.evalRingHom c) Polynomial.X) := by
+        rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply,
           CommRingCat.ofHom_apply]
-      _ = v + (n : Γ(Spec (.of K), ⊤)) := by
+      _ = v + (n : Γ(AlgebraicGeometry.Spec (.of K), ⊤)) := by
         simp only [Polynomial.coe_evalRingHom, Polynomial.eval_X, hc, map_add, map_intCast]
-        exact congrArg (fun t ↦ t + (n : Γ(Spec (.of K), ⊤)))
-          ((Scheme.ΓSpecIso (.of K)).hom_inv_id_apply v)
+        exact congrArg (fun t ↦ t + (n : Γ(AlgebraicGeometry.Spec (.of K), ⊤)))
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom_inv_id_apply v)
       _ = _ := by
-        have h := congrArg (fun t : Γ(AffineSpace PUnit.{u + 1} (Spec (.of k)), ⊤) ↦ f.appTop t)
+        have h := congrArg (fun t : Γ(AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)), ⊤) ↦ f.appTop t)
           (translationAction_apply k n)
         simpa only [map_add, map_intCast] using h.symm
 
 /-- Evaluating the tautological `K[x]`-point of the affine line at zero is the zero section. -/
 private theorem polynomialEvaluation_zero_comp_polynomialToLine {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ Spec (.of k)) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) :
     polynomialEvaluation k B hS hK b 0 ≫ polynomialToLine k B hS hU hK b =
       Over.mkIdTerminal.from (fieldObject k B hS hK b) ≫ zeroSectionLine k B hS hU := by
   apply Over.OverMorphism.ext
   simp only [Over.comp_left, Over.mkIdTerminal_from_left]
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : K))) ≫
-      AffineSpace.homOfVector
-        (Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b)
-        (fun _ ↦ (Scheme.ΓSpecIso (.of (Polynomial K))).inv Polynomial.X) =
-    b ≫ AffineSpace.homOfVector (𝟙 _) (fun _ : PUnit.{u + 1} ↦ 0)
-  apply AffineSpace.hom_ext
-  · simp only [Category.assoc, AffineSpace.homOfVector_over, Category.comp_id]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : K))) ≫
+      AlgebraicGeometry.AffineSpace.homOfVector
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K)) ≫ b)
+        (fun _ ↦ (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial K))).inv Polynomial.X) =
+    b ≫ AlgebraicGeometry.AffineSpace.homOfVector (𝟙 _) (fun _ : PUnit.{u + 1} ↦ 0)
+  apply AlgebraicGeometry.AffineSpace.hom_ext
+  · simp only [Category.assoc, AlgebraicGeometry.AffineSpace.homOfVector_over, Category.comp_id]
     rw [← Category.assoc, specMap_evalRingHom_comp_specMap_C, Category.id_comp]
   · intro i
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-      AffineSpace.homOfVector_appTop_coord, map_zero]
-    rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply,
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+      AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, map_zero]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply,
       CommRingCat.ofHom_apply]
     simp only [Polynomial.coe_evalRingHom, Polynomial.eval_X, map_zero]
 
 /-! #### The quotient of the affine line by the integer translations -/
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)]
 
 /-- **Stacks 02Z7.** The graph relation of the integer translation action, as a pre-relation on
 the affine line read inside the big fppf site over `Spec k`. -/
@@ -1291,7 +1294,7 @@ private noncomputable abbrev siteTranslationRelation :
 represented by the affine line in the big fppf site over `Spec k`. -/
 private noncomputable abbrev translationChart :
     yoneda.obj (siteAffineLine k B hS hU) ⟶ translationQuotient k B hS hU :=
-  quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+  quotientChart (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Over.post B.inclusion)
     (siteAffineLine k B hS hU) (siteTranslationRelation k B hS hU)
 
 /-- The chart of the translation quotient is surjective on the points of Stacks 03BU.
@@ -1300,15 +1303,15 @@ The chart of a quotient sheaf is locally surjective with no hypothesis at all, b
 `Stacks.Groupoids.isLocallySurjective_quotientChart`; in particular this needs none of the
 effective fppf descent of Stacks 0265 that the representability of the chart needs. -/
 private theorem surjective_pointsMap_translationChart :
-    Function.Surjective (Space.pointsMap B (Spec (.of k)) hS _ (translationChart k B hS hU)) :=
-  Space.surjective_pointsMap_of_isLocallySurjective B (Spec (.of k)) hS _
+    Function.Surjective (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _ (translationChart k B hS hU)) :=
+  Space.surjective_pointsMap_of_isLocallySurjective B (AlgebraicGeometry.Spec (.of k)) hS _
     (isLocallySurjective_quotientChart _ _ _ _)
 
 /-- Two morphisms to the affine line differing by an integer translation have the same image in
 the translation quotient: they are the target and the source of a point of the graph relation,
 namely the first one read in the copy of the affine line indexed by that integer. -/
 private theorem translationChart_app_eq_of_translate
-    {T : BigFppfOver B (Spec (.of k)) hS} (f g : T ⟶ siteAffineLine k B hS hU) (n : ℤ)
+    {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS} (f g : T ⟶ siteAffineLine k B hS hU) (n : ℤ)
     (hg : (Over.post B.inclusion).map g = (Over.post B.inclusion).map f ≫
       (translationAction k (Multiplicative.ofAdd n)).asIso.hom) :
     (translationChart k B hS hU).app (Opposite.op T) g =
@@ -1340,37 +1343,37 @@ morphism to the terminal object `Spec k` of the big fppf site over `Spec k`. -/
 @[stacks 03IV "the structure morphism"]
 noncomputable def structureMap :
     translationQuotient k B hS hU ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))) :=
-  (Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from _
+  (Space.yonedaMkIdTerminal B (AlgebraicGeometry.Spec (.of k)) hS).from _
 
 /-- Every base change of the structure morphism of the translation quotient along a morphism
 from an algebraic space is closed. -/
 private theorem isClosedMorphism_pullback_fst_structureMap [CharZero k]
-    (Z : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
     (g : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) :
-    Space.IsClosedMorphism B (Spec (.of k)) hS (pullback.fst g (structureMap k B hS hU)) := by
+    Space.IsClosedMorphism B (AlgebraicGeometry.Spec (.of k)) hS (pullback.fst g (structureMap k B hS hU)) := by
   let X := translationQuotient k B hS hU
-  let P := pullback g (structureMap k B hS hU)
+  let P := Limits.pullback g (structureMap k B hS hU)
   let π : P ⟶ Z := pullback.fst _ _
   let τ : P ⟶ X := pullback.snd _ _
   let q := translationChart k B hS hU
   let z := yoneda.map (zeroSectionLine k B hS hU) ≫ q
   let s : Z ⟶ P := pullback.lift (𝟙 Z) (g ≫ z)
-    ((Space.yonedaMkIdTerminal B (Spec (.of k)) hS).hom_ext _ _)
+    ((Space.yonedaMkIdTerminal B (AlgebraicGeometry.Spec (.of k)) hS).hom_ext _ _)
   have hsπ : s ≫ π = 𝟙 Z := pullback.lift_fst _ _ _
   refine Space.isClosedMap_of_isSaturated_section
-    (Space.pointsMap B (Spec (.of k)) hS P π) (Space.pointsMap B (Spec (.of k)) hS Z s)
-    (Space.continuous_pointsMap B (Spec (.of k)) hS s) (fun y ↦ ?_) (fun W hW x hx ↦ ?_)
-  · have h := congrFun (Space.pointsMap_comp B (Spec (.of k)) hS Z s π) y
+    (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS P π) (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS Z s)
+    (Space.continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hS s) (fun y ↦ ?_) (fun W hW x hx ↦ ?_)
+  · have h := congrFun (Space.pointsMap_comp B (AlgebraicGeometry.Spec (.of k)) hS Z s π) y
     rw [hsπ, Space.pointsMap_id] at h
     exact h.symm
   · obtain ⟨p, rfl⟩ := Quot.exists_rep x
     obtain ⟨r, a, hr, ha⟩ := Space.exists_dominating_fieldValuedPoint_factor
-      B (Spec (.of k)) hS q (surjective_pointsMap_translationChart k B hS hU) τ p
+      B (AlgebraicGeometry.Spec (.of k)) hS q (surjective_pointsMap_translationChart k B hS hU) τ p
     dsimp only [Space.FieldValuedPoint.class] at hr
     rw [← hr] at hx ⊢
     let K := r.carrier
-    let ρ : k →+* K := ((Scheme.ΓSpecIso (.of k)).inv ≫ r.toBase.appTop ≫
-      (Scheme.ΓSpecIso (.of K)).hom).hom
+    let ρ : k →+* K := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ r.toBase.appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom).hom
     have : CharZero K := charZero_of_injective_ringHom ρ.injective
     let A := fieldObject k B hS r.contained r.toBase
     let V := polynomialObject k B hS r.contained r.toBase
@@ -1378,13 +1381,13 @@ private theorem isClosedMorphism_pullback_fst_structureMap [CharZero k]
     let l : yoneda.obj V ⟶ P := pullback.lift
       (yoneda.map (polynomialProjection k B hS r.contained r.toBase) ≫ φ ≫ π)
       (yoneda.map (polynomialToLine k B hS hU r.contained r.toBase) ≫ q)
-      ((Space.yonedaMkIdTerminal B (Spec (.of k)) hS).hom_ext _ _)
-    let c : K := (Scheme.ΓSpecIso (.of K)).hom
-      (a.left.hom.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit))
-    have hφ : Space.pointsMap B (Spec (.of k)) hS (yoneda.obj A) φ
-        ((fieldPoint k B hS r.contained r.toBase).class B (Spec (.of k)) hS _) =
+      ((Space.yonedaMkIdTerminal B (AlgebraicGeometry.Spec (.of k)) hS).hom_ext _ _)
+    let c : K := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom
+      (a.left.hom.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit))
+    have hφ : Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj A) φ
+        ((fieldPoint k B hS r.contained r.toBase).class B (AlgebraicGeometry.Spec (.of k)) hS _) =
           Quot.mk _ r :=
-      Space.pointsMap_fieldMorphism_tautologicalPoint B (Spec (.of k)) hS P r
+      Space.pointsMap_fieldMorphism_tautologicalPoint B (AlgebraicGeometry.Spec (.of k)) hS P r
     have hφτ : yoneda.map a ≫ q = φ ≫ τ := by
       apply yonedaEquiv.injective
       simpa only [φ, yonedaEquiv_comp, yonedaEquiv_yoneda_map, Equiv.apply_symm_apply]
@@ -1413,7 +1416,7 @@ private theorem isClosedMorphism_pullback_fst_structureMap [CharZero k]
           polynomialEvaluation_comp_polynomialProjection, Category.comp_id]
         rw [yoneda.map_id A, Category.id_comp]
       · have hb : φ ≫ π ≫ g = yoneda.map (Over.mkIdTerminal.from A) :=
-          (Space.yonedaMkIdTerminal B (Spec (.of k)) hS).hom_ext _ _
+          (Space.yonedaMkIdTerminal B (AlgebraicGeometry.Spec (.of k)) hS).hom_ext _ _
         change _ ≫ l ≫ τ = φ ≫ π ≫ s ≫ τ
         dsimp only [l, s, τ]
         simp only [pullback.lift_snd]
@@ -1437,7 +1440,7 @@ particular none of the effective fppf descent of Stacks 0265, which the represen
 quotient's chart does need. -/
 @[stacks 03IV "universally closed"]
 theorem universallyClosed_structureMap [CharZero k] :
-    Space.UniversallyClosed B (Spec (.of k)) hS (structureMap k B hS hU) :=
+    Space.UniversallyClosed B (AlgebraicGeometry.Spec (.of k)) hS (structureMap k B hS hU) :=
   fun Z _ g ↦ isClosedMorphism_pullback_fst_structureMap k B hS hU Z g
 
 end Chart
@@ -1445,3 +1448,4 @@ end Chart
 end AlgebraicGeometry.AffineLineTranslation
 
 end
+end Stacks

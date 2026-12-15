@@ -89,10 +89,10 @@ which is the transparency `rw` builds its motive at.
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (inverseImageDerivation inverseImageRingHom
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageDerivation inverseImageRingHom
   moduleOfDifferentialsOfSite pullbackDifferentialsIso pullbackDifferentialsIso_compatible
   universalDerivation universalDerivationOfSite)
-open RingedSpaceModuleAdjunction (modulePullback modulePushforward
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback modulePushforward
   modulePullbackPushforwardAdjunction modulePushforward_eq)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.SheafOfModules (inverseImageBaseRing inverseImageFirstRingMap

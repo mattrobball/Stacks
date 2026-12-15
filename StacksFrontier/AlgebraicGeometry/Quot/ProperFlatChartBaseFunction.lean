@@ -25,7 +25,8 @@ thickenings `h : D₁ ⟶ D₂`, the map of thickened bases
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -59,11 +60,12 @@ local instance (priority := high) isIso_terminalComparison_inverseImage_properFl
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin Deformation.ToposThickening
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   {A' : Type u} [CommRing A'] (D : SquareZeroThickening A B S hS toS hA A')
@@ -101,12 +103,12 @@ abbrev chartThickenedBaseFunction (a : baseRing B S hS (Over.mk D.toS')) :
     ⊤_ _ ⟶ (sheafCompose
         (SmallEtale.topology B S hS (schemeSpace (algebraOver A B S hS toS hA)).obj)
       (forget CommRingCat.{u})).obj (chartBaseExtension D).extension :=
-  (smallEtaleSetRestriction B S hS (chartRangeIso D).hom
-    (isEtale_hom_of_iso B S hS (chartRangeIso D))).globalSectionMap
-    (Functor.globalSectionMap (smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS _
+  (CategoryTheory.Functor.globalSectionMap (smallEtaleSetRestriction B S hS (chartRangeIso D).hom
+    (isEtale_hom_of_iso B S hS (chartRangeIso D))))
+    (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS _
         (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)))).toToposHom.inverseImage
-      (ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS'))) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS')))).map
+      (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS'))) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS')))).map
           (unitModuleMul B S hS (schemeSpace (Over.mk D.toS'))
             (globalFunctionsOfMap (𝟙 (schemeSpace (Over.mk D.toS'))) a))))
 
@@ -114,11 +116,11 @@ abbrev chartThickenedBaseFunction (a : baseRing B S hS (Over.mk D.toS')) :
 `(ρ ≫ i)⁻¹𝒪_{Spec A'} ≅ (i⁻¹𝒪_{Spec A'})|_{Spec A}`. -/
 theorem chartThickenedBaseFunction_eq (a : baseRing B S hS (Over.mk D.toS')) :
     chartThickenedBaseFunction D a =
-      Functor.globalSectionMap (smallEtaleRingedToposHom B S hS ((chartRangeIso D).hom ≫
+      CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS ((chartRangeIso D).hom ≫
           subspaceInclusion B S hS _
             (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)))).toToposHom.inverseImage
-          (ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS'))) ≫
-            (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS')))).map
+          (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS'))) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D.toS')))).map
               (unitModuleMul B S hS (schemeSpace (Over.mk D.toS'))
                 (globalFunctionsOfMap (𝟙 (schemeSpace (Over.mk D.toS'))) a)) :
             ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS
@@ -148,22 +150,22 @@ theorem chartThickenedBaseFunction_comp_forget_map_chartBaseExtensionMap
         (sheafCompose (SmallEtale.topology B S hS (schemeSpace (algebraOver A B S hS toS hA)).obj)
           (forget CommRingCat.{u})).map (chartBaseExtensionMap h) =
       chartThickenedBaseFunction D₂
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom a) := by
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom a) := by
   have hI := globalSectionMap_comp_forget_map_etaleRestrictionInverseImageMap B S hS
     (chartRangeIso D₁).hom (isEtale_hom_of_iso B S hS (chartRangeIso D₁))
     (subspaceInclusion B S hS _ (baseSubspace D₁.arrow (isSquareZeroClosedImmersion_arrow D₁)))
     (chartRangeIso D₂).hom (isEtale_hom_of_iso B S hS (chartRangeIso D₂))
     (subspaceInclusion B S hS _ (baseSubspace D₂.arrow (isSquareZeroClosedImmersion_arrow D₂)))
     (schemeSpaceMap h.overMap) (chartRangeIso_comp_overMap h)
-    (ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D₁.toS'))) ≫
-      (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D₁.toS')))).map
+    (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D₁.toS'))) ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D₁.toS')))).map
         (unitModuleMul B S hS (schemeSpace (Over.mk D₁.toS'))
           (globalFunctionsOfMap (𝟙 (schemeSpace (Over.mk D₁.toS'))) a)))
   have hC := globalSectionMap_unitModuleMul_globalFunctionsOfMap_comp_structureSharpInverseImage
     B S hS (schemeSpaceMap h.overMap) (𝟙 (schemeSpace (Over.mk D₁.toS'))) a
   have hF : globalFunctionsOfMap (schemeSpaceMap h.overMap ≫ 𝟙 (schemeSpace (Over.mk D₁.toS'))) a =
       globalFunctionsOfMap (𝟙 (schemeSpace (Over.mk D₂.toS')))
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom a) :=
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom a) :=
     (congrArg (fun f : schemeSpace (Over.mk D₂.toS') ⟶ schemeSpace (Over.mk D₁.toS') =>
         globalFunctionsOfMap f a)
       ((Category.comp_id _).trans (Category.id_comp _).symm)).trans
@@ -177,33 +179,33 @@ theorem chartThickenedBaseFunction_comp_forget_map_chartBaseExtensionMap
       _ _).symm).trans ?_
   refine hI.trans ?_
   refine Eq.trans ?_ (chartThickenedBaseFunction_eq D₂ _).symm
-  refine congrArg (fun t => (smallEtaleRingedToposHom B S hS ((chartRangeIso D₂).hom ≫
+  refine congrArg (fun t => (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS ((chartRangeIso D₂).hom ≫
       subspaceInclusion B S hS _ (baseSubspace D₂.arrow
-        (isSquareZeroClosedImmersion_arrow D₂)))).toToposHom.inverseImage.globalSectionMap t ≫
+        (isSquareZeroClosedImmersion_arrow D₂)))).toToposHom.inverseImage t) ≫
       (sheafCompose (SmallEtale.topology B S hS (schemeSpace (algebraOver A B S hS toS hA)).obj)
         (forget CommRingCat.{u})).map
         (etaleRestrictionRingComparison B S hS (chartRangeIso D₂).hom
           (isEtale_hom_of_iso B S hS (chartRangeIso D₂))
           (subspaceInclusion B S hS _
             (baseSubspace D₂.arrow (isSquareZeroClosedImmersion_arrow D₂)))).α.hom) (hC.trans ?_)
-  exact congrArg (fun r => ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D₂.toS'))) ≫
-    (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D₂.toS')))).map
+  exact congrArg (fun r => CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (schemeSpace (Over.mk D₂.toS'))) ≫
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace (Over.mk D₂.toS')))).map
       (unitModuleMul B S hS (schemeSpace (Over.mk D₂.toS')) r)) hF
 
 /-- The function of `Spec A'₂` given by `h(k)` is `h` applied to the function `k` of `Spec A'₁`. -/
 theorem Γ_map_overMap_ΓSpecIso_inv (k : D₁.kernel) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom
-        ((Scheme.ΓSpecIso (CommRingCat.of A₁)).inv.hom (show RingHom.ker D₁.q from k).val) =
-      (Scheme.ΓSpecIso (CommRingCat.of A₂)).inv.hom
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A₁)).inv.hom (show RingHom.ker D₁.q from k).val) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A₂)).inv.hom
         (show RingHom.ker D₂.q from h.kernelMap.hom k).val := by
   rw [h.kernelMap_spec]
   exact (ConcreteCategory.congr_hom
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom h.ringHom)) _).symm
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom h.ringHom)) _).symm
 
 /-- `AlgebraicGeometry.Space.ProperFlatLift.Γ_map_overMap_ΓSpecIso_inv`, with the functions read
 in the ideals of `Spec A ⊂ Spec A'ᵢ`. -/
 theorem Γ_map_overMap_thickeningKernelIdealIso (k : D₁.kernel) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h.overMap).op).hom
         ((thickeningKernelIdealIso D₁).hom.hom k).val =
       ((thickeningKernelIdealIso D₂).hom.hom (h.kernelMap.hom k)).val :=
   Γ_map_overMap_ΓSpecIso_inv h k
@@ -213,7 +215,7 @@ theorem Γ_map_overMap_thickeningKernelIdealIso (k : D₁.kernel) :
 the function `h(k)` of `Spec A'₂`, over every object of the model. -/
 theorem inverseImage_chartBaseExtensionMap_chartThickenedBaseFunction (k : D₁.kernel)
     (U : (SmallModel.{u} (SmallEtale B S hS x.obj.obj.left.obj))ᵒᵖ)
-    (p : (sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
+    (p : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
       ((smallEtaleModelEquiv B S hS x.obj.obj.left).inverse.op.obj U)).obj
         (⊤_ Sheaf (SmallEtale.topology B S hS x.obj.obj.left.obj) (Type u))) :
     ((inverseImageCommRingFunctor (problemOnChart x hx D₁).f.toToposHom).map
@@ -223,9 +225,9 @@ theorem inverseImage_chartBaseExtensionMap_chartThickenedBaseFunction (k : D₁.
           (smallEtaleModelEquiv B S hS x.obj.obj.left)
           (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom).app
           (chartBaseExtension D₁).extension).inv.hom.app U
-        ((sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
           ((smallEtaleModelEquiv B S hS x.obj.obj.left).inverse.op.obj U)).map
-          (Functor.globalSectionMap
+          (CategoryTheory.Functor.globalSectionMap
             (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom.inverseImage
             (chartThickenedBaseFunction D₁ ((thickeningKernelIdealIso D₁).hom.hom k).val)) p)) =
       ((RingedToposExtensionProblem.siteTransportInverseImageIso
@@ -233,9 +235,9 @@ theorem inverseImage_chartBaseExtensionMap_chartThickenedBaseFunction (k : D₁.
           (smallEtaleModelEquiv B S hS x.obj.obj.left)
           (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom).app
           (chartBaseExtension D₂).extension).inv.hom.app U
-        ((sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
           ((smallEtaleModelEquiv B S hS x.obj.obj.left).inverse.op.obj U)).map
-          (Functor.globalSectionMap
+          (CategoryTheory.Functor.globalSectionMap
             (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom.inverseImage
             (chartThickenedBaseFunction D₂
               ((thickeningKernelIdealIso D₂).hom.hom (h.kernelMap.hom k)).val)) p) := by
@@ -245,9 +247,9 @@ theorem inverseImage_chartBaseExtensionMap_chartThickenedBaseFunction (k : D₁.
       (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom).inv.naturality
         (chartBaseExtensionMap h)
   have hn := ConcreteCategory.congr_hom (congrArg (fun m => m.hom.app U) hnat)
-    ((sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
+    ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS x.obj.obj.left.obj)
           ((smallEtaleModelEquiv B S hS x.obj.obj.left).inverse.op.obj U)).map
-      (Functor.globalSectionMap
+      (CategoryTheory.Functor.globalSectionMap
         (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom.inverseImage
         (chartThickenedBaseFunction D₁ ((thickeningKernelIdealIso D₁).hom.hom k).val)) p)
   refine hn.symm.trans ?_
@@ -261,16 +263,17 @@ theorem inverseImage_chartBaseExtensionMap_chartThickenedBaseFunction (k : D₁.
   have hb := (chartThickenedBaseFunction_comp_forget_map_chartBaseExtensionMap h
     ((thickeningKernelIdealIso D₁).hom.hom k).val).trans
       (congrArg (chartThickenedBaseFunction D₂) (Γ_map_overMap_thickeningKernelIdealIso h k))
-  exact (sectionsFunctor_map_congr (congrArg (fun m =>
-      Functor.globalSectionMap
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_congr (congrArg (fun m =>
+      CategoryTheory.Functor.globalSectionMap
         (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom.inverseImage
         (chartThickenedBaseFunction D₁ ((thickeningKernelIdealIso D₁).hom.hom k).val) ≫ m) hf)
       ((smallEtaleModelEquiv B S hS x.obj.obj.left).inverse.op.obj U) p).trans
-    ((sectionsFunctor_map_congr (Functor.globalSectionMap_comp
+    ((CategoryTheory.Sheaf.sectionsFunctor_map_congr (CategoryTheory.Functor.globalSectionMap_comp
       (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom.inverseImage _ _)
         ((smallEtaleModelEquiv B S hS x.obj.obj.left).inverse.op.obj U) p).trans
-      (sectionsFunctor_map_congr (congrArg (Functor.globalSectionMap
+      (CategoryTheory.Sheaf.sectionsFunctor_map_congr (congrArg (CategoryTheory.Functor.globalSectionMap
         (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)).toToposHom.inverseImage)
           hb) ((smallEtaleModelEquiv B S hS x.obj.obj.left).inverse.op.obj U) p))
 
 end AlgebraicGeometry.Space.ProperFlatLift
+end Stacks

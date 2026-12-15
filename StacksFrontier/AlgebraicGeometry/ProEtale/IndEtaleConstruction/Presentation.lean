@@ -38,6 +38,7 @@ invertible Jacobian, that is, a submersive presentation of relative dimension ze
 presented algebra is part of the data rather than a parameter.
 -/
 
+namespace Stacks
 open MvPolynomial
 
 @[expose] public section
@@ -202,3 +203,4 @@ lemma exists_standardEtalePresentation_of_etale_faithfullyFlat
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

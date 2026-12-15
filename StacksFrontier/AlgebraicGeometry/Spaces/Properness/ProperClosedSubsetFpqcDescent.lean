@@ -29,15 +29,17 @@ proper for every `i`, and properness descends along the fpqc covering by Stacks 
 * [Stacks Project, Tag 0CZF](https://stacks.math.columbia.edu/tag/0CZF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -69,7 +71,7 @@ theorem isProperOver_of_isFpqcCovering_of_isPullback {I : Type v} {X Y : Algebra
     isClosedSubspace_preimage B S hS (g' i).hom Z X.property (Xi i).property hZc
   let Qs : AlgebraicSpaces B S hS := ⟨Q.toFunctor, hQc.1⟩
   have hsqQ : IsPullback (Z.fromPreimage (g' i).hom) Q.ι Z.ι (g' i).hom :=
-    Subfunctor.isPullback_preimage (g' i).hom Z
+    CategoryTheory.Subfunctor.isPullback_preimage (g' i).hom Z
   have hpullQ : IsPullback
       (ObjectProperty.homMk (Z.fromPreimage (g' i).hom) : Qs ⟶ Zs)
       (ObjectProperty.homMk Q.ι : Qs ⟶ Xi i) (ObjectProperty.homMk Z.ι : Zs ⟶ X) (g' i) :=
@@ -102,3 +104,4 @@ theorem isProperOver_of_isFpqcCovering_of_isPullback {I : Type v} {X Y : Algebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

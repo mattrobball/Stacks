@@ -88,11 +88,13 @@ defining `f_!` exist.
 * [Stacks Project, Tag 06X2](https://stacks.math.columbia.edu/tag/06X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor.IsFiberedInGroupoids
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -106,7 +108,7 @@ This belongs with Stacks 0CN0 in
 theorem isEquivalence_overPost_of_comp_eq
     {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃}
     [Category.{v₃} 𝒴] {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p) (x : 𝒳) :
+    (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p) (x : 𝒳) :
     (Over.post (X := x) F).IsEquivalence := by
   cases hcomp
   have h1 : (Over.post (X := x) (F ⋙ q)).IsEquivalence := hp.isEquivalence_overPost x
@@ -118,10 +120,11 @@ theorem isEquivalence_overPost_of_comp_eq
 end CategoryTheory.Functor.IsFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂ t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴 : Type v₂} [Category.{w₂} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
   (τ : GrothendieckTopology B.Schemes)
@@ -141,7 +144,7 @@ The inverse image is the left adjoint of direct image and preserves finite limit
 monomorphisms, and a right adjoint of a monomorphism-preserving functor preserves injectives. -/
 @[stacks 06WX "part (1)"]
 theorem preservesInjectiveObjects_sheafPushforwardCocontinuous
-    [p.IsFibered] [q.IsFibered] (hF : p.IsFibredOneMorphism q F)
+    [p.IsFibered] [q.IsFibered] (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{t}, F.op.HasPointwiseRightKanExtension G] :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).2
     (F.sheafPushforwardCocontinuous AddCommGrpCat.{t}
@@ -158,7 +161,7 @@ theorem preservesInjectiveObjects_sheafPushforwardCocontinuous
 inverse image of the structure sheaf of the target: both are the structure presheaf of the base
 restricted along the structure functor of the source. -/
 noncomputable def ringStructureSheafCoreHom
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -181,7 +184,7 @@ left exact: it is restriction along the structure-sheaf identification, so on un
 sheaves it is the inverse image of **Stacks 06NW**, which preserves finite limits, and
 `SheafOfModules.toSheaf` reflects them. -/
 theorem preservesFiniteLimits_sheafOfModules_pushforward
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -216,7 +219,7 @@ hypothesis `adj` rather than constructed, so that the statement is about whichev
 adjoint to the inverse image. -/
 @[stacks 06WX "part (2)"]
 theorem preservesInjectiveObjects_of_adjunction_sheafOfModules_pushforward
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology)
     (G : letI : p.IsFibered := hp.isFibered
       SheafOfModules.{t} (ringStructureSheafCore B S hS p hp τ hτ) ⥤
@@ -248,7 +251,7 @@ hypothesis, and `f` preserves both (Stacks 06WZ, in the form that places no cons
 the universes of source and target). -/
 @[stacks 06X1 "part (1)"]
 theorem exact_sheafPullback_of_faithful
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     [F.Faithful] [HasEqualizers 𝒳]
     [∀ G : 𝒳ᵒᵖ ⥤ Ab.{t}, F.op.HasPointwiseLeftKanExtension G]
     [HasSheafify (associatedTopology B S hS q τ) Ab.{t}] :
@@ -265,9 +268,9 @@ theorem exact_sheafPullback_of_faithful
     (τ.over (B.obj hS))).1
   let : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
   let : PreservesLimitsOfShape WalkingParallelPair F :=
-    TwoFibreProductOver.preservesEqualizers_of_faithful p q F hp hq hcomp
+    CategoryTheory.TwoFibreProductOver.preservesEqualizers_of_faithful p q F hp hq hcomp
   let : PreservesLimitsOfShape WalkingCospan F :=
-    TwoFibreProductOver.preservesPullbacks_of_fibred p q F hp hq hcomp
+    CategoryTheory.TwoFibreProductOver.preservesPullbacks_of_fibred p q F hp hq hcomp
   rw [exactFunctor_iff]
   exact ⟨Stacks.Sites.LowerShriek.gShriek_preservesFiniteLimits F _ _,
     Stacks.Sites.LowerShriek.gShriek_preservesFiniteColimits Ab.{t} F _ _⟩
@@ -279,7 +282,7 @@ The inverse image is right adjoint to the exact functor `f_!` of part (1), which
 preserves monomorphisms. -/
 @[stacks 06X1 "part (2)"]
 theorem injective_sheafPushforwardContinuous_obj
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     [F.Faithful] [HasEqualizers 𝒳]
     [∀ G : 𝒳ᵒᵖ ⥤ Ab.{t}, F.op.HasPointwiseLeftKanExtension G]
     [HasSheafify (associatedTopology B S hS q τ) Ab.{t}]
@@ -316,7 +319,7 @@ an equivalence: that is
 statement is false, by `Stacks.SheafOfModules.lowerShriekForget_not_isomorphic`. -/
 @[stacks 06X2 "underlying abelian sheaves"]
 noncomputable def lowerShriekForgetIso
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology)
     (hPresheaf :
       letI : p.IsFibered := hp.isFibered
@@ -347,7 +350,7 @@ noncomputable def lowerShriekForgetIso
   let := ((hq.isFibredOneMorphism hcomp).isContinuous_and_isCocontinuous_inheritedTopology
     (τ.over (B.obj hS))).1
   let (x : 𝒳) : (Over.post (X := x) F).IsEquivalence :=
-    Functor.IsFiberedInGroupoids.isEquivalence_overPost_of_comp_eq hp hq hcomp x
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_overPost_of_comp_eq hp hq hcomp x
   let K := associatedTopology B S hS q τ
   let RX := ringStructureSheafCore B S hS p hp τ hτ
   let RY := ringStructureSheafCore B S hS q hq τ hτ
@@ -382,7 +385,7 @@ because `SheafOfModules.toSheaf` reflects them and, composed with `f_!`, is the 
 of Stacks 06X1 (1) up to `lowerShriekForgetIso`, which is exact. -/
 @[stacks 06X2 "part (1)"]
 theorem exact_sheafOfModules_pullback_of_faithful
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) [F.Faithful] [HasEqualizers 𝒳]
     (hPresheaf :
       letI : p.IsFibered := hp.isFibered
@@ -439,7 +442,7 @@ The inverse image of modules is right adjoint to the exact functor `f_!` of part
 therefore preserves monomorphisms. -/
 @[stacks 06X2 "part (2)"]
 theorem injective_sheafOfModules_pushforward_obj
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) [F.Faithful] [HasEqualizers 𝒳]
     (hPresheaf :
       letI : p.IsFibered := hp.isFibered
@@ -511,7 +514,7 @@ left Kan extension of Stacks 04BG,
 `CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous`. -/
 @[stacks 06X1 "f⁻¹ has a left adjoint f_!"]
 theorem isRightAdjoint_sheafPushforwardContinuous_of_essentiallySmall
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t} 𝒴] :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -540,7 +543,7 @@ that criterion supplied by Stacks 06WY and 06WZ); the pointwise Kan extensions a
 sheafification it uses exist by essential smallness of `𝒳` and `𝒴`. -/
 @[stacks 06X1 "part (1)"]
 theorem exact_leftAdjoint_sheafPushforwardContinuous_of_faithful
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     [F.Faithful] [HasEqualizers 𝒳] [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t} 𝒴] :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -579,7 +582,7 @@ The inverse image is right adjoint to the functor `f_!`, which is exact by part 
 preserves monomorphisms (Stacks 015Z). -/
 @[stacks 06X1 "part (2)"]
 theorem injective_sheafPushforwardContinuous_obj_of_essentiallySmall
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     [F.Faithful] [HasEqualizers 𝒳] [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t} 𝒴]
     (I : Sheaf (associatedTopology B S hS q τ) Ab.{t}) [Injective I] :
     letI : p.IsFibered := hp.isFibered
@@ -605,3 +608,4 @@ theorem injective_sheafPushforwardContinuous_obj_of_essentiallySmall
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

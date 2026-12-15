@@ -36,16 +36,18 @@ closed subspaces do, and their intersection is again of finite presentation.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -60,7 +62,7 @@ theorem notMem_range_of_chartKer_eq_top (P : AlgebraicSpaces B S hS)
   rw [preimage_range_pointsMap_eq_range_pointsMap_snd B S hS T.property.2.rep φ] at hmem
   obtain ⟨t, -⟩ := hmem
   have hempty : IsEmpty ((BigFppfOver.toScheme B S hS).obj (T.property.2.rep.pullback φ)) :=
-    (Scheme.Hom.ker_eq_top_iff_isEmpty _).1 hT
+    (AlgebraicGeometry.Scheme.Hom.ker_eq_top_iff_isEmpty _).1 hT
   exact hempty.elim (pointsToScheme B S hS (T.property.2.rep.pullback φ) t)
 
 /-- **A point off a closed subspace is avoided by a closed subspace of finite presentation
@@ -74,13 +76,13 @@ theorem exists_isFinitePresentation_disjoint_of_notMem (P : AlgebraicSpaces B S 
       Disjoint N (Set.range (pointsMap B S hS T.val.toFunctor T.val.ι)) := by
   obtain ⟨U, hUaff, hUtop, hkU⟩ := exists_affine_chart_obj_eq_top_of_mem_idealUnitLocus B S hS P _
     (mem_idealUnitLocus_of_notMem_range_pointsMap_ι B S hS P C hk)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
   have hoff : ∀ p : points B S hS (yoneda.obj U.obj.left), pointsMap B S hS _ U.obj.hom p ∉
       Set.range (pointsMap B S hS C.val.toFunctor C.val.ι) := fun p =>
     notMem_range_pointsMap_ι_of_definingIdealSheaf_obj_eq_top B S hS P C _ rfl U hUaff hUtop
       ⟨p, rfl⟩
   have hCtop : chartKer B S hS P C U.obj.hom = ⊤ :=
-    (Scheme.Hom.ker_eq_top_iff_isEmpty _).2
+    (AlgebraicGeometry.Scheme.Hom.ker_eq_top_iff_isEmpty _).2
       (isEmpty_pullback_of_forall_notMem_range B S hS P C U.obj.hom hoff)
   obtain ⟨T, hTfp, hCT, hTtop⟩ := exists_isFinitePresentation_le_chartKer B S hS hZ P hPqc hPqs C
     U.obj.hom U.property ⊤ Stacks.FiniteTypeIdealSheaf.isFiniteType_top (le_of_eq hCtop.symm)
@@ -111,10 +113,10 @@ theorem exists_isFinitePresentation_disjoint_le_chartKer (P : AlgebraicSpaces B 
     {m : ℕ} {U : Fin m → BigFppfOver B S hS}
     [∀ i, CompactSpace ((BigFppfOver.toScheme B S hS).obj (U i))]
     (φ : ∀ i, yoneda.obj (U i) ⟶ P.obj)
-    (hφ : ∀ i, MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale
+    (hφ : ∀ i, MorphismProperty.presheaf (MorphismProperty.inverseImage @AlgebraicGeometry.Etale
       (BigFppfOver.toScheme B S hS)) (φ i))
     (J₀ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (U i)).IdealSheafData)
-    (hJ₀ : ∀ i, (J₀ i).IsFiniteType) (hJ₀C : ∀ i, J₀ i ≤ chartKer B S hS P C (φ i)) :
+    (hJ₀ : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (J₀ i))) (hJ₀C : ∀ i, J₀ i ≤ chartKer B S hS P C (φ i)) :
     ∃ T : ClosedSubspaces B S hS P.obj, IsFinitePresentation B S hS T.val.ι ∧ C.val ≤ T.val ∧
       Disjoint K (Set.range (pointsMap B S hS T.val.toFunctor T.val.ι)) ∧
       ∀ i, J₀ i ≤ chartKer B S hS P T (φ i) := by
@@ -131,7 +133,7 @@ theorem exists_isFinitePresentation_disjoint_le_chartKer (P : AlgebraicSpaces B 
   -- The chart conditions, and one closed subspace of finite presentation containing `C`.
   obtain ⟨V, ψ, hVaff, -, hψe⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS P.obj P.property).1 hPqc
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   obtain ⟨T₀, hT₀fp, hCT₀, -⟩ := exists_isFinitePresentation_le_chartKer B S hS hZ P hPqc hPqs C
     ψ ((isEtale_iff_presheaf_of_yoneda B S hS ψ).1 hψe) ⊥
     Stacks.FiniteTypeIdealSheaf.isFiniteType_bot bot_le
@@ -181,3 +183,4 @@ theorem exists_isFinitePresentation_disjoint_le_chartKer (P : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

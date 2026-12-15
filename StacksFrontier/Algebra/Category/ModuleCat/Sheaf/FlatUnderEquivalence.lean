@@ -35,11 +35,13 @@ which all six universes agree.
 * [Stacks, Tag 05VD](https://stacks.math.columbia.edu/tag/05VD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v u v' u' w
 
@@ -79,3 +81,4 @@ theorem isFlat_iff_pullbackModules (f : RingedToposHom X Y)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

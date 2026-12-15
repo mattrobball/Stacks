@@ -43,15 +43,17 @@ spelled with iterated inverse images only, and the same rewriting is checked at 
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The component of the transport of the inverse image functors along an equality of morphisms
 is the transport of the inverse images. -/
@@ -153,3 +155,4 @@ theorem modulePullbackCompInv_comp_pullbackTransport_comp_idApp {T Y : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

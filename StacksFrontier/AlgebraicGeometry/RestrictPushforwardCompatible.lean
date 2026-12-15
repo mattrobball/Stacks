@@ -65,15 +65,17 @@ datum is a plain application of this lemma.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.AffineOpensGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A family of morphisms commuting with the restriction isomorphisms is compatible with the
 comparisons obtained by peeling.** Let `mod` and `mod'` be two families of sheaves of modules on
@@ -89,27 +91,27 @@ The comparison of the peeled datum is the outer peeling isomorphism, the given i
 the inverse of the inner peeling isomorphism; both peeling isomorphisms are natural in the
 module, and the middle square is the hypothesis. -/
 theorem isCompatible_of_restrictIso
-    (mod mod' : ∀ V : X.affineOpens, ((V.val : X.Opens) : Scheme.{u}).Modules)
+    (mod mod' : ∀ V : X.affineOpens, ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules)
     (θ : ∀ (V W : X.affineOpens) (h : V ≤ W),
-      mod V ≅ Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
+      mod V ≅ AlgebraicGeometry.Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
     (hθ : ∀ (V V' W : X.affineOpens) (h : V ≤ V') (h' : V' ≤ W),
       (θ V V' h).hom ≫
-          (Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
           (restrictFunctorTransIso (coe_le_coe h) (coe_le_coe h')
             (coe_le_coe (h.trans h'))).hom.app (mod W) =
         (θ V W (h.trans h')).hom)
     (θ' : ∀ (V W : X.affineOpens) (h : V ≤ W),
-      mod' V ≅ Scheme.Modules.restrict (mod' W) (X.homOfLE (coe_le_coe h)))
+      mod' V ≅ AlgebraicGeometry.Scheme.Modules.restrict (mod' W) (X.homOfLE (coe_le_coe h)))
     (hθ' : ∀ (V V' W : X.affineOpens) (h : V ≤ V') (h' : V' ≤ W),
       (θ' V V' h).hom ≫
-          (Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ' V' W h').hom ≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ' V' W h').hom ≫
           (restrictFunctorTransIso (coe_le_coe h) (coe_le_coe h')
             (coe_le_coe (h.trans h'))).hom.app (mod' W) =
         (θ' V W (h.trans h')).hom)
     (α : ∀ V : X.affineOpens, mod V ⟶ mod' V)
     (hα : ∀ (V W : X.affineOpens) (h : V ≤ W),
       (θ V W h).hom ≫
-          (Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (α W) =
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (α W) =
         α V ≫ (θ' V W h).hom) :
     ChartComparison.IsCompatible (D := ofRestrictIso mod θ hθ)
       (D' := ofRestrictIso mod' θ' hθ') α := by
@@ -118,7 +120,7 @@ theorem isCompatible_of_restrictIso
   have hin := restrictPushforwardLeIso_hom_naturality (coe_le_coe h) (α W)
   have hinv : (restrictPushforwardLeIso (coe_le_coe h) (mod W)).inv ≫
       pushRes (V.val : X.Opens) W (α W) =
-      (Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (α W) ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (α W) ≫
         (restrictPushforwardLeIso (coe_le_coe h) (mod' W)).inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, hin, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
@@ -138,12 +140,12 @@ condition is available when the family `θ` is a concrete construction.
 The proof is the one of `comp_trans_of_restrictIso`, which uses the hypothesis only at that
 chain. -/
 theorem comp_trans_of_restrictIso_at
-    (mod : ∀ V : X.affineOpens, ((V.val : X.Opens) : Scheme.{u}).Modules)
+    (mod : ∀ V : X.affineOpens, ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules)
     (θ : ∀ (V W : X.affineOpens) (h : V ≤ W),
-      mod V ≅ Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
+      mod V ≅ AlgebraicGeometry.Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
     (V V' W : X.affineOpens) (h : V ≤ V') (h' : V' ≤ W)
     (hθ : (θ V V' h).hom ≫
-        (Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
         (restrictFunctorTransIso (coe_le_coe h) (coe_le_coe h')
           (coe_le_coe (h.trans h'))).hom.app (mod W) =
       (θ V W (h.trans h')).hom) :
@@ -198,3 +200,4 @@ end ChartComparison
 end AlgebraicGeometry.AffineOpensGlue
 
 end
+end Stacks

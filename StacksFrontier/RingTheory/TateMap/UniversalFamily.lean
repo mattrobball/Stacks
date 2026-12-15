@@ -40,16 +40,16 @@ open _root_.AlgebraicGeometry
 /-- The ring `ℤ[a_{i, E}]` of universal coefficients of Example 0FK8, over `ULift ℤ` so that it
 lives in the universe `u`. -/
 abbrev univBase (n d : ℕ) : Type u :=
-  MvPolynomial (Fin n × MultiIndex n d) (ULift.{u} ℤ)
+  MvPolynomial (Fin n × AlgebraicGeometry.MultiIndex n d) (ULift.{u} ℤ)
 
 /-- The comparison of the coefficient ring of Example 0FK8 with its copy in universe `u`: the
 identity on the variables `a_{i, E}`. -/
-def univBaseMap (n d : ℕ) : universalCoefficientRing n d →+* univBase.{u} n d :=
+def univBaseMap (n d : ℕ) : AlgebraicGeometry.universalCoefficientRing n d →+* univBase.{u} n d :=
   MvPolynomial.map (Int.castRingHom (ULift.{u} ℤ))
 
 /-- The universal polynomials `f_i = ∑_E a_{i, E} x^E` over `univBase n d`. -/
 def univPoly (n d : ℕ) (i : Fin n) : MvPolynomial (Fin n) (univBase.{u} n d) :=
-  MvPolynomial.map (univBaseMap n d) (universalPolynomial n d i)
+  MvPolynomial.map (univBaseMap n d) (AlgebraicGeometry.universalPolynomial n d i)
 
 /-- The basic chart `univBase[x_1, …, x_n, 1/k]/(f_1, …, f_n)` of the universal family attached to
 a polynomial `k` in `n` variables over `univBase n d`. -/

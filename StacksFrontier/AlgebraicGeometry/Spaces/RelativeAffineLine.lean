@@ -77,15 +77,17 @@ tag, and the tag stays where the assertion it belongs to is proved.
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The relative affine line -/
 
@@ -133,14 +135,14 @@ induced by the structure morphism of `V`. -/
 noncomputable def relativeAffineLineToAffineLine (V : BigFppfOver B S hS) :
     relativeAffineLine B S hS V ⟶ affineLineBigFppfOver B S hS :=
   Over.homMk (ObjectProperty.homMk
-      (AffineSpace.map PUnit.{u + 1} (B.inclusion.map V.hom)))
-    (by apply ObjectProperty.hom_ext; exact AffineSpace.map_over _)
+      (AlgebraicGeometry.AffineSpace.map PUnit.{u + 1} (B.inclusion.map V.hom)))
+    (by apply ObjectProperty.hom_ext; exact AlgebraicGeometry.AffineSpace.map_over _)
 
 /-- The morphism to the affine line over the base is, on underlying schemes, the functoriality
 of affine one-space in the base. -/
 theorem toScheme_map_relativeAffineLineToAffineLine (V : BigFppfOver B S hS) :
     (BigFppfOver.toScheme B S hS).map (relativeAffineLineToAffineLine B S hS V) =
-      AffineSpace.map PUnit.{u + 1} (B.inclusion.map V.hom) :=
+      AlgebraicGeometry.AffineSpace.map PUnit.{u + 1} (B.inclusion.map V.hom) :=
   rfl
 
 /-- **The relative affine line over `V` is the fibre product `V ×_S 𝔸¹_S`**, on underlying
@@ -149,14 +151,14 @@ theorem isPullback_relativeAffineLine (V : BigFppfOver B S hS) :
     IsPullback ((BigFppfOver.toScheme B S hS).map (relativeAffineLineToAffineLine B S hS V))
       ((BigFppfOver.toScheme B S hS).map (relativeAffineLineProjection B S hS V))
       (𝔸(PUnit.{u + 1}; S) ↘ S) (B.inclusion.map V.hom) :=
-  AffineSpace.isPullback_map (B.inclusion.map V.hom)
+  AlgebraicGeometry.AffineSpace.isPullback_map (B.inclusion.map V.hom)
 
 /-- The relative affine line over `V` has affine underlying scheme as soon as `V` does. -/
 theorem isAffine_relativeAffineLine (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (relativeAffineLine B S hS V)) :=
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (relativeAffineLine B S hS V)) :=
   have := hV
-  inferInstanceAs (IsAffine 𝔸(PUnit.{u + 1}; (BigFppfOver.toScheme B S hS).obj V))
+  inferInstanceAs (AlgebraicGeometry.IsAffine 𝔸(PUnit.{u + 1}; (BigFppfOver.toScheme B S hS).obj V))
 
 /-! ### Morphisms into the relative affine line, for an object of the site -/
 
@@ -352,3 +354,4 @@ theorem isQuasiSeparated_relativeAffineLineProjection (V : BigFppfOver B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

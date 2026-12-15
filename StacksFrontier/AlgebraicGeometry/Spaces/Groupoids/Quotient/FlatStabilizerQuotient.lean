@@ -57,15 +57,17 @@ fppf-locally joined by an arrow (Stacks 046O).
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-! ### Translating arrows -/
@@ -74,7 +76,7 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 space: the fibre product of the pair of endpoints `(t, s)` with `(a, b)`. -/
 noncomputable abbrev arrowsBetween {T : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (a b : T ⟶ G.objects.obj) : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u :=
-  pullback (prod.lift a b) (prod.lift G.target.hom G.source.hom)
+  Limits.pullback (prod.lift a b) (prod.lift G.target.hom G.source.hom)
 
 /-- Products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -198,7 +200,7 @@ variable (G) in
 quotient sheaf `U/R`, that is (Stacks 046O) of pairs which are fppf-locally the source and the
 target of an arrow. -/
 noncomputable abbrev relatedPairs : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u :=
-  pullback (toQuotientSheaf (Space.groupoidPreRelation G))
+  Limits.pullback (toQuotientSheaf (Space.groupoidPreRelation G))
     (toQuotientSheaf (Space.groupoidPreRelation G))
 
 variable (G) in
@@ -232,7 +234,7 @@ lemma arrowsToRelatedPairs_snd :
 /-- The presheaf `R' = U ×_{U/R} U` is a sheaf, as a fibre product of sheaves. -/
 lemma isSheaf_relatedPairs :
     Presheaf.IsSheaf (BigFppfOver.topology C S hS) (relatedPairs G) :=
-  Presheaf.isSheaf_pullback _ _ _ G.objects.property.isSheaf G.objects.property.isSheaf
+  CategoryTheory.Presheaf.isSheaf_pullback _ _ _ G.objects.property.isSheaf G.objects.property.isSheaf
     (quotientSheaf (Space.groupoidPreRelation G)).property
 
 /-- The map `(s, t) : R ⟶ R'` is a surjection of sheaves (Stacks 046O). -/
@@ -246,7 +248,7 @@ from the first to the second coordinate of `ξ`. -/
 lemma isPullback_arrowsBetween_relatedPairs {T : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (ξ : T ⟶ relatedPairs G) {T' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : T' ⟶ T) :
     ∃ k : arrowsBetween G (f ≫ ξ ≫ pullback.snd _ _) (f ≫ ξ ≫ pullback.fst _ _) ⟶
-        pullback ξ (arrowsToRelatedPairs G),
+        Limits.pullback ξ (arrowsToRelatedPairs G),
       IsPullback k (pullback.fst _ _) (pullback.fst ξ (arrowsToRelatedPairs G)) f := by
   let ι : relatedPairs G ⟶ G.objects.obj ⨯ G.objects.obj :=
     prod.lift (pullback.snd _ _) (pullback.fst _ _)
@@ -385,7 +387,7 @@ lemma isEquivalenceRelation_relatedPairsRelation :
     exact (IsKernelPair.equivalenceRelation _ _ _ (pullbackIsPullback _ _)
       (IsPullback.of_hasPullback (toQuotientSheaf (Space.groupoidPreRelation G))
         (toQuotientSheaf (Space.groupoidPreRelation G))).flip).isEquivalenceRelation
-  exact isEquivalenceRelation_of_left _ _
+  exact CategoryTheory.isEquivalenceRelation_of_left _ _
 
 /-- **The quotient sheaf `U/R` of a groupoid with flat stabilizer is an algebraic space**, by
 the bootstrap theorem: for a groupoid in algebraic spaces whose source map is flat and locally of
@@ -527,7 +529,7 @@ of `U` with the same image in `U/R` are fppf-locally the source and the target o
 for the groupoid read over `U/R`. -/
 theorem isGerbeOver_quotientStackToBase_quotientSheaf
     (hX : IsAlgebraicSpace C S hS (quotientSheaf (Space.groupoidPreRelation G)).obj) :
-    IsGerbeOver (BigFppfOver.topology C S hS)
+    CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
       (Stack.fibredCategory C S hS (quotientSpace G hX).obj).val.p
       (Stack.quotientStackToBase (overInvariantBase G (toQuotientSpace G hX)
         (source_toQuotientSpace_eq_target hX))).toFunctor := by
@@ -556,3 +558,4 @@ end Gerbe
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -101,9 +101,10 @@ at the use site.
 * [Stacks Project, Tag 01A0](https://stacks.math.columbia.edu/tag/01A0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite Simplicial
 
 universe v u
 
@@ -285,7 +286,7 @@ theorem isZero_homology_alternatingCofaceMapComplex_of_homotopic_id_zero
       ((cosimplicialModuleForget A).obj M)).homology j) := by
   have hrel := homotopic_cosimplicialModuleForget_map h
   rw [(cosimplicialModuleForget A).map_id, cosimplicialModuleForget_map_zero] at hrel
-  exact isZero_homology_of_homotopic_id_zero (homotopic_alternatingCofaceMapComplex_map hrel) j
+  exact isZero_homology_of_homotopic_id_zero (AlgebraicTopology.homotopic_alternatingCofaceMapComplex_map hrel) j
 
 /-- **The acyclicity after a universe lift.**  The Moore complex of the universe lift of the
 underlying cosimplicial abelian group of a null homotopic cosimplicial module has vanishing
@@ -303,7 +304,7 @@ theorem isZero_homology_alternatingCofaceMapComplex_uliftFunctor_of_homotopic_id
     IsZero (((alternatingCofaceMapComplex AddCommGrpCat.{max u v}).obj
       ((cosimplicialModuleForget A).obj M ⋙
         AddCommGrpCat.uliftFunctor.{v, u})).homology j) := by
-  have hrel := homotopic_whiskerRight.2.1 AddCommGrpCat.uliftFunctor.{v, u}
+  have hrel := CategoryTheory.homotopic_whiskerRight.2.1 AddCommGrpCat.uliftFunctor.{v, u}
     (homotopic_cosimplicialModuleForget_map h)
   rw [(cosimplicialModuleForget A).map_id, cosimplicialModuleForget_map_zero] at hrel
   have hzero : Functor.whiskerRight (0 :
@@ -316,8 +317,9 @@ theorem isZero_homology_alternatingCofaceMapComplex_uliftFunctor_of_homotopic_id
     ext n x
     rfl
   rw [hzero, hone] at hrel
-  exact isZero_homology_of_homotopic_id_zero (homotopic_alternatingCofaceMapComplex_map hrel) j
+  exact isZero_homology_of_homotopic_id_zero (AlgebraicTopology.homotopic_alternatingCofaceMapComplex_map hrel) j
 
 end Crystalline
 
 end
+end Stacks

@@ -54,7 +54,8 @@ of `R` at the point need not be `Λ`-rational.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.SliceTangent
 
@@ -65,7 +66,7 @@ universe u
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.mk
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : AlgebraicGeometry.BigFppfOver B S hS}
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
 variable {v₀ : Over V}
 variable {hv₀ : (Over.forget V ⋙ Over.post B.inclusion).obj v₀ =
@@ -715,7 +716,7 @@ theorem isDeformationCategory_sliceDeformations
     (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     IsDeformationCategory (sliceDeformations iΛ v₀ hv₀).projection :=
   isDeformationCategory_predeformationCategory B S hS (Over.forget V)
-    (Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ v₀ hv₀
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ v₀ hv₀
     hfinite hqc
 
 /-- **The scheme case of Stacks 07X1, tangent spaces.** For `V` locally of finite type over a
@@ -737,3 +738,4 @@ theorem finiteDimensional_tangentSpaceArtinian_sliceBased
 end FiniteDimensional
 
 end Deformation.Artin.SliceTangent
+end Stacks

@@ -62,15 +62,17 @@ once those inputs are theorems.
 * [Stacks Project, Tag 0D3A](https://stacks.math.columbia.edu/tag/0D3A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A space affine over an affine space is affine.** -/
 theorem isAffineSpace_of_isAffineHom {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
@@ -84,13 +86,13 @@ theorem isAffineSpace_of_isAffineHom {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 the big fppf site of `Spec ℤ` is the affine scheme `T` and its structure morphism is of finite
 presentation, then `T` is a Noetherian scheme. -/
 theorem isNoetherian_toScheme_of_isFinitePresentation_terminal
-    {hZ : B.Contains (⊤_ Scheme.{u})} {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (T : BigFppfOver B (⊤_ Scheme.{u}) hZ) (hT : IsAffine ((BigFppfOver.toScheme B _ hZ).obj T))
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {F : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T))
     (e : F ≅ yoneda.obj T) (hF : IsFinitePresentation B _ hZ (terminal.from F)) :
     _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B _ hZ).obj T) := by
-  let Q : MorphismProperty ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+  let Q : MorphismProperty ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
     fun _ _ f => HoldsOnEveryEtaleChart B _ hZ
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) f
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
   have : Q.RespectsIso := holdsOnEveryEtaleChart_respectsIso_presheaf B _ hZ _
   have h₂ : Q (yoneda.map (terminal.from T)) := by
     have hy : yoneda.map (terminal.from T) =
@@ -100,7 +102,7 @@ theorem isNoetherian_toScheme_of_isFinitePresentation_terminal
     exact (Q.cancel_right_of_respectsIso _ _).2
       ((holdsOnEveryEtaleChart_terminal_iff_of_iso B _ hZ _ e).1 hF.1)
   have hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B _ hZ)).presheaf (𝟙 (yoneda.obj T)) := by
     apply presheaf_id_of_iso B _ hZ
     intro V W f hf
@@ -110,20 +112,20 @@ theorem isNoetherian_toScheme_of_isFinitePresentation_terminal
   have : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B _ hZ).map (terminal.from T)) :=
     prop_toScheme_map_of_holdsOnEveryEtaleChart B _ hZ h₂ (𝟙 _) hφ (Category.id_comp _).symm
-  have : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := by
     have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-    exact LocallyOfFiniteType.isLocallyNoetherian
-      (terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal).hom
-  have : IsLocallyNoetherian
-      ((BigFppfOver.toScheme B _ hZ).obj (⊤_ (BigFppfOver B (⊤_ Scheme.{u}) hZ))) :=
-    LocallyOfFiniteType.isLocallyNoetherian (toSchemeTerminalIso B _ hZ).hom
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj T) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).map (terminal.from T))
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+      (terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal).hom
+  have : AlgebraicGeometry.IsLocallyNoetherian
+      ((BigFppfOver.toScheme B _ hZ).obj (⊤_ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (toSchemeTerminalIso B _ hZ).hom
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj T) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).map (terminal.from T))
   exact {}
 
 /-- Equal morphisms of algebraic spaces have isomorphic module pullbacks. -/
-private def modulePullbackCast {hZ : B.Contains (⊤_ Scheme.{u})}
-    {Z W : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ} {m m' : Z ⟶ W}
+private def modulePullbackCast {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {Z W : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} {m m' : Z ⟶ W}
     (h : m = m') (M : Modules.{u, u} B _ hZ W.obj W.property) :
     (modulePullback B _ hZ m).obj M ≅ (modulePullback B _ hZ m').obj M :=
   eqToIso (by rw [h])
@@ -144,15 +146,15 @@ read as an abstract property `Conv` of inverse systems:
 * `hBC`, `hSF`: the convention passes to the system of fibres `Xᵢ ×_{Yᵢ} h_V`, and the scheme
   the site sees as the limit of a system of schemes satisfying it is their limit as schemes;
 * `h0D3A`: Stacks 0D3A at a residue field, over a Noetherian scheme of the site. -/
-theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Conv : ∀ {J : Type u} [Category.{u} J],
-      (J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) → Prop)
-    (h0A0X : ∀ (U : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
-      ∀ {X' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+      (J ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) → Prop)
+    (h0A0X : ∀ (U : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
+      ∀ {X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (f' : X' ⟶ representedAlgebraicSpace B _ hZ U), IsProper B _ hZ f'.hom →
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-        (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+        (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
         (eX : DX.limitCone.pt ≅ X'.obj) (eY : DY.limitCone.pt ≅ yoneda.obj U),
         (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
           eX.hom ≫ f'.hom ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -160,18 +162,18 @@ theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (
         (∀ i : I, IsFinitePresentation B _ hZ (terminal.from (DY.system.obj (op i)))) ∧
         Conv DX.system ∧ Conv DY.system)
     (h07SQ : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system →
         IsAffineSpace B _ hZ D.limitCone.pt →
           ∃ i, D.base ≤ i ∧ IsAffineSpace B _ hZ (D.system.obj (op i)))
     (h07SR : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system →
         D.limitCone.pt.IsRepresentable → ∃ i, (D.system.obj (op i)).IsRepresentable)
     (h07SF : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J]
-      (D : J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), Conv D →
+      (D : J ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), Conv D →
         (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
           ∀ i, IsAffineHom B _ hZ (limit.π D i))
     (h0D2X : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system →
       ∀ (L : Modules.{u, u} B _ hZ D.limitCone.pt D.limitAlgebraicSpace),
         IsInvertibleModule ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ L →
         ∃ (i : I) (Lᵢ : Modules.{u, u} B _ hZ (D.system.obj (op i)) (D.algebraicSpace i)),
@@ -180,50 +182,50 @@ theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (
               (⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ : AlgebraicSpaces B _ hZ) ⟶
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩)).obj Lᵢ))
     (hBC : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
-      (V : BigFppfOver B (⊤_ Scheme.{u}) hZ), IsAffine ((BigFppfOver.toScheme B _ hZ).obj V) →
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj V) →
       ∀ (k : yoneda.obj V ⟶ DY.limitCone.pt), Conv DX.system → Conv DY.system →
         Conv (constantBaseChangeSystem φ k))
     (hSF : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system → ∀ i₀ : I,
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system → ∀ i₀ : I,
         (D.system.obj (op i₀)).IsRepresentable →
-        ∀ W : Over (op i₀) ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ,
+        ∀ W : Over (op i₀) ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ,
           Nonempty (W ⋙ yoneda ≅ Over.forget (op i₀) ⋙ D.system) →
             PreservesLimit W (BigFppfOver.toScheme B _ hZ))
-    (h0D3A : ∀ (T : BigFppfOver B (⊤_ Scheme.{u}) hZ),
+    (h0D3A : ∀ (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
       _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B _ hZ).obj T) →
-      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (fᵢ : Xᵢ ⟶ representedAlgebraicSpace B _ hZ T), IsProper B _ hZ fᵢ.hom →
       ∀ (Lᵢ : Modules.{u, u} B _ hZ Xᵢ.obj Xᵢ.property),
         Stacks.SheafOfModules.IsInvertible (structurePresheaf B _ hZ Xᵢ.obj)
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B _ hZ Xᵢ.obj Xᵢ.property).O)).property Lᵢ →
       ∀ y : (BigFppfOver.toScheme B _ hZ).obj T,
-        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
+        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
           (f₀ : X₀ ⟶ representedAlgebraicSpace B _ hZ
             (residueFieldObject B _ hZ T y (B.residueField_spec_contains T.left.property y))),
           IsPullback p₀ f₀ fᵢ (ObjectProperty.homMk (yoneda.map
             (residueFieldMap B _ hZ T y (B.residueField_spec_contains T.left.property y)))) →
           IsRelativelyAmple B _ hZ f₀ ((modulePullback B _ hZ p₀).obj Lᵢ)) →
         ∃ V : ((BigFppfOver.toScheme B _ hZ).obj T).Opens, y ∈ V ∧
-          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
+          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
             (f₁ : X₁ ⟶ representedAlgebraicSpace B _ hZ (openSub T V)),
             IsPullback p₁ f₁ fᵢ (ObjectProperty.homMk (yoneda.map (openSubHom T V))) →
             IsRelativelyAmple B _ hZ f₁ ((modulePullback B _ hZ p₁).obj Lᵢ)) :
-    AmpleSpreadsFromResidueFieldsToOpens B (⊤_ Scheme.{u}) hZ := by
+    AmpleSpreadsFromResidueFieldsToOpens B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := by
   intro U hU X' f' hf' L' hL' u hres
   obtain ⟨I, _, _, DX, DY, φ, eX, eY, hcomm, hφ, hfpY, hconvX, hconvY⟩ := h0A0X U hU f' hf'
   have : Nonempty I := ⟨DX.base⟩
   -- the residue field of `u`
   let κ := residueFieldObject B _ hZ U u (B.residueField_spec_contains U.left.property u)
   let res : κ ⟶ U := residueFieldMap B _ hZ U u (B.residueField_spec_contains U.left.property u)
-  have hκ : IsAffine ((BigFppfOver.toScheme B _ hZ).obj κ) := by
-    change IsAffine (Spec (.of (U.left.obj.residueField u)))
+  have hκ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj κ) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u)))
     infer_instance
   -- the limit and the stages as algebraic spaces
-  let XL : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨DX.limitCone.pt, DX.limitAlgebraicSpace⟩
-  let YL : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨DY.limitCone.pt, DY.limitAlgebraicSpace⟩
-  let Xs : I → AlgebraicSpaces B (⊤_ Scheme.{u}) hZ :=
+  let XL : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨DX.limitCone.pt, DX.limitAlgebraicSpace⟩
+  let YL : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨DY.limitCone.pt, DY.limitAlgebraicSpace⟩
+  let Xs : I → AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     fun i => ⟨DX.system.obj (op i), DX.algebraicSpace i⟩
   let eXa : XL ≅ X' := ObjectProperty.isoMk _ eX
   let eYa : YL ≅ representedAlgebraicSpace B _ hZ U := ObjectProperty.isoMk _ eY
@@ -247,7 +249,7 @@ theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (
   have hLlim := Stacks.SheafOfModules.isInvertible_pullbackModules_obj
       (f := smallEtaleRingedToposModulesHom B _ hZ eXa.hom) (L := L') (hL := hL')
   obtain ⟨iL, LiL, hLiL, ⟨eL⟩⟩ := h0D2X DX hconvX Llim hLlim
-  have eL' : ∀ {Z : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ} (q : Z ⟶ X'),
+  have eL' : ∀ {Z : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (q : Z ⟶ X'),
       (modulePullback B _ hZ q).obj L' ≅
         (modulePullback B _ hZ (q ≫ eXa.inv ≫ πX iL)).obj LiL := fun {Z} q =>
     (modulePullbackCast (by rw [Category.assoc, Iso.inv_hom_id, Category.comp_id] :
@@ -262,7 +264,7 @@ theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (
   have hLi := Stacks.SheafOfModules.isInvertible_pullbackModules_obj
       (f := smallEtaleRingedToposModulesHom B _ hZ (tX hiL)) (L := LiL) (hL := hLiL)
   -- ampleness on the fibre of the limit
-  have hampW : ∀ ⦃X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ XL)
+  have hampW : ∀ ⦃X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ XL)
       (f₀ : X₀ ⟶ representedAlgebraicSpace B _ hZ κ),
       IsPullback p₀ f₀ (ObjectProperty.homMk fL : XL ⟶ YL) (ObjectProperty.homMk k) →
         IsRelativelyAmple B _ hZ f₀ ((modulePullback B _ hZ (p₀ ≫ πX i)).obj Li) := by
@@ -293,7 +295,7 @@ theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (
   obtain ⟨T, hT, ⟨eT⟩⟩ := isAffineSpace_of_isAffineHom
     (DY.system.map (homOfLE (hi₁.trans hij)).op) (DY.transition_affine _) hY₁
   have hTn := isNoetherian_toScheme_of_isFinitePresentation_terminal T hT eT (hfpY j)
-  let Ysj : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨DY.system.obj (op j), DY.algebraicSpace j⟩
+  let Ysj : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨DY.system.obj (op j), DY.algebraicSpace j⟩
   let eTa : Ysj ≅ representedAlgebraicSpace B _ hZ T := ObjectProperty.isoMk _ eT
   let fj : Xs j ⟶ representedAlgebraicSpace B _ hZ T :=
     (ObjectProperty.homMk (φ.app (op j)) : Xs j ⟶ Ysj) ≫ eTa.hom
@@ -329,7 +331,7 @@ theorem ampleSpreadsFromResidueFieldsToOpens_of_approximation (hZ : B.Contains (
       ((modulePullbackCompIso B _ hZ (b ≫ tX hij) (tX hiL)).app LiL).symm ≪≫
       ((modulePullbackCompIso B _ hZ b (tX hij)).app Li).symm
   -- ampleness on the residue-field fibre of the stage
-  have hfib : ∀ ⦃X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xs j)
+  have hfib : ∀ ⦃X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xs j)
       (f₀ : X₀ ⟶ representedAlgebraicSpace B _ hZ κ),
       IsPullback p₀ f₀ fj (ObjectProperty.homMk (yoneda.map (res ≫ a))) →
         IsRelativelyAmple B _ hZ f₀ ((modulePullback B _ hZ p₀).obj Lj) := by
@@ -363,15 +365,15 @@ over the integers): the reduction to claim (A) over the integers is
 and its use of Stacks 0D3C is `AlgebraicGeometry.Space.relativeAmpleFpqcDescends`. It is not
 registered: the inputs are results not yet proved here. -/
 theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_approximation
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Conv : ∀ {J : Type u} [Category.{u} J],
-      (J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) → Prop)
-    (h0A0X : ∀ (U : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
-      ∀ {X' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+      (J ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) → Prop)
+    (h0A0X : ∀ (U : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
+      ∀ {X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (f' : X' ⟶ representedAlgebraicSpace B _ hZ U), IsProper B _ hZ f'.hom →
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-        (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+        (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
         (eX : DX.limitCone.pt ≅ X'.obj) (eY : DY.limitCone.pt ≅ yoneda.obj U),
         (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
           eX.hom ≫ f'.hom ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -379,18 +381,18 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_approximation
         (∀ i : I, IsFinitePresentation B _ hZ (terminal.from (DY.system.obj (op i)))) ∧
         Conv DX.system ∧ Conv DY.system)
     (h07SQ : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system →
         IsAffineSpace B _ hZ D.limitCone.pt →
           ∃ i, D.base ≤ i ∧ IsAffineSpace B _ hZ (D.system.obj (op i)))
     (h07SR : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system →
         D.limitCone.pt.IsRepresentable → ∃ i, (D.system.obj (op i)).IsRepresentable)
     (h07SF : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J]
-      (D : J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), Conv D →
+      (D : J ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), Conv D →
         (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
           ∀ i, IsAffineHom B _ hZ (limit.π D i))
     (h0D2X : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system →
       ∀ (L : Modules.{u, u} B _ hZ D.limitCone.pt D.limitAlgebraicSpace),
         IsInvertibleModule ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ L →
         ∃ (i : I) (Lᵢ : Modules.{u, u} B _ hZ (D.system.obj (op i)) (D.algebraicSpace i)),
@@ -399,33 +401,33 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_approximation
               (⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ : AlgebraicSpaces B _ hZ) ⟶
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩)).obj Lᵢ))
     (hBC : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
-      (V : BigFppfOver B (⊤_ Scheme.{u}) hZ), IsAffine ((BigFppfOver.toScheme B _ hZ).obj V) →
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj V) →
       ∀ (k : yoneda.obj V ⟶ DY.limitCone.pt), Conv DX.system → Conv DY.system →
         Conv (constantBaseChangeSystem φ k))
     (hSF : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), Conv D.system → ∀ i₀ : I,
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), Conv D.system → ∀ i₀ : I,
         (D.system.obj (op i₀)).IsRepresentable →
-        ∀ W : Over (op i₀) ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ,
+        ∀ W : Over (op i₀) ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ,
           Nonempty (W ⋙ yoneda ≅ Over.forget (op i₀) ⋙ D.system) →
             PreservesLimit W (BigFppfOver.toScheme B _ hZ))
-    (h0D3A : ∀ (T : BigFppfOver B (⊤_ Scheme.{u}) hZ),
+    (h0D3A : ∀ (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
       _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B _ hZ).obj T) →
-      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (fᵢ : Xᵢ ⟶ representedAlgebraicSpace B _ hZ T), IsProper B _ hZ fᵢ.hom →
       ∀ (Lᵢ : Modules.{u, u} B _ hZ Xᵢ.obj Xᵢ.property),
         Stacks.SheafOfModules.IsInvertible (structurePresheaf B _ hZ Xᵢ.obj)
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B _ hZ Xᵢ.obj Xᵢ.property).O)).property Lᵢ →
       ∀ y : (BigFppfOver.toScheme B _ hZ).obj T,
-        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
+        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
           (f₀ : X₀ ⟶ representedAlgebraicSpace B _ hZ
             (residueFieldObject B _ hZ T y (B.residueField_spec_contains T.left.property y))),
           IsPullback p₀ f₀ fᵢ (ObjectProperty.homMk (yoneda.map
             (residueFieldMap B _ hZ T y (B.residueField_spec_contains T.left.property y)))) →
           IsRelativelyAmple B _ hZ f₀ ((modulePullback B _ hZ p₀).obj Lᵢ)) →
         ∃ V : ((BigFppfOver.toScheme B _ hZ).obj T).Opens, y ∈ V ∧
-          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
+          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
             (f₁ : X₁ ⟶ representedAlgebraicSpace B _ hZ (openSub T V)),
             IsPullback p₁ f₁ fᵢ (ObjectProperty.homMk (yoneda.map (openSubHom T V))) →
             IsRelativelyAmple B _ hZ f₁ ((modulePullback B _ hZ p₁).obj Lᵢ))
@@ -447,3 +449,4 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_approximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

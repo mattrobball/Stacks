@@ -43,13 +43,15 @@ Stacks 02RU on the generic fibre (Stacks 02S2).
 * [Stacks Project, Tag 0EQC](https://stacks.math.columbia.edu/tag/0EQC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Order
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -57,7 +59,7 @@ attribute [local instance] pointTopology
 
 section OpenChart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {V : BigFppfOver B S hS} (β : yoneda.obj V ⟶ X) (hβ : IsOpenImmersion B S hS β)
 
@@ -77,21 +79,21 @@ include hX hβ in
 /-- The scheme of an open chart of an integral algebraic space is integral, once nonempty. -/
 theorem isIntegral_toScheme_obj_of_isOpenImmersion (hInt : IsIntegralSpace B S hS X)
     [Nonempty ((BigFppfOver.toScheme B S hS).obj V)] :
-    IsIntegral ((BigFppfOver.toScheme B S hS).obj V) := by
+    AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj V) := by
   have _ : IrreducibleSpace (points B S hS X) := hInt.2.2
   have _ : IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj V) :=
     (isOpenEmbedding_pointsMap_pointsEquivScheme_symm B S hS hX β hβ).irreducibleSpace
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} => IsReduced Y) hX).mp
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
+    (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) hX).mp
       hInt.1 V β (presheaf_etale_of_isOpenImmersion B S hS hβ)
-  exact (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
+  exact (AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
 
 include hX hβ in
 /-- The scheme of an open chart of a locally Noetherian algebraic space is locally Noetherian. -/
 theorem isLocallyNoetherian_toScheme_obj_of_isOpenImmersion
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y)) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-  (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y) hX).mp
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y)) :
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) hX).mp
     hN V β (presheaf_etale_of_isOpenImmersion B S hS hβ)
 
 include hβ in
@@ -130,17 +132,17 @@ its image. -/
 theorem coheight_eq_codimension_pointsMap (hdec : IsDecentSpace B S hS X)
     [QuasiSober ((BigFppfOver.toScheme B S hS).obj V)]
     (v : (BigFppfOver.toScheme B S hS).obj V) :
-    coheight v = codimension (IrreducibleCloseds.closureSingleton
+    coheight v = codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
       (pointsMap B S hS (yoneda.obj V) β ((pointsEquivScheme B S hS V).symm v))) := by
   have _ : T0Space (points B S hS X) := t0Space_points_of_isDecentSpace B S hS hX hdec
   set j := pointsMap B S hS (yoneda.obj V) β ∘ (pointsEquivScheme B S hS V).symm
   have hj := isOpenEmbedding_pointsMap_pointsEquivScheme_symm B S hS hX β hβ
-  have hmap : IrreducibleCloseds.map j hj.continuous (IrreducibleCloseds.closureSingleton v) =
-      IrreducibleCloseds.closureSingleton (j v) := by
+  have hmap : IrreducibleCloseds.map j hj.continuous (TopologicalSpace.IrreducibleCloseds.closureSingleton v) =
+      TopologicalSpace.IrreducibleCloseds.closureSingleton (j v) := by
     ext : 1
-    simp only [IrreducibleCloseds.coe_map, IrreducibleCloseds.coe_closureSingleton]
+    simp only [IrreducibleCloseds.coe_map, TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
     rw [closure_image_closure hj.continuous, Set.image_singleton]
-  have hc := hj.coheight_map (IrreducibleCloseds.closureSingleton v)
+  have hc := hj.coheight_map (TopologicalSpace.IrreducibleCloseds.closureSingleton v)
   rw [hmap] at hc
   rw [← coheight_orderIso
     (irreducibleSetEquivPoints (α := ((BigFppfOver.toScheme B S hS).obj V))).symm v]
@@ -150,7 +152,7 @@ end OpenChart
 
 /-- Integral closed subspaces of a decent algebraic space with the same ambient generic point are
 equal. -/
-private theorem eq_of_ambientGenericPoint_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem eq_of_ambientGenericPoint_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) {Z Z' : IntegralClosedSubspace B S hS X}
     (h : Z.ambientGenericPoint B S hS = Z'.ambientGenericPoint B S hS) : Z = Z' := by
@@ -289,7 +291,7 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
   have hβ : IsOpenImmersion D.site D.base D.base_mem β :=
     MorphismProperty.RespectsIso.precomp _ eV.hom Vsub.ι hV.2
   set q₀ : Vsub.toFunctor ⟶ U.toFunctor := U.fromPreimage q
-  have hsq : IsPullback q₀ Vsub.ι U.ι q := Subfunctor.isPullback_preimage q U
+  have hsq : IsPullback q₀ Vsub.ι U.ι q := CategoryTheory.Subfunctor.isPullback_preimage q U
   have hq₀ : IsProper D.site D.base D.base_mem q₀ :=
     isProper_of_isPullback' hV.1 hW.1 hU.1 hW'.1 hsq.flip hqp
   set π : Vo ⟶ To := Yoneda.fullyFaithful.preimage (eV.hom ≫ q₀ ≫ eT.inv)
@@ -350,13 +352,13 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
   obtain ⟨vξ, -⟩ := hrangeβ ξ (by rw [hqgen]; exact hξ'U)
   have _ : Nonempty Vs := ⟨vξ⟩
   have _ : Nonempty Ts := ⟨πs vξ⟩
-  have _ : IsIntegral Vs := isIntegral_toScheme_obj_of_isOpenImmersion D.site D.base D.base_mem
+  have _ : AlgebraicGeometry.IsIntegral Vs := isIntegral_toScheme_obj_of_isOpenImmersion D.site D.base D.base_mem
     hW.1 β hβ hWint
-  have _ : IsIntegral Ts := isIntegral_toScheme_obj_of_isOpenImmersion D.site D.base D.base_mem
+  have _ : AlgebraicGeometry.IsIntegral Ts := isIntegral_toScheme_obj_of_isOpenImmersion D.site D.base D.base_mem
     hW'.1 α hα hW'int
-  have _ : IsLocallyNoetherian Vs := isLocallyNoetherian_toScheme_obj_of_isOpenImmersion
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Vs := isLocallyNoetherian_toScheme_obj_of_isOpenImmersion
     D.site D.base D.base_mem hW.1 β hβ hN
-  have _ : IsLocallyNoetherian Ts := isLocallyNoetherian_toScheme_obj_of_isOpenImmersion
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Ts := isLocallyNoetherian_toScheme_obj_of_isOpenImmersion
     D.site D.base D.base_mem hW'.1 α hα hN'
   have _ : AlgebraicGeometry.IsProper πs :=
     isProper_toScheme_of_isProper_yoneda D.site D.base D.base_mem π hπprop
@@ -393,7 +395,7 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
     hW.1 β hβ f
   have hg0 : g ≠ 0 := by
     intro hg0
-    obtain ⟨Ua, hUa, hvUa⟩ : ∃ Ua : Vs.Opens, IsAffineOpen Ua ∧ vξ ∈ Ua := by
+    obtain ⟨Ua, hUa, hvUa⟩ : ∃ Ua : Vs.Opens, AlgebraicGeometry.IsAffineOpen Ua ∧ vξ ∈ Ua := by
       obtain ⟨-, ⟨Wa, hWa, rfl⟩, hvWa, -⟩ := Vs.isBasis_affineOpens.exists_subset_of_mem_open
         (show vξ ∈ (⊤ : Vs.Opens) from trivial) (⊤ : Vs.Opens).is_open'
       exact ⟨Wa, hWa, hvWa⟩
@@ -403,7 +405,7 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
       (⟨vξ, hvUa⟩ : Ua))).ne_zero h
   have htr := toNat_trdeg_residueFieldMap_eq_one_of_deltaValue_drop D sW hW hWint sW' hW' hW'int
     q hq hqp.2.1.1 k hWd hW'd hqgen β α hβ hα π hcomm (_root_.genericPoint Vs) hgV
-  have _ : LocallyOfFiniteType πs := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFiniteType πs := inferInstance
   have hdimV : Stacks.Chow.schemeDeltaDimension C (πs ≫ 𝟙 Ts) =
       ((C.dimensionFunction (_root_.genericPoint Ts) + 1 : ℤ) : EInt) := by
     rw [Stacks.Chow.schemeDeltaDimension_eq_genericPoint,
@@ -502,13 +504,13 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
     have hord : Vs.ord g v = 0 := by
       have hcoh : coheight v ≠ 1 := by
         intro h1
-        have h2 := ringKrullDim_stalk_eq_coheight v
+        have h2 := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight v
         rw [h1, hvg] at h2
         have h3 : ringKrullDim (Vs.presheaf.stalk (_root_.genericPoint Vs)) = 0 :=
           ringKrullDim_eq_zero_of_field Vs.functionField
         rw [h3] at h2
         exact absurd h2 (by decide)
-      exact Scheme.ord_eq_zero_of_coheight_neq_one hcoh g
+      exact AlgebraicGeometry.Scheme.ord_eq_zero_of_coheight_neq_one hcoh g
     rw [hcZ, hord, zero_mul, zero_mul]
   have hne : jV v ≠ ξ := fun h => hvg (hjVemb.injective (h.trans hgV.symm))
   have hδz : D.deltaValue sW (jV v) = k := deltaValue_eq_of_pointsMap_eq_genericPoint D sW hW
@@ -534,7 +536,7 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
     exact h2.eq h1
   have hcoh : coheight v = 1 := by
     rw [coheight_eq_codimension_pointsMap D.site D.base D.base_mem hW.1 β hβ hdec v]
-    have hcl : IrreducibleCloseds.closureSingleton (jV v) =
+    have hcl : TopologicalSpace.IrreducibleCloseds.closureSingleton (jV v) =
         integralClosedSubspaceSupport D.site D.base D.base_mem hW.1 (Φ v) := by
       refine IrreducibleCloseds.ext ?_
       have h2 := (Φ v).isGenericPoint_ambientGenericPoint D.site D.base D.base_mem hW.1
@@ -575,3 +577,4 @@ end DimensionDrop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

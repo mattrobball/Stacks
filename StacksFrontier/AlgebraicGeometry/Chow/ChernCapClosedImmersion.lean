@@ -82,7 +82,7 @@ theorem imageIsoOfIsClosedImmersion_inv_comp_base (W : X.IdealSheafData) :
 /-- The scheme-theoretic image under a closed immersion of an integral closed subscheme of
 delta-dimension `k + 1` again has delta-dimension `k + 1`: the two are isomorphic over the
 base. -/
-theorem schemeDeltaDimension_subscheme_map (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem schemeDeltaDimension_subscheme_map (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt)) :
     schemeDeltaDimension C ((W.map p).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt) := by
   have _ := hW
@@ -106,7 +106,7 @@ def pullbackComponentRule : FirstChernComponentCycleRule C sX k := fun W hW hDim
 /-- The component cycle on `X` of the transported rule at an integral closed subscheme is the
 pushforward to `X` of the value of the rule on `Y` at the scheme-theoretic image. -/
 theorem firstChernComponentCycle_pullbackComponentRule (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt)) :
     firstChernComponentCycle C sX k (pullbackComponentRule C sX sY p hp k chernY) W hW hDim =
       properPushforward C ((W.map p).subschemeι ≫ sY) sX
@@ -147,7 +147,7 @@ theorem firstChernComponentCycleAt_pullbackComponentRule (x : X)
         (firstChernComponentCycleAt C sX k (pullbackComponentRule C sX sY p hp k chernY) x) =
       firstChernComponentCycleAt C sY k chernY (p.base x) := by
   set W := integralComponentAt x with hWdef
-  have hW : IsIntegral W.subscheme := isIntegral_integralComponentAt x
+  have hW : AlgebraicGeometry.IsIntegral W.subscheme := isIntegral_integralComponentAt x
   have hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt) :=
     schemeDeltaDimension_integralComponentAt_of_eq C sX hx
   rw [firstChernComponentCycleAt_eq C sX k (pullbackComponentRule C sX sY p hp k chernY) hx,

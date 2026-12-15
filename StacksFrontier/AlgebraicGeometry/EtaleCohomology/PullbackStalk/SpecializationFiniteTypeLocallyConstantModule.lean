@@ -71,17 +71,19 @@ finitely-many-irreducible-components hypothesis along an étale morphism (Tag 0B
 * [Stacks Project, Tag 0GJ7](https://stacks.math.columbia.edu/tag/0GJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ConstantSheaf
 
 universe u r
 
 attribute [local instance] AlgebraicGeometry.preservesFilteredColimitsOfSize_forget_moduleCatMax
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type r)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Λ : Type r)
   [CommRing Λ] {U : SmallEtale B S hS} {E : ModuleCat.{max (u + 1) r} Λ}
   {P : (SmallEtale B S hS)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} Λ}
 
@@ -326,3 +328,4 @@ public theorem isFiniteTypeLocallyConstantModuleSheaf_iff_stalks_and_specializat
 end AlgebraicGeometry
 
 end
+end Stacks

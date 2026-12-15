@@ -58,13 +58,15 @@ images) comes from `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ExteriorPowe
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w a
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- Finitely many covering sieves on one object have a common covering refinement. The topology
 is closed under binary intersections, and this is the induction over a `Fin`-indexed family. -/
@@ -82,6 +84,7 @@ theorem exists_mem_forall_fin {C : Type u} [Category.{v} C] (J : GrothendieckTop
 end CategoryTheory.GrothendieckTopology
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section ImageSieve
 
@@ -92,12 +95,12 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 presheaf of modules provides for its own sections. -/
 theorem mem_imageSieve_of_app_eq {X : Cᵒᵖ} (y : G.obj X) {V : C} (f : V ⟶ X.unop)
     (z : F.obj (op V)) (h : α.app (op V) z = G.map f.op y) :
-    Presheaf.imageSieve ((toPresheaf _).map α) y f := ⟨z, h⟩
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y f := ⟨z, h⟩
 
 /-- The local lift supplied by membership in the image sieve of a morphism of presheaves of
 modules. -/
 theorem exists_app_eq_of_mem_imageSieve {X : Cᵒᵖ} (y : G.obj X) {V : C} (f : V ⟶ X.unop)
-    (hf : Presheaf.imageSieve ((toPresheaf _).map α) y f) :
+    (hf : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y f) :
     ∃ z : F.obj (op V), α.app (op V) z = G.map f.op y := hf
 
 /-- A morphism of presheaves of modules is linear on sections. -/
@@ -107,16 +110,16 @@ theorem app_smul {X : Cᵒᵖ} (r : (O ⋙ forget₂ _ RingCat).obj X) (z : F.ob
 
 /-- Zero lifts along any morphism of presheaves of modules. -/
 theorem mem_imageSieve_zero {X : Cᵒᵖ} {V : C} (f : V ⟶ X.unop) :
-    Presheaf.imageSieve ((toPresheaf _).map α) (0 : G.obj X) f := by
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) (0 : G.obj X) f := by
   refine mem_imageSieve_of_app_eq α 0 f 0 ?_
   rw [map_zero]
   exact (map_zero (G.restrictₛₗ f.op)).symm
 
 /-- A sum of two sections liftable along one arrow is liftable along it. -/
 theorem mem_imageSieve_add {X : Cᵒᵖ} (y y' : G.obj X) {V : C} (f : V ⟶ X.unop)
-    (hf : Presheaf.imageSieve ((toPresheaf _).map α) y f)
-    (hf' : Presheaf.imageSieve ((toPresheaf _).map α) y' f) :
-    Presheaf.imageSieve ((toPresheaf _).map α) (y + y') f := by
+    (hf : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y f)
+    (hf' : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y' f) :
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) (y + y') f := by
   obtain ⟨z, hz⟩ := exists_app_eq_of_mem_imageSieve α y f hf
   obtain ⟨z', hz'⟩ := exists_app_eq_of_mem_imageSieve α y' f hf'
   refine mem_imageSieve_of_app_eq α (y + y') f (z + z') ?_
@@ -126,8 +129,8 @@ theorem mem_imageSieve_add {X : Cᵒᵖ} (y y' : G.obj X) {V : C} (f : V ⟶ X.u
 /-- A scalar multiple of a section liftable along one arrow is liftable along it. -/
 theorem mem_imageSieve_smul {X : Cᵒᵖ} (y : G.obj X) {V : C} (f : V ⟶ X.unop)
     (r : (O ⋙ forget₂ _ RingCat).obj X)
-    (hf : Presheaf.imageSieve ((toPresheaf _).map α) y f) :
-    Presheaf.imageSieve ((toPresheaf _).map α) (r • y) f := by
+    (hf : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y f) :
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) (r • y) f := by
   obtain ⟨z, hz⟩ := exists_app_eq_of_mem_imageSieve α y f hf
   refine mem_imageSieve_of_app_eq α (r • y) f ((O ⋙ forget₂ _ RingCat).map f.op r • z) ?_
   rw [app_smul, hz]
@@ -145,22 +148,22 @@ surjective. -/
 theorem mem_imageSieve_of_surjective
     (hα : ∀ (X : Cᵒᵖ) (y : G.obj X), ∃ z : F.obj X, α.app X z = y)
     (X : Cᵒᵖ) (y : G.obj X) :
-    Presheaf.imageSieve ((toPresheaf _).map α) y ∈ J X.unop := by
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y ∈ J X.unop := by
   refine J.superset_covering (fun V f _ => ?_) (J.top_mem X.unop)
   obtain ⟨z, hz⟩ := hα X y
   refine mem_imageSieve_of_app_eq α y f (F.map f.op z) ?_
-  rw [naturality_apply, hz]
+  rw [_root_.PresheafOfModules.naturality_apply, hz]
 
 /-- A wedge of `n` local sections of `G` lifts along `extPowMap n α` wherever all `n` of its
 factors lift along `α`. -/
 theorem imageSieve_extPowMap_ιMulti_mem (n : ℕ)
-    (hα : ∀ (X : Cᵒᵖ) (y : G.obj X), Presheaf.imageSieve ((toPresheaf _).map α) y ∈ J X.unop)
+    (hα : ∀ (X : Cᵒᵖ) (y : G.obj X), Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y ∈ J X.unop)
     (X : Cᵒᵖ) (s : Fin n → G.obj X) :
-    Presheaf.imageSieve ((toPresheaf _).map (extPowMap n α))
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map (extPowMap n α))
         ((extPowSections n G X).symm
           (exteriorPower.ιMulti ((O ⋙ forget₂ _ RingCat).obj X) n s)) ∈ J X.unop := by
-  obtain ⟨T, hT, hTle⟩ := J.exists_mem_forall_fin
-    (fun i => Presheaf.imageSieve ((toPresheaf _).map α) (s i)) fun i => hα X (s i)
+  obtain ⟨T, hT, hTle⟩ := (CategoryTheory.GrothendieckTopology.exists_mem_forall_fin J
+    (fun i => Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) (s i))) fun i => hα X (s i)
   refine J.superset_covering (fun V f hf => ?_) hT
   choose t ht using fun i => exists_app_eq_of_mem_imageSieve α (s i) f (hTle f hf i)
   refine mem_imageSieve_of_app_eq (extPowMap n α) _ f
@@ -177,12 +180,12 @@ theorem imageSieve_extPowMap_ιMulti_mem (n : ℕ)
 `extPow n G` is an `O(X)`-linear combination of wedges, and each wedge lifts on the common
 refinement of the image sieves of its factors. -/
 theorem imageSieve_extPowMap_mem (n : ℕ)
-    (hα : ∀ (X : Cᵒᵖ) (y : G.obj X), Presheaf.imageSieve ((toPresheaf _).map α) y ∈ J X.unop)
+    (hα : ∀ (X : Cᵒᵖ) (y : G.obj X), Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y ∈ J X.unop)
     (X : Cᵒᵖ) (y : (extPow n G).obj X) :
-    Presheaf.imageSieve ((toPresheaf _).map (extPowMap n α)) y ∈ J X.unop := by
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map (extPowMap n α)) y ∈ J X.unop := by
   have hspan : ∀ t ∈ Submodule.span ((O ⋙ forget₂ _ RingCat).obj X)
       (Set.range (exteriorPower.ιMulti ((O ⋙ forget₂ _ RingCat).obj X) n (M := G.obj X))),
-      Presheaf.imageSieve ((toPresheaf _).map (extPowMap n α))
+      Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map (extPowMap n α))
         ((extPowSections n G X).symm t) ∈ J X.unop := by
     intro t ht
     induction ht using Submodule.span_induction with
@@ -216,18 +219,18 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) {O : Cᵒᵖ
 on a covering sieve, then lift each of those lifts along `α`, and apply transitivity of the
 topology. -/
 theorem mem_imageSieve_comp
-    (hα : ∀ (X : Cᵒᵖ) (y : G.obj X), Presheaf.imageSieve ((toPresheaf _).map α) y ∈ J X.unop)
-    (hβ : ∀ (X : Cᵒᵖ) (y : H.obj X), Presheaf.imageSieve ((toPresheaf _).map β) y ∈ J X.unop)
+    (hα : ∀ (X : Cᵒᵖ) (y : G.obj X), Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map α) y ∈ J X.unop)
+    (hβ : ∀ (X : Cᵒᵖ) (y : H.obj X), Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map β) y ∈ J X.unop)
     (X : Cᵒᵖ) (y : H.obj X) :
-    Presheaf.imageSieve ((toPresheaf _).map (α ≫ β)) y ∈ J X.unop := by
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf _).map (α ≫ β)) y ∈ J X.unop := by
   refine J.transitive (hβ X y) _ fun V f hf => ?_
   obtain ⟨z, hz⟩ := exists_app_eq_of_mem_imageSieve β y f hf
   refine J.superset_covering (fun W g hg => ?_) (hα (op V) z)
   obtain ⟨t, ht⟩ := exists_app_eq_of_mem_imageSieve α z g hg
   refine mem_imageSieve_of_app_eq (α ≫ β) y (g ≫ f) t ?_
-  rw [comp_app]
-  change Hom.app β (op W) (Hom.app α (op W) t) = _
-  rw [ht, naturality_apply, hz, ← map_comp_apply]
+  rw [_root_.PresheafOfModules.comp_app]
+  change _root_.PresheafOfModules.Hom.app β (op W) (_root_.PresheafOfModules.Hom.app α (op W) t) = _
+  rw [ht, _root_.PresheafOfModules.naturality_apply, hz, ← _root_.PresheafOfModules.map_comp_apply]
   rfl
 
 end Comp
@@ -235,3 +238,4 @@ end Comp
 end PresheafOfModules
 
 end
+end Stacks

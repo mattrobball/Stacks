@@ -27,11 +27,13 @@ are monic. This file removes that restriction as the source's proof does: the le
 * [Stacks Project, Tag 00UH](https://stacks.math.columbia.edu/tag/00UH)
 -/
 
+namespace Stacks
 open Polynomial
 
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks 00UH.** Let `p ∈ R[X]` be monic and `P ⊂ R` a prime. If `p mod P = f g` in
 `κ(P)[X]` with `f` and `g` coprime, then there are an étale ring map `R → R'`, a prime `Q ⊂ R'`
@@ -72,7 +74,7 @@ theorem exists_etale_bijective_residueFieldMap_lift_isCoprime_factorization.{u}
     (isCoprime_mul_unit_left_left (isUnit_C.mpr (isUnit_iff_ne_zero.mpr (inv_ne_zero hu0))) _ _).mpr
       ((isCoprime_mul_unit_left_right (isUnit_C.mpr (isUnit_iff_ne_zero.mpr hu0)) _ _).mpr Hpq)
   obtain ⟨R', _, _, _, Q, _, _, f', g', hbij, -, -, hmul, hcop, hf', hg'⟩ :=
-    exists_etale_bijective_residueFieldMap_and_map_eq_mul_and_isCoprime P p f₁ g₁ hp hf₁ hg₁ H₁
+    _root_.Algebra.exists_etale_bijective_residueFieldMap_and_map_eq_mul_and_isCoprime P p f₁ g₁ hp hf₁ hg₁ H₁
       Hpq₁
   -- Write `u = a / s` and invert `a s` in `R'`.
   obtain ⟨a', s', hs', has'⟩ := IsFractionRing.div_surjective (A := R ⧸ P) u
@@ -174,3 +176,5 @@ theorem exists_etale_bijective_residueFieldMap_lift_isCoprime_factorization.{u}
     rw [← mul_assoc, ← C_mul, ← map_mul, inv_mul_cancel₀ hu0, map_one, C_1, one_mul]
 
 end Algebra
+end
+end Stacks

@@ -40,17 +40,19 @@ other ways elements of fundamental groups arise:
 * [Stacks Project, Tag 0BQH](https://stacks.math.columbia.edu/tag/0BQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Elements given by automorphisms of the source are functorial**: `π₁(f)` sends the element of
 `α` at `z` to the element of `α` at `f(z)`. -/
-theorem etaleFundamentalGroupMap_sourceAutElement {X Y : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroupMap_sourceAutElement {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace Y] (f : X ⟶ Y) (z : GeometricPoint X) (α : z.source ≅ z.source)
     (hα : α.hom ≫ z.hom = z.hom) :
     etaleFundamentalGroupMap f z (z.sourceAutElement α hα) =
@@ -71,23 +73,23 @@ theorem galoisEquivEtaleFundamentalGroup_eq_sourceAutElement
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω] (σ : Gal(L/K)) (τ : Ω ≃ₐ[K] Ω)
     (hτ : ∀ l : L, τ (algebraMap L Ω l) = algebraMap L Ω (σ l))
-    (hα : (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op).hom ≫
+    (hα : (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op).hom ≫
       (algebraicClosureGeometricPoint K Ω).hom = (algebraicClosureGeometricPoint K Ω).hom) :
     galoisEquivEtaleFundamentalGroup K L Ω σ =
       (algebraicClosureGeometricPoint K Ω).sourceAutElement
-        (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op) hα := by
+        (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op) hα := by
   refine Aut.ext (Iso.ext (NatTrans.ext (funext fun Y => ?_)))
   ext p
   refine Subtype.ext ?_
   let y := (finiteEtaleFiberIso K L Ω).inv.app Y p
   have hy : (finiteEtaleFiberIso K L Ω).hom.app Y y = p :=
     congrArg (fun g => g p) (congrArg (fun η => η.app Y) (finiteEtaleFiberIso K L Ω).inv_hom_id)
-  have hf : p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+  have hf : p.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
       (separableFiberEquiv K L Ω Y y).val := by
     rw [← finiteEtaleFiberIso_apply K L Ω Y y, hy]
   refine (galoisEquivEtaleFundamentalGroup_apply K L Ω Y σ p _ hf).trans ?_
-  change _ = Spec.map (CommRingCat.ofHom (τ.toRingEquiv : Ω →+* Ω)) ≫ p.val
-  rw [hf, ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
+  change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (τ.toRingEquiv : Ω →+* Ω)) ≫ p.val
+  rw [hf, ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   ext l
   exact (hτ l).symm
@@ -96,7 +98,7 @@ theorem galoisEquivEtaleFundamentalGroup_eq_sourceAutElement
 `Ω`** (Tag 0BQH): the restriction to `L` of `τ ∈ Aut(Ω/K)` goes to the element of `Spec τ` at the
 geometric generic point. -/
 theorem galoisToFundamentalGroup_restrictNormal_eq_sourceAutElement
-    (X : Scheme.{u}) [IrreducibleSpace X]
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X]
     (L Ω : Type u) [Field L] [Field Ω]
     [Algebra (X.residueField (genericPoint X)) L]
     [IsSepClosure (X.residueField (genericPoint X)) L]
@@ -105,7 +107,7 @@ theorem galoisToFundamentalGroup_restrictNormal_eq_sourceAutElement
     [IsAlgClosed Ω]
     [Algebra.IsAlgebraic (X.residueField (genericPoint X)) Ω]
     (τ : Ω ≃ₐ[X.residueField (genericPoint X)] Ω)
-    (hα : (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op).hom ≫
+    (hα : (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op).hom ≫
       ((algebraicClosureGeometricPoint (X.residueField (genericPoint X)) Ω).map
         (X.fromSpecResidueField (genericPoint X))).hom =
       ((algebraicClosureGeometricPoint (X.residueField (genericPoint X)) Ω).map
@@ -114,13 +116,13 @@ theorem galoisToFundamentalGroup_restrictNormal_eq_sourceAutElement
     galoisToFundamentalGroup X L Ω (τ.restrictNormal L) =
       ((algebraicClosureGeometricPoint (X.residueField (genericPoint X)) Ω).map
         (X.fromSpecResidueField (genericPoint X))).sourceAutElement
-        (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op) hα := by
+        (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op) hα := by
   have : Normal (X.residueField (genericPoint X)) L := IsGalois.to_normal
-  have hα₀ : (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op).hom ≫
+  have hα₀ : (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op).hom ≫
       (algebraicClosureGeometricPoint (X.residueField (genericPoint X)) Ω).hom =
       (algebraicClosureGeometricPoint (X.residueField (genericPoint X)) Ω).hom := by
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 2
     ext c
     exact τ.commutes c
@@ -133,25 +135,26 @@ theorem galoisToFundamentalGroup_restrictNormal_eq_sourceAutElement
     (fun l => (AlgEquiv.restrictNormal_commutes τ L l).symm) hα₀]
   exact etaleFundamentalGroupMap_sourceAutElement (X.fromSpecResidueField (genericPoint X))
     (algebraicClosureGeometricPoint (X.residueField (genericPoint X)) Ω)
-    (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op) hα₀
+    (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op) hα₀
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra in
 /-- **An automorphism of `Ω` whose spectrum fixes a geometric point is an automorphism over the
 residue field at its image**: if `Spec τ ≫ t = t`, then `τ` fixes the image of the residue field
 `κ(t)` of `S` at the image of `t`. -/
-theorem GeometricPoint.exists_algEquiv_of_specMap_comp_hom {S : Scheme.{u}} (t : GeometricPoint S)
+theorem GeometricPoint.exists_algEquiv_of_specMap_comp_hom {S : AlgebraicGeometry.Scheme.{u}} (t : GeometricPoint S)
     (τ : t.residueField ≃+* t.residueField)
-    (hτ : Spec.map (CommRingCat.ofHom (τ : t.residueField →+* t.residueField)) ≫ t.hom = t.hom) :
+    (hτ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (τ : t.residueField →+* t.residueField)) ≫ t.hom = t.hom) :
     ∃ τ' : Gal(t.residueField / S.residueField (t.hom default)), τ'.toRingEquiv = τ := by
   have h := GeometricPoint.specMap_residueFieldHom_comp_fromSpecResidueField t
   have key : CommRingCat.ofHom (GeometricPoint.residueFieldHom t) ≫
       CommRingCat.ofHom (τ : t.residueField →+* t.residueField) =
       CommRingCat.ofHom (GeometricPoint.residueFieldHom t) := by
-    apply Spec.map_injective
-    rw [← cancel_mono (S.fromSpecResidueField (t.hom default)), Spec.map_comp, Category.assoc, h,
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [← cancel_mono (S.fromSpecResidueField (t.hom default)), AlgebraicGeometry.Spec.map_comp, Category.assoc, h,
       hτ]
   exact ⟨.ofCommutes τ fun a => congrArg (fun g => g.hom a) key, rfl⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

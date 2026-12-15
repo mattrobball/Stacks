@@ -55,17 +55,19 @@ required to be a monomorphism, which the consumers of this lemma need for other 
 * [Stacks Project, Tag 0AC8](https://stacks.math.columbia.edu/tag/0AC8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The shrinking step of Stacks 0AC8. If the morphism presenting a field-valued point `p` of
@@ -76,19 +78,19 @@ theorem exists_etale_chart_singleton_fibre_of_isQuasiCompact_fieldMorphism
     (hp : IsQuasiCompact B S hS (fieldMorphism B S hS Y p)) :
     ∃ (V : BigFppfOver B S hS) (ψ : yoneda.obj V ⟶ Y) (v : points B S hS (yoneda.obj V)),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) ψ ∧
       pointsMap B S hS (yoneda.obj V) ψ ⁻¹' {p.class B S hS Y} = {v} := by
   classical
   -- Every étale chart by an affine scheme has a finite fibre above the point `p` presents.
-  have hfin : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+  have hfin : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ χ : yoneda.obj V ⟶ Y, (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf χ →
       (pointsMap B S hS (yoneda.obj V) χ ⁻¹' {p.class B S hS Y}).Finite := by
     intro V hV χ hχ
     have hcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) := by
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
       infer_instance
     exact finite_fibre_pointsMap_of_isQuasiCompact_fieldMorphism B S hS p hp hcpt χ hχ
   -- An affine étale chart through that point.
@@ -124,13 +126,13 @@ theorem exists_etale_chart_singleton_fibre_of_isQuasiCompact_fieldMorphism
     exact Set.preimage_image_eq W (injective_pointsToScheme B S hS U)
   -- The restriction of the chart to it is again étale.
   have hjetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map (openSiteObjectHom B S hS U Wop)) :=
     presheaf_etale_yonedaMap_openSiteObjectHom B S hS U Wop
   have hQEc := inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have hQEpc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   -- Its map on points is injective with image `W`.
@@ -177,3 +179,4 @@ theorem exists_etale_chart_singleton_fibre_of_isQuasiCompact_fieldMorphism
 end AlgebraicGeometry.Space
 
 end
+end Stacks

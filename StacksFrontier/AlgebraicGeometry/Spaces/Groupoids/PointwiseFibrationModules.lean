@@ -22,15 +22,17 @@ subject to a unit and a cocycle condition.  This file sets up that dictionary.
   it defines.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- The structure sheaf of rings of the category of the object space of `G`. -/
@@ -43,8 +45,8 @@ abbrev arrRing := ringStructureSheafCore C S hS (fibredCategory C S hS G.arrows.
 
 /-- The structure sheaf of rings of the pointwise groupoid fibration of `G`. -/
 abbrev pointwiseRing := ringStructureSheafCore C S hS
-  (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-  (isFiberedInGroupoids_presheafOfGroupoids _) C.topology le_rfl
+  (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+  (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) C.topology le_rfl
 
 /-- Inverse image of modules along the target `t : 𝒮_R ⟶ 𝒮_U` (Stacks 06WE). -/
 abbrev targetPullback : SheafOfModules.{u} (objRing G) ⥤ SheafOfModules.{u} (arrRing G) :=
@@ -176,14 +178,14 @@ variable (G)
 projections to `BigFppfOver C S hS`. -/
 theorem pointwiseObjectInclusion_comp_p :
     pointwiseObjectInclusion G ⋙
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
       (fibredCategory C S hS G.objects.obj).val.p := rfl
 
 /-- Restriction of modules on the pointwise groupoid fibration to the object space. -/
 abbrev objectRestriction : SheafOfModules.{u} (pointwiseRing G) ⥤ SheafOfModules.{u} (objRing G) :=
   modulePullback C S hS (fibredCategory C S hS G.objects.obj).val.p
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-    (fibredCategory C S hS G.objects.obj).property (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+    (fibredCategory C S hS G.objects.obj).property (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (pointwiseObjectInclusion G) (pointwiseObjectInclusion_comp_p G) C.topology le_rfl
 
 variable {G}
@@ -436,22 +438,22 @@ theorem glueMap_pointwiseObjectInclusion (D : PointwiseDescentDatum G) {X Y : Ob
 theorem isIso_vertHom (T : BigFppfOver C S hS) {a b : G.objects.obj.obj (op T)}
     (r : G.arrows.obj.obj (op T)) (hs : G.source.hom.app (op T) r = a)
     (ht : G.target.hom.app (op T) r = b) : IsIso (vertHom G T r hs ht) := by
-  have hsc := (isFiberedInGroupoids_presheafOfGroupoids
+  have hsc := (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids
     (evaluationGroupoidFunctor G.toGroupoidInFunctors)).isStronglyCartesian (vertHom G T r hs ht)
-  have : IsIso ((presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.map
+  have : IsIso ((CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.map
       (vertHom G T r hs ht)) := by
     change IsIso (𝟙 T)
     infer_instance
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-    ((presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.map
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+    ((CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.map
       (vertHom G T r hs ht)) (vertHom G T r hs ht)
 
 /-- A functor `f` between categories fibred in groupoids over `BigFppfOver C S hS` commuting with
 the projections is continuous and cocontinuous for the two associated fppf topologies. -/
 private theorem isContinuous_and_isCocontinuous_associatedTopology {𝒳 : Type*} [Category 𝒳]
     {𝒴 : Type*} [Category 𝒴] (p : 𝒳 ⥤ BigFppfOver C S hS) (q : 𝒴 ⥤ BigFppfOver C S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) :
     f.IsContinuous (associatedTopology C S hS p C.topology)
         (associatedTopology C S hS q C.topology) ∧
       f.IsCocontinuous (associatedTopology C S hS p C.topology)
@@ -468,9 +470,9 @@ theorem isCocontinuous_pointwiseObjectInclusion :
     (pointwiseObjectInclusion G).IsCocontinuous
       (associatedTopology C S hS (fibredCategory C S hS G.objects.obj).val.p C.topology)
       (associatedTopology C S hS
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p C.topology) := by
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p C.topology) := by
   exact (isContinuous_and_isCocontinuous_associatedTopology _ _
-    (fibredCategory C S hS G.objects.obj).property (isFiberedInGroupoids_presheafOfGroupoids _)
+    (fibredCategory C S hS G.objects.obj).property (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (pointwiseObjectInclusion G) (pointwiseObjectInclusion_comp_p G)).2
 
 /-- **The presheaf attached to a descent datum is an fppf sheaf**: its restriction to the object
@@ -479,10 +481,10 @@ morphism over an identity — an isomorphism — followed by the image of a morp
 space. -/
 theorem PointwiseDescentDatum.isSheaf_presheaf (D : PointwiseDescentDatum G) :
     Presheaf.IsSheaf (associatedTopology C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p C.topology)
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p C.topology)
       D.presheaf := by
   have := isCocontinuous_pointwiseObjectInclusion G
-  refine Presheaf.isSheaf_of_isSheaf_comp_of_factor' (J₀ := associatedTopology C S hS
+  refine CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp_of_factor' (J₀ := associatedTopology C S hS
     (fibredCategory C S hS G.objects.obj).val.p C.topology) (pointwiseObjectInclusion G) D.presheaf
     (fun X => ⟨objPt G X.base X.fiber, rfl⟩) (fun {Y X₀} f => ?_) ?_
   · exact ⟨objPt G Y.base (G.objects.obj.map f.base.op X₀.fiber.as),
@@ -538,7 +540,7 @@ def pointwiseTwoArrow : quotientStackSourceLeg G ⋙ pointwiseObjectInclusion G 
 variable (G) in
 /-- Each component of `pointwiseTwoArrow G` lies over an identity morphism. -/
 theorem pointwiseTwoArrow_isHomLift (x : (fibredCategory C S hS G.arrows.obj).val.obj) :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
       (𝟙 ((fibredCategory C S hS G.arrows.obj).val.p.obj x)) ((pointwiseTwoArrow G).app x) :=
   IsHomLift.of_fac _ _ _ rfl rfl (by simp; rfl)
 
@@ -547,7 +549,7 @@ variable (G) in
 `BigFppfOver C S hS`. -/
 theorem sourceLeg_comp_p :
     (quotientStackSourceLeg G ⋙ pointwiseObjectInclusion G) ⋙
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
       (fibredCategory C S hS G.arrows.obj).val.p :=
   (associatedMap C S hS G.source.hom).val.hom.w
 
@@ -556,7 +558,7 @@ variable (G) in
 `BigFppfOver C S hS`. -/
 theorem targetLeg_comp_p :
     (quotientStackTargetLeg G ⋙ pointwiseObjectInclusion G) ⋙
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
       (fibredCategory C S hS G.arrows.obj).val.p :=
   (associatedMap C S hS G.target.hom).val.hom.w
 
@@ -583,26 +585,26 @@ variable (G) in
 inverse images along the two composites `𝒮_R ⟶ 𝒮_U ⟶ [U/_pR]`. -/
 def pointwiseTwoArrowIso :
     modulePullback C S hS (fibredCategory C S hS G.arrows.obj).val.p
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-        (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_presheafOfGroupoids _)
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+        (fibredCategory C S hS G.arrows.obj).property (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
         (quotientStackTargetLeg G ⋙ pointwiseObjectInclusion G) (targetLeg_comp_p G)
         C.topology le_rfl ≅
       modulePullback C S hS (fibredCategory C S hS G.arrows.obj).val.p
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-        (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_presheafOfGroupoids _)
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+        (fibredCategory C S hS G.arrows.obj).property (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
         (quotientStackSourceLeg G ⋙ pointwiseObjectInclusion G) (sourceLeg_comp_p G)
         C.topology le_rfl :=
   modulePullbackTwoMorphismIso C S hS (fibredCategory C S hS G.arrows.obj).val.p
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-    (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+    (fibredCategory C S hS G.arrows.obj).property (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (sourceLeg_comp_p G) (targetLeg_comp_p G) (pointwiseTwoArrow G)
     (pointwiseTwoArrow_isHomLift G) C.topology le_rfl
 
 /-- A functor `f` between categories fibred in groupoids over `BigFppfOver C S hS` commuting with
 the projections is continuous for the two associated fppf topologies. -/
 theorem isContinuous_associatedTopology {𝒳 : Type*} [Category 𝒳] {𝒴 : Type*} [Category 𝒴]
-    (p : 𝒳 ⥤ BigFppfOver C S hS) (q : 𝒴 ⥤ BigFppfOver C S hS) (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) :
+    (p : 𝒳 ⥤ BigFppfOver C S hS) (q : 𝒴 ⥤ BigFppfOver C S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) :
     f.IsContinuous (associatedTopology C S hS p C.topology)
       (associatedTopology C S hS q C.topology) := by
   exact (isContinuous_and_isCocontinuous_associatedTopology p q hp hq f hf).1
@@ -613,18 +615,18 @@ the composite. -/
 def objectRestrictionTargetIso :
     objectRestriction G ⋙ targetPullback G ≅
       modulePullback C S hS (fibredCategory C S hS G.arrows.obj).val.p
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-        (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_presheafOfGroupoids _)
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+        (fibredCategory C S hS G.arrows.obj).property (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
         (quotientStackTargetLeg G ⋙ pointwiseObjectInclusion G) (targetLeg_comp_p G)
         C.topology le_rfl := by
   haveI := isContinuous_associatedTopology _ _ (fibredCategory C S hS G.arrows.obj).property
     (fibredCategory C S hS G.objects.obj).property (quotientStackTargetLeg G)
     (associatedMap C S hS G.target.hom).val.hom.w
   haveI := isContinuous_associatedTopology _ _ (fibredCategory C S hS G.objects.obj).property
-    (isFiberedInGroupoids_presheafOfGroupoids _) (pointwiseObjectInclusion G)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) (pointwiseObjectInclusion G)
     (pointwiseObjectInclusion_comp_p G)
   haveI := isContinuous_associatedTopology _ _ (fibredCategory C S hS G.arrows.obj).property
-    (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (quotientStackTargetLeg G ⋙ pointwiseObjectInclusion G) (targetLeg_comp_p G)
   refine SheafOfModules.pushforwardComp _ _ ≪≫ SheafOfModules.pushforwardCongr ?_
   apply Sheaf.hom_ext
@@ -638,18 +640,18 @@ the composite. -/
 def objectRestrictionSourceIso :
     objectRestriction G ⋙ sourcePullback G ≅
       modulePullback C S hS (fibredCategory C S hS G.arrows.obj).val.p
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-        (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_presheafOfGroupoids _)
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+        (fibredCategory C S hS G.arrows.obj).property (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
         (quotientStackSourceLeg G ⋙ pointwiseObjectInclusion G) (sourceLeg_comp_p G)
         C.topology le_rfl := by
   haveI := isContinuous_associatedTopology _ _ (fibredCategory C S hS G.arrows.obj).property
     (fibredCategory C S hS G.objects.obj).property (quotientStackSourceLeg G)
     (associatedMap C S hS G.source.hom).val.hom.w
   haveI := isContinuous_associatedTopology _ _ (fibredCategory C S hS G.objects.obj).property
-    (isFiberedInGroupoids_presheafOfGroupoids _) (pointwiseObjectInclusion G)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) (pointwiseObjectInclusion G)
     (pointwiseObjectInclusion_comp_p G)
   haveI := isContinuous_associatedTopology _ _ (fibredCategory C S hS G.arrows.obj).property
-    (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (quotientStackSourceLeg G ⋙ pointwiseObjectInclusion G) (sourceLeg_comp_p G)
   refine SheafOfModules.pushforwardComp _ _ ≪≫ SheafOfModules.pushforwardCongr ?_
   apply Sheaf.hom_ext
@@ -774,10 +776,11 @@ def forget : PointwiseDescentDatum G ⥤ SheafOfModules.{u} (objRing G) where
 variable (G) in
 /-- The descent data whose underlying module is quasi-coherent on the object space
 (Stacks 06WG). -/
-abbrev qcoh : ObjectProperty (PointwiseDescentDatum G) := fun D => D.M.IsQuasicoherentOnSite
+abbrev qcoh : ObjectProperty (PointwiseDescentDatum G) := fun D => (Stacks.SheafOfModules.IsQuasicoherentOnSite D.M)
 
 end PointwiseDescentDatum
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

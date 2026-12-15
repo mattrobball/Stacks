@@ -61,16 +61,18 @@ variables exceeds the bound has no covering family inside the restricted subcate
 * [Stacks Project, Tag 08V8](https://stacks.math.columbia.edu/tag/08V8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t₂ t₁ u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-    (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+    (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-! ### The normalized charts -/
 
@@ -79,8 +81,8 @@ variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
 affine space. -/
 abbrev NormalizedChartIndex : Type (u + 1) :=
   Σ U : X.Opens, Σ σ : Type u,
-    { f : (U : Scheme.{u}) ⟶ Spec (CommRingCat.of (MvPolynomial σ Λ)) //
-        f ≫ Scheme.Spec.map
+    { f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ Λ)) //
+        f ≫ AlgebraicGeometry.Scheme.Spec.map
             (CommRingCat.ofHom (MvPolynomial.C : Λ →+* MvPolynomial σ Λ)).op =
           U.ι ≫ structureMap }
 
@@ -90,7 +92,7 @@ def normalizedChart (i : NormalizedChartIndex Λ X structureMap) :
     PolynomialChart Λ X structureMap where
   openPart := i.1
   variableIndex := i.2.1
-  affineSpace := Spec (CommRingCat.of (MvPolynomial i.2.1 Λ))
+  affineSpace := AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial i.2.1 Λ))
   affineEquiv := Iso.refl _
   toAffine := i.2.2.val
   comm := by simpa using i.2.2.property
@@ -112,7 +114,7 @@ def normalizedIso (P : PolynomialChart Λ X structureMap) :
       affine := P.affineEquiv.inv
       map_comm := by
         dsimp only [normalizedChart, normalizedIndex]
-        simp [Scheme.homOfLE_rfl]
+        simp [AlgebraicGeometry.Scheme.homOfLE_rfl]
       base_comm := by
         dsimp only [normalizedChart, normalizedIndex, toBase]
         simp }
@@ -121,7 +123,7 @@ def normalizedIso (P : PolynomialChart Λ X structureMap) :
       affine := P.affineEquiv.hom
       map_comm := by
         dsimp only [normalizedChart, normalizedIndex]
-        simp [Scheme.homOfLE_rfl]
+        simp [AlgebraicGeometry.Scheme.homOfLE_rfl]
       base_comm := by
         dsimp only [normalizedChart, normalizedIndex, toBase]
         simp }
@@ -199,3 +201,4 @@ def smallChartSheafEquiv (A : Type t₁) [Category.{t₂} A] :
 end AlgebraicGeometry.PolynomialChart
 
 end
+end Stacks

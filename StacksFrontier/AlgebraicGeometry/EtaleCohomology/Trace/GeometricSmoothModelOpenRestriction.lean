@@ -40,8 +40,8 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (Λ : Type) [Ring Λ]
 
 /-- `j_C ≫ q = pr ≫ j`: the open immersion of `X_k̄` into the smooth model followed by
@@ -62,7 +62,7 @@ public instance isIso_galoisBaseChange_curve (σ : kbar ≃ₐ[k] kbar) :
 /-- **The square `j_C ≫ s̃_σ = s_σ ≫ j_C` is cartesian**, both horizontal maps being
 isomorphisms. -/
 public theorem isPullback_geometricSmoothModelGaloisAut_j (σ : kbar ≃ₐ[k] kbar) :
-    IsPullback (P := pullback f (specAlgebraMap k kbar)) (X := pullback f (specAlgebraMap k kbar))
+    IsPullback (P := Limits.pullback f (specAlgebraMap k kbar)) (X := Limits.pullback f (specAlgebraMap k kbar))
       (galoisBaseChange (Over.mk f) kbar σ) (geometricSmoothModel f j kbar).j
       (geometricSmoothModel f j kbar).j (geometricSmoothModelGaloisAut f j kbar σ) :=
   IsPullback.of_horiz_isIso ⟨(geometricSmoothModelGaloisAut_j f j kbar σ).symm⟩
@@ -101,8 +101,8 @@ public theorem geometricSmoothModelInverseImageRestrictionIso_selfMapTwist (σ :
         (isPullback_geometricSmoothModelGaloisAut_j f j kbar σ)).inv.app
           ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ≫
-      (etaleModuleDirectImage.{u, 0} Λ (X := pullback f (specAlgebraMap k kbar))
-          (Y := pullback f (specAlgebraMap k kbar)) (galoisBaseChange (Over.mk f) kbar σ)).map
+      (etaleModuleDirectImage.{u, 0} Λ (X := Limits.pullback f (specAlgebraMap k kbar))
+          (Y := Limits.pullback f (specAlgebraMap k kbar)) (galoisBaseChange (Over.mk f) kbar σ)).map
         (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ F).hom =
     (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ F).hom ≫
       (selfMapTwist.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))

@@ -137,7 +137,7 @@ theorem exists_basicOpen_bijective_sum_pullbackGlobalSections [IsLocallyNoetheri
   have : IsProper π := by rw [hπ]; infer_instance
   have : Flat π := by rw [hπ]; infer_instance
   have : IsLocallyNoetherian Y₀ := LocallyOfFiniteType.isLocallyNoetherian p₀
-  have : F.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible Y₀ F
+  have : (Root.SheafOfModules.IsCoherent F) := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible Y₀ F
   have hflat : IsFlatOver π.toLRSHom.toShHom F := by
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := Y₀.ringCatSheaf) F 1 :=
       Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme Y₀ F

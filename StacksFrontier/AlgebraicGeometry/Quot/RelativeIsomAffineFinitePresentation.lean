@@ -38,15 +38,17 @@ which holds as `f` is of finite presentation.
 * [Stacks Project, Tag 08JT](https://stacks.math.columbia.edu/tag/08JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- In Situation 08JT assume that `f : X ⟶ B` is of finite presentation and that `𝓕` and `𝒢`
 are finitely presented `𝒪_X`-modules, flat over `B`, with support proper over `B`. Then the
@@ -55,7 +57,7 @@ functor `Isom(𝓕, 𝒢)` is an algebraic space affine of finite presentation o
 finite presentation and F, G of finite presentation, flat over B, with support proper over B"]
 theorem isAffineFinitePresentationAlgebraicSpaceOver_isomFunctor_of_hasProperSupport
     (s : HomSituation B S hS) (hfp : IsFinitePresentation B S hS s.f.hom)
-    (hF : s.F.IsFinitePresentationOnSite) (hG : s.G.IsFinitePresentationOnSite)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite s.F)) (hG : (SheafOfModules.IsFinitePresentationOnSite s.G))
     (hFflat : IsFlatOver B S hS s.X.property s.f.hom s.F)
     (hGflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hFsupp : HasProperSupport B S hS s.X.property s.base.property s.f.hom
@@ -73,3 +75,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_isomFunctor_of_hasProperSup
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

@@ -31,15 +31,17 @@ affine chart.
 * [Stacks Project, Tag 0CX9](https://stacks.math.columbia.edu/tag/0CX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Z : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Z : AlgebraicSpaces B S hS}
 
 /-- The transpose `ψ♭ : i^* M ⟶ F` of `ψ : M ⟶ i_* F` sends the chart section of `s` to the
 chart projection of `ψ(s)`. -/
@@ -59,11 +61,11 @@ theorem homEquiv_symm_val_app_modulePullbackChartSection (i : Z ⟶ X)
 
 /-- **Bijectivity of the transpose on a chart diagram over a surjection of rings.** -/
 theorem bijective_homEquiv_symm_val_app_of_surjective (i : Z ⟶ X)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (F : Modules.{u, u} B S hS Z.obj Z.property) (ψ : M ⟶ (modulePushforward B S hS i).obj F)
     (d : ChartDiagram B S hS Z.obj X.obj i.hom)
-    (haU : IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (hκ : Function.Bijective (modulePushforwardCounitApp B S hS i F d))
     (hρ : Function.Surjective (chartDiagramRestrict B S hS i d))
     (J : Ideal (chartRing B S hS X.obj X.property d.V))
@@ -127,3 +129,4 @@ theorem bijective_homEquiv_symm_val_app_of_surjective (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

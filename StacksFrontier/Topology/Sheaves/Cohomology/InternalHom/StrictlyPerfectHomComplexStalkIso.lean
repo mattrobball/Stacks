@@ -157,16 +157,16 @@ colimit descent of exactly that germ formula. Hypothesis: `A` of finite presenta
 equivalence itself. -/
 lemma internalHomSheafStalkEquiv_germ_eq_stalkLinearMap [A.IsFinitePresentation] (x : X)
     (U : Opens X) (hxU : x ∈ U)
-    (s : (RingedSite.internalHomSheaf (ringedSite Rc) A B).val.obj (op U)) :
+    (s : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) A B).val.obj (op U)) :
     internalHomSheafStalkEquiv Rc A B x
-        (germAt (RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s)
+        (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s)
       = stalkLinearMap ((internalHomSheafHom Rc A B).sectionsEquiv U s) hxU := by
   have hcoe := SheafHomStalkLinearEquiv.toLinearMap_eq
     (sheafHomStalkLinearEquivOfFinitePresentation (internalHomSheafHom Rc A B) x)
   have h1 : internalHomSheafStalkEquiv Rc A B x
-      (germAt (RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s)
+      (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s)
       = sheafHomStalkLinearMap (internalHomSheafHom Rc A B) x
-        (germAt (RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s) :=
+        (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s) :=
     LinearMap.congr_fun hcoe _
   rw [h1]
   exact sheafHomStalkMap_germ (internalHomSheafHom Rc A B) U hxU s
@@ -175,11 +175,11 @@ lemma internalHomSheafStalkEquiv_germ_eq_stalkLinearMap [A.IsFinitePresentation]
 formula `internalHomSheafStalkEquiv_germ_eq_stalkLinearMap`, with the finite-presentation
 hypothesis supplied by the finite-free-summand hypothesis on `A`. -/
 lemma internalHomSheafStalkEquivOfIsFiniteFreeSummand_germ
-    (hA : RingedSite.IsFiniteFreeSummand (ringedSite Rc) A) (x : X)
+    (hA : AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) A) (x : X)
     (U : Opens X) (hxU : x ∈ U)
-    (s : (RingedSite.internalHomSheaf (ringedSite Rc) A B).val.obj (op U)) :
+    (s : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) A B).val.obj (op U)) :
     internalHomSheafStalkEquivOfIsFiniteFreeSummand Rc A B hA x
-        (germAt (RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s)
+        (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) A B) U x hxU s)
       = stalkLinearMap ((internalHomSheafHom Rc A B).sectionsEquiv U s) hxU := by
   let : A.IsFinitePresentation := hA.isFinitePresentation (ringedSite Rc)
   exact internalHomSheafStalkEquiv_germ_eq_stalkLinearMap Rc A B x U hxU s
@@ -198,7 +198,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
     AddCommGrpCat.{u}]
   (E F : CochainComplex (StructureSheafModules Rc) ℤ)
   (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-  (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
+  (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
   (n : ℤ) (x : X)
 
 omit hE [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
@@ -217,25 +217,25 @@ Stacks 01CP at the `q`-th term, of the stalk map of the `q`-th degree projection
 is where a finiteness hypothesis is needed — only to know that the canonical map is invertible,
 never to compute it. -/
 lemma homComplexStalkCochainMap_v_canonical (q : ℤ)
-    (t : modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
+    (t : modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
     (homComplexStalkCochainMap
-          (ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x t).v
+          (ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x t).v
         (-q) (n - q) (by omega)
       = ModuleCat.ofHom (sheafHomStalkLinearMap
           (internalHomSheafHom Rc (E.X (-q)) (F.X (n - q))) x
-          (modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t)) := by
+          (modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t)) := by
   obtain ⟨U, hxU, s, rfl⟩ := exists_germ_eq
-    ((ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)).obj.X n) t
+    ((ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)).obj.X n) t
   have hL := congrArg (fun z : Cochain (modStalkComplex E x) (modStalkComplex F x) n =>
       z.v (-q) (n - q) (by omega))
     (homComplexStalkCochainMap_germ
-      (ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x U hxU s)
+      (ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x U hxU s)
   have hR := congrArg (fun y => ModuleCat.ofHom
       (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X (-q)) (F.X (n - q))) x y))
-    (modStalkMap_germ (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x U hxU s)
+    (modStalkMap_germ (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x U hxU s)
   have hB := congrArg ModuleCat.ofHom
     (sheafHomStalkMap_germ (internalHomSheafHom Rc (E.X (-q)) (F.X (n - q))) U hxU
-      ((RingedSite.homDegreeProjection (ringedSite Rc) E F n q).val.app (op U) s))
+      ((AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q).val.app (op U) s))
   exact hL.trans (hB.symm.trans hR.symm)
 
 omit hE in
@@ -251,13 +251,13 @@ the degreewise equivalence are computed by the same data.
 The only hypothesis is `hterm` at the single index `-q`, needed to name the Stacks 01CP
 identification there; `E` need not be bounded and `F` is arbitrary. -/
 lemma homComplexStalkCochainMap_v (q : ℤ)
-    (t : modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
+    (t : modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
     (homComplexStalkCochainMap
-          (ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x t).v
+          (ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x t).v
         (-q) (n - q) (by omega)
       = ModuleCat.ofHom (internalHomSheafStalkEquivOfIsFiniteFreeSummand Rc
           (E.X (-q)) (F.X (n - q)) (hterm (-q)) x
-          (modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t)) := by
+          (modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t)) := by
   -- The Stacks 01CP equivalence *is* the canonical map, by `sheafHomStalkLinearMap_unique`.
   let : (E.X (-q)).IsFinitePresentation :=
     (hterm (-q)).isFinitePresentation (ringedSite Rc)
@@ -279,11 +279,11 @@ of stalk maps of the degree projections, read through Stacks 01CP at each term.
 The hypotheses are those of `sheafHomComplexStalkDegreeEquiv` itself: `E` bounded and every term
 of `E` a direct summand of a finite free module. -/
 theorem sheafHomComplexStalkDegreeEquiv_apply (q : ℤ)
-    (t : modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
+    (t : modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
     sheafHomComplexStalkDegreeEquiv Rc E F hE hterm n x t q
       = internalHomSheafStalkEquivOfIsFiniteFreeSummand Rc (E.X (-q)) (F.X (n - q))
           (hterm (-q)) x
-          (modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t) := by
+          (modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t) := by
   have h := modStalkMap_homDegreeProjection_sheafHomDegreeStalkCoprodEquiv Rc E F hE n x q
     ((sheafHomDegreeStalkCoprodEquiv Rc E F hE n x).symm t)
   rw [LinearEquiv.apply_symm_apply] at h
@@ -315,7 +315,7 @@ theorem bijective_homComplexStalkCochainMap_of_bijective
     (h01 : ∀ i j : ℤ, Function.Bijective
       (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X i) (F.X j)) x)) :
     Function.Bijective (homComplexStalkCochainMap
-      (ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x) := by
+      (ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x) := by
   classical
   let e (q : ℤ) := LinearEquiv.ofBijective
     (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X (-q)) (F.X (n - q))) x)
@@ -346,7 +346,7 @@ theorem bijective_homComplexStalkCochainMap_of_bijective
 
 /-- Stacks 01CP is invertible at a pair of terms when the source is a finite free summand. -/
 private lemma bijective_sheafHomStalkLinearMap_of_isFiniteFreeSummand (i j : ℤ)
-    (hi : RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i)) :
+    (hi : AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i)) :
     Function.Bijective (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X i) (F.X j)) x) := by
   let : (E.X i).IsFinitePresentation := hi.isFinitePresentation (ringedSite Rc)
   exact ⟨injective_sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X i) (F.X j)) x,
@@ -363,7 +363,7 @@ Stacks 01CP at each pair of terms, applied to the two halves of Stacks 01CP at a
 presentation. -/
 theorem bijective_homComplexStalkCochainMap :
     Function.Bijective (homComplexStalkCochainMap
-      (ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x) :=
+      (ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)) n x) :=
   bijective_homComplexStalkCochainMap_of_bijective Rc E F hE n x
     (fun i j => bijective_sheafHomStalkLinearMap_of_isFiniteFreeSummand Rc E F x i j (hterm i))
 

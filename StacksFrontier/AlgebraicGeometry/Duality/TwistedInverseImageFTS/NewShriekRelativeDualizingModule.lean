@@ -31,7 +31,7 @@ remark of [Stacks, Tag 0AUE], `f_new^! 𝒪_Y ≅ f^! 𝒪_Y`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -58,7 +58,7 @@ theorem plusCoh_structureStd (Y : Scheme.{u}) [IsLocallyNoetherian Y] :
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} (f : X ⟶ Y) {q : Y ⟶ S} {p : X ⟶ S} (hpe : f ≫ q = p)
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -67,7 +67,7 @@ variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → Compactif
 abbrev newShriekStructureSheafZeroth
     (𝒦X : NormalizedOnOpens (UpperShriek.ofCompactifications c) hp ωS)
     (𝒦Y : NormalizedOnOpens (UpperShriek.ofCompactifications c) hq ωS) : X.Modules :=
-  (@DerivedCategory.homologyFunctor X.Modules _ _ (PerfectApproximation.standardModel X) 0).obj
+  (@DerivedCategory.homologyFunctor X.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel X) 0).obj
     ((fNewShriekStd f (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).obj (structureStd Y))
 
 variable (hωS : haveI := hp.base_noetherian; IsDualizingComplex ωS.obj.obj) {f}
@@ -82,10 +82,10 @@ def newShriekStructureSheafZerothIso :
     newShriekStructureSheafZeroth c f 𝒦X 𝒦Y ≅
       upperShriekStructureSheafZeroth (ftsHomSelf hf) (c f hf) :=
   haveI := hq.source_noetherian
-  (@DerivedCategory.homologyFunctor X.Modules _ _ (PerfectApproximation.standardModel X) 0).mapIso
+  (@DerivedCategory.homologyFunctor X.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel X) 0).mapIso
       ((upperShriekStdIsoFNewShriek c hpe hωS hf 𝒦X 𝒦Y).app
         ⟨structureStd Y, plusCoh_structureStd Y⟩).symm ≪≫
-    (PerfectApproximation.homologyStandardIso _ 0).symm
+    (AlgebraicGeometry.PerfectApproximation.homologyStandardIso _ 0).symm
 
 /-- **[Stacks, Tag 0BUL], second assertion, for `f` separated.** Let `f : X ⟶ Y` be a separated
 locally quasi-finite morphism of schemes of finite type over `S`, and `ω_X^•`, `ω_Y^•` normalized

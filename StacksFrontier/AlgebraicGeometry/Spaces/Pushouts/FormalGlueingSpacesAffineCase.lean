@@ -43,11 +43,13 @@ module triple `(g_{U*}𝒪_{U'}, g_{Y*}𝒪_{Y'})` of `G`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
@@ -90,7 +92,7 @@ theorem isIso_commaCounitRight_of_isIso_restrict_counit [HasPullbacks E]
   have h1 : IsIso ((Comma.snd L R).map (iQ.map ((toCommaPullbackAdjunctionRestrict adjF adjG
       adjL adjR adjN cF cG pFmid eN pG hpF hpG αIso hα hr hs hKnat ffE ffQ cq hcq comm₁
       comm₂).counit.app t))) := inferInstance
-  rw [toCommaPullbackAdjunctionRestrict, map_restrictFullyFaithful_counit_app,
+  rw [toCommaPullbackAdjunctionRestrict, Adjunction.map_restrictFullyFaithful_counit_app,
     Functor.map_comp, Functor.map_comp] at h1
   have h3 := @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ inferInstance h1
   have h2 := @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ inferInstance h3
@@ -113,33 +115,34 @@ theorem isPullback_moduleCat_elements {R : Type*} [Ring R] {K A B' C : ModuleCat
     (∀ x, ρ₁ (p₁ x) = ρ₂ (p₂ x)) ∧ (∀ x y, p₁ x = p₁ y → p₂ x = p₂ y → x = y) ∧
       (∀ a b, ρ₁ a = ρ₂ b → ∃ x, p₁ x = a ∧ p₂ x = b) := by
   refine ⟨fun x => congrArg (fun q => q.hom x) h.w, fun x y h1 h2 =>
-    (isPullbackFibreProductEquiv h).injective (Subtype.ext (Prod.ext h1 h2)), fun a b hab => ?_⟩
-  obtain ⟨x, hx⟩ := (isPullbackFibreProductEquiv h).surjective
-    ⟨(a, b), (mem_moduleFibreProduct_iff _).2 hab⟩
+    (CategoryTheory.Limits.isPullbackFibreProductEquiv h).injective (Subtype.ext (Prod.ext h1 h2)), fun a b hab => ?_⟩
+  obtain ⟨x, hx⟩ := (CategoryTheory.Limits.isPullbackFibreProductEquiv h).surjective
+    ⟨(a, b), (CategoryTheory.Limits.mem_moduleFibreProduct_iff _).2 hab⟩
   exact ⟨x, congrArg (fun z => z.val.1) hx, congrArg (fun z => z.val.2) hx⟩
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesAffineCase
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X Y Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **One leg of the comparison is an isomorphism.**  If the pullback `q^*M` of a quasi-coherent
 module is identified with `g_*𝒪_{Q'}` and `Γ(T)` with the global sections of `M`, compatibly
 with `a : Q' ⟶ T`, then `Q' ⟶ Q ×_X T` is an isomorphism. -/
-theorem isIso_pullbackLift_of_counit {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem isIso_pullbackLift_of_counit {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Q Q' : AlgebraicSpaces B S hS} (q : Q ⟶ X) (g : Q' ⟶ Q)
     (hg : IsAffineHom B S hS g.hom) (Z₀ : SmallEtale B S hS X.obj) [IsIso Z₀.obj.hom]
-    [hZ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (τ : T ⟶ (SmallEtale.toOver B S hS X.obj).obj Z₀) (a : Q' ⟶ schemeSpace T)
     (ha : a.hom ≫ yoneda.map τ ≫ Z₀.obj.hom = g.hom ≫ q.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (c : (modulePullback B S hS q).obj M ⟶
       (modulePushforward B S hS g).obj (SheafOfModules.unit (structureRingSheaf B S hS Q')))
     (hc : IsIso c)
@@ -148,16 +151,16 @@ theorem isIso_pullbackLift_of_counit {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
     (hφ : (modulePullbackAdjunction B S hS q).homEquiv M _ c = φ)
     (hι : letI : Algebra (chartRing B S hS X.obj X.property Z₀)
                   Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
       ∃ ι : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ≃ₗ[chartRing B S hS X.obj X.property Z₀]
           M.val.obj (op Z₀), ∀ t,
         pushforwardUnitGlobal B S hS (g ≫ q) Z₀
           ((φ ≫ (modulePushforwardCompIso B S hS g q).hom.app
             (SheafOfModules.unit (structureRingSheaf B S hS Q'))).val.app (op Z₀) (ι t)) =
           pullbackToGlobalFunctions B S hS Q' T a t) :
-    IsIso (pullback.lift a.hom g.hom ha : Q'.obj ⟶ pullback (yoneda.map τ ≫ Z₀.obj.hom) q.hom) := by
+    IsIso (pullback.lift a.hom g.hom ha : Q'.obj ⟶ Limits.pullback (yoneda.map τ ≫ Z₀.obj.hom) q.hom) := by
   let : Algebra (chartRing B S hS X.obj X.property Z₀) Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op).hom.toAlgebra
   obtain ⟨ι, hι⟩ := hι
   have := hc
   refine isIso_pullbackLift_of_bijective_tensor B S hS q g hg Z₀ τ a ha fun W hW => ?_
@@ -177,8 +180,9 @@ theorem isIso_pullbackLift_of_counit {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS) (G : (affineLegs D).FullSubcategory)
 
 /-- The fibre product ring `Γ(U') ×_{Γ(V')} Γ(Y')` of a glueing triple. -/
@@ -201,7 +205,7 @@ instance : Small.{u} (D.gluedFunctions G) := inferInstance
 abbrev gluedRing : Type u := Shrink.{u} (D.gluedFunctions G)
 
 /-- The spectrum of the fibre product ring lies in the site. -/
-theorem contains_spec_gluedRing : B.Contains (Spec (CommRingCat.of (D.gluedRing G))) := by
+theorem contains_spec_gluedRing : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (D.gluedRing G))) := by
   let DU := chosenAtlasKernelPair B S hS (D.affLegU G)
   let DY := chosenAtlasKernelPair B S hS (D.affLegY G)
   let VU := (BigFppfOver.toScheme B S hS).obj DU.U
@@ -218,12 +222,12 @@ theorem contains_spec_gluedRing : B.Contains (Spec (CommRingCat.of (D.gluedRing 
       (globalFunctionsChartRestriction_injective B S hS _ DU (congrArg Prod.fst hab))
       (globalFunctionsChartRestriction_injective B S hS _ DY (congrArg Prod.snd hab))))
   have hU : Cardinal.mk Γ(VU, ⊤) < B.cutoff :=
-    lt_of_le_of_lt (VU.mk_sections_le_two_pow_size ⊤)
+    lt_of_le_of_lt ((AlgebraicGeometry.Scheme.mk_sections_le_two_pow_size VU) ⊤)
       (B.cutoff_isStrongPrelimit DU.U.left.property)
   have hY : Cardinal.mk Γ(VY, ⊤) < B.cutoff :=
-    lt_of_le_of_lt (VY.mk_sections_le_two_pow_size ⊤)
+    lt_of_le_of_lt ((AlgebraicGeometry.Scheme.mk_sections_le_two_pow_size VY) ⊤)
       (B.cutoff_isStrongPrelimit DY.U.left.property)
-  change (Spec (CommRingCat.of (D.gluedRing G))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (D.gluedRing G)))) < B.cutoff
   rw [Scheme.size_Spec]
   refine max_lt B.aleph0_lt_cutoff (lt_of_le_of_lt (Cardinal.mk_le_of_injective hι) ?_)
   rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
@@ -241,7 +245,7 @@ theorem kernel_overlap (Z₀ : SmallEtale B S hS D.spaceX.obj) (t : D.moduleGlue
   isPullback_moduleCat_apply (D.isPullback_glueingKernel_sections t Z₀) k
 
 variable (Z₀ : SmallEtale B S hS D.spaceX.obj) [hZ₀ : IsIso Z₀.obj.hom]
-    [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)]
 
 /-- The leg `U' ⟶ Z₀`. -/
 def affLegUToBase : D.affLegU G ⟶ schemeSpace ((SmallEtale.toOver B S hS D.spaceX.obj).obj Z₀) :=
@@ -251,7 +255,7 @@ def affLegUToBase : D.affLegU G ⟶ schemeSpace ((SmallEtale.toOver B S hS D.spa
 def affLegYToBase : D.affLegY G ⟶ schemeSpace ((SmallEtale.toOver B S hS D.spaceX.obj).obj Z₀) :=
   ObjectProperty.homMk ((D.affLegYHom G).hom ≫ D.ambientMorphism.hom ≫ (asIso Z₀.obj.hom).inv)
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The two legs `V' ⟶ U' ⟶ Z₀` and `V' ⟶ Y' ⟶ Z₀` agree. -/
 theorem affLegVU_comp_affLegUToBase :
     D.affLegVU G ≫ D.affLegUToBase G Z₀ = D.affLegVY G ≫ D.affLegYToBase G Z₀ := by
@@ -287,9 +291,9 @@ def gluedRingAlgebraMap :
   (Shrink.ringEquiv (D.gluedFunctions G)).symm.toRingHom.comp (D.gluedFunctionsAlgebraMap G Z₀)
 
 /-- The morphism of schemes `Spec A ⟶ Z₀`. -/
-def gluedSpecToBase : Spec (CommRingCat.of (D.gluedRing G)) ⟶
+def gluedSpecToBase : AlgebraicGeometry.Spec (CommRingCat.of (D.gluedRing G)) ⟶
     (SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀ :=
-  Spec.map (CommRingCat.ofHom (D.gluedRingAlgebraMap G Z₀)) ≫
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (D.gluedRingAlgebraMap G Z₀)) ≫
     ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀).isoSpec.inv
 
 /-- **The glued space** `Spec A`, as an object of the site. -/
@@ -298,8 +302,8 @@ def gluedObject : BigFppfOver B S hS :=
     (D.gluedSpecToBase G Z₀ ≫ B.inclusion.map ((SmallEtale.toOver B S hS D.spaceX.obj).obj Z₀).hom)
 
 /-- The scheme `Spec A` underlying the glued object is affine. -/
-instance : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀)) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of (D.gluedRing G))))
+instance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (D.gluedRing G))))
 
 /-- The structure morphism `Spec A ⟶ Z₀` in the site. -/
 def gluedObjectHom : D.gluedObject G Z₀ ⟶ (SmallEtale.toOver B S hS D.spaceX.obj).obj Z₀ :=
@@ -310,36 +314,36 @@ def gluedRingToLegU : Γ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀
     globalFunctions B S hS (D.affLegU G).obj :=
   (RingHom.fst _ _).comp ((D.gluedFunctions G).subtype.comp
     ((Shrink.ringEquiv (D.gluedFunctions G)).toRingHom.comp
-      (Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom))
 
 /-- The ring map `Γ(Spec A) ⟶ Γ(Y')`. -/
 def gluedRingToLegY : Γ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀), ⊤) →+*
     globalFunctions B S hS (D.affLegY G).obj :=
   (RingHom.snd _ _).comp ((D.gluedFunctions G).subtype.comp
     ((Shrink.ringEquiv (D.gluedFunctions G)).toRingHom.comp
-      (Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom))
 
 /-- On global functions, `Spec A ⟶ Z₀` is the structure map of `A`, read through
 `Γ(Spec A) ≅ A`. -/
 theorem gluedObjectHom_appTop (r) :
-    (Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom r) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom r) =
       D.gluedRingAlgebraMap G Z₀ r := by
   let Zs := (SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀
   have h1 : Zs.toSpecΓ.appTop ≫ Zs.isoSpec.inv.appTop = 𝟙 _ := by
-    rw [← Scheme.Hom.comp_appTop, Scheme.isoSpec_inv_toSpecΓ, Scheme.Hom.id_appTop]
-  rw [Scheme.toSpecΓ_appTop] at h1
-  have h2 : Zs.isoSpec.inv.appTop ≫ (Scheme.ΓSpecIso Γ(Zs, ⊤)).hom = 𝟙 _ := by
-    have h3 : Zs.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(Zs, ⊤)).inv := by
-      rw [← Category.id_comp Zs.isoSpec.inv.appTop, ← Iso.inv_hom_id (Scheme.ΓSpecIso Γ(Zs, ⊤)),
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.isoSpec_inv_toSpecΓ, AlgebraicGeometry.Scheme.Hom.id_appTop]
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop] at h1
+  have h2 : Zs.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Zs, ⊤)).hom = 𝟙 _ := by
+    have h3 : Zs.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Zs, ⊤)).inv := by
+      rw [← Category.id_comp Zs.isoSpec.inv.appTop, ← Iso.inv_hom_id (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Zs, ⊤)),
         Category.assoc, h1, Category.comp_id]
     rw [h3, Iso.inv_hom_id]
   have key : ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).appTop ≫
-      (Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom =
       CommRingCat.ofHom (D.gluedRingAlgebraMap G Z₀) := by
-    change (Spec.map (CommRingCat.ofHom (D.gluedRingAlgebraMap G Z₀)) ≫
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (D.gluedRingAlgebraMap G Z₀)) ≫
       Zs.isoSpec.inv).appTop ≫ _ = _
-    rw [Scheme.Hom.comp_appTop, Category.assoc, Scheme.ΓSpecIso_naturality,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
       ← Category.assoc]
     exact (congrArg (· ≫ CommRingCat.ofHom (D.gluedRingAlgebraMap G Z₀)) h2).trans
       (Category.id_comp _)
@@ -347,19 +351,19 @@ theorem gluedObjectHom_appTop (r) :
 
 /-- The scheme underlying `Z₀` in the big site is affine. -/
 instance isAffine_toOver_obj_Z₀ :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS D.spaceX.obj).obj Z₀)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS D.spaceX.obj).obj Z₀)) :=
   inferInstanceAs
-    (IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
 
 /-- The composite `Γ(Z₀) ⟶ Γ(Spec A) ⟶ Γ(U')` is the map on global functions of `U' ⟶ Z₀`. -/
 theorem gluedRingToLegU_comp :
     (D.gluedRingToLegU G Z₀).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom =
       pullbackToGlobalFunctions B S hS (D.affLegU G) _ (D.affLegUToBase G Z₀) := by
   refine RingHom.ext fun r => ?_
   change ((Shrink.ringEquiv (D.gluedFunctions G))
-    ((Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom
         r))).val.1 = _
   rw [gluedObjectHom_appTop]
   change ((Shrink.ringEquiv (D.gluedFunctions G)) ((Shrink.ringEquiv (D.gluedFunctions G)).symm
@@ -370,12 +374,12 @@ theorem gluedRingToLegU_comp :
 /-- The composite `Γ(Z₀) ⟶ Γ(Spec A) ⟶ Γ(Y')` is the map on global functions of `Y' ⟶ Z₀`. -/
 theorem gluedRingToLegY_comp :
     (D.gluedRingToLegY G Z₀).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom =
       pullbackToGlobalFunctions B S hS (D.affLegY G) _ (D.affLegYToBase G Z₀) := by
   refine RingHom.ext fun r => ?_
   change ((Shrink.ringEquiv (D.gluedFunctions G))
-    ((Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom
         r))).val.2 = _
   rw [gluedObjectHom_appTop]
   change ((Shrink.ringEquiv (D.gluedFunctions G)) ((Shrink.ringEquiv (D.gluedFunctions G)).symm
@@ -421,7 +425,7 @@ theorem affLegVU_comp_gluedMapU :
     pullbackToGlobalFunctions_gluedMapU, pullbackToGlobalFunctions_gluedMapY]
   refine RingHom.ext fun r => ?_
   exact ((Shrink.ringEquiv (D.gluedFunctions G))
-    ((Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom r)).property
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom r)).property
 
 include hZ₀ in
 /-- **The glued space over `X`**: `Spec A ⟶ Z₀ ≅ X`. -/
@@ -521,7 +525,7 @@ theorem nonempty_iso_of_isIso_gluedLeft_gluedRight
   have : IsIso (D.gluedComparison G Z₀).left := inferInstanceAs (IsIso (D.gluedLeft G Z₀))
   have : IsIso (D.gluedComparison G Z₀).right := inferInstanceAs (IsIso (D.gluedRight G Z₀))
   have : IsIso (D.gluedComparison G Z₀) :=
-    Comma.isIso_of_isIso_left_right (D.gluedComparison G Z₀)
+    CategoryTheory.Comma.isIso_of_isIso_left_right (D.gluedComparison G Z₀)
   let e : G.obj.obj ≅ ((affineGlueingFunctor D).obj (D.gluedSpace G Z₀)).obj.obj :=
     asIso (D.gluedComparison G Z₀)
   let e' : G.obj ≅ ((affineGlueingFunctor D).obj (D.gluedSpace G Z₀)).obj :=
@@ -533,13 +537,13 @@ theorem nonempty_iso_of_isIso_gluedLeft_gluedRight
 
 /-! ### The global sections of the module of Stacks 0AEX -/
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The leg `U' ⟶ Z₀` is `U' ⟶ X` followed by the inverse of `Z₀ ≅ X`. -/
 theorem affLegUToBase_eq : D.affLegUToBase G Z₀ =
     ObjectProperty.homMk ((D.affLegUHom G ≫ D.openImmersion).hom ≫ (asIso Z₀.obj.hom).inv) :=
   ObjectProperty.hom_ext _ (Category.assoc _ _ _).symm
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The leg `Y' ⟶ Z₀` is `Y' ⟶ X` followed by the inverse of `Z₀ ≅ X`. -/
 theorem affLegYToBase_eq : D.affLegYToBase G Z₀ =
     ObjectProperty.homMk ((D.affLegYHom G ≫ D.ambientMorphism).hom ≫ (asIso Z₀.obj.hom).inv) :=
@@ -549,7 +553,7 @@ omit G in
 /-- The counit of Stacks 0AEY being invertible, its right component `β` is invertible. -/
 theorem isIso_glueingCounitRight_of_isIso_counit (hcounit : IsIso D.glueingAdjunction.counit)
     (t : D.moduleGlueingData) : IsIso (D.glueingCounitRight t) :=
-  Adjunction.isIso_commaCounitRight_of_isIso_restrict_counit
+  CategoryTheory.Adjunction.isIso_commaCounitRight_of_isIso_restrict_counit
     (E₀ := QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property) (Q :=
         D.moduleGlueingData)
     (Lq := D.glueingModulesFunctor) (Rq := D.glueingKernelFunctor)
@@ -591,23 +595,23 @@ theorem homEquiv_glueingCounitRight (t : D.moduleGlueingData) :
 /-- The ring isomorphism `Γ(Spec A) ≅ Γ(U') ×_{Γ(V')} Γ(Y')`. -/
 def gluedObjectGamma : Γ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀), ⊤) ≃+*
     D.gluedFunctions G :=
-  (Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).commRingCatIsoToRingEquiv.trans
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).commRingCatIsoToRingEquiv.trans
     (Shrink.ringEquiv (D.gluedFunctions G))
 
 /-- Under `Γ(Spec A) ≅ Γ(U') ×_{Γ(V')} Γ(Y')`, the map from `Γ(Z₀)` is the structure map of the
 fibre product ring. -/
 theorem gluedObjectGamma_algebraMap (r) :
     D.gluedObjectGamma G Z₀
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom r) =
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom r) =
       D.gluedFunctionsAlgebraMap G Z₀ r := by
-  change Shrink.ringEquiv _ ((Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom _) = _
+  change Shrink.ringEquiv _ ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (D.gluedRing G))).hom.hom _) = _
   rw [gluedObjectHom_appTop]
   exact RingEquiv.apply_symm_apply _ _
 
 /-! ### Assembly -/
 
 omit G Z₀ hZ₀
-  [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- **Fibre products of types, read through bijections.**  If `P` is the fibre product of `r₁` and
 `r₂` with projections `p₁`, `p₂`, and the three corners are read bijectively (injectively on the
 base) as `Γ₁`, `Γ₂`, `Γ₃` compatibly with `ρ₁ : Γ₁ ⟶ Γ₃` and `ρ₂ : Γ₂ ⟶ Γ₃`, then `P` is the fibre
@@ -653,19 +657,19 @@ variable (t : D.moduleGlueingComma)
         (modulePullbackPushforwardUnitIso (D.isPullback_affLegVU G) G.property.1).hom)
 
 omit hZ₀
-  [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The sections over `Z₀` of the glueing kernel square at `t` form a pullback square. -/
 theorem sections_isPullback_glueingKernel :
     IsPullback ((D.glueingKernelFst.app t).val.app (op Z₀))
       ((D.glueingKernelSnd.app t).val.app (op Z₀))
       ((D.restrictionOverlapMap.app t).val.app (op Z₀))
       ((D.ambientOverlapMap.app t).val.app (op Z₀)) :=
-  (D.isPullback_glueingKernel.map ((evaluation _ _).obj t)).map (SheafOfModules.evaluation
+  (D.isPullback_glueingKernel.map ((evaluation _ _).obj t)).map (_root_.SheafOfModules.evaluation
     (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS D.spaceX.obj D.spaceX.property).O)
     (op Z₀))
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- Reading the sections over `Z₀` of the `U`-component of `t` as global functions on `U'`, via
 `eL`, is bijective. -/
 theorem bijective_readingU :
@@ -683,7 +687,7 @@ theorem bijective_readingU :
       (bijective_val_app_apply_of_isIso B S hS
         ((modulePushforward B S hS D.openImmersion).map eL.hom) inferInstance Z₀))
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- Reading the sections over `Z₀` of the `Y`-component of `t` as global functions on `Y'`, via
 `eR`, is bijective. -/
 theorem bijective_readingY :
@@ -701,7 +705,7 @@ theorem bijective_readingY :
       (bijective_val_app_apply_of_isIso B S hS
         ((modulePushforward B S hS D.ambientMorphism).map eR.hom) inferInstance Z₀))
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 include hγY in
 /-- Reading the sections over `Z₀` of the overlap component of `t` as global functions on `V'`,
 via `γ`, is bijective. -/
@@ -725,7 +729,7 @@ theorem bijective_readingV :
         ((modulePushforward B S hS (D.openImmersionOver ≫ D.ambientMorphism)).map γ)
         inferInstance Z₀))
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The reading on `U'` of a kernel section through the composite morphism equals its reading
 through the factors, the composition isomorphism applied last. -/
 theorem readingU_kernel_comp (k : (D.glueingKernelDiagram.obj t).val.obj (op Z₀)) :
@@ -743,7 +747,7 @@ theorem readingU_kernel_comp (k : (D.glueingKernelDiagram.obj t).val.obj (op Z�
     (compIso_comp_val_app_apply B S hS (D.affLegUHom G) D.openImmersion _
       (D.glueingKernelFst.app t ≫ (modulePushforward B S hS D.openImmersion).map eL.hom) Z₀ k)
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The reading on `U'` of a kernel section through the first projection followed by `eL` is
 computed by applying the two maps in turn. -/
 theorem readingU_kernel_split (k : (D.glueingKernelDiagram.obj t).val.obj (op Z₀)) :
@@ -763,7 +767,7 @@ theorem readingU_kernel_split (k : (D.glueingKernelDiagram.obj t).val.obj (op Z�
     (Stacks.SheafOfModules.comp_val_app_apply (D.glueingKernelFst.app t)
       ((modulePushforward B S hS D.openImmersion).map eL.hom) (op Z₀) k)
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The reading on `Y'` of a kernel section through the composite morphism equals its reading
 through the factors, the composition isomorphism applied last. -/
 theorem readingY_kernel_comp (k : (D.glueingKernelDiagram.obj t).val.obj (op Z₀)) :
@@ -781,7 +785,7 @@ theorem readingY_kernel_comp (k : (D.glueingKernelDiagram.obj t).val.obj (op Z�
     (compIso_comp_val_app_apply B S hS (D.affLegYHom G) D.ambientMorphism _
       (D.glueingKernelSnd.app t ≫ (modulePushforward B S hS D.ambientMorphism).map eR.hom) Z₀ k)
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 /-- The reading on `Y'` of a kernel section through the second projection followed by `eR` is
 computed by applying the two maps in turn. -/
 theorem readingY_kernel_split (k : (D.glueingKernelDiagram.obj t).val.obj (op Z₀)) :
@@ -801,7 +805,7 @@ theorem readingY_kernel_split (k : (D.glueingKernelDiagram.obj t).val.obj (op Z�
     (Stacks.SheafOfModules.comp_val_app_apply (D.glueingKernelSnd.app t)
       ((modulePushforward B S hS D.ambientMorphism).map eR.hom) (op Z₀) k)
 
-omit [IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)] in
 include hγY hγU in
 /-- **The global sections of the module of Stacks 0AEX at a triple identified with
 `(g_{U*}𝒪_{U'}, g_{Y*}𝒪_{Y'})` are the glued ring**, semilinearly, through the two readings of
@@ -890,7 +894,7 @@ the two readings of its projections. -/
 theorem exists_gammaKernelEquiv :
     letI : Algebra (chartRing B S hS D.spaceX.obj D.spaceX.property Z₀)
         Γ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀), ⊤) :=
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom.toAlgebra
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom.toAlgebra
     ∃ ι : Γ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀), ⊤) ≃ₗ[chartRing B S hS
         D.spaceX.obj D.spaceX.property Z₀] (D.glueingKernelDiagram.obj t).val.obj (op Z₀),
       (∀ x, (pushforwardUnitGlobal B S hS (D.affLegUHom G ≫ D.openImmersion) Z₀)
@@ -907,7 +911,7 @@ theorem exists_gammaKernelEquiv :
               (ι x)) = D.gluedRingToLegY G Z₀ x) := by
   let : Algebra (chartRing B S hS D.spaceX.obj D.spaceX.property Z₀)
       Γ((BigFppfOver.toScheme B S hS).obj (D.gluedObject G Z₀), ⊤) :=
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom.toAlgebra
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (D.gluedObjectHom G Z₀)).op).hom.toAlgebra
   obtain ⟨κ, hb, hadd, hsmul, hU, hY⟩ := D.exists_kernelSectionsEquiv G Z₀ t eL eR γ hγY hγU
   let κe := Equiv.ofBijective κ hb
   have hκe : ∀ x, κ (κe.symm x) = x := κe.apply_symm_apply
@@ -996,13 +1000,13 @@ If the ambient space `X` of a formal glueing situation is represented by an affi
 the site and the unit and counit of the adjunction of Stacks 0AEY are invertible, then every
 glueing triple with affine legs is the restriction of an algebraic space affine over `X`. -/
 theorem essSurj_affineGlueingFunctor_of_isAffine {Z : BigFppfOver B S hS} (eX : D.X ≅ yoneda.obj Z)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
     (_hunit : IsIso D.glueingAdjunction.unit) (hcounit : IsIso D.glueingAdjunction.counit) :
     (affineGlueingFunctor D).EssSurj := by
   let Z₀ : SmallEtale B S hS D.spaceX.obj := representingChart B S hS D.spaceX Z eX
   have : IsIso Z₀.obj.hom := inferInstanceAs (IsIso eX.inv)
-  have : IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.spaceX.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
   exact ⟨fun G => ⟨D.gluedSpace G Z₀, D.nonempty_gluedSpace_iso G Z₀ hcounit⟩⟩
 
 
@@ -1016,3 +1020,4 @@ theorem affineBaseEssSurj : AffineBaseEssSurj B S hS := by
     D.isIso_glueingAdjunction_unit_counit.2
 
 end AlgebraicGeometry.Space.FormalGlueingSituation
+end Stacks

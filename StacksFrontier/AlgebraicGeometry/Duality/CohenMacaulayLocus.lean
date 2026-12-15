@@ -217,7 +217,7 @@ private lemma isCohenMacaulayAtMaximalIdeal_localizedModule_iff {A : Type u} [Co
     Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime p)
         (LocalizedModule.AtPrime p A) ↔
       IsCohenMacaulayLocalRing (Localization.AtPrime p) := by
-  rw [_root_.isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay,
+  rw [isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay,
     Module.IsCohenMacaulayAtMaximalIdeal, Module.IsMaximalCohenMacaulay,
     Module.depth_eq_depth_of_linearEquiv _ (localizedRingEquiv p),
     Module.supportDim_eq_of_equiv (localizedRingEquiv p),
@@ -351,7 +351,7 @@ private lemma isCohenMacaulayLocalRing_stalk_iff_localization {X : Scheme.{u}}
   let : (hU.primeIdealOf ⟨x, hx⟩).asIdeal.IsPrime := (hU.primeIdealOf ⟨x, hx⟩).isPrime
   let : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hx⟩).asIdeal :=
     hU.isLocalization_stalk ⟨x, hx⟩
-  exact _root_.isCohenMacaulayLocalRing_iff_of_ringEquiv
+  exact isCohenMacaulayLocalRing_iff_of_ringEquiv
     (IsLocalization.algEquiv (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl
       (X.presheaf.stalk x)
       (Localization.AtPrime (hU.primeIdealOf ⟨x, hx⟩).asIdeal)).toRingEquiv
@@ -430,7 +430,7 @@ public theorem isCohenMacaulay_cohenMacaulayLocus {X : Scheme.{u}} [IsLocallyNoe
     (hK : IsDualizingComplex K) :
     AlgebraicGeometry.IsCohenMacaulay (cohenMacaulayLocus K hK).toScheme := by
   exact isCohenMacaulay_of_forall_isCohenMacaulayLocalRing_stalk fun x =>
-    (_root_.isCohenMacaulayLocalRing_iff_of_ringEquiv
+    (isCohenMacaulayLocalRing_iff_of_ringEquiv
       ((cohenMacaulayLocus K hK).stalkIso x).commRingCatIsoToRingEquiv).mpr x.property
 
 section StalkwiseCriterion
@@ -539,7 +539,7 @@ private lemma exists_model_stalk_translation {X : Scheme.{u}} [IsLocallyNoetheri
   let := HasDerivedCategory.standard (ModuleCat.{u} Γ(X, U))
   obtain ⟨ω, hω, hiso⟩ := exists_specModule_homology_iso hU (hK U hU)
   refine ⟨ω, hω, fun i y hy => ?_⟩
-  have : _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) :=
+  have : Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) :=
     isCoherent_homology_of_isDualizingComplex hK i
   have : ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent :=
     (isQuasicoherent_isFiniteType_of_isCoherent _).1
@@ -777,7 +777,7 @@ public theorem exists_coherent_iso_single_of_connected {X : Scheme.{u}}
     [IsLocallyNoetherian X] [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules]
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
     (hX : AlgebraicGeometry.IsCohenMacaulay X) :
-    ∃ n : ℤ, _root_.SheafOfModules.IsCoherent
+    ∃ n : ℤ, Root.SheafOfModules.IsCoherent
         ((DerivedCategory.homologyFunctor X.Modules n).obj K) ∧
       Nonempty (K ≅ (DerivedCategory.singleFunctor X.Modules n).obj
         ((DerivedCategory.homologyFunctor X.Modules n).obj K)) := by

@@ -207,14 +207,16 @@ tensors.
 * [Stacks Project, Tag 03CU](https://stacks.math.columbia.edu/tag/03CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped TensorProduct
 
 universe u w v₁ u₁
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
   (C : Type u) [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
@@ -644,7 +646,7 @@ theorem towerRightToPushout_app_towerLeftToRight (W : (polynomialTowerSite A B C
 
 section DerivationComp
 
-open PresheafOfModules PresheafOfModulesOfCommRing
+open _root_.PresheafOfModules PresheafOfModulesOfCommRing
 
 variable {E : Type u₁} [Category.{v₁} E] {S₂ S₃ R₂ R₃ : Eᵒᵖ ⥤ CommRingCat.{w}}
 
@@ -684,7 +686,7 @@ end DerivationComp
 
 section ChangeOfRingsUnit
 
-open PresheafOfModules Stacks.PresheafOfModules.ChangeOfRings
+open _root_.PresheafOfModules Stacks.PresheafOfModules.ChangeOfRings
 
 variable {E : Type u₁} [Category.{v₁} E] {O₁ O₂ : Eᵒᵖ ⥤ CommRingCat.{w}} (θ : O₁ ⟶ O₂)
   (G : PresheafOfModules.{w} (O₁ ⋙ forget₂ CommRingCat.{w} RingCat.{w}))
@@ -714,14 +716,14 @@ hypothesis `ht_nat` of `CommAlgCat.derivationComp` for the two maps of Tag 08QU.
 theorem changeOfRingsUnit_map {X Y : Eᵒᵖ} (f : X ⟶ Y) (z : G.obj X) :
     changeOfRingsUnit θ G Y (G.map f z) =
       (changeOfRingsObj θ G).map f (changeOfRingsUnit θ G X z) :=
-  phi_naturality G ((restrictScalars θ).obj ((changeOfRings θ).obj G))
+  phi_naturality G ((PresheafOfModules.ChangeOfRings.restrictScalars θ).obj ((changeOfRings θ).obj G))
     (unitHom θ (𝟙 ((changeOfRings θ).obj G))) f z
 
 /-- The counit-unit identity of the change-of-rings adjunction on sections: the map `O₂ ⊗ G ⟶ F`
 attached to `φ : G ⟶ F` sends `1 ⊗ z` to `φ z`. -/
 theorem counitHom_app_changeOfRingsUnit
     {F : PresheafOfModules.{w} (O₂ ⋙ forget₂ CommRingCat.{w} RingCat.{w})}
-    (φ : G ⟶ (restrictScalars θ).obj F) (X : Eᵒᵖ) (z : G.obj X) :
+    (φ : G ⟶ (PresheafOfModules.ChangeOfRings.restrictScalars θ).obj F) (X : Eᵒᵖ) (z : G.obj X) :
     (counitHom θ φ).app X (changeOfRingsUnit θ G X z) = φ.app X z := by
   let := (θ.app X).hom.toAlgebra
   have h : changeOfRingsUnit θ G X z = (1 : O₂.obj X) ⊗ₜ[O₁.obj X] z :=
@@ -748,8 +750,8 @@ theorem changeOfRingsHom_eq_zero
 /-- A map `counitHom θ φ ≫ g` out of a change of rings vanishes as soon as `φ ≫ g` does. -/
 private theorem counitHom_comp_eq_zero
     {F F' : PresheafOfModules.{w} (O₂ ⋙ forget₂ CommRingCat.{w} RingCat.{w})}
-    (φ : G ⟶ (restrictScalars θ).obj F) (g : F ⟶ F')
-    (h : φ ≫ (restrictScalars θ).map g = 0) : counitHom θ φ ≫ g = 0 := by
+    (φ : G ⟶ (PresheafOfModules.ChangeOfRings.restrictScalars θ).obj F) (g : F ⟶ F')
+    (h : φ ≫ (PresheafOfModules.ChangeOfRings.restrictScalars θ).map g = 0) : counitHom θ φ ≫ g = 0 := by
   refine changeOfRingsHom_eq_zero θ G _ fun X z => ?_
   change g.app X ((counitHom θ φ).app X (changeOfRingsUnit θ G X z)) = 0
   rw [counitHom_app_changeOfRingsUnit]
@@ -761,7 +763,7 @@ end ChangeOfRingsUnit
 
 section SequenceMaps
 
-open PresheafOfModules PresheafOfModulesOfCommRing.DifferentialsConstruction
+open _root_.PresheafOfModules PresheafOfModulesOfCommRing.DifferentialsConstruction
 open Stacks.PresheafOfModules.ChangeOfRings
 
 /-- The map of constant sheaves of rings `g₁⁻¹A̲ ⟶ g₂⁻¹A̲` on `C_{C/B/A}`: both are the constant
@@ -814,8 +816,8 @@ read in `𝒪₂` along `𝒪₁ ⟶ 𝒪₂`. Its target is `g₂⁻¹Ω₂` wi
 by restricting scalars along `𝒪₁ ⟶ B̲ ⟶ C̲`. -/
 def towerFirstDerivation :
     PresheafOfModulesOfCommRing.Derivation'
-      ((restrictScalars.{u + 1, u, u + 1, u + 1} (towerFirstAug A B C)).obj
-        ((restrictScalars.{u + 1, u, u + 1, u + 1} (towerScalarHom A B C)).obj
+      ((PresheafOfModules.ChangeOfRings.restrictScalars.{u + 1, u, u + 1, u + 1} (towerFirstAug A B C)).obj
+        ((PresheafOfModules.ChangeOfRings.restrictScalars.{u + 1, u, u + 1, u + 1} (towerScalarHom A B C)).obj
           (towerSecondTerm A B C))) (towerFirstBaseHom A B C) :=
   derivationComp (towerFirstBaseHom A B C) (towerFirstToSecondBase A B C)
     (towerLeftToRight A B C) (towerFirstBase_sq A B C)
@@ -835,7 +837,7 @@ def towerFirstDerivation :
 `1 ⊗ q` is the image of `q` in `𝒪₃ = Q ⊗_P B`. -/
 def towerSecondDerivation :
     PresheafOfModulesOfCommRing.Derivation'
-      ((restrictScalars.{u + 1, u, u + 1, u + 1} (towerSecondAug A B C)).obj
+      ((PresheafOfModules.ChangeOfRings.restrictScalars.{u + 1, u, u + 1, u + 1} (towerSecondAug A B C)).obj
         (towerThirdTerm A B C)) (towerSecondBaseHom A B C) :=
   derivationComp (towerSecondBaseHom A B C) (towerSecondToThirdBase A B C)
     (towerRightToPushout A B C) (towerSecondBase_sq A B C)
@@ -877,8 +879,8 @@ properties the composite is the map attached to the derivation `p ↦ 1 ⊗ d(1 
 theorem towerSequenceMap_comp :
     towerFirstSequenceMap A B C ≫ towerSecondSequenceMap A B C = 0 := by
   have h₃ : ((isUniversal' (towerFirstBaseHom A B C)).desc (towerFirstDerivation A B C)) ≫
-      (restrictScalars.{u + 1, u, u + 1, u + 1} (towerFirstAug A B C)).map
-        ((restrictScalars.{u + 1, u, u + 1, u + 1} (towerScalarHom A B C)).map
+      (PresheafOfModules.ChangeOfRings.restrictScalars.{u + 1, u, u + 1, u + 1} (towerFirstAug A B C)).map
+        ((PresheafOfModules.ChangeOfRings.restrictScalars.{u + 1, u, u + 1, u + 1} (towerScalarHom A B C)).map
           (towerSecondSequenceMap A B C)) = 0 := by
     refine (isUniversal' (towerFirstBaseHom A B C)).postcomp_injective _ _ ?_
     ext W b
@@ -1010,7 +1012,7 @@ theorem towerShortComplex_shortExact_of_objectwise
 
 section Exactness
 
-open PresheafOfModules PresheafOfModulesOfCommRing.DifferentialsConstruction
+open _root_.PresheafOfModules PresheafOfModulesOfCommRing.DifferentialsConstruction
 open Stacks.PresheafOfModules.ChangeOfRings
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
@@ -1356,3 +1358,4 @@ end Exactness
 end CommAlgCat
 
 end
+end Stacks

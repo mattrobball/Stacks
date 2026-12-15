@@ -118,11 +118,11 @@ theorem subsingleton_ext_freeAbelianSheaf_of_mem_finiteCoproductSheafifiedYoneda
     (F : Sheaf J AddCommGrpCat.{u}) (h₁ : VanishesOnObjects.{w} J F) (B : Set C)
     {K : Sheaf J (Type u)} (hK : K ∈ FiniteCoproductSheafifiedYoneda J B)
     (p : ℕ) (hp : 1 ≤ p) :
-    Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj K.obj) F p) := by
+    Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj) F p) := by
   classical
   obtain ⟨n, U, -, ⟨e⟩⟩ := hK
-  have hpres : PreservesColimitsOfSize.{u, u} (Presheaf.freeAbelianSheaf J) :=
-    (Presheaf.freeAbelianSheafAdj J).leftAdjoint_preservesColimits
+  have hpres : PreservesColimitsOfSize.{u, u} (CategoryTheory.Presheaf.freeAbelianSheaf J) :=
+    (CategoryTheory.Presheaf.freeAbelianSheafAdj J).leftAdjoint_preservesColimits
   have hpresSet : PreservesColimitsOfSize.{u, u} (presheafToSheaf J (Type u)) :=
     (sheafificationAdjunction J (Type u)).leftAdjoint_preservesColimits
   -- the family, reindexed to the universe of the site
@@ -132,33 +132,33 @@ theorem subsingleton_ext_freeAbelianSheaf_of_mem_finiteCoproductSheafifiedYoneda
   set P : Cᵒᵖ ⥤ Type u := ∐ fun i : O => uliftYoneda.{u}.obj (V i) with hP
   have eK : K ≅ (presheafToSheaf J (Type u)).obj P :=
     e.trans ((Sigma.reindex (Equiv.ulift.{u}).symm
-        fun i : O => (Sheaf.sheafifiedYoneda J).obj (V i)).trans
+        fun i : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)).trans
       (PreservesCoproduct.iso (presheafToSheaf J (Type u))
         fun i : O => uliftYoneda.{u}.obj (V i)).symm)
   -- transport along that isomorphism, then invert the sheafification map
   refine subsingleton_ext_of_iso
-    ((Presheaf.freeAbelianSheaf J).mapIso ((sheafToPresheaf J (Type u)).mapIso eK)) p ?_
-  have hW := Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J P) (J.W_toSheafify P)
+    ((CategoryTheory.Presheaf.freeAbelianSheaf J).mapIso ((sheafToPresheaf J (Type u)).mapIso eK)) p ?_
+  have hW := CategoryTheory.Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J P) (J.W_toSheafify P)
   refine subsingleton_ext_of_iso
-    (asIso ((Presheaf.freeAbelianSheaf J).map (toSheafify J P))).symm p ?_
+    (asIso ((CategoryTheory.Presheaf.freeAbelianSheaf J).map (toSheafify J P))).symm p ?_
   -- distribute the free abelian sheaf functor over the coproduct; the coproduct of the free
   -- abelian sheaves is the image of the presheaf coproduct, which is how its existence is
   -- supplied here rather than left to instance search
   have hcomp : HasColimit (Discrete.functor (fun i : O => uliftYoneda.{u}.obj (V i)) ⋙
-      Presheaf.freeAbelianSheaf J) :=
-    HasColimit.mk ⟨(Presheaf.freeAbelianSheaf J).mapCocone (colimit.cocone _),
-      isColimitOfPreserves (Presheaf.freeAbelianSheaf J) (colimit.isColimit _)⟩
+      CategoryTheory.Presheaf.freeAbelianSheaf J) :=
+    HasColimit.mk ⟨(CategoryTheory.Presheaf.freeAbelianSheaf J).mapCocone (colimit.cocone _),
+      isColimitOfPreserves (CategoryTheory.Presheaf.freeAbelianSheaf J) (colimit.isColimit _)⟩
   have hcop : HasCoproduct
-      fun i : O => (Presheaf.freeAbelianSheaf J).obj (uliftYoneda.{u}.obj (V i)) :=
+      fun i : O => (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (uliftYoneda.{u}.obj (V i)) :=
     hasColimit_of_iso (F := Discrete.functor (fun i : O => uliftYoneda.{u}.obj (V i)) ⋙
-      Presheaf.freeAbelianSheaf J) (Discrete.natIso fun _ => Iso.refl _)
-  refine subsingleton_ext_of_iso (PreservesCoproduct.iso (Presheaf.freeAbelianSheaf J)
+      CategoryTheory.Presheaf.freeAbelianSheaf J) (Discrete.natIso fun _ => Iso.refl _)
+  refine subsingleton_ext_of_iso (PreservesCoproduct.iso (CategoryTheory.Presheaf.freeAbelianSheaf J)
     fun i : O => uliftYoneda.{u}.obj (V i)) p ?_
   have hfac : ∀ i : O, Subsingleton (Abelian.Ext.{w}
-      ((Presheaf.freeAbelianSheaf J).obj (uliftYoneda.{u}.obj (V i))) F p) := fun i =>
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (uliftYoneda.{u}.obj (V i))) F p) := fun i =>
     h₁ (V i) _ ((Functor.RepresentableBy.equivUliftYonedaIso _ (V i)).symm (Iso.refl _)) p hp
-  exact ⟨fun a b => (Abelian.Ext.coproductAddEquiv
-    (X := fun i : O => (Presheaf.freeAbelianSheaf J).obj (uliftYoneda.{u}.obj (V i))) F p).injective
+  exact ⟨fun a b => (CategoryTheory.Abelian.Ext.coproductAddEquiv
+    (X := fun i : O => (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (uliftYoneda.{u}.obj (V i))) F p).injective
       (funext fun i => (hfac i).elim _ _)⟩
 
 end Stacks.Cohomology

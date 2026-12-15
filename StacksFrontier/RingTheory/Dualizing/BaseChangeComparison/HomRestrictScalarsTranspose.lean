@@ -70,7 +70,7 @@ isomorphisms of the two equivalences in
 
 @[expose] public section
 
-open CategoryTheory StacksDraft.DerivedHom
+open CategoryTheory _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 

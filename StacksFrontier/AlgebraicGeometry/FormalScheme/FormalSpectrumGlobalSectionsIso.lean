@@ -125,12 +125,14 @@ section there has `\bar a^n` times it coming from `A`, the two maps agree on sec
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 variable {J : Type u} [SmallCategory J]
 
@@ -202,6 +204,7 @@ theorem isIso_of_ringEquiv {R S : TopCommRingCat.{u}} (f : R ⟶ S) (e : R.α �
 end TopCommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -369,7 +372,7 @@ theorem exists_isIdealOfDefinition_forall_app_eq_zero (hA : IsPreAdmissible A) {
 inverse system, read through the identification of `Γ(Spec (A/I), 𝒪)` with `A/I`. -/
 noncomputable def spfGammaResidueOn (I : SpfIndex A P)
     (s : ((spfPresheafOn A P).obj (op ⊤)).α) : A ⧸ I.val :=
-  (Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom (((spfProjectionOn A I).app (op ⊤)).val s)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom (((spfProjectionOn A I).app (op ⊤)).val s)
 
 /-- The residue of a global section of `𝒪_{Spf A}` in `A/I`: its image in the term `𝒪_I` of the
 inverse system, read through the identification of `Γ(Spec (A/I), 𝒪)` with `A/I`.
@@ -384,7 +387,7 @@ The ideals-of-definition case of `spfGammaResidueOn`. -/
 theorem spfGammaResidueOn_apply (I : SpfIndex A P)
     (s : ((spfPresheafOn A P).obj (op ⊤)).α) :
     spfGammaResidueOn A I s =
-      (Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom (((spfProjectionOn A I).app (op ⊤)).val s) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom (((spfProjectionOn A I).app (op ⊤)).val s) :=
   rfl
 
 /-- The residue of a global section is its image in `𝒪_I` read through the identification of
@@ -394,18 +397,18 @@ The ideals-of-definition case of `spfGammaResidueOn_apply`. -/
 theorem spfGammaResidue_apply (I : IdealsOfDefinition A)
     (s : ((spfPresheaf A).obj (op ⊤)).α) :
     spfGammaResidue A I s =
-      (Scheme.ΓSpecIso (spfQuotient A I)).hom.hom (((spfProjection A I).app (op ⊤)).val s) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotient A I)).hom.hom (((spfProjection A I).app (op ⊤)).val s) :=
   spfGammaResidueOn_apply (A := A) (P := IsIdealOfDefinition) (I := I) (s := s)
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [IsWeakIdealSystem A P] in
 /-- The identification of `Γ(Spec (A/I), 𝒪)` with `A/I` is injective. -/
 theorem ΓSpecIso_spfQuotientOn_hom_injective (I : SpfIndex A P) :
-    Function.Injective (Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom := by
+    Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom := by
   intro t t' h
-  have e : ∀ u, (Scheme.ΓSpecIso (spfQuotientOn A I)).inv.hom
-      ((Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom u) = u := fun u =>
-    congrArg (fun k : Γ(Spec (spfQuotientOn A I), ⊤) ⟶ Γ(Spec (spfQuotientOn A I), ⊤) => k.hom u)
-      (Scheme.ΓSpecIso (spfQuotientOn A I)).hom_inv_id
+  have e : ∀ u, (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).inv.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom u) = u := fun u =>
+    congrArg (fun k : Γ(AlgebraicGeometry.Spec (spfQuotientOn A I), ⊤) ⟶ Γ(AlgebraicGeometry.Spec (spfQuotientOn A I), ⊤) => k.hom u)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom_inv_id
   rw [← e t, ← e t', h]
 
 omit [IsTopologicalRing A] in
@@ -413,7 +416,7 @@ omit [IsTopologicalRing A] in
 
 The ideals-of-definition case of `ΓSpecIso_spfQuotientOn_hom_injective`. -/
 theorem ΓSpecIso_hom_injective (I : IdealsOfDefinition A) :
-    Function.Injective (Scheme.ΓSpecIso (spfQuotient A I)).hom.hom :=
+    Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotient A I)).hom.hom :=
   ΓSpecIso_spfQuotientOn_hom_injective (A := A) (P := IsIdealOfDefinition) (I := I)
 
 variable (P) in
@@ -423,11 +426,11 @@ theorem spfGammaResidueOn_mem (s : ((spfPresheafOn A P).obj (op ⊤)).α) :
     (fun I : {I : Ideal A // P I} => spfGammaResidueOn A I s) ∈ idealLimit A P := by
   intro I J h
   dsimp only
-  have hnat : ∀ t : Γ(Spec (spfQuotientOn A I), ⊤),
-      (Scheme.ΓSpecIso (spfQuotientOn A J)).hom.hom ((spfTransitionOn A h).app (op ⊤) t)
-        = Ideal.Quotient.factor h ((Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom t) := fun t =>
-    congrArg (fun k : Γ(Spec (spfQuotientOn A I), ⊤) ⟶ spfQuotientOn A J => k.hom t)
-      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+  have hnat : ∀ t : Γ(AlgebraicGeometry.Spec (spfQuotientOn A I), ⊤),
+      (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J)).hom.hom ((spfTransitionOn A h).app (op ⊤) t)
+        = Ideal.Quotient.factor h ((AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom.hom t) := fun t =>
+    congrArg (fun k : Γ(AlgebraicGeometry.Spec (spfQuotientOn A I), ⊤) ⟶ spfQuotientOn A J => k.hom t)
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.factor h)))
   rw [spfGammaResidueOn_apply, spfGammaResidueOn_apply,
     ← spfProjectionOn_app_spfTransitionOn_app A h (op ⊤) s]
   exact (hnat _).symm
@@ -523,7 +526,7 @@ theorem continuous_spfGammaEquivOn_symm [T2Space A] (h : IsFundamentalIdealSyste
   have hs' : ((spfProjectionOn A (⟨I, hI⟩ : SpfIndex A P)).app (op ⊤)).val s = 0 := hs
   have hz : spfGammaResidueOn A (⟨I, hI⟩ : SpfIndex A P) s = 0 :=
     (congrArg
-      (Scheme.ΓSpecIso (spfQuotientOn A (⟨I, hI⟩ : SpfIndex A P))).hom.hom hs').trans
+      (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A (⟨I, hI⟩ : SpfIndex A P))).hom.hom hs').trans
       (map_zero _)
   exact Ideal.Quotient.eq_zero_iff_mem.mp
     ((spfGammaResidue_symmOn A P h hc ⟨I, hI⟩ s).trans hz)
@@ -778,3 +781,4 @@ theorem exists_isIdealOfDefinition_forall_quotient_ltrsGlobalSectionsRingHom
 end
 
 end AlgebraicGeometry
+end Stacks

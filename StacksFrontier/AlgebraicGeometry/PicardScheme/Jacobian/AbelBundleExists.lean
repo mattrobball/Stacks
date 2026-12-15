@@ -37,15 +37,15 @@ that `γ_d` is, Zariski locally on `Pic⁰`, the projective space `ℙ^{d-g}`. -
 def AbelMorphismIsLocallyProjectiveSpace : Prop :=
   ∀ {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Flat f]
     [LocallyOfFinitePresentation f] [IsProper f] [SmoothOfRelativeDimension 1 f]
-    [LocallyOfFiniteType f] [GeometricallyIntegral f] [IsCurve k f]
+    [LocallyOfFiniteType f] [AlgebraicGeometry.GeometricallyIntegral f] [AlgebraicGeometry.IsCurve k f]
     (hdim : ∀ s, topologicalKrullDim ↥(f.fiber s) ≤ 1) (σ : Spec (.of k) ⟶ X)
     (hσ : σ ≫ f = 𝟙 _) (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-    (hθ : ∀ s, relativeInvertibleDegreeHomAt f hdim s θ = d) {H : Over (Spec (.of k))}
+    (hθ : ∀ s, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d) {H : Over (Spec (.of k))}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (A : Grp (Over (Spec (.of k)))) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
-    [LocallyOfFiniteType A.X.hom], 2 * genus f ≤ d + 1 →
+    [LocallyOfFiniteType A.X.hom], 2 * AlgebraicGeometry.genus f ≤ d + 1 →
       Stacks.ProjectiveBundle.IsLocallyProjectiveSpace
-        (abelMorphism f hdim σ hσ θ hθ hH A e).left (d - genus f)
+        (abelMorphism f hdim σ hσ θ hθ hH A e).left (d - AlgebraicGeometry.genus f)
 
 /-- **Abel projective bundles exist**, granted the claim in the proof of [Stacks, Tag 0B9X] and
 the projective bundle structure of the Abel morphism. For a smooth proper geometrically
@@ -62,25 +62,25 @@ theorem abelBundleExists_of_claim
   intro k _ _ X _ _ _ hproj H hH x hx
   set f := X.hom
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsCurve k f := Stacks.Chow.isCurve_of_smoothOfRelativeDimension_one f
+  have : AlgebraicGeometry.IsCurve k f := Stacks.Chow.isCurve_of_smoothOfRelativeDimension_one f
   have hdimX : topologicalKrullDim X.left ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   have hdimF : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1 := fun s ↦ by
     rwa [topologicalKrullDim_fiber_spec f s]
-  have : GeometricallyIntegral f := geometricallyIntegral_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral f := geometricallyIntegral_of_smooth f
   have h0 := Stacks.WeilCohomology.curveHasOneDimensionalSections k f
-  have := GenusOne.isEffectiveCartierDivisor f h0 x hx
-  set θ₀ : Stacks.Picard.ofScheme X.left := genus f • Stacks.Divisors.picardClass
+  have := AlgebraicGeometry.GenusOne.isEffectiveCartierDivisor f h0 x hx
+  set θ₀ : Stacks.Picard.ofScheme X.left := AlgebraicGeometry.genus f • Stacks.Divisors.picardClass
     (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{GenusOne.point x}, GenusOne.isClosed_point f x hx⟩ : TopologicalSpace.Closeds X.left))
-  have hθ₀ : invertibleCurveDegreeHom k f hdimX θ₀ = genus f := by
-    rw [map_nsmul, invertibleCurveDegreeHom_divisorPicardClass_point k f hdimX h0 x hx,
+      (⟨{AlgebraicGeometry.GenusOne.point x}, AlgebraicGeometry.GenusOne.isClosed_point f x hx⟩ : TopologicalSpace.Closeds X.left))
+  have hθ₀ : AlgebraicGeometry.invertibleCurveDegreeHom k f hdimX θ₀ = AlgebraicGeometry.genus f := by
+    rw [map_nsmul, AlgebraicGeometry.invertibleCurveDegreeHom_divisorPicardClass_point k f hdimX h0 x hx,
       nsmul_eq_mul, mul_one]
   obtain ⟨A, ⟨e⟩, hA⟩ := exists_smooth_grp_iso_functorZero f hdimX hdimF x hx θ₀ hθ₀ H hH
     (fun T c ↦ hex k f T c) (fun T Z Z' ↦ hun k f T Z Z')
     (fun L _ _ c hc ↦
       Stacks.WeilCohomology.prescribedCohomologyTranslate_of_isSepClosed k f L c _ hc θ₀ hθ₀)
-  refine ⟨genus f, 2 * genus f + 1, fun n hn ↦ ⟨by omega, A.X.left, A.X.hom, inferInstance, ?_⟩⟩
+  refine ⟨AlgebraicGeometry.genus f, 2 * AlgebraicGeometry.genus f + 1, fun n hn ↦ ⟨by omega, A.X.left, A.X.hom, inferInstance, ?_⟩⟩
   obtain ⟨θ, hθ⟩ := exists_degree_eq f hdimX hdimF x hx n
   exact ⟨(abelMorphism f hdimF x hx θ hθ (hH n) A e).left, Over.w _,
     hbun f hdimF x hx θ hθ (hH n) A e (by omega)⟩

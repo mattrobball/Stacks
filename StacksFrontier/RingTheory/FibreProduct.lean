@@ -58,6 +58,7 @@ single universe.
 
 /-! ### The fibre product situation -/
 
+namespace Stacks
 section
 
 open CategoryTheory CategoryTheory.Limits
@@ -359,3 +360,4 @@ end RingFibreProduct
 end
 
 end
+end Stacks

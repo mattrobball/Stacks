@@ -70,15 +70,17 @@ being stable under composition and holding for the étale morphisms; local quasi
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cancellation between two étale charts -/
 
@@ -86,19 +88,19 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 through an étale chart `c : h_W ⟶ G` of the same presheaf is étale. -/
 theorem etale_of_comp_etale_chart {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U W : BigFppfOver B S hS} {a : yoneda.obj U ⟶ G} {c : yoneda.obj W ⟶ G} {l : U ⟶ W}
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (hl : yoneda.map l ≫ c = a) :
-    Etale ((BigFppfOver.toScheme B S hS).map l) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map l) := by
   have hi : yoneda.map (𝟙 U) ≫ a = yoneda.map l ≫ c := by simp [hl]
-  have hsecond : Etale ((BigFppfOver.toScheme B S hS).map (ha.rep.snd c)) := ha.property_snd c
-  have hfirst : Etale ((BigFppfOver.toScheme B S hS).map (ha.rep.fst' c)) :=
+  have hsecond : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ha.rep.snd c)) := ha.property_snd c
+  have hfirst : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ha.rep.fst' c)) :=
     hc.property a (yoneda.map (ha.rep.snd c)) (ha.rep.fst' c) (ha.rep.isPullback' c).flip
-  have hsection : Etale ((BigFppfOver.toScheme B S hS).map
+  have hsection : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (ha.rep.lift' (g := c) (𝟙 U) l hi)) := by
-    refine MorphismProperty.of_postcomp (@Etale.{u} : MorphismProperty Scheme.{u}) _
+    refine MorphismProperty.of_postcomp (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _
       ((BigFppfOver.toScheme B S hS).map (ha.rep.fst' c)) hfirst ?_
     rw [← Functor.map_comp, ha.rep.lift'_fst (g := c) (𝟙 U) l hi, CategoryTheory.Functor.map_id]
     infer_instance
@@ -111,15 +113,15 @@ theorem etale_of_comp_etale_chart {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 morphisms which survives composition with an étale morphism in front of it holds on every étale
 chart of a morphism of presheaves all of whose represented base changes have `P`. -/
 @[stacks 03MJ "condition (1) from the represented base changes"]
-theorem presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp (P : MorphismProperty Scheme.{u})
-    (hP : ∀ {X Y Z : Scheme.{u}} (i : X ⟶ Y) (p : Y ⟶ Z), Etale i → P p → P (i ≫ p)) :
+theorem presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (p : Y ⟶ Z), AlgebraicGeometry.Etale i → P p → P (i ≫ p)) :
     PresheafImpliesHoldsOnEveryEtaleChart B S hS P := by
   intro G H φ hφ U V a b h ha hb hcomm
-  have hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hφ.rep.fst b) :=
     presheaf_of_isPullback B S hS (hφ.rep.isPullback b).flip hb
   have hi : a ≫ φ = yoneda.map h ≫ b := hcomm.symm
-  have hl : Etale ((BigFppfOver.toScheme B S hS).map (hφ.rep.lift (g := b) a h hi)) :=
+  have hl : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hφ.rep.lift (g := b) a h hi)) :=
     etale_of_comp_etale_chart B S hS ha hc (hφ.rep.lift_fst (g := b) a h hi)
   rw [← hφ.rep.lift_snd (g := b) a h hi, Functor.map_comp]
   exact hP _ _ hl (hφ.property_snd b)
@@ -127,9 +129,9 @@ theorem presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp (P : MorphismProp
 /-- **Stacks 03MJ, condition (1) from the represented base changes.** A property `P` of scheme
 morphisms which is stable under composition and holds for the étale morphisms holds on every
 étale chart of a morphism of presheaves all of whose represented base changes have `P`. -/
-theorem presheafImpliesHoldsOnEveryEtaleChart_of_etale_le (P : MorphismProperty Scheme.{u})
+theorem presheafImpliesHoldsOnEveryEtaleChart_of_etale_le (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderComposition]
-    (hle : (@Etale.{u} : MorphismProperty Scheme.{u}) ≤ P) :
+    (hle : (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ P) :
     PresheafImpliesHoldsOnEveryEtaleChart B S hS P :=
   presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS P
     fun i p hi hp => P.comp_mem i p (hle _ _ _ hi) hp
@@ -138,22 +140,22 @@ theorem presheafImpliesHoldsOnEveryEtaleChart_of_etale_le (P : MorphismProperty 
 algebraic spaces over `S` to its étale charts. -/
 theorem presheafImpliesHoldsOnEveryEtaleChart_locallyOfFiniteType :
     PresheafImpliesHoldsOnEveryEtaleChart B S hS
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   presheafImpliesHoldsOnEveryEtaleChart_of_etale_le B S hS _ fun _ _ f hf => by
-    have : Etale f := hf
+    have : AlgebraicGeometry.Etale f := hf
     infer_instance
 
 /-- Being locally of finite type and locally quasi-finite passes from the represented base
 changes of a morphism of algebraic spaces over `S` to its étale charts. -/
 theorem presheafImpliesHoldsOnEveryEtaleChart_locallyQuasiFinite :
     PresheafImpliesHoldsOnEveryEtaleChart B S hS
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
   presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS _ fun i p hi hp => by
-    have : Etale i := hi
-    have : LocallyOfFiniteType p := hp.1
-    have : LocallyQuasiFinite p := hp.2
-    have : LocallyQuasiFinite i := (locallyQuasiFinite_of_etale i).2
+    have : AlgebraicGeometry.Etale i := hi
+    have : AlgebraicGeometry.LocallyOfFiniteType p := hp.1
+    have : AlgebraicGeometry.LocallyQuasiFinite p := hp.2
+    have : AlgebraicGeometry.LocallyQuasiFinite i := (locallyQuasiFinite_of_etale i).2
     exact ⟨inferInstance, inferInstance⟩
 
 /-! ### The two remaining assertions of Stacks 03KN -/
@@ -183,3 +185,4 @@ theorem isLocallyQuasiFinite_mapDesc' (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

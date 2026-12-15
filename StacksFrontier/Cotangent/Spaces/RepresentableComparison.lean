@@ -74,6 +74,7 @@ but the universe and commutes with the formation of the cotangent complex
 * [Stacks Project, Tag 08GH](https://stacks.math.columbia.edu/tag/08GH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.liftTargetModules_zariski_additive
 
 attribute [local instance high]
@@ -82,19 +83,20 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u₁ v₁ w₁
 
 variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
   {A B D : Sheaf J CommRingCat.{max u₁ v₁ w₁}} (g : A ⟶ B) (h : B ⟶ D)
 
-open Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- If `L_{D/B}` is acyclic, the first arrow `L_{B/A} ⊗_B D ⟶ L_{D/A}` of the fundamental triangle
 of the tower `A ⟶ B ⟶ D` (Stacks 08SZ) is a quasi-isomorphism. -/
 theorem quasiIso_towerCotangentBaseChange_of_acyclic
@@ -109,7 +111,7 @@ theorem quasiIso_towerCotangentBaseChange_of_acyclic
   rw [← DerivedCategory.isIso_Q_map_iff_quasiIso]
   exact (Triangle.isZero₃_iff_isIso₁ _ hT).1 (Stacks.Injectives.isZero_Q_obj_of_acyclic _ hD)
 
-open Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- If `L_{B/A} ⊗_B D` is acyclic, the second arrow `L_{D/A} ⟶ L_{D/B}` of the fundamental
 triangle of the tower `A ⟶ B ⟶ D` (Stacks 08SZ) is a quasi-isomorphism. -/
 theorem quasiIso_towerCotangentChangeOfBase_of_acyclic
@@ -127,8 +129,9 @@ theorem quasiIso_towerCotangentChangeOfBase_of_acyclic
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T₁ T₂ : BigFppfOver B S hS} (h : T₁ ⟶ T₂)
 
 /-- **`ε^*L_{X₀/Y₀}`.** The degreewise pullback, along the comparison morphism `ε` of
@@ -142,14 +145,14 @@ noncomputable abbrev representedPulledBackCotangentComplex :
     ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩
   letI := wEqualsLocallyBijective_smallEtaleRingedTopos B S hS
     ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩
-  letI := Sheaf.additive_toRingedToposModulesHom_pullbackModules.{u + 1, u, u, u, u, u + 1}
+  letI := CategoryTheory.Sheaf.additive_toRingedToposModulesHom_pullbackModules.{u + 1, u, u, u, u, u + 1}
     (representedToZariskiRingedToposHom B S hS T₁)
   (((representedToZariskiRingedToposHom B S hS T₁).toRingedToposModulesHom.pullbackModules
       ).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (((Sheaf.liftTargetModules.{u, u, u, u + 1}
+    (((CategoryTheory.Sheaf.liftTargetModules.{u, u, u, u + 1}
         (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))
-        ((BigFppfOver.toScheme B S hS).obj T₁).zariskiRingedTopos.O).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj ((BigFppfOver.toScheme B S hS).map h).cotangentComplex)
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T₁)).O).mapHomologicalComplex
+      (ComplexShape.up ℤ)).obj (AlgebraicGeometry.Scheme.Hom.cotangentComplex ((BigFppfOver.toScheme B S hS).map h)))
 
 /-- The structure map `ε⁻¹f₀⁻¹𝒪_{Y₀} ⟶ ε⁻¹𝒪_{X₀}`: the inverse image along `ε` of the structure map
 of the cotangent complex of `f₀` (Definition 08T2), its sections lifted to `u + 1`. -/
@@ -171,19 +174,19 @@ cotangent complex is the base change of its inverse image, which is the cotangen
 inverse image (Stacks 08SV, `CategoryTheory.Sheaf.pullbackModulesCotangentComplexIso`). -/
 noncomputable def representedPulledBackCotangentComplexIso :
     representedPulledBackCotangentComplex B S hS h ≅
-      Sheaf.baseChangedCotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+      CategoryTheory.Sheaf.baseChangedCotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
         (representedInverseImageStructureMap B S hS h)
         (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage :=
   letI := hasSheafify_smallEtaleRingedTopos B S hS
     ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩
   letI := wEqualsLocallyBijective_smallEtaleRingedTopos B S hS
     ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩
-  letI := Sheaf.additive_toRingedToposModulesHom_pullbackModules.{u + 1, u, u, u, u, u + 1}
+  letI := CategoryTheory.Sheaf.additive_toRingedToposModulesHom_pullbackModules.{u + 1, u, u, u, u, u + 1}
     (representedToZariskiRingedToposHom B S hS T₁)
   (((representedToZariskiRingedToposHom B S hS T₁).toRingedToposModulesHom.pullbackModules
       ).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
       (Scheme.Hom.cotangentComplexULiftIso ((BigFppfOver.toScheme B S hS).map h)) ≪≫
-    Sheaf.pullbackModulesCotangentComplexIso.{u + 1, u, u, u, u, u + 1}
+    CategoryTheory.Sheaf.pullbackModulesCotangentComplexIso.{u + 1, u, u, u, u, u + 1}
       (representedToZariskiRingedToposHom B S hS T₁)
       ((sheafCompose (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))
         SheafOfModules.commRingCatULift.{u, u + 1}).map
@@ -198,17 +201,17 @@ triangle of the tower `ε⁻¹f₀⁻¹𝒪_{Y₀} ⟶ f_small⁻¹𝒪_Y ⟶ �
 map of the cotangent complex over the square (Section 08UQ):
 `AlgebraicGeometry.Space.towerCotangentUnit_comp_representedBaseChangedComparison`. -/
 noncomputable def representedBaseChangedComparison :
-    Sheaf.baseChangedCotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+    CategoryTheory.Sheaf.baseChangedCotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
         (representedInverseImageStructureMap B S hS h)
         (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage ⟶
       cotangentComplex B S hS (representedSpaceMap B S hS h) :=
-  Sheaf.towerCotangentBaseChange.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+  CategoryTheory.Sheaf.towerCotangentBaseChange.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
       (representedInverseImageStructureMap B S hS h)
       (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage ≫
     eqToHom (congrArg
-      (Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁)))
+      (CategoryTheory.Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁)))
       (representedBaseMap_square B S hS h)) ≫
-    Sheaf.towerCotangentChangeOfBase.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+    CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
       (representedBaseMap B S hS h)
       (representedSpaceStructureMap B S hS h)
 
@@ -220,18 +223,18 @@ canonical map of standard resolutions over the square
 `(ε⁻¹f₀⁻¹𝒪_{Y₀} ⟶ ε⁻¹𝒪_{X₀}) ⟶ (f_small⁻¹𝒪_Y ⟶ 𝒪_X)` induces (Section 08UQ). So it is the map
 the source's proof takes. -/
 theorem towerCotangentUnit_comp_representedBaseChangedComparison :
-    Sheaf.towerCotangentUnit.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+    CategoryTheory.Sheaf.towerCotangentUnit.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
         (representedInverseImageStructureMap B S hS h)
         (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage ≫
-      ((Sheaf.squareRestrict.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+      ((CategoryTheory.Sheaf.squareRestrict.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
           (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (representedBaseChangedComparison B S hS h) =
-      Sheaf.squareCotangentComplexMap
-        (Sheaf.resolutionSquareMap.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+      CategoryTheory.Sheaf.squareCotangentComplexMap
+        (CategoryTheory.Sheaf.resolutionSquareMap.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
           (representedBaseMap B S hS h)
           (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage
           (representedBaseMap_square B S hS h)) :=
-  Sheaf.squareCotangentComplexMap_eq_towerCotangent (representedBaseMap_square B S hS h)
+  CategoryTheory.Sheaf.squareCotangentComplexMap_eq_towerCotangent (representedBaseMap_square B S hS h)
 
 /-- **The canonical map `ε^*L_{X₀/Y₀} ⟶ L_{X/Y}` of Stacks 08VF**: the identification
 `ε^*L_{X₀/Y₀} = L_{ε⁻¹𝒪_{X₀}/ε⁻¹f₀⁻¹𝒪_{Y₀}} ⊗_{ε⁻¹𝒪_{X₀}} 𝒪_X`
@@ -251,9 +254,9 @@ noncomputable def representedCotangentComparison :
 strict henselization `𝒪_{X₀,x} ⟶ 𝒪_{X,x̄}` (Stacks 08T0, 05V1, 04KF), which vanishes
 (Stacks 08R2), and the geometric points form a conservative family (Stacks 04K5). -/
 theorem acyclic_cotangentComplex_representedEpsilon (T : BigFppfOver B S hS) :
-    (Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T))
+    (CategoryTheory.Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T))
       (representedToZariskiRingedToposHom B S hS T).fSharpInverseImage).Acyclic :=
-  Sheaf.acyclic_cotangentComplex_of_isHenselizationAt.{u + 1, u, u} _
+  CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isHenselizationAt.{u + 1, u, u} _
     (isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS (yoneda.obj T)
       (isAlgebraicSpace_yoneda B S hS T))
     (fun Φ hΦ => representedToZariskiRingedToposHom_stalk_isHenselization_of_mem B S hS T Φ hΦ)
@@ -262,10 +265,10 @@ theorem acyclic_cotangentComplex_representedEpsilon (T : BigFppfOver B S hS) :
 L_{𝒪_X/ε⁻¹f₀⁻¹𝒪_{Y₀}}`, is a quasi-isomorphism: the third vertex `L_{𝒪_X/ε⁻¹𝒪_{X₀}}` of its
 fundamental triangle (Stacks 08SZ) vanishes. -/
 theorem quasiIso_representedTowerCotangentBaseChange :
-    QuasiIso (Sheaf.towerCotangentBaseChange.{u + 1, u, u}
+    QuasiIso (CategoryTheory.Sheaf.towerCotangentBaseChange.{u + 1, u, u}
       (SmallEtale.topology B S hS (yoneda.obj T₁)) (representedInverseImageStructureMap B S hS h)
       (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage) :=
-  Sheaf.quasiIso_towerCotangentBaseChange_of_acyclic.{u + 1, u, u} _ _ _
+  CategoryTheory.Sheaf.quasiIso_towerCotangentBaseChange_of_acyclic.{u + 1, u, u} _ _ _
     (acyclic_cotangentComplex_representedEpsilon B S hS T₁)
 
 /-- **`L_{f_small⁻¹𝒪_Y/ε⁻¹f₀⁻¹𝒪_{Y₀}} ⊗ 𝒪_X = 0`.** The first vertex of the fundamental triangle of
@@ -275,9 +278,9 @@ with image `ȳ` in `Y` lying over `y ∈ Y₀`, the stalk of the base map
 04KF), whose cotangent complex vanishes (Stacks 08R2), and the geometric points form a
 conservative family (Stacks 04K5). -/
 theorem acyclic_representedBaseChangedCotangentComplex :
-    (Sheaf.baseChangedCotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
+    (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁))
       (representedBaseMap B S hS h) (representedSpaceStructureMap B S hS h)).Acyclic :=
-  Sheaf.acyclic_baseChangedCotangentComplex_of_isHenselizationAt.{u + 1, u, u} _
+  CategoryTheory.Sheaf.acyclic_baseChangedCotangentComplex_of_isHenselizationAt.{u + 1, u, u} _
     (isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS (yoneda.obj T₁)
       (isAlgebraicSpace_yoneda B S hS T₁))
     (fun Φ hΦ => representedBaseMap_stalk_isHenselization_of_mem B S hS h Φ hΦ) _
@@ -285,10 +288,10 @@ theorem acyclic_representedBaseChangedCotangentComplex :
 /-- The second arrow of the comparison, `L_{𝒪_X/ε⁻¹f₀⁻¹𝒪_{Y₀}} ⟶ L_{𝒪_X/f_small⁻¹𝒪_Y}`, is a
 quasi-isomorphism: the first vertex of its fundamental triangle (Stacks 08SZ) vanishes. -/
 theorem quasiIso_representedTowerCotangentChangeOfBase :
-    QuasiIso (Sheaf.towerCotangentChangeOfBase.{u + 1, u, u}
+    QuasiIso (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u + 1, u, u}
       (SmallEtale.topology B S hS (yoneda.obj T₁)) (representedBaseMap B S hS h)
       (representedSpaceStructureMap B S hS h)) :=
-  Sheaf.quasiIso_towerCotangentChangeOfBase_of_acyclic.{u + 1, u, u} _ _ _
+  CategoryTheory.Sheaf.quasiIso_towerCotangentChangeOfBase_of_acyclic.{u + 1, u, u} _ _ _
     (acyclic_representedBaseChangedCotangentComplex B S hS h)
 
 /-- **Stacks 08VF.** Let `f : X ⟶ Y` be the morphism of algebraic spaces over `S` represented by
@@ -313,7 +316,7 @@ functoriality of the cotangent complex over the square of Remark 08GH \
 theorem quasiIso_representedCotangentComparison :
     QuasiIso (representedCotangentComparison B S hS h) := by
   have h₃ : QuasiIso (eqToHom (congrArg
-      (Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁)))
+      (CategoryTheory.Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS (yoneda.obj T₁)))
       (representedBaseMap_square B S hS h))) := quasiIso_of_isIso _
   exact quasiIso_comp _ _ (hφ := quasiIso_of_isIso _) (hφ' := quasiIso_comp _ _
     (hφ := quasiIso_representedTowerCotangentBaseChange B S hS h)
@@ -352,3 +355,4 @@ theorem representedCotangentComplexDerivedIso_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

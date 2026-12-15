@@ -39,6 +39,7 @@ Stacks 07A4 along `g` to the one along `g_m`
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -47,18 +48,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The identification `smallEtaleModelDerivedTensorIso` of the derived tensor products of `Z`
 and of its model, with the derived tensor product of the model spelled at
@@ -92,7 +94,7 @@ theorem bijective_smallEtaleModelEvaluation (Z : AlgebraicSpaces B S hS)
           (((smallEtaleDerivedSheafHom B S hS Z).obj (op P)).obj M, P) ≫
         (smallEtaleModelDerivedEquivalence B S hS Z).functor.map
           ((smallEtaleDerivedTensorSheafHomAdjunction B S hS Z P).counit.app M) := by
-  refine bijective_map_app_comp_transport_equivalence _ (smallEtaleDerivedTensor B S hS Z) _
+  refine CategoryTheory.bijective_map_app_comp_transport_equivalence _ (smallEtaleDerivedTensor B S hS Z) _
     (smallEtaleModelDerivedTensorIsoTopos Z) _ (fun V => ?_) W
   have key : (fun x : V ⟶ ((smallEtaleDerivedSheafHom B S hS Z).obj (op P)).obj M =>
       ((smallEtaleDerivedTensor B S hS Z).map x).app P ≫
@@ -191,7 +193,7 @@ theorem isIso_of_bijective_map_app {C D : Type*} [Category C] [Category D]
     (hμ : Functor.LaxMonoidal.μ F I K =
       eqToHom (htD _ _) ≫ m ≫ F.map (eqToHom (htC I K).symm))
     (φ : F.obj I ⟶ J) (hφ : (TD.map φ).app (F.obj K) ≫ e' = m ≫ F.map e) : IsIso φ := by
-  refine isIso_of_tensorHomBijective_map F K K' (e := eqToHom (htC I K) ≫ e) (fun W => ?_)
+  refine CategoryTheory.MonoidalCategory.isIso_of_tensorHomBijective_map F K K' (e := eqToHom (htC I K) ≫ e) (fun W => ?_)
     (e' := eqToHom (htD J (F.obj K)) ≫ e') (fun W => ?_) φ ?_
   · exact bijective_whiskerRight_comp htC hwC h W
   · exact bijective_whiskerRight_comp htD hwD h' W
@@ -211,15 +213,15 @@ theorem isIso_comp_map_of_evaluation_chase {𝒟Y 𝒟 ℳY ℳ : Type*} [Catego
     {UY : ℳY} {UX : ℳ} (iY : @curriedTensor ℳY _ MY ≅ T1Y)
         (εY : @tensorUnit ℳY _ MY.toMonoidalCategoryStruct ≅ UY)
     (iX : @curriedTensor ℳ _ MX ≅ T1) (εX : @tensorUnit ℳ _ MX.toMonoidalCategoryStruct ≅ UX)
-    (hG : @Functor.Monoidal ℳY _ (@reseat ℳY _ MY T1Y UY iY εY) ℳ _
-      (@reseat ℳ _ MX T1 UX iX εX) G)
+    (hG : @Functor.Monoidal ℳY _ (@CategoryTheory.MonoidalCategory.reseat ℳY _ MY T1Y UY iY εY) ℳ _
+      (@CategoryTheory.MonoidalCategory.reseat ℳ _ MX T1 UX iX εX) G)
     (τY : Functor.uncurry.obj TY ⋙ eY ≅ eY.prod eY ⋙ Functor.uncurry.obj T1Y)
     (τ : Functor.uncurry.obj T ⋙ eX ≅ eX.prod eX ⋙ Functor.uncurry.obj T1)
     (c : eY ⋙ G ≅ Lg ⋙ eX)
     (αg : Functor.uncurry.obj TY ⋙ Lg ≅ Lg.prod Lg ⋙ Functor.uncurry.obj T)
     (gen : Functor.uncurry.obj T1Y ⋙ G ≅ G.prod G ⋙ Functor.uncurry.obj T1)
-    (hμ : ∀ A B : ℳY, @Functor.LaxMonoidal.μ ℳY _ (@reseat ℳY _ MY T1Y UY iY εY) ℳ _
-      (@reseat ℳ _ MX T1 UX iX εX) G hG.toLaxMonoidal A B = gen.inv.app (A, B))
+    (hμ : ∀ A B : ℳY, @Functor.LaxMonoidal.μ ℳY _ (@CategoryTheory.MonoidalCategory.reseat ℳY _ MY T1Y UY iY εY) ℳ _
+      (@CategoryTheory.MonoidalCategory.reseat ℳ _ MX T1 UX iX εX) G hG.toLaxMonoidal A B = gen.inv.app (A, B))
     {R P M : 𝒟Y} {R' : 𝒟} (ψ : Lg.obj R ⟶ R') (evX : (T.obj R').obj (Lg.obj P) ⟶ Lg.obj M)
     (evY : (TY.obj R).obj P ⟶ M)
     (ht : (T.map ψ).app (Lg.obj P) ≫ evX = αg.inv.app (R, P) ≫ Lg.map evY)
@@ -227,19 +229,19 @@ theorem isIso_comp_map_of_evaluation_chase {𝒟Y 𝒟 ℳY ℳ : Type*} [Catego
         (Functor.uncurry.obj T1).map (c.hom.app R ×ₘ c.hom.app P) =
       c.hom.app ((Functor.uncurry.obj TY).obj (R, P)) ≫ eX.map (αg.hom.app (R, P)) ≫
         τ.hom.app (Lg.obj R, Lg.obj P))
-    (K' : ℳY) (hK : @ExactPairing ℳY _ (@reseat ℳY _ MY T1Y UY iY εY) (eY.obj P) K')
+    (K' : ℳY) (hK : @ExactPairing ℳY _ (@CategoryTheory.MonoidalCategory.reseat ℳY _ MY T1Y UY iY εY) (eY.obj P) K')
     (hY : ∀ W : ℳY, Function.Bijective fun x : W ⟶ eY.obj R =>
       (T1Y.map x).app (eY.obj P) ≫ τY.inv.app (R, P) ≫ eY.map evY)
     (hX : ∀ W : ℳ, Function.Bijective fun x : W ⟶ eX.obj R' =>
       (T1.map x).app (eX.obj (Lg.obj P)) ≫ τ.inv.app (R', Lg.obj P) ≫ eX.map evX) :
     IsIso (c.hom.app R ≫ eX.map ψ) :=
-  @isIso_of_bijective_map_app ℳY ℳ _ _ (@reseat ℳY _ MY T1Y UY iY εY)
-    (@reseat ℳ _ MX T1 UX iX εX) T1Y T1 (fun _ _ => rfl)
+  @isIso_of_bijective_map_app ℳY ℳ _ _ (@CategoryTheory.MonoidalCategory.reseat ℳY _ MY T1Y UY iY εY)
+    (@CategoryTheory.MonoidalCategory.reseat ℳ _ MX T1 UX iX εX) T1Y T1 (fun _ _ => rfl)
     (fun _ _ => by simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; rfl)
     (fun _ _ => rfl)
     (fun _ _ => by simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; rfl)
     G hG (eY.obj P) K' hK _ _ _ hY _ _
-    (fun W => bijective_map_app_comp_congr T1 (c.app P) (c.app M).symm _ hX W)
+    (fun W => CategoryTheory.bijective_map_app_comp_congr T1 (c.app P) (c.app M).symm _ hX W)
     (gen.inv.app (eY.obj R, eY.obj P))
     (by rw [hμ]; simp only [eqToHom_refl, Category.id_comp, Category.comp_id,
       CategoryTheory.Functor.map_id])
@@ -493,3 +495,4 @@ theorem isIso_of_homEquiv_symm_eq_pullbackTensorIso_of_eq {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

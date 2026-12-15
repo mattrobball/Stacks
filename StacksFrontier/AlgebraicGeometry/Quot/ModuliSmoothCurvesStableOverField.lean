@@ -35,13 +35,15 @@ stability are those of `AlgebraicGeometry.isStableCurveFamilyOfGenus_of_isSmooth
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -50,7 +52,7 @@ a proper scheme over a field `K`. The fibre of its family of curves over a field
 `Spec L ⟶ Spec K` of the base, formed as a fibre product of algebraic spaces, is the base change
 `X_L`, so it has the genus of `X` (Stacks 0BY9). -/
 theorem genus_eq_of_isPullback_curveFamilyOfScheme {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (X : Over (Spec (.of K))) [IsProper X.hom]
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (X : Over (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1)
     {p : Space.FieldValuedPoint B integerBase hZ
       (schemeSpace (curveFamilyOfScheme X B hZ hK hdim).base).obj}
@@ -81,14 +83,14 @@ theorem genus_eq_of_isPullback_curveFamilyOfScheme {K : Type u} [Field K]
   have hsch := hsite.map (BigFppfOver.toScheme B integerBase hZ)
   let L := p.carrier
   let φ : CommRingCat.of K ⟶ CommRingCat.of L :=
-    Spec.preimage ((BigFppfOver.toScheme B integerBase hZ).map pv)
+    AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B integerBase hZ).map pv)
   let : Algebra K L := φ.hom.toAlgebra
-  have hφ : Spec.map (CommRingCat.ofHom (algebraMap K L)) =
+  have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) =
       (BigFppfOver.toScheme B integerBase hZ).map pv :=
-    Spec.map_preimage _
+    AlgebraicGeometry.Spec.map_preimage _
   have h' : IsPullback ((BigFppfOver.toScheme B integerBase hZ).map q')
       ((BigFppfOver.toScheme B integerBase hZ).map v) X.hom
-      (Spec.map (CommRingCat.ofHom (algebraMap K L))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) := by
     rwa [hφ]
   exact genus_baseChange K L _ _ X.hom h'
 
@@ -99,14 +101,14 @@ genus `g`: that module is locally free of rank the genus of `X` (Stacks 071N, th
 comparison of the étale and Zariski direct images), and the rank over a nonempty base is
 unique. -/
 theorem genus_eq_of_hasGenus_curveFamilyOfScheme {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (X : Over (Spec (.of K))) [IsProper X.hom]
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (X : Over (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) {g : ℕ}
     (hgen : CurveFamily.HasGenus B hZ (curveFamilyOfScheme X B hZ hK hdim) g) :
     genus X.hom = g := by
   have h₁ := isFiniteLocallyFreeOfRank_firstDirectImage_curveFamilyOverFieldOfProper_genus
     (B := B) (hZ := hZ) K
     (integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hK) hK
-      X.hom) rfl (inferInstanceAs (IsProper X.hom)) hdim
+      X.hom) rfl (inferInstanceAs (AlgebraicGeometry.IsProper X.hom)) hdim
   have h₂ : CurveFamily.HasGenus B hZ (curveFamilyOfScheme X B hZ hK hdim)
       (genus (X.hom ≫ eqToHom rfl)) := h₁
   simpa using CurveFamily.hasGenus_unique B hZ h₂ hgen (IsLocalRing.closedPoint K)
@@ -119,7 +121,7 @@ at-worst-nodal; every fibre over a field-valued point is smooth and proper with 
 irreducible, so it has neither a rational tail nor a rational bridge; and it is a base change of
 `X`, so it has the genus `g` of `X`. -/
 theorem isStableCurveFamilyOfGenus_curveFamilyOfScheme_of_isSmoothH0Family {K : Type u}
-    [Field K] (hK : B.Contains (Spec (.of K))) (X : Over (Spec (.of K))) [IsProper X.hom]
+    [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (X : Over (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) {g : ℕ} (hg : 2 ≤ g)
     (hF : IsSmoothH0Family B hZ (curveFamilyOfScheme X B hZ hK hdim))
     (hgen : CurveFamily.HasGenus B hZ (curveFamilyOfScheme X B hZ hK hdim) g) :
@@ -137,10 +139,10 @@ theorem isStableCurveFamilyOfGenus_curveFamilyOfScheme_of_isSmoothH0Family {K : 
   have := irreducibleSpace_of_smooth_of_isIso_appTop p.carrier
     ((BigFppfOver.toScheme B integerBase hZ).map v)
     (CurveFamily.isIso_appTop_of_isPullback_fieldValuedPoint hF.2 hsq)
-  let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (Spec (.of p.carrier)) :=
+  let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (AlgebraicGeometry.Spec (.of p.carrier)) :=
     ⟨(BigFppfOver.toScheme B integerBase hZ).map v⟩
-  have hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).obj V ↘
-    Spec (.of p.carrier)) := ‹IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)›
+  have hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).obj V ↘
+    AlgebraicGeometry.Spec (.of p.carrier)) := ‹AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)›
   refine ⟨?_, not_isRationalTail_of_irreducibleSpace p.carrier _, hproper,
     not_isRationalBridge_of_irreducibleSpace p.carrier _⟩
   rwa [genus_eq_of_isPullback_curveFamilyOfScheme hK X hdim hsq,
@@ -149,3 +151,4 @@ theorem isStableCurveFamilyOfGenus_curveFamilyOfScheme_of_isSmoothH0Family {K : 
 end AlgebraicGeometry
 
 end
+end Stacks

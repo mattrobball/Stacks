@@ -66,14 +66,14 @@ This is clause (4) of [Stacks, Tag 01XZ] — available here as
 `Stacks.Duality.IsDualizingModelOn` and the stalk comparison
 `Stacks.Duality.nonempty_stalk_iso_extendScalars_of_affineModel` are stated in. -/
 theorem exists_affineModel_of_isCoherent {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] {U : X.Opens} (hU : IsAffineOpen U) :
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] {U : X.Opens} (hU : IsAffineOpen U) :
     ∃ M : ModuleCat.{u} Γ(X, U), Module.Finite Γ(X, U) M ∧
       Nonempty ((Scheme.Modules.restrictFunctor U.ι).obj F ≅
         (tilde.functor Γ(X, U) ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom).obj M) := by
   have h4 : ∀ (V : X.Opens) (hV : IsAffineOpen V),
       Stacks.AlgebraicGeometry.CoherentTFAE.IsFiniteTildeOn F V hV :=
     ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X F).out 1 4).mp
-      (inferInstance : _root_.SheafOfModules.IsCoherent F)
+      (inferInstance : Root.SheafOfModules.IsCoherent F)
   obtain ⟨M, hM, ⟨e⟩⟩ := h4 U hU
   exact ⟨M, hM, ⟨e ≪≫ ((Scheme.Modules.restrictFunctorIsoPullback hU.isoSpec.hom).app
     ((tilde.functor Γ(X, U)).obj M)).symm⟩⟩

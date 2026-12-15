@@ -56,13 +56,15 @@ trivialisations.
 * [Stacks Project, Tag 0B8J](https://stacks.math.columbia.edu/tag/0B8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **A coherent module on a locally Noetherian scheme whose stalk at a point is free is finite
 free on a neighbourhood of that point.** This is [Stacks, Tag 0B8J] with the freeness and
@@ -70,7 +72,7 @@ finiteness of the stalk supplied by coherence: the stalk is a finite module, so 
 free of some finite rank `r`, and coherence also gives the finite presentation that Tag 0B8J
 requires. -/
 theorem exists_free_restrict_of_free_stalk {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent.{u} M) (x : X)
+    (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent.{u} M) (x : X)
     (h : Module.Free (X.presheaf.stalk x)
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M)) :
     ∃ (W : X.Opens) (_ : x ∈ W) (r : ℕ),
@@ -78,7 +80,7 @@ theorem exists_free_restrict_of_free_stalk {X : Scheme.{u}} [IsLocallyNoetherian
   classical
   have := hM
   have : _root_.SheafOfModules.IsFiniteType.{u, u, u} M :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := M)
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := M)
   let A := ToType (X.presheaf.stalk x)
   let B := ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
     (X.sheaf.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) x)
@@ -88,7 +90,7 @@ theorem exists_free_restrict_of_free_stalk {X : Scheme.{u}} [IsLocallyNoetherian
       (R := X.presheaf) M.val x
   let : Module B N :=
     PresheafOfModules.instModuleCarrierStalkRingCatCarrierAbPresheafOpensCarrier M.val x
-  let : Module.Finite A N := _root_.SheafOfModules.finite_stalk X.sheaf M x
+  let : Module.Finite A N := SheafOfModules.finite_stalk X.sheaf M x
   let : Module.Free A N := h
   let eBA : B ≃+* A := SemilinearStalk.commStalkRingEquiv X.sheaf.obj x
   let eAB := eBA.symm
@@ -124,7 +126,7 @@ locally free.** Finite local freeness is a pointwise condition, so this is
 it is the implication (2) ⟹ (4) of [Stacks, Tag 05P2] with coherence in place of finite
 presentation. -/
 theorem isFiniteLocallyFree_of_forall_free_stalk {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent.{u} M)
+    (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent.{u} M)
     (h : ∀ x : X, Module.Free (X.presheaf.stalk x)
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M)) :
     IsFiniteLocallyFree M := fun x => by
@@ -134,3 +136,4 @@ theorem isFiniteLocallyFree_of_forall_free_stalk {X : Scheme.{u}} [IsLocallyNoet
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

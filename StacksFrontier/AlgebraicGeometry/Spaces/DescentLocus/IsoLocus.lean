@@ -28,6 +28,7 @@ locally free of the rank of `E` with formation commuting with base change, `E` d
 * [Stacks Project, Tag 089Q](https://stacks.math.columbia.edu/tag/089Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -36,15 +37,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The isomorphism locus of a map of vector bundles of the same rank.** Let `φ : E ⟶ F` be a
 map of quasi-coherent `𝒪_X`-modules with `F` of finite type, and let `g : Y' ⟶ Y` be such that the
@@ -53,7 +55,7 @@ rank `r`. Then the pullback of `φ` is an isomorphism exactly when the image of 
 misses `|f|(Supp(Coker φ))`. -/
 theorem isIso_modulePullback_fst_map_iff_range_subset {X Y Y' : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y' ⟶ Y) {E F : Modules.{u, u} B S hS X.obj X.property}
-    [E.IsQuasicoherentOnSite] [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite E)] [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hF : SheafOfModules.IsFiniteTypeOnSite F) (φ : E ⟶ F) {r : ℤ}
     (hE' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfIntRank
       ((modulePullback B S hS (pullback.fst f g)).obj E) r)
@@ -67,12 +69,13 @@ theorem isIso_modulePullback_fst_map_iff_range_subset {X Y Y' : AlgebraicSpaces 
   rw [← epi_modulePullback_fst_map_iff_range_subset f g hF φ]
   refine ⟨fun h => @IsIso.epi_of_iso _ _ _ _ _ h, fun _ => ?_⟩
   exact @AlgebraicGeometry.SheafOfModules.isIso_of_epi_of_isFiniteLocallyFreeOfIntRank _ _ _ _
-    (smallEtaleRingedSite_hasWeakSheafify_over B S hS _ (pullback f g).property)
-    (smallEtaleRingedSite_wEqualsLocallyBijective_over B S hS _ (pullback f g).property) _ _
+    (smallEtaleRingedSite_hasWeakSheafify_over B S hS _ (Limits.pullback f g).property)
+    (smallEtaleRingedSite_wEqualsLocallyBijective_over B S hS _ (Limits.pullback f g).property) _ _
     (fun U a b =>
-        mul_comm (G := chartRing B S hS (pullback f g).obj (pullback f g).property U.unop) a b)
+        mul_comm (G := chartRing B S hS (Limits.pullback f g).obj (Limits.pullback f g).property U.unop) a b)
     _ _ _ hE' hF' _ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

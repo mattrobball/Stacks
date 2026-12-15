@@ -48,13 +48,15 @@ isomorphism is what lets `AlgebraicGeometry.Space.canonicalDivisorCycleAt_sectio
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -122,3 +124,4 @@ def integralClosedSubspaceRestrictPushforwardIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

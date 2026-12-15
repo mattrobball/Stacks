@@ -229,8 +229,8 @@ variable {X : Type u₁} [Category.{v₁} X] {Y : Type u₂} [Category.{v₂} Y]
 images, by `CategoryTheory.Adjunction.leftAdjointCompIso`, and the unit of the adjunction of `h`
 produces a canonical transformation `f⁻¹ f_* ⟶ g⁻¹ g_*` of the push-pull endofunctors of `Z`,
 namely `Stacks.CategoryTheory.restrictionTransition` of that triangle of adjunctions. -/
-def pushPullTransition (f : MorphismOfTopoi X Z) (g : MorphismOfTopoi Y Z)
-    (h : MorphismOfTopoi Y X) (θ : h.pushforward ⋙ f.pushforward ≅ g.pushforward) :
+def _root_.Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition (f : Stacks.MorphismOfTopoi X Z) (g : Stacks.MorphismOfTopoi Y Z)
+    (h : Stacks.MorphismOfTopoi Y X) (θ : h.pushforward ⋙ f.pushforward ≅ g.pushforward) :
     f.inverseImage ⋙ f.pushforward ⟶ g.inverseImage ⋙ g.pushforward :=
   restrictionTransition f.adj g.adj h.adj (Adjunction.leftAdjointCompIso f.adj h.adj g.adj θ)
 
@@ -238,40 +238,40 @@ def pushPullTransition (f : MorphismOfTopoi X Z) (g : MorphismOfTopoi Y Z)
 of `h`, the comparison of inverse images, and `θ`. The companion comparison of right adjoints
 that `Stacks.CategoryTheory.restrictionTransition` is written with is `θ` itself, by
 `Stacks.CategoryTheory.rightAdjointUniq_ofNatIsoLeft_leftAdjointCompIso_inv`. -/
-theorem pushPullTransition_app (f : MorphismOfTopoi X Z) (g : MorphismOfTopoi Y Z)
-    (h : MorphismOfTopoi Y X) (θ : h.pushforward ⋙ f.pushforward ≅ g.pushforward) (M : Z) :
-    (pushPullTransition f g h θ).app M =
+theorem _root_.Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition_app (f : Stacks.MorphismOfTopoi X Z) (g : Stacks.MorphismOfTopoi Y Z)
+    (h : Stacks.MorphismOfTopoi Y X) (θ : h.pushforward ⋙ f.pushforward ≅ g.pushforward) (M : Z) :
+    (Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition f g h θ).app M =
       f.pushforward.map (h.adj.unit.app (f.inverseImage.obj M)) ≫
         f.pushforward.map (h.pushforward.map
             ((Adjunction.leftAdjointCompIso f.adj h.adj g.adj θ).hom.app M)) ≫
           θ.hom.app (g.inverseImage.obj M) := by
-  rw [pushPullTransition, restrictionTransition_app, restrictionRightAdjointIso,
+  rw [Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition, restrictionTransition_app, restrictionRightAdjointIso,
     rightAdjointUniq_ofNatIsoLeft_leftAdjointCompIso_inv]
 
 /-- **The comparison of the inverse images of two morphisms of topoi with isomorphic direct
 images.** If `f` and `f'` are morphisms of topoi `X → Z` and `α : f_* ≅ f'_*`, then `f⁻¹` and
 `f'⁻¹` are both left adjoint to `f_*`, the second after transporting its adjunction along `α`,
 so they are canonically isomorphic. -/
-def inverseImageIsoOfPushforwardIso (f f' : MorphismOfTopoi X Z)
+def _root_.Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso (f f' : Stacks.MorphismOfTopoi X Z)
     (α : f.pushforward ≅ f'.pushforward) : f.inverseImage ≅ f'.inverseImage :=
   Adjunction.leftAdjointUniq f.adj (f'.adj.ofNatIsoRight α.symm)
 
 /-- The defining property of `CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso`:
 read through the adjunction of `f'` transported along `α`, its inverse conjugates to the
 identity. -/
-theorem conjugateEquiv_inverseImageIsoOfPushforwardIso_inv_self (f f' : MorphismOfTopoi X Z)
+theorem _root_.Stacks.CategoryTheory.MorphismOfTopoi.conjugateEquiv_inverseImageIsoOfPushforwardIso_inv_self (f f' : Stacks.MorphismOfTopoi X Z)
     (α : f.pushforward ≅ f'.pushforward) :
     conjugateEquiv f.adj (f'.adj.ofNatIsoRight α.symm)
-        (inverseImageIsoOfPushforwardIso f f' α).inv =
+        (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso f f' α).inv =
       𝟙 f.pushforward :=
   conjugateEquiv_leftAdjointUniq_inv f.adj (f'.adj.ofNatIsoRight α.symm)
 
 /-- Read through the untransported adjunctions of `f` and `f'`, the inverse of
 `CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso` conjugates to `α`. -/
-theorem conjugateEquiv_inverseImageIsoOfPushforwardIso_inv (f f' : MorphismOfTopoi X Z)
+theorem _root_.Stacks.CategoryTheory.MorphismOfTopoi.conjugateEquiv_inverseImageIsoOfPushforwardIso_inv (f f' : Stacks.MorphismOfTopoi X Z)
     (α : f.pushforward ≅ f'.pushforward) :
-    conjugateEquiv f.adj f'.adj (inverseImageIsoOfPushforwardIso f f' α).inv = α.hom := by
-  have key := conjugateEquiv_inverseImageIsoOfPushforwardIso_inv_self f f' α
+    conjugateEquiv f.adj f'.adj (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso f f' α).inv = α.hom := by
+  have key := Stacks.CategoryTheory.MorphismOfTopoi.conjugateEquiv_inverseImageIsoOfPushforwardIso_inv_self f f' α
   rw [conjugateEquiv_ofNatIsoRight_right, Iso.symm_hom] at key
   simpa using (Iso.comp_inv_eq α).1 key
 
@@ -280,16 +280,16 @@ theorem conjugateEquiv_inverseImageIsoOfPushforwardIso_inv (f f' : MorphismOfTop
 isomorphisms `θ` and `θ'`. Then the comparisons of inverse images that `α` and `β` induce carry
 the comparison `f⁻¹ h⁻¹ ≅ g⁻¹` coming from `θ` to the comparison `f'⁻¹ h⁻¹ ≅ g'⁻¹` coming from
 `θ'`. -/
-theorem isoWhiskerRight_inverseImageIsoOfPushforwardIso_leftAdjointCompIso
-    (f f' : MorphismOfTopoi X Z) (g g' : MorphismOfTopoi Y Z) (h : MorphismOfTopoi Y X)
+theorem _root_.Stacks.CategoryTheory.MorphismOfTopoi.isoWhiskerRight_inverseImageIsoOfPushforwardIso_leftAdjointCompIso
+    (f f' : Stacks.MorphismOfTopoi X Z) (g g' : Stacks.MorphismOfTopoi Y Z) (h : Stacks.MorphismOfTopoi Y X)
     (θ : h.pushforward ⋙ f.pushforward ≅ g.pushforward)
     (θ' : h.pushforward ⋙ f'.pushforward ≅ g'.pushforward)
     (α : f.pushforward ≅ f'.pushforward) (β : g.pushforward ≅ g'.pushforward)
     (hcompat : Functor.isoWhiskerLeft h.pushforward α ≪≫ θ' = θ ≪≫ β) :
-    Functor.isoWhiskerRight (inverseImageIsoOfPushforwardIso f f' α) h.inverseImage ≪≫
+    Functor.isoWhiskerRight (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso f f' α) h.inverseImage ≪≫
         Adjunction.leftAdjointCompIso f'.adj h.adj g'.adj θ' =
       Adjunction.leftAdjointCompIso f.adj h.adj g.adj θ ≪≫
-        inverseImageIsoOfPushforwardIso g g' β := by
+        Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso g g' β := by
   have hcompat' : Functor.whiskerLeft h.pushforward α.hom ≫ θ'.hom = θ.hom ≫ β.hom := by
     simpa only [Iso.trans_hom, Functor.isoWhiskerLeft_hom] using congrArg Iso.hom hcompat
   refine Iso.ext ((Iso.inv_eq_inv _ _).1 ?_)
@@ -297,17 +297,17 @@ theorem isoWhiskerRight_inverseImageIsoOfPushforwardIso_leftAdjointCompIso
   simp only [Iso.trans_inv, Functor.isoWhiskerRight_inv]
   rw [← conjugateEquiv_comp (f.adj.comp h.adj) (f'.adj.comp h.adj)
         (g'.adj.ofNatIsoRight β.symm)
-        (Functor.whiskerRight (inverseImageIsoOfPushforwardIso f f' α).inv h.inverseImage)
+        (Functor.whiskerRight (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso f f' α).inv h.inverseImage)
         (Adjunction.leftAdjointCompIso f'.adj h.adj g'.adj θ').inv,
     ← conjugateEquiv_comp (f.adj.comp h.adj) g.adj (g'.adj.ofNatIsoRight β.symm)
         (Adjunction.leftAdjointCompIso f.adj h.adj g.adj θ).inv
-        (inverseImageIsoOfPushforwardIso g g' β).inv,
+        (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso g g' β).inv,
     conjugateEquiv_whiskerRight f.adj f'.adj h.adj,
-    conjugateEquiv_inverseImageIsoOfPushforwardIso_inv,
+    Stacks.CategoryTheory.MorphismOfTopoi.conjugateEquiv_inverseImageIsoOfPushforwardIso_inv,
     conjugateEquiv_ofNatIsoRight_right (f'.adj.comp h.adj) g'.adj β.symm,
     Adjunction.conjugateEquiv_leftAdjointCompIso_inv,
     Adjunction.conjugateEquiv_leftAdjointCompIso_inv,
-    conjugateEquiv_inverseImageIsoOfPushforwardIso_inv_self, Category.comp_id, Iso.symm_hom,
+    Stacks.CategoryTheory.MorphismOfTopoi.conjugateEquiv_inverseImageIsoOfPushforwardIso_inv_self, Category.comp_id, Iso.symm_hom,
     ← Category.assoc, hcompat', Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- **The transport of the push-pull transition.** Let `α : f_* ≅ f'_*` and `β : g_* ≅ g'_*` be
@@ -315,25 +315,25 @@ isomorphisms of direct images compatible with the two factorization isomorphisms
 Then the push-pull transition of `(f, g, θ)` and the push-pull transition of `(f', g', θ')` agree
 under the isomorphisms of push-pull functors induced by `α` and `β`; so the transition depends on
 the factorization only through `θ`. -/
-theorem pushPullTransition_congr (f f' : MorphismOfTopoi X Z) (g g' : MorphismOfTopoi Y Z)
-    (h : MorphismOfTopoi Y X)
+theorem _root_.Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition_congr (f f' : Stacks.MorphismOfTopoi X Z) (g g' : Stacks.MorphismOfTopoi Y Z)
+    (h : Stacks.MorphismOfTopoi Y X)
     (θ : h.pushforward ⋙ f.pushforward ≅ g.pushforward)
     (θ' : h.pushforward ⋙ f'.pushforward ≅ g'.pushforward)
     (α : f.pushforward ≅ f'.pushforward) (β : g.pushforward ≅ g'.pushforward)
     (hcompat : Functor.isoWhiskerLeft h.pushforward α ≪≫ θ' = θ ≪≫ β) :
-    pushPullTransition f g h θ ≫
-        (Functor.isoWhiskerRight (inverseImageIsoOfPushforwardIso g g' β) g.pushforward ≪≫
+    Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition f g h θ ≫
+        (Functor.isoWhiskerRight (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso g g' β) g.pushforward ≪≫
           Functor.isoWhiskerLeft g'.inverseImage β).hom =
-      (Functor.isoWhiskerRight (inverseImageIsoOfPushforwardIso f f' α) f.pushforward ≪≫
+      (Functor.isoWhiskerRight (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso f f' α) f.pushforward ≪≫
           Functor.isoWhiskerLeft f'.inverseImage α).hom ≫
-        pushPullTransition f' g' h θ' := by
-  have hiso := isoWhiskerRight_inverseImageIsoOfPushforwardIso_leftAdjointCompIso
+        Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition f' g' h θ' := by
+  have hiso := Stacks.CategoryTheory.MorphismOfTopoi.isoWhiskerRight_inverseImageIsoOfPushforwardIso_leftAdjointCompIso
     f f' g g' h θ θ' α β hcompat
   refine NatTrans.ext (funext fun M => ?_)
-  have hΦ : h.inverseImage.map ((inverseImageIsoOfPushforwardIso f f' α).hom.app M) ≫
+  have hΦ : h.inverseImage.map ((Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso f f' α).hom.app M) ≫
       (Adjunction.leftAdjointCompIso f'.adj h.adj g'.adj θ').hom.app M =
       (Adjunction.leftAdjointCompIso f.adj h.adj g.adj θ).hom.app M ≫
-        (inverseImageIsoOfPushforwardIso g g' β).hom.app M := by
+        (Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso g g' β).hom.app M := by
     simpa only [Iso.trans_hom, Functor.isoWhiskerRight_hom, NatTrans.comp_app,
       Functor.whiskerRight_app] using NatTrans.congr_app (congrArg Iso.hom hiso) M
   have hβθ : α.hom.app (h.pushforward.obj (g'.inverseImage.obj M)) ≫
@@ -352,14 +352,14 @@ theorem pushPullTransition_congr (f f' : MorphismOfTopoi X Z) (g g' : MorphismOf
         α.hom.app (h.pushforward.obj (g'.inverseImage.obj M)) :=
     (α.hom.naturality _).symm
   have hθ : f.pushforward.map
-      (h.pushforward.map ((inverseImageIsoOfPushforwardIso g g' β).hom.app M)) ≫
+      (h.pushforward.map ((Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso g g' β).hom.app M)) ≫
       θ.hom.app (g'.inverseImage.obj M) =
       θ.hom.app (g.inverseImage.obj M) ≫
-        g.pushforward.map ((inverseImageIsoOfPushforwardIso g g' β).hom.app M) :=
+        g.pushforward.map ((Stacks.CategoryTheory.MorphismOfTopoi.inverseImageIsoOfPushforwardIso g g' β).hom.app M) :=
     θ.hom.naturality _
   simp only [NatTrans.comp_app, Iso.trans_hom, Functor.isoWhiskerRight_hom,
     Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    pushPullTransition_app, Category.assoc]
+    Stacks.CategoryTheory.MorphismOfTopoi.pushPullTransition_app, Category.assoc]
   rw [← Functor.map_comp_assoc f'.pushforward, reassoc_of% hα, hβθ,
     ← Functor.map_comp_assoc f.pushforward, ← Functor.map_comp_assoc f.pushforward,
     ← Adjunction.unit_naturality_assoc, ← Functor.map_comp h.pushforward, hΦ,

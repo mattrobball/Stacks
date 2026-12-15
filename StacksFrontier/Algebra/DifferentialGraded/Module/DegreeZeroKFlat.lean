@@ -43,9 +43,10 @@ same-universe specialisation of `CochainComplex.KFlat`.
   converts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -92,3 +93,4 @@ theorem kFlat_regularModule_degreeZero_of_flat [Module.Flat R B] :
 end DifferentialGradedModule
 
 end
+end Stacks

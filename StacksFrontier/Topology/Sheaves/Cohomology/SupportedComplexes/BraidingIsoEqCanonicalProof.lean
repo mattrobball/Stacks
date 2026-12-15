@@ -74,7 +74,7 @@ any tag's statement.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 open Stacks.SheafOfModules.DerivedMonoidal
 open scoped CategoryTheory.Prod
@@ -86,7 +86,7 @@ namespace CategoryTheory
 /-- Two morphisms `B`, `A` into a common object agree when postcomposing with an isomorphism
 `c₂` takes both to `c₁ ≫ w`, the second one being presented as the conjugate
 `c₁ ≫ w ≫ c₂.inv`. -/
-theorem eq_of_comp_iso_eq_of_conj {E : Type*} [Category E] {t₁ t₂ s₁ s₂ : E}
+theorem _root_.Stacks.CategoryTheory.eq_of_comp_iso_eq_of_conj {E : Type*} [Category E] {t₁ t₂ s₁ s₂ : E}
     (B A : t₁ ⟶ t₂) (c₁ : t₁ ⟶ s₁) (c₂ : t₂ ≅ s₂) (w : s₁ ⟶ s₂)
     (h₁ : B ≫ c₂.hom = c₁ ≫ w) (h₂ : A = c₁ ≫ w ≫ c₂.inv) : B = A := by
   refine (cancel_mono c₂.hom).1 ?_
@@ -141,7 +141,7 @@ theorem braidingIso_eq_canonicalBraidingHom_of_kFlat
     (complexBraidingHom_eq W.sheaf K L).trans
       (congrArg DerivedCategory.Q.map
         (Stacks.SheafOfModules.Tensor.koszulBraiding_eq_tensorComplexFlipIso W.sheaf K L))
-  refine eq_of_comp_iso_eq_of_conj _ _
+  refine CategoryTheory.eq_of_comp_iso_eq_of_conj _ _
     ((canonicalDerivedTensorProduct W.sheaf).comparison K L hK hL).hom
     ((canonicalDerivedTensorProduct W.sheaf).comparison L K hL hK)
     (DerivedCategory.Q.map

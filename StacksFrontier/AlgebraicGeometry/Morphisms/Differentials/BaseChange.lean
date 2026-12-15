@@ -69,14 +69,16 @@ transported along.
 * [Stacks Project, Tag 00RV](https://stacks.math.columbia.edu/tag/00RV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The canonical map on relative differentials, evaluated on a pulled-back universal
 differential.** For a commutative square of schemes, an open `U` of `X` and an open
@@ -88,7 +90,7 @@ This is the defining compatibility of the canonical map with the universal deriv
 `AlgebraicGeometry.Scheme.Hom.IsRelativeDifferentialsMap`, untransposed: the adjoint transpose
 is the unit of the adjunction followed by the map, and the unit followed by a restriction is
 `AlgebraicGeometry.Scheme.Modules.pullbackSection`. -/
-theorem relativeDifferentialsMap_pullbackSection {X' X S' S : Scheme.{u}} (f : X' ⟶ X)
+theorem relativeDifferentialsMap_pullbackSection {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
     (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g)
     (U : X.Opens) (U' : X'.Opens) (h : U' ≤ f ⁻¹ᵁ U) (a : Γ(X, U)) :
     (relativeDifferentialsMap f p p' g hcomm).val.app (op U')
@@ -96,16 +98,16 @@ theorem relativeDifferentialsMap_pullbackSection {X' X S' S : Scheme.{u}} (f : X
           ((universalRelativeDerivation p).d a)) =
       (universalRelativeDerivation p').d (f.appLE U U' h a) := by
   set c := relativeDifferentialsMap f p p' g hcomm
-  have hkey : ((((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
+  have hkey : ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
       (relativeDifferentials p) (relativeDifferentials p') c).val.app (op U)).hom
         ((universalRelativeDerivation p).d a)) =
       (universalRelativeDerivation p').d ((f.app U).hom a) :=
     (isRelativeDifferentialsMap_iff_eq f p p' g hcomm c).mpr rfl U a
-  have hadj : (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
+  have hadj : (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
       (relativeDifferentials p) (relativeDifferentials p') c).val.app (op U)).hom
         ((universalRelativeDerivation p).d a) =
       c.val.app (op (f ⁻¹ᵁ U))
-        ((((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
           (relativeDifferentials p)).val.app (op U)) ((universalRelativeDerivation p).d a)) := rfl
   refine (PresheafOfModules.naturality_apply c.val (homOfLE h).op _).trans ?_
   refine (congrArg (fun z => ((relativeDifferentials p').val.map (homOfLE h).op) z)
@@ -116,7 +118,7 @@ theorem relativeDifferentialsMap_pullbackSection {X' X S' S : Scheme.{u}} (f : X
 right edge `f : X ⟶ S` and top edge `g' : X' ⟶ X`, the canonical map
 `g'^* Ω_{X/S} ⟶ Ω_{X'/S'}` of Tag 01UV is an isomorphism. -/
 @[stacks 01V0]
-theorem isIso_relativeDifferentialsMap_of_isPullback {X' X S' S : Scheme.{u}} (g' : X' ⟶ X)
+theorem isIso_relativeDifferentialsMap_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
     (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) (h : IsPullback g' f' f g) :
     IsIso (relativeDifferentialsMap g' f f' g h.w) := by
   refine isIso_relativeDifferentialsMap_of_stalk g' f f' g h.w fun x => ?_
@@ -149,7 +151,7 @@ the same target and let `p : W ⟶ X`, `q : W ⟶ Y` be the projections of a fib
 `g`. The two canonical maps of Tag 01UV give an isomorphism
 `p^* Ω_{X/S} ⊕ q^* Ω_{Y/S} ⟶ Ω_{W/S}`. -/
 @[stacks 01V1, ega "IV 16.4.23"]
-theorem isIso_biprodDesc_relativeDifferentialsMap {W X Y S : Scheme.{u}} (p : W ⟶ X) (q : W ⟶ Y)
+theorem isIso_biprodDesc_relativeDifferentialsMap {W X Y S : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) (q : W ⟶ Y)
     (f : X ⟶ S) (g : Y ⟶ S) (h : IsPullback p q f g) :
     IsIso (biprod.desc
       (relativeDifferentialsMap p f (p ≫ f) (𝟙 S) (Category.comp_id (p ≫ f)).symm)
@@ -158,7 +160,7 @@ theorem isIso_biprodDesc_relativeDifferentialsMap {W X Y S : Scheme.{u}} (p : W 
   set a := relativeDifferentialsMap p f (p ≫ f) (𝟙 S) (Category.comp_id (p ≫ f)).symm
   set b := relativeDifferentialsMap q g (p ≫ f) (𝟙 S)
     (h.w.symm.trans (Category.comp_id (p ≫ f)).symm)
-  set c := p.toRelativeDifferentials f
+  set c := (toRelativeDifferentials p f)
   -- the base change isomorphisms of the square and of its flip
   have : IsIso (relativeDifferentialsMap p f q g h.w) :=
     isIso_relativeDifferentialsMap_of_isPullback p q f g h
@@ -183,13 +185,13 @@ theorem isIso_biprodDesc_relativeDifferentialsMap {W X Y S : Scheme.{u}} (p : W 
     have hinv : (split.isoBinaryBiproduct).inv = biprod.desc a sec := rfl
     rw [← hinv]
     infer_instance
-  have : IsIso (biprod.map (𝟙 ((Scheme.Modules.pullback p).obj (relativeDifferentials f)))
+  have : IsIso (biprod.map (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (relativeDifferentials f)))
       (b ≫ c)) := by
-    rw [show biprod.map (𝟙 ((Scheme.Modules.pullback p).obj (relativeDifferentials f))) (b ≫ c) =
+    rw [show biprod.map (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (relativeDifferentials f))) (b ≫ c) =
       (biprod.mapIso (Iso.refl _) (asIso (b ≫ c))).hom from rfl]
     infer_instance
   have hfac : biprod.desc a b =
-      biprod.map (𝟙 ((Scheme.Modules.pullback p).obj (relativeDifferentials f))) (b ≫ c) ≫
+      biprod.map (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (relativeDifferentials f))) (b ≫ c) ≫
         biprod.desc a sec := by
     refine biprod.hom_ext' _ _ ?_ ?_
     · simp
@@ -200,3 +202,4 @@ theorem isIso_biprodDesc_relativeDifferentialsMap {W X Y S : Scheme.{u}} (p : W 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

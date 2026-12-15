@@ -97,7 +97,7 @@ lemma inv_comp_map_factorizationContract :
     (factorizationAmbientComparison J Φ R M n l).inv ≫
         Φ.map (factorizationContract R M n l) =
       factorizationContract (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n l ≫
-        (PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).inv :=
+        (PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).inv :=
   inv_comp_eq_comp_inv_of_hom_comp_eq _ _
     (factorizationAmbientComparison_hom_comp_factorizationContract J Φ R M n l)
 
@@ -107,7 +107,7 @@ lemma inv_comp_map_factorizationZero :
     (factorizationAmbientComparison J Φ R M n l).inv ≫
         Φ.map (factorizationZero R M n l) =
       factorizationZero (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n l ≫
-        (PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).inv :=
+        (PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).inv :=
   inv_comp_eq_comp_inv_of_hom_comp_eq _ _
     (factorizationAmbientComparison_hom_comp_factorizationZero J Φ R M n l)
 

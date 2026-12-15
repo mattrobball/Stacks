@@ -83,9 +83,10 @@ holds by terminality and none has to be checked.
 * [Stacks Project, Tag 03IX](https://stacks.math.columbia.edu/tag/03IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.PresheafOfCategories Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.PresheafOfCategories Opposite
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.Bicategory.InducedBicategory
@@ -162,8 +163,8 @@ diagonal, and the two triangles are the pastings of the square of spectra fillin
 with the triangles of the given dotted arrow; the compatibility is the exchange law for the
 2-morphism filling that square and the lower triangle. -/
 private noncomputable def extendDottedArrow {f : 𝒳 ⟶ 𝒴} (q : ValuativeSquare B S hS f)
-    (d : q.DominatingExtension) (l : DottedArrow q.x q.j f.hom q.y q.γ) :
-    DottedArrow (d.k ≫ q.x) d.j f.hom (d.a ≫ q.y) d.inducedGamma where
+    (d : q.DominatingExtension) (l : CategoryTheory.DottedArrow q.x q.j f.hom q.y q.γ) :
+    CategoryTheory.DottedArrow (d.k ≫ q.x) d.j f.hom (d.a ≫ q.y) d.inducedGamma where
   a := d.a ≫ l.a
   α := (α_ d.j d.a l.a).inv ≫ (d.commute ▷ l.a) ≫ (α_ d.k q.j l.a).hom ≫ (d.k ◁ l.α)
   β := (d.a ◁ l.β) ≫ (α_ d.a l.a f.hom).inv
@@ -189,15 +190,15 @@ bottom edge is the unique morphism to the representable terminal presheaf. -/
 noncomputable def presheafSquareOfStack {f : 𝒳 ⟶ 𝒴} (q : ValuativeSquare B S hS f)
     (F : (siteOver B (siteObject B S hS q.ring_mem q.base))ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map (siteObject B S hS q.ring_mem q.base).hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map (siteObject B S hS q.ring_mem q.base).hom)
         𝒳.val.val.p 𝒴.val.val.p
         (sitePointOfSchemePoint B (siteObject B S hS q.ring_mem q.base) q.y)
         f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Space.ValuativeSquare
       ((Space.isTerminal_yoneda_obj_base B (siteObject B S hS q.ring_mem q.base).left.obj
         (siteObject B S hS q.ring_mem q.base).left.property).from F) := by
-  have hP : (TwoFibreProductOver.fst (Over.map (siteObject B S hS q.ring_mem q.base).hom)
+  have hP : (CategoryTheory.TwoFibreProductOver.fst (Over.map (siteObject B S hS q.ring_mem q.base).hom)
       𝒳.val.val.p 𝒴.val.val.p
       (sitePointOfSchemePoint B (siteObject B S hS q.ring_mem q.base) q.y)
       f.hom.hom.toFunctor).obj (genericProductPoint B q) =
@@ -365,15 +366,15 @@ private theorem exists_dominatingExtension_lift_core
     (H : ∀ Q : ValuativeSquare B S hS f, Pred Q.R →
       ∃ d : Q.DominatingExtension,
         ExtPred Q.R d.R' Q.K d.K' d.ringMap d.fieldMap ∧
-        Nonempty (DottedArrow (d.k ≫ Q.x) d.j f.hom (d.a ≫ Q.y) d.inducedGamma))
+        Nonempty (CategoryTheory.DottedArrow (d.k ≫ Q.x) d.j f.hom (d.a ≫ Q.y) d.inducedGamma))
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.val.obj)
     (hy : y ⋙ 𝒴.val.val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
         f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))
     (q : Space.ValuativeSquare p) (hq : Pred q.R) :
     ∃ e₁ : q.DominatingExtension,
@@ -394,19 +395,19 @@ private theorem exists_dominatingExtension_lift_core
     change Over.mk _ = Over.mk _
     congr 1
   obtain ⟨X, hX, i, hi, hz⟩ :=
-    TwoFibreProductOver.exists_mk_of_section e KU (yonedaEquiv q.generic)
-  let A : TwoFibreProductOver pU 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor :=
+    CategoryTheory.TwoFibreProductOver.exists_mk_of_section e KU (yonedaEquiv q.generic)
+  let A : CategoryTheory.TwoFibreProductOver pU 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor :=
     ⟨pU.obj KU, KU, X, rfl, hX, i, hi⟩
   have hY : 𝒴.val.val.p.obj (y.obj RU) = RS := Functor.congr_obj hy RU
-  obtain ⟨G, cG, hcG⟩ := Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒳.val.val.p
+  obtain ⟨G, cG, hcG⟩ := CategoryTheory.Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids X (hX.trans hKS)
-  obtain ⟨L, cL, hcL⟩ := Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒴.val.val.p
+  obtain ⟨L, cL, hcL⟩ := CategoryTheory.Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids (y.obj RU) hY
   have hcGiso : IsIso cG :=
-    Functor.isIso_of_fiber_isGroupoid
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid
       (𝒳.val.isFiberedInGroupoids.fiber_isGroupoid KS) cG hcG
   have : IsIso cL :=
-    Functor.isIso_of_fiber_isGroupoid
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid
       (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid RS) cL hcL
   have hiinv : 𝒴.val.val.p.IsHomLift (𝟙 (pU.obj KU)) i.inv := by
     have h : 𝒴.val.val.p.IsHomLift (𝟙 (pU.obj KU)) (inv i.hom) :=
@@ -415,12 +416,12 @@ private theorem exists_dominatingExtension_lift_core
     rwa [IsIso.Iso.inv_hom] at h
   have hju : 𝒴.val.val.p.IsHomLift (pU.map ju) (y.map ju) :=
     have := IsHomLift.map pU ju
-    Functor.isHomLift_map_of_comp_eq hy (pU.map ju) ju
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hy (pU.map ju) ju
   have hc : 𝒴.val.val.p.IsHomLift (pU.map ju) (i.inv ≫ y.map ju) :=
     @IsHomLift.comp_lift_id_left _ _ _ _ 𝒴.val.val.p _ _ _ _ _
       (pU.map ju) (y.map ju) hju i.inv hiinv
   have hc' : 𝒴.val.val.p.IsHomLift js (i.inv ≫ y.map ju) := by
-    refine Functor.isHomLift_of_base_eq (pU.map ju) _ hc js hKS rfl ?_
+    refine CategoryTheory.Functor.isHomLift_of_base_eq (pU.map ju) _ hc js hKS rfl ?_
     apply Over.OverMorphism.ext
     apply B.inclusion.map_injective
     simp
@@ -438,10 +439,10 @@ private theorem exists_dominatingExtension_lift_core
     have hc₂ := @IsHomLift.comp_lift_id_right _ _ _ _ 𝒴.val.val.p _ _ _ _ _
       js (f.hom.hom.map cG ≫ (i.inv ≫ y.map ju)) hc₀ (inv cL) hcLinv
     simpa only [c, Category.assoc] using hc₂
-  let δ := Functor.TwoYoneda.homOverBase 𝒴.val.val.p js 𝒴.val.isFiberedInGroupoids
+  let δ := CategoryTheory.Functor.TwoYoneda.homOverBase 𝒴.val.val.p js 𝒴.val.isFiberedInGroupoids
     (G := BasedFunctor.comp G f.hom.hom) (H := L) c hc₁
   have hδiso : IsIso δ :=
-    Functor.TwoYoneda.isIso_hom 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids δ
+    CategoryTheory.Functor.TwoYoneda.isIso_hom 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids δ
   let γQ := @inv _ _ _ _ δ hδiso
   let Q : ValuativeSquare B S hS f :=
     { R := q.R, K := q.K, ring_mem := q.ring_mem, field_mem := q.field_mem
@@ -454,10 +455,10 @@ private theorem exists_dominatingExtension_lift_core
       y := Bicategory.InducedBicategory.mkHom L
       γ := ⟨γQ⟩ }
   have hcQ : pointLink B Q = c := by
-    have hδfac := Functor.TwoYoneda.homOverBase_fac 𝒴.val.val.p js
+    have hδfac := CategoryTheory.Functor.TwoYoneda.homOverBase_fac 𝒴.val.val.p js
       𝒴.val.isFiberedInGroupoids (G := BasedFunctor.comp G f.hom.hom) (H := L) c hc₁
     have : IsIso (γQ.app (Over.mk (𝟙 KS))) :=
-      Functor.isIso_of_fiber_isGroupoid
+      CategoryTheory.Functor.isIso_of_fiber_isGroupoid
         (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid KS) _
         (γQ.isHomLift' (Over.mk (𝟙 KS)))
     have hcomp : γQ.app (Over.mk (𝟙 KS)) ≫ δ.app (Over.mk (𝟙 KS)) = 𝟙 _ :=
@@ -518,7 +519,7 @@ private theorem exists_dominatingExtension_lift_core
     isHomLift_of_inclusion_map_left_heq hm _ hK₁.symm hR₁.symm (heq_of_eq d.genericMap_left)
   have hb'' : 𝒴.val.val.p.IsHomLift (pU.map a') (b ≫ cL) :=
     isHomLift_of_inclusion_map_left_heq hb' _ hR₁.symm rfl (heq_of_eq d.specialOver_left)
-  obtain ⟨z, hgen⟩ := TwoFibreProductOver.exists_section_of_span e
+  obtain ⟨z, hgen⟩ := CategoryTheory.TwoFibreProductOver.exists_section_of_span e
     𝒴.val.isFiberedInGroupoids hy f.hom.hom.w A ju a' k' j' hsq
     (n ≫ cG) m (b ≫ cL) hn'' hm' hb'' hspan'
   rw [show sectionOfObj e A rfl = yonedaEquiv q.generic from hz] at hgen
@@ -562,9 +563,9 @@ theorem valuativeCriterionExistence_baseChange_point
     (hy : y ⋙ 𝒴.val.val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
         f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property)))) :
     Space.ValuativeCriterion.Existence p := by
   intro q
@@ -593,22 +594,22 @@ theorem nonempty_lift_baseChange_point
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (Pred : ∀ R : Type u, [CommRing R] → [IsDomain R] → [ValuationRing R] → Prop)
     (H : ∀ Q : ValuativeSquare B S hS f, Pred Q.R →
-      Nonempty (DottedArrow Q.x Q.j f.hom Q.y Q.γ))
+      Nonempty (CategoryTheory.DottedArrow Q.x Q.j f.hom Q.y Q.γ))
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.val.obj)
     (hy : y ⋙ 𝒴.val.val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
         f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))
     (q : Space.ValuativeSquare p) (hq : Pred q.R) :
     Nonempty q.Lift := by
   have key : ∀ Q : ValuativeSquare B S hS f, Pred Q.R →
       ∃ d : Q.DominatingExtension,
         (Function.Bijective d.ringMap ∧ Function.Bijective d.fieldMap) ∧
-        Nonempty (DottedArrow (d.k ≫ Q.x) d.j f.hom (d.a ≫ Q.y) d.inducedGamma) := by
+        Nonempty (CategoryTheory.DottedArrow (d.k ≫ Q.x) d.j f.hom (d.a ≫ Q.y) d.inducedGamma) := by
     intro Q hQ
     obtain ⟨l₀⟩ := H Q hQ
     exact ⟨dominatingExtensionOfRingMaps B Q Q.R Q.K (RingHom.id Q.R) (RingHom.id Q.K)
@@ -638,9 +639,9 @@ theorem valuativeCriterionExistence_of_baseChange
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (_hF : IsAlgebraicSpace B U.left.obj U.left.property F)
       (_e : StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
           f.hom.hom.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
       (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property)))),
       Space.ValuativeCriterion.Existence p) :
     ValuativeCriterion.Existence B S hS f := by
@@ -654,7 +655,7 @@ theorem valuativeCriterionExistence_of_baseChange
   let p := (Space.isTerminal_yoneda_obj_base B U.left.obj U.left.property).from F
   let Q := presheafSquareOfStack B q F e
   obtain ⟨d, ⟨l⟩⟩ := H U y hy F hF e p Q
-  let pP := TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+  let pP := CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
     f.hom.hom.toFunctor
   let KR := siteObject B U.left.obj U.left.property d.square.field_mem
     (Spec.map (CommRingCat.ofHom (algebraMap d.square.R d.square.K)) ≫ d.square.base)
@@ -707,10 +708,10 @@ theorem valuativeCriterionExistence_of_baseChange
   refine ⟨e₁, nonempty_dottedArrow_of_span B q e₁ n.b ?_ m.b ?_
     (productPointLink B q AR) ?_ ?_⟩
   · exact isHomLift_of_inclusion_map_left_heq
-      (TwoFibreProductOver.isHomLift_b_of_isHomLift_fst d.genericOver n hn) _ hKR hK₀
+      (CategoryTheory.TwoFibreProductOver.isHomLift_b_of_isHomLift_fst d.genericOver n hn) _ hKR hK₀
       (heq_of_eq (d.genericOver_left.trans e₁.genericOver_left.symm))
   · exact isHomLift_of_inclusion_map_left_heq
-      (TwoFibreProductOver.isHomLift_b_of_isHomLift_fst jr m hm) _ hKR hRR HEq.rfl
+      (CategoryTheory.TwoFibreProductOver.isHomLift_b_of_isHomLift_fst jr m hm) _ hKR hRR HEq.rfl
   · exact isHomLift_productPointLink_homMk B S hS q d.square.ring_mem d.ringMap AR
       (hAR.trans (by rw [hbase]; rfl))
   · refine Eq.trans (congrArg (fun t => f.hom.hom.map n.b ≫ t)
@@ -737,8 +738,8 @@ theorem valuativeCriterionExistence_iff_baseChange (B : BigFppfSite.{u}) (S : Sc
         ∀ (y : 𝒰 ⥤ 𝒴.val.val.obj) (_hy : y ⋙ 𝒴.val.val.p = p𝒰) (F : 𝒰ᵒᵖ ⥤ Type u)
           (_hF : IsAlgebraicSpace B U.left.obj U.left.property F)
           (_e : StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst p𝒰 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
-            (presheafOfCategories (F ⋙ typeToCat)).p)
+            (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
           (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property)))),
           Space.ValuativeCriterion.Existence p :=
   ⟨fun H U y hy F _ e p => valuativeCriterionExistence_baseChange_point B S hS f H U y hy F e p,
@@ -748,3 +749,4 @@ theorem valuativeCriterionExistence_iff_baseChange (B : BigFppfSite.{u}) (S : Sc
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

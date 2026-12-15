@@ -75,12 +75,13 @@ functors themselves.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Uniqueness of a minimal smooth prorepresentable presentation -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁
 
@@ -128,3 +129,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

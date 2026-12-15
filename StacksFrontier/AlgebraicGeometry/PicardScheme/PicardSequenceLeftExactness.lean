@@ -139,12 +139,12 @@ end Stacks.Picard
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-- The projection `X_T ⟶ T` from the base change of `X ⟶ S` along a test scheme `T`. -/
-abbrev baseChangeProj (T : BigFppfOver B S hS) :
-    baseChange B hX hS f T ⟶ (BigFppfOver.toScheme B S hS).obj T :=
+abbrev baseChangeProj (T : AlgebraicGeometry.BigFppfOver B S hS) :
+    baseChange B hX hS f T ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T :=
   pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom)
 
 /-- **Stacks Project, Tag 0B9M.** If the comparison map `𝒪_T ⟶ f_{T,*}𝒪_{X_T}` is an
@@ -153,9 +153,9 @@ Picard groups; this is exactness at `Pic(T)` of
 `0 ⟶ Pic(T) ⟶ Pic(X_T) ⟶ Pic_{X/S}(T)`. -/
 @[stacks 0B9M "left exactness"]
 theorem injective_schemePullbackClass_baseChangeProj
-    (hO : ∀ T : BigFppfOver B S hS,
+    (hO : ∀ T : AlgebraicGeometry.BigFppfOver B S hS,
       IsIso (baseChangeProj B hX hS f T).toLRSHom.toHom.c)
-    (T : BigFppfOver B S hS) :
+    (T : AlgebraicGeometry.BigFppfOver B S hS) :
     Function.Injective (Stacks.Picard.schemePullbackClass (baseChangeProj B hX hS f T)) :=
   Stacks.Picard.injective_schemePullbackClass_of_isIso_c _ (hO T)
 

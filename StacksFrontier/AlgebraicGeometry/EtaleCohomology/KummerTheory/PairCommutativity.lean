@@ -45,9 +45,10 @@ resolution see the monoidal structure without being asked to invert
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
 open Stacks.Cohomology.Torsors.Generators
 open Stacks.SheafOfModules (IsInvertible)
@@ -56,6 +57,7 @@ open Stacks.SheafOfModules.Invertible (tensorPower tensorProductBraiding)
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringedSiteModulesMonoidal ringedSiteModulesSymmetric
   isInvertible_tensorObj isInvertible_unitRingedSite isInvertible_tensorUnitRingedSite
@@ -171,7 +173,7 @@ theorem tensorTriv_braiding (X : RingedSite.{u, u, u})
 /-- **The tensor product of two pairs is commutative up to isomorphism of pairs**: the
 isomorphism of invertible sheaves is the symmetry constraint, and its compatibility with the
 trivializations is `AlgebraicGeometry.tensorTriv_braiding`. -/
-def pairIsoTensorPairComm {S : Scheme.{u}} {n : ℕ} (P Q : TrivializedPower S n) :
+def pairIsoTensorPairComm {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P Q : TrivializedPower S n) :
     PairIso (tensorPair S n P Q) (tensorPair S n Q P) where
   sheafIso := tensorProductBraiding S.presheaf (ringSheafCond S) P.sheaf Q.sheaf
   compatible := by
@@ -194,7 +196,7 @@ def pairIsoTensorPairComm {S : Scheme.{u}} {n : ℕ} (P Q : TrivializedPower S n
       P.trivialization Q.trivialization
 
 /-- **The tensor product of isomorphism classes of pairs is commutative.** -/
-theorem tensorPairClass_comm (S : Scheme.{u}) (n : ℕ) (x y : PairClasses S n) :
+theorem tensorPairClass_comm (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (x y : PairClasses S n) :
     tensorPairClass S n x y = tensorPairClass S n y x := by
   refine Quotient.inductionOn₂ x y fun P Q => ?_
   exact (pairClass_eq_iff _ _).2 ⟨pairIsoTensorPairComm P Q⟩
@@ -202,3 +204,4 @@ theorem tensorPairClass_comm (S : Scheme.{u}) (n : ℕ) (x y : PairClasses S n) 
 end AlgebraicGeometry
 
 end
+end Stacks

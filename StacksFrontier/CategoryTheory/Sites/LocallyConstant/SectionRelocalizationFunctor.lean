@@ -43,9 +43,10 @@ exact, and base change along `σ` is a right adjoint.
 * [Stacks Project, Tag 00Y1](https://stacks.math.columbia.edu/tag/00Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 
 universe w
 
@@ -92,8 +93,8 @@ equivalence of Stacks 00Y1; the slice of `f⁻¹` carries it to a sheaf over `f�
 along `σ` brings it over `h_V^#`; and the inverse of the equivalence of Stacks 00Y1 reads the
 result back as a sheaf on `C/V`. -/
 public def sectionRelocalization : Sheaf (K.over Y) (Type w) ⥤ Sheaf (J.over V) (Type w) :=
-  OverShriek.sheafFunctorToOver (U := Y) K ⋙ Over.post f.inverseImage ⋙ Over.pullback σ ⋙
-    (OverShriek.sheafEquivalence (U := V) J).inverse
+  CategoryTheory.OverShriek.sheafFunctorToOver (U := Y) K ⋙ Over.post f.inverseImage ⋙ Over.pullback σ ⋙
+    (CategoryTheory.OverShriek.sheafEquivalence (U := V) J).inverse
 
 /-- The relocalization functor preserves finite products. -/
 public instance preservesFiniteProducts_sectionRelocalization :
@@ -109,20 +110,20 @@ the product with `h_Y^#`, relocalized along `σ`, is restriction to `V` after `f
 public def sectionRelocalizationStarIso :
     Over.star ((presheafToSheaf K (Type w)).obj (yoneda.obj Y)) ⋙
         Over.post f.inverseImage ⋙ Over.pullback σ ⋙
-          (OverShriek.sheafEquivalence (U := V) J).inverse ≅
+          (CategoryTheory.OverShriek.sheafEquivalence (U := V) J).inverse ≅
       f.inverseImage ⋙ J.overPullback (Type w) V :=
   Functor.isoWhiskerRight (sectionRelocalizationNatIso J K f σ)
-      (OverShriek.sheafEquivalence (U := V) J).inverse ≪≫
-    Functor.isoWhiskerLeft f.inverseImage (OverShriek.starCompInverseIsoOverPullback J V)
+      (CategoryTheory.OverShriek.sheafEquivalence (U := V) J).inverse ≪≫
+    Functor.isoWhiskerLeft f.inverseImage (CategoryTheory.OverShriek.starCompInverseIsoOverPullback J V)
 
 /-- The relocalization of the restriction of `M` to `Y` is the restriction of `f⁻¹M` to `V`,
 naturally in `M`. -/
 public def sectionRelocalizationOverPullbackIso :
     K.overPullback (Type w) Y ⋙ sectionRelocalization J K f σ ≅
       f.inverseImage ⋙ J.overPullback (Type w) V :=
-  Functor.isoWhiskerRight (OverShriek.starCompSheafFunctorToOverIso K Y).symm
+  Functor.isoWhiskerRight (CategoryTheory.OverShriek.starCompSheafFunctorToOverIso K Y).symm
       (Over.post f.inverseImage ⋙ Over.pullback σ ⋙
-        (OverShriek.sheafEquivalence (U := V) J).inverse) ≪≫
+        (CategoryTheory.OverShriek.sheafEquivalence (U := V) J).inverse) ≪≫
     sectionRelocalizationStarIso J K f σ
 
 /-- The relocalization carries the constant sheaf on a set to the constant sheaf on the same set,
@@ -142,3 +143,4 @@ public def sectionRelocalizationConstantSheafIso :
 end MorphismOfTopoi
 
 end
+end Stacks

@@ -56,13 +56,13 @@ namespace Stacks.PicardCurve
 
 section Degree
 
-variable (K : Type u) [Field K] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of K)) [IsProper g] [IsCurve K g]
+variable (K : Type u) [Field K] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of K)) [IsProper g] [AlgebraicGeometry.IsCurve K g]
 
 /-- **The degree of a Picard class of a curve over a field**, as a homomorphism: the degree
 homomorphism `AlgebraicGeometry.picardDegree` read through the identification of the two models
 of the Picard group. -/
 def classDegreeHom : Stacks.Picard.ofScheme Z →+ ℤ :=
-  (picardDegree K g (IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le).comp
+  (AlgebraicGeometry.picardDegree K g (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le).comp
     (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace).toAddMonoidHom
 
 /-- **The degree of a Picard class of a curve over a field.** -/
@@ -84,47 +84,47 @@ theorem classDegree_neg (x : Stacks.Picard.ofScheme Z) :
 
 /-- The degree of a Picard class is the degree of its chosen representative. -/
 theorem classDegree_eq (x : Stacks.Picard.ofScheme Z) :
-    classDegree K g x = @invertibleCurveDegree K _ Z g _
-      (IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le (rep x)
+    classDegree K g x = @AlgebraicGeometry.invertibleCurveDegree K _ Z g _
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le (rep x)
       (Stacks.TwoAffineCech.isInvertible_of_isInvertibleModule (rep x)) := by
   have h := Stacks.Picard.classOf_picardRepresentative Z.toRingedSpace x
-  change picardDegree K g (IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le
+  change AlgebraicGeometry.picardDegree K g (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le
     (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace x) = _
   conv_lhs => rw [← h]
   rw [Stacks.GluePicard.picardModelAddEquiv_classOf]
-  exact picardDegree_classOf K g _ (rep x) _
+  exact AlgebraicGeometry.picardDegree_classOf K g _ (rep x) _
 
 /-- **The Euler characteristic of a Picard class on a curve**: `χ(Z, L) = deg L + χ(Z, 𝒪_Z)`,
 read on the chosen representative. -/
 theorem euler_rep_eq (x : Stacks.Picard.ofScheme Z) :
-    (Module.finrank K (cohomologyOverField K g (rep x) 0) : ℤ) -
-        Module.finrank K (cohomologyOverField K g (rep x) 1) =
+    (Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep x) 0) : ℤ) -
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep x) 1) =
       classDegree K g x +
-        ((Module.finrank K (cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 0) : ℤ) -
-          Module.finrank K (cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 1)) := by
-  have hdim := (IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le
+        ((Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 0) : ℤ) -
+          Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 1)) := by
+  have hdim := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := g)).le
   have := Stacks.TwoAffineCech.isInvertible_of_isInvertibleModule (rep x)
-  rw [classDegree_eq, invertibleCurveDegree_eq_sub_of_isZero K g hdim (rep x)
-    (isZero_cohomologyOverField_of_two_le' K g hdim _)
-    (isZero_cohomologyOverField_of_two_le' K g hdim _)]
+  rw [classDegree_eq, AlgebraicGeometry.invertibleCurveDegree_eq_sub_of_isZero K g hdim (rep x)
+    (AlgebraicGeometry.isZero_cohomologyOverField_of_two_le' K g hdim _)
+    (AlgebraicGeometry.isZero_cohomologyOverField_of_two_le' K g hdim _)]
   ring
 
 /-- The representative of the trivial class has the Euler characteristic of `𝒪_Z`. -/
 theorem euler_rep_zero :
-    (Module.finrank K (cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 0) : ℤ) -
-        Module.finrank K (cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 1) =
-      (Module.finrank K (cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 0) : ℤ) -
-          Module.finrank K (cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 1) := by
+    (Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 0) : ℤ) -
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 1) =
+      (Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 0) : ℤ) -
+          Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (SheafOfModules.unit Z.ringCatSheaf) 1) := by
   rw [euler_rep_eq, classDegree_zero, zero_add]
 
 /-- **The degree of a Picard class is the difference of the Euler characteristics** of its
 representative and of the representative of the trivial class. -/
 theorem classDegree_eq_euler_sub (x : Stacks.Picard.ofScheme Z) :
     classDegree K g x =
-      ((Module.finrank K (cohomologyOverField K g (rep x) 0) : ℤ) -
-          Module.finrank K (cohomologyOverField K g (rep x) 1)) -
-        ((Module.finrank K (cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 0) : ℤ) -
-          Module.finrank K (cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 1)) := by
+      ((Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep x) 0) : ℤ) -
+          Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep x) 1)) -
+        ((Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 0) : ℤ) -
+          Module.finrank K (AlgebraicGeometry.cohomologyOverField K g (rep (0 : Stacks.Picard.ofScheme Z)) 1)) := by
   rw [euler_rep_eq, euler_rep_zero]
   ring
 
@@ -135,9 +135,9 @@ section Fibre
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   {T XT : Scheme.{u}} (a : T ⟶ Spec (.of k)) (gT : XT ⟶ X) (fT : XT ⟶ T)
   (hT : IsPullback gT fT f a)
-  [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
 
-omit [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] in
+omit [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] in
 include hT in
 /-- The fibres of a base change of the curve are proper over their residue fields. -/
 theorem isProper_fibreAtProj (t : T) : IsProper (fibreAtProj fT t) :=
@@ -147,10 +147,10 @@ theorem isProper_fibreAtProj (t : T) : IsProper (fibreAtProj fT t) :=
 
 include hT in
 /-- **The fibres of a base change of the curve are curves over their residue fields.** -/
-theorem isCurve_fibreAtProj (t : T) : IsCurve (T.residueField t) (fibreAtProj fT t) := by
+theorem isCurve_fibreAtProj (t : T) : AlgebraicGeometry.IsCurve (T.residueField t) (fibreAtProj fT t) := by
   let := residueAlgebra a t
   have hZ := isPullback_fiber f a gT fT hT t
-  exact @isCurve_of_topologicalKrullDim_eq_one (T.residueField t) _ _ (fibreAtProj fT t)
+  exact @AlgebraicGeometry.isCurve_of_topologicalKrullDim_eq_one (T.residueField t) _ _ (fibreAtProj fT t)
     (Stacks.AbelMap.isIntegral_of_isPullback (K := T.residueField t) f _ _ hZ)
     (isProper_fibreAtProj f a gT fT hT t)
     (Stacks.AbelMap.topologicalKrullDim_eq_one_of_isPullback (K := T.residueField t) f _ _ hZ)
@@ -195,18 +195,18 @@ open Stacks.PicardCurve
 
 section Additive
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
     IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
 
 /-- **The fibre degree of the class of an invertible module** on `X_T` is the degree of its
 pullback to the fibre curve `X_t`. -/
-theorem fibreDegree_toPicardFunctorHom (T : BigFppfOver B (Spec (.of k)) hk)
-    (x : picardAt B hX hk f T) (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
+theorem fibreDegree_toPicardFunctorHom (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+    (x : picardAt B hX hk f T) (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
     fibreDegree B hX hk f σ hσ hOiso T (toPicardFunctorHom B hX hk f T x) t =
       fibreClassDegree (B.inclusion.map f) (B.inclusion.map T.hom) (pullback.fst _ _)
         (baseChangeProj B hX hk f T)
@@ -215,18 +215,18 @@ theorem fibreDegree_toPicardFunctorHom (T : BigFppfOver B (Spec (.of k)) hk)
     ← map_zero (toPicardFunctorHom B hX hk f T), fibreRank_toPicardFunctorHom,
     fibreRank_toPicardFunctorHom, fibreRank_toPicardFunctorHom, fibreRank_toPicardFunctorHom]
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
     [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)] in
 /-- The zero of the Picard functor has fibre degree zero. -/
-theorem fibreDegree_zero (T : BigFppfOver B (Spec (.of k)) hk)
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
+theorem fibreDegree_zero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
     fibreDegree B hX hk f σ hσ hOiso T 0 t = 0 :=
   sub_self _
 
 /-- The fibre degree of the negative of a point is the negative of its fibre degree. -/
-theorem fibreDegree_neg (T : BigFppfOver B (Spec (.of k)) hk)
+theorem fibreDegree_neg (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (op T))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
     fibreDegree B hX hk f σ hσ hOiso T (-ξ) t = -fibreDegree B hX hk f σ hσ hOiso T ξ t := by
   have h := fibreDegree_add B hX hk f σ hσ hOiso T (-ξ) ξ t
   rw [neg_add_cancel, fibreDegree_zero] at h
@@ -236,8 +236,8 @@ theorem fibreDegree_neg (T : BigFppfOver B (Spec (.of k)) hk)
 degree is `e` adds `e` to the fibre degree. -/
 theorem fibreDegree_restrictBase_add (g : (picardFunctor B hX hk f).obj (op (baseObj B hk)))
     (e : ℤ) (hg : ∀ t, fibreDegree B hX hk f σ hσ hOiso (baseObj B hk) g t = e)
-    (T : BigFppfOver B (Spec (.of k)) hk) (ξ : (picardFunctor B hX hk f).obj (op T))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (ξ : (picardFunctor B hX hk f).obj (op T))
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
     fibreDegree B hX hk f σ hσ hOiso T (restrictBase B hX hk f g T + ξ) t =
       e + fibreDegree B hX hk f σ hσ hOiso T ξ t := by
   rw [fibreDegree_add, restrictBase, fibreDegree_map, hg]
@@ -248,27 +248,27 @@ end Additive
 
 section Translation
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable]
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-    [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+    [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
     [(picardFunctor B hX hk f).IsRepresentable] in
 /-- Restriction of sections over the base to `T` is additive. -/
 theorem restrictBase_add (g g' : (picardFunctor B hX hk f).obj (op (baseObj B hk)))
-    (T : BigFppfOver B (Spec (.of k)) hk) :
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     restrictBase B hX hk f (g + g') T = restrictBase B hX hk f g T + restrictBase B hX hk f g' T :=
   picardFunctor_map_add B hX hk f _ g g'
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-    [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+    [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
     [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The restriction of the zero section over the base is zero. -/
-theorem restrictBase_zero (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem restrictBase_zero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     restrictBase B hX hk f 0 T = 0 :=
   picardFunctor_map_zero B hX hk f _
 
@@ -279,11 +279,11 @@ def translateMorphism (g : (picardFunctor B hX hk f).obj (op (baseObj B hk))) :
   (picardHomEquiv B hX hk f).symm
     (restrictBase B hX hk f g _ + universalPoint B hX hk f)
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-    [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+    [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- A morphism followed by a translation classifies the translate of the point it classifies. -/
 theorem picardHomEquiv_comp_translateMorphism
-    (g : (picardFunctor B hX hk f).obj (op (baseObj B hk))) {T : BigFppfOver B (Spec (.of k)) hk}
+    (g : (picardFunctor B hX hk f).obj (op (baseObj B hk))) {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (φ : T ⟶ picardSchemeOver B hX hk f) :
     picardHomEquiv B hX hk f (φ ≫ translateMorphism B hX hk f g) =
       restrictBase B hX hk f g T + picardHomEquiv B hX hk f φ := by
@@ -292,16 +292,16 @@ theorem picardHomEquiv_comp_translateMorphism
   congr 1
   rw [← (picardFunctor B hX hk f).representableBy.homEquiv_comp, Category.comp_id]
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-    [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+    [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- Translation by the zero section is the identity. -/
 theorem translateMorphism_zero : translateMorphism B hX hk f 0 = 𝟙 _ := by
   apply (picardHomEquiv B hX hk f).injective
   rw [← Category.id_comp (translateMorphism B hX hk f 0), picardHomEquiv_comp_translateMorphism,
     restrictBase_zero, zero_add]
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-    [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+    [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- Translation by `g` followed by translation by `g'` is translation by `g + g'`. -/
 theorem translateMorphism_comp (g g' : (picardFunctor B hX hk f).obj (op (baseObj B hk))) :
     translateMorphism B hX hk f g ≫ translateMorphism B hX hk f g' =
@@ -323,7 +323,7 @@ instance mono_picardDegreeComponentι (d : ℤ) :
     B.inclusion.mono_of_mono_map this
   exact Over.mono_of_mono_left _
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- The point classified by the inclusion of `Pic^d_{X/k}` has degree `d` on every fibre. -/
 theorem curveFibreDegree_picardDegreeComponentι (d : ℤ) (t) :
     curveFibreDegree B hX hk f σ hσ _

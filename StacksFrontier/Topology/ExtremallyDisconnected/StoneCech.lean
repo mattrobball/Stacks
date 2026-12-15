@@ -53,6 +53,7 @@ public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 090C.** The Stone–Čech compactification of a discrete topological space is
 extremally disconnected. -/
 @[stacks 090C]
@@ -77,3 +78,4 @@ noncomputable def stoneCechAsProfinite
   haveI : TotallyDisconnectedSpace (StoneCech X) :=
     stoneCech_totallyDisconnected_of_discrete X
   Profinite.of (StoneCech X)
+end Stacks

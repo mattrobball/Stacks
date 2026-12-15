@@ -42,6 +42,7 @@ since the structure is data.
 * [Stacks Project, Tag 09PG](https://stacks.math.columbia.edu/tag/09PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
@@ -285,3 +286,4 @@ public theorem degreeZeroDividedPowers_unique
 end DividedPowers.TateResolution
 
 end
+end Stacks

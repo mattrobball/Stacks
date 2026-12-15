@@ -64,35 +64,37 @@ where the hypothesis is needed along flat arrows only.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The image in schemes of the pullback square of two arrows of `𝒳` is a pullback square. -/
-private theorem isPullback_toScheme_map_pullback (hp : p.IsFiberedInGroupoids)
+private theorem isPullback_toScheme_map_pullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [HasPullbacks 𝒳] {x y z : 𝒳} (f : y ⟶ x)
     (g : z ⟶ x) :
     IsPullback ((BigFppfOver.toScheme B S hS).map (p.map (pullback.fst f g)))
       ((BigFppfOver.toScheme B S hS).map (p.map (pullback.snd f g)))
       ((BigFppfOver.toScheme B S hS).map (p.map f))
       ((BigFppfOver.toScheme B S hS).map (p.map g)) :=
-  (Functor.IsFiberedInGroupoids.map_isPullback p hp f g _ _
+  (CategoryTheory.Functor.IsFiberedInGroupoids.map_isPullback p hp f g _ _
     (IsPullback.of_hasPullback _ _)).map (BigFppfOver.toScheme B S hS)
 
 /-- The pullback of two arrows of `𝒳` between objects over affine schemes lies over an affine
 scheme. -/
-private theorem isAffine_toScheme_obj_pullback (hp : p.IsFiberedInGroupoids)
+private theorem isAffine_toScheme_obj_pullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [HasPullbacks 𝒳] {x y z : 𝒳} (f : y ⟶ x)
-    (g : z ⟶ x) [IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z))] :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (pullback f g))) :=
-  IsAffine.of_isPullback (isPullback_toScheme_map_pullback B S hS p hp f g)
+    (g : z ⟶ x) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z))] :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (pullback f g))) :=
+  AlgebraicGeometry.IsAffine.of_isPullback (isPullback_toScheme_map_pullback B S hS p hp f g)
 
 include hp in
 /-- **A presheaf of modules cartesian along flat morphisms of affines satisfies the sheaf
@@ -102,27 +104,27 @@ schemes flat over the one below `x`, so the cartesian hypothesis applies to all 
 descent argument of Stacks 023M uses. -/
 theorem isSheafFor_ofArrows_of_isIso_restrictionBaseChange
     (P : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf).obj)
-    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) P φ.op))
-    {x : 𝒳} (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    {x : 𝒳} (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
     {I : Type*} [Finite I] (z : I → 𝒳) (φ : ∀ i, z i ⟶ x)
-    (hz : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))))
+    (hz : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))))
     (hfppf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (z i)))
         (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φ i))) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
     Presieve.IsSheafFor (P.presheaf ⋙ forget AddCommGrpCat) (Presieve.ofArrows z φ) := by
   let : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
-  let v : 𝒳 ⥤ Scheme.{u} := p ⋙ BigFppfOver.toScheme B S hS
-  unfold Scheme.fppfPrecoverage at hfppf
-  have hcov := (Scheme.ofArrows_mem_precoverage_iff _).1 hfppf
-  have hflat : ∀ i, Flat (v.map (φ i)) := fun i => (hcov.2 i).1
+  let v : 𝒳 ⥤ AlgebraicGeometry.Scheme.{u} := p ⋙ BigFppfOver.toScheme B S hS
+  unfold AlgebraicGeometry.Scheme.fppfPrecoverage at hfppf
+  have hcov := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hfppf
+  have hflat : ∀ i, AlgebraicGeometry.Flat (v.map (φ i)) := fun i => (hcov.2 i).1
   have hpb := fun i j => isPullback_toScheme_map_pullback B S hS p hp (φ i) (φ j)
-  have : IsAffine (v.obj x) := hx
-  have : ∀ i, IsAffine (v.obj (z i)) := hz
-  have hpaff : ∀ i j, IsAffine (v.obj (pullback (φ i) (φ j))) := fun i j =>
+  have : AlgebraicGeometry.IsAffine (v.obj x) := hx
+  have : ∀ i, AlgebraicGeometry.IsAffine (v.obj (z i)) := hz
+  have hpaff : ∀ i j, AlgebraicGeometry.IsAffine (v.obj (pullback (φ i) (φ j))) := fun i j =>
     isAffine_toScheme_obj_pullback B S hS p hp (φ i) (φ j)
   refine Stacks.PresheafOfModules.isSheafFor_of_isIso_restrictionBaseChange
     (structureSheaf B S hS p hp .fppf).obj P z φ (fun i j => pullback (φ i) (φ j))
@@ -134,13 +136,13 @@ theorem isSheafFor_ofArrows_of_isIso_restrictionBaseChange
         obtain ⟨i, w, hw⟩ := hcov.1 y
         exact ⟨i, w, hw⟩
   · intro i j
-    have : IsAffine (v.obj (pullback (φ i) (φ j))) := hpaff i j
-    have h := isPushout_appTop_of_isPullback (hpb i j)
+    have : AlgebraicGeometry.IsAffine (v.obj (pullback (φ i) (φ j))) := hpaff i j
+    have h := AlgebraicGeometry.isPushout_appTop_of_isPullback (hpb i j)
     exact h
-  · have h1 : Flat (v.map (pullback.fst (φ i) (φ j))) :=
-      MorphismProperty.of_isPullback (P := @Flat) (hpb i j).flip (hflat j)
+  · have h1 : AlgebraicGeometry.Flat (v.map (pullback.fst (φ i) (φ j))) :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) (hpb i j).flip (hflat j)
     rw [Functor.map_comp, Functor.map_comp]
-    exact MorphismProperty.comp_mem @Flat _ _ h1 (hflat i)
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _ h1 (hflat i)
 
 include hp in
 /-- **A presheaf of modules cartesian along flat morphisms of affines is separated for every
@@ -149,17 +151,17 @@ objects over affine schemes lying over an fppf covering, for which the presheaf 
 sheaf condition. -/
 theorem isSeparatedFor_of_isIso_restrictionBaseChange
     (P : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf).obj)
-    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) P φ.op))
-    {x : 𝒳} (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    {x : 𝒳} (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
     (R : Sieve x) (hR : R ∈ BigFppfOver.associatedTopology B S hS p .fppf x) :
     Presieve.IsSeparatedFor (P.presheaf ⋙ forget AddCommGrpCat) (R : Presieve x) := by
   obtain ⟨n, z, φ, hz, hmem, -, hfppf⟩ := exists_finite_affine_fppf_ofArrows_le B S hS p hp hx hR
-  refine (isSheafFor_ofArrows_of_isIso_restrictionBaseChange B S hS p hp P hP hx z φ hz
-    hfppf).isSeparatedFor.of_le ?_
+  refine (CategoryTheory.Presieve.IsSeparatedFor.of_le (isSheafFor_ofArrows_of_isIso_restrictionBaseChange B S hS p hp P hP hx z φ hz
+    hfppf).isSeparatedFor) ?_
   rintro _ _ ⟨i⟩
   exact hmem i
 
@@ -172,9 +174,9 @@ covering, for which the source satisfies the sheaf condition and on whose pairwi
 it is separated, so it lifts over `x`. -/
 theorem bijective_app_of_isIso_restrictionBaseChange
     (P : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf).obj)
-    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) P φ.op))
     {G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{u}}
@@ -183,7 +185,7 @@ theorem bijective_app_of_isIso_restrictionBaseChange
     (θ : P.presheaf ⟶ G)
     [Presheaf.IsLocallyInjective (BigFppfOver.associatedTopology B S hS p .fppf) θ]
     [Presheaf.IsLocallySurjective (BigFppfOver.associatedTopology B S hS p .fppf) θ]
-    {x : 𝒳} (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+    {x : 𝒳} (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
     Function.Bijective (θ.app (op x)) := by
   let : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
   let J := BigFppfOver.associatedTopology B S hS p .fppf
@@ -196,12 +198,12 @@ theorem bijective_app_of_isIso_restrictionBaseChange
           (P.presheaf ⋙ forget AddCommGrpCat).map f.op b := fun Z a b hab =>
     ⟨Presheaf.equalizerSieve (F := P.presheaf) a b, Presheaf.equalizerSieve_mem J θ a b hab,
       fun _ _ hf => hf⟩
-  refine ⟨Presheaf.injective_app_of_isSeparatedFor θ' J x (hloc x)
+  refine ⟨CategoryTheory.Presheaf.injective_app_of_isSeparatedFor θ' J x (hloc x)
     (isSeparatedFor_of_isIso_restrictionBaseChange B S hS p hp P hP hx), ?_⟩
-  refine Presheaf.surjective_app_of_forall_exists_isSheafFor_arrows θ' J hloc fun s => ?_
+  refine CategoryTheory.Presheaf.surjective_app_of_forall_exists_isSheafFor_arrows θ' J hloc fun s => ?_
   obtain ⟨n, z, φ, hz, hmem, hcov, hfppf⟩ := exists_finite_affine_fppf_ofArrows_le B S hS p hp hx
     (Presheaf.imageSieve_mem J θ s)
-  have hpaff : ∀ i j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hpaff : ∀ i j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (p.obj (pullback (φ i) (φ j)))) := fun i j => by
     have := hz i
     have := hz j
@@ -221,12 +223,12 @@ theorem bijective_sheafificationAdjunction_unit_app_of_isAffine_of_flat
     [HasWeakSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
     [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (P : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf).obj)
-    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hP : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) P φ.op))
-    {x : 𝒳} (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+    {x : 𝒳} (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
     Function.Bijective (((PresheafOfModules.sheafificationAdjunction
       (𝟙 (ringStructureSheafCore B S hS p hp .fppf).obj)).unit.app P).app (op x)) := by
   change Function.Bijective ((CategoryTheory.toSheafify
@@ -244,3 +246,4 @@ theorem bijective_sheafificationAdjunction_unit_app_of_isAffine_of_flat
     (CategoryTheory.toSheafify (BigFppfOver.associatedTopology B S hS p .fppf) P.presheaf) hx
 
 end AlgebraicGeometry.FibredSite
+end Stacks

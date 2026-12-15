@@ -78,7 +78,7 @@ second spelling keeps every statement below in one spelling.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedPushforwardComposition
 
 namespace Stacks.Cohomology.DerivedBaseChange

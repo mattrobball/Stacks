@@ -48,27 +48,29 @@ scheme chart.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes locally of finite type over a locally Noetherian scheme whose
 restriction to an open neighbourhood of a point is étale is étale at that point. -/
-private theorem etaleAt_of_etale_opens_ι_comp {X Y : Scheme.{u}} (k : X ⟶ Y)
-    [LocallyOfFiniteType k] [IsLocallyNoetherian Y] (V : X.Opens) {x : X} (hx : x ∈ V)
-    (h : Etale (V.ι ≫ k)) : EtaleAt k x := by
-  let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian k
+private theorem etaleAt_of_etale_opens_ι_comp {X Y : AlgebraicGeometry.Scheme.{u}} (k : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType k] [AlgebraicGeometry.IsLocallyNoetherian Y] (V : X.Opens) {x : X} (hx : x ∈ V)
+    (h : AlgebraicGeometry.Etale (V.ι ≫ k)) : EtaleAt k x := by
+  let _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian k
   let xV : V.toScheme := ⟨x, hx⟩
   have hV : IsEtaleAt (V.ι ≫ k) xV := (etale_iff_forall_isEtaleAt (V.ι ≫ k)).mp h _
   have hstalk : IsIso (V.ι.stalkMap xV) := inferInstance
   rw [← isEtaleAt_iff_etaleAt]
   change ((V.ι ≫ k).stalkMap xV).hom.Flat ∧ ((V.ι ≫ k).stalkMap xV).hom.FormallyUnramified ∧
     ((V.ι ≫ k).stalkMap xV).hom.EssFiniteType at hV
-  rw [Scheme.Hom.stalkMap_comp V.ι k xV] at hV
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp V.ι k xV] at hV
   exact ⟨(@RingHom.RespectsIso.cancel_right_isIso _ RingHom.Flat.respectsIso _ _ _
       (k.stalkMap x) (V.ι.stalkMap xV) hstalk).mp hV.1,
     (@RingHom.RespectsIso.cancel_right_isIso _ RingHom.FormallyUnramified.respectsIso _ _ _
@@ -80,18 +82,18 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A locally Noetherian algebraic space over `S` has finitely many irreducible components over
 every quasi-compact open of every étale scheme chart. -/
 @[stacks 0GMB]
 theorem hasLocallyFiniteIrreducibleComponents_of_isLocallyNoetherian
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
+    (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
     HasLocallyFiniteIrreducibleComponents B S hS F := fun U f hf V hV ↦
-  have _ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-    (exists_atlas_iff_forall_etale B S hS F (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) hF).mp
+  have _ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    (exists_atlas_iff_forall_etale B S hS F (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) hF).mp
       hN U f ((isEtale_iff_presheaf_of_yoneda B S hS f).mp hf)
   finite_irreducibleComponents_of_isCompact ((BigFppfOver.toScheme B S hS).obj U) V hV
 
@@ -107,7 +109,7 @@ private theorem exists_opens_etale_restrict_of_mem_genericPoints
     {x : (BigFppfOver.toScheme B S hS).obj U}
     (hx : x ∈ genericPoints ((BigFppfOver.toScheme B S hS).obj U)) :
     ∃ V : ((BigFppfOver.toScheme B S hS).obj U).Opens, x ∈ V ∧
-      Etale (V.ι ≫ (BigFppfOver.toScheme B S hS).map h) := by
+      AlgebraicGeometry.Etale (V.ι ≫ (BigFppfOver.toScheme B S hS).map h) := by
   classical
   obtain ⟨y, hyx⟩ := surjective_pointsToScheme B S hS U x
   have hchart : ChartPoint B S hS U g x (pointsMap B S hS (yoneda.obj U) g y) := by
@@ -134,15 +136,15 @@ private theorem exists_opens_etale_restrict_of_mem_genericPoints
   have hiV : (BigFppfOver.toScheme B S hS).map (openSiteObjectHom B S hS U V) = V.ι :=
     map_openSiteObjectHom B S hS U V
   have hiEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (openSiteObjectHom B S hS U V)) :=
     (presheaf_yoneda_map_etale_iff B S hS (openSiteObjectHom B S hS U V)).mpr
       (by
-        have hopen : Etale V.ι := inferInstance
+        have hopen : AlgebraicGeometry.Etale V.ι := inferInstance
         rw [hiV]
         exact hopen)
   have hcompEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (openSiteObjectHom B S hS U V) ≫ g) :=
     hge (openSiteObject B S hS U V) (yoneda.map (openSiteObjectHom B S hS U V)) hiEtale
@@ -163,7 +165,7 @@ private theorem exists_opens_etale_restrict_of_mem_genericPoints
       (yoneda.map (openSiteObjectHom B S hS U V) ≫ g) A.ι :=
     IsPullback.of_horiz_isIso_mono ⟨by simpa using hgA.symm⟩
   have hfinal : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (openSiteObjectHom B S hS U V ≫ h)) := by
     have hstep := hAf (openSiteObject B S hS U V) gA
@@ -184,10 +186,10 @@ public theorem relative_inverseImage_isFinite_yoneda_map
     {Xν X : BigFppfOver B S hS} (p : Xν ⟶ X)
     (hp : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p)) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (yoneda.map p) := by
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
       (@_root_.AlgebraicGeometry.IsFinite.{u})
@@ -208,7 +210,7 @@ private theorem relative_inverseImage_isFinite_yoneda_map_of_normalization
     (hchart : _root_.AlgebraicGeometry.IsFinite
       (Scheme.normalization ((BigFppfOver.toScheme B S hS).obj X) hX)) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (yoneda.map p) :=
   relative_inverseImage_isFinite_yoneda_map p (by rw [hp]; infer_instance)
 
@@ -219,7 +221,7 @@ private theorem isFinite_normalization_chart {A : Type u} [CommRing A] [IsNoethe
     [IsLocalRing A] (hA : IsAnalyticallyUnramified A)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {Z : BigFppfOver B S hS} (f : F ⟶ yoneda.obj Z)
-    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ Spec (.of A)) [IsIso a]
+    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ AlgebraicGeometry.Spec (.of A)) [IsIso a]
     (hft : IsLocallyOfFiniteType B S hS f)
     (het : ∀ x : points B S hS F, localRingDimension B S hS x = 0 → IsEtaleAt B S hS f x)
     {U : BigFppfOver B S hS} (g : yoneda.obj U ⟶ F) (hge : IsEtale B S hS g)
@@ -231,14 +233,14 @@ private theorem isFinite_normalization_chart {A : Type u} [CommRing A] [IsNoethe
   set h : U ⟶ Z := yoneda.preimage (g ≫ f)
   have hh : yoneda.map h = g ≫ f := yoneda.map_preimage (g ≫ f)
   have hZid : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj Z)) :=
     (isEtale_iff_presheaf_of_yoneda B S hS (𝟙 (yoneda.obj Z))).mp
       (isEtale_id B S hS (yoneda.obj Z))
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     hft U Z g (𝟙 (yoneda.obj Z)) h
       ((isEtale_iff_presheaf_of_yoneda B S hS g).mp hge) hZid (by rw [hh]; simp)
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h ≫ a) := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h ≫ a) := inferInstance
   have hgen : ∀ x : (BigFppfOver.toScheme B S hS).obj U,
       x ∈ genericPoints ((BigFppfOver.toScheme B S hS).obj U) →
         EtaleAt ((BigFppfOver.toScheme B S hS).map h ≫ a) x := by
@@ -247,7 +249,7 @@ private theorem isFinite_normalization_chart {A : Type u} [CommRing A] [IsNoethe
       exists_opens_etale_restrict_of_mem_genericPoints hF f het g hge h hh hx
     refine etaleAt_of_etale_opens_ι_comp _ V hxV ?_
     rw [← Category.assoc]
-    have _ : Etale (V.ι ≫ (BigFppfOver.toScheme B S hS).map h) := hVetale
+    have _ : AlgebraicGeometry.Etale (V.ι ≫ (BigFppfOver.toScheme B S hS).map h) := hVetale
     infer_instance
   exact Scheme.normalization_isFinite_of_etaleAt_genericPoints A
     ((BigFppfOver.toScheme B S hS).map h ≫ a) hA hgen
@@ -262,7 +264,7 @@ theorem isFinite_pullback_snd_of_isAnalyticallyUnramified {A : Type u} [CommRing
     [IsNoetherianRing A] [IsLocalRing A] (hA : IsAnalyticallyUnramified A)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {Z : BigFppfOver B S hS} (f : F ⟶ yoneda.obj Z)
-    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ Spec (.of A)) [IsIso a]
+    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ AlgebraicGeometry.Spec (.of A)) [IsIso a]
     (hft : IsLocallyOfFiniteType B S hS f)
     (het : ∀ x : points B S hS F, localRingDimension B S hS x = 0 → IsEtaleAt B S hS f x)
     (D : NormalizationData B S hS F) {U : BigFppfOver B S hS} (g : yoneda.obj U ⟶ F)
@@ -274,10 +276,10 @@ theorem isFinite_pullback_snd_of_isAnalyticallyUnramified {A : Type u} [CommRing
     isAlgebraicSpace_pullback B S hS D.hom g D.isAlgebraicSpace hUspace hF
   have hchart := isFinite_normalization_chart hA hF f a hft het g hge hU
   have hrelq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (pullback.snd D.hom g) := by
     refine (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       hpb.isoPullback.hom (pullback.snd D.hom g)).mp ?_
     rw [hpb.isoPullback_hom_snd]
@@ -292,7 +294,7 @@ structure morphism is étale at every point of codimension zero. -/
 theorem isFinite_of_representable_of_isAnalyticallyUnramified {A : Type u} [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] (hA : IsAnalyticallyUnramified A)
     {X Z : BigFppfOver B S hS} (f : yoneda.obj X ⟶ yoneda.obj Z)
-    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ Spec (.of A)) [IsIso a]
+    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ AlgebraicGeometry.Spec (.of A)) [IsIso a]
     (hft : IsLocallyOfFiniteType B S hS f)
     (het : ∀ x : points B S hS (yoneda.obj X), localRingDimension B S hS x = 0 →
       IsEtaleAt B S hS f x)
@@ -306,7 +308,7 @@ theorem isFinite_of_representable_of_isAnalyticallyUnramified {A : Type u} [Comm
     rw [← cancel_epi q, IsIso.hom_inv_id_assoc]
     simpa only [Category.comp_id] using hpb.w
   have hrel := (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       (inv q) (yoneda.map p)).mpr
       (relative_inverseImage_isFinite_yoneda_map_of_normalization p e hp hchart)
@@ -324,7 +326,7 @@ theorem isFinite_hom_of_isAnalyticallyUnramified {A : Type u} [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] (hA : IsAnalyticallyUnramified A)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {Z : BigFppfOver B S hS} (f : F ⟶ yoneda.obj Z)
-    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ Spec (.of A)) [IsIso a]
+    (a : (BigFppfOver.toScheme B S hS).obj Z ⟶ AlgebraicGeometry.Spec (.of A)) [IsIso a]
     (hft : IsLocallyOfFiniteType B S hS f)
     (het : ∀ x : points B S hS F, localRingDimension B S hS x = 0 → IsEtaleAt B S hS f x)
     (D : NormalizationData B S hS F) :
@@ -342,3 +344,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

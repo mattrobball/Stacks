@@ -98,8 +98,8 @@ the transported point's category of elements is therefore produced by `letI` fro
 
 namespace Stacks.SitePointFiberIso
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.GrothendieckTopology
 
 universe w v u v' u'
 

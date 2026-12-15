@@ -93,7 +93,7 @@ omit [HasWeakSheafify S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ 
     [S.totalTopology.WEqualsLocallyBijective AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}] in
 /-- Abelian sheaves can be sheafified on the target ringed topos. -/
 theorem hasWeakSheafifyTotalTopos
-    (π : _root_.MorphismOfTopoi
+    (π : MorphismOfTopoi
       (Sheaf S.totalTopology (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))
       (Sheaf S.base.J (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))) :
     HasWeakSheafify (S.totalTopos π).J AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂} :=
@@ -108,7 +108,7 @@ omit [HasWeakSheafify S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ 
 /-- On the target ringed topos the weak equivalences of abelian sheaves are the locally bijective
 morphisms. -/
 theorem wEqualsLocallyBijectiveTotalTopos
-    (π : _root_.MorphismOfTopoi
+    (π : MorphismOfTopoi
       (Sheaf S.totalTopology (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))
       (Sheaf S.base.J (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))) :
     (S.totalTopos π).J.WEqualsLocallyBijective

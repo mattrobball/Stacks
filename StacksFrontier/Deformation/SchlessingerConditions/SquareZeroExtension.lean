@@ -69,12 +69,13 @@ coordinate map, using the ideal-quotient construction of
 * [Stacks Project, Tag 06HZ](https://stacks.math.columbia.edu/tag/06HZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w u₁ v₁ u₂ v₂ z z₁
 
 /-- A linear equivalence of vector spaces induces an isomorphism of their trivial square-zero
@@ -1241,3 +1242,4 @@ end
 end Deformation
 
 end
+end Stacks

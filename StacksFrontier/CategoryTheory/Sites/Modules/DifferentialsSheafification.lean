@@ -66,7 +66,8 @@ available; `u`, `u₁`, `v₁` and `v` are free and the site is not assumed smal
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe w₀ t v v₁ u u₁
 
@@ -425,3 +426,4 @@ lemma differentialsSheafificationIso_inv_unit_d (O₁ O₂ : Cᵒᵖ ⥤ CommRin
 end Sheafification
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

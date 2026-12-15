@@ -32,13 +32,14 @@ second assertion of [Stacks, Remark 0FME].
 * [Stacks Project, Section 0FLE](https://stacks.math.columbia.edu/tag/0FLE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.Cech.Hypercohomology
@@ -46,15 +47,16 @@ open Stacks.Cech.Hypercohomology
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (p : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
 
 /-- The degree-one generator `Ω_{X/S} ⟶ ⋀¹Ω_{X/S}` is an isomorphism. -/
 theorem isIso_exteriorGenerator_relativeDifferentials :
     IsIso (Scheme.Modules.exteriorGenerator (relativeDifferentials p)) :=
-  (_root_.SheafOfModules.algebras _ (relativeDifferentials p)).isIso_exteriorGenerator
+  (SheafOfModules.algebras _ (relativeDifferentials p)).isIso_exteriorGenerator
 
 /-- **The identification `H¹(X, Ω_{X/S}) ≅ H²(X, Ω¹[-1])`**: the degree-one generator
 `Ω ⟶ ⋀¹Ω`, which is an isomorphism, followed by the identification of
@@ -110,3 +112,4 @@ theorem hypercohomologyMap_truncPlusπ_filteredFirstChernClassModule (L : X.Modu
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

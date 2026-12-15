@@ -49,13 +49,15 @@ that the two charts are open immersions from `Spec k[X]` and are jointly surject
 * [Stacks Project, Tag 0B7I](https://stacks.math.columbia.edu/tag/0B7I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -63,19 +65,19 @@ variable (k : Type u) [Field k]
 dimension of the affine line at the corresponding point, because a chart is an open
 immersion. -/
 theorem localKrullDim_projectiveLine_chart
-    (c : Spec (.of (Polynomial k)) ⟶ projectiveLine k) [IsOpenImmersion c]
-    (y : Spec (.of (Polynomial k))) :
-    localKrullDim (projectiveLine k) (c.base y) =
-      localKrullDim (Spec (.of (Polynomial k))) y := by
-  rw [← topologicalKrullDimAt_eq_localKrullDim, ← topologicalKrullDimAt_eq_localKrullDim]
-  exact c.isOpenEmbedding.topologicalKrullDimAt_eq y
+    (c : AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ projectiveLine k) [AlgebraicGeometry.IsOpenImmersion c]
+    (y : AlgebraicGeometry.Spec (.of (Polynomial k))) :
+    TopologicalSpace.localKrullDim (projectiveLine k) (c.base y) =
+      TopologicalSpace.localKrullDim (AlgebraicGeometry.Spec (.of (Polynomial k))) y := by
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, ← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
+  exact (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq c.isOpenEmbedding y)
 
 /-- **The projective line over a field has Krull dimension one.** Both bounds come from the
 description of the Krull dimension as the supremum of the local Krull dimensions: every point
 lies in a chart, and on a chart the local dimensions are those of the affine line. -/
 theorem topologicalKrullDim_projectiveLine : topologicalKrullDim (projectiveLine k) = 1 := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim, ← topologicalKrullDim_spec_polynomial k,
-    topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim, ← topologicalKrullDim_spec_polynomial k,
+    TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine le_antisymm (iSup_le fun x ↦ ?_) (iSup_le fun y ↦ ?_)
   · obtain ⟨⟨i⟩, y, rfl⟩ := (projectiveLineGluingData k).ι_jointly_surjective x
     cases i <;> exact (localKrullDim_projectiveLine_chart k _ y).trans_le (le_iSup _ y)
@@ -84,25 +86,26 @@ theorem topologicalKrullDim_projectiveLine : topologicalKrullDim (projectiveLine
 
 /-- The projective line over a field is locally Noetherian, being of finite type over a
 field. -/
-instance projectiveLine_isLocallyNoetherian : IsLocallyNoetherian (projectiveLine k) :=
-  LocallyOfFiniteType.isLocallyNoetherian (projectiveLine k ↘ Spec (.of k))
+instance projectiveLine_isLocallyNoetherian : AlgebraicGeometry.IsLocallyNoetherian (projectiveLine k) :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
 
 /-- The first chart of the projective line over a field is dominant, since it is dense. -/
-instance projectiveLineXChart_isDominant : IsDominant (projectiveLineXChart k) :=
+instance projectiveLineXChart_isDominant : AlgebraicGeometry.IsDominant (projectiveLineXChart k) :=
   ⟨denseRange_projectiveLineXChart k⟩
 
 /-- The projective line over a field is a variety over that field. -/
-instance projectiveLine_isVariety : IsVariety k (projectiveLine k ↘ Spec (.of k)) where
+instance projectiveLine_isVariety : IsVariety k (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) where
 
 /-- **The projective line over a field is a curve**: a variety of Krull dimension one. -/
-instance projectiveLine_isCurve : IsCurve k (projectiveLine k ↘ Spec (.of k)) where
+instance projectiveLine_isCurve : IsCurve k (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) where
   topologicalKrullDim_eq_one := topologicalKrullDim_projectiveLine k
 
 /-- **The projective line over a field is a proper variety.** This is the hypothesis a target
 of a rational map from a normal curve has to satisfy in Stacks 0BXZ. -/
 instance projectiveLine_isProperVariety :
-    IsProperVariety k (projectiveLine k ↘ Spec (.of k)) where
+    IsProperVariety k (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) where
 
 end AlgebraicGeometry
 
 end
+end Stacks

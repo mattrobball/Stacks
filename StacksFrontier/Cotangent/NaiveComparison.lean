@@ -89,13 +89,15 @@ degree `-2` needing the vanishing of `H^{-2}(cone(d))`, which
 * [Stacks Project, Tag 08QF](https://stacks.math.columbia.edu/tag/08QF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -129,9 +131,10 @@ noncomputable def cotangentComplexHomologyZeroIsoNaive :
 end CommAlgCat
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-  (P : Extension.{v} R S)
+  (P : Algebra.Extension.{v} R S)
 
 /-- **Stacks Project, Tag 08R9 (the source of the displayed map).**
 
@@ -187,3 +190,4 @@ public theorem isZero_naiveComplex_X (n : ℤ) (hn : n ≠ -1) (hn' : n ≠ 0) :
 end Algebra.Extension
 
 end
+end Stacks

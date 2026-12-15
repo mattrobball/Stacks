@@ -31,17 +31,19 @@ the twists along the morphisms of relations.
   and `…_relativeMapSpaceι`: the charts of `r_ψ` and `ι` over the atlas of `U(ψ)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 /-! ### The atlas of the presentation of `U(ψ)` over the charts of `P` and `Q` -/
 
 namespace AlgebraicGeometry.Space.RelativeProjHomPoints
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {πP : P ⟶ X.obj}
   {πQ : Q ⟶ X.obj} {dP : RelativeProjPoints B S hS πP} {dQ : RelativeProjPoints B S hS πQ}
   (hψ : RelativeProjHomPoints dP dQ) (Px : Presentation B S hS X.obj X.property)
@@ -73,12 +75,13 @@ end AlgebraicGeometry.Space.RelativeProjHomPoints
 /-! ### Lemma K at the presentation of a relative Proj, at a variable family of points -/
 
 namespace AlgebraicGeometry.Space.RelativeProjPoints
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
 section ChartPullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X.obj}
   (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P)
@@ -190,21 +193,22 @@ end ChartPullback
 end AlgebraicGeometry.Space.RelativeProjPoints
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   {𝒜₁ 𝒜₂ : SheafOfModules.GradedAlgebra.{u, m, u, u + 1} (structureRingSheaf B S hS X)}
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (ψ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
@@ -342,3 +346,4 @@ theorem relativeMapPresentation_atlas_comp_relativeMapSpaceι :
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

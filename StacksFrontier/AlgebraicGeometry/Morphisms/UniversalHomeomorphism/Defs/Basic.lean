@@ -32,28 +32,31 @@ choosing a displayed fibre product.
 * [Stacks Project, Tag 04DD](https://stacks.math.columbia.edu/tag/04DD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is a universal homeomorphism if every base change is
 a homeomorphism on the underlying topological spaces. -/
 @[mk_iff, stacks 04DD, ega "IV 2.4.2" "universal homeomorphism", sga "4 VIII 1.4"]
-class UniversalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
+class UniversalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop where
   /-- Every base change of `f` is a homeomorphism on the underlying topological spaces. -/
-  universally_isHomeomorph : (topologically @IsHomeomorph).universally f
+  universally_isHomeomorph : (AlgebraicGeometry.topologically @IsHomeomorph).universally f
 
 open CategoryTheory in
 /-- Universal homeomorphisms are stable under composition. -/
-theorem universalHomeomorphism_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem universalHomeomorphism_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : UniversalHomeomorphism f) (hg : UniversalHomeomorphism g) :
     UniversalHomeomorphism (f ≫ g) := by
-  have := topologically_isStableUnderComposition (P := @IsHomeomorph)
+  have := AlgebraicGeometry.topologically_isStableUnderComposition (P := @IsHomeomorph)
     (fun _ _ hf hg => hg.comp hf)
   exact ⟨MorphismProperty.comp_mem _ f g hf.universally_isHomeomorph hg.universally_isHomeomorph⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

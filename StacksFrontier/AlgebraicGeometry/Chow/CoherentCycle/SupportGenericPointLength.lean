@@ -59,7 +59,7 @@ theorem exists_isGenericPoint_component_supp_iff_length [IsLocallyNoetherian X] 
       Module.length (X.presheaf.stalk ξ) (F.presheaf.stalk ξ) ≠ ⊤ ∧
         0 < Module.length (X.presheaf.stalk ξ) (F.presheaf.stalk ξ) := by
   have hfin : Module.Finite (X.presheaf.stalk ξ) (F.presheaf.stalk ξ) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F ξ
+    SheafOfModules.finite_stalk X.sheaf F ξ
   rw [TopologicalSpace.exists_isGenericPoint_irreducibleComponents_iff
     (SheafOfModules.isClosed_supp F) ξ, Module.length_ne_top_iff, Module.length_pos_iff]
   have hsupp : ξ ∈ SheafOfModules.supp F ↔ Nontrivial (F.presheaf.stalk ξ) :=

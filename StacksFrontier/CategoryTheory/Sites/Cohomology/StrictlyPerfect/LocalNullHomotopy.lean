@@ -85,9 +85,10 @@ suffix; the reindexing of the finite free cofan along `Equiv.ulift` in
 * [Stacks Project, Tag 08FP](https://stacks.math.columbia.edu/tag/08FP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u v w
 
@@ -671,3 +672,4 @@ end DiagonalUniverses
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

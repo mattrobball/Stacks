@@ -53,13 +53,15 @@ those of `R_T N`, on isomorphism classes, compatibly with base change along `τ 
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
@@ -127,7 +129,7 @@ variable {C D : Type*} [Category C] [Category D] {F G : C ⥤ D} (β : F ⟶ G)
 
 /-- Naturality of the inverse of a natural transformation at two objects where it is invertible,
 after an arbitrary map into the source. -/
-theorem _root_.CategoryTheory.NatTrans.comp_map_comp_inv_app {N L : C} (f : N ⟶ L)
+theorem _root_.Stacks.CategoryTheory.NatTrans.comp_map_comp_inv_app {N L : C} (f : N ⟶ L)
     (hN : IsIso (β.app N)) (hL : IsIso (β.app L)) {N' : D} (e : N' ⟶ G.obj N) :
     (e ≫ G.map f) ≫ inv (β.app L) = e ≫ inv (β.app N) ≫ F.map f := by
   rw [Category.assoc]
@@ -139,11 +141,12 @@ end NatTransInv
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance 5000] SheafOfModules.instPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Reading
 
@@ -158,11 +161,11 @@ open Opposite in
 sections over every Zariski open. -/
 theorem bijective_selfOpensStructureMap_hom_app (O : (chartScheme (idEtaleChart B S hS T)).Opens) :
     Function.Bijective ((selfOpensStructureMap B S hS T).hom.app (op O)) := by
-  have h1 : Function.Bijective ((forget₂ CommRingCat RingCat).map (Scheme.Opens.topIso O).inv) :=
+  have h1 : Function.Bijective ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Opens.topIso O).inv) :=
     ConcreteCategory.bijective_of_isIso _
   have h2 : Function.Bijective ((representedSchemeStructureSheaf B S hS T).obj.map
       ((representedSmallEtaleEquivalence B S hS T).counit.app
-        (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+        (SmallEtale.opensObj (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property O)).op) :=
     ConcreteCategory.bijective_of_isIso _
   exact h2.comp h1
@@ -208,21 +211,21 @@ def restrictToChartSchemeIdEtaleChartReadingIso
 the readings. -/
 def zariskiReadingTensorIso
     (P Q : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite) :
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)) :
     (zariskiReadingFunctor T).obj (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
         (structureSheaf B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))).obj P).obj Q) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O).obj
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O).obj
           ((zariskiReadingFunctor T).obj P)).obj ((zariskiReadingFunctor T).obj Q) := by
   refine (zariskiReadingFunctor T).mapIso
       (modulesTensorObjIso B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) P Q).symm ≪≫
     (restrictToChartSchemeIdEtaleChartReadingIso T (P ⊗ Q)).symm ≪≫
     restrictToChartSchemeIdEtaleChartTensorIso B S hS T P Q hP hQ ≪≫ ?_
   exact ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O).mapIso
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O).mapIso
       (restrictToChartSchemeIdEtaleChartReadingIso T P)).app _ ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O).obj
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O).obj
           ((zariskiReadingFunctor T).obj P)).mapIso
       (restrictToChartSchemeIdEtaleChartReadingIso T Q)
 
@@ -238,7 +241,7 @@ theorem isInvertible_zariskiReading
     (structureSheaf B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)).obj _
     ((BigFppfOver.toScheme B S hS).obj T).presheaf
     ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property (zariskiReadingFunctor T)
-    (P := fun M => M.IsQuasicoherentOnSite)
+    (P := fun M => (SheafOfModules.IsQuasicoherentOnSite M))
     (fun M hM => isQuasicoherentOnSite_of_isInvertible B S hS (yonedaSpace B S hS T) M
       ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp hM))
     (zariskiReadingUnitIso T) (fun P Q hP hQ => zariskiReadingTensorIso T P Q hP hQ) L hL
@@ -246,7 +249,7 @@ theorem isInvertible_zariskiReading
 /-- The left adjoint of the Zariski reading: the associated module of Stacks 03DU, read on the
 small étale site of the represented algebraic space. -/
 abbrev zariskiAssociatedFunctor :=
-  _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS T).functor
 
@@ -256,15 +259,15 @@ abbrev zariskiReadingAdj : zariskiAssociatedFunctor T ⊣ zariskiReadingFunctor 
 
 /-- The associated module of a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_zariskiAssociated (M : ((BigFppfOver.toScheme B S hS).obj T).Modules)
-    (hM : M.IsQuasicoherent) : ((zariskiAssociatedFunctor T).obj M).IsQuasicoherentOnSite :=
+    (hM : M.IsQuasicoherent) : (SheafOfModules.IsQuasicoherentOnSite ((zariskiAssociatedFunctor T).obj M)) :=
   (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS T _).2
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent
+    (SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent
       _ _ _ M hM)
 
 /-- The counit of the Zariski reading adjunction at a quasi-coherent module, as an isomorphism. -/
 def zariskiReadingCounitIso
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (zariskiAssociatedFunctor T).obj ((zariskiReadingFunctor T).obj N) ≅ N :=
   haveI := isIso_zariskiReadingAdjunction_counit_app T N hN
   asIso ((zariskiReadingAdj T).counit.app N)
@@ -279,7 +282,7 @@ def zariskiReadingUnitIsoApp (M : ((BigFppfOver.toScheme B S hS).obj T).Modules)
 /-- The Zariski reading reflects isomorphisms of quasi-coherent modules. -/
 def isoOfZariskiReadingIso
     {N N' : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hN' : N'.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hN' : (SheafOfModules.IsQuasicoherentOnSite N'))
     (e : (zariskiReadingFunctor T).obj N ≅ (zariskiReadingFunctor T).obj N') : N ≅ N' :=
   (zariskiReadingCounitIso T N hN).symm ≪≫ (zariskiAssociatedFunctor T).mapIso e ≪≫
     zariskiReadingCounitIso T N' hN'
@@ -305,17 +308,17 @@ theorem isInvertibleModule_zariskiAssociated (L : ((BigFppfOver.toScheme B S hS)
   have hM' := isQuasicoherentOnSite_zariskiAssociated T M hMq
   refine (Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit _).2
     ⟨(zariskiAssociatedFunctor T).obj M,
-      ⟨isoOfZariskiReadingIso T ?_ (SheafOfModules.isQuasicoherentOnSite_unit _) ?_⟩⟩
+      ⟨isoOfZariskiReadingIso T ?_ (Root.SheafOfModules.isQuasicoherentOnSite_unit _) ?_⟩⟩
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
       (modulesTensorObjIso B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) _ _)
       (@isQuasicoherentOnSite_tensorObj B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)
         _ _ hL' hM')
   · refine zariskiReadingTensorIso T _ _ hL' hM' ≪≫ ?_ ≪≫ (zariskiReadingUnitIso T).symm
     exact ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O).mapIso
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O).mapIso
       (zariskiReadingUnitIsoApp T L hLq).symm).app _ ≪≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O).obj L).mapIso
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O).obj L).mapIso
       (zariskiReadingUnitIsoApp T M hMq).symm ≪≫ e
 
 variable {T} in
@@ -323,7 +326,7 @@ variable {T} in
 module on the represented algebraic space read on the Zariski site of the scheme. -/
 def zariskiReadingInvertibleQuotient
     {N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (Q : InvertibleQuotient (yonedaSpace B S hS T) N) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (Q : InvertibleQuotient (yonedaSpace B S hS T) N) :
     Stacks.Divisors.InvertibleQuotient ((BigFppfOver.toScheme B S hS).obj T)
       ((zariskiReadingFunctor T).obj N) where
   L := (zariskiReadingFunctor T).obj Q.L
@@ -336,14 +339,14 @@ variable {T}
 
 /-- The invertible module of an invertible quotient is quasi-coherent. -/
 private theorem isQuasicoherentOnSite_invertibleQuotient_L {N}
-    (Q : InvertibleQuotient (yonedaSpace B S hS T) N) : Q.L.IsQuasicoherentOnSite :=
+    (Q : InvertibleQuotient (yonedaSpace B S hS T) N) : (SheafOfModules.IsQuasicoherentOnSite Q.L) :=
   isQuasicoherentOnSite_of_isInvertibleModule _ Q.L Q.invertible
 
 /-- Two invertible quotients of a quasi-coherent module are equivalent exactly when their Zariski
 readings are. -/
 theorem zariskiReadingInvertibleQuotient_isEquivalent_iff
     {N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (Q R : InvertibleQuotient (yonedaSpace B S hS T) N) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (Q R : InvertibleQuotient (yonedaSpace B S hS T) N) :
     (zariskiReadingInvertibleQuotient hN Q).IsEquivalent (zariskiReadingInvertibleQuotient hN R) ↔
       Q.IsEquivalent R := by
   have hQ := isQuasicoherentOnSite_invertibleQuotient_L Q
@@ -351,7 +354,7 @@ theorem zariskiReadingInvertibleQuotient_isEquivalent_iff
   constructor
   · rintro ⟨α, hα⟩
     exact ⟨isoOfZariskiReadingIso T hQ hR α,
-      Adjunction.comp_inv_counit_comp_map_comp_counit (zariskiReadingAdj T)
+      CategoryTheory.Adjunction.comp_inv_counit_comp_map_comp_counit (zariskiReadingAdj T)
         (isIso_zariskiReadingAdjunction_counit_app T N hN)
         (isIso_zariskiReadingAdjunction_counit_app T Q.L hQ)
         (isIso_zariskiReadingAdjunction_counit_app T R.L hR) Q.q R.q α hα⟩
@@ -364,7 +367,7 @@ theorem zariskiReadingInvertibleQuotient_isEquivalent_iff
 quotient of the Zariski reading. -/
 def associatedInvertibleQuotient
     {N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (Q : Stacks.Divisors.InvertibleQuotient ((BigFppfOver.toScheme B S hS).obj T)
       ((zariskiReadingFunctor T).obj N)) :
     InvertibleQuotient (yonedaSpace B S hS T) N where
@@ -381,13 +384,13 @@ def associatedInvertibleQuotient
 /-- The Zariski reading of the associated invertible quotient is the given one. -/
 theorem isEquivalent_zariskiReadingInvertibleQuotient_associated
     {N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (Q : Stacks.Divisors.InvertibleQuotient ((BigFppfOver.toScheme B S hS).obj T)
       ((zariskiReadingFunctor T).obj N)) :
     Q.IsEquivalent (zariskiReadingInvertibleQuotient hN (associatedInvertibleQuotient hN Q)) :=
   ⟨zariskiReadingUnitIsoApp T Q.L
       (@Stacks.Divisors.isQuasicoherent_of_isInvertible _ Q.L Q.invertible),
-    Adjunction.comp_unit_eq_map_inv_counit_comp (zariskiReadingAdj T)
+    CategoryTheory.Adjunction.comp_unit_eq_map_inv_counit_comp (zariskiReadingAdj T)
       (isIso_zariskiReadingAdjunction_counit_app T N hN) Q.q⟩
 
 variable (T) in
@@ -395,7 +398,7 @@ variable (T) in
 invertible quotients of its Zariski reading**, on isomorphism classes. -/
 def invertibleQuotientClassZariskiEquiv
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     InvertibleQuotientClass (yonedaSpace B S hS T) N ≃
       Stacks.Divisors.InvertibleQuotientClass ((BigFppfOver.toScheme B S hS).obj T)
         ((zariskiReadingFunctor T).obj N) :=
@@ -415,7 +418,7 @@ quotient `Q` to the class of its Zariski reading `zariskiReadingInvertibleQuotie
 @[simp]
 theorem invertibleQuotientClassZariskiEquiv_mk
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) (Q : InvertibleQuotient (yonedaSpace B S hS T) N) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (Q : InvertibleQuotient (yonedaSpace B S hS T) N) :
     invertibleQuotientClassZariskiEquiv T N hN (Quotient.mk _ Q) =
       Quotient.mk (Stacks.Divisors.invertibleQuotientSetoid _ _)
         (zariskiReadingInvertibleQuotient hN Q) :=
@@ -434,9 +437,9 @@ objects, `τ^*(R_T M) ⟶ R_{T'}(φ^* M)` for `φ` the morphism of represented a
 transpose of the Zariski reading of the unit of `φ^* ⊣ φ_*` followed by the identification
 `R_T ∘ φ_* ≅ τ_* ∘ R_{T'}` of sections over Zariski opens. -/
 def zariskiReadingPullbackHom :
-    zariskiReadingFunctor T ⋙ Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ) ⟶
+    zariskiReadingFunctor T ⋙ AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ) ⟶
       modulePullback B S hS (representedSpaceMap B S hS τ) ⋙ zariskiReadingFunctor T' :=
-  Adjunction.transposeComparisonNatTrans (etaleModuleAdjunction (representedSpaceMap B S hS τ))
+  CategoryTheory.Adjunction.transposeComparisonNatTrans (etaleModuleAdjunction (representedSpaceMap B S hS τ))
     (Stacks.RingedSpace.pullbackAdjunction (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ)))
     (zariskiDirectImageNatTrans τ)
 
@@ -445,7 +448,7 @@ identification of sections of a direct image. -/
 theorem zariskiReadingPullbackHom_app
     (M : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
     (zariskiReadingPullbackHom τ).app M =
-      Adjunction.transposeComparison (etaleModuleAdjunction (representedSpaceMap B S hS τ))
+      CategoryTheory.Adjunction.transposeComparison (etaleModuleAdjunction (representedSpaceMap B S hS τ))
         (Stacks.RingedSpace.pullbackAdjunction
           (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ)))
         (zariskiDirectImageNatTrans τ) M :=
@@ -454,8 +457,8 @@ theorem zariskiReadingPullbackHom_app
 /-- **The base-change map of the Zariski reading is invertible at a quasi-coherent module.** -/
 theorem isIso_zariskiReadingPullbackHom_app
     (M : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hM : M.IsQuasicoherentOnSite) : IsIso ((zariskiReadingPullbackHom τ).app M) :=
-  Adjunction.isIso_transposeComparison_of_isIso _ _ _ (zariskiReadingAdjunction T)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) : IsIso ((zariskiReadingPullbackHom τ).app M) :=
+  CategoryTheory.Adjunction.isIso_transposeComparison_of_isIso _ _ _ (zariskiReadingAdjunction T)
     (zariskiReadingAdjunction T') (isIso_zariskiDirectImageNatTrans τ) M
     (isIso_zariskiReadingAdjunction_counit_app T M hM)
     (isIso_zariskiReadingAdjunction_unit_app T'
@@ -468,8 +471,8 @@ theorem isIso_zariskiReadingPullbackHom_app
 /-- The base-change isomorphism of the Zariski reading at a quasi-coherent module. -/
 def zariskiReadingPullbackIso
     (M : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hM : M.IsQuasicoherentOnSite) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).obj
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).obj
         ((zariskiReadingFunctor T).obj M) ≅
       (zariskiReadingFunctor T').obj
         ((modulePullback B S hS (representedSpaceMap B S hS τ)).obj M) :=
@@ -480,9 +483,9 @@ quotient back along `φ` and reading it on `T'` is reading it on `T` and pulling
 through the base-change isomorphism of the Zariski reading. -/
 theorem invertibleQuotientClassZariskiEquiv_baseChange
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (N' : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T'))
-    (hN' : N'.IsQuasicoherentOnSite)
+    (hN' : (SheafOfModules.IsQuasicoherentOnSite N'))
     (eN : N' ≅ (modulePullback B S hS (representedSpaceMap B S hS τ)).obj N)
     (c : InvertibleQuotientClass (yonedaSpace B S hS T) N) :
     invertibleQuotientClassZariskiEquiv T' N' hN'
@@ -499,7 +502,7 @@ theorem invertibleQuotientClassZariskiEquiv_baseChange
         (isIso_zariskiReadingPullbackHom_app τ Q.L hQL))
         ((zariskiReadingFunctor T').map_comp eN.hom
           ((modulePullback B S hS (representedSpaceMap B S hS τ)).map Q.q))).trans
-      (NatTrans.comp_map_comp_inv_app (zariskiReadingPullbackHom τ) Q.q
+      (CategoryTheory.NatTrans.comp_map_comp_inv_app (zariskiReadingPullbackHom τ) Q.q
         (isIso_zariskiReadingPullbackHom_app τ N hN) (isIso_zariskiReadingPullbackHom_app τ Q.L hQL)
         ((zariskiReadingFunctor T').map eN.hom))⟩
 
@@ -508,3 +511,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

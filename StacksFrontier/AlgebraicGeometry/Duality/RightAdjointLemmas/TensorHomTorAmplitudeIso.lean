@@ -209,12 +209,12 @@ cohomology of `E ⊗^L F[0]` below `a` taken for
 `derTensor_tensor_eq_derivedTensorProductFunctor` at the level of the predicate. -/
 theorem hasTorAmplitudeGE_iff_derivedTensorProductFunctor
     (X : AlgebraicGeometry.RingedSpace.{u, u})
-    (E : DerivedCategory (_root_.StrictlyPerfect.OXMod.{u} X)) (a : ℤ) :
+    (E : DerivedCategory (StrictlyPerfect.OXMod.{u} X)) (a : ℤ) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitudeGE X E a ↔
-      ∀ (F : _root_.StrictlyPerfect.OXMod.{u} X) (i : ℤ), i < a →
-        IsZero ((DerivedCategory.homologyFunctor (_root_.StrictlyPerfect.OXMod.{u} X) i).obj
+      ∀ (F : StrictlyPerfect.OXMod.{u} X) (i : ℤ), i < a →
+        IsZero ((DerivedCategory.homologyFunctor (StrictlyPerfect.OXMod.{u} X) i).obj
           (((derivedTensorProductFunctor X.sheaf).obj E).obj
-            ((DerivedCategory.singleFunctor (_root_.StrictlyPerfect.OXMod.{u} X) 0).obj F))) :=
+            ((DerivedCategory.singleFunctor (StrictlyPerfect.OXMod.{u} X) 0).obj F))) :=
   Iff.rfl
 
 /-- **The assertion of [Stacks, Tag 0E2N].** For a pseudo-coherent closed immersion of schemes

@@ -176,8 +176,8 @@ public theorem completionProjection_comp_completionFunctorObjCongr {X : Scheme.{
 
 /-- The inverse of `Stacks.Coherent.completionPullbackIso` followed by the isomorphism itself is
 the identity, read at the level `n`. -/
-public theorem completionPullbackIso_inv_hom_id_app {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] (f : X ⟶ Y) (K : Y.IdealSheafData)
+public theorem completionPullbackIso_inv_hom_id_app {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (K : Y.IdealSheafData)
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) (n : ℕᵒᵖ) :
     ((ObjectProperty.ι _).mapIso (completionPullbackIso f K G).symm).hom.app n ≫
         (completionPullbackIso f K G).hom.hom.app n = 𝟙 _ := by
@@ -192,7 +192,7 @@ This is the normalization
 by the reading `Stacks.Algebraization.completionProjection_comp_eqToHom` of the projection of
 `𝒢` as its quotient projection, pulled back along `f`. -/
 public theorem completionProjection_comp_completionPullbackIso_hom_app_comp {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) (K : Y.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (K : Y.IdealSheafData)
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) (n : ℕ) :
     completionProjection X (K.comap f) ((pullbackCoherentModules f).obj G) n ≫
         ((completionPullbackIso f K G).hom.hom.app (op n) ≫
@@ -210,7 +210,7 @@ public theorem completionProjection_comp_completionPullbackIso_hom_app_comp {X Y
 
 /-- **The level `n` of Stacks 0887 is the identification of the levels.** -/
 public theorem completionPullbackIso_inv_app_comp
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) (K : Y.IdealSheafData)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (K : Y.IdealSheafData)
     {I : X.IdealSheafData} (h : K.comap f = I)
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) (n : ℕ) :
     ((ObjectProperty.ι _).mapIso (completionPullbackIso f K G).symm ≪≫

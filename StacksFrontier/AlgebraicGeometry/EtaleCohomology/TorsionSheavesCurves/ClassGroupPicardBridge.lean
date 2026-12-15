@@ -50,7 +50,7 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGrou
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k))
-  [IsCurve k q] [Smooth q] [IsProper q]
+  [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q]
 
 /-- **(A) of Case I of Tag 0A5B**: on a smooth proper curve over an algebraically closed field,
 the difference of the classes of two closed points is divisible by every `ℓ ∈ k^*` in the class
@@ -61,15 +61,15 @@ theorem exists_nsmul_eq_sub_curveClassGroup_single {ℓ : ℕ} (hℓ : IsUnit (�
     ∃ b : curveClassGroup q,
       (QuotientAddGroup.mk (Finsupp.single x (1 : ℤ)) : curveClassGroup q) -
         QuotientAddGroup.mk (Finsupp.single y (1 : ℤ)) = ℓ • b := by
-  have hdim : topologicalKrullDim Y ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (k := k) (f := q)).le
+  have hdim : topologicalKrullDim Y ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := q)).le
   set e := curveClassGroupAddEquivSchemePicard q
   set c : curveClassGroup q :=
     (QuotientAddGroup.mk (Finsupp.single x (1 : ℤ)) : curveClassGroup q) -
       QuotientAddGroup.mk (Finsupp.single y (1 : ℤ))
-  have hc : e c ∈ picardDegreeZero k q hdim := by
-    simp only [c, e, mem_picardDegreeZero_iff, map_sub,
+  have hc : e c ∈ AlgebraicGeometry.picardDegreeZero k q hdim := by
+    simp only [c, e, AlgebraicGeometry.mem_picardDegreeZero_iff, map_sub,
       picardDegree_curveClassGroupAddEquivSchemePicard_single q hdim, sub_self]
-  obtain ⟨w, hw⟩ := exists_nsmul_eq_of_mem_picardDegreeZero q hdim hℓ ⟨e c, hc⟩
+  obtain ⟨w, hw⟩ := AlgebraicGeometry.exists_nsmul_eq_of_mem_picardDegreeZero q hdim hℓ ⟨e c, hc⟩
   refine ⟨e.symm w.val, e.injective ?_⟩
   rw [map_nsmul, AddEquiv.apply_symm_apply]
   exact (congrArg Subtype.val hw).symm
@@ -79,7 +79,7 @@ the `ℓ`-torsion of the class group is finite for `ℓ ∈ k^*` (Tag 03RP throu
 theorem finite_nsmul_torsion_curveClassGroup {ℓ : ℕ} (hℓ : IsUnit (ℓ : k)) :
     Finite {c : curveClassGroup q // ℓ • c = 0} :=
   finite_nsmul_torsion_of_addEquiv (curveClassGroupAddEquivSchemePicard q)
-    (finite_schemePicard_torsion q hℓ)
+    (AlgebraicGeometry.finite_schemePicard_torsion q hℓ)
 
 end Curve
 
@@ -100,7 +100,7 @@ registered. -/
 theorem curveStatementsConstantOnSmoothCurves_of_scalarExtension
     {ℓ : ℕ} (hℓk : IsUnit (ℓ : k)) (E : AddCommGrpCat.{u + 1})
     (hE : Nonempty (E ≃+ ZMod ℓ))
-    (h6 : ∀ (C : Scheme.{u}) (g : C ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    (h6 : ∀ (C : Scheme.{u}) (g : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
         (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
         [HasExt.{u + 1} (Sheaf C.smallEtaleTopology AddCommGrpCat.{u + 1})]
         [HasExt.{u + 1} (Sheaf (scalarExtension k k' g).smallEtaleTopology
@@ -121,7 +121,7 @@ section ScalarExtension
 attribute [local instance] isCurve_scalarExtension smooth_scalarExtension
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k']
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k']
 
 /-- **The class of the closed point over `x` is the pullback of the class of `x`**: under
 `Cl ≅ Pic` on `X` and on `X_{k'}`, pullback of line bundles along `X_{k'} ⟶ X` sends the class of
@@ -130,13 +130,13 @@ theorem curveClassGroupAddEquivSchemePicard_scalarExtensionClosedPoint (x : clos
     curveClassGroupAddEquivSchemePicard (scalarExtensionSnd k k' g)
         (QuotientAddGroup.mk (Finsupp.single (scalarExtensionClosedPoint g k' x) (1 : ℤ)) :
           curveClassGroup (scalarExtensionSnd k k' g)) =
-      schemePicardPullbackHom (scalarExtensionFst k k' g)
+      AlgebraicGeometry.schemePicardPullbackHom (scalarExtensionFst k k' g)
         (curveClassGroupAddEquivSchemePicard g
           (QuotientAddGroup.mk (Finsupp.single x 1) : curveClassGroup g)) := by
   have := isEffectiveCartierDivisor_closedPoint g x
   rw [curveClassGroupAddEquivSchemePicard_single, curveClassGroupAddEquivSchemePicard_single,
     ← picardModelAddEquiv_schemePullbackClass_closedPoint g k' x,
-    ← schemePicardPullbackHom_picardModelAddEquiv, AddEquiv.apply_symm_apply]
+    ← AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv, AddEquiv.apply_symm_apply]
 
 /-- **A class group map sending point classes to point classes is pullback of line bundles**:
 if `φ : Cl(X) → Cl(X_{k'})` sends the class of every closed point `x` to the class of the closed
@@ -147,12 +147,12 @@ theorem curveClassGroupAddEquivSchemePicard_map_of_map_single_eq
       QuotientAddGroup.mk (Finsupp.single (scalarExtensionClosedPoint g k' x) (1 : ℤ)))
     (c : curveClassGroup g) :
     curveClassGroupAddEquivSchemePicard (scalarExtensionSnd k k' g) (φ c) =
-      schemePicardPullbackHom (scalarExtensionFst k k' g)
+      AlgebraicGeometry.schemePicardPullbackHom (scalarExtensionFst k k' g)
         (curveClassGroupAddEquivSchemePicard g c) := by
   have := isLocallyNoetherian_of_isCurve g
   have := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
   have h : ((curveClassGroupAddEquivSchemePicard (scalarExtensionSnd k k' g)).toAddMonoidHom.comp
-      φ) = (schemePicardPullbackHom (scalarExtensionFst k k' g)).comp
+      φ) = (AlgebraicGeometry.schemePicardPullbackHom (scalarExtensionFst k k' g)).comp
         (curveClassGroupAddEquivSchemePicard g).toAddMonoidHom := by
     refine AddMonoidHom.eq_of_eqOn_dense (closure_range_closedPointClassGroup_single X) ?_
     rintro _ ⟨x, rfl⟩
@@ -166,17 +166,17 @@ omit [Smooth g] in
 constants: the curve is geometrically integral (Tag 0BUG (8)). -/
 theorem isIso_globalSections_of_isCurve_of_isProper [IsProper g] :
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) := by
-  have : GeometricallyIrreducible g :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
-  have : GeometricallyReduced g := geometricallyReduced_of_isReduced g
-  have : GeometricallyIntegral g :=
+  have : AlgebraicGeometry.GeometricallyIrreducible g :=
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
+  have : AlgebraicGeometry.GeometricallyReduced g := AlgebraicGeometry.geometricallyReduced_of_isReduced g
+  have : AlgebraicGeometry.GeometricallyIntegral g :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible g
-  exact isIso_globalSections_of_geometricallyIntegral k g
+  exact AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k g
 
 /-- **Pullback of line bundles to `X_{k'}` is injective** on a smooth proper curve over an
 algebraically closed field (Tag 0CDT from Tag 0CC5, `H⁰(X, 𝒪_X) = k`). -/
 theorem injective_schemePicardPullbackHom_scalarExtensionFst [IsProper g] :
-    Function.Injective (schemePicardPullbackHom (scalarExtensionFst k k' g)) := by
+    Function.Injective (AlgebraicGeometry.schemePicardPullbackHom (scalarExtensionFst k k' g)) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated g
   have hinj := Stacks.Picard.injective_schemePullbackClass_of_globalSectionsIso
@@ -184,7 +184,7 @@ theorem injective_schemePicardPullbackHom_scalarExtensionFst [IsProper g] :
   intro a b hab
   have h := congrArg (Stacks.GluePicard.picardModelAddEquiv
     (scalarExtension k k' g).toRingedSpace).symm hab
-  simp only [schemePicardPullbackHom, AddMonoidHom.coe_comp, Function.comp_apply,
+  simp only [AlgebraicGeometry.schemePicardPullbackHom, AddMonoidHom.coe_comp, Function.comp_apply,
     AddEquiv.coe_toAddMonoidHom, AddEquiv.symm_apply_apply] at h
   exact (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm.injective (hinj h)
 
@@ -214,11 +214,11 @@ theorem bijective_torsion_of_map_single_eq [IsProper g] {ℓ : ℕ} (hℓ : IsUn
         {c' : curveClassGroup (scalarExtensionSnd k k' g) // ℓ • c' = 0})) := by
   set e := curveClassGroupAddEquivSchemePicard g
   set e' := curveClassGroupAddEquivSchemePicard (scalarExtensionSnd k k' g)
-  have hb := bijective_schemePicardPullbackHom_torsion g k' hℓ
+  have hb := AlgebraicGeometry.bijective_schemePicardPullbackHom_torsion g k' hℓ
   refine ⟨fun a b hab => ?_, fun c' => ?_⟩
   · exact Subtype.ext (injective_of_map_single_eq g k' φ hφ (congrArg Subtype.val hab))
   · obtain ⟨⟨z, hz⟩, hzc⟩ := hb.2 ⟨e' c'.val, by rw [← map_nsmul, c'.property, map_zero]⟩
-    have hzc' : schemePicardPullbackHom (scalarExtensionFst k k' g) z = e' c'.val :=
+    have hzc' : AlgebraicGeometry.schemePicardPullbackHom (scalarExtensionFst k k' g) z = e' c'.val :=
       congrArg Subtype.val hzc
     refine ⟨⟨e.symm z, by rw [← map_nsmul, hz, map_zero]⟩, Subtype.ext (e'.injective ?_)⟩
     change e' (φ (e.symm z)) = e' c'.val

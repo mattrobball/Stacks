@@ -82,15 +82,15 @@ universe v v' u u'
 namespace CategoryTheory.DeltaFunctor
 
 variable {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
-  (E : DeltaFunctor A B) (P : ObjectProperty B) [P.IsWeakSerreClass] {S : ShortComplex A}
+  (E : Stacks.CategoryTheory.DeltaFunctor A B) (P : ObjectProperty B) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {S : ShortComplex A}
 
 /-- Two out of three, the third term: if every `Eⁿ(X₁)` and every `Eⁿ(X₂)` lies in the weak
 Serre subcategory `P`, then so does every `Eⁿ(X₃)`: it is the middle term of the exact
 `Eⁿ(X₁) ⟶ Eⁿ(X₂) ⟶ Eⁿ(X₃) ⟶ Eⁿ⁺¹(X₁) ⟶ Eⁿ⁺¹(X₂)`. -/
-theorem prop_obj_X₃ (hS : S.ShortExact)
+theorem _root_.Stacks.CategoryTheory.DeltaFunctor.prop_obj_X₃ (hS : S.ShortExact)
     (h₁ : ∀ n : ℕ, P ((E.functor n).obj S.X₁)) (h₂ : ∀ n : ℕ, P ((E.functor n).obj S.X₂))
     (n : ℕ) : P ((E.functor n).obj S.X₃) :=
-  ObjectProperty.prop_mid_of_exact₄ P.prop_obj₂_of_exact
+  Stacks.CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact P)
     (f₀ := (E.functor n).map S.f) (f₁ := (E.functor n).map S.g) (f₂ := E.δ hS n)
     (f₃ := (E.functor (n + 1)).map S.f)
     (E.map_f_comp_map_g n) (E.map_g_δ hS n) (E.δ_map_f hS n)
@@ -99,7 +99,7 @@ theorem prop_obj_X₃ (hS : S.ShortExact)
 
 /-- Two out of three, the first term: if every `Eⁿ(X₂)` and every `Eⁿ(X₃)` lies in the weak
 Serre subcategory `P`, then so does every `Eⁿ(X₁)`. -/
-theorem prop_obj_X₁ (hS : S.ShortExact)
+theorem _root_.Stacks.CategoryTheory.DeltaFunctor.prop_obj_X₁ (hS : S.ShortExact)
     (h₂ : ∀ n : ℕ, P ((E.functor n).obj S.X₂)) (h₃ : ∀ n : ℕ, P ((E.functor n).obj S.X₃))
     (n : ℕ) : P ((E.functor n).obj S.X₁) := by
   cases n with
@@ -110,7 +110,7 @@ theorem prop_obj_X₁ (hS : S.ShortExact)
         (E.exact_map hS 0).fIsKernel)
       (P.prop_kernel _ (h₂ 0) (h₃ 0))
   | succ m =>
-    exact ObjectProperty.prop_mid_of_exact₄ P.prop_obj₂_of_exact
+    exact Stacks.CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact P)
       (f₀ := (E.functor m).map S.g) (f₁ := E.δ hS m) (f₂ := (E.functor (m + 1)).map S.f)
       (f₃ := (E.functor (m + 1)).map S.g)
       (E.map_g_δ hS m) (E.δ_map_f hS m) (E.map_f_comp_map_g (m + 1))
@@ -119,7 +119,7 @@ theorem prop_obj_X₁ (hS : S.ShortExact)
 
 /-- Two out of three, the middle term: if every `Eⁿ(X₁)` and every `Eⁿ(X₃)` lies in the weak
 Serre subcategory `P`, then so does every `Eⁿ(X₂)`. -/
-theorem prop_obj_X₂ (hS : S.ShortExact)
+theorem _root_.Stacks.CategoryTheory.DeltaFunctor.prop_obj_X₂ (hS : S.ShortExact)
     (h₁ : ∀ n : ℕ, P ((E.functor n).obj S.X₁)) (h₃ : ∀ n : ℕ, P ((E.functor n).obj S.X₃))
     (n : ℕ) : P ((E.functor n).obj S.X₂) := by
   cases n with
@@ -127,14 +127,14 @@ theorem prop_obj_X₂ (hS : S.ShortExact)
     have hm : Mono ((E.functor 0).map S.f) := E.mono_map_f hS
     have hm' : Mono (ShortComplex.mk (0 : (0 : B) ⟶ (E.functor 0).obj S.X₁)
       ((E.functor 0).map S.f) zero_comp).g := hm
-    exact ObjectProperty.prop_mid_of_exact₄ P.prop_obj₂_of_exact
+    exact Stacks.CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact P)
       (f₀ := (0 : (0 : B) ⟶ (E.functor 0).obj S.X₁)) (f₁ := (E.functor 0).map S.f)
       (f₂ := (E.functor 0).map S.g) (f₃ := E.δ hS 0)
       zero_comp (E.map_f_comp_map_g 0) (E.map_g_δ hS 0)
       ((ShortComplex.exact_iff_mono _ rfl).2 hm') (E.exact_map hS 0) (E.exact_δ₁ hS 0)
       P.prop_zero (h₁ 0) (h₃ 0) (h₁ 1)
   | succ m =>
-    exact ObjectProperty.prop_mid_of_exact₄ P.prop_obj₂_of_exact
+    exact Stacks.CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact P)
       (f₀ := E.δ hS m) (f₁ := (E.functor (m + 1)).map S.f) (f₂ := (E.functor (m + 1)).map S.g)
       (f₃ := E.δ hS (m + 1))
       (E.δ_map_f hS m) (E.map_f_comp_map_g (m + 1)) (E.map_g_δ hS (m + 1))
@@ -143,7 +143,7 @@ theorem prop_obj_X₂ (hS : S.ShortExact)
 
 /-- The two-out-of-three property of a weak Serre subcategory along a `δ`-functor: all three
 implications together. -/
-theorem prop_obj_twoOutOfThree (hS : S.ShortExact) :
+theorem _root_.Stacks.CategoryTheory.DeltaFunctor.prop_obj_twoOutOfThree (hS : S.ShortExact) :
     (((∀ n : ℕ, P ((E.functor n).obj S.X₁)) ∧ ∀ n : ℕ, P ((E.functor n).obj S.X₂)) →
         ∀ n : ℕ, P ((E.functor n).obj S.X₃)) ∧
       (((∀ n : ℕ, P ((E.functor n).obj S.X₁)) ∧ ∀ n : ℕ, P ((E.functor n).obj S.X₃)) →
@@ -162,9 +162,9 @@ attribute [local instance] HasDerivedCategory.standard
 /-- Coherent modules form a weak Serre subcategory of `X.Modules`. -/
 @[sga "6 IV 2.4" "special case"]
 instance isWeakSerreClass_isCoherent (X : AlgebraicGeometry.Scheme.{u}) :
-    ObjectProperty.IsWeakSerreClass
-      (fun M : X.Modules => _root_.SheafOfModules.IsCoherent M) :=
-  _root_.SheafOfModules.coherentModules_isWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
+      (fun M : X.Modules => Root.SheafOfModules.IsCoherent M) :=
+  Root.SheafOfModules.coherentModules_isWeakSerreClass
 
 /-- The long exact sequence of the higher direct images along `f`, as the cohomological
 `δ`-functor of [Stacks, Tag 010Q]. There is no hypothesis on `f`. -/
@@ -178,60 +178,60 @@ variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {T : ShortComplex X.
 /-- Write `𝒫(ℱ)` for "`R ᵖ f_* ℱ` is coherent for every `p`". For a short exact sequence
 `0 ⟶ ℱ₁ ⟶ ℱ₂ ⟶ ℱ₃ ⟶ 0` of modules on `X`, `𝒫(ℱ₁)` and `𝒫(ℱ₂)` give `𝒫(ℱ₃)`. -/
 theorem forall_isCoherent_rightDerived_X₃ (hT : T.ShortExact)
-    (h₁ : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    (h₁ : ∀ n : ℕ, Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₁))
-    (h₂ : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    (h₂ : ∀ n : ℕ, Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₂))
-    (n : ℕ) : _root_.SheafOfModules.IsCoherent
+    (n : ℕ) : Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₃) :=
   (pushforwardDeltaFunctor f).prop_obj_X₃
-    (fun M : Y.Modules => _root_.SheafOfModules.IsCoherent M) hT h₁ h₂ n
+    (fun M : Y.Modules => Root.SheafOfModules.IsCoherent M) hT h₁ h₂ n
 
 /-- With `𝒫` as in `forall_isCoherent_rightDerived_X₃`, `𝒫(ℱ₂)` and `𝒫(ℱ₃)` give `𝒫(ℱ₁)`. -/
 theorem forall_isCoherent_rightDerived_X₁ (hT : T.ShortExact)
-    (h₂ : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    (h₂ : ∀ n : ℕ, Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₂))
-    (h₃ : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    (h₃ : ∀ n : ℕ, Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₃))
-    (n : ℕ) : _root_.SheafOfModules.IsCoherent
+    (n : ℕ) : Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₁) :=
   (pushforwardDeltaFunctor f).prop_obj_X₁
-    (fun M : Y.Modules => _root_.SheafOfModules.IsCoherent M) hT h₂ h₃ n
+    (fun M : Y.Modules => Root.SheafOfModules.IsCoherent M) hT h₂ h₃ n
 
 /-- With `𝒫` as in `forall_isCoherent_rightDerived_X₃`, `𝒫(ℱ₁)` and `𝒫(ℱ₃)` give `𝒫(ℱ₂)`. -/
 theorem forall_isCoherent_rightDerived_X₂ (hT : T.ShortExact)
-    (h₁ : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    (h₁ : ∀ n : ℕ, Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₁))
-    (h₃ : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    (h₃ : ∀ n : ℕ, Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₃))
-    (n : ℕ) : _root_.SheafOfModules.IsCoherent
+    (n : ℕ) : Root.SheafOfModules.IsCoherent
       (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₂) :=
   (pushforwardDeltaFunctor f).prop_obj_X₂
-    (fun M : Y.Modules => _root_.SheafOfModules.IsCoherent M) hT h₁ h₃ n
+    (fun M : Y.Modules => Root.SheafOfModules.IsCoherent M) hT h₁ h₃ n
 
 /-- For a short exact sequence `0 ⟶ ℱ₁ ⟶ ℱ₂ ⟶ ℱ₃ ⟶ 0` of modules on `X`, coherence of all the
 higher direct images along `f` of any two of the three terms gives it for the third. -/
 theorem forall_isCoherent_rightDerived_twoOutOfThree (hT : T.ShortExact) :
-    (((∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    (((∀ n : ℕ, Root.SheafOfModules.IsCoherent
           (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₁)) ∧
-        ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+        ∀ n : ℕ, Root.SheafOfModules.IsCoherent
           (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₂)) →
-      ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+      ∀ n : ℕ, Root.SheafOfModules.IsCoherent
         (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₃)) ∧
-    ((((∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+    ((((∀ n : ℕ, Root.SheafOfModules.IsCoherent
             (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₁)) ∧
-          ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+          ∀ n : ℕ, Root.SheafOfModules.IsCoherent
             (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₃)) →
-        ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+        ∀ n : ℕ, Root.SheafOfModules.IsCoherent
           (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₂)) ∧
-      (((∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+      (((∀ n : ℕ, Root.SheafOfModules.IsCoherent
             (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₂)) ∧
-          ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+          ∀ n : ℕ, Root.SheafOfModules.IsCoherent
             (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₃)) →
-        ∀ n : ℕ, _root_.SheafOfModules.IsCoherent
+        ∀ n : ℕ, Root.SheafOfModules.IsCoherent
           (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj T.X₁))) :=
   (pushforwardDeltaFunctor f).prop_obj_twoOutOfThree
-    (fun M : Y.Modules => _root_.SheafOfModules.IsCoherent M) hT
+    (fun M : Y.Modules => Root.SheafOfModules.IsCoherent M) hT
 
 end Stacks.AlgebraicGeometry.CoherentTwoOutOfThree
 

@@ -20,6 +20,7 @@ the left adjoint `u_p` along a continuous functor: that is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 /-- For a continuous and cocontinuous functor `G : C ⥤ D` between sites, the assertion that
@@ -47,3 +48,4 @@ theorem nonempty_pushforwardContinuousSheafificationCompatibility (C : Type*) [C
     [HasWeakSheafify J A] [HasWeakSheafify K A] :
     PushforwardSheafificationCompatible C D J K G A :=
   ⟨Functor.pushforwardContinuousSheafificationCompatibility G A J K⟩
+end Stacks

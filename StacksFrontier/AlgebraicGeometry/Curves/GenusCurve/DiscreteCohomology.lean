@@ -39,13 +39,15 @@ Given affineness the vanishing is Serre vanishing in the spelling
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme whose underlying space is discrete and compact is affine.**  A discrete compact
 space is finite (`finite_of_compact_of_discrete`), and a scheme with a finite discrete space is
@@ -53,8 +55,8 @@ affine, being the union of the pairwise disjoint one-point affine opens cut out 
 Only the first of those two steps happens here: the second is Mathlib's low-priority instance for
 `[Finite Z]` and `[DiscreteTopology Z]`, which instance search cannot reach from `CompactSpace`
 on its own. -/
-theorem isAffine_of_discreteTopology (Z : Scheme.{u}) [DiscreteTopology Z] [CompactSpace Z] :
-    IsAffine Z :=
+theorem isAffine_of_discreteTopology (Z : AlgebraicGeometry.Scheme.{u}) [DiscreteTopology Z] [CompactSpace Z] :
+    AlgebraicGeometry.IsAffine Z :=
   have : Finite Z := finite_of_compact_of_discrete
   inferInstance
 
@@ -63,7 +65,7 @@ field vanishes.**  Such a scheme is affine by `AlgebraicGeometry.isAffine_of_dis
 this is Serre vanishing, [Stacks, Tag 01XB], in the form
 `AlgebraicGeometry.isZero_structureSheafCohomology_of_isAffine`. -/
 theorem isZero_structureSheafCohomology_of_discreteTopology {k : Type u} [Field k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [DiscreteTopology Z] [CompactSpace Z] (n : ℕ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [DiscreteTopology Z] [CompactSpace Z] (n : ℕ)
     (hn : 0 < n) : IsZero (structureSheafCohomology g n) :=
   have := isAffine_of_discreteTopology Z
   isZero_structureSheafCohomology_of_isAffine k g n hn
@@ -71,3 +73,4 @@ theorem isZero_structureSheafCohomology_of_discreteTopology {k : Type u} [Field 
 end AlgebraicGeometry
 
 end
+end Stacks

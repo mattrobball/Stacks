@@ -49,16 +49,18 @@ is `AlgebraicGeometry.Space.isInvertibleModule_baseChangeModule`.
 * [Stacks Project, Tag 01VJ](https://stacks.math.columbia.edu/tag/01VJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The ampleness clause of Stacks 0D36 descends along an fpqc covering family of the test
 scheme.** Let `f : X ⟶ Y` be a morphism of algebraic spaces, `L` an invertible `𝒪_X`-module,
@@ -76,7 +78,7 @@ theorem exists_isRelativelyAmple_of_fpqcFamily {X Y : AlgebraicSpaces B S hS} (f
     {T' : ι → BigFppfOver B S hS} (u : ∀ i, T' i ⟶ T)
     (hu : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (T' i))
       (fun i => (BigFppfOver.toScheme B S hS).map (u i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
     (h : ∀ i, IsAmpleOnBaseChange B S hS f L (T' i) (yoneda.map (u i) ≫ g))
     (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ T)
     (hsq : IsPullback p (yoneda.map q) f.hom g) :
@@ -98,7 +100,7 @@ theorem exists_isRelativelyAmple_of_fpqcFamily {X Y : AlgebraicSpaces B S hS} (f
       (yoneda.map (pullback.snd q (u i))) f.hom (yoneda.map (u i) ≫ g) :=
     ((IsPullback.of_hasPullback q (u i)).map yoneda).paste_horiz hsq
   obtain ⟨hinv', hamp⟩ := (h i).2 _ _ _ hsqY
-  obtain ⟨e⟩ := nonempty_baseChangeModule_baseChange_of_isInvertible L hL U (pullback q (u i)) p
+  obtain ⟨e⟩ := nonempty_baseChangeModule_baseChange_of_isInvertible L hL U (Limits.pullback q (u i)) p
     (pullback.fst q (u i))
   have := hinv'
   exact (Stacks.RelativeVeryAmple.isRelativelyAmple_congr _ _ _ e).mp hamp
@@ -114,7 +116,7 @@ theorem isRelativelyAmple_iff_forall_affine_isAmpleOnBaseChange {X Y : Algebraic
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property
           L) :
     IsRelativelyAmple B S hS f L ↔
-      ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
         ∀ g : yoneda.obj T ⟶ Y.obj, IsAmpleOnBaseChange B S hS f L T g :=
   ⟨fun hamp T _ g => isAmpleOnBaseChange_of_isRelativelyAmple hamp T g,
     fun h => (isRelativelyAmple_iff_forall_isAmpleOnBaseChange f L).mpr
@@ -123,3 +125,4 @@ theorem isRelativelyAmple_iff_forall_affine_isAmpleOnBaseChange {X Y : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

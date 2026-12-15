@@ -57,13 +57,15 @@ holds; in one fixed site some bound on the system is needed. The form with the b
 * [Stacks Project, Section 000H](https://stacks.math.columbia.edu/tag/000H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineSpaceSystem
 
@@ -85,19 +87,19 @@ noncomputable def ring : Finset X ⥤ CommRingCat.{u} where
 
 /-- The affine spaces `𝔸^s_R` as an inverse system of schemes over the finite subsets `s` of
 `X`. -/
-noncomputable abbrev scheme : (Finset X)ᵒᵖ ⥤ Scheme.{u} := (ring R X).op ⋙ Scheme.Spec
+noncomputable abbrev scheme : (Finset X)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (ring R X).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 variable {R X} in
 /-- Every affine space `𝔸^s_R` over a finite set of variables lies in a big fppf site containing
 `Spec R`: its coordinate ring has cardinality at most `max ℵ₀ #R`. -/
-theorem contains_scheme_obj (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R)))
+theorem contains_scheme_obj (B : BigFppfSite.{u}) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
     (s : (Finset X)ᵒᵖ) : B.Contains ((scheme R X).obj s) := by
   refine Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hR ?_
   refine MvPolynomial.cardinalMk_le_max.trans (max_le (max_le (le_max_right _ _) ?_)
     (le_max_left _ _))
   exact (Cardinal.lt_aleph0_of_finite _).le.trans (le_max_left _ _)
 
-variable (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R)))
+variable (B : BigFppfSite.{u}) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- The inclusion `R → R[x_j : j ∈ s]` of the constants. -/
 noncomputable def constants (s : Finset X) : CommRingCat.of R ⟶ (ring R X).obj s :=
@@ -113,28 +115,28 @@ theorem constants_comp_map {s t : Finset X} (h : s ⟶ t) :
 
 /-- The inverse system of the affine spaces `𝔸^s_R`, `s ⊆ X` finite, in the big fppf site of
 `Spec R`, each over `Spec R` through the inclusion `R → R[x_j : j ∈ s]` of constants. -/
-noncomputable def site : (Finset X)ᵒᵖ ⥤ BigFppfOver B (Spec (.of R)) hR :=
+noncomputable def site : (Finset X)ᵒᵖ ⥤ BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR :=
   ((schemeSizeBelow B.cutoff).lift (scheme R X) (contains_scheme_obj B hR)).toOver (B.obj hR)
-    (fun s ↦ ObjectProperty.homMk (Spec.map (constants R X (unop s))))
+    (fun s ↦ ObjectProperty.homMk (AlgebraicGeometry.Spec.map (constants R X (unop s))))
     (fun {s t} h ↦ by
       ext : 1
-      change Spec.map ((ring R X).map h.unop) ≫ Spec.map (constants R X _) =
-        Spec.map (constants R X _)
-      rw [← Spec.map_comp, constants_comp_map])
+      change AlgebraicGeometry.Spec.map ((ring R X).map h.unop) ≫ AlgebraicGeometry.Spec.map (constants R X _) =
+        AlgebraicGeometry.Spec.map (constants R X _)
+      rw [← AlgebraicGeometry.Spec.map_comp, constants_comp_map])
 
 /-- Every stage `𝔸^s_R` of the system is affine. -/
 instance isAffine_toScheme_site_obj (s : (Finset X)ᵒᵖ) :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj ((site R X B hR).obj s)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj ((site R X B hR).obj s)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- Every stage of the system of representable presheaves is an algebraic space. -/
 theorem isAlgebraicSpace_site_comp_yoneda_obj (s : (Finset X)ᵒᵖ) :
-    IsAlgebraicSpace B (Spec (.of R)) hR ((site R X B hR ⋙ yoneda).obj s) :=
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of R)) hR ((site R X B hR ⋙ yoneda).obj s) :=
   isAlgebraicSpace_yoneda B _ hR _
 
 /-- Every transition morphism of the system of representable presheaves is affine. -/
 theorem isAffineHom_site_comp_yoneda_map {s t : (Finset X)ᵒᵖ} (h : s ⟶ t) :
-    IsAffineHom B (Spec (.of R)) hR ((site R X B hR ⋙ yoneda).map h) :=
+    IsAffineHom B (AlgebraicGeometry.Spec (.of R)) hR ((site R X B hR ⋙ yoneda).map h) :=
   isAffineHom_yoneda_map B _ hR _
 
 /-! ### The `R`-points with coordinates `0` and `1` -/
@@ -161,20 +163,20 @@ theorem constants_comp_evalAt (p : X → Bool) (s : Finset X) :
   exact MvPolynomial.eval_C r
 
 /-- `Spec R` itself, the terminal object of the big fppf site of `Spec R`. -/
-noncomputable abbrev base : BigFppfOver B (Spec (.of R)) hR := Over.mk (𝟙 (B.obj hR))
+noncomputable abbrev base : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR := Over.mk (𝟙 (B.obj hR))
 
 /-- The `R`-point of `𝔸^s_R` with coordinates `p j ∈ {0, 1}`, as a morphism of the site. -/
 noncomputable def point (p : X → Bool) (s : (Finset X)ᵒᵖ) :
     base B hR ⟶ (site R X B hR).obj s :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (evalAt p (unop s)))) (by
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (evalAt p (unop s)))) (by
     ext : 1
-    change Spec.map (evalAt p (unop s)) ≫ Spec.map (constants R X _) = 𝟙 _
-    rw [← Spec.map_comp, constants_comp_evalAt, Spec.map_id])
+    change AlgebraicGeometry.Spec.map (evalAt p (unop s)) ≫ AlgebraicGeometry.Spec.map (constants R X _) = 𝟙 _
+    rw [← AlgebraicGeometry.Spec.map_comp, constants_comp_evalAt, AlgebraicGeometry.Spec.map_id])
 
 /-- The underlying morphism of schemes of `point p s` is `Spec` of evaluation at `p`. -/
 theorem toScheme_map_point (p : X → Bool) (s : (Finset X)ᵒᵖ) :
-    (BigFppfOver.toScheme B (Spec (.of R)) hR).map (point B hR p s) =
-      Spec.map (evalAt p (unop s)) :=
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map (point B hR p s) =
+      AlgebraicGeometry.Spec.map (evalAt p (unop s)) :=
   rfl
 
 /-- The compatible family of the points `point p s`: the `R`-point of the limit `𝔸^X_R` with
@@ -184,26 +186,26 @@ noncomputable def pointCone (p : X → Bool) : Cone (site R X B hR) where
   π :=
     { app := point B hR p
       naturality := fun s t h ↦ by
-        apply (BigFppfOver.toScheme B (Spec (.of R)) hR).map_injective
+        apply (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map_injective
         simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp,
           Functor.map_comp, toScheme_map_point]
-        change Spec.map (evalAt p (unop t)) =
-          Spec.map (evalAt p (unop s)) ≫ Spec.map ((ring R X).map h.unop)
-        rw [← Spec.map_comp, map_comp_evalAt] }
+        change AlgebraicGeometry.Spec.map (evalAt p (unop t)) =
+          AlgebraicGeometry.Spec.map (evalAt p (unop s)) ≫ AlgebraicGeometry.Spec.map ((ring R X).map h.unop)
+        rw [← AlgebraicGeometry.Spec.map_comp, map_comp_evalAt] }
 
 /-- The `j`-th coordinate of a point `y` of `𝔸^s_R`, read off as whether `x_j` is a unit at `y`
 (it is never `0` and `1` at once). On the `R`-points `point p s` it returns `p j`. -/
-noncomputable def coord {s : Finset X} (y : Spec ((ring R X).obj s)) {j : X} (hj : j ∈ s) :
+noncomputable def coord {s : Finset X} (y : AlgebraicGeometry.Spec ((ring R X).obj s)) {j : X} (hj : j ∈ s) :
     Bool :=
   haveI := Classical.dec
   decide ((MvPolynomial.X ⟨j, hj⟩ : MvPolynomial s R) ∉ y.asIdeal)
 
 /-- The `j`-th coordinate of the image of any point of `Spec R` under the `R`-point with
 coordinates `p` is `p j`. -/
-theorem coord_point (p : X → Bool) (s : Finset X) (z : Spec (.of R)) {j : X} (hj : j ∈ s) :
-    coord ((Spec.map (evalAt p s)) z) hj = p j := by
+theorem coord_point (p : X → Bool) (s : Finset X) (z : AlgebraicGeometry.Spec (.of R)) {j : X} (hj : j ∈ s) :
+    coord ((AlgebraicGeometry.Spec.map (evalAt p s)) z) hj = p j := by
   have hX : (MvPolynomial.X ⟨j, hj⟩ : MvPolynomial s R) ∈
-      ((Spec.map (evalAt p s)) z).asIdeal ↔ (if p j then (1 : R) else 0) ∈ z.asIdeal := by
+      ((AlgebraicGeometry.Spec.map (evalAt p s)) z).asIdeal ↔ (if p j then (1 : R) else 0) ∈ z.asIdeal := by
     have e : (evalAt p s).hom (MvPolynomial.X ⟨j, hj⟩) = if p j then (1 : R) else 0 :=
       MvPolynomial.eval_X _
     exact (show _ ↔ (evalAt p s).hom (MvPolynomial.X ⟨j, hj⟩) ∈ z.asIdeal from Iff.rfl).trans
@@ -222,12 +224,12 @@ the `R`-point with coordinates `p : X → Bool` lifts, after the surjective base
 atlas, to a point of `U`, and `p` is read off from that point through the projections to the
 stages `𝔸^{j}_R`. -/
 theorem two_pow_mk_le_of_isAlgebraicSpace [Nontrivial R]
-    (h : IsAlgebraicSpace B (Spec (.of R)) hR (limit (site R X B hR ⋙ yoneda))) :
-    ∃ U : BigFppfOver B (Spec (.of R)) hR,
-      2 ^ #X ≤ #((BigFppfOver.toScheme B (Spec (.of R)) hR).obj U) := by
+    (h : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of R)) hR (limit (site R X B hR ⋙ yoneda))) :
+    ∃ U : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR,
+      2 ^ #X ≤ #((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj U) := by
   obtain ⟨U, f, hsurj, -⟩ := h.exists_atlas
   refine ⟨U, ?_⟩
-  let T := BigFppfOver.toScheme B (Spec (.of R)) hR
+  let T := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR
   let φ : ∀ j : X, U ⟶ (site R X B hR).obj (op {j}) := fun j ↦
     yoneda.preimage (f ≫ limit.π (site R X B hR ⋙ yoneda) (op {j}))
   let Φ : T.obj U → X → Bool := fun u j ↦
@@ -237,8 +239,8 @@ theorem two_pow_mk_le_of_isAlgebraicSpace [Nontrivial R]
     let g : yoneda.obj (base B hR) ⟶ limit (site R X B hR ⋙ yoneda) :=
       limit.lift _ (yoneda.mapCone (pointCone B hR p))
     have hrep := hsurj.rep
-    have hsnd : Surjective (T.map (hrep.snd g)) := hsurj.property_snd g
-    obtain ⟨v, hv⟩ := hsnd.surj (Nonempty.some inferInstance : Spec (.of R))
+    have hsnd : AlgebraicGeometry.Surjective (T.map (hrep.snd g)) := hsurj.property_snd g
+    obtain ⟨v, hv⟩ := hsnd.surj (Nonempty.some inferInstance : AlgebraicGeometry.Spec (.of R))
     refine ⟨T.map (hrep.fst' g) v, funext fun j ↦ ?_⟩
     have hsq : hrep.fst' g ≫ φ j = hrep.snd g ≫ point B hR p (op {j}) := by
       apply yoneda.map_injective
@@ -246,11 +248,11 @@ theorem two_pow_mk_le_of_isAlgebraicSpace [Nontrivial R]
       rw [hrep.w_assoc]
       simp [g, pointCone]
     have hpt : T.map (φ j) (T.map (hrep.fst' g) v) =
-        Spec.map (evalAt p {j}) (Nonempty.some inferInstance : Spec (.of R)) := by
-      rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hsq, Functor.map_comp,
-        Scheme.Hom.comp_apply, hv]
+        AlgebraicGeometry.Spec.map (evalAt p {j}) (Nonempty.some inferInstance : AlgebraicGeometry.Spec (.of R)) := by
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hsq, Functor.map_comp,
+        AlgebraicGeometry.Scheme.Hom.comp_apply, hv]
       rfl
-    exact (congrArg (fun y : Spec ((ring R X).obj {j}) ↦ coord y (Finset.mem_singleton_self j))
+    exact (congrArg (fun y : AlgebraicGeometry.Spec ((ring R X).obj {j}) ↦ coord y (Finset.mem_singleton_self j))
       hpt).trans (coord_point p {j} _ _)
   calc (2 : Cardinal) ^ #X = #(X → Bool) := by simp
     _ ≤ #(T.obj U) := Cardinal.mk_le_of_surjective hΦ
@@ -265,11 +267,11 @@ transition morphism is affine
 the limit would have at least `2 ^ κ` points, `κ` the cutoff of `B`, while a scheme of the site
 has at most `2 ^ size U < κ` points. -/
 theorem not_isAlgebraicSpace_limit [Nontrivial R] :
-    ¬ IsAlgebraicSpace B (Spec (.of R)) hR (limit (site R B.cutoff.out B hR ⋙ yoneda)) := by
+    ¬ IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of R)) hR (limit (site R B.cutoff.out B hR ⋙ yoneda)) := by
   intro h
   obtain ⟨U, hU⟩ := two_pow_mk_le_of_isAlgebraicSpace B hR h
-  have h₁ := Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj U)
-  have h₂ : 2 ^ ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj U).size < B.cutoff :=
+  have h₁ := Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj U)
+  have h₂ : 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj U)) < B.cutoff :=
     B.cutoff_isStrongPrelimit U.left.property
   rw [Cardinal.mk_out] at hU
   exact lt_irrefl _ (((cantor B.cutoff).trans_le (hU.trans h₁)).trans h₂)
@@ -287,13 +289,13 @@ fails, already for `S = Spec ℤ`, `I` the finite subsets of a set of cardinalit
 `B`, and `X_s = 𝔸^s_ℤ`; see `AlgebraicGeometry.Space.AffineSpaceSystem.not_isAlgebraicSpace_limit`.
 -/
 theorem not_forall_isAlgebraicSpace_limit_of_isAffineHom (B : BigFppfSite.{u}) :
-    ¬ ∀ (S : Scheme.{u}) (hS : B.Contains S) (I : Type u) [PartialOrder I]
+    ¬ ∀ (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (I : Type u) [PartialOrder I]
       [IsDirected I (· ≤ ·)] [Nonempty I] (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ i, IsAlgebraicSpace B S hS (D.obj i)) →
       (∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom B S hS (D.map f)) →
       IsAlgebraicSpace B S hS (limit D) := by
   intro h
-  have hR : B.Contains (Spec (.of (ULift.{u} ℤ))) := by
+  have hR : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := by
     rw [BigFppfSite.Contains, Scheme.size_Spec]
     refine max_lt B.aleph0_lt_cutoff ?_
     have hℤ : #(CommRingCat.of (ULift.{u} ℤ)) = ℵ₀ := by simp
@@ -307,3 +309,4 @@ theorem not_forall_isAlgebraicSpace_limit_of_isAffineHom (B : BigFppfSite.{u}) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

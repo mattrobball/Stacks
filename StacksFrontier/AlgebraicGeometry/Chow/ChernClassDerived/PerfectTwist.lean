@@ -134,14 +134,14 @@ pseudo-coherent object of `D(𝒪_X)` of constant rank `r` (its derived-fibre Eu
 and let `(f, 𝓔^•)` be an envelope presentation of `E`. On every nonempty rank locus `Y_ρ` of
 `𝓔^•` the alternating sum `∑_n (-1)^n ρ(n)` of the ranks of the terms is `r`. -/
 theorem EnvelopePresentation.finsum_rank_eq (H : EnvelopePresentation E)
-    (hpc : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (r : ℤ)
-    (hr : ∀ x : X, DerivedFibreBetti.chiDerivedFibre X E hpc x = r) (ρ : ℤ →₀ ℕ)
+    (hpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (r : ℤ)
+    (hr : ∀ x : X, AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E hpc x = r) (ρ : ℤ →₀ ℕ)
     (hρ : (complexRankLocus H.locallyBounded ρ : Set H.Y).Nonempty) :
     ∑ᶠ n : ℤ, (n.negOnePow : ℤ) * (ρ n : ℤ) = r := by
   obtain ⟨y, hy⟩ := hρ
   have : Nonempty (complexRankLocus H.locallyBounded ρ).toScheme := ⟨⟨y, hy⟩⟩
   have hrank := isFiniteLocallyFreeOfRank_complexRankLocus H.locallyBounded ρ
-  refine DerivedFibreBetti.finsum_rank_eq_of_derivedPullback_iso E hpc r hr
+  refine AlgebraicGeometry.DerivedFibreBetti.finsum_rank_eq_of_derivedPullback_iso E hpc r hr
     ((complexRankLocus H.locallyBounded ρ).ι ≫ H.f)
     (pullbackComplex (complexRankLocus H.locallyBounded ρ).ι H.P) ?_ ρ hrank
     (H.pullbackRepresentation _)
@@ -224,10 +224,10 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 /-- **The total Chern class of a twist.** For a perfect object `E` of `D(𝒪_X)` of constant rank
 `r` whose Chern classes are defined and an invertible `𝒪_X`-module `ℒ`,
 `c(E ⊗ ℒ) = T_{r, c_1(ℒ)}(c(E))`. -/
-theorem perfectChernClass_derivedTwist (perfect : RingedSpace.IsPerfect.{u, u + 1} E)
+theorem perfectChernClass_derivedTwist (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
     (definedChernClasses : HasDefinedChernClasses E) (r : ℤ)
-    (constantRank : ∀ x : X, DerivedFibreBetti.chiDerivedFibre X E
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = r) :
+    (constantRank : ∀ x : X, AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = r) :
     perfectChernClass C sX (hasDefinedChernClasses_derivedTwist definedChernClasses L) =
       TotalChowClass.twist r (TotalChowClass.firstChernTotal C sX L)
         (perfectChernClass C sX definedChernClasses) := by
@@ -250,10 +250,10 @@ constant rank `r`, and let `ℒ` be an invertible `𝒪_X`-module. Then
 in `A^i(X)`, where `c_{i-j}(E)` is the component of degree `i - j` of the total Chern class and
 the product is that of Chow cohomology. -/
 @[stacks 0FAF]
-theorem perfectChernClass_derivedTwist_apply (perfect : RingedSpace.IsPerfect.{u, u + 1} E)
+theorem perfectChernClass_derivedTwist_apply (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
     (definedChernClasses : HasDefinedChernClasses E) (r : ℤ)
-    (constantRank : ∀ x : X, DerivedFibreBetti.chiDerivedFibre X E
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = r) (i : ℕ) :
+    (constantRank : ∀ x : X, AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = r) (i : ℕ) :
     perfectChernClass C sX (hasDefinedChernClasses_derivedTwist definedChernClasses L) i =
       ∑ j ∈ range (i + 1), Ring.choose (r - i + j) j •
         (TotalChowClass.homComponent (i - j) (perfectChernClass C sX definedChernClasses) *

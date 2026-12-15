@@ -78,7 +78,7 @@ abbrev Loc : Type u :=
 
 /-- **The fraction `x / c^m`** in the degree-zero localization, written `c^{m⁺ - m} x / c^{m⁺}`. -/
 def fracElt (m : ℤ) (x : sectionModulePieces ℳ U (m * d)) : Loc ℳ U c :=
-  degreeZeroFraction (s.sectionRingGrading U) (sectionModuleGrading ℳ U) (cHom_mem U c) m.toNat
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (s.sectionRingGrading U) (sectionModuleGrading ℳ U) (cHom_mem U c) m.toNat
     ((cHom U c) ^ ex m • DirectSum.of (sectionModulePieces ℳ U) (m * d) x)
     (mem_fracNum ℳ U c m x)
 

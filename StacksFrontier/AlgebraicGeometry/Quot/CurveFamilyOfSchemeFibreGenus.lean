@@ -23,13 +23,15 @@ identity of `k`.
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -39,7 +41,7 @@ field-valued point `Spec K → Spec k` is a base change of `X` along `K/k`, of t
 (Stacks 0BY9); conversely the fibre over the identity point is a base change of `X` along the
 identity of `k`. -/
 theorem hasFieldPointFibreGenus_curveFamilyOfScheme_iff {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) (g : ℕ) :
     CurveFamily.HasFieldPointFibreGenus B hZ (curveFamilyOfScheme X B hZ hk hdim) g ↔
       genus X.hom = g := by
@@ -53,7 +55,7 @@ theorem hasFieldPointFibreGenus_curveFamilyOfScheme_iff {k : Type u} [Field k]
       IsPullback q (yoneda.map v) (curveFamilyOfScheme X B hZ hk hdim).toBase.hom
         (yonedaEquiv.symm p.value) →
       ∃ a : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ X.left,
-        @IsPullback Scheme.{u} _ _ _ (Spec (.of p.carrier)) (Spec (.of k)) a
+        @IsPullback AlgebraicGeometry.Scheme.{u} _ _ _ (AlgebraicGeometry.Spec (.of p.carrier)) (AlgebraicGeometry.Spec (.of k)) a
           ((BigFppfOver.toScheme B integerBase hZ).map v) X.hom
           ((BigFppfOver.toScheme B integerBase hZ).map p.value) := by
     intro p V v q hq
@@ -64,10 +66,10 @@ theorem hasFieldPointFibreGenus_curveFamilyOfScheme_iff {k : Type u} [Field k]
   refine ⟨fun hfib => ?_, fun hgen p => ?_⟩
   · let p₀ : Space.FieldValuedPoint B integerBase hZ
         (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj :=
-      ⟨k, hk, specULiftZIsTerminal.from _, 𝟙 _⟩
+      ⟨k, hk, AlgebraicGeometry.specULiftZIsTerminal.from _, 𝟙 _⟩
     have hp₀ : (BigFppfOver.toScheme B integerBase hZ).map p₀.value =
-        Spec.map (CommRingCat.ofHom (algebraMap k k)) := by
-      rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) := by
+      rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
       exact (BigFppfOver.toScheme B integerBase hZ).map_id _
     obtain ⟨V, v, q, hq, hgV⟩ := hfib p₀
     obtain ⟨a, ha⟩ := hfibsq p₀ V v q hq
@@ -77,11 +79,12 @@ theorem hasFieldPointFibreGenus_curveFamilyOfScheme_iff {k : Type u} [Field k]
       (curveFamilyOfScheme X B hZ hk hdim).exists_isPullback_yoneda_fieldValuedPoint p
     obtain ⟨a, ha⟩ := hfibsq p V v q hq
     set φ := (BigFppfOver.toScheme B integerBase hZ).map p.value
-    let : Algebra k p.carrier := (Spec.preimage φ).hom.toAlgebra
-    have hφ : Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = φ := Spec.map_preimage φ
+    let : Algebra k p.carrier := (AlgebraicGeometry.Spec.preimage φ).hom.toAlgebra
+    have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = φ := AlgebraicGeometry.Spec.map_preimage φ
     rw [← hφ] at ha
     exact ⟨V, v, q, hq, (genus_baseChange k p.carrier a _ X.hom ha).trans hgen⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

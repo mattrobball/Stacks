@@ -54,6 +54,7 @@ consumed by `AlgebraicGeometry.Space.bijective_comp_single_limitComparison_baseR
 * [Stacks Project, Tag 09IY](https://stacks.math.columbia.edu/tag/09IY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_baseRingPointModulesEquiv_functor
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance]
@@ -69,12 +70,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
@@ -136,13 +138,13 @@ end Point
 
 section Products
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
 
 /-- **`𝒪_X ⊗_R M` placed in degree zero is `Lf^*` of `M` placed in degree zero, naturally in `M`**,
 for flat `f : X ⟶ T` over an affine `T` and the morphism `X ⟶ (pt, Γ(T, 𝒪_T))`. -/
 def singleBaseRingTensorModuleIso (f : X ⟶ schemeSpace T)
-    (hflat : IsFlat B S hS f.hom) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hflat : IsFlat B S hS f.hom) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     letI := hasLeftDerivedFunctor_pullbackOnHomotopy_toBaseRing f hflat hT
     (baseRingPointModulesEquiv (R := baseRing B S hS T)).inverse ⋙
         DerivedCategory.singleFunctor _ 0 ⋙
@@ -184,9 +186,9 @@ attribute [local instance] hasCoproducts_derivedCategory_point
 quasi-compact and quasi-separated, let `P` be perfect in `D(𝒪_X)`, let `P'` be its image on the
 spaces-étale model, and suppose that `L = RΓ(X, P'^∨)` is perfect on the point. Then
 `Hom(P, (𝒪_X ⊗_R M)[0]) ≅ Hom(L^∨, M[0])`, naturally in the `R`-module `M`. -/
-def coyonedaSingleBaseRingTensorModuleIso (hZ : B.Contains (⊤_ Scheme.{u}))
+def coyonedaSingleBaseRingTensorModuleIso (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hP : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P)
@@ -240,9 +242,9 @@ def coyonedaSingleBaseRingTensorModuleIso (hZ : B.Contains (⊤_ Scheme.{u}))
 `Hom(P, (𝒪_X ⊗_R ∏ M_n)[0]) ⟶ ∏ Hom(P, (𝒪_X ⊗_R M_n)[0])` induced by the projections is
 bijective: by that isomorphism it is the corresponding map for `Hom(L^∨, -[0])` on `D(R)`, and
 placing a module in degree zero commutes with countable products. -/
-theorem bijective_comp_single_pi_baseRingTensorModule (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem bijective_comp_single_pi_baseRingTensorModule (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hP : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P)
@@ -293,9 +295,9 @@ degree zero, is bijective on maps out of every object of `D_QCoh(𝒪_X)`.
 The generator is the perfect generator of Stacks 09IY; its product property is
 `AlgebraicGeometry.Space.bijective_comp_single_pi_baseRingTensorModule`. -/
 theorem bijective_comp_single_limitComparison_baseRingTensorModule_of_isPerfect_derivedPushforward
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ =>
@@ -316,7 +318,7 @@ theorem bijective_comp_single_limitComparison_baseRingTensorModule_of_isPerfect_
   let G : (qcohDerivedProp B S hS X).FullSubcategory :=
     ⟨P, derivedCategoryB_isQuasicoherentOnSite_of_isPerfect_of_isAlgebraicSpace B S hS X.obj
         X.property P hP⟩
-  have hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
+  have hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
     intro K hK
     refine IsZero.of_full_of_faithful_of_isZero (qcohDerivedProp B S hS X).ι K
       ((hgen K.obj K.property).2 fun n g => ?_)
@@ -341,3 +343,4 @@ end Products
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -20,9 +20,10 @@ bounds of the completed naive cotangent complex, and the prime-local selection o
 chart from a cotangent factorization.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open Rig.AdicFiniteTypeAlgebra
 open Rig.CompletedPolynomialPresentation
 open Rig.CompletedNaiveCotangentComplex
@@ -653,3 +654,4 @@ lemma exists_jacobian_chart_away_prime
 end Rig
 
 end
+end Stacks

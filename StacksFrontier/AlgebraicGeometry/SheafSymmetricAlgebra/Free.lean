@@ -133,11 +133,11 @@ theorem isSheaf_symPow_free (k : ℕ) :
 /-- **The degree-`k` piece of `Sym(𝒪_X^ι)` is the free sheaf on the degree-`k` multidegrees.**
 The sheafification is harmless because the sectionwise piece is already a sheaf. -/
 def freePieceFreeIso [DecidableEq ι] (k : ℕ) :
-    (Scheme.Modules.symmetricAlgebra X (freeModule (X := X) ι)).piece (k : ℤ) ≅
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (freeModule (X := X) ι)).piece (k : ℤ) ≅
       SheafOfModules.free (R := X.ringCatSheaf) {d : ι →₀ ℕ | d.degree = k} :=
   ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).mapIso
       (Stacks.SheafOfModules.symPowFreeIso X.ringCatSheaf.property k)).trans
-    (SheafOfModules.sheafifyValIso (Opens.grothendieckTopology X.carrier) _)
+    (Root.SheafOfModules.sheafifyValIso (Opens.grothendieckTopology X.carrier) _)
 
 /-- **The degreewise comparison.** The sheafification unit identifies the sectionwise degree-`k`
 symmetric power of `𝒪_X^ι` over an open with the sections of the degree-`k` piece of
@@ -157,7 +157,7 @@ theorem freePieceEquiv_apply (k : ℕ) (U : (Opens X.carrier)ᵒᵖ)
 /-- **The comparison takes the sectionwise unit to the unit of `Sym(𝒪_X^ι)`.** -/
 theorem freePieceEquiv_one (U : (Opens X.carrier)ᵒᵖ) :
     freePieceEquiv ι 0 U ((sitePresheafAlgebra (freeModule (X := X) ι).val).one.eval U) =
-      (Scheme.Modules.symmetricAlgebra X (freeModule (X := X) ι)).one.eval U :=
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (freeModule (X := X) ι)).one.eval U :=
   (symmetricAlgebra_one_eval (freeModule (X := X) ι) U).symm
 
 /-- **The comparison takes the sectionwise graded multiplication to the multiplication of
@@ -166,7 +166,7 @@ theorem freePieceEquiv_mul (i j : ℕ) (U : (Opens X.carrier)ᵒᵖ)
     (x : (siteGradedPiece (freeModule (X := X) ι).val (i : ℤ)).obj U)
     (y : (siteGradedPiece (freeModule (X := X) ι).val (j : ℤ)).obj U) :
     freePieceEquiv ι (i + j) U ((siteMul (freeModule (X := X) ι).val i j).app U x y) =
-      ((Scheme.Modules.symmetricAlgebra X (freeModule (X := X) ι)).mul (i : ℤ) (j : ℤ)).app U
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (freeModule (X := X) ι)).mul (i : ℤ) (j : ℤ)).app U
         (freePieceEquiv ι i U x) (freePieceEquiv ι j U y) :=
   (symmetricAlgebra_mul_unit (freeModule (X := X) ι) (i : ℤ) (j : ℤ) U x y).symm
 

@@ -29,16 +29,17 @@ computes `rhoClass` on the image of `ζ`: it is the class of the extension `𝒪
 * [Stacks Project, Tag 0GQ7](https://stacks.math.columbia.edu/tag/0GQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Deformation.ToposThickening.InverseImageExtension
-open Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 universe u v' u' w'
 
@@ -67,15 +68,15 @@ the composite `NL_{g⁻¹𝒪_𝒞/(f ∘ g)⁻¹𝒪_ℬ} ≅ g⁻¹NL_{𝒪_�
 of the change of base ring, the inverse of the identification of Stacks 08TZ, the derived unit
 and the restriction of scalars of `e`, with `res(𝒢[1]) = (res 𝒢)[1]`. -/
 def rhoClass
-    (e : DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
+    (e : CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
           ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1) :
     DerivedCategory.Q.obj (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} Y.J
         ((inverseImageCommRingFunctor (f.comp (toInverseImage g)).toToposHom).obj B.O)
-        ((invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage) ⟶
+        ((InverseImageExtension.invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage) ⟶
       ((DerivedCategory.singleFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf ((invImage g).obj X.O))) 0).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((InverseImageExtension.invImage g).obj X.O))) 0).obj
           (restrictedIdeal g G))⟦(1 : ℤ)⟧ :=
   DerivedCategory.Q.map (baseIsoChange g) ≫
     DerivedCategory.Q.map
@@ -117,21 +118,21 @@ omit [Y.J.HasSheafCompose (forget AddCommGrpCat)] [X.J.HasSheafCompose (forget A
 theorem baseIsoChange_comp_mapOfSquare :
     baseIsoChange (f := f) g ≫
         Stacks.SheafOfModules.naiveCotangentComplexMapOfSquare.{u, u, u, u} Y.J
-          ((invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
-          ((invImage g).obj X.O) ((invImage g).map f.fSharpInverseImage)
+          ((InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
+          ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map f.fSharpInverseImage)
           ((inverseImageCommRingFunctor (f.comp g).toToposHom).obj B.O) Y.O
           (f.comp g).fSharpInverseImage (baseIso f g).hom g.fSharpInverseImage
           (invImage_fSharp_comp_fSharp f g) =
       structureSquareMap g := by
   have h := Stacks.SheafOfModules.naiveCotangentComplexMap_rectangle Y.J
     (A := (inverseImageCommRingFunctor (f.comp (toInverseImage g)).toToposHom).obj B.O)
-    (O := (invImage g).obj X.O) (B := Y.O)
+    (O := (InverseImageExtension.invImage g).obj X.O) (B := Y.O)
     (A'' := (inverseImageCommRingFunctor (f.comp g).toToposHom).obj B.O)
     (E' := (inverseImageCommRingFunctor (f.comp g).toToposHom).obj B.O)
-    (E₂ := (invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
+    (E₂ := (InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
     (f.comp (toInverseImage g)).fSharpInverseImage g.fSharpInverseImage (𝟙 _)
     (f.comp g).fSharpInverseImage (fSharp_comp_fSharp_eq g) (f.comp g).fSharpInverseImage
-    (𝟙 _) (Category.id_comp _).symm ((invImage g).map f.fSharpInverseImage) (baseIso f g).inv
+    (𝟙 _) (Category.id_comp _).symm ((InverseImageExtension.invImage g).map f.fSharpInverseImage) (baseIso f g).inv
     (fSharpInverseImage_toInverseImage_eq g) (baseIso f g).hom
     (invImage_fSharp_comp_fSharp f g) ((baseIso f g).inv_hom_id.trans (Category.comp_id _).symm)
   refine h.trans ?_
@@ -242,7 +243,7 @@ theorem rhoClass_restrictExtClass
       ((inverseImageCommRingFunctor (f.comp g).toToposHom).obj B.O) Y.O
       (f.comp g).fSharpInverseImage G 1) :
     rhoClass g (restrictExtClass f g ζ) =
-      DerivedCategory.Q.map (structureSquareMap g) ≫ (restrictAlong g).mapExtOne ζ := by
+      DerivedCategory.Q.map (structureSquareMap g) ≫ (CategoryTheory.Functor.mapExtOne (restrictAlong g) ζ) := by
   have hc := derivedUnit_comp_restrictDerived_map g
     (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
       ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)
@@ -282,3 +283,4 @@ end Solutions
 end Deformation.ToposThickening.LiftingMorphismDerived
 
 end
+end Stacks

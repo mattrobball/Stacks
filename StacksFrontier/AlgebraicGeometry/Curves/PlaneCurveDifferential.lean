@@ -120,11 +120,12 @@ alone.
 * [Stacks Project, Tag 09U0](https://stacks.math.columbia.edu/tag/09U0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -610,7 +611,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- The projective plane over the base field, as the `Proj` of its homogeneous coordinate
 ring in three variables. -/
 def projectivePlane (_D : ProjectivePlaneCurve k) : Scheme.{u} :=
-  Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)
+  AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)
 
 /-- The vanishing set of the homogeneous equation, as a set of points of the projective
 plane. -/
@@ -651,3 +652,4 @@ end ProjectivePlaneCurve
 end AlgebraicGeometry
 
 end
+end Stacks

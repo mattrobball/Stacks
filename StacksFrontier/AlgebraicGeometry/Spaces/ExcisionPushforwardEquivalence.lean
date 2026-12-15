@@ -38,13 +38,15 @@ subspace, so that it and the open image of `f` are a Zariski covering of `W`.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -52,7 +54,7 @@ attribute [local instance] pointTopology
 over `V` which is unchanged over `f^{-1}W₀` is the base change of an algebraic space over `W`
 which is unchanged over `W₀`, namely of the presheaf of pairs; that presheaf is an algebraic
 space by `AlgebraicGeometry.Space.isAlgebraicSpace_excisionSpace`. -/
-theorem essSurj_baseChangeFunctor_of_openComplement_le (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem essSurj_baseChangeFunctor_of_openComplement_le (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     {V W : AlgebraicSpaces B S hS} (f : V ⟶ W) (T W₀ : Subfunctor W.obj)
     (hTcl : IsClosedSubspace B S hS T) (hT : IsIso (T.fromPreimage f.hom))
@@ -66,3 +68,4 @@ theorem essSurj_baseChangeFunctor_of_openComplement_le (B : BigFppfSite.{u}) (S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

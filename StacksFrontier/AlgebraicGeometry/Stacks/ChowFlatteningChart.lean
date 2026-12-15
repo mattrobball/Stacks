@@ -43,15 +43,17 @@ charts on which the proof of [Stacks, Tag 0CQ4] reads flatness of a base change 
 * [Stacks Project, Tag 04YC](https://stacks.math.columbia.edu/tag/04YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A stack of finite type over a quasi-compact and quasi-separated algebraic space has an
 affine smooth surjective chart over a finite type separated morphism of algebraic spaces.** For
@@ -63,7 +65,7 @@ theorem exists_isAffine_smooth_surjective_chart
     (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
     (hf : AlgebraicStacks.IsFiniteType B S hS f) :
-    ∃ (U : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    ∃ (U : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
       (c : algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⟶ 𝒳)
       (φ : yoneda.obj U ⟶ Y),
       AlgebraicStacks.IsSmooth B S hS c ∧ IsSurjective B S hS c ∧
@@ -87,7 +89,7 @@ theorem exists_isAffine_smooth_surjective_chart
     representingMap B S hS (fibredCategory B S hS (yoneda.obj U)) (fibredCategory B S hS Y) _ _
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _) (c ≫ f).hom
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hsep : Space.IsSeparated B S hS φ :=
     Space.isSeparated_of_scheme_isSeparated B S hS inferInstance φ
   refine ⟨U, hU, c, φ, hcsm, isSurjective_comp B S hS e a hesu hasu,
@@ -115,8 +117,8 @@ theorem exists_smooth_surjective_baseChangedChart
     (β : Y₁ ⟶ Y) (c : algebraicSpaceStack.{u, w} B S hS G hG ⟶ 𝒳) (φ : G ⟶ Y)
     (e : c ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hG hY φ)
     {p₁ : T ⟶ Y₁} {p₂ : T ⟶ G} (h : IsPullback p₁ p₂ β φ)
-    (Q : Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hY₁ hY β) f)
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hY₁ hY β) f)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     ∃ c' : algebraicSpaceStack.{u, w} B S hS T hT ⟶ Q.pt,
       (AlgebraicStacks.IsSmooth B S hS c → AlgebraicStacks.IsSmooth B S hS c') ∧
       (IsSurjective B S hS c → IsSurjective B S hS c') ∧
@@ -124,13 +126,13 @@ theorem exists_smooth_surjective_baseChangedChart
       Nonempty (c' ≫ Q.snd ≅ algebraicSpaceStackMap.{u, w} B S hS hT hG p₂ ≫ c) := by
   let Z := (algebraicSpaceStackSquare.{u, w} B S hS hY₁ hG hY hT h.w).reindexSnd e.symm
   have hI := isTwoFibreProduct_innerSq.{u, w} B S hS hQ
-    (Bicategory.isTwoFibreProduct_reindexSnd e.symm
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd e.symm
       (isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS hY₁ hG hY hT h) :
-      Bicategory.IsTwoFibreProduct Z)
-  exact ⟨(Bicategory.innerSq hQ Z).fst,
+      CategoryTheory.Bicategory.IsTwoFibreProduct Z)
+  exact ⟨(CategoryTheory.Bicategory.innerSq hQ Z).fst,
     fun hc => AlgebraicStacks.isSmooth_baseChange B S hS c Q.snd _ hI hc,
-    fun hc => isSurjective_of_isTwoFibreProduct B S hS _ (Bicategory.isTwoFibreProduct_swap hI) hc,
-    ⟨(Bicategory.canLower hQ Z).isoFst.symm⟩, ⟨(Bicategory.innerSq hQ Z).iso⟩⟩
+    fun hc => isSurjective_of_isTwoFibreProduct B S hS _ (CategoryTheory.Bicategory.isTwoFibreProduct_swap hI) hc,
+    ⟨(CategoryTheory.Bicategory.canLower hQ Z).isoFst.symm⟩, ⟨(CategoryTheory.Bicategory.innerSq hQ Z).iso⟩⟩
 
 /-- **Flatness and local finite presentation of a base change of `f` are read on the base-changed
 chart.** With `c : G ⟶ 𝒳` smooth, `c ≫ f ≅ φ` and `T` a pullback of `(β, φ)`, if `Q ⟶ Y₁` is flat
@@ -144,8 +146,8 @@ theorem isFlat_isLocallyOfFinitePresentation_pullback_fst_of_isFlat
     (e : c ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hG hY φ)
     (hc : AlgebraicStacks.IsSmooth B S hS c)
     {p₁ : T ⟶ Y₁} {p₂ : T ⟶ G} (h : IsPullback p₁ p₂ β φ)
-    (Q : Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hY₁ hY β) f)
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hY₁ hY β) f)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQfl : AlgebraicStacks.IsFlat B S hS Q.fst)
     (hQlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS Q.fst) :
     Space.IsFlat B S hS p₁ ∧ Space.IsLocallyOfFinitePresentation B S hS p₁ := by
@@ -154,15 +156,16 @@ theorem isFlat_isLocallyOfFinitePresentation_pullback_fst_of_isFlat
   have hc' := hsm hc
   exact ⟨(isFlat_algebraicSpaceStackMap_iff.{u, w} B S hS hT hY₁ p₁).1
       ((AlgebraicStacks.isFlat_iff_of_twoIso B S hS _ _
-        (Bicategory.InducedBicategory.isoHom e₁)).1
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom e₁)).1
         (AlgebraicStacks.isFlat_comp B S hS c' Q.fst
           (AlgebraicStacks.isFlat_of_isSmooth B S hS c' hc') hQfl)),
     (isLocallyOfFinitePresentation_algebraicSpaceStackMap_iff.{u, w} B S hS hT hY₁ p₁).1
       ((AlgebraicStacks.isLocallyOfFinitePresentation_iff_of_twoIso B S hS _ _
-        (Bicategory.InducedBicategory.isoHom e₁)).1
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom e₁)).1
         (AlgebraicStacks.isLocallyOfFinitePresentation_comp B S hS c' Q.fst
           (AlgebraicStacks.isLocallyOfFinitePresentation_of_isSmooth B S hS c' hc') hQlfp))⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

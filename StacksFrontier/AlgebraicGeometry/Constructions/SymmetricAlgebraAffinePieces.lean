@@ -91,28 +91,28 @@ variable {X : Scheme.{u'}} (E : SheafOfModules.{u'} X.ringCatSheaf) [E.IsQuasico
 over an affine open**, for `E` quasi-coherent: this is
 `Stacks.SymGraded.bijective_sheafifyUnit_app_of_isAffineOpen`, stated for
 `PresheafOfModules.symPowInt` rather than for `Stacks.SymGraded.siteGradedPiece`. -/
-theorem bijective_symmetricAlgebra_sheafifyUnit_of_isAffineOpen (hV : IsAffineOpen V) (n : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.bijective_symmetricAlgebra_sheafifyUnit_of_isAffineOpen (hV : IsAffineOpen V) (n : ℤ) :
     Function.Bijective (PresheafOfModules.Hom.app
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-        (PresheafOfModules.symPowInt n E.val)) (op V)) :=
+      (Stacks.PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+        (Stacks.PresheafOfModules.symPowInt n E.val)) (op V)) :=
   Stacks.SymGraded.bijective_sheafifyUnit_app_of_isAffineOpen E hV n
 
 /-- **`Symⁿ` of the sections of `E` over an affine open is the sections of `Symⁿ(E)` there**: the
 affine-chart identification `Γ(V, Symⁿ(E)) = Symⁿ_{Γ(X, V)}(Γ(E, V))` for the homogeneous pieces
 of `AlgebraicGeometry.Scheme.Modules.symmetricAlgebra`. -/
-def symmetricAlgebraPieceEquiv (hV : IsAffineOpen V) (n : ℤ) :
-    ((PresheafOfModules.symPowInt n E.val).obj (op V) : Type u') ≃
-      (((symmetricAlgebra X E).piece n).val.obj (op V) : Type u') :=
-  Equiv.ofBijective _ (bijective_symmetricAlgebra_sheafifyUnit_of_isAffineOpen E hV n)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceEquiv (hV : IsAffineOpen V) (n : ℤ) :
+    ((Stacks.PresheafOfModules.symPowInt n E.val).obj (op V) : Type u') ≃
+      (((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n).val.obj (op V) : Type u') :=
+  Equiv.ofBijective _ (Stacks.AlgebraicGeometry.Scheme.Modules.bijective_symmetricAlgebra_sheafifyUnit_of_isAffineOpen E hV n)
 
 /-- The equivalence `symmetricAlgebraPieceEquiv E hV n` is given by the component at `V` of the
 sheafification unit of `PresheafOfModules.symPowInt n E.val`. -/
 @[simp]
-theorem symmetricAlgebraPieceEquiv_apply (hV : IsAffineOpen V) (n : ℤ)
-    (x : (PresheafOfModules.symPowInt n E.val).obj (op V)) :
-    symmetricAlgebraPieceEquiv E hV n x =
-      PresheafOfModules.Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-        (PresheafOfModules.symPowInt n E.val)) (op V) x := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceEquiv_apply (hV : IsAffineOpen V) (n : ℤ)
+    (x : (Stacks.PresheafOfModules.symPowInt n E.val).obj (op V)) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceEquiv E hV n x =
+      PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+        (Stacks.PresheafOfModules.symPowInt n E.val)) (op V) x := rfl
 
 end AlgebraicGeometry.Scheme.Modules
 

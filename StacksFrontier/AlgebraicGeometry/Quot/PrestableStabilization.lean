@@ -54,11 +54,13 @@ part (2)); this is `AlgebraicGeometry.CurveFamily.HasFibresOfGenus`.
 * [Stacks Project, Tag 0E6V](https://stacks.math.columbia.edu/tag/0E6V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -105,3 +107,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

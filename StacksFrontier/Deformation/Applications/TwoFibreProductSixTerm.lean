@@ -42,12 +42,13 @@ universe, does not apply, while this statement does.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Linearity from naturality, at an arbitrary module -/
 
 section Linearity
-open CategoryTheory
+open _root_.CategoryTheory
 universe uR vM z₁ z₂
 
 /-- A natural family of maps between the values of two linear functors on finitely generated
@@ -105,7 +106,7 @@ end Linearity
 /-! ### Square-zero extensions read over two different bases -/
 
 section Crossing
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -143,7 +144,7 @@ end Crossing
 /-! ### Comparison of two cocartesian lifts of one arrow -/
 
 section Cocartesian
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂
 
 /-- Two strongly cocartesian lifts of the same arrow of the base out of the same object have
@@ -222,3 +223,4 @@ end Cocartesian
 
 end Deformation
 
+end Stacks

@@ -56,7 +56,7 @@ than by conversion.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.TwistMultTransport
 open scoped TensorProduct
 

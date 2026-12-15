@@ -121,7 +121,7 @@ of `Tot(- ⊗_O B)` in the derived category, presented through the K-flat object
 category. -/
 def derivedTensorFlipObjQuotientIso
     (B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O) ⋙
+    CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O) ⋙
         (kFlatQ.{c, u, d} X ⋙ (derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B)) ≅
       (kFlatTensorToDerived X).flip.obj B :=
   letI := Localization.Lifting₂.snd (kFlatComplexQ X) DerivedCategory.Q
@@ -131,7 +131,7 @@ def derivedTensorFlipObjQuotientIso
     (kFlatTensorToDerived X) (derivedTensorBifunctor X) B
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O))
+      (CategoryTheory.ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O))
       ((derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B)) ≪≫
     Localization.Lifting.iso (kFlatComplexQ X) (kFlatComplexQuasiIso X)
       ((kFlatTensorToDerived X).flip.obj B)
@@ -142,7 +142,7 @@ along the K-flat complexes and followed by `DerivedCategory.Qh`, is the class of
 `Tot(- ⊗_O B)`. -/
 def bifunctorPhiRQuotientIso
     (B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O) ⋙
+    CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O) ⋙
         ((kFlatObjects.{c, u, u} X.O).ι ⋙
           Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhiR
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) B ⋙ DerivedCategory.Qh) ≅
@@ -174,7 +174,7 @@ def derivedTensorFlipObjLiftingIso
         Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhiR
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) B ⋙ DerivedCategory.Qh :=
   letI : Localization.Lifting
-      (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+      (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
       ((HomologicalComplex.homotopyEquivalences
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -182,7 +182,7 @@ def derivedTensorFlipObjLiftingIso
       (kFlatQ.{c, u, d} X ⋙ (derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B)) :=
     ⟨derivedTensorFlipObjQuotientIso X B⟩
   letI : Localization.Lifting
-      (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+      (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
       ((HomologicalComplex.homotopyEquivalences
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -193,7 +193,7 @@ def derivedTensorFlipObjLiftingIso
           DerivedCategory.Qh) :=
     ⟨bifunctorPhiRQuotientIso X B⟩
   Localization.liftNatIso
-    (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+    (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
     ((HomologicalComplex.homotopyEquivalences
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)

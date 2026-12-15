@@ -47,32 +47,34 @@ meeting `V` are computed by one rational function of one scheme.
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order Stacks.Chow
+open _root_.CategoryTheory _root_.Order Stacks.Chow
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image in the function field of the germ at any point of a global section of an integral
 scheme is the germ of that section at the generic point. -/
-theorem Scheme.algebraMap_germ_top_eq_germToFunctionField (X : Scheme.{u}) [IsIntegral X]
+theorem Scheme.algebraMap_germ_top_eq_germToFunctionField (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (x : X) (a : Γ(X, ⊤)) :
     haveI : Nonempty (⊤ : X.Opens) := ⟨⟨x, trivial⟩⟩
     algebraMap (X.presheaf.stalk x) X.functionField (X.presheaf.germ ⊤ x trivial a) =
       X.germToFunctionField ⊤ a := by
   have : Nonempty (⊤ : X.Opens) := ⟨⟨x, trivial⟩⟩
-  unfold Scheme.germToFunctionField
+  unfold AlgebraicGeometry.Scheme.germToFunctionField
   rw [← TopCat.Presheaf.germ_stalkSpecializes X.presheaf (U := ⊤) (y := x) trivial
     ((genericPoint_spec X).specializes trivial)]
   rfl
 
 /-- The extension of function fields of a dominant morphism of integral schemes, read on the
 germs of global sections. -/
-theorem dominantFunctionFieldMap_germToFunctionField_top {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (f : X ⟶ Y) [IsDominant f] (a : Γ(Y, ⊤)) :
+theorem dominantFunctionFieldMap_germToFunctionField_top {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [AlgebraicGeometry.IsDominant f] (a : Γ(Y, ⊤)) :
     haveI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
     haveI : Nonempty (⊤ : Y.Opens) := ⟨⟨genericPoint Y, trivial⟩⟩
     dominantFunctionFieldMap f (Y.germToFunctionField ⊤ a) =
@@ -82,14 +84,14 @@ theorem dominantFunctionFieldMap_germToFunctionField_top {X Y : Scheme.{u}} [IsI
   rw [dominantFunctionFieldMap_germToFunctionField_of_mem f (genericPoint X) ⊤ trivial ⊤ trivial
     le_top a]
   congr 1
-  simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+  simp [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.appTop]
   rfl
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {V : BigFppfOver B S hS} (β : yoneda.obj V ⟶ X) (hβ : IsOpenImmersion B S hS β)
 
@@ -125,7 +127,7 @@ def openChartObjectHom {U U' : ((BigFppfOver.toScheme B S hS).obj V).Opens} (h :
   Over.homMk (ObjectProperty.homMk (((BigFppfOver.toScheme B S hS).obj V).homOfLE h)) (by
     apply B.inclusion.map_injective
     dsimp [ObjectProperty.homMk, openChartObject]
-    rw [← Category.assoc, Scheme.homOfLE_ι])
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι])
 
 /-- The morphism of schemes underlying `openChartObjectHom h` is the inclusion `homOfLE h`. -/
 theorem toScheme_map_openChartObjectHom
@@ -142,7 +144,7 @@ theorem openChartObjectHom_comp_openChartMap
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
   dsimp [openChartObjectHom, openChartMap, ObjectProperty.homMk, openChartObject]
-  exact Scheme.homOfLE_ι _ h
+  exact AlgebraicGeometry.Scheme.homOfLE_ι _ h
 
 /-- For opens `U' ≤ U`, the open chart at `U'` is the open chart at `U` precomposed with the
 inclusion `openChartObjectHom h`. -/
@@ -155,8 +157,8 @@ theorem yoneda_map_openChartObjectHom_comp_openChartToSpace
 
 /-! ### The reading of a rational function on an affine open of an open chart -/
 
-variable [IsIntegral ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+variable [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
 
 section Instances
 
@@ -170,28 +172,28 @@ instance isOpenImmersion_toScheme_map_openChartMap :
 
 /-- The scheme of the open chart object of `U` is locally Noetherian. -/
 instance isLocallyNoetherian_toScheme_obj_openChartObject :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) :=
-  show IsLocallyNoetherian U.toScheme from inferInstance
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) :=
+  show AlgebraicGeometry.IsLocallyNoetherian U.toScheme from inferInstance
 
 /-- The underlying scheme of the open chart object of `U` is locally Noetherian. -/
 instance isLocallyNoetherian_left_openChartObject :
-    IsLocallyNoetherian (openChartObject B S hS V U).left.obj :=
-  show IsLocallyNoetherian U.toScheme from inferInstance
+    AlgebraicGeometry.IsLocallyNoetherian (openChartObject B S hS V U).left.obj :=
+  show AlgebraicGeometry.IsLocallyNoetherian U.toScheme from inferInstance
 
-omit [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- The scheme of the open chart object of a nonempty open `U` is integral. -/
 theorem isIntegral_toScheme_obj_openChartObject
     [Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U))] :
-    IsIntegral ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) :=
+    AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) :=
   _root_.AlgebraicGeometry.isIntegral_of_isOpenImmersion
     ((BigFppfOver.toScheme B S hS).map (openChartMap B S hS V U))
 
-omit [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- For a nonempty open `U`, the morphism of schemes underlying `openChartMap` at `U` is
 dominant. -/
 theorem isDominant_toScheme_map_openChartMap
     [Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U))] :
-    IsDominant ((BigFppfOver.toScheme B S hS).map (openChartMap B S hS V U)) :=
+    AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map (openChartMap B S hS V U)) :=
   Stacks.Chow.isDominant_of_isOpenImmersion _
 
 /-- For opens `U' ≤ U`, the morphism of schemes underlying `openChartObjectHom h` is an open
@@ -208,16 +210,16 @@ end Instances
 /-- **The reading of the rational functions of `X` on an affine open `U` of an open chart.** It
 is `AlgebraicGeometry.Space.rationalFunctionsToFunctionField` at the chart `U ⟶ V ⟶ X`. -/
 def openChartRationalFunction (U : ((BigFppfOver.toScheme B S hS).obj V).Opens)
-    (hU : IsAffineOpen U) (w : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) (w : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) :
     haveI : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) := ⟨w⟩
     haveI := isIntegral_toScheme_obj_openChartObject B S hS U
     rationalFunctions B S hS hX →+*
       ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)).functionField :=
-  haveI : IsAffine (openChartObject B S hS V U).left.obj := hU
+  haveI : AlgebraicGeometry.IsAffine (openChartObject B S hS V U).left.obj := hU
   haveI : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) := ⟨w⟩
-  haveI : IsIntegral (openChartObject B S hS V U).left.obj :=
+  haveI : AlgebraicGeometry.IsIntegral (openChartObject B S hS V U).left.obj :=
     isIntegral_toScheme_obj_openChartObject B S hS U
-  haveI : IsLocallyNoetherian (openChartObject B S hS V U).left.obj :=
+  haveI : AlgebraicGeometry.IsLocallyNoetherian (openChartObject B S hS V U).left.obj :=
     isLocallyNoetherian_toScheme_obj_openChartObject B S hS U
   rationalFunctionsToFunctionField B S hS hX (openChartObject B S hS V U) w
     (openChartToSpace B S hS β U) (isEtale_openChartToSpace B S hS β hβ U)
@@ -226,7 +228,7 @@ def openChartRationalFunction (U : ((BigFppfOver.toScheme B S hS).obj V).Opens)
 chart, the reading of a rational function on `U'` is the restriction of its reading on `U`. -/
 theorem openChartRationalFunction_homOfLE
     {U U' : ((BigFppfOver.toScheme B S hS).obj V).Opens} (h : U' ≤ U)
-    (hU : IsAffineOpen U) (hU' : IsAffineOpen U')
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hU' : AlgebraicGeometry.IsAffineOpen U')
     (w : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U))
     (w' : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U'))
     (f : rationalFunctions B S hS hX) :
@@ -234,7 +236,7 @@ theorem openChartRationalFunction_homOfLE
     haveI : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U')) := ⟨w'⟩
     haveI := isIntegral_toScheme_obj_openChartObject B S hS U
     haveI := isIntegral_toScheme_obj_openChartObject B S hS U'
-    haveI : IsDominant ((BigFppfOver.toScheme B S hS).map (openChartObjectHom B S hS h)) :=
+    haveI : AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map (openChartObjectHom B S hS h)) :=
       Stacks.Chow.isDominant_of_isOpenImmersion _
     openChartRationalFunction B S hS hX β hβ U' hU' w' f =
       dominantFunctionFieldMap ((BigFppfOver.toScheme B S hS).map (openChartObjectHom B S hS h))
@@ -243,16 +245,16 @@ theorem openChartRationalFunction_homOfLE
   have : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U')) := ⟨w'⟩
   have := isIntegral_toScheme_obj_openChartObject B S hS U
   have := isIntegral_toScheme_obj_openChartObject B S hS U'
-  have : IsAffine (openChartObject B S hS V U).left.obj := hU
-  have : IsAffine (openChartObject B S hS V U').left.obj := hU'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) := hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U')) := hU'
+  have : AlgebraicGeometry.IsAffine (openChartObject B S hS V U).left.obj := hU
+  have : AlgebraicGeometry.IsAffine (openChartObject B S hS V U').left.obj := hU'
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U')) := hU'
   set g := openChartObjectHom B S hS h
   set i := (BigFppfOver.toScheme B S hS).map g
-  have : IsDominant i := Stacks.Chow.isDominant_of_isOpenImmersion _
-  have : IsIntegral (openChartObject B S hS V U).left.obj :=
+  have : AlgebraicGeometry.IsDominant i := Stacks.Chow.isDominant_of_isOpenImmersion _
+  have : AlgebraicGeometry.IsIntegral (openChartObject B S hS V U).left.obj :=
     isIntegral_toScheme_obj_openChartObject B S hS U
-  have : IsIntegral (openChartObject B S hS V U').left.obj :=
+  have : AlgebraicGeometry.IsIntegral (openChartObject B S hS V U').left.obj :=
     isIntegral_toScheme_obj_openChartObject B S hS U'
   have hc : IsEtale B S hS (openChartToSpace B S hS β U) := isEtale_openChartToSpace B S hS β hβ U
   have hcc : yoneda.map g ≫ openChartToSpace B S hS β U = openChartToSpace B S hS β U' :=
@@ -262,8 +264,8 @@ theorem openChartRationalFunction_homOfLE
     exact isEtale_openChartToSpace B S hS β hβ U'
   have key := rationalFunctionsToTotalFractionRing_comp_eq B S hS hX g hc hc'
     ((dominantFunctionFieldMap i).comp
-      ((openChartObject B S hS V U).left.obj.totalFractionRingToFunctionField w))
-    ((openChartObject B S hS V U').left.obj.totalFractionRingToFunctionField w')
+      ((AlgebraicGeometry.Scheme.totalFractionRingToFunctionField (openChartObject B S hS V U).left.obj w)))
+    ((AlgebraicGeometry.Scheme.totalFractionRingToFunctionField (openChartObject B S hS V U').left.obj w'))
     (fun a ↦ by
       rw [RingHom.comp_apply, Scheme.totalFractionRingToFunctionField_algebraMap,
         Scheme.totalFractionRingToFunctionField_algebraMap,
@@ -282,9 +284,9 @@ theorem openChartRationalFunction_homOfLE
 
 /-- The function field maps of dominant morphisms of integral schemes compose along a commuting
 triangle. -/
-private theorem dominantFunctionFieldMap_apply_of_comp_eq {X Y Z : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] [IsIntegral Z] (f : X ⟶ Y) (ι : Y ⟶ Z) (ι' : X ⟶ Z) [IsDominant f]
-    [IsDominant ι] [IsDominant ι'] (h : f ≫ ι = ι') (a : Z.functionField) :
+private theorem dominantFunctionFieldMap_apply_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z] (f : X ⟶ Y) (ι : Y ⟶ Z) (ι' : X ⟶ Z) [AlgebraicGeometry.IsDominant f]
+    [AlgebraicGeometry.IsDominant ι] [AlgebraicGeometry.IsDominant ι'] (h : f ≫ ι = ι') (a : Z.functionField) :
     dominantFunctionFieldMap f (dominantFunctionFieldMap ι a) = dominantFunctionFieldMap ι' a := by
   subst h
   rw [dominantFunctionFieldMap_comp]
@@ -295,7 +297,7 @@ include hβ in
 theorem exists_functionField_forall_openChartRationalFunction
     (f : rationalFunctions B S hS hX) :
     ∃ g : ((BigFppfOver.toScheme B S hS).obj V).functionField,
-      ∀ (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hU : IsAffineOpen U)
+      ∀ (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
         (w : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)),
         haveI : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) := ⟨w⟩
         haveI := isIntegral_toScheme_obj_openChartObject B S hS U
@@ -306,7 +308,7 @@ theorem exists_functionField_forall_openChartRationalFunction
   set T := (BigFppfOver.toScheme B S hS).obj V
   have hgen : ∀ (U : T.Opens), Nonempty U → _root_.genericPoint T ∈ U := fun U ⟨w⟩ ↦
     ((genericPoint_spec T).mem_open_set_iff U.is_open').2 ⟨w.val, trivial, w.property⟩
-  obtain ⟨U₀, hU₀, hηU₀, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U₀, hU₀, hηU₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (x := _root_.genericPoint T) (U := (⊤ : T.Opens)) trivial
   set w₀ : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U₀) :=
     (⟨_root_.genericPoint T, hηU₀⟩ : U₀)
@@ -322,7 +324,7 @@ theorem exists_functionField_forall_openChartRationalFunction
   set ιU := (BigFppfOver.toScheme B S hS).map (openChartMap B S hS V U) with hιU
   have hηU : _root_.genericPoint T ∈ U := hgen U ⟨⟨w.val, w.property⟩⟩
   obtain ⟨U', hU', hηU', hU'le⟩ :=
-    exists_isAffineOpen_mem_and_subset (show _root_.genericPoint T ∈ U ⊓ U₀ from ⟨hηU, hηU₀⟩)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show _root_.genericPoint T ∈ U ⊓ U₀ from ⟨hηU, hηU₀⟩)
   set w' : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U') :=
     (⟨_root_.genericPoint T, hηU'⟩ : U')
   have : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U')) := ⟨w'⟩
@@ -332,8 +334,8 @@ theorem exists_functionField_forall_openChartRationalFunction
   have h₀ : U' ≤ U₀ := fun x hx ↦ (hU'le hx).2
   set i₁ := (BigFppfOver.toScheme B S hS).map (openChartObjectHom B S hS h₁) with hi₁
   set i₀ := (BigFppfOver.toScheme B S hS).map (openChartObjectHom B S hS h₀) with hi₀
-  have : IsDominant i₁ := Stacks.Chow.isDominant_of_isOpenImmersion _
-  have : IsDominant i₀ := Stacks.Chow.isDominant_of_isOpenImmersion _
+  have : AlgebraicGeometry.IsDominant i₁ := Stacks.Chow.isDominant_of_isOpenImmersion _
+  have : AlgebraicGeometry.IsDominant i₀ := Stacks.Chow.isDominant_of_isOpenImmersion _
   have e₁ := openChartRationalFunction_homOfLE B S hS hX β hβ h₁ hU hU' w w' f
   have e₀ := openChartRationalFunction_homOfLE B S hS hX β hβ h₀ hU₀ hU' w₀ w' f
   apply (dominantFunctionFieldMap i₁).injective
@@ -406,14 +408,14 @@ a rational function of the scheme `V` whose restriction to every affine open of 
 reading of `f` there. If the generic point of a prime divisor `Z` of `X` is the image of a point
 `v` of codimension one of `V`, then `ord_Z(f) = ord_v(g)`. -/
 theorem PrimeDivisor.ord_eq_scheme_ord_of_isOpenImmersion (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (v : (BigFppfOver.toScheme B S hS).obj V)
     (hv : pointsMap B S hS (yoneda.obj V) β ((pointsEquivScheme B S hS V).symm v) =
       Z.genericPoint B S hS X)
     (hcoh : coheight v = 1) (f : (rationalFunctions B S hS hX)ˣ)
     (g : ((BigFppfOver.toScheme B S hS).obj V).functionField)
-    (hg : ∀ (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hU : IsAffineOpen U)
+    (hg : ∀ (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
         (w : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)),
         haveI : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) := ⟨w⟩
         haveI := isIntegral_toScheme_obj_openChartObject B S hS U
@@ -423,7 +425,7 @@ theorem PrimeDivisor.ord_eq_scheme_ord_of_isOpenImmersion (hInt : IsIntegralSpac
             g) :
     (genericFractionEmbedding B S hS hX hdec hInt hN).ord f Z =
       ((BigFppfOver.toScheme B S hS).obj V).ord g v := by
-  obtain ⟨U, hU, hvU, -⟩ := exists_isAffineOpen_mem_and_subset (x := v)
+  obtain ⟨U, hU, hvU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := v)
     (U := (⊤ : ((BigFppfOver.toScheme B S hS).obj V).Opens)) trivial
   obtain ⟨u, hιu⟩ : ∃ u : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U),
       (BigFppfOver.toScheme B S hS).map (openChartMap B S hS V U) u = v :=
@@ -436,10 +438,10 @@ theorem PrimeDivisor.ord_eq_scheme_ord_of_isOpenImmersion (hInt : IsIntegralSpac
       Z.genericPoint B S hS X := by
     rwa [hιu]
   let N := openChartNeighborhood B S hS hX β hβ U u _ hu
-  have : IsAffine N.scheme.left.obj := hU
-  have : IsIntegral N.scheme.left.obj :=
+  have : AlgebraicGeometry.IsAffine N.scheme.left.obj := hU
+  have : AlgebraicGeometry.IsIntegral N.scheme.left.obj :=
     isIntegral_toScheme_obj_openChartObject B S hS U
-  have : IsLocallyNoetherian N.scheme.left.obj :=
+  have : AlgebraicGeometry.IsLocallyNoetherian N.scheme.left.obj :=
     isLocallyNoetherian_toScheme_obj_openChartObject B S hS U
   have hcohN : coheight N.point = 1 := by
     have h1 : coheight (U.ι u) = coheight u := Scheme.coheight_opens U u
@@ -460,3 +462,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

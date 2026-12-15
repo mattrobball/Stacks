@@ -140,8 +140,8 @@ have independent ones.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -220,7 +220,7 @@ dropped: `AlgebraicGeometry.RingedToposSiteHom` asks only for continuity of `f.u
 merely continuous functor `f^*` need not be exact and the conclusion is false.  See the
 implementation notes. -/
 def PullbackPreservesIsFlat (f : AlgebraicGeometry.RingedToposSiteHom X Y) : Prop :=
-  f.u.IsMorphismOfSites Y.J X.J →
+  (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) →
     ∀ M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O),
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) M →
         AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O)
@@ -237,7 +237,7 @@ Stacks 05VD.  No tag is placed here: the hypothesis `hpf` is a `Prop` the source
 carry and which no declaration in either tree concludes, so a tag would read as progress on a
 clause that is still open. -/
 theorem isFlat_pullbackComplex_X (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hflatK : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O)
@@ -253,7 +253,7 @@ its third term is flat.
 As for `PullbackPreservesIsFlat`, the morphism-of-sites hypothesis is part of the statement of
 the source and cannot be dropped. -/
 def PullbackPreservesShortExact (f : AlgebraicGeometry.RingedToposSiteHom X Y) : Prop :=
-  f.u.IsMorphismOfSites Y.J X.J →
+  (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) →
     ∀ T : ShortComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)),
       T.ShortExact → AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) T.X₃ →
         (@ShortComplex.map
@@ -367,7 +367,7 @@ lemma hasTotal_sheafOfModules :
 /-- The pullback of a bounded above complex of flat modules is K-flat: its terms are flat by
 Tag 05VD and it is still bounded above, so Tag 06YQ applies on the source. -/
 theorem kFlat_pullbackComplex_of_isStrictlyLE (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) (b : ℤ)
     [L.IsStrictlyLE b]
@@ -385,7 +385,7 @@ theorem kFlat_pullbackComplex_of_isStrictlyLE (f : AlgebraicGeometry.RingedTopos
 modules is K-flat: `f^*` is a left adjoint, so it commutes with the colimit degreewise, and
 each stage pulls back to a bounded above complex of flat modules. -/
 theorem kFlat_pullbackComplex_of_isColimit (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (D : ℕ ⥤ CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (c : Cocone D) (hc : IsColimit c)
@@ -413,7 +413,7 @@ theorem kFlat_pullbackComplex_of_isColimit (f : AlgebraicGeometry.RingedToposSit
 bounded above complexes of flat modules, is K-flat.  This is the shape in which
 `Stacks.SheafOfModules.KFlatResolution.exists_resolution_colimit` hands the resolution back. -/
 theorem kFlat_pullbackComplex_colimit (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (D : ℕ ⥤ CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hLE : ∀ n : ℕ, ∃ b : ℤ, (D.obj n).IsStrictlyLE b)
@@ -454,7 +454,7 @@ the sequential colimit of its canonical truncations, each of which is bounded ab
 terms, so the engine applies.  This is the acyclic case of the source's argument; acyclicity
 itself is used only to know the cycles are flat (Tag 0G7C). -/
 theorem kFlat_pullbackComplex_of_isFlat_cycles (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O)
@@ -476,7 +476,7 @@ of `M` are used for nothing else.
 is this statement with that hypothesis discharged. -/
 theorem kFlat_pullbackComplex_of_acyclic_of_cyclesIsFlat
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (hcyc : CyclesIsFlat Y)
     (M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
@@ -501,7 +501,7 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
 /-- Pullback of a short exact sequence of complexes whose third complex has flat terms is
 short exact, degree by degree, by Tag 0G6R. -/
 theorem shortExact_map_pullbackComplex (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hex : PullbackPreservesShortExact f)
     (S : ShortComplex (CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       Y.O)) ℤ))
@@ -561,7 +561,7 @@ complex of `α` is the source of `α`, so for `α` out of a colimit cocone the e
 two spellings agree by projection. -/
 theorem kFlat_pullbackComplex_kernelSequence_X₂
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (D : ℕ ⥤ CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (c : Cocone D) (hc : IsColimit c)
@@ -585,7 +585,7 @@ of complexes of `O`-modules with `S₃` of flat terms, `f^*S₃` is K-flat as so
 `f^*S₂` are:  the pulled-back sequence is still short exact (Tag 0G6R) and Tag 0G7B gives the
 third term.  Stated at an abstract short complex. -/
 theorem kFlat_pullbackComplex_of_shortExact (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (hex : PullbackPreservesShortExact f)
     (S : ShortComplex
@@ -606,7 +606,7 @@ theorem kFlat_pullbackComplex_of_shortExact (f : AlgebraicGeometry.RingedToposSi
 The pullback of a K-flat complex of `O`-modules with flat terms along a morphism of ringed
 topoi is a K-flat complex of `O'`-modules. -/
 theorem kFlat_pullbackComplex (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (hex : PullbackPreservesShortExact f)
     (hcyc : CyclesIsFlat Y)

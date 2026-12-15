@@ -66,17 +66,19 @@ small Zariski site neither implication does, so that statement is made for every
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG for "of finite presentation" (Modules on Sites, Definition 03DL (7)),
 on the big site `(Sch/S)_τ`, for every `τ ∈ {Zariski, étale, smooth, syntomic, fppf}`.**  A
@@ -88,7 +90,7 @@ smooth, syntomic, fppf}, at the functor 𝓕 ↦ 𝓕ᵃ of 03DX"]
 theorem isFinitePresentationOnSite_baseAssociatedModule_iff (τ : SiteKind) (𝓕 : S.Modules)
     [𝓕.IsQuasicoherent] :
     SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-      ((baseAssociatedModule B S hS τ).obj 𝓕).IsFinitePresentationOnSite :=
+      (SheafOfModules.IsFinitePresentationOnSite ((baseAssociatedModule B S hS τ).obj 𝓕)) :=
   (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).trans
     ((isFinitePresentation_baseAssociatedModule_iff B S hS τ 𝓕).trans
       (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).symm)
@@ -97,7 +99,7 @@ end BigFppfOver
 
 namespace SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG for "of finite presentation" (Modules on Sites, Definition 03DL (7)),
 on the small Zariski site `S_Zar`.**  An `𝒪_S`-module `𝓕` is of finite presentation if and
@@ -106,7 +108,7 @@ functor of Descent, Proposition 03DX (2).  On this site no quasi-coherence is ne
 @[stacks 05VG "of finite presentation (03DL (7)), on S_Zar, at the functor 𝓕 ↦ 𝓕ᵃ of 03DX"]
 theorem isFinitePresentationOnSite_iff_associatedModule (𝓕 : S.Modules) :
     SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-      ((associatedModule B S hS).obj 𝓕).IsFinitePresentationOnSite :=
+      (SheafOfModules.IsFinitePresentationOnSite ((associatedModule B S hS).obj 𝓕)) :=
   (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).trans
     ((isFinitePresentation_iff_associatedModule B S hS 𝓕).trans
       (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).symm)
@@ -115,7 +117,7 @@ end SmallZariski
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG for "of finite presentation" (Modules on Sites, Definition 03DL (7)),
 on the small étale site `S_étale`.**  A quasi-coherent `𝒪_S`-module `𝓕` is of finite
@@ -124,7 +126,7 @@ presentation if and only if `𝓕^a` is of finite presentation as an `𝒪`-modu
 @[stacks 05VG "of finite presentation (03DL (7)), on S_étale, at the functor 𝓕 ↦ 𝓕ᵃ of 03DX"]
 theorem isFinitePresentationOnSite_iff_associatedModule (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent] :
     SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-      ((associatedModule B S hS).obj 𝓕).IsFinitePresentationOnSite :=
+      (SheafOfModules.IsFinitePresentationOnSite ((associatedModule B S hS).obj 𝓕)) :=
   (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).trans
     ((isFinitePresentation_associatedModule_iff B S hS 𝓕 h𝓕).trans
       (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).symm)
@@ -133,7 +135,7 @@ end SmallEtale
 
 namespace SmallFlatSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- **Descent, Lemma 05VG for "of finite presentation" (Modules on Sites, Definition 03DL (7)),
 on the small site `S_τ`, for every `τ ∈ {smooth, syntomic, fppf}`.**  A quasi-coherent
@@ -143,7 +145,7 @@ on the small site `S_τ`, for every `τ ∈ {smooth, syntomic, fppf}`.**  A quas
 at the functor 𝓕 ↦ 𝓕ᵃ"]
 theorem isFinitePresentationOnSite_iff_associatedModule (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-      ((associatedModule B S hS κ).obj 𝓕).IsFinitePresentationOnSite :=
+      (SheafOfModules.IsFinitePresentationOnSite ((associatedModule B S hS κ).obj 𝓕)) :=
   (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).trans
     ((isFinitePresentation_iff_associatedModule B S hS κ 𝓕).trans
       (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).symm)
@@ -151,8 +153,9 @@ theorem isFinitePresentationOnSite_iff_associatedModule (𝓕 : S.Modules) [𝓕
 end SmallFlatSite
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {S : Scheme.{u}} (Bf : BigFppfSite.{u}) (hf : Bf.Contains S) (Be : BigEtaleSite.{u})
+variable {S : AlgebraicGeometry.Scheme.{u}} (Bf : BigFppfSite.{u}) (hf : Bf.Contains S) (Be : BigEtaleSite.{u})
   (he : Be.Contains S) (Bz : BigZariskiSite.{u}) (hz : Bz.Contains S)
 
 /-- **Descent, Lemma 05VG, for the property "of finite presentation" (Modules on Sites,
@@ -167,13 +170,13 @@ the site of opens of `S`. -/
 on S_Zar, on S_étale, and on S_τ for τ ∈ {smooth, syntomic, fppf}"]
 theorem isFinitePresentationOnSite_iff_associatedModule (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     (∀ τ : SiteKind, SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-        ((BigFppfOver.baseAssociatedModule Bf S hf τ).obj 𝓕).IsFinitePresentationOnSite) ∧
+        (SheafOfModules.IsFinitePresentationOnSite ((BigFppfOver.baseAssociatedModule Bf S hf τ).obj 𝓕))) ∧
       (SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-        ((SmallZariski.associatedModule Bz S hz).obj 𝓕).IsFinitePresentationOnSite) ∧
+        (SheafOfModules.IsFinitePresentationOnSite ((SmallZariski.associatedModule Bz S hz).obj 𝓕))) ∧
       (SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-        ((SmallEtale.associatedModule Be S he).obj 𝓕).IsFinitePresentationOnSite) ∧
+        (SheafOfModules.IsFinitePresentationOnSite ((SmallEtale.associatedModule Be S he).obj 𝓕))) ∧
       ∀ κ : FlatSiteKind, SheafOfModules.IsFinitePresentationOnSite (R := S.ringCatSheaf) 𝓕 ↔
-        ((SmallFlatSite.associatedModule Bf S hf κ).obj 𝓕).IsFinitePresentationOnSite :=
+        (SheafOfModules.IsFinitePresentationOnSite ((SmallFlatSite.associatedModule Bf S hf κ).obj 𝓕)) :=
   ⟨fun τ ↦ BigFppfOver.isFinitePresentationOnSite_baseAssociatedModule_iff Bf S hf τ 𝓕,
     SmallZariski.isFinitePresentationOnSite_iff_associatedModule Bz S hz 𝓕,
     SmallEtale.isFinitePresentationOnSite_iff_associatedModule Be S he 𝓕,
@@ -184,3 +187,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

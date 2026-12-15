@@ -61,18 +61,20 @@ index functor.
 * [Stacks Project, Tag 0H0F](https://stacks.math.columbia.edu/tag/0H0F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### The index functor of Stacks 06W1 -/
 
@@ -114,15 +116,15 @@ theorem etaleIndexIso_naturality (x : 𝒳)
 object of `𝒳` lying over an affine scheme. -/
 theorem isAffine_etaleIndex_obj (x : 𝒳)
     (T : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x))
-    (hT : IsAffine ((SmallEtale.toScheme E _ _).obj T)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj ((etaleIndex B E h S hS p hp x).obj T))) :=
-  IsAffine.of_isIso (etaleIndexIso B E h S hS p hp x T).hom
+    (hT : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj T)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj ((etaleIndex B E h S hS p hp x).obj T))) :=
+  AlgebraicGeometry.IsAffine.of_isIso (etaleIndexIso B E h S hS p hp x T).hom
 
 /-- The index functor sends a morphism of the small étale site to an arrow of `𝒳` lying over an
 étale morphism of schemes. -/
 theorem etale_etaleIndex_map (x : 𝒳)
     {T T' : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)} (g : T ⟶ T') :
-    Etale ((BigFppfOver.toScheme B S hS).map (p.map ((etaleIndex B E h S hS p hp x).map g))) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p.map ((etaleIndex B E h S hS p hp x).map g))) := by
   have hg := SmallEtale.etale_toScheme_map g
   have hcomp : (BigFppfOver.toScheme B S hS).map (p.map ((etaleIndex B E h S hS p hp x).map g)) =
       (etaleIndexIso B E h S hS p hp x T).hom ≫ (SmallEtale.toScheme E _ _).map g ≫
@@ -161,13 +163,13 @@ theorem bijective_restrictionBaseChange_restrictModuleToSmallEtale_iff
 noncomputable abbrev etaleTop (x : 𝒳) :
     SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) :=
   ⟨Over.mk (𝟙 (E.obj (p.obj x).left.obj (contains_base B E h S hS p x))),
-    show Etale (E.inclusion.map (𝟙 (E.obj (p.obj x).left.obj (contains_base B E h S hS p x)))) by
-      change Etale (𝟙 _); infer_instance⟩
+    show AlgebraicGeometry.Etale (E.inclusion.map (𝟙 (E.obj (p.obj x).left.obj (contains_base B E h S hS p x)))) by
+      change AlgebraicGeometry.Etale (𝟙 _); infer_instance⟩
 
 /-- The arrow of the small étale site of the scheme below `x'` from the chart of an arrow
 `f : x ⟶ x'` lying over an étale morphism to the final object. -/
 noncomputable abbrev etaleChartToTop {x x' : 𝒳} (f : x ⟶ x')
-    (hf : Etale (B.inclusion.map (p.map f).left)) :
+    (hf : AlgebraicGeometry.Etale (B.inclusion.map (p.map f).left)) :
     etaleChart B E h S hS p f hf ⟶ etaleTop B E h S hS p x' :=
   ObjectProperty.homMk (Over.homMk (smallEtaleBaseMorphism B E h S hS p f) (Category.comp_id _))
 
@@ -176,7 +178,7 @@ functor.** For `f : x ⟶ x'` lying over an étale morphism, `f` is isomorphic a
 to the image under the index functor at `x'` of the arrow from the chart of `f` to the final
 object. -/
 theorem exists_arrowIso_etaleIndex {x x' : 𝒳} (f : x ⟶ x')
-    (hf : Etale (B.inclusion.map (p.map f).left)) :
+    (hf : AlgebraicGeometry.Etale (B.inclusion.map (p.map f).left)) :
     ∃ (e₁ : x ≅ (etaleIndex B E h S hS p hp x').obj (etaleChart B E h S hS p f hf))
       (e₂ : x' ≅ (etaleIndex B E h S hS p hp x').obj (etaleTop B E h S hS p x')),
       f ≫ e₂.hom = e₁.hom ≫ (etaleIndex B E h S hS p hp x').map
@@ -244,36 +246,37 @@ theorem bijective_restrictionBaseChange_affineChartModule_iff (x : AffineCategor
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **A covering sieve of the associated affine étale site contains a finite family lying over an
 étale covering.** -/
-theorem exists_etale_refinement (hp : p.IsFiberedInGroupoids) {U : AffineCategory B S hS p}
+theorem exists_etale_refinement (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U : AffineCategory B S hS p}
     (T : Sieve U)
     (hT : T ∈ associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS) U) :
     ∃ E : PreZeroHypercover.{u + 1} U, Finite E.I₀ ∧
       (E.map (toScheme B S hS p)).presieve₀ ∈
-        Scheme.precoverage @Etale ((toScheme B S hS p).obj U) ∧ E.sieve₀ ≤ T := by
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale ((toScheme B S hS p).obj U) ∧ E.sieve₀ ≤ T := by
   classical
   have hq := isFiberedInGroupoids_toAffine B S hS p hp
-  have h1 := (Functor.mem_inheritedTopology_iff_functorPushforward (toAffine B S hS p)
+  have h1 := (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward (toAffine B S hS p)
     (BigAffineEtale.topology B.toBigEtaleSite S hS) hq T).1 hT
-  obtain ⟨D, hD, hDle⟩ := exists_covering_refining_sieve
+  obtain ⟨D, hD, hDle⟩ := CategoryTheory.exists_covering_refining_sieve
     (BigAffineEtale.IsCovering B.toBigEtaleSite S hS)
     (BigAffineEtale.precoverage B.toBigEtaleSite S hS)
     (fun {_ _} hR ↦ by obtain ⟨E, rfl, hE⟩ := hR; exact ⟨E, hE, rfl⟩)
     (BigAffineEtale.isSite B.toBigEtaleSite S hS) h1
   have hmem : (D.map (BigAffineFppf.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Etale ((BigAffineFppf.toScheme B S hS).obj ((toAffine B S hS p).obj U)) :=
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale ((BigAffineFppf.toScheme B S hS).obj ((toAffine B S hS p).obj U)) :=
     hD.1.etale
-  replace hmem := (Scheme.presieve₀_mem_precoverage_iff _).mp hmem
+  replace hmem := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hmem
   have hfin : Finite D.I₀ := hD.2.2.1
-  let Tf : BigAffineFppf B S hS ⥤ Scheme.{u} := BigAffineFppf.toScheme B S hS
+  let Tf : BigAffineFppf B S hS ⥤ AlgebraicGeometry.Scheme.{u} := BigAffineFppf.toScheme B S hS
   let X' : D.I₀ → BigAffineFppf B S hS := D.X
   let Df : ∀ i, X' i ⟶ (toAffine B S hS p).obj U := D.f
-  have hmet : ∀ i, Etale (Tf.map (Df i)) := hmem.2
+  have hmet : ∀ i, AlgebraicGeometry.Etale (Tf.map (Df i)) := hmem.2
   have hmsurj : ∀ x, ∃ i, x ∈ Set.range (Tf.map (Df i)) := hmem.1
   have hfac : ∀ i, ∃ (Z : AffineCategory B S hS p) (g : Z ⟶ U)
       (k : X' i ⟶ (toAffine B S hS p).obj Z), T g ∧ k ≫ (toAffine B S hS p).map g = Df i :=
@@ -301,15 +304,15 @@ theorem exists_etale_refinement (hp : p.IsFiberedInGroupoids) {U : AffineCategor
     rw [Tf.map_comp, eqToHom_map] at h3
     exact h3
   refine ⟨⟨D.I₀, z, fun i ↦ φ i ≫ g i⟩, hfin, ?_, ?_⟩
-  · refine (Scheme.presieve₀_mem_precoverage_iff _).mpr ⟨fun x ↦ ?_, fun i ↦ ?_⟩
+  · refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr ⟨fun x ↦ ?_, fun i ↦ ?_⟩
     · obtain ⟨i, y, hy⟩ := hmsurj x
       refine ⟨i, ?_⟩
       change x ∈ Set.range ((toScheme B S hS p).map (φ i ≫ g i))
       rw [hL i]
       refine ⟨(eqToHom (congrArg Tf.obj (hdom i)).symm) y, ?_⟩
-      rwa [← Scheme.Hom.comp_apply, ← Category.assoc, eqToHom_trans, eqToHom_refl,
+      rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Category.assoc, eqToHom_trans, eqToHom_refl,
         Category.id_comp]
-    · change Etale ((toScheme B S hS p).map (φ i ≫ g i))
+    · change AlgebraicGeometry.Etale ((toScheme B S hS p).map (φ i ≫ g i))
       rw [hL i]
       have := hmet i
       infer_instance
@@ -320,3 +323,4 @@ theorem exists_etale_refinement (hp : p.IsFiberedInGroupoids) {U : AffineCategor
 end AlgebraicGeometry.Stack.AffineCategory
 
 end
+end Stacks

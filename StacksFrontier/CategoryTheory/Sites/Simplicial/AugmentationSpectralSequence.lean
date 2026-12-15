@@ -61,14 +61,16 @@ exceeds the `isDefEq` budget.
 * [Stacks Project, Tag 0132](https://stacks.math.columbia.edu/tag/0132)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 open scoped Simplicial
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **An additive functor carries a homotopy of `ℕ`-indexed complexes to a homotopy of the
 extensions by zero.** This is `CategoryTheory.Functor.mapHomotopy` of `Homotopy.extend`. -/
@@ -94,7 +96,7 @@ def mapExtendUpNatHomotopyOfComp {A : Type*} [Category* A] [Preadditive A] [HasZ
             G.mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₁ ≫
         (ComplexShape.embeddingUpNat.extendFunctor A ⋙
           G.mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₂) :=
-  (G.mapExtendUpNatHomotopy H).trans
+  ((Functor.mapExtendUpNatHomotopy G H)).trans
     (Homotopy.ofEq ((ComplexShape.embeddingUpNat.extendFunctor A ⋙
       G.mapHomologicalComplex (ComplexShape.up ℤ)).map_comp ψ₁ ψ₂))
 
@@ -105,7 +107,7 @@ def mapExtendUpNatHomotopyOfId {A : Type*} [Category* A] [Preadditive A] [HasZer
     {Z : CochainComplex A ℕ} {φ : Z ⟶ Z} (H : Homotopy φ (𝟙 Z)) :
     Homotopy ((ComplexShape.embeddingUpNat.extendFunctor A ⋙
         G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) (𝟙 _) :=
-  (G.mapExtendUpNatHomotopy H).trans
+  ((Functor.mapExtendUpNatHomotopy G H)).trans
     (Homotopy.ofEq ((ComplexShape.embeddingUpNat.extendFunctor A ⋙
       G.mapHomologicalComplex (ComplexShape.up ℤ)).map_id Z))
 
@@ -121,7 +123,7 @@ def mapExtendUpNatHomotopyOfCompAt {A : Type*} [Category* A] [Preadditive A] [Ha
     (H : Homotopy φ (ψ₁ ≫ ψ₂)) :
     Homotopy (E.map φ) (E.map ψ₁ ≫ E.map ψ₂) := by
   subst hE
-  exact G.mapExtendUpNatHomotopyOfComp H
+  exact (Functor.mapExtendUpNatHomotopyOfComp G H)
 
 end CategoryTheory.Functor
 
@@ -304,7 +306,7 @@ def spectralSequenceZ :
     Sheaf S.totalTopology AddCommGrpCat.{u} ⥤
       CohomologicalSpectralSequence (Sheaf K AddCommGrpCat.{u}) 1 where
   obj F := (Stacks.Cohomology.CechSpectral.restrictR₀ (show (0 : ℤ) ≤ 1 by omega)).obj
-    (doubleComplex S D K a F).spectralSequence₂
+    (HomologicalComplex₂.spectralSequence₂ (doubleComplex S D K a F))
   map f := (Stacks.Cohomology.CechSpectral.restrictR₀ (show (0 : ℤ) ≤ 1 by omega)).map
     (HomologicalComplex₂.spectralSequenceMap₂ (doubleComplexMap S D K a f))
   map_id F := by
@@ -347,3 +349,4 @@ def spectralSequence :
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

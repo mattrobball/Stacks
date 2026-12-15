@@ -53,15 +53,17 @@ is local on covering sieves.
 * [Stacks Project, Tag 03HE](https://stacks.math.columbia.edu/tag/03HE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Covering sieves of the small étale site are jointly surjective on points -/
@@ -257,7 +259,7 @@ theorem continuous_chartPointsMap (W : SmallEtale B S hS F) :
 inclusion is quasi-compact. -/
 theorem isCompact_preimage_chartPointsMap_range (hF : IsAlgebraicSpace B S hS F)
     {U : Subfunctor F} (hU : IsOpenSubspace B S hS U) (hUqc : IsQuasiCompact B S hS U.ι)
-    (W : SmallEtale B S hS F) (hW : IsAffine (chartScheme W)) :
+    (W : SmallEtale B S hS F) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     IsCompact (chartPointsMap W ⁻¹' Set.range (pointsMap B S hS U.toFunctor U.ι)) := by
   have hAalg : IsAlgebraicSpace B S hS (yoneda.obj ((SmallEtale.toOver B S hS F).obj W)) :=
     isAlgebraicSpace_yoneda B S hS _
@@ -296,7 +298,7 @@ theorem exists_fg_ideal_zeroLocus_eq_preimage_chartPointsMap (hF : IsAlgebraicSp
     (hU : IsOpenSubspace B S hS U)
     (hUT : Set.range (pointsMap B S hS U.toFunctor U.ι) = Tᶜ)
     (hUqc : IsQuasiCompact B S hS U.ι) (W : SmallEtale B S hS F)
-    (hW : IsAffine (chartScheme W)) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     ∃ I : Ideal Γ(chartScheme W, ⊤), I.FG ∧
       chartPointsMap W ⁻¹' T =
         (chartScheme W).zeroLocus (U := ⊤) (I : Set Γ(chartScheme W, ⊤)) := by
@@ -310,7 +312,7 @@ theorem exists_fg_ideal_zeroLocus_eq_preimage_chartPointsMap (hF : IsAlgebraicSp
   have hretro : IsRetrocompact (chartPointsMap W ⁻¹' T)ᶜ :=
     (QuasiSeparatedSpace.isRetrocompact_iff_isCompact hclosed.isOpen_compl).2 hcpt
   obtain ⟨I, hIFG, hI⟩ := exists_fg_ideal_zeroLocus_eq_inter (chartScheme W)
-    (chartPointsMap W ⁻¹' T) hclosed hretro ⊤ (isAffineOpen_top (chartScheme W))
+    (chartPointsMap W ⁻¹' T) hclosed hretro ⊤ (AlgebraicGeometry.isAffineOpen_top (chartScheme W))
   exact ⟨I, hIFG, by simpa using hI⟩
 
 end FiniteTypeIdeal
@@ -318,3 +320,4 @@ end FiniteTypeIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,6 +23,7 @@ coverings. `BasisPresheaf.toPresheafOnBasisOpenStruct` and
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 universe u
@@ -125,3 +126,4 @@ theorem isSheafOnBasis_iff_forall_mem_cofinalSystem
     (fun U' hU' 𝒰' h𝒰' => ?_) hU 𝒰 𝒰ij
   rw [GivenIntersectionCoverings.extend_ij_of_mem hB C ch hU' h𝒰']
   exact h U' hU' 𝒰' h𝒰'
+end Stacks

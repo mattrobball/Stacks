@@ -108,7 +108,7 @@ variable [HasWeakSheafify J CommRingCat.{w}] [J.WEqualsLocallyBijective CommRing
 
 section OnePresentation
 
-variable (E : Functor Cᵒᵖ (Type w)) (α : E ⟶ underlyingPresheaf J B)
+variable (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (α : E ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]
 
 omit [J.WEqualsLocallyBijective CommRingCat.{w}]
@@ -150,7 +150,7 @@ end OnePresentation
 
 section MorphismOfPresentations
 
-variable (E₁ E₂ : Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
+variable (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
   (α₁ : E₁ ⟶ underlyingPresheaf J B) (α₂ : E₂ ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E₁ α₁).hom]
   [Presheaf.IsLocallySurjective J (presentation J A B a E₂ α₂).hom]

@@ -208,7 +208,7 @@ theorem isPullback_subbundleComap :
   rwa [subbundleEmbedding_comp_dualVectorBundleToBase] at sq
 
 /-- The identification of `(p')⁻¹ Y = N' ×_X Y` with the trace of `N'` on `p⁻¹ Y`. -/
-def subbundleComapIso : pullback (dualVectorBundleToBase N') Y.subschemeι ≅
+def subbundleComapIso : Limits.pullback (dualVectorBundleToBase N') Y.subschemeι ≅
     ((subbundleEmbedding N' N inc).ker.comap
       (Y.comap (dualVectorBundleToBase N)).subschemeι).subscheme :=
   (isPullback_subbundleComap N' N inc Y).isoPullback.symm
@@ -304,7 +304,7 @@ theorem chernCap_comap_fundamentalCycle_eq_subbundle (Y : X.IdealSheafData) (k :
   have hZv : RegularSectionSequence.zeroScheme (Y.comap (dualVectorBundleToBase N)).subscheme
       ((Scheme.Modules.pullback (Y.comap (dualVectorBundleToBase N)).subschemeι).obj
         (dualSheaf (subbundleDualPullback N E)))
-      (pullbackGlobalSections (Y.comap (dualVectorBundleToBase N)).subschemeι
+      (AlgebraicGeometry.pullbackGlobalSections (Y.comap (dualVectorBundleToBase N)).subschemeι
         (dualSheaf (subbundleDualPullback N E)) (subbundleSection N E pr)) =
       (subbundleEmbedding N' N inc).ker.comap (Y.comap (dualVectorBundleToBase N)).subschemeι := by
     rw [Stacks.RegularSectionSequence.zeroScheme_pullbackGlobalSections _ _ e,
@@ -332,7 +332,7 @@ theorem chernCap_comap_fundamentalCycle_eq_subbundle (Y : X.IdealSheafData) (k :
       (Y.comap (dualVectorBundleToBase N)).subscheme
       ((Scheme.Modules.pullback (Y.comap (dualVectorBundleToBase N)).subschemeι).obj
         (dualSheaf (subbundleDualPullback N E)))
-      (pullbackGlobalSections (Y.comap (dualVectorBundleToBase N)).subschemeι
+      (AlgebraicGeometry.pullbackGlobalSections (Y.comap (dualVectorBundleToBase N)).subschemeι
         (dualSheaf (subbundleDualPullback N E)) (subbundleSection N E pr))).subschemeι ≫
         ((Y.comap (dualVectorBundleToBase N)).subschemeι ≫ dualVectorBundleToBase N ≫ sX)) ≤
       (((k + (r : ℤ)) - (e : ℤ) : ℤ) : EInt) := by
@@ -347,7 +347,7 @@ theorem chernCap_comap_fundamentalCycle_eq_subbundle (Y : X.IdealSheafData) (k :
       ((Y.comap (dualVectorBundleToBase N)).subschemeι ≫ dualVectorBundleToBase N ≫ sX)
       ((Scheme.Modules.pullback (Y.comap (dualVectorBundleToBase N)).subschemeι).obj
         (dualSheaf (subbundleDualPullback N E)))
-      (pullbackGlobalSections (Y.comap (dualVectorBundleToBase N)).subschemeι
+      (AlgebraicGeometry.pullbackGlobalSections (Y.comap (dualVectorBundleToBase N)).subschemeι
         (dualSheaf (subbundleDualPullback N E)) (subbundleSection N E pr))
       e ((k + (r : ℤ)) - (e : ℤ)) := by
     refine isRegularZeroSchemeSequence_of_zeroScheme_eq C _ _ _ e _ _ hZv fun ξ _ ↦ ?_
@@ -366,7 +366,7 @@ theorem chernCap_comap_fundamentalCycle_eq_subbundle (Y : X.IdealSheafData) (k :
     obtain ⟨rs, hlen, hrs, hofList⟩ := exists_isRegular_stalk_comap_subbundle N' N E inc pr w' hS
       e r' Y _ hmem
     refine ⟨rs, hlen, hrs, ?_⟩
-    rw [hofList, ker_stalkMap_subschemeι_eq_stalk, IdealSheafData.stalk_comap]
+    rw [hofList, ker_stalkMap_subschemeι_eq_stalk, AlgebraicGeometry.IdealSheafData.stalk_comap]
   have key := chernCap_cap_fundamentalCycle_eq_zeroScheme C
     ((Y.comap (dualVectorBundleToBase N)).subschemeι ≫ dualVectorBundleToBase N ≫ sX)
     _ e _ (k + (r : ℤ)) hX hZ hreg
@@ -381,7 +381,7 @@ def subbundleDualPullbackDualIso :
   haveI := toDoubleDual_isIso_of_isFiniteLocallyFree
     ((Scheme.Modules.pullback (dualVectorBundleToBase N)).obj E)
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ e)
-  (dualMapIso (Stacks.FundamentalGroup.pullbackDualSheafIso (dualVectorBundleToBase N) E
+  (AlgebraicGeometry.dualMapIso (Stacks.FundamentalGroup.pullbackDualSheafIso (dualVectorBundleToBase N) E
     inferInstance)).symm ≪≫
     (asIso (toDoubleDual ((Scheme.Modules.pullback (dualVectorBundleToBase N)).obj E))).symm
 

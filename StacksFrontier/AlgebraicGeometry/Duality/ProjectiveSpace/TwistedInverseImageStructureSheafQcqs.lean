@@ -46,7 +46,7 @@ invertible transpose differs from the comparison map of the affine case by an au
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -115,8 +115,8 @@ variable (n : ℕ) (Y : Scheme.{u}) [CompactSpace Y] [QuasiSeparatedSpace Y]
 /-- The trace `R f_*(𝒪(-n-1)[n]) ≅ 𝒪_Y` of the proof of [Stacks, Tag 0A9W], as an isomorphism in
 `D_QCoh(𝒪_Y)`, for `Y` quasi-compact and quasi-separated. -/
 noncomputable def qcqsDualizingTwistTraceIso :
-    (quasiCoherentDerivedPushforward (projectiveSpaceOver n Y ↘ Y)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n Y ↘ Y))).obj
+    (quasiCoherentDerivedPushforward (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y))).obj
         (dualizingTwist n Y) ≅ DerivedPushforward.derivedStructureSheaf Y :=
   ObjectProperty.isoMk _ (dualizingTwistTrace n Y)
 
@@ -124,11 +124,11 @@ noncomputable def qcqsDualizingTwistTraceIso :
 `ℙⁿ_Y`, for `Y` quasi-compact and quasi-separated: the morphism adjoint to the trace
 `R f_*(𝒪(-n-1)[n]) ≅ 𝒪_Y` under `R f_* ⊣ a`. -/
 noncomputable def qcqsDualizingTwistComparison :
-    dualizingTwist n Y ⟶ (twistedInverseImage (projectiveSpaceOver n Y ↘ Y)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n Y ↘ Y))).obj
+    dualizingTwist n Y ⟶ (twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y))).obj
         (DerivedPushforward.derivedStructureSheaf Y) :=
-  (twistedInverseImageAdjunction (projectiveSpaceOver n Y ↘ Y)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n Y ↘ Y))).homEquiv
+  (twistedInverseImageAdjunction (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y))).homEquiv
     _ _ (qcqsDualizingTwistTraceIso n Y).hom
 
 end Comparison
@@ -160,11 +160,11 @@ variable (n : ℕ) (S : Scheme.{u}) [IsAffine S]
 `R f_*(𝒪(-n-1)[n]) ⟶ M` is invertible is invertible: it is the comparison map of the affine case
 followed by `a` of an isomorphism `𝒪_S ≅ M`. -/
 theorem isIso_of_isIso_homEquiv_symm {M : quasiCoherentDerivedCategory S}
-    (g : dualizingTwist n S ⟶ (twistedInverseImage (projectiveSpaceOver n S ↘ S)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n S ↘ S))).obj M)
-    (hg : IsIso (((twistedInverseImageAdjunction (projectiveSpaceOver n S ↘ S)
+    (g : dualizingTwist n S ⟶ (twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).obj M)
+    (hg : IsIso (((twistedInverseImageAdjunction (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs
-        (projectiveSpaceOver n S ↘ S))).homEquiv _ _).symm g)) :
+        (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).homEquiv _ _).symm g)) :
     IsIso g :=
   isIso_of_isIso_homEquiv_symm_of_isIso _ (dualizingTwistTraceIso n S)
     (isIso_dualizingTwistComparison n S) g hg
@@ -188,27 +188,27 @@ variable (n : ℕ) {V Y : Scheme.{u}} (j : V ⟶ Y) [IsOpenImmersion j]
 
 /-- The morphism `ℙⁿ_V ⟶ ℙⁿ_Y` induced by an open immersion `V ⟶ Y` is an open immersion, being
 a base change of it. -/
-instance isOpenImmersion_projectiveSpaceOverMap : IsOpenImmersion (projectiveSpaceOverMap n j) :=
-  MorphismProperty.of_isPullback (isPullback_projectiveSpaceOverMap n j).flip inferInstance
+instance isOpenImmersion_projectiveSpaceOverMap : IsOpenImmersion (AlgebraicGeometry.projectiveSpaceOverMap n j) :=
+  MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_projectiveSpaceOverMap n j).flip inferInstance
 
 /-- The restriction of `𝒪(d)` on `ℙⁿ_Y` to `ℙⁿ_V` is `𝒪(d)`. -/
 def restrictTwistOverIso (d : ℤ) :
-    (Scheme.Modules.restrictFunctor (projectiveSpaceOverMap n j)).obj (twistOver n Y d) ≅
+    (Scheme.Modules.restrictFunctor (AlgebraicGeometry.projectiveSpaceOverMap n j)).obj (twistOver n Y d) ≅
       twistOver n V d :=
   (Scheme.Modules.restrictFunctorIsoPullback _).app _ ≪≫
     Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.twistOverPullbackIso n j d
 
 /-- The restriction of `𝒪(-n-1)[n]` on `ℙⁿ_Y` to `ℙⁿ_V` is `𝒪(-n-1)[n]`. -/
 def restrictDualizingTwistIso :
-    (OpenImmersion.restrictedDerivedRestrict (projectiveSpaceOverMap n j)).obj
+    (OpenImmersion.restrictedDerivedRestrict (AlgebraicGeometry.projectiveSpaceOverMap n j)).obj
         (dualizingTwist n Y) ≅ dualizingTwist n V :=
   ObjectProperty.isoMk _
-    (((Scheme.Modules.restrictFunctor (projectiveSpaceOverMap n j)).mapDerivedCategory.commShiftIso
+    (((Scheme.Modules.restrictFunctor (AlgebraicGeometry.projectiveSpaceOverMap n j)).mapDerivedCategory.commShiftIso
         (n : ℤ)).app _ ≪≫
       (shiftFunctor _ (n : ℤ)).mapIso
         (((Scheme.Modules.restrictFunctor
-            (projectiveSpaceOverMap n j)).mapDerivedCategorySingleFunctor 0).app _ ≪≫
-          (DerivedCategory.singleFunctor (projectiveSpaceOver n V).Modules 0).mapIso
+            (AlgebraicGeometry.projectiveSpaceOverMap n j)).mapDerivedCategorySingleFunctor 0).app _ ≪≫
+          (DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n V).Modules 0).mapIso
             (restrictTwistOverIso n j _)))
 
 end Restrict
@@ -307,11 +307,11 @@ variable (n : ℕ) {V Y : Scheme.{u}} [CompactSpace Y] [QuasiSeparatedSpace Y] (
 /-- **The comparison map restricted to `ℙⁿ_V`, `V ⊆ Y` an affine open, is invertible**, by
 `isIso_restrict_of_isIso_homEquiv_symm` and the affine case. -/
 theorem isIso_restrict_qcqsDualizingTwistComparison :
-    IsIso ((OpenImmersion.restrictedDerivedRestrict (projectiveSpaceOverMap n j)).map
+    IsIso ((OpenImmersion.restrictedDerivedRestrict (AlgebraicGeometry.projectiveSpaceOverMap n j)).map
       (qcqsDualizingTwistComparison n Y)) :=
-  isIso_restrict_of_isIso_homEquiv_symm (projectiveSpaceOverMap n j)
-    (projectiveSpaceOver n V ↘ V) (projectiveSpaceOver n Y ↘ Y) j
-    (isPullback_projectiveSpaceOverMap n j) _
+  isIso_restrict_of_isIso_homEquiv_symm (AlgebraicGeometry.projectiveSpaceOverMap n j)
+    (AlgebraicGeometry.projectiveSpaceOver n V ↘ V) (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y) j
+    (AlgebraicGeometry.isPullback_projectiveSpaceOverMap n j) _
     (KoszulRegular.isBoundedBelow_singleFunctor_obj _) _
     (by
       rw [qcqsDualizingTwistComparison, Equiv.symm_apply_apply]
@@ -332,19 +332,19 @@ quasi-separated and `n ≥ 0`: whether a morphism of `D(𝒪_{ℙⁿ_Y})` is inv
 projective spaces `ℙⁿ_V` over the affine opens `V ⊆ Y` cover `ℙⁿ_Y`, and over each of them the
 restriction of `c` is invertible. -/
 instance isIso_qcqsDualizingTwistComparison : IsIso (qcqsDualizingTwistComparison n Y) := by
-  let P := DerivedCategoryB.derivedCategoryB (A := (projectiveSpaceOver n Y).Modules)
-    (SheafOfModules.isQuasicoherent (projectiveSpaceOver n Y).ringCatSheaf)
+  let P := DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.projectiveSpaceOver n Y).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.projectiveSpaceOver n Y).ringCatSheaf)
   suffices h : IsIso (qcqsDualizingTwistComparison n Y).hom by
     have : IsIso ((ObjectProperty.ι P).map (qcqsDualizingTwistComparison n Y)) := h
     exact (ObjectProperty.fullyFaithfulι P).isIso_of_isIso_map _
   refine QcqsGeneration.isIso_of_isIso_derivedRestrict _
-    (fun V : Y.affineOpens => projectiveSpaceOverMap n (V : Y.Opens).ι) (fun x => ?_)
+    (fun V : Y.affineOpens => AlgebraicGeometry.projectiveSpaceOverMap n (V : Y.Opens).ι) (fun x => ?_)
     (fun V => ?_)
   · obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset
-      (x := (projectiveSpaceOver n Y ↘ Y) x) (U := ⊤) trivial
-    have sq : IsPullback (projectiveSpaceOverMap n V.ι) (projectiveSpaceOver n V ↘ V)
-        (projectiveSpaceOver n Y ↘ Y) V.ι := isPullback_projectiveSpaceOverMap n V.ι
-    obtain ⟨w, rfl⟩ : x ∈ Set.range (pullback.fst (projectiveSpaceOver n Y ↘ Y) V.ι) := by
+      (x := (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y) x) (U := ⊤) trivial
+    have sq : IsPullback (AlgebraicGeometry.projectiveSpaceOverMap n V.ι) (AlgebraicGeometry.projectiveSpaceOver n V ↘ V)
+        (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y) V.ι := AlgebraicGeometry.isPullback_projectiveSpaceOverMap n V.ι
+    obtain ⟨w, rfl⟩ : x ∈ Set.range (pullback.fst (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y) V.ι) := by
       rwa [Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
     refine ⟨⟨V, hV⟩, sq.isoPullback.inv w, ?_⟩
     rw [← sq.isoPullback_inv_fst, Scheme.Hom.comp_apply]
@@ -357,8 +357,8 @@ instance isIso_qcqsDualizingTwistComparison : IsIso (qcqsDualizingTwistCompariso
 scheme, `n ≥ 0`, `f : ℙⁿ_Y ⟶ Y` the structure morphism and `a` the right adjoint of
 `R f_* : D_QCoh(𝒪_{ℙⁿ_Y}) ⥤ D_QCoh(𝒪_Y)` of [Stacks, Tag 0A9E]. Then `a(𝒪_Y) ≅ 𝒪(-n-1)[n]`. -/
 theorem nonempty_twistedInverseImage_derivedStructureSheaf_iso_of_qcqs :
-    Nonempty ((twistedInverseImage (projectiveSpaceOver n Y ↘ Y)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n Y ↘ Y))).obj
+    Nonempty ((twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n Y ↘ Y))).obj
         (DerivedPushforward.derivedStructureSheaf Y) ≅ dualizingTwist n Y) :=
   ⟨(asIso (qcqsDualizingTwistComparison n Y)).symm⟩
 

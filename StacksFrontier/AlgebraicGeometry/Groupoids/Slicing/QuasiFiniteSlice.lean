@@ -62,15 +62,17 @@ restricted stabilizer fibre dimension are used.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposing with an open immersion does not change the local dimension of a fibre. -/
-private lemma fiberDimensionAt_openImmersion_comp {U X S : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] (f : X ⟶ S) (x : U) :
+private lemma fiberDimensionAt_openImmersion_comp {U X S : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (f : X ⟶ S) (x : U) :
     topologicalKrullDimAt ((j ≫ f).fiber ((j ≫ f) x)) ((j ≫ f).asFiber x) =
       topologicalKrullDimAt (f.fiber (f (j x))) (f.asFiber (j x)) := by
   let B : Set X := f ⁻¹' {f (j x)}
@@ -84,28 +86,28 @@ private lemma fiberDimensionAt_openImmersion_comp {U X S : Scheme.{u}}
   have hpB : (f.fiberHomeo _) (f.asFiber (j x)) = (⟨j x, by simp [B]⟩ : B) :=
     Subtype.ext (f.fiberι_asFiber (j x))
   rw [hpC, hpB, topologicalKrullDimAt_eq_of_homeomorph e]
-  exact ((j.isOpenEmbedding.restrictPreimage B).topologicalKrullDimAt_eq ⟨x, by simp [B]⟩).symm
+  exact ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (j.isOpenEmbedding.restrictPreimage B) ⟨x, by simp [B]⟩)).symm
 
 /-- A property of morphisms respecting isomorphisms holds for a morphism exactly when it holds
 after precomposition with an isomorphism onto its source. -/
-private lemma morphismProperty_isoDomain {P : MorphismProperty Scheme}
-    [MorphismProperty.RespectsIso P] {X X' Y : Scheme.{u}} (e : X ≅ X')
+private lemma morphismProperty_isoDomain {P : MorphismProperty AlgebraicGeometry.Scheme}
+    [MorphismProperty.RespectsIso P] {X X' Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X')
     (f : X' ⟶ Y) (g : X ⟶ Y) (hfg : e.hom ≫ f = g) : P f ↔ P g :=
   MorphismProperty.arrow_mk_iso_iff P
     (Arrow.isoMk e.symm (Iso.refl _) (by rw [← hfg]; simp))
 
 /-- Local quasi-finiteness is unchanged by postcomposition with an isomorphism. -/
-private lemma locallyQuasiFinite_postcomp_iso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z) :
-    LocallyQuasiFinite f ↔ LocallyQuasiFinite (f ≫ e.hom) := by
-  have : MorphismProperty.RespectsIso (@LocallyQuasiFinite) :=
+private lemma locallyQuasiFinite_postcomp_iso {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z) :
+    AlgebraicGeometry.LocallyQuasiFinite f ↔ AlgebraicGeometry.LocallyQuasiFinite (f ≫ e.hom) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyQuasiFinite) :=
     AlgebraicGeometry.instIsStableUnderBaseChangeSchemeLocallyQuasiFinite.respectsIso
-  exact MorphismProperty.arrow_mk_iso_iff (@LocallyQuasiFinite)
+  exact MorphismProperty.arrow_mk_iso_iff (@AlgebraicGeometry.LocallyQuasiFinite)
     (Arrow.isoMk (Iso.refl X) e)
 
 /-- A morphism locally of finite type is locally quasi-finite exactly when it has relative
 dimension at most zero. -/
-private theorem locallyQuasiFinite_iff_relativeDimensionLE_zero {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] : LocallyQuasiFinite f ↔ RelativeDimensionLE f 0 := by
+private theorem locallyQuasiFinite_iff_relativeDimensionLE_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] : AlgebraicGeometry.LocallyQuasiFinite f ↔ RelativeDimensionLE f 0 := by
   refine ⟨fun hf x => ?_, fun h => ?_⟩
   · rw [relativeDimensionLEAt_iff]
     exact le_of_eq ((quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mp
@@ -116,16 +118,16 @@ private theorem locallyQuasiFinite_iff_relativeDimensionLE_zero {X Y : Scheme.{u
           (topologicalKrullDimAt_nonneg (f.asFiber x))))).2
 
 /-- Local quasi-finiteness passes from an open subscheme to a smaller one. -/
-private lemma locallyQuasiFinite_restrictOpen {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {V W : X.Opens} (hVW : V ≤ W) (hW : LocallyQuasiFinite (W.ι ≫ f)) :
-    LocallyQuasiFinite (V.ι ≫ f) := by
+private lemma locallyQuasiFinite_restrictOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {V W : X.Opens} (hVW : V ≤ W) (hW : AlgebraicGeometry.LocallyQuasiFinite (W.ι ≫ f)) :
+    AlgebraicGeometry.LocallyQuasiFinite (V.ι ≫ f) := by
   rw [← X.homOfLE_ι hVW]
-  exact MorphismProperty.comp_mem (@LocallyQuasiFinite) (X.homOfLE hVW) (W.ι ≫ f)
+  exact MorphismProperty.comp_mem (@AlgebraicGeometry.LocallyQuasiFinite) (X.homOfLE hVW) (W.ι ≫ f)
     inferInstance hW
 
 /-- The stabilizer of a restriction, viewed over the domain of the restricting morphism, is the
 base change of the original stabilizer along it. -/
-private noncomputable def restrictStabilizerIsoOver {S : Scheme.{u}}
+private noncomputable def restrictStabilizerIsoOver {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
     Over.mk ((stabilizer (GroupoidScheme.restrict G g).groupoid).hom ≫
       eqToHom (congrArg Over.left (GroupoidScheme.restrict G g).objects_eq)) ≅
@@ -172,20 +174,20 @@ private noncomputable def restrictStabilizerIsoOver {S : Scheme.{u}}
 
 /-- The stabilizer of a restriction of a groupoid with locally quasi-finite stabilizer is again
 locally quasi-finite over the new object scheme. -/
-private theorem locallyQuasiFinite_restrict_stabilizer {S : Scheme.{u}}
+private theorem locallyQuasiFinite_restrict_stabilizer {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
-    [LocallyQuasiFinite (stabilizer G).hom] :
-    LocallyQuasiFinite (stabilizer (GroupoidScheme.restrict G g).groupoid).hom := by
-  have : MorphismProperty.IsStableUnderBaseChange (@LocallyQuasiFinite) :=
+    [AlgebraicGeometry.LocallyQuasiFinite (stabilizer G).hom] :
+    AlgebraicGeometry.LocallyQuasiFinite (stabilizer (GroupoidScheme.restrict G g).groupoid).hom := by
+  have : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.LocallyQuasiFinite) :=
     AlgebraicGeometry.instIsStableUnderBaseChangeSchemeLocallyQuasiFinite
-  have : MorphismProperty.RespectsIso (@LocallyQuasiFinite) := this.respectsIso
-  have hbase : LocallyQuasiFinite (pullback.fst g.left (stabilizer G).hom) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyQuasiFinite) := this.respectsIso
+  have hbase : AlgebraicGeometry.LocallyQuasiFinite (pullback.fst g.left (stabilizer G).hom) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback g.left (stabilizer G).hom).flip inferInstance
-  have hcomp : LocallyQuasiFinite (Over.mk
+  have hcomp : AlgebraicGeometry.LocallyQuasiFinite (Over.mk
       ((stabilizer (GroupoidScheme.restrict G g).groupoid).hom ≫
         eqToHom (congrArg Over.left (GroupoidScheme.restrict G g).objects_eq))).hom :=
-    (morphismProperty_isoDomain (P := @LocallyQuasiFinite)
+    (morphismProperty_isoDomain (P := @AlgebraicGeometry.LocallyQuasiFinite)
       ((Over.forget _).mapIso (restrictStabilizerIsoOver G g))
       (pullback.fst g.left (stabilizer G).hom) _
       (Over.w (restrictStabilizerIsoOver G g).hom)).mp hbase
@@ -195,16 +197,16 @@ private theorem locallyQuasiFinite_restrict_stabilizer {S : Scheme.{u}}
 
 /-- A nonempty stabilizer fibre of a groupoid scheme with locally quasi-finite stabilizer and
 source map locally of finite type has dimension zero. -/
-private lemma stabilizerFiber_topologicalKrullDim_eq_zero {S : Scheme.{u}}
-    (G : GroupoidScheme S) [LocallyOfFiniteType G.source.left]
-    [LocallyQuasiFinite (stabilizer G).hom] (u : G.objects.left)
+private lemma stabilizerFiber_topologicalKrullDim_eq_zero {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.LocallyOfFiniteType G.source.left]
+    [AlgebraicGeometry.LocallyQuasiFinite (stabilizer G).hom] (u : G.objects.left)
     (hne : Nonempty ((stabilizer G).hom.fiber u)) :
     topologicalKrullDim ((stabilizer G).hom.fiber u) = 0 := by
-  have : IsImmersion (stabilizerArrow G) := AlgebraicGeometry.stabilizerArrow_isImmersion G
+  have : AlgebraicGeometry.IsImmersion (stabilizerArrow G) := AlgebraicGeometry.stabilizerArrow_isImmersion G
   have heq : stabilizerArrow G ≫ G.source.left = (stabilizer G).hom := by
     simpa [stabilizerArrowHom, Over.comp_left] using
       congrArg Over.Hom.left (stabilizerArrowHom_source G (𝟙 (stabilizer G)))
-  have : LocallyOfFiniteType (stabilizer G).hom := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (stabilizer G).hom := by
     rw [← heq]
     infer_instance
   exact ((locallyQuasiFinite_iff_relativeDimension_zero (stabilizer G).hom).mp
@@ -212,7 +214,7 @@ private lemma stabilizerFiber_topologicalKrullDim_eq_zero {S : Scheme.{u}}
 
 /-- The local dimension of a fibre at a point is computed by any point of the chosen fibre
 mapping to it. -/
-private lemma fiberDimensionAt_of_fiberι_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma fiberDimensionAt_of_fiberι_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) (y : Y) (z : f.fiber y) (hxy : f x = y) (hz : f.fiberι y z = x) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       topologicalKrullDimAt (f.fiber y) z := by
@@ -222,7 +224,7 @@ private lemma fiberDimensionAt_of_fiberι_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
   rfl
 
 /-- The local dimension of a fibre is unchanged by an isomorphism of the source. -/
-private lemma fiberDimensionAt_isoDomain {X X' Y : Scheme.{u}} (e : X ≅ X')
+private lemma fiberDimensionAt_isoDomain {X X' Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X')
     (f : X' ⟶ Y) (g : X ⟶ Y) (hfg : e.hom ≫ f = g) (x : X) :
     topologicalKrullDimAt (f.fiber (f (e.hom x))) (f.asFiber (e.hom x)) =
       topologicalKrullDimAt (g.fiber (g x)) (g.asFiber x) := by
@@ -236,9 +238,9 @@ private lemma exists_open_with_locallyQuasiFinite
     (D : LocallyOfFiniteTypeGroupoidSituation.{u}) (x : D.fiberProduct)
     (hx : topologicalKrullDimAt (D.h.fiber (D.h x)) (D.h.asFiber x) = 0) :
     ∃ W : D.U'.Opens, (pullback.fst D.g D.groupoid.target.left x ∈ W) ∧
-      LocallyQuasiFinite ((pullback.fst D.g D.groupoid.target.left ⁻¹ᵁ W).ι ≫ D.h) := by
-  have hDh : LocallyOfFiniteType D.h := inferInstanceAs
-    (LocallyOfFiniteType (pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left))
+      AlgebraicGeometry.LocallyQuasiFinite ((pullback.fst D.g D.groupoid.target.left ⁻¹ᵁ W).ι ≫ D.h) := by
+  have hDh : AlgebraicGeometry.LocallyOfFiniteType D.h := inferInstanceAs
+    (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left))
   let V : D.fiberProduct.Opens :=
     ⟨{z | topologicalKrullDimAt (D.h.fiber (D.h z)) (D.h.asFiber z) ≤ 0},
       isOpen_setOf_fiberDimensionAt_le D.h 0⟩
@@ -251,9 +253,9 @@ private lemma exists_open_with_locallyQuasiFinite
     rw [hx]
   obtain ⟨W, hW⟩ := exists_open_with_preimage_maximal_relativeDimensionLE D 0
   refine ⟨W, hW.2 hV hxV, ?_⟩
-  have hcomp : LocallyOfFiniteType
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType
       ((pullback.fst D.g D.groupoid.target.left ⁻¹ᵁ W).ι ≫ D.h) :=
-    MorphismProperty.comp_mem (@LocallyOfFiniteType)
+    MorphismProperty.comp_mem (@AlgebraicGeometry.LocallyOfFiniteType)
       (pullback.fst D.g D.groupoid.target.left ⁻¹ᵁ W).ι D.h inferInstance hDh
   exact (@locallyQuasiFinite_iff_relativeDimensionLE_zero _ _ _ hcomp).mpr hW.1
 
@@ -261,9 +263,9 @@ private lemma exists_open_with_locallyQuasiFinite
 same dimension as the restricted stabilizer fibre, and the stabilizer of the groupoid is locally
 quasi-finite, then `h` has fibre dimension zero at the identity arrow. -/
 private lemma sourceMap_fiberDimensionAt_restrictedIdentity_eq_zero (D : SliceSituation.{u})
-    [LocallyOfFiniteType D.groupoid.source.left] [LocallyOfFiniteType D.groupoid.target.left]
-    [LocallyOfFiniteType D.g.left] [LocallyQuasiFinite (stabilizer D.groupoid).hom]
-    (hsm : LocallyOfFiniteType D.sourceMap.left)
+    [AlgebraicGeometry.LocallyOfFiniteType D.groupoid.source.left] [AlgebraicGeometry.LocallyOfFiniteType D.groupoid.target.left]
+    [AlgebraicGeometry.LocallyOfFiniteType D.g.left] [AlgebraicGeometry.LocallyQuasiFinite (stabilizer D.groupoid).hom]
+    (hsm : AlgebraicGeometry.LocallyOfFiniteType D.sourceMap.left)
     (hdim : topologicalKrullDimAt D.restrictedSourceFiber
         D.sliceIdentityPoints.restrictedSourceIdentity =
       topologicalKrullDim D.restrictedStabilizerFiber) :
@@ -288,10 +290,10 @@ private lemma sourceMap_fiberDimensionAt_restrictedIdentity_eq_zero (D : SliceSi
     D.sliceIdentityPoints.restrictedSourceIdentity
     D.sliceIdentityPoints.restrictedIdentity_source
     D.sliceIdentityPoints.restrictedSourceIdentity_fiberι
-  have : LocallyQuasiFinite (stabilizer D.restrictedGroupoid).hom :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (stabilizer D.restrictedGroupoid).hom :=
     locallyQuasiFinite_restrict_stabilizer D.groupoid D.g
-  have : LocallyOfFiniteType D.restrictedGroupoid.source.left :=
-    restriction_source_mem D.groupoid D.g D.restriction (@LocallyOfFiniteType) hsm
+  have : AlgebraicGeometry.LocallyOfFiniteType D.restrictedGroupoid.source.left :=
+    restriction_source_mem D.groupoid D.g D.restriction (@AlgebraicGeometry.LocallyOfFiniteType) hsm
   exact hdimPB.symm.trans <| hdimRest.trans <| hdim.trans <|
     stabilizerFiber_topologicalKrullDim_eq_zero D.restrictedGroupoid
       D.restrictedObjectPoint ⟨D.sliceIdentityPoints.restrictedStabilizerFiberIdentity⟩
@@ -305,36 +307,36 @@ presentation and locally quasi-finite, and the structure maps `s', t' : R' ⟶ U
 restricted groupoid are flat, locally of finite presentation and locally quasi-finite. -/
 @[stacks 04N0 "conclusions (1)-(5): an affine immersion locally of finite presentation whose \
 `h`, `s'` and `t'` are flat, locally of finite presentation and locally quasi-finite"]
-public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : Scheme.{u}}
+public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left)
     (hu : AlgebraicGeometry.IsFiniteTypePoint u)
-    [LocallyOfFinitePresentation G.source.left]
-    [LocallyOfFinitePresentation G.target.left]
-    (hs : ∃ hf : ∀ y : G.objects.left, IsLocallyNoetherian (G.source.left.fiber y),
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left]
+    (hs : ∃ hf : ∀ y : G.objects.left, AlgebraicGeometry.IsLocallyNoetherian (G.source.left.fiber y),
       Scheme.Hom.IsCohenMacaulay G.source.left hf)
-    (ht : ∃ hf : ∀ y : G.objects.left, IsLocallyNoetherian (G.target.left.fiber y),
+    (ht : ∃ hf : ∀ y : G.objects.left, AlgebraicGeometry.IsLocallyNoetherian (G.target.left.fiber y),
       Scheme.Hom.IsCohenMacaulay G.target.left hf)
-    [LocallyQuasiFinite (stabilizer G).hom] :
+    [AlgebraicGeometry.LocallyQuasiFinite (stabilizer G).hom] :
     ∃ (U' : Over S) (g : U' ⟶ G.objects) (u' : U'.left) (hgu : g.left u' = u),
       let D : SliceSituation :=
         { S := S, groupoid := G, U' := U', g := g, u := u, u' := u', mapsTo := hgu }
-      IsAffine U'.left ∧ IsImmersion g.left ∧ LocallyOfFinitePresentation g.left ∧
-        (Flat D.sourceMap.left ∧ LocallyOfFinitePresentation D.sourceMap.left ∧
-          LocallyQuasiFinite D.sourceMap.left) ∧
-        (Flat D.restrictedGroupoid.source.left ∧
-          LocallyOfFinitePresentation D.restrictedGroupoid.source.left ∧
-          LocallyQuasiFinite D.restrictedGroupoid.source.left) ∧
-        (Flat D.restrictedGroupoid.target.left ∧
-          LocallyOfFinitePresentation D.restrictedGroupoid.target.left ∧
-          LocallyQuasiFinite D.restrictedGroupoid.target.left) := by
+      AlgebraicGeometry.IsAffine U'.left ∧ AlgebraicGeometry.IsImmersion g.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation g.left ∧
+        (AlgebraicGeometry.Flat D.sourceMap.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation D.sourceMap.left ∧
+          AlgebraicGeometry.LocallyQuasiFinite D.sourceMap.left) ∧
+        (AlgebraicGeometry.Flat D.restrictedGroupoid.source.left ∧
+          AlgebraicGeometry.LocallyOfFinitePresentation D.restrictedGroupoid.source.left ∧
+          AlgebraicGeometry.LocallyQuasiFinite D.restrictedGroupoid.source.left) ∧
+        (AlgebraicGeometry.Flat D.restrictedGroupoid.target.left ∧
+          AlgebraicGeometry.LocallyOfFinitePresentation D.restrictedGroupoid.target.left ∧
+          AlgebraicGeometry.LocallyQuasiFinite D.restrictedGroupoid.target.left) := by
   classical
   obtain ⟨U', g, u', hgu, hAffine, hImm, hgLFP, hhLFP, hhCM, -, -, -, -, hdim⟩ :=
     exists_affine_slice_dim_eq_stabilizer G u hu hs ht
   let D : SliceSituation :=
     { S := S, groupoid := G, U' := U', g := g, u := u, u' := u', mapsTo := hgu }
-  have : LocallyOfFinitePresentation g.left := hgLFP
-  have : IsImmersion g.left := hImm
-  have : LocallyOfFinitePresentation D.sourceMap.left := hhLFP
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g.left := hgLFP
+  have : AlgebraicGeometry.IsImmersion g.left := hImm
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.sourceMap.left := hhLFP
   -- The groupoid situation on underlying schemes, in which the maximal
   -- relative-dimension locus of `h` descends to an open of `U'`.
   let A : LocallyOfFiniteTypeGroupoidSituation :=
@@ -347,7 +349,7 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
     change e₀.hom ≫ pullback.snd g.left G.target.left ≫ G.source.left =
       (pullback.snd D.g D.groupoid.target ≫ D.groupoid.source).left
     rw [← Category.assoc, overPullbackLeftIso_hom_snd, Over.comp_left]
-  have hsmD : LocallyOfFiniteType D.sourceMap.left := inferInstance
+  have hsmD : AlgebraicGeometry.LocallyOfFiniteType D.sourceMap.left := inferInstance
   have hxzero := sourceMap_fiberDimensionAt_restrictedIdentity_eq_zero D hsmD hdim
   have hx : topologicalKrullDimAt (A.h.fiber (A.h x)) (A.h.asFiber x) = 0 :=
     (fiberDimensionAt_isoDomain e₀ A.h D.sourceMap.left hmap x₀).trans hxzero
@@ -360,26 +362,26 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
     exact ⟨V, hV, hxV, hVW⟩
   -- Flatness and local finite presentation of `h`, transported to the underlying schemes.
   obtain ⟨hfOld, hcmOld⟩ := hhCM
-  have hflatOld : Flat D.sourceMap.left := flat_of_isCohenMacaulay _ hfOld hcmOld
-  have : MorphismProperty.RespectsIso (@Flat) := Flat.isStableUnderBaseChange.respectsIso
-  have : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation) :=
+  have hflatOld : AlgebraicGeometry.Flat D.sourceMap.left := flat_of_isCohenMacaulay _ hfOld hcmOld
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat) := AlgebraicGeometry.Flat.isStableUnderBaseChange.respectsIso
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation) :=
     AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
-  have : MorphismProperty.RespectsIso (@LocallyQuasiFinite) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyQuasiFinite) :=
     AlgebraicGeometry.instIsStableUnderBaseChangeSchemeLocallyQuasiFinite.respectsIso
-  have hisoA {P : MorphismProperty Scheme} [P.RespectsIso] : P A.h ↔ P D.sourceMap.left :=
+  have hisoA {P : MorphismProperty AlgebraicGeometry.Scheme} [P.RespectsIso] : P A.h ↔ P D.sourceMap.left :=
     morphismProperty_isoDomain e₀ A.h D.sourceMap.left hmap
-  have hflatA : Flat A.h := hisoA.mpr hflatOld
-  have hlfpA : LocallyOfFinitePresentation A.h := hisoA.mpr hhLFP
+  have hflatA : AlgebraicGeometry.Flat A.h := hisoA.mpr hflatOld
+  have hlfpA : AlgebraicGeometry.LocallyOfFinitePresentation A.h := hisoA.mpr hhLFP
   -- The shrunken slice.
-  let π : pullback g.left G.target.left ⟶ U'.left := pullback.fst g.left G.target.left
+  let π : Limits.pullback g.left G.target.left ⟶ U'.left := pullback.fst g.left G.target.left
   let Vpre := π ⁻¹ᵁ V
   have hle : Vpre ≤ π ⁻¹ᵁ W := fun z hz => hVW hz
-  have hqfV : LocallyQuasiFinite (Vpre.ι ≫ A.h) :=
+  have hqfV : AlgebraicGeometry.LocallyQuasiFinite (Vpre.ι ≫ A.h) :=
     locallyQuasiFinite_restrictOpen A.h hle hW
-  have hflatV : Flat (Vpre.ι ≫ A.h) :=
-    MorphismProperty.comp_mem (@Flat) Vpre.ι A.h inferInstance hflatA
-  have hlfpV : LocallyOfFinitePresentation (Vpre.ι ≫ A.h) :=
-    MorphismProperty.comp_mem (@LocallyOfFinitePresentation) Vpre.ι A.h inferInstance hlfpA
+  have hflatV : AlgebraicGeometry.Flat (Vpre.ι ≫ A.h) :=
+    MorphismProperty.comp_mem (@AlgebraicGeometry.Flat) Vpre.ι A.h inferInstance hflatA
+  have hlfpV : AlgebraicGeometry.LocallyOfFinitePresentation (Vpre.ι ≫ A.h) :=
+    MorphismProperty.comp_mem (@AlgebraicGeometry.LocallyOfFinitePresentation) Vpre.ι A.h inferInstance hlfpA
   let U2 : Over S := Over.mk (V.ι ≫ U'.hom)
   let j : U2 ⟶ U' := Over.homMk V.ι (by simp [U2])
   have hj : j.left = V.ι := rfl
@@ -393,31 +395,31 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
   have hRange : Set.range (Vo.ι ≫ e₀.hom) = Set.range Vpre.ι := by
     refine Set.ext fun y => ⟨?_, ?_⟩
     · rintro ⟨z, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       change (e₀.hom ≫ π) (Vo.ι z) ∈ V
       rw [congrArg (fun k => k (Vo.ι z)) he₀fst]
       exact z.property
-    · rw [Scheme.Opens.range_ι]
+    · rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       intro hy
       change π y ∈ V at hy
       refine ⟨⟨e₀.inv y, by change (e₀.inv ≫ πOver) y ∈ V; rw [he₀fstInv]; exact hy⟩, ?_⟩
       change e₀.hom (e₀.inv y) = y
       simp
-  have : IsOpenImmersion (Vo.ι ≫ e₀.hom) := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (Vo.ι ≫ e₀.hom) := inferInstance
   let e₁ := pullbackRightPullbackFstIso g G.target j
   let e₂ := overPullbackLeftIso j (pullback.fst g G.target)
   let e₃ := pullbackSymmetry j.left πOver
   let e₃₄ := pullback.congrHom (show πOver = πOver from rfl) hj
-  let e₄ := pullbackRestrictIsoRestrict πOver V
-  let e₅ := IsOpenImmersion.isoOfRangeEq (Vo.ι ≫ e₀.hom) Vpre.ι hRange
+  let e₄ := AlgebraicGeometry.pullbackRestrictIsoRestrict πOver V
+  let e₅ := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (Vo.ι ≫ e₀.hom) Vpre.ι hRange
   let e₂₃₄₅ := e₂.trans (e₃.trans (e₃₄.trans (e₄.trans e₅)))
-  let eV : (pullback g2 G.target).left ≅ Vpre :=
+  let eV : (Limits.pullback g2 G.target).left ≅ Vpre :=
     ((Over.forget S).mapIso e₁.symm).trans e₂₃₄₅
   let q := pullback.snd j (pullback.fst g G.target)
   have he₃₄ : e₃₄.hom ≫ e₄.hom ≫ Vo.ι = pullback.fst πOver j.left := by
     dsimp [e₃₄, e₄, Vo]
     simp only [pullback.congrHom_hom, pullback.map, pullback.lift_fst,
-      pullbackRestrictIsoRestrict_hom_ι, Category.comp_id]
+      AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι, Category.comp_id]
   have hq : e₂₃₄₅.hom ≫ Vpre.ι = q.left ≫ e₀.hom := by
     have htrans : e₂₃₄₅.hom = e₂.hom ≫ e₃.hom ≫ e₃₄.hom ≫ e₄.hom ≫ e₅.hom := by
       simp only [e₂₃₄₅, Iso.trans_hom]
@@ -426,7 +428,7 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
       e₂.hom ≫ e₃.hom ≫ e₃₄.hom ≫ e₄.hom ≫ e₅.hom ≫ Vpre.ι =
           e₂.hom ≫ e₃.hom ≫ (e₃₄.hom ≫ e₄.hom ≫ Vo.ι) ≫ e₀.hom := by
             dsimp only [e₅]
-            rw [IsOpenImmersion.isoOfRangeEq_hom_fac]
+            rw [AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac]
             simp only [Category.assoc]
       _ = e₂.hom ≫ (e₃.hom ≫ pullback.fst πOver j.left) ≫ e₀.hom := by
             rw [he₃₄]; simp only [Category.assoc]
@@ -463,11 +465,11 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
       _ = h2 := by
             simpa [h2, Over.comp_left] using
               congrArg Over.Hom.left (congrArg (fun k => k ≫ G.source) hpb2)
-  have hisoV {P : MorphismProperty Scheme} [P.RespectsIso] : P (Vpre.ι ≫ A.h) ↔ P h2 :=
+  have hisoV {P : MorphismProperty AlgebraicGeometry.Scheme} [P.RespectsIso] : P (Vpre.ι ≫ A.h) ↔ P h2 :=
     morphismProperty_isoDomain eV (Vpre.ι ≫ A.h) h2 hmap2
-  have hqf2 : LocallyQuasiFinite h2 := hisoV.mp hqfV
-  have hflat2 : Flat h2 := hisoV.mp hflatV
-  have hlfp2 : LocallyOfFinitePresentation h2 := hisoV.mp hlfpV
+  have hqf2 : AlgebraicGeometry.LocallyQuasiFinite h2 := hisoV.mp hqfV
+  have hflat2 : AlgebraicGeometry.Flat h2 := hisoV.mp hflatV
+  have hlfp2 : AlgebraicGeometry.LocallyOfFinitePresentation h2 := hisoV.mp hlfpV
   -- The chosen point of the shrunken slice lies over `u`.
   have hpull : g.left (πOver x₀) = G.target.left ((pullback.snd g G.target).left x₀) :=
     congrArg (fun k => k x₀) (congrArg Over.Hom.left (pullback.condition (f := g) (g := G.target)))
@@ -489,9 +491,9 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
     change g.left (V.ι u2) = u
     simpa [u2] using (congrArg g.left hcoord).trans hgu
   refine ⟨U2, g2, u2, hpoint, hV, ?_, ?_, ⟨hflat2, hlfp2, hqf2⟩, ?_, ?_⟩
-  · change IsImmersion (V.ι ≫ g.left)
+  · change AlgebraicGeometry.IsImmersion (V.ι ≫ g.left)
     infer_instance
-  · change LocallyOfFinitePresentation (V.ι ≫ g.left)
+  · change AlgebraicGeometry.LocallyOfFinitePresentation (V.ι ≫ g.left)
     infer_instance
   · exact ⟨restriction_source_mem G g2 (GroupoidScheme.restrict G g2) _ hflat2,
       restriction_source_mem G g2 (GroupoidScheme.restrict G g2) _ hlfp2,
@@ -501,3 +503,4 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
       restriction_target_mem G g2 (GroupoidScheme.restrict G g2) _ hqf2⟩
 
 end AlgebraicGeometry
+end Stacks

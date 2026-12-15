@@ -162,9 +162,9 @@ variable (F : C ⥤ D) [F.Additive]
 /-- Over a category with enough injectives, `A` is right acyclic for `F` (the unit of `RF⁺` is
 invertible at `A[0]`) if and only if `A[0]` computes `RF⁺`. -/
 theorem rightAcyclic_iff_computesRightDerived (A : C) :
-    F.rightAcyclic A ↔ (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
+    (CategoryTheory.Functor.rightAcyclic F A) ↔ (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
       (HomotopyCategory.Plus.quasiIso C)
-      ((HomotopyCategory.Plus.singleFunctor C 0).obj A) := by
+      ((HomotopyCategory.Plus.singleFunctor C 0).obj A)) := by
   have := quasiIsoPlusLeftFractions (C := C)
   have hres : ∀ K : HomotopyCategory.Plus C, ∃ (I : HomotopyCategory.Plus C) (s : K ⟶ I)
       (_ : HomotopyCategory.Plus.quasiIso C s),
@@ -179,13 +179,13 @@ theorem rightAcyclic_iff_computesRightDerived (A : C) :
 
 /-- An injective object is right acyclic for a left exact functor. -/
 theorem rightAcyclic_of_injective [PreservesFiniteLimits F] (A : C) [Injective A] :
-    F.rightAcyclic A :=
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A).2 inferInstance).2
-    (fun i hi ↦ Functor.isZero_rightDerivedPlus_obj_injective F i (by omega) A)
+    (CategoryTheory.Functor.rightAcyclic F A) :=
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A).2 inferInstance).2
+    (fun i hi ↦ CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F i (by omega) A)
 
 /-- Every object embeds into a right acyclic one. -/
 theorem exists_mono_rightAcyclic [PreservesFiniteLimits F] (A : C) :
-    ∃ (Y : C) (i : A ⟶ Y) (_ : Mono i), F.rightAcyclic Y :=
+    ∃ (Y : C) (i : A ⟶ Y) (_ : Mono i), (CategoryTheory.Functor.rightAcyclic F Y) :=
   ⟨Injective.under A, Injective.ι A, inferInstance, rightAcyclic_of_injective F _⟩
 
 /-- If `F` is left exact and `R^n F = 0`, then the right derived functor of `F` exists on the
@@ -200,14 +200,14 @@ theorem hasRightDerivedFunctor_and_computed_by_rightAcyclic [PreservesFiniteLimi
         (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
           DerivedCategory.Qh ⋙ RF)
         [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))]
-        (L : CochainComplex C ℤ), (∀ i : ℤ, F.rightAcyclic (L.X i)) →
+        (L : CochainComplex C ℤ), (∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (L.X i))) →
           IsIso (α.app ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L)) := by
   have hn' : ∀ A : C, IsZero ((DerivedCategory.Plus.homologyFunctor D (n : ℤ)).obj
       (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C 0).obj A))) :=
     fun A ↦ (hn A).of_iso
       ((Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard F n).app A)
-  obtain ⟨h1, -, h3⟩ := Functor.hasRightDerivedFunctor_of_isZero_rightDerived F
-    F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith F.rightAcyclic
+  obtain ⟨h1, -, h3⟩ := CategoryTheory.Functor.hasRightDerivedFunctor_of_isZero_rightDerived F
+    F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith (CategoryTheory.Functor.rightAcyclic F)
     (rightAcyclic_iff_computesRightDerived F) (exists_mono_rightAcyclic F) n hn'
   exact ⟨h1, fun RF α _ ↦ (h3 RF α).1⟩
 
@@ -236,10 +236,10 @@ theorem quasiIso_mapHomologicalComplex_of_rightAcyclic_terms [PreservesFiniteLim
         (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
           DerivedCategory.Qh ⋙ RF)
         [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))]
-        (L : CochainComplex C ℤ), (∀ i : ℤ, F.rightAcyclic (L.X i)) →
+        (L : CochainComplex C ℤ), (∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (L.X i))) →
           IsIso (α.app ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L)))
     {K L : CochainComplex C ℤ} (f : K ⟶ L) [QuasiIso f]
-    (hK : ∀ i : ℤ, F.rightAcyclic (K.X i)) (hL : ∀ i : ℤ, F.rightAcyclic (L.X i)) :
+    (hK : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (K.X i))) (hL : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (L.X i))) :
     QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map f) := by
   have := hRD
   set q := HomotopyCategory.quotient C (ComplexShape.up ℤ)
@@ -271,8 +271,8 @@ theorem rightAcyclic_coproduct_of_injectives [PreservesFiniteLimits F]
     (I : Type*) (G : I → C) [HasColimit (Discrete.functor G)]
     (hG : ∀ i, Injective (G i))
     (hsums : ∀ p : ℕ, PreservesColimitsOfShape (Discrete I) (F.rightDerived p)) :
-    F.rightAcyclic (∐ G) := by
-  rw [(Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F (∐ G)).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic F (∐ G)) := by
+  rw [(CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F (∐ G)).2 inferInstance]
   intro p hp
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, p = ((q + 1 : ℕ) : ℤ) := ⟨p.toNat - 1, by omega⟩
   have := hsums (q + 1)
@@ -320,11 +320,11 @@ theorem Q_map_surjective_of_rightAcyclic_terms [PreservesFiniteLimits F]
         (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
           DerivedCategory.Qh ⋙ RF)
         [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))]
-        (L : CochainComplex C ℤ), (∀ i : ℤ, F.rightAcyclic (L.X i)) →
+        (L : CochainComplex C ℤ), (∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (L.X i))) →
           IsIso (α.app ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L)))
     (M : C) (V : D ⥤ AddCommGrpCat.{v₁}) [V.Additive] [V.PreservesHomology]
     (hiso : preadditiveCoyoneda.obj (op M) ≅ F ⋙ V)
-    (K : CochainComplex C ℤ) (hK : ∀ i : ℤ, F.rightAcyclic (K.X i)) :
+    (K : CochainComplex C ℤ) (hK : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (K.X i))) :
     Function.Surjective (DerivedCategory.Q.map :
       ((CochainComplex.singleFunctor C 0).obj M ⟶ K) → _) := by
   obtain ⟨R, i0, hqi0, hRinj, hRkinj⟩ : ∃ (R : CochainComplex C ℤ) (i0 : K ⟶ R),
@@ -334,7 +334,7 @@ theorem Q_map_surjective_of_rightAcyclic_terms [PreservesFiniteLimits F]
       fun n ↦ inferInstance, inferInstance⟩
   have : QuasiIso i0 := hqi0
   have : R.IsKInjective := hRkinj
-  have hRac : ∀ i : ℤ, F.rightAcyclic (R.X i) := fun i ↦
+  have hRac : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (R.X i)) := fun i ↦
     have := hRinj i
     rightAcyclic_of_injective F (R.X i)
   have hqi : QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map i0) :=
@@ -397,7 +397,7 @@ end GenericDerived
 
 /-! ## The ringed-site setting -/
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
 
 /-- Evaluation of a sheaf of modules at an object is additive. -/
 local instance evaluationAdditive :
@@ -494,7 +494,7 @@ theorem isCompactObject_extensionByZeroUnit
     (hsums0 : ∀ I : Type w, PreservesColimitsOfShape (Discrete I)
       ((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (op U)).rightDerived 0)) :
-    IsCompactObject.{w} ((SheafOfModules.pullback.{u} (F := Over.forget U)
+    CategoryTheory.IsCompactObject.{w} ((SheafOfModules.pullback.{u} (F := Over.forget U)
       (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))).obj
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))) := by
   apply CategoryTheory.isCompactObject_of_preservesColimitsOfShape_preadditiveCoyoneda
@@ -518,15 +518,15 @@ section CompactSums
 variable {D : Type u₂} [Category.{v₂} D] [Preadditive D]
 
 /-- **A morphism from a compact object into a direct sum is a finite sum.** -/
-theorem exists_finsum_of_isCompactObject (P : D) (hP : IsCompactObject.{w} P)
+theorem exists_finsum_of_isCompactObject (P : D) (hP : CategoryTheory.IsCompactObject.{w} P)
     {I : Type w} {E : I → D} {S : D} (j : ∀ i, E i ⟶ S) (hc : IsColimit (Cofan.mk S j))
     (f : P ⟶ S) : ∃ (s : Finset I) (a : ∀ i, P ⟶ E i), ∑ i ∈ s, a i ≫ j i = f := by
   classical
-  obtain ⟨x, hx⟩ := (bijective_cofanMap P hP j hc).2 f
+  obtain ⟨x, hx⟩ := (CategoryTheory.bijective_cofanMap P hP j hc).2 f
   refine ⟨x.support, fun i ↦ x i, ?_⟩
   have hs : (∑ i ∈ x.support, DirectSum.of (fun i ↦ (P ⟶ E i)) i (x i)) = x :=
     DFinsupp.sum_single
-  simpa only [map_sum, cofanMap_of] using (congrArg (cofanMap P j) hs).trans hx
+  simpa only [map_sum, CategoryTheory.cofanMap_of] using (congrArg (CategoryTheory.cofanMap P j) hs).trans hx
 
 end CompactSums
 
@@ -536,15 +536,15 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasZeroObject C]
 
 /-- **A map of complexes from an object in degree zero into a termwise direct sum factors
 through a finite subsum**, when the object is compact in the underlying category. -/
-theorem exists_finsum_single_of_isCompactObject (P : C) (hP : IsCompactObject.{w} P)
+theorem exists_finsum_single_of_isCompactObject (P : C) (hP : CategoryTheory.IsCompactObject.{w} P)
     {I : Type w} [HasCoproductsOfShape I C] (J : I → CochainComplex C ℤ) [HasCoproduct J]
     (f : (CochainComplex.singleFunctor C 0).obj P ⟶ ∐ J) :
     ∃ (s : Finset I) (g : ∀ i, (CochainComplex.singleFunctor C 0).obj P ⟶ J i),
       ∑ i ∈ s, g i ≫ Limits.Sigma.ι J i = f := by
   classical
-  have hPX : IsCompactObject.{w} ((HomologicalComplex.eval C (ComplexShape.up ℤ) 0).obj
+  have hPX : CategoryTheory.IsCompactObject.{w} ((HomologicalComplex.eval C (ComplexShape.up ℤ) 0).obj
       ((CochainComplex.singleFunctor C 0).obj P)) :=
-    isCompactObject_of_iso (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 P).symm hP
+    CategoryTheory.isCompactObject_of_iso (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 P).symm hP
   have hc : IsColimit (Cofan.mk ((HomologicalComplex.eval C (ComplexShape.up ℤ) 0).obj (∐ J))
       fun i ↦ (HomologicalComplex.eval C (ComplexShape.up ℤ) 0).map (Limits.Sigma.ι J i)) :=
     (isColimitMapCoconeCofanMkEquiv (HomologicalComplex.eval C (ComplexShape.up ℤ) 0) J
@@ -699,7 +699,7 @@ theorem exists_finsum_derived
   intro f
   have := hasRightDerivedFunctorPlus ev
   obtain ⟨hRD, hcomp⟩ := hasRightDerivedFunctor_and_computed_by_rightAcyclic ev n hn
-  have hEc : IsCompactObject.{w} E := isCompactObject_extensionByZeroUnit X U (fun I ↦ hsums 0 I)
+  have hEc : CategoryTheory.IsCompactObject.{w} E := isCompactObject_extensionByZeroUnit X U (fun I ↦ hsums 0 I)
   have hIA : HasColimitsOfShape (Discrete I) A :=
     hasColimitsOfShape_of_equivalence (Discrete.equivalence (equivShrink.{u} I).symm)
   have hcopD : HasCoproducts.{u} (DerivedCategory A) :=
@@ -720,8 +720,8 @@ theorem exists_finsum_derived
           DerivedCategory.Q.objObjPreimageIso (Mfam i)⟩⟩
   choose L hLinj eL' using hrep
   let eL : ∀ i, DerivedCategory.Q.obj (L i) ≅ Mfam i := fun i ↦ (eL' i).some
-  have hLA : ∀ k : ℤ, ev.rightAcyclic ((∐ L).X k) := fun k ↦
-    ev.rightAcyclic.prop_of_iso
+  have hLA : ∀ k : ℤ, (CategoryTheory.Functor.rightAcyclic ev ((∐ L).X k)) := fun k ↦
+    (CategoryTheory.Functor.rightAcyclic ev).prop_of_iso
       (PreservesCoproduct.iso (HomologicalComplex.eval A (ComplexShape.up ℤ) k) L).symm
       (rightAcyclic_coproduct_of_injectives ev I (fun i ↦ (L i).X k)
         (fun i ↦ hLinj i k) (fun p ↦ hsums p I))
@@ -773,7 +773,7 @@ theorem isCompactObject_singleFunctor_extensionByZeroUnit
     (hsums : ∀ (p : ℕ) (I : Type w), PreservesColimitsOfShape (Discrete I)
       ((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (op U)).rightDerived p)) :
-    IsCompactObject.{w}
+    CategoryTheory.IsCompactObject.{w}
       ((DerivedCategory.singleFunctor (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj
         ((SheafOfModules.pullback.{u} (F := Over.forget U)
@@ -789,7 +789,7 @@ theorem isCompactObject_singleFunctor_extensionByZeroUnit
   intro I _ Mfam _
   have hsmallHom : Small.{u} (∐ Mfam ⟶ ∐ Mfam) := small_hom_derivedCategory _ _
   have hsmall : Small.{u} {i : I // ¬ IsZero (Mfam i)} := small_nonzero_summands Mfam
-  refine ⟨injective_cofanMap _ (Limits.Sigma.ι Mfam) (coproductIsCoproduct Mfam), fun f ↦ ?_⟩
+  refine ⟨CategoryTheory.injective_cofanMap _ (Limits.Sigma.ι Mfam) (coproductIsCoproduct Mfam), fun f ↦ ?_⟩
   obtain ⟨s, g, hg⟩ := exists_finsum_derived X U n hn hsums
     {i : I // ¬ IsZero (Mfam i)} (fun i ↦ Mfam i.val) (∐ Mfam)
     (fun i ↦ Limits.Sigma.ι Mfam i.val) (nonzeroSummandsIsColimit Mfam) f

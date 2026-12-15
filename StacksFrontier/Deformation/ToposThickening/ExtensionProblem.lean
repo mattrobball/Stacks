@@ -46,10 +46,11 @@ compositions are placed after the two ringed topoi, because
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -260,7 +261,7 @@ public def isomorphicSetoid (S : RingedToposExtensionProblem X B) :
 
 /-- Isomorphism classes of solutions to the ringed-topos extension problem. -/
 public def IsomorphismClasses (S : RingedToposExtensionProblem X B) :=
-  Quotient (isomorphicSetoid S)
+  _root_.Quotient (isomorphicSetoid S)
 
 end CompatibleFirstOrderThickening
 
@@ -290,3 +291,4 @@ end RingedToposExtensionProblem
 end Deformation.ToposThickening
 
 end
+end Stacks

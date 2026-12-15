@@ -74,16 +74,18 @@ being separated, and is not assumed. The torsion hypothesis on `Λ` is not neede
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Etale
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {U X : B.Scheme} (j : U ⟶ X)
-  [Etale (B.inclusion.map j)]
+  [AlgebraicGeometry.Etale (B.inclusion.map j)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B U Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
 
@@ -93,8 +95,8 @@ exact, so they act on derived categories without deriving. -/
 def fShriekModMapDerivedCategoryAdjunction :
     (fShriekMod.{u, u, u} B Λ j).mapDerivedCategory ⊣
       (pullbackMod.{u, u, u} B Λ j).mapDerivedCategory :=
-  Adjunction.mapDerivedCategory (etaleFShriekModPullbackAdjunction B X.obj X.property
-    (⟨Over.mk j, inferInstanceAs (Etale (B.inclusion.map j))⟩ : SmallEtale B X.obj X.property) Λ)
+  CategoryTheory.Adjunction.mapDerivedCategory (etaleFShriekModPullbackAdjunction B X.obj X.property
+    (⟨Over.mk j, inferInstanceAs (AlgebraicGeometry.Etale (B.inclusion.map j))⟩ : SmallEtale B X.obj X.property) Λ)
 
 /-- For an étale `j : U ⟶ X`, the derived upper shriek `Rj^! : D(X_étale, Λ) ⥤ D(U_étale, Λ)`
 of [Stacks, Tag 0F5N] is the inverse image `j^{-1}`: both are right adjoint to `j_!`. This is
@@ -111,8 +113,8 @@ section Compactification
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {U Xbar X : B.Scheme}
   (j : U ⟶ Xbar) (fbar : Xbar ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
-  [Etale (B.inclusion.map (j ≫ fbar))]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
+  [AlgebraicGeometry.Etale (B.inclusion.map (j ≫ fbar))]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B U Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Xbar Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
@@ -152,12 +154,12 @@ takes `Rj^!` to be the right adjoint of `Rj_!` for an arbitrary compactification
 @[ega "IV 18.12.13" "special case"]
 theorem exists_compactification_rightAdjointIso_pullbackMod_mapDerivedCategory
     (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {U X : B.Scheme} (j : U ⟶ X)
-    [IsSeparated (B.inclusion.map j)] [Etale (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map j)] [AlgebraicGeometry.Etale (B.inclusion.map j)]
     [CompactSpace U.obj] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B U Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)] :
     ∃ (Xbar : B.Scheme) (j' : U ⟶ Xbar) (fbar : Xbar ⟶ X)
-      (_ : IsOpenImmersion (B.inclusion.map j')) (_ : IsFinite (B.inclusion.map fbar)),
+      (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')) (_ : AlgebraicGeometry.IsFinite (B.inclusion.map fbar)),
       j = j' ≫ fbar ∧
       ∀ [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Xbar Λ)]
         (RFbar : DerivedCategory (ModuleSheaf.{u, u, u} B Xbar Λ) ⥤
@@ -174,11 +176,12 @@ theorem exists_compactification_rightAdjointIso_pullbackMod_mapDerivedCategory
   have : QuasiSeparatedSpace (B.inclusion.obj X) := ‹QuasiSeparatedSpace X.obj›
   have : CompactSpace (B.inclusion.obj X) := ‹CompactSpace X.obj›
   have : CompactSpace (B.inclusion.obj U) := ‹CompactSpace U.obj›
-  have : QuasiCompact (B.inclusion.map j) :=
-    (quasiCompact_iff_compactSpace (B.inclusion.map j)).2 ‹_›
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map j) :=
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace (B.inclusion.map j)).2 ‹_›
   obtain ⟨Xbar, j', fbar, hj, hfbar, rfl⟩ := exists_isOpenImmersion_isFinite_factorization B j
   refine ⟨Xbar, j', fbar, hj, hfbar, rfl, fun RFbar α _ => ⟨?_, fun G adj => ?_⟩⟩
   · exact isLeftAdjoint_compactificationDerivedLowerShriek.{w} B Λ j' fbar RFbar α
   · exact ⟨compactificationRightAdjointIsoPullbackMod.{w} B Λ j' fbar RFbar α G adj⟩
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

@@ -37,10 +37,11 @@ The result does not depend on `P`.
 * `NaiveCotangent.IsGoodSquare.trans`: good squares of syntomic algebras compose.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Algebra TwoTermDeterminant
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Algebra _root_.CategoryTheory.Algebra TwoTermDeterminant
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 
 namespace NaiveCotangent
 
@@ -199,7 +200,7 @@ theorem detNLEquiv_deltaNL [Algebra.QuasiFinite A B]
 end Extension
 
 /-- A cancellation rule in a category. -/
-theorem _root_.CategoryTheory.comp_inv_comp_eq_of_comp_eq {C : Type*} [Category C] {X Y Z W : C}
+theorem _root_.Stacks.CategoryTheory.comp_inv_comp_eq_of_comp_eq {C : Type*} [Category C] {X Y Z W : C}
     (e : X ⟶ W) (b : Y ⟶ W) [IsIso b] (b' : Z ⟶ W) [IsIso b'] (g : Y ⟶ Z) (h : g ≫ b' = b) :
     (e ≫ inv b) ≫ g = e ≫ inv b' := by
   rw [Category.assoc]
@@ -283,7 +284,7 @@ theorem detNLBaseChangeEquiv_apply_of_hom (Q : Extension.{u} A B)
       _ = _ := Deformation.Artin.Q_map_twoTermHom_eq_of_homotopic
           (homotopic_nlBaseChangeMap _ _)
   simp only [baseChangeIso, Iso.trans_hom, Iso.symm_hom, asIso_inv]
-  exact comp_inv_comp_eq_of_comp_eq _ _ _ _ hQ
+  exact CategoryTheory.comp_inv_comp_eq_of_comp_eq _ _ _ _ hQ
 
 /-- **The base change map does not depend on the extension used to compute it.** -/
 theorem detNLMapOf_eq (Q : Extension.{u} A B) (χ : Q.Hom (Generators.self A B).toExtension)
@@ -668,3 +669,4 @@ end Injective
 end NaiveCotangent
 
 end
+end Stacks

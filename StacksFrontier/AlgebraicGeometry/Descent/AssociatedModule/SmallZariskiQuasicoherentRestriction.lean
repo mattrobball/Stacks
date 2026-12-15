@@ -33,15 +33,17 @@ which is the Zariski half of clause (2) of Descent, Proposition 03DX at the leve
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A module on `(S_Zar, 𝒪)` is quasi-coherent if and only if its restriction to `S` is.** The
 forward implication is `AlgebraicGeometry.SmallZariski.isQuasicoherent_restrictModule`; the
@@ -50,7 +52,7 @@ to the restriction of `M`, whose associated module is `M` again because the asso
 adjunction of the small Zariski site is an adjoint equivalence. -/
 theorem isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule
     (M : SheafOfModules.{u} (structureSheaf B S hS)) :
-    M.IsQuasicoherentOnSite ↔ ((restrictModule B S hS).obj M).IsQuasicoherent := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔ ((restrictModule B S hS).obj M).IsQuasicoherent := by
   refine ⟨isQuasicoherent_restrictModule B S hS M, fun h => ?_⟩
   have h' := isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS _ h
   exact (inferInstance : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -60,3 +62,4 @@ theorem isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

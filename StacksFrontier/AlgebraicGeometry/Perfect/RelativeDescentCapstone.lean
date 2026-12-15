@@ -32,9 +32,10 @@ the second argument.
 * [Stacks Project, Tag 08BW](https://stacks.math.columbia.edu/tag/08BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 open RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -119,3 +120,4 @@ theorem homDescent_of_isPseudoCoherent_of_locallyHasFiniteTorDimension
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

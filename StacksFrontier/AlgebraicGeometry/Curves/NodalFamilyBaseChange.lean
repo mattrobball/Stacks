@@ -40,43 +40,45 @@ and no hypothesis is imposed on `g : S' ⟶ S`.
 * [Stacks Project, Tag 0C3I](https://stacks.math.columbia.edu/tag/0C3I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The closed subscheme cut out by the inverse image `I.comap g'` of an ideal sheaf `I` on `X`
 along an arbitrary morphism `g' : X' ⟶ X` is the fibre product over `X` of `X'` with the closed
 subscheme cut out by `I`. -/
-public theorem isPullback_comap_subschemeι {X' X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem isPullback_comap_subschemeι {X' X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (g' : X' ⟶ X) :
-    IsPullback (Scheme.IdealSheafData.subschemeMap _ _ g' (I.le_map_comap g'))
+    IsPullback (AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap _ _ g' (I.le_map_comap g'))
       (I.comap g').subschemeι I.subschemeι g' :=
-  (isPullback_of_isClosedImmersion (I.comap g').subschemeι I.subschemeι
-    (Scheme.IdealSheafData.subschemeMap _ _ g' (I.le_map_comap g')) g' (by simp)
-    (by simp [Scheme.IdealSheafData.ker_subschemeι])).flip
+  (AlgebraicGeometry.isPullback_of_isClosedImmersion (I.comap g').subschemeι I.subschemeι
+    (AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap _ _ g' (I.le_map_comap g')) g' (by simp)
+    (by simp [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])).flip
 
 /-- Formation of the relative singular subscheme commutes with base change: in a cartesian
 square with right edge `f : X ⟶ S` locally of finite type, left edge `f' : X' ⟶ S'` and top
 edge `g' : X' ⟶ X`, the inverse image of `Sing(f)` along `g'` is `Sing(f')`. -/
-public theorem relativeSingularIdeal_comap_of_isPullback {X' X S' S : Scheme.{u}}
+public theorem relativeSingularIdeal_comap_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) (h : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] :
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     (relativeSingularIdeal f).comap g' = relativeSingularIdeal f' :=
   fittingIdeal_relativeDifferentials_comap g' f' f g h 1
 
 /-- Let `f : X ⟶ S` be at-worst-nodal of relative dimension one. Then so is any base change
 `f' : X' ⟶ S'` of `f`, presented by an arbitrary cartesian square. -/
 @[stacks 0C5B]
-public theorem IsAtWorstNodalOfRelativeDimensionOne.of_isPullback {X' X S' S : Scheme.{u}}
+public theorem IsAtWorstNodalOfRelativeDimensionOne.of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (h : IsPullback g' f' f g)
     (hf : IsAtWorstNodalOfRelativeDimensionOne f) :
     IsAtWorstNodalOfRelativeDimensionOne f' := by
   obtain ⟨⟨hsyn, hdim⟩, hsing⟩ := hf
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
   refine ⟨⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback h hsyn,
     fun x' ↦ (topologicalKrullDimAt_fiber_eq_of_isPullback h x').trans (hdim (g' x'))⟩, ?_⟩
   rw [← relativeSingularIdeal_comap_of_isPullback g' f' f g h]
@@ -86,3 +88,4 @@ public theorem IsAtWorstNodalOfRelativeDimensionOne.of_isPullback {X' X S' S : S
 end AlgebraicGeometry
 
 end
+end Stacks

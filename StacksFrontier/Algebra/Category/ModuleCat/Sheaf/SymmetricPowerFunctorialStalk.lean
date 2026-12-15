@@ -67,17 +67,19 @@ span induction runs in `Sym(M_x)` where `symmetricPower_eq_span_prod_ι` lives.
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A B : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {M N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A B : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (gen : M ⟶ A.piece 1) (gen' : N ⟶ B.piece 1)
   (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
   (hB : GradedAlgebra.IsSymmetricAlgebra B gen')
@@ -273,7 +275,7 @@ end GradedAlgebra.IsSymmetricAlgebra
 
 namespace TensorExteriorSymmetricAlgebras
 
-variable {G G' : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {G G' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **`Sym²E ⟶ Sym²F` is a monomorphism** when every stalk map of `E ⟶ F` admits a left inverse,
 for the symmetric algebras carried by two `TensorExteriorSymmetricAlgebras` packages. This is the
@@ -295,3 +297,4 @@ end TensorExteriorSymmetricAlgebras
 end SheafOfModules
 
 end
+end Stacks

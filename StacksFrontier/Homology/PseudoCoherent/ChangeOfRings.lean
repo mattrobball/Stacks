@@ -64,7 +64,8 @@ instances needed are re-established here at the general signature.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -375,7 +376,7 @@ private lemma pseudoCoherentFrom_restrictScalars
   obtain ⟨E, hE, α, hiso, hepi⟩ := hK
   obtain ⟨C, β, γ, hT, hC⟩ := cone_isLE_of_approximation α hiso hepi
   let T := Triangle.mk α β γ
-  apply _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m
+  apply PseudoCoherence.isPseudoCoherent_of_distinguished_two m
     (F.mapDerivedCategory.mapTriangle.obj T) (F.mapDerivedCategory.map_distinguished T hT)
   · exact pseudoCoherent_restrictScalars_of_finiteFree f hB E hE m
   · change IsPseudoCoherentFrom (F.mapDerivedCategory.obj C) m
@@ -404,7 +405,7 @@ private lemma pseudoCoherentFrom_of_restrictScalars_bounded
       let n : ℤ := m - 1 + (d + 1 : ℕ)
       have : K.IsLE n := hbound
       have hle : (F.mapDerivedCategory.obj K).IsLE n := mapDerivedCategory_isLE F K n
-      have hfinA := _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
+      have hfinA := PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
         (F.mapDerivedCategory.obj K) n (hK.mono (by dsimp [n]; omega))
         (fun i hi ↦ DerivedCategory.isZero_of_isLE _ n i hi)
       let e := (mapDerivedCategoryHomologyIso F n).app K
@@ -417,14 +418,14 @@ private lemma pseudoCoherentFrom_of_restrictScalars_bounded
       have hEC : IsPseudoCoherent (DerivedCategory.Q.obj E) :=
         ⟨E, ⟨hE.upperBound, hE.finiteFree⟩, ⟨Iso.refl _⟩⟩
       have hCA : IsPseudoCoherentFrom (F.mapDerivedCategory.obj C) m :=
-        _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_one m
+        PseudoCoherence.isPseudoCoherent_of_distinguished_one m
           (F.mapDerivedCategory.mapTriangle.obj T)
           (F.mapDerivedCategory.map_distinguished T hT)
           (pseudoCoherent_restrictScalars_of_finiteFree f hB E hE (m + 1)) hK
       have hCbound : C.IsLE (m - 1 + d) := by
         have hn : n - 1 = m - 1 + d := by dsimp [n]; omega
         rwa [hn] at hC
-      exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
+      exact PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
         ((pseudoCoherent_iff_all _).mp hEC m) (ih C hCbound hCA)
 
 /-- Restriction of scalars reflects `m`-pseudo-coherence. -/
@@ -471,3 +472,4 @@ theorem pseudoCoherentFrom_and_pseudoCoherent_iff_restrictScalars
   exact forall_congr' h
 
 end StacksDraft.PseudoCoherence
+end Stacks

@@ -162,7 +162,7 @@ public def gradedPullbackId {X : Scheme.{u}}
         ((A.mul i j).app (op U) a b))) ?_
     exact ((congrArg (fun p => (A.mul i j).app (op U) p
           (((Scheme.Modules.pullbackId X).hom.app (A.piece j)).val.app (op U)
-            (Scheme.Modules.pullbackSection (𝟙 X) (A.piece j) U U le_rfl b)))
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 X) (A.piece j) U U le_rfl b)))
         (pullbackIdHom_pullbackSection_self (A.piece i) U a)).trans
       (congrArg (fun q => (A.mul i j).app (op U) a q)
         (pullbackIdHom_pullbackSection_self (A.piece j) U b))).symm
@@ -256,15 +256,15 @@ public theorem pieceSectionHom_comp (n : ℕ)
       = pieceSectionHom (q ≫ g) Θ n W W'' h'' a := by
   set d : ((Scheme.Modules.pullback q).obj
       ((Scheme.Modules.pullback g).obj (s.algebra.piece (n : ℤ)))).val.obj (op W'') :=
-    Scheme.Modules.pullbackSection q
+    AlgebraicGeometry.Scheme.Modules.pullbackSection q
       ((Scheme.Modules.pullback g).obj (s.algebra.piece (n : ℤ))) W' W'' h'
-      (Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W' h a) with hd
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W' h a) with hd
   have hleft : pieceSectionHom q Ψ n W' W'' h' (pieceSectionHom g Φ n W W' h a)
       = ((Scheme.Modules.pullback q).map (Φ.app (n : ℤ)) ≫ Ψ.app (n : ℤ)).val.app (op W'') d :=
     (pieceSectionHom_apply q Ψ n W' W'' h' _).trans
       (congrArg (fun z => (Ψ.app (n : ℤ)).val.app (op W'') z)
-        (Scheme.Modules.pullbackSection_naturality q (Φ.app (n : ℤ)) W' W'' h'
-          (Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W' h a)).symm)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality q (Φ.app (n : ℤ)) W' W'' h'
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W' h a)).symm)
   have hright : pieceSectionHom (q ≫ g) Θ n W W'' h'' a
       = (canHom q g (q ≫ g) rfl (s.algebra.piece (n : ℤ)) ≫ Θ.app (n : ℤ)).val.app (op W'') d :=
     (pieceSectionHom_apply (q ≫ g) Θ n W W'' h'' a).trans
@@ -326,7 +326,7 @@ public theorem chartBaseChangeHom_id (W W' : s.base.affineOpens)
   have h' : W' ≤ W := h
   have hirr : (s.chartGrading W')₊ ≤ ((s.chartGrading W)₊).map (s.gradedRestrict h') :=
     s.chartsCartesian.irrelevant_le h'
-  rw [chartBaseChangeHom, Proj.map_congr (gradedBaseChange_id W.val W'.val h h') _ hirr,
+  rw [chartBaseChangeHom, AlgebraicGeometry.Proj.map_congr (gradedBaseChange_id W.val W'.val h h') _ hirr,
     show AlgebraicGeometry.Proj.map (s.gradedRestrict h') hirr =
       projInclusionMap s W'.val W.val h' W'.property W.property from rfl,
     relativeProjChart_transition s h']

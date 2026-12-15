@@ -46,13 +46,15 @@ and fundamental-system clauses of Stacks 0AI3 buy.
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -77,33 +79,33 @@ on points, so it descends to `Spec R → Spec (A/I)` by subcanonicity of the fpq
 composing the descended morphism with `Spec (A/I) → Spf_P A` gives the point sought. -/
 theorem exists_comp_eq_of_flat_surjective_spfLTRSOn (I₀ : SpfIndex A P)
     (hiso : IsIso (spfGammaHomOn A P)) {R S : CommRingCat.{u}} (φ : R ⟶ S)
-    (hflat : Flat (Spec.map φ)) (hsurj : Surjective (Spec.map φ))
-    (u : schemeToLTRSObj (Spec S) ⟶ spfLTRSOn A P I₀)
-    (hu : ∀ {Z : Scheme.{u}} (p₁ p₂ : Z ⟶ Spec S), p₁ ≫ Spec.map φ = p₂ ≫ Spec.map φ →
+    (hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ)) (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ))
+    (u : schemeToLTRSObj (AlgebraicGeometry.Spec S) ⟶ spfLTRSOn A P I₀)
+    (hu : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (p₁ p₂ : Z ⟶ AlgebraicGeometry.Spec S), p₁ ≫ AlgebraicGeometry.Spec.map φ = p₂ ≫ AlgebraicGeometry.Spec.map φ →
       schemeToLTRS.map p₁ ≫ u = schemeToLTRS.map p₂ ≫ u) :
-    ∃ t : schemeToLTRSObj (Spec R) ⟶ spfLTRSOn A P I₀,
-      schemeToLTRS.map (Spec.map φ) ≫ t = u := by
-  obtain ⟨I, a, ha⟩ := exists_factor_spfQuotientPointOn A I₀ hiso (Spec S) u
-  have hbridge : ∀ {Z W : Scheme.{u}} (p : Z ⟶ W),
+    ∃ t : schemeToLTRSObj (AlgebraicGeometry.Spec R) ⟶ spfLTRSOn A P I₀,
+      schemeToLTRS.map (AlgebraicGeometry.Spec.map φ) ≫ t = u := by
+  obtain ⟨I, a, ha⟩ := exists_factor_spfQuotientPointOn A I₀ hiso (AlgebraicGeometry.Spec S) u
+  have hbridge : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ W),
       (schemeToFormalScheme.map p).hom = schemeToLTRS.map p := fun _ => rfl
   have ha' : schemeToLTRS.map a ≫ spfQuotientPointOn A I₀ I = u := by
     rw [← hbridge a]; exact ha
-  have key : ∀ (Z : Scheme.{u}) (p : Z ⟶ Spec S),
+  have key : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (p : Z ⟶ AlgebraicGeometry.Spec S),
       (schemeToFormalScheme.map (p ≫ a)).hom ≫ spfQuotientPointOn A I₀ I
         = schemeToLTRS.map p ≫ u := fun Z p => by
     rw [hbridge, schemeToLTRS.map_comp]
     exact (Category.assoc _ _ _).trans (congrArg (schemeToLTRS.map p ≫ ·) ha')
-  have hdesc : ∀ {Z : Scheme.{u}} (p₁ p₂ : Z ⟶ Spec S),
-      p₁ ≫ Spec.map φ = p₂ ≫ Spec.map φ → p₁ ≫ a = p₂ ≫ a := fun {Z} p₁ p₂ hp =>
+  have hdesc : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (p₁ p₂ : Z ⟶ AlgebraicGeometry.Spec S),
+      p₁ ≫ AlgebraicGeometry.Spec.map φ = p₂ ≫ AlgebraicGeometry.Spec.map φ → p₁ ≫ a = p₂ ≫ a := fun {Z} p₁ p₂ hp =>
     schemeToFormalScheme_map_comp_spfQuotientPointOn_injective A I₀ I
       ((key Z p₁).trans ((hu p₁ p₂ hp).trans (key Z p₂).symm))
   have := hsurj
   have hsheaf := (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable
-      (J := Scheme.fpqcTopology.{u}) (yoneda.obj (Spec (spfQuotientOn A I))))
-    _ (Scheme.Hom.generate_singleton_mem_propQCTopology (P := @Flat) (Spec.map φ) hflat)
+      (J := AlgebraicGeometry.Scheme.fpqcTopology.{u}) (yoneda.obj (AlgebraicGeometry.Spec (spfQuotientOn A I))))
+    _ (AlgebraicGeometry.Scheme.Hom.generate_singleton_mem_propQCTopology (P := @AlgebraicGeometry.Flat) (AlgebraicGeometry.Spec.map φ) hflat)
   rw [← Presieve.isSheafFor_iff_generate, Presieve.isSheafFor_singleton] at hsheaf
   obtain ⟨t, ht, -⟩ := hsheaf a hdesc
-  have ht' : Spec.map φ ≫ t = a := ht
+  have ht' : AlgebraicGeometry.Spec.map φ ≫ t = a := ht
   exact ⟨schemeToLTRS.map t ≫ spfQuotientPointOn A I₀ I,
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ spfQuotientPointOn A I₀ I)
       ((schemeToLTRS.map_comp _ t).symm.trans (congrArg schemeToLTRS.map ht))).trans ha')⟩
@@ -123,12 +125,12 @@ the sheaf condition for the covering `{Spec S → Spec R}`, is
 scheme, for a point of McQuillan's formal spectrum of a weakly admissible ring along a \
 faithfully flat morphism of affine schemes"]
 theorem exists_comp_eq_of_flat_surjective_spfwLTRS (hA : IsWeaklyAdmissible A)
-    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : Flat (Spec.map φ))
-    (hsurj : Surjective (Spec.map φ)) (u : schemeToLTRSObj (Spec S) ⟶ spfwLTRS A hA.1)
-    (hu : ∀ {Z : Scheme.{u}} (p₁ p₂ : Z ⟶ Spec S), p₁ ≫ Spec.map φ = p₂ ≫ Spec.map φ →
+    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ))
+    (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ)) (u : schemeToLTRSObj (AlgebraicGeometry.Spec S) ⟶ spfwLTRS A hA.1)
+    (hu : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (p₁ p₂ : Z ⟶ AlgebraicGeometry.Spec S), p₁ ≫ AlgebraicGeometry.Spec.map φ = p₂ ≫ AlgebraicGeometry.Spec.map φ →
       schemeToLTRS.map p₁ ≫ u = schemeToLTRS.map p₂ ≫ u) :
-    ∃ t : schemeToLTRSObj (Spec R) ⟶ spfwLTRS A hA.1,
-      schemeToLTRS.map (Spec.map φ) ≫ t = u :=
+    ∃ t : schemeToLTRSObj (AlgebraicGeometry.Spec R) ⟶ spfwLTRS A hA.1,
+      schemeToLTRS.map (AlgebraicGeometry.Spec.map φ) ≫ t = u :=
   exists_comp_eq_of_flat_surjective_spfLTRSOn A (weaklyPreAdmissibleSpfIndex A hA.1)
     (isIso_spfwGammaHom A hA) φ hflat hsurj u hu
 
@@ -137,3 +139,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

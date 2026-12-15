@@ -77,19 +77,21 @@ rank is fpqc local on the base by Stacks 02VO.
 * [Stacks Project, Tag 02VO](https://stacks.math.columbia.edu/tag/02VO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Degree bounds over the spectrum of a field -/
 
 /-- Composing with an isomorphism of the target does not change a bound on the degrees of the
 fibres: the composite is a base change of the original morphism. -/
-private theorem boundsFiberDegrees_comp_iso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z) {n : ℤ}
+private theorem boundsFiberDegrees_comp_iso {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z) {n : ℤ}
     (h : BoundsFiberDegrees f n) : BoundsFiberDegrees (f ≫ e.hom) n :=
   boundsFiberDegrees_of_isPullback
     (show IsPullback (𝟙 X) (f ≫ e.hom) f e.inv from IsPullback.of_horiz_isIso ⟨by simp⟩) h
@@ -97,18 +99,18 @@ private theorem boundsFiberDegrees_comp_iso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (
 /-- A morphism whose target is isomorphic to the spectrum of a field is finite locally free of
 some rank bounded by any bound on the degrees of its fibres. -/
 private theorem exists_rank_le_of_boundsFiberDegrees_of_isoFieldSpec {k : Type u} [Field k]
-    {Z W : Scheme.{u}} (g : Z ⟶ W) (e : W ≅ Spec (CommRingCat.of k)) {n : ℤ}
+    {Z W : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ W) (e : W ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) {n : ℤ}
     (h : BoundsFiberDegrees g n) :
     ∃ r : ℕ, (r : ℤ) ≤ n ∧ IsFiniteLocallyFreeOfRank g r := by
   obtain ⟨r, hr, hrank⟩ :=
     (boundsFiberDegrees_iff_field_baseChange (g ≫ e.hom) n).mp
       (boundsFiberDegrees_comp_iso g e h) k (𝟙 _)
-  have hsq : IsPullback (pullback.fst (𝟙 (Spec (CommRingCat.of k))) (g ≫ e.hom))
-      (pullback.snd (𝟙 (Spec (CommRingCat.of k))) (g ≫ e.hom))
-      (𝟙 (Spec (CommRingCat.of k))) (g ≫ e.hom) := IsPullback.of_hasPullback _ _
-  have : IsIso (pullback.snd (𝟙 (Spec (CommRingCat.of k))) (g ≫ e.hom)) := hsq.isIso_snd_of_isIso
+  have hsq : IsPullback (pullback.fst (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) (g ≫ e.hom))
+      (pullback.snd (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) (g ≫ e.hom))
+      (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) (g ≫ e.hom) := IsPullback.of_hasPullback _ _
+  have : IsIso (pullback.snd (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) (g ≫ e.hom)) := hsq.isIso_snd_of_isIso
   have h₁ : IsFiniteLocallyFreeOfRank.property r
-      (pullback.snd (𝟙 (Spec (CommRingCat.of k))) (g ≫ e.hom) ≫ (g ≫ e.hom)) := by
+      (pullback.snd (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) (g ≫ e.hom) ≫ (g ≫ e.hom)) := by
     rw [← hsq.w]
     simpa using hrank
   exact ⟨r, hr, ((IsFiniteLocallyFreeOfRank.property r).cancel_right_of_respectsIso g e.hom).mp
@@ -124,7 +126,7 @@ schemes over `S` and let `V ⟶ X` be a morphism over `S`. If the fibres of the 
 `V ⟶ X` are universally bounded, with the same bound. -/
 @[stacks 03JP]
 theorem hasUniversallyBoundedFibers_of_comp_of_surjective_flat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {U V : BigFppfOver B S hS} (φ : U ⟶ V) (h : yoneda.obj V ⟶ X)
     [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map φ)]
@@ -187,10 +189,10 @@ right-hand column: that column is a flat, surjective and quasi-compact morphism 
 it is a one-element fpqc covering, and being finite locally free of a fixed rank is fpqc local
 on the base by Stacks 02VO. -/
 theorem isFiniteLocallyFreeOfRank_of_isPullback_of_isoFieldSpec
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {k L : Type u} [Field k] [Field L] {A D W P : BigFppfOver B S hS}
-    (hA : (BigFppfOver.toScheme B S hS).obj A ≅ Spec (CommRingCat.of k))
-    (hD : (BigFppfOver.toScheme B S hS).obj D ≅ Spec (CommRingCat.of L))
+    (hA : (BigFppfOver.toScheme B S hS).obj A ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (hD : (BigFppfOver.toScheme B S hS).obj D ≅ AlgebraicGeometry.Spec (CommRingCat.of L))
     {j : W ⟶ P} {pW : W ⟶ D} {pA : P ⟶ A} {τ : D ⟶ A} (hsq : IsPullback j pW pA τ) (r : ℕ)
     (hrank : IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map pW) r) :
     IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map pA) r := by
@@ -219,7 +221,7 @@ theorem isFiniteLocallyFreeOfRank_of_isPullback_of_isoFieldSpec
 spaces: a point of `Z` and a point of `X` with the same image in `Y` are the two images of a
 point of `W`. -/
 private theorem exists_point_of_isPullback_of_isAlgebraicSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W Z X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (hZ : IsAlgebraicSpace B S hS Z)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
@@ -243,7 +245,7 @@ same image in the scheme `U`, so the fibre product `V ×_U P` has a point, hence
 point in the sense of Stacks 03BU. Its field of definition is the required field: the
 field spectrum maps to `V`, hence to `Y`, and to `P`, hence to `A`, compatibly over `X`. -/
 private theorem exists_isoFieldSpec_factorisation_of_range_subset
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (g : Y ⟶ X)
     {U V : BigFppfOver B S hS} {f : yoneda.obj U ⟶ X} {iV : V ⟶ U} {p : yoneda.obj V ⟶ Y}
@@ -254,7 +256,7 @@ private theorem exists_isoFieldSpec_factorisation_of_range_subset
     (hP : IsPullback (yoneda.map pU) (yoneda.map pA) f ξ)
     (xP : (BigFppfOver.toScheme B S hS).obj P) :
     ∃ (L : Type u) (_ : Field L) (D : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj D ≅ Spec (CommRingCat.of L))
+      (_ : (BigFppfOver.toScheme B S hS).obj D ≅ AlgebraicGeometry.Spec (CommRingCat.of L))
       (τ : D ⟶ A) (β : yoneda.obj D ⟶ Y), β ≫ g = yoneda.map τ ≫ ξ := by
   classical
   obtain ⟨y, hy⟩ := himage (Set.mem_range_self (pointsMap B S hS (yoneda.obj P) (yoneda.map pU)
@@ -271,7 +273,7 @@ private theorem exists_isoFieldSpec_factorisation_of_range_subset
     rw [Equiv.apply_symm_apply] at h₂
     rw [← h₁, ← h₂, hwi]
   -- Hence the fibre product `V ×_U P` has a point, and so a field-valued point in the site.
-  obtain ⟨zQ, -, -⟩ := Scheme.exists_preimage_of_isPullback
+  obtain ⟨zQ, -, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
     ((IsPullback.of_hasPullback iV pU).map (BigFppfOver.toScheme B S hS)) _ _ hpt
   obtain ⟨c, -⟩ := Quot.exists_rep
     ((pointsEquivScheme B S hS (Limits.pullback iV pU)).symm zQ)
@@ -295,7 +297,7 @@ fibres of `h_V ⟶ Y` are universally bounded, then the fibres of `f` are univer
 bounded, with the same bound. -/
 @[stacks 03JO]
 theorem hasUniversallyBoundedFibers_of_baseChange_of_range_subset
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (g : Y ⟶ X)
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ X)
@@ -314,7 +316,7 @@ theorem hasUniversallyBoundedFibers_of_baseChange_of_range_subset
   refine ⟨max n 0, fun k _ A hA ξ ↦ ?_⟩
   obtain ⟨P, pA, pU₀, hP⟩ := hrepf ξ
   obtain ⟨pU, rfl⟩ := yoneda.map_surjective pU₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := IsAffine.of_isIso hA.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := AlgebraicGeometry.IsAffine.of_isIso hA.hom
   by_cases hPe : IsEmpty ((BigFppfOver.toScheme B S hS).obj P)
   · have := hPe
     exact ⟨P, pA, yoneda.map pU, 0, by simp,
@@ -345,3 +347,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

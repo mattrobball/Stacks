@@ -61,9 +61,9 @@ theorem IsEtaleLocallyStandardTamelyRamified.of_isRegularRing {X Y : Scheme.{u}}
           IsPullback gU (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away φ))))
             U.ι g ∧
           ∃ (n : ℕ) (e : Fin n → ℕ), (∀ i, 0 < e i ∧ IsUnit (e i : A)) ∧
-            ∃ ι : pullback f gU ≅ ∐ fun i ↦ Spec (.of (Localization.Away
-                (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i)) φ))),
-              ι.hom ≫ Sigma.desc (fun i ↦ standardTamelyRamifiedCover A φ (e i)) =
+            ∃ ι : Limits.pullback f gU ≅ ∐ fun i ↦ Spec (.of (Localization.Away
+                (algebraMap A (AlgebraicGeometry.standardTamelyRamifiedAlgebra A φ (e i)) φ))),
+              ι.hom ≫ Limits.Sigma.desc (fun i ↦ AlgebraicGeometry.standardTamelyRamifiedCover A φ (e i)) =
                 pullback.snd f gU) :
     IsEtaleLocallyStandardTamelyRamified U f := by
   intro x
@@ -94,17 +94,17 @@ open subscheme `D.support.compl`. -/
 @[stacks 0EYG "Abhyankar's lemma for a regular divisor: a finite étale cover of `X ∖ D` tamely \
 ramified in codimension one is étale locally on `X` a finite disjoint union of the standard \
 tamely ramified covers of Example 0EYF"]
-theorem isEtaleLocallyStandardTamelyRamified_of_isTamelyRamifiedInCodimensionOne
+theorem _root_.Stacks.AlgebraicGeometry.isEtaleLocallyStandardTamelyRamified_of_isTamelyRamifiedInCodimensionOne
     {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData)
-    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hDreg : IsRegular D.subscheme)
+    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hDreg : Stacks.AlgebraicGeometry.IsRegular D.subscheme)
     {Y : Scheme.{u}} (f : Y ⟶ (D.support.compl : X.Opens)) [IsFinite f] [Etale f]
     (htame : IsTamelyRamifiedInCodimensionOne (Scheme.Opens.ι (D.support.compl : X.Opens)) f) :
     IsEtaleLocallyStandardTamelyRamified (D.support.compl : X.Opens) f := by
-  have h := (isRegular_tfae D.subscheme).out 1 2
+  have h := (Stacks.AlgebraicGeometry.isRegular_tfae D.subscheme).out 1 2
   have hstalk := (h.mp hDreg).2
   refine IsEtaleLocallyStandardTamelyRamified.of_isRegularRing fun x ↦ ?_
   obtain ⟨A, g, hg, a, hga, φ, hA, hφ, hreg, gU, -, hpb, n, e, he, ι, hι⟩ :=
-    exists_etale_standardTamelyRamified_of_isTamelyRamifiedInCodimensionOne
+    Stacks.AlgebraicGeometry.exists_etale_standardTamelyRamified_of_isTamelyRamifiedInCodimensionOne
       (fun S hS ↦ pulledBackCover_isTamelyRamifiedInCodimensionOne S hS) D hD hstalk f htame x
   exact ⟨A, g, hg, a, hga, φ, hA, hφ, hreg, gU, hpb, n, e, he, ι, hι⟩
 

@@ -53,6 +53,7 @@ polynomial `t^m - 1` of smaller degree; for `A_∞` in `k[t, t⁻¹]` itself, wh
 has.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial LaurentPolynomial
@@ -311,3 +312,4 @@ end NotFlat
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

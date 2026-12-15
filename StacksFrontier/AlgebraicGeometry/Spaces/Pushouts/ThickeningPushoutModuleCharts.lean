@@ -45,16 +45,18 @@ unfolding the pullback, some 3,200 times, without success.
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Base change of charts along equal morphisms gives equal charts. -/
-theorem smallBaseChange_obj_congr {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem smallBaseChange_obj_congr {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} {f f' : X ⟶ Y} (h : f = f')
     (hf : yoneda.relativelyRepresentable f.hom) (hf' : yoneda.relativelyRepresentable f'.hom)
     (V : SmallEtale B S hS Y.obj) :
@@ -64,7 +66,7 @@ theorem smallBaseChange_obj_congr {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B
 
 section Unfold
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {𝒱 : Type*} [Category 𝒱] {𝒰' : Type*} [Category 𝒰'] {𝒰 : Type*} [Category 𝒰]
     {qV : 𝒱 ⥤ Modules.{u, u} B S hS F hF} {qA : 𝒰' ⥤ Modules.{u, u} B S hS F hF}
@@ -72,16 +74,16 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {Q : 𝒰 ⥤ Modules.{u, u} B S hS F hF}
 
 /-- The first map of a gluing fibre product of modules, on sections. -/
-theorem targetMap_val_app (ε : qT ⋙ qV ≅ Q) (T : TripleGluing.Triple pT pC)
+theorem targetMap_val_app (ε : qT ⋙ qV ≅ Q) (T : CategoryTheory.TripleGluing.Triple pT pC)
     (X : ((smallEtaleRingedSite B S hS F hF).C)ᵒᵖ) (x : (qV.obj T.target).val.obj X) :
-    (TripleGluing.targetMap aT ε T).val.app X x =
+    (CategoryTheory.TripleGluing.targetMap aT ε T).val.app X x =
       (ε.hom.app (pC.obj T.ambient)).val.app X
         ((qV.map (aT.unit.app T.target ≫ qT.map T.comparison.hom)).val.app X x) := rfl
 
 /-- The second map of a gluing fibre product of modules, on sections. -/
-theorem ambientMap_val_app (s : qC ⋙ qA ⟶ Q) (T : TripleGluing.Triple pT pC)
+theorem ambientMap_val_app (s : qC ⋙ qA ⟶ Q) (T : CategoryTheory.TripleGluing.Triple pT pC)
     (X : ((smallEtaleRingedSite B S hS F hF).C)ᵒᵖ) (y : (qA.obj T.ambient).val.obj X) :
-    (TripleGluing.ambientMap (aC := aC) s T).val.app X y =
+    (CategoryTheory.TripleGluing.ambientMap (aC := aC) s T).val.app X y =
       (s.app (pC.obj T.ambient)).val.app X ((qA.map (aC.unit.app T.ambient)).val.app X y) := rfl
 
 /-- A composite of natural transformations into modules, on sections. -/
@@ -103,18 +105,18 @@ namespace PushoutModules
 
 section Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U V V' U' : AlgebraicSpaces B S hS} (t : U ⟶ V) (v : V ⟶ V') (a : U ⟶ U') (u' : U' ⟶ V')
 
 /-- The first map of the gluing fibre product along `U ⟶ V ⟶ V'`, on sections over a chart `W`
 of `V'`, read on the chart `W ×_{V'} U`. -/
 theorem chartModProj_targetMap_of_comp (ht : yoneda.relativelyRepresentable t.hom)
     (hv : yoneda.relativelyRepresentable v.hom) (htv : yoneda.relativelyRepresentable (t ≫ v).hom)
-    (T : TripleGluing.Triple (modulePullback B S hS t) (modulePullback B S hS a))
+    (T : CategoryTheory.TripleGluing.Triple (modulePullback B S hS t) (modulePullback B S hS a))
     (W : SmallEtale B S hS V'.obj)
     (x : ((modulePushforward B S hS v).obj T.target).val.obj (op W)) :
     chartModProj B S hS (t ≫ v) htv ((modulePullback B S hS a).obj T.ambient) W
-        ((TripleGluing.targetMap (qV := modulePushforward B S hS v)
+        ((CategoryTheory.TripleGluing.targetMap (qV := modulePushforward B S hS v)
           (modulePullbackAdjunction B S hS t) (modulePushforwardCompIso B S hS t v)
             T).val.app _ x) =
       T.comparison.hom.val.app _
@@ -197,11 +199,11 @@ theorem chartModProj_ambientMap_of_comp
     (ha : yoneda.relativelyRepresentable a.hom) (hu' : yoneda.relativelyRepresentable u'.hom)
     (hau : yoneda.relativelyRepresentable (a ≫ u').hom) {k : U ⟶ V'} (h : a ≫ u' = k)
     (hk : yoneda.relativelyRepresentable k.hom)
-    (T : TripleGluing.Triple (modulePullback B S hS t) (modulePullback B S hS a))
+    (T : CategoryTheory.TripleGluing.Triple (modulePullback B S hS t) (modulePullback B S hS a))
     (W : SmallEtale B S hS V'.obj)
     (y : ((modulePushforward B S hS u').obj T.ambient).val.obj (op W)) :
     chartModProj B S hS k hk ((modulePullback B S hS a).obj T.ambient) W
-        ((TripleGluing.ambientMap (aC := modulePullbackAdjunction B S hS a)
+        ((CategoryTheory.TripleGluing.ambientMap (aC := modulePullbackAdjunction B S hS a)
           (compTransport a u' k h) T).val.app _ y) =
       modulePullbackChartSection B S hS a T.ambient
         ((baseChangeChartDiagram B S hS a ha ((smallBaseChange B S hS u' hu').obj W)).precompSource
@@ -228,7 +230,7 @@ theorem chartModProj_ambientMap_of_comp
 
 end Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
     {V' : AlgebraicSpaces B S hS} (g : V' ⟶ pushout i f)
     (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
@@ -289,3 +291,4 @@ end PushoutModules
 end AlgebraicGeometry.Space
 
 end
+end Stacks

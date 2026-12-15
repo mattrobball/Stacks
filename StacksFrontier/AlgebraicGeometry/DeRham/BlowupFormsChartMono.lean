@@ -114,10 +114,10 @@ theorem coordinateBlowupChartToAmbient_eq :
         (Stacks.MoreMorphisms.coordinateBlowupChartStructureMap R m n i)) := by
   have h := Stacks.MoreMorphisms.blowupChartι_comp_blowUpToBase_coordinateIdeal R m n i
   rw [show coordinateBlowupChartToAmbient R m n i =
-      blowupChartι (Stacks.MoreMorphisms.coordinateIdeal R m n)
+      AlgebraicGeometry.blowupChartι (Stacks.MoreMorphisms.coordinateIdeal R m n)
         (Stacks.MoreMorphisms.topAffineOpen R m n)
         (Stacks.MoreMorphisms.coordinateIdealSection R m n i) ≫
-      blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) from rfl, h,
+      AlgebraicGeometry.blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) from rfl, h,
     IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
   rfl
 
@@ -182,35 +182,35 @@ theorem mono_chartFormsPullbackMap (a : ℕ) : Mono (chartFormsPullbackMap R m n
         (CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R)))
       (hcq : q ≫ coordinateAmbientToBase R m n =
         coordinateAmbientToBase R m n ≫ 𝟙 (coordinateBase R)),
-      Mono (Scheme.Hom.relativeDifferentialFormsMap q (coordinateAmbientToBase R m n)
+      Mono (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap q (coordinateAmbientToBase R m n)
         (coordinateAmbientToBase R m n) (𝟙 (coordinateBase R)) hcq (a : ℤ)) := by
     intro q hq hcq
     subst hq
     exact mono_relativeDifferentialFormsMap_specTower _ _ _ a
       (Stacks.Kaehler.injective_exteriorPower_map_blowupChartMapBaseChange R (Fin m) (Fin n) i a)
-  have hcl := Scheme.Hom.relativeDifferentialFormsMap_comp
+  have hcl := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp
     (coordinateBlowupChartToAmbient R m n i) g (coordinateAmbientToBase R m n)
     (coordinateBlowupChartToBase R m n i) (coordinateAmbientToBase R m n)
     (𝟙 (coordinateBase R)) (𝟙 (coordinateBase R)) (𝟙 (coordinateBase R))
     (coordinateBlowupChartToAmbient_comm R m n i) hcomm' hcomm'' (a : ℤ)
-  have hδ : IsIso (Scheme.Hom.relativeDifferentialFormsMap g
+  have hδ : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g
       (coordinateBlowupChartToBase R m n i) (coordinateAmbientToBase R m n)
       (𝟙 (coordinateBase R)) hcomm' (a : ℤ)) :=
-    Scheme.Hom.isIso_relativeDifferentialFormsMap_of_isPullback g
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_isPullback g
       (coordinateBlowupChartToBase R m n i) (coordinateAmbientToBase R m n)
       (𝟙 (coordinateBase R)) (IsPullback.of_horiz_isIso ⟨hcomm'⟩) (a : ℤ)
   have hpull : Mono ((Scheme.Modules.pullback g).map (chartFormsPullbackMap R m n i a)) := by
     refine mono_of_mono_isoCompIso
       ((Scheme.Modules.pullbackComp g (coordinateBlowupChartToAmbient R m n i)).inv.app
-        (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)))
-      (Scheme.Hom.relativeDifferentialFormsMap g (coordinateBlowupChartToBase R m n i)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g (coordinateBlowupChartToBase R m n i)
         (coordinateAmbientToBase R m n) (𝟙 (coordinateBase R)) hcomm' (a : ℤ))
       inferInstance hδ ?_
     have hq := hmono _ hgβ hcomm''
     rw [hcl] at hq
     exact hq
   have : (Scheme.Modules.pullback g).IsEquivalence :=
-    Scheme.Modules.isEquivalence_pullback_of_isIso g
+    AlgebraicGeometry.Scheme.Modules.isEquivalence_pullback_of_isIso g
   exact Functor.mono_of_mono_map (Scheme.Modules.pullback g) hpull
 
 /-- **The first canonical map `b^*Ω^a_{X/S} ⟶ Ω^a_{L/S}` of [Stacks, Tag 0G5G] is a

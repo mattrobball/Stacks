@@ -64,15 +64,17 @@ below the objects of the small étale site.
 * [Stacks Project, Tag 03AD](https://stacks.math.columbia.edu/tag/03AD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### Restriction along an identity -/
 
@@ -170,3 +172,4 @@ theorem exists_smul_unitIsoGenerator (W : SmallEtale B S hS X.obj) (f : W ⟶ U)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

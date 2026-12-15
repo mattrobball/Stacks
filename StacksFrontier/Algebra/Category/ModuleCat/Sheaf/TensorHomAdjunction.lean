@@ -148,7 +148,7 @@ def sheafTensorHomAdjunction :
 monoidal structure on sheaves of modules whose tensor product is
   `Stacks.SheafOfModules.Tensor.sheafTensor`. -/
 lemma tensorLeft_sheafTensor :
-    @tensorLeft _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor R) F =
+    @tensorLeft _ _ (monoidalCategorySheafTensor R) F =
       (Stacks.SheafOfModules.Tensor.sheafTensor R).obj F :=
   rfl
 
@@ -156,7 +156,7 @@ lemma tensorLeft_sheafTensor :
 with `F ⊗_O -` spelled as the `tensorLeft` of the monoidal structure on sheaves of modules
 whose tensor product is `Stacks.SheafOfModules.Tensor.sheafTensor`. -/
 def reseatedTensorLeftAdjunction :
-    @tensorLeft _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor R) F ⊣
+    @tensorLeft _ _ (monoidalCategorySheafTensor R) F ⊣
       internalHomSecondFunctor.{v, u, max u v, u} J R F :=
   sheafTensorHomAdjunction R F
 
@@ -219,8 +219,8 @@ theorem sheafTensorHomEquiv_apply
 
 end Displayed
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
 
 /-- **Stacks 03EO, sheaf case, for the localized monoidal structure.** The adjunction with its
 left adjoint re-seated along `SheafOfModules.sheafTensorIsoApp`, so that it is `tensorLeft F`
@@ -229,7 +229,7 @@ handedness and the structure for which `MonoidalClosed.ihom` is defined. -/
 def tensorLeftAdjunction :
     tensorLeft F ⊣ internalHomSecondFunctor.{v, u, max u v, u} J R F :=
   Adjunction.ofNatIsoLeft (sheafTensorHomAdjunction R F)
-    (_root_.SheafOfModules.sheafTensorIsoApp R F).symm
+    (sheafTensorIsoApp R F).symm
 
 /-- **The internal hom of sheaves of modules is the internal Hom sheaf.** The internal hom of
 the monoidal closed structure on sheaves of `O`-modules and Stacks 03EM's internal Hom sheaf out

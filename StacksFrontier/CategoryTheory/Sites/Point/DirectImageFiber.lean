@@ -59,7 +59,8 @@ a covering of `u V'`, surjectivity because germs at the `Φ i` are glued along a
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w w₂ v u v' u'
 
@@ -105,10 +106,10 @@ omit [LocallySmall.{w} D] in
 lemma map_prodComparison_app [PreservesFiniteLimits g.inverseImage] (P Q : Sheaf K (Type w))
     (z : Ψ.sheafFiber.obj (P ⨯ Q)) :
     Φ.sheafFiber.map (prodComparison g.inverseImage P Q) (e.hom.app (P ⨯ Q) z) =
-      Functor.prodObjMk (P := Φ.sheafFiber (A := Type w))
+      CategoryTheory.Functor.prodObjMk (P := Φ.sheafFiber (A := Type w))
         (e.hom.app P (Ψ.sheafFiber.map (prod.fst : P ⨯ Q ⟶ P) z))
         (e.hom.app Q (Ψ.sheafFiber.map (prod.snd : P ⨯ Q ⟶ Q) z)) := by
-  rw [Functor.map_prodComparison_apply]
+  rw [CategoryTheory.Functor.map_prodComparison_apply]
   congr 1
   · exact (ConcreteCategory.congr_hom (e.hom.naturality prod.fst) z).symm
   · exact (ConcreteCategory.congr_hom (e.hom.naturality prod.snd) z).symm
@@ -121,7 +122,7 @@ lemma map_homEquiv_symm_homEquiv_prodComparison_comp [PreservesFiniteLimits g.in
     (q : g.inverseImage.obj P ⨯ g.inverseImage.obj Q ⟶ E) (z : Ψ.sheafFiber.obj (P ⨯ Q)) :
     Φ.sheafFiber.map ((g.adj.homEquiv _ _).symm
         (g.adj.homEquiv _ _ (prodComparison g.inverseImage P Q ≫ q))) (e.hom.app (P ⨯ Q) z) =
-      Φ.sheafFiber.map q (Functor.prodObjMk (P := Φ.sheafFiber (A := Type w))
+      Φ.sheafFiber.map q (CategoryTheory.Functor.prodObjMk (P := Φ.sheafFiber (A := Type w))
         (e.hom.app P (Ψ.sheafFiber.map (prod.fst : P ⨯ Q ⟶ P) z))
         (e.hom.app Q (Ψ.sheafFiber.map (prod.snd : P ⨯ Q ⟶ Q) z))) := by
   rw [Equiv.symm_apply_apply, Functor.map_comp, types_comp_apply, map_prodComparison_app]
@@ -129,6 +130,7 @@ lemma map_homEquiv_symm_homEquiv_prodComparison_comp [PreservesFiniteLimits g.in
 end MorphismOfTopoi
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTopology C}
   (Φ : J.Point.{w})
@@ -153,6 +155,7 @@ end CategoryTheory.GrothendieckTopology.Point
 /-! ### The stalk of a direct image along a functor of sites -/
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
@@ -330,3 +333,4 @@ lemma bijective_pushforwardFiberMap_iff (M : Sheaf K (Type u)) :
 end Transport
 
 end CategoryTheory.GrothendieckTopology.Point
+end Stacks

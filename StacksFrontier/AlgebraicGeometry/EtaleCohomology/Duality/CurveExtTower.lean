@@ -39,7 +39,7 @@ namespace Stacks.EtaleCohomology.LevelChange
 open ExtensionTorsor
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime]
 
 include f in
 /-- `Pic⁰(X)` is `ℓʲ`-divisible, in the shape the counting lemmas consume. -/
@@ -59,7 +59,7 @@ private theorem neZero_of_pow_mul_pow {a b N : ℕ} (hN : ℓ ^ a * ℓ ^ b = N)
 
 /-- `ℤ/N --π--> ℤ/n --m--> ℤ/N` acts on `Ext¹(ℤ/N_X, ℤ/N)` as multiplication by `m`. -/
 private theorem comp_reduction_comp_inclusion_eq {m n N : ℕ} (hN : m * n = N) [NeZero N]
-    (h : n ∣ N) (y : Ext (unitSheaf (X := X) N) (unitSheaf N) 1) :
+    (h : n ∣ N) (y : Abelian.Ext (unitSheaf (X := X) N) (unitSheaf N) 1) :
     (y.comp (Ext.mk₀ (reduction X h)) (add_zero 1)).comp (Ext.mk₀ (inclusion X hN))
       (add_zero 1) = m • y := by
   rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀,
@@ -71,7 +71,7 @@ include f in
 theorem surjective_comp_reduction_ext_one (hℓ : IsUnit (ℓ : k)) {a b N : ℕ}
     (hN : ℓ ^ a * ℓ ^ b = N) (h : ℓ ^ a ∣ N) :
     haveI : NeZero N := ⟨by rw [← hN, ← pow_add]; exact (pow_pos (Fact.out : ℓ.Prime).pos _).ne'⟩
-    Function.Surjective (fun y : Ext (unitSheaf (X := X) N) (unitSheaf N) 1 =>
+    Function.Surjective (fun y : Abelian.Ext (unitSheaf (X := X) N) (unitSheaf N) 1 =>
       y.comp (Ext.mk₀ (reduction X h)) (add_zero 1)) := by
   subst hN
   have := neZero_of_pow_mul_pow (ℓ := ℓ) (rfl : ℓ ^ a * ℓ ^ b = _)
@@ -88,11 +88,11 @@ killed by the reduction comes from `H¹(X, ℤ/ℓᵇ)` along `ℤ/ℓᵇ --ℓ�
 `ℤ/N --π--> ℤ/ℓᵇ --ℓᵃ--> ℤ/N` is multiplication by `ℓᵃ`. -/
 theorem exists_eq_nsmul_of_comp_reduction_eq_zero (hℓ : IsUnit (ℓ : k)) {a b N : ℕ}
     (hN : ℓ ^ a * ℓ ^ b = N) (h : ℓ ^ a ∣ N)
-    (y : Ext (unitSheaf (X := X) N) (unitSheaf N) 1)
+    (y : Abelian.Ext (unitSheaf (X := X) N) (unitSheaf N) 1)
     (hy : haveI : NeZero N :=
         ⟨by rw [← hN, ← pow_add]; exact (pow_pos (Fact.out : ℓ.Prime).pos _).ne'⟩
       y.comp (Ext.mk₀ (reduction X h)) (add_zero 1) = 0) :
-    ∃ y' : Ext (unitSheaf (X := X) N) (unitSheaf N) 1, y = ℓ ^ a • y' := by
+    ∃ y' : Abelian.Ext (unitSheaf (X := X) N) (unitSheaf N) 1, y = ℓ ^ a • y' := by
   have := neZero_of_pow_mul_pow (ℓ := ℓ) hN
   set S := inclusionShortComplex X hN
   have hS : S.ShortExact := inclusionShortComplex_shortExact X hN
@@ -107,11 +107,11 @@ include f in
 class comes from `H¹(X, ℤ/ℓᵇ)` along `ℤ/ℓᵇ --ℓᵃ--> ℤ/N`, and every class of `H¹(X, ℤ/ℓᵇ)` is
 the reduction of a class of `H¹(X, ℤ/N)`. -/
 theorem exists_eq_nsmul_of_nsmul_eq_zero (hℓ : IsUnit (ℓ : k)) {a b N : ℕ}
-    (hN : ℓ ^ a * ℓ ^ b = N) (x : Ext (unitSheaf (X := X) N) (unitSheaf N) 1)
+    (hN : ℓ ^ a * ℓ ^ b = N) (x : Abelian.Ext (unitSheaf (X := X) N) (unitSheaf N) 1)
     (hx : ℓ ^ b • x = 0) :
-    ∃ y : Ext (unitSheaf (X := X) N) (unitSheaf N) 1, x = ℓ ^ a • y := by
+    ∃ y : Abelian.Ext (unitSheaf (X := X) N) (unitSheaf N) 1, x = ℓ ^ a • y := by
   have := neZero_of_pow_mul_pow (ℓ := ℓ) hN
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have : ConnectedSpace X := inferInstanceAs (ConnectedSpace X)
   have hN' : ℓ ^ b * ℓ ^ a = N := (mul_comm _ _).trans hN
   obtain ⟨b', hb'⟩ := exists_comp_inclusion_eq_of_nsmul_eq_zero hN' x hx

@@ -40,9 +40,10 @@ the universe lift, so the equalizer sieve is the one of the lifted sections.
 * [Stacks Project, Tag 0ENC](https://stacks.math.columbia.edu/tag/0ENC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -63,8 +64,9 @@ theorem isIso_cofanInj_of_unique {C : Type*} [Category C] {I : Type*} [Unique I]
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The sheafification map of the meromorphic sections is locally injective.**  Two sections of
@@ -95,3 +97,4 @@ theorem equalizerSieve_toMeromorphicSectionSheaf_mem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

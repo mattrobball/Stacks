@@ -98,10 +98,11 @@ comparison is an isomorphism because the comparison is bijective on the basis fo
 * [Stacks Project, Tag 07IY](https://stacks.math.columbia.edu/tag/07IY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -223,14 +224,14 @@ def smallSelfProductFirstOrderToSquareZero (h : IsLimit (BinaryFan.mk pr₀ pr�
     Γ(firstOrderThickeningScheme B.obj.thickening.target S.S.scheme B.obj.toBase.hom,
         firstOrderThickeningOpen' B.obj.thickening.target S.S.scheme B.obj.toBase.hom V) →+*
       TrivSqZeroExt Γ(B.obj.thickening.target.scheme, V) (smallSelfProductConormal h V) where
-  toFun y := ⟨sqZeroExtFst y, smallSelfProductConormalSheafComparison hV hle hVS h
-    (sqZeroExtSnd y)⟩
+  toFun y := ⟨PresheafOfModules.sqZeroExtFst y, smallSelfProductConormalSheafComparison hV hle hVS h
+    (PresheafOfModules.sqZeroExtSnd y)⟩
   map_one' :=
     TrivSqZeroExt.ext rfl (map_zero (smallSelfProductConormalSheafComparison hV hle hVS h))
   map_mul' x y :=
     TrivSqZeroExt.ext rfl
       ((congrArg (smallSelfProductConormalSheafComparison hV hle hVS h)
-          (sqZeroExtSnd_mul x y)).trans
+          (PresheafOfModules.sqZeroExtSnd_mul x y)).trans
         ((map_add (smallSelfProductConormalSheafComparison hV hle hVS h) _ _).trans
           (congrArg₂ (· + ·)
             (map_smul (smallSelfProductConormalSheafComparison hV hle hVS h) _ _)
@@ -241,7 +242,7 @@ def smallSelfProductFirstOrderToSquareZero (h : IsLimit (BinaryFan.mk pr₀ pr�
   map_add' x y :=
     TrivSqZeroExt.ext rfl
       ((congrArg (smallSelfProductConormalSheafComparison hV hle hVS h)
-          (sqZeroExtSnd_add x y)).trans
+          (PresheafOfModules.sqZeroExtSnd_add x y)).trans
         (map_add (smallSelfProductConormalSheafComparison hV hle hVS h) _ _))
 
 include hV hle hVS in
@@ -249,7 +250,7 @@ include hV hle hVS in
 theorem smallSelfProductFirstOrderToSquareZero_fst (h : IsLimit (BinaryFan.mk pr₀ pr₁))
     (y : Γ(firstOrderThickeningScheme B.obj.thickening.target S.S.scheme B.obj.toBase.hom,
       firstOrderThickeningOpen' B.obj.thickening.target S.S.scheme B.obj.toBase.hom V)) :
-    (smallSelfProductFirstOrderToSquareZero hV hle hVS h y).fst = sqZeroExtFst y := rfl
+    (smallSelfProductFirstOrderToSquareZero hV hle hVS h y).fst = PresheafOfModules.sqZeroExtFst y := rfl
 
 include hV hle hVS in
 /-- The second coordinate of the map to the square-zero extension. -/
@@ -257,7 +258,7 @@ theorem smallSelfProductFirstOrderToSquareZero_snd (h : IsLimit (BinaryFan.mk pr
     (y : Γ(firstOrderThickeningScheme B.obj.thickening.target S.S.scheme B.obj.toBase.hom,
       firstOrderThickeningOpen' B.obj.thickening.target S.S.scheme B.obj.toBase.hom V)) :
     (smallSelfProductFirstOrderToSquareZero hV hle hVS h y).snd =
-      smallSelfProductConormalSheafComparison hV hle hVS h (sqZeroExtSnd y) := rfl
+      smallSelfProductConormalSheafComparison hV hle hVS h (PresheafOfModules.sqZeroExtSnd y) := rfl
 
 /-- If `q^♯` carries a coprojection section to the map `P` with the right coordinates, then the
 map to the square-zero extension agrees with the graph of the class map on its image. -/
@@ -270,8 +271,8 @@ private theorem smallSelfProductFirstOrderToSquareZero_pullback_eq_graph
         firstOrderThickeningOpen' B.obj.thickening.target S.S.scheme B.obj.toBase.hom V))
     (hP : c ≫ smallSelfProductFirstOrderPullback h V = P)
     (b : Γ(B.obj.thickening.target.scheme, V))
-    (hfst : sqZeroExtFst (P b) = smallSelfProductDiagonalSection h V (c b))
-    (hsnd : smallSelfProductConormalSheafComparison hV hle hVS h (sqZeroExtSnd (P b)) =
+    (hfst : PresheafOfModules.sqZeroExtFst (P b) = smallSelfProductDiagonalSection h V (c b))
+    (hsnd : smallSelfProductConormalSheafComparison hV hle hVS h (PresheafOfModules.sqZeroExtSnd (P b)) =
       smallSelfProductClassOf h V (c b)) :
     smallSelfProductFirstOrderToSquareZero hV hle hVS h
         (smallSelfProductFirstOrderPullback h V (c b)) =
@@ -352,11 +353,11 @@ theorem smallSelfProductFirstOrderToSquareZero_isDPMorphism
   have hcoord := smallSelfProductSquareZeroDividedPowers_coordinates h V (m + 1) (by omega)
     (smallSelfProductFirstOrderToSquareZero hV hle hVS h x) hfx
   refine TrivSqZeroExt.ext (hcoord.1.trans (Eq.symm ?_)) (hcoord.2.trans (Eq.symm ?_))
-  · exact (congrArg sqZeroExtFst hsucc).trans (sqZeroExtFst_mk _ _)
+  · exact (congrArg PresheafOfModules.sqZeroExtFst hsucc).trans (PresheafOfModules.sqZeroExtFst_mk _ _)
   · refine ((congrArg (fun z ↦ smallSelfProductConormalSheafComparison hV hle hVS h
-      (sqZeroExtSnd z)) hsucc).trans ?_)
+      (PresheafOfModules.sqZeroExtSnd z)) hsucc).trans ?_)
     exact (congrArg (smallSelfProductConormalSheafComparison hV hle hVS h)
-      (sqZeroExtSnd_mk _ _)).trans
+      (PresheafOfModules.sqZeroExtSnd_mk _ _)).trans
       (map_smul (smallSelfProductConormalSheafComparison hV hle hVS h) _ _)
 
 /-! ### The square-zero quotient as a divided power ring, and the two maps into it -/
@@ -437,9 +438,9 @@ theorem injective_smallSelfProductConormalInverse_of_ker_le
   refine LinearMap.ker_eq_bot.mp (LinearMap.ker_eq_bot'.mpr ?_)
   intro x hx
   obtain ⟨k, rfl⟩ := Submodule.mkQ_surjective (smallSelfProductDiagonalRelations h W) x
-  have hsnd : sqZeroExtSnd (smallSelfProductFirstOrderPullback h W k.val) = 0 :=
+  have hsnd : PresheafOfModules.sqZeroExtSnd (smallSelfProductFirstOrderPullback h W k.val) = 0 :=
     smallSelfProductConormalInverse_class h W k ▸ hx
-  have hfst : sqZeroExtFst (smallSelfProductFirstOrderPullback h W k.val) = 0 :=
+  have hfst : PresheafOfModules.sqZeroExtFst (smallSelfProductFirstOrderPullback h W k.val) = 0 :=
     sqZeroExtFst_pullback_eq_zero h W k.property
   have hzero : smallSelfProductFirstOrderPullback h W k.val = 0 :=
     firstOrderThickening_eq_zero_of_coordinates W hfst hsnd
@@ -621,3 +622,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

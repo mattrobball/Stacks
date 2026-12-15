@@ -51,14 +51,16 @@ cosimplicial sheaf whose limit is `a_*𝒪`; the inverse-image form is then the 
 * [Stacks Project, Tag 0D9D](https://stacks.math.columbia.edu/tag/0D9D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget CommRingCat.{u})]
@@ -114,11 +116,12 @@ theorem commRing_comp_hom_app_apply {P Q R : Sheaf J CommRingCat.{u}} (a : P ⟶
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
-open EtaleComponent SimplicialSiteSituation SimplicialSiteSituation.Augmentation
+open EtaleComponent _root_.Stacks.CategoryTheory.SimplicialSiteSituation _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation
 
 /-- The projection `V ×_X U_n ⟶ V` from the realization of the degree-`n` base change of an
 object `V` étale over `X`. -/
@@ -201,7 +204,7 @@ theorem etaleTotalToSpaces_map_transitionArrow_comp {m n : SimplexCategory} (φ 
   have e : (etaleTotalToSpaces A).map ((continuousInclusionTransition (etaleSimplicialSite A) φ).app
       (((etaleAugmentation A).componentSiteFunctor m).obj W)) = comparison φ (baseObj m W) := by
     dsimp only [etaleTotalToSpaces, continuousInclusionTransition]
-    exact Pseudofunctor.CoGrothendieck.functorFrom_map_ιNatTrans_app _ _ _ _ φ.op _
+    exact CategoryTheory.Pseudofunctor.CoGrothendieck.functorFrom_map_ιNatTrans_app _ _ _ _ φ.op _
   refine (congrArg (· ≫ etaleBaseProjection A m W) (Functor.map_comp _ _ _)).trans ?_
   refine (congrArg (fun t => (t ≫ _) ≫ etaleBaseProjection A m W) e₀).trans ?_
   refine (congrArg (· ≫ etaleBaseProjection A m W) (Category.id_comp _)).trans ?_
@@ -280,7 +283,7 @@ theorem etaleComponentStructureMap_transition_apply {m n : SimplexCategory} (φ 
         ((etaleComponentStructureMap A m).hom.app (op W) s) =
       (etaleComponentStructureMap A n).hom.app (op W) s := by
   refine (ConcreteCategory.congr_hom
-    (SimplicialSite.ContinuousAugmentation.componentPushforwardTransition_app_hom_app
+    (CategoryTheory.SimplicialSite.ContinuousAugmentation.componentPushforwardTransition_app_hom_app
       (etaleAugmentation A) φ
       ((sheafCompose (etaleSimplicialSite A).totalTopology (forget CommRingCat.{u + 1})).obj
         (etaleStructureSheaf A)) W) _).trans ?_
@@ -356,7 +359,7 @@ instance (n : SimplexCategory) : PreservesFiniteProducts
     (((etaleAugmentation A).totalComponentSiteFunctor n).sheafPushforwardContinuous
       (Type (u + 1)) (SpacesEtale.topology B S hS A.right)
       (etaleSimplicialSite A).totalTopology) := by
-  have := Functor.preservesLimits_sheafPushforwardContinuous
+  have := CategoryTheory.Functor.preservesLimits_sheafPushforwardContinuous
     ((etaleAugmentation A).totalComponentSiteFunctor n) (Type (u + 1))
     (SpacesEtale.topology B S hS A.right) (etaleSimplicialSite A).totalTopology
   infer_instance
@@ -451,11 +454,11 @@ map because its projection to degree zero, which is injective, is the ring map `
 def etaleAugmentationSharp :
     SpacesEtale.structureSheaf B S hS A.right ⟶
       (pushforwardCommRingFunctor (etaleAugmentationMorphism A)).obj (etaleStructureSheaf A) :=
-  Sheaf.commRingHomOfInjective (etaleProjectionRing A (SimplexCategory.mk 0))
+  CategoryTheory.Sheaf.commRingHomOfInjective (etaleProjectionRing A (SimplexCategory.mk 0))
     (etaleComponentStructureSharp A (SimplexCategory.mk 0)) (etaleAugmentationSharpSet A)
     (etaleProjectionRing_zero_injective A)
     (fun U x => (etaleProjectionRing_apply A _ U _).trans
-      ((Sheaf.comp_hom_app_apply _ _ U x).symm.trans
+      ((CategoryTheory.Sheaf.comp_hom_app_apply _ _ U x).symm.trans
         (ConcreteCategory.congr_hom (NatTrans.congr_app (congrArg InducedCategory.Hom.hom
           (etaleAugmentationSharpSet_comp_projection A (SimplexCategory.mk 0))) U) x)))
 
@@ -464,7 +467,7 @@ by the `a_n♯`. -/
 theorem forget_map_etaleAugmentationSharp :
     (sheafCompose (SpacesEtale.topology B S hS A.right) (forget CommRingCat.{u + 1})).map
         (etaleAugmentationSharp A) = etaleAugmentationSharpSet A :=
-  Sheaf.forget_map_commRingHomOfInjective _ _ _ _ _
+  CategoryTheory.Sheaf.forget_map_commRingHomOfInjective _ _ _ _ _
 
 /-- **`a♯` is given by `a_n♯` on `X_n`.** The projection of `a♯ : 𝒪_X ⟶ a_*𝒪` to the simplicial
 degree `n` is the structure map `a_n♯ : 𝒪_X ⟶ a_{n,*}𝒪_{U_n}`, pullback of global functions along
@@ -473,9 +476,9 @@ theorem etaleAugmentationSharp_comp_projectionRing (n : SimplexCategory) :
     etaleAugmentationSharp A ≫ etaleProjectionRing A n = etaleComponentStructureSharp A n := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => CommRingCat.hom_ext
     (RingHom.ext fun x => ?_)))
-  refine (Sheaf.commRing_comp_hom_app_apply _ _ U x).trans
+  refine (CategoryTheory.Sheaf.commRing_comp_hom_app_apply _ _ U x).trans
     ((etaleProjectionRing_apply A n U _).trans ?_)
-  exact (Sheaf.comp_hom_app_apply (etaleAugmentationSharpSet A)
+  exact (CategoryTheory.Sheaf.comp_hom_app_apply (etaleAugmentationSharpSet A)
       (pushforwardProjection (etaleSimplicialSite A).situation
         (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
         (etaleAugmentation A)
@@ -488,7 +491,7 @@ theorem etaleAugmentationSharp_comp_projectionRing (n : SimplexCategory) :
 structure sheaf `𝒪_X` of `X_{spaces, étale}` and `a♯ : 𝒪_X ⟶ a_*𝒪`: the situation of
 Section 0D9D for the augmentation `a : Sh(U_étale) ⟶ Sh(X_étale)` of Lemma 0D70. -/
 def etaleRingedAugmentation :
-    SimplicialSiteSituation.RingedAugmentation (etaleSituation A)
+    RingedAugmentation (etaleSituation A)
       (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
       (etaleAugmentation A) where
   O := etaleStructureSheaf A
@@ -506,3 +509,4 @@ abbrev etaleAugmentationRingedHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

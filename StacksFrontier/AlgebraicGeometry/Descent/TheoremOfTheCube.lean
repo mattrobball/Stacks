@@ -73,30 +73,32 @@ inputs, and the label records that gap wherever the attribute is read.
 * [Stacks Project, Tag 0BF3](https://stacks.math.columbia.edu/tag/0BF3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pointwise form of `k ≫ φ = m`. -/
-private theorem apply_eq_of_comp_eq {W X Y : Scheme.{u}} {k : W ⟶ X} {φ : X ⟶ Y} {m : W ⟶ Y}
+private theorem apply_eq_of_comp_eq {W X Y : AlgebraicGeometry.Scheme.{u}} {k : W ⟶ X} {φ : X ⟶ Y} {m : W ⟶ Y}
     (h : k ≫ φ = m) (w : W) : φ (k w) = m w := by
-  rw [← Scheme.Hom.comp_apply, h]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]
 
 /-- A point `x` lies in the range of `φ` if `Spec κ(x) ⟶ X` factors through `φ`. -/
-theorem mem_range_of_comp_eq_fromSpecResidueField {W X : Scheme.{u}} {φ : W ⟶ X} {x : X}
-    (k : Spec (X.residueField x) ⟶ W) (hk : k ≫ φ = X.fromSpecResidueField x) :
+theorem mem_range_of_comp_eq_fromSpecResidueField {W X : AlgebraicGeometry.Scheme.{u}} {φ : W ⟶ X} {x : X}
+    (k : AlgebraicGeometry.Spec (X.residueField x) ⟶ W) (hk : k ≫ φ = X.fromSpecResidueField x) :
     x ∈ Set.range φ :=
   ⟨k (IsLocalRing.closedPoint (X.residueField x)),
-    (apply_eq_of_comp_eq hk _).trans (Scheme.fromSpecResidueField_apply x _)⟩
+    (apply_eq_of_comp_eq hk _).trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _)⟩
 
 namespace IsDescentLocus
 
-variable {Z P : Scheme.{u}} {p : P ⟶ Z}
+variable {Z P : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ Z}
   {L : _root_.SheafOfModules.{u} (structureSheafRing P.toRingedSpace)} {D : Over Z}
 
 /-- **A point over whose residue field the module becomes trivial lies in the descent locus.**
@@ -131,23 +133,23 @@ theorem isOpen_range_hom (hD : IsDescentLocus p L D)
 
 /-- **A closed descent locus that contains a neighbourhood of each of its points is an open
 immersion.** -/
-theorem isOpenImmersion_hom (hD : IsDescentLocus p L D) (hclosed : IsClosedImmersion D.hom)
+theorem isOpenImmersion_hom (hD : IsDescentLocus p L D) (hclosed : AlgebraicGeometry.IsClosedImmersion D.hom)
     (hnbhd : ∀ z ∈ Set.range D.hom, ∃ U : Z.Opens, z ∈ U ∧ DescendsFromBase p L U.ι) :
-    IsOpenImmersion D.hom := by
-  refine IsOpenImmersion.of_forall_source_exists D.hom hclosed.isClosedEmbedding.injective
+    AlgebraicGeometry.IsOpenImmersion D.hom := by
+  refine AlgebraicGeometry.IsOpenImmersion.of_forall_source_exists D.hom hclosed.isClosedEmbedding.injective
     fun d => ?_
   obtain ⟨U, hzU, k, hk⟩ := hD.exists_hom_ι hnbhd ⟨d, rfl⟩
-  let dpt : Spec (D.left.residueField d) ⟶ D.left := D.left.fromSpecResidueField d
+  let dpt : AlgebraicGeometry.Spec (D.left.residueField d) ⟶ D.left := D.left.fromSpecResidueField d
   have hrange : Set.range (dpt ≫ D.hom) ⊆ Set.range U.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨s, rfl⟩
     simpa [dpt] using hzU
-  let spt : Spec (D.left.residueField d) ⟶ U.toScheme :=
-    IsOpenImmersion.lift U.ι (dpt ≫ D.hom) hrange
+  let spt : AlgebraicGeometry.Spec (D.left.residueField d) ⟶ U.toScheme :=
+    AlgebraicGeometry.IsOpenImmersion.lift U.ι (dpt ≫ D.hom) hrange
   have hmem : d ∈ (pullback.fst D.hom U.ι).opensRange := by
-    rw [Scheme.Hom.mem_opensRange]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_opensRange]
     exact mem_range_of_comp_eq_fromSpecResidueField _
-      (pullback.lift_fst dpt spt (IsOpenImmersion.lift_fac _ _ _).symm)
+      (pullback.lift_fst dpt spt (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).symm)
   refine ⟨pullback D.hom U.ι, pullback.fst D.hom U.ι, inferInstance, hmem, ?_⟩
   have hk' : k ≫ D.hom = 𝟙 U.toScheme ≫ U.ι := hk.trans (Category.id_comp _).symm
   let sect : U.toScheme ⟶ pullback D.hom U.ι := pullback.lift k (𝟙 U.toScheme) hk'
@@ -163,15 +165,15 @@ theorem isOpenImmersion_hom (hD : IsDescentLocus p L D) (hclosed : IsClosedImmer
 /-- **Over a connected base, a closed nonempty descent locus that contains a neighbourhood of
 each of its points is the whole base.** That is, `D.hom` is an isomorphism. -/
 theorem isIso_hom_of_connectedSpace (hD : IsDescentLocus p L D) [ConnectedSpace Z]
-    (hclosed : IsClosedImmersion D.hom)
+    (hclosed : AlgebraicGeometry.IsClosedImmersion D.hom)
     (hnbhd : ∀ z ∈ Set.range D.hom, ∃ U : Z.Opens, z ∈ U ∧ DescendsFromBase p L U.ι)
     (hne : (Set.range D.hom).Nonempty) :
     IsIso D.hom := by
   have hclopen : IsClopen (Set.range D.hom) :=
     ⟨hclosed.isClosedEmbedding.isClosed_range, hD.isOpen_range_hom hnbhd⟩
   have := hD.isOpenImmersion_hom hclosed hnbhd
-  refine isIso_of_isOpenImmersion_of_opensRange_eq_top D.hom (Opens.ext ?_)
-  simpa [Scheme.Hom.coe_opensRange] using hclopen.eq_univ hne
+  refine AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top D.hom (Opens.ext ?_)
+  simpa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hclopen.eq_univ hne
 
 /-- **A module whose descent locus is the whole base, and which is trivial along a section of the
 morphism, is trivial.** If `D.hom` is an isomorphism, `δ` is a section of `p` and the pullback of
@@ -188,7 +190,7 @@ theorem isTrivial_of_isIso_hom (hD : IsDescentLocus p L D) [IsIso D.hom]
   have hbcond : δ ≫ p = 𝟙 Z ≫ 𝟙 Z := by simp [hδ]
   let a : P ⟶ pullback p (𝟙 Z) := pullback.lift (𝟙 P) p hacond
   let b : Z ⟶ pullback p (𝟙 Z) := pullback.lift δ (𝟙 Z) hbcond
-  have eComp : ∀ {T : Scheme.{u}} (u : pullback p (𝟙 Z) ⟶ T) (v : Z ⟶ T), b ≫ u = v →
+  have eComp : ∀ {T : AlgebraicGeometry.Scheme.{u}} (u : pullback p (𝟙 Z) ⟶ T) (v : Z ⟶ T), b ≫ u = v →
       ∀ M : _root_.SheafOfModules.{u} (structureSheafRing T.toRingedSpace),
       (modulePullback v.toLRSHom.toShHom).obj M ≅
       (modulePullback b.toLRSHom.toShHom).obj ((modulePullback u.toLRSHom.toShHom).obj M) :=
@@ -220,7 +222,7 @@ fibre `X ×_S Y ×_S z` is trivial. If `Z` is connected and `D` is a descent loc
 projection to `Z` which is a closed immersion and contains a neighbourhood of each of its points,
 then `L` is trivial. -/
 @[stacks 0BF4 "assuming the conclusions of Tags 0BDP, 0BF0 and 0BF3 for the descent locus"]
-theorem isTrivial_of_isTrivial_face_and_fiber {S X Y Z : Scheme.{u}} {D : Over Z}
+theorem isTrivial_of_isTrivial_face_and_fiber {S X Y Z : AlgebraicGeometry.Scheme.{u}} {D : Over Z}
     (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
     (x : S ⟶ X) (hx : x ≫ f = 𝟙 S) (y : S ⟶ Y) (hy : y ≫ g = 𝟙 S) [ConnectedSpace Z]
     (L : _root_.SheafOfModules.{u}
@@ -275,11 +277,11 @@ theorem isTrivial_of_isTrivial_face_and_fiber {S X Y Z : Scheme.{u}} {D : Over Z
 -- hypotheses `h0BDP`, `h0BF0` and `h0BF3` on a descent locus `D` for `L` along the projection to
 -- `Z`. The fibre `X ×_S Y ×_S z` is the base change of the projection `X ×_S Y ×_S Z ⟶ Z` along
 -- `Z.fromSpecResidueField z`.
-example {S X Y Z : Scheme.{u}} {D : Over Z}
+example {S X Y Z : AlgebraicGeometry.Scheme.{u}} {D : Over Z}
     (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
     (x : S ⟶ X) (hx : x ≫ f = 𝟙 S) (y : S ⟶ Y) (hy : y ≫ g = 𝟙 S)
-    [Flat f] [IsProper f] (_hfp : FinitePresentation f) [GeometricallyIntegral f]
-    [Flat g] [IsProper g] (_hgp : FinitePresentation g) [GeometricallyIntegral g]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (_hfp : FinitePresentation f) [AlgebraicGeometry.GeometricallyIntegral f]
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g] (_hgp : FinitePresentation g) [AlgebraicGeometry.GeometricallyIntegral g]
     [ConnectedSpace Z]
     (L : _root_.SheafOfModules.{u}
       (structureSheafRing (pullback (pullback.fst f g ≫ f) h).toRingedSpace))
@@ -331,3 +333,4 @@ end SheafOfModules
 end AlgebraicGeometry
 
 end
+end Stacks

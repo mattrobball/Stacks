@@ -31,16 +31,18 @@ This file proves that they are equal.
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) (U : X.C) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- A section of `ℐ = (f_1, …, f_r)` over `V` is a section over `V/U` of the ideal sheaf generated
 on the slice by the restricted generators: `ℐ|_U ≤ (f_1|_U, …, f_r|_U)`. -/
@@ -70,3 +72,4 @@ theorem overIdeal_idealOfGlobalSections :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

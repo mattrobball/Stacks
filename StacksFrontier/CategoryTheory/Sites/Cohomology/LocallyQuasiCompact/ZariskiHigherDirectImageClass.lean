@@ -132,13 +132,13 @@ def rightDerivedZariskiBaseChangeIso
   (Stacks.RightDerivedComp.objIsoOfAcyclicImage
       (S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X)
       (sliceDirectImage S f AddCommGrpCat.{max (u + 1) v})
-      (fun n hn => Functor.isZero_rightDerived_of_exact _ G n hn)
+      (fun n hn => CategoryTheory.Functor.isZero_rightDerived_of_exact _ G n hn)
       (fun Z hZ n hn =>
         isZero_rightDerived_sliceDirectImage_abelianComparisonInverseImage.{u, w, v} S f hf Z hZ
           n hn)
       i).symm ≪≫
-    ((Functor.rightDerivedIsoOfNatIso (asIso (zariskiBaseChange.{u, w, v} S f)) i).app G).symm ≪≫
-    (Functor.rightDerivedCompIso (topologicalPushforward.{u, w, v} S f)
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (asIso (zariskiBaseChange.{u, w, v} S f)) i).app G).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedCompIso (topologicalPushforward.{u, w, v} S f)
       (S.abelianComparisonInverseImage.{u, w, max (u + 1) v} Y) i).app G
 
 end BaseChange
@@ -223,11 +223,11 @@ theorem zariskiPullbackClass_rightDerived_overMapPushforward (hf : S.properMorph
   have ecoc : (Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max (u + 1) v}
         (S.zariskiTopology.over X) (S.zariskiTopology.over Y) ≅
       sliceDirectImage S f AddCommGrpCat.{max (u + 1) v} :=
-    (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso AddCommGrpCat.{max (u + 1) v}
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) AddCommGrpCat.{max (u + 1) v})
   refine ⟨((topologicalPushforward.{u, w, v} S f).rightDerived i).obj G, trivial, ⟨?_⟩⟩
   exact (rightDerivedZariskiBaseChangeIso.{u, w, v} S f hproper G i).symm ≪≫
     ((sliceDirectImage S f AddCommGrpCat.{max (u + 1) v}).rightDerived i).mapIso e ≪≫
-    ((Functor.rightDerivedIsoOfNatIso ecoc i).app F).symm
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso ecoc i).app F).symm
 
 end Condition
 

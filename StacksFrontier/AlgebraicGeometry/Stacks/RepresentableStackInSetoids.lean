@@ -67,16 +67,18 @@ big site live.
 * [Stacks Project, Tag 03YS](https://stacks.math.columbia.edu/tag/03YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **Stacks 04SZ**, the implication (3) ⟹ (1). A category fibred in groupoids over the big fppf
 site of `S` which is representable by an algebraic space over `S` is a stack in setoids for the
@@ -88,9 +90,9 @@ part of the algebraic-stack condition is used. -/
 @[stacks 04SZ "the implication (3) ⟹ (1)"]
 theorem isStackInSetoids_of_isRepresentableByAlgebraicSpace
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) := by
   obtain ⟨F, hF, ⟨e⟩⟩ := h
-  exact PresheafOfCategories.isStackInSetoids_of_equivalenceOver_discreteProjection
+  exact CategoryTheory.PresheafOfCategories.isStackInSetoids_of_equivalenceOver_discreteProjection
     F _ hF.isSheaf e
 
 /-- A category fibred in groupoids over the big fppf site of `S` which is representable by an
@@ -101,7 +103,7 @@ This is the implication (3) ⟹ (1) of Stacks 04SZ followed by the `isStack` fie
 of `AlgebraicGeometry.Stack.IsAlgebraicStack` for a representable category fibred in groupoids. -/
 theorem isStack_of_isRepresentableByAlgebraicSpace
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
-    𝒳.val.p.IsStack (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)) :=
   (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒳 h).isStack
 
 /-- A category fibred in groupoids over the big fppf site of `S` which is representable by an
@@ -114,7 +116,7 @@ the implication 026F ⟹ 02ZI of Stacks 02ZJ. It supplies the first nontrivial c
 which is what Stacks 03YS (2) and Stacks 045H need of it. -/
 theorem isStackInGroupoids_of_isRepresentableByAlgebraicSpace
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
-    𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)) :=
   (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒳 h).isStack.isStackInGroupoids
     𝒳.isFiberedInGroupoids
 
@@ -126,10 +128,10 @@ This is the implication (3) ⟹ (1) composed with Stacks 04ZM. -/
 @[stacks 04SZ "the implication (3) ⟹ (2)"]
 theorem isEquivalence_inertiaProjection_of_isRepresentableByAlgebraicSpace
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
-    (RelativeInertia.π 𝒳.val.p :
-      AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
+    (CategoryTheory.RelativeInertia.π 𝒳.val.p :
+      CategoryTheory.AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
   have hs := isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒳 h
-  (RelativeInertia.π_isEquivalence_iff _ 𝒳.val.p hs.isStack hs.fiber_isGroupoid).2 hs
+  (CategoryTheory.RelativeInertia.π_isEquivalence_iff _ 𝒳.val.p hs.isStack hs.fiber_isGroupoid).2 hs
 
 /-- The equivalence (1) ⟺ (2) of Stacks 04SZ for a category fibred in groupoids over the big
 fppf site of `S` which is a stack for the fppf topology in the sense of Stacks 026F: it is a
@@ -140,13 +142,14 @@ This is Stacks 04ZM read over the big fppf site. The hypothesis `hst` is the sie
 condition of Stacks 026F and is not the one `AlgebraicGeometry.Stack.IsAlgebraicStack` carries;
 see the implementation notes of this module. -/
 theorem isStackInSetoids_iff_inertiaProjection_isEquivalence_of_isStack
-    (hst : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS)) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ↔
-      (RelativeInertia.π 𝒳.val.p :
-        AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
-  (RelativeInertia.π_isEquivalence_iff _ 𝒳.val.p hst
+    (hst : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS))) :
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ↔
+      (CategoryTheory.RelativeInertia.π 𝒳.val.p :
+        CategoryTheory.AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
+  (CategoryTheory.RelativeInertia.π_isEquivalence_iff _ 𝒳.val.p hst
     𝒳.isFiberedInGroupoids.fiber_isGroupoid).symm
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

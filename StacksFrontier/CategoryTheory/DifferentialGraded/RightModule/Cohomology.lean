@@ -51,6 +51,7 @@ here must be the module's own, independently of any Hom: the identification of `
 before it, not through it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -190,3 +191,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

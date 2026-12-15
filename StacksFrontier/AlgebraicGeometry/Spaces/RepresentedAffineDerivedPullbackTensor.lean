@@ -25,13 +25,15 @@ unit of `A'`.
   an element of `A'`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace ModuleCat.ExtendScalars
+open scoped _root_.ModuleCat _root_.ModuleCat.ExtendScalars
 
 variable {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
 
@@ -65,11 +67,11 @@ instance preservesColimitsOfSize_tensorBifunctor_flip_obj (N : ModuleCat.{u} A) 
   have : PreservesColimitsOfSize.{u, u} (ModuleCat.extendScalars.{u, u, u} f) :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).leftAdjoint_preservesColimits
   have : PreservesColimitsOfSize.{u, u}
-      (tensorRight ((ModuleCat.extendScalars.{u, u, u} f).obj N) : ModuleCat.{u} B ⥤ _) :=
+      (MonoidalCategory.tensorRight ((ModuleCat.extendScalars.{u, u, u} f).obj N) : ModuleCat.{u} B ⥤ _) :=
     preservesColimits_of_natIso
       (BraidedCategory.tensorLeftIsoTensorRight ((ModuleCat.extendScalars.{u, u, u} f).obj N))
   exact preservesColimits_of_natIso (F := ModuleCat.extendScalars.{u, u, u} f ⋙
-      tensorRight ((ModuleCat.extendScalars.{u, u, u} f).obj N))
+      MonoidalCategory.tensorRight ((ModuleCat.extendScalars.{u, u, u} f).obj N))
     (G := (tensorBifunctor f).flip.obj N) (NatIso.ofComponents (fun _ => Iso.refl _)
       (fun _ => (Category.comp_id _).trans (Category.id_comp _).symm))
 
@@ -99,6 +101,7 @@ theorem exists_bifunctor_app_eq_smul (δ : tensorBifunctor f ⟶ tensorBifunctor
 end ModuleCat.ExtendScalars
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -146,11 +149,11 @@ theorem inv_comp_naturality {C : Type*} [Category C] {x y x' y' : C} (a : x ⟶ 
     (hE : a ≫ E' = E ≫ b) (hT : a ≫ T' = T ≫ b) : b ≫ inv E' ≫ T' = (inv E ≫ T) ≫ b := by
   rw [Category.assoc, IsIso.eq_inv_comp, ← reassoc_of% hE, IsIso.hom_inv_id_assoc, hT]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section ToposTensor
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- `(M ⊗_A N)^~ ≅ M^~ ⊗ N^~`, in the ringed-topos spelling. -/
 def representedAffineToposTensorIso
@@ -189,8 +192,8 @@ end ToposTensor
 
 section ModuleLevel
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
 
 /-- Pullback of modules along the morphism of small étale ringed topoi of `g`. -/
 abbrev representedAffineModulePullback :
@@ -332,7 +335,7 @@ theorem representedAffinePullbackExtensionHom_naturality_left
       rw [← Functor.map_comp, ← Functor.map_comp]
       exact congrArg _ (Functor.OplaxMonoidal.δ_natural_left _ _ _).symm)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- The isomorphism `g^*(M^~ ⊗ N^~) ≅ g^*M^~ ⊗ g^*N^~` is natural in `N`. -/
 theorem representedAffinePullbackTensorIso_naturality_snd
     (M : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
@@ -359,7 +362,7 @@ theorem representedAffinePullbackTensorIso_naturality_snd
     ((representedAffineToposAssociated B S hS U).obj M)
     ((representedAffineToposAssociated B S hS U).map g)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- The isomorphism `g^*(M^~ ⊗ N^~) ≅ g^*M^~ ⊗ g^*N^~` is natural in `M`. -/
 theorem representedAffinePullbackTensorIso_naturality_fst
     {M M' : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)}
@@ -386,7 +389,7 @@ theorem representedAffinePullbackTensorIso_naturality_fst
     ((representedAffineToposAssociated B S hS U).map f)
       ((representedAffineToposAssociated B S hS U).obj N)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- `representedAffinePullbackTensorStep` is natural in the second module. -/
 theorem representedAffinePullbackTensorStep_naturality_right
     (M : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
@@ -404,7 +407,7 @@ theorem representedAffinePullbackTensorStep_naturality_right
         ((representedAffineToposAssociated B S hS U).map g)) :=
   representedAffinePullbackTensorIso_naturality_snd B S hS g₀ M g
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- `representedAffinePullbackTensorStep` is natural in the first module. -/
 theorem representedAffinePullbackTensorStep_naturality_left
     {M M' : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)}
@@ -618,3 +621,4 @@ end ModuleLevel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

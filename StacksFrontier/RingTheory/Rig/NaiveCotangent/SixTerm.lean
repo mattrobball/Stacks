@@ -63,6 +63,7 @@ the ones of `StacksFrontier/RingTheory/NaiveCotangent/Defs.lean`.
 * [Stacks Project, Tag 00S2](https://stacks.math.columbia.edu/tag/00S2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
@@ -232,3 +233,4 @@ public theorem exists_sixTerm_exact (α : ChainMap X Y) (β : ChainMap Y Z)
 end NaiveCotangent
 
 end
+end Stacks

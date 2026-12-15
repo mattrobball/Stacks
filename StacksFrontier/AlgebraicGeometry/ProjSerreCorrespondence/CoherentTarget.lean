@@ -77,15 +77,15 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 coherent.** This is the finiteness half of Stacks 0B5Q, which is what lets the arrow of Stacks
 0BXF have `Coh(𝒪_X)` for its target. -/
 public theorem isCoherent_finiteAssociatedSheafFunctor_obj (M : FiniteGradedModules.{u, u, w} 𝒮) :
-    ((finiteAssociatedSheafFunctor.{u, w} 𝒮).obj M).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((finiteAssociatedSheafFunctor.{u, w} 𝒮).obj M)) :=
   have := M.property
-  _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_associatedModuleSheafFunctor_obj
+  ProjectiveSpectrum.Proj.isCoherent_associatedModuleSheafFunctor_obj
     𝒮 M.obj
 
 /-- **`M ↦ M̃` on the finitely generated graded modules, with `Coh(𝒪_X)` for its target.** -/
 public def coherentAssociatedSheafFunctor :
     FiniteGradedModules.{u, u, w} 𝒮 ⥤
-      _root_.AlgebraicGeometry.SheafOfModules.CoherentModules
+      SheafOfModules.CoherentModules
         ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
           (forget₂ CommRingCat.{u} RingCat.{u})).obj
             (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) :=
@@ -112,7 +112,7 @@ public theorem isInvertedBy_isoModSerre_coherentAssociatedSheafFunctor (hd : 0 <
     (fun M : _root_.SheafOfModules.{u}
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
-          (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) => M.IsCoherent)).reflectsIsomorphisms
+          (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) => (Root.SheafOfModules.IsCoherent M))).reflectsIsomorphisms
   have : IsIso ((ObjectProperty.ι _).map ((coherentAssociatedSheafFunctor.{u, w} 𝒮).map f)) :=
     isInvertedBy_isoModSerre_irrelevantModules 𝒮 hd f hf
   exact isIso_of_reflects_iso ((coherentAssociatedSheafFunctor.{u, w} 𝒮).map f)
@@ -123,7 +123,7 @@ induced by `M ↦ M̃`.** This is the functor the proposition asserts is an equi
 proposition's own target. -/
 public def coherentIrrelevantQuotientFunctor (hd : 0 < d) :
     IrrelevantQuotient 𝒮 hd ⥤
-      _root_.AlgebraicGeometry.SheafOfModules.CoherentModules
+      SheafOfModules.CoherentModules
         ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
           (forget₂ CommRingCat.{u} RingCat.{u})).obj
             (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) :=

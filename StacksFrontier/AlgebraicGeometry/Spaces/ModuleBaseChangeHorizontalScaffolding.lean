@@ -139,50 +139,50 @@ end Stacks.CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The transports and the comparison, as named constants -/
 
 section Named
 
-variable {V W : AlgebraicSpaces B S hS}
+variable {V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The equality of module inverse images induced by an equality of morphisms. -/
-theorem modulePullbackEq {k₁ k₂ : V ⟶ W} (e : k₁ = k₂) :
-    modulePullback B S hS k₁ = modulePullback B S hS k₂ :=
-  congrArg (modulePullback B S hS) e
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackEq {k₁ k₂ : V ⟶ W} (e : k₁ = k₂) :
+    Stacks.AlgebraicGeometry.Space.modulePullback B S hS k₁ = Stacks.AlgebraicGeometry.Space.modulePullback B S hS k₂ :=
+  congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) e
 
 /-- The equality of inverse images along a composite induced by an equality of the inner
 morphism, as a named constant. -/
-theorem modulePullbackCompEqLeft {X Y Z : AlgebraicSpaces B S hS} {a₁ a₂ : X ⟶ Y} (e : a₁ = a₂)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompEqLeft {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {a₁ a₂ : X ⟶ Y} (e : a₁ = a₂)
     (b : Y ⟶ Z) :
-    modulePullback B S hS (a₁ ≫ b) = modulePullback B S hS (a₂ ≫ b) :=
-  congrArg (fun k : X ⟶ Y => modulePullback B S hS (k ≫ b)) e
+    Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a₁ ≫ b) = Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a₂ ≫ b) :=
+  congrArg (fun k : X ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS (k ≫ b)) e
 
 /-- The equality of inverse images along a composite induced by an equality of the outer
 morphism, as a named constant. -/
-theorem modulePullbackCompEqRight {X Y Z : AlgebraicSpaces B S hS} (a : X ⟶ Y) {b₁ b₂ : Y ⟶ Z}
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompEqRight {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : X ⟶ Y) {b₁ b₂ : Y ⟶ Z}
     (e : b₁ = b₂) :
-    modulePullback B S hS (a ≫ b₁) = modulePullback B S hS (a ≫ b₂) :=
-  congrArg (fun k : Y ⟶ Z => modulePullback B S hS (a ≫ k)) e
+    Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ b₁) = Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ b₂) :=
+  congrArg (fun k : Y ⟶ Z => Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ k)) e
 
 /-- The comparison of Stacks 03LU for inverse images, in the splitting direction. -/
-def modulePullbackSplit {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    modulePullback B S hS (f ≫ g) ≅
-      modulePullback B S hS g ⋙ modulePullback B S hS f :=
-  (modulePullbackCompIso B S hS f g).symm
+def _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSplit {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    Stacks.AlgebraicGeometry.Space.modulePullback B S hS (f ≫ g) ≅
+      Stacks.AlgebraicGeometry.Space.modulePullback B S hS g ⋙ Stacks.AlgebraicGeometry.Space.modulePullback B S hS f :=
+  (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f g).symm
 
 /-- `AlgebraicGeometry.Space.modulePullbackSplit` read backwards is the comparison of
 Stacks 03LU. -/
-theorem modulePullbackSplit_inv {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (modulePullbackSplit f g).inv = (modulePullbackCompIso B S hS f g).hom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSplit_inv {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSplit f g).inv = (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f g).hom := rfl
 
 /-- The named-composite comparison `AlgebraicGeometry.Space.modulePullbackTriangle` is a
 transport followed by `AlgebraicGeometry.Space.modulePullbackSplit`. -/
-theorem modulePullbackTriangle_eq_split {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_eq_split {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {f : X ⟶ Y}
     {g : Y ⟶ Z} {k : X ⟶ Z} (hk : f ≫ g = k) :
-    modulePullbackTriangle B S hS hk =
-      eqToIso (modulePullbackEq hk.symm) ≪≫ modulePullbackSplit f g := rfl
+    Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hk =
+      eqToIso (Stacks.AlgebraicGeometry.Space.modulePullbackEq hk.symm) ≪≫ Stacks.AlgebraicGeometry.Space.modulePullbackSplit f g := rfl
 
 /-! ### The two compatibilities between natural transformations
 
@@ -193,29 +193,29 @@ transports as arguments, equalities of inverse images implied by the equality of
 
 section Compat
 
-variable {V W Z : AlgebraicSpaces B S hS}
+variable {V W Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- Compatibility of the splitting comparison with an equality of the inner morphism, between
 natural transformations: `AlgebraicGeometry.Space.modulePullbackCompIso_congr_left` one level
 up. -/
-theorem modulePullbackSplit_congr_left_natTrans {k₁ k₂ : V ⟶ W} (e : k₁ = k₂) (a : W ⟶ Z)
-    (p : modulePullback B S hS k₁ = modulePullback B S hS k₂)
-    (q : modulePullback B S hS (k₁ ≫ a) = modulePullback B S hS (k₂ ≫ a)) :
-    Functor.whiskerLeft (modulePullback B S hS a) (transportNatTrans p) ≫
-        (modulePullbackSplit k₂ a).inv =
-      (modulePullbackSplit k₁ a).inv ≫ transportNatTrans q := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSplit_congr_left_natTrans {k₁ k₂ : V ⟶ W} (e : k₁ = k₂) (a : W ⟶ Z)
+    (p : Stacks.AlgebraicGeometry.Space.modulePullback B S hS k₁ = Stacks.AlgebraicGeometry.Space.modulePullback B S hS k₂)
+    (q : Stacks.AlgebraicGeometry.Space.modulePullback B S hS (k₁ ≫ a) = Stacks.AlgebraicGeometry.Space.modulePullback B S hS (k₂ ≫ a)) :
+    Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a) (transportNatTrans p) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackSplit k₂ a).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackSplit k₁ a).inv ≫ transportNatTrans q := by
   subst e
   ext M
   simp
 
 /-- Compatibility of the splitting comparison with an equality of the outer morphism, between
 natural transformations. -/
-theorem modulePullbackSplit_congr_right_natTrans (a : V ⟶ W) {k₁ k₂ : W ⟶ Z} (e : k₁ = k₂)
-    (p : modulePullback B S hS k₁ = modulePullback B S hS k₂)
-    (q : modulePullback B S hS (a ≫ k₁) = modulePullback B S hS (a ≫ k₂)) :
-    Functor.whiskerRight (transportNatTrans p) (modulePullback B S hS a) ≫
-        (modulePullbackSplit a k₂).inv =
-      (modulePullbackSplit a k₁).inv ≫ transportNatTrans q := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSplit_congr_right_natTrans (a : V ⟶ W) {k₁ k₂ : W ⟶ Z} (e : k₁ = k₂)
+    (p : Stacks.AlgebraicGeometry.Space.modulePullback B S hS k₁ = Stacks.AlgebraicGeometry.Space.modulePullback B S hS k₂)
+    (q : Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ k₁) = Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ k₂)) :
+    Functor.whiskerRight (transportNatTrans p) (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackSplit a k₂).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackSplit a k₁).inv ≫ transportNatTrans q := by
   subst e
   ext M
   simp
@@ -228,22 +228,22 @@ end Named
 
 section Square
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X)
 
 /-- `AlgebraicGeometry.Space.modulePullbackSquareComparison` of a commutative square is
 `AlgebraicGeometry.Space.modulePullbackSquare` at the equalities `rfl` and `comm.symm`. -/
-theorem modulePullbackSquareComparison_eq_square (comm : g' ≫ f = f' ≫ g) :
-    modulePullbackSquareComparison f g f' g' comm =
-      modulePullbackSquare B S hS (e := g') (l := f) (r := f') (q := g) rfl comm.symm := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison_eq_square (comm : g' ≫ f = f' ≫ g) :
+    Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm =
+      Stacks.AlgebraicGeometry.Space.modulePullbackSquare B S hS (e := g') (l := f) (r := f') (q := g) rfl comm.symm := rfl
 
 /-- The square comparison in the forward direction, written out as its three factors. -/
-theorem modulePullbackSquareComparison_hom_eq (comm : g' ≫ f = f' ≫ g) :
-    (modulePullbackSquareComparison f g f' g' comm).hom =
-      (modulePullbackCompIso B S hS g' f).hom ≫
-        transportNatTrans (modulePullbackEq comm) ≫
-        (modulePullbackCompIso B S hS f' g).inv := by
-  rw [modulePullbackSquareComparison, ← eqToHom_eq_transportNatTrans]
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison_hom_eq (comm : g' ≫ f = f' ≫ g) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm).hom =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f).hom ≫
+        transportNatTrans (Stacks.AlgebraicGeometry.Space.modulePullbackEq comm) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).inv := by
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison, ← Stacks.AlgebraicGeometry.Space.eqToHom_eq_transportNatTrans]
   simp
 
 end Square
@@ -252,21 +252,21 @@ end Square
 
 section Pentagon
 
-variable {W X Y Z : AlgebraicSpaces B S hS}
+variable {W X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The associativity pentagon of Stacks 03LU at a module, in the splitting direction: for
 three composable morphisms of algebraic spaces, the two ways of splitting the inverse image
 along the threefold composite into three steps agree. -/
-theorem modulePullbackTriangle_hom_app_assoc
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_hom_app_assoc
     {f : W ⟶ X} {g : X ⟶ Y} {p : Y ⟶ Z} {k : W ⟶ Y} {q : X ⟶ Z} {r : W ⟶ Z}
     (hk : f ≫ g = k) (hq : g ≫ p = q) (hr : f ≫ q = r) (hkr : k ≫ p = r)
-    (M : Modules.{u, u} B S hS Z.obj Z.property) :
-    (modulePullbackTriangle B S hS hkr).hom.app M ≫
-        (modulePullbackTriangle B S hS hk).hom.app ((modulePullback B S hS p).obj M) =
-      (modulePullbackTriangle B S hS hr).hom.app M ≫
-        (modulePullback B S hS f).map ((modulePullbackTriangle B S hS hq).hom.app M) := by
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hkr).hom.app M ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hk).hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj M) =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hr).hom.app M ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map ((Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hq).hom.app M) := by
   have key := NatTrans.congr_app
-    (congrArg Iso.hom (modulePullbackTriangle_assoc B S hS hk hq hr hkr)) M
+    (congrArg Iso.hom (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_assoc B S hS hk hq hr hkr)) M
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
     Functor.associator_hom_app, Category.comp_id] at key
@@ -278,47 +278,47 @@ end Pentagon
 
 section Hyp
 
-variable {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f'' : X'' ⟶ Y'') (g : Y' ⟶ Y)
+variable {X X' X'' Y Y' Y'' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f'' : X'' ⟶ Y'') (g : Y' ⟶ Y)
     (h : Y'' ⟶ Y')
 variable (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (g'' : X'' ⟶ X')
 
 /-- The pentagon along the bottom of the rectangle: hypothesis `h1` of
 `Stacks.Cohomology.DerivedBaseChangePasting.squareComparison_horizontal`. -/
-theorem modulePasting_pentagon_bottom (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePullbackCompIso B S hS f'' h).hom.app ((modulePullback B S hS g).obj M) ≫
-        (modulePullbackTriangle B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePasting_pentagon_bottom (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f'' h).hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS
           (f := f'' ≫ h) (g := g) (Category.assoc f'' h g)).symm.hom.app M =
-      (modulePullback B S hS f'').map
-          ((modulePullbackCompIso B S hS h g).hom.app M) ≫
-        (modulePullbackCompIso B S hS f'' (h ≫ g)).hom.app M := by
-  simpa only [modulePullbackTriangle_rfl, Iso.symm_inv, Iso.symm_hom] using
-    (modulePullbackTriangle_inv_app_assoc B S hS (f := f'') (g := h) (p := g)
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f'').map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS h g).hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f'' (h ≫ g)).hom.app M := by
+  simpa only [Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_rfl, Iso.symm_inv, Iso.symm_hom] using
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_inv_app_assoc B S hS (f := f'') (g := h) (p := g)
     (k := f'' ≫ h) (q := h ≫ g) (r := f'' ≫ h ≫ g) rfl rfl rfl (Category.assoc f'' h g) M).symm
 
 /-- The pentagon along the top of the rectangle: hypothesis `h2` of
 `Stacks.Cohomology.DerivedBaseChangePasting.squareComparison_horizontal`. -/
-theorem modulePasting_pentagon_top (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePullbackCompIso B S hS g'' g').hom.app ((modulePullback B S hS f).obj M) ≫
-        (modulePullbackCompIso B S hS (g'' ≫ g') f).hom.app M =
-      (modulePullback B S hS g'').map ((modulePullbackCompIso B S hS g' f).hom.app M) ≫
-        (modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePasting_pentagon_top (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g'' g').hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (g'' ≫ g') f).hom.app M =
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g'').map ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f).hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
           (Category.assoc g'' g' f).symm).symm.hom.app M := by
-  simpa only [modulePullbackTriangle_rfl, Iso.symm_inv, Iso.symm_hom] using
-    (modulePullbackTriangle_inv_app_assoc B S hS (f := g'') (g := g') (p := f)
+  simpa only [Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_rfl, Iso.symm_inv, Iso.symm_hom] using
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_inv_app_assoc B S hS (f := g'') (g := g') (p := f)
     (k := g'' ≫ g') (q := g' ≫ f) (r := (g'' ≫ g') ≫ f) rfl rfl
     (Category.assoc g'' g' f).symm rfl M).symm
 
 /-- The pentagon along the diagonal of the rectangle: hypothesis `h3` of
 `squareComparison_horizontal`. -/
-theorem modulePasting_pentagon_middle (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePullbackCompIso B S hS g'' f').hom.app ((modulePullback B S hS g).obj M) ≫
-        (modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePasting_pentagon_middle (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g'' f').hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g)
           (Category.assoc g'' f' g)).symm.hom.app M =
-      (modulePullback B S hS g'').map ((modulePullbackCompIso B S hS f' g).hom.app M) ≫
-        (modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g)
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g'').map ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g)
           (k := g'' ≫ f' ≫ g) rfl).symm.hom.app M := by
-  simpa only [modulePullbackTriangle_rfl, Iso.symm_inv, Iso.symm_hom] using
-    (modulePullbackTriangle_inv_app_assoc B S hS (f := g'') (g := f') (p := g)
+  simpa only [Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_rfl, Iso.symm_inv, Iso.symm_hom] using
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_inv_app_assoc B S hS (f := g'') (g := f') (p := g)
     (k := g'' ≫ f') (q := f' ≫ g) (r := g'' ≫ f' ≫ g) rfl rfl rfl
     (Category.assoc g'' f' g) M).symm
 
@@ -329,51 +329,51 @@ statement needs as arguments. -/
 
 /-- The compatibility of the comparison with the commutativity of the right-hand square:
 hypothesis `h4` of `squareComparison_horizontal`. -/
-theorem modulePasting_congr_rightSquare (comm : g' ≫ f = f' ≫ g)
-    (esq : modulePullback B S hS (f' ≫ g) = modulePullback B S hS (g' ≫ f))
-    (eWR : modulePullback B S hS (g'' ≫ f' ≫ g) =
-      modulePullback B S hS ((g'' ≫ g') ≫ f))
-    (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePullback B S hS g'').map ((transportNatTrans esq).app M) ≫
-        (modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePasting_congr_rightSquare (comm : g' ≫ f = f' ≫ g)
+    (esq : Stacks.AlgebraicGeometry.Space.modulePullback B S hS (f' ≫ g) = Stacks.AlgebraicGeometry.Space.modulePullback B S hS (g' ≫ f))
+    (eWR : Stacks.AlgebraicGeometry.Space.modulePullback B S hS (g'' ≫ f' ≫ g) =
+      Stacks.AlgebraicGeometry.Space.modulePullback B S hS ((g'' ≫ g') ≫ f))
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g'').map ((transportNatTrans esq).app M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
           (Category.assoc g'' g' f).symm).symm.hom.app M =
-      (modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g)
           (k := g'' ≫ f' ≫ g) rfl).symm.hom.app M ≫
         (transportNatTrans eWR).app M :=
   Stacks.CategoryTheory.map_congr_inv_app_of_whiskerRight_eq
-    (modulePullbackSplit g'' (f' ≫ g)) (modulePullbackSplit g'' (g' ≫ f))
-    (modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g) (k := g'' ≫ f' ≫ g) rfl)
-    (modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSplit g'' (f' ≫ g)) (Stacks.AlgebraicGeometry.Space.modulePullbackSplit g'' (g' ≫ f))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g) (k := g'' ≫ f' ≫ g) rfl)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
       (Category.assoc g'' g' f).symm)
-    esq (modulePullbackCompEqRight g'' comm.symm) _ _ eWR
-    (modulePullbackTriangle_eq_split rfl)
-    (modulePullbackTriangle_eq_split (Category.assoc g'' g' f).symm)
-    (modulePullbackSplit_congr_right_natTrans g'' comm.symm esq
-      (modulePullbackCompEqRight g'' comm.symm))
+    esq (Stacks.AlgebraicGeometry.Space.modulePullbackCompEqRight g'' comm.symm) _ _ eWR
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_eq_split rfl)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_eq_split (Category.assoc g'' g' f).symm)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSplit_congr_right_natTrans g'' comm.symm esq
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompEqRight g'' comm.symm))
     M
 
 /-- The compatibility of the comparison with the commutativity of the left-hand square:
 hypothesis `h5` of `squareComparison_horizontal`. -/
-theorem modulePasting_congr_leftSquare (comm' : g'' ≫ f' = f'' ≫ h)
-    (esq' : modulePullback B S hS (f'' ≫ h) = modulePullback B S hS (g'' ≫ f'))
-    (eRW : modulePullback B S hS (f'' ≫ h ≫ g) =
-      modulePullback B S hS (g'' ≫ f' ≫ g))
-    (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (transportNatTrans esq').app ((modulePullback B S hS g).obj M) ≫
-        (modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePasting_congr_leftSquare (comm' : g'' ≫ f' = f'' ≫ h)
+    (esq' : Stacks.AlgebraicGeometry.Space.modulePullback B S hS (f'' ≫ h) = Stacks.AlgebraicGeometry.Space.modulePullback B S hS (g'' ≫ f'))
+    (eRW : Stacks.AlgebraicGeometry.Space.modulePullback B S hS (f'' ≫ h ≫ g) =
+      Stacks.AlgebraicGeometry.Space.modulePullback B S hS (g'' ≫ f' ≫ g))
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (transportNatTrans esq').app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g)
           (Category.assoc g'' f' g)).symm.hom.app M =
-      (modulePullbackTriangle B S hS (f := f'' ≫ h) (g := g)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := f'' ≫ h) (g := g)
           (Category.assoc f'' h g)).symm.hom.app M ≫
         (transportNatTrans eRW).app M :=
   Stacks.CategoryTheory.congr_inv_app_of_whiskerLeft_eq
-    (modulePullbackSplit (f'' ≫ h) g) (modulePullbackSplit (g'' ≫ f') g)
-    (modulePullbackTriangle B S hS (f := f'' ≫ h) (g := g) (Category.assoc f'' h g))
-    (modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g) (Category.assoc g'' f' g))
-    esq' (modulePullbackCompEqLeft comm'.symm g) _ _ eRW
-    (modulePullbackTriangle_eq_split (Category.assoc f'' h g))
-    (modulePullbackTriangle_eq_split (Category.assoc g'' f' g))
-    (modulePullbackSplit_congr_left_natTrans comm'.symm g esq'
-      (modulePullbackCompEqLeft comm'.symm g))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSplit (f'' ≫ h) g) (Stacks.AlgebraicGeometry.Space.modulePullbackSplit (g'' ≫ f') g)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := f'' ≫ h) (g := g) (Category.assoc f'' h g))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g) (Category.assoc g'' f' g))
+    esq' (Stacks.AlgebraicGeometry.Space.modulePullbackCompEqLeft comm'.symm g) _ _ eRW
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_eq_split (Category.assoc f'' h g))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_eq_split (Category.assoc g'' f' g))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSplit_congr_left_natTrans comm'.symm g esq'
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompEqLeft comm'.symm g))
     M
 
 end Hyp
@@ -382,55 +382,55 @@ end Hyp
 
 section Pasting
 
-variable {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
+variable {X X' X'' Y Y' Y'' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
     (f'' : X'' ⟶ Y'') (g : Y' ⟶ Y) (g' : X' ⟶ X) (h : Y'' ⟶ Y') (g'' : X'' ⟶ X')
 
 /-- The horizontal pasting of the three square comparisons of a rectangle, with every
 comparison written out as its three factors. -/
-theorem modulePasting_factors (comm : g' ≫ f = f' ≫ g) (comm' : g'' ≫ f' = f'' ≫ h)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePasting_factors (comm : g' ≫ f = f' ≫ g) (comm' : g'' ≫ f' = f'' ≫ h)
     (hW : g'' ≫ f' ≫ g = (g'' ≫ g') ≫ f) (hR : f'' ≫ h ≫ g = g'' ≫ f' ≫ g)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePullback B S hS f'').map ((modulePullbackCompIso B S hS h g).inv.app M) ≫
-        ((modulePullbackCompIso B S hS f'' h).hom.app ((modulePullback B S hS g).obj M) ≫
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f'').map ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS h g).inv.app M) ≫
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f'' h).hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj M) ≫
           (transportNatTrans
-              (congrArg (fun k : X'' ⟶ Y' => modulePullback B S hS k) comm').symm).app
-            ((modulePullback B S hS g).obj M) ≫
-          (modulePullbackCompIso B S hS g'' f').inv.app
-            ((modulePullback B S hS g).obj M)) ≫
-        (modulePullback B S hS g'').map
-          ((modulePullbackCompIso B S hS f' g).hom.app M ≫
+              (congrArg (fun k : X'' ⟶ Y' => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm').symm).app
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj M) ≫
+          (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g'' f').inv.app
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj M)) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g'').map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).hom.app M ≫
             (transportNatTrans
-              (congrArg (fun k : X' ⟶ Y => modulePullback B S hS k) comm).symm).app M ≫
-            (modulePullbackCompIso B S hS g' f).inv.app M) ≫
-        (modulePullbackCompIso B S hS g'' g').hom.app ((modulePullback B S hS f).obj M) =
-      (modulePullbackCompIso B S hS f'' (h ≫ g)).hom.app M ≫
-        (transportNatTrans (congrArg (fun k : X'' ⟶ Y => modulePullback B S hS k)
-          (pasteBaseComm f g f' g' h f'' g'' comm comm')).symm).app M ≫
-        (modulePullbackCompIso B S hS (g'' ≫ g') f).inv.app M :=
+              (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm).symm).app M ≫
+            (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f).inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g'' g').hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M) =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f'' (h ≫ g)).hom.app M ≫
+        (transportNatTrans (congrArg (fun k : X'' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k)
+          (Stacks.AlgebraicGeometry.Space.pasteBaseComm f g f' g' h f'' g'' comm comm')).symm).app M ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (g'' ≫ g') f).inv.app M :=
   Stacks.Cohomology.DerivedBaseChangePasting.squareComparison_horizontal
-    (modulePullbackCompIso B S hS h g) (modulePullbackCompIso B S hS g'' g')
-    (modulePullbackCompIso B S hS f' g) (modulePullbackCompIso B S hS g' f)
-    (modulePullbackCompIso B S hS f'' h) (modulePullbackCompIso B S hS g'' f')
-    (modulePullbackCompIso B S hS f'' (h ≫ g))
-    (modulePullbackCompIso B S hS (g'' ≫ g') f)
-    (modulePullbackTriangle B S hS (f := f'' ≫ h) (g := g) (Category.assoc f'' h g)).symm
-    (modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS h g) (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g'' g')
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g) (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f'' h) (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g'' f')
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f'' (h ≫ g))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (g'' ≫ g') f)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := f'' ≫ h) (g := g) (Category.assoc f'' h g)).symm
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := g' ≫ f)
       (Category.assoc g'' g' f).symm).symm
-    (modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g) (k := g'' ≫ f' ≫ g) rfl).symm
-    (modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g) (Category.assoc g'' f' g)).symm
-    (congrArg (fun k : X' ⟶ Y => modulePullback B S hS k) comm).symm
-    (congrArg (fun k : X'' ⟶ Y' => modulePullback B S hS k) comm').symm
-    (congrArg (fun k : X'' ⟶ Y => modulePullback B S hS k)
-      (pasteBaseComm f g f' g' h f'' g'' comm comm')).symm
-    (modulePullbackEq hW) (modulePullbackEq hR)
-    (modulePasting_pentagon_bottom f'' g h) (modulePasting_pentagon_top f g' g'')
-    (modulePasting_pentagon_middle g f' g'')
-    (modulePasting_congr_rightSquare g f f' g' g'' comm
-      (congrArg (fun k : X' ⟶ Y => modulePullback B S hS k) comm).symm
-      (modulePullbackEq hW))
-    (modulePasting_congr_leftSquare f'' g h f' g'' comm'
-      (congrArg (fun k : X'' ⟶ Y' => modulePullback B S hS k) comm').symm
-      (modulePullbackEq hR))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'') (g := f' ≫ g) (k := g'' ≫ f' ≫ g) rfl).symm
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS (f := g'' ≫ f') (g := g) (Category.assoc g'' f' g)).symm
+    (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm).symm
+    (congrArg (fun k : X'' ⟶ Y' => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm').symm
+    (congrArg (fun k : X'' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k)
+      (Stacks.AlgebraicGeometry.Space.pasteBaseComm f g f' g' h f'' g'' comm comm')).symm
+    (Stacks.AlgebraicGeometry.Space.modulePullbackEq hW) (Stacks.AlgebraicGeometry.Space.modulePullbackEq hR)
+    (Stacks.AlgebraicGeometry.Space.modulePasting_pentagon_bottom f'' g h) (Stacks.AlgebraicGeometry.Space.modulePasting_pentagon_top f g' g'')
+    (Stacks.AlgebraicGeometry.Space.modulePasting_pentagon_middle g f' g'')
+    (Stacks.AlgebraicGeometry.Space.modulePasting_congr_rightSquare g f f' g' g'' comm
+      (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm).symm
+      (Stacks.AlgebraicGeometry.Space.modulePullbackEq hW))
+    (Stacks.AlgebraicGeometry.Space.modulePasting_congr_leftSquare f'' g h f' g'' comm'
+      (congrArg (fun k : X'' ⟶ Y' => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm').symm
+      (Stacks.AlgebraicGeometry.Space.modulePullbackEq hR))
     M
 
 end Pasting

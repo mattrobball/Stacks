@@ -53,13 +53,15 @@ Stacks 0ER3 is written `E` here, since `D` denotes the dimension situation.
 * [Stacks Project, Tag 0B8P](https://stacks.math.columbia.edu/tag/0B8P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X X' : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -129,7 +131,7 @@ and i' : D' → X'"]
 theorem pullbackDivisor_isPullback :
     IsPullback (pullbackDivisorProjection D p hp p' hp' f L s)
       (pullbackDivisor D p hp p' hp' f L s).val.ι (vanishingLocus D p hp L s).val.ι f.hom :=
-  Subfunctor.isPullback_preimage f.hom (vanishingLocus D p hp L s).val
+  CategoryTheory.Subfunctor.isPullback_preimage f.hom (vanishingLocus D p hp L s).val
 
 /-- The identification `E' = Z(s')`: for an invertible `ℒ`, the inverse image along `f` of the
 vanishing locus of `s` is the vanishing locus of the pulled-back section `s' = f^*s`. -/
@@ -152,3 +154,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

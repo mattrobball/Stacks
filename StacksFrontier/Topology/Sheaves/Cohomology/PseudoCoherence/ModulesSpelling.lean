@@ -24,17 +24,19 @@ vertex of a distinguished triangle, and a bounded below object is locally bounde
 * `AlgebraicGeometry.RingedSpace.isLocallyBoundedBelow_of_isGE_modules`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {Y : RingedSpace.{u, u}}
+variable {Y : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- An object of `D(𝒪_Y)` isomorphic to the class of a strictly perfect complex is
 pseudo-coherent. -/
@@ -66,3 +68,4 @@ theorem isLocallyBoundedBelow_of_isGE_modules
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

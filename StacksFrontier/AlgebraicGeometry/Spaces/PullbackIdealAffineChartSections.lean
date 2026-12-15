@@ -24,15 +24,17 @@ the restrictions to `Z` of the pullbacks of the sections of `𝓙` over `V`:
 * [Stacks Project, Tag 08BD](https://stacks.math.columbia.edu/tag/08BD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
     (J : (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property)).Submodule)
 
@@ -41,9 +43,9 @@ by the sections pulled back from the base.** -/
 theorem pullbackIdealSubsheaf_obj_eq_map_of_isAffine
     (hJ : IsCartesianOnAffineCharts (hF := Y.property) J.toSheafOfModules)
     (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (Z : SmallEtale B S hS X.obj) (v : Z ⟶ (smallBaseChange B S hS f hf).obj V)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
     (pullbackIdealSubsheaf B S hS f hf J).obj (op Z) =
       Ideal.map (chartSectionsRestrict B S hS X v)
         (Ideal.map (chartIdealPullbackHom B S hS f hf V) (chartSectionsIdeal B S hS Y J V)) := by
@@ -59,3 +61,4 @@ theorem pullbackIdealSubsheaf_obj_eq_map_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

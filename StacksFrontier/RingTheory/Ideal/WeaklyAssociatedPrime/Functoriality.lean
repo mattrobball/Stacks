@@ -36,6 +36,7 @@ for an arbitrary ring map. No Noetherian assumption is made.
 * [Stacks Project, Tag 05E1](https://stacks.math.columbia.edu/tag/05E1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -267,3 +268,4 @@ theorem weakAss_eq_comap_image_of_finite (hfin : Module.Finite R S) :
   rw [mem_weakAss_iff_exists_comap_of_finite hfin p]
 
 end
+end Stacks

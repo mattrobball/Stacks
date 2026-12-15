@@ -44,10 +44,10 @@ are invertible `𝒪_{X'}`-modules.
 This is `exists_modification_hasInvertibleFiltration_of_epi` with its one input, the epimorphy
 of the tautological map of a projective bundle, supplied by `epi_tautologicalMap`. -/
 @[stacks 0AYP]
-theorem exists_modification_hasInvertibleFiltration' (r : ℕ) (X : Scheme.{u}) [IsIntegral X]
+theorem exists_modification_hasInvertibleFiltration' (r : ℕ) (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (E : X.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) :
-    ∃ (X' : Scheme.{u}) (f : X' ⟶ X), IsModification f ∧
+    ∃ (X' : Scheme.{u}) (f : X' ⟶ X), AlgebraicGeometry.IsModification f ∧
       HasInvertibleFiltration X' ((Scheme.Modules.pullback f).obj E) r :=
   exists_modification_hasInvertibleFiltration_of_epi
     (fun _ _ F _ hqcF => epi_tautologicalMap F hqcF) r X E hE

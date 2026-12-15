@@ -34,7 +34,8 @@ dense subsite of it and has enough points.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w u₁ v₁ w₁
 
@@ -149,7 +150,7 @@ private theorem finite_standard_refinement
   rcases R with ⟨Rtarget, Rfam⟩
   have htarget : T = Rtarget := hcomb.1
   cases htarget
-  have hcomb' : PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
+  have hcomb' : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
   let F := deduplicateFamily Q
   have hFet : AlgebraicGeometry.IsEtaleCovering ⟨T, F⟩ := by
     change (F.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage (B.inclusion.obj T)
@@ -413,7 +414,7 @@ namespace SmallEtale
 @[stacks 06VX "small_etale"]
 public lemma hasConservativeFamily (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (AlgebraicGeometry.SmallEtale.topology B S hS).HasConservativeFamily.{u} := by
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (AlgebraicGeometry.SmallEtale.topology B S hS)) := by
   let J := AlgebraicGeometry.SmallAffineEtale.topology B S hS
   let K := AlgebraicGeometry.SmallEtale.topology B S hS
   let G := AlgebraicGeometry.SmallAffineEtale.inclusion B S hS
@@ -426,3 +427,4 @@ public lemma hasConservativeFamily (B : AlgebraicGeometry.BigEtaleSite.{u}) (S :
 end SmallEtale
 
 end AlgebraicGeometry
+end Stacks

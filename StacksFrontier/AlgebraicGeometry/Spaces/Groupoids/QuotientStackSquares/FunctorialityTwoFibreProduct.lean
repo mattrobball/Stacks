@@ -63,15 +63,17 @@ docstring of
 * [Stacks Project, Tag 046Q](https://stacks.math.columbia.edu/tag/046Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### The two legs of the cospan -/
@@ -81,7 +83,7 @@ strictly over the site by Stacks 046Q, and preservation of strongly cartesian mo
 because the target is fibred in groupoids
 (`CategoryTheory.Functor.IsFiberedInGroupoids.isFibredOneMorphism`). -/
 theorem isFibredOneMorphism_quotientStackMap (φ : GroupoidInAlgebraicSpaces.Hom G G') :
-    Functor.IsFibredOneMorphism (quotientStack G).p (quotientStack G').p
+    CategoryTheory.Functor.IsFibredOneMorphism (quotientStack G).p (quotientStack G').p
       (quotientStackMap φ).toFunctor :=
   (isFiberedInGroupoids_quotientStack G').isFibredOneMorphism (quotientStackMap φ).w
 
@@ -90,7 +92,7 @@ theorem isFibredOneMorphism_quotientStackMap (φ : GroupoidInAlgebraicSpaces.Hom
 morphisms comes for free from the quotient stack being fibred in groupoids. -/
 theorem isFibredOneMorphism_liftedQuotientStackProjection
     (G' : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.IsFibredOneMorphism (liftedFibredCategory G'.objects).p (quotientStack G').p
+    CategoryTheory.Functor.IsFibredOneMorphism (liftedFibredCategory G'.objects).p (quotientStack G').p
       (liftedQuotientStackProjection G').toFunctor :=
   (isFiberedInGroupoids_quotientStack G').isFibredOneMorphism
     (liftedQuotientStackProjection G').w
@@ -102,7 +104,7 @@ the big fppf site: the 2-fibre product of the induced 1-morphism of Stacks 046Q 
 projection of Stacks 044R. -/
 noncomputable abbrev functorialityTwoFibreProductObj
     (φ : GroupoidInAlgebraicSpaces.Hom G G') : Type (u + 1) :=
-  TwoFibreProductOver (quotientStack G).p (liftedFibredCategory G'.objects).p
+  CategoryTheory.TwoFibreProductOver (quotientStack G).p (liftedFibredCategory G'.objects).p
     (quotientStack G').p (quotientStackMap φ).toFunctor
     (liftedQuotientStackProjection G').toFunctor
 
@@ -110,15 +112,15 @@ noncomputable abbrev functorialityTwoFibreProductObj
 noncomputable abbrev functorialityTwoFibreProduct
     (φ : GroupoidInAlgebraicSpaces.Hom G G') :
     functorialityTwoFibreProductObj φ ⥤ BigFppfOver C S hS :=
-  TwoFibreProductOver.structureFunctor _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _
 
 /-- **Stacks 0041** for the 2-fibre product `[U/R] ×_{[U'/R']} 𝒮_{U'}`: it is fibred in
 groupoids, because the two quotient stacks and the enlarged object-space stack are and the two
 legs are strictly over the site. -/
 theorem isFiberedInGroupoids_functorialityTwoFibreProduct
     (φ : GroupoidInAlgebraicSpaces.Hom G G') :
-    (functorialityTwoFibreProduct φ).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (functorialityTwoFibreProduct φ)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     (isFiberedInGroupoids_quotientStack G)
     (isFiberedInGroupoids_uliftHom _ (fibredCategory C S hS G'.objects.obj).property)
     (isFiberedInGroupoids_quotientStack G')
@@ -133,7 +135,7 @@ theorem isFibered_functorialityTwoFibreProduct
   have : (quotientStack G').p.IsFibered := (isStack_quotientStack G').isFibered
   have : (liftedFibredCategory G'.objects).p.IsFibered :=
     (liftedFibredCategory_isStack G'.objects).isFibered
-  exact TwoFibreProductOver.isFibered_structureFunctor _ _ _ _ _
+  exact CategoryTheory.TwoFibreProductOver.isFibered_structureFunctor _ _ _ _ _
     (isFibredOneMorphism_quotientStackMap φ)
     (isFibredOneMorphism_liftedQuotientStackProjection G')
 
@@ -150,13 +152,13 @@ theorem isMorSheaf_functorialityTwoFibreProduct
     (x y : have := isFibered_functorialityTwoFibreProduct φ
       (functorialityTwoFibreProduct φ).Fiber T) :
     have := isFibered_functorialityTwoFibreProduct φ
-    Functor.IsMorSheaf (functorialityTwoFibreProduct φ) (BigFppfOver.topology C S hS) T x y := by
+    CategoryTheory.Functor.IsMorSheaf (functorialityTwoFibreProduct φ) (BigFppfOver.topology C S hS) T x y := by
   have : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
   have : (quotientStack G').p.IsFibered := (isStack_quotientStack G').isFibered
   have : (liftedFibredCategory G'.objects).p.IsFibered :=
     (liftedFibredCategory_isStack G'.objects).isFibered
   have := isFibered_functorialityTwoFibreProduct φ
-  exact TwoFibreProductOver.isMorSheaf_structureFunctor
+  exact CategoryTheory.TwoFibreProductOver.isMorSheaf_structureFunctor
     (isFibredOneMorphism_quotientStackMap φ)
     (isFibredOneMorphism_liftedQuotientStackProjection G') _
     (fun V a b => (isStack_quotientStack G).isMorSheaf V a b)
@@ -179,18 +181,19 @@ its packaged form may be used here as well. -/
 theorem isEquivalenceOver_functorialityTwoFibreProduct
     (φ : GroupoidInAlgebraicSpaces.Hom G G')
     {𝒳 : Type (u + 1)} [Category.{u + 1} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS} [p.IsFibered]
-    (hdesc : Functor.HasEffectiveDescent p (BigFppfOver.topology C S hS))
+    (hdesc : CategoryTheory.Functor.HasEffectiveDescent p (BigFppfOver.topology C S hS))
     {F : 𝒳 ⥤ functorialityTwoFibreProductObj φ}
-    (hF : Functor.IsFibredOneMorphism p (functorialityTwoFibreProduct φ) F)
+    (hF : CategoryTheory.Functor.IsFibredOneMorphism p (functorialityTwoFibreProduct φ) F)
     [F.Full] [F.Faithful]
     (hloc : have := isFibered_functorialityTwoFibreProduct φ
-      Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ) hF.comp_eq
+      CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ) hF.comp_eq
         (BigFppfOver.topology C S hS)) :
-    Nonempty (Functor.IsEquivalenceOver p (functorialityTwoFibreProduct φ) F) := by
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver p (functorialityTwoFibreProduct φ) F) := by
   have := isFibered_functorialityTwoFibreProduct φ
-  exact Functor.isEquivalenceOver_of_locallyEssSurjOnFibers hdesc
+  exact CategoryTheory.Functor.isEquivalenceOver_of_locallyEssSurjOnFibers hdesc
     (isMorSheaf_functorialityTwoFibreProduct φ) hF hloc
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

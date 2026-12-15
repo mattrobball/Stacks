@@ -189,11 +189,11 @@ namespace SheafHom
 open Stacks.SheafOfModules
 
 variable {X : TopCat.{u}} {Rc : TopCat.Sheaf CommRingCat.{u} X}
-  {F₂ F₁ F G : SheafOfModules.{u} (structureSheaf Rc)}
+  {F₂ F₁ F G : SheafOfModules.{u} (Stacks.structureSheaf Rc)}
 
 /-- **The restriction axiom of `SheafHom`, as an equality of morphisms.** Restricting a section
 of the internal hom restricts the corresponding map of restrictions. -/
-lemma sectionsEquiv_restrict (H : SheafHom Rc F G) {U V : Opens X} (hVU : V ≤ U)
+lemma _root_.Stacks.SheafHom.sectionsEquiv_restrict (H : Stacks.SheafHom Rc F G) {U V : Opens X} (hVU : V ≤ U)
     (s : H.obj.val.obj (op U)) :
     H.sectionsEquiv V (H.obj.val.map (homOfLE hVU).op s) =
       restrictOverHom F G hVU (H.sectionsEquiv U s) := by
@@ -203,8 +203,8 @@ lemma sectionsEquiv_restrict (H : SheafHom Rc F G) {U V : Opens X} (hVU : V ≤ 
 /-- **The scalar axiom of `SheafHom`, as an equality of morphisms.** Multiplying a section of the
 internal hom by a scalar postcomposes the corresponding map of restrictions with multiplication
 by that scalar. -/
-lemma sectionsEquiv_smul (H : SheafHom Rc F G) (U : Opens X)
-    (r : (structureSheaf Rc).obj.obj (op U)) (s : H.obj.val.obj (op U)) :
+lemma _root_.Stacks.SheafHom.sectionsEquiv_smul (H : Stacks.SheafHom Rc F G) (U : Opens X)
+    (r : (Stacks.structureSheaf Rc).obj.obj (op U)) (s : H.obj.val.obj (op U)) :
     H.sectionsEquiv U (r • s) = H.sectionsEquiv U s ≫ overSmul G U r := by
   ext W x
   exact (H.smul_natural U r s (W := W.unop.left) W.unop.hom.le x).trans
@@ -212,8 +212,8 @@ lemma sectionsEquiv_smul (H : SheafHom Rc F G) (U : Opens X)
 
 /-- **A precomposition map is unique.** Two morphisms of internal homs which both act on
 sections by precomposition with `β` are equal: the section identifications are bijective. -/
-lemma eq_of_isPrecomp {β : F₁ ⟶ F} {H : SheafHom Rc F G} {H' : SheafHom Rc F₁ G}
-    {m m' : H.obj ⟶ H'.obj} (hm : IsPrecomp Rc β H H' m) (hm' : IsPrecomp Rc β H H' m') :
+lemma _root_.Stacks.SheafHom.eq_of_isPrecomp {β : F₁ ⟶ F} {H : Stacks.SheafHom Rc F G} {H' : Stacks.SheafHom Rc F₁ G}
+    {m m' : H.obj ⟶ H'.obj} (hm : Stacks.SheafHom.IsPrecomp Rc β H H' m) (hm' : Stacks.SheafHom.IsPrecomp Rc β H H' m') :
     m = m' := by
   ext U s
   exact (H'.sectionsEquiv U.unop).injective ((hm U.unop s).trans (hm' U.unop s).symm)
@@ -221,7 +221,7 @@ lemma eq_of_isPrecomp {β : F₁ ⟶ F} {H : SheafHom Rc F G} {H' : SheafHom Rc 
 /-- **Precomposition on the internal hom.** A map `β : F₁ ⟶ F` of sheaves of modules induces
 `β^* : SheafHom_{O_X}(F, G) ⟶ SheafHom_{O_X}(F₁, G)`, acting on sections over every open by
 precomposition with the restriction of `β`. -/
-def precomp (β : F₁ ⟶ F) (H : SheafHom Rc F G) (H' : SheafHom Rc F₁ G) : H.obj ⟶ H'.obj := by
+def _root_.Stacks.SheafHom.precomp (β : F₁ ⟶ F) (H : Stacks.SheafHom Rc F G) (H' : Stacks.SheafHom Rc F₁ G) : H.obj ⟶ H'.obj := by
   let q (U : (Opens X)ᵒᵖ) (s : H.obj.val.obj U) : H'.obj.val.obj (op U.unop) :=
     (H'.sectionsEquiv U.unop).symm (β.over U.unop ≫ H.sectionsEquiv U.unop s)
   have hq_add (U : (Opens X)ᵒᵖ) (s t : H.obj.val.obj U) : q U (s + t) = q U s + q U t := by
@@ -241,48 +241,48 @@ def precomp (β : F₁ ⟶ F) (H : SheafHom Rc F G) (H' : SheafHom Rc F₁ G) : 
           H'.obj.val.map (homOfLE hle).op (q U s)
         refine (H'.sectionsEquiv V.unop).injective ?_
         refine Eq.trans ((H'.sectionsEquiv V.unop).apply_symm_apply _) ?_
-        refine Eq.trans (congrArg (β.over V.unop ≫ ·) (sectionsEquiv_restrict H hle s)) ?_
+        refine Eq.trans (congrArg (β.over V.unop ≫ ·) (Stacks.SheafHom.sectionsEquiv_restrict H hle s)) ?_
         refine Eq.trans (restrictOverHom_comp_left F G hle β (H.sectionsEquiv U.unop s)) ?_
         refine Eq.trans (congrArg (restrictOverHom F₁ G hle)
           ((H'.sectionsEquiv U.unop).apply_symm_apply _).symm) ?_
-        exact (sectionsEquiv_restrict H' hle (q U s)).symm }
+        exact (Stacks.SheafHom.sectionsEquiv_restrict H' hle (q U s)).symm }
   exact ⟨PresheafOfModules.homMk p (by
     intro U r s
     change q U (r • s) = r • q U s
     refine (H'.sectionsEquiv U.unop).injective ?_
     refine Eq.trans ((H'.sectionsEquiv U.unop).apply_symm_apply _) ?_
-    refine Eq.trans (congrArg (β.over U.unop ≫ ·) (sectionsEquiv_smul H U.unop r s)) ?_
+    refine Eq.trans (congrArg (β.over U.unop ≫ ·) (Stacks.SheafHom.sectionsEquiv_smul H U.unop r s)) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (· ≫ overSmul G U.unop r)
       ((H'.sectionsEquiv U.unop).apply_symm_apply _).symm) ?_
-    exact (sectionsEquiv_smul H' U.unop r (q U s)).symm)⟩
+    exact (Stacks.SheafHom.sectionsEquiv_smul H' U.unop r (q U s)).symm)⟩
 
 /-- `SheafHom.precomp` acts on sections by precomposition, which by `SheafHom.eq_of_isPrecomp`
 determines it. -/
-lemma isPrecomp_precomp (β : F₁ ⟶ F) (H : SheafHom Rc F G) (H' : SheafHom Rc F₁ G) :
-    IsPrecomp Rc β H H' (precomp β H H') := by
+lemma _root_.Stacks.SheafHom.isPrecomp_precomp (β : F₁ ⟶ F) (H : Stacks.SheafHom Rc F G) (H' : Stacks.SheafHom Rc F₁ G) :
+    Stacks.SheafHom.IsPrecomp Rc β H H' (Stacks.SheafHom.precomp β H H') := by
   intro U s
   change H'.sectionsEquiv U ((H'.sectionsEquiv U).symm (β.over U ≫ H.sectionsEquiv U s)) = _
   exact (H'.sectionsEquiv U).apply_symm_apply _
 
 /-- The identity induces the identity: precomposition with `𝟙` on the internal hom of one pair
 of modules is the identity. -/
-lemma precomp_id (H : SheafHom Rc F G) : precomp (𝟙 F) H H = 𝟙 H.obj := by
-  refine eq_of_isPrecomp (isPrecomp_precomp (𝟙 F) H H) (fun U s => ?_)
+lemma _root_.Stacks.SheafHom.precomp_id (H : Stacks.SheafHom Rc F G) : Stacks.SheafHom.precomp (𝟙 F) H H = 𝟙 H.obj := by
+  refine Stacks.SheafHom.eq_of_isPrecomp (Stacks.SheafHom.isPrecomp_precomp (𝟙 F) H H) (fun U s => ?_)
   have h : SheafOfModules.Hom.over (𝟙 F) U = 𝟙 (F.over U) :=
-    (SheafOfModules.overFunctor (structureSheaf Rc) U).map_id F
+    (SheafOfModules.overFunctor (Stacks.structureSheaf Rc) U).map_id F
   change H.sectionsEquiv U s = SheafOfModules.Hom.over (𝟙 F) U ≫ H.sectionsEquiv U s
   rw [h, Category.id_comp]
 
 /-- **Precomposition is contravariantly functorial.** -/
-lemma precomp_comp (β₁ : F₂ ⟶ F₁) (β₂ : F₁ ⟶ F) (H : SheafHom Rc F G) (H₁ : SheafHom Rc F₁ G)
-    (H₂ : SheafHom Rc F₂ G) :
-    precomp (β₁ ≫ β₂) H H₂ = precomp β₂ H H₁ ≫ precomp β₁ H₁ H₂ := by
-  refine eq_of_isPrecomp (isPrecomp_precomp (β₁ ≫ β₂) H H₂) (fun U s => ?_)
+lemma _root_.Stacks.SheafHom.precomp_comp (β₁ : F₂ ⟶ F₁) (β₂ : F₁ ⟶ F) (H : Stacks.SheafHom Rc F G) (H₁ : Stacks.SheafHom Rc F₁ G)
+    (H₂ : Stacks.SheafHom Rc F₂ G) :
+    Stacks.SheafHom.precomp (β₁ ≫ β₂) H H₂ = Stacks.SheafHom.precomp β₂ H H₁ ≫ Stacks.SheafHom.precomp β₁ H₁ H₂ := by
+  refine Stacks.SheafHom.eq_of_isPrecomp (Stacks.SheafHom.isPrecomp_precomp (β₁ ≫ β₂) H H₂) (fun U s => ?_)
   have h : SheafOfModules.Hom.over (β₁ ≫ β₂) U = β₁.over U ≫ β₂.over U :=
-    (SheafOfModules.overFunctor (structureSheaf Rc) U).map_comp β₁ β₂
-  refine Eq.trans (isPrecomp_precomp β₁ H₁ H₂ U _) ?_
-  refine Eq.trans (congrArg (β₁.over U ≫ ·) (isPrecomp_precomp β₂ H H₁ U s)) ?_
+    (SheafOfModules.overFunctor (Stacks.structureSheaf Rc) U).map_comp β₁ β₂
+  refine Eq.trans (Stacks.SheafHom.isPrecomp_precomp β₁ H₁ H₂ U _) ?_
+  refine Eq.trans (congrArg (β₁.over U ≫ ·) (Stacks.SheafHom.isPrecomp_precomp β₂ H H₁ U s)) ?_
   rw [h, Category.assoc]
 
 end SheafHom

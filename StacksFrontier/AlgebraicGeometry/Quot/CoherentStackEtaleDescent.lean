@@ -33,15 +33,17 @@ by Stacks 03YQ.
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS) {Y' : AlgebraicSpaces B S hS}
 
 /-- **The étale-descent reduction of Stacks 09DS.** Let `g : Y' ⟶ Y` be surjective and smooth. If
@@ -73,13 +75,13 @@ theorem isAlgebraicStack_of_baseChange (g : Y' ⟶ D.Y)
   have h𝒲 : Stack.IsAlgebraicStack.{u, w} B S hS 𝒲.val :=
     Stack.isAlgebraicStack_of_equivalenceOver B S hS
       (StacksRepresentableCFG.shrinkHomsEquivalenceOver.{u} (D.baseChange g).coherentCFG.val.p) h'
-  have hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS) :=
-    (StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e𝒴).isStack _ D.isStack
+  have hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)) :=
+    (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e𝒴).isStack _ D.isStack
   have hdiag𝒴 : Stack.HasRepresentableDiagonal B S hS 𝒴 :=
     (Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒴).mpr
       ((Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒴).mpr
         (Stack.isRepresentableFromSchemes_of_equivalenceOver B S hS
-          (StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e𝒴)
+          (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e𝒴)
           ((Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS
             D.coherentCFG).mp
             ((Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS
@@ -120,3 +122,4 @@ theorem isAlgebraicStack_baseChange (g : Y' ⟶ D.Y)
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

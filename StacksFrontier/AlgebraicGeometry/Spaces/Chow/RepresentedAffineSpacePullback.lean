@@ -35,13 +35,15 @@ Stacks 0ENK), to the flat pullback along `h_g` of a `k`-cycle on `h_T`.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -49,7 +51,7 @@ section RationalEquivalence
 
 variable {D : BaseSpaceDimensionSituation.{u}} {U : BigFppfOver D.site D.base D.base_mem}
     {sX : yoneda.obj U ⟶ D.space} (hX : D.IsGood sX) {C : Stacks.Chow.ChowSituation.{u}}
-    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [LocallyOfFiniteType s₀]
+    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [AlgebraicGeometry.LocallyOfFiniteType s₀]
 
 /-- **Rational equivalence on the representing scheme gives rational equivalence on the
 represented space.** Let `h_U → B` be good and `s₀ : U → C.S` a δ-compatible scheme situation.
@@ -63,7 +65,7 @@ theorem isCanonicallyRationallyEquivalentToZeroWithin_of_cycleGroupEquivScheme_m
   set e := IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U
   set hU := schemePointsHomeomorph D.site D.base D.base_mem U
   have hsupp : ∀ (V : ((BigFppfOver.toScheme D.site D.base D.base_mem).obj U).IdealSheafData)
-      (hV : IsIntegral V.subscheme),
+      (hV : AlgebraicGeometry.IsIntegral V.subscheme),
       subspacePointSet D.site D.base D.base_mem (yoneda.obj U)
           (e.symm (Stacks.Chow.genericPointOf V hV)).subspace = hU ⁻¹' (V.support : Set _) := by
     intro V hV
@@ -101,7 +103,7 @@ variable {D : BaseSpaceDimensionSituation.{u}}
 
 /-- The represented morphism of a flat morphism of schemes of the site is flat. -/
 theorem isFlat_yoneda_map_of_flat {A T : BigFppfOver D.site D.base D.base_mem} (g : A ⟶ T)
-    [Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] :
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] :
     IsFlat D.site D.base D.base_mem (yoneda.map g) :=
   (holdsOnEveryEtaleChart_yoneda_map_iff D.site D.base D.base_mem
     isEtaleLocalOnSourceAndTarget_flat g).2 inferInstance
@@ -114,8 +116,8 @@ with `h_g^*β - α` a locally finite sum of canonical principal divisors. -/
 theorem
     exists_isCanonicallyRationallyEquivalentToZeroWithin_flatPullbackMap_sub_of_isAffineSpaceBundle
     {A T : BigFppfOver D.site D.base D.base_mem} (g : A ⟶ T)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)]
-    [Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] (r : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] (r : ℕ)
     (hrel : AlgebraicGeometry.RelativeDimension
       ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) r)
     (hbundle : Stacks.Chow.IsAffineSpaceBundle
@@ -158,3 +160,4 @@ end AffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

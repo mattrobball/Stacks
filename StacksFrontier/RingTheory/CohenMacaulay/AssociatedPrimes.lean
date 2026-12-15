@@ -39,13 +39,14 @@ particular `M` has no embedded associated prime.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing RingTheory.Sequence in
 /-- The `𝔪`-depth of an `R`-module `M` over a local ring `(R, 𝔪)`: the supremum of
 the lengths of `M`-regular sequences whose entries all lie in the maximal ideal. -/
 @[ega "0 16.4.5" "partial", sga "2 III 2.8" "prof M for a local ring"]
 noncomputable def depthM (R : Type*) [CommRing R] [IsLocalRing R]
     (M : Type*) [AddCommGroup M] [Module R M] : ℕ∞ :=
-  ⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ IsRegular M rs}, (rs.length : ℕ∞)
+  ⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ RingTheory.Sequence.IsRegular M rs}, (rs.length : ℕ∞)
 
 /-- Definition 2: `M` is Cohen–Macaulay when its depth equals the dimension of its
 support. -/
@@ -386,3 +387,4 @@ theorem CM_ass_minimal_support
   obtain ⟨⟨hqp', hqI⟩, hqminmin⟩ := hqmin
   have hle := hpminmin ⟨hqp', hqI⟩ (le_of_lt hqp)
   exact absurd (le_antisymm hle (le_of_lt hqp)) (ne_of_gt hqp)
+end Stacks

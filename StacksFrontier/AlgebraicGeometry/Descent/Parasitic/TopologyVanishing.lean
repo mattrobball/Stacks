@@ -50,9 +50,10 @@ modules over an arbitrary sheaf of rings on the site.
 * [Stacks Project, Tag 0755](https://stacks.math.columbia.edu/tag/0755)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w u'
 
@@ -196,7 +197,7 @@ private lemma subsingleton_of_add_representative
     {C : Type (u + 1)} [Category.{u} C] {S : C}
     (F : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u}) (U : Over S)
     (E' : PreZeroHypercover.{u + 1} S)
-    (hComb : PreZeroHypercover.CombinatoriallyEquivalent
+    (hComb : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent
       ((PreZeroHypercover.singleton (𝟙 S)).add U.hom) E')
     (hZero : ∀ i, Subsingleton (F.obj (Opposite.op (Over.mk (E'.f i))))) :
     Subsingleton (F.obj (Opposite.op U)) := by
@@ -275,7 +276,7 @@ private lemma etale_section_subsingleton
     (B.exists_covering_rep ⟨S₀, E⟩ hE)
 
 private lemma smooth_section_subsingleton
-    (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     {𝒪 : Sheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS) RingCat.{u}}
     (G : SheafOfModules.{u} 𝒪)
     (hG : ∀ E : Covering (AlgebraicGeometry.BigSmoothOver B S hS),
@@ -285,7 +286,7 @@ private lemma smooth_section_subsingleton
     (U : AlgebraicGeometry.BigSmoothOver B S hS)
     (hU : Smooth ((Over.post (ObjectProperty.ι _)).obj U).hom) :
     Subsingleton (G.val.obj (Opposite.op U)) := by
-  let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ X.size < B.cutoff)
+  let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff)
   let S₀ : B.category := ⟨S, hS⟩
   let E₁ : PreZeroHypercover.{u + 1} S₀ := PreZeroHypercover.singleton (𝟙 S₀)
   let E : PreZeroHypercover.{u + 1} S₀ := E₁.add U.hom
@@ -381,9 +382,9 @@ private theorem sheaf_cohomology_vanishes_on_stable_family
 @[instance_reducible]
 private noncomputable instance cutoff_createsPullbacks (κ : Cardinal.{u}) :
     CreatesLimitsOfShape WalkingCospan
-      (ObjectProperty.ι (fun X : Scheme.{u} ↦ X.size < κ)) where
+      (ObjectProperty.ι (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < κ)) where
   CreatesLimit := fun {F} ↦ by
-    let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ X.size < κ)
+    let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < κ)
     let D := F ⋙ I
     let t := pullback.cone (D.map WalkingCospan.Hom.inl) (D.map WalkingCospan.Hom.inr)
     exact createsLimitFullSubcategoryInclusion' F
@@ -391,12 +392,12 @@ private noncomputable instance cutoff_createsPullbacks (κ : Cardinal.{u}) :
       (Scheme.size_pullback_lt _ _ (F.obj .left).property (F.obj .right).property)
 
 private instance cutoff_hasPullbacks (κ : Cardinal.{u}) :
-    HasPullbacks (ObjectProperty.FullSubcategory (fun X : Scheme.{u} ↦ X.size < κ)) :=
+    HasPullbacks (ObjectProperty.FullSubcategory (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < κ)) :=
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (ObjectProperty.ι _)
 
 private instance cutoff_preservesPullbacks (κ : Cardinal.{u}) :
     PreservesLimitsOfShape WalkingCospan
-      (ObjectProperty.ι (fun X : Scheme.{u} ↦ X.size < κ)) :=
+      (ObjectProperty.ι (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < κ)) :=
   inferInstance
 
 private theorem cohomology_isZero_over_of_sections_subsingleton
@@ -422,9 +423,9 @@ private theorem cohomology_isZero_over_of_sections_subsingleton
   let R := Q.inverseImage (Over.forget S)
   let D : Set (Over S) := {V | Q V.hom}
   let : Q.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange I P
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange I P
   let : R.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange (Over.forget S) Q
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange (Over.forget S) Q
   let : EssentiallySmall.{u} (Over S) :=
     CategoryTheory.essentiallySmall_over S
   apply sheaf_cohomology_vanishes_on_stable_family J K hK F D hF _ U hU p
@@ -537,7 +538,7 @@ public theorem cohomology_isZero_of_isParasiticFor_etale
 /-- Vanishing on objects smooth over the base in the big smooth site. -/
 @[stacks 0755 "topology_parasitic_vanishing"]
 public theorem cohomology_isZero_of_isParasiticFor_smooth
-    (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     [HasSheafify (AlgebraicGeometry.BigSmoothOver.topology B S hS) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS) AddCommGrpCat.{u})]
     {𝒪 : Sheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS) RingCat.{u}}
@@ -550,7 +551,7 @@ public theorem cohomology_isZero_of_isParasiticFor_smooth
     (hU : Smooth ((Over.post (ObjectProperty.ι _)).obj U).hom)
     (p : ℕ) :
     IsZero (((SheafOfModules.toSheaf _).obj G).H' p U) := by
-  let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ X.size < B.cutoff)
+  let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff)
   let S₀ : B.category := ⟨S, hS⟩
   let P : MorphismProperty Scheme.{u} := @Smooth
   let : P.ContainsIdentities := ⟨fun X ↦ by infer_instance⟩
@@ -640,3 +641,4 @@ public theorem cohomology_isZero_of_isParasiticFor_fppf
 end AlgebraicGeometry
 
 end
+end Stacks

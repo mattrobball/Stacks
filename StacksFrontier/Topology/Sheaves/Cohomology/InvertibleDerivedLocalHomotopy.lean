@@ -26,7 +26,7 @@ inverse in `D(𝒪_X)`. Then near every point the two composites are homotopic t
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
 
@@ -89,8 +89,8 @@ public theorem nonempty_homotopy_zero_of_le {U V : Opens X.carrier} (h : V ≤ U
     Nonempty (Homotopy (((restrictModules X V).mapHomologicalComplex
       (ComplexShape.up ℤ)).map f) 0) := by
   obtain ⟨hU⟩ := hU
-  exact ⟨homotopyZeroOfNatIso (RingedSpace.restrictModulesOfLECompIso X h) f
-    (((RingedSpace.restrictModulesOfLE X h).mapHomotopy hU).trans
+  exact ⟨homotopyZeroOfNatIso (AlgebraicGeometry.RingedSpace.restrictModulesOfLECompIso X h) f
+    (((AlgebraicGeometry.RingedSpace.restrictModulesOfLE X h).mapHomotopy hU).trans
       (Homotopy.ofEq (Functor.map_zero _ _ _)))⟩
 
 /-- The restriction of the unit complex is the unit complex. -/
@@ -107,12 +107,12 @@ public def restrictUnitComplexIso (V : Opens X.carrier) :
 public abbrev restrictComplexR (V : Opens X.carrier) (P : CochainComplex (OXMod.{u, u} X) ℤ) :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (X.restrict V.isOpenEmbedding).sheaf)) ℤ :=
-  RingedSpace.restrictComplex P V
+  AlgebraicGeometry.RingedSpace.restrictComplex P V
 
 /-- A homotopy equivalence between the restrictions of the total tensor complex and of the unit
 complex, read on the restricted complexes. -/
 public def restrictedPairing (V : Opens X.carrier) (P P' : CochainComplex (OXMod.{u, u} X) ℤ)
-    (heq : HomotopyEquiv (RingedSpace.restrictComplex
+    (heq : HomotopyEquiv (AlgebraicGeometry.RingedSpace.restrictComplex
       (((Stacks.SheafOfModules.Tensor.tensorComplex X.sheaf).obj P).obj P') V)
       (((restrictModules X V).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (LeftDualPerfect.unitComplex X))) :
@@ -126,7 +126,7 @@ public def restrictedPairing (V : Opens X.carrier) (P P' : CochainComplex (OXMod
 
 variable (X) in
 /-- **A chain-level tensor pairing of strictly perfect complexes splits locally.** -/
-public theorem exists_localSplitting_of_chainPairing [inst : HasDerivedCategory.{d} (Mod X.sheaf)]
+public theorem exists_localSplitting_of_chainPairing [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
     (P P' : CochainComplex (OXMod.{u, u} X) ℤ) (hP : IsStrictlyPerfect P)
     (hP' : IsStrictlyPerfect P')
     (a : LeftDualPerfect.unitComplex X ⟶
@@ -139,21 +139,21 @@ public theorem exists_localSplitting_of_chainPairing [inst : HasDerivedCategory.
   let : HasDerivedCategory.{d} (OXMod.{u, u} X) := inst
   have key := fun {E : CochainComplex (OXMod.{u, u} X) ℤ} (hE : IsStrictlyPerfect E) (e : E ⟶ E)
       (he : DerivedCategory.Q.map e = 𝟙 _) =>
-    RingedSpace.exists_local_homotopy_zero_of_derived_eq_zero (e - 𝟙 _) hE (by simp [he]) x
+    AlgebraicGeometry.RingedSpace.exists_local_homotopy_zero_of_derived_eq_zero (e - 𝟙 _) hE (by simp [he]) x
   obtain ⟨V₁, hx₁, hh₁⟩ := key (LeftDualPerfect.isStrictlyPerfect_unitComplex X) _ hab
   obtain ⟨V₂, hx₂, hh₂⟩ := key hT _ hba
   obtain ⟨k₁⟩ := nonempty_homotopy_zero_of_le (inf_le_left : V₁ ⊓ V₂ ≤ V₁) _
-    (RingedSpace.nonempty_homotopy_zero_restrictModules V₁ _ hh₁)
+    (AlgebraicGeometry.RingedSpace.nonempty_homotopy_zero_restrictModules V₁ _ hh₁)
   obtain ⟨k₂⟩ := nonempty_homotopy_zero_of_le (inf_le_right : V₁ ⊓ V₂ ≤ V₂) _
-    (RingedSpace.nonempty_homotopy_zero_restrictModules V₂ _ hh₂)
+    (AlgebraicGeometry.RingedSpace.nonempty_homotopy_zero_restrictModules V₂ _ hh₂)
   let V := V₁ ⊓ V₂
   let h := restrictedPairing V P P' (homotopyEquivOfNullHomotopic (restrictModules X V) b a k₂ k₁)
   obtain ⟨a₀, b₀, hz⟩ := exists_bounds P hP.bounded
   obtain ⟨a₀', b₀', hz'⟩ := exists_bounds P' hP'.bounded
   obtain ⟨A⟩ := nonempty_localSplitting_top (X.restrict V.isOpenEmbedding) (restrictComplexR V P)
     (restrictComplexR V P')
-    (fun i => RingedSpace.isDirectSummandOfFiniteFree_restrictModules V (hP.directSummand i))
-    (fun i => RingedSpace.isDirectSummandOfFiniteFree_restrictModules V (hP'.directSummand i))
+    (fun i => AlgebraicGeometry.RingedSpace.isDirectSummandOfFiniteFree_restrictModules V (hP.directSummand i))
+    (fun i => AlgebraicGeometry.RingedSpace.isDirectSummandOfFiniteFree_restrictModules V (hP'.directSummand i))
     a₀ b₀ a₀' b₀' (fun i hi => (restrictModules X V).map_isZero (hz i hi))
     (fun i hi => (restrictModules X V).map_isZero (hz' i hi)) h
   exact ⟨V.isOpenEmbedding.functor.obj ⊤, ⟨⟨x, ⟨hx₁, hx₂⟩⟩, trivial, rfl⟩,

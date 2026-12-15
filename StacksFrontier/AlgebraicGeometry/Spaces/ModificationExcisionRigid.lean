@@ -47,15 +47,17 @@ proofs would be too late.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Presheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Presheaf Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -68,7 +70,7 @@ variable {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 isomorphism over `W₀`. -/
 theorem isIso_fromPreimage_depProdπ (f : V ⟶ W) (W₀ : Subfunctor W) (Y : Over V)
     (hY : IsIso ((W₀.preimage f).fromPreimage Y.hom)) :
-    IsIso (W₀.fromPreimage (depProdπ f Y)) := by
+    IsIso (W₀.fromPreimage (CategoryTheory.Presheaf.depProdπ f Y)) := by
   classical
   -- The unique lift to `Y` of a section of `V` lying over `W₀`.
   have hex : ∀ {A : (BigFppfOver B S hS)ᵒᵖ} (v : V.obj A), f.app A v ∈ W₀.obj A →
@@ -82,27 +84,27 @@ theorem isIso_fromPreimage_depProdπ (f : V ⟶ W) (W₀ : Subfunctor W) (Y : Ov
     rwa [h₁]
   -- The forced second component of a section lying over `W₀`.
   have hsec : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (w : W.obj A), w ∈ W₀.obj A →
-      DepProdSection f Y A.unop w := by
+      CategoryTheory.Presheaf.DepProdSection f Y A.unop w := by
     intro A w hw
     have hmem : ∀ {A' : BigFppfOver B S hS} (h : A' ⟶ A.unop) (v : V.obj (op A')),
         f.app (op A') v = W.map h.op w → f.app (op A') v ∈ W₀.obj (op A') := by
       intro A' h v hv
       rw [hv]
       exact W₀.map h.op hw
-    refine DepProdSection.mk' (fun h v hv => (hex v (hmem h v hv)).choose)
+    refine CategoryTheory.Presheaf.DepProdSection.mk' (fun h v hv => (hex v (hmem h v hv)).choose)
       (fun h v hv => (hex v (hmem h v hv)).choose_spec) ?_
     intro A₁ A₂ k h v hv
-    have hk := hmem (k ≫ h) (V.map k.op v) (map_compat f k h hv)
+    have hk := hmem (k ≫ h) (V.map k.op v) (CategoryTheory.Presheaf.map_compat f k h hv)
     refine huniq _ hk _ _ ?_ (hex _ hk).choose_spec
     rw [NatTrans.naturality_apply Y.hom k.op, (hex v (hmem h v hv)).choose_spec]
   -- Invertibility, checked on sections.
   have happ : ∀ A : (BigFppfOver B S hS)ᵒᵖ,
-      IsIso ((W₀.fromPreimage (depProdπ f Y)).app A) := by
+      IsIso ((W₀.fromPreimage (CategoryTheory.Presheaf.depProdπ f Y)).app A) := by
     intro A
     rw [CategoryTheory.isIso_iff_bijective]
     constructor
     · rintro ⟨⟨w₁, y₁⟩, hp₁⟩ ⟨⟨w₂, y₂⟩, hp₂⟩ hpq
-      refine Subtype.ext (depProdMk_ext f (congrArg Subtype.val hpq) ?_)
+      refine Subtype.ext (CategoryTheory.Presheaf.depProdMk_ext f (congrArg Subtype.val hpq) ?_)
       intro A' h v hv hv'
       refine huniq v ?_ _ _ (y₁.over h v hv) (y₂.over h v hv')
       rw [hv]
@@ -116,7 +118,7 @@ theorem isIso_fromPreimage_depProdπ (f : V ⟶ W) (W₀ : Subfunctor W) (Y : Ov
 modification uses. -/
 theorem isIso_pullback_snd_depProdπ (f : V ⟶ W) (W₀ : Subfunctor W) (Y : Over V)
     (hY : IsIso (pullback.snd Y.hom (W₀.preimage f).ι)) :
-    IsIso (pullback.snd (depProdπ f Y) W₀.ι) :=
+    IsIso (pullback.snd (CategoryTheory.Presheaf.depProdπ f Y) W₀.ι) :=
   isIso_pullback_snd_of_isIso_fromPreimage B S hS _ _
     (isIso_fromPreimage_depProdπ B S hS f W₀ Y
       (isIso_fromPreimage_of_isIso_pullback_snd Y.hom (W₀.preimage f) hY))
@@ -124,3 +126,4 @@ theorem isIso_pullback_snd_depProdπ (f : V ⟶ W) (W₀ : Subfunctor W) (Y : Ov
 end AlgebraicGeometry.Space
 
 end
+end Stacks

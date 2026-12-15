@@ -60,15 +60,17 @@ standard model, at which the remaining derived categories here are taken.
 * [Stacks Project, Tag 0F8S](https://stacks.math.columbia.edu/tag/0F8S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] modulesHasDerivedCategory
 
@@ -85,11 +87,11 @@ The restriction of the chart's representation to `W` is the sheaf complex of the
 because extension of scalars to a localization is exact and commutes with taking associated
 sheaves; the affine derived Spec–Γ equivalence then identifies the two representatives. -/
 public theorem nonempty_derivedIso_baseChange (C₀ : AffineChart S) (g : Γ(S.X, C₀.U))
-    {W : S.X.Opens} (hW : IsAffineOpen W) (hle : W ≤ (C₀.U : S.X.Opens))
+    {W : S.X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hle : W ≤ (C₀.U : S.X.Opens))
     (hWe : W = S.X.basicOpen g) (N : CochainComplex (ModuleCat.{u} Γ(S.X, W)) ℤ)
-    (hN : Nonempty ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj S.M ≅
-      (tilde.functor Γ(S.X, W) ⋙
-        Scheme.Modules.restrictFunctor hW.isoSpec.hom).mapDerivedCategory.obj
+    (hN : Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj S.M ≅
+      (AlgebraicGeometry.tilde.functor Γ(S.X, W) ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor hW.isoSpec.hom).mapDerivedCategory.obj
           (DerivedCategory.Q.obj N))) :
     Nonempty (DerivedCategory.Q.obj
         ((C₀.complex.baseChange (S.X.presheaf.map (homOfLE hle).op).hom).toCochainComplex) ≅
@@ -117,11 +119,11 @@ then `I_i(N, f|_W)` is principal.
 The base change `M^• ⊗_A Γ(X, W)` has principal determinantal ideals by Tag 0F8T, and it
 represents the same object of `D(Γ(X, W))` as `N`, so Tag 0GSS applies. -/
 public theorem isPrincipal_idealI_of_eq_basicOpen (C₀ : AffineChart S) (g : Γ(S.X, C₀.U))
-    {W : S.X.Opens} (hW : IsAffineOpen W) (hle : W ≤ (C₀.U : S.X.Opens))
+    {W : S.X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hle : W ≤ (C₀.U : S.X.Opens))
     (hWe : W = S.X.basicOpen g) (N : BoundedComplex Γ(S.X, W))
-    (hN : Nonempty ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj S.M ≅
-      (tilde.functor Γ(S.X, W) ⋙
-        Scheme.Modules.restrictFunctor hW.isoSpec.hom).mapDerivedCategory.obj
+    (hN : Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj S.M ≅
+      (AlgebraicGeometry.tilde.functor Γ(S.X, W) ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor hW.isoSpec.hom).mapDerivedCategory.obj
           (DerivedCategory.Q.obj N.toCochainComplex)))
     (hreg : (S.X.presheaf.map (homOfLE hle).op).hom C₀.f ∈ nonZeroDivisors Γ(S.X, W))
     (i : ℤ) (h₀ : (C₀.determinantalIdeal i).IsPrincipal) :
@@ -154,3 +156,4 @@ end AffineChart
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

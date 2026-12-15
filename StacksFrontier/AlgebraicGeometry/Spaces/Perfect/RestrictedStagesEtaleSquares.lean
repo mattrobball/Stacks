@@ -25,13 +25,15 @@ and `V₀ ×_{W₀} W'` is the base change along `s` of `U ×_{W₀} V₀`
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -49,7 +51,7 @@ section Restrict
 variable {X X' X₀ Y₀ W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (y : Y₀ ⟶ W₀) (w : W₀ ⟶ X₀)
 
 /-- The morphism `X ×_{X₀} Y₀ ⟶ X ×_{X₀} W₀` induced by `y : Y₀ ⟶ W₀`. -/
-def baseChangeOverRestrict (p : X ⟶ X₀) : pullback p (y ≫ w) ⟶ pullback p w :=
+def baseChangeOverRestrict (p : X ⟶ X₀) : Limits.pullback p (y ≫ w) ⟶ Limits.pullback p w :=
   pullback.lift (pullback.fst p (y ≫ w)) (pullback.snd p (y ≫ w) ≫ y)
     (by rw [pullback.condition, Category.assoc])
 
@@ -87,7 +89,7 @@ theorem baseChangeOverRestrict_comp_baseChangeOverMap (p : X ⟶ X₀) (p' : X' 
 `X ×_{X₀} Y₀ ⟶ X ×_{X₀} W₀` is the base change of `j` along `X ×_{X₀} W₀ ⟶ X' ×_{X₀} W₀`, the
 map to `Yᵢ` being the base change of `a` followed by the comparison `X' ×_{X₀} Y₀ ⟶ Yᵢ`. -/
 theorem isPullback_baseChangeOverMap_comp_lift (p : X ⟶ X₀) (p' : X' ⟶ X₀) (a : X ⟶ X')
-    (hcomm : a ≫ p' = p) {Yᵢ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (j : Yᵢ ⟶ pullback p' w)
+    (hcomm : a ≫ p' = p) {Yᵢ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (j : Yᵢ ⟶ Limits.pullback p' w)
     (q : Yᵢ ⟶ Y₀) (hY : IsPullback j q (pullback.snd p' w) y) :
     IsPullback (baseChangeOverRestrict B S hS y w p)
       (baseChangeOverMap B S hS p p' a hcomm (y ≫ w) ≫
@@ -113,10 +115,10 @@ theorem isPullback_preimage_inter :
     IsPullback (pullback.fst (U.preimage s).ι (pullback.snd f s) ≫ (U.preimage s).ι)
       (pullback.lift (pullback.fst (U.preimage s).ι (pullback.snd f s) ≫ U.fromPreimage s)
         (pullback.snd (U.preimage s).ι (pullback.snd f s) ≫ pullback.fst f s) (by
-          rw [Category.assoc, Category.assoc, (Subfunctor.isPullback_preimage s U).w,
+          rw [Category.assoc, Category.assoc, (CategoryTheory.Subfunctor.isPullback_preimage s U).w,
             pullback.condition_assoc, pullback.condition (f := f) (g := s)]))
       s (pullback.fst U.ι f ≫ U.ι) := by
-  have hU := Subfunctor.isPullback_preimage s U
+  have hU := CategoryTheory.Subfunctor.isPullback_preimage s U
   have outer := (IsPullback.of_hasPullback (U.preimage s).ι (pullback.snd f s)).flip.paste_horiz
     (IsPullback.of_hasPullback f s)
   refine (IsPullback.of_right ?_ ?_ (IsPullback.of_hasPullback U.ι f).flip).flip.paste_horiz hU.flip
@@ -127,3 +129,4 @@ theorem isPullback_preimage_inter :
 end Pieces
 
 end AlgebraicGeometry.Space
+end Stacks

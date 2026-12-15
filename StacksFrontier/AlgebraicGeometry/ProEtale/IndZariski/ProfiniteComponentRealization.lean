@@ -57,6 +57,7 @@ universe, using `ULift` for the spaces attached to `A` and for `T`.
 * [Stacks Project, Tag 097D](https://stacks.math.columbia.edu/tag/097D)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -64,8 +65,9 @@ open CategoryTheory Limits
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-open Topology
+open _root_.Topology
 
 private lemma isCoinducing_prodMap_id_mk
     (S : Type u) (X : Type v) [TopologicalSpace S] [DiscreteTopology S]
@@ -995,16 +997,16 @@ private lemma chosenStageTransition_comp
 private noncomputable def chosenStageSchemeDiagram
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] (f : C(T, ConnectedComponents (PrimeSpectrum A))) :
-    DiscreteQuotient T ⥤ Scheme.{max u v} where
-  obj q := Spec
+    DiscreteQuotient T ⥤ AlgebraicGeometry.Scheme.{max u v} where
+  obj q := AlgebraicGeometry.Spec
     (CommRingCat.of (chosenProfiniteStage A T q f).B)
-  map {q q'} h := Spec.map
+  map {q q'} h := AlgebraicGeometry.Spec.map
     (CommRingCat.ofHom (chosenStageTransition A T q q' h.le f).toRingHom)
   map_id q := by
     simp [chosenStageTransition_id]
   map_comp {q₀ q₁ q₂} h₀₁ h₁₂ := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    exact congrArg Spec.map <| congrArg CommRingCat.ofHom <|
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+    exact congrArg AlgebraicGeometry.Spec.map <| congrArg CommRingCat.ofHom <|
       congrArg AlgHom.toRingHom
         (chosenStageTransition_comp A T q₀ q₁ q₂ h₀₁.le h₁₂.le f).symm
 
@@ -1012,8 +1014,8 @@ private theorem chosenStageSchemeDiagram_isAffine
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] (f : C(T, ConnectedComponents (PrimeSpectrum A)))
     (q : DiscreteQuotient T) :
-    IsAffine ((chosenStageSchemeDiagram A T f).obj q) := by
-  change IsAffine (Spec (CommRingCat.of (chosenProfiniteStage A T q f).B))
+    AlgebraicGeometry.IsAffine ((chosenStageSchemeDiagram A T f).obj q) := by
+  change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (chosenProfiniteStage A T q f).B))
   infer_instance
 
 attribute [local instance] chosenStageSchemeDiagram_isAffine
@@ -1109,10 +1111,10 @@ private noncomputable def chosenStageSchemeDiagramLift
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] (f : C(T, ConnectedComponents (PrimeSpectrum A))) :
     (CategoryTheory.ULiftHom.{max u v}
-        (ULift.{max u v} ((DiscreteQuotient T)ᵒᵖ)))ᵒᵖ ⥤ Scheme.{max u v} :=
+        (ULift.{max u v} ((DiscreteQuotient T)ᵒᵖ)))ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{max u v} :=
   (chosenStageAlgDiagramLift A T f ⋙
     (forget₂ (CommAlgCat.{max u v} (ULift.{max u v} A)) CommRingCat)).op ⋙
-      Scheme.Spec
+      AlgebraicGeometry.Scheme.Spec
 
 private lemma chosenStageSchemeDiagram_eq_lift
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
@@ -1253,7 +1255,7 @@ private noncomputable def chosenStageSpecCone
   letI : Category.{max u v} J' := CategoryTheory.ULiftHom.category
   letI : SmallCategory J' := inferInstance
   let F := forget₂ (CommAlgCat.{max u v} (ULift.{max u v} A)) CommRingCat
-  let cLift := (Scheme.Spec.mapCone (F.mapCocone (colimit.cocone D)).op).whisker
+  let cLift := (AlgebraicGeometry.Scheme.Spec.mapCone (F.mapCocone (colimit.cocone D)).op).whisker
     (chosenStageIndexEquiv A T).functor
   cases chosenStageSchemeDiagram_eq_lift A T f
   exact cLift
@@ -1271,8 +1273,8 @@ private noncomputable def chosenStageSpecCone_isLimit
   haveI := chosenStageAlgDiagramLift_preservesColimit A T f
   let ccRing := F.mapCocone (colimit.cocone D)
   have hLift := (Functor.Initial.isLimitWhiskerEquiv
-      (chosenStageIndexEquiv A T).functor (Scheme.Spec.mapCone ccRing.op)).symm
-    (isLimitOfPreserves Scheme.Spec (isColimitOfPreserves F (colimit.isColimit D)).op)
+      (chosenStageIndexEquiv A T).functor (AlgebraicGeometry.Scheme.Spec.mapCone ccRing.op)).symm
+    (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (isColimitOfPreserves F (colimit.isColimit D)).op)
   cases chosenStageSchemeDiagram_eq_lift A T f
   exact hLift
 
@@ -1289,7 +1291,7 @@ private lemma chosenStageSchemeMap_eq_package
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] (q q' : DiscreteQuotient T) (h : q ⟶ q')
     (f : C(T, ConnectedComponents (PrimeSpectrum A))) :
-    ((chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop).map h).hom =
+    ((chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop).map h).hom =
       (chosenStageTransitionPackage A T q q' h.le f).specMap := by
   let P := chosenStageTransitionPackage A T q q' h.le f
   have hs : (chosenStageSchemeDiagram A T f).map h =
@@ -1310,7 +1312,7 @@ private lemma chosenStageSchemeMap_apply
     [CompactSpace T] (q q' : DiscreteQuotient T) (h : q ⟶ q')
     (f : C(T, ConnectedComponents (PrimeSpectrum A)))
     (z : ComponentPullback A T f) :
-    ((chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop).map h).hom
+    ((chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop).map h).hom
       (componentPullbackStageMap A T q f z) =
         componentPullbackStageMap A T q' f z := by
   rw [chosenStageSchemeMap_eq_package A T q q' h f]
@@ -1319,7 +1321,7 @@ private lemma chosenStageSchemeMap_apply
 private noncomputable def componentPullbackStageCone
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] (f : C(T, ConnectedComponents (PrimeSpectrum A))) :
-    Cone (chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop) where
+    Cone (chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop) where
   pt := TopCat.of (ComponentPullback A T f)
   π := {
     app := fun q => TopCat.ofHom (componentPullbackStageMap A T q f)
@@ -1334,7 +1336,7 @@ private lemma chosenStageTransitionPackage_specMap_limit_val
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] (q q' : DiscreteQuotient T) (h : q ≤ q')
     (f : C(T, ConnectedComponents (PrimeSpectrum A)))
-    (y : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop)).pt) :
+    (y : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop)).pt) :
     (chosenStageTransitionPackage A T q q' h f).specMap (y.val q) = y.val q' := by
   have heq := congrArg (fun g : C(PrimeSpectrum (chosenProfiniteStage A T q f).B,
       PrimeSpectrum (chosenProfiniteStage A T q' f).B) => g (y.val q))
@@ -1362,7 +1364,7 @@ private lemma connectedComponents_mk_eq_of_limit_compat
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] [T2Space T] [TotallyDisconnectedSpace T]
     (f : C(T, ConnectedComponents (PrimeSpectrum A)))
-    (y : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop)).pt)
+    (y : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop)).pt)
     (t : T) (p : PrimeSpectrum A)
     (ht : ∀ q : DiscreteQuotient T, q.proj t = chosenStagePointIndex A T q f (y.val q))
     (hbase : ∀ q : DiscreteQuotient T, chosenStagePointBase A T q f (y.val q) = p) :
@@ -1405,7 +1407,7 @@ private lemma exists_componentPullbackStageMap_eq
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] [T2Space T] [TotallyDisconnectedSpace T]
     (f : C(T, ConnectedComponents (PrimeSpectrum A)))
-    (y : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop)).pt) :
+    (y : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop)).pt) :
     ∃ z : ComponentPullback A T f, ∀ q, componentPullbackStageMap A T q f z = y.val q := by
   let idx : (q : DiscreteQuotient T) → q := fun q =>
     chosenStagePointIndex A T q f (y.val q)
@@ -1461,7 +1463,7 @@ private lemma continuous_of_componentPullbackStageMap_eq
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] [T2Space T] [TotallyDisconnectedSpace T]
     (f : C(T, ConnectedComponents (PrimeSpectrum A)))
-    (θ : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop)).pt →
+    (θ : (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop)).pt →
       ComponentPullback A T f)
     (hθ : ∀ y q, componentPullbackStageMap A T q f (θ y) = y.val q) : Continuous θ := by
   have hpcont : Continuous (fun y => (θ y).val.1) := by
@@ -1492,7 +1494,7 @@ private noncomputable def componentPullbackStageCone_homeomorph_limit
     [CompactSpace T] (hT : IsProfiniteStacks T)
     (f : C(T, ConnectedComponents (PrimeSpectrum A))) :
     ComponentPullback A T f ≃ₜ
-      (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop)).pt := by
+      (TopCat.limitCone (chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop)).pt := by
   classical
   letI : T2Space T := ((isProfiniteStacks_iff_compact_t2_totallyDisconnected T).mp hT).2.1
   letI : TotallyDisconnectedSpace T :=
@@ -1506,7 +1508,7 @@ private noncomputable def componentPullbackStageCone_homeomorph_limit
       (f.continuous.comp continuous_snd)
   letI : CompactSpace (ComponentPullback A T f) :=
     isCompact_iff_compactSpace.mp hclosed.isCompact
-  let D := chosenStageSchemeDiagram A T f ⋙ Scheme.forgetToTop
+  let D := chosenStageSchemeDiagram A T f ⋙ AlgebraicGeometry.Scheme.forgetToTop
   let η := (TopCat.limitConeIsLimit D).lift (componentPullbackStageCone A T f)
   have hcoord (z : ComponentPullback A T f) (q : DiscreteQuotient T) :
       (η.hom z).val q = componentPullbackStageMap A T q f z := rfl
@@ -1540,14 +1542,14 @@ private lemma componentPullbackStageCone_homeomorph_limit_apply
 private lemma chosenStageSchemeDiagram_preservesLimit
     (A : Type u) [CommRing A] (T : Type v) [TopologicalSpace T]
     [CompactSpace T] (f : C(T, ConnectedComponents (PrimeSpectrum A))) :
-    PreservesLimit (chosenStageSchemeDiagram A T f) Scheme.forgetToTop := by
+    PreservesLimit (chosenStageSchemeDiagram A T f) AlgebraicGeometry.Scheme.forgetToTop := by
   let D := chosenStageSchemeDiagramLift A T f
-  let : ∀ j, IsAffine (D.obj j) := fun j => by
-    change IsAffine (Spec _)
+  let : ∀ j, AlgebraicGeometry.IsAffine (D.obj j) := fun j => by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)
     infer_instance
-  have : ∀ {i j} (g : i ⟶ j), IsAffineHom (D.map g) := fun g => by
+  have : ∀ {i j} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => by
     infer_instance
-  have : PreservesLimit D Scheme.forgetToTop :=
+  have : PreservesLimit D AlgebraicGeometry.Scheme.forgetToTop :=
     AlgebraicGeometry.preservesLimit_forgetToTop_of_isCofiltered_of_isAffineHom D
   rw [chosenStageSchemeDiagram_eq_lift]
   exact Functor.Initial.comp_preservesLimit (chosenStageIndexEquiv A T).functor
@@ -1558,7 +1560,7 @@ private noncomputable def chosenStageSpectrumHomeo
     (f : C(T, ConnectedComponents (PrimeSpectrum A))) :
     PrimeSpectrum (chosenStageAlgColimit A T f) ≃ₜ ComponentPullback A T f := by
   haveI := chosenStageSchemeDiagram_preservesLimit A T f
-  let h := isLimitOfPreserves Scheme.forgetToTop (chosenStageSpecCone_isLimit A T f)
+  let h := isLimitOfPreserves AlgebraicGeometry.Scheme.forgetToTop (chosenStageSpecCone_isLimit A T f)
   exact (TopCat.homeoOfIso (h.conePointUniqueUpToIso
     (TopCat.limitConeIsLimit _))).trans
       (componentPullbackStageCone_homeomorph_limit A T hT f).symm
@@ -1571,7 +1573,7 @@ private lemma chosenStageSpectrumHomeo_coord
     componentPullbackStageMap A T q f (chosenStageSpectrumHomeo A T hT f p) =
       chosenStageSpectrumProjection A T f q p := by
   have := chosenStageSchemeDiagram_preservesLimit A T f
-  let h := isLimitOfPreserves Scheme.forgetToTop (chosenStageSpecCone_isLimit A T f)
+  let h := isLimitOfPreserves AlgebraicGeometry.Scheme.forgetToTop (chosenStageSpecCone_isLimit A T f)
   let e := TopCat.homeoOfIso (h.conePointUniqueUpToIso (TopCat.limitConeIsLimit _))
   let k := componentPullbackStageCone_homeomorph_limit A T hT f
   have hc : (e p).val q = chosenStageSpectrumProjection A T f q p :=
@@ -1651,7 +1653,7 @@ private lemma connectedComponents_snd_injective
   have hk : Continuous k := e.symm.continuous.comp
     ((continuous_subtypeVal.prodMk continuous_const).subtype_mk _)
   have hC : PreconnectedSpace C := Subtype.preconnectedSpace isPreconnected_connectedComponent
-  have hi : IsPreconnected (Set.range k) := isPreconnected_range hk
+  have hi : _root_.IsPreconnected (Set.range k) := isPreconnected_range hk
   have hx : x ∈ Set.range k := by
     refine ⟨⟨(e x).val.1, ConnectedComponents.coe_eq_coe'.mp hcc⟩, ?_⟩
     apply e.injective
@@ -1798,3 +1800,4 @@ theorem exists_indZariski_of_profinite_component_map
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

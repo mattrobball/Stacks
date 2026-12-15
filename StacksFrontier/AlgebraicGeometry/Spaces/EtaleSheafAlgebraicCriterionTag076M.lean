@@ -57,13 +57,15 @@ bookkeeping around `CategoryTheory.coequalizer_of_surjection` all stay where the
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 076M.** A presheaf of sets on the big fppf category over `S` which is a sheaf for
 the chosen étale topology, whose diagonal is representable and which admits a surjective étale
@@ -77,14 +79,14 @@ fppf sheaf condition from `U/R`. The comparison is
 `AlgebraicGeometry.Space.isAlgebraicSpace_of_isSheaf_etale_of_isLocallySurjective_quotientMap`;
 the étale-local surjectivity of the quotient map is Stacks 02WW. -/
 @[stacks 076M]
-theorem isAlgebraicSpace_of_isSheaf_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAlgebraicSpace_of_isSheaf_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf ((etaleTopology B).over (B.obj hS)) F)
     (hdiag : yoneda.relativelyRepresentable (diag F))
     (hatlas : ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsAlgebraicSpace B S hS F := by
   let _ : HasSheafify (BigFppfOver.topology B S hS) (Type u) := hasSheafify_bigFppfOver B S hS
@@ -98,3 +100,4 @@ theorem isAlgebraicSpace_of_isSheaf_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

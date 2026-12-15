@@ -72,24 +72,26 @@ which is registered at a small index category. It is not a weakening of the math
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Fibre products of presheaves on the big fppf site over `S`, resolved in one instance step
 (the search through `HasLimitsOfShape WalkingCospan` on presheaf categories times out). -/
 local instance (priority := high) hasPullback_presheaf_ProperFlatMorphismDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasPullback f g := HasLimitsOfShape.has_limit _
 
 section Transport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {W X Y Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The two chosen fibre products of a pair of morphisms cancel the same morphisms.** The
@@ -123,7 +125,7 @@ private theorem overPullback_map_homMk_eq_iff (f : X ⟶ Z) (g : Y ⟶ Z) (p : W
 
 /-- The two symmetry isomorphisms of a pair of fibre products compose to the identity. -/
 private theorem pullbackSymmetry_hom_comp_hom (a : X ⟶ Z) (b : Y ⟶ Z) :
-    (pullbackSymmetry a b).hom ≫ (pullbackSymmetry b a).hom = 𝟙 (pullback a b) :=
+    (pullbackSymmetry a b).hom ≫ (pullbackSymmetry b a).hom = 𝟙 (Limits.pullback a b) :=
   pullback.hom_ext (by simp) (by simp)
 
 /-- The underlying morphisms of the two directions of an isomorphism of a slice category compose
@@ -136,7 +138,7 @@ private theorem inv_left_comp_hom_left {Bb : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 changes in the `Over.pullback` form.** This is the shape in which the fullness half of Stacks 07SK
 takes its input. -/
 private def overPullbackHom (f : X ⟶ Z) (g : Y ⟶ Z) (p : W ⟶ Z)
-    (u : pullback p f ⟶ pullback p g) (hu : u ≫ pullback.fst p g = pullback.fst p f) :
+    (u : Limits.pullback p f ⟶ Limits.pullback p g) (hu : u ≫ pullback.fst p g = pullback.fst p f) :
     (Over.pullback p).obj (Over.mk f) ⟶ (Over.pullback p).obj (Over.mk g) :=
   Over.homMk ((pullbackSymmetry f p).hom ≫ u ≫ (pullbackSymmetry p g).hom) (by
     simp only [Over.pullback_obj_hom, Over.mk_hom, Category.assoc,
@@ -144,7 +146,7 @@ private def overPullbackHom (f : X ⟶ Z) (g : Y ⟶ Z) (p : W ⟶ Z)
 
 @[simp]
 private theorem overPullbackHom_left (f : X ⟶ Z) (g : Y ⟶ Z) (p : W ⟶ Z)
-    (u : pullback p f ⟶ pullback p g) (hu : u ≫ pullback.fst p g = pullback.fst p f) :
+    (u : Limits.pullback p f ⟶ Limits.pullback p g) (hu : u ≫ pullback.fst p g = pullback.fst p f) :
     (overPullbackHom f g p u hu).left =
       (pullbackSymmetry f p).hom ≫ u ≫ (pullbackSymmetry p g).hom :=
   rfl
@@ -153,7 +155,7 @@ private theorem overPullbackHom_left (f : X ⟶ Z) (g : Y ⟶ Z) (p : W ⟶ Z)
 fibre products.** This is the shape in which the two descent conditions ask for their output. -/
 private def chosenHom (f : X ⟶ Z) (g : Y ⟶ Z) (p : W ⟶ Z)
     (G : (Over.pullback p).obj (Over.mk f) ⟶ (Over.pullback p).obj (Over.mk g)) :
-    pullback p f ⟶ pullback p g :=
+    Limits.pullback p f ⟶ Limits.pullback p g :=
   (pullbackSymmetry p f).hom ≫ G.left ≫ (pullbackSymmetry g p).hom
 
 /-- `AlgebraicGeometry.chosenHom` lies over the first factor `W`. -/
@@ -179,7 +181,7 @@ of `AlgebraicGeometry.coneBaseRestrict`, characterised here by its two component
 first projection of the iterated fibre product read through `α`. Only the compatibility `hα` of
 `α` with the first projections and the fact that `α` lies over the base are used. -/
 private theorem symmetry_restrict_eq {P Vi Vj : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Vi)
-    (pi : P ⟶ Vi) (pj : P ⟶ Vj) (q : Vj ⟶ Vi) (ρ : pullback pi f ⟶ pullback q f)
+    (pi : P ⟶ Vi) (pj : P ⟶ Vj) (q : Vj ⟶ Vi) (ρ : Limits.pullback pi f ⟶ Limits.pullback q f)
     (hρfst : ρ ≫ pullback.fst q f = pullback.fst pi f ≫ pj)
     (hρsnd : ρ ≫ pullback.snd q f = pullback.snd pi f)
     (α : (Over.pullback pj).obj ((Over.pullback q).obj (Over.mk f)) ≅
@@ -204,7 +206,7 @@ isomorphism `α` recovers the morphism `u` over the vertex, once both are read o
 products. -/
 private theorem comp_overPullbackHom_eq {P Vi Vj : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Vi)
     (g : Y ⟶ Vi) (pi : P ⟶ Vi) (pj : P ⟶ Vj) (q : Vj ⟶ Vi)
-    (u : pullback pi f ⟶ pullback pi g) (hu : u ≫ pullback.fst pi g = pullback.fst pi f)
+    (u : Limits.pullback pi f ⟶ Limits.pullback pi g) (hu : u ≫ pullback.fst pi g = pullback.fst pi f)
     (G : (Over.pullback q).obj (Over.mk f) ⟶ (Over.pullback q).obj (Over.mk g))
     (α : (Over.pullback pj).obj ((Over.pullback q).obj (Over.mk f)) ≅
       (Over.pullback pi).obj (Over.mk f))
@@ -231,7 +233,7 @@ private theorem comp_overPullbackHom_eq {P Vi Vj : (BigFppfOver B S hS)ᵒᵖ �
 
 end Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent of equalities of morphisms of finitely presented, flat and proper families along an
 affine cofiltered limit, at a small index category.** This is the first of the two geometric
@@ -319,3 +321,4 @@ theorem properFlatFamilyIsomorphismDescendsAlongAffineLimit :
 end AlgebraicGeometry
 
 end
+end Stacks

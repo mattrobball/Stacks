@@ -70,13 +70,15 @@ proof, and the result below is exactly the part that is argued.
 * [Stacks Project, Tag 0BUP](https://stacks.math.columbia.edu/tag/0BUP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0C0M**, the existence of the valuation ring. Let `φ : Spec K ⟶ S` be a
 geometric point of a scheme `S`, with `K` algebraically closed, and let the image of `φ`
@@ -95,33 +97,34 @@ proper base change over a henselian local ring, i.e. Stacks 0GS2, whose \
 essential-surjectivity half is open \
 (see `StacksFrontier.AlgebraicGeometry.FundamentalGroup.FiniteEtaleProperEquivalence`)"]
 theorem exists_valuationSubring_strictlyHenselian_of_specializes
-    {S : Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K] (φ : Spec (.of K) ⟶ S) {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K] (φ : AlgebraicGeometry.Spec (.of K) ⟶ S) {s : S}
     (h : φ (closedPoint K) ⤳ s) :
     ∃ A : ValuationSubring K, StrictlyHenselianLocalRing A ∧
       IsAlgClosed (IsLocalRing.ResidueField A) ∧
-      ∃ r : Spec (.of A) ⟶ S,
-        Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ r = φ ∧ r (closedPoint A) = s := by
+      ∃ r : AlgebraicGeometry.Spec (.of A) ⟶ S,
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ r = φ ∧ r (closedPoint A) = s := by
   let ψ : S.presheaf.stalk s ⟶ CommRingCat.of K :=
-    S.presheaf.stalkSpecializes h ≫ Scheme.stalkClosedPointTo φ
+    S.presheaf.stalkSpecializes h ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo φ
   obtain ⟨A, hmem, hlocal, hsh, halg⟩ :=
     IsLocalRing.exists_factor_valuationRing_strictlyHenselian ψ.hom
   have := hlocal
-  refine ⟨A, hsh, halg, Spec.map (CommRingCat.ofHom (ψ.hom.codRestrict A.toSubring hmem)) ≫
+  refine ⟨A, hsh, halg, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.hom.codRestrict A.toSubring hmem)) ≫
     S.fromSpecStalk s, ?_, ?_⟩
-  · rw [← Spec.map_comp_assoc]
+  · rw [← AlgebraicGeometry.Spec.map_comp_assoc]
     have he : CommRingCat.ofHom (ψ.hom.codRestrict A.toSubring hmem) ≫
         CommRingCat.ofHom (algebraMap A K) =
-          S.presheaf.stalkSpecializes h ≫ Scheme.stalkClosedPointTo φ := by
+          S.presheaf.stalkSpecializes h ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo φ := by
       ext x
       rfl
-    rw [he, Spec.map_comp_assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk,
-      Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
-  · have hc : Spec.map (CommRingCat.ofHom (ψ.hom.codRestrict A.toSubring hmem))
+    rw [he, AlgebraicGeometry.Spec.map_comp_assoc, AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk,
+      AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
+  · have hc : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.hom.codRestrict A.toSubring hmem))
         (closedPoint A) = closedPoint (S.presheaf.stalk s) :=
       comap_closedPoint (ψ.hom.codRestrict A.toSubring hmem)
-    exact (Scheme.Hom.comp_apply _ _ _).trans
-      ((congrArg (fun x ↦ (S.fromSpecStalk s) x) hc).trans Scheme.fromSpecStalk_closedPoint)
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans
+      ((congrArg (fun x ↦ (S.fromSpecStalk s) x) hc).trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
 
 end AlgebraicGeometry
 
 end
+end Stacks

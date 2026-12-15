@@ -49,11 +49,13 @@ tensor product by the termwise one, which is concentrated in degree zero.
 * [The Stacks Project, Lemma 15.83.4 (067J)](https://stacks.math.columbia.edu/tag/067J)
 -/
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open StacksDraft.PseudoCoherence
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v
 
@@ -266,7 +268,7 @@ private lemma pseudoCoherent_restrictScalars_of_surjective
 /-! ### Finite Tor dimension -/
 
 /-- The terms of a complex concentrated in one degree on a flat module are flat. -/
-public theorem _root_.HomologicalComplex.flat_single_obj_X {R : Type*} [CommRing R]
+public theorem _root_.Stacks.HomologicalComplex.flat_single_obj_X {R : Type*} [CommRing R]
     (M : ModuleCat R) [Module.Flat R M] {ι : Type*} [DecidableEq ι] (c : ComplexShape ι)
     (j i : ι) : Module.Flat R (((HomologicalComplex.single (ModuleCat R) c j).obj M).X i) := by
   by_cases hi : i = j
@@ -333,13 +335,13 @@ which lives in the universe of `A`. There Stacks 0675
 pseudo-coherence of the restriction of scalars along each polynomial presentation, proved on a
 Noetherian model (see the implementation notes), and `Algebra.PseudoCoherent.equiv` carries the
 result back to `B`. -/
-public theorem _root_.Algebra.PseudoCoherent.of_flat_of_finitePresentation (A : Type u)
+public theorem _root_.Stacks.Algebra.PseudoCoherent.of_flat_of_finitePresentation (A : Type u)
     (B : Type v) [CommRing A] [CommRing B] [Algebra A B] [Module.Flat A B]
     [Algebra.FinitePresentation A B] : Algebra.PseudoCoherent A B := by
   obtain ⟨n, α, hα, -⟩ := Algebra.FinitePresentation.out (R := A) (A := B)
   let e := Ideal.quotientKerAlgEquivOfSurjective hα
-  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ ker α) := .of_linearEquiv e.toLinearEquiv
-  have : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ ker α) := .equiv e.symm
+  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ RingHom.ker α) := .of_linearEquiv e.toLinearEquiv
+  have : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ RingHom.ker α) := .equiv e.symm
   refine Algebra.PseudoCoherent.equiv ?_ e
   exact Algebra.pseudoCoherent_iff_isModuleRelativelyPseudoCoherent.mpr fun m k f hf ↦
     (pseudoCoherent_iff_all _).mp (pseudoCoherent_restrictScalars_of_surjective k f hf) m
@@ -374,8 +376,9 @@ Stacks 067J (`Algebra.PseudoCoherent.of_flat_of_finitePresentation`), read for t
 structure that the ring map itself induces. -/
 public theorem PseudoCoherent.of_flat_of_finitePresentation {A : Type u} {B : Type v}
     [CommRing A] [CommRing B] {f : A →+* B} (hflat : f.Flat) (hfp : f.FinitePresentation) :
-    f.PseudoCoherent := by
+    (PseudoCoherent f) := by
   algebraize [f]
   exact Algebra.PseudoCoherent.of_flat_of_finitePresentation A B
 
 end RingHom
+end Stacks

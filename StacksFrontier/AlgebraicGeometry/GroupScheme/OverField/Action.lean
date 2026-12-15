@@ -39,6 +39,7 @@ clients can use the existing `IsCancelSMul` API directly.
 * [Stacks Project, Tag 07S2](https://stacks.math.columbia.edu/tag/07S2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CartesianMonoidalCategory
@@ -81,3 +82,4 @@ lemma isFreeAction_iff_mono_leftSMul {C : Type u} [Category.{v} C]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,6 +41,7 @@ Tags covered: 03CD.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe v u
@@ -252,3 +253,4 @@ theorem overShriek_sheafify_iso :
 end
 
 end CategoryTheory.OverShriek
+end Stacks

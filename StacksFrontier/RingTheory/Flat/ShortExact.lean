@@ -71,6 +71,7 @@ coming from `(I ∩ J) ⊗ M`, whose image in `M` is `(I ∩ J) M`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct in
 /-- The canonical map `K ⊗ M → M`, `a ⊗ m ↦ a • m`, for an ideal `K`.
 Its range is `K • ⊤` (Mathlib: `Ideal.subtype_rTensor_range`), and for flat `M` it is
@@ -357,3 +358,4 @@ theorem Ideal.map_inf_le_map_mul_of_flat {R A : Type*} [CommRing R] [CommRing A]
     simp_rw [mul_sub, Finset.sum_sub_distrib, h0, sub_zero, smul_eq_mul, ← hrg, mul_comm]
   rw [hz]
   exact Ideal.sum_mem _ fun j _ ↦ Ideal.mul_mem_mul (Ideal.mem_map_of_mem _ (hr j)) (ht j)
+end Stacks

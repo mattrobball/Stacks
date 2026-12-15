@@ -41,6 +41,7 @@ the ring lives in a larger universe.
 
 @[expose] public section
 
+namespace Stacks
 namespace Dualizing
 
 universe u v w
@@ -216,3 +217,4 @@ noncomputable def dualQuotientEquiv
   exact ⟨e, fun _ _ => rfl⟩
 
 end Dualizing
+end Stacks

@@ -38,12 +38,14 @@ identity at `u + 1` descends.
 * [Stacks Project, Tag 07AV](https://stacks.math.columbia.edu/tag/07AV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -51,10 +53,10 @@ attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
   isContinuous_inclusion_topology' isCocontinuous_inclusion_topology'
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
   preservesCoveringPullbacks_inclusion preservesCoveringPullbacks_inclusion_topology
-  GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure sheaf of the lisse-étale site of `𝒳`, on its inherited topology: the ring of
 07BA's derived lower shriek at the universe of the rings. -/
@@ -213,9 +215,9 @@ theorem nonempty_modulePullback_homology_derivedModuleLowerShriek_iso
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
     f.hom.hom.toFunctor f.hom.hom.w (etaleTopology B) (etaleTopology_le_topology B)
   have : F₁.Additive := ⟨fun {_ _ _ _} => rfl⟩
-  obtain ⟨eB⟩ := F₁.nonempty_homology_mapDerivedCategory_obj_iso
+  obtain ⟨eB⟩ := (CategoryTheory.Functor.nonempty_homology_mapDerivedCategory_obj_iso F₁
     ((derivedModuleLowerShriekSucc B S hS 𝒴).obj
-      ((DerivedCategory.singleFunctor _ 0).obj ((moduleULift B S hS 𝒴).obj H))) p
+      ((DerivedCategory.singleFunctor _ 0).obj ((moduleULift B S hS 𝒴).obj H))) p)
   let e07 := (moduleDerivedLowerShriekBaseChangeIso B S hS f hf).app
     ((DerivedCategory.singleFunctor _ 0).obj ((moduleULift B S hS 𝒴).obj H))
   have := isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
@@ -239,3 +241,4 @@ theorem nonempty_modulePullback_homology_derivedModuleLowerShriek_iso
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

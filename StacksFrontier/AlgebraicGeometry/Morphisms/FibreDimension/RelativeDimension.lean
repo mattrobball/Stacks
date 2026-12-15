@@ -42,31 +42,33 @@ accordance with Mathlib's convention for properties of scheme morphisms.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally finite type morphism `f : X ⟶ S` has relative dimension at most `d` at
 `x : X` if the local Krull dimension of the fibre over `f x` at its point corresponding to `x`
 is at most `d`. -/
 @[stacks 02NJ "part (1)"]
-public def RelativeDimensionLEAt {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+public def RelativeDimensionLEAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (d : ℕ) (x : X) : Prop :=
   topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞)
 
 /-- A locally finite type morphism has relative dimension at most `d` if it does so at every
 point of its source. -/
 @[stacks 02NJ "part (2)"]
-public abbrev RelativeDimensionLE {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+public abbrev RelativeDimensionLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (d : ℕ) : Prop :=
   ∀ x : X, RelativeDimensionLEAt f d x
 
 /-- A locally finite type morphism has relative dimension `d` if every nonempty fibre is
 equidimensional and has topological Krull dimension `d`. -/
 @[stacks 02NJ "part (3)"]
-public def RelativeDimension {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+public def RelativeDimension {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (d : ℕ) : Prop :=
   ∀ s : S, Nonempty (f.fiber s) →
     (TopologicalSpace.Equidimensional (f.fiber s) ∧
@@ -74,23 +76,23 @@ public def RelativeDimension {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteTy
 
 /-- The defining local-dimension inequality for relative dimension at most `d` at a point. -/
 @[simp]
-public theorem relativeDimensionLEAt_iff {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (d : ℕ) (x : X) :
+public theorem relativeDimensionLEAt_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) (x : X) :
     RelativeDimensionLEAt f d x ↔
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞) :=
   Iff.rfl
 
 /-- Relative dimension is at most `d` exactly when it is at most `d` at every point. -/
 @[simp]
-public theorem relativeDimensionLE_iff {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (d : ℕ) :
+public theorem relativeDimensionLE_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) :
     RelativeDimensionLE f d ↔ ∀ x : X, RelativeDimensionLEAt f d x :=
   Iff.rfl
 
 /-- The fibrewise characterization of a morphism of relative dimension `d`. -/
 @[simp]
-public theorem relativeDimension_iff {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (d : ℕ) :
+public theorem relativeDimension_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) :
     RelativeDimension f d ↔
       ∀ s : S, Nonempty (f.fiber s) →
         (TopologicalSpace.Equidimensional (f.fiber s) ∧
@@ -98,9 +100,10 @@ public theorem relativeDimension_iff {X S : Scheme.{u}} (f : X ⟶ S)
   Iff.rfl
 
 /-- A global relative-dimension bound holds at each point of the source. -/
-public theorem RelativeDimensionLE.at {X S : Scheme.{u}} {f : X ⟶ S}
-    [LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimensionLE f d) (x : X) :
+public theorem RelativeDimensionLE.at {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimensionLE f d) (x : X) :
     RelativeDimensionLEAt f d x :=
   hf x
 
 end AlgebraicGeometry
+end Stacks

@@ -104,7 +104,7 @@ in the situation where it is applied to a divisor: the generic point of every co
 subscheme is a non-generic point of the ambient scheme, so the dimension function of Stacks 02JW
 drops strictly there. -/
 theorem schemeDeltaDimension_le_sub_one_of_notMem_range (C : ChowSituation.{u})
-    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y]
+    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y]
     (i : Z ⟶ Y) [IsClosedImmersion i] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt))
     (hi : genericPoint Y ∉ Set.range i.base) :
@@ -144,7 +144,7 @@ This is the form in which `Stacks.Chow.cycleAssociatedToClosedSubscheme_apply` c
 a codimension-one point: that coefficient formula is indexed by `genericPoints`, so reading off
 the coefficient of a divisor at a codimension-one point requires exactly this. -/
 theorem exists_genericPoints_of_coheight_one (C : ChowSituation.{u})
-    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y]
+    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y]
     (i : Z ⟶ Y) [IsClosedImmersion i] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt))
     (hgen : genericPoint Y ∉ Set.range i.base)

@@ -33,13 +33,15 @@ strictly perfect local model of the direct sum.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A direct sum of strictly perfect complexes is strictly perfect**: it is bounded, its terms
 being the direct sums of the terms, and a direct sum of direct summands of finite free modules
@@ -125,7 +127,7 @@ theorem isPerfectComplex_shift
   obtain ⟨P, hP, q, hq⟩ := m g hg
   let F := (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
     V).mapHomologicalComplex (ComplexShape.up ℤ)
-  exact ⟨P⟦n⟧, _root_.SheafOfModules.isStrictlyPerfect_shift _ hP n,
+  exact ⟨P⟦n⟧, Stacks.SheafOfModules.isStrictlyPerfect_shift _ hP n,
     q⟦n⟧' ≫ ((F.commShiftIso n).app E).inv, inferInstance⟩
 
 /-- **A shift of a perfect object of `D(O)` is perfect.** -/
@@ -140,3 +142,4 @@ theorem isPerfect_shift_general_of_hasDerivedCategory
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

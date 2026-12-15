@@ -47,6 +47,7 @@ what `PerfectField k` supplies in characteristic `p`.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 /-- The bounded exponent functions on a finite index type `I` are the functions `I → Fin p`. -/
@@ -106,3 +107,4 @@ theorem PBasis.finrank_fieldRange_frobenius {I : Type*} [Finite I] {k K : Type*}
   exact hx.finrank_compositumFrobenius
 
 end
+end Stacks

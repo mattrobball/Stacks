@@ -33,6 +33,7 @@ characterized as the left adjoints of `j_*` from `R|_U`-modules to `R`-modules, 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopCat
 
 universe v w u
@@ -152,7 +153,7 @@ section Sheaf
 open Stacks.SheafOfModules
 
 variable {Y Z : TopCat.{u}} {f : Z ⟶ Y} (hf : Topology.IsOpenEmbedding f)
-  (R : Sheaf (Opens.grothendieckTopology Y) RingCat.{w})
+  (R : CategoryTheory.Sheaf (Opens.grothendieckTopology Y) RingCat.{w})
 
 /-- **Stacks 00A0 (5), for sheaves of modules.** The counit `j⁻¹ j_* ⟶ 𝟭` of the adjunction
 `Stacks.SheafOfModules.restrictSheafOfModulesAdj` between restriction of sheaves of modules
@@ -201,3 +202,4 @@ add_to_stacks 00A0 "(3) for sheaves of modules: the stalk of the restriction of 
   Stacks.SheafOfModules.stalkRestrictIso
 
 end OpenImmersionSheaves
+end Stacks

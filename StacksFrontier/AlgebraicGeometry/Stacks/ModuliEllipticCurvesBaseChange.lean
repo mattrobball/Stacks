@@ -37,6 +37,7 @@ Let `F` be a pointed family over `W` and `F'` one over `W'`, and let `P` be a fi
 * [Stacks Project, Tag 072L](https://stacks.math.columbia.edu/tag/072L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,8 +45,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
-variable {S S' W W' P T U : Scheme.{u}}
+variable {S S' W W' P T U : AlgebraicGeometry.Scheme.{u}}
 
 attribute [local simp] Limits.pullback.lift_fst Limits.pullback.lift_snd
   Limits.pullback.lift_fst_assoc Limits.pullback.lift_snd_assoc
@@ -213,7 +215,7 @@ theorem Comparison.mapFamilyIso_symm_mapFamilyIso (e : FamilyIso E₁ E₂)
 
 /-- The triples for `(E₁, E₁')` and for `(E₂, E₂')` correspond, along isomorphisms `E₁ ≅ E₂` and
 `E₁' ≅ E₂'`. -/
-def Comparison.familyIsoEquiv (e : FamilyIso E₁ E₂) (e' : FamilyIso E₁' E₂') (T : Scheme.{u}) :
+def Comparison.familyIsoEquiv (e : FamilyIso E₁ E₂) (e' : FamilyIso E₁' E₂') (T : AlgebraicGeometry.Scheme.{u}) :
     Comparison E₁ E₁' T ≃ Comparison E₂ E₂' T where
   toFun := Comparison.mapFamilyIso e e'
   invFun := Comparison.mapFamilyIso e.symm e'.symm
@@ -390,7 +392,7 @@ variable (r : RepresentsComparisons F F' P) (c : S ⟶ W) (c' : S' ⟶ W')
 
 /-- The scheme `P ×_{W × W'} (S × S')`, for a fibre product `P` of `(F, F')` and morphisms
 `c : S ⟶ W`, `c' : S' ⟶ W'`. -/
-abbrev pullbackScheme : Scheme.{u} :=
+abbrev pullbackScheme : AlgebraicGeometry.Scheme.{u} :=
   Limits.pullback (prod.lift (r.homEquiv P (𝟙 P)).fst (r.homEquiv P (𝟙 P)).snd)
     (prod.map c c')
 
@@ -503,7 +505,7 @@ product for `(F, F')` and the families `E ×_{S,b} T` and `E' ×_{S',b'} T'` are
 and `F'`, as witnessed by triples `x` and `x'` whose second morphisms are `b` and `b'`, then the
 scheme `P ×_{W × W'} (T × T')` is a fibre product for `(E ×_{S,b} T, E' ×_{S',b'} T')`. -/
 def RepresentsComparisons.ofComparisons {E : PointedFamily S} {E' : PointedFamily S'}
-    (r : RepresentsComparisons F F' P) {T' : Scheme.{u}} (x : Comparison F E T)
+    (r : RepresentsComparisons F F' P) {T' : AlgebraicGeometry.Scheme.{u}} (x : Comparison F E T)
     (x' : Comparison F' E' T') {b : T ⟶ S} {b' : T' ⟶ S'} (hx : x.snd = b) (hx' : x'.snd = b') :
     RepresentsComparisons (E.pullback b) (E'.pullback b') (r.pullbackScheme x.fst x'.fst) :=
   (r.pullback x.fst x'.fst).ofFamilyIso (x.familyIsoOfSnd hx) (x'.familyIsoOfSnd hx')
@@ -513,3 +515,4 @@ end BaseChange
 end AlgebraicGeometry.ModuliEllipticCurves
 
 end
+end Stacks

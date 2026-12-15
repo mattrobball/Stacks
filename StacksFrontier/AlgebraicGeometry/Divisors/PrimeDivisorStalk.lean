@@ -62,13 +62,15 @@ rather than restated.
 * [Stacks Project, Tag 01WS](https://stacks.math.columbia.edu/tag/01WS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02IZ, read at a point.** The local ring of a scheme at a point has dimension one
 exactly when the closure of that point has codimension one.  The left-hand side is the
@@ -76,26 +78,26 @@ condition imposed on the generic point of a prime divisor in Tag 02AR, the right
 condition imposed in Tag 0BE2. -/
 @[ega "IV 21.6.2" "p = 1", ega "IV 5.1.2" "codimension one", sga "1 II 5.9" "special case"]
 theorem ringKrullDim_stalk_eq_one_iff_codimension_closureSingleton_eq_one
-    {X : Scheme.{u}} (ξ : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (ξ : X) :
     ringKrullDim (X.presheaf.stalk ξ) = 1 ↔
-      codimension (IrreducibleCloseds.closureSingleton ξ) = 1 := by
-  rw [ringKrullDim_stalk_eq_coheight, coheight_eq_codimension_closureSingleton]
+      codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1 := by
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, coheight_eq_codimension_closureSingleton]
   exact ⟨fun h => by exact_mod_cast h, fun h => by exact_mod_cast h⟩
 
 /-- The local ring of the ambient scheme at the generic point of a prime divisor has dimension
 one.  This is the defining condition of a prime divisor as Tag 02AR states it, read on the
 prime divisors of Tag 0BE2. -/
-theorem PrimeDivisor.ringKrullDim_stalk_genericPoint_eq_one {X : Scheme.{u}}
+theorem PrimeDivisor.ringKrullDim_stalk_genericPoint_eq_one {X : AlgebraicGeometry.Scheme.{u}}
     (Z : PrimeDivisor X) : ringKrullDim (X.presheaf.stalk Z.genericPoint) = 1 :=
   (ringKrullDim_stalk_eq_one_iff_codimension_closureSingleton_eq_one _).mpr
     Z.codimension_closureSingleton_genericPoint
 
 /-- The support of a prime divisor is nonempty: it is the image of the underlying closed
 subscheme, which is integral and hence nonempty. -/
-theorem PrimeDivisor.support_nonempty {X : Scheme.{u}} (Z : PrimeDivisor X) :
+theorem PrimeDivisor.support_nonempty {X : AlgebraicGeometry.Scheme.{u}} (Z : PrimeDivisor X) :
     (Z.support : Set X).Nonempty := by
   have := Z.integral
-  have h := Scheme.IdealSheafData.range_subschemeι Z.idealSheaf
+  have h := AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι Z.idealSheaf
   change ((Z.idealSheaf.support : Closeds X) : Set X).Nonempty
   exact h ▸ Set.range_nonempty _
 
@@ -103,7 +105,7 @@ theorem PrimeDivisor.support_nonempty {X : Scheme.{u}} (Z : PrimeDivisor X) :
 the prime divisors is a Weil divisor exactly when it has finite support, that is exactly when
 it is a finite formal linear combination of prime divisors.  The underlying space of a
 Noetherian scheme is quasi-compact, so local finiteness of the supports is finiteness. -/
-theorem mem_weilDivisor_iff_finite_support {X : Scheme.{u}} [IsNoetherian X]
+theorem mem_weilDivisor_iff_finite_support {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (D : PrimeDivisor X → ℤ) :
     D ∈ WeilDivisor X ↔ (Function.support D).Finite := by
   rw [mem_weilDivisor_iff]
@@ -120,7 +122,7 @@ theorem mem_weilDivisor_iff_finite_support {X : Scheme.{u}} [IsNoetherian X]
 /-- **Stacks 02AR part (1), as a formal linear combination.** On a Noetherian scheme the Weil
 divisors are exactly the finitely supported integer coefficient families indexed by the prime
 divisors, that is the formal linear combinations `Σ nᵢ [Zᵢ]` with integer coefficients. -/
-def weilDivisorEquivFinsupp {X : Scheme.{u}} [IsNoetherian X] :
+def weilDivisorEquivFinsupp {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] :
     WeilDivisor X ≃+ (PrimeDivisor X →₀ ℤ) where
   toFun D := ⟨((mem_weilDivisor_iff_finite_support D.val).mp D.property).toFinset, D.val,
       fun Z => by simp⟩
@@ -139,3 +141,4 @@ add_to_stacks 02AR "effective_cartier_divisor" Stacks.Divisors.IsEffectiveCartie
 end AlgebraicGeometry
 
 end
+end Stacks

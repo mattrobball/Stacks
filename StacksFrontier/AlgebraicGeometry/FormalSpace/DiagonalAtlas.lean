@@ -98,15 +98,17 @@ represented by an object of the site with a locally quasi-finite monomorphism to
 * [Stacks Project, Tag 0CB7](https://stacks.math.columbia.edu/tag/0CB7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The forgetful functor from the site to schemes preserves pullbacks. -/
 private instance preservesLimitsOfShape_toScheme_walkingCospan :
@@ -120,19 +122,19 @@ private instance subcanonical_topology_bigFppfOver : (BigFppfOver.topology B S h
 
 /-- The sheafified Yoneda embedding of the site is full. -/
 private instance full_sheafifiedYoneda :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Full :=
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Full :=
   (sheafifiedYonedaFF B S hS).full
 
 /-- The sheafified Yoneda embedding of the site is faithful. -/
 private instance faithful_sheafifiedYoneda :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
   (sheafifiedYonedaFF B S hS).faithful
 
 /-- The sheafified Yoneda embedding of the site preserves limits of every shape. -/
 private instance preservesLimitsOfShape_sheafifiedYoneda {K : Type} [Category.{0} K] :
-    PreservesLimitsOfShape K (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+    PreservesLimitsOfShape K (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
   preservesLimitsOfShape_of_natIso
-    (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm
+    (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm
 
 /-- If an arrow `fi : Xi ⟶ X` of fppf sheaves is representable by algebraic spaces,
 étale in the sense of `AlgebraicGeometry.Space.HasPropertyULift`, and representable by objects
@@ -143,9 +145,9 @@ theorem etale_snd_of_relativelyRepresentable_atlas
     (hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS fi.hom)
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) fi.hom hrep)
-    (hR : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
+    (hR : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
     (U : BigFppfOver B S hS)
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X) :
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X) :
     AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hR.snd α)) := by
   let J := BigFppfOver.topology B S hS
   let L := sheafToPresheaf J (Type (u + 1))
@@ -164,7 +166,7 @@ theorem etale_snd_of_relativelyRepresentable_atlas
     · simp only [L, ξ, Iso.refl_hom, Category.comp_id]
       rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
       rfl
-  let i : (uliftYoneda.{u + 1}).obj (hR.pullback α) ≅ pullback ξ fi.hom :=
+  let i : (uliftYoneda.{u + 1}).obj (hR.pullback α) ≅ Limits.pullback ξ fi.hom :=
     hsq.flip.isoIsPullback _ _ (IsPullback.of_hasPullback ξ fi.hom)
   rw [← Space.isEtaleULift_uliftYoneda_map_iff.{u + 1} B S hS (hR.snd α)]
   exact isEtaleULift_of_iso_source B S hS i (hsq.flip.isoIsPullback_hom_fst _ _ _) (het U ξ)
@@ -185,12 +187,12 @@ theorem etale_prodMap {U U' V V' : BigFppfOver B S hS} (g : U' ⟶ U) (h : V' �
       ((BigFppfOver.toScheme B S hS).map (Limits.prod.map g (𝟙 V'))) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @AlgebraicGeometry.Etale.{u})
-      ((Limits.isPullback_prodMap_id g V').flip.map (BigFppfOver.toScheme B S hS)) hg
+      ((CategoryTheory.Limits.isPullback_prodMap_id g V').flip.map (BigFppfOver.toScheme B S hS)) hg
   have h2 : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map (Limits.prod.map (𝟙 U) h)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @AlgebraicGeometry.Etale.{u})
-      ((Limits.isPullback_id_prodMap h U).flip.map (BigFppfOver.toScheme B S hS)) hh
+      ((CategoryTheory.Limits.isPullback_id_prodMap h U).flip.map (BigFppfOver.toScheme B S hS)) hh
   rw [hsplit, Functor.map_comp]
   have _ := h1
   have _ := h2
@@ -208,28 +210,28 @@ theorem exists_isPullback_locallyQuasiFinite_of_atlas
     (hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS fi.hom)
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) fi.hom hrep)
-    (hR : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
+    (hR : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
     (U V : BigFppfOver B S hS)
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) :
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) :
     ∃ (W : BigFppfOver B S hS) (q : W ⟶ U ⨯ V)
-      (ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ pullback α β)
-      (σ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Xi),
+      (ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Limits.pullback α β)
+      (σ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Xi),
       IsPullback ι σ (pullback.fst α β ≫ α) fi ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.fst) =
         ι ≫ pullback.fst α β ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.snd) =
         ι ≫ pullback.snd α β ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) ∧
       AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map q) := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let sU : hR.pullback α ⟶ U := hR.snd α
   let sV : hR.pullback β ⟶ V := hR.snd β
   let tU : F.obj (hR.pullback α) ⟶ Xi := hR.fst α
   let tV : F.obj (hR.pullback β) ⟶ Xi := hR.fst β
-  let jU : F.obj (hR.pullback α) ≅ pullback α fi :=
+  let jU : F.obj (hR.pullback α) ≅ Limits.pullback α fi :=
     (hR.isPullback α).flip.isoIsPullback _ _ (IsPullback.of_hasPullback α fi)
-  let jV : F.obj (hR.pullback β) ≅ pullback β fi :=
+  let jV : F.obj (hR.pullback β) ≅ Limits.pullback β fi :=
     (hR.isPullback β).flip.isoIsPullback _ _ (IsPullback.of_hasPullback β fi)
   have hjU1 : jU.hom ≫ pullback.fst α fi = F.map sU :=
     (hR.isPullback α).flip.isoIsPullback_hom_fst _ _ _
@@ -246,7 +248,7 @@ theorem exists_isPullback_locallyQuasiFinite_of_atlas
       (pullback.snd α fi) (pullback.snd β fi) :=
     (IsPullback.of_hasPullback tU tV).of_iso (Iso.refl _) jU jV (Iso.refl _)
       (by simp) (by simp) (by simpa using hjU2.symm) (by simpa using hjV2.symm)
-  let k : pullback tU tV ≅ pullback (pullback.snd α fi) (pullback.snd β fi) :=
+  let k : Limits.pullback tU tV ≅ Limits.pullback (pullback.snd α fi) (pullback.snd β fi) :=
     hk.isoIsPullback _ _ (IsPullback.of_hasPullback _ _)
   have hk1 : k.hom ≫ pullback.fst (pullback.snd α fi) (pullback.snd β fi) =
       pullback.fst tU tV ≫ jU.hom := hk.isoIsPullback_hom_fst _ _ _
@@ -259,25 +261,25 @@ theorem exists_isPullback_locallyQuasiFinite_of_atlas
       (etale_snd_of_relativelyRepresentable_atlas B S hS fi hrep het hR U α)
       (etale_snd_of_relativelyRepresentable_atlas B S hS fi hrep het hR V β)
   refine ⟨W, w ≫ Limits.prod.map sU sV,
-    iW.hom ≫ k.hom ≫ MorphismProperty.pullbackBaseChangeComparison α β fi,
+    iW.hom ≫ k.hom ≫ CategoryTheory.MorphismProperty.pullbackBaseChangeComparison α β fi,
     iW.hom ≫ k.hom ≫ pullback.fst (pullback.snd α fi) (pullback.snd β fi) ≫
       pullback.snd α fi, ?_, ?_, ?_, ?_, ?_⟩
-  · refine (MorphismProperty.isPullback_pullbackBaseChangeComparison α β fi).of_iso
+  · refine (CategoryTheory.MorphismProperty.isPullback_pullbackBaseChangeComparison α β fi).of_iso
       (iW ≪≫ k).symm (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ (by simp) (by simp) <;>
     simp only [Iso.refl_hom, Category.comp_id, Iso.symm_hom, Iso.trans_inv, Category.assoc,
       Iso.inv_hom_id_assoc]
-  · have hA : k.hom ≫ MorphismProperty.pullbackBaseChangeComparison α β fi ≫
+  · have hA : k.hom ≫ CategoryTheory.MorphismProperty.pullbackBaseChangeComparison α β fi ≫
         pullback.fst α β = pullback.fst tU tV ≫ F.map sU := by
-      rw [MorphismProperty.pullbackBaseChangeComparison_fst, ← Category.assoc, hk1,
+      rw [CategoryTheory.MorphismProperty.pullbackBaseChangeComparison_fst, ← Category.assoc, hk1,
         Category.assoc, hjU1]
     have hB : F.map ((w ≫ Limits.prod.map sU sV) ≫ Limits.prod.fst) =
         iW.hom ≫ pullback.fst tU tV ≫ F.map sU := by
       rw [Category.assoc, Limits.prod.map_fst, ← Category.assoc, F.map_comp, hw1,
         Category.assoc]
     rw [hB, Category.assoc, Category.assoc, hA]
-  · have hA : k.hom ≫ MorphismProperty.pullbackBaseChangeComparison α β fi ≫
+  · have hA : k.hom ≫ CategoryTheory.MorphismProperty.pullbackBaseChangeComparison α β fi ≫
         pullback.snd α β = pullback.snd tU tV ≫ F.map sV := by
-      rw [MorphismProperty.pullbackBaseChangeComparison_snd, ← Category.assoc, hk2,
+      rw [CategoryTheory.MorphismProperty.pullbackBaseChangeComparison_snd, ← Category.assoc, hk2,
         Category.assoc, hjV1]
     have hB : F.map ((w ≫ Limits.prod.map sU sV) ≫ Limits.prod.snd) =
         iW.hom ≫ pullback.snd tU tV ≫ F.map sV := by
@@ -300,7 +302,7 @@ theorem exists_mem_sieve_point {a : BigFppfOver B S hS} {R : Sieve a}
     B.precoverage (fun ⟨E, hEq, hE⟩ => ⟨E, hE, hEq⟩) B.coverings_isSite hR
   have hEF := B.isFppfCovering_of_isCovering hE
   rw [IsFppfCovering, Precoverage.mem_comap_iff, PreZeroHypercover.presieve₀,
-    Presieve.map_ofArrows, Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hEF
+    Presieve.map_ofArrows, AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hEF
   obtain ⟨j, y, hy⟩ := hEF.1 x
   exact ⟨Over.mk (E.f j ≫ a.hom), Over.homMk (E.f j), y,
     (Sieve.overEquiv_iff _ _).mp (hER _ _ ⟨j⟩), hy⟩
@@ -314,18 +316,18 @@ theorem exists_factorization_through_point_sheafifiedYoneda
     (f : ∀ i, Xi i ⟶ X)
     (hcover : Sheaf.IsLocallySurjective (Limits.Sigma.desc f))
     (a : BigFppfOver B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
     (x : (BigFppfOver.toScheme B S hS).obj a) :
     ∃ (i : I) (T : BigFppfOver B S hS) (b : T ⟶ a)
-      (m : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Xi i)
+      (m : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Xi i)
       (y : (BigFppfOver.toScheme B S hS).obj T),
-      m ≫ f i = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g ∧
+      m ≫ f i = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g ∧
         (BigFppfOver.toScheme B S hS).map b y = x := by
   classical
   let J := BigFppfOver.topology B S hS
   let e := sheafifiedYonedaCompForgetIso' B S hS
   let k : (uliftYoneda.{u + 1}).obj a ⟶ X.obj := (e.app a).inv ≫ g.hom
-  have hmem := Sheaf.iSup_imageSieve_mem_of_isLocallySurjective_sigmaDesc J Xi X f hcover a
+  have hmem := CategoryTheory.Sheaf.iSup_imageSieve_mem_of_isLocallySurjective_sigmaDesc J Xi X f hcover a
     (uliftYonedaEquiv k)
   obtain ⟨T, b, y, hb, hy⟩ := exists_mem_sieve_point B S hS hmem x
   simp only [iSup, Sieve.sSup_apply, Set.mem_range] at hb
@@ -337,10 +339,10 @@ theorem exists_factorization_through_point_sheafifiedYoneda
   refine ⟨i, T, b, ⟨(e.app T).hom ≫ uliftYonedaEquiv.symm z⟩, y, ?_, hy⟩
   apply Sheaf.hom_ext
   change ((e.app T).hom ≫ uliftYonedaEquiv.symm z) ≫ (f i).hom =
-    ((Sheaf.sheafifiedYoneda J).map b).hom ≫ g.hom
+    ((CategoryTheory.Sheaf.sheafifiedYoneda J).map b).hom ≫ g.hom
   rw [Category.assoc, hm', ← Category.assoc]
   have hnat : (e.app T).hom ≫ (uliftYoneda.{u + 1}).map b =
-      ((Sheaf.sheafifiedYoneda J).map b).hom ≫ (e.app a).hom := (e.hom.naturality b).symm
+      ((CategoryTheory.Sheaf.sheafifiedYoneda J).map b).hom ≫ (e.app a).hom := (e.hom.naturality b).symm
   rw [hnat, Category.assoc]
   simp only [k]
   rw [Iso.hom_inv_id_assoc]
@@ -352,15 +354,15 @@ object of the site, of size at most that of `W`. -/
 theorem exists_affineOpen_site_object (W : BigFppfOver B S hS)
     (t : (BigFppfOver.toScheme B S hS).obj W) :
     ∃ (A : BigFppfOver B S hS) (j : A ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       t ∈ Set.range ((BigFppfOver.toScheme B S hS).map j) ∧
-      ((BigFppfOver.toScheme B S hS).obj A).size ≤
-        ((BigFppfOver.toScheme B S hS).obj W).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) := by
   obtain ⟨O, hOaff, htO, -⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := (BigFppfOver.toScheme B S hS).obj W) (x := t) (U := ⊤) trivial
-  have hsize : (↑O : Scheme.{u}).size ≤ ((BigFppfOver.toScheme B S hS).obj W).size :=
+  have hsize : (AlgebraicGeometry.Scheme.size (↑O : AlgebraicGeometry.Scheme.{u})) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) :=
     Scheme.size_coe_opens_le _ O
   refine ⟨BigFppfOver.mk B S hS (hsize.trans_lt W.left.property)
       (O.ι ≫ B.inclusion.map W.hom),
@@ -376,32 +378,32 @@ whose morphism to `U ⨯ V` is locally of finite type and locally quasi-finite, 
 `t`, and has size at most that of `U ⨯ V`. -/
 theorem exists_affine_chart_of_covering_member
     {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     (W : BigFppfOver B S hS) (q : W ⟶ U ⨯ V)
-    (ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ pullback α β)
-    (hq₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.fst) =
+    (ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Limits.pullback α β)
+    (hq₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.fst) =
       ι ≫ pullback.fst α β)
-    (hq₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.snd) =
+    (hq₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.snd) =
       ι ≫ pullback.snd α β)
     (hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q))
     (hlqf : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map q))
     (t : (BigFppfOver.toScheme B S hS).obj W) :
     ∃ (C : BigFppfOver B S hS) (c : C ⟶ U ⨯ V) (j : C ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj C) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C) ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       j ≫ q = c ∧
       (BigFppfOver.toScheme B S hS).map q t ∈
         Set.range ((BigFppfOver.toScheme B S hS).map c) ∧
-      ((BigFppfOver.toScheme B S hS).obj C).size ≤
-        ((BigFppfOver.toScheme B S hS).obj (U ⨯ V)).size ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj C)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U ⨯ V))) ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c) ∧
       AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map c) ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (c ≫ Limits.prod.fst) =
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (c ≫ Limits.prod.fst) =
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) ≫
           pullback.fst α β ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (c ≫ Limits.prod.snd) =
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (c ≫ Limits.prod.snd) =
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) ≫
           pullback.snd α β := by
   obtain ⟨C, j, hCaff, hjoi, htj, -⟩ := exists_affineOpen_site_object B S hS W t
   have _ := hCaff
@@ -447,7 +449,7 @@ theorem mem_range_toScheme_pullback_snd_iff {A T Z : BigFppfOver B S hS}
       ((BigFppfOver.toScheme B S hS).map b) (hpb.isoPullback.hom y) =
       (BigFppfOver.toScheme B S hS).map (pullback.snd c b) y := by
     intro y
-    rw [← Scheme.Hom.comp_apply, hsnd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsnd]
   have hr : Set.range ((BigFppfOver.toScheme B S hS).map (pullback.snd c b)) =
       Set.range (pullback.snd ((BigFppfOver.toScheme B S hS).map c)
         ((BigFppfOver.toScheme B S hS).map b)) := by
@@ -457,10 +459,10 @@ theorem mem_range_toScheme_pullback_snd_iff {A T Z : BigFppfOver B S hS}
     · rintro _ ⟨s, rfl⟩
       refine ⟨hpb.isoPullback.inv s, ?_⟩
       have hid : hpb.isoPullback.hom (hpb.isoPullback.inv s) = s := by
-        rw [← Scheme.Hom.comp_apply, hpb.isoPullback.inv_hom_id]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hpb.isoPullback.inv_hom_id]
         rfl
       rw [← hsndapp (hpb.isoPullback.inv s), hid]
-  rw [hr, Scheme.Pullback.range_snd]
+  rw [hr, AlgebraicGeometry.Scheme.Pullback.range_snd]
   rfl
 
 /-- If `ι : h_W^# ⟶ P` is a base change of an atlas arrow `fi : Xi ⟶ X` along a morphism
@@ -471,23 +473,23 @@ theorem exists_isPullback_etale_of_covering_member
     (hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS fi.hom)
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) fi.hom hrep)
-    (hR : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
+    (hR : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
     {P : FppfSheaf B S hS} (h : P ⟶ X) {W : BigFppfOver B S hS}
-    {ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ P}
-    {σ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Xi}
+    {ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ P}
+    {σ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Xi}
     (hsq : IsPullback ι σ h fi) (T : BigFppfOver B S hS)
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P) :
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P) :
     ∃ (Vb : BigFppfOver B S hS) (p : Vb ⟶ T)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) ι x ∧
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) ι x ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := by
-  have hcomm : (((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hcomm : (((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (hR.snd (x ≫ h))) ≫ x) ≫ h = hR.fst (x ≫ h) ≫ fi := by
     rw [Category.assoc]
     exact (hR.isPullback (x ≫ h)).w.symm
   refine ⟨hR.pullback (x ≫ h), hR.snd (x ≫ h),
-    hsq.lift (((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    hsq.lift (((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       (hR.snd (x ≫ h))) ≫ x) (hR.fst (x ≫ h)) hcomm, ?_,
     etale_snd_of_relativelyRepresentable_atlas B S hS fi hrep het hR T (x ≫ h)⟩
   refine IsPullback.of_right ?_ (hsq.lift_fst _ _ _) hsq.flip
@@ -499,33 +501,33 @@ object of the site étale over the test object, then so is the base change of `h
 for an open immersion `j : C ⟶ W` of the site. -/
 theorem exists_isPullback_etale_of_openImmersion_comp
     {P : FppfSheaf B S hS} {W C : BigFppfOver B S hS}
-    {ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ P} (j : C ⟶ W)
+    {ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ P} (j : C ⟶ W)
     (hj : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
     (hetι : ∀ (T : BigFppfOver B S hS)
-      (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P),
+      (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P),
       ∃ (Vb : BigFppfOver B S hS) (p : Vb ⟶ T)
-        (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W),
-        IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) ι x ∧
+        (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W),
+        IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) ι x ∧
         AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p))
     (T : BigFppfOver B S hS)
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P) :
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P) :
     ∃ (Vb : BigFppfOver B S hS) (p : Vb ⟶ T)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj C),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) x ∧
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj C),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) x ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := by
   let J := BigFppfOver.topology B S hS
   obtain ⟨Vb₀, p₀, r₀, hpb₀, hp₀⟩ := hetι T x
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let r₀' : Vb₀ ⟶ W := F.preimage r₀
   have hr₀' : F.map r₀' = r₀ := F.map_preimage r₀
   have hupper : IsPullback (F.map (pullback.fst j r₀')) (F.map (pullback.snd j r₀'))
       (F.map j) r₀ := by
     rw [← hr₀']
     exact (IsPullback.of_hasPullback j r₀').map F
-  refine ⟨pullback j r₀', pullback.snd j r₀' ≫ p₀, F.map (pullback.fst j r₀'), ?_, ?_⟩
+  refine ⟨Limits.pullback j r₀', pullback.snd j r₀' ≫ p₀, F.map (pullback.fst j r₀'), ?_, ?_⟩
   · rw [F.map_comp]
     exact hupper.paste_vert hpb₀
   · rw [Functor.map_comp]
@@ -546,19 +548,19 @@ theorem exists_isPullback_etale_of_affine_chart
     (hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS fi.hom)
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) fi.hom hrep)
-    (hR : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
+    (hR : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable fi)
     {P : FppfSheaf B S hS} (h : P ⟶ X) {W : BigFppfOver B S hS}
-    {ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ P}
-    {σ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Xi}
+    {ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ P}
+    {σ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Xi}
     (hsq : IsPullback ι σ h fi) {C : BigFppfOver B S hS} (j : C ⟶ W)
     (hj : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
     (T : BigFppfOver B S hS)
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P) :
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ P) :
     ∃ (Vb : BigFppfOver B S hS) (p : Vb ⟶ T)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj C),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) x ∧
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj C),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι) x ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) :=
   exists_isPullback_etale_of_openImmersion_comp B S hS j hj
     (fun T' x' => exists_isPullback_etale_of_covering_member B S hS fi hrep het hR h hsq T' x')
@@ -570,40 +572,40 @@ by the atlas has a point over the image of `t` in `U ⨯ V`. -/
 theorem exists_covering_member_point_of_isFormalAlgebraicSpace
     {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS X)
     (U V : BigFppfOver B S hS)
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
     (T : BigFppfOver B S hS)
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β)
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β)
     (b : T ⟶ U ⨯ V)
-    (hb₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
+    (hb₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
       x ≫ pullback.fst α β)
-    (hb₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
+    (hb₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
       x ≫ pullback.snd α β)
     (t : (BigFppfOver.toScheme B S hS).obj T) :
     ∃ (W : BigFppfOver B S hS) (q : W ⟶ U ⨯ V)
-      (ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ pullback α β)
+      (ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Limits.pullback α β)
       (w : (BigFppfOver.toScheme B S hS).obj W),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.fst) =
         ι ≫ pullback.fst α β ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (q ≫ Limits.prod.snd) =
         ι ≫ pullback.snd α β ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) ∧
       AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map q) ∧
       (BigFppfOver.toScheme B S hS).map q w = (BigFppfOver.toScheme B S hS).map b t ∧
       (∀ (T' : BigFppfOver B S hS)
-        (x' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T' ⟶ pullback α β),
+        (x' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T' ⟶ Limits.pullback α β),
         ∃ (Vb : BigFppfOver B S hS) (p : Vb ⟶ T')
-          (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
-            (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W),
-          IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) ι x' ∧
+          (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
+            (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W),
+          IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) ι x' ∧
           AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p)) := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
-  let ρ := MorphismProperty.monoPullbackToProd F α β
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let ρ := CategoryTheory.MorphismProperty.monoPullbackToProd F α β
   have hb : F.map b = x ≫ ρ :=
-    MorphismProperty.map_eq_comp_monoPullbackToProd F α β x b hb₁ hb₂
+    CategoryTheory.MorphismProperty.map_eq_comp_monoPullbackToProd F α β x b hb₁ hb₂
   obtain ⟨-, I, Xi, f, hXiaff, hfi, hcover⟩ := id hX
   obtain ⟨i, T', b', m, t', hm, hy⟩ :=
     exists_factorization_through_point_sheafifiedYoneda B S hS Xi f hcover T
@@ -613,7 +615,7 @@ theorem exists_covering_member_point_of_isFormalAlgebraicSpace
   obtain ⟨W, q, ι, σ, hsq, hq₁, hq₂, hlft, hlqf⟩ :=
     exists_isPullback_locallyQuasiFinite_of_atlas B S hS (f i) (hXiaff i) hrep het hRi U V α β
   have hqρ : F.map q = ι ≫ ρ :=
-    MorphismProperty.map_eq_comp_monoPullbackToProd F α β ι q hq₁ hq₂
+    CategoryTheory.MorphismProperty.map_eq_comp_monoPullbackToProd F α β ι q hq₁ hq₂
   have hcomm : (F.map b' ≫ x) ≫ (pullback.fst α β ≫ α) = m ≫ f i := by
     rw [Category.assoc]
     exact hm.symm
@@ -631,7 +633,7 @@ theorem exists_covering_member_point_of_isFormalAlgebraicSpace
   have h₁ : (BigFppfOver.toScheme B S hS).map (k ≫ q) t' =
       (BigFppfOver.toScheme B S hS).map (b' ≫ b) t' := by rw [hkq]
   rw [Functor.map_comp, Functor.map_comp] at h₁
-  rw [← Scheme.Hom.comp_apply, h₁, Scheme.Hom.comp_apply, hy]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h₁, AlgebraicGeometry.Scheme.Hom.comp_apply, hy]
 
 
 /-! ### The chart data and its coproduct -/
@@ -641,21 +643,21 @@ the site with a morphism to `U ⨯ V` and a point of the fibre product, compatib
 projections, locally of finite type and locally quasi-finite over `U ⨯ V`, of size at most
 that of `U ⨯ V`, and whose base changes along points of the site are étale. -/
 structure FibreProductChart {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) where
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) where
   /-- The underlying object of the site. -/
   obj : BigFppfOver B S hS
   /-- Its morphism to the product of the two test objects. -/
   toProd : obj ⟶ U ⨯ V
   /-- Its point of the fibre product. -/
-  point : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj ⟶ pullback α β
+  point : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj ⟶ Limits.pullback α β
   /-- The chart is affine. -/
-  isAffine : IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
+  isAffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
   /-- The first component of `toProd` is the first projection of the point. -/
-  fst_eq : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  fst_eq : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
     (toProd ≫ Limits.prod.fst) = point ≫ pullback.fst α β
   /-- The second component of `toProd` is the second projection of the point. -/
-  snd_eq : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  snd_eq : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
     (toProd ≫ Limits.prod.snd) = point ≫ pullback.snd α β
   /-- `toProd` is locally of finite type. -/
   locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType
@@ -664,15 +666,15 @@ structure FibreProductChart {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
   locallyQuasiFinite : AlgebraicGeometry.LocallyQuasiFinite
     ((BigFppfOver.toScheme B S hS).map toProd)
   /-- The chart is no larger than `U ⨯ V`. -/
-  size_le : ((BigFppfOver.toScheme B S hS).obj obj).size ≤
-    ((BigFppfOver.toScheme B S hS).obj (U ⨯ V)).size
+  size_le : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj obj)) ≤
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U ⨯ V)))
   /-- Every base change of the point along a point of the site is étale. -/
   etale_baseChange : ∀ (T : BigFppfOver B S hS)
-      (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β),
+      (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β),
       ∃ (Vb : BigFppfOver B S hS) (p : Vb ⟶ T)
-        (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj),
-        IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) point x ∧
+        (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Vb ⟶
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj),
+        IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) point x ∧
         AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p)
 
 /-- There is a chart of the fibre product through every point of `U ⨯ V` that carries a point
@@ -680,14 +682,14 @@ of the fibre product. -/
 theorem exists_fibreProductChart
     {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS X)
     {U V : BigFppfOver B S hS}
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
     (T : BigFppfOver B S hS)
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β)
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β)
     (b : T ⟶ U ⨯ V)
-    (hb₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
+    (hb₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
       x ≫ pullback.fst α β)
-    (hb₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
+    (hb₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
       x ≫ pullback.snd α β)
     (t : (BigFppfOver.toScheme B S hS).obj T) :
     ∃ ch : FibreProductChart B S hS α β,
@@ -697,7 +699,7 @@ theorem exists_fibreProductChart
     exists_covering_member_point_of_isFormalAlgebraicSpace B S hS hX U V α β T x b hb₁ hb₂ t
   obtain ⟨C, c, j, hCaff, hjoi, hjq, hmem, hsize, hclft, hclqf, hc₁, hc₂⟩ :=
     exists_affine_chart_of_covering_member B S hS W q ι hq₁ hq₂ hlft hlqf w
-  refine ⟨⟨C, c, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι, hCaff, hc₁,
+  refine ⟨⟨C, c, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ ι, hCaff, hc₁,
     hc₂, hclft, hclqf, hsize, ?_⟩, ?_⟩
   · exact exists_isPullback_etale_of_openImmersion_comp B S hS j hjoi hetι
   · rw [← hqw]
@@ -707,13 +709,13 @@ theorem exists_fibreProductChart
 object of the site. -/
 theorem contains_sigma_fibreProductChart
     {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {K : Type u} (e : K → (BigFppfOver.toScheme B S hS).obj (U ⨯ V))
     (he : Function.Injective e) (ch : K → FibreProductChart B S hS α β) :
     B.Contains (∐ fun k => (BigFppfOver.toScheme B S hS).obj (ch k).obj) := by
   refine lt_of_le_of_lt (schemeSize_coproduct_le _
-    (2 ^ ((BigFppfOver.toScheme B S hS).obj (U ⨯ V)).size)
+    (2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U ⨯ V))))
     ((Scheme.aleph0_le_size _).trans (Cardinal.cantor _).le)
     ((Cardinal.mk_le_of_injective he).trans (Scheme.mk_le_two_pow_size _))
     (fun k => ((ch k).size_le).trans (Cardinal.cantor _).le)) ?_
@@ -728,11 +730,11 @@ theorem sheaf_hom_ext_of_openCover {Y : FppfSheaf B S hS} {W : BigFppfOver B S h
     (hk : ∀ k, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (kk k)))
     (hcov : ∀ z : (BigFppfOver.toScheme B S hS).obj W,
       ∃ k, z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (kk k)))
-    {g g' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Y}
-    (h : ∀ k, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ g =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ g') :
+    {g g' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Y}
+    (h : ∀ k, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ g =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ g') :
     g = g' := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let e := sheafifiedYonedaCompForgetIso' B S hS
   apply Sheaf.hom_ext
   have hcancel : ∀ p q : (F.obj W).obj ⟶ Y.obj,
@@ -758,37 +760,37 @@ one point `Q` of the fibre product and one morphism `w'` to `U ⨯ V` restrictin
 points and the chart morphisms. -/
 theorem exists_glued_atlas_of_fibreProductCharts
     {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {K : Type u} (e₀ : K → (BigFppfOver.toScheme B S hS).obj (U ⨯ V))
     (he₀ : Function.Injective e₀) (ch : K → FibreProductChart B S hS α β) :
     ∃ (W' : BigFppfOver B S hS) (kk : ∀ k, (ch k).obj ⟶ W')
-      (Q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ pullback α β)
+      (Q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ Limits.pullback α β)
       (w' : W' ⟶ U ⨯ V),
-      (∀ k, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ Q =
+      (∀ k, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ Q =
         (ch k).point) ∧
       (∀ k, kk k ≫ w' = (ch k).toProd) ∧
       (∀ k, AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (kk k))) ∧
       (∀ z : (BigFppfOver.toScheme B S hS).obj W',
         ∃ k, z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (kk k))) ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
         Q ≫ pullback.fst α β ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
         Q ≫ pullback.snd α β := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let e := sheafifiedYonedaCompForgetIso' B S hS
   let : (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).Full :=
     (ULiftYoneda.fullyFaithful _).full
   let : (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).Faithful :=
     (ULiftYoneda.fullyFaithful _).faithful
   obtain ⟨W', kk, qP, hqP, hkOI, hkcov, hkdisj⟩ :=
-    Space.exists_map_from_coproduct B S hS (pullback α β) (fun k => (ch k).obj)
+    Space.exists_map_from_coproduct B S hS (Limits.pullback α β) (fun k => (ch k).obj)
       (fun k => (e.app (ch k).obj).inv ≫ ((ch k).point).hom)
       (contains_sigma_fibreProductChart B S hS e₀ he₀ ch)
-  let Q : F.obj W' ⟶ pullback α β := ⟨(e.app W').hom ≫ qP⟩
+  let Q : F.obj W' ⟶ Limits.pullback α β := ⟨(e.app W').hom ≫ qP⟩
   have hQ : ∀ k, F.map (kk k) ≫ Q = (ch k).point := by
     intro k
     apply Sheaf.hom_ext
@@ -821,50 +823,50 @@ theorem exists_glued_atlas_of_fibreProductCharts
 /-- A point of the fibre product `h_U^# ×_X h_V^#` over a site object `T` is recorded by a
 morphism of the site `T ⟶ U ⨯ V`. -/
 theorem exists_toProd_of_point {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
     (T : BigFppfOver B S hS)
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β) :
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β) :
     ∃ b : T ⟶ U ⨯ V,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
         x ≫ pullback.fst α β ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
         x ≫ pullback.snd α β := by
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
-  let ρ := MorphismProperty.monoPullbackToProd F α β
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let ρ := CategoryTheory.MorphismProperty.monoPullbackToProd F α β
   refine ⟨F.preimage (x ≫ ρ), ?_, ?_⟩
   · rw [F.map_comp, F.map_preimage, Category.assoc,
-      MorphismProperty.monoPullbackToProd_comp_map_fst]
+      CategoryTheory.MorphismProperty.monoPullbackToProd_comp_map_fst]
   · rw [F.map_comp, F.map_preimage, Category.assoc,
-      MorphismProperty.monoPullbackToProd_comp_map_snd]
+      CategoryTheory.MorphismProperty.monoPullbackToProd_comp_map_snd]
 
 /-- The fibre product of the glued point `Q` with a point `x` of the fibre product is the
 fibre product over `U ⨯ V` of the two morphisms of the site recording them. -/
 theorem isPullback_glued_baseChange {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {W' : BigFppfOver B S hS}
-    {Q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ pullback α β}
+    {Q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ Limits.pullback α β}
     (w' : W' ⟶ U ⨯ V)
-    (hw₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
+    (hw₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
       Q ≫ pullback.fst α β)
-    (hw₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
+    (hw₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
       Q ≫ pullback.snd α β)
     {T : BigFppfOver B S hS}
-    {x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β}
+    {x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β}
     (b : T ⟶ U ⨯ V)
-    (hb₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
+    (hb₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
       x ≫ pullback.fst α β)
-    (hb₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
+    (hb₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
       x ≫ pullback.snd α β) :
-    IsPullback ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.snd w' b)) Q x := by
+    IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.snd w' b)) Q x := by
   let J := BigFppfOver.topology B S hS
-  exact MorphismProperty.isPullback_map_pullback_of_mono (Sheaf.sheafifiedYoneda J)
-    (MorphismProperty.monoPullbackToProd (Sheaf.sheafifiedYoneda J) α β) Q x w' b
-    (MorphismProperty.map_eq_comp_monoPullbackToProd _ α β Q w' hw₁ hw₂)
-    (MorphismProperty.map_eq_comp_monoPullbackToProd _ α β x b hb₁ hb₂)
+  exact CategoryTheory.MorphismProperty.isPullback_map_pullback_of_mono (CategoryTheory.Sheaf.sheafifiedYoneda J)
+    (CategoryTheory.MorphismProperty.monoPullbackToProd (CategoryTheory.Sheaf.sheafifiedYoneda J) α β) Q x w' b
+    (CategoryTheory.MorphismProperty.map_eq_comp_monoPullbackToProd _ α β Q w' hw₁ hw₂)
+    (CategoryTheory.MorphismProperty.map_eq_comp_monoPullbackToProd _ α β x b hb₁ hb₂)
 
 /-! ### Surjectivity and étaleness of the glued atlas -/
 
@@ -881,34 +883,34 @@ theorem surjective_toScheme_pullback_snd_of_mem_range {A T Z : BigFppfOver B S h
 /-- The base change of the glued point along a point of the fibre product is étale. -/
 theorem etale_toScheme_pullback_snd_of_glued_atlas
     {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {K : Type u} (ch : K → FibreProductChart B S hS α β)
     {W' : BigFppfOver B S hS} (kk : ∀ k, (ch k).obj ⟶ W')
-    {Q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ pullback α β}
+    {Q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ Limits.pullback α β}
     (w' : W' ⟶ U ⨯ V)
-    (hQ : ∀ k, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ Q =
+    (hQ : ∀ k, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ Q =
       (ch k).point)
     (hkOI : ∀ k, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (kk k)))
     (hkcov : ∀ z : (BigFppfOver.toScheme B S hS).obj W',
       ∃ k, z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (kk k)))
     {T : BigFppfOver B S hS}
-    {x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β}
+    {x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β}
     (b : T ⟶ U ⨯ V)
     (hbig : IsPullback
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.snd w' b)) Q x) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.snd w' b)) Q x) :
     AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.snd w' b)) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
-  let pf : pullback w' b ⟶ W' := pullback.fst w' b
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let pf : Limits.pullback w' b ⟶ W' := pullback.fst w' b
   have hjOI : ∀ k, AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (pullback.snd (kk k) pf)) := fun k =>
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @AlgebraicGeometry.IsOpenImmersion.{u})
       ((IsPullback.of_hasPullback (kk k) pf).map (BigFppfOver.toScheme B S hS)) (hkOI k)
-  have hjcov : ∀ z : (BigFppfOver.toScheme B S hS).obj (pullback w' b),
+  have hjcov : ∀ z : (BigFppfOver.toScheme B S hS).obj (Limits.pullback w' b),
       ∃ k, z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (pullback.snd (kk k) pf)) := by
     intro z
     obtain ⟨k, hk⟩ := hkcov ((BigFppfOver.toScheme B S hS).map pf z)
@@ -927,7 +929,7 @@ theorem etale_toScheme_pullback_snd_of_glued_atlas
     have hε : ε.hom ≫ F.map p₀ =
         F.map (pullback.snd (kk k) pf ≫ pullback.snd w' b) :=
       hpaste.isoIsPullback_hom_snd _ _ hpb₀
-    let εs : pullback (kk k) pf ⟶ Vb := F.preimage ε.hom
+    let εs : Limits.pullback (kk k) pf ⟶ Vb := F.preimage ε.hom
     have hεs : F.map εs = ε.hom := F.map_preimage _
     have _ : IsIso (F.map εs) := by
       rw [hεs]
@@ -940,16 +942,16 @@ theorem etale_toScheme_pullback_snd_of_glued_atlas
     have _ : IsIso ((BigFppfOver.toScheme B S hS).map εs) := inferInstance
     have _ := het₀
     infer_instance
-  have _ : IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u})
-  let DW : ((BigFppfOver.toScheme B S hS).obj (pullback w' b)).OpenCover :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u})
+  let DW : ((BigFppfOver.toScheme B S hS).obj (Limits.pullback w' b)).OpenCover :=
     { I₀ := K
-      X := fun k => (BigFppfOver.toScheme B S hS).obj (pullback (kk k) pf)
+      X := fun k => (BigFppfOver.toScheme B S hS).obj (Limits.pullback (kk k) pf)
       f := fun k => (BigFppfOver.toScheme B S hS).map (pullback.snd (kk k) pf)
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         exact ⟨hjcov, hjOI⟩ }
-  refine IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.Etale.{u}) DW (fun k => ?_)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.Etale.{u}) DW (fun k => ?_)
   rw [show DW.f k = (BigFppfOver.toScheme B S hS).map (pullback.snd (kk k) pf) from rfl,
     ← Functor.map_comp]
   exact hetale k
@@ -957,8 +959,8 @@ theorem etale_toScheme_pullback_snd_of_glued_atlas
 /-- The glued morphism to `U ⨯ V` is locally of finite type and locally quasi-finite. -/
 theorem locallyQuasiFinite_toScheme_map_glued
     {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {K : Type u} (ch : K → FibreProductChart B S hS α β)
     {W' : BigFppfOver B S hS} (kk : ∀ k, (ch k).obj ⟶ W') (w' : W' ⟶ U ⨯ V)
     (hw' : ∀ k, kk k ≫ w' = (ch k).toProd)
@@ -972,21 +974,21 @@ theorem locallyQuasiFinite_toScheme_map_glued
       X := fun k => (BigFppfOver.toScheme B S hS).obj (ch k).obj
       f := fun k => (BigFppfOver.toScheme B S hS).map (kk k)
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         exact ⟨hkcov, hkOI⟩ }
-  have : IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
       (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
-  have : IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
       (P := @AlgebraicGeometry.LocallyQuasiFinite.{u})
   constructor
-  · refine IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
+  · refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
       DW (fun k => ?_)
     rw [show DW.f k = (BigFppfOver.toScheme B S hS).map (kk k) from rfl, ← Functor.map_comp,
       hw' k]
     exact (ch k).locallyOfFiniteType
-  · refine IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.LocallyQuasiFinite.{u})
+  · refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.LocallyQuasiFinite.{u})
       DW (fun k => ?_)
     rw [show DW.f k = (BigFppfOver.toScheme B S hS).map (kk k) from rfl, ← Functor.map_comp,
       hw' k]
@@ -995,37 +997,37 @@ theorem locallyQuasiFinite_toScheme_map_glued
 /-- The glued point is surjective and étale relative to the sheafified Yoneda embedding. -/
 theorem relative_surjective_etale_of_glued
     {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {K : Type u} (ch : K → FibreProductChart B S hS α β)
     {W' : BigFppfOver B S hS} (kk : ∀ k, (ch k).obj ⟶ W')
-    {Q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ pullback α β}
+    {Q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ Limits.pullback α β}
     (w' : W' ⟶ U ⨯ V)
-    (hQ : ∀ k, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ Q =
+    (hQ : ∀ k, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (kk k) ≫ Q =
       (ch k).point)
-    (hw₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
+    (hw₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
       Q ≫ pullback.fst α β)
-    (hw₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
+    (hw₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
       Q ≫ pullback.snd α β)
     (hkOI : ∀ k, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (kk k)))
     (hkcov : ∀ z : (BigFppfOver.toScheme B S hS).obj W',
       ∃ k, z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (kk k)))
     (hhit : ∀ (T : BigFppfOver B S hS)
-      (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β)
+      (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β)
       (b : T ⟶ U ⨯ V),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
         x ≫ pullback.fst α β →
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
         x ≫ pullback.snd α β →
       ∀ t : (BigFppfOver.toScheme B S hS).obj T,
         (BigFppfOver.toScheme B S hS).map b t ∈
           Set.range ((BigFppfOver.toScheme B S hS).map w')) :
     (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q ∧
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q ∧
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q := by
   have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
@@ -1035,15 +1037,15 @@ theorem relative_surjective_etale_of_glued
   constructor
   · refine MorphismProperty.relative.of_exists fun T x => ?_
     obtain ⟨b, hb₁, hb₂⟩ := exists_toProd_of_point B S hS α β T x
-    exact ⟨pullback w' b,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b),
+    exact ⟨Limits.pullback w' b,
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b),
       pullback.snd w' b,
       isPullback_glued_baseChange B S hS w' hw₁ hw₂ b hb₁ hb₂,
       surjective_toScheme_pullback_snd_of_mem_range B S hS w' b (hhit T x b hb₁ hb₂)⟩
   · refine MorphismProperty.relative.of_exists fun T x => ?_
     obtain ⟨b, hb₁, hb₂⟩ := exists_toProd_of_point B S hS α β T x
-    exact ⟨pullback w' b,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b),
+    exact ⟨Limits.pullback w' b,
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (pullback.fst w' b),
       pullback.snd w' b,
       isPullback_glued_baseChange B S hS w' hw₁ hw₂ b hb₁ hb₂,
       etale_toScheme_pullback_snd_of_glued_atlas B S hS ch kk w' hQ hkOI hkcov b
@@ -1054,14 +1056,14 @@ theorem relative_surjective_etale_of_glued
 /-- The fibre product of two scheme-valued points of an fppf sheaf has pointwise `u`-small
 sections. -/
 theorem small_pullback_of_points {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) :
-    FunctorToTypes.Small.{u} (pullback α β).obj := by
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) :
+    FunctorToTypes.Small.{u} (Limits.pullback α β).obj := by
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
-  let ρ := MorphismProperty.monoPullbackToProd F α β
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let ρ := CategoryTheory.MorphismProperty.monoPullbackToProd F α β
   let e := sheafifiedYonedaCompForgetIso' B S hS
-  have _ : Mono ρ := MorphismProperty.mono_monoPullbackToProd F α β
+  have _ : Mono ρ := CategoryTheory.MorphismProperty.mono_monoPullbackToProd F α β
   have hmono : Mono ρ.hom :=
     (sheafToPresheaf J (Type (u + 1))).map_mono ρ
   intro T
@@ -1078,28 +1080,28 @@ space over `W'` which is surjective and étale, and a morphism `w' : W' ⟶ U �
 locally quasi-finite monomorphism to `U ⨯ V`. -/
 theorem exists_representing_object_of_glued
     {X : FppfSheaf B S hS} {U V : BigFppfOver B S hS}
-    {α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
-    {β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X}
+    {β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {W' : BigFppfOver B S hS}
-    {Q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ pullback α β}
+    {Q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W' ⟶ Limits.pullback α β}
     (w' : W' ⟶ U ⨯ V)
-    (hw₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
+    (hw₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.fst) =
       Q ≫ pullback.fst α β)
-    (hw₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
+    (hw₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (w' ≫ Limits.prod.snd) =
       Q ≫ pullback.snd α β)
     (hsurjQ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q)
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q)
     (hetaleQ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q)
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Q)
     (hlftw : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w')) :
     ∃ (W : BigFppfOver B S hS)
-      (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ pullback α β)
+      (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ Limits.pullback α β)
       (f : W ⟶ U ⨯ V),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
         i.hom ≫ pullback.fst α β ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
         i.hom ≫ pullback.snd α β ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) ∧
       AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map f) ∧
@@ -1118,9 +1120,9 @@ theorem exists_representing_object_of_glued
       change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 Z))
       rw [CategoryTheory.Functor.map_id]
       infer_instance⟩
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let e := sheafifiedYonedaCompForgetIso' B S hS
-  let ρ := MorphismProperty.monoPullbackToProd F α β
+  let ρ := CategoryTheory.MorphismProperty.monoPullbackToProd F α β
   let H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
     uliftFunctor.{u + 1, u}
   obtain ⟨P₀, hP₀, ⟨eP⟩⟩ := exists_comp_uliftFunctor_iso_of_small B S hS
@@ -1157,7 +1159,7 @@ theorem exists_representing_object_of_glued
       (MorphismProperty.RespectsIso.postcomp _ (e.app (U ⨯ V)).hom _ h1)
   have hmono : Mono m := H.mono_of_mono_map hmonoH
   have hQρ : Q ≫ ρ = F.map w' :=
-    (MorphismProperty.map_eq_comp_monoPullbackToProd F α β Q w' hw₁ hw₂).symm
+    (CategoryTheory.MorphismProperty.map_eq_comp_monoPullbackToProd F α β Q w' hw₁ hw₂).symm
   have ham : a ≫ m = yoneda.map w' := by
     apply H.map_injective
     rw [H.map_comp, ha, hm, show H.map (yoneda.map w') = (uliftYoneda.{u + 1}).map w' from rfl]
@@ -1175,7 +1177,7 @@ theorem exists_representing_object_of_glued
   have hlftm : Space.IsLocallyOfFiniteType B S hS m :=
     Space.holdsOnEveryEtaleChart_of_surjectiveChart B S hS _
       isEtaleLocalOnSourceAndTarget_locallyOfFiniteType
-      ⟨W', U ⨯ V, a, 𝟙 _, w', hetale, MorphismProperty.presheaf_id _ _, hsurj,
+      ⟨W', U ⨯ V, a, 𝟙 _, w', hetale, CategoryTheory.MorphismProperty.presheaf_id _ _, hsurj,
         by rw [Category.comp_id, ham], hlftw⟩
   have hlqfm : Space.IsLocallyQuasiFinite B S hS m :=
     Space.isLocallyQuasiFinite_of_mono B S hS hP₀alg (isAlgebraicSpace_yoneda B S hS (U ⨯ V))
@@ -1184,8 +1186,8 @@ theorem exists_representing_object_of_glued
     (yoneda.obj (U ⨯ V)) hP₀alg (isAlgebraicSpace_yoneda B S hS (U ⨯ V)) m inferInstance
     hlqfm (Space.isSeparated_of_mono m hmono)
   let iso : yoneda.obj W ≅ P₀ := r₀.toIso
-  let ipre : (F.obj W).obj ≅ (pullback α β).obj := e.app W ≪≫ H.mapIso iso ≪≫ eP
-  let i : F.obj W ≅ pullback α β :=
+  let ipre : (F.obj W).obj ≅ (Limits.pullback α β).obj := e.app W ≪≫ H.mapIso iso ≪≫ eP
+  let i : F.obj W ≅ Limits.pullback α β :=
     { hom := ⟨ipre.hom⟩
       inv := ⟨ipre.inv⟩
       hom_inv_id := Sheaf.hom_ext ipre.hom_inv_id
@@ -1193,7 +1195,7 @@ theorem exists_representing_object_of_glued
   have hi : i.hom.hom = (e.app W).hom ≫ H.map iso.hom ≫ eP.hom := rfl
   obtain ⟨f, hf₁, hf₂⟩ := exists_toProd_of_point B S hS α β W i.hom
   have hfρ : F.map f = i.hom ≫ ρ :=
-    MorphismProperty.map_eq_comp_monoPullbackToProd F α β i.hom f hf₁ hf₂
+    CategoryTheory.MorphismProperty.map_eq_comp_monoPullbackToProd F α β i.hom f hf₁ hf₂
   have hyf : yoneda.map f = iso.hom ≫ m := by
     apply H.map_injective
     have hnat : (F.map f).hom ≫ (e.app (U ⨯ V)).hom =
@@ -1212,12 +1214,12 @@ theorem exists_representing_object_of_glued
     rw [H.map_comp, hm]
     exact key.symm
   have hchart := hlqfm W (U ⨯ V) iso.hom (𝟙 _) f
-    (MorphismProperty.presheaf_of_isIso _ iso.hom) (MorphismProperty.presheaf_id _ _)
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ iso.hom) (CategoryTheory.MorphismProperty.presheaf_id _ _)
     (by rw [Category.comp_id, hyf])
   have hmonoF : Mono (F.map f) := by
     rw [hfρ]
     have h1 : (MorphismProperty.monomorphisms (FppfSheaf B S hS)) ρ :=
-      MorphismProperty.mono_monoPullbackToProd F α β
+      CategoryTheory.MorphismProperty.mono_monoPullbackToProd F α β
     have : IsIso i.hom := i.isIso_hom
     exact MorphismProperty.RespectsIso.precomp _ i.hom _ h1
   have : Mono f := F.mono_of_mono_map hmonoF
@@ -1231,14 +1233,14 @@ product of the two sources. -/
 theorem exists_fibreProduct_representing_object
     {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS X)
     (U V : BigFppfOver B S hS)
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) :
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) :
     ∃ (W : BigFppfOver B S hS)
-      (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ pullback α β)
+      (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ Limits.pullback α β)
       (f : W ⟶ U ⨯ V),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
         i.hom ≫ pullback.fst α β ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
         i.hom ≫ pullback.snd α β ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) ∧
       AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map f) ∧
@@ -1255,11 +1257,11 @@ theorem exists_fibreProduct_representing_object
     exists_glued_atlas_of_fibreProductCharts B S hS (fun k => k.val)
       Subtype.val_injective ch
   have hhit : ∀ (T : BigFppfOver B S hS)
-      (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ pullback α β)
+      (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Limits.pullback α β)
       (b : T ⟶ U ⨯ V),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.fst) =
         x ≫ pullback.fst α β →
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (b ≫ Limits.prod.snd) =
         x ≫ pullback.snd α β →
       ∀ t : (BigFppfOver.toScheme B S hS).obj T,
         (BigFppfOver.toScheme B S hS).map b t ∈
@@ -1271,7 +1273,7 @@ theorem exists_fibreProduct_representing_object
           Set.range ((BigFppfOver.toScheme B S hS).map c'.toProd) := ⟨c, hcmem⟩
     obtain ⟨s, hs⟩ := hchmem ⟨_, hk⟩
     refine ⟨(BigFppfOver.toScheme B S hS).map (kk ⟨_, hk⟩) s, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hw' ⟨_, hk⟩, hs]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hw' ⟨_, hk⟩, hs]
   obtain ⟨hlftw, hlqfw⟩ :=
     locallyQuasiFinite_toScheme_map_glued B S hS ch kk w' hw' hkOI hkcov
   obtain ⟨hsurjQ, hetaleQ⟩ :=
@@ -1281,3 +1283,4 @@ theorem exists_fibreProduct_representing_object
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

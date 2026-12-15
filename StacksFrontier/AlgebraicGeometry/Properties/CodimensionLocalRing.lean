@@ -51,6 +51,7 @@ not an argument of the codimension, so the statement quantifies over `ξ` with t
 * [Stacks Project, Tag 02IZ](https://stacks.math.columbia.edu/tag/02IZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -58,25 +59,26 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02IZ**.
 Let `X` be a scheme, let `Y ⊆ X` be an irreducible closed subset and let `ξ` be the generic
 point of `Y`. Then the codimension of `Y` in `X`, in the sense of Stacks 02I3, is the Krull
 dimension of the local ring `𝒪_{X, ξ}`. -/
 @[stacks 02IZ, ega "IV 21.6.2" "partial", ega "IV 5.1.2", ega "IV 5.1.3" "special case"]
-theorem codimension_eq_ringKrullDim_stalk {X : Scheme.{u}} (Y : IrreducibleCloseds X) (ξ : X)
+theorem codimension_eq_ringKrullDim_stalk {X : AlgebraicGeometry.Scheme.{u}} (Y : IrreducibleCloseds X) (ξ : X)
     (hξ : IsGenericPoint ξ (Y : Set X)) :
     (codimension Y : WithBot ℕ∞) = ringKrullDim (X.presheaf.stalk ξ) := by
   have hY : (irreducibleSetEquivPoints.symm ξ : IrreducibleCloseds X) = Y :=
     IrreducibleCloseds.ext hξ
-  rw [ringKrullDim_stalk_eq_coheight, codimension_eq_coheight, ← hY,
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, codimension_eq_coheight, ← hY,
     Order.coheight_orderIso]
 
 /-- Stacks 02IZ with the generic point produced by sobriety of the underlying space of a scheme:
 the codimension of an irreducible closed subset `Y ⊆ X` is the Krull dimension of the local ring
 of `X` at the generic point of `Y`. -/
 @[ega "IV 21.6.2" "partial", ega "IV 5.1.2", ega "IV 5.1.3" "special case"]
-theorem codimension_eq_ringKrullDim_stalk_genericPoint {X : Scheme.{u}}
+theorem codimension_eq_ringKrullDim_stalk_genericPoint {X : AlgebraicGeometry.Scheme.{u}}
     (Y : IrreducibleCloseds X) :
     (codimension Y : WithBot ℕ∞) =
       ringKrullDim (X.presheaf.stalk Y.isIrreducible.genericPoint) :=
@@ -86,3 +88,4 @@ theorem codimension_eq_ringKrullDim_stalk_genericPoint {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,6 +56,7 @@ it induces, whose unit is invertible.
 * [Stacks Project, Tag 0A0C](https://stacks.math.columbia.edu/tag/0A0C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -63,6 +64,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 section GlobalSections
 
@@ -176,9 +178,9 @@ lemma isConnected_preimage_of_surjective_isClosedMap
     {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     (f : α → β) (hf : Continuous f) (hsurj : Function.Surjective f)
     (hclosed : IsClosedMap f)
-    (hfib : ∀ y, IsConnected (f ⁻¹' ({y} : Set β)))
-    {T : Set β} (hT : IsClosed T) (hconn : IsConnected T) :
-    IsConnected (f ⁻¹' T) := by
+    (hfib : ∀ y, _root_.IsConnected (f ⁻¹' ({y} : Set β)))
+    {T : Set β} (hT : IsClosed T) (hconn : _root_.IsConnected T) :
+    _root_.IsConnected (f ⁻¹' T) := by
   refine Topology.IsCoinducing.isConnected_preimage_of_isClosed hfib ?_ hT hconn
   refine Topology.isCoinducing_iff_isClosed.mpr fun s => ⟨fun hs => ?_, fun hs => hs.preimage hf⟩
   simpa only [Set.image_preimage_eq s hsurj] using hclosed _ hs
@@ -186,3 +188,4 @@ lemma isConnected_preimage_of_surjective_isClosedMap
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

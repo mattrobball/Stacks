@@ -86,8 +86,9 @@ applied to the reduction, with no further input.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.Scheme.IdealSheafData (vanishingIdeal isReduced_subscheme_vanishingIdeal)
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData (vanishingIdeal)
+open _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData (isReduced_subscheme_vanishingIdeal)
 
 universe u
 

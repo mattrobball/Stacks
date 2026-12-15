@@ -27,9 +27,10 @@ morphism of topoi is the one induced by `j`, and consequently `j_*F(X/V) = F(X �
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksRelocalization
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -41,8 +42,8 @@ defines a morphism of sites `C/U → C/V`: it is continuous, and the induced pul
 sets is exact. -/
 @[stacks 09W9, sga "4 IV 5.5" "loc(f) (5.5.2)"]
 theorem isMorphismOfSites_overPullback :
-    (Over.pullback f).IsMorphismOfSites (J.over V) (J.over U) :=
-  Functor.isMorphismOfSites_of_representablyFlat (Over.pullback f) (J.over V) (J.over U)
+    (CategoryTheory.Functor.IsMorphismOfSites (Over.pullback f) (J.over V) (J.over U)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat (Over.pullback f) (J.over V) (J.over U)
 
 /-- The pushforward `j_*` of the morphism of topoi attached to the continuous and cocontinuous
 functor `j = Over.map f` agrees with the pushforward `v^s` of the morphism of sites given by
@@ -51,7 +52,7 @@ functor `j = Over.map f` agrees with the pushforward `v^s` of the morphism of si
 noncomputable def sheafPushforwardOverMapIso :
     (Over.map f).sheafPushforwardCocontinuous (Type u) (J.over U) (J.over V) ≅
       (Over.pullback f).sheafPushforwardContinuous (Type u) (J.over V) (J.over U) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type u)
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type u))
 
 /-- The pullback `v_s = f⁻¹` of the morphism of sites given by `v = Over.pullback f` is the
 restriction functor `j⁻¹` along `j = Over.map f`. -/
@@ -59,7 +60,7 @@ restriction functor `j⁻¹` along `j = Over.map f`. -/
 noncomputable def sheafPullbackOverPullbackIso :
     (Over.pullback f).sheafPullback (Type u) (J.over V) (J.over U) ≅
       (Over.map f).sheafPushforwardContinuous (Type u) (J.over U) (J.over V) :=
-  (Over.mapPullbackAdj f).sheafPullbackIso (Type u)
+  (CategoryTheory.Adjunction.sheafPullbackIso (adj := (Over.mapPullbackAdj f)) (Type u))
 
 /-- For a sheaf `F` on `C/U` the sections of `j_*F` over an object `X/V` of `C/V` are the sections
 of `F` over `X ×_V U / U`. -/
@@ -72,3 +73,4 @@ noncomputable def sheafPushforwardObjEquiv (F : Sheaf (J.over U) (Type u)) (X : 
     ((sheafPushforwardOverMapIso J f).app F)).app (op X)).toEquiv
 
 end StacksRelocalization
+end Stacks

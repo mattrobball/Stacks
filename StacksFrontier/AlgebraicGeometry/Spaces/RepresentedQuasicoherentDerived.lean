@@ -53,6 +53,7 @@ universe `u`, and leaves the universe constraint unsolvable.
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -61,16 +62,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- A complex on the small étale site of the scheme underlying `T` has quasi-coherent cohomology
 exactly when the complex it becomes on the small étale site of `yoneda.obj T` has. -/
@@ -109,7 +111,7 @@ def representedQuasicoherentDerivedEquivalence :
     AlgebraicGeometry.QuasicoherentDerivedCategory ((BigFppfOver.toScheme B S hS).obj T) ≌
       QuasicoherentDerivedCategory.{u, u} B S hS (yoneda.obj T)
         (isAlgebraicSpace_yoneda B S hS T) :=
-  (_root_.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalenceQcoh
+  (SmallEtale.derivedAssociatedModuleEquivalenceQcoh
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property).trans
     (representedSmallEtaleDerivedQcohEquivalence B S hS T)
 
@@ -120,10 +122,10 @@ def representedQuasicoherentDerivedEquivalenceFunctorObjIso
     ((representedQuasicoherentDerivedEquivalence B S hS T).functor.obj K).obj ≅
       (representedDerivedAssociatedModule B S hS T).obj K.obj :=
   (Stacks.DerivedQCoh.mapDerivedCategoryCompIso
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
     (representedSmallEtaleModuleEquivalence B S hS T).functor
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS T).functor)
     (Iso.refl _)).app K.obj
@@ -155,7 +157,7 @@ def representedDerivedAssociatedModuleChartComplexIso {U : BigFppfOver B S hS}
 
 /-- Along a flat morphism of schemes the derived pullback of a complex with quasi-coherent
 cohomology has quasi-coherent cohomology. -/
-theorem isQuasicoherent_homology_derivedPullback_of_flat {Y Z : Scheme.{u}} (f : Y ⟶ Z) [Flat f]
+theorem isQuasicoherent_homology_derivedPullback_of_flat {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z) [AlgebraicGeometry.Flat f]
     (K : DerivedCategory Z.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor Z.Modules i).obj K).IsQuasicoherent)
     (i : ℤ) :
@@ -168,7 +170,7 @@ theorem isQuasicoherent_homology_derivedPullback_of_flat {Y Z : Scheme.{u}} (f :
       ((Scheme.Modules.derivedPullbackIsoMapDerivedCategory f).app K).symm) ?_
   refine (SheafOfModules.isQuasicoherent Y.ringCatSheaf).prop_of_iso
     ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-      (Scheme.Modules.pullback f) i).app K).symm ?_
+      (AlgebraicGeometry.Scheme.Modules.pullback f) i).app K).symm ?_
   exact Stacks.Modules.isQuasicoherent_pullback f _ (hK i)
 
 /-- **`E|_U` is compatible with passing to a finer chart.**  Let `g : U ⟶ V` be a morphism of the
@@ -182,7 +184,7 @@ theorem nonempty_chartComplex_iso_derivedPullback {U V : BigFppfOver B S hS} (g 
     Nonempty ((chartComplex B S hS hX E hga (representedZariskiComparison B S hS U)).obj ≅
       (derivedPullback ((BigFppfOver.toScheme B S hS).map g).toLRSHom.toShHom).obj
         (chartComplex B S hS hX E ha (representedZariskiComparison B S hS V)).obj) := by
-  have : Flat ((BigFppfOver.toScheme B S hS).map g) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) :=
     (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp hg).1
   have hq : IsEtale B S hS (representedSpaceMap B S hS g).hom :=
     isEtale_of_presheaf_etale B S hS
@@ -208,3 +210,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

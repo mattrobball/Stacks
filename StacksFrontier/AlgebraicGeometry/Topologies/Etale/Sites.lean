@@ -59,13 +59,15 @@ a `Precoverage`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 021B, part (1).** The underlying category of the big étale site of `S` is the
 slice of the chosen big étale category over `S`. -/
@@ -79,7 +81,7 @@ category. -/
 public abbrev forget : BigEtaleOver B S hS ⥤ B.Scheme := Over.forget _
 
 /-- The canonical functor from the big étale category over `S` to schemes. -/
-public abbrev toScheme : BigEtaleOver B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigEtaleOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   forget B S hS ⋙ B.inclusion
 
 /-- **Stacks 021B, part (1).** A family in the slice is covering precisely when its underlying
@@ -109,20 +111,20 @@ public abbrev topology : GrothendieckTopology (BigEtaleOver B S hS) :=
 /-- The property of an object of the big étale category over `S` that its structure morphism
 to `S` is étale. -/
 public abbrev IsEtaleOver : ObjectProperty (BigEtaleOver B S hS) :=
-  fun X ↦ Etale (B.inclusion.map X.hom)
+  fun X ↦ AlgebraicGeometry.Etale (B.inclusion.map X.hom)
 
 /-- The property of an object of the big étale category over `S` that its underlying scheme
 is affine. -/
 public abbrev IsAffineOver : ObjectProperty (BigEtaleOver B S hS) :=
-  fun X ↦ IsAffine ((toScheme B S hS).obj X)
+  fun X ↦ AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)
 
 /-- A standard étale covering in the big étale category over `S` is a finite covering family
 whose target and source schemes are affine.  Since it is a big étale covering, all its arrows
 are étale and their images jointly cover the target. -/
 public abbrev IsStandardEtaleCovering (E : Covering (BigEtaleOver B S hS)) : Prop :=
   IsCovering B S hS E ∧
-    IsAffine ((toScheme B S hS).obj E.1) ∧ Finite E.2.I₀ ∧
-    ∀ i, IsAffine ((toScheme B S hS).obj (E.2.X i))
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj E.1) ∧ Finite E.2.I₀ ∧
+    ∀ i, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (E.2.X i))
 
 end BigEtaleOver
 
@@ -135,7 +137,7 @@ namespace SmallEtale
 
 /-- The structure morphism of every object of the small étale category is étale. -/
 public instance etale_structureMorphism (X : SmallEtale B S hS) :
-    Etale (B.inclusion.map X.obj.hom) :=
+    AlgebraicGeometry.Etale (B.inclusion.map X.obj.hom) :=
   X.property
 
 /-- The canonical full embedding of the small étale category into the big étale category
@@ -144,7 +146,7 @@ public abbrev inclusion : SmallEtale B S hS ⥤ BigEtaleOver B S hS :=
   (BigEtaleOver.IsEtaleOver B S hS).ι
 
 /-- The canonical functor from the small étale category of `S` to schemes. -/
-public abbrev toScheme : SmallEtale B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : SmallEtale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigEtaleOver.toScheme B S hS
 
 /-- **Stacks 021B, part (2).** A family in the small étale category is covering when its
@@ -186,12 +188,12 @@ public abbrev inclusion : BigAffineEtale B S hS ⥤ BigEtaleOver B S hS :=
   (BigEtaleOver.IsAffineOver B S hS).ι
 
 /-- The canonical functor from the big affine étale category over `S` to schemes. -/
-public abbrev toScheme : BigAffineEtale B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigAffineEtale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigEtaleOver.toScheme B S hS
 
 /-- Every object of the big affine étale category has affine underlying scheme. -/
 public instance isAffine_toScheme_obj (X : BigAffineEtale B S hS) :
-    IsAffine ((toScheme B S hS).obj X) :=
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) :=
   X.property
 
 /-- **Stacks 021B, part (3).** A family in the big affine étale category is covering when its
@@ -238,12 +240,12 @@ public abbrev inclusion : SmallAffineEtale B S hS ⥤ SmallEtale B S hS :=
   (SmallEtale.IsAffine B S hS).ι
 
 /-- The canonical functor from the small affine étale category of `S` to schemes. -/
-public abbrev toScheme : SmallAffineEtale B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : SmallAffineEtale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ SmallEtale.toScheme B S hS
 
 /-- Every object of the small affine étale category has affine underlying scheme. -/
 public instance isAffine_toScheme_obj (X : SmallAffineEtale B S hS) :
-    IsAffine ((toScheme B S hS).obj X) :=
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) :=
   X.property
 
 /-- **Stacks 021B, part (4).** A family in the small affine étale category is covering when
@@ -276,3 +278,4 @@ public abbrev topology : GrothendieckTopology (SmallAffineEtale B S hS) :=
 end SmallAffineEtale
 
 end AlgebraicGeometry
+end Stacks

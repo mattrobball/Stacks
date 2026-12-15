@@ -39,6 +39,7 @@ the restriction of its `k'`-algebra structure (`IsScalarTower k k' A`).
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-- **Stacks 0C2Y.** For a separable algebraic field extension `k'/k`, a `k'`-algebra is
@@ -56,7 +57,7 @@ theorem Algebra.isGeometricallyReduced_iff_of_isSeparable (k k' A : Type*) [Fiel
       |>.toAlgebra
     exact isReduced_localizationPreserves M _ inferInstance
   · rw [Algebra.isGeometricallyReduced_field_iff]
-    have : Algebra.IsGeometricallyReduced k k' := .of_isSeparable k k'
+    have : Algebra.IsGeometricallyReduced k k' := IsGeometricallyReduced.of_isSeparable k k'
     have : IsReduced (k' ⊗[k] AlgebraicClosure k) :=
       isReduced_of_injective (Algebra.TensorProduct.comm k k' (AlgebraicClosure k))
         (Algebra.TensorProduct.comm k k' (AlgebraicClosure k)).injective
@@ -65,3 +66,4 @@ theorem Algebra.isGeometricallyReduced_iff_of_isSeparable (k k' A : Type*) [Fiel
         (Algebra.TensorProduct.cancelBaseChange k k' A A (AlgebraicClosure k)).toRingEquiv).trans
         (Algebra.TensorProduct.comm k A (AlgebraicClosure k)).toRingEquiv
     exact isReduced_of_injective e.symm.toRingHom e.symm.injective
+end Stacks

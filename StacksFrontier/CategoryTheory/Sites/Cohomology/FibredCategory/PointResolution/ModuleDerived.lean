@@ -66,7 +66,7 @@ attribute [local instance]
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
-open Stacks.Cohomology.DerivedLowerShriek StacksDraft.TotalComplexQuasiIso
+open Stacks.Cohomology.DerivedLowerShriek _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe uD vD uC vC w
 
@@ -193,7 +193,7 @@ variable {s} {A : s.base.C ⥤ CosimplicialObject s.C}
   (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
     ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-      SimplicialObject.homotopyEquivalences (Type vC) f)
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 /-- Sheafification of presheaves of `p⁻¹O`-modules is additive. -/
 theorem totalSheafification_additive : (totalSheafification s O).Additive :=

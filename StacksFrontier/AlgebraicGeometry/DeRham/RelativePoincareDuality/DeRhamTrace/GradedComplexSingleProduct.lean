@@ -28,7 +28,8 @@ induced by `μ` and by a map `G(Ω_n[-n]) ⟶ K` of the top degree. This is a st
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 namespace StacksDraft.StupidTruncation
 
@@ -112,7 +113,7 @@ theorem mapBifunctorMap_comp_comp_map_comp_eq_gradedMul (Ω : ℤ → C) (a b n 
       ((single C' (ComplexShape.up ℤ) b).map β.hom ≫
         (singleMapHomologicalComplex G (ComplexShape.up ℤ) b).inv.app (Ω b)) F'
         (ComplexShape.up ℤ) ≫ cup ≫
-      (G.mapHomologicalComplex _).map ((mapBifunctorSingleSingleIso F (Ω a) (Ω b) a b).hom ≫
+      (G.mapHomologicalComplex _).map ((HomologicalComplex.mapBifunctorSingleSingleIso F (Ω a) (Ω b) a b).hom ≫
         (single C (ComplexShape.up ℤ) (a + b)).map μ ≫
         eqToHom (congrArg (fun k => (single C (ComplexShape.up ℤ) k).obj (Ω k)) hpq)) ≫ t =
     gradedMul F' mK hM a b hpq := by
@@ -126,7 +127,7 @@ theorem mapBifunctorMap_comp_comp_map_comp_eq_gradedMul (Ω : ℤ → C) (a b n 
     Category.assoc]
   dsimp only [Functor.comp_obj]
   rw [reassoc_of% (hc a b (a + b) rfl)]
-  simp only [← G.map_comp_assoc, Category.assoc, ι_mapBifunctorSingleSingleIso_hom_f_assoc,
+  simp only [← G.map_comp_assoc, Category.assoc, HomologicalComplex.ι_mapBifunctorSingleSingleIso_hom_f_assoc,
     Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
   simp only [CategoryTheory.Functor.map_comp, Category.assoc]
   rw [reassoc_of% (lax_comp_map_singleObjXSelf F F' G lax (Ω a) (Ω b) a b)]
@@ -138,3 +139,4 @@ theorem mapBifunctorMap_comp_comp_map_comp_eq_gradedMul (Ω : ℤ → C) (a b n 
     NatTrans.id_app, Category.id_comp]
 
 end StacksDraft.StupidTruncation
+end Stacks

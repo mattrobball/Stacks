@@ -38,7 +38,8 @@ equivalence, and the equivalence is compatible with (co)limits.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -133,3 +134,4 @@ noncomputable def limitInverseSystemIso (N : (Antisymmetrization I (· ≤ ·))�
   Functor.Initial.limitIso (toAntisymmetrization_mono (α := I)).functor.op N
 
 end CategoryTheory
+end Stacks

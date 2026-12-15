@@ -43,18 +43,20 @@ equation between morphisms into the covering object of the second arrow.
 * [Stacks Project, Tag 026C](https://stacks.math.columbia.edu/tag/026C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] finiteCoverPointObj finiteCoverProjection
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- Two morphisms of `ℋ_d` over the same morphism that agree after a cartesian morphism are
 equal. -/
@@ -146,9 +148,9 @@ comparing the fibre products first and the chosen pullback of the composite afte
 @[reassoc]
 theorem fiberPointCompMap_comp_pullbackFiberIsoPointObj_inv :
     Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x (γ ≫ ε)).inv ≫
-        Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x ε γ).inv ≫
+        Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x ε γ).inv ≫
         Functor.IsPreFibered.pullbackMap
-          (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiber
             (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x ε).property γ =
       fiberPointCompMap x ε γ ≫
         Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x ε).inv := by
@@ -156,14 +158,14 @@ theorem fiberPointCompMap_comp_pullbackFiberIsoPointObj_inv :
       (Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x (γ ≫ ε)).inv) :=
     (pullbackFiberIsoPointObj x (γ ≫ ε)).inv.property
   have : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsHomLift (𝟙 Z)
-      (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x ε γ).inv) :=
-    (Functor.pullbackFiberCompIso x ε γ).inv.property
+      (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x ε γ).inv) :=
+    (CategoryTheory.Functor.pullbackFiberCompIso x ε γ).inv.property
   have : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsHomLift (𝟙 V)
       (Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x ε).inv) :=
     (pullbackFiberIsoPointObj x ε).inv.property
   have : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsCartesian γ
       (Functor.IsPreFibered.pullbackMap
-        (Functor.pullbackFiber
+        (CategoryTheory.Functor.pullbackFiber
           (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x ε).property γ) :=
     Functor.IsPreFibered.pullbackMap.IsCartesian _ _
   have := isHomLift_fiberPointCompMap x ε γ
@@ -172,16 +174,16 @@ theorem fiberPointCompMap_comp_pullbackFiberIsoPointObj_inv :
     Functor.IsPreFibered.pullbackMap.IsCartesian x.property ε
   have hiL : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsHomLift γ
       (Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x (γ ≫ ε)).inv ≫
-        Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x ε γ).inv ≫
+        Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x ε γ).inv ≫
         Functor.IsPreFibered.pullbackMap
-          (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiber
             (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x ε).property γ) := by
     have h : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsHomLift
         (𝟙 Z ≫ 𝟙 Z ≫ γ)
         (Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x (γ ≫ ε)).inv ≫
-          Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x ε γ).inv ≫
+          Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x ε γ).inv ≫
           Functor.IsPreFibered.pullbackMap
-            (Functor.pullbackFiber
+            (CategoryTheory.Functor.pullbackFiber
               (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x ε).property γ) :=
       inferInstance
     simpa using h
@@ -193,12 +195,12 @@ theorem fiberPointCompMap_comp_pullbackFiberIsoPointObj_inv :
           Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x ε).inv) := inferInstance
     simpa using h
   have hL : (Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x (γ ≫ ε)).inv ≫
-        Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x ε γ).inv ≫
+        Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x ε γ).inv ≫
         Functor.IsPreFibered.pullbackMap
-          (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiber
             (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x ε).property γ) ≫
       Functor.IsPreFibered.pullbackMap x.property ε = fiberPointHom x (Over.mk (γ ≫ ε)) := by
-    simp only [Category.assoc, Functor.pullbackFiberCompIso_inv_fac,
+    simp only [Category.assoc, CategoryTheory.Functor.pullbackFiberCompIso_inv_fac,
       fiberInclusion_pullbackFiberIsoPointObj_inv_comp]
   have hR : (fiberPointCompMap x ε γ ≫
         Functor.Fiber.fiberInclusion.map (pullbackFiberIsoPointObj x ε).inv) ≫
@@ -216,7 +218,7 @@ end Comp
 section BaseChange
 
 variable {U : BigFppfOver B S hS} {R : Sieve U}
-  (D : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).SieveDescentDatum R)
+  (D : (CategoryTheory.Functor.SieveDescentDatum (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) R))
 
 /-- **The gluing isomorphism of `AlgebraicGeometry.Stack.datumCoverIso`, followed by the
 projection of the second fibre product, read through the chosen pullbacks.** -/
@@ -247,8 +249,8 @@ theorem datumCoverIso_comp ⦃V W Z Z' : BigFppfOver B S hS⦄ ⦃f : V ⟶ U⦄
         fiberPointHom (D.obj g hg) (Over.mk ε') := by
   rw [datumCoverIso_hom_comp_fiberPointHom, datumCoverIso_hom_comp_fiberPointHom,
     ← D.iso_pullback hf hg ε ε' heq γ]
-  simp only [Functor.map_comp, Category.assoc, Functor.pullbackFiberCompIso_hom_fac,
-    Functor.pullbackFiberIso_hom, Functor.pullbackFiberHom_fac_assoc]
+  simp only [Functor.map_comp, Category.assoc, CategoryTheory.Functor.pullbackFiberCompIso_hom_fac,
+    CategoryTheory.Functor.pullbackFiberIso_hom, CategoryTheory.Functor.pullbackFiberHom_fac_assoc]
   rw [fiberPointCompMap_comp_pullbackFiberIsoPointObj_inv_assoc]
 
 /-- **The base-change axiom on the covering objects of the site.** The gluing isomorphism of
@@ -272,7 +274,7 @@ theorem datumGluing_comp_fst_of_fac ⦃V W Z Z' : BigFppfOver B S hS⦄ ⦃f : V
     ⦃g : W ⟶ U⦄ (hg : R g) (ε₀ : Z ⟶ V) (ε₀' : Z ⟶ W) (heq₀ : ε₀ ≫ f = ε₀' ≫ g)
     (γ : Z' ⟶ Z) (ε : Z' ⟶ V) (ε' : Z' ⟶ W) (heq : ε ≫ f = ε' ≫ g)
     (hε : γ ≫ ε₀ = ε) (hε' : γ ≫ ε₀' = ε')
-    (μ : pullback (fiberCoverHom (D.obj f hf)) ε ⟶ pullback (fiberCoverHom (D.obj f hf)) ε₀)
+    (μ : Limits.pullback (fiberCoverHom (D.obj f hf)) ε ⟶ Limits.pullback (fiberCoverHom (D.obj f hf)) ε₀)
     (hμ₁ : μ ≫ pullback.fst (fiberCoverHom (D.obj f hf)) ε₀ =
       pullback.fst (fiberCoverHom (D.obj f hf)) ε)
     (hμ₂ : μ ≫ pullback.snd (fiberCoverHom (D.obj f hf)) ε₀ =
@@ -291,3 +293,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

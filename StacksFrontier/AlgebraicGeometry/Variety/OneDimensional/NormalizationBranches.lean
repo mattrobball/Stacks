@@ -32,11 +32,12 @@ type of the cardinality of the separable degree.
 * [Stacks Project, Tag 0C1S](https://stacks.math.columbia.edu/tag/0C1S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.NormalizationStalkAmbient Stacks.StalkMinimalPrimes.Basic
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
@@ -96,12 +97,12 @@ public theorem numberOfBranches_eq_encard_normalizationFiber
   let eMax : MaximalSpectrum B ≃ {m : Ideal B // m.IsMaximal} :=
     ⟨fun m => ⟨m.asIdeal, m.isMaximal⟩, fun m => ⟨m.val, m.property⟩, fun _ => rfl, fun _ => rfl⟩
   calc
-    AlgebraicGeometry.numberOfBranches X x = _root_.numberOfBranches A Ah.carrier := by
+    AlgebraicGeometry.numberOfBranches X x = Stacks.numberOfBranches A Ah.carrier := by
       rw [AlgebraicGeometry.numberOfBranches_eq_numberOfBranchesOfLocalRing]
       rfl
     _ = ENat.card {m : Ideal B // m.IsMaximal} := hbranches
     _ = ENat.card (MaximalSpectrum S) :=
-      (ENat.card_congr ((_root_.MaximalSpectrum.congr eNorm.toRingEquiv).trans eMax)).symm
+      (ENat.card_congr ((Stacks.MaximalSpectrum.congr eNorm.toRingEquiv).trans eMax)).symm
     _ = _ := (ENat.card_congr fiberEquiv).symm
 
 /-- The number of geometric branches at a point is the sum, over the points of the normalization
@@ -132,7 +133,7 @@ public theorem numberOfGeometricBranches_eq_card_sigma_sepDegree_normalization
   let eNorm := normalizationStalkAlgEquivIntegralClosureFractionRing X hX x
   obtain ⟨fiberEquiv, fiberResidue⟩ := normalizationFiberEquivMaximalSpectrum X hX x
   choose eRes _ hRes using fiberResidue
-  let eIndex := fiberEquiv.trans (_root_.MaximalSpectrum.congr eNorm.toRingEquiv)
+  let eIndex := fiberEquiv.trans (Stacks.MaximalSpectrum.congr eNorm.toRingEquiv)
   let β : MaximalSpectrum C → Type _ := fun m =>
     let : m.asIdeal.IsMaximal := m.isMaximal
     let : Field (C ⧸ m.asIdeal) := Ideal.Quotient.field m.asIdeal
@@ -151,3 +152,4 @@ public theorem numberOfGeometricBranches_eq_card_sigma_sepDegree_normalization
 end AlgebraicGeometry
 
 end
+end Stacks

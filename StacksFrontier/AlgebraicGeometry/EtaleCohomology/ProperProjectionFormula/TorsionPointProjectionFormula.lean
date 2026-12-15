@@ -57,8 +57,8 @@ The proof is the source's dévissage (More on Algebra, Remark 15.60.11, [Stacks,
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] Stacks.EtaleCohomology.additive_etalePointModuleEquivalence
 attribute [local instance] Stacks.EtaleCohomology.isEquivalence_etalePointDerived
@@ -66,7 +66,7 @@ attribute [local instance] Stacks.EtaleCohomology.isEquivalence_etalePointDerive
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -139,9 +139,9 @@ theorem isIso_projectionFormulaMap_of_preservesCoproducts_of_isSepClosed
   let := HasDerivedCategory.standard (EtaleRingedModules.{u, r} Λ X)
   let := HasDerivedCategory.standard (EtaleRingedModules.{u, r} Λ (Spec (.of k)))
   let := HasDerivedCategory.standard (ModuleCat.{max (u + 1) r} Λ)
-  let A := RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
+  let A := AlgebraicGeometry.RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
     (etaleRingedSite.{u, r} Λ X)
-  let B := RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
+  let B := AlgebraicGeometry.RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
     (etaleRingedSite.{u, r} Λ (Spec (.of k)))
   let adj := derivedAdjunction (X := A) (Y := B) f
   let P := derivedPushforward (X := A) (Y := B) f

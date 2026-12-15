@@ -44,15 +44,17 @@ Locality at the target for the fpqc precoverage is Stacks 0429 and is *not* prov
 * [Stacks Project, Tag 0AML](https://stacks.math.columbia.edu/tag/0AML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Smoothness (Stacks 03ZC, part (1)) as a property of morphisms in the category of algebraic
 spaces over `S`. -/
@@ -75,7 +77,7 @@ theorem isSmooth_comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hf : IsSmooth B S hS f) (hg : IsSmooth B S hS g) :
     IsSmooth B S hS (f ≫ g) :=
   holdsOnEveryEtaleChart_comp B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Smooth.isEtaleLocalOnSourceAndTarget hX hY hZ f g hf hg
 
 /-- **Stacks 03ZD** at the packaged spelling: smoothness, as a morphism property of algebraic
@@ -84,9 +86,10 @@ spaces over `S`, is stable under composition. -/
 instance instIsStableUnderCompositionSmoothMorphismProperty :
     (smoothMorphismProperty B S hS).IsStableUnderComposition :=
   holdsOnEveryEtaleChart_isStableUnderComposition B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Smooth.isEtaleLocalOnSourceAndTarget
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,16 +52,18 @@ syntactically so, and `AlgebraicGeometry.SheafOfModules.reindexForm` transports 
 * [Stacks Project, Tag 0FM3](https://stacks.math.columbia.edu/tag/0FM3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### Bookkeeping -/
@@ -127,7 +129,7 @@ theorem formProduct_exactOne_prodDegOne_eq_zero (p c : ℕ) (U : (Opens X.carrie
           (B.exterior.prodDegOne U c fun i => exactOne B U (b i))) = 0 := by
   have hright : formProduct B (p + 1) c U (formProduct B p 1 U ω (exactOne B U (b j)))
       (B.exterior.prodDegOne U c fun i => exactOne B U (b i)) = 0 :=
-    _root_.SheafOfModules.GradedAlgebra.mul_generator_mul_prodDegOne_eq_zero
+    SheafOfModules.GradedAlgebra.mul_generator_mul_prodDegOne_eq_zero
       B.squareZero_exteriorGenerator U (p : ℤ) ω
       (fun i => ((universalDerivation.{u, u, u} φ).app U).d (b i)) j
   refine eq_zero_of_reindexForm_eq_zero B (Nat.add_assoc 1 p c).symm U _ ?_
@@ -171,8 +173,9 @@ theorem formProduct_exactOne_prod_prodDegOne_eq_zero (p c : ℕ) (U : (Opens X.c
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The differential of the product of the equations kills the numerator of the Gysin
 fraction.** For a morphism `π : X ⟶ S`, global functions `f₁, …, f_c` on `X`, a local `p`-form
@@ -199,3 +202,4 @@ theorem exactOneForm_prod_equationsWedge_eq_zero (π : X ⟶ S) {c : ℕ} (f : F
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

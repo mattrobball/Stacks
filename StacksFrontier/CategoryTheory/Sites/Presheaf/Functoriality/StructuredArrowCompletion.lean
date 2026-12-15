@@ -21,6 +21,7 @@ can be completed to a commutative square and every parallel pair can be coequali
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
@@ -87,3 +88,4 @@ theorem structuredArrow_op_span_and_parallelPair_completion
     exact ⟨op z, c.op, Quiver.Hom.unop_inj (by simpa using hc)⟩
 
 end CategoryTheory
+end Stacks

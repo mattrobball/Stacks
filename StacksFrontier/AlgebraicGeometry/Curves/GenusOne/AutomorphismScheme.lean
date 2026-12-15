@@ -39,13 +39,15 @@ properties. The restriction of `E₂` along `a'` is identified with `X ×_k T` b
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
+open scoped _root_.AlgebraicGeometry
 
-variable {S T : Scheme.{u}} (E : PointedFamily S)
+variable {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S)
 
 /-- The isomorphism `E.pullbackIsoOfEq h` is compatible with the projections to the total space of
 `E`. -/
@@ -63,21 +65,22 @@ theorem pullbackIsoOfEq_hom_snd {a b : T ⟶ S} (h : a = b) :
 end AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 open ModuliEllipticCurves
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd pullback.lift_fst_assoc
   pullback.lift_snd_assoc
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
 
 /-! ### Triples and automorphisms -/
 
 variable {f p hp} in
 /-- The automorphism of `X_T = X ×_k T` over `T` attached to a triple `(a, a', α)` for `(X, p)`
 and the diagonal family with `a` the structure morphism `t` of `T` and `a' ≫ f = t`. -/
-def comparisonToAut {T : Over (Spec (.of k))}
+def comparisonToAut {T : Over (AlgebraicGeometry.Spec (.of k))}
     (x : Comparison (pointedFamily f p hp) (diagonalFamily f) T.left)
     (h₁ : x.fst = T.hom) (h₂ : x.snd ≫ f = T.hom) :
     (Over.pullback T.hom).obj (Over.mk f) ≅ (Over.pullback T.hom).obj (Over.mk f) where
@@ -100,21 +103,21 @@ def comparisonToAut {T : Over (Spec (.of k))}
     change (((pointedFamily f p hp).pullbackIsoOfEq h₁).inv ≫ x.iso.hom ≫
       (diagonalFamilyPullbackIso f x.snd T.hom h₂).hom) ≫
       ((diagonalFamilyPullbackIso f x.snd T.hom h₂).inv ≫ x.iso.inv ≫
-      ((pointedFamily f p hp).pullbackIsoOfEq h₁).hom) = 𝟙 (pullback f T.hom)
+      ((pointedFamily f p hp).pullbackIsoOfEq h₁).hom) = 𝟙 (Limits.pullback f T.hom)
     simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id]
   inv_hom_id := by
     ext1
     change ((diagonalFamilyPullbackIso f x.snd T.hom h₂).inv ≫ x.iso.inv ≫
       ((pointedFamily f p hp).pullbackIsoOfEq h₁).hom) ≫
       (((pointedFamily f p hp).pullbackIsoOfEq h₁).inv ≫ x.iso.hom ≫
-      (diagonalFamilyPullbackIso f x.snd T.hom h₂).hom) = 𝟙 (pullback f T.hom)
+      (diagonalFamilyPullbackIso f x.snd T.hom h₂).hom) = 𝟙 (Limits.pullback f T.hom)
     simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id]
 
 /-- The underlying morphism of `comparisonToAut x h₁ h₂` is the composite of the identification of
 `X ×_k T` with the restriction of `(X, p)` along `x.fst`, the isomorphism `x.iso`, and the
 identification of the restriction of the diagonal family along `x.snd` with `X ×_k T`. -/
 @[simp]
-theorem comparisonToAut_hom_left {T : Over (Spec (.of k))}
+theorem comparisonToAut_hom_left {T : Over (AlgebraicGeometry.Spec (.of k))}
     (x : Comparison (pointedFamily f p hp) (diagonalFamily f) T.left)
     (h₁ : x.fst = T.hom) (h₂ : x.snd ≫ f = T.hom) :
     (comparisonToAut x h₁ h₂).hom.left = ((pointedFamily f p hp).pullbackIsoOfEq h₁).inv ≫
@@ -122,18 +125,18 @@ theorem comparisonToAut_hom_left {T : Over (Spec (.of k))}
   rfl
 
 /-- The rational point `p_T` of `X_T` over `T` induced by `p`. -/
-abbrev basePointAt (T : Over (Spec (.of k))) : T.left ⟶ pullback f T.hom :=
+abbrev basePointAt (T : Over (AlgebraicGeometry.Spec (.of k))) : T.left ⟶ Limits.pullback f T.hom :=
   ((pointedFamily f p hp).pullback T.hom).zero
 
 /-- The morphism `T ⟶ X` attached to an automorphism `ψ` of `X_T`: the image `ψ ∘ p_T` of the
 base point, read in `X`. -/
-def autPoint {T : Over (Spec (.of k))}
+def autPoint {T : Over (AlgebraicGeometry.Spec (.of k))}
     (ψ : (Over.pullback T.hom).obj (Over.mk f) ≅ (Over.pullback T.hom).obj (Over.mk f)) :
     T.left ⟶ X :=
   basePointAt f p hp T ≫ ψ.hom.left ≫ pullback.fst f T.hom
 
 /-- The composite of `autPoint f p hp ψ` with `f` is the structure morphism of `T`. -/
-theorem autPoint_comp {T : Over (Spec (.of k))}
+theorem autPoint_comp {T : Over (AlgebraicGeometry.Spec (.of k))}
     (ψ : (Over.pullback T.hom).obj (Over.mk f) ≅ (Over.pullback T.hom).obj (Over.mk f)) :
     autPoint f p hp ψ ≫ f = T.hom := by
   have hψ : ψ.hom.left ≫ pullback.snd f T.hom = pullback.snd f T.hom := Over.w ψ.hom
@@ -142,7 +145,7 @@ theorem autPoint_comp {T : Over (Spec (.of k))}
 
 /-- The triple attached to an automorphism `ψ` of `X_T` over `T`: the structure morphism of `T`,
 the image `ψ ∘ p_T` of the base point, and `ψ` itself. -/
-def autToComparison {T : Over (Spec (.of k))}
+def autToComparison {T : Over (AlgebraicGeometry.Spec (.of k))}
     (ψ : (Over.pullback T.hom).obj (Over.mk f) ≅ (Over.pullback T.hom).obj (Over.mk f)) :
     Comparison (pointedFamily f p hp) (diagonalFamily f) T.left where
   fst := T.hom
@@ -170,15 +173,15 @@ def autToComparison {T : Over (Spec (.of k))}
 
 /-- For `a' = a`, the identifications of `X ×_k T` with the restrictions of the diagonal family
 along `a` and along `a'` differ by `pullbackIsoOfEq`. -/
-theorem diagonalFamilyPullbackIso_hom_inv_pullbackIsoOfEq {T : Scheme.{u}} {a a' : T ⟶ X}
-    (t : T ⟶ Spec (.of k)) (ha : a ≫ f = t) (ha' : a' ≫ f = t) (h : a' = a) :
+theorem diagonalFamilyPullbackIso_hom_inv_pullbackIsoOfEq {T : AlgebraicGeometry.Scheme.{u}} {a a' : T ⟶ X}
+    (t : T ⟶ AlgebraicGeometry.Spec (.of k)) (ha : a ≫ f = t) (ha' : a' ≫ f = t) (h : a' = a) :
     (diagonalFamilyPullbackIso f a t ha).hom ≫ (diagonalFamilyPullbackIso f a' t ha').inv ≫
       ((diagonalFamily f).pullbackIsoOfEq h).hom = 𝟙 _ := by
   subst h
   simp
 
 /-- The automorphism attached to the triple of an automorphism `ψ` of `X_T` is `ψ`. -/
-theorem comparisonToAut_autToComparison {T : Over (Spec (.of k))}
+theorem comparisonToAut_autToComparison {T : Over (AlgebraicGeometry.Spec (.of k))}
     (ψ : (Over.pullback T.hom).obj (Over.mk f) ≅ (Over.pullback T.hom).obj (Over.mk f)) :
     comparisonToAut (autToComparison f p hp ψ) rfl (autPoint_comp f p hp ψ) = ψ := by
   apply Iso.ext
@@ -191,7 +194,7 @@ theorem comparisonToAut_autToComparison {T : Over (Spec (.of k))}
 
 /-- The image of the base point under the automorphism attached to a triple `x`, read in `X`, is
 the morphism `x.snd`. -/
-theorem autPoint_comparisonToAut {T : Over (Spec (.of k))}
+theorem autPoint_comparisonToAut {T : Over (AlgebraicGeometry.Spec (.of k))}
     (x : Comparison (pointedFamily f p hp) (diagonalFamily f) T.left)
     (h₁ : x.fst = T.hom) (h₂ : x.snd ≫ f = T.hom) :
     autPoint f p hp (comparisonToAut x h₁ h₂) = x.snd := by
@@ -204,7 +207,7 @@ theorem autPoint_comparisonToAut {T : Over (Spec (.of k))}
     pullback.lift_fst]
 
 /-- The triple attached to the automorphism of a triple `x` is `x`. -/
-theorem autToComparison_comparisonToAut {T : Over (Spec (.of k))}
+theorem autToComparison_comparisonToAut {T : Over (AlgebraicGeometry.Spec (.of k))}
     (x : Comparison (pointedFamily f p hp) (diagonalFamily f) T.left)
     (h₁ : x.fst = T.hom) (h₂ : x.snd ≫ f = T.hom) :
     autToComparison f p hp (comparisonToAut x h₁ h₂) = x := by
@@ -220,7 +223,7 @@ theorem autToComparison_comparisonToAut {T : Over (Spec (.of k))}
     PointedFamily.pullbackIsoOfEq_inv]
 
 /-- Equal triples have equal attached automorphisms. -/
-theorem comparisonToAut_congr {T : Over (Spec (.of k))}
+theorem comparisonToAut_congr {T : Over (AlgebraicGeometry.Spec (.of k))}
     {x y : Comparison (pointedFamily f p hp) (diagonalFamily f) T.left} (hxy : x = y)
     (h₁ : x.fst = T.hom) (h₂ : x.snd ≫ f = T.hom) (h₁' : y.fst = T.hom)
     (h₂' : y.snd ≫ f = T.hom) : comparisonToAut x h₁ h₂ = comparisonToAut y h₁' h₂' := by
@@ -230,7 +233,7 @@ theorem comparisonToAut_congr {T : Over (Spec (.of k))}
 /-- **Naturality of the automorphism attached to a triple.** If the triple `x'` over `T` is the
 base change of the triple `x` over `T'` along `h : T ⟶ T'`, the automorphism attached to `x'` is
 the base change of the one attached to `x`, as tested on the projection to `X`. -/
-theorem comparisonToAut_baseChange {T T' : Over (Spec (.of k))} {h : T ⟶ T'}
+theorem comparisonToAut_baseChange {T T' : Over (AlgebraicGeometry.Spec (.of k))} {h : T ⟶ T'}
     {x : Comparison (pointedFamily f p hp) (diagonalFamily f) T'.left}
     {x' : Comparison (pointedFamily f p hp) (diagonalFamily f) T.left}
     (hb : x.IsBaseChange h.left x') (h₁ : x.fst = T'.hom) (h₂ : x.snd ≫ f = T'.hom)
@@ -263,19 +266,19 @@ theorem comparisonToAut_baseChange {T T' : Over (Spec (.of k))} {h : T ⟶ T'}
 
 section Representability
 
-variable {P : Scheme.{u}} (r : RepresentsComparisons (pointedFamily f p hp) (diagonalFamily f) P)
+variable {P : AlgebraicGeometry.Scheme.{u}} (r : RepresentsComparisons (pointedFamily f p hp) (diagonalFamily f) P)
 
 /-- The morphism `P ⟶ Spec k × X` recording the two morphisms of a triple. -/
-abbrev comparisonProjection : P ⟶ Spec (.of k) ⨯ X :=
+abbrev comparisonProjection : P ⟶ AlgebraicGeometry.Spec (.of k) ⨯ X :=
   prod.lift (r.homEquiv P (𝟙 P)).fst (r.homEquiv P (𝟙 P)).snd
 
 /-- The graph `X ⟶ Spec k × X` of `f`. -/
-abbrev graphOf : X ⟶ Spec (.of k) ⨯ X := prod.lift f (𝟙 X)
+abbrev graphOf : X ⟶ AlgebraicGeometry.Spec (.of k) ⨯ X := prod.lift f (𝟙 X)
 
 /-- **The automorphism scheme** `G = P ×_{Spec k × X} X` of `X` over `k`: the closed subscheme of
 the fibre product `P = Spec k ×_{𝓜₁,₁} X` where the morphism to `Spec k` is the composite of the
 morphism to `X` with `f`, as a scheme over `k` through `X`. -/
-abbrev autSchemeOver : Over (Spec (.of k)) :=
+abbrev autSchemeOver : Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk (pullback.snd (comparisonProjection f p hp r) (graphOf f) ≫ f)
 
 variable {f p hp r}
@@ -297,27 +300,27 @@ theorem snd_comparisonProjection_eq :
 
 /-- For a `T`-point `g` of `G` over `k`, the morphism to `Spec k` of the triple attached to `g` is
 the structure morphism of `T`. -/
-theorem fst_homEquiv_autScheme {T : Over (Spec (.of k))} (g : T ⟶ autSchemeOver f p hp r) :
+theorem fst_homEquiv_autScheme {T : Over (AlgebraicGeometry.Spec (.of k))} (g : T ⟶ autSchemeOver f p hp r) :
     (r.homEquiv T.left (g.left ≫ pullback.fst _ _)).fst = T.hom := by
   rw [r.fst_homEquiv, Category.assoc, fst_comparisonProjection_eq]
   exact Over.w g
 
 /-- For a `T`-point `g` of `G` over `k`, the morphism to `X` of the triple attached to `g` is the
 composite of `g` with the projection `G ⟶ X`. -/
-theorem snd_homEquiv_autScheme {T : Over (Spec (.of k))} (g : T ⟶ autSchemeOver f p hp r) :
+theorem snd_homEquiv_autScheme {T : Over (AlgebraicGeometry.Spec (.of k))} (g : T ⟶ autSchemeOver f p hp r) :
     (r.homEquiv T.left (g.left ≫ pullback.fst _ _)).snd = g.left ≫ pullback.snd _ _ := by
   rw [r.snd_homEquiv, Category.assoc, snd_comparisonProjection_eq]
 
 /-- For a `T`-point `g` of `G` over `k`, the morphism to `X` of the triple attached to `g`,
 composed with `f`, is the structure morphism of `T`. -/
-theorem snd_homEquiv_autScheme_comp {T : Over (Spec (.of k))} (g : T ⟶ autSchemeOver f p hp r) :
+theorem snd_homEquiv_autScheme_comp {T : Over (AlgebraicGeometry.Spec (.of k))} (g : T ⟶ autSchemeOver f p hp r) :
     (r.homEquiv T.left (g.left ≫ pullback.fst _ _)).snd ≫ f = T.hom := by
   rw [snd_homEquiv_autScheme, Category.assoc]
   exact Over.w g
 
 /-- The `T`-point of `P` given by the triple of an automorphism `ψ` maps to `Spec k × X` as the
 composite of `autPoint f p hp ψ` with the graph of `f`. -/
-theorem comparisonProjection_symm_autToComparison {T : Over (Spec (.of k))}
+theorem comparisonProjection_symm_autToComparison {T : Over (AlgebraicGeometry.Spec (.of k))}
     (ψ : (Over.pullback T.hom).obj (Over.mk f) ≅ (Over.pullback T.hom).obj (Over.mk f)) :
     (r.homEquiv T.left).symm (autToComparison f p hp ψ) ≫ comparisonProjection f p hp r =
       autPoint f p hp ψ ≫ graphOf f := by
@@ -333,7 +336,7 @@ variable (f p hp r)
 
 /-- The bijection between the `T`-points of the automorphism scheme over `k` and the
 automorphisms of `X_T` over `T`. -/
-def autSchemeHomEquiv (T : Over (Spec (.of k))) :
+def autSchemeHomEquiv (T : Over (AlgebraicGeometry.Spec (.of k))) :
     (T ⟶ autSchemeOver f p hp r) ≃
       ((Over.pullback T.hom).obj (Over.mk f) ≅ (Over.pullback T.hom).obj (Over.mk f)) where
   toFun g := comparisonToAut (r.homEquiv T.left (g.left ≫ pullback.fst _ _))
@@ -385,3 +388,4 @@ def autFunctorRepresentableBy :
 end Representability
 
 end AlgebraicGeometry.GenusOne
+end Stacks

@@ -51,16 +51,18 @@ that boundary.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius Stacks.SheafOfModules TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius Stacks.SheafOfModules _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-! ### Restriction of sections of the structure sheaf -/
 
@@ -110,7 +112,7 @@ lemma rst_ite {V W : X.Opens} (h : W ≤ V) (P : Prop) [Decidable P] :
 /-- The restriction `Stacks.SheafOfModules.resR` of the sheaf of rings on the site of opens is
 `AlgebraicGeometry.rst` (definitionally). -/
 lemma resR_eq_rst {V W : X.Opens} (h : W ≤ V) (a : Γ(X, V)) :
-    resR X.ringSheafOnOpens (homOfLE h) a = rst h a := rfl
+    resR (AlgebraicGeometry.Scheme.ringSheafOnOpens X) (homOfLE h) a = rst h a := rfl
 
 variable (X)
 
@@ -121,7 +123,7 @@ the site of opens of `X`. This is `AlgebraicGeometry.frobeniusStructureSheafι`;
 is spelled differently, so that the matrix-cocycle API, which does not unfold `TopCat.Sheaf`,
 can see the site and its topology. -/
 noncomputable def frobeniusColimitι (n : ℕ) :
-    X.ringSheafOnOpens ⟶ frobeniusColimitRingSheaf X p hX :=
+    (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶ frobeniusColimitRingSheaf X p hX :=
   frobeniusStructureSheafι X p hX n
 
 /-- `AlgebraicGeometry.frobeniusColimitι` agrees on sections with
@@ -175,11 +177,11 @@ stage, and raising those lifts to one common `p`-th power makes the cocycle and 
 conditions hold exactly rather than only after a coprojection. -/
 theorem exists_matrixCocycle_of_trivialisation [QuasiSeparatedSpace X]
     (G : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX))
-    {K : Type u} [Finite K] (V : K → X.Opens) (haff : ∀ k, IsAffineOpen (V k))
+    {K : Type u} [Finite K] (V : K → X.Opens) (haff : ∀ k, AlgebraicGeometry.IsAffineOpen (V k))
     (m : K → ℕ) (t : ∀ k, ULift.{u} (Fin (m k)) → ToType (G.val.obj (op (V k))))
     (hbij : ∀ (k : K) ⦃W : X.Opens⦄ (h : W ≤ V k),
       Function.Bijective (combSections G (t k) (homOfLE h))) :
-    ∃ (N : ℕ) (D : MatrixCocycle X.ringSheafOnOpens V m),
+    ∃ (N : ℕ) (D : MatrixCocycle (AlgebraicGeometry.Scheme.ringSheafOnOpens X) V m),
       ∀ (k l : K) ⦃W : X.Opens⦄ (hk : W ≤ V k) (hl : W ≤ V l) a b,
         (frobeniusColimitι X p hX N).hom.app (op W) (D.entry k l hk hl a b)
           = transMat G V m t hbij k l hk hl a b := by
@@ -271,7 +273,7 @@ theorem exists_matrixCocycle_of_trivialisation [QuasiSeparatedSpace X]
   have hpne : p ^ max K1 K2 ≠ 0 := pow_ne_zero _ (Nat.Prime.ne_zero Fact.out)
   have hres : ∀ (k l : K) ⦃W W' : X.Opens⦄ (hk : W ≤ V k) (hl : W ≤ V l) (hW : W' ≤ W)
       (a : ULift.{u} (Fin (m k))) (b : ULift.{u} (Fin (m l))),
-      resR X.ringSheafOnOpens (homOfLE hW)
+      resR (AlgebraicGeometry.Scheme.ringSheafOnOpens X) (homOfLE hW)
           (rst (le_inf hk hl) (A ⟨(k, l), (a, b)⟩ ^ p ^ max K1 K2))
         = rst (le_inf (hW.trans hk) (hW.trans hl)) (A ⟨(k, l), (a, b)⟩ ^ p ^ max K1 K2) :=
     fun k l W W' hk hl hW a b => by rw [resR_eq_rst, rst_rst']
@@ -303,3 +305,4 @@ theorem exists_matrixCocycle_of_trivialisation [QuasiSeparatedSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

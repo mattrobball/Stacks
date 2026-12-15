@@ -56,9 +56,10 @@ module universe.
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w
 
@@ -136,7 +137,7 @@ end ProjectiveHomComparison
 
 private abbrev Cx (R : Type u) [CommRing R] := CochainComplex (ModuleCat.{u} R) ℤ
 
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 private lemma postcomp_quasiIso_of_isKProjective {R : Type u} [CommRing R]
     {P L L' : Cx R} [P.IsKProjective] (f : L ⟶ L') [QuasiIso f] :
@@ -197,7 +198,7 @@ private lemma homCxMap_quasiIso {R : Type u} [CommRing R]
   exact postcomp_quasiIso_of_isKProjective i
 
 private def homTargetFunctor {R : Type u} [CommRing R] (P : Cx R) : Cx R ⥤ Cx R where
-  obj L := HomComplexR R P L
+  obj L := Stacks.CochainComplex.HomComplexR R P L
   map {L L'} g := Stacks.HomComplex.TensorHomComparison.HomCxMap P P L L' (𝟙 P) g
   map_id L := Stacks.HomComplex.TensorHomComparison.HomCxMap_id P L
   map_comp f g := by rw [← Stacks.HomComplex.TensorHomComparison.HomCxMap_comp, Category.id_comp]
@@ -244,7 +245,7 @@ private def comparisonIso {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (P L : Cx R) [P.IsKProjective] :
     (derivedHomAdjunction (R := R)).hom.obj
         (Opposite.op (DerivedCategory.Q.obj P), DerivedCategory.Q.obj L) ≅
-      DerivedCategory.Q.obj (HomComplexR R P L) := by
+      DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R P L) := by
   let r := injectiveResolution L
   haveI := homCxMap_quasiIso P r.ι
   exact (derivedHomAdjunction (R := R)).hom.mapIso
@@ -406,3 +407,4 @@ abbrev projectiveHomComparisonULift {R : Type u} [CommRing R]
 end StacksDraft.DerivedHom
 
 end
+end Stacks

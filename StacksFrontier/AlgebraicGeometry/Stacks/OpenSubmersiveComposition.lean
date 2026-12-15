@@ -42,15 +42,17 @@ functors on the nose, so no transport appears.
 * [Stacks Project, Tag 0CHZ](https://stacks.math.columbia.edu/tag/0CHZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The map on points of a composite of 1-morphisms of algebraic stacks over `S` is the
 composite of the maps on points: `AlgebraicGeometry.Stack.pointsMap_comp` read in the 2-category
@@ -95,3 +97,4 @@ theorem isSubmersive_comp {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

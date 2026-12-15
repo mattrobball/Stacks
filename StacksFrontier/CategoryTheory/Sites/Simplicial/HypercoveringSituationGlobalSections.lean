@@ -80,9 +80,10 @@ spellings once and doing both in a single declaration exhausts the elaboration b
 * [Stacks Project, Tag 03YU](https://stacks.math.columbia.edu/tag/03YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation Opposite
 
 universe u
 
@@ -184,3 +185,4 @@ end Over
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

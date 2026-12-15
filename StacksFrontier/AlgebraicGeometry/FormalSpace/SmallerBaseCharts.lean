@@ -40,15 +40,17 @@ scheme.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-! ### Exactness -/
@@ -146,7 +148,7 @@ theorem isPullback_of_isPullback_smallerBaseChart {G : (BigFppfOver B V hV)ᵒ�
 
 /-- A property of a chart, tested on representable base changes, holds over `V` when it holds
 for the attached chart over `S`. -/
-theorem relative_of_relative_smallerBaseChart (Q : MorphismProperty Scheme.{u})
+theorem relative_of_relative_smallerBaseChart (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q]
     {G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)} {U₀ : BigFppfOver B V hV}
     (a : uliftYoneda.{u + 1}.obj U₀ ⟶ G)
@@ -197,7 +199,7 @@ theorem relative_of_relative_smallerBaseChart (Q : MorphismProperty Scheme.{u})
 
 /-- A property of a chart, tested on representable base changes, holds for the attached chart over
 `S` when it holds over `V`. -/
-theorem relative_smallerBaseChart_of_relative (Q : MorphismProperty Scheme.{u})
+theorem relative_smallerBaseChart_of_relative (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q]
     {G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)} {U₀ : BigFppfOver B V hV}
     (a : uliftYoneda.{u + 1}.obj U₀ ⟶ G)
@@ -228,7 +230,7 @@ theorem relative_smallerBaseChart_of_relative (Q : MorphismProperty Scheme.{u})
 /-- **A property of a chart, tested on representable base changes, does not see the change of
 base.** This is the large-valued form of `AlgebraicGeometry.presheaf_relocalizeChart_iff`, with
 the same proof. -/
-theorem relative_smallerBaseChart_iff (Q : MorphismProperty Scheme.{u})
+theorem relative_smallerBaseChart_iff (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q]
     {G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)} {U₀ : BigFppfOver B V hV}
     (a : uliftYoneda.{u + 1}.obj U₀ ⟶ G) :
@@ -241,7 +243,7 @@ theorem relative_smallerBaseChart_iff (Q : MorphismProperty Scheme.{u})
 
 /-- A relative property of morphisms out of universe-lifted representable presheaves is unchanged
 by precomposition with the universe lift of an isomorphism of the site. -/
-theorem relative_uliftYoneda_map_iso_comp_iff (Q : MorphismProperty Scheme.{u})
+theorem relative_uliftYoneda_map_iso_comp_iff (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q] {U U' : BigFppfOver B S hS} (ι : U ⟶ U') [IsIso ι]
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (a : uliftYoneda.{u + 1}.obj U' ⟶ G) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
@@ -257,7 +259,7 @@ theorem relative_uliftYoneda_map_iso_comp_iff (Q : MorphismProperty Scheme.{u})
 /-- A relative property of an attached chart, precomposed with the comparison of its source, is
 equivalent to the same property over `V` of the original chart. -/
 private theorem relative_relocalizeBaseHom_comp_smallerBaseChart_iff
-    (Q : MorphismProperty Scheme.{u}) [MorphismProperty.RespectsIso Q]
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [MorphismProperty.RespectsIso Q]
     {G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)} {U : BigFppfOver B S hS} {ψ : U.left ⟶ B.obj hV}
     (hψ : ψ ≫ g = U.hom) (a : uliftYoneda.{u + 1}.obj (Over.mk ψ : BigFppfOver B V hV) ⟶ G) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
@@ -282,13 +284,13 @@ theorem isEtaleULift_smallerBaseULiftMap_iff {G G' : (BigFppfOver B V hV)ᵒᵖ 
     exact (relative_smallerBaseChart_iff B V S hV hS g _ _).mp h'
   · obtain ⟨ψ, hψ, φ₀, rfl⟩ := exists_smallerBaseChart B V S hV hS g U φ
     rw [Category.assoc, smallerBaseChart_comp,
-      relative_relocalizeBaseHom_comp_smallerBaseChart_iff B V S hV hS g (@Etale.{u}) hψ]
+      relative_relocalizeBaseHom_comp_smallerBaseChart_iff B V S hV hS g (@AlgebraicGeometry.Etale.{u}) hψ]
     exact h _ φ₀
       ((relative_relocalizeBaseHom_comp_smallerBaseChart_iff B V S hV hS g _ hψ _).mp hφ)
 
 /-- The every-étale-chart condition over `V` passes to the induced morphism of attached
 presheaves over `S`. -/
-theorem holdsOnEveryEtaleChartULift_smallerBaseULiftMap (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_smallerBaseULiftMap (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {G G' : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)} (k : G ⟶ G')
     (hsmall : Space.HoldsOnEveryEtaleChartULift.{u + 1} B V hV P k) :
     Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P (smallerBaseULiftMap B V S hV hS g k) := by
@@ -336,7 +338,7 @@ theorem holdsOnEveryEtaleChartULift_smallerBaseULiftMap (P : MorphismProperty Sc
 /-- **The every-étale-chart condition does not see the change of base.** This is the
 large-valued form of `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_relocalizeMap_iff`, with the
 same proof. -/
-theorem holdsOnEveryEtaleChartULift_smallerBaseULiftMap_iff (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_smallerBaseULiftMap_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {G G' : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)} (k : G ⟶ G') :
     Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P (smallerBaseULiftMap B V S hV hS g k) ↔
       Space.HoldsOnEveryEtaleChartULift.{u + 1} B V hV P k := by
@@ -456,3 +458,4 @@ theorem representableEtale_smallerBaseULiftMap_iff
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

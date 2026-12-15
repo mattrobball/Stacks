@@ -67,15 +67,17 @@ local finite type.
 * [Stacks Project, Tag 0CIF](https://stacks.math.columbia.edu/tag/0CIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒵 𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 06MY, the Deligne–Mumford assertion for immersions.** An immersion of algebraic
@@ -124,3 +126,4 @@ theorem someEtaleSmoothDiagram_unramified_of_isImmersion
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

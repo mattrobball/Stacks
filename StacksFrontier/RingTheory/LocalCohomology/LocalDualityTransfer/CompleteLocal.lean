@@ -29,7 +29,8 @@ completion on the left and with naturality in `K`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -110,3 +111,4 @@ theorem exists_localCohomology_iso_single_injectiveHull [IsLocalRing S]
     (by omega)).app E
 
 end Dualizing
+end Stacks

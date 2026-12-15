@@ -45,8 +45,9 @@ simplicial degree `n` by the comparison `a_{U_n}` of Section 0DGE.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Pseudofunctor (CoGrothendieck)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Pseudofunctor (CoGrothendieck)
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -77,8 +78,9 @@ theorem preservesFiniteLimits_of_restrict_inr {E : Type*} [Category* E]
 end CategoryTheory.SimplicialSiteSituation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 open EtaleComponent
@@ -92,7 +94,7 @@ abbrev fppfHypercover :=
 
 /-- The fppf total site `(Spaces/U)_{fppf,total}` of Section 09X8: the simplicial-site situation
 of the simplicial semi-representable object `n ↦ {U_n → X}` of the fppf site of `X`. -/
-abbrev fppfTotalSituation : SimplicialSiteSituation.{u + 1} :=
+abbrev fppfTotalSituation : CategoryTheory.SimplicialSiteSituation.{u + 1} :=
   CategoryTheory.SimplicialSemiRepresentable.situation
     ((fppfPretopology B S hS).toGrothendieck.over A.right) (fppfHypercover A)
 
@@ -100,38 +102,38 @@ abbrev fppfTotalSituation : SimplicialSiteSituation.{u + 1} :=
 `(Spaces/X)/(U_n/X)` of the fppf total site. -/
 abbrev etaleToFppfDegree (n : SimplexCategory) :
     (etaleSimplicialSite A).situation.component n ⥤ (fppfTotalSituation A).component n :=
-  etaleToSlice A n ⋙ SimplicialOver.toComponentOver A.left A.hom (op n)
+  etaleToSlice A n ⋙ CategoryTheory.SimplicialOver.toComponentOver A.left A.hom (op n)
 
 /-- **The comparison functor `u : U_étale ⥤ (Spaces/U)_{fppf,total}`**, `(n, V) ↦ V/U_n`, into the
 fppf total site of Section 09X8. -/
 abbrev etaleToFppfTotal :
     (etaleSimplicialSite A).situation.totalCategory ⥤ (fppfTotalSituation A).totalCategory :=
-  etaleToSlicesTotal A ⋙ SimplicialOver.toAssociatedTotal A.left A.hom
+  etaleToSlicesTotal A ⋙ CategoryTheory.SimplicialOver.toAssociatedTotal A.left A.hom
 
 /-- The comparison of the two presentations of the total site commutes with the inclusions of a
 simplicial degree. -/
 abbrev slicesToAssociatedSquare (n : SimplexCategory) :=
-  TwoSquare.mk _ _ _ _ (Grothendieck.ιCompMap (SimplicialOver.toSlices A.left A.hom) (op n)).inv
+  TwoSquare.mk _ _ _ _ (Grothendieck.ιCompMap (CategoryTheory.SimplicialOver.toSlices A.left A.hom) (op n)).inv
 
 /-- The square comparing the two presentations of the total site with the inclusions of simplicial
 degree `n` is Guitart exact. -/
 instance guitartExact_slicesToAssociatedSquare (n : SimplexCategory) :
     (slicesToAssociatedSquare A n).GuitartExact :=
-  haveI : ((SimplicialOver.toSlices A.left A.hom).app (op n)).toFunctor.IsEquivalence :=
+  haveI : ((CategoryTheory.SimplicialOver.toSlices A.left A.hom).app (op n)).toFunctor.IsEquivalence :=
     inferInstanceAs
-      (SimplicialOver.componentOverEquivalence A.left A.hom (op n)).inverse.IsEquivalence
-  haveI : (Grothendieck.map (SimplicialOver.toSlices A.left A.hom)).IsEquivalence :=
-    Functor.isEquivalence_of_iso (SimplicialOver.associatedTotalEquivalenceInverseIso A.left A.hom)
+      (CategoryTheory.SimplicialOver.componentOverEquivalence A.left A.hom (op n)).inverse.IsEquivalence
+  haveI : (Grothendieck.map (CategoryTheory.SimplicialOver.toSlices A.left A.hom)).IsEquivalence :=
+    Functor.isEquivalence_of_iso (CategoryTheory.SimplicialOver.associatedTotalEquivalenceInverseIso A.left A.hom)
   haveI : IsIso (slicesToAssociatedSquare A n) :=
     inferInstanceAs
-      (IsIso (Grothendieck.ιCompMap (SimplicialOver.toSlices A.left A.hom) (op n)).inv)
+      (IsIso (Grothendieck.ιCompMap (CategoryTheory.SimplicialOver.toSlices A.left A.hom) (op n)).inv)
   TwoSquare.guitartExact_of_isEquivalence_of_isIso' _
 
 /-- The square of component inclusions of the comparison functor `u`. -/
 abbrev etaleToFppfSquare (n : SimplexCategory) :
     TwoSquare (etaleToFppfDegree A n)
-      (SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation n)
-      (SimplicialSiteSituation.componentFunctor (fppfTotalSituation A) n)
+      (CategoryTheory.SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation n)
+      (CategoryTheory.SimplicialSiteSituation.componentFunctor (fppfTotalSituation A) n)
       (etaleToFppfTotal A) :=
   (etaleToSlicesSquare A n).hComp (slicesToAssociatedSquare A n)
 
@@ -148,7 +150,7 @@ instance isIso_etaleToFppfSquare (n : SimplexCategory) :
     IsIso (etaleToFppfSquare A n) := by
   have h₁ : IsIso (slicesToAssociatedSquare A n) :=
     inferInstanceAs
-      (IsIso (Grothendieck.ιCompMap (SimplicialOver.toSlices A.left A.hom) (op n)).inv)
+      (IsIso (Grothendieck.ιCompMap (CategoryTheory.SimplicialOver.toSlices A.left A.hom) (op n)).inv)
   have key : ∀ x, IsIso (((etaleToSlicesSquare A n).hComp (slicesToAssociatedSquare A n)).app x) :=
     fun x ↦ by
       have e := TwoSquare.hComp_app (etaleToSlicesSquare A n) (slicesToAssociatedSquare A n) x
@@ -156,10 +158,10 @@ instance isIso_etaleToFppfSquare (n : SimplexCategory) :
         @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ h₁ _
       have a₂ : IsIso ((etaleToSlicesSquare A n).app x) :=
         NatIso.isIso_app_of_isIso _ _
-      have a₃ : IsIso ((Grothendieck.map (SimplicialOver.toSlices A.left A.hom)).map
+      have a₃ : IsIso ((Grothendieck.map (CategoryTheory.SimplicialOver.toSlices A.left A.hom)).map
           ((etaleToSlicesSquare A n).app x)) := Functor.map_isIso _ _
       have : IsIso ((slicesToAssociatedSquare A n).app ((etaleToSlice A n).obj x) ≫
-          (Grothendieck.map (SimplicialOver.toSlices A.left A.hom)).map
+          (Grothendieck.map (CategoryTheory.SimplicialOver.toSlices A.left A.hom)).map
             ((etaleToSlicesSquare A n).app x)) := IsIso.comp_isIso
       exact (congrArg (fun f ↦ IsIso f) e).mpr this
   exact @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ key
@@ -170,16 +172,16 @@ instance isIso_etaleToFppfSquare (n : SimplexCategory) :
 `U_n` is a morphism of sites: it is the equivalence of the component with `U_{n, spaces, étale}`
 followed by the morphism of sites `a_{U_n}` of Section 0DGE. -/
 theorem etaleToSlice_isMorphismOfSites (n : SimplexCategory) :
-    (etaleToSlice A n).IsMorphismOfSites (EtaleComponent.precoverage (A := A) n).toGrothendieck
-      ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n))) := by
-  have hR : (realizeFunctor (A := A) n).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (etaleToSlice A n) (EtaleComponent.precoverage (A := A) n).toGrothendieck
+      ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n)))) := by
+  have hR : (CategoryTheory.Functor.IsMorphismOfSites (realizeFunctor (A := A) n)
       (EtaleComponent.precoverage (A := A) n).toGrothendieck
-      (SpacesEtale.topology B S hS (A.left.obj (op n))) :=
-    Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminalFinal n)
+      (SpacesEtale.topology B S hS (A.left.obj (op n)))) :=
+    CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminalFinal n)
       ((isTerminalFinal n).isTerminalObj (realizeFunctor n) _)
-  have hI : (SpacesEtale.inclusion B S hS (A.left.obj (op n))).IsMorphismOfSites
+  have hI : (CategoryTheory.Functor.IsMorphismOfSites (SpacesEtale.inclusion B S hS (A.left.obj (op n)))
       (SpacesEtale.topology B S hS (A.left.obj (op n)))
-      ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n))) := by
+      ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n)))) := by
     rw [fppfPretopology_toGrothendieck]
     exact spacesEtaleInclusion_isMorphismOfSites_fppf _
   exact hR.comp hI
@@ -187,31 +189,31 @@ theorem etaleToSlice_isMorphismOfSites (n : SimplexCategory) :
 /-- The identification of the fppf site of `U_n` with the component of degree `n` of the fppf
 total site is a morphism of sites. -/
 theorem toComponentOver_isMorphismOfSites (n : SimplexCategory) :
-    (SimplicialOver.toComponentOver A.left A.hom (op n)).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (CategoryTheory.SimplicialOver.toComponentOver A.left A.hom (op n))
       ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n)))
-      (SemiRepresentable.componentwiseTopology
+      (CategoryTheory.SemiRepresentable.componentwiseTopology
+        ((fppfPretopology B S hS).toGrothendieck.over A.right)
+        ((fppfHypercover A).obj (op n)))) :=
+  have : (CategoryTheory.SimplicialOver.toComponentOver A.left A.hom (op n)).IsEquivalence :=
+    inferInstanceAs
+      (CategoryTheory.SimplicialOver.componentOverEquivalence A.left A.hom (op n)).inverse.IsEquivalence
+  have : (CategoryTheory.SimplicialOver.toComponentOver A.left A.hom (op n)).IsContinuous
+      ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n)))
+      (CategoryTheory.SemiRepresentable.componentwiseTopology
         ((fppfPretopology B S hS).toGrothendieck.over A.right)
         ((fppfHypercover A).obj (op n))) :=
-  have : (SimplicialOver.toComponentOver A.left A.hom (op n)).IsEquivalence :=
     inferInstanceAs
-      (SimplicialOver.componentOverEquivalence A.left A.hom (op n)).inverse.IsEquivalence
-  have : (SimplicialOver.toComponentOver A.left A.hom (op n)).IsContinuous
-      ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n)))
-      (SemiRepresentable.componentwiseTopology
-        ((fppfPretopology B S hS).toGrothendieck.over A.right)
-        ((fppfHypercover A).obj (op n))) :=
-    inferInstanceAs
-      ((SimplicialOver.componentOverEquivalence A.left A.hom (op n)).inverse.IsContinuous _ _)
-  Functor.isMorphismOfSites_of_isTerminal _ _ _ Over.mkIdTerminal
+      ((CategoryTheory.SimplicialOver.componentOverEquivalence A.left A.hom (op n)).inverse.IsContinuous _ _)
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ Over.mkIdTerminal
     (Over.mkIdTerminal.isTerminalObj _ _)
 
 /-- **The comparison in simplicial degree `n` is a morphism of sites**: `V ↦ V/U_n` from the
 component of degree `n` of `U_étale` to the component of degree `n` of the fppf total site. -/
 theorem etaleToFppfDegree_isMorphismOfSites (n : SimplexCategory) :
-    (etaleToFppfDegree A n).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (etaleToFppfDegree A n)
       ((etaleSimplicialSite A).situation.componentTopology n)
-      ((fppfTotalSituation A).componentTopology n) := by
-  rw [SimplicialSemiRepresentable.componentTopology_eq]
+      ((fppfTotalSituation A).componentTopology n)) := by
+  rw [CategoryTheory.SimplicialSemiRepresentable.componentTopology_eq]
   exact (etaleToSlice_isMorphismOfSites A n).comp (toComponentOver_isMorphismOfSites A n)
 
 /-- The comparison functor `V ↦ V/U_n` in simplicial degree `n` is continuous. -/
@@ -224,12 +226,12 @@ instance etaleToFppfDegree_isContinuous (n : SimplexCategory) :
 
 /-- The inclusion of the component of degree `n` into `(Spaces/U)_total` is continuous. -/
 theorem slices_ι_isContinuous (n : SimplexCategory) :
-    (Grothendieck.ι (SimplicialOver.slices A.left) (op n)).IsContinuous
+    (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op n)).IsContinuous
       ((fppfPretopology B S hS).toGrothendieck.over (A.left.obj (op n)))
-      (SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left) := by
-  have h := SimplicialSiteSituation.componentFunctor_isContinuous
-    (SimplicialOver.situation (fppfPretopology B S hS).toGrothendieck A.left) n
-  rw [SimplicialOver.componentTopology_eq] at h
+      (CategoryTheory.SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left) := by
+  have h := CategoryTheory.SimplicialSiteSituation.componentFunctor_isContinuous
+    (CategoryTheory.SimplicialOver.situation (fppfPretopology B S hS).toGrothendieck A.left) n
+  rw [CategoryTheory.SimplicialOver.componentTopology_eq] at h
   exact h
 
 /-- **The functor `U_étale ⥤ (Spaces/U)_total` is continuous.** A covering family of `U_étale`
@@ -237,7 +239,7 @@ lies in one simplicial degree, where its pairwise fibre products are computed an
 the inclusion of that degree; there the functor is `V ↦ V/U_n`, which is continuous. -/
 instance etaleToSlicesTotal_isContinuous :
     (etaleToSlicesTotal A).IsContinuous (etaleSimplicialSite A).totalTopology
-      (SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left) where
+      (CategoryTheory.SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left) where
   op_comp_isSheaf_of_types G := by
     have : (etaleSimplicialSite A).totalCoverage.HasPullbacks :=
       (etaleSimplicialSite A).totalCoverage_hasPullbacks
@@ -257,13 +259,13 @@ instance etaleToSlicesTotal_isContinuous :
         b.unop).preservesPairwisePullbacks_of_mem hT
     refine (Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks _ _ T).mp ?_
     have hc := @Functor.isContinuous_comp _ _ _ _ _ _ (etaleToSlice A b.unop)
-      (Grothendieck.ι (SimplicialOver.slices A.left) (op b.unop)) _ _ _
+      (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op b.unop)) _ _ _
       (etaleToSlice_isMorphismOfSites A b.unop).isContinuous (slices_ι_isContinuous A b.unop)
     have hsh := hc.op_comp_isSheaf_of_types G
     have e : (CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b).op ⋙
         (etaleToSlicesTotal A).op ⋙ G.obj =
         (etaleToSlice A b.unop ⋙
-          Grothendieck.ι (SimplicialOver.slices A.left) (op b.unop)).op ⋙ G.obj := by
+          Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) (op b.unop)).op ⋙ G.obj := by
       rw [etaleToSlice_comp_ι]
       rfl
     rw [e]
@@ -272,21 +274,21 @@ instance etaleToSlicesTotal_isContinuous :
 /-- The comparison `(Spaces/U)_total ⥤ (Spaces/U)_{fppf,total}` of the two presentations of the
 fppf total site is continuous. -/
 instance toAssociatedTotal_isContinuous :
-    (SimplicialOver.toAssociatedTotal A.left A.hom).IsContinuous
-      (SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left)
-      (SimplicialOver.associatedTotalTopology A.left A.hom
+    (CategoryTheory.SimplicialOver.toAssociatedTotal A.left A.hom).IsContinuous
+      (CategoryTheory.SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left)
+      (CategoryTheory.SimplicialOver.associatedTotalTopology A.left A.hom
         (fppfPretopology B S hS).toGrothendieck) :=
-  haveI := SimplicialOver.associatedTotalEquivalence_inverse_isDenseSubsite A.left A.hom
+  haveI := CategoryTheory.SimplicialOver.associatedTotalEquivalence_inverse_isDenseSubsite A.left A.hom
     (fppfPretopology B S hS).toGrothendieck
-  Functor.isContinuous_of_iso (SimplicialOver.associatedTotalEquivalenceInverseIso A.left A.hom) _ _
+  Functor.isContinuous_of_iso (CategoryTheory.SimplicialOver.associatedTotalEquivalenceInverseIso A.left A.hom) _ _
 
 /-- **The comparison functor `u : U_étale ⥤ (Spaces/U)_{fppf,total}` is continuous.** -/
 instance etaleToFppfTotal_isContinuous :
     (etaleToFppfTotal A).IsContinuous (etaleSimplicialSite A).situation.totalTopology
       (fppfTotalSituation A).totalTopology :=
   @Functor.isContinuous_comp _ _ _ _ _ _ (etaleToSlicesTotal A)
-    (SimplicialOver.toAssociatedTotal A.left A.hom) _
-    (SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left) _
+    (CategoryTheory.SimplicialOver.toAssociatedTotal A.left A.hom) _
+    (CategoryTheory.SimplicialOver.totalTopology (fppfPretopology B S hS).toGrothendieck A.left) _
     (etaleToSlicesTotal_isContinuous A) (toAssociatedTotal_isContinuous A)
 
 /-! ### The morphism of topoi `h` -/
@@ -295,7 +297,7 @@ instance etaleToFppfTotal_isContinuous :
 simplicial degree `n` is the inverse image along the comparison of degree `n` of the restriction
 to degree `n`. -/
 def etaleToFppfBeckChevalleyIsoTypes (n : SimplexCategory) :=
-  TwoSquare.sheafBeckChevalleyIso (etaleToFppfSquare A n)
+  CategoryTheory.TwoSquare.sheafBeckChevalleyIso (etaleToFppfSquare A n)
     ((etaleToFppfTotal A).sheafAdjunctionContinuous (Type (u + 1))
       (etaleSimplicialSite A).situation.totalTopology (fppfTotalSituation A).totalTopology)
     ((etaleToFppfDegree A n).sheafAdjunctionContinuous (Type (u + 1))
@@ -306,14 +308,14 @@ def etaleToFppfBeckChevalleyIsoTypes (n : SimplexCategory) :=
 the inverse image along `u` is left exact, because restricted to each simplicial degree it is the
 inverse image along the morphism of sites `V ↦ V/U_n` (Stacks 0D96). -/
 theorem etaleToFppfTotal_isMorphismOfSites :
-    (etaleToFppfTotal A).IsMorphismOfSites (etaleSimplicialSite A).situation.totalTopology
-      (fppfTotalSituation A).totalTopology := by
-  rw [Functor.isMorphismOfSites_iff_preservesFiniteLimits]
-  refine SimplicialSiteSituation.preservesFiniteLimits_of_restrict_inr
-    (SimplicialSemiRepresentable.simplicialSite
+    (CategoryTheory.Functor.IsMorphismOfSites (etaleToFppfTotal A) (etaleSimplicialSite A).situation.totalTopology
+      (fppfTotalSituation A).totalTopology) := by
+  rw [CategoryTheory.Functor.isMorphismOfSites_iff_preservesFiniteLimits]
+  refine CategoryTheory.SimplicialSiteSituation.preservesFiniteLimits_of_restrict_inr
+    (CategoryTheory.SimplicialSemiRepresentable.simplicialSite
       ((fppfPretopology B S hS).toGrothendieck.over A.right)
       (fppfHypercover A)) _ fun n ↦ ?_
-  have h₁ := SimplicialSiteSituation.restrict_preservesFiniteLimits
+  have h₁ := CategoryTheory.SimplicialSiteSituation.restrict_preservesFiniteLimits
     (etaleSimplicialSite A).situation n
   have h₂ := (etaleToFppfDegree_isMorphismOfSites A n).preservesFiniteLimits
   have h₃ := @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ h₁ h₂
@@ -327,3 +329,4 @@ def etaleFppfComparisonMorphism :
   (etaleToFppfTotal_isMorphismOfSites A).morphismOfTopoi
 
 end AlgebraicGeometry.Space
+end Stacks

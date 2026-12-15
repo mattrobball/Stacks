@@ -115,7 +115,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] {F G : C ⥤ D}
 
 /-- Invertibility of a natural transformation at an object only depends on the isomorphism class
 of that object. -/
-lemma isIso_app_of_iso (τ : F ⟶ G) {X Y : C} (e : X ≅ Y) (hX : IsIso (τ.app X)) :
+lemma _root_.Stacks.CategoryTheory.NatTrans.isIso_app_of_iso (τ : F ⟶ G) {X Y : C} (e : X ≅ Y) (hX : IsIso (τ.app X)) :
     IsIso (τ.app Y) := by
   rw [show τ.app Y = inv (F.map e.hom) ≫ τ.app X ≫ G.map e.hom by
     rw [← τ.naturality e.hom, IsIso.inv_hom_id_assoc]]
@@ -128,7 +128,7 @@ colimit cocone.
 This is `StacksDraft.CompactDevissage.isIso_app_of_isColimit` with the two preservation facts as
 *explicit* arguments instead of instance arguments, and the general-shape form of
 `CategoryTheory.NatTrans.isIso_app_of_isColimit_cofan`. -/
-lemma isIso_app_of_isColimit_mapCocone {J : Type*} [Category J] {Z : J ⥤ C} (τ : F ⟶ G)
+lemma _root_.Stacks.CategoryTheory.NatTrans.isIso_app_of_isColimit_mapCocone {J : Type*} [Category J] {Z : J ⥤ C} (τ : F ⟶ G)
     (c : Cocone Z) (hF : IsColimit (F.mapCocone c)) (hG : IsColimit (G.mapCocone c))
     (h : ∀ j, IsIso (τ.app (Z.obj j))) : IsIso (τ.app c.pt) := by
   let e : Z ⋙ F ≅ Z ⋙ G :=

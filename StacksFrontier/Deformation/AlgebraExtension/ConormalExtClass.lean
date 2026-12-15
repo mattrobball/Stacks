@@ -35,7 +35,7 @@ sheaves. Hence so is the second.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.FreeAlgebra
 open Stacks.SheafOfModules (presentation presentationConormalSequence
@@ -55,12 +55,12 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- **The sign**: the chain-map class of `δ` is minus the two-term class of `δ`. -/
-theorem presentationConormalExtClass_eq_neg {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
+theorem _root_.Stacks.Deformation.AlgebraExtension.presentationConormalExtClass_eq_neg {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
     [Presheaf.IsLocallySurjective J (presentation J A O a E α).hom]
     (δ : (presentationConormalSequence.{u, u, u, u} J A O a E α).X₁ ⟶ G) :
     presentationConormalExtClass.{u, u, u, t} J A O a E α G δ =
-      -(presentationTwoTerm a E α).conormalExtClass G δ :=
-  CochainComplex.Q_map_doubleToSingleNegOne_comp_shiftIso_inv _ δ
+      -(Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G δ :=
+  Stacks.CochainComplex.Q_map_doubleToSingleNegOne_comp_shiftIso_inv _ δ
 
 section Naturality
 
@@ -71,7 +71,7 @@ variable {E₁ E₂ : Cᵒᵖ ⥤ Type u} (h : E₁ ⟶ E₂) {α₁ : E₁ ⟶ 
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Naturality of the chain-map class in the presentation.** -/
-theorem presentationConormalExtClass_naturality
+theorem _root_.Stacks.Deformation.AlgebraExtension.presentationConormalExtClass_naturality
     (δ : (presentationConormalSequence.{u, u, u, u} J A O a E₂ α₂).X₁ ⟶ G) :
     DerivedCategory.Q.map (presentationNaiveCotangentComplexMap.{u, u, u, u} J A E₁ E₂ h O a
         α₁ α₂ hα) ≫ presentationConormalExtClass.{u, u, u, t} J A O a E₂ α₂ G δ =
@@ -88,63 +88,63 @@ theorem presentationConormalExtClass_naturality
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Naturality of the two-term class in the presentation.** -/
-theorem conormalExtClass_naturality
+theorem _root_.Stacks.Deformation.AlgebraExtension.conormalExtClass_naturality
     (δ : (presentationConormalSequence.{u, u, u, u} J A O a E₂ α₂).X₁ ⟶ G) :
     DerivedCategory.Q.map (presentationNaiveCotangentComplexMap.{u, u, u, u} J A E₁ E₂ h O a
-        α₁ α₂ hα) ≫ (presentationTwoTerm a E₂ α₂).conormalExtClass G δ =
-      (presentationTwoTerm a E₁ α₁).conormalExtClass G
+        α₁ α₂ hα) ≫ (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E₂ α₂).conormalExtClass G δ =
+      (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E₁ α₁).conormalExtClass G
         (presentationConormalMap.{u, u, u, u} J A E₁ E₂ h O a α₁ α₂ hα ≫ δ) := by
-  have h1 := presentationConormalExtClass_naturality G h hα δ
-  rw [presentationConormalExtClass_eq_neg, presentationConormalExtClass_eq_neg] at h1
+  have h1 := Stacks.Deformation.AlgebraExtension.presentationConormalExtClass_naturality G h hα δ
+  rw [Stacks.Deformation.AlgebraExtension.presentationConormalExtClass_eq_neg, Stacks.Deformation.AlgebraExtension.presentationConormalExtClass_eq_neg] at h1
   exact neg_inj.1 ((Preadditive.comp_neg _ _).symm.trans h1)
 
 end Naturality
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- The two-term class is additive. -/
-theorem conormalExtClass_sub {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
+theorem _root_.Stacks.Deformation.AlgebraExtension.conormalExtClass_sub {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
     [Presheaf.IsLocallySurjective J (presentation J A O a E α).hom]
     (δ δ' : (presentationConormalSequence.{u, u, u, u} J A O a E α).X₁ ⟶ G) :
-    (presentationTwoTerm a E α).conormalExtClass G (δ - δ') =
-      (presentationTwoTerm a E α).conormalExtClass G δ -
-        (presentationTwoTerm a E α).conormalExtClass G δ' :=
-  (congrArg ((presentationTwoTerm a E α).proj ≫ ·)
+    (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G (δ - δ') =
+      (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G δ -
+        (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G δ' :=
+  (congrArg ((Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).proj ≫ ·)
     ((DerivedCategory.singleFunctor _ 0 ⋙ shiftFunctor _ (1 : ℤ)).map_sub)).trans
     (Preadditive.comp_sub _ _ _)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- The two-term class commutes with negation. -/
-theorem conormalExtClass_neg {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
+theorem _root_.Stacks.Deformation.AlgebraExtension.conormalExtClass_neg {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
     [Presheaf.IsLocallySurjective J (presentation J A O a E α).hom]
     (δ : (presentationConormalSequence.{u, u, u, u} J A O a E α).X₁ ⟶ G) :
-    (presentationTwoTerm a E α).conormalExtClass G (-δ) =
-      -(presentationTwoTerm a E α).conormalExtClass G δ :=
-  (congrArg ((presentationTwoTerm a E α).proj ≫ ·)
+    (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G (-δ) =
+      -(Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G δ :=
+  (congrArg ((Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).proj ≫ ·)
     ((DerivedCategory.singleFunctor _ 0 ⋙ shiftFunctor _ (1 : ℤ)).map_neg)).trans
     (Preadditive.comp_neg _ _)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- Two morphisms out of `ℐ/ℐ²` with the same two-term class differ by `θ ∘ d`. -/
-theorem exists_d_comp_eq_sub_of_conormalExtClass_eq {E : Cᵒᵖ ⥤ Type u}
+theorem _root_.Stacks.Deformation.AlgebraExtension.exists_d_comp_eq_sub_of_conormalExtClass_eq {E : Cᵒᵖ ⥤ Type u}
     {α : E ⟶ underlyingPresheaf J O} [Presheaf.IsLocallySurjective J (presentation J A O a E α).hom]
     {δ δ' : (presentationConormalSequence.{u, u, u, u} J A O a E α).X₁ ⟶ G}
-    (h : (presentationTwoTerm a E α).conormalExtClass G δ =
-      (presentationTwoTerm a E α).conormalExtClass G δ') :
+    (h : (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G δ =
+      (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G δ') :
     ∃ θ : (presentationConormalSequence.{u, u, u, u} J A O a E α).X₂ ⟶ G,
       (presentationConormalSequence.{u, u, u, u} J A O a E α).f ≫ θ = δ - δ' :=
-  ((presentationTwoTerm a E α).conormalExtClass_eq_zero_iff G (δ - δ')).1
-    ((conormalExtClass_sub G δ δ').trans ((congrArg (_ - ·) h.symm).trans (sub_self _)))
+  ((Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass_eq_zero_iff G (δ - δ')).1
+    ((Stacks.Deformation.AlgebraExtension.conormalExtClass_sub G δ δ').trans ((congrArg (_ - ·) h.symm).trans (sub_self _)))
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- The two-term class is natural in the module. -/
-theorem conormalExtClass_comp {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
+theorem _root_.Stacks.Deformation.AlgebraExtension.conormalExtClass_comp {E : Cᵒᵖ ⥤ Type u} {α : E ⟶ underlyingPresheaf J O}
     [Presheaf.IsLocallySurjective J (presentation J A O a E α).hom] {G' : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf O)}
     (δ : (presentationConormalSequence.{u, u, u, u} J A O a E α).X₁ ⟶ G) (g : G ⟶ G') :
-    (presentationTwoTerm a E α).conormalExtClass G δ ≫
+    (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G δ ≫
         ((DerivedCategory.singleFunctor _ 0).map g)⟦(1 : ℤ)⟧' =
-      (presentationTwoTerm a E α).conormalExtClass G' (δ ≫ g) :=
-  (Category.assoc _ _ _).trans (congrArg ((presentationTwoTerm a E α).proj ≫ ·)
+      (Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).conormalExtClass G' (δ ≫ g) :=
+  (Category.assoc _ _ _).trans (congrArg ((Stacks.Deformation.AlgebraExtension.presentationTwoTerm a E α).proj ≫ ·)
     (((shiftFunctor _ (1 : ℤ)).map_comp _ _).symm.trans
       (congrArg (shiftFunctor _ (1 : ℤ)).map
         ((DerivedCategory.singleFunctor _ 0).map_comp _ _).symm)))

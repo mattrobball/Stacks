@@ -71,9 +71,10 @@ category of `X` is a hypothesis with its own universe.
 * [The Stacks Project, Lemma 20.46.2 (08C5)](https://stacks.math.columbia.edu/tag/08C5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
   StrictlyPerfect
 
 namespace CategoryTheory
@@ -97,6 +98,7 @@ public theorem epi_homologyMap_iso_hom {C : Type u₁} [Category.{v₁} C] [Abel
 end CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v₁ u₁
 
@@ -252,10 +254,11 @@ public theorem isStrictlyPerfect_stupidTruncGE {K : CochainComplex (OXMod.{u, u}
 end StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- A strictly perfect approximation of a complex of `𝒪_U`-modules in degrees `≥ m` restricts to
 one over any smaller open subspace: restriction preserves strict perfection and is exact, and the
@@ -275,11 +278,11 @@ public theorem exists_restricted_approximation {U V : Opens X.carrier} (h : V �
     isStrictlyPerfect_restrictModulesOfLE h hP,
     ((restrictModulesOfLE X h).mapHomologicalComplex (ComplexShape.up ℤ)).map α ≫
       (restrictComplexOfLEIso X h A).hom,
-    fun j hj => isIso_homologyMap_comp _ _ j
-      (isIso_homologyMap_mapHomologicalComplex _ α j (hα j hj))
-      (isIso_homologyMap_iso_hom _ j),
-    epi_homologyMap_comp _ _ m
-      (epi_homologyMap_mapHomologicalComplex _ α m hα₀) (epi_homologyMap_iso_hom _ m)⟩
+    fun j hj => CategoryTheory.isIso_homologyMap_comp _ _ j
+      (CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ α j (hα j hj))
+      (CategoryTheory.isIso_homologyMap_iso_hom _ j),
+    CategoryTheory.epi_homologyMap_comp _ _ m
+      (CategoryTheory.epi_homologyMap_mapHomologicalComplex _ α m hα₀) (CategoryTheory.epi_homologyMap_iso_hom _ m)⟩
 
 /-- Two complexes of `𝒪_X`-modules which are `a`-, resp. `b`-pseudo-coherent have strictly
 perfect approximations over a *common* open neighbourhood of any given point: intersect the two
@@ -317,7 +320,7 @@ induced by the homotopy; the five and four lemmas applied to the long exact coho
 of the two mapping-cone triangles give the two clauses. Stated separately from
 `AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_mappingCone` so that the cohomological
 bookkeeping and the geometry are elaborated in different declarations. -/
-public theorem exists_pseudoCoherent_mappingCone_map {Y : RingedSpace.{u, u}}
+public theorem exists_pseudoCoherent_mappingCone_map {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {P E A B : CochainComplex (OXMod.{u, u} Y) ℤ} {γ : P ⟶ E} {f : A ⟶ B} {α : P ⟶ A} {β : E ⟶ B}
     (hP : IsStrictlyPerfect P) (hE : IsStrictlyPerfect E) (H : Homotopy (γ ≫ β) (α ≫ f)) (m : ℤ)
     (hα : ∀ j : ℤ, m + 1 < j → IsIso (HomologicalComplex.homologyMap α j))
@@ -331,7 +334,7 @@ public theorem exists_pseudoCoherent_mappingCone_map {Y : RingedSpace.{u, u}}
   refine ⟨CochainComplex.mappingCone γ, isStrictlyPerfect_mappingCone γ hP hE,
     CochainComplex.mappingCone.mapOfHomotopy H, ?_, ?_⟩
   · intro i hi
-    refine isIso_homologyMap_mappingCone_of_homotopy H i ?_ (hβ i hi) (hα (i + 1) (by omega)) ?_
+    refine CategoryTheory.isIso_homologyMap_mappingCone_of_homotopy H i ?_ (hβ i hi) (hα (i + 1) (by omega)) ?_
     · by_cases heq : i = m + 1
       · subst i
         exact hα₀
@@ -339,7 +342,7 @@ public theorem exists_pseudoCoherent_mappingCone_map {Y : RingedSpace.{u, u}}
         exact IsIso.epi_of_iso _
     · have := hβ (i + 1) (by omega)
       exact IsIso.mono_of_iso _
-  · refine epi_homologyMap_mappingCone_of_homotopy H m hβ₀ hα₀ ?_
+  · refine CategoryTheory.epi_homologyMap_mappingCone_of_homotopy H m hβ₀ hα₀ ?_
     have := hβ (m + 1) (by omega)
     exact IsIso.mono_of_iso _
 
@@ -348,7 +351,7 @@ to vanish in every degree below `m`: replace it by its stupid truncation in degr
 inclusion is an isomorphism on cohomology above `m` and an epimorphism in degree `m`. The open
 subspace over which the approximation lives plays no role, so this is stated for an arbitrary
 ringed space and an arbitrary target complex. -/
-public theorem exists_bounded_approximation {Y : RingedSpace.{u, u}}
+public theorem exists_bounded_approximation {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {A P₀ : CochainComplex (OXMod.{u, u} Y) ℤ} (m : ℤ)
     (hP₀ : IsStrictlyPerfect P₀) (α₀ : P₀ ⟶ A)
     (hα₀ : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α₀ j))
@@ -363,9 +366,9 @@ public theorem exists_bounded_approximation {Y : RingedSpace.{u, u}}
     StrictlyPerfect.isStrictlyPerfect_stupidTruncGE hP₀ m,
     fun j hj => CochainComplex.isZero_stupidTruncGE_X P₀ m j hj,
     CochainComplex.stupidTruncGEIncl P₀ m ≫ α₀,
-    fun j hj => isIso_homologyMap_comp _ _ j
+    fun j hj => CategoryTheory.isIso_homologyMap_comp _ _ j
       (CochainComplex.isIso_homologyMap_stupidTruncGEIncl P₀ m j hj) (hα₀ j hj),
-    epi_homologyMap_comp _ _ m
+    CategoryTheory.epi_homologyMap_comp _ _ m
       (CochainComplex.epi_homologyMap_stupidTruncGEIncl P₀ m) hα₀epi⟩
 
 /-- The mapping cone of the restriction to a smaller open subspace `W ≤ U` of the restriction
@@ -375,7 +378,7 @@ cone of `f`.
 Restriction is additive, so it commutes with the mapping cone
 (`CochainComplex.mappingCone.mapHomologicalComplexIso`), and restricting to `U` and then to `W`
 is restricting to `W` (`AlgebraicGeometry.RingedSpace.restrictComplexOfLEIso`). -/
-public def mappingConeRestrictComplexOfLEIso (X : RingedSpace.{u, u}) {U W : Opens X.carrier}
+public def mappingConeRestrictComplexOfLEIso (X : AlgebraicGeometry.RingedSpace.{u, u}) {U W : Opens X.carrier}
     (hWU : W ≤ U) {A B : CochainComplex (OXMod.{u, u} X) ℤ} (f : A ⟶ B) :
     CochainComplex.mappingCone
         (((restrictModulesOfLE X hWU).mapHomologicalComplex (ComplexShape.up ℤ)).map
@@ -417,13 +420,13 @@ public theorem isPseudoCoherentComplexFrom_mappingCone
   obtain ⟨D, hD, δ, hδ, hδepi⟩ := exists_pseudoCoherent_mappingCone_map
     (isStrictlyPerfect_restrictModulesOfLE hWU hP) (isStrictlyPerfect_restrictModulesOfLE hWU hQ)
     (H.trans (Homotopy.ofEq (Functor.map_comp _ _ _))) m
-    (fun j hj => isIso_homologyMap_mapHomologicalComplex _ α j (hα j hj))
-    (epi_homologyMap_mapHomologicalComplex _ α (m + 1) hαepi)
-    (fun j hj => isIso_homologyMap_mapHomologicalComplex _ β j (hβ j hj))
-    (epi_homologyMap_mapHomologicalComplex _ β m hβepi)
+    (fun j hj => CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ α j (hα j hj))
+    (CategoryTheory.epi_homologyMap_mapHomologicalComplex _ α (m + 1) hαepi)
+    (fun j hj => CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ β j (hβ j hj))
+    (CategoryTheory.epi_homologyMap_mapHomologicalComplex _ β m hβepi)
   exact ⟨W, hxW, D, hD, δ ≫ (mappingConeRestrictComplexOfLEIso X hWU f).hom,
-    fun j hj => isIso_homologyMap_comp _ _ j (hδ j hj) (isIso_homologyMap_iso_hom _ j),
-    epi_homologyMap_comp _ _ m hδepi (epi_homologyMap_iso_hom _ m)⟩
+    fun j hj => CategoryTheory.isIso_homologyMap_comp _ _ j (hδ j hj) (CategoryTheory.isIso_homologyMap_iso_hom _ j),
+    CategoryTheory.epi_homologyMap_comp _ _ m hδepi (CategoryTheory.epi_homologyMap_iso_hom _ m)⟩
 
 /-- Shifting a complex of `𝒪_X`-modules by `n` shifts the pseudo-coherence bound by `-n`: the
 shift of a strictly perfect approximation approximates the shift. -/
@@ -436,12 +439,12 @@ public theorem IsPseudoCoherentComplexFrom.shift {A : CochainComplex (OXMod.{u, 
   refine ⟨U, hx, P⟦n⟧, isStrictlyPerfect_shift hP n,
     (α⟦n⟧') ≫ ((((restrictModules X U).mapHomologicalComplex
       (ComplexShape.up ℤ)).commShiftIso n).app A).symm.hom, ?_, ?_⟩
-  · refine fun j hj => isIso_homologyMap_comp _ _ j ?_ (isIso_homologyMap_iso_hom _ j)
+  · refine fun j hj => CategoryTheory.isIso_homologyMap_comp _ _ j ?_ (CategoryTheory.isIso_homologyMap_iso_hom _ j)
     exact (NatIso.isIso_map_iff
       ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) 0).shiftIso n j (n + j) rfl)
       α).mpr (hα (n + j) (by omega))
-  · refine epi_homologyMap_comp _ _ (m - n) ?_ (epi_homologyMap_iso_hom _ (m - n))
-    exact (NatIso.epi_map_iff
+  · refine CategoryTheory.epi_homologyMap_comp _ _ (m - n) ?_ (CategoryTheory.epi_homologyMap_iso_hom _ (m - n))
+    exact (CategoryTheory.NatIso.epi_map_iff
       ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) 0).shiftIso n (m - n) m
         (by omega)) α).mpr hα₀
 
@@ -520,3 +523,4 @@ public theorem isPseudoCoherentFrom_obj₁_of_distinguished (m : ℤ)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

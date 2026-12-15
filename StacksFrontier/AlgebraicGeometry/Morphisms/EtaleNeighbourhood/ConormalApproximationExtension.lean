@@ -223,7 +223,7 @@ Noetherianness of the fibre product is not asserted: it needs finite type over a
 base to imply Noetherian (Stacks 01T6), which is not available here, exactly as for the
 extension carried in `HasConormalBoundAlongExtension`. -/
 theorem exists_pointed_extension_fibreProduct
-    {S T T₁ T₂ : Scheme.{u}} [IsNoetherian S] (s : S) (t : T)
+    {S T T₁ T₂ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T)
     (sigma : T.presheaf.stalk t →+* completedStalk S s)
     (g₁ : T₁ ⟶ T) (t₁ : T₁) (hg₁ : g₁ t₁ = t)
     (g₂ : T₂ ⟶ T) (t₂ : T₂) (hg₂ : g₂ t₂ = t)
@@ -311,7 +311,7 @@ factorisations of `σ`.
 The empty case is the identity of `T`, which is where `IsLocalHom σ` is used; for a nonempty
 family it is a consequence of the factorisations. -/
 theorem exists_pointed_extension_merge_family
-    {S T : Scheme.{u}} [IsNoetherian S] (s : S) (t : T)
+    {S T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T)
     (sigma : T.presheaf.stalk t →+* completedStalk S s) (hsigma : IsLocalHom sigma)
     {n : ℕ} (Tf : Fin n → Scheme.{u}) (gf : ∀ k, Tf k ⟶ T) (tf : ∀ k, Tf k)
     (hgf : ∀ k, gf k (tf k) = t)
@@ -375,7 +375,7 @@ Taking the congruence over `𝒪_{T,t}` instead, as
 `Stacks.ConormalApproximation.not_exists_uniform_congruence_bound`. -/
 def HasConormalBoundAlongExtension {S T Y : Scheme.{u}} (p : Y ⟶ T) (s : S) (t : T)
     (sigma : T.presheaf.stalk t →+* completedStalk S s) : Prop :=
-  ∃ (T₁ : Scheme.{u}) (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) (_ : IsNoetherian T₁)
+  ∃ (T₁ : Scheme.{u}) (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) (_ : AlgebraicGeometry.IsNoetherian T₁)
     (_ : LocallyOfFiniteType g) (_ : QuasiCompact g)
     (tau : T₁.presheaf.stalk t₁ →+* completedStalk S s),
     IsLocalHom tau ∧
@@ -402,7 +402,7 @@ resulting unconditional statement is
 `exists_finiteType_pointed_extension_conormalAlgebra_iso_of_isLocalHom`. -/
 theorem exists_finiteType_pointed_extension_conormalAlgebra_iso_of_bound
     {S T Y : Scheme.{u}} (f : T ⟶ S) (p : Y ⟶ T)
-    [IsNoetherian S] [IsNoetherian T] [IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNoetherian Y]
     [LocallyOfFiniteType f] [QuasiCompact f]
     [LocallyOfFiniteType p] [QuasiCompact p]
     (s : S) (t : T) (ht : f t = s)

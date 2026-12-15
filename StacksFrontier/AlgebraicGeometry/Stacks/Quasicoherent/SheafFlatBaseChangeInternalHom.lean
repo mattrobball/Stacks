@@ -43,18 +43,20 @@ global section of `SheafHom(𝒪[p], 𝒪[p])`.
 * [Stacks Project, Tag 0764](https://stacks.math.columbia.edu/tag/0764)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.AlgebraicStacks.essentiallySmall_ringedSite
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 0771, part (7).** For `F` an `𝒪_𝒳`-module of finite presentation and `G` in
 `LQCoh^fbc(𝒪_𝒳)` on an algebraic stack, the internal Hom `SheafHom_{𝒪_𝒳}(F, G)` of `Mod(𝒪_𝒳)`
@@ -67,14 +69,14 @@ cartesian along those arrows is locally quasi-coherent and has the flat base cha
 presentation in Mod(𝒪_𝒳) and G in LQCoh^fbc(𝒪_𝒳), with the flat base change property of 0762 \
 read on sheaves; modules at the module universe u of the schemes"]
 theorem lqcohSheafFbcFppfModules_fppfInternalHom (F G : fppfModules B S hS 𝒳)
-    [F.IsFinitePresentationOnSite]
+    [(SheafOfModules.IsFinitePresentationOnSite F)]
     (hG : lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 G) :
     lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳
       (AlgebraicStacks.fppfInternalHom B S hS 𝒳 F G) := by
   have hT : ∀ {z x : 𝒳.val.val.obj} (φ : z ⟶ x),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (FibredSite.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj)
         (AlgebraicStacks.fppfInternalHom B S hS 𝒳 F G).val φ.op) := fun φ hz hx hφ =>
@@ -86,7 +88,7 @@ theorem lqcohSheafFbcFppfModules_fppfInternalHom (F G : fppfModules B S hS 𝒳)
     (isLocallyQuasicoherent_iff_forall_isIso_restrictionBaseChange B E h S hS _ _
       ((fppfToEtaleModules B S hS 𝒳).obj (AlgebraicStacks.fppfInternalHom B S hS 𝒳 F G))).2
       fun _ _ φ hy hy' hφ => hT φ hy hy' (by
-        have : Etale ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) := hφ
+        have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) := hφ
         infer_instance)
   exact ⟨hL, hasSheafFlatBaseChangeProperty_of_isIso_restrictionBaseChange B E h S hS _ _ _
     fun φ hz hx hφ => hT φ hz hx hφ⟩
@@ -101,8 +103,8 @@ object of `LQCoh^fbc(𝒪_𝒳)`.  It is Stacks 0771 (7) applied to `G ∈ QCoh(
 @[stacks 0GQN "the common value SheafHom(F, G) is an object of LQCoh^fbc(𝒪_𝒳), for F of finite \
 presentation and G quasi-coherent"]
 theorem lqcohSheafFbcFppfModules_fppfInternalHom_of_isQuasicoherentOnSite
-    (F G : Stack.fppfModules B S hS 𝒳) [F.IsFinitePresentationOnSite]
-    (hG : G.IsQuasicoherentOnSite) :
+    (F G : Stack.fppfModules B S hS 𝒳) [(SheafOfModules.IsFinitePresentationOnSite F)]
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 (fppfInternalHom B S hS 𝒳 F G) :=
   lqcohSheafFbcFppfModules_fppfInternalHom B E h S hS 𝒳 F G
     (isQuasicoherentOnSite_le_lqcohSheafFbc B S hS 𝒳 E h G hG)
@@ -110,3 +112,5 @@ theorem lqcohSheafFbcFppfModules_fppfInternalHom_of_isQuasicoherentOnSite
 end AlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end
+end Stacks

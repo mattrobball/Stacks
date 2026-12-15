@@ -55,16 +55,18 @@ of part (2) exist only for `HasDerivedCategory.standard`.
 * [Stacks Project, Tag 07A7](https://stacks.math.columbia.edu/tag/07A7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Homology.DerivedSquare (totalRightDerived totalRightDerivedUnit derivedSquare)
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard bigToSmallAbelianInverseImage_additive
   smallEtaleAbelianInverseImage_additive
@@ -134,3 +136,4 @@ theorem bigToSmallEtale_pushforward_baseChange_of_isProper {X Y : T.Spaces} (f :
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

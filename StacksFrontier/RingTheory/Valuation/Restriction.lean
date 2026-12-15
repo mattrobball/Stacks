@@ -51,7 +51,9 @@ The proof is the divisibility criterion: for `a, b ∈ A` some `c ∈ B` has `a 
 `b c = a` in `B`; when `a ≠ 0` the element `c = b / a` already lies in `K`, hence in `A`.
 -/
 
+namespace Stacks
 namespace Subring
+open scoped _root_.Subring
 
 variable {K L : Type*} [Field K] [Field L]
 
@@ -189,3 +191,5 @@ theorem intersectionSubring_ne_top
   have hfinal : v y ^ d ≤ v y ^ (d - 1) := by
     rwa [← one_mul (v y ^ d), ← hvlead, ← map_pow, ← map_mul, hsum, Valuation.map_neg]
   exact absurd hfinal (not_le.mpr ((pow_lt_pow_iff_right₀ hvy).mpr (by omega)))
+end
+end Stacks

@@ -109,18 +109,20 @@ with the fppf reading: it keeps the tag's own topology and restricts the morphis
 * [Stacks Project, Definition 31.22.1 (Tag 063J)](https://stacks.math.columbia.edu/tag/063J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
 open Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 variable {Seq : ∀ {A : Type u} [CommRing A] {r : ℕ}, (Fin r → A) → Prop}
-variable {Pred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i], Prop}
+variable {Pred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i], Prop}
 
 /-- **The uniform form of Stacks tag 0694 for the fpqc topology, with no quasi-compactness.** A
 condition on immersions that is read off the kernel of a closed factor through any open in which
@@ -137,30 +139,30 @@ theorem immersionProperty_iff_of_fpqcZeroHypercover
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdescSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
-    (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-      (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
+    (hPred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (V : X.Opens)
+      (jV : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
-    (hglue : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] {ι : Type u} (V : ι → X.Opens),
+    (hglue : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] {ι : Type u} (V : ι → X.Opens),
       iSup V = ⊤ → (∀ k, Pred (i.resLE (V k) (i ⁻¹ᵁ V k) le_rfl)) → Pred i)
-    {Z X : Scheme.{u}} (i : Z ⟶ X) (hi : IsImmersion i)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage X) :
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (hi : AlgebraicGeometry.IsImmersion i)
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
     immersionProperty Pred i ↔
       ∀ k, immersionProperty Pred (pullback.snd i (𝒰.f k)) := by
   have _ := immersionProperty_respectsIso hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isStableUnderFlatBaseChange hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isZariskiLocalAtTarget hSeq hPred hglue (Pred := Pred)
   refine Stacks.Descent.iff_of_fpqcZeroHypercover_of_affineDescent _
-    (@IsImmersion : MorphismProperty Scheme.{u}) ?_ i hi 𝒰
+    (@AlgebraicGeometry.IsImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) ?_ i hi 𝒰
   intro S S' T _ _ g hsurj hflat f hf hP
-  have _ : Surjective g := hsurj
-  have _ : Flat g := hflat
+  have _ : AlgebraicGeometry.Surjective g := hsurj
+  have _ : AlgebraicGeometry.Flat g := hflat
   exact immersionProperty_of_pullbackSnd_of_isAffine hSeq hdescSeq hPred g f hf hP
 
 /-- Unwrapping `immersionProperty`: for an immersion, a condition holds iff it holds on the base
 changes, provided the same is true of `immersionProperty Pred`. -/
-private theorem pred_iff_of_immersionProperty_iff {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage X)
+private theorem pred_iff_of_immersionProperty_iff {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage X)
     (key : immersionProperty Pred i ↔
       ∀ k, immersionProperty Pred (pullback.snd i (𝒰.f k))) :
     Pred i ↔ ∀ k, Pred (pullback.snd i (𝒰.f k)) :=
@@ -175,8 +177,8 @@ of the target are, with no quasi-compactness. -/
 @[stacks 0694 "koszul_regular, erratum: morphisms that are immersions; fpqc, no quasi-compactness",
   sga "6 VII 1.5"]
 theorem isKoszulRegularImmersion_iff_of_fpqcZeroHypercover
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage X) :
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
     IsKoszulRegularImmersion i ↔ ∀ k, IsKoszulRegularImmersion (pullback.snd i (𝒰.f k)) := by
   have key := immersionProperty_iff_of_fpqcZeroHypercover
     (Seq := fun f => Koszul.IsKoszulRegular f)
@@ -195,8 +197,8 @@ schemes is `H₁`-regular if and only if its base changes along the members of a
 the target are, with no quasi-compactness. -/
 @[stacks 0694 "h1_regular, erratum: morphisms that are immersions; fpqc, no quasi-compactness"]
 theorem isH1RegularImmersion_iff_of_fpqcZeroHypercover
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage X) :
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
     IsH1RegularImmersion i ↔ ∀ k, IsH1RegularImmersion (pullback.snd i (𝒰.f k)) := by
   have key := immersionProperty_iff_of_fpqcZeroHypercover
     (Seq := fun f => Koszul.IsH1Regular f)
@@ -216,8 +218,8 @@ the target are, with no quasi-compactness. -/
 @[stacks 0694 "quasi_regular, erratum: morphisms that are immersions; fpqc, no quasi-compactness",
   ega "IV 19.1.5" "more general"]
 theorem isQuasiRegularImmersion_iff_of_fpqcZeroHypercover
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage X) :
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
     RegularIdealSheaf.IsQuasiRegularImmersion i ↔
       ∀ k, RegularIdealSheaf.IsQuasiRegularImmersion (pullback.snd i (𝒰.f k)) := by
   have key := immersionProperty_iff_of_fpqcZeroHypercover
@@ -239,3 +241,4 @@ theorem isQuasiRegularImmersion_iff_of_fpqcZeroHypercover
 end AlgebraicGeometry
 
 end
+end Stacks

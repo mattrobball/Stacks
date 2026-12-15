@@ -38,15 +38,17 @@ off its Picard class by Tag 0AYY.
 * [Stacks Project, Tag 0AYY](https://stacks.math.columbia.edu/tag/0AYY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The genus is the dimension of the first cohomology of the structure sheaf, read in the
 `AlgebraicGeometry.cohomologyOverField` spelling that the degree uses. -/
@@ -68,7 +70,7 @@ lemma exists_eval_top_ne_zero_of_nontrivial_h0 (L : X.Modules)
     Stacks.PresheafOfModules.sectionOfTop_val_top L.val t]
   exact ht
 
-variable [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+variable [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
 
 include hdim in
 /-- On a scheme of dimension at most one proper over a field, all cohomology above degree one
@@ -82,7 +84,7 @@ theorem isZero_cohomologyOverField_of_two_le' (F : X.Modules) (m : ℕ) (hm : 2 
 one over a field whose only global functions are the constants, an invertible module of degree at
 least the genus has `h⁰(ℒ) ≥ 1 + h¹(ℒ)`. -/
 theorem one_le_finrank_h0_of_genus_le_invertibleCurveDegree
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : (genus f : ℤ) ≤ @invertibleCurveDegree k _ X f _ hdim L hL) :
     1 + Module.finrank k (cohomologyOverField k f L 1) ≤
@@ -98,7 +100,7 @@ theorem one_le_finrank_h0_of_genus_le_invertibleCurveDegree
 the existence half of the Riemann-Roch formula on a proper scheme of dimension at most one over a
 field whose only global regular functions are the constants. -/
 theorem exists_section_ne_zero_of_genus_le_invertibleCurveDegree
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : (genus f : ℤ) ≤ @invertibleCurveDegree k _ X f _ hdim L hL) :
     ∃ s : L.sections, s.eval (op ⊤) ≠ 0 :=
@@ -113,8 +115,8 @@ theorem exists_section_ne_zero_of_genus_le_invertibleCurveDegree
 On an integral scheme proper of dimension at most one over a field `k` whose only global
 functions are the constants, every Picard class `c` with `deg c ≥ g` is `[𝒪_X(D)]` for an
 effective Cartier divisor `D` finite locally free over `k` of degree `deg c`. -/
-theorem exists_isEffectiveCartierDivisor_picardClass_eq [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (c : Stacks.Picard.ofScheme X)
+theorem exists_isEffectiveCartierDivisor_picardClass_eq [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (c : Stacks.Picard.ofScheme X)
     (hc : (genus f : ℤ) ≤ invertibleCurveDegreeHom k f hdim c) :
     ∃ (D : X.IdealSheafData) (_ : Stacks.Divisors.IsEffectiveCartierDivisor D) (d : ℕ),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) d ∧
@@ -129,7 +131,7 @@ theorem exists_isEffectiveCartierDivisor_picardClass_eq [IsIntegral X]
   have hreg : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s :=
     (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X L.obj s).1 hcart
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   have hrank := isFiniteLocallyFreeOfRank_divisorSubscheme k f hdim D
   have hclass : Stacks.Divisors.picardClass D = c := by
     refine Eq.trans ?_ (Stacks.Picard.classOf_picardRepresentative X.toRingedSpace c)
@@ -142,3 +144,4 @@ theorem exists_isEffectiveCartierDivisor_picardClass_eq [IsIntegral X]
 end AlgebraicGeometry
 
 end
+end Stacks

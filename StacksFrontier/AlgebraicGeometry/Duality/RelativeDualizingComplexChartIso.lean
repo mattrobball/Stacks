@@ -29,9 +29,10 @@ object with quasi-coherent cohomology is the complex associated to its derived s
 * [Stacks Project, Lemma 36.3.5 (Tag 06Z0)](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -39,8 +40,9 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Two relative dualizing complexes are isomorphic on every chart.** If `(K, ξ)` and `(L, η)`
 are relative dualizing complexes for `f` and `U` is an affine open of `X` mapping into an affine
@@ -67,15 +69,16 @@ theorem nonempty_iso_restrict_of_mem_chartOpens {D : DiagonalOpen f}
     (hL.isRelativeDualizingComplex_derivedSections hUa hV hUV)
   have hqK := isQuasicoherentDerived_of_isPseudoCoherent X K hK.isPerfectRelativeTo.1
   have hqL := isQuasicoherentDerived_of_isPseudoCoherent X L hL.isPerfectRelativeTo.1
-  obtain ⟨tK⟩ := hUa.nonempty_iso_derivedTilde_derivedSectionsSpec K hqK
-  obtain ⟨tL⟩ := hUa.nonempty_iso_derivedTilde_derivedSectionsSpec L hqL
-  obtain ⟨sK⟩ := hUa.nonempty_iso_derivedSectionsSpec K
-  obtain ⟨sL⟩ := hUa.nonempty_iso_derivedSectionsSpec L
-  let G := (tilde.functor Γ(X, U)).mapDerivedCategory ⋙
-    (Scheme.Modules.pushforward hUa.isoSpec.inv).mapDerivedCategory
+  obtain ⟨tK⟩ := (IsAffineOpen.nonempty_iso_derivedTilde_derivedSectionsSpec hUa K hqK)
+  obtain ⟨tL⟩ := (IsAffineOpen.nonempty_iso_derivedTilde_derivedSectionsSpec hUa L hqL)
+  obtain ⟨sK⟩ := (IsAffineOpen.nonempty_iso_derivedSectionsSpec hUa K)
+  obtain ⟨sL⟩ := (IsAffineOpen.nonempty_iso_derivedSectionsSpec hUa L)
+  let G := (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory ⋙
+    (AlgebraicGeometry.Scheme.Modules.pushforward hUa.isoSpec.inv).mapDerivedCategory
   let r := Scheme.Modules.derivedRestrictIsoDerivedPullback U.ι
   exact ⟨(r.app K).symm ≪≫ tK ≪≫ G.mapIso (sK ≪≫ eA ≪≫ sL.symm) ≪≫ tL.symm ≪≫ r.app L⟩
 
 end AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
 
 end
+end Stacks

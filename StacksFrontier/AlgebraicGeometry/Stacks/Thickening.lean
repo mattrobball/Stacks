@@ -61,15 +61,17 @@ area.
 * [Stacks Project, Tag 04ZS](https://stacks.math.columbia.edu/tag/04ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0BPP**, part (1). A 1-morphism of algebraic stacks over `S` *is a thickening* when it
 is a closed immersion, in the sense of Stacks 04YL part (2), and is surjective on the underlying
@@ -128,3 +130,4 @@ structure ThickeningMorphismOver {𝒵 : AlgebraicStacks.{u, w} B S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

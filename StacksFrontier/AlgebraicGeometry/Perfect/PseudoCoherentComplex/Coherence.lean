@@ -59,7 +59,7 @@ and deleting this is a second dedup owed.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open SheafOfModules
+open SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 
@@ -72,14 +72,14 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- A module coherent in the sense of `_root_.SheafOfModules.IsCoherent` is coherent in the
 sense of `Stacks.SheafOfModules.IsCoherent`: the two classes have the same fields. -/
-theorem SheafOfModules.IsCoherent.stacksIsCoherent (h : _root_.SheafOfModules.IsCoherent M) :
+theorem _root_.Stacks.Root.SheafOfModules.IsCoherent.stacksIsCoherent (h : Stacks.Root.SheafOfModules.IsCoherent M) :
     Stacks.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- A module coherent in the sense of `Stacks.SheafOfModules.IsCoherent` is coherent in the
 sense of `_root_.SheafOfModules.IsCoherent`: the two classes have the same fields. -/
 theorem Stacks.SheafOfModules.IsCoherent.rootIsCoherent
-    (h : Stacks.SheafOfModules.IsCoherent M) : _root_.SheafOfModules.IsCoherent M :=
+    (h : Stacks.SheafOfModules.IsCoherent M) : Root.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 end Bridge
@@ -89,8 +89,8 @@ end Bridge
 /-- **The cohomology of a complex whose terms lie in a weak Serre subcategory lies in it too.**
 The cohomology at `j` is a cokernel of a map into a kernel of a map between terms, and a weak
 Serre subcategory is closed under both. -/
-theorem CategoryTheory.ObjectProperty.prop_homology {A : Type*} [Category A] [Abelian A]
-    (P : ObjectProperty A) [P.IsWeakSerreClass] {ι : Type*} {c : ComplexShape ι}
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.prop_homology {A : Type*} [Category A] [Abelian A]
+    (P : ObjectProperty A) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {ι : Type*} {c : ComplexShape ι}
     (L : HomologicalComplex A c) (j : ι) [L.HasHomology j] (hL : ∀ m, P (L.X m)) :
     P (L.homology j) :=
   P.prop_of_isColimit_cokernelCofork (L.homologyIsCokernel (c.prev j) j rfl) (hL _)
@@ -158,7 +158,7 @@ theorem isCoherent_homology_of_isStrictlyPerfect (X : Scheme.{u}) [IsLocallyNoet
     (P : CochainComplex (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) ℤ)
     (hP : StrictlyPerfect.IsStrictlyPerfect P) (n : ℤ) :
     Stacks.SheafOfModules.IsCoherent (P.homology n) :=
-  ObjectProperty.prop_homology
+  CategoryTheory.ObjectProperty.prop_homology
     (fun M : SheafOfModules.{u} (StrictlyPerfect.structureSheafOfRings X.toRingedSpace) =>
       Stacks.SheafOfModules.IsCoherent M) P n fun m =>
       isCoherent_of_isDirectSummandOfFiniteFree X (P.X m) (hP.directSummand m)

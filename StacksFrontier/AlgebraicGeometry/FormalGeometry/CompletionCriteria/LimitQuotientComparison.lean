@@ -223,10 +223,10 @@ private theorem mono_projectionImageComparison (n : ℕ) :
 /-- **Stacks 01Y1 for `M_n`.** The sheaf `M_n^~|_U` is coherent, being a submodule of the
 coherent module `F_n`. -/
 private theorem isCoherent_projectionImageSheaf (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u}
+    Root.SheafOfModules.IsCoherent.{u}
       ((pullbackTildeFunctor S).obj (projectionImage S F n)) := by
   have : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
-  have : (F.obj.obj (op n)).IsCoherent := F.property.isCoherent n
+  have : (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))) := F.property.isCoherent n
   have : ((pullbackTildeFunctor S).obj (projectionImage S F n)).IsQuasicoherent :=
     isQuasicoherent_pullbackTilde S (projectionImage S F n)
   have := mono_projectionImageComparison S F n
@@ -236,7 +236,7 @@ private theorem isCoherent_projectionImageSheaf (n : ℕ) :
 /-- **Stacks 01Y1 for `G_n`.** Under the topology hypothesis `M/Iⁿ⁺¹M` is a quotient of some
 `M_m`, so `G_n|_U` is coherent. -/
 private theorem isCoherent_limitQuotientSheaf (h : LimitTopologyAgrees S F) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} ((limitQuotientSheaves S F).obj (op n)) := by
+    Root.SheafOfModules.IsCoherent.{u} ((limitQuotientSheaves S F).obj (op n)) := by
   obtain ⟨m, hm⟩ := exists_projection_ker_le_adicPower S F h n
   have hnoeth : IsLocallyNoetherian S.U.toScheme :=
     isLocallyNoetherian_of_isOpenImmersion S.U.ι

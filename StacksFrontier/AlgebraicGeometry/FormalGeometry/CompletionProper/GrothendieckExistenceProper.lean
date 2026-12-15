@@ -96,11 +96,11 @@ public theorem essImage_completionFunctor_of_devissageStep
             (completionFunctor X (baseIdealSheaf A I f)).essImage 𝓕 := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsNoetherian X := { }
+  let : AlgebraicGeometry.IsNoetherian X := { }
   intro K hIH 𝓕 hK
   obtain ⟨hff⟩ := fullyFaithful_completionFunctor_of_isProper A I f
   let : IsLocallyNoetherian K.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
   obtain ⟨N, ⟨e⟩⟩ :=
     essImage_coherentAdicPushforwardClosed_subscheme (baseIdealSheaf A I f) K 𝓕 hK
   have hN : (completionFunctor K.subscheme

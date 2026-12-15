@@ -135,15 +135,17 @@ set of points of the space itself, which is where the argument lives.
 * [Stacks Project, Tag 0GVT](https://stacks.math.columbia.edu/tag/0GVT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Functoriality of the completion of a sheaf of large sets -/
 
@@ -253,12 +255,12 @@ theorem relative_completionDiagram_map {I : Type (u + 1)} [Preorder I]
     (hc : ∀ ⦃i j : I⦄ (f : i ⟶ j), E.map f ≫ c j = c i)
     (W : Set (Space.pointsULift.{u + 1} B S hS Y.obj))
     (P : MorphismProperty (BigFppfOver B S hS)) {i j : I} (f : i ⟶ j)
-    (hf : MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P
+    (hf : MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P
       (E.map f)) :
-    MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P
+    MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P
       ((completionDiagram B S hS E Y c hc W).map f) := by
   let _ : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P).IsStableUnderBaseChange :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange P
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (Space.isPullback_completionSheafMapULift B S hS (E.map f) _ _
@@ -281,19 +283,19 @@ Yoneda embedding, which preserves limits, and the forgetful functor to presheave
 them. -/
 theorem preservesLimitsOfShape_sheafifiedYoneda :
     PreservesLimitsOfShape WalkingCospan
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) := by
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let e : Sheaf.sheafifiedYoneda J ⋙ sheafToPresheaf J (Type (u + 1)) ≅
+  let e : CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ sheafToPresheaf J (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' J)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J)
       (sheafToPresheaf J (Type (u + 1))) ≪≫
       J.uliftYonedaCompSheafToPresheaf.{u + 1}
   let _ : PreservesLimitsOfShape WalkingCospan
-      (Sheaf.sheafifiedYoneda J ⋙ sheafToPresheaf J (Type (u + 1))) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ sheafToPresheaf J (Type (u + 1))) :=
     preservesLimitsOfShape_of_natIso e.symm
   exact preservesLimitsOfShape_of_reflects_of_preserves
-    (Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
+    (CategoryTheory.Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
 
 /-- A morphism of the big affine fppf site over `S` whose morphism of schemes is a thickening
 induces a relative thickening of the represented fppf sheaves: thickenings are stable under
@@ -301,16 +303,16 @@ base change, the sheafified Yoneda embedding is fully faithful and preserves fib
 and the site has fibre products. -/
 theorem relative_isThickening_sheafifiedYoneda_map {a b : BigAffineFppf B S hS} (g : a ⟶ b)
     (hg : Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map g)) :
-    MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map g)) := by
   let J := BigFppfOver.topology B S hS
   let _ := preservesLimitsOfShape_sheafifiedYoneda B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let ff := Sheaf.fullyFaithfulSheafifiedYoneda J
+  let ff := CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J
   let _ := ff.full
   let _ := ff.faithful
   exact MorphismProperty.relative_map hg
@@ -343,9 +345,9 @@ theorem exists_affinePresentation_completionSheafULift_of_colimit {I : Type (u +
     (hstage : ∀ i, IsAffineFormalAlgebraicSpace B S hS
       ((completionColimitDiagram B S hS E Y e W).obj i))
     (hEthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (E.map f))
     (ecompletion : Space.completionSheafULift B S hS Y W ≅
       colimit (completionColimitDiagram B S hS E Y e W)) :
@@ -356,7 +358,7 @@ theorem exists_affinePresentation_completionSheafULift_of_colimit {I : Type (u +
           ((BigAffineFppf.toScheme B S hS).map (F.map f))) ∧
         Nonempty (Space.completionSheafULift B S hS Y W ≅ colimit (F ⋙
           BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :=
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :=
   exists_affinePresentation_of_colimit B S hS (completionColimitDiagram B S hS E Y e W)
     hstage
     (fun {_ _} f ↦ relative_completionDiagram_map B S hS E Y _ _ W _ f (hEthick f)) _
@@ -365,7 +367,7 @@ theorem exists_affinePresentation_completionSheafULift_of_colimit {I : Type (u +
 /-- The fppf sheaf represented by an object of the big affine fppf site over `S`. These are the
 stages of a presentation of an affine formal algebraic space as in Stacks 0AI7. -/
 abbrev affineStageSheaf (V : BigAffineFppf B S hS) : FppfSheaf B S hS :=
-  (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+  (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
     ((BigAffineFppf.inclusion B S hS).obj V)
 
 /-- **The geometric half of Stacks 0GVQ.** Let `X` be an affine formal algebraic space over `S`
@@ -399,13 +401,13 @@ theorem exists_affinePresentation_completionSheafULift (X : FppfSheaf B S hS)
           ((BigAffineFppf.toScheme B S hS).map (F.map f))) ∧
         Nonempty (Space.completionSheafULift B S hS X W ≅ colimit (F ⋙
           BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
   obtain ⟨-, I, pre, hne, hdir, D, hthickD, ⟨e⟩⟩ := hX
   let _ : Preorder I := pre
   let _ : Nonempty I := hne
   let _ : IsDirected I (· ≤ ·) := hdir
   let E : I ⥤ FppfSheaf B S hS := D ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   exact exists_affinePresentation_completionSheafULift_of_colimit B S hS E X e W
     (fun i ↦ haiy (D.obj i) _ (isClosed_preimage_pointsMapULift _ W hW))
     (fun {_ _} f ↦ relative_isThickening_sheafifiedYoneda_map B S hS (D.map f) (hthickD f))
@@ -418,3 +420,4 @@ points of its source" AlgebraicGeometry.FormalSpace.completionAlong
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

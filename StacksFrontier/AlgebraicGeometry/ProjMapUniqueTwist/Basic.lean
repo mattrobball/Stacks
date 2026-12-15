@@ -73,7 +73,7 @@ assertion would change what is being claimed.
 
 open AlgebraicGeometry HomogeneousLocalization TopologicalSpace CategoryTheory Opposite
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare Stacks.AlgebraicGeometry.ProjTwistTheta
 open Stacks.AlgebraicGeometry.TwistTensor Stacks.AlgebraicGeometry.ProjMapCard
@@ -101,11 +101,11 @@ attribute [local instance] ProjectiveSpectrum.isPrime
 in adjoint form: the value on a canonical product of local sections is the product of the two
 values. -/
 public def IsMultiplicativeOnValues
-    (Dp : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
-      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))) :
+    (Dp : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
+      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) :
     Prop :=
   ∀ (i j : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj (op V)) (b : (twistingSheaf 𝒜 j).val.obj (op V))
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V)) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op V))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V))),
     (Hom.app (Dp (i + j)).val (op V) (absoluteTwistProduct 𝒜 i j V a b)).val z =
       (Hom.app (Dp i).val (op V) a).val z * (Hom.app (Dp j).val (op V) b).val z
@@ -114,26 +114,26 @@ public def IsMultiplicativeOnValues
 adjoint form: the global section attached to a homogeneous `c` of degree `k` goes to the family
 whose value everywhere is `ψ c / 1`. -/
 public def MapsDegreeSections
-    (Dp : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
-      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))) :
+    (Dp : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
+      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) :
     Prop :=
   ∀ (k : ℕ) (c : 𝒜 k) (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ
       (mapHom 𝒜 ℬ ψ ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens)))),
-    (Hom.app (Dp (k : ℤ)).val (op ⊤) (degreeSection 𝒜 k c)).val z =
+    (Hom.app (Dp (k : ℤ)).val (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k c)).val z =
       LocalizedModule.mk ((ψ c : B)) 1
 
-variable {Dp : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
-  ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))}
+variable {Dp : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
+  ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))}
 
 /-! ### From condition (1) to an arbitrary constant fraction -/
 
 /-- The value of a restricted section at a point of the smaller image open is its value at the
 same point in the larger one. -/
 private theorem val_map_restrict {n : ℤ} {V V' : (AlgebraicGeometry.Proj 𝒜).Opens} (i : V' ⟶ V)
-    (t : (twistingSheaf 𝒜 n).val.obj (op V)) (p : AlgebraicGeometry.Proj ℬ)
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) (p : AlgebraicGeometry.Proj ℬ)
     (hp' : p ∈ (mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V'))
     (hp : p ∈ (mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V)) :
-    (Hom.app (Dp n).val (op V') ((twistingSheaf 𝒜 n).val.map i.op t)).val ⟨p, hp'⟩ =
+    (Hom.app (Dp n).val (op V') ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op t)).val ⟨p, hp'⟩ =
       (Hom.app (Dp n).val (op V) t).val ⟨p, hp⟩ :=
   Stacks.AlgebraicGeometry.TwistRigidity.twist_val_congr ℬ
     (PresheafOfModules.naturality_apply (Dp n).val i.op t) ⟨p, hp'⟩
@@ -146,13 +146,13 @@ This is where the natural-number degree of `a` and the integer index of the twis
 and the identification is made by substituting into the free integer index `m`. -/
 public theorem val_of_values_mkOne (hfix : MapsDegreeSections Dp)
     {m : ℤ} {N : ℕ} (hm : (N : ℤ) = m) {a : A} (ha : a ∈ 𝒜 N)
-    (V : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (twistingSheaf 𝒜 m).val.obj (op V))
+    (V : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op V))
     (hs : ∀ y : V, s.val y = LocalizedModule.mk a 1)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V))) :
     (Hom.app (Dp m).val (op V) s).val z = LocalizedModule.mk ((ψ a : B)) 1 := by
   subst hm
-  have hres : (twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE (le_top : V ≤ ⊤)).op
-      (degreeSection 𝒜 N ⟨a, ha⟩) = s :=
+  have hres : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE (le_top : V ≤ ⊤)).op
+      (ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨a, ha⟩) = s :=
     Subtype.ext (funext fun y =>
       (degreeSection_apply 𝒜 N ⟨a, ha⟩ ⟨y.val, trivial⟩).trans (hs y).symm)
   have hz : (z.val : AlgebraicGeometry.Proj ℬ) ∈ (mapDomain 𝒜 ℬ ψ).ι ''ᵁ
@@ -161,7 +161,7 @@ public theorem val_of_values_mkOne (hfix : MapsDegreeSections Dp)
       (fun p _ => trivial : mapHom 𝒜 ℬ ψ ⁻¹ᵁ V ≤
         mapHom 𝒜 ℬ ψ ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens)) z.property
   have hstep := val_map_restrict (Dp := Dp) (homOfLE (le_top : V ≤ ⊤))
-    (degreeSection 𝒜 N ⟨a, ha⟩) z.val z.property hz
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨a, ha⟩) z.val z.property hz
   exact (Stacks.AlgebraicGeometry.TwistRigidity.twist_val_congr ℬ
     (congrArg (Hom.app (Dp (N : ℤ)).val (op V)) hres.symm) z).trans
       (hstep.trans (hfix N ⟨a, ha⟩ ⟨z.val, hz⟩))
@@ -174,7 +174,7 @@ has value `ψ β / ψ c`: multiplying by the homogeneous section of `c` clears t
 result's values are all `β / 1` so condition (1) computes them, and the unit `ψ c / 1` cancels. -/
 public theorem val_of_isFraction_nonneg (hmul : IsMultiplicativeOnValues Dp)
     (hfix : MapsDegreeSections Dp) (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (t : (twistingSheaf 𝒜 n).val.obj (op V)) {K N : ℕ} {β c : A}
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) {K N : ℕ} {β c : A}
     (hN : (N : ℤ) = (K : ℤ) + n) (hβ : β ∈ 𝒜 N) (hc : c ∈ 𝒜 K)
     (hnv : ∀ y : V, c ∉ y.val.asHomogeneousIdeal)
     (hval : ∀ y : V, t.val y = LocalizedModule.mk β ⟨c, hnv y⟩)
@@ -201,8 +201,8 @@ submodule and the section vanishes; in the remaining case this is
 `val_of_isFraction_nonneg`. -/
 public theorem val_of_isFraction (hmul : IsMultiplicativeOnValues Dp)
     (hfix : MapsDegreeSections Dp) (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (t : (twistingSheaf 𝒜 n).val.obj (op V)) {K : ℕ} {β c : A}
-    (hβ : β ∈ twistGrading (S := A) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) {K : ℕ} {β c : A}
+    (hβ : β ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
     (hnv : ∀ y : V, c ∉ y.val.asHomogeneousIdeal)
     (hval : ∀ y : V, t.val y = LocalizedModule.mk β ⟨c, hnv y⟩)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V))) :
@@ -218,12 +218,12 @@ public theorem val_of_isFraction (hmul : IsMultiplicativeOnValues Dp)
   refine Eq.trans ?_ (twistFibreMap_mk 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z) β c hx hψc).symm
   rcases le_or_gt 0 ((K : ℤ) + n) with hKn | hKn
   · have hβ' : β ∈ 𝒜 ((K : ℤ) + n).toNat := by
-      simpa [integerGrading, hKn] using (hβ : β ∈ integerGrading (S := A) 𝒜 ((K : ℤ) + n))
+      simpa [ProjectiveSpectrum.Proj.integerGrading, hKn] using (hβ : β ∈ ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 ((K : ℤ) + n))
     exact val_of_isFraction_nonneg hmul hfix n V t (Int.toNat_of_nonneg hKn) hβ' hc hnv hval z hψc
   · have hβ0 : β = 0 := by
       have hb : β ∈ (⊥ : Submodule ℤ A) := by
-        simpa [integerGrading, not_le.mpr hKn] using
-          (hβ : β ∈ integerGrading (S := A) 𝒜 ((K : ℤ) + n))
+        simpa [ProjectiveSpectrum.Proj.integerGrading, not_le.mpr hKn] using
+          (hβ : β ∈ ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 ((K : ℤ) + n))
       simpa using hb
     have ht0 : t = 0 :=
       Subtype.ext (funext fun y => (by rw [hval y, hβ0]; simp : t.val y = 0))
@@ -240,7 +240,7 @@ multiplication law and condition (1) has, on every section over every open and a
 the image open, exactly the value of the fibre comparison `a / s ↦ ψ a / ψ s`. -/
 public theorem val_eq_twistFibreMap (hmul : IsMultiplicativeOnValues Dp)
     (hfix : MapsDegreeSections Dp) (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (t : (twistingSheaf 𝒜 n).val.obj (op V))
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V))) :
     (Hom.app (Dp n).val (op V) t).val z =
       twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
@@ -252,7 +252,7 @@ public theorem val_eq_twistFibreMap (hmul : IsMultiplicativeOnValues Dp)
     mem_image_of_mem 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z) hxV'
   exact (val_map_restrict (Dp := Dp) i t z.val hzV' z.property).symm.trans (val_of_isFraction hmul
       hfix n V'
-    ((twistingSheaf 𝒜 n).val.map i.op t) hβ hc hnv heq ⟨z.val, hzV'⟩)
+    ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op t) hβ hc hnv heq ⟨z.val, hzV'⟩)
 
 /-! ### Uniqueness -/
 
@@ -286,11 +286,11 @@ public theorem projMapData_twistMap_unique (𝒜 : ℕ → σ) (ℬ : ℕ → τ
     (hdegree : ∀ (n : ℕ) (a : 𝒜 n),
       (D.twistMap (n : ℤ)).val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction D.hom).unit.app
-          (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
-            (degreeSection 𝒜 n a)) =
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
+            (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)) =
       ((Scheme.Modules.pullbackPushforwardAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-        (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-          (degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩))
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+          (ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩))
     (hmul : ∀ n m : ℤ,
       pullbackTwistMultiplication 𝒜 D.hom n m ≫ D.twistMap (n + m) =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((mapDomain 𝒜 ℬ
@@ -330,11 +330,11 @@ example {A B : Type u} {σ : Type w} {τ : Type w'}
     (hdegree : ∀ (n : ℕ) (a : 𝒜 n),
       (D.twistMap (n : ℤ)).val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction D.hom).unit.app
-          (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
-            (degreeSection 𝒜 n a)) =
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
+            (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)) =
       ((Scheme.Modules.pullbackPushforwardAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-        (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-          (degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩))
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+          (ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩))
     (hmul : ∀ n m : ℤ,
       pullbackTwistMultiplication 𝒜 D.hom n m ≫ D.twistMap (n + m) =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((mapDomain 𝒜 ℬ

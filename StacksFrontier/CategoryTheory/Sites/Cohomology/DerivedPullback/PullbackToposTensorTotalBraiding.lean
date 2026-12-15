@@ -72,7 +72,7 @@ section SiteMorphism
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -87,11 +87,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- Two morphisms out of `f^*Tot(K ⊗_{𝒪_D} L)` in a given total degree agree as soon as they
 agree after the `f^*`-image of each summand inclusion. -/
-lemma hom_ext_pullbackToposTotal (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma hom_ext_pullbackToposTotal (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (n : ℤ) {A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
     {u v : ((pullbackComplex f).obj (HomologicalComplex.mapBifunctor K L
@@ -116,7 +116,7 @@ lemma hom_ext_pullbackToposTotal (hmos : f.u.IsMorphismOfSites Y.J X.J)
 /-- The comparison of total tensor complexes `f^*Tot(K ⊗ L) ≅ Tot(f^*K ⊗ f^*L)` intertwines the
 Koszul symmetries over `𝒪_D` and over `𝒪_C`, provided the module-level comparison intertwines the
 symmetries of the tensor product sheaf in each bidegree (`hmod`). -/
-theorem pullbackToposTensorTotalIso_braiding_of_module (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem pullbackToposTensorTotalIso_braiding_of_module (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hmod : ∀ p q : ℤ,
       f.pullbackTopos.map

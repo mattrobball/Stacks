@@ -25,6 +25,7 @@ Consequences of the van Kampen property, and of universality, of a coproduct `G 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
@@ -65,8 +66,8 @@ theorem IsUniversalColimit.isPullback_of_forall_isPullback {G : I → C} {cG : C
     IsPullback k a b c := by
   let t : pullback b c ⟶ cG.pt := pullback.snd b c
   let m : X ⟶ pullback b c := pullback.lift k a w
-  have hX := hG.isColimitCofanPullback a
-  have hP := hG.isColimitCofanPullback t
+  have hX := (isColimitCofanPullback hG a)
+  have hP := (isColimitCofanPullback hG t)
   have hPi : ∀ i, IsPullback (pullback.fst t (cG.inj i) ≫ pullback.fst b c)
       (pullback.snd t (cG.inj i)) b (cG.inj i ≫ c) := fun i =>
     (IsPullback.of_hasPullback t (cG.inj i)).paste_horiz (IsPullback.of_hasPullback b c)
@@ -87,3 +88,4 @@ theorem IsUniversalColimit.isPullback_of_forall_isPullback {G : I → C} {cG : C
     (pullback.lift_snd _ _ _)
 
 end CategoryTheory
+end Stacks

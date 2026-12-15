@@ -116,7 +116,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
 attribute [local instance] CategoryTheory.Limits.HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace AlgebraicGeometry.Scheme.Hom
@@ -126,9 +126,9 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 /-- The `(r, s)` summand `pr₁^*Ω^r_{X/S} ⊗ pr₂^*Ω^s_{Y/S}` of the product decomposition of
 `Ω^{r+s}_{X ×_S Y/S}`: the external tensor product `Ω^r_{X/S} ⊠ Ω^s_{Y/S}` of
 [Stacks, Tag 0G46]. -/
-abbrev relativeFormsProductSummand (d : ℕ) (j : deRhamBoxIndex d) : (pullback a b).Modules :=
-  externalTensorProduct a b (relativeDifferentialForms a (j.val.1 : ℤ))
-    (relativeDifferentialForms b (j.val.2 : ℤ))
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductSummand (d : ℕ) (j : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxIndex d) : (pullback a b).Modules :=
+  Stacks.AlgebraicGeometry.externalTensorProduct a b (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (j.val.1 : ℤ))
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (j.val.2 : ℤ))
 
 /-- **The product decomposition of the sheaves of relative differential forms:**
 
@@ -137,16 +137,16 @@ abbrev relativeFormsProductSummand (d : ℕ) (j : deRhamBoxIndex d) : (pullback 
 This is the degreewise de Rham Künneth isomorphism of [Stacks, Tag 0FMA], read on the underlying
 sheaves of modules and with the summands spelled out as external tensor products; see
 `AlgebraicGeometry.Scheme.Hom.relativeFormsProductIso_eq`. -/
-def relativeFormsProductIso (d : ℕ) :
-    (⨁ relativeFormsProductSummand a b d) ≅
-      relativeDifferentialForms (pullback.fst a b ≫ a) (d : ℤ) :=
-  deRhamBoxModuleIso a b d
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductIso (d : ℕ) :
+    (⨁ Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductSummand a b d) ≅
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (d : ℤ) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxModuleIso a b d
 
 /-- The product decomposition of the sheaves of relative differential forms **is** the underlying
 isomorphism of sheaves of modules of the degreewise de Rham Künneth isomorphism of
 [Stacks, Tag 0FMA]; the two statements differ only in how the summands are spelled. -/
-theorem relativeFormsProductIso_eq (d : ℕ) :
-    relativeFormsProductIso a b d = deRhamBoxModuleIso a b d := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductIso_eq (d : ℕ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductIso a b d = Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxModuleIso a b d := rfl
 
 /-- **The product decomposition pushed forward along the first projection, termwise:**
 
@@ -156,14 +156,14 @@ Direct image is a right adjoint, hence additive, hence commutes with the finite 
 is the step at which the source's proof of clause (2) of [Stacks, Tag 0FUR] "pushes the
 decomposition forward termwise"; what it does **not** supply is the projection formula
 identifying the `(r, s)` term with `Ω^r_{X/S} ⊗ pr₁_*pr₂^*Ω^s_{Y/S}`. -/
-def relativeFormsPushforwardProductIso (d : ℕ) :
-    (⨁ fun j : deRhamBoxIndex d => (Scheme.Modules.pushforward (pullback.fst a b)).obj
-        (relativeFormsProductSummand a b d j)) ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsPushforwardProductIso (d : ℕ) :
+    (⨁ fun j : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxIndex d => (Scheme.Modules.pushforward (pullback.fst a b)).obj
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductSummand a b d j)) ≅
       (Scheme.Modules.pushforward (pullback.fst a b)).obj
-        (relativeDifferentialForms (pullback.fst a b ≫ a) (d : ℤ)) :=
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (d : ℤ)) :=
   ((Scheme.Modules.pushforward (pullback.fst a b)).mapBiproduct
-      (relativeFormsProductSummand a b d)).symm ≪≫
-    (Scheme.Modules.pushforward (pullback.fst a b)).mapIso (relativeFormsProductIso a b d)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductSummand a b d)).symm ≪≫
+    (Scheme.Modules.pushforward (pullback.fst a b)).mapIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeFormsProductIso a b d)
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -185,7 +185,7 @@ abbrev coordinateBundleAmbientToBase : coordinateBundleAmbient R n ⟶ coordinat
 /-- The fibre product `Z ×_S 𝐏^{n-1}_S`, which is the source's description of the projective
 bundle `P` of the standard coordinate blowup. -/
 abbrev coordinateBundleProduct : Scheme.{u} :=
-  pullback (coordinateBlowupCentreToBase R m) (coordinateBundleAmbientToBase R n)
+  Limits.pullback (coordinateBlowupCentreToBase R m) (coordinateBundleAmbientToBase R n)
 
 /-- **The source's two descriptions of the projective bundle agree:**
 `Z ×_S 𝐏^{n-1}_S ≅ 𝐏^{n-1}_Z = P`. Projective space over `Z` is the base change of projective
@@ -223,29 +223,29 @@ coordinate blowup**, in every degree `a ≥ 0` and for every `n`:
 This is the opening move of the source's proof of clause (2) of [Stacks, Tag 0FUR]; the fibre
 product is the source's `P` by `Stacks.DeRham.coordinateBundleProductIso`. -/
 def coordinateBundleFormsProductIso (a : ℕ) :
-    (⨁ Scheme.Hom.relativeFormsProductSummand (coordinateBlowupCentreToBase R m)
+    (⨁ AlgebraicGeometry.Scheme.Hom.relativeFormsProductSummand (coordinateBlowupCentreToBase R m)
         (coordinateBundleAmbientToBase R n) a) ≅
-      Scheme.Hom.relativeDifferentialForms
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
         (pullback.fst (coordinateBlowupCentreToBase R m) (coordinateBundleAmbientToBase R n) ≫
           coordinateBlowupCentreToBase R m) (a : ℤ) :=
-  Scheme.Hom.relativeFormsProductIso (coordinateBlowupCentreToBase R m)
+  AlgebraicGeometry.Scheme.Hom.relativeFormsProductIso (coordinateBlowupCentreToBase R m)
     (coordinateBundleAmbientToBase R n) a
 
 /-- **The product decomposition of `Ω^a_{Z ×_S 𝐏^{n-1}_S / S}`, pushed forward along `p = pr₁`
 termwise**, in every degree `a ≥ 0` and for every `n`. This is as far as the source's proof of
 clause (2) of [Stacks, Tag 0FUR] gets without the projection formula. -/
 def coordinateBundleFormsPushforwardProductIso (a : ℕ) :
-    (⨁ fun j : Scheme.Hom.deRhamBoxIndex a =>
+    (⨁ fun j : AlgebraicGeometry.Scheme.Hom.deRhamBoxIndex a =>
         (Scheme.Modules.pushforward (pullback.fst (coordinateBlowupCentreToBase R m)
           (coordinateBundleAmbientToBase R n))).obj
-          (Scheme.Hom.relativeFormsProductSummand (coordinateBlowupCentreToBase R m)
+          (AlgebraicGeometry.Scheme.Hom.relativeFormsProductSummand (coordinateBlowupCentreToBase R m)
             (coordinateBundleAmbientToBase R n) a j)) ≅
       (Scheme.Modules.pushforward (pullback.fst (coordinateBlowupCentreToBase R m)
         (coordinateBundleAmbientToBase R n))).obj
-        (Scheme.Hom.relativeDifferentialForms
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
           (pullback.fst (coordinateBlowupCentreToBase R m)
             (coordinateBundleAmbientToBase R n) ≫ coordinateBlowupCentreToBase R m) (a : ℤ)) :=
-  Scheme.Hom.relativeFormsPushforwardProductIso (coordinateBlowupCentreToBase R m)
+  AlgebraicGeometry.Scheme.Hom.relativeFormsPushforwardProductIso (coordinateBlowupCentreToBase R m)
     (coordinateBundleAmbientToBase R n) a
 
 end Stacks.DeRham

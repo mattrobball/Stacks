@@ -31,9 +31,10 @@ are isomorphic.
 * [Stacks Project, Tag 06T6](https://stacks.math.columbia.edu/tag/06T6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation
 
@@ -224,3 +225,4 @@ end
 end Deformation
 
 end
+end Stacks

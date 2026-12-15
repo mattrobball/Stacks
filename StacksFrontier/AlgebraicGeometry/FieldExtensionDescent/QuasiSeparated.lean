@@ -41,6 +41,7 @@ hypothesis `Module.FaithfullyFlat R S` enters only through the surjectivity of
 * [Stacks Project, Tag 01KO](https://stacks.math.columbia.edu/tag/01KO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -48,12 +49,13 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Quasi-separatedness of the underlying space of a scheme transfers along a surjective
 quasi-compact morphism. -/
-public theorem quasiSeparatedSpace_of_surjective_of_quasiCompact {Y X : Scheme.{u}} (p : Y ⟶ X)
-    [Surjective p] [QuasiCompact p] [QuasiSeparatedSpace Y] : QuasiSeparatedSpace X := by
-  rw [quasiSeparatedSpace_iff_forall_affineOpens]
+public theorem quasiSeparatedSpace_of_surjective_of_quasiCompact {Y X : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X)
+    [AlgebraicGeometry.Surjective p] [AlgebraicGeometry.QuasiCompact p] [QuasiSeparatedSpace Y] : QuasiSeparatedSpace X := by
+  rw [AlgebraicGeometry.quasiSeparatedSpace_iff_forall_affineOpens]
   intro U V
   have h := (QuasiSeparatedSpace.inter_isCompact _ _
     (p ⁻¹ᵁ U.val).is_open' (p.isCompact_preimage U.property.isCompact)
@@ -63,24 +65,24 @@ public theorem quasiSeparatedSpace_of_surjective_of_quasiCompact {Y X : Scheme.{
 section FaithfullyFlat
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
 
 /-- If the base change of a scheme along a faithfully flat algebra is quasi-separated over the
 larger ring, then the scheme has quasi-separated underlying space. -/
 public theorem quasiSeparatedSpace_of_faithfullyFlat_baseChange
-    (h : QuasiSeparated (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
+    (h : AlgebraicGeometry.QuasiSeparated (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
     QuasiSeparatedSpace X :=
   have := h
-  have := quasiSeparatedSpace_of_quasiSeparated
-    (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))
+  have := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
+    (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))
   quasiSeparatedSpace_of_surjective_of_quasiCompact
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R S))))
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))
 
 /-- Quasi-separatedness of a morphism to an affine scheme descends along the base change by a
 faithfully flat algebra. -/
 public theorem quasiSeparated_of_faithfullyFlat_baseChange
-    (h : QuasiSeparated (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
-    QuasiSeparated f :=
+    (h : AlgebraicGeometry.QuasiSeparated (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
+    AlgebraicGeometry.QuasiSeparated f :=
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_faithfullyFlat_baseChange f h
   inferInstance
 
@@ -88,27 +90,27 @@ end FaithfullyFlat
 
 section FieldExtension
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A scheme over a field has quasi-separated underlying space as soon as its base change to
 some extension field is quasi-separated over that field. -/
 public theorem quasiSeparatedSpace_of_fieldExtension
-    (h : QuasiSeparated (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (h : AlgebraicGeometry.QuasiSeparated (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     QuasiSeparatedSpace X :=
   quasiSeparatedSpace_of_faithfullyFlat_baseChange f h
 
 /-- Quasi-separatedness descends from a field extension. -/
 public theorem quasiSeparated_of_fieldExtension
-    (h : QuasiSeparated (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    QuasiSeparated f :=
+    (h : AlgebraicGeometry.QuasiSeparated (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    AlgebraicGeometry.QuasiSeparated f :=
   quasiSeparated_of_faithfullyFlat_baseChange f h
 
 /-- Quasi-compactness and quasi-separatedness of the underlying space both descend from a field
 extension. -/
 public theorem compactSpace_and_quasiSeparatedSpace_of_fieldExtension
-    (hqc : QuasiCompact (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
-    (hqs : QuasiSeparated (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (hqc : AlgebraicGeometry.QuasiCompact (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+    (hqs : AlgebraicGeometry.QuasiSeparated (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     CompactSpace X ∧ QuasiSeparatedSpace X :=
   ⟨compactSpace_of_fieldExtension k K f hqc, quasiSeparatedSpace_of_fieldExtension k K f hqs⟩
 
@@ -117,3 +119,4 @@ end FieldExtension
 end AlgebraicGeometry
 
 end
+end Stacks

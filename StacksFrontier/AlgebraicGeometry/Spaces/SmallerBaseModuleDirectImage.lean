@@ -49,17 +49,19 @@ the comparison unconditionally (`AlgebraicGeometry.Space.smallerBaseModulePushfo
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) {Z : AlgebraicSpaces B W hW} {Y : AlgebraicSpaces B S hS}
-  (ε : (OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
+  (ε : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
 
 /-- The change of base on sheaves of sets: restriction along the equivalence of small étale
 sites `AlgebraicGeometry.Space.smallerBaseSmallEtaleEquivalenceOfIso`. -/
@@ -119,10 +121,10 @@ end RestrictScalars
 section DirectImage
 
 variable {Z₁ Z₂ : AlgebraicSpaces B W hW} {Y₁ Y₂ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
   {f : Z₁ ⟶ Z₂} {g : Y₁ ⟶ Y₂}
-  (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+  (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
 
 /-- The structure map `g♯`, carried over to `Z₂`: the composite
 `𝒪_{Z₂} ≅ (−)'𝒪_{Y₂} ⟶ (−)'g_*𝒪_{Y₁} ≅ f_*(−)'𝒪_{Y₁}` of the change of base of `g♯` with the
@@ -540,3 +542,4 @@ end DirectImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

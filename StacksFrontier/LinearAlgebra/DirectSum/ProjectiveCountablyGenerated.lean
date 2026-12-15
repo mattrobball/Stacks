@@ -62,7 +62,7 @@ countably generated submodules" predicate along a linear equivalence;
 
 namespace Stacks.DirectSum.ProjectiveDecomposition
 
-open Submodule
+open _root_.Submodule
 
 /-! ### Lattice preliminaries -/
 
@@ -132,7 +132,7 @@ private lemma exists_sSupIndep_countable_span_of_split {R F M : Type*} [Ring R] 
     rintro ⟨x, m, rfl⟩
     exact Subtype.ext (by simp [hpi])
   exact exists_sSupIndep_countable_span_of_linearEquiv (LinearEquiv.ofInjective i hinj).symm
-    (exists_sSupIndep_countable_span_of_isCompl hF _ _ (LinearMap.isCompl_of_proj hproj))
+    (Stacks.Submodule.exists_sSupIndep_countable_span_of_isCompl hF _ _ (LinearMap.isCompl_of_proj hproj))
 
 /-- A complemented submodule of a projective module is projective: the `IsCompl` form of
 `Module.Projective.of_split`. -/
@@ -244,7 +244,7 @@ spanned by a countable set and each projective over `R`. -/
 @[stacks 058Y "Being a direct sum of countably generated projective modules is written internally,
   as in 058W and 058X: an independent set of submodules with supremum `⊤`, each spanned by a
   countable set and each projective. Countable generation is a countable spanning set."]
-public theorem exists_sSupIndep_countable_span_projective_of_projective {R : Type*} {M : Type*}
+public theorem _root_.Stacks.Submodule.exists_sSupIndep_countable_span_projective_of_projective {R : Type*} {M : Type*}
     [Ring R] [AddCommGroup M] [Module R M] [Module.Projective R M] :
     ∃ S : Set (Submodule R M), sSupIndep S ∧ sSup S = ⊤ ∧
       ∀ N ∈ S, (∃ t : Set M, t.Countable ∧ span R t = N) ∧ Module.Projective R ↥N :=

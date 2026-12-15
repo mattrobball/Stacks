@@ -61,9 +61,10 @@ bijection, as in Stacks 0A94. The restrictions `A|_U` and `I|_U` are the degreew
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -119,3 +120,4 @@ noncomputable def derivedSheafHomGlobalSectionsEquivOfKInjectiveHom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

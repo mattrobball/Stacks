@@ -50,6 +50,7 @@ Nothing here is a Stacks tag: these are the structural facts about `FÉt_X` that
 fundamental-group chapter are stated against, so they carry no attribute.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -57,25 +58,26 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Initial objects -/
 
 /-- The empty scheme, as a finite étale cover of `X`. -/
-def finiteEtaleOverEmpty (X : Scheme.{u}) : FiniteEtaleOver X :=
-  MorphismProperty.Over.mk ⊤ (Scheme.emptyTo X) ⟨inferInstance, inferInstance⟩
+def finiteEtaleOverEmpty (X : AlgebraicGeometry.Scheme.{u}) : FiniteEtaleOver X :=
+  MorphismProperty.Over.mk ⊤ (AlgebraicGeometry.Scheme.emptyTo X) ⟨inferInstance, inferInstance⟩
 
 /-- A finite étale cover with empty source is an initial object. -/
-def isInitial_finiteEtaleOver_of_isEmpty_left {X : Scheme.{u}} (A : FiniteEtaleOver X)
+def isInitial_finiteEtaleOver_of_isEmpty_left {X : AlgebraicGeometry.Scheme.{u}} (A : FiniteEtaleOver X)
     [IsEmpty A.left] : IsInitial A :=
   let hA : IsInitial A.left := AlgebraicGeometry.isInitialOfIsEmpty
   IsInitial.ofUniqueHom (fun B ↦ MorphismProperty.Over.homMk (hA.to B.left) (hA.hom_ext _ _))
     fun _ _ ↦ MorphismProperty.Over.Hom.ext (hA.hom_ext _ _)
 
 /-- An initial finite étale cover has empty source. -/
-theorem isEmpty_left_of_isInitial_finiteEtaleOver {X : Scheme.{u}} (A : FiniteEtaleOver X)
+theorem isEmpty_left_of_isInitial_finiteEtaleOver {X : AlgebraicGeometry.Scheme.{u}} (A : FiniteEtaleOver X)
     (h : IsInitial A) : IsEmpty A.left := by
   have h0 : IsEmpty (finiteEtaleOverEmpty X).left := by
-    change IsEmpty ↥(∅ : Scheme.{u})
+    change IsEmpty ↥(∅ : AlgebraicGeometry.Scheme.{u})
     infer_instance
   let i : A ≅ finiteEtaleOverEmpty X :=
     h.uniqueUpToIso (isInitial_finiteEtaleOver_of_isEmpty_left (finiteEtaleOverEmpty X))
@@ -85,30 +87,30 @@ theorem isEmpty_left_of_isInitial_finiteEtaleOver {X : Scheme.{u}} (A : FiniteEt
 
 /-- A morphism of finite étale covers of `X` is étale on underlying schemes: it is a morphism
 between two schemes étale over `X` commuting with the structure morphisms. -/
-theorem etale_hom_left {X : Scheme.{u}} {A V : FiniteEtaleOver X} (i : A ⟶ V) : Etale i.left :=
-  have : Etale A.hom := A.prop.2
-  have : Etale V.hom := V.prop.2
+theorem etale_hom_left {X : AlgebraicGeometry.Scheme.{u}} {A V : FiniteEtaleOver X} (i : A ⟶ V) : AlgebraicGeometry.Etale i.left :=
+  have : AlgebraicGeometry.Etale A.hom := A.prop.2
+  have : AlgebraicGeometry.Etale V.hom := V.prop.2
   etale_of_etale_over i.left (MorphismProperty.Over.w i)
 
 /-- A morphism of finite étale covers of `X` is finite on underlying schemes: its composite with
 the structure morphism of the target is the structure morphism of the source, which is finite,
 and the structure morphism of the target is separated. -/
-theorem isFinite_hom_left {X : Scheme.{u}} {A V : FiniteEtaleOver X} (i : A ⟶ V) :
-    IsFinite i.left := by
-  have hA : IsFinite A.hom := A.prop.1
-  have hV : IsFinite V.hom := V.prop.1
-  have : IsFinite (i.left ≫ V.hom) := (MorphismProperty.Over.w i) ▸ hA
-  exact IsFinite.of_comp i.left V.hom
+theorem isFinite_hom_left {X : AlgebraicGeometry.Scheme.{u}} {A V : FiniteEtaleOver X} (i : A ⟶ V) :
+    AlgebraicGeometry.IsFinite i.left := by
+  have hA : AlgebraicGeometry.IsFinite A.hom := A.prop.1
+  have hV : AlgebraicGeometry.IsFinite V.hom := V.prop.1
+  have : AlgebraicGeometry.IsFinite (i.left ≫ V.hom) := (MorphismProperty.Over.w i) ▸ hA
+  exact AlgebraicGeometry.IsFinite.of_comp i.left V.hom
 
 /-- The scheme-theoretic fibre square of a morphism of finite étale covers, as a finite étale
 cover of the base: both projections to the source of the morphism are finite étale, being base
 changes of it, and the source is finite étale over the base. -/
-def finiteEtaleOverPullbackSelf {X : Scheme.{u}} {A V : FiniteEtaleOver X}
+def finiteEtaleOverPullbackSelf {X : AlgebraicGeometry.Scheme.{u}} {A V : FiniteEtaleOver X}
     (i : A ⟶ V) : FiniteEtaleOver X :=
-  have : IsFinite A.hom := A.prop.1
-  have : Etale A.hom := A.prop.2
-  have : IsFinite i.left := isFinite_hom_left i
-  have : Etale i.left := etale_hom_left i
+  have : AlgebraicGeometry.IsFinite A.hom := A.prop.1
+  have : AlgebraicGeometry.Etale A.hom := A.prop.2
+  have : AlgebraicGeometry.IsFinite i.left := isFinite_hom_left i
+  have : AlgebraicGeometry.Etale i.left := etale_hom_left i
   MorphismProperty.Over.mk ⊤ (pullback.fst i.left i.left ≫ A.hom)
     ⟨inferInstance, inferInstance⟩
 
@@ -117,10 +119,10 @@ needs an argument, because the test objects for a monomorphism in `FÉt_X` are o
 étale covers of `X`: the point is that the scheme-theoretic fibre square of the morphism is
 itself such a cover, so its two projections are morphisms of covers equalized by the given
 monomorphism and therefore equal. -/
-theorem mono_left_of_mono {X : Scheme.{u}} {A V : FiniteEtaleOver X} (i : A ⟶ V) [Mono i] :
+theorem mono_left_of_mono {X : AlgebraicGeometry.Scheme.{u}} {A V : FiniteEtaleOver X} (i : A ⟶ V) [Mono i] :
     Mono i.left := by
-  have : Etale i.left := etale_hom_left i
-  have : IsFinite i.left := isFinite_hom_left i
+  have : AlgebraicGeometry.Etale i.left := etale_hom_left i
+  have : AlgebraicGeometry.IsFinite i.left := isFinite_hom_left i
   have hw : i.left ≫ V.hom = A.hom := MorphismProperty.Over.w i
   let P : FiniteEtaleOver X := finiteEtaleOverPullbackSelf i
   have hPhom : P.hom = pullback.fst i.left i.left ≫ A.hom := rfl
@@ -140,10 +142,10 @@ theorem mono_left_of_mono {X : Scheme.{u}} {A V : FiniteEtaleOver X} (i : A ⟶ 
 /-- **A categorically connected finite étale cover has connected underlying space.** A proper
 nonempty clopen subset would be a finite étale cover of the base with a monomorphism to the given
 one which is not an isomorphism. -/
-theorem connectedSpace_left_of_isConnected {X : Scheme.{u}} (V : FiniteEtaleOver X)
+theorem connectedSpace_left_of_isConnected {X : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver X)
     (hV : PreGaloisCategory.IsConnected V) : ConnectedSpace V.left := by
-  have hVfin : IsFinite V.hom := V.prop.1
-  have hVet : Etale V.hom := V.prop.2
+  have hVfin : AlgebraicGeometry.IsFinite V.hom := V.prop.1
+  have hVet : AlgebraicGeometry.Etale V.hom := V.prop.2
   rw [connectedSpace_iff_clopen]
   refine ⟨?_, ?_⟩
   · exact not_isEmpty_iff.mp fun _ ↦ hV.notInitial (isInitial_finiteEtaleOver_of_isEmpty_left V)
@@ -153,9 +155,9 @@ theorem connectedSpace_left_of_isConnected {X : Scheme.{u}} (V : FiniteEtaleOver
     refine Or.inr ?_
     let U : V.left.Opens := ⟨s, hs.isOpen⟩
     have hUs : (U : Set V.left) = s := rfl
-    have : IsClosedImmersion U.ι :=
-      IsClosedImmersion.of_isPreimmersion _ (by
-        rw [Scheme.Opens.range_ι, hUs]
+    have : AlgebraicGeometry.IsClosedImmersion U.ι :=
+      AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
+        rw [AlgebraicGeometry.Scheme.Opens.range_ι, hUs]
         exact hs.isClosed)
     let A : FiniteEtaleOver X :=
       MorphismProperty.Over.mk ⊤ (U.ι ≫ V.hom) ⟨inferInstance, inferInstance⟩
@@ -169,14 +171,14 @@ theorem connectedSpace_left_of_isConnected {X : Scheme.{u}} (V : FiniteEtaleOver
     refine Set.eq_univ_of_forall fun y ↦ ?_
     have hy : y ∈ Set.range U.ι.base :=
       ⟨(CategoryTheory.inv f).left.base y, congrArg (fun k : V.left ⟶ V.left ↦ k.base y) hinv⟩
-    rwa [Scheme.Opens.range_ι, hUs] at hy
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι, hUs] at hy
 
 /-- **A finite étale cover with connected underlying space is categorically connected.** A
 monomorphism into it from a non-initial cover is a monomorphism of schemes by
 `AlgebraicGeometry.mono_left_of_mono`, hence an open immersion because it is also étale, and a
 closed map because it is finite; its range is therefore a nonempty clopen subset, so all of the
 target, and the monomorphism is an isomorphism. -/
-theorem isConnected_of_connectedSpace_left {X : Scheme.{u}} (V : FiniteEtaleOver X)
+theorem isConnected_of_connectedSpace_left {X : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver X)
     [ConnectedSpace V.left] : PreGaloisCategory.IsConnected V where
   notInitial h :=
     (isEmpty_left_of_isInitial_finiteEtaleOver V h).elim (Classical.arbitrary V.left)
@@ -184,9 +186,9 @@ theorem isConnected_of_connectedSpace_left {X : Scheme.{u}} (V : FiniteEtaleOver
     have hAne : Nonempty A.left :=
       not_isEmpty_iff.mp fun _ ↦ hA (isInitial_finiteEtaleOver_of_isEmpty_left A)
     have hmono : Mono i.left := mono_left_of_mono i
-    have het : Etale i.left := etale_hom_left i
-    have hfin : IsFinite i.left := isFinite_hom_left i
-    have hoi : IsOpenImmersion i.left := IsOpenImmersion.of_flat_of_mono i.left
+    have het : AlgebraicGeometry.Etale i.left := etale_hom_left i
+    have hfin : AlgebraicGeometry.IsFinite i.left := isFinite_hom_left i
+    have hoi : AlgebraicGeometry.IsOpenImmersion i.left := AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono i.left
     have hopen : IsOpen (Set.range i.left.base) := hoi.base_open.isOpen_range
     have hclosed : IsClosed (Set.range i.left.base) := by
       simpa using (i.left.isClosedMap).isClosed_range
@@ -194,7 +196,7 @@ theorem isConnected_of_connectedSpace_left {X : Scheme.{u}} (V : FiniteEtaleOver
       ⟨_, hAne.some, rfl⟩
     have hepi : Epi i.left.base := (TopCat.epi_iff_surjective _).mpr
       (Set.range_eq_univ.mp hrange)
-    have hisol : IsIso i.left := (isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨hoi, hepi⟩
+    have hisol : IsIso i.left := (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨hoi, hepi⟩
     have hw : i.left ≫ V.hom = A.hom := MorphismProperty.Over.w i
     let j : V ⟶ A := MorphismProperty.Over.homMk (CategoryTheory.inv i.left) (by
       rw [← hw, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp])
@@ -202,7 +204,7 @@ theorem isConnected_of_connectedSpace_left {X : Scheme.{u}} (V : FiniteEtaleOver
       MorphismProperty.Over.Hom.ext (IsIso.inv_hom_id i.left)⟩⟩
 
 /-- **Categorical and topological connectedness agree for finite étale covers.** -/
-theorem isConnected_iff_connectedSpace_left {X : Scheme.{u}} (V : FiniteEtaleOver X) :
+theorem isConnected_iff_connectedSpace_left {X : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver X) :
     PreGaloisCategory.IsConnected V ↔ ConnectedSpace V.left :=
   ⟨connectedSpace_left_of_isConnected V,
     fun _ ↦ isConnected_of_connectedSpace_left V⟩
@@ -210,3 +212,4 @@ theorem isConnected_iff_connectedSpace_left {X : Scheme.{u}} (V : FiniteEtaleOve
 end AlgebraicGeometry
 
 end
+end Stacks

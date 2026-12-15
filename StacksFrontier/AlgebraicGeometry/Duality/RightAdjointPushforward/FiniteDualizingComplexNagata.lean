@@ -26,8 +26,8 @@ evaluation at `1` ([Stacks, Tag 0AX4]).
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -59,16 +59,16 @@ theorem exists_finitePushforwardIso_trace_nagata
     haveI := hp.source_noetherian
     DerivedCategoryB.derivedCategoryBPlus
         (SheafOfModules.isQuasicoherent (pushforwardRing f.base X.ringCatSheaf))
-        (((structureSheafModelEquiv Y).inverse ⋙ derivedHomSheaf f ⋙
-          (pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj) ∧
-      ∃ e : ((derivedQuasicoherentPushforwardOverRingEquivalence f).functor.obj
-          𝒦X.complex.obj).obj ≅ ((structureSheafModelEquiv Y).inverse ⋙ derivedHomSheaf f ⋙
-            (pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj,
+        (((AlgebraicGeometry.structureSheafModelEquiv Y).inverse ⋙ AlgebraicGeometry.derivedHomSheaf f ⋙
+          (AlgebraicGeometry.pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj) ∧
+      ∃ e : ((AlgebraicGeometry.derivedQuasicoherentPushforwardOverRingEquivalence f).functor.obj
+          𝒦X.complex.obj).obj ≅ ((AlgebraicGeometry.structureSheafModelEquiv Y).inverse ⋙ AlgebraicGeometry.derivedHomSheaf f ⋙
+            (AlgebraicGeometry.pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj,
         (ObjectProperty.ι _).map (traceOfCompactifications nagataCompactification hpe hωS 𝒦X 𝒦Y) =
           (derivedPushforwardOverRingCompRestrictScalarsIso.{u} f).hom.app
               𝒦X.complex.obj.obj ≫
             (scalarRestriction f).mapDerivedCategory.map e.hom ≫
-            (scalarRestrictionAdjunctionLS f).counit.app 𝒦Y.complex.obj.obj :=
+            (AlgebraicGeometry.scalarRestrictionAdjunctionLS f).counit.app 𝒦Y.complex.obj.obj :=
   exists_finitePushforwardIso_trace nagataCompactification hpe hωS 𝒦X 𝒦Y
 
 end Stacks.Duality.NormalizedOnOpens

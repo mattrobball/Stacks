@@ -49,15 +49,17 @@ over affine `W`, which makes `lim 𝒪_{X_n}` an extension of `𝒪_{X_1}`.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The 05ZT data of an extension with quasi-coherent ideal.** An extension of
@@ -67,7 +69,7 @@ def SquareZeroExtension.ofAlgebraExtension (f : X ⟶ Y)
     {M : SheafOfModules.{u} ((sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj (smallEtaleRingedTopos B S hS X).O)}
     (P : Deformation.AlgebraExtension (J := SmallEtale.topology B S hS X.obj)
-      (structureSharpInverseImage B S hS f) M) (hM : M.IsQuasicoherentOnSite) :
+      (structureSharpInverseImage B S hS f) M) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     SquareZeroExtension B S hS f where
   A := P.extension
   π := P.reduction
@@ -91,7 +93,7 @@ theorem surjective_reduction_app_of_isQuasicoherentOnSite (f : X ⟶ Y)
     {M : SheafOfModules.{u} ((sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj (smallEtaleRingedTopos B S hS X).O)}
     (P : Deformation.AlgebraExtension (J := SmallEtale.topology B S hS X.obj)
-      (structureSharpInverseImage B S hS f) M) (hM : M.IsQuasicoherentOnSite)
+      (structureSharpInverseImage B S hS f) M) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : SmallEtale B S hS X.obj) (hW : IsAffineChart B S hS X.obj W) :
     Function.Surjective (P.reduction.hom.app (op W)) :=
   (SquareZeroExtension.ofAlgebraExtension f P hM).surjective_π_app_of_isAffineChart W hW
@@ -109,7 +111,7 @@ theorem surjective_extensionHom_app_of_isQuasicoherentOnSite (f : X ⟶ Y)
     (P : Deformation.AlgebraExtension (J := SmallEtale.topology B S hS X.obj)
       (structureSharpInverseImage B S hS f) M)
     (Q : Deformation.AlgebraExtension (J := SmallEtale.topology B S hS X.obj) a' N)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (h : P.extension ⟶ Q.extension) (hh : h ≫ Q.reduction = P.reduction)
     (hs : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS X.obj) h.hom)
     (W : SmallEtale B S hS X.obj) (hW : IsAffineChart B S hS X.obj W) :
@@ -137,3 +139,4 @@ theorem isLocallySurjective_of_surjective_app_isAffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

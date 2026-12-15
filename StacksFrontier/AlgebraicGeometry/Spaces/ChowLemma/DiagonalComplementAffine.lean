@@ -50,16 +50,18 @@ of the site, with `X` itself as underlying algebraic space.
 * [Stacks Project, Tag 07U2](https://stacks.math.columbia.edu/tag/07U2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The source of a closed immersion of algebraic spaces with affine target is affine.** A
 closed immersion is an affine morphism by [Stacks, Tag 07U2], and the source of an affine
@@ -106,3 +108,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

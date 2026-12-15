@@ -71,17 +71,19 @@ hypothesis that the fibre is nonempty; both repaired forms are in
 * [Stacks Project, Tag 0ACK](https://stacks.math.columbia.edu/tag/0ACK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The eight conditions of Stacks 0ACK at an empty fibre -/
@@ -180,7 +182,7 @@ field-valued point of the target is empty.** Conditions (2), (5) and (8) of Stac
 for it and conditions (3), (6) and (7) fail. The space is the empty open subspace of
 `Spec(k)`. -/
 theorem exists_discrete_quasiFinite_not_zeroDimensional_fibre :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
       (hY : IsAlgebraicSpace B S hS Y) (_ : IsDecentSpace B S hS X)
       (_ : IsDecentSpace B S hS Y) (f : X ⟶ Y) (_ : IsLocallyOfFiniteType B S hS f)
@@ -193,15 +195,15 @@ theorem exists_discrete_quasiFinite_not_zeroDimensional_fibre :
         ¬ IsZeroDimensionalFieldFibre B S hS f p (isAlgebraicSpace_fieldFibre hX hY f p) := by
   obtain ⟨D, -, -, -, -⟩ :=
     Stacks.Examples.DimensionVersusPointSet.exists_zeroTopologicalDimension_not_discretePoints.{u}
-  have hYalg : IsAlgebraicSpace D.B (Spec (.of D.k)) D.base_mem
+  have hYalg : IsAlgebraicSpace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
       (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem)))) := isAlgebraicSpace_yoneda _ _ _ _
   obtain ⟨E, hEopen, hEpt⟩ :
       ∃ E : Subfunctor (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem)))),
-        IsOpenSubspace D.B (Spec (.of D.k)) D.base_mem E ∧
-          IsEmpty (points D.B (Spec (.of D.k)) D.base_mem E.toFunctor) :=
-    ⟨_, isOpenSubspace_sheafify_bot D.B (Spec (.of D.k)) D.base_mem _ hYalg,
-      isEmpty_points_sheafify_bot D.B (Spec (.of D.k)) D.base_mem _⟩
-  exact ⟨D.B, Spec (.of D.k), D.base_mem, E.toFunctor,
+        IsOpenSubspace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem E ∧
+          IsEmpty (points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem E.toFunctor) :=
+    ⟨_, isOpenSubspace_sheafify_bot D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem _ hYalg,
+      isEmpty_points_sheafify_bot D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem _⟩
+  exact ⟨D.B, AlgebraicGeometry.Spec (.of D.k), D.base_mem, E.toFunctor,
     yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem))), hEopen.1, hYalg,
     isDecentSpace_of_isEmpty_points _ _ _ _ hEpt, isDecentSpace_yoneda _ _ _ _, E.ι,
     isLocallyOfFiniteType_of_isEmpty_points _ _ _ hEpt E.ι, tautologicalBasePoint D,
@@ -221,7 +223,7 @@ point of the target, whose set-theoretic fibre is empty: that fibre is discrete 
 dimension `-∞`. -/
 @[stacks 0ACK "(2) => (3) is false: an empty fibre is discrete of dimension -infinity"]
 theorem not_forall_isZeroDimensionalSetFibre_of_isDiscreteSetFibre :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS X → IsDecentSpace B S hS Y →
         ∀ f : X ⟶ Y, IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -236,7 +238,7 @@ over a field-valued point outside the image has no points, so its point set is d
 Krull dimension `-∞`. -/
 @[stacks 0ACK "(5) => (6) is false: an empty field fibre is discrete of dimension -infinity"]
 theorem not_forall_isZeroDimensionalFieldFibrePoints_of_isDiscreteFieldFibrePoints :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS X → IsDecentSpace B S hS Y →
         ∀ f : X ⟶ Y, IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -252,7 +254,7 @@ quasi-finite above every point outside its image, while the field fibre there ha
 so has dimension `-∞` in the sense of Stacks 04N6. -/
 @[stacks 0ACK "(8) => (7) is false: an empty field fibre has dimension -infinity"]
 theorem not_forall_isZeroDimensionalFieldFibre_of_isQuasiFiniteAboveFieldValuedPoint :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
         (hY : IsAlgebraicSpace B S hS Y), IsDecentSpace B S hS X → IsDecentSpace B S hS Y →
         ∀ f : X ⟶ Y, IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -271,7 +273,7 @@ This is the clause `AlgebraicGeometry.Space.fibre_conditions_of_finite_setFibre_
 formalizes, and it is why that statement carries a nonemptiness hypothesis. -/
 @[stacks 0ACK "decent spaces: (1) => (3) is false: an empty fibre is finite of dimension -infinity"]
 theorem not_forall_isZeroDimensionalSetFibre_of_finite_setFibre :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS X → IsDecentSpace B S hS Y →
         ∀ f : X ⟶ Y, IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -284,3 +286,4 @@ theorem not_forall_isZeroDimensionalSetFibre_of_finite_setFibre :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

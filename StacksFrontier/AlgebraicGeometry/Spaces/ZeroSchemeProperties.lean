@@ -113,17 +113,19 @@ locally, which is what Stacks 0846 uses it for.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The evaluation ideal on a chart where the module is free of rank one -/
 
@@ -253,7 +255,7 @@ private theorem zeroScheme_eq_of_definingIdealAt_eq (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U) :
     zeroScheme B S hS X L s = Z :=
   Subtype.ext (zeroSchemeSubfunctor_eq B S hS X L s Z h)
@@ -268,11 +270,11 @@ theorem zeroScheme_isGreatest (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U) :
     IsGreatest {W : ClosedSubspaces B S hS X.obj |
       ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
         sectionEvaluationIdealAt B S hS X L s U ≤ definingIdealAt B S hS X W (op U)}
       (zeroScheme B S hS X L s) := by
   refine ⟨?_, fun W hW => Subtype.coe_le_coe.1 (le_zeroSchemeSubfunctor B S hS X L s W hW)⟩
@@ -291,18 +293,18 @@ theorem exists_comp_eq_zeroScheme_iff (X Y : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U)
     (f : Y ⟶ X) :
     (∃ g : Y ⟶ (⟨(zeroScheme B S hS X L s).val.toFunctor,
         (zeroScheme B S hS X L s).property.1⟩ : AlgebraicSpaces B S hS),
       g ≫ ObjectProperty.homMk (zeroScheme B S hS X L s).val.ι = f) ↔
       ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         ∀ (a : BigFppfOver B S hS) (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ Y.obj),
           yoneda.map k ≫ U.obj.hom = y ≫ f.hom →
             sectionEvaluationIdealAt B S hS X L s U ≤
-              RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom := by
+              RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom := by
   rw [zeroScheme_eq_of_definingIdealAt_eq B S hS X L s Z h,
     exists_comp_eq_iff_forall_isAffine_definingIdealAt_le]
   exact forall_congr' fun U => imp_congr_right fun hU => by rw [h U hU]
@@ -313,10 +315,10 @@ theorem definingIdealAt_zeroScheme_eq (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
     definingIdealAt B S hS X (zeroScheme B S hS X L s) (op U) =
       sectionEvaluationIdealAt B S hS X L s U := by
   rw [zeroScheme_eq_of_definingIdealAt_eq B S hS X L s Z h]
@@ -329,10 +331,10 @@ theorem definingIdealAt_zeroScheme_isPrincipal (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj)
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj)
     (t : ToType (L.val.obj (op U)))
     (l₀ : Module.Dual ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op U))
@@ -349,7 +351,7 @@ theorem isLocallyPrincipal_zeroScheme_iff (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U) :
     IsLocallyPrincipal B S hS X (zeroScheme B S hS X L s) ↔ IsLocallyPrincipal B S hS X Z := by
   rw [zeroScheme_eq_of_definingIdealAt_eq B S hS X L s Z h]
@@ -361,7 +363,7 @@ theorem isEffectiveCartierDivisor_zeroScheme_iff (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U) :
     IsEffectiveCartierDivisor B S hS X (zeroScheme B S hS X L s) ↔
       IsEffectiveCartierDivisor B S hS X Z := by
@@ -370,3 +372,4 @@ theorem isEffectiveCartierDivisor_zeroScheme_iff (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

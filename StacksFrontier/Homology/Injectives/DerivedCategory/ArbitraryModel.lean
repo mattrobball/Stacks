@@ -245,9 +245,9 @@ theorem exists_isRightDerivedValueAt_homotopy :
         (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ K ⋙
           Under.forget K ⋙ F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
             homotopyLocalization QTarget))
-      (_ : (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-        homotopyLocalization QTarget).IsRightDerivedValueAt
-          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) K c)
+      (_ : (CategoryTheory.Functor.IsRightDerivedValueAt (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+        homotopyLocalization QTarget)
+          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) K c))
       (e : c.pt ≅ R.obj ((homotopyLocalization QSource).obj K)),
       ∀ s : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤ K,
         c.ι.app s ≫ e.hom ≫ R.map ((homotopyLocalization QSource).map s.hom) =
@@ -382,7 +382,7 @@ def adjunctionOfExact : derivedFunctorOfExact G QSource QTarget ⊣ R := by
   set αL : Qt ⋙ LG ⟶ H := (Localization.fac H hInv Qt).hom
   have hLGvalue : ∀ M : HomotopyCategory B c,
       ∃ (d : Cone (MorphismProperty.Over.forget W' ⊤ M ⋙ Over.forget M ⋙ H))
-        (_ : H.IsLeftDerivedValueAt W' M d) (e : LG.obj (Qt.obj M) ≅ d.pt),
+        (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt H W' M d)) (e : LG.obj (Qt.obj M) ≅ d.pt),
         ∀ t : W'.Over ⊤ M, LG.map (Qt.map t.hom) ≫ e.hom ≫ d.π.app t = αL.app t.left := by
     intro M
     refine ⟨Injectives.coneOfInvertedMorphisms H W' hInv M,

@@ -57,7 +57,7 @@ comparison along `V ⊆ U` is stated with `HEq`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
@@ -305,7 +305,7 @@ private theorem virtualNormalBundleClass_heq_of_eq (C : ChowSituation.{u}) {Z X 
     (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] {s s' : X ⟶ C.S} [LocallyOfFiniteType s]
     [LocallyOfFiniteType s'] (hss : s = s') {i : Z ⟶ X} [IsClosedImmersion i] (hs : i ≫ s = sZ)
     (hs' : i ≫ s' = sZ) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     virtualNormalBundleClass C sZ s i hs 𝒩 r ≍ virtualNormalBundleClass C sZ s' i hs' 𝒩 r := by
   subst hss
   rfl
@@ -314,7 +314,7 @@ variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfF
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] {i : Z ⟶ X} [IsClosedImmersion i]
   (hi : i ≫ sX = sZ) {U : X.Opens} {i' : Z ⟶ U.toScheme} [IsClosedImmersion i']
   (hU : i' ≫ U.ι = i) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **Stacks 0FBK, the base-change clause along an open subscheme containing `Z`.** For a
 factorization `i = i' ≫ ι_U` of the closed immersion `i` through an open subscheme `U ⊆ X`, the
@@ -332,7 +332,7 @@ theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClass_toOpenFa
           (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
           (virtualNormalBundleClass C sZ sX i hi 𝒩 r)) =
       virtualNormalBundleClass C sZ' (U.ι ≫ sX) i' hi' (𝒩.toOpenFactor hU) r := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (𝒩.baseChange i i' (𝟙 Z) U.ι (isPullback_id_ι hU)).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback (𝟙 Z) 𝒩.bundle r inferInstance
   exact (bivariantTransport_bivariantRestriction_virtualNormalGysinClass C sZ sX i hi i' (𝟙 Z)
@@ -351,7 +351,7 @@ variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfF
   {U V : X.Opens} (hVU : V ≤ U) {iU : Z ⟶ U.toScheme} [IsClosedImmersion iU]
   {iV : Z ⟶ V.toScheme} [IsClosedImmersion iV] (hU : iU ≫ U.ι = i) (hV : iV ≫ V.ι = i)
   (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 include hi in
 /-- **The base-change clause of Stacks 0FBK along an inclusion of opens `V ⊆ U` containing `Z`.**
@@ -378,7 +378,7 @@ theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClass_homOfLE 
             (𝒩.toOpenFactor hU) r)) ≍
       virtualNormalBundleClass C sZ (V.ι ≫ sX) iV (by rw [← Category.assoc, hV, hi])
         (𝒩.toOpenFactor hV) r := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toOpenFactor hU).baseChange iU iV (𝟙 Z) (X.homOfLE hVU)
         (isPullback_id_homOfLE hU hVU hV)).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback (𝟙 Z) 𝒩.bundle r inferInstance
@@ -427,8 +427,8 @@ theorem componentNeighbourhood_le_preimage_homOfLE :
   refine ⟨?_, ?_⟩
   · have e : (X.homOfLE hVU).continuous.connectedComponentsMap
         (iV.continuous.connectedComponentsMap z) = iU.continuous.connectedComponentsMap z := by
-      rw [← Scheme.Hom.connectedComponentsMap_comp, hιi]
-    exact e ▸ (X.homOfLE hVU).mapsTo_connectedComponentOpens _ hx₁
+      rw [← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp, hιi]
+    exact e ▸ (AlgebraicGeometry.Scheme.Hom.mapsTo_connectedComponentOpens (X.homOfLE hVU) _ hx₁)
   · rintro ⟨y, hy, hyx⟩
     refine hx₂ ⟨y, hy, (X.homOfLE hVU).isOpenEmbedding.injective ?_⟩
     rw [← Scheme.Hom.comp_apply, hιi]
@@ -473,20 +473,20 @@ square `Z_z ⟶ W_V` over `Z ⟶ X`, by `Stacks.Immersion.immersionConormalSheaf
 `Stacks.Chow.immersionConormalSheafMap_id_ι`. -/
 theorem immersionConormalSheafMap_componentShrink {i : Z ⟶ X} [IsImmersion i]
     (hU : iU ≫ U.ι = i) (hV : iV ≫ V.ι = i) :
-    (modulePullback (Z.connectedComponentOpens z).ι.toLRSHom.toShHom).map
+    (modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι.toLRSHom.toShHom).map
         (immersionConormalSheafFactorIso U iU hU).hom ≫
       Stacks.Immersion.immersionConormalSheafMap (componentRestriction iU z) iU
-          (Z.connectedComponentOpens z).ι (componentNeighbourhood iU z).ι
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι (componentNeighbourhood iU z).ι
           (Stacks.Immersion.toShHom_square (isPullback_componentRestriction iU z).w) ≫
-        (modulePullbackId (Z.connectedComponentOpens z : Scheme.{u}).toRingedSpace).inv.app _ ≫
+        (modulePullbackId ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z) : Scheme.{u}).toRingedSpace).inv.app _ ≫
           Stacks.Immersion.immersionConormalSheafMap (componentRestriction iV z)
             (componentRestriction iU z) (𝟙 _) (componentNeighbourhoodShrink hVU hιi z)
             (Stacks.Immersion.toShHom_square
               (isPullback_componentNeighbourhoodShrink hVU hιi z).w) =
-      (modulePullback (Z.connectedComponentOpens z).ι.toLRSHom.toShHom).map
+      (modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι.toLRSHom.toShHom).map
           (immersionConormalSheafFactorIso V iV hV).hom ≫
         Stacks.Immersion.immersionConormalSheafMap (componentRestriction iV z) iV
-          (Z.connectedComponentOpens z).ι (componentNeighbourhood iV z).ι
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι (componentNeighbourhood iV z).ι
           (Stacks.Immersion.toShHom_square (isPullback_componentRestriction iV z).w) := by
   -- `𝒞_{Z/X} ≅ 𝒞_{Z/U}` is a conormal map
   have hFU : (immersionConormalSheafFactorIso U iU hU).hom =
@@ -500,15 +500,15 @@ theorem immersionConormalSheafMap_componentShrink {i : Z ⟶ X} [IsImmersion i]
           (Stacks.Immersion.toShHom_square (hV.trans (Category.id_comp i).symm)) := by
     rw [immersionConormalSheafMap_id_ι V iV hV, Iso.inv_hom_id_app_assoc]
   have c1 := Stacks.Immersion.immersionConormalSheafMap_comp (componentRestriction iU z) iU i
-    (Z.connectedComponentOpens z).ι (componentNeighbourhood iU z).ι
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι (componentNeighbourhood iU z).ι
     (isPullback_componentRestriction iU z).w (𝟙 Z) U.ι (hU.trans (Category.id_comp i).symm)
   have c3 := Stacks.Immersion.immersionConormalSheafMap_comp (componentRestriction iV z) iV i
-    (Z.connectedComponentOpens z).ι (componentNeighbourhood iV z).ι
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι (componentNeighbourhood iV z).ι
     (isPullback_componentRestriction iV z).w (𝟙 Z) V.ι (hV.trans (Category.id_comp i).symm)
   have c2 := Stacks.Immersion.immersionConormalSheafMap_comp (componentRestriction iV z)
     (componentRestriction iU z) i (𝟙 _) (componentNeighbourhoodShrink hVU hιi z)
     (isPullback_componentNeighbourhoodShrink hVU hιi z).w
-    ((Z.connectedComponentOpens z).ι ≫ 𝟙 Z) ((componentNeighbourhood iU z).ι ≫ U.ι)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ 𝟙 Z) ((componentNeighbourhood iU z).ι ≫ U.ι)
     (Stacks.Immersion.square_comp (isPullback_componentRestriction iU z).w
       (hU.trans (Category.id_comp i).symm))
   have hci : ∀ {A B : Scheme.{u}} (j : A ⟶ B)
@@ -527,20 +527,20 @@ theorem immersionConormalSheafMap_componentShrink {i : Z ⟶ X} [IsImmersion i]
   rw [hci] at c1 c3
   rw [hic] at c2
   have hA := (congrArg (fun φ ↦
-    (modulePullback (Z.connectedComponentOpens z).ι.toLRSHom.toShHom).map φ ≫
+    (modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι.toLRSHom.toShHom).map φ ≫
       Stacks.Immersion.immersionConormalSheafMap (componentRestriction iU z) iU
-      (Z.connectedComponentOpens z).ι (componentNeighbourhood iU z).ι
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι (componentNeighbourhood iU z).ι
       (Stacks.Immersion.toShHom_square (isPullback_componentRestriction iU z).w)) hFU).trans
     ((congrArg (· ≫ _) (Functor.map_comp _ _ _)).trans ((Category.assoc _ _ _).trans c1.symm))
   have hC := (congrArg (fun φ ↦
-    (modulePullback (Z.connectedComponentOpens z).ι.toLRSHom.toShHom).map φ ≫
+    (modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι.toLRSHom.toShHom).map φ ≫
       Stacks.Immersion.immersionConormalSheafMap (componentRestriction iV z) iV
-      (Z.connectedComponentOpens z).ι (componentNeighbourhood iV z).ι
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι (componentNeighbourhood iV z).ι
       (Stacks.Immersion.toShHom_square (isPullback_componentRestriction iV z).w)) hFV).trans
     ((congrArg (· ≫ _) (Functor.map_comp _ _ _)).trans ((Category.assoc _ _ _).trans c3.symm))
   refine ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hA)).trans (Eq.trans ?_ hC.symm)
   refine ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _)
-    ((modulePullbackId (Z.connectedComponentOpens z : Scheme.{u}).toRingedSpace).inv.naturality
+    ((modulePullbackId ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z) : Scheme.{u}).toRingedSpace).inv.naturality
       _))).trans ((Category.assoc _ _ _).trans (c2.symm.trans ?_))
   refine eq_of_heq (immersionConormalSheafMap_heq_of_eq _ _ (Category.id_comp _) ?_ _ _)
   rw [Scheme.Hom.resLE_comp_ι_assoc, Scheme.homOfLE_ι]
@@ -550,7 +550,7 @@ include hιi in
 the connected component of `V` containing `Z_z` lying over the one in `U`. -/
 theorem componentNeighbourhood_eq_preimage_inf :
     componentNeighbourhood iV z = X.homOfLE hVU ⁻¹ᵁ componentNeighbourhood iU z ⊓
-      (𝟙 V.toScheme) ⁻¹ᵁ V.toScheme.connectedComponentOpens
+      (𝟙 V.toScheme) ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens V.toScheme)
         (iV.continuous.connectedComponentsMap z) := by
   refine le_antisymm (le_inf (componentNeighbourhood_le_preimage_homOfLE hVU hιi z)
     (componentNeighbourhood_le iV z)) ?_
@@ -578,7 +578,7 @@ theorem VirtualNormalBundle.baseChangeIdDualIso_hom_comp_surjection_componentShr
   rw [VirtualNormalBundle.baseChange_surjection, VirtualNormalBundle.baseChange_surjection,
     VirtualNormalBundle.toOpenFactor_surjection, VirtualNormalBundle.toOpenFactor_surjection]
   have key := immersionConormalSheafMap_componentShrink hVU hιi z hU hV
-  set M := modulePullback (Z.connectedComponentOpens z).ι.toLRSHom.toShHom
+  set M := modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι.toLRSHom.toShHom
   refine (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ?_)
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (· ≫ _) (M.map_comp 𝒩.surjection _)).trans ?_
@@ -606,15 +606,15 @@ of `c(Z_z ⟶ W_U, 𝒩|)` along `W_V ⟶ W_U`, carried to `Z_z` along `Z_z ×_{
 over the equal structure morphisms `(W_V ⟶ W_U) ≫ ι_{W_U} ≫ ι_U ≫ s_X` and `ι_{W_V} ≫ ι_V ≫ s_X`,
 whence `≍`. -/
 theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClass_componentShrink :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((𝒩.toOpenFactor hU).toComponent iU z).bundle (componentRank 𝒩.bundle z) :=
       VirtualNormalBundle.isFiniteLocallyFreeOfRank_toComponent iU z (𝒩.toOpenFactor hU)
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((𝒩.toOpenFactor hV).toComponent iV z).bundle (componentRank 𝒩.bundle z) :=
       VirtualNormalBundle.isFiniteLocallyFreeOfRank_toComponent iV z (𝒩.toOpenFactor hV)
     bivariantTransport C (gysinSystemOfInvertible C)
         (pullback.fst (componentRestriction iU z) (componentNeighbourhoodShrink hVU hιi z) ≫
-          ((Z.connectedComponentOpens z).ι ≫ sZ)) ((Z.connectedComponentOpens z).ι ≫ sZ)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ)) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ)
         (componentNeighbourhoodShrink hVU hιi z ≫ ((componentNeighbourhood iU z).ι ≫ (U.ι ≫ sX)))
         (pullback.snd (componentRestriction iU z) (componentNeighbourhoodShrink hVU hιi z))
         (pullbackSnd_comp_structureMorphism_eq C _ _ (componentRestriction iU z)
@@ -628,44 +628,44 @@ theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClass_componen
         (isPullback_componentNeighbourhoodShrink hVU hιi z).flip.isoPullback.symm
         (isPullback_componentNeighbourhoodShrink hVU hιi z).flip.isoPullback_inv_snd
         (componentRank 𝒩.bundle z : ℤ) (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
-        (bivariantRestriction C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens z).ι ≫ sZ)
+        (bivariantRestriction C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ)
           ((componentNeighbourhood iU z).ι ≫ (U.ι ≫ sX)) (componentRestriction iU z)
           (componentRestriction_comp_structureMorphism C sZ (U.ι ≫ sX) iU
             (by rw [← Category.assoc, hU, hi]) z)
           (componentNeighbourhoodShrink hVU hιi z) (componentRank 𝒩.bundle z : ℤ)
           (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
-          (virtualNormalBundleClass C ((Z.connectedComponentOpens z).ι ≫ sZ)
+          (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ)
             ((componentNeighbourhood iU z).ι ≫ (U.ι ≫ sX)) (componentRestriction iU z)
             (componentRestriction_comp_structureMorphism C sZ (U.ι ≫ sX) iU
               (by rw [← Category.assoc, hU, hi]) z)
             ((𝒩.toOpenFactor hU).toComponent iU z) (componentRank 𝒩.bundle z))) ≍
-      virtualNormalBundleClass C ((Z.connectedComponentOpens z).ι ≫ sZ)
+      virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ)
         ((componentNeighbourhood iV z).ι ≫ (V.ι ≫ sX)) (componentRestriction iV z)
         (componentRestriction_comp_structureMorphism C sZ (V.ι ≫ sX) iV
           (by rw [← Category.assoc, hV, hi]) z)
         ((𝒩.toOpenFactor hV).toComponent iV z) (componentRank 𝒩.bundle z) := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toOpenFactor hU).toComponent iU z).bundle (componentRank 𝒩.bundle z) :=
     VirtualNormalBundle.isFiniteLocallyFreeOfRank_toComponent iU z (𝒩.toOpenFactor hU)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toOpenFactor hV).toComponent iV z).bundle (componentRank 𝒩.bundle z) :=
     VirtualNormalBundle.isFiniteLocallyFreeOfRank_toComponent iV z (𝒩.toOpenFactor hV)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((𝒩.toOpenFactor hU).toComponent iU z).baseChange (componentRestriction iU z)
         (componentRestriction iV z) (𝟙 _) (componentNeighbourhoodShrink hVU hιi z)
         (isPullback_componentNeighbourhoodShrink hVU hιi z)).bundle (componentRank 𝒩.bundle z) :=
     isFiniteLocallyFreeOfRank_modulePullback (𝟙 _) _ _ inferInstance
   have hiV : componentRestriction iV z ≫ (componentNeighbourhoodShrink hVU hιi z ≫
-      ((componentNeighbourhood iU z).ι ≫ (U.ι ≫ sX))) = (Z.connectedComponentOpens z).ι ≫ sZ := by
+      ((componentNeighbourhood iU z).ι ≫ (U.ι ≫ sX))) = ((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ := by
     rw [← Category.assoc, componentRestriction_comp_componentNeighbourhoodShrink,
       componentRestriction_comp_structureMorphism C sZ (U.ι ≫ sX) iU
         (by rw [← Category.assoc, hU, hi]) z]
   refine (heq_of_eq ((bivariantTransport_bivariantRestriction_virtualNormalGysinClass C
-    ((Z.connectedComponentOpens z).ι ≫ sZ) ((componentNeighbourhood iU z).ι ≫ (U.ι ≫ sX))
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ) ((componentNeighbourhood iU z).ι ≫ (U.ι ≫ sX))
     (componentRestriction iU z) _ (componentRestriction iV z) (𝟙 _)
     (componentNeighbourhoodShrink hVU hιi z) (isPullback_componentNeighbourhoodShrink hVU hιi z)
     ((𝒩.toOpenFactor hU).toComponent iU z) (componentRank 𝒩.bundle z) _ hiV).trans
-    (virtualNormalGysinClass_eq_of_dualIso C ((Z.connectedComponentOpens z).ι ≫ sZ) _
+    (virtualNormalGysinClass_eq_of_dualIso C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ) _
       (componentRestriction iV z) hiV _ ((𝒩.toOpenFactor hV).toComponent iV z)
       (((𝒩.toOpenFactor hU).toComponent iU z).baseChangeIdDualIso
         (componentNeighbourhoodShrink hVU hιi z)

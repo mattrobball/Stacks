@@ -117,7 +117,7 @@ end Stacks.SheafOfModules.DerivedMonoidal
 
 namespace Stacks.Cohomology.MonoidalDerived
 
-open AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
 
 /-- **The derived tensor product of two modules in degree zero, the first one flat, is their
 tensor product in degree zero**, on a ringed space, for the derived tensor product of Stacks
@@ -126,15 +126,15 @@ tensor product in degree zero**, on a ringed space, for the derived tensor produ
 A ringed space is a ringed site and `derivedCategoryMonoidalCategory X` is the ringed-site
 structure `derivedMonoidal X.sheaf` at the site of opens of `X`, so nothing is transported. -/
 public def derivedTensorSingleIso (X : RingedSpace.{u, u})
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M N : Mod X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M N : SheafOfModules.DerivedMonoidal.Mod X.sheaf)
     (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) M) :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj M)
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj N) ≅
-      (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj M)
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj N) ≅
+      (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
         (letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
-         MonoidalCategory.tensorObj (C := Mod X.sheaf) M N) :=
+         MonoidalCategory.tensorObj (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) M N) :=
   Stacks.SheafOfModules.DerivedMonoidal.derivedTensorSingleIso X.sheaf M N hM
 
 end Stacks.Cohomology.MonoidalDerived

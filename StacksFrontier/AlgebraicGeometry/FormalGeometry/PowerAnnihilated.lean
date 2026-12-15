@@ -143,7 +143,7 @@ open scoped AlgebraicGeometry
 
 universe u v
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -333,7 +333,7 @@ covering from the basis of affine opens; the largest of the finitely many expone
 annihilates each member by `Stacks.Algebraization.idealPowerMultiple_eq_bot_of_le`, and
 `Stacks.Algebraization.idealPowerMultiple_eq_bot_of_restrict` globalizes it. This is the reason
 Stacks 0889 is stated for a Noetherian rather than a locally Noetherian scheme. -/
-public theorem isPowerAnnihilated_of_restrict {X : Scheme.{u}} [IsNoetherian X]
+public theorem isPowerAnnihilated_of_restrict {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (M : X.Modules)
     (h : ∀ U : X.affineOpens, IsPowerAnnihilated (I.comap U.val.ι)
       ((Scheme.Modules.restrictFunctor U.val.ι).obj M)) :

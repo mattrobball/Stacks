@@ -20,9 +20,10 @@ comparison morphism of a topology with a coarser one on one ringed category. So 
   `..._preservesFiniteColimits`: `ε_X^*` is exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -65,7 +66,7 @@ instance fppfToBigEtale_pullbackTopos_preservesFiniteLimits (X : T.Spaces) :
             rcases hCE with ⟨hU, hCE'⟩
             change U = E₁.1 at hU
             subst hU
-            have hpres := PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE'
+            have hpres := CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE'
             have hpre : E₁.2.presieve₀ ∈ T'.precoverage E₁.1 := by
               rw [BigFppfSpaceSite.mem_precoverage_iff]
               exact ⟨E₁.2, rfl, hE₁⟩
@@ -120,3 +121,4 @@ end Derived
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

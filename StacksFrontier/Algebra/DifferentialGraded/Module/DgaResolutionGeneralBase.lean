@@ -104,9 +104,10 @@ of Tag 0BZ7 is taken at that diagonal.
   regular module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -200,3 +201,4 @@ theorem exists_derivedTensorFunctorCompIso {A B C : DifferentialGradedAlgebra.{u
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

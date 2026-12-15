@@ -99,15 +99,17 @@ is automatic.
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An identity morphism of fppf sheaves is representable by algebraic spaces and étale: its
 base change along a scheme-valued point is that point, and the projection of the base change
@@ -133,7 +135,7 @@ theorem isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B 
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine ⟨hX.1, PUnit.{u + 2}, fun _ ↦ X, fun _ ↦ 𝟙 X, fun _ ↦ hX,
     fun _ ↦ isRepresentableEtale_id B S hS X, ?_⟩
-  have hsplit : IsSplitEpi (Sigma.desc (fun _ : PUnit.{u + 2} ↦ (𝟙 X : X ⟶ X))) :=
+  have hsplit : IsSplitEpi (Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ (𝟙 X : X ⟶ X))) :=
     ⟨⟨Sigma.ι (fun _ : PUnit.{u + 2} ↦ X) PUnit.unit, by simp⟩⟩
   have _ := hsplit
   exact (Sheaf.isLocallySurjective_iff_epi _).mpr inferInstance
@@ -253,8 +255,8 @@ conclusion is the full representability of `f`. -/
 theorem isRepresentable_of_forall_surjective_etale_cover {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (h : ∀ (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ Y.obj),
       ∃ (T' : BigFppfOver B S hS) (q : T' ⟶ T),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         Space.IsAlgebraicSpaceULift.{u + 1} B S hS
           (pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom)) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom :=
@@ -286,3 +288,4 @@ theorem isRepresentable_of_siteSurjectiveEtaleChart {X Y U : FppfSheaf B S hS} (
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

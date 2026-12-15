@@ -83,6 +83,7 @@ be.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- An `(A, B)`-bimodule over a commutative ring `R`, for `R`-algebras `A` and `B`: an `R`-module
@@ -213,3 +214,4 @@ theorem Bimodule.toGradedBimodule_smul (M : Bimodule.{u, u} A B) (a : A.A)
     a • x = leftActionTotal A B M.rightModule M.leftAction.val a x := rfl
 
 end DifferentialGraded
+end Stacks

@@ -26,11 +26,13 @@ the covering condition of a site is stated at the sieve.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreZeroHypercover
 
 universe w'' w' w v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- **A bijective reindexing of a family leaves the sieve it generates unchanged.**
 
@@ -39,9 +41,9 @@ generated *presieve*; the covering condition of a site is a condition on the gen
 so this is the form a consumer needs. The use is to move the index type of a covering family
 into a prescribed universe — along `Equiv.ulift` — without disturbing the covering property. -/
 @[simp]
-lemma sieve₀_reindex {S : C} (E : PreZeroHypercover.{w} S) {ι : Type w'} (e : ι ≃ E.I₀) :
+lemma sieve₀_reindex {S : C} (E : CategoryTheory.PreZeroHypercover.{w} S) {ι : Type w'} (e : ι ≃ E.I₀) :
     (E.reindex e).sieve₀ = E.sieve₀ := by
-  simpa only [sieve₀, Sieve.ofArrows] using congrArg Sieve.generate (E.presieve₀_reindex e)
+  simpa only [CategoryTheory.PreZeroHypercover.sieve₀, CategoryTheory.Sieve.ofArrows] using congrArg CategoryTheory.Sieve.generate (E.presieve₀_reindex e)
 
 /-- **Stacks 00VT (1)**: a *morphism of families of morphisms with fixed target* from
 `𝒰 = {U i ⟶ S}` to `𝒱 = {V j ⟶ T}` over a morphism `g : S ⟶ T` of the targets. It consists
@@ -58,7 +60,7 @@ U i          ⟶  V (s₀ i)
 Mathlib's `PreZeroHypercover.Hom` is the special case in which the two families have the
 same target and `g` is the identity; see `homOverIdEquivHom`. -/
 @[stacks_fixed 00VT "(1) A morphism of families of morphisms with fixed target."]
-structure HomOver {S T : C} (E : PreZeroHypercover.{w} S) (F : PreZeroHypercover.{w'} T)
+structure HomOver {S T : C} (E : CategoryTheory.PreZeroHypercover.{w} S) (F : CategoryTheory.PreZeroHypercover.{w'} T)
     (g : S ⟶ T) where
   /-- The map between the indexing types of the two families. -/
   s₀ (i : E.I₀) : F.I₀
@@ -69,7 +71,7 @@ structure HomOver {S T : C} (E : PreZeroHypercover.{w} S) (F : PreZeroHypercover
 
 /-- The identity morphism of families, over the identity of the target. -/
 @[simps]
-def HomOver.id {S : C} (E : PreZeroHypercover.{w} S) : E.HomOver E (𝟙 S) where
+def HomOver.id {S : C} (E : CategoryTheory.PreZeroHypercover.{w} S) : (CategoryTheory.PreZeroHypercover.HomOver E E (𝟙 S)) where
   s₀ i := i
   h₀ _ := 𝟙 _
   w₀ _ := by simp
@@ -82,21 +84,21 @@ refinements compose to a morphism over `𝟙 S ≫ 𝟙 S`, and `hk := Category.
 `𝟙 S` exactly, so a lemma about `E.HomOver E (𝟙 S)` applies to it directly. Returning
 `E.HomOver H (g ≫ h)` instead would force a transport in the result *type*. -/
 @[simps]
-def HomOver.comp {S T W : C} {E : PreZeroHypercover.{w} S} {G : PreZeroHypercover.{w'} T}
-    {H : PreZeroHypercover.{w''} W} {g : S ⟶ T} {h : T ⟶ W} {k : S ⟶ W}
-    (φ : E.HomOver G g) (ψ : G.HomOver H h) (hk : g ≫ h = k) : E.HomOver H k where
+def HomOver.comp {S T W : C} {E : CategoryTheory.PreZeroHypercover.{w} S} {G : CategoryTheory.PreZeroHypercover.{w'} T}
+    {H : CategoryTheory.PreZeroHypercover.{w''} W} {g : S ⟶ T} {h : T ⟶ W} {k : S ⟶ W}
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver G H h)) (hk : g ≫ h = k) : (CategoryTheory.PreZeroHypercover.HomOver E H k) where
   s₀ i := ψ.s₀ (φ.s₀ i)
   h₀ i := φ.h₀ i ≫ ψ.h₀ (φ.s₀ i)
-  w₀ i := by rw [Category.assoc, ψ.w₀, ← Category.assoc, φ.w₀, Category.assoc, hk]
+  w₀ i := by rw [CategoryTheory.Category.assoc, ψ.w₀, ← CategoryTheory.Category.assoc, φ.w₀, CategoryTheory.Category.assoc, hk]
 
-variable {S T : C} (E : PreZeroHypercover.{w} S) (F : PreZeroHypercover.{w'} T)
+variable {S T : C} (E : CategoryTheory.PreZeroHypercover.{w} S) (F : CategoryTheory.PreZeroHypercover.{w'} T)
 
 /-- A morphism of families with fixed target over `g : S ⟶ T` is the same thing as a
 refinement, in Mathlib's sense, of `F` by the family `E` pushed forward along `g` — the
 family `{U i ⟶ S ⟶ T}` with the same index set. -/
 @[simps]
 def homOverEquivPushforwardHom (g : S ⟶ T) :
-    E.HomOver F g ≃ (E.pushforward g).Hom F where
+    (CategoryTheory.PreZeroHypercover.HomOver E F g) ≃ (E.pushforward g).Hom F where
   toFun φ := { s₀ := φ.s₀, h₀ := φ.h₀, w₀ := φ.w₀ }
   invFun φ := { s₀ := φ.s₀, h₀ := φ.h₀, w₀ := φ.w₀ }
 
@@ -105,11 +107,11 @@ morphism of targets is the identity. Such morphisms are exactly Mathlib's
 `PreZeroHypercover.Hom`, the morphisms of the category of families of morphisms with the
 given fixed target. -/
 @[stacks 00VT "(2) The special case `U = V` with `U ⟶ V` the identity: a refinement."]
-def homOverIdEquivHom (E : PreZeroHypercover.{w} S) (F : PreZeroHypercover.{w'} S) :
-    E.HomOver F (𝟙 S) ≃ E.Hom F where
-  toFun φ := { s₀ := φ.s₀, h₀ := φ.h₀, w₀ := fun i => (φ.w₀ i).trans (Category.comp_id _) }
+def homOverIdEquivHom (E : CategoryTheory.PreZeroHypercover.{w} S) (F : CategoryTheory.PreZeroHypercover.{w'} S) :
+    (CategoryTheory.PreZeroHypercover.HomOver E F (𝟙 S)) ≃ E.Hom F where
+  toFun φ := { s₀ := φ.s₀, h₀ := φ.h₀, w₀ := fun i => (φ.w₀ i).trans (CategoryTheory.Category.comp_id _) }
   invFun φ :=
-    { s₀ := φ.s₀, h₀ := φ.h₀, w₀ := fun i => (φ.w₀ i).trans (Category.comp_id _).symm }
+    { s₀ := φ.s₀, h₀ := φ.h₀, w₀ := fun i => (φ.w₀ i).trans (CategoryTheory.Category.comp_id _).symm }
 
 add_to_stacks 00VT "(2) Refinements of a family of morphisms with fixed target are the
   morphisms of Mathlib's category of such families; `homOverIdEquivHom` identifies them with
@@ -117,3 +119,4 @@ add_to_stacks 00VT "(2) Refinements of a family of morphisms with fixed target a
   CategoryTheory.PreZeroHypercover.Hom
 
 end CategoryTheory.PreZeroHypercover
+end Stacks

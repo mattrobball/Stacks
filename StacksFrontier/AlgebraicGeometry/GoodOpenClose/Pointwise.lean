@@ -56,10 +56,10 @@ local instance instIsPrime (x : ProjectiveSpectrum.top 𝒮) :
 a point of its domain: numerator homogeneous of integer degree `n + a`, denominator homogeneous
 of degree `n` and not vanishing at the point. -/
 theorem exists_localization_mk_of_mem {a : ℤ} {W : Opens (ProjectiveSpectrum.top 𝒮)}
-    (ς : moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W)
+    (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W)
     {x : ProjectiveSpectrum.top 𝒮} (hx : x ∈ W) :
     ∃ (n : ℕ) (f : S) (g : x.asHomogeneousIdeal.toIdeal.primeCompl),
-      f ∈ integerGrading (S := S) 𝒮 ((n : ℤ) + a) ∧ (g : S) ∈ 𝒮 n ∧
+      f ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 ((n : ℤ) + a) ∧ (g : S) ∈ 𝒮 n ∧
         ς.val ⟨x, hx⟩ = Localization.mk f g := by
   obtain ⟨V, hxV, i, n, m, s, hm, hs, hn, heq⟩ := ς.property ⟨x, hx⟩
   exact ⟨n, m, ⟨s, hn ⟨x, hxV⟩⟩, hm, hs, heq ⟨x, hxV⟩⟩
@@ -83,8 +83,8 @@ the value at `x` of a section of `𝒪(b)` is a unit of the local ring at `x`, t
 ratio locus for `d`. Nothing is assumed about `b`. -/
 theorem mem_ratioLocus_of_isUnit_mul {d : ℕ} {a b : ℤ} (ha : a = (d : ℤ))
     {W : Opens (ProjectiveSpectrum.top 𝒮)} {x : ProjectiveSpectrum.top 𝒮} (hx : x ∈ W)
-    (ς : moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W)
-    (τ : moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W)
+    (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W)
+    (τ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W)
     (h : IsUnit (ς.val ⟨x, hx⟩ * τ.val ⟨x, hx⟩)) :
     x ∈ ProjShared.ratioLocus 𝒮 d := by
   obtain ⟨n, f, g, hf, hg, hς⟩ := exists_localization_mk_of_mem 𝒮 ς hx
@@ -100,7 +100,7 @@ theorem mem_ratioLocus_of_isUnit_mul {d : ℕ} {a b : ℤ} (ha : a = (d : ℤ))
     hffx (Ideal.mul_mem_right _ _ hmem)
   have hfdeg : f ∈ 𝒮 (n + d) := by
     rw [ha, show (n : ℤ) + (d : ℤ) = ((n + d : ℕ) : ℤ) by push_cast; ring,
-      integerGrading_natCast] at hf
+      ProjectiveSpectrum.Proj.integerGrading_natCast] at hf
     exact hf
   exact (ProjShared.mem_ratioLocus_iff 𝒮 d x).mpr ⟨n, f, g, hfdeg, hg, hfx, g.property⟩
 
@@ -109,8 +109,8 @@ of the local ring at `x` puts `x` in the ratio locus. -/
 theorem mem_ratioLocus_of_isUnit_sum {d : ℕ} {a b : ℤ} (ha : a = (d : ℤ))
     {W : Opens (ProjectiveSpectrum.top 𝒮)} {x : ProjectiveSpectrum.top 𝒮} (hx : x ∈ W)
     {ι : Type*} (t : Finset ι)
-    (ς : ι → moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W)
-    (τ : ι → moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W)
+    (ς : ι → ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W)
+    (τ : ι → ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W)
     (h : IsUnit (∑ i ∈ t, (ς i).val ⟨x, hx⟩ * (τ i).val ⟨x, hx⟩)) :
     x ∈ ProjShared.ratioLocus 𝒮 d := by
   have h' : IsUnit (∑ i ∈ t, ((ς i).val ⟨x, hx⟩ * (τ i).val ⟨x, hx⟩ :
@@ -123,8 +123,8 @@ puts `x` in the ratio locus. -/
 theorem mem_ratioLocus_of_sum_eq_one {d : ℕ} {a b : ℤ} (ha : a = (d : ℤ))
     {W : Opens (ProjectiveSpectrum.top 𝒮)} {x : ProjectiveSpectrum.top 𝒮} (hx : x ∈ W)
     {ι : Type*} (t : Finset ι)
-    (ς : ι → moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W)
-    (τ : ι → moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W)
+    (ς : ι → ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W)
+    (τ : ι → ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W)
     (h : (∑ i ∈ t, (ς i).val ⟨x, hx⟩ * (τ i).val ⟨x, hx⟩) = 1) :
     x ∈ ProjShared.ratioLocus 𝒮 d := by
   refine mem_ratioLocus_of_isUnit_sum 𝒮 ha hx t ς τ ?_

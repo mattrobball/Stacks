@@ -79,7 +79,7 @@ open Stacks.SheafOfModules (inverseImageBaseRing inverseImageFirstRingMap ringed
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 open Stacks.NaiveCotangentFlatBaseChange (pulledComplex baseChangeMapOfComparison
   quasiIso_baseChangeMapOfComparison_of_flat_algebra)
-open RingedSpaceModuleAdjunction (modulePullback twoStepPullback modulePullbackIsoTwoStep)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback twoStepPullback modulePullbackIsoTwoStep)
 open Stacks.DerivedPullback.Composition (derivedPullbackComparisonOnComplex)
 
 universe u
@@ -100,13 +100,13 @@ inverse-image-then-extend-scalars model that Stacks 08TM and the first clause of
 stated over.  It is `RingedSpaceModuleAdjunction.modulePullbackIsoTwoStep` applied termwise. -/
 def pulledComplexIso (f : X ⟶ Y) (g' : X' ⟶ X) :
     ((modulePullback g'.toLRSHom.toShHom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (Scheme.naiveCotangentComplex f) ≅ pulledComplex f g' :=
+        (AlgebraicGeometry.Scheme.naiveCotangentComplex f) ≅ pulledComplex f g' :=
   HomologicalComplex.Hom.isoOfComponents
     (fun i => (modulePullbackIsoTwoStep g'.toLRSHom.toShHom).app
-      ((Scheme.naiveCotangentComplex f).X i))
+      ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).X i))
     (fun i j _ =>
       ((modulePullbackIsoTwoStep g'.toLRSHom.toShHom).hom.naturality
-        ((Scheme.naiveCotangentComplex f).d i j)).symm)
+        ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).d i j)).symm)
 
 /-! ### K-flatness of the naive cotangent complex -/
 
@@ -116,12 +116,12 @@ stalk maps, so the ringed-space form of Stacks 0653 makes the degree `-1` term f
 bounded-above complex of flat `𝒪_X`-modules is K-flat by Stacks 06YQ. -/
 theorem kFlat_naiveCotangentComplex_of_hasTorAmplitude (f : X ⟶ Y)
     (htor : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
-      (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
+      (DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex f)) (-1) 0) :
     Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex X.toRingedSpace
-      (Scheme.naiveCotangentComplex f) := by
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex f) := by
   refine Stacks.Cohomology.TorAmplitude.DoubleFlat.kFlat_of_hasTorAmplitude
-    (X := X.toRingedSpace) (Scheme.naiveCotangentComplex f) ?_ ?_ ?_
-  · exact Scheme.naiveCotangentComplex_isZero_X f
+    (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.naiveCotangentComplex f) ?_ ?_ ?_
+  · exact AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f
   · exact Stacks.SheafOfModules.isFlat_ringedSpace_naiveCotangentComplex_X_zero
       f.toLRSHom.toShHom
   · exact htor
@@ -142,9 +142,9 @@ def derivedBaseChangeMapOfComparison (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶
         ringedSpaceStructureMap g'.toLRSHom.toShHom =
       bc ≫ ringedSpaceStructureMap f'.toLRSHom.toShHom) :
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        g'.toLRSHom.toShHom).obj (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ⟶
-      DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f') :=
-  derivedPullbackComparisonOnComplex g'.toLRSHom.toShHom (Scheme.naiveCotangentComplex f) ≫
+        g'.toLRSHom.toShHom).obj (DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex f)) ⟶
+      DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex f') :=
+  derivedPullbackComparisonOnComplex g'.toLRSHom.toShHom (AlgebraicGeometry.Scheme.naiveCotangentComplex f) ≫
     DerivedCategory.Q.map (pulledComplexIso f g').hom ≫
       DerivedCategory.Q.map (baseChangeMapOfComparison f f' g' bc hbc)
 
@@ -206,12 +206,12 @@ two declarations together are the whole tag"]
 theorem isIso_derivedBaseChangeMapOfComparison_of_flat (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X) (hsq : IsPullback g' f' f g) [AlgebraicGeometry.Flat f]
     (htor : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
-      (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
+      (DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex f)) (-1) 0) :
     IsIso (derivedBaseChangeMapOfComparison f f' g'
       (AlgebraicGeometry.BaseChangeStalk.baseRingComparison f f' g' g hsq.w)
       (AlgebraicGeometry.BaseChangeStalk.baseRingComparison_comp f f' g' g hsq.w)) := by
   have h1 := isIso_derivedPullbackComparisonOnComplex_of_kFlat g'.toLRSHom.toShHom
-    (Scheme.naiveCotangentComplex f) (kFlat_naiveCotangentComplex_of_hasTorAmplitude f htor)
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex f) (kFlat_naiveCotangentComplex_of_hasTorAmplitude f htor)
   have h2 := (DerivedCategory.Q.mapIso (pulledComplexIso f g')).isIso_hom
   have h3 : IsIso (DerivedCategory.Q.map
       (baseChangeMapOfComparison f f' g'

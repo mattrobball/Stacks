@@ -26,16 +26,18 @@ input, Grothendieck's existence theorem for algebraic spaces ([Stacks, Tag 0CXB]
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **The stack of coherent sheaves is algebraic.** Let `S` be a scheme and `f : X ⟶ Y` a
 morphism of algebraic spaces over `S` which is of finite presentation (a field of the standing
 datum `D` of Situation 08KB) and separated. Then `Coh_{X/Y}` is an algebraic stack over `S`. -/
-theorem isAlgebraicStack_coherentCFG.{w} {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isAlgebraicStack_coherentCFG.{w} {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (D : CoherentSituation B S hS) (hsep : IsSeparated B S hS D.f.hom) :
     Stack.IsAlgebraicStack.{u, w} B S hS D.coherentCFG.val :=
   D.isAlgebraicStack_coherentCFG_of_existence hsep
@@ -44,3 +46,4 @@ theorem isAlgebraicStack_coherentCFG.{w} {B : BigFppfSite.{u}} {S : Scheme.{u}}
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

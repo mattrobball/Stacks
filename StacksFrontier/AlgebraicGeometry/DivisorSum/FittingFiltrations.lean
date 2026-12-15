@@ -79,16 +79,18 @@ and the decreasing one the tail from `i`, matching
 * [Stacks Project, Tag 01PO](https://stacks.math.columbia.edu/tag/01PO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.Divisors Stacks.FittingFiltration
+open _root_.CategoryTheory Opposite Stacks.Divisors Stacks.FittingFiltration
 open Stacks.AlgebraicGeometry.AnnihilatorQcoh Stacks.AlgebraicGeometry.IdealPowerSmul
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The sheaf of ideals as a submodule of the structure sheaf -/
 
@@ -225,7 +227,7 @@ theorem idealSubsheaf_mono {I J : X.IdealSheafData} (h : I ≤ J) :
   have hsV := (idealSubsheaf I).toSubmodule.map_mem i.op hs
   rw [idealSubsheaf_obj_affine] at hsV
   rw [idealSubsheaf_obj_affine]
-  exact Scheme.IdealSheafData.le_def.mp h V hsV
+  exact AlgebraicGeometry.Scheme.IdealSheafData.le_def.mp h V hsV
 
 /-- **The tail `D_i + D_{i+1} + ⋯` shrinks as `i` grows**, so its sheaf of ideals grows. The
 multiplicity function `j ↦ if i ≤ j + 1 then 1 else 0` is antitone in `i`, and
@@ -315,13 +317,13 @@ The filtrations themselves are the global subsheaves `AlgebraicGeometry.fittingI
 `AlgebraicGeometry.fittingDecr` of the divisors, defined with no reference to a chart; the local
 descriptions are the source's. -/
 theorem exists_isAdmissibleBlowup_divisors_filtrations [F.IsFinitePresentation] (U : X.Opens)
-    (hzero : CategoryTheory.Limits.IsZero ((Scheme.Modules.pullback U.ι).obj F)) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X) (_ : Stacks.Blowup.IsAdmissibleBlowup U b)
-      (_ : ((Scheme.Modules.pullback b).obj F).IsQuasicoherent)
+    (hzero : CategoryTheory.Limits.IsZero ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)) :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ X) (_ : Stacks.Blowup.IsAdmissibleBlowup U b)
+      (_ : ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F).IsQuasicoherent)
       (D : ℕ → X'.IdealSheafData),
       (∀ j, IsEffectiveCartierDivisor (D j)) ∧
       IsLocallyFiniteFamily D ∧
-      (∀ k : ℕ, fittingIdeal ((Scheme.Modules.pullback b).obj F) (k : ℤ) =
+      (∀ k : ℕ, fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F) (k : ℤ) =
         locallyFiniteSum D fun j => (j + 1) - k) ∧
       ∀ x : X', ∃ V : X'.affineOpens, x ∈ (V.val : Set X') ∧
         ∃ (N : ℕ) (e : ℕ → Γ(X', V.val)),
@@ -329,21 +331,21 @@ theorem exists_isAdmissibleBlowup_divisors_filtrations [F.IsFinitePresentation] 
           (∀ j, N ≤ j → (D j).ideal V = ⊤) ∧
           (∀ j, e j ∈ nonZeroDivisors Γ(X', V.val)) ∧
           (∀ j, N < j → IsUnit (e j)) ∧
-          (∀ k : ℕ, (fittingIdeal ((Scheme.Modules.pullback b).obj F) (k : ℤ)).ideal V =
+          (∀ k : ℕ, (fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F) (k : ℤ)).ideal V =
             ∏ j ∈ Finset.Icc (k + 1) N, Ideal.span {e j} ^ (j - k)) ∧
-          (∀ (i : ℕ) (s : Γ((Scheme.Modules.pullback b).obj F, V.val)),
-            s ∈ (fittingIncr D ((Scheme.Modules.pullback b).obj F) i).toSubmodule.obj (op V.val) ↔
-              ∃ t : Γ((Scheme.Modules.pullback b).obj F, V.val),
+          (∀ (i : ℕ) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F, V.val)),
+            s ∈ (fittingIncr D ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F) i).toSubmodule.obj (op V.val) ↔
+              ∃ t : Γ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F, V.val),
                 (∏ j ∈ Finset.Icc (i + 1) N, e j) • t = s) ∧
-          (∀ (i : ℕ) (s : Γ((Scheme.Modules.pullback b).obj F, V.val)),
-            s ∈ (fittingDecr D ((Scheme.Modules.pullback b).obj F)
+          (∀ (i : ℕ) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F, V.val)),
+            s ∈ (fittingDecr D ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F)
                 (i + 1)).toSubmodule.obj (op V.val) ↔
               (∏ j ∈ Finset.Icc (i + 1) N, e j) • s = 0) := by
   obtain ⟨X', b, hb, D, hDcart, hlf, hsum, hchart⟩ :=
     exists_isAdmissibleBlowup_divisors F U hzero
-  have hfp : ((Scheme.Modules.pullback b).obj F).IsFinitePresentation :=
+  have hfp : ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F).IsFinitePresentation :=
     @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ b.toLRSHom.toShHom F ‹_›
-  have hqc : ((Scheme.Modules.pullback b).obj F).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F).IsQuasicoherent :=
     SheafOfModules.instIsQuasicoherentOfIsFinitePresentation _
   refine ⟨X', b, hb, hqc, D, hDcart, hlf, hsum, fun x => ?_⟩
   obtain ⟨V, hxV, N, e, hlow, htop, hemem, heunit, heprod⟩ := hchart x
@@ -354,3 +356,4 @@ theorem exists_isAdmissibleBlowup_divisors_filtrations [F.IsFinitePresentation] 
 end AlgebraicGeometry
 
 end
+end Stacks

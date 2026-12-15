@@ -30,14 +30,16 @@ single-universe statement is transported back along `Algebra.IsIndZariski.of_equ
 * [Stacks Project, Tag 096P](https://stacks.math.columbia.edu/tag/096P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Base change of an ind-Zariski algebra, with the base, the algebra and the new base all in
 one universe. -/
@@ -59,13 +61,13 @@ theorem IsIndZariski.tensorProduct' (A : Type u) (B : Type v) (A' : Type w) [Com
   have hT := isIndZariski_tensorProduct_sameUniverse (ULift.{max v w} A) (ULift.{max u w} B)
     (ULift.{max u v} A') h₀
   refine IsIndZariski.of_equiv ULift.ringEquiv
-    (((TensorProduct.uliftEquiv.{u, max u v, max v w, max u w} A A' A' B).symm.trans
+    (((_root_.Algebra.TensorProduct.uliftEquiv.{u, max u v, max v w, max u w} A A' A' B).symm.trans
       ULift.algEquiv).toRingEquiv) ?_ hT
   intro a
-  simp [Algebra.TensorProduct.algebraMap_apply, TensorProduct.uliftEquiv_symm_tmul,
+  simp [Algebra.TensorProduct.algebraMap_apply, _root_.Algebra.TensorProduct.uliftEquiv_symm_tmul,
     show ULift.ringEquiv a = a.down from rfl]
 
-attribute [local instance] TensorProduct.rightAlgebra in
+attribute [local instance] _root_.Algebra.TensorProduct.rightAlgebra in
 /-- The base change of an ind-Zariski algebra map is ind-Zariski: if `B` is ind-Zariski over `A`
 and `A'` is any `A`-algebra, then `B ⊗[A] A'` is ind-Zariski over `A'`. -/
 @[stacks 096P]
@@ -73,11 +75,12 @@ theorem IsIndZariski.tensorProduct (A : Type u) (B : Type v) (A' : Type w) [Comm
     [CommRing B] [CommRing A'] [Algebra A B] [Algebra A A'] (h : IsIndZariski A B) :
     IsIndZariski A' (B ⊗[A] A') := by
   refine IsIndZariski.of_equiv (RingEquiv.refl A')
-    (TensorProduct.comm A A' B).toRingEquiv ?_ (IsIndZariski.tensorProduct' A B A' h)
+    (_root_.Algebra.TensorProduct.comm A A' B).toRingEquiv ?_ (IsIndZariski.tensorProduct' A B A' h)
   intro a
-  change TensorProduct.comm A A' B (a ⊗ₜ[A] (1 : B)) = (1 : B) ⊗ₜ[A] a
-  rw [TensorProduct.comm_tmul]
+  change _root_.Algebra.TensorProduct.comm A A' B (a ⊗ₜ[A] (1 : B)) = (1 : B) ⊗ₜ[A] a
+  rw [_root_.Algebra.TensorProduct.comm_tmul]
 
 end Algebra
 
 end
+end Stacks

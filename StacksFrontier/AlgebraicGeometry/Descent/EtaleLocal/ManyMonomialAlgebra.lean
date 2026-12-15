@@ -50,6 +50,7 @@ discarding the constant term.
 * [Stacks Project, Tag 0G63](https://stacks.math.columbia.edu/tag/0G63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace ManyMonomial
@@ -499,3 +500,4 @@ theorem not_isNoetherianRing : ¬ IsNoetherianRing (subalgebra k) :=
 end ManyMonomial
 
 end
+end Stacks

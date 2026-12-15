@@ -22,9 +22,10 @@ the `Λ`-algebra maps `R → A` lifting `q`: restriction along `R → R^∧` is 
 * `Deformation.ringKrullDim_completionObjectOfSurjection`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -270,3 +271,4 @@ theorem ringKrullDim_completionObjectOfSurjection [IsNoetherianRing R] :
 end Deformation
 
 end
+end Stacks

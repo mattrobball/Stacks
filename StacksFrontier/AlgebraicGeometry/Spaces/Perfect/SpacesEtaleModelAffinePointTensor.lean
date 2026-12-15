@@ -43,6 +43,7 @@ So there is a ring isomorphism `ψ : A ≅ Γ(X, 𝒪_X)` with `e_X ∘ T_ψ ≅
 * [Stacks Project, Tag 0D3F](https://stacks.math.columbia.edu/tag/0D3F)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -53,15 +54,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section PointRingHom
 
@@ -127,8 +129,8 @@ end PointRingHom
 
 section Represented
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-  (p : Spec (CommRingCat.of A) ⟶ S) {X : AlgebraicSpaces B S hS}
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S) {X : AlgebraicSpaces B S hS}
   (g : X ≅ ⟨yoneda.obj (BigFppfOver.mk B S hS hA p), isAlgebraicSpace_yoneda B S hS _⟩)
 
 /-- **`M ↦ g^*(ε^*(M̃))`**: the functor `M ↦ ε^*(M̃)` on `h_T` restricted along `g : X ≅ h_T`. -/
@@ -149,8 +151,8 @@ def representedTildeOfIsoAdjunction :
     representedTildeOfIso B S hS hA p g ⊣
       (etaleModulePullbackEquivalenceOfIso.{u, u} B S hS g).inverse ⋙
         representedZariskiDirectImageSchemeModules B S hS (BigFppfOver.mk B S hS hA p) ⋙
-          moduleSpecΓFunctor (R := CommRingCat.of A) :=
-  ((tilde.adjunction (R := CommRingCat.of A)).comp
+          AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of A) :=
+  ((AlgebraicGeometry.tilde.adjunction (R := CommRingCat.of A)).comp
     (representedAssociatedModuleZariskiAdjunction B S hS (BigFppfOver.mk B S hS hA p))).comp
     (etaleModulePullbackEquivalenceOfIso.{u, u} B S hS g).toAdjunction
 
@@ -180,12 +182,12 @@ theorem bijective_representedTildeOfIsoBaseRingHom :
     fun a b h => Subtype.ext (congrArg Subtype.val h)
   constructor
   · intro a b hab
-    have h1 : E.functor.map (Adjunction.moduleCatUnitAction θ a) =
-        E.functor.map (Adjunction.moduleCatUnitAction θ b) := by
+    have h1 : E.functor.map (CategoryTheory.Adjunction.moduleCatUnitAction θ a) =
+        E.functor.map (CategoryTheory.Adjunction.moduleCatUnitAction θ b) := by
       rw [map_moduleCatUnitAction, map_moduleCatUnitAction]
       exact congrArg (fun x => (SheafOfModules.unitHomEquiv _).symm (unitSection x)) hab
     have h2 := E.functor.map_injective h1
-    rw [Adjunction.moduleCatUnitAction, Adjunction.moduleCatUnitAction] at h2
+    rw [CategoryTheory.Adjunction.moduleCatUnitAction, CategoryTheory.Adjunction.moduleCatUnitAction] at h2
     have h3 := hΦ.map_injective ((Iso.cancel_iso_hom_right _ _ θ).1
       ((Iso.cancel_iso_inv_left θ _ _).1 h2))
     simpa using congrArg (fun f : ModuleCat.of A A ⟶ ModuleCat.of A A => f.hom (1 : A)) h3
@@ -201,8 +203,8 @@ theorem bijective_representedTildeOfIsoBaseRingHom :
       refine ModuleCat.hom_ext (LinearMap.ext fun r => ?_)
       change f.hom (1 : A) • r = f.hom r
       rw [smul_eq_mul, mul_comm, ← smul_eq_mul, ← LinearMap.map_smul, smul_eq_mul, mul_one]
-    have hμ : Adjunction.moduleCatUnitAction θ (f.hom (1 : A)) = w := by
-      rw [Adjunction.moduleCatUnitAction, hf, hΦ.map_preimage]
+    have hμ : CategoryTheory.Adjunction.moduleCatUnitAction θ (f.hom (1 : A)) = w := by
+      rw [CategoryTheory.Adjunction.moduleCatUnitAction, hf, hΦ.map_preimage]
       simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
     refine hsec _ _ ((SheafOfModules.unitHomEquiv _).symm.injective ?_)
     rw [← map_moduleCatUnitAction, hμ]
@@ -296,3 +298,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

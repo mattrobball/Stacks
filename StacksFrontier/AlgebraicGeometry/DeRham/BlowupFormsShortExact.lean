@@ -67,7 +67,7 @@ variable {C : Type*} [Category.{v} C] [Abelian C] {X₁ X₂ X₃ X₄ : C} {t :
 
 /-- **A commutative square whose horizontal maps are isomorphisms gives a short exact sequence**
 `0 ⟶ X₁ ⟶ X₂ ⊞ X₃ ⟶ X₄ ⟶ 0`. -/
-theorem shortExact_shortComplex_of_horiz_isIso (sq : CommSq t l r b) [IsIso t] [IsIso b] :
+theorem _root_.Stacks.CategoryTheory.CommSq.shortExact_shortComplex_of_horiz_isIso (sq : CommSq t l r b) [IsIso t] [IsIso b] :
     sq.shortComplex.ShortExact := by
   have h : IsPushout t l r b := IsPushout.of_horiz_isIso sq
   have : Mono sq.shortComplex.f :=
@@ -76,7 +76,7 @@ theorem shortExact_shortComplex_of_horiz_isIso (sq : CommSq t l r b) [IsIso t] [
 
 /-- **A commutative square whose vertical maps are isomorphisms gives a short exact sequence**
 `0 ⟶ X₁ ⟶ X₂ ⊞ X₃ ⟶ X₄ ⟶ 0`. -/
-theorem shortExact_shortComplex_of_vert_isIso (sq : CommSq t l r b) [IsIso l] [IsIso r] :
+theorem _root_.Stacks.CategoryTheory.CommSq.shortExact_shortComplex_of_vert_isIso (sq : CommSq t l r b) [IsIso l] [IsIso r] :
     sq.shortComplex.ShortExact := by
   have h : IsPushout t l r b := IsPushout.of_vert_isIso sq
   have : Mono sq.shortComplex.f :=
@@ -85,7 +85,7 @@ theorem shortExact_shortComplex_of_vert_isIso (sq : CommSq t l r b) [IsIso l] [I
 
 /-- An additive functor carries the short complex of a commutative square to the short complex of
 the image square. -/
-def mapShortComplexIso {D : Type*} [Category.{w} D] [Abelian D] (F : C ⥤ D) [F.Additive]
+def _root_.Stacks.CategoryTheory.CommSq.mapShortComplexIso {D : Type*} [Category.{w} D] [Abelian D] (F : C ⥤ D) [F.Additive]
     (sq : CommSq t l r b) :
     F.mapShortComplex.obj sq.shortComplex ≅ (sq.map F).shortComplex :=
   haveI := Limits.preservesBinaryBiproducts_of_preservesBiproducts F
@@ -108,26 +108,26 @@ def mapShortComplexIso {D : Type*} [Category.{w} D] [Abelian D] (F : C ⥤ D) [F
 
 /-- **An exact additive functor preserves the short exactness of the sequence of a commutative
 square.** -/
-theorem shortExact_shortComplex_map {D : Type*} [Category.{w} D] [Abelian D] (F : C ⥤ D)
+theorem _root_.Stacks.CategoryTheory.CommSq.shortExact_shortComplex_map {D : Type*} [Category.{w} D] [Abelian D] (F : C ⥤ D)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] (sq : CommSq t l r b)
     (h : sq.shortComplex.ShortExact) : (sq.map F).shortComplex.ShortExact :=
-  ShortComplex.shortExact_of_iso (mapShortComplexIso F sq) (h.map_of_exact F)
+  ShortComplex.shortExact_of_iso (Stacks.CategoryTheory.CommSq.mapShortComplexIso F sq) (h.map_of_exact F)
 
 /-- **An additive functor which inverts the two horizontal maps of a commutative square carries
 its sequence to a short exact one.** -/
-theorem shortExact_map_shortComplex_of_horiz_isIso {D : Type*} [Category.{w} D] [Abelian D]
+theorem _root_.Stacks.CategoryTheory.CommSq.shortExact_map_shortComplex_of_horiz_isIso {D : Type*} [Category.{w} D] [Abelian D]
     (F : C ⥤ D) [F.Additive] (sq : CommSq t l r b) [IsIso (F.map t)] [IsIso (F.map b)] :
     (F.mapShortComplex.obj sq.shortComplex).ShortExact :=
-  ShortComplex.shortExact_of_iso (mapShortComplexIso F sq).symm
-    (sq.map F).shortExact_shortComplex_of_horiz_isIso
+  ShortComplex.shortExact_of_iso (Stacks.CategoryTheory.CommSq.mapShortComplexIso F sq).symm
+    (Stacks.CategoryTheory.CommSq.shortExact_shortComplex_of_horiz_isIso (sq.map F))
 
 /-- **An additive functor which inverts the two vertical maps of a commutative square carries
 its sequence to a short exact one.** -/
-theorem shortExact_map_shortComplex_of_vert_isIso {D : Type*} [Category.{w} D] [Abelian D]
+theorem _root_.Stacks.CategoryTheory.CommSq.shortExact_map_shortComplex_of_vert_isIso {D : Type*} [Category.{w} D] [Abelian D]
     (F : C ⥤ D) [F.Additive] (sq : CommSq t l r b) [IsIso (F.map l)] [IsIso (F.map r)] :
     (F.mapShortComplex.obj sq.shortComplex).ShortExact :=
-  ShortComplex.shortExact_of_iso (mapShortComplexIso F sq).symm
-    (sq.map F).shortExact_shortComplex_of_vert_isIso
+  ShortComplex.shortExact_of_iso (Stacks.CategoryTheory.CommSq.mapShortComplexIso F sq).symm
+    (Stacks.CategoryTheory.CommSq.shortExact_shortComplex_of_vert_isIso (sq.map F))
 
 end CategoryTheory.CommSq
 
@@ -266,22 +266,22 @@ whose other three maps are the canonical ones gives a short exact sequence
 codimension of the centre is made. -/
 theorem shortExact_blowupFormsSquare (a : ℕ)
     {d : (Scheme.Modules.pushforward (blowupMap i)).obj
-        (Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a) ⟶
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a) ⟶
       (Scheme.Modules.pushforward i).obj ((Scheme.Modules.pushforward (exceptionalProjection i)).obj
-        (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))}
-    (w : Scheme.Hom.formsDirectImageComparison (blowupMap i) f a ≫ d =
-      Scheme.Hom.formsDirectImageComparison i f a ≫ (Scheme.Modules.pushforward i).map
-        (Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a)) :
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))}
+    (w : AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (blowupMap i) f a ≫ d =
+      AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison i f a ≫ (Scheme.Modules.pushforward i).map
+        (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a)) :
     (CommSq.mk w).shortComplex.ShortExact := by
   classical
   have := quasiCompact_blowUpToBase_of_smooth f i
   have := quasiCompact_exceptionalToCentre i
-  have : (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a).IsQuasicoherent :=
-    Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
-  have : (Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a).IsQuasicoherent :=
-    Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
-  have : (Scheme.Hom.relativeDifferentialForms (i ≫ f) a).IsQuasicoherent :=
-    Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ f) a).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
   refine shortExact_of_shortExact_pullback fun x => ?_
   by_cases hx : x ∈ Set.range i.base
   · -- near the centre: an étale coordinate chart over an affine open of the base
@@ -317,11 +317,11 @@ theorem shortExact_blowupFormsSquare (a : ℕ)
         rw [coordinateSubspaceEmbedding_zero]
         infer_instance
       have : IsIso (restrictCentre (restrictCentre i (f ⁻¹ᵁ V)) U₀) := hpb.isIso_fst_of_isIso
-      have := Scheme.Hom.isIso_formsDirectImageComparison_of_isIso
+      have := AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso
         (restrictCentre (restrictCentre i (f ⁻¹ᵁ V)) U₀) (U₀.ι ≫ f ∣_ V) (a : ℤ)
       have : IsIso ((Scheme.Modules.pullback (U₀.ι ≫ (f ⁻¹ᵁ V).ι)).map
-          (Scheme.Hom.formsDirectImageComparison i f a)) :=
-        Scheme.Hom.isIso_pullback_map_formsDirectImageComparison_of_isPullback H f
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison i f a)) :=
+        AlgebraicGeometry.Scheme.Hom.isIso_pullback_map_formsDirectImageComparison_of_isPullback H f
           (U₀.ι ≫ f ∣_ V) V.ι he a
       obtain ⟨ε', hb⟩ := Stacks.Blowup.exists_isPullback_blowUpToBase_of_isPullback H
       have : IsEmpty (Stacks.Blowup.blowUp
@@ -330,18 +330,18 @@ theorem shortExact_blowupFormsSquare (a : ℕ)
         have := AlgebraicGeometry.isEmpty_blowUp_bot U₀.toScheme
         exact Function.isEmpty (AlgebraicGeometry.blowUpIso ⊥).inv
       have hB := isZero_pullback_pushforward_of_isEmpty hb
-        (Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a)
       have hC := (isZero_pullback_pushforward_of_isEmpty hb
         ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-          (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))).of_iso
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))).of_iso
         ((Scheme.Modules.pullback (U₀.ι ≫ (f ⁻¹ᵁ V).ι)).mapIso (exceptionalPushforwardIso i _))
       have : IsIso ((Scheme.Modules.pullback (U₀.ι ≫ (f ⁻¹ᵁ V).ι)).map d) :=
         isIso_of_source_target_iso_zero _ hB.isoZero hC.isoZero
-      exact CommSq.shortExact_map_shortComplex_of_vert_isIso _ _
+      exact CategoryTheory.CommSq.shortExact_map_shortComplex_of_vert_isIso _ _
     · -- positive codimension: clauses (1) and (2) of Stacks 0FUR in the chart
       have := quasiCompact_blowUpToBase_coordinateSubspaceEmbedding V m n
       have : IsIso ((Scheme.Modules.pullback (U₀.ι ≫ (f ⁻¹ᵁ V).ι)).map
-          (Scheme.Hom.formsDirectImageComparison (blowupMap i) f a)) := by
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (blowupMap i) f a)) := by
         have h₁ := isIso_blowupFormsDirectImage_of_isPullback _ (U₀.ι ≫ f ∣_ V) hpb.flip
           (𝟙 V.toScheme) (by rw [hbase, Category.comp_id]) a
           (isIso_blowupFormsDirectImage_coordinateSubspaceEmbedding_of_isAffine V m n hn a)
@@ -350,7 +350,7 @@ theorem shortExact_blowupFormsSquare (a : ℕ)
         rwa [blowupFormsDirectImage_eq] at h
       have : IsIso ((Scheme.Modules.pullback
           ((restrictCentre i (f ⁻¹ᵁ V) ⁻¹ᵁ U₀).ι ≫ (i ⁻¹ᵁ f ⁻¹ᵁ V).ι)).map
-          (Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a)) := by
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a)) := by
         have h₂ := isIso_exceptionalFormsDirectImage_of_isPullback _ (U₀.ι ≫ f ∣_ V) hpb.flip
           (𝟙 V.toScheme) (by rw [hbase, Category.comp_id]) a
           (isIso_exceptionalFormsDirectImage_coordinateSubspaceEmbedding_of_isAffine V m n hn a)
@@ -358,15 +358,15 @@ theorem shortExact_blowupFormsSquare (a : ℕ)
           H V.ι he a h₂
         rwa [exceptionalFormsDirectImage_eq] at h
       have := isIso_pullback_map_pushforward_map H
-        (Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a)
-      exact CommSq.shortExact_map_shortComplex_of_horiz_isIso _ _
+        (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a)
+      exact CategoryTheory.CommSq.shortExact_map_shortComplex_of_horiz_isIso _ _
   · -- away from the centre the blowing-up morphism is an isomorphism
     refine ⟨centreComplement i, (centreComplement i).ι, inferInstance, ?_, ?_⟩
     · rw [Scheme.Opens.range_ι]
       exact hx
     have := isIso_blowUpToBase_restrictCentre_centreComplement i
     have : IsIso ((Scheme.Modules.pullback (centreComplement i).ι).map
-        (Scheme.Hom.formsDirectImageComparison (blowupMap i) f a)) := by
+        (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (blowupMap i) f a)) := by
       have h := isIso_pullback_map_blowupFormsDirectImage_of_isPullback f
         ((centreComplement i).ι ≫ f) (isPullback_restrictCentre i _) (𝟙 S)
         (by rw [Category.comp_id]) a (isIso_blowupFormsDirectImage_of_isIso_blowUpToBase _ _ _)
@@ -374,16 +374,16 @@ theorem shortExact_blowupFormsSquare (a : ℕ)
     have : IsEmpty (i ⁻¹ᵁ centreComplement i).toScheme := ⟨fun y => y.property ⟨y.val, rfl⟩⟩
     have h₁ := isZero_pullback_pushforward_of_isEmpty
       (isPullback_restrictCentre i (centreComplement i))
-      (Scheme.Hom.relativeDifferentialForms (i ≫ f) a)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ f) a)
     have h₂ := isZero_pullback_pushforward_of_isEmpty
       (isPullback_restrictCentre i (centreComplement i))
       ((Scheme.Modules.pushforward (exceptionalProjection i)).obj
-        (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))
     have : IsIso ((Scheme.Modules.pullback (centreComplement i).ι).map
         ((Scheme.Modules.pushforward i).map
-          (Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a))) :=
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) a))) :=
       isIso_of_source_target_iso_zero _ h₁.isoZero h₂.isoZero
-    exact CommSq.shortExact_map_shortComplex_of_horiz_isIso _ _
+    exact CategoryTheory.CommSq.shortExact_map_shortComplex_of_horiz_isIso _ _
 
 end Square
 

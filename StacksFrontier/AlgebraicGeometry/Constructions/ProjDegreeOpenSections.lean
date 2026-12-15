@@ -156,7 +156,7 @@ variable (Y : Opens (ProjectiveSpectrum.top 𝒮))
 
 /-- The sections of the `k`-th twist `𝒪(k)` over an open `Y ⊆ Proj 𝒮`. -/
 public abbrev twistSections (k : ℕ) : Type u :=
-  (twistingSheaf 𝒮 (k : ℤ)).val.obj (op Y)
+  (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (k : ℤ)).val.obj (op Y)
 
 /-- The value of a sum of sections at a point is the sum of the values. -/
 @[simp] public theorem add_apply (k : ℕ) (s t : twistSections 𝒮 Y k) (x : Y) :
@@ -175,19 +175,19 @@ public abbrev twistSections (k : ℕ) : Type u :=
 /-- Two sections of the same twist with the same value at every point are equal. -/
 public theorem section_ext {k : ℕ} {s t : twistSections 𝒮 Y k}
     (h : ∀ x : Y, s.val x = t.val x) : s = t :=
-  (associatedModuleSheafSectionsEquiv 𝒮 (twistGrading (S := S) 𝒮 (k : ℤ)) Y).injective
+  (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (k : ℤ)) Y).injective
     (Subtype.ext (funext h))
 
 /-- The restriction to `Y` of a global section of the `k`-th twist. -/
-public def restrict (k : ℕ) (s : twistGlobalSections 𝒮 k) : twistSections 𝒮 Y k :=
-  (twistingSheaf 𝒮 (k : ℤ)).val.map (homOfLE (le_top : Y ≤ ⊤)).op s
+public def restrict (k : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k) : twistSections 𝒮 Y k :=
+  (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (k : ℤ)).val.map (homOfLE (le_top : Y ≤ ⊤)).op s
 
 /-- The restriction of a global section has the same value at every point of `Y`. -/
-@[simp] public theorem restrict_apply (k : ℕ) (s : twistGlobalSections 𝒮 k) (x : Y) :
+@[simp] public theorem restrict_apply (k : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k) (x : Y) :
     (restrict 𝒮 Y k s).val x = s.val ⟨x.val, trivial⟩ := rfl
 
 /-- Restriction to `Y` as an additive homomorphism. -/
-public def restrictHom (k : ℕ) : twistGlobalSections 𝒮 k →+ twistSections 𝒮 Y k where
+public def restrictHom (k : ℕ) : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k →+ twistSections 𝒮 Y k where
   toFun := restrict 𝒮 Y k
   map_zero' := section_ext 𝒮 Y fun x => by
     rw [zero_apply]
@@ -197,14 +197,14 @@ public def restrictHom (k : ℕ) : twistGlobalSections 𝒮 k →+ twistSections
     exact ProjTwistSectionRing.add_apply 𝒮 k s t _
 
 /-- `restrictHom` is `restrict`. -/
-@[simp] public theorem restrictHom_apply (k : ℕ) (s : twistGlobalSections 𝒮 k) :
+@[simp] public theorem restrictHom_apply (k : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k) :
     restrictHom 𝒮 Y k s = restrict 𝒮 Y k s := rfl
 
 /-- The pointwise product of a section of `𝒪(k)` and a section of `𝒪(l)` over `Y`, as a section
 of `𝒪(k + l)`: at each point the two local fractions multiply. -/
 public def mul (k l : ℕ) (s : twistSections 𝒮 Y k) (t : twistSections 𝒮 Y l) :
     twistSections 𝒮 Y (k + l) :=
-  (associatedModuleSheafSectionsEquiv 𝒮 (twistGrading (S := S) 𝒮 ((k + l : ℕ) : ℤ)) Y).symm
+  (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((k + l : ℕ) : ℤ)) Y).symm
     ⟨fun x => s.val x * t.val x, by
       rw [show ((k + l : ℕ) : ℤ) = (k : ℤ) + (l : ℤ) from by push_cast; ring]
       exact Stacks.ProjTwistMultiplication.mul_mem_moduleSections 𝒮 s t⟩
@@ -215,8 +215,8 @@ public def mul (k l : ℕ) (s : twistSections 𝒮 Y k) (t : twistSections 𝒮 
 
 /-- Restriction to `Y` carries the product of two global sections to the product of their
 restrictions. -/
-public theorem mul_restrict (k l : ℕ) (s : twistGlobalSections 𝒮 k)
-    (t : twistGlobalSections 𝒮 l) :
+public theorem mul_restrict (k l : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k)
+    (t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 l) :
     mul 𝒮 Y k l (restrict 𝒮 Y k s) (restrict 𝒮 Y l t) =
       restrict 𝒮 Y (k + l) (ProjTwistSectionRing.mul 𝒮 k l s t) :=
   section_ext 𝒮 Y fun x => by
@@ -253,7 +253,7 @@ public def veroneseMul (n m : ℕ) (s : veroneseTwistSections 𝒮 Y d n)
 /-- The section of `𝒪(nd)` over `Y` attached to a homogeneous element of degree `nd`: the global
 section of Tag 01MP, restricted to `Y`. -/
 public def veroneseSection (n : ℕ) (f : 𝒮 (n * d)) : veroneseTwistSections 𝒮 Y d n :=
-  restrict 𝒮 Y (n * d) (degreeSection 𝒮 (n * d) f)
+  restrict 𝒮 Y (n * d) (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f)
 
 /-- The section attached to `f` has value the fraction `f / 1` at every point. -/
 @[simp] public theorem veroneseSection_apply (n : ℕ) (f : 𝒮 (n * d)) (x : Y) :
@@ -425,7 +425,7 @@ Veronese subring. -/
 public def veroneseSectionHom (n : ℕ) :
     veroneseGrading 𝒮 d n →+ veroneseTwistSections 𝒮 Y d n :=
   (restrictHom 𝒮 Y (n * d)).comp
-    ((degreeSectionHom 𝒮 (n * d)).comp (veroneseGradingHom 𝒮 d n))
+    ((ProjectiveSpectrum.Proj.degreeSectionHom 𝒮 (n * d)).comp (veroneseGradingHom 𝒮 d n))
 
 /-- `veroneseSectionHom` sends `a` to the section attached to its image in `𝒮 (n * d)`. -/
 @[simp] public theorem veroneseSectionHom_apply (n : ℕ) (a : veroneseGrading 𝒮 d n) :
@@ -525,8 +525,8 @@ one generate. -/
 public theorem nonvanishingLocus_veroneseSection_inter (f : 𝒮 (1 * d)) :
     Stacks.SheafOfModules.nonvanishingLocus
           (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace)
-          (twistingSheaf 𝒮 ((1 * d : ℕ) : ℤ))
-          (Stacks.SheafOfModules.sectionsOfTop _ (degreeSection 𝒮 (1 * d) f)) ∩
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((1 * d : ℕ) : ℤ))
+          (Stacks.SheafOfModules.sectionsOfTop _ (ProjectiveSpectrum.Proj.degreeSection 𝒮 (1 * d) f)) ∩
         (Proj.degreeOpen 𝒮 d : Set (AlgebraicGeometry.Proj 𝒮)) =
       (Proj.basicOpen 𝒮 (f : S) : Set (AlgebraicGeometry.Proj 𝒮)) ∩
         (Proj.degreeOpen 𝒮 d : Set (AlgebraicGeometry.Proj 𝒮)) :=

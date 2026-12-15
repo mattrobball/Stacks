@@ -36,17 +36,19 @@ In the namespace `AlgebraicGeometry.Space.ProperFlatLift`:
 * [Stacks Project, Tag 07UB](https://stacks.math.columbia.edu/tag/07UB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
@@ -56,8 +58,8 @@ open Deformation.Artin
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
 
@@ -91,7 +93,7 @@ theorem flatProperSupportComplex_structureSingleComplex [IsNoetherianRing A] :
     by_cases h : q = 0
     · subst h
       have : Fact (HasEtaleLocalProperty B S hS x.obj.obj.left.obj
-          (fun V : Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
+          (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
         ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS x.obj.obj.left.property
           (schemeSpace (algebraOver A B S hS toS hA)).property (chartStructureMap x hx).hom
           (isLocallyOfFiniteType_chartStructureMap x hx) isNoetherian_schemeSpace_algebraOver.2.2⟩
@@ -144,3 +146,4 @@ theorem exists_isPerfect_derivedCohomology_iso_cotangentExt_of_isNoetherianRing
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

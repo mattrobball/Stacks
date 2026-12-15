@@ -79,17 +79,19 @@ implementation notes of `StacksFrontier/AlgebraicGeometry/Spaces/RelativeProj.le
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed subspaces with no points -/
 
@@ -208,7 +210,7 @@ theorem isIso_fromPreimage_openComplement {X X' : AlgebraicSpaces B S hS}
   set Y : AlgebraicSpaces B S hS := ⟨U.val.toFunctor, U.property.1⟩ with hY
   have hPalg : IsAlgebraicSpace B S hS (U.val.preimage b.hom).toFunctor :=
     isAlgebraicSpace_of_iso B S hS
-      (Subfunctor.isPullback_preimage b.hom U.val).isoPullback.symm
+      (CategoryTheory.Subfunctor.isPullback_preimage b.hom U.val).isoPullback.symm
       (isAlgebraicSpace_pullback B S hS U.val.ι b.hom U.property.1 X'.property X.property)
   set P : AlgebraicSpaces B S hS := ⟨(U.val.preimage b.hom).toFunctor, hPalg⟩ with hP
   set p : P.obj ⟶ Y.obj := U.val.fromPreimage b.hom with hp
@@ -257,3 +259,4 @@ theorem isIso_fromPreimage_openComplement {X X' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

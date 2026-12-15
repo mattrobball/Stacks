@@ -136,13 +136,15 @@ degree-one elements spanning the irrelevant ideal.
 * [Stacks Project, Tag 01M4](https://stacks.math.columbia.edu/tag/01M4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u w
 
@@ -156,7 +158,7 @@ the general form of `AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_pow
 theorem chartFraction_eq_of_cross (hf : f ∈ 𝒮 d) (a b : ℕ) (u : 𝒮 (a • d)) (v : 𝒮 (b • d))
     (huv : (u : S) * f ^ b = (v : S) * f ^ a) :
     chartFraction 𝒮 hf a u = chartFraction 𝒮 hf b v := by
-  refine congrArg (Proj.awayToSection 𝒮 f).hom
+  refine congrArg (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom
     (HomogeneousLocalization.val_injective (Submonoid.powers f) ?_)
   rw [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk]
   refine Localization.mk_eq_mk_iff.mpr (Localization.r_of_eq ?_)
@@ -169,7 +171,7 @@ functions. -/
 theorem chartFraction_mul (hf : f ∈ 𝒮 d) (a b : ℕ) (u : 𝒮 (a • d)) (v : 𝒮 (b • d))
     (w : 𝒮 ((a + b) • d)) (hw : (w : S) = (u : S) * (v : S)) :
     chartFraction 𝒮 hf (a + b) w = chartFraction 𝒮 hf a u * chartFraction 𝒮 hf b v := by
-  refine Eq.trans (congrArg (Proj.awayToSection 𝒮 f).hom
+  refine Eq.trans (congrArg (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom
     (HomogeneousLocalization.val_injective (Submonoid.powers f) ?_)) (map_mul _ _ _)
   rw [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.val_mul,
     HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk,
@@ -183,7 +185,7 @@ power of its chart function. -/
 theorem chartFraction_pow (hf : f ∈ 𝒮 d) (a k : ℕ) (u : 𝒮 (a • d)) (w : 𝒮 ((k * a) • d))
     (hw : (w : S) = (u : S) ^ k) :
     chartFraction 𝒮 hf (k * a) w = chartFraction 𝒮 hf a u ^ k := by
-  refine Eq.trans (congrArg (Proj.awayToSection 𝒮 f).hom
+  refine Eq.trans (congrArg (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom
     (HomogeneousLocalization.val_injective (Submonoid.powers f) ?_)) (map_pow _ _ _)
   rw [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.val_pow,
     HomogeneousLocalization.Away.val_mk, Localization.mk_pow, hw]
@@ -195,7 +197,7 @@ theorem chartFraction_pow (hf : f ∈ 𝒮 d) (a k : ℕ) (u : 𝒮 (a • d)) (
 sections over `D₊(f)` is the degree-zero localization at `f`, whose elements are the fractions
 `b / f ^ n`. -/
 theorem exists_chartFraction_eq (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (s : Γ(Proj 𝒮, Proj.basicOpen 𝒮 f)) :
+    (s : Γ(AlgebraicGeometry.Proj 𝒮, Proj.basicOpen 𝒮 f)) :
     ∃ (n : ℕ) (b : 𝒮 (n • d)), chartFraction 𝒮 hf n b = s := by
   obtain ⟨a, ha⟩ := (ConcreteCategory.bijective_of_isIso
     (_root_.AlgebraicGeometry.Proj.basicOpenIsoAway 𝒮 f hf hd).hom).2 s
@@ -219,7 +221,7 @@ from `D₊(f)` to `D₊(f g)` is `b g ^ n / (f g) ^ n`. -/
 theorem chartFraction_restrict (hf : f ∈ 𝒮 d) {g : S} {e : ℕ} (hg : g ∈ 𝒮 e)
     {x : S} (hx : x = f * g) (hxm : x ∈ 𝒮 (d + e)) (n : ℕ)
     (b : 𝒮 (n • d)) (c : 𝒮 (n • (d + e))) (hc : (c : S) = (b : S) * g ^ n) :
-    (Proj 𝒮).presheaf.map
+    (AlgebraicGeometry.Proj 𝒮).presheaf.map
         (homOfLE (_root_.AlgebraicGeometry.Proj.basicOpen_mono 𝒮 f x ⟨g, hx⟩)).op
         (chartFraction 𝒮 hf n b)
       = chartFraction 𝒮 hxm n c := by
@@ -244,7 +246,7 @@ second restricts into the kernel there; the kernel over `D₊(h f)` is generated
 `D₊(h)`, and `Away 𝒮 (h f)` is the localization of `Away 𝒮 h` at `f / h`, so some power of
 `f / h` carries the element back into the kernel over `D₊(h)`. -/
 theorem exists_pow_mul_chartFraction_mem_ker (hd : 0 < d) (hf : f ∈ 𝒮 d) (hh : h ∈ 𝒮 d)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (n : ℕ) (b : 𝒮 (n • d))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (n : ℕ) (b : 𝒮 (n • d))
     (hb : chartFraction 𝒮 hf n b ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 f)).hom) :
     ∃ N : ℕ, ∀ c : 𝒮 ((N + n) • d), (c : S) = f ^ N * (b : S) →
       chartFraction 𝒮 hh (N + n) c ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 h)).hom := by
@@ -257,7 +259,7 @@ theorem exists_pow_mul_chartFraction_mem_ker (hd : 0 < d) (hf : f ∈ 𝒮 d) (h
     _root_.AlgebraicGeometry.Proj.basicOpen_mono 𝒮 f (h * f) ⟨h, mul_comm h f⟩
   have hK : ∀ (g : S) (hg : g ∈ 𝒮 d) (le : Proj.basicOpen 𝒮 (h * f) ≤ Proj.basicOpen 𝒮 g),
       RingHom.ker (i.app (Proj.basicOpen 𝒮 (h * f))).hom
-        = Ideal.map ((Proj 𝒮).presheaf.map (homOfLE le).op).hom
+        = Ideal.map ((AlgebraicGeometry.Proj 𝒮).presheaf.map (homOfLE le).op).hom
             (RingHom.ker (i.app (Proj.basicOpen 𝒮 g)).hom) := fun g hg le => by
     have affg := Proj.isAffineOpen_basicOpen 𝒮 g hg hd
     rw [← Scheme.Hom.ker_apply i ⟨_, affg⟩, ← Scheme.Hom.ker_apply i ⟨_, affx⟩]
@@ -281,7 +283,7 @@ theorem exists_pow_mul_chartFraction_mem_ker (hd : 0 < d) (hf : f ∈ 𝒮 d) (h
     rw [chartFraction_eq_of_cross 𝒮 hxm n (n + n) ⟨(b : S) * f ^ n, hc2m⟩ ⟨_, hWm⟩ (by ring),
       chartFraction_mul 𝒮 hxm n n ⟨(b : S) * h ^ n, hc1m⟩ ⟨f ^ (n + n), hUm⟩ ⟨_, hWm⟩ rfl]
     exact Ideal.mul_mem_right _ _ hstepB
-  have hstepD : ((Proj 𝒮).presheaf.map (homOfLE lehx).op).hom (chartFraction 𝒮 hh n b) ∈
+  have hstepD : ((AlgebraicGeometry.Proj 𝒮).presheaf.map (homOfLE lehx).op).hom (chartFraction 𝒮 hh n b) ∈
       RingHom.ker (i.app (Proj.basicOpen 𝒮 (h * f))).hom := by
     rw [chartFraction_restrict 𝒮 hh hf rfl hxm n b ⟨(b : S) * f ^ n, hc2m⟩ rfl]
     exact hstepC
@@ -309,7 +311,7 @@ theorem exists_pow_mul_chartFraction_mem_ker (hd : 0 < d) (hf : f ∈ 𝒮 d) (h
         (Ideal.map θ (Ideal.comap
           (_root_.AlgebraicGeometry.Proj.awayToSection 𝒮 h).hom
           (RingHom.ker (i.app (Proj.basicOpen 𝒮 h)).hom)))
-      = Ideal.map ((Proj 𝒮).presheaf.map (homOfLE lehx).op).hom
+      = Ideal.map ((AlgebraicGeometry.Proj 𝒮).presheaf.map (homOfLE lehx).op).hom
           (RingHom.ker (i.app (Proj.basicOpen 𝒮 h)).hom) := by
     rw [Ideal.map_map, hsq, ← Ideal.map_map, Ideal.map_comap_of_surjective _ hbijh.2]
   have hthetamem : θ (HomogeneousLocalization.Away.mk 𝒮 hh n (b : S) b.property) ∈
@@ -317,7 +319,7 @@ theorem exists_pow_mul_chartFraction_mem_ker (hd : 0 < d) (hf : f ∈ 𝒮 d) (h
         (RingHom.ker (i.app (Proj.basicOpen 𝒮 h)).hom)) := by
     have he : (_root_.AlgebraicGeometry.Proj.awayToSection 𝒮 (h * f)).hom
           (θ (HomogeneousLocalization.Away.mk 𝒮 hh n (b : S) b.property))
-        = ((Proj 𝒮).presheaf.map (homOfLE lehx).op).hom (chartFraction 𝒮 hh n b) :=
+        = ((AlgebraicGeometry.Proj 𝒮).presheaf.map (homOfLE lehx).op).hom (chartFraction 𝒮 hh n b) :=
       RingHom.congr_fun hsq (HomogeneousLocalization.Away.mk 𝒮 hh n (b : S) b.property)
     have h1 : (_root_.AlgebraicGeometry.Proj.awayToSection 𝒮 (h * f)).hom
         (θ (HomogeneousLocalization.Away.mk 𝒮 hh n (b : S) b.property))
@@ -388,7 +390,7 @@ theorem exists_pow_mul_mem_idealOfClosedSubscheme (hd : 0 < d)
     {ι : Type*} [Finite ι] (fam : ι → S) (hfam : ∀ j, fam j ∈ 𝒮 d)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (fam j) = ⊤)
     (hf : f ∈ 𝒮 d)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (n : ℕ) (b : 𝒮 (n • d))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (n : ℕ) (b : 𝒮 (n • d))
     (hb : chartFraction 𝒮 hf n b ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 f)).hom) :
     ∃ N : ℕ, f ^ N * (b : S) ∈ idealOfClosedSubscheme 𝒮 i := by
   classical
@@ -419,8 +421,8 @@ theorem exists_mem_idealOfClosedSubscheme_chartFraction_eq (hd : 0 < d)
     {ι : Type*} [Finite ι] (fam : ι → S) (hfam : ∀ j, fam j ∈ 𝒮 d)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (fam j) = ⊤)
     (hf : f ∈ 𝒮 d)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i]
-    (s : Γ(Proj 𝒮, Proj.basicOpen 𝒮 f))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i]
+    (s : Γ(AlgebraicGeometry.Proj 𝒮, Proj.basicOpen 𝒮 f))
     (hs : s ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 f)).hom) :
     ∃ (m : ℕ) (c : 𝒮 (m • d)), (c : S) ∈ idealOfClosedSubscheme 𝒮 i ∧
       chartFraction 𝒮 hf m c = s := by
@@ -441,8 +443,8 @@ theorem mem_ker_app_basicOpen_iff (hd : 0 < d)
     {ι : Type*} [Finite ι] (fam : ι → S) (hfam : ∀ j, fam j ∈ 𝒮 d)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (fam j) = ⊤)
     (hf : f ∈ 𝒮 d)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i]
-    (s : Γ(Proj 𝒮, Proj.basicOpen 𝒮 f)) :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i]
+    (s : Γ(AlgebraicGeometry.Proj 𝒮, Proj.basicOpen 𝒮 f)) :
     s ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 f)).hom ↔
       ∃ (m : ℕ) (c : 𝒮 (m • d)), (c : S) ∈ idealOfClosedSubscheme 𝒮 i ∧
         chartFraction 𝒮 hf m c = s := by
@@ -461,8 +463,8 @@ variable (R : Type u) [CommRing R] (e : ℕ)
 `D₊(X k)` of `P^{e-1}_R` dies on a closed subscheme `Z` exactly when it is `G / X k ^ m` for some
 homogeneous `G` in the homogeneous ideal of `Z`. -/
 theorem projectiveSpace_mem_ker_app_basicOpen_iff [IsNoetherianRing R] {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
-    (k : Fin e) (s : Γ(Proj (MvPolynomial.homogeneousSubmodule (Fin e) R),
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
+    (k : Fin e) (s : Γ(AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R),
       Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin e) R) (MvPolynomial.X k))) :
     s ∈ RingHom.ker (i.app (Proj.basicOpen
           (MvPolynomial.homogeneousSubmodule (Fin e) R) (MvPolynomial.X k))).hom ↔
@@ -482,3 +484,4 @@ end ProjectiveSpace
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

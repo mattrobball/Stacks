@@ -19,18 +19,20 @@ are bounded by a cardinal below the cutoff.
   cardinal below the cutoff.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal CategoryTheory Opposite
+open _root_.Cardinal _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The relative spectrum of a quasi-coherent algebra lies in a big fppf site containing the
 base, as soon as the rings of sections of the algebra over the affine opens of the base are
 bounded by a cardinal below the cutoff. -/
-theorem BigFppfSite.contains_relativeSpec (B : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem BigFppfSite.contains_relativeSpec (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (A : Stacks.RelativeSpec.AlgebraSheaf S)
     [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent A] (hS : B.Contains S)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
@@ -46,3 +48,4 @@ theorem BigFppfSite.contains_relativeSpec (B : BigFppfSite.{u}) {S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

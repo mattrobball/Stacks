@@ -61,7 +61,7 @@ the classes of those whose support has delta-dimension at most `k`. This is the 
 of the filtration by dimension of supports of Section 42.57, the image of
 `K₀(Coh_{≤k}(X))` in `K₀(Coh(X))`. -/
 @[sga "6 X 1.1.1" "(X), special case"]
-def coherentKZeroFiltration (k : ℤ) : AddSubgroup (CoherentKZero X) :=
+def coherentKZeroFiltration (k : ℤ) : AddSubgroup (AlgebraicGeometry.CoherentKZero X) :=
   AddSubgroup.closure {x | ∃ F : CoherentModulesDimLE C f k, x = KZero.mk _ F.obj}
 
 /-- The class of a coherent module whose support has delta-dimension at most `k` lies in
@@ -73,7 +73,7 @@ theorem mk_mem_coherentKZeroFiltration (k : ℤ) (F : CoherentModulesDimLE C f k
 /-- A homomorphism out of `K'₀(X)` vanishes on `F_k K'₀(X)` as soon as it vanishes on the class
 of every coherent module whose support has delta-dimension at most `k`. -/
 theorem coherentKZeroFiltration_le_ker {A : Type*} [AddCommGroup A]
-    (θ : CoherentKZero X →+ A) (k : ℤ)
+    (θ : AlgebraicGeometry.CoherentKZero X →+ A) (k : ℤ)
     (hθ : ∀ F : CoherentModulesDimLE C f k, θ (KZero.mk _ F.obj) = 0) :
     coherentKZeroFiltration C f k ≤ θ.ker := by
   refine (AddSubgroup.closure_le _).2 ?_
@@ -113,7 +113,7 @@ piece `gr_k K'₀(X)`. -/
 def gradedCoherentKZeroLift {A : Type*} [AddCommGroup A] (k : ℤ)
     (ψ : coherentKZeroFiltration C f k →+ A)
     (hψ : ∀ x : coherentKZeroFiltration C f k,
-      (x : CoherentKZero X) ∈ coherentKZeroFiltration C f (k - 1) → ψ x = 0) :
+      (x : AlgebraicGeometry.CoherentKZero X) ∈ coherentKZeroFiltration C f (k - 1) → ψ x = 0) :
     gradedCoherentKZero C f k →+ A :=
   QuotientAddGroup.lift _ ψ fun x hx => hψ x hx
 
@@ -122,7 +122,7 @@ def gradedCoherentKZeroLift {A : Type*} [AddCommGroup A] (k : ℤ)
 theorem gradedCoherentKZeroLift_toGradedCoherentKZero {A : Type*} [AddCommGroup A] (k : ℤ)
     (ψ : coherentKZeroFiltration C f k →+ A)
     (hψ : ∀ x : coherentKZeroFiltration C f k,
-      (x : CoherentKZero X) ∈ coherentKZeroFiltration C f (k - 1) → ψ x = 0)
+      (x : AlgebraicGeometry.CoherentKZero X) ∈ coherentKZeroFiltration C f (k - 1) → ψ x = 0)
     (x : coherentKZeroFiltration C f k) :
     gradedCoherentKZeroLift C f k ψ hψ (toGradedCoherentKZero C f k x) = ψ x :=
   rfl

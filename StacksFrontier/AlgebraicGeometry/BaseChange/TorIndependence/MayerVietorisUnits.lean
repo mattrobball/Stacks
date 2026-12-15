@@ -297,7 +297,7 @@ theorem mvShortIso_comm₁ (F : X.Modules) :
     (Scheme.Modules.restrictAdjunction (U ⊔ V).ι).unit.app F ≫ mvRes F U V =
       biprod.lift ((pushPullUnit U).app F) ((pushPullUnit V).app F) ≫
         biprod.map ((pushRestrictIso U).inv.app F) ((pushRestrictIso V).inv.app F) := by
-  rw [biprod.lift_map, mvRes, biprod.comp_lift, unit_comp_pushRestrictIso_inv,
+  rw [CategoryTheory.Limits.biprod.lift_map, mvRes, CategoryTheory.Limits.biprod.comp_lift, unit_comp_pushRestrictIso_inv,
     unit_comp_pushRestrictIso_inv, restrictAdjunction_unit_comp_resPush,
     restrictAdjunction_unit_comp_resPush]
   rfl
@@ -308,7 +308,7 @@ theorem mvShortIso_comm₂ (F : X.Modules) :
       biprod.desc ((pushPullTransition (inf_le_left : U ⊓ V ≤ U)).app F)
           (-(pushPullTransition (inf_le_right : U ⊓ V ≤ V)).app F) ≫
         (pushRestrictIso (U ⊓ V)).inv.app F := by
-  rw [biprod.desc_comp, mvDiff, biprod.map_desc, Preadditive.neg_comp, Preadditive.comp_neg,
+  rw [CategoryTheory.Limits.biprod.desc_comp, mvDiff, CategoryTheory.Limits.biprod.map_desc, Preadditive.neg_comp, Preadditive.comp_neg,
     pushPullTransition_comp_pushRestrictIso_inv, pushPullTransition_comp_pushRestrictIso_inv]
 
 /-- The Mayer–Vietoris short complex of a module is that of the scheme vocabulary, up to the
@@ -644,7 +644,7 @@ theorem lift_comp_biprod_inv {C D : Type*} [Category* C] [Category* D] [Preaddit
     (hB : F.map uB ≫ eB.hom = ηB) :
     biprod.lift ηA ηB ≫ (biprod.mapIso eA eB).inv ≫ (F.mapBiprod A B).inv =
       F.map (biprod.lift uA uB) := by
-  rw [← hA, ← hB, biprod.mapIso_inv, biprod.lift_map_assoc, Functor.mapBiprod_inv,
+  rw [← hA, ← hB, biprod.mapIso_inv, CategoryTheory.Limits.biprod.lift_map_assoc, Functor.mapBiprod_inv,
     biprod.lift_desc]
   simp only [Category.assoc, Iso.hom_inv_id_assoc]
   rw [← F.map_comp, ← F.map_comp, ← F.map_add, ← biprod.lift_eq]
@@ -762,10 +762,10 @@ theorem exists_distinguished_mvTriangle (hUV : U ⊔ V = ⊤)
     ((restrictPush (incl (U ⊓ V))).mapIso e.symm) ?_ ?_ ?_
   · apply biprod.hom_ext
     · simp only [Triangle.mk_mor₁, Iso.symm_hom, biprod.mapIso_hom, Functor.mapIso_hom,
-        Category.assoc, biprod.lift_map, biprod.lift_fst]
+        Category.assoc, CategoryTheory.Limits.biprod.lift_map, biprod.lift_fst]
       exact ((unit (incl U)).naturality e.inv).symm
     · simp only [Triangle.mk_mor₁, Iso.symm_hom, biprod.mapIso_hom, Functor.mapIso_hom,
-        Category.assoc, biprod.lift_map, biprod.lift_snd]
+        Category.assoc, CategoryTheory.Limits.biprod.lift_map, biprod.lift_snd]
       exact ((unit (incl V)).naturality e.inv).symm
   · apply biprod.hom_ext'
     · simp only [Triangle.mk_mor₂, Iso.symm_hom, biprod.mapIso_hom, Functor.mapIso_hom,

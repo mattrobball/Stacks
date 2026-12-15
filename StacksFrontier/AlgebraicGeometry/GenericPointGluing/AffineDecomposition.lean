@@ -97,7 +97,7 @@ theorem exists_primeIdealOf_eq (hU : IsAffineOpen U) (q : Ideal Γ(X, U))
   obtain ⟨η, hη⟩ := (genericPointsInOpenEquivMinimalPrimes hU).surjective ⟨q, hq⟩
   exact ⟨η, by rw [← genericPointsInOpenEquivMinimalPrimes_asIdeal hU η, hη]⟩
 
-variable [IsReduced X]
+variable [AlgebraicGeometry.IsReduced X]
 
 /-- On an affine open of a reduced scheme with finitely many irreducible components, the
 product of the local rings of `X` at the generic points lying in that open is a localization of

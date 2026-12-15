@@ -68,7 +68,9 @@ a section of the stage embeddings and is compatible with the transition maps.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 universe u w
 
@@ -252,3 +254,4 @@ add_to_stacks 07H6 "set_indexed_divided_power_polynomial_algebra"
   DividedPowers.dividedPowerPolynomialIdeal
 
 end DividedPowers
+end Stacks

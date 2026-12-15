@@ -78,15 +78,17 @@ of `|𝒵|` is open.
 * [Stacks Project, Tag 0H2Z](https://stacks.math.columbia.edu/tag/0H2Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIA, part (2), in the order of factors Stacks 0CIF uses.** Let `f : 𝒳 ⟶ 𝒴` be a
 Deligne–Mumford 1-morphism of algebraic stacks and `b` a 1-morphism to `𝒴` out of the algebraic
@@ -102,29 +104,29 @@ theorem exists_etalePresentation_twoFibreProductSquarePt_of_isDM
     (b : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴) :
     ∃ (W : BigFppfOver B S hS)
       (pres : schemeFibredCategory B S hS W ⟶
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom).pt),
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom).pt),
       IsRelativelyEtale B S hS pres ∧
       IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS W).val.p
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom).pt.val.p
-        (CatFiberedInGroupoids.homFunctor pres) := by
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom).pt.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor pres) := by
   obtain ⟨_, _hfib, W, p, hrep, hp⟩ :=
     AlgebraicStacks.isDeligneMumfordStack_twoFibreProduct_of_isDM_algebraicSpace.{u, w}
       B S hS f hf V hV b
   let p' : schemeFibredCategory B S hS W ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt := p
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt := p
   let sw := twoFibreProductSwapMap B S hS b.hom f.hom
-  have hswEquiv : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor sw) := by
-    change Functor.IsEquivalence (TwoFibreProductOver.swap _ _ _ _ _)
+  have hswEquiv : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor sw) := by
+    change Functor.IsEquivalence (CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _)
     infer_instance
   have hpsu : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS W).val.p
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt.val.p
-      (CatFiberedInGroupoids.homFunctor p') :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p') :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS p' hrep).2
       (fun U y hy F hF he => (hp U y hy F hF he).1)
   exact ⟨W, p' ≫ sw, isRelativelyEtale_comp_of_isEquivalence B S hS p' sw hswEquiv
       ⟨hrep, fun U y hy F hF he => (hp U y hy F hF he).2⟩,
-    isSurjectiveOnObjects_comp B S hS _ _ _ (CatFiberedInGroupoids.homFunctor p')
-      (CatFiberedInGroupoids.homFunctor sw) (CatFiberedInGroupoids.homFunctor_comp_p sw) hpsu
+    isSurjectiveOnObjects_comp B S hS _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor p')
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor sw) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p sw) hpsu
       (isSurjectiveOnObjects_of_isEquivalence B S hS sw hswEquiv)⟩
 
 /-- **A Deligne–Mumford 1-morphism admits the étale-smooth diagram of Stacks 0CIF.** For a
@@ -141,10 +143,10 @@ theorem hasSurjectiveEtaleSmoothDiagram_of_isDM
     HasSurjectiveEtaleSmoothDiagram B S hS f := by
   obtain ⟨_hfib, _, _, U, a, hrep, ha⟩ := 𝒴.property
   let a' : schemeFibredCategory B S hS U ⟶ 𝒴.val := Bicategory.InducedBicategory.mkHom a
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   let aInv : fibredCategory B S hS (yoneda.obj U) ⟶ schemeFibredCategory B S hS U :=
     equivalenceOverInvMap B S hS (yoneda.obj U) eU
-  have haInvEquiv : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor aInv) := by
+  have haInvEquiv : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor aInv) := by
     change Functor.IsEquivalence eU.inv.functor
     exact eU.toEquivalence.symm.isEquivalence_functor
   let b : algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⟶
@@ -153,13 +155,13 @@ theorem hasSurjectiveEtaleSmoothDiagram_of_isDM
     isRelativelySmooth_of_isEquivalence_comp B S hS aInv a' haInvEquiv
       ⟨hrep, fun V y hy G hG he => (ha V y hy G hG he).2⟩
   have hasu : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS U).val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor a') :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a') :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS a' hrep).2
       (fun V y hy G hG he => (ha V y hy G hG he).1)
   have hbsu : IsSurjectiveOnObjects B S hS (fibredCategory B S hS (yoneda.obj U)).val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor b.hom) :=
-    isSurjectiveOnObjects_comp B S hS _ _ _ (CatFiberedInGroupoids.homFunctor aInv)
-      (CatFiberedInGroupoids.homFunctor a') (CatFiberedInGroupoids.homFunctor_comp_p a')
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom) :=
+    isSurjectiveOnObjects_comp B S hS _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor aInv)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a') (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a')
       (isSurjectiveOnObjects_equivalenceOverInvMap (𝒳 := schemeFibredCategory B S hS U) B S hS
         (yoneda.obj U) eU) hasu
   exact hasSurjectiveEtaleSmoothDiagram_of_etalePresentation.{u, w} B S hS f _ _ b hbsm hbsu
@@ -176,7 +178,7 @@ algebraic space with `U ⟶ Spec(k)` unramified, hence locally quasi-finite (**S
 points (**Stacks 06R7**). -/
 theorem discreteTopology_points_fibre_of_isUnramified
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsUnramified B S hS f)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (g : schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴) :
     letI := pointTopology B S hS (twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val
     DiscreteTopology
@@ -190,7 +192,7 @@ theorem discreteTopology_points_fibre_of_isUnramified
     isUnramified_snd_of_isTwoFibreProduct B S hS f g C
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g) hf
   -- the identity chart of `Spec(k)`, read from the algebraic space it represents
-  let eK := PresheafOfCategories.sliceElementsEquivalenceOver K
+  let eK := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver K
   let b : algebraicSpaceStack.{u, w} B S hS (yoneda.obj K) (isAlgebraicSpace_yoneda B S hS K) ⟶
       schemeStack.{u, w} B S hS K :=
     Bicategory.InducedBicategory.mkHom
@@ -199,7 +201,7 @@ theorem discreteTopology_points_fibre_of_isUnramified
     isRelativelySmooth_equivalenceOverInvMap (𝒳 := schemeFibredCategory B S hS K) B S hS
       (yoneda.obj K) (isAlgebraicSpace_yoneda B S hS K) eK
   have hbsu : IsSurjectiveOnObjects B S hS (fibredCategory B S hS (yoneda.obj K)).val.p
-      (schemeStack.{u, w} B S hS K).val.val.p (CatFiberedInGroupoids.homFunctor b.hom) :=
+      (schemeStack.{u, w} B S hS K).val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom) :=
     isSurjectiveOnObjects_equivalenceOverInvMap (𝒳 := schemeFibredCategory B S hS K) B S hS
       (yoneda.obj K) eK
   -- the étale-smooth diagram over that chart (Stacks 0CIA, 0CIF)
@@ -213,7 +215,7 @@ theorem discreteTopology_points_fibre_of_isUnramified
   -- the chart `U` is unramified, hence locally quasi-finite, over `Spec(k)`, so `|U|` is discrete
   have hdU : @DiscreteTopology (Space.points B S hS U) (Space.pointTopology B S hS U) :=
     Space.discreteTopology_points_of_isLocallyQuasiFinite B S hS hU
-      (inferInstanceAs (Subsingleton (Spec (CommRingCat.of k)))) h
+      (inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)))) h
       (Space.isLocallyQuasiFinite_of_isUnramified B S hS h hh)
   let := pointTopology B S hS (algebraicSpaceStack.{u, w} B S hS U hU).val
   let := pointTopology B S hS C.pt.val
@@ -235,10 +237,11 @@ theorem discreteTopology_points_fibre_of_isUnramified
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0H2Z.** An unramified 1-morphism of algebraic stacks over `S` (**Stacks 0CIT**) is
 locally quasi-finite (**Stacks 06PU**): it is quasi-DM, locally of finite type, and its fibre over
@@ -267,3 +270,4 @@ theorem isLocallyQuasiFinite_of_isUnramified
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

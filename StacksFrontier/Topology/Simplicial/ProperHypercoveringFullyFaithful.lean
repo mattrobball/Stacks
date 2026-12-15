@@ -219,7 +219,7 @@ quasi-inverse: the unit of `a^{-1} ⊣ a_*` is invertible, and so is its counit 
 cartesian sheaf. Here `a : Sh(U_Zar) ⟶ Sh(X)` is the morphism of topoi of Tag 09W4. -/
 @[stacks 0DAG "sheaves of sets"]
 theorem inverseImage_fullyFaithful_of_isHypercovering
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
     (inverseImage Y X a).Full ∧ (inverseImage Y X a).Faithful ∧
       (∀ G, (inverseImage Y X a).essImage G ↔ IsCartesian (U Y) G) ∧
       (∀ F, IsIso ((augmentationTopoi Y X a).adj.unit.app F)) ∧
@@ -236,7 +236,7 @@ cartesian abelian sheaves, and `a_*` is a quasi-inverse: the unit of `a^{-1} ⊣
 invertible, and so is its counit at every cartesian abelian sheaf. -/
 @[stacks 0DAG "sheaves of abelian groups"]
 theorem abelianInverseImage_fullyFaithful_of_isHypercovering
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
     (abelianInverseImage Y X a).Full ∧ (abelianInverseImage Y X a).Faithful ∧
       (∀ G, (abelianInverseImage Y X a).essImage G ↔ IsCartesianAb (U Y) G) ∧
       (∀ F, IsIso ((abelianAdjunction Y X a).unit.app F)) ∧

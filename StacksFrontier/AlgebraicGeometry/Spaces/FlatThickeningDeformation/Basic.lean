@@ -37,15 +37,17 @@ Let `S` be a scheme, `Y ⊂ Y'` a first order thickening of algebraic spaces ove
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS Y'.obj)
 
 variable {Z} {X : AlgebraicSpaces B S hS} (f : X ⟶
@@ -83,7 +85,7 @@ namespace Deformation
 /-- The deformation attached to a pair `(f', a)` of the source: a flat `f' : X' ⟶ Y'` and an
 isomorphism `a : X ≅ X' ×_{Y'} Y` over `Y`. -/
 def ofPair {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ Y') (hf' : IsFlat B S hS f'.hom)
-    (a : X ≅ pullback f' (subspaceInclusion B S hS Y' Z)) (ha : a.hom ≫ pullback.snd f'
+    (a : X ≅ Limits.pullback f' (subspaceInclusion B S hS Y' Z)) (ha : a.hom ≫ pullback.snd f'
         (subspaceInclusion B S hS Y' Z) = f) :
     Deformation f where
   X' := X'
@@ -95,7 +97,7 @@ def ofPair {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ Y') (hf' : IsFlat B S hS f
     exact IsPullback.of_iso_pullback ⟨by simp [pullback.condition]⟩ a (by simp) (by simp)
 
 /-- The isomorphism `a : X ≅ X' ×_{Y'} Y` over `Y` of a deformation. -/
-def pairIso (D : Deformation f) : X ≅ pullback D.f' (subspaceInclusion B S hS Y' Z) :=
+def pairIso (D : Deformation f) : X ≅ Limits.pullback D.f' (subspaceInclusion B S hS Y' Z) :=
   D.isPullback.isoPullback
 
 /-- The composite of `pairIso` with the second projection `X' ×_{Y'} Y ⟶ Y` is `f`. -/
@@ -181,7 +183,7 @@ def setoid : Setoid (Deformation f) where
 
 variable (f) in
 /-- **The set of isomorphism classes of pairs `(f' : X' ⟶ Y', a)`.** -/
-abbrev Classes := Quotient (setoid f)
+abbrev Classes := _root_.Quotient (setoid f)
 
 /-! ### The extension problem -/
 
@@ -217,3 +219,4 @@ def problem :
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

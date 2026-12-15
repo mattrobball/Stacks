@@ -72,11 +72,13 @@ by `TopologicalRing.isWeakIdealOfDefinition_of_isIdealOfDefinition`.
 * [Stacks Project, Tag 0APW](https://stacks.math.columbia.edu/tag/0APW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,8 +93,8 @@ variable {A : Type u} [CommRing A]
 same closed set presents the completion of `Spec A` along that closed set: it is weakly
 admissible, and the completion is the colimit of the spectra of its quotients by weak ideals of
 definition. -/
-theorem isPresentingRing_countableCompletion (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+theorem isPresentingRing_countableCompletion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) :
     IsPresentingRing B S hS (IdealSequenceLimit A J' hJ'dec)
@@ -105,8 +107,8 @@ sequence.** The completion of `Spec A` along a closed set `T`, presented by a de
 sequence of ideals all cutting out `T`, is a countably indexed affine formal algebraic space:
 the inverse limit of the quotients is weakly admissible and the kernels of its projections are
 a countable fundamental system of neighbourhoods of zero. -/
-theorem isCountablyIndexedAffine_countableCompletion (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+theorem isCountablyIndexedAffine_countableCompletion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) :
     IsCountablyIndexedAffine B S hS (countableCompletion B S hS f hA J' hJ'dec) :=
@@ -125,8 +127,8 @@ Adic\*-ness quantifies existentially over the presenting rings, so the hypothesi
 would not suffice: the proof uses that every ring presenting the completion is isomorphic as a
 topological ring to `Q`, which is the uniqueness of the associated ring of Stacks 0AIC, and
 then transports the finitely generated ideal of definition back to `Q`. -/
-theorem not_isAdicStar_countableCompletion (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+theorem not_isAdicStar_countableCompletion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T)
     (hno : ¬ ∃ I : Ideal (IdealSequenceLimit A J' hJ'dec),
@@ -150,8 +152,8 @@ theorem not_isAdicStar_countableCompletion (B : BigFppfSite.{u}) (S : Scheme.{u}
 `T = V(x_α : α ∈ ω₁)` for Gabber's ring `A`, presented by the sequence of ideals
 `J_n = (x_α^(n+1))`: the colimit, in fppf sheaves over `S`, of the spectra of the quotients
 `A ⧸ J_n`. -/
-def gabberCompletionSheaf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of GabberRing.{u}) ⟶ S) (hA : B.Contains (Spec (.of GabberRing.{u}))) :
+def gabberCompletionSheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of GabberRing.{u}) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of GabberRing.{u}))) :
     FppfSheaf B S hS :=
   countableCompletion B S hS f hA gabberPowerIdeal.{u} gabberPowerIdeal_antitone.{u}
 
@@ -171,8 +173,8 @@ hence a finitely generated weak ideal of definition, which that ring has none of
 Stacks 0APW (2) for the formal completion `X_{/T}` is
 `AlgebraicGeometry.FormalSpace.isCountablyIndexed_not_isAdicStar_zeroLocusCompletion_gabber`. -/
 theorem isCountablyIndexed_not_isAdicStar_gabberCompletionSheaf (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (f : Spec (.of GabberRing.{u}) ⟶ S)
-    (hA : B.Contains (Spec (.of GabberRing.{u}))) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of GabberRing.{u}) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of GabberRing.{u}))) :
     IsCountablyIndexed B S hS (gabberCompletionSheaf B S hS f hA) ∧
       ¬ IsAdicStar B S hS (gabberCompletionSheaf B S hS f hA) := by
   refine ⟨(isCountablyIndexedAffine_countableCompletion B S hS f hA gabberPowerIdeal.{u}
@@ -185,3 +187,4 @@ theorem isCountablyIndexed_not_isAdicStar_gabberCompletionSheaf (B : BigFppfSite
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

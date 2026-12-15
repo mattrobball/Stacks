@@ -58,6 +58,7 @@ is an equivalence of triangulated categories, with quasi-inverse the derived sec
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_ι_quasicoherentSheaves
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -66,11 +67,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two general lemmas -/
 
@@ -127,8 +129,8 @@ theorem isIso_of_bijective_comp_moduleCat {R : Type u} [Ring R] {A A' : ModuleCa
       simpa using congrArg (fun g => g.hom (1 : R)) hg
   exact (ConcreteCategory.isIso_iff_bijective φ).2 hb
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The ring `R = Γ(U, 𝒪_U)` of the affine scheme underlying `U`. -/
 abbrev representedAffineRing : CommRingCat.{u} := Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
@@ -146,9 +148,9 @@ to the small étale site of the algebraic space `yoneda.obj U`. -/
 def representedAffineAssociated :
     ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤
       Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) :=
-  tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⋙
-    Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom ⋙
-    _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom ⋙
+    AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS U).functor
 
@@ -157,16 +159,16 @@ abbrev representedAffineSections :
     Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⥤
       ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) :=
   (representedSmallEtaleModuleEquivalence B S hS U).inverse ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
-    Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom ⋙
-    moduleSpecΓFunctor
+    AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom ⋙
+    AlgebraicGeometry.moduleSpecΓFunctor
 
 /-- The associated module is left adjoint to the sections functor. -/
 def representedAffineAssociatedAdjunction :
     representedAffineAssociated B S hS U ⊣ representedAffineSections B S hS U :=
-  (tilde.adjunction).comp ((Scheme.Modules.pullbackPushforwardAdjunction _).comp
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction _ _ _).comp
+  (AlgebraicGeometry.tilde.adjunction).comp ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction _).comp
+    ((AlgebraicGeometry.SmallEtale.associatedModuleAdjunction _ _ _).comp
       (representedSmallEtaleModuleEquivalence B S hS U).toAdjunction))
 
 /-- The associated module is `AlgebraicGeometry.Space.representedAffineAssoc` followed by the
@@ -178,7 +180,7 @@ def representedAffineAssociatedIso :
             (isAlgebraicSpace_yoneda B S hS U)).O))) ≅
       representedAffineAssociated B S hS U :=
   Functor.isoWhiskerRight (affineQuasicoherentModulesEquivCompι _)
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS U).functor) ≪≫
     Functor.associator _ _ _
@@ -236,11 +238,11 @@ def representedAffineAssociatedObjUnitIso :
         (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
           Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ≅
       structureModule ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ :=
-  ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS U).functor).mapIso
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapIso
-        tildeSelf ≪≫ Scheme.Modules.pullbackUnitIso _)) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapIso
+        AlgebraicGeometry.tildeSelf ≪≫ Scheme.Modules.pullbackUnitIso _)) ≪≫
     representedAssociatedModuleObjUnitIso B S hS U (isAlgebraicSpace_yoneda B S hS U)
 
 /-- The sections functor has a total right derived functor, computed on K-injective
@@ -357,7 +359,7 @@ theorem exists_retract_sigma_of_finite_projective {R : Type u} [CommRing R]
       (t : ∐ (fun _ : ULift.{u} (Fin n) => ModuleCat.of R R) ⟶ M), s ≫ t = 𝟙 M := by
   obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin' R M
   let t : ∐ (fun _ : ULift.{u} (Fin n) => ModuleCat.of R R) ⟶ M :=
-    Sigma.desc fun i => ModuleCat.ofHom (LinearMap.toSpanSingleton R M (g (Pi.single i.down 1)))
+    Limits.Sigma.desc fun i => ModuleCat.ofHom (LinearMap.toSpanSingleton R M (g (Pi.single i.down 1)))
   have ht : Epi t := by
     rw [ModuleCat.epi_iff_surjective]
     intro m
@@ -451,7 +453,7 @@ def representedAffineAssociatedFullyFaithful :
 /-- The associated module of an `R`-module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_representedAffineAssociated_obj
     (M : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    ((representedAffineAssociated B S hS U).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((representedAffineAssociated B S hS U).obj M)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso ((representedAffineAssociatedIso B S hS U).app M)
     ((representedAffineAssoc B S hS U).functor.obj M).property
 
@@ -461,7 +463,7 @@ theorem qcohDerived_representedAffineDerivedAssociated_obj
     QcohDerived B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
       ((representedAffineDerivedAssociated B S hS U).obj M) := fun n =>
   SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (((representedAffineAssociated B S hS U).mapDerivedCategoryHomologyIso n).app M).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS U) n)).app M).symm
     (isQuasicoherentOnSite_representedAffineAssociated_obj B S hS U _)
 
 /-- The final chart of the small étale site of `yoneda.obj U`. -/
@@ -471,7 +473,7 @@ abbrev representedAffineFinalChart : SmallEtale B S hS (yoneda.obj U) :=
 /-- The final chart of the small étale site of `yoneda.obj U` is affine. -/
 theorem isAffineChart_representedAffineFinalChart :
     IsAffineChart B S hS (yoneda.obj U) (representedAffineFinalChart B S hS U) :=
-  ‹IsAffine ((BigFppfOver.toScheme B S hS).obj U)›
+  ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)›
 
 /-- `Φ(R[q]) ≅ 𝒪[q]`. -/
 def representedAffineDerivedAssociatedSingleUnitIso (q : ℤ) :
@@ -497,7 +499,7 @@ theorem bijective_representedAffineDerivedAssociated_map_single (q : ℤ)
   refine bijective_map_of_iso_comp (representedAffineDerivedAssociated B S hS U)
     (DerivedCategory.homologyFunctor _ q) (DerivedCategory.homologyFunctor _ q)
     (representedAffineAssociated B S hS U)
-    ((representedAffineAssociated B S hS U).mapDerivedCategoryHomologyIso q) _ M ?_
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS U) q)) _ M ?_
     ((representedAffineAssociatedFullyFaithful B S hS U).map_bijective _ _) ?_
   · have hk : (fun f : (DerivedCategory.singleFunctor _ q).obj R₀ ⟶ M =>
         (DerivedCategory.homologyFunctor _ q).map f) =
@@ -662,7 +664,7 @@ theorem isZero_of_isZero_representedAffineDerivedSectionsQcoh_obj
     (E : QuasicoherentDerivedCategory.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))
     (hE : IsZero ((representedAffineDerivedSectionsQcoh B S hS U).obj E)) : IsZero E := by
-  refine ObjectProperty.isZero_fullSubcategory_of_isZero_obj ?_
+  refine CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj ?_
   refine isZero_of_forall_homFromUnit_eq_zero (representedAffineFinalChart B S hS U)
     (isTerminalChartOfIso U (Iso.refl _)) (isAffineChart_representedAffineFinalChart B S hS U)
     E.obj E.property fun q g => ?_
@@ -720,3 +722,4 @@ end Unit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

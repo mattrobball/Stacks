@@ -37,6 +37,7 @@ transport is absorbed into the proof argument, which is irrelevant, and the comp
 `(n : ℤ)` is the given isomorphism on the nose.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,6 +45,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {V : Type u} [Category.{v} V] [HasZeroMorphisms V] [HasZeroObject V]
   (K : CochainComplex V ℕ) (L : CochainComplex V ℤ)
@@ -85,7 +87,7 @@ def extendUpNatIso
     (he : ∀ (n : ℕ) (p q : ℤ) (hp : (n : ℤ) = p) (hq : ((n + 1 : ℕ) : ℤ) = q),
       (e n p hp).hom ≫ L.d p q = K.d n (n + 1) ≫ (e (n + 1) q hq).hom) :
     K.extend ComplexShape.embeddingUpNat ≅ L :=
-  Hom.isoOfComponents (extendUpNatXIso K L hL e) fun i j hij ↦ by
+  HomologicalComplex.Hom.isoOfComponents (extendUpNatXIso K L hL e) fun i j hij ↦ by
     by_cases hi : 0 ≤ i
     · obtain ⟨n, rfl⟩ : ∃ n : ℕ, (n : ℤ) = i := ⟨i.toNat, Int.toNat_of_nonneg hi⟩
       obtain rfl : ((n + 1 : ℕ) : ℤ) = j := by push_cast; exact hij
@@ -98,3 +100,4 @@ def extendUpNatIso
 end HomologicalComplex
 
 end
+end Stacks

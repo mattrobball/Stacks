@@ -36,9 +36,11 @@ carrying one to the other.
 * `PrimeSpectrum.nestedQuotientZeroLocusHomeo_comap`: it commutes with contraction to `Spec A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {A : Type*} [CommRing A]
 
@@ -46,10 +48,10 @@ variable {A : Type*} [CommRing A]
 `Spec (A ⧸ I)`.** Both are the spectrum of a double quotient of `A` by `I` and `p` taken in the two
 orders, and those two rings are identified by `DoubleQuot.quotQuotEquivComm`. -/
 noncomputable def nestedQuotientZeroLocusHomeo (I p : Ideal A) :
-    ↥(zeroLocus ((I.map (Ideal.Quotient.mk p) : Ideal (A ⧸ p)) : Set (A ⧸ p))) ≃ₜ
-      ↥(zeroLocus ((p.map (Ideal.Quotient.mk I) : Ideal (A ⧸ I)) : Set (A ⧸ I))) :=
+    ↥(PrimeSpectrum.zeroLocus ((I.map (Ideal.Quotient.mk p) : Ideal (A ⧸ p)) : Set (A ⧸ p))) ≃ₜ
+      ↥(PrimeSpectrum.zeroLocus ((p.map (Ideal.Quotient.mk I) : Ideal (A ⧸ I)) : Set (A ⧸ I))) :=
   (AlgebraicGeometry.ProEtale.zeroLocusHomeomorph (I.map (Ideal.Quotient.mk p))).symm.trans
-    ((homeomorphOfRingEquiv (DoubleQuot.quotQuotEquivComm I p)).symm.trans
+    ((PrimeSpectrum.homeomorphOfRingEquiv (DoubleQuot.quotQuotEquivComm I p)).symm.trans
       (AlgebraicGeometry.ProEtale.zeroLocusHomeomorph (p.map (Ideal.Quotient.mk I))))
 
 /-- **`nestedQuotientZeroLocusHomeo` does not move the underlying prime of `A`.** A point `q` of
@@ -57,7 +59,7 @@ noncomputable def nestedQuotientZeroLocusHomeo (I p : Ideal A) :
 contraction of `q`, read as a prime of the double quotient, along `DoubleQuot.quotQuotMk`,
 and `DoubleQuot.quotQuotEquivComm` was built to carry one `quotQuotMk` to the other. -/
 theorem nestedQuotientZeroLocusHomeo_comap (I p : Ideal A)
-    (q : ↥(zeroLocus ((I.map (Ideal.Quotient.mk p) : Ideal (A ⧸ p)) : Set (A ⧸ p)))) :
+    (q : ↥(PrimeSpectrum.zeroLocus ((I.map (Ideal.Quotient.mk p) : Ideal (A ⧸ p)) : Set (A ⧸ p)))) :
     ((nestedQuotientZeroLocusHomeo I p q).val.asIdeal).comap (Ideal.Quotient.mk I) =
       q.val.asIdeal.comap (Ideal.Quotient.mk p) := by
   obtain ⟨r, rfl⟩ :=
@@ -77,3 +79,4 @@ theorem nestedQuotientZeroLocusHomeo_comap (I p : Ideal A)
 end PrimeSpectrum
 
 end
+end Stacks

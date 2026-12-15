@@ -52,14 +52,14 @@ namespace Stacks.EtaleCohomology
 functorially in the object `U` of the small affine étale site of `X`: the derived lower shriek of
 `f` applied to `(j_U)_! Λ`. -/
 abbrev affineEtaleConstantLowerShriekUnbounded {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     X.AffineEtale ⥤ DerivedCategory (EtaleModules.{u, r} Λ Y) :=
   affineEtaleConstantUnbounded.{u, r} Λ X ⋙ derivedLowerShriekUnbounded.{u, r} f j Λ
 
 /-- The presheaf `U ↦ Hom_Y(R(U ⟶ Y)_! Λ, K[n])` of Stacks Tag 0GLK on the small affine étale site
 of `X`, for `K` in the unbounded derived category `D(Y_étale, Λ)`. -/
 abbrev affineEtaleLowerShriekHomPresheafUnbounded {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     (K : DerivedCategory (EtaleModules.{u, r} Λ Y)) (n : ℤ) :
     X.AffineEtaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) r + 1} :=
   (affineEtaleConstantLowerShriekUnbounded.{u, r} f j Λ).op ⋙
@@ -67,7 +67,7 @@ abbrev affineEtaleLowerShriekHomPresheafUnbounded {X Y : Scheme.{u}} (f : X ⟶ 
 
 /-- The unbounded derived lower shriek is additive, being a composite of triangulated functors. -/
 theorem derivedLowerShriekUnbounded_additive {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     (derivedLowerShriekUnbounded.{u, r} f j Λ).Additive := by
   let := commShiftOfIsRightDerivedFunctor (etaleModuleExtensionByZero.{u, r} Λ j.immersion) _
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ j.immersion)
@@ -87,7 +87,7 @@ Hom_X((j_U)_! Λ, G(K)[n]) = Hom_X((j_U)_! Λ, G(K[n])) = Hom_Y(Rf_!((j_U)_! Λ)
 ```
 naturally in `U`, because the hom-equivalence of an adjunction is natural in both variables. -/
 def affineEtaleHomPresheafUnboundedAdjIso {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {G : DerivedCategory (EtaleModules.{u, r} Λ Y) ⥤ DerivedCategory (EtaleModules.{u, r} Λ X)}
     (adj : derivedLowerShriekUnbounded.{u, r} f j Λ ⊣ G)
     (K : DerivedCategory (EtaleModules.{u, r} Λ Y)) (n : ℤ) :
@@ -113,7 +113,7 @@ with the naturality in `U` the source omits, and
 `affineEtaleHomPresheafSheafificationIso` identifies the sheafification of
 `U ↦ Hom_X((j_U)_! Λ, M[n]) = H^n(U, M)` with `H^n(M)`. -/
 def derivedUpperShriekHomologyAffineEtaleOfAdjunction {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {G : DerivedCategory (EtaleModules.{u, r} Λ Y) ⥤ DerivedCategory (EtaleModules.{u, r} Λ X)}
     (adj : derivedLowerShriekUnbounded.{u, r} f j Λ ⊣ G)
     (K : DerivedCategory (EtaleModules.{u, r} Λ Y)) (n : ℤ) :

@@ -45,16 +45,18 @@ No `@[stacks]` attribute is claimed: Stacks 0771 (2) is registered at module uni
 * [Stacks Project, Tag 0771](https://stacks.math.columbia.edu/tag/0771)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -62,7 +64,7 @@ attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
 section Succ
 
 variable {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance] isGrothendieckAbelian_fppfAbelianSheavesSucc
 
@@ -75,7 +77,7 @@ theorem surjective_sheafSections_map_of_sheafFlatBaseChange_succ
     (hT : T.ShortExact)
     (h₁ : IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
       B E h S hS p hp T.X₁.val)
-    (x : 𝒳) (hx : IsAffine ((toScheme B S hS p).obj x)) :
+    (x : 𝒳) (hx : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)) :
     Function.Surjective ((((sheafSections (associatedTopology B S hS p B.topology)
       AddCommGrpCat.{u + 1}).obj (op x)).map ((SheafOfModules.toSheaf.{u + 1} _).map T.g))) := by
   let A := SheafOfModules.toSheaf.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl)
@@ -130,7 +132,7 @@ sheaves of modules on the fppf site of `𝒳` with sections in `Type (u + 1)` wh
 quasi-coherent and have the flat base change property of Stacks 0762, read with the pullback of
 sheaves, form a weak Serre subcategory. -/
 theorem isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
       (fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
         B E h S hS p hp F.val) := by
@@ -141,13 +143,13 @@ theorem isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
   let Pe : ObjectProperty (SheafOfModules.{u + 1} (Stacks.SheafOfModules.ringOfLe hle R)) :=
     fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
       B E h S hS p hp F.val
-  have hPe : Pe.IsWeakSerreClass :=
+  have hPe : (CategoryTheory.ObjectProperty.IsWeakSerreClass Pe) :=
     isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange_succ B E h S hS p hp
   let ε := Stacks.SheafOfModules.comparisonPushforward.{u + 1, u, u, u + 1} hle R
   have : ε.Additive := Stacks.SheafOfModules.additive_comparisonPushforward _ _
   have : ε.IsRightAdjoint :=
     (Stacks.SheafOfModules.comparisonAdjunction.{u + 1, u, u, u + 1} hle R).isRightAdjoint
-  exact ObjectProperty.isWeakSerreClass_inverseImage_of_epi Pe ε
+  exact CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage_of_epi Pe ε
     (epi_comparisonPushforward_map_of_sheafFlatBaseChange_succ B E h S hS p hp)
 
 end Succ
@@ -157,7 +159,7 @@ end Succ
 sections in `Type (u + 1)`. -/
 instance isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModulesSucc
     (𝒳 : AlgebraicStacks.{u, w} B S hS) :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids B.topology le_rfl))
       (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS 𝒳) :=
@@ -167,3 +169,4 @@ instance isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModulesSucc
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

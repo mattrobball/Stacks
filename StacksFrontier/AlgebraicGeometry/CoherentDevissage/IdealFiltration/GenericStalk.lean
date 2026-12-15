@@ -137,7 +137,7 @@ private theorem schemeModule_germ_smul {X : Scheme.{u}} (F : X.Modules) (x : X)
 /-- At the generic point of an integral closed subscheme `i : Z ⟶ X` the kernel of the stalk map
 of `i` is the whole maximal ideal, the stalk of `Z` there being a field. -/
 private theorem ker_stalkMap_eq_maximalIdeal
-    {X Z : Scheme.{u}} [IsIntegral Z] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (i : Z ⟶ X) [IsClosedImmersion i]
     (η : Z) (hη : IsGenericPoint η (Set.univ : Set Z)) :
     RingHom.ker (i.stalkMap η).hom =
       IsLocalRing.maximalIdeal (X.presheaf.stalk (i η)) := by
@@ -159,7 +159,7 @@ private theorem ker_stalkMap_eq_maximalIdeal
 ideal there: that maximal ideal is the kernel of the stalk map of `i`, and every element of it
 is the germ of a section of the defining ideal. -/
 theorem stalkKilledByMaximalIdeal_of_definingIdeal_kills_sections
-    {X Z : Scheme.{u}} [IsIntegral Z] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (i : Z ⟶ X) [IsClosedImmersion i]
     (η : Z) (hη : IsGenericPoint η (Set.univ : Set Z)) (F : X.Modules)
     (hkill : ∀ (U : X.Opens) (_hx : i η ∈ U)
       (r : Γ(X, U)) (s : Γ(F, U)),

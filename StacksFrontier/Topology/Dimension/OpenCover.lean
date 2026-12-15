@@ -26,7 +26,8 @@ Two facts about a topological space `X` covered by open subsets `Uᵢ`.
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X] {ι : Type*}
 
@@ -35,7 +36,7 @@ variable {X : Type*} [TopologicalSpace X] {ι : Type*}
 theorem topologicalKrullDim_le_of_isOpen_cover (U : ι → Set X) (hU : ∀ i, IsOpen (U i))
     (hcov : ∀ x, ∃ i, x ∈ U i) {n : WithBot ℕ∞} (hn : ∀ i, topologicalKrullDim (U i) ≤ n) :
     topologicalKrullDim X ≤ n := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
   obtain ⟨i, hi⟩ := hcov x
   refine le_trans ?_ (hn i)
@@ -57,3 +58,4 @@ theorem irreducibleSpace_of_isOpen_cover [Nonempty ι] (U : ι → Set X) (hU : 
   have h := (hirr i₀).closure
   rw [hclosure] at h
   exact (irreducibleSpace_def X).mpr h
+end Stacks

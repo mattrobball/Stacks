@@ -65,9 +65,10 @@ consumes is produced by an existence statement, so no isomorphism is canonical h
 * [Stacks Project, Tag 0F9Y](https://stacks.math.columbia.edu/tag/0F9Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -147,3 +148,4 @@ theorem nonempty_etaDerivedPullbackRestrict_divisorComplement
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

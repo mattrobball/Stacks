@@ -68,13 +68,15 @@ factorization isomorphism of derived restriction of scalars.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -97,10 +99,10 @@ differential graded module. -/
 def sectionModuleRestrictionNatTrans (a : V ⟶ U) :
     sectionModuleFunctor A V ⟶
       sectionModuleFunctor A U ⋙
-        _root_.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a) where
+        Stacks.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a) where
   app M := M.sectionModuleRestriction a
   naturality _ _ f :=
-    _root_.DifferentialGradedModule.Hom.ext
+    Stacks.DifferentialGradedModule.Hom.ext
       (LinearMap.ext fun x ↦ sectionRestrictAdd_sectionMapAdd f a x)
 
 /-- The component of `sectionModuleRestrictionNatTrans` at `M` is restriction of sections of
@@ -118,24 +120,24 @@ classes of the restriction homomorphisms. -/
 def sectionHomotopyRestriction (a : V ⟶ U) :
     sectionHomotopyFunctor A V ⟶
       sectionHomotopyFunctor A U ⋙
-        _root_.DifferentialGradedModule.restrictScalarsHomotopyFunctor
+        Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctor
           (A.sectionRestriction a) :=
   CategoryTheory.Quotient.natTransLift _
-    { app := fun M ↦ (_root_.DifferentialGradedModule.toHomotopyCategory
+    { app := fun M ↦ (Stacks.DifferentialGradedModule.toHomotopyCategory
         (A.sectionAlgebra V)).map (M.sectionModuleRestriction a)
       naturality := fun M N f ↦ by
-        change (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+        change (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
               (sectionMap f V) ≫
-            (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+            (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
               (N.sectionModuleRestriction a) =
-          (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+          (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
               (M.sectionModuleRestriction a) ≫
-            (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
-              (_root_.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
+            (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+              (Stacks.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
                 (sectionMap f U))
         rw [← Functor.map_comp, ← Functor.map_comp]
         exact congrArg
-          (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+          (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
           ((sectionModuleRestrictionNatTrans A a).naturality f) }
 
 /-- The transformation on homotopy categories, at the homotopy class of a right differential
@@ -143,7 +145,7 @@ graded module, is the homotopy class of restriction of sections. -/
 theorem sectionHomotopyRestriction_app_quotient (a : V ⟶ U)
     (M : DifferentialGradedModule.{t, a, a} A) :
     (sectionHomotopyRestriction A a).app ((HomotopyCategory.quotient A).obj M) =
-      (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+      (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
         (M.sectionModuleRestriction a) :=
   rfl
 
@@ -165,7 +167,7 @@ lift. -/
 instance liftingDerivedSections (U : Cᵒᵖ) :
     Localization.Lifting (quasiIsomorphisms.{t, a, a} A).Q (quasiIsomorphisms.{t, a, a} A)
       (sectionHomotopyFunctor A U ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q)
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q)
       (derivedSections A U) :=
   Localization.liftingLift _ (quasiIsomorphisms_isInvertedBy_sectionHomotopyFunctor A U) _
 
@@ -176,12 +178,12 @@ def derivedSectionsIso (U : Cᵒᵖ) :
     HomotopyCategory.quotient.{t, a, a} A ⋙ toDerivedCategory.{t, a, a} A ⋙
         derivedSections A U ≅
       sectionModuleFunctor A U ⋙
-        _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
-          (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q :=
+        Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
+          (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q :=
   Functor.isoWhiskerLeft (HomotopyCategory.quotient.{t, a, a} A)
       (derivedSectionsFactorization A U) ≪≫
     Functor.isoWhiskerRight (sectionHomotopyFunctorIso A U)
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q
 
 /-- Restriction of sections on the homotopy categories, read in the derived category of `A(V)`:
 the transformation on homotopy categories followed by localization, composed with the
@@ -189,14 +191,14 @@ factorization of derived restriction of scalars along `A(V) ⟶ A(U)`. This is t
 that the derived restriction map descends from. -/
 def sectionHomotopyRestrictionLocalized (a : V ⟶ U) :
     sectionHomotopyFunctor A V ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q ⟶
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q ⟶
       (sectionHomotopyFunctor A U ⋙
-          (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) ⋙
-        _root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) :=
+          (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) ⋙
+        Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) :=
   Functor.whiskerRight (sectionHomotopyRestriction A a)
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q ≫
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q ≫
     Functor.whiskerLeft (sectionHomotopyFunctor A U)
-      (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+      (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
         (A.sectionRestriction a)).inv
 
 /-- **The derived restriction map `RΓ(V, -) ⟶ RΓ(U, -)_{A(V)}`** of a morphism `a : V ⟶ U` of a
@@ -206,7 +208,7 @@ along the restriction homomorphism `A(V) ⟶ A(U)` of section algebras. -/
 def derivedRestrictionMap (a : V ⟶ U) :
     derivedSections A V ⟶
       derivedSections A U ⋙
-        _root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) :=
+        Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) :=
   Localization.liftNatTrans (quasiIsomorphisms.{t, a, a} A).Q (quasiIsomorphisms.{t, a, a} A)
     _ _ _ _ (sectionHomotopyRestrictionLocalized A a)
 
@@ -216,10 +218,10 @@ restriction of scalars. -/
 theorem sectionHomotopyRestrictionLocalized_app_quotient (a : V ⟶ U)
     (M : DifferentialGradedModule.{t, a, a} A) :
     (sectionHomotopyRestrictionLocalized A a).app ((HomotopyCategory.quotient A).obj M) =
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
             (M.sectionModuleRestriction a)) ≫
-        (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+        (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
             (A.sectionRestriction a)).inv.app
           ((sectionHomotopyFunctor A U).obj ((HomotopyCategory.quotient A).obj M)) :=
   rfl
@@ -230,7 +232,7 @@ theorem liftingIso_derivedSections_hom_app (U : Cᵒᵖ)
     (M : DifferentialGradedModule.{t, a, a} A) :
     (Localization.Lifting.iso (quasiIsomorphisms.{t, a, a} A).Q (quasiIsomorphisms.{t, a, a} A)
         (sectionHomotopyFunctor A U ⋙
-          (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q)
+          (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q)
         (derivedSections A U)).hom.app ((HomotopyCategory.quotient A).obj M) =
       (derivedSectionsFactorization A U).hom.app ((HomotopyCategory.quotient A).obj M) :=
   rfl
@@ -241,12 +243,12 @@ theorem liftingIso_derivedSections_comp_inv_app (a : V ⟶ U)
     (M : DifferentialGradedModule.{t, a, a} A) :
     (Localization.Lifting.iso (quasiIsomorphisms.{t, a, a} A).Q (quasiIsomorphisms.{t, a, a} A)
         ((sectionHomotopyFunctor A U ⋙
-            (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) ⋙
-          _root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a))
+            (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) ⋙
+          Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a))
         (derivedSections A U ⋙
-          _root_.DifferentialGradedModule.derivedRestriction
+          Stacks.DifferentialGradedModule.derivedRestriction
             (A.sectionRestriction a))).inv.app ((HomotopyCategory.quotient A).obj M) =
-      (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+      (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
         ((derivedSectionsFactorization A U).inv.app ((HomotopyCategory.quotient A).obj M)) :=
   rfl
 
@@ -266,27 +268,27 @@ the lift, with both factorizations in the types they are stated in. -/
 theorem derivedRestrictionMap_app_derivedSectionsFactorization (a : V ⟶ U)
     (M : DifferentialGradedModule.{t, a, a} A) :
     (derivedSectionsFactorization A V).hom.app ((HomotopyCategory.quotient A).obj M) ≫
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
             (M.sectionModuleRestriction a)) =
       (derivedRestrictionMap A a).app
           ((quasiIsomorphisms.{t, a, a} A).Q.obj ((HomotopyCategory.quotient A).obj M)) ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
           ((derivedSectionsFactorization A U).hom.app ((HomotopyCategory.quotient A).obj M)) ≫
-        (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+        (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
             (A.sectionRestriction a)).hom.app
           ((sectionHomotopyFunctor A U).obj ((HomotopyCategory.quotient A).obj M)) := by
   have hmap :
-      (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+      (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
             ((derivedSectionsFactorization A U).inv.app
               ((HomotopyCategory.quotient A).obj M)) ≫
-          (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+          (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
             ((derivedSectionsFactorization A U).hom.app
               ((HomotopyCategory.quotient A).obj M)) =
         𝟙 _ := by
     rw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   have cancel : ∀ {Z₀ Z₁ Z₂ Z₃ Z₄ :
-        _root_.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra V)}
+        Stacks.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra V)}
       (p : Z₀ ⟶ Z₁) (q : Z₁ ⟶ Z₂) (α : Z₂ ⟶ Z₃) (α' : Z₃ ⟶ Z₂) (β : Z₃ ⟶ Z₄) (β' : Z₄ ⟶ Z₃),
       β ≫ β' = 𝟙 Z₃ → α ≫ α' = 𝟙 Z₂ → p ≫ q = (p ≫ (q ≫ α) ≫ β) ≫ β' ≫ α' := by
     intro _ _ _ _ _ p q α α' β β' hβ hα
@@ -303,16 +305,16 @@ sections and the factorization of derived restriction of scalars. -/
 theorem derivedRestrictionMap_app_toDerivedCategory (a : V ⟶ U)
     (M : DifferentialGradedModule.{t, a, a} A) :
     (derivedSectionsIso A V).hom.app M ≫
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
             (M.sectionModuleRestriction a)) =
       (derivedRestrictionMap A a).app
           ((toDerivedCategory.{t, a, a} A).obj ((HomotopyCategory.quotient A).obj M)) ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
           ((derivedSectionsIso A U).hom.app M) ≫
-        (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+        (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
             (A.sectionRestriction a)).hom.app
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
             ((sectionModuleFunctor A U).obj M)) := by
   rw [derivedSectionsIso_hom_app, derivedSectionsIso_hom_app]
   exact derivedRestrictionMap_app_derivedSectionsFactorization A a M
@@ -324,3 +326,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

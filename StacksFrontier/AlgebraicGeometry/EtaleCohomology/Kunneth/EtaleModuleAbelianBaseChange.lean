@@ -267,12 +267,12 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 
 /-- **The underlying complex of abelian sheaves reflects isomorphisms in `D⁺(X_étale, Λ)`.** -/
 instance etaleModuleForgetAb_mapDerivedCategoryPlus_reflectsIsomorphisms (Z : Scheme.{u}) :
-    (etaleModuleForgetAb.{u, 0} Λ Z).mapDerivedCategoryPlus.ReflectsIsomorphisms where
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ Z)).ReflectsIsomorphisms where
   reflects {A B} φ _ := by
     have h₁ : IsIso ((etaleModuleForgetAb.{u, 0} Λ Z).mapDerivedCategory.map
         (DerivedCategory.Plus.ι.map φ)) :=
       inferInstanceAs (IsIso (DerivedCategory.Plus.ι.map
-        ((etaleModuleForgetAb.{u, 0} Λ Z).mapDerivedCategoryPlus.map φ)))
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ Z)).map φ)))
     have h₂ : IsIso (DerivedCategory.Plus.ι.map φ) := by
       rw [DerivedCategory.isIso_iff] at h₁ ⊢
       intro n
@@ -289,15 +289,15 @@ image of abelian sheaves `Stacks.EtaleCohomology.smallEtalePushforwardAb` ([Stac
 @[sga "4 XVII 4.1.2" "special case"]
 theorem rightAcyclic_smallEtalePushforwardAb_etaleModuleForgetAb_obj {X Y : Scheme.{u}}
     (f : X ⟶ Y) (I : EtaleModules.{u, 0} Λ X) (hI : Injective I) :
-    (smallEtalePushforwardAb f).rightAcyclic ((etaleModuleForgetAb.{u, 0} Λ X).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (smallEtalePushforwardAb f) ((etaleModuleForgetAb.{u, 0} Λ X).obj I)) :=
   rightAcyclic_etaleAbelianDirectImage_etaleModuleForgetUniv_obj Λ f I
 
 /-- The underlying abelian sheaf of a sheaf of `Λ`-modules is acyclic for the inverse image of
 abelian sheaves. -/
 theorem rightAcyclic_smallEtalePullbackAb_etaleModuleForgetAb_obj {X Y : Scheme.{u}}
     (f : Y ⟶ X) (I : EtaleModules.{u, 0} Λ X) (_ : Injective I) :
-    (smallEtalePullbackAb f).rightAcyclic ((etaleModuleForgetAb.{u, 0} Λ X).obj I) :=
-  (smallEtalePullbackAb f).rightAcyclic_of_exact _
+    (CategoryTheory.Functor.rightAcyclic (smallEtalePullbackAb f) ((etaleModuleForgetAb.{u, 0} Λ X).obj I)) :=
+  (CategoryTheory.Functor.rightAcyclic_of_exact (smallEtalePullbackAb f) _)
 
 variable {X' Y S T : Scheme.{u}} (f' : X' ⟶ S) (g : T ⟶ S) (h : Y ⟶ X') (e : Y ⟶ T)
   (w : h ≫ f' = e ≫ g)
@@ -322,22 +322,22 @@ commutation isomorphisms of `Rh_*` and `e⁻¹` with `U`, is the commutation iso
 `(f')⁻¹` and `Rg_*` with `U` followed by the abelian base change map at `U K`. -/
 theorem etaleModuleForgetAb_map_etaleModuleDerivedBaseChangeMatePlus_app
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ T)) :
-    (etaleModuleForgetAb.{u, 0} Λ X').mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ X')).map
         ((etaleModuleDerivedBaseChangeMatePlus Λ f' g h e w).app K) ≫
-      (Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleDirectImageForgetAbIso Λ h)
+      (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleDirectImageForgetAbIso Λ h)
           (rightAcyclic_smallEtalePushforwardAb_etaleModuleForgetAb_obj Λ h)).hom.app
         ((etaleModuleInverseImage.{u, 0} Λ e).rightDerivedFunctorPlus.obj K) ≫
       (smallEtalePushforwardAb h).rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleForgetPullbackAbIso Λ e).symm
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleForgetPullbackAbIso Λ e).symm
           (rightAcyclic_smallEtalePullbackAb_etaleModuleForgetAb_obj Λ e)).hom.app K) =
-    (Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleForgetPullbackAbIso Λ f').symm
+    (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleForgetPullbackAbIso Λ f').symm
         (rightAcyclic_smallEtalePullbackAb_etaleModuleForgetAb_obj Λ f')).hom.app
         ((etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.obj K) ≫
       (smallEtalePullbackAb f').rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleDirectImageForgetAbIso Λ g)
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleDirectImageForgetAbIso Λ g)
           (rightAcyclic_smallEtalePushforwardAb_etaleModuleForgetAb_obj Λ g)).hom.app K) ≫
       (smallEtaleDerivedBaseChangeAb f' g h e w).app
-        ((etaleModuleForgetAb.{u, 0} Λ T).mapDerivedCategoryPlus.obj K) :=
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ T)).obj K) :=
   let : IsIso (etaleModuleInverseImage.{u, 0} Λ f').rightDerivedFunctorPlusUnith :=
     Stacks.Cohomology.BaseChange.exactUnit_isIso (etaleModuleInverseImage.{u, 0} Λ f')
   Stacks.Cohomology.BaseChange.derived_exactTransport_app
@@ -362,19 +362,19 @@ theorem isIso_rightDerivedFunctorPlus_map_smallEtaleDerivedBaseChangeAb_app_iff 
     (c : X' ⟶ Z) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ T)) :
     IsIso ((smallEtalePushforwardAb c).rightDerivedFunctorPlus.map
         ((smallEtaleDerivedBaseChangeAb f' g h e w).app
-          ((etaleModuleForgetAb.{u, 0} Λ T).mapDerivedCategoryPlus.obj K))) ↔
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ T)).obj K))) ↔
       IsIso ((etaleModuleDirectImage.{u, 0} Λ c).rightDerivedFunctorPlus.map
         ((etaleModuleDerivedBaseChangeMatePlus Λ f' g h e w).app K)) := by
   have hsq := congrArg (smallEtalePushforwardAb c).rightDerivedFunctorPlus.map
     (etaleModuleForgetAb_map_etaleModuleDerivedBaseChangeMatePlus_app Λ f' g h e w K)
   simp only [Functor.map_comp] at hsq
-  have hE := (Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleDirectImageForgetAbIso Λ c)
+  have hE := (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso (etaleModuleDirectImageForgetAbIso Λ c)
     (rightAcyclic_smallEtalePushforwardAb_etaleModuleForgetAb_obj Λ c)).hom.naturality
       ((etaleModuleDerivedBaseChangeMatePlus Λ f' g h e w).app K)
   simp only [Functor.comp_map] at hE
   exact ((isIso_iff_of_comp_eq _ _ (hsq.trans (Category.assoc _ _ _).symm)).symm.trans
     (isIso_iff_of_comp_eq _ _ hE).symm).trans
-      (isIso_iff_of_reflects_iso _ (etaleModuleForgetAb.{u, 0} Λ Z).mapDerivedCategoryPlus)
+      (isIso_iff_of_reflects_iso _ (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ Z)))
 
 /-- **The base change maps on `D⁺` are invertible together**: the abelian base change map is
 invertible at the underlying complex of abelian sheaves of `K ∈ D⁺(T_étale, Λ)` exactly when the
@@ -382,11 +382,11 @@ module base change map is invertible at `K`. -/
 theorem isIso_smallEtaleDerivedBaseChangeAb_app_iff
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ T)) :
     IsIso ((smallEtaleDerivedBaseChangeAb f' g h e w).app
-        ((etaleModuleForgetAb.{u, 0} Λ T).mapDerivedCategoryPlus.obj K)) ↔
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ T)).obj K)) ↔
       IsIso ((etaleModuleDerivedBaseChangeMatePlus Λ f' g h e w).app K) :=
   ((isIso_iff_of_comp_eq _ _ ((etaleModuleForgetAb_map_etaleModuleDerivedBaseChangeMatePlus_app
     Λ f' g h e w K).trans (Category.assoc _ _ _).symm)).symm).trans
-      (isIso_iff_of_reflects_iso _ (etaleModuleForgetAb.{u, 0} Λ X').mapDerivedCategoryPlus)
+      (isIso_iff_of_reflects_iso _ (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ X')))
 
 end Derived
 

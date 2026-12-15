@@ -38,15 +38,17 @@ functor then comes from preservation of fibre products by the forgetful functor 
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The test schemes over an algebraic space have fibre products: the fibre product of the
 underlying objects of the big fppf site, equipped with the structure morphism inherited through
@@ -71,7 +73,7 @@ private theorem exists_mem_fpqcPrecoverage_family_of_mem_fpqcTopology
     ∃ (I : Type (u + 1)) (T' : I → SchemesOver Y) (g : ∀ i, T' i ⟶ T), (∀ i, R.arrows (g i)) ∧
       Presieve.ofArrows (fun i ↦ (testSchemeFunctor Y).obj (T' i))
           (fun i ↦ (testSchemeFunctor Y).map (g i)) ∈
-        Scheme.fpqcPrecoverage ((testSchemeFunctor Y).obj T) := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((testSchemeFunctor Y).obj T) := by
   obtain ⟨P, hP, hPR⟩ :=
     Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition.mp hR
   obtain ⟨I, T', g, rfl⟩ := P.exists_eq_ofArrows
@@ -107,9 +109,10 @@ theorem exists_isFpqcCovering_jointlySurjective_family_of_mem_fpqcTopology
     represented_fpqc_family B S hS I (fun i ↦ (T' i).left) (fun i ↦ (g i).left) hP,
     jointlySurjective_yoneda_of_scheme B S hS (fun i ↦ (T' i).left) (fun i ↦ (g i).left)
       fun x ↦ ?_⟩
-  exact ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp
-    (Scheme.propQCPrecoverage_le_precoverage (P := @Flat) _ hP)).1 x
+  exact ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mp
+    (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) _ hP)).1 x
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -77,7 +77,7 @@ variable (S : AlgebraizationSituation.{u})
 
 /-- The stalk of the ideal sheaf at any point of `U` is a finitely generated ideal. -/
 private theorem fg_stalk_idealOnOpen (y : S.U.toScheme) :
-    (IdealSheafData.stalk (idealOnOpen S) y).FG := by
+    (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y).FG := by
   let : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
   exact Ideal.fg_of_isNoetherianRing _
 

@@ -58,13 +58,15 @@ the two predicates.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.CoherentAbelian
+open scoped _root_.AlgebraicGeometry
 
 variable {X : Type u} [TopologicalSpace X]
   {R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
@@ -73,23 +75,23 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- `Stacks.SheafOfModules.IsCoherent` implies `SheafOfModules.IsCoherent`. -/
 theorem isCoherent_of_stacksIsCoherent {M : SheafOfModules.{u} R}
-    (h : Stacks.SheafOfModules.IsCoherent M) : SheafOfModules.IsCoherent M :=
+    (h : Stacks.SheafOfModules.IsCoherent M) : Root.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- `SheafOfModules.IsCoherent` implies `Stacks.SheafOfModules.IsCoherent`. -/
 theorem stacksIsCoherent_of_isCoherent {M : SheafOfModules.{u} R}
-    (h : SheafOfModules.IsCoherent M) : Stacks.SheafOfModules.IsCoherent M :=
+    (h : Root.SheafOfModules.IsCoherent M) : Stacks.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- `SheafOfModules.IsCoherent` and `Stacks.SheafOfModules.IsCoherent` agree. -/
 theorem isCoherent_iff_stacksIsCoherent {M : SheafOfModules.{u} R} :
-    SheafOfModules.IsCoherent M ↔ Stacks.SheafOfModules.IsCoherent M :=
+    Root.SheafOfModules.IsCoherent M ↔ Stacks.SheafOfModules.IsCoherent M :=
   ⟨stacksIsCoherent_of_isCoherent, isCoherent_of_stacksIsCoherent⟩
 
 /-- Coherence as a property of objects of the category of sheaves of modules is *equal* to
 `Stacks.SheafOfModules.coherentModules R`. -/
 theorem coherentModules_eq :
-    (fun M : SheafOfModules.{u} R => M.IsCoherent) =
+    (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) =
       Stacks.SheafOfModules.coherentModules R := by
   funext M
   exact propext isCoherent_iff_stacksIsCoherent
@@ -98,31 +100,31 @@ theorem coherentModules_eq :
 
 /-- The zero sheaf of modules is coherent. -/
 instance coherentModules_containsZero :
-    ObjectProperty.ContainsZero (fun M : SheafOfModules.{u} R => M.IsCoherent) :=
+    ObjectProperty.ContainsZero (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) :=
   coherentModules_eq (R := R) ▸
     (inferInstance : (Stacks.SheafOfModules.coherentModules R).ContainsZero)
 
 /-- Coherence is invariant under isomorphism. -/
 instance coherentModules_isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms (fun M : SheafOfModules.{u} R => M.IsCoherent) :=
+    ObjectProperty.IsClosedUnderIsomorphisms (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) :=
   coherentModules_eq (R := R) ▸
     (inferInstance : (Stacks.SheafOfModules.coherentModules R).IsClosedUnderIsomorphisms)
 
 /-- Coherent sheaves of modules are closed under kernels. -/
 instance coherentModules_isClosedUnderKernels :
-    ObjectProperty.IsClosedUnderKernels (fun M : SheafOfModules.{u} R => M.IsCoherent) :=
+    ObjectProperty.IsClosedUnderKernels (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) :=
   coherentModules_eq (R := R) ▸
     (inferInstance : (Stacks.SheafOfModules.coherentModules R).IsClosedUnderKernels)
 
 /-- Coherent sheaves of modules are closed under cokernels. -/
 instance coherentModules_isClosedUnderCokernels :
-    ObjectProperty.IsClosedUnderCokernels (fun M : SheafOfModules.{u} R => M.IsCoherent) :=
+    ObjectProperty.IsClosedUnderCokernels (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) :=
   coherentModules_eq (R := R) ▸
     (inferInstance : (Stacks.SheafOfModules.coherentModules R).IsClosedUnderCokernels)
 
 /-- Coherent sheaves of modules are closed under extensions. -/
 instance coherentModules_isClosedUnderExtensions :
-    ObjectProperty.IsClosedUnderExtensions (fun M : SheafOfModules.{u} R => M.IsCoherent) :=
+    ObjectProperty.IsClosedUnderExtensions (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) :=
   coherentModules_eq (R := R) ▸
     (inferInstance : (Stacks.SheafOfModules.coherentModules R).IsClosedUnderExtensions)
 
@@ -131,52 +133,52 @@ instance coherentModules_isClosedUnderExtensions :
 /-- **Stacks Project, Tag 01BY (1).** A finite type subsheaf of a coherent sheaf of modules is
 coherent. A subsheaf is represented by a monomorphism, and the conclusion does not depend on
 the choice of representative. -/
-theorem isCoherent_of_mono {M N : SheafOfModules.{u} R} [hM : M.IsCoherent] [N.IsFiniteType]
-    (ι : N ⟶ M) [Mono ι] : N.IsCoherent := by
+theorem isCoherent_of_mono {M N : SheafOfModules.{u} R} [hM : (Root.SheafOfModules.IsCoherent M)] [N.IsFiniteType]
+    (ι : N ⟶ M) [Mono ι] : (Root.SheafOfModules.IsCoherent N) := by
   have : Stacks.SheafOfModules.IsCoherent M := stacksIsCoherent_of_isCoherent hM
   exact isCoherent_of_stacksIsCoherent (Stacks.SheafOfModules.isCoherent_of_mono ι)
 
 /-- **Stacks Project, Tag 01BY (2).** The kernel of a morphism from a sheaf of modules of finite
 type to a coherent sheaf of modules is of finite type. -/
 theorem isFiniteType_kernel_of_isCoherent {M N : SheafOfModules.{u} R} [M.IsFiniteType]
-    [hN : N.IsCoherent] (φ : M ⟶ N) : (kernel φ).IsFiniteType := by
+    [hN : (Root.SheafOfModules.IsCoherent N)] (φ : M ⟶ N) : (kernel φ).IsFiniteType := by
   have : Stacks.SheafOfModules.IsCoherent N := stacksIsCoherent_of_isCoherent hN
   exact Stacks.SheafOfModules.isFiniteType_kernel_of_isCoherent φ
 
 /-- **Stacks Project, Tag 01BY (3), kernels.** The kernel of a morphism of coherent sheaves of
 modules is coherent. -/
-instance isCoherent_kernel {M N : SheafOfModules.{u} R} [M.IsCoherent] [N.IsCoherent]
-    (φ : M ⟶ N) : (kernel φ).IsCoherent :=
-  ObjectProperty.prop_kernel (P := fun M : SheafOfModules.{u} R => M.IsCoherent) φ
-    ‹M.IsCoherent› ‹N.IsCoherent›
+instance isCoherent_kernel {M N : SheafOfModules.{u} R} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)]
+    (φ : M ⟶ N) : (Root.SheafOfModules.IsCoherent (kernel φ)) :=
+  ObjectProperty.prop_kernel (P := fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) φ
+    ‹(Root.SheafOfModules.IsCoherent M)› ‹(Root.SheafOfModules.IsCoherent N)›
 
 /-- **Stacks Project, Tag 01BY (3), cokernels.** The cokernel of a morphism of coherent sheaves
 of modules is coherent. -/
-instance isCoherent_cokernel {M N : SheafOfModules.{u} R} [M.IsCoherent] [N.IsCoherent]
-    (φ : M ⟶ N) : (cokernel φ).IsCoherent :=
-  ObjectProperty.prop_cokernel (P := fun M : SheafOfModules.{u} R => M.IsCoherent) φ
-    ‹M.IsCoherent› ‹N.IsCoherent›
+instance isCoherent_cokernel {M N : SheafOfModules.{u} R} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)]
+    (φ : M ⟶ N) : (Root.SheafOfModules.IsCoherent (cokernel φ)) :=
+  ObjectProperty.prop_cokernel (P := fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) φ
+    ‹(Root.SheafOfModules.IsCoherent M)› ‹(Root.SheafOfModules.IsCoherent N)›
 
 /-- **Stacks Project, Tag 01BY (4).** An extension of coherent sheaves of modules is coherent:
 the middle term of a short exact sequence whose outer terms are coherent. -/
 theorem isCoherent_X₂_of_shortExact {S : ShortComplex (SheafOfModules.{u} R)}
-    (hS : S.ShortExact) (h₁ : S.X₁.IsCoherent) (h₃ : S.X₃.IsCoherent) : S.X₂.IsCoherent :=
-  ObjectProperty.prop_X₂_of_shortExact (P := fun M : SheafOfModules.{u} R => M.IsCoherent)
+    (hS : S.ShortExact) (h₁ : (Root.SheafOfModules.IsCoherent S.X₁)) (h₃ : (Root.SheafOfModules.IsCoherent S.X₃)) : (Root.SheafOfModules.IsCoherent S.X₂) :=
+  ObjectProperty.prop_X₂_of_shortExact (P := fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M))
     hS h₁ h₃
 
 /-- **Stacks Project, Tag 01BY (4).** The subobject term of a short exact sequence of sheaves of
 modules is coherent when the other two terms are. -/
 theorem isCoherent_X₁_of_shortExact {S : ShortComplex (SheafOfModules.{u} R)}
-    (hS : S.ShortExact) (h₂ : S.X₂.IsCoherent) (h₃ : S.X₃.IsCoherent) : S.X₁.IsCoherent :=
-  ObjectProperty.prop_of_isLimit_kernelFork (P := fun M : SheafOfModules.{u} R => M.IsCoherent)
+    (hS : S.ShortExact) (h₂ : (Root.SheafOfModules.IsCoherent S.X₂)) (h₃ : (Root.SheafOfModules.IsCoherent S.X₃)) : (Root.SheafOfModules.IsCoherent S.X₁) :=
+  ObjectProperty.prop_of_isLimit_kernelFork (P := fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M))
     hS.fIsKernel h₂ h₃
 
 /-- **Stacks Project, Tag 01BY (4).** The quotient term of a short exact sequence of sheaves of
 modules is coherent when the other two terms are. -/
 theorem isCoherent_X₃_of_shortExact {S : ShortComplex (SheafOfModules.{u} R)}
-    (hS : S.ShortExact) (h₁ : S.X₁.IsCoherent) (h₂ : S.X₂.IsCoherent) : S.X₃.IsCoherent :=
+    (hS : S.ShortExact) (h₁ : (Root.SheafOfModules.IsCoherent S.X₁)) (h₂ : (Root.SheafOfModules.IsCoherent S.X₂)) : (Root.SheafOfModules.IsCoherent S.X₃) :=
   ObjectProperty.prop_of_isColimit_cokernelCofork
-    (P := fun M : SheafOfModules.{u} R => M.IsCoherent) hS.gIsCokernel h₁ h₂
+    (P := fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M)) hS.gIsCokernel h₁ h₂
 
 /-! ### The abelian category of coherent sheaves of modules, and exactness of the inclusion -/
 
@@ -190,17 +192,18 @@ into all sheaves of modules preserves finite limits. -/
 instance coherentModules_inclusion_preservesFiniteLimits
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :
     PreservesFiniteLimits
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} R => M.IsCoherent)) :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M))) :=
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- **Stacks Project, Tag 01BY (5)**, second half. The inclusion of coherent sheaves of modules
 into all sheaves of modules preserves finite colimits. -/
 instance coherentModules_inclusion_preservesFiniteColimits
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :
     PreservesFiniteColimits
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} R => M.IsCoherent)) :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M))) :=
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 end AlgebraicGeometry.CoherentAbelian
 
 end
+end Stacks

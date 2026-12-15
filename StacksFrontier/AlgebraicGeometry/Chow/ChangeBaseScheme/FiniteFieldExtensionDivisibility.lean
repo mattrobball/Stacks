@@ -54,7 +54,7 @@ theorem relativeDimension_comp_pullbackSnd_fieldExtension
     (k E : Type u) [Field k] [Field E] [Algebra k E] [FiniteDimensional k E] {X : Scheme.{u}}
     (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f]
     [LocallyOfFiniteType (pullback.fst f (fieldExtensionBaseChangeSituation k E).g)]
-    (W : Scheme.{u}) (j : W ⟶ pullback f (fieldExtensionBaseChangeSituation k E).g)
+    (W : Scheme.{u}) (j : W ⟶ Limits.pullback f (fieldExtensionBaseChangeSituation k E).g)
     [IsClosedImmersion j] :
     relativeDimension (fieldChowSituation E).dimensionFunction
         (j ≫ pullback.snd f (fieldExtensionBaseChangeSituation k E).g) =

@@ -38,11 +38,13 @@ Two facts about separably closed fields used in the proofs of Stacks 0F0V and 0F
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing IntermediateField
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of a field `K` is `K` itself. -/
 private def residueRingEquiv (K : Type u) [Field K] : K ≃+* ResidueField K :=
@@ -100,6 +102,7 @@ public theorem exists_algHom_separableClosure_of_henselianLocalRing (F O : Type 
   exact ⟨e⟩
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -108,7 +111,7 @@ attribute [local instance high]
 strictly henselian local ring, whose spectrum has no higher étale cohomology (Stacks 03QO). -/
 @[sga "2 XIV 3.2" "special case"]
 public theorem etaleCohomologicalDimension_spec_le_zero_of_isSepClosed (k : Type u) [Field k]
-    [IsSepClosed k] : etaleCohomologicalDimension (Spec (.of k)) ≤ 0 := by
+    [IsSepClosed k] : etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of k)) ≤ 0 := by
   have : IsSepClosed (ResidueField k) := IsSepClosed.of_ringEquiv (residueRingEquiv k).symm
   have : StrictlyHenselianLocalRing k := {}
   exact etaleCohomologicalDimension_le _ 0 fun F _ q hq =>
@@ -118,3 +121,4 @@ public theorem etaleCohomologicalDimension_spec_le_zero_of_isSepClosed (k : Type
 end Scheme
 
 end AlgebraicGeometry
+end Stacks

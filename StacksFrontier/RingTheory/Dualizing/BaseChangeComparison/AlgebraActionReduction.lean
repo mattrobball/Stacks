@@ -110,9 +110,10 @@ statements of Stacks 0BZM and Stacks 0BZP that depend on it is unconditional.
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -545,3 +546,4 @@ end Canonical
 end Dualizing
 
 end
+end Stacks

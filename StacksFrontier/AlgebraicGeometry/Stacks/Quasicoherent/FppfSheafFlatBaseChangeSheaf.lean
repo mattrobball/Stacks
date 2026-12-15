@@ -58,9 +58,10 @@ the presheaf proof restated over the hypothesis that `liftedSmallEtaleSheafInv` 
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u v w
 
@@ -68,7 +69,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
 
@@ -772,7 +773,7 @@ theorem isSheafFor_overPostTransportSections_of_isIso_sheafInv {x : 𝒳}
     (M : AddCommGrpCat.{u}) :
     Presieve.IsSheafFor (overPostTransportSections B S hS p hp F x M)
       (Presieve.ofArrows X π) :=
-  Presieve.Arrows.isSheafFor_ofArrows_of_maps
+  CategoryTheory.Presieve.Arrows.isSheafFor_ofArrows_of_maps
     (Q := overPostTransportSections B S hS p hp F x M)
     (Q' := overPostSectionsTypes B S hS p x d.val d.isQuasicoherent M)
     (Y := Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj x))) (X := X) (W := W)
@@ -905,7 +906,7 @@ theorem isSheaf_fppf_of_isLocallyQuasicoherent_of_flatLfpBaseChangeSheaf :
   rw [← hRe] at hR ⊢
   have hbase : Sieve.ofArrows (fun i ↦ p.obj (z i)) (fun i ↦ p.map (φ i)) ∈
       (B.topology.over (B.obj hS)) (p.obj x) :=
-    (Functor.isInheritedTopology_inheritedTopology.{max v w} p (B.topology.over (B.obj hS))
+    (CategoryTheory.Functor.isInheritedTopology_inheritedTopology.{max v w} p (B.topology.over (B.obj hS))
       z φ fun i ↦ hp.isStronglyCartesian (φ i)).1 hR
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows] at hbase
   rw [isSheafFor_ofArrows_iff_overPost B S hS p hp x (ℱ.val.presheaf ⋙ coyoneda.obj (op M))
@@ -933,3 +934,4 @@ theorem isSheaf_fppf_of_locallyQuasicoherentFlatBaseChangeSheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

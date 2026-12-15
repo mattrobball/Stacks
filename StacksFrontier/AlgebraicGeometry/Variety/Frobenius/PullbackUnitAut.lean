@@ -68,14 +68,16 @@ place of `p` is false.
 * [Stacks Project, Tag 03SM](https://stacks.math.columbia.edu/tag/03SM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Pullback along the absolute Frobenius of a scheme in characteristic `p` sends an
 automorphism of the structure sheaf to its `p`-fold composite power.**
@@ -83,11 +85,11 @@ automorphism of the structure sheaf to its `p`-fold composite power.**
 The automorphism is read on both sides as an automorphism of `SheafOfModules.unit` of the
 `RingCat`-valued structure sheaf, and the pullback is conjugated by the identification
 `F^* 𝒪_Z ≅ 𝒪_Z` of `RingedSpaceModuleAdjunction.pullbackUnitAut`. -/
-theorem pullbackUnitAut_absoluteFrobenius (Z : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+theorem pullbackUnitAut_absoluteFrobenius (Z : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hZ : IsInCharacteristic Z p)
     (a : SheafOfModules.unit (structureSheafRing Z.toRingedSpace) ≅
       SheafOfModules.unit (structureSheafRing Z.toRingedSpace)) :
-    pullbackUnitAut ((absoluteFrobenius Z p hZ).toLRSHom.toShHom) a = a.autPow p := by
+    pullbackUnitAut ((absoluteFrobenius Z p hZ).toLRSHom.toShHom) a = (CategoryTheory.Iso.autPow a p) := by
   refine (pullbackUnitAut_eq_iff_val_app_one _ a _).2 ?_
   intro U
   refine Eq.trans (absoluteFrobenius_app_apply Z p hZ U.unop _) ?_
@@ -96,7 +98,7 @@ theorem pullbackUnitAut_absoluteFrobenius (Z : Scheme.{u}) (p : ℕ) [Fact p.Pri
 /-- **An open subscheme of a scheme in characteristic `p` is in characteristic `p`**: the
 vanishing of `p` on global sections restricts to the open, and the global sections of the open
 subscheme are the sections over that open. -/
-theorem isInCharacteristic_toScheme {Z : Scheme.{u}} {p : ℕ} (hZ : IsInCharacteristic Z p)
+theorem isInCharacteristic_toScheme {Z : AlgebraicGeometry.Scheme.{u}} {p : ℕ} (hZ : IsInCharacteristic Z p)
     (U : Z.Opens) : IsInCharacteristic U.toScheme p := by
   simpa only [map_natCast, map_zero] using
     congrArg U.topIso.inv.hom (cast_eq_zero_of_isInCharacteristic hZ U)
@@ -105,13 +107,13 @@ theorem isInCharacteristic_toScheme {Z : Scheme.{u}} {p : ℕ} (hZ : IsInCharact
 subscheme.** This is the form the Frobenius-side cocycle computation uses: an invertible sheaf is
 trivialized on the opens of a cover, and on each of them the transition automorphism is pulled
 back along the Frobenius of that open. -/
-theorem pullbackUnitAut_absoluteFrobenius_opens {Z : Scheme.{u}} (p : ℕ) [Fact p.Prime]
+theorem pullbackUnitAut_absoluteFrobenius_opens {Z : AlgebraicGeometry.Scheme.{u}} (p : ℕ) [Fact p.Prime]
     (hZ : IsInCharacteristic Z p) (U : Z.Opens)
     (a : SheafOfModules.unit (structureSheafRing U.toScheme.toRingedSpace) ≅
       SheafOfModules.unit (structureSheafRing U.toScheme.toRingedSpace)) :
     pullbackUnitAut
         ((absoluteFrobenius U.toScheme p
-          (isInCharacteristic_toScheme hZ U)).toLRSHom.toShHom) a = a.autPow p :=
+          (isInCharacteristic_toScheme hZ U)).toLRSHom.toShHom) a = (CategoryTheory.Iso.autPow a p) :=
   pullbackUnitAut_absoluteFrobenius _ p _ a
 
 /-- **The Frobenius power formula in the unit-of-a-ring spelling.** The unit of the ring of
@@ -119,7 +121,7 @@ sections attached to `F^* a` is the `p`-th power of the unit attached to `a`. Th
 the transition-cocycle comparison consumes, since
 `Stacks.SheafOfModules.Cocycle.isoOfTransitionEq` records transition data as units of rings of
 sections rather than as automorphisms of the free sheaf of rank one. -/
-theorem unitAutValue_pullbackUnitAut_absoluteFrobenius (Z : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+theorem unitAutValue_pullbackUnitAut_absoluteFrobenius (Z : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hZ : IsInCharacteristic Z p)
     (a : SheafOfModules.unit (structureSheafRing Z.toRingedSpace) ≅
       SheafOfModules.unit (structureSheafRing Z.toRingedSpace))
@@ -134,3 +136,4 @@ theorem unitAutValue_pullbackUnitAut_absoluteFrobenius (Z : Scheme.{u}) (p : ℕ
 end AlgebraicGeometry
 
 end
+end Stacks

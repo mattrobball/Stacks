@@ -43,9 +43,10 @@ differential is an isomorphism of tangent spaces without choosing an inverse.
 * [Stacks Project, Tag 06KP](https://stacks.math.columbia.edu/tag/06KP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -160,3 +161,4 @@ theorem isIso_of_tangentSpace_bijective
 end Deformation
 
 end
+end Stacks

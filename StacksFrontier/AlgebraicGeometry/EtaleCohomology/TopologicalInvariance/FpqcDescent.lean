@@ -121,7 +121,7 @@ variable {X Y : Scheme.{u}}
 This is the uniqueness half of Stacks Project, Tag 0BTY; the projection `Z ×_Y X ⟶ Z` is a base
 change of `f`, which is not flat, so the statement is not an instance of the epimorphy of a
 faithfully flat morphism. -/
-theorem eq_of_pullbackFst_comp_eq_of_etale (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem eq_of_pullbackFst_comp_eq_of_etale (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {Z V : Scheme.{u}} (q : Z ⟶ Y) (r : V ⟶ Y) [Etale r] {α β : Z ⟶ V}
     (hα : α ≫ r = q) (hβ : β ≫ r = q)
     (h : pullback.fst q f ≫ α = pullback.fst q f ≫ β) : α = β := by
@@ -147,7 +147,7 @@ private lemma comp_pullback_lift {A B C Z Z' : Scheme.{u}} (a : A ⟶ C) (b : B 
 section Coord
 
 variable (f : X ⟶ Y) {W T U : Scheme.{u}} (w : W ⟶ Y) (t : T ⟶ W) (p : U ⟶ X)
-  (ε : pullback (t ≫ w) f ≅ pullback (p ≫ f) w)
+  (ε : Limits.pullback (t ≫ w) f ≅ Limits.pullback (p ≫ f) w)
 
 /-- **The `U`-coordinate of a point of `T` and a point of `X`.** Given an identification `ε` of
 `T ×_Y X` with `U ×_Y W`, a point of `T` and a point of `X` lying over one point of `Y` determine
@@ -360,35 +360,35 @@ lemma shift_congr {Z : Scheme.{u}} {τ τ' : Z ⟶ T} {x x' : Z ⟶ X} {ω ω' :
 /-! ### The gluing isomorphism of the descent datum, read after base change -/
 
 /-- The structure morphism over `Y` of `T ×_Y W`. -/
-def srcHom : pullback (t ≫ w) w ⟶ Y :=
+def srcHom : Limits.pullback (t ≫ w) w ⟶ Y :=
   pullback.fst (t ≫ w) w ≫ t ≫ w
 
 /-- The structure morphism over `Y` of `W ×_Y T`. -/
-def tgtHom : pullback w (t ≫ w) ⟶ Y :=
+def tgtHom : Limits.pullback w (t ≫ w) ⟶ Y :=
   pullback.fst w (t ≫ w) ≫ w
 
 /-- The point of `T` underlying a point of `(T ×_Y W) ×_Y X`. -/
-def srcT : pullback (srcHom w t) f ⟶ T :=
+def srcT : Limits.pullback (srcHom w t) f ⟶ T :=
   pullback.fst (srcHom w t) f ≫ pullback.fst (t ≫ w) w
 
 /-- The point of `W` underlying a point of `(T ×_Y W) ×_Y X`. -/
-def srcW : pullback (srcHom w t) f ⟶ W :=
+def srcW : Limits.pullback (srcHom w t) f ⟶ W :=
   pullback.fst (srcHom w t) f ≫ pullback.snd (t ≫ w) w
 
 /-- The point of `X` underlying a point of `(T ×_Y W) ×_Y X`. -/
-def srcX : pullback (srcHom w t) f ⟶ X :=
+def srcX : Limits.pullback (srcHom w t) f ⟶ X :=
   pullback.snd (srcHom w t) f
 
 /-- The point of `W` underlying a point of `(W ×_Y T) ×_Y X`. -/
-def tgtW : pullback (tgtHom w t) f ⟶ W :=
+def tgtW : Limits.pullback (tgtHom w t) f ⟶ W :=
   pullback.fst (tgtHom w t) f ≫ pullback.fst w (t ≫ w)
 
 /-- The point of `T` underlying a point of `(W ×_Y T) ×_Y X`. -/
-def tgtT : pullback (tgtHom w t) f ⟶ T :=
+def tgtT : Limits.pullback (tgtHom w t) f ⟶ T :=
   pullback.fst (tgtHom w t) f ≫ pullback.snd w (t ≫ w)
 
 /-- The point of `X` underlying a point of `(W ×_Y T) ×_Y X`. -/
-def tgtX : pullback (tgtHom w t) f ⟶ X :=
+def tgtX : Limits.pullback (tgtHom w t) f ⟶ X :=
   pullback.snd (tgtHom w t) f
 
 /-- The point of `T` and the point of `X` underlying a point of `(T ×_Y W) ×_Y X` lie over one
@@ -435,7 +435,7 @@ include h1 h2 in
 /-- **The gluing isomorphism after base change along `f`.** On a point of `(T ×_Y W) ×_Y X` it
 keeps the point of `X`, replaces the point of `T` by its image in `W`, and replaces the point of
 `W` by the point of `T` shifted onto it. -/
-def gluingFwd : pullback (srcHom w t) f ⟶ pullback (tgtHom w t) f :=
+def gluingFwd : Limits.pullback (srcHom w t) f ⟶ Limits.pullback (tgtHom w t) f :=
   pullback.lift
     (pullback.lift (srcT f w t ≫ t)
       (shift f w t p ε h1 (srcT f w t) (srcX f w t) (srcW f w t) (srcT_comp f w t)
@@ -450,7 +450,7 @@ def gluingFwd : pullback (srcHom w t) f ⟶ pullback (tgtHom w t) f :=
 
 include h1 h2 in
 /-- **The inverse gluing isomorphism after base change along `f`.** -/
-def gluingBwd : pullback (tgtHom w t) f ⟶ pullback (srcHom w t) f :=
+def gluingBwd : Limits.pullback (tgtHom w t) f ⟶ Limits.pullback (srcHom w t) f :=
   pullback.lift
     (pullback.lift
       (shift f w t p ε h1 (tgtT f w t) (tgtX f w t) (tgtW f w t) (tgtT_comp f w t)
@@ -504,7 +504,7 @@ lemma gluingBwd_comp_srcX :
   rw [srcX, gluingBwd, pullback.lift_snd]
 
 /-- A morphism into `(T ×_Y W) ×_Y X` is determined by its three coordinates. -/
-lemma src_hom_ext {Z : Scheme.{u}} {m m' : Z ⟶ pullback (srcHom w t) f}
+lemma src_hom_ext {Z : Scheme.{u}} {m m' : Z ⟶ Limits.pullback (srcHom w t) f}
     (hT : m ≫ srcT f w t = m' ≫ srcT f w t) (hW : m ≫ srcW f w t = m' ≫ srcW f w t)
     (hX : m ≫ srcX f w t = m' ≫ srcX f w t) : m = m' := by
   refine pullback.hom_ext (pullback.hom_ext ?_ ?_) hX
@@ -512,7 +512,7 @@ lemma src_hom_ext {Z : Scheme.{u}} {m m' : Z ⟶ pullback (srcHom w t) f}
   · rw [Category.assoc, Category.assoc]; exact hW
 
 /-- A morphism into `(W ×_Y T) ×_Y X` is determined by its three coordinates. -/
-lemma tgt_hom_ext {Z : Scheme.{u}} {m m' : Z ⟶ pullback (tgtHom w t) f}
+lemma tgt_hom_ext {Z : Scheme.{u}} {m m' : Z ⟶ Limits.pullback (tgtHom w t) f}
     (hW : m ≫ tgtW f w t = m' ≫ tgtW f w t) (hT : m ≫ tgtT f w t = m' ≫ tgtT f w t)
     (hX : m ≫ tgtX f w t = m' ≫ tgtX f w t) : m = m' := by
   refine pullback.hom_ext (pullback.hom_ext ?_ ?_) hX
@@ -569,7 +569,7 @@ lemma gluingBwd_gluingFwd :
 
 /-! ### The gluing isomorphism on the target, and the cocycle condition -/
 
-variable (d : pullback (t ≫ w) w ≅ pullback w (t ≫ w))
+variable (d : Limits.pullback (t ≫ w) w ≅ Limits.pullback w (t ≫ w))
 
 variable (hd : pullback.fst (srcHom w t) f ≫ d.hom
     = gluingFwd f w t p ε h1 h2 ≫ pullback.fst (tgtHom w t) f)
@@ -589,10 +589,10 @@ lemma pullbackFst_comp_actPullback {Z : Scheme.{u}} (z : Z ⟶ Y)
     (v' : Z ⟶ T) (x' : Z ⟶ W) (hv : v' ≫ t ≫ w = x' ≫ w)
     (hτ' : (pullback.fst z f ≫ v') ≫ t ≫ w = pullback.snd z f ≫ f)
     (hω' : (pullback.fst z f ≫ x') ≫ w = pullback.snd z f ≫ f) :
-    pullback.fst z f ≫ DescentDatum.actPullback (Over.mk t) d.hom v' x' hv
+    pullback.fst z f ≫ AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom v' x' hv
       = shift f w t p ε h1 (pullback.fst z f ≫ v') (pullback.snd z f)
           (pullback.fst z f ≫ x') hτ' hω' := by
-  have hact : DescentDatum.actPullback (Over.mk t) d.hom v' x' hv
+  have hact : AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom v' x' hv
       = pullback.lift v' x' hv ≫ d.hom ≫ pullback.snd w (t ≫ w) := rfl
   have hin : (pullback.fst z f ≫ v') ≫ t ≫ w = (pullback.fst z f ≫ x') ≫ w := by
     rw [Category.assoc, Category.assoc, hv]
@@ -612,7 +612,7 @@ lemma pullbackFst_comp_actPullback {Z : Scheme.{u}} (z : Z ⟶ Y)
   have hA : pullback.fst z f ≫ pullback.lift v' x' hv = κ ≫ pullback.fst (srcHom w t) f := by
     rw [hκfst]
     exact comp_pullback_lift (t ≫ w) w (pullback.fst z f) v' x' hv hin
-  calc pullback.fst z f ≫ DescentDatum.actPullback (Over.mk t) d.hom v' x' hv
+  calc pullback.fst z f ≫ AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom v' x' hv
       = (pullback.fst z f ≫ pullback.lift v' x' hv) ≫ d.hom ≫ pullback.snd w (t ≫ w) := by
         rw [hact, Category.assoc]
     _ = κ ≫ pullback.fst (srcHom w t) f ≫ d.hom ≫ pullback.snd w (t ≫ w) := by
@@ -636,7 +636,7 @@ gluing isomorphism along `f` expresses. -/
 lemma shift_eq_actPullback {Z : Scheme.{u}} (τ : Z ⟶ T) (x : Z ⟶ X) (ω : Z ⟶ W)
     (hτ : τ ≫ t ≫ w = x ≫ f) (hω : ω ≫ w = x ≫ f) (hv : τ ≫ t ≫ w = ω ≫ w) :
     shift f w t p ε h1 τ x ω hτ hω
-      = DescentDatum.actPullback (Over.mk t) d.hom τ ω hv := by
+      = AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom τ ω hv := by
   have hμ : (𝟙 Z) ≫ (ω ≫ w) = x ≫ f := (Category.id_comp _).trans hω
   set μ := pullback.lift (𝟙 Z) x hμ
   have hμ1 : μ ≫ pullback.fst (ω ≫ w) f = 𝟙 Z := pullback.lift_fst _ _ _
@@ -655,16 +655,16 @@ lemma shift_eq_actPullback {Z : Scheme.{u}} (τ : Z ⟶ T) (x : Z ⟶ X) (ω : Z
     _ = μ ≫ shift f w t p ε h1 (pullback.fst (ω ≫ w) f ≫ τ) (pullback.snd (ω ≫ w) f)
           (pullback.fst (ω ≫ w) f ≫ ω) hτ' hω' :=
         (comp_shift f w t p ε h1 μ _ _ _ hτ' hω' _ _).symm
-    _ = μ ≫ pullback.fst (ω ≫ w) f ≫ DescentDatum.actPullback (Over.mk t) d.hom τ ω hv := by
+    _ = μ ≫ pullback.fst (ω ≫ w) f ≫ AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom τ ω hv := by
         rw [pullbackFst_comp_actPullback f w t p ε h1 h2 d hd (ω ≫ w) τ ω hv hτ' hω']
-    _ = DescentDatum.actPullback (Over.mk t) d.hom τ ω hv := hμ' _
+    _ = AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom τ ω hv := hμ' _
 
 variable (hd1 : d.hom ≫ tgtHom w t = srcHom w t)
 
 include h1 h2 hd hd1 in
 /-- **The gluing isomorphism lies over the first projection of `W ×_Y W`.** This is the first
 compatibility that `AlgebraicGeometry.DescentDatum.ofPullbackIso` asks for. -/
-lemma d_hom_comp_fst [UniversalHomeomorphism f] [Etale w] :
+lemma d_hom_comp_fst [AlgebraicGeometry.UniversalHomeomorphism f] [Etale w] :
     d.hom ≫ pullback.fst w (t ≫ w) = pullback.fst (t ≫ w) w ≫ t := by
   have hL : pullback.fst (srcHom w t) f ≫ d.hom ≫ pullback.fst w (t ≫ w)
       = srcT f w t ≫ t := by
@@ -678,7 +678,7 @@ lemma d_hom_comp_fst [UniversalHomeomorphism f] [Etale w] :
 include h1 h2 hd hd1 in
 /-- **The gluing isomorphism lies over the second projection of `W ×_Y W`.** This is the second
 compatibility that `AlgebraicGeometry.DescentDatum.ofPullbackIso` asks for. -/
-lemma d_hom_comp_snd [UniversalHomeomorphism f] [Etale w] :
+lemma d_hom_comp_snd [AlgebraicGeometry.UniversalHomeomorphism f] [Etale w] :
     d.hom ≫ pullback.snd w (t ≫ w) ≫ t = pullback.snd (t ≫ w) w := by
   have hL : pullback.fst (srcHom w t) f ≫ d.hom ≫ pullback.snd w (t ≫ w) ≫ t
       = srcW f w t := by
@@ -701,38 +701,38 @@ include h1 h2 hd hd1 in
 is acting once are morphisms of schemes étale over `Y`, so faithfulness of base change reduces
 the law to its base change along `f`, where it is the statement
 `Stacks.Etale.shift_shift` that shifting twice is shifting once. -/
-lemma actPullbackLaw_gluing [UniversalHomeomorphism f] [Etale w] [Etale t] :
-    DescentDatum.ActPullbackLaw (f := w) (Over.mk t) d.hom := by
+lemma actPullbackLaw_gluing [AlgebraicGeometry.UniversalHomeomorphism f] [Etale w] [Etale t] :
+    AlgebraicGeometry.DescentDatum.ActPullbackLaw (f := w) (Over.mk t) d.hom := by
   have he₂ : d.hom ≫ pullback.snd w ((Over.mk t).hom ≫ w) ≫ (Over.mk t).hom
       = pullback.snd ((Over.mk t).hom ≫ w) w :=
     d_hom_comp_snd f w t p ε h1 h2 d hd hd1
   have hact : ∀ {Z : Scheme.{u}} (v : Z ⟶ T) (x : Z ⟶ W) (h : v ≫ t ≫ w = x ≫ w),
-      DescentDatum.actPullback (Over.mk t) d.hom v x h ≫ t = x :=
-    fun v x h ↦ DescentDatum.actPullback_comp_hom (Over.mk t) d.hom he₂ v x h
-  have huniv : DescentDatum.actPullback (Over.mk t) d.hom
-        (DescentDatum.actPullback (Over.mk t) d.hom
-          (DescentDatum.tripleV (Over.mk t) (f := w))
-          (DescentDatum.tripleX (Over.mk t) (f := w))
-          (DescentDatum.tripleV_comp (Over.mk t)))
-        (DescentDatum.tripleY (Over.mk t) (f := w))
-        (DescentDatum.actPullback_comp_hom_comp (Over.mk t) d.hom he₂ _ _ _
-          (DescentDatum.tripleV_comp (Over.mk t)) (DescentDatum.tripleX_comp (Over.mk t)))
-      = DescentDatum.actPullback (Over.mk t) d.hom
-        (DescentDatum.tripleV (Over.mk t) (f := w))
-        (DescentDatum.tripleY (Over.mk t) (f := w))
-        ((DescentDatum.tripleV_comp (Over.mk t)).trans
-          (DescentDatum.tripleX_comp (Over.mk t))) := by
-    set vV := DescentDatum.tripleV (Over.mk t) (f := w) with hvV
-    set xX := DescentDatum.tripleX (Over.mk t) (f := w) with hxX
-    set yY := DescentDatum.tripleY (Over.mk t) (f := w) with hyY
-    have hxc : xX ≫ w = yY ≫ w := DescentDatum.tripleX_comp (Over.mk t)
-    have hω : ∀ {x' : DescentDatum.tripleObj (Over.mk t) (f := w) ⟶ W}, x' ≫ w = yY ≫ w →
+      AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom v x h ≫ t = x :=
+    fun v x h ↦ AlgebraicGeometry.DescentDatum.actPullback_comp_hom (Over.mk t) d.hom he₂ v x h
+  have huniv : AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom
+        (AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom
+          (AlgebraicGeometry.DescentDatum.tripleV (Over.mk t) (f := w))
+          (AlgebraicGeometry.DescentDatum.tripleX (Over.mk t) (f := w))
+          (AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t)))
+        (AlgebraicGeometry.DescentDatum.tripleY (Over.mk t) (f := w))
+        (AlgebraicGeometry.DescentDatum.actPullback_comp_hom_comp (Over.mk t) d.hom he₂ _ _ _
+          (AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t)) (AlgebraicGeometry.DescentDatum.tripleX_comp (Over.mk t)))
+      = AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom
+        (AlgebraicGeometry.DescentDatum.tripleV (Over.mk t) (f := w))
+        (AlgebraicGeometry.DescentDatum.tripleY (Over.mk t) (f := w))
+        ((AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t)).trans
+          (AlgebraicGeometry.DescentDatum.tripleX_comp (Over.mk t))) := by
+    set vV := AlgebraicGeometry.DescentDatum.tripleV (Over.mk t) (f := w) with hvV
+    set xX := AlgebraicGeometry.DescentDatum.tripleX (Over.mk t) (f := w) with hxX
+    set yY := AlgebraicGeometry.DescentDatum.tripleY (Over.mk t) (f := w) with hyY
+    have hxc : xX ≫ w = yY ≫ w := AlgebraicGeometry.DescentDatum.tripleX_comp (Over.mk t)
+    have hω : ∀ {x' : AlgebraicGeometry.DescentDatum.tripleObj (Over.mk t) (f := w) ⟶ W}, x' ≫ w = yY ≫ w →
         (pullback.fst (yY ≫ w) f ≫ x') ≫ w = pullback.snd (yY ≫ w) f ≫ f := fun h ↦ by
       rw [Category.assoc, h, ← Category.assoc]
       exact pullback.condition (f := yY ≫ w) (g := f)
     have hωy := hω (x' := yY) rfl
     have hωx := hω hxc
-    have hτ : ∀ {v' : DescentDatum.tripleObj (Over.mk t) (f := w) ⟶ T}, v' ≫ t ≫ w = xX ≫ w →
+    have hτ : ∀ {v' : AlgebraicGeometry.DescentDatum.tripleObj (Over.mk t) (f := w) ⟶ T}, v' ≫ t ≫ w = xX ≫ w →
         (pullback.fst (yY ≫ w) f ≫ v') ≫ t ≫ w = pullback.snd (yY ≫ w) f ≫ f := fun hv ↦ by
       rw [Category.assoc, hv, ← Category.assoc]
       exact hωx
@@ -742,24 +742,24 @@ lemma actPullbackLaw_gluing [UniversalHomeomorphism f] [Etale w] [Etale t] :
     · rw [pullbackFst_comp_actPullback f w t p ε h1 h2 d hd (yY ≫ w) _ yY _
           (hτ (by rw [← Category.assoc, hact])) hωy,
         pullbackFst_comp_actPullback f w t p ε h1 h2 d hd (yY ≫ w) vV yY _
-          (hτ (DescentDatum.tripleV_comp (Over.mk t))) hωy]
+          (hτ (AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t))) hωy]
       have hinner := pullbackFst_comp_actPullback f w t p ε h1 h2 d hd (yY ≫ w) vV xX
-        (DescentDatum.tripleV_comp (Over.mk t))
-        (hτ (DescentDatum.tripleV_comp (Over.mk t))) hωx
+        (AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t))
+        (hτ (AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t))) hωx
       have hmid : shift f w t p ε h1
           (shift f w t p ε h1 (pullback.fst (yY ≫ w) f ≫ vV) (pullback.snd (yY ≫ w) f)
             (pullback.fst (yY ≫ w) f ≫ xX)
-            (hτ (DescentDatum.tripleV_comp (Over.mk t))) hωx)
+            (hτ (AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t))) hωx)
           (pullback.snd (yY ≫ w) f) (pullback.fst (yY ≫ w) f ≫ yY)
           (shift_comp f w t p ε h1 h2 _ _ _ _ _) hωy
         = shift f w t p ε h1 (pullback.fst (yY ≫ w) f ≫ vV) (pullback.snd (yY ≫ w) f)
             (pullback.fst (yY ≫ w) f ≫ yY)
-            (hτ (DescentDatum.tripleV_comp (Over.mk t))) hωy :=
+            (hτ (AlgebraicGeometry.DescentDatum.tripleV_comp (Over.mk t))) hωy :=
         shift_shift f w t p ε h1 _ _ _ _ _ _ _ _
       refine Eq.trans ?_ hmid
       exact shift_congr f w t p ε h1 hinner rfl rfl _ _ _ _
   intro Z v x y hv hw hvx
-  exact DescentDatum.actPullbackLaw_of_universal (Over.mk t) d.hom he₂ huniv v x y hv hw hvx
+  exact AlgebraicGeometry.DescentDatum.actPullbackLaw_of_universal (Over.mk t) d.hom he₂ huniv v x y hv hw hvx
 
 end Coord
 
@@ -773,13 +773,13 @@ let `t : T ⟶ W` be étale and affine, and let `p : U ⟶ X` be a morphism of s
 
 This is the third step of the second proof of Stacks Project, Tag 04DZ. -/
 theorem exists_etale_pullback_iso_of_etaleCoverComparison (f : X ⟶ Y)
-    [UniversalHomeomorphism f] {W : Scheme.{u}} (w : W ⟶ Y) [Etale w] [Surjective w]
+    [AlgebraicGeometry.UniversalHomeomorphism f] {W : Scheme.{u}} (w : W ⟶ Y) [Etale w] [Surjective w]
     [QuasiCompact w] {T : Scheme.{u}} (t : T ⟶ W) [Etale t] [IsAffineHom t]
     {U : Scheme.{u}} (p : U ⟶ X)
-    (ε : pullback (t ≫ w) f ≅ pullback (p ≫ f) w)
+    (ε : Limits.pullback (t ≫ w) f ≅ Limits.pullback (p ≫ f) w)
     (h1 : ε.hom ≫ pullback.fst (p ≫ f) w ≫ p = pullback.snd (t ≫ w) f)
     (h2 : ε.hom ≫ pullback.snd (p ≫ f) w = pullback.fst (t ≫ w) f ≫ t) :
-    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U),
+    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : Limits.pullback q f ≅ U),
       e.hom ≫ p = pullback.snd q f := by
   have hsrcEt : Etale (srcHom w t) := by
     rw [srcHom]
@@ -794,19 +794,19 @@ theorem exists_etale_pullback_iso_of_etaleCoverComparison (f : X ⟶ Y)
     (gluingFwd_comp_tgtX f w t p ε h1 h2)
   have hi1 := d_hom_comp_fst f w t p ε h1 h2 d hd2 hd1
   have hi2 := d_hom_comp_snd f w t p ε h1 h2 d hd2 hd1
-  have hcoc : DescentDatum.ActPullbackLaw (f := w) (Over.mk t) d.hom :=
+  have hcoc : AlgebraicGeometry.DescentDatum.ActPullbackLaw (f := w) (Over.mk t) d.hom :=
     actPullbackLaw_gluing f w t p ε h1 h2 d hd2 hd1
   -- the descent datum and its effectivity
-  obtain ⟨C⟩ := DescentData.nonempty_chart_of_isFamilyEffective
-    (DescentDatum.ofPullbackIso (Over.mk t) d hi1 hi2 hcoc)
-    (DescentData.isFamilyEffective_of_isEffective
-      (DescentDatum.isEffective_of_isAffineHom _ (inferInstanceAs (IsAffineHom t))))
+  obtain ⟨C⟩ := AlgebraicGeometry.DescentData.nonempty_chart_of_isFamilyEffective
+    (AlgebraicGeometry.DescentDatum.ofPullbackIso (Over.mk t) d hi1 hi2 hcoc)
+    (AlgebraicGeometry.DescentData.isFamilyEffective_of_isEffective
+      (AlgebraicGeometry.DescentDatum.isEffective_of_isAffineHom _ (inferInstanceAs (IsAffineHom t))))
   set vv := C.base.hom
   set pr : T ⟶ C.base.left := C.proj ()
   have hsq : IsPullback pr t vv w := C.isPullback ()
   have hcompat : d.hom ≫ pullback.snd w (t ≫ w) ≫ pr = pullback.fst (t ≫ w) w ≫ pr := by
     have hc := C.compat () ()
-    rwa [DescentDatum.ofPullbackIso_gluingPullbackIso_hom (Over.mk t) d hi1 hi2 hcoc] at hc
+    rwa [AlgebraicGeometry.DescentDatum.ofPullbackIso_gluingPullbackIso_hom (Over.mk t) d hi1 hi2 hcoc] at hc
   -- the descended scheme is étale over `Y`
   have hEt : Etale (pullback.snd vv w) := by
     rw [← hsq.isoPullback_inv_snd]
@@ -824,7 +824,7 @@ theorem exists_etale_pullback_iso_of_etaleCoverComparison (f : X ⟶ Y)
     intro Z τ x ω hτ hω
     have hv : τ ≫ t ≫ w = ω ≫ w := hτ.trans hω.symm
     rw [shift_eq_actPullback f w t p ε h1 h2 d hd2 τ x ω hτ hω hv]
-    have hact : DescentDatum.actPullback (Over.mk t) d.hom τ ω hv
+    have hact : AlgebraicGeometry.DescentDatum.actPullback (Over.mk t) d.hom τ ω hv
         = pullback.lift τ ω hv ≫ d.hom ≫ pullback.snd w (t ≫ w) := rfl
     rw [hact, Category.assoc, Category.assoc, hcompat, ← Category.assoc, pullback.lift_fst]
   have hText : ∀ {Z : Scheme.{u}} (τ₁ τ₂ : Z ⟶ T), τ₁ ≫ pr = τ₂ ≫ pr →
@@ -916,7 +916,7 @@ theorem exists_etale_pullback_iso_of_etaleCoverComparison (f : X ⟶ Y)
           (comp_uCoordOfPullbackIso f w t p ε _ _ _ hτc e3).symm
   have hcan' : pullback.fst B1 B1 ≫ ψ₁ ≫ A1 = pullback.snd B1 B1 ≫ ψ₁ ≫ A1 := by
     have hk : pullback.fst B1 B1 ≫ B1 = pullback.snd B1 B1 ≫ B1 := pullback.condition
-    have hA : ∀ k : pullback B1 B1 ⟶ pullback p g,
+    have hA : ∀ k : Limits.pullback B1 B1 ⟶ Limits.pullback p g,
         (k ≫ B1) ≫ p ≫ f = (k ≫ B2 ≫ pullback.fst w f) ≫ w := by
       intro k
       rw [Category.assoc, hσcond, ← Category.assoc]
@@ -946,9 +946,9 @@ theorem exists_etale_pullback_iso_of_etaleCoverComparison (f : X ⟶ Y)
     · rw [Category.assoc, Category.assoc, pullback.lift_snd, ← Category.assoc,
         ← Category.assoc, hk]
   -- the two halves of the comparison, and that they are mutually inverse
-  obtain ⟨ψ, ⟨hψb, hψfst⟩, -⟩ := existsUnique_desc_of_surjective_flat_quasiCompact g
+  obtain ⟨ψ, ⟨hψb, hψfst⟩, -⟩ := AlgebraicGeometry.existsUnique_desc_of_surjective_flat_quasiCompact g
     (pullback.snd vv f) p ψ₀ hψ₀snd hcan
-  obtain ⟨ψ', ⟨hψ'b, hψ'fst⟩, -⟩ := existsUnique_desc_of_surjective_flat_quasiCompact g
+  obtain ⟨ψ', ⟨hψ'b, hψ'fst⟩, -⟩ := AlgebraicGeometry.existsUnique_desc_of_surjective_flat_quasiCompact g
     p (pullback.snd vv f) ψ₁ hψ₁snd hcan'
   rw [← hA1def, ← hB1def] at hψfst hψ'fst
   have hr1 : ψ₀ ≫ ψ₁ ≫ A1 = A1 := by
@@ -995,10 +995,10 @@ theorem exists_etale_pullback_iso_of_etaleCoverComparison (f : X ⟶ Y)
           uCoordOfPullbackIso_congr f w t p ε hστ hxx hcc hcc2
       _ = B1 := uCoordOfPullbackIso_tCoord f w t p ε h1 B1 (B2 ≫ pullback.fst w f) hσcond hcc2
   have hid1 : ψ ≫ ψ' = 𝟙 _ := by
-    refine eq_of_pullbackFst_comp_eq g (pullback.snd vv f) ?_
+    refine AlgebraicGeometry.eq_of_pullbackFst_comp_eq g (pullback.snd vv f) ?_
     rw [← hA1def, Category.comp_id, ← Category.assoc, hψfst, Category.assoc, hψ'fst, hr1]
   have hid2 : ψ' ≫ ψ = 𝟙 U := by
-    refine eq_of_pullbackFst_comp_eq g p ?_
+    refine AlgebraicGeometry.eq_of_pullbackFst_comp_eq g p ?_
     rw [← hB1def, Category.comp_id, ← Category.assoc, hψ'fst, Category.assoc, hψfst, hr2]
   exact ⟨C.base.left, vv, hVEt, ⟨ψ, ψ', hid1, hid2⟩, hψb⟩
 

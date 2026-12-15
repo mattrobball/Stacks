@@ -49,17 +49,19 @@ be imported there; for a consumer the two spellings are interchangeable.
 * [Stacks Project, Tag 0778](https://stacks.math.columbia.edu/tag/0778)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A quasi-coherent module has the flat base change property** (Stacks 06WK, the flat base
 change half of the forward direction of clause (1)): a quasi-coherent module on the fppf site of
@@ -67,7 +69,7 @@ change half of the forward direction of clause (1)): a quasi-coherent module on 
 **Stacks 0762**. -/
 theorem hasSheafFlatBaseChangeProperty_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     HasSheafFlatBaseChangeProperty B E h S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B) M.val :=
   hasSheafFlatBaseChangeProperty_of_isIso_restrictionBaseChange B E h S hS p hp M.val
@@ -78,7 +80,7 @@ clause (1)): a quasi-coherent module on the fppf site of `𝒳`, read on the ét
 quasi-coherent and has the flat base change property of **Stacks 0762**. -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsLocallyQuasicoherentWithSheafFlatBaseChange B E h S hS p hp M.val :=
   ⟨isLocallyQuasicoherent_of_isQuasicoherentOnSite B E h S hS p hp M hM,
     hasSheafFlatBaseChangeProperty_of_isQuasicoherentOnSite B E h S hS p hp M hM⟩
@@ -116,3 +118,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

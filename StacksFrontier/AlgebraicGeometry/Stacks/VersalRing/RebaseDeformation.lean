@@ -10,9 +10,10 @@ objects and morphisms of the predeformation category of a field-valued point; pa
 that being a versal ring does not depend on the affine-open presentation (Stacks 0DQV).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -646,3 +647,4 @@ theorem deformationMorphism_ext_of_ringMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

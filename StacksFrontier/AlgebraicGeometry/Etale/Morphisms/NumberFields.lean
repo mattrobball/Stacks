@@ -41,9 +41,11 @@ rings of integers.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open NumberField
 
@@ -54,19 +56,19 @@ noncomputable section
 /-- The morphism of spectra induced by an extension of rings of integers. -/
 abbrev ringOfIntegersSpecMap (K L : Type u) [Field K] [Field L]
     [NumberField K] [NumberField L] [Algebra K L] :
-    Spec (.of (RingOfIntegers L)) ⟶ Spec (.of (RingOfIntegers K)) :=
-  Scheme.Spec.map
+    AlgebraicGeometry.Spec (.of (RingOfIntegers L)) ⟶ AlgebraicGeometry.Spec (.of (RingOfIntegers K)) :=
+  AlgebraicGeometry.Scheme.Spec.map
     (CommRingCat.ofHom (algebraMap (RingOfIntegers K) (RingOfIntegers L))).op
 
 /-- On the spectrum of a ring, stalkwise unramifiedness of a morphism induced by an algebra map
 is unramifiedness of the algebra at the corresponding prime. -/
 private theorem specMap_stalk_unramified_iff
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-    [IsLocallyNoetherian (Scheme.Spec.obj (Opposite.op (CommRingCat.of R)))]
-    [LocallyOfFiniteType (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
+    [AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of R)))]
+    [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)]
     (q : PrimeSpectrum S) :
     StalkwiseUnramifiedAt
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op) q ↔
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op) q ↔
       Algebra.IsUnramifiedAt R q.asIdeal := by
   let f : CommRingCat.of R ⟶ CommRingCat.of S := CommRingCat.ofHom (algebraMap R S)
   let p : Ideal R := q.asIdeal.under R
@@ -76,10 +78,10 @@ private theorem specMap_stalk_unramified_iff
     Localization.AtPrime.algebraOfLiesOver p Q
   let : IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime Q) := inferInstance
   trans Algebra.FormallyUnramified (Localization.AtPrime p) (Localization.AtPrime Q)
-  · let := (Scheme.Spec.map f.op).stalkMap q |>.hom.toAlgebra
+  · let := (AlgebraicGeometry.Scheme.Spec.map f.op).stalkMap q |>.hom.toAlgebra
     rw [← RingHom.formallyUnramified_algebraMap]
     exact RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff
-      (Scheme.arrowStalkMapSpecIso (R := CommRingCat.of R) (S := CommRingCat.of S) f q)
+      (AlgebraicGeometry.Scheme.arrowStalkMapSpecIso (R := CommRingCat.of R) (S := CommRingCat.of S) f q)
   exact ⟨fun _ ↦ Algebra.FormallyUnramified.comp R (Localization.AtPrime p)
       (Localization.AtPrime Q),
     fun _ ↦ Algebra.FormallyUnramified.of_restrictScalars R (Localization.AtPrime p)
@@ -92,17 +94,17 @@ private theorem stalkwiseUnramifiedAt_ringOfIntegersSpecMap_iff
     (q : PrimeSpectrum (RingOfIntegers L)) :
     letI : Module.Finite (RingOfIntegers K) (RingOfIntegers L) :=
       IsIntegralClosure.finite (RingOfIntegers K) K L (RingOfIntegers L)
-    letI : IsFinite (ringOfIntegersSpecMap K L) := (IsFinite.SpecMap_iff _).2
+    letI : AlgebraicGeometry.IsFinite (ringOfIntegersSpecMap K L) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2
       (IsIntegralClosure.finite (RingOfIntegers K) K L (RingOfIntegers L))
-    letI : LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
     StalkwiseUnramifiedAt (ringOfIntegersSpecMap K L) q ↔
       Algebra.IsUnramifiedAt (RingOfIntegers K) q.asIdeal := by
-  let : IsFinite (ringOfIntegersSpecMap K L) := (IsFinite.SpecMap_iff _).2
+  let : AlgebraicGeometry.IsFinite (ringOfIntegersSpecMap K L) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2
     (IsIntegralClosure.finite (RingOfIntegers K) K L (RingOfIntegers L))
-  let : LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
-  let : IsLocallyNoetherian
-      (Scheme.Spec.obj (Opposite.op (CommRingCat.of (RingOfIntegers K)))) :=
-    (isLocallyNoetherian_Spec (R := CommRingCat.of (RingOfIntegers K))).2 inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
+  let : AlgebraicGeometry.IsLocallyNoetherian
+      (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of (RingOfIntegers K)))) :=
+    (AlgebraicGeometry.isLocallyNoetherian_Spec (R := CommRingCat.of (RingOfIntegers K))).2 inferInstance
   exact specMap_stalk_unramified_iff (R := RingOfIntegers K) (S := RingOfIntegers L) q
 
 /-- **Stacks Project, Tag 024Z.** At a nonzero prime of the larger ring of integers,
@@ -114,9 +116,9 @@ theorem unramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable
     (q : PrimeSpectrum (RingOfIntegers L)) (hq : q.asIdeal ≠ ⊥) :
     letI : Module.Finite (RingOfIntegers K) (RingOfIntegers L) :=
       IsIntegralClosure.finite (RingOfIntegers K) K L (RingOfIntegers L)
-    letI : IsFinite (ringOfIntegersSpecMap K L) := (IsFinite.SpecMap_iff _).2
+    letI : AlgebraicGeometry.IsFinite (ringOfIntegersSpecMap K L) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2
       (IsIntegralClosure.finite (RingOfIntegers K) K L (RingOfIntegers L))
-    letI : LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
     StalkwiseUnramifiedAt (ringOfIntegersSpecMap K L) q ↔
       (letI := Localization.AtPrime.algebraOfLiesOver
           (q.asIdeal.under (RingOfIntegers K)) q.asIdeal
@@ -143,9 +145,9 @@ theorem unramifiedAt_genericPoint
     (K L : Type u) [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L] :
     letI : Module.Finite (RingOfIntegers K) (RingOfIntegers L) :=
       IsIntegralClosure.finite (RingOfIntegers K) K L (RingOfIntegers L)
-    letI : IsFinite (ringOfIntegersSpecMap K L) := (IsFinite.SpecMap_iff _).2
+    letI : AlgebraicGeometry.IsFinite (ringOfIntegersSpecMap K L) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2
       (IsIntegralClosure.finite (RingOfIntegers K) K L (RingOfIntegers L))
-    letI : LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (ringOfIntegersSpecMap K L) := inferInstance
     StalkwiseUnramifiedAt (ringOfIntegersSpecMap K L)
       (⟨⊥, inferInstance⟩ : PrimeSpectrum (RingOfIntegers L)) := by
   exact (stalkwiseUnramifiedAt_ringOfIntegersSpecMap_iff K L _).2 Algebra.isUnramifiedAt_bot
@@ -155,3 +157,4 @@ add_to_stacks 024Z "agreement_of_unramifiedness" Algebra.isUnramifiedAt_bot
 end
 
 end AlgebraicGeometry
+end Stacks

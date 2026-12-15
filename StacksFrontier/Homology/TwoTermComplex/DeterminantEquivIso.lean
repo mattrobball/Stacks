@@ -21,6 +21,7 @@ components, `TwoTermComplex.lineCongr`.
 * [Stacks Project, Tag 0FJJ](https://stacks.math.columbia.edu/tag/0FJJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -303,3 +304,4 @@ theorem detEquiv_conj {M₁ M₀ N₁ N₀ : Type*} [AddCommGroup M₁] [Module 
 end TwoTermComplex
 
 end
+end Stacks

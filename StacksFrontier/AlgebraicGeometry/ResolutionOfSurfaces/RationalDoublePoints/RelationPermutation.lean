@@ -24,13 +24,15 @@ of the three generators.
   a square if and only if the original one is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type*} [CommRing R]
 
@@ -111,3 +113,4 @@ theorem exists_permuted_caseOne_relation {x : Fin 3 → A} {a : Fin 3 → Fin 3 
 end AlgebraicGeometry
 
 end
+end Stacks

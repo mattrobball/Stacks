@@ -12,9 +12,10 @@ injectivity of each component of the comparison map from the stalk of a direct i
 stalks over the lifts of a geometric point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -88,7 +89,7 @@ private theorem finitePushforwardStalkComponent_germ_eq_iff
   · rintro ⟨W, a, ha⟩
     exact ⟨op W, a.op, ha⟩
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_geometricLift_of_mem_fiber
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
     (y : GeometricPoint Y) (x : X) (hx : f x = y.hom default) :
@@ -124,8 +125,8 @@ private theorem exists_open_base_of_geometricLifts
 private theorem combinatoriallyEquivalent_map
     {C : Type*} [Category C] {D : Type*} [Category D]
     {U : C} {E F : PreZeroHypercover U}
-    (h : E.CombinatoriallyEquivalent F) (G : C ⥤ D) :
-    (E.map G).CombinatoriallyEquivalent (F.map G) := by
+    (h : (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F)) (G : C ⥤ D) :
+    (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (E.map G) (F.map G)) := by
   constructor <;> [obtain ⟨α, hα, eα⟩ := h.1; obtain ⟨α, hα, eα⟩ := h.2] <;>
     exact ⟨α, fun i => congrArg G.obj (hα i), fun i =>
       (congrArg G.map (eα i)).trans (by rw [G.map_comp, eqToHom_map]; rfl)⟩
@@ -145,7 +146,7 @@ private theorem smallEtale_generate_covering
   obtain ⟨β, hβ, eβ⟩ := hEC.2
   let D : PreZeroHypercover.{u + 1} U :=
     { I₀ := C.I₀, X := fun j => E.X (β j), f := fun j => E.f (β j) }
-  have hDC : (D.map G).CombinatoriallyEquivalent C := by
+  have hDC : (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (D.map G) C) := by
     constructor
     · refine ⟨id, fun j => (hβ j).symm, ?_⟩
       intro j
@@ -156,7 +157,7 @@ private theorem smallEtale_generate_covering
   have hD : SmallEtale.IsCovering B S hS ⟨U, D⟩ := by
     refine ⟨?_, hC.2⟩
     change ((D.map G).map B.inclusion).presieve₀ ∈ _
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
       (combinatoriallyEquivalent_map hDC B.inclusion)]
     exact hC.1
   apply (SmallEtale.topology B S hS).superset_covering
@@ -193,7 +194,7 @@ private theorem etale_smallEtale_map
     h.symm ▸ U.property
   exact Etale.of_comp _ (B.inclusion.map V.obj.hom)
 
-open CategoryTheory.Limits Opposite in
+open _root_.CategoryTheory.Limits Opposite in
 private theorem sections_ext_of_range_subset
     (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1)))
@@ -225,7 +226,7 @@ private theorem sections_ext_of_range_subset
     simp only [Functor.map_comp, ConcreteCategory.comp_apply]
     exact congrArg (fun z => F.obj.map (pullback.fst (b i) a).op z) (h i)
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_baseChange_refinement_range_subset
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     [IsFinite (B.inclusion.map f)] (y : GeometricPoint Y.obj)
@@ -295,7 +296,7 @@ private theorem exists_baseChange_refinement_range_subset
   rw [hz]
   exact (B.inclusion.map (pullback.fst V'.obj.hom f) z).property
 
-open CategoryTheory.Limits Opposite in
+open _root_.CategoryTheory.Limits Opposite in
 private theorem finitePushforwardStalkComponent_injective
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     [IsFinite (B.inclusion.map f)] (y : GeometricPoint Y.obj)
@@ -340,3 +341,4 @@ end Bijectivity
 end AlgebraicGeometry
 
 end
+end Stacks

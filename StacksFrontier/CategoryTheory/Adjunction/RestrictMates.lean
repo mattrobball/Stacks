@@ -55,19 +55,21 @@ Nothing here carries a Stacks attribute: these are general facts about adjunctio
 source states none of them.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category
+open _root_.CategoryTheory.Category
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
 section CommIsoComp
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type u₃} [Category.{v₃} E] {C' : Type u₄} [Category.{v₄} C']
-  {D' : Type u₅} [Category.{v₅} D'] {E' : Type u₆} [Category.{v₆} E']
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] {C' : Type u₄} [CategoryTheory.Category.{v₄} C']
+  {D' : Type u₅} [CategoryTheory.Category.{v₅} D'] {E' : Type u₆} [CategoryTheory.Category.{v₆} E']
   {iC : C ⥤ C'} {iD : D ⥤ D'} {iE : E ⥤ E'}
   {LA : C ⥤ D} {LA' : C' ⥤ D'} {LB : D ⥤ E} {LB' : D' ⥤ E'}
 
@@ -76,20 +78,20 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 @[simps!]
 def commIsoComp (cA : iC ⋙ LA' ≅ LA ⋙ iD) (cB : iD ⋙ LB' ≅ LB ⋙ iE) :
     iC ⋙ LA' ⋙ LB' ≅ (LA ⋙ LB) ⋙ iE :=
-  NatIso.ofComponents (fun X ↦ LB'.mapIso (cA.app X) ≪≫ cB.app (LA.obj X)) (by
+  CategoryTheory.NatIso.ofComponents (fun X ↦ LB'.mapIso (cA.app X) ≪≫ cB.app (LA.obj X)) (by
     intro X Y f
     have hA := cA.hom.naturality f
     have hB := cB.hom.naturality (LA.map f)
     dsimp at hA hB ⊢
-    rw [assoc, ← hB, ← Functor.map_comp_assoc LB' (cA.hom.app X) (iD.map (LA.map f)), ← hA,
-      Functor.map_comp, assoc])
+    rw [assoc, ← hB, ← CategoryTheory.Functor.map_comp_assoc LB' (cA.hom.app X) (iD.map (LA.map f)), ← hA,
+      CategoryTheory.Functor.map_comp, assoc])
 
 end CommIsoComp
 
 section Conjugate
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {C' : Type u₃} [Category.{v₃} C'] {D' : Type u₄} [Category.{v₄} D']
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {C' : Type u₃} [CategoryTheory.Category.{v₃} C'] {D' : Type u₄} [CategoryTheory.Category.{v₄} D']
   {iC : C ⥤ C'} {iD : D ⥤ D'}
   {L₁' L₂' : C' ⥤ D'} {R₁' R₂' : D' ⥤ C'} {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
   (adj₁ : L₁' ⊣ R₁') (adj₂ : L₂' ⊣ R₂') (a₁ : L₁ ⊣ R₁) (a₂ : L₂ ⊣ R₂)
@@ -108,22 +110,22 @@ theorem conjugateEquiv_of_counit_comm_app
     (α : L₂' ⟶ L₁') (β : L₂ ⟶ L₁)
     (h : ∀ X : C, α.app (iC.obj X) ≫ c₁.hom.app X = c₂.hom.app X ≫ iD.map (β.app X))
     (Y : D) :
-    d₁.hom.app Y ≫ iC.map ((conjugateEquiv a₁ a₂ β).app Y) =
-      (conjugateEquiv adj₁ adj₂ α).app (iD.obj Y) ≫ d₂.hom.app Y := by
-  set γ := conjugateEquiv a₁ a₂ β with hγ
+    d₁.hom.app Y ≫ iC.map ((CategoryTheory.conjugateEquiv a₁ a₂ β).app Y) =
+      (CategoryTheory.conjugateEquiv adj₁ adj₂ α).app (iD.obj Y) ≫ d₂.hom.app Y := by
+  set γ := CategoryTheory.conjugateEquiv a₁ a₂ β with hγ
   suffices key : d₁.hom.app Y ≫ iC.map (γ.app Y) ≫ d₂.inv.app Y =
-      (conjugateEquiv adj₁ adj₂ α).app (iD.obj Y) by
-    rw [← key, assoc, assoc, Iso.inv_hom_id_app]
+      (CategoryTheory.conjugateEquiv adj₁ adj₂ α).app (iD.obj Y) by
+    rw [← key, assoc, assoc, CategoryTheory.Iso.inv_hom_id_app]
     simp
   apply (adj₂.homEquiv _ _).symm.injective
-  simp only [Adjunction.homEquiv_counit, Functor.map_comp, assoc]
-  rw [conjugateEquiv_counit adj₁ adj₂ α (iD.obj Y), ← hc₂ Y]
+  simp only [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Functor.map_comp, assoc]
+  rw [CategoryTheory.conjugateEquiv_counit adj₁ adj₂ α (iD.obj Y), ← hc₂ Y]
   have n₂ := c₂.hom.naturality (γ.app Y)
   dsimp at n₂
-  rw [reassoc_of% n₂, ← Functor.map_comp iD, hγ, conjugateEquiv_counit a₁ a₂ β Y,
-    Functor.map_comp iD, reassoc_of% (h (R₁.obj Y)).symm, hc₁ Y,
-    ← reassoc_of% (α.naturality (d₁.inv.app Y)), ← Functor.map_comp_assoc,
-    Iso.hom_inv_id_app]
+  rw [reassoc_of% n₂, ← CategoryTheory.Functor.map_comp iD, hγ, CategoryTheory.conjugateEquiv_counit a₁ a₂ β Y,
+    CategoryTheory.Functor.map_comp iD, reassoc_of% (h (R₁.obj Y)).symm, hc₁ Y,
+    ← reassoc_of% (α.naturality (d₁.inv.app Y)), ← CategoryTheory.Functor.map_comp_assoc,
+    CategoryTheory.Iso.hom_inv_id_app]
   simp
 
 /-- `CategoryTheory.conjugateEquiv_of_counit_comm_app` as an equality of natural
@@ -135,17 +137,17 @@ theorem conjugateEquiv_of_counit_comm
       L₂'.map (d₂.inv.app Y) ≫ adj₂.counit.app (iD.obj Y))
     (α : L₂' ⟶ L₁') (β : L₂ ⟶ L₁)
     (h : ∀ X : C, α.app (iC.obj X) ≫ c₁.hom.app X = c₂.hom.app X ≫ iD.map (β.app X)) :
-    d₁.hom ≫ Functor.whiskerRight (conjugateEquiv a₁ a₂ β) iC =
-      Functor.whiskerLeft iD (conjugateEquiv adj₁ adj₂ α) ≫ d₂.hom :=
-  NatTrans.ext (funext fun Y ↦
+    d₁.hom ≫ CategoryTheory.Functor.whiskerRight (CategoryTheory.conjugateEquiv a₁ a₂ β) iC =
+      CategoryTheory.Functor.whiskerLeft iD (CategoryTheory.conjugateEquiv adj₁ adj₂ α) ≫ d₂.hom :=
+  CategoryTheory.NatTrans.ext (funext fun Y ↦
     conjugateEquiv_of_counit_comm_app adj₁ adj₂ a₁ a₂ c₁ d₁ c₂ d₂ hc₁ hc₂ α β h Y)
 
 end Conjugate
 
 section Restrict
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {C' : Type u₃} [Category.{v₃} C'] {D' : Type u₄} [Category.{v₄} D']
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {C' : Type u₃} [CategoryTheory.Category.{v₃} C'] {D' : Type u₄} [CategoryTheory.Category.{v₄} D']
   {iC : C ⥤ C'} {iD : D ⥤ D'}
   {L' : C' ⥤ D'} {R' : D' ⥤ C'} {L : C ⥤ D} {R : D ⥤ C}
 
@@ -157,16 +159,16 @@ theorem counit_comm_restrictFullyFaithful (adj : L' ⊣ R') (hiC : iC.FullyFaith
     c.hom.app (R.obj Y) ≫
         iD.map ((adj.restrictFullyFaithful hiC hiD c d).counit.app Y) =
       L'.map (d.inv.app Y) ≫ adj.counit.app (iD.obj Y) := by
-  rw [Adjunction.map_restrictFullyFaithful_counit_app]
+  rw [CategoryTheory.Adjunction.map_restrictFullyFaithful_counit_app]
   simp
 
 end Restrict
 
 section Comp
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type u₃} [Category.{v₃} E] {C' : Type u₄} [Category.{v₄} C']
-  {D' : Type u₅} [Category.{v₅} D'] {E' : Type u₆} [Category.{v₆} E']
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] {C' : Type u₄} [CategoryTheory.Category.{v₄} C']
+  {D' : Type u₅} [CategoryTheory.Category.{v₅} D'] {E' : Type u₆} [CategoryTheory.Category.{v₆} E']
   {iC : C ⥤ C'} {iD : D ⥤ D'} {iE : E ⥤ E'}
   {LA : C ⥤ D} {RA : D ⥤ C} {LA' : C' ⥤ D'} {RA' : D' ⥤ C'}
   {LB : D ⥤ E} {RB : E ⥤ D} {LB' : D' ⥤ E'} {RB' : E' ⥤ D'}
@@ -189,11 +191,11 @@ theorem counit_comm_comp (adjA : LA' ⊣ RA') (adjB : LB' ⊣ RB') (aA : LA ⊣ 
         (adjA.comp adjB).counit.app (iE.obj Z) := by
   have nB := cB.hom.naturality (aA.counit.app (RB.obj Z))
   dsimp at nB
-  simp only [commIsoComp_hom_app, commIsoComp_inv_app, Adjunction.comp_counit_app,
-    Functor.comp_obj, Functor.comp_map, Functor.map_comp, assoc]
-  rw [← reassoc_of% nB, ← Functor.map_comp_assoc LB', hA (RB.obj Z), Functor.map_comp, assoc,
-    hB Z, ← Functor.map_comp_assoc LB', ← Functor.map_comp_assoc LB',
-    ← Functor.map_comp_assoc LB', ← Functor.map_comp_assoc LB']
+  simp only [commIsoComp_hom_app, commIsoComp_inv_app, CategoryTheory.Adjunction.comp_counit_app,
+    CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_comp, assoc]
+  rw [← reassoc_of% nB, ← CategoryTheory.Functor.map_comp_assoc LB', hA (RB.obj Z), CategoryTheory.Functor.map_comp, assoc,
+    hB Z, ← CategoryTheory.Functor.map_comp_assoc LB', ← CategoryTheory.Functor.map_comp_assoc LB',
+    ← CategoryTheory.Functor.map_comp_assoc LB', ← CategoryTheory.Functor.map_comp_assoc LB']
   refine congrArg (fun t ↦ LB'.map t ≫ adjB.counit.app (iE.obj Z)) ?_
   have hn := adjA.counit.naturality (dB.inv.app Z)
   dsimp at hn
@@ -203,8 +205,8 @@ end Comp
 
 section RestrictConjugate
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {C' : Type u₃} [Category.{v₃} C'] {D' : Type u₄} [Category.{v₄} D']
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {C' : Type u₃} [CategoryTheory.Category.{v₃} C'] {D' : Type u₄} [CategoryTheory.Category.{v₄} D']
   {iC : C ⥤ C'} {iD : D ⥤ D'}
   {L₁' L₂' : C' ⥤ D'} {R₁' R₂' : D' ⥤ C'} {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
   (adj₁ : L₁' ⊣ R₁') (adj₂ : L₂' ⊣ R₂')
@@ -219,9 +221,9 @@ of the right adjoints. -/
 theorem conjugateEquiv_restrictFullyFaithful_app (α : L₂' ⟶ L₁') (β : L₂ ⟶ L₁)
     (h : ∀ X : C, α.app (iC.obj X) ≫ c₁.hom.app X = c₂.hom.app X ≫ iD.map (β.app X))
     (Y : D) :
-    d₁.hom.app Y ≫ iC.map ((conjugateEquiv (adj₁.restrictFullyFaithful hiC hiD c₁ d₁)
+    d₁.hom.app Y ≫ iC.map ((CategoryTheory.conjugateEquiv (adj₁.restrictFullyFaithful hiC hiD c₁ d₁)
         (adj₂.restrictFullyFaithful hiC hiD c₂ d₂) β).app Y) =
-      (conjugateEquiv adj₁ adj₂ α).app (iD.obj Y) ≫ d₂.hom.app Y :=
+      (CategoryTheory.conjugateEquiv adj₁ adj₂ α).app (iD.obj Y) ≫ d₂.hom.app Y :=
   conjugateEquiv_of_counit_comm_app adj₁ adj₂ _ _ c₁ d₁ c₂ d₂
     (counit_comm_restrictFullyFaithful adj₁ hiC hiD c₁ d₁)
     (counit_comm_restrictFullyFaithful adj₂ hiC hiD c₂ d₂) α β h Y
@@ -231,3 +233,4 @@ end RestrictConjugate
 end CategoryTheory
 
 end
+end Stacks

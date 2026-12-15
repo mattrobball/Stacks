@@ -175,7 +175,7 @@ end Evaluation
 
 section Pullback
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- The pullback of sheaves of modules along a morphism of ringed sites
 `f : (C, O_C) ⟶ (D, O_D)`: the pullback `f^* : Mod(O_D) ⥤ Mod(O_C)` of Stacks 03D6 along the
@@ -191,8 +191,8 @@ the morphism of ringed topoi that `f` defines. -/
 noncomputable abbrev ringedSitePushforward :
     SheafOfModules.{u} (Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{u} (Tensor.ringSheaf Y.O) :=
-  RingedToposHom.pushforwardModules (X := RingedSite.ringedTopos X)
-    (Y := RingedSite.ringedTopos Y) f.ringedToposHom
+  AlgebraicGeometry.RingedToposHom.pushforwardModules (X := AlgebraicGeometry.RingedSite.ringedTopos X)
+    (Y := AlgebraicGeometry.RingedSite.ringedTopos Y) f.ringedToposHom
 
 variable (F G : SheafOfModules.{u} (Tensor.ringSheaf Y.O))
 
@@ -228,7 +228,7 @@ noncomputable def adjointPullbackInternalHomMap :
       (ringedSitePushforward f).obj
         ((internalHomSecondFunctor X.J X.O ((ringedSitePullback f).obj F)).obj
           ((ringedSitePullback f).obj G)) :=
-  (RingedToposHom.pullbackAdjPushforwardModules f.ringedToposHom).homEquiv _ _
+  (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f.ringedToposHom).homEquiv _ _
     (pullbackInternalHomMap f F G)
 
 /-- **Stacks 0GMX.** The canonical map is compatible with evaluation: tensoring it with `f^*F`

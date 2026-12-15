@@ -33,33 +33,35 @@ of its source. This agrees with the affine-neighbourhood notion of unramifiednes
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally finite type morphism to a locally Noetherian scheme is unramified at `x` if its
 map on local rings at `x` is unramified. -/
 @[stacks 024N "part (1)"]
-abbrev StalkwiseUnramifiedAt {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] (x : X) : Prop :=
+abbrev StalkwiseUnramifiedAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) : Prop :=
   let _ : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
   Algebra.FormallyUnramified (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)
 
 /-- A locally finite type morphism to a locally Noetherian scheme is unramified if it is
 unramified at every point of its source. -/
 @[stacks 024N "part (2)"]
-class StalkwiseUnramified {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] : Prop where
+class StalkwiseUnramified {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] : Prop where
   /-- The morphism is stalkwise unramified at every point of its source. -/
   unramifiedAt (x : X) : StalkwiseUnramifiedAt f x
 
 /-- Formal unramifiedness of the stalk map at `x` is membership of the corresponding prime in
 the unramified locus of the algebra of sections on affine neighbourhoods. -/
 private lemma formallyUnramified_stalkMap_iff
-    {X Y : Scheme.{u}} {f : X ⟶ Y} {x : X} (U : Y.Opens)
-    (hU : IsAffineOpen U) (V : X.Opens) (hV : IsAffineOpen V)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {x : X} (U : Y.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) (hx : x ∈ V) :
     letI := (f.appLE U V hVU).hom.toAlgebra
     (f.stalkMap x).hom.FormallyUnramified ↔
@@ -67,13 +69,13 @@ private lemma formallyUnramified_stalkMap_iff
   let := (f.appLE U V hVU).hom.toAlgebra
   let p := (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal
   let q := (hV.primeIdealOf ⟨x, hx⟩).asIdeal
-  have : q.LiesOver p := ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU
+  have : q.LiesOver p := ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU
       hx).asIdeal).symm⟩
   let := Localization.AtPrime.algebraOfLiesOver p q
   trans Algebra.FormallyUnramified (Localization.AtPrime p) (Localization.AtPrime q)
   · rw [← RingHom.formallyUnramified_algebraMap]
     exact RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff
-      (IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hx)
+      (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hx)
   · refine ⟨fun _ => Algebra.FormallyUnramified.comp Γ(Y, U) (Localization.AtPrime p)
       (Localization.AtPrime q), fun h => ?_⟩
     have : Algebra.FormallyUnramified Γ(Y, U) (Localization.AtPrime q) := h
@@ -84,8 +86,8 @@ private lemma formallyUnramified_stalkMap_iff
 definition of unramifiedness at a point agrees with the affine-neighbourhood definition. -/
 @[stacks 039J]
 lemma unramifiedAt_iff_morphisms_unramifiedAt
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     StalkwiseUnramifiedAt f x ↔ UnramifiedAt f x := by
   constructor
   · intro H
@@ -129,3 +131,4 @@ lemma unramifiedAt_iff_morphisms_unramifiedAt
       (Algebra.FormallyUnramified.comp Γ(Y, U) Γ(X, V) _)
 
 end AlgebraicGeometry
+end Stacks

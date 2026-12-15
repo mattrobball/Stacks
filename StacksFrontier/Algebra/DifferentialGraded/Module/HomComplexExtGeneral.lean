@@ -112,9 +112,10 @@ cocycle.
 * [Stacks Project, Tag 0CS5](https://stacks.math.columbia.edu/tag/0CS5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -465,3 +466,4 @@ def homComplexExtEquivOfPropertyP {L M : DifferentialGradedModule.{u, v, max v w
 end DifferentialGradedModule.General
 
 end
+end Stacks

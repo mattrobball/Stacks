@@ -82,9 +82,10 @@ the same reason `DifferentialGradedModule.restrictedRegularIdHom` takes the sing
 * [Stacks Project, Tag 0GZJ](https://stacks.math.columbia.edu/tag/0GZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGraded.Bimodule
+open _root_.CategoryTheory DifferentialGraded DifferentialGraded.Bimodule
 open scoped TensorProduct
 
 universe u
@@ -333,3 +334,4 @@ def powBaseTensorModuleSystem : ModuleSystem (powStrictAlgebraSystem f ht).toAlg
 end Koszul
 
 end
+end Stacks

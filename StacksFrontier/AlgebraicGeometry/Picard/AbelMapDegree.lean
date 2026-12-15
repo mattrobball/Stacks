@@ -24,7 +24,8 @@ functions has dimension `d` over `k`. Then
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.Divisors (divisorSheaf IsEffectiveCartierDivisor)
 
 universe u
@@ -36,7 +37,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- Let `X` be a proper integral scheme of dimension at most one over a field `k` with
 `Γ(X, 𝒪_X) = k`, of genus `g`, and `D ⊂ X` an effective Cartier divisor. Then
 `dim_k H⁰(X, 𝒪_X(D)) - dim_k H¹(X, 𝒪_X(D)) = dim_k Γ(D, 𝒪_D) + 1 - g`. -/
-theorem euler_divisorSheaf_eq [IsProper f] [IsIntegral X] (hdim : topologicalKrullDim X ≤ 1)
+theorem euler_divisorSheaf_eq [IsProper f] [AlgebraicGeometry.IsIntegral X] (hdim : topologicalKrullDim X ≤ 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
@@ -54,3 +55,4 @@ theorem euler_divisorSheaf_eq [IsProper f] [IsIntegral X] (hdim : topologicalKru
   omega
 
 end AlgebraicGeometry
+end Stacks

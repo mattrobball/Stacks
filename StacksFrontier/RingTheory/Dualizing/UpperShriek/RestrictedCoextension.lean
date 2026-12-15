@@ -72,9 +72,10 @@ for a right derived functor of the Hom-along-`φ` functor instead of for the int
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 
 universe u v
@@ -261,3 +262,4 @@ end ProjectionFormula
 end Dualizing
 
 end
+end Stacks

@@ -60,90 +60,90 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The covering of a chart by the charts cut out by its affine opens -/
 
 /-- **The étale charts cut out by the affine opens of the scheme underlying an étale chart `W`
 generate a covering sieve of `W`.**  This is the covering used by
 `AlgebraicGeometry.Space.SmallEtale.coversTop_affineCharts`, recorded at one chart. -/
-theorem SmallEtale.ofArrows_openChart_affineOpens_mem (W : SmallEtale B S hS F) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.ofArrows_openChart_affineOpens_mem (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
     Sieve.ofArrows
-        (fun O : ULift.{u + 1} ((chartScheme W).affineOpens) =>
-          openChart B S hS F W O.down.val)
-        (fun O => openChartInclusion B S hS F W O.down.val) ∈
-      SmallEtale.topology B S hS F W := by
+        (fun O : ULift.{u + 1} ((Stacks.AlgebraicGeometry.Space.chartScheme W).affineOpens) =>
+          Stacks.AlgebraicGeometry.Space.openChart B S hS F W O.down.val)
+        (fun O => Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F W O.down.val) ∈
+      Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F W := by
   set E : PreZeroHypercover.{u + 1} W :=
-    { I₀ := ULift.{u + 1} ((chartScheme W).affineOpens)
-      X := fun O => openChart B S hS F W O.down.val
-      f := fun O => openChartInclusion B S hS F W O.down.val }
-  have hcov : IsEtaleCovering
-      (⟨(SmallEtale.toSchemes B S hS F).obj W, E.map (SmallEtale.toSchemes B S hS F)⟩ :
-        Covering B.Schemes) := by
+    { I₀ := ULift.{u + 1} ((Stacks.AlgebraicGeometry.Space.chartScheme W).affineOpens)
+      X := fun O => Stacks.AlgebraicGeometry.Space.openChart B S hS F W O.down.val
+      f := fun O => Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F W O.down.val }
+  have hcov : Stacks.AlgebraicGeometry.IsEtaleCovering
+      (⟨(Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS F).obj W, E.map (Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS F)⟩ :
+        Stacks.Covering B.Schemes) := by
     refine (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
-      ((E.map (SmallEtale.toSchemes B S hS F)).map B.inclusion)).2 ⟨?_, ?_⟩
+      ((E.map (Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS F)).map B.inclusion)).2 ⟨?_, ?_⟩
     · intro x
-      have hx : x ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj
-          ((SmallEtale.toOver B S hS F).obj W)).Opens) := trivial
+      have hx : x ∈ (⊤ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+          ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj W)).Opens) := trivial
       rw [← iSup_affineOpens_eq_top] at hx
       obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
       refine ⟨ULift.up O, ?_⟩
-      have heq := toScheme_map_toOver_map_openChartInclusion B S hS F W (O : _)
-      obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (X := (BigFppfOver.toScheme B S hS).obj
-        ((SmallEtale.toOver B S hS F).obj W)) (O : _)).ge hO
+      have heq := Stacks.AlgebraicGeometry.Space.toScheme_map_toOver_map_openChartInclusion B S hS F W (O : _)
+      obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (X := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj W)) (O : _)).ge hO
       refine ⟨y, ?_⟩
-      change ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map
-        (openChartInclusion B S hS F W (O : _)))) y = x
+      change ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).map
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F W (O : _)))) y = x
       rw [heq]
       exact hy
     · intro O
-      exact etale_toScheme_toOver_map B S hS F (openChartInclusion B S hS F W O.down.val)
-  have hpre : E.presieve₀ ∈ SmallEtale.precoverage B S hS F W := by
-    rw [SmallEtale.precoverage_eq_comap, Precoverage.mem_comap_iff,
+      exact Stacks.AlgebraicGeometry.Space.etale_toScheme_toOver_map B S hS F (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F W O.down.val)
+  have hpre : E.presieve₀ ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage B S hS F W := by
+    rw [Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage_eq_comap, Precoverage.mem_comap_iff,
       ← PreZeroHypercover.presieve₀_map]
     exact B.presieve₀_mem_etalePrecoverage _ hcov
   exact Precoverage.generate_mem_toGrothendieck hpre
 
 /-- The chart cut out by an affine open of the scheme underlying an étale chart is affine. -/
-theorem isAffine_chartScheme_openChart (W : SmallEtale B S hS F)
-    (O : (chartScheme W).affineOpens) :
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS F W O.val)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (O : (Stacks.AlgebraicGeometry.Space.chartScheme W).affineOpens) :
+    IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS F W O.val)) :=
   O.property
 
-variable (hF : IsAlgebraicSpace B S hS F)
+variable (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-! ### Restriction of a spanning family of sections -/
 
 /-- Restricting a scalar multiple of a restricted section: the scalar restricts and the two
 restrictions compose. -/
-theorem chartRestrictLinear_smul_chartRestrictLinear (G : Modules.{u, u} B S hS F hF)
-    {U V W : SmallEtale B S hS F} (f : V ⟶ U) (k : W ⟶ V)
-    (a : chartRing B S hS F hF V) (x : G.val.obj (op U)) :
-    chartRestrictLinear G k (a • chartRestrictLinear G f x)
-      = chartRestrict (hF := hF) k a • chartRestrictLinear G (k ≫ f) x := by
-  rw [chartRestrictLinear_smul, chartRestrictLinear_comp]
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRestrictLinear_smul_chartRestrictLinear (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    {U V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (f : V ⟶ U) (k : W ⟶ V)
+    (a : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (x : G.val.obj (op U)) :
+    Stacks.AlgebraicGeometry.Space.chartRestrictLinear G k (a • Stacks.AlgebraicGeometry.Space.chartRestrictLinear G f x)
+      = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) k a • Stacks.AlgebraicGeometry.Space.chartRestrictLinear G (k ≫ f) x := by
+  rw [Stacks.AlgebraicGeometry.Space.chartRestrictLinear_smul, Stacks.AlgebraicGeometry.Space.chartRestrictLinear_comp]
 
 
 /-- **Where the base change comparison is surjective, restriction carries a spanning family of
 sections to a spanning family.**  Surjectivity says that the sections over the smaller chart
 are spanned by the restrictions of the sections over the larger one, and a spanning family of
 the latter therefore restricts to a spanning family. -/
-theorem span_chartRestrictLinear_eq_top_of_surjective_sectionsBaseChange
-    (G : Modules.{u, u} B S hS F hF) {U V : SmallEtale B S hS F} (m : V ⟶ U)
-    (hm : Function.Surjective (sectionsBaseChange G m))
+theorem _root_.Stacks.AlgebraicGeometry.Space.span_chartRestrictLinear_eq_top_of_surjective_sectionsBaseChange
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (m : V ⟶ U)
+    (hm : Function.Surjective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange G m))
     {ι : Type*} (g : ι → G.val.obj (op U))
-    (hg : Submodule.span (chartRing B S hS F hF U) (Set.range g) = ⊤) :
-    Submodule.span (chartRing B S hS F hF V)
-        (Set.range fun i => chartRestrictLinear G m (g i)) = ⊤ := by
-  let := chartAlgebra (hF := hF) m
-  let := chartSectionsModule G m
+    (hg : Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Set.range g) = ⊤) :
+    Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+        (Set.range fun i => Stacks.AlgebraicGeometry.Space.chartRestrictLinear G m (g i)) = ⊤ := by
+  let := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) m
+  let := Stacks.AlgebraicGeometry.Space.chartSectionsModule G m
   have hpush : ∀ x : G.val.obj (op U),
-      chartRestrictLinear G m x ∈ Submodule.span (chartRing B S hS F hF V)
-        (Set.range fun i => chartRestrictLinear G m (g i)) := by
+      Stacks.AlgebraicGeometry.Space.chartRestrictLinear G m x ∈ Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+        (Set.range fun i => Stacks.AlgebraicGeometry.Space.chartRestrictLinear G m (g i)) := by
     intro x
-    have hx : x ∈ Submodule.span (chartRing B S hS F hF U) (Set.range g) := by
+    have hx : x ∈ Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Set.range g) := by
       rw [hg]; exact Submodule.mem_top
     induction hx using Submodule.span_induction with
     | mem y hy =>
@@ -154,12 +154,12 @@ theorem span_chartRestrictLinear_eq_top_of_surjective_sectionsBaseChange
     | smul r a _ ha =>
         rw [map_smul]
         exact Submodule.smul_mem _ _ ha
-  have himg : ∀ z, sectionsBaseChange G m z ∈ Submodule.span (chartRing B S hS F hF V)
-      (Set.range fun i => chartRestrictLinear G m (g i)) := by
+  have himg : ∀ z, Stacks.AlgebraicGeometry.Space.sectionsBaseChange G m z ∈ Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+      (Set.range fun i => Stacks.AlgebraicGeometry.Space.chartRestrictLinear G m (g i)) := by
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul b x =>
-        rw [chartBaseChange_tmul]
+        rw [Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul]
         exact Submodule.smul_mem _ _ (hpush x)
     | add a b ha hb => rw [map_add]; exact Submodule.add_mem _ ha hb
   refine Submodule.eq_top_iff'.2 fun y => ?_
@@ -187,7 +187,7 @@ theorem hasFiniteGlobalGenerators_over_of_locally_span (M : SheafOfModules.{w} R
     (hgen : ∀ (V : C) (p : V ⟶ U) (y : M.val.obj (op V)), ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃D : C⦄ (k : D ⟶ V), T.arrows k → ∃ c : Fin n → R.obj.obj (op D),
         ∑ i, c i • (M.val.map (k ≫ p).op).hom (g i) = (M.val.map k.op).hom y) :
-    (M.over U).HasFiniteGlobalGenerators := by
+    (HasFiniteGlobalGenerators (M.over U)) := by
   refine hasFiniteGlobalGenerators_of_sections (M.over U)
     (fun i => mkOver (M := M) (V := U) (g i)) ?_
   intro W x
@@ -206,8 +206,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **Over an affine étale chart whose sections form a finite module, a module cartesian on
 affine charts is generated by finitely many global sections.**
@@ -216,51 +216,51 @@ The generators are a finite spanning family of the sections over the chart.  Tha
 locally is cartesianness: every chart above the given one is covered by the charts cut out by
 the affine opens of its scheme, each of which is affine, so the base change comparison from the
 given chart is bijective there and the restrictions of the chosen sections span. -/
-theorem hasFiniteGlobalGenerators_over_of_moduleFinite
-    (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
-    (C : (smallEtaleRingedSite B S hS F hF).C)
-    (hC : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C))
-    (hfin : Module.Finite (chartRing B S hS F hF C) (G.val.obj (op C))) :
-    SheafOfModules.HasFiniteGlobalGenerators (G.over C) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_over_of_moduleFinite
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (C : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
+    (hC : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C))
+    (hfin : Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF C) (G.val.obj (op C))) :
+    Stacks.SheafOfModules.HasFiniteGlobalGenerators (G.over C) := by
   obtain ⟨n, g, hg⟩ := @Module.Finite.exists_fin _ _ _ _ _ hfin
   refine Stacks.SheafOfModules.hasFiniteGlobalGenerators_over_of_locally_span G C g ?_
   intro V p y
   refine ⟨Sieve.ofArrows
-      (fun O : ULift.{u + 1} ((chartScheme V).affineOpens) => openChart B S hS F V O.down.val)
-      (fun O => openChartInclusion B S hS F V O.down.val),
-    SmallEtale.ofArrows_openChart_affineOpens_mem B S hS F V, ?_⟩
+      (fun O : ULift.{u + 1} ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineOpens) => Stacks.AlgebraicGeometry.Space.openChart B S hS F V O.down.val)
+      (fun O => Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V O.down.val),
+    Stacks.AlgebraicGeometry.Space.SmallEtale.ofArrows_openChart_affineOpens_mem B S hS F V, ?_⟩
   intro D k hk
   obtain ⟨O, h, hkh⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hk
-  have hPaff : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS F V O.down.val)) := isAffine_chartScheme_openChart B S hS F V O.down
-  have hspan : Submodule.span (chartRing B S hS F hF (openChart B S hS F V O.down.val))
-      (Set.range fun i => chartRestrictLinear G
-        (openChartInclusion B S hS F V O.down.val ≫ p) (g i)) = ⊤ :=
-    span_chartRestrictLinear_eq_top_of_surjective_sectionsBaseChange B S hS F hF G _
-      (hG C (openChart B S hS F V O.down.val) hC hPaff _).surjective g hg
-  have hmem : chartRestrictLinear G (openChartInclusion B S hS F V O.down.val) y ∈
-      Submodule.span (chartRing B S hS F hF (openChart B S hS F V O.down.val))
-        (Set.range fun i => chartRestrictLinear G
-          (openChartInclusion B S hS F V O.down.val ≫ p) (g i)) := by
+  have hPaff : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS F V O.down.val)) := Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart B S hS F V O.down
+  have hspan : Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (Stacks.AlgebraicGeometry.Space.openChart B S hS F V O.down.val))
+      (Set.range fun i => Stacks.AlgebraicGeometry.Space.chartRestrictLinear G
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V O.down.val ≫ p) (g i)) = ⊤ :=
+    Stacks.AlgebraicGeometry.Space.span_chartRestrictLinear_eq_top_of_surjective_sectionsBaseChange B S hS F hF G _
+      (hG C (Stacks.AlgebraicGeometry.Space.openChart B S hS F V O.down.val) hC hPaff _).surjective g hg
+  have hmem : Stacks.AlgebraicGeometry.Space.chartRestrictLinear G (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V O.down.val) y ∈
+      Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (Stacks.AlgebraicGeometry.Space.openChart B S hS F V O.down.val))
+        (Set.range fun i => Stacks.AlgebraicGeometry.Space.chartRestrictLinear G
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V O.down.val ≫ p) (g i)) := by
     rw [hspan]; exact Submodule.mem_top
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 hmem
-  have hcomp : h ≫ (openChartInclusion B S hS F V O.down.val ≫ p) = k ≫ p := by
+  have hcomp : h ≫ (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V O.down.val ≫ p) = k ≫ p := by
     rw [hkh]
     exact (Category.assoc _ _ _).symm
-  refine ⟨fun i => chartRestrict (hF := hF) h (c i), ?_⟩
-  have hkey : chartRestrictLinear G h
-        (∑ i, c i • chartRestrictLinear G
-          (openChartInclusion B S hS F V O.down.val ≫ p) (g i))
-      = ∑ i, chartRestrict (hF := hF) h (c i) • chartRestrictLinear G (k ≫ p) (g i) := by
+  refine ⟨fun i => Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) h (c i), ?_⟩
+  have hkey : Stacks.AlgebraicGeometry.Space.chartRestrictLinear G h
+        (∑ i, c i • Stacks.AlgebraicGeometry.Space.chartRestrictLinear G
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V O.down.val ≫ p) (g i))
+      = ∑ i, Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) h (c i) • Stacks.AlgebraicGeometry.Space.chartRestrictLinear G (k ≫ p) (g i) := by
     rw [map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    refine Eq.trans (chartRestrictLinear_smul_chartRestrictLinear B S hS F hF G _ h (c i) (g i))
-      (congrArg (fun z => chartRestrict (hF := hF) h (c i) • z) ?_)
+    refine Eq.trans (Stacks.AlgebraicGeometry.Space.chartRestrictLinear_smul_chartRestrictLinear B S hS F hF G _ h (c i) (g i))
+      (congrArg (fun z => Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) h (c i) • z) ?_)
     exact G.val.congr_map_apply (congrArg Quiver.Hom.op hcomp) (g i)
-  change ∑ i, chartRestrict (hF := hF) h (c i) • chartRestrictLinear G (k ≫ p) (g i)
-      = chartRestrictLinear G k y
-  refine Eq.trans hkey.symm (Eq.trans (congrArg (fun z => chartRestrictLinear G h z) hc) ?_)
-  exact Eq.trans (chartRestrictLinear_comp G _ h y).symm
+  change ∑ i, Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) h (c i) • Stacks.AlgebraicGeometry.Space.chartRestrictLinear G (k ≫ p) (g i)
+      = Stacks.AlgebraicGeometry.Space.chartRestrictLinear G k y
+  refine Eq.trans hkey.symm (Eq.trans (congrArg (fun z => Stacks.AlgebraicGeometry.Space.chartRestrictLinear G h z) hc) ?_)
+  exact Eq.trans (Stacks.AlgebraicGeometry.Space.chartRestrictLinear_comp G _ h y).symm
     (G.val.congr_map_apply (congrArg Quiver.Hom.op hkh.symm) y)
 
 /-! ### Finite type on the site from finiteness of the sections over the affine charts -/
@@ -269,19 +269,19 @@ theorem hasFiniteGlobalGenerators_over_of_moduleFinite
 finite module is of finite type on the small étale site.**  The covering of each chart asked
 for by `SheafOfModules.IsFiniteTypeOnSite` is the family of charts cut out by the affine opens
 of the chart's scheme. -/
-theorem isFiniteTypeOnSite_of_forall_affine_moduleFinite
-    (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
-    (hfin : ∀ C : (smallEtaleRingedSite B S hS F hF).C,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C) →
-        Module.Finite (chartRing B S hS F hF C) (G.val.obj (op C))) :
-    SheafOfModules.IsFiniteTypeOnSite G := by
-  refine ⟨fun U => ⟨ULift.{u + 1} ((chartScheme U).affineOpens),
-    fun O => openChart B S hS F U O.down.val,
-    fun O => openChartInclusion B S hS F U O.down.val,
-    SmallEtale.ofArrows_openChart_affineOpens_mem B S hS F U, fun O => ?_⟩⟩
-  exact hasFiniteGlobalGenerators_over_of_moduleFinite B S hS F hF G hG _
-    (isAffine_chartScheme_openChart B S hS F U O.down)
-    (hfin _ (isAffine_chartScheme_openChart B S hS F U O.down))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_of_forall_affine_moduleFinite
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hfin : ∀ C : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) →
+        Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF C) (G.val.obj (op C))) :
+    Stacks.SheafOfModules.IsFiniteTypeOnSite G := by
+  refine ⟨fun U => ⟨ULift.{u + 1} ((Stacks.AlgebraicGeometry.Space.chartScheme U).affineOpens),
+    fun O => Stacks.AlgebraicGeometry.Space.openChart B S hS F U O.down.val,
+    fun O => Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F U O.down.val,
+    Stacks.AlgebraicGeometry.Space.SmallEtale.ofArrows_openChart_affineOpens_mem B S hS F U, fun O => ?_⟩⟩
+  exact Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_over_of_moduleFinite B S hS F hF G hG _
+    (Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart B S hS F U O.down)
+    (hfin _ (Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart B S hS F U O.down))
 
 /-- **For a module cartesian on affine charts, finite type on the small étale site is
 finiteness of the sections over every affine étale chart.**
@@ -290,15 +290,15 @@ The forward implication is
 `Space.module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite`, which is
 where the faithfully flat descent happens; the converse is
 `isFiniteTypeOnSite_of_forall_affine_moduleFinite`. -/
-theorem isFiniteTypeOnSite_iff_forall_affine_moduleFinite
-    (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G) :
-    SheafOfModules.IsFiniteTypeOnSite G ↔
-      ∀ C : (smallEtaleRingedSite B S hS F hF).C,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C) →
-          Module.Finite (chartRing B S hS F hF C) (G.val.obj (op C)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_iff_forall_affine_moduleFinite
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G) :
+    Stacks.SheafOfModules.IsFiniteTypeOnSite G ↔
+      ∀ C : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C,
+        IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) →
+          Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF C) (G.val.obj (op C)) :=
   ⟨fun hft C hC =>
-      module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite G hG hft C hC,
-    isFiniteTypeOnSite_of_forall_affine_moduleFinite B S hS F hF G hG⟩
+      Stacks.AlgebraicGeometry.Space.module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite G hG hft C hC,
+    Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_of_forall_affine_moduleFinite B S hS F hF G hG⟩
 
 end AlgebraicGeometry.Space
 

@@ -52,17 +52,19 @@ not unfold, so the very same instances do not apply there.
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The presheaf `U ↦ 𝒪(U)[1/f|_U]` of sectionwise localizations, re-typed over the spelling
 `X.O.obj ⋙ forget₂ CommRingCat RingCat` of the presheaf of rings. -/
@@ -80,3 +82,4 @@ def awayModuleSheafificationIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -62,22 +62,22 @@ theorem nsmul_id_etaleModules_zmod (m : ℕ) {X : Scheme.{u}} (G : EtaleModules.
 
 section Endomorphism
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
   [Finite k] (f : U.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  [IsCurve k f] [Smooth f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m]
   (g : U ⟶ U) [IsFinite (B.inclusion.map g)] [Etale (B.inclusion.map g)] (hgf : g.hom ≫ f = f)
-  (hg : finiteEtale g.hom) (y : GeometricPoint U.obj)
-  [Fintype ((finiteEtaleFiberFunctor (y.map g.hom)).obj (finiteEtaleOverSource hg))]
-  (hY : ∀ z : (finiteEtaleFiberFunctor (y.map g.hom)).obj (finiteEtaleOverSource hg),
-    IsOpen (MulAction.stabilizer (EtaleFundamentalGroup U.obj (y.map g.hom)) z :
-      Set (EtaleFundamentalGroup U.obj (y.map g.hom))))
+  (hg : AlgebraicGeometry.finiteEtale g.hom) (y : AlgebraicGeometry.GeometricPoint U.obj)
+  [Fintype ((AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)).obj (AlgebraicGeometry.finiteEtaleOverSource hg))]
+  (hY : ∀ z : (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)).obj (AlgebraicGeometry.finiteEtaleOverSource hg),
+    IsOpen (MulAction.stabilizer (AlgebraicGeometry.EtaleFundamentalGroup U.obj (y.map g.hom)) z :
+      Set (AlgebraicGeometry.EtaleFundamentalGroup U.obj (y.map g.hom))))
 
 /-- The compactification `j_V : U ⟶ V̄` of `U` over `k` given by a smooth projective
 compactification `V̄` of a finite étale endomorphism `g` of `U` over `k`. -/
 def coverCompactificationOfEndomorphism {pUb : j.space ⟶ Spec (.of k)}
-    (C : CoverCompactification k pUb j.immersion g.hom) (hC : C.j ≫ C.q = f) :
-    CompactificationOf (Over.mk f) :=
+    (C : AlgebraicGeometry.CoverCompactification k pUb j.immersion g.hom) (hC : C.j ≫ C.q = f) :
+    AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   ⟨StructuredArrow.mk (Y := Over.mk C.q) (Over.homMk C.j hC), ⟨C.isOpenImmersion, C.isProper⟩⟩
 
 include hgf in
@@ -99,10 +99,10 @@ theorem finite_and_natCard_permModule_eq_of_finiteEtale_endomorphism (i : ℤ) :
   obtain ⟨i₁⟩ := nonempty_lisseEtaleSheaf_permModule_iso B g y m hg hY
   obtain ⟨i₂⟩ := nonempty_lisseEtaleSheaf_trivialContinuousModule_iso B U y m
   obtain ⟨i₃⟩ := nonempty_lisseEtaleSheaf_trivialContinuousModule_iso B U (y.map g.hom) m
-  obtain ⟨C⟩ := nonempty_coverCompactification k f j.toBase j.immersion
-    (CompactificationOf.immersion_toBase j) g.hom
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k f j.toBase j.immersion
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase j) g.hom
   have hC : C.j ≫ C.q = f := by
-    rw [C.j_comp_q f (CompactificationOf.immersion_toBase j), hgf]
+    rw [C.j_comp_q f (AlgebraicGeometry.CompactificationOf.immersion_toBase j), hgf]
   let jV := coverCompactificationOfEndomorphism B U f j g C hC
   have : IsIntegralHom (show jV.space ⟶ j.space from C.fb) :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType C.fb).1 C.isFinite).1
@@ -120,7 +120,7 @@ theorem finite_and_natCard_permModule_eq_of_finiteEtale_endomorphism (i : ℤ) :
   have : QuasiSeparatedSpace U.obj := quasiSeparatedSpace_of_quasiSeparated f
   have hfin : Finite (H.obj (etaleModuleConstantSheaf Λ M U.obj)) :=
     finite_compactSupportSheafCohomology_of_isConstructible B U f j kbar
-      (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le m _
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le m _
       (isConstructibleEtaleModule_constantSheaf_of_finite B U Λ M
         (Module.Finite.equiv (ULift.moduleEquiv (R := Λ)).symm)) i
   refine ⟨Finite.of_equiv _ (e ≪≫ H.mapIso i₃).toLinearEquiv.toEquiv.symm, ?_⟩
@@ -132,25 +132,25 @@ end Endomorphism
 
 section Torsor
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
   [Finite k] (f : U.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  [IsCurve k f] [Smooth f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m]
   (g : U ⟶ U) [IsFinite (B.inclusion.map g)] [Etale (B.inclusion.map g)] (hgf : g.hom ≫ f = f)
-  (hg : finiteEtale g.hom) {K : Type u} [AddCommGroup K] [Fintype K]
-  (hK : IsUnit (Fintype.card K : ZMod m)) (T : TorsorCover U.obj K)
-  (ε : T.cover ≅ finiteEtaleOverSource hg)
+  (hg : AlgebraicGeometry.finiteEtale g.hom) {K : Type u} [AddCommGroup K] [Fintype K]
+  (hK : IsUnit (Fintype.card K : ZMod m)) (T : AlgebraicGeometry.TorsorCover U.obj K)
+  (ε : T.cover ≅ AlgebraicGeometry.finiteEtaleOverSource hg)
 
 include hgf hK hg ε in
 /-- **`Hⁱ_c(U_k̄, ℱ_M) = 0` for a module `M` on which `π₁` acts through the character of a torsor
 cover with an action of `K` without invariants**, when the torsor cover is a finite étale
 endomorphism of the smooth curve `U` over the finite field `k` (`M` free over `ℤ/m`, `#K`
 invertible in `ℤ/m`). -/
-theorem subsingleton_compactSupportSheafCohomology_of_torsor_character (x : GeometricPoint U.obj)
-    (p₀ : (finiteEtaleFiberFunctor x).obj T.cover)
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.obj x))
+theorem subsingleton_compactSupportSheafCohomology_of_torsor_character (x : AlgebraicGeometry.GeometricPoint U.obj)
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T.cover)
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (AlgebraicGeometry.EtaleFundamentalGroup U.obj x))
     (ρ : Multiplicative K →* Module.End (ZMod m) M.obj.obj.obj.V)
-    (hM : ∀ (σ : EtaleFundamentalGroup U.obj x) (v : M.obj.obj.obj.V),
+    (hM : ∀ (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x) (v : M.obj.obj.obj.V),
       (M.obj.obj.obj.ρ σ).asHom.hom v = ρ (T.character x p₀ σ) v)
     (hfix : ∀ v, ∑ a : K, ρ (Multiplicative.ofAdd a) v = 0)
     {ι : Type (u + 1)} [Finite ι]
@@ -158,31 +158,31 @@ theorem subsingleton_compactSupportSheafCohomology_of_torsor_character (x : Geom
     Subsingleton ((compactSupportSheafCohomology (ZMod m) f j kbar i).obj
       ((lisseEtaleSheaf B U x (ZMod m)).obj M)) := by
   let Λ := ZMod m
-  obtain ⟨y, hy⟩ : ∃ y : GeometricPoint U.obj, y.map g.hom = x := by
-    let p' := (finiteEtaleFiberFunctor x).map ε.hom p₀
+  obtain ⟨y, hy⟩ : ∃ y : AlgebraicGeometry.GeometricPoint U.obj, y.map g.hom = x := by
+    let p' := (AlgebraicGeometry.finiteEtaleFiberFunctor x).map ε.hom p₀
     refine ⟨⟨x.residueField, p'.val⟩, ?_⟩
     cases x
-    simp only [GeometricPoint.map]
+    simp only [AlgebraicGeometry.GeometricPoint.map]
     congr 1
     exact p'.property
   subst hy
-  let F := finiteEtaleFiberFunctor (y.map g.hom)
-  let Y := F.obj (finiteEtaleOverSource hg)
-  have : Finite Y := finite_finiteEtaleFiber _ _
+  let F := AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)
+  let Y := F.obj (AlgebraicGeometry.finiteEtaleOverSource hg)
+  have : Finite Y := AlgebraicGeometry.finite_finiteEtaleFiber _ _
   let : Fintype Y := Fintype.ofFinite _
-  have : Nonempty Y := ⟨finiteEtaleOverSourcePoint hg y⟩
-  have hY : ∀ z : Y, IsOpen (MulAction.stabilizer (EtaleFundamentalGroup U.obj (y.map g.hom)) z :
-      Set (EtaleFundamentalGroup U.obj (y.map g.hom))) :=
-    fun z => EtaleFundamentalGroup.isOpen_coe_of_isOpenSubgroup ⟨_, z, rfl⟩
-  have hnat : ∀ {W W' : FiniteEtaleOver U.obj} (φ : W ⟶ W')
-      (σ : EtaleFundamentalGroup U.obj (y.map g.hom)) (z : F.obj W),
+  have : Nonempty Y := ⟨AlgebraicGeometry.finiteEtaleOverSourcePoint hg y⟩
+  have hY : ∀ z : Y, IsOpen (MulAction.stabilizer (AlgebraicGeometry.EtaleFundamentalGroup U.obj (y.map g.hom)) z :
+      Set (AlgebraicGeometry.EtaleFundamentalGroup U.obj (y.map g.hom))) :=
+    fun z => AlgebraicGeometry.EtaleFundamentalGroup.isOpen_coe_of_isOpenSubgroup ⟨_, z, rfl⟩
+  have hnat : ∀ {W W' : AlgebraicGeometry.FiniteEtaleOver U.obj} (φ : W ⟶ W')
+      (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj (y.map g.hom)) (z : F.obj W),
       F.map φ (σ • z) = σ • F.map φ z :=
     fun φ σ z => (ConcreteCategory.congr_hom (σ.asIso.hom.naturality φ) z).symm
   have hεε : ∀ z : Y, F.map ε.hom (F.map ε.inv z) = z := (F.mapIso ε).inv_hom_id_apply
   have hεε' : ∀ z : F.obj T.cover, F.map ε.inv (F.map ε.hom z) = z :=
     (F.mapIso ε).hom_inv_id_apply
   let τ' : K → Y → Y := fun a z => F.map ε.hom (F.map (T.τ a) (F.map ε.inv z))
-  have hτ : ∀ (a : K) (σ : EtaleFundamentalGroup U.obj (y.map g.hom)) (z : Y),
+  have hτ : ∀ (a : K) (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj (y.map g.hom)) (z : Y),
       τ' a (σ • z) = σ • τ' a z := fun a σ z => by
     simp only [τ', hnat]
   have htr : ∀ z z' : Y, ∃! a : K, τ' a z = z' := fun z z' => by
@@ -195,17 +195,17 @@ theorem subsingleton_compactSupportSheafCohomology_of_torsor_character (x : Geom
   have hτadd : ∀ (a b : K) (z : Y), τ' (a + b) z = τ' a (τ' b z) := fun a b z => by
     simp only [τ', hεε', add_comm a b, T.τ_add, Functor.map_comp_apply]
   let κ := T.character (y.map g.hom) p₀
-  have hκ : ∀ (σ : EtaleFundamentalGroup U.obj (y.map g.hom)) (z : Y),
+  have hκ : ∀ (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj (y.map g.hom)) (z : Y),
       σ • z = τ' (Multiplicative.toAdd (κ σ)) z := fun σ z => by
     change σ • z = F.map ε.hom (F.map (T.τ _) (F.map ε.inv z))
     rw [← T.smul_eq_character (y.map g.hom) p₀ σ (F.map ε.inv z), hnat, hεε]
   let TF := lisseEtaleSheaf B U (y.map g.hom) Λ ⋙ compactSupportSheafCohomology Λ f j kbar i
   have : (lisseEtaleSheaf B U (y.map g.hom) Λ).Additive := by
-    have : (finiteTypeLocallyConstantModuleSheafEquivalence B U (y.map g.hom) Λ).inverse.Additive :=
+    have : (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B U (y.map g.hom) Λ).inverse.Additive :=
       Equivalence.additive_functor'
-        (finiteTypeLocallyConstantModuleSheafEquivalence B U (y.map g.hom) Λ).symm
+        (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B U (y.map g.hom) Λ).symm
     have := Equivalence.additive_functor'
-      (SmallEtale.sheafEquiv B U.obj U.property (ModuleCat.{u + 1} Λ))
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B U.obj U.property (ModuleCat.{u + 1} Λ))
     dsimp only [lisseEtaleSheaf, lisseSheaf]
     infer_instance
   have : (compactSupportSheafCohomology Λ f j kbar i).Additive := by
@@ -217,7 +217,7 @@ theorem subsingleton_compactSupportSheafCohomology_of_torsor_character (x : Geom
     m g hgf hg y hY i
   have : Finite (TF.obj (permModule m PUnit.{u + 2} hY)) := hfin
   exact subsingleton_obj_of_torsor_character m hY hK τ' hτ htr hτadd
-    (finiteEtaleOverSourcePoint hg y) M ρ κ hκ hM bM hfix TF hcard
+    (AlgebraicGeometry.finiteEtaleOverSourcePoint hg y) M ρ κ hκ hM bM hfix TF hcard
 
 end Torsor
 
@@ -227,7 +227,7 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.ArtinSchreier
 
-open Polynomial Stacks.EtaleCohomology
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial Stacks.EtaleCohomology
 
 variable (k : Type u) [Field k] [Fintype k]
 
@@ -316,33 +316,33 @@ theorem affineLineASHom_comp_structureMap :
   rw [← IsScalarTower.algebraMap_apply, AlgEquiv.commutes]
 
 /-- The endomorphism `x ↦ x^q - x` of the affine line is finite étale. -/
-theorem finiteEtale_affineLineASHom : finiteEtale (affineLineASHom k) :=
+theorem finiteEtale_affineLineASHom : AlgebraicGeometry.finiteEtale (affineLineASHom k) :=
   ⟨inferInstanceAs (IsFinite (_ ≫ _)), inferInstanceAs (Etale (_ ≫ _))⟩
 
 /-- The Artin–Schreier cover is isomorphic, over the affine line, to the endomorphism
 `x ↦ x^q - x` of the affine line. -/
 def coverIsoAffineLineASHom :
-    cover k k[X] Polynomial.X ≅ finiteEtaleOverSource (finiteEtale_affineLineASHom k) :=
+    cover k k[X] Polynomial.X ≅ AlgebraicGeometry.finiteEtaleOverSource (finiteEtale_affineLineASHom k) :=
   MorphismProperty.Over.isoMk (affineLineSpecIso k).symm (by
     change (affineLineSpecIso k).inv ≫ (affineLineSpecIso k).hom ≫ coverHom k k[X] Polynomial.X =
       coverHom k k[X] Polynomial.X
     rw [Iso.inv_hom_id_assoc])
 
 
-variable (B : BigEtaleSite.{u}) (hX : schemeSizeBelow B.cutoff (Spec (.of k[X])))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of k[X])))
   [ConnectedSpace (Spec (.of k[X]))] {O : Type} [CommRing O] [IsDomain O] (ψ : AddChar k O)
   {ℓ : ℕ} [Fact ℓ.Prime] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Module.Basis (Fin d) ℤ_[ℓ] O)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B (specObject k[X] B hX).obj
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B (specObject k[X] B hX).obj
     (specObject k[X] B hX).property) (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian (Spec (.of k[X]))]
+  [AlgebraicGeometry.IsNoetherian (Spec (.of k[X]))]
 
 /-- **`Hⁱ_c(𝔸¹_k̄, L_ψ) = 0`** for a nontrivial additive character `ψ` of `k`, at every finite
 level: the levels of the Artin–Schreier sheaf `L_ψ(x)` on the affine line have no compactly
@@ -350,9 +350,9 @@ supported cohomology over `k̄`, through any compactification ([Laumon, 1.2.2.1]
 different from the characteristic of `k`. -/
 @[sga "4½ Sommes_trig 2.9" "special case"]
 theorem subsingleton_compactSupportSheafCohomology_artinSchreierSheaf_etaleLevel (hψ : ψ ≠ 1)
-    (hℓ : ℓ ≠ ringChar k) (x : GeometricPoint (Spec (.of k[X])))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k k[X] Polynomial.X))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (kbar : Type u) [Field kbar]
+    (hℓ : ℓ ≠ ringChar k) (x : AlgebraicGeometry.GeometricPoint (Spec (.of k[X])))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k k[X] Polynomial.X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (kbar : Type u) [Field kbar]
     [Algebra k kbar] [IsAlgClosed kbar] (n : ℕ) (i : ℤ) :
     Subsingleton ((compactSupportSheafCohomology (ZMod (ℓ ^ (n + 1))) (affineLineStructureMap k) j
       kbar i).obj (LAdicSheaf.etaleLevel B (specObject k[X] B hX) ℓ
@@ -360,10 +360,10 @@ theorem subsingleton_compactSupportSheafCohomology_artinSchreierSheaf_etaleLevel
   let pU := affineLineStructureMap k
   let U := specObject k[X] B hX
   let Λ := ZMod (ℓ ^ (n + 1))
-  have : IsCurve k pU := isCurve_specPolynomial k
-  have : LocallyOfFiniteType pU := locallyOfFiniteType_specPolynomial k
+  have : AlgebraicGeometry.IsCurve k pU := AlgebraicGeometry.isCurve_specPolynomial k
+  have : LocallyOfFiniteType pU := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : Algebra.Smooth k k[X] := {}
-  have : Smooth pU := smooth_Spec_map_algebraMap k k[X]
+  have : Smooth pU := AlgebraicGeometry.smooth_Spec_map_algebraMap k k[X]
   have : NeZero (ℓ ^ (n + 1)) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
   let g : U ⟶ U := ObjectProperty.homMk (affineLineASHom k)
   have : IsFinite (B.inclusion.map g) := inferInstanceAs (IsFinite (affineLineASHom k))
@@ -378,7 +378,7 @@ theorem subsingleton_compactSupportSheafCohomology_artinSchreierSheaf_etaleLevel
   rw [show LAdicSheaf.etaleLevel B U ℓ
       (artinSchreierSheaf k k[X] Polynomial.X ψ B hX b x p₀).toLAdicSheaf n
       = (lisseEtaleSheaf B U x Λ).obj (levelModule ρ hρ (n + 1)) from
-    (congrArg (SmallEtale.sheafEquiv B U.obj U.property (ModuleCat.{u + 1} Λ)).functor.obj
+    (congrArg (AlgebraicGeometry.SmallEtale.sheafEquiv B U.obj U.property (ModuleCat.{u + 1} Λ)).functor.obj
       (lisseSheaf_obj_levelModule B U x ρ hρ (n + 1))).symm]
   let L : ULift.{u + 1} (Fin d → Λ) ≃ₗ[Λ] (Fin d → Λ) := ULift.moduleEquiv
   let R : Multiplicative k →* GL (Fin d) ℤ_[ℓ] :=
@@ -402,7 +402,7 @@ theorem subsingleton_compactSupportSheafCohomology_artinSchreierSheaf_etaleLevel
         ext v : 1
         apply ULift.ext
         simp [hAmul, L, mul_apply_eq_comp] }
-  have hM : ∀ (σ : EtaleFundamentalGroup U.obj x) (v : ULift.{u + 1} (Fin d → Λ)),
+  have hM : ∀ (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x) (v : ULift.{u + 1} (Fin d → Λ)),
       ((levelModule ρ hρ (n + 1)).obj.obj.obj.ρ σ).asHom.hom v =
         ρK ((torsorCover k k[X] Polynomial.X).character x p₀ σ) v := fun σ v => rfl
   have hsum : ∑ a : k, A (Multiplicative.ofAdd a) = 0 := by

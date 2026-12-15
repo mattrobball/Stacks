@@ -84,12 +84,12 @@ is the converse of `isDerivedCompleteAt_map_of_smul_id`: that lemma identifies `
 with `1 - a·shift` on `G L` through the comparison of the countable products, so `T(G L, a) = 0`
 makes `G (1 - a'·shift)` invertible, and a conservative `G` returns the invertibility of
 `1 - a'·shift` itself. -/
-theorem isDerivedCompleteAt_of_map_of_smul_id (G : D' ⥤ D) [G.Additive]
+theorem _root_.Stacks.isDerivedCompleteAt_of_map_of_smul_id (G : D' ⥤ D) [G.Additive]
     [PreservesLimitsOfShape (Discrete ℕ) G] [G.ReflectsIsomorphisms] {L : D'} {a' : A'} {a : A}
-    (hsmul : G.map (a' • 𝟙 L) = a • 𝟙 (G.obj L)) (h : IsDerivedCompleteAt (G.obj L) a) :
-    IsDerivedCompleteAt L a' :=
-  have := AlgebraicGeometry.RingedSite.isIso_map_oneSubSmulShift_of_isDerivedCompleteAt G hsmul h
-  isDerivedCompleteAt_iff_isIso.2 (isIso_of_reflects_iso (oneSubSmulShift L a') G)
+    (hsmul : G.map (a' • 𝟙 L) = a • 𝟙 (G.obj L)) (h : Stacks.IsDerivedCompleteAt (G.obj L) a) :
+    Stacks.IsDerivedCompleteAt L a' :=
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_map_oneSubSmulShift_of_isDerivedCompleteAt G hsmul h
+  Stacks.isDerivedCompleteAt_iff_isIso.2 (isIso_of_reflects_iso (Stacks.oneSubSmulShift L a') G)
 
 end Transfer
 
@@ -121,10 +121,10 @@ theorem isDerivedCompleteAtSection_image (α : O ⟶ O')
     (E : DerivedCategory
       (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O').O))))
     (U : C) (f : ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O)).obj.obj (op U))
-    (hf : RingedSite.IsDerivedCompleteAtSection (ringedSite J O)
+    (hf : AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection (ringedSite J O)
       ((_root_.SheafOfModules.restrictScalars.{u}
         (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory.obj E) U f) :
-    RingedSite.IsDerivedCompleteAtSection (ringedSite J O') E U
+    AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection (ringedSite J O') E U
       ((ringSheafHom (O := O) (O' := O') α).hom.app (op U) f) := by
   let R := ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O)).over U
   let A := _root_.SheafOfModules.{u} R
@@ -139,9 +139,9 @@ theorem isDerivedCompleteAtSection_image (α : O ⟶ O')
     change IsMulCommutative (O'.obj.obj (op W.unop.left))
     infer_instance
   have hProd : HasProductsOfShape ℕ (DerivedCategory A) :=
-    RingedSite.hasProductsOfShape_nat_derivedCategory_over.{u, u, u} (ringedSite J O) U
+    AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over.{u, u, u} (ringedSite J O) U
   have hProd' : HasProductsOfShape ℕ (DerivedCategory A') :=
-    RingedSite.hasProductsOfShape_nat_derivedCategory_over.{u, u, u} (ringedSite J O') U
+    AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over.{u, u, u} (ringedSite J O') U
   have hLim : PreservesFiniteLimits
       (_root_.SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O)) U) :=
@@ -165,7 +165,7 @@ theorem isDerivedCompleteAtSection_image (α : O ⟶ O')
   have hreflAU : AU.ReflectsIsomorphisms :=
     AlgebraicGeometry.QcohOverAlgebra.reflectsIsomorphisms_restrictScalars φ
   have hrefl : AU.mapDerivedCategory.ReflectsIsomorphisms :=
-    Functor.reflectsIsomorphisms_mapDerivedCategory AU
+    CategoryTheory.Functor.reflectsIsomorphisms_mapDerivedCategory AU
   have hsmul := mapDerivedCategory_map_smul_id AU
     (show CatCenter (_root_.SheafOfModules.{u} R') from
       Stacks.SheafOfModules.terminalSectionToEnd R' (Over.mk (𝟙 U)) Over.mkIdTerminal
@@ -179,10 +179,10 @@ theorem isDerivedCompleteAtSection_image (α : O ⟶ O')
           (Stacks.SheafOfModules.terminalSectionToEnd R (Over.mk (𝟙 U)) Over.mkIdTerminal
             f).asHom.app (AU.obj (Z.X n)) ≫ 𝟙 (AU.obj (Z.X n))
       refine (congrArg (fun g => AU.map g) (Category.comp_id _)).trans ?_
-      exact (RingedSite.restrictScalars_map_terminalSectionToEnd φ
+      exact (AlgebraicGeometry.RingedSite.restrictScalars_map_terminalSectionToEnd φ
         (Over.mk (𝟙 U)) Over.mkIdTerminal f (Z.X n)).trans (Category.comp_id _).symm)
   exact isDerivedCompleteAt_of_map_of_smul_id AU.mapDerivedCategory (hsmul _)
-    ((RingedSite.isDerivedCompleteAt_iff_of_iso
+    ((AlgebraicGeometry.RingedSite.isDerivedCompleteAt_iff_of_iso
       (((mapDerivedCategoryCompIso
           (_root_.SheafOfModules.overFunctor.{u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O').O)) U)
@@ -207,19 +207,19 @@ theorem isDerivedComplete_of_restrictScalars (α : O ⟶ O')
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))))
     (E : DerivedCategory
       (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O').O))))
-    (h : RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I
+    (h : AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I
       ((_root_.SheafOfModules.restrictScalars.{u}
         (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory.obj E)) :
-    RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-      (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) E := by
-  rw [RingedSite.isDerivedComplete_iff_forall_isDerivedCompleteAtSection] at h ⊢
-  have hle : RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I ≤
-      RingedSite.derivedCompleteIdealSheaf (ringedSite J O') E :=
-    RingedSite.extendIdeal_le (ringSheafHom (O := O) (O' := O') α) I _ fun V g hg ↦
-      (RingedSite.mem_derivedCompleteIdealSheaf_iff (ringedSite J O') E V.unop _).2
+    AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+      (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) E := by
+  rw [AlgebraicGeometry.RingedSite.isDerivedComplete_iff_forall_isDerivedCompleteAtSection] at h ⊢
+  have hle : AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I ≤
+      AlgebraicGeometry.RingedSite.derivedCompleteIdealSheaf (ringedSite J O') E :=
+    AlgebraicGeometry.RingedSite.extendIdeal_le (ringSheafHom (O := O) (O' := O') α) I _ fun V g hg ↦
+      (AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealSheaf_iff (ringedSite J O') E V.unop _).2
         (isDerivedCompleteAtSection_image α E V.unop g (h V.unop g hg))
   intro U g hg
-  exact (RingedSite.mem_derivedCompleteIdealSheaf_iff (ringedSite J O') E U g).1
+  exact (AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealSheaf_iff (ringedSite J O') E U g).1
     (PresheafOfModules.Submodule.le_iff.mp
       (_root_.SheafOfModules.Submodule.le_iff.mp hle) (op U) hg)
 
@@ -234,11 +234,11 @@ theorem isDerivedComplete_restrictScalars_iff (α : O ⟶ O')
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))))
     (E : DerivedCategory
       (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O').O)))) :
-    RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I
+    AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I
         ((_root_.SheafOfModules.restrictScalars.{u}
           (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory.obj E) ↔
-      RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-        (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) E :=
+      AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+        (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) E :=
   ⟨isDerivedComplete_of_restrictScalars α I E,
     isDerivedComplete_restrictScalars_of_extendIdeal α I E⟩
 

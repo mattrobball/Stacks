@@ -48,7 +48,7 @@ universe u
 namespace Stacks.Chow
 
 variable {k : Type u} [Field k] {X : Over (Spec (.of k))} [SmoothOfRelativeDimension 1 X.hom]
-  [IsProper X.hom] [GeometricallyIrreducible X.hom] {H : ℕ → Over (Spec (.of k))}
+  [IsProper X.hom] [AlgebraicGeometry.GeometricallyIrreducible X.hom] {H : ℕ → Over (Spec (.of k))}
   (hH : ∀ d, RepresentsHilbertFunctorOfRank X (H d) d)
 
 /-- **The curve case of Stacks 0FH9, given the factorization through a scheme of dimension
@@ -67,19 +67,19 @@ theorem isOfFinAddOrder_smashPointDifference_of_pullbackPicardClass_symmetricPow
       (fundamentalChowClass (fieldChowSituation k) X.hom (0 + 1)) =
         pointDifference k X.hom x x' hx hx')
     (n : ℕ) (i₀ : Fin n) {P : Scheme.{u}} (sP : P ⟶ Spec (.of k)) [LocallyOfFiniteType sP]
-    [IsNoetherian P] (A : P.Modules) [Stacks.Ample.IsInvertibleModule P A]
+    [AlgebraicGeometry.IsNoetherian P] (A : P.Modules) [Stacks.Ample.IsInvertibleModule P A]
     (hA : Stacks.Ample.IsAmple P A) (g : ℕ) (hdim : topologicalKrullDim P ≤ (g : WithBot ℕ∞))
     (hn : g < n) (f : (H n).left ⟶ P) (hf : f ≫ sP = (H n).hom) (M : P.Modules)
     [hM : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
     (hNM : Stacks.SheafOfModules.pullbackPicardClass f M hM =
-      (H n).left.picardClass (symmetricPowerNorm hH n i₀ L)
-        (isInvertible_symmetricPowerNorm hH n i₀ L)) :
+      (AlgebraicGeometry.Scheme.picardClass (H n).left (symmetricPowerNorm hH n i₀ L)
+        (isInvertible_symmetricPowerNorm hH n i₀ L))) :
     IsOfFinAddOrder (smashPointDifference k X.hom x x' hx hx' n).cycle := by
   have := locallyOfFiniteType_hilbert_hom hH n
   have := isInvertible_symmetricPowerNorm hH n i₀ L
   have : LocallyOfFiniteType f := by
     have : LocallyOfFiniteType (f ≫ sP) := by rw [hf]; infer_instance
-    exact LocallyOfFiniteType.of_comp (f := f) (g := sP) this
+    exact AlgebraicGeometry.LocallyOfFiniteType.of_comp (f := f) (g := sP) this
   refine isOfFinAddOrder_smashPointDifference_of_isOfFinAddOrder_symmetricPowerNorm hH x x' hx hx'
     L hL n i₀ ?_
   rw [iteratedChernCapOnChow_replicate_eq_zero_of_pullbackPicardClass (fieldChowSituation k)
@@ -95,7 +95,7 @@ theorem locallyOfFiniteType_of_comp_eq_hilbert_hom (n : ℕ) {P : Scheme.{u}}
     (hf : f ≫ sP = (H n).hom) : LocallyOfFiniteType f := by
   have := locallyOfFiniteType_hilbert_hom hH n
   have : LocallyOfFiniteType (f ≫ sP) := by rw [hf]; infer_instance
-  exact LocallyOfFiniteType.of_comp (f := f) (g := sP) this
+  exact AlgebraicGeometry.LocallyOfFiniteType.of_comp (f := f) (g := sP) this
 
 /-- **The curve case of Stacks 0FH9, given a flat factorization through a scheme of dimension
 `g < n`.** As `isOfFinAddOrder_smashPointDifference_of_pullbackPicardClass_symmetricPowerNorm`,
@@ -119,8 +119,8 @@ theorem isOfFinAddOrder_smashPointDifference_of_flat_pullbackPicardClass_symmetr
       AlgebraicGeometry.RelativeDimension f r) (M : P.Modules)
     [hM : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
     (hNM : Stacks.SheafOfModules.pullbackPicardClass f M hM =
-      (H n).left.picardClass (symmetricPowerNorm hH n i₀ L)
-        (isInvertible_symmetricPowerNorm hH n i₀ L)) :
+      (AlgebraicGeometry.Scheme.picardClass (H n).left (symmetricPowerNorm hH n i₀ L)
+        (isInvertible_symmetricPowerNorm hH n i₀ L))) :
     IsOfFinAddOrder (smashPointDifference k X.hom x x' hx hx' n).cycle := by
   have := locallyOfFiniteType_hilbert_hom hH n
   have := isInvertible_symmetricPowerNorm hH n i₀ L
@@ -141,7 +141,7 @@ theorem schemeDeltaDimension_hilbert_hom_le [IsAlgClosed k] (x : Spec (.of k) �
   have := locallyOfFiniteType_hilbert_hom hH n
   have hint := isIntegral_of_smooth_of_geometricallyIrreducible X.hom
   have hdim := topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one X.hom
-  have hvar : IsVariety k X.hom := {}
+  have hvar : AlgebraicGeometry.IsVariety k X.hom := {}
   set e := smashFibrePowerIso k X x x hx hx n
   set π' := e.hom.left ≫ (symmetricPowerMap hH n).left with hπ'def
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank π' n.factorial :=
@@ -179,8 +179,8 @@ theorem isOfFinAddOrder_smashPointDifference_of_surjective_pullbackPicardClass_s
       AlgebraicGeometry.RelativeDimension f r) (M : P.Modules)
     [hM : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
     (hNM : Stacks.SheafOfModules.pullbackPicardClass f M hM =
-      (H n).left.picardClass (symmetricPowerNorm hH n i₀ L)
-        (isInvertible_symmetricPowerNorm hH n i₀ L)) :
+      (AlgebraicGeometry.Scheme.picardClass (H n).left (symmetricPowerNorm hH n i₀ L)
+        (isInvertible_symmetricPowerNorm hH n i₀ L))) :
     IsOfFinAddOrder (smashPointDifference k X.hom x x' hx hx' n).cycle := by
   have := locallyOfFiniteType_hilbert_hom hH n
   have := isInvertible_symmetricPowerNorm hH n i₀ L

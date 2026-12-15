@@ -75,12 +75,12 @@ variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTop
 /-- The comparison `presheafFiberOverIso` of Stacks 04H2 takes the germ of a section of a
 restricted presheaf at a neighbourhood of `Φ.over q` to the germ of the same section at `Φ`. -/
 @[reassoc]
-lemma toPresheafFiber_comp_presheafFiberOverIso_hom_app (P : Cᵒᵖ ⥤ A) (W : Over V)
+lemma _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_comp_presheafFiberOverIso_hom_app (P : Cᵒᵖ ⥤ A) (W : Over V)
     (y : (Φ.over q).fiber.obj W) :
     (Φ.over q).toPresheafFiber W y ((Over.forget V).op ⋙ P) ≫
-        (presheafFiberOverIso Φ q A).hom.app P =
+        (Stacks.CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ q A).hom.app P =
       Φ.toPresheafFiber W.left y.val P :=
-  Functor.Final.ι_colimitIso_hom (overElements Φ q).op
+  Functor.Final.ι_colimitIso_hom (Stacks.CategoryTheory.GrothendieckTopology.Point.overElements Φ q).op
     ((Functor.Elements.π Φ.fiber).op ⋙ P) (op ((Φ.over q).fiber.elementsMk W y))
 
 end CategoryTheory.GrothendieckTopology.Point
@@ -99,7 +99,7 @@ restriction `O.over V` to the localized site: Stacks 04H2 for the sheaf of rings
 def ringStalkOverEquiv :
     (Φ.presheafFiber (A := CommRingCat.{w})).obj O.obj ≃+*
       ((Φ.over q).presheafFiber (A := CommRingCat.{w})).obj (O.over V).obj :=
-  ((GrothendieckTopology.Point.presheafFiberOverIso Φ q CommRingCat.{w}).app
+  ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ q CommRingCat.{w}).app
     O.obj).symm.commRingCatIsoToRingEquiv
 
 /-- `Stacks.ringStalkOverEquiv` takes the germ at `Φ` of a section over `W.left` to its germ at
@@ -109,13 +109,13 @@ lemma ringStalkOverEquiv_toPresheafFiber (W : Over V) (y : (Φ.over q).fiber.obj
     ringStalkOverEquiv Φ q O (Φ.toPresheafFiber W.left y.val O.obj s) =
       (Φ.over q).toPresheafFiber W y (O.over V).obj s := by
   have h := ConcreteCategory.congr_hom
-    (GrothendieckTopology.Point.toPresheafFiber_comp_presheafFiberOverIso_hom_app Φ q
+    (CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_comp_presheafFiberOverIso_hom_app Φ q
       CommRingCat.{w} O.obj W y) s
-  change ((GrothendieckTopology.Point.presheafFiberOverIso Φ q CommRingCat.{w}).app
+  change ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ q CommRingCat.{w}).app
     O.obj).inv _ = _
   rw [← h]
   exact ConcreteCategory.congr_hom
-    ((GrothendieckTopology.Point.presheafFiberOverIso Φ q CommRingCat.{w}).app O.obj).hom_inv_id
+    ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ q CommRingCat.{w}).app O.obj).hom_inv_id
     _
 
 /-- The inverse of `Stacks.ringStalkOverEquiv` takes the germ at the neighbourhood `(W, y)` of
@@ -158,7 +158,7 @@ def moduleStalkOverAddIso (M : SheafOfModules.{w} (commRingSheafToRingSheaf O)) 
       ((SheafOfModules.overFunctor (commRingSheafToRingSheaf O) V).obj M).val.presheaf ≅
     ((Φ.over q).presheafFiber (A := AddCommGrpCat.{w})).obj
       ((Over.forget V).op ⋙ M.val.presheaf)) ≪≫
-  ((GrothendieckTopology.Point.presheafFiberOverIso Φ q AddCommGrpCat.{w}).app M.val.presheaf :
+  ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ q AddCommGrpCat.{w}).app M.val.presheaf :
     ((Φ.over q).presheafFiber (A := AddCommGrpCat.{w})).obj
       ((Over.forget V).op ⋙ M.val.presheaf) ≅
     (Φ.presheafFiber (A := AddCommGrpCat.{w})).obj M.val.presheaf) ≪≫
@@ -182,12 +182,12 @@ lemma moduleStalkOverAddEquiv_moduleStalkGerm
         (moduleStalkGerm (Φ.over q) (O.over V)
           ((SheafOfModules.overFunctor (commRingSheafToRingSheaf O) V).obj M) W y m) =
       moduleStalkGerm Φ O M W.left y.val m := by
-  change ((GrothendieckTopology.Point.presheafFiberOverIso Φ q AddCommGrpCat.{w}).app
+  change ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ q AddCommGrpCat.{w}).app
       M.val.presheaf).hom
       ((Φ.over q).toPresheafFiber W y ((Over.forget V).op ⋙ M.val.presheaf) m) =
     Φ.toPresheafFiber W.left y.val M.val.presheaf m
   exact ConcreteCategory.congr_hom
-    (GrothendieckTopology.Point.toPresheafFiber_comp_presheafFiberOverIso_hom_app Φ q
+    (CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_comp_presheafFiberOverIso_hom_app Φ q
       AddCommGrpCat.{w} M.val.presheaf W y) m
 
 /-- `Stacks.moduleStalkOverAddEquiv` is compatible with scalars on germs over a common

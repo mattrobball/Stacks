@@ -49,6 +49,7 @@ where the elaborator's full defeq check does bridge them. This mirrors what
 `postEquivInverseIsContinuous` does for the continuous half.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -56,6 +57,7 @@ open CategoryTheory
 universe v v' u u' t₁ t₂
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -93,3 +95,4 @@ def postEquivSheafCongr (W : C) (A : Type t₁) [Category.{t₂} A] :
 end CategoryTheory.Over
 
 end
+end Stacks

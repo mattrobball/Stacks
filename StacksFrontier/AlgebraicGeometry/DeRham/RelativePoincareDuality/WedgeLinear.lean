@@ -16,6 +16,7 @@ for the wedge product in `D(𝒪_X)` and for its shift.
 * `AlgebraicGeometry.Scheme.Hom.mulSheaf_smulHom_left`: the sheaf-level statement.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -23,12 +24,13 @@ attribute [local instance high]
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
 universe u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
   [Preadditive C₁] [Preadditive C₂] [Preadditive D]
@@ -38,20 +40,20 @@ variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
 /-- **The identification `Tot(F(M[-a], N[-b])) ≅ F(M, N)[-a-b]` is natural in `M`.** -/
 theorem mapBifunctorMap_single_comp_mapBifunctorSingleSingleIso_hom {M M' : C₁} (φ : M ⟶ M')
     (N : C₂) (a b : ℤ)
-    [HasMapBifunctor ((single C₁ (ComplexShape.up ℤ) a).obj M)
-      ((single C₂ (ComplexShape.up ℤ) b).obj N) F (ComplexShape.up ℤ)]
-    [HasMapBifunctor ((single C₁ (ComplexShape.up ℤ) a).obj M')
-      ((single C₂ (ComplexShape.up ℤ) b).obj N) F (ComplexShape.up ℤ)] :
-    mapBifunctorMap ((single C₁ (ComplexShape.up ℤ) a).map φ)
-        (𝟙 ((single C₂ (ComplexShape.up ℤ) b).obj N)) F (ComplexShape.up ℤ) ≫
+    [HomologicalComplex.HasMapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
+      ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F (ComplexShape.up ℤ)]
+    [HomologicalComplex.HasMapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M')
+      ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F (ComplexShape.up ℤ)] :
+    HomologicalComplex.mapBifunctorMap ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).map φ)
+        (𝟙 ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N)) F (ComplexShape.up ℤ) ≫
       (mapBifunctorSingleSingleIso F M' N a b).hom =
     (mapBifunctorSingleSingleIso F M N a b).hom ≫
-      (single D (ComplexShape.up ℤ) (a + b)).map ((F.map φ).app N) := by
+      (HomologicalComplex.single D (ComplexShape.up ℤ) (a + b)).map ((F.map φ).app N) := by
   refine HomologicalComplex.to_single_hom_ext ?_
-  refine mapBifunctor.hom_ext fun i j hij => ?_
+  refine HomologicalComplex.mapBifunctor.hom_ext fun i j hij => ?_
   by_cases h : i = a ∧ j = b
   · obtain ⟨rfl, rfl⟩ := h
-    simp only [HomologicalComplex.comp_f, ι_mapBifunctorMap_assoc,
+    simp only [HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc,
       ι_mapBifunctorSingleSingleIso_hom_f, ι_mapBifunctorSingleSingleIso_hom_f_assoc,
       HomologicalComplex.single_map_f_self, HomologicalComplex.id_f, Iso.inv_hom_id_assoc]
     simp only [CategoryTheory.Functor.map_id, Category.id_comp]
@@ -63,8 +65,9 @@ theorem mapBifunctorMap_single_comp_mapBifunctorSingleSingleIso_hom {M M' : C₁
 end HomologicalComplex
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Multiplication by a global function on the first factor of the wedge product**:
 `(g ω) ∧ η = g (ω ∧ η)`. -/
@@ -113,9 +116,9 @@ abbrev formsInDegreeZeroSMul (g : Γ(X, ⊤)) (a : ℤ) :
 
 /-- **The wedge product in `D(𝒪_X)` is linear over `Γ(X, 𝒪_X)` in its first factor.** -/
 theorem formsDerivedWedge_smul_left (g : Γ(X, ⊤)) (a b : ℤ) :
-    ((derivedTensorProductFunctor X.sheaf).map (f.formsInDegreeZeroSMul g a)).app
+    ((derivedTensorProductFunctor X.sheaf).map ((Hom.formsInDegreeZeroSMul f g a))).app
         (formsInDegreeZero f b) ≫ formsDerivedWedge f a b =
-      formsDerivedWedge f a b ≫ f.formsInDegreeZeroSMul g (a + b) := by
+      formsDerivedWedge f a b ≫ (Hom.formsInDegreeZeroSMul f g (a + b)) := by
   have key := (canonicalDerivedTensorProduct X.sheaf).toTensor_naturality
     ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).map
       (Stacks.Cohomology.InvertibleDerived.smulHom (X := X.toRingedSpace) g
@@ -147,19 +150,19 @@ theorem formsDerivedWedge_smul_left (g : Γ(X, ⊤)) (a b : ℤ) :
 factor**: the commutation of the derived tensor product with the shift is natural in the first
 variable ([Stacks, Tag 06YU]), and the unshifted wedge product is linear. -/
 theorem formsDerivedWedgeShift_smul_left (g : Γ(X, ⊤)) (n a b c : ℤ) (h : a + b = c) :
-    ((derivedTensorProductFunctor X.sheaf).map (f.formsInDegreeZeroSMul g a)).app
+    ((derivedTensorProductFunctor X.sheaf).map ((Hom.formsInDegreeZeroSMul f g a))).app
         ((formsInDegreeZero f b)⟦n⟧) ≫ formsDerivedWedgeShift f n a b c h =
-      formsDerivedWedgeShift f n a b c h ≫ (f.formsInDegreeZeroSMul g c)⟦n⟧' := by
+      formsDerivedWedgeShift f n a b c h ≫ ((Hom.formsInDegreeZeroSMul f g c))⟦n⟧' := by
   subst h
   let := (canonicalDerivedTensorProduct X.sheaf).commShift_right (formsInDegreeZero f a)
   have := (canonicalDerivedTensorProduct X.sheaf).commShift₂.commShift_map
-    (f.formsInDegreeZeroSMul g a)
+    ((Hom.formsInDegreeZeroSMul f g a))
   have hc := NatTrans.shift_app_comm
-    ((derivedTensorProductFunctor X.sheaf).map (f.formsInDegreeZeroSMul g a)) n
+    ((derivedTensorProductFunctor X.sheaf).map ((Hom.formsInDegreeZeroSMul f g a))) n
     (formsInDegreeZero f b)
-  have hinner : ((derivedTensorProductFunctor X.sheaf).map (f.formsInDegreeZeroSMul g a)).app
+  have hinner : ((derivedTensorProductFunctor X.sheaf).map ((Hom.formsInDegreeZeroSMul f g a))).app
         (formsInDegreeZero f b) ≫ formsDerivedWedge f a b ≫ eqToHom rfl =
-      (formsDerivedWedge f a b ≫ eqToHom rfl) ≫ f.formsInDegreeZeroSMul g (a + b) :=
+      (formsDerivedWedge f a b ≫ eqToHom rfl) ≫ (Hom.formsInDegreeZeroSMul f g (a + b)) :=
     (congrArg (_ ≫ ·) (Category.comp_id (formsDerivedWedge f a b))).trans
       ((formsDerivedWedge_smul_left f g a b).trans
         (congrArg (· ≫ _) (Category.comp_id (formsDerivedWedge f a b)).symm))
@@ -170,3 +173,4 @@ theorem formsDerivedWedgeShift_smul_left (g : Γ(X, ⊤)) (n a b c : ℤ) (h : a
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

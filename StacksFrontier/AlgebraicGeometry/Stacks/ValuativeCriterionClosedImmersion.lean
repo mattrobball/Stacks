@@ -74,9 +74,10 @@ identity one.
 * [Stacks Project, Tag 0CLP](https://stacks.math.columbia.edu/tag/0CLP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -97,9 +98,9 @@ theorem isClosedImmersion_relocalizeToYoneda_of_isClosedImmersion (f : 𝒳 ⟶ 
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
-    Space.IsClosedImmersion B S hS (OverShriek.relocalizeToYoneda U.hom F) :=
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
+    Space.IsClosedImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :=
   (prop_algebraicSpaceMap_iff B S hS (Space.closedImmersionProperty B S hS) U F hF).mp
     (hf.2 U y hy F hF ⟨e⟩)
 
@@ -114,13 +115,13 @@ theorem subsingleton_baseChange_of_isClosedImmersion (f : 𝒳 ⟶ 𝒴)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (W : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ) : Subsingleton (F.obj W) := by
-  have hmono : Mono (OverShriek.relocalizeToYoneda U.hom F) :=
+  have hmono : Mono (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :=
     Space.mono_of_isClosedImmersion B S hS _
       (isClosedImmersion_relocalizeToYoneda_of_isClosedImmersion B S hS f hf U y hy F hF e)
-  refine OverShriek.subsingleton_of_injective_relocalizeToYoneda U.hom F (fun V => ?_) W
+  refine CategoryTheory.OverShriek.subsingleton_of_injective_relocalizeToYoneda U.hom F (fun V => ?_) W
   exact (mono_iff_injective _).1 ((NatTrans.mono_iff_mono_app _).1 hmono V)
 
 /-- **Stacks 0CLP, the uniqueness part.** A closed immersion of algebraic stacks over `S`
@@ -176,3 +177,4 @@ theorem valuativeCriterion_of_isClosedImmersion (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

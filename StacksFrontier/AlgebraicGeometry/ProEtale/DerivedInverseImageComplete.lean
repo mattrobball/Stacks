@@ -49,9 +49,10 @@ derived complete object of `D(X_proét, Λ)` to a locally closed subscheme is de
 * [Stacks Project, Tag 09BU](https://stacks.math.columbia.edu/tag/09BU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u w
@@ -70,15 +71,16 @@ theorem CategoryTheory.Adjunction.map_smul_id_of_map_smul_id {R : Type*} [Semiri
   simp
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (X : Scheme.{u}) {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **Derived completeness along `I` gives derived completeness along `I·\underline{Λ}`.** If the
 complex of sheaves of `Λ`-modules corresponding to an object `K` of `D(X_proét, Λ)` is derived
@@ -105,7 +107,7 @@ theorem isDerivedComplete_of_isDerivedComplete_derivedModuleEquiv_inverse_obj (I
       (op W))
     infer_instance
   let : CommRing R := inferInstance
-  let F := SheafOfModules.evaluation.{max (u + 1) w} Rs (op W)
+  let F := _root_.SheafOfModules.evaluation.{max (u + 1) w} Rs (op W)
   let hAdd : F.Additive := Functor.additive_of_preserves_binary_products _
   let hColim : PreservesFiniteColimits F :=
     RingedSite.evaluation_preservesFiniteColimits_of_sliceTestingFamily Rs
@@ -124,7 +126,7 @@ theorem isDerivedComplete_of_isDerivedComplete_derivedModuleEquiv_inverse_obj (I
     (Stacks.SheafOfModules.DerivedRestrictScalars.mapDerivedCategoryCompIso E.functor F).app K' ≪≫
       F.mapDerivedCategory.mapIso ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).counitIso.app K)
   have hG : PreservesLimitsOfShape (Discrete ℕ) G.mapDerivedCategory :=
-    Functor.preservesProducts_mapDerivedCategory ℕ G
+    CategoryTheory.Functor.preservesProducts_mapDerivedCategory ℕ G
   have hgen : ∀ l ∈ I, IsDerivedCompleteAt (F.mapDerivedCategory.obj K) (φ l) := fun l hl => by
     have hab : ∀ P, G.map (l • 𝟙 P) = φ l • 𝟙 (G.obj P) := fun P => by
       ext z
@@ -143,27 +145,27 @@ omit [IsNoetherianRing Λ] in
 /-- **Inverse image is `Λ`-linear**: it carries multiplication by `l ∈ Λ` on a sheaf of
 `Λ`-modules to multiplication by `l` on its inverse image. Its right adjoint, restriction along
 base change, visibly does. -/
-theorem proetaleModuleInverseImage_map_smul_id {Z Y : Scheme.{u}} (g : Z ⟶ Y)
-    (P : Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ)) (l : Λ) :
+theorem proetaleModuleInverseImage_map_smul_id {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y)
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ)) (l : Λ) :
     (proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).map (l • 𝟙 P) =
       l • 𝟙 ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).obj P) :=
-  (proetaleModuleInverseImageAdjunction.{u, max (u + 1) w, w} Λ g).map_smul_id_of_map_smul_id
-    (fun _ _ => rfl) P l
+  (CategoryTheory.Adjunction.map_smul_id_of_map_smul_id (proetaleModuleInverseImageAdjunction.{u, max (u + 1) w, w} Λ g)
+    (fun _ _ => rfl) P l)
 
 omit [IsNoetherianRing Λ] in
 /-- **Inverse image along an immersion preserves derived completeness along `I`** of complexes
 of sheaves of `Λ`-modules (Stacks 091S): it is exact and `Λ`-linear, and it commutes with
 countable products (Stacks 09BU), which are exact for sheaves of modules on the pro-étale sites. -/
-theorem isDerivedComplete_mapDerivedCategory_proetaleModuleInverseImage {Z Y : Scheme.{u}}
-    (g : Z ⟶ Y) [IsImmersion g] (I : Ideal Λ)
-    {K : DerivedCategory (Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ))}
+theorem isDerivedComplete_mapDerivedCategory_proetaleModuleInverseImage {Z Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ Y) [AlgebraicGeometry.IsImmersion g] (I : Ideal Λ)
+    {K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ))}
     (hK : IsDerivedComplete I K) :
     IsDerivedComplete I
       ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).mapDerivedCategory.obj K) := by
   let gΛ := proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ
   have := preservesLimitsOfShape_proetaleModuleInverseImage_of_isImmersion.{w} Λ g (Discrete ℕ)
   have : PreservesLimitsOfShape (Discrete ℕ) gΛ.mapDerivedCategory :=
-    Functor.preservesProducts_mapDerivedCategory ℕ gΛ
+    CategoryTheory.Functor.preservesProducts_mapDerivedCategory ℕ gΛ
   exact fun l hl => isDerivedCompleteAt_map_of_smul_id gΛ.mapDerivedCategory
     (Stacks.SheafOfModules.DerivedRestrictScalars.mapDerivedCategory_map_smul_id gΛ l l
       (fun M => Stacks.SemilinearFunctor.map_smul_id_mapHomologicalComplex gΛ l l
@@ -177,7 +179,7 @@ Read through `AlgebraicGeometry.ProEtale.derivedModuleEquiv`, derived completene
 ideal sheaf is derived completeness along `I`
 (`AlgebraicGeometry.ProEtale.isDerivedComplete_derivedModuleEquiv_inverse_obj` and its
 converse), which inverse image along an immersion preserves. -/
-theorem isDerivedComplete_derivedInverseImage {Z : Scheme.{u}} (g : Z ⟶ X) [IsImmersion g]
+theorem isDerivedComplete_derivedInverseImage {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) [AlgebraicGeometry.IsImmersion g]
     (I : Ideal Λ) {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) w, w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ)
@@ -195,7 +197,7 @@ theorem isDerivedComplete_derivedInverseImage {Z : Scheme.{u}} (g : Z ⟶ X) [Is
 /-- The reduction of the restriction along an immersion of a constructible complex has finite Tor
 dimension. -/
 private theorem hasFiniteTorDimension_derivedReduction_derivedInverseImage [CompactSpace X]
-    {Z : Scheme.{u}} (g : Z ⟶ X) [IsImmersion g] (I : Ideal Λ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) [AlgebraicGeometry.IsImmersion g] (I : Ideal Λ)
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K) :
     Stacks.ModuleSheaf.HasFiniteTorDimension.{max (u + 2) (w + 1), max (u + 1) w, u, u + 1}
@@ -216,11 +218,11 @@ of finite type. Then `K|_Z` lies in `D_cons(Z, Λ)`.
   `K ⊗_Λ^L \underline{Λ/I}`, locally constant of finite type, hence constructible;
 * `K ⊗_Λ^L \underline{Λ/I}` has Tor amplitude in some `[a, b]` as `X` is quasi-compact, hence so
   has `K|_Z ⊗_Λ^L \underline{Λ/I}`, which therefore locally has finite Tor dimension. -/
-theorem isConstructibleDerivedSheaf_derivedInverseImage [CompactSpace X] {Z : Scheme.{u}}
-    (g : Z ⟶ X) [IsImmersion g] (I : Ideal Λ) {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
+theorem isConstructibleDerivedSheaf_derivedInverseImage [CompactSpace X] {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ X) [AlgebraicGeometry.IsImmersion g] (I : Ideal Λ) {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
     (hlc : ∀ i : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1,
-        max (u + 1) w, max (u + 1) w} (Scheme.ProEt.topology Z) (Λ ⧸ I)
+        max (u + 1) w, max (u + 1) w} (AlgebraicGeometry.Scheme.ProEt.topology Z) (Λ ⧸ I)
       ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g (Λ ⧸ I)).obj
         ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K)))) :
     IsConstructibleViaDerivedReduction.{u, w} Z Λ I
@@ -238,7 +240,7 @@ a quasi-compact scheme, `j : U ⟶ X` an open immersion and `K` an object of `D_
 `AlgebraicGeometry.ProEtale.isConstructibleDerivedSheaf_derivedInverseImage`, except that the
 cohomology sheaves of the reduction stay constructible on restriction to an open subscheme. -/
 theorem isConstructibleDerivedSheaf_derivedInverseImage_of_isOpenImmersion [CompactSpace X]
-    {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] (I : Ideal Λ)
+    {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (I : Ideal Λ)
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K) :
     IsConstructibleViaDerivedReduction.{u, w} U Λ I
@@ -253,3 +255,4 @@ theorem isConstructibleDerivedSheaf_derivedInverseImage_of_isOpenImmersion [Comp
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

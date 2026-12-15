@@ -38,6 +38,7 @@ identifies the two spellings and composes the two statements.
 * [Stacks Project, Lemma 75.9.1 (Tag 08GN)](https://stacks.math.columbia.edu/tag/08GN)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -47,7 +48,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -63,13 +64,14 @@ theorem eq_comp₅_congr₃ {T : Type*} [Category* T] {a b c d e f : T}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
@@ -177,10 +179,11 @@ theorem exists_glue_isPerfect_derivedPullback_iso_of_factorHom
   exists_glue_isPerfect_derivedPullback_iso_of_edsPreimage hsq p p' q' hq' E
     (edsBridgeOpenObj hsq pb p q hq Ab) (edsBridgeEtaleObj hsq pb p q hq Bb) hA hBo αU αV
     (edsBridgeComparison hsq pb p q hq Ab Bb c)
-    (eq_comp₅_congr₃ hc (edsBridgeOpenSquare'_hom hsq pb p p' q q' hq hq' Ab)
+    (CategoryTheory.eq_comp₅_congr₃ hc (edsBridgeOpenSquare'_hom hsq pb p p' q q' hq hq' Ab)
       (edsBridgeCartesianSquare_hom hsq p' E)
       (edsBridgeEtaleSquare'_inv hsq pb p p' q q' hq hq' Bb))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

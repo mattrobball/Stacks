@@ -67,13 +67,15 @@ derived from the properness of `g`.
 * [Stacks Project, Tag 01WE](https://stacks.math.columbia.edu/tag/01WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Clause (1) of Tag 0BCL -/
 
@@ -83,13 +85,13 @@ proper, then `j` is proper because `p` is separated ([Stacks, Tag 01W6]); so `j`
 image, and an open immersion with closed image is a closed immersion. A closed immersion into a
 projective `S`-scheme is projective over `S`. -/
 @[ega "II 5.5.3" "(ii), special case"]
-theorem isProjective_comp_of_isOpenImmersion_of_isProper {X X' S : Scheme.{u}} (j : X ⟶ X')
-    (p : X' ⟶ S) [IsOpenImmersion j] (hp : IsProjective p) [IsProper (j ≫ p)] :
+theorem isProjective_comp_of_isOpenImmersion_of_isProper {X X' S : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ X')
+    (p : X' ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] (hp : IsProjective p) [AlgebraicGeometry.IsProper (j ≫ p)] :
     IsProjective (j ≫ p) := by
   have := hp.isSeparated
-  have := IsProper.of_comp j p
+  have := AlgebraicGeometry.IsProper.of_comp j p
   exact Stacks.QuasiProjectiveCompactification.isProjective_comp_of_isClosedImmersion j p
-    (IsClosedImmersion.of_isPreimmersion j j.isClosedMap.isClosed_range) hp
+    (AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion j j.isClosedMap.isClosed_range) hp
 
 /-- **Stacks Project, Tag 0BCL, clause (1).** A morphism of schemes `f : X ⟶ S` to a
 quasi-compact quasi-separated scheme is projective — in the sense of
@@ -100,9 +102,9 @@ Forwards this is Tags 07RL and 01WC, which need no hypothesis on `S`. Backwards,
 `f` as an open immersion followed by a projective morphism, and
 `AlgebraicGeometry.isProjective_comp_of_isOpenImmersion_of_isProper` concludes. -/
 @[stacks 0BCL "(1)", ega "II 5.5.3" "more general"]
-theorem isProjective_iff_isQuasiProjective_and_isProper {X S : Scheme.{u}} [CompactSpace S]
+theorem isProjective_iff_isQuasiProjective_and_isProper {X S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S]
     [QuasiSeparatedSpace S] (f : X ⟶ S) :
-    IsProjective f ↔ IsQuasiProjective f ∧ IsProper f := by
+    IsProjective f ↔ IsQuasiProjective f ∧ AlgebraicGeometry.IsProper f := by
   refine ⟨fun hf => ⟨hf.isQuasiProjective, hf.isProper⟩, fun ⟨hqp, hpr⟩ => ?_⟩
   obtain ⟨X', j, p, hj, hp, rfl⟩ :=
     Stacks.QuasiProjectiveCompactification.exists_isOpenImmersion_isProjective_of_qcqs f hqp
@@ -114,7 +116,7 @@ is quasi-projective.** This is the forward half of clause (1) of Tag 0BCL, which
 @[stacks 07RL "over a quasi-compact quasi-separated base, the forward half of clause (1) of \
 Tag 0BCL; the source states the tag over an arbitrary base"]
 theorem isQuasiProjective_of_isProjective
-    {X S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {f : X ⟶ S}
     (hf : IsProjective f) : IsQuasiProjective f :=
   ((isProjective_iff_isQuasiProjective_and_isProper f).mp hf).1
 
@@ -123,16 +125,16 @@ theorem isQuasiProjective_of_isProjective
 /-- **A proper morphism to a quasi-compact scheme has quasi-compact source.** A proper morphism is
 universally closed, hence quasi-compact, and a quasi-compact morphism to a quasi-compact scheme
 has quasi-compact source. -/
-theorem compactSpace_of_isProper {Y S : Scheme.{u}} (g : Y ⟶ S) [CompactSpace S] [IsProper g] :
+theorem compactSpace_of_isProper {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [CompactSpace S] [AlgebraicGeometry.IsProper g] :
     CompactSpace Y :=
-  QuasiCompact.compactSpace_of_compactSpace g
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
 
 /-- **A proper morphism to a quasi-separated scheme has quasi-separated source.** A proper
 morphism is separated, hence quasi-separated, and a quasi-separated morphism to a quasi-separated
 scheme has quasi-separated source. -/
-theorem quasiSeparatedSpace_of_isProper {Y S : Scheme.{u}} (g : Y ⟶ S) [QuasiSeparatedSpace S]
-    [IsProper g] : QuasiSeparatedSpace Y :=
-  quasiSeparatedSpace_of_quasiSeparated g
+theorem quasiSeparatedSpace_of_isProper {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [QuasiSeparatedSpace S]
+    [AlgebraicGeometry.IsProper g] : QuasiSeparatedSpace Y :=
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
 
 /-! ### Composition of projective morphisms -/
 
@@ -146,7 +148,7 @@ quasi-projective morphisms with quasi-compact target is quasi-projective (Tag 0C
 of Tag 0BCL, `AlgebraicGeometry.isProjective_iff_isQuasiProjective_and_isProper`, at the base `S`
 returns projectivity of `f ≫ g`. -/
 @[stacks 0C4P]
-theorem IsProjective.comp {X Y S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+theorem IsProjective.comp {X Y S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
     {f : X ⟶ Y} {g : Y ⟶ S} (hf : IsProjective f) (hg : IsProjective g) :
     IsProjective (f ≫ g) := by
   have := hf.isProper
@@ -157,3 +159,4 @@ theorem IsProjective.comp {X Y S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedS
 end AlgebraicGeometry
 
 end
+end Stacks

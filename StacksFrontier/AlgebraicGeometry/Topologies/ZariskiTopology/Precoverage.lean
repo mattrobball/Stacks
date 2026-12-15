@@ -51,11 +51,13 @@ multiplicative, jointly-surjectivity-preserving, and stable under base change.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If a presieve on `X` maps to the presieve of a hypercover `E`, and `E` is the image of `E'`,
 then the presieve is that of `E'`, provided `F` is injective on presieves. -/
@@ -68,7 +70,7 @@ private theorem eq_presieve₀_of_map_eq {C D : Type*} [Category C] [Category D]
 /-- The precoverage of a big Zariski site is the Zariski pretopology of schemes, comapped along
 the site's canonical inclusion into all schemes. -/
 public theorem bigZariskiPrecoverage_eq_comap (B : AlgebraicGeometry.BigZariskiSite.{u}) :
-    B.precoverage = Scheme.zariskiPretopology.toPrecoverage.comap B.inclusion := by
+    B.precoverage = AlgebraicGeometry.Scheme.zariskiPretopology.toPrecoverage.comap B.inclusion := by
   ext X R
   rw [Precoverage.mem_comap_iff]
   change (∃ E : PreZeroHypercover X, B.IsCovering ⟨X, E⟩ ∧ R = E.presieve₀) ↔ _
@@ -85,13 +87,13 @@ public theorem bigZariskiPrecoverage_eq_comap (B : AlgebraicGeometry.BigZariskiS
       rintro ⟨i⟩
       exact i.property
     have hZ : AlgebraicGeometry.IsZariskiCovering ⟨X, E⟩ := by
-      change (E.map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology _
+      change (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPretopology _
       rw [PreZeroHypercover.presieve₀_map, hE]
       exact hR
     obtain ⟨E', hE', hXE, hcomb⟩ := B.covering_representative ⟨X, E⟩ hZ
     cases hXE
     exact ⟨E'.2, hE', hE.symm.trans
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb)⟩
+      (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb)⟩
 
 /-- The precoverage of the big Zariski category over `S` is the site's precoverage comapped
 along the slice forgetful functor. -/
@@ -137,7 +139,7 @@ private alias zariskiPrecoverage_isStableUnderBaseChange :=
 /-- The precoverage of a big Zariski site is stable under base change. -/
 public instance bigZariskiPrecoverage_stableUnderBaseChange
     (B : AlgebraicGeometry.BigZariskiSite.{u}) : B.precoverage.IsStableUnderBaseChange := by
-  have : Scheme.zariskiPretopology.toPrecoverage.IsStableUnderBaseChange :=
+  have : AlgebraicGeometry.Scheme.zariskiPretopology.toPrecoverage.IsStableUnderBaseChange :=
     zariskiPrecoverage_isStableUnderBaseChange
   have : PreservesLimitsOfShape WalkingCospan B.inclusion :=
     preservesPullbacks_bigZariskiSiteInclusion B
@@ -147,7 +149,7 @@ public instance bigZariskiPrecoverage_stableUnderBaseChange
 /-- The precoverage of a big Zariski site is stable under composition. -/
 public instance bigZariskiPrecoverage_stableUnderComposition
     (B : AlgebraicGeometry.BigZariskiSite.{u}) : B.precoverage.IsStableUnderComposition := by
-  have : Scheme.zariskiPretopology.toPrecoverage.IsStableUnderComposition :=
+  have : AlgebraicGeometry.Scheme.zariskiPretopology.toPrecoverage.IsStableUnderComposition :=
     zariskiPrecoverage_isStableUnderComposition
   rw [bigZariskiPrecoverage_eq_comap B]
   infer_instance
@@ -172,7 +174,7 @@ public instance bigZariskiOver_precoverage_stableUnderComposition
     (B : AlgebraicGeometry.BigZariskiSite.{u}) (S : B.Schemes) :
     (BigZariskiOver.precoverage B S.obj S.property).IsStableUnderComposition := by
   have : B.precoverage.IsStableUnderComposition := bigZariskiPrecoverage_stableUnderComposition B
-  have : Scheme.zariskiPretopology.toPrecoverage.IsStableUnderComposition :=
+  have : AlgebraicGeometry.Scheme.zariskiPretopology.toPrecoverage.IsStableUnderComposition :=
     zariskiPrecoverage_isStableUnderComposition
   rw [bigZariskiOver_precoverage_eq_comap B S, bigZariskiPrecoverage_eq_comap B,
     ← Precoverage.comap_comp]
@@ -232,14 +234,14 @@ public theorem smallZariski_precoverage_eq_comap
         ⟨(BigZariskiOver.inclusion B T.obj T.property).obj X.obj,
           E.map (BigZariskiOver.inclusion B T.obj T.property)⟩ := hE.1
     change (E.map (BigZariskiOver.toScheme B T.obj T.property)).presieve₀ ∈
-      Scheme.zariskiPretopology
+      AlgebraicGeometry.Scheme.zariskiPretopology
         ((BigZariskiOver.toScheme B T.obj T.property).obj X.obj) at hZ
     have hOpen (i : E.I₀) :
-        IsOpenImmersion ((BigZariskiOver.toScheme B T.obj T.property).map (E.f i)) :=
+        AlgebraicGeometry.IsOpenImmersion ((BigZariskiOver.toScheme B T.obj T.property).map (E.f i)) :=
       hZ.2 ((E.map (BigZariskiOver.toScheme B T.obj T.property)).presieve₀_f i)
     let E' : PreZeroHypercover.{u + 1} X :=
       ⟨E.I₀, fun i => ⟨E.X i, by
-        change IsOpenImmersion (B.inclusion.map (E.X i).hom)
+        change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (E.X i).hom)
         have hcomp :
             (BigZariskiOver.toScheme B T.obj T.property).map (E.f i) ≫
               B.inclusion.map X.obj.hom = B.inclusion.map (E.X i).hom := by
@@ -247,9 +249,9 @@ public theorem smallZariski_precoverage_eq_comap
             B.inclusion.map (E.X i).hom
           exact congrArg B.inclusion.map (Over.w (E.f i))
         rw [← hcomp]
-        have : IsOpenImmersion
+        have : AlgebraicGeometry.IsOpenImmersion
             ((BigZariskiOver.toScheme B T.obj T.property).map (E.f i)) := hOpen i
-        have : IsOpenImmersion (B.inclusion.map X.obj.hom) := X.property
+        have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map X.obj.hom) := X.property
         infer_instance⟩,
        fun i => CategoryTheory.ObjectProperty.homMk (E.f i)⟩
     have hmap : E'.map (SmallZariski.inclusion B T.obj T.property) = E := by
@@ -275,3 +277,4 @@ public instance smallZariski_precoverage_stableUnderBaseChange
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

@@ -44,12 +44,13 @@ complex.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.PullbackData
 
@@ -77,7 +78,7 @@ private theorem compIso_unit_comp_conj_aux (P : PullbackData A M) {a b d : A} (f
       (P.compIso f g).hom.app Td ≫ (P.pull f).map ((P.pull g).map sd.hom) :=
     (P.compIso f g).hom.naturality sd.hom
   simp only [Functor.map_comp, Category.assoc]
-  rw [← Functor.map_comp_assoc (P.pull f) sb.inv sb.hom, Iso.inv_hom_id, Functor.map_id,
+  rw [← Functor.map_comp_assoc (P.pull f) sb.inv sb.hom, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
     Category.id_comp, ← reassoc_of% n, reassoc_of% h]
 
 /-- The cocycle of an identification of inverse images of a distinguished object survives
@@ -276,12 +277,13 @@ end Conjugate
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identification `f^*𝒪_Y ≅ 𝒪_X` for the inverse image of modules along the morphism of
 small étale ringed topoi. -/
@@ -301,7 +303,7 @@ theorem smallEtaleDerivedPullbackUnitComplexIso_hom {X Y : AlgebraicSpaces B S h
     (smallEtaleDerivedPullbackUnitComplexIso f).hom =
       (smallEtaleDerivedModulePullbackComparison B S hS f).app (unitComplex Y) ≫
         (toposQh X).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-          (PullbackData.singleUnitIso (toposPullbackData B S hS) f (toposUnitIso B S hS f)).hom) :=
+          (CategoryTheory.PullbackData.singleUnitIso (toposPullbackData B S hS) f (toposUnitIso B S hS f)).hom) :=
   rfl
 
 /-- `AlgebraicGeometry.Space.DerivedPullbackCoherence.unitPullIso` of
@@ -340,7 +342,7 @@ theorem unitPullIso_comp
       ((derivedPullbackCoherence B S hS).unitPullIso (f ≫ g)).hom := by
   rw [derivedPullbackCoherence_unitPullIso_hom, derivedPullbackCoherence_unitPullIso_hom,
     derivedPullbackCoherence_unitPullIso_hom]
-  exact PullbackData.compIso_unit_comp_conj (toposDerivedPullbackData B S hS) f g
+  exact CategoryTheory.PullbackData.compIso_unit_comp_conj (toposDerivedPullbackData B S hS) f g
     ((DerivedCategory.singleFunctorIsoCompQh (toposModules B S hS X) 0).app
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X)))
     ((DerivedCategory.singleFunctorIsoCompQh (toposModules B S hS Y) 0).app
@@ -352,3 +354,4 @@ theorem unitPullIso_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

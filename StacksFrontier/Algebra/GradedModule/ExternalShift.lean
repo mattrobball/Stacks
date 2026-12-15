@@ -48,6 +48,7 @@ each piece.
 
 @[expose] public section
 
+namespace Stacks
 namespace ExternallyGraded
 
 universe u v w
@@ -224,3 +225,4 @@ def shift {A : ExternallyGradedAlgebra R} (M : ExternallyGradedLeftModule A) (k 
 
 end ExternallyGradedLeftModule
 
+end Stacks

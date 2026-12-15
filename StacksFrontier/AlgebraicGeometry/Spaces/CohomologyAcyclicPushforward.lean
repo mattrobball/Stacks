@@ -32,50 +32,52 @@ identity chart of `V`.
 * [Stacks Project, Tag 08AS](https://stacks.math.columbia.edu/tag/08AS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {hA : B.Contains (Spec (.of A))}
-    (V : BigFppfOver B (Spec (.of A)) hA)
+variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+    (V : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)
 
 attribute [local instance] hasInjectiveResolutions_modules in
 /-- **The cohomology of `X` over the base ring is the cohomology along `g : X ⟶ V` over the
 identity chart of `V`**, as `A`-modules: global sections on `X` are the sections over `V` of the
 direct image along `g` (`AlgebraicGeometry.Space.globalSectionsOverBaseIso`), and restriction of
 scalars and the universe lift are exact, so they pass through the right derived functors. -/
-def cohomologyRestrictScalarsIsoPushforwardEvaluation {X : AlgebraicSpaces B (Spec (.of A)) hA}
-    (g : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (Spec (.of A)) hA V⟩ :
-      AlgebraicSpaces B (Spec (.of A)) hA))
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (i : ℕ) :
-    haveI := modulePushforward_additive B (Spec (.of A)) hA g
-    haveI : (SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA (yoneda.obj V)
-          (isAlgebraicSpace_yoneda B (Spec (.of A)) hA V)).O)
-        (op (idEtaleChart B (Spec (.of A)) hA V))).Additive := ⟨fun {_ _ _ _} => rfl⟩
+def cohomologyRestrictScalarsIsoPushforwardEvaluation {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
+    (g : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V⟩ :
+      AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA))
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (i : ℕ) :
+    haveI := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA g
+    haveI : (_root_.SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj V)
+          (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V)).O)
+        (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))).Additive := ⟨fun {_ _ _ _} => rfl⟩
     (ModuleCat.restrictScalars (baseRingHom A B hA X.obj X.property)).obj
         (((globalSectionsFunctor.{u + 1, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)).rightDerived i).obj F) ≅
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)).rightDerived i).obj F) ≅
       (ModuleCat.restrictScalars.{u} (idEtaleChartBaseRingHom V) ⋙
           ModuleCat.uliftFunctor.{u + 1} A).obj
-        (((modulePushforward B (Spec (.of A)) hA g ⋙
-          SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA (yoneda.obj V)
-              (isAlgebraicSpace_yoneda B (Spec (.of A)) hA V)).O)
-            (op (idEtaleChart B (Spec (.of A)) hA V))).rightDerived i).obj F) := by
-  have := modulePushforward_additive B (Spec (.of A)) hA g
-  let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA
-    (yoneda.obj V) (isAlgebraicSpace_yoneda B (Spec (.of A)) hA V)).O)
-  have : (SheafOfModules.evaluation.{u} O (op (idEtaleChart B (Spec (.of A)) hA V))).Additive :=
+        (((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA g ⋙
+          _root_.SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj V)
+              (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V)).O)
+            (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))).rightDerived i).obj F) := by
+  have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA g
+  let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA
+    (yoneda.obj V) (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V)).O)
+  have : (_root_.SheafOfModules.evaluation.{u} O (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))).Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
   have : PreservesFiniteLimits (ModuleCat.restrictScalars.{u + 1}
       (baseRingHom A B hA X.obj X.property)) :=
@@ -95,18 +97,18 @@ def cohomologyRestrictScalarsIsoPushforwardEvaluation {X : AlgebraicSpaces B (Sp
   have : PreservesFiniteLimits E := comp_preservesFiniteLimits _ _
   have : PreservesFiniteColimits E := comp_preservesFiniteColimits _ _
   have : E.PreservesHomology := Functor.preservesHomologyOfExact _
-  let Q := modulePushforward B (Spec (.of A)) hA g ⋙
-    SheafOfModules.evaluation.{u} O (op (idEtaleChart B (Spec (.of A)) hA V))
+  let Q := modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA g ⋙
+    _root_.SheafOfModules.evaluation.{u} O (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))
   let Γ := globalSectionsFunctor.{u + 1, u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
-  exact ((Functor.rightDerivedCompIso Γ
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)
+  exact ((CategoryTheory.Functor.rightDerivedCompIso Γ
       (ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X.obj X.property)) i).app F).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (F := Γ ⋙ ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X.obj X.property))
           (G := Q ⋙ E)
       (globalSectionsOverBaseIso V g) i).app F ≪≫
-    (Functor.rightDerivedCompIso Q E i).app F
+    (CategoryTheory.Functor.rightDerivedCompIso Q E i).app F
 
 attribute [local instance] hasInjectiveResolutions_modules in
 /-- **The cohomology of a direct image with no higher direct images**: for `h : Y ⟶ X` and an
@@ -115,29 +117,30 @@ every degree.  Both sides are read along the morphisms `g` and `h ≫ g` to `V` 
 `AlgebraicGeometry.Space.cohomologyRestrictScalarsIsoPushforwardEvaluation`, where they are
 identified by the degeneration of the Leray spectral sequence of `h`,
 `AlgebraicGeometry.Space.pushforwardEvaluationRightDerivedCompIso`. -/
-def cohomologyRestrictScalarsIsoOfAcyclic {X Y : AlgebraicSpaces B (Spec (.of A)) hA}
-    (g : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (Spec (.of A)) hA V⟩ :
-      AlgebraicSpaces B (Spec (.of A)) hA)) (h : Y ⟶ X)
-    (N : Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property)
-    (hN : ∀ q, 0 < q → IsZero (((modulePushforward B (Spec (.of A)) hA h).rightDerived q).obj N))
+def cohomologyRestrictScalarsIsoOfAcyclic {X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
+    (g : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V⟩ :
+      AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)) (h : Y ⟶ X)
+    (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA Y.obj Y.property)
+    (hN : ∀ q, 0 < q → IsZero (((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA h).rightDerived q).obj N))
     (i : ℕ) :
     (ModuleCat.restrictScalars (baseRingHom A B hA X.obj X.property)).obj
         (((globalSectionsFunctor.{u + 1, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)).rightDerived i).obj
-          ((modulePushforward B (Spec (.of A)) hA h).obj N)) ≅
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)).rightDerived i).obj
+          ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA h).obj N)) ≅
       (ModuleCat.restrictScalars (baseRingHom A B hA Y.obj Y.property)).obj
         (((globalSectionsFunctor.{u + 1, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA Y.obj Y.property).O)).rightDerived
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA Y.obj Y.property).O)).rightDerived
                 i).obj N) :=
   cohomologyRestrictScalarsIsoPushforwardEvaluation V g _ i ≪≫
     (ModuleCat.restrictScalars.{u} (idEtaleChartBaseRingHom V) ⋙
       ModuleCat.uliftFunctor.{u + 1} A).mapIso
-      (pushforwardEvaluationRightDerivedCompIso B (Spec (.of A)) hA
-        (isTerminalIdEtaleChart B (Spec (.of A)) hA V) h g N hN i).symm ≪≫
+      (pushforwardEvaluationRightDerivedCompIso B (AlgebraicGeometry.Spec (.of A)) hA
+        (isTerminalIdEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V) h g N hN i).symm ≪≫
     (cohomologyRestrictScalarsIsoPushforwardEvaluation V (h ≫ g) N i).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

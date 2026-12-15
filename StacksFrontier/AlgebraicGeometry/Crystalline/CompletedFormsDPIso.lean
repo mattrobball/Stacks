@@ -38,6 +38,7 @@ divided power isomorphism.
 * [Stacks Project, Lemma 60.20.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,7 +48,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u v
 
@@ -86,9 +87,9 @@ public structure CompletedFormsDPIso where
   algHom : B →ₐ[A] C
   /-- The comparison respects the universal differential `d`, on the canonical image of `B`. -/
   differential : ∀ b : B,
-    equiv 1 (completedFormsDifferential p A hJ (AdicCompletion.of (pAdicIdeal (A := B) p) B b)) =
+    equiv 1 (completedFormsDifferential p A hJ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b)) =
       completedFormsDifferential p A epsilon
-        (AdicCompletion.of (pAdicIdeal (A := C) p) C (algHom b))
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := C) p) C (algHom b))
 
 section Construction
 
@@ -159,3 +160,4 @@ end Construction
 end Crystalline
 
 end
+end Stacks

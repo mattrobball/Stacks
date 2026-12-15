@@ -50,23 +50,25 @@ modules is, so the earlier statement is a special case.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] HasDerivedCategory.standard
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {A : Type u} [CommRing A]
   (ψ : A →+* (SpacesEtale.structurePresheaf B S hS X).obj (op (SpacesEtale.idObj B S hS X)))
 
@@ -144,3 +146,4 @@ def derivedPullbackPointTensorIsoOfFlat (C : CochainComplex (ModuleCat.{u} A) �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

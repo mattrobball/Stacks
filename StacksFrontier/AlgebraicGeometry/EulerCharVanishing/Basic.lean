@@ -231,8 +231,8 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 space `AlgebraicGeometry.cohomologyOverField`. Restriction of scalars along the structure
 morphism and the forgetful functor to abelian groups both leave the underlying set alone; this
 is [Stacks, Tag 03FD] and [Stacks, Tag 01F1, part (1)] read on carriers. -/
-theorem isZero_cohomologyOverField_of_isZero_Hgroup (F : X.Modules) (n : ℕ)
-    (h : IsZero (Hgroup X.ringCatSheaf ⊤ n F)) : IsZero (cohomologyOverField k f F n) := by
+theorem _root_.Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_isZero_Hgroup (F : X.Modules) (n : ℕ)
+    (h : IsZero (Stacks.Hgroup X.ringCatSheaf ⊤ n F)) : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f F n) := by
   have hderived :=
     (FiniteCover.isZero_rightDerived_iff_isZero_Hgroup X F ⊤ n).2 h
   have hforget : IsZero ((forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))))
@@ -245,9 +245,9 @@ theorem isZero_cohomologyOverField_of_isZero_Hgroup (F : X.Modules) (n : ℕ)
 
 /-- **The vanishing input of [Stacks, Tag 0BEJ].** For a scheme proper over a field there is a
 single degree beyond which the cohomology of *every* quasi-coherent module vanishes. -/
-theorem exists_isZero_cohomologyOverField_of_isProper [IsProper f] :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isZero_cohomologyOverField_of_isProper [IsProper f] :
     ∃ N : ℕ, ∀ F : X.Modules, F.IsQuasicoherent →
-      ∀ n : ℕ, N ≤ n → IsZero (cohomologyOverField k f F n) := by
+      ∀ n : ℕ, N ≤ n → IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f F n) := by
   have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
   have hsep : IsSeparated (terminal.from X) := by
     have : IsSeparated (f ≫ terminal.from (Spec (.of k))) := inferInstance
@@ -255,7 +255,7 @@ theorem exists_isZero_cohomologyOverField_of_isProper [IsProper f] :
   have : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
   obtain ⟨t, U, hU, hcover⟩ :=
     FiniteCover.exists_fin_affine_cover_of_isCompact X ⊤ isCompact_univ
-  exact ⟨t, fun F _ n hn => isZero_cohomologyOverField_of_isZero_Hgroup k f F n
+  exact ⟨t, fun F _ n hn => Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_isZero_Hgroup k f F n
     (FiniteCover.isZero_Hgroup_of_finite_affine_cover X F U hU ⊤ hcover n hn)⟩
 
 /-! ### Tag 08AA modulo finite dimensionality -/
@@ -265,18 +265,18 @@ a proper scheme over a field and a short exact sequence `0 ⟶ ℱ₁ ⟶ ℱ₂
 modules, `χ(X, ℱ₂) = χ(X, ℱ₁) + χ(X, ℱ₃)`, given only that each `Hⁿ(X, ℱ₁)` and `Hⁿ(X, ℱ₃)` is
 finite-dimensional over `k` — the content of [Stacks, Tag 02O6]. -/
 @[ega "III 2.5.2" "special case"]
-theorem eulerCharacteristic_add_of_shortExact_of_finiteDimensional [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_finiteDimensional [IsProper f]
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
-    (hfin₁ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₁ n))
-    (hfin₃ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₃ n)) :
-    eulerCharacteristic k f S.X₂ =
-      eulerCharacteristic k f S.X₁ + eulerCharacteristic k f S.X₃ := by
-  obtain ⟨N, hN⟩ := exists_isZero_cohomologyOverField_of_isProper k f
-  exact eulerCharacteristic_add_of_shortExact_of_outer k f hS N
+    [(Stacks.Root.SheafOfModules.IsCoherent S.X₁)] [(Stacks.Root.SheafOfModules.IsCoherent S.X₂)] [(Stacks.Root.SheafOfModules.IsCoherent S.X₃)]
+    (hfin₁ : ∀ n, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f S.X₁ n))
+    (hfin₃ : ∀ n, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f S.X₃ n)) :
+    Stacks.AlgebraicGeometry.eulerCharacteristic k f S.X₂ =
+      Stacks.AlgebraicGeometry.eulerCharacteristic k f S.X₁ + Stacks.AlgebraicGeometry.eulerCharacteristic k f S.X₃ := by
+  obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.exists_isZero_cohomologyOverField_of_isProper k f
+  exact Stacks.AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_outer k f hS N
     (fun n _ => hfin₁ n) (fun n _ => hfin₃ n)
-    (fun n hn => hN S.X₁ (isQuasicoherent_of_isCoherent S.X₁) n hn)
-    (fun n hn => hN S.X₃ (isQuasicoherent_of_isCoherent S.X₃) n hn)
+    (fun n hn => hN S.X₁ (Stacks.isQuasicoherent_of_isCoherent S.X₁) n hn)
+    (fun n hn => hN S.X₃ (Stacks.isQuasicoherent_of_isCoherent S.X₃) n hn)
 
 end AlgebraicGeometry
 

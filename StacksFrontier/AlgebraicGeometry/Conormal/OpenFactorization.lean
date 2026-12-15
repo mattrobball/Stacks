@@ -93,7 +93,7 @@ the ringed-space level first, because that is where
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 
 universe u
@@ -148,8 +148,8 @@ def idealSheafOfRestrictIso :
   PreservesKernel.iso (modulePullback (X.ofRestrict U.isOpenEmbedding))
       (structureSheafModuleHom (g ≫ X.ofRestrict U.isOpenEmbedding)) ≪≫
     kernel.mapIso _ (structureSheafModuleHom g)
-      (modulePullbackUnitOfRestrictIso X U)
-      (modulePullbackPushforwardCounitOfRestrictIso X U
+      (AlgebraicGeometry.RingedSpace.modulePullbackUnitOfRestrictIso X U)
+      (AlgebraicGeometry.RingedSpace.modulePullbackPushforwardCounitOfRestrictIso X U
         ((modulePushforward g).obj (SheafOfModules.unit (structureSheafRing Z))))
       (modulePullback_structureSheafModuleHom_comp_counit U g)
 
@@ -166,8 +166,8 @@ theorem idealSheafOfRestrictIso_hom_comp_ι :
   have h1 : (kernel.mapIso
         ((modulePullback (X.ofRestrict U.isOpenEmbedding)).map
           (structureSheafModuleHom (g ≫ X.ofRestrict U.isOpenEmbedding)))
-        (structureSheafModuleHom g) (modulePullbackUnitOfRestrictIso X U)
-        (modulePullbackPushforwardCounitOfRestrictIso X U
+        (structureSheafModuleHom g) (AlgebraicGeometry.RingedSpace.modulePullbackUnitOfRestrictIso X U)
+        (AlgebraicGeometry.RingedSpace.modulePullbackPushforwardCounitOfRestrictIso X U
           ((modulePushforward g).obj (SheafOfModules.unit (structureSheafRing Z))))
         (modulePullback_structureSheafModuleHom_comp_counit U g)).hom ≫
       idealSheafι g =
@@ -317,7 +317,7 @@ Both `Stacks.Immersion.conormalSheafFactorIso`s are pinned by
 `Stacks.Conormal.pullbackIdealSheafCompIso_hom_comp_isoOfCompEq_hom` for the factorization of
 `ι_U` through `i.coborderRange`. -/
 theorem conormalSheafFactorIso_hom_comp_conormalSheafIsoPullbackIdealSheaf_hom (i : Z ⟶ X)
-    [IsImmersion i] (U : X.Opens) (i' : Z ⟶ U.toScheme) [IsClosedImmersion i']
+    [IsImmersion i] (U : X.Opens) (i' : Z ⟶ U.toScheme) [AlgebraicGeometry.IsClosedImmersion i']
     (hfac : i' ≫ U.ι = i) :
     (conormalSheafFactorIso i.coborderRange i.liftCoborder).hom ≫
         (Stacks.Conormal.conormalSheafIsoPullbackIdealSheaf i U i' hfac).hom =

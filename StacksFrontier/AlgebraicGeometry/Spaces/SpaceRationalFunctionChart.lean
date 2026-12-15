@@ -100,17 +100,19 @@ coming from `choose_spec` are never matched syntactically against the ones in th
 * [Stacks Project, Tag 0EN3](https://stacks.math.columbia.edu/tag/0EN3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Zariski opens of an open immersion chart -/
 
@@ -578,7 +580,7 @@ theorem injective_rationalToMeromorphic :
       (Subfunctor.range D.chart.obj.hom).ι :=
     (IsIso.inv_comp_eq _).2 (Subfunctor.toRange_ι D.chart.obj.hom).symm
   have hle : Subfunctor.range D.chart.obj.hom ≤ W :=
-    Subfunctor.le_of_comp_eq_ι (inv (Subfunctor.toRange D.chart.obj.hom) ≫ D.factor) (by
+    CategoryTheory.Subfunctor.le_of_comp_eq_ι (inv (Subfunctor.toRange D.chart.obj.hom) ≫ D.factor) (by
       rw [Category.assoc, D.factor_comp]
       exact hι)
   have hfactor : Subfunctor.toRange D.chart.obj.hom ≫ Subfunctor.homOfLe hle = D.factor := by
@@ -597,3 +599,4 @@ end Meromorphic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

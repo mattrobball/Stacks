@@ -48,7 +48,7 @@ namespace CategoryTheory.Limits
 
 /-- An additive functor carries a morphism into a finite biproduct to the morphism into the
 biproduct of the images, through the comparison of the two biproducts. -/
-theorem map_biproduct_lift_comp_mapBiproduct_hom {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Limits.map_biproduct_lift_comp_mapBiproduct_hom {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Preadditive D] [HasFiniteBiproducts C] [HasFiniteBiproducts D]
     (F : C ⥤ D) [F.Additive] {J : Type} [Finite J] {A : C} (B : J → C) (g : ∀ j, A ⟶ B j) :
     F.map (biproduct.lift g) ≫ (F.mapBiproduct B).hom = biproduct.lift fun j => F.map (g j) := by
@@ -59,26 +59,26 @@ theorem map_biproduct_lift_comp_mapBiproduct_hom {C D : Type*} [Category* C] [Ca
 
 /-- An additive functor carries a morphism into a finite biproduct to an isomorphism once the
 morphism into the biproduct of the images is one. -/
-theorem isIso_map_biproduct_lift {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_map_biproduct_lift {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Preadditive D] [HasFiniteBiproducts C] [HasFiniteBiproducts D]
     (F : C ⥤ D) [F.Additive] {J : Type} [Finite J] {A : C}
     (B : J → C) (g : ∀ j, A ⟶ B j) (h : IsIso (biproduct.lift fun j => F.map (g j))) :
     IsIso (F.map (biproduct.lift g)) := by
   have h' : F.map (biproduct.lift g) =
       (biproduct.lift fun j => F.map (g j)) ≫ (F.mapBiproduct B).inv := by
-    rw [← map_biproduct_lift_comp_mapBiproduct_hom F B g, Category.assoc, Iso.hom_inv_id,
+    rw [← Stacks.CategoryTheory.Limits.map_biproduct_lift_comp_mapBiproduct_hom F B g, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
   rw [h']
   infer_instance
 
 /-- An additive functor which reflects isomorphisms detects that a morphism into a finite
 biproduct is an isomorphism. -/
-theorem isIso_biproduct_lift_of_isIso_map {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_biproduct_lift_of_isIso_map {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Preadditive D] [HasFiniteBiproducts C] [HasFiniteBiproducts D]
     (F : C ⥤ D) [F.Additive] [F.ReflectsIsomorphisms] {J : Type} [Finite J] {A : C}
     (B : J → C) (g : ∀ j, A ⟶ B j) (h : IsIso (biproduct.lift fun j => F.map (g j))) :
     IsIso (biproduct.lift g) :=
-  have := isIso_map_biproduct_lift F B g h
+  have := Stacks.CategoryTheory.Limits.isIso_map_biproduct_lift F B g h
   isIso_of_reflects_iso _ F
 
 end CategoryTheory.Limits
@@ -132,11 +132,11 @@ variable {X B : Scheme.{u}} (p : X ⟶ B)
 sections over an open inside it, the pullback of forms, which is bijective. -/
 theorem bijective_deRhamFormsPushforwardHom_app {U : X.Opens} (n : ℕ) (W : X.Opens) (hW : W ≤ U) :
     Function.Bijective
-      (((Scheme.Hom.deRhamFormsPushforwardHom U.ι p (U.ι ≫ p) (𝟙 B) (Category.comp_id _).symm).app
+      (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom U.ι p (U.ι ≫ p) (𝟙 B) (Category.comp_id _).symm).app
         (n : ℤ)).val.app (op W)) := by
-  have h := Scheme.Hom.bijective_relativeDifferentialFormsPullback_of_isOpenImmersion' U.ι p
+  have h := AlgebraicGeometry.Scheme.Hom.bijective_relativeDifferentialFormsPullback_of_isOpenImmersion' U.ι p
     (U.ι ≫ p) (Category.comp_id _).symm (n : ℤ) W (by rwa [Scheme.Opens.opensRange_ι])
-  rw [← Scheme.Hom.homEquiv_relativeDifferentialFormsMap]
+  rw [← AlgebraicGeometry.Scheme.Hom.homEquiv_relativeDifferentialFormsMap]
   exact h
 
 /-- The canonical map of de Rham complexes along the inclusion of an open subscheme, in one
@@ -144,44 +144,44 @@ degree, is bijective on sections over the opens inside it. -/
 theorem bijective_deRhamAbelianPushforwardMapPlus_f_app {U : X.Opens} (n : ℤ) (W : X.Opens)
     (hW : W ≤ U) :
     Function.Bijective
-      (((Scheme.Hom.deRhamAbelianPushforwardMapPlus U.ι p (U.ι ≫ p) (𝟙 B)
+      (((AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus U.ι p (U.ι ≫ p) (𝟙 B)
         (Category.comp_id _).symm).hom.f n).hom.app (op W)) := by
   by_cases hn : 0 ≤ n
   · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     have hf := HomologicalComplex.extendMap_mapHomologicalComplexExtendIso_f
       (F := Stacks.Cohomology.LerayLowDegree.abelianPushforward.{u, u} U.ι.base)
-      (SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras (U.ι ≫ p))
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (U.ι ≫ p))))
-      (Scheme.Hom.deRhamAbelianPushforwardMap U.ι p (U.ι ≫ p) (𝟙 B) (Category.comp_id _).symm)
+      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (U.ι ≫ p))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (U.ι ≫ p))))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap U.ι p (U.ι ≫ p) (𝟙 B) (Category.comp_id _).symm)
       ComplexShape.embeddingUpNat (i := k) (i' := (k : ℤ)) rfl
-    have hψ : (Scheme.Hom.deRhamAbelianPushforwardMapPlus U.ι p (U.ι ≫ p) (𝟙 B)
+    have hψ : (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus U.ι p (U.ι ≫ p) (𝟙 B)
         (Category.comp_id _).symm).hom.f (k : ℤ) = _ := hf
     rw [hψ]
     have h1 : Function.Bijective ((HomologicalComplex.extendXIso
-        (SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras p)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)))
+        (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)))
         ComplexShape.embeddingUpNat (i := k) (i' := (k : ℤ)) rfl).hom.hom.app (op W)) :=
       ConcreteCategory.bijective_of_isIso _
     have h3 : Function.Bijective (((Stacks.Cohomology.LerayLowDegree.abelianPushforward.{u, u}
         U.ι.base).map (HomologicalComplex.extendXIso
-        (SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras (U.ι ≫ p))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (U.ι ≫ p))))
+        (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (U.ι ≫ p))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (U.ι ≫ p))))
         ComplexShape.embeddingUpNat (i := k) (i' := (k : ℤ)) rfl).inv).hom.app (op W)) :=
       ConcreteCategory.bijective_of_isIso _
     have h2 := bijective_deRhamFormsPushforwardHom_app p k W hW
     exact h3.comp (h2.comp h1)
-  · have h0 : IsZero ((SheafOfModules.deRhamAbelianComplexInt (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))).X n) :=
-      HomologicalComplex.isZero_extend_X (SheafOfModules.deRhamAbelianComplex
-        (Scheme.Hom.deRhamAlgebras p) (SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras p))) ComplexShape.embeddingUpNat n fun k hk => hn (by
+  · have h0 : IsZero ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))).X n) :=
+      HomologicalComplex.isZero_extend_X (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p) (AlgebraicGeometry.SheafOfModules.deRhamDifferential
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))) ComplexShape.embeddingUpNat n fun k hk => hn (by
         rw [← hk]
         exact Int.natCast_nonneg k)
-    have h0' : IsZero ((Scheme.Hom.deRhamPushforwardPlus U.ι (U.ι ≫ p)).obj.X n) :=
+    have h0' : IsZero ((AlgebraicGeometry.Scheme.Hom.deRhamPushforwardPlus U.ι (U.ι ≫ p)).obj.X n) :=
       Functor.map_isZero (Stacks.Cohomology.LerayLowDegree.abelianPushforward.{u, u} U.ι.base)
-        (HomologicalComplex.isZero_extend_X (SheafOfModules.deRhamAbelianComplex
-        (Scheme.Hom.deRhamAlgebras (U.ι ≫ p)) (SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras (U.ι ≫ p)))) ComplexShape.embeddingUpNat n fun k hk => hn (by
+        (HomologicalComplex.isZero_extend_X (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (U.ι ≫ p)) (AlgebraicGeometry.SheafOfModules.deRhamDifferential
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (U.ι ≫ p)))) ComplexShape.embeddingUpNat n fun k hk => hn (by
         rw [← hk]
         exact Int.natCast_nonneg k))
     exact ⟨fun a b _ => (eq_zero_of_isZero_obj h0 W a).trans (eq_zero_of_isZero_obj h0 W b).symm,
@@ -211,7 +211,7 @@ include hdisj hcov in
 /-- **The de Rham complex of `X` is the biproduct of the direct images of the de Rham complexes of
 the pieces**, through the canonical maps of Section 07HX along the inclusions. -/
 theorem isIso_biproduct_lift_deRhamAbelianPushforwardMapPlus :
-    IsIso (biproduct.lift fun i => Scheme.Hom.deRhamAbelianPushforwardMapPlus (U i).ι p
+    IsIso (biproduct.lift fun i => AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus (U i).ι p
       ((U i).ι ≫ p) (𝟙 B) (Category.comp_id _).symm) := by
   refine isIso_biproduct_lift_plus _ _ fun n => ?_
   exact Stacks.ClopenDecomposition.isIso_biproduct_lift (X := X.carrier)
@@ -239,9 +239,9 @@ the canonical maps to the direct images of the de Rham complexes of the pieces i
 `H^m(X, Ω^•_{X/B}) ⟶ ∏ᵢ H^m(X, (U i)_*Ω^•_{U i/B})`. -/
 theorem bijective_hypercohomology_deRhamAbelianPushforwardMapPlus (m : ℤ) :
     Function.Bijective (fun z : ToType ((hypercohomologyFunctor X.carrier m).obj
-        (SheafOfModules.deRhamAbelianComplexPlus (Scheme.Hom.deRhamAlgebras p)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)))) => fun i =>
-      (hypercohomologyFunctor X.carrier m).map (Scheme.Hom.deRhamAbelianPushforwardMapPlus (U i).ι p
+        (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)))) => fun i =>
+      (hypercohomologyFunctor X.carrier m).map (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus (U i).ι p
         ((U i).ι ≫ p) (𝟙 B) (Category.comp_id _).symm) z) := by
   have := isIso_biproduct_lift_deRhamAbelianPushforwardMapPlus p U hdisj hcov
   let : (Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.CommShift ℤ :=
@@ -263,26 +263,26 @@ Weil Cohomology Theories, Section 45.12, as verified in the proof of Stacks, Lem
 is the disjoint union of finitely many open and closed subschemes `U i`, the pullbacks along the
 inclusions identify `H^m_{dR}(X/B)` with `∏ᵢ H^m_{dR}(U i/B)`. -/
 theorem bijective_deRhamCohomologyPullback (m : ℤ) :
-    Function.Bijective (fun z : ToType (Scheme.Hom.deRhamCohomology p m) => fun i =>
-      (Scheme.Hom.deRhamCohomologyPullback (U i).ι p ((U i).ι ≫ p) (𝟙 B)
+    Function.Bijective (fun z : ToType (AlgebraicGeometry.Scheme.Hom.deRhamCohomology p m) => fun i =>
+      (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback (U i).ι p ((U i).ι ≫ p) (𝟙 B)
         (Category.comp_id _).symm m).hom z) := by
   let φ := fun i => (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} m).map
       ((Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
-        (Scheme.Hom.deRhamPushforwardToDerived (U i).ι ((U i).ι ≫ p)) ≫
-      (Scheme.Hom.derivedSectionsPushforwardIso (U i).ι).inv.app
-        (DerivedCategory.Plus.Q.obj (SheafOfModules.deRhamAbelianComplexPlus
-          (Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))))))
+        (AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived (U i).ι ((U i).ι ≫ p)) ≫
+      (AlgebraicGeometry.Scheme.Hom.derivedSectionsPushforwardIso (U i).ι).inv.app
+        (DerivedCategory.Plus.Q.obj (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras ((U i).ι ≫ p))))))
   have hR : ∀ i, Function.Bijective (φ i) := by
     intro i
     have : IsClosedImmersion (U i).ι := IsClosedImmersion.of_isPreimmersion (U i).ι
       (by rw [Scheme.Opens.range_ι]; exact (hU i).isClosed)
     exact ConcreteCategory.bijective_of_isIso _
-  have hsplit : ∀ i (z : ToType (Scheme.Hom.deRhamCohomology p m)),
-      (Scheme.Hom.deRhamCohomologyPullback (U i).ι p ((U i).ι ≫ p) (𝟙 B)
+  have hsplit : ∀ i (z : ToType (AlgebraicGeometry.Scheme.Hom.deRhamCohomology p m)),
+      (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback (U i).ι p ((U i).ι ≫ p) (𝟙 B)
         (Category.comp_id _).symm m).hom z =
       (φ i).hom ((hypercohomologyFunctor X.carrier m).map
-        (Scheme.Hom.deRhamAbelianPushforwardMapPlus
+        (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus
           (U i).ι p ((U i).ι ≫ p) (𝟙 B) (Category.comp_id _).symm) z) := by
     intro i z
     change ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} m).map (_ ≫ _)).hom z = _

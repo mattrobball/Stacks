@@ -110,13 +110,15 @@ the nose.
 * [Stacks Project, Tag 07B7](https://stacks.math.columbia.edu/tag/07B7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u w t
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 /-- **A functor factoring through a localization does so uniquely up to a unique isomorphism.**
 Given a functor `F` inverting a class of morphisms `W` and a localization functor `L` for `W`,
@@ -174,8 +176,9 @@ theorem isClosedUnderIsomorphisms_derivedCategoryB
 end DerivedCategoryB
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -233,7 +236,7 @@ variable [EssentiallySmall.{u} 𝒳.val.val.obj]
     𝒳.val.isFiberedInGroupoids)]
   [(locallyQuasicoherentFlatBaseChangeFppfModules B E h S hS 𝒳).IsClosedUnderIsomorphisms]
   [(derivedLocallyQuasicoherentFlatBaseChange B E h S hS 𝒳).IsTriangulated]
-  [(parasiticModules.{u, w, u} B S hS 𝒳 .fppf).IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (parasiticModules.{u, w, u} B S hS 𝒳 .fppf))]
   (hinc : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids,
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS 𝒳.val.val.p
@@ -390,10 +393,11 @@ theorem cohomologyDerivedCategoryQuasicoherent_uniq (i : ℤ)
       Functor.whiskerLeft (toDerivedCategoryQuasicoherent B E h S hS 𝒳) e.hom ≫
           (cohomologyDerivedCategoryQuasicoherentFac B E h S hS 𝒳 hinc hclosed hpres hls hlsD
             hwp hsep i hhom hQker).hom = α.hom :=
-  Localization.existsUnique_isoLift _ _ _ _ G α
+  CategoryTheory.Localization.existsUnique_isoLift _ _ _ _ G α
 
 end Cohomology
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

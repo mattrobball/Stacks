@@ -24,15 +24,16 @@ This file shows that rig-étaleness over `(A, IA)` implies rig-étaleness over `
 * [Stacks Project, Tag 0AKG](https://stacks.math.columbia.edu/tag/0AKG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Rig
 
 universe u
 
-open Algebra in
+open _root_.Algebra in
 /-- The naive cotangent complex of `C` over `R` is isomorphic to that over `R'`, for a ring
 isomorphism `e : R ≃+* R'` compatible with the two structure maps into `C`. -/
 private def naiveCotangentComplexIsoOfRingEquiv
@@ -287,3 +288,4 @@ public theorem isRigEtaleOver_comp_algebraMap_of_isRigEtaleOver
 end Rig
 
 end
+end Stacks

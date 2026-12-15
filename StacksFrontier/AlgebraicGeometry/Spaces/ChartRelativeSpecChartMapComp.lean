@@ -85,20 +85,22 @@ and 01SA are registered where they are proved, and Definition 0822 is not reache
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AffineAlgebraEquivalence
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Composition of restrictions of charts to an open -/
 
 section OpenRestrict
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The restriction to an open and its preimage of a composite of morphisms of the big fppf
@@ -109,7 +111,7 @@ theorem openSubSchemeHomOfRestrict_comp {A A' A'' : BigFppfOver B S hS}
     openSubSchemeHomOfRestrict (τ ≫ σ) O =
       openSubSchemeHomOfRestrict τ ((BigFppfOver.toScheme B S hS).map σ ⁻¹ᵁ O) ≫
         openSubSchemeHomOfRestrict σ O :=
-  B.inclusion.map_injective (morphismRestrict_comp ((BigFppfOver.toScheme B S hS).map τ)
+  B.inclusion.map_injective (AlgebraicGeometry.morphismRestrict_comp ((BigFppfOver.toScheme B S hS).map τ)
     ((BigFppfOver.toScheme B S hS).map σ) O)
 
 /-- The restriction to an open and its preimage of a composite of morphisms of the big fppf
@@ -137,7 +139,7 @@ end OpenRestrict
 
 section Comparison
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     {V'' V' V : SmallEtale B S hS X.obj} (h' : V'' ⟶ V') (h : V' ⟶ V)
 
@@ -219,7 +221,7 @@ end Comparison
 
 section ComparisonNaturality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) {A C : AlgebraSheaf.{u, u} B S hS X.obj X.property} (α : A ⟶ C)
     {V' V : SmallEtale B S hS X.obj} (h : V' ⟶ V)
 
@@ -276,7 +278,7 @@ end ComparisonNaturality
 
 section Cocycle
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent)
 
@@ -340,7 +342,7 @@ theorem chartRelativeSpecChartMap_id (V : SmallEtale B S hS X.obj) :
       𝟙 (chartRelativeSpec B S hS X A hA V) := by
   have : IsIso (chartRelativeSpecChartMap B S hS X A hA (𝟙 V)) :=
     chartRelativeSpecChartMap_of_isStableUnderBaseChange B S hS X A hA (𝟙 V)
-      (MorphismProperty.isomorphisms Scheme.{u})
+      (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
       (show IsIso (chartSchemeMap (𝟙 V)) from
         show IsIso (𝟙 (chartScheme V)) from inferInstance)
   have hidem := chartRelativeSpecChartMap_comp B S hS X A hA (𝟙 V) (𝟙 V)
@@ -354,3 +356,4 @@ end Cocycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -75,17 +75,17 @@ variable {X : Scheme.{u}}
 
 /-- **An ideal sheaf on a Noetherian scheme is coherent**: it is a quasi-coherent submodule of
 the structure sheaf, which is coherent by [Stacks, Tag 01XZ]. -/
-theorem isCoherent_unitSubmodule [IsNoetherian X] (I : X.IdealSheafData) :
-    I.unitSubmodule.toSheafOfModules.IsCoherent :=
+theorem isCoherent_unitSubmodule [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) :
+    (Root.SheafOfModules.IsCoherent (Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules) :=
   IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule (SheafOfModules.unit X.ringCatSheaf)
-    I.unitSubmodule (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_isQuasicoherent I)
+    (Scheme.IdealSheafData.unitSubmodule I) (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_isQuasicoherent I)
 
 /-- **An ideal sheaf on a Noetherian scheme is of finite type**, which is the hypothesis the
 quasi-coherence and stalk assertions of [Stacks, Tag 01PO] place on their ideal. -/
-theorem isFiniteType_unitSubmodule [IsNoetherian X] (I : X.IdealSheafData) :
-    I.unitSubmodule.toSheafOfModules.IsFiniteType :=
+theorem isFiniteType_unitSubmodule [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) :
+    (Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules.IsFiniteType :=
   have := isCoherent_unitSubmodule I
-  _root_.SheafOfModules.IsCoherent.isFiniteType
+  Root.SheafOfModules.IsCoherent.isFiniteType
 
 end Stacks.AlgebraicGeometry.Tag01YEIntegralReduction
 

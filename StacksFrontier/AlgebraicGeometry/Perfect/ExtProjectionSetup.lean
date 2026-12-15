@@ -28,7 +28,7 @@ about `N = E ⊗^𝐋_{𝒪_X} 𝒢` that the projection formula of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.SupportedProjectionFormula (DX HasQuasicoherentCohomology)
 
 universe u
@@ -45,8 +45,8 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (E : DerivedCategory (OXMod.{u, u} X.t
 /-- **`E ⊗^𝐋 𝒢` has quasi-coherent cohomology sheaves**: they are coherent
 (`Stacks.Cohomology.PerfectPushforward.isCoherent_homology_derivedTensor`) on the locally
 Noetherian scheme `X`. -/
-theorem hasQuasicoherentCohomology_derivedTensorG [IsNoetherian S] [LocallyOfFiniteType f]
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+theorem hasQuasicoherentCohomology_derivedTensorG [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : PerfectPushforward.FlatProperSupportComplex f G) :
     HasQuasicoherentCohomology
       (Stacks.Cohomology.ExtProjectionFormula.derivedTensorG E G : DX X) := by
@@ -63,7 +63,7 @@ theorem hasQuasicoherentCohomology_derivedTensorG [IsNoetherian S] [LocallyOfFin
 /-- **The cohomology sheaves of `E ⊗^𝐋 𝒢` are supported on any closed set containing the supports
 of the terms of `𝒢`**, in the stalkwise form of [Stacks, Tag 08DF]. -/
 theorem cohomologySupportedOn_derivedTensorG
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (Z : Set X)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (Z : Set X)
     (hZ : ∀ q : ℤ, SheafOfModules.supp (G.X q) ⊆ Z) :
     Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn
       (structureSheafRing X.toRingedSpace) Z
@@ -84,13 +84,13 @@ theorem cohomologySupportedOn_derivedTensorG
 finite type, a closed subset `Z ⊆ X` proper over `S` lies in an open `U` such that `U ⟶ X` and
 `U ⟶ X ⟶ S` are quasi-compact and quasi-separated: `U` is the union of finitely many affine
 opens, hence a Noetherian scheme, and `X` is locally Noetherian, hence quasi-separated. -/
-theorem exists_supportOpen [IsNoetherian S] [LocallyOfFiniteType f] (Z : Closeds X)
-    (hZ : IsProperOver f Z) :
+theorem exists_supportOpen [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] (Z : Closeds X)
+    (hZ : AlgebraicGeometry.IsProperOver f Z) :
     ∃ U : X.Opens, (Z : Set X) ⊆ U ∧ QuasiCompact U.ι ∧ QuasiSeparated U.ι ∧
       QuasiCompact (U.ι ≫ f) ∧ QuasiSeparated (U.ι ≫ f) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  obtain ⟨U, hU, hZU⟩ := exists_isCompact_opens_superset_of_isProperOver f Z hZ
-  have : IsNoetherian U.toScheme := isNoetherian_of_isCompact_opens U hU
+  obtain ⟨U, hU, hZU⟩ := AlgebraicGeometry.exists_isCompact_opens_superset_of_isProperOver f Z hZ
+  have : AlgebraicGeometry.IsNoetherian U.toScheme := AlgebraicGeometry.isNoetherian_of_isCompact_opens U hU
   exact ⟨U, hZU, inferInstance, inferInstance, inferInstance, inferInstance⟩
 
 end Stacks.Cohomology.ExtProjectionSetup

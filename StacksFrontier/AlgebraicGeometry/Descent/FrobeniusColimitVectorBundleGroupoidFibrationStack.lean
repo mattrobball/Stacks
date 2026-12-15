@@ -49,16 +49,18 @@ pseudofunctor is not the one the fibres were built from; the identification of t
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -67,9 +69,9 @@ include hpS
 topology exactly when its pseudofunctor in groupoids is a stack for that topology.** -/
 theorem isStack_frobeniusVectorBundleGroupoidFibration_iff
     (J : GrothendieckTopology (BigHOver B S hS)) :
-    (frobeniusVectorBundleGroupoidFibration B S hS p hpS).IsStack J ↔
+    (CategoryTheory.Functor.IsStack (frobeniusVectorBundleGroupoidFibration B S hS p hpS) J) ↔
       (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).IsStack J :=
-  CoGrothendieck.isStack_forget_iff.{u, u + 1, u, u + 1}
+  CategoryTheory.Pseudofunctor.CoGrothendieck.isStack_forget_iff.{u, u + 1, u, u + 1}
     (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS) J
 
 /-- **The structure functor of Stacks Tag 0EXE is a stack in groupoids for a topology as soon as
@@ -82,8 +84,8 @@ come from `AlgebraicGeometry.isStack_frobeniusVectorBundleGroupoidFibration_iff`
 theorem isStackInGroupoids_frobeniusVectorBundleGroupoidFibration
     {J : GrothendieckTopology (BigHOver B S hS)}
     (hF : (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).IsStack J) :
-    (frobeniusVectorBundleGroupoidFibration B S hS p hpS).IsStackInGroupoids.{u + 1} J :=
-  CoGrothendieck.isStackInGroupoids_forget.{u + 1, u, u + 1, u, u + 1}
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (frobeniusVectorBundleGroupoidFibration B S hS p hpS) J) :=
+  CategoryTheory.Pseudofunctor.CoGrothendieck.isStackInGroupoids_forget.{u + 1, u, u + 1, u, u + 1}
     (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS) hF
     (frobeniusVectorBundleGroupoidFibration_isFiberedInGroupoids B S hS p hpS)
 
@@ -116,10 +118,11 @@ theorem isStackInGroupoids_frobeniusVectorBundleGroupoidFibration_of_generatorSq
       (frobeniusVectorBundleGroupoidFibration B S hS p hpS))
     (h4 : BigHOver.IsTwoGeneratorAlmostBlowUpStack B S hS
       (frobeniusVectorBundleGroupoidFibration B S hS p hpS)) :
-    (frobeniusVectorBundleGroupoidFibration B S hS p hpS).IsStackInGroupoids.{u + 1}
-      (BigHOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (frobeniusVectorBundleGroupoidFibration B S hS p hpS)
+      (BigHOver.topology B S hS)) :=
   BigHOver.isStackInGroupoids_of_generatorSquares h1 h2 h3 h4
 
 end AlgebraicGeometry
 
 end
+end Stacks

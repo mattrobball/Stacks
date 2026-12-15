@@ -27,7 +27,8 @@ a procyclic group, which is at most `d` by the tangent space computation. A quot
 
 @[expose] public noncomputable section
 
-open IsLocalRing Stacks.GroupCohomology groupCohomology
+namespace Stacks
+open _root_.IsLocalRing Stacks.GroupCohomology groupCohomology
 
 universe u v
 
@@ -51,7 +52,7 @@ lemma ofList_ofFn {P : Type*} [CommRing P] {r : ℕ} (f : Fin r → P) :
 
 /-- **Artin–Rees**: there is `k` such that an element of `J` lying in `I * J ⊔ I ^ (k + 1)`
 already lies in `I * J`. -/
-private theorem _root_.Ideal.exists_mem_mul_of_mem_mul_sup_pow {P : Type*} [CommRing P]
+private theorem _root_.Stacks.Ideal.exists_mem_mul_of_mem_mul_sup_pow {P : Type*} [CommRing P]
     [IsNoetherianRing P] (I J : Ideal P) :
     ∃ k, ∀ z ∈ J, z ∈ I * J ⊔ I ^ (k + 1) → z ∈ I * J := by
   obtain ⟨k, hk⟩ := Ideal.exists_pow_inf_eq_pow_smul I (J : Submodule P P)
@@ -155,3 +156,4 @@ theorem flat_of_vanishesTwo
   exact h.flat hreg
 
 end Deformation.IsUniversalFixedDeterminantDeformation
+end Stacks

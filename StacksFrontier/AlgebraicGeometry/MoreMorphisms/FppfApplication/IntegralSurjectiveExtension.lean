@@ -63,6 +63,7 @@ for an arbitrary open subscheme. Both are declared in the module
 * [Stacks Project, Tag 0CNX](https://stacks.math.columbia.edu/tag/0CNX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -70,6 +71,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CNX**, in corrected form, with `U` retrocompact in `S`: a surjective
 integral morphism over a retrocompact open subscheme extends to a surjective integral morphism
@@ -82,104 +84,104 @@ arbitrary open, see exists_integral_surjective_extension_and_not_forall): a surj
 integral V ⟶ U extends to a surjective integral morphism over S whose base change along \
 U ↪ S is V, as schemes over U"]
 theorem exists_integral_surjective_extension
-    {S : Scheme.{u}} (U : S.Opens) [QuasiCompact U.ι]
-    {V : Scheme.{u}} (f : V ⟶ U.toScheme) [IsIntegralHom f] [Surjective f] :
-    ∃ (W : Scheme.{u}) (g : W ⟶ S),
-      IsIntegralHom g ∧ Surjective g ∧
+    {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) [AlgebraicGeometry.QuasiCompact U.ι]
+    {V : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U.toScheme) [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.Surjective f] :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ S),
+      AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
         Nonempty (Over.mk f ≅ (Over.pullback U.ι).obj (Over.mk g)) := by
-  let : MorphismProperty.RespectsIso @IsIntegralHom :=
+  let : MorphismProperty.RespectsIso @AlgebraicGeometry.IsIntegralHom :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let q : V ⟶ S := f ≫ U.ι
-  have hqCompact : QuasiCompact q := by infer_instance
-  have hqSeparated : QuasiSeparated q := by infer_instance
+  have hqCompact : AlgebraicGeometry.QuasiCompact q := by infer_instance
+  have hqSeparated : AlgebraicGeometry.QuasiSeparated q := by infer_instance
   let T : Closeds S := ⟨(U : Set S)ᶜ, U.is_open'.isClosed_compl⟩
-  let I := Scheme.IdealSheafData.vanishingIdeal T
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
   let zι : I.subscheme ⟶ S := I.subschemeι
   have hzRange : Set.range zι = (U : Set S)ᶜ := by
-    rw [Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   let W := q.normalization ⨿ I.subscheme
   let g : W ⟶ S := coprod.desc q.fromNormalization zι
-  have hgIntegral : IsIntegralHom g := by infer_instance
-  have hgSurjective : Surjective g := by
+  have hgIntegral : AlgebraicGeometry.IsIntegralHom g := by infer_instance
+  have hgSurjective : AlgebraicGeometry.Surjective g := by
     refine ⟨fun s => ?_⟩
     by_cases hs : s ∈ (U : Set S)
     · obtain ⟨v, hv⟩ := f.surjective ⟨s, hs⟩
       refine ⟨(coprod.inl : q.normalization ⟶ W) (q.toNormalization v), ?_⟩
       change coprod.desc q.fromNormalization zι
         ((coprod.inl : q.normalization ⟶ W) (q.toNormalization v)) = s
-      rw [← Scheme.Hom.comp_apply, coprod.inl_desc, ← Scheme.Hom.comp_apply,
-        Scheme.Hom.toNormalization_fromNormalization]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
+        AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization]
       change (f ≫ U.ι) v = s
-      rw [Scheme.Hom.comp_apply, hv]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hv]
       rfl
     · obtain ⟨z, hz⟩ : s ∈ Set.range zι := by rwa [hzRange]
       refine ⟨(coprod.inr : I.subscheme ⟶ W) z, ?_⟩
       change coprod.desc q.fromNormalization zι ((coprod.inr : I.subscheme ⟶ W) z) = s
-      rwa [← Scheme.Hom.comp_apply, coprod.inr_desc]
+      rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
   let Q : q.normalization.Opens := q.fromNormalization ⁻¹ᵁ U
   let j : Q.toScheme ⟶ W := Q.ι ≫ (coprod.inl : q.normalization ⟶ W)
   have hcomm : j ≫ g = q.fromNormalization.resLE U Q (by simp [Q]) ≫ U.ι := by
-    simp only [j, g, Category.assoc, coprod.inl_desc, Scheme.Hom.resLE_comp_ι]
-  have hjRange : g ⁻¹ᵁ Scheme.Hom.opensRange U.ι = j.opensRange := by
+    simp only [j, g, Category.assoc, coprod.inl_desc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
+  have hjRange : g ⁻¹ᵁ AlgebraicGeometry.Scheme.Hom.opensRange U.ι = j.opensRange := by
     ext x
     change g x ∈ Set.range U.ι ↔ x ∈ Set.range j
     constructor
     · intro hx
-      obtain ⟨a, rfl⟩ := (coprodMk _ _).surjective x
+      obtain ⟨a, rfl⟩ := (AlgebraicGeometry.coprodMk _ _).surjective x
       cases a with
       | inl a =>
-          rw [coprodMk_inl] at hx
+          rw [AlgebraicGeometry.coprodMk_inl] at hx
           have hxU : q.fromNormalization a ∈ U := by
             have hx' : g ((coprod.inl : q.normalization ⟶ W) a) ∈ (U : Set S) := by
               simpa using hx
             change (coprod.desc q.fromNormalization zι)
               ((coprod.inl : q.normalization ⟶ W) a) ∈ (U : Set S) at hx'
-            rwa [← Scheme.Hom.comp_apply, coprod.inl_desc] at hx'
+            rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc] at hx'
           refine ⟨⟨a, hxU⟩, ?_⟩
-          rw [coprodMk_inl]
+          rw [AlgebraicGeometry.coprodMk_inl]
           change (coprod.inl : q.normalization ⟶ W) (Q.ι ⟨a, hxU⟩) =
             (coprod.inl : q.normalization ⟶ W) a
-          rw [Scheme.Opens.ι_apply]
+          rw [AlgebraicGeometry.Scheme.Opens.ι_apply]
       | inr z =>
-          rw [coprodMk_inr] at hx
+          rw [AlgebraicGeometry.coprodMk_inr] at hx
           have hxU : zι z ∈ U := by
             have hx' : g ((coprod.inr : I.subscheme ⟶ W) z) ∈ (U : Set S) := by
               simpa using hx
             change (coprod.desc q.fromNormalization zι)
               ((coprod.inr : I.subscheme ⟶ W) z) ∈ (U : Set S) at hx'
-            rwa [← Scheme.Hom.comp_apply, coprod.inr_desc] at hx'
+            rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc] at hx'
           have hz' : zι z ∈ (U : Set S)ᶜ := by
             rw [← hzRange]
             exact ⟨z, rfl⟩
           exact (hz' hxU).elim
     · rintro ⟨y, rfl⟩
       change g ((Q.ι ≫ (coprod.inl : q.normalization ⟶ W)) y) ∈ Set.range U.ι
-      rw [← Scheme.Hom.comp_apply, hcomm]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomm]
       exact ⟨q.fromNormalization.resLE U Q (by simp [Q]) y, rfl⟩
   have hQPullback : IsPullback (q.fromNormalization.resLE U Q (by simp [Q])) j U.ι g :=
-    IsOpenImmersion.isPullback _ _ _ _ hcomm hjRange
+    AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ hcomm hjRange
   let qPullIso := hQPullback.flip.isoPullback
   have hfPullback : IsPullback f (𝟙 V) U.ι q := by
-    apply IsOpenImmersion.isPullback
+    apply AlgebraicGeometry.IsOpenImmersion.isPullback
     · simp [q]
     · ext x
       simp [q]
   let fPullIso := hfPullback.flip.isoPullback
-  have hPullIntegral : IsIntegralHom (pullback.snd q U.ι) := by
-    apply (MorphismProperty.cancel_left_of_respectsIso @IsIntegralHom fPullIso.hom _).mp
+  have hPullIntegral : AlgebraicGeometry.IsIntegralHom (pullback.snd q U.ι) := by
+    apply (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsIntegralHom fPullIso.hom _).mp
     rw [hfPullback.flip.isoPullback_hom_snd]
     infer_instance
-  have hSmooth : Smooth U.ι := inferInstance
+  have hSmooth : AlgebraicGeometry.Smooth U.ι := inferInstance
   have hNormPullIso : IsIso (q.normalizationPullback U.ι) := inferInstance
-  let pNormIso := asIso (Scheme.Hom.toNormalization (pullback.snd q U.ι))
+  let pNormIso := asIso (AlgebraicGeometry.Scheme.Hom.toNormalization (pullback.snd q U.ι))
   let normBaseIso := asIso (q.normalizationPullback U.ι)
   let qRestr : Q.toScheme ⟶ U.toScheme :=
     q.fromNormalization.resLE U Q (by simp [Q])
   have hQBase : IsPullback qRestr Q.ι U.ι q.fromNormalization := by
-    apply IsOpenImmersion.isPullback
-    · simp [Q, qRestr, Scheme.Hom.resLE_comp_ι]
+    apply AlgebraicGeometry.IsOpenImmersion.isPullback
+    · simp [Q, qRestr, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
     · ext x
       simp [Q]
   let qRestrIso := hQBase.flip.isoPullback
@@ -196,10 +198,10 @@ theorem exists_integral_surjective_extension
       _ = fPullIso.hom ≫ pNormIso.hom ≫ normBaseIso.hom ≫
           pullback.snd q.fromNormalization U.ι := by rw [hqRestrIso]
       _ = f := by
-        change fPullIso.hom ≫ Scheme.Hom.toNormalization (pullback.snd q U.ι) ≫
-          Scheme.Hom.normalizationPullback q U.ι ≫ pullback.snd q.fromNormalization U.ι = f
-        rw [← Category.assoc, Scheme.Hom.normalizationPullback_snd,
-          Category.assoc, Scheme.Hom.toNormalization_fromNormalization,
+        change fPullIso.hom ≫ AlgebraicGeometry.Scheme.Hom.toNormalization (pullback.snd q U.ι) ≫
+          AlgebraicGeometry.Scheme.Hom.normalizationPullback q U.ι ≫ pullback.snd q.fromNormalization U.ι = f
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.normalizationPullback_snd,
+          Category.assoc, AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization,
           hfPullback.flip.isoPullback_hom_snd]
   refine ⟨W, g, hgIntegral, hgSurjective, ⟨Over.isoMk (e.trans qPullIso) ?_⟩⟩
   dsimp [qPullIso]
@@ -208,3 +210,4 @@ theorem exists_integral_surjective_extension
 end AlgebraicGeometry
 
 end
+end Stacks

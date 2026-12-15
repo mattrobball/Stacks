@@ -29,18 +29,19 @@ translations that the proof of Stacks 07Y1 needs in the direction from `F` to `�
 * [Stacks Project, Tag 07WP](https://stacks.math.columbia.edu/tag/07WP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace Deformation.Artin
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Condition (RS) in the functor form gives condition (RS) of Stacks 07WP for `𝒮_F`.** The
 fibres of `𝒮_F` are discrete, so the comparison functor of Stacks 07WP is, up to the
@@ -48,16 +49,16 @@ identification of the objects of a fibre with elements of `F`, the map
 `F(Y') ⟶ F(Y) ×_{F(X)} F(X')`: its bijectivity gives essential surjectivity and fullness, and
 faithfulness is automatic. -/
 theorem satisfiesRS_fibredCategory_of_satisfiesRSFunctor (h : SatisfiesRSFunctor B S hS F) :
-    SatisfiesRS B S hS (Stack.fibredCategory B S hS F).val.p
-      (Stack.fibredCategory B S hS F).isFiberedInGroupoids := by
+    SatisfiesRS B S hS (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p
+      (AlgebraicGeometry.Stack.fibredCategory B S hS F).isFiberedInGroupoids := by
   intro X X' Y Y' i j i' j' w hX hX' hY hY' hX₁ hX'₁ hY₁ hY'₁ hci hpo
-  let : (Stack.fibredCategory B S hS F).val.p.IsFibered :=
-    (Stack.fibredCategory B S hS F).isFiberedInGroupoids.isFibered
-  let p := (Stack.fibredCategory B S hS F).val.p
-  let c := p.chosenPullbacks
+  let : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.IsFibered :=
+    (AlgebraicGeometry.Stack.fibredCategory B S hS F).isFiberedInGroupoids.isFibered
+  let p := (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p
+  let c := (CategoryTheory.Functor.chosenPullbacks p)
   let G := fiberSquareComparison p c j i j' i' w.symm
   have hRS := h i j i' j' w hX hX' hY hY' hX₁ hX'₁ hY₁ hY'₁ hci hpo
-  have eq_of_pullback_hom : ∀ {V U : BigFppfOver B S hS} (g : V ⟶ U) {a b : F.obj (op U)},
+  have eq_of_pullback_hom : ∀ {V U : AlgebraicGeometry.BigFppfOver B S hS} (g : V ⟶ U) {a b : F.obj (op U)},
       (((c.pullbackFunctor g).obj (fibredCategoryFiberMk a) : p.Fiber V) ⟶
         (c.pullbackFunctor g).obj (fibredCategoryFiberMk b)) → F.map g.op a = F.map g.op b := by
     intro V U g a b φ
@@ -104,44 +105,44 @@ theorem eq_of_eq_eqToHom_comp_comp_eqToHom {C : Type*} [Category C] {X Y : C} (g
   simpa using h
 
 /-- The element named by an object of a fibre of `𝒮_F` given by an element is that element. -/
-theorem presheafFiberElement_fiberMk {V : BigFppfOver B S hS} (t : F.obj (op V)) :
-    Stack.presheafFiberElement B S hS F (fibredCategoryFiberMk t) = t := rfl
+theorem presheafFiberElement_fiberMk {V : AlgebraicGeometry.BigFppfOver B S hS} (t : F.obj (op V)) :
+    AlgebraicGeometry.Stack.presheafFiberElement B S hS F (fibredCategoryFiberMk t) = t := rfl
 
 /-- A morphism of `𝒮_F` between objects given by elements, lying over `f`, lies over `f` as a
 morphism of the site: its base is `f`. -/
-theorem base_eq_of_isHomLift {V U : BigFppfOver B S hS} {t : F.obj (op V)} {t' : F.obj (op U)}
+theorem base_eq_of_isHomLift {V U : AlgebraicGeometry.BigFppfOver B S hS} {t : F.obj (op V)} {t' : F.obj (op U)}
     (f : V ⟶ U) (φ : (fibredCategoryFiberMk t).val ⟶ (fibredCategoryFiberMk t').val)
-    (hφ : (Stack.fibredCategory B S hS F).val.p.IsHomLift f φ) : φ.base = f := by
-  have h := IsHomLift.fac' (Stack.fibredCategory B S hS F).val.p f φ
+    (hφ : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.IsHomLift f φ) : φ.base = f := by
+  have h := IsHomLift.fac' (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p f φ
   exact eq_of_eq_eqToHom_comp_comp_eqToHom _ _ _ _ h
 
 /-- A morphism of `𝒮_F` between objects given by elements, lying over `f`, shows that the element
 of the source is the pullback along `f` of the element of the target. -/
-private theorem eq_map_of_isHomLift {V U : BigFppfOver B S hS} {t : F.obj (op V)}
+private theorem eq_map_of_isHomLift {V U : AlgebraicGeometry.BigFppfOver B S hS} {t : F.obj (op V)}
     {t' : F.obj (op U)} (f : V ⟶ U) (φ : (fibredCategoryFiberMk t).val ⟶
         (fibredCategoryFiberMk t').val)
-    (hφ : (Stack.fibredCategory B S hS F).val.p.IsHomLift f φ) : t = F.map f.op t' := by
+    (hφ : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.IsHomLift f φ) : t = F.map f.op t' := by
   have h := fiber_as_eq_of_hom φ
   rwa [base_eq_of_isHomLift f φ hφ] at h
 
 /-- Descent of objects for `𝒮_F` along a cone whose image under `F` is a colimit: every element of
 `F` at the cone point comes from a stage. -/
 private theorem descentObj_fibredCategory_of_isColimit {I : Type u} [Category.{u} I]
-    {D : I ⥤ BigFppfOver B S hS} {c : Cone D} (hcol : IsColimit (F.mapCocone c.op)) :
-    DescentObj (Stack.fibredCategory B S hS F).val.p D c := by
+    {D : I ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : Cone D} (hcol : IsColimit (F.mapCocone c.op)) :
+    DescentObj (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p D c := by
   intro x
   obtain ⟨t, rfl⟩ := exists_eq_fibredCategoryFiberMk x
   obtain ⟨⟨i⟩, a, ha⟩ := Types.jointly_surjective_of_isColimit hcol t
-  obtain ⟨δ, hδ⟩ := Stack.presheafFiberHom B S hS F (c.π.app i) (fibredCategoryFiberMk t)
+  obtain ⟨δ, hδ⟩ := AlgebraicGeometry.Stack.presheafFiberHom B S hS F (c.π.app i) (fibredCategoryFiberMk t)
     (fibredCategoryFiberMk a) ha
   exact ⟨i, fibredCategoryFiberMk a, δ, hδ⟩
 
 /-- Descent of morphisms for `𝒮_F` along a cofiltered cone whose image under `F` is a colimit:
 two elements at a stage with the same image at the cone point agree at a later stage. -/
 private theorem descentHom_fibredCategory_of_isColimit {I : Type u} [Category.{u} I]
-    [IsCofiltered I] {D : I ⥤ BigFppfOver B S hS} {c : Cone D}
+    [IsCofiltered I] {D : I ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : Cone D}
     (hcol : IsColimit (F.mapCocone c.op)) :
-    DescentHom (Stack.fibredCategory B S hS F).val.p D c := by
+    DescentHom (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p D c := by
   intro i xi yi x y δ ε hδ hε φ hφ
   obtain ⟨a, rfl⟩ := exists_eq_fibredCategoryFiberMk xi
   obtain ⟨b, rfl⟩ := exists_eq_fibredCategoryFiberMk yi
@@ -159,13 +160,13 @@ private theorem descentHom_fibredCategory_of_isColimit {I : Type u} [Category.{u
   let a' := F.map (D.map s').op a
   have hka : F.map (c.π.app k).op a' = t := by
     rw [ht, ← Functor.map_comp_apply, ← op_comp, c.w s']
-  obtain ⟨dx, hdx⟩ := Stack.presheafFiberHom B S hS F (D.map s')
+  obtain ⟨dx, hdx⟩ := AlgebraicGeometry.Stack.presheafFiberHom B S hS F (D.map s')
     (fibredCategoryFiberMk a') (fibredCategoryFiberMk a) rfl
-  obtain ⟨dy, hdy⟩ := Stack.presheafFiberHom B S hS F (D.map s')
+  obtain ⟨dy, hdy⟩ := AlgebraicGeometry.Stack.presheafFiberHom B S hS F (D.map s')
     (fibredCategoryFiberMk a') (fibredCategoryFiberMk b) hs'.symm
-  obtain ⟨δk, hδk⟩ := Stack.presheafFiberHom B S hS F (c.π.app k)
+  obtain ⟨δk, hδk⟩ := AlgebraicGeometry.Stack.presheafFiberHom B S hS F (c.π.app k)
     (fibredCategoryFiberMk t) (fibredCategoryFiberMk a') hka
-  obtain ⟨ψ, hψ⟩ := Stack.presheafFiberHom B S hS F (𝟙 (D.obj k))
+  obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.Stack.presheafFiberHom B S hS F (𝟙 (D.obj k))
     (fibredCategoryFiberMk a') (fibredCategoryFiberMk a') (by simp)
   refine ⟨k, s', fibredCategoryFiberMk a', fibredCategoryFiberMk a', dx, dy, δk, ψ,
     hdx, hdy, hδk, hψ, ?_, ?_⟩
@@ -184,14 +185,14 @@ private theorem descentHom_fibredCategory_of_isColimit {I : Type u} [Category.{u
     exact key
 
 /-- Descent of equalities of morphisms holds for `𝒮_F` along any cone of the site. -/
-private theorem descentEq_fibredCategory {I : Type*} [Category I] (D : I ⥤ BigFppfOver B S hS)
-    (c : Cone D) : DescentEq (Stack.fibredCategory B S hS F).val.p D c := by
+private theorem descentEq_fibredCategory {I : Type*} [Category I] (D : I ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (c : Cone D) : DescentEq (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p D c := by
   intro i xi yi x δ hδ ψ ψ' hψ hψ' _
   obtain ⟨a, rfl⟩ := exists_eq_fibredCategoryFiberMk xi
   obtain ⟨b, rfl⟩ := exists_eq_fibredCategoryFiberMk yi
   have hψψ : ψ = ψ' := fibredCategory_hom_ext _ _
     ((base_eq_of_isHomLift _ ψ hψ).trans (base_eq_of_isHomLift _ ψ' hψ').symm)
-  obtain ⟨dx, hdx⟩ := Stack.presheafFiberHom B S hS F (D.map (𝟙 i))
+  obtain ⟨dx, hdx⟩ := AlgebraicGeometry.Stack.presheafFiberHom B S hS F (D.map (𝟙 i))
     (fibredCategoryFiberMk a) (fibredCategoryFiberMk a) (by simp)
   exact ⟨i, 𝟙 i, fibredCategoryFiberMk a, dx, hdx, by rw [hψψ]⟩
 
@@ -202,14 +203,14 @@ categories on the values of `F`, so the descent conditions of the colimit compar
 surjectivity and the injectivity of `colim F(Tᵢ) ⟶ F(T)`, and descent of equalities of morphisms
 is automatic. -/
 theorem isLimitPreserving_fibredCategory_of_limitPreserving
-    (hF : LimitPreserving.{u, u, u, u, u + 1} (BigFppfOver.toScheme B S hS) F) :
-    IsLimitPreserving.{u, u, u, u + 1, u} B S hS (Stack.fibredCategory B S hS F) := by
+    (hF : AlgebraicGeometry.LimitPreserving.{u, u, u, u, u + 1} (AlgebraicGeometry.BigFppfOver.toScheme B S hS) F) :
+    IsLimitPreserving.{u, u, u, u + 1, u} B S hS (AlgebraicGeometry.Stack.fibredCategory B S hS F) := by
   intro I _ _ D c hc
-  let p := (Stack.fibredCategory B S hS F).val.p
-  have hp : p.IsFiberedInGroupoids := (Stack.fibredCategory B S hS F).isFiberedInGroupoids
+  let p := (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := (AlgebraicGeometry.Stack.fibredCategory B S hS F).isFiberedInGroupoids
   let : p.IsFibered := hp.isFibered
-  let D' := D ⋙ BigAffineFppf.inclusion B S hS
-  let c' := (BigAffineFppf.inclusion B S hS).mapCone c
+  let D' := D ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS
+  let c' := (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).mapCone c
   obtain ⟨hcol⟩ := hF I D' c' hc (fun i => (D.obj i).property) c.pt.property
   have := essSurj_of_descentObj p hp D' c' (descentObj_fibredCategory_of_isColimit hcol)
   have := full_of_descentHom p hp D' c' (descentHom_fibredCategory_of_isColimit hcol)
@@ -219,16 +220,16 @@ theorem isLimitPreserving_fibredCategory_of_limitPreserving
 /-- The 1-morphism `(Sch/V)_{fppf} ⟶ 𝒮_{h_V}` reading the slice of the site over `V` as the
 category of elements of the presheaf represented by `V`; its underlying functor is an equivalence
 (`CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver`). -/
-def schemeToElements (V : BigFppfOver B S hS) :
-    Stack.schemeFibredCategory B S hS V ⟶ Stack.fibredCategory B S hS (yoneda.obj V) :=
-  (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm
-    ⟨(PresheafOfCategories.sliceElementsEquivalenceOver V).hom.functor,
-      (PresheafOfCategories.sliceElementsEquivalenceOver V).hom.w⟩
+def schemeToElements (V : AlgebraicGeometry.BigFppfOver B S hS) :
+    AlgebraicGeometry.Stack.schemeFibredCategory B S hS V ⟶ AlgebraicGeometry.Stack.fibredCategory B S hS (yoneda.obj V) :=
+  (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm
+    ⟨(CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V).hom.functor,
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V).hom.w⟩
 
 /-- The underlying functor of `Deformation.Artin.schemeToElements` is an equivalence. -/
-theorem isEquivalence_schemeToElements (V : BigFppfOver B S hS) :
+theorem isEquivalence_schemeToElements (V : AlgebraicGeometry.BigFppfOver B S hS) :
     Functor.IsEquivalence (schemeToElements (B := B) (S := S) (hS := hS) V).hom.toFunctor :=
-  (PresheafOfCategories.sliceElementsEquivalenceOver V).toEquivalence.isEquivalence_functor
+  (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V).toEquivalence.isEquivalence_functor
 
 /-- **The 2-Yoneda 1-morphism of an element of `F` is the 1-morphism attached to the
 corresponding map `h_V ⟶ F`.** For `t ∈ F(V)`, the 1-morphism `t : (Sch/V)_{fppf} ⟶ 𝒮_F`
@@ -236,39 +237,40 @@ built from chosen lifts sends `f : T ⟶ V` to the pair `(T, F(f)(t))`, which is
 over `V`, read as the category of elements of `h_V`, is sent by the 1-morphism attached to
 `yonedaEquiv.symm t : h_V ⟶ F` (Stacks 0458); a 1-morphism into `𝒮_F` is determined by its action
 on objects. -/
-theorem objectMorphism_fibredCategoryFiberMk {V : BigFppfOver B S hS} (t : F.obj (op V)) :
-    Stack.objectMorphism B S hS (Stack.fibredCategory B S hS F) (fibredCategoryFiberMk t) =
-      schemeToElements V ≫ (Stack.associatedMap B S hS (yonedaEquiv.symm t)).val := by
-  apply Stack.hom_ext_of_obj
+theorem objectMorphism_fibredCategoryFiberMk {V : AlgebraicGeometry.BigFppfOver B S hS} (t : F.obj (op V)) :
+    AlgebraicGeometry.Stack.objectMorphism B S hS (AlgebraicGeometry.Stack.fibredCategory B S hS F) (fibredCategoryFiberMk t) =
+      schemeToElements V ≫ (AlgebraicGeometry.Stack.associatedMap B S hS (yonedaEquiv.symm t)).val := by
+  apply AlgebraicGeometry.Stack.hom_ext_of_obj
   intro x
-  let p := (Stack.fibredCategory B S hS F).val.p
-  let L := Functor.TwoYoneda.chosenLift p (Stack.fibredCategory B S hS F).isFiberedInGroupoids
+  let p := (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift p (AlgebraicGeometry.Stack.fibredCategory B S hS F).isFiberedInGroupoids
     V (fibredCategoryFiberMk t) x
   have hlift : p.IsHomLift x.hom L.φ := L.isStronglyCartesian.toIsHomLift
   have hL : p.obj L.y = x.left := IsHomLift.domain_eq p x.hom L.φ
   exact (congrArg Subtype.val (fiberMk_eq_of_isHomLift x.hom t hL L.φ hlift)).trans
-    (Stack.associatedMap_obj B S hS (yonedaEquiv.symm t)
-      (⟨x.left, Discrete.mk x.hom⟩ : (Stack.fibredCategory B S hS (yoneda.obj V)).val.obj)).symm
+    (AlgebraicGeometry.Stack.associatedMap_obj B S hS (yonedaEquiv.symm t)
+      (⟨x.left, Discrete.mk x.hom⟩ : (AlgebraicGeometry.Stack.fibredCategory B S hS (yoneda.obj V)).val.obj)).symm
 
 /-- **Axiom (1) of Stacks 07Y1 for `𝒮_F`.** If the diagonal of `F` is representable by algebraic
 spaces, then so is every 1-morphism `(Sch/V)_{fppf} ⟶ 𝒮_F` named by an element of `F`: it is the
 1-morphism attached to the map `h_V ⟶ F`, which is representable by Stacks 0458, precomposed with
 an equivalence. -/
 theorem isRepresentableByAlgebraicSpaces_objectMorphism_of_diagonal
-    (hdiag : Space.IsRepresentableByAlgebraicSpaces B S hS (diag F))
-    {V : BigFppfOver B S hS} (y : (Stack.fibredCategory B S hS F).val.p.Fiber V) :
-    Stack.IsRepresentableByAlgebraicSpaces B S hS
-      (Stack.objectMorphism B S hS (Stack.fibredCategory B S hS F) y).hom := by
+    (hdiag : AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpaces B S hS (Limits.diag F))
+    {V : AlgebraicGeometry.BigFppfOver B S hS} (y : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.Fiber V) :
+    AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS
+      (AlgebraicGeometry.Stack.objectMorphism B S hS (AlgebraicGeometry.Stack.fibredCategory B S hS F) y).hom := by
   obtain ⟨t, rfl⟩ := exists_eq_fibredCategoryFiberMk y
   rw [objectMorphism_fibredCategoryFiberMk]
-  have ha := Space.isRepresentableByAlgebraicSpaces_of_diagonal B S hS hdiag
-    (isAlgebraicSpace_yoneda B S hS V) (yonedaEquiv.symm t)
-  have hf := (Stack.isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS _).mp ha
-  exact (Stack.isRepresentableByAlgebraicSpaces_comp_iff B S hS
-    (Stack.schemeFibredCategory B S hS V) (Stack.fibredCategory B S hS (yoneda.obj V))
-    (Stack.fibredCategory B S hS F) (Stack.associatedMap B S hS (yonedaEquiv.symm t)).val.hom
+  have ha := AlgebraicGeometry.Space.isRepresentableByAlgebraicSpaces_of_diagonal B S hS hdiag
+    (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V) (yonedaEquiv.symm t)
+  have hf := (AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS _).mp ha
+  exact (AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_comp_iff B S hS
+    (AlgebraicGeometry.Stack.schemeFibredCategory B S hS V) (AlgebraicGeometry.Stack.fibredCategory B S hS (yoneda.obj V))
+    (AlgebraicGeometry.Stack.fibredCategory B S hS F) (AlgebraicGeometry.Stack.associatedMap B S hS (yonedaEquiv.symm t)).val.hom
     (schemeToElements V).hom (isEquivalence_schemeToElements V)).mp hf
 
 end Deformation.Artin
 
 end
+end Stacks

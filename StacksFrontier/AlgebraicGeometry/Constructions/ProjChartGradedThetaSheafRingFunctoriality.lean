@@ -71,7 +71,7 @@ choice of representative compute the same section.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry HomogeneousLocalization HomogeneousIdeal Graded
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.GradedLocalization (gradedPiece)
@@ -135,13 +135,13 @@ public theorem pushTheta_comap_app_basicOpen (n : ℤ)
       = LocalizedModule.mk x (⟨f ^ j, ⟨j, rfl⟩⟩ : Submonoid.powers f))
     (hz : (z : LocalizedModule.Away (φ f) B)
       = LocalizedModule.mk (φ x) (⟨(φ f) ^ j, ⟨j, rfl⟩⟩ : Submonoid.powers (φ f))) :
-    ((comap φ ψ).chartTargetIso n f).hom
-        ((pushTheta 𝒜 (comap φ ψ) n).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f) s)
+    ((ProjChartGradedRingFunctoriality.comap φ ψ).chartTargetIso n f).hom
+        ((pushTheta 𝒜 (ProjChartGradedRingFunctoriality.comap φ ψ) n).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f) s)
       = intChartSection ψ (map_mem φ hf)
-          (((comap φ ψ).chartOpen_eq hf he).le) he n z := by
-  refine (chartTargetIso_hom_pushTheta_app_basicOpen he 𝒜 (comap φ ψ) hf n s).trans ?_
-  exact intChartSection_comap φ ψ hf (((comap φ ψ).chartOpen_eq hf he).le)
-    (((comap φ ψ).chartOpen_eq hf he).le) he n _ z j d hd x hx hy hz
+          (((ProjChartGradedRingFunctoriality.comap φ ψ).chartOpen_eq hf he).le) he n z := by
+  refine (chartTargetIso_hom_pushTheta_app_basicOpen he 𝒜 (ProjChartGradedRingFunctoriality.comap φ ψ) hf n s).trans ?_
+  exact intChartSection_comap φ ψ hf (((ProjChartGradedRingFunctoriality.comap φ ψ).chartOpen_eq hf he).le)
+    (((ProjChartGradedRingFunctoriality.comap φ ψ).chartOpen_eq hf he).le) he n _ z j d hd x hx hy hz
 
 include hf he in
 /-- **The chart opens of `χ = ψ ∘ φ` at `f` and of `ψ` at `φ f` are the same open of `T`.**  Both
@@ -149,8 +149,8 @@ are the nonvanishing locus of one and the same section `ψ(φ f)` of `L ^⊗ e`,
 tag (`…GradedSections.chartOpen_eq`) on each side and `comap_toFun`.  They are **not**
 definitionally equal: each is the image of a preimage under a different morphism, out of a
 different domain over a different homogeneous spectrum. -/
-public theorem chartOpen_comap_eq : (comap φ ψ).chartOpen f = ψ.chartOpen (φ f) :=
-  ((comap φ ψ).chartOpen_eq hf he).trans (ψ.chartOpen_eq (map_mem φ hf) he).symm
+public theorem chartOpen_comap_eq : (ProjChartGradedRingFunctoriality.comap φ ψ).chartOpen f = ψ.chartOpen (φ f) :=
+  ((ProjChartGradedRingFunctoriality.comap φ ψ).chartOpen_eq hf he).trans (ψ.chartOpen_eq (map_mem φ hf) he).symm
 
 omit [AddSubgroupClass σ A] [GradedRing 𝒜] in
 /-- **`θ` for `ψ` itself over `D₊(φ f)`, read against the same chart comparison.**  The companion

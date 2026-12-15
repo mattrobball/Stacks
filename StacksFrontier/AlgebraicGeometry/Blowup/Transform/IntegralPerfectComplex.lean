@@ -79,9 +79,10 @@ of `X` than the source asks of it.
 * [Stacks Project, Tag 056D](https://stacks.math.columbia.edu/tag/056D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect _root_.TopologicalSpace
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.FittingComplex
@@ -91,21 +92,22 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite local freeness of a restriction -/
 
 /-- Finite local freeness of rank `r` of a restriction passes to smaller opens. This is the rank
 clause of `AlgebraicGeometry.Scheme.Modules.IsSingleDegreeRank.mono`, stated for a module rather
 than for the cohomology of a derived module in a fixed degree. -/
-theorem isFiniteLocallyFreeOfRank_restrict_of_le {X : Scheme.{u}} {V W : X.Opens} (h : W ≤ V)
+theorem isFiniteLocallyFreeOfRank_restrict_of_le {X : AlgebraicGeometry.Scheme.{u}} {V W : X.Opens} (h : W ≤ V)
     (F : X.Modules) {r : ℕ}
     (hF : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.restrictFunctor V.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F) r) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.restrictFunctor W.ι).obj F) r := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj F) r := by
   refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ r).1
     (Scheme.Modules.isFiniteLocallyFreeOfRank_of_restrict_isIso
-      (Scheme.Opens.isoOfLE h).hom ?_)
+      (AlgebraicGeometry.Scheme.Opens.isoOfLE h).hom ?_)
   exact (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ r).2 hF).restrict
     (V.ι ⁻¹ᵁ W).ι).of_iso (Scheme.Modules.restrictPreimageIso h F)
 
@@ -113,14 +115,14 @@ theorem isFiniteLocallyFreeOfRank_restrict_of_le {X : Scheme.{u}} {V W : X.Opens
 
 /-- The generic point of an integral scheme lies in every nonempty open: it specializes to every
 point. -/
-theorem genericPoint_mem_of_setNonempty {X : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+theorem genericPoint_mem_of_setNonempty {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hU : (U : Set X).Nonempty) : genericPoint X ∈ U := by
   obtain ⟨x, hx⟩ := hU
   exact (genericPoint_specializes x).mem_open U.is_open' hx
 
 /-- A nonempty open of an integral scheme is topologically dense: its closure contains the
 closure of the generic point, which is everything. -/
-theorem dense_of_nonempty_of_isIntegral {X : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+theorem dense_of_nonempty_of_isIntegral {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hU : (U : Set X).Nonempty) : Dense (U : Set X) := by
   rw [dense_iff_closure_eq, Set.eq_univ_iff_forall]
   intro x
@@ -132,7 +134,7 @@ theorem dense_of_nonempty_of_isIntegral {X : Scheme.{u}} [IsIntegral X] {U : X.O
 reduced, and for an open of a reduced scheme topological density and scheme-theoretic density
 agree by [Stacks, Tag 056D]. -/
 @[ega "IV 11.10.4" "converse, special case", ega "IV 20.2.16" "special case"]
-theorem isSchemeTheoreticallyDense_of_nonempty {X : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+theorem isSchemeTheoreticallyDense_of_nonempty {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hU : (U : Set X).Nonempty) : Scheme.Opens.IsSchemeTheoreticallyDense U :=
   ((AlgebraicGeometry.dense_open_tfae U).out 1 3).mp
     (dense_of_nonempty_of_isIntegral hU)
@@ -142,12 +144,12 @@ point**, [Stacks, Tag 0B8J] at the generic point. This names
 `exists_isIso_restrictFunctor_free_near_genericPoint` of
 `Stacks.AlgebraicGeometry.IrreducibleDevissage` at the canonical generic point of an integral
 scheme. -/
-theorem exists_restrict_iso_free_genericPoint {Z : Scheme.{u}} [IsIntegral Z]
-    [IsLocallyNoetherian Z] (G : Z.Modules) [G.IsCoherent] :
+theorem exists_restrict_iso_free_genericPoint {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
+    [AlgebraicGeometry.IsLocallyNoetherian Z] (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)] :
     ∃ (q : ℕ) (V : Z.Opens), genericPoint Z ∈ V ∧
-      Nonempty ((Scheme.Modules.restrictFunctor V.ι).obj
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
           (SheafOfModules.free.{u} (R := Z.ringCatSheaf) (ULift.{u} (Fin q))) ≅
-        (Scheme.Modules.restrictFunctor V.ι).obj G) :=
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj G) :=
   Stacks.AlgebraicGeometry.IrreducibleDevissage.exists_isIso_restrictFunctor_free_near_genericPoint
     G (genericPoint Z) (genericPoint_spec Z)
 
@@ -155,7 +157,7 @@ theorem exists_restrict_iso_free_genericPoint {Z : Scheme.{u}} [IsIntegral Z]
 
 /-- Finitely many opens through a point, each carrying a property that survives shrinking, are
 refined by a single open through that point. -/
-theorem exists_mem_forall_of_finset {X : Scheme.{u}} (x : X) (s : Finset ℤ)
+theorem exists_mem_forall_of_finset {X : AlgebraicGeometry.Scheme.{u}} (x : X) (s : Finset ℤ)
     (P : X.Opens → ℤ → Prop)
     (hmono : ∀ (V W : X.Opens), W ≤ V → ∀ n : ℤ, P V n → P W n)
     (hex : ∀ n ∈ s, ∃ V : X.Opens, x ∈ V ∧ P V n) :
@@ -185,8 +187,8 @@ neighbourhood of the generic point ([Stacks, Tag 0B8J] at the generic point, whe
 is the function field); the neighbourhoods are intersected by
 `AlgebraicGeometry.exists_mem_forall_of_finset`, and outside the finite set the cohomology module
 vanishes, hence restricts to a module of rank `0`. -/
-theorem exists_nonempty_open_isFiniteLocallyFreeOfRank_homology (X : Scheme.{u}) [IsIntegral X]
-    [IsNoetherian X] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+theorem exists_nonempty_open_isFiniteLocallyFreeOfRank_homology (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsNoetherian X] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : IsPerfect.{u, u, u + 1} E) :
     ∃ (U : X.Opens) (r : ℤ → ℕ) (m : ℤ), (U : Set X).Nonempty ∧ (∀ i : ℤ, m < i → r i = 0) ∧
       ∀ i : ℤ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -199,7 +201,7 @@ theorem exists_nonempty_open_isFiniteLocallyFreeOfRank_homology (X : Scheme.{u})
   -- In each degree the cohomology module is coherent, hence free near the generic point.
   have hgen : ∀ n ∈ s, ∃ V : X.Opens, genericPoint X ∈ V ∧
       ∃ q : ℕ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((Scheme.Modules.restrictFunctor V.ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
           ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) n).obj E)) q := by
     intro n _
     have hcoh := Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_homology X E hE n
@@ -216,7 +218,7 @@ theorem exists_nonempty_open_isFiniteLocallyFreeOfRank_homology (X : Scheme.{u})
   -- Intersect the finitely many neighbourhoods.
   obtain ⟨U, hU, hUall⟩ := exists_mem_forall_of_finset (genericPoint X) s
     (fun V n => SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.restrictFunctor V.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) n).obj E)) (qq n))
     (fun V W hWV n hn => isFiniteLocallyFreeOfRank_restrict_of_le hWV _ hn)
     fun n hn => ⟨VV n, hVV n hn, hqq n hn⟩
@@ -236,8 +238,9 @@ theorem exists_nonempty_open_isFiniteLocallyFreeOfRank_homology (X : Scheme.{u})
             by_contra hcon
             exact hi (Finset.mem_Icc.mpr ⟨h, by omega⟩))
       simpa [hi] using isFiniteLocallyFreeOfRank_zero_of_isZero
-        (Functor.map_isZero (Scheme.Modules.restrictFunctor U.ι) hzero)
+        (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) hzero)
 
 end AlgebraicGeometry
 
 end
+end Stacks

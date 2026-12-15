@@ -34,22 +34,24 @@ part (3).
 * [Stacks Project, Tag 072C](https://stacks.math.columbia.edu/tag/072C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The source map of the graph relation of an action of a finite group is quasi-compact.** -/
-theorem quasiCompact_actionRelationSource {S : Scheme.{u}} (U : Over S) (G : Type v)
+theorem quasiCompact_actionRelationSource {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) (G : Type v)
     [Group G] [Finite G] [Small.{u} G] :
-    QuasiCompact (actionRelationSource U G).left := by
+    AlgebraicGeometry.QuasiCompact (actionRelationSource U G).left := by
   have _ : Finite (Shrink.{u} G) := Finite.of_equiv G (equivShrink.{u} G)
-  have _ : MorphismProperty.RespectsIso (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ _ _ => inferInstance
-  refine property_left_of_sigmaDesc (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) G
+  refine property_left_of_sigmaDesc (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G
     (actionRelationSource U G) ?_
   refine quasiCompact_sigmaDesc_of_finite _ fun i => ?_
   have h : (Sigma.ι (fun _ : G => U) ((equivShrink.{u} G).symm i) ≫
@@ -63,7 +65,7 @@ theorem quasiCompact_actionRelationSource {S : Scheme.{u}} (U : Over S) (G : Typ
 section FreeFiniteAction
 
 variable (G : Type v) [Group G] [Finite G] [Small.{u} G] (B : BigFppfSite.{u})
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   (V : BigFppfOver B S hS) (a : G →* Aut (underlyingOver B hS V))
   (ha : ActsFreelyOnNonemptyPoints (underlyingOver B hS V) G a)
@@ -72,7 +74,7 @@ omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 /-- **The source projection of the kernel pair of the chart of a free quotient is
 quasi-compact**, read inside the site. -/
 theorem quasiCompact_toScheme_map_siteActionRelationSource :
-    QuasiCompact ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map
       (siteActionRelationSource G B hS V
         (contains_actionRelationScheme_of_actsFreely G B S hS V a ha))) :=
   quasiCompact_actionRelationSource (underlyingOver B hS V) G
@@ -95,12 +97,12 @@ include ha in
 quasi-separated algebraic space**, quasi-separatedness being the absolute notion of
 [Stacks, Tag 03BS] part (3). -/
 theorem isAbsolutelyQuasiSeparated_actionQuotient_of_quasiSeparatedSpace
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hV : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj V)) :
     IsAbsolutelyQuasiSeparated B S hS hZ (actionQuotient G B hS V a) := by
   have _ := isEtaleEquivalenceRelation_relation_of_actsFreely G B S hS V a ha
-  have hU : QuasiSeparated (B.inclusion.map V.hom ≫ terminal.from S) := by
-    have h := (quasiSeparatedSpace_iff_quasiSeparated
+  have hU : AlgebraicGeometry.QuasiSeparated (B.inclusion.map V.hom ≫ terminal.from S) := by
+    have h := (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated
       ((BigFppfOver.toScheme B S hS).obj V)).mp hV
     rwa [terminal.hom_ext (terminal.from ((BigFppfOver.toScheme B S hS).obj V))
       (B.inclusion.map V.hom ≫ terminal.from S)] at h
@@ -116,3 +118,4 @@ end FreeFiniteAction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

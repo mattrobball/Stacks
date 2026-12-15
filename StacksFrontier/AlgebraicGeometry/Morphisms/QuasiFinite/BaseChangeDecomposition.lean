@@ -68,45 +68,47 @@ surjectivity and thickening facts.
 * [Stacks Project, Tag 095K](https://stacks.math.columbia.edu/tag/095K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isZariskiLocalAtTarget_isFinite Stacks.Morphisms.isFinite_respectsIso
 
-private instance {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    MorphismProperty.IsStableUnderBaseChangeAlong (@Surjective) f :=
-  ⟨fun pb hf => (show MorphismProperty.IsStableUnderBaseChange (@Surjective) from
+private instance {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Surjective) f :=
+  ⟨fun pb hf => (show MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Surjective) from
     inferInstance).of_isPullback pb hf⟩
 
-private instance {X Y : Scheme.{u}} (f : X ⟶ Y) :
+private instance {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     MorphismProperty.IsStableUnderBaseChangeAlong (@Stacks.Thickenings.IsThickening) f :=
   ⟨fun pb hf => Stacks.Thickenings.isThickening_isStableUnderBaseChange.of_isPullback pb hf⟩
 
-private instance {X Y : Scheme.{u}} (f : X ⟶ Y) :
+private instance {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     MorphismProperty.IsStableUnderBaseChangeAlong (@Stacks.Morphisms.IsFiniteLocallyFree) f :=
   ⟨fun pb hf => Stacks.Morphisms.isFiniteLocallyFree_isStableUnderBaseChange.of_isPullback pb hf⟩
 
-private instance : IsZariskiLocalAtTarget
-    (@Etale : MorphismProperty Scheme.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+private instance : AlgebraicGeometry.IsZariskiLocalAtTarget
+    (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
 
-private instance : IsZariskiLocalAtSource
-    (@Etale : MorphismProperty Scheme.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+private instance : AlgebraicGeometry.IsZariskiLocalAtSource
+    (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
 
-private instance : IsZariskiLocalAtSource
-    (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+private instance : AlgebraicGeometry.IsZariskiLocalAtSource
+    (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
 
-private instance : IsZariskiLocalAtSource
-    (@LocallyQuasiFinite : MorphismProperty Scheme.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
+private instance : AlgebraicGeometry.IsZariskiLocalAtSource
+    (@AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
 
 private theorem finiteStratification_stratum_isLocallyClosed
     {X : Type*} [TopologicalSpace X] (𝒮 : FiniteStratification X)
@@ -151,7 +153,7 @@ private theorem finiteStratification_strata_locallyClosed_constructible
     (hcover : ⋃ k, T k = Set.univ) :
     ∃ (m : ℕ) (S : Fin m → Set X),
       (∀ i, IsLocallyClosed (S i) ∧ Topology.IsConstructible (S i)) ∧
-      Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
+      _root_.Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
       ∀ k, ∃ J : Set (Fin m), T k = ⋃ i ∈ J, S i := by
   obtain ⟨𝒮, hconstructible, hTrefines⟩ :=
     exists_finiteStratification_refining_constructible T hT hcover
@@ -177,7 +179,7 @@ private theorem finiteConstructibleFamily_refined
     (hT : ∀ k, Topology.IsConstructible (T k)) :
     ∃ (m : ℕ) (S : Fin m → Set X),
       (∀ i, IsLocallyClosed (S i) ∧ Topology.IsConstructible (S i)) ∧
-      Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
+      _root_.Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
       ∀ k, ∃ J : Set (Fin m), T k = ⋃ i ∈ J, S i := by
   let T' : Fin (n + 1) → Set X := Fin.cases Set.univ T
   have hT' : ∀ k, Topology.IsConstructible (T' k) := by
@@ -205,7 +207,7 @@ private theorem finiteSectionLoci_refined
     (hagree : ∀ i j, Topology.IsConstructible (agree i j)) :
     ∃ (m : ℕ) (S : Fin m → Set X),
       (∀ i, IsLocallyClosed (S i) ∧ Topology.IsConstructible (S i)) ∧
-      Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
+      _root_.Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
       (∀ i, ∃ J : Set (Fin m), member i = ⋃ j ∈ J, S j) ∧
       ∀ i j, ∃ J : Set (Fin m), agree i j = ⋃ k ∈ J, S k := by
   let ι := Fin n ⊕ (Fin n × Fin n)
@@ -226,7 +228,7 @@ private theorem finiteSectionLoci_refined
 
 private lemma constant_on_disjoint_partition
     {X I : Type*} [TopologicalSpace X] (S : I → Set X)
-    (hdisjoint : Pairwise (Function.onFun Disjoint S)) (J : Set I) (i : I)
+    (hdisjoint : _root_.Pairwise (Function.onFun Disjoint S)) (J : Set I) (i : I)
     {x y : X} (hx : x ∈ S i) (hy : y ∈ S i) :
     (x ∈ ⋃ j ∈ J, S j ↔ y ∈ ⋃ j ∈ J, S j) := by
   have mem_iff (z : X) (hz : z ∈ S i) : z ∈ ⋃ j ∈ J, S j ↔ i ∈ J := by
@@ -250,7 +252,7 @@ private theorem finiteSectionLoci_refined_constancy
     (hagree : ∀ i j, Topology.IsConstructible (agree i j)) :
     ∃ (m : ℕ) (S : Fin m → Set X),
       (∀ i, IsLocallyClosed (S i) ∧ Topology.IsConstructible (S i)) ∧
-      Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
+      _root_.Pairwise (Function.onFun Disjoint S) ∧ (⋃ i, S i) = Set.univ ∧
       (∀ k i x y, x ∈ S i → y ∈ S i →
         (x ∈ member k ↔ y ∈ member k)) ∧
       ∀ k l i x y, x ∈ S i → y ∈ S i →
@@ -279,20 +281,20 @@ private theorem subset_or_disjoint_of_constant
   · exact Or.inr (Set.disjoint_left.mpr fun x hx hxt => h ⟨x, hx, hxt⟩)
 
 /-- If `a ≫ b` is a closed immersion and `b` is separated, then `a` is a closed immersion. -/
-private lemma isClosedImmersion_of_comp_eq {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
-    {c : X ⟶ Z} [IsClosedImmersion c] [IsSeparated b] (h : a ≫ b = c) :
-    IsClosedImmersion a := by
-  have : IsClosedImmersion (a ≫ b) := by rw [h]; infer_instance
-  exact IsClosedImmersion.of_comp a b
+private lemma isClosedImmersion_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
+    {c : X ⟶ Z} [AlgebraicGeometry.IsClosedImmersion c] [AlgebraicGeometry.IsSeparated b] (h : a ≫ b = c) :
+    AlgebraicGeometry.IsClosedImmersion a := by
+  have : AlgebraicGeometry.IsClosedImmersion (a ≫ b) := by rw [h]; infer_instance
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp a b
 
-private lemma exists_thickening_onto_open_range {Y X : Scheme.{u}}
-    (f : Y ⟶ X) [IsClosedImmersion f] (hf : IsOpen (Set.range f)) :
-    ∃ h : Y ⟶ Scheme.Opens.toScheme (X := X) ⟨Set.range f, hf⟩,
-      Stacks.Thickenings.IsThickening h ∧ h ≫ Scheme.Opens.ι (X := X) ⟨Set.range f, hf⟩ = f := by
+private lemma exists_thickening_onto_open_range {Y X : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion f] (hf : IsOpen (Set.range f)) :
+    ∃ h : Y ⟶ AlgebraicGeometry.Scheme.Opens.toScheme (X := X) ⟨Set.range f, hf⟩,
+      Stacks.Thickenings.IsThickening h ∧ h ≫ AlgebraicGeometry.Scheme.Opens.ι (X := X) ⟨Set.range f, hf⟩ = f := by
   let U : X.Opens := ⟨Set.range f, hf⟩
-  let h := IsOpenImmersion.lift U.ι f (by simp [U])
-  have hh : h ≫ U.ι = f := IsOpenImmersion.lift_fac _ _ _
-  have : IsClosedImmersion h := isClosedImmersion_of_comp_eq h U.ι hh
+  let h := AlgebraicGeometry.IsOpenImmersion.lift U.ι f (by simp [U])
+  have hh : h ≫ U.ι = f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have : AlgebraicGeometry.IsClosedImmersion h := isClosedImmersion_of_comp_eq h U.ι hh
   refine ⟨h, ⟨inferInstance, ?_⟩, hh⟩
   intro x
   obtain ⟨y, hy⟩ := x.property
@@ -302,17 +304,17 @@ private lemma exists_thickening_onto_open_range {Y X : Scheme.{u}}
   exact hy
 
 private lemma isOpenImmersion_of_isClosedImmersion_of_isOpen_range
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] [IsReduced Y]
-    (ho : IsOpen (Set.range f.base)) : IsOpenImmersion f := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.IsReduced Y]
+    (ho : IsOpen (Set.range f.base)) : AlgebraicGeometry.IsOpenImmersion f := by
   obtain ⟨a, ⟨_, ha'⟩, ha⟩ := exists_thickening_onto_open_range f ho
-  have : Surjective a := ⟨ha'⟩
-  have : IsIso a := isIso_of_isClosedImmersion_of_surjective a
+  have : AlgebraicGeometry.Surjective a := ⟨ha'⟩
+  have : IsIso a := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective a
   rw [← ha]
   infer_instance
 
 private lemma isClopen_of_finite_closed_partition {A : Type*} [TopologicalSpace A]
     {J : Type*} [Finite J] (S : J → Set A) (hclosed : ∀ j, IsClosed (S j))
-    (hdisj : Pairwise fun j k => Disjoint (S j) (S k))
+    (hdisj : _root_.Pairwise fun j k => Disjoint (S j) (S k))
     (hcover : (⋃ j, S j) = Set.univ) (j : J) : IsClopen (S j) := by
   classical
   refine ⟨hclosed j, ?_⟩
@@ -330,23 +332,23 @@ private lemma isClopen_of_finite_closed_partition {A : Type*} [TopologicalSpace 
   exact isClosed_iUnion_of_finite (fun k => hclosed k.val)
 
 private lemma exists_iso_coproduct_of_disjoint_closed_sections
-    {X Y : Scheme.{u}} [IsReduced Y] (f : Y ⟶ X) {n : ℕ}
-    (s : Fin n → (X ⟶ Y)) [∀ i, IsClosedImmersion (s i)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X) {n : ℕ}
+    (s : Fin n → (X ⟶ Y)) [∀ i, AlgebraicGeometry.IsClosedImmersion (s i)]
     (hs : ∀ i, s i ≫ f = 𝟙 X)
-    (hdisj : Pairwise (fun i j => Disjoint (Set.range (s i).base) (Set.range (s j).base)))
+    (hdisj : _root_.Pairwise (fun i j => Disjoint (Set.range (s i).base) (Set.range (s j).base)))
     (hcover : (⋃ i, Set.range (s i).base) = Set.univ) :
     ∃ e : Y ≅ ∐ fun _ : Fin n => X,
       e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 X) = f := by
   have hopen (i) : IsOpen (Set.range (s i).base) :=
     (isClopen_of_finite_closed_partition _ (fun j => (s j).isClosedEmbedding.isClosed_range)
       hdisj hcover i).isOpen
-  have : ∀ i, IsOpenImmersion (s i) := fun i =>
+  have : ∀ i, AlgebraicGeometry.IsOpenImmersion (s i) := fun i =>
     isOpenImmersion_of_isClosedImmersion_of_isOpen_range (s i) (hopen i)
-  have : IsOpenImmersion (Sigma.desc s) := isOpenImmersion_sigmaDesc _ s hdisj
-  have : Surjective (Sigma.desc s) := Surjective.sigmaDesc_of_union_range_eq_univ hcover
+  have : AlgebraicGeometry.IsOpenImmersion (Sigma.desc s) := AlgebraicGeometry.isOpenImmersion_sigmaDesc _ s hdisj
+  have : AlgebraicGeometry.Surjective (Sigma.desc s) := AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ hcover
   have : Epi (Sigma.desc s).base := (TopCat.epi_iff_surjective _).mpr
-    (show Surjective (Sigma.desc s) from inferInstance).surj
-  have : IsIso (Sigma.desc s) := IsOpenImmersion.isIso _
+    (show AlgebraicGeometry.Surjective (Sigma.desc s) from inferInstance).surj
+  have : IsIso (Sigma.desc s) := AlgebraicGeometry.IsOpenImmersion.isIso _
   refine ⟨(asIso (Sigma.desc s)).symm, ?_⟩
   apply (cancel_epi (Sigma.desc s)).mp
   simp only [Iso.symm_hom, asIso_inv, IsIso.hom_inv_id_assoc]
@@ -355,8 +357,8 @@ private lemma exists_iso_coproduct_of_disjoint_closed_sections
   simp only [Sigma.ι_comp_desc, Sigma.ι_comp_desc_assoc, hs]
 
 private lemma exists_iso_coproduct_of_closed_sections_eq_or_disjoint
-    {X Y : Scheme.{u}} [IsReduced Y] (f : Y ⟶ X) {n : ℕ}
-    (s : Fin n → (X ⟶ Y)) [∀ i, IsClosedImmersion (s i)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X) {n : ℕ}
+    (s : Fin n → (X ⟶ Y)) [∀ i, AlgebraicGeometry.IsClosedImmersion (s i)]
     (hs : ∀ i, s i ≫ f = 𝟙 X)
     (hdisj : ∀ i j, s i = s j ∨
       Disjoint (Set.range (s i).base) (Set.range (s j).base))
@@ -369,7 +371,7 @@ private lemma exists_iso_coproduct_of_closed_sections_eq_or_disjoint
   let a : E ≃ Fin (Fintype.card E) := Fintype.equivFin E
   let t : Fin (Fintype.card E) → (X ⟶ Y) := fun i => (a.symm i).val
   have ht (i) : ∃ j, s j = t i := (a.symm i).property
-  have : ∀ i, IsClosedImmersion (t i) := by
+  have : ∀ i, AlgebraicGeometry.IsClosedImmersion (t i) := by
     intro i
     obtain ⟨j, hj⟩ := ht i
     rw [← hj]
@@ -378,7 +380,7 @@ private lemma exists_iso_coproduct_of_closed_sections_eq_or_disjoint
     obtain ⟨j, hj⟩ := ht i
     rw [← hj]
     exact hs j
-  have htd : Pairwise (fun i j => Disjoint (Set.range (t i).base)
+  have htd : _root_.Pairwise (fun i j => Disjoint (Set.range (t i).base)
       (Set.range (t j).base)) := by
     intro i j hij
     obtain ⟨i', hi'⟩ := ht i
@@ -397,26 +399,26 @@ private lemma exists_iso_coproduct_of_closed_sections_eq_or_disjoint
   exact ⟨Fintype.card E, e, he⟩
 
 private lemma surjective_pullback_snd_of_range_subset
-    {X Y S : Scheme.{u}} (f : Y ⟶ X) (s : S ⟶ X)
-    (hs : Set.range s ⊆ Set.range f) : Surjective (pullback.snd f s) := by
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (s : S ⟶ X)
+    (hs : Set.range s ⊆ Set.range f) : AlgebraicGeometry.Surjective (pullback.snd f s) := by
   constructor
   intro x
   obtain ⟨y, hy⟩ := hs ⟨x, rfl⟩
-  obtain ⟨z, _, hz⟩ := Scheme.Pullback.exists_preimage_pullback y x hy
+  obtain ⟨z, _, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y x hy
   exact ⟨z, hz⟩
 
 private lemma exists_lift_of_range_subset_of_isReduced
-    {T Y Z : Scheme.{u}} [IsReduced T] (i : Y ⟶ Z) [IsClosedImmersion i]
+    {T Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced T] (i : Y ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i]
     (f : T ⟶ Z) (hf : Set.range f ⊆ Set.range i) :
     ∃ g : T ⟶ Y, g ≫ i = f := by
-  have : Surjective (pullback.snd i f) := surjective_pullback_snd_of_range_subset i f hf
-  have : IsIso (pullback.snd i f) := isIso_of_isClosedImmersion_of_surjective _
+  have : AlgebraicGeometry.Surjective (pullback.snd i f) := surjective_pullback_snd_of_range_subset i f hf
+  have : IsIso (pullback.snd i f) := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   refine ⟨inv (pullback.snd i f) ≫ pullback.fst i f, ?_⟩
   rw [Category.assoc, pullback.condition, IsIso.inv_hom_id_assoc]
 
 private lemma sections_eq_of_range_subset_of_isReduced
-    {X Z : Scheme.{u}} [IsReduced X] (p : Z ⟶ X)
-    (s t : X ⟶ Z) [IsClosedImmersion t]
+    {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] (p : Z ⟶ X)
+    (s t : X ⟶ Z) [AlgebraicGeometry.IsClosedImmersion t]
     (hs : s ≫ p = 𝟙 X) (ht : t ≫ p = 𝟙 X)
     (h : Set.range s ⊆ Set.range t) : s = t := by
   obtain ⟨a, ha⟩ := exists_lift_of_range_subset_of_isReduced t s h
@@ -427,9 +429,9 @@ private lemma sections_eq_of_range_subset_of_isReduced
   simpa only [this, Category.id_comp] using ha.symm
 
 private lemma exists_iso_coproduct_of_selected_closed_sections
-    {X Y Z : Scheme.{u}} [IsReduced X] [IsReduced Y]
-    (i : Y ⟶ Z) [IsClosedImmersion i] (p : Z ⟶ X) {n : ℕ}
-    (s : Fin n → (X ⟶ Z)) [∀ j, IsClosedImmersion (s j)]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsReduced Y]
+    (i : Y ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i] (p : Z ⟶ X) {n : ℕ}
+    (s : Fin n → (X ⟶ Z)) [∀ j, AlgebraicGeometry.IsClosedImmersion (s j)]
     (hs : ∀ j, s j ≫ p = 𝟙 X)
     (hmember : ∀ j, Set.range (s j) ⊆ Set.range i ∨
       Disjoint (Set.range (s j)) (Set.range i))
@@ -443,10 +445,10 @@ private lemma exists_iso_coproduct_of_selected_closed_sections
   have hlift (j : J) : ∃ t : X ⟶ Y, t ≫ i = s j.val :=
     exists_lift_of_range_subset_of_isReduced i (s j.val) j.property
   choose t ht using hlift
-  have htclosed (j : J) : IsClosedImmersion (t j) := isClosedImmersion_of_comp_eq (t j) i (ht j)
+  have htclosed (j : J) : AlgebraicGeometry.IsClosedImmersion (t j) := isClosedImmersion_of_comp_eq (t j) i (ht j)
   let a : J ≃ Fin (Fintype.card J) := Fintype.equivFin J
   let t' (j : Fin (Fintype.card J)) := t (a.symm j)
-  have : ∀ j, IsClosedImmersion (t' j) := fun j => htclosed _
+  have : ∀ j, AlgebraicGeometry.IsClosedImmersion (t' j) := fun j => htclosed _
   apply exists_iso_coproduct_of_closed_sections_eq_or_disjoint (i ≫ p) t'
   · intro j
     dsimp [t']
@@ -476,21 +478,21 @@ private lemma exists_iso_coproduct_of_selected_closed_sections
     rw [Equiv.symm_apply_apply, ht]
     exact hx
 
-private def sectionBaseChange {X Z T : Scheme.{u}} (p : Z ⟶ X)
+private def sectionBaseChange {X Z T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
     (s : X ⟶ Z) (hs : s ≫ p = 𝟙 X) (h : T ⟶ X) : T ⟶ pullback p h :=
   pullback.lift (h ≫ s) (𝟙 T) (by simp [Category.assoc, hs])
 
-private lemma sectionBaseChange_fst {X Z T : Scheme.{u}} (p : Z ⟶ X)
+private lemma sectionBaseChange_fst {X Z T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
     (s : X ⟶ Z) (hs : s ≫ p = 𝟙 X) (h : T ⟶ X) :
     sectionBaseChange p s hs h ≫ pullback.fst p h = h ≫ s :=
   pullback.lift_fst _ _ _
 
-private lemma sectionBaseChange_snd {X Z T : Scheme.{u}} (p : Z ⟶ X)
+private lemma sectionBaseChange_snd {X Z T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
     (s : X ⟶ Z) (hs : s ≫ p = 𝟙 X) (h : T ⟶ X) :
     sectionBaseChange p s hs h ≫ pullback.snd p h = 𝟙 T :=
   pullback.lift_snd _ _ _
 
-private lemma isPullback_sectionBaseChange {X Z T : Scheme.{u}} (p : Z ⟶ X)
+private lemma isPullback_sectionBaseChange {X Z T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
     (s : X ⟶ Z) (hs : s ≫ p = 𝟙 X) (h : T ⟶ X) :
     IsPullback (sectionBaseChange p s hs h) h (pullback.fst p h) s := by
   apply IsPullback.of_right (h₁₂ := pullback.snd p h) (h₂₂ := p)
@@ -499,23 +501,23 @@ private lemma isPullback_sectionBaseChange {X Z T : Scheme.{u}} (p : Z ⟶ X)
   · exact sectionBaseChange_fst p s hs h
   · exact (IsPullback.of_hasPullback p h).flip
 
-private lemma isClosedImmersion_sectionBaseChange {X Z T : Scheme.{u}} (p : Z ⟶ X)
-    (s : X ⟶ Z) [IsClosedImmersion s] (hs : s ≫ p = 𝟙 X) (h : T ⟶ X) :
-    IsClosedImmersion (sectionBaseChange p s hs h) :=
+private lemma isClosedImmersion_sectionBaseChange {X Z T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
+    (s : X ⟶ Z) [AlgebraicGeometry.IsClosedImmersion s] (hs : s ≫ p = 𝟙 X) (h : T ⟶ X) :
+    AlgebraicGeometry.IsClosedImmersion (sectionBaseChange p s hs h) :=
   MorphismProperty.of_isPullback (isPullback_sectionBaseChange p s hs h).flip
-    (show IsClosedImmersion s from inferInstance)
+    (show AlgebraicGeometry.IsClosedImmersion s from inferInstance)
 
-private lemma range_sectionBaseChange {X Z T : Scheme.{u}} (p : Z ⟶ X)
+private lemma range_sectionBaseChange {X Z T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
     (s : X ⟶ Z) (hs : s ≫ p = 𝟙 X) (h : T ⟶ X) :
     Set.range (sectionBaseChange p s hs h) = (pullback.fst p h) ⁻¹' Set.range s := by
-  simpa using Scheme.image_preimage_eq_of_isPullback
+  simpa using AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback
     (isPullback_sectionBaseChange p s hs h).flip Set.univ
 
 private lemma exists_iso_coproduct_of_baseChange_sections
-    {X Y Z T : Scheme.{u}} [IsReduced T] [IsReduced Y]
+    {X Y Z T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced T] [AlgebraicGeometry.IsReduced Y]
     (p : Z ⟶ X) (h : T ⟶ X)
-    (i : Y ⟶ pullback p h) [IsClosedImmersion i] {n : ℕ}
-    (s : Fin n → (X ⟶ Z)) [∀ j, IsClosedImmersion (s j)]
+    (i : Y ⟶ pullback p h) [AlgebraicGeometry.IsClosedImmersion i] {n : ℕ}
+    (s : Fin n → (X ⟶ Z)) [∀ j, AlgebraicGeometry.IsClosedImmersion (s j)]
     (hs : ∀ j, s j ≫ p = 𝟙 X)
     (hmember : ∀ j, Set.range (sectionBaseChange p (s j) (hs j) h) ⊆ Set.range i ∨
       Disjoint (Set.range (sectionBaseChange p (s j) (hs j) h)) (Set.range i))
@@ -525,7 +527,7 @@ private lemma exists_iso_coproduct_of_baseChange_sections
     ∃ (m : ℕ) (e : Y ≅ ∐ fun _ : Fin m => T),
       e.hom ≫ Sigma.desc (fun _ : Fin m => 𝟙 T) = i ≫ pullback.snd p h := by
   let t j := sectionBaseChange p (s j) (hs j) h
-  have : ∀ j, IsClosedImmersion (t j) := fun j =>
+  have : ∀ j, AlgebraicGeometry.IsClosedImmersion (t j) := fun j =>
     isClosedImmersion_sectionBaseChange p (s j) (hs j) h
   apply exists_iso_coproduct_of_selected_closed_sections i (pullback.snd p h) t
     (fun j => sectionBaseChange_snd p (s j) (hs j) h) hmember
@@ -547,34 +549,34 @@ private lemma exists_iso_coproduct_of_baseChange_sections
       rintro z ⟨x, hx⟩ ⟨y, hy⟩
       have hxy : x = y := by
         have := congrArg (pullback.snd p h) (hx.trans hy.symm)
-        simpa [← Scheme.Hom.comp_apply, t, sectionBaseChange_snd] using this
+        simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply, t, sectionBaseChange_snd] using this
       subst y
       apply hne x
       have := congrArg (pullback.fst p h) (hx.trans hy.symm)
-      simpa only [← Scheme.Hom.comp_apply, t, sectionBaseChange_fst] using this
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, t, sectionBaseChange_fst] using this
   · apply Set.eq_univ_of_forall
     intro z
     obtain ⟨j, hj⟩ := Set.iUnion_eq_univ_iff.mp hcover (pullback.fst p h z)
     exact Set.mem_iUnion.mpr ⟨j, by
       simpa only [t, range_sectionBaseChange, Set.mem_preimage] using hj⟩
 
-private def closedImmersionBaseChange {X Y Z T : Scheme.{u}}
+private def closedImmersionBaseChange {X Y Z T : AlgebraicGeometry.Scheme.{u}}
     (i : Y ⟶ Z) (p : Z ⟶ X) (h : T ⟶ X) :
     pullback (i ≫ p) h ⟶ pullback p h :=
   pullback.lift (pullback.fst (i ≫ p) h ≫ i) (pullback.snd (i ≫ p) h)
     (by simp only [Category.assoc, pullback.condition])
 
-private lemma closedImmersionBaseChange_fst {X Y Z T : Scheme.{u}}
+private lemma closedImmersionBaseChange_fst {X Y Z T : AlgebraicGeometry.Scheme.{u}}
     (i : Y ⟶ Z) (p : Z ⟶ X) (h : T ⟶ X) :
     closedImmersionBaseChange i p h ≫ pullback.fst p h = pullback.fst (i ≫ p) h ≫ i :=
   pullback.lift_fst _ _ _
 
-private lemma closedImmersionBaseChange_snd {X Y Z T : Scheme.{u}}
+private lemma closedImmersionBaseChange_snd {X Y Z T : AlgebraicGeometry.Scheme.{u}}
     (i : Y ⟶ Z) (p : Z ⟶ X) (h : T ⟶ X) :
     closedImmersionBaseChange i p h ≫ pullback.snd p h = pullback.snd (i ≫ p) h :=
   pullback.lift_snd _ _ _
 
-private lemma isPullback_closedImmersionBaseChange {X Y Z T : Scheme.{u}}
+private lemma isPullback_closedImmersionBaseChange {X Y Z T : AlgebraicGeometry.Scheme.{u}}
     (i : Y ⟶ Z) (p : Z ⟶ X) (h : T ⟶ X) :
     IsPullback (closedImmersionBaseChange i p h) (pullback.fst (i ≫ p) h)
       (pullback.fst p h) i := by
@@ -584,16 +586,16 @@ private lemma isPullback_closedImmersionBaseChange {X Y Z T : Scheme.{u}}
   · exact closedImmersionBaseChange_fst i p h
   · exact (IsPullback.of_hasPullback p h).flip
 
-private lemma range_closedImmersionBaseChange {X Y Z T : Scheme.{u}}
+private lemma range_closedImmersionBaseChange {X Y Z T : AlgebraicGeometry.Scheme.{u}}
     (i : Y ⟶ Z) (p : Z ⟶ X) (h : T ⟶ X) :
     Set.range (closedImmersionBaseChange i p h) = (pullback.fst p h) ⁻¹' Set.range i := by
-  simpa using Scheme.image_preimage_eq_of_isPullback
+  simpa using AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback
     (isPullback_closedImmersionBaseChange i p h).flip Set.univ
 
 private lemma exists_split_of_constant_section_loci
-    {X Y Z T : Scheme.{u}} [IsReduced T]
-    (i : Y ⟶ Z) [IsClosedImmersion i] (p : Z ⟶ X) (h : T ⟶ X) {n : ℕ}
-    (s : Fin n → (X ⟶ Z)) [∀ j, IsClosedImmersion (s j)]
+    {X Y Z T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced T]
+    (i : Y ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i] (p : Z ⟶ X) (h : T ⟶ X) {n : ℕ}
+    (s : Fin n → (X ⟶ Z)) [∀ j, AlgebraicGeometry.IsClosedImmersion (s j)]
     (hs : ∀ j, s j ≫ p = 𝟙 X)
     (hmember : ∀ j, (∀ t, s j (h t) ∈ Set.range i) ∨
       (∀ t, s j (h t) ∉ Set.range i))
@@ -606,13 +608,13 @@ private lemma exists_split_of_constant_section_loci
   let P := pullback (i ≫ p) h
   let r : P.nilradical.subscheme ⟶ pullback p h :=
     P.nilradical.subschemeι ≫ closedImmersionBaseChange i p h
-  have : IsReduced P.nilradical.subscheme := P.isReduced_reduction
-  have : IsClosedImmersion (closedImmersionBaseChange i p h) :=
+  have : AlgebraicGeometry.IsReduced P.nilradical.subscheme := (AlgebraicGeometry.Scheme.isReduced_reduction P)
+  have : AlgebraicGeometry.IsClosedImmersion (closedImmersionBaseChange i p h) :=
     MorphismProperty.of_isPullback (isPullback_closedImmersionBaseChange i p h).flip
-      (show IsClosedImmersion i from inferInstance)
-  have : IsClosedImmersion r := by dsimp [r]; infer_instance
+      (show AlgebraicGeometry.IsClosedImmersion i from inferInstance)
+  have : AlgebraicGeometry.IsClosedImmersion r := by dsimp [r]; infer_instance
   have hsur : Function.Surjective P.nilradical.subschemeι := by
-    rw [← Set.range_eq_univ, Scheme.IdealSheafData.range_subschemeι]
+    rw [← Set.range_eq_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     simp
   have hr : Set.range r = (pullback.fst p h) ⁻¹' Set.range i := by
     change Set.range ((closedImmersionBaseChange i p h) ∘ P.nilradical.subschemeι) = _
@@ -644,12 +646,12 @@ private lemma isConstructible_of_isLocallyClosed_of_noetherian
   exact ((TopologicalSpace.NoetherianSpace.isCompact U).isConstructible hU).inter
     ((TopologicalSpace.NoetherianSpace.isCompact Cᶜ).isConstructible hC.isOpen_compl).of_compl
 
-private lemma exists_finite_affine_partition_of_noetherian (X : Scheme.{u})
+private lemma exists_finite_affine_partition_of_noetherian (X : AlgebraicGeometry.Scheme.{u})
     [TopologicalSpace.NoetherianSpace X] :
-    ∃ (J : Type) (_ : Fintype J) (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ X),
-      (∀ j, IsAffine (T j) ∧ IsReduced (T j) ∧ IsImmersion (t j) ∧
+    ∃ (J : Type) (_ : Fintype J) (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (T j) ∧ AlgebraicGeometry.IsReduced (T j) ∧ AlgebraicGeometry.IsImmersion (t j) ∧
         IsLocallyClosed (Set.range (t j)) ∧ Topology.IsConstructible (Set.range (t j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
       (⋃ j, Set.range (t j)) = Set.univ := by
   classical
   obtain ⟨J, hJ, order, ⟨a⟩⟩ := (hasFiniteAffineStratification_iff X).mpr
@@ -663,7 +665,7 @@ private lemma exists_finite_affine_partition_of_noetherian (X : Scheme.{u})
   have hr (j) : Set.range (t j) = a.strata j := range_reducedInducedInclusion _ (h.locallyClosed j)
   refine ⟨J, inferInstance, T, t, ?_, ?_, ?_⟩
   · intro j
-    have ht : IsImmersion (t j) := by dsimp [t]; infer_instance
+    have ht : AlgebraicGeometry.IsImmersion (t j) := by dsimp [t]; infer_instance
     refine ⟨a.isAffine j, ?_, ht, ?_, ?_⟩
     · exact Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
     · rw [hr]; exact h.locallyClosed j
@@ -676,23 +678,23 @@ private lemma exists_finite_affine_partition_of_noetherian (X : Scheme.{u})
 
 /-- Partitioning each stratum of a partition into affine locally closed constructible pieces
 partitions the whole space. -/
-private lemma partition_comp_of_partitions {X : Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
-    {K : Type} {L : K → Type} {S : K → Scheme.{u}} (s : ∀ k, S k ⟶ X)
-    [∀ k, IsImmersion (s k)] {V : ∀ k, L k → Scheme.{u}} (v : ∀ k l, V k l ⟶ S k)
-    (hv : ∀ k l, IsAffine (V k l) ∧ IsReduced (V k l) ∧ IsImmersion (v k l) ∧
+private lemma partition_comp_of_partitions {X : AlgebraicGeometry.Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
+    {K : Type} {L : K → Type} {S : K → AlgebraicGeometry.Scheme.{u}} (s : ∀ k, S k ⟶ X)
+    [∀ k, AlgebraicGeometry.IsImmersion (s k)] {V : ∀ k, L k → AlgebraicGeometry.Scheme.{u}} (v : ∀ k l, V k l ⟶ S k)
+    (hv : ∀ k l, AlgebraicGeometry.IsAffine (V k l) ∧ AlgebraicGeometry.IsReduced (V k l) ∧ AlgebraicGeometry.IsImmersion (v k l) ∧
       IsLocallyClosed (Set.range (v k l)) ∧ Topology.IsConstructible (Set.range (v k l)))
-    (hdS : Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k)))
+    (hdS : _root_.Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k)))
     (hcS : (⋃ k, Set.range (s k)) = Set.univ)
-    (hdV : ∀ k, Pairwise fun l l' => Disjoint (Set.range (v k l)) (Set.range (v k l')))
+    (hdV : ∀ k, _root_.Pairwise fun l l' => Disjoint (Set.range (v k l)) (Set.range (v k l')))
     (hcV : ∀ k, (⋃ l, Set.range (v k l)) = Set.univ) :
-    (∀ j : Σ k, L k, IsAffine (V j.1 j.2) ∧ IsReduced (V j.1 j.2) ∧
-      IsImmersion (v j.1 j.2 ≫ s j.1) ∧ IsLocallyClosed (Set.range (v j.1 j.2 ≫ s j.1)) ∧
+    (∀ j : Σ k, L k, AlgebraicGeometry.IsAffine (V j.1 j.2) ∧ AlgebraicGeometry.IsReduced (V j.1 j.2) ∧
+      AlgebraicGeometry.IsImmersion (v j.1 j.2 ≫ s j.1) ∧ IsLocallyClosed (Set.range (v j.1 j.2 ≫ s j.1)) ∧
       Topology.IsConstructible (Set.range (v j.1 j.2 ≫ s j.1))) ∧
-    (Pairwise fun j j' : Σ k, L k =>
+    (_root_.Pairwise fun j j' : Σ k, L k =>
       Disjoint (Set.range (v j.1 j.2 ≫ s j.1)) (Set.range (v j'.1 j'.2 ≫ s j'.1))) ∧
     (⋃ j : Σ k, L k, Set.range (v j.1 j.2 ≫ s j.1)) = Set.univ := by
   refine ⟨fun j => ?_, ?_, ?_⟩
-  · have : IsImmersion (v j.1 j.2) := (hv j.1 j.2).2.2.1
+  · have : AlgebraicGeometry.IsImmersion (v j.1 j.2) := (hv j.1 j.2).2.2.1
     exact ⟨(hv j.1 j.2).1, (hv j.1 j.2).2.1, inferInstance,
       (v j.1 j.2 ≫ s j.1).isLocallyClosed_range,
       isConstructible_of_isLocallyClosed_of_noetherian (v j.1 j.2 ≫ s j.1).isLocallyClosed_range⟩
@@ -715,20 +717,20 @@ private lemma partition_comp_of_partitions {X : Scheme.{u}} [TopologicalSpace.No
     exact Set.mem_iUnion.mpr ⟨⟨k, l⟩, z, by change s k (v k l z) = x; rw [hz, hy]⟩
 
 private lemma exists_finite_affine_refinement_of_noetherian
-    {X : Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
     {n : ℕ} (S : Fin n → Set X) (hS : ∀ j, IsLocallyClosed (S j))
-    (hdisj : Pairwise fun j k => Disjoint (S j) (S k))
+    (hdisj : _root_.Pairwise fun j k => Disjoint (S j) (S k))
     (hcover : (⋃ j, S j) = Set.univ) :
-    ∃ (J : Type) (_ : Fintype J) (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ X),
-      (∀ j, IsAffine (T j) ∧ IsReduced (T j) ∧ IsImmersion (t j) ∧
+    ∃ (J : Type) (_ : Fintype J) (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (T j) ∧ AlgebraicGeometry.IsReduced (T j) ∧ AlgebraicGeometry.IsImmersion (t j) ∧
         IsLocallyClosed (Set.range (t j)) ∧ Topology.IsConstructible (Set.range (t j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
       (⋃ j, Set.range (t j)) = Set.univ ∧
       ∀ j, ∃ k, Set.range (t j) ⊆ S k := by
   classical
   let V j := reducedInducedScheme (S j) (hS j)
   let v j : V j ⟶ X := reducedInducedInclusion (S j) (hS j)
-  have vi (j) : IsImmersion (v j) := by dsimp [v]; infer_instance
+  have vi (j) : AlgebraicGeometry.IsImmersion (v j) := by dsimp [v]; infer_instance
   have vr (j) : Set.range (v j) = S j := range_reducedInducedInclusion _ (hS j)
   have : ∀ j, TopologicalSpace.NoetherianSpace (V j) := fun j =>
     (v j).isEmbedding.isInducing.noetherianSpace
@@ -740,13 +742,13 @@ private lemma exists_finite_affine_refinement_of_noetherian
     rw [← vr]
     rintro _ ⟨x, rfl⟩
     exact ⟨t j.1 j.2 x, rfl⟩
-  have : ∀ j, IsImmersion (v j) := vi
+  have : ∀ j, AlgebraicGeometry.IsImmersion (v j) := vi
   obtain ⟨h₁, h₂, h₃⟩ := partition_comp_of_partitions v t ht
     (fun j k hjk => by simp only [vr]; exact hdisj hjk) (by simp only [vr]; exact hcover) hd hc
   exact ⟨Σ i, J i, inferInstance, U, r, h₁, h₂, h₃, fun j => ⟨j.1, hrsub j⟩⟩
 
-private lemma isClosed_section_agreement {X Z : Scheme.{u}} (p : Z ⟶ X)
-    (s t : X ⟶ Z) [IsClosedImmersion s] (hs : s ≫ p = 𝟙 X)
+private lemma isClosed_section_agreement {X Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
+    (s t : X ⟶ Z) [AlgebraicGeometry.IsClosedImmersion s] (hs : s ≫ p = 𝟙 X)
     (ht : t ≫ p = 𝟙 X) : IsClosed {x | s x = t x} := by
   have heq : {x | s x = t x} = t ⁻¹' Set.range s := by
     ext x
@@ -755,21 +757,21 @@ private lemma isClosed_section_agreement {X Z : Scheme.{u}} (p : Z ⟶ X)
     · rintro ⟨y, hy⟩
       have hyx : y = x := by
         have h := congrArg p hy
-        simpa [← Scheme.Hom.comp_apply, hs, ht] using h
+        simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply, hs, ht] using h
       simpa only [hyx, Set.mem_ofPred_eq] using hy
   rw [heq]
   exact s.isClosedEmbedding.isClosed_range.preimage t.continuous
 
 private lemma exists_affine_stratification_of_closed_sections
-    {X Y Z : Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
-    (i : Y ⟶ Z) [IsClosedImmersion i] (p : Z ⟶ X) {n : ℕ}
-    (s : Fin n → (X ⟶ Z)) [∀ j, IsClosedImmersion (s j)]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
+    (i : Y ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i] (p : Z ⟶ X) {n : ℕ}
+    (s : Fin n → (X ⟶ Z)) [∀ j, AlgebraicGeometry.IsClosedImmersion (s j)]
     (hs : ∀ j, s j ≫ p = 𝟙 X)
     (hcover : (⋃ j, Set.range (s j)) = Set.univ) :
-    ∃ (J : Type) (_ : Fintype J) (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ X),
-      (∀ j, IsAffine (T j) ∧ IsReduced (T j) ∧ IsImmersion (t j) ∧
+    ∃ (J : Type) (_ : Fintype J) (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (T j) ∧ AlgebraicGeometry.IsReduced (T j) ∧ AlgebraicGeometry.IsImmersion (t j) ∧
         IsLocallyClosed (Set.range (t j)) ∧ Topology.IsConstructible (Set.range (t j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
       (⋃ j, Set.range (t j)) = Set.univ ∧
       ∀ j, ∃ (m : ℕ)
         (e : (pullback (i ≫ p) (t j)).nilradical.subscheme ≅ ∐ fun _ : Fin m => T j),
@@ -790,7 +792,7 @@ private lemma exists_affine_stratification_of_closed_sections
   let := hJ
   refine ⟨J, hJ, T, t, ht, htd, htc, ?_⟩
   intro j
-  have : IsReduced (T j) := (ht j).2.1
+  have : AlgebraicGeometry.IsReduced (T j) := (ht j).2.1
   obtain ⟨k, hk⟩ := href j
   have htk (x : T j) : t j x ∈ S k := hk ⟨x, rfl⟩
   apply exists_split_of_constant_section_loci i p (t j) s hs _ _ hcover
@@ -803,12 +805,12 @@ private lemma exists_affine_stratification_of_closed_sections
     · exact Or.inl (fun x => h (htk x))
     · exact Or.inr (fun x hx => Set.disjoint_left.mp h (htk x) hx)
 
-private lemma isIso_reductionMap_of_isThickening {X Y : Scheme.{u}}
+private lemma isIso_reductionMap_of_isThickening {X Y : AlgebraicGeometry.Scheme.{u}}
     (i : X ⟶ Y) (hi : Stacks.Thickenings.IsThickening i) : IsIso (reductionMap i) := by
-  have : IsClosedImmersion i := hi.1
-  have : IsClosedImmersion (reductionMap i) := isClosedImmersion_reductionMap i
-  have : IsReduced Y.nilradical.subscheme := Y.isReduced_reduction
-  have : Surjective (reductionMap i) := by
+  have : AlgebraicGeometry.IsClosedImmersion i := hi.1
+  have : AlgebraicGeometry.IsClosedImmersion (reductionMap i) := isClosedImmersion_reductionMap i
+  have : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := (AlgebraicGeometry.Scheme.isReduced_reduction Y)
+  have : AlgebraicGeometry.Surjective (reductionMap i) := by
     constructor
     intro y
     obtain ⟨x, hx⟩ := hi.2 (Y.nilradical.subschemeι y)
@@ -818,11 +820,11 @@ private lemma isIso_reductionMap_of_isThickening {X Y : Scheme.{u}}
     rw [reductionMap_comp_subschemeι]
     change i (X.nilradical.subschemeι z) = _
     rw [hz, hx]
-  exact isIso_of_isClosedImmersion_of_surjective _
+  exact AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
 
 /-- A splitting of the source of `s` into copies of its target transports along isomorphisms of
 the source and the target of a commuting square. -/
-private lemma exists_split_of_iso_square {Y P X T : Scheme.{u}} (α : Y ≅ P) (β : X ≅ T)
+private lemma exists_split_of_iso_square {Y P X T : AlgebraicGeometry.Scheme.{u}} (α : Y ≅ P) (β : X ≅ T)
     (r : P ⟶ T) (s : Y ⟶ X) (hsq : α.hom ≫ r = s ≫ β.hom) {n : ℕ}
     (e : Y ≅ ∐ fun _ : Fin n => X) (he : e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 X) = s) :
     ∃ a : P ≅ ∐ fun _ : Fin n => T, a.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 T) = r := by
@@ -836,7 +838,7 @@ private lemma exists_split_of_iso_square {Y P X T : Scheme.{u}} (α : Y ≅ P) (
   rw [← Category.assoc e.hom, he, ← hsq, Iso.inv_hom_id_assoc]
 
 private lemma exists_split_reduction_of_thickening_baseChange
-    {Y X T : Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X)
+    {Y X T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X)
     (hh : Stacks.Thickenings.IsThickening h) {n : ℕ}
     (e : (pullback f h).nilradical.subscheme ≅ ∐ fun _ : Fin n => T.nilradical.subscheme)
     (he : e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 T.nilradical.subscheme) =
@@ -853,20 +855,20 @@ private lemma exists_split_reduction_of_thickening_baseChange
     (by simp only [asIso_hom, reductionMap_comp, pullback.condition]) e he
 
 private lemma exists_split_after_baseChange_of_reduced_base
-    {Y X T : Scheme.{u}} [IsReduced X] [IsReduced T]
+    {Y X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsReduced T]
     (f : Y ⟶ X) (h : T ⟶ X) {n : ℕ}
     (e : Y.nilradical.subscheme ≅ ∐ fun _ : Fin n => X)
     (he : e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 X) = Y.nilradical.subschemeι ≫ f) :
     ∃ (m : ℕ) (a : (pullback f h).nilradical.subscheme ≅ ∐ fun _ : Fin m => T),
       a.hom ≫ Sigma.desc (fun _ : Fin m => 𝟙 T) =
         (pullback f h).nilradical.subschemeι ≫ pullback.snd f h := by
-  let S : Fin n → Scheme.{u} := fun _ => X
+  let S : Fin n → AlgebraicGeometry.Scheme.{u} := fun _ => X
   let codiagonal := Sigma.desc (fun _ : Fin n => 𝟙 X)
-  have : IsFinite codiagonal := inferInstance
-  have hc (j) : IsClosedImmersion (Sigma.ι S j) :=
+  have : AlgebraicGeometry.IsFinite codiagonal := inferInstance
+  have hc (j) : AlgebraicGeometry.IsClosedImmersion (Sigma.ι S j) :=
     isClosedImmersion_of_comp_eq (Sigma.ι S j) codiagonal (c := 𝟙 X) (Sigma.ι_comp_desc _ _)
   let s (j : Fin n) : X ⟶ Y := Sigma.ι S j ≫ e.inv ≫ Y.nilradical.subschemeι
-  have : ∀ j, IsClosedImmersion (s j) := by
+  have : ∀ j, AlgebraicGeometry.IsClosedImmersion (s j) := by
     intro j
     dsimp [s]
     infer_instance
@@ -876,7 +878,7 @@ private lemma exists_split_after_baseChange_of_reduced_base
     apply Set.eq_univ_of_forall
     intro y
     obtain ⟨z, hz⟩ := (Stacks.AffineClosedUnion.isThickening_subschemeι_nilradical Y).2 y
-    obtain ⟨j, x, hx⟩ := (sigmaOpenCover S).exists_eq (e.hom z)
+    obtain ⟨j, x, hx⟩ := (AlgebraicGeometry.sigmaOpenCover S).exists_eq (e.hom z)
     refine Set.mem_iUnion.mpr ⟨j, x, ?_⟩
     change Y.nilradical.subschemeι (e.inv (Sigma.ι S j x)) = y
     rw [show Sigma.ι S j x = e.hom z from hx]
@@ -891,25 +893,25 @@ private lemma exists_split_after_baseChange_of_reduced_base
     · refine Or.inr (fun x hx => hjk ?_)
       have hx' := Y.nilradical.subschemeι.isClosedEmbedding.injective hx
       have hx'' := e.inv.homeomorph.injective hx'
-      exact congrArg Sigma.fst ((sigmaι_eq_iff S j k (h x) (h x)).mp hx'')
+      exact congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff S j k (h x) (h x)).mp hx'')
 
-private lemma exists_split_reduction_of_reduced_base {Y X : Scheme.{u}}
-    [IsReduced X] (f : Y ⟶ X) {m : ℕ}
+private lemma exists_split_reduction_of_reduced_base {Y X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced X] (f : Y ⟶ X) {m : ℕ}
     (e : Y.nilradical.subscheme ≅ ∐ fun _ : Fin m => X)
     (he : e.hom ≫ Sigma.desc (fun _ : Fin m => 𝟙 X) = Y.nilradical.subschemeι ≫ f) :
     ∃ (q : Y.nilradical.subscheme ⟶ X.nilradical.subscheme)
       (e' : Y.nilradical.subscheme ≅ ∐ fun _ : Fin m => X.nilradical.subscheme),
       q ≫ X.nilradical.subschemeι = Y.nilradical.subschemeι ≫ f ∧
       e'.hom ≫ Sigma.desc (fun _ : Fin m => 𝟙 X.nilradical.subscheme) = q := by
-  have : Surjective X.nilradical.subschemeι :=
+  have : AlgebraicGeometry.Surjective X.nilradical.subschemeι :=
     ⟨(Stacks.AffineClosedUnion.isThickening_subschemeι_nilradical X).2⟩
-  have : IsIso X.nilradical.subschemeι := isIso_of_isClosedImmersion_of_surjective _
+  have : IsIso X.nilradical.subschemeι := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   obtain ⟨e', he'⟩ := exists_split_of_iso_square (Iso.refl _) (asIso X.nilradical.subschemeι).symm
     (reductionMap f) _ (by simp [← reductionMap_comp_subschemeι f]) e he
   exact ⟨reductionMap f, e', reductionMap_comp_subschemeι f, he'⟩
 
 /-- A morphism of reductions compatible with the inclusions is the induced `reductionMap`. -/
-private lemma eq_reductionMap_of_comp_subschemeι {Y X : Scheme.{u}} (f : Y ⟶ X)
+private lemma eq_reductionMap_of_comp_subschemeι {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (q : Y.nilradical.subscheme ⟶ X.nilradical.subscheme)
     (hq : q ≫ X.nilradical.subschemeι = Y.nilradical.subschemeι ≫ f) :
     q = reductionMap f := by
@@ -917,14 +919,14 @@ private lemma eq_reductionMap_of_comp_subschemeι {Y X : Scheme.{u}} (f : Y ⟶ 
   rw [hq, reductionMap_comp_subschemeι]
 
 private lemma exists_split_reduction_after_baseChange
-    {Y X T : Scheme.{u}} [IsReduced X] (f : Y ⟶ X) (h : T ⟶ X) {n : ℕ}
+    {Y X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] (f : Y ⟶ X) (h : T ⟶ X) {n : ℕ}
     (e : Y.nilradical.subscheme ≅ ∐ fun _ : Fin n => X)
     (he : e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 X) = Y.nilradical.subschemeι ≫ f) :
     ∃ (m : ℕ)
       (a : (pullback f h).nilradical.subscheme ≅ ∐ fun _ : Fin m => T.nilradical.subscheme),
       a.hom ≫ Sigma.desc (fun _ : Fin m => 𝟙 T.nilradical.subscheme) =
         reductionMap (pullback.snd f h) := by
-  have : IsReduced T.nilradical.subscheme := T.isReduced_reduction
+  have : AlgebraicGeometry.IsReduced T.nilradical.subscheme := (AlgebraicGeometry.Scheme.isReduced_reduction T)
   obtain ⟨m, a, ha⟩ := exists_split_after_baseChange_of_reduced_base
     f (T.nilradical.subschemeι ≫ h) e he
   obtain ⟨a', ha'⟩ := exists_split_of_iso_square
@@ -944,7 +946,7 @@ private lemma exists_split_reduction_after_baseChange
   exact ⟨m, a''', ha'''⟩
 
 private lemma split_reduction_pullback_composite
-    {Y X T V : Scheme.{u}} (f : Y ⟶ X) (g : T ⟶ X) (h : V ⟶ T) {n : ℕ}
+    {Y X T V : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : T ⟶ X) (h : V ⟶ T) {n : ℕ}
     (q : (pullback (pullback.snd f g) h).nilradical.subscheme ⟶
       V.nilradical.subscheme)
     (e : (pullback (pullback.snd f g) h).nilradical.subscheme ≅
@@ -968,7 +970,7 @@ private lemma split_reduction_pullback_composite
   exact ⟨_, b, reductionMap_comp_subschemeι _, hb⟩
 
 private lemma exists_split_reduction_after_baseChange_of_pullback
-    {Y X T V : Scheme.{u}} [IsReduced T] (f : Y ⟶ X) (g : T ⟶ X)
+    {Y X T V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced T] (f : Y ⟶ X) (g : T ⟶ X)
     (h : V ⟶ T) {n : ℕ}
     (e : (pullback f g).nilradical.subscheme ≅ ∐ fun _ : Fin n => T)
     (he : e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 T) =
@@ -984,7 +986,7 @@ private lemma exists_split_reduction_after_baseChange_of_pullback
   exact ⟨m, c, hc.trans (eq_reductionMap_of_comp_subschemeι _ q hq)⟩
 
 private lemma split_reduction_over_reduced_base
-    {Y T : Scheme.{u}} [IsReduced T] (f : Y ⟶ T) {n : ℕ}
+    {Y T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced T] (f : Y ⟶ T) {n : ℕ}
     (q : Y.nilradical.subscheme ⟶ T.nilradical.subscheme)
     (e : Y.nilradical.subscheme ≅ ∐ fun _ : Fin n => T.nilradical.subscheme)
     (hq : q ≫ T.nilradical.subschemeι = Y.nilradical.subschemeι ≫ f)
@@ -992,13 +994,13 @@ private lemma split_reduction_over_reduced_base
     ∃ a : Y.nilradical.subscheme ≅ ∐ fun _ : Fin n => T,
       a.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 T) = Y.nilradical.subschemeι ≫ f := by
   have : IsIso T.nilradical.subschemeι := by
-    rw [Scheme.nilradical_eq_bot]
+    rw [AlgebraicGeometry.Scheme.nilradical_eq_bot]
     infer_instance
   exact exists_split_of_iso_square (Iso.refl _) (asIso T.nilradical.subschemeι) _ _
     ((Category.id_comp _).trans hq.symm) e he
 
 private lemma exists_split_reduction_of_thickening
-    {Y X T : Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X)
+    {Y X T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X)
     (hh : Stacks.Thickenings.IsThickening h) {n : ℕ}
     (q : (pullback f h).nilradical.subscheme ⟶ T.nilradical.subscheme)
     (e : (pullback f h).nilradical.subscheme ≅
@@ -1016,7 +1018,7 @@ private lemma exists_split_reduction_of_thickening
   exact ⟨reductionMap f, a, reductionMap_comp_subschemeι _, ha⟩
 
 private lemma exists_split_reduction_of_thickening_after_pullback
-    {Y X W P : Scheme.{u}} (f : Y ⟶ X) (g : W ⟶ X) (a : P ⟶ W)
+    {Y X W P : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : W ⟶ X) (a : P ⟶ W)
     (ha : Stacks.Thickenings.IsThickening a) {n : ℕ}
     (q : (pullback f (a ≫ g)).nilradical.subscheme ⟶ P.nilradical.subscheme)
     (e : (pullback f (a ≫ g)).nilradical.subscheme ≅
@@ -1046,25 +1048,25 @@ private lemma exists_split_reduction_of_thickening_after_pullback
       rw [Category.assoc, he])
   exact ⟨q', e', hq', he'⟩
 
-private lemma thickening_over_reduction {Y X : Scheme.{u}} (f : Y ⟶ X)
+private lemma thickening_over_reduction {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (q : Y.nilradical.subscheme ⟶ X.nilradical.subscheme)
     (hq : q ≫ X.nilradical.subschemeι = Y.nilradical.subschemeι ≫ f) :
     ∃ i : Y.nilradical.subscheme ⟶ pullback f X.nilradical.subschemeι,
-      (IsClosedImmersion i ∧ Function.Surjective i) ∧
+      (AlgebraicGeometry.IsClosedImmersion i ∧ Function.Surjective i) ∧
       i ≫ pullback.snd f X.nilradical.subschemeι = q := by
   let i := pullback.lift Y.nilradical.subschemeι q hq.symm
   have hi : i ≫ pullback.fst f X.nilradical.subschemeι = Y.nilradical.subschemeι := by
     simp only [i, pullback.lift_fst]
-  have : IsClosedImmersion i :=
+  have : AlgebraicGeometry.IsClosedImmersion i :=
     isClosedImmersion_of_comp_eq i (pullback.fst f X.nilradical.subschemeι) hi
   refine ⟨i, ⟨inferInstance, ?_⟩, by simp only [i, pullback.lift_snd]⟩
   intro x
   obtain ⟨z, hz⟩ := (Stacks.AffineClosedUnion.isThickening_subschemeι_nilradical Y).2
     ((pullback.fst f X.nilradical.subschemeι) x)
   refine ⟨z, (pullback.fst f X.nilradical.subschemeι).isClosedEmbedding.injective ?_⟩
-  simpa only [← Scheme.Hom.comp_apply, hi] using hz
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hi] using hz
 
-private lemma isPullback_sigmaMap {n : ℕ} {X Y : Fin n → Scheme.{u}}
+private lemma isPullback_sigmaMap {n : ℕ} {X Y : Fin n → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ Y i) (i : Fin n) :
     IsPullback (Sigma.ι X i) (f i) ((Sigma.desc fun i => f i ≫ Sigma.ι Y i)) (Sigma.ι Y i) := by
   let a := Cofan.mk (∐ Y) (Sigma.ι Y)
@@ -1074,17 +1076,17 @@ private lemma isPullback_sigmaMap {n : ℕ} {X Y : Fin n → Scheme.{u}}
   exact ((h b α ((Sigma.desc fun i => f i ≫ Sigma.ι Y i)) (by ext j; simp [α, b])
     (NatTrans.Equifibered.of_discrete α)).mp ⟨coproductIsCoproduct X⟩) ⟨i⟩
 
-private lemma property_sigmaMap (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] {n : ℕ} {X Y : Fin n → Scheme.{u}}
+private lemma property_sigmaMap (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] {n : ℕ} {X Y : Fin n → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ Y i) (hf : ∀ i, P (f i)) : P ((Sigma.desc fun i => f i ≫ Sigma.ι Y i)) := by
-  apply IsZariskiLocalAtTarget.of_openCover (sigmaOpenCover Y)
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (AlgebraicGeometry.sigmaOpenCover Y)
   intro i
   let h := isPullback_sigmaMap f i
   exact (P.arrow_mk_iso_iff (Arrow.isoMk h.isoPullback (Iso.refl _)
     h.isoPullback_hom_snd)).mp (hf i)
 
-private lemma isPullback_sigmaDesc_left {Y X : Scheme.{u}} (f : Y ⟶ X)
-    {n : ℕ} {S : Fin n → Scheme.{u}} (g : ∀ i, S i ⟶ X) :
+private lemma isPullback_sigmaDesc_left {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    {n : ℕ} {S : Fin n → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, S i ⟶ X) :
     IsPullback (Sigma.desc fun i => pullback.fst f (g i))
       (Sigma.desc fun i => pullback.snd f (g i) ≫ Sigma.ι S i) f (Sigma.desc g) := by
   have h := FinitaryPreExtensive.isUniversal_finiteCoproducts (coproductIsCoproduct S)
@@ -1093,44 +1095,44 @@ private lemma isPullback_sigmaDesc_left {Y X : Scheme.{u}} (f : Y ⟶ X)
     (fun i => IsPullback.of_hasPullback f (g i)) (coproductIsCoproduct _) (by simp)
 
 private lemma exists_thickening_finiteEtale_over_reduction
-    {Y X : Scheme.{u}} (f : Y ⟶ X) {n : ℕ}
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {n : ℕ}
     (q : Y.nilradical.subscheme ⟶ X.nilradical.subscheme)
     (hq : q ≫ X.nilradical.subschemeι = Y.nilradical.subschemeι ≫ f)
     (e : Y.nilradical.subscheme ≅ ∐ fun _ : Fin n => X.nilradical.subscheme)
     (he : e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 X.nilradical.subscheme) = q) :
     ∃ i : Y.nilradical.subscheme ⟶ pullback f X.nilradical.subschemeι,
-      (IsClosedImmersion i ∧ Function.Surjective i) ∧
-      IsFinite (i ≫ pullback.snd f X.nilradical.subschemeι) ∧
-      Etale (i ≫ pullback.snd f X.nilradical.subschemeι) := by
+      (AlgebraicGeometry.IsClosedImmersion i ∧ Function.Surjective i) ∧
+      AlgebraicGeometry.IsFinite (i ≫ pullback.snd f X.nilradical.subschemeι) ∧
+      AlgebraicGeometry.Etale (i ≫ pullback.snd f X.nilradical.subschemeι) := by
   obtain ⟨i, hi, hiq⟩ := thickening_over_reduction f q hq
   refine ⟨i, hi, ?_, ?_⟩ <;> rw [hiq, ← he]
-  · have : IsFinite (Sigma.desc (fun _ : Fin n => 𝟙 X.nilradical.subscheme)) :=
+  · have : AlgebraicGeometry.IsFinite (Sigma.desc (fun _ : Fin n => 𝟙 X.nilradical.subscheme)) :=
       inferInstance
     infer_instance
-  · have : Etale (Sigma.desc (fun _ : Fin n => 𝟙 X.nilradical.subscheme)) :=
-      IsZariskiLocalAtSource.sigmaDesc (P := @Etale.{u}) (fun _ => inferInstance)
+  · have : AlgebraicGeometry.Etale (Sigma.desc (fun _ : Fin n => 𝟙 X.nilradical.subscheme)) :=
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale.{u}) (fun _ => inferInstance)
     infer_instance
 
 private lemma exists_thickening_finiteEtale_of_finite_family
-    {Y X : Scheme.{u}} (f : Y ⟶ X) {n : ℕ}
-    (S : Fin n → Scheme.{u}) [∀ i, IsAffine (S i)]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {n : ℕ}
+    (S : Fin n → AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsAffine (S i)]
     (g : ∀ i, S i ⟶ X)
     (hg : (⋃ i, Set.range (g i).base) = Set.univ)
-    (Z : Fin n → Scheme.{u}) (j : ∀ i, Z i ⟶ pullback f (g i))
-    (hj : ∀ i, IsClosedImmersion (j i) ∧ Function.Surjective (j i))
-    (hfin : ∀ i, IsFinite (j i ≫ pullback.snd f (g i)))
-    (het : ∀ i, Etale (j i ≫ pullback.snd f (g i))) :
-    ∃ (X' : Scheme.{u}) (_ : IsAffine X') (g : X' ⟶ X),
-      Surjective g ∧ ∃ (Z' : Scheme.{u}) (i : Z' ⟶ pullback f g),
-        (IsClosedImmersion i ∧ Function.Surjective i) ∧
-        IsFinite (i ≫ pullback.snd f g) ∧ Etale (i ≫ pullback.snd f g) := by
+    (Z : Fin n → AlgebraicGeometry.Scheme.{u}) (j : ∀ i, Z i ⟶ pullback f (g i))
+    (hj : ∀ i, AlgebraicGeometry.IsClosedImmersion (j i) ∧ Function.Surjective (j i))
+    (hfin : ∀ i, AlgebraicGeometry.IsFinite (j i ≫ pullback.snd f (g i)))
+    (het : ∀ i, AlgebraicGeometry.Etale (j i ≫ pullback.snd f (g i))) :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (g : X' ⟶ X),
+      AlgebraicGeometry.Surjective g ∧ ∃ (Z' : AlgebraicGeometry.Scheme.{u}) (i : Z' ⟶ pullback f g),
+        (AlgebraicGeometry.IsClosedImmersion i ∧ Function.Surjective i) ∧
+        AlgebraicGeometry.IsFinite (i ≫ pullback.snd f g) ∧ AlgebraicGeometry.Etale (i ≫ pullback.snd f g) := by
   let hp := isPullback_sigmaDesc_left f g
   let e := hp.isoPullback
   let j' := (Sigma.desc fun i => j i ≫ Sigma.ι (fun i => pullback f (g i)) i) ≫ e.hom
-  have hj' : IsClosedImmersion
+  have hj' : AlgebraicGeometry.IsClosedImmersion
       (Sigma.desc fun i => j i ≫ Sigma.ι (fun i => pullback f (g i)) i) :=
     property_sigmaMap _ j (fun i => (hj i).1)
-  have hj's : Surjective ((Sigma.desc fun i => j i ≫ Sigma.ι (fun i => pullback f (g i)) i)) :=
+  have hj's : AlgebraicGeometry.Surjective ((Sigma.desc fun i => j i ≫ Sigma.ι (fun i => pullback f (g i)) i)) :=
     property_sigmaMap _ j (fun i => ⟨(hj i).2⟩)
   have hq : j' ≫ pullback.snd f (Sigma.desc g) =
       Sigma.desc (fun i => (j i ≫ pullback.snd f (g i)) ≫ Sigma.ι S i) := by
@@ -1140,19 +1142,19 @@ private lemma exists_thickening_finiteEtale_of_finite_family
     intro i
     simp
   refine ⟨∐ S, inferInstance, Sigma.desc g,
-    Surjective.sigmaDesc_of_union_range_eq_univ hg, ∐ Z, j', ?_, ?_, ?_⟩
-  · exact ⟨inferInstance, (show Surjective j' from inferInstance).surj⟩
+    AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ hg, ∐ Z, j', ?_, ?_, ?_⟩
+  · exact ⟨inferInstance, (show AlgebraicGeometry.Surjective j' from inferInstance).surj⟩
   · rw [hq]
     exact property_sigmaMap _ _ hfin
   · rw [hq]
     exact property_sigmaMap _ _ het
 
 private lemma exists_thickening_finiteEtale_of_split_reductions
-    {Y X : Scheme.{u}} (f : Y ⟶ X) {n : ℕ}
-    (S : Fin n → Scheme.{u}) (s : ∀ i, S i ⟶ X) [∀ i, IsAffine (S i)]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {n : ℕ}
+    (S : Fin n → AlgebraicGeometry.Scheme.{u}) (s : ∀ i, S i ⟶ X) [∀ i, AlgebraicGeometry.IsAffine (S i)]
     (hcover : (⋃ i, Set.range (s i).base) = Set.univ)
-    (hsplit : ∀ i, ∃ (S' : Scheme.{u}) (g : S' ⟶ S i),
-        Surjective g ∧ IsAffineHom g ∧
+    (hsplit : ∀ i, ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S i),
+        AlgebraicGeometry.Surjective g ∧ AlgebraicGeometry.IsAffineHom g ∧
         ∃ (m : ℕ)
           (q : (pullback f (g ≫ s i)).nilradical.subscheme ⟶
             S'.nilradical.subscheme)
@@ -1162,27 +1164,27 @@ private lemma exists_thickening_finiteEtale_of_split_reductions
               (pullback f (g ≫ s i)).nilradical.subschemeι ≫
                 pullback.snd f (g ≫ s i) ∧
           e.hom ≫ Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.nilradical.subscheme) = q) :
-    ∃ (X' : Scheme.{u}) (_ : IsAffine X') (g : X' ⟶ X),
-      Surjective g ∧ ∃ (Z' : Scheme.{u}) (i : Z' ⟶ pullback f g),
-        (IsClosedImmersion i ∧ Function.Surjective i) ∧
-        IsFinite (i ≫ pullback.snd f g) ∧ Etale (i ≫ pullback.snd f g) := by
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (g : X' ⟶ X),
+      AlgebraicGeometry.Surjective g ∧ ∃ (Z' : AlgebraicGeometry.Scheme.{u}) (i : Z' ⟶ pullback f g),
+        (AlgebraicGeometry.IsClosedImmersion i ∧ Function.Surjective i) ∧
+        AlgebraicGeometry.IsFinite (i ≫ pullback.snd f g) ∧ AlgebraicGeometry.Etale (i ≫ pullback.snd f g) := by
   classical
   choose T g hg ha m q e hq he using hsplit
-  let : ∀ i, IsAffineHom (g i) := ha
-  let : ∀ i, IsAffine (T i) := fun i => isAffine_of_isAffineHom (g i)
+  let : ∀ i, AlgebraicGeometry.IsAffineHom (g i) := ha
+  let : ∀ i, AlgebraicGeometry.IsAffine (T i) := fun i => AlgebraicGeometry.isAffine_of_isAffineHom (g i)
   let A (i) := (T i).nilradical.subscheme
-  have : ∀ i, IsAffine (A i) := fun i => isAffine_of_isAffineHom (T i).nilradical.subschemeι
+  have : ∀ i, AlgebraicGeometry.IsAffine (A i) := fun i => AlgebraicGeometry.isAffine_of_isAffineHom (T i).nilradical.subschemeι
   let h (i) : A i ⟶ X := (T i).nilradical.subschemeι ≫ (g i ≫ s i)
   let Z (i) := (pullback f (g i ≫ s i)).nilradical.subscheme
   have hlocal (i) : ∃ j : Z i ⟶ pullback f (h i),
-      (IsClosedImmersion j ∧ Function.Surjective j) ∧
-        IsFinite (j ≫ pullback.snd f (h i)) ∧ Etale (j ≫ pullback.snd f (h i)) := by
+      (AlgebraicGeometry.IsClosedImmersion j ∧ Function.Surjective j) ∧
+        AlgebraicGeometry.IsFinite (j ≫ pullback.snd f (h i)) ∧ AlgebraicGeometry.Etale (j ≫ pullback.snd f (h i)) := by
     obtain ⟨j, hj, hfin, het⟩ := exists_thickening_finiteEtale_over_reduction
       (pullback.snd f (g i ≫ s i)) (q i) (hq i) (e i) (he i)
     let a := pullbackLeftPullbackSndIso f (g i ≫ s i) (T i).nilradical.subschemeι
-    have : IsClosedImmersion j := hj.1
-    have : Surjective j := ⟨hj.2⟩
-    refine ⟨j ≫ a.hom, ⟨inferInstance, (show Surjective (j ≫ a.hom) from inferInstance).surj⟩,
+    have : AlgebraicGeometry.IsClosedImmersion j := hj.1
+    have : AlgebraicGeometry.Surjective j := ⟨hj.2⟩
+    refine ⟨j ≫ a.hom, ⟨inferInstance, (show AlgebraicGeometry.Surjective (j ≫ a.hom) from inferInstance).surj⟩,
       ?_, ?_⟩
     · simpa only [a, h, Category.assoc, pullbackLeftPullbackSndIso_hom_snd] using hfin
     · simpa only [a, h, Category.assoc, pullbackLeftPullbackSndIso_hom_snd] using het
@@ -1199,23 +1201,23 @@ private lemma exists_thickening_finiteEtale_of_split_reductions
   exact hy
 
 private lemma isFinite_pullback_snd_of_isFinite_restrict
-    {Y X : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) [IsFinite (f ∣_ U)] :
-    IsFinite (pullback.snd f U.ι) := by
-  let e := (isPullback_morphismRestrict f U).flip.isoPullback
-  rw [← MorphismProperty.cancel_left_of_respectsIso (P := @IsFinite) e.hom]
-  change IsFinite ((isPullback_morphismRestrict f U).flip.isoPullback.hom ≫ _)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) [AlgebraicGeometry.IsFinite (f ∣_ U)] :
+    AlgebraicGeometry.IsFinite (pullback.snd f U.ι) := by
+  let e := (AlgebraicGeometry.isPullback_morphismRestrict f U).flip.isoPullback
+  rw [← MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsFinite) e.hom]
+  change AlgebraicGeometry.IsFinite ((AlgebraicGeometry.isPullback_morphismRestrict f U).flip.isoPullback.hom ≫ _)
   rw [IsPullback.isoPullback_hom_snd]
   infer_instance
 
 private lemma exists_affine_partition_isFinite_over_closed
-    {Y X : Scheme.{u}} [IsAffine Y] [IsAffine X] [IsNoetherian X]
-    (f : Y ⟶ X) [LocallyOfFiniteType f] [QuasiCompact f] [LocallyQuasiFinite f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsNoetherian X]
+    (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (C : TopologicalSpace.Closeds X) :
-    ∃ (J : Type) (_ : Fintype J) (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ X),
-      (∀ j, IsAffine (T j) ∧ IsReduced (T j) ∧ IsImmersion (t j) ∧
+    ∃ (J : Type) (_ : Fintype J) (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (T j) ∧ AlgebraicGeometry.IsReduced (T j) ∧ AlgebraicGeometry.IsImmersion (t j) ∧
         IsLocallyClosed (Set.range (t j)) ∧ Topology.IsConstructible (Set.range (t j)) ∧
-        IsFinite (pullback.snd f (t j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
+        AlgebraicGeometry.IsFinite (pullback.snd f (t j))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
       (⋃ j, Set.range (t j)) = C := by
   classical
   induction C using WellFoundedLT.induction with
@@ -1225,14 +1227,14 @@ private lemma exists_affine_partition_isFinite_over_closed
       · exact fun j => j.elim
       · exact fun j => j.elim
       · simp [hC]
-    let I := Scheme.IdealSheafData.vanishingIdeal C
+    let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
     let Z := I.subscheme
     let i : Z ⟶ X := I.subschemeι
-    have : IsAffine Z := isAffine_of_isAffineHom i
-    have : IsReduced Z := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
+    have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom i
+    have : AlgebraicGeometry.IsReduced Z := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
     have hi : Set.range i = C := by
-      rw [Scheme.IdealSheafData.range_subschemeι]
-      exact Scheme.IdealSheafData.coe_support_vanishingIdeal C
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
+      exact AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal C
     obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hC
     obtain ⟨z, hz⟩ := hi.symm ▸ hx
     let η := genericPoints.ofComponent
@@ -1241,18 +1243,18 @@ private lemma exists_affine_partition_isFinite_over_closed
     obtain ⟨V, hη, hV⟩ :=
       (finite_preimage_singleton_iff_exists_affine_open_isFinite_restrict
         fZ η.val η.property).mp (fZ.finite_preimage_singleton η.val)
-    let W : Scheme.{u} := V.val.toScheme
+    let W : AlgebraicGeometry.Scheme.{u} := V.val.toScheme
     let w : W ⟶ X := V.val.ι ≫ i
-    have : IsAffine W := V.property
-    have : IsReduced W := isReduced_of_isOpenImmersion V.val.ι
-    have : IsImmersion w := by dsimp [w, i]; infer_instance
-    have hw : IsFinite (pullback.snd f w) := by
-      have : IsFinite (fZ ∣_ V.val) := hV
-      have : IsFinite (pullback.snd fZ V.val.ι) :=
+    have : AlgebraicGeometry.IsAffine W := V.property
+    have : AlgebraicGeometry.IsReduced W := AlgebraicGeometry.isReduced_of_isOpenImmersion V.val.ι
+    have : AlgebraicGeometry.IsImmersion w := by dsimp [w, i]; infer_instance
+    have hw : AlgebraicGeometry.IsFinite (pullback.snd f w) := by
+      have : AlgebraicGeometry.IsFinite (fZ ∣_ V.val) := hV
+      have : AlgebraicGeometry.IsFinite (pullback.snd fZ V.val.ι) :=
         isFinite_pullback_snd_of_isFinite_restrict fZ V.val
       let e := pullbackLeftPullbackSndIso f i V.val.ι
-      rw [← MorphismProperty.cancel_left_of_respectsIso (P := @IsFinite) e.hom]
-      change IsFinite ((pullbackLeftPullbackSndIso f i V.val.ι).hom ≫ _)
+      rw [← MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsFinite) e.hom]
+      change AlgebraicGeometry.IsFinite ((pullbackLeftPullbackSndIso f i V.val.ι).hom ≫ _)
       rw [pullbackLeftPullbackSndIso_hom_snd]
       infer_instance
     let D : TopologicalSpace.Closeds X :=
@@ -1285,14 +1287,14 @@ private lemma exists_affine_partition_isFinite_over_closed
       obtain ⟨c, hcV, hcy⟩ := hyD
       have hac : (V.val.ι a : Z) = c := i.isClosedEmbedding.injective (ha.trans hcy.symm)
       exact hcV (hac ▸ a.property)
-    let T' : Option J → Scheme.{u} := fun j => j.elim W T
+    let T' : Option J → AlgebraicGeometry.Scheme.{u} := fun j => j.elim W T
     let t' : ∀ j, T' j ⟶ X := fun j => Option.rec w t j
     refine ⟨Option J, inferInstance, T', t', ?_, ?_, ?_⟩
     · intro j
       cases j with
       | none =>
-        exact ⟨(show IsAffine W from inferInstance), (show IsReduced W from inferInstance),
-          (show IsImmersion w from inferInstance), w.isLocallyClosed_range,
+        exact ⟨(show AlgebraicGeometry.IsAffine W from inferInstance), (show AlgebraicGeometry.IsReduced W from inferInstance),
+          (show AlgebraicGeometry.IsImmersion w from inferInstance), w.isLocallyClosed_range,
           isConstructible_of_isLocallyClosed_of_noetherian w.isLocallyClosed_range, hw⟩
       | some j => exact ht j
     · intro j k hjk
@@ -1328,16 +1330,16 @@ private lemma exists_affine_partition_isFinite_over_closed
           obtain ⟨j, a, ha⟩ := Set.mem_iUnion.mp hyD
           exact Set.mem_iUnion.mpr ⟨some j, a, ha⟩
 
-private lemma isClosedImmersion_sigmaι {J : Type} (T : J → Scheme.{u}) (j : J) :
-    IsClosedImmersion (Sigma.ι T j) := by
-  apply IsClosedImmersion.of_isPreimmersion
+private lemma isClosedImmersion_sigmaι {J : Type} (T : J → AlgebraicGeometry.Scheme.{u}) (j : J) :
+    AlgebraicGeometry.IsClosedImmersion (Sigma.ι T j) := by
+  apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
   rw [← isOpen_compl_iff]
   have hc : (Set.range (Sigma.ι T j))ᶜ =
       ⋃ k : {k : J // k ≠ j}, Set.range (Sigma.ι T k.val) := by
     ext x
     constructor
     · intro hx
-      obtain ⟨k, y, hy⟩ := (sigmaOpenCover T).exists_eq x
+      obtain ⟨k, y, hy⟩ := (AlgebraicGeometry.sigmaOpenCover T).exists_eq x
       have hkj : k ≠ j := by
         intro h
         subst k
@@ -1345,82 +1347,82 @@ private lemma isClosedImmersion_sigmaι {J : Type} (T : J → Scheme.{u}) (j : J
       exact Set.mem_iUnion.mpr ⟨⟨k, hkj⟩, y, hy⟩
     · rintro hx ⟨y, hy⟩
       obtain ⟨k, z, hz⟩ := Set.mem_iUnion.mp hx
-      have h := (sigmaι_eq_iff T k.val j z y).mp (hz.trans hy.symm)
+      have h := (AlgebraicGeometry.sigmaι_eq_iff T k.val j z y).mp (hz.trans hy.symm)
       exact k.property (congrArg Sigma.fst h)
   rw [hc]
   exact isOpen_iUnion (fun k => (Sigma.ι T k.val).isOpenEmbedding.isOpen_range)
 
 private lemma exists_affine_partition_isFinite_family
-    {X : Scheme.{u}} [IsAffine X] [IsNoetherian X]
-    {I : Type} [Finite I] (Y : I → Scheme.{u}) [∀ i, IsAffine (Y i)]
-    (f : ∀ i, Y i ⟶ X) [∀ i, LocallyOfFiniteType (f i)]
-    [∀ i, LocallyQuasiFinite (f i)] :
-    ∃ (J : Type) (_ : Fintype J) (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ X),
-      (∀ j, IsAffine (T j) ∧ IsReduced (T j) ∧ IsImmersion (t j) ∧
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsNoetherian X]
+    {I : Type} [Finite I] (Y : I → AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsAffine (Y i)]
+    (f : ∀ i, Y i ⟶ X) [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)]
+    [∀ i, AlgebraicGeometry.LocallyQuasiFinite (f i)] :
+    ∃ (J : Type) (_ : Fintype J) (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (T j) ∧ AlgebraicGeometry.IsReduced (T j) ∧ AlgebraicGeometry.IsImmersion (t j) ∧
         IsLocallyClosed (Set.range (t j)) ∧ Topology.IsConstructible (Set.range (t j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
       (⋃ j, Set.range (t j)) = Set.univ ∧
-      ∀ i j, IsFinite (pullback.snd (f i) (t j)) := by
+      ∀ i j, AlgebraicGeometry.IsFinite (pullback.snd (f i) (t j)) := by
   let r := Sigma.desc f
-  have : IsAffine (∐ Y) := inferInstance
-  have : LocallyOfFiniteType r :=
-    IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFiniteType) (fun i => inferInstance)
-  have : LocallyQuasiFinite r :=
-    IsZariskiLocalAtSource.sigmaDesc (P := @LocallyQuasiFinite) (fun i => inferInstance)
+  have : AlgebraicGeometry.IsAffine (∐ Y) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType r :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFiniteType) (fun i => inferInstance)
+  have : AlgebraicGeometry.LocallyQuasiFinite r :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyQuasiFinite) (fun i => inferInstance)
   obtain ⟨J, hJ, T, t, ht, hd, hc⟩ := exists_affine_partition_isFinite_over_closed r ⊤
   refine ⟨J, hJ, T, t, fun j => ⟨(ht j).1, (ht j).2.1, (ht j).2.2.1,
     (ht j).2.2.2.1, (ht j).2.2.2.2.1⟩, hd, hc, ?_⟩
   intro i j
-  have : IsFinite (pullback.snd r (t j)) := (ht j).2.2.2.2.2
-  have : IsClosedImmersion (Sigma.ι Y i) := isClosedImmersion_sigmaι Y i
-  have : IsClosedImmersion (closedImmersionBaseChange (Sigma.ι Y i) r (t j)) :=
+  have : AlgebraicGeometry.IsFinite (pullback.snd r (t j)) := (ht j).2.2.2.2.2
+  have : AlgebraicGeometry.IsClosedImmersion (Sigma.ι Y i) := isClosedImmersion_sigmaι Y i
+  have : AlgebraicGeometry.IsClosedImmersion (closedImmersionBaseChange (Sigma.ι Y i) r (t j)) :=
     MorphismProperty.of_isPullback
       (isPullback_closedImmersionBaseChange (Sigma.ι Y i) r (t j)).flip
-      (show IsClosedImmersion (Sigma.ι Y i) from inferInstance)
-  have hfin : IsFinite (closedImmersionBaseChange (Sigma.ι Y i) r (t j) ≫
+      (show AlgebraicGeometry.IsClosedImmersion (Sigma.ι Y i) from inferInstance)
+  have hfin : AlgebraicGeometry.IsFinite (closedImmersionBaseChange (Sigma.ι Y i) r (t j) ≫
       pullback.snd r (t j)) := inferInstance
   rw [closedImmersionBaseChange_snd] at hfin
-  change IsFinite (pullback.snd (Sigma.ι Y i ≫ Sigma.desc f) (t j)) at hfin
+  change AlgebraicGeometry.IsFinite (pullback.snd (Sigma.ι Y i ≫ Sigma.desc f) (t j)) at hfin
   rw [Sigma.ι_comp_desc] at hfin
   exact hfin
 
 private lemma isClopen_range_baseChange_of_finite_partition
-    {X U S : Scheme.{u}} (g : U ⟶ X) [IsSeparated g] (h : S ⟶ X)
-    {J : Type} [Finite J] (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ U)
-    [∀ j, IsImmersion (t j)]
-    (hdisj : Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k)))
+    {X U S : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ X) [AlgebraicGeometry.IsSeparated g] (h : S ⟶ X)
+    {J : Type} [Finite J] (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ U)
+    [∀ j, AlgebraicGeometry.IsImmersion (t j)]
+    (hdisj : _root_.Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k)))
     (hcover : (⋃ j, Set.range (t j)) = Set.univ)
-    (hfin : ∀ j, IsFinite (pullback.snd (t j ≫ g) h)) :
-    ∀ j, IsClosedImmersion (closedImmersionBaseChange (t j) g h) ∧
+    (hfin : ∀ j, AlgebraicGeometry.IsFinite (pullback.snd (t j ≫ g) h)) :
+    ∀ j, AlgebraicGeometry.IsClosedImmersion (closedImmersionBaseChange (t j) g h) ∧
       IsClopen (Set.range (closedImmersionBaseChange (t j) g h)) := by
   let r j := closedImmersionBaseChange (t j) g h
-  have hri (j) : IsImmersion (r j) :=
+  have hri (j) : AlgebraicGeometry.IsImmersion (r j) :=
     MorphismProperty.of_isPullback (isPullback_closedImmersionBaseChange (t j) g h).flip
-      (show IsImmersion (t j) from inferInstance)
-  have hrf (j) : IsFinite (r j) := by
-    have : IsFinite (r j ≫ pullback.snd g h) := by
+      (show AlgebraicGeometry.IsImmersion (t j) from inferInstance)
+  have hrf (j) : AlgebraicGeometry.IsFinite (r j) := by
+    have : AlgebraicGeometry.IsFinite (r j ≫ pullback.snd g h) := by
       rw [closedImmersionBaseChange_snd]
       exact hfin j
-    exact IsFinite.of_comp (r j) (pullback.snd g h)
+    exact AlgebraicGeometry.IsFinite.of_comp (r j) (pullback.snd g h)
   have hrc (j) : IsClosed (Set.range (r j)) := (r j).isClosedMap.isClosed_range
-  have hrd : Pairwise fun j k => Disjoint (Set.range (r j)) (Set.range (r k)) := by
+  have hrd : _root_.Pairwise fun j k => Disjoint (Set.range (r j)) (Set.range (r k)) := by
     intro j k hjk
     simp only [r, range_closedImmersionBaseChange]
     exact (hdisj hjk).preimage _
   have hru : (⋃ j, Set.range (r j)) = Set.univ := by
     simp only [r, range_closedImmersionBaseChange, ← Set.preimage_iUnion, hcover,
       Set.preimage_univ]
-  exact fun j => ⟨IsClosedImmersion.of_isPreimmersion (r j) (hrc j),
+  exact fun j => ⟨AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion (r j) (hrc j),
     isClopen_of_finite_closed_partition _ hrc hrd hru j⟩
 
 private lemma ranges_closedImmersionBaseChange_cover_base
-    {X U S : Scheme.{u}} (g : U ⟶ X) [Surjective g] (h : S ⟶ X)
-    {J : Type} (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ U)
+    {X U S : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ X) [AlgebraicGeometry.Surjective g] (h : S ⟶ X)
+    {J : Type} (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ U)
     (hcover : (⋃ j, Set.range (t j)) = Set.univ) :
     (⋃ j, Set.range (closedImmersionBaseChange (t j) g h ≫ pullback.snd g h)) =
       Set.univ := by
-  have hpb : Surjective (pullback.snd g h) :=
-    MorphismProperty.pullback_snd _ _ (show Surjective g from inferInstance)
+  have hpb : AlgebraicGeometry.Surjective (pullback.snd g h) :=
+    MorphismProperty.pullback_snd _ _ (show AlgebraicGeometry.Surjective g from inferInstance)
   apply Set.eq_univ_of_forall
   intro x
   obtain ⟨y, hy⟩ := hpb.surj x
@@ -1434,27 +1436,27 @@ private lemma ranges_closedImmersionBaseChange_cover_base
   exact hy
 
 private lemma finiteLocallyFree_restrictSource_of_isClosed
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [hf : Stacks.Morphisms.IsFiniteLocallyFree f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [hf : Stacks.Morphisms.IsFiniteLocallyFree f]
     (U : Y.Opens) (hU : IsClosed (U : Set Y)) : Stacks.Morphisms.IsFiniteLocallyFree (U.ι ≫ f) := by
   obtain ⟨hfin, hflat, hfp⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).mp hf
-  have : IsFinite f := hfin
-  have : Flat f := hflat
-  have : LocallyOfFinitePresentation f := hfp
-  have : IsClosedImmersion U.ι := IsClosedImmersion.of_isPreimmersion U.ι (by simpa using hU)
+  have : AlgebraicGeometry.IsFinite f := hfin
+  have : AlgebraicGeometry.Flat f := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp
+  have : AlgebraicGeometry.IsClosedImmersion U.ι := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion U.ι (by simpa using hU)
   exact (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mpr
     ⟨inferInstance, inferInstance, inferInstance⟩
 
 private lemma exists_finiteLocallyFree_open_of_clopen_pullback_stratum
-    {X U S V : Scheme.{u}} (g : U ⟶ X) [Stacks.Morphisms.IsFiniteLocallyFree g]
+    {X U S V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ X) [Stacks.Morphisms.IsFiniteLocallyFree g]
     (h : S ⟶ X) (t : V ⟶ U)
-    (ht : IsClosedImmersion (closedImmersionBaseChange t g h))
+    (ht : AlgebraicGeometry.IsClosedImmersion (closedImmersionBaseChange t g h))
     (ho : IsClopen (Set.range (closedImmersionBaseChange t g h))) :
     ∃ (W : (pullback g h).Opens)
       (a : pullback (t ≫ g) h ⟶ W.toScheme),
       Stacks.Thickenings.IsThickening a ∧ a ≫ W.ι = closedImmersionBaseChange t g h ∧
       Stacks.Morphisms.IsFiniteLocallyFree (W.ι ≫ pullback.snd g h) := by
-  have : IsClosedImmersion (closedImmersionBaseChange t g h) := ht
+  have : AlgebraicGeometry.IsClosedImmersion (closedImmersionBaseChange t g h) := ht
   let W : (pullback g h).Opens := ⟨Set.range (closedImmersionBaseChange t g h), ho.2⟩
   obtain ⟨a, ha, hfac⟩ := exists_thickening_onto_open_range (closedImmersionBaseChange t g h) ho.2
   have : Stacks.Morphisms.IsFiniteLocallyFree (pullback.snd g h) :=
@@ -1463,20 +1465,20 @@ private lemma exists_finiteLocallyFree_open_of_clopen_pullback_stratum
   exact ⟨W, a, ha, hfac, finiteLocallyFree_restrictSource_of_isClosed (pullback.snd g h) W ho.1⟩
 
 private lemma exists_finiteLocallyFree_open_cover_of_partition
-    {X U S : Scheme.{u}} (g : U ⟶ X)
-    [Stacks.Morphisms.IsFiniteLocallyFree g] [Surjective g] (h : S ⟶ X)
-    {J : Type} [Finite J] (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ U)
-    [∀ j, IsImmersion (t j)]
-    (hdisj : Pairwise fun i j => Disjoint (Set.range (t i)) (Set.range (t j)))
+    {X U S : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ X)
+    [Stacks.Morphisms.IsFiniteLocallyFree g] [AlgebraicGeometry.Surjective g] (h : S ⟶ X)
+    {J : Type} [Finite J] (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ U)
+    [∀ j, AlgebraicGeometry.IsImmersion (t j)]
+    (hdisj : _root_.Pairwise fun i j => Disjoint (Set.range (t i)) (Set.range (t j)))
     (hcover : (⋃ j, Set.range (t j)) = Set.univ)
-    (hfin : ∀ j, IsFinite (pullback.snd (t j ≫ g) h)) :
+    (hfin : ∀ j, AlgebraicGeometry.IsFinite (pullback.snd (t j ≫ g) h)) :
     ∃ W : J → (pullback g h).Opens,
       (∀ j, ∃ a : pullback (t j ≫ g) h ⟶ (W j).toScheme,
         Stacks.Thickenings.IsThickening a ∧
         a ≫ (W j).ι = closedImmersionBaseChange (t j) g h ∧
         Stacks.Morphisms.IsFiniteLocallyFree ((W j).ι ≫ pullback.snd g h)) ∧
       (⋃ j, Set.range ((W j).ι ≫ pullback.snd g h)) = Set.univ := by
-  have : IsFinite g :=
+  have : AlgebraicGeometry.IsFinite g :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp
       (show Stacks.Morphisms.IsFiniteLocallyFree g from inferInstance)).1
   have hcl := isClopen_range_baseChange_of_finite_partition g h T t hdisj hcover hfin
@@ -1496,13 +1498,13 @@ private lemma exists_finiteLocallyFree_open_cover_of_partition
   exact hy
 
 private lemma exists_affine_partition_subordinate_to_finite_cover
-    {X : Scheme.{u}} [TopologicalSpace.NoetherianSpace X] {n : ℕ} [Nonempty (Fin n)]
+    {X : AlgebraicGeometry.Scheme.{u}} [TopologicalSpace.NoetherianSpace X] {n : ℕ} [Nonempty (Fin n)]
     (C : Fin n → Set X) (hC : ∀ i, Topology.IsConstructible (C i))
     (hcover : (⋃ i, C i) = Set.univ) :
-    ∃ (J : Type) (_ : Fintype J) (S : J → Scheme.{u}) (s : ∀ j, S j ⟶ X),
-      (∀ j, IsAffine (S j) ∧ IsReduced (S j) ∧ IsImmersion (s j) ∧
+    ∃ (J : Type) (_ : Fintype J) (S : J → AlgebraicGeometry.Scheme.{u}) (s : ∀ j, S j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (S j) ∧ AlgebraicGeometry.IsReduced (S j) ∧ AlgebraicGeometry.IsImmersion (s j) ∧
         IsLocallyClosed (Set.range (s j)) ∧ Topology.IsConstructible (Set.range (s j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k))) ∧
       (⋃ j, Set.range (s j)) = Set.univ ∧ ∀ j, ∃ i, Set.range (s j) ⊆ C i := by
   classical
   obtain ⟨m, T, hT, hd, hc, hm, _⟩ := finiteSectionLoci_refined_constancy C
@@ -1519,18 +1521,18 @@ private lemma exists_affine_partition_subordinate_to_finite_cover
   · exact ⟨Classical.arbitrary _, fun x hx => (hj ⟨x, hx⟩).elim⟩
 
 private lemma exists_affine_partition_with_surjective_finiteLocallyFree_pullbacks
-    {X : Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
-    {n : ℕ} [Nonempty (Fin n)] (U : Fin n → Scheme.{u}) (g : ∀ i, U i ⟶ X)
+    {X : AlgebraicGeometry.Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
+    {n : ℕ} [Nonempty (Fin n)] (U : Fin n → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, U i ⟶ X)
     [∀ i, Stacks.Morphisms.IsFiniteLocallyFree (g i)]
     (hcover : (⋃ i, Set.range (g i)) = Set.univ) :
-    ∃ (J : Type) (_ : Fintype J) (S : J → Scheme.{u}) (s : ∀ j, S j ⟶ X),
-      (∀ j, IsAffine (S j) ∧ IsReduced (S j) ∧ IsImmersion (s j) ∧
+    ∃ (J : Type) (_ : Fintype J) (S : J → AlgebraicGeometry.Scheme.{u}) (s : ∀ j, S j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (S j) ∧ AlgebraicGeometry.IsReduced (S j) ∧ AlgebraicGeometry.IsImmersion (s j) ∧
         IsLocallyClosed (Set.range (s j)) ∧ Topology.IsConstructible (Set.range (s j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k))) ∧
       (⋃ j, Set.range (s j)) = Set.univ ∧
-      ∀ j, ∃ i, Surjective (pullback.snd (g i) (s j)) ∧
+      ∀ j, ∃ i, AlgebraicGeometry.Surjective (pullback.snd (g i) (s j)) ∧
         Stacks.Morphisms.IsFiniteLocallyFree (pullback.snd (g i) (s j)) := by
-  have hfin (i) : IsFinite (g i) :=
+  have hfin (i) : AlgebraicGeometry.IsFinite (g i) :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mp
       (show Stacks.Morphisms.IsFiniteLocallyFree (g i) from inferInstance)).1
   have hC (i) : Topology.IsConstructible (Set.range (g i)) :=
@@ -1546,13 +1548,13 @@ private lemma exists_affine_partition_with_surjective_finiteLocallyFree_pullback
       (show Stacks.Morphisms.IsFiniteLocallyFree (g i) from inferInstance)⟩
 
 private lemma exists_affine_stratification_after_finiteLocallyFree_cover
-    {Y X : Scheme.{u}} [IsAffine X] [IsNoetherian X] (f : Y ⟶ X) [IsFinite f] :
-    ∃ (X' : Scheme.{u}) (g : X' ⟶ X),
-      IsAffine X' ∧ Surjective g ∧ Stacks.Morphisms.IsFiniteLocallyFree g ∧
-      ∃ (J : Type) (_ : Fintype J) (T : J → Scheme.{u}) (t : ∀ j, T j ⟶ X'),
-        (∀ j, IsAffine (T j) ∧ IsReduced (T j) ∧ IsImmersion (t j) ∧
+    {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (g : X' ⟶ X),
+      AlgebraicGeometry.IsAffine X' ∧ AlgebraicGeometry.Surjective g ∧ Stacks.Morphisms.IsFiniteLocallyFree g ∧
+      ∃ (J : Type) (_ : Fintype J) (T : J → AlgebraicGeometry.Scheme.{u}) (t : ∀ j, T j ⟶ X'),
+        (∀ j, AlgebraicGeometry.IsAffine (T j) ∧ AlgebraicGeometry.IsReduced (T j) ∧ AlgebraicGeometry.IsImmersion (t j) ∧
           IsLocallyClosed (Set.range (t j)) ∧ Topology.IsConstructible (Set.range (t j))) ∧
-        (Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
+        (_root_.Pairwise fun j k => Disjoint (Set.range (t j)) (Set.range (t k))) ∧
         (⋃ j, Set.range (t j)) = Set.univ ∧
         ∀ j, ∃ (m : ℕ)
           (q : (pullback f (t j ≫ g)).nilradical.subscheme ⟶ (T j).nilradical.subscheme)
@@ -1564,21 +1566,21 @@ private lemma exists_affine_stratification_after_finiteLocallyFree_cover
   obtain ⟨X', g, hg, hfree, _, _, Z, p, i, hi, hip, hp, n, s, hs, hcover⟩ :=
     Stacks.Morphisms.exists_finiteLocallyFree_cover_closedImmersion f
   have : Stacks.Morphisms.IsFiniteLocallyFree g := hfree
-  have : IsAffine X' := isAffine_of_isAffineHom g
-  have : IsFinite g :=
+  have : AlgebraicGeometry.IsAffine X' := AlgebraicGeometry.isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsFinite g :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp
       hfree).1
-  have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian g
-  have : IsNoetherian X' := ⟨⟩
-  have : IsClosedImmersion i := hi
-  have : ∀ j, IsClosedImmersion (s j) := fun j => (hs j).1
+  have : AlgebraicGeometry.IsLocallyNoetherian X' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsNoetherian X' := ⟨⟩
+  have : AlgebraicGeometry.IsClosedImmersion i := hi
+  have : ∀ j, AlgebraicGeometry.IsClosedImmersion (s j) := fun j => (hs j).1
   have hc : (⋃ j, Set.range (s j)) = Set.univ :=
     Set.eq_univ_of_forall fun z => Set.mem_iUnion.mpr (hcover z)
   obtain ⟨J, hJ, T, t, ht, hd, hc, he⟩ :=
     exists_affine_stratification_of_closed_sections i p s (fun j => (hs j).2) hc
   refine ⟨X', g, inferInstance, hg, hfree, J, hJ, T, t, ht, hd, hc, ?_⟩
   intro j
-  have : IsReduced (T j) := (ht j).2.1
+  have : AlgebraicGeometry.IsReduced (T j) := (ht j).2.1
   have he := he j
   rw [hip] at he
   obtain ⟨m, e, he⟩ := he
@@ -1594,7 +1596,7 @@ private lemma exists_affine_stratification_after_finiteLocallyFree_cover
   exact ⟨m, q, e'', hq, he''⟩
 
 private lemma exists_split_reduction_after_thickening
-    {Y X T : Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X)
+    {Y X T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X)
     (hh : Stacks.Thickenings.IsThickening h) {n : ℕ}
     (e : Y.nilradical.subscheme ≅ ∐ fun _ : Fin n => X.nilradical.subscheme)
     (he : e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 X.nilradical.subscheme) =
@@ -1613,7 +1615,7 @@ private lemma exists_split_reduction_after_thickening
     (by simp [IsIso.inv_comp_eq, reductionMap_comp, pullback.condition]) e he
 
 private lemma exists_split_reduction_after_baseChange_general
-    {Y X T : Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X) {n : ℕ}
+    {Y X T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (h : T ⟶ X) {n : ℕ}
     (q : Y.nilradical.subscheme ⟶ X.nilradical.subscheme)
     (e : Y.nilradical.subscheme ≅ ∐ fun _ : Fin n => X.nilradical.subscheme)
     (hq : q ≫ X.nilradical.subschemeι = Y.nilradical.subschemeι ≫ f)
@@ -1629,7 +1631,7 @@ private lemma exists_split_reduction_after_baseChange_general
   obtain ⟨a, ha⟩ := exists_split_reduction_after_thickening f
     X.nilradical.subschemeι (Stacks.AffineClosedUnion.isThickening_subschemeι_nilradical X)
     e (he.trans hq')
-  have : IsReduced X.nilradical.subscheme := X.isReduced_reduction
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := (AlgebraicGeometry.Scheme.isReduced_reduction X)
   obtain ⟨b, hb⟩ := split_reduction_over_reduced_base
     (pullback.snd f X.nilradical.subschemeι) _ a (reductionMap_comp_subschemeι _) ha
   obtain ⟨m, c, hc⟩ := exists_split_reduction_after_baseChange_of_pullback
@@ -1653,7 +1655,7 @@ private lemma exists_split_reduction_after_baseChange_general
   exact ⟨m, q', e', hq', he'⟩
 
 private lemma exists_split_reduction_after_baseChange_of_split_pullback_general
-    {Y X T V : Scheme.{u}} (f : Y ⟶ X) (g : T ⟶ X)
+    {Y X T V : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : T ⟶ X)
     (h : V ⟶ T) {n : ℕ}
     (q : (pullback f g).nilradical.subscheme ⟶ T.nilradical.subscheme)
     (e : (pullback f g).nilradical.subscheme ≅
@@ -1674,22 +1676,22 @@ private lemma exists_split_reduction_after_baseChange_of_split_pullback_general
   exact ⟨m, q'', e'', hq'', he''⟩
 
 private lemma exists_affine_partition_with_surjective_finiteLocallyFree_pullbacks_finite
-    {X : Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
     {I : Type} [Finite I] [Nonempty I]
-    (U : I → Scheme.{u}) (g : ∀ i, U i ⟶ X)
+    (U : I → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, U i ⟶ X)
     [∀ i, Stacks.Morphisms.IsFiniteLocallyFree (g i)]
     (hcover : (⋃ i, Set.range (g i)) = Set.univ) :
-    ∃ (J : Type) (_ : Fintype J) (S : J → Scheme.{u}) (s : ∀ j, S j ⟶ X),
-      (∀ j, IsAffine (S j) ∧ IsReduced (S j) ∧ IsImmersion (s j) ∧
+    ∃ (J : Type) (_ : Fintype J) (S : J → AlgebraicGeometry.Scheme.{u}) (s : ∀ j, S j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (S j) ∧ AlgebraicGeometry.IsReduced (S j) ∧ AlgebraicGeometry.IsImmersion (s j) ∧
         IsLocallyClosed (Set.range (s j)) ∧ Topology.IsConstructible (Set.range (s j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (s j)) (Set.range (s k))) ∧
       (⋃ j, Set.range (s j)) = Set.univ ∧
-      ∀ j, ∃ i, Surjective (pullback.snd (g i) (s j)) ∧
+      ∀ j, ∃ i, AlgebraicGeometry.Surjective (pullback.snd (g i) (s j)) ∧
         Stacks.Morphisms.IsFiniteLocallyFree (pullback.snd (g i) (s j)) := by
   let _ : Fintype I := Fintype.ofFinite I
   let e := Fintype.equivFin I
   have hn : Nonempty (Fin (Fintype.card I)) := Equiv.nonempty_congr e |>.mp inferInstance
-  let V : Fin (Fintype.card I) → Scheme.{u} := fun k => U (e.symm k)
+  let V : Fin (Fintype.card I) → AlgebraicGeometry.Scheme.{u} := fun k => U (e.symm k)
   let v : ∀ k, V k ⟶ X := fun k => g (e.symm k)
   have : ∀ k, Stacks.Morphisms.IsFiniteLocallyFree (v k) := fun _ => inferInstance
   have hc : (⋃ k, Set.range (v k)) = Set.univ := by
@@ -1709,7 +1711,7 @@ private lemma exists_affine_partition_with_surjective_finiteLocallyFree_pullback
   exact ⟨e.symm k, hk⟩
 
 private lemma exists_split_reduction_on_clopen_piece
-    {Y X U T S : Scheme.{u}}
+    {Y X U T S : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ X) (g : U ⟶ X) (t : T ⟶ U) (h : S ⟶ X)
     (W : (pullback g h).Opens)
     (a : pullback (t ≫ g) h ⟶ W.toScheme)
@@ -1756,15 +1758,15 @@ private lemma exists_split_reduction_on_clopen_piece
   exact ⟨m, q', e', hq', he'⟩
 
 private lemma exists_split_stratification_below_finite_cover
-    {Y X U S : Scheme.{u}} (f : Y ⟶ X) (g : U ⟶ X)
-    [Stacks.Morphisms.IsFiniteLocallyFree g] [Surjective g] [IsFinite g]
+    {Y X U S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : U ⟶ X)
+    [Stacks.Morphisms.IsFiniteLocallyFree g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.IsFinite g]
     (h : S ⟶ X) [TopologicalSpace.NoetherianSpace S]
     {I : Type} [Finite I] [Nonempty I]
-    (T : I → Scheme.{u}) (t : ∀ i, T i ⟶ U)
-    [∀ i, IsImmersion (t i)] [∀ i, IsReduced (T i)]
-    (hd : Pairwise fun i j => Disjoint (Set.range (t i)) (Set.range (t j)))
+    (T : I → AlgebraicGeometry.Scheme.{u}) (t : ∀ i, T i ⟶ U)
+    [∀ i, AlgebraicGeometry.IsImmersion (t i)] [∀ i, AlgebraicGeometry.IsReduced (T i)]
+    (hd : _root_.Pairwise fun i j => Disjoint (Set.range (t i)) (Set.range (t j)))
     (hc : (⋃ i, Set.range (t i)) = Set.univ)
-    (hfin : ∀ i, IsFinite (pullback.snd (t i ≫ g) h))
+    (hfin : ∀ i, AlgebraicGeometry.IsFinite (pullback.snd (t i ≫ g) h))
     (hsplit : ∀ i, ∃ (m : ℕ)
       (q : (pullback f (t i ≫ g)).nilradical.subscheme ⟶ (T i).nilradical.subscheme)
       (e : (pullback f (t i ≫ g)).nilradical.subscheme ≅
@@ -1772,13 +1774,13 @@ private lemma exists_split_stratification_below_finite_cover
       q ≫ (T i).nilradical.subschemeι =
         (pullback f (t i ≫ g)).nilradical.subschemeι ≫ pullback.snd f (t i ≫ g) ∧
       e.hom ≫ Sigma.desc (fun _ : Fin m => 𝟙 (T i).nilradical.subscheme) = q) :
-    ∃ (J : Type) (_ : Fintype J) (V : J → Scheme.{u}) (v : ∀ j, V j ⟶ S),
-      (∀ j, IsAffine (V j) ∧ IsReduced (V j) ∧ IsImmersion (v j) ∧
+    ∃ (J : Type) (_ : Fintype J) (V : J → AlgebraicGeometry.Scheme.{u}) (v : ∀ j, V j ⟶ S),
+      (∀ j, AlgebraicGeometry.IsAffine (V j) ∧ AlgebraicGeometry.IsReduced (V j) ∧ AlgebraicGeometry.IsImmersion (v j) ∧
         IsLocallyClosed (Set.range (v j)) ∧ Topology.IsConstructible (Set.range (v j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k))) ∧
       (⋃ j, Set.range (v j)) = Set.univ ∧
-      ∀ j, ∃ (V' : Scheme.{u}) (a : V' ⟶ V j),
-        Surjective a ∧ Stacks.Morphisms.IsFiniteLocallyFree a ∧
+      ∀ j, ∃ (V' : AlgebraicGeometry.Scheme.{u}) (a : V' ⟶ V j),
+        AlgebraicGeometry.Surjective a ∧ Stacks.Morphisms.IsFiniteLocallyFree a ∧
         ∃ (m : ℕ)
           (q : (pullback f (a ≫ v j ≫ h)).nilradical.subscheme ⟶
             V'.nilradical.subscheme)
@@ -1827,15 +1829,15 @@ private lemma exists_split_stratification_below_finite_cover
   exact ⟨m', q', e', hq', he'⟩
 
 private lemma exists_split_stratification_of_finite
-    {Y X : Scheme.{u}} [IsAffine X] [IsNoetherian X]
-    (f : Y ⟶ X) [IsFinite f] :
-    ∃ (J : Type) (_ : Fintype J) (V : J → Scheme.{u}) (v : ∀ j, V j ⟶ X),
-      (∀ j, IsAffine (V j) ∧ IsReduced (V j) ∧ IsImmersion (v j) ∧
+    {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsNoetherian X]
+    (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] :
+    ∃ (J : Type) (_ : Fintype J) (V : J → AlgebraicGeometry.Scheme.{u}) (v : ∀ j, V j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (V j) ∧ AlgebraicGeometry.IsReduced (V j) ∧ AlgebraicGeometry.IsImmersion (v j) ∧
         IsLocallyClosed (Set.range (v j)) ∧ Topology.IsConstructible (Set.range (v j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k))) ∧
       (⋃ j, Set.range (v j)) = Set.univ ∧
-      ∀ j, ∃ (V' : Scheme.{u}) (a : V' ⟶ V j),
-        Surjective a ∧ Stacks.Morphisms.IsFiniteLocallyFree a ∧
+      ∀ j, ∃ (V' : AlgebraicGeometry.Scheme.{u}) (a : V' ⟶ V j),
+        AlgebraicGeometry.Surjective a ∧ Stacks.Morphisms.IsFiniteLocallyFree a ∧
         ∃ (m : ℕ)
           (q : (pullback f (a ≫ v j)).nilradical.subscheme ⟶
             V'.nilradical.subscheme)
@@ -1852,19 +1854,19 @@ private lemma exists_split_stratification_of_finite
   · let := hI
     have : Nonempty I := hnonempty
     have : Stacks.Morphisms.IsFiniteLocallyFree g := hfree
-    have : Surjective g := hg
-    have : IsFinite g :=
+    have : AlgebraicGeometry.Surjective g := hg
+    have : AlgebraicGeometry.IsFinite g :=
       ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp
         hfree).1
-    have : ∀ i, IsImmersion (t i) := fun i => (hT i).2.2.1
-    have : ∀ i, IsReduced (T i) := fun i => (hT i).2.1
-    have : ∀ i, IsAffine (T i) := fun i => (hT i).1
-    have : ∀ i, LocallyOfFiniteType (t i ≫ g) := fun _ => inferInstance
-    have : ∀ i, LocallyQuasiFinite (t i ≫ g) := fun _ => inferInstance
+    have : ∀ i, AlgebraicGeometry.IsImmersion (t i) := fun i => (hT i).2.2.1
+    have : ∀ i, AlgebraicGeometry.IsReduced (T i) := fun i => (hT i).2.1
+    have : ∀ i, AlgebraicGeometry.IsAffine (T i) := fun i => (hT i).1
+    have : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (t i ≫ g) := fun _ => inferInstance
+    have : ∀ i, AlgebraicGeometry.LocallyQuasiFinite (t i ≫ g) := fun _ => inferInstance
     obtain ⟨K, hK, S, s, hS, hdS, hcS, hfin⟩ :=
       exists_affine_partition_isFinite_family T (fun i => t i ≫ g)
     let := hK
-    have : ∀ k, IsImmersion (s k) := fun k => (hS k).2.2.1
+    have : ∀ k, AlgebraicGeometry.IsImmersion (s k) := fun k => (hS k).2.2.1
     have hbelow (k : K) := by
       let : TopologicalSpace.NoetherianSpace (S k) :=
         (s k).isEmbedding.isInducing.noetherianSpace
@@ -1895,15 +1897,15 @@ private lemma exists_split_stratification_of_finite
     exact Set.eq_univ_of_forall fun x => isEmptyElim x
 
 private lemma exists_split_stratification_of_noetherian
-    {Y X : Scheme.{u}} [IsAffine Y] [IsAffine X] [IsNoetherian X]
-    (f : Y ⟶ X) [LocallyOfFiniteType f] [LocallyQuasiFinite f] :
-    ∃ (J : Type) (_ : Fintype J) (V : J → Scheme.{u}) (v : ∀ j, V j ⟶ X),
-      (∀ j, IsAffine (V j) ∧ IsReduced (V j) ∧ IsImmersion (v j) ∧
+    {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsNoetherian X]
+    (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] :
+    ∃ (J : Type) (_ : Fintype J) (V : J → AlgebraicGeometry.Scheme.{u}) (v : ∀ j, V j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (V j) ∧ AlgebraicGeometry.IsReduced (V j) ∧ AlgebraicGeometry.IsImmersion (v j) ∧
         IsLocallyClosed (Set.range (v j)) ∧ Topology.IsConstructible (Set.range (v j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k))) ∧
       (⋃ j, Set.range (v j)) = Set.univ ∧
-      ∀ j, ∃ (V' : Scheme.{u}) (a : V' ⟶ V j),
-        Surjective a ∧ Stacks.Morphisms.IsFiniteLocallyFree a ∧
+      ∀ j, ∃ (V' : AlgebraicGeometry.Scheme.{u}) (a : V' ⟶ V j),
+        AlgebraicGeometry.Surjective a ∧ Stacks.Morphisms.IsFiniteLocallyFree a ∧
         ∃ (m : ℕ)
           (q : (pullback f (a ≫ v j)).nilradical.subscheme ⟶
             V'.nilradical.subscheme)
@@ -1917,12 +1919,12 @@ private lemma exists_split_stratification_of_noetherian
   obtain ⟨I, hI, T, t, hT, hdT, hcT, hfin⟩ :=
     exists_affine_partition_isFinite_family (fun _ : PUnit => Y) (fun _ => f)
   let := hI
-  have : ∀ i, IsImmersion (t i) := fun i => (hT i).2.2.1
+  have : ∀ i, AlgebraicGeometry.IsImmersion (t i) := fun i => (hT i).2.2.1
   have hsplit (i : I) := by
-    let : IsAffine (T i) := (hT i).1
-    let : IsLocallyNoetherian (T i) := LocallyOfFiniteType.isLocallyNoetherian (t i)
-    let : IsNoetherian (T i) := ⟨⟩
-    let : IsFinite (pullback.snd f (t i)) := hfin PUnit.unit i
+    let : AlgebraicGeometry.IsAffine (T i) := (hT i).1
+    let : AlgebraicGeometry.IsLocallyNoetherian (T i) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (t i)
+    let : AlgebraicGeometry.IsNoetherian (T i) := ⟨⟩
+    let : AlgebraicGeometry.IsFinite (pullback.snd f (t i)) := hfin PUnit.unit i
     exact exists_split_stratification_of_finite (pullback.snd f (t i))
   choose J hJ V v hV hdV hcV hchoice using hsplit
   let : ∀ i, Fintype (J i) := hJ
@@ -1940,7 +1942,7 @@ private lemma exists_split_stratification_of_noetherian
     exact ⟨m, q', e', hq', he'⟩
 
 private lemma split_reduction_of_isPullback
-    {Y X Y₀ X₀ T : Scheme.{u}} (f : Y ⟶ X) (f₀ : Y₀ ⟶ X₀)
+    {Y X Y₀ X₀ T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (f₀ : Y₀ ⟶ X₀)
     (a : Y ⟶ Y₀) (b : X ⟶ X₀) (h : IsPullback a f f₀ b)
     (g : T ⟶ X) {n : ℕ}
     (e : (pullback f₀ (g ≫ b)).nilradical.subscheme ≅
@@ -1960,16 +1962,16 @@ private lemma split_reduction_of_isPullback
   simp only [t, IsPullback.isoPullback_hom_snd]
 
 private lemma exists_split_stratification_of_isPullback
-    {Y X Y₀ X₀ : Scheme.{u}} (f : Y ⟶ X) (f₀ : Y₀ ⟶ X₀)
+    {Y X Y₀ X₀ : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (f₀ : Y₀ ⟶ X₀)
     (a : Y ⟶ Y₀) (b : X ⟶ X₀) (h : IsPullback a f f₀ b)
-    [IsAffine X] [IsAffine X₀]
-    {J : Type} [Finite J] (V : J → Scheme.{u}) (v : ∀ j, V j ⟶ X₀)
-    (hV : ∀ j, IsAffine (V j) ∧ IsImmersion (v j) ∧
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine X₀]
+    {J : Type} [Finite J] (V : J → AlgebraicGeometry.Scheme.{u}) (v : ∀ j, V j ⟶ X₀)
+    (hV : ∀ j, AlgebraicGeometry.IsAffine (V j) ∧ AlgebraicGeometry.IsImmersion (v j) ∧
       Topology.IsConstructible (Set.range (v j)))
-    (hd : Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k)))
+    (hd : _root_.Pairwise fun j k => Disjoint (Set.range (v j)) (Set.range (v k)))
     (hc : (⋃ j, Set.range (v j)) = Set.univ)
-    (hsplit : ∀ j, ∃ (V' : Scheme.{u}) (g : V' ⟶ V j),
-      Surjective g ∧ Stacks.Morphisms.IsFiniteLocallyFree g ∧
+    (hsplit : ∀ j, ∃ (V' : AlgebraicGeometry.Scheme.{u}) (g : V' ⟶ V j),
+      AlgebraicGeometry.Surjective g ∧ Stacks.Morphisms.IsFiniteLocallyFree g ∧
       ∃ (n : ℕ)
         (q : (pullback f₀ (g ≫ v j)).nilradical.subscheme ⟶
           V'.nilradical.subscheme)
@@ -1979,14 +1981,14 @@ private lemma exists_split_stratification_of_isPullback
           (pullback f₀ (g ≫ v j)).nilradical.subschemeι ≫
             pullback.snd f₀ (g ≫ v j) ∧
         e.hom ≫ Sigma.desc (fun _ : Fin n => 𝟙 V'.nilradical.subscheme) = q) :
-    ∃ (W : J → Scheme.{u}) (w : ∀ j, W j ⟶ X),
-      (∀ j, IsAffine (W j) ∧ IsImmersion (w j) ∧
+    ∃ (W : J → AlgebraicGeometry.Scheme.{u}) (w : ∀ j, W j ⟶ X),
+      (∀ j, AlgebraicGeometry.IsAffine (W j) ∧ AlgebraicGeometry.IsImmersion (w j) ∧
         IsLocallyClosed (Set.range (w j)) ∧
         Topology.IsConstructible (Set.range (w j))) ∧
-      (Pairwise fun j k => Disjoint (Set.range (w j)) (Set.range (w k))) ∧
+      (_root_.Pairwise fun j k => Disjoint (Set.range (w j)) (Set.range (w k))) ∧
       (⋃ j, Set.range (w j)) = Set.univ ∧
-      ∀ j, ∃ (W' : Scheme.{u}) (g' : W' ⟶ W j),
-        Surjective g' ∧ Stacks.Morphisms.IsFiniteLocallyFree g' ∧
+      ∀ j, ∃ (W' : AlgebraicGeometry.Scheme.{u}) (g' : W' ⟶ W j),
+        AlgebraicGeometry.Surjective g' ∧ Stacks.Morphisms.IsFiniteLocallyFree g' ∧
         ∃ (n : ℕ)
           (q' : (pullback f (g' ≫ w j)).nilradical.subscheme ⟶
             W'.nilradical.subscheme)
@@ -1999,12 +2001,12 @@ private lemma exists_split_stratification_of_isPullback
   classical
   let W (j : J) := pullback (v j) b
   let w (j : J) : W j ⟶ X := pullback.snd (v j) b
-  have : ∀ j, IsAffine (V j) := fun j => (hV j).1
-  have : ∀ j, IsImmersion (v j) := fun j => (hV j).2.1
-  have : ∀ j, IsAffine (W j) := fun j => by dsimp [W]; infer_instance
-  have : ∀ j, IsImmersion (w j) := fun j => by dsimp [w]; infer_instance
+  have : ∀ j, AlgebraicGeometry.IsAffine (V j) := fun j => (hV j).1
+  have : ∀ j, AlgebraicGeometry.IsImmersion (v j) := fun j => (hV j).2.1
+  have : ∀ j, AlgebraicGeometry.IsAffine (W j) := fun j => by dsimp [W]; infer_instance
+  have : ∀ j, AlgebraicGeometry.IsImmersion (w j) := fun j => by dsimp [w]; infer_instance
   have hrange (j : J) : Set.range (w j) = b ⁻¹' Set.range (v j) :=
-    Scheme.Pullback.range_snd (v j) b
+    AlgebraicGeometry.Scheme.Pullback.range_snd (v j) b
   refine ⟨W, w, ?_, ?_, ?_, ?_⟩
   · intro j
     exact ⟨inferInstance, inferInstance, (w j).isLocallyClosed_range,
@@ -2025,9 +2027,9 @@ private lemma exists_split_stratification_of_isPullback
     let W' := pullback g (pullback.fst (v j) b)
     let g' : W' ⟶ W j := pullback.snd g (pullback.fst (v j) b)
     let c : W' ⟶ V' := pullback.fst g (pullback.fst (v j) b)
-    have : Surjective g := hg
+    have : AlgebraicGeometry.Surjective g := hg
     have : Stacks.Morphisms.IsFiniteLocallyFree g := hfree
-    have : Surjective g' := by dsimp [g']; infer_instance
+    have : AlgebraicGeometry.Surjective g' := by dsimp [g']; infer_instance
     have : Stacks.Morphisms.IsFiniteLocallyFree g' :=
       MorphismProperty.pullback_snd g (pullback.fst (v j) b) hfree
     obtain ⟨m, q₁, e₁, hq₁, he₁⟩ :=
@@ -2050,29 +2052,29 @@ private lemma exists_split_stratification_of_isPullback
       reductionMap_comp_subschemeι _, hd'⟩
 
 private lemma fiber_dimension_le_zero_of_locallyQuasiFinite
-    {Y X : Scheme.{u}} (f : Y ⟶ X)
-    [LocallyQuasiFinite f] [QuasiCompact f] (x : X) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.QuasiCompact f] (x : X) :
     topologicalKrullDim (f.fiber x) ≤ (0 : WithBot ℕ∞) := by
-  let : IsArtinianScheme (f.fiber x) := inferInstance
+  let : AlgebraicGeometry.IsArtinianScheme (f.fiber x) := inferInstance
   let : DiscreteTopology (f.fiber x) :=
-    (IsArtinianScheme.iff_isNoetherian_and_discreteTopology).mp ‹_› |>.2
+    (AlgebraicGeometry.IsArtinianScheme.iff_isNoetherian_and_discreteTopology).mp ‹_› |>.2
   exact topologicalKrullDim_zero_of_discreteTopology _
 
 private lemma locallyQuasiFinite_of_fiber_dimension_le_zero
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [LocallyOfFiniteType f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f]
     (h : ∀ x, topologicalKrullDim (f.fiber x) ≤ (0 : WithBot ℕ∞)) :
-    LocallyQuasiFinite f := by
-  rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   intro x
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField x) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField x) := by
     let : MorphismProperty.IsStableUnderBaseChangeAlong
-        (P := @LocallyOfFiniteType) (X.fromSpecResidueField x) :=
-      ⟨fun pb hf => locallyOfFiniteType_isStableUnderBaseChange.of_isPullback pb hf⟩
+        (P := @AlgebraicGeometry.LocallyOfFiniteType) (X.fromSpecResidueField x) :=
+      ⟨fun pb hf => AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback pb hf⟩
     exact MorphismProperty.pullback_snd f (X.fromSpecResidueField x) inferInstance
-  have : IsLocallyNoetherian (f.fiber x) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField x)
-  have : IsLocallyArtinian (f.fiber x) :=
-    IsLocallyArtinian.of_topologicalKrullDim_le_zero (h x)
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber x) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField x)
+  have : AlgebraicGeometry.IsLocallyArtinian (f.fiber x) :=
+    AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero (h x)
   exact _root_.isDiscrete_iff_discreteTopology.mpr <|
     (f.fiberHomeo x).discreteTopology_iff.mp inferInstance
 
@@ -2080,17 +2082,17 @@ private lemma locallyQuasiFinite_of_fiber_dimension_le_zero
 finitely many copies of the reduced covering scheme. -/
 @[stacks 095K "part (2)"]
 public theorem exists_finite_affine_stratification_split_reduction
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsAffine Y] [IsAffine X]
-    [LocallyOfFiniteType f] [QuasiCompact f] [LocallyQuasiFinite f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (hfp : FinitePresentation f) :
-    ∃ (n : ℕ) (S : Fin n → Scheme.{u}) (s : ∀ i, S i ⟶ X),
-      (∀ i, IsAffine (S i) ∧ IsImmersion (s i) ∧
+    ∃ (n : ℕ) (S : Fin n → AlgebraicGeometry.Scheme.{u}) (s : ∀ i, S i ⟶ X),
+      (∀ i, AlgebraicGeometry.IsAffine (S i) ∧ AlgebraicGeometry.IsImmersion (s i) ∧
         IsLocallyClosed (Set.range (s i).base) ∧
         Topology.IsConstructible (Set.range (s i).base)) ∧
       (∀ i j, i ≠ j → Disjoint (Set.range (s i).base) (Set.range (s j).base)) ∧
       (⋃ i, Set.range (s i).base) = Set.univ ∧
-      ∀ i, ∃ (S' : Scheme.{u}) (g : S' ⟶ S i),
-        Surjective g ∧ Stacks.Morphisms.IsFiniteLocallyFree g ∧
+      ∀ i, ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S i),
+        AlgebraicGeometry.Surjective g ∧ Stacks.Morphisms.IsFiniteLocallyFree g ∧
         ∃ (m : ℕ)
           (q : (pullback f (g ≫ s i)).nilradical.subscheme ⟶
             S'.nilradical.subscheme)
@@ -2104,21 +2106,21 @@ public theorem exists_finite_affine_stratification_split_reduction
   obtain ⟨M, hdim⟩ :=
     exists_finiteTypeAffineModel_fiberDimension_le f hfp 0
       (fiber_dimension_le_zero_of_locallyQuasiFinite f)
-  let : IsAffine M.X₀ := M.source_affine
-  let : IsAffine M.S₀ := M.base_affine
-  let : LocallyOfFiniteType M.f₀ := M.locallyOfFiniteType
-  let : QuasiCompact M.f₀ := M.quasiCompact
-  let eℤ : Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ Scheme.{u} :=
-    specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
-  let z : M.S₀ ⟶ Spec (.of (ULift.{u} ℤ)) := terminal.from M.S₀ ≫ eℤ.inv
-  let : LocallyOfFiniteType (terminal.from M.S₀) := M.base_locallyOfFiniteType
-  let : LocallyOfFiniteType z := by dsimp [z]; infer_instance
+  let : AlgebraicGeometry.IsAffine M.X₀ := M.source_affine
+  let : AlgebraicGeometry.IsAffine M.S₀ := M.base_affine
+  let : AlgebraicGeometry.LocallyOfFiniteType M.f₀ := M.locallyOfFiniteType
+  let : AlgebraicGeometry.QuasiCompact M.f₀ := M.quasiCompact
+  let eℤ : AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ AlgebraicGeometry.Scheme.{u} :=
+    AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
+  let z : M.S₀ ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) := terminal.from M.S₀ ≫ eℤ.inv
+  let : AlgebraicGeometry.LocallyOfFiniteType (terminal.from M.S₀) := M.base_locallyOfFiniteType
+  let : AlgebraicGeometry.LocallyOfFiniteType z := by dsimp [z]; infer_instance
   let : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ (ULift.ringEquiv (R := ℤ)).symm
-  let : IsLocallyNoetherian M.S₀ :=
-    LocallyOfFiniteType.isLocallyNoetherian z
-  let : IsNoetherian M.S₀ := ⟨⟩
-  let : LocallyQuasiFinite M.f₀ :=
+  let : AlgebraicGeometry.IsLocallyNoetherian M.S₀ :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian z
+  let : AlgebraicGeometry.IsNoetherian M.S₀ := ⟨⟩
+  let : AlgebraicGeometry.LocallyQuasiFinite M.f₀ :=
     locallyQuasiFinite_of_fiber_dimension_le_zero M.f₀ hdim
   obtain ⟨J, hJ, V, v, hV, hdV, hcV, hsplit⟩ :=
     exists_split_stratification_of_noetherian M.f₀
@@ -2142,18 +2144,18 @@ public theorem exists_finite_affine_stratification_split_reduction
 /-- After a surjective affine base change, the pullback contains a finite étale thickening. -/
 @[stacks 095K "part (1)"]
 public theorem exists_surjective_affine_baseChange_thickening_finiteEtale
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsAffine Y] [IsAffine X]
-    [LocallyOfFiniteType f] [QuasiCompact f] [LocallyQuasiFinite f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (hfp : FinitePresentation f) :
-    ∃ (X' : Scheme.{u}) (_ : IsAffine X') (g : X' ⟶ X),
-      Surjective g ∧
-      ∃ (Z' : Scheme.{u}) (i : Z' ⟶ pullback f g),
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (g : X' ⟶ X),
+      AlgebraicGeometry.Surjective g ∧
+      ∃ (Z' : AlgebraicGeometry.Scheme.{u}) (i : Z' ⟶ pullback f g),
         Stacks.Thickenings.IsThickening i ∧
-        IsFinite (i ≫ pullback.snd f g) ∧
-        Etale (i ≫ pullback.snd f g) := by
+        AlgebraicGeometry.IsFinite (i ≫ pullback.snd f g) ∧
+        AlgebraicGeometry.Etale (i ≫ pullback.snd f g) := by
   obtain ⟨n, S, s, hS, _, hcover, hsplit⟩ :=
     exists_finite_affine_stratification_split_reduction f hfp
-  let : ∀ i, IsAffine (S i) := fun i => (hS i).1
+  let : ∀ i, AlgebraicGeometry.IsAffine (S i) := fun i => (hS i).1
   exact exists_thickening_finiteEtale_of_split_reductions f S s hcover (fun i => by
     obtain ⟨T, g, hg, hfree, m, q, e, hq, he⟩ := hsplit i
     exact ⟨T, g, hg, hfree.toIsAffineHom, m, q, e, hq, he⟩)
@@ -2161,3 +2163,4 @@ public theorem exists_surjective_affine_baseChange_thickening_finiteEtale
 end AlgebraicGeometry
 
 end
+end Stacks

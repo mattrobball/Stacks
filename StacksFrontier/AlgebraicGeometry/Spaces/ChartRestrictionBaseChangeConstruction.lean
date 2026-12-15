@@ -58,16 +58,18 @@ assumed cartesian.  Quasi-coherence enters only through the identity-chart state
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart restriction as an identity-chart restriction -/
 
@@ -98,26 +100,26 @@ the scheme of its identity chart is quasi-coherent.** -/
 theorem isQuasicoherent_restrictToChartScheme_idEtaleChart (A : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj A)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS A))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     SheafOfModules.IsQuasicoherent
       (restrictToChartScheme B S hS (yoneda.obj A)
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS A) N (idEtaleChart B S hS A)) := by
   set M := (representedSmallEtaleModuleEquivalence B S hS A).inverse.obj N with hMdef
   have eN : (representedSmallEtaleModuleEquivalence B S hS A).functor.obj M ≅ N :=
     (representedSmallEtaleModuleEquivalence B S hS A).counitIso.app N
-  have hM : M.IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite M) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS A M).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso eN.symm hN)
   exact ObjectProperty.prop_of_iso
     (SheafOfModules.isQuasicoherent (chartScheme (idEtaleChart B S hS A)).ringCatSheaf)
     (restrictToChartSchemeIdEtaleChartIso B S hS A N).symm
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
+    (AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj A) A.left.property M hM)
 
 /-- **The Zariski restriction of a quasi-coherent `𝒪_X`-module to the scheme of an étale chart
 is quasi-coherent.** -/
 theorem isQuasicoherent_restrictToChart_viaIdEtaleChart (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (V : SmallEtale B S hS X.obj) :
     (restrictToChart B S hS X.property F V).IsQuasicoherent := by
   rw [restrictToChart_eq_restrictToChartScheme]
@@ -142,14 +144,14 @@ compatibility in the inverse-image reading, and from base change at an identity 
 `AlgebraicGeometry.Space.restrictToChartSchemeBaseChangeIso`, which is where quasi-coherence is
 used. -/
 def chartRestrictionBaseChangeIso {X Z : AlgebraicSpaces B S hS} (a : X ⟶ Z)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (V : SmallEtale B S hS Z.obj) (W : SmallEtale B S hS X.obj)
     (g : W.obj.left ⟶ V.obj.left)
     (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.hom) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
         (restrictToChart B S hS Z.property G V) ≅
       restrictToChart B S hS X.property ((modulePullback B S hS a).obj G) W :=
-  (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapIso
       (eqToIso (restrictToChart_eq_restrictToChartScheme B S hS Z.property G V) ≪≫
         restrictToChartSchemeIsoAtIdEtaleChart B S hS Z V G) ≪≫
     (restrictToChartSchemeBaseChangeIso g ((chartModuleRestriction B S hS Z V).obj G)
@@ -168,11 +170,11 @@ def chartRestrictionBaseChangeIso {X Z : AlgebraicSpaces B S hS} (a : X ⟶ Z)
 existence statement; `AlgebraicGeometry.Space.chartRestrictionBaseChangeIso` is the
 isomorphism itself. -/
 theorem nonempty_chartRestrictionBaseChange {X Z : AlgebraicSpaces B S hS} (a : X ⟶ Z)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (V : SmallEtale B S hS Z.obj) (W : SmallEtale B S hS X.obj)
     (g : W.obj.left ⟶ V.obj.left)
     (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.hom) :
-    Nonempty ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
         (restrictToChart B S hS Z.property G V) ≅
       restrictToChart B S hS X.property ((modulePullback B S hS a).obj G) W) :=
   ⟨chartRestrictionBaseChangeIso B S hS a G hG V W g hg⟩
@@ -180,3 +182,4 @@ theorem nonempty_chartRestrictionBaseChange {X Z : AlgebraicSpaces B S hS} (a : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

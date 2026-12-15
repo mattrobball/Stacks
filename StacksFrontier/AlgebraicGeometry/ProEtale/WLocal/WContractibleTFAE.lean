@@ -58,11 +58,13 @@ inside `nonempty_algHom_of_wLocal_extremallyDisconnected`.
 * [Stacks Project, Tag 0982](https://stacks.math.columbia.edu/tag/0982)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -252,3 +254,4 @@ theorem wContractible_tfae (A : Type u) [CommRing A] :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

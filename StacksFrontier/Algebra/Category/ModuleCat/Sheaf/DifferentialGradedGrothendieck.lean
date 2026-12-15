@@ -90,13 +90,15 @@ are independent.
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w a t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -137,3 +139,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

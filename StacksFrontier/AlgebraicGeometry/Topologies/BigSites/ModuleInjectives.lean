@@ -48,20 +48,22 @@ topology of one big slice, so none can be tried at any other site.
 * [Stacks Project, Tag 020S](https://stacks.math.columbia.edu/tag/020S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigZariskiOver
 
 /-- Sheaves of modules over a sheaf of rings on the big Zariski slice over `S`, with sections
 in the universe of the schemes, form a Grothendieck abelian category at that universe. -/
 public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigZariskiOver.topology B S hS) RingCat.{u}) :
     IsGrothendieckAbelian.{u} (SheafOfModules.{u} R) :=
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall (R := R)
@@ -69,7 +71,7 @@ public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigZ
 /-- Sheaves of modules over a sheaf of rings on the big Zariski slice over `S`, with sections
 in the universe of the schemes, have enough injectives. -/
 public instance enoughInjectives_sheafOfModules (B : AlgebraicGeometry.BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigZariskiOver.topology B S hS) RingCat.{u}) :
     EnoughInjectives (SheafOfModules.{u} R) :=
   IsGrothendieckAbelian.enoughInjectives.{u}
@@ -81,7 +83,7 @@ namespace BigEtaleOver
 /-- Sheaves of modules over a sheaf of rings on the big étale slice over `S`, with sections in
 the universe of the schemes, form a Grothendieck abelian category at that universe. -/
 public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigEtaleOver.topology B S hS) RingCat.{u}) :
     IsGrothendieckAbelian.{u} (SheafOfModules.{u} R) :=
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall (R := R)
@@ -89,7 +91,7 @@ public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigE
 /-- Sheaves of modules over a sheaf of rings on the big étale slice over `S`, with sections in
 the universe of the schemes, have enough injectives. -/
 public instance enoughInjectives_sheafOfModules (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigEtaleOver.topology B S hS) RingCat.{u}) :
     EnoughInjectives (SheafOfModules.{u} R) :=
   IsGrothendieckAbelian.enoughInjectives.{u}
@@ -101,7 +103,7 @@ namespace BigSmoothOver
 /-- Sheaves of modules over a sheaf of rings on the big smooth slice over `S`, with sections in
 the universe of the schemes, form a Grothendieck abelian category at that universe. -/
 public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (R : Sheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS) RingCat.{u}) :
     IsGrothendieckAbelian.{u} (SheafOfModules.{u} R) :=
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall (R := R)
@@ -109,7 +111,7 @@ public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigS
 /-- Sheaves of modules over a sheaf of rings on the big smooth slice over `S`, with sections in
 the universe of the schemes, have enough injectives. -/
 public instance enoughInjectives_sheafOfModules (B : AlgebraicGeometry.BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (R : Sheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS) RingCat.{u}) :
     EnoughInjectives (SheafOfModules.{u} R) :=
   IsGrothendieckAbelian.enoughInjectives.{u}
@@ -121,7 +123,7 @@ namespace BigSyntomicOver
 /-- Sheaves of modules over a sheaf of rings on the big syntomic slice over `S`, with sections
 in the universe of the schemes, form a Grothendieck abelian category at that universe. -/
 public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigSyntomicOver.topology B S hS) RingCat.{u}) :
     IsGrothendieckAbelian.{u} (SheafOfModules.{u} R) :=
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall (R := R)
@@ -129,7 +131,7 @@ public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigS
 /-- Sheaves of modules over a sheaf of rings on the big syntomic slice over `S`, with sections
 in the universe of the schemes, have enough injectives. -/
 public instance enoughInjectives_sheafOfModules (B : AlgebraicGeometry.BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigSyntomicOver.topology B S hS) RingCat.{u}) :
     EnoughInjectives (SheafOfModules.{u} R) :=
   IsGrothendieckAbelian.enoughInjectives.{u}
@@ -141,7 +143,7 @@ namespace BigFppfOver
 /-- Sheaves of modules over a sheaf of rings on the big fppf slice over `S`, with sections in
 the universe of the schemes, form a Grothendieck abelian category at that universe. -/
 public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) RingCat.{u}) :
     IsGrothendieckAbelian.{u} (SheafOfModules.{u} R) :=
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall (R := R)
@@ -149,7 +151,7 @@ public instance isGrothendieckAbelian_sheafOfModules (B : AlgebraicGeometry.BigF
 /-- Sheaves of modules over a sheaf of rings on the big fppf slice over `S`, with sections in
 the universe of the schemes, have enough injectives. -/
 public instance enoughInjectives_sheafOfModules (B : AlgebraicGeometry.BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (R : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) RingCat.{u}) :
     EnoughInjectives (SheafOfModules.{u} R) :=
   IsGrothendieckAbelian.enoughInjectives.{u}
@@ -159,3 +161,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

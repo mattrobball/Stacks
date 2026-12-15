@@ -21,32 +21,34 @@ three conditions are invariant under extension of the ground field (Stacks 0E3L,
 * `AlgebraicGeometry.hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibre conditions of a stable family hold at every field-valued point.** -/
-theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback {Y S V : Scheme.{u}}
-    (p : Y ⟶ S) [IsProper p] (hnodal : IsAtWorstNodalOfRelativeDimensionOne p)
+theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback {Y S V : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ S) [AlgebraicGeometry.IsProper p] (hnodal : IsAtWorstNodalOfRelativeDimensionOne p)
     (hfib : ∀ s : S,
-      IsIso ((Scheme.ΓSpecIso (S.residueField s)).inv ≫ (p.fiberToSpecResidueField s).appTop) ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).inv ≫ (p.fiberToSpecResidueField s).appTop) ∧
         HasGenusTwoNoRationalTailNoRationalBridge (S.residueField s) (p.fiberToSpecResidueField s))
-    (K : Type u) [Field K] (a : Spec (.of K) ⟶ S) {v : V ⟶ Spec (.of K)} {q : V ⟶ Y}
+    (K : Type u) [Field K] (a : AlgebraicGeometry.Spec (.of K) ⟶ S) {v : V ⟶ AlgebraicGeometry.Spec (.of K)} {q : V ⟶ Y}
     (hsq : IsPullback q v p a) :
     HasGenusTwoNoRationalTailNoRationalBridge K v := by
-  obtain ⟨⟨s, φ⟩, rfl⟩ := (Scheme.SpecToEquivOfField K S).symm.surjective a
+  obtain ⟨⟨s, φ⟩, rfl⟩ := (AlgebraicGeometry.Scheme.SpecToEquivOfField K S).symm.surjective a
   obtain ⟨hglob, hX⟩ := hfib s
   let : Algebra (S.residueField s) K := φ.hom.toAlgebra
   let fX := p.fiberToSpecResidueField s
-  have : IsIso ((Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫ fX.appTop) := hglob
-  have : IsProper fX := MorphismProperty.of_isPullback
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫ fX.appTop) := hglob
+  have : AlgebraicGeometry.IsProper fX := MorphismProperty.of_isPullback
     (IsPullback.of_hasPullback p (S.fromSpecResidueField s)) inferInstance
-  have hsq' : IsPullback (pullback.lift q (v ≫ Spec.map φ) (by simpa using hsq.w)) v fX
-      (Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) K))) :=
+  have hsq' : IsPullback (pullback.lift q (v ≫ AlgebraicGeometry.Spec.map φ) (by simpa using hsq.w)) v fX
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) K))) :=
     IsPullback.of_right (by rw [pullback.lift_fst]; exact hsq) (pullback.lift_snd _ _ _)
       (IsPullback.of_hasPullback p (S.fromSpecResidueField s))
   have : ConnectedSpace (p.fiber s) := connectedSpace_of_isIso_globalSections (S.residueField s) fX
@@ -58,3 +60,4 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback {Y S V : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

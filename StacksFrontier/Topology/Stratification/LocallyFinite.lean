@@ -61,6 +61,7 @@ ordered type `I`, the unions `Z i = ⋃_{j ≤ i} X j` are closed and satisfy
 
 @[expose] public section
 
+namespace Stacks
 variable {α : Type*} [TopologicalSpace α] {I : Type*}
 
 /-- A family `X : I → Set α` is a *partition* of the topological space `α` if
@@ -137,7 +138,7 @@ closed: local finiteness turns its closure into the union of the closures, and e
 private lemma isClosed_biUnion_le_of_isLocallyFiniteStratification [PartialOrder I]
     {X : I → Set α} (h : IsLocallyFiniteStratification X) (i : I) :
     IsClosed (⋃ j ∈ {j | j ≤ i}, X j) := by
-  rw [← closure_subset_iff_isClosed, h.locallyFinite.closure_biUnion]
+  rw [← closure_subset_iff_isClosed, (Stacks.LocallyFinite.closure_biUnion h.locallyFinite)]
   exact Set.iUnion₂_subset fun j hj => (h.isStratification.closure_subset j).trans <|
     Set.biUnion_subset_biUnion_left fun l hl => hl.trans hj
 
@@ -264,6 +265,7 @@ theorem locallyFiniteStratification_of_closedZ [PartialOrder I] {Z : I → Set �
     hlf.subset fun _ => Set.sdiff_subset⟩
   · rw [Set.sdiff_eq]
     exact (hclosed i).isLocallyClosed.inter
-      (hlf.isClosed_biUnion hclosed _).isOpen_compl.isLocallyClosed
+      ((Stacks.LocallyFinite.isClosed_biUnion hlf hclosed _)).isOpen_compl.isLocallyClosed
   · exact Set.eq_univ_of_forall fun x =>
       Set.mem_iUnion.mpr (exists_mem_sdiff_biUnion_lt hlf hcover x)
+end Stacks

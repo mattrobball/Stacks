@@ -65,20 +65,22 @@ is a localization of that ring, which is
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.AssociatedPointsMono
 open Stacks.AlgebraicGeometry.AssociatedPointPrime
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A universally injective map is injective. -/
 private theorem injective_of_universallyInjective {R M N : Type u} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {g : M →ₗ[R] N}
-    (hg : _root_.UniversallyInjective g) : Function.Injective g := by
+    (hg : UniversallyInjective g) : Function.Injective g := by
   intro a b hab
   have h : (g.rTensor R) (a ⊗ₜ[R] (1 : R)) = (g.rTensor R) (b ⊗ₜ[R] (1 : R)) := by
     simp only [LinearMap.rTensor_tmul, hab]
@@ -91,7 +93,7 @@ private theorem flat_quotient_of_universallyInjective
     [AddCommGroup M₁] [AddCommGroup M₂] [AddCommGroup M₃]
     [Module R M₁] [Module R M₂] [Module R M₃]
     (u : M₁ →ₗ[R] M₂) (v : M₂ →ₗ[R] M₃)
-    (hu : _root_.UniversallyInjective u) (hex : Function.Exact u v)
+    (hu : UniversallyInjective u) (hex : Function.Exact u v)
     (hv : Function.Surjective v) (hM₂ : Module.Flat R M₂) :
     Module.Flat R M₃ := by
   exact (UniversallyExact.flat_of_middle_flat u v
@@ -103,11 +105,11 @@ private theorem flat_quotient_of_universallyInjective
 /-- The stalk of a cokernel is the cokernel of the stalk map: the sequence
 `ℱ_x → 𝒢_x → (coker α)_x` is exact. [Stacks, Tag 01AG] takes the exact cokernel sequence of
 modules to an exact sequence of abelian groups. -/
-private theorem exact_schemeStalkMap_cokernel {X : Scheme.{u}} {F G : X.Modules}
+private theorem exact_schemeStalkMap_cokernel {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (α : F ⟶ G) (x : X) :
     Function.Exact (schemeStalkMap α x) (schemeStalkMap (cokernel.π α) x) := by
   let A : X.Modules ⥤ AddCommGrpCat.{u} :=
-    Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
+    AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
   have hA : ∀ D : ShortComplex X.Modules, D.Exact → (D.map A).Exact := fun D hD ↦
     (SheafOfModules.exact_iff_stalkShortComplex_exact _ D).mp hD x
   have h := hA (ShortComplex.cokernelSequence α) (ShortComplex.cokernelSequence_exact α)
@@ -115,11 +117,11 @@ private theorem exact_schemeStalkMap_cokernel {X : Scheme.{u}} {F G : X.Modules}
 
 /-- The stalk map of the projection to a cokernel is surjective: the stalk functor preserves
 finite colimits, hence epimorphisms. -/
-private theorem surjective_schemeStalkMap_cokernelπ {X : Scheme.{u}} {F G : X.Modules}
+private theorem surjective_schemeStalkMap_cokernelπ {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (α : F ⟶ G) (x : X) :
     Function.Surjective (schemeStalkMap (cokernel.π α) x) := by
   let A : X.Modules ⥤ AddCommGrpCat.{u} :=
-    Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
+    AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
   have : PreservesFiniteColimits A :=
     (Scheme.Modules.presheafStalk_preservesFiniteLimitsAndColimits x).2
   have hepi : Epi (A.map (cokernel.π α)) := preserves_epi_of_preservesColimit A (cokernel.π α)
@@ -127,7 +129,7 @@ private theorem surjective_schemeStalkMap_cokernelπ {X : Scheme.{u}} {F G : X.M
 
 /-- The germ map intertwines the action of `Γ(X, U)` on sections with its action on the stalk at
 a point of `U`, so the stalk map of `α` is linear over `Γ(X, U)`. -/
-private theorem schemeStalkMap_smul {X : Scheme.{u}} {F G : X.Modules} (α : F ⟶ G) (x : X)
+private theorem schemeStalkMap_smul {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (α : F ⟶ G) (x : X)
     (a : X.presheaf.stalk x) (m : F.presheaf.stalk x) :
     schemeStalkMap α x (a • m) = a • schemeStalkMap α x m :=
   (schemeStalkLinearMap α x).map_smul a m
@@ -143,7 +145,7 @@ theorem universallyInjective_of_linearEquiv
     {g : M →ₗ[R] N} {g' : M' →ₗ[R] N'}
     (eM : M ≃ₗ[R] M') (eN : N ≃ₗ[R] N')
     (hcomm : ∀ m, eN (g m) = g' (eM m))
-    (hg : _root_.UniversallyInjective g) : _root_.UniversallyInjective g' := by
+    (hg : UniversallyInjective g) : UniversallyInjective g' := by
   intro Q _ _
   have hsq : ∀ t : TensorProduct R M Q,
       (g'.rTensor Q) ((eM.rTensor Q) t) = (eN.rTensor Q) ((g.rTensor Q) t) := by
@@ -160,7 +162,7 @@ theorem universallyInjective_of_linearEquiv
   exact congrArg (fun t => (eM.rTensor Q) t) (hg Q ((eN.rTensor Q).injective huv))
 
 /-- The sections of a morphism of modules over an open set, as a linear map. -/
-noncomputable def schemeAppLinearMap {X : Scheme.{u}} {G F : X.Modules}
+noncomputable def schemeAppLinearMap {X : AlgebraicGeometry.Scheme.{u}} {G F : X.Modules}
     (α : G ⟶ F) (U : X.Opens) : Γ(G, U) →ₗ[Γ(X, U)] Γ(F, U) where
   toFun := α.app U
   map_add' := map_add _
@@ -168,7 +170,7 @@ noncomputable def schemeAppLinearMap {X : Scheme.{u}} {G F : X.Modules}
 
 /-- The stalk map of a morphism of modules at `x`, as a map of `Γ(X, U)`-modules for an open
 set `U` containing `x`. -/
-private noncomputable def schemeStalkSectionsLinearMap {X : Scheme.{u}} {G F : X.Modules}
+private noncomputable def schemeStalkSectionsLinearMap {X : AlgebraicGeometry.Scheme.{u}} {G F : X.Modules}
     (α : G ⟶ F) {U : X.Opens} {x : X} (hx : x ∈ U) :
     letI := sectionsStalkModule G hx
     letI := sectionsStalkModule F hx
@@ -182,7 +184,7 @@ private noncomputable def schemeStalkSectionsLinearMap {X : Scheme.{u}} {G F : X
         smul_stalk_eq F hx r] }
 
 /-- The germ maps intertwine the map on sections with the map on stalks. -/
-private theorem germₗ_comp_schemeAppLinearMap {X : Scheme.{u}} {G F : X.Modules}
+private theorem germₗ_comp_schemeAppLinearMap {X : AlgebraicGeometry.Scheme.{u}} {G F : X.Modules}
     (α : G ⟶ F) {U : X.Opens} {x : X} (hx : x ∈ U) :
     letI := sectionsStalkModule G hx
     letI := sectionsStalkModule F hx
@@ -198,12 +200,12 @@ private theorem germₗ_comp_schemeAppLinearMap {X : Scheme.{u}} {G F : X.Module
 `X` containing `x`, and let `R` act on `Γ(X, U)`. If the map of sections of `α` over `U` is
 universally injective as a map of `R`-modules, then so is the map of stalks of `α` at `x`. -/
 private theorem universallyInjective_schemeStalk_of_sections
-    {X : Scheme.{u}} {G F : X.Modules} [G.IsQuasicoherent] [F.IsQuasicoherent]
-    (α : G ⟶ F) {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
+    {X : AlgebraicGeometry.Scheme.{u}} {G F : X.Modules} [G.IsQuasicoherent] [F.IsQuasicoherent]
+    (α : G ⟶ F) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U)
     {R : Type u} [CommRing R] [Algebra R Γ(X, U)]
     [Module R Γ(G, U)] [IsScalarTower R Γ(X, U) Γ(G, U)]
     [Module R Γ(F, U)] [IsScalarTower R Γ(X, U) Γ(F, U)]
-    (hα : _root_.UniversallyInjective ((schemeAppLinearMap α U).restrictScalars R)) :
+    (hα : UniversallyInjective ((schemeAppLinearMap α U).restrictScalars R)) :
     letI := sectionsStalkModule G hx
     letI := sectionsStalkModule F hx
     letI : Module R (G.presheaf.stalk x) := Module.compHom _ (algebraMap R Γ(X, U))
@@ -212,7 +214,7 @@ private theorem universallyInjective_schemeStalk_of_sections
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     haveI : IsScalarTower R Γ(X, U) (F.presheaf.stalk x) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    _root_.UniversallyInjective
+    UniversallyInjective
       ((schemeStalkSectionsLinearMap α hx).restrictScalars R) := by
   let := sectionsStalkModule G hx
   let := sectionsStalkModule F hx
@@ -249,12 +251,12 @@ private theorem universallyInjective_schemeStalk_of_sections
 /-- The chart-to-stalk comparison, in the form of injectivity: the map of sections of `α` over an
 affine open `U` being universally injective makes the stalk map of `α` at `x ∈ U` injective. -/
 private theorem injective_schemeStalkMap_of_sections
-    {X : Scheme.{u}} {G F : X.Modules} [G.IsQuasicoherent] [F.IsQuasicoherent]
-    (α : G ⟶ F) {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
+    {X : AlgebraicGeometry.Scheme.{u}} {G F : X.Modules} [G.IsQuasicoherent] [F.IsQuasicoherent]
+    (α : G ⟶ F) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U)
     {R : Type u} [CommRing R] [Algebra R Γ(X, U)]
     [Module R Γ(G, U)] [IsScalarTower R Γ(X, U) Γ(G, U)]
     [Module R Γ(F, U)] [IsScalarTower R Γ(X, U) Γ(F, U)]
-    (hα : _root_.UniversallyInjective ((schemeAppLinearMap α U).restrictScalars R)) :
+    (hα : UniversallyInjective ((schemeAppLinearMap α U).restrictScalars R)) :
     Function.Injective (schemeStalkMap α x) := by
   let := sectionsStalkModule G hx
   let := sectionsStalkModule F hx
@@ -270,8 +272,8 @@ private theorem injective_schemeStalkMap_of_sections
 is flat over `Γ(S, V)` exactly when it is flat over the local ring of `S` at `f x`, because the
 latter is a localization of the former. -/
 theorem isFlatOverAt_iff_flat_sectionsStalk
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
-    {V : S.Opens} (hV : IsAffineOpen V) (x : X) (hx : f x ∈ V) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (x : X) (hx : f x ∈ V) :
     AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x ↔
       letI : Module (S.presheaf.stalk (f x)) (F.presheaf.stalk x) :=
         Module.compHom _ (f.stalkMap x).hom
@@ -294,7 +296,7 @@ theorem isFlatOverAt_iff_flat_sectionsStalk
 /-- The two `Γ(S, V)`-actions on a stalk agree: through the local ring of `S` at `f x`, and
 through the sections of `X` over an open `U ≤ f ⁻¹ᵁ V` containing `x`. -/
 theorem sectionsStalkModule_compHom_eq
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     {V : S.Opens} {U : X.Opens} (hUV : U ≤ f ⁻¹ᵁ V) {x : X} (hx : x ∈ U) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     letI := sectionsStalkModule F hx
@@ -313,7 +315,7 @@ theorem sectionsStalkModule_compHom_eq
   change (X.presheaf.germ U x hx) ((f.appLE V U hUV) a) • m =
     (f.stalkMap x) ((S.presheaf.germ V (f x) hfx) a) • m
   congr 1
-  rw [Scheme.Hom.germ_stalkMap_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply]
   change (X.presheaf.germ U x hx) ((X.presheaf.map (homOfLE hUV).op) ((f.app V) a)) = _
   exact X.presheaf.germ_res_apply (homOfLE hUV) x hx ((f.app V) a)
 
@@ -322,9 +324,9 @@ affine chart.** This is `isFlatOverAt_cokernel_of_universallyInjective_stalk` wi
 universal injectivity hypothesis in the form the chart supplies it: over the sections
 `Γ(S, V)` of the base, for one affine open `U ≤ f ⁻¹ᵁ V` containing `x`. -/
 theorem isFlatOverAt_cokernel_of_universallyInjective_sections
-    {X S : Scheme.{u}} (f : X ⟶ S) {G F : X.Modules}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {G F : X.Modules}
     [G.IsQuasicoherent] [F.IsQuasicoherent] (α : G ⟶ F)
-    {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hUV : U ≤ f ⁻¹ᵁ V) {x : X} (hx : x ∈ U)
     (hα : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       letI : Module Γ(S, V) Γ(G, U) := Module.compHom _ (f.appLE V U hUV).hom
@@ -333,7 +335,7 @@ theorem isFlatOverAt_cokernel_of_universallyInjective_sections
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       haveI : IsScalarTower Γ(S, V) Γ(X, U) Γ(F, U) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-      _root_.UniversallyInjective
+      UniversallyInjective
         ((schemeAppLinearMap α U).restrictScalars Γ(S, V)))
     (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom (cokernel α) x := by
@@ -383,9 +385,9 @@ stalk map of `α` at `x` is injective, being universally injective by
 `0 → 𝒢_x → ℱ_x → (coker α)_x → 0` is short exact and two out of three ([Stacks, Tag 00HM])
 applies. -/
 theorem isFlatOverAt_iff_cokernel_of_universallyInjective_sections
-    {X S : Scheme.{u}} (f : X ⟶ S) {G F : X.Modules}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {G F : X.Modules}
     [G.IsQuasicoherent] [F.IsQuasicoherent] (α : G ⟶ F)
-    {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hUV : U ≤ f ⁻¹ᵁ V) {x : X} (hx : x ∈ U)
     (hα : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       letI : Module Γ(S, V) Γ(G, U) := Module.compHom _ (f.appLE V U hUV).hom
@@ -394,7 +396,7 @@ theorem isFlatOverAt_iff_cokernel_of_universallyInjective_sections
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       haveI : IsScalarTower Γ(S, V) Γ(X, U) Γ(F, U) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-      _root_.UniversallyInjective
+      UniversallyInjective
         ((schemeAppLinearMap α U).restrictScalars Γ(S, V)))
     (hG : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom G x) :
     AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x ↔
@@ -417,7 +419,7 @@ theorem isFlatOverAt_iff_cokernel_of_universallyInjective_sections
   have : Module.Flat (S.presheaf.stalk (f x)) (G.presheaf.stalk x) := hG
   have : Module.Flat (S.presheaf.stalk (f x)) ((cokernel α).presheaf.stalk x) := hC
   change Module.Flat (S.presheaf.stalk (f x)) (F.presheaf.stalk x)
-  exact _root_.flat_of_flat_of_flat (baseStalkLinearMap f α x)
+  exact flat_of_flat_of_flat (baseStalkLinearMap f α x)
     (baseStalkLinearMap f (cokernel.π α) x) hinj (exact_schemeStalkMap_cokernel α x)
     (surjective_schemeStalkMap_cokernelπ α x)
 
@@ -427,10 +429,10 @@ sections maps on affine charts.** This is
 with its hypothesis in the form produced on affine charts, which is also the form
 `shortExact_map_pullback_of_universallyInjective` consumes. -/
 theorem isFlatOver_restrict_cokernel_of_universallyInjective_sections
-    {X S : Scheme.{u}} (f : X ⟶ S) {G F : X.Modules}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {G F : X.Modules}
     [G.IsQuasicoherent] [F.IsQuasicoherent] (α : G ⟶ F)
     [(cokernel α).IsQuasicoherent] (U₀ : S.Opens)
-    (hα : ∀ (V : S.Opens) (_ : IsAffineOpen V) (U : X.Opens) (_ : IsAffineOpen U)
+    (hα : ∀ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U)
       (hUV : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       letI : Module Γ(S, V) Γ(G, U) := Module.compHom _ (f.appLE V U hUV).hom
@@ -439,12 +441,12 @@ theorem isFlatOver_restrict_cokernel_of_universallyInjective_sections
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       haveI : IsScalarTower Γ(S, V) Γ(X, U) Γ(F, U) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-      _root_.UniversallyInjective
+      UniversallyInjective
         ((schemeAppLinearMap α U).restrictScalars Γ(S, V)))
     (hF : AlgebraicGeometry.IsFlatOver (f ∣_ U₀).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj F)) :
     AlgebraicGeometry.IsFlatOver (f ∣_ U₀).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj (cokernel α)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj (cokernel α)) := by
   apply isFlatOver_restrict_of_flatOnPreimage f (cokernel α) U₀
   intro x hx
   obtain ⟨-, ⟨V : S.Opens, hV, rfl⟩, hfxV, -⟩ :=
@@ -459,23 +461,23 @@ theorem isFlatOver_restrict_cokernel_of_universallyInjective_sections
 /-- For an affine open `U`, the inverse of `Scheme.ΓSpecIso Γ(X, U)` followed by the inverse of
 `hU.fromSpec.appIso ⊤` is the restriction map of `X` along the equality
 `hU.fromSpec ''ᵁ ⊤ = U`. -/
-lemma fromSpecScalarComp {X : Scheme.{u}} (U : X.Opens) (hU : IsAffineOpen U) :
-    (Scheme.ΓSpecIso Γ(X, U)).inv ≫ (hU.fromSpec.appIso ⊤).inv =
+lemma fromSpecScalarComp {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv ≫ (hU.fromSpec.appIso ⊤).inv =
       X.presheaf.map (eqToHom (by simp [hU.opensRange_fromSpec] :
         hU.fromSpec ''ᵁ ⊤ = U)).op := by
-  have he : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U := by
+  have he : (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U := by
     rw [hU.fromSpec_preimage_self]
-  have happ : hU.fromSpec.appLE U ⊤ he = (Scheme.ΓSpecIso Γ(X, U)).inv := by
-    rw [Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc, ← Functor.map_comp]
+  have happ : hU.fromSpec.appLE U ⊤ he = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv := by
+    rw [AlgebraicGeometry.Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc, ← Functor.map_comp]
     simp
-  rw [← happ, Scheme.Hom.appLE_appIso_inv]
+  rw [← happ, AlgebraicGeometry.Scheme.Hom.appLE_appIso_inv]
   rfl
 
 /-- The sections of a module over an affine open are the global sections of its pullback to the
 spectrum of the sections of the structure sheaf there. -/
-def moduleSpecΓFromSpecIso {X : Scheme.{u}} (M : X.Modules)
-    (U : X.Opens) (hU : IsAffineOpen U) :
-    moduleSpecΓFunctor.obj (M.restrict hU.fromSpec) ≅ ModuleCat.of Γ(X, U) Γ(M, U) := by
+def moduleSpecΓFromSpecIso {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.moduleSpecΓFunctor.obj (M.restrict hU.fromSpec) ≅ ModuleCat.of Γ(X, U) Γ(M, U) := by
   let hi : hU.fromSpec ''ᵁ ⊤ = U := by simp [hU.opensRange_fromSpec]
   let e := M.presheaf.mapIso (eqToIso hi.symm).op
   apply ModuleCat.isoMk e
@@ -487,7 +489,7 @@ def moduleSpecΓFromSpecIso {X : Scheme.{u}} (M : X.Modules)
   let x' : M.val.obj (Opposite.op (hU.fromSpec ''ᵁ ⊤)) := x
   let c : X.ringCatSheaf.obj.obj (Opposite.op (hU.fromSpec ''ᵁ ⊤)) :=
     (hU.fromSpec.appIso ⊤).inv
-      ((Spec Γ(X, U)).presheaf.map (homOfLE le_top).op ((Scheme.ΓSpecIso Γ(X, U)).inv a))
+      ((AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (homOfLE le_top).op ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a))
   change M.val.map (eqToHom hi.symm).op (c • x') =
     (show X.ringCatSheaf.obj.obj (Opposite.op U) from a) • M.val.map (eqToHom hi.symm).op x'
   rw [show M.val.map (eqToHom hi.symm).op (c • x') =
@@ -497,9 +499,9 @@ def moduleSpecΓFromSpecIso {X : Scheme.{u}} (M : X.Modules)
   congr 1
   dsimp only [c]
   simp only [homOfLE_refl, op_id]
-  rw [(Spec Γ(X, U)).presheaf.map_id]
+  rw [(AlgebraicGeometry.Spec Γ(X, U)).presheaf.map_id]
   simp only [CommRingCat.id_apply]
-  rw [show (hU.fromSpec.appIso ⊤).inv ((Scheme.ΓSpecIso Γ(X, U)).inv a) =
+  rw [show (hU.fromSpec.appIso ⊤).inv ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a) =
     X.presheaf.map (eqToHom hi).op a from ha]
   change (X.presheaf.map (eqToHom hi.symm).op)
     (X.presheaf.map (eqToHom hi).op a) = a
@@ -509,9 +511,9 @@ def moduleSpecΓFromSpecIso {X : Scheme.{u}} (M : X.Modules)
 /-- The isomorphism `moduleSpecΓFromSpecIso` is natural in the module: it intertwines the map
 induced by a morphism `g : M ⟶ N` on global sections of the restrictions to `Spec Γ(X, U)` with
 the map `g` induces on sections over `U`. -/
-lemma moduleSpecΓFromSpecIso_naturality {X : Scheme.{u}} {M N : X.Modules}
-    (g : M ⟶ N) (U : X.Opens) (hU : IsAffineOpen U) :
-    moduleSpecΓFunctor.map ((Scheme.Modules.restrictFunctor hU.fromSpec).map g) ≫
+lemma moduleSpecΓFromSpecIso_naturality {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
+    (g : M ⟶ N) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.fromSpec).map g) ≫
         (moduleSpecΓFromSpecIso N U hU).hom =
       (moduleSpecΓFromSpecIso M U hU).hom ≫ g.val.app (Opposite.op U) := by
   ext x
@@ -521,24 +523,24 @@ lemma moduleSpecΓFromSpecIso_naturality {X : Scheme.{u}} {M N : X.Modules}
 
 /-- The sections over an affine open of the pullback to its spectrum, as an iso natural in the
 module. -/
-noncomputable def pullbackFromSpecSectionsIso {X : Scheme.{u}} (M : X.Modules)
-    (U : X.Opens) (hU : IsAffineOpen U) :
-    moduleSpecΓFunctor.obj ((Scheme.Modules.pullback hU.fromSpec).obj M) ≅
+noncomputable def pullbackFromSpecSectionsIso {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj M) ≅
       ModuleCat.of Γ(X, U) Γ(M, U) :=
-  moduleSpecΓFunctor.mapIso
-      (((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app M).symm) ≪≫
+  AlgebraicGeometry.moduleSpecΓFunctor.mapIso
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app M).symm) ≪≫
     moduleSpecΓFromSpecIso M U hU
 
 /-- The isomorphism `pullbackFromSpecSectionsIso` is natural in the module: it intertwines the
 map induced by a morphism `g : M ⟶ N` on global sections of the pullbacks to `Spec Γ(X, U)` with
 the map `schemeAppLinearMap g U` on sections over `U`. -/
-lemma pullbackFromSpecSectionsIso_naturality {X : Scheme.{u}} {M N : X.Modules}
-    (g : M ⟶ N) (U : X.Opens) (hU : IsAffineOpen U) :
-    moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map g) ≫
+lemma pullbackFromSpecSectionsIso_naturality {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
+    (g : M ⟶ N) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map g) ≫
         (pullbackFromSpecSectionsIso N U hU).hom =
       (pullbackFromSpecSectionsIso M U hU).hom ≫
         ModuleCat.ofHom (schemeAppLinearMap g U) := by
-  have hnat := (Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.naturality g
+  have hnat := (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.naturality g
   dsimp only [pullbackFromSpecSectionsIso, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom]
   simp only [Iso.app_inv]
   rw [← Category.assoc, ← Functor.map_comp, hnat, Functor.map_comp, Category.assoc,
@@ -550,8 +552,8 @@ lemma pullbackFromSpecSectionsIso_naturality {X : Scheme.{u}} {M N : X.Modules}
 sections of `α` over an affine open `U`, as a map of `Γ(S, V)`-modules, is universal injectivity
 of the map of global sections of the pullback of `α` to `Spec Γ(X, U)`. -/
 theorem universallyInjective_moduleSpecΓ_of_sections
-    {X S : Scheme.{u}} (f : X ⟶ S) {G F : X.Modules} (α : G ⟶ F)
-    {V : S.Opens} {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {G F : X.Modules} (α : G ⟶ F)
+    {V : S.Opens} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
     (hα : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       letI : Module Γ(S, V) Γ(G, U) := Module.compHom _ (f.appLE V U hUV).hom
       letI : Module Γ(S, V) Γ(F, U) := Module.compHom _ (f.appLE V U hUV).hom
@@ -559,11 +561,11 @@ theorem universallyInjective_moduleSpecΓ_of_sections
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       haveI : IsScalarTower Γ(S, V) Γ(X, U) Γ(F, U) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-      _root_.UniversallyInjective ((schemeAppLinearMap α U).restrictScalars Γ(S, V))) :
+      UniversallyInjective ((schemeAppLinearMap α U).restrictScalars Γ(S, V))) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
-    _root_.UniversallyInjective
+    UniversallyInjective
       ((ModuleCat.restrictScalars (algebraMap Γ(S, V) Γ(X, U))).map
-        (moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map α))).hom := by
+        (AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map α))).hom := by
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   let eG := (pullbackFromSpecSectionsIso G U hU).toLinearEquiv
   let eF := (pullbackFromSpecSectionsIso F U hU).toLinearEquiv
@@ -573,17 +575,17 @@ theorem universallyInjective_moduleSpecΓ_of_sections
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : IsScalarTower Γ(S, V) Γ(X, U) Γ(F, U) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  let : Module Γ(S, V) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj G)) :=
+  let : Module Γ(S, V) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj G)) :=
     Module.compHom _ (algebraMap Γ(S, V) Γ(X, U))
-  let : Module Γ(S, V) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj F)) :=
+  let : Module Γ(S, V) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj F)) :=
     Module.compHom _ (algebraMap Γ(S, V) Γ(X, U))
-  have : IsScalarTower Γ(S, V) Γ(X, U) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj G)) :=
+  have : IsScalarTower Γ(S, V) Γ(X, U) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj G)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : IsScalarTower Γ(S, V) Γ(X, U) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj F)) :=
+  have : IsScalarTower Γ(S, V) Γ(X, U) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj F)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   refine universallyInjective_of_linearEquiv (R := Γ(S, V))
     (eG.symm.restrictScalars Γ(S, V)) (eF.symm.restrictScalars Γ(S, V)) ?_ hα
@@ -592,8 +594,8 @@ theorem universallyInjective_moduleSpecΓ_of_sections
   apply eF.injective
   change eF (eF.symm (schemeAppLinearMap α U m)) = _
   rw [eF.apply_symm_apply]
-  have := congrArg (fun z : moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj G) ⟶
+  have := congrArg (fun z : AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj G) ⟶
       ModuleCat.of Γ(X, U) Γ(F, U) ↦ z (eG.symm m)) hnat
   simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at this
   rw [show (ModuleCat.Hom.hom (pullbackFromSpecSectionsIso G U hU).hom) (eG.symm m) = m from
@@ -607,7 +609,7 @@ theorem universallyInjective_moduleSpecΓ_of_sections
 an affine base, a morphism of quasi-coherent modules whose map of global sections is universally
 injective over the base is a monomorphism. -/
 theorem mono_of_universallyInjective_sections_of_isAffine
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) {G F : X.Modules}
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) {G F : X.Modules}
     [G.IsQuasicoherent] [F.IsQuasicoherent] (α : G ⟶ F)
     (hUV : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens))
     (hα : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ hUV).hom.toAlgebra
@@ -617,7 +619,7 @@ theorem mono_of_universallyInjective_sections_of_isAffine
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       haveI : IsScalarTower Γ(S, ⊤) Γ(X, ⊤) Γ(F, ⊤) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-      _root_.UniversallyInjective ((schemeAppLinearMap α ⊤).restrictScalars Γ(S, ⊤))) :
+      UniversallyInjective ((schemeAppLinearMap α ⊤).restrictScalars Γ(S, ⊤))) :
     Mono α := by
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ hUV).hom.toAlgebra
   let : Module Γ(S, ⊤) Γ(G, ⊤) := Module.compHom _ (f.appLE ⊤ ⊤ hUV).hom
@@ -630,7 +632,7 @@ theorem mono_of_universallyInjective_sections_of_isAffine
   intro x
   have hx : x ∈ (⊤ : X.Opens) := trivial
   exact (AddCommGrpCat.mono_iff_injective _).mpr
-    (injective_schemeStalkMap_of_sections α (isAffineOpen_top X) hx hα)
+    (injective_schemeStalkMap_of_sections α (AlgebraicGeometry.isAffineOpen_top X) hx hα)
 
 
 /-- **Flatness of the cokernel over an open of the base, from universal injectivity of the
@@ -638,7 +640,7 @@ global sections.**  The affine case of
 `isFlatOver_restrict_cokernel_of_universallyInjective_sections`, where the only chart needed is
 the global one. -/
 theorem isFlatOver_restrict_cokernel_of_universallyInjective_sections_of_isAffine
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) {G F : X.Modules}
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) {G F : X.Modules}
     [G.IsQuasicoherent] [F.IsQuasicoherent] (α : G ⟶ F)
     [(cokernel α).IsQuasicoherent] (U₀ : S.Opens)
     (hUV : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens))
@@ -649,15 +651,15 @@ theorem isFlatOver_restrict_cokernel_of_universallyInjective_sections_of_isAffin
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       haveI : IsScalarTower Γ(S, ⊤) Γ(X, ⊤) Γ(F, ⊤) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-      _root_.UniversallyInjective ((schemeAppLinearMap α ⊤).restrictScalars Γ(S, ⊤)))
+      UniversallyInjective ((schemeAppLinearMap α ⊤).restrictScalars Γ(S, ⊤)))
     (hF : AlgebraicGeometry.IsFlatOver (f ∣_ U₀).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj F)) :
     AlgebraicGeometry.IsFlatOver (f ∣_ U₀).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj (cokernel α)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U₀).ι).obj (cokernel α)) := by
   apply isFlatOver_restrict_of_flatOnPreimage f (cokernel α) U₀
   intro x hx
-  exact isFlatOverAt_cokernel_of_universallyInjective_sections f α (isAffineOpen_top S)
-    (isAffineOpen_top X) hUV (show x ∈ (⊤ : X.Opens) from trivial) hα
+  exact isFlatOverAt_cokernel_of_universallyInjective_sections f α (AlgebraicGeometry.isAffineOpen_top S)
+    (AlgebraicGeometry.isAffineOpen_top X) hUV (show x ∈ (⊤ : X.Opens) from trivial) hα
     (isFlatOverAt_of_open_restriction f F U₀ x hx hF)
 
 
@@ -668,12 +670,12 @@ injectivity of the map of global sections of the pullback of `α` to `Spec Γ(X,
 transporting along the same natural isomorphism `pullbackFromSpecSectionsIso` in the other
 direction. -/
 theorem universallyInjective_sections_of_moduleSpecΓ
-    {X S : Scheme.{u}} (f : X ⟶ S) {G F : X.Modules} (α : G ⟶ F)
-    {V : S.Opens} {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {G F : X.Modules} (α : G ⟶ F)
+    {V : S.Opens} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
     (hα : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
-      _root_.UniversallyInjective
+      UniversallyInjective
         ((ModuleCat.restrictScalars (algebraMap Γ(S, V) Γ(X, U))).map
-          (moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map α))).hom) :
+          (AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map α))).hom) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     letI : Module Γ(S, V) Γ(G, U) := Module.compHom _ (f.appLE V U hUV).hom
     letI : Module Γ(S, V) Γ(F, U) := Module.compHom _ (f.appLE V U hUV).hom
@@ -681,7 +683,7 @@ theorem universallyInjective_sections_of_moduleSpecΓ
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     haveI : IsScalarTower Γ(S, V) Γ(X, U) Γ(F, U) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    _root_.UniversallyInjective ((schemeAppLinearMap α U).restrictScalars Γ(S, V)) := by
+    UniversallyInjective ((schemeAppLinearMap α U).restrictScalars Γ(S, V)) := by
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   let eG := (pullbackFromSpecSectionsIso G U hU).toLinearEquiv
   let eF := (pullbackFromSpecSectionsIso F U hU).toLinearEquiv
@@ -691,23 +693,23 @@ theorem universallyInjective_sections_of_moduleSpecΓ
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : IsScalarTower Γ(S, V) Γ(X, U) Γ(F, U) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  let : Module Γ(S, V) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj G)) :=
+  let : Module Γ(S, V) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj G)) :=
     Module.compHom _ (algebraMap Γ(S, V) Γ(X, U))
-  let : Module Γ(S, V) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj F)) :=
+  let : Module Γ(S, V) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj F)) :=
     Module.compHom _ (algebraMap Γ(S, V) Γ(X, U))
-  have : IsScalarTower Γ(S, V) Γ(X, U) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj G)) :=
+  have : IsScalarTower Γ(S, V) Γ(X, U) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj G)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : IsScalarTower Γ(S, V) Γ(X, U) (moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj F)) :=
+  have : IsScalarTower Γ(S, V) Γ(X, U) (AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj F)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   refine universallyInjective_of_linearEquiv (R := Γ(S, V))
     (eG.restrictScalars Γ(S, V)) (eF.restrictScalars Γ(S, V)) ?_ hα
   intro m
-  have hnat := congrArg (fun z : moduleSpecΓFunctor.obj
-      ((Scheme.Modules.pullback hU.fromSpec).obj G) ⟶
+  have hnat := congrArg (fun z : AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj G) ⟶
       ModuleCat.of Γ(X, U) Γ(F, U) ↦ z m) (pullbackFromSpecSectionsIso_naturality α U hU)
   simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply,
     ModuleCat.hom_ofHom] at hnat
@@ -720,9 +722,9 @@ base change of `S`.  The hypothesis here is verbatim the one
 `isFlatOver_restrict_cokernel_of_universallyInjective_sections` takes, so a single chart
 hypothesis feeds both halves of the chain. -/
 theorem shortExact_map_pullback_of_universallyInjective_sections
-    {X S : Scheme.{u}} (f : X ⟶ S) (C : ShortComplex X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (C : ShortComplex X.Modules)
     [C.X₁.IsQuasicoherent] [C.X₂.IsQuasicoherent] (hC : C.ShortExact)
-    (hα : ∀ (V : S.Opens) (_ : IsAffineOpen V) (U : X.Opens) (_ : IsAffineOpen U)
+    (hα : ∀ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U)
       (hUV : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       letI : Module Γ(S, V) Γ(C.X₁, U) := Module.compHom _ (f.appLE V U hUV).hom
@@ -731,39 +733,40 @@ theorem shortExact_map_pullback_of_universallyInjective_sections
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       haveI : IsScalarTower Γ(S, V) Γ(X, U) Γ(C.X₂, U) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-      _root_.UniversallyInjective
+      UniversallyInjective
         ((schemeAppLinearMap C.f U).restrictScalars Γ(S, V)))
-    {T : Scheme.{u}} (g : T ⟶ S) :
-    (C.map (Scheme.Modules.pullback (pullback.fst f g))).ShortExact :=
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
+    (C.map (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g))).ShortExact :=
   shortExact_map_pullback_of_universallyInjective f C hC
     (fun V hV U hU hUV =>
       universallyInjective_moduleSpecΓ_of_sections f C.f hU hUV (hα V hV U hU hUV)) g
 /-! ### Finiteness of the sections over an affine open -/
 
 private theorem finite_sections_of_finite_type_on_spec
-    (R : CommRingCat.{u}) (F : (Spec R).Modules)
+    (R : CommRingCat.{u}) (F : (AlgebraicGeometry.Spec R).Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] :
-    Module.Finite R (moduleSpecΓFunctor.obj F) := by
-  have : (tilde (moduleSpecΓFunctor.obj F)).IsFiniteType :=
+    Module.Finite R (AlgebraicGeometry.moduleSpecΓFunctor.obj F) := by
+  have : (AlgebraicGeometry.tilde (AlgebraicGeometry.moduleSpecΓFunctor.obj F)).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u} (asIso F.fromTildeΓ).symm
-  exact (AlgebraicGeometry.tilde_isFiniteType_iff (moduleSpecΓFunctor.obj F)).mp this
+  exact (AlgebraicGeometry.tilde_isFiniteType_iff (AlgebraicGeometry.moduleSpecΓFunctor.obj F)).mp this
 
 /-- The sections of a quasi-coherent module of finite type over an affine open form a finite
 module over the sections of the structure sheaf there. -/
-theorem finite_sections_of_isAffineOpen {X : Scheme.{u}} (M : X.Modules)
-    [M.IsQuasicoherent] [M.IsFiniteType] (U : X.Opens) (hU : IsAffineOpen U) :
+theorem finite_sections_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    [M.IsQuasicoherent] [M.IsFiniteType] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     Module.Finite Γ(X, U) Γ(M, U) := by
   let hMqc : SheafOfModules.IsQuasicoherent (R := structureSheafRing X.toRingedSpace) M :=
     inferInstanceAs (SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) M)
-  have hq : ((Scheme.Modules.pullback hU.fromSpec).obj M).IsQuasicoherent :=
+  have hq : ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj M).IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       hU.fromSpec.toLRSHom.toShHom M hMqc
-  have hf : ((Scheme.Modules.pullback hU.fromSpec).obj M).IsFiniteType :=
+  have hf : ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj M).IsFiniteType :=
     AlgebraicGeometry.SheafOfModules.pullback_isFiniteType hU.fromSpec.toLRSHom.toShHom M
   have := finite_sections_of_finite_type_on_spec Γ(X, U)
-    ((Scheme.Modules.pullback hU.fromSpec).obj M)
+    ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).obj M)
   exact Module.Finite.equiv (pullbackFromSpecSectionsIso M U hU).toLinearEquiv
 
 end AlgebraicGeometry
 
 end
+end Stacks

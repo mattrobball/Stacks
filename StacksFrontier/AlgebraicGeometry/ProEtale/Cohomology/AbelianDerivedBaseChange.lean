@@ -34,11 +34,13 @@ sheaves of modules (`AlgebraicGeometry.ProEtale.proetaleModuleDerivedDirectImage
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -46,43 +48,43 @@ attribute [local instance] isGrothendieckAbelian_proetale_ab_succ
 
 /-- Direct image of pro-étale abelian sheaves along a morphism of schemes
 (`AlgebraicGeometry.ProEtale.Abelian.proetaleDirectImage`). -/
-abbrev proetaleAbelianDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    Sheaf (Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{u + 1} :=
+abbrev proetaleAbelianDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{u + 1} :=
   Abelian.proetaleDirectImage.{u, 0} g
 
 /-- Inverse image of pro-étale abelian sheaves along a morphism of schemes
 (`AlgebraicGeometry.ProEtale.Abelian.proetaleInverseImage`). -/
-abbrev proetaleAbelianInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1} :=
+abbrev proetaleAbelianInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{u + 1} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1} :=
   Abelian.proetaleInverseImage.{u, 0} g
 
 /-- Inverse image is left adjoint to direct image. -/
-abbrev proetaleAbelianInverseImageAdjunction {Z X : Scheme.{u}} (g : Z ⟶ X) :
+abbrev proetaleAbelianInverseImageAdjunction {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     proetaleAbelianInverseImage g ⊣ proetaleAbelianDirectImage g :=
   Abelian.proetaleInverseImageDirectImageAdj.{u, 0} g
 
 /-- Direct image of pro-étale abelian sheaves is an additive functor. -/
-instance additive_proetaleAbelianDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance additive_proetaleAbelianDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleAbelianDirectImage g).Additive :=
   (proetaleAbelianInverseImageAdjunction g).right_adjoint_additive
 
 /-- Inverse image of pro-étale abelian sheaves is an additive functor. -/
-instance additive_proetaleAbelianInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance additive_proetaleAbelianInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleAbelianInverseImage g).Additive :=
   (proetaleAbelianInverseImageAdjunction g).left_adjoint_additive
 
 /-- Direct image of complexes followed by localization; its right derived functor is `Rf_*`. -/
-abbrev proetaleAbelianPushforwardToDerivedCategory {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    HomotopyCategory (Sheaf (Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ) ⥤
-      DerivedCategory (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
+abbrev proetaleAbelianPushforwardToDerivedCategory {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    HomotopyCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ) ⥤
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
   (proetaleAbelianDirectImage g).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- `proetaleAbelianPushforwardToDerivedCategory g` has a pointwise right derived functor with
 respect to quasi-isomorphisms. -/
 instance hasPointwiseRightDerivedFunctor_proetaleAbelianPushforwardToDerivedCategory
-    {Z X : Scheme.{u}} (g : Z ⟶ X) :
+    {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleAbelianPushforwardToDerivedCategory g).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
   Stacks.DerivedFunctor.hasPointwiseRightDerivedFunctor_of_exists_isKInjective _
@@ -90,36 +92,36 @@ instance hasPointwiseRightDerivedFunctor_proetaleAbelianPushforwardToDerivedCate
 
 /-- **The derived direct image `Rf_*`** of pro-étale abelian sheaves on unbounded derived
 categories. -/
-abbrev proetaleAbelianDerivedDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    DerivedCategory (Sheaf (Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
+abbrev proetaleAbelianDerivedDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1}) ⥤
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
   (proetaleAbelianPushforwardToDerivedCategory g).totalRightDerived DerivedCategory.Qh
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
 
 /-- The unit of `Rf_*`. -/
-abbrev proetaleAbelianDerivedDirectImageUnit {Z X : Scheme.{u}} (g : Z ⟶ X) :
+abbrev proetaleAbelianDerivedDirectImageUnit {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     proetaleAbelianPushforwardToDerivedCategory g ⟶
       DerivedCategory.Qh ⋙ proetaleAbelianDerivedDirectImage g :=
   (proetaleAbelianPushforwardToDerivedCategory g).totalRightDerivedUnit DerivedCategory.Qh
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
 
 /-- The inverse image on unbounded derived categories. -/
-abbrev proetaleAbelianDerivedInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    DerivedCategory (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory (Sheaf (Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1}) :=
+abbrev proetaleAbelianDerivedInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) ⥤
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) AddCommGrpCat.{u + 1}) :=
   (proetaleAbelianInverseImage g).mapDerivedCategory
 
 section BaseChange
 
-variable {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
   (w : f' ≫ g = g' ≫ f)
 
 /-- The comparison `g'_* ⋙ f_* ≅ f'_* ⋙ g_*` of the two composite direct images. -/
 def proetaleAbelianDirectImageSquare :
     proetaleAbelianDirectImage g' ⋙ proetaleAbelianDirectImage f ≅
       proetaleAbelianDirectImage f' ⋙ proetaleAbelianDirectImage g :=
-  Functor.sheafPushforwardSquare (Scheme.ProEt.topology X') (Scheme.ProEt.topology X)
-    (Scheme.ProEt.topology Y') (Scheme.ProEt.topology Y)
+  CategoryTheory.Functor.sheafPushforwardSquare (AlgebraicGeometry.Scheme.ProEt.topology X') (AlgebraicGeometry.Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology Y') (AlgebraicGeometry.Scheme.ProEt.topology Y)
     (Scheme.proetaleBaseChangeCompIso g' f ≪≫
       eqToIso (congrArg Scheme.proetaleBaseChange w.symm) ≪≫
       (Scheme.proetaleBaseChangeCompIso f' g).symm) AddCommGrpCat.{u + 1}
@@ -147,3 +149,4 @@ def proetaleAbelianDerivedBaseChange :
 end BaseChange
 
 end AlgebraicGeometry.ProEtale
+end Stacks

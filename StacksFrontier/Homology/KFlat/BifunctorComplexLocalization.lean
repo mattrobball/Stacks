@@ -61,11 +61,13 @@ file independent of that monoidal specialization.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -90,8 +92,9 @@ This is `CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization` at the K-flat o
 `CochainComplex.KFlatBifunctor.kFlatQ_isLocalization`. -/
 instance kFlatComplexQ_isLocalization :
     (kFlatComplexQ F).IsLocalization (kFlatComplexQuasiIso F) :=
-  ObjectProperty.ι_comp_Q_isLocalization (kFlatObjects F)
+  CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization (kFlatObjects F)
 
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

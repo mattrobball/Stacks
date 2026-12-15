@@ -57,8 +57,8 @@ The derived category of `𝒪_X`-modules is the locally small model
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -78,7 +78,7 @@ variable {Z : Scheme.{u}} (U : Z.Opens) (T : Set Z)
 
 /-- A sheaf of modules whose stalks vanish on an open `U` restricts to zero on `U`. -/
 theorem isZero_restrictFunctor_obj_of_forall_isZero_stalk (M : Z.Modules)
-    (hM : ∀ y : U.toScheme, IsZero ((SheafOfModules.stalkAddCommGroupFunctor Z.ringCatSheaf
+    (hM : ∀ y : U.toScheme, IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor Z.ringCatSheaf
       (U.ι y)).obj M)) :
     IsZero ((Scheme.Modules.restrictFunctor U.ι).obj M) :=
   Stacks.Cohomology.PushforwardRestriction.isZero_sheafOfModules_of_stalk_isZero
@@ -109,7 +109,7 @@ theorem derivedSupported_of_isZero_derivedRestrict (hTU : Tᶜ ⊆ (U : Set Z))
   have _hpz := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
     U.toScheme.ringCatSheaf (⟨x, hTU hx⟩ : U.toScheme)
   IsZero.of_iso
-    (Functor.map_isZero (SheafOfModules.stalkAddCommGroupFunctor U.toScheme.ringCatSheaf
+    (Functor.map_isZero (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor U.toScheme.ringCatSheaf
       (⟨x, hTU hx⟩ : U.toScheme)) h₁)
     ((Scheme.Modules.restrictStalkNatIso U.ι (⟨x, hTU hx⟩ : U.toScheme)).app
       ((DerivedCategory.homologyFunctor Z.Modules n).obj E)).symm

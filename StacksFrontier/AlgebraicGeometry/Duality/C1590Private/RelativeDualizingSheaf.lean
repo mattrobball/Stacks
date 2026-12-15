@@ -52,21 +52,23 @@ pullback of `ω_{X/S}` to a fibre `X_s` is the dualizing sheaf of the proper `κ
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Duality Stacks.Duality.DerivedPushforward
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Duality Stacks.Duality.DerivedPushforward
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section TopDegree
 
 open StacksDraft.DerivedModel
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **The top cohomology of a derived pullback, at the locally small model.** For `K` in
 `D(𝒪_Y)` with no cohomology above degree `d`, `H^d(Lf^*K) ≅ f^*H^d(K)`, for the derived pullback
@@ -74,7 +76,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 def homologyDerivedPullbackTopDegreeIso (K : DerivedCategory Y.Modules) (d : ℤ)
     (hK : K.IsLE d) :
     (DerivedCategory.homologyFunctor X.Modules d).obj ((Stacks.Duality.derivedPullback f).obj K) ≅
-      (Scheme.Modules.pullback f).obj ((DerivedCategory.homologyFunctor Y.Modules d).obj K) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj ((DerivedCategory.homologyFunctor Y.Modules d).obj K) :=
   let eY := Scheme.Modules.derivedModelEquiv Y
   let K' := eY.inverse.obj K
   have hK' : @DerivedCategory.IsLE Y.Modules _ _ (HasDerivedCategory.standard _) K' d :=
@@ -89,10 +91,10 @@ def homologyDerivedPullbackTopDegreeIso (K : DerivedCategory Y.Modules) (d : ℤ
       d).app _ ≪≫
     Stacks.AlgebraicGeometry.TopDegreeBaseChange.derivedPullbackTopDegreeIsoPullback
       f.toLRSHom.toShHom K' d hK' ≪≫
-    (Scheme.Modules.pullback f).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso
       ((modelHomologyFunctorIso (HasDerivedCategory.standard _)
           (Scheme.Modules.hasDerivedCategory Y) d).app K').symm ≪≫
-    (Scheme.Modules.pullback f).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso
       ((DerivedCategory.homologyFunctor Y.Modules d).mapIso (eY.counitIso.app K))
 
 /-- **The derived pullback is right t-exact, at the locally small model.** If `K ∈ D(𝒪_Y)` has no
@@ -121,17 +123,17 @@ end TopDegree
 
 section Definitions
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [IsProper f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsProper f]
 
 /-- **The relative dualizing complex `ω^•_{X/S} = a(𝒪_S)`** of a proper morphism `f : X ⟶ S`
 over a quasi-compact quasi-separated base (Stacks 0B6S, 0E6N): the value at `𝒪_S` of the right
 adjoint `a` of `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_S)` (Stacks 0A9E). -/
 def relativeDualizingComplex :
-    haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+    haveI : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+    haveI : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
     quasiCoherentDerivedCategory X :=
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  haveI : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  haveI : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   (twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
     (derivedStructureSheaf S)
 
@@ -143,7 +145,7 @@ end Definitions
 
 section OverField
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **Over a field the relative dualizing complex is the dualizing complex of Stacks 0BS2.** -/
 theorem relativeDualizingComplex_eq_dualizingComplexOverField :
@@ -160,13 +162,13 @@ end OverField
 section BaseChange
 
 /-- The base change of a proper morphism along a cartesian square is proper. -/
-theorem isProper_of_isPullback {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S}
-    {g : S' ⟶ S} (sq : IsPullback g' f' f g) [IsProper f] : IsProper f' :=
+theorem isProper_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S}
+    {g : S' ⟶ S} (sq : IsPullback g' f' f g) [AlgebraicGeometry.IsProper f] : AlgebraicGeometry.IsProper f' :=
   MorphismProperty.of_isPullback sq inferInstance
 
-variable {X' X S' S : Scheme.{u}} [CompactSpace S'] [QuasiSeparatedSpace S'] [CompactSpace S]
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S'] [QuasiSeparatedSpace S'] [CompactSpace S]
   [QuasiSeparatedSpace S] {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-  (sq : IsPullback g' f' f g) [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+  (sq : IsPullback g' f' f g) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **The relative dualizing complex commutes with base change** (Stacks 0E6N, 0E6C): for a
 cartesian square of quasi-compact quasi-separated bases, `L(g')^*ω^•_{X/S} ≅ ω^•_{X'/S'}`. -/
@@ -183,7 +185,7 @@ cohomology above degree `-1`, then for a cartesian square of quasi-compact quasi
 def relativeDualizingSheafBaseChangeIsoOfIsLE
     (hK : (relativeDualizingComplex f).obj.IsLE (-1)) :
     haveI := isProper_of_isPullback sq
-    (Scheme.Modules.pullback g').obj (relativeDualizingSheaf f) ≅ relativeDualizingSheaf f' :=
+    (AlgebraicGeometry.Scheme.Modules.pullback g').obj (relativeDualizingSheaf f) ≅ relativeDualizingSheaf f' :=
   haveI := isProper_of_isPullback sq
   (homologyDerivedPullbackTopDegreeIso g' (relativeDualizingComplex f).obj (-1) hK).symm ≪≫
     (DerivedCategory.homologyFunctor X'.Modules (-1)).mapIso
@@ -193,13 +195,13 @@ end BaseChange
 
 section Fibre
 
-variable {X S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) [IsProper f]
-  [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- The fibre `X_s ⟶ Spec κ(s)` of a proper morphism is proper, with the residue field read as
 `CommRingCat.of κ(s)`. -/
 instance isProper_fiberToSpecResidueField_commRingCatOf (s : S) :
-    IsProper (X := f.fiber s) (Y := Spec (CommRingCat.of (S.residueField s)))
+    AlgebraicGeometry.IsProper (X := f.fiber s) (Y := AlgebraicGeometry.Spec (CommRingCat.of (S.residueField s)))
       (f.fiberToSpecResidueField s) :=
   isProper_of_isPullback (IsPullback.of_hasPullback f (S.fromSpecResidueField s))
 
@@ -208,7 +210,7 @@ instance isProper_fiberToSpecResidueField_commRingCatOf (s : S) :
 the dualizing sheaf `ω_{X_s}` of the proper `κ(s)`-scheme `X_s` (Stacks 0BS2). -/
 def relativeDualizingSheafFibreIsoOfIsLE
     (hK : (relativeDualizingComplex f).obj.IsLE (-1)) (s : S) :
-    (Scheme.Modules.pullback (f.fiberι s)).obj (relativeDualizingSheaf f) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj (relativeDualizingSheaf f) ≅
       dualizingSheafOverField (k := S.residueField s) (f.fiberToSpecResidueField s) :=
   relativeDualizingSheafBaseChangeIsoOfIsLE (IsPullback.of_hasPullback f (S.fromSpecResidueField s))
     hK
@@ -218,3 +220,4 @@ end Fibre
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

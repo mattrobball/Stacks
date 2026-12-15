@@ -63,13 +63,15 @@ Yoneda embedding of a morphism of the site, the embedding being full.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A surjective morphism of affine schemes is surjective on prime spectra of global
 functions.** For affine `Y` and `Z` the units `Y ⟶ Spec Γ(Y, ⊤)` and `Z ⟶ Spec Γ(Z, ⊤)` of the
@@ -77,27 +79,27 @@ functions.** For affine `Y` and `Z` the units `Y ⟶ Spec Γ(Y, ⊤)` and `Z ⟶
 `Spec` of the ring map `f.appTop` on global functions. Surjectivity of `f` therefore transports
 to surjectivity of `Spec Γ(Y, ⊤) ⟶ Spec Γ(Z, ⊤)`, that is to surjectivity of the comap of
 `f.appTop` on prime spectra. -/
-theorem surjective_primeSpectrum_comap_appTop_of_surjective {Y Z : Scheme.{u}}
-    [IsAffine Y] [IsAffine Z] (f : Y ⟶ Z) (hf : Function.Surjective f.base) :
+theorem surjective_primeSpectrum_comap_appTop_of_surjective {Y Z : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z] (f : Y ⟶ Z) (hf : Function.Surjective f.base) :
     Function.Surjective (PrimeSpectrum.comap f.appTop.hom) := by
-  have : Surjective f := ⟨hf⟩
-  have : Surjective (Y.toSpecΓ ≫ Spec.map f.appTop) := by
-    rw [← Scheme.toSpecΓ_naturality]
+  have : AlgebraicGeometry.Surjective f := ⟨hf⟩
+  have : AlgebraicGeometry.Surjective (Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map f.appTop) := by
+    rw [← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     infer_instance
-  have : Surjective (Spec.map f.appTop) := Surjective.of_comp Y.toSpecΓ (Spec.map f.appTop)
-  exact (Spec.map f.appTop).surjective
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map f.appTop) := AlgebraicGeometry.Surjective.of_comp Y.toSpecΓ (AlgebraicGeometry.Spec.map f.appTop)
+  exact (AlgebraicGeometry.Spec.map f.appTop).surjective
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A surjective morphism of affine objects of the big fppf site is surjective on the prime
 spectra of the rings of global functions.** Surjectivity of the represented morphism of algebraic
 spaces, Tag 03ME, is surjectivity of the underlying morphism of schemes, and for affine
 underlying schemes that is surjectivity on prime spectra of global functions. -/
 theorem surjective_primeSpectrum_comap_appTop_of_isSurjective {U V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (φ : U ⟶ V) (hφ : IsSurjective B S hS (yoneda.map φ)) :
     Function.Surjective (PrimeSpectrum.comap ((BigFppfOver.toScheme B S hS).map φ).appTop.hom) :=
   surjective_primeSpectrum_comap_appTop_of_surjective _
@@ -110,8 +112,8 @@ surjectivity being stable under composition, and the composite is the image unde
 embedding of a morphism of the site because that embedding is full. -/
 theorem surjective_primeSpectrum_comap_appTop_of_isSurjective_of_iso {U : BigFppfOver B S hS}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (k : yoneda.obj U ⟶ F) (e : F ≅ yoneda.obj V) (hk : IsSurjective B S hS k) :
     Function.Surjective (PrimeSpectrum.comap
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (k ≫ e.hom))).appTop.hom) := by
@@ -124,3 +126,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

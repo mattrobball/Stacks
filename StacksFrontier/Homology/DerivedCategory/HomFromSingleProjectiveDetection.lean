@@ -22,12 +22,14 @@ needed: a morphism `P ⟶ Hʲ(D)` lifts to the cocycles of `D` because `P` is pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Category Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Category Pretriangulated
 open HomologicalComplex
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   (P : C) [Projective P]
@@ -35,15 +37,15 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 /-- **The shifts of a projective generator detect the zero object of `D(𝒜)`.** -/
 theorem isZero_of_forall_hom_singleFunctor_projective_eq_zero
     (hP : ∀ F : C, ¬ IsZero F → ∃ ψ : P ⟶ F, ψ ≠ 0) (K : DerivedCategory C)
-    (h : ∀ (j : ℤ) (φ : (singleFunctor C j).obj P ⟶ K), φ = 0) : IsZero K := by
+    (h : ∀ (j : ℤ) (φ : (_root_.DerivedCategory.singleFunctor C j).obj P ⟶ K), φ = 0) : IsZero K := by
   rw [isZero_iff_forall_isZero_homology]
   intro j
   by_contra hj
   obtain ⟨ψ, hψ⟩ := hP _ hj
-  let D := Q.objPreimage K
-  let e : Q.obj D ≅ K := Q.objObjPreimageIso K
-  let α : (homologyFunctor C j).obj K ≅ D.homology j :=
-    (homologyFunctor C j).mapIso e.symm ≪≫ (homologyFunctorFactors C j).app D
+  let D := _root_.DerivedCategory.Q.objPreimage K
+  let e : _root_.DerivedCategory.Q.obj D ≅ K := _root_.DerivedCategory.Q.objObjPreimageIso K
+  let α : (_root_.DerivedCategory.homologyFunctor C j).obj K ≅ D.homology j :=
+    (_root_.DerivedCategory.homologyFunctor C j).mapIso e.symm ≪≫ (_root_.DerivedCategory.homologyFunctorFactors C j).app D
   let v : P ⟶ D.cycles j := Projective.factorThru (ψ ≫ α.hom) (D.homologyπ j)
   have hv : v ≫ D.homologyπ j ≠ 0 := by
     rw [Projective.factorThru_comp]
@@ -55,17 +57,17 @@ theorem isZero_of_forall_hom_singleFunctor_projective_eq_zero
 bijection on morphisms out of every `P[-j]`, then `f` is an isomorphism. -/
 theorem isIso_of_bijective_comp_singleFunctor_projective
     (hP : ∀ F : C, ¬ IsZero F → ∃ ψ : P ⟶ F, ψ ≠ 0) {X Y : DerivedCategory C} (f : X ⟶ Y)
-    (h : ∀ j : ℤ, Function.Bijective (fun a : (singleFunctor C j).obj P ⟶ X => a ≫ f)) :
+    (h : ∀ j : ℤ, Function.Bijective (fun a : (_root_.DerivedCategory.singleFunctor C j).obj P ⟶ X => a ≫ f)) :
     IsIso f := by
   obtain ⟨Z, g, k, hT⟩ := distinguished_cocone_triangle f
   let T := Triangle.mk f g k
   apply (Triangle.isZero₃_iff_isIso₁ T hT).mp
   -- morphisms `P[-j] ⟶ X⟦1⟧` killed by `f⟦1⟧` vanish
-  have hi (j : ℤ) (a : (singleFunctor C j).obj P ⟶ X⟦(1 : ℤ)⟧)
+  have hi (j : ℤ) (a : (_root_.DerivedCategory.singleFunctor C j).obj P ⟶ X⟦(1 : ℤ)⟧)
       (ha : a ≫ f⟦(1 : ℤ)⟧' = 0) : a = 0 := by
-    let e := ((singleFunctors C).shiftIso (-1) (j + 1) j (by omega)).app P
+    let e := ((_root_.DerivedCategory.singleFunctors C).shiftIso (-1) (j + 1) j (by omega)).app P
     let ι := shiftFunctorCompIsoId (DerivedCategory C) (1 : ℤ) (-1) (by omega)
-    let a' : (singleFunctor C (j + 1)).obj P ⟶ X := e.inv ≫ a⟦(-1 : ℤ)⟧' ≫ ι.hom.app X
+    let a' : (_root_.DerivedCategory.singleFunctor C (j + 1)).obj P ⟶ X := e.inv ≫ a⟦(-1 : ℤ)⟧' ≫ ι.hom.app X
     have ha' : a' = 0 := by
       apply (h (j + 1)).injective
       change a' ≫ f = 0 ≫ f
@@ -89,3 +91,4 @@ theorem isIso_of_bijective_comp_singleFunctor_projective
   exact (c ≫= comp_distTriang_mor_zero₁₂ T hT).trans comp_zero
 
 end DerivedCategory
+end Stacks

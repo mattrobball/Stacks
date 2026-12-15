@@ -123,7 +123,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 
@@ -134,46 +134,46 @@ variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
 /-- **The image of a pair of isomorphisms under a bifunctor**: for `F : C₁ ⥤ C₂ ⥤ D` and
 isomorphisms `e₁ : X ≅ X'` and `e₂ : Y ≅ Y'` an isomorphism `F(X, Y) ≅ F(X', Y')`, obtained by
 changing the two arguments in turn. -/
-def bifunctorMapIso (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y Y' : C₂} (e₁ : X ≅ X') (e₂ : Y ≅ Y') :
+def _root_.Stacks.CategoryTheory.Functor.bifunctorMapIso (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y Y' : C₂} (e₁ : X ≅ X') (e₂ : Y ≅ Y') :
     (F.obj X).obj Y ≅ (F.obj X').obj Y' :=
   (F.mapIso e₁).app Y ≪≫ (F.obj X').mapIso e₂
 
 /-- The morphism underlying `bifunctorMapIso e₁ e₂` is `(F.map e₁.hom).app Y` followed by
 `(F.obj X').map e₂.hom`. -/
 @[simp]
-theorem bifunctorMapIso_hom (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y Y' : C₂} (e₁ : X ≅ X')
+theorem _root_.Stacks.CategoryTheory.Functor.bifunctorMapIso_hom (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y Y' : C₂} (e₁ : X ≅ X')
     (e₂ : Y ≅ Y') :
-    (F.bifunctorMapIso e₁ e₂).hom = (F.map e₁.hom).app Y ≫ (F.obj X').map e₂.hom :=
+    ((Stacks.CategoryTheory.Functor.bifunctorMapIso F e₁ e₂)).hom = (F.map e₁.hom).app Y ≫ (F.obj X').map e₂.hom :=
   rfl
 
 /-- Pushing a morphism of the first argument past the comparison of a pair of isomorphisms. -/
-theorem bifunctorMapIso_hom_comp_map_app (F : C₁ ⥤ C₂ ⥤ D) {X X' X'' : C₁} {Y Y' : C₂}
+theorem _root_.Stacks.CategoryTheory.Functor.bifunctorMapIso_hom_comp_map_app (F : C₁ ⥤ C₂ ⥤ D) {X X' X'' : C₁} {Y Y' : C₂}
     (e₁ : X ≅ X') (e₂ : Y ≅ Y') (f : X' ⟶ X'') :
-    (F.bifunctorMapIso e₁ e₂).hom ≫ (F.map f).app Y' =
+    ((Stacks.CategoryTheory.Functor.bifunctorMapIso F e₁ e₂)).hom ≫ (F.map f).app Y' =
       (F.map (e₁.hom ≫ f)).app Y ≫ (F.obj X'').map e₂.hom := by
-  rw [bifunctorMapIso_hom, Category.assoc, NatTrans.naturality, ← Category.assoc,
+  rw [Stacks.CategoryTheory.Functor.bifunctorMapIso_hom, Category.assoc, NatTrans.naturality, ← Category.assoc,
     ← NatTrans.comp_app, ← F.map_comp]
 
 /-- Pushing a morphism of the second argument past the comparison of a pair of isomorphisms. -/
-theorem bifunctorMapIso_hom_comp_obj_map (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y Y' Y'' : C₂}
+theorem _root_.Stacks.CategoryTheory.Functor.bifunctorMapIso_hom_comp_obj_map (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y Y' Y'' : C₂}
     (e₁ : X ≅ X') (e₂ : Y ≅ Y') (g : Y' ⟶ Y'') :
-    (F.bifunctorMapIso e₁ e₂).hom ≫ (F.obj X').map g =
+    ((Stacks.CategoryTheory.Functor.bifunctorMapIso F e₁ e₂)).hom ≫ (F.obj X').map g =
       (F.map e₁.hom).app Y ≫ (F.obj X').map (e₂.hom ≫ g) := by
-  rw [bifunctorMapIso_hom, Category.assoc, ← Functor.map_comp]
+  rw [Stacks.CategoryTheory.Functor.bifunctorMapIso_hom, Category.assoc, ← Functor.map_comp]
 
 /-- Pulling a morphism of the first argument past the comparison of a pair of isomorphisms. -/
-theorem map_app_comp_bifunctorMapIso_hom (F : C₁ ⥤ C₂ ⥤ D) {X₀ X X' : C₁} {Y Y' : C₂}
+theorem _root_.Stacks.CategoryTheory.Functor.map_app_comp_bifunctorMapIso_hom (F : C₁ ⥤ C₂ ⥤ D) {X₀ X X' : C₁} {Y Y' : C₂}
     (e₁ : X ≅ X') (e₂ : Y ≅ Y') (f : X₀ ⟶ X) :
-    (F.map f).app Y ≫ (F.bifunctorMapIso e₁ e₂).hom =
+    (F.map f).app Y ≫ ((Stacks.CategoryTheory.Functor.bifunctorMapIso F e₁ e₂)).hom =
       (F.map (f ≫ e₁.hom)).app Y ≫ (F.obj X').map e₂.hom := by
-  rw [bifunctorMapIso_hom, ← Category.assoc, ← NatTrans.comp_app, ← F.map_comp]
+  rw [Stacks.CategoryTheory.Functor.bifunctorMapIso_hom, ← Category.assoc, ← NatTrans.comp_app, ← F.map_comp]
 
 /-- Pulling a morphism of the second argument past the comparison of a pair of isomorphisms. -/
-theorem obj_map_comp_bifunctorMapIso_hom (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y₀ Y Y' : C₂}
+theorem _root_.Stacks.CategoryTheory.Functor.obj_map_comp_bifunctorMapIso_hom (F : C₁ ⥤ C₂ ⥤ D) {X X' : C₁} {Y₀ Y Y' : C₂}
     (e₁ : X ≅ X') (e₂ : Y ≅ Y') (g : Y₀ ⟶ Y) :
-    (F.obj X).map g ≫ (F.bifunctorMapIso e₁ e₂).hom =
+    (F.obj X).map g ≫ ((Stacks.CategoryTheory.Functor.bifunctorMapIso F e₁ e₂)).hom =
       (F.map e₁.hom).app Y₀ ≫ (F.obj X').map (g ≫ e₂.hom) := by
-  rw [bifunctorMapIso_hom, ← Category.assoc, NatTrans.naturality, Category.assoc,
+  rw [Stacks.CategoryTheory.Functor.bifunctorMapIso_hom, ← Category.assoc, NatTrans.naturality, Category.assoc,
     ← Functor.map_comp]
 
 end CategoryTheory.Functor
@@ -185,7 +185,7 @@ namespace HomologicalComplex
 `Tot(F(K, L))^n` it is `F(d_K, 1) + (-1)^p F(1, d_L)`. The three successor degrees are given as
 hypotheses rather than as `+ 1`, so that the lemma can be used at degrees presented in another
 form, such as the images of natural numbers. -/
-theorem ι_mapBifunctor_d_up_ℤ {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
+theorem _root_.Stacks.HomologicalComplex.ι_mapBifunctor_d_up_ℤ {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
     [Limits.HasZeroMorphisms C₁] [Limits.HasZeroMorphisms C₂] [Preadditive D]
     (K : CochainComplex C₁ ℤ) (L : CochainComplex C₂ ℤ) (F : C₁ ⥤ C₂ ⥤ D)
     [F.PreservesZeroMorphisms] [∀ X₁, (F.obj X₁).PreservesZeroMorphisms]
@@ -198,13 +198,13 @@ theorem ι_mapBifunctor_d_up_ℤ {C₁ C₂ D : Type*} [Category* C₁] [Categor
         p.negOnePow • ((F.obj (K.X p)).map (L.d q q') ≫
           ιMapBifunctor K L F (ComplexShape.up ℤ) p q' n' (by dsimp; lia)) := by
   subst hp hq hn
-  refine (HomologicalComplex₂.ιTotal_d_up_ℤ _ p q n h).trans ?_
+  refine (Stacks.HomologicalComplex₂.ιTotal_d_up_ℤ _ p q n h).trans ?_
   rw [Functor.mapBifunctorHomologicalComplex_obj_obj_d_f,
     Functor.mapBifunctorHomologicalComplex_obj_obj_X_d]
 
 /-- **[Stacks, Tag 012Z], the same statement for two `ℕ`-indexed cochain complexes**: on the
 summand `F(K^p, L^q)` of `Tot(F(K, L))^n` the differential is `F(d_K, 1) + (-1)^p F(1, d_L)`. -/
-theorem ι_mapBifunctor_d_up_ℕ {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
+theorem _root_.Stacks.HomologicalComplex.ι_mapBifunctor_d_up_ℕ {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
     [Limits.HasZeroMorphisms C₁] [Limits.HasZeroMorphisms C₂] [Preadditive D]
     (K : CochainComplex C₁ ℕ) (L : CochainComplex C₂ ℕ) (F : C₁ ⥤ C₂ ⥤ D)
     [F.PreservesZeroMorphisms] [∀ X₁, (F.obj X₁).PreservesZeroMorphisms]
@@ -217,7 +217,7 @@ theorem ι_mapBifunctor_d_up_ℕ {C₁ C₂ D : Type*} [Category* C₁] [Categor
         ((-1 : ℤˣ) ^ p) • ((F.obj (K.X p)).map (L.d q q') ≫
           ιMapBifunctor K L F (ComplexShape.up ℕ) p q' n' (by dsimp; omega)) := by
   subst hp hq hn
-  refine (HomologicalComplex₂.ιTotal_d_up_ℕ _ p q n h).trans ?_
+  refine (Stacks.HomologicalComplex₂.ιTotal_d_up_ℕ _ p q n h).trans ?_
   rw [Functor.mapBifunctorHomologicalComplex_obj_obj_d_f,
     Functor.mapBifunctorHomologicalComplex_obj_obj_X_d]
 
@@ -225,7 +225,7 @@ end HomologicalComplex
 
 namespace AlgebraicGeometry
 
-attribute [local instance] hasColimits_sheafOfModules_toRingCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace FiniteOrderDifferentialOperatorCategory
@@ -234,19 +234,19 @@ variable {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
 
 /-- **The box product of a zero object with anything is a zero object**, the box product being
 additive in its first argument. -/
-theorem isZero_boxProductCurried_left {F : FiniteOrderDifferentialOperatorCategory a}
-    (G : FiniteOrderDifferentialOperatorCategory b) (h : IsZero F) :
-    IsZero (((boxProductCurried a b).obj F).obj G) := by
-  rw [IsZero.iff_id_eq_zero, ← NatTrans.id_app, ← (boxProductCurried a b).map_id,
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.isZero_boxProductCurried_left {F : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a}
+    (G : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (h : IsZero F) :
+    IsZero (((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj F).obj G) := by
+  rw [IsZero.iff_id_eq_zero, ← NatTrans.id_app, ← (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).map_id,
     (IsZero.iff_id_eq_zero F).1 h, Functor.map_zero]
   rfl
 
 /-- **The box product of anything with a zero object is a zero object**, the box product being
 additive in its second argument. -/
-theorem isZero_boxProductCurried_right (F : FiniteOrderDifferentialOperatorCategory a)
-    {G : FiniteOrderDifferentialOperatorCategory b} (h : IsZero G) :
-    IsZero (((boxProductCurried a b).obj F).obj G) :=
-  Functor.map_isZero ((boxProductCurried a b).obj F) h
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.isZero_boxProductCurried_right (F : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+    {G : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b} (h : IsZero G) :
+    IsZero (((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj F).obj G) :=
+  Functor.map_isZero ((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj F) h
 
 end FiniteOrderDifferentialOperatorCategory
 
@@ -256,8 +256,8 @@ open FiniteOrderDifferentialOperatorCategory
 
 /-- The sign conventions of [Stacks, Tag 012Z] in the two indexings agree: `(-1)^n` read in `ℤ`
 is `(-1)^n` read in `ℕ`. -/
-theorem negOnePow_natCast (n : ℕ) : (n : ℤ).negOnePow = (-1 : ℤˣ) ^ n := by
-  rw [← ComplexShape.ε_up_ℤ, ComplexShape.ε_up_ℤ_natCast, ComplexShape.ε_up_ℕ]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.negOnePow_natCast (n : ℕ) : (n : ℤ).negOnePow = (-1 : ℤˣ) ^ n := by
+  rw [← ComplexShape.ε_up_ℤ, Stacks.ComplexShape.ε_up_ℤ_natCast, Stacks.ComplexShape.ε_up_ℕ]
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
@@ -268,68 +268,68 @@ differential operators on `X/S`**: the `ℕ`-indexed complex
 `AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex`, extended by zero. This is the indexing the
 box product of [Stacks, Tag 0G4A] and the derived category use, and the same passage that
 `Stacks.DeRhamDirectImage.deRhamCochainComplex` makes for the complex of `a^{-1}𝒪_S`-modules. -/
-abbrev deRhamDiffOpCochainComplex :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ :=
-  (deRhamDiffOpComplex a).extend ComplexShape.embeddingUpNat
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex :
+    CochainComplex (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).extend ComplexShape.embeddingUpNat
 
 /-- The extended de Rham complex is concentrated in nonnegative degrees. -/
-instance isStrictlyGE_deRhamDiffOpCochainComplex :
-    (deRhamDiffOpCochainComplex a).IsStrictlyGE 0 where
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isStrictlyGE_deRhamDiffOpCochainComplex :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).IsStrictlyGE 0 where
   isZero i hi := HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat i
     (fun n => by simpa using hi n)
 
 /-- In a nonnegative degree the extended de Rham complex is `Ω^n_{X/S}`. -/
-def deRhamDiffOpCochainComplexXIso (n : ℕ) :
-    (deRhamDiffOpCochainComplex a).X (n : ℤ) ≅ (deRhamDiffOpComplex a).X n :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X (n : ℤ) ≅ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).X n :=
   HomologicalComplex.extendXIso _ ComplexShape.embeddingUpNat (embeddingUpNat_f n)
 
 /-- In a negative degree the extended de Rham complex is zero. -/
-theorem isZero_deRhamDiffOpCochainComplex_X (i : ℤ) (hi : i < 0) :
-    IsZero ((deRhamDiffOpCochainComplex a).X i) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamDiffOpCochainComplex_X (i : ℤ) (hi : i < 0) :
+    IsZero ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X i) :=
   HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat i
     (fun n => by rw [embeddingUpNat_f]; lia)
 
 /-- **The total complex of the box product of the two extended de Rham complexes exists**: both
 are concentrated in nonnegative degrees, so in each total degree only finitely many summands
 contribute. -/
-instance hasMapBifunctor_deRhamDiffOpCochainComplex :
-    HomologicalComplex.HasMapBifunctor (deRhamDiffOpCochainComplex a)
-      (deRhamDiffOpCochainComplex b) (boxProductCurried a b) (ComplexShape.up ℤ) :=
-  hasMapBifunctor_up_ℤ _ _ 0 0
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hasMapBifunctor_deRhamDiffOpCochainComplex :
+    HomologicalComplex.HasMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℤ) :=
+  Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.hasMapBifunctor_up_ℤ _ _ 0 0
 
 /-- **`Tot(Ω^•_{X/S} ⊠ Ω^•_{Y/S})` formed from the two `ℤ`-indexed extensions**, the target of
 the Künneth map of [Stacks, Tag 0FLR] at the two de Rham complexes. -/
-abbrev deRhamBoxTotalCochain :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a)) ℤ :=
-  HomologicalComplex.mapBifunctor (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b)
-    (boxProductCurried a b) (ComplexShape.up ℤ)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain :
+    CochainComplex (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a)) ℤ :=
+  HomologicalComplex.mapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)
+    (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℤ)
 
 /-- `Tot(Ω^•_{X/S} ⊠ Ω^•_{Y/S})`, the `ℕ`-indexed total complex of [Stacks, Tag 0FMA]: the
 complex `AlgebraicGeometry.Scheme.Hom.deRhamBoxTotal`, named again as a reducible abbreviation in
 the `HomologicalComplex.mapBifunctor` spelling, which is the spelling the lemmas on the summands
 of a total complex are stated in. -/
-abbrev deRhamBoxTotalNat :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a)) ℕ :=
-  HomologicalComplex.mapBifunctor (deRhamDiffOpComplex a) (deRhamDiffOpComplex b)
-    (boxProductCurried a b) (ComplexShape.up ℕ)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat :
+    CochainComplex (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a)) ℕ :=
+  HomologicalComplex.mapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b)
+    (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℕ)
 
 /-- A summand of the `ℤ`-indexed total complex with a negative index is zero, one of its two
 factors being zero. -/
-theorem isZero_deRhamBoxSummand (i j : ℤ) (hij : i < 0 ∨ j < 0) :
-    IsZero (((boxProductCurried a b).obj ((deRhamDiffOpCochainComplex a).X i)).obj
-      ((deRhamDiffOpCochainComplex b).X j)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamBoxSummand (i j : ℤ) (hij : i < 0 ∨ j < 0) :
+    IsZero (((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X i)).obj
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b).X j)) := by
   obtain hi | hj := hij
-  · exact isZero_boxProductCurried_left _ (isZero_deRhamDiffOpCochainComplex_X a i hi)
-  · exact isZero_boxProductCurried_right _ (isZero_deRhamDiffOpCochainComplex_X b j hj)
+  · exact Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.isZero_boxProductCurried_left _ (Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamDiffOpCochainComplex_X a i hi)
+  · exact Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.isZero_boxProductCurried_right _ (Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamDiffOpCochainComplex_X b j hj)
 
 /-- **In a negative degree the `ℤ`-indexed total complex is zero**: every pair of integers
 summing to a negative integer has a negative entry, so every summand is zero. -/
-theorem isZero_deRhamBoxTotalCochain_X (n : ℤ) (hn : n < 0) :
-    IsZero ((deRhamBoxTotalCochain a b).X n) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamBoxTotalCochain_X (n : ℤ) (hn : n < 0) :
+    IsZero ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain a b).X n) := by
   rw [IsZero.iff_id_eq_zero]
   refine HomologicalComplex.mapBifunctor.hom_ext fun i j hij => ?_
   have hij' : i + j = n := hij
-  exact (isZero_deRhamBoxSummand a b i j (by lia)).eq_of_src _ _
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamBoxSummand a b i j (by lia)).eq_of_src _ _
 
 /-! ### The comparison of the two total complexes -/
 
@@ -337,208 +337,208 @@ theorem isZero_deRhamBoxTotalCochain_X (n : ℤ) (hn : n < 0) :
 the box product of the two identifications of the extensions in nonnegative degrees followed by
 the inclusion of the `(i, j)` summand of the `ℕ`-indexed total complex, and zero on a summand
 with a negative index, that summand being zero. -/
-def deRhamBoxTotalComponent (n : ℕ) (i j : ℤ) (hij : i + j = (n : ℤ)) :
-    ((boxProductCurried a b).obj ((deRhamDiffOpCochainComplex a).X i)).obj
-        ((deRhamDiffOpCochainComplex b).X j) ⟶ (deRhamBoxTotalNat a b).X n :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent (n : ℕ) (i j : ℤ) (hij : i + j = (n : ℤ)) :
+    ((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X i)).obj
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b).X j) ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat a b).X n :=
   if h : 0 ≤ i ∧ 0 ≤ j then
-    ((boxProductCurried a b).bifunctorMapIso
+    ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b)
           (HomologicalComplex.extendXIso _ ComplexShape.embeddingUpNat
             ((embeddingUpNat_f i.toNat).trans (Int.toNat_of_nonneg h.1)))
           (HomologicalComplex.extendXIso _ ComplexShape.embeddingUpNat
-            ((embeddingUpNat_f j.toNat).trans (Int.toNat_of_nonneg h.2)))).hom ≫
-      HomologicalComplex.ιMapBifunctor (deRhamDiffOpComplex a) (deRhamDiffOpComplex b)
-        (boxProductCurried a b) (ComplexShape.up ℕ) i.toNat j.toNat n (by dsimp; lia)
+            ((embeddingUpNat_f j.toNat).trans (Int.toNat_of_nonneg h.2))))).hom ≫
+      HomologicalComplex.ιMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b)
+        (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℕ) i.toNat j.toNat n (by dsimp; lia)
   else 0
 
 /-- On a summand whose two indices are natural numbers the component of the comparison is the box
 product of the two identifications of the extensions followed by the inclusion of the summand. -/
-theorem deRhamBoxTotalComponent_natCast (n p q : ℕ) (hij : (p : ℤ) + (q : ℤ) = (n : ℤ)) :
-    deRhamBoxTotalComponent a b n (p : ℤ) (q : ℤ) hij =
-      ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a p)
-          (deRhamDiffOpCochainComplexXIso b q)).hom ≫
-        HomologicalComplex.ιMapBifunctor (deRhamDiffOpComplex a) (deRhamDiffOpComplex b)
-          (boxProductCurried a b) (ComplexShape.up ℕ) p q n (by dsimp; lia) := by
-  rw [deRhamBoxTotalComponent,
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_natCast (n p q : ℕ) (hij : (p : ℤ) + (q : ℤ) = (n : ℤ)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent a b n (p : ℤ) (q : ℤ) hij =
+      ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q))).hom ≫
+        HomologicalComplex.ιMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b)
+          (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℕ) p q n (by dsimp; lia) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent,
     dite_eq_left ⟨Int.natCast_nonneg p, Int.natCast_nonneg q⟩]
   rfl
 
 /-- The component of the comparison on a summand with a negative index is zero. -/
-theorem deRhamBoxTotalComponent_neg (n : ℕ) (i j : ℤ) (hij : i + j = (n : ℤ))
-    (h : ¬ (0 ≤ i ∧ 0 ≤ j)) : deRhamBoxTotalComponent a b n i j hij = 0 :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_neg (n : ℕ) (i j : ℤ) (hij : i + j = (n : ℤ))
+    (h : ¬ (0 ≤ i ∧ 0 ≤ j)) : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent a b n i j hij = 0 :=
   dite_eq_right h
 
 /-- **The comparison of the two total complexes in degree `n`**, as a morphism out of the
 `ℤ`-indexed one: such a morphism is determined by its components on the summands. -/
-def deRhamBoxTotalRestrictionf (n : ℕ) :
-    (deRhamBoxTotalCochain a b).X (n : ℤ) ⟶ (deRhamBoxTotalNat a b).X n :=
-  HomologicalComplex.mapBifunctorDesc (fun i j hij => deRhamBoxTotalComponent a b n i j hij)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionf (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain a b).X (n : ℤ) ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat a b).X n :=
+  HomologicalComplex.mapBifunctorDesc (fun i j hij => Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent a b n i j hij)
 
 /-- The comparison `deRhamBoxTotalRestrictionf` restricted to the summand of indices `(i, j)` is
 `deRhamBoxTotalComponent`. -/
 @[reassoc]
-theorem ι_deRhamBoxTotalRestrictionf (n : ℕ) (i j : ℤ) (hij : i + j = (n : ℤ)) :
-    HomologicalComplex.ιMapBifunctor (deRhamDiffOpCochainComplex a)
-        (deRhamDiffOpCochainComplex b) (boxProductCurried a b) (ComplexShape.up ℤ) i j
-        (n : ℤ) hij ≫ deRhamBoxTotalRestrictionf a b n =
-      deRhamBoxTotalComponent a b n i j hij :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf (n : ℕ) (i j : ℤ) (hij : i + j = (n : ℤ)) :
+    HomologicalComplex.ιMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℤ) i j
+        (n : ℤ) hij ≫ Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionf a b n =
+      Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent a b n i j hij :=
   HomologicalComplex.ι_mapBifunctorDesc _ i j hij
 
 /-- The inverse comparison in degree `n`, as a morphism out of the `ℕ`-indexed total complex. -/
-def deRhamBoxTotalRestrictionfInv (n : ℕ) :
-    (deRhamBoxTotalNat a b).X n ⟶ (deRhamBoxTotalCochain a b).X (n : ℤ) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionfInv (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat a b).X n ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain a b).X (n : ℤ) :=
   HomologicalComplex.mapBifunctorDesc (fun p q (hpq : p + q = n) =>
-    ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a p)
-          (deRhamDiffOpCochainComplexXIso b q)).inv ≫
-      HomologicalComplex.ιMapBifunctor (deRhamDiffOpCochainComplex a)
-        (deRhamDiffOpCochainComplex b) (boxProductCurried a b) (ComplexShape.up ℤ)
+    ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q))).inv ≫
+      HomologicalComplex.ιMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℤ)
         (p : ℤ) (q : ℤ) (n : ℤ) (by dsimp; lia))
 
 /-- The inverse comparison `deRhamBoxTotalRestrictionfInv` restricted to the summand of indices
 `(p, q)` is the inverse of the box product of the two identifications of the extensions followed
 by the inclusion of the summand of indices `(p, q)` of the `ℤ`-indexed total complex. -/
 @[reassoc]
-theorem ι_deRhamBoxTotalRestrictionfInv (n p q : ℕ) (hpq : p + q = n) :
-    HomologicalComplex.ιMapBifunctor (deRhamDiffOpComplex a) (deRhamDiffOpComplex b)
-        (boxProductCurried a b) (ComplexShape.up ℕ) p q n hpq ≫
-      deRhamBoxTotalRestrictionfInv a b n =
-      ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a p)
-          (deRhamDiffOpCochainComplexXIso b q)).inv ≫
-        HomologicalComplex.ιMapBifunctor (deRhamDiffOpCochainComplex a)
-          (deRhamDiffOpCochainComplex b) (boxProductCurried a b) (ComplexShape.up ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionfInv (n p q : ℕ) (hpq : p + q = n) :
+    HomologicalComplex.ιMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b)
+        (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℕ) p q n hpq ≫
+      Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionfInv a b n =
+      ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q))).inv ≫
+        HomologicalComplex.ιMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (ComplexShape.up ℤ)
           (p : ℤ) (q : ℤ) (n : ℤ) (by dsimp; lia) :=
   HomologicalComplex.ι_mapBifunctorDesc _ p q hpq
 
 /-- **The comparison in degree `n` is an isomorphism**: on the summands of both sides it is the
 box product of two isomorphisms, and the summands of the `ℤ`-indexed total complex with a
 negative index are zero. -/
-instance isIso_deRhamBoxTotalRestrictionf (n : ℕ) :
-    IsIso (deRhamBoxTotalRestrictionf a b n) := by
-  refine ⟨deRhamBoxTotalRestrictionfInv a b n, ?_, ?_⟩
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_deRhamBoxTotalRestrictionf (n : ℕ) :
+    IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionf a b n) := by
+  refine ⟨Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionfInv a b n, ?_, ?_⟩
   · refine HomologicalComplex.mapBifunctor.hom_ext fun i j hij => ?_
     have hij' : i + j = (n : ℤ) := hij
     by_cases h : 0 ≤ i ∧ 0 ≤ j
     · obtain ⟨p, rfl⟩ : ∃ p : ℕ, (p : ℤ) = i := ⟨i.toNat, Int.toNat_of_nonneg h.1⟩
       obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = j := ⟨j.toNat, Int.toNat_of_nonneg h.2⟩
-      rw [Category.comp_id, ι_deRhamBoxTotalRestrictionf_assoc,
-        deRhamBoxTotalComponent_natCast, Category.assoc,
-        ι_deRhamBoxTotalRestrictionfInv, Iso.hom_inv_id_assoc]
-    · rw [Category.comp_id, ι_deRhamBoxTotalRestrictionf_assoc,
-        deRhamBoxTotalComponent_neg a b n i j hij h, zero_comp]
-      exact ((isZero_deRhamBoxSummand a b i j (by lia)).eq_of_src _ _).symm
+      rw [Category.comp_id, Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf_assoc,
+        Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_natCast, Category.assoc,
+        Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionfInv, Iso.hom_inv_id_assoc]
+    · rw [Category.comp_id, Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf_assoc,
+        Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_neg a b n i j hij h, zero_comp]
+      exact ((Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamBoxSummand a b i j (by lia)).eq_of_src _ _).symm
   · refine HomologicalComplex.mapBifunctor.hom_ext fun p q hpq => ?_
     have hpq' : p + q = n := hpq
-    rw [Category.comp_id, ι_deRhamBoxTotalRestrictionfInv_assoc,
-      ι_deRhamBoxTotalRestrictionf, deRhamBoxTotalComponent_natCast, Iso.inv_hom_id_assoc]
+    rw [Category.comp_id, Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionfInv_assoc,
+      Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf, Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_natCast, Iso.inv_hom_id_assoc]
 
 /-- The identification of the extensions in nonnegative degrees carries the de Rham differential
 of `Ω^•_{X/S}` to the differential of the extension. -/
-theorem deRhamDiffOpCochainComplexXIso_hom_comp_d (p : ℕ) :
-    (deRhamDiffOpCochainComplexXIso a p).hom ≫ (deRhamDiffOpComplex a).d p (p + 1) =
-      (deRhamDiffOpCochainComplex a).d (p : ℤ) ((p + 1 : ℕ) : ℤ) ≫
-        (deRhamDiffOpCochainComplexXIso a (p + 1)).hom := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso_hom_comp_d (p : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p).hom ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).d p (p + 1) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).d (p : ℤ) ((p + 1 : ℕ) : ℤ) ≫
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a (p + 1)).hom := by
   rw [HomologicalComplex.extend_d_eq _ ComplexShape.embeddingUpNat (embeddingUpNat_f p)
-    (embeddingUpNat_f (p + 1)), deRhamDiffOpCochainComplexXIso,
-    deRhamDiffOpCochainComplexXIso, Category.assoc, Category.assoc, Iso.inv_hom_id,
+    (embeddingUpNat_f (p + 1)), Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso,
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso, Category.assoc, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
 
 /-- The comparison is compatible with the de Rham differential of the first factor. -/
-theorem bifunctorMapIso_hom_comp_d_left (p q : ℕ) :
-    ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a p)
-          (deRhamDiffOpCochainComplexXIso b q)).hom ≫
-        ((boxProductCurried a b).map ((deRhamDiffOpComplex a).d p (p + 1))).app
-          ((deRhamDiffOpComplex b).X q) =
-      ((boxProductCurried a b).map ((deRhamDiffOpCochainComplex a).d (p : ℤ)
-            ((p + 1 : ℕ) : ℤ))).app ((deRhamDiffOpCochainComplex b).X (q : ℤ)) ≫
-        ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a (p + 1))
-          (deRhamDiffOpCochainComplexXIso b q)).hom := by
-  rw [Functor.bifunctorMapIso_hom_comp_map_app, Functor.map_app_comp_bifunctorMapIso_hom,
-    deRhamDiffOpCochainComplexXIso_hom_comp_d]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.bifunctorMapIso_hom_comp_d_left (p q : ℕ) :
+    ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q))).hom ≫
+        ((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).map ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).d p (p + 1))).app
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b).X q) =
+      ((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).map ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).d (p : ℤ)
+            ((p + 1 : ℕ) : ℤ))).app ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b).X (q : ℤ)) ≫
+        ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a (p + 1))
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q))).hom := by
+  rw [Stacks.CategoryTheory.Functor.bifunctorMapIso_hom_comp_map_app, Stacks.CategoryTheory.Functor.map_app_comp_bifunctorMapIso_hom,
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso_hom_comp_d]
 
 /-- The comparison is compatible with the de Rham differential of the second factor. -/
-theorem bifunctorMapIso_hom_comp_d_right (p q : ℕ) :
-    ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a p)
-          (deRhamDiffOpCochainComplexXIso b q)).hom ≫
-        ((boxProductCurried a b).obj ((deRhamDiffOpComplex a).X p)).map
-          ((deRhamDiffOpComplex b).d q (q + 1)) =
-      ((boxProductCurried a b).obj ((deRhamDiffOpCochainComplex a).X (p : ℤ))).map
-          ((deRhamDiffOpCochainComplex b).d (q : ℤ) ((q + 1 : ℕ) : ℤ)) ≫
-        ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a p)
-          (deRhamDiffOpCochainComplexXIso b (q + 1))).hom := by
-  rw [Functor.bifunctorMapIso_hom_comp_obj_map, Functor.obj_map_comp_bifunctorMapIso_hom,
-    deRhamDiffOpCochainComplexXIso_hom_comp_d]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.bifunctorMapIso_hom_comp_d_right (p q : ℕ) :
+    ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q))).hom ≫
+        ((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).X p)).map
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b).d q (q + 1)) =
+      ((Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X (p : ℤ))).map
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b).d (q : ℤ) ((q + 1 : ℕ) : ℤ)) ≫
+        ((Stacks.CategoryTheory.Functor.bifunctorMapIso (Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b (q + 1)))).hom := by
+  rw [Stacks.CategoryTheory.Functor.bifunctorMapIso_hom_comp_obj_map, Stacks.CategoryTheory.Functor.obj_map_comp_bifunctorMapIso_hom,
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso_hom_comp_d]
 
 /-- **The comparison of the two total complexes, as a morphism of `ℕ`-indexed complexes** out of
 the restriction of the `ℤ`-indexed one. The compatibility with the differentials is the agreement
 of the two sign conventions of [Stacks, Tag 012Z], `(-1)^i` read in `ℤ` and in `ℕ`. -/
-def deRhamBoxTotalRestrictionHom :
-    (deRhamBoxTotalCochain a b).restriction ComplexShape.embeddingUpNat ⟶
-      deRhamBoxTotalNat a b where
-  f n := deRhamBoxTotalRestrictionf a b n
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionHom :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain a b).restriction ComplexShape.embeddingUpNat ⟶
+      Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat a b where
+  f n := Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionf a b n
   comm' m m' hmm' := by
     obtain rfl : m + 1 = m' := hmm'
-    change deRhamBoxTotalRestrictionf a b m ≫ (deRhamBoxTotalNat a b).d m (m + 1) =
-      (deRhamBoxTotalCochain a b).d (m : ℤ) ((m + 1 : ℕ) : ℤ) ≫
-        deRhamBoxTotalRestrictionf a b (m + 1)
+    change Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionf a b m ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat a b).d m (m + 1) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain a b).d (m : ℤ) ((m + 1 : ℕ) : ℤ) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionf a b (m + 1)
     refine HomologicalComplex.mapBifunctor.hom_ext fun i j hij => ?_
     have hij' : i + j = (m : ℤ) := hij
     by_cases h : 0 ≤ i ∧ 0 ≤ j
     · obtain ⟨p, rfl⟩ : ∃ p : ℕ, (p : ℤ) = i := ⟨i.toNat, Int.toNat_of_nonneg h.1⟩
       obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = j := ⟨j.toNat, Int.toNat_of_nonneg h.2⟩
       have hpq : p + q = m := by lia
-      conv_lhs => rw [← Category.assoc, ι_deRhamBoxTotalRestrictionf,
-        deRhamBoxTotalComponent_natCast, Category.assoc,
-        HomologicalComplex.ι_mapBifunctor_d_up_ℕ _ _ _ p q m (p + 1) (q + 1) (m + 1)
+      conv_lhs => rw [← Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf,
+        Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_natCast, Category.assoc,
+        Stacks.HomologicalComplex.ι_mapBifunctor_d_up_ℕ _ _ _ p q m (p + 1) (q + 1) (m + 1)
           hpq rfl rfl rfl]
-      conv_rhs => rw [← Category.assoc, HomologicalComplex.ι_mapBifunctor_d_up_ℤ _ _ _
+      conv_rhs => rw [← Category.assoc, Stacks.HomologicalComplex.ι_mapBifunctor_d_up_ℤ _ _ _
         (p : ℤ) (q : ℤ) (m : ℤ) ((p + 1 : ℕ) : ℤ) ((q + 1 : ℕ) : ℤ) ((m + 1 : ℕ) : ℤ) hij
         (by push_cast; ring) (by push_cast; ring) (by push_cast; ring)]
       simp only [Preadditive.comp_add, Preadditive.add_comp, Units.smul_def,
-        Preadditive.comp_zsmul, Preadditive.zsmul_comp, negOnePow_natCast, Category.assoc]
+        Preadditive.comp_zsmul, Preadditive.zsmul_comp, Stacks.AlgebraicGeometry.Scheme.Hom.negOnePow_natCast, Category.assoc]
       congr 1
-      · rw [← Category.assoc, bifunctorMapIso_hom_comp_d_left, Category.assoc,
-          ι_deRhamBoxTotalRestrictionf, deRhamBoxTotalComponent_natCast]
+      · rw [← Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.bifunctorMapIso_hom_comp_d_left, Category.assoc,
+          Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf, Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_natCast]
       · congr 1
-        rw [← Category.assoc, bifunctorMapIso_hom_comp_d_right, Category.assoc,
-          ι_deRhamBoxTotalRestrictionf, deRhamBoxTotalComponent_natCast]
-    · rw [← Category.assoc, ι_deRhamBoxTotalRestrictionf,
-        deRhamBoxTotalComponent_neg a b m i j hij h, zero_comp]
-      exact ((isZero_deRhamBoxSummand a b i j (by lia)).eq_of_src _ _).symm
+        rw [← Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.bifunctorMapIso_hom_comp_d_right, Category.assoc,
+          Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf, Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_natCast]
+    · rw [← Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf,
+        Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_neg a b m i j hij h, zero_comp]
+      exact ((Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamBoxSummand a b i j (by lia)).eq_of_src _ _).symm
 
 /-- The comparison lifts to the extension by zero: the only degree where the lifting could fail
 is the lower boundary of the embedding, and there the source is zero. -/
-theorem hasLift_deRhamBoxTotalRestrictionHom :
-    ComplexShape.embeddingUpNat.HasLift (deRhamBoxTotalRestrictionHom a b) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hasLift_deRhamBoxTotalRestrictionHom :
+    ComplexShape.embeddingUpNat.HasLift (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionHom a b) := by
   intro j hj i' hi'
   by_cases h : 0 ≤ i'
   · exact absurd ((embeddingUpNat_f i'.toNat).trans (Int.toNat_of_nonneg h))
       (hj.notMem hi' i'.toNat)
-  · exact (isZero_deRhamBoxTotalCochain_X a b i' (by lia)).eq_of_src _ _
+  · exact (Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamBoxTotalCochain_X a b i' (by lia)).eq_of_src _ _
 
 /-- **The comparison between the `ℤ`-indexed total complex of the box product of the two
 extensions and the extension of the `ℕ`-indexed total complex.** -/
-def deRhamBoxTotalExtendHom :
-    deRhamBoxTotalCochain a b ⟶ (deRhamBoxTotalNat a b).extend ComplexShape.embeddingUpNat :=
-  ComplexShape.embeddingUpNat.liftExtend (deRhamBoxTotalRestrictionHom a b)
-    (hasLift_deRhamBoxTotalRestrictionHom a b)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendHom :
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain a b ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat a b).extend ComplexShape.embeddingUpNat :=
+  ComplexShape.embeddingUpNat.liftExtend (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionHom a b)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.hasLift_deRhamBoxTotalRestrictionHom a b)
 
 /-- **The comparison is an isomorphism in every degree**: in a nonnegative degree it is the
 degreewise comparison of the two total complexes, and in a negative degree both sides are
 zero. -/
-instance isIso_deRhamBoxTotalExtendHom_f (n : ℤ) :
-    IsIso ((deRhamBoxTotalExtendHom a b).f n) := by
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_deRhamBoxTotalExtendHom_f (n : ℤ) :
+    IsIso ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendHom a b).f n) := by
   by_cases h : 0 ≤ n
   · obtain ⟨m, rfl⟩ : ∃ m : ℕ, (m : ℤ) = n := ⟨n.toNat, Int.toNat_of_nonneg h⟩
-    rw [deRhamBoxTotalExtendHom, ComplexShape.Embedding.isIso_liftExtend_f_iff _ _ _
+    rw [Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendHom, ComplexShape.Embedding.isIso_liftExtend_f_iff _ _ _
       (embeddingUpNat_f m)]
-    exact isIso_deRhamBoxTotalRestrictionf a b m
-  · have h₁ := isZero_deRhamBoxTotalCochain_X a b n (by lia)
-    have h₂ := HomologicalComplex.isZero_extend_X (deRhamBoxTotalNat a b)
+    exact Stacks.AlgebraicGeometry.Scheme.Hom.isIso_deRhamBoxTotalRestrictionf a b m
+  · have h₁ := Stacks.AlgebraicGeometry.Scheme.Hom.isZero_deRhamBoxTotalCochain_X a b n (by lia)
+    have h₂ := HomologicalComplex.isZero_extend_X (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalNat a b)
       ComplexShape.embeddingUpNat n (fun k => by rw [embeddingUpNat_f]; lia)
     exact ⟨0, h₁.eq_of_src _ _, h₂.eq_of_tgt _ _⟩
 
 /-- **The comparison of the two total complexes is an isomorphism**, being one in every
 degree. -/
-instance isIso_deRhamBoxTotalExtendHom : IsIso (deRhamBoxTotalExtendHom a b) :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_deRhamBoxTotalExtendHom : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendHom a b) :=
   HomologicalComplex.Hom.isIso_of_components _
 
 /-- **The de Rham Künneth isomorphism for the `ℤ`-indexed complexes**
@@ -548,11 +548,11 @@ instance isIso_deRhamBoxTotalExtendHom : IsIso (deRhamBoxTotalExtendHom a b) :=
 both sides formed from the extensions by zero: the comparison of the `ℤ`-indexed total complex
 with the extension of the `ℕ`-indexed one, followed by the extension of the isomorphism of
 complexes of [Stacks, Tag 0FMA]. -/
-def deRhamBoxTotalExtendIso :
-    deRhamBoxTotalCochain a b ≅
-      (deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend ComplexShape.embeddingUpNat :=
-  asIso (deRhamBoxTotalExtendHom a b) ≪≫
-    (ComplexShape.embeddingUpNat.extendFunctor _).mapIso (deRhamBoxTotalIso a b)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendIso :
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalCochain a b ≅
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend ComplexShape.embeddingUpNat :=
+  asIso (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendHom a b) ≪≫
+    (ComplexShape.embeddingUpNat.extendFunctor _).mapIso (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalIso a b)
 
 end Scheme.Hom
 
@@ -560,8 +560,8 @@ end AlgebraicGeometry
 
 namespace Stacks.Cohomology.BoxKunneth
 
-open AlgebraicGeometry.Scheme.Hom
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -573,10 +573,10 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 /-- The isomorphism of complexes of [Stacks, Tag 0FMA], between the total complex that the
 Künneth map of [Stacks, Tag 0FLR] lands in and the extension by zero of `Ω^•_{X ×_S Y/S}`. -/
 def deRhamBoxTotalKunnethIso :
-    boxTotal a b (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b) 0 0 ≅
-      (deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend ComplexShape.embeddingUpNat :=
-  eqToIso (boxTotal_eq a b (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b) 0 0) ≪≫
-    deRhamBoxTotalExtendIso a b
+    boxTotal a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 ≅
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend ComplexShape.embeddingUpNat :=
+  eqToIso (boxTotal_eq a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0) ≪≫
+    AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendIso a b
 
 /-- **The de Rham Künneth map of [Stacks, Tag 0FMB]**
 
@@ -600,18 +600,18 @@ constructed"]
 def deRhamGlobalKunnethMap (κ : GlobalCupProduct S.toRingedSpace) :
     ((tensorBase S.toRingedSpace).obj
           ((sectionsOverBase (inverseImageBaseProjection a)).obj
-            (DerivedCategory.Q.obj (leftComplex a (deRhamDiffOpCochainComplex a))))).obj
+            (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))))).obj
         ((sectionsOverBase (inverseImageBaseProjection b)).obj
-          (DerivedCategory.Q.obj (rightComplex b (deRhamDiffOpCochainComplex b)))) ⟶
+          (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)))) ⟶
       (sectionsOverBase (inverseImageBaseProjection (pullback.fst a b ≫ a))).obj
         (DerivedCategory.Q.obj
-          (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
-            (ComplexShape.up ℤ)).obj ((deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend
+          (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
+            (ComplexShape.up ℤ)).obj ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend
               ComplexShape.embeddingUpNat))) :=
-  globalBoxKunnethMap a b (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b) 0 0 κ ≫
+  globalBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 κ ≫
     (sectionsOverBase (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
       (DerivedCategory.Q.map
-        (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
+        (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom))
 
 /-- **A conditional reduction of [Stacks, Tag 0FMB].** Let `a : X ⟶ S` and `b : Y ⟶ S` be
@@ -635,36 +635,36 @@ theorem isIso_deRhamGlobalKunnethMap [IsAffine S] [CompactSpace X] [CompactSpace
     [AlgebraicGeometry.Smooth a] [AlgebraicGeometry.Smooth b]
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from Y))]
-    (_hK : ∀ n, IsFlatOver a.toLRSHom.toShHom ((deRhamDiffOpCochainComplex a).X n).module)
-    (_hL : ∀ n, IsFlatOver b.toLRSHom.toShHom ((deRhamDiffOpCochainComplex b).X n).module)
+    (_hK : ∀ n, AlgebraicGeometry.IsFlatOver a.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X n).module)
+    (_hL : ∀ n, AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b).X n).module)
     (κ : GlobalCupProduct S.toRingedSpace)
     (hκ : IsIso (κ.app
       ((derivedPushforward (inverseImageBaseProjection a)).obj
-          (DerivedCategory.Q.obj (leftComplex a (deRhamDiffOpCochainComplex a))),
+          (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))),
         (derivedPushforward (inverseImageBaseProjection b)).obj
-          (DerivedCategory.Q.obj (rightComplex b (deRhamDiffOpCochainComplex b))))))
+          (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))))))
     (hrel : IsIso (Stacks.Cohomology.DerivedKunneth.kunnethMap (inverseImageBaseProjection a)
       (inverseImageBaseProjection b) (fstProjection a b) (sndProjection a b)
       (inverseImageBaseProjection (pullback.fst a b ≫ a)) (fstProjection_comp a b)
       (sndProjection_comp a b)
-      (DerivedCategory.Q.obj (leftComplex a (deRhamDiffOpCochainComplex a)))
-      (DerivedCategory.Q.obj (rightComplex b (deRhamDiffOpCochainComplex b)))))
-    (hstep : IsIso (boxTotalDerivedComparison a b (deRhamDiffOpCochainComplex a)
-      (deRhamDiffOpCochainComplex b) 0 0
-      (boxTotalComparison a b (deRhamDiffOpCochainComplex a)
-        (deRhamDiffOpCochainComplex b) 0 0))) :
+      (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)))
+      (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)))))
+    (hstep : IsIso (boxTotalDerivedComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
+      (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0))) :
     IsIso (deRhamGlobalKunnethMap a b κ) := by
-  have hmap : IsIso (globalBoxKunnethMap a b (deRhamDiffOpCochainComplex a)
-      (deRhamDiffOpCochainComplex b) 0 0 κ) :=
-    isIso_globalBoxKunnethMap a b (deRhamDiffOpCochainComplex a)
-      (deRhamDiffOpCochainComplex b) 0 0 _hK _hL κ hκ hrel hstep
+  have hmap : IsIso (globalBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 κ) :=
+    isIso_globalBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 _hK _hL κ hκ hrel hstep
   have hiso : IsIso ((sectionsOverBase (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
       (DerivedCategory.Q.map
-        (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
+        (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom))) :=
     (((sectionsOverBase (inverseImageBaseProjection (pullback.fst a b ≫ a))).mapIso
       (DerivedCategory.Q.mapIso
-        (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
+        (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).mapIso (deRhamBoxTotalKunnethIso a b))))).isIso_hom
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hmap hiso
 

@@ -34,14 +34,16 @@ through part (3) of Tag 04S6.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- An algebraic stack over `S` is representable by an algebraic space if and only if it is a
 stack in setoids, that is, objects of its fibre categories have no nontrivial automorphisms. -/
@@ -50,7 +52,7 @@ stack in setoids, that is, objects of its fibre categories have no nontrivial au
 theorem isRepresentableByAlgebraicSpace_iff_isStackInSetoids
     (halg : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     IsRepresentableByAlgebraicSpace B S hS 𝒳 ↔
-      𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
+      (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) :=
   ⟨isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒳, fun h ↦
     isRepresentableByAlgebraicSpace_of_isStackInSetoids B S hS 𝒳 halg h⟩
 
@@ -62,3 +64,4 @@ add_to_stacks 03YR "the category associated with an algebraic space is Deligne-M
   AlgebraicGeometry.Stack.isDeligneMumfordStack_fibredCategory
 add_to_stacks 03YR "trivial inertia: the inertia criterion"
   CategoryTheory.RelativeInertia.π_isEquivalence_iff
+end Stacks

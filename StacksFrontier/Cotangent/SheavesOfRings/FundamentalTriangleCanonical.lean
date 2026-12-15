@@ -45,11 +45,13 @@ that does not appear in the statements.
 * [Stacks Project, Tag 08SE](https://stacks.math.columbia.edu/tag/08SE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe t u v w
 
@@ -317,7 +319,7 @@ theorem towerConnecting_distinguished :
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (fun k => (Φ.mapTriangle.obj T').mor₃ ≫ k)
       ((shiftFunctor _ (1 : ℤ)).map_comp i₁.hom i₁.inv).symm).trans ?_
-    rw [Iso.hom_inv_id, Functor.map_id]
+    rw [Iso.hom_inv_id, CategoryTheory.Functor.map_id]
     exact Category.comp_id _
 
 end General
@@ -325,3 +327,4 @@ end General
 end CategoryTheory.Sheaf
 
 end
+end Stacks

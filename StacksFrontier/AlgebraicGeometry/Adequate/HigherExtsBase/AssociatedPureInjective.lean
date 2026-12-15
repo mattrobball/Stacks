@@ -72,7 +72,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-! ### Monomorphisms of module extensions on the algebras of the site -/
 
@@ -83,7 +83,7 @@ monomorphism as well. -/
 public theorem universallyInjective_of_mono_moduleExtensionOn_map {M N : ModuleCat.{u} A}
     (φ : M ⟶ N)
     (hφ : Mono ((AdequateFunctor.moduleExtensionFunctorOn.{u, u, u}
-      (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff))).map φ)) :
+      (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map φ)) :
     UniversallyInjective φ.hom := by
   apply AdequateFunctor.universallyInjective_of_mono_moduleExtension_map.{u, u, u} φ
   apply PresheafOfModules.mono_of_injective
@@ -96,7 +96,7 @@ public theorem universallyInjective_of_mono_moduleExtensionOn_map {M N : ModuleC
     (fun X w hw => ⟨0, by
       have hinj := PresheafOfModules.injective_of_mono
         ((AdequateFunctor.moduleExtensionFunctorOn.{u, u, u}
-          (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff))).map φ)
+          (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map φ)
         (op (op X))
       exact (map_zero _).trans (hinj (hw.trans (map_zero _).symm)).symm⟩)
     R.unop.unop (x - y) (by rw [map_sub, hxy, sub_self])
@@ -107,7 +107,7 @@ monomorphism. -/
 public theorem mono_moduleExtensionOn_map {M N : ModuleCat.{u} A} (φ : M ⟶ N)
     (hφ : UniversallyInjective φ.hom) :
     Mono ((AdequateFunctor.moduleExtensionFunctorOn.{u, u, u}
-      (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff))).map φ) := by
+      (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map φ) := by
   have := AdequateFunctor.mono_moduleExtension_map_of_universallyInjective.{u, u, u} φ hφ
   apply PresheafOfModules.mono_of_injective
   intro X
@@ -187,7 +187,7 @@ end MonoConj
 fully faithful and exact. -/
 abbrev adequateSections : (adequate.{u, u} B).FullSubcategory ⥤
     AdequateFunctor.ModuleValuedFunctorOn.{u}
-      (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff)) :=
+      (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   (adequate.{u, u} B).ι ⋙ affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))
 
 /-- `adequateSections` is faithful. -/
@@ -214,7 +214,7 @@ which keeps the crossing between the spellings `associatedTilde` and `associated
 level of functors, the only level at which it is cheap. -/
 def moduleExtensionOnIsoAdequateSections :
     AdequateFunctor.moduleExtensionFunctorOn.{u, u, u}
-        (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff)) ≅
+        (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ≅
       associatedAdequate B ⋙ adequateSections B :=
   affineSectionsAssociatedTildeIso B ≪≫ eqToIso (associatedAdequate_comp_adequateSections B).symm
 
@@ -223,7 +223,7 @@ lemma adequateSections_map_associatedAdequate {M N : ModuleCat.{u} A} (f : M ⟶
     (adequateSections B).map ((associatedAdequate B).map f) =
       ((moduleExtensionOnIsoAdequateSections B).app M).symm.hom ≫
         (AdequateFunctor.moduleExtensionFunctorOn.{u, u, u}
-          (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff))).map f ≫
+          (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map f ≫
         ((moduleExtensionOnIsoAdequateSections B).app N).hom := by
   rw [← Functor.comp_map]
   exact eq_iso_comp_of_comp_eq ((moduleExtensionOnIsoAdequateSections B).app M) _ _
@@ -267,9 +267,9 @@ ones**: over each algebra `C` of the site the sequence is `C ⊗_A -` of a unive
 sequence. -/
 public theorem exact_moduleExtensionOn_map {X Y Z : ModuleCat.{u} A} (f : X ⟶ Y) (g : Y ⟶ Z)
     (w : (AdequateFunctor.moduleExtensionFunctorOn.{u, u, u}
-        (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff))).map f ≫
+        (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map f ≫
       (AdequateFunctor.moduleExtensionFunctorOn.{u, u, u}
-        (AdequateFunctor.siteAlgebraInclusion.{u, u} A (schemeSizeBelow B.cutoff))).map g = 0)
+        (AdequateFunctor.siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map g = 0)
     (hQ : ∀ (Q : Type u) [AddCommGroup Q] [Module A Q],
       Function.Exact (f.hom.rTensor Q) (g.hom.rTensor Q)) :
     (ShortComplex.mk _ _ w).Exact := by

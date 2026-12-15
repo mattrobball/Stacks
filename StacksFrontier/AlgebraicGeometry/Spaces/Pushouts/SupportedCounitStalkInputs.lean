@@ -62,15 +62,17 @@ it uses: no quasi-compactness, quasi-separatedness or finite presentation.
 * [Stacks Project, Tag 05E9](https://stacks.math.columbia.edu/tag/05E9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Support is unchanged by a universe lift -/
 
@@ -207,13 +209,13 @@ theorem bijective_quotientMap_closedSubspaceStalkIdeal {X Y : (BigFppfOver B S h
       (ObjectProperty.homMk f : (⟨Y, hY⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩) :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage f Z)
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage f Z)
   have hcart := cartesian_etaleStalk_tensor_flat B S hS _ _ _ _ hpb0.flip z
   dsimp only [IsEtaleStalkTensorFlat] at hcart
   obtain ⟨φ, hφl, hφr, hφflat⟩ := hcart
   have hw : geometricPointMap f (geometricPointMap (Z.preimage f).ι z) =
       geometricPointMap Z.ι (geometricPointMap (Z.fromPreimage f) z) :=
-    congrArg (fun k => geometricPointMap k z) (Subfunctor.isPullback_preimage f Z).w.symm
+    congrArg (fun k => geometricPointMap k z) (CategoryTheory.Subfunctor.isPullback_preimage f Z).w.symm
   let : IsLocalRing ↥(etaleLocalRing B S hS (Z.preimage f).toFunctor z) :=
     isLocalRing_etaleLocalRing B S hS _ hP.1 z
   let : Algebra
@@ -298,3 +300,4 @@ end DerivedStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

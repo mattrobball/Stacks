@@ -26,19 +26,21 @@ is free of rank `r` after every pullback.
   mapped along the induced ring map.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure sheaf of an algebraic space, as a module over itself, on the small étale ringed
 topos. -/
@@ -57,16 +59,16 @@ structure BottomModel {Y : AlgebraicSpaces B S hS}
   /-- The complex. -/
   P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ
   /-- Its terms are retracts of finite free modules. -/
-  retract : ∀ j, IsRetractOfFiniteFree (ringedToposUnit Y) (P.X j)
+  retract : ∀ j, CategoryTheory.IsRetractOfFiniteFree (ringedToposUnit Y) (P.X j)
   /-- An upper bound for its degrees. -/
   b : ℤ
   isStrictlyLE : P.IsStrictlyLE b
   isStrictlyGE : P.IsStrictlyGE a
   /-- The term in degree `a` is free. -/
-  e₀ : P.X a ≅ freeObjMatrixKernelSplitting (ringedToposUnit Y) n
+  e₀ : P.X a ≅ CategoryTheory.freeObjMatrixKernelSplitting (ringedToposUnit Y) n
   /-- The term in degree `a + 1` is free. -/
-  e₁ : P.X (a + 1) ≅ freeObjMatrixKernelSplitting (ringedToposUnit Y) m
-  hd : e₀.inv ≫ P.d a (a + 1) ≫ e₁.hom = matrixHomMatrixKernelSplitting (ringedToposUnit Y) ψ A
+  e₁ : P.X (a + 1) ≅ CategoryTheory.freeObjMatrixKernelSplitting (ringedToposUnit Y) m
+  hd : e₀.inv ≫ P.d a (a + 1) ≫ e₁.hom = CategoryTheory.matrixHomMatrixKernelSplitting (ringedToposUnit Y) ψ A
   /-- The complex represents `K`. -/
   iso : K ≅ DerivedCategory.Q.obj P
 
@@ -97,7 +99,7 @@ variable {Y Y' : AlgebraicSpaces B S hS}
 transported along the identifications `e₀` and `e₁` of its source and target with free modules. -/
 theorem d_eq (M : BottomModel K a ψ A) :
     M.P.d a (a + 1) =
-      M.e₀.hom ≫ matrixHomMatrixKernelSplitting (ringedToposUnit Y) ψ A ≫ M.e₁.inv := by
+      M.e₀.hom ≫ CategoryTheory.matrixHomMatrixKernelSplitting (ringedToposUnit Y) ψ A ≫ M.e₁.inv := by
   rw [← M.hd]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id, Category.comp_id]
 
@@ -115,48 +117,48 @@ every `g`.** The cohomology in degree `a` of a complex zero below `a` is the ker
 differential, and the splitting of the matrix makes that kernel free and stable under every
 additive functor. -/
 theorem nonempty_homology_iso_free (M : BottomModel K a ψ A) {r : ℕ}
-    (h : A.HasFreeKernelSplittingKernelRankStratum r) (g : Y' ⟶ Y) :
+    (h : (Matrix.HasFreeKernelSplittingKernelRankStratum A r)) (g : Y' ⟶ Y) :
     Nonempty ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y')) a).obj
         ((smallEtaleDerivedModulePullback B S hS g).obj K) ≅
-      freeObjMatrixKernelSplitting (ringedToposUnit Y') r) := by
+      CategoryTheory.freeObjMatrixKernelSplitting (ringedToposUnit Y') r) := by
   obtain ⟨U, V, W, h₁, h₂, h₃⟩ := h
   let O := ringedToposUnit Y
-  let u : freeObjMatrixKernelSplitting O r ⟶ M.P.X a :=
-    matrixHomMatrixKernelSplitting O ψ U ≫ M.e₀.inv
-  let v : M.P.X a ⟶ freeObjMatrixKernelSplitting O r :=
-    M.e₀.hom ≫ matrixHomMatrixKernelSplitting O ψ V
+  let u : CategoryTheory.freeObjMatrixKernelSplitting O r ⟶ M.P.X a :=
+    CategoryTheory.matrixHomMatrixKernelSplitting O ψ U ≫ M.e₀.inv
+  let v : M.P.X a ⟶ CategoryTheory.freeObjMatrixKernelSplitting O r :=
+    M.e₀.hom ≫ CategoryTheory.matrixHomMatrixKernelSplitting O ψ V
   let w : M.P.X (a + 1) ⟶ M.P.X a :=
-    M.e₁.hom ≫ matrixHomMatrixKernelSplitting O ψ W ≫ M.e₀.inv
+    M.e₁.hom ≫ CategoryTheory.matrixHomMatrixKernelSplitting O ψ W ≫ M.e₀.inv
   have e₁ : u ≫ v = 𝟙 _ := by
-    simp only [u, v, Category.assoc, Iso.inv_hom_id_assoc, ← matrixHom_mul_matrixKernelSplitting,
-      h₁, matrixHom_one_matrixKernelSplitting]
+    simp only [u, v, Category.assoc, Iso.inv_hom_id_assoc, ← CategoryTheory.matrixHom_mul_matrixKernelSplitting,
+      h₁, CategoryTheory.matrixHom_one_matrixKernelSplitting]
   have e₂ : u ≫ M.P.d a (a + 1) = 0 := by
     rw [M.d_eq]
     simp only [u, Category.assoc, Iso.inv_hom_id_assoc]
-    rw [← Category.assoc, ← matrixHom_mul_matrixKernelSplitting, h₂,
-      matrixHom_zero_matrixKernelSplitting, zero_comp]
+    rw [← Category.assoc, ← CategoryTheory.matrixHom_mul_matrixKernelSplitting, h₂,
+      CategoryTheory.matrixHom_zero_matrixKernelSplitting, zero_comp]
   have e₃ : M.P.d a (a + 1) ≫ w + v ≫ u = 𝟙 _ := by
     rw [M.d_eq]
     simp only [u, v, w, Category.assoc, Iso.inv_hom_id_assoc]
-    rw [← Category.assoc (matrixHomMatrixKernelSplitting O ψ A),
-      ← matrixHom_mul_matrixKernelSplitting,
-      ← Category.assoc (matrixHomMatrixKernelSplitting O ψ V),
-      ← matrixHom_mul_matrixKernelSplitting, ← Preadditive.comp_add, ← Preadditive.add_comp,
-      ← matrixHom_add_matrixKernelSplitting, h₃, matrixHom_one_matrixKernelSplitting,
+    rw [← Category.assoc (CategoryTheory.matrixHomMatrixKernelSplitting O ψ A),
+      ← CategoryTheory.matrixHom_mul_matrixKernelSplitting,
+      ← Category.assoc (CategoryTheory.matrixHomMatrixKernelSplitting O ψ V),
+      ← CategoryTheory.matrixHom_mul_matrixKernelSplitting, ← Preadditive.comp_add, ← Preadditive.add_comp,
+      ← CategoryTheory.matrixHom_add_matrixKernelSplitting, h₃, CategoryTheory.matrixHom_one_matrixKernelSplitting,
       Category.id_comp, Iso.hom_inv_id]
   let G := pb g
   let N := (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj M.P
   obtain ⟨e⟩ := M.nonempty_derivedPullback_iso g
   have := M.isStrictlyGE
-  let eH : N.homology a ≅ G.obj (freeObjMatrixKernelSplitting O r) :=
+  let eH : N.homology a ≅ G.obj (CategoryTheory.freeObjMatrixKernelSplitting O r) :=
     (N.isoHomologyπ (a - 1) a (by simp)
       ((G.map_isZero (M.P.isZero_of_isStrictlyGE a (a - 1))).eq_of_src _ _)).symm ≪≫
       IsLimit.conePointUniqueUpToIso (N.cyclesIsKernel a (a + 1) (by simp))
-        (isLimitMapKernelForkOfSplittingMatrixKernelSplitting G e₁ e₂ e₃)
+        (CategoryTheory.isLimitMapKernelForkOfSplittingMatrixKernelSplitting G e₁ e₂ e₃)
   exact ⟨(DerivedCategory.homologyFunctor _ a).mapIso e ≪≫
     (DerivedCategory.homologyFunctorFactors _ a).app N ≪≫ eH ≪≫
-    freeObjMapIsoMatrixKernelSplitting G (pbUnitIso g) r⟩
+    CategoryTheory.freeObjMapIsoMatrixKernelSplitting G (pbUnitIso g) r⟩
 
 /-- **Bottom models pull back.** Along `g : Y' ⟶ Y`, the degreewise pullback of a bottom model of
 `K` is a bottom model of `Lg^*K`, whose matrix is the image of `A` under any ring map `θ`
@@ -169,14 +171,14 @@ def pullback (M : BottomModel K a ψ A) (g : Y' ⟶ Y) {R' : Type u} [CommRing R
   haveI := M.isStrictlyLE
   haveI := M.isStrictlyGE
   { P := ((pb g).mapHomologicalComplex (ComplexShape.up ℤ)).obj M.P
-    retract := fun j => IsRetractOfFiniteFree.map (F := pb g) (pbUnitIso g) (M.retract j)
+    retract := fun j => CategoryTheory.IsRetractOfFiniteFree.map (F := pb g) (pbUnitIso g) (M.retract j)
     b := M.b
     isStrictlyLE := inferInstance
     isStrictlyGE := inferInstance
-    e₀ := (pb g).mapIso M.e₀ ≪≫ freeObjMapIsoMatrixKernelSplitting (pb g) (pbUnitIso g) n
-    e₁ := (pb g).mapIso M.e₁ ≪≫ freeObjMapIsoMatrixKernelSplitting (pb g) (pbUnitIso g) m
+    e₀ := (pb g).mapIso M.e₀ ≪≫ CategoryTheory.freeObjMapIsoMatrixKernelSplitting (pb g) (pbUnitIso g) n
+    e₁ := (pb g).mapIso M.e₁ ≪≫ CategoryTheory.freeObjMapIsoMatrixKernelSplitting (pb g) (pbUnitIso g) m
     hd := by
-      rw [← freeObjMapIso_inv_map_matrixHom_matrixKernelSplitting (pb g) (pbUnitIso g) ψ' θ hθ A,
+      rw [← CategoryTheory.freeObjMapIso_inv_map_matrixHom_matrixKernelSplitting (pb g) (pbUnitIso g) ψ' θ hθ A,
         ← M.hd]
       simp only [Iso.trans_inv, Iso.trans_hom, Functor.mapIso_inv, Functor.mapIso_hom,
         Category.assoc, Functor.map_comp, Functor.mapHomologicalComplex_obj_d]
@@ -185,3 +187,5 @@ def pullback (M : BottomModel K a ψ A) (g : Y' ⟶ Y) {R' : Type u} [CommRing R
 end BottomModel
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -64,9 +64,10 @@ the concrete instance is then obtained by unification.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -97,7 +98,7 @@ and so the identity on underlying sheaves of sets. -/
 private theorem moduleSheafFunctor_map_fSharpAdjunction_unit_comp_extendScalarsFSharpIso
     (N : SheafOfModules.{u}
       (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
         ((fSharpAdjunction f).unit.app N ≫
           (SheafOfModules.restrictScalars
@@ -106,7 +107,7 @@ private theorem moduleSheafFunctor_map_fSharpAdjunction_unit_comp_extendScalarsF
                     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).property
                 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property)).map
             (f.toModulesHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso.hom.app N)) = 𝟙 _ := by
-  refine Eq.trans (congrArg (fun k => (Sheaf.moduleSheafFunctor
+  refine Eq.trans (congrArg (fun k => (CategoryTheory.Sheaf.moduleSheafFunctor
     (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map k)
     (Adjunction.unit_leftAdjointUniq_hom_app _ _ N)) ?_
   rfl
@@ -118,12 +119,12 @@ of `extendScalarsFSharpIsoRestrictScalarsOfIsIso` is the identity. -/
 theorem pullbackUnitUnderlyingIso_hom_comp_extendScalarsFSharpIso
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) :
     (pullbackUnitUnderlyingIso f).hom.app M ≫
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
           (f.toModulesHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso.hom.app
             ((inverseImageModules f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M)) = 𝟙 _ := by
   refine Eq.trans (congrArg
-    (fun q => (Sheaf.moduleSheafFunctor
+    (fun q => (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
       ((fSharpAdjunction f).unit.app
         ((inverseImageModules f.toToposHom
@@ -137,7 +138,7 @@ theorem pullbackUnitUnderlyingIso_hom_comp_extendScalarsFSharpIso
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M))).symm) ?_
   refine Eq.trans ?_
     (f.moduleSheafFunctor_map_fSharpAdjunction_unit_comp_extendScalarsFSharpIso _)
-  exact ((Sheaf.moduleSheafFunctor
+  exact ((CategoryTheory.Sheaf.moduleSheafFunctor
     (inverseImageRingSheaf f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map_comp _ _).symm
 
@@ -168,28 +169,28 @@ theorem pullbackUnderlyingIsoOfIsIso_inv_comp_isoWhiskerLeft
           (asIso f.toModulesHom.fSharpInverseImage).inv ≅ R)
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) :
     (pullbackUnderlyingIsoOfIsIso f).inv.app M ≫
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
           ((Functor.isoWhiskerLeft (inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
               f.toModulesHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso ≪≫ Ψ).hom.app M) =
       (inverseImageModuleSheafIso f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inv.app M ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map (Ψ.hom.app M) := by
   refine Eq.trans (congrArg
-    (fun q => q ≫ (Sheaf.moduleSheafFunctor
+    (fun q => q ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
       ((Functor.isoWhiskerLeft (inverseImageModules f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         f.toModulesHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso ≪≫ Ψ).hom.app M))
     (f.pullbackUnderlyingIsoOfIsIso_inv_app M)) ?_
   refine Eq.trans (congrArg (fun q => (pullbackUnitUnderlyingIso f).hom.app M ≫ q)
-    ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map_comp
+    ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map_comp
       (f.toModulesHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso.hom.app
         ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M))
       (Ψ.hom.app M))) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  exact congrArg (fun q => q ≫ (Sheaf.moduleSheafFunctor
+  exact congrArg (fun q => q ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
     (Ψ.hom.app M)) (f.pullbackUnitUnderlyingIso_hom_comp_extendScalarsFSharpIso M)
 
@@ -224,3 +225,4 @@ theorem componentPullbackModulesRestrictionIso_underlying
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

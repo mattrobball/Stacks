@@ -42,14 +42,16 @@ Frobenius of a strict henselization at a point of a curve over a finite field is
 * [Stacks Project, Tag 03VH](https://stacks.math.columbia.edu/tag/03VH) (Weil II 1.8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 open scoped Pointwise
 
 universe u
 
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 variable (A K L : Type u) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [IsLocalRing A]
   [Field K] [Field L] [Algebra A K] [Algebra K L] [Algebra A L]
@@ -222,3 +224,4 @@ end Frobenius
 end IsIntegralClosure
 
 end
+end Stacks

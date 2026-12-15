@@ -31,9 +31,10 @@ of `Stacks.GaloisCohomology.hasPrimeBase_gal_of_kummer` with `π = ϖ`:
 * J.-P. Serre, *Cohomologie galoisienne*, II §3.3.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IntermediateField Module
+open IntermediateField _root_.Module
 
 universe u
 
@@ -164,3 +165,4 @@ theorem fixedField_kummerData (hℓ : ℓ.Prime) (hℓB : IsUnit (ℓ : B))
 end AlgebraicGeometry.StrictlyHenselianKummer
 
 end
+end Stacks

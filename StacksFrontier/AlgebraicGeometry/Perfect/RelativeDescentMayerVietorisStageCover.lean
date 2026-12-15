@@ -66,9 +66,10 @@ clause of Stacks 06YJ. No flatness and no boundedness enters.
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.CategoryTheory RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -228,3 +229,4 @@ end Shift
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

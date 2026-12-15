@@ -47,9 +47,10 @@ counit, and the triangle identity of the right Kan extension along `i_n` removes
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -119,7 +120,7 @@ theorem sheafPushforwardContinuousSquareMate_app_hom [w.GuitartExact] (F : Sheaf
   simp only [mateEquiv, Equiv.coe_fn_symm_mk, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app, Functor.leftUnitor_inv_app, Functor.rightUnitor_hom_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Functor.comp_map, Category.id_comp,
-    Functor.map_id, ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.id_hom]
+    CategoryTheory.Functor.map_id, ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.id_hom]
   change Functor.whiskerLeft i'.op (Functor.whiskerLeft T.op
       ((i.sheafAdjunctionCocontinuous (Type u) JA JB).unit.app F).hom) ≫
     Functor.whiskerLeft i'.op ((sheafPushforwardContinuousSquareIso JA JA' JB JB' i i' v T
@@ -263,3 +264,4 @@ end SimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

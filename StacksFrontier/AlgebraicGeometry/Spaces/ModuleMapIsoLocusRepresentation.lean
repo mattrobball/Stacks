@@ -40,17 +40,19 @@ of finite type and `𝒢` of finite presentation, which carries the finite-prese
 * [Stacks Project, Tag 083N](https://stacks.math.columbia.edu/tag/083N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The conclusion of Stacks 0CWD and of Stacks 083N.**  There is a subfunctor `Z` of `B`
 which is a closed subspace, Stacks 02YU part (4), whose inclusion is of finite presentation as
@@ -97,3 +99,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

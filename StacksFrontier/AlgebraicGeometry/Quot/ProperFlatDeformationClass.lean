@@ -36,21 +36,23 @@ class in `Ext¹(NL_{X₀/k}, 𝒪_{X₀} ⊗_k 𝔪_A)` (Stacks 0GQ5), the defor
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.AlgebraExtension Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.AlgebraExtension Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ k)) ≫ iΛ)}
   {x : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) y₀ hy₀}
   (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
   (r : (cartesianProperFlatProjection B S hS).obj x.point ⟶
@@ -134,8 +136,8 @@ def tangentSection : k →+* x.algebra :=
 compatible with the structure maps from `Λ`. -/
 theorem eqToHom_squareZeroSection_comp_algebraMap {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
     (h : A = (artinianSquareZeroExtensionFunctor Λ k).obj V) :
-    ((eqToHom h.symm).hom.toRingHom.comp (squareZeroSection Λ k V)).comp (algebraMap Λ k) =
-      algebraMap Λ A := by
+    ((eqToHom h.symm).hom.toRingHom.comp (squareZeroSection Λ k V)).comp (_root_.Algebra.algebraMap Λ k) =
+      _root_.Algebra.algebraMap Λ A := by
   cases h
   exact squareZeroSection_comp_algebraMap V
 
@@ -150,7 +152,7 @@ theorem residueMap_comp_eqToHom_squareZeroSection {A : ArtinianLocalAlgCat.{u, u
 
 /-- The inclusion of constants `k ⟶ A` is compatible with the structure maps from `Λ`. -/
 theorem tangentSection_comp_algebraMap :
-    (tangentSection B S hS V x hx).comp (algebraMap Λ k) = algebraMap Λ x.algebra :=
+    (tangentSection B S hS V x hx).comp (_root_.Algebra.algebraMap Λ k) = _root_.Algebra.algebraMap Λ x.algebra :=
   eqToHom_squareZeroSection_comp_algebraMap V hx
 
 /-- The inclusion of constants `k ⟶ A` is a section of the residue map `A ⟶ k`. -/
@@ -188,17 +190,18 @@ def deformationTangentExtension :
 def deformationTangentClass :=
   modelExtClass B S hS (deformationTangentExtension B S hS V x hx)
 
-attribute [local instance] Functor.evalModule
+attribute [local instance] CategoryTheory.Functor.evalModule
 
 /-- **The linear forms on `V` acting on the class of a deformation over `k[V]`**:
 `λ ↦ (𝒪_{X₀} ⊗ λ)_*(ξ_x) ∈ Ext¹(NL_{X₀/k}, 𝒪_{X₀} ⊗_k k)`, `k`-linear in `λ`. -/
 def deformationDualClass :=
-  (deformationClassFunctor B S hS Λ y₀ hy₀).dualClassMap
+  (CategoryTheory.Functor.dualClassMap (deformationClassFunctor B S hS Λ y₀ hy₀)
     (V := (forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V)
-    (deformationTangentClass B S hS V x hx)
+    (deformationTangentClass B S hS V x hx))
 
 end Tangent
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

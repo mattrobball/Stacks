@@ -30,9 +30,10 @@ target variable, all at arbitrary objects.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -96,3 +97,4 @@ public theorem homEquiv_symm_naturality_right
 end StacksDraft.DerivedHom.DerivedHomAdjunction
 
 end
+end Stacks

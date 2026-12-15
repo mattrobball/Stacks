@@ -300,6 +300,7 @@ different `Algebra D B` instances on one type, which the construction of
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -309,8 +310,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -325,7 +326,7 @@ maps of sheaves of modules.  Making the conjunction an `ObjectProperty` is what 
 category of [Stacks, Tag 07JH] below. -/
 def IsQuasiCoherentCrystal (S : GlobalCrystallineSituation.{u}) :
     ObjectProperty (SheafOfModules.{u} (structureSheaf S)) :=
-  fun F ↦ F.IsQuasicoherentOnSite ∧ IsSheafCrystal F
+  fun F ↦ (SheafOfModules.IsQuasicoherentOnSite F) ∧ IsSheafCrystal F
 
 /-- **The source category of [Stacks, Tag 07JH]**: the crystals in quasi-coherent
 `𝒪_{X/S}`-modules on `Cris(X/S)`, as the full subcategory of the sheaves of `𝒪_{X/S}`-modules cut
@@ -345,7 +346,7 @@ variable {S : GlobalCrystallineSituation.{u}}
 
 /-- An object of the source category of [Stacks, Tag 07JH] is quasi-coherent. -/
 instance instIsQuasicoherentOnSiteObj (F : QuasiCoherentCrystal S) :
-    F.obj.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite F.obj) :=
   F.property.1
 
 /-- An object of the source category of [Stacks, Tag 07JH] is a crystal. -/
@@ -385,7 +386,7 @@ under the functor of [Stacks, Tag 07JG] is `(Γ(T, 𝒪_T), d_{T/S,δ})`, by
 noncomputable def quasiCoherentCrystalUnit (S : GlobalCrystallineSituation.{u}) :
     QuasiCoherentCrystal S where
   obj := SheafOfModules.unit (structureSheaf S)
-  property := ⟨SheafOfModules.isQuasicoherentOnSite_unit (structureSheaf S),
+  property := ⟨Root.SheafOfModules.isQuasicoherentOnSite_unit (structureSheaf S),
     restrictSheafOfModules_unit S ▸ isSheafCrystal_restrictUnit S⟩
 
 /-- The source category of [Stacks, Tag 07JH] is not empty: the structure sheaf is an object. -/
@@ -900,3 +901,4 @@ end Taylor
 end Crystalline
 
 end
+end Stacks

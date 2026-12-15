@@ -24,25 +24,27 @@ the same dimension at every point (Tag 0A21).
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An irreducible scheme smooth of relative dimension `n` over a field has dimension `n`.** -/
 theorem topologicalKrullDim_eq_of_smoothOfRelativeDimension {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (n : ℕ) [SmoothOfRelativeDimension n f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension n f]
     [IrreducibleSpace X] : topologicalKrullDim X = n := by
-  have : Smooth f := SmoothOfRelativeDimension.smooth n f
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n f
   obtain ⟨x⟩ := (inferInstance : Nonempty X)
   rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
     ← topologicalKrullDimAt_fiber_eq f x,
     fiberDimensionAt_eq_of_smoothOfRelativeDimension f n x]
 
 /-- **A smooth curve is smooth of relative dimension one.** -/
-theorem smoothOfRelativeDimension_one_of_isCurve (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] : SmoothOfRelativeDimension 1 f := by
+theorem smoothOfRelativeDimension_one_of_isCurve (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] : AlgebraicGeometry.SmoothOfRelativeDimension 1 f := by
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq f 1 fun x ↦ ?_
   rw [topologicalKrullDimAt_fiber_eq,
     ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
@@ -50,3 +52,4 @@ theorem smoothOfRelativeDimension_one_of_isCurve (k : Type u) [Field k] {X : Sch
   rfl
 
 end AlgebraicGeometry
+end Stacks

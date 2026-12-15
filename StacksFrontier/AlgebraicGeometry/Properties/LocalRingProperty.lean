@@ -69,6 +69,7 @@ a separate conjunction.
 * [Stacks Project, Tag 01OT](https://stacks.math.columbia.edu/tag/01OT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry
@@ -76,6 +77,7 @@ open AlgebraicGeometry
 universe u
 
 namespace CommRing
+open scoped _root_.CommRing
 
 /-- A property of commutative rings is local if it is preserved by localization away from
 an element and descends from every finite family of such localizations whose elements
@@ -215,7 +217,7 @@ neighbourhood whose ring of sections is a reduced ring. -/
 `AlgebraicGeometry.IsReduced X` is equivalent to `IsLocally` applied to reducedness of rings,
 which is `locally reduced` in the sense of Definition 01OQ."]
 theorem isReduced_iff_isLocally_isReduced (X : Scheme.{u}) :
-    IsReduced X ↔ IsLocally (fun (R : Type u) [CommRing R] => _root_.IsReduced R) X := by
+    AlgebraicGeometry.IsReduced X ↔ IsLocally (fun (R : Type u) [CommRing R] => _root_.IsReduced R) X := by
   constructor
   · intro _ x
     obtain ⟨U, hU, hxU, -⟩ :=
@@ -226,7 +228,7 @@ theorem isReduced_iff_isLocally_isReduced (X : Scheme.{u}) :
       intro x
       obtain ⟨U, hxU, hred⟩ := h x
       have hredU : _root_.IsReduced Γ(X, (U : X.Opens)) := hred
-      have : IsReduced (U : X.Opens).toScheme := isReduced_of_isOpenImmersion U.property.isoSpec.hom
+      have : AlgebraicGeometry.IsReduced (U : X.Opens).toScheme := isReduced_of_isOpenImmersion U.property.isoSpec.hom
       have : _root_.IsReduced ((U : X.Opens).toScheme.presheaf.stalk ⟨x, hxU⟩) :=
         isReduced_stalk_of_isReduced _ _
       exact isReduced_of_injective
@@ -237,3 +239,4 @@ theorem isReduced_iff_isLocally_isReduced (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

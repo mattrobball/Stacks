@@ -25,23 +25,25 @@ proof of [Stacks, Tag 0CX9] and the cohomology sheaves of `K`.
 * [Stacks Project, Tag 0CX9](https://stacks.math.columbia.edu/tag/0CX9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] enoughInjectives_modules_ringUniverse
   isGrothendieckAbelian_modules_ringUniverse
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **[Stacks, Tag 0BKZ] on an affine chart, for `D_QCoh`.** For `K` with quasi-coherent
 cohomology sheaves and an affine étale chart `U`, the edge map
@@ -81,3 +83,4 @@ def chartDerivedSectionsHomologyIso (K : spaceDerivedCategory B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

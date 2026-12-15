@@ -89,9 +89,9 @@ variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
 /-- **Derived global sections on the localized site commute with the shift.** -/
 instance derivedSectionsOnSlice_commShift : (derivedSectionsOnSlice X U).CommShift ℤ := by
   letI : HasSheafify (X.J.over U) AddCommGrpCat.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} (X.J.over U)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} (X.J.over U)
   letI : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} (X.J.over U)
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} (X.J.over U)
   exact Functor.IsRightDerivedFunctor.commShift (derivedSectionsOnSlice X U)
     ((homotopySectionsOnSlice X U).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso
@@ -105,9 +105,9 @@ instance derivedSectionsOnSlice_commShift : (derivedSectionsOnSlice X U).CommShi
 instance derivedSectionsOnSlice_isTriangulated :
     (derivedSectionsOnSlice X U).IsTriangulated := by
   let : HasSheafify (X.J.over U) AddCommGrpCat.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} (X.J.over U)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} (X.J.over U)
   let : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} (X.J.over U)
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} (X.J.over U)
   exact Stacks.Injectives.rightDerivedFunctor_isTriangulated (sectionsOnSlice X U)
     (derivedSectionsOnSlice X U)
     ((homotopySectionsOnSlice X U).totalRightDerivedUnit DerivedCategory.Qh

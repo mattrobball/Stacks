@@ -143,7 +143,7 @@ end Geometry
 
 section Associativity
 
-variable (C : Stacks.Chow.ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S]
+variable (C : Stacks.Chow.ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S]
   [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {X Y Z W : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]

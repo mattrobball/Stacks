@@ -42,29 +42,31 @@ effective Cartier divisor on `E/W` (Stacks 0EPP), which is what Stacks 0ERH uses
 * [Stacks Project, Tag 0EPP](https://stacks.math.columbia.edu/tag/0EPP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
 
 section Chart
 
-variable (V : SmallEtale B S hS W.obj) [IsAffine (chartScheme V)]
+variable (V : SmallEtale B S hS W.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The chart `E ×_W V = Spec Γ(V, Sym(ℰ))` of the vector bundle over an affine chart `V` of `W`
 is affine. -/
 instance isAffine_vectorBundleChart :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (vectorBundleChart B S hS W F V)) :=
-  inferInstanceAs (IsAffine (Spec ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (vectorBundleChart B S hS W F V)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))))
 
-omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F] [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The augmentation `Γ(V, Sym(ℰ)) ⟶ Γ(V, 𝒪)` is surjective. -/
 theorem surjective_chartAugmentation :
     Function.Surjective (chartAugmentation B S hS W F V) := fun r =>
@@ -85,12 +87,12 @@ instance isClosedImmersion_toScheme_map_vectorBundleChartZeroSection :
 augmentation `Γ(V, Sym(ℰ)) ⟶ Γ(V, 𝒪)`. -/
 theorem ker_toScheme_map_vectorBundleChartZeroSection :
     ((BigFppfOver.toScheme B S hS).map (vectorBundleChartZeroSection B S hS W F V)).ker =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.map
-        (Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv.hom
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.map
+        (AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv.hom
         (RingHom.ker (chartAugmentation B S hS W F V).hom)) := by
-  rw [Scheme.ker_of_isAffine]
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine]
   congr 1
-  set e := (Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V)))
+  set e := (AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V)))
   have h : ((BigFppfOver.toScheme B S hS).map (vectorBundleChartZeroSection B S hS W F V)).appTop =
       e.hom ≫ chartAugmentation B S hS W F V := by
     rw [← ΓSpecIso_inv_comp_appTop_vectorBundleChartZeroSection, Iso.hom_inv_id_assoc]
@@ -159,7 +161,7 @@ theorem isEffectiveCartierDivisor_ker_toScheme_map_vectorBundleChartZeroSection
   rw [ker_toScheme_map_vectorBundleChartZeroSection, hker, Ideal.map_span, Set.image_singleton]
   exact Stacks.Divisors.isEffectiveCartierDivisor_ofIdealTop_span _
     (Stacks.Divisors.isRegular_ringEquiv
-      (Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj
+      (AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj
         (op V))).symm.commRingCatIsoToRingEquiv hf)
 
 end Chart
@@ -177,7 +179,7 @@ theorem isEffectiveCartierDivisor_vectorBundleZeroLocus
     (hasEffectiveCartierEtalePullbacks_of_pointwise_charts B S hS _ _ fun x => ?_)
   obtain ⟨V, ι, hι, e, ε, z, hV, hz⟩ := exists_trivializing_affine_chart_of_rank B S hS W F 1
     (pointsMap B S hS _ (vectorBundleProjection B S hS W F).hom x)
-  have : IsAffine (chartScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme V) := hV
   have sq := (isPullback_vectorBundleChart B S hS W F V).flip
   rw [chartSchemeToPoints_eq_pointsMap_pointsEquivScheme_symm] at hz
   have := Fintype.ofFinite ι
@@ -214,11 +216,11 @@ def vectorBundleZeroLocusIso :
 theorem isFlat_vectorBundleZeroLocus_ι_comp :
     IsFlat B S hS ((vectorBundleZeroLocus B S hS W F).val.ι ≫
       (vectorBundleProjection B S hS W F).hom) := by
-  have _ := holdsOnEveryEtaleChart_respectsIso_presheaf B S hS (@Flat)
+  have _ := holdsOnEveryEtaleChart_respectsIso_presheaf B S hS (@AlgebraicGeometry.Flat)
   have h := MorphismProperty.RespectsIso.precomp
     (fun ⦃F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
-      HoldsOnEveryEtaleChart B S hS (@Flat) f) (vectorBundleZeroLocusIso B S hS W F).inv (𝟙 W.obj)
-    (holdsOnEveryEtaleChart_id_presheaf B S hS (@Flat) (fun _ _ _ _ => inferInstance) W.obj)
+      HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.Flat) f) (vectorBundleZeroLocusIso B S hS W F).inv (𝟙 W.obj)
+    (holdsOnEveryEtaleChart_id_presheaf B S hS (@AlgebraicGeometry.Flat) (fun _ _ _ _ => inferInstance) W.obj)
   rw [Category.comp_id] at h
   exact h
 
@@ -235,3 +237,4 @@ theorem isRelativeEffectiveCartierDivisor_vectorBundleZeroLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

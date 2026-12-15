@@ -42,11 +42,13 @@ rather than the colimit itself because they mention no colimit.
 * [Stacks Project, Tag 06CU](https://stacks.math.columbia.edu/tag/06CU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uC vC vI wI
 
@@ -100,8 +102,8 @@ private theorem descentEq_id : Deformation.Artin.DescentEq (𝟭 𝒞) D c := by
 
 end Identity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **The big fppf site of `S` is limit preserving.** Viewed as a category fibred in groupoids
 over itself by the identity functor, its comparison from the colimit of the fibres over the
@@ -110,8 +112,8 @@ equivalence. -/
 theorem isLimitPreserving_terminalCFG :
     Deformation.Artin.IsLimitPreserving.{u, v, w, u + 1, u} B S hS (terminalCFG B S hS) := by
   intro I _ _ D c _
-  have hgp : Functor.IsFiberedInGroupoids (𝟭 (BigFppfOver B S hS)) :=
-    Functor.isFiberedInGroupoids_id
+  have hgp : CategoryTheory.Functor.IsFiberedInGroupoids (𝟭 (BigFppfOver B S hS)) :=
+    CategoryTheory.Functor.isFiberedInGroupoids_id
   have : Functor.IsFibered (𝟭 (BigFppfOver B S hS)) := hgp.isFibered
   exact
     ⟨Deformation.Artin.faithful_of_descentEq _ hgp _ _
@@ -130,7 +132,7 @@ site of `S`, which is the product `𝒳 × 𝒳`. -/
 theorem isLimitPreserving_product
     (h𝒳 : Deformation.Artin.IsLimitPreserving.{u, v, w, u + 1, u} B S hS 𝒳) :
     Deformation.Artin.IsLimitPreserving.{u, v, w, u + 1, u} B S hS
-      (CatFiberedInGroupoids.product 𝒳 𝒳) :=
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) :=
   isLimitPreserving_twoFibreProduct B S hS 𝒳 (terminalCFG B S hS) 𝒳
     (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳))
     (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳))
@@ -146,9 +148,9 @@ site of `S`, with the structure morphism of `𝒳` limit preserving on objects b
 theorem isLimitPreservingOnObjects_toTerminalCFG_product
     (h𝒳 : Deformation.Artin.IsLimitPreserving.{u, v, w, u + 1, u} B S hS 𝒳) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, v, w, u, u + 1} B S hS
-      (CatFiberedInGroupoids.product 𝒳 𝒳) (terminalCFG B S hS)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) (terminalCFG B S hS)
       (Bicategory.InducedBicategory.mkHom
-        (toTerminalCFG B S hS (CatFiberedInGroupoids.product 𝒳 𝒳))) :=
+        (toTerminalCFG B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳))) :=
   isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct B S hS 𝒳 (terminalCFG B S hS) 𝒳
     (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳))
     (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳))
@@ -159,3 +161,4 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_product
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

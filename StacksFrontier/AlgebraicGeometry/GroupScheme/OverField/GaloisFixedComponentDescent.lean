@@ -35,11 +35,13 @@ underlying closed subsets after base change.
 * [Stacks Project, Tag 038J](https://stacks.math.columbia.edu/tag/038J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -81,20 +83,20 @@ theorem mem_irreducibleComponents_of_preimage_eq {X Y : Type*} [TopologicalSpace
 has a geometrically irreducible reduced closed subscheme. -/
 theorem geometricallyIrreducible_vanishingIdeal_subschemeι_comp
     (k ksep : Type u) [Field k] [Field ksep] [Algebra k ksep] [IsSepClosure k ksep]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (T : TopologicalSpace.Closeds X)
-    {S : Set (pullback (C := Scheme) f
-      (Spec.map (CommRingCat.ofHom (algebraMap k ksep))))}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (T : TopologicalSpace.Closeds X)
+    {S : Set (pullback (C := AlgebraicGeometry.Scheme) f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep))))}
     (hS : IsIrreducible S)
-    (hpre : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))).base ⁻¹'
+    (hpre : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))).base ⁻¹'
       (T : Set X) = S) :
-    GeometricallyIrreducible ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f) := by
-  let p := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal T
+    AlgebraicGeometry.GeometricallyIrreducible ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f) := by
+  let p := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
   have hIsupport : (I.support : Set X) = T :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal T
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal T
   let J := I.comap p
   have hJrange : Set.range J.subschemeι = S := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     simpa only [TopologicalSpace.Closeds.coe_preimage, hIsupport] using hpre
   have hJirr : IrreducibleSpace J.subscheme := by
     let e := J.subschemeι.isClosedEmbedding.isEmbedding.homeomorphImage Set.univ
@@ -106,7 +108,7 @@ theorem geometricallyIrreducible_vanishingIdeal_subschemeι_comp
   let q := I.subschemeι ≫ f
   let eComap : J.subscheme ≅ pullback I.subschemeι p :=
     I.comapIso p ≪≫ pullbackSymmetry p I.subschemeι
-  let e : pullback q (Spec.map (CommRingCat.ofHom (algebraMap k ksep))) ≅ J.subscheme :=
+  let e : pullback q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep))) ≅ J.subscheme :=
     (pullbackRightPullbackFstIso f _ I.subschemeι).symm ≪≫ eComap.symm
   exact ((geometricallyIrreducible_tfae_of_isSepClosure k I.subscheme q ksep).out 1 3).mpr
     (e.schemeIsoToHomeo.irreducibleSpace_iff.mpr hJirr)
@@ -117,31 +119,31 @@ to a geometrically irreducible component of the original scheme. -/
 theorem fixed_geometricComponent_iff_exists_geometricallyIrreducible_component
     (k ksep : Type u) [Field k] [Field ksep] [Algebra k ksep]
     [IsSepClosure k ksep]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (Tbar : (galoisActionOnGeometricIrreducibleComponents k ksep (Over.mk f)).V) :
     (∀ σ : MulOpposite (ksep ≃ₐ[k] ksep),
       ConcreteCategory.hom
         ((galoisActionOnGeometricIrreducibleComponents k ksep (Over.mk f)).ρ σ).asHom Tbar =
         Tbar) ↔
       ∃ T : irreducibleComponents X,
-        GeometricallyIrreducible
-          ((Scheme.IdealSheafData.vanishingIdeal
+        AlgebraicGeometry.GeometricallyIrreducible
+          ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨(T : Set X),
                   isClosed_of_mem_irreducibleComponents T.val T.property⟩).subschemeι ≫ f) ∧
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))).base ⁻¹'
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))).base ⁻¹'
           (T : Set X) = Tbar.val := by
-  let p := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))
+  let p := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))
   constructor
   · intro hfixed
     have hstable : ∀ σ : ksep ≃ₐ[k] ksep,
         (galoisBaseChangeMap k ksep X f σ) ⁻¹' Tbar.val = Tbar.val := by
       intro σ
-      let g : pullback f (Spec.map (CommRingCat.ofHom (algebraMap k ksep))) ⟶
-          pullback f (Spec.map (CommRingCat.ofHom (algebraMap k ksep))) :=
+      let g : pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep))) ⟶
+          pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep))) :=
         galoisBaseChangeMap k ksep X f σ
       have himage : g '' Tbar.val = Tbar.val := congrArg Subtype.val (hfixed (MulOpposite.op σ))
       have hbij : Function.Bijective g.base :=
-        (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
+        (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso
           ((galoisActionOnBaseChange k ksep (Over.mk f)).ρAut (MulOpposite.op σ)).asIso)).bijective
       exact (Set.preimage_eq_iff_eq_image hbij).mpr himage.symm
     obtain ⟨T, hTclosed, hpre⟩ :=
@@ -149,7 +151,7 @@ theorem fixed_geometricComponent_iff_exists_geometricallyIrreducible_component
         k ksep X f Tbar.val (isClosed_of_mem_irreducibleComponents Tbar.val Tbar.property) hstable
     have hT : T ∈ irreducibleComponents X :=
       mem_irreducibleComponents_of_preimage_eq p.continuous p.surjective
-        (Flat.generalizingMap p) Tbar.property hTclosed hpre
+        (AlgebraicGeometry.Flat.generalizingMap p) Tbar.property hTclosed hpre
     exact ⟨⟨T, hT⟩, geometricallyIrreducible_vanishingIdeal_subschemeι_comp k ksep f
       ⟨T, hTclosed⟩ Tbar.property.1 hpre, hpre⟩
   · rintro ⟨T, -, hpre⟩ σ
@@ -158,7 +160,7 @@ theorem fixed_geometricComponent_iff_exists_geometricallyIrreducible_component
       dsimp [a, p, galoisActionOnBaseChange, pullback.map]
       rw [pullback.lift_fst]
       simp
-    let e := Scheme.homeoOfIso
+    let e := AlgebraicGeometry.Scheme.homeoOfIso
       ((galoisActionOnBaseChange k ksep (Over.mk f)).ρAut σ).asIso
     have hbar : e ⁻¹' Tbar.val = Tbar.val := by
       rw [← hpre]
@@ -176,3 +178,4 @@ theorem fixed_geometricComponent_iff_exists_geometricallyIrreducible_component
 end AlgebraicGeometry
 
 end
+end Stacks

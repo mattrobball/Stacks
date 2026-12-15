@@ -28,9 +28,9 @@ are short exact. This file records them as sequences of bounded below complexes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 open Stacks.Cohomology.RightDerivedBoundary (toSC)
 
 universe u

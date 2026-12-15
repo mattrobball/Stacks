@@ -45,24 +45,26 @@ universal purity is, and that is
 * [Stacks Project, Tag 05MA](https://stacks.math.columbia.edu/tag/05MA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Inducing an isomorphism on residue fields is inherited by a base change: if `f` induces an
 isomorphism on residue fields at the image of `z` under the first projection, then the second
 projection of the pullback of `f` along `g` induces an isomorphism on residue fields at `z`. -/
 public theorem isIso_pullback_snd_residueFieldMap_of_isIso
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (z : (pullback f g : Scheme.{u}).carrier)
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
+    (z : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).carrier)
     (hfx : IsIso (f.residueFieldMap (pullback.fst f g z))) :
     IsIso ((pullback.snd f g).residueFieldMap z) := by
-  let T : Scheme.Pullback.Triplet f g := Scheme.Pullback.Triplet.ofPoint z
-  let p := Scheme.Pullback.SpecOfPoint z
+  let T : AlgebraicGeometry.Scheme.Pullback.Triplet f g := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint z
+  let p := AlgebraicGeometry.Scheme.Pullback.SpecOfPoint z
   let : IsIso (f.residueFieldMap T.x) := hfx
   let : IsIso ((Y.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x) := inferInstance
   let : IsIso T.tensorInr := by
@@ -73,40 +75,40 @@ public theorem isIso_pullback_snd_residueFieldMap_of_isIso
   let : Field T.tensor :=
     (MulEquiv.isField (Field.toIsField (Y'.residueField T.y))
       (asIso T.tensorInr).symm.commRingCatIsoToRingEquiv.toMulEquiv).toField
-  let : IsOpenImmersion (Spec.map T.tensorInr) := inferInstance
+  let : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map T.tensorInr) := inferInstance
   let q := T.SpecTensorTo
   have hp := Scheme.Pullback.isIso_residueFieldMap_specTensorTo_comp_residueFieldIso T p
   have : IsIso (q.residueFieldMap p) :=
-    IsIso.of_isIso_comp_right _ (Scheme.Spec.residueFieldIso T.tensor p).hom
+    IsIso.of_isIso_comp_right _ (AlgebraicGeometry.Scheme.Spec.residueFieldIso T.tensor p).hom
   have hptComp : (q ≫ pullback.snd f g) p =
-      (Spec.map T.tensorInr ≫ Y'.fromSpecResidueField T.y) p := by
+      (AlgebraicGeometry.Spec.map T.tensorInr ≫ Y'.fromSpecResidueField T.y) p := by
     rw [T.specTensorTo_snd]
   have hcomp : IsIso ((pullback.snd f g).residueFieldMap (q p) ≫ q.residueFieldMap p) := by
-    rw [← Scheme.residueFieldMap_comp, Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p]
-    simp only [Scheme.residueFieldMap_comp]
+    rw [← AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p]
+    simp only [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     change IsIso ((Y'.residueFieldCongr hptComp).hom ≫
-      (Y'.fromSpecResidueField T.y).residueFieldMap ((Spec.map T.tensorInr) p) ≫
-      (Spec.map T.tensorInr).residueFieldMap p)
+      (Y'.fromSpecResidueField T.y).residueFieldMap ((AlgebraicGeometry.Spec.map T.tensorInr) p) ≫
+      (AlgebraicGeometry.Spec.map T.tensorInr).residueFieldMap p)
     exact IsIso.comp_isIso' (Y'.residueFieldCongr hptComp).isIso_hom
       (IsIso.comp_isIso' (isIso_residueFieldMap_of_isPreimmersion
-        (Y'.fromSpecResidueField T.y) (Spec.map T.tensorInr p)) inferInstance)
+        (Y'.fromSpecResidueField T.y) (AlgebraicGeometry.Spec.map T.tensorInr p)) inferInstance)
   have hIsoAtPoint : IsIso ((pullback.snd f g).residueFieldMap (q p)) :=
     IsIso.of_isIso_comp_right _ (q.residueFieldMap p)
-  rwa [Scheme.Pullback.SpecTensorTo_SpecOfPoint z] at hIsoAtPoint
+  rwa [AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint z] at hIsoAtPoint
 
 /-- Inducing an isomorphism on residue fields is inherited by a base change, in the form for the
 first projection. -/
 public theorem isIso_pullback_fst_residueFieldMap_of_isIso
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (z : (pullback f g : Scheme.{u}).carrier)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (z : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).carrier)
     (hgy : IsIso (g.residueFieldMap (pullback.snd f g z))) :
     IsIso ((pullback.fst f g).residueFieldMap z) := by
   let w := (pullbackSymmetry f g).hom z
   have hw : pullback.fst g f w = pullback.snd f g z :=
-    congrArg (fun m : pullback f g ⟶ Y => m z) (pullbackSymmetry_hom_comp_fst f g)
+    congrArg (fun m : Limits.pullback f g ⟶ Y => m z) (pullbackSymmetry_hom_comp_fst f g)
   have hgw : IsIso (g.residueFieldMap (pullback.fst g f w)) := by rwa [hw]
   have hc : IsIso (((pullbackSymmetry f g).hom ≫ pullback.snd g f).residueFieldMap z) := by
-    simp only [Scheme.residueFieldMap_comp]
+    simp only [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso'
       (isIso_pullback_snd_residueFieldMap_of_isIso g f w hgw) inferInstance
   rwa [pullbackSymmetry_hom_comp_snd] at hc
@@ -116,12 +118,12 @@ if `pi : S' ⟶ S` induces an isomorphism on residue fields at `s'` and `h : S�
 to `pi s'`, then the pullback of `h` along `pi` carries a point lying over `t` and over `s'` at
 which the projection to `S₁` induces an isomorphism on residue fields. -/
 public theorem exists_point_pullback_isIso_residueFieldMap
-    {S S' S₁ : Scheme.{u}} (pi : S' ⟶ S) (h : S₁ ⟶ S) (s' : S') (t : S₁)
+    {S S' S₁ : AlgebraicGeometry.Scheme.{u}} (pi : S' ⟶ S) (h : S₁ ⟶ S) (s' : S') (t : S₁)
     (ht : h t = pi s') (hel : IsIso (pi.residueFieldMap s')) :
-    ∃ z : (pullback h pi : Scheme.{u}).carrier, pullback.fst h pi z = t ∧
+    ∃ z : (Limits.pullback h pi : AlgebraicGeometry.Scheme.{u}).carrier, pullback.fst h pi z = t ∧
       pullback.snd h pi z = s' ∧ IsIso ((pullback.fst h pi).residueFieldMap z) := by
   obtain ⟨z, hz1, hz2⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := h) (g := pi) t s' ht
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := h) (g := pi) t s' ht
   exact ⟨z, hz1, hz2,
     isIso_pullback_fst_residueFieldMap_of_isIso h pi z (by rwa [hz2])⟩
 
@@ -134,3 +136,4 @@ public theorem isPureAlong_of_isUniversallyPureAlong {P : PrePureSituation.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

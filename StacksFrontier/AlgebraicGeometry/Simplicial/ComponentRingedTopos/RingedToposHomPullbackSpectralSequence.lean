@@ -45,9 +45,10 @@ integers and is zero in negative degrees.
 * [Stacks Project, Tag 0733](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open scoped Simplicial
 
 universe u
@@ -55,10 +56,10 @@ universe u
 namespace CategoryTheory.SimplicialSiteSituation
 
 variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
-  {Y : RingedSite.{u, u, u}} [Y.J.HasSheafCompose (forget RingCat.{u})]
+  {Y : AlgebraicGeometry.RingedSite.{u, u, u}} [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
-  (f : RingedToposHom (S.totalRingedTopos O) Y)
+  (f : AlgebraicGeometry.RingedToposHom (S.totalRingedTopos O) Y)
 
 /-- Restriction of sheaves of modules from the total site to the component `C_p` is additive. -/
 local instance (O : Sheaf S.totalTopology RingCat.{u}) (p : SimplexCategory) :
@@ -106,7 +107,7 @@ def ringedToposHomPullbackSpectralSequencePageOneIso (p q : ℕ) :
     Functor.isoWhiskerLeft f.toModulesHom.pullbackModules
       (singleComponentCohomologyIso _ p q) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight ((RingedToposHom.pullbackModulesCompIso
+    Functor.isoWhiskerRight ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso
       (componentRingedToposHom S O ⦋p⦌) f ≪≫
       Functor.isoWhiskerLeft _ (componentPullbackModulesRestrictionIso S O ⦋p⦌)).symm) _
 
@@ -169,7 +170,7 @@ theorem abutsTo_ringedToposHomPullbackSpectralSequence
     [HasInjectiveResolutions (Sheaf Y.J AddCommGrpCat.{u})]
     [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hunit : IsIso ((RingedToposHom.pullbackAdjPushforwardModules f).unit.app F))
+    (hunit : IsIso ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit.app F))
     (hvanish : ∀ q, 0 < q → IsZero ((f.pushforwardModules.rightDerived q).obj
       (f.toModulesHom.pullbackModules.obj F))) :
     CategoryTheory.SpectralSequence.AbutsTo ((ringedToposHomPullbackSpectralSequence S O f).obj F)
@@ -183,3 +184,4 @@ theorem abutsTo_ringedToposHomPullbackSpectralSequence
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

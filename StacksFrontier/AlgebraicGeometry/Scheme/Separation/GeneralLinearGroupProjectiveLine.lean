@@ -53,13 +53,15 @@ the point at infinity, which lies in the second, this covers `ℙ¹`.
 * [Stacks Project, Tag 01KX](https://stacks.math.columbia.edu/tag/01KX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
@@ -94,7 +96,7 @@ lemma generalLinearTwoHom_coordinate {A : Type u} [CommRing A] [Algebra k A]
 /-- The two-member affine open cover of `GL₂` by the standard opens of the two first-row entries,
 which cover because those entries generate the unit ideal. -/
 noncomputable abbrev generalLinearTwoFirstRowCover : (generalLinearTwoScheme k).OpenCover :=
-  (Scheme.affineOpenCoverOfSpanRangeEqTop
+  (AlgebraicGeometry.Scheme.affineOpenCoverOfSpanRangeEqTop
     (R := CommRingCat.of (generalLinearTwoCoordinateRing k))
     (fun j : Fin 2 => generalLinearTwoCoordinate k 0 j) (span_firstRow_eq_top k)).openCover
 
@@ -103,14 +105,14 @@ noncomputable abbrev generalLinearTwoFirstRowCover : (generalLinearTwoScheme k).
 @[simp]
 lemma generalLinearTwoFirstRowCover_f (j : Fin 2) :
     (generalLinearTwoFirstRowCover k).f j =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (generalLinearTwoCoordinateRing k) (generalLinearTwoAway k j))) :=
   rfl
 
 /-- The open immersion of the standard open of the `(0, j)` entry into `GL₂`. -/
 noncomputable abbrev generalLinearTwoFirstRowOpen (j : Fin 2) :
-    Spec (CommRingCat.of (generalLinearTwoAway k j)) ⟶ generalLinearTwoScheme k :=
-  Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoAway k j)) ⟶ generalLinearTwoScheme k :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (generalLinearTwoCoordinateRing k) (generalLinearTwoAway k j)))
 
 /-- The other first-row index: `b` for `a` and `a` for `b`. -/
@@ -132,7 +134,7 @@ noncomputable def generalLinearTwoRatio (j : Fin 2) : generalLinearTwoAway k j :
 /-- The chart of `ℙ¹` in which the morphism is read over the standard open of the `(0, j)` entry:
 the first chart over `D(a)` and the second over `D(b)`. -/
 noncomputable def generalLinearTwoProjectiveChart (j : Fin 2) :
-    Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
+    AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
   if j = 0 then projectiveLineXChart k else projectiveLineYChart k
 
 /-- Over `D(a)` the chart is the first chart of `ℙ¹`. -/
@@ -152,8 +154,8 @@ lemma generalLinearTwoProjectiveChart_one :
 /-- The morphism `[a : b]` restricted to the standard open of the `(0, j)` entry: the point
 `b/a` of the first chart over `D(a)`, and the point `a/b` of the second chart over `D(b)`. -/
 noncomputable def generalLinearTwoChartToProjectiveLine (j : Fin 2) :
-    Spec (CommRingCat.of (generalLinearTwoAway k j)) ⟶ projectiveLine k :=
-  Spec.map (CommRingCat.ofHom (Polynomial.aeval (generalLinearTwoRatio k j)).toRingHom) ≫
+    AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoAway k j)) ⟶ projectiveLine k :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.aeval (generalLinearTwoRatio k j)).toRingHom) ≫
     generalLinearTwoProjectiveChart k j
 
 /-- Clearing denominators in the ratio: on the standard open of the `(0, j)` entry, that entry
@@ -276,11 +278,11 @@ lemma isPushout_generalLinearTwoOverlap :
 the overlap. -/
 lemma isPullback_generalLinearTwoOverlap :
     IsPullback
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (generalLinearTwoAway k 0) (generalLinearTwoOverlapRing k))))
-      (Spec.map (CommRingCat.ofHom (generalLinearTwoOverlapFromB k)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (generalLinearTwoOverlapFromB k)))
       (generalLinearTwoFirstRowOpen k 0) (generalLinearTwoFirstRowOpen k 1) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_generalLinearTwoOverlap k)
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_generalLinearTwoOverlap k)
 
 /-- On the overlap the ratio `a / b` of the second chart is inverse to the ratio `b / a` of the
 first. -/
@@ -341,18 +343,18 @@ lemma generalLinearTwoOverlapLaurent_comp_overlapInverse :
 morphism `T ↦ b/a` into `Spec k[T, T⁻¹]` followed by one of the two sides of the pullback square
 that glues `ℙ¹`. -/
 lemma generalLinearTwoChartToProjectiveLine_agree :
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (generalLinearTwoAway k 0) (generalLinearTwoOverlapRing k))) ≫
         generalLinearTwoChartToProjectiveLine k 0 =
-      Spec.map (CommRingCat.ofHom (generalLinearTwoOverlapFromB k)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (generalLinearTwoOverlapFromB k)) ≫
         generalLinearTwoChartToProjectiveLine k 1 := by
   have hA := congrArg CommRingCat.ofHom (generalLinearTwoOverlapLaurent_comp_toLaurent k)
   have hB := congrArg CommRingCat.ofHom (generalLinearTwoOverlapLaurent_comp_overlapInverse k)
   simp only [CommRingCat.ofHom_comp] at hA hB
   rw [generalLinearTwoChartToProjectiveLine, generalLinearTwoChartToProjectiveLine,
     generalLinearTwoProjectiveChart_zero, generalLinearTwoProjectiveChart_one,
-    ← Spec.map_comp_assoc, ← Spec.map_comp_assoc, ← hA, ← hB, Spec.map_comp_assoc,
-    Spec.map_comp_assoc]
+    ← AlgebraicGeometry.Spec.map_comp_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, ← hA, ← hB, AlgebraicGeometry.Spec.map_comp_assoc,
+    AlgebraicGeometry.Spec.map_comp_assoc]
   exact congrArg _ (isPullback_projectiveLineCharts k).w
 
 /-- The two chart descriptions are compatible on every fibre product of two members of the
@@ -439,11 +441,11 @@ lemma range_generalLinearTwoProjectiveChart_subset (j : Fin 2)
     · change τ (Polynomial.aeval (generalLinearTwoRatio k j) Polynomial.X) = _
       rw [Polynomial.aeval_X, hratio]
       simp
-  have hfac : (Spec.map (CommRingCat.ofHom τ) ≫ generalLinearTwoFirstRowOpen k j) ≫
+  have hfac : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ) ≫ generalLinearTwoFirstRowOpen k j) ≫
       generalLinearTwoToProjectiveLine k = generalLinearTwoProjectiveChart k j := by
     rw [Category.assoc, generalLinearTwoFirstRowOpen_comp_toProjectiveLine,
-      generalLinearTwoChartToProjectiveLine, ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp,
-      hid, CommRingCat.ofHom_id, Spec.map_id, Category.id_comp]
+      generalLinearTwoChartToProjectiveLine, ← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp,
+      hid, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.id_comp]
   rw [← hfac]
   rintro _ ⟨z, rfl⟩
   exact ⟨_, rfl⟩
@@ -453,7 +455,7 @@ lemma range_generalLinearTwoProjectiveChart_subset (j : Fin 2)
 section, and over the second the matrix `!![X, 1; -1, 0]`. -/
 @[stacks 01KX "gl2_to_projective_line_surjective"]
 instance surjective_generalLinearTwoToProjectiveLine (k : Type u) [Field k] :
-    Surjective (generalLinearTwoToProjectiveLine k) := by
+    AlgebraicGeometry.Surjective (generalLinearTwoToProjectiveLine k) := by
   have hX : Set.range (projectiveLineXChart k).base ⊆
       Set.range (generalLinearTwoToProjectiveLine k).base := by
     have := range_generalLinearTwoProjectiveChart_subset k 0
@@ -475,3 +477,4 @@ instance surjective_generalLinearTwoToProjectiveLine (k : Type u) [Field k] :
 end AlgebraicGeometry
 
 end
+end Stacks

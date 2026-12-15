@@ -87,29 +87,31 @@ are `MilnorPatching.OneGeneratorFrobenius.toBase` and
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Frobenius
+open _root_.CategoryTheory Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction along a commuting square of schemes -/
 
 section Square
 
-variable {W X Y Z : Scheme.{u}} {a : W ⟶ Y} {b : Y ⟶ X} {c : W ⟶ Z} {d : Z ⟶ X}
+variable {W X Y Z : AlgebraicGeometry.Scheme.{u}} {a : W ⟶ Y} {b : Y ⟶ X} {c : W ⟶ Z} {d : Z ⟶ X}
 
 /-- **The canonical comparison of the two double restrictions attached to a commuting square
 of schemes, on all sheaves of modules.** Given `a ≫ b = c ≫ d`, restricting along `b` and then
 along `a` agrees with restricting along `d` and then along `c`, because pullback is
 pseudofunctorial. -/
 noncomputable def modulesPullbackSquareIso (h : a ≫ b = c ≫ d) :
-    Scheme.Modules.pullback b ⋙ Scheme.Modules.pullback a ≅
-      Scheme.Modules.pullback d ⋙ Scheme.Modules.pullback c :=
-  Scheme.Modules.pullbackComp a b ≪≫ Scheme.Modules.pullbackCongr h ≪≫
-    (Scheme.Modules.pullbackComp c d).symm
+    AlgebraicGeometry.Scheme.Modules.pullback b ⋙ AlgebraicGeometry.Scheme.Modules.pullback a ≅
+      AlgebraicGeometry.Scheme.Modules.pullback d ⋙ AlgebraicGeometry.Scheme.Modules.pullback c :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp a b ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackCongr h ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp c d).symm
 
 /-- **The canonical comparison of the two double restrictions of a vector bundle attached to a
 commuting square of schemes.** This is `AlgebraicGeometry.modulesPullbackSquareIso`
@@ -124,14 +126,14 @@ noncomputable def vectPullbackSquareIso (h : a ≫ b = c ≫ d) :
 /-- The comparison of `AlgebraicGeometry.vectPullbackSquareIso` is the one of
 `AlgebraicGeometry.modulesPullbackSquareIso` on underlying sheaves of modules. -/
 @[simp]
-lemma vectPullbackSquareIso_hom_app_hom (h : a ≫ b = c ≫ d) (M : X.Vect) :
+lemma vectPullbackSquareIso_hom_app_hom (h : a ≫ b = c ≫ d) (M : (AlgebraicGeometry.Scheme.Vect X)) :
     ((vectPullbackSquareIso h).hom.app M).hom = (modulesPullbackSquareIso h).hom.app M.obj :=
   rfl
 
 /-- The inverse comparison of `AlgebraicGeometry.vectPullbackSquareIso` is the one of
 `AlgebraicGeometry.modulesPullbackSquareIso` on underlying sheaves of modules. -/
 @[simp]
-lemma vectPullbackSquareIso_inv_app_hom (h : a ≫ b = c ≫ d) (M : X.Vect) :
+lemma vectPullbackSquareIso_inv_app_hom (h : a ≫ b = c ≫ d) (M : (AlgebraicGeometry.Scheme.Vect X)) :
     ((vectPullbackSquareIso h).inv.app M).hom = (modulesPullbackSquareIso h).inv.app M.obj :=
   rfl
 
@@ -139,7 +141,7 @@ end Square
 
 /-! ### Frobenius pullback commutes with restriction -/
 
-variable {X Y : Scheme.{u}} (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
   (hY : IsInCharacteristic Y p) (g : X ⟶ Y)
 
 /-- **The Frobenius comparison on all sheaves of modules is the comparison of the Frobenius
@@ -163,7 +165,7 @@ lemma frobeniusVectPullbackIso_eq_vectPullbackSquareIso :
 /-- The comparison of `AlgebraicGeometry.frobeniusVectPullbackIso` is the one of
 `AlgebraicGeometry.frobeniusModulesPullbackIso` on underlying sheaves of modules. -/
 @[simp]
-lemma frobeniusVectPullbackIso_hom_app_hom (M : Y.Vect) :
+lemma frobeniusVectPullbackIso_hom_app_hom (M : (AlgebraicGeometry.Scheme.Vect Y)) :
     ((frobeniusVectPullbackIso g p hX hY).hom.app M).hom =
       (frobeniusModulesPullbackIso g p hX hY).hom.app M.obj :=
   rfl
@@ -171,7 +173,7 @@ lemma frobeniusVectPullbackIso_hom_app_hom (M : Y.Vect) :
 /-- The inverse comparison of `AlgebraicGeometry.frobeniusVectPullbackIso` is the one of
 `AlgebraicGeometry.frobeniusModulesPullbackIso` on underlying sheaves of modules. -/
 @[simp]
-lemma frobeniusVectPullbackIso_inv_app_hom (M : Y.Vect) :
+lemma frobeniusVectPullbackIso_inv_app_hom (M : (AlgebraicGeometry.Scheme.Vect Y)) :
     ((frobeniusVectPullbackIso g p hX hY).inv.app M).hom =
       (frobeniusModulesPullbackIso g p hX hY).inv.app M.obj :=
   rfl
@@ -216,34 +218,34 @@ theorem toMod_comp_modToExc : toMod A J ≫ modToExc A f J = toCtr A f ≫ ctrTo
 `AlgebraicGeometry.OneGeneratorSquare.toMod_comp_modToExc`; `Spec.map` is contravariant, so
 the composite through the modification is `Spec.map (modToExc …) ≫ Spec.map (toMod …)`. -/
 theorem specMap_square :
-    Spec.map (modToExc A f J) ≫ Spec.map (toMod A J) =
-      Spec.map (ctrToExc A f J) ≫ Spec.map (toCtr A f) := by
-  rw [← Spec.map_comp, ← Spec.map_comp, toMod_comp_modToExc]
+    AlgebraicGeometry.Spec.map (modToExc A f J) ≫ AlgebraicGeometry.Spec.map (toMod A J) =
+      AlgebraicGeometry.Spec.map (ctrToExc A f J) ≫ AlgebraicGeometry.Spec.map (toCtr A f) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, toMod_comp_modToExc]
 
 /-- **The canonical comparison of the two double restrictions to the exceptional corner, on
 all sheaves of modules**, the instance of `AlgebraicGeometry.modulesPullbackSquareIso` for the
 commuting square `AlgebraicGeometry.OneGeneratorSquare.specMap_square`. -/
 noncomputable def squareModulesIso :
-    Scheme.Modules.pullback (Spec.map (toMod A J)) ⋙
-        Scheme.Modules.pullback (Spec.map (modToExc A f J)) ≅
-      Scheme.Modules.pullback (Spec.map (toCtr A f)) ⋙
-        Scheme.Modules.pullback (Spec.map (ctrToExc A f J)) :=
+    AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (toMod A J)) ⋙
+        AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (modToExc A f J)) ≅
+      AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (toCtr A f)) ⋙
+        AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (ctrToExc A f J)) :=
   modulesPullbackSquareIso (specMap_square A f J)
 
 /-- **The canonical comparison of the two double restrictions of a vector bundle to the
 exceptional corner**, the instance of `AlgebraicGeometry.vectPullbackSquareIso` for the
 commuting square `AlgebraicGeometry.OneGeneratorSquare.specMap_square`. -/
 noncomputable def squareVectIso :
-    Scheme.Vect.pullback (Spec.map (toMod A J)) ⋙
-        Scheme.Vect.pullback (Spec.map (modToExc A f J)) ≅
-      Scheme.Vect.pullback (Spec.map (toCtr A f)) ⋙
-        Scheme.Vect.pullback (Spec.map (ctrToExc A f J)) :=
+    Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toMod A J)) ⋙
+        Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (modToExc A f J)) ≅
+      Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toCtr A f)) ⋙
+        Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (ctrToExc A f J)) :=
   vectPullbackSquareIso (specMap_square A f J)
 
 /-- The comparison of `AlgebraicGeometry.OneGeneratorSquare.squareVectIso` is the one of
 `AlgebraicGeometry.OneGeneratorSquare.squareModulesIso` on underlying sheaves of modules. -/
 @[simp]
-lemma squareVectIso_hom_app_hom (M : (Spec (.of A)).Vect) :
+lemma squareVectIso_hom_app_hom (M : (AlgebraicGeometry.Scheme.Vect (AlgebraicGeometry.Spec (.of A)))) :
     ((squareVectIso A f J).hom.app M).hom = (squareModulesIso A f J).hom.app M.obj :=
   vectPullbackSquareIso_hom_app_hom _ M
 
@@ -251,7 +253,7 @@ lemma squareVectIso_hom_app_hom (M : (Spec (.of A)).Vect) :
 of `AlgebraicGeometry.OneGeneratorSquare.squareModulesIso` on underlying sheaves of
 modules. -/
 @[simp]
-lemma squareVectIso_inv_app_hom (M : (Spec (.of A)).Vect) :
+lemma squareVectIso_inv_app_hom (M : (AlgebraicGeometry.Scheme.Vect (AlgebraicGeometry.Spec (.of A)))) :
     ((squareVectIso A f J).inv.app M).hom = (squareModulesIso A f J).inv.app M.obj :=
   vectPullbackSquareIso_inv_app_hom _ M
 
@@ -265,21 +267,21 @@ theorem natCast_quotient_eq_zero (p : ℕ) (hp : (p : A) = 0) (𝔞 : Ideal A) :
 variable (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
 
 /-- `Spec A` is in characteristic `p`. -/
-noncomputable abbrev charBase : IsInCharacteristic (Spec (.of A)) p :=
+noncomputable abbrev charBase : IsInCharacteristic (AlgebraicGeometry.Spec (.of A)) p :=
   isInCharacteristic_spec A p hp
 
 /-- The modification `Spec (A ⧸ J)` is in characteristic `p`. -/
-noncomputable abbrev charMod : IsInCharacteristic (Spec (.of (A ⧸ J))) p :=
+noncomputable abbrev charMod : IsInCharacteristic (AlgebraicGeometry.Spec (.of (A ⧸ J))) p :=
   isInCharacteristic_spec (A ⧸ J) p (natCast_quotient_eq_zero A p hp J)
 
 /-- The centre `Spec (A ⧸ fA)` is in characteristic `p`. -/
-noncomputable abbrev charCtr : IsInCharacteristic (Spec (.of (A ⧸ Ideal.span {f}))) p :=
+noncomputable abbrev charCtr : IsInCharacteristic (AlgebraicGeometry.Spec (.of (A ⧸ Ideal.span {f}))) p :=
   isInCharacteristic_spec (A ⧸ Ideal.span {f}) p
     (natCast_quotient_eq_zero A p hp (Ideal.span {f}))
 
 /-- The exceptional corner `Spec (A ⧸ (J + fA))` is in characteristic `p`. -/
 noncomputable abbrev charExc :
-    IsInCharacteristic (Spec (.of (A ⧸ (J ⊔ Ideal.span {f})))) p :=
+    IsInCharacteristic (AlgebraicGeometry.Spec (.of (A ⧸ (J ⊔ Ideal.span {f})))) p :=
   isInCharacteristic_spec (A ⧸ (J ⊔ Ideal.span {f})) p
     (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f}))
 
@@ -288,3 +290,4 @@ end OneGeneratorSquare
 end AlgebraicGeometry
 
 end
+end Stacks

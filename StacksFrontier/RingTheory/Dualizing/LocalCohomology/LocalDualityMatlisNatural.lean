@@ -45,9 +45,10 @@ Two statements compose, and both are natural in `K`:
 * [Stacks Project, Tag 0A7C](https://stacks.math.columbia.edu/tag/0A7C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open Stacks.LocalCohomology.CechFormula
 
 attribute [local instance] HasDerivedCategory.standard
@@ -170,3 +171,4 @@ theorem localDualityMatlisEquiv_comp [Injective E] (n : ℤ)
 end Dualizing.LocalDuality
 
 end
+end Stacks

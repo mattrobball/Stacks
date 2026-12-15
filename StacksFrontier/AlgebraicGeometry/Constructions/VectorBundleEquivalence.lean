@@ -204,18 +204,20 @@ isomorphism between two of them is expensive to check.
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **A split subobject of a quasi-coherent module on a scheme is quasi-coherent.** A split
 epimorphism `r` with section `i` exhibits its target as the coequalizer of `𝟙` and the
 complementary idempotent `r ≫ i`, and quasi-coherence is stable under colimits. -/
-theorem Scheme.Modules.isQuasicoherent_of_split {X : Scheme.{u}} {F H : X.Modules}
+theorem Scheme.Modules.isQuasicoherent_of_split {X : AlgebraicGeometry.Scheme.{u}} {F H : X.Modules}
     (i : F ⟶ H) (r : H ⟶ F) (hir : i ≫ r = 𝟙 F) (hH : H.IsQuasicoherent) :
     F.IsQuasicoherent := by
   have hcond : (𝟙 H) ≫ r = (r ≫ i) ≫ r := by
@@ -235,7 +237,7 @@ theorem Scheme.Modules.isQuasicoherent_of_split {X : Scheme.{u}} {F H : X.Module
 
 namespace AbstractCone
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Quasi-coherence of the direct image of a cone -/
 
@@ -372,7 +374,7 @@ theorem isQuasicoherent_piece_natCast (X : AbstractCone S) (n : ℕ) :
     (X.grading.piece (n : ℤ)).IsQuasicoherent := by
   let N : ℕ → S.Modules := fun m => X.grading.piece (m : ℤ)
   exact Scheme.Modules.isQuasicoherent_of_split (X := S) (F := N n) (H := ∐ N) (Sigma.ι N n)
-    (Sigma.desc (Function.update (β := fun m : ℕ => N m ⟶ N n) (fun _ => 0) n (𝟙 (N n))))
+    (Limits.Sigma.desc (Function.update (β := fun m : ℕ => N m ⟶ N n) (fun _ => 0) n (𝟙 (N n))))
     ((Sigma.ι_comp_desc _ n).trans (Function.update_self n _ _))
     ((SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso X.coprodIsoPushforward.symm
       X.isQuasicoherent_pushforward)
@@ -421,7 +423,7 @@ theorem ext_f {φ ψ : Hom X Y} (h : φ.f = ψ.f) : φ = ψ := by
 over `S` turns the map on functions into the canonical map `Γ(CY, pY⁻¹U) ⟶ Γ(CX, pX⁻¹U)`:
 substituting the identification removes the transport, after which the two opens agree and the
 restriction in `appLE` is the identity. -/
-theorem c_app_eq_appLE {CX CY : Scheme.{u}} {pX : CX ⟶ S} {pY : CY ⟶ S}
+theorem c_app_eq_appLE {CX CY : AlgebraicGeometry.Scheme.{u}} {pX : CX ⟶ S} {pY : CY ⟶ S}
     {f : CX ⟶ CY} (comm : f ≫ pY = pX) (U : S.Opens)
     (hle : pX ⁻¹ᵁ U ≤ f ⁻¹ᵁ (pY ⁻¹ᵁ U)) (a : CY.presheaf.obj (op (pY ⁻¹ᵁ U))) :
     (comm ▸ f.c.app (op (pY ⁻¹ᵁ U)) a : CX.presheaf.obj (op (pX ⁻¹ᵁ U))) =
@@ -435,7 +437,7 @@ that map are the canonical maps `Γ(C_Y, π'⁻¹U) ⟶ Γ(C_X, π⁻¹U)`, whic
 of pushed-forward structure sheaves attached to the morphism of total spaces over `S`; the
 projection of the target being affine, that morphism determines it. -/
 theorem f_eq_of_pullback_eq {φ ψ : Hom X Y} (h : φ.pullback = ψ.pullback) : φ.f = ψ.f := by
-  have : IsAffineHom (Over.mk Y.π).hom := Y.isAffine
+  have : AlgebraicGeometry.IsAffineHom (Over.mk Y.π).hom := Y.isAffine
   have key : Stacks.AffineAlgebraEquivalence.pushforwardAlgebraMap
         (Over.homMk φ.f φ.comm : Over.mk X.π ⟶ Over.mk Y.π) =
       Stacks.AffineAlgebraEquivalence.pushforwardAlgebraMap
@@ -473,7 +475,7 @@ theorem ext_graded {φ ψ : Hom X Y} (h : φ.graded = ψ.graded) : φ = ψ :=
 /-- The transport along the identification of the structure morphism of the source of a morphism
 over `S` does not move the unit section: substituting the identification removes the transport,
 after which the statement is that a pullback of functions is a homomorphism of rings. -/
-theorem comm_transport_one {C₁ C₂ : Scheme.{u}} {p₁ : C₁ ⟶ S} {p₂ : C₂ ⟶ S} {f : C₁ ⟶ C₂}
+theorem comm_transport_one {C₁ C₂ : AlgebraicGeometry.Scheme.{u}} {p₁ : C₁ ⟶ S} {p₂ : C₂ ⟶ S} {f : C₁ ⟶ C₂}
     (c : f ≫ p₂ = p₁) (U : S.Opens) :
     (c ▸ f.c.app (op (p₂ ⁻¹ᵁ U)) (1 : C₂.presheaf.obj (op (p₂ ⁻¹ᵁ U))) :
       C₁.presheaf.obj (op (p₁ ⁻¹ᵁ U))) = 1 := by
@@ -533,7 +535,7 @@ theorem isSymmetricAlgebra_id_of_isIso (X : AbstractCone S)
 /-- A presentation of a cone over `S` as the relative spectrum of the symmetric algebra of an
 `𝒪_S`-module `E`: a cone whose direct-image algebra is the symmetric algebra of `E` on a
 degree-one generator which is an isomorphism onto the degree-one piece. -/
-structure SymmetricPresentation (S : Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf) where
+structure SymmetricPresentation (S : AlgebraicGeometry.Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf) where
   /-- The underlying cone. -/
   cone : AbstractCone S
   /-- The degree-one generator. -/
@@ -578,12 +580,12 @@ end AbstractCone
 
 namespace VectorBundle
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The degree-one piece of a vector bundle, as a contravariant functor** of the bundle: the
 underlying `𝒪_S`-module of `(π_* 𝒪_V)_1`, with a morphism of vector bundles acting by the
 degree-one component of its graded part. -/
-def degreeOneModules (S : Scheme.{u}) : (VectorBundle S)ᵒᵖ ⥤ S.Modules where
+def degreeOneModules (S : AlgebraicGeometry.Scheme.{u}) : (VectorBundle S)ᵒᵖ ⥤ S.Modules where
   obj V := V.unop.grading.piece 1
   map φ := φ.unop.graded.app 1
   map_id _ := rfl
@@ -610,14 +612,14 @@ theorem isQuasicoherent_piece_one (V : VectorBundle S) :
 
 /-- **The functor `V ↦ ℰ_1` from vector bundles over `S`, contravariantly, to quasi-coherent
 `𝒪_S`-modules.** This is one of the two functors of Tag 062N. -/
-def degreeOneFunctor (S : Scheme.{u}) :
+def degreeOneFunctor (S : AlgebraicGeometry.Scheme.{u}) :
     (VectorBundle S)ᵒᵖ ⥤ Scheme.QuasicoherentModules S :=
   ObjectProperty.lift (SheafOfModules.isQuasicoherent S.ringCatSheaf) (degreeOneModules S)
     fun V => isQuasicoherent_piece_one V.unop
 
 /-- Composing `V ↦ ℰ_1` with the inclusion of the quasi-coherent modules returns the functor
 into all `𝒪_S`-modules. -/
-def degreeOneFunctorCompι (S : Scheme.{u}) :
+def degreeOneFunctorCompι (S : AlgebraicGeometry.Scheme.{u}) :
     degreeOneFunctor S ⋙ (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι ≅
       degreeOneModules S :=
   ObjectProperty.liftCompιIso _ _ _
@@ -644,12 +646,12 @@ degree-one component of its graded part, which determines the whole graded part 
 property of the symmetric algebra; the graded part determines the map on direct images because
 the homogeneous pieces generate `π_* 𝒪_V` locally, and that map determines the morphism of total
 spaces because the projection is affine. -/
-instance faithful_degreeOneModules (S : Scheme.{u}) : (degreeOneModules S).Faithful where
+instance faithful_degreeOneModules (S : AlgebraicGeometry.Scheme.{u}) : (degreeOneModules S).Faithful where
   map_injective h :=
     Quiver.Hom.unop_inj (AbstractCone.Hom.ext_graded (graded_eq_of_app_one h))
 
 /-- **The functor `V ↦ ℰ_1` into the quasi-coherent modules is faithful.** -/
-instance faithful_degreeOneFunctor (S : Scheme.{u}) : (degreeOneFunctor S).Faithful :=
+instance faithful_degreeOneFunctor (S : AlgebraicGeometry.Scheme.{u}) : (degreeOneFunctor S).Faithful :=
   Functor.Faithful.of_comp_iso (H := degreeOneModules S) (degreeOneFunctorCompι S)
 
 /-! ### Essential surjectivity -/
@@ -658,7 +660,7 @@ instance faithful_degreeOneFunctor (S : Scheme.{u}) : (degreeOneFunctor S).Faith
 quasi-coherent `𝒪_S`-module as the degree-one piece of a cone whose direct-image algebra is its
 symmetric algebra. For `ℰ` quasi-coherent such a presentation is Tag 01M2's
 `𝐕(ℰ) = Spec_S(Sym(ℰ))`, once the grading of `π_* 𝒪_{𝐕(ℰ)}` by the `Symⁿ ℰ` is available. -/
-theorem essSurj_degreeOneFunctor (S : Scheme.{u})
+theorem essSurj_degreeOneFunctor (S : AlgebraicGeometry.Scheme.{u})
     (pres : ∀ E : SheafOfModules.{u} S.ringCatSheaf, E.IsQuasicoherent →
       AbstractCone.SymmetricPresentation S E) :
     (degreeOneFunctor S).EssSurj where
@@ -672,3 +674,4 @@ end VectorBundle
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,6 +58,7 @@ two truncations of the five-arrow exact sequence, and is proved here.
   sequence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -198,3 +199,4 @@ theorem quasiIso_natTrans_app_of_isAdmissibleShortExact {S : Type*} [Category S]
 end DifferentialGradedModule
 
 end
+end Stacks

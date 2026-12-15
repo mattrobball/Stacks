@@ -53,12 +53,12 @@ private theorem exists_splittingMorphism_isProjective_aux (C : ChowSituation.{u}
       [Fintype I] (E : I → Y.Modules) (r : I → ℕ),
       (∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (E i) (r i)) →
       ∑ i, (r i).choose 2 = n →
-      ∀ {X : Scheme.{u}} (g : Y ⟶ X), IsProjective g →
+      ∀ {X : Scheme.{u}} (g : Y ⟶ X), AlgebraicGeometry.IsProjective g →
         (∀ i, IsTwistedPullbackQuotient g (E i)) →
       ∃ T : SplittingMorphism C sY n, IsProjectiveBundleTower C sY n T ∧
         (∀ i, Stacks.WeilCohomology.HasInvertibleFiltration T.P
           ((Scheme.Modules.pullback T.π).obj (E i)) (r i)) ∧
-        IsProjective (T.π ≫ g) := by
+        AlgebraicGeometry.IsProjective (T.π ≫ g) := by
   classical
   intro n
   induction n using Nat.strong_induction_on with
@@ -75,7 +75,7 @@ private theorem exists_splittingMorphism_isProjective_aux (C : ChowSituation.{u}
       · exact Stacks.WeilCohomology.hasInvertibleFiltration_of_rank_le_one _ (r i)
           (@AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ _ (𝟙 Y) (E i) (r i) (hE i))
           (hr i)
-      · change IsProjective (𝟙 Y ≫ g)
+      · change AlgebraicGeometry.IsProjective (𝟙 Y ≫ g)
         rw [Category.id_comp]
         exact hg
     -- some rank exceeds one: the bottom layer is the projective bundle of that module
@@ -98,7 +98,7 @@ private theorem exists_splittingMorphism_isProjective_aux (C : ChowSituation.{u}
           @AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ _ D.π (E j) (r j) (hE j)
     -- the bottom layer is projective over `X`, and the next modules are twisted quotients of
     -- pullbacks along it
-    have hDproj : IsProjective (D.π ≫ g) := (hTw i).isProjective_bundleProj_comp hg
+    have hDproj : AlgebraicGeometry.IsProjective (D.π ≫ g) := (hTw i).isProjective_bundleProj_comp hg
     have hTw' : ∀ j, IsTwistedPullbackQuotient (D.π ≫ g)
         (Function.update (fun j ↦ (Scheme.Modules.pullback D.π).obj (E j)) i D.sub j) := by
       intro j
@@ -183,7 +183,7 @@ theorem exists_splittingMorphism_isProjective (C : ChowSituation.{u}) {X : Schem
     (r : I → ℕ)
     (hE : ∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (E i) (r i)) :
     ∃ T : SplittingMorphism C sX (∑ i, (r i).choose 2),
-      IsProjective T.π ∧ Flat T.π ∧
+      AlgebraicGeometry.IsProjective T.π ∧ Flat T.π ∧
       AlgebraicGeometry.RelativeDimension T.π (∑ i, (r i).choose 2) ∧
       UniversallyChowInjective C T.π (∑ i, (r i).choose 2) T.relDim ∧
       (∀ i, Stacks.WeilCohomology.HasInvertibleFiltration T.P
@@ -197,7 +197,7 @@ theorem exists_splittingMorphism_isProjective (C : ChowSituation.{u}) {X : Schem
     exact isTwistedPullbackQuotient_id (E i)
       (Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree (E i))
   obtain ⟨T, htower, hfilt, hproj⟩ :=
-    exists_splittingMorphism_isProjective_aux C _ sX I E r hE rfl (𝟙 X) (isProjective_id X) hTw
+    exists_splittingMorphism_isProjective_aux C _ sX I E r hE rfl (𝟙 X) (AlgebraicGeometry.isProjective_id X) hTw
   rw [Category.comp_id] at hproj
   exact ⟨T, hproj, inferInstance, T.relDim, htower.universallyChowInjective, hfilt,
     htower.chowCohomologyTotalRestriction_injective⟩

@@ -59,9 +59,9 @@ This is a **reduction**, not a carrier: the invertibility of the restrictions is
 here, so this declaration carries no `@[stacks]` registration. -/
 @[ega "0 6.7.6" "partial"]
 public theorem isIso_pullbackInternalHomMap_of_isIso_over
-    [F.IsFinitePresentationOnSite]
+    [(IsFinitePresentationOnSite F)]
     (hres : ∀ V : {V : Y.C //
-        _root_.SheafOfModules.HasFiniteGlobalPresentation (F.over V)},
+        HasFiniteGlobalPresentation (F.over V)},
       IsIso ((pullbackInternalHomMap f F G).over (f.u.obj V.val))) :
     IsIso (pullbackInternalHomMap f F G) :=
   Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_over

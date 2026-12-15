@@ -124,12 +124,14 @@ of axiom (B), which is what makes the bare attribute honest.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open CochainComplex.HomComplex
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### The degree shift functor on graded modules -/
 
@@ -1261,3 +1263,4 @@ theorem exists_longExact_homotopyHomShift_of_gradedInjective
       (symm_homCohomologyEquivHomotopyHom_precomp A g (n + 1)) (hex₃ n)
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

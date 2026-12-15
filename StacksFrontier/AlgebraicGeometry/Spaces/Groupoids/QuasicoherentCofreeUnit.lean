@@ -29,15 +29,17 @@ Stacks 077W.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasicoherentModule
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   (hsflat : IsFlat B S hS G.source.hom) (hsqc : IsQuasiCompact B S hS G.source.hom)
   (hsqs : IsQuasiSeparated B S hS G.source.hom)
@@ -64,3 +66,4 @@ theorem forgetAdjunction_unit_app (M : QuasicoherentModule B S hS G) :
 end AlgebraicGeometry.Space.QuasicoherentModule
 
 end
+end Stacks

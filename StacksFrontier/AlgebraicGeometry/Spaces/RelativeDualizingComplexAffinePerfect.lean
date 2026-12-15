@@ -29,6 +29,7 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 * `RelativeDualizingPair.isAffineBaseChangePair_of_isEtaleCovering_of_isProper`: Stacks 0E60.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_spaceQuasicoherentProp
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -40,11 +41,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on small étale sites, which are not
 -- `SmallCategory`; at low priority the standard model chooses nothing where a global one exists.
@@ -57,8 +59,8 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   sheafTensor_obj_additive_inverseImageRingedSite_over
   hasMapBifunctor_sheafTensor_inverseImageRingedSite_over
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0E5V (1).** For `Y` affine and `f : X ⟶ Y` proper, flat and of finite
 presentation, with `a` the right adjoint of `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)`, the object
@@ -213,3 +215,4 @@ end RelativeDualizingPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

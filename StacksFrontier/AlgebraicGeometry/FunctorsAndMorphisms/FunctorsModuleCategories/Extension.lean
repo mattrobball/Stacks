@@ -39,11 +39,13 @@ fixing those identifications.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w x
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (A : Type u) [Ring A] {B : Type w} [Category.{x} B]
 
@@ -74,7 +76,7 @@ public noncomputable def filteredColimitExtension
     FilteredColimitExtension A F := by
   letI : EssentiallySmall.{max u v} (FinitelyPresentedModuleCat.{u, max u v} A) :=
     essentiallySmall_finitelyPresentedModuleCat A
-  let h := ObjectProperty.exists_extension_of_preservesFilteredColimits
+  let h := CategoryTheory.ObjectProperty.exists_extension_of_preservesFilteredColimits
       (finitelyPresentedModule.{u, max u v} A)
       (fun M hM => finitePresentation_isFinitelyPresentable A M hM)
       (ind_finitelyPresentedModule A) F
@@ -94,9 +96,10 @@ public theorem FilteredColimitExtension.existsUnique_iso
         (CategoryTheory.Iso.trans E₁.iso E₂.iso.symm).hom := by
   let : EssentiallySmall.{max u v} (FinitelyPresentedModuleCat.{u, max u v} A) :=
     essentiallySmall_finitelyPresentedModuleCat A
-  exact ObjectProperty.existsUnique_iso_of_preservesFilteredColimits
+  exact CategoryTheory.ObjectProperty.existsUnique_iso_of_preservesFilteredColimits
     (finitelyPresentedModule.{u, max u v} A)
     (fun M hM => finitePresentation_isFinitelyPresentable A M hM)
     (ind_finitelyPresentedModule A) E₁.functor E₂.functor E₁.iso E₂.iso
 
 end ModuleCat
+end Stacks

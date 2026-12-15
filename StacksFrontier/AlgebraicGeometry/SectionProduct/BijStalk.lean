@@ -208,32 +208,32 @@ theorem bijective_pstalkHom_sheafify_map
     {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} (φ : P ⟶ Q) (x : X)
     (h : Function.Bijective (pstalkHom φ x)) :
     Function.Bijective
-      (pstalkHom ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x) := by
-  have hnat : φ ≫ toSheafify X.presheaf (hStruct X) Q =
-      toSheafify X.presheaf (hStruct X) P ≫
-        (forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ) :=
+      (pstalkHom ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x) := by
+  have hnat : φ ≫ SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q =
+      SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P ≫
+        (forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ) :=
     (sheafifyAdjunction X.presheaf (hStruct X)).unit.naturality φ
   have hP := pstalkHom_toSheafify_bijective P x
   have hQ := pstalkHom_toSheafify_bijective Q x
   have hleft : Function.Bijective
-      (pstalkHom (toSheafify X.presheaf (hStruct X) Q) x ∘ pstalkHom φ x) := hQ.comp h
-  have hcomp : ∀ v, pstalkHom ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x
-      (pstalkHom (toSheafify X.presheaf (hStruct X) P) x v) =
-      pstalkHom (toSheafify X.presheaf (hStruct X) Q) x (pstalkHom φ x v) := by
+      (pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x ∘ pstalkHom φ x) := hQ.comp h
+  have hcomp : ∀ v, pstalkHom ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x
+      (pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) x v) =
+      pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x (pstalkHom φ x v) := by
     intro v
-    have l := pstalkHom_comp (toSheafify X.presheaf (hStruct X) P)
-      ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x v
-    have r := pstalkHom_comp φ (toSheafify X.presheaf (hStruct X) Q) x v
+    have l := pstalkHom_comp (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P)
+      ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x v
+    have r := pstalkHom_comp φ (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x v
     have e := congrArg
-      (fun α : P ⟶ (forgetFun X).obj ((sheafify X.presheaf (hStruct X)).obj Q) =>
+      (fun α : P ⟶ (forgetFun X).obj ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj Q) =>
         pstalkHom α x v) hnat
     exact l.symm.trans (e.symm.trans r)
   have hright : Function.Bijective
-      (pstalkHom ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x ∘
-        pstalkHom (toSheafify X.presheaf (hStruct X) P) x) := by
-    have : (pstalkHom ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x ∘
-        pstalkHom (toSheafify X.presheaf (hStruct X) P) x) =
-        pstalkHom (toSheafify X.presheaf (hStruct X) Q) x ∘ pstalkHom φ x := funext hcomp
+      (pstalkHom ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x ∘
+        pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) x) := by
+    have : (pstalkHom ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x ∘
+        pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) x) =
+        pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x ∘ pstalkHom φ x := funext hcomp
     rw [this]
     exact hleft
   exact (Function.Bijective.of_comp_iff _ hP).mp hright

@@ -95,7 +95,7 @@ be unsatisfiable rather than merely unavailable.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
-attribute [local instance] ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -234,7 +234,7 @@ theorem exists_isTriangulated_rightAdjoint_of_projectiveSeparator
     ∃ (G : D' ⥤ DerivedCategory 𝒜) (adj : F ⊣ G) (_ : G.CommShift ℤ), adj.IsTriangulated := by
   have := Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory 𝒜
   have := preservesColimitsOfShape_coyoneda_singleGenerator P
-  exact Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F
+  exact CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F
     (singleGenerator P) (isZero_of_rightOrthogonal_shiftClosure_single P hP)
 
 end

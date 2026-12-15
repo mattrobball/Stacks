@@ -45,9 +45,11 @@ inverse.
 * [Stacks Project, Tag 07H6](https://stacks.math.columbia.edu/tag/07H6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 universe u v w x
 
@@ -263,3 +265,4 @@ end ReindexEquiv
 end DividedPowers
 
 end
+end Stacks

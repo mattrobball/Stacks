@@ -45,15 +45,17 @@ amalgamation would be a `t ∈ R A` with `g ≫ t = g` for every `g ∈ R`, forc
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Presheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Presheaf Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- The presheaf category on the big fppf site over `S` is locally `u`-small.
 attribute [local instance] locallySmall_presheaf_bigFppfOver
@@ -65,7 +67,7 @@ variable {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 /-- A pair `(w, y)` and a section `v` of `V` lying over `w` give a point of the fibre product at
 which `y` may be evaluated: `v` lies over the restriction of `w` along the identity. -/
 theorem depProdValAtId_compat (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A)) (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
     f.app (op A) v = W.map (𝟙 A).op p.1 := by
   rw [hv]
   simp
@@ -73,14 +75,14 @@ theorem depProdValAtId_compat (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS
 /-- The value of a section `p = (w, y)` of the dependent product at a section `v` of `V` lying
 over `w`: the value of the family `y` at the identity and at `v`. -/
 def depProdValAtId (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A)) (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
     Y.left.obj (op A) :=
   p.2.app (𝟙 A) v (depProdValAtId_compat B S hS f Y p v hv)
 
 /-- The value at the identity depends only on the section of the dependent product and on the
 section of `V`, not on the compatibility proof. -/
 theorem depProdValAtId_congr (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    {p q : (depProdObj f Y).obj (op A)} (hpq : p = q) {v v' : V.obj (op A)} (hv₀ : v = v')
+    {p q : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)} (hpq : p = q) {v v' : V.obj (op A)} (hv₀ : v = v')
     (hv : f.app (op A) v = p.1) (hv' : f.app (op A) v' = q.1) :
     depProdValAtId B S hS f Y p v hv = depProdValAtId B S hS f Y q v' hv' := by
   subst hpq hv₀
@@ -88,46 +90,46 @@ theorem depProdValAtId_congr (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
 
 /-- The value at the identity lies over the given section of `V`. -/
 theorem depProdValAtId_over (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A)) (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
     Y.hom.app (op A) (depProdValAtId B S hS f Y p v hv) = v :=
   p.2.over (𝟙 A) v (depProdValAtId_compat B S hS f Y p v hv)
 
 /-- The value at the identity of a restricted section is the value of the original section at
 the restricting morphism. -/
 theorem depProdValAtId_restrict (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (g : A' ⟶ A)
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (g : A' ⟶ A)
     (v : V.obj (op A')) (hv : f.app (op A') v = W.map g.op p.1) :
-    depProdValAtId B S hS f Y ((depProdObj f Y).map g.op p) v hv = p.2.app g v hv :=
-  DepProdSection.restrict_app_of_eq p.2 g (𝟙 A') g (Category.id_comp g).symm v
-    (depProdValAtId_compat B S hS f Y ((depProdObj f Y).map g.op p) v hv) hv
+    depProdValAtId B S hS f Y ((CategoryTheory.Presheaf.depProdObj f Y).map g.op p) v hv = p.2.app g v hv :=
+  CategoryTheory.Presheaf.DepProdSection.restrict_app_of_eq p.2 g (𝟙 A') g (Category.id_comp g).symm v
+    (depProdValAtId_compat B S hS f Y ((CategoryTheory.Presheaf.depProdObj f Y).map g.op p) v hv) hv
 
 /-- The compatibility datum for the value at the identity of a restricted section. -/
 theorem depProdMap_compat (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (k : A' ⟶ A)
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (k : A' ⟶ A)
     (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
-    f.app (op A') (V.map k.op v) = ((depProdObj f Y).map k.op p).1 := by
-  rw [NatTrans.naturality_apply, hv, depProdObj_map]
+    f.app (op A') (V.map k.op v) = ((CategoryTheory.Presheaf.depProdObj f Y).map k.op p).1 := by
+  rw [NatTrans.naturality_apply, hv, CategoryTheory.Presheaf.depProdObj_map]
 
 /-- Restriction of the value at the identity is the value at the identity of the restriction. -/
 theorem depProdMap_valAtId (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (k : A' ⟶ A)
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (k : A' ⟶ A)
     (v : V.obj (op A)) (hv : f.app (op A) v = p.1) :
     Y.left.map k.op (depProdValAtId B S hS f Y p v hv) =
-      depProdValAtId B S hS f Y ((depProdObj f Y).map k.op p) (V.map k.op v)
+      depProdValAtId B S hS f Y ((CategoryTheory.Presheaf.depProdObj f Y).map k.op p) (V.map k.op v)
         (depProdMap_compat B S hS f Y p k v hv) := by
   rw [depProdValAtId_restrict B S hS f Y p k (V.map k.op v)
     (depProdMap_compat B S hS f Y p k v hv)]
   exact (p.2.naturality k (𝟙 A) v (depProdValAtId_compat B S hS f Y p v hv)).trans
     (p.2.app_congr (Category.comp_id k) (V.map k.op v)
-      (map_compat f k (𝟙 A) (depProdValAtId_compat B S hS f Y p v hv))
+      (CategoryTheory.Presheaf.map_compat f k (𝟙 A) (depProdValAtId_compat B S hS f Y p v hv))
       (depProdMap_compat B S hS f Y p k v hv))
 
 /-- Two sections of the dependent product with a common restriction take the same value there:
 the value of the restriction at the identity is the value of the original at the restricting
 morphism. -/
 theorem depProdValAtId_of_map_eq (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (g : A' ⟶ A)
-    (q : (depProdObj f Y).obj (op A')) (hpq : (depProdObj f Y).map g.op p = q)
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) {A' : BigFppfOver B S hS} (g : A' ⟶ A)
+    (q : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A')) (hpq : (CategoryTheory.Presheaf.depProdObj f Y).map g.op p = q)
     (v : V.obj (op A')) (hvp : f.app (op A') v = W.map g.op p.1)
     (hvq : f.app (op A') v = q.1) :
     p.2.app g v hvp = depProdValAtId B S hS f Y q v hvq := by
@@ -136,14 +138,14 @@ theorem depProdValAtId_of_map_eq (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S
 
 /-- A section of the dependent product is the pair of its two components. -/
 theorem depProdObj_eta (f : V ⟶ W) (Y : Over V) {A : (BigFppfOver B S hS)ᵒᵖ}
-    (p : (depProdObj f Y).obj A) : (⟨p.1, p.2⟩ : (depProdObj f Y).obj A) = p :=
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj A) : (⟨p.1, p.2⟩ : (CategoryTheory.Presheaf.depProdObj f Y).obj A) = p :=
   rfl
 
 /-! ### Gluing: the base component -/
 
 /-- The family of base sections of a family of sections of the dependent product. -/
 def depProdBaseFamily (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS} {R : Sieve A}
-    (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows) :
+    (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows) :
     Presieve.FamilyOfElements W R.arrows :=
   fun _ g hg => (x g hg).1
 
@@ -151,14 +153,14 @@ def depProdBaseFamily (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS} {R : S
 member of the original family at `g`. -/
 @[simp]
 theorem depProdBaseFamily_apply (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS} {R : Sieve A}
-    (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
+    (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows)
     {A' : BigFppfOver B S hS} (g : A' ⟶ A) (hg : R.arrows g) :
     depProdBaseFamily B S hS f Y x g hg = (x g hg).1 :=
   rfl
 
 /-- The family of base sections of a compatible family is compatible. -/
 theorem depProdBaseFamily_compatible (f : V ⟶ W) (Y : Over V) {A : BigFppfOver B S hS}
-    {R : Sieve A} (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
+    {R : Sieve A} (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows)
     (hx : x.Compatible) : (depProdBaseFamily B S hS f Y x).Compatible := by
   intro A₁ A₂ Z g₁ g₂ f₁ f₂ h₁ h₂ e
   simp only [depProdBaseFamily_apply]
@@ -178,7 +180,7 @@ theorem mem_of_mem_pullback {A' : BigFppfOver B S hS} (h : A' ⟶ A)
 
 /-- A section of `V` lying over a restriction of the glued base section lies over the base
 section of the corresponding member of the family. -/
-theorem depProdApply_compat (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
+theorem depProdApply_compat (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows)
     {w : W.obj (op A)}
     (hw : ∀ ⦃A' : BigFppfOver B S hS⦄ (g : A' ⟶ A) (hg : R.arrows g), (x g hg).1 = W.map g.op w)
     {A'' : BigFppfOver B S hS} (g : A'' ⟶ A) (hg : R.arrows g) (u : V.obj (op A''))
@@ -189,26 +191,26 @@ theorem depProdApply_compat (x : Presieve.FamilyOfElements (depProdObj f Y) R.ar
 
 /-- The value of a family of elements of the dependent product depends on its arrow only
 through that arrow's value. -/
-theorem depProdFamily_congr_arrow (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
+theorem depProdFamily_congr_arrow (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows)
     {A' : BigFppfOver B S hS} {g g' : A' ⟶ A} (hgg : g = g') (hg : R.arrows g)
     (hg' : R.arrows g') : x g hg = x g' hg' := by
   subst hgg
   rfl
 
 /-- The compatibility datum for the local values of the glued family. -/
-theorem depProdGlueFamily_compat (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
+theorem depProdGlueFamily_compat (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows)
     {w : W.obj (op A)}
     (hw : ∀ ⦃A' : BigFppfOver B S hS⦄ (g : A' ⟶ A) (hg : R.arrows g), (x g hg).1 = W.map g.op w)
     {A' : BigFppfOver B S hS} (h : A' ⟶ A) (v : V.obj (op A'))
     (hv : f.app (op A') v = W.map h.op w) {A'' : BigFppfOver B S hS} (k : A'' ⟶ A')
     (hk : R.arrows (k ≫ h)) :
     f.app (op A'') (V.map k.op v) = (x (k ≫ h) hk).1 :=
-  depProdApply_compat B S hS x hw (k ≫ h) hk (V.map k.op v) (map_compat f k h hv)
+  depProdApply_compat B S hS x hw (k ≫ h) hk (V.map k.op v) (CategoryTheory.Presheaf.map_compat f k h hv)
 
 /-- The local values out of which the value of the glued family at `(h, v)` is built: at
 `k : A'' ⟶ A'` with `k ≫ h` in the sieve, the value of the member `x (k ≫ h)` at the identity
 of `A''` and at the restriction of `v`. -/
-def depProdGlueFamily (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
+def depProdGlueFamily (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows)
     {w : W.obj (op A)}
     (hw : ∀ ⦃A' : BigFppfOver B S hS⦄ (g : A' ⟶ A) (hg : R.arrows g), (x g hg).1 = W.map g.op w)
     {A' : BigFppfOver B S hS} (h : A' ⟶ A) (v : V.obj (op A'))
@@ -220,7 +222,7 @@ def depProdGlueFamily (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
 /-- The member of `AlgebraicGeometry.Space.depProdGlueFamily` at `k` is the value of the member
 `x (k ≫ h)` at the identity and at the restriction of `v` along `k`. -/
 @[simp]
-theorem depProdGlueFamily_apply (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows)
+theorem depProdGlueFamily_apply (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows)
     {w : W.obj (op A)}
     (hw : ∀ ⦃A' : BigFppfOver B S hS⦄ (g : A' ⟶ A) (hg : R.arrows g), (x g hg).1 = W.map g.op w)
     {A' : BigFppfOver B S hS} (h : A' ⟶ A) (v : V.obj (op A'))
@@ -234,7 +236,7 @@ theorem depProdGlueFamily_apply (x : Presieve.FamilyOfElements (depProdObj f Y) 
 /-- The local values `AlgebraicGeometry.Space.depProdGlueFamily` of a compatible family form a
 compatible family. -/
 theorem depProdGlueFamily_compatible
-    (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows) (hx : x.Compatible)
+    (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows) (hx : x.Compatible)
     {w : W.obj (op A)}
     (hw : ∀ ⦃A' : BigFppfOver B S hS⦄ (g : A' ⟶ A) (hg : R.arrows g), (x g hg).1 = W.map g.op w)
     {A' : BigFppfOver B S hS} (h : A' ⟶ A) (v : V.obj (op A'))
@@ -258,7 +260,7 @@ theorem depProdGlueFamily_compatible
 
 variable (hYt : Presieve.IsSheaf (BigFppfOver.topology B S hS) Y.left)
   (hR : R ∈ BigFppfOver.topology B S hS A)
-  (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows) (hx : x.Compatible)
+  (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows) (hx : x.Compatible)
   {w : W.obj (op A)}
   (hw : ∀ ⦃A' : BigFppfOver B S hS⦄ (g : A' ⟶ A) (hg : R.arrows g), (x g hg).1 = W.map g.op w)
 
@@ -302,7 +304,7 @@ include hYt hR hx hw in
 theorem depProdGlueVal_naturality {A₁ A₂ : BigFppfOver B S hS} (k : A₂ ⟶ A₁) (h : A₁ ⟶ A)
     (v : V.obj (op A₁)) (hv : f.app (op A₁) v = W.map h.op w) :
     Y.left.map k.op (depProdGlueVal B S hS hYt hR x hx hw h v hv) =
-      depProdGlueVal B S hS hYt hR x hx hw (k ≫ h) (V.map k.op v) (map_compat f k h hv) := by
+      depProdGlueVal B S hS hYt hR x hx hw (k ≫ h) (V.map k.op v) (CategoryTheory.Presheaf.map_compat f k h hv) := by
   refine (hYt (R.pullback (k ≫ h))
     ((BigFppfOver.topology B S hS).pullback_stable (k ≫ h) hR)).isSeparatedFor.ext
       fun A₃ m hm => ?_
@@ -310,26 +312,26 @@ theorem depProdGlueVal_naturality {A₁ A₂ : BigFppfOver B S hS} (k : A₂ ⟶
       Y.left.map (m ≫ k).op (depProdGlueVal B S hS hYt hR x hx hw h v hv) := by
     rw [op_comp, Functor.map_comp_apply]
   rw [hLHS, depProdGlueVal_spec B S hS hYt hR x hx hw (k ≫ h) (V.map k.op v)
-    (map_compat f k h hv) m hm]
+    (CategoryTheory.Presheaf.map_compat f k h hv) m hm]
   exact depProdGlueVal_restrict_eq B S hS hYt hR x hx hw h v hv (m ≫ k) (m ≫ (k ≫ h))
     (Category.assoc m k h).symm hm (V.map m.op (V.map k.op v))
     (by rw [← Functor.map_comp_apply, ← op_comp])
-    (depProdGlueFamily_compat B S hS x hw (k ≫ h) (V.map k.op v) (map_compat f k h hv) m hm)
+    (depProdGlueFamily_compat B S hS x hw (k ≫ h) (V.map k.op v) (CategoryTheory.Presheaf.map_compat f k h hv) m hm)
 
 /-- The glued value at `(h₀, v)` is the value of a section `p` at `(e, v)` as soon as the
 restrictions of `p` along the `k ≫ e` are the members of the family `x` at the `k ≫ h₀`. -/
 private theorem depProdGlueVal_eq_app_of_restrict {A₀ A' : BigFppfOver B S hS}
-    (p : (depProdObj f Y).obj (op A₀)) (e : A' ⟶ A₀) (h₀ : A' ⟶ A) (v : V.obj (op A'))
+    (p : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A₀)) (e : A' ⟶ A₀) (h₀ : A' ⟶ A) (v : V.obj (op A'))
     (hv : f.app (op A') v = W.map h₀.op w) (hv' : f.app (op A') v = W.map e.op p.1)
     (hp : ∀ {A₃ : BigFppfOver B S hS} (k : A₃ ⟶ A') (hk : R.arrows (k ≫ h₀)),
-      (depProdObj f Y).map (k ≫ e).op p = x (k ≫ h₀) hk) :
+      (CategoryTheory.Presheaf.depProdObj f Y).map (k ≫ e).op p = x (k ≫ h₀) hk) :
     depProdGlueVal B S hS hYt hR x hx hw h₀ v hv = p.2.app e v hv' := by
   refine (hYt (R.pullback h₀)
     ((BigFppfOver.topology B S hS).pullback_stable h₀ hR)).isSeparatedFor.ext
       fun A₃ k hk => ?_
   rw [depProdGlueVal_spec B S hS hYt hR x hx hw h₀ v hv k hk, p.2.naturality k e v hv']
   exact (depProdValAtId_of_map_eq B S hS f Y p (k ≫ e) (x (k ≫ h₀) hk) (hp k hk)
-    (V.map k.op v) (map_compat f k e hv')
+    (V.map k.op v) (CategoryTheory.Presheaf.map_compat f k e hv')
     (depProdGlueFamily_compat B S hS x hw h₀ v hv k hk)).symm
 
 include hYt hR hx hw in
@@ -355,7 +357,7 @@ variable {f : V ⟶ W} {Y : Over V} {A : BigFppfOver B S hS} {R : Sieve A}
   (hV : Presieve.IsSeparated (BigFppfOver.topology B S hS) V)
   (hYt : Presieve.IsSheaf (BigFppfOver.topology B S hS) Y.left)
   (hR : R ∈ BigFppfOver.topology B S hS A)
-  (x : Presieve.FamilyOfElements (depProdObj f Y) R.arrows) (hx : x.Compatible)
+  (x : Presieve.FamilyOfElements (CategoryTheory.Presheaf.depProdObj f Y) R.arrows) (hx : x.Compatible)
   {w : W.obj (op A)}
   (hw : ∀ ⦃A' : BigFppfOver B S hS⦄ (g : A' ⟶ A) (hg : R.arrows g), (x g hg).1 = W.map g.op w)
 
@@ -374,8 +376,8 @@ theorem depProdGlueVal_over {A' : BigFppfOver B S hS} (h : A' ⟶ A) (v : V.obj 
 
 include hV hYt hR hx hw in
 /-- The glued section of the dependent product over `A`, lying over the glued base section. -/
-def depProdGlueSection : DepProdSection f Y A w :=
-  DepProdSection.mk' (fun h v hv => depProdGlueVal B S hS hYt hR x hx hw h v hv)
+def depProdGlueSection : CategoryTheory.Presheaf.DepProdSection f Y A w :=
+  CategoryTheory.Presheaf.DepProdSection.mk' (fun h v hv => depProdGlueVal B S hS hYt hR x hx hw h v hv)
     (fun h v hv => depProdGlueVal_over B S hS hV hYt hR x hx hw h v hv)
     (fun k h v hv => depProdGlueVal_naturality B S hS hYt hR x hx hw k h v hv)
 
@@ -386,7 +388,7 @@ theorem depProdGlueSection_app {A' : BigFppfOver B S hS} (h : A' ⟶ A) (v : V.o
     (hv : f.app (op A') v = W.map h.op w) :
     (depProdGlueSection B S hS hV hYt hR x hx hw).app h v hv =
       depProdGlueVal B S hS hYt hR x hx hw h v hv :=
-  DepProdSection.mk'_app _ _ _ h v hv
+  CategoryTheory.Presheaf.DepProdSection.mk'_app _ _ _ h v hv
 
 end GlueSection
 
@@ -398,7 +400,7 @@ theorem isSheaf_depProdObj_of_isSeparated (f : V ⟶ W) (Y : Over V)
     (hV : Presieve.IsSeparated (BigFppfOver.topology B S hS) V)
     (hW : Presheaf.IsSheaf (BigFppfOver.topology B S hS) W)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left) :
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS) (depProdObj f Y) := by
+    Presheaf.IsSheaf (BigFppfOver.topology B S hS) (CategoryTheory.Presheaf.depProdObj f Y) := by
   have hWt : Presieve.IsSheaf (BigFppfOver.topology B S hS) W :=
     (isSheaf_iff_isSheaf_of_type _ W).1 hW
   have hYt : Presieve.IsSheaf (BigFppfOver.topology B S hS) Y.left :=
@@ -414,21 +416,21 @@ theorem isSheaf_depProdObj_of_isSeparated (f : V ⟶ W) (Y : Over V)
   refine ⟨⟨w, depProdGlueSection B S hS hV hYt hR x hx hw⟩, ?_, ?_⟩
   · intro A'' g hg
     refine Eq.trans ?_ (depProdObj_eta B S hS f Y (x g hg))
-    refine depProdMk_ext f (hw g hg).symm ?_
+    refine CategoryTheory.Presheaf.depProdMk_ext f (hw g hg).symm ?_
     intro A' h v hv hv'
-    rw [DepProdSection.restrict_app, depProdGlueSection_app]
-    exact depProdGlueVal_eq_app B S hS hYt hR x hx hw g hg h v (comp_compat f g h hv) hv'
+    rw [CategoryTheory.Presheaf.DepProdSection.restrict_app, depProdGlueSection_app]
+    exact depProdGlueVal_eq_app B S hS hYt hR x hx hw g hg h v (CategoryTheory.Presheaf.comp_compat f g h hv) hv'
   · rintro ⟨w', y'⟩ ht'
     have h1 : w' = w := by
       refine (hWt R hR).isSeparatedFor.ext fun A'' g hg => ?_
       have key := congrArg (fun p => p.1) (ht' g hg)
       rw [hw g hg] at key
       exact key
-    refine depProdMk_ext f h1 ?_
+    refine CategoryTheory.Presheaf.depProdMk_ext f h1 ?_
     intro A' h v hv hv'
     rw [depProdGlueSection_app]
     exact (depProdGlueVal_eq_app_of_restrict B S hS hYt hR x hx hw
-      (⟨w', y'⟩ : (depProdObj f Y).obj (op A)) h h v hv' hv fun k hk => ht' (k ≫ h) hk).symm
+      (⟨w', y'⟩ : (CategoryTheory.Presheaf.depProdObj f Y).obj (op A)) h h v hv' hv fun k hk => ht' (k ≫ h) hk).symm
 
 /-- **The dependent product of presheaves on the big fppf site is a sheaf**, when `V`, `W` and
 `Y.left` are sheaves. -/
@@ -436,10 +438,11 @@ theorem isSheaf_depProdObj (f : V ⟶ W) (Y : Over V)
     (hV : Presheaf.IsSheaf (BigFppfOver.topology B S hS) V)
     (hW : Presheaf.IsSheaf (BigFppfOver.topology B S hS) W)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left) :
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS) (depProdObj f Y) :=
+    Presheaf.IsSheaf (BigFppfOver.topology B S hS) (CategoryTheory.Presheaf.depProdObj f Y) :=
   isSheaf_depProdObj_of_isSeparated B S hS f Y
     ((isSheaf_iff_isSheaf_of_type _ V).1 hV).isSeparated hW hY
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

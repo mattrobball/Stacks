@@ -36,15 +36,17 @@ subcategory cut out by the property is an algebraic stack.
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inclusion of a preimage substack is surjective on points when the point map lands in
 the substack.** Let `f : 𝒴 ⟶ 𝒳` be a 1-morphism of algebraic stacks over `S` and let `P` cut out
@@ -97,3 +99,4 @@ theorem factorsThroughSubstack_iff_range_pointsMap_subset
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -63,7 +63,7 @@ the statement is an input to the localization arguments of [Stacks, Tag 08EU] an
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -78,7 +78,7 @@ then `φ` is invertible.
 
 Invertibility is detected on the stalks, by `ExtensionByZeroModules.isIso_of_stalk_isIso`, and
 every point of `Z` lies in some `U i`, whose restriction sees that stalk. -/
-theorem isIso_of_isIso_jStar_map {ι : Type*} (U : ι → Opens Z)
+theorem _root_.Stacks.ExtensionByZeroModules.isIso_of_isIso_jStar_map {ι : Type*} (U : ι → Opens Z)
     (hU : ∀ z : Z, ∃ i, z ∈ U i) {M N : SheafOfModules.{u} O} (φ : M ⟶ N)
     (h : ∀ i, IsIso ((jStar (U i) O).map φ)) : IsIso φ := by
   refine isIso_of_stalk_isIso O φ fun z => ?_
@@ -113,7 +113,7 @@ theorem isIso_of_isIso_derivedPullback_ofRestrict {ι : Type*} (U : ι → Opens
   refine ExtensionByZeroModules.isIso_of_isIso_jStar_map (structureSheafRing X) U hU _ fun i => ?_
   have h₁ : IsIso ((jStar (U i) (structureSheafRing X)).mapDerivedCategory.map a) :=
     (NatIso.isIso_map_iff (derivedPullbackOpenRestrictionIso X (U i)) a).1 (h i)
-  exact ((jStar (U i) (structureSheafRing X)).isIso_mapDerivedCategory_map_iff a).1 h₁ n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (jStar (U i) (structureSheafRing X)) a)).1 h₁ n
 
 /-- **Invertibility in `D(𝒪_X)` is local on an open cover**, with the cover given as a supremum.
 This is `isIso_of_isIso_derivedPullback_ofRestrict` with the hypothesis in the form

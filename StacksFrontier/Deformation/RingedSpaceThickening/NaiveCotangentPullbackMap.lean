@@ -29,9 +29,10 @@ before the derived pullback is applied.
 * [Stacks Project, Tag 0E1Z](https://stacks.math.columbia.edu/tag/0E1Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -125,9 +126,10 @@ def pullbackNaiveCotangentMap :
           PresentedSquareZeroExtension.relativeComplex f) ⟶
       (show CochainComplex (SheafOfModules.{u} (structureSheafRing Y)) ℤ from
           PresentedSquareZeroExtension.relativeComplex (g ≫ f)) :=
-  ((Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+  ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
     (ComplexShape.up ℤ)).homEquiv _ _).symm (naiveCotangentPushMap g f)
 
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

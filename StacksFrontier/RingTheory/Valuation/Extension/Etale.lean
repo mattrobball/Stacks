@@ -57,13 +57,14 @@ range of `valueGroupHom` a statement about `valueGroupMap`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
-open IsLocalRing ValuationRing
+open _root_.IsLocalRing _root_.ValuationRing
 
 section EtaleExtension
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace ValuationRing
 
@@ -570,7 +571,7 @@ end EtaleExtension
 
 section Henselization
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace ValuationRing
 
@@ -1035,11 +1036,11 @@ theorem isWeaklyUnramified_henselization_and_strictHenselization
     (A Ah Ash : Type u)
     [CommRing A] [IsDomain A] [ValuationRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah]
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah]
     (ksep : Type v) [Field ksep] [Algebra (ResidueField A) ksep]
     [IsSepClosure (ResidueField A) ksep]
     [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash] [Algebra Ah Ash]
-    [IsScalarTower A Ah Ash] [IsHenselization A ksep Ash]
+    [IsScalarTower A Ah Ash] [Stacks.IsLocalRing.IsHenselization A ksep Ash]
     [IsLocalHom (algebraMap Ah Ash)] :
     ∃ (_ : IsDomain Ah) (_ : ValuationRing Ah)
       (_ : IsDomain Ash) (_ : ValuationRing Ash)
@@ -1048,24 +1049,24 @@ theorem isWeaklyUnramified_henselization_and_strictHenselization
       IsWeaklyUnramified (algebraMap A Ah) hAh ∧
         IsWeaklyUnramified (algebraMap Ah Ash) hAsh := by
   obtain ⟨eAh, heAh⟩ :=
-    IsHenselization.exists_residueFieldEquiv
+    Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
       (R := A) (L := ResidueField A) (Rh := Ah)
   let : IsLocalHom (algebraMap A Ah) :=
     isLocalHom_of_residueFieldEquiv A Ah (ResidueField A) eAh heAh
   obtain ⟨hdomAh, hvalAh, hextAh, hweakAh⟩ :=
     isWeaklyUnramified_of_ind_etale A Ah
-      (IsHenselization.ind_etale_of_universe_le
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le
         (R := A) (L := ResidueField A) (Rh := Ah))
   let : IsDomain Ah := hdomAh
   let : ValuationRing Ah := hvalAh
   obtain ⟨eAsh, heAsh⟩ :=
-    IsHenselization.exists_residueFieldEquiv
+    Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
       (R := A) (L := ksep) (Rh := Ash)
   let : IsLocalHom (algebraMap A Ash) :=
     isLocalHom_of_residueFieldEquiv A Ash ksep eAsh heAsh
   obtain ⟨hdomAsh, hvalAsh, hextAash, _⟩ :=
     isWeaklyUnramified_of_ind_etale A Ash
-      (IsHenselization.ind_etale_of_universe_le (R := A) (L := ksep) (Rh := Ash))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := A) (L := ksep) (Rh := Ash))
   let : IsDomain Ash := hdomAsh
   let : ValuationRing Ash := hvalAsh
   have hAhAshInj : Function.Injective (algebraMap Ah Ash) := by
@@ -1073,7 +1074,7 @@ theorem isWeaklyUnramified_henselization_and_strictHenselization
     intro x hx
     by_contra hne
     obtain ⟨a, c, z, ha, hc, hfac⟩ :=
-      factor_of_ind_etale A Ah (IsHenselization.ind_etale_of_universe_le
+      factor_of_ind_etale A Ah (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le
         (R := A) (L := ResidueField A) (Rh := Ah)) x hne
     have hzero : algebraMap A Ash a = 0 := by
       have h := congrArg (algebraMap Ah Ash) hfac
@@ -1087,7 +1088,7 @@ theorem isWeaklyUnramified_henselization_and_strictHenselization
         algebraMap Ah Ash a = (z : Ash) * x * algebraMap Ah Ash c := by
     intro x hx
     obtain ⟨a, c, z, ha, hc, hfac⟩ :=
-      factor_of_ind_etale A Ash (IsHenselization.ind_etale_of_universe_le
+      factor_of_ind_etale A Ash (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le
         (R := A) (L := ksep) (Rh := Ash)) x hx
     refine ⟨algebraMap A Ah a, algebraMap A Ah c, z, ?_, ?_, ?_⟩
     · intro h
@@ -1106,3 +1107,4 @@ theorem isWeaklyUnramified_henselization_and_strictHenselization
 end ValuationRing
 
 end Henselization
+end Stacks

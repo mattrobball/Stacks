@@ -35,6 +35,7 @@ degree by Mathlib's `FinTrdeg` instance for essentially-finite-type extensions.
 * [Stacks Project, Tag 04NK](https://stacks.math.columbia.edu/tag/04NK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,12 +43,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.MorphismOfGerms
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes which is locally of finite type has a finite residue-field
 transcendence degree at every point of its source: the induced germ morphism satisfies the
 condition of Tag 04NK for some natural number. -/
-theorem exists_natCast_hasResidueFieldTranscendenceDegree {U V : Scheme.{u}} (g : U ⟶ V)
-    [LocallyOfFiniteType g] (u : U) :
+theorem exists_natCast_hasResidueFieldTranscendenceDegree {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V)
+    [AlgebraicGeometry.LocallyOfFiniteType g] (u : U) :
     ∃ n : ℕ, HasResidueFieldTranscendenceDegree (n : ℕ∞) (ofSchemeHom g u) := by
   classical
   let gr : Representative (⟨U, u⟩ : GermOfScheme.{u}) ⟨V, g u⟩ :=
@@ -56,7 +58,7 @@ theorem exists_natCast_hasResidueFieldTranscendenceDegree {U V : Scheme.{u}} (g 
       hom := U.topIso.hom ≫ g
       map_point := rfl }
   let xg : gr.source.toScheme := ⟨u, gr.mem_source⟩
-  have : LocallyOfFiniteType gr.hom := inferInstanceAs (LocallyOfFiniteType (U.topIso.hom ≫ g))
+  have : AlgebraicGeometry.LocallyOfFiniteType gr.hom := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (U.topIso.hom ≫ g))
   let _ : Algebra (V.residueField (g u)) (gr.source.toScheme.residueField xg) :=
     (gr.hom.residueFieldMap xg).hom.toAlgebra
   have : Algebra.EssFiniteType (V.residueField (g u)) (gr.source.toScheme.residueField xg) :=
@@ -68,3 +70,4 @@ theorem exists_natCast_hasResidueFieldTranscendenceDegree {U V : Scheme.{u}} (g 
 end AlgebraicGeometry.MorphismOfGerms
 
 end
+end Stacks

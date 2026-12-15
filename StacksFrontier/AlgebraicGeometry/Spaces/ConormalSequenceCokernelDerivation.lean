@@ -61,16 +61,18 @@ Stacks 03LU and Equation (0619), and no `@[stacks]` attribute is claimed.
   of a closed subspace.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb W : AlgebraicSpaces B S hS}
 
 /-- **The derivation of Equation (0619) on a local section.**  The `B`-derivation of `𝒪_X` with
@@ -178,3 +180,4 @@ theorem derivationDirectImageEquiv_d_eq_zero_of_mem (Z : ClosedSubspaces B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

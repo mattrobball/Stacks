@@ -58,14 +58,16 @@ characterisation rather than by definition.
 * [Stacks Project, Tag 015J](https://stacks.math.columbia.edu/tag/015J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open StacksDraft.TotalComplexQuasiIso
 
 universe v u
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) (p : ℤ)
@@ -74,14 +76,14 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 is an isomorphism in every second degree, being an isomorphism of columns. -/
 lemma isIso_ιStupidTrunc_f_f (i j : ℤ) (hi : p ≤ i) :
     IsIso (((L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p)).f i).f j) := by
-  have := L.isIso_ιStupidTrunc_embeddingUpIntGE_f p i hi
+  have := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f L p i hi)
   infer_instance
 
 /-- In first degrees `< p` every component of the brutal truncation `σ_{≥ p}L` is zero. -/
 private lemma isZero_stupidTrunc_f_f (i j : ℤ) (hi : i < p) :
     IsZero (((L.stupidTrunc (ComplexShape.embeddingUpIntGE p)).X i).X j) :=
   ((HomologicalComplex.eval C (ComplexShape.up ℤ) j).map_isZero
-    (L.isZero_X_stupidTrunc_embeddingUpIntGE p i hi))
+    ((HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE L p i hi)))
 
 section
 
@@ -90,15 +92,15 @@ variable [L.HasTotal (ComplexShape.up ℤ)]
 /-- The inclusion of the `p`-th step of the first total filtration of `Tot(L)` is a monomorphism
 in every degree. -/
 instance mono_filtrationStepι_totalFiltration₁_f (n : ℤ) :
-    Mono ((CochainComplex.filtrationStepι L.totalFiltration₁ (op p)).f n) :=
+    Mono ((CochainComplex.filtrationStepι (totalFiltration₁ L) (op p)).f n) :=
   inferInstanceAs
-    (Mono (imageSubobject (L.totalProjector (fun i _ => p ≤ i) n)).arrow)
+    (Mono (imageSubobject ((totalProjector L (fun i _ => p ≤ i) n))).arrow)
 
 /-- The `p`-th step of the filtration of `Tot(L)` by the first coordinate is, in degree `n`, the
 image of the projector onto the summands of first coordinate `≥ p`. -/
 lemma mk_filtrationStepι_totalFiltration₁_f (n : ℤ) :
-    Subobject.mk ((CochainComplex.filtrationStepι L.totalFiltration₁ (op p)).f n) =
-      imageSubobject (L.totalProjector (fun i _ => p ≤ i) n) :=
+    Subobject.mk ((CochainComplex.filtrationStepι (totalFiltration₁ L) (op p)).f n) =
+      imageSubobject ((totalProjector L (fun i _ => p ≤ i) n)) :=
   Subobject.mk_arrow _
 
 variable [HomologicalComplex₂.HasTotal (L.stupidTrunc (ComplexShape.embeddingUpIntGE p))
@@ -113,7 +115,7 @@ def totalBrutalTruncRetraction (n : ℤ) :
         (ComplexShape.up ℤ)).X n :=
   L.totalDesc fun i j h =>
     if hi : p ≤ i then
-      haveI := L.isIso_ιStupidTrunc_f_f p i j hi
+      haveI := (Stacks.HomologicalComplex₂.isIso_ιStupidTrunc_f_f L p i j hi)
       inv (((L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p)).f i).f j) ≫
         HomologicalComplex₂.ιTotal (L.stupidTrunc (ComplexShape.embeddingUpIntGE p))
           (ComplexShape.up ℤ) i j n h
@@ -122,17 +124,17 @@ def totalBrutalTruncRetraction (n : ℤ) :
 /-- The retraction followed by the inclusion is the projector cutting out the `p`-th step of the
 first total filtration. -/
 lemma totalBrutalTruncRetraction_comp (n : ℤ) :
-    L.totalBrutalTruncRetraction p n ≫
+    (Stacks.HomologicalComplex₂.totalBrutalTruncRetraction L p n) ≫
         (HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
           (ComplexShape.up ℤ)).f n =
-      L.totalProjector (fun i _ => p ≤ i) n := by
+      (totalProjector L (fun i _ => p ≤ i) n) := by
   apply HomologicalComplex₂.total.hom_ext (ComplexShape.up ℤ)
   intro i j hij
   rw [← Category.assoc]
   dsimp only [totalBrutalTruncRetraction]
   rw [HomologicalComplex₂.ι_totalDesc, HomologicalComplex₂.ι_totalProjector]
   by_cases hi : p ≤ i
-  · have := L.isIso_ιStupidTrunc_f_f p i j hi
+  · have := (Stacks.HomologicalComplex₂.isIso_ιStupidTrunc_f_f L p i j hi)
     rw [dite_eq_left hi, ite_eq_left hi, Category.assoc, HomologicalComplex₂.ιTotal_map,
       ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
   · rw [dite_eq_right hi, ite_eq_right hi, zero_comp]
@@ -141,7 +143,7 @@ lemma totalBrutalTruncRetraction_comp (n : ℤ) :
 inclusion is a split monomorphism in every degree. -/
 lemma comp_totalBrutalTruncRetraction (n : ℤ) :
     (HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
-          (ComplexShape.up ℤ)).f n ≫ L.totalBrutalTruncRetraction p n =
+          (ComplexShape.up ℤ)).f n ≫ (Stacks.HomologicalComplex₂.totalBrutalTruncRetraction L p n) =
       𝟙 ((HomologicalComplex₂.total (L.stupidTrunc (ComplexShape.embeddingUpIntGE p))
         (ComplexShape.up ℤ)).X n) := by
   apply HomologicalComplex₂.total.hom_ext (ComplexShape.up ℤ)
@@ -150,53 +152,53 @@ lemma comp_totalBrutalTruncRetraction (n : ℤ) :
   dsimp only [totalBrutalTruncRetraction]
   rw [HomologicalComplex₂.ι_totalDesc]
   by_cases hi : p ≤ i
-  · have := L.isIso_ιStupidTrunc_f_f p i j hi
+  · have := (Stacks.HomologicalComplex₂.isIso_ιStupidTrunc_f_f L p i j hi)
     rw [dite_eq_left hi, ← Category.assoc, IsIso.hom_inv_id, Category.id_comp]
-  · exact (L.isZero_stupidTrunc_f_f p i j (by omega)).eq_of_src _ _
+  · exact ((Stacks.HomologicalComplex₂.isZero_stupidTrunc_f_f L p i j (by omega))).eq_of_src _ _
 
 /-- The map `Tot(σ_{≥ p}L)^n ⟶ Tot(L)^n` induced by the inclusion `σ_{≥ p}L ⟶ L` is a
 monomorphism. -/
 instance mono_total_map_ιStupidTrunc_f (n : ℤ) :
     Mono ((HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
       (ComplexShape.up ℤ)).f n) :=
-  mono_of_mono_fac (L.comp_totalBrutalTruncRetraction p n)
+  mono_of_mono_fac ((Stacks.HomologicalComplex₂.comp_totalBrutalTruncRetraction L p n))
 
 /-- The image of `Tot(σ_{≥ p}L)^n ⟶ Tot(L)^n` is the image of the projector onto the summands of
 first coordinate `≥ p`. -/
 lemma mk_total_map_ιStupidTrunc_f (n : ℤ) :
     Subobject.mk ((HomologicalComplex₂.total.map
         (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p)) (ComplexShape.up ℤ)).f n) =
-      imageSubobject (L.totalProjector (fun i _ => p ≤ i) n) := by
+      imageSubobject ((totalProjector L (fun i _ => p ≤ i) n)) := by
   apply le_antisymm
-  · rw [← Subobject.mk_arrow (imageSubobject (L.totalProjector (fun i _ => p ≤ i) n))]
+  · rw [← Subobject.mk_arrow (imageSubobject ((totalProjector L (fun i _ => p ≤ i) n)))]
     apply Subobject.mk_le_mk_of_comm
       ((HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
         (ComplexShape.up ℤ)).f n ≫ factorThruImageSubobject _)
-    rw [Category.assoc, imageSubobject_arrow_comp, ← L.totalBrutalTruncRetraction_comp p n,
-      ← Category.assoc, L.comp_totalBrutalTruncRetraction p n, Category.id_comp]
-  · apply imageSubobject_le (L.totalProjector (fun i _ => p ≤ i) n)
-      (L.totalBrutalTruncRetraction p n ≫ (Subobject.underlyingIso _).inv)
+    rw [Category.assoc, imageSubobject_arrow_comp, ← (Stacks.HomologicalComplex₂.totalBrutalTruncRetraction_comp L p n),
+      ← Category.assoc, (Stacks.HomologicalComplex₂.comp_totalBrutalTruncRetraction L p n), Category.id_comp]
+  · apply imageSubobject_le ((totalProjector L (fun i _ => p ≤ i) n))
+      ((Stacks.HomologicalComplex₂.totalBrutalTruncRetraction L p n) ≫ (Subobject.underlyingIso _).inv)
     simpa only [Category.assoc, Subobject.underlyingIso_arrow] using
-      L.totalBrutalTruncRetraction_comp p n
+      (Stacks.HomologicalComplex₂.totalBrutalTruncRetraction_comp L p n)
 
 /-- The degree-`n` component of `Tot(σ_{≥ p}L) ≅ F^pTot(L)`, with codomain spelled as the
 filtration step rather than as the image of the projector. -/
 def totalBrutalTruncStepXIso (n : ℤ) :
     (HomologicalComplex₂.total (L.stupidTrunc (ComplexShape.embeddingUpIntGE p))
-        (ComplexShape.up ℤ)).X n ≅ (L.totalFiltration₁.filtration.obj (op p)).X n :=
+        (ComplexShape.up ℤ)).X n ≅ ((totalFiltration₁ L).filtration.obj (op p)).X n :=
   Subobject.isoOfMkEqMk
     ((HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
       (ComplexShape.up ℤ)).f n)
-    ((CochainComplex.filtrationStepι L.totalFiltration₁ (op p)).f n)
-    ((L.mk_total_map_ιStupidTrunc_f p n).trans
-      (L.mk_filtrationStepι_totalFiltration₁_f p n).symm)
+    ((CochainComplex.filtrationStepι (totalFiltration₁ L) (op p)).f n)
+    (((Stacks.HomologicalComplex₂.mk_total_map_ιStupidTrunc_f L p n)).trans
+      ((Stacks.HomologicalComplex₂.mk_filtrationStepι_totalFiltration₁_f L p n)).symm)
 
 /-- `totalBrutalTruncStepXIso` followed by the inclusion of the filtration step is the map
 `Tot(σ_{≥ p}L)^n ⟶ Tot(L)^n` induced by `σ_{≥ p}L ⟶ L`. -/
 @[reassoc]
 lemma totalBrutalTruncStepXIso_hom_filtrationStepι (n : ℤ) :
-    (L.totalBrutalTruncStepXIso p n).hom ≫
-        (CochainComplex.filtrationStepι L.totalFiltration₁ (op p)).f n =
+    ((Stacks.HomologicalComplex₂.totalBrutalTruncStepXIso L p n)).hom ≫
+        (CochainComplex.filtrationStepι (totalFiltration₁ L) (op p)).f n =
       (HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
         (ComplexShape.up ℤ)).f n := by
   simp only [totalBrutalTruncStepXIso, Subobject.isoOfMkEqMk_hom, Subobject.ofMkLEMk_comp]
@@ -204,34 +206,34 @@ lemma totalBrutalTruncStepXIso_hom_filtrationStepι (n : ℤ) :
 /-- The inclusion of the `p`-th step of the first total filtration commutes with the
 differentials. -/
 lemma totalFiltration₁_d_filtrationStepι (q : ℤᵒᵖ) (n m : ℤ) :
-    (L.totalFiltration₁.filtration.obj q).d n m ≫
-        (CochainComplex.filtrationStepι L.totalFiltration₁ q).f m =
-      (CochainComplex.filtrationStepι L.totalFiltration₁ q).f n ≫
+    ((totalFiltration₁ L).filtration.obj q).d n m ≫
+        (CochainComplex.filtrationStepι (totalFiltration₁ L) q).f m =
+      (CochainComplex.filtrationStepι (totalFiltration₁ L) q).f n ≫
         (L.total (ComplexShape.up ℤ)).d n m :=
-  CochainComplex.filtrationStepι_comm L.totalFiltration₁ q n m
+  CochainComplex.filtrationStepι_comm (totalFiltration₁ L) q n m
 
 /-- The morphism of complexes `Tot(σ_{≥ p}L) ⟶ F^pTot(L)` given in degree `n` by
 `totalBrutalTruncStepXIso`. -/
 def totalBrutalTruncStepHom :
     HomologicalComplex₂.total (L.stupidTrunc (ComplexShape.embeddingUpIntGE p))
         (ComplexShape.up ℤ) ⟶
-      L.totalFiltration₁.filtration.obj (op p) where
-  f n := (L.totalBrutalTruncStepXIso p n).hom
+      (totalFiltration₁ L).filtration.obj (op p) where
+  f n := ((Stacks.HomologicalComplex₂.totalBrutalTruncStepXIso L p n)).hom
   comm' n m _ := by
-    rw [← cancel_mono ((CochainComplex.filtrationStepι L.totalFiltration₁ (op p)).f m),
-      Category.assoc, L.totalFiltration₁_d_filtrationStepι (op p)]
-    conv_lhs => rw [← Category.assoc, L.totalBrutalTruncStepXIso_hom_filtrationStepι p]
-    conv_rhs => rw [Category.assoc, L.totalBrutalTruncStepXIso_hom_filtrationStepι p]
+    rw [← cancel_mono ((CochainComplex.filtrationStepι (totalFiltration₁ L) (op p)).f m),
+      Category.assoc, (Stacks.HomologicalComplex₂.totalFiltration₁_d_filtrationStepι L (op p))]
+    conv_lhs => rw [← Category.assoc, (Stacks.HomologicalComplex₂.totalBrutalTruncStepXIso_hom_filtrationStepι L p)]
+    conv_rhs => rw [Category.assoc, (Stacks.HomologicalComplex₂.totalBrutalTruncStepXIso_hom_filtrationStepι L p)]
     exact (HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
       (ComplexShape.up ℤ)).comm n m
 
 /-- Each component of `totalBrutalTruncStepHom` is an isomorphism. -/
 instance isIso_totalBrutalTruncStepHom_f (n : ℤ) :
-    IsIso ((L.totalBrutalTruncStepHom p).f n) :=
-  inferInstanceAs (IsIso (L.totalBrutalTruncStepXIso p n).hom)
+    IsIso (((Stacks.HomologicalComplex₂.totalBrutalTruncStepHom L p)).f n) :=
+  inferInstanceAs (IsIso ((Stacks.HomologicalComplex₂.totalBrutalTruncStepXIso L p n)).hom)
 
 /-- The comparison `Tot(σ_{≥ p}L) ⟶ F^pTot(L)` is an isomorphism of complexes. -/
-instance isIso_totalBrutalTruncStepHom : IsIso (L.totalBrutalTruncStepHom p) :=
+instance isIso_totalBrutalTruncStepHom : IsIso ((Stacks.HomologicalComplex₂.totalBrutalTruncStepHom L p)) :=
   HomologicalComplex.Hom.isIso_of_components _
 
 /-- **`Tot(σ_{≥ p}L) ≅ F^pTot(L)`**: the total complex of the brutal truncation of a bicomplex
@@ -240,18 +242,18 @@ coordinate. -/
 def totalBrutalTruncStepIso :
     HomologicalComplex₂.total (L.stupidTrunc (ComplexShape.embeddingUpIntGE p))
         (ComplexShape.up ℤ) ≅
-      L.totalFiltration₁.filtration.obj (op p) :=
-  asIso (L.totalBrutalTruncStepHom p)
+      (totalFiltration₁ L).filtration.obj (op p) :=
+  asIso ((Stacks.HomologicalComplex₂.totalBrutalTruncStepHom L p))
 
 /-- `totalBrutalTruncStepIso` followed by the inclusion of the filtration step is the inclusion
 `Tot(σ_{≥ p}L) ⟶ Tot(L)` induced by `σ_{≥ p}L ⟶ L`. -/
 @[reassoc]
 lemma totalBrutalTruncStepIso_hom_f_filtrationStepι (n : ℤ) :
-    (L.totalBrutalTruncStepIso p).hom.f n ≫
-        (CochainComplex.filtrationStepι L.totalFiltration₁ (op p)).f n =
+    ((Stacks.HomologicalComplex₂.totalBrutalTruncStepIso L p)).hom.f n ≫
+        (CochainComplex.filtrationStepι (totalFiltration₁ L) (op p)).f n =
       (HomologicalComplex₂.total.map (L.ιStupidTrunc (ComplexShape.embeddingUpIntGE p))
         (ComplexShape.up ℤ)).f n :=
-  L.totalBrutalTruncStepXIso_hom_filtrationStepι p n
+  (Stacks.HomologicalComplex₂.totalBrutalTruncStepXIso_hom_filtrationStepι L p n)
 
 end
 
@@ -260,7 +262,7 @@ end HomologicalComplex₂
 namespace StacksDraft.CartanEilenbergResolutions
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {K : CochainComplex A ℤ}
-  (I : K.CartanEilenbergResolution) [I.bicomplex.HasTotal (ComplexShape.up ℤ)]
+  (I : (CochainComplex.CartanEilenbergResolution K)) [I.bicomplex.HasTotal (ComplexShape.up ℤ)]
 
 /-- The degree-`n` component of the `p`-th step of the filtered augmentation is
 `filteredTotalAugmentationStepf`. -/
@@ -280,18 +282,18 @@ theorem quasiIso_filteredTotalAugmentation_natTrans_app (hK : CochainComplex.plu
   have hAp : ∀ i : ℤ, i < p →
       IsZero ((singleRowZero (K.stupidTrunc (ComplexShape.embeddingUpIntGE p))).X i) :=
     fun i hi => Functor.map_isZero (HomologicalComplex.single A (ComplexShape.up ℤ) 0)
-      (K.isZero_X_stupidTrunc_embeddingUpIntGE p i hi)
+      ((HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K p i hi))
   have hBp : ∀ i : ℤ, i < p →
       IsZero ((I.bicomplex.stupidTrunc (ComplexShape.embeddingUpIntGE p)).X i) :=
-    fun i hi => I.bicomplex.isZero_X_stupidTrunc_embeddingUpIntGE p i hi
+    fun i hi => (HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE I.bicomplex p i hi)
   have hBq : ∀ i j : ℤ, j < 0 →
       IsZero (((I.bicomplex.stupidTrunc (ComplexShape.embeddingUpIntGE p)).X i).X j) := by
     intro i j hj
     by_cases hi : p ≤ i
-    · have := I.bicomplex.isIso_ιStupidTrunc_f_f p i j hi
+    · have := (Stacks.HomologicalComplex₂.isIso_ιStupidTrunc_f_f I.bicomplex p i j hi)
       exact IsZero.of_iso (CochainComplex.isZero_of_isStrictlyGE (I.bicomplex.X i) 0 j hj)
         (asIso (((I.bicomplex.ιStupidTrunc (ComplexShape.embeddingUpIntGE p)).f i).f j))
-    · exact I.bicomplex.isZero_stupidTrunc_f_f p i j (by omega)
+    · exact (Stacks.HomologicalComplex₂.isZero_stupidTrunc_f_f I.bicomplex p i j (by omega))
   have : HomologicalComplex₂.HasTotal
       (singleRowZero (K.stupidTrunc (ComplexShape.embeddingUpIntGE p)))
       (ComplexShape.up ℤ) := hasTotal_of_bounded _ p hAq hAp
@@ -311,8 +313,8 @@ theorem quasiIso_filteredTotalAugmentation_natTrans_app (hK : CochainComplex.plu
   have hq : ∀ i : ℤ, QuasiIso (fp.f i) := by
     intro i
     by_cases hi : p ≤ i
-    · have := I.bicomplex.isIso_ιStupidTrunc_embeddingUpIntGE_f p i hi
-      have := K.isIso_ιStupidTrunc_embeddingUpIntGE_f p i hi
+    · have := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f I.bicomplex p i hi)
+      have := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K p i hi)
       have : QuasiIso (I.ε.f i) := I.quasiIso i
       have : QuasiIso ((((HomologicalComplex.single A (ComplexShape.up ℤ)
           0).mapHomologicalComplex (ComplexShape.up ℤ)).map
@@ -344,8 +346,8 @@ theorem quasiIso_filteredTotalAugmentation_natTrans_app (hK : CochainComplex.plu
   have hcomp : ∀ n : ℤ,
       (totalSingleRowZeroUnit (K.stupidTrunc (ComplexShape.embeddingUpIntGE p))).f n ≫
         (HomologicalComplex₂.total.map fp (ComplexShape.up ℤ)).f n ≫
-          (I.bicomplex.totalBrutalTruncStepIso p).hom.f n ≫
-            (CochainComplex.filtrationStepι I.bicomplex.totalFiltration₁ (op p)).f n =
+          ((Stacks.HomologicalComplex₂.totalBrutalTruncStepIso I.bicomplex p)).hom.f n ≫
+            (CochainComplex.filtrationStepι (Stacks.HomologicalComplex₂.totalFiltration₁ I.bicomplex) (op p)).f n =
       (K.ιStupidTrunc (ComplexShape.embeddingUpIntGE p)).f n ≫ totalAugmentationf I n := by
     intro n
     rw [HomologicalComplex₂.totalBrutalTruncStepIso_hom_f_filtrationStepι,
@@ -356,13 +358,13 @@ theorem quasiIso_filteredTotalAugmentation_natTrans_app (hK : CochainComplex.plu
         (singleRowZero (K.stupidTrunc (ComplexShape.embeddingUpIntGE p)))
         (ComplexShape.up ℤ),
       IsIso u ∧ ∀ n : ℤ, u.f n ≫ (HomologicalComplex₂.total.map fp (ComplexShape.up ℤ)).f n ≫
-          (I.bicomplex.totalBrutalTruncStepIso p).hom.f n ≫ totalFiltration₁ι I (op p) n =
+          ((Stacks.HomologicalComplex₂.totalBrutalTruncStepIso I.bicomplex p)).hom.f n ≫ totalFiltration₁ι I (op p) n =
         stupidTruncationFiltrationι (K := K) (op p) n ≫ totalAugmentationf I n :=
     ⟨totalSingleRowZeroUnit (K.stupidTrunc (ComplexShape.embeddingUpIntGE p)),
       isIso_totalSingleRowZeroUnit (K.stupidTrunc (ComplexShape.embeddingUpIntGE p)), hcomp⟩
   have heq : filteredTotalAugmentationStep I (op p) =
       u ≫ HomologicalComplex₂.total.map fp (ComplexShape.up ℤ) ≫
-        (I.bicomplex.totalBrutalTruncStepIso p).hom := by
+        ((Stacks.HomologicalComplex₂.totalBrutalTruncStepIso I.bicomplex p)).hom := by
     apply HomologicalComplex.Hom.ext
     funext n
     rw [← cancel_mono (totalFiltration₁ι I (op p) n), filteredTotalAugmentationStep_f,
@@ -374,3 +376,4 @@ theorem quasiIso_filteredTotalAugmentation_natTrans_app (hK : CochainComplex.plu
 end StacksDraft.CartanEilenbergResolutions
 
 end
+end Stacks

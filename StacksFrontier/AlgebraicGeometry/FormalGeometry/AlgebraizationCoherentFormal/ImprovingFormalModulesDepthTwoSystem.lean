@@ -74,9 +74,9 @@ namespace Stacks.Algebraization
 along a subset `T'` which is also a stabilized open extension along `T'`, and let `𝒦` be a
 coherent module whose stalks have depth at least two at the points of `T'`. Then every map
 `ℱ ⟶ 𝒦` factors uniquely through `φ`. -/
-public theorem bijective_precomp_of_isStabilizedOpenExtension {X : Scheme.{u}} [IsNoetherian X]
-    {T' : Set X} {F G : X.Modules} (φ : F ⟶ G) (hφ : IsDepthTwoExtension T' φ)
-    (hstab : IsStabilizedOpenExtension T' φ) (K : X.Modules) [K.IsCoherent]
+public theorem bijective_precomp_of_isStabilizedOpenExtension {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {T' : Set X} {F G : X.Modules} (φ : F ⟶ G) (hφ : AlgebraicGeometry.IsDepthTwoExtension T' φ)
+    (hstab : AlgebraicGeometry.IsStabilizedOpenExtension T' φ) (K : X.Modules) [(Root.SheafOfModules.IsCoherent K)]
     (hK : ∀ x : X, x ∈ T' →
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) K.val.presheaf x) :=
@@ -102,9 +102,9 @@ public theorem bijective_precomp_of_isStabilizedOpenExtension {X : Scheme.{u}} [
 
 section System
 
-variable {X : Scheme.{u}} [IsNoetherian X] {T T' : Set X}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {T T' : Set X}
   {hT : StableUnderSpecialization T} {F : ℕᵒᵖ ⥤ X.Modules}
-  [∀ n : ℕᵒᵖ, (F.obj n).IsCoherent]
+  [∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (F.obj n))]
 
 /-- Termwise depth-two extensions of `(ℱ'ₙ)` are *universal* when precomposition with the
 extension at `m` is a bijection onto the maps from `ℱ'ₘ` into the extension at `n`, for all
@@ -181,8 +181,8 @@ of [Stacks, Tag 0EI4]: the depth-one quotient along `T` followed by a depth-two 
 `AlgebraicGeometry.nestedImprovement_unique`. -/
 public theorem isNestedImprovement_toUniversalImprovedSystem_app (hTT' : T' ⊆ T)
     {S : DepthTwoImprovement T T' hT F} (hS : S.IsUniversal) (n : ℕᵒᵖ) :
-    IsNestedImprovement T T' ((toUniversalImprovedSystem hS).app n) :=
-  isNestedImprovement_depthOneQuotient_comp X T T' hTT' hT (F.obj n) (S.extend n)
+    AlgebraicGeometry.IsNestedImprovement T T' ((toUniversalImprovedSystem hS).app n) :=
+  AlgebraicGeometry.isNestedImprovement_depthOneQuotient_comp X T T' hTT' hT (F.obj n) (S.extend n)
     (S.extend_isDepthTwoExtension n)
 
 end System
@@ -191,11 +191,11 @@ end System
 
 section Construction
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
 
 /-- The terms of a coherent adic system are coherent. -/
 public instance coherentAdicSystems_obj_isCoherent (F : Stacks.Coherent.CoherentAdicSystems I)
-    (n : ℕᵒᵖ) : (F.obj.obj n).IsCoherent :=
+    (n : ℕᵒᵖ) : (Root.SheafOfModules.IsCoherent (F.obj.obj n)) :=
   F.property.1 n.unop
 
 /-- Off the support of `ℐ` the stalks of the depth-one quotients of a coherent adic system
@@ -227,8 +227,8 @@ of `ℱₙ` along `T` has depth at least one at `x`: either `x ∉ Y`, where its
 theorem one_le_depth_improvedSystem_stalk_of_isImmediateSpecialization
     (F : Stacks.Coherent.CoherentAdicSystems I) {T T' : Set X}
     (hT : StableUnderSpecialization T) (hTY : T ⊆ I.support)
-    (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
-    (n : ℕᵒᵖ) (x x' : X) (hxx' : IsImmediateSpecialization x x') (hx' : x' ∈ T') :
+    (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+    (n : ℕᵒᵖ) (x x' : X) (hxx' : TopologicalSpace.IsImmediateSpecialization x x') (hx' : x' ∈ T') :
     (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (((improvedSystem T hT F.obj).obj n).presheaf.stalk x) := by
@@ -241,16 +241,16 @@ theorem one_le_depth_improvedSystem_stalk_of_isImmediateSpecialization
 relevant to the construction, each depth-one quotient `ℱ'ₙ` has a depth-two extension along `T'`
 which is moreover a stabilized open extension along `T'`. -/
 public theorem exists_stabilized_depthTwoExtension_improvedSystem
-    (hdual : HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
+    (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
     {T T' : Set X} (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
     (hTY : T ⊆ I.support)
-    (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+    (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
     (n : ℕᵒᵖ) :
     ∃ (G : X.Modules) (ψ : (improvedSystem T hT F.obj).obj n ⟶ G),
-      IsDepthTwoExtension T' ψ ∧ IsStabilizedOpenExtension T' ψ := by
-  have : ((improvedSystem T hT F.obj).obj n).IsCoherent :=
+      AlgebraicGeometry.IsDepthTwoExtension T' ψ ∧ AlgebraicGeometry.IsStabilizedOpenExtension T' ψ := by
+  have : (Root.SheafOfModules.IsCoherent ((improvedSystem T hT F.obj).obj n)) :=
     (isDepthOneQuotient_toImprovedSystem_app T hT F.obj n).1
-  have himm' : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T' → x ∉ T' →
+  have himm' : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∉ T' →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (((improvedSystem T hT F.obj).obj n).presheaf.stalk x) :=
@@ -258,20 +258,20 @@ public theorem exists_stabilized_depthTwoExtension_improvedSystem
       one_le_depth_improvedSystem_stalk_of_isImmediateSpecialization F hT hTY himm n x x'
         hxx' hx'
   obtain ⟨Z, hZclosed, hZT, hBZ⟩ :=
-    hasClosedLowDepthLocus_of_hasDualizingComplex X hdual T' hT' _ himm'
-  exact exists_isDepthTwoExtension_of_isClosed X
-    (isUniversallyCatenary_of_hasDualizingComplexOnAffineCover X hdual)
-    (fun z => formalFibersHavePropertySk_stalk_of_hasDualizingComplexOnAffineCover X hdual z 1)
+    AlgebraicGeometry.hasClosedLowDepthLocus_of_hasDualizingComplex X hdual T' hT' _ himm'
+  exact AlgebraicGeometry.exists_isDepthTwoExtension_of_isClosed X
+    (AlgebraicGeometry.isUniversallyCatenary_of_hasDualizingComplexOnAffineCover X hdual)
+    (fun z => AlgebraicGeometry.formalFibersHavePropertySk_stalk_of_hasDualizingComplexOnAffineCover X hdual z 1)
     T' hT' _ Z hZclosed hZT
     (fun x hx hxZ => by
       by_contra hc
       exact hxZ (hBZ ⟨hx, hc⟩))
     himm'
 
-variable (hdual : HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
+variable (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
   {T T' : Set X} (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
   (hTY : T ⊆ I.support)
-  (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+  (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
 
 /-- **The canonical termwise depth-two extensions** of the depth-one quotients `(ℱ'ₙ)` of a
 coherent formal module along `T'`, constructed from the hypotheses of [Stacks, Tag 0EJF]. -/
@@ -286,7 +286,7 @@ public def canonicalDepthTwoImprovement : DepthTwoImprovement T T' hT F.obj wher
 
 /-- The canonical termwise depth-two extensions are stabilized open extensions along `T'`. -/
 public theorem isStabilizedOpenExtension_canonicalDepthTwoImprovement (n : ℕᵒᵖ) :
-    IsStabilizedOpenExtension T'
+    AlgebraicGeometry.IsStabilizedOpenExtension T'
       ((canonicalDepthTwoImprovement hdual F hT hT' hTY himm).extend n) :=
   (exists_stabilized_depthTwoExtension_improvedSystem hdual F hT hT' hTY himm
     n).choose_spec.choose_spec.2
@@ -309,7 +309,7 @@ public abbrev toCanonicalImprovedSystem : F.obj ⟶ canonicalImprovedSystem hdua
 
 /-- The terms of the improved system are coherent. -/
 public theorem isCoherent_canonicalImprovedSystem_obj (n : ℕᵒᵖ) :
-    ((canonicalImprovedSystem hdual F hT hT' hTY himm).obj n).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((canonicalImprovedSystem hdual F hT hT' hTY himm).obj n)) :=
   ((canonicalDepthTwoImprovement hdual F hT hT' hTY himm).extend_isDepthTwoExtension n).1
 
 /-- **Conclusions (1) and (2) of [Stacks, Tag 0EJF].** Every term of `(ℱ''ₙ)` has depth at least

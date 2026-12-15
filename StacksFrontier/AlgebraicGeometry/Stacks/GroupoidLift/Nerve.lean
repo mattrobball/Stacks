@@ -11,6 +11,7 @@ square-zero ideal `I ⊆ A'`. The face `0` is a base change of thickenings
 (`isBaseChange_nerve_face_zero`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -52,3 +53,4 @@ theorem isBaseChange_nerve_face_zero (n : ℕ) :
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

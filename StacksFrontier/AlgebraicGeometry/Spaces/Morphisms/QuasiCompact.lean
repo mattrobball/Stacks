@@ -81,15 +81,17 @@ space is `AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace`.
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.SeparationLocal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.SeparationLocal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -111,9 +113,9 @@ theorem presheaf_quasiCompact_of_isQuasiCompact {F G : (BigFppfOver B S hS)ᵒ�
     (MorphismProperty.inverseImage (@AlgebraicGeometry.QuasiCompact.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u}) :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.zariskiPrecoverage_le_fppfPrecoverage
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage
   refine presheaf_of_affine B S hS hf fun a ha k => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj a) := ha
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) := ha
   exact quasiCompact_of_compactSpace_of_isAffine _ ha
     (compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
       ((h (yoneda.obj a) (isAlgebraicSpace_yoneda B S hS a)
@@ -192,7 +194,7 @@ theorem isQuasiCompact_of_comp_surjective {F G H : (BigFppfOver B S hS)ᵒᵖ �
     (hf : IsSurjective B S hS f) (hp : IsQuasiCompact B S hS p) :
     IsQuasiCompact B S hS q := by
   intro Z hZ hZqc g
-  have hbase : IsAlgebraicSpace B S hS (pullback g q) :=
+  have hbase : IsAlgebraicSpace B S hS (Limits.pullback g q) :=
     isAlgebraicSpace_pullback B S hS g q hZ hG hH
   refine isQuasiCompactSpace_of_isSurjective B S hS
     (isAlgebraicSpace_pullback B S hS f (pullback.snd g q) hF hbase hG) hbase
@@ -201,7 +203,7 @@ theorem isQuasiCompact_of_comp_surjective {F G H : (BigFppfOver B S hS)ᵒᵖ �
       (AlgebraicSpaces.isPullback_fiberProduct B S hS
         (ObjectProperty.homMk f : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
         (ObjectProperty.homMk (pullback.snd g q) :
-          (⟨pullback g q, hbase⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩))
+          (⟨Limits.pullback g q, hbase⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩))
       hf)
     (isQuasiCompactSpace_of_iso B S hS
       (pullback.congrHom rfl hcomm ≪≫ (pullbackLeftPullbackSndIso g q f).symm ≪≫
@@ -252,8 +254,8 @@ theorem isQuasiCompact_tfae {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
           IsQuasiCompact B S hS (pullback.fst g f),
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-            IsQuasiCompactSpace B S hS (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+            IsQuasiCompactSpace B S hS (Limits.pullback g f),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G),
           IsSurjective B S hS g ∧ IsEtale B S hS g ∧
             IsQuasiCompact B S hS (pullback.fst g f),
@@ -267,7 +269,7 @@ theorem isQuasiCompact_tfae {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback g f).flip hf
   tfae_have 2 → 3 := by
     intro h Z g haffine
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := haffine
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := haffine
     exact isQuasiCompactSpace_of_isQuasiCompact_of_isQuasiCompactSpace B S hS
       (isAlgebraicSpace_yoneda B S hS Z)
       ((isQuasiCompactSpace_iff_compactSpace_points B S hS _
@@ -327,20 +329,20 @@ theorem isQuasiCompact_of_universallyOpen_isSurjective
     IsQuasiCompact B S hS f := by
   classical
   intro Z hZ hZqc z
-  have hT : IsAlgebraicSpace B S hS (pullback z g) :=
+  have hT : IsAlgebraicSpace B S hS (Limits.pullback z g) :=
     isAlgebraicSpace_pullback B S hS z g hZ hG' hG
   have hπopen : IsOpenMorphism B S hS (pullback.fst z g) := hgopen Z hZ z
   have hπsurj : IsSurjective B S hS (pullback.fst z g) :=
     surjective_pointsMap_of_isPullback B S hS (IsPullback.of_hasPullback z g).flip hgsurj
   have _ : CompactSpace (points B S hS Z) :=
     (isQuasiCompactSpace_iff_compactSpace_points B S hS Z hZ).mp hZqc
-  choose V hVsub hVqc v hVpt using fun t : points B S hS (pullback z g) ↦
+  choose V hVsub hVqc v hVpt using fun t : points B S hS (Limits.pullback z g) ↦
     exists_isOpenSubspace_isQuasiCompactSpace_pointsMap_eq B S hS hT t
-  have hVopen (t : points B S hS (pullback z g)) :
+  have hVopen (t : points B S hS (Limits.pullback z g)) :
       IsOpen (Set.range (pointsMap B S hS (V t).toFunctor (V t).ι)) :=
     isOpen_range_pointsMap_of_isOpenImmersion B S hS (V t).ι (hVsub t).2
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover
-    (fun t ↦ pointsMap B S hS (pullback z g) (pullback.fst z g) ''
+    (fun t ↦ pointsMap B S hS (Limits.pullback z g) (pullback.fst z g) ''
       Set.range (pointsMap B S hS (V t).toFunctor (V t).ι))
     (fun t ↦ hπopen _ (hVopen t)) fun y _ ↦ by
       obtain ⟨t, ht⟩ := hπsurj y
@@ -375,7 +377,7 @@ theorem isQuasiCompact_of_universallyOpen_isSurjective
       rw [← pointsMap_comp_apply, hi ⟨t, ht⟩, hw]
     exact ⟨pointsMap B S hS (V t).toFunctor (i ⟨t, ht⟩) w, by
       rw [pointsMap_comp_apply, hwW, hty]⟩
-  have hP : IsAlgebraicSpace B S hS (pullback z f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback z f) :=
     isAlgebraicSpace_pullback B S hS z f hZ hF hG
   refine isQuasiCompactSpace_of_isSurjective B S hS
     (isAlgebraicSpace_pullback B S hS (W.ι ≫ pullback.fst z g) (pullback.fst z f)
@@ -393,7 +395,7 @@ end UniversallyOpen
 
 /-! ### Quasi-compact and quasi-separated algebraic spaces -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Every morphism of algebraic spaces over `S` out of a quasi-separated algebraic space is
 quasi-separated. -/
@@ -412,7 +414,7 @@ theorem isQuasiCompactSpace_pullback {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     (g : G ⟶ H) (hF : IsAlgebraicSpace B S hS F) (hH : IsAlgebraicSpace B S hS H)
     (hFqc : IsQuasiCompactSpace B S hS F) (hGqc : IsQuasiCompactSpace B S hS G)
     (hHqs : IsAbsolutelyQuasiSeparated B S hS hZ H) :
-    IsQuasiCompactSpace B S hS (pullback f g) :=
+    IsQuasiCompactSpace B S hS (Limits.pullback f g) :=
   isQuasiCompact_of_isQuasiCompactSpace B S hS hZ hH hHqs hGqc g F hF hFqc f
 
 /-- A fibre product of quasi-separated algebraic spaces over `S` is quasi-separated. -/
@@ -422,7 +424,7 @@ theorem isAbsolutelyQuasiSeparated_pullback {F G H : (BigFppfOver B S hS)ᵒᵖ 
     (hG : IsAlgebraicSpace B S hS G) (hH : IsAlgebraicSpace B S hS H)
     (hFqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
     (hGqs : IsAbsolutelyQuasiSeparated B S hS hZ G) :
-    IsAbsolutelyQuasiSeparated B S hS hZ (pullback f g) :=
+    IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback f g) :=
   isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ
     (isAlgebraicSpace_pullback B S hS f g hF hG hH) hGqs
     (isQuasiSeparated_pullback B S hS f g
@@ -431,3 +433,4 @@ theorem isAbsolutelyQuasiSeparated_pullback {F G H : (BigFppfOver B S hS)ᵒᵖ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -75,17 +75,19 @@ isomorphism a point names is read over the point of `Z` the test object prescrib
 * [Stacks Project, Tag 043H](https://stacks.math.columbia.edu/tag/043H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory
 open scoped MonObj ModObj
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -206,7 +208,7 @@ lemma isomSpaceSliceHom_ext (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ 
       isomSpaceSlicePoint B S hS Z hZ x₁ x₂ q W t =
         isomSpaceSlicePoint B S hS Z hZ x₁ x₂ q' W t) : q = q' := by
   apply Over.OverMorphism.ext
-  refine Functor.presheafHom_ext fun W t => ?_
+  refine CategoryTheory.Functor.presheafHom_ext fun W t => ?_
   exact isomSection_eq_of_pointHomCongr B S hS Z hZ x₁ x₂ _ _ (Q.hom.app W t)
     (isomSpaceSlice_hom_fst B S hS Z hZ x₁ x₂ q W t)
     (isomSpaceSlice_hom_fst B S hS Z hZ x₁ x₂ q' W t) (h W t)
@@ -219,7 +221,7 @@ lemma relativeIsomSpaceSliceHom_ext (f : 𝒳 ⟶ 𝒴)
       relativeIsomSpaceSlicePoint B S hS Z hZ f x₁ x₂ α q W t =
         relativeIsomSpaceSlicePoint B S hS Z hZ f x₁ x₂ α q' W t) : q = q' := by
   apply Over.OverMorphism.ext
-  refine Functor.presheafHom_ext fun W t => ?_
+  refine CategoryTheory.Functor.presheafHom_ext fun W t => ?_
   exact relativeIsomSection_eq_of_pointHomCongr B S hS Z hZ f x₁ x₂ α _ _ (Q.hom.app W t)
     (relativeIsomSpaceSlice_hom_fst B S hS Z hZ f x₁ x₂ α q W t)
     (relativeIsomSpaceSlice_hom_fst B S hS Z hZ f x₁ x₂ α q' W t) (h W t)
@@ -250,7 +252,7 @@ noncomputable def isomSpaceSliceHomMk (x₁ x₂ : algebraicSpaceStack.{u, w} B 
           (NatTrans.naturality_apply Q.hom g t)).symm.trans ?_).symm
         exact (isomSection_mk_eq_iff B S hS Z hZ x₁ x₂ _ _ _).2
           (hφ g t (NatTrans.naturality_apply Q.hom g t)) }
-    (Functor.presheafHom_ext fun _ _ => rfl)
+    (CategoryTheory.Functor.presheafHom_ext fun _ _ => rfl)
 
 /-- The point of `Isom_𝒳(x₁, x₂)` built from a family of isomorphisms of the fibres names those
 isomorphisms. -/
@@ -297,7 +299,7 @@ noncomputable def relativeIsomSpaceSliceHomMk (f : 𝒳 ⟶ 𝒴)
           (NatTrans.naturality_apply Q.hom g t)).symm.trans ?_).symm
         exact (relativeIsomSection_mk_eq_iff B S hS Z hZ f x₁ x₂ α _ _ _).2
           (hφ g t (NatTrans.naturality_apply Q.hom g t)) }
-    (Functor.presheafHom_ext fun _ _ => rfl)
+    (CategoryTheory.Functor.presheafHom_ext fun _ _ => rfl)
 
 /-- The point of `Isom^α_{𝒳/𝒴}(x₁, x₂)` built from a family of isomorphisms of the fibres names
 those isomorphisms. -/
@@ -491,7 +493,7 @@ automorphism. -/
 @[stacks 0CPK "part (1): the relative automorphism sheaf is a group over Z", instance_reducible]
 noncomputable def relativeAutSpaceSliceGrpObj :
     GrpObj (relativeAutSpaceSlice B S hS Z hZ f x) :=
-  grpObjOfHoms (relativeAutSpaceSlice B S hS Z hZ f x) (relativeAutOne B S hS Z hZ f x)
+  CategoryTheory.grpObjOfHoms (relativeAutSpaceSlice B S hS Z hZ f x) (relativeAutOne B S hS Z hZ f x)
     (relativeAutMul B S hS Z hZ f x) (relativeAutInv B S hS Z hZ f x)
     (fun r => relativeAutOne_comp B S hS Z hZ f x r)
     (fun r g h => relativeAutMul_comp B S hS Z hZ f x r g h)
@@ -504,7 +506,7 @@ lemma relativeAutSpaceSliceGrpObj_hom_one (Q : Over Z) :
     letI : GrpObj (relativeAutSpaceSlice B S hS Z hZ f x) :=
       relativeAutSpaceSliceGrpObj B S hS Z hZ f x
     (1 : Q ⟶ relativeAutSpaceSlice B S hS Z hZ f x) = relativeAutOne B S hS Z hZ f x Q :=
-  grpObjOfHoms_hom_one _ _ _ _ _ _ _ _ _ _ _ Q
+  CategoryTheory.grpObjOfHoms_hom_one _ _ _ _ _ _ _ _ _ _ _ Q
 
 /-- The law of `AlgebraicGeometry.Stack.relativeAutSpaceSliceGrpObj` on points. -/
 lemma relativeAutSpaceSliceGrpObj_hom_mul (Q : Over Z)
@@ -513,7 +515,7 @@ lemma relativeAutSpaceSliceGrpObj_hom_mul (Q : Over Z)
       relativeAutSpaceSliceGrpObj B S hS Z hZ f x
     (g * h : Q ⟶ relativeAutSpaceSlice B S hS Z hZ f x) =
       relativeAutMul B S hS Z hZ f x Q g h :=
-  grpObjOfHoms_hom_mul _ _ _ _ _ _ _ _ _ _ _ Q g h
+  CategoryTheory.grpObjOfHoms_hom_mul _ _ _ _ _ _ _ _ _ _ _ Q g h
 
 /-- The relative automorphism sheaf `Isom_{𝒳/𝒴}(x, x)` as a group algebraic space over `Z`, with
 the group structure `AlgebraicGeometry.Stack.relativeAutSpaceSliceGrpObj`. -/
@@ -612,7 +614,7 @@ noncomputable def relativeIsomSpaceSliceModObj :
       (relativeIsomSpaceSlice B S hS Z hZ f x₁ x₂ α) := by
   letI : GrpObj (relativeAutSpaceSlice B S hS Z hZ f x₂) :=
     relativeAutSpaceSliceGrpObj B S hS Z hZ f x₂
-  exact modObjOfHoms _ (relativeIsomSmul B S hS Z hZ f x₁ x₂ α)
+  exact CategoryTheory.modObjOfHoms _ (relativeIsomSmul B S hS Z hZ f x₁ x₂ α)
     (fun r g p => relativeIsomSmul_comp B S hS Z hZ f x₁ x₂ α r g p)
     (fun Q p => (congrArg (fun k => relativeIsomSmul B S hS Z hZ f x₁ x₂ α Q k p)
       (relativeAutSpaceSliceGrpObj_hom_one B S hS Z hZ f x₂ Q)).trans
@@ -634,7 +636,7 @@ lemma relativeIsomSpaceSliceModObj_smul (Q : Over Z)
     g • p = relativeIsomSmul B S hS Z hZ f x₁ x₂ α Q g p := by
   let : GrpObj (relativeAutSpaceSlice B S hS Z hZ f x₂) :=
     relativeAutSpaceSliceGrpObj B S hS Z hZ f x₂
-  exact modObjOfHoms_hom_smul _ _ _ _ _ Q g p
+  exact CategoryTheory.modObjOfHoms_hom_smul _ _ _ _ _ Q g p
 
 /-- The relative automorphism of `x₂` carrying one isomorphism lifting `α` to another: the
 composite of the inverse of the first with the second. -/
@@ -846,7 +848,7 @@ lemma isomAut_mul_inv (Q : Over Z) (g : Q ⟶ isomSpaceSlice B S hS Z hZ x x) :
 composition of automorphisms over every point of `Z`. -/
 @[instance_reducible]
 noncomputable def isomSpaceSliceGrpObj : GrpObj (isomSpaceSlice B S hS Z hZ x x) :=
-  grpObjOfHoms (isomSpaceSlice B S hS Z hZ x x) (isomAutOne B S hS Z hZ x)
+  CategoryTheory.grpObjOfHoms (isomSpaceSlice B S hS Z hZ x x) (isomAutOne B S hS Z hZ x)
     (isomAutMul B S hS Z hZ x) (isomAutInv B S hS Z hZ x)
     (fun r => isomAutOne_comp B S hS Z hZ x r) (fun r g h => isomAutMul_comp B S hS Z hZ x r g h)
     (isomAut_one_mul B S hS Z hZ x) (isomAut_mul_one B S hS Z hZ x)
@@ -857,14 +859,14 @@ noncomputable def isomSpaceSliceGrpObj : GrpObj (isomSpaceSlice B S hS Z hZ x x)
 lemma isomSpaceSliceGrpObj_hom_one (Q : Over Z) :
     letI : GrpObj (isomSpaceSlice B S hS Z hZ x x) := isomSpaceSliceGrpObj B S hS Z hZ x
     (1 : Q ⟶ isomSpaceSlice B S hS Z hZ x x) = isomAutOne B S hS Z hZ x Q :=
-  grpObjOfHoms_hom_one _ _ _ _ _ _ _ _ _ _ _ Q
+  CategoryTheory.grpObjOfHoms_hom_one _ _ _ _ _ _ _ _ _ _ _ Q
 
 /-- The law of `AlgebraicGeometry.Stack.isomSpaceSliceGrpObj` on points. -/
 lemma isomSpaceSliceGrpObj_hom_mul (Q : Over Z)
     (g h : Q ⟶ isomSpaceSlice B S hS Z hZ x x) :
     letI : GrpObj (isomSpaceSlice B S hS Z hZ x x) := isomSpaceSliceGrpObj B S hS Z hZ x
     (g * h : Q ⟶ isomSpaceSlice B S hS Z hZ x x) = isomAutMul B S hS Z hZ x Q g h :=
-  grpObjOfHoms_hom_mul _ _ _ _ _ _ _ _ _ _ _ Q g h
+  CategoryTheory.grpObjOfHoms_hom_mul _ _ _ _ _ _ _ _ _ _ _ Q g h
 
 variable (f : 𝒳 ⟶ 𝒴)
 
@@ -873,7 +875,7 @@ variable (f : 𝒳 ⟶ 𝒴)
 noncomputable def relativeAutSpaceSliceι :
     relativeAutSpaceSlice B S hS Z hZ f x ⟶ isomSpaceSlice B S hS Z hZ x x :=
   Over.homMk (relativeIsomSpaceOverSpaceι B S hS Z hZ f x x (𝟙 (x ≫ f)))
-    (Functor.presheafHom_ext fun _ _ => rfl)
+    (CategoryTheory.Functor.presheafHom_ext fun _ _ => rfl)
 
 /-- The automorphism named by the image of a point of `Isom_{𝒳/𝒴}(x, x)` in `Isom_𝒳(x, x)` is the
 one the point names. -/
@@ -914,7 +916,7 @@ theorem isMonHom_relativeAutSpaceSliceι :
   let : GrpObj (relativeAutSpaceSlice B S hS Z hZ f x) :=
     relativeAutSpaceSliceGrpObj B S hS Z hZ f x
   let : GrpObj (isomSpaceSlice B S hS Z hZ x x) := isomSpaceSliceGrpObj B S hS Z hZ x
-  refine isMonHom_of_homs (relativeAutOne B S hS Z hZ f x) (relativeAutMul B S hS Z hZ f x)
+  refine CategoryTheory.isMonHom_of_homs (relativeAutOne B S hS Z hZ f x) (relativeAutMul B S hS Z hZ f x)
     (fun r => relativeAutOne_comp B S hS Z hZ f x r)
     (fun r g h => relativeAutMul_comp B S hS Z hZ f x r g h)
     (relativeAut_one_mul B S hS Z hZ f x) (relativeAut_mul_one B S hS Z hZ f x)
@@ -940,7 +942,7 @@ theorem isMonHom_isomSpaceSliceMap :
   let : GrpObj (isomSpaceSlice B S hS Z hZ x x) := isomSpaceSliceGrpObj B S hS Z hZ x
   let : GrpObj (isomSpaceSlice B S hS Z hZ (x ≫ f) (x ≫ f)) :=
     isomSpaceSliceGrpObj B S hS Z hZ (x ≫ f)
-  refine isMonHom_of_homs (isomAutOne B S hS Z hZ x) (isomAutMul B S hS Z hZ x)
+  refine CategoryTheory.isMonHom_of_homs (isomAutOne B S hS Z hZ x) (isomAutMul B S hS Z hZ x)
     (fun r => isomAutOne_comp B S hS Z hZ x r)
     (fun r g h => isomAutMul_comp B S hS Z hZ x r g h) (isomAut_one_mul B S hS Z hZ x)
     (isomAut_mul_one B S hS Z hZ x) (isomAut_mul_assoc B S hS Z hZ x)
@@ -1069,3 +1071,4 @@ theorem relativeIsomSpaceSlice_properties (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

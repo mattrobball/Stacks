@@ -22,7 +22,8 @@ Tags covered: 00Y6.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open PresheafPushforwardStalkAdjunction
 
 universe u
@@ -59,3 +60,4 @@ theorem Phi_naturality (p : C ⥤ Type u) {U U' : C} (g : U ⟶ U') (x : p.obj U
     (ConcreteCategory.congr_arg
       (colimit.ι ((Functor.Elements.π p).op ⋙ yoneda.obj U') (op ⟨x⟩))
       (Category.comp_id _))
+end Stacks

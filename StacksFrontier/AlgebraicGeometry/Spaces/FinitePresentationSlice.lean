@@ -65,15 +65,17 @@ categories on different sites enters.
 * [Stacks Project, Tag 03XR](https://stacks.math.columbia.edu/tag/03XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The category -/
 
@@ -152,7 +154,7 @@ noncomputable def baseChangeSquareIso {V U W Z : BigFppfOver B S hS} {jU : U ⟶
       baseChange B S hS jW ⋙ baseChange B S hS iW :=
   Functor.fullyFaithfulCancelRight (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS V))
     (Functor.isoWhiskerLeft (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS Z))
-      (Over.pullbackSquareIso (by rw [← Functor.map_comp, ← Functor.map_comp, w])))
+      (CategoryTheory.Over.pullbackSquareIso (by rw [← Functor.map_comp, ← Functor.map_comp, w])))
 
 /-! ### The comparison with the `2`-fibre product -/
 
@@ -164,21 +166,21 @@ changes to `V`. -/
 noncomputable def glueingFunctor {V U W Z : BigFppfOver B S hS} {jU : U ⟶ Z} {jW : W ⟶ Z}
     {iU : V ⟶ U} {iW : V ⟶ W} (w : iU ≫ jU = iW ≫ jW) :
     FinitePresentationSpacesOver B S hS Z ⥤
-      IsoComma (baseChange B S hS iU) (baseChange B S hS iW) :=
-  IsoComma.lift _ _ (baseChange B S hS jU) (baseChange B S hS jW)
+      CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iW) :=
+  CategoryTheory.IsoComma.lift _ _ (baseChange B S hS jU) (baseChange B S hS jW)
     (baseChangeSquareIso B S hS w)
 
 /-- The first projection of the comparison functor is base change along `jU`. -/
 theorem glueingFunctor_comp_fst {V U W Z : BigFppfOver B S hS} {jU : U ⟶ Z} {jW : W ⟶ Z}
     {iU : V ⟶ U} {iW : V ⟶ W} (w : iU ≫ jU = iW ≫ jW) :
-    glueingFunctor B S hS w ⋙ IsoComma.fst (baseChange B S hS iU) (baseChange B S hS iW) =
+    glueingFunctor B S hS w ⋙ CategoryTheory.IsoComma.fst (baseChange B S hS iU) (baseChange B S hS iW) =
       baseChange B S hS jU :=
   rfl
 
 /-- The second projection of the comparison functor is base change along `jW`. -/
 theorem glueingFunctor_comp_snd {V U W Z : BigFppfOver B S hS} {jU : U ⟶ Z} {jW : W ⟶ Z}
     {iU : V ⟶ U} {iW : V ⟶ W} (w : iU ≫ jU = iW ≫ jW) :
-    glueingFunctor B S hS w ⋙ IsoComma.snd (baseChange B S hS iU) (baseChange B S hS iW) =
+    glueingFunctor B S hS w ⋙ CategoryTheory.IsoComma.snd (baseChange B S hS iU) (baseChange B S hS iW) =
       baseChange B S hS jW :=
   rfl
 
@@ -187,3 +189,4 @@ end FinitePresentationSpacesOver
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,9 +46,10 @@ the curvature of a bounded above flat lift is zero in `D(O₀)`, and the correct
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w d d₀
 
@@ -214,3 +215,4 @@ end DerivedTensor
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -46,12 +46,13 @@ products of targets.
 * [Stacks Project, Tag 0367](https://stacks.math.columbia.edu/tag/0367)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
 
 open Filter
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Topological finite type across a commuting square -/
 
@@ -441,3 +442,4 @@ end Local
 end TopologicalRing
 
 end
+end Stacks

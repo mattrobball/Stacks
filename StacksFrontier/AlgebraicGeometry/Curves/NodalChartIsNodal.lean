@@ -133,29 +133,29 @@ public def nodalSectionsAlgEquiv (h : R) :
 
 /-- A ring map that is the structure map of an algebra is syntomic exactly when the algebra is. -/
 public theorem RingHom.syntomic_algebraMap {R S : Type u} [CommRing R] [CommRing S]
-    [Algebra R S] : (algebraMap R S).Syntomic ↔ Algebra.Syntomic R S := by
-  rw [_root_.RingHom.Syntomic, toAlgebra_algebraMap]
+    [Algebra R S] : (Syntomic (algebraMap R S)) ↔ Algebra.Syntomic R S := by
+  rw [Syntomic, toAlgebra_algebraMap]
 
 /-- **The nodal chart is syntomic over its base.** -/
 public theorem syntomic_specMap_nodalChartRing (h : R) :
-    Syntomic (Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))) :=
+    AlgebraicGeometry.Syntomic (Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))) :=
   HasRingHomProperty.Spec_iff.2
     (Stacks.RingHom.syntomic_algebraMap.2 (syntomic_nodalChartRing h))
 
 /-- **The nodal chart is syntomic of relative dimension one over its base**: two variables subject
 to one relation. -/
 public theorem syntomicOfRelativeDimension_one_specMap_nodalChartRing (h : R) :
-    SyntomicOfRelativeDimension 1
+    AlgebraicGeometry.SyntomicOfRelativeDimension 1
       (Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))) := by
   refine ⟨syntomic_specMap_nodalChartRing h, fun x => ?_⟩
   have := nodalPresentation_isRelativeGlobalCompleteIntersection h
-  simpa using fiberDimensionAt_eq_card_sub_card (nodalPresentation R h) x
+  simpa using AlgebraicGeometry.fiberDimensionAt_eq_card_sub_card (nodalPresentation R h) x
 
 /-! ### The singular subscheme -/
 
 /-- **The relative singular subscheme of the nodal chart is cut out by the two coordinates.** -/
 public theorem ideal_relativeSingularIdeal_specMap_nodalChartRing (h : R) :
-    (relativeSingularIdeal
+    (AlgebraicGeometry.relativeSingularIdeal
           (Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h))))).ideal
         ⟨⊤, isAffineOpen_top _⟩ =
       Ideal.span
@@ -165,31 +165,31 @@ public theorem ideal_relativeSingularIdeal_specMap_nodalChartRing (h : R) :
             (nodalGen Γ(Spec (CommRingCat.of R), ⊤) ((specSectionsRingEquiv R).symm h) 1)} := by
   set f := Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))
   have : LocallyOfFinitePresentation f :=
-    locallyOfFinitePresentation (syntomic_specMap_nodalChartRing h)
+    AlgebraicGeometry.locallyOfFinitePresentation (syntomic_specMap_nodalChartRing h)
   have : LocallyOfFiniteType f := inferInstance
   let _ := Stacks.Smooth.algebraAppLE f (V := ⊤) (W := ⊤) le_top
   have : Module.Finite Γ(Spec (CommRingCat.of (nodalChartRing R h)), ⊤)
-      Γ(Scheme.Hom.relativeDifferentials f, ⊤) :=
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, ⊤) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections _ (isAffineOpen_top _)
-  have := moduleFinite_kaehlerDifferential_appLE f (isAffineOpen_top _) (isAffineOpen_top _)
+  have := AlgebraicGeometry.moduleFinite_kaehlerDifferential_appLE f (isAffineOpen_top _) (isAffineOpen_top _)
     (le_top (a := (⊤ : (Spec (CommRingCat.of (nodalChartRing R h))).Opens)))
-  rw [relativeSingularIdeal,
-    fittingIdeal_ideal (Scheme.Hom.relativeDifferentials f) 1 ⟨⊤, isAffineOpen_top _⟩,
+  rw [AlgebraicGeometry.relativeSingularIdeal,
+    AlgebraicGeometry.fittingIdeal_ideal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 1 ⟨⊤, isAffineOpen_top _⟩,
     show (1 : ℤ) = ((1 : ℕ) : ℤ) from rfl,
     fittingIdeal_eq_of_linearEquiv
-      (sectionsRelativeDifferentialsEquiv f (isAffineOpen_top _) (isAffineOpen_top _) le_top) 1]
+      (AlgebraicGeometry.sectionsRelativeDifferentialsEquiv f (isAffineOpen_top _) (isAffineOpen_top _) le_top) 1]
   exact fittingIdeal_kaehlerDifferential_nodalChartRing _ (nodalSectionsAlgEquiv h)
 
 /-- **The relative singular subscheme of the nodal chart is unramified over the base.** It is a
 closed subscheme of an affine scheme, and killing the two coordinates leaves a quotient of the
 base, so the composite is a closed immersion. -/
 public theorem unramified_subschemeι_comp_specMap_nodalChartRing (h : R) :
-    Unramified
-      ((relativeSingularIdeal
+    AlgebraicGeometry.Unramified
+      ((AlgebraicGeometry.relativeSingularIdeal
             (Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h))))).subschemeι ≫
         Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))) := by
   set f := Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))
-  set J := relativeSingularIdeal f
+  set J := AlgebraicGeometry.relativeSingularIdeal f
   let _ := Stacks.Smooth.algebraAppLE f (V := ⊤) (W := ⊤) le_top
   have hmk : Function.Surjective
       ((Ideal.Quotient.mk (J.ideal ⟨⊤, isAffineOpen_top _⟩)).comp f.appTop.hom) := by
@@ -217,7 +217,7 @@ public theorem unramified_subschemeι_comp_specMap_nodalChartRing (h : R) :
 /-- **The nodal chart `Spec R[x, y]/(xy - h)` is at-worst-nodal of relative dimension one over
 `Spec R`**, for every commutative ring `R` and every `h : R`. -/
 public theorem isAtWorstNodalOfRelativeDimensionOne_specMap_nodalChartRing (h : R) :
-    IsAtWorstNodalOfRelativeDimensionOne
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne
       (Spec.map (CommRingCat.ofHom (algebraMap R (nodalChartRing R h)))) :=
   ⟨syntomicOfRelativeDimension_one_specMap_nodalChartRing h,
     unramified_subschemeι_comp_specMap_nodalChartRing h⟩

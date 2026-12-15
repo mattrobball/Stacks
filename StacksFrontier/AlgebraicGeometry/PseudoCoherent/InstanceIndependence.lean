@@ -53,6 +53,7 @@ found by instance search.
 * [The Stacks Project, Lemma 36.60.9 (09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -80,8 +81,9 @@ public def transferQObjIso {C : Type u} [Category.{v} C] [Abelian C]
 end CategoryTheory.DerivedCategory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **`m`-pseudo-coherence of the object represented by a complex does not depend on the choice of
 derived category.** `m`-pseudo-coherence of `Q K` asserts the existence of an
@@ -96,7 +98,7 @@ public theorem isPseudoCoherentFrom_Q_transfer
     (h : @IsPseudoCoherentFrom X inst₁ ((@DerivedCategory.Q _ _ _ inst₁).obj K) m) :
     @IsPseudoCoherentFrom X inst₂ ((@DerivedCategory.Q _ _ _ inst₂).obj K) m := by
   obtain ⟨L, hL, ⟨e⟩⟩ := h
-  exact ⟨L, hL, ⟨DerivedCategory.transferQObjIso inst₁ inst₂ L K e⟩⟩
+  exact ⟨L, hL, ⟨CategoryTheory.DerivedCategory.transferQObjIso inst₁ inst₂ L K e⟩⟩
 
 /-- **Pseudo-coherence of the object represented by a complex does not depend on the choice of
 derived category.** As for `isPseudoCoherentFrom_Q_transfer`: the condition asks for a
@@ -109,8 +111,9 @@ public theorem isPseudoCoherent_Q_transfer
     (h : @IsPseudoCoherent X inst₁ ((@DerivedCategory.Q _ _ _ inst₁).obj K)) :
     @IsPseudoCoherent X inst₂ ((@DerivedCategory.Q _ _ _ inst₂).obj K) := by
   obtain ⟨L, hL, ⟨e⟩⟩ := h
-  exact ⟨L, hL, ⟨DerivedCategory.transferQObjIso inst₁ inst₂ L K e⟩⟩
+  exact ⟨L, hL, ⟨CategoryTheory.DerivedCategory.transferQObjIso inst₁ inst₂ L K e⟩⟩
 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

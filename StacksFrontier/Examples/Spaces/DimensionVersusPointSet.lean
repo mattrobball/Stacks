@@ -226,7 +226,7 @@ theorem eq_univ_of_isOpen_of_shiftHom_invariant {k : Type u} [Field k] [CharZero
 
 /-! ### The affine line as the spectrum of a polynomial ring -/
 
-open AffineLineInvolution AffineLineTranslation
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution _root_.Stacks.AlgebraicGeometry.AffineLineTranslation
 
 variable (k : Type u) [Field k]
 
@@ -247,7 +247,7 @@ theorem lineSpecIso_inv_appTop_coord :
     (lineSpecIso k).inv.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit) =
       (Scheme.ΓSpecIso (.of (Polynomial k))).inv Polynomial.X := by
   rw [lineSpecIso_inv_eq, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-    AffineSpace.SpecIso_inv_appTop_coord, Scheme.specMap_appTop_ΓSpecIso_inv]
+    AffineSpace.SpecIso_inv_appTop_coord, AlgebraicGeometry.Scheme.specMap_appTop_ΓSpecIso_inv]
   congr 1
   simp
 
@@ -286,7 +286,7 @@ theorem translationAction_left_eq (n : ℤ) :
     rw [translationAction_apply]
     rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.Hom.comp_appTop,
       CommRingCat.comp_apply, lineSpecIso_inv_appTop_coord,
-      Scheme.specMap_appTop_ΓSpecIso_inv, CommRingCat.hom_ofHom, shiftHom_X]
+      AlgebraicGeometry.Scheme.specMap_appTop_ΓSpecIso_inv, CommRingCat.hom_ofHom, shiftHom_X]
     have hcoord : (lineSpecIso k).hom.appTop
         ((Scheme.ΓSpecIso (.of (Polynomial k))).inv Polynomial.X) =
         AffineSpace.coord (Spec (.of k)) PUnit.unit := by
@@ -356,7 +356,7 @@ theorem topologicalKrullDimAt_affineLine (y : (affineLine k).left) :
     (inferInstance : PreirreducibleSpace (AffineSpace PUnit.{u + 1} (Spec (.of k))))
   exact Stacks.Curves.topologicalKrullDimAt_eq_one_of_equidimensional _ ((affineLine k).hom)
     (TopologicalSpace.Equidimensional.of_preirreducibleSpace _)
-    (topologicalKrullDim_affineSpace k PUnit.{u + 1}) y
+    (AlgebraicGeometry.topologicalKrullDim_affineSpace k PUnit.{u + 1}) y
 
 /-! ### The quotient of the affine line by the integer translations -/
 
@@ -364,24 +364,24 @@ open NonSeparatedGroupSpace
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
-variable [CharZero k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+variable [CharZero k] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+  [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
 
 /-- **Stacks 0DRF.** The dimension of `𝔸¹_k/ℤ` at each of its points is `1`: the affine line
 is a surjective étale chart and has local dimension `1` at every point. -/
 @[stacks 0DRF "the first counterexample: 𝔸¹_k/ℤ has dimension 1 at every point"]
 theorem dimensionAtPoint_translationQuotient_eq_one
-    (x : Space.points B (Spec (.of k)) hS
+    (x : AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))) :
-    Space.dimensionAtPoint B (Spec (.of k)) hS
+    AlgebraicGeometry.Space.dimensionAtPoint B (Spec (.of k)) hS
         (translationQuotient k B hS (contains_affineLine k B hS))
         (isAlgebraicSpace_translationQuotient k B hS) x = 1 := by
-  obtain ⟨q, hq⟩ := (Space.surjective_iff_surjective_pointsMap B (Spec (.of k)) hS _
+  obtain ⟨q, hq⟩ := (AlgebraicGeometry.Space.surjective_iff_surjective_pointsMap B (Spec (.of k)) hS _
     (isAlgebraicSpace_translationQuotient k B hS) (lineObj k B hS)
     (lineChart k B hS)).mp (surjective_lineChart k B hS) x
   obtain ⟨p, hp⟩ := Quot.exists_rep q
   rw [← hp] at hq
-  rw [Space.dimensionAtPoint_eq_of_etale_chart B (Spec (.of k)) hS _
+  rw [AlgebraicGeometry.Space.dimensionAtPoint_eq_of_etale_chart B (Spec (.of k)) hS _
     (isAlgebraicSpace_translationQuotient k B hS) x (lineObj k B hS) (lineChart k B hS)
     (etale_lineChart k B hS) p hq]
   exact topologicalKrullDimAt_affineLine k _
@@ -390,21 +390,21 @@ theorem dimensionAtPoint_translationQuotient_eq_one
 identification of the points of a represented presheaf with the points of the representing
 scheme. -/
 def chartPointsMap : (affineLine k).left →
-    Space.points B (Spec (.of k)) hS
+    AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS)) :=
-  fun y => Space.pointsMap B (Spec (.of k)) hS _ (lineChart k B hS)
-    ((Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y)
+  fun y => AlgebraicGeometry.Space.pointsMap B (Spec (.of k)) hS _ (lineChart k B hS)
+    ((AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y)
 
 theorem continuous_chartPointsMap : Continuous (chartPointsMap k B hS) :=
-  (Space.continuous_pointsMap B (Spec (.of k)) hS (lineChart k B hS)).comp
-    (Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm.continuous
+  (AlgebraicGeometry.Space.continuous_pointsMap B (Spec (.of k)) hS (lineChart k B hS)).comp
+    (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm.continuous
 
 theorem surjective_chartPointsMap : Function.Surjective (chartPointsMap k B hS) :=
   Function.Surjective.comp
-    ((Space.surjective_iff_surjective_pointsMap B (Spec (.of k)) hS _
+    ((AlgebraicGeometry.Space.surjective_iff_surjective_pointsMap B (Spec (.of k)) hS _
       (isAlgebraicSpace_translationQuotient k B hS) (lineObj k B hS)
       (lineChart k B hS)).mp (surjective_lineChart k B hS))
-    (Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm.surjective
+    (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm.surjective
 
 /-- Two points of the affine line differing by an integer translation have the same image in
 `𝔸¹_k/ℤ`: the summand of the relation scheme indexed by that integer carries one to the
@@ -413,56 +413,56 @@ theorem chartPointsMap_translate (g : Multiplicative ℤ) (y : (affineLine k).le
     chartPointsMap k B hS ((translationAction k g).asIso.hom.left y) = chartPointsMap k B hS y := by
   unfold chartPointsMap
   have : Stacks.Groupoids.IsEtaleEquivalenceRelation
-      (Space.relation B (Spec (.of k)) hS (lineRelationSource k B hS)
+      (AlgebraicGeometry.Space.relation B (Spec (.of k)) hS (lineRelationSource k B hS)
         (lineRelationTarget k B hS)) :=
     isEtaleEquivalenceRelation_translationActionRelation k
   have hz : ∀ w : (affineLine k).left,
-      Space.pointsToScheme B (Spec (.of k)) hS (lineObj k B hS)
-        ((Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm w) = w :=
+      AlgebraicGeometry.Space.pointsToScheme B (Spec (.of k)) hS (lineObj k B hS)
+        ((AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm w) = w :=
     fun w =>
-      (Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).apply_symm_apply w
-  refine (Space.Presentation.pointsRelation_iff
-    (Space.quotientPresentation B (Spec (.of k)) hS (lineRelationSource k B hS)
+      (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).apply_symm_apply w
+  refine (AlgebraicGeometry.Space.Presentation.pointsRelation_iff
+    (AlgebraicGeometry.Space.quotientPresentation B (Spec (.of k)) hS (lineRelationSource k B hS)
       (lineRelationTarget k B hS) (isAlgebraicSpace_translationQuotient k B hS)) _ _).mp ?_
-  refine ⟨Space.pointsMap B (Spec (.of k)) hS _
-    (yoneda.map (Space.siteActionRelationInclusion (Multiplicative ℤ) B hS (lineObj k B hS)
+  refine ⟨AlgebraicGeometry.Space.pointsMap B (Spec (.of k)) hS _
+    (yoneda.map (AlgebraicGeometry.Space.siteActionRelationInclusion (Multiplicative ℤ) B hS (lineObj k B hS)
       (contains_lineRelationScheme k B hS) g))
-    ((Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y), ?_, ?_⟩
-  · change Space.pointsMap B (Spec (.of k)) hS _ (yoneda.map (lineRelationTarget k B hS))
-        (Space.pointsMap B (Spec (.of k)) hS _
-          (yoneda.map (Space.siteActionRelationInclusion (Multiplicative ℤ) B hS
+    ((AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y), ?_, ?_⟩
+  · change AlgebraicGeometry.Space.pointsMap B (Spec (.of k)) hS _ (yoneda.map (lineRelationTarget k B hS))
+        (AlgebraicGeometry.Space.pointsMap B (Spec (.of k)) hS _
+          (yoneda.map (AlgebraicGeometry.Space.siteActionRelationInclusion (Multiplicative ℤ) B hS
             (lineObj k B hS) (contains_lineRelationScheme k B hS) g))
-          ((Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y)) =
-      (Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm
+          ((AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y)) =
+      (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm
         ((translationAction k g).asIso.hom.left y)
-    refine Space.injective_pointsToScheme B (Spec (.of k)) hS (lineObj k B hS) ?_
-    have hmap : (BigFppfOver.toScheme B (Spec (.of k)) hS).map
-        (Space.siteActionRelationInclusion (Multiplicative ℤ) B hS (lineObj k B hS)
+    refine AlgebraicGeometry.Space.injective_pointsToScheme B (Spec (.of k)) hS (lineObj k B hS) ?_
+    have hmap : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map
+        (AlgebraicGeometry.Space.siteActionRelationInclusion (Multiplicative ℤ) B hS (lineObj k B hS)
             (contains_lineRelationScheme k B hS) g ≫ lineRelationTarget k B hS) =
         ((translationAction k g).asIso.hom.left) :=
-      Space.toScheme_map_siteActionRelationInclusion_comp_target (Multiplicative ℤ) B hS
+      AlgebraicGeometry.Space.toScheme_map_siteActionRelationInclusion_comp_target (Multiplicative ℤ) B hS
         (lineObj k B hS) (contains_lineRelationScheme k B hS) (translationAction k) g
-    rw [← Space.pointsMap_comp_apply, ← Functor.map_comp,
-      Space.pointsToScheme_pointsMap, hz, hz]
+    rw [← AlgebraicGeometry.Space.pointsMap_comp_apply, ← Functor.map_comp,
+      AlgebraicGeometry.Space.pointsToScheme_pointsMap, hz, hz]
     exact congrArg (fun m : (affineLine k).left ⟶ (affineLine k).left => m y) hmap
-  · change Space.pointsMap B (Spec (.of k)) hS _ (yoneda.map (lineRelationSource k B hS))
-        (Space.pointsMap B (Spec (.of k)) hS _
-          (yoneda.map (Space.siteActionRelationInclusion (Multiplicative ℤ) B hS
+  · change AlgebraicGeometry.Space.pointsMap B (Spec (.of k)) hS _ (yoneda.map (lineRelationSource k B hS))
+        (AlgebraicGeometry.Space.pointsMap B (Spec (.of k)) hS _
+          (yoneda.map (AlgebraicGeometry.Space.siteActionRelationInclusion (Multiplicative ℤ) B hS
             (lineObj k B hS) (contains_lineRelationScheme k B hS) g))
-          ((Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y)) =
-      (Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y
-    rw [← Space.pointsMap_comp_apply, ← Functor.map_comp,
-      Space.siteActionRelationInclusion_comp_source, CategoryTheory.Functor.map_id,
-      Space.pointsMap_id, id_eq]
+          ((AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y)) =
+      (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of k)) hS (lineObj k B hS)).symm y
+    rw [← AlgebraicGeometry.Space.pointsMap_comp_apply, ← Functor.map_comp,
+      AlgebraicGeometry.Space.siteActionRelationInclusion_comp_source, CategoryTheory.Functor.map_id,
+      AlgebraicGeometry.Space.pointsMap_id, id_eq]
 
 /-- The point space of `𝔸¹_k/ℤ` is indiscrete: an open subset pulls back along the chart to a
 translation invariant open subset of the affine line, which is empty or everything. -/
 theorem indiscreteTopology_points_translationQuotient :
-    IndiscreteTopology (Space.points B (Spec (.of k)) hS
+    IndiscreteTopology (AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))) := by
   have hsurj : Function.Surjective (chartPointsMap k B hS) :=
     surjective_chartPointsMap k B hS
-  have hdich : ∀ W : Set (Space.points B (Spec (.of k)) hS
+  have hdich : ∀ W : Set (AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))), IsOpen W →
       W = ∅ ∨ W = Set.univ := by
     intro W hW
@@ -487,10 +487,10 @@ theorem indiscreteTopology_points_translationQuotient :
 indiscrete. -/
 @[stacks 0DRF "the first counterexample: the point space of 𝔸¹_k/ℤ is of Krull dimension 0"]
 theorem topologicalKrullDim_points_translationQuotient_eq_zero :
-    topologicalKrullDim (Space.points B (Spec (.of k)) hS
+    topologicalKrullDim (AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))) = (0 : WithBot ℕ∞) := by
   have := indiscreteTopology_points_translationQuotient k B hS
-  have : Nonempty (Space.points B (Spec (.of k)) hS
+  have : Nonempty (AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))) := by
     obtain ⟨y⟩ := (inferInstance : Nonempty (AffineSpace PUnit.{u + 1} (Spec (.of k))))
     exact ⟨chartPointsMap k B hS y⟩
@@ -499,9 +499,9 @@ theorem topologicalKrullDim_points_translationQuotient_eq_zero :
 /-- The local Krull dimension of the point space of `𝔸¹_k/ℤ` is at most `0` at every
 point. -/
 theorem topologicalKrullDimAt_points_translationQuotient_le_zero
-    (x : Space.points B (Spec (.of k)) hS
+    (x : AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))) :
-    topologicalKrullDimAt (Space.points B (Spec (.of k)) hS
+    topologicalKrullDimAt (AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))) x ≤ (0 : WithBot ℕ∞) :=
   (topologicalKrullDimAt_le_topologicalKrullDim x).trans
     (le_of_eq (topologicalKrullDim_points_translationQuotient_eq_zero k B hS))
@@ -511,12 +511,12 @@ dimension of its point space at that point: for `𝔸¹_k/ℤ` over a field of c
 the former is `1` while the latter is `0`. -/
 @[stacks 0DRF "the dimension at a point differs from the local dimension of the point space"]
 theorem dimensionAtPoint_ne_topologicalKrullDimAt_points
-    (x : Space.points B (Spec (.of k)) hS
+    (x : AlgebraicGeometry.Space.points B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS))) :
-    Space.dimensionAtPoint B (Spec (.of k)) hS
+    AlgebraicGeometry.Space.dimensionAtPoint B (Spec (.of k)) hS
         (translationQuotient k B hS (contains_affineLine k B hS))
         (isAlgebraicSpace_translationQuotient k B hS) x ≠
-      topologicalKrullDimAt (Space.points B (Spec (.of k)) hS
+      topologicalKrullDimAt (AlgebraicGeometry.Space.points B (Spec (.of k)) hS
         (translationQuotient k B hS (contains_affineLine k B hS))) x := by
   intro hx
   have hle := topologicalKrullDimAt_points_translationQuotient_le_zero k B hS x
@@ -529,13 +529,13 @@ section SecondExample
 
 open AlgebraicGeometry.Space.InfiniteProduct
 
-variable (K : Type u) [Field K] [Finite K] (B : BigFppfSite.{u})
+variable (K : Type u) [Field K] [Finite K] (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (base K)) (hU : B.Contains (space K)) (hR : B.Contains (relation K))
 
 /-- The point space of `U = Spec (∏ n : ℕ, K)` is `T₁` for a finite field `K`: every one of its
 points is closed, which is Stacks 02Z8. -/
 theorem t1Space_space : T1Space (space K) :=
-  ⟨fun x ↦ Space.InfiniteProduct.isClosed_singleton K x⟩
+  ⟨fun x ↦ AlgebraicGeometry.Space.InfiniteProduct.isClosed_singleton K x⟩
 
 /-- The point space of `U = Spec (∏ n : ℕ, K)` is of Krull dimension at most `0` for a finite
 field `K`: it is `T₁`, every point being closed, and sober, being the space of a scheme, so its
@@ -553,43 +553,43 @@ theorem topologicalKrullDimAt_space_eq_zero (u : space K) :
 /-- The point space of the chart `U` of the example is `T₁`, being homeomorphic to the point
 space of the scheme `U`. -/
 theorem t1Space_points_spaceChart :
-    T1Space (Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU))) :=
-  have : T1Space ((BigFppfOver.toScheme B (base K) hS).obj (spaceChart K B hS hU)) :=
-    ⟨fun x ↦ Space.InfiniteProduct.isClosed_singleton K x⟩
-  (Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm.t1Space
+    T1Space (AlgebraicGeometry.Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU))) :=
+  have : T1Space ((AlgebraicGeometry.BigFppfOver.toScheme B (base K) hS).obj (spaceChart K B hS hU)) :=
+    ⟨fun x ↦ AlgebraicGeometry.Space.InfiniteProduct.isClosed_singleton K x⟩
+  (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm.t1Space
 
 /-- The point space of the chart `U` of the example is of Krull dimension at most `0`. -/
 theorem topologicalKrullDim_points_spaceChart_le_zero :
-    topologicalKrullDim (Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU))) ≤ 0 :=
+    topologicalKrullDim (AlgebraicGeometry.Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU))) ≤ 0 :=
   have := t1Space_points_spaceChart K B hS hU
-  have := (Space.schemePointsHomeomorph B (base K) hS
+  have := (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS
     (spaceChart K B hS hU)).isOpenEmbedding.quasiSober
   _root_.Stacks.Topology.Dimension.topologicalKrullDim_le_zero_of_quasiSober_of_t1Space
 
 /-- The point of the point space of the chart `U` determined by the `n`-th coordinate morphism
 `S ⟶ U`. -/
 noncomputable def coordinateChartPoint (n : ℕ) :
-    Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)) :=
-  (Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm
+    AlgebraicGeometry.Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)) :=
+  (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm
     ((coordinate K n).base (default : base K))
 
 omit [Finite K] in
 /-- The underlying morphism of schemes of the charted target projection is the target
 projection of `R`. -/
 theorem toScheme_map_chartTarget :
-    (BigFppfOver.toScheme B (base K) hS).map (chartTarget K B hS hU hR) = relationTarget K :=
+    (AlgebraicGeometry.BigFppfOver.toScheme B (base K) hS).map (chartTarget K B hS hU hR) = relationTarget K :=
   congrArg Over.Hom.left (post_chartTarget K B hS hU hR)
 
 omit [Finite K] in
 /-- The underlying morphism of schemes of the charted source projection is the source
 projection of `R`. -/
 theorem toScheme_map_chartSource :
-    (BigFppfOver.toScheme B (base K) hS).map (chartSource K B hS hU hR) = relationSource K :=
+    (AlgebraicGeometry.BigFppfOver.toScheme B (base K) hS).map (chartSource K B hS hU hR) = relationSource K :=
   congrArg Over.Hom.left (post_chartSource K B hS hU hR)
 
 section Quotient
 
-variable [HasSheafify (BigFppfOver.topology B (base K) hS) (Type u)]
+variable [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base K) hS) (Type u)]
 
 /-- **Stacks 0DRF.** The algebraic space `X = U/R` of Stacks 02Z8 has dimension `0` at each of
 its points: `U = Spec (∏ n : ℕ, K)` is an étale chart surjective on points, and its point space
@@ -597,42 +597,42 @@ is `T₁` and sober, hence of local Krull dimension `0` at every one of its poin
 @[stacks 0DRF "the second counterexample: the space X = U/R of Stacks 02Z8 has dimension 0 at \
   every point"]
 theorem dimensionAtPoint_infiniteProductQuotient_eq_zero
-    (x : Space.points B (base K) hS (quotient K B hS hU hR)) :
-    Space.dimensionAtPoint B (base K) hS (quotient K B hS hU hR)
+    (x : AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)) :
+    AlgebraicGeometry.Space.dimensionAtPoint B (base K) hS (quotient K B hS hU hR)
         (isAlgebraicSpace_quotient K B hS hU hR) x = 0 := by
-  obtain ⟨q, hq⟩ := Space.Presentation.pointsMap_surjective (presentation K B hS hU hR) x
+  obtain ⟨q, hq⟩ := AlgebraicGeometry.Space.Presentation.pointsMap_surjective (presentation K B hS hU hR) x
   obtain ⟨p, hp⟩ := Quot.exists_rep q
   rw [← hp] at hq
-  rw [Space.dimensionAtPoint_eq_of_etale_chart B (base K) hS _
+  rw [AlgebraicGeometry.Space.dimensionAtPoint_eq_of_etale_chart B (base K) hS _
     (isAlgebraicSpace_quotient K B hS hU hR) x (spaceChart K B hS hU)
-    (Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
+    (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
     (quotientMap_etale K B hS hU hR) p hq]
   exact topologicalKrullDimAt_space_eq_zero K _
 
 /-- The point `x₀` of the point space of `X = U/R`: the image of the section `S ⟶ X` of
 Stacks 02Z8, equivalently the common image of all the coordinate points of `U`. -/
 noncomputable def quotientCoordinatePoint :
-    Space.points B (base K) hS (quotient K B hS hU hR) :=
-  Space.pointsMap B (base K) hS (yoneda.obj (baseChart K B hS))
+    AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR) :=
+  AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (baseChart K B hS))
     (coordinatePoint K B hS hU hR) (basePoint K B hS)
 
 omit [Finite K] in
 /-- Every coordinate point of the point space of the chart `U` maps to `x₀`. -/
 theorem pointsMap_quotientMap_coordinateChartPoint (n : ℕ) :
-    Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
-        (Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
+    AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
+        (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
           (chartTarget K B hS hU hR)) (coordinateChartPoint K B hS hU n) =
       quotientCoordinatePoint K B hS hU hR :=
   pointsMap_quotientMap_coordinatePoint K B hS hU hR n
 
-omit [Finite K] [HasSheafify (BigFppfOver.topology B (base K) hS) (Type u)] in
+omit [Finite K] [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base K) hS) (Type u)] in
 /-- The point space of the base `S` of the example has one point, `S` being the spectrum of a
 field. -/
 theorem subsingleton_points_baseChart :
-    Subsingleton (Space.points B (base K) hS (yoneda.obj (baseChart K B hS))) :=
-  have : Subsingleton ((BigFppfOver.toScheme B (base K) hS).obj (baseChart K B hS)) :=
+    Subsingleton (AlgebraicGeometry.Space.points B (base K) hS (yoneda.obj (baseChart K B hS))) :=
+  have : Subsingleton ((AlgebraicGeometry.BigFppfOver.toScheme B (base K) hS).obj (baseChart K B hS)) :=
     inferInstanceAs (Subsingleton (base K : Type u))
-  (Space.schemePointsHomeomorph B (base K) hS (baseChart K B hS)).injective.subsingleton
+  (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (baseChart K B hS)).injective.subsingleton
 
 omit [Finite K] in
 /-- **Stacks 0DRF.** The point `x₀` is a generic point of the point space of `X = U/R`: the
@@ -640,15 +640,15 @@ coordinate points are dense in `|U|` and all of them map to `x₀`, which is Sta
 @[stacks 0DRF "the second counterexample: |X| admits x₀ as a generic point"]
 theorem isGenericPoint_quotientCoordinatePoint :
     IsGenericPoint (quotientCoordinatePoint K B hS hU hR)
-      (Set.univ : Set (Space.points B (base K) hS (quotient K B hS hU hR))) := by
+      (Set.univ : Set (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))) := by
   have hsub := subsingleton_points_baseChart K B hS
-  have hrange : Set.range (Space.pointsMap B (base K) hS (yoneda.obj (baseChart K B hS))
+  have hrange : Set.range (AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (baseChart K B hS))
       (coordinatePoint K B hS hU hR)) ⊆ {quotientCoordinatePoint K B hS hU hR} := by
     rintro _ ⟨p, rfl⟩
     rw [Set.mem_singleton_iff, quotientCoordinatePoint,
       Subsingleton.elim p (basePoint K B hS)]
   have hdense : Dense ({quotientCoordinatePoint K B hS hU hR} :
-      Set (Space.points B (base K) hS (quotient K B hS hU hR))) :=
+      Set (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))) :=
     (dense_range_pointsMap_coordinatePoint K B hS hU hR).mono hrange
   exact dense_iff_closure_eq.mp hdense
 
@@ -657,9 +657,9 @@ omit [Finite K] in
 it. -/
 @[stacks 0DRF "the second counterexample: |X| is irreducible"]
 theorem irreducibleSpace_points_infiniteProductQuotient :
-    IrreducibleSpace (Space.points B (base K) hS (quotient K B hS hU hR)) :=
+    IrreducibleSpace (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)) :=
   have h : IsIrreducible (Set.univ :
-      Set (Space.points B (base K) hS (quotient K B hS hU hR))) := by
+      Set (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))) := by
     rw [← isGenericPoint_quotientCoordinatePoint K B hS hU hR]
     exact isIrreducible_singleton.closure
   { isPreirreducible_univ := h.2, toNonempty := ⟨h.1.choose⟩ }
@@ -670,30 +670,30 @@ coordinate points: a point of `|R|` above the pair lies either on the summand `U
 projections agree, or on the summand indexed by `(n, m)`, where the two projections are the
 `n`-th and the `m`-th coordinate points of `U`. -/
 theorem eq_or_coordinate_of_pointsMap_quotientMap_eq
-    (u v : Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)))
-    (huv : Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
-        (Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
+    (u v : AlgebraicGeometry.Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)))
+    (huv : AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
+        (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
           (chartTarget K B hS hU hR)) u =
-      Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
-        (Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
+      AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
+        (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
           (chartTarget K B hS hU hR)) v) :
     u = v ∨ ((∃ n, u = coordinateChartPoint K B hS hU n) ∧
       ∃ m, v = coordinateChartPoint K B hS hU m) := by
   obtain ⟨r, hrt, hrs⟩ :=
-    (Space.Presentation.pointsRelation_iff (presentation K B hS hU hR) u v).mpr huv
-  have hrt' : Space.pointsMap B (base K) hS (yoneda.obj (relationChart K B hS hR))
+    (AlgebraicGeometry.Space.Presentation.pointsRelation_iff (presentation K B hS hU hR) u v).mpr huv
+  have hrt' : AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (relationChart K B hS hR))
       (yoneda.map (chartTarget K B hS hU hR)) r = u := hrt
-  have hrs' : Space.pointsMap B (base K) hS (yoneda.obj (relationChart K B hS hR))
+  have hrs' : AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (relationChart K B hS hR))
       (yoneda.map (chartSource K B hS hU hR)) r = v := hrs
   set w : (relation K : Type u) :=
-    Space.schemePointsHomeomorph B (base K) hS (relationChart K B hS hR) r with hw
-  have hu : u = (Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm
+    AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (relationChart K B hS hR) r with hw
+  have hu : u = (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm
       ((relationTarget K).base w) := by
-    rw [← hrt', Space.pointsMap_yoneda_eq_conj, toScheme_map_chartTarget]
+    rw [← hrt', AlgebraicGeometry.Space.pointsMap_yoneda_eq_conj, toScheme_map_chartTarget]
     rfl
-  have hv : v = (Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm
+  have hv : v = (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm
       ((relationSource K).base w) := by
-    rw [← hrs', Space.pointsMap_yoneda_eq_conj, toScheme_map_chartSource]
+    rw [← hrs', AlgebraicGeometry.Space.pointsMap_yoneda_eq_conj, toScheme_map_chartSource]
     rfl
   obtain ⟨i, y, hy⟩ := (sigmaOpenCover (relationComponent K)).exists_eq w
   have hyι : (Sigma.ι (relationComponent K) i).base y = w := hy
@@ -726,10 +726,10 @@ omit [Finite K] in
 that image are equal, since otherwise both would be coordinate points and the common image would
 be `x₀`. -/
 theorem subsingleton_preimage_of_ne
-    (z : Space.points B (base K) hS (quotient K B hS hU hR))
+    (z : AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))
     (hz : z ≠ quotientCoordinatePoint K B hS hU hR) :
-    (Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
-      (Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
+    (AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
+      (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR)
         (chartTarget K B hS hU hR)) ⁻¹' {z}).Subsingleton := by
   intro a ha b hb
   rw [Set.mem_preimage, Set.mem_singleton_iff] at ha hb
@@ -742,25 +742,25 @@ theorem subsingleton_preimage_of_ne
 /-- Every point of `|X|` other than `x₀` is closed: its preimage in `|U|` is a single point,
 closed because `|U|` is `T₁`, and `|U| → |X|` is a quotient map. -/
 theorem isClosed_singleton_of_ne
-    (z : Space.points B (base K) hS (quotient K B hS hU hR))
+    (z : AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))
     (hz : z ≠ quotientCoordinatePoint K B hS hU hR) :
-    IsClosed ({z} : Set (Space.points B (base K) hS (quotient K B hS hU hR))) := by
+    IsClosed ({z} : Set (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))) := by
   have hsurj := surjective_pointsMap_quotientMap K B hS hU hR
-  have hquot := Space.isQuotientMap_pointsMap_of_presheafEtale B (base K) hS
-    (Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
+  have hquot := AlgebraicGeometry.Space.isQuotientMap_pointsMap_of_presheafEtale B (base K) hS
+    (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
     (quotientMap_etale K B hS hU hR) hsurj
   have ht1 := t1Space_points_spaceChart K B hS hU
   obtain ⟨c, hc⟩ := hsurj z
   rw [← hquot.isCoinducing.isClosed_preimage,
     (subsingleton_preimage_of_ne K B hS hU hR z hz).eq_singleton_of_mem
       (show c ∈ _ from by rw [Set.mem_preimage, hc]; rfl)]
-  exact isClosed_singleton
+  exact _root_.isClosed_singleton
 
 /-- The point space of `X = U/R` is Kolmogorov: all of its points except `x₀` are closed, so of
 two distinct points at least one spans a closed singleton not containing the other. -/
 theorem t0Space_points_infiniteProductQuotient :
-    T0Space (Space.points B (base K) hS (quotient K B hS hU hR)) := by
-  have key : ∀ a b : Space.points B (base K) hS (quotient K B hS hU hR),
+    T0Space (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)) := by
+  have key : ∀ a b : AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR),
       a ≠ quotientCoordinatePoint K B hS hU hR → Inseparable a b → a = b := by
     intro a b ha hab
     have hbe : b ∈ closure ({a} : Set _) := by
@@ -779,21 +779,21 @@ omit [Finite K] in
 /-- There is a point of `|X|` other than `x₀`: the spectrum of `∏ n : ℕ, K` has a point coming
 from no coordinate projection, and the image of such a point is not `x₀`. -/
 theorem exists_ne_quotientCoordinatePoint :
-    ∃ z : Space.points B (base K) hS (quotient K B hS hU hR),
+    ∃ z : AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR),
       z ≠ quotientCoordinatePoint K B hS hU hR := by
-  obtain ⟨x, hx⟩ := Space.InfiniteProduct.exists_noncoordinate_point K
-  refine ⟨Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
-    (Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
-    ((Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm x), ?_⟩
+  obtain ⟨x, hx⟩ := exists_noncoordinate_point K
+  refine ⟨AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
+    (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
+    ((AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm x), ?_⟩
   intro hcon
-  obtain ⟨n, hn⟩ : ∃ n, (Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm x =
+  obtain ⟨n, hn⟩ : ∃ n, (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm x =
       coordinateChartPoint K B hS hU n := by
     rcases eq_or_coordinate_of_pointsMap_quotientMap_eq K B hS hU hR _
         (coordinateChartPoint K B hS hU 0)
         (hcon.trans (pointsMap_quotientMap_coordinateChartPoint K B hS hU hR 0).symm) with
       h | ⟨⟨n, hn⟩, -⟩
     exacts [⟨0, h⟩, ⟨n, hn⟩]
-  exact hx n ((Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm.injective hn)
+  exact hx n ((AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm.injective hn)
 
 /-- Every irreducible closed subset of `|X|` is minimal or maximal: one containing `x₀` is all of
 `|X|`, the closure of `x₀` being everything, and one avoiding `x₀` is minimal, because its
@@ -801,7 +801,7 @@ preimage in `|U|` is irreducible — the fibres of `|U| → |X|` over its points
 the map is open — while `|U|` has no strict chain of irreducible closed subsets. -/
 theorem isMin_or_isMax_irreducibleCloseds_points :
     ∀ Z : TopologicalSpace.IrreducibleCloseds
-      (Space.points B (base K) hS (quotient K B hS hU hR)), IsMin Z ∨ IsMax Z := by
+      (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)), IsMin Z ∨ IsMax Z := by
   intro Z
   by_cases hx₀ : quotientCoordinatePoint K B hS hU hR ∈ Z.carrier
   · refine Or.inr fun W hZW ↦ ?_
@@ -813,14 +813,14 @@ theorem isMin_or_isMax_irreducibleCloseds_points :
     rw [huniv]
     exact Set.subset_univ _
   · refine Or.inl fun W hWZ ↦ ?_
-    set f := Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
-      (Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
+    set f := AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
+      (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
     have hsurj : Function.Surjective f := surjective_pointsMap_quotientMap K B hS hU hR
-    have hcont : Continuous f := Space.continuous_pointsMap B (base K) hS _
-    have hopen : IsOpenMap f := Space.isOpenMap_pointsMap_of_presheafEtale B (base K) hS _
+    have hcont : Continuous f := AlgebraicGeometry.Space.continuous_pointsMap B (base K) hS _
+    have hopen : IsOpenMap f := AlgebraicGeometry.Space.isOpenMap_pointsMap_of_presheafEtale B (base K) hS _
       (quotientMap_etale K B hS hU hR)
     have hpre : ∀ Y : TopologicalSpace.IrreducibleCloseds
-        (Space.points B (base K) hS (quotient K B hS hU hR)),
+        (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)),
         Y.carrier ⊆ Z.carrier → IsIrreducible (f ⁻¹' Y.carrier) := by
       intro Y hYZ
       obtain ⟨y, hy⟩ := Y.isIrreducible'.nonempty
@@ -832,7 +832,7 @@ theorem isMin_or_isMax_irreducibleCloseds_points :
       exact (subsingleton_preimage_of_ne K B hS hU hR y'
         (fun h ↦ hx₀ (h ▸ hYZ hy'))).isPreirreducible
     have hdim0 : Order.krullDim (TopologicalSpace.IrreducibleCloseds
-        (Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)))) ≤ 0 :=
+        (AlgebraicGeometry.Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)))) ≤ 0 :=
       topologicalKrullDim_points_spaceChart_le_zero K B hS hU
     have hWZ' : W.carrier ⊆ Z.carrier := hWZ
     have hmax := Order.krullDim_nonpos_iff_forall_isMax.mp hdim0
@@ -851,9 +851,9 @@ with generic point `x₀`, and every irreducible closed subset of it is either a
 point. -/
 @[stacks 0DRF "the second counterexample: |X| is of Krull dimension 1"]
 theorem topologicalKrullDim_points_infiniteProductQuotient_eq_one :
-    topologicalKrullDim (Space.points B (base K) hS (quotient K B hS hU hR)) = 1 := by
+    topologicalKrullDim (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)) = 1 := by
   have hle1 : Order.krullDim (TopologicalSpace.IrreducibleCloseds
-      (Space.points B (base K) hS (quotient K B hS hU hR))) ≤ 1 :=
+      (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))) ≤ 1 :=
     Order.krullDim_le_one_iff.mpr (isMin_or_isMax_irreducibleCloseds_points K B hS hU hR)
   refine le_antisymm hle1 ?_
   have := t0Space_points_infiniteProductQuotient K B hS hU hR
@@ -869,17 +869,17 @@ closure is everything, so the point and the neighbourhood form a chain of length
 @[stacks 0DRF "the second counterexample: the local dimension of |X| is 1 at each of its points \
   other than x₀"]
 theorem topologicalKrullDimAt_points_infiniteProductQuotient_eq_one
-    (z : Space.points B (base K) hS (quotient K B hS hU hR))
+    (z : AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))
     (hz : z ≠ quotientCoordinatePoint K B hS hU hR) :
-    topologicalKrullDimAt (Space.points B (base K) hS (quotient K B hS hU hR)) z = 1 := by
+    topologicalKrullDimAt (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)) z = 1 := by
   have ht0 := t0Space_points_infiniteProductQuotient K B hS hU hR
   refine le_antisymm ((topologicalKrullDimAt_le_topologicalKrullDim z).trans
     (le_of_eq (topologicalKrullDim_points_infiniteProductQuotient_eq_one K B hS hU hR))) ?_
   obtain ⟨⟨V, hzV, hV, hdim⟩, -⟩ := topologicalKrullDimAt_isLeast
-    (Space.points B (base K) hS (quotient K B hS hU hR)) z
+    (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)) z
   rw [hdim]
   have hdense : Dense ({quotientCoordinatePoint K B hS hU hR} :
-      Set (Space.points B (base K) hS (quotient K B hS hU hR))) :=
+      Set (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))) :=
     dense_iff_closure_eq.mpr (isGenericPoint_quotientCoordinatePoint K B hS hU hR)
   obtain ⟨c, hcV, hc⟩ := hdense.inter_open_nonempty V hV ⟨z, hzV⟩
   rw [Set.mem_singleton_iff] at hc
@@ -898,11 +898,11 @@ point other than `x₀`. -/
 @[stacks 0DRF "the second counterexample: the dimension at a point is smaller than the local \
   dimension of the point space"]
 theorem dimensionAtPoint_ne_topologicalKrullDimAt_points_infiniteProductQuotient
-    (z : Space.points B (base K) hS (quotient K B hS hU hR))
+    (z : AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))
     (hz : z ≠ quotientCoordinatePoint K B hS hU hR) :
-    Space.dimensionAtPoint B (base K) hS (quotient K B hS hU hR)
+    AlgebraicGeometry.Space.dimensionAtPoint B (base K) hS (quotient K B hS hU hR)
         (isAlgebraicSpace_quotient K B hS hU hR) z ≠
-      topologicalKrullDimAt (Space.points B (base K) hS (quotient K B hS hU hR)) z := by
+      topologicalKrullDimAt (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR)) z := by
   rw [dimensionAtPoint_infiniteProductQuotient_eq_zero K B hS hU hR z,
     topologicalKrullDimAt_points_infiniteProductQuotient_eq_one K B hS hU hR z hz]
   simp
@@ -916,12 +916,12 @@ neighbourhood of `x₀` of Krull dimension `0`. At `x₀` the two dimensions com
 therefore agree, both being `0`; the example separates them at every other point. -/
 @[stacks 0DRF "the second counterexample, corrected: at x₀ the local dimension of |X| is 0, not 1"]
 theorem topologicalKrullDimAt_quotientCoordinatePoint_eq_zero :
-    topologicalKrullDimAt (Space.points B (base K) hS (quotient K B hS hU hR))
+    topologicalKrullDimAt (AlgebraicGeometry.Space.points B (base K) hS (quotient K B hS hU hR))
       (quotientCoordinatePoint K B hS hU hR) = 0 := by
   refine topologicalKrullDimAt_eq_zero_of_isIsolatedPoint _ ?_
-  set f := Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
-    (Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
-  have hopen : IsOpenMap f := Space.isOpenMap_pointsMap_of_presheafEtale B (base K) hS _
+  set f := AlgebraicGeometry.Space.pointsMap B (base K) hS (yoneda.obj (spaceChart K B hS hU))
+    (AlgebraicGeometry.Space.quotientMap B (base K) hS (chartSource K B hS hU hR) (chartTarget K B hS hU hR))
+  have hopen : IsOpenMap f := AlgebraicGeometry.Space.isOpenMap_pointsMap_of_presheafEtale B (base K) hS _
     (quotientMap_etale K B hS hU hR)
   have himage : f '' (⋃ n : ℕ, {coordinateChartPoint K B hS hU n}) =
       {quotientCoordinatePoint K B hS hU hR} := by
@@ -937,14 +937,14 @@ theorem topologicalKrullDimAt_quotientCoordinatePoint_eq_zero :
         pointsMap_quotientMap_coordinateChartPoint K B hS hU hR 0⟩
   rw [isIsolatedPoint_iff, ← himage]
   refine hopen _ (isOpen_iUnion fun n ↦ ?_)
-  have heq : (Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm ''
+  have heq : (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm ''
       {(coordinate K n).base (default : base K)} =
       ({coordinateChartPoint K B hS hU n} :
-        Set (Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)))) :=
+        Set (AlgebraicGeometry.Space.points B (base K) hS (yoneda.obj (spaceChart K B hS hU)))) :=
     Set.image_singleton
   rw [← heq]
-  exact (Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm.isOpenMap _
-    ((Space.InfiniteProduct.isOpen_singleton_iff_coordinate K _).mpr ⟨n, rfl⟩)
+  exact (AlgebraicGeometry.Space.schemePointsHomeomorph B (base K) hS (spaceChart K B hS hU)).symm.isOpenMap _
+    ((isOpen_singleton_iff_coordinate K _).mpr ⟨n, rfl⟩)
 
 end Quotient
 
@@ -963,21 +963,21 @@ containing the three schemes it is built from. -/
 @[stacks 0DRF "the second counterexample exists: an algebraic space of dimension 0 at each of \
   its points whose point space is irreducible of Krull dimension 1 with a generic point"]
 theorem exists_dimensionAtPoint_eq_zero_topologicalKrullDim_points_eq_one :
-    ∃ (B : BigFppfSite.{u}) (hS : B.Contains (base (ULift.{u} (ZMod 2))))
-      (F : (BigFppfOver B (base (ULift.{u} (ZMod 2))) hS)ᵒᵖ ⥤ Type u)
-      (hF : IsAlgebraicSpace B (base (ULift.{u} (ZMod 2))) hS F),
-      (∀ x, Space.dimensionAtPoint B (base (ULift.{u} (ZMod 2))) hS F hF x = 0) ∧
-        IrreducibleSpace (Space.points B (base (ULift.{u} (ZMod 2))) hS F) ∧
-        topologicalKrullDim (Space.points B (base (ULift.{u} (ZMod 2))) hS F) = 1 ∧
+    ∃ (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base (ULift.{u} (ZMod 2))))
+      (F : (AlgebraicGeometry.BigFppfOver B (base (ULift.{u} (ZMod 2))) hS)ᵒᵖ ⥤ Type u)
+      (hF : AlgebraicGeometry.IsAlgebraicSpace B (base (ULift.{u} (ZMod 2))) hS F),
+      (∀ x, AlgebraicGeometry.Space.dimensionAtPoint B (base (ULift.{u} (ZMod 2))) hS F hF x = 0) ∧
+        IrreducibleSpace (AlgebraicGeometry.Space.points B (base (ULift.{u} (ZMod 2))) hS F) ∧
+        topologicalKrullDim (AlgebraicGeometry.Space.points B (base (ULift.{u} (ZMod 2))) hS F) = 1 ∧
         ∃ x₀, IsGenericPoint x₀
-          (Set.univ : Set (Space.points B (base (ULift.{u} (ZMod 2))) hS F)) := by
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing
+          (Set.univ : Set (AlgebraicGeometry.Space.points B (base (ULift.{u} (ZMod 2))) hS F)) := by
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigFppfSite.exists_containing
     ({base (ULift.{u} (ZMod 2)), space (ULift.{u} (ZMod 2)),
       relation (ULift.{u} (ZMod 2))} : Set Scheme.{u})
   have hS : B.Contains (base (ULift.{u} (ZMod 2))) := hB _ (by simp)
   have hU : B.Contains (space (ULift.{u} (ZMod 2))) := hB _ (by simp)
   have hR : B.Contains (relation (ULift.{u} (ZMod 2))) := hB _ (by simp)
-  let := BigFppfOver.hasSheafify_type B (base (ULift.{u} (ZMod 2))) hS
+  let := AlgebraicGeometry.BigFppfOver.hasSheafify_type B (base (ULift.{u} (ZMod 2))) hS
   exact ⟨B, hS, quotient (ULift.{u} (ZMod 2)) B hS hU hR,
     isAlgebraicSpace_quotient (ULift.{u} (ZMod 2)) B hS hU hR,
     dimensionAtPoint_infiniteProductQuotient_eq_zero (ULift.{u} (ZMod 2)) B hS hU hR,

@@ -99,7 +99,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 the invertibility taken as an explicit argument. -/
 def tensorPowerSystemOf
     {L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)}
-    (hL : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L) :
+    (hL : SheafOfModules.IsInvertible O hO L) :
     PowerSystem
       (SheafOfModules.{w}
         (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)) :=
@@ -120,7 +120,7 @@ structure Triple where
   /-- The invertible `𝒪_T`-module `L` of the triple. -/
   sheaf : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)
   /-- `L` is invertible. -/
-  invertible : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO sheaf
+  invertible : SheafOfModules.IsInvertible O hO sheaf
   /-- The degree-`n` homogeneous component `S_{dn} → Γ(T, L^{⊗ n})` of `ψ`. -/
   comp : ∀ n : ℕ, 𝒜 (deg * n) →+
     (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)) ⟶

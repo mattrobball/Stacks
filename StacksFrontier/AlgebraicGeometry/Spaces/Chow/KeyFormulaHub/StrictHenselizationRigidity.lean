@@ -29,9 +29,10 @@ henselizations of one local ring.
 * [Stacks Project, Tag 08HT](https://stacks.math.columbia.edu/tag/08HT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -127,3 +128,4 @@ theorem isSeparable_residueField_of_isHenselization {A : Type u} [CommRing A] [I
 end StacksDraft
 
 end
+end Stacks

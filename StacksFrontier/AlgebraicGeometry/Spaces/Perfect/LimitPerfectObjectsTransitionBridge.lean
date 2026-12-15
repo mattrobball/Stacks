@@ -174,11 +174,13 @@ isomorphisms left to unification the kernel again does not finish.
 * [Stacks Project, Lemma 75.9.1 (Tag 08GN)](https://stacks.math.columbia.edu/tag/08GN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -271,7 +273,7 @@ all the geometry the move needs: the move between two stages is the composite of
 for one with the inverse of the comparison for the other, and nothing below has to see both at
 once. -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
@@ -631,3 +633,4 @@ theorem edsTransitionEtaleComp_mapIso_hom_eq :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

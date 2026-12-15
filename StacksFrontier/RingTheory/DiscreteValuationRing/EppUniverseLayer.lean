@@ -46,7 +46,7 @@ open scoped TensorProduct
 
 namespace Stacks.EppTheorem
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 -- Not a global instance in Mathlib: it is a non-reducible diamond when `A = ULift R`.
 attribute [local instance] ULift.algebra'
@@ -123,7 +123,7 @@ theorem uliftTensorRingEquiv_right (z : K₁') :
 /-- **The reduced composita upstairs and downstairs are identified**, by pushing
 `uliftTensorRingEquiv` through the quotient by the nilradical. -/
 def uliftCompositumRingEquiv (eUK₁ : ULift.{v} K₁ ≃ₐ[ULift.{v} K] K₁') :
-    reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁' ≃+* reducedCompositum K L K₁ :=
+    IsDiscreteValuationRing.reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁' ≃+* IsDiscreteValuationRing.reducedCompositum K L K₁ :=
   Stacks.DiscreteValuationRing.EppLevelInduction.reductionRingEquiv _ _ (uliftTensorRingEquiv K L K₁
     eUK₁)
 
@@ -131,29 +131,29 @@ def uliftCompositumRingEquiv (eUK₁ : ULift.{v} K₁ ≃ₐ[ULift.{v} K] K₁')
 private theorem uliftCompositumRingEquiv_algebraMap_tensor (z : ULift.{v} L ⊗[ULift.{v} K] K₁') :
     uliftCompositumRingEquiv K L K₁ eUK₁
         (algebraMap (ULift.{v} L ⊗[ULift.{v} K] K₁')
-          (reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁') z)
-      = algebraMap (L ⊗[K] K₁) (reducedCompositum K L K₁) (uliftTensorRingEquiv K L K₁ eUK₁ z) :=
+          (IsDiscreteValuationRing.reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁') z)
+      = algebraMap (L ⊗[K] K₁) (IsDiscreteValuationRing.reducedCompositum K L K₁) (uliftTensorRingEquiv K L K₁ eUK₁ z) :=
   rfl
 
 /-- The compositum identification respects the left factor. -/
 theorem uliftCompositumRingEquiv_left (l : ULift.{v} L) :
     uliftCompositumRingEquiv K L K₁ eUK₁
-        (algebraMap (ULift.{v} L) (reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁') l)
-      = algebraMap L (reducedCompositum K L K₁) l.down := by
+        (algebraMap (ULift.{v} L) (IsDiscreteValuationRing.reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁') l)
+      = algebraMap L (IsDiscreteValuationRing.reducedCompositum K L K₁) l.down := by
   rw [IsScalarTower.algebraMap_apply (ULift.{v} L) (ULift.{v} L ⊗[ULift.{v} K] K₁')
-      (reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁'),
+      (IsDiscreteValuationRing.reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁'),
     uliftCompositumRingEquiv_algebraMap_tensor, uliftTensorRingEquiv_left,
-    IsScalarTower.algebraMap_apply L (L ⊗[K] K₁) (reducedCompositum K L K₁)]
+    IsScalarTower.algebraMap_apply L (L ⊗[K] K₁) (IsDiscreteValuationRing.reducedCompositum K L K₁)]
 
 /-- The compositum identification carries the solution field along the descent. -/
 theorem uliftCompositumRingEquiv_right (z : K₁') :
     uliftCompositumRingEquiv K L K₁ eUK₁
-        (algebraMap K₁' (reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁') z)
-      = algebraMap K₁ (reducedCompositum K L K₁) (eUK₁.symm z).down := by
+        (algebraMap K₁' (IsDiscreteValuationRing.reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁') z)
+      = algebraMap K₁ (IsDiscreteValuationRing.reducedCompositum K L K₁) (eUK₁.symm z).down := by
   rw [IsScalarTower.algebraMap_apply K₁' (ULift.{v} L ⊗[ULift.{v} K] K₁')
-      (reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁'),
+      (IsDiscreteValuationRing.reducedCompositum (ULift.{v} K) (ULift.{v} L) K₁'),
     uliftCompositumRingEquiv_algebraMap_tensor, uliftTensorRingEquiv_right,
-    IsScalarTower.algebraMap_apply K₁ (L ⊗[K] K₁) (reducedCompositum K L K₁)]
+    IsScalarTower.algebraMap_apply K₁ (L ⊗[K] K₁) (IsDiscreteValuationRing.reducedCompositum K L K₁)]
 
 end Compositum
 
@@ -194,7 +194,7 @@ theorem eppTheorem_of_monomorphic
   obtain ⟨K₁', fK₁', aKK₁', aAK₁', towAKK₁', finKK₁', D, hD⟩ :=
     h (ULift.{max uA uB uK uL} A) (ULift.{max uA uB uK uL} B) (ULift.{max uA uB uK uL} K)
       (ULift.{max uA uB uK uL} L) hEpp'
-  have hDcan : (canonicalBaseChange (ULift.{max uA uB uK uL} A) (ULift.{max uA uB uK uL} B)
+  have hDcan : (IsDiscreteValuationRing.canonicalBaseChange (ULift.{max uA uB uK uL} A) (ULift.{max uA uB uK uL} B)
       (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁').IsWeakSolution :=
     isWeakSolution_canonicalBaseChange_of_isWeakSolution _ _ _ _ _ D hD
   obtain ⟨K₁, fK₁, aKK₁, finKK₁, eKr, heKr⟩ :=
@@ -205,13 +205,13 @@ theorem eppTheorem_of_monomorphic
       rw [heKr, ULift.up_down])
   let algAK₁ : Algebra A K₁ := ((algebraMap K K₁).comp (algebraMap A K)).toAlgebra
   let towAKK₁ : IsScalarTower A K K₁ := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  refine ⟨K₁, fK₁, aKK₁, algAK₁, towAKK₁, finKK₁, canonicalBaseChange A B K L K₁, ?_⟩
-  let : Algebra (integralClosure A K₁) (integralClosure B (reducedCompositum K L K₁)) :=
-    (integralClosureCompositumMap A B K L K₁).toAlgebra
+  refine ⟨K₁, fK₁, aKK₁, algAK₁, towAKK₁, finKK₁, IsDiscreteValuationRing.canonicalBaseChange A B K L K₁, ?_⟩
+  let : Algebra (integralClosure A K₁) (integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) :=
+    (IsDiscreteValuationRing.integralClosureCompositumMap A B K L K₁).toAlgebra
   let : Algebra (integralClosure (ULift.{max uA uB uK uL} A) K₁')
       (integralClosure (ULift.{max uA uB uK uL} B)
-        (reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁')) :=
-    (integralClosureCompositumMap (ULift.{max uA uB uK uL} A) (ULift.{max uA uB uK uL} B)
+        (IsDiscreteValuationRing.reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁')) :=
+    (IsDiscreteValuationRing.integralClosureCompositumMap (ULift.{max uA uB uK uL} A) (ULift.{max uA uB uK uL} B)
       (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁').toAlgebra
   have hsqA : ∀ y : ULift.{max uA uB uK uL} A,
       (eUK₁.symm.toRingEquiv.trans
@@ -230,19 +230,19 @@ theorem eppTheorem_of_monomorphic
   have hsqB : ∀ b : ULift.{max uA uB uK uL} B,
       uliftCompositumRingEquiv K L K₁ eUK₁
           (algebraMap (ULift.{max uA uB uK uL} B)
-            (reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁') b)
-        = algebraMap B (reducedCompositum K L K₁)
+            (IsDiscreteValuationRing.reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁') b)
+        = algebraMap B (IsDiscreteValuationRing.reducedCompositum K L K₁)
             ((ULift.ringEquiv : ULift.{max uA uB uK uL} B ≃+* B) b) := by
     intro b
     rw [IsScalarTower.algebraMap_apply (ULift.{max uA uB uK uL} B) (ULift.{max uA uB uK uL} L)
-        (reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁'),
+        (IsDiscreteValuationRing.reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁'),
       uliftCompositumRingEquiv_left,
-      IsScalarTower.algebraMap_apply B L (reducedCompositum K L K₁)]
+      IsScalarTower.algebraMap_apply B L (IsDiscreteValuationRing.reducedCompositum K L K₁)]
     rfl
   refine Stacks.DiscreteValuationRing.EppLevelInduction.isWeakSolution_of_ringEquiv_square
-    (canonicalBaseChange (ULift.{max uA uB uK uL} A) (ULift.{max uA uB uK uL} B)
+    (IsDiscreteValuationRing.canonicalBaseChange (ULift.{max uA uB uK uL} A) (ULift.{max uA uB uK uL} B)
       (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁')
-    (canonicalBaseChange A B K L K₁)
+    (IsDiscreteValuationRing.canonicalBaseChange A B K L K₁)
     (integralClosureRingEquivOfSquare
       (ULift.ringEquiv : ULift.{max uA uB uK uL} A ≃+* A)
       (eUK₁.symm.toRingEquiv.trans (ULift.ringEquiv : ULift.{max uA uB uK uL} K₁ ≃+* K₁)) hsqA)
@@ -251,10 +251,10 @@ theorem eppTheorem_of_monomorphic
       (uliftCompositumRingEquiv K L K₁ eUK₁) hsqB) ?_ hDcan
   intro x
   have hleft : ∀ y : integralClosure A K₁,
-      ((algebraMap (integralClosure A K₁) (integralClosure B (reducedCompositum K L K₁)) y :
-          integralClosure B (reducedCompositum K L K₁)) : reducedCompositum K L K₁)
-        = algebraMap K₁ (reducedCompositum K L K₁) (y : K₁) := fun _ => rfl
-  change algebraMap (integralClosure A K₁) (integralClosure B (reducedCompositum K L K₁))
+      ((algebraMap (integralClosure A K₁) (integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) y :
+          integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) : IsDiscreteValuationRing.reducedCompositum K L K₁)
+        = algebraMap K₁ (IsDiscreteValuationRing.reducedCompositum K L K₁) (y : K₁) := fun _ => rfl
+  change algebraMap (integralClosure A K₁) (integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁))
       (integralClosureRingEquivOfSquare
         (ULift.ringEquiv : ULift.{max uA uB uK uL} A ≃+* A)
         (eUK₁.symm.toRingEquiv.trans
@@ -264,7 +264,7 @@ theorem eppTheorem_of_monomorphic
         (uliftCompositumRingEquiv K L K₁ eUK₁) hsqB
       (algebraMap (integralClosure (ULift.{max uA uB uK uL} A) K₁')
         (integralClosure (ULift.{max uA uB uK uL} B)
-          (reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁')) x)
+          (IsDiscreteValuationRing.reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁')) x)
   -- `let`, not `have`: the final `exact` needs the coercion of `hx` to unfold to that of `x`.
   let hx : integralClosure (ULift.{max uA uB uK uL} A) K₁' := x
   have hAcoe := integralClosureRingEquivOfSquare_coe
@@ -275,7 +275,7 @@ theorem eppTheorem_of_monomorphic
     (uliftCompositumRingEquiv K L K₁ eUK₁) hsqB
     (algebraMap (integralClosure (ULift.{max uA uB uK uL} A) K₁')
       (integralClosure (ULift.{max uA uB uK uL} B)
-        (reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁')) x)
+        (IsDiscreteValuationRing.reducedCompositum (ULift.{max uA uB uK uL} K) (ULift.{max uA uB uK uL} L) K₁')) x)
   apply Subtype.ext
   rw [hleft, hAcoe, hBcoe]
   exact (uliftCompositumRingEquiv_right K L K₁ eUK₁ (hx : K₁')).symm

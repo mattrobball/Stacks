@@ -290,7 +290,7 @@ variable {X : Scheme.{u}}
 
 /-- The restriction to `U` of a lifted section of `ℐ_J`, seen in `E_{N+1}`, is the restriction of
 the image of the global section `x` under the injection of Tag 0C4T. -/
-private theorem subschemeι_app_idealSheafSection_eq_restrict (D J : X.IdealSheafData)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app_idealSheafSection_eq_restrict (D J : X.IdealSheafData)
     [IsEffectiveCartierDivisor J] {N : ℕ} (h : D * J = D ^ (N + 1)) (U : X.Opens)
     (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
       (⊤ : D.subscheme.Opens)))
@@ -317,7 +317,7 @@ over an arbitrary open, carried along the naturality of
 `Stacks.Divisors.addEffectiveCartierDivisorSections` and then along the equality
 `D · D ^ (n + 1) = D ^ (n + 2)` by
 `Stacks.Divisors.subschemeι_app_eq_restrict_inclusion_appTop`. -/
-theorem gradedSectionsHom_restrict_of_pullbackUnit (D : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_restrict_of_pullbackUnit (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] (n : ℕ) (U : X.Opens)
     (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)))
@@ -327,8 +327,8 @@ theorem gradedSectionsHom_restrict_of_pullbackUnit (D : X.IdealSheafData)
       pullbackUnit D.subschemeι.toLRSHom.toShHom (negativeTwist (D ^ (n + 1))) (op U) s) :
     ((D ^ (n + 2)).subschemeι.app U).hom (idealSheafSection (D ^ (n + 1)) s) =
       ((D ^ (n + 2)).subscheme.presheaf.map (homOfLE le_top).op).hom
-        (gradedSectionsHom D n x) :=
-  subschemeι_app_idealSheafSection_eq_restrict D (D ^ (n + 1)) (mul_pow_succ_eq D n) U x s hx
+        (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n x) :=
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app_idealSheafSection_eq_restrict D (D ^ (n + 1)) (mul_pow_succ_eq D n) U x s hx
 
 /-! ### The graded symbol with the divisor a free variable -/
 
@@ -340,25 +340,25 @@ A consumer whose divisor is a product `D ^ (m + 1) · D ^ (n + 1)` — the outpu
 an equality of ideal sheaves, since `D ^ (m + 1) · D ^ (n + 1)` is not the term `D ^ (q + 1)` for
 variable `m, n`. This is the shape of
 `AlgebraicGeometry.Scheme.IdealSheafData.thickeningKernel_mul_le_of_eq`, for the same reason. -/
-def gradedSectionsHomOfEq (D J : X.IdealSheafData) [IsEffectiveCartierDivisor J] {N : ℕ}
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq (D J : X.IdealSheafData) [IsEffectiveCartierDivisor J] {N : ℕ}
     (h : D * J = D ^ (N + 1)) :
     Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
-        (⊤ : D.subscheme.Opens)) →+ Γ(thickening D N, ⊤) :=
+        (⊤ : D.subscheme.Opens)) →+ Γ(Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickening D N, ⊤) :=
   ((inclusion h.le).appTop.hom.toAddMonoidHom).comp
     (addEffectiveCartierDivisorSections D J inferInstance)
 
 /-- At the divisor `D ^ (n + 1)` the free-variable shape is
 `AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom` itself. -/
-theorem gradedSectionsHomOfEq_pow (D : X.IdealSheafData) [IsEffectiveCartierDivisor D] (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq_pow (D : X.IdealSheafData) [IsEffectiveCartierDivisor D] (n : ℕ)
     (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens))) :
-    gradedSectionsHomOfEq D (D ^ (n + 1)) (Stacks.Divisors.mul_pow_succ_eq D n) x =
-      gradedSectionsHom D n x :=
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq D (D ^ (n + 1)) (Stacks.Divisors.mul_pow_succ_eq D n) x =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n x :=
   rfl
 
 /-- The restriction of a symbol in the free-variable shape to `E_{N+1} ∩ U`, when the section
 lifts over `U`: `gradedSectionsHom_restrict_of_pullbackUnit` with the divisor free. -/
-theorem gradedSectionsHomOfEq_restrict_of_pullbackUnit (D J : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq_restrict_of_pullbackUnit (D J : X.IdealSheafData)
     [IsEffectiveCartierDivisor J] {N : ℕ} (h : D * J = D ^ (N + 1)) (U : X.Opens)
     (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
       (⊤ : D.subscheme.Opens)))
@@ -368,8 +368,8 @@ theorem gradedSectionsHomOfEq_restrict_of_pullbackUnit (D J : X.IdealSheafData)
       pullbackUnit D.subschemeι.toLRSHom.toShHom (negativeTwist J) (op U) s) :
     ((D ^ (N + 1)).subschemeι.app U).hom (idealSheafSection J s) =
       ((D ^ (N + 1)).subscheme.presheaf.map (homOfLE le_top).op).hom
-        (gradedSectionsHomOfEq D J h x) :=
-  subschemeι_app_idealSheafSection_eq_restrict D J h U x s hx
+        (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq D J h x) :=
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app_idealSheafSection_eq_restrict D J h U x s hx
 
 /-! ### Multiplicativity, affine-locally -/
 
@@ -387,7 +387,7 @@ over an open and so can be glued.
 
 The exponent of the target is a free variable with an equation for the reason recorded on
 `AlgebraicGeometry.Scheme.IdealSheafData.thickeningKernel_mul_le_of_eq`. -/
-theorem subschemeι_app_mul_eq_of_sub_mem (D : X.IdealSheafData) (U : X.affineOpens) {m n k : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app_mul_eq_of_sub_mem (D : X.IdealSheafData) (U : X.affineOpens) {m n k : ℕ}
     (hk : k = m + n + 3) {u v σ τ : Γ(X, (U : X.Opens))}
     (hσ : σ ∈ (D ^ (m + 1)).ideal U) (hτ : τ ∈ (D ^ (n + 1)).ideal U)
     (hu : ((D ^ (m + 2)).subschemeι.app U.val).hom u
@@ -450,7 +450,7 @@ The divisor of the target is the product `D ^ (m + 1) · D ^ (n + 1)` — the ou
 `Stacks.Divisors.restrictedIdealMulSections` — with an equation `D · (D ^ (m + 1) · D ^ (n + 1))
 = D ^ (N + 1)`, rather than the term `D ^ (N + 1)`; no section is transported along an equality
 of ideal sheaves. -/
-theorem gradedSectionsHomOfEq_restrictedIdealMulSections (D : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq_restrictedIdealMulSections (D : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] {m n N : ℕ} (hN : N = m + n + 2)
     (hmul : D * (D ^ (m + 1) * D ^ (n + 1)) = D ^ (N + 1))
     (hm1 : m + 1 ≤ N) (hn1 : n + 1 ≤ N)
@@ -458,10 +458,10 @@ theorem gradedSectionsHomOfEq_restrictedIdealMulSections (D : X.IdealSheafData)
       (⊤ : D.subscheme.Opens)))
     (b : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)))
-    (u v : Γ(thickening D N, ⊤))
-    (hu : thickeningRestrictionLE D hm1 u = gradedSectionsHom D m a)
-    (hv : thickeningRestrictionLE D hn1 v = gradedSectionsHom D n b) :
-    gradedSectionsHomOfEq D (D ^ (m + 1) * D ^ (n + 1)) hmul
+    (u v : Γ(Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickening D N, ⊤))
+    (hu : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestrictionLE D hm1 u = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D m a)
+    (hv : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestrictionLE D hn1 v = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n b) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq D (D ^ (m + 1) * D ^ (n + 1)) hmul
       (restrictedIdealMulSections D (D ^ (m + 1)) (D ^ (n + 1)) inferInstance a b) = u * v := by
   refine (D ^ (N + 1)).subscheme.sheaf.eq_of_locally_eq'
     (fun U : X.affineOpens => (D ^ (N + 1)).subschemeι ⁻¹ᵁ U.val) ⊤ (fun _ => homOfLE le_top)
@@ -486,22 +486,22 @@ theorem gradedSectionsHomOfEq_restrictedIdealMulSections (D : X.IdealSheafData)
   have hlhs : ((D ^ (N + 1)).subschemeι.app U.val).hom
         (idealSheafSection (D ^ (m + 1)) s * idealSheafSection (D ^ (n + 1)) t) =
       ((D ^ (N + 1)).subscheme.presheaf.map (homOfLE le_top).op).hom
-        (gradedSectionsHomOfEq D (D ^ (m + 1) * D ^ (n + 1)) hmul
+        (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq D (D ^ (m + 1) * D ^ (n + 1)) hmul
           (restrictedIdealMulSections D (D ^ (m + 1)) (D ^ (n + 1)) inferInstance a b)) := by
     refine Eq.trans (congrArg ((D ^ (N + 1)).subschemeι.app U.val).hom
       (Eq.trans (idealSheafSection_idealTensorMul (D ^ (m + 1)) (D ^ (n + 1)) U.val _)
         (idealTensorToUnit_app_tmul (D ^ (m + 1)) (D ^ (n + 1)) U.val s t)).symm) ?_
-    exact gradedSectionsHomOfEq_restrict_of_pullbackUnit D (D ^ (m + 1) * D ^ (n + 1)) hmul U.val _
+    exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq_restrict_of_pullbackUnit D (D ^ (m + 1) * D ^ (n + 1)) hmul U.val _
       _ (restrictedIdealMulSections_restrict_pullbackUnit D (D ^ (m + 1)) (D ^ (n + 1))
         inferInstance U.val a b s t hs.symm ht.symm)
   -- Each factor is represented over `U` by a section agreeing with its symbol's lift.
-  have hfac : ∀ (j : ℕ) (hj : j + 1 ≤ N) (w : Γ(thickening D N, ⊤)) (ww : Γ(X, U.val))
+  have hfac : ∀ (j : ℕ) (hj : j + 1 ≤ N) (w : Γ(Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickening D N, ⊤)) (ww : Γ(X, U.val))
       (c : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (j + 1))),
         (⊤ : D.subscheme.Opens)))
       (y : (idealSheafOfModules (D ^ (j + 1))).val.obj (op U.val)),
       ((D ^ (N + 1)).subschemeι.app U.val).hom ww
         = ((D ^ (N + 1)).subscheme.presheaf.map (homOfLE le_top).op).hom w →
-      thickeningRestrictionLE D hj w = gradedSectionsHom D j c →
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestrictionLE D hj w = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D j c →
       ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (j + 1)))).val.map
           (homOfLE le_top).op c =
         pullbackUnit D.subschemeι.toLRSHom.toShHom (negativeTwist (D ^ (j + 1))) (op U.val) y →
@@ -509,10 +509,10 @@ theorem gradedSectionsHomOfEq_restrictedIdealMulSections (D : X.IdealSheafData)
         = ((D ^ (j + 2)).subschemeι.app U.val).hom (idealSheafSection (D ^ (j + 1)) y) := by
     intro j hj w ww c y hww hw hy
     refine Eq.trans (subschemeι_app_eq_restrict_inclusion_appTop
-      (pow_succ_le_pow_succ D hj) U.val w ww hww) ?_
+      (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_le_pow_succ D hj) U.val w ww hww) ?_
     refine Eq.trans (congrArg ((D ^ (j + 2)).subscheme.presheaf.map (homOfLE le_top).op).hom
       hw) ?_
-    exact (gradedSectionsHom_restrict_of_pullbackUnit D j U.val c y hy).symm
+    exact (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_restrict_of_pullbackUnit D j U.val c y hy).symm
   have hum := hfac m hm1 u uu a s huu' hu hs.symm
   have hvm := hfac n hn1 v vv b t hvv' hv ht.symm
   -- And the product does too, by the affine-local multiplication of symbols.
@@ -520,7 +520,7 @@ theorem gradedSectionsHomOfEq_restrictedIdealMulSections (D : X.IdealSheafData)
   refine Eq.trans ?_ (Eq.trans (congrArg₂ (· * ·) huu' hvv')
     (map_mul ((D ^ (N + 1)).subscheme.presheaf.map (homOfLE le_top).op).hom u v).symm)
   refine Eq.trans ?_ (map_mul ((D ^ (N + 1)).subschemeι.app U.val).hom uu vv)
-  refine (subschemeι_app_mul_eq_of_sub_mem D U (by omega) ?_ ?_ hum hvm).symm
+  refine (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app_mul_eq_of_sub_mem D U (by omega) ?_ ?_ hum hvm).symm
   · exact (mem_ideal_iff_exists_idealSheafSection (D ^ (m + 1)) U _).2 ⟨s, rfl⟩
   · exact (mem_ideal_iff_exists_idealSheafSection (D ^ (n + 1)) U _).2 ⟨t, rfl⟩
 
@@ -530,7 +530,7 @@ theorem gradedSectionsHomOfEq_restrictedIdealMulSections (D : X.IdealSheafData)
 divisor `D ^ (0 + 1) · D ^ (p + 1)` — the one
 `Stacks.Divisors.restrictedIdealMulSections` produces at `m = 0`, `n = p` — when the ambient
 thickening is `E_{p+2}`: summed with `D` it is the `(p + 3)`-rd power. -/
-theorem self_mul_pow_one_mul_pow_succ (D : X.IdealSheafData) (p : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.self_mul_pow_one_mul_pow_succ (D : X.IdealSheafData) (p : ℕ) :
     D * (D ^ (0 + 1) * D ^ (p + 1)) = D ^ (p + 1 + 1 + 1) :=
   have h : D ^ (0 + 1) * D ^ (p + 1) = D ^ (p + 1 + 1) :=
     Eq.trans (pow_add D (0 + 1) (p + 1)).symm
@@ -557,7 +557,7 @@ it. There is no hypothesis on `D` or on `X` here beyond the effective Cartier in
 particular no surjectivity of the transition maps: the lifts `u` and `v` are universally
 quantified in the set, so if none exists the membership is vacuous and if one does the symbol of
 the product is already determined by Tag 0C4T. -/
-theorem mem_gradedSectionsDegreeOneProducts_of_gradedSectionsHom_eq (D : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mem_gradedSectionsDegreeOneProducts_of_gradedSectionsHom_eq (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] {p : ℕ}
     (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
       (⊤ : D.subscheme.Opens)))
@@ -565,13 +565,13 @@ theorem mem_gradedSectionsDegreeOneProducts_of_gradedSectionsHom_eq (D : X.Ideal
       (⊤ : D.subscheme.Opens)))
     (c : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1 + 1))),
       (⊤ : D.subscheme.Opens)))
-    (hc : gradedSectionsHom D (p + 1) c =
-      gradedSectionsHomOfEq D (D ^ (0 + 1) * D ^ (p + 1)) (self_mul_pow_one_mul_pow_succ D p)
+    (hc : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D (p + 1) c =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq D (D ^ (0 + 1) * D ^ (p + 1)) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.self_mul_pow_one_mul_pow_succ D p)
         (restrictedIdealMulSections D (D ^ (0 + 1)) (D ^ (p + 1)) inferInstance a b)) :
-    c ∈ gradedSectionsDegreeOneProducts D p :=
+    c ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsDegreeOneProducts D p :=
   ⟨a, b, fun u v hu hv => Eq.trans hc
-    (gradedSectionsHomOfEq_restrictedIdealMulSections D (m := 0) (n := p) (N := p + 1 + 1)
-      (by omega) (self_mul_pow_one_mul_pow_succ D p) (by omega) (by omega) a b u v hu hv)⟩
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq_restrictedIdealMulSections D (m := 0) (n := p) (N := p + 1 + 1)
+      (by omega) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.self_mul_pow_one_mul_pow_succ D p) (by omega) (by omega) a b u v hu hv)⟩
 
 /-- **The restricted product of two symbols is transported to the degree-one products.**
 
@@ -589,26 +589,26 @@ identifies its symbol.
 It is unique, by
 `AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_injective`, so the conjunction is a
 description of one section and not a choice. -/
-theorem exists_mem_gradedSectionsDegreeOneProducts (D : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_mem_gradedSectionsDegreeOneProducts (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D]
-    (hsurj : ∀ j, Function.Surjective (thickeningRestriction D j)) (p : ℕ)
+    (hsurj : ∀ j, Function.Surjective (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestriction D j)) (p : ℕ)
     (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
       (⊤ : D.subscheme.Opens)))
     (b : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1))),
       (⊤ : D.subscheme.Opens))) :
-    ∃ c ∈ gradedSectionsDegreeOneProducts D p,
-      gradedSectionsHom D (p + 1) c =
-        gradedSectionsHomOfEq D (D ^ (0 + 1) * D ^ (p + 1)) (self_mul_pow_one_mul_pow_succ D p)
+    ∃ c ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsDegreeOneProducts D p,
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D (p + 1) c =
+        Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq D (D ^ (0 + 1) * D ^ (p + 1)) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.self_mul_pow_one_mul_pow_succ D p)
           (restrictedIdealMulSections D (D ^ (0 + 1)) (D ^ (p + 1)) inferInstance a b) := by
   have h₀ : 0 + 1 ≤ p + 1 + 1 := by omega
   have h₁ : p + 1 ≤ p + 1 + 1 := Nat.le_succ (p + 1)
-  obtain ⟨u, hu⟩ := surjective_thickeningRestrictionLE D hsurj h₀ (gradedSectionsHom D 0 a)
-  obtain ⟨v, hv⟩ := surjective_thickeningRestrictionLE D hsurj h₁ (gradedSectionsHom D p b)
-  obtain ⟨c, hc⟩ := exists_gradedSectionsHom_eq_mul D hsurj (m := 0) (n := p) (q := p + 1)
+  obtain ⟨u, hu⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_thickeningRestrictionLE D hsurj h₀ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D 0 a)
+  obtain ⟨v, hv⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_thickeningRestrictionLE D hsurj h₁ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D p b)
+  obtain ⟨c, hc⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_gradedSectionsHom_eq_mul D hsurj (m := 0) (n := p) (q := p + 1)
     (by omega) h₀ h₁ a b
   refine ⟨c, ⟨a, b, hc⟩, Eq.trans (hc u v hu hv) ?_⟩
-  exact (gradedSectionsHomOfEq_restrictedIdealMulSections D (m := 0) (n := p) (N := p + 1 + 1)
-    (by omega) (self_mul_pow_one_mul_pow_succ D p) h₀ h₁ a b u v hu hv).symm
+  exact (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq_restrictedIdealMulSections D (m := 0) (n := p) (N := p + 1 + 1)
+    (by omega) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.self_mul_pow_one_mul_pow_succ D p) h₀ h₁ a b u v hu hv).symm
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 

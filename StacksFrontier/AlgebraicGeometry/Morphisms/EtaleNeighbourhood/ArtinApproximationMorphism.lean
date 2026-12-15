@@ -72,9 +72,10 @@ API has no functoriality for a map of rings along a map of ideals; the required 
 * [Stacks Project, Tag 07PV](https://stacks.math.columbia.edu/tag/07PV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing AdicCompletion
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -545,3 +546,4 @@ theorem exists_etaleApproximation_of_isGRing_base (hCAR : ArtinApproximationGRin
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

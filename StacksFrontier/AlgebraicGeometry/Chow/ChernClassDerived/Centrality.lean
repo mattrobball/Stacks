@@ -108,7 +108,7 @@ graded map.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -183,7 +183,7 @@ theorem mem_center_of_chowCohomologyTotalRestriction_mem_center
 /-- **Centrality descends along an envelope.** Restriction of Chow cohomology along an envelope is
 injective in every degree, by `Stacks.Chow.chowCohomologyRestriction_injective_of_isEnvelope`, so
 a class of `A^*(Y)` whose restriction to the source of an envelope is central is central. -/
-theorem mem_center_of_isEnvelope (hfE : IsEnvelope f) (x : chowCohomology C G sY)
+theorem mem_center_of_isEnvelope (hfE : AlgebraicGeometry.IsEnvelope f) (x : chowCohomology C G sY)
     (hx : letI := chowCohomologyRing C G (f ≫ sY) hiso
       chowCohomologyTotalRestriction C G sY f hgys x ∈
         Subring.center (chowCohomology C G (f ≫ sY))) :

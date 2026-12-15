@@ -34,7 +34,7 @@ tags.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -67,7 +67,7 @@ theorem isTorsionConstructibleEtaleComplexPlus_derivedLowerShriekUnbounded_of_is
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [LocallyOfFinitePresentation f]
     [QuasiCompact f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤)))
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
     (hK : IsTorsionConstructibleEtaleComplexPlus Λ K) :
     IsTorsionConstructibleEtaleComplexPlus Λ ((derivedLowerShriekUnbounded.{u, 0} f j Λ).obj K) :=
   isTorsionConstructiblePlus_derivedLowerShriekUnbounded_of_isUnit_natCast_of_directImageZMod
@@ -84,7 +84,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_isUnit_natCas
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [LocallyOfFinitePresentation f]
     [QuasiCompact f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤)))
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
     (hK : IsConstructibleEtaleComplex Λ K) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, 0} f j Λ).obj K) :=
   isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_isUnit_natCast_of_directImageZMod Λ

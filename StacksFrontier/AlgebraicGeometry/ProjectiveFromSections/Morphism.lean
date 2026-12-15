@@ -74,7 +74,7 @@ variable {X : Scheme.{u}} {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] 
 
 /-- The morphism of the `i`-th chart: the one attached by
 `Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse` to the ratios `sₖ / sᵢ`. -/
-abbrev chartHom (i : Fin (n + 1)) : (nvCover s i).toScheme ⟶ projectiveSpaceAtUniverse.{u} n :=
+abbrev chartHom (i : Fin (n + 1)) : (nvCover s i).toScheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio s i)
     (span_range_chartRatio s i)
 
@@ -94,7 +94,7 @@ theorem chart_agree (i j : Fin (n + 1)) :
 
 /-- **The morphism `X ⟶ ℙⁿ_ℤ` attached to an invertible `𝒪_X`-module with a generating family of
 `n + 1` global sections**, glued from the chart morphisms of the ratios `sₖ / sᵢ`. -/
-def toProjectiveSpaceAtUniverse : X ⟶ projectiveSpaceAtUniverse.{u} n :=
+def toProjectiveSpaceAtUniverse : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   (X.openCoverOfIsOpenCover (nvCover s)
       (isOpenCover_nvCover_of_generatesStalks s hs)).glueMorphisms (chartHom s)
     fun i j => chart_agree s hs i j
@@ -112,18 +112,18 @@ sections of `L`. It is the morphism to the integral model paired with `f`; no co
 to be checked, `ℙⁿ_S` being a fibre product over the terminal scheme. Its characterisation as the
 unique `S`-morphism with `L = φ^* 𝒪(1)` and `sᵢ = φ^* Tᵢ` is
 `Stacks.ProjectiveSpaceModuli.eq_toProjectiveSpaceOver_iff`. -/
-def toProjectiveSpaceOver {S : Scheme.{u}} (f : X ⟶ S) : X ⟶ projectiveSpaceOver n S :=
+def toProjectiveSpaceOver {S : Scheme.{u}} (f : X ⟶ S) : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S :=
   Stacks.AmpleProjectiveImmersion.liftOver f (toProjectiveSpaceAtUniverse s hs)
 
 /-- `φ_{(L, (s₀, …, sₙ))}` lies over `S`. -/
 @[simp] theorem toProjectiveSpaceOver_fst {S : Scheme.{u}} (f : X ⟶ S) :
     toProjectiveSpaceOver s hs f ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f :=
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f :=
   Stacks.AmpleProjectiveImmersion.liftOver_fst _ _
 
 /-- `φ_{(L, (s₀, …, sₙ))}` induces the glued morphism on the integral model. -/
 @[simp] theorem toProjectiveSpaceOver_snd {S : Scheme.{u}} (f : X ⟶ S) :
-    toProjectiveSpaceOver s hs f ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    toProjectiveSpaceOver s hs f ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse s hs :=
   Stacks.AmpleProjectiveImmersion.liftOver_snd _ _
 
@@ -131,7 +131,7 @@ def toProjectiveSpaceOver {S : Scheme.{u}} (f : X ⟶ S) : X ⟶ projectiveSpace
 integral model. -/
 theorem ι_toProjectiveSpaceOver {S : Scheme.{u}} (f : X ⟶ S) (i : Fin (n + 1)) :
     (nvCover s i).ι ≫ toProjectiveSpaceOver s hs f ≫
-        projectiveSpaceOver.toIntegralAtUniverse n S = chartHom s i := by
+        AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S = chartHom s i := by
   rw [toProjectiveSpaceOver_snd, ι_toProjectiveSpaceAtUniverse]
 
 end Stacks.ProjectiveFromSections

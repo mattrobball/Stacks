@@ -43,13 +43,13 @@ pushforward along `i` gives `i_*H ≅ i_*⋀ʳ𝒩`, and `i_*` is fully faithful
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open HomologicalComplex TopologicalSpace CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules (underlyingRingSheafOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingSheafOfSite)
 open Stacks.SheafOfModules.InternalHom
 
 universe u
@@ -88,10 +88,10 @@ def restrictScalarsSelfExtTopIso {r : ℕ}
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r) :
     (SheafOfModules.restrictScalars (quotientRingHom (idealOf i))).obj
         ((selfExt i hr).piece r) ≅
-      (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
         (((modulePushforward (Stacks.Duality.closedQuotient i).i).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-          (RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf)))
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf)))
         (unitResolution (X := X))).obj.homology r :=
   SheafOfModules.GradedAlgebra.restrictScalars_descend_piece_iso _ _ _ _ ≪≫
     (homologyTopIso (idealOf i) (pushforwardStructureSheafComplexIso i) (unitResolution (X := X))
@@ -107,7 +107,7 @@ end Standard
 /-- **The top self-Ext sheaf is the direct image of the top cohomology sheaf of `c(𝒪_X)`**, as
 `𝒪_X`-modules. -/
 def restrictScalarsSelfExtTopIsoPushforward [CompactSpace X] [QuasiSeparatedSpace X]
-    (hpc : PseudoCoherent i) {r : ℕ}
+    (hpc : AlgebraicGeometry.PseudoCoherent i) {r : ℕ}
     (hr : ∀ x ∈ idealQuotientSupport X.toRingedSpace (idealOf i),
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r) :
     (SheafOfModules.restrictScalars (quotientRingHom (idealOf i))).obj
@@ -176,7 +176,7 @@ instance isIso_quotientRingIsoRing_hom : IsIso (quotientRingIsoRing i).hom :=
 
 section Exterior
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -186,7 +186,7 @@ variable {r : ℕ}
 
 /-- The composition-product algebra of the K-injective model of `𝒪_X/J`, over `𝒪_X`. -/
 abbrev selfExtModel :
-    _root_.SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing X.toRingedSpace) :=
+    SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing X.toRingedSpace) :=
   globalHomologyGradedAlgebra (X := X.toRingedSpace)
     (koszulQuotientModel (Y := X.toRingedSpace) (idealOf i))
 
@@ -230,7 +230,7 @@ omit [IsClosedImmersion i] in
 degree-one piece. -/
 theorem isExteriorAlgebra_selfExt :
     IsExteriorAlgebra (selfExt i hr) (𝟙 ((selfExt i hr).piece 1)) :=
-  let A0 := _root_.SheafOfModules.algebras (Opens.grothendieckTopology X)
+  let A0 := SheafOfModules.algebras (Opens.grothendieckTopology X)
     (Osharp := quotientRingSheaf.{u, u, u} (idealOf i)) ((selfExt i hr).piece 1)
   IsExteriorAlgebra.of_desc_isIso A0.exterior_isExteriorAlgebra (𝟙 _)
     (squareZero_id_koszulRegularSelfExtAlgebra (Y := X.toRingedSpace) (idealOf i)
@@ -266,11 +266,11 @@ def pushforwardExteriorPowerIso
     (e1 : (modulePushforward (Stacks.Duality.closedQuotient i).i).obj N ≅ (selfExtModel i).piece 1)
     (n : ℕ) :
     (modulePushforward (Stacks.Duality.closedQuotient i).i).obj
-        (Scheme.Modules.exteriorPower N n) ≅ (selfExtModel i).piece n := by
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower N n) ≅ (selfExtModel i).piece n := by
   haveI := Stacks.ClosedImmersion.preservesModuleSheafification_opensMap i.base
-    i.isClosedEmbedding (toRingCat (Opens.grothendieckTopology Z) Z.sheaf)
+    i.isClosedEmbedding (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Z) Z.sheaf)
   haveI := Stacks.ClosedImmersion.preservesModuleSheafification_opensMap i.base
-    i.isClosedEmbedding (toRingCat (Opens.grothendieckTopology Z)
+    i.isClosedEmbedding (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Z)
       ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)
   haveI : Presheaf.IsLocallySurjective
       (Opens.grothendieckTopology X.toRingedSpace.toPresheafedSpace) (comorphismRing i).hom :=
@@ -280,7 +280,7 @@ def pushforwardExteriorPowerIso
         (pushforwardRing i)) :=
     (Stacks.SheafOfModules.PushforwardSheafification.sheafPushforwardFunctor.{u}
       (Opens.grothendieckTopology X) (Opens.map i.base)
-      (toRingCat (Opens.grothendieckTopology Z) Z.sheaf)).obj N
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Z) Z.sheaf)).obj N
   let e1' : (_root_.SheafOfModules.restrictScalars.{u} (comorphismRing i)).obj M ≅
       (_root_.SheafOfModules.restrictScalars.{u} (comorphismRing i)).obj
         ((selfExtPushforward i hr).piece 1) :=
@@ -290,15 +290,15 @@ def pushforwardExteriorPowerIso
     (comorphismRing i)).preimageIso e1').hom
   haveI (n : ℕ) : IsIso (Stacks.SheafOfModules.PushforwardSheafification.pushforwardSheafifyHom
       (Opens.grothendieckTopology X) (Opens.map i.base)
-      (toRingCat (Opens.grothendieckTopology Z)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Z)
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩) (PresheafOfModules.extPow n N.val)) :=
     SheafOfModules.PushforwardSheafification.isIso_pushforwardSheafifyHom_of_isClosedEmbedding
       i.base i.isClosedEmbedding ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩ _
   exact (_root_.SheafOfModules.restrictScalars.{u} (comorphismRing i)).mapIso
-      (_root_.SheafOfModules.ContinuousPushforward.exteriorPushforwardIso.{u}
+      (SheafOfModules.ContinuousPushforward.exteriorPushforwardIso.{u}
         (Opens.grothendieckTopology X)
-        (Opens.map i.base) N (Scheme.Modules.exteriorAlgebra N)
-        (Scheme.Modules.exteriorGenerator N) (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra N)
+        (Opens.map i.base) N (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra N)
+        (AlgebraicGeometry.Scheme.Modules.exteriorGenerator N) (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra N)
         (selfExtPushforward i hr) ι
         (isExteriorAlgebra_selfExtPushforward i hr ι) n) ≪≫
     restrictScalars_descend_piece_iso (comorphismRing i) (selfExtModel i)
@@ -371,27 +371,27 @@ def pushforwardNormalSheafIsoSelfExtOne :
 
 /-- `i_*(⋀ʳ N) ≅ i_* Hʳ(c(𝒪_X))`. -/
 def pushforwardExteriorPowerIsoTop [CompactSpace X] [QuasiSeparatedSpace X]
-    (hpc : PseudoCoherent i) {r : ℕ}
+    (hpc : AlgebraicGeometry.PseudoCoherent i) {r : ℕ}
     (hr : ∀ x ∈ idealQuotientSupport X.toRingedSpace (idealOf i),
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r) :
     (modulePushforward (Stacks.Duality.closedQuotient i).i).obj
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) ≅
       (modulePushforward (Stacks.Duality.closedQuotient i).i).obj
         ((DerivedCategory.homologyFunctor Z.Modules r).obj
           ((twistedInverseImage i (hpushClosedImmersion i)).obj
             (DerivedPushforward.derivedStructureSheaf X)).obj) :=
   pushforwardExteriorPowerIso i hr (Stacks.Divisors.normalSheaf i)
       (pushforwardNormalSheafIsoSelfExtOne i) r ≪≫
-    (_root_.SheafOfModules.GradedAlgebra.restrictScalars_descend_piece_iso
+    (SheafOfModules.GradedAlgebra.restrictScalars_descend_piece_iso
       (quotientRingHom (idealOf i)) (selfExtModel i) (smul_selfExtModel_eq_zero i hr) r).symm ≪≫
     restrictScalarsSelfExtTopIsoPushforward i hpc hr
 
 /-- **The top cohomology sheaf of `c(𝒪_X)` is `⋀ʳ N`.** -/
 def exteriorPowerIsoTop [CompactSpace X] [QuasiSeparatedSpace X]
-    (hpc : PseudoCoherent i) {r : ℕ}
+    (hpc : AlgebraicGeometry.PseudoCoherent i) {r : ℕ}
     (hr : ∀ x ∈ idealQuotientSupport X.toRingedSpace (idealOf i),
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r) :
-    Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r ≅
+    AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r ≅
       (DerivedCategory.homologyFunctor Z.Modules r).obj
         ((twistedInverseImage i (hpushClosedImmersion i)).obj
           (DerivedPushforward.derivedStructureSheaf X)).obj :=
@@ -402,11 +402,11 @@ def exteriorPowerIsoTop [CompactSpace X] [QuasiSeparatedSpace X]
 /-- **`c(𝒪_X) ≅ ⋀ʳ N [-r]`** for a closed immersion with Koszul presentations of constant
 length `r` near the support. -/
 def twistedInverseImageIso [CompactSpace X] [QuasiSeparatedSpace X]
-    (hpc : PseudoCoherent i) {r : ℕ}
+    (hpc : AlgebraicGeometry.PseudoCoherent i) {r : ℕ}
     (hr : ∀ x ∈ idealQuotientSupport X.toRingedSpace (idealOf i),
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r) :
     (DerivedCategory.singleFunctor Z.Modules r).obj
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) ≅
       ((twistedInverseImage i (hpushClosedImmersion i)).obj
         (DerivedPushforward.derivedStructureSheaf X)).obj :=
   (DerivedCategory.singleFunctor Z.Modules r).mapIso (exteriorPowerIsoTop i hpc hr) ≪≫

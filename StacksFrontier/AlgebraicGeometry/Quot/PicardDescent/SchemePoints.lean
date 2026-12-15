@@ -18,15 +18,17 @@ the members of a covering family.
   members of a covering family which agree on the fibre products glues.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The point of an algebraic space over a scheme of the site attached to a morphism from the
 represented algebraic space. -/
@@ -99,3 +101,4 @@ theorem exists_schemeSpace_hom_of_mem_topology {Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

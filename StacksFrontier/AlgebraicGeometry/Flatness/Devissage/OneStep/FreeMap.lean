@@ -79,15 +79,17 @@ schemes, both the ring and the module of sections change by an integral extensio
 * [Stacks Project, Tag 05HF](https://stacks.math.columbia.edu/tag/05HF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Order TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Dimension of a proper closed subset of an irreducible space -/
 
@@ -140,7 +142,7 @@ private theorem topologicalKrullDim_lt_of_isClosed_ne_univ {T : Type*} [Topologi
 
 /-- A point of an irreducible space of finite dimension that is outside the support of a module
 of finite type witnesses that the support has strictly smaller dimension than the space. -/
-public theorem topologicalKrullDim_supp_lt_of_notMem {X : Scheme.{u}} [IrreducibleSpace X]
+public theorem topologicalKrullDim_supp_lt_of_notMem {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (hfin : topologicalKrullDim X ≠ ⊤) (M : X.Modules) [M.IsFiniteType] {x : X}
     (hx : x ∉ SheafOfModules.supp M) :
     topologicalKrullDim (SheafOfModules.supp M) < topologicalKrullDim X :=
@@ -149,10 +151,10 @@ public theorem topologicalKrullDim_supp_lt_of_notMem {X : Scheme.{u}} [Irreducib
 
 /-- The fibres of a morphism between affine schemes which is locally of finite type have finite
 dimension. -/
-private theorem topologicalKrullDim_fiber_ne_top {Y S : Scheme.{u}} (g : Y ⟶ S) [IsAffine Y]
-    [IsAffine S] [LocallyOfFiniteType g] (s : S) :
+private theorem topologicalKrullDim_fiber_ne_top {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y]
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.LocallyOfFiniteType g] (s : S) :
     topologicalKrullDim (g.fiber s) ≠ ⊤ := by
-  have : IsAffineHom g := isAffineHom_of_isAffine g
+  have : AlgebraicGeometry.IsAffineHom g := AlgebraicGeometry.isAffineHom_of_isAffine g
   obtain ⟨n, hn⟩ := exists_topologicalKrullDim_fiber_le g
   refine ne_top_of_le_ne_top ?_ (hn s)
   change ((n : ℕ∞) : WithBot ℕ∞) ≠ ((⊤ : ℕ∞) : WithBot ℕ∞)
@@ -161,29 +163,29 @@ private theorem topologicalKrullDim_fiber_ne_top {Y S : Scheme.{u}} (g : Y ⟶ S
 /-! ### Elementary properties of the support -/
 
 /-- A zero sheaf of modules has empty support. -/
-private theorem supp_eq_empty_of_isZero {Y : Scheme.{u}} {M : Y.Modules} (hM : IsZero M) :
+private theorem supp_eq_empty_of_isZero {Y : AlgebraicGeometry.Scheme.{u}} {M : Y.Modules} (hM : IsZero M) :
     SheafOfModules.supp M = ∅ := by
   ext y
   refine ⟨?_, by simp⟩
   rintro ⟨a, ha⟩
   let T : Y.Modules ⥤ Ab.{u} :=
-    Scheme.Modules.toPresheaf Y ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} y
+    AlgebraicGeometry.Scheme.Modules.toPresheaf Y ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} y
   have hid := (IsZero.iff_id_eq_zero (T.obj M)).mp (Functor.map_isZero T hM)
   exact ha (congrArg (fun k : T.obj M ⟶ T.obj M => k a) hid)
 
 /-- A point lies outside the support of a module of finite type as soon as the pullback of the
 module to the spectrum of the residue field at that point vanishes. -/
-private theorem notMem_supp_of_isZero_pullback {Y : Scheme.{u}} (M : Y.Modules) [M.IsFiniteType]
-    (y : Y) (h : IsZero ((Scheme.Modules.pullback (Y.fromSpecResidueField y)).obj M)) :
+private theorem notMem_supp_of_isZero_pullback {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) [M.IsFiniteType]
+    (y : Y) (h : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecResidueField y)).obj M)) :
     y ∉ SheafOfModules.supp M := by
   intro hy
-  obtain ⟨t⟩ : Nonempty (Spec (Y.residueField y)) :=
+  obtain ⟨t⟩ : Nonempty (AlgebraicGeometry.Spec (Y.residueField y)) :=
     ⟨IsLocalRing.closedPoint (Y.residueField y)⟩
   have hmem : t ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (Y.fromSpecResidueField y)).obj M) := by
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecResidueField y)).obj M) := by
     rw [Stacks.Modules.supp_pullback]
     change Y.fromSpecResidueField y t ∈ SheafOfModules.supp M
-    rw [Scheme.fromSpecResidueField_apply]
+    rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
     exact hy
   rw [supp_eq_empty_of_isZero h] at hmem
   exact hmem
@@ -196,24 +198,24 @@ private theorem isIso_map_comp {C D : Type*} [Category C] [Category D] (T : C �
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hu hv
 
 /-- Pullback of modules along a morphism of schemes preserves cokernels, being a left adjoint. -/
-private noncomputable def pullbackCokernelIso {X Y : Scheme.{u}} (f : X ⟶ Y) {M N : Y.Modules}
+private noncomputable def pullbackCokernelIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {M N : Y.Modules}
     (α : M ⟶ N) :
-    (Scheme.Modules.pullback f).obj (cokernel α) ≅
-      cokernel ((Scheme.Modules.pullback f).map α) :=
-  haveI : PreservesColimitsOfSize.{u, u} (Scheme.Modules.pullback f) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
-  PreservesCokernel.iso (Scheme.Modules.pullback f) α
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (cokernel α) ≅
+      cokernel ((AlgebraicGeometry.Scheme.Modules.pullback f).map α) :=
+  haveI : PreservesColimitsOfSize.{u, u} (AlgebraicGeometry.Scheme.Modules.pullback f) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
+  PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.pullback f) α
 
 /-- If a map of `𝒪_Y`-modules becomes an isomorphism over the residue field of a point `y`, then
 `y` lies outside the support of its cokernel. -/
-theorem notMem_supp_cokernel_of_isIso {Y : Scheme.{u}} {M N : Y.Modules} (α : M ⟶ N)
+theorem notMem_supp_cokernel_of_isIso {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} (α : M ⟶ N)
     [(cokernel α).IsFiniteType] (y : Y)
-    (hα : IsIso ((Scheme.Modules.pullback (Y.fromSpecResidueField y)).map α)) :
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecResidueField y)).map α)) :
     y ∉ SheafOfModules.supp (cokernel α) := by
   have := hα
   refine notMem_supp_of_isZero_pullback (cokernel α) y ?_
   exact IsZero.of_iso
-    (isZero_cokernel_of_epi ((Scheme.Modules.pullback (Y.fromSpecResidueField y)).map α))
+    (isZero_cokernel_of_epi ((AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecResidueField y)).map α))
     (pullbackCokernelIso (Y.fromSpecResidueField y) α)
 
 /-! ### Dimension of the support on an affine scheme -/
@@ -266,38 +268,38 @@ theorem topologicalKrullDim_support (R M : Type*) [CommRing R] [AddCommGroup M]
 /-- The support of the sheaf associated with a module over a commutative ring is the support of
 the module. -/
 theorem supp_tilde (R : CommRingCat.{u}) (M : ModuleCat.{u} R) :
-    SheafOfModules.supp (tilde M) = (Module.support R M : Set (Spec R)) := by
+    SheafOfModules.supp (AlgebraicGeometry.tilde M) = (Module.support R M : Set (AlgebraicGeometry.Spec R)) := by
   ext p
-  let x : PrimeSpectrum.Top R := p
+  let x : AlgebraicGeometry.PrimeSpectrum.Top R := p
   have : x.asIdeal.IsPrime := x.isPrime
-  change (∃ a : (tilde M).presheaf.stalk x, a ≠ 0) ↔
+  change (∃ a : (AlgebraicGeometry.tilde M).presheaf.stalk x, a ≠ 0) ↔
     (⟨x.asIdeal, x.isPrime⟩ : PrimeSpectrum R) ∈ Module.support R M
   rw [Module.mem_support_iff]
-  have e : LocalizedModule x.asIdeal.primeCompl M ≃ₗ[R] (tilde M).presheaf.stalk x :=
+  have e : LocalizedModule x.asIdeal.primeCompl M ≃ₗ[R] (AlgebraicGeometry.tilde M).presheaf.stalk x :=
     IsLocalizedModule.linearEquiv x.asIdeal.primeCompl
-      (LocalizedModule.mkLinearMap x.asIdeal.primeCompl M) (tilde.toStalk M x).hom
+      (LocalizedModule.mkLinearMap x.asIdeal.primeCompl M) (AlgebraicGeometry.tilde.toStalk M x).hom
   exact ⟨fun ⟨a, ha⟩ ↦ (Equiv.nontrivial_congr e.toEquiv).mpr (nontrivial_of_ne a 0 ha),
     fun hn ↦ have := (Equiv.nontrivial_congr e.toEquiv).mp hn; exists_ne 0⟩
 
 /-- On an affine scheme, the support of a quasi-coherent module whose global sections are finite
 has the support dimension of those global sections. -/
 theorem topologicalKrullDim_supp_eq_supportDim (R : CommRingCat.{u})
-    (M : (Spec R).Modules) [M.IsQuasicoherent]
-    [Module.Finite R (moduleSpecΓFunctor.obj M)] :
+    (M : (AlgebraicGeometry.Spec R).Modules) [M.IsQuasicoherent]
+    [Module.Finite R (AlgebraicGeometry.moduleSpecΓFunctor.obj M)] :
     topologicalKrullDim (SheafOfModules.supp M) =
-      Module.supportDim R (moduleSpecΓFunctor.obj M) := by
-  have : IsIso M.fromTildeΓ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent M
+      Module.supportDim R (AlgebraicGeometry.moduleSpecΓFunctor.obj M) := by
+  have : IsIso M.fromTildeΓ := AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent M
   rw [← SheafOfModules.supp_eq_of_iso (asIso M.fromTildeΓ), supp_tilde]
-  exact topologicalKrullDim_support R (moduleSpecΓFunctor.obj M)
+  exact topologicalKrullDim_support R (AlgebraicGeometry.moduleSpecΓFunctor.obj M)
 
 /-! ### Dimension of the support of a direct image -/
 
 /-- The support dimension is unchanged by direct image along an isomorphism of schemes. -/
-private theorem topologicalKrullDim_supp_pushforward_of_isIso {X Y : Scheme.{u}} (e : X ≅ Y)
+private theorem topologicalKrullDim_supp_pushforward_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (M : X.Modules) :
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pushforward e.hom).obj M)) =
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj M)) =
       topologicalKrullDim (SheafOfModules.supp M) := by
-  set N := (Scheme.Modules.pushforward e.hom).obj M with hN
+  set N := (AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj M with hN
   have hs (x : X) : e.hom x ∈ SheafOfModules.supp N ↔ x ∈ SheafOfModules.supp M := by
     have hiso : IsIso (TopCat.Presheaf.stalkPushforward Ab.{u} e.hom.base M.presheaf x) :=
       TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing
@@ -321,58 +323,58 @@ private theorem topologicalKrullDim_supp_pushforward_of_isIso {X Y : Scheme.{u}}
 global sections the direct image is restriction of scalars along a finite, hence integral, ring
 map. -/
 private theorem topologicalKrullDim_supp_pushforward_specMap (R S : CommRingCat.{u}) (f : R ⟶ S)
-    (M : (Spec S).Modules) [IsFinite (Spec.map f)] [M.IsQuasicoherent] [M.IsFiniteType] :
+    (M : (AlgebraicGeometry.Spec S).Modules) [AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map f)] [M.IsQuasicoherent] [M.IsFiniteType] :
     topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pushforward (Spec.map f)).obj M)) =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map f)).obj M)) =
       topologicalKrullDim (SheafOfModules.supp M) := by
-  have hfin : f.hom.Finite := (IsFinite.SpecMap_iff f).mp inferInstance
+  have hfin : f.hom.Finite := (AlgebraicGeometry.IsFinite.SpecMap_iff f).mp inferInstance
   let : Algebra R S := f.hom.toAlgebra
   have : Module.Finite R S := hfin
-  set N := moduleSpecΓFunctor.obj M with hNdef
+  set N := AlgebraicGeometry.moduleSpecΓFunctor.obj M with hNdef
   have : Module.Finite S N := Stacks.AlgebraicGeometry.PushforwardCoherent.finite_moduleSpecΓ M
   let : Module R N := Module.compHom N f.hom
   have : IsScalarTower R S N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : Module.Finite R N := Module.Finite.trans S N
-  set P := (Scheme.Modules.pushforward (Spec.map f)).obj M with hP
+  set P := (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map f)).obj M with hP
   have : P.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_specMap f M
   have : P.IsFiniteType :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.isFiniteType_pushforward_specMap f hfin M
-  have : Module.Finite R (moduleSpecΓFunctor.obj P) :=
+  have : Module.Finite R (AlgebraicGeometry.moduleSpecΓFunctor.obj P) :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.finite_moduleSpecΓ P
   rw [topologicalKrullDim_supp_eq_supportDim R P, topologicalKrullDim_supp_eq_supportDim S M]
   calc
-    Module.supportDim R (moduleSpecΓFunctor.obj P)
+    Module.supportDim R (AlgebraicGeometry.moduleSpecΓFunctor.obj P)
         = Module.supportDim R N :=
       Module.supportDim_eq_of_equiv ((pushforwardΓIso R S f).app M).toLinearEquiv
     _ = Module.supportDim S N := supportDim_eq_of_isIntegral R S N
 
 /-- The support dimension is unchanged by direct image along a finite morphism of affine
 schemes. -/
-private theorem topologicalKrullDim_supp_pushforward_of_isFinite {X Y : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] (f : X ⟶ Y) [IsFinite f] (M : X.Modules) [M.IsQuasicoherent]
+private theorem topologicalKrullDim_supp_pushforward_of_isFinite {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] (M : X.Modules) [M.IsQuasicoherent]
     [M.IsFiniteType] :
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pushforward f).obj M)) =
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)) =
       topologicalKrullDim (SheafOfModules.supp M) := by
-  set P := (Scheme.Modules.pushforward X.isoSpec.hom).obj M with hP
+  set P := (AlgebraicGeometry.Scheme.Modules.pushforward X.isoSpec.hom).obj M with hP
   have : P.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_of_isIso X.isoSpec M
   have : P.IsFiniteType :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.isFiniteType_pushforward_of_isIso X.isoSpec M
-  have : IsFinite (Spec.map f.appTop) := (IsFinite.SpecMap_iff f.appTop).mpr f.finite_appTop
-  have e : (Scheme.Modules.pushforward Y.isoSpec.hom).obj
-      ((Scheme.Modules.pushforward f).obj M) ≅
-      (Scheme.Modules.pushforward (Spec.map f.appTop)).obj P :=
-    (Scheme.Modules.pushforwardComp f Y.isoSpec.hom).app M ≪≫
-      (Scheme.Modules.pushforwardCongr (Scheme.isoSpec_hom_naturality f).symm).app M ≪≫
-      ((Scheme.Modules.pushforwardComp X.isoSpec.hom (Spec.map f.appTop)).app M).symm
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map f.appTop) := (AlgebraicGeometry.IsFinite.SpecMap_iff f.appTop).mpr f.finite_appTop
+  have e : (AlgebraicGeometry.Scheme.Modules.pushforward Y.isoSpec.hom).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map f.appTop)).obj P :=
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp f Y.isoSpec.hom).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f).symm).app M ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pushforwardComp X.isoSpec.hom (AlgebraicGeometry.Spec.map f.appTop)).app M).symm
   calc
     _ = topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pushforward Y.isoSpec.hom).obj
-          ((Scheme.Modules.pushforward f).obj M))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward Y.isoSpec.hom).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M))) :=
       (topologicalKrullDim_supp_pushforward_of_isIso Y.isoSpec _).symm
     _ = topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pushforward (Spec.map f.appTop)).obj P)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map f.appTop)).obj P)) := by
       rw [SheafOfModules.supp_eq_of_iso e]
     _ = topologicalKrullDim (SheafOfModules.supp P) :=
       topologicalKrullDim_supp_pushforward_specMap _ _ _ P
@@ -380,32 +382,32 @@ private theorem topologicalKrullDim_supp_pushforward_of_isFinite {X Y : Scheme.{
 
 /-- The fibre support dimension of a finite direct image is that of the base change of the module
 to any pullback of the composite `i ≫ f` along the residue field map. -/
-private theorem topologicalKrullDim_supp_pullback_fiberι_pushforward {X S Z W : Scheme.{u}}
-    [IsAffine X] [IsAffine S] [IsAffine Z] [IsAffine W] (f : X ⟶ S) (i : Z ⟶ X) [IsFinite i]
+private theorem topologicalKrullDim_supp_pullback_fiberι_pushforward {X S Z W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W] (f : X ⟶ S) (i : Z ⟶ X) [AlgebraicGeometry.IsFinite i]
     (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] (s : S) (a : W ⟶ Z)
-    (b : W ⟶ Spec (S.residueField s)) (hW : IsPullback a b (i ≫ f) (S.fromSpecResidueField s)) :
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj
-        ((Scheme.Modules.pushforward i).obj G))) =
-      topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback a).obj G)) := by
+    (b : W ⟶ AlgebraicGeometry.Spec (S.residueField s)) (hW : IsPullback a b (i ≫ f) (S.fromSpecResidueField s)) :
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))) =
+      topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback a).obj G)) := by
   have hf : IsPullback (f.fiberι s) (f.fiberToSpecResidueField s) f (S.fromSpecResidueField s) :=
     IsPullback.of_hasPullback _ _
   have hi' : IsPullback a (hf.lift (a ≫ i) b (by simpa [Category.assoc] using hW.w)) i
       (f.fiberι s) := hW.of_bot' hf
-  have : IsFinite (hf.lift (a ≫ i) b (by simpa [Category.assoc] using hW.w)) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsFinite) hi' inferInstance
-  have : IsAffineHom f := isAffineHom_of_isAffine f
-  have : IsAffineHom i := isAffineHom_of_isAffine i
-  have : IsAffine (f.fiber s) := isAffine_of_isAffineHom (f.fiberToSpecResidueField s)
-  have : ((Scheme.Modules.pullback a).obj G).IsQuasicoherent :=
+  have : AlgebraicGeometry.IsFinite (hf.lift (a ≫ i) b (by simpa [Category.assoc] using hW.w)) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsFinite) hi' inferInstance
+  have : AlgebraicGeometry.IsAffineHom f := AlgebraicGeometry.isAffineHom_of_isAffine f
+  have : AlgebraicGeometry.IsAffineHom i := AlgebraicGeometry.isAffineHom_of_isAffine i
+  have : AlgebraicGeometry.IsAffine (f.fiber s) := AlgebraicGeometry.isAffine_of_isAffineHom (f.fiberToSpecResidueField s)
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback a).obj G).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ a.toLRSHom.toShHom G ‹G.IsQuasicoherent›
-  have : ((Scheme.Modules.pullback a).obj G).IsFiniteType :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback a).obj G).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType a.toLRSHom.toShHom G
   have := Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom
     hi' G
-  have ei : (Scheme.Modules.pullback (f.fiberι s)).obj ((Scheme.Modules.pushforward i).obj G) ≅
-      (Scheme.Modules.pushforward
+  have ei : (AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward
           (hf.lift (a ≫ i) b (by simpa [Category.assoc] using hW.w))).obj
-        ((Scheme.Modules.pullback a).obj G) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback a).obj G) :=
     asIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hi'.w).app G)
   rw [SheafOfModules.supp_eq_of_iso ei]
   exact topologicalKrullDim_supp_pushforward_of_isFinite _ _
@@ -414,21 +416,21 @@ private theorem topologicalKrullDim_supp_pullback_fiberι_pushforward {X S Z W :
 direct images have fibre supports of the same dimension: both fibres are base changes of the
 fibre of the composite, and the comparison is affine base change followed by invariance of the
 support dimension under a finite direct image. -/
-private theorem topologicalKrullDim_supp_pullback_fiberι_eq {X S Y Z : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] [IsAffine Z] [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S) (i : Z ⟶ X) (π : Z ⟶ Y)
-    [IsFinite i] [IsFinite π] (hc : i ≫ f = π ≫ g) (G : Z.Modules) [G.IsQuasicoherent]
+private theorem topologicalKrullDim_supp_pullback_fiberι_eq {X S Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) (g : Y ⟶ S) (i : Z ⟶ X) (π : Z ⟶ Y)
+    [AlgebraicGeometry.IsFinite i] [AlgebraicGeometry.IsFinite π] (hc : i ≫ f = π ≫ g) (G : Z.Modules) [G.IsQuasicoherent]
     [G.IsFiniteType] (s : S) :
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj
-        ((Scheme.Modules.pushforward i).obj G))) =
-      topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι s)).obj
-        ((Scheme.Modules.pushforward π).obj G))) := by
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))) =
+      topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι s)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G))) := by
   have hW : IsPullback ((i ≫ f).fiberι s) ((i ≫ f).fiberToSpecResidueField s) (i ≫ f)
       (S.fromSpecResidueField s) := IsPullback.of_hasPullback _ _
-  have : IsAffineHom (i ≫ f) := by
-    have : IsAffineHom i := isAffineHom_of_isAffine i
-    have : IsAffineHom f := isAffineHom_of_isAffine f
+  have : AlgebraicGeometry.IsAffineHom (i ≫ f) := by
+    have : AlgebraicGeometry.IsAffineHom i := AlgebraicGeometry.isAffineHom_of_isAffine i
+    have : AlgebraicGeometry.IsAffineHom f := AlgebraicGeometry.isAffineHom_of_isAffine f
     infer_instance
-  have : IsAffine ((i ≫ f).fiber s) := isAffine_of_isAffineHom ((i ≫ f).fiberToSpecResidueField s)
+  have : AlgebraicGeometry.IsAffine ((i ≫ f).fiber s) := AlgebraicGeometry.isAffine_of_isAffineHom ((i ≫ f).fiberToSpecResidueField s)
   have hW' : IsPullback ((i ≫ f).fiberι s) ((i ≫ f).fiberToSpecResidueField s) (π ≫ g)
       (S.fromSpecResidueField s) := by
     rw [← hc]
@@ -440,7 +442,7 @@ private theorem topologicalKrullDim_supp_pullback_fiberι_eq {X S Y Z : Scheme.{
 
 /-- The free sheaf of modules on the lift of a type to the universe of the structure sheaf is the
 coproduct of copies of the unit indexed by the type itself. -/
-private noncomputable def freeULiftIso {X : Scheme.{u}} (ι : Type) :
+private noncomputable def freeULiftIso {X : AlgebraicGeometry.Scheme.{u}} (ι : Type) :
     SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} ι) ≅
       ∐ fun _ : ι => SheafOfModules.unit X.ringCatSheaf :=
   Sigma.whiskerEquiv (J := ULift.{u} ι) (K := ι)
@@ -450,20 +452,20 @@ private noncomputable def freeULiftIso {X : Scheme.{u}} (ι : Type) :
 /-- The coproduct of `r` copies of the unit on an affine scheme is the sheaf associated with the
 free module of rank `r`. -/
 public noncomputable def freeTildeIso (R : CommRingCat.{u}) (r : ℕ) :
-    (∐ fun _ : Fin r => SheafOfModules.unit (Spec R).ringCatSheaf) ≅
-      tilde (ModuleCat.of R (Fin r → R)) :=
+    (∐ fun _ : Fin r => SheafOfModules.unit (AlgebraicGeometry.Spec R).ringCatSheaf) ≅
+      AlgebraicGeometry.tilde (ModuleCat.of R (Fin r → R)) :=
   let q : Fin r → ModuleCat.{u} R := fun _ => ModuleCat.of R R
-  (Sigma.mapIso fun _ : Fin r => (tildeSelf (R := R)).symm) ≪≫
-    (PreservesCoproduct.iso (tilde.functor R) q).symm ≪≫
-    (tilde.functor R).mapIso ((biproduct.isoCoproduct q).symm ≪≫ ModuleCat.biproductIsoPi q)
+  (Sigma.mapIso fun _ : Fin r => (AlgebraicGeometry.tildeSelf (R := R)).symm) ≪≫
+    (PreservesCoproduct.iso (AlgebraicGeometry.tilde.functor R) q).symm ≪≫
+    (AlgebraicGeometry.tilde.functor R).mapIso ((biproduct.isoCoproduct q).symm ≪≫ ModuleCat.biproductIsoPi q)
 
 /-- A map of modules whose base change to a field is bijective induces an isomorphism of the
 associated sheaves after pullback to the spectrum of that field. -/
 theorem isIso_pullback_map_tilde (R K : Type u) [CommRing R] [Field K] (f : R →+* K)
     (M N : ModuleCat.{u} R) (g : M ⟶ N)
     (hg : letI : Algebra R K := f.toAlgebra; Function.Bijective (g.hom.rTensor K)) :
-    IsIso ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom f))).map
-      ((tilde.functor (CommRingCat.of R)).map g)) := by
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))).map
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of R)).map g)) := by
   let : Algebra R K := f.toAlgebra
   set f' : R →+* K := (CommRingCat.ofHom f).hom with hf'
   set η := pullbackTildeIso (CommRingCat.of R) (CommRingCat.of K) (CommRingCat.ofHom f') with hη
@@ -473,42 +475,42 @@ theorem isIso_pullback_map_tilde (R K : Type u) [CommRing R] [Field K] (f : R �
     rw [LinearMap.baseChange_eq_lTensor]
     exact (LinearMap.lTensor_bij_iff_rTensor_bij K g.hom).2 hg
   have hT : IsIso ((ModuleCat.extendScalars (CommRingCat.Hom.hom (CommRingCat.ofHom f')) ⋙
-      tilde.functor (CommRingCat.of K)).map g) := by
-    change IsIso ((tilde.functor (CommRingCat.of K)).map ((ModuleCat.extendScalars f').map g))
+      AlgebraicGeometry.tilde.functor (CommRingCat.of K)).map g) := by
+    change IsIso ((AlgebraicGeometry.tilde.functor (CommRingCat.of K)).map ((ModuleCat.extendScalars f').map g))
     infer_instance
-  have hcomp : IsIso (((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom f'))).map
-      ((tilde.functor (CommRingCat.of R)).map g)) ≫ η.hom.app N) := by
-    change IsIso (((tilde.functor (CommRingCat.of R) ⋙
-      Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom f'))).map g) ≫ η.hom.app N)
+  have hcomp : IsIso (((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f'))).map
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of R)).map g)) ≫ η.hom.app N) := by
+    change IsIso (((AlgebraicGeometry.tilde.functor (CommRingCat.of R) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f'))).map g) ≫ η.hom.app N)
     rw [η.hom.naturality g]
     exact IsIso.comp_isIso' (by infer_instance) hT
   exact IsIso.of_isIso_comp_right
-    ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom f'))).map
-      ((tilde.functor (CommRingCat.of R)).map g)) (η.hom.app N)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f'))).map
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of R)).map g)) (η.hom.app N)
 
 /-- Pullback along a composite inverts whatever pullback along the second factor inverts. -/
-private theorem isIso_pullback_map_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    {M N : Z.Modules} (α : M ⟶ N) (hα : IsIso ((Scheme.Modules.pullback g).map α)) :
-    IsIso ((Scheme.Modules.pullback (f ≫ g)).map α) := by
+private theorem isIso_pullback_map_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    {M N : Z.Modules} (α : M ⟶ N) (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback g).map α)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).map α) := by
   have := hα
-  exact (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp f g) α).mp
-    (Functor.map_isIso (Scheme.Modules.pullback f) _)
+  exact (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.pullbackComp f g) α).mp
+    (Functor.map_isIso (AlgebraicGeometry.Scheme.Modules.pullback f) _)
 
 /-- On the spectrum of a ring, a quasi-coherent module of finite type receives a map from a
 finite free module which becomes an isomorphism over the residue field at a given point. -/
 private theorem exists_freeMap_isIso_residueField_spec (R : CommRingCat.{u})
-    (M : (Spec R).Modules) [M.IsQuasicoherent] [M.IsFiniteType] (p : Spec R) :
-    ∃ (r : ℕ) (α : (∐ fun _ : Fin r => SheafOfModules.unit (Spec R).ringCatSheaf) ⟶ M),
-      IsIso ((Scheme.Modules.pullback ((Spec R).fromSpecResidueField p)).map α) := by
-  have : Module.Finite R (moduleSpecΓFunctor.obj M) :=
+    (M : (AlgebraicGeometry.Spec R).Modules) [M.IsQuasicoherent] [M.IsFiniteType] (p : AlgebraicGeometry.Spec R) :
+    ∃ (r : ℕ) (α : (∐ fun _ : Fin r => SheafOfModules.unit (AlgebraicGeometry.Spec R).ringCatSheaf) ⟶ M),
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullback ((AlgebraicGeometry.Spec R).fromSpecResidueField p)).map α) := by
+  have : Module.Finite R (AlgebraicGeometry.moduleSpecΓFunctor.obj M) :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.finite_moduleSpecΓ M
   have : p.asIdeal.IsPrime := p.isPrime
-  obtain ⟨r, α, hα⟩ := Module.freeMapAtResidueField R p.asIdeal (moduleSpecΓFunctor.obj M)
-  refine ⟨r, (freeTildeIso R r).hom ≫ (tilde.functor R).map (ModuleCat.ofHom α) ≫
+  obtain ⟨r, α, hα⟩ := Module.freeMapAtResidueField R p.asIdeal (AlgebraicGeometry.moduleSpecΓFunctor.obj M)
+  refine ⟨r, (freeTildeIso R r).hom ≫ (AlgebraicGeometry.tilde.functor R).map (ModuleCat.ofHom α) ≫
     M.fromTildeΓ, ?_⟩
-  have : IsIso ((Scheme.Modules.pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField)))).map
-      ((tilde.functor R).map (ModuleCat.ofHom α))) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField)))).map
+      ((AlgebraicGeometry.tilde.functor R).map (ModuleCat.ofHom α))) :=
     isIso_pullback_map_tilde R p.asIdeal.ResidueField
       (algebraMap R p.asIdeal.ResidueField) _ _ _ (by
         dsimp only
@@ -518,46 +520,46 @@ private theorem exists_freeMap_isIso_residueField_spec (R : CommRingCat.{u})
           Module.ext' _ _ fun b x => (Algebra.smul_def b x).symm
         rw [hm]
         exact hα)
-  rw [← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+  rw [← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
   refine isIso_pullback_map_comp _ _ _ ?_
-  set T := Scheme.Modules.pullback
-    (Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField))) with hT
+  set T := AlgebraicGeometry.Scheme.Modules.pullback
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField))) with hT
   have hΓ : IsIso (T.map M.fromTildeΓ) := inferInstance
-  have hα' : IsIso (T.map ((tilde.functor R).map (ModuleCat.ofHom α))) := ‹_›
+  have hα' : IsIso (T.map ((AlgebraicGeometry.tilde.functor R).map (ModuleCat.ofHom α))) := ‹_›
   exact isIso_map_comp T _ _ (T.mapIso (freeTildeIso R r)).isIso_hom
     (isIso_map_comp T _ _ hα' hΓ)
 
 /-- On an affine scheme, a quasi-coherent module of finite type receives a map from a finite free
 module which becomes an isomorphism over the residue field at a given point. -/
-theorem exists_freeMap_isIso_residueField {Y : Scheme.{u}} [IsAffine Y] (M : Y.Modules)
+theorem exists_freeMap_isIso_residueField {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (M : Y.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] (y : Y) :
     ∃ (r : ℕ) (α : (∐ fun _ : Fin r => SheafOfModules.unit Y.ringCatSheaf) ⟶ M),
-      IsIso ((Scheme.Modules.pullback (Y.fromSpecResidueField y)).map α) := by
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecResidueField y)).map α) := by
   set e := Y.isoSpec with he
-  set Q := Scheme.Modules.pullback e.inv with hQ
-  set P := Scheme.Modules.pullback e.hom with hP
+  set Q := AlgebraicGeometry.Scheme.Modules.pullback e.inv with hQ
+  set P := AlgebraicGeometry.Scheme.Modules.pullback e.hom with hP
   have : (Q.obj M).IsQuasicoherent :=
-    (SheafOfModules.isQuasicoherent (Spec Γ(Y, ⊤)).ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback e.inv).app M) inferInstance
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec Γ(Y, ⊤)).ringCatSheaf).prop_of_iso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback e.inv).app M) inferInstance
   have : (Q.obj M).IsFiniteType := SheafOfModules.pullback_isFiniteType e.inv.toLRSHom.toShHom M
   obtain ⟨r, a, ha⟩ := exists_freeMap_isIso_residueField_spec _ (Q.obj M) (e.hom y)
-  have eu : P.obj (SheafOfModules.unit (Spec Γ(Y, ⊤)).ringCatSheaf) ≅
+  have eu : P.obj (SheafOfModules.unit (AlgebraicGeometry.Spec Γ(Y, ⊤)).ringCatSheaf) ≅
       SheafOfModules.unit Y.ringCatSheaf :=
-    ((Scheme.Modules.restrictFunctorIsoPullback e.hom).app _).symm ≪≫
-      Scheme.Modules.restrictUnitIso e.hom
-  have ef : P.obj (∐ fun _ : Fin r => SheafOfModules.unit (Spec Γ(Y, ⊤)).ringCatSheaf) ≅
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback e.hom).app _).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictUnitIso e.hom
+  have ef : P.obj (∐ fun _ : Fin r => SheafOfModules.unit (AlgebraicGeometry.Spec Γ(Y, ⊤)).ringCatSheaf) ≅
       ∐ fun _ : Fin r => SheafOfModules.unit Y.ringCatSheaf :=
-    PreservesCoproduct.iso P (fun _ : Fin r => SheafOfModules.unit (Spec Γ(Y, ⊤)).ringCatSheaf) ≪≫
+    PreservesCoproduct.iso P (fun _ : Fin r => SheafOfModules.unit (AlgebraicGeometry.Spec Γ(Y, ⊤)).ringCatSheaf) ≪≫
       Sigma.mapIso fun _ => eu
   have ec : P.obj (Q.obj M) ≅ M :=
-    (Scheme.Modules.pullbackComp e.hom e.inv).app M ≪≫
-      (Scheme.Modules.pullbackCongr e.hom_inv_id).app M ≪≫ (Scheme.Modules.pullbackId Y).app M
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom e.inv).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr e.hom_inv_id).app M ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackId Y).app M
   refine ⟨r, ef.inv ≫ P.map a ≫ ec.hom, ?_⟩
-  set T := Scheme.Modules.pullback (Y.fromSpecResidueField y) with hT
+  set T := AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecResidueField y) with hT
   have hPa : IsIso (T.map (P.map a)) :=
     (NatIso.isIso_map_iff
-      (Scheme.Modules.pullbackComp (Y.fromSpecResidueField y) e.hom) a).mpr (by
-        rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (Y.fromSpecResidueField y) e.hom) a).mpr (by
+        rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
         exact isIso_pullback_map_comp _ _ a ha)
   have hef : IsIso (T.map ef.inv) := inferInstance
   have hec : IsIso (T.map ec.hom) := inferInstance
@@ -565,22 +567,22 @@ theorem exists_freeMap_isIso_residueField {Y : Scheme.{u}} [IsAffine Y] (M : Y.M
 
 /-! ### The free map of a one-step dévissage -/
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S) [LocallyOfFiniteType f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S) [AlgebraicGeometry.LocallyOfFiniteType f]
   [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissage f F s) (ξ : D.g.fiber s)
 
 /-- If a point of the fibre of `g` is outside the support of the base change of a module of finite
 type on `Y`, then that support has strictly smaller dimension than the fibre. -/
 private theorem topologicalKrullDim_supp_pullback_fiberι_lt (N : D.Y.Modules) [N.IsFiniteType]
-    (hmiss : ξ ∉ SheafOfModules.supp ((Scheme.Modules.pullback (D.g.fiberι s)).obj N)) :
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (D.g.fiberι s)).obj N)) <
+    (hmiss : ξ ∉ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (D.g.fiberι s)).obj N)) :
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (D.g.fiberι s)).obj N)) <
       topologicalKrullDim (D.g.fiber s) := by
-  have : IsAffine S := D.affine_S
-  have : IsAffine D.Y := D.affine_Y
-  have : Smooth D.g := D.smooth
-  have : GeometricallyIrreducible D.g := D.geometrically_irreducible
-  have : IsAffineHom D.g := isAffineHom_of_isAffine D.g
-  have : IsAffine (D.g.fiber s) := isAffine_of_isAffineHom (D.g.fiberToSpecResidueField s)
-  have : ((Scheme.Modules.pullback (D.g.fiberι s)).obj N).IsFiniteType :=
+  have : AlgebraicGeometry.IsAffine S := D.affine_S
+  have : AlgebraicGeometry.IsAffine D.Y := D.affine_Y
+  have : AlgebraicGeometry.Smooth D.g := D.smooth
+  have : AlgebraicGeometry.GeometricallyIrreducible D.g := D.geometrically_irreducible
+  have : AlgebraicGeometry.IsAffineHom D.g := AlgebraicGeometry.isAffineHom_of_isAffine D.g
+  have : AlgebraicGeometry.IsAffine (D.g.fiber s) := AlgebraicGeometry.isAffine_of_isAffineHom (D.g.fiberToSpecResidueField s)
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (D.g.fiberι s)).obj N).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType (D.g.fiberι s).toLRSHom.toShHom N
   exact topologicalKrullDim_supp_lt_of_notMem (topologicalKrullDim_fiber_ne_top D.g s) _ hmiss
 
@@ -591,21 +593,21 @@ residue field of the image in `Y` of a point of the fibre of `g` over `s`. -/
 theorem exists_freeMap_isIso_genericFiber :
     ∃ (r : ℕ) (_ : 0 < r)
       (α : SheafOfModules.free (R := D.Y.ringCatSheaf) (ULift.{u} (Fin r)) ⟶
-        (Scheme.Modules.pushforward D.π).obj D.G),
-      IsIso ((Scheme.Modules.pullback
+        (AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G),
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
         (D.Y.fromSpecResidueField (D.g.fiberι s ξ))).map α) := by
-  have : IsAffine X := D.affine_X
-  have : IsAffine S := D.affine_S
-  have : IsAffine D.Y := D.affine_Y
-  have : IsAffine D.Z := D.affine_Z
-  have : IsClosedImmersion D.i := D.closed_immersion
-  have : IsFinite D.π := D.finite
-  have : IsFinite D.i := inferInstance
-  have : Smooth D.g := D.smooth
-  have : GeometricallyIrreducible D.g := D.geometrically_irreducible
+  have : AlgebraicGeometry.IsAffine X := D.affine_X
+  have : AlgebraicGeometry.IsAffine S := D.affine_S
+  have : AlgebraicGeometry.IsAffine D.Y := D.affine_Y
+  have : AlgebraicGeometry.IsAffine D.Z := D.affine_Z
+  have : AlgebraicGeometry.IsClosedImmersion D.i := D.closed_immersion
+  have : AlgebraicGeometry.IsFinite D.π := D.finite
+  have : AlgebraicGeometry.IsFinite D.i := inferInstance
+  have : AlgebraicGeometry.Smooth D.g := D.smooth
+  have : AlgebraicGeometry.GeometricallyIrreducible D.g := D.geometrically_irreducible
   have : D.G.IsQuasicoherent := D.quasi_coherent_G
   have : D.G.IsFiniteType := D.finite_type_G
-  set N := (Scheme.Modules.pushforward D.π).obj D.G with hN
+  set N := (AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G with hN
   have : N.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom D.π D.G
   have : N.IsFiniteType :=
@@ -620,20 +622,20 @@ theorem exists_freeMap_isIso_genericFiber :
       (IsZero.iff_id_eq_zero _).mpr (Sigma.hom_ext _ _ fun i => Fin.elim0 i)
     have hy : D.g.fiberι s ξ ∉ SheafOfModules.supp N :=
       notMem_supp_of_isZero_pullback N _
-        ((Functor.map_isZero (Scheme.Modules.pullback
+        ((Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.pullback
           (D.Y.fromSpecResidueField (D.g.fiberι s ξ))) hsrc).of_iso
-          (asIso ((Scheme.Modules.pullback
+          (asIso ((AlgebraicGeometry.Scheme.Modules.pullback
             (D.Y.fromSpecResidueField (D.g.fiberι s ξ))).map α)).symm)
-    have hmiss : ξ ∉ SheafOfModules.supp ((Scheme.Modules.pullback (D.g.fiberι s)).obj N) := by
+    have hmiss : ξ ∉ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (D.g.fiberι s)).obj N) := by
       rw [Stacks.Modules.supp_pullback]
       exact hy
     have hlt := topologicalKrullDim_supp_pullback_fiberι_lt f F s D ξ N hmiss
     rw [D.fiber_dimension s,
-      SheafOfModules.supp_eq_of_iso ((Scheme.Modules.pullback (f.fiberι s)).mapIso D.module_iso),
+      SheafOfModules.supp_eq_of_iso ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).mapIso D.module_iso),
       ← topologicalKrullDim_supp_pullback_fiberι_eq f D.g D.i D.π D.over_base D.G s] at hlt
     exact lt_irrefl _ hlt
   · exact isIso_map_comp _ _ _
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         (D.Y.fromSpecResidueField (D.g.fiberι s ξ))).mapIso (freeULiftIso (Fin r))).isIso_hom hα
 
 /-- **Stacks 05HF**, second assertion. If a map into the direct image `π_* G` of a one-step
@@ -642,21 +644,21 @@ fibre of `g` over `s`, then the fibre over `s` of the support of its cokernel ha
 smaller dimension than the fibre over `s` of the support of `F`. -/
 @[stacks 05HF "dimension of the cokernel support"]
 theorem dim_support_cokernel_fiber_lt {P : D.Y.Modules}
-    (α : P ⟶ (Scheme.Modules.pushforward D.π).obj D.G)
-    (hα : IsIso ((Scheme.Modules.pullback
+    (α : P ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G)
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
       (D.Y.fromSpecResidueField (D.g.fiberι s ξ))).map α)) :
     topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback (D.g.fiberι s)).obj (cokernel α))) <
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (D.g.fiberι s)).obj (cokernel α))) <
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
-  have : IsAffine S := D.affine_S
-  have : IsAffine D.Y := D.affine_Y
-  have : IsAffine D.Z := D.affine_Z
-  have : IsFinite D.π := D.finite
-  have : Smooth D.g := D.smooth
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
+  have : AlgebraicGeometry.IsAffine S := D.affine_S
+  have : AlgebraicGeometry.IsAffine D.Y := D.affine_Y
+  have : AlgebraicGeometry.IsAffine D.Z := D.affine_Z
+  have : AlgebraicGeometry.IsFinite D.π := D.finite
+  have : AlgebraicGeometry.Smooth D.g := D.smooth
   have : D.G.IsQuasicoherent := D.quasi_coherent_G
   have : D.G.IsFiniteType := D.finite_type_G
-  have : ((Scheme.Modules.pushforward D.π).obj D.G).IsFiniteType :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G).IsFiniteType :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.isFiniteType_pushforward_of_isAffine D.π
       D.π.finite_appTop D.G
   have hepi : Epi (cokernel.π α) := inferInstance
@@ -664,7 +666,7 @@ theorem dim_support_cokernel_fiber_lt {P : D.Y.Modules}
     @Stacks.SheafOfModules.isFiniteType_of_epi'.{u} _ _ _ _ _ _ _ _ _ (cokernel.π α)
       inferInstance hepi
   have hmiss : ξ ∉ SheafOfModules.supp
-      ((Scheme.Modules.pullback (D.g.fiberι s)).obj (cokernel α)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.g.fiberι s)).obj (cokernel α)) := by
     rw [Stacks.Modules.supp_pullback]
     exact notMem_supp_cokernel_of_isIso α _ hα
   rw [← D.fiber_dimension s]
@@ -673,3 +675,4 @@ theorem dim_support_cokernel_fiber_lt {P : D.Y.Modules}
 end AlgebraicGeometry
 
 end
+end Stacks

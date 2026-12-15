@@ -14,14 +14,14 @@ multiplication by `u` (`canonicalPairingModule_unitComplexSectionMap`).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor (sheafTensor ringSheaf)
-open AlgebraicGeometry.SheafOfModules (multiplicationInt baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (multiplicationInt baseRingedSpace)
 
 universe u
 
@@ -89,9 +89,9 @@ attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Te
 inverse right unitor followed by the morphism `𝒪 ⟶ G` of the section, tensored on the left. -/
 theorem rightUnitor_inv_whiskerLeft_unitHom
     (F G : _root_.SheafOfModules.{u} (ringSheaf.{u, u, u} X.sheaf)) (u : G.val.sections) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+    letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
     (ρ_ F).inv ≫ F ◁ (G.unitHomEquiv.symm u) = rightMulTensor (𝟙 _) u := by
-  let := _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+  let := SheafOfModules.monoidalCategorySheafTensor X.sheaf
   rw [Iso.inv_comp_eq]
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := X.sheaf) fun U a r => ?_
   have h₁ := Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit X.sheaf
@@ -126,7 +126,7 @@ applied to a morphism. -/
 lemma sheafTensor_obj_map_eq_whiskerLeft
     (A : _root_.SheafOfModules.{u} (ringSheaf.{u, u, u} X.sheaf))
     {B B' : _root_.SheafOfModules.{u} (ringSheaf.{u, u, u} X.sheaf)} (f : B ⟶ B') :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+    letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
     ((sheafTensor.{u, u, u, u, u} X.sheaf).obj A).map f = A ◁ f :=
   rfl
 
@@ -135,7 +135,7 @@ applied to a morphism. -/
 lemma sheafTensor_map_app_eq_whiskerRight
     {A A' : _root_.SheafOfModules.{u} (ringSheaf.{u, u, u} X.sheaf)} (f : A ⟶ A')
     (B : _root_.SheafOfModules.{u} (ringSheaf.{u, u, u} X.sheaf)) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+    letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
     ((sheafTensor.{u, u, u, u, u} X.sheaf).map f).app B = f ▷ B :=
   rfl
 
@@ -159,7 +159,7 @@ private lemma rightUnitor_whisker_chase_sheafTensor
     (ι₂ : ((sheafTensor.{u, u, u, u, u} X.sheaf).obj K0).obj G₀ ⟶ T₂) (M : T₂ ⟶ W₂)
     (ι₃ : ((sheafTensor.{u, u, u, u, u} X.sheaf).obj F₁).obj G₁ ⟶ T₃) (S : T₃ ⟶ W₁)
     (ρK : K0 ⟶ T₁) (Rhs : K0 ⟶ W₂)
-    (hρ : letI := _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+    (hρ : letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
       ρK = (ρ_ K0).inv ≫ K0 ◁ sUi ≫ ι₁)
     (h1 : ι₁ ≫ T = i₀ ≫ ((sheafTensor.{u, u, u, u, u} X.sheaf).obj K0).map ū0 ≫ ι₂)
     (h2 : ι₂ ≫ M = ((sheafTensor.{u, u, u, u, u} X.sheaf).map eF).app G₀ ≫
@@ -168,21 +168,21 @@ private lemma rightUnitor_whisker_chase_sheafTensor
       ((sheafTensor.{u, u, u, u, u} X.sheaf).map sF).app G ≫ m ≫ zs)
     (hū : ū0 = sU ≫ x ≫ y) (hi₀ : i₀ = 𝟙 _) (hm : m = 𝟙 _) (hsU : sUi ≫ sU = 𝟙 _)
     (hy : y ≫ eG ≫ sG = 𝟙 G)
-    (hj : letI := _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+    (hj : letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
       (ρ_ F).inv ≫ F ◁ x = j)
     (hR : Rhs = eF ≫ (sF ≫ j ≫ zs) ≫ zE) :
     ρK ≫ T ≫ M = Rhs := by
-  let := _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+  let := SheafOfModules.monoidalCategorySheafTensor X.sheaf
   rw [sheafTensor_obj_map_eq_whiskerLeft] at h1
   rw [sheafTensor_map_app_eq_whiskerRight, sheafTensor_obj_map_eq_whiskerLeft] at h2
   rw [sheafTensor_map_app_eq_whiskerRight, sheafTensor_obj_map_eq_whiskerLeft] at h3
   exact rightUnitor_whisker_chase eF sF sU sUi x y eG sG ū0 i₀ m j zs zE ι₁ T ι₂ M ι₃ S ρK Rhs
     hρ h1 h2 h3 hū hi₀ hm hsU hy hj hR
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor in
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
+  SheafOfModules.monoidalClosedSheafTensor in
 /-- **Right multiplication by a global section through the unit complex, on complexes**: the
 right unitor of complexes inverted, the section in the second factor, and the multiplication of
 `F[0]` and `G[0]` along the identity of `F ⊗ G`, is the extension of right multiplication. -/
@@ -301,7 +301,7 @@ section Cohomology
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap cohomologyCast
   globalCycleClass unitCycleHom cupClass)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule)
 
 attribute [local implicit_reducible] structureSheafRing
   AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf

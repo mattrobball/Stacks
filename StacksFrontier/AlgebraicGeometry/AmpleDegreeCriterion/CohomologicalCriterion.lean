@@ -81,9 +81,10 @@ product itself — `Stacks.SheafOfModules.TensorStalkRingedSpace.tensorSheaf X.t
 * [Stacks Project, Tag 01Y1](https://stacks.math.columbia.edu/tag/01Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower)
 -- (open removed: its only name was the merged moduleGlobalSections)
 open RingedSpaceModuleAdjunction
@@ -91,6 +92,7 @@ open RingedSpaceModuleAdjunction
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
@@ -99,7 +101,7 @@ variable {X : Scheme.{u}} (L : X.Modules)
 /-- **Condition (2) of [Stacks, Tag 0B5U].** For every coherent `𝒪_X`-module `ℱ` there is an
 exponent `n₀` beyond which all the higher cohomology of `ℱ ⊗ 𝓛^{⊗ n}` vanishes. -/
 public def HasEventualTwistCohomologyVanishing : Prop :=
-  ∀ F : X.Modules, F.IsCoherent → ∃ n₀ : ℕ, ∀ n p : ℕ, n₀ ≤ n → 0 < p →
+  ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∃ n₀ : ℕ, ∀ n p : ℕ, n₀ ≤ n → 0 < p →
     IsZero (((moduleGlobalSections X).rightDerived p).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj
@@ -166,9 +168,9 @@ one. -/
 public theorem hasIdealTwistH1Vanishing_of_eventualTwistVanishing [IsLocallyNoetherian X]
     (h : HasEventualTwistCohomologyVanishing L) : HasIdealTwistH1Vanishing L := by
   intro J ι hι hJ
-  have hunit : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have hJc : J.IsCoherent :=
+  have hJc : (Root.SheafOfModules.IsCoherent J) :=
     @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono X _
       (SheafOfModules.unit X.ringCatSheaf) J hunit hJ ι hι
   obtain ⟨n₀, hn₀⟩ := h J hJc
@@ -222,3 +224,4 @@ public theorem tfae_isAmple_twistCohomologyVanishing {R : Type u} [CommRing R]
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

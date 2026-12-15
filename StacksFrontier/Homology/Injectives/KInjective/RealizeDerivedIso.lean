@@ -37,6 +37,7 @@ The statements hold for an arbitrary instance of `HasDerivedCategory C`, not onl
 `HasDerivedCategory.standard`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
@@ -44,6 +45,7 @@ open CategoryTheory Limits
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -54,7 +56,7 @@ isomorphism. -/
 theorem exists_quasiIso_of_isKInjective_of_iso (L I : CochainComplex C ℤ) [I.IsKInjective]
     (e : DerivedCategory.Q.obj L ≅ DerivedCategory.Q.obj I) :
     ∃ f : L ⟶ I, QuasiIso f ∧ DerivedCategory.Q.map f = e.hom := by
-  obtain ⟨β, hβ⟩ := (IsKInjective.Qh_map_bijective
+  obtain ⟨β, hβ⟩ := (CochainComplex.IsKInjective.Qh_map_bijective
       ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) I).surjective
     ((DerivedCategory.quotientCompQhIso C).hom.app L ≫ e.hom ≫
       (DerivedCategory.quotientCompQhIso C).inv.app I)
@@ -90,3 +92,4 @@ theorem Q_map_realizeDerivedIso (L I : CochainComplex C ℤ) [I.IsKInjective]
 end CochainComplex
 
 end
+end Stacks

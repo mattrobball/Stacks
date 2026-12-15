@@ -21,26 +21,28 @@ that the product `F.prod' G` of two braided functors is braided.
 
 @[expose] public section
 
+namespace Stacks
 universe v₀ v₁ v₂ u₀ u₁ u₂
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open BraidedCategory
+open _root_.CategoryTheory.BraidedCategory
 
-variable {C₁ : Type u₁} [Category.{v₁} C₁] [MonoidalCategory C₁]
-  {C₂ : Type u₂} [Category.{v₂} C₂] [MonoidalCategory C₂]
+variable {C₁ : Type u₁} [CategoryTheory.Category.{v₁} C₁] [CategoryTheory.MonoidalCategory C₁]
+  {C₂ : Type u₂} [CategoryTheory.Category.{v₂} C₂] [CategoryTheory.MonoidalCategory C₂]
 
 section Braided
 
-variable [BraidedCategory C₁] [BraidedCategory C₂]
+variable [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂]
 
 /-- The componentwise braiding of the product of two braided monoidal categories. -/
-instance prodBraided : BraidedCategory (C₁ × C₂) where
+instance prodBraided : CategoryTheory.BraidedCategory (C₁ × C₂) where
   braiding X Y := (β_ X.1 Y.1).prod (β_ X.2 Y.2)
   braiding_naturality_right X Y Z f := by
-    ext <;> simp [BraidedCategory.braiding_naturality_right]
+    ext <;> simp [braiding_naturality_right]
   braiding_naturality_left f Z := by
-    ext <;> simp [BraidedCategory.braiding_naturality_left]
+    ext <;> simp [braiding_naturality_left]
   hexagon_forward X Y Z := by
     ext <;> simp
   hexagon_reverse X Y Z := by
@@ -59,56 +61,56 @@ theorem prodBraided_braiding_inv (X Y : C₁ × C₂) :
   rfl
 
 /-- The first projection is a strict monoidal functor. -/
-instance fstMonoidal : (Prod.fst C₁ C₂).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Iso.refl _
-      μIso := fun _ _ => Iso.refl _ }
+instance fstMonoidal : (CategoryTheory.Prod.fst C₁ C₂).Monoidal :=
+  CategoryTheory.Functor.CoreMonoidal.toMonoidal
+    { εIso := CategoryTheory.Iso.refl _
+      μIso := fun _ _ => CategoryTheory.Iso.refl _ }
 
 /-- The second projection is a strict monoidal functor. -/
-instance sndMonoidal : (Prod.snd C₁ C₂).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Iso.refl _
-      μIso := fun _ _ => Iso.refl _ }
+instance sndMonoidal : (CategoryTheory.Prod.snd C₁ C₂).Monoidal :=
+  CategoryTheory.Functor.CoreMonoidal.toMonoidal
+    { εIso := CategoryTheory.Iso.refl _
+      μIso := fun _ _ => CategoryTheory.Iso.refl _ }
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The unit morphism `ε` of the first projection is the identity. -/
-@[simp] theorem fst_ε : Functor.LaxMonoidal.ε (Prod.fst C₁ C₂) = 𝟙 _ := rfl
+@[simp] theorem fst_ε : CategoryTheory.Functor.LaxMonoidal.ε (CategoryTheory.Prod.fst C₁ C₂) = 𝟙 _ := rfl
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The tensorator `μ X Y` of the first projection is the identity. -/
-@[simp] theorem fst_μ (X Y : C₁ × C₂) : Functor.LaxMonoidal.μ (Prod.fst C₁ C₂) X Y = 𝟙 _ := rfl
+@[simp] theorem fst_μ (X Y : C₁ × C₂) : CategoryTheory.Functor.LaxMonoidal.μ (CategoryTheory.Prod.fst C₁ C₂) X Y = 𝟙 _ := rfl
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The counit morphism `η` of the first projection is the identity. -/
-@[simp] theorem fst_η : Functor.OplaxMonoidal.η (Prod.fst C₁ C₂) = 𝟙 _ := rfl
+@[simp] theorem fst_η : CategoryTheory.Functor.OplaxMonoidal.η (CategoryTheory.Prod.fst C₁ C₂) = 𝟙 _ := rfl
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The cotensorator `δ X Y` of the first projection is the identity. -/
-@[simp] theorem fst_δ (X Y : C₁ × C₂) : Functor.OplaxMonoidal.δ (Prod.fst C₁ C₂) X Y = 𝟙 _ := rfl
+@[simp] theorem fst_δ (X Y : C₁ × C₂) : CategoryTheory.Functor.OplaxMonoidal.δ (CategoryTheory.Prod.fst C₁ C₂) X Y = 𝟙 _ := rfl
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The unit morphism `ε` of the second projection is the identity. -/
-@[simp] theorem snd_ε : Functor.LaxMonoidal.ε (Prod.snd C₁ C₂) = 𝟙 _ := rfl
+@[simp] theorem snd_ε : CategoryTheory.Functor.LaxMonoidal.ε (CategoryTheory.Prod.snd C₁ C₂) = 𝟙 _ := rfl
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The tensorator `μ X Y` of the second projection is the identity. -/
-@[simp] theorem snd_μ (X Y : C₁ × C₂) : Functor.LaxMonoidal.μ (Prod.snd C₁ C₂) X Y = 𝟙 _ := rfl
+@[simp] theorem snd_μ (X Y : C₁ × C₂) : CategoryTheory.Functor.LaxMonoidal.μ (CategoryTheory.Prod.snd C₁ C₂) X Y = 𝟙 _ := rfl
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The counit morphism `η` of the second projection is the identity. -/
-@[simp] theorem snd_η : Functor.OplaxMonoidal.η (Prod.snd C₁ C₂) = 𝟙 _ := rfl
+@[simp] theorem snd_η : CategoryTheory.Functor.OplaxMonoidal.η (CategoryTheory.Prod.snd C₁ C₂) = 𝟙 _ := rfl
 
-omit [BraidedCategory C₁] [BraidedCategory C₂] in
+omit [CategoryTheory.BraidedCategory C₁] [CategoryTheory.BraidedCategory C₂] in
 /-- The cotensorator `δ X Y` of the second projection is the identity. -/
-@[simp] theorem snd_δ (X Y : C₁ × C₂) : Functor.OplaxMonoidal.δ (Prod.snd C₁ C₂) X Y = 𝟙 _ := rfl
+@[simp] theorem snd_δ (X Y : C₁ × C₂) : CategoryTheory.Functor.OplaxMonoidal.δ (CategoryTheory.Prod.snd C₁ C₂) X Y = 𝟙 _ := rfl
 
 /-- The first projection is a braided functor. -/
-instance fstBraided : (Prod.fst C₁ C₂).Braided where
+instance fstBraided : (CategoryTheory.Prod.fst C₁ C₂).Braided where
 
 /-- The second projection is a braided functor. -/
-instance sndBraided : (Prod.snd C₁ C₂).Braided where
+instance sndBraided : (CategoryTheory.Prod.snd C₁ C₂).Braided where
 
-variable {D : Type u₀} [Category.{v₀} D] [MonoidalCategory D] [BraidedCategory D]
+variable {D : Type u₀} [CategoryTheory.Category.{v₀} D] [CategoryTheory.MonoidalCategory D] [CategoryTheory.BraidedCategory D]
   (F : D ⥤ C₁) (G : D ⥤ C₂)
 
 /-- The product of two braided functors is braided. -/
@@ -121,8 +123,9 @@ instance prod'Braided [F.Braided] [G.Braided] : (F.prod' G).Braided where
 end Braided
 
 /-- The componentwise symmetry of the product of two symmetric monoidal categories. -/
-instance prodSymmetric [SymmetricCategory C₁] [SymmetricCategory C₂] :
-    SymmetricCategory (C₁ × C₂) where
+instance prodSymmetric [CategoryTheory.SymmetricCategory C₁] [CategoryTheory.SymmetricCategory C₂] :
+    CategoryTheory.SymmetricCategory (C₁ × C₂) where
   symmetry X Y := by ext <;> simp
 
 end CategoryTheory.MonoidalCategory
+end Stacks

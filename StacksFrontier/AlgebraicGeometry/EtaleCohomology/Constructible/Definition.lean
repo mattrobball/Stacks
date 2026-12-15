@@ -69,13 +69,15 @@ which is what `AlgebraicGeometry.isConstructibleModuleEtaleSheaf_iff` uses.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -139,3 +141,4 @@ public theorem isConstructibleModuleEtaleSheaf_iff (Λ : Type r) [CommRing Λ] [
 end AlgebraicGeometry
 
 end
+end Stacks

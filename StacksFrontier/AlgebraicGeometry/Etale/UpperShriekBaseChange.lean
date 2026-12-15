@@ -72,13 +72,15 @@ exactly what the source does.
 * [Stacks Project, Tag 0F59](https://stacks.math.columbia.edu/tag/0F59)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
@@ -101,8 +103,8 @@ public def abPullbackAdjunction {S T : B.Scheme} (q : T ⟶ S) :
 
 section Adjunctions
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- The composite adjunction `g⁻¹ f_! ⊣ f^! g_*`, from `f_! ⊣ f^!` of Stacks 0F59 and the
 inverse-image–direct-image adjunction along `g`. -/
@@ -122,7 +124,7 @@ end Adjunctions
 
 section BaseChange
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The base-change isomorphism `g⁻¹ f_! ≅ f'_! p⁻¹` of Stacks 0F5J for the direct image with
 compact support, for a cartesian square whose vertical morphism `f` is locally quasi-finite: the
@@ -223,3 +225,4 @@ end BaseChange
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

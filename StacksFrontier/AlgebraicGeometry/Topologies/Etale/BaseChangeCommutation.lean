@@ -42,7 +42,8 @@ the big étale topos over `S'`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -110,6 +111,7 @@ public noncomputable def overPullbackBaseChangeIso
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a cartesian square in a big étale site, restriction to the small étale site of `S'`
 followed by base change along `f` is base change along `f'` followed by restriction to the
@@ -126,7 +128,7 @@ public noncomputable def smallEtaleCartesianIndexIso
         (Over.map g ⋙ Over.pullback f) := Functor.associator _ _ _
     _ ≅ SmallEtale.inclusion B S'.obj S'.property ⋙
         (Over.pullback f' ⋙ Over.map g') :=
-      Functor.isoWhiskerLeft _ (overPullbackBaseChangeIso g' f' f g h)
+      Functor.isoWhiskerLeft _ (CategoryTheory.overPullbackBaseChangeIso g' f' f g h)
     _ ≅ (SmallEtale.inclusion B S'.obj S'.property ⋙ Over.pullback f') ⋙
         Over.map g' := (Functor.associator _ _ _).symm
     _ = (smallEtaleBaseChange B f' ⋙
@@ -165,7 +167,7 @@ public noncomputable def smallEtalePushforwardBaseChangeIso
     (SmallEtale.topology B T'.obj T'.property)
     (BigEtaleOver.topology B T.obj T.property)
   let smallInverseImageIso (P Q : B.Scheme) (q : P ⟶ Q) :=
-    Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
       (smallEtaleToBigEtaleFunctor B P Q q) (Type (u + 1))
       (SmallEtale.topology B P.obj P.property)
       (BigEtaleOver.topology B Q.obj Q.property)
@@ -260,7 +262,7 @@ public noncomputable def bigEtalePushforwardBaseChangeIso
           (BigEtaleOver.topology B S'.obj S'.property)
             (BigEtaleOver.topology B T.obj T.property) :=
       Functor.sheafPushforwardContinuousIso
-        (overPullbackBaseChangeIso g' f' f g h) (Type (u + 1))
+        (CategoryTheory.overPullbackBaseChangeIso g' f' f g h) (Type (u + 1))
           (BigEtaleOver.topology B S'.obj S'.property)
           (BigEtaleOver.topology B T.obj T.property)
     _ ≅ (Over.map g').sheafPushforwardContinuous (Type (u + 1))
@@ -279,3 +281,4 @@ public noncomputable def bigEtalePushforwardBaseChangeIso
         Functor.isoWhiskerLeft _ (bigEtaleMorphismPushforwardIso B T' S' f').symm
 
 end AlgebraicGeometry
+end Stacks

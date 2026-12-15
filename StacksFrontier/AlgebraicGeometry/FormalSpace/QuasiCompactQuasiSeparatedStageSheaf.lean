@@ -51,15 +51,17 @@ subsheaves is a representable thickening, surjective on points.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Opposite CategoryTheory CategoryTheory.Limits
+open Opposite _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Y X : FppfSheaf B S hS} (c : Y ⟶ X)
 
 /-- For an invariant stage `z`, the square formed by `z`, the chart `c`, and the subsheaf of `X`
@@ -73,7 +75,7 @@ theorem isPullback_toImage_of_invariant {Z : BigFppfOver B S hS}
   classical
   have hzp : uliftYonedaHom B S hS z =
       ((fppfYonedaCompSheafToPresheaf' B S hS).app Z).inv ≫ z.hom := rfl
-  refine Sheaf.isPullback_toImage_of_sieveOfSection_le z c ?_ ?_
+  refine CategoryTheory.Sheaf.isPullback_toImage_of_sieveOfSection_le z c ?_ ?_
   · have h2 : MorphismProperty.monomorphisms ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1))
         (((fppfYonedaCompSheafToPresheaf' B S hS).app Z).inv ≫ z.hom) := by
       change Mono _
@@ -323,21 +325,21 @@ theorem isRepresentableThickening_imageTransition
     exact MorphismProperty.of_isPullback
       (isPullback_uliftYonedaHom_toImage B S hS c zj hzjmono tj rj hinvj) hcet
   have hcover : Sheaf.IsLocallySurjective
-      (Sigma.desc (fun _ : PUnit.{u + 2} => Sheaf.toImage (zj ≫ c))) := by
+      (Limits.Sigma.desc (fun _ : PUnit.{u + 2} => Sheaf.toImage (zj ≫ c))) := by
     have _ : Sheaf.IsLocallySurjective (Sheaf.toImage (zj ≫ c)) :=
       (Sheaf.isLocallySurjective_iff_epi _).2 inferInstance
     refine Presheaf.isLocallySurjective_of_isLocallySurjective_fac _
       (f₁ := (Sigma.ι (fun _ : PUnit.{u + 2} => (fppfYoneda B S hS).obj Zj) PUnit.unit).hom)
       (f₃ := (Sheaf.toImage (zj ≫ c)).hom) ?_
     have h : (Sigma.ι (fun _ : PUnit.{u + 2} => (fppfYoneda B S hS).obj Zj) PUnit.unit ≫
-        Sigma.desc (fun _ : PUnit.{u + 2} => Sheaf.toImage (zj ≫ c))).hom =
+        Limits.Sigma.desc (fun _ : PUnit.{u + 2} => Sheaf.toImage (zj ≫ c))).hom =
         (Sheaf.toImage (zj ≫ c)).hom := by
       rw [Sigma.ι_comp_desc]
     exact h
   have _ := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have hjth : Space.IsRepresentableThickeningULift.{u + 1} B S hS
       ((fppfYoneda B S hS).map w).hom := by
@@ -347,7 +349,7 @@ theorem isRepresentableThickening_imageTransition
         (isThickening_transition B S hS zi zj w hw hzi hzjmono)
     have h2 := MorphismProperty.RespectsIso.postcomp
       (P := (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}))
       ((fppfYonedaCompSheafToPresheaf' B S hS).app Zj).inv ((uliftYoneda.{u + 1}).map w) h1
     rw [uliftYonedaHom_naturality B S hS w] at h2
@@ -368,3 +370,4 @@ end Transition
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

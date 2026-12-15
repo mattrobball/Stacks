@@ -83,13 +83,15 @@ Derived Categories, Tag 05R8.
 * [Stacks Project, Tag 05R8](https://stacks.math.columbia.edu/tag/05R8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u w
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 /-- A morphism of cochain complexes in an abelian category is a quasi-isomorphism exactly when
 its mapping cone is acyclic: the mapping cone triangle is distinguished, so the morphism lies in
@@ -97,7 +99,7 @@ the class of arrows attached to the triangulated subcategory of acyclic complexe
 the cone lies in that subcategory, and that class of arrows is the class of
 quasi-isomorphisms. -/
 theorem acyclic_iff_quasiIso {B : Type*} [Category B] [Abelian B] {K L : CochainComplex B ℤ}
-    (g : K ⟶ L) : (mappingCone g).Acyclic ↔ QuasiIso g := by
+    (g : K ⟶ L) : (CochainComplex.mappingCone g).Acyclic ↔ QuasiIso g := by
   rw [← HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic,
     ← HomologicalComplex.mem_quasiIso_iff,
     ← HomotopyCategory.quotient_map_mem_quasiIso_iff,
@@ -108,6 +110,7 @@ theorem acyclic_iff_quasiIso {B : Type*} [Category B] [Abelian B] {K L : Cochain
 end CochainComplex.mappingCone
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section General
 
@@ -172,7 +175,7 @@ end General
 
 section RingedSite
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -215,7 +218,7 @@ theorem toDerivedCategory_kernel_eq_acyclic :
     (toDerivedCategory.{u, v, w} A).kernel = acyclic.{u, v, w} A := by
   change (quasiIsomorphisms A).Q.kernel = acyclic.{u, v, w} A
   rw [← acyclic_trW_eq_quasiIsomorphisms A]
-  exact ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2
+  exact CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2
     (acyclic.{u, v, w} A) (acyclic.{u, v, w} A).trW.Q
 
 end RingedSite
@@ -223,3 +226,4 @@ end RingedSite
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

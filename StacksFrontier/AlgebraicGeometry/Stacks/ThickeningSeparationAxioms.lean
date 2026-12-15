@@ -252,16 +252,18 @@ Surjectivity on points is `AlgebraicGeometry.Stack.isSurjective_id`.
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An identity morphism of presheaves is a closed immersion of algebraic spaces.** Being a
 closed immersion (**Stacks 02YU**, part (3)) is the `CategoryTheory.MorphismProperty.presheaf`
@@ -271,7 +273,7 @@ presheaves, to the property holding for isomorphisms of the site — which it do
 of schemes being a closed immersion. -/
 theorem isClosedImmersion_id (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     IsClosedImmersion B S hS (𝟙 F) := by
-  refine _root_.AlgebraicGeometry.presheaf_of_isIso B S hS _ ?_ (𝟙 F) inferInstance
+  refine AlgebraicGeometry.presheaf_of_isIso B S hS _ ?_ (𝟙 F) inferInstance
   intro X Y a ha
   have := ha
   change AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map a)
@@ -280,10 +282,11 @@ theorem isClosedImmersion_id (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The identity 1-morphism of a represented algebraic stack is a thickening -/
 
@@ -368,11 +371,11 @@ private abbrev DiagonalHasProp (P : MorphismProperty (AlgebraicSpaces B S hS))
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
           (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (AlgebraicStacks.relativeDiagonal B S hS f).hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))
 
@@ -473,7 +476,7 @@ theorem isRepresentableByAlgebraicSpace_of_isThickening (i : 𝒳 ⟶ 𝒳') (hi
     IsRepresentableByAlgebraicSpace B S hS 𝒳.val :=
   isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS
     𝒳.val 𝒳'.val 𝒳'.val i.hom (𝟙 𝒳'.val)
-    (Bicategory.TwoCommSq.idCospan i.hom) (Bicategory.isTwoFibreProduct_idCospan i.hom)
+    (CategoryTheory.Bicategory.TwoCommSq.idCospan i.hom) (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan i.hom)
     hi.1.1 h
 
 /-- **One half of Stacks 0BPW, clause (3).** If `𝒳 ⊂ 𝒳'` is a thickening of algebraic stacks
@@ -546,3 +549,4 @@ end Thickening
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

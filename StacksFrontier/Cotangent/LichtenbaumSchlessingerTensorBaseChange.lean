@@ -31,31 +31,33 @@ polynomial presentation `P_A = A ⊗_R P → A ⊗_R B` of `A ⊗_R B` over `A`,
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TensorProduct
 
 universe u
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 variable {R B : Type u} [CommRing R] [CommRing B] [Algebra R B] {X T : Type u}
-  (P : Presentation R B X T) (A : Type u) [CommRing A] [Algebra R A]
+  (P : _root_.Algebra.Presentation R B X T) (A : Type u) [CommRing A] [Algebra R A]
 
 /-- The presentation of `A ⊗_R B` over `A` obtained from `P` by base change along `R → A`, with
 the relations indexed by `T ⊕ ∅`: the generator of index `t` is `1 ⊗ f_t`. -/
-def tensorBaseChange : Presentation A (A ⊗[R] B) X (T ⊕ PEmpty.{u + 1}) :=
+def tensorBaseChange : _root_.Algebra.Presentation A (A ⊗[R] B) X (T ⊕ PEmpty.{u + 1}) :=
   (P.baseChange A).reindex (Equiv.refl X) (Equiv.sumEmpty T PEmpty)
 
 /-- The generator `x` of `P.tensorBaseChange A` is `1 ⊗ x`. -/
 theorem tensorBaseChange_val (x : X) :
-    (P.tensorBaseChange A).val x = (1 : A) ⊗ₜ[R] P.val x :=
+    ((Stacks.Algebra.Presentation.tensorBaseChange P A)).val x = (1 : A) ⊗ₜ[R] P.val x :=
   rfl
 
 /-- The relation of index `t` of `P.tensorBaseChange A` is the image of the relation `f_t` of `P`
 under `R[X] → A[X]`. -/
 theorem tensorBaseChange_relation (t : T) :
-    (P.tensorBaseChange A).relation (Sum.inl t) =
+    ((Stacks.Algebra.Presentation.tensorBaseChange P A)).relation (Sum.inl t) =
       MvPolynomial.map (algebraMap R A) (P.relation t) := by
   change MvPolynomial.rename (Equiv.refl X).symm
     (MvPolynomial.map (algebraMap R A) (P.relation t)) = _
@@ -64,7 +66,7 @@ theorem tensorBaseChange_relation (t : T) :
 /-- The map `P = R[X] → P_A = A[X]` sending each variable to itself, as a map of generators over
 the square `R → A`, `B → A ⊗_R B`. -/
 def tensorBaseChangeGeneratorsHom :
-    Generators.Hom P.toGenerators (P.tensorBaseChange A).toGenerators where
+    _root_.Algebra.Generators.Hom P.toGenerators ((Stacks.Algebra.Presentation.tensorBaseChange P A)).toGenerators where
   val x := MvPolynomial.X x
   aeval_val x := by
     rw [MvPolynomial.aeval_X]
@@ -73,28 +75,28 @@ def tensorBaseChangeGeneratorsHom :
 /-- The algebra map underlying `tensorBaseChangeGeneratorsHom` is `R[X] → A[X]`, applying
 `algebraMap R A` to the coefficients. -/
 theorem tensorBaseChangeGeneratorsHom_toAlgHom (p : P.Ring) :
-    (P.tensorBaseChangeGeneratorsHom A).toAlgHom p = MvPolynomial.map (algebraMap R A) p := by
-  have h : (P.tensorBaseChangeGeneratorsHom A).toAlgHom =
+    ((Stacks.Algebra.Presentation.tensorBaseChangeGeneratorsHom P A)).toAlgHom p = MvPolynomial.map (algebraMap R A) p := by
+  have h : ((Stacks.Algebra.Presentation.tensorBaseChangeGeneratorsHom P A)).toAlgHom =
       MvPolynomial.mapAlgHom (Algebra.ofId R A) := by
     apply MvPolynomial.algHom_ext
     intro x
-    rw [Generators.Hom.toAlgHom_X, MvPolynomial.mapAlgHom_apply, MvPolynomial.map_X]
+    rw [_root_.Algebra.Generators.Hom.toAlgHom_X, MvPolynomial.mapAlgHom_apply, MvPolynomial.map_X]
     rfl
   rw [h, MvPolynomial.mapAlgHom_apply]
   rfl
 
 /-- The map of presentations `P → P_A` over the square `R → A`, `B → A ⊗_R B`: the generator
 `1 ⊗ f_t` of `P_A` is the image of `f_t`. -/
-def tensorBaseChangeHom : LichtenbaumSchlessingerHom P (P.tensorBaseChange A) where
-  toHom := P.tensorBaseChangeGeneratorsHom A
+def tensorBaseChangeHom : LichtenbaumSchlessingerHom P ((Stacks.Algebra.Presentation.tensorBaseChange P A)) where
+  toHom := (Stacks.Algebra.Presentation.tensorBaseChangeGeneratorsHom P A)
   relation_inl t := by
     rw [tensorBaseChange_relation, tensorBaseChangeGeneratorsHom_toAlgHom]
 
 /-- The ring map underlying `tensorBaseChangeHom` is `R[X] → A[X]`, applying `algebraMap R A` to
 the coefficients. -/
 theorem tensorBaseChangeHom_ringHom (p : P.Ring) :
-    (P.tensorBaseChangeHom A).ringHom p = MvPolynomial.map (algebraMap R A) p :=
-  P.tensorBaseChangeGeneratorsHom_toAlgHom A p
+    ((Stacks.Algebra.Presentation.tensorBaseChangeHom P A)).ringHom p = MvPolynomial.map (algebraMap R A) p :=
+  (Stacks.Algebra.Presentation.tensorBaseChangeGeneratorsHom_toAlgHom P A p)
 
 /-- The map `(A ⊗_R B) ⊗_B L ⟶ L_A` of complexes of `A ⊗_R B`-modules: extension of scalars
 along `B → A ⊗_R B` of the map `L → L_A` of Tag 09D7, followed by the counit of the
@@ -102,15 +104,16 @@ extension–restriction adjunction. -/
 def tensorBaseChangeComplexMap :
     ((ModuleCat.extendScalars (algebraMap B (A ⊗[R] B))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (lichtenbaumSchlessingerComplex P).complex ⟶
-      (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).complex :=
+      (lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).complex :=
   ((ModuleCat.extendScalars (algebraMap B (A ⊗[R] B))).mapHomologicalComplex
-      (ComplexShape.up ℤ)).map (P.tensorBaseChangeHom A).complexMap ≫
+      (ComplexShape.up ℤ)).map ((Stacks.Algebra.Presentation.tensorBaseChangeHom P A)).complexMap ≫
     ModuleCat.extendRestrictScalarsAdjCounitComplex (algebraMap B (A ⊗[R] B))
-      (ComplexShape.up ℤ) (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).complex
+      (ComplexShape.up ℤ) (lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).complex
 
 end Algebra.Presentation
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-! ### The adjoint of a map carrying a basis to a basis -/
 
@@ -149,11 +152,12 @@ theorem isIso_extendRestrictScalarsAdj_homEquiv_symm_of_basis {R S : Type u} [Co
 end ModuleCat
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 /-! ### The terms of the Lichtenbaum–Schlessinger complex in degrees `-1` and `0` are free -/
 
 variable {R' S' : Type u} [CommRing R'] [CommRing S'] [Algebra R' S'] {X' T' : Type u}
-  (Q : Presentation R' S' X' T')
+  (Q : _root_.Algebra.Presentation R' S' X' T')
 
 /-- The basis `1 ⊗ e_t` of the term `S ⊗_P F` of the Lichtenbaum–Schlessinger complex in degree
 `-1`. -/
@@ -201,28 +205,28 @@ section TensorBaseChange
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 variable {R B : Type u} [CommRing R] [CommRing B] [Algebra R B] {X T : Type u}
-  (P : Presentation R B X T) (A : Type u) [CommRing A] [Algebra R A]
+  (P : _root_.Algebra.Presentation R B X T) (A : Type u) [CommRing A] [Algebra R A]
 
 /-- In each degree the map `(A ⊗_R B) ⊗_B L ⟶ L_A` is the adjoint of the component of the map of
 Tag 09D7. -/
 theorem tensorBaseChangeComplexMap_f (n : ℤ) :
-    (P.tensorBaseChangeComplexMap A).f n =
+    ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n =
       ((ModuleCat.extendRestrictScalarsAdj (algebraMap B (A ⊗[R] B))).homEquiv _ _).symm
-        ((P.tensorBaseChangeHom A).complexMap.f n) :=
+        (((Stacks.Algebra.Presentation.tensorBaseChangeHom P A)).complexMap.f n) :=
   (Adjunction.homEquiv_counit (ModuleCat.extendRestrictScalarsAdj (algebraMap B (A ⊗[R] B)))
     _ _ _).symm
 
 /-- In degree `-1` the map `(A ⊗_R B) ⊗_B L ⟶ L_A` is an isomorphism. -/
 theorem isIso_tensorBaseChangeComplexMap_f_negOne :
-    IsIso ((P.tensorBaseChangeComplexMap A).f (-1)) := by
+    IsIso (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f (-1)) := by
   rw [tensorBaseChangeComplexMap_f]
   refine ModuleCat.isIso_extendRestrictScalarsAdj_homEquiv_symm_of_basis _ _ (lsFreeBasis P)
-    (lsFreeBasis (P.tensorBaseChange A)) (Equiv.sumEmpty T PEmpty).symm fun t => ?_
-  apply (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).freeIso.toLinearEquiv.injective
-  change (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).freeIso.hom
-      ((P.tensorBaseChangeHom A).complexMap.f (-1) (lsFreeBasis P t)) =
-    (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).freeIso.hom
-      (lsFreeBasis (P.tensorBaseChange A) (Sum.inl t))
+    (lsFreeBasis ((Stacks.Algebra.Presentation.tensorBaseChange P A))) (Equiv.sumEmpty T PEmpty).symm fun t => ?_
+  apply (lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).freeIso.toLinearEquiv.injective
+  change (lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).freeIso.hom
+      (((Stacks.Algebra.Presentation.tensorBaseChangeHom P A)).complexMap.f (-1) (lsFreeBasis P t)) =
+    (lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).freeIso.hom
+      (lsFreeBasis ((Stacks.Algebra.Presentation.tensorBaseChange P A)) (Sum.inl t))
   rw [LichtenbaumSchlessingerHom.complexMap_f,
     LichtenbaumSchlessingerHom.complexMapComponent_negOne,
     LichtenbaumSchlessingerHom.complexMapOne_apply, lsFreeBasis_apply, lsFreeBasis_apply,
@@ -231,17 +235,17 @@ theorem isIso_tensorBaseChangeComplexMap_f_negOne :
 
 /-- In degree `0` the map `(A ⊗_R B) ⊗_B L ⟶ L_A` is an isomorphism. -/
 theorem isIso_tensorBaseChangeComplexMap_f_zero :
-    IsIso ((P.tensorBaseChangeComplexMap A).f 0) := by
+    IsIso (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f 0) := by
   rw [tensorBaseChangeComplexMap_f]
   refine ModuleCat.isIso_extendRestrictScalarsAdj_homEquiv_symm_of_basis _ _
-    (lsDifferentialBasis P) (lsDifferentialBasis (P.tensorBaseChange A)) (Equiv.refl X)
+    (lsDifferentialBasis P) (lsDifferentialBasis ((Stacks.Algebra.Presentation.tensorBaseChange P A))) (Equiv.refl X)
     fun x => ?_
   apply (lichtenbaumSchlessingerComplex
-    (P.tensorBaseChange A)).differentialIso.toLinearEquiv.injective
-  change (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).differentialIso.hom
-      ((P.tensorBaseChangeHom A).complexMap.f 0 (lsDifferentialBasis P x)) =
-    (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).differentialIso.hom
-      (lsDifferentialBasis (P.tensorBaseChange A) x)
+    ((Stacks.Algebra.Presentation.tensorBaseChange P A))).differentialIso.toLinearEquiv.injective
+  change (lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).differentialIso.hom
+      (((Stacks.Algebra.Presentation.tensorBaseChangeHom P A)).complexMap.f 0 (lsDifferentialBasis P x)) =
+    (lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).differentialIso.hom
+      (lsDifferentialBasis ((Stacks.Algebra.Presentation.tensorBaseChange P A)) x)
   rw [LichtenbaumSchlessingerHom.complexMap_f, LichtenbaumSchlessingerHom.complexMapComponent_zero,
     LichtenbaumSchlessingerHom.complexMapZero_apply, lsDifferentialBasis_apply,
     lsDifferentialBasis_apply, LichtenbaumSchlessingerHom.differentialTensorMap_tmul_D, map_one,
@@ -249,29 +253,30 @@ theorem isIso_tensorBaseChangeComplexMap_f_zero :
 
 /-- In every degree `≠ -2` the map `(A ⊗_R B) ⊗_B L ⟶ L_A` is an isomorphism. -/
 private theorem isIso_tensorBaseChangeComplexMap_f (n : ℤ) (hn : n ≠ -2) :
-    IsIso ((P.tensorBaseChangeComplexMap A).f n) := by
+    IsIso (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n) := by
   rcases eq_or_ne n (-1) with rfl | h1
   · exact isIso_tensorBaseChangeComplexMap_f_negOne P A
   rcases eq_or_ne n 0 with rfl | h0
   · exact isIso_tensorBaseChangeComplexMap_f_zero P A
   have h0' := Functor.map_isZero (ModuleCat.extendScalars (algebraMap B (A ⊗[R] B)))
     ((lichtenbaumSchlessingerComplex P).isZero_X n hn h1 h0)
-  have hf := h0'.iso ((lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).isZero_X n hn h1 h0)
-  rw [h0'.eq_of_src ((P.tensorBaseChangeComplexMap A).f n) hf.hom]
+  have hf := h0'.iso ((lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).isZero_X n hn h1 h0)
+  rw [h0'.eq_of_src (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n) hf.hom]
   infer_instance
 
 /-- The map `(A ⊗_R B) ⊗_B L ⟶ L_A` is onto in every degree `≠ -2`. -/
 theorem epi_tensorBaseChangeComplexMap_f (n : ℤ) (hn : n ≠ -2) :
-    Epi ((P.tensorBaseChangeComplexMap A).f n) :=
+    Epi (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n) :=
   have := isIso_tensorBaseChangeComplexMap_f P A n hn
   inferInstance
 
 /-- The map `(A ⊗_R B) ⊗_B L ⟶ L_A` is injective in every degree `> -2`. -/
 theorem mono_tensorBaseChangeComplexMap_f (n : ℤ) (hn : -2 < n) :
-    Mono ((P.tensorBaseChangeComplexMap A).f n) :=
+    Mono (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n) :=
   have := isIso_tensorBaseChangeComplexMap_f P A n (by omega)
   inferInstance
 
 end TensorBaseChange
 
 end Algebra.Presentation
+end Stacks

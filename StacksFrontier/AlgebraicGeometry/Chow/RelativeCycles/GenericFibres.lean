@@ -114,7 +114,7 @@ theorem IsRelativeCycle.eq_iff_eq_of_mem_genericPoints {X S : Scheme.{u}} (f : X
     α = β ↔ ∀ η ∈ genericPoints ↥S, α η = β η := by
   refine ⟨fun h η _ ↦ by rw [h], fun h ↦ funext fun s ↦ ?_⟩
   obtain ⟨η, hη, hspec⟩ := exists_mem_genericPoints_specializes s
-  obtain ⟨R, _, _, _, g, hgη, hgs⟩ := exists_dvr_morphism_of_specializes S hspec
+  obtain ⟨R, _, _, _, g, hgη, hgs⟩ := AlgebraicGeometry.exists_dvr_morphism_of_specializes S hspec
   subst hgs
   refine injective_baseChangeFiberCycle f g (IsLocalRing.closedPoint R) r ?_
   have e := baseChangeFamily_eq_baseChangeFiberCycle f g r

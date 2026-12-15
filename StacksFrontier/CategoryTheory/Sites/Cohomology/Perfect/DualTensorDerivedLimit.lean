@@ -60,14 +60,16 @@ is the pin of [Stacks, Tag 0ATN] and so of
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
@@ -128,13 +130,14 @@ theorem isDerivedLimit_tensorDerivedDual_of_isPerfect
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u} X) F E).obj (op n)]
     (hF : ∀ n : ℕ, X.IsPerfect (F.obj n))
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (tensorDerivedDualSystem X
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X
         (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u} X) F E)
       (((derivedSheafHomBifunctor X).flip.obj E).obj (op K)) :=
-  IsDerivedLimit.of_natIso (tensorDerivedDualSystemIsoOfPerfect X F E hF).symm
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso (tensorDerivedDualSystemIsoOfPerfect X F E hF).symm
     (isDerivedLimit_derivedSheafHom_of_isHomotopyColimit' X F E hK)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

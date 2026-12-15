@@ -24,30 +24,32 @@ to the identity, this identifies the local ring of `G` at the identity with that
   to the stalk of its identity component at the identity.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A flat closed immersion induces an isomorphism on every stalk. -/
-theorem isIso_stalkMap_of_isClosedImmersion_of_flat {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [Flat i] (z : Z) : IsIso (i.stalkMap z) := by
+theorem isIso_stalkMap_of_isClosedImmersion_of_flat {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.Flat i] (z : Z) : IsIso (i.stalkMap z) := by
   apply (ConcreteCategory.isIso_iff_bijective _).mpr
   refine ⟨?_, i.stalkMap_surjective z⟩
   algebraize [(i.stalkMap z).hom]
   have : Module.FaithfullyFlat (X.presheaf.stalk (i z)) (Z.presheaf.stalk z) :=
     @Module.FaithfullyFlat.of_flat_of_isLocalHom _ _ _ _ _ _ _
-      (Flat.stalkMap i z) (i.toLRSHom.prop z)
+      (AlgebraicGeometry.Flat.stalkMap i z) (i.toLRSHom.prop z)
   exact ‹RingHom.FaithfullyFlat _›.injective
 
 /-- The inclusion of the identity component sends its identity point to the identity point
 of the ambient group scheme. -/
 theorem identityComponent_ι_identityPoint (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     (identityComponent k G).ι.hom.hom.left
         (identityPoint k (identityComponent k G).carrier) = identityPoint k G := by
   have h : η[(identityComponent k G).carrier.X] ≫ (identityComponent k G).ι.hom.hom =
@@ -62,13 +64,13 @@ theorem identityComponent_ι_identityPoint (k : Type u) [Field k]
 ring of its identity component at the identity. -/
 @[sga "3 VIA 6.9" "identification O_{G"]
 noncomputable def stalkIdentityComponentIso (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     G.X.left.presheaf.stalk (identityPoint k G) ≅
       (identityComponent k G).carrier.X.left.presheaf.stalk
         (identityPoint k (identityComponent k G).carrier) :=
   let i := (identityComponent k G).ι.hom.hom.left
-  have : IsClosedImmersion i := (identityComponent k G).isClosedImmersion
-  have : Flat i := identityComponent_flat k G
+  have : AlgebraicGeometry.IsClosedImmersion i := (identityComponent k G).isClosedImmersion
+  have : AlgebraicGeometry.Flat i := identityComponent_flat k G
   have := isIso_stalkMap_of_isClosedImmersion_of_flat i
     (identityPoint k (identityComponent k G).carrier)
   G.X.left.presheaf.stalkCongr
@@ -78,3 +80,4 @@ noncomputable def stalkIdentityComponentIso (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

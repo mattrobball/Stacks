@@ -46,6 +46,7 @@ Following `Equivalence.inverseMonoidal`, the structures produced are `def`s carr
 together would otherwise create an instance diamond on the monoidal structures.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
@@ -53,13 +54,14 @@ open CategoryTheory Category MonoidalCategory Functor.LaxMonoidal Functor.OplaxM
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [MonoidalCategory C] [MonoidalCategory D]
 
 noncomputable section
 
-attribute [local instance] inverseMonoidal
+attribute [local instance] Equivalence.inverseMonoidal
 
 /-- The adjunction `e.functor ⊣ e.inverse` underlying an equivalence `e : C ≌ D` with
 `e.functor` monoidal is compatible with the monoidal structure that
@@ -105,3 +107,4 @@ end
 end CategoryTheory.Equivalence
 
 end
+end Stacks

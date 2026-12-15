@@ -43,13 +43,15 @@ the source.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0B8Q on the small étale site of a scheme.** An invertible `𝒪`-module on the small
 étale site of `S` is finite locally free of rank one. -/
@@ -73,11 +75,11 @@ theorem isQuasicoherentOnSite_of_isInvertible
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
     (h : Stacks.SheafOfModules.IsInvertible (smallEtaleRingedSite B S hS).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property M) :
-    M.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   have hfree : SheafOfModules.IsFiniteLocallyFreeOnSite M :=
     (isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS M h).isFiniteLocallyFreeOnSite
-  have : M.IsFinitePresentationOnSite :=
-    _root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hfree
+  have : (SheafOfModules.IsFinitePresentationOnSite M) :=
+    SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hfree
   infer_instance
 
 /-! ### The associated module of an invertible module -/
@@ -169,7 +171,7 @@ theorem exists_isInvertible_associatedModule_iso
   obtain ⟨X, ⟨e⟩⟩ := hq N
   obtain ⟨Y, ⟨e'⟩⟩ := hq (picardInvObj _ _ N)
   have hXY : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      S.zariskiRingedSite.toRingedTopos.O).obj X.obj).obj Y.obj).IsQuasicoherent :=
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj X.obj).obj Y.obj).IsQuasicoherent :=
     isQuasicoherent_tensorSheaf_of_isQuasicoherent S X.obj Y.obj X.property Y.property
   let XY : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory := ⟨_, hXY⟩
   let U : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory :=
@@ -268,3 +270,4 @@ noncomputable def picardGroupAssociatedModuleAddEquiv :
     exact (picardClass_eq_iff _ _ _ _ _ _).2 ⟨associatedModuleTensorIso B S hS L N⟩
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

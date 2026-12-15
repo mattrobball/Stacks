@@ -65,13 +65,15 @@ Mathlib.
 * [Stacks Project, Tag 0GMP](https://stacks.math.columbia.edu/tag/0GMP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w₁ w₂ v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -88,7 +90,7 @@ then `K ⨯ K` is quasi-compact for every `K ∈ S`: this is Stacks 0GMP (2) app
 surjection. -/
 theorem isQuasiCompact_prod_self_of_coveringSet {S : Set (Sheaf J (Type max u v))}
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
-      ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', IsLocallySurjective f)
+      ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', CategoryTheory.Sheaf.IsLocallySurjective f)
     (h_quasiCompact : ∀ K ∈ S, IsQuasiCompact K) (K : Sheaf J (Type max u v)) (hK : K ∈ S) :
     IsQuasiCompact (K ⨯ K) := by
   obtain ⟨K'', hK'', f, hf⟩ := h_product K hK K hK
@@ -105,11 +107,11 @@ whose composite `K' ⟶ K` is surjective; then `K' ⟶ G ⨯ K ⟶ G` is the req
 `K' ⟶ K ⟶ *` is surjective. -/
 theorem exists_mem_hom_isLocallySurjective_terminal_of_coveringSet
     {S : Set (Sheaf J (Type max u v))}
-    (h_terminal : ∃ K ∈ S, IsLocallySurjective (terminal.from K))
+    (h_terminal : ∃ K ∈ S, CategoryTheory.Sheaf.IsLocallySurjective (terminal.from K))
     (h_lift : ∀ {G K : Sheaf J (Type max u v)} (f : G ⟶ K), K ∈ S →
-      IsLocallySurjective f → ∃ K' ∈ S, ∃ g : K' ⟶ G, IsLocallySurjective (g ≫ f))
-    (G : Sheaf J (Type max u v)) (hG : IsLocallySurjective (terminal.from G)) :
-    ∃ K ∈ S, Nonempty (K ⟶ G) ∧ IsLocallySurjective (terminal.from K) := by
+      CategoryTheory.Sheaf.IsLocallySurjective f → ∃ K' ∈ S, ∃ g : K' ⟶ G, CategoryTheory.Sheaf.IsLocallySurjective (g ≫ f))
+    (G : Sheaf J (Type max u v)) (hG : CategoryTheory.Sheaf.IsLocallySurjective (terminal.from G)) :
+    ∃ K ∈ S, Nonempty (K ⟶ G) ∧ CategoryTheory.Sheaf.IsLocallySurjective (terminal.from K) := by
   obtain ⟨K₀, hK₀, hK₀surj⟩ := h_terminal
   obtain ⟨K', hK', g, hg⟩ :=
     h_lift (Limits.prod.snd : G ⨯ K₀ ⟶ K₀) hK₀ (isLocallySurjective_prod_snd hG)
@@ -136,13 +138,13 @@ role in degree zero and is therefore omitted; it is what makes the induction on 
 theorem bijective_colimit_post_globalSections_of_coveringSet {I : Type w₁} [Category.{w₂} I]
     [IsFiltered I] [HasColimitsOfShape I (Type max u v)] (F : I ⥤ Sheaf J (Type max u v))
     {S : Set (Sheaf J (Type max u v))}
-    (h_terminal : ∃ K ∈ S, IsLocallySurjective (terminal.from K))
+    (h_terminal : ∃ K ∈ S, CategoryTheory.Sheaf.IsLocallySurjective (terminal.from K))
     (h_lift : ∀ {G K : Sheaf J (Type max u v)} (f : G ⟶ K), K ∈ S →
-      IsLocallySurjective f → ∃ K' ∈ S, ∃ g : K' ⟶ G, IsLocallySurjective (g ≫ f))
+      CategoryTheory.Sheaf.IsLocallySurjective f → ∃ K' ∈ S, ∃ g : K' ⟶ G, CategoryTheory.Sheaf.IsLocallySurjective (g ≫ f))
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
-      ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', IsLocallySurjective f)
+      ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', CategoryTheory.Sheaf.IsLocallySurjective f)
     (h_quasiCompact : ∀ K ∈ S, IsQuasiCompact K) :
-    Function.Bijective (colimit.post F (Γ J (Type max u v))) :=
+    Function.Bijective (colimit.post F (CategoryTheory.Sheaf.Γ J (Type max u v))) :=
   (injective_and_bijective_colimit_post_globalSections J F).2.2.2
     ⟨S, fun G hG =>
         exists_mem_hom_isLocallySurjective_terminal_of_coveringSet h_terminal h_lift G hG,
@@ -151,3 +153,4 @@ theorem bijective_colimit_post_globalSections_of_coveringSet {I : Type w₁} [Ca
 end CategoryTheory.Sheaf
 
 end
+end Stacks

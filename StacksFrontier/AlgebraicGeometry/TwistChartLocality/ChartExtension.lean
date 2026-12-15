@@ -65,30 +65,30 @@ which is a reflexivity, followed by
 public def twistDegreeZeroChartExtension :
     (ModuleCat.extendScalars (Away.map ψ f)).obj
         (ModuleCat.of (Away 𝒜 f)
-          (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f)) ⟶
+          (GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f)) ⟶
       ModuleCat.of (Away ℬ (ψ f))
-        (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f)) :=
+        (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)) :=
   (ModuleCat.extendScalars (Away.map ψ f)).map
       (ModuleCat.ofHom (Y := (ModuleCat.restrictScalars (Away.map ψ f)).obj
           (ModuleCat.of (Away ℬ (ψ f))
-            (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f))))
+            (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f))))
         { toFun := twistDegreeZeroMap 𝒜 ℬ ψ f n
           map_add' := fun a b => map_add (twistDegreeZeroMap 𝒜 ℬ ψ f n) a b
           map_smul' := twistDegreeZeroMap_smul 𝒜 ℬ ψ f n }) ≫
     (ModuleCat.extendRestrictScalarsAdj (Away.map ψ f)).counit.app
       (ModuleCat.of (Away ℬ (ψ f))
-        (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f)))
+        (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)))
 
 /-- **The extension of scalars of the chart comparison, on a pure tensor.** -/
 public theorem twistDegreeZeroChartExtension_tmul
-    (z : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f) :
+    (z : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f) :
     twistDegreeZeroChartExtension 𝒜 ℬ ψ n
         ((1 : Away ℬ (ψ f)) ⊗ₜ[Away 𝒜 f, Away.map ψ f] z) =
       twistDegreeZeroMap 𝒜 ℬ ψ f n z := by
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   exact ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul (f := Away.map ψ f)
     (ModuleCat.of (Away ℬ (ψ f))
-      (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f)))
+      (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)))
     (twistDegreeZeroMap 𝒜 ℬ ψ f n z)
 
 /-- **The chart transpose of Tag 01MY's comparison map is invertible as soon as the coefficient
@@ -106,32 +106,32 @@ chart inverse images, the chart identification
 public theorem isIso_transpose_chartAdjointTwistMap_of_isIso_chartExtension
     (hext : IsIso (twistDegreeZeroChartExtension 𝒜 ℬ ψ (f := f) n)) :
     IsIso (transpose (CommRingCat.ofHom (Away.map ψ f))
-      ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (twistingSheaf 𝒜 n))
-      ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-        (twistingSheaf ℬ n))
+      ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
+      ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
       (chartAdjointTwistMap 𝒜 ℬ ψ hψ hd hf n)) := by
   have := isQuasicoherent_pullback_awayι_twistingSheaf 𝒜 hd hf n
   have := isQuasicoherent_pullback_awayι_twistingSheaf ℬ hd (ψ.map_mem hf) n
   have := hext
-  have hinv : ∀ v, (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv
-      ((chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom v) = v := by
+  have hinv : ∀ v, (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv
+      ((chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom v) = v := by
     intro v
     have h := ConcreteCategory.congr_hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom_inv_id v
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom_inv_id v
     rwa [ConcreteCategory.comp_apply, ConcreteCategory.id_apply] at h
   refine isIso_transpose_of_isIso_extension _ _ _ _
     ((ModuleCat.extendScalars (Away.map ψ f)).map
-        (chartΓIso 𝒜 (twistGrading (S := A) 𝒜 n) hf hd).hom ≫
+        (chartΓIso 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf hd).hom ≫
       twistDegreeZeroChartExtension 𝒜 ℬ ψ n ≫
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv) ?_
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv) ?_
   intro m
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
     (twistDegreeZeroChartExtension_tmul 𝒜 ℬ ψ n _)) ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
     (chartΓIso_moduleSpecΓ_chartAdjointTwistMap 𝒜 ℬ ψ hψ hd hf n m).symm) ?_
   exact hinv _
 
@@ -140,7 +140,7 @@ coefficient extension of the algebraic chart comparison is**, at a homogeneous e
 positive degree. -/
 public theorem isIso_pullback_awayι_map_twistMap_of_isIso_chartExtension
     (hext : IsIso (twistDegreeZeroChartExtension 𝒜 ℬ ψ (f := f) n)) :
-    IsIso ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).map
+    IsIso ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).map
       (Stacks.ProjTwistComparison.twistMap ψ hψ n)) :=
   (isIso_pullback_awayι_map_twistMap_iff 𝒜 ℬ ψ hψ hd hf n).mpr
     (isIso_transpose_chartAdjointTwistMap_of_isIso_chartExtension 𝒜 ℬ ψ hψ hd hf n hext)

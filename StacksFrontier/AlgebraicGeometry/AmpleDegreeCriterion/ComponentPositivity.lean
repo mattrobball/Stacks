@@ -112,9 +112,10 @@ the statement of the comparison.
 * [Stacks Project, Tag 0A23](https://stacks.math.columbia.edu/tag/0A23)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (nonvanishingLocus)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 open Stacks.AlgebraicGeometry.ComponentDegrees
@@ -122,8 +123,9 @@ open Stacks.AlgebraicGeometry.ComponentDegrees
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### The invertible case of [Stacks, Tag 0AYX] -/
 
@@ -139,7 +141,7 @@ instance argument, so any two witnesses give the same degree.
 This supersedes `AlgebraicGeometry.invertibleCurveDegree_tensorSheaf_eq_add_of_devissage`, which
 reaches the same equation through the dévissage of [Stacks, Tag 01YH] and [Stacks, Tag 02O6]; the
 rank-general tag is proved outright, and the invertible case is read off it. -/
-public theorem invertibleCurveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one [IsProper f]
+public theorem invertibleCurveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (M N : X.Modules)
     (hM : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M)
     (hN : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N)
@@ -190,7 +192,7 @@ one over a field**, `deg(𝓛^{⊗ n}) = n · deg(𝓛)` for every integer `n`. 
 `AlgebraicGeometry.invertibleCurveDegree_tensorPower_eq_mul` ascends additivity in the tensor
 product from exponent zero in both directions; the additivity is the invertible case of
 [Stacks, Tag 0AYX] above. -/
-public theorem invertibleCurveDegree_tensorPower_eq_mul_of_topologicalKrullDim_le_one [IsProper f]
+public theorem invertibleCurveDegree_tensorPower_eq_mul_of_topologicalKrullDim_le_one [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L] (n : ℤ) :
@@ -212,13 +214,13 @@ closed immersion whose source is a proper curve over `k`. Then `deg(𝓛|_C) > 0
 The restriction `𝓛|_C` is ample by [Stacks, Tag 01PU],
 `AlgebraicGeometry.Scheme.Modules.isAmple_pullback_of_isClosedImmersion`, and the implication
 "ample ⟹ positive degree" of [Stacks, Tag 0B5X] on the curve `C` gives the positivity. -/
-public theorem invertibleCurveDegree_pullback_pos_of_isAmple [IsProper f] {C : Scheme.{u}}
-    (i : C ⟶ X) [IsClosedImmersion i] [IsCurve k (i ≫ f)]
+public theorem invertibleCurveDegree_pullback_pos_of_isAmple [AlgebraicGeometry.IsProper f] {C : AlgebraicGeometry.Scheme.{u}}
+    (i : C ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [IsCurve k (i ≫ f)]
     (hdim : topologicalKrullDim C ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
     0 < @invertibleCurveDegree k _ C (i ≫ f) inferInstance hdim
-      ((Scheme.Modules.pullback i).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L)
       (SheafOfModules.isInvertible_pullback i L) :=
   have hinv := SheafOfModules.isInvertible_pullback i L
   @invertibleCurveDegree_pos_of_isAmple_of_isCurve k _ C (i ≫ f) _ inferInstance hdim _ hinv
@@ -244,14 +246,14 @@ hypothesis. So this is the tag's own family `C₁, …, C_t` and its own conclus
   irreducible components with their reduced induced structure, with no hypothesis beyond the \
   tag's own; the full equivalence is registered on \
   `isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos`"]
-public theorem invertibleCurveDegree_reducedComponent_pos_of_isAmple [IsProper f]
+public theorem invertibleCurveDegree_reducedComponent_pos_of_isAmple [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) (ξ : genericPointsOne X) :
     0 < @invertibleCurveDegree k _ (reducedComponent X ξ) (reducedComponentι X ξ ≫ f)
       (isProper_reducedComponentι_comp k f ξ)
       (topologicalKrullDim_reducedComponent_le X hdim ξ)
-      ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj L)
       (SheafOfModules.isInvertible_pullback (reducedComponentι X ξ) L) :=
   have := isProper_reducedComponentι_comp k f ξ
   have := isCurve_reducedComponentι_comp k f ξ
@@ -261,3 +263,4 @@ public theorem invertibleCurveDegree_reducedComponent_pos_of_isAmple [IsProper f
 end AlgebraicGeometry
 
 end
+end Stacks

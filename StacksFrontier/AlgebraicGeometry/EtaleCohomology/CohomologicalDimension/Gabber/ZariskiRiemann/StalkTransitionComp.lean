@@ -244,7 +244,7 @@ theorem etaleAbelianInverseImageStalkMap_comp (a : X'' ⟶ X') (b : X' ⟶ X) (a
     (congrArg (fun y => (Scheme.pointSmallEtale s).toPresheafFiber _ y
       ((etaleAbelianInverseImage.{u, 0} a).obj
         ((etaleAbelianInverseImage.{u, 0} b).obj G)).obj)
-      (pointSmallEtaleBaseChangeFiberIso_comp a b s W x))
+      (AlgebraicGeometry.pointSmallEtaleBaseChangeFiberIso_comp a b s W x))
   exact chase_stalkMap_comp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h₁ h₂ h₃
     (toPresheafFiber_comp_etaleAbelianInverseImageStalkMap (a ≫ b) s G W _)
     (Point.toPresheafFiber_naturality (Scheme.pointSmallEtale s)
@@ -282,7 +282,7 @@ open Stacks.EtaleCohomology
 object and morphism a variable: `S` stands for the stalk functor at `s`, `Tφ`, `Tψ`, `Tab` for the
 three transition maps, `hcomp` for the sheaf-level pasting law and `hA` for the composition of the
 identifications of stalks of inverse images. -/
-private theorem stalkTransition_comp_chase {C D : Type*} [Category* C] [Category* D] (S : D ⥤ C)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.stalkTransition_comp_chase {C D : Type*} [Category* C] [Category* D] (S : D ⥤ C)
     {S₀ S₀' X₁ S₁ : C} {d₀ d₁ d₂ d₃ d₄ : D} (Tφ : S₀ ⟶ S₁) (Tψ : S₁ ⟶ S.obj d₃)
     (Tab : S₀' ⟶ S.obj d₄) (eq : S₀ ⟶ S₀') (β₁ : S₀ ⟶ X₁) (m₁ : X₁ ⟶ S₁)
     (β₂ : S₁ ⟶ S.obj d₂) (β₂' : X₁ ⟶ S.obj d₁) (βab : S₀' ⟶ S.obj d₀) (Φ : d₀ ⟶ d₁)
@@ -297,7 +297,7 @@ private theorem stalkTransition_comp_chase {C D : Type*} [Category* C] [Category
 
 /-- An element killed by `d` is killed by `a ≫ b` when `d ≫ e = a ≫ b ≫ J.hom` for an
 isomorphism `J`. -/
-private theorem eq_zero_of_comp_eq {P Q R S T : AddCommGrpCat.{u + 1}} (a : P ⟶ Q) (b : Q ⟶ R)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.eq_zero_of_comp_eq {P Q R S T : AddCommGrpCat.{u + 1}} (a : P ⟶ Q) (b : Q ⟶ R)
     (J : R ≅ S) (d : P ⟶ T) (e : T ⟶ S) (h : d ≫ e = a ≫ b ≫ J.hom) (x : P) (hx : d x = 0) :
     (a ≫ b) x = 0 := by
   have h₁ := ConcreteCategory.congr_hom h x
@@ -312,7 +312,7 @@ variable {B : Type u} [CommRing B]
 
 /-- The transition map of stalks is the identification of the stalk of the inverse image followed
 by the stalk of the base change map. -/
-theorem Refinement.stalkTransition_eq {M' M : ProperModel B} (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_eq {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ M'.Y) :
     φ.stalkTransition F q s =
@@ -321,7 +321,7 @@ theorem Refinement.stalkTransition_eq {M' M : ProperModel B} (φ : Refinement M'
         (smallEtaleStalkAb s).map
           (etaleAbelianInverseImageRightDerivedDirectImageBaseChange M.j φ.π (𝟙 _) M'.j
             (by rw [Category.id_comp, φ.fac]) F q) := by
-  rw [Refinement.stalkTransition, etaleAbelianInverseImageStalkMap, Iso.app_inv,
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition, etaleAbelianInverseImageStalkMap, Iso.app_inv,
     Functor.map_comp, Category.assoc]
 
 /-- **The cocycle of the transition maps of stalks** (the stalk form of the
@@ -332,8 +332,8 @@ identified), followed by the identification `𝟙⁻¹ F ≅ 𝟙⁻¹ 𝟙⁻¹
 stalk at `s` of the sheaf-level pasting law
 `Stacks.EtaleCohomology.etaleAbelianInverseImageRightDerivedDirectImageBaseChange_comp`, through
 `Stacks.EtaleCohomology.etaleAbelianInverseImageStalkMap_comp`. -/
-theorem Refinement.stalkTransition_comp {M'' M' M : ProperModel B} (ψ : Refinement M'' M')
-    (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_comp {M'' M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (ψ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M'' M')
+    (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ M''.Y) :
     φ.stalkTransition F q (s ≫ ψ.π) ≫
@@ -354,10 +354,10 @@ theorem Refinement.stalkTransition_comp {M'' M' M : ProperModel B} (ψ : Refinem
         ((etaleAbelianInverseImageCompIso'.{u, 0} (𝟙 _) (𝟙 _) (𝟙 _)
           (Category.comp_id _).symm).hom.app F) = 𝟙 _ := by
     rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
-  exact stalkTransition_comp_chase (smallEtaleStalkAb s) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    (stalkTransition_eq φ F q (s ≫ ψ.π))
-    (stalkTransition_eq ψ ((etaleAbelianInverseImage.{u, 0} (𝟙 _)).obj F) q s)
-    (stalkTransition_eq (ψ.comp φ) F q s)
+  exact Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.stalkTransition_comp_chase (smallEtaleStalkAb s) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_eq φ F q (s ≫ ψ.π))
+    (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_eq ψ ((etaleAbelianInverseImage.{u, 0} (𝟙 _)).obj F) q s)
+    (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_eq (ψ.comp φ) F q s)
     (etaleAbelianInverseImageStalkMap_naturality ψ.π s _)
     (etaleAbelianInverseImageStalkMap_comp ψ.π φ.π (ψ.comp φ).π rfl s
       (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F))
@@ -369,16 +369,16 @@ end ProperModel
 form): a germ dying along `Y' ⟶ Y` at `s ≫ ψ` dies along every composite `Y'' ⟶ Y' ⟶ Y` at `s`, by
 the cocycle `AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_comp`
 of the transition maps, the identification of the coefficients being an isomorphism. -/
-theorem deadAtStableUnderRefinement : DeadAtStableUnderRefinement.{u} := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.deadAtStableUnderRefinement : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.DeadAtStableUnderRefinement.{u} := by
   intro B _ _ M'' M' M ψ φ F q U g Ω _ _ s s' hs t ht ht' ℓ hd
   subst hs ht
-  unfold ProperModel.Refinement.DeadAt at hd ⊢
+  unfold Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.DeadAt at hd ⊢
   rw [eqToHom_refl, Category.id_comp] at hd
-  exact eq_zero_of_comp_eq _ _ ((smallEtaleStalkAb s).mapIso
+  exact Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.eq_zero_of_comp_eq _ _ ((smallEtaleStalkAb s).mapIso
     (((etaleAbelianDirectImage.{u, 0} M''.j).rightDerived q).mapIso
       ((etaleAbelianInverseImageCompIso'.{u, 0} (𝟙 _) (𝟙 _) (𝟙 _)
         (Category.comp_id _).symm).app F))) _ _
-    (ProperModel.Refinement.stalkTransition_comp ψ φ F q s) _ hd
+    (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_comp ψ φ F q s) _ hd
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 

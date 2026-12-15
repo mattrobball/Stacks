@@ -59,7 +59,7 @@ theorem isQuasicoherentOnSite_of_isFinitePresentation
     [∀ W : C, HasWeakSheafify (J.over W) AddCommGrpCat.{r}]
     [∀ W : C, (J.over W).WEqualsLocallyBijective AddCommGrpCat.{r}]
     (M : _root_.SheafOfModules.{r} R) [M.IsFinitePresentation] :
-    M.IsQuasicoherentOnSite :=
+    (IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_quasicoherentData
     (_root_.SheafOfModules.IsFinitePresentation.exists_quasicoherentData M).choose
 

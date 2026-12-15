@@ -63,15 +63,17 @@ categories.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] (I : X.IdealSheafData)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (I : X.IdealSheafData)
 
 /-- **The restriction of `𝓘^n` is `(𝓘|_Y)^n`.** For an open immersion `f : Y ⟶ X`, the
 restriction of the subsheaf `𝓘^n 𝒪_X ⊆ 𝒪_X` is the subsheaf `(𝓘|_Y)^n 𝒪_Y ⊆ 𝒪_Y`: restriction
@@ -79,32 +81,32 @@ carries `𝓘^n 𝒪_X` onto `(𝓘|_Y)^n (𝒪_X|_Y)`, as `𝒪_X` is quasi-coh
 (`Stacks.Algebraization.isIso_idealPowerMultipleRestrictMap`), and `𝒪_X|_Y ≅ 𝒪_Y` carries
 `(𝓘|_Y)^n (𝒪_X|_Y)` to `(𝓘|_Y)^n 𝒪_Y`. -/
 public def restrictIdealPowerSheafIso (n : ℕ) :
-    (Scheme.Modules.restrictFunctor f).obj (idealPowerSheaf I n) ≅
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj (idealPowerSheaf I n) ≅
       idealPowerSheaf (I.comap f) n :=
   haveI : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
   @asIso _ _ _ _ (Stacks.Algebraization.idealPowerMultipleRestrictMap f I n
       (SheafOfModules.unit X.ringCatSheaf))
     (Stacks.Algebraization.isIso_idealPowerMultipleRestrictMap f I n _) ≪≫
-    (DeligneTriangle.idealPowerFunctor (I.comap f) n).mapIso (Scheme.Modules.restrictUnitIso f)
+    (DeligneTriangle.idealPowerFunctor (I.comap f) n).mapIso (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f)
 
 /-- `AlgebraicGeometry.restrictIdealPowerSheafIso` composed with the inclusion into `𝒪_Y` is the
 restriction of the inclusion into `𝒪_X`, followed by `𝒪_X|_Y ≅ 𝒪_Y`. -/
 public lemma restrictIdealPowerSheafIso_hom_ι (n : ℕ) :
     (restrictIdealPowerSheafIso f I n).hom ≫
         (idealPowerMultiple (I.comap f) n (SheafOfModules.unit Y.ringCatSheaf)).ι =
-      (Scheme.Modules.restrictFunctor f).map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map
           (idealPowerMultiple I n (SheafOfModules.unit X.ringCatSheaf)).ι ≫
-        (Scheme.Modules.restrictUnitIso f).hom := by
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).hom := by
   have : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
   exact (Category.assoc _ _ _).trans
     ((congrArg (Stacks.Algebraization.idealPowerMultipleRestrictMap f I n
       (SheafOfModules.unit X.ringCatSheaf) ≫ ·)
       (DeligneTriangle.idealPowerTermMap_comp_ι (I.comap f) n
-        (Scheme.Modules.restrictUnitIso f).hom)).trans
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).hom)).trans
       ((Category.assoc _ _ _).symm.trans
-        (congrArg (· ≫ (Scheme.Modules.restrictUnitIso f).hom)
+        (congrArg (· ≫ (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).hom)
           (idealPowerMultipleRestrictMap_comp_ι f I n _))))
 
 /-- **The restriction of a tensor product is the tensor product of the restrictions**,
@@ -113,11 +115,11 @@ public lemma restrictIdealPowerSheafIso_hom_ι (n : ℕ) :
 `Stacks.SheafOfModules.Tensor.sheafTensor` of the tensor product at which total tensor complexes
 are formed; the two spellings are equal by `rfl`. -/
 public abbrev restrictSheafTensorIso (A B : X.Modules) :
-    (Scheme.Modules.restrictFunctor f).obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj A).obj B) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-        ((Scheme.Modules.restrictFunctor f).obj A)).obj
-          ((Scheme.Modules.restrictFunctor f).obj B) :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)).obj
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B) :=
   Stacks.AlgebraicGeometry.RestrictionSections.restrictTensorIso f A B
 
 /-- The inverse of `AlgebraicGeometry.restrictSheafTensorIso` on local sections: it carries the
@@ -125,8 +127,8 @@ image of a pure tensor `a ⊗ b` of sections over `W` to the image of `a ⊗ b` 
 public lemma restrictSheafTensorIso_inv_toTensorSheafSection (A B : X.Modules) (W : Y.Opens)
     (a : A.val.obj (op (f ''ᵁ W))) (b : B.val.obj (op (f ''ᵁ W))) :
     ((restrictSheafTensorIso f A B).inv.val.app (op W)).hom
-        (toTensorSheafSection Y.toRingedSpace ((Scheme.Modules.restrictFunctor f).obj A)
-          ((Scheme.Modules.restrictFunctor f).obj B) (op W) (a ⊗ₜ b)) =
+        (toTensorSheafSection Y.toRingedSpace ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B) (op W) (a ⊗ₜ b)) =
       toTensorSheafSection X.toRingedSpace A B (op (f ''ᵁ W)) (a ⊗ₜ b) :=
   (congrArg ((restrictSheafTensorIso f A B).inv.val.app (op W)).hom
       (Stacks.AlgebraicGeometry.RestrictionSections.restrictTensorIso_hom_unit_tmul
@@ -139,15 +141,15 @@ public lemma restrictSheafTensorIso_inv_toTensorSheafSection (A B : X.Modules) (
 public lemma restrictSheafTensorIso_inv_naturality {A A' B B' : X.Modules} (u : A ⟶ A')
     (v : B ⟶ B') :
     (restrictSheafTensorIso f A B).inv ≫
-        (Scheme.Modules.restrictFunctor f).map ((Functor.uncurry.obj
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)).map
           (X := (A, B)) (Y := (A', B')) (u, v)) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)).map
-          (X := ((Scheme.Modules.restrictFunctor f).obj A,
-            (Scheme.Modules.restrictFunctor f).obj B))
-          (Y := ((Scheme.Modules.restrictFunctor f).obj A',
-            (Scheme.Modules.restrictFunctor f).obj B'))
-          ((Scheme.Modules.restrictFunctor f).map u, (Scheme.Modules.restrictFunctor f).map v) ≫
+          (X := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A,
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B))
+          (Y := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A',
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B'))
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u, (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map v) ≫
         (restrictSheafTensorIso f A' B').inv := by
   refine tensorSheaf_hom_ext fun U m b => ?_
   obtain ⟨W⟩ := U
@@ -159,12 +161,12 @@ public lemma restrictSheafTensorIso_inv_naturality {A A' B B' : X.Modules} (u : 
     ((restrictSheafTensorIso f A' B').inv.val.app (op W)).hom
       ((((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)).map
-          (X := ((Scheme.Modules.restrictFunctor f).obj A,
-            (Scheme.Modules.restrictFunctor f).obj B))
-          (Y := ((Scheme.Modules.restrictFunctor f).obj A',
-            (Scheme.Modules.restrictFunctor f).obj B'))
-          ((Scheme.Modules.restrictFunctor f).map u,
-            (Scheme.Modules.restrictFunctor f).map v)).val.app (op W)).hom
+          (X := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A,
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B))
+          (Y := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A',
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B'))
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u,
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map v)).val.app (op W)).hom
         (toTensorSheafSection Y.toRingedSpace _ _ (op W) (m ⊗ₜ b)))
   refine (congrArg (((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)).map
@@ -173,12 +175,12 @@ public lemma restrictSheafTensorIso_inv_naturality {A A' B B' : X.Modules} (u : 
   refine (tensorSheafMap_app_toTensorSheafSection X.toRingedSpace A B A' B' u v _ m b).trans ?_
   refine Eq.trans ?_ (congrArg ((restrictSheafTensorIso f A' B').inv.val.app (op W)).hom
     (tensorSheafMap_app_toTensorSheafSection Y.toRingedSpace _ _ _ _
-      ((Scheme.Modules.restrictFunctor f).map u) ((Scheme.Modules.restrictFunctor f).map v)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map v)
       W m b)).symm
   exact (restrictSheafTensorIso_inv_toTensorSheafSection f A' B' W _ _).symm
 
 /-- The uncurried tensor product functor on `(u, 𝟙 B)` is the whiskering of `u` by `B`. -/
-private lemma uncurry_sheafTensor_map_left {Z : Scheme.{u}} {A A' : Z.Modules} (u : A ⟶ A')
+private lemma uncurry_sheafTensor_map_left {Z : AlgebraicGeometry.Scheme.{u}} {A A' : Z.Modules} (u : A ⟶ A')
     (B : Z.Modules) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf)).map
       (X := (A, B)) (Y := (A', B)) (u, 𝟙 B) =
@@ -188,7 +190,7 @@ private lemma uncurry_sheafTensor_map_left {Z : Scheme.{u}} {A A' : Z.Modules} (
     (Category.comp_id _)
 
 /-- The uncurried tensor product functor on `(𝟙 A, v)` is the tensoring of `v` with `A`. -/
-private lemma uncurry_sheafTensor_map_right {Z : Scheme.{u}} (A : Z.Modules) {B B' : Z.Modules}
+private lemma uncurry_sheafTensor_map_right {Z : AlgebraicGeometry.Scheme.{u}} (A : Z.Modules) {B B' : Z.Modules}
     (v : B ⟶ B') :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf)).map
       (X := (A, B)) (Y := (A, B')) (𝟙 A, v) =
@@ -204,39 +206,39 @@ private lemma uncurry_sheafTensor_map_right {Z : Scheme.{u}} (A : Z.Modules) {B 
 It is checked on local sections, where both sides are `a • m`. -/
 public lemma restrictSheafTensorIso_inv_idealPowerTensorMulAmbient (n : ℕ) (M : X.Modules) :
     (restrictSheafTensorIso f M (idealPowerSheaf I n)).inv ≫
-        (Scheme.Modules.restrictFunctor f).map (idealPowerTensorMulAmbient I n M) =
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map (idealPowerTensorMulAmbient I n M) =
       ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-          ((Scheme.Modules.restrictFunctor f).obj M)).map (restrictIdealPowerSheafIso f I n).hom ≫
-        idealPowerTensorMulAmbient (I.comap f) n ((Scheme.Modules.restrictFunctor f).obj M) := by
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)).map (restrictIdealPowerSheafIso f I n).hom ≫
+        idealPowerTensorMulAmbient (I.comap f) n ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M) := by
   refine tensorSheaf_hom_ext fun U m a => ?_
   obtain ⟨W⟩ := U
   change ((idealPowerTensorMulAmbient I n M).val.app (op (f ''ᵁ W))).hom
       (((restrictSheafTensorIso f M (idealPowerSheaf I n)).inv.val.app (op W)).hom
         (toTensorSheafSection Y.toRingedSpace _ _ (op W) (m ⊗ₜ a))) =
-    ((idealPowerTensorMulAmbient (I.comap f) n ((Scheme.Modules.restrictFunctor f).obj M)).val.app
+    ((idealPowerTensorMulAmbient (I.comap f) n ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)).val.app
         (op W)).hom
       (((((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-          ((Scheme.Modules.restrictFunctor f).obj M)).map
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)).map
             (restrictIdealPowerSheafIso f I n).hom).val.app
           (op W)).hom (toTensorSheafSection Y.toRingedSpace _ _ (op W) (m ⊗ₜ a)))
   have hY := tensorSheafMap_app_toTensorSheafSection Y.toRingedSpace
-    ((Scheme.Modules.restrictFunctor f).obj M)
-    ((Scheme.Modules.restrictFunctor f).obj (idealPowerSheaf I n))
-    ((Scheme.Modules.restrictFunctor f).obj M) (idealPowerSheaf (I.comap f) n) (𝟙 _)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj (idealPowerSheaf I n))
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M) (idealPowerSheaf (I.comap f) n) (𝟙 _)
     (restrictIdealPowerSheafIso f I n).hom W m a
-  have e1 := uncurry_sheafTensor_map_right ((Scheme.Modules.restrictFunctor f).obj M)
+  have e1 := uncurry_sheafTensor_map_right ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)
     (restrictIdealPowerSheafIso f I n).hom
   have hY' := (congrArg (fun φ => (φ.val.app (op W)).hom
-    (toTensorSheafSection Y.toRingedSpace ((Scheme.Modules.restrictFunctor f).obj M)
-      ((Scheme.Modules.restrictFunctor f).obj (idealPowerSheaf I n)) (op W)
+    (toTensorSheafSection Y.toRingedSpace ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj (idealPowerSheaf I n)) (op W)
       (m ⊗ₜ[Y.presheaf.obj (op W)] a))) e1).symm.trans hY
   refine (congrArg ((idealPowerTensorMulAmbient I n M).val.app (op (f ''ᵁ W))).hom
     (restrictSheafTensorIso_inv_toTensorSheafSection f M (idealPowerSheaf I n) W m a)).trans ?_
   refine (idealPowerTensorMulAmbient_app_toTensorSheafSection I n M (f ''ᵁ W) m a).trans ?_
   refine Eq.trans ?_ (congrArg ((idealPowerTensorMulAmbient (I.comap f) n
-      ((Scheme.Modules.restrictFunctor f).obj M)).val.app (op W)).hom hY').symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)).val.app (op W)).hom hY').symm
   refine Eq.trans ?_ (idealPowerTensorMulAmbient_app_toTensorSheafSection (I.comap f) n
-    ((Scheme.Modules.restrictFunctor f).obj M) W m _).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M) W m _).symm
   let x : X.ringCatSheaf.obj.obj (op (f ''ᵁ W)) :=
     ((idealPowerMultiple I n (SheafOfModules.unit X.ringCatSheaf)).ι.val.app (op (f ''ᵁ W))).hom a
   let m' : M.val.obj (op (f ''ᵁ W)) := m
@@ -248,76 +250,76 @@ public lemma restrictSheafTensorIso_inv_idealPowerTensorMulAmbient (n : ℕ) (M 
 /-- `AlgebraicGeometry.restrictSheafTensorIso` is natural in both variables. -/
 public lemma restrictSheafTensorIso_hom_naturality {A A' B B' : X.Modules} (u : A ⟶ A')
     (v : B ⟶ B') :
-    (Scheme.Modules.restrictFunctor f).map ((Functor.uncurry.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)).map
           (X := (A, B)) (Y := (A', B')) (u, v)) ≫
         (restrictSheafTensorIso f A' B').hom =
       (restrictSheafTensorIso f A B).hom ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)).map
-          (X := ((Scheme.Modules.restrictFunctor f).obj A,
-            (Scheme.Modules.restrictFunctor f).obj B))
-          (Y := ((Scheme.Modules.restrictFunctor f).obj A',
-            (Scheme.Modules.restrictFunctor f).obj B'))
-          ((Scheme.Modules.restrictFunctor f).map u, (Scheme.Modules.restrictFunctor f).map v) :=
+          (X := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A,
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B))
+          (Y := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A',
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B'))
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u, (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map v) :=
   (Iso.inv_comp_eq _).mp ((Category.assoc _ _ _).symm.trans
     ((Iso.eq_comp_inv _).mp (restrictSheafTensorIso_inv_naturality f u v)))
 
 /-- `AlgebraicGeometry.restrictSheafTensorIso` is natural in the first variable. -/
 public lemma restrictSheafTensorIso_hom_naturality_left {A A' : X.Modules} (u : A ⟶ A')
     (B : X.Modules) :
-    (Scheme.Modules.restrictFunctor f).map
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map u).app B) ≫
         (restrictSheafTensorIso f A' B).hom =
       (restrictSheafTensorIso f A B).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).map
-          ((Scheme.Modules.restrictFunctor f).map u)).app
-            ((Scheme.Modules.restrictFunctor f).obj B) := by
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u)).app
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B) := by
   have eX := uncurry_sheafTensor_map_left (Z := X) u B
-  have eY := uncurry_sheafTensor_map_left (Z := Y) ((Scheme.Modules.restrictFunctor f).map u)
-    ((Scheme.Modules.restrictFunctor f).obj B)
-  exact (congrArg (fun g => (Scheme.Modules.restrictFunctor f).map g ≫
+  have eY := uncurry_sheafTensor_map_left (Z := Y) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B)
+  exact (congrArg (fun g => (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map g ≫
     (restrictSheafTensorIso f A' B).hom) eX).symm.trans
     ((restrictSheafTensorIso_hom_naturality f u (𝟙 B)).trans
       ((congrArg (fun g => (restrictSheafTensorIso f A B).hom ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)).map
-          (X := ((Scheme.Modules.restrictFunctor f).obj A,
-            (Scheme.Modules.restrictFunctor f).obj B))
-          (Y := ((Scheme.Modules.restrictFunctor f).obj A',
-            (Scheme.Modules.restrictFunctor f).obj B))
-          ((Scheme.Modules.restrictFunctor f).map u, g))
-        ((Scheme.Modules.restrictFunctor f).map_id B)).trans
+          (X := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A,
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B))
+          (Y := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A',
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B))
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u, g))
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map_id B)).trans
           (congrArg ((restrictSheafTensorIso f A B).hom ≫ ·) eY)))
 
 /-- `AlgebraicGeometry.restrictSheafTensorIso` is natural in the second variable. -/
 public lemma restrictSheafTensorIso_hom_naturality_right (A : X.Modules) {B B' : X.Modules}
     (v : B ⟶ B') :
-    (Scheme.Modules.restrictFunctor f).map
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj A).map v) ≫
         (restrictSheafTensorIso f A B').hom =
       (restrictSheafTensorIso f A B).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-          ((Scheme.Modules.restrictFunctor f).obj A)).map
-            ((Scheme.Modules.restrictFunctor f).map v) := by
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)).map
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map v) := by
   have eX := uncurry_sheafTensor_map_right (Z := X) A v
-  have eY := uncurry_sheafTensor_map_right (Z := Y) ((Scheme.Modules.restrictFunctor f).obj A)
-    ((Scheme.Modules.restrictFunctor f).map v)
-  exact (congrArg (fun g => (Scheme.Modules.restrictFunctor f).map g ≫
+  have eY := uncurry_sheafTensor_map_right (Z := Y) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map v)
+  exact (congrArg (fun g => (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map g ≫
     (restrictSheafTensorIso f A B').hom) eX).symm.trans
     ((restrictSheafTensorIso_hom_naturality f (𝟙 A) v).trans
       ((congrArg (fun g => (restrictSheafTensorIso f A B).hom ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)).map
-          (X := ((Scheme.Modules.restrictFunctor f).obj A,
-            (Scheme.Modules.restrictFunctor f).obj B))
-          (Y := ((Scheme.Modules.restrictFunctor f).obj A,
-            (Scheme.Modules.restrictFunctor f).obj B'))
-          (g, (Scheme.Modules.restrictFunctor f).map v))
-        ((Scheme.Modules.restrictFunctor f).map_id A)).trans
+          (X := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A,
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B))
+          (Y := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A,
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj B'))
+          (g, (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map v))
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map_id A)).trans
           (congrArg ((restrictSheafTensorIso f A B).hom ≫ ·) eY)))
 
 /-- `AlgebraicGeometry.restrictIdealPowerSheafIso` is compatible with the inclusions
 `𝓘^{n+1} ⊆ 𝓘^n` and `(𝓘|_Y)^{n+1} ⊆ (𝓘|_Y)^n`. -/
 public lemma restrictIdealPowerSheafIso_transition (n : ℕ) :
-    (Scheme.Modules.restrictFunctor f).map (idealPowerSheafTransition I n) ≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map (idealPowerSheafTransition I n) ≫
         (restrictIdealPowerSheafIso f I n).hom =
       (restrictIdealPowerSheafIso f I (n + 1)).hom ≫
         idealPowerSheafTransition (I.comap f) n := by
@@ -326,8 +328,8 @@ public lemma restrictIdealPowerSheafIso_transition (n : ℕ) :
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) (restrictIdealPowerSheafIso_hom_ι f I n)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ (Scheme.Modules.restrictUnitIso f).hom)
-    ((Functor.map_comp _ _ _).symm.trans (congrArg (Scheme.Modules.restrictFunctor f).map
+  refine (congrArg (· ≫ (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).hom)
+    ((Functor.map_comp _ _ _).symm.trans (congrArg (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map
       (idealPowerMultipleMap_comp_ι I (SheafOfModules.unit X.ringCatSheaf)
         (Nat.le_succ n))))).trans ?_
   refine (restrictIdealPowerSheafIso_hom_ι f I (n + 1)).symm.trans ?_
@@ -338,62 +340,62 @@ public lemma restrictIdealPowerSheafIso_transition (n : ℕ) :
 /-- `AlgebraicGeometry.restrictSheafTensorIso_inv_idealPowerTensorMulAmbient`, solved for the
 restriction of the multiplication map. -/
 public lemma restrict_idealPowerTensorMulAmbient (n : ℕ) (M : X.Modules) :
-    (Scheme.Modules.restrictFunctor f).map (idealPowerTensorMulAmbient I n M) =
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map (idealPowerTensorMulAmbient I n M) =
       (restrictSheafTensorIso f M (idealPowerSheaf I n)).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-          ((Scheme.Modules.restrictFunctor f).obj M)).map (restrictIdealPowerSheafIso f I n).hom ≫
-        idealPowerTensorMulAmbient (I.comap f) n ((Scheme.Modules.restrictFunctor f).obj M) :=
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)).map (restrictIdealPowerSheafIso f I n).hom ≫
+        idealPowerTensorMulAmbient (I.comap f) n ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M) :=
   (Iso.inv_comp_eq _).mp (restrictSheafTensorIso_inv_idealPowerTensorMulAmbient f I n M)
 
 /-- Restriction of complexes of `𝒪_X`-modules along `f`, termwise, at the spelling
 `Stacks.Duality.TensorComplex` of complexes at which the tensor product is stated. -/
 public abbrev restrictTensorComplexFunctor :
     Stacks.Duality.TensorComplex X ⥤ Stacks.Duality.TensorComplex Y :=
-  (Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- The identification `(A ⊗ M)|_Y ≅ A|_Y ⊗ N` obtained from `(A ⊗ M)|_Y ≅ A|_Y ⊗ M|_Y` and an
 isomorphism `e : M|_Y ≅ N`. -/
 public abbrev restrictSheafTensorWhiskerIso (A M : X.Modules) {N : Y.Modules}
-    (e : (Scheme.Modules.restrictFunctor f).obj M ≅ N) :
-    (Scheme.Modules.restrictFunctor f).obj
+    (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M ≅ N) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj A).obj M) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-        ((Scheme.Modules.restrictFunctor f).obj A)).obj N :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)).obj N :=
   restrictSheafTensorIso f A M ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-      ((Scheme.Modules.restrictFunctor f).obj A)).mapIso e
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)).mapIso e
 
 /-- `AlgebraicGeometry.restrictSheafTensorWhiskerIso` is natural in the first variable. -/
 public lemma restrictSheafTensorWhiskerIso_naturality_left {A A' : X.Modules} (u : A ⟶ A')
-    (M : X.Modules) {N : Y.Modules} (e : (Scheme.Modules.restrictFunctor f).obj M ≅ N) :
-    (Scheme.Modules.restrictFunctor f).map
+    (M : X.Modules) {N : Y.Modules} (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M ≅ N) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map u).app M) ≫
         (restrictSheafTensorWhiskerIso f A' M e).hom =
       (restrictSheafTensorWhiskerIso f A M e).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).map
-          ((Scheme.Modules.restrictFunctor f).map u)).app N :=
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u)).app N :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _) (restrictSheafTensorIso_hom_naturality_left f u M)).trans
       ((Category.assoc _ _ _).trans
         ((congrArg ((restrictSheafTensorIso f A M).hom ≫ ·)
           (((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).map
-            ((Scheme.Modules.restrictFunctor f).map u)).naturality e.hom).symm).trans
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map u)).naturality e.hom).symm).trans
           (Category.assoc _ _ _).symm)))
 
 /-- `AlgebraicGeometry.restrictSheafTensorWhiskerIso` is natural in the second variable, for
 morphisms compatible with the given isomorphisms. -/
 public lemma restrictSheafTensorWhiskerIso_naturality_right (A : X.Modules) {M M' : X.Modules}
-    (g : M ⟶ M') {N N' : Y.Modules} (e : (Scheme.Modules.restrictFunctor f).obj M ≅ N)
-    (e' : (Scheme.Modules.restrictFunctor f).obj M' ≅ N') (h : N ⟶ N')
-    (hgh : (Scheme.Modules.restrictFunctor f).map g ≫ e'.hom = e.hom ≫ h) :
-    (Scheme.Modules.restrictFunctor f).map
+    (g : M ⟶ M') {N N' : Y.Modules} (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M ≅ N)
+    (e' : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M' ≅ N') (h : N ⟶ N')
+    (hgh : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map g ≫ e'.hom = e.hom ≫ h) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj A).map g) ≫
         (restrictSheafTensorWhiskerIso f A M' e').hom =
       (restrictSheafTensorWhiskerIso f A M e).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-          ((Scheme.Modules.restrictFunctor f).obj A)).map h := by
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)).map h := by
   let T := (Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-    ((Scheme.Modules.restrictFunctor f).obj A)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj A)
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ T.map e'.hom) (restrictSheafTensorIso_hom_naturality_right f A g)).trans
       ((Category.assoc _ _ _).trans ((congrArg ((restrictSheafTensorIso f A M).hom ≫ ·)
@@ -404,7 +406,7 @@ public lemma restrictSheafTensorWhiskerIso_naturality_right (A : X.Modules) {M M
 `e : M|_Y ≅ N`, the restriction of the complex `p ↦ 𝓟^p ⊗ M` is the complex
 `p ↦ 𝓟^p|_Y ⊗ N`, termwise by `AlgebraicGeometry.restrictSheafTensorWhiskerIso`. -/
 public def restrictRowComplexIso (P : Stacks.Duality.TensorComplex X) (M : X.Modules)
-    {N : Y.Modules} (e : (Scheme.Modules.restrictFunctor f).obj M ≅ N) :
+    {N : Y.Modules} (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M ≅ N) :
     (restrictTensorComplexFunctor f).obj
         (CochainComplex.KFlatBifunctor.rowComplex
           (Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf) P M) ≅
@@ -416,14 +418,14 @@ public def restrictRowComplexIso (P : Stacks.Duality.TensorComplex X) (M : X.Mod
 
 /-- The components of `AlgebraicGeometry.restrictRowComplexIso`. -/
 public lemma restrictRowComplexIso_hom_f (P : Stacks.Duality.TensorComplex X) (M : X.Modules)
-    {N : Y.Modules} (e : (Scheme.Modules.restrictFunctor f).obj M ≅ N) (p : ℤ) :
+    {N : Y.Modules} (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M ≅ N) (p : ℤ) :
     (restrictRowComplexIso f P M e).hom.f p = (restrictSheafTensorWhiskerIso f (P.X p) M e).hom :=
   rfl
 
 /-- `AlgebraicGeometry.restrictRowComplexIso` is natural in the complex. -/
 public lemma restrictRowComplexIso_naturality_left {P Q : Stacks.Duality.TensorComplex X}
     (π : P ⟶ Q) (M : X.Modules) {N : Y.Modules}
-    (e : (Scheme.Modules.restrictFunctor f).obj M ≅ N) :
+    (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M ≅ N) :
     (restrictTensorComplexFunctor f).map (CochainComplex.KFlatBifunctor.rowComplexMap
         (Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf) π M) ≫
         (restrictRowComplexIso f Q M e).hom =
@@ -437,9 +439,9 @@ public lemma restrictRowComplexIso_naturality_left {P Q : Stacks.Duality.TensorC
 with the given isomorphisms. -/
 public lemma restrictRowComplexIso_naturality_right (P : Stacks.Duality.TensorComplex X)
     {M M' : X.Modules} (g : M ⟶ M') {N N' : Y.Modules}
-    (e : (Scheme.Modules.restrictFunctor f).obj M ≅ N)
-    (e' : (Scheme.Modules.restrictFunctor f).obj M' ≅ N') (h : N ⟶ N')
-    (hgh : (Scheme.Modules.restrictFunctor f).map g ≫ e'.hom = e.hom ≫ h) :
+    (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M ≅ N)
+    (e' : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M' ≅ N') (h : N ⟶ N')
+    (hgh : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map g ≫ e'.hom = e.hom ≫ h) :
     (restrictTensorComplexFunctor f).map (CochainComplex.KFlatBifunctor.rowComplexMapRight
         (Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf) P g) ≫
         (restrictRowComplexIso f P M' e').hom =
@@ -453,7 +455,7 @@ public lemma restrictRowComplexIso_naturality_right (P : Stacks.Duality.TensorCo
 
 section Generic
 
-variable {Z : Scheme.{u}} (J : Z.IdealSheafData)
+variable {Z : AlgebraicGeometry.Scheme.{u}} (J : Z.IdealSheafData)
 
 /-- The transition `Tot(𝓟^• ⊗ 𝓘^{n+1}[0]) ⟶ Tot(𝓟^• ⊗ 𝓘^n[0])` of
 `AlgebraicGeometry.idealPowerResolutionSystem`, typed with the total tensor complexes as source and
@@ -632,7 +634,7 @@ public lemma restrictIdealPowerTensorComplexSystemIso_hom_app (F : CochainComple
       (restrictIdealPowerComplexIso f I (idealPowerComplexSystem I F) hF n).hom :=
   NatTrans.ofOpSequence_app
     (F := Functor.ofOpSequence (idealPowerComplexSystem I F).transition ⋙
-      (Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ))
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ))
     (G := Functor.ofOpSequence
       (idealPowerComplexSystem (I.comap f) (restrictComplex f F)).transition)
     (fun n => (restrictIdealPowerComplexIso f I (idealPowerComplexSystem I F) hF n).hom)
@@ -651,8 +653,8 @@ public lemma restrict_idealPowerRowMap (F : CochainComplex X.Modules ℤ)
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) (restrictIdealPowerTermIso_hom_comp_inclusion f I
     (idealPowerComplexSystem I F) hF n p)).trans ?_
-  refine ((Scheme.Modules.restrictFunctor f).map_comp _ _).symm.trans ?_
-  refine (congrArg (Scheme.Modules.restrictFunctor f).map
+  refine ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map_comp _ _).symm.trans ?_
+  refine (congrArg (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map
     (idealPowerRowMap_inclusion_f I n F p)).trans ?_
   refine (restrict_idealPowerTensorMulAmbient f I n (F.X p)).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
@@ -728,7 +730,8 @@ public lemma kFlatComplex_restrict {P : Stacks.Duality.TensorComplex X}
     (hP : Stacks.Duality.KFlatComplex P) :
     Stacks.Duality.KFlatComplex ((restrictTensorComplexFunctor f).obj P) :=
   CochainComplex.KFlatBifunctor.KFlat.of_iso _ (Stacks.Duality.kFlatComplex_pullbackComplex f hP)
-    ((NatIso.mapHomologicalComplex (Scheme.Modules.restrictFunctorIsoPullback f)
+    ((NatIso.mapHomologicalComplex (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f)
       (ComplexShape.up ℤ)).app P).symm
 
 end AlgebraicGeometry
+end Stacks

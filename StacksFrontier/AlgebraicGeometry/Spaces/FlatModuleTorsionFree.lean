@@ -69,15 +69,17 @@ Quasi-coherence of `F` enters only through Stacks 05VU.
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Torsion freeness over the target -/
 
@@ -89,7 +91,7 @@ noncomputable abbrev IsTorsionFreeOverOnChartDiagram {X Y : (BigFppfOver B S hS)
     (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
     (F : Modules.{u, u} B S hS X hX) (d : ChartDiagram B S hS X Y f) : Prop :=
   AlgebraicGeometry.IsTorsionFreeOver
-    (LocallyRingedSpace.forgetToSheafedSpace.map
+    (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
       ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom)
     (restrictToChart B S hS hX F d.U)
 
@@ -136,13 +138,13 @@ Stalk by stalk this is Stacks 0539; the passage from the squares with target cha
 squares is the chart independence of Stacks 05VU. -/
 theorem isFlatOver_of_isTorsionFreeOver_restrictToChart {W : BigFppfOver B S hS}
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace W)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hdom : ∀ w, IsDomain (((BigFppfOver.toScheme B S hS).obj W).presheaf.stalk w))
     (hbez : ∀ w, IsBezout (((BigFppfOver.toScheme B S hS).obj W).presheaf.stalk w))
     (htf : ∀ (U : SmallEtale B S hS X.obj) (α : (SmallEtale.toOver B S hS X.obj).obj U ⟶ W),
       U.obj.hom ≫ f.hom = yoneda.map α →
         AlgebraicGeometry.IsTorsionFreeOver
-          (LocallyRingedSpace.forgetToSheafedSpace.map
+          (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
             ((BigFppfOver.toScheme B S hS).map α).toLRSHom)
           (restrictToChart B S hS X.property F U)) :
     IsFlatOver B S hS X.property f.hom F := by
@@ -162,7 +164,7 @@ module on an algebraic space over `h_W` is flat over `h_W` (Stacks 05VV) exactly
 torsion free over `h_W`.  This is Stacks 0539 read on the étale scheme charts. -/
 theorem isFlatOver_iff_isTorsionFreeOver {W : BigFppfOver B S hS}
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace W)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hdom : ∀ w, IsDomain (((BigFppfOver.toScheme B S hS).obj W).presheaf.stalk w))
     (hbez : ∀ w, IsBezout (((BigFppfOver.toScheme B S hS).obj W).presheaf.stalk w)) :
     IsFlatOver B S hS X.property f.hom F ↔ IsTorsionFreeOver B S hS X.property f.hom F :=
@@ -173,22 +175,22 @@ theorem isFlatOver_iff_isTorsionFreeOver {W : BigFppfOver B S hS}
 
 /-- The local ring at a point `t` of a scheme isomorphic to `Spec R` is isomorphic to the
 localization of `R` at the prime `p` corresponding to `t`. -/
-noncomputable def stalkRingEquivOfIsoSpec {T : Scheme.{u}} {R : Type u} [CommRing R]
-    (e : T ≅ Spec (CommRingCat.of R)) (t : T) (p : PrimeSpectrum R) (hp : e.hom.base t = p) :
+noncomputable def stalkRingEquivOfIsoSpec {T : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R]
+    (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of R)) (t : T) (p : PrimeSpectrum R) (hp : e.hom.base t = p) :
     T.presheaf.stalk t ≃+* Localization.AtPrime p.asIdeal := by
   subst hp
   exact ((asIso (e.hom.stalkMap t)).symm ≪≫
-    Spec.stalkIso (CommRingCat.of R) (e.hom.base t)).commRingCatIsoToRingEquiv
+    AlgebraicGeometry.Spec.stalkIso (CommRingCat.of R) (e.hom.base t)).commRingCatIsoToRingEquiv
 
 /-- Every local ring of a scheme isomorphic to the spectrum of a domain is a domain. -/
-theorem isDomain_stalk_of_iso_spec {T : Scheme.{u}} {R : Type u} [CommRing R] [IsDomain R]
-    (e : T ≅ Spec (CommRingCat.of R)) (t : T) : IsDomain (T.presheaf.stalk t) :=
+theorem isDomain_stalk_of_iso_spec {T : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R] [IsDomain R]
+    (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of R)) (t : T) : IsDomain (T.presheaf.stalk t) :=
   MulEquiv.isDomain _ (stalkRingEquivOfIsoSpec e t _ rfl).toMulEquiv
 
 /-- Every local ring of a scheme isomorphic to the spectrum of a valuation ring is a valuation
 ring: it is a localization of `R` at a prime. -/
-theorem valuationRing_stalk_of_iso_spec {T : Scheme.{u}} {R : Type u} [CommRing R] [IsDomain R]
-    [ValuationRing R] (e : T ≅ Spec (CommRingCat.of R)) (t : T) :
+theorem valuationRing_stalk_of_iso_spec {T : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R] [IsDomain R]
+    [ValuationRing R] (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of R)) (t : T) :
     haveI := isDomain_stalk_of_iso_spec e t
     ValuationRing (T.presheaf.stalk t) := by
   have := isDomain_stalk_of_iso_spec e t
@@ -198,8 +200,8 @@ theorem valuationRing_stalk_of_iso_spec {T : Scheme.{u}} {R : Type u} [CommRing 
   exact ValuationRing.of_ringEquiv (stalkRingEquivOfIsoSpec e t p hp)
 
 /-- Every local ring of a scheme isomorphic to the spectrum of a valuation ring is Bézout. -/
-private theorem isBezout_stalk_of_iso_spec {T : Scheme.{u}} {R : Type u} [CommRing R] [IsDomain R]
-    [ValuationRing R] (e : T ≅ Spec (CommRingCat.of R)) (t : T) : IsBezout (T.presheaf.stalk t) :=
+private theorem isBezout_stalk_of_iso_spec {T : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R] [IsDomain R]
+    [ValuationRing R] (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of R)) (t : T) : IsBezout (T.presheaf.stalk t) :=
   have := isDomain_stalk_of_iso_spec e t
   have := valuationRing_stalk_of_iso_spec e t
   inferInstance
@@ -212,9 +214,9 @@ stalks of its restriction to the source chart have no torsion over the local rin
 target chart. -/
 theorem isFlatOver_iff_isTorsionFreeOver_of_valuationRing {R : Type u} [CommRing R] [IsDomain R]
     [ValuationRing R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace W)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsFlatOver B S hS X.property f.hom F ↔ IsTorsionFreeOver B S hS X.property f.hom F :=
   isFlatOver_iff_isTorsionFreeOver f F hF (isDomain_stalk_of_iso_spec e)
     (isBezout_stalk_of_iso_spec e)
@@ -229,13 +231,13 @@ This is the step of the proof of Stacks 0DM0 in which the finite type submodules
 seen to be flat over `R` because they are torsion free, by Stacks 0539. -/
 theorem isFlatOver_of_isTorsionFreeOver_restrictToChart_of_valuationRing {R : Type u}
     [CommRing R] [IsDomain R] [ValuationRing R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace W)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (htf : ∀ (U : SmallEtale B S hS X.obj) (α : (SmallEtale.toOver B S hS X.obj).obj U ⟶ W),
       U.obj.hom ≫ f.hom = yoneda.map α →
         AlgebraicGeometry.IsTorsionFreeOver
-          (LocallyRingedSpace.forgetToSheafedSpace.map
+          (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
             ((BigFppfOver.toScheme B S hS).map α).toLRSHom)
           (restrictToChart B S hS X.property F U)) :
     IsFlatOver B S hS X.property f.hom F :=
@@ -245,3 +247,4 @@ theorem isFlatOver_of_isTorsionFreeOver_restrictToChart_of_valuationRing {R : Ty
 end AlgebraicGeometry.Space
 
 end
+end Stacks

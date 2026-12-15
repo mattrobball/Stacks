@@ -38,19 +38,21 @@ an irreducible object being the constants.
 * [Stacks Project, Tag 0GIY](https://stacks.math.columbia.edu/tag/0GIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sheaves constant on an irreducible object -/
 
 section Constant
 
-variable {X : Scheme.{u}} (Λ : Type r) [Ring Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} (Λ : Type r) [Ring Λ]
 
 /-- If `f ≫ g = h` with `g` and `h` bijective, then `f` is bijective. -/
 private theorem bijective_of_comp_eq_of_bijective_right {R : Type*} [Ring R] {M N P : ModuleCat R}
@@ -143,16 +145,16 @@ theorem bijective_colimit_ι_of_forall_bijective {R : Type*} [Ring R] {J : Type*
 
 section Pointed
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
   (x : GeometricPoint X)
 
 /-- A finite étale cover with nonempty source of a connected scheme is surjective: its image is
 open and closed. -/
-theorem surjective_hom_of_finiteEtaleOver {Y : Scheme.{u}} [ConnectedSpace Y]
+theorem surjective_hom_of_finiteEtaleOver {Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y]
     (A : FiniteEtaleOver Y) [hA : Nonempty A.left] : Function.Surjective A.hom.base := by
   have : PreconnectedSpace ((Functor.fromPUnit Y).obj A.right) :=
     inferInstanceAs (PreconnectedSpace Y)
-  have : Nonempty ((𝟭 Scheme).obj A.left) := hA
+  have : Nonempty ((𝟭 AlgebraicGeometry.Scheme).obj A.left) := hA
   have ho : IsOpen (Set.range A.hom.base) := A.hom.isOpenMap.isOpen_range
   have hc : IsClosed (Set.range A.hom.base) := A.hom.isClosedMap.isClosed_range
   exact Set.range_eq_univ.1 (IsClopen.eq_univ ⟨hc, ho⟩ (Set.range_nonempty _))
@@ -232,7 +234,7 @@ end Pointed
 
 section Monodromy
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
   {x : GeometricPoint X} {Λ : Type r} [Ring Λ]
 
 include hX in
@@ -268,3 +270,4 @@ end Monodromy
 end AlgebraicGeometry
 
 end
+end Stacks

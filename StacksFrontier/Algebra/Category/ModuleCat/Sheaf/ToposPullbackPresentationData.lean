@@ -261,7 +261,7 @@ variable [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget Add
 
 /-- The sheaf of sets `F^n × (O^n)^m` of raw presentation data. -/
 noncomputable abbrev presTupleSheaf (M : SheafOfModules.{w} R) (n m : ℕ) : Sheaf J (Type w) :=
-  tupleSheaf (moduleUnderlying M) n ⨯ tupleSheaf (tupleSheaf (Sheaf.ringSheaf R) n) m
+  tupleSheaf (moduleUnderlying M) n ⨯ tupleSheaf (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) n) m
 
 /-- The projection of the raw data sheaf onto the `n` sections of `F`. -/
 noncomputable abbrev presGenProjection (M : SheafOfModules.{w} R) (n m : ℕ) :
@@ -269,7 +269,7 @@ noncomputable abbrev presGenProjection (M : SheafOfModules.{w} R) (n m : ℕ) :
 
 /-- The projection of the raw data sheaf onto the `m` relation tuples. -/
 noncomputable abbrev presRelProjection (M : SheafOfModules.{w} R) (n m : ℕ) :
-    presTupleSheaf M n m ⟶ tupleSheaf (tupleSheaf (Sheaf.ringSheaf R) n) m := prod.snd
+    presTupleSheaf M n m ⟶ tupleSheaf (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) n) m := prod.snd
 
 /-- The generating sections carried by a section of the raw data sheaf.  The ascribed type is the
 sections of `F`, which is what lets them be fed to `combinationValue` and `LocallySpans`. -/
@@ -296,7 +296,7 @@ lemma dataGenerators_dataMk (M : SheafOfModules.{w} R) {n m : ℕ} {U : Cᵒᵖ}
     (s : Fin n → M.val.obj U) (t : Fin m → Fin n → R.obj.obj U) :
     dataGenerators M (dataMk M s t) = s :=
   prodSectionEquiv_symm_fst (tupleSheaf (moduleUnderlying M) n)
-    (tupleSheaf (tupleSheaf (Sheaf.ringSheaf R) n) m) U (tupleMk s) (tupleMk fun j => tupleMk (t j))
+    (tupleSheaf (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) n) m) U (tupleMk s) (tupleMk fun j => tupleMk (t j))
 
 /-- The relation tuples of the section assembled by `dataMk` are the given ones. -/
 @[simp]
@@ -304,7 +304,7 @@ lemma dataRelations_dataMk (M : SheafOfModules.{w} R) {n m : ℕ} {U : Cᵒᵖ}
     (s : Fin n → M.val.obj U) (t : Fin m → Fin n → R.obj.obj U) :
     dataRelations M (dataMk M s t) = t :=
   prodSectionEquiv_symm_snd (tupleSheaf (moduleUnderlying M) n)
-    (tupleSheaf (tupleSheaf (Sheaf.ringSheaf R) n) m) U (tupleMk s) (tupleMk fun j => tupleMk (t j))
+    (tupleSheaf (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) n) m) U (tupleMk s) (tupleMk fun j => tupleMk (t j))
 
 /-- Restricting a section of the raw data sheaf restricts its generating sections. -/
 lemma dataGenerators_map (M : SheafOfModules.{w} R) {n m : ℕ} {U V : Cᵒᵖ} (g : U ⟶ V)

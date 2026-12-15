@@ -44,9 +44,11 @@ parameters are spelled out where `w` would otherwise be inferred only from `max 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe t u v w
 
@@ -166,3 +168,4 @@ theorem towerThirdVertexNatural : TowerThirdVertexNatural.{t, u, v, w} J k g h h
 end Injective
 
 end CategoryTheory.Sheaf
+end Stacks

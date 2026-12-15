@@ -37,7 +37,7 @@ generating family and its right adjoint commutes with direct sums.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.Duality
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian X] [IsNoetherian Y] [IsProper f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
   [AlgebraicGeometry.Perfect f]
 
 open Stacks.AlgebraicGeometry.PerfectProperDirectImage in
@@ -56,8 +56,8 @@ compact object of `D_QCoh(𝒪_X)` is perfect ([Stacks, Tag 09M1]), its derived 
 perfect ([Stacks, Tag 0B6G]), hence compact in `D_QCoh(𝒪_Y)` ([Stacks, Tag 09M1]). -/
 @[sga "6 III 4.8.1" "special case"]
 theorem isCompactObject_quasiCoherentDerivedPushforward_of_perfect_proper
-    (K : quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
-    IsCompactObject.{u} ((quasiCoherentDerivedPushforward f
+    (K : quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
+    CategoryTheory.IsCompactObject.{u} ((quasiCoherentDerivedPushforward f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj K) :=
   isCompactObject_of_isPerfect _
     (isPerfect_derivedPushforward_of_isPerfect_locallySmall
@@ -77,7 +77,7 @@ theorem preservesCoproducts_twistedInverseImage_of_perfect_proper (J : Type u) :
   have := DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory Y
   have : (twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).Additive :=
     (twistedInverseImageAdjunction f _).right_adjoint_additive
-  exact Pretriangulated.preservesCoproducts_of_isCompactlyGenerated_of_isCompactObject_map
+  exact CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactlyGenerated_of_isCompactObject_map
     (twistedInverseImageAdjunction f _)
     (QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory X)
     (isCompactObject_quasiCoherentDerivedPushforward_of_perfect_proper f) J

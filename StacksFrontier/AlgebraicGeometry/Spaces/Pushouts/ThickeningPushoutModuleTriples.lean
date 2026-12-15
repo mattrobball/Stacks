@@ -48,17 +48,19 @@ computations.
 * [Stacks Project, Tag 07VX](https://stacks.math.columbia.edu/tag/07VX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PushoutModules
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U U' V' : AlgebraicSpaces B S hS} (a : U ⟶ U') (u' : U' ⟶ V') (k : U ⟶ V')
 
 /-- The comparison of the direct image along `U ⟶ U' ⟶ V'` with the direct image along a morphism
@@ -75,13 +77,13 @@ end Transport
 
 section Square
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U V U' V' : AlgebraicSpaces B S hS} (t : U ⟶ V) (v : V ⟶ V') (a : U ⟶ U') (u' : U' ⟶ V')
 
 /-- Triples over a square: a module on `V`, a module on `U'` and an isomorphism of their
 pullbacks to `U`. -/
 abbrev SquareTriple :=
-  TripleGluing.Triple (modulePullback B S hS t) (modulePullback B S hS a)
+  CategoryTheory.TripleGluing.Triple (modulePullback B S hS t) (modulePullback B S hS a)
 
 variable (h : a ≫ u' = t ≫ v)
 
@@ -96,17 +98,17 @@ noncomputable def squareOverlap :
 
 /-- The restriction of a module on `V'` to a triple over the square. -/
 noncomputable abbrev squareRestrictionFunctor :=
-  TripleGluing.restrictFunctor (squareOverlap t v a u' h)
+  CategoryTheory.TripleGluing.restrictFunctor (squareOverlap t v a u' h)
 
 /-- **The comparison of the two direct images to `V'` is the conjugate of the overlap
 comparison**, read through the comparison of Stacks 03LU along `U ⟶ V ⟶ V'`. -/
 theorem compTransport_eq_rightComparison :
     compTransport a u' (t ≫ v) h =
-      (TripleGluing.rightComparison (modulePullbackAdjunction B S hS v)
+      (CategoryTheory.TripleGluing.rightComparison (modulePullbackAdjunction B S hS v)
         (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
         (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)).hom ≫
       (modulePushforwardCompIso B S hS t v).hom := by
-  simp only [TripleGluing.rightComparison, conjugateIsoEquiv_apply_hom, squareOverlap,
+  simp only [CategoryTheory.TripleGluing.rightComparison, conjugateIsoEquiv_apply_hom, squareOverlap,
     Iso.trans_hom, Iso.symm_hom, eqToIso.hom, compTransport]
   rw [← conjugateEquiv_comp _ (modulePullbackAdjunction B S hS (t ≫ v)) _,
     ← conjugateEquiv_comp _ (modulePullbackAdjunction B S hS (a ≫ u')) _,
@@ -118,27 +120,27 @@ theorem compTransport_eq_rightComparison :
 /-- The gluing functor over a square: a triple `(𝒢, ℱ', φ)` goes to the fibre product of
 `v_*𝒢` and `u'_*ℱ'` over the direct image along `U ⟶ V ⟶ V'`. -/
 noncomputable abbrev squareGluingFunctor :=
-  TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+  CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u')
     (modulePullbackAdjunction B S hS t) (modulePullbackAdjunction B S hS a)
     (modulePushforwardCompIso B S hS t v) (compTransport a u' (t ≫ v) h)
 
 end Square
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
     {V' : AlgebraicSpaces B S hS} (g : V' ⟶ pushout i f)
 
 /-! ### The spaces and morphisms of the situation -/
 
 /-- `V = Y ×_{Y'} V'`. -/
-abbrev targetSpace : AlgebraicSpaces B S hS := pullback (pushout.inr i f) g
+abbrev targetSpace : AlgebraicSpaces B S hS := Limits.pullback (pushout.inr i f) g
 
 /-- `U' = X' ×_{Y'} V'`. -/
-abbrev ambientSpace : AlgebraicSpaces B S hS := pullback (pushout.inl i f) g
+abbrev ambientSpace : AlgebraicSpaces B S hS := Limits.pullback (pushout.inl i f) g
 
 /-- `U = X ×_{Y'} V'`. -/
-abbrev commonSpace : AlgebraicSpaces B S hS := pullback (i ≫ pushout.inl i f) g
+abbrev commonSpace : AlgebraicSpaces B S hS := Limits.pullback (i ≫ pushout.inl i f) g
 
 /-- The projection `V ⟶ V'`. -/
 abbrev targetRestriction : targetSpace i f g ⟶ V' := pullback.snd _ _
@@ -288,3 +290,4 @@ noncomputable abbrev gluingFunctor :
 end AlgebraicGeometry.Space.PushoutModules
 
 end
+end Stacks

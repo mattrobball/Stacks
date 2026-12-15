@@ -201,7 +201,7 @@ theorem range_infinityEmbedding :
 
 /-- **The vector bundle is the complement of the divisor at infinity**:
 `Spec_X(Sym(ℰ)) ≅ V = P ∖ i(𝐏(ℰ))`. -/
-def complementIso : Scheme.Modules.vectorBundle X E ≅ complementOpen E :=
+def complementIso : AlgebraicGeometry.Scheme.Modules.vectorBundle X E ≅ complementOpen E :=
   (toCompletion E).isoOpensRange
 
 /-- The isomorphism `complementIso E` followed by the inclusion of `complementOpen E` is
@@ -214,13 +214,13 @@ theorem complementIso_hom_ι : (complementIso E).hom ≫ (complementOpen E).ι =
 @[reassoc]
 theorem complementIso_hom_comp :
     (complementIso E).hom ≫ (complementOpen E).ι ≫ projectiveCompletionProj E =
-      Scheme.Modules.vectorBundleToBase X E := by
+      AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E := by
   rw [complementIso_hom_ι_assoc, toCompletion_comp_projectiveCompletionProj]
 
 /-- The inverse isomorphism `V ≅ Spec_X(Sym(ℰ))` lies over `X`. -/
 @[reassoc]
 theorem complementIso_inv_comp :
-    (complementIso E).inv ≫ Scheme.Modules.vectorBundleToBase X E =
+    (complementIso E).inv ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E =
       (complementOpen E).ι ≫ projectiveCompletionProj E := by
   rw [← complementIso_hom_comp, Iso.inv_hom_id_assoc]
 
@@ -232,7 +232,7 @@ theorem isAffineSpaceBundle_complementOpen (r : ℕ)
   Stacks.Chow.isAffineSpaceBundle_of_isPullback
     (IsPullback.of_horiz_isIso (fst := (complementIso E).inv)
       (snd := (complementOpen E).ι ≫ projectiveCompletionProj E)
-      (f := Scheme.Modules.vectorBundleToBase X E) (g := 𝟙 X)
+      (f := AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) (g := 𝟙 X)
       ⟨(complementIso_inv_comp E).trans (Category.comp_id _).symm⟩)
     (Stacks.Chow.isAffineSpaceBundle_vectorBundleToBase E r)
 

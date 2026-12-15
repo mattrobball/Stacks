@@ -73,7 +73,7 @@ of the `g`-map `i_*Ω^p_{Z/S} ⟶ g_*i'_*Ω^p_{Z'/S'}` given on sections by pull
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
@@ -90,7 +90,7 @@ attribute [local instance high]
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 attribute [local instance] Stacks.DeRham.CohomologicalGysin.moduleSheavesHasDerivedCategory
 
-open AlgebraicGeometry.Scheme.Hom Stacks.Gysin
+open _root_.AlgebraicGeometry.Scheme.Hom Stacks.Gysin
 open Stacks.AlgebraicGeometry.ConormalEquations Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 /-- Transposing `a ≫ φ(b) ≫ G(c)` back along an adjunction. -/
@@ -123,8 +123,8 @@ theorem gysinBaseChangeTargetHom_homEquiv_symm (i : Z ⟶ X) (i' : Z' ⟶ X') (h
     (hE : ConormalRank i c)
     (hvan : AmbientVanishing π (Set.range i.base) (isClosed_range_base i) c p)
     (hvan' : AmbientVanishing π' (Set.range i'.base) (isClosed_range_base i') c p) :
-    haveI : (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
-      isQuasicoherent_relativeDifferentialForms_natCast_add π p c
+    haveI : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
+      AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p c
     (modulePullback g.toLRSHom.toShHom).map
         (supportedGysinEdgeFrontHomology (Set.range i.base) (isClosed_range_base i) (c : ℤ) _
           hvan) ≫
@@ -170,8 +170,8 @@ theorem gysinEdge_baseChange (i : Z ⟶ X) (i' : Z' ⟶ X') (h : Z' ⟶ Z) (g : 
               (modulePushforward g.toLRSHom.toShHom).map (𝟙 _)) ≫
           (derivedPushforward g.toLRSHom.toShHom).map
             (ambientGysinEdge π' (Set.range i'.base) (isClosed_range_base i') c p hvan') := by
-  have : (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p c
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p c
   simp only [CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id]
   refine supportedGysinEdge_derivedPushforwardMap_of_eq g.toLRSHom.toShHom (Set.range i.base)
     (isClosed_range_base i) (Set.range i'.base) (isClosed_range_base i')
@@ -210,7 +210,7 @@ theorem conormalGysinCohomologyMap_pullback_of_sheafSquare (i : Z ⟶ X) (i' : Z
           (conormalGysinHom i' π' p hE' ≫ (conormalGysinTargetIso i' π' c p).hom)) :
     gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π (p : ℤ))
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
           (Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms
             i π hkos c hE p)
           (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q ≫
@@ -222,7 +222,7 @@ theorem conormalGysinCohomologyMap_pullback_of_sheafSquare (i : Z ⟶ X) (i' : Z
           (gysinBaseChangeSourceHom i i' h g π π' t hcart.w right_comm (p : ℤ)) ≫
         gysinCohomologyMap (Set.range i'.base) (isClosed_range_base i') c
           (pushforwardRelativeForms i' π' (p : ℤ))
-          (relativeDifferentialForms π' ((p : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π' ((p : ℤ) + (c : ℤ)))
           (Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms
             i' π' hkos' c hE' p)
           (conormalGysinHom i' π' p hE' ≫ (conormalGysinTargetIso i' π' c p).hom) q := by
@@ -299,7 +299,7 @@ theorem conormalGysinCohomologyMap_pullback (i : Z ⟶ X) (i' : Z' ⟶ X') (h : 
     (hkos' : IsKoszulRegularImmersion i') (p q : ℕ) :
     gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π (p : ℤ))
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
           (Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms
             i π hkos c hE p)
           (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q ≫
@@ -311,7 +311,7 @@ theorem conormalGysinCohomologyMap_pullback (i : Z ⟶ X) (i' : Z' ⟶ X') (h : 
           (gysinBaseChangeSourceHom i i' h g π π' t hcart.w right_comm (p : ℤ)) ≫
         gysinCohomologyMap (Set.range i'.base) (isClosed_range_base i') c
           (pushforwardRelativeForms i' π' (p : ℤ))
-          (relativeDifferentialForms π' ((p : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π' ((p : ℤ) + (c : ℤ)))
           (Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms
             i' π' hkos' c hE' p)
           (conormalGysinHom i' π' p hE' ≫ (conormalGysinTargetIso i' π' c p).hom) q :=

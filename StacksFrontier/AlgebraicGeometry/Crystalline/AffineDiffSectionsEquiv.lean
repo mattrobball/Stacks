@@ -60,6 +60,7 @@ instance at an object of `CRIS(X/S)` on the top open.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,8 +70,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -91,7 +92,7 @@ structure morphism factors.  The target is
 def affineCrysDiffSectionsEquiv :
     crysDiffSections A ≃ₗ[Γ(A.thickening.target.scheme, ⊤)]
       (affineCrysDifferentialsObj S A hVA : Type u) :=
-  _root_.Crystalline.affineSectionsEquiv A.thickening.target S.S.scheme A.toBase.hom
+  affineSectionsEquiv A.thickening.target S.S.scheme A.toBase.hom
     (isAffineOpen_top A.thickening.target.scheme) hVA hV
 
 /-- **The identification carries the universal divided power derivation of the object to the
@@ -99,16 +100,16 @@ universal divided power differential of its section ring**, which is
 `Crystalline.affineSectionsEquiv_apply`. -/
 theorem affineCrysDiffSectionsEquiv_crysDerivation (b : Γ(A.thickening.target.scheme, ⊤)) :
     affineCrysDiffSectionsEquiv A hVA hV (crysDerivation A b) =
-      _root_.Crystalline.dpd (f := affineBaseAppLE S A hVA) (crysDividedPowers S A) b :=
-  _root_.Crystalline.affineSectionsEquiv_apply A.thickening.target S.S.scheme A.toBase.hom
+      dpd (f := affineBaseAppLE S A hVA) (crysDividedPowers S A) b :=
+  affineSectionsEquiv_apply A.thickening.target S.S.scheme A.toBase.hom
     (isAffineOpen_top A.thickening.target.scheme) hVA hV b
 
 /-- The identification read backwards on a universal divided power differential. -/
 theorem affineCrysDiffSectionsEquiv_symm_dpd (b : Γ(A.thickening.target.scheme, ⊤)) :
     (affineCrysDiffSectionsEquiv A hVA hV).symm
-        (_root_.Crystalline.dpd (f := affineBaseAppLE S A hVA) (crysDividedPowers S A) b) =
+        (dpd (f := affineBaseAppLE S A hVA) (crysDividedPowers S A) b) =
       crysDerivation A b :=
-  _root_.Crystalline.affineSectionsEquiv_symm_dpd A.thickening.target S.S.scheme A.toBase.hom
+  affineSectionsEquiv_symm_dpd A.thickening.target S.S.scheme A.toBase.hom
     (isAffineOpen_top A.thickening.target.scheme) hVA hV b
 
 /-- **A basis of the algebraic divided power differentials of the section ring is a basis of the
@@ -135,3 +136,4 @@ inverse of `affineCrysDiffSectionsEquiv`. -/
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

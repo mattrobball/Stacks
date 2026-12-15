@@ -37,6 +37,7 @@ comparison `g^*H^a(j^*K') ⟶ H^a(g^*j^*K')` for an arbitrary K-flat model `K'`.
 * `AlgebraicGeometry.Space.DescentStratum.isIso_moduleBaseChangeMap_of_isUniversallyFreeBottom`
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
@@ -48,17 +49,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 open BottomRankLocus
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The stratum of an object whose derived pullbacks vanish below `a` -/
 
@@ -93,7 +95,7 @@ theorem exists_chart_bottomModel_of_vanishing
       IsZero (pullbackHomology E j f)) (x : points B S hS X.obj) :
     ∃ V : SmallEtale B S hS X.obj,
       x ∈ Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom) ∧
-      IsAffine (chartScheme V) ∧ ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing V.obj.left)),
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing V.obj.left)),
         Nonempty (BottomModel (Y := schemeSpace V.obj.left)
           ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
           (repRho V.obj.left) A) :=
@@ -114,7 +116,7 @@ theorem exists_chart_splitBottomModel_of_vanishing
       z ∈ Set.range (pointsMap B S hS (yoneda.obj (openChart B S hS Z.obj W O).obj.left)
         (openChart B S hS Z.obj W O).obj.hom) ∧
       ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing (openSub W.obj.left O))),
-        A.HasFreeKernelSplittingKernelRankStratum r ∧
+        (Matrix.HasFreeKernelSplittingKernelRankStratum A r) ∧
         Nonempty (BottomModel (Y := representedAlgebraicSpace B S hS (openSub W.obj.left O))
           ((smallEtaleDerivedModulePullback B S hS
             ((representedSpaceMap B S hS (openSubHom W.obj.left O) ≫ chartToSpace B S hS Z W) ≫
@@ -123,7 +125,7 @@ theorem exists_chart_splitBottomModel_of_vanishing
     exists_chart_bottomModel_of_vanishing hE hvan (pointsMap B S hS Z.obj j.hom z)
   obtain ⟨M⟩ := hM
   obtain ⟨W₀, k, hzW₀, hW₀, hk⟩ := exists_affine_smallEtale_chart_lift j V z hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W₀.obj.left) := hW₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀.obj.left) := hW₀
   have hu : IsUniversallyFreeBottom ((smallEtaleDerivedModulePullback B S hS
       (chartToSpace B S hS X V)).obj E) a r (representedSpaceMap B S hS k) := by
     have h0 := hj.comp (chartToSpace B S hS Z W₀)
@@ -132,7 +134,7 @@ theorem exists_chart_splitBottomModel_of_vanishing
   obtain ⟨h₁, h₂⟩ := (BottomModel.isUniversallyFreeBottom_iff (U := V.obj.left) M k).1 hu
   obtain ⟨ι, s, hs, hsplit⟩ := Matrix.exists_span_hasFreeKernelSplitting_kernelRankStratum _ r h₁ h₂
   obtain ⟨w, rfl⟩ := hzW₀
-  have hcov := iSup_basicOpen_of_span_eq_top (X := (BigFppfOver.toScheme B S hS).obj W₀.obj.left) ⊤
+  have hcov := AlgebraicGeometry.iSup_basicOpen_of_span_eq_top (X := (BigFppfOver.toScheme B S hS).obj W₀.obj.left) ⊤
     (Set.range fun i => (s i : Γ((BigFppfOver.toScheme B S hS).obj W₀.obj.left, ⊤))) hs
   have hw : pointsToScheme B S hS W₀.obj.left w ∈
       (⊤ : ((BigFppfOver.toScheme B S hS).obj W₀.obj.left).Opens) := trivial
@@ -185,8 +187,8 @@ theorem isIso_homologyComparison_of_isUniversallyFreeBottom
     (K : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
     (hK : smallEtaleModuleKFlat B S hS X ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K))
     (e : DerivedCategory.Q.obj K ≅ E) {Y : AlgebraicSpaces B S hS} (g : Y ⟶ Z) :
-    IsIso ((pb g).homologyComparisonRightExactHomologyComparison
-      (((pb j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) a) := by
+    IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb g)
+      (((pb j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) a)) := by
   let N := ((pb j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K
   have hN : smallEtaleModuleKFlat B S hS Z
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj N) := smallEtaleModuleKFlat_pb j K hK
@@ -195,7 +197,7 @@ theorem isIso_homologyComparison_of_isUniversallyFreeBottom
   have hloc : ∀ y : points B S hS Y.obj, ∃ W : SmallEtale B S hS Y.obj,
       y ∈ Set.range (pointsMap B S hS (yoneda.obj W.obj.left) W.obj.hom) ∧
       IsIso ((pb (chartToSpace B S hS Y W)).map
-          ((pb g).homologyComparisonRightExactHomologyComparison N a)) := by
+          ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb g) N a))) := by
     intro y
     obtain ⟨W₀, O, hz, m, n, A, hA, hM⟩ :=
       exists_chart_splitBottomModel_of_vanishing hE hvan j hj (pointsMap B S hS Y.obj g.hom y)
@@ -216,14 +218,14 @@ theorem isIso_homologyComparison_of_isUniversallyFreeBottom
     have := preservesFiniteLimits_pb_chartToSpace Y W
     have : (pb (chartToSpace B S hS Y W)).Additive := modulePullback_additive _
     have := preservesFiniteColimits_pb (chartToSpace B S hS Y W)
-    have : IsIso ((pb (chartToSpace B S hS Y W)).homologyComparisonRightExactHomologyComparison
-        (((pb g).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) a) :=
-      (pb _).isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison _ a
+    have : IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb (chartToSpace B S hS Y W))
+        (((pb g).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) a)) :=
+      (CategoryTheory.Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison (pb _) _ a)
     have heq : ψ ≫ φ = chartToSpace B S hS Y W ≫ g := by
       refine InducedCategory.hom_ext ?_
       change yoneda.map k ≫ (yoneda.map (openSubHom W₀.obj.left O) ≫ W₀.obj.hom) = W.obj.hom ≫ g.hom
       exact hk
-    exact (Functor.isIso_map_homologyComparison_iff_leftExactHomologyComparison (pb g)
+    exact (CategoryTheory.Functor.isIso_map_homologyComparison_iff_leftExactHomologyComparison (pb g)
       (pb (chartToSpace B S hS Y W)) (pb (chartToSpace B S hS Y W ≫ g))
       (modulePullbackCompIso B S hS _ g) N a).2 ((isIso_homologyComparison_congr heq N a).1 h1)
   choose V hV hiso using hloc
@@ -268,3 +270,4 @@ theorem isIso_moduleBaseChangeMap_of_isUniversallyFreeBottom {X Y Y₀ : Algebra
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

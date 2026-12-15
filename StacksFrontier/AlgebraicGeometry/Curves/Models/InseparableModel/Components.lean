@@ -313,11 +313,11 @@ theorem surjectiveInLargeDegrees_φE : Stacks.Proj.SurjectiveInLargeDegrees φE 
 
 /-- The strict transform `jC₁ : ℙ¹_k ⟶ X` is a closed immersion. -/
 instance isClosedImmersion_jC₁ : IsClosedImmersion jC₁ :=
-  Proj.isClosedImmersion_map_of_surjective _ φC₁_surjective
+  AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective _ φC₁_surjective
 
 /-- The exceptional curve `jE : ℙ¹_κ ⟶ X` is a closed immersion. -/
 instance isClosedImmersion_jE : IsClosedImmersion jE :=
-  Proj.isClosedImmersion_map_of_surjectiveInLargeDegrees _ surjectiveInLargeDegrees_φE
+  AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjectiveInLargeDegrees _ surjectiveInLargeDegrees_φE
 
 /-- The map `ℙ¹_F ⟶ X` of a graded map `φ` compatible with `ψ : R → F` lies over
 `ℙ¹_F ⟶ Spec F ⟶ Spec R`. -/
@@ -326,7 +326,7 @@ private theorem proj_map_comp_X_to_R {F : Type} [Field F] (φ : grading →+*ᵍ
       (HomogeneousIdeal.irrelevant grading).map φ) (ψ : R →+* F)
     (hψ : ∀ r : R, φ (algebraMap R A r) = MvPolynomial.C (ψ r)) :
     Proj.map φ h ≫ X_to_R = P1toSpec F ≫ Spec.map (CommRingCat.ofHom ψ) := by
-  rw [X_to_R, Proj.map_toSpecZero_assoc, P1toSpec,
+  rw [X_to_R, AlgebraicGeometry.Proj.map_toSpecZero_assoc, P1toSpec,
     Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff, Category.assoc, ← Spec.map_comp,
     ← Spec.map_comp]
   congr 2

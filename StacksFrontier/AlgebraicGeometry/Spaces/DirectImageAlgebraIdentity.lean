@@ -21,15 +21,17 @@ For an algebraic space `Y`, the direct image of `𝒪_Y` along the identity of `
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 namespace AlgebraSheaf
@@ -57,7 +59,7 @@ end AlgebraSheaf
 
 /-- The direct image of `𝒪_Y` along the identity of an algebraic space `Y` is `𝒪_Y`, as an
 `𝒪_Y`-algebra. -/
-def pushforwardAlgebraUnitIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def pushforwardAlgebraUnitIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS) :
     pushforwardAlgebra B S hS (idAffineOver B S hS Y).obj ≅ unitAlgebra B S hS Y :=
   haveI := isIso_fSharp_id B S hS Y
@@ -66,3 +68,4 @@ def pushforwardAlgebraUnitIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
 end AlgebraicGeometry.Space
 
 end
+end Stacks

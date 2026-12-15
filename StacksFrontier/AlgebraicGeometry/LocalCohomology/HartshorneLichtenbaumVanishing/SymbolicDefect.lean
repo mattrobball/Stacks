@@ -44,7 +44,9 @@ with the latter name be used on the former.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A : Type*} [CommRing A]
 
@@ -231,3 +233,4 @@ theorem symbolicDefectStableRange_step_surjective
   rw [symbolicDefectTransition_transition, symbolicDefectTransition_transition]
 
 end Ideal
+end Stacks

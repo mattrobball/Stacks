@@ -76,9 +76,9 @@ the two are isomorphic as arrows and formal unramifiedness transports; the compa
 affine-neighbourhood definition is Stacks Tag 039J. -/
 public theorem unramifiedAt_isOpenImmersion_comp {X X' S : Scheme.{u}} (j : X' ⟶ X)
     [IsOpenImmersion j] (f : X ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType f] (x : X')
-    (h : UnramifiedAt f (j x)) : UnramifiedAt (j ≫ f) x := by
-  have hFormal : StalkwiseUnramifiedAt f (j x) :=
-    (unramifiedAt_iff_morphisms_unramifiedAt f (j x)).mpr h
+    (h : AlgebraicGeometry.UnramifiedAt f (j x)) : AlgebraicGeometry.UnramifiedAt (j ≫ f) x := by
+  have hFormal : AlgebraicGeometry.StalkwiseUnramifiedAt f (j x) :=
+    (AlgebraicGeometry.unramifiedAt_iff_morphisms_unramifiedAt f (j x)).mpr h
   let φ := f.stalkMap (j x)
   let ψ := (j ≫ f).stalkMap x
   let : Algebra (S.presheaf.stalk (f (j x))) (X.presheaf.stalk (j x)) := φ.hom.toAlgebra
@@ -93,7 +93,7 @@ public theorem unramifiedAt_isOpenImmersion_comp {X X' S : Scheme.{u}} (j : X' �
     simp
   have hFormalψ : ψ.hom.FormallyUnramified :=
     (RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff he).mp hFormalφ
-  exact (unramifiedAt_iff_morphisms_unramifiedAt (j ≫ f) x).mp
+  exact (AlgebraicGeometry.unramifiedAt_iff_morphisms_unramifiedAt (j ≫ f) x).mp
     (RingHom.formallyUnramified_algebraMap.mp hFormalψ)
 
 /-- **Étaleness at a point descends along an open immersion of the source.** If `j ≫ f` is étale
@@ -101,7 +101,7 @@ at `x` on an affine open `A` of `X'`, then `f` is étale at `j x` on the affine 
 the two restricted morphisms agree up to the isomorphism `j.isoImage A`, and étaleness of a
 morphism of affine schemes is étaleness of the map of global sections. -/
 public theorem etaleAt_of_etaleAt_isOpenImmersion_comp {X' X S : Scheme.{u}} (j : X' ⟶ X)
-    [IsOpenImmersion j] (f : X ⟶ S) (x : X') (h : EtaleAt (j ≫ f) x) : EtaleAt f (j x) := by
+    [IsOpenImmersion j] (f : X ⟶ S) (x : X') (h : AlgebraicGeometry.EtaleAt (j ≫ f) x) : AlgebraicGeometry.EtaleAt f (j x) := by
   obtain ⟨A, hA, hxA, V, hV, hAV, hEt⟩ := h
   let W : X.Opens := j ''ᵁ A
   have hW : IsAffineOpen W := j.isAffineOpen_iff_of_isOpenImmersion.mpr hA
@@ -110,7 +110,7 @@ public theorem etaleAt_of_etaleAt_isOpenImmersion_comp {X' X S : Scheme.{u}} (j 
     exact hAV ha
   let e : A.toScheme ≅ W.toScheme := j.isoImage A
   have hresA : Etale ((j ≫ f).resLE V A hAV) :=
-    etale_resLE_of_etale_appLE (j ≫ f) A hA V hV hAV hEt
+    AlgebraicGeometry.etale_resLE_of_etale_appLE (j ≫ f) A hA V hV hAV hEt
   have heq : e.inv ≫ (j ≫ f).resLE V A hAV = f.resLE V W hWV := by
     apply (cancel_mono V.ι).1
     calc

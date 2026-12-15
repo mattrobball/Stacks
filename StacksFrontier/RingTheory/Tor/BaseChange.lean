@@ -90,6 +90,7 @@ cocone: `Tor_n^R(colim_i G i, N) = colim_i Tor_n^R(G i, N)` (Stacks 0BNF).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 variable {R R' : Type} [CommRing R] [CommRing R'] [Algebra R R']
@@ -363,3 +364,5 @@ private theorem tor_commutes_filtered_colimits_single_universe
           (fun i : ULift.{u, u} ι => ULift.{u, u} (G i.down))
           (torULiftTransition.{u, u, u, u} G f)))) :=
   tor_commutes_filtered_colimits G f N n
+end
+end Stacks

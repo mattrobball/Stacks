@@ -48,8 +48,8 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 /-- **`Ext^n_X(A, π_* G) ≃+ Ext^n_Y(π^{-1} A, G)`** for an integral morphism `π`. -/
 def extDirectImageAddEquiv (A : EtaleModules.{u, 0} Λ X) (G : EtaleModules.{u, 0} Λ Y)
     (n : ℕ) :
-    Ext A ((etaleModuleDirectImage.{u, 0} Λ π).obj G) n ≃+
-      Ext ((etaleModuleInverseImage.{u, 0} Λ π).obj A) G n :=
+    Abelian.Ext A ((etaleModuleDirectImage.{u, 0} Λ π).obj G) n ≃+
+      Abelian.Ext ((etaleModuleInverseImage.{u, 0} Λ π).obj A) G n :=
   AddEquiv.ofBijective (Stacks.ExtAdjunction.extMap (etaleModuleInverseImageAdj.{u, 0} Λ π) A G n)
     (Stacks.ExtAdjunction.extMap_bijective (etaleModuleInverseImageAdj.{u, 0} Λ π) A G n)
 
@@ -62,9 +62,9 @@ variable (Λ : Type) [CommRing Λ] {X Y : Scheme.{u}} (π : Y ⟶ X) [IsIntegral
 /-- **`Hⁿ(X, π_* G) ≃+ Hⁿ(Y, G)`** for an integral morphism `π`, as
 `Ext^n_X(Λ_X, π_* G) ≃+ Ext^n_Y(Λ_Y, G)`. -/
 def extConstantDirectImageAddEquiv (G : EtaleModules.{u, 0} Λ Y) (n : ℕ) :
-    Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} Λ X.smallEtaleTopology)
+    Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} Λ X.smallEtaleTopology)
         ((etaleModuleDirectImage.{u, 0} Λ π).obj G) n ≃+
-      Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} Λ Y.smallEtaleTopology)
+      Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} Λ Y.smallEtaleTopology)
         G n :=
   (extDirectImageAddEquiv Λ π _ G n).trans
     (AddEquiv.ofBijective _ (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso
@@ -83,8 +83,8 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 /-- **`Ext^n_X(π_* G, F) ≃+ Ext^n_Y(G, π^{-1} F)`** for a finite étale morphism `π`. -/
 def extDirectImageLeftAddEquiv (G : EtaleModules.{u, 0} Λ Y) (F : EtaleModules.{u, 0} Λ X)
     (n : ℕ) :
-    Ext G ((etaleModuleInverseImage.{u, 0} Λ π).obj F) n ≃+
-      Ext ((etaleModuleDirectImage.{u, 0} Λ π).obj G) F n :=
+    Abelian.Ext G ((etaleModuleInverseImage.{u, 0} Λ π).obj F) n ≃+
+      Abelian.Ext ((etaleModuleDirectImage.{u, 0} Λ π).obj G) F n :=
   haveI : (etaleModuleDirectImage.{u, 0} Λ π).Additive := inferInstance
   AddEquiv.ofBijective
     (Stacks.ExtAdjunction.extMap (etaleModuleDirectImageInverseImageAdj.{u, 0} Λ π) G F n)

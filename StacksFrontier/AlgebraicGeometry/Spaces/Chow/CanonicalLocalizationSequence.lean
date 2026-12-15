@@ -32,13 +32,15 @@ divisors at the canonical embeddings of Stacks 0ENK
 * [Stacks Project, Tag 0EP9](https://stacks.math.columbia.edu/tag/0EP9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -204,3 +206,4 @@ end Localization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

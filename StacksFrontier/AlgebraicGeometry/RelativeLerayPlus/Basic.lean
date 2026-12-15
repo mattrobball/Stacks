@@ -97,7 +97,7 @@ here.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -132,7 +132,7 @@ theorem exists_spectralSequence_relativeLerayPlus
             ((modulePushforward f).rightDerivedFunctorPlus.obj K)))) ∧
       (∀ p q : ℤ, p < 0 → IsZero ((E.page 2 zero_le_two).X (p, q))) ∧
       (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 0).X (p, n - p))}.Finite) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor (SheafOfModules.{u} (structureSheafRing Z)) n).obj
           ((modulePushforward (f ≫ g)).rightDerivedFunctorPlus.obj K)) := by
   obtain ⟨L, hL, hfin, hrest⟩ := Stacks.RelativeLeray.exists_spectralSequence_relativeLeray f g K
@@ -174,7 +174,7 @@ structure RelativeLeraySpectralSequencePlusData where
     {p : ℤ | ¬ IsZero (((sequence K).page 0).X (p, n - p))}.Finite
   /-- Convergence gives a finite filtration on each cohomology object. -/
   abutment (K : DerivedCategory.Plus (SheafOfModules.{u} (structureSheafRing X))) :
-    SpectralSequence.AbutsTo (sequence K) (fun n =>
+    CategoryTheory.SpectralSequence.AbutsTo (sequence K) (fun n =>
       (DerivedCategory.Plus.homologyFunctor (SheafOfModules.{u} (structureSheafRing Z)) n).obj
         ((modulePushforward (f ≫ g)).rightDerivedFunctorPlus.obj K))
 

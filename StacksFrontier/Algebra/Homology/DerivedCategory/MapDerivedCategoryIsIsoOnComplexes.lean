@@ -30,7 +30,8 @@ conjugated by canonical comparisons.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -90,8 +91,8 @@ theorem NatTrans.isIso_mapDerivedCategory_map_app (η : F ⟶ G)
     (Functor.whiskerRight (NatTrans.mapDerivedCategory η) H.mapDerivedCategory) (fun K => ?_) X
   rw [Functor.whiskerRight_app, NatTrans.mapDerivedCategory_app_Q, Functor.map_comp,
     Functor.map_comp]
-  have := H.isIso_mapDerivedCategory_map_Q_map
-    ((NatTrans.mapHomologicalComplex η (ComplexShape.up ℤ)).app K) (fun n => hη (K.X n))
+  have := (Functor.isIso_mapDerivedCategory_map_Q_map H
+    ((NatTrans.mapHomologicalComplex η (ComplexShape.up ℤ)).app K) (fun n => hη (K.X n)))
   infer_instance
 
 /-- **The derived transformation of a natural isomorphism is invertible.** -/
@@ -129,3 +130,4 @@ theorem Adjunction.isIso_map_mapDerivedCategory_counit_app (adj : L ⊣ R)
 end Adjunction
 
 end CategoryTheory
+end Stacks

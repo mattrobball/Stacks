@@ -22,25 +22,28 @@ complexes on `Spec S` to complexes on `Spec R` with quasi-coherent cohomology sh
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a ring map `φ : R ⟶ S` and a quasi-coherent complex `K` on `Spec S`, every cohomology
 sheaf of the derived pushforward of `K` along `Spec.map φ` is quasi-coherent
 ([Stacks, Tag 08D5], part (1)). -/
 abbrev isQuasicoherentPushforwardSpec {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    ∀ (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec S)) (i : ℤ),
-      ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj
-        ((Stacks.Duality.derivedPushforward (Spec.map φ)).obj K.obj)).IsQuasicoherent :=
-  Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map φ)
+    ∀ (K : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec S)) (i : ℤ),
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj
+        ((Stacks.Duality.derivedPushforward (AlgebraicGeometry.Spec.map φ)).obj K.obj)).IsQuasicoherent :=
+  Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.Spec.map φ)
 
 end AlgebraicGeometry
 
 end
+end Stacks

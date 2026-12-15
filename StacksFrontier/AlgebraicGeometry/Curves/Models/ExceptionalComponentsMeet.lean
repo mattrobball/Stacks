@@ -191,7 +191,7 @@ theorem nonempty_sup_subscheme_iff {X : Scheme.{u}} (I J : X.IdealSheafData) :
     Nonempty (I ⊔ J).subscheme ↔ (I.supportSet ∩ J.supportSet).Nonempty := by
   constructor
   · rintro ⟨z⟩
-    have hz := (I ⊔ J).mem_supportSet_subschemeι z
+    have hz := (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_subschemeι (I ⊔ J) z)
     rw [Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
       Scheme.IdealSheafData.support_sup] at hz
     exact ⟨(I ⊔ J).subschemeι z,
@@ -224,7 +224,7 @@ Cartier divisor on it**, so the dimension over the ground field does not decreas
 functions on the curve form a field, the restriction map is a `k`-algebra map, and the target is
 nontrivial because the divisor is nonempty. -/
 theorem finrank_globalSections_le_finrank_globalSections_divisor
-    {k : Type u} [Field k] {Y : Scheme.{u}} [IsIntegral Y]
+    {k : Type u} [Field k] {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     (f : Y ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim Y ≤ 1)
     (D : Y.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
     [Nonempty D.subscheme] :
@@ -236,7 +236,7 @@ theorem finrank_globalSections_le_finrank_globalSections_divisor
   let : Algebra k Γ(D.subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   let : Field Γ(Y, ⊤) := (isField_of_universallyClosed k f).toField
-  have hflf := isFiniteLocallyFreeOfRank_divisorSubscheme k f hdim D
+  have hflf := AlgebraicGeometry.isFiniteLocallyFreeOfRank_divisorSubscheme k f hdim D
   let : IsAffineHom (D.subschemeι ≫ f) := hflf.toIsAffineHom
   let : IsFinite (D.subschemeι ≫ f) :=
     IsFinite.iff_isProper_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
@@ -267,8 +267,8 @@ the cohomology of the twists of projective space, [Stacks, Tag 01XT], gives `H�
 twist is negative, `H¹ = 0` because `-1 ≥ -1` leaves no monomial with all exponents negative and
 total degree `-1`, and `Hᑫ = 0` for `q ≥ 2` by dimension. -/
 theorem isZero_cohomologyOverField_twistingSheaf_neg_one (k : Type u) [Field k] (q : ℕ) :
-    IsZero (cohomologyOverField k (projToSpecCoeff k 1)
-      (ProjectiveSpectrum.Proj.twistingSheaf
+    IsZero (AlgebraicGeometry.cohomologyOverField k (projToSpecCoeff k 1)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) (-1)) q) := by
   have hz : IsZero (Stacks.ProjectiveSpace.Cohomology.twistCohomology k 1 (-1) q) := by
     rcases eq_or_ne q 1 with rfl | hq1
@@ -287,10 +287,10 @@ kind has no cohomology.** It is the normal sheaf of `E` in `X`, which pulls back
 projective-line presentation to `𝒪(-1)`, and `𝒪(-1)` on `𝐏¹` has no cohomology. -/
 theorem isZero_cohomologyOverField_pullback_invertibleSheaf_of_isExceptionalCurveOfFirstKind
     {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     {κ : Type u} [Field κ] (g : D.subscheme ⟶ Spec (.of κ)) (q : ℕ) :
-    IsZero (cohomologyOverField κ g
+    IsZero (AlgebraicGeometry.cohomologyOverField κ g
       ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Divisors.invertibleSheaf' D)) q) := by
   have := hE.isEffectiveCartierDivisor
   obtain ⟨t⟩ := hE.nonempty_normalSheafIso
@@ -299,18 +299,18 @@ theorem isZero_cohomologyOverField_pullback_invertibleSheaf_of_isExceptionalCurv
     Stacks.Divisors.normalSheafIsoInvertibleSheaf D
   have hiso : (Scheme.Modules.pullback e.hom).obj
       ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Divisors.invertibleSheaf' D)) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) (-1) :=
     (Scheme.Modules.pullback e.hom).mapIso hn.symm ≪≫ t
-  have hup : IsZero (Hgroup (projectiveLineProj k).ringCatSheaf ⊤ q
+  have hup : IsZero (Hgroup (AlgebraicGeometry.projectiveLineProj k).ringCatSheaf ⊤ q
       ((Scheme.Modules.pullback e.hom).obj
         ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Divisors.invertibleSheaf' D)))) := by
     refine IsZero.of_iso ?_ ((Hfunctor
-      (projectiveLineProj k).ringCatSheaf ⊤ q).mapIso hiso)
-    exact (isZero_cohomologyOverField_iff_isZero_hgroup k
+      (AlgebraicGeometry.projectiveLineProj k).ringCatSheaf ⊤ q).mapIso hiso)
+    exact (AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k
       (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1) _ q).1
       (isZero_cohomologyOverField_twistingSheaf_neg_one k q)
-  exact (isZero_cohomologyOverField_iff_isZero_hgroup κ g _ q).2
+  exact (AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup κ g _ q).2
     ((Stacks.Cohomology.SchemeIso.isZero_Hgroup_pullback_iff e _ q).1 hup)
 
 /-! ### The degree of an invertible module with no cohomology -/
@@ -322,19 +322,19 @@ theorem invertibleCurveDegree_eq_neg_finrank_globalSections_add_genus (k : Type 
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hL : ∀ q, Module.finrank k (cohomologyOverField k f L q) = 0) :
+    (hL : ∀ q, Module.finrank k (AlgebraicGeometry.cohomologyOverField k f L q) = 0) :
     letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-    invertibleCurveDegree k f hdim L =
-      -(Module.finrank k Γ(X, ⊤) : ℤ) + (genus f : ℤ) := by
+    AlgebraicGeometry.invertibleCurveDegree k f hdim L =
+      -(Module.finrank k Γ(X, ⊤) : ℤ) + (AlgebraicGeometry.genus f : ℤ) := by
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  let : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   have h2 : (∑ᶠ n : ℕ, (-1 : ℤ) ^ n *
-      (Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n) : ℤ)) =
-      (Module.finrank k Γ(X, ⊤) : ℤ) - (genus f : ℤ) := by
-    rw [← eulerCharacteristic_eq_finsum k f (SheafOfModules.unit X.ringCatSheaf)]
-    exact eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus k f hdim
-  unfold invertibleCurveDegree
+      (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n) : ℤ)) =
+      (Module.finrank k Γ(X, ⊤) : ℤ) - (AlgebraicGeometry.genus f : ℤ) := by
+    rw [← AlgebraicGeometry.eulerCharacteristic_eq_finsum k f (SheafOfModules.unit X.ringCatSheaf)]
+    exact AlgebraicGeometry.eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus k f hdim
+  unfold AlgebraicGeometry.invertibleCurveDegree
   rw [h2]
   simp only [hL, Nat.cast_zero, mul_zero, finsum_zero, zero_sub, neg_sub]
   ring
@@ -354,7 +354,7 @@ identity at the identity, and the compatibility is the naturality of the structu
 the coefficients. -/
 theorem exists_iso_projectiveLineProj_of_isIso {k κ : Type u} [Field k] [Field κ]
     (ψ : CommRingCat.of k ⟶ CommRingCat.of κ) [IsIso ψ] :
-    ∃ e : projectiveLineProj k ≅ projectiveLineProj κ,
+    ∃ e : AlgebraicGeometry.projectiveLineProj k ≅ AlgebraicGeometry.projectiveLineProj κ,
       e.hom ≫ projToSpecCoeff κ 1 ≫ Spec.map ψ = projToSpecCoeff k 1 := by
   have hidk : (inv ψ).hom.comp ψ.hom = RingHom.id k :=
     congrArg CommRingCat.Hom.hom (IsIso.hom_inv_id ψ)
@@ -427,8 +427,8 @@ theorem fibreSubschemeToSpec_specialFiberComponentIdeal
 properness and coherence arguments being propositions. -/
 theorem eulerCharacteristic_congr_morphism {X : Scheme.{u}} {k : Type u} [Field k]
     {f g : X ⟶ Spec (.of k)} (hf : IsProper f) (hg : IsProper g)
-    (F : X.Modules) (hc : F.IsCoherent) (h : f = g) :
-    @eulerCharacteristic k _ X f hf F hc = @eulerCharacteristic k _ X g hg F hc := by
+    (F : X.Modules) (hc : (Root.SheafOfModules.IsCoherent F)) (h : f = g) :
+    @AlgebraicGeometry.eulerCharacteristic k _ X f hf F hc = @AlgebraicGeometry.eulerCharacteristic k _ X g hg F hc := by
   subst h; rfl
 
 /-- The degree of an invertible module on a closed subscheme depends on the structure morphism
@@ -446,7 +446,7 @@ theorem componentDegree_congr_morphism {k : Type u} [Field k] {X : Scheme.{u}}
 component is known to have genus zero: `χ(C_Z, 𝒪) = dim_k Γ(C_Z, 𝒪) - g_{C_Z} = [κ_Z : k]`. -/
 theorem fibreEuler_specialFiberComponentIdeal_eq_weight
     (Z : irreducibleComponents S.specialFiber)
-    (hgz : genus (S.specialFiberComponentToSpec Z) = 0) :
+    (hgz : AlgebraicGeometry.genus (S.specialFiberComponentToSpec Z) = 0) :
     fibreEuler S (S.specialFiberComponentIdeal Z)
         (S.specialFiberIdeal_le_specialFiberComponentIdeal Z) =
       (S.specialFiberComponentWeight Z : ℤ) := by
@@ -528,11 +528,11 @@ theorem specialFiberIntersectionMatrix_eq_finrank_globalSections
       (Stacks.Divisors.isTensorInvertible_invertibleSheaf (S.specialFiberComponentIdeal W))
   rw [S.specialFiberIntersectionMatrix_eq_componentDegree Z W]
   simp only [componentDegree]
-  rw [invertibleCurveDegree_eq_of_iso S.k (S.specialFiberComponentToSpec Z)
+  rw [AlgebraicGeometry.invertibleCurveDegree_eq_of_iso S.k (S.specialFiberComponentToSpec Z)
     (S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Z)
     (Stacks.Divisors.invertibleSheafPullbackIso
       (S.specialFiberComponentIdeal Z).subschemeι (S.specialFiberComponentIdeal W))]
-  exact invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections S.k
+  exact AlgebraicGeometry.invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections S.k
     (S.specialFiberComponentToSpec Z)
     (S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Z)
     (S.componentIntersectionIdeal Z W)
@@ -561,11 +561,11 @@ theorem specialFiberComponentWeight_le_specialFiberIntersectionMatrix
 which has no cohomology, so its degree is `-χ(𝒪_{C_Z})`. -/
 theorem specialFiberIntersectionMatrix_self_eq_neg_weight_add_genus
     (Z : irreducibleComponents S.specialFiber) (k : Type u) [Field k]
-    {e : projectiveLineProj k ≅ (S.specialFiberComponentIdeal Z).subscheme}
-    (hE : (S.specialFiberComponentIdeal Z).IsExceptionalCurveOfFirstKind k e) :
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ (S.specialFiberComponentIdeal Z).subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal Z) k e)) :
     S.specialFiberIntersectionMatrix Z Z =
       -(S.specialFiberComponentWeight Z : ℤ) +
-        (genus (S.specialFiberComponentToSpec Z) : ℤ) := by
+        (AlgebraicGeometry.genus (S.specialFiberComponentToSpec Z) : ℤ) := by
   have := S.isEffectiveCartierDivisor_specialFiberComponent Z
   have : SheafOfModules.IsInvertible
       (S.specialFiberComponentIdeal Z).subscheme.presheaf
@@ -575,12 +575,12 @@ theorem specialFiberIntersectionMatrix_self_eq_neg_weight_add_genus
     isInvertible_restrict (S.specialFiberComponentIdeal Z)
       (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z))
       (Stacks.Divisors.isTensorInvertible_invertibleSheaf (S.specialFiberComponentIdeal Z))
-  have hvan : ∀ q, Module.finrank S.k (cohomologyOverField S.k
+  have hvan : ∀ q, Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
       (S.specialFiberComponentToSpec Z)
       ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
         (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z))) q) = 0 := by
     intro q
-    have : Subsingleton (cohomologyOverField S.k (S.specialFiberComponentToSpec Z)
+    have : Subsingleton (AlgebraicGeometry.cohomologyOverField S.k (S.specialFiberComponentToSpec Z)
         ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
           (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z))) q) :=
       ModuleCat.subsingleton_of_isZero
@@ -597,8 +597,8 @@ theorem specialFiberIntersectionMatrix_self_eq_neg_weight_add_genus
 being nonnegative. -/
 theorem neg_weight_le_specialFiberIntersectionMatrix_self
     (Z : irreducibleComponents S.specialFiber) (k : Type u) [Field k]
-    {e : projectiveLineProj k ≅ (S.specialFiberComponentIdeal Z).subscheme}
-    (hE : (S.specialFiberComponentIdeal Z).IsExceptionalCurveOfFirstKind k e) :
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ (S.specialFiberComponentIdeal Z).subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal Z) k e)) :
     -(S.specialFiberComponentWeight Z : ℤ) ≤ S.specialFiberIntersectionMatrix Z Z := by
   rw [S.specialFiberIntersectionMatrix_self_eq_neg_weight_add_genus Z k hE]
   exact le_add_of_nonneg_right (Int.natCast_nonneg _)
@@ -616,10 +616,10 @@ equality case of part (4): the indicator is proportional to the multiplicity vec
 theorem specialFiberIntersectionMatrix_eq_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     S.specialFiberIntersectionMatrix i i = -(S.specialFiberComponentWeight i : ℤ) ∧
@@ -712,7 +712,7 @@ theorem isIso_fibreSubschemeToSpec_sup_of_specialFiberIntersectionMatrix_eq_one
     have hid := S.specialFiberIntersectionMatrix_eq_finrank_globalSections h
     rw [hM] at hid
     exact_mod_cast hid.symm
-  have hflf := isFiniteLocallyFreeOfRank_divisorSubscheme S.k
+  have hflf := AlgebraicGeometry.isFiniteLocallyFreeOfRank_divisorSubscheme S.k
     (S.specialFiberComponentToSpec Z)
     (S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Z)
     (S.componentIntersectionIdeal Z W)
@@ -747,10 +747,10 @@ multiplicity is positive, there is no third component and the two multiplicities
 theorem forall_eq_or_eq_and_multiplicity_eq_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     (∀ Z : irreducibleComponents S.specialFiber, Z = i ∨ Z = j) ∧
@@ -766,15 +766,15 @@ term to vanish. -/
 theorem weight_eq_and_genus_eq_zero_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     S.specialFiberComponentWeight i = S.specialFiberComponentWeight j ∧
-      genus (S.specialFiberComponentToSpec i) = 0 ∧
-      genus (S.specialFiberComponentToSpec j) = 0 := by
+      AlgebraicGeometry.genus (S.specialFiberComponentToSpec i) = 0 ∧
+      AlgebraicGeometry.genus (S.specialFiberComponentToSpec j) = 0 := by
   classical
   obtain ⟨hii, hjj, -, hw, -⟩ :=
     S.specialFiberIntersectionMatrix_eq_of_isExceptionalCurveOfFirstKind hij hi hj hmeet
@@ -791,9 +791,9 @@ through `Spec κ` by a ring map, which `[κ : k] = 1` makes an isomorphism, and 
 graded projective line transports the presentation along it. -/
 theorem exists_iso_projectiveLineProj_specialFiberComponentIdeal_of_weight_eq_one
     (Z : irreducibleComponents S.specialFiber) (κ : Type u) [Field κ]
-    (e : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme)
+    (e : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme)
     (hw : S.specialFiberComponentWeight Z = 1) :
-    ∃ e' : projectiveLineProj S.k ≅ (S.specialFiberComponentIdeal Z).subscheme,
+    ∃ e' : AlgebraicGeometry.projectiveLineProj S.k ≅ (S.specialFiberComponentIdeal Z).subscheme,
       e'.hom ≫ S.specialFiberComponentToSpec Z = projToSpecCoeff S.k 1 := by
   let : Algebra S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of S.k)).inv ≫
@@ -810,7 +810,7 @@ theorem exists_iso_projectiveLineProj_specialFiberComponentIdeal_of_weight_eq_on
     (ConcreteCategory.isIso_iff_bijective _).2
       (Stacks.ProjectiveSpace.Cohomology.bijective_coeffToGlobalSections κ 1)
   obtain ⟨ψ, hψ⟩ :=
-    exists_comp_eq_of_isIso_ΓSpecIso_inv_comp_appTop (projToSpecCoeff κ 1) hp u
+    AlgebraicGeometry.exists_comp_eq_of_isIso_ΓSpecIso_inv_comp_appTop (projToSpecCoeff κ 1) hp u
   have huiso : IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ u.appTop) := by
     rw [hu, Scheme.Hom.comp_appTop, ← Category.assoc]
     infer_instance
@@ -834,10 +834,10 @@ multiplicities are equal, so the greatest common divisor is their common value a
 theorem reducedSpecialFibre_eq_mul_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal S.specialFiberMultiplicity =
@@ -868,10 +868,10 @@ components.** The reduced multiple fibre is `D = C_i + C_j`, and the sequence
 theorem fibreEuler_reducedSpecialFibre_eq_weight_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     fibreEuler S (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
@@ -892,7 +892,7 @@ theorem fibreEuler_reducedSpecialFibre_eq_weight_of_isExceptionalCurveOfFirstKin
     S.reducedSpecialFibre_eq_mul_of_isExceptionalCurveOfFirstKind hij hi hj hmeet
   have hECi : Stacks.Divisors.IsEffectiveCartierDivisor Ci :=
     S.isEffectiveCartierDivisor_specialFiberComponent i
-  have hsub : Dred ≤ Ci := hsum ▸ Scheme.IdealSheafData.mul_le_left _ _
+  have hsub : Dred ≤ Ci := hsum ▸ AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left _ _
   have hleCi := S.specialFiberIdeal_le_specialFiberComponentIdeal i
   have hleCj := S.specialFiberIdeal_le_specialFiberComponentIdeal j
   have hleD := specialFiberIdeal_le_reducedSpecialFibre S Finset.univ
@@ -907,19 +907,19 @@ theorem fibreEuler_reducedSpecialFibre_eq_weight_of_isExceptionalCurveOfFirstKin
       ((Scheme.Modules.pullback Cj.subschemeι).obj (Stacks.Divisors.negativeTwist Ci)) :=
     isInvertible_restrict Cj (Stacks.Divisors.negativeTwist' Ci)
       (Stacks.Divisors.isTensorInvertible_negativeTwist Ci)
-  have hctw : ((Scheme.Modules.pullback Cj.subschemeι).obj
-      (Stacks.Divisors.negativeTwist Ci)).IsCoherent :=
+  have hctw : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback Cj.subschemeι).obj
+      (Stacks.Divisors.negativeTwist Ci))) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k
       (S.specialFiberComponentToSpec j) _ 1
   have key := eulerCharacteristic_add_of_shortExact_pushforward S hleCj hleD hleCi
-    (T := ShortComplex.mk f (Scheme.IdealSheafData.closedSubschemeRestriction hsub) hz)
+    (T := ShortComplex.mk f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub) hz)
     hex (Iso.refl _) (Iso.refl _) (Iso.refl _) hctw
     (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
       (S.fibreSubschemeToSpec Dred hleD))
     (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
       (S.fibreSubschemeToSpec Ci hleCi))
   -- the twist contributes zero
-  have htwzero : @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Cj hleCj) _
+  have htwzero : @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Cj hleCj) _
       ((Scheme.Modules.pullback Cj.subschemeι).obj (Stacks.Divisors.negativeTwist Ci))
       hctw = 0 := by
     have hmor := S.fibreSubschemeToSpec_specialFiberComponentIdeal j
@@ -936,21 +936,21 @@ theorem fibreEuler_reducedSpecialFibre_eq_weight_of_isExceptionalCurveOfFirstKin
       (fun Z => S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Z)
       j Ci hECi
     have hmat := S.specialFiberIntersectionMatrix_eq_componentDegree j i
-    have hcj : @eulerCharacteristic S.k _ _ (S.specialFiberComponentToSpec j) _
+    have hcj : @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.specialFiberComponentToSpec j) _
         (SheafOfModules.unit Cj.subscheme.ringCatSheaf)
         (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
           (S.specialFiberComponentToSpec j)) = (S.specialFiberComponentWeight j : ℤ) := by
       refine Eq.trans ?_ (S.fibreEuler_specialFiberComponentIdeal_eq_weight j hgj)
       exact eulerCharacteristic_congr_morphism _ _ _ _ hmor.symm
     rw [hneg, ← hmat, hcj] at hdeg
-    have hswap : @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Cj hleCj) _
+    have hswap : @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Cj hleCj) _
         ((Scheme.Modules.pullback Cj.subschemeι).obj (Stacks.Divisors.negativeTwist Ci)) hctw =
-        @eulerCharacteristic S.k _ _ (S.specialFiberComponentToSpec j) _
+        @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.specialFiberComponentToSpec j) _
         ((Scheme.Modules.pullback Cj.subschemeι).obj (Stacks.Divisors.negativeTwist Ci)) hctw :=
       eulerCharacteristic_congr_morphism _ _ _ _ hmor
     rw [S.specialFiberIntersectionMatrix_comm j i, hcross, hw] at hdeg
     have hdeg' : -(S.specialFiberComponentWeight j : ℤ) =
-        @eulerCharacteristic S.k _ _ (S.specialFiberComponentToSpec j) _
+        @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.specialFiberComponentToSpec j) _
           ((Scheme.Modules.pullback Cj.subschemeι).obj (Stacks.Divisors.negativeTwist Ci))
           hctw - (S.specialFiberComponentWeight j : ℤ) := hdeg
     rw [hswap]
@@ -969,20 +969,20 @@ comparison of the Euler characteristics of the generic and special fibre by
 theorem one_sub_genus_eq_gcd_mul_weight_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
-    (1 : ℤ) - (genus S.C_to_K : ℤ) =
+    (1 : ℤ) - (AlgebraicGeometry.genus S.C_to_K : ℤ) =
       ((Finset.univ.gcd S.specialFiberMultiplicity : ℕ) : ℤ) *
         (S.specialFiberComponentWeight i : ℤ) := by
   classical
   have := isProper_curveToFractionField S
-  have : (SheafOfModules.unit S.C.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.C.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.K S.C_to_K
-  have : (SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
       (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
   obtain ⟨hκ, -, hform⟩ :=
@@ -1008,15 +1008,15 @@ one and the genus is nonnegative, so the product is exactly one and the genus is
 theorem multiplicity_and_weight_eq_one_and_genus_eq_zero_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     S.specialFiberMultiplicity i = 1 ∧ S.specialFiberMultiplicity j = 1 ∧
       S.specialFiberComponentWeight i = 1 ∧ S.specialFiberComponentWeight j = 1 ∧
-      genus S.C_to_K = 0 := by
+      AlgebraicGeometry.genus S.C_to_K = 0 := by
   classical
   have hgenus := S.one_sub_genus_eq_gcd_mul_weight_of_isExceptionalCurveOfFirstKind
     hij hi hj hmeet
@@ -1032,9 +1032,9 @@ theorem multiplicity_and_weight_eq_one_and_genus_eq_zero_of_isExceptionalCurveOf
     exact_mod_cast S.specialFiberComponentWeight_pos i
   have hge : (1 : ℤ) ≤ (S.specialFiberMultiplicity i : ℤ) *
       (S.specialFiberComponentWeight i : ℤ) := by nlinarith
-  have hg0 : genus S.C_to_K = 0 := by
-    have h3 : (0 : ℤ) ≤ (genus S.C_to_K : ℤ) := Int.natCast_nonneg _
-    have : (genus S.C_to_K : ℤ) = 0 := by omega
+  have hg0 : AlgebraicGeometry.genus S.C_to_K = 0 := by
+    have h3 : (0 : ℤ) ≤ (AlgebraicGeometry.genus S.C_to_K : ℤ) := Int.natCast_nonneg _
+    have : (AlgebraicGeometry.genus S.C_to_K : ℤ) = 0 := by omega
     exact_mod_cast this
   have hprodInt : (S.specialFiberMultiplicity i : ℤ) *
       (S.specialFiberComponentWeight i : ℤ) = 1 := by
@@ -1053,10 +1053,10 @@ fibre occurs in `X_k` with multiplicity one. -/
 theorem specialFiberMultiplicity_eq_one_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     ∀ Z : irreducibleComponents S.specialFiber, S.specialFiberMultiplicity Z = 1 := by
@@ -1076,13 +1076,13 @@ theorem specialFiberMultiplicity_eq_one_of_isExceptionalCurveOfFirstKind
 theorem genus_eq_zero_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
-    genus S.C_to_K = 0 :=
+    AlgebraicGeometry.genus S.C_to_K = 0 :=
   (S.multiplicity_and_weight_eq_one_and_genus_eq_zero_of_isExceptionalCurveOfFirstKind
     hij hi hj hmeet).2.2.2.2
 
@@ -1094,10 +1094,10 @@ is an isomorphism — so the intersection is a single rational point of `k`. -/
 theorem exists_section_fibreSubschemeToSpec_sup_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     ∃ f : (S.specialFiberComponentIdeal i ⊔
@@ -1133,17 +1133,17 @@ The projective line is the graded model `Proj k[T₀, T₁]`. -/
 theorem exists_iso_projectiveLineProj_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     ∀ Z : irreducibleComponents S.specialFiber,
       ∃ f : (S.specialFiberComponentIdeal Z).subscheme ⟶ Spec (.of S.k),
         (f ≫ Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)) =
           (S.specialFiberComponentIdeal Z).subschemeι ≫ S.X_to_R) ∧
-        ∃ e : projectiveLineProj S.k ≅ (S.specialFiberComponentIdeal Z).subscheme,
+        ∃ e : AlgebraicGeometry.projectiveLineProj S.k ≅ (S.specialFiberComponentIdeal Z).subscheme,
           e.hom ≫ f = projToSpecCoeff S.k 1 := by
   classical
   obtain ⟨hcover, -⟩ :=
@@ -1171,10 +1171,10 @@ chosen. -/
 theorem nonempty_fin_two_equiv_irreducibleComponents_of_isExceptionalCurveOfFirstKind
     {i j : irreducibleComponents S.specialFiber} (hij : i ≠ j)
     {κi κj : Type u} [Field κi] [Field κj]
-    {ei : projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
-    {ej : projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
-    (hi : (S.specialFiberComponentIdeal i).IsExceptionalCurveOfFirstKind κi ei)
-    (hj : (S.specialFiberComponentIdeal j).IsExceptionalCurveOfFirstKind κj ej)
+    {ei : AlgebraicGeometry.projectiveLineProj κi ≅ (S.specialFiberComponentIdeal i).subscheme}
+    {ej : AlgebraicGeometry.projectiveLineProj κj ≅ (S.specialFiberComponentIdeal j).subscheme}
+    (hi : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal i) κi ei))
+    (hj : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal j) κj ej))
     (hmeet : Nonempty
       (S.specialFiberComponentIdeal i ⊔ S.specialFiberComponentIdeal j).subscheme) :
     Nonempty (Fin 2 ≃ irreducibleComponents S.specialFiber) :=

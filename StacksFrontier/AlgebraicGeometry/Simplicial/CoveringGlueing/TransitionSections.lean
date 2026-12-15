@@ -21,6 +21,7 @@ of the module sheaf of `M` along the morphisms of the total site.
   transition of `M` along `φ` is the restriction map of the module sheaf of `M`.
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.transitionSiteFunctor_isCocontinuous
 attribute [local instance]
@@ -28,13 +29,13 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- Under the restriction–pushforward adjunction along `φ`, the pullback transition of `M`
@@ -160,3 +161,4 @@ theorem moduleSheafFunctor_map_transitionOfRestriction_app_apply
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

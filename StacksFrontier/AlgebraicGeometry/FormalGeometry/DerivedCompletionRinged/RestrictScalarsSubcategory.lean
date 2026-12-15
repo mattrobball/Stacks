@@ -85,10 +85,10 @@ def derivedCompleteRestrictScalars (α : O ⟶ O')
     (I : _root_.SheafOfModules.Submodule
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O)))) :
     ObjectProperty.FullSubcategory
-        (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-          (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I)) ⥤
+        (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+          (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I)) ⥤
       ObjectProperty.FullSubcategory
-        (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I) :=
+        (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I) :=
   ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙
       (_root_.SheafOfModules.restrictScalars.{u}
@@ -102,9 +102,9 @@ theorem derivedCompleteRestrictScalars_comp_ι (α : O ⟶ O')
     (I : _root_.SheafOfModules.Submodule
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O)))) :
     derivedCompleteRestrictScalars α I ⋙
-        ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I) =
-      ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-          (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I)) ⋙
+        ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I) =
+      ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+          (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I)) ⋙
         (_root_.SheafOfModules.restrictScalars.{u}
           (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory :=
   rfl
@@ -116,8 +116,8 @@ theorem derivedCompleteRestrictScalars_obj_obj (α : O ⟶ O')
     (I : _root_.SheafOfModules.Submodule
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))))
     (K : ObjectProperty.FullSubcategory
-      (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-        (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I))) :
+      (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+        (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I))) :
     ((derivedCompleteRestrictScalars α I).obj K).obj =
       (_root_.SheafOfModules.restrictScalars.{u}
         (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory.obj K.obj :=
@@ -130,8 +130,8 @@ theorem derivedCompleteRestrictScalars_map_hom (α : O ⟶ O')
     (I : _root_.SheafOfModules.Submodule
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))))
     {K L : ObjectProperty.FullSubcategory
-      (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-        (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I))} (g : K ⟶ L) :
+      (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+        (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I))} (g : K ⟶ L) :
     ((derivedCompleteRestrictScalars α I).map g).hom =
       (_root_.SheafOfModules.restrictScalars.{u}
         (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory.map g.hom :=

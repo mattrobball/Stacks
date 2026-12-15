@@ -48,11 +48,13 @@ of `L(π)` is `L(τ_{< n} E)⟦1⟧` and `L`, being exact, keeps `τ_{< n} E` in
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe vA uA vB uB wA wB
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type uA} [Category.{vA} C] [Abelian C] [HasDerivedCategory.{wA} C]
   {D : Type uB} [Category.{vB} D] [Abelian D] [HasDerivedCategory.{wB} D]
@@ -65,11 +67,12 @@ theorem isLE_obj_mapDerivedCategory (X : DerivedCategory C) (n : ℤ) (hX : X.Is
   rw [DerivedCategory.isLE_iff]
   intro i hi
   exact (F.map_isZero ((DerivedCategory.isLE_iff X n).1 hX i hi)).of_iso
-    ((F.mapDerivedCategoryHomologyIso i).app X)
+    (((mapDerivedCategoryHomologyIso F i)).app X)
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {A : Type uA} [Category.{vA} A] [Abelian A] [HasDerivedCategory.{wA} A]
   {B : Type uB} [Category.{vB} B] [Abelian B] [HasDerivedCategory.{wB} B]
@@ -84,8 +87,8 @@ transported along the identification of the right derived functor of the exact f
 `L⁺`. -/
 @[sga "4 V 2.2" "more general"]
 def mapDerivedCategoryPlusAdjunction :
-    L.mapDerivedCategoryPlus ⊣ R.rightDerivedFunctorPlus :=
-  adj.rightDerivedFunctorPlus.ofNatIsoLeft L.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+    (Functor.mapDerivedCategoryPlus L) ⊣ R.rightDerivedFunctorPlus :=
+  (rightDerivedFunctorPlus adj).ofNatIsoLeft (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus L)
 
 /-- The counit `L(R⁺ H) ⟶ H` of the adjunction `L⁺ ⊣ R⁺`, read in the unbounded derived
 category `D(B)`. -/
@@ -129,7 +132,7 @@ theorem bijective_precomp_map_truncGEπ (E : DerivedCategory A) (Y : DerivedCate
   have hT : T ∈ distTriang _ :=
     L.mapDerivedCategory.map_distinguished _ (t.triangleLTGE_distinguished n E)
   have h₁ : (T.obj₁).IsLE (n - 1) :=
-    L.isLE_obj_mapDerivedCategory _ (n - 1) (inferInstanceAs (t.IsLE _ (n - 1)))
+    (Functor.isLE_obj_mapDerivedCategory L _ (n - 1) (inferInstanceAs (t.IsLE _ (n - 1))))
   have h₁' : DerivedCategory.TStructure.t.IsLE ((T.obj₁)⟦(1 : ℤ)⟧) (n - 2) :=
     DerivedCategory.TStructure.t.isLE_shift _ (n - 1) 1 (n - 2) (by lia)
   constructor
@@ -229,3 +232,4 @@ theorem unboundedHomEquiv_naturality_right (E : DerivedCategory A) {H H' : Deriv
     Equiv.symm_apply_apply]
 
 end CategoryTheory.Adjunction
+end Stacks

@@ -40,9 +40,10 @@ mapping cone of `v`, read through the long exact cohomology sequence of the cone
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.UnboundedLeftDerivedFunctor
 
 universe d v' u u'
@@ -212,3 +213,4 @@ theorem homologyMap_tensorRight_of_isStrictlyLE
 end Deformation.ComplexLift
 
 end
+end Stacks

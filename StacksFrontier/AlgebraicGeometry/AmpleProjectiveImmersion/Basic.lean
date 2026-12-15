@@ -166,18 +166,18 @@ namespace Stacks.AmpleProjectiveImmersion
 
 /-- The hyperplane sheaf `𝒪(1)` on the integral model of projective `n`-space, in the universe
 of the base scheme. -/
-abbrev twistingSheafAtUniverse (n : ℕ) : (projectiveSpaceAtUniverse.{u} n).Modules := by
+abbrev twistingSheafAtUniverse (n : ℕ) : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Modules := by
   letI : GradedAlgebra
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) :=
     MvPolynomial.gradedAlgebra
-  exact ProjectiveSpectrum.Proj.twistingSheaf
+  exact AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
     (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) 1
 
 /-- The hyperplane sheaf `𝒪(1)` on projective `n`-space over a scheme `S`: the pullback of the
 degree-one twisting sheaf on the integral model along the projection to it. -/
 abbrev projectiveSpaceTwistingSheaf (n : ℕ) (S : Scheme.{u}) :
-    (projectiveSpaceOver n S).Modules :=
-  (Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse n S)).obj
+    (AlgebraicGeometry.projectiveSpaceOver n S).Modules :=
+  (Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).obj
     (twistingSheafAtUniverse n)
 
 /-! ### Immersions into a fibre product -/
@@ -194,32 +194,32 @@ theorem isImmersion_lift {X Y Z T : Scheme.{u}} {a : Y ⟶ T} {b : Z ⟶ T} (p :
 
 section Lift
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) {n : ℕ} (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+variable {X S : Scheme.{u}} (f : X ⟶ S) {n : ℕ} (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
 
 /-- The morphism `X ⟶ ℙⁿ_S` attached to a morphism `f : X ⟶ S` and a morphism `g` to the
 integral model of projective space. No compatibility has to be checked: `ℙⁿ_S` is a fibre product
 over the terminal scheme, so the condition is an equality of morphisms into a terminal object. -/
-def liftOver : X ⟶ projectiveSpaceOver n S :=
+def liftOver : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S :=
   pullback.lift f g (terminal.hom_ext _ _)
 
 /-- `liftOver f g` lies over `S` by construction. This is the clause of Tag 01VS asserting that
 the immersion is a morphism of `S`-schemes. -/
 @[simp] theorem liftOver_fst :
     liftOver f g ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f :=
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f :=
   pullback.lift_fst _ _ _
 
 /-- `liftOver f g` induces `g` on the integral model. -/
 @[simp] theorem liftOver_snd :
-    liftOver f g ≫ projectiveSpaceOver.toIntegralAtUniverse n S = g :=
+    liftOver f g ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S = g :=
   pullback.lift_snd _ _ _
 
 /-- **Every morphism to `ℙⁿ_S` over `S` is a `liftOver`.** So phrasing Tag 01VS through pairs
 loses nothing. -/
-theorem liftOver_eq (i : X ⟶ projectiveSpaceOver n S)
+theorem liftOver_eq (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (h : i ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f) :
-    liftOver f (i ≫ projectiveSpaceOver.toIntegralAtUniverse n S) = i :=
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f) :
+    liftOver f (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) = i :=
   pullback.hom_ext (by rw [liftOver_fst, h]) (by rw [liftOver_snd])
 
 /-- **If the structure morphism is an immersion then so is every `liftOver f g`.** The case
@@ -233,9 +233,9 @@ needs: `ℙⁿ_k ⟶ ℙⁿ_ℤ` is an immersion over `S = Spec k` and is not an
 condition left open below is not this one. -/
 theorem isImmersion_liftOver_of_isImmersion_integralModel [IsImmersion g] :
     IsImmersion (liftOver f g) := by
-  have : IsImmersion (liftOver f g ≫ projectiveSpaceOver.toIntegralAtUniverse n S) := by
+  have : IsImmersion (liftOver f g ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) := by
     rwa [liftOver_snd]
-  exact IsImmersion.of_comp (liftOver f g) (projectiveSpaceOver.toIntegralAtUniverse n S)
+  exact IsImmersion.of_comp (liftOver f g) (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
 
 /-- **The hyperplane sheaf of `ℙⁿ_S` pulled back along `liftOver f g` is the hyperplane sheaf of
 the integral model pulled back along `g`**, by pseudofunctoriality of the module pullback and
@@ -244,7 +244,7 @@ def liftOverTwistIso :
     (Scheme.Modules.pullback (liftOver f g)).obj (projectiveSpaceTwistingSheaf n S) ≅
       (Scheme.Modules.pullback g).obj (twistingSheafAtUniverse n) :=
   (Scheme.Modules.pullbackComp (liftOver f g)
-      (projectiveSpaceOver.toIntegralAtUniverse n S)).app (twistingSheafAtUniverse n) ≪≫
+      (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).app (twistingSheafAtUniverse n) ≪≫
     (Scheme.Modules.pullbackCongr (liftOver_snd f g)).app (twistingSheafAtUniverse n)
 
 end Lift
@@ -275,16 +275,16 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (M : X.Modules)
 integral model of some projective space such that the induced morphism to projective space over
 `S` is an immersion carrying the hyperplane sheaf to `M`. -/
 def HasImmersionTwist : Prop :=
-  ∃ (n : ℕ) (g : X ⟶ projectiveSpaceAtUniverse.{u} n), IsImmersion (liftOver f g) ∧
+  ∃ (n : ℕ) (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n), IsImmersion (liftOver f g) ∧
     Nonempty (M ≅
       (Scheme.Modules.pullback (liftOver f g)).obj (projectiveSpaceTwistingSheaf n S))
 
 /-- **Tag 01VS's conclusion at a single degree, verbatim**: an immersion into projective space
 over `S`, lying over `S`, pulling the hyperplane sheaf back to `M`. -/
 def HasImmersionTwistOver : Prop :=
-  ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S), IsImmersion i ∧
+  ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S), IsImmersion i ∧
     i ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
     Nonempty (M ≅ (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S))
 
 /-- **The pair form and the verbatim form of Tag 01VS's per-degree conclusion agree.** Forwards,
@@ -303,7 +303,7 @@ morphism is an immersion, every pullback of the hyperplane sheaf along a `liftOv
 Recorded because the reduction below would otherwise be a reduction to a condition not known to
 hold of anything. -/
 theorem hasImmersionTwist_pullback_of_isImmersion [IsImmersion f] {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     HasImmersionTwist f
       ((Scheme.Modules.pullback (liftOver f g)).obj (projectiveSpaceTwistingSheaf n S)) :=
   ⟨n, g, isImmersion_liftOver_of_isImmersion f g, ⟨Iso.refl _⟩⟩
@@ -333,10 +333,10 @@ def ImmersionTwistGap (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 private theorem exists_immersion_of_eventualImmersionTwist {pow : ℤ → X.Modules}
     (h : EventualImmersionTwist f pow) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (pow (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) := by
   obtain ⟨d₀, hd₀, hd⟩ := h
@@ -354,10 +354,10 @@ theorem exists_immersion_projectiveSpaceOver_of_isAmple (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     [hf : LocallyOfFiniteType f] (h : ImmersionTwistGap f L (tensorPowerModule X L)) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowerModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) := by
   exact exists_immersion_of_eventualImmersionTwist f (h hL hf)
@@ -373,10 +373,10 @@ theorem exists_immersion_projectiveSpaceOver_of_isAmple' (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     [hf : LocallyOfFiniteType f] (h : ImmersionTwistGap f L (Stacks.Ample.tensorPowModule X L)) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (Stacks.Ample.tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) := by
   exact exists_immersion_of_eventualImmersionTwist f (h hL hf)

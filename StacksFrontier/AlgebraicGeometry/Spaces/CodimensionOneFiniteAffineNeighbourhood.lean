@@ -62,13 +62,15 @@ against those equalities, so that [Stacks, Tag 0ABI] is read directly on the rel
 * [Stacks Project, Tag 04ZK](https://stacks.math.columbia.edu/tag/04ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -78,12 +80,12 @@ attribute [local instance] pointTopology
 `a(b⁻¹(u))` has a local ring of dimension at most one. Then some affine open of `U` containing
 `u` is invariant: it contains `a(r)` whenever it contains `b(r)`. -/
 private theorem exists_isAffineOpen_mem_forall_mem_of_isEquivalenceRelation
-    {T : Scheme.{u}} {R U : Over T} (a b : R ⟶ U) [IsEquivalenceRelation a b]
+    {T : AlgebraicGeometry.Scheme.{u}} {R U : Over T} (a b : R ⟶ U) [IsEquivalenceRelation a b]
     [_root_.AlgebraicGeometry.IsFinite a.left] [_root_.AlgebraicGeometry.IsFinite b.left]
-    [U.left.IsSeparated] [IsLocallyNoetherian U.left]
+    [U.left.IsSeparated] [AlgebraicGeometry.IsLocallyNoetherian U.left]
     (u : U.left)
     (hdim : ∀ r : R.left, b.left r = u → Ring.KrullDimLE 1 (U.left.presheaf.stalk (a.left r))) :
-    ∃ W : U.left.Opens, IsAffineOpen W ∧ u ∈ W ∧ ∀ r : R.left, b.left r ∈ W → a.left r ∈ W := by
+    ∃ W : U.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧ u ∈ W ∧ ∀ r : R.left, b.left r ∈ W → a.left r ∈ W := by
   let j : PreRelation R U := prod.lift a b
   have hjt : j.target = a := prod.lift_fst a b
   have hjs : j.source = b := prod.lift_snd a b
@@ -113,29 +115,29 @@ private theorem exists_isAffineOpen_mem_forall_mem_of_isEquivalenceRelation
         exact hdim r hr)
   exact ⟨W, hWaff, huW, hWinv⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The scheme underlying an object of the big fppf site of `S` is separated as soon as the
 presheaf it represents is a separated algebraic space. -/
 private theorem isSeparated_toScheme_obj_of_isAbsolutelySeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (U : BigFppfOver B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (U : BigFppfOver B S hS)
     (h : IsAbsolutelySeparated B S hS hZ (yoneda.obj U)) :
     ((BigFppfOver.toScheme B S hS).obj U).IsSeparated := by
   let γ : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let V : BigFppfOver B (⊤_ Scheme.{u}) hZ := (Over.map γ).obj U
-  have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ Scheme.{u}) hZ) :=
+  let V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := (Over.map γ).obj U
+  have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
     Over.mkIdTerminal
-  let e := (OverShriek.relocalizeYonedaIso γ).app U
-  have h1 : IsSeparated B (⊤_ Scheme.{u}) hZ (e.hom ≫ yoneda.map (hterm.from V)) :=
-    (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ Scheme.{u}) hZ
+  let e := (CategoryTheory.OverShriek.relocalizeYonedaIso γ).app U
+  have h1 : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (e.hom ≫ yoneda.map (hterm.from V)) :=
+    (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (hterm.isTerminalObj yoneda _) _).1 h
-  have h2 : IsSeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from V)) := by
-    have h := isSeparated_comp B (⊤_ Scheme.{u}) hZ e.inv _
-      (isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ e.inv) h1
+  have h2 : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map (hterm.from V)) := by
+    have h := isSeparated_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e.inv _
+      (isSeparated_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e.inv) h1
     rwa [Iso.inv_hom_id_assoc] at h
-  have h3 := (isSeparated_yoneda_map_iff B (⊤_ Scheme.{u}) hZ (hterm.from V)).1 h2
-  let m : (BigFppfOver.toScheme B S hS).obj U ⟶ ⊤_ Scheme.{u} :=
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (hterm.from V)
+  have h3 := (isSeparated_yoneda_map_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hterm.from V)).1 h2
+  let m : (BigFppfOver.toScheme B S hS).obj U ⟶ ⊤_ AlgebraicGeometry.Scheme.{u} :=
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (hterm.from V)
   have hm : m = terminal.from _ := terminal.hom_ext _ _
   exact ⟨hm ▸ h3⟩
 
@@ -160,11 +162,11 @@ private theorem exists_isAffineOpen_mem_forall_mem_of_isPullback
     [_root_.AlgebraicGeometry.IsFinite ((Over.post B.inclusion).map s).left]
     [_root_.AlgebraicGeometry.IsFinite ((Over.post B.inclusion).map t).left]
     [((Over.post (X := B.obj hS) B.inclusion).obj U).left.IsSeparated]
-    [IsLocallyNoetherian ((Over.post (X := B.obj hS) B.inclusion).obj U).left]
+    [AlgebraicGeometry.IsLocallyNoetherian ((Over.post (X := B.obj hS) B.inclusion).obj U).left]
     (x : points B S hS X) (hdim : localRingDimension B S hS x ≤ 1)
     (y₀ : points B S hS (yoneda.obj U)) (hy₀ : pointsMap B S hS (yoneda.obj U) g y₀ = x) :
     ∃ W : ((BigFppfOver.toScheme B S hS).obj U).Opens,
-      IsAffineOpen W ∧ pointsToScheme B S hS U y₀ ∈ W ∧
+      AlgebraicGeometry.IsAffineOpen W ∧ pointsToScheme B S hS U y₀ ∈ W ∧
         ∀ r : (BigFppfOver.toScheme B S hS).obj R,
           (BigFppfOver.toScheme B S hS).map t r ∈ W →
             (BigFppfOver.toScheme B S hS).map s r ∈ W := by
@@ -194,11 +196,11 @@ private theorem range_pointsMap_yoneda_openSubobjectHom (U : BigFppfOver B S hS)
   constructor
   · rintro ⟨w, rfl⟩
     have hmem : W.ι (pointsToScheme B S hS _ w) ∈ Set.range W.ι := ⟨_, rfl⟩
-    rw [Scheme.Opens.range_ι] at hmem
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι] at hmem
     rwa [Set.mem_preimage, pointsToScheme_pointsMap_yoneda, hTjW]
   · intro hz
     obtain ⟨q, hq⟩ : pointsToScheme B S hS U z ∈ Set.range W.ι := by
-      rwa [Scheme.Opens.range_ι]
+      rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ⟨_, pointsMap_yoneda_map_pointsEquivScheme_symm_eq B S hS
       (openSubobjectHom B S hS U W.ι inferInstance) q z (by rwa [hTjW])⟩
 
@@ -244,13 +246,13 @@ image is a base change of `g`. No tag is registered: this is one step of the sou
 theorem exists_isOpenSubspace_isFinite_isSurjective_affine_of_localRingDimension_le_one
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ X)
     (hgfin : IsFinite B S hS g) (hgsurj : IsSurjective B S hS g)
     (x : points B S hS X) (hdim : localRingDimension B S hS x ≤ 1) :
     ∃ (H : Subfunctor X) (W : BigFppfOver B S hS) (t : yoneda.obj W ⟶ H.toFunctor),
       IsOpenSubspace B S hS H ∧ x ∈ Set.range (pointsMap B S hS H.toFunctor H.ι) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧ IsFinite B S hS t ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧ IsFinite B S hS t ∧
         IsSurjective B S hS t := by
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   obtain ⟨hrep, hgrep⟩ := (isFinite_iff_representable B S hS g hU hX).1 hgfin
@@ -268,9 +270,9 @@ theorem exists_isOpenSubspace_isFinite_isSurjective_affine_of_localRingDimension
     isSeparated_toScheme_obj_of_isAbsolutelySeparated B S hS B.contains_terminal U
       (isAbsolutelySeparated_of_isSeparated B S hS B.contains_terminal hsep
         (isSeparated_of_isFinite B S hS g hU hX hgfin))
-  have : IsLocallyNoetherian ((Over.post (X := B.obj hS) B.inclusion).obj U).left :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((Over.post (X := B.obj hS) B.inclusion).obj U).left :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj U)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) U (Iso.refl _)).1
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) U (Iso.refl _)).1
       (isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hU hX g
         (isLocallyOfFiniteType_of_isFinite B S hS hU hX hgfin) hnoeth)
   -- A point of `U` over `x`, and an invariant affine open `W` of `U` containing it.
@@ -310,3 +312,4 @@ theorem exists_isOpenSubspace_isFinite_isSurjective_affine_of_localRingDimension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

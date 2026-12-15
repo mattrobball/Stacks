@@ -56,23 +56,23 @@ namespace Stacks.Refute09ZM
 variable (A : Type u) [CommRing A]
 
 /-- The `i`-th coordinate standard open `D(X i)` of the affine plane over `A`. -/
-def coordOpen (i : Fin 2) : (affinePlane A).Opens :=
-  PrimeSpectrum.basicOpen (MvPolynomial.X i : affinePlaneRing A)
+def coordOpen (i : Fin 2) : (AlgebraicGeometry.affinePlane A).Opens :=
+  PrimeSpectrum.basicOpen (MvPolynomial.X i : AlgebraicGeometry.affinePlaneRing A)
 
 /-- The punctured plane over `A`, as an open subscheme of the affine plane: the union of the two
 coordinate standard opens of `Spec A[x, y]`.  Over a field this is the complement of the origin,
 by `AlgebraicGeometry.coe_basicOpen_X_sup`. -/
-def puncturedOpen : (affinePlane A).Opens := coordOpen A 0 ⊔ coordOpen A 1
+def puncturedOpen : (AlgebraicGeometry.affinePlane A).Opens := coordOpen A 0 ⊔ coordOpen A 1
 
 /-- The punctured plane over `A` as a scheme in its own right. -/
 abbrev punctured : Scheme.{u} := (puncturedOpen A).toScheme
 
 /-- Each coordinate standard open of the affine plane is quasi-compact. -/
-theorem isCompact_coordOpen (i : Fin 2) : IsCompact (coordOpen A i : Set (affinePlane A)) :=
+theorem isCompact_coordOpen (i : Fin 2) : IsCompact (coordOpen A i : Set (AlgebraicGeometry.affinePlane A)) :=
   PrimeSpectrum.isCompact_basicOpen _
 
 /-- The punctured open of the affine plane is quasi-compact. -/
-theorem isCompact_puncturedOpen : IsCompact (puncturedOpen A : Set (affinePlane A)) := by
+theorem isCompact_puncturedOpen : IsCompact (puncturedOpen A : Set (AlgebraicGeometry.affinePlane A)) := by
   rw [puncturedOpen, Opens.coe_sup]
   exact (isCompact_coordOpen A 0).union (isCompact_coordOpen A 1)
 
@@ -90,7 +90,7 @@ section Map
 variable {A} {B : Type u} [CommRing B]
 
 /-- The morphism of affine planes induced by a ring homomorphism of the base rings. -/
-def specPlaneMap (phi : B →+* A) : affinePlane A ⟶ affinePlane B :=
+def specPlaneMap (phi : B →+* A) : AlgebraicGeometry.affinePlane A ⟶ AlgebraicGeometry.affinePlane B :=
   Spec.map (CommRingCat.ofHom (MvPolynomial.map (σ := Fin 2) phi))
 
 /-- The morphism of affine planes induced by a ring homomorphism is affine. -/
@@ -117,7 +117,7 @@ end Map
 /-- Over a field, the punctured open of the affine plane is not affine. -/
 theorem not_isAffineOpen_puncturedOpen_field (k : Type u) [Field k] :
     ¬ IsAffineOpen (puncturedOpen k) :=
-  not_isAffine_puncturedScheme (puncturedAffinePlaneOf k)
+  AlgebraicGeometry.not_isAffine_puncturedScheme (AlgebraicGeometry.puncturedAffinePlaneOf k)
 
 /-- **The punctured plane over any nonzero commutative ring is not affine.** -/
 theorem not_isAffineOpen_puncturedOpen [Nontrivial A] : ¬ IsAffineOpen (puncturedOpen A) := by

@@ -72,13 +72,15 @@ attributes and is therefore left unchanged.
 * [Stacks Project, Tag 0GFS](https://stacks.math.columbia.edu/tag/0GFS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- A presieve on an object in the image of a full functor that is surjective on objects on the
 nose is the image of its own pullback. One inclusion is Mathlib's `map_functorPullback`; the
@@ -97,8 +99,9 @@ theorem map_functorPullback_eq_self {C : Type*} {D : Type*} [Category C] [Catego
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
 
 /-! ### The precoverage, characterized without a presenting family -/
@@ -258,7 +261,7 @@ theorem topology_over_eq_inducedTopology (U : SpacesEtale B S hS X) :
     Precoverage.toGrothendieck_comap_eq_restrictedTopology (sliceToSmall B S hS U)
       (precoverage B S hS U.obj.left)
       (fun {_} {R} hR ↦ by
-        rwa [Presieve.map_functorPullback_eq_self _ (sliceToSmall_obj_surjective B S hS U) R]),
+        rwa [CategoryTheory.Presieve.map_functorPullback_eq_self _ (sliceToSmall_obj_surjective B S hS U) R]),
     Functor.restrictedTopology_eq_inducedTopology]
 
 /-- The functor `sliceToSmall` exhibits the slice of the spaces-étale site of `X` at `U`, with the
@@ -280,3 +283,4 @@ noncomputable def sheafOverEquivSmall (U : SpacesEtale B S hS X) (A : Type*) [Ca
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

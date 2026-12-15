@@ -33,19 +33,21 @@ along a tower of rings, as in [Stacks, Tag 0CQF], which are stated with
 
 @[expose] public noncomputable section
 
+namespace Stacks
 section CopiedMate
 
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp totalDerivedExtensionScalarsComp_comparison
   derivedExtensionScalarsAdjunction)
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### The mate relations of the composition isomorphism for derived extension of scalars -/
 
@@ -158,11 +160,11 @@ private theorem unit_merge_aux
     rw [reassoc_of% hM, ← Functor.map_comp, Iso.hom_inv_id_app,
       CategoryTheory.Functor.map_id, Category.comp_id]
   have hobj : ∀ P : CochainComplex (ModuleCat.{u} A) ℤ,
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app P ≫
           ((ModuleCat.restrictScalars.{u} f).mapHomologicalComplex (ComplexShape.up ℤ)).map
-              (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} g).mapHomologicalComplex
-                    (ComplexShape.up ℤ)).unit.app
+              (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g)
+                    (ComplexShape.up ℤ))).unit.app
                   (((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj P) ≫
                 ((ModuleCat.restrictScalars.{u} g).mapHomologicalComplex
@@ -174,8 +176,8 @@ private theorem unit_merge_aux
                 (ComplexShape.up ℤ)).hom.app
               (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj P) =
-        ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app P := by
+        ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+          (ComplexShape.up ℤ))).unit.app P := by
     intro P
     ext i : 1
     exact hmod (P.X i)
@@ -311,9 +313,9 @@ end RingTheory.TorIndependence
 end CopiedMate
 
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp derivedExtensionScalarsAdjunction)
 
 namespace StacksDraft.DerivedInverseLimit
@@ -391,3 +393,4 @@ theorem conjugateEquiv_totalDerivedExtensionScalarsComp_inv :
   rw [← key, Equiv.apply_symm_apply]
 
 end StacksDraft.DerivedInverseLimit
+end Stacks

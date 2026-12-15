@@ -59,13 +59,15 @@ on the coefficient ring `Λ`, carried by `AlgebraicGeometry.IsConstructibleModul
 * [Stacks Project, Tag 05PU](https://stacks.math.columbia.edu/tag/05PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v' v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A filtered colimit of finitely presentable objects with finitely presentable colimit is
 essentially constant with value the colimit. -/
@@ -75,7 +77,7 @@ private theorem exists_isEssentiallyConstantWith_of_isFinitelyPresentable
     (hcolim : IsFinitelyPresentable.{u + 1} t.pt)
     (hF : ∀ j, IsFinitelyPresentable.{u + 1} (F.obj j)) :
     ∃ (i : I) (r : t.pt ⟶ F.obj i),
-      EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
   have : IsCardinalFiltered I Cardinal.aleph0.{u + 1} :=
     (isCardinalFiltered_aleph0_iff I).2 ‹IsFiltered I›
   obtain ⟨i, r, hr⟩ :=
@@ -108,7 +110,7 @@ public theorem isEssentiallyConstantWith_of_isConstructibleSetSheaf_colimit
     (hF : ∀ i, IsConstructibleSetSheaf B X (F.obj i))
     (hcolim : IsConstructibleSetSheaf B X t.pt) :
     ∃ (i : I) (r : t.pt ⟶ F.obj i),
-      EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
   exact exists_isEssentiallyConstantWith_of_isFinitelyPresentable ht
     (isFinitelyPresentable_of_isConstructibleSetSheaf B X h09Y9 _ hcolim)
     fun j ↦ isFinitelyPresentable_of_isConstructibleSetSheaf B X h09Y9 _ (hF j)
@@ -141,7 +143,7 @@ public theorem isEssentiallyConstantWith_of_isConstructibleAbelianSheaf_colimit
     (hF : ∀ i, IsConstructibleAbelianSheaf B X (F.obj i))
     (hcolim : IsConstructibleAbelianSheaf B X t.pt) :
     ∃ (i : I) (r : t.pt ⟶ F.obj i),
-      EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
   have hpres := hasFiniteShriekPresentation_of_isConstructibleModuleSheaf_int B X
   exact exists_isEssentiallyConstantWith_of_isFinitelyPresentable ht
     (isFinitelyPresentable_of_isConstructibleAbelianSheaf B X hpres _ hcolim)
@@ -179,7 +181,7 @@ public theorem isEssentiallyConstantWith_of_isConstructibleModuleSheaf_colimit
     (hF : ∀ i, IsConstructibleModuleSheaf B X R (F.obj i))
     (hcolim : IsConstructibleModuleSheaf B X R t.pt) :
     ∃ (i : I) (r : t.pt ⟶ F.obj i),
-      EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
   exact exists_isEssentiallyConstantWith_of_isFinitelyPresentable ht
     (isFinitelyPresentable_of_isConstructibleModuleSheaf B X R h095N _ hcolim)
     fun j ↦ isFinitelyPresentable_of_isConstructibleModuleSheaf B X R h095N _ (hF j)
@@ -187,3 +189,4 @@ public theorem isEssentiallyConstantWith_of_isConstructibleModuleSheaf_colimit
 end AlgebraicGeometry
 
 end
+end Stacks

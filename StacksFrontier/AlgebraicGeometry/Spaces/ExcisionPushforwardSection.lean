@@ -62,27 +62,29 @@ the graph of `β`.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 attribute [local instance high] hasPullbacks_presheaf_ExcisionPushforwardGluing
   hasPullback_presheaf_ExcisionPushforwardGluing
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : V ⟶ W) (h : Y ⟶ V)
 
 /-! ### The graph of a morphism to `V` -/
 
 /-- The graph of `β : P ⟶ V` inside the fibre product of `β ≫ f` with `f`. -/
 noncomputable def graphSection {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (β : P ⟶ V) :
-    P ⟶ pullback (β ≫ f) f :=
+    P ⟶ Limits.pullback (β ≫ f) f :=
   pullback.lift (𝟙 P) β (Category.id_comp _)
 
 /-- The first component of the graph of `β` is the identity. -/
@@ -138,7 +140,7 @@ variable (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
 
 /-- The morphism reading a section of `A ×_{β ≫ f, W} V` as a section of `V ×_W V`. -/
 noncomputable def graphKappa {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (β : P ⟶ V) :
-    pullback (β ≫ f) f ⟶ pullback f f :=
+    Limits.pullback (β ≫ f) f ⟶ Limits.pullback f f :=
   pullback.lift (pullback.fst (β ≫ f) f ≫ β) (pullback.snd (β ≫ f) f)
     (by rw [Category.assoc, pullback.condition])
 
@@ -158,10 +160,10 @@ include hV hW hY hf hsep hT hcompl hiso in
 /-- **Two lifts along `h` of the second projection which agree on the graph of `β` are
 equal.** -/
 theorem excisionGlue_ext_section {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (β : P ⟶ V)
-    (hP : IsAlgebraicSpace B S hS P) (m₁ m₂ : pullback (β ≫ f) f ⟶ Y)
+    (hP : IsAlgebraicSpace B S hS P) (m₁ m₂ : Limits.pullback (β ≫ f) f ⟶ Y)
     (hm₁ : m₁ ≫ h = pullback.snd (β ≫ f) f) (hm₂ : m₂ ≫ h = pullback.snd (β ≫ f) f)
     (hgraph : graphSection B S hS f β ≫ m₁ = graphSection B S hS f β ≫ m₂) : m₁ = m₂ := by
-  have hQ : IsAlgebraicSpace B S hS (pullback (β ≫ f) f) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback (β ≫ f) f) :=
     isAlgebraicSpace_pullback B S hS (β ≫ f) f hP hV hW
   have hback : ((diagOpen B S hS f).preimage (graphKappa B S hS f β)).ι ≫
       pullback.fst (β ≫ f) f ≫ graphSection B S hS f β =
@@ -201,3 +203,4 @@ theorem relativeMorphism_ext_of_pairEval {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

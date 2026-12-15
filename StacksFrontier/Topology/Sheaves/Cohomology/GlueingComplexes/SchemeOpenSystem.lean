@@ -339,7 +339,7 @@ theorem exists_res_eq_of_le_sup (F : DerivedModules X.toRingedSpace) {W₁ W₂ 
   exists_restrict_eq_of_compatible (X.homOfLE h₁).toLRSHom.toShHom
     (X.homOfLE h₂).toLRSHom.toShHom (X.homOfLE (inf_le_left : W₁ ⊓ W₂ ≤ W₁)).toLRSHom.toShHom
     (X.homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).toLRSHom.toShHom
-    (Scheme.isPullback_toShHom (isPullback_opens_inf_le h₁ h₂))
+    (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf_le h₁ h₂))
     (range_homOfLE_union h₁ h₂ hcov) W.ι.toLRSHom.toShHom W₁.ι.toLRSHom.toShHom
     W₂.ι.toLRSHom.toShHom (W₁ ⊓ W₂).ι.toLRSHom.toShHom
     (congrArg (fun m : W₁.toScheme ⟶ X ↦ m.toLRSHom.toShHom) (X.homOfLE_ι h₁))
@@ -373,7 +373,7 @@ theorem eq_of_res_eq (F : DerivedModules X.toRingedSpace) {W₁ W₂ W : X.Opens
   eq_of_restrict_eq (X.homOfLE h₁).toLRSHom.toShHom
     (X.homOfLE h₂).toLRSHom.toShHom (X.homOfLE (inf_le_left : W₁ ⊓ W₂ ≤ W₁)).toLRSHom.toShHom
     (X.homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).toLRSHom.toShHom
-    (Scheme.isPullback_toShHom (isPullback_opens_inf_le h₁ h₂))
+    (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf_le h₁ h₂))
     (range_homOfLE_union h₁ h₂ hcov) W.ι.toLRSHom.toShHom W₁.ι.toLRSHom.toShHom
     W₂.ι.toLRSHom.toShHom (W₁ ⊓ W₂).ι.toLRSHom.toShHom
     (congrArg (fun m : W₁.toScheme ⟶ X ↦ m.toLRSHom.toShHom) (X.homOfLE_ι h₁))
@@ -429,7 +429,7 @@ def glueIso :
 variable (G : Glueing Y.ι.toLRSHom.toShHom V.ι.toLRSHom.toShHom
   (X.homOfLE (inf_le_left : Y ⊓ V ≤ Y)).toLRSHom.toShHom
   (X.homOfLE (inf_le_right : Y ⊓ V ≤ V)).toLRSHom.toShHom
-  (Scheme.isPullback_toShHom (isPullback_opens_inf Y V)).w
+  (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf Y V)).w
   ((derivedRestrict Y.ι.toLRSHom.toShHom).obj sol.F) (S.obj V hV) (glueIso sol hV hYV))
 
 /-- The glued object, identified with `K_W` on the opens `W ≤ Y` through the solution over `Y`. -/
@@ -486,13 +486,13 @@ theorem leftIso_inf_eq :
       (overlapIso Y.ι.toLRSHom.toShHom V.ι.toLRSHom.toShHom
         (X.homOfLE (inf_le_left : Y ⊓ V ≤ Y)).toLRSHom.toShHom
         (X.homOfLE (inf_le_right : Y ⊓ V ≤ V)).toLRSHom.toShHom
-        (Scheme.isPullback_toShHom (isPullback_opens_inf Y V)).w).hom.app G.F ≫
+        (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf Y V)).w).hom.app G.F ≫
       (derivedRestrict (X.homOfLE (inf_le_right : Y ⊓ V ≤ V)).toLRSHom.toShHom).map G.g.hom :=
     G.compatible
   have hov := congrArg (fun i => i.hom.app G.F) (overlapIso_eq_factorIso Y.ι.toLRSHom.toShHom
     V.ι.toLRSHom.toShHom (X.homOfLE (inf_le_left : Y ⊓ V ≤ Y)).toLRSHom.toShHom
     (X.homOfLE (inf_le_right : Y ⊓ V ≤ V)).toLRSHom.toShHom
-    (Scheme.isPullback_toShHom (isPullback_opens_inf Y V)).w (Y ⊓ V).ι.toLRSHom.toShHom
+    (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf Y V)).w (Y ⊓ V).ι.toLRSHom.toShHom
     (congrArg (fun m : (Y ⊓ V).toScheme ⟶ X ↦ m.toLRSHom.toShHom)
       (X.homOfLE_ι (inf_le_left : Y ⊓ V ≤ Y)))
     (congrArg (fun m : (Y ⊓ V).toScheme ⟶ X ↦ m.toLRSHom.toShHom)
@@ -524,7 +524,7 @@ theorem SolutionOver.nonempty_sup (hB : ∀ {W' W : X.Opens}, W' ≤ W → B W �
   obtain ⟨G⟩ := exists_glueing Y.ι.toLRSHom.toShHom V.ι.toLRSHom.toShHom
     (X.homOfLE (inf_le_left : Y ⊓ V ≤ Y)).toLRSHom.toShHom
     (X.homOfLE (inf_le_right : Y ⊓ V ≤ V)).toLRSHom.toShHom
-    (Scheme.isPullback_toShHom (isPullback_opens_inf Y V))
+    (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf Y V))
     ((derivedRestrict Y.ι.toLRSHom.toShHom).obj sol.F) (S.obj V hV) (glueIso sol hV hYV)
   have key : ∀ (W : X.Opens) (hWY : W ≤ Y ⊔ V) (hW : B W),
       ∃ φ : (derivedRestrict W.ι.toLRSHom.toShHom).obj G.F ⟶ S.obj W hW, IsIso φ ∧

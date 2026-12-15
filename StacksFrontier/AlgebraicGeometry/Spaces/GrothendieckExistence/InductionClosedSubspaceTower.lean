@@ -30,6 +30,7 @@ propositions `AlgebraicGeometry.Space.CompletionProperOverIsEquivalence` and
   Stacks 08BE and Stacks 08B9.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -37,17 +38,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The inclusion of a join of two submodules is killed by a morphism exactly when both
@@ -172,7 +174,7 @@ attribute [local instance] AlgebraicGeometry.Space.epi_submoduleQuotientMapOfLE
 
 section Subspaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
 
 /-- The annihilator of a module `N` lies in the kernel of every map `𝒪_X ⟶ N`. -/
 theorem annihilatorIdealSheaf_le_ker {N : Modules.{u, u} B S hS X.obj X.property}
@@ -219,8 +221,8 @@ end Subspaces
 
 section Tower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ schemeSpace V)
@@ -313,7 +315,7 @@ def idealPowerQuotientCokernelIso (n : ℕ) (P Q : (structureSheafModule B S hS 
     refine (cancel_epi (cokernel.π (C := Modules.{u, u} B S hS X.obj X.property) Q.ι)).1 ?_
     simp
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- Precomposed with the quotient map from `𝒪_X / P`, `idealPowerQuotientCokernelIso` is the
 projection `𝒪_X / P ⟶ 𝒪_X / Q`. -/
@@ -340,7 +342,7 @@ theorem definingIdealSheaf_tower_eq_sup (Z : ℕ → ClosedSubspaces B S hS X.ob
   rw [hZ, definingIdealSheaf_schemeTheoreticIntersection,
     idealPowerMultiple_structureSheafModule_eq_definingIdealSheaf]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- `𝒪_X / 𝓘_Z` is coherent for every closed subspace `Z`. -/
 private theorem isCoherent_cokernel_definingIdealSheaf (hft : IsLocallyOfFiniteType B S hS f.hom)
     (Z : ClosedSubspaces B S hS X.obj) :
@@ -349,7 +351,7 @@ private theorem isCoherent_cokernel_definingIdealSheaf (hft : IsLocallyOfFiniteT
           (definingIdealSheaf B S hS X Z).ι) := by
   have hN := hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_schemeSpace V f hft
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hN⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hN⟩
   exact isCoherent_cokernel B S hS X.obj X.property
     (isCoherent_quasicoherentIdeal B S hS X hN
       ⟨_, isQuasicoherentOnSite_definingIdealSheaf B S hS X Z⟩)
@@ -369,7 +371,7 @@ theorem isCoherentAdicSystem_towerSystem (hft : IsLocallyOfFiniteType B S hS f.h
       (definingIdealSheaf_tower_eq_sup V I f Z hZeq (n + 1) (by omega)), ?_⟩
     exact π_idealPowerQuotientCokernelIso_hom V I f (n + 1) _ _ _
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- **`𝒪_X / 𝓘_Z` has support proper over `V`** when `Z` is proper over `V`: it is the direct
 image of `𝒪_Z`, so its support lies in `|Z|`. -/
 theorem hasProperSupport_cokernel_definingIdealSheaf (hft : IsLocallyOfFiniteType B S hS f.hom)
@@ -431,7 +433,7 @@ theorem π_towerProjection_app (Z : ℕ → ClosedSubspaces B S hS X.obj)
         (definingIdealSheaf B S hS X (Z (k + 1))).ι :=
   cokernel.π_desc _ _ _
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- Completion is bijective on morphisms into a coherent module with support proper over `V`,
 given Stacks 08B9. -/
 theorem completion_bijective_of_hasProperSupport (h08B9 : CompletionBijectiveOnHoms V I f)
@@ -466,7 +468,7 @@ theorem closedSubspaceTowerAlgebraizes_of_existence (h08B9 : CompletionBijective
   have hN :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_schemeSpace V f hft.1
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hN⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hN⟩
   have := h08BE hcomp hsep hft
   let E : CoherentAdicSystems B S hS X.obj X.property (idealKernel (pullbackRingHom B V f) I) :=
     ⟨towerSystem V I f Z hZeq, isCoherentAdicSystem_towerSystem V I f hft.1 Z hZle hZeq⟩
@@ -507,7 +509,7 @@ theorem closedSubspaceTowerAlgebraizes_of_existence (h08B9 : CompletionBijective
   have : Epi a.hom := Abelian.epi_of_cokernel_π_eq_zero _
     (congrArg (fun φ : M.obj ⟶ C => φ.hom) hp)
   -- the closed subspace
-  have hJk : (SheafOfModules.Submodule.ker a.hom).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hJk : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.Submodule.ker a.hom).toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso (SheafOfModules.Submodule.kerIsoKernel a.hom).symm
       (isCoherent_kernel B S hS X.obj X.property O.property M.obj.property
           a.hom).toIsQuasicoherentOnSite
@@ -564,3 +566,4 @@ end Tower
 end AlgebraicGeometry.Space
 
 end
+end Stacks

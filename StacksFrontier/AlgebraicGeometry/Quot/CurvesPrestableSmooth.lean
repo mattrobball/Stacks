@@ -45,13 +45,15 @@ inclusion followed by the structure morphism of Stacks 050D.
 * [Stacks Project, Tag 0E6V](https://stacks.math.columbia.edu/tag/0E6V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -91,3 +93,4 @@ theorem isSmoothOverIntegers_curvesPrestableOfGenus (g : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

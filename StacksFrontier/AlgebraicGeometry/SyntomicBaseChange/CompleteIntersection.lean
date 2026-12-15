@@ -33,7 +33,7 @@ namespace Stacks.SyntomicBaseChange
 
 /-- A regular sequence in a ring spans a proper ideal: the quotient by it is nonzero. -/
 theorem ofList_ne_top_of_isRegular {R : Type*} [CommRing R] {fs : List R}
-    (h : IsRegular R fs) : Ideal.ofList fs ≠ ⊤ := fun hc ↦
+    (h : RingTheory.Sequence.IsRegular R fs) : Ideal.ofList fs ≠ ⊤ := fun hc ↦
   h.top_ne_smul (by simp [hc])
 
 /-- **The two renderings of Definition 00SD agree.** For a field `k` and a `k`-algebra `S` in the

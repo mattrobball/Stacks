@@ -156,7 +156,7 @@ theorem properChowPushforward_integralComponentAt (j : ℤ) (w : W) :
     properPushforward_cycleAssociatedToClosedSubscheme_of_isClosedImmersion_comp,
     cycleAssociatedToClosedSubscheme_eq_of_iso C sX _ _ e he]
 
-variable [IsNoetherian X]
+variable [AlgebraicGeometry.IsNoetherian X]
 
 omit [LocallyOfFiniteType sW] [IsClosedImmersion h] [AlgebraicGeometry.IsNoetherian X] in
 /-- The class `[Z_x] ∈ CH_*(X) ⊗ 𝐐` of the integral closed subscheme through a point `x` of
@@ -221,7 +221,7 @@ end Span
 section Diagonal
 
 variable {C : ChowSituation.{u}} {X : Scheme.{u}} {f : X ⟶ C.S} [LocallyOfFiniteType f]
-  [IsNoetherian X] {ch : CoherentKZero X →+ DirectSum ℤ fun j => ℚ ⊗[ℤ] chowGroup C f j}
+  [AlgebraicGeometry.IsNoetherian X] {ch : AlgebraicGeometry.CoherentKZero X →+ DirectSum ℤ fun j => ℚ ⊗[ℤ] chowGroup C f j}
 
 omit [AlgebraicGeometry.IsNoetherian X] in
 /-- **The leading-term form of the two conditions of the proof of Stacks 0FEW gives
@@ -252,7 +252,7 @@ end Diagonal
 section Composite
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (a : Y ⟶ C.S) [LocallyOfFiniteType a]
-  (i : X ⟶ Y) [IsClosedImmersion i] (hY : IsRegular Y) [CompactSpace Y]
+  (i : X ⟶ Y) [IsClosedImmersion i] (hY : AlgebraicGeometry.IsRegular Y) [CompactSpace Y]
 
 /-- **The degree `j` part of the composition of Stacks 0FEW on `[ℱ]`, as a pushforward from a
 closed subscheme `Z` carrying `ℱ[0]`.** Let `g : Z ⟶ X` be a closed immersion and `E` the object
@@ -263,10 +263,10 @@ classes vanish. -/
 theorem coherentChowCharacter_mk_apply_eq_lTensor {Z : Scheme.{u}} {iZ : Z ⟶ Y}
     [IsClosedImmersion iZ] (g : Z ⟶ X) [IsClosedImmersion g] (hg : g ≫ i = iZ)
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
-    (E : supportedPerfectDerivedCategory iZ)
-    (hE : (singlePushforwardSupportedPerfectGeneral i hY F).obj = E.obj) (N : ℕ)
+    (E : AlgebraicGeometry.supportedPerfectDerivedCategory iZ)
+    (hE : (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F).obj = E.obj) (N : ℕ)
     (hN : ∀ p ≥ N + 1, supportedLocalizedChernChar C a isCompact_of_mem_irreducibleComponents
-      (singlePushforwardSupportedPerfectGeneral i hY F) p = 0) (j : ℤ) :
+      (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F) p = 0) (j : ℤ) :
     haveI := isNoetherian_of_compactSpace C a
     coherentChowCharacter C a i hY (KZero.mk _ F) j =
       ((properChowPushforward C (iZ ≫ a) (i ≫ a) g (by rw [← hg, Category.assoc]) j
@@ -285,7 +285,7 @@ theorem coherentChowCharacter_mk_apply_eq_lTensor {Z : Scheme.{u}} {iZ : Z ⟶ Y
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [supportedLocalizedChernChar_apply,
     supportedLocalizedPowerSum_eq_bivariantProperPushforward C a (j := g) rfl
-      isCompact_of_mem_irreducibleComponents E (singlePushforwardSupportedPerfectGeneral i hY F)
+      isCompact_of_mem_irreducibleComponents E (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F)
       hE p,
     rationalCapFundamentalClass_tmul_apply, capFundamentalClassAt_bivariantProperPushforward,
     LinearMap.lTensor_tmul, capFundamentalClassAt_apply]
@@ -340,8 +340,8 @@ theorem hasLeadingTermOnIntegral_coherentChowCharacter :
   have := isNoetherian_of_isClosedImmersion_of_compactSpace C a i
   intro x
   set F := (integralComponentDimLE C (i ≫ a) _ x rfl).obj with hFdef
-  have : _root_.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
-    CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+  have : Root.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
+    AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   obtain ⟨g, hgci, hg, e, he⟩ := Stacks.ChernCap42.exists_restrictionMorphism i x
   have := hgci
   have hι : ∀ w, i ((integralComponentAt x).subschemeι w) ∈
@@ -350,9 +350,9 @@ theorem hasLeadingTermOnIntegral_coherentChowCharacter :
       rw [← he, Category.assoc, Iso.hom_inv_id_assoc]
     refine ⟨e.hom w, ?_⟩
     rw [← hg, ← Scheme.Hom.comp_apply, h1, Scheme.Hom.comp_apply]
-  have hsupp : ∀ n : ℤ, _root_.SheafOfModules.supp
+  have hsupp : ∀ n : ℤ, SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (StrictlyPerfect.OXMod.{u, u} Y.toRingedSpace) n).obj
-        (singlePushforwardSupportedPerfectGeneral i hY F).obj) ⊆
+        (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F).obj) ⊆
         Set.range (integralComponentAt (i x)).subschemeι.base := by
     intro n y hy
     obtain ⟨z, rfl⟩ := supp_homology_singlePushforwardSupportedPerfect_subset i hY F n hy
@@ -367,9 +367,9 @@ theorem hasLeadingTermOnIntegral_coherentChowCharacter :
     obtain ⟨w, hw⟩ := hz
     rw [Scheme.Hom.comp_apply, ← hw]
     exact hι w
-  let E : supportedPerfectDerivedCategory (integralComponentAt (i x)).subschemeι :=
-    ⟨(singlePushforwardSupportedPerfectGeneral i hY F).obj,
-      (singlePushforwardSupportedPerfectGeneral i hY F).property.1, hsupp⟩
+  let E : AlgebraicGeometry.supportedPerfectDerivedCategory (integralComponentAt (i x)).subschemeι :=
+    ⟨(AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F).obj,
+      (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F).property.1, hsupp⟩
   let K : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory Y :=
     ⟨E.obj, E.property.1⟩
   let eK : K.obj ≅
@@ -380,7 +380,7 @@ theorem hasLeadingTermOnIntegral_coherentChowCharacter :
     isDiagonalOnIntegralNear_of_isRegularImmersionChernFormula C a hY
       (isRegularImmersionChernFormula_of_compactSpace C) (i x) K eK
   obtain ⟨N₀, hN₀⟩ := exists_supportedLocalizedChernChar_eq_zero C a
-    isCompact_of_mem_irreducibleComponents (singlePushforwardSupportedPerfectGeneral i hY F)
+    isCompact_of_mem_irreducibleComponents (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F)
   obtain ⟨hi, hhi⟩ := exists_relativeDimension_le C a
   have hkξ : relativeDimension C.dimensionFunction a (i x) =
       relativeDimension C.dimensionFunction (i ≫ a) x :=
@@ -388,7 +388,7 @@ theorem hasLeadingTermOnIntegral_coherentChowCharacter :
   set k := relativeDimension C.dimensionFunction (i ≫ a) x with hk
   set N := max N₀ (hi - k).toNat with hNdef
   have hN : ∀ p ≥ N + 1, supportedLocalizedChernChar C a isCompact_of_mem_irreducibleComponents
-      (singlePushforwardSupportedPerfectGeneral i hY F) p = 0 := fun p hp => hN₀ p (by omega)
+      (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F) p = 0 := fun p hp => hN₀ p (by omega)
   have hbound : ∀ y : Y, relativeDimension C.dimensionFunction a y ≤
       relativeDimension C.dimensionFunction a (i x) + N := fun y => by
     have := hhi y
@@ -503,7 +503,7 @@ kernel lies in `⋂_k F_k K'₀(X) ⊗ 𝐐`
 is assumed. -/
 theorem injective_liftBaseChange_coherentChowCharacter_of_separated
     (hsep : haveI := isNoetherian_of_isClosedImmersion_of_compactSpace C a i
-      ∀ b : CoherentKZero X,
+      ∀ b : AlgebraicGeometry.CoherentKZero X,
         (∀ k : ℤ, ∃ m : ℤ, m ≠ 0 ∧ m • b ∈ coherentKZeroFiltration C (i ≫ a) k) →
           ∃ m : ℤ, m ≠ 0 ∧ m • b = 0) :
     Function.Injective ((coherentChowCharacter C a i hY).toIntLinearMap.liftBaseChange ℚ) := by

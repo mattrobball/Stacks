@@ -49,6 +49,7 @@ to be everything, and from the punctured plane not being affine.
 * [Stacks Project, Tag 01KX](https://stacks.math.columbia.edu/tag/01KX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -56,6 +57,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section CommRingBase
 
@@ -77,7 +79,7 @@ lemma generalLinearTwoFirstRowHom_X (j : Fin 2) :
 /-- The morphism `GL₂ → 𝔸²` given by `x ↦ a`, `y ↦ b`. -/
 noncomputable def generalLinearTwoToAffinePlane :
     generalLinearTwoScheme k ⟶ affinePlane k :=
-  Spec.map (CommRingCat.ofHom (generalLinearTwoFirstRowHom k))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (generalLinearTwoFirstRowHom k))
 
 section Sections
 
@@ -166,7 +168,7 @@ variable (k : Type u) [Field k]
 /-- The open immersion of the punctured plane has as image the complement of the origin. -/
 lemma range_puncturedAffinePlane_openImmersion (S : PuncturedAffinePlane.{u}) :
     Set.range S.openImmersion.base = {affinePlaneOrigin S.k}ᶜ :=
-  (Scheme.Opens.range_ι S.U).trans S.carrier_U
+  (AlgebraicGeometry.Scheme.Opens.range_ι S.U).trans S.carrier_U
 
 /-- The image of the first-row map on prime spectra is exactly the complement of the origin: a
 prime containing both `a` and `b` would contain the unit `ad - bc`, and conversely the two
@@ -202,7 +204,7 @@ punctured affine plane `U = Spec k[x, y] ∖ {(x, y)}` determined by `x ↦ a`, 
 @[stacks 01KX "gl2_to_punctured_plane"]
 noncomputable def generalLinearTwoToPuncturedPlane :
     generalLinearTwoScheme k ⟶ (puncturedAffinePlaneOf k).puncturedScheme :=
-  IsOpenImmersion.lift (puncturedAffinePlaneOf k).U.ι (generalLinearTwoToAffinePlane k)
+  AlgebraicGeometry.IsOpenImmersion.lift (puncturedAffinePlaneOf k).U.ι (generalLinearTwoToAffinePlane k)
     (range_generalLinearTwoToAffinePlane_subset k)
 
 /-- The morphism `GL₂ → U` followed by the open immersion `U → 𝔸²` is the morphism `GL₂ → 𝔸²`. -/
@@ -210,14 +212,14 @@ noncomputable def generalLinearTwoToPuncturedPlane :
 lemma generalLinearTwoToPuncturedPlane_comp_openImmersion :
     generalLinearTwoToPuncturedPlane k ≫ (puncturedAffinePlaneOf k).openImmersion =
       generalLinearTwoToAffinePlane k :=
-  IsOpenImmersion.lift_fac (puncturedAffinePlaneOf k).U.ι (generalLinearTwoToAffinePlane k)
+  AlgebraicGeometry.IsOpenImmersion.lift_fac (puncturedAffinePlaneOf k).U.ι (generalLinearTwoToAffinePlane k)
     (range_generalLinearTwoToAffinePlane_subset k)
 
 /-- **Stacks Project, Tag 01KX (gl2_to_punctured_plane_surjective).** The morphism from `GL₂` to
 the punctured affine plane is surjective. -/
 @[stacks 01KX "gl2_to_punctured_plane_surjective"]
 instance surjective_generalLinearTwoToPuncturedPlane :
-    Surjective (generalLinearTwoToPuncturedPlane k) := by
+    AlgebraicGeometry.Surjective (generalLinearTwoToPuncturedPlane k) := by
   refine ⟨fun y ↦ ?_⟩
   obtain ⟨z, hz⟩ : (puncturedAffinePlaneOf k).openImmersion.base y ∈
       Set.range (generalLinearTwoToAffinePlane k).base :=
@@ -233,19 +235,20 @@ to the punctured affine plane is contained in no affine open of the punctured pl
 everything, and the punctured plane is not affine. -/
 @[stacks 01KX "image_in_no_affine_open"]
 theorem not_range_subset_of_isAffineOpen
-    (V : ((puncturedAffinePlaneOf k).puncturedScheme).Opens) (hV : IsAffineOpen V) :
+    (V : ((puncturedAffinePlaneOf k).puncturedScheme).Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     ¬ Set.range (generalLinearTwoToPuncturedPlane k).base ⊆ (V : Set _) := by
   intro hsub
   obtain rfl : V = ⊤ := by
     refine TopologicalSpace.Opens.ext (Set.eq_univ_of_univ_subset ?_)
     rwa [← Set.range_eq_univ.mpr (generalLinearTwoToPuncturedPlane k).surjective]
-  have htop : IsAffine
+  have htop : AlgebraicGeometry.IsAffine
       (⊤ : ((puncturedAffinePlaneOf k).puncturedScheme).Opens).toScheme := hV
   exact not_isAffine_puncturedScheme (puncturedAffinePlaneOf k)
-    (IsAffine.of_isIso ((puncturedAffinePlaneOf k).puncturedScheme).topIso.inv)
+    (AlgebraicGeometry.IsAffine.of_isIso ((puncturedAffinePlaneOf k).puncturedScheme).topIso.inv)
 
 end Punctured
 
 end AlgebraicGeometry
 
 end
+end Stacks

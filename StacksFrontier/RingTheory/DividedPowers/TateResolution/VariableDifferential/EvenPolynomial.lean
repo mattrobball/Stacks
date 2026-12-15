@@ -12,7 +12,9 @@ and shows that both one-variable extensions are differential graded algebras.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 attribute [local implicit_reducible] TwistedModule
 
@@ -667,3 +669,4 @@ theorem oddExtensionDifferential_isDGA
     exact oddExtensionDifferential_leibniz 𝒜 dA d hd_odd f hf_grade hx hy
 
 end DividedPowers.TateResolution
+end Stacks

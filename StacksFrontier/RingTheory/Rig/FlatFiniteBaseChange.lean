@@ -43,11 +43,12 @@ this development is written with the base-changed factor on the right, so `C` ac
 * [Stacks Project, Tag 00HI](https://stacks.math.columbia.edu/tag/00HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -156,7 +157,7 @@ public theorem isNaivelyRigFlat_completedTensorProduct_of_finite
     [IsAdicComplete (I.map (algebraMap A B)) B] [Module.Finite A C]
     (hBw : TopologicalRing.IsWeaklyAdmissible B) (hCw : TopologicalRing.IsWeaklyAdmissible C)
     (hAB : Continuous (algebraMap A B)) (hAC : Continuous (algebraMap A C))
-    (hABadic : _root_.RingHom.IsAdic (algebraMap A B))
+    (hABadic : RingHom.IsAdic (algebraMap A B))
     (hABft : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A B))
     (hflat : ∀ a : A, IsTopologicallyNilpotent a →
       Module.Flat A (Localization.Away (algebraMap A B a))) :
@@ -213,7 +214,7 @@ public theorem isNaivelyRigFlat_completedTensorProduct_of_finite
   -- the extension of `I` avoids `p`
   have hJadic : _root_.IsAdic J :=
     (isIdealOfDefinition_iff_isAdic ⟨_, hLD⟩ J).1 hJdef
-  obtain ⟨m, hm⟩ := hJadic.exists_pow_le hLD 1
+  obtain ⟨m, hm⟩ := (IsAdic.exists_pow_le hJadic hLD 1)
   have hLDp : ¬ I.map (algebraMap A
       (TopologicalRing.CompletedTensorProduct (R := A) (M := B) (N := C))) ≤ p := by
     intro hle
@@ -239,3 +240,4 @@ public theorem isNaivelyRigFlat_completedTensorProduct_of_finite
 end Rig
 
 end
+end Stacks

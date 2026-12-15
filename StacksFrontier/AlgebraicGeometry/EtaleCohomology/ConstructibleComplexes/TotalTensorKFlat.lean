@@ -76,38 +76,38 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
   AlgebraicGeometry.SmallEtale.modStalkMonoidal
-  SheafOfModules.hasSheafify_commRingCat
-  SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
-  SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_commRingCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (max (u + 1) w)) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (max (u + 1) w)) [CommRing Λ]
   [(curriedTensor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive]
 
 /-! ### Joint faithfulness of the étale module stalks -/
 
 omit [(curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive] in
 /-- The geometric-point stalk functors with coefficients in `Λ`-modules are jointly faithful:
 the abelian-sheaf statement `AlgebraicGeometry.jointlyFaithful_etaleStalkSheafFiber` composed
 with the faithful `sheafCompose` along `forget₂`. -/
 @[sga "4 VIII 3.7" "special case"]
 public theorem jointlyFaithful_etaleModuleStalkFunctor :
-    JointlyFaithful (fun s : GeometricPoint X.obj =>
-      etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s) := by
+    JointlyFaithful (fun s : AlgebraicGeometry.GeometricPoint X.obj =>
+      AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s) := by
   refine ⟨fun {F G} {φ ψ} h => ?_⟩
-  apply (sheafCompose (SmallEtale.topology B X.obj X.property)
+  apply (sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (forget₂ (ModuleCat.{max (u + 1) w} Λ) AddCommGrpCat.{max (u + 1) w})).map_injective
-  refine (jointlyFaithful_etaleStalkSheafFiber.{u, w} B X.obj X.property).map_injective
+  refine (AlgebraicGeometry.jointlyFaithful_etaleStalkSheafFiber.{u, w} B X.obj X.property).map_injective
     fun s => ?_
-  have e := (geometricPointSitePoint B X.obj X.property s).sheafFiberCompIso
+  have e := (AlgebraicGeometry.geometricPointSitePoint B X.obj X.property s).sheafFiberCompIso
     (forget₂ (ModuleCat.{max (u + 1) w} Λ) AddCommGrpCat.{max (u + 1) w})
   have n1 := e.hom.naturality φ
   have n2 := e.hom.naturality ψ
@@ -128,15 +128,15 @@ local instance ab5OfSize_moduleCat : AB5OfSize.{u, u} (ModuleCat.{max (u + 1) w}
 /-! ### Exactness and acyclicity through the étale module stalks -/
 
 omit [(curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive] in
 /-- A sheaf of `Λ`-modules whose étale stalk at every geometric point vanishes vanishes. -/
 public theorem isZero_of_forall_isZero_etaleModuleStalk
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
-    (h : ∀ s : GeometricPoint X.obj,
-      IsZero ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj F)) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
+    (h : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      IsZero ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj F)) :
     IsZero F := by
   rw [IsZero.iff_id_eq_zero]
   refine (jointlyFaithful_etaleModuleStalkFunctor B X Λ).map_injective fun s => ?_
@@ -144,52 +144,52 @@ public theorem isZero_of_forall_isZero_etaleModuleStalk
   exact (h s).eq_of_src _ _
 
 omit [(curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive] in
 /-- A short complex of sheaves of `Λ`-modules whose étale stalk complexes are all exact is
 exact. -/
 public theorem exact_of_forall_etaleModuleStalk_exact
     (T : ShortComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
-    (h : ∀ s : GeometricPoint X.obj,
-      (T.map (etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s)).Exact) :
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+    (h : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      (T.map (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s)).Exact) :
     T.Exact := by
   rw [T.exact_iff_isZero_homology]
   refine isZero_of_forall_isZero_etaleModuleStalk B X Λ _ fun s => ?_
   exact IsZero.of_iso ((T.map _).exact_iff_isZero_homology.1 (h s))
-    (T.mapHomologyIso (etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s)).symm
+    (T.mapHomologyIso (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s)).symm
 
 omit [(curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive] in
 /-- Taking étale stalks carries an acyclic complex of sheaves of `Λ`-modules to an acyclic
 complex of `Λ`-modules. -/
-public theorem acyclic_map_etaleModuleStalk (s : GeometricPoint X.obj)
+public theorem acyclic_map_etaleModuleStalk (s : AlgebraicGeometry.GeometricPoint X.obj)
     {K : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (hK : K.Acyclic) :
-    (((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).mapHomologicalComplex
+    (((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K).Acyclic :=
   fun i => (HomologicalComplex.exactAt_iff _ i).2
     (((HomologicalComplex.exactAt_iff K i).1 (hK i)).map
-      (etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s))
+      (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s))
 
 omit [(curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive] in
 /-- A complex of sheaves of `Λ`-modules whose étale stalk complexes are all acyclic is
 acyclic. -/
 public theorem acyclic_of_forall_etaleModuleStalk_acyclic
     (K : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ)
-    (h : ∀ s : GeometricPoint X.obj,
-      (((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).mapHomologicalComplex
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ)
+    (h : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      (((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K).Acyclic) :
     K.Acyclic := fun i =>
   (HomologicalComplex.exactAt_iff K i).2
@@ -201,12 +201,12 @@ public theorem acyclic_of_forall_etaleModuleStalk_acyclic
 /-- Tensoring on the right with a fixed sheaf is additive: it is the value at that sheaf of the
 additive functor `curriedTensor`. -/
 local instance additive_tensorRight
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
     (MonoidalCategory.tensorRight M).Additive where
   map_add {F F'} f g := by
     change ((curriedTensor _).map (f + g)).app M = _
     rw [(curriedTensor
-      (Sheaf (SmallEtale.topology B X.obj X.property)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))).map_add]
     rfl
 
@@ -214,8 +214,8 @@ local instance additive_tensorRight
 
 /-- The étale module stalk functor is monoidal: it is the fibre of a point of the site, for
 which `AlgebraicGeometry.SmallEtale.modStalkMonoidal` supplies the structure. -/
-local instance monoidal_etaleModuleStalkFunctor (s : GeometricPoint X.obj) :
-    (etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).Monoidal :=
+local instance monoidal_etaleModuleStalkFunctor (s : AlgebraicGeometry.GeometricPoint X.obj) :
+    (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).Monoidal :=
   AlgebraicGeometry.SmallEtale.modStalkMonoidal.{u, w} B Λ X s
 
 /-- **The stalk functor is monoidal in the first variable.** Tensoring with a fixed sheaf `M`
@@ -223,13 +223,13 @@ and then taking the stalk at `s` is tensoring the stalk with the stalk of `M`, n
 first variable; the components are
 `AlgebraicGeometry.SmallEtale.modStalkTensorIso` and the squares commute by
 `CategoryTheory.Functor.LaxMonoidal.μ_natural_left`. -/
-public def stalkTensorRightIso (s : GeometricPoint X.obj)
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
-    etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s ⋙
+public def stalkTensorRightIso (s : AlgebraicGeometry.GeometricPoint X.obj)
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
+    AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s ⋙
         MonoidalCategory.tensorRight
-          ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) ≅
+          ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) ≅
       MonoidalCategory.tensorRight M ⋙
-        etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s :=
+        AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s :=
   NatIso.ofComponents
     (fun F => AlgebraicGeometry.SmallEtale.modStalkTensorIso.{u, w} B Λ X s F M)
     (fun f => Functor.LaxMonoidal.μ_natural_left _ f M)
@@ -245,28 +245,28 @@ private theorem exact_map_comp_of_natIso {C D : Type*} [Category C] [Category D]
     rw [ShortComplex.map_comp]
     exact (((HomologicalComplex.exactAt_iff G i).1 (hG i)).map Φ).map H'
 
-omit [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+omit [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive] in
 /-- **Tensoring with a stalkwise-flat sheaf is exact on complexes.** -/
 public theorem acyclic_rowComplex_of_flat_etaleModuleStalk
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
-    (hM : ∀ s : GeometricPoint X.obj,
-        Module.Flat Λ ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M))
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
+    (hM : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+        Module.Flat Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M))
     (G : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ)
     (hG : G.Acyclic) :
     (CochainComplex.KFlatBifunctor.rowComplex
         (curriedTensor
-          (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+          (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
         G M).Acyclic := by
   intro i
   rw [HomologicalComplex.exactAt_iff]
   refine exact_of_forall_etaleModuleStalk_exact B X Λ _ fun s => ?_
   have : Module.Flat Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) := hM s
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) := hM s
   have : PreservesFiniteColimits (MonoidalCategory.tensorRight
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M)) :=
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M)) :=
     preservesFiniteColimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight _)
   exact exact_map_comp_of_natIso G hG i _ _ (stalkTensorRightIso B X Λ s M)
 
@@ -275,12 +275,12 @@ public theorem acyclic_rowComplex_of_flat_etaleModuleStalk
 section KFlat
 
 variable
-  [∀ (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+  [∀ (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
-      (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ)]
-  [∀ K : HomologicalComplex₂ (Sheaf (SmallEtale.topology B X.obj X.property)
+  [∀ K : HomologicalComplex₂ (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ)) (ComplexShape.up ℤ) (ComplexShape.up ℤ),
     K.HasTotal (ComplexShape.up ℤ)]
 
@@ -289,55 +289,55 @@ open scoped MonoidalClosed.FunctorCategory in
 sheafification adjunction: the presheaf category is symmetric monoidal closed and
 sheafification is monoidal. -/
 local instance monoidalClosed_moduleSheaf :
-    MonoidalClosed (Sheaf (SmallEtale.topology B X.obj X.property)
+    MonoidalClosed (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) :=
   Monoidal.Reflective.monoidalClosed (sheafificationAdjunction _ _)
 
 /-- Sequential colimits are exact in the sheaf category: they are so in `Λ`-modules, and
 sheafification is a left adjoint which preserves finite limits. -/
 local instance hasExactColimitsOfShape_nat_moduleSheaf :
-    HasExactColimitsOfShape ℕ (Sheaf (SmallEtale.topology B X.obj X.property)
+    HasExactColimitsOfShape ℕ (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)) :=
   haveI : HasExactColimitsOfShape ℕ (ModuleCat.{max (u + 1) w} Λ) :=
     TwoTermComplex.hasExactColimitsOfShape_nat_moduleCat.{max (u + 1) w} (R := Λ)
   inferInstance
 
-omit [∀ (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+omit [∀ (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
-      (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ)]
-  [∀ K : HomologicalComplex₂ (Sheaf (SmallEtale.topology B X.obj X.property)
+  [∀ K : HomologicalComplex₂ (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) (ComplexShape.up ℤ) (ComplexShape.up ℤ),
     K.HasTotal (ComplexShape.up ℤ)]
   [(curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive] in
 /-- A sequential colimit of acyclic complexes of sheaves is acyclic. -/
 public theorem acyclic_of_isColimit_nat
-    (E : ℕ ⥤ CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (E : ℕ ⥤ CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)) ℤ) (c : Limits.Cocone E) (hc : Limits.IsColimit c)
     (hE : ∀ i, (E.obj i).Acyclic) : c.pt.Acyclic := fun n =>
   (CochainComplex.KFlat.acyclic_colimit E hE n).of_iso
     ((Limits.colimit.isColimit E).coconePointUniqueUpToIso hc)
 
-omit [∀ (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+omit [∀ (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
-      (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ)] in
 /-- **Stacks 06YQ for the étale sheaf tensor product.** A bounded-above complex of sheaves of
 `Λ`-modules all of whose terms have flat étale stalks is K-flat. -/
 public theorem kFlat_of_flat_etaleModuleStalk
-    (G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)) ℤ) (b : ℤ) [G.IsStrictlyLE b]
-    (hG : ∀ (i : ℤ) (s : GeometricPoint X.obj),
-        Module.Flat Λ ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
+    (hG : ∀ (i : ℤ) (s : AlgebraicGeometry.GeometricPoint X.obj),
+        Module.Flat Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
           B X Λ s).obj (G.X i))) :
     CochainComplex.KFlatBifunctor.KFlat
-      (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) G :=
   CochainComplex.KFlatBifunctor.kFlat_of_isStrictlyLE _ G b
     (fun Y => (ihom.adjunction Y).leftAdjoint_preservesColimits
@@ -349,79 +349,79 @@ public theorem kFlat_of_flat_etaleModuleStalk
 
 /-- The left-tensor companion of `stalkTensorRightIso`, by
 `CategoryTheory.Functor.LaxMonoidal.μ_natural_right`. -/
-public def stalkTensorLeftIso (s : GeometricPoint X.obj)
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
-    etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s ⋙
+public def stalkTensorLeftIso (s : AlgebraicGeometry.GeometricPoint X.obj)
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
+    AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s ⋙
         MonoidalCategory.tensorLeft
-          ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) ≅
+          ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) ≅
       MonoidalCategory.tensorLeft M ⋙
-        etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s :=
+        AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s :=
   NatIso.ofComponents
     (fun F => AlgebraicGeometry.SmallEtale.modStalkTensorIso.{u, w} B Λ X s M F)
     (fun f => Functor.LaxMonoidal.μ_natural_right _ M f)
 
-omit [∀ (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+omit [∀ (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
-      (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ)]
-  [∀ K : HomologicalComplex₂ (Sheaf (SmallEtale.topology B X.obj X.property)
+  [∀ K : HomologicalComplex₂ (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) (ComplexShape.up ℤ) (ComplexShape.up ℤ),
     K.HasTotal (ComplexShape.up ℤ)]
   [(curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive] in
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive] in
 /-- The left-tensor form of Deliverable 1: tensoring an acyclic complex on the left with a
 stalkwise-flat sheaf is acyclic. -/
 public theorem acyclic_rowComplex_flip_of_flat_etaleModuleStalk
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
-    (hM : ∀ s : GeometricPoint X.obj,
-        Module.Flat Λ ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M))
-    (G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
+    (hM : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+        Module.Flat Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M))
+    (G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)) ℤ) (hG : G.Acyclic) :
     (CochainComplex.KFlatBifunctor.rowComplex
-        (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+        (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ))).flip G M).Acyclic := by
   intro i
   rw [HomologicalComplex.exactAt_iff]
   refine exact_of_forall_etaleModuleStalk_exact B X Λ _ fun s => ?_
   have : Module.Flat Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) := hM s
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) := hM s
   exact exact_map_comp_of_natIso G hG i _ _ (stalkTensorLeftIso B X Λ s M)
 
 /-- The sheaf category is braided, the coefficient category being so. -/
-local instance braided_moduleSheaf : BraidedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+local instance braided_moduleSheaf : BraidedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) :=
   Sheaf.braidedCategory _ _
 
 /-- Transposing the tensor bifunctor keeps it additive in the first variable: that is
 additivity of `curriedTensor` in its second variable. -/
 local instance additive_curriedTensor_flip :
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).flip).Additive where
   map_add {_ _} _ _ :=
-    NatTrans.ext (funext fun F => ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+    NatTrans.ext (funext fun F => ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ))).obj F).map_add)
 
-omit [∀ (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+omit [∀ (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
-      (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ)] in
 /-- **Stacks 06YQ on the left.** The same hypotheses give left K-flatness, read through
 `CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip`. -/
 public theorem kFlatLeft_of_flat_etaleModuleStalk
-    [∀ (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    [∀ (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)) ℤ),
       HomologicalComplex.HasMapBifunctor P G
-        (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+        (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ))).flip (ComplexShape.up ℤ)]
-    (G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)) ℤ) (b : ℤ) [G.IsStrictlyLE b]
-    (hG : ∀ (i : ℤ) (s : GeometricPoint X.obj),
+    (hG : ∀ (i : ℤ) (s : AlgebraicGeometry.GeometricPoint X.obj),
         Module.Flat Λ
-          ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj (G.X i))) :
+          ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj (G.X i))) :
     CochainComplex.KFlatBifunctor.KFlatLeft
-      (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) G :=
   (CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip _ G).2
     (CochainComplex.KFlatBifunctor.kFlat_of_isStrictlyLE _ G b
@@ -443,31 +443,31 @@ section QuasiIso
 
 variable
   [∀ (P G : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ),
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
       (curriedTensor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
       (ComplexShape.up ℤ)]
 
 /-- The mirror of `HomologicalComplex.mapBifunctorMap_eq_map₂_comp`:
 the two one-variable maps compose to the two-variable one in the other order as well. -/
 public theorem mapBifunctorMap_snd_comp_mapBifunctorMap_fst
     {P P' G G' : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (f : P' ⟶ P) (g : G' ⟶ G) :
     HomologicalComplex.mapBifunctorMap (𝟙 P') g
           (curriedTensor
-            (Sheaf (SmallEtale.topology B X.obj X.property)
+            (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
               (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ) ≫
         HomologicalComplex.mapBifunctorMap f (𝟙 G)
           (curriedTensor
-            (Sheaf (SmallEtale.topology B X.obj X.property)
+            (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
               (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ) =
       HomologicalComplex.mapBifunctorMap f g
         (curriedTensor
-          (Sheaf (SmallEtale.topology B X.obj X.property)
+          (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
             (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ) := by
-  have hn := (((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+  have hn := (((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).map₂HomologicalComplex
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)).map f).naturality g
   exact hn.trans
@@ -476,26 +476,26 @@ public theorem mapBifunctorMap_snd_comp_mapBifunctorMap_fst
 /-- **The quasi-isomorphism comparison of two total complexes.** -/
 public theorem quasiIso_mapBifunctorMap
     {P P' G G' : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (f : P' ⟶ P) (g : G' ⟶ G) (hf : QuasiIso f) (hg : QuasiIso g)
     (hG : CochainComplex.KFlatBifunctor.KFlat
       (curriedTensor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) G)
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) G)
     (hP' : CochainComplex.KFlatBifunctor.KFlatLeft
       (curriedTensor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) P') :
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) P') :
     QuasiIso (HomologicalComplex.mapBifunctorMap f g
       (curriedTensor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
       (ComplexShape.up ℤ)) := by
   have h1 : QuasiIso (HomologicalComplex.mapBifunctorMap (𝟙 P') g
       (curriedTensor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
       (ComplexShape.up ℤ)) :=
     CochainComplex.KFlatBifunctor.quasiIso_of_kFlatLeft _ P' hP' g hg
   have h2 : QuasiIso (HomologicalComplex.mapBifunctorMap f (𝟙 G)
       (curriedTensor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
       (ComplexShape.up ℤ)) :=
     CochainComplex.KFlatBifunctor.quasiIso_of_kFlat _ G hG f hf
   rw [← mapBifunctorMap_snd_comp_mapBifunctorMap_fst B X Λ f g]

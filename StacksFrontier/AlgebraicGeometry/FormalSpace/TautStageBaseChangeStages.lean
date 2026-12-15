@@ -19,9 +19,10 @@ sheaves. Consequently every stage inclusion `Spec (R ⧸ J) ⟶ Spf R` is a repr
   representable thickening.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -75,7 +76,7 @@ monomorphism of schemes, and the sheafified Yoneda embedding preserves that. -/
 theorem mono_formalSpectrumDiagram_map' (D : QuotientSystem B S hS R)
     {I J : OrderDual { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }}
     (g : I ⟶ J) : Mono ((formalSpectrumDiagram D).map g) := by
-  apply Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
+  apply CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
     (BigFppfOver.topology B S hS) (BigFppfOver.toScheme B S hS)
   change Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g))))
   let : IsClosedImmersion
@@ -92,7 +93,7 @@ theorem formalSpectrumInclusion_isThickening'
     [Nonempty { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }]
     (D : QuotientSystem B S hS R)
     (J : OrderDual { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    (MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (formalSpectrumInclusion D J) := by
@@ -122,7 +123,7 @@ theorem formalSpectrumInclusion_isThickening'
   have hr := isThickening_colimitι B S hS E (fun {_ _} f => ht (H.map f))
     (formalSpectrum D) e (ULift.up J)
   have he' : colimit.ι (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up J) ≫ e.hom =
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up J) ≫ e.hom =
       formalSpectrumInclusion D J := he
   rwa [he'] at hr
 
@@ -142,3 +143,4 @@ variable [IsTopologicalRing C] [IsLinearTopology C C]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

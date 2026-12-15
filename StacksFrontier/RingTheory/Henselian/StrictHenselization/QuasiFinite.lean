@@ -5,6 +5,7 @@ public import StacksFrontier.RingTheory.Etale.FilteredColimit.Basic
 public import StacksFrontier.RingTheory.Henselian.StrictHenselization.Existence
 public import StacksFrontier.RingTheory.Henselian.Henselization.Existence
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -253,7 +254,7 @@ theorem CommAlgCat.ind_etale_atPrime (A B : Type u) [CommRing A] [CommRing B] [A
   · exact RingHom.etale_algebraMap.mpr
       (Algebra.Etale.of_isLocalizationAway (A := Localization.Away g) g)
 
-open CategoryTheory IsLocalRing in
+open CategoryTheory _root_.IsLocalRing in
 /-- **Stacks 05WR**, proved without the hypothesis `hmax`, which the statement of the lemma keeps
 because it is item (3) of the strict henselization of `R_p` but which this proof does not use: it
 is a consequence of the other three items, by Lemmas 04GP and 08HT. -/
@@ -535,7 +536,7 @@ private theorem strictHenselization_aux
     _ = (maximalIdeal Sqsh).comap (ee : Ssh →+* Sqsh) := by rw [hmax']
     _ = maximalIdeal Ssh := maximalIdeal_comap _
 
-open CategoryTheory IsLocalRing in
+open CategoryTheory _root_.IsLocalRing in
 /-- **The strict henselization of `S_q` for a quasi-finite ring map** (Stacks 05WR). Let `R → S` be
 of finite type, let `q` be a prime of `S` lying over `p` at which `R → S` is quasi-finite, and let
 `Rp`, `Sq` be the localizations. Let `Rsh` be a strict henselization of `Rp`: henselian, ind-étale
@@ -588,3 +589,4 @@ theorem Algebra.IsPushout.strictHenselization_and_finite_of_quasiFiniteAt
   strictHenselization_aux p q hind hmax hT π hπRsh hπSq
 
 end
+end Stacks

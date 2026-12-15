@@ -29,17 +29,19 @@ pair of maps into `Z` that agree on `T` agree is the restriction of exactly one 
 * [Stacks Project, Tag 0DLH](https://stacks.math.columbia.edu/tag/0DLH)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : ComplexesSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : ComplexesSituation B S hS}
 
 attribute [local instance] complexesCategory
 
@@ -57,7 +59,7 @@ theorem isSheaf_sliceTest_homOverPresheaf :
         (⟨P.T, E', hE', hX'⟩ : ComplexesObject D)) := by
   let : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
   have h := Stack.isSheaf_isomPresheaf_of_hasRepresentableDiagonal B S hS
-    (CatFiberedInGroupoids.mk (complexesBasedCategory D) (complexesFunctor_isFiberedInGroupoids D))
+    (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (complexesFunctor_isFiberedInGroupoids D))
     D.complexes_hasRepresentableDiagonal_proved P.T.left
     ⟨⟨P.T, P.E, P.relativelyPerfect, P.noNegativeFibreExt⟩, rfl⟩ ⟨⟨P.T, E', hE', hX'⟩, rfl⟩
   exact (Presheaf.isSheaf_of_iso_iff
@@ -303,3 +305,4 @@ end Descent
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

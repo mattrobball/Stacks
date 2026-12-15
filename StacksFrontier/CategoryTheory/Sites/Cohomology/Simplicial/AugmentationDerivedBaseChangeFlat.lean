@@ -64,8 +64,8 @@ existence statement.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance]
   Stacks.Cohomology.hasLeftDerivedFunctor_pullbackOnHomotopy_coefficientChange
@@ -92,10 +92,10 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 coefficient rings along `A_• ⟶ π^{-1}O`, whose underlying morphism of sites is the identity of
 `Δ × C`. This is the morphism whose derived pullback is
 `Stacks.SimplicialModules.derivedBaseChangeToProjectionRing`. -/
-abbrev augmentationToposHom : RingedToposSiteHom
+abbrev augmentationToposHom : AlgebraicGeometry.RingedToposSiteHom
     (Stacks.Cohomology.ringedTopos (projectionTopology C J) (projectionCommRing J O))
     (Stacks.Cohomology.ringedTopos (projectionTopology C J) (simplicialCommRingSheaf J A)) :=
-  RingedToposSiteHom.coefficientChange.{u, u, u} (projectionTopology C J)
+  AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} (projectionTopology C J)
     (augmentationCommRingMap J ε)
 
 /-- **`- ⊗_{A_•} π^{-1}O` on complexes**: degreewise extension of scalars along the augmentation,
@@ -135,7 +135,7 @@ def augmentationBaseChangeFlatIso
       (O := simplicialCommRingSheaf J A) (L.X i)) :
     (derivedBaseChangeToProjectionRing J ε).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj ((augmentationBaseChangeComplex J ε).obj L) :=
-  flatPullbackIso (augmentationToposHom J ε) (Functor.isMorphismOfSites_id _) L
+  flatPullbackIso (augmentationToposHom J ε) (CategoryTheory.Functor.isMorphismOfSites_id _) L
     (Stacks.SheafOfModules.kFlat_of_boundedAbove_of_flat.{u, u, u} _ L ⟨n, hLE⟩ hflat) hflat
 
 /-- **The representation is natural in the complex.** A map of cochain complexes of simplicial
@@ -155,7 +155,7 @@ lemma augmentationBaseChangeFlatIso_hom_naturality
         (augmentationBaseChangeFlatIso J ε L' n hLE' hflat').hom =
       (augmentationBaseChangeFlatIso J ε L n hLE hflat).hom ≫
         DerivedCategory.Q.map ((augmentationBaseChangeComplex J ε).map g) :=
-  flatPullbackIso_naturality (augmentationToposHom J ε) (Functor.isMorphismOfSites_id _) g _ _
+  flatPullbackIso_naturality (augmentationToposHom J ε) (CategoryTheory.Functor.isMorphismOfSites_id _) g _ _
     hflat hflat'
 
 /-- **`Lε^*(K)` is `Q` of a degreewise extension of scalars, for every `K` in `D(A_•)` bounded

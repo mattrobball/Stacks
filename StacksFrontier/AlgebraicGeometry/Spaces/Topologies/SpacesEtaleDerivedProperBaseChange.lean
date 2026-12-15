@@ -57,16 +57,18 @@ over an affine base along an affine base change.
 * [Stacks Project, Tag 0DG2](https://stacks.math.columbia.edu/tag/0DG2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Homology.DerivedSquare (derivedSquare totalRightDerived totalRightDerivedUnit)
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleAbelianInverseImage_additive
   bigToSmallAbelianInverseImage_additive
@@ -104,13 +106,13 @@ theorem isIso_spacesEtaleDerivedBaseChange_app_of_isGE {X Y X' Y' : T.Spaces} (f
     (E : DerivedCategory (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
       Ab.{u + 1})) (n : ℤ) (hE : E.IsGE n) (hT : HasTorsionCohomology T E) :
     IsIso ((spacesEtaleDerivedBaseChange T f g g' f' sq).app E) :=
-  NatTrans.isIso_app_of_isGE (spacesEtaleDerivedBaseChange T f g g' f' sq)
+  CategoryTheory.NatTrans.isIso_app_of_isGE (spacesEtaleDerivedBaseChange T f g g' f' sq)
     (fun L m hL ↦ by
       have := hL
-      exact Functor.isGE_obj_mapDerivedCategory _ _ m
+      exact CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ _ m
         (Stacks.DerivedFunctor.isGE_totalRightDerived_obj _ L m))
     (fun L m hL ↦ by
-      have := Functor.isGE_obj_mapDerivedCategory
+      have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory
         (CategoryTheory.Sites.abelianInverseImage (smallEtaleMorphism T g')) L m hL
       exact Stacks.DerivedFunctor.isGE_totalRightDerived_obj _ _ m)
     E n hE (fun q ↦ h _ (hT q))
@@ -244,8 +246,8 @@ cartesian square over `a`, the base change map is invertible at every bounded be
 torsion cohomology sheaves. -/
 def AffineBaseProperBaseChange : Prop :=
   ∀ ⦃V₀ W₀ : BigFppfOver T.fppfSite S T.fppf_mem⦄,
-    IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V₀) →
-    IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W₀) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V₀) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W₀) →
     ∀ ⦃Y Y'' : T.Spaces⦄ (fV : Y ⟶ Space.yonedaSpace T.fppfSite S T.fppf_mem V₀),
       Space.IsProper T.fppfSite S T.fppf_mem fV.hom →
       ∀ (a : Space.yonedaSpace T.fppfSite S T.fppf_mem W₀ ⟶
@@ -290,7 +292,7 @@ private theorem hasTorsionCohomology_of_iso {Y : T.Spaces}
 /-- The abelian base-change map of a cartesian square of algebraic spaces with `f` proper is
 invertible, given proper base change for étale sheaves of sets. -/
 private theorem isIso_spacesEtaleAbelianBaseChange_of_isProper
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     {X Y X' Y' : T.Spaces} (f : Y ⟶ X) (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
@@ -315,13 +317,13 @@ torsion cohomology sheaves. Then the base change map `g⁻¹ R f_* E ⟶ R f'_* 
 cartesian square over `f` is invertible at every bounded below `E` with torsion cohomology
 sheaves. -/
 theorem isIso_spacesEtaleDerivedBaseChange_app_of_isProper_of_affineCharts
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     {X Y : T.Spaces} (f : Y ⟶ X) (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
     (H : ∀ ⦃V₀ W₀ : BigFppfOver T.fppfSite S T.fppf_mem⦄,
-      IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V₀) →
-      IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W₀) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V₀) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W₀) →
       ∀ (v : Space.yonedaSpace T.fppfSite S T.fppf_mem V₀ ⟶ X),
         Space.IsEtale T.fppfSite S T.fppf_mem v.hom →
       ∀ (a : Space.yonedaSpace T.fppfSite S T.fppf_mem W₀ ⟶
@@ -376,10 +378,10 @@ theorem isIso_spacesEtaleDerivedBaseChange_app_of_isProper_of_affineCharts
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :=
     F.mapDerivedCategoryFactorsh.app _
   refine hYV _ n ?_ ?_
-  · have := Functor.isGE_obj_mapDerivedCategory F _ n hIE
+  · have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory F _ n hIE
     exact DerivedCategory.TStructure.t.isGE_of_iso eF n
   · exact hasTorsionCohomology_of_iso T eF fun p ↦
-      Stacks.Torsion.torsionSheafProperty_of_iso _ ((F.mapDerivedCategoryHomologyIso p).app _).symm
+      Stacks.Torsion.torsionSheafProperty_of_iso _ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F p)).app _).symm
         (torsionSheafProperty_smallEtaleAbelianInverseImage_of_isEtale T _ hv' _ (hIT p))
 
 /-- **Derived proper base change, from an affine base and an affine base change.** Assume proper
@@ -389,7 +391,7 @@ and derived proper base change over an affine base along an affine base change
 `g⁻¹ R f_* E ⟶ R f'_* (g')⁻¹ E` of a cartesian square with `f` proper is invertible at every
 bounded below `E` with torsion cohomology sheaves. -/
 theorem isIso_spacesEtaleDerivedBaseChange_app_of_isProper_of_affineBase
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     (haff : AffineBaseProperBaseChange T)
@@ -408,3 +410,4 @@ theorem isIso_spacesEtaleDerivedBaseChange_app_of_isProper_of_affineBase
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

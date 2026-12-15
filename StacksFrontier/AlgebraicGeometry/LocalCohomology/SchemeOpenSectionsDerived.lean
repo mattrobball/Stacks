@@ -88,7 +88,7 @@ noncomputable abbrev imageTop : X.Opens :=
 
 /-- `imageTop X V` is `V`. -/
 theorem imageTop_eq : imageTop X V = V :=
-  jFun_obj_top (asRingSheafedSpace X.toRingedSpace) V
+  AlgebraicGeometry.jFun_obj_top (asRingSheafedSpace X.toRingedSpace) V
 
 /-! ### The comparison over the sections on the open -/
 

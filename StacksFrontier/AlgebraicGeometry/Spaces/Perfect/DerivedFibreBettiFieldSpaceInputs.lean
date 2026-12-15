@@ -34,13 +34,15 @@ the comparison of two geometric points above one point of `|X|` consumes.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Every derived category below is Mathlib's standard model, the one
 `AlgebraicGeometry.Space.geometricFibreBetti` is stated at. -/
@@ -48,7 +50,7 @@ local instance (priority := 10000) standardDerivedModel (C : Type*) [Category* C
     HasDerivedCategory C :=
   HasDerivedCategory.standard C
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The cohomology of a derived pullback along a flat morphism -/
 
@@ -102,7 +104,7 @@ def homologyDerivedPullbackIsoOfIsFlat (f : X ⟶ Y) (hf : IsFlat B S hS f.hom) 
         (Stacks.Homology.mapHomotopyCategoryIso (eqToIso hF) (ComplexShape.up ℤ))
         DerivedCategory.Qh)
   (DerivedCategory.homologyFunctor _ i).mapIso (eD.app M) ≪≫
-    ((structureModulePullback B S hS f).mapDerivedCategoryHomologyIso i).app M
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (structureModulePullback B S hS f) i)).app M
 
 end Flat
 
@@ -128,11 +130,11 @@ theorem isFlat_yoneda_map_fieldValuedPoint {G : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     (κ : q.siteObject ⟶ p.siteObject) :
     IsFlat B S hS (yoneda.map κ) := by
   refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-    _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget κ).2 ?_
+    Flat.isEtaleLocalOnSourceAndTarget κ).2 ?_
   let _ : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
-    change Subsingleton (Spec (.of p.carrier)); infer_instance
-  let _ : IsIntegral ((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
-    change IsIntegral (Spec (.of p.carrier)); infer_instance
+    change Subsingleton (AlgebraicGeometry.Spec (.of p.carrier)); infer_instance
+  let _ : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
+    change AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of p.carrier)); infer_instance
   infer_instance
 
 /-- The morphism of algebraic spaces presented by a field-valued point of the space of a field
@@ -151,7 +153,7 @@ theorem isField_geometricStalkRing_fieldValuedPointSpace (p : FieldValuedPoint B
     IsField (geometricStalkRing B S hS (X := fieldValuedPointSpace B S hS p) z) :=
   (pointStalkRingEquiv B S hS (fieldValuedPointSpace B S hS p) z).isField
     (isField_etaleLocalRing_yoneda p.siteObject
-      (fun x => _root_.AlgebraicGeometry.isField_stalk_Spec_field p.carrier x) z)
+      (fun x => isField_stalk_Spec_field p.carrier x) z)
 
 end FieldSpace
 
@@ -175,11 +177,11 @@ theorem geometricFibreBetti_eq_finrank_idChart
             ((fieldPullback B S hS x.val).obj E)).val.obj
           (op (idChart B S hS x.val.siteObject))) := by
   have := x.property
-  refine Eq.trans ((((Stacks.sheafModuleFiberOfCommRing
+  refine Eq.trans ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.sheafModuleFiberOfCommRing
       (etaleSitePoint B S hS (fieldValuedPointSpace B S hS x.val).obj
         (tautologicalGeometricPoint B S hS x) (fieldValuedPointSpace B S hS x.val).property)
       (smallEtaleRingedTopos B S hS
-        (fieldValuedPointSpace B S hS x.val)).O).mapDerivedCategoryHomologyIso i).app
+        (fieldValuedPointSpace B S hS x.val)).O) i)).app
     ((fieldPullback B S hS x.val).obj E)).toLinearEquiv.finrank_eq) ?_
   exact (finrank_idChart_eq_finrank_moduleStalk B S hS x.val
     (tautologicalGeometricPoint B S hS x)
@@ -190,3 +192,4 @@ theorem geometricFibreBetti_eq_finrank_idChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

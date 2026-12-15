@@ -152,11 +152,11 @@ open Stacks.DerivedTensor.ExtensionByZero (restriction restrictionComplex
 
 universe d u
 
-attribute [local instance] RingedSite.ringSheafSectionsCommRing
-  RingedSite.presheafOfModulesMonoidalCategory
-  RingedSite.curriedTensorPreservesZeroMorphisms
-  RingedSite.curriedTensorObjPreservesZeroMorphisms
-  RingedSite.ringSheafOverSectionsCommRing
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
+  Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
+  Stacks.AlgebraicGeometry.RingedSite.ringSheafOverSectionsCommRing
   Stacks.hasSheafCompose_forget₂_commRingCat
 
 namespace CategoryTheory.Functor
@@ -169,7 +169,7 @@ variable {C₁ : Type*} [Category C₁] [Abelian C₁] [HasDerivedCategory.{d} C
 induced by is natural**, read through the inverse of that identification: the class of the
 restriction of a morphism of complexes followed by the inverse identification is the inverse
 identification followed by the derived functor applied to the class of the morphism. -/
-lemma mapDerivedCategoryFactors_inv_naturality {K L : CochainComplex C₁ ℤ} (f : K ⟶ L) :
+lemma _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_naturality {K L : CochainComplex C₁ ℤ} (f : K ⟶ L) :
     DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map f) ≫
         (F.mapDerivedCategoryFactors.app L).inv =
       (F.mapDerivedCategoryFactors.app K).inv ≫
@@ -198,7 +198,7 @@ attribute [local implicit_reducible]
   SheafOfModules.toSheaf
   SheafOfModules.forget
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify (X.J.over U) AddCommGrpCat.{u}]
   [(X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -225,28 +225,28 @@ the comparison at `(A, B)` followed by the map induced over `U` by the two restr
 This is the two one-variable squares of
 `StacksFrontier.CategoryTheory.Sites.Cohomology.TensorComplex.RestrictionNaturality` composed, the
 map of a bifunctor on a pair of morphisms being the composite of its two one-variable maps. -/
-lemma tensorComplexOverIso_hom_naturality (a : A ⟶ A') (b : B ⟶ B') :
-    restrictComplexMap X U
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso_hom_naturality (a : A ⟶ A') (b : B ⟶ B') :
+    Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U
           (((tensorComplex X.O).map a).app B ≫ ((tensorComplex X.O).obj A').map b) ≫
-        (tensorComplexOverIso X U A' B').hom =
-      (tensorComplexOverIso X U A B).hom ≫
-        (((tensorComplex (X.O.over U)).map (restrictComplexMap X U a)).app
-            (restrictComplex X B U) ≫
-          ((tensorComplex (X.O.over U)).obj (restrictComplex X A' U)).map
-            (restrictComplexMap X U b)) :=
-  (congrArg (fun z => z ≫ (tensorComplexOverIso X U A' B').hom)
+        (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A' B').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A B).hom ≫
+        (((tensorComplex (X.O.over U)).map (Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U a)).app
+            (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X B U) ≫
+          ((tensorComplex (X.O.over U)).obj (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X A' U)).map
+            (Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U b)) :=
+  (congrArg (fun z => z ≫ (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A' B').hom)
       (((SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
         (ComplexShape.up ℤ)).map_comp (((tensorComplex X.O).map a).app B)
           (((tensorComplex X.O).obj A').map b))).trans
     (((Category.assoc _ _ _).trans
-        (congrArg (fun z => restrictComplexMap X U (((tensorComplex X.O).map a).app B) ≫ z)
-          (tensorComplexOverIso_hom_naturality_right X U A' b))).trans
+        (congrArg (fun z => Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U (((tensorComplex X.O).map a).app B) ≫ z)
+          (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso_hom_naturality_right X U A' b))).trans
       (((Category.assoc _ _ _).symm.trans
           (congrArg (fun z => z ≫
-            ((tensorComplex (X.O.over U)).obj (restrictComplex X A' U)).map
-              (restrictComplexMap X U b))
-            (tensorComplexOverIso_hom_naturality_left X U a B))).trans
+            ((tensorComplex (X.O.over U)).obj (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X A' U)).map
+              (Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U b))
+            (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso_hom_naturality_left X U a B))).trans
         (Category.assoc _ _ _)))
 
 /-- **The restriction comparison of the total tensor complex is natural in both variables at
@@ -257,12 +257,12 @@ This is the spelling the naturality field
 `Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.comparison_naturality` of the derived
 tensor product datum of Stacks 06YU is stated in, and it is therefore the form in which the
 square above enters the transport of the comparison to the derived category. -/
-lemma tensorComplexOverIso_hom_naturality_mapBifunctorMap (a : A ⟶ A') (b : B ⟶ B') :
-    restrictComplexMap X U
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso_hom_naturality_mapBifunctorMap (a : A ⟶ A') (b : B ⟶ B') :
+    Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U
           (HomologicalComplex.mapBifunctorMap a b (sheafTensor.{u, u, u, u, u} X.O)
             (ComplexShape.up ℤ)) ≫
-        (tensorComplexOverIso X U A' B').hom =
-      (tensorComplexOverIso X U A B).hom ≫
+        (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A' B').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A B).hom ≫
         @HomologicalComplex.mapBifunctorMap
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.O.over U)))
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.O.over U)))
@@ -270,17 +270,17 @@ lemma tensorComplexOverIso_hom_naturality_mapBifunctorMap (a : A ⟶ A') (b : B 
           _ _ _ ℤ ℤ ℤ (ComplexShape.up ℤ) (ComplexShape.up ℤ)
           Preadditive.preadditiveHasZeroMorphisms Preadditive.preadditiveHasZeroMorphisms
           (SheafOfModules.instPreadditive (Stacks.SheafOfModules.Tensor.ringSheaf (X.O.over U)))
-          _ _ _ _ (restrictComplexMap X U a) (restrictComplexMap X U b)
+          _ _ _ _ (Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U a) (Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U b)
           (sheafTensor.{u, u, u, u, u} (X.O.over U))
           (Functor.preservesZeroMorphisms_of_additive _)
           (fun _ => Functor.preservesZeroMorphisms_of_additive _)
           (ComplexShape.up ℤ) inferInstance inferInstance inferInstance inferInstance :=
-  (congrArg (fun z => restrictComplexMap X U z ≫ (tensorComplexOverIso X U A' B').hom)
-      (HomologicalComplex.mapBifunctorMap_eq_map₂_comp (sheafTensor.{u, u, u, u, u} X.O)
+  (congrArg (fun z => Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U z ≫ (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A' B').hom)
+      (Stacks.HomologicalComplex.mapBifunctorMap_eq_map₂_comp (sheafTensor.{u, u, u, u, u} X.O)
         (ComplexShape.up ℤ) a b)).symm.trans
-    ((tensorComplexOverIso_hom_naturality X U a b).trans
-      (congrArg (fun z => (tensorComplexOverIso X U A B).hom ≫ z)
-        (@HomologicalComplex.mapBifunctorMap_eq_map₂_comp
+    ((Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso_hom_naturality X U a b).trans
+      (congrArg (fun z => (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A B).hom ≫ z)
+        (@Stacks.HomologicalComplex.mapBifunctorMap_eq_map₂_comp
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.O.over U)))
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.O.over U)))
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.O.over U)))
@@ -293,7 +293,7 @@ lemma tensorComplexOverIso_hom_naturality_mapBifunctorMap (a : A ⟶ A') (b : B 
           (fun _ => Functor.preservesZeroMorphisms_of_additive _)
           (ComplexShape.up ℤ) inferInstance inferInstance
           (Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor (X.O.over U))
-          (restrictComplexMap X U a) (restrictComplexMap X U b))))
+          (Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U a) (Stacks.AlgebraicGeometry.RingedSite.restrictComplexMap X U b))))
 
 end AlgebraicGeometry.RingedSite
 
@@ -307,7 +307,7 @@ This is the identity the `map_comp` fields of
 `Stacks.DerivedTensor.SliceRestriction.tensorRestrictSourceFunctor` and
 `Stacks.DerivedTensor.SliceRestriction.tensorRestrictTargetFunctor` are instances of, isolated
 so that a naturality square for a pair of morphisms can be split into its two variables. -/
-lemma bifunctorPairMap_comp {C₁ : Type*} [Category C₁] {C₂ : Type*} [Category C₂]
+lemma _root_.Stacks.CategoryTheory.Functor.bifunctorPairMap_comp {C₁ : Type*} [Category C₁] {C₂ : Type*} [Category C₂]
     {C₃ : Type*} [Category C₃] (H : C₁ ⥤ C₂ ⥤ C₃)
     {X₁ X₂ X₃ : C₁} {Y₁ Y₂ Y₃ : C₂} (u : X₁ ⟶ X₂) (u' : X₂ ⟶ X₃)
     (v : Y₁ ⟶ Y₂) (v' : Y₂ ⟶ Y₃) :
@@ -320,7 +320,7 @@ end CategoryTheory.Functor
 
 namespace Stacks.DerivedTensor.SliceRestriction
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -480,8 +480,8 @@ lemma tensorOver_mapDerivedCategoryFactors_inv_naturality
     ((restriction X U).mapDerivedCategory.map (DerivedCategory.Q.map a))
     ((restriction X U).mapDerivedCategoryFactors.app B).inv
     ((restriction X U).mapDerivedCategory.map (DerivedCategory.Q.map b))
-  rw [e₁, e₂, (restriction X U).mapDerivedCategoryFactors_inv_naturality a,
-    (restriction X U).mapDerivedCategoryFactors_inv_naturality b]
+  rw [e₁, e₂, (CategoryTheory.Functor.mapDerivedCategoryFactors_inv_naturality (restriction X U) a),
+    (CategoryTheory.Functor.mapDerivedCategoryFactors_inv_naturality (restriction X U) b)]
 
 end Stacks.DerivedTensor.SliceRestriction
 

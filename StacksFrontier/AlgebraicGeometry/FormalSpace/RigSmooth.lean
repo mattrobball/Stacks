@@ -51,11 +51,13 @@ universal-quantifier interface directly to consumers with no unfolding lemma.
 * [Stacks Project, Tag 0GCP](https://stacks.math.columbia.edu/tag/0GCP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,7 +65,7 @@ universe u
 morphism between affine, representable, étale charts of its source and target is induced by a
 rig-smooth continuous homomorphism of adic Noetherian topological rings. -/
 @[stacks 0GCP]
-abbrev IsRigSmooth (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsRigSmooth (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∀ (U V : FppfSheaf B S hS)
     (_hU : IsAffineFormalAlgebraicSpace B S hS U)
@@ -95,7 +97,7 @@ affine étale diagram over it: the two conditions are the same, which is what De
 says. -/
 @[stacks 0GCQ "conditions (1) and (2)"]
 theorem isRigSmooth_iff_hasPropertyOnEveryAffineEtaleDiagram (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     IsRigSmooth B S hS f ↔
       HasPropertyOnEveryAffineEtaleDiagram B S hS
         (fun R ↦ TopologicalRing.IsAdic R ∧ IsNoetherianRing R)
@@ -116,3 +118,4 @@ theorem isRigSmooth_iff_hasPropertyOnEveryAffineEtaleDiagram (B : BigFppfSite.{u
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

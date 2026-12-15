@@ -72,16 +72,18 @@ arbitrary algebraic space étale over `X` rather than a scheme.
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The graded algebra of the powers of a sheaf of ideals, along an étale morphism -/
 
@@ -535,3 +537,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

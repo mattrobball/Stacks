@@ -60,6 +60,7 @@ it.
 * [Stacks Project, Tag 05TN](https://stacks.math.columbia.edu/tag/05TN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v v' u u'
@@ -67,13 +68,14 @@ universe v v' u u'
 open CategoryTheory CategoryTheory.Limits
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
 /-- The bounded-below derived-category image of a bounded-below cochain complex, computed either
 through the bounded-below homotopy category or directly. -/
 def qhQIso (L : CochainComplex.Plus C) :
-    Qh.obj ((HomotopyCategory.Plus.quotient C).obj L) ≅ Q.obj L :=
+    DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient C).obj L) ≅ DerivedCategory.Plus.Q.obj L :=
   ObjectProperty.isoMk _ ((DerivedCategory.quotientCompQhIso C).app L.obj)
 
 /-- The underlying morphism of the comparison is the component of `quotientCompQhIso`. -/
@@ -85,32 +87,33 @@ lemma qhQIso_hom_hom (L : CochainComplex.Plus C) :
 /-- The underlying morphism of the image of a morphism under `Q`. -/
 @[simp]
 lemma Q_map_hom {L L' : CochainComplex.Plus C} (h : L ⟶ L') :
-    (Q.map h).hom = DerivedCategory.Q.map h.hom :=
+    (DerivedCategory.Plus.Q.map h).hom = DerivedCategory.Q.map h.hom :=
   rfl
 
 /-- The underlying morphism of the image of a morphism under `Qh`. -/
 @[simp]
 lemma Qh_map_hom {L L' : HomotopyCategory.Plus C} (h : L ⟶ L') :
-    (Qh.map h).hom = DerivedCategory.Qh.map h.hom :=
+    (DerivedCategory.Plus.Qh.map h).hom = DerivedCategory.Qh.map h.hom :=
   rfl
 
 /-- The underlying morphism of the image of a morphism under a single functor. -/
 @[simp]
 lemma singleFunctor_map_hom (n : ℤ) {X Y : C} (f : X ⟶ Y) :
-    ((singleFunctor C n).map f).hom =
+    ((DerivedCategory.Plus.singleFunctor C n).map f).hom =
       DerivedCategory.Q.map ((CochainComplex.singleFunctor C n).map f) :=
   rfl
 
 /-- The comparison between the two descriptions of the derived category is natural. -/
 @[reassoc]
 lemma qhQIso_naturality {L L' : CochainComplex.Plus C} (h : L ⟶ L') :
-    Qh.map ((HomotopyCategory.Plus.quotient C).map h) ≫ (qhQIso L').hom =
-      (qhQIso L).hom ≫ Q.map h :=
+    DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient C).map h) ≫ (qhQIso L').hom =
+      (qhQIso L).hom ≫ DerivedCategory.Plus.Q.map h :=
   ObjectProperty.hom_ext _ (DerivedCategory.quotientCompQhIso_hom_naturality h.hom)
 
 end DerivedCategory.Plus
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -126,7 +129,7 @@ omit [HasDerivedCategory C] in
 /-- The inclusion into the degree-zero term of a resolution is killed by the differential. -/
 @[reassoc (attr := simp)]
 lemma inclusionZero_comp_d {X : C} (J : InjectiveResolution X) :
-    J.inclusionZero ≫ J.cochainComplex.d 0 1 = 0 := by
+    (CategoryTheory.InjectiveResolution.inclusionZero J) ≫ J.cochainComplex.d 0 1 = 0 := by
   dsimp only [inclusionZero]
   rw [Category.assoc, J.ι'.comm 0 1]
   simp
@@ -137,7 +140,7 @@ resolutions. -/
 @[reassoc]
 lemma inclusionZero_comp_hom'_f_zero {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
-    J.inclusionZero ≫ φ.hom'.f 0 = f ≫ J'.inclusionZero := by
+    (CategoryTheory.InjectiveResolution.inclusionZero J) ≫ φ.hom'.f 0 = f ≫ (CategoryTheory.InjectiveResolution.inclusionZero J') := by
   have h := congrArg (fun g ↦ HomologicalComplex.Hom.f g 0) φ.ι'_comp_hom'
   simp only [HomologicalComplex.comp_f] at h
   have hs : ((CochainComplex.singleFunctor C 0).map f).f 0 =
@@ -153,7 +156,7 @@ lemma inclusionZero_comp_hom'_f_zero {X Y : C} {f : X ⟶ Y} {J : InjectiveResol
 itself, as objects of the bounded-below derived category. -/
 def plusQIso {X : C} (J : InjectiveResolution X) :
     (DerivedCategory.Plus.singleFunctor C 0).obj X ≅
-      DerivedCategory.Plus.Q.obj J.plusObj :=
+      DerivedCategory.Plus.Q.obj (CategoryTheory.InjectiveResolution.plusObj J) :=
   haveI : QuasiIso J.ι' := inferInstance
   haveI : IsIso (DerivedCategory.Q.map J.ι') :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso C J.ι').2 inferInstance
@@ -163,7 +166,7 @@ def plusQIso {X : C} (J : InjectiveResolution X) :
 /-- The underlying morphism of `plusQIso` is the image of the resolution's quasi-isomorphism. -/
 @[simp]
 lemma plusQIso_hom_hom {X : C} (J : InjectiveResolution X) :
-    J.plusQIso.hom.hom = DerivedCategory.Q.map J.ι' :=
+    (CategoryTheory.InjectiveResolution.plusQIso J).hom.hom = DerivedCategory.Q.map J.ι' :=
   rfl
 
 /-- The descent of a morphism to chosen injective resolutions, as a morphism of injective
@@ -177,7 +180,7 @@ def homOfDesc [EnoughInjectives C] {X Y : C} (f : X ⟶ Y) (J : InjectiveResolut
 /-- A morphism of injective resolutions, as a morphism of bounded-below complexes. -/
 abbrev Hom.plusHom {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
-    J.plusObj ⟶ J'.plusObj :=
+    (CategoryTheory.InjectiveResolution.plusObj J) ⟶ (CategoryTheory.InjectiveResolution.plusObj J') :=
   ObjectProperty.homMk φ.hom'
 
 /-- A morphism of injective resolutions above `f` turns the identifications of the resolutions
@@ -185,8 +188,8 @@ with the objects they resolve into a commutative square. -/
 @[reassoc]
 lemma plusQIso_naturality {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
-    (DerivedCategory.Plus.singleFunctor C 0).map f ≫ J'.plusQIso.hom =
-      J.plusQIso.hom ≫ DerivedCategory.Plus.Q.map φ.plusHom := by
+    (DerivedCategory.Plus.singleFunctor C 0).map f ≫ (CategoryTheory.InjectiveResolution.plusQIso J').hom =
+      (CategoryTheory.InjectiveResolution.plusQIso J).hom ≫ DerivedCategory.Plus.Q.map (Hom.plusHom φ) := by
   apply ObjectProperty.hom_ext
   have h := DerivedCategory.Q.congr_map φ.ι'_comp_hom'
   simp only [Functor.map_comp] at h
@@ -197,9 +200,9 @@ identification of each resolution with the object it resolves into a commutative
 @[reassoc]
 lemma plusQIso_inv_naturality {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
-    DerivedCategory.Plus.Q.map φ.plusHom ≫ J'.plusQIso.inv =
-      J.plusQIso.inv ≫ (DerivedCategory.Plus.singleFunctor C 0).map f := by
-  rw [← cancel_epi J.plusQIso.hom, ← Category.assoc, ← plusQIso_naturality φ]
+    DerivedCategory.Plus.Q.map (Hom.plusHom φ) ≫ (CategoryTheory.InjectiveResolution.plusQIso J').inv =
+      (CategoryTheory.InjectiveResolution.plusQIso J).inv ≫ (DerivedCategory.Plus.singleFunctor C 0).map f := by
+  rw [← cancel_epi (CategoryTheory.InjectiveResolution.plusQIso J).hom, ← Category.assoc, ← plusQIso_naturality φ]
   simp
 
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory D]
@@ -209,11 +212,11 @@ variable {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory D]
 resolution of `X` under `G` and the value at `X` of the right derived functor of `G`. -/
 def toRightDerivedPlus {X : C} (J : InjectiveResolution X) :
     DerivedCategory.Plus.Qh.obj (G.mapHomotopyCategoryPlus.obj
-        ((HomotopyCategory.Plus.quotient C).obj J.plusObj)) ⟶
+        ((HomotopyCategory.Plus.quotient C).obj (CategoryTheory.InjectiveResolution.plusObj J))) ⟶
       G.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C 0).obj X) :=
-  G.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient C).obj J.plusObj) ≫
-    G.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso J.plusObj).hom ≫
-    G.rightDerivedFunctorPlus.map J.plusQIso.inv
+  G.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient C).obj (CategoryTheory.InjectiveResolution.plusObj J)) ≫
+    G.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj J)).hom ≫
+    G.rightDerivedFunctorPlus.map (CategoryTheory.InjectiveResolution.plusQIso J).inv
 
 /-- The comparison inside the bounded-below derived category is an isomorphism. -/
 instance isIso_toRightDerivedPlus {X : C} (J : InjectiveResolution X) :
@@ -227,11 +230,11 @@ derived category into a commutative square with `RG(f[0])`. -/
 lemma toRightDerivedPlus_naturality {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
     DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
-        ((HomotopyCategory.Plus.quotient C).map φ.plusHom)) ≫ toRightDerivedPlus G J' =
+        ((HomotopyCategory.Plus.quotient C).map (Hom.plusHom φ))) ≫ toRightDerivedPlus G J' =
       toRightDerivedPlus G J ≫
         G.rightDerivedFunctorPlus.map ((DerivedCategory.Plus.singleFunctor C 0).map f) := by
   have hn := G.rightDerivedFunctorPlusUnith.naturality
-    ((HomotopyCategory.Plus.quotient C).map φ.plusHom)
+    ((HomotopyCategory.Plus.quotient C).map (Hom.plusHom φ))
   dsimp only [Functor.comp_map] at hn
   dsimp only [toRightDerivedPlus]
   rw [← Category.assoc, ← Category.assoc, hn]
@@ -245,7 +248,7 @@ def toQhPlus {X : C} (J : InjectiveResolution X) :
     DerivedCategory.Q.obj
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj J.cochainComplex) ⟶
       (DerivedCategory.Plus.Qh.obj (G.mapHomotopyCategoryPlus.obj
-        ((HomotopyCategory.Plus.quotient C).obj J.plusObj))).obj :=
+        ((HomotopyCategory.Plus.quotient C).obj (CategoryTheory.InjectiveResolution.plusObj J)))).obj :=
   (DerivedCategory.quotientCompQhIso D).inv.app _
 
 /-- The comparison morphism from the derived-category image of `G` applied degreewise to an
@@ -261,13 +264,13 @@ def toRightDerived {X : C} (J : InjectiveResolution X) :
 descriptions of the derived category, the unit of the right derived functor, and the
 identification of the resolution with the object it resolves. -/
 lemma toRightDerived_eq {X : C} (J : InjectiveResolution X) :
-    J.toRightDerived G =
+    (CategoryTheory.InjectiveResolution.toRightDerived (J := J) G) =
       (DerivedCategory.quotientCompQhIso D).inv.app _ ≫
       (G.rightDerivedFunctorPlusUnith.app
-        ((HomotopyCategory.Plus.quotient C).obj J.plusObj)).hom ≫
+        ((HomotopyCategory.Plus.quotient C).obj (CategoryTheory.InjectiveResolution.plusObj J))).hom ≫
       (G.rightDerivedFunctorPlus.map (ObjectProperty.homMk
         ((DerivedCategory.quotientCompQhIso C).hom.app J.cochainComplex))).hom ≫
-      (G.rightDerivedFunctorPlus.mapIso J.plusQIso).inv.hom :=
+      (G.rightDerivedFunctorPlus.mapIso (CategoryTheory.InjectiveResolution.plusQIso J)).inv.hom :=
   rfl
 
 /-- The comparison morphism of `toRightDerived`, as an isomorphism. -/
@@ -282,7 +285,7 @@ def toRightDerivedIso {X : C} (J : InjectiveResolution X) :
 
 /-- The comparison `G(J^•) ⟶ RG(X[0])` is an isomorphism. -/
 instance isIso_toRightDerived {X : C} (J : InjectiveResolution X) :
-    IsIso (J.toRightDerived G) :=
+    IsIso ((CategoryTheory.InjectiveResolution.toRightDerived (J := J) G)) :=
   (toRightDerivedIso G J).isIso_hom
 
 omit [HasDerivedCategory C] [EnoughInjectives C] in
@@ -291,7 +294,7 @@ image under `Qh` of the degreewise application of `G` to it. -/
 lemma Qh_map_mapHomotopyCategoryPlus_hom {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
     (DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
-        ((HomotopyCategory.Plus.quotient C).map φ.plusHom))).hom =
+        ((HomotopyCategory.Plus.quotient C).map (Hom.plusHom φ)))).hom =
       DerivedCategory.Qh.map ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ.hom')) :=
   congrArg DerivedCategory.Qh.map (G.mapHomotopyCategory_map φ.hom')
@@ -304,7 +307,7 @@ lemma toQhPlus_naturality {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     DerivedCategory.Q.map ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ.hom') ≫
         toQhPlus G J' =
       toQhPlus G J ≫ (DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
-        ((HomotopyCategory.Plus.quotient C).map φ.plusHom))).hom := by
+        ((HomotopyCategory.Plus.quotient C).map (Hom.plusHom φ)))).hom := by
   rw [Qh_map_mapHomotopyCategoryPlus_hom G φ]
   exact DerivedCategory.quotientCompQhIso_inv_naturality
     ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ.hom')
@@ -314,7 +317,7 @@ lemma toQhPlus_naturality {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
 lemma toRightDerivedPlus_naturality_hom {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
     (DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
-        ((HomotopyCategory.Plus.quotient C).map φ.plusHom))).hom ≫
+        ((HomotopyCategory.Plus.quotient C).map (Hom.plusHom φ)))).hom ≫
         (toRightDerivedPlus G J').hom =
       (toRightDerivedPlus G J).hom ≫
         (G.rightDerivedFunctorPlus.map
@@ -327,8 +330,8 @@ resolutions into a commutative square with `RG(f[0])`. -/
 lemma toRightDerived_naturality {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution X}
     {J' : InjectiveResolution Y} (φ : InjectiveResolution.Hom J J' f) :
     DerivedCategory.Q.map ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ.hom') ≫
-        J'.toRightDerived G =
-      J.toRightDerived G ≫
+        (CategoryTheory.InjectiveResolution.toRightDerived (J := J') G) =
+      (CategoryTheory.InjectiveResolution.toRightDerived (J := J) G) ≫
         (G.rightDerivedFunctorPlus.map
           ((DerivedCategory.Plus.singleFunctor C 0).map f)).hom := by
   dsimp only [toRightDerived]
@@ -338,3 +341,4 @@ lemma toRightDerived_naturality {X Y : C} {f : X ⟶ Y} {J : InjectiveResolution
 end CategoryTheory.InjectiveResolution
 
 end
+end Stacks

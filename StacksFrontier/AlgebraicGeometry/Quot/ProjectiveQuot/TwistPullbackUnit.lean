@@ -28,21 +28,23 @@ to `𝒪(d)` on `ℙⁿ_T` it is the compatibility of `𝒪 ⊗ 𝒪(d) ≅ 𝒪
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 section
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
 /-- The left unitor of `Stacks.PullbackGradedAlgebra.monoidalCategory` is
 `AlgebraicGeometry.Scheme.Modules.tensorLeftUnitor`: both send `r ⊗ b` to `r • b`. -/
-theorem leftUnitor_hom_eq_tensorLeftUnitor_hom {Y : Scheme.{u}} (A : Y.Modules) :
+theorem leftUnitor_hom_eq_tensorLeftUnitor_hom {Y : AlgebraicGeometry.Scheme.{u}} (A : Y.Modules) :
     (MonoidalCategoryStruct.leftUnitor
       (C := SheafOfModules (Stacks.RingedSpace.structureRingSheaf Y.toSheafedSpace)) A).hom =
       (Scheme.Modules.tensorLeftUnitor Y A).hom := by
@@ -52,7 +54,7 @@ theorem leftUnitor_hom_eq_tensorLeftUnitor_hom {Y : Scheme.{u}} (A : Y.Modules) 
 
 /-- The sealed sheafification `Stacks.SheafOfModules.Tensor.sheafification` of
 `PresheafOfModules.tensorHom u v` acts on a local pure tensor factorwise. -/
-private theorem sheafification_map_tensorHom_tmul {X : Scheme.{u}} {A A' B B' : X.Modules}
+private theorem sheafification_map_tensorHom_tmul {X : AlgebraicGeometry.Scheme.{u}} {A A' B B' : X.Modules}
     (u : A ⟶ A') (v : B ⟶ B') (U : (TopologicalSpace.Opens X)ᵒᵖ) (a : A.val.obj U)
     (b : B.val.obj U) :
     ((Stacks.SheafOfModules.Tensor.sheafification
@@ -68,7 +70,7 @@ private theorem sheafification_map_tensorHom_tmul {X : Scheme.{u}} {A A' B B' : 
 
 /-- Right whiskering in `Stacks.PullbackGradedAlgebra.monoidalCategory` is the sheaf tensor
 product applied to a morphism in the first variable. -/
-theorem whiskerRight_eq_sheafTensor_map_app {X : Scheme.{u}} {A B : X.Modules} (u : A ⟶ B)
+theorem whiskerRight_eq_sheafTensor_map_app {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (u : A ⟶ B)
     (M : X.Modules) :
     MonoidalCategoryStruct.whiskerRight
       (C := SheafOfModules (Stacks.RingedSpace.structureRingSheaf X.toSheafedSpace)) u M =
@@ -80,26 +82,26 @@ theorem whiskerRight_eq_sheafTensor_map_app {X : Scheme.{u}} {A B : X.Modules} (
 
 /-- **The pullback of the left unit constraint** is the left unit constraint of the pullback,
 read through the comparison of Stacks 01CD and `f^*𝒪_Y ≅ 𝒪_X`. -/
-theorem pullback_map_tensorLeftUnitor_hom {X Y : Scheme.{u}} (f : X ⟶ Y) (A : Y.Modules) :
-    (Scheme.Modules.pullback f).map (Scheme.Modules.tensorLeftUnitor Y A).hom =
+theorem pullback_map_tensorLeftUnitor_hom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (A : Y.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map (Scheme.Modules.tensorLeftUnitor Y A).hom =
       (Stacks.RingedSpace.comparisonBifunctorIso f.toLRSHom.toShHom).hom.app
           (SheafOfModules.unit Y.ringCatSheaf, A) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toSheafedSpace.presheaf, X.toSheafedSpace.IsSheaf⟩).map
-            (Scheme.Modules.pullbackUnitIso f).hom).app ((Scheme.Modules.pullback f).obj A) ≫
-        (Scheme.Modules.tensorLeftUnitor X ((Scheme.Modules.pullback f).obj A)).hom :=
-  (congrArg (Scheme.Modules.pullback f).map (leftUnitor_hom_eq_tensorLeftUnitor_hom A).symm).trans
+            (Scheme.Modules.pullbackUnitIso f).hom).app ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A) ≫
+        (Scheme.Modules.tensorLeftUnitor X ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A)).hom :=
+  (congrArg (AlgebraicGeometry.Scheme.Modules.pullback f).map (leftUnitor_hom_eq_tensorLeftUnitor_hom A).symm).trans
     ((Stacks.PullbackTensorCoherence.pullbackTensorComparison_leftUnitor
         f.toLRSHom.toShHom A).trans
       (congrArg₂ (fun x y => (Stacks.RingedSpace.comparisonBifunctorIso f.toLRSHom.toShHom).hom.app
           (SheafOfModules.unit Y.ringCatSheaf, A) ≫ x ≫ y)
         (whiskerRight_eq_sheafTensor_map_app (Scheme.Modules.pullbackUnitIso f).hom
-          ((Scheme.Modules.pullback f).obj A))
-        (leftUnitor_hom_eq_tensorLeftUnitor_hom ((Scheme.Modules.pullback f).obj A))))
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A))
+        (leftUnitor_hom_eq_tensorLeftUnitor_hom ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A))))
 
 /-- Left whiskering in `Stacks.PullbackGradedAlgebra.monoidalCategory` is the sheaf tensor
 product applied to a morphism in the second variable. -/
-theorem whiskerLeft_eq_sheafTensor_obj_map {X : Scheme.{u}} (M : X.Modules) {A B : X.Modules}
+theorem whiskerLeft_eq_sheafTensor_obj_map {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {A B : X.Modules}
     (v : A ⟶ B) :
     MonoidalCategoryStruct.whiskerLeft
       (C := SheafOfModules (Stacks.RingedSpace.structureRingSheaf X.toSheafedSpace)) M v =
@@ -110,7 +112,7 @@ theorem whiskerLeft_eq_sheafTensor_obj_map {X : Scheme.{u}} (M : X.Modules) {A B
     (sheafification_map_tensorHom_tmul (𝟙 M) v U a b).symm
 
 /-- **Naturality of the left unit constraint** `𝒪_X ⊗ M ≅ M` in `M`. -/
-theorem tensorLeftUnitor_hom_naturality {X : Scheme.{u}} {M N : X.Modules} (v : M ⟶ N) :
+theorem tensorLeftUnitor_hom_naturality {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (v : M ⟶ N) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toSheafedSpace.presheaf, X.toSheafedSpace.IsSheaf⟩).obj
         (SheafOfModules.unit X.ringCatSheaf)).map v ≫ (Scheme.Modules.tensorLeftUnitor X N).hom =
@@ -127,9 +129,9 @@ variable {n : ℕ}
 /-- **The left unit constraint `𝒪 ⊗ 𝒪(d) ≅ 𝒪(d)` commutes with base change**
 `ℙⁿ_{T'} ⟶ ℙⁿ_T`, read through the base-change isomorphisms of the twist, of `𝒪(d)` and of the
 structure sheaf. -/
-theorem pullback_map_tensorLeftUnitor_hom_twistingSheaf {T' T : Scheme.{u}} (g : T' ⟶ T)
+theorem pullback_map_tensorLeftUnitor_hom_twistingSheaf {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     (d : ℤ) :
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
         (Scheme.Modules.tensorLeftUnitor _ (twistingSheaf n T d)).hom ≫
         (twistingSheafPullbackIso n g d).hom =
       (twistPullbackIso g d (Scheme.unitModule (projectiveSpaceOver n T))).inv ≫
@@ -141,18 +143,18 @@ theorem pullback_map_tensorLeftUnitor_hom_twistingSheaf {T' T : Scheme.{u}} (g :
       (projectiveSpaceOver n T').toSheafedSpace.IsSheaf⟩
   set v := (twistingSheafPullbackIso n g d).hom
   set w := (Scheme.Modules.pullbackUnitIso h).hom
-  have key : (H.map w).app ((Scheme.Modules.pullback h).obj (twistingSheaf n T d)) ≫
+  have key : (H.map w).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (twistingSheaf n T d)) ≫
         (Scheme.Modules.tensorLeftUnitor _
-          ((Scheme.Modules.pullback h).obj (twistingSheaf n T d))).hom ≫ v =
+          ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (twistingSheaf n T d))).hom ≫ v =
       ((H.map (𝟙 _)).app _ ≫ (H.obj _).map v) ≫
         ((H.map w).app (twistingSheaf n T' d) ≫ (H.obj _).map (𝟙 _)) ≫
         (Scheme.Modules.tensorLeftUnitor _ (twistingSheaf n T' d)).hom := by
-    have e1 : (H.map (𝟙 ((Scheme.Modules.pullback h).obj
+    have e1 : (H.map (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback h).obj
         (Scheme.unitModule (projectiveSpaceOver n T))))).app
-          ((Scheme.Modules.pullback h).obj (twistingSheaf n T d)) = 𝟙 _ := by
-      have hm := H.map_id ((Scheme.Modules.pullback h).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (twistingSheaf n T d)) = 𝟙 _ := by
+      have hm := H.map_id ((AlgebraicGeometry.Scheme.Modules.pullback h).obj
         (Scheme.unitModule (projectiveSpaceOver n T)))
-      exact congrArg (fun φ => φ.app ((Scheme.Modules.pullback h).obj (twistingSheaf n T d))) hm
+      exact congrArg (fun φ => φ.app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (twistingSheaf n T d))) hm
     have e2 : (H.obj (Scheme.unitModule (projectiveSpaceOver n T'))).map
         (𝟙 (twistingSheaf n T' d)) = 𝟙 _ :=
       (H.obj (Scheme.unitModule (projectiveSpaceOver n T'))).map_id (twistingSheaf n T' d)
@@ -168,3 +170,4 @@ theorem pullback_map_tensorLeftUnitor_hom_twistingSheaf {T' T : Scheme.{u}} (g :
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

@@ -97,11 +97,12 @@ development, the site namespaces being `Stacks.WeakSites.*` rather than `Stacks.
 * [Stacks 0A34](https://stacks.math.columbia.edu/tag/0A34)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uu1 uu2 uu3 ww
 
-open CategoryTheory CategoryTheory.Sites.InverseSystem Opposite
+open _root_.CategoryTheory CategoryTheory.Sites.InverseSystem Opposite
 
 /-- The transition functor `u a` of an inverse system of sites with finite coverings is
 continuous: continuity is one half of the `isMorphismOfSites` field. -/
@@ -170,7 +171,7 @@ end
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w t z
 
@@ -293,7 +294,7 @@ private lemma pushforwardCompIso_inv_app_app (D : InverseSystemOfFiniteSites.{v,
   let _ := D.continuous b
   let _ := D.continuous (a ≫ b)
   dsimp [abelianSheafPushforwardCompIso, abelianSheafPushforward]
-  exact sheafPushforwardContinuousComp'_inv_app_app.{w, max u v w t} (D.comp a b).symm
+  exact CategoryTheory.sheafPushforwardContinuousComp'_inv_app_app.{w, max u v w t} (D.comp a b).symm
     (D.J k) (D.J j) (D.J i) X U
 
 private lemma pushforwardCompIso_hom_app_app (D : InverseSystemOfFiniteSites.{v, u, w})
@@ -305,7 +306,7 @@ private lemma pushforwardCompIso_hom_app_app (D : InverseSystemOfFiniteSites.{v,
   let _ := D.continuous b
   let _ := D.continuous (a ≫ b)
   dsimp [abelianSheafPushforwardCompIso, abelianSheafPushforward]
-  exact sheafPushforwardContinuousComp'_hom_app_app.{w, max u v w t} (D.comp a b).symm
+  exact CategoryTheory.sheafPushforwardContinuousComp'_hom_app_app.{w, max u v w t} (D.comp a b).symm
     (D.J k) (D.J j) (D.J i) X U
 
 private lemma pushforwardIdIso_inv_app_app (D : InverseSystemOfFiniteSites.{v, u, w})
@@ -622,7 +623,7 @@ private lemma pushforwardCompId_inv_cancels (D : InverseSystemOfFiniteSites.{v, 
   rw [pushforwardCompIso_inv_app_app.{v, u, w, t} D b (𝟙 i) X U.unop,
     pushforwardIdIso_inv_app_app.{v, u, w, t} D i
       ((abelianSheafPushforward.{v, u, w, t} D b).obj X) U.unop]
-  rw [sheafEqToHom_hom_app]
+  rw [CategoryTheory.sheafEqToHom_hom_app]
   simp [abelianSheafPushforward, Functor.sheafPushforwardContinuous, eqToHom_map,
     eqToHom_trans]
 
@@ -976,7 +977,7 @@ private lemma envelopeMap_naturality (D : InverseSystemOfFiniteSites.{v, u, w})
     rw [Adjunction.homEquiv_naturality_left,
       Adjunction.homEquiv_naturality_right]
     rfl
-  have hmate := leftAdjointUniq_ofNatIsoRight_homEquiv_inv adjA adjB adjC e
+  have hmate := CategoryTheory.leftAdjointUniq_ofNatIsoRight_homEquiv_inv adjA adjB adjC e
     (X := F.obj j) (Y := A b.1)
     ((abelianSheafPullback.{v, u, w, t} D b.2).map (F.map a) ≫
       F.map b.2 ≫ Injective.ι (F.obj b.1))
@@ -1166,11 +1167,12 @@ On faithfulness:
 -/
 
 namespace CategoryTheory.Sites.InverseSystem
+open scoped _root_.CategoryTheory
 
 section
 
 universe u₁ u₂ w
-open CategoryTheory Opposite
+open CategoryTheory _root_.CategoryTheory Opposite
 
 namespace Stacks.WeakSites.ColimitSheafSections
 
@@ -2858,13 +2860,13 @@ public theorem InverseSystemOfFiniteSites.sections_colimit_pullback_of_colimit {
             (ψ b).app (op ((D.u a).obj X)) t = (ψ b).app (op ((D.u a).obj X)) t' := by
   refine ⟨fun s => ?_, fun j a t t' hyp => ?_⟩
   · obtain ⟨k, Y, e, w, rfl⟩ :=
-      comesFromLevel_all D u hu hobj hhom hhom_inj K hK F ψ hψ G ι hι hG ((u i).obj X) s
-    obtain ⟨m, b, t, hb⟩ := exists_level_of_hom D u hu hhom K F ψ G ι hι i X k Y (eqToHom e.symm) w
+      Stacks.WeakSites.ColimitSheafSections.comesFromLevel_all D u hu hobj hhom hhom_inj K hK F ψ hψ G ι hι hG ((u i).obj X) s
+    obtain ⟨m, b, t, hb⟩ := Stacks.WeakSites.ColimitSheafSections.exists_level_of_hom D u hu hhom K F ψ G ι hι i X k Y (eqToHom e.symm) w
     refine ⟨m, b, t, ?_⟩
     rw [hρ b t, hb, eqToHom_op]
   · refine
-      exists_ψ_eq_of_ι_eq D u hu hobj hhom hhom_inj K hK F ψ hψ G ι hG j ((D.u a).obj X) t t' ?_
-    refine map_eqToHom_injective G.obj (congrArg op (Functor.congr_obj (hu a) X)) ?_
+      Stacks.WeakSites.ColimitSheafSections.exists_ψ_eq_of_ι_eq D u hu hobj hhom hhom_inj K hK F ψ hψ G ι hG j ((D.u a).obj X) t t' ?_
+    refine Stacks.WeakSites.ColimitSheafSections.map_eqToHom_injective G.obj (congrArg op (Functor.congr_obj (hu a) X)) ?_
     rw [← hρ a t, ← hρ a t']
     exact hyp
 
@@ -2873,3 +2875,4 @@ end
 end
 
 end CategoryTheory.Sites.InverseSystem
+end Stacks

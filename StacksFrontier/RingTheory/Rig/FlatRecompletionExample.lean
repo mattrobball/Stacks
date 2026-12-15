@@ -46,6 +46,7 @@ failure of flatness is pinned to a concrete map.
 * [Stacks Project, Tag 0GGN](https://stacks.math.columbia.edu/tag/0GGN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -664,3 +665,4 @@ public theorem exists_isNaivelyRigFlat_not_isNaivelyRigFlat_completedAwayMap :
 end Rig
 
 end
+end Stacks

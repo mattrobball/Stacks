@@ -71,70 +71,72 @@ along the same comparison (`AlgebraicGeometry.fourierMukaiLeftAdjointKernel`).
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X Y : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) (g : Y ⟶ S)
-  [LocallyOfFiniteType f] [QuasiCompact f] [IsProper g] [Flat g]
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) (g : Y ⟶ S)
+  [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.Flat g]
 
 /-- The finiteness properties of the schemes and morphisms of [Stacks, Tag 0FYX] that follow from
 its hypotheses. -/
 theorem fourierMukaiLeftAdjoint_instances :
-    QuasiSeparatedSpace S ∧ CompactSpace X ∧ QuasiSeparatedSpace X ∧ QuasiSeparated f ∧
-      CompactSpace Y ∧ QuasiSeparatedSpace Y ∧ LocallyOfFinitePresentation g ∧
-      CompactSpace (pullback f g : Scheme.{u}) ∧ QuasiSeparatedSpace (pullback f g : Scheme.{u}) ∧
-      CompactSpace (pullback g f : Scheme.{u}) ∧
-      QuasiSeparatedSpace (pullback g f : Scheme.{u}) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
+    QuasiSeparatedSpace S ∧ CompactSpace X ∧ QuasiSeparatedSpace X ∧ AlgebraicGeometry.QuasiSeparated f ∧
+      CompactSpace Y ∧ QuasiSeparatedSpace Y ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧
+      CompactSpace (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) ∧ QuasiSeparatedSpace (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) ∧
+      CompactSpace (Limits.pullback g f : AlgebraicGeometry.Scheme.{u}) ∧
+      QuasiSeparatedSpace (Limits.pullback g f : AlgebraicGeometry.Scheme.{u}) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
   have : QuasiSeparatedSpace X := inferInstance
-  have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated g
-  have : LocallyOfFinitePresentation g := inferInstance
-  have : CompactSpace (pullback f g : Scheme.{u}) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst f g)
-  have : CompactSpace (pullback g f : Scheme.{u}) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.snd g f)
+  have : QuasiSeparatedSpace Y := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
+  have : CompactSpace (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst f g)
+  have : CompactSpace (Limits.pullback g f : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd g f)
   exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance,
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst f g), inferInstance,
-    quasiSeparatedSpace_of_quasiSeparated (pullback.snd g f)⟩
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst f g), inferInstance,
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd g f)⟩
 
 /-- **The kernel `K'` at the locally small model**: `σ^*(K^∨ ⊗ᴸ Lq^*ω^•_{Y/S})` in
 `D_QCoh(𝒪_{Y ×_S X})`, where `σ : Y ×_S X ⟶ X ×_S Y` exchanges the factors, `q` is the second
 projection of `X ×_S Y`, `K^∨ = R𝓗om(K, 𝒪)` is the derived dual and `ω^•_{Y/S} = a_g(𝒪_S)`. -/
 def fourierMukaiLeftAdjointKernelLocallySmall
-    (K : @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _))
-    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (pullback f g).Modules _ _
+    (K : @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _))
+    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (Limits.pullback f g).Modules _ _
       (HasDerivedCategory.standard _) j).obj K).IsQuasicoherent)
-    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (pullback f g).toRingedSpace
+    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (Limits.pullback f g).toRingedSpace
       (HasDerivedCategory.standard _) K) :
-    Stacks.Duality.quasiCoherentDerivedCategory (pullback g f) :=
+    Stacks.Duality.quasiCoherentDerivedCategory (Limits.pullback g f) :=
   haveI : QuasiSeparatedSpace S := (fourierMukaiLeftAdjoint_instances f g).1
   haveI : CompactSpace X := (fourierMukaiLeftAdjoint_instances f g).2.1
   haveI : QuasiSeparatedSpace X := (fourierMukaiLeftAdjoint_instances f g).2.2.1
-  haveI : QuasiSeparated f := (fourierMukaiLeftAdjoint_instances f g).2.2.2.1
+  haveI : AlgebraicGeometry.QuasiSeparated f := (fourierMukaiLeftAdjoint_instances f g).2.2.2.1
   haveI : CompactSpace Y := (fourierMukaiLeftAdjoint_instances f g).2.2.2.2.1
   haveI : QuasiSeparatedSpace Y := (fourierMukaiLeftAdjoint_instances f g).2.2.2.2.2.1
-  haveI : LocallyOfFinitePresentation g := (fourierMukaiLeftAdjoint_instances f g).2.2.2.2.2.2.1
-  haveI : CompactSpace (pullback f g : Scheme.{u}) :=
+  haveI : AlgebraicGeometry.LocallyOfFinitePresentation g := (fourierMukaiLeftAdjoint_instances f g).2.2.2.2.2.2.1
+  haveI : CompactSpace (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
     (fourierMukaiLeftAdjoint_instances f g).2.2.2.2.2.2.2.1
-  haveI : QuasiSeparatedSpace (pullback f g : Scheme.{u}) :=
+  haveI : QuasiSeparatedSpace (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
     (fourierMukaiLeftAdjoint_instances f g).2.2.2.2.2.2.2.2.1
   (Stacks.Duality.quasiCoherentDerivedPullback' (pullbackSymmetry g f).hom).obj
     (Stacks.Duality.perfectDual
-      ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (pullback f g)).functor.obj ⟨K, hK⟩)
-      ((Stacks.Duality.isPerfect_modelEquiv_functor_obj_iff (pullback f g).toRingedSpace
-        (HasDerivedCategory.standard (pullback f g).Modules)
-        (Scheme.Modules.hasDerivedCategory (pullback f g)) K).2 hperf) ⊗
+      ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (Limits.pullback f g)).functor.obj ⟨K, hK⟩)
+      ((Stacks.Duality.isPerfect_modelEquiv_functor_obj_iff (Limits.pullback f g).toRingedSpace
+        (HasDerivedCategory.standard (Limits.pullback f g).Modules)
+        (Scheme.Modules.hasDerivedCategory (Limits.pullback f g)) K).2 hperf) ⊗
       Stacks.Duality.pulledBackDualizingComplex f g)
 
 /-- **The kernel `K' = (Y ×_S X → X ×_S Y)^*(K^∨ ⊗ᴸ Lpr_2^*ω^•_{Y/S})` of [Stacks, Tag 0FYX]**, an
@@ -142,26 +144,26 @@ object of `D(𝒪_{Y ×_S X})` at the standard model. It is
 `AlgebraicGeometry.fourierMukaiLeftAdjointKernelLocallySmall` read along the comparison of the two
 models of `D_QCoh(𝒪_{Y ×_S X})`. -/
 def fourierMukaiLeftAdjointKernel
-    (K : @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _))
-    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (pullback f g).Modules _ _
+    (K : @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _))
+    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (Limits.pullback f g).Modules _ _
       (HasDerivedCategory.standard _) j).obj K).IsQuasicoherent)
-    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (pullback f g).toRingedSpace
+    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (Limits.pullback f g).toRingedSpace
       (HasDerivedCategory.standard _) K) :
-    @DerivedCategory (pullback g f).Modules _ _ (HasDerivedCategory.standard _) :=
-  ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (pullback g f)).inverse.obj
+    @DerivedCategory (Limits.pullback g f).Modules _ _ (HasDerivedCategory.standard _) :=
+  ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (Limits.pullback g f)).inverse.obj
     (fourierMukaiLeftAdjointKernelLocallySmall f g K hK hperf)).obj
 
 /-- The kernel `K'` lies in `D_QCoh(𝒪_{Y ×_S X})`. -/
 theorem isQuasicoherent_homology_fourierMukaiLeftAdjointKernel
-    (K : @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _))
-    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (pullback f g).Modules _ _
+    (K : @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _))
+    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (Limits.pullback f g).Modules _ _
       (HasDerivedCategory.standard _) j).obj K).IsQuasicoherent)
-    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (pullback f g).toRingedSpace
+    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (Limits.pullback f g).toRingedSpace
       (HasDerivedCategory.standard _) K) (j : ℤ) :
-    ((@DerivedCategory.homologyFunctor (pullback g f).Modules _ _
+    ((@DerivedCategory.homologyFunctor (Limits.pullback g f).Modules _ _
       (HasDerivedCategory.standard _) j).obj
         (fourierMukaiLeftAdjointKernel f g K hK hperf)).IsQuasicoherent :=
-  ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (pullback g f)).inverse.obj
+  ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (Limits.pullback g f)).inverse.obj
     (fourierMukaiLeftAdjointKernelLocallySmall f g K hK hperf)).property j
 
 /-- **[Stacks, Tag 0FYX].** Let `S` be a Noetherian scheme, `g : Y ⟶ S` a flat proper Gorenstein
@@ -178,28 +180,28 @@ The hypothesis `hfib`, that the fibres of `g` are locally Noetherian, is part of
 finite type. The quasi-separatedness of `f`, which the Fourier-Mukai transform `Φ` asks for, is a
 consequence of the hypotheses (`AlgebraicGeometry.fourierMukaiLeftAdjoint_instances`). -/
 @[stacks 0FYX]
-def fourierMukaiLeftAdjunction (hfib : ∀ s : S, IsLocallyNoetherian (g.fiber s))
-    (hG : g.IsGorenstein hfib)
-    (K : @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _))
-    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (pullback f g).Modules _ _
+def fourierMukaiLeftAdjunction (hfib : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (g.fiber s))
+    (hG : (AlgebraicGeometry.Scheme.Hom.IsGorenstein g hfib))
+    (K : @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _))
+    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (Limits.pullback f g).Modules _ _
       (HasDerivedCategory.standard _) j).obj K).IsQuasicoherent)
-    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (pullback f g).toRingedSpace
+    (hperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect (Limits.pullback f g).toRingedSpace
       (HasDerivedCategory.standard _) K) :
-    haveI : QuasiSeparated f := (fourierMukaiLeftAdjoint_instances f g).2.2.2.1
+    haveI : AlgebraicGeometry.QuasiSeparated f := (fourierMukaiLeftAdjoint_instances f g).2.2.2.1
     quasiCoherentFourierMukai g f (fourierMukaiLeftAdjointKernel f g K hK hperf)
         (isQuasicoherent_homology_fourierMukaiLeftAdjointKernel f g K hK hperf) ⊣
       quasiCoherentFourierMukai f g K hK := by
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _⟩ := fourierMukaiLeftAdjoint_instances f g
   let eX := Stacks.Duality.StandardModel.quasiCoherentModelEquiv X
   let eY := Stacks.Duality.StandardModel.quasiCoherentModelEquiv Y
-  let eP' := Stacks.Duality.StandardModel.quasiCoherentModelEquiv (pullback g f)
-  let KL := (Stacks.Duality.StandardModel.quasiCoherentModelEquiv (pullback f g)).functor.obj
+  let eP' := Stacks.Duality.StandardModel.quasiCoherentModelEquiv (Limits.pullback g f)
+  let KL := (Stacks.Duality.StandardModel.quasiCoherentModelEquiv (Limits.pullback f g)).functor.obj
     ⟨K, hK⟩
-  have hKL : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (pullback f g).toRingedSpace)
+  have hKL : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Limits.pullback f g).toRingedSpace)
       KL.obj :=
-    (Stacks.Duality.isPerfect_modelEquiv_functor_obj_iff (pullback f g).toRingedSpace
-      (HasDerivedCategory.standard (pullback f g).Modules)
-      (Scheme.Modules.hasDerivedCategory (pullback f g)) K).2 hperf
+    (Stacks.Duality.isPerfect_modelEquiv_functor_obj_iff (Limits.pullback f g).toRingedSpace
+      (HasDerivedCategory.standard (Limits.pullback f g).Modules)
+      (Scheme.Modules.hasDerivedCategory (Limits.pullback f g)) K).2 hperf
   let A := Stacks.Duality.perfectDual KL hKL ⊗ Stacks.Duality.pulledBackDualizingComplex f g
   have hω := Stacks.Duality.isInvertible_twistedInverseImage_unit_of_isGorenstein g hfib hG
   let adjL := Stacks.Duality.fourierMukaiLeftAdjunctionLocallySmall f g hω KL hKL
@@ -226,3 +228,4 @@ def fourierMukaiLeftAdjunction (hfib : ∀ s : S, IsLocallyNoetherian (g.fiber s
 end AlgebraicGeometry
 
 end
+end Stacks

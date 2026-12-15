@@ -61,13 +61,15 @@ bookkeeping of transports.
 * [Stacks Project, Tag 003T](https://stacks.math.columbia.edu/tag/003T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
 
@@ -79,9 +81,9 @@ theorem exists_factor_of_isStronglyCartesian {p : 𝒳 ⥤ 𝒞} {R S T : 𝒞} 
     ∃ lam : w ⟶ b, p.IsHomLift χ lam ∧ lam ≫ ρ = θ := by
   have h1 := hρ
   have h2 := hθ
-  exact ⟨IsStronglyCartesian.map p g ρ (rfl : χ ≫ g = χ ≫ g) θ,
-    IsStronglyCartesian.map_isHomLift p g ρ rfl θ,
-    IsStronglyCartesian.fac p g ρ rfl θ⟩
+  exact ⟨Functor.IsStronglyCartesian.map p g ρ (rfl : χ ≫ g = χ ≫ g) θ,
+    Functor.IsStronglyCartesian.map_isHomLift p g ρ rfl θ,
+    Functor.IsStronglyCartesian.fac p g ρ rfl θ⟩
 
 /-- **A composite of two morphisms lying over two morphisms of the base lies over the
 composite.** The two hypotheses are taken as explicit arguments, so that at a site reached through
@@ -101,7 +103,7 @@ theorem isStronglyCartesian_comp' {p : 𝒳 ⥤ 𝒞} {R S T : 𝒞} {f : R ⟶ 
     p.IsStronglyCartesian (f ≫ g) (φ ≫ ψ) := by
   have h1 := hφ
   have h2 := hψ
-  exact IsStronglyCartesian.comp p
+  exact Functor.IsStronglyCartesian.comp p
 
 /-- **The first factor of a strongly cartesian composite whose second factor is strongly cartesian
 is strongly cartesian**, with the hypotheses taken as explicit arguments. -/
@@ -112,7 +114,7 @@ theorem isStronglyCartesian_of_comp' {p : 𝒳 ⥤ 𝒞} {R S T : 𝒞} {f : R �
   have h1 := hcomp
   have h2 := hψ
   have h3 := hφ
-  exact IsStronglyCartesian.of_comp p (f := f) (g := g) (φ := φ) (ψ := ψ)
+  exact Functor.IsStronglyCartesian.of_comp p (f := f) (g := g) (φ := φ) (ψ := ψ)
 
 /-- **A strongly cartesian morphism is a monomorphism against morphisms lying over one morphism of
 the base**, with the hypotheses taken as explicit arguments. -/
@@ -122,7 +124,7 @@ theorem eq_of_isStronglyCartesian_comp_eq {p : 𝒳 ⥤ 𝒞} {R S R' : 𝒞} {f
   have h1 := hρ
   have h2 := hψ
   have h3 := hψ'
-  exact IsStronglyCartesian.ext p f ρ g hh
+  exact Functor.IsStronglyCartesian.ext p f ρ g hh
 
 /-- **Two strongly cartesian morphisms over one morphism of the base with the same target differ
 by an isomorphism lying over an identity.** -/
@@ -133,9 +135,9 @@ theorem exists_isoOverId_of_isStronglyCartesian' {p : 𝒳 ⥤ 𝒞} {R S : 𝒞
   have h1 := hψ
   have h2 := hφ
   have hrefl : f = (Iso.refl R).hom ≫ f := by simp
-  refine ⟨(IsStronglyCartesian.domainIsoOfBaseIso p hrefl ψ φ).hom, inferInstance, ?_, ?_⟩
-  · exact IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p hrefl ψ φ
-  · exact IsStronglyCartesian.fac p f ψ hrefl φ
+  refine ⟨(Functor.IsStronglyCartesian.domainIsoOfBaseIso p hrefl ψ φ).hom, inferInstance, ?_, ?_⟩
+  · exact Functor.IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p hrefl ψ φ
+  · exact Functor.IsStronglyCartesian.fac p f ψ hrefl φ
 
 /-- **A functor strictly over the base transports lying over a morphism of the base**, with the
 hypothesis taken as an explicit argument and with independent hom universes. -/
@@ -168,7 +170,7 @@ pair `h₁`, `h₂` on which they agree in `𝒳`.
 The frames differ by an isomorphism over an identity, which `v₀` computes because the composite
 `sb ≫ g₂` is strongly cartesian and therefore cancels. -/
 theorem comp_map_eq_of_frameChange {𝒯 : Type u₄} [Category.{v₄} 𝒯] {p : 𝒳 ⥤ 𝒞} {r : 𝒯 ⥤ 𝒞}
-    {N : 𝒳 ⥤ 𝒯} (hN : p.IsFibredOneMorphism r N)
+    {N : 𝒳 ⥤ 𝒯} (hN : (IsFibredOneMorphism p r N))
     {V' V₁ T₂ Uc : 𝒞} {β' : V' ⟶ V₁} {χ₂ : V' ⟶ T₂} {k : V' ⟶ Uc}
     {X Xb Ya Yb Yc Yd : 𝒳} {sa : X ⟶ Ya} {sb : Xb ⟶ Yb} {v₀ : X ⟶ Xb}
     {g₁ : Ya ⟶ Yc} {g₂ : Yb ⟶ Yc} {h₁ : Ya ⟶ Yd} {h₂ : Yb ⟶ Yd}
@@ -202,34 +204,35 @@ theorem comp_map_eq_of_frameChange {𝒯 : Type u₄} [Category.{v₄} 𝒯] {p 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 section Attachment
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
   {F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂}}
-  {𝒯 : Type u₄} [Category.{v₃} 𝒯] {r : 𝒯 ⥤ 𝒮} {N : CoGrothendieck F ⥤ 𝒯}
+  {𝒯 : Type u₄} [Category.{v₃} 𝒯] {r : 𝒯 ⥤ 𝒮} {N : Pseudofunctor.CoGrothendieck F ⥤ 𝒯}
 
 /-- **A strongly cartesian morphism over `χ` into the image of an object of a fibre is the image
 of the chosen cartesian lift of `χ`, precomposed with an isomorphism over an identity.** The image
 of the chosen cartesian lift is strongly cartesian over `χ` as well, and two strongly cartesian
 morphisms over one morphism of the base with the same target differ by such an isomorphism. -/
-theorem exists_isoOverId_of_isStronglyCartesian (hN : (forget F).IsFibredOneMorphism r N)
+theorem exists_isoOverId_of_isStronglyCartesian (hN : (Functor.IsFibredOneMorphism (Pseudofunctor.CoGrothendieck.forget F) r N))
     {V T : 𝒮} (χ : V ⟶ T) {b : F.obj ⟨op T⟩} {z : 𝒯} (κ : z ⟶ N.obj ⟨T, b⟩)
     (hκ : r.IsStronglyCartesian χ κ) :
     ∃ ι₀ : z ⟶ N.obj ⟨V, (F.map χ.op.toLoc).toFunctor.obj b⟩,
-      IsIso ι₀ ∧ r.IsHomLift (𝟙 V) ι₀ ∧ ι₀ ≫ N.map (cartesianLift b χ) = κ := by
-  have hcL : r.IsStronglyCartesian χ (N.map (cartesianLift b χ)) :=
-    hN.map_isStronglyCartesian χ _ (isStronglyCartesian_homCartesianLift b χ)
+      IsIso ι₀ ∧ r.IsHomLift (𝟙 V) ι₀ ∧ ι₀ ≫ N.map (Pseudofunctor.CoGrothendieck.cartesianLift b χ) = κ := by
+  have hcL : r.IsStronglyCartesian χ (N.map (Pseudofunctor.CoGrothendieck.cartesianLift b χ)) :=
+    hN.map_isStronglyCartesian χ _ (Pseudofunctor.CoGrothendieck.isStronglyCartesian_homCartesianLift b χ)
   exact Functor.exists_isoOverId_of_isStronglyCartesian' κ hκ _ hcL
 
 /-- **A vertical morphism of `∫ᶜ F` lies over an identity.** -/
 theorem isHomLift_ι_map {V : 𝒮} {c c' : F.obj ⟨op V⟩} (ε : c ⟶ c') :
-    (forget F).IsHomLift (𝟙 V) ((ι F V).map ε) :=
-  Functor.IsHomLift.map ((ι F V).map ε)
+    (Pseudofunctor.CoGrothendieck.forget F).IsHomLift (𝟙 V) ((Pseudofunctor.CoGrothendieck.ι F V).map ε) :=
+  Functor.IsHomLift.map ((Pseudofunctor.CoGrothendieck.ι F V).map ε)
 
 /-- The fibre component of the chosen cartesian lift is a transport: it is an identity. -/
 theorem exists_eqToHom_fiber_cartesianLift {V T : 𝒮} (g : V ⟶ T) (b : F.obj ⟨op T⟩) :
-    ∃ p, (cartesianLift b g).fiber = eqToHom p := exists_eqToHom_id _
+    ∃ p, (Pseudofunctor.CoGrothendieck.cartesianLift b g).fiber = eqToHom p := exists_eqToHom_id _
 
 /-- The fibre component of a normal form with transport fibre component is a transport. -/
 theorem exists_eqToHom_fiber_homOf {V T : 𝒮} (g : V ⟶ T) {c : F.obj ⟨op V⟩} {b : F.obj ⟨op T⟩}
@@ -264,15 +267,15 @@ components differ by the unit and composition constraints, which are transports.
 theorem ι_map_comp_cartesianLift {V T : 𝒞} (g : V ⟶ T) {c : K.toPseudofunctor'.obj ⟨op V⟩}
     {b : K.toPseudofunctor'.obj ⟨op T⟩}
     (γ : c ⟶ (K.toPseudofunctor'.map g.op.toLoc).toFunctor.obj b) :
-    (ι K.toPseudofunctor' V).map γ ≫ cartesianLift b g = homOf g γ := by
-  have hbL : ((ι K.toPseudofunctor' V).map γ ≫ cartesianLift b g).base = 𝟙 V ≫ g := rfl
-  have hL : ((ι K.toPseudofunctor' V).map γ ≫ cartesianLift b g).fiber =
+    (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V).map γ ≫ Pseudofunctor.CoGrothendieck.cartesianLift b g = homOf g γ := by
+  have hbL : ((Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V).map γ ≫ Pseudofunctor.CoGrothendieck.cartesianLift b g).base = 𝟙 V ≫ g := rfl
+  have hL : ((Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V).map γ ≫ Pseudofunctor.CoGrothendieck.cartesianLift b g).fiber =
       (γ ≫ (K.toPseudofunctor'.mapId ⟨op V⟩).inv.toNatTrans.app
           ((K.toPseudofunctor'.map g.op.toLoc).toFunctor.obj b)) ≫
         (K.toPseudofunctor'.map (𝟙 V).op.toLoc).toFunctor.map
             (𝟙 ((K.toPseudofunctor'.map g.op.toLoc).toFunctor.obj b)) ≫
           (K.toPseudofunctor'.mapComp g.op.toLoc (𝟙 V).op.toLoc).inv.toNatTrans.app b := rfl
-  refine Hom.ext _ _ (hbL.trans (Category.id_comp g)) ?_
+  refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (hbL.trans (Category.id_comp g)) ?_
   rw [hL]
   simp only [Category.assoc]
   refine congrArg (fun t => γ ≫ t) ?_
@@ -282,7 +285,7 @@ theorem ι_map_comp_cartesianLift {V T : 𝒞} (g : V ⟶ T) {c : K.toPseudofunc
 
 /-- **The morphisms whose fibre component is a transport are closed under composition**, the
 composition constraint of a pseudofunctor coming from an ordinary functor being a transport. -/
-theorem exists_eqToHom_fiber_comp {X Y Z : CoGrothendieck K.toPseudofunctor'}
+theorem exists_eqToHom_fiber_comp {X Y Z : Pseudofunctor.CoGrothendieck K.toPseudofunctor'}
     (m₁ : X ⟶ Y) (m₂ : Y ⟶ Z)
     (hf₁ : ∃ p, m₁.fiber = eqToHom p) (hf₂ : ∃ p, m₂.fiber = eqToHom p) :
     ∃ p, (m₁ ≫ m₂).fiber = eqToHom p := by
@@ -299,14 +302,14 @@ one fibre whose fibre components agree, differ by the vertical morphism of that 
 composites have the same base, and their fibre components are transports between the same pair of
 objects. -/
 theorem ι_map_eqToHom_comp_eq {V : 𝒞} {c₁ c₂ : K.toPseudofunctor'.obj ⟨op V⟩} (pc : c₁ = c₂)
-    {Y : CoGrothendieck K.toPseudofunctor'}
-    (m₁ : (⟨V, c₁⟩ : CoGrothendieck K.toPseudofunctor') ⟶ Y)
-    (m₂ : (⟨V, c₂⟩ : CoGrothendieck K.toPseudofunctor') ⟶ Y)
+    {Y : Pseudofunctor.CoGrothendieck K.toPseudofunctor'}
+    (m₁ : (⟨V, c₁⟩ : Pseudofunctor.CoGrothendieck K.toPseudofunctor') ⟶ Y)
+    (m₂ : (⟨V, c₂⟩ : Pseudofunctor.CoGrothendieck K.toPseudofunctor') ⟶ Y)
     (hb : m₁.base = m₂.base)
     (hf₁ : ∃ p, m₁.fiber = eqToHom p) (hf₂ : ∃ p, m₂.fiber = eqToHom p) :
-    (ι K.toPseudofunctor' V).map (eqToHom pc) ≫ m₂ = m₁ := by
-  refine Hom.ext _ _ ((Category.id_comp m₂.base).trans hb.symm) ?_
-  have hL : ((ι K.toPseudofunctor' V).map (eqToHom pc) ≫ m₂).fiber =
+    (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V).map (eqToHom pc) ≫ m₂ = m₁ := by
+  refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ ((Category.id_comp m₂.base).trans hb.symm) ?_
+  have hL : ((Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V).map (eqToHom pc) ≫ m₂).fiber =
       (eqToHom pc ≫ (K.toPseudofunctor'.mapId ⟨op V⟩).inv.toNatTrans.app c₂) ≫
         (K.toPseudofunctor'.map (𝟙 V).op.toLoc).toFunctor.map m₂.fiber ≫
           (K.toPseudofunctor'.mapComp m₂.base.op.toLoc (𝟙 V).op.toLoc).inv.toNatTrans.app
@@ -333,33 +336,33 @@ theorem cartesianLift_comp_homOf_eq {V' V₁ T : 𝒞} (β' : V' ⟶ V₁) (χ :
     (p_v' : (K.toPseudofunctor'.map β'.op.toLoc).toFunctor.obj
       ((K.toPseudofunctor'.map χ.op.toLoc).toFunctor.obj b') = cb')
     (ζ : cb ⟶ cb')
-    (m₂' : (⟨V', cb'⟩ : CoGrothendieck K.toPseudofunctor') ⟶ ⟨T, b'⟩)
-    (M : (⟨V', cb⟩ : CoGrothendieck K.toPseudofunctor') ⟶ ⟨T, b'⟩)
-    (hv₂ : (ι K.toPseudofunctor' V').map (eqToHom p_v') ≫ m₂' =
-      cartesianLift ((K.toPseudofunctor'.map χ.op.toLoc).toFunctor.obj b') β' ≫
-        cartesianLift b' χ)
+    (m₂' : (⟨V', cb'⟩ : Pseudofunctor.CoGrothendieck K.toPseudofunctor') ⟶ ⟨T, b'⟩)
+    (M : (⟨V', cb⟩ : Pseudofunctor.CoGrothendieck K.toPseudofunctor') ⟶ ⟨T, b'⟩)
+    (hv₂ : (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V').map (eqToHom p_v') ≫ m₂' =
+      Pseudofunctor.CoGrothendieck.cartesianLift ((K.toPseudofunctor'.map χ.op.toLoc).toFunctor.obj b') β' ≫
+        Pseudofunctor.CoGrothendieck.cartesianLift b' χ)
     (harr : (K.toPseudofunctor'.map β'.op.toLoc).toFunctor.map γ ≫ eqToHom p_v' =
       eqToHom p_v ≫ ζ)
-    (hM : M = (ι K.toPseudofunctor' V').map ζ ≫ m₂') :
-    cartesianLift ((K.toPseudofunctor'.map χ.op.toLoc).toFunctor.obj b) β' ≫ homOf χ γ =
-      (ι K.toPseudofunctor' V').map (eqToHom p_v) ≫ M := by
+    (hM : M = (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V').map ζ ≫ m₂') :
+    Pseudofunctor.CoGrothendieck.cartesianLift ((K.toPseudofunctor'.map χ.op.toLoc).toFunctor.obj b) β' ≫ homOf χ γ =
+      (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V').map (eqToHom p_v) ≫ M := by
   refine Eq.trans (congrArg (fun t =>
-    cartesianLift ((K.toPseudofunctor'.map χ.op.toLoc).toFunctor.obj b) β' ≫ t)
+    Pseudofunctor.CoGrothendieck.cartesianLift ((K.toPseudofunctor'.map χ.op.toLoc).toFunctor.obj b) β' ≫ t)
     (ι_map_comp_cartesianLift K χ γ).symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (congrArg (fun t => t ≫ cartesianLift b' χ)
+  refine Eq.trans (congrArg (fun t => t ≫ Pseudofunctor.CoGrothendieck.cartesianLift b' χ)
     (cartesianLift_comp_ι_map K β' γ)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  refine Eq.trans (congrArg (fun t => (ι K.toPseudofunctor' V').map
+  refine Eq.trans (congrArg (fun t => (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V').map
     ((K.toPseudofunctor'.map β'.op.toLoc).toFunctor.map γ) ≫ t) hv₂.symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun t => t ≫ m₂')
-    (Functor.map_comp (ι K.toPseudofunctor' V') _ _).symm) ?_
-  refine Eq.trans (congrArg (fun t => (ι K.toPseudofunctor' V').map t ≫ m₂') harr) ?_
+    (Functor.map_comp (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V') _ _).symm) ?_
+  refine Eq.trans (congrArg (fun t => (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V').map t ≫ m₂') harr) ?_
   refine Eq.trans (congrArg (fun t => t ≫ m₂')
-    (Functor.map_comp (ι K.toPseudofunctor' V') _ _)) ?_
+    (Functor.map_comp (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V') _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  exact congrArg (fun t => (ι K.toPseudofunctor' V').map (eqToHom p_v) ≫ t) hM.symm
+  exact congrArg (fun t => (Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V').map (eqToHom p_v) ≫ t) hM.symm
 
 /-- **A normal form with invertible fibre component is strongly cartesian** over its base: it is
 the vertical morphism of the fibre component, which is an isomorphism, followed by the chosen
@@ -367,16 +370,16 @@ cartesian lift. -/
 theorem isStronglyCartesian_homOf_of_isIso {V T : 𝒞} (g : V ⟶ T)
     {c : K.toPseudofunctor'.obj ⟨op V⟩} {b : K.toPseudofunctor'.obj ⟨op T⟩}
     (γ : c ⟶ (K.toPseudofunctor'.map g.op.toLoc).toFunctor.obj b) (hγ : IsIso γ) :
-    (forget K.toPseudofunctor').IsStronglyCartesian g (homOf g γ) := by
-  have hι : IsIso ((ι K.toPseudofunctor' V).map γ) := by
+    (Pseudofunctor.CoGrothendieck.forget K.toPseudofunctor').IsStronglyCartesian g (homOf g γ) := by
+  have hι : IsIso ((Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V).map γ) := by
     have := hγ
     infer_instance
   have hlift := isHomLift_ι_map γ
-  have hvert : (forget K.toPseudofunctor').IsStronglyCartesian (𝟙 V)
-      ((ι K.toPseudofunctor' V).map γ) :=
+  have hvert : (Pseudofunctor.CoGrothendieck.forget K.toPseudofunctor').IsStronglyCartesian (𝟙 V)
+      ((Pseudofunctor.CoGrothendieck.ι K.toPseudofunctor' V).map γ) :=
     Functor.IsStronglyCartesian.of_isIso _ (𝟙 V) _
-  have hcl : (forget K.toPseudofunctor').IsStronglyCartesian g (cartesianLift b g) :=
-    isStronglyCartesian_homCartesianLift b g
+  have hcl : (Pseudofunctor.CoGrothendieck.forget K.toPseudofunctor').IsStronglyCartesian g (Pseudofunctor.CoGrothendieck.cartesianLift b g) :=
+    Pseudofunctor.CoGrothendieck.isStronglyCartesian_homCartesianLift b g
   have h := PullbackAdjunction.isStronglyCartesian_id_comp hvert hcl
   rwa [ι_map_comp_cartesianLift K g γ] at h
 
@@ -385,3 +388,4 @@ end Transports
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

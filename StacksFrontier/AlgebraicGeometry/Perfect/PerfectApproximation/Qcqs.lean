@@ -43,9 +43,10 @@ isomorphisms are `AlgebraicGeometry.Scheme.Opens.isoOfLE` and
 * [Stacks Project, Tag 08ER](https://stacks.math.columbia.edu/tag/08ER)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -94,3 +95,4 @@ theorem approximationByPerfectComplexes_of_qcqs (X : Scheme.{u}) [CompactSpace X
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

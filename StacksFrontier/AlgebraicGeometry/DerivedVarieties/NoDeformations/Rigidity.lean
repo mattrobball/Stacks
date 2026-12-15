@@ -59,28 +59,30 @@ states it, and is the instance of the perfect-kernel generalization.
 * [Stacks Project, Tag 0FYV](https://stacks.math.columbia.edu/tag/0FYV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
-  [LocallyOfFiniteType q] [QuasiCompact q] [Smooth g] [IsProper g]
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
+  [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper g]
 
 /-- **A closed immersion is the subscheme its kernel cuts out.** -/
-theorem exists_iso_subscheme_ker {X Z : Scheme.{u}} (f : Z ⟶ X) [IsClosedImmersion f]
+theorem exists_iso_subscheme_ker {X Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion f]
     (I : X.IdealSheafData) (hI : I = f.ker) :
     ∃ e : Z ≅ I.subscheme, e.hom ≫ I.subschemeι = f := by
-  have h : I.subschemeι.ker = f.ker := by rw [Scheme.IdealSheafData.ker_subschemeι, hI]
-  refine ⟨⟨IsClosedImmersion.lift I.subschemeι f h.le, IsClosedImmersion.lift f I.subschemeι h.ge,
-    ?_, ?_⟩, IsClosedImmersion.lift_fac _ _ h.le⟩
+  have h : I.subschemeι.ker = f.ker := by rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, hI]
+  refine ⟨⟨AlgebraicGeometry.IsClosedImmersion.lift I.subschemeι f h.le, AlgebraicGeometry.IsClosedImmersion.lift f I.subschemeι h.ge,
+    ?_, ?_⟩, AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ h.le⟩
   · simp [← cancel_mono f]
   · simp [← cancel_mono I.subschemeι]
 
@@ -88,8 +90,8 @@ theorem exists_iso_subscheme_ker {X Z : Scheme.{u}} (f : Z ⟶ X) [IsClosedImmer
 separately.** `AlgebraicGeometry.isFlatAt_subschemeι_comp_of_derivedStalk_iso_single` with the
 point of `W` given as an equality, so that a caller who produces the derived-stalk description at
 a point it knows under another name needs no transport. -/
-theorem isFlatAt_subschemeι_comp_of_derivedStalk_iso_single_of_eq {W S' : Scheme.{u}}
-    [IsLocallyNoetherian W] (p : W ⟶ S') (K : DerivedCategory W.Modules)
+theorem isFlatAt_subschemeι_comp_of_derivedStalk_iso_single_of_eq {W S' : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian W] (p : W ⟶ S') (K : DerivedCategory W.Modules)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := W.toRingedSpace) K)
     (ζ : (cohomologySupportIdeal K hK).subscheme) (z : W)
     (hz : z = (cohomologySupportIdeal K hK).subschemeι ζ) (I : Ideal (W.presheaf.stalk z))
@@ -118,7 +120,7 @@ theorem exists_iso_fibre_cohomologySupportSubscheme (hs : s ≫ q = 𝟙 _)
           Limits.pullback.diagonal (fibreAtRationalPointπ g s) ≫
             fibreSquareToProductComparison q g s hs ∧
         e.hom ≫ Limits.pullback.snd _ s = fibreAtRationalPointπ g s := by
-  have hci : IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
     isClosedImmersion_fibreSquareToProductComparison q g s hs
   obtain ⟨u, hu⟩ := exists_iso_subscheme_ker
     (Limits.pullback.diagonal (fibreAtRationalPointπ g s))
@@ -141,20 +143,20 @@ theorem exists_iso_fibre_cohomologySupportSubscheme (hs : s ≫ q = 𝟙 _)
   refine ⟨u ≪≫ hpaste.isoPullback, ?_, ?_⟩
   · simp only [Iso.trans_hom, Category.assoc]
     rw [← Category.assoc (hpaste.isoPullback.hom), hpaste.isoPullback_hom_fst,
-      Scheme.IdealSheafData.subschemeMap_subschemeι, ← Category.assoc, hu]
+      AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι, ← Category.assoc, hu]
   · simp only [Iso.trans_hom, Category.assoc]
     rw [hpaste.isoPullback_hom_snd, ← Category.assoc, hu, ← Category.assoc,
       Limits.pullback.diagonal_snd, Category.id_comp]
 
 /-- The first component of the base change of a morphism over `S` along `s`. -/
-theorem overPullback_map_left_comp_fst {S' A B T : Scheme.{u}} (h₁ : A ⟶ S') (h₂ : B ⟶ S')
+theorem overPullback_map_left_comp_fst {S' A B T : AlgebraicGeometry.Scheme.{u}} (h₁ : A ⟶ S') (h₂ : B ⟶ S')
     (t : T ⟶ S') (φ : Over.mk h₁ ⟶ Over.mk h₂) :
     ((Over.pullback t).map φ).left ≫ Limits.pullback.fst h₂ t =
       Limits.pullback.fst h₁ t ≫ φ.left :=
   Limits.pullback.lift_fst _ _ _
 
 /-- The second component of the base change of a morphism over `S` along `s`. -/
-theorem overPullback_map_left_comp_snd {S' A B T : Scheme.{u}} (h₁ : A ⟶ S') (h₂ : B ⟶ S')
+theorem overPullback_map_left_comp_snd {S' A B T : AlgebraicGeometry.Scheme.{u}} (h₁ : A ⟶ S') (h₂ : B ⟶ S')
     (t : T ⟶ S') (φ : Over.mk h₁ ⟶ Over.mk h₂) :
     ((Over.pullback t).map φ).left ≫ Limits.pullback.snd h₂ t =
       Limits.pullback.snd h₁ t :=
@@ -178,15 +180,15 @@ theorem exists_opens_nonempty_iso_constantFamily_of_isPerfect
     ∃ U : S.Opens, Set.range s.base ⊆ (U : Set S) ∧
       Nonempty ((Over.pullback U.ι).obj (Over.mk g) ≅
         Over.mk (Limits.pullback.snd (fibreAtRationalPointπ g s) (U.ι ≫ q))) := by
-  have hNW : IsLocallyNoetherian (Limits.pullback (constantFamilyπ q g s) g) :=
+  have hNW : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback (constantFamilyπ q g s) g) :=
     isLocallyNoetherian_fibreProduct q g s
-  have hproper : IsProper (constantFamilyProductToBase q g s) :=
+  have hproper : AlgebraicGeometry.IsProper (constantFamilyProductToBase q g s) :=
     isProper_constantFamilyProductToBase q g s
-  have hci : IsClosedImmersion (fibreSquareToProductComparison q g s rational) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion (fibreSquareToProductComparison q g s rational) :=
     isClosedImmersion_fibreSquareToProductComparison q g s rational
   obtain ⟨eZ, heZfst, heZsnd⟩ :=
     exists_iso_fibre_cohomologySupportSubscheme q g s rational K hpperf restrict
-  have heZfst' : ∀ {T : Scheme.{u}}
+  have heZfst' : ∀ {T : AlgebraicGeometry.Scheme.{u}}
       (m : Limits.pullback (constantFamilyπ q g s) g ⟶ T),
       eZ.hom ≫ Limits.pullback.fst ((cohomologySupportIdeal K hpperf).subschemeι ≫
             constantFamilyProductToBase q g s) s ≫
@@ -194,9 +196,9 @@ theorem exists_opens_nonempty_iso_constantFamily_of_isPerfect
         Limits.pullback.diagonal (fibreAtRationalPointπ g s) ≫
           fibreSquareToProductComparison q g s rational ≫ m := fun m => by
     simpa only [Category.assoc] using heZfst =≫ m
-  have hZproper : IsProper (Over.mk ((cohomologySupportIdeal K hpperf).subschemeι ≫
+  have hZproper : AlgebraicGeometry.IsProper (Over.mk ((cohomologySupportIdeal K hpperf).subschemeι ≫
       constantFamilyProductToBase q g s)).hom :=
-    inferInstanceAs (IsProper ((cohomologySupportIdeal K hpperf).subschemeι ≫
+    inferInstanceAs (AlgebraicGeometry.IsProper ((cohomologySupportIdeal K hpperf).subschemeι ≫
       constantFamilyProductToBase q g s))
   -- the two projections out of `Z`
   let a : Over.mk ((cohomologySupportIdeal K hpperf).subschemeι ≫
@@ -240,8 +242,8 @@ theorem exists_opens_nonempty_iso_constantFamily_of_isPerfect
         (IsPullback.of_hasPullback (fibreAtRationalPointπ g s) q).flip
     have hXs : IsIso (Limits.pullback.fst (constantFamilyπ q g s) s ≫
         Limits.pullback.fst (fibreAtRationalPointπ g s) q) :=
-      MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms Scheme.{u}) hsq
-        (rational ▸ (MorphismProperty.isomorphisms Scheme.{u}).id_mem _)
+      MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}) hsq
+        (rational ▸ (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}).id_mem _)
     have h1 : ((Over.pullback s).map a).left ≫
         (Limits.pullback.fst (constantFamilyπ q g s) s ≫
           Limits.pullback.fst (fibreAtRationalPointπ g s) q) =
@@ -300,3 +302,4 @@ theorem exists_opens_nonempty_iso_constantFamily_of_isRelativeEquivalenceKernel
 end AlgebraicGeometry
 
 end
+end Stacks

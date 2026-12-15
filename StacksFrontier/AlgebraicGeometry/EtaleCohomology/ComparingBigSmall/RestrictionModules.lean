@@ -54,15 +54,17 @@ concentrated in degree `0`, of parts (2)(a), (2)(b).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme flat over `Spec ℤ` has no `2`-torsion in its rings of sections. -/
-theorem eq_zero_of_mul_two_eq_zero_of_flat {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of (ULift.{u} ℤ))) [Flat f] {U : X.Opens} (a : Γ(X, U))
+theorem eq_zero_of_mul_two_eq_zero_of_flat {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) [AlgebraicGeometry.Flat f] {U : X.Opens} (a : Γ(X, U))
     (ha : a * 2 = 0) : a = 0 := by
   apply X.IsSheaf.section_ext
   intro x hx
@@ -71,14 +73,14 @@ theorem eq_zero_of_mul_two_eq_zero_of_flat {X : Scheme.{u}}
   have hVU' : V ≤ U := hVU
   refine ⟨V, hVU', hxV, ?_⟩
   have hflat : (f.appLE ⊤ V le_top).hom.Flat :=
-    HasRingHomProperty.appLE @Flat (f := f) inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
+    AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat (f := f) inferInstance ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
   let ψ : ℤ →+* Γ(X, V) :=
-    ((f.appLE ⊤ V le_top).hom.comp (Scheme.ΓSpecIso _).inv.hom).comp
+    ((f.appLE ⊤ V le_top).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso _).inv.hom).comp
       ULift.ringEquiv.symm.toRingHom
   have hψ : ψ.Flat :=
     (RingHom.Flat.of_bijective ULift.ringEquiv.symm.bijective).comp
       ((RingHom.Flat.of_bijective
-        (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso _).inv)).comp hflat)
+        (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso _).inv)).comp hflat)
   have hψ' : (algebraMap ℤ Γ(X, V)).Flat := Subsingleton.elim ψ (algebraMap ℤ Γ(X, V)) ▸ hψ
   have : Module.Flat ℤ Γ(X, V) := RingHom.flat_algebraMap_iff.mp hψ'
   have hreg : IsSMulRegular Γ(X, V) (2 : ℤ) :=
@@ -93,7 +95,7 @@ theorem eq_zero_of_mul_two_eq_zero_of_flat {X : Scheme.{u}}
 /-- An object of an abelian category whose single complex in degree `0` is K-injective is
 injective: `Ext¹(Y, E)` is a morphism in the derived category into the shift of a K-injective
 complex, hence comes from a chain map `Y[0] ⟶ E[0][1]`, and every such chain map is zero. -/
-theorem _root_.CochainComplex.injective_of_isKInjective_singleFunctor_obj {C : Type*}
+theorem _root_.Stacks.CochainComplex.injective_of_isKInjective_singleFunctor_obj {C : Type*}
     [Category* C] [Abelian C] (E : C)
     [((CochainComplex.singleFunctor C 0).obj E).IsKInjective] : Injective E := by
   let := HasDerivedCategory.standard C
@@ -123,8 +125,8 @@ theorem _root_.CochainComplex.injective_of_isKInjective_singleFunctor_obj {C : T
 
 /-- A scheme `Spec R` with `R` countable lies in every big étale site. -/
 theorem BigEtaleSite.contains_spec_of_countable (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
-    [Countable R] : B.Contains (Spec (CommRingCat.of R)) := by
-  change (Spec (CommRingCat.of R)).size < B.cutoff
+    [Countable R] : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)) := by
+  change (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) < B.cutoff
   rw [Scheme.size_Spec]
   exact lt_of_le_of_lt (max_le le_rfl (Cardinal.mk_le_aleph0 (α := R))) B.aleph0_lt_cutoff
 
@@ -154,7 +156,7 @@ private def intToFTwo : CommRingCat.of (ULift.{u} ℤ) ⟶ CommRingCat.of (ULift
 /-- `Spec 𝔽₂` as an object of the big étale site over `Spec ℤ`. -/
 private abbrev specFTwoOver : BigEtaleOver B (B.specInt).obj (B.specInt).property :=
   Over.mk (Y := B.obj _ (B.contains_spec_of_countable (ULift.{u} (ZMod 2))))
-    (ObjectProperty.homMk (Spec.map intToFTwo))
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map intToFTwo))
 
 /-- **Stacks Project, Tag 0758, the module clause.** Let `S = Spec ℤ`. For an injective
 `𝒪`-module `ℐ` on `(Sch/S)_étale` and an injection `α : 𝒪 → ℐ`, the restriction `ℐ|_{S_étale}`
@@ -187,8 +189,8 @@ theorem not_injective_smallEtaleModuleRestriction_of_mono
   have hinj : ∀ X, Function.Injective (two.val.app X) := by
     intro X
     let Y := X.unop
-    let f : Y.obj.left.obj ⟶ Spec (CommRingCat.of (ULift.{u} ℤ)) := B.inclusion.map Y.obj.hom
-    have : Flat f := inferInstance
+    let f : Y.obj.left.obj ⟶ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) := B.inclusion.map Y.obj.hom
+    have : AlgebraicGeometry.Flat f := inferInstance
     have hc : ∀ c : (SmallEtale.structureSheaf B S.obj S.property).obj.obj X, c * 2 = 0 →
         c = 0 := fun c hc => eq_zero_of_mul_two_eq_zero_of_flat f c hc
     have key : ∀ a b : ULift.{u + 1} ((SmallEtale.structureSheaf B S.obj S.property).obj.obj X),
@@ -238,8 +240,8 @@ theorem not_injective_smallEtaleModuleRestriction_of_mono
   have hzero : s.val (op (specFTwoOver B)) = 0 := by
     have h2 : (2 : (BigEtaleOver.structureSheaf B S.obj S.property).obj.obj
         (op (specFTwoOver B))) = 0 := by
-      change (2 : Γ(Spec (CommRingCat.of (ULift.{u} (ZMod 2))), ⊤)) = 0
-      rw [← map_ofNat (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (ZMod 2)))).inv.hom 2,
+      change (2 : Γ(AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} (ZMod 2))), ⊤)) = 0
+      rw [← map_ofNat (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (ZMod 2)))).inv.hom 2,
         show (2 : ULift.{u} (ZMod 2)) = 0 from rfl, map_zero]
     rw [← PresheafOfModules.sections_property s h.op, ← key, PresheafOfModules.map_smul,
       map_ofNat, h2, zero_smul]
@@ -247,8 +249,8 @@ theorem not_injective_smallEtaleModuleRestriction_of_mono
   have hα := Stacks.SheafOfModules.injective_app_of_mono α (op (specFTwoOver B))
   have h1 : (ULift.up 1 : ULift.{u + 1} ((BigEtaleOver.structureSheaf B S.obj S.property).obj.obj
       (op (specFTwoOver B)))) = 0 := hα (hzero.trans (map_zero _).symm)
-  have h3 : (1 : Γ(Spec (CommRingCat.of (ULift.{u} (ZMod 2))), ⊤)) = 0 := congrArg ULift.down h1
-  have h4 := congrArg (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (ZMod 2)))).hom.hom h3
+  have h3 : (1 : Γ(AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} (ZMod 2))), ⊤)) = 0 := congrArg ULift.down h1
+  have h4 := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (ZMod 2)))).hom.hom h3
   rw [map_one, map_zero] at h4
   exact one_ne_zero h4
 
@@ -309,3 +311,4 @@ theorem exists_isKInjective_not_isKInjective_smallEtaleModuleRestriction :
   exact CochainComplex.injective_of_isKInjective_singleFunctor_obj _
 
 end AlgebraicGeometry
+end Stacks

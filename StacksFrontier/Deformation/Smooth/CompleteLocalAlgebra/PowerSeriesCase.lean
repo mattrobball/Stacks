@@ -13,11 +13,12 @@ formal power series algebra over `Λ`:
 `Deformation.smooth_formallySmooth_flat_specialFibre_powerSeries_tfae`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -225,3 +226,4 @@ public theorem smooth_formallySmooth_flat_specialFibre_powerSeries_tfae
 end Deformation
 
 end
+end Stacks

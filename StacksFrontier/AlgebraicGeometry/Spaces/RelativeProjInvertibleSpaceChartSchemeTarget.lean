@@ -58,7 +58,7 @@ has exactly the spelling of its factor.
 
 open CategoryTheory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjBridge
@@ -193,7 +193,7 @@ section TargetCoherence
 variable {T T' : Scheme.{u}}
 
 /-- A composite of seven morphisms of modules on a scheme, on a section. -/
-theorem comp7_val_app {Y : Scheme.{u}} {X₀ X₁ X₂ X₃ X₄ X₅ X₆ X₇ : Y.Modules} (f₁ : X₀ ⟶ X₁)
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp7_val_app {Y : Scheme.{u}} {X₀ X₁ X₂ X₃ X₄ X₅ X₆ X₇ : Y.Modules} (f₁ : X₀ ⟶ X₁)
     (f₂ : X₁ ⟶ X₂) (f₃ : X₂ ⟶ X₃) (f₄ : X₃ ⟶ X₄) (f₅ : X₄ ⟶ X₅) (f₆ : X₅ ⟶ X₆) (f₇ : X₆ ⟶ X₇)
     (V : Y.Opens) (x : X₀.val.obj (op V)) :
     (f₁ ≫ f₂ ≫ f₃ ≫ f₄ ≫ f₅ ≫ f₆ ≫ f₇).val.app (op V) x =
@@ -203,7 +203,7 @@ theorem comp7_val_app {Y : Scheme.{u}} {X₀ X₁ X₂ X₃ X₄ X₅ X₆ X₇ 
 
 /-- The identification `g^*(K|_U) ≅ K` along a section `g` of the inclusion `ι : U ⟶ T`, on a
 pulled-back section: it is the restriction. -/
-theorem sectionPieceChain_val_app_pullbackSection {U : T.Opens} (g : T ⟶ U.toScheme)
+theorem _root_.Stacks.AlgebraicGeometry.Space.sectionPieceChain_val_app_pullbackSection {U : T.Opens} (g : T ⟶ U.toScheme)
     (hg : g ≫ U.ι = 𝟙 T) (K : T.Modules) (O : U.toScheme.Opens) (V : T.Opens)
     (h : V ≤ g ⁻¹ᵁ O) (hV : V ≤ U.ι ''ᵁ O) (t : (K.restrict U.ι).val.obj (op O)) :
     ((Scheme.Modules.pullback g).map
@@ -216,11 +216,11 @@ theorem sectionPieceChain_val_app_pullbackSection {U : T.Opens} (g : T ⟶ U.toS
   have hO : O ≤ U.ι ⁻¹ᵁ (U.ι ''ᵁ O) := (U.ι.preimage_image_eq O).ge
   have h5 : V ≤ (g ≫ U.ι) ⁻¹ᵁ (U.ι ''ᵁ O) := h.trans (g.preimage_mono hO)
   have h6 : V ≤ (𝟙 T) ⁻¹ᵁ (U.ι ''ᵁ O) := hg ▸ h5
-  have g1 := (Scheme.Modules.pullbackSection_naturality g
+  have g1 := (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality g
     ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app K) O V h t).trans
       (congrArg (pullbackSection g _ O V h) (restrictFunctorIsoPullback_hom_val_app U.ι K O hO t))
-  have g2 := Scheme.Modules.pullbackSection_comp g U.ι K (U.ι ''ᵁ O) O V hO h h5 t
-  have g3 := Scheme.Modules.pullbackSection_congr hg K (U.ι ''ᵁ O) V h5 h6 t
+  have g2 := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_comp g U.ι K (U.ι ''ᵁ O) O V hO h h5 t
+  have g3 := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hg K (U.ι ''ᵁ O) V h5 h6 t
   have g4 := Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pullbackId_hom_pullbackSection
     K (U.ι ''ᵁ O) V h6 hV t
   have g12 :=
@@ -238,7 +238,7 @@ hypotheses, `Ch` carries the pullback of a section `a` along `l` to the restrict
 `z₀` of `S₄` on the pullback of `a` along `j₂`.  Keeping the factors variables keeps the kernel
 from unfolding the pseudofunctoriality isomorphisms when the spellings of the intermediate
 modules differ. -/
-theorem squareChain_val_app_of_eq (L : T'.Modules) [Stacks.Ample.IsInvertibleModule T' L] (d : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.squareChain_val_app_of_eq (L : T'.Modules) [Stacks.Ample.IsInvertibleModule T' L] (d : ℤ)
     {Ux : Scheme.{u}} (Usq U₂ Uχ : T'.Opens) (hsq₂ : Usq ≤ U₂)
     (h₂χ : U₂ ≤ Uχ) (hsqχ : Usq ≤ Uχ)
     (hkk : T'.homOfLE hsq₂ ≫ T'.homOfLE h₂χ = T'.homOfLE hsqχ)
@@ -317,14 +317,14 @@ theorem squareChain_val_app_of_eq (L : T'.Modules) [Stacks.Ample.IsInvertibleMod
       pullbackSection (T'.homOfLE h₂χ) _ (Uχ.ι ⁻¹ᵁ W) (j₂ ⁻¹ᵁ O) h4
         ((tensorPowerModule T' L d).val.map (homOfLE hz).op z₀) :=
     (congrArg (R₂.inv.val.app (op (j₂ ⁻¹ᵁ O)))
-      ((AlgebraicGeometry.val_map_map (homOfLE hz).op (homOfLE hzz).op z₀ (homOfLE
+      ((Stacks.AlgebraicGeometry.val_map_map (homOfLE hz).op (homOfLE hzz).op z₀ (homOfLE
           hV3).op).symm.trans
         (hR₂ _ _ h4 _ hzz).symm)).trans
       (ConcreteCategory.congr_hom (congrArg (fun φ => φ.val.app (op (j₂ ⁻¹ᵁ O))) R₂.hom_inv_id) _)
-  have m1 := (Scheme.Modules.pullbackSection_naturality (T'.homOfLE hsq₂)
+  have m1 := (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (T'.homOfLE hsq₂)
       S₄d (j₂ ⁻¹ᵁ O) (l ⁻¹ᵁ O) h1' _).trans
         (congrArg (pullbackSection (T'.homOfLE hsq₂) _ (j₂ ⁻¹ᵁ O) (l ⁻¹ᵁ O) h1') hS₄v)
-  have m2 := (Scheme.Modules.pullbackSection_naturality (T'.homOfLE hsq₂)
+  have m2 := (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (T'.homOfLE hsq₂)
       R₂.inv (j₂ ⁻¹ᵁ O) (l ⁻¹ᵁ O) h1' _).trans
         (congrArg (pullbackSection (T'.homOfLE hsq₂) _ (j₂ ⁻¹ᵁ O) (l ⁻¹ᵁ O) h1') c4)
   have c5 := hP₅ (Uχ.ι ⁻¹ᵁ W) (j₂ ⁻¹ᵁ O) (l ⁻¹ᵁ O) h4 h1' h5
@@ -333,15 +333,15 @@ theorem squareChain_val_app_of_eq (L : T'.Modules) [Stacks.Ample.IsInvertibleMod
       z₀)
   have c7 := (hR₁ _ _ h6 ((tensorPowerModule T' L d).val.map (homOfLE hz).op z₀)
     (image_le_image_of_le_preimage_homOfLE hsqχ _ h6)).trans
-      (AlgebraicGeometry.val_map_map _ _ _ (homOfLE hc).op)
-  refine (comp7_val_app _ _ _ _ _ _ _ _ _).trans ?_
+      (Stacks.AlgebraicGeometry.val_map_map _ _ _ (homOfLE hc).op)
+  refine (Stacks.AlgebraicGeometry.Space.comp7_val_app _ _ _ _ _ _ _ _ _).trans ?_
   rw [c1, c2, m1, m2, c5, c6, c7]
 
 /-- **The identification `g^*(ℒ^{⊗ n}|_U) ≅ ℒ^{⊗ n}` along a section `g` of `U ⊆ T`, on a
 pulled-back section**, for a map `φ` given as a chain of four factors that are variables with
 their values on pulled-back sections as hypotheses (the shape of
 `…GradedPowerMap.laurentOnSectionPieceIso`): `φ` is the restriction. -/
-theorem sectionPiece_val_app_of_eq {T : Scheme.{u}} (L : T.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.sectionPiece_val_app_of_eq {T : Scheme.{u}} (L : T.Modules)
     [Stacks.Ample.IsInvertibleModule T L]
     (n : ℤ) (U : T.Opens) (g : T ⟶ U.toScheme)
     (φ : (Scheme.Modules.pullback g).obj ((laurentOn L U).piece n) ⟶ tensorPowerModule T L n)
@@ -393,7 +393,7 @@ map `φ` given as a chain of six factors (the shape of `…thetaTargetPieceIso`,
 `P : τ^*(ℒ^{⊗ d}) ⟶ ℒ'^{⊗ d}` of the tensor powers) that are variables with their values on
 pulled-back sections as hypotheses: `φ` carries the pullback of `t` along `j₂` to the restriction
 of `P` applied to the pullback of `t` along `τ`. -/
-theorem thetaTargetChain_val_app_of_eq (τ : T' ⟶ T) (L₀ : T.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.thetaTargetChain_val_app_of_eq (τ : T' ⟶ T) (L₀ : T.Modules)
     [Stacks.Ample.IsInvertibleModule T L₀]
     (L₀' : T'.Modules) [Stacks.Ample.IsInvertibleModule T' L₀'] (d : ℤ) (U : T.Opens) (U₂ :
         T'.Opens)
@@ -473,7 +473,7 @@ theorem thetaTargetChain_val_app_of_eq (τ : T' ⟶ T) (L₀ : T.Modules)
 /-- **The restriction along `U₁ ⊆ U₂` followed by a transport along `c : ℒ^{⊗ n} ⟶ ℒ'^{⊗ n}`, on
 a pulled-back section**, with both factors variables with their values as hypotheses: the
 pullback of the restriction of a section `z` is carried to the restriction of `c z`. -/
-theorem transportPiece_val_app_of_eq (L L' : T'.Modules) [Stacks.Ample.IsInvertibleModule T' L]
+theorem _root_.Stacks.AlgebraicGeometry.Space.transportPiece_val_app_of_eq (L L' : T'.Modules) [Stacks.Ample.IsInvertibleModule T' L]
     [Stacks.Ample.IsInvertibleModule T' L'] (n : ℤ) {U₁ U₂ : T'.Opens} (hU : U₁ ≤ U₂)
     (cI : tensorPowerModule T' L n ⟶ tensorPowerModule T' L' n)
     (φ : (Scheme.Modules.pullback (T'.homOfLE hU)).obj ((laurentOn L U₂).piece n) ⟶
@@ -496,14 +496,14 @@ theorem transportPiece_val_app_of_eq (L L' : T'.Modules) [Stacks.Ample.IsInverti
   subst hφ
   have hV := image_le_image_of_le_preimage_homOfLE hU W₁ h
   have e1 := (hD₁ W₁ W₀ h _ hV).trans
-    (AlgebraicGeometry.val_map_map (homOfLE hc).op (homOfLE hV).op z (homOfLE hr).op)
+    (Stacks.AlgebraicGeometry.val_map_map (homOfLE hc).op (homOfLE hV).op z (homOfLE hr).op)
   have e2 := hD₂ W₀ ((tensorPowerModule T' L n).val.map (homOfLE hr).op z)
   have e3 := PresheafOfModules.naturality_apply cI.val (homOfLE hr).op z
   exact ((congrArg (D₂.val.app (op W₀)) e1).trans e2).trans e3
 
 /-- **A comparison `ρ = P ≫ c` on a pulled-back section**: it is the restriction of `c (P b)`
 for the pullback `b` of the section over the whole preimage. -/
-theorem pullbackPiece_val_app_of_eq (τ : T' ⟶ T) (K₀ : T.Modules) (K₁' K₁ : T'.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackPiece_val_app_of_eq (τ : T' ⟶ T) (K₀ : T.Modules) (K₁' K₁ : T'.Modules)
     (P : (Scheme.Modules.pullback τ).obj K₀ ⟶ K₁') (cI : K₁' ⟶ K₁)
     (ρ : (Scheme.Modules.pullback τ).obj K₀ ⟶ K₁) (hρ : ρ = P ≫ cI)
     (Z : T.Opens) (V : T'.Opens) (h : V ≤ τ ⁻¹ᵁ Z) (b : K₀.val.obj (op Z)) :
@@ -525,7 +525,7 @@ of `AlgebraicGeometry.Space.pullback_map_comp_eq_of_theta_eq_of_factors` (for th
 with its value on pulled-back sections as a hypothesis; both sides carry a twice pulled-back
 section `a` of `ℒ^{⊗ d}|_U` to the restriction of `c (P (τ^*a))`, so they agree
 (`Stacks.AlgebraicGeometry.ModuleLimits.hom_ext_of_doublePullbackSection`). -/
-theorem targetCoherence_of_values (τ : T' ⟶ T) (L₀ : T.Modules) [Stacks.Ample.IsInvertibleModule T
+theorem _root_.Stacks.AlgebraicGeometry.Space.targetCoherence_of_values (τ : T' ⟶ T) (L₀ : T.Modules) [Stacks.Ample.IsInvertibleModule T
     L₀]
     (L₀' L₁ : T'.Modules) [Stacks.Ample.IsInvertibleModule T' L₀']
     [Stacks.Ample.IsInvertibleModule T' L₁] (d : ℤ)
@@ -631,7 +631,7 @@ theorem targetCoherence_of_values (τ : T' ⟶ T) (L₀ : T.Modules) [Stacks.Amp
   have hV' : τ ⁻¹ᵁ (g ⁻¹ᵁ O) ≤ U'.ι ''ᵁ ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O) := fun x hx =>
     ⟨g'.base x, h3 hx, congrArg (fun f : T' ⟶ T' => f.base x) hg'⟩
   -- the right side
-  have r1 := Scheme.Modules.pullbackSection_naturality τ lam₀ (g ⁻¹ᵁ O) (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) le_rfl
+  have r1 := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality τ lam₀ (g ⁻¹ᵁ O) (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) le_rfl
     (pullbackSection g ((laurentOn L₀ U).piece d) O (g ⁻¹ᵁ O) le_rfl a)
   have r2 := hlam₀ O (g ⁻¹ᵁ O) le_rfl hW a
   have r3 := (Stacks.Conormal.pullbackSection_restrict_source τ
@@ -641,20 +641,20 @@ theorem targetCoherence_of_values (τ : T' ⟶ T) (L₀ : T.Modules) [Stacks.Amp
   have l1 := hE₁ O (g ⁻¹ᵁ O) (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) le_rfl le_rfl h1 a
   have l2 := hE₂ O (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) h1 h2 a
   have l3 := hE₃ O ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O) (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) le_rfl h3 h2 a
-  have l4 := Scheme.Modules.pullbackSection_naturality g' F₄ ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O)
+  have l4 := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality g' F₄ ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O)
     (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) h3
     (pullbackSection (T'.homOfLE hU' ≫ l) ((laurentOn L₀ U).piece d) O _ le_rfl a)
   have l4' := hF₄ O (l ⁻¹ᵁ O) ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O) le_rfl h4 le_rfl a
-  have l5 := Scheme.Modules.pullbackSection_naturality g' ((Scheme.Modules.pullback (T'.homOfLE
+  have l5 := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality g' ((Scheme.Modules.pullback (T'.homOfLE
       hU')).map Ch)
     ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O) (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) h3
     (pullbackSection (T'.homOfLE hU') ((Scheme.Modules.pullback l).obj ((laurentOn L₀ U).piece d))
       (l ⁻¹ᵁ O) _ h4 (pullbackSection l ((laurentOn L₀ U).piece d) O (l ⁻¹ᵁ O) le_rfl a))
-  have l5' := Scheme.Modules.pullbackSection_naturality (T'.homOfLE hU') Ch (l ⁻¹ᵁ O)
+  have l5' := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (T'.homOfLE hU') Ch (l ⁻¹ᵁ O)
     ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O) h4 (pullbackSection l ((laurentOn L₀ U).piece d) O (l ⁻¹ᵁ O)
         le_rfl a)
   have l5'' := hCh O hc a
-  have l6 := Scheme.Modules.pullbackSection_naturality g' Dh ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O)
+  have l6 := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality g' Dh ((T'.homOfLE hU' ≫ l) ⁻¹ᵁ O)
     (τ ⁻¹ᵁ (g ⁻¹ᵁ O)) h3
     (pullbackSection (T'.homOfLE hU') ((laurentOn L₀' Usq).piece d) (l ⁻¹ᵁ O) _ h4
       ((tensorPowerModule T' L₀' d).val.map (homOfLE hc).op
@@ -667,7 +667,7 @@ theorem targetCoherence_of_values (τ : T' ⟶ T) (L₀ : T.Modules) [Stacks.Amp
     ((tensorPowerModule T' L₁ d).val.map (homOfLE hr).op (cI.val.app (op (τ ⁻¹ᵁ (U.ι ''ᵁ O)))
       (P.val.app (op (τ ⁻¹ᵁ (U.ι ''ᵁ O))) (pullbackSection τ (tensorPowerModule T L₀ d)
         (U.ι ''ᵁ O) (τ ⁻¹ᵁ (U.ι ''ᵁ O)) le_rfl a))))
-  have l8 := AlgebraicGeometry.val_map_map (homOfLE hr).op (homOfLE hV').op
+  have l8 := Stacks.AlgebraicGeometry.val_map_map (homOfLE hr).op (homOfLE hV').op
     (cI.val.app (op (τ ⁻¹ᵁ (U.ι ''ᵁ O))) (P.val.app (op (τ ⁻¹ᵁ (U.ι ''ᵁ O)))
       (pullbackSection τ (tensorPowerModule T L₀ d) (U.ι ''ᵁ O) (τ ⁻¹ᵁ (U.ι ''ᵁ O)) le_rfl a)))
     (homOfLE hV).op
@@ -690,7 +690,7 @@ identification `S₄` along `j₂` in the shape of `…thetaTargetPieceIso` (wit
 the tensor powers), `Dh` the restriction along `U' ⊆ Usq` followed by a transport `D₂` along
 `c : ℒ'^{⊗ d} ⟶ ℒ₁^{⊗ d}`, `λ₀`, `λ₁` the identifications `g^*(ℒ^{⊗ d}|_U) ≅ ℒ^{⊗ d}` (the shape of
 `…GradedPowerMap.laurentOnSectionPieceIso`) and `ρ = I ≫ c`. -/
-theorem chartScheme_target_coherence (τ : T' ⟶ T) (L₀ : T.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartScheme_target_coherence (τ : T' ⟶ T) (L₀ : T.Modules)
     [Stacks.Ample.IsInvertibleModule T L₀] (L₀' L₁ : T'.Modules)
     [Stacks.Ample.IsInvertibleModule T' L₀'] [Stacks.Ample.IsInvertibleModule T' L₁] (d : ℤ)
     (I : (Scheme.Modules.pullback τ).obj (tensorPowerModule T L₀ d) ≅ tensorPowerModule T' L₀' d)
@@ -774,19 +774,19 @@ theorem chartScheme_target_coherence (τ : T' ⟶ T) (L₀ : T.Modules)
             O)))
           (pullbackSection τ (tensorPowerModule T L₀ d) (U.ι ''ᵁ O) (τ ⁻¹ᵁ (U.ι ''ᵁ O)) le_rfl t))
               :=
-    thetaTargetChain_val_app_of_eq τ L₀ L₀' d U U₂ j₂ hj₂ι I.hom (S₄.hom.app d) _ _ _ _ _ _ hS₄
-      (fun O V h hO t => (Scheme.Modules.pullbackSection_naturality j₂
+    Stacks.AlgebraicGeometry.Space.thetaTargetChain_val_app_of_eq τ L₀ L₀' d U U₂ j₂ hj₂ι I.hom (S₄.hom.app d) _ _ _ _ _ _ hS₄
+      (fun O V h hO t => (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality j₂
         ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app (tensorPowerModule T L₀ d)) O V h
           t).trans (congrArg (pullbackSection j₂ _ O V h)
             (restrictFunctorIsoPullback_hom_val_app U.ι (tensorPowerModule T L₀ d) O hO t)))
-      (fun U₀ W V hg₀ hf h a => Scheme.Modules.pullbackSection_comp j₂ U.ι _ U₀ W V hg₀ hf h a)
-      (fun U₀ V hf hg₀ a => Scheme.Modules.pullbackSection_congr hj₂ι _ U₀ V hf hg₀ a)
+      (fun U₀ W V hg₀ hf h a => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_comp j₂ U.ι _ U₀ W V hg₀ hf h a)
+      (fun U₀ V hf hg₀ a => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hj₂ι _ U₀ V hf hg₀ a)
       (fun U₀ W₀ V hg₀ hf h a =>
         Stacks.AlgebraicGeometry.ModuleLimits.pullbackComp_inv_val_app_pullbackSection U₂.ι τ _ U₀
             W₀ V
           hg₀ hf h a)
-      (fun W₀ V h x => Scheme.Modules.pullbackSection_naturality U₂.ι I.hom W₀ V h x)
-      (fun W₀ V h h' b => Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection U₂.ι _ W₀
+      (fun W₀ V h x => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality U₂.ι I.hom W₀ V h x)
+      (fun W₀ V h h' b => Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection U₂.ι _ W₀
           V h h' b)
   have hChv : ∀ (O : U.toScheme.Opens) (hc : Usq.ι ''ᵁ (l ⁻¹ᵁ O) ≤ τ ⁻¹ᵁ (U.ι ''ᵁ O))
       (a : ((laurentOn L₀ U).piece d).val.obj (op O)),
@@ -804,7 +804,7 @@ theorem chartScheme_target_coherence (τ : T' ⟶ T) (L₀ : T.Modules)
       have e1 := congrArg (fun f : U₂.toScheme ⟶ T' => f.base x) (Scheme.homOfLE_ι T' h₂χ)
       exact ⟨j₂.base x, hx, (congrArg (fun f : U₂.toScheme ⟶ T => f.base x) hj₂ι).trans
         (congrArg τ.base e1.symm)⟩
-    exact squareChain_val_app_of_eq L₀' d Usq U₂ Uχ hsq₂ h₂χ hsqχ hkk l j₂ hj₂
+    exact Stacks.AlgebraicGeometry.Space.squareChain_val_app_of_eq L₀' d Usq U₂ Uχ hsq₂ h₂χ hsqχ hkk l j₂ hj₂
       ((laurentOn L₀ U).piece d) (laurentOnHomOfLEPieceIso L₀' h₂χ d)
       (fun O' V h4 t _ => laurentOnHomOfLEPieceIso_hom_pullbackSection L₀' h₂χ d O' V h4 t)
       (laurentOnHomOfLEPieceIso L₀' hsqχ d)
@@ -813,13 +813,13 @@ theorem chartScheme_target_coherence (τ : T' ⟶ T) (L₀ : T.Modules)
       (fun O W₀ V hg₀ hf h a =>
         Stacks.AlgebraicGeometry.ModuleLimits.pullbackComp_inv_val_app_pullbackSection
           (T'.homOfLE hsq₂) j₂ _ O W₀ V hg₀ hf h a) _
-      (fun U₀ W V hg₀ hf h a => Scheme.Modules.pullbackSection_comp (T'.homOfLE hsq₂)
+      (fun U₀ W V hg₀ hf h a => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_comp (T'.homOfLE hsq₂)
         (T'.homOfLE h₂χ) _ U₀ W V hg₀ hf h a) _
-      (fun U₀ V hf hg₀ a => Scheme.Modules.pullbackSection_congr hkk _ U₀ V hf hg₀ a)
+      (fun U₀ V hf hg₀ a => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hkk _ U₀ V hf hg₀ a)
       Ch hChain O a _ _ hV3 (hS₄v O (j₂ ⁻¹ᵁ O) le_rfl a hV3) h4 hc
-  exact targetCoherence_of_values τ L₀ L₀' L₁ d U U' Usq g hg g' hg' hU' l hl hk _
-    (fun O W V hg₀ hf h a => Scheme.Modules.pullbackSection_comp τ g _ O W V hg₀ hf h a) _
-    (fun O V hf hg₀ a => Scheme.Modules.pullbackSection_congr hk _ O V hf hg₀ a) _
+  exact Stacks.AlgebraicGeometry.Space.targetCoherence_of_values τ L₀ L₀' L₁ d U U' Usq g hg g' hg' hU' l hl hk _
+    (fun O W V hg₀ hf h a => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_comp τ g _ O W V hg₀ hf h a) _
+    (fun O V hf hg₀ a => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hk _ O V hf hg₀ a) _
     (fun O W₀ V hg₀ hf h a =>
       Stacks.AlgebraicGeometry.ModuleLimits.pullbackComp_inv_val_app_pullbackSection g'
         (T'.homOfLE hU' ≫ l) _ O W₀ V hg₀ hf h a) _
@@ -827,17 +827,17 @@ theorem chartScheme_target_coherence (τ : T' ⟶ T) (L₀ : T.Modules)
       Stacks.AlgebraicGeometry.ModuleLimits.pullbackComp_inv_val_app_pullbackSection
         (T'.homOfLE hU') l _ O W₁ W₀ hg₀ hf h a)
     I.hom cI Ch hChv Dh
-    (transportPiece_val_app_of_eq L₀' L₁ d hU' cI Dh _ D₂ hDh
+    (Stacks.AlgebraicGeometry.Space.transportPiece_val_app_of_eq L₀' L₁ d hU' cI Dh _ D₂ hDh
       (fun O' V h4 t _ => laurentOnHomOfLEPieceIso_hom_pullbackSection L₀' hU' d O' V h4 t) hD₂)
     lam₁
     (fun W₀ V h hV t => by
       subst hlam₁
-      exact sectionPieceChain_val_app_pullbackSection g' hg' _ W₀ V h hV t)
+      exact Stacks.AlgebraicGeometry.Space.sectionPieceChain_val_app_pullbackSection g' hg' _ W₀ V h hV t)
     lam₀
     (fun O W h hW a => by
       subst hlam₀
-      exact sectionPieceChain_val_app_pullbackSection g hg _ O W h hW a)
-    ρ (pullbackPiece_val_app_of_eq τ _ _ _ I.hom cI ρ hρ)
+      exact Stacks.AlgebraicGeometry.Space.sectionPieceChain_val_app_pullbackSection g hg _ O W h hW a)
+    ρ (Stacks.AlgebraicGeometry.Space.pullbackPiece_val_app_of_eq τ _ _ _ I.hom cI ρ hρ)
 
 end TargetCoherence
 

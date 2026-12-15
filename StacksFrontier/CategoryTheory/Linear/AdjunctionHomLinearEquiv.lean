@@ -30,14 +30,16 @@ field's own statement mentions `RingHom.id R r` where the bijection's value ment
 `show` discharges that difference definitionally before any rewriting happens.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v₁ v₂ u₁ u₂ w
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-variable {R : Type w} [Semiring R] {C : Type u₁} {D : Type u₂} [Category.{v₁} C]
-  [Category.{v₂} D] [Preadditive C] [Preadditive D] [Linear R C] [Linear R D] {F : C ⥤ D}
+variable {R : Type w} [Semiring R] {C : Type u₁} {D : Type u₂} [CategoryTheory.Category.{v₁} C]
+  [CategoryTheory.Category.{v₂} D] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D] {F : C ⥤ D}
   {G : D ⥤ C}
 
 /-- **The hom-set bijection of an adjunction, as an isomorphism of `R`-modules.** For an
@@ -45,12 +47,12 @@ adjunction `F ⊣ G` between `R`-linear categories with `F` additive and `G` `R`
 bijection `Hom(F X, Y) ≃ Hom(X, G Y)` of `CategoryTheory.Adjunction.homEquiv` is `R`-linear: it
 sends `f` to `η_X ≫ G f`, and `G (r • f) = r • G f` because `G` is `R`-linear, while
 `η_X ≫ (r • g) = r • (η_X ≫ g)` because composition is `R`-bilinear. -/
-def homLinearEquiv (R : Type w) [Semiring R] [Linear R C] [Linear R D] (adj : F ⊣ G)
+def homLinearEquiv (R : Type w) [Semiring R] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D] (adj : F ⊣ G)
     [F.Additive] [G.Linear R] (X : C) (Y : D) : (F.obj X ⟶ Y) ≃ₗ[R] (X ⟶ G.obj Y) :=
   { adj.homAddEquiv X Y with
     map_smul' := fun r f => by
       change adj.homEquiv X Y (r • f) = r • adj.homEquiv X Y f
-      rw [adj.homEquiv_unit, adj.homEquiv_unit, Functor.map_smul, Linear.comp_smul] }
+      rw [adj.homEquiv_unit, adj.homEquiv_unit, CategoryTheory.Functor.map_smul, CategoryTheory.Linear.comp_smul] }
 
 /-- `CategoryTheory.Adjunction.homLinearEquiv` is the bijection of the adjunction. -/
 @[simp]
@@ -66,3 +68,4 @@ theorem homLinearEquiv_symm_apply (adj : F ⊣ G) [F.Additive] [G.Linear R] (X :
 end CategoryTheory.Adjunction
 
 end
+end Stacks

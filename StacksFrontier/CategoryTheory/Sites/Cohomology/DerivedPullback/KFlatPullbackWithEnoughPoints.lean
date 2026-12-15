@@ -197,7 +197,7 @@ K-flatness, which is Stacks 06Y1.
 This declaration carries no tag: `StalkKFlat` and `PullbackStalkBaseChange` are hypotheses the
 statement of Stacks 0DEP does not have, and neither is inhabited in this development. -/
 theorem kFlat_pullback_of_enoughPoints (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hX : X.J.HasConservativeFamily.{u})
+    (hX : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} X.J))
     (hY : StalkKFlat Y) (h05V5 : PullbackStalkBaseChange f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat Y.O K) :

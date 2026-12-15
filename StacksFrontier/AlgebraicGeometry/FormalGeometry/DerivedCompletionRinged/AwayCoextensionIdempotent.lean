@@ -28,13 +28,15 @@ Let `(𝒞, 𝒪)` be a ringed site, let `f` be a global section of `𝒪` and l
 * [Stacks Project, Tag 0996](https://stacks.math.columbia.edu/tag/0996)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Derived
 
@@ -43,7 +45,7 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **`SheafHom_𝒪(𝒪_f, I)` is K-injective as a complex of sheaves of `𝒪`-modules**, for a
 K-injective complex `I` of sheaves of `𝒪`-modules. -/
 instance isKInjective_awayCoextendRestrictComplex (X : RingedSite.{u, u, u})
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     [I.IsKInjective] :
     CochainComplex.IsKInjective
@@ -60,7 +62,7 @@ with `K` computed by a K-injective complex `I` of sheaves of `𝒪`-modules and
 `R𝑆heafHom_𝒪(𝒪_f, K)` by the coextension of scalars of `I` along `𝒪 ⟶ 𝒪_f`. -/
 @[stacks 0996 "part (2)"]
 def derivedSheafHom_awayCoextendScalars_idempotent (X : RingedSite.{u, u, u})
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     [I.IsKInjective] :
     DerivedCategory.Q.obj ((coeffCoextendComplex X (awaySheaf h) (toAwaySheaf h)).obj I) ≅
@@ -75,3 +77,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -74,7 +74,8 @@ pushforward of `x` to `k[ε]`. This is the form in which
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -82,8 +83,8 @@ namespace Deformation.Artin
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hRS : SatisfiesRS B S hS p hp)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S) (x₀ : 𝒳)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
@@ -118,7 +119,7 @@ theorem tangentSpaceModuleOfSatisfiesRS_carrier :
     letI := D.category
     ((tangentSpaceModuleOfSatisfiesRS B S hS p hp hRS iΛ x₀ hx₀ hfinite hqc : ModuleCat k) :
         Type _) =
-      Quotient (isIsomorphicSetoid
+      _root_.Quotient (isIsomorphicSetoid
         (D.projection.Fiber (artinianDualNumbers.{u, u, u} Λ k))) := by
   intro D
   let := D.category
@@ -180,8 +181,8 @@ end
 
 section FiniteDimensional
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hRS : SatisfiesRS B S hS p hp)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S) (x₀ : 𝒳)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
@@ -213,3 +214,4 @@ theorem isFiniteDimensionalDeformationCategory_predeformationCategory_iff :
 end FiniteDimensional
 
 end Deformation.Artin
+end Stacks

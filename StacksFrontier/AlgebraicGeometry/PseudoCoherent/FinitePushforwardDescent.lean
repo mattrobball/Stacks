@@ -41,11 +41,13 @@ same declaration.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,8 +56,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- Let `f : X ⟶ Y` be a finite morphism of schemes which is pseudo-coherent, and let `E` be an
 object of `D(𝒪_X)` with quasi-coherent cohomology sheaves. Then `E` is `m`-pseudo-coherent on `X`
 if and only if `Rf_*E` is `m`-pseudo-coherent on `Y`. -/
-theorem isPseudoCoherentFrom_iff_derivedPushforward_of_pseudoCoherent {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsFinite f] [PseudoCoherent f] (E : DerivedCategory X.Modules)
+theorem isPseudoCoherentFrom_iff_derivedPushforward_of_pseudoCoherent {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] [PseudoCoherent f] (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m ↔
@@ -71,11 +73,11 @@ theorem isPseudoCoherentFrom_iff_derivedPushforward_of_pseudoCoherent {X Y : Sch
 pseudo-coherent in the sense of Stacks 08CB. Let `E` be an object of `D_{QCoh}(𝒪_X)`. Then `E` is
 `m`-pseudo-coherent if and only if `Rf_*E` is `m`-pseudo-coherent. -/
 @[stacks 09VB]
-theorem isPseudoCoherentFrom_iff_derivedPushforward_of_isFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsFinite f]
+theorem isPseudoCoherentFrom_iff_derivedPushforward_of_isFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsFinite f]
     (hf : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
       ((DerivedCategory.singleFunctor Y.Modules 0).obj
-        ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))))
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (m : ℤ) :
@@ -88,11 +90,11 @@ theorem isPseudoCoherentFrom_iff_derivedPushforward_of_isFinite {X Y : Scheme.{u
 /-- For `f : X ⟶ Y` finite with `f_*𝒪_X` a pseudo-coherent `𝒪_Y`-module and `E` an object of
 `D_{QCoh}(𝒪_X)`, the object `E` is pseudo-coherent on `X` if and only if `Rf_*E` is
 pseudo-coherent on `Y`. -/
-theorem isPseudoCoherent_iff_derivedPushforward_of_isFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsFinite f]
+theorem isPseudoCoherent_iff_derivedPushforward_of_isFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsFinite f]
     (hf : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
       ((DerivedCategory.singleFunctor Y.Modules 0).obj
-        ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))))
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E ↔
@@ -106,3 +108,4 @@ theorem isPseudoCoherent_iff_derivedPushforward_of_isFinite {X Y : Scheme.{u}} (
 end AlgebraicGeometry
 
 end
+end Stacks

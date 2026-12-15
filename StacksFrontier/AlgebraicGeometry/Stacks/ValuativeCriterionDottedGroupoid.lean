@@ -39,15 +39,17 @@ immersion is an isomorphism, so `θ` is the identity.
 * [Stacks Project, Tag 04YS](https://stacks.math.columbia.edu/tag/04YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Products of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -69,14 +71,14 @@ isomorphism: the factorisation makes it dominant, hence scheme-theoretically dom
 target is reduced, so its kernel ideal sheaf vanishes. -/
 @[sga "3 VIII 7.1" "partial"]
 theorem isIso_of_isClosedImmersion_of_isDominant_factor
-    {X Y Z : Scheme.{u}} (j : X ⟶ Y) (i : Z ⟶ Y)
-    [IsReduced Y] [IsDominant j] [AlgebraicGeometry.IsClosedImmersion i]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) (i : Z ⟶ Y)
+    [AlgebraicGeometry.IsReduced Y] [AlgebraicGeometry.IsDominant j] [AlgebraicGeometry.IsClosedImmersion i]
     (l : X ⟶ Z) (hl : l ≫ i = j) : IsIso i := by
-  have : IsDominant (l ≫ i) := hl ▸ ‹IsDominant j›
-  have : IsDominant i := IsDominant.of_comp l i
-  have : IsSchemeTheoreticallyDominant i := IsSchemeTheoreticallyDominant.of_isDominant i
-  exact IsClosedImmersion.isIso_iff_ker_eq_bot.mpr
-    (IsSchemeTheoreticallyDominant.ker_eq_bot i)
+  have : AlgebraicGeometry.IsDominant (l ≫ i) := hl ▸ ‹AlgebraicGeometry.IsDominant j›
+  have : AlgebraicGeometry.IsDominant i := AlgebraicGeometry.IsDominant.of_comp l i
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant i := AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant i
+  exact AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr
+    (AlgebraicGeometry.IsSchemeTheoreticallyDominant.ker_eq_bot i)
 
 /-- **A closed immersion of algebraic spaces into a reduced object of the site through which a
 dominant morphism factors has a section.** The morphism `p` is representable, so the base change
@@ -85,18 +87,18 @@ schemes is a closed immersion; the section `s` of `p` over `V` factors `j` throu
 an isomorphism and its inverse composed with the projection is the wanted section. -/
 theorem exists_section_of_isClosedImmersion_of_isDominant
     {U V : BigFppfOver B S hS} (j : V ⟶ U)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsDominant ((BigFppfOver.toScheme B S hS).map j)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map j)]
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (p : F ⟶ yoneda.obj U) (hp : Space.IsClosedImmersion B S hS p)
+    (p : F ⟶ CategoryTheory.yoneda.obj U) (hp : Space.IsClosedImmersion B S hS p)
     (s : F.obj (.op V)) (hs : p.app (.op V) s = j) :
     ∃ t : F.obj (.op U), p.app (.op U) t = 𝟙 U := by
   let T := BigFppfOver.toScheme B S hS
-  let i := hp.rep.snd (𝟙 (yoneda.obj U))
-  let q := hp.rep.fst (𝟙 (yoneda.obj U))
+  let i := hp.rep.snd (𝟙 (CategoryTheory.yoneda.obj U))
+  let q := hp.rep.fst (𝟙 (CategoryTheory.yoneda.obj U))
   have : AlgebraicGeometry.IsClosedImmersion (T.map i) :=
-    hp.property_snd (𝟙 (yoneda.obj U))
-  have hs' : yonedaEquiv.symm s ≫ p = yoneda.map j ≫ 𝟙 _ := by
+    hp.property_snd (𝟙 (CategoryTheory.yoneda.obj U))
+  have hs' : yonedaEquiv.symm s ≫ p = CategoryTheory.yoneda.map j ≫ 𝟙 _ := by
     apply yonedaEquiv.injective
     change p.app (.op V) (F.map (𝟙 V).op s) = (𝟙 V) ≫ j
     simpa using hs
@@ -105,12 +107,12 @@ theorem exists_section_of_isClosedImmersion_of_isDominant
   have : IsIso (T.map i) := isIso_of_isClosedImmersion_of_isDominant_factor
     (T.map j) (T.map i) (T.map l) (by rw [← T.map_comp, hl])
   have : IsIso i := isIso_of_reflects_iso i T
-  refine ⟨(yoneda.map (inv i) ≫ q).app (.op U) (𝟙 U), ?_⟩
-  have hq : q ≫ p = yoneda.map i := by
-    simpa [q, i] using hp.rep.w (𝟙 (yoneda.obj U))
-  have hh : (yoneda.map (inv i) ≫ q) ≫ p = 𝟙 _ := by
-    rw [Category.assoc, hq, ← yoneda.map_comp, IsIso.inv_hom_id]
-    exact yoneda.map_id _
+  refine ⟨(CategoryTheory.yoneda.map (inv i) ≫ q).app (.op U) (𝟙 U), ?_⟩
+  have hq : q ≫ p = CategoryTheory.yoneda.map i := by
+    simpa [q, i] using hp.rep.w (𝟙 (CategoryTheory.yoneda.obj U))
+  have hh : (CategoryTheory.yoneda.map (inv i) ≫ q) ≫ p = 𝟙 _ := by
+    rw [Category.assoc, hq, ← CategoryTheory.yoneda.map_comp, IsIso.inv_hom_id]
+    exact CategoryTheory.yoneda.map_id _
   exact congrArg (fun k => k.app (.op U) (𝟙 U)) hh
 
 /-- **The relocalised form of `exists_section_of_isClosedImmersion_of_isDominant`.** If the
@@ -119,8 +121,8 @@ section over the object `Over.mk j.left` of that slice, then it has a section ov
 object, provided `U` is reduced and `j` is dominant. -/
 theorem nonempty_section_of_isClosedImmersion_of_isDominant
     {U V : BigFppfOver B S hS} (j : V ⟶ U)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsDominant ((BigFppfOver.toScheme B S hS).map j)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map j)]
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hp : Space.IsClosedImmersion B S hS
@@ -131,7 +133,7 @@ theorem nonempty_section_of_isClosedImmersion_of_isDominant
   let G := spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom
   let A : AlgebraicSpaces B U.left.obj U.left.property := ⟨F, hF⟩
   let i := (spacesOverSmallerBaseFunctorForgetIso B U.left.obj S U.left.property hS U.hom).app A
-  let z : ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (.op V) := ⟨⟨j.left, s⟩, j.w⟩
+  let z : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (.op V) := ⟨⟨j.left, s⟩, j.w⟩
   have hz : ((G.obj A).obj.hom.app (.op V)) (i.inv.app (.op V) z) = j :=
     spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app B U.left.obj S U.left.property hS U.hom A
       (.op V) z
@@ -147,13 +149,13 @@ theorem nonempty_section_of_isClosedImmersion_of_isDominant
 automorphism. -/
 theorem relativeInertia_auto_eq_id_of_iso_neutralSection
     {X Y : Type*} [Category X] [Category Y] {f : X ⥤ Y}
-    {A : RelativeInertia f} {x : X}
-    (e : A ≅ (RelativeInertia.neutralSection f).obj x) :
+    {A : CategoryTheory.RelativeInertia f} {x : X}
+    (e : A ≅ (CategoryTheory.RelativeInertia.neutralSection f).obj x) :
     A.auto.asIso.hom = 𝟙 A.obj := by
-  have hiso : IsIso ((RelativeInertia.π f).map e.hom) := inferInstance
+  have hiso : IsIso ((CategoryTheory.RelativeInertia.π f).map e.hom) := inferInstance
   have : IsIso e.hom.hom := hiso
   apply (cancel_mono e.hom.hom).1
-  simpa [RelativeInertia.neutralSection] using e.hom.comm.symm
+  simpa [CategoryTheory.RelativeInertia.neutralSection] using e.hom.comm.symm
 
 /-- **A section of the base change of the neutral section is the triviality of an automorphism.**
 Let `y` be a 1-morphism into the relative inertia of `f` over `p`, and let `F` represent the
@@ -162,32 +164,32 @@ exactly when the automorphism `y` attaches to `V` is the identity. -/
 theorem nonempty_relativeInertia_section_iff
     {C T X Y : Type*} [Category C] [Category T] [Category X] [Category Y]
     (p : C ⥤ T) (q : X ⥤ T) (f : X ⥤ Y)
-    (y : C ⥤ RelativeInertia f) (hy : y ⋙ RelativeInertia.π f ⋙ q = p)
+    (y : C ⥤ CategoryTheory.RelativeInertia f) (hy : y ⋙ CategoryTheory.RelativeInertia.π f ⋙ q = p)
     (F : Cᵒᵖ ⥤ Type*)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst p q (RelativeInertia.π f ⋙ q) y
-        (RelativeInertia.neutralSection f))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst p q (CategoryTheory.RelativeInertia.π f ⋙ q) y
+        (CategoryTheory.RelativeInertia.neutralSection f))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (V : C) :
     Nonempty (F.obj (.op V)) ↔ (y.obj V).auto.asIso.hom = 𝟙 (y.obj V).obj := by
   constructor
   · rintro ⟨s⟩
-    let t : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨V, Discrete.mk s⟩
+    let t : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨V, Discrete.mk s⟩
     let A := e.inv.functor.obj t
     have hA : A.x = V := congrArg (fun G => G.obj t) e.inv.w
     have h := relativeInertia_auto_eq_id_of_iso_neutralSection A.iso
     change (y.obj A.x).auto.asIso.hom = 𝟙 (y.obj A.x).obj at h
     rwa [hA] at h
   · intro h
-    let i : y.obj V ≅ (RelativeInertia.neutralSection f).obj (y.obj V).obj :=
-      { hom := ⟨𝟙 _, by simpa [RelativeInertia.neutralSection] using h.symm⟩
-        inv := ⟨𝟙 _, by simpa [RelativeInertia.neutralSection] using h⟩
-        hom_inv_id := RelativeInertiaHom.ext (by simp [RelativeInertia.neutralSection])
-        inv_hom_id := RelativeInertiaHom.ext (by simp [RelativeInertia.neutralSection]) }
-    have hbase : (RelativeInertia.π f ⋙ q).obj (y.obj V) = p.obj V :=
+    let i : y.obj V ≅ (CategoryTheory.RelativeInertia.neutralSection f).obj (y.obj V).obj :=
+      { hom := ⟨𝟙 _, by simpa [CategoryTheory.RelativeInertia.neutralSection] using h.symm⟩
+        inv := ⟨𝟙 _, by simpa [CategoryTheory.RelativeInertia.neutralSection] using h⟩
+        hom_inv_id := CategoryTheory.RelativeInertiaHom.ext (by simp [CategoryTheory.RelativeInertia.neutralSection])
+        inv_hom_id := CategoryTheory.RelativeInertiaHom.ext (by simp [CategoryTheory.RelativeInertia.neutralSection]) }
+    have hbase : (CategoryTheory.RelativeInertia.π f ⋙ q).obj (y.obj V) = p.obj V :=
       congrArg (fun G => G.obj V) hy
-    let A : TwoFibreProductOver p q (RelativeInertia.π f ⋙ q) y
-        (RelativeInertia.neutralSection f) :=
+    let A : CategoryTheory.TwoFibreProductOver p q (CategoryTheory.RelativeInertia.π f ⋙ q) y
+        (CategoryTheory.RelativeInertia.neutralSection f) :=
       { base := p.obj V
         x := V
         y := (y.obj V).obj
@@ -208,7 +210,7 @@ theorem nonempty_relativeInertia_section_iff
 identity: this is the faithfulness half of the 2-Yoneda lemma. -/
 theorem basedNatTrans_eq_id_of_app_unit
     {C : Type*} [Category C] {X : BasedCategory C}
-    (hX : X.p.IsFiberedInGroupoids) (U : C)
+    (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p)) (U : C)
     (a : BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ X) (θ : a ⟶ a)
     (hθ : θ.app (Over.mk (𝟙 U)) = 𝟙 (a.obj (Over.mk (𝟙 U)))) :
     θ = 𝟙 a := by
@@ -226,7 +228,7 @@ private theorem natTrans_app_eq_id_of_iso {C D : Type*} [Category C] [Category D
 
 section FibredInGroupoids
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **An automorphism of a 1-morphism out of a slice which lies in the relative inertia and is
 trivial along a dominant morphism is trivial.** Let `e : 𝒳 ⟶ I_{𝒳/𝒴}` be a closed immersion, let
@@ -244,27 +246,27 @@ theorem eq_id_of_isClosedImmersion_relativeInertiaNeutralSection (f : 𝒳 ⟶ �
       (relativeInertiaNeutralSection B S hS f).hom)
     (hci : IsClosedImmersion B S hS (relativeInertiaNeutralSection B S hS f))
     {U V : BigFppfOver B S hS} (j : V ⟶ U)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsDominant ((BigFppfOver.toScheme B S hS).map j)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map j)]
     (a : schemeFibredCategory B S hS U ⟶ 𝒳) (θ : a ⟶ a)
     (hθ : ∀ t, f.hom.toFunctor.map (θ.hom.app t) = 𝟙 (f.hom.toFunctor.obj (a.hom.obj t)))
     (hj : θ.hom.app (Over.mk j) = 𝟙 (a.hom.obj (Over.mk j))) : θ = 𝟙 a := by
   let J := Over.iteratedSliceBackward U
   have hθapp (t) : IsIso (θ.hom.app t) :=
     𝒳.property.isIso_of_isHomLift_id (θ.hom.app t) (θ.hom.app_isHomLift t)
-  let y : BigFppfOver B U.left.obj U.left.property ⥤ RelativeInertia f.hom.toFunctor :=
+  let y : BigFppfOver B U.left.obj U.left.property ⥤ CategoryTheory.RelativeInertia f.hom.toFunctor :=
     { obj := fun t => ⟨a.hom.obj (J.obj t),
         .of (@asIso _ _ _ _ (θ.hom.app (J.obj t)) (hθapp (J.obj t))), hθ _⟩
       map := fun g => ⟨a.hom.map (J.map g), θ.hom.toNatTrans.naturality (J.map g)⟩
-      map_id := fun t => RelativeInertiaHom.ext (by
+      map_id := fun t => CategoryTheory.RelativeInertiaHom.ext (by
         rw [J.map_id]
         exact a.hom.toFunctor.map_id (J.obj t))
-      map_comp := fun g k => RelativeInertiaHom.ext (by
+      map_comp := fun g k => CategoryTheory.RelativeInertiaHom.ext (by
         rw [J.map_comp]
         exact a.hom.toFunctor.map_comp (J.map g) (J.map k)) }
   have hw : J ⋙ a.hom.toFunctor ⋙ 𝒳.val.p = Over.map U.hom :=
     (congrArg (fun G => J ⋙ G) a.hom.w).trans (Over.iteratedSliceBackward_forget U)
-  have hy : y ⋙ RelativeInertia.π f.hom.toFunctor ⋙ 𝒳.val.p = Over.map U.hom := hw
+  have hy : y ⋙ CategoryTheory.RelativeInertia.π f.hom.toFunctor ⋙ 𝒳.val.p = Over.map U.hom := hw
   obtain ⟨F, hF, ⟨e⟩⟩ := hrep U y hy
   have hp := hci U y hy F hF ⟨e⟩
   have key := nonempty_relativeInertia_section_iff (Over.map U.hom) 𝒳.val.p
@@ -322,16 +324,16 @@ theorem isSetoidCategory_dottedArrow_of_isSeparated_relativeDiagonal (f : 𝒳 �
     IsSetoidCategory (CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ) := by
   let := D.ring
   let := D.domain
-  have hred : IsReduced ((BigFppfOver.toScheme B S hS).obj D.whole) :=
-    isReduced_of_isOpenImmersion D.whole_iso.hom
-  have hgen : IsDominant
-      (Spec.map (CommRingCat.ofHom (algebraMap D.R (FractionRing D.R)))) := by
-    rw [isDominant_iff]
+  have hred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj D.whole) :=
+    AlgebraicGeometry.isReduced_of_isOpenImmersion D.whole_iso.hom
+  have hgen : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R (FractionRing D.R)))) := by
+    rw [AlgebraicGeometry.isDominant_iff]
     change DenseRange (PrimeSpectrum.comap (algebraMap D.R (FractionRing D.R)))
     exact (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical _).2
       (((RingHom.injective_iff_ker_eq_bot _).mp
         (IsFractionRing.injective D.R (FractionRing D.R))).le.trans bot_le)
-  have hj : IsDominant ((BigFppfOver.toScheme B S hS).map D.inclusion) := by
+  have hj : AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map D.inclusion) := by
     rw [D.inclusion_spec]
     infer_instance
   have hci := isClosedImmersion_relativeInertiaNeutralSection_of_isSeparated B S hS f hf
@@ -342,8 +344,8 @@ theorem isSetoidCategory_dottedArrow_of_isSeparated_relativeDiagonal (f : 𝒳 �
   refine ⟨fun _ => inferInstance, fun a θ => ?_⟩
   apply CategoryTheory.DottedArrow.Hom.ext
   change θ.θ = 𝟙 a.a
-  have hβiso : IsIso a.β := (CatFiberedInGroupoids.homGroupoid _ _).all_isIso a.β
-  have hαiso : IsIso a.α := (CatFiberedInGroupoids.homGroupoid _ _).all_isIso a.α
+  have hβiso : IsIso a.β := (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso a.β
+  have hαiso : IsIso a.α := (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso a.α
   have hβ : θ.θ ▷ f.hom = 𝟙 (a.a ≫ f.hom) := by
     apply (cancel_epi a.β).1
     simpa using θ.cond_β.symm
@@ -361,3 +363,4 @@ theorem isSetoidCategory_dottedArrow_of_isSeparated_relativeDiagonal (f : 𝒳 �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

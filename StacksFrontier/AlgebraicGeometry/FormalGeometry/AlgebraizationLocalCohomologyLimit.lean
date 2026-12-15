@@ -57,10 +57,10 @@ that comparison is the canonical map, by
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe v₁ u₁ u
 

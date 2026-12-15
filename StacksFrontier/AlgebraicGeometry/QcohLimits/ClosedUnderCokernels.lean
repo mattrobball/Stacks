@@ -23,6 +23,7 @@ reverse-dependency cone.
   scheme are closed under cokernels.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -30,11 +31,12 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Quasi-coherence is closed under cokernels.** The object-property form of
 `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel`, which is the shape
 instance search can use. -/
-public instance isClosedUnderCokernels_isQuasicoherent (X : Scheme.{u}) :
+public instance isClosedUnderCokernels_isQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderCokernels where
   cokernels_le := by
     rintro _ ⟨f, c, hc, ⟨hX, hY⟩⟩
@@ -45,3 +47,4 @@ public instance isClosedUnderCokernels_isQuasicoherent (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

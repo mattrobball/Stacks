@@ -43,6 +43,7 @@ local ring `E`.
 * [The Stacks Project, Tag 04GG](https://stacks.math.columbia.edu/tag/04GG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -50,6 +51,7 @@ open IsLocalRing
 universe u v
 
 namespace HenselianLocalRing
+open scoped _root_.HenselianLocalRing
 
 variable {R : Type u} {C : Type v} [CommRing R] [CommRing C] [Algebra R C]
 
@@ -97,8 +99,8 @@ theorem isIntegral_val_inv [HenselianLocalRing R] [IsLocalRing C] [IsDomain C]
   set E : Subalgebra R C := Algebra.adjoin R {(t : C)} with hE
   have : Module.Finite R E := Algebra.finite_adjoin_simple_of_isIntegral ht
   obtain ⟨hEhens, -, -⟩ :=
-    (algebraMap R E).exists_henselianLocalRing_of_isIntegral_of_isDomain
-      (fun x => IsIntegral.of_finite R x)
+    (RingHom.exists_henselianLocalRing_of_isIntegral_of_isDomain (algebraMap R E)
+      (fun x => IsIntegral.of_finite R x))
   have hEloc : IsLocalRing E := hEhens.toIsLocalRing
   -- `E → C` is local, so the unit `t` of `C` is already a unit of `E`.
   have hlocal : IsLocalHom (E.val : E →+* C) :=
@@ -120,3 +122,4 @@ theorem isIntegral_val_inv [HenselianLocalRing R] [IsLocalRing C] [IsDomain C]
 end HenselianLocalRing
 
 end
+end Stacks

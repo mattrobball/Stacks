@@ -23,35 +23,37 @@ spaces `g` represents preserves quasi-coherence.
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 /-- The morphism of schemes that `AlgebraicGeometry.SmallEtale.schemeHom` attaches to `g` in the
 associated big étale site is the morphism of schemes underlying `g`. -/
 theorem schemeHom_associatedBigEtaleSite :
-    _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left =
+    SmallEtale.schemeHom (associatedBigEtaleSite B) g.left =
       (BigFppfOver.toScheme B S hS).map g :=
   rfl
 
 /-- The direct image of modules along a morphism of representable algebraic spaces whose
 underlying morphism of schemes is affine preserves quasi-coherence. -/
 theorem isQuasicoherentOnSite_modulePushforward_representedSpaceMap
-    [_root_.AlgebraicGeometry.IsAffineHom (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    [_root_.AlgebraicGeometry.IsAffineHom (SmallEtale.schemeHom
       (associatedBigEtaleSite B) g.left)]
     (F : Modules.{u, u} B S hS (yoneda.obj T')
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'))
-    (hF : F.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj F)) := by
   rw [isQuasicoherentOnSite_modulePushforward_representedSpaceMap_iff B S hS g F]
-  exact _root_.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pushforward
+  exact SmallEtale.isQuasicoherentOnSite_pushforward
     (associatedBigEtaleSite B) g.left _
     ((isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS T' _).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -60,3 +62,4 @@ theorem isQuasicoherentOnSite_modulePushforward_representedSpaceMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

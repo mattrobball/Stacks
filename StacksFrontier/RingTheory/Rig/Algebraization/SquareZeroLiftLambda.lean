@@ -23,12 +23,13 @@ used for the effectivity of the glueing in
 * `Rig.SquareZeroLift.exists_eq_unitMap_of_torsion`: torsion descent.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
-open _root_.IPowerTorsion (unitMap)
+open _root_.TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
+open _root_.Stacks.IPowerTorsion (unitMap)
 
 universe u
 
@@ -231,3 +232,4 @@ theorem finiteType_glued [Algebra.FiniteType R S] :
 end Rig.SquareZeroLift
 
 end
+end Stacks

@@ -82,13 +82,13 @@ universe u
 
 /-- Smoothness is invariant under pre- and postcomposition with an isomorphism, being stable
 under base change. -/
-private local instance smooth_respectsIso :
+private local instance _root_.Stacks.smooth_respectsIso :
     MorphismProperty.RespectsIso (@Smooth.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- Local finite presentation is invariant under pre- and postcomposition with an isomorphism,
 being stable under base change. -/
-private local instance locallyOfFinitePresentation_respectsIso :
+private local instance _root_.Stacks.locallyOfFinitePresentation_respectsIso :
     MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
@@ -111,11 +111,11 @@ theorem HasSmoothStratification.of_isPullback {A B A' B' : Scheme.{u}}
     (hsq : IsPullback p q' q u) (h : HasSmoothStratification q) :
     HasSmoothStratification q' := by
   obtain ⟨t, I, hthick, hfin, hmono, hlast, hstrat⟩ := h
-  rw [Scheme.IdealSheafData.isThickening_subschemeι_iff] at hthick
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.isThickening_subschemeι_iff] at hthick
   refine ⟨t, fun i ↦ (I i).comap p, ?_, fun i ↦ (hfin i).comap p,
     fun i ↦ Scheme.IdealSheafData.comap_mono p (hmono i), ?_, ?_⟩
   · change Stacks.Thickenings.IsThickening ((I 0).comap p).subschemeι
-    rw [Scheme.IdealSheafData.isThickening_subschemeι_iff,
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.isThickening_subschemeι_iff,
       Scheme.IdealSheafData.support_comap, hthick]
     exact TopologicalSpace.Closeds.ext (by simp)
   · change (I (Fin.last t)).comap p = ⊤
@@ -199,7 +199,7 @@ theorem hasSmoothStratification_of_closedImmersionChain {A B : Scheme.{u}} (q : 
     HasSmoothStratification q := by
   refine ⟨t, fun i ↦ (j i).ker, ?_, ?_, ?_, ?_, ?_⟩
   · change Stacks.Thickenings.IsThickening (j 0).ker.subschemeι
-    rw [Scheme.IdealSheafData.isThickening_subschemeι_iff]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.isThickening_subschemeι_iff]
     refine TopologicalSpace.Closeds.ext ?_
     have := hj 0
     rw [Scheme.Hom.support_ker, (j 0).isClosedEmbedding.isClosed_range.closure_eq,
@@ -207,8 +207,8 @@ theorem hasSmoothStratification_of_closedImmersionChain {A B : Scheme.{u}} (q : 
     simp
   · intro i
     have := hj i
-    have hfp : FinitePresentation (j i) :=
-      (finitePresentation_iff_isFiniteType_idealSheaf (j i)).mpr (hjfin i)
+    have hfp : AlgebraicGeometry.FinitePresentation (j i) :=
+      (AlgebraicGeometry.finitePresentation_iff_isFiniteType_idealSheaf (j i)).mpr (hjfin i)
     have h1 : LocallyOfFinitePresentation ((j i).toImage ≫ (j i).ker.subschemeι) := by
       rw [(j i).toImage_imageι]
       exact hfp.1
@@ -239,7 +239,7 @@ closed subschemes `S ⊇ S₀ ⊇ S₁ ⊇ ⋯ ⊇ S_t = ∅` of the base, recor
 their ideal sheaves, such that each `S_i → S` is defined by a finite type ideal sheaf, `S₀ ⊆ S`
 is a thickening, and each stratum `S_i ∖ S_{i+1}` carries a surjective finite locally free cover
 `T_i` over which `X ×_S T_i` has a smooth stratification. -/
-def HasSmoothStratificationAfterFiniteLocallyFreeCover {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasSmoothStratificationAfterFiniteLocallyFreeCover {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
   HasStratification S fun (U : Scheme.{u}) (a : U ⟶ S) ↦
     ∃ (T : Scheme.{u}) (g : T ⟶ U), Function.Surjective g ∧
       Stacks.Morphisms.IsFiniteLocallyFree g ∧
@@ -250,7 +250,7 @@ def HasSmoothStratificationAfterFiniteLocallyFreeCover {X S : Scheme.{u}} (f : X
 /-- **The stratum condition of Stacks 0H44 is stable under precomposition.** Pulling the finite
 locally free cover back along `b` covers the smaller stratum, and the smooth stratification over
 it is the base change of the given one. -/
-private theorem coverSmoothStratification_comp {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.coverSmoothStratification_comp {X S : Scheme.{u}} (f : X ⟶ S)
     {U V : Scheme.{u}} (a : U ⟶ S) (b : V ⟶ U)
     (h : ∃ (T : Scheme.{u}) (g : T ⟶ U), Function.Surjective g ∧
       Stacks.Morphisms.IsFiniteLocallyFree g ∧
@@ -273,8 +273,8 @@ private theorem coverSmoothStratification_comp {X S : Scheme.{u}} (f : X ⟶ S)
 /-! ### Finite presentation of a base change -/
 
 /-- A base change of a morphism of finite presentation is of finite presentation. -/
-private theorem finitePresentation_pullback_snd {X S T : Scheme.{u}} {f : X ⟶ S}
-    (hf : FinitePresentation f) (c : T ⟶ S) : FinitePresentation (pullback.snd f c) :=
+private theorem _root_.Stacks.AlgebraicGeometry.finitePresentation_pullback_snd {X S T : Scheme.{u}} {f : X ⟶ S}
+    (hf : Stacks.AlgebraicGeometry.FinitePresentation f) (c : T ⟶ S) : Stacks.AlgebraicGeometry.FinitePresentation (pullback.snd f c) :=
   ⟨MorphismProperty.of_isPullback (IsPullback.of_hasPullback f c) hf.1,
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f c) hf.2.1,
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f c) hf.2.2⟩
@@ -284,12 +284,12 @@ private theorem finitePresentation_pullback_snd {X S T : Scheme.{u}} {f : X ⟶ 
 /-- **Stacks 0H44 over a Noetherian base.** Noetherian induction on the base, the generic step
 being Tag 0H43 applied at a generic point of an irreducible component of the reduced closed
 subscheme on the current stratum. -/
-private theorem hasSmoothStratificationAfterFiniteLocallyFreeCover_of_isNoetherian
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) (hf : FinitePresentation f) :
-    HasSmoothStratificationAfterFiniteLocallyFreeCover f := by
+private theorem _root_.Stacks.AlgebraicGeometry.hasSmoothStratificationAfterFiniteLocallyFreeCover_of_isNoetherian
+    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) (hf : Stacks.AlgebraicGeometry.FinitePresentation f) :
+    Stacks.AlgebraicGeometry.HasSmoothStratificationAfterFiniteLocallyFreeCover f := by
   refine exists_stratification_of_isNoetherian _ fun C hC ↦ ?_
   set J := Scheme.IdealSheafData.vanishingIdeal C
-  have : IsReduced J.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
+  have : IsReduced J.subscheme := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
   have : IsLocallyNoetherian J.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian J.subschemeι
   have : CompactSpace J.subscheme := QuasiCompact.compactSpace_of_compactSpace J.subschemeι
@@ -308,8 +308,8 @@ private theorem hasSmoothStratificationAfterFiniteLocallyFreeCover_of_isNoetheri
     (isIrreducible_irreducibleComponent (x := x)) isClosed_irreducibleComponent
   obtain ⟨U, hηU, V, g, hgsurj, -, hgflf, t, Z, jc, kc, W, hjc, hjfin, hth, hemp, -,
     hkj, hWc, hsm⟩ :=
-    exists_smooth_stratification_at_generic_point (pullback.snd f J.subschemeι)
-      (finitePresentation_pullback_snd hf J.subschemeι) η
+    Stacks.AlgebraicGeometry.exists_smooth_stratification_at_generic_point (pullback.snd f J.subschemeι)
+      (Stacks.AlgebraicGeometry.finitePresentation_pullback_snd hf J.subschemeι) η
       ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x, hη⟩
   refine ⟨U, ⟨⟨η, hηU⟩⟩, V, g, hgsurj, hgflf, ?_⟩
   refine HasSmoothStratification.of_squares (u := 𝟙 V) (by simp)
@@ -325,10 +325,10 @@ private theorem hasSmoothStratificationAfterFiniteLocallyFreeCover_of_isNoetheri
 change of one over a Noetherian base.** Absolute Noetherian approximation, Tag 01ZA, together
 with the descent of a finitely presented morphism, Tag 01ZM. -/
 @[sga "1 VIII 6.6" "partial"]
-private theorem exists_noetherian_isPullback_model {X S : Scheme.{u}}
-    [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) (hf : FinitePresentation f) :
+private theorem _root_.Stacks.AlgebraicGeometry.exists_noetherian_isPullback_model {X S : Scheme.{u}}
+    [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) (hf : Stacks.AlgebraicGeometry.FinitePresentation f) :
     ∃ (T X₀ : Scheme.{u}) (f₀ : X₀ ⟶ T) (s : S ⟶ T) (x : X ⟶ X₀),
-      IsNoetherian T ∧ FinitePresentation f₀ ∧ IsPullback x f f₀ s := by
+      IsNoetherian T ∧ Stacks.AlgebraicGeometry.FinitePresentation f₀ ∧ IsPullback x f f₀ s := by
   let apx := finiteTypeApproximation (S := S)
   let _ := apx.indexPreorder
   have := apx.indexNonempty
@@ -340,9 +340,9 @@ private theorem exists_noetherian_isPullback_model {X S : Scheme.{u}}
     apx.locallyOfFiniteType
   have : ∀ i, QuasiCompact (terminal.from (apx.ambient.obj i)) := apx.quasiCompact
   have hnoeth : ∀ i, IsNoetherian (apx.ambient.obj i) := fun i ↦
-    AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminal_from (apx.ambient.obj i)
+    Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminal_from (apx.ambient.obj i)
   obtain ⟨i, X₀, f₀, x, hf₀, hpb⟩ :=
-    LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall apx.ambient c
+    Stacks.AlgebraicGeometry.LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall apx.ambient c
       apx.ambientCone_isLimit f hf
   exact ⟨apx.ambient.obj i, X₀, f₀, c.π.app i, x, hnoeth i, hf₀, hpb⟩
 
@@ -356,19 +356,19 @@ morphism `T_i → S_i ∖ S_{i+1}`, and `X ×_S T_i` carries closed subschemes
 `X ×_S T_i ⊇ Z_{i,0} ⊇ ⋯ ⊇ Z_{i,t_i} = ∅`, each defined by a finite type ideal sheaf, with
 `Z_{i,0} ⊆ X ×_S T_i` a thickening and each `Z_{i,j} ∖ Z_{i,j+1} → T_i` smooth. -/
 @[stacks 0H44]
-theorem hasSmoothStratificationAfterFiniteLocallyFreeCover {X S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.hasSmoothStratificationAfterFiniteLocallyFreeCover {X S : Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace S] [QuasiSeparatedSpace S]
-    (f : X ⟶ S) (hf : FinitePresentation f) :
-    HasSmoothStratificationAfterFiniteLocallyFreeCover f := by
-  obtain ⟨T, X₀, f₀, s, x, hT, hf₀, hpbX⟩ := exists_noetherian_isPullback_model f hf
+    (f : X ⟶ S) (hf : Stacks.AlgebraicGeometry.FinitePresentation f) :
+    Stacks.AlgebraicGeometry.HasSmoothStratificationAfterFiniteLocallyFreeCover f := by
+  obtain ⟨T, X₀, f₀, s, x, hT, hf₀, hpbX⟩ := Stacks.AlgebraicGeometry.exists_noetherian_isPullback_model f hf
   have := hT
   have hstrat := HasStratification.comap
     (P := fun (U : Scheme.{u}) (a : U ⟶ T) ↦
       ∃ (T' : Scheme.{u}) (g : T' ⟶ U), Function.Surjective g ∧
         Stacks.Morphisms.IsFiniteLocallyFree g ∧
         HasSmoothStratification (pullback.snd f₀ (g ≫ a)))
-    (fun a b h ↦ coverSmoothStratification_comp f₀ a b h)
-    (hasSmoothStratificationAfterFiniteLocallyFreeCover_of_isNoetherian f₀ hf₀) s
+    (fun a b h ↦ Stacks.AlgebraicGeometry.coverSmoothStratification_comp f₀ a b h)
+    (Stacks.AlgebraicGeometry.hasSmoothStratificationAfterFiniteLocallyFreeCover_of_isNoetherian f₀ hf₀) s
   refine HasStratification.mono ?_ hstrat
   rintro U a ⟨T', g, hgsurj, hgflf, hinner⟩
   refine ⟨T', g, hgsurj, hgflf, ?_⟩

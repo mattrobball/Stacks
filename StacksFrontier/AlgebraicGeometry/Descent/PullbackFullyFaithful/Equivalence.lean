@@ -33,18 +33,20 @@ itself, rather than an unrelated choice of equivalence, is shown to be an equiva
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentData
 
 /-- Pullback of descent data along a selfmap `f : X ⟶ X` over `S` is isomorphic to the identity
 functor on the category of descent data relative to `X ⟶ S`. -/
 @[stacks 0242]
-def selfPullbackFunctorIso {S X : Scheme.{u}} (a : X ⟶ S) (f : X ⟶ X) (hf : f ≫ a = a) :
+def selfPullbackFunctorIso {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (f : X ⟶ X) (hf : f ≫ a = a) :
     (pullbackFunctor a a (𝟙 S) f (by simpa using hf)).functor ≅ 𝟭 _ :=
   (pullbackFunctorIsoOfSpec (pullbackFunctor a a (𝟙 S) f (by simpa using hf))
     (identityPullbackFunctor a)).iso
@@ -52,7 +54,7 @@ def selfPullbackFunctorIso {S X : Scheme.{u}} (a : X ⟶ S) (f : X ⟶ X) (hf : 
 end DescentData
 
 /-- Pulling back along `f` and then along a reverse morphism `g` is isomorphic to the identity. -/
-private def pullbackFunctorCompIsoId {S X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S)
+private def pullbackFunctorCompIsoId {S X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S)
     (f : X' ⟶ X) (g : X ⟶ X') (comm : f ≫ a = a') (hg : g ≫ a' = a) :
     (DescentData.pullbackFunctor a a' (𝟙 S) f (by simpa using comm)).functor ⋙
       (DescentData.pullbackFunctor a' a (𝟙 S) g (by simpa using hg)).functor ≅ 𝟭 _ :=
@@ -66,7 +68,7 @@ private def pullbackFunctorCompIsoId {S X X' : Scheme.{u}} (a : X ⟶ S) (a' : X
 `X ⟶ X'` over the same base scheme. -/
 @[stacks 0243]
 theorem pullbackFunctor_isEquivalence_of_exists_reverse
-    {S X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S) (f : X' ⟶ X)
+    {S X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S) (f : X' ⟶ X)
     (comm : f ≫ a = a') (h : ∃ g : X ⟶ X', g ≫ a' = a) :
     (DescentData.pullbackFunctor a a' (𝟙 S) f (by simpa using comm)).functor.IsEquivalence := by
   obtain ⟨g, hg⟩ := h
@@ -74,3 +76,4 @@ theorem pullbackFunctor_isEquivalence_of_exists_reverse
     (pullbackFunctorCompIsoId a' a g f hg comm)).isEquivalence_functor
 
 end AlgebraicGeometry
+end Stacks

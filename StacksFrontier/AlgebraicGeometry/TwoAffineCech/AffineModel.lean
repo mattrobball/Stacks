@@ -63,7 +63,7 @@ private theorem isAffineHom_snd_baseChange {k : Type u} [Field k] {X : Scheme.{u
 /-- An invertible module on a scheme flat over `Z` is flat over `Z`. -/
 private theorem isFlatOver_of_isInvertible {Y Z : Scheme.{u}} (f : Y ⟶ Z) [Flat f] (L : Y.Modules)
     [L.IsQuasicoherent] (hL : SheafOfModules.IsInvertible _ _ L) :
-    IsFlatOver f.toLRSHom.toShHom L :=
+    AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom L :=
   haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
     (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry L).mp
       (@Stacks.Divisors.isFiniteLocallyFree_of_isInvertible _ L hL)
@@ -73,7 +73,7 @@ include hU hUaff in
 /-- **The two-term Čech differential of an invertible module on `X_A` has a finite projective
 model**, for an arbitrary `k`-algebra `A`. -/
 theorem hasFiniteProjectiveModel_affine
-    (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
+    (L : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
     [Stacks.Ample.IsInvertibleModule _ L] :
     Stacks.TwoTermComplex.HasFiniteProjectiveModel
       (cechD (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX)
@@ -106,15 +106,15 @@ theorem hasFiniteProjectiveModel_affine
   have : IsAffineHom pA := isAffineHom_snd_baseChange fX
   have : Algebra.FiniteType k A' := (Subalgebra.fg_iff_finiteType _).1 hA'
   have : IsNoetherianRing A' := Algebra.FiniteType.isNoetherianRing k A'
-  have : IsLocallyNoetherian (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX) :=
+  have : IsLocallyNoetherian (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX) :=
     LocallyOfFiniteType.isLocallyNoetherian fA'
   have : L'.IsFinitePresentation := @Stacks.Divisors.isFinitePresentation_of_isInvertible _ L' hL'
-  have : L'.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent L') :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation L' inferInstance
   have : L'.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent L').1
   have : Flat fA' := fst_of_baseChange fX (P := @Flat) inferInstance
-  have hflat : IsFlatOver fA'.toLRSHom.toShHom L' := isFlatOver_of_isInvertible fA' L' hL'
+  have hflat : AlgebraicGeometry.IsFlatOver fA'.toLRSHom.toShHom L' := isFlatOver_of_isInvertible fA' L' hL'
   have hU' := top_eq_iSup_preimage pA' U hU
   have hUaff' : ∀ i, IsAffineOpen (pA' ⁻¹ᵁ U i) := fun i => (hUaff i).preimage pA'
   have hmodel := hasFiniteProjectiveModel fA' (fun i => pA' ⁻¹ᵁ U i) L' hU' hUaff' hflat
@@ -138,22 +138,22 @@ namespace Stacks.TwoAffineCech
 variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProper fX]
   (U : Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
   {A : Type u} [CommRing A] [Algebra k A]
-  (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
+  (L : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
   [Stacks.Ample.IsInvertibleModule _ L]
 
 /-- The projection `X_A ⟶ Spec A` of the base change of `X` to `Spec A`. -/
-abbrev baseFamily : pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX ⟶ Spec (.of A) :=
+abbrev baseFamily : Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX ⟶ Spec (.of A) :=
   pullback.fst _ _
 
 /-- The two-affine cover of `X_A` induced by the cover of `X`. -/
 abbrev baseCover :
-    Cover.{u} → (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Opens :=
+    Cover.{u} → (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Opens :=
   fun i => pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX ⁻¹ᵁ U i
 
 omit [IsProper fX] [Stacks.Ample.IsInvertibleModule _ L] in
 include hU in
 /-- The opens `baseCover fX U i` cover `X_A`. -/
-theorem iSup_baseCover : (⊤ : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Opens) =
+theorem iSup_baseCover : (⊤ : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Opens) =
     ⨆ i, baseCover fX U (A := A) i :=
   top_eq_iSup_preimage _ U hU
 
@@ -180,7 +180,7 @@ instance : IsProper (baseFamily fX (A := A)) :=
 omit [IsProper fX] in
 /-- An invertible module on `X_A` is flat over `A`. -/
 theorem isFlatOver_of_isInvertibleModule :
-    IsFlatOver (baseFamily fX (A := A)).toLRSHom.toShHom L := by
+    AlgebraicGeometry.IsFlatOver (baseFamily fX (A := A)).toLRSHom.toShHom L := by
   have : Flat (baseFamily fX (A := A)) := fst_of_baseChange fX (P := @Flat) inferInstance
   exact isFlatOver_of_isInvertible _ L (isInvertible_of_isInvertibleModule L)
 
@@ -229,7 +229,7 @@ namespace Stacks.TwoAffineCech
 variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProper fX]
   (U : Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
   {A : Type u} [CommRing A] [Algebra k A]
-  (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
+  (L : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
   [Stacks.Ample.IsInvertibleModule _ L]
 
 include hU hUaff in

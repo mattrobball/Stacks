@@ -85,7 +85,7 @@ namespace Topology
 
 /-- The complement of a locally constructible set is locally constructible: constructibility in
 a fixed open neighbourhood is preserved by complementation there. -/
-theorem IsLocallyConstructible.compl {E : Set X} (hE : IsLocallyConstructible E) :
+theorem _root_.Stacks.Topology.IsLocallyConstructible.compl {E : Set X} (hE : IsLocallyConstructible E) :
     IsLocallyConstructible Eᶜ := fun x => by
   obtain ⟨U, hxU, hU, hUE⟩ := hE x
   exact ⟨U, hxU, hU, by simpa using hUE.compl⟩
@@ -93,13 +93,13 @@ theorem IsLocallyConstructible.compl {E : Set X} (hE : IsLocallyConstructible E)
 /-- **Stacks 053Z, applied form.** On a Noetherian space a subset `E` is constructible as soon
 as every irreducible closed `Z` carries a nonempty open subset either contained in `E` or
 disjoint from `E`. -/
-theorem isConstructible_of_open_dichotomy [NoetherianSpace X] {E : Set X}
+theorem _root_.Stacks.Topology.isConstructible_of_open_dichotomy [NoetherianSpace X] {E : Set X}
     (h : ∀ Z : Set X, IsIrreducible Z → IsClosed Z →
       (∃ V : Set X, IsOpen V ∧ (V ∩ Z).Nonempty ∧ V ∩ Z ⊆ E) ∨
       (∃ V : Set X, IsOpen V ∧ (V ∩ Z).Nonempty ∧ Disjoint (V ∩ Z) E)) :
     IsConstructible E := by
-  refine isConstructible_of_isConstructibleSet
-    ((constructible_iff_dichotomy_irreducible_closed E).2 fun Z hZ hZc => ?_)
+  refine Stacks.isConstructible_of_isConstructibleSet
+    ((Stacks.constructible_iff_dichotomy_irreducible_closed E).2 fun Z hZ hZc => ?_)
   rcases h Z hZ hZc with ⟨V, hVo, hVne, hVE⟩ | ⟨V, hVo, hVne, hVd⟩
   · exact Or.inl ⟨V, hVo, hVne, fun z hz => ⟨hVE hz, hz.2⟩⟩
   · refine Or.inr fun hd => ?_
@@ -113,12 +113,12 @@ subset of `X`, then `E` is constructible inside every subspace `U` that is a Noe
 An irreducible closed subset `Z'` of `U` is handled through its closure `Z` in `X`: a nonempty
 open subset of `Z` meets the dense subset `Z'`, and `Z' ⊆ Z`. -/
 @[ega "0 9.2.3" "partial", sga "1 IV 6.1" "sufficiency"]
-theorem isConstructible_preimage_val_of_open_dichotomy {E U : Set X} [NoetherianSpace U]
+theorem _root_.Stacks.Topology.isConstructible_preimage_val_of_open_dichotomy {E U : Set X} [NoetherianSpace U]
     (h : ∀ Z : Set X, IsIrreducible Z → IsClosed Z →
       (∃ V : Set X, IsOpen V ∧ (V ∩ Z).Nonempty ∧ V ∩ Z ⊆ E) ∨
       (∃ V : Set X, IsOpen V ∧ (V ∩ Z).Nonempty ∧ Disjoint (V ∩ Z) E)) :
     IsConstructible (U ↓∩ E) := by
-  refine isConstructible_of_open_dichotomy fun Z' hZ' hZ'c => ?_
+  refine Stacks.Topology.isConstructible_of_open_dichotomy fun Z' hZ' hZ'c => ?_
   have hZ : ∀ V : Set X, (U ↓∩ V) ∩ Z' = U ↓∩ (V ∩ closure ((Subtype.val : U → X) '' Z')) :=
     fun V => by
       rw [Set.preimage_inter, ← IsInducing.subtypeVal.closure_eq_preimage_closure_image,
@@ -144,30 +144,30 @@ namespace AlgebraicGeometry
 /-- On a locally Noetherian scheme a subset `E` is locally constructible as soon as every
 irreducible closed subset `Z` carries a nonempty open subset either contained in `E` or disjoint
 from `E`: the affine opens of such a scheme are Noetherian spaces. -/
-theorem isLocallyConstructible_of_open_dichotomy {Y : Scheme.{u}} [IsLocallyNoetherian Y]
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyConstructible_of_open_dichotomy {Y : Scheme.{u}} [IsLocallyNoetherian Y]
     {E : Set Y}
     (h : ∀ Z : Set Y, IsIrreducible Z → IsClosed Z →
       (∃ V : Set Y, IsOpen V ∧ (V ∩ Z).Nonempty ∧ V ∩ Z ⊆ E) ∨
       (∃ V : Set Y, IsOpen V ∧ (V ∩ Z).Nonempty ∧ Disjoint (V ∩ Z) E)) :
     IsLocallyConstructible E := by
-  rw [isLocallyConstructible_iff_forall_affineOpens]
+  rw [Stacks.AlgebraicGeometry.isLocallyConstructible_iff_forall_affineOpens]
   intro U
   have : IsNoetherianRing Γ(Y, U.val) := IsLocallyNoetherian.component_noetherian U
   have : NoetherianSpace (U.val : Set Y) := noetherianSpace_of_isAffineOpen U.val U.property
-  exact Topology.isConstructible_preimage_val_of_open_dichotomy h
+  exact Stacks.Topology.isConstructible_preimage_val_of_open_dichotomy h
 
 /-- The generic-point form of the criterion, which is the shape in which spreading-out lemmas
 supply it: on a locally Noetherian scheme it is enough to know, for the generic point `η` of
 each irreducible closed `Z`, that membership of `η` in `E` spreads to a nonempty open of `Z`
 and that non-membership spreads to a nonempty open of `Z` as well. -/
-theorem isLocallyConstructible_of_isGenericPoint_dichotomy {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyConstructible_of_isGenericPoint_dichotomy {Y : Scheme.{u}}
     [IsLocallyNoetherian Y] {E : Set Y}
     (hmem : ∀ (Z : Set Y) (η : Y), IsIrreducible Z → IsClosed Z → IsGenericPoint η Z → η ∈ E →
       ∃ V : Set Y, IsOpen V ∧ (V ∩ Z).Nonempty ∧ V ∩ Z ⊆ E)
     (hnmem : ∀ (Z : Set Y) (η : Y), IsIrreducible Z → IsClosed Z → IsGenericPoint η Z → η ∉ E →
       ∃ V : Set Y, IsOpen V ∧ (V ∩ Z).Nonempty ∧ Disjoint (V ∩ Z) E) :
     IsLocallyConstructible E := by
-  refine isLocallyConstructible_of_open_dichotomy fun Z hZ hZc => ?_
+  refine Stacks.AlgebraicGeometry.isLocallyConstructible_of_open_dichotomy fun Z hZ hZc => ?_
   obtain ⟨η, hη⟩ := QuasiSober.sober hZ hZc
   by_cases hηE : η ∈ E
   · exact Or.inl (hmem Z η hZ hZc hη hηE)
@@ -192,7 +192,7 @@ theorem mem_associatedPoints_fiber_iff_mem_relativeAssassin (f : X ⟶ Y) (F : X
   refine ⟨fun hx => ⟨y, x, hx, rfl⟩, ?_⟩
   rintro ⟨t, z, hz, hxz⟩
   have ht : t = y :=
-    (f.apply_fiberι t z).symm.trans ((congrArg f hxz).trans (f.apply_fiberι y x))
+    ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f t z)).symm.trans ((congrArg f hxz).trans ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f y x)))
   subst t
   exact (f.fiberι y).isEmbedding.injective hxz ▸ hz
 
@@ -210,9 +210,9 @@ theorem compl_setOf_associatedPoints_fiber_subset (f : X ⟶ Y) (F : X.Modules) 
     Set.mem_sdiff, mem_relativeAssassin]
   constructor
   · rintro ⟨x, hx, hxU⟩
-    exact ⟨f.fiberι y x, ⟨⟨y, x, hx, rfl⟩, hxU⟩, f.apply_fiberι y x⟩
+    exact ⟨f.fiberι y x, ⟨⟨y, x, hx, rfl⟩, hxU⟩, (AlgebraicGeometry.Scheme.Hom.apply_fiberι f y x)⟩
   · rintro ⟨x, ⟨⟨s, z, hz, rfl⟩, hxU⟩, hfx⟩
-    rw [f.apply_fiberι s z] at hfx
+    rw [(AlgebraicGeometry.Scheme.Hom.apply_fiberι f s z)] at hfx
     subst hfx
     exact ⟨z, hz, hxU⟩
 
@@ -225,7 +225,7 @@ theorem isLocallyConstructible_setOf_associatedPoints_fiber_subset_iff
         ⊆ f.fiberι y ⁻¹' (U : Set X)} ↔
       IsLocallyConstructible (f '' (relativeAssassin f F \ (U : Set X))) := by
   rw [← compl_setOf_associatedPoints_fiber_subset]
-  exact ⟨fun h => h.compl, fun h => by simpa using h.compl⟩
+  exact ⟨fun h => (Topology.IsLocallyConstructible.compl h), fun h => by simpa using (Topology.IsLocallyConstructible.compl h)⟩
 
 end Stacks.Divisors
 

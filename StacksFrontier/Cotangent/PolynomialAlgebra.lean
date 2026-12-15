@@ -68,14 +68,16 @@ extension of `Ω[B⁄A]` placed in degree `0` with the cochain complex `Ω[B⁄A
 * [Stacks Project, Tag 08QH](https://stacks.math.columbia.edu/tag/08QH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicTopology
 open scoped TensorProduct ChangeOfRings
 
 universe u v w
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -109,9 +111,9 @@ section `θ` of the counit given by `exists_section_of_isPolynomialAlgebra` cont
 resolution through the morphisms `Gⁿ⁺¹ θ`, which are cancelled by the last face. -/
 public theorem nonempty_standardResolutionExtraDegeneracyLast
     (hB : Algebra.IsPolynomialAlgebra A B) :
-    Nonempty (SimplicialObject.Augmented.ExtraDegeneracyLast (standardResolution A B)) := by
+    Nonempty (CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracyLast (standardResolution A B)) := by
   obtain ⟨θ, hθ⟩ := exists_section_of_isPolynomialAlgebra A B hB
-  exact ⟨SimplicialObject.Augmented.ExtraDegeneracyLast.ofGodement
+  exact ⟨CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracyLast.ofGodement
     (polynomialComonad.{u, v} A).ε θ hθ _ (standardResolution_obj A B) rfl
     (standardResolution_face A B)
     (by simpa using standardResolution_augmentation_eq_counit A B)⟩
@@ -227,8 +229,8 @@ extra degeneracy at the last face of the standard resolution is pushed through
 `P ↦ Ω[P⁄A] ⊗[P] B`: the morphisms of the contraction lie over `B`, because `s n ≫ δ_last = 𝟙`
 and the augmentation factors through every face. -/
 public noncomputable def cotangentExtraDegeneracyLast
-    (ed : SimplicialObject.Augmented.ExtraDegeneracyLast (standardResolution A B)) :
-    SimplicialObject.Augmented.ExtraDegeneracyLast (cotangentSimplicialModuleAugmented A B) := by
+    (ed : CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracyLast (standardResolution A B)) :
+    CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracyLast (cotangentSimplicialModuleAugmented A B) := by
   have hnat : ∀ (n : ℕ) (k : Fin (n + 2)),
       (standardResolution A B).left.δ k ≫ (standardResolution A B).hom.app (op ⦋n⦌) =
         (standardResolution A B).hom.app (op ⦋n + 1⦌) := fun n k =>
@@ -300,3 +302,4 @@ public theorem cotangentComplex_iso_kaehlerDifferential (hB : Algebra.IsPolynomi
 end CommAlgCat
 
 end
+end Stacks

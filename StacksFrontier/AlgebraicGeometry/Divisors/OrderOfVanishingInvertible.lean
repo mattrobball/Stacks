@@ -78,22 +78,24 @@ available predecessor was private to
 * [Stacks Project, Tag 02I3](https://stacks.math.columbia.edu/tag/02I3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Coheight of a point and codimension of the closure of its singleton -/
 
 /-- A point of a scheme has coheight one exactly when the closure of its singleton has
 codimension one. The right-hand side is the condition imposed on the generic point of a prime
 divisor in Tag 0BE2; the left-hand side is the form `AlgebraicGeometry.Scheme.ord` wants. -/
-theorem coheight_eq_one_iff_codimension_closureSingleton_eq_one {X : Scheme.{u}} (ξ : X) :
-    Order.coheight ξ = 1 ↔ codimension (IrreducibleCloseds.closureSingleton ξ) = 1 := by
+theorem coheight_eq_one_iff_codimension_closureSingleton_eq_one {X : AlgebraicGeometry.Scheme.{u}} (ξ : X) :
+    Order.coheight ξ = 1 ↔ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1 := by
   rw [coheight_eq_codimension_closureSingleton]
 
 /-! ### The order of vanishing for an invertible module -/
@@ -113,9 +115,9 @@ carrying a section by which multiplication is bijective over that open set and o
 smaller one, which is the hypothesis of
 `AlgebraicGeometry.nonempty_orderOfVanishingData_of_bijective_smul`. -/
 theorem nonempty_orderOfVanishingData_of_isInvertible
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (ξ : X) (hξ : codimension (IrreducibleCloseds.closureSingleton ξ) = 1)
+    (ξ : X) (hξ : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) :
     Nonempty { q : PSigma (fun _ : L.IsQuasicoherent => ℤ) //
       letI : L.IsQuasicoherent := q.1
@@ -157,9 +159,9 @@ of a coordinate with respect to any generator of the stalk, and the quasi-cohere
 choice of the data provided by
 `AlgebraicGeometry.nonempty_orderOfVanishingData_of_isInvertible`. -/
 def orderOfVanishingDataOfInvertible
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (ξ : X) (hξ : codimension (IrreducibleCloseds.closureSingleton ξ) = 1)
+    (ξ : X) (hξ : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) :
     { q : PSigma (fun _ : L.IsQuasicoherent => ℤ) //
       letI : L.IsQuasicoherent := q.1
@@ -187,9 +189,9 @@ section `t` of an invertible module `L`. It is characterized by
 `AlgebraicGeometry.orderOfVanishingDataOfInvertible`: it is the order of the coordinate of `t`
 with respect to any generator of `L_ξ`. -/
 def orderOfVanishingOfInvertible
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (ξ : X) (hξ : codimension (IrreducibleCloseds.closureSingleton ξ) = 1)
+    (ξ : X) (hξ : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) : ℤ :=
   (orderOfVanishingDataOfInvertible X L ξ hξ t).val.2
 
@@ -197,7 +199,7 @@ def orderOfVanishingOfInvertible
 
 /-- A global section of `F` read as a meromorphic section: the constant section of its germ at
 the generic point. -/
-def constantGenericStalkOfGlobalSection (X : Scheme.{u}) [IsIntegral X] (F : X.Modules)
+def constantGenericStalkOfGlobalSection (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     (s : F.val.obj (op ⊤)) : (constantGenericStalkModuleSheaf X F).val.obj (op ⊤) :=
   constantGenericStalkModuleSection X F ⊤
     (F.presheaf.germ ⊤ (genericPoint X) (Set.mem_univ _) s)
@@ -205,7 +207,7 @@ def constantGenericStalkOfGlobalSection (X : Scheme.{u}) [IsIntegral X] (F : X.M
 /-- The element of the generic stalk that a global section becomes is its germ there: the
 representation of `AlgebraicGeometry.exists_unique_eq_constantGenericStalkModuleSection` is the
 expected one. -/
-theorem germ_eq_of_constantGenericStalkOfGlobalSection_eq (X : Scheme.{u}) [IsIntegral X]
+theorem germ_eq_of_constantGenericStalkOfGlobalSection_eq (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) (s : F.val.obj (op ⊤)) (m : F.presheaf.stalk (genericPoint X))
     (h : constantGenericStalkOfGlobalSection X F s =
       constantGenericStalkModuleSection X F ⊤ m) :
@@ -223,12 +225,13 @@ This is the form the determinant comparison of [Stacks, Tag 0B3T] is measured in
 comparison map is a genuine morphism of invertible modules, hence a global section of the twist,
 not a meromorphic section given in advance. -/
 def orderOfVanishingOfGlobalSection
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (ξ : X) (hξ : codimension (IrreducibleCloseds.closureSingleton ξ) = 1)
+    (ξ : X) (hξ : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1)
     (s : L.val.obj (op ⊤)) : ℤ :=
   orderOfVanishingOfInvertible X L ξ hξ (constantGenericStalkOfGlobalSection X L s)
 
 end AlgebraicGeometry
 
 end
+end Stacks

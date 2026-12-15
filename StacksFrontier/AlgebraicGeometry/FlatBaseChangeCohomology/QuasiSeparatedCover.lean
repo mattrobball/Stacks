@@ -74,11 +74,12 @@ results below legible and lets a consumer quantify over `W`.
 * [Stacks Project, Tag 01ES](https://stacks.math.columbia.edu/tag/01ES)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.SectionsBaseChange (baseRestrictScalars baseExtendScalars)
 
 namespace AlgebraicGeometry
@@ -169,11 +170,11 @@ def CohomologyBaseChangeOn (q : T ⟶ S) (iX : X ⟶ S) (p : Y ⟶ X) (kY : Y �
     (W : X.Opens) (n : ℕ) : Prop :=
   Nonempty
     ((baseRestrictScalars (W.ι ≫ iX) ⋙ baseExtendScalars q).obj
-        (((SheafOfModules.evaluation.{u} (W : Scheme.{u}).ringCatSheaf
+        (((_root_.SheafOfModules.evaluation.{u} (W : Scheme.{u}).ringCatSheaf
           (op (⊤ : (W : Scheme.{u}).Opens))).rightDerived n).obj
             ((Scheme.Modules.pullback W.ι).obj F)) ≅
       (baseRestrictScalars ((p ⁻¹ᵁ W).ι ≫ kY)).obj
-        (((SheafOfModules.evaluation.{u} ((p ⁻¹ᵁ W : Y.Opens) : Scheme.{u}).ringCatSheaf
+        (((_root_.SheafOfModules.evaluation.{u} ((p ⁻¹ᵁ W : Y.Opens) : Scheme.{u}).ringCatSheaf
           (op (⊤ : ((p ⁻¹ᵁ W : Y.Opens) : Scheme.{u}).Opens))).rightDerived n).obj
             ((Scheme.Modules.pullback (p ∣_ W)).obj ((Scheme.Modules.pullback W.ι).obj F))))
 
@@ -212,3 +213,4 @@ end On
 end AlgebraicGeometry
 
 end
+end Stacks

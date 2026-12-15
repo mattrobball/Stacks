@@ -39,13 +39,15 @@ is flat.
 * [Stacks Project, Tag 0CDF](https://stacks.math.columbia.edu/tag/0CDF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An injective ring map from a Bézout domain to a domain is flat: the target is torsion-free,
 and over a Bézout domain torsion-free modules are flat. -/
@@ -61,14 +63,14 @@ private theorem flat_of_injective_of_isBezout {A B : Type u} [CommRing A] [IsDom
 
 /-- If the composite `b ≫ f` of a surjection `b` with `f` is flat, then the stalk maps of `f`
 are injective, being the right factors of the injective stalk maps of `b ≫ f`. -/
-private theorem injective_stalkMap_of_surjective_of_flat_comp {X Y S : Scheme.{u}}
-    (b : X ⟶ Y) (f : Y ⟶ S) [Flat (b ≫ f)] (hb : Function.Surjective b.base) (y : Y) :
+private theorem injective_stalkMap_of_surjective_of_flat_comp {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (b : X ⟶ Y) (f : Y ⟶ S) [AlgebraicGeometry.Flat (b ≫ f)] (hb : Function.Surjective b.base) (y : Y) :
     Function.Injective (f.stalkMap y).hom := by
   obtain ⟨x, rfl⟩ := hb y
   have key : ∀ w : S.presheaf.stalk (f (b x)),
       (b.stalkMap x).hom ((f.stalkMap (b x)).hom w) = ((b ≫ f).stalkMap x).hom w := by
     intro w
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     rfl
   intro a a' ha
   refine Flat.injective_stalkMap (b ≫ f) x ?_
@@ -76,14 +78,14 @@ private theorem injective_stalkMap_of_surjective_of_flat_comp {X Y S : Scheme.{u
 
 /-- If the restriction of `f` to an open subset `U` is flat, then the stalk map of `f` at every
 point of `U` is flat: the stalk maps of the open immersion are isomorphisms. -/
-private theorem flat_stalkMap_of_flat_on_open {X S : Scheme.{u}} (f : X ⟶ S) (U : X.Opens)
-    [Flat (U.ι ≫ f)] (x : X) (hx : x ∈ U) : (f.stalkMap x).hom.Flat := by
-  have h : ((U.ι ≫ f).stalkMap ⟨x, hx⟩).hom.Flat := Flat.stalkMap (U.ι ≫ f) ⟨x, hx⟩
+private theorem flat_stalkMap_of_flat_on_open {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : X.Opens)
+    [AlgebraicGeometry.Flat (U.ι ≫ f)] (x : X) (hx : x ∈ U) : (f.stalkMap x).hom.Flat := by
+  have h : ((U.ι ≫ f).stalkMap ⟨x, hx⟩).hom.Flat := AlgebraicGeometry.Flat.stalkMap (U.ι ≫ f) ⟨x, hx⟩
   have key : ∀ w : S.presheaf.stalk ((U.ι ≫ f) (⟨x, hx⟩ : U)),
       ((U.ι ≫ f).stalkMap ⟨x, hx⟩).hom w =
         (U.ι.stalkMap ⟨x, hx⟩).hom ((f.stalkMap x).hom w) := by
     intro w
-    rw [Scheme.Hom.stalkMap_comp U.ι f ⟨x, hx⟩]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp U.ι f ⟨x, hx⟩]
     rfl
   have hcomp : ((U.ι ≫ f).stalkMap ⟨x, hx⟩).hom =
       (U.ι.stalkMap ⟨x, hx⟩).hom.comp (f.stalkMap x).hom :=
@@ -92,24 +94,24 @@ private theorem flat_stalkMap_of_flat_on_open {X S : Scheme.{u}} (f : X ⟶ S) (
   refine (RingHom.Flat.comp_iff_of_bijective_left ?_).mp h
   have hbij : Function.Bijective (U.stalkIso ⟨x, hx⟩).inv.hom :=
     (U.stalkIso ⟨x, hx⟩).symm.commRingCatIsoToRingEquiv.bijective
-  rwa [Scheme.Opens.stalkIso_inv] at hbij
+  rwa [AlgebraicGeometry.Scheme.Opens.stalkIso_inv] at hbij
 
 /-- A morphism `f` to the spectrum of a discrete valuation ring is flat if it is flat off a closed
 point `z` with regular local ring and `b ≫ f` is flat for a surjection `b`. -/
 private theorem flat_of_flat_off_point_of_flat_comp {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {X X' : Scheme.{u}} (b : X ⟶ X') (f' : X' ⟶ Spec (.of R))
-    [Flat (b ≫ f')] (hsurj : Function.Surjective b.base) (z : X') (hz : IsClosed ({z} : Set X'))
+    [IsDiscreteValuationRing R] {X X' : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ X') (f' : X' ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.Flat (b ≫ f')] (hsurj : Function.Surjective b.base) (z : X') (hz : IsClosed ({z} : Set X'))
     (hreg : IsRegularLocalRing (X'.presheaf.stalk z))
-    [Flat (Scheme.Opens.ι (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) ≫ f')] : Flat f' := by
-  apply Flat.of_stalkMap
+    [AlgebraicGeometry.Flat (AlgebraicGeometry.Scheme.Opens.ι (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) ≫ f')] : AlgebraicGeometry.Flat f' := by
+  apply AlgebraicGeometry.Flat.of_stalkMap
   intro y
   by_cases hy : y = z
   · subst hy
     have := hreg
     have : IsDomain (X'.presheaf.stalk y) := IsRegularLocalRing.isDomain _
-    have : IsPrincipalIdealRing ((Spec (.of R)).presheaf.stalk (f' y)) :=
+    have : IsPrincipalIdealRing ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk (f' y)) :=
       isPrincipalIdealRing_stalk_spec (f' y)
-    have : IsDomain ((Spec (.of R)).presheaf.stalk (f' y)) := isDomain_stalk_spec (f' y)
+    have : IsDomain ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk (f' y)) := isDomain_stalk_spec (f' y)
     exact flat_of_injective_of_isBezout (f'.stalkMap y).hom
       (injective_stalkMap_of_surjective_of_flat_comp b f' hsurj y)
   · exact flat_stalkMap_of_flat_on_open f' ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ y
@@ -120,16 +122,16 @@ the first kind with ideal sheaf `D` in a scheme at worst nodal of relative dimen
 discrete valuation ring `R`. Then the induced morphism `f' : X' ⟶ Spec R` is flat. -/
 public theorem flat_of_isContractionOfExceptionalCurve
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
     (e : projectiveLineProj k ≅ D.subscheme)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (.of R))
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of R))
     (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f')) :
-    Flat f' := by
+    AlgebraicGeometry.Flat f' := by
   have hsurj := surjective_of_isContractionOfExceptionalCurve D k e b hb
-  have : Flat (b ≫ f') := AlgebraicGeometry.flat hf.1.1
+  have : AlgebraicGeometry.Flat (b ≫ f') := AlgebraicGeometry.flat hf.1.1
   obtain ⟨z, hz, hreg, hdim, hD, ε, hε⟩ := hb.exists_blowUp_iso
-  have hW : Flat (Scheme.Opens.ι (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) ≫ f') :=
+  have hW : AlgebraicGeometry.Flat (AlgebraicGeometry.Scheme.Opens.ι (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) ≫ f') :=
     AlgebraicGeometry.flat (nodal_on_compl_centre b z hz ε hε f' hf).1.1
   exact flat_of_flat_off_point_of_flat_comp b f' hsurj z hz hreg
 
@@ -140,20 +142,20 @@ local ring of `X'` is a regular local ring, hence a domain, and the stalk map of
 injective, so it is flat over the principal ideal domain it starts from. -/
 public theorem flat_of_isContractionOfExceptionalCurve_of_flat_comp
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
     (e : projectiveLineProj k ≅ D.subscheme)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (.of R)) [Flat (b ≫ f')] :
-    Flat f' := by
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat (b ≫ f')] :
+    AlgebraicGeometry.Flat f' := by
   have hsurj := surjective_of_isContractionOfExceptionalCurve D k e b hb
   obtain ⟨z, hz, hreg, hdim, hD, ε, hε⟩ := hb.exists_blowUp_iso
   let W : X'.Opens := ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩
   have hoff : IsIso (b ∣_ W) :=
     isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
-      (Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
-  have hW : Flat (W.ι ≫ f') := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
+  have hW : AlgebraicGeometry.Flat (W.ι ≫ f') := by
     have hfac : W.ι ≫ f' = inv (b ∣_ W) ≫ (b ⁻¹ᵁ W).ι ≫ b ≫ f' := by
-      rw [← morphismRestrict_ι_assoc, IsIso.inv_hom_id_assoc]
+      rw [← AlgebraicGeometry.morphismRestrict_ι_assoc, IsIso.inv_hom_id_assoc]
     rw [hfac]
     infer_instance
   exact flat_of_flat_off_point_of_flat_comp b f' hsurj z hz hreg
@@ -161,3 +163,4 @@ public theorem flat_of_isContractionOfExceptionalCurve_of_flat_comp
 end AlgebraicGeometry
 
 end
+end Stacks

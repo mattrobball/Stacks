@@ -64,7 +64,8 @@ morphism `(U, x) ⟶ (V, y)` of `F.Elements` is a morphism `op U ⟶ op V` of `�
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 /-- The category of elements `F.Elements` of a presheaf `F : Cᵒᵖ ⥤ Type*` (Mathlib's instance
 on `Functor.Elements`): objects are the pairs `(U, x)` with `x ∈ F(U)`, and a morphism
@@ -76,6 +77,7 @@ def elementsCategory {C : Type*} [Category C] (F : Cᵒᵖ ⥤ Type*) :
     Category F.Elements := inferInstance
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open Opposite
 
@@ -87,7 +89,7 @@ variable {C : Type u} [Category.{v} C] (F : Cᵒᵖ ⥤ Type w)
 the pairs `(U, x)` with `x ∈ F(U)` as objects and the `f : V ⟶ U` of `C` with `f^* x = y` as
 morphisms `(V, y) ⟶ (U, x)`; it sends such a morphism to `f`. -/
 abbrev presheafFiberedInSetsProjection : (F.Elements)ᵒᵖ ⥤ C :=
-  (Elements.π F).leftOp
+  (Functor.Elements.π F).leftOp
 
 /-- **Stacks 04TM.** For a presheaf `F : Cᵒᵖ ⥤ Type*`, the category `𝒮_F = (F.Elements)ᵒᵖ`, whose
 objects are the pairs `(U, x)` with `x ∈ F(U)` and whose morphisms `(V, y) ⟶ (U, x)` are the
@@ -95,7 +97,7 @@ objects are the pairs `(U, x)` with `x ∈ F(U)` and whose morphisms `(V, y) ⟶
 `f : V ⟶ U` and an object `(U, x)` have the unique lift `(V, f^* x) ⟶ (U, x)`. -/
 @[stacks 04TM, sga "7 VI 1.1(a)" "set-valued F"]
 instance isFiberedInSets_presheafFiberedInSetsProjection :
-    (presheafFiberedInSetsProjection F).IsFiberedInSets where
+    (IsFiberedInSets (presheafFiberedInSetsProjection F)) where
   existsUnique_lift {U V} f x hx := by
     obtain ⟨@⟨⟨U'⟩, s⟩⟩ := x
     change U' = U at hx
@@ -105,13 +107,14 @@ instance isFiberedInSets_presheafFiberedInSetsProjection :
     rintro ⟨⟨@⟨⟨V'⟩, t⟩⟩, φ⟩ ⟨hy, hφ⟩
     change V' = V at hy
     subst hy
-    have hf' : ((Elements.π F).map φ.unop).unop = f := by simpa using hφ
+    have hf' : ((Functor.Elements.π F).map φ.unop).unop = f := by simpa using hφ
     have hf : φ.unop.hom = f.op := congrArg Quiver.Hom.op hf'
     have ht : t = F.map f.op s := by
       rw [← hf]
       exact φ.unop.map_val.symm
     subst ht
     congr
-    exact Quiver.Hom.unop_inj (Elements.hom_ext hf)
+    exact Quiver.Hom.unop_inj (Functor.Elements.hom_ext hf)
 
 end CategoryTheory.Functor
+end Stacks

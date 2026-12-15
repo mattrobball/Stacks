@@ -86,17 +86,19 @@ further stage, through `CategoryTheory.Functor.conjSubobject_conjSubobject_eq_of
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w w'
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -128,6 +130,7 @@ theorem exists_iso_of_kernelSubobject_eq {A X Y : C} (p : A ⟶ X) (p' : A ⟶ Y
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₁ : Type*} {D₂ : Type*} {D₃ : Type*} [Category* C] [Category* D₁]
   [Category* D₂] [Category* D₃] [Abelian D₁] [Abelian D₂] [Abelian D₃]
@@ -206,31 +209,32 @@ theorem conjSubobject_conjSubobject_eq_of_iso_comp {P₃ : C ⥤ D₃} {L' : D�
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image of a module of finite presentation along any morphism of algebraic spaces
 over `S` is again of finite presentation. -/
-def PullbackPreservesFinitePresentationEverywhere (B : BigFppfSite.{u}) (S : Scheme.{u})
+def PullbackPreservesFinitePresentationEverywhere (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (M : Modules.{u, u} B S hS Y.obj Y.property),
-    M.IsFinitePresentationOnSite →
-      ((modulePullback B S hS f).obj M).IsFinitePresentationOnSite
+    (SheafOfModules.IsFinitePresentationOnSite M) →
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS f).obj M))
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
 variable (D : QuotientSituation B S hS)
 
 /-- The scheme of the big fppf site underlying a test scheme over `Y`, as a functor. -/
-abbrev testScheme : SchemesOver D.Y ⥤ Scheme.{u} :=
+abbrev testScheme : SchemesOver D.Y ⥤ AlgebraicGeometry.Scheme.{u} :=
   CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ BigFppfOver.toScheme B S hS
 
 /-- If inverse images preserve finite presentation and `F` is of finite presentation, then the
 base change of `F` to any test scheme over `Y` is of finite presentation. -/
 theorem baseChangeModule_isFinitePresentationOnSite
     (hfpall : PullbackPreservesFinitePresentationEverywhere B S hS)
-    (hF : D.F.IsFinitePresentationOnSite) (T : SchemesOver D.Y) :
-    (D.baseChangeModule T).IsFinitePresentationOnSite :=
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) (T : SchemesOver D.Y) :
+    (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule T)) :=
   hfpall (D.sourceProjection T) D.F hF
 
 /-! ### Descent along a limit of test schemes -/
@@ -247,16 +251,16 @@ A quotient is recorded by an epimorphism out of the base change of `F`, and
 def FlatQuotientsDescendToStage (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] :
     Prop :=
   ∀ (E : I ⥤ SchemesOver D.Y) (c : Cone E), IsLimit (D.testScheme.mapCone c) →
-    (∀ i, IsAffine (D.testScheme.obj (E.obj i))) → IsAffine (D.testScheme.obj c.pt) →
+    (∀ i, AlgebraicGeometry.IsAffine (D.testScheme.obj (E.obj i))) → AlgebraicGeometry.IsAffine (D.testScheme.obj c.pt) →
     IsQuasiCompact B S hS D.f.hom → IsQuasiSeparated B S hS D.f.hom →
-    (D.baseChangeModule c.pt).IsFinitePresentationOnSite →
-    (∀ i, (D.baseChangeModule (E.obj i)).IsFinitePresentationOnSite) →
+    (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule c.pt)) →
+    (∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule (E.obj i)))) →
     ∀ (Q : Modules.{u, u} B S hS (D.space c.pt).obj (D.space c.pt).property)
-      (p : D.baseChangeModule c.pt ⟶ Q), Epi p → Q.IsFinitePresentationOnSite →
+      (p : D.baseChangeModule c.pt ⟶ Q), Epi p → (SheafOfModules.IsFinitePresentationOnSite Q) →
       IsFlatOver B S hS (D.space c.pt).property (D.projection c.pt).hom Q →
       ∃ (i : I) (N : Modules.{u, u} B S hS (D.space (E.obj i)).obj (D.space (E.obj i)).property)
         (ψ : D.baseChangeModule (E.obj i) ⟶ N),
-        Epi ψ ∧ N.IsFinitePresentationOnSite ∧
+        Epi ψ ∧ (SheafOfModules.IsFinitePresentationOnSite N) ∧
           IsFlatOver B S hS (D.space (E.obj i)).property (D.projection (E.obj i)).hom N ∧
           ∃ α : (modulePullback B S hS (D.relativeMap (c.π.app i))).obj N ≅ Q,
             (D.baseChangeComparison (c.π.app i)).hom.app D.F ≫
@@ -270,13 +274,13 @@ projections after further pullback to `X_{c.pt}`. -/
 def FlatQuotientIsosDescendToStage (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] :
     Prop :=
   ∀ (E : I ⥤ SchemesOver D.Y) (c : Cone E), IsLimit (D.testScheme.mapCone c) →
-    (∀ i, IsAffine (D.testScheme.obj (E.obj i))) → IsAffine (D.testScheme.obj c.pt) →
+    (∀ i, AlgebraicGeometry.IsAffine (D.testScheme.obj (E.obj i))) → AlgebraicGeometry.IsAffine (D.testScheme.obj c.pt) →
     IsQuasiCompact B S hS D.f.hom → IsQuasiSeparated B S hS D.f.hom →
-    (D.baseChangeModule c.pt).IsFinitePresentationOnSite →
-    (∀ i, (D.baseChangeModule (E.obj i)).IsFinitePresentationOnSite) →
+    (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule c.pt)) →
+    (∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule (E.obj i)))) →
     ∀ (i : I) (N N' : Modules.{u, u} B S hS (D.space (E.obj i)).obj (D.space (E.obj i)).property)
       (p : D.baseChangeModule (E.obj i) ⟶ N) (p' : D.baseChangeModule (E.obj i) ⟶ N'),
-      Epi p → Epi p' → N.IsFinitePresentationOnSite → N'.IsFinitePresentationOnSite →
+      Epi p → Epi p' → (SheafOfModules.IsFinitePresentationOnSite N) → (SheafOfModules.IsFinitePresentationOnSite N') →
       ∀ ι : (modulePullback B S hS (D.relativeMap (c.π.app i))).obj N ≅
           (modulePullback B S hS (D.relativeMap (c.π.app i))).obj N',
         (modulePullback B S hS (D.relativeMap (c.π.app i))).map p ≫ ι.hom =
@@ -296,10 +300,10 @@ already have equal inverse images along the base change of a transition morphism
 def EventualModuleMapEqOverBaseChangeSystem (I : Type (max w w')) [Category.{w'} I]
     [IsCofiltered I] : Prop :=
   ∀ (E : I ⥤ SchemesOver D.Y) (c : Cone E), IsLimit (D.testScheme.mapCone c) →
-    (∀ i, IsAffine (D.testScheme.obj (E.obj i))) → IsAffine (D.testScheme.obj c.pt) →
+    (∀ i, AlgebraicGeometry.IsAffine (D.testScheme.obj (E.obj i))) → AlgebraicGeometry.IsAffine (D.testScheme.obj c.pt) →
     IsQuasiCompact B S hS D.f.hom → IsQuasiSeparated B S hS D.f.hom →
     ∀ (i : I) (M N : Modules.{u, u} B S hS (D.space (E.obj i)).obj (D.space (E.obj i)).property),
-      M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
+      (SheafOfModules.IsFinitePresentationOnSite M) → (SheafOfModules.IsFinitePresentationOnSite N) → ∀ φ ψ : M ⟶ N,
         (modulePullback B S hS (D.relativeMap (c.π.app i))).map φ =
             (modulePullback B S hS (D.relativeMap (c.π.app i))).map ψ →
           ∃ (j : I) (g : j ⟶ i),
@@ -331,39 +335,39 @@ theorem finitePresentationQuotientsFunctor_limitPreserving
     (hfaith : ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I],
       D.EventualModuleMapEqOverBaseChangeSystem I)
     (hqcf : IsQuasiCompact B S hS D.f.hom) (hqsf : IsQuasiSeparated B S hS D.f.hom)
-    (hF : D.F.IsFinitePresentationOnSite) :
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) :
     LimitPreserving.{u, u + 1, w, w', u + 1, u} D.testScheme
       D.finitePresentationQuotientsFunctor := by
   intro I _ _ E c hlim haff hpt
-  have hfpc : (D.baseChangeModule c.pt).IsFinitePresentationOnSite :=
+  have hfpc : (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule c.pt)) :=
     D.baseChangeModule_isFinitePresentationOnSite hfpall hF c.pt
-  have hfpi : ∀ i, (D.baseChangeModule (E.obj i)).IsFinitePresentationOnSite := fun i =>
+  have hfpi : ∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule (E.obj i))) := fun i =>
     D.baseChangeModule_isFinitePresentationOnSite hfpall hF (E.obj i)
   refine ⟨Types.FilteredColimit.isColimitOf' _ _ ?_ ?_⟩
   · rintro ⟨K, hK⟩
-    have : (D.quotientModule c.pt K).IsFinitePresentationOnSite := hK.2
+    have : (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule c.pt K)) := hK.2
     obtain ⟨i, N, ψ, hψ, hNfp, hNflat, α, hα⟩ :=
       hdesc I E c hlim haff hpt hqcf hqsf hfpc hfpi (D.quotientModule c.pt K)
         (D.quotientProjection c.pt K) inferInstance hK.2 hK.1.2
     have := hψ
     have := hNfp
-    have hcoker : cokernel (kernelSubobject ψ).arrow ≅ N := Abelian.cokernelKernelSubobjectIso ψ
+    have hcoker : cokernel (kernelSubobject ψ).arrow ≅ N := CategoryTheory.Abelian.cokernelKernelSubobjectIso ψ
     have hmem : kernelSubobject ψ ∈ D.finitePresentationQuotients (E.obj i) :=
       ⟨⟨SheafOfModules.IsQuasicoherentOnSite.of_iso hcoker.symm
           (SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite N),
         IsFlatOver.of_iso B S hS (D.space (E.obj i)).property hcoker.symm hNflat⟩,
         SheafOfModules.IsFinitePresentationOnSite.of_iso hcoker.symm hNfp⟩
     have hval : K = D.quotientPullback (c.π.app i) (kernelSubobject ψ) :=
-      (kernelSubobject_cokernel_π K).symm.trans
-        (Functor.conjSubobject_kernelSubobject_eq (D.baseChangeComparison (c.π.app i)) ψ
+      (CategoryTheory.Limits.kernelSubobject_cokernel_π K).symm.trans
+        (CategoryTheory.Functor.conjSubobject_kernelSubobject_eq (D.baseChangeComparison (c.π.app i)) ψ
           (D.quotientProjection c.pt K) α hα).symm
     exact ⟨op i, ⟨kernelSubobject ψ, hmem⟩, Subtype.ext hval⟩
   · rintro ⟨i⟩ ⟨K, hK⟩ ⟨K', hK'⟩ heq
     have hpull : D.quotientPullback (c.π.app i) K = D.quotientPullback (c.π.app i) K' :=
       congrArg Subtype.val heq
-    have : (D.quotientModule (E.obj i) K).IsFinitePresentationOnSite := hK.2
-    have : (D.quotientModule (E.obj i) K').IsFinitePresentationOnSite := hK'.2
-    obtain ⟨ι, hι⟩ := Functor.exists_iso_of_conjSubobject_eq
+    have : (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule (E.obj i) K)) := hK.2
+    have : (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule (E.obj i) K')) := hK'.2
+    obtain ⟨ι, hι⟩ := CategoryTheory.Functor.exists_iso_of_conjSubobject_eq
       (D.baseChangeComparison (c.π.app i)) K K' hpull
     obtain ⟨j, g, ι', hι'⟩ :=
       hrigid I E c hlim haff hpt hqcf hqsf hfpc hfpi i (D.quotientModule (E.obj i) K)
@@ -383,7 +387,7 @@ theorem finitePresentationQuotientsFunctor_limitPreserving
     have hval : D.quotientPullback (E.map (e ≫ g)) K =
         D.quotientPullback (E.map (e ≫ g)) K' := by
       rw [E.map_comp, D.quotientPullback_comp hc, D.quotientPullback_comp hc]
-      exact Functor.conjSubobject_conjSubobject_eq_of_iso_comp
+      exact CategoryTheory.Functor.conjSubobject_conjSubobject_eq_of_iso_comp
         (D.baseChangeComparison (E.map g)) (D.baseChangeComparison (E.map e)) K K' ι' hke
     exact ⟨op k, (e ≫ g).op, Subtype.ext hval⟩
 
@@ -392,3 +396,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

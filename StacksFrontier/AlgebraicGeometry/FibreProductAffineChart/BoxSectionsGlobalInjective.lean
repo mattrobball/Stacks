@@ -48,10 +48,11 @@ that a consumer which already has a preferred affine covering — a chart cover,
 * [Stacks Project, Tag 0G45](https://stacks.math.columbia.edu/tag/0G45)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct TopologicalSpace
-open AlgebraicGeometry CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct _root_.TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CommRingCat
 open Stacks.Tag01VSPullbackTensor
 
 universe u
@@ -117,3 +118,4 @@ theorem injective_globalBoxSectionMap [CompactSpace X] [CompactSpace Y] :
 end AlgebraicGeometry
 
 end
+end Stacks

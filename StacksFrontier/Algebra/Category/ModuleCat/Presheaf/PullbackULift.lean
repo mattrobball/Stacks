@@ -34,41 +34,43 @@ the pushforward on the nose. This file shows that it commutes with the pullback 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v t v₁ v₂ u₁ u₂ r
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{r}} {S : Cᵒᵖ ⥤ RingCat.{r}} (φ : S ⟶ F.op ⋙ R)
 
 /-- The universe lift commutes with the pushforward of presheaves of modules, on the nose. -/
 def pushforwardULiftIso :
-    pushforward.{v} φ ⋙ uliftFunctor.{_, _, _, _, t} ≅
-      uliftFunctor.{_, _, _, _, t} ⋙ pushforward.{max v t} φ :=
+    _root_.PresheafOfModules.pushforward.{v} φ ⋙ uliftFunctor.{_, _, _, _, t} ≅
+      uliftFunctor.{_, _, _, _, t} ⋙ _root_.PresheafOfModules.pushforward.{max v t} φ :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
 
 section Mate
 
-variable [(pushforward.{v} φ).IsRightAdjoint] [(pushforward.{max v t} φ).IsRightAdjoint]
+variable [(_root_.PresheafOfModules.pushforward.{v} φ).IsRightAdjoint] [(_root_.PresheafOfModules.pushforward.{max v t} φ).IsRightAdjoint]
 
 /-- The comparison `pullback φ (M↑) ⟶ (pullback φ M)↑` between pulling back the universe lift
 and lifting the pullback: the mate of `PresheafOfModules.pushforwardULiftIso`. -/
 def pullbackULiftHom :
-    uliftFunctor.{_, _, _, _, t} ⋙ pullback.{max v t} φ ⟶
-      pullback.{v} φ ⋙ uliftFunctor.{_, _, _, _, t} :=
-  (mateEquiv (pullbackPushforwardAdjunction.{v} φ)
-    (pullbackPushforwardAdjunction.{max v t} φ)).symm (pushforwardULiftIso.{v, t} φ).hom
+    uliftFunctor.{_, _, _, _, t} ⋙ _root_.PresheafOfModules.pullback.{max v t} φ ⟶
+      _root_.PresheafOfModules.pullback.{v} φ ⋙ uliftFunctor.{_, _, _, _, t} :=
+  (mateEquiv (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ)
+    (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{max v t} φ)).symm (pushforwardULiftIso.{v, t} φ).hom
 
 /-- The adjoint transpose of `pullbackULiftHom` at `M` is the lift of the unit at `M`. -/
 theorem homEquiv_pullbackULiftHom_app (M : PresheafOfModules.{v} S) :
-    (pullbackPushforwardAdjunction.{max v t} φ).homEquiv _ _
+    (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{max v t} φ).homEquiv _ _
         ((pullbackULiftHom.{v, t} φ).app M) =
-      uliftFunctor.{_, _, _, _, t}.map ((pullbackPushforwardAdjunction.{v} φ).unit.app M) := by
+      uliftFunctor.{_, _, _, _, t}.map ((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app M) := by
   rw [Adjunction.homEquiv_unit]
-  have h := unit_mateEquiv_symm (pullbackPushforwardAdjunction.{v} φ)
-    (pullbackPushforwardAdjunction.{max v t} φ) (pushforwardULiftIso.{v, t} φ).hom M
+  have h := unit_mateEquiv_symm (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ)
+    (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{max v t} φ) (pushforwardULiftIso.{v, t} φ).hom M
   simp only [pushforwardULiftIso] at h
   exact h.symm
 
@@ -113,7 +115,7 @@ presheaf of types in the larger universe. -/
 def uliftFreeObjShrinkIso :
     uliftFunctor.{_, _, _, _, t}.obj (freeObjShrink T P : PresheafOfModules.{v} T) ≅
       freeObjShrinkMax.{v, t} T P :=
-  isoMk (fun X => (uliftFreeObjShrinkLinearEquiv.{v, t} T P X).toModuleIso) (by
+  _root_.PresheafOfModules.isoMk (fun X => (uliftFreeObjShrinkLinearEquiv.{v, t} T P X).toModuleIso) (by
     intro X Y f
     have : ∀ Z : Eᵒᵖ, Small.{max v t} (P.obj Z →₀ T.obj Z) := fun _ => small_lift _
     ext a
@@ -205,12 +207,13 @@ end Corepresentable
 end PresheafOfModules
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Generator
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{r}} {S : Cᵒᵖ ⥤ RingCat.{r}} (φ : S ⟶ F.op ⋙ R)
-  [(pushforward.{v} φ).IsRightAdjoint] [(pushforward.{max v t} φ).IsRightAdjoint]
+  [(_root_.PresheafOfModules.pushforward.{v} φ).IsRightAdjoint] [(_root_.PresheafOfModules.pushforward.{max v t} φ).IsRightAdjoint]
   [∀ X, Small.{v} (S.obj X)] [LocallySmall.{v} C] [∀ X, Small.{v} (R.obj X)] [LocallySmall.{v} D]
 
 /-- The comparison `pullbackULiftHom` is an isomorphism at the free presheaf of modules on a
@@ -219,21 +222,21 @@ theorem isIso_pullbackULiftHom_app_freeObjShrink (X : C) :
     IsIso ((pullbackULiftHom.{v, t} φ).app
       (freeObjShrink S (yoneda.obj X) : PresheafOfModules.{v} S)) := by
   let A : PresheafOfModules.{v} S := freeObjShrink S (yoneda.obj X)
-  let adj := pullbackPushforwardAdjunction.{v} φ
-  let adj' := pullbackPushforwardAdjunction.{max v t} φ
+  let adj := _root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ
+  let adj' := _root_.PresheafOfModules.pullbackPushforwardAdjunction.{max v t} φ
   have hθ : (pullbackULiftHom.{v, t} φ).app A =
       (adj'.homEquiv _ _).symm (uliftFunctor.{_, _, _, _, t}.map (adj.unit.app A)) := by
     rw [← homEquiv_pullbackULiftHom_app, Equiv.symm_apply_apply]
   rw [hθ]
-  refine (Adjunction.isIso_homEquiv_symm_iff_bijective adj' _).mpr fun N => ?_
+  refine (CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_bijective adj' _).mpr fun N => ?_
   let g : (yoneda.obj X).obj (op X) := 𝟙 X
-  let e : ((pullback.{v} φ).obj A).obj (op (F.obj X)) :=
+  let e : ((_root_.PresheafOfModules.pullback.{v} φ).obj A).obj (op (F.obj X)) :=
     (adj.unit.app A).app (op X) (freeGenShrink S (yoneda.obj X) g)
   have hB : ∀ N₀ : PresheafOfModules.{v} R,
-      Function.Bijective (fun β : (pullback.{v} φ).obj A ⟶ N₀ => β.app (op (F.obj X)) e) := by
+      Function.Bijective (fun β : (_root_.PresheafOfModules.pullback.{v} φ).obj A ⟶ N₀ => β.app (op (F.obj X)) e) := by
     intro N₀
     refine (bijective_iff_of_equiv_apply_eq (freeYonedaShrinkEquiv S)
-      (u := adj.homEquiv A N₀) (v := fun β : (pullback.{v} φ).obj A ⟶ N₀ =>
+      (u := adj.homEquiv A N₀) (v := fun β : (_root_.PresheafOfModules.pullback.{v} φ).obj A ⟶ N₀ =>
         β.app (op (F.obj X)) e) fun β => ?_).mp (adj.homEquiv A N₀).bijective
     rw [Adjunction.homEquiv_unit, freeYonedaShrinkEquiv_comp]
     rfl
@@ -242,14 +245,14 @@ theorem isIso_pullbackULiftHom_app_freeObjShrink (X : C) :
     fun N₀ => (freeYonedaShrinkEquiv S).bijective
   have h₁ := bijective_uliftFunctor_eval.{v, t} e hB N
   have h₂ := bijective_uliftFunctor_eval.{v, t} (freeGenShrink S (yoneda.obj X) g) hA
-    ((pushforward.{max v t} φ).obj N)
-  have h : (fun β : uliftFunctor.{_, _, _, _, t}.obj ((pullback.{v} φ).obj A) ⟶ N =>
+    ((_root_.PresheafOfModules.pushforward.{max v t} φ).obj N)
+  have h : (fun β : uliftFunctor.{_, _, _, _, t}.obj ((_root_.PresheafOfModules.pullback.{v} φ).obj A) ⟶ N =>
         β.app (op (F.obj X)) (ULift.up e)) =
-      (fun ψ : uliftFunctor.{_, _, _, _, t}.obj A ⟶ (pushforward.{max v t} φ).obj N =>
+      (fun ψ : uliftFunctor.{_, _, _, _, t}.obj A ⟶ (_root_.PresheafOfModules.pushforward.{max v t} φ).obj N =>
           ψ.app (op X) (ULift.up (freeGenShrink S (yoneda.obj X) g))) ∘
-        (fun β : uliftFunctor.{_, _, _, _, t}.obj ((pullback.{v} φ).obj A) ⟶ N =>
+        (fun β : uliftFunctor.{_, _, _, _, t}.obj ((_root_.PresheafOfModules.pullback.{v} φ).obj A) ⟶ N =>
           uliftFunctor.{_, _, _, _, t}.map (adj.unit.app A) ≫
-            (pushforwardULiftIso.{v, t} φ).hom.app _ ≫ (pushforward.{max v t} φ).map β) := by
+            (pushforwardULiftIso.{v, t} φ).hom.app _ ≫ (_root_.PresheafOfModules.pushforward.{max v t} φ).map β) := by
     rfl
   rw [h] at h₁
   exact (Function.Bijective.of_comp_iff' h₂ _).mp h₁
@@ -259,6 +262,7 @@ end Generator
 end PresheafOfModules
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section ULiftColimits
 
@@ -274,21 +278,22 @@ instance uliftFunctor_preservesColimitsOfShape (K : Type*) [Category* K]
     [HasColimitsOfShape K AddCommGrpCat.{v}]
     [∀ X, PreservesColimitsOfShape K (ModuleCat.uliftFunctor.{t, v} (S.obj X))] :
     PreservesColimitsOfShape K (uliftFunctor.{_, _, _, _, t} : PresheafOfModules.{v} S ⥤ _) :=
-  ⟨fun {_} => ⟨fun {_} hc => ⟨evaluationJointlyReflectsColimits _ _ (fun X =>
+  ⟨fun {_} => ⟨fun {_} hc => ⟨_root_.PresheafOfModules.evaluationJointlyReflectsColimits _ _ (fun X =>
     isColimitOfPreserves (ModuleCat.uliftFunctor.{t, v} (S.obj X))
-      (isColimitOfPreserves (evaluation S X) hc))⟩⟩⟩
+      (isColimitOfPreserves (_root_.PresheafOfModules.evaluation S X) hc))⟩⟩⟩
 
 end ULiftColimits
 
 end PresheafOfModules
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Main
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{r}} {S : Cᵒᵖ ⥤ RingCat.{r}} (φ : S ⟶ F.op ⋙ R)
-  [(pushforward.{v} φ).IsRightAdjoint] [(pushforward.{max v t} φ).IsRightAdjoint]
+  [(_root_.PresheafOfModules.pushforward.{v} φ).IsRightAdjoint] [(_root_.PresheafOfModules.pushforward.{max v t} φ).IsRightAdjoint]
   [∀ X, Small.{v} (S.obj X)] [EssentiallySmall.{v} C] [∀ X, Small.{v} (R.obj X)]
   [LocallySmall.{v} D]
 
@@ -296,14 +301,14 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 modules `M` over an essentially small site. -/
 theorem isIso_pullbackULiftHom_app (M : PresheafOfModules.{v} S) :
     IsIso ((pullbackULiftHom.{v, t} φ).app M) := by
-  have : PreservesColimitsOfSize.{v, v} (pullback.{v} φ) :=
-    (pullbackPushforwardAdjunction.{v} φ).leftAdjoint_preservesColimits
-  have : PreservesColimitsOfSize.{v, v} (pullback.{max v t} φ) :=
-    (pullbackPushforwardAdjunction.{max v t} φ).leftAdjoint_preservesColimits
-  have : PreservesColimitsOfSize.{0, 0} (pullback.{v} φ) :=
-    (pullbackPushforwardAdjunction.{v} φ).leftAdjoint_preservesColimits
-  have : PreservesColimitsOfSize.{0, 0} (pullback.{max v t} φ) :=
-    (pullbackPushforwardAdjunction.{max v t} φ).leftAdjoint_preservesColimits
+  have : PreservesColimitsOfSize.{v, v} (_root_.PresheafOfModules.pullback.{v} φ) :=
+    (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).leftAdjoint_preservesColimits
+  have : PreservesColimitsOfSize.{v, v} (_root_.PresheafOfModules.pullback.{max v t} φ) :=
+    (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{max v t} φ).leftAdjoint_preservesColimits
+  have : PreservesColimitsOfSize.{0, 0} (_root_.PresheafOfModules.pullback.{v} φ) :=
+    (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).leftAdjoint_preservesColimits
+  have : PreservesColimitsOfSize.{0, 0} (_root_.PresheafOfModules.pullback.{max v t} φ) :=
+    (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{max v t} φ).leftAdjoint_preservesColimits
   let ι : SmallModel.{v} C → C := fun U ↦ (equivSmallModel.{v} C).inverse.obj U
   have hι : ∀ X : C, ∃ i, Nonempty (ι i ≅ X) := fun X ↦
     ⟨(equivSmallModel.{v} C).functor.obj X, ⟨((equivSmallModel.{v} C).unitIso.app X).symm⟩⟩
@@ -341,3 +346,4 @@ theorem isIso_pullbackULiftHom_app (M : PresheafOfModules.{v} S) :
 end Main
 
 end PresheafOfModules
+end Stacks

@@ -43,9 +43,9 @@ open CategoryTheory.CartesianMonoidalCategory
 
 universe w v u u'
 
-attribute [local instance] cartesianMonoidalSheafType braidedSheafType
-  braidedContinuousGSetIsFinite braidedι_continuousGSetIsFinite
-  cartesianMonoidalContinuousGSet braidedContinuousGSet
+attribute [local instance] Stacks.cartesianMonoidalSheafType Stacks.braidedSheafType
+  Stacks.CategoryTheory.braidedContinuousGSetIsFinite Stacks.CategoryTheory.braidedι_continuousGSetIsFinite
+  Stacks.cartesianMonoidalContinuousGSet Stacks.braidedContinuousGSet
 
 namespace CategoryTheory
 
@@ -55,37 +55,37 @@ variable {C : Type*} [Category* C] [CartesianMonoidalCategory C] (Φ : C ⥤ Typ
 
 /-- A morphism `h : X ⊗ Y ⟶ Z` out of a cartesian product **is given on `Φ`-elements by `f`**: the
 image under `Φ` of an element is `f` of the images of its two projections. -/
-def IsPairingBy {X Y Z : C} (h : X ⊗ Y ⟶ Z) (f : Φ.obj X → Φ.obj Y → Φ.obj Z) : Prop :=
+def _root_.Stacks.CategoryTheory.IsPairingBy {X Y Z : C} (h : X ⊗ Y ⟶ Z) (f : Φ.obj X → Φ.obj Y → Φ.obj Z) : Prop :=
   ∀ w, Φ.map h w = f (Φ.map (fst X Y) w) (Φ.map (snd X Y) w)
 
 variable {Φ}
 
 /-- Composing with `k` after a pairing given by `f`. -/
-theorem IsPairingBy.comp {X Y Z Z' : C} {h : X ⊗ Y ⟶ Z} {f : Φ.obj X → Φ.obj Y → Φ.obj Z}
-    (hf : IsPairingBy Φ h f) (k : Z ⟶ Z') :
-    IsPairingBy Φ (h ≫ k) (fun a b => Φ.map k (f a b)) := fun w => by
+theorem _root_.Stacks.CategoryTheory.IsPairingBy.comp {X Y Z Z' : C} {h : X ⊗ Y ⟶ Z} {f : Φ.obj X → Φ.obj Y → Φ.obj Z}
+    (hf : Stacks.CategoryTheory.IsPairingBy Φ h f) (k : Z ⟶ Z') :
+    Stacks.CategoryTheory.IsPairingBy Φ (h ≫ k) (fun a b => Φ.map k (f a b)) := fun w => by
   rw [Φ.map_comp, types_comp_apply, hf]
 
 /-- A pairing given by `f` applied after a morphism `k` into the product. -/
-private theorem IsPairingBy.map_comp_apply {W X Y Z : C} {h : X ⊗ Y ⟶ Z}
-    {f : Φ.obj X → Φ.obj Y → Φ.obj Z} (hf : IsPairingBy Φ h f) (k : W ⟶ X ⊗ Y) (w : Φ.obj W) :
+private theorem _root_.Stacks.CategoryTheory.IsPairingBy.map_comp_apply {W X Y Z : C} {h : X ⊗ Y ⟶ Z}
+    {f : Φ.obj X → Φ.obj Y → Φ.obj Z} (hf : Stacks.CategoryTheory.IsPairingBy Φ h f) (k : W ⟶ X ⊗ Y) (w : Φ.obj W) :
     Φ.map (k ≫ h) w = f (Φ.map (k ≫ fst X Y) w) (Φ.map (k ≫ snd X Y) w) := by
   simp only [Φ.map_comp, types_comp_apply]
   exact hf _
 
 /-- Precomposing a pairing given by `f` with `a ⊗ b`. -/
-theorem IsPairingBy.tensorHom_comp {X Y Z X' Y' : C} {h : X ⊗ Y ⟶ Z}
-    {f : Φ.obj X → Φ.obj Y → Φ.obj Z} (hf : IsPairingBy Φ h f) (a : X' ⟶ X) (b : Y' ⟶ Y) :
-    IsPairingBy Φ ((a ⊗ₘ b) ≫ h) (fun x y => f (Φ.map a x) (Φ.map b y)) := fun w => by
+theorem _root_.Stacks.CategoryTheory.IsPairingBy.tensorHom_comp {X Y Z X' Y' : C} {h : X ⊗ Y ⟶ Z}
+    {f : Φ.obj X → Φ.obj Y → Φ.obj Z} (hf : Stacks.CategoryTheory.IsPairingBy Φ h f) (a : X' ⟶ X) (b : Y' ⟶ Y) :
+    Stacks.CategoryTheory.IsPairingBy Φ ((a ⊗ₘ b) ≫ h) (fun x y => f (Φ.map a x) (Φ.map b y)) := fun w => by
   rw [hf.map_comp_apply, tensorHom_fst, tensorHom_snd, Φ.map_comp, Φ.map_comp, types_comp_apply,
     types_comp_apply]
 
 /-- A pairing given by `f` after a fully faithful monoidal functor `F` descends along `F`. -/
-theorem IsPairingBy.preimage {D : Type*} [Category* D] [CartesianMonoidalCategory D]
+theorem _root_.Stacks.CategoryTheory.IsPairingBy.preimage {D : Type*} [Category* D] [CartesianMonoidalCategory D]
     {F : C ⥤ D} [F.OplaxMonoidal] (hF : F.FullyFaithful) {Ψ : D ⥤ Type w} {X Y Z : C}
     {h : F.obj X ⊗ F.obj Y ⟶ F.obj Z} {f : Ψ.obj (F.obj X) → Ψ.obj (F.obj Y) → Ψ.obj (F.obj Z)}
-    (hf : IsPairingBy Ψ h f) :
-    IsPairingBy (F ⋙ Ψ) (hF.preimage (Functor.OplaxMonoidal.δ F X Y ≫ h)) f := fun w => by
+    (hf : Stacks.CategoryTheory.IsPairingBy Ψ h f) :
+    Stacks.CategoryTheory.IsPairingBy (F ⋙ Ψ) (hF.preimage (Functor.OplaxMonoidal.δ F X Y ≫ h)) f := fun w => by
   change Ψ.map (F.map _) w = f (Ψ.map (F.map (fst X Y)) w) (Ψ.map (F.map (snd X Y)) w)
   rw [hF.map_preimage, hf.map_comp_apply, Functor.OplaxMonoidal.δ_fst, Functor.OplaxMonoidal.δ_snd]
 
@@ -176,51 +176,51 @@ category of `G`. -/
 theorem forget_map_eq_gsetPresheaf_map_app {X Y : AlgebraicGeometry.ContinuousGSet.{u', w} G}
     (h : X ⟶ Y) (t : (AlgebraicGeometry.ContinuousGSet.forget G).obj X) :
     (AlgebraicGeometry.ContinuousGSet.forget G).map h t =
-      (gsetPresheaf.map h).app (SingleObj.star G) t :=
+      (CategoryTheory.gsetPresheaf.map h).app (SingleObj.star G) t :=
   rfl
 
-attribute [local instance] braidedGsetPresheaf
+attribute [local instance] CategoryTheory.braidedGsetPresheaf
 
 /-- The internal pairing of continuous `G`-sets given by an equivariant biadditive map `P` is `P`
 on elements. -/
-theorem isPairingBy_gsetPresheafPairing (M N L : ContinuousGAddCommGrp.{u', w} G)
+theorem isPairingBy_gsetPresheafPairing (M N L : CategoryTheory.ContinuousGAddCommGrp.{u', w} G)
     (P : M.obj.obj.V →+ N.obj.obj.V →+ L.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.V) (b : N.obj.obj.V),
       P ((M.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.ρ g).asHom.hom (P a b)) :
-    IsPairingBy (AlgebraicGeometry.ContinuousGSet.forget G)
-      (gsetPresheafFullyFaithful.preimage
-        (Functor.OplaxMonoidal.δ gsetPresheaf (internalGModule M).X (internalGModule N).X ≫
+    CategoryTheory.IsPairingBy (AlgebraicGeometry.ContinuousGSet.forget G)
+      (CategoryTheory.gsetPresheafFullyFaithful.preimage
+        (Functor.OplaxMonoidal.δ CategoryTheory.gsetPresheaf (CategoryTheory.internalGModule M).X (CategoryTheory.internalGModule N).X ≫
           gsetPresheafPairing M N L P hP)) (fun a b => P a b) :=
-  IsPairingBy.preimage (F := gsetPresheaf.{u', w} (G := G)) gsetPresheafFullyFaithful
+  CategoryTheory.IsPairingBy.preimage (F := CategoryTheory.gsetPresheaf.{u', w} (G := G)) CategoryTheory.gsetPresheafFullyFaithful
     (Ψ := (evaluation _ _).obj (SingleObj.star G)) (h := gsetPresheafPairing M N L P hP)
     (f := fun a b => P a b) (fun _ => rfl)
 
 /-- The isomorphism `commGrpContinuousGSetEquivalenceInverseIso` is the counit of
 `CategoryTheory.commGrpContinuousGSetEquivalence` on underlying `G`-sets. -/
-theorem commGrpContinuousGSetEquivalenceInverseIso_hom_hom (M : ContinuousGAddCommGrp.{u', w} G) :
+theorem commGrpContinuousGSetEquivalenceInverseIso_hom_hom (M : CategoryTheory.ContinuousGAddCommGrp.{u', w} G) :
     (commGrpContinuousGSetEquivalenceInverseIso M).hom.hom.hom.hom =
-      (ContinuousGAddCommGrp.forgetAction G).map
-        ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.app M) := by
-  have h := externalGModuleFullyFaithful.map_preimage
-    (X := (commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M)
-    (Y := internalGModule M)
-    ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.app M ≫
-      (externalInternalGModuleIso M).inv)
-  have h' := (congrArg (ContinuousGAddCommGrp.forgetAction G).map h).trans
-    ((ContinuousGAddCommGrp.forgetAction G).map_comp _ _)
+      (CategoryTheory.ContinuousGAddCommGrp.forgetAction G).map
+        ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.app M) := by
+  have h := CategoryTheory.externalGModuleFullyFaithful.map_preimage
+    (X := (CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M)
+    (Y := CategoryTheory.internalGModule M)
+    ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.app M ≫
+      (CategoryTheory.externalInternalGModuleIso M).inv)
+  have h' := (congrArg (CategoryTheory.ContinuousGAddCommGrp.forgetAction G).map h).trans
+    ((CategoryTheory.ContinuousGAddCommGrp.forgetAction G).map_comp _ _)
   refine h'.trans ?_
   refine (congrArg (_ ≫ ·) ?_).trans (Category.comp_id _)
   rfl
 
 /-- `Stacks.ConstantSheaf.commGrpPairing` is `P` on elements, up to the identifications
 `commGrpContinuousGSetEquivalenceInverseIso`. -/
-theorem commGrpPairing_isPairingBy (M N L : ContinuousGAddCommGrp.{u', w} G)
+theorem commGrpPairing_isPairingBy (M N L : CategoryTheory.ContinuousGAddCommGrp.{u', w} G)
     (P : M.obj.obj.V →+ N.obj.obj.V →+ L.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.V) (b : N.obj.obj.V),
       P ((M.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.ρ g).asHom.hom (P a b)) :
-    IsPairingBy (AlgebraicGeometry.ContinuousGSet.forget G) (commGrpPairing M N L P hP)
+    CategoryTheory.IsPairingBy (AlgebraicGeometry.ContinuousGSet.forget G) (commGrpPairing M N L P hP)
       (fun a b => (AlgebraicGeometry.ContinuousGSet.forget G).map
         (commGrpContinuousGSetEquivalenceInverseIso L).inv.hom.hom.hom
         (P ((AlgebraicGeometry.ContinuousGSet.forget G).map
@@ -236,23 +236,23 @@ section Finite
 /-- The morphism of finite continuous `G`-sets underlying the counit of
 `CategoryTheory.commGrpContinuousGSetEquivalence` at a finite discrete `G`-module: from the
 `G`-set of the group object `finiteGModuleCommGrp G M` to the `G`-set underlying `M`. -/
-def finiteGModuleCommGrpCounit (M : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
-    (finiteGModuleCommGrp G M).X ⟶ (ContinuousGAddCommGrp.forgetActionIsFinite G).obj M :=
-  ObjectProperty.homMk ((ContinuousGAddCommGrp.forgetAction G).map
-    ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.app M.obj))
+def finiteGModuleCommGrpCounit (M : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
+    (finiteGModuleCommGrp G M).X ⟶ (CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj M :=
+  ObjectProperty.homMk ((CategoryTheory.ContinuousGAddCommGrp.forgetAction G).map
+    ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.app M.obj))
 
 /-- `finiteGModuleCommGrpCounit` is a bijection on underlying sets. -/
 theorem finiteGModuleCommGrpCounit_bijective
-    (M : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
+    (M : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
     Function.Bijective ((finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit M)) :=
   ((AlgebraicGeometry.ContinuousGSet.forget G ⋙ 𝟭 _).mapIso
-    ((ContinuousGAddCommGrp.forgetAction G).mapIso
-      ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.app M.obj))).toEquiv.bijective
+    ((CategoryTheory.ContinuousGAddCommGrp.forgetAction G).mapIso
+      ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.app M.obj))).toEquiv.bijective
 
 /-- **The pairing `finiteGModulePairing` of the group objects of finite `G`-modules is `P` on
 elements**, under the counits `finiteGModuleCommGrpCounit`. -/
 theorem finiteGModuleCommGrpCounit_finiteGModulePairing
-    (M N L : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory)
+    (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
@@ -265,17 +265,17 @@ theorem finiteGModuleCommGrpCounit_finiteGModulePairing
           ((finiteGSetForget.{w} G).map (fst _ _) w))
         ((finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit N)
           ((finiteGSetForget.{w} G).map (snd _ _) w)) := by
-  have h := IsPairingBy.preimage
+  have h := CategoryTheory.IsPairingBy.preimage
     (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).fullyFaithfulι
     (X := (finiteGModuleCommGrp G M).X) (Y := (finiteGModuleCommGrp G N).X)
     (Z := (finiteGModuleCommGrp G L).X)
     (((commGrpPairing_isPairingBy M.obj N.obj L.obj P hP).comp
-      (ObjectProperty.commGrpιObjIso _
+      (CategoryTheory.ObjectProperty.commGrpιObjIso _
         (finiteGModuleCommGrpProp G L)).inv.hom.hom.hom.hom).tensorHom_comp
-      (ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G M)).hom.hom.hom.hom.hom
-      (ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G N)).hom.hom.hom.hom.hom) w
+      (CategoryTheory.ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G M)).hom.hom.hom.hom.hom
+      (CategoryTheory.ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G N)).hom.hom.hom.hom.hom) w
   refine (congrArg _ h).trans ?_
-  have hκ : ∀ (A : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) t,
+  have hκ : ∀ (A : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) t,
       (finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit A) t =
         (AlgebraicGeometry.ContinuousGSet.forget G).map
           (commGrpContinuousGSetEquivalenceInverseIso A.obj).hom.hom.hom.hom t := fun A t =>
@@ -293,7 +293,7 @@ end Finite
 `fiberCounit` followed by `finiteGModuleCommGrpCounit`, `ω` of
 `Stacks.ConstantSheaf.finiteLocallyConstantInternalPairing` is `P` on the two projections. -/
 theorem fiberCounit_map_finiteLocallyConstantInternalPairing
-    (M N L : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
+    (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
@@ -318,7 +318,7 @@ variable (J e) in
 Tag 0DV5 (2) is `e⁻¹` of the `G`-set of the group object of `A`. -/
 theorem sheafCompose_forget_finiteLocallyConstantAbelianEquivalenceOfSetEquivalence_inverse_obj
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}]
-    (A : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) :
+    (A : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) :
     (sheafCompose J (CategoryTheory.forget AddCommGrpCat.{max u v})).obj
         ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.obj A).obj =
       (isFiniteLocallyConstantSetSheaf.{v, u, u} J).ι.obj
@@ -330,12 +330,12 @@ open scoped Obj in
 /-- The pairing of sections `Sites.AbelianSheaf.sectionsPairing` of a bimultiplicative `β` is `β`
 on a section of the product sheaf whose two projections are the given sections. -/
 theorem exists_sectionsPairing_eq_app {R S T : CommGrp (Sheaf J (Type (max u v)))}
-    {β : R.X ⊗ S.X ⟶ T.X} (hβ : IsBimultiplicative β) (U : Cᵒᵖ)
-    (a : ((Sites.AbelianSheaf.externalSheaf J).obj R).obj.obj U)
-    (b : ((Sites.AbelianSheaf.externalSheaf J).obj S).obj.obj U) :
+    {β : R.X ⊗ S.X ⟶ T.X} (hβ : CategoryTheory.IsBimultiplicative β) (U : Cᵒᵖ)
+    (a : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj R).obj.obj U)
+    (b : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj S).obj.obj U) :
     ∃ w : (R.X ⊗ S.X).obj.obj U, (fst R.X S.X).hom.app U w = Additive.toMul a ∧
       (snd R.X S.X).hom.app U w = Additive.toMul b ∧
-      Additive.toMul (Sites.AbelianSheaf.sectionsPairing hβ U a b) = β.hom.app U w := by
+      Additive.toMul (CategoryTheory.Sites.AbelianSheaf.sectionsPairing hβ U a b) = β.hom.app U w := by
   let : (sheafToPresheaf J (Type (max u v))).Braided := .ofChosenFiniteProducts _
   refine ⟨(Functor.LaxMonoidal.μ (sheafToPresheaf J (Type (max u v))) R.X S.X).app U
     (Additive.toMul a, Additive.toMul b), ?_, ?_, rfl⟩

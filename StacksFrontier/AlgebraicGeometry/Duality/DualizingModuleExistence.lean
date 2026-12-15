@@ -62,13 +62,13 @@ normal scheme of dimension at most two carries a dualizing complex if and only i
 dualizing module, that is a coherent module which is a dualizing complex in some degree. -/
 @[stacks 0B4R "the equivalence of (1) and (2)"]
 public theorem exists_isDualizingComplex_iff_exists_isDualizingModule (X : Scheme.{u})
-    [IsIntegral X] [IsNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 2) :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNormal X] (hX : topologicalKrullDim X ≤ 2) :
     (∃ K : DerivedCategory X.Modules, IsDualizingComplex K) ↔
       ∃ ω : X.Modules, IsDualizingModule ω := by
   constructor
   · rintro ⟨K, hK⟩
     obtain ⟨n, hcoh, -, ⟨e⟩⟩ := exists_coherent_cohenMacaulay_iso_single_of_connected K hK
-      (isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two X hX)
+      (AlgebraicGeometry.isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two X hX)
     exact ⟨_, hcoh, n, isDualizingComplex_of_iso e hK⟩
   · rintro ⟨ω, -, n, hn⟩
     exact ⟨_, hn⟩

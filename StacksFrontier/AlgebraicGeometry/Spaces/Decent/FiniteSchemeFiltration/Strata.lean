@@ -48,9 +48,10 @@ This is the last part of
 * [GruRay, Proposition 5.7.8]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁ v₁
 
@@ -135,7 +136,7 @@ private theorem exists_degreeFiltration_symmetricPower_cover
       (∀ (p : ℕ) (Z : Subfunctor (D p).toFunctor),
         AlgebraicGeometry.Space.IsClosedSubspace B S hS Z →
         AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Z.toFunctor
-          (fun Y : Scheme.{u} => IsReduced Y) →
+          (fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y) →
         Set.range (AlgebraicGeometry.Space.pointsMap B S hS Z.toFunctor (Z.ι ≫ (D p).ι)) =
           Set.range (AlgebraicGeometry.Space.pointsMap B S hS (D p).toFunctor (D p).ι) \
             Set.range (AlgebraicGeometry.Space.pointsMap B S hS (D (p + 1)).toFunctor
@@ -167,7 +168,7 @@ private theorem exists_reducedClosedStrata
           Set.range (AlgebraicGeometry.Space.pointsMap B S hS (D (p + 1)).toFunctor
             (D (p + 1)).ι) ∧
       AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (T p).toFunctor
-        (fun Y : Scheme.{u} => IsReduced Y) := by
+        (fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
   classical
   let _ : TopologicalSpace (AlgebraicGeometry.Space.points B S hS X) :=
     AlgebraicGeometry.Space.pointTopology B S hS X
@@ -202,7 +203,7 @@ private theorem exists_reducedClosedStrata
         Set.range (AlgebraicGeometry.Space.pointsMap B S hS (T p).toFunctor (T p).ι) =
           (AlgebraicGeometry.Space.pointsMap B S hS (D p).toFunctor (D p).ι ⁻¹' str p) ∧
         AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (T p).toFunctor
-          (fun Y : Scheme.{u} ↦ IsReduced Y) := fun p ↦
+          (fun Y : Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) := fun p ↦
     ⟨AlgebraicGeometry.Space.isClosedSubspace_reducedClosedSubspace B S hS
         (D p).toFunctor (hDopen p).1 _ (hclosed p),
       AlgebraicGeometry.Space.range_pointsMap_ι_reducedClosedSubspace B S hS
@@ -272,7 +273,7 @@ private theorem exists_notMem_range_pointsMap_of_isQuasiCompact_fieldMorphism
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
       (IsPullback.of_hasPullback (q.map (hap.rep.snd ψ)) (q.map e))
   let s (j : Fin (Module.finrank z.carrier Γ(q.obj (hap.rep.pullback ψ), ⊤) + 1)) :
-      q.obj (r.siteObject B S hS X) ⟶ pullback (q.map (hap.rep.snd ψ)) (q.map e) :=
+      q.obj (r.siteObject B S hS X) ⟶ Limits.pullback (q.map (hap.rep.snd ψ)) (q.map e) :=
     pullback.lift (q.map (d j)) (𝟙 _) (by rw [← q.map_comp, hd₂, Category.id_comp])
   have hs : Function.Injective s := by
     intro j k hjk
@@ -391,7 +392,7 @@ private theorem exists_finiteFiltration_of_hasUniversallyBoundedFibers
               Set.range (AlgebraicGeometry.Space.pointsMap B S hS (U (p.val + 1)).toFunctor
                 (U (p.val + 1)).ι)) ∧
           (AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (T p).toFunctor
-            (fun Y : Scheme.{u} => IsReduced Y)) ∧
+            (fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y)) ∧
           (AlgebraicGeometry.Space.IsQuasiCompact B S hS a →
             CompactSpace ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V p))) ∧
           Scheme.IsSeparated ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V p)) ∧
@@ -443,7 +444,7 @@ public theorem exists_finiteFiltration_of_isQuasiCompactSpace
               Set.range (AlgebraicGeometry.Space.pointsMap B S hS (U (p.val + 1)).toFunctor
                 (U (p.val + 1)).ι)) ∧
           (AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (T p).toFunctor
-            (fun Y : Scheme.{u} => IsReduced Y)) ∧
+            (fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y)) ∧
           CompactSpace ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V p)) ∧
           Scheme.IsSeparated ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V p)) ∧
           (MorphismProperty.inverseImage
@@ -496,7 +497,7 @@ public theorem exists_finiteFiltration_of_isReasonableSpace
               Set.range (AlgebraicGeometry.Space.pointsMap B S hS (U (p.val + 1)).toFunctor
                 (U (p.val + 1)).ι)) ∧
           (AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (T p).toFunctor
-            (fun Y : Scheme.{u} => IsReduced Y)) ∧
+            (fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y)) ∧
           Scheme.IsSeparated ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V p)) ∧
           (MorphismProperty.inverseImage
             (@Surjective.{u} : MorphismProperty Scheme.{u})
@@ -539,7 +540,7 @@ public theorem exists_finiteFiltration_isRepresentable_strata
               Set.range (AlgebraicGeometry.Space.pointsMap B S hS (U (p.val + 1)).toFunctor
                 (U (p.val + 1)).ι)) ∧
           (AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (T p).toFunctor
-            (fun Y : Scheme.{u} => IsReduced Y)) ∧
+            (fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y)) ∧
           (T p).toFunctor.IsRepresentable := by
   obtain ⟨n, U, hn, hU0, hUn, hUopen, hUmono, T, V, f, hdata⟩ :=
     exists_finiteFiltration_of_isReasonableSpace B S hS X hX hqc hr
@@ -551,3 +552,4 @@ public theorem exists_finiteFiltration_isRepresentable_strata
 end AlgebraicGeometry.Space
 
 end
+end Stacks

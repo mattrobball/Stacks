@@ -37,40 +37,40 @@ of `ℙᴺ_U ⟶ U`, and shows that `j` followed by `ℙᴺ_T ⟶ ℙᴺ_U` is `
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [local implicit_reducible] AlgebraicGeometry.schemeSpace
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.schemeSpace
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveCurveGraphHilbert
 
-open Space C1590Private ProjectiveQuot ProjectiveQuotOverSpace ProjectiveHilbertModelReading
+open _root_.Stacks.AlgebraicGeometry.Space _root_.Stacks.AlgebraicGeometry.C1590Private _root_.Stacks.AlgebraicGeometry.ProjectiveQuot _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading
 
-variable {B : BigFppfSite.{u}}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
-variable {U Z₁ Z₂ : BigFppfOver B integerBase B.contains_integerBase} (q₁ : Z₁ ⟶ U) (q₂ : Z₂ ⟶ U)
+variable {U Z₁ Z₂ : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase} (q₁ : Z₁ ⟶ U) (q₂ : Z₂ ⟶ U)
   {N : ℕ} (i' : pullback q₁ q₂ ⟶ projectiveSite B N U)
 
 /-- The closed immersion `i'`, read on the ambient space of the graph construction. -/
-def graphEmbedding :
-    graphAmbient B integerBase B.contains_integerBase (yoneda.map q₁) (yoneda.map q₂)
-      (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase Z₁)
-      (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase Z₂)
-      (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase U) ⟶
-      schemeSpace (projectiveSite B N U) :=
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding :
+    graphAmbient B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (yoneda.map q₁) (yoneda.map q₂)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase Z₁)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase Z₂)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase U) ⟶
+      Stacks.AlgebraicGeometry.schemeSpace (projectiveSite B N U) :=
   ObjectProperty.homMk ((PreservesPullback.iso yoneda q₁ q₂).inv ≫ yoneda.map i')
 
 variable {q₁ q₂ i'}
 
 /-- If `i'` lies over `U`, then `graphEmbedding` followed by the structure morphism of `ℙᴺ_U` is
 the structure morphism of the graph ambient space. -/
-theorem graphEmbedding_comp (hi' : i' ≫ projectiveSiteStructure B N U = pullback.snd q₁ q₂ ≫ q₂) :
-    graphEmbedding q₁ q₂ i' ≫ schemeSpaceMap (projectiveSiteStructure B N U) =
-      graphAmbientMap B integerBase B.contains_integerBase (yoneda.map q₁) (yoneda.map q₂)
-        (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase Z₁)
-        (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase Z₂)
-        (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase U) := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding_comp (hi' : i' ≫ projectiveSiteStructure B N U = pullback.snd q₁ q₂ ≫ q₂) :
+    Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding q₁ q₂ i' ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteStructure B N U) =
+      graphAmbientMap B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (yoneda.map q₁) (yoneda.map q₂)
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase Z₁)
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase Z₂)
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase U) := by
   apply ObjectProperty.hom_ext
   change (PreservesPullback.iso yoneda q₁ q₂).inv ≫ yoneda.map i' ≫
       yoneda.map (projectiveSiteStructure B N U) =
@@ -81,129 +81,129 @@ theorem graphEmbedding_comp (hi' : i' ≫ projectiveSiteStructure B N U = pullba
 
 /-- If `i'` is a closed immersion of schemes, then `graphEmbedding` is a closed immersion of
 algebraic spaces. -/
-theorem isClosedImmersion_graphEmbedding (hi'c : IsClosedImmersion ((𝒯).map i')) :
-    Space.IsClosedImmersion B integerBase B.contains_integerBase
-      (graphEmbedding q₁ q₂ i').hom :=
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.isClosedImmersion_graphEmbedding (hi'c : IsClosedImmersion ((𝒯).map i')) :
+    Stacks.AlgebraicGeometry.Space.IsClosedImmersion B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding q₁ q₂ i').hom :=
   MorphismProperty.RespectsIso.precomp _ (PreservesPullback.iso yoneda q₁ q₂).inv _
-    (Space.presheaf_yoneda_map_of_inverseImage B integerBase B.contains_integerBase
+    (presheaf_yoneda_map_of_inverseImage B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
       inferInstance i' hi'c)
 
 section Graph
 
-variable {T : BigFppfOver B integerBase B.contains_integerBase}
-  (p : RelativeMorphism B integerBase B.contains_integerBase (yoneda.obj Z₁) (yoneda.obj Z₂)
+variable {T : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
+  (p : RelativeMorphism B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (yoneda.obj Z₁) (yoneda.obj Z₂)
     (yoneda.obj U) (yoneda.map q₁) (yoneda.map q₂) (yoneda.obj T))
 
 /-- The morphism `a : T ⟶ U` of a relative morphism `(a, b)`. -/
-def graphBase : T ⟶ U := yoneda.preimage p.base
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase : T ⟶ U := yoneda.preimage p.base
 
 /-- The image of `graphBase p` under the Yoneda embedding is `p.base`. -/
-theorem yoneda_map_graphBase : yoneda.map (graphBase p) = p.base := yoneda.map_preimage _
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphBase : yoneda.map (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) = p.base := yoneda.map_preimage _
 
 /-- The base change `(Z₁)_T`, as an object of the site, is the presheaf base change. -/
-def graphSourceIso : yoneda.obj (pullback (graphBase p) q₁) ≅ pullback p.base (yoneda.map q₁) :=
-  PreservesPullback.iso yoneda (graphBase p) q₁ ≪≫
-    pullback.congrHom (yoneda_map_graphBase p) rfl
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso : yoneda.obj (pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁) ≅ pullback p.base (yoneda.map q₁) :=
+  PreservesPullback.iso yoneda (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁ ≪≫
+    pullback.congrHom (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphBase p) rfl
 
 /-- The test scheme `T ⟶ U` of the relative morphism, as a scheme over the base of the Quot
 situation of `𝒪_{ℙᴺ_U}/ℙᴺ_U/U`. -/
-abbrev graphTestScheme : SchemesOver (projectiveSpaceQuotSituation N U).Y :=
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme : SchemesOver (projectiveSpaceQuotSituation N U).Y :=
   structureSheafTestScheme (CostructuredArrow.mk p.base)
 
 /-- `h_{ℙᴺ_T} ≅ (ℙᴺ_U)_T`, stated with `T` itself as the base of `ℙᴺ_T`. -/
-def graphSpaceIso : schemeSpace (projectiveSite B N T) ≅
-    (projectiveSpaceQuotSituation N U).space (graphTestScheme p) :=
-  spaceIso (projectiveSpaceFrame N U) (graphTestScheme p)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso : Stacks.AlgebraicGeometry.schemeSpace (projectiveSite B N T) ≅
+    (projectiveSpaceQuotSituation N U).space (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p) :=
+  spaceIso (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)
 
 /-- `h_{ℙᴺ_T} ≅ (ℙᴺ_U)_T` followed by the projection `(ℙᴺ_U)_T ⟶ T` is the structure morphism of
 `ℙᴺ_T`. -/
 @[reassoc]
-theorem graphSpaceIso_hom_projection :
-    (graphSpaceIso (N := N) p).hom ≫ (projectiveSpaceQuotSituation N U).projection
-      (graphTestScheme p) = schemeSpaceMap (projectiveSiteStructure B N T) :=
-  spaceIso_hom_projection (projectiveSpaceFrame N U) (graphTestScheme p)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso_hom_projection :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).hom ≫ (projectiveSpaceQuotSituation N U).projection
+      (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p) = Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteStructure B N T) :=
+  spaceIso_hom_projection (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)
 
 /-- `h_{ℙᴺ_T} ≅ (ℙᴺ_U)_T` followed by the projections to `ℙᴺ_U` and then to `ℙᴺ` over the base is
 the morphism of projective spaces over the morphism from `T` to the base of the site. -/
-theorem graphSpaceIso_hom_sourceProjection_toProjective :
-    (graphSpaceIso (N := N) p).hom ≫ (projectiveSpaceQuotSituation N U).sourceProjection
-      (graphTestScheme p) ≫ (projectiveSpaceFrame N U).toProjective =
-        schemeSpaceMap (projectiveSiteMap B N (toSiteBase B T)) :=
-  spaceIso_hom_sourceProjection_toProjective (projectiveSpaceFrame N U) (graphTestScheme p)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso_hom_sourceProjection_toProjective :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).hom ≫ (projectiveSpaceQuotSituation N U).sourceProjection
+      (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p) ≫ (projectiveSpaceFrame N U).toProjective =
+        Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteMap B N (toSiteBase B T)) :=
+  spaceIso_hom_sourceProjection_toProjective (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)
 
 /-- The underlying presheaf morphism of `graphSpaceIso` is that of `spaceIso'`. -/
-theorem graphSpaceIso_hom_hom :
-    (graphSpaceIso (N := N) p).hom.hom =
-      (spaceIso' (projectiveSpaceFrame N U) (graphTestScheme p)).hom.hom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso_hom_hom :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).hom.hom =
+      (spaceIso' (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)).hom.hom := rfl
 
 variable (hi' : i' ≫ projectiveSiteStructure B N U = pullback.snd q₁ q₂ ≫ q₂)
-  (hi'c : IsClosedImmersion ((BigFppfOver.toScheme B integerBase B.contains_integerBase).map i'))
+  (hi'c : IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase).map i'))
 
 /-- The graph of the relative morphism followed by the base change of `i'`, read on `(Z₁)_T`. -/
-def graphSpaceMap :
-    yoneda.obj (pullback (graphBase p) q₁) ⟶ ((projectiveSpaceQuotSituation N U).space
-      (graphTestScheme p)).obj :=
-  (graphSourceIso p).hom ≫ graphMap p ≫
-    schemeBaseChangeOfMap (graphEmbedding_comp hi') (CostructuredArrow.mk p.base)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap :
+    yoneda.obj (pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁) ⟶ ((projectiveSpaceQuotSituation N U).space
+      (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)).obj :=
+  (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫ graphMap p ≫
+    schemeBaseChangeOfMap (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding_comp hi') (CostructuredArrow.mk p.base)
 
 /-- **The closed immersion `j : (Z₁)_T ⟶ ℙᴺ_T` whose image is the graph.** -/
-def graphClosedMap : pullback (graphBase p) q₁ ⟶ projectiveSite B N T :=
-  yoneda.preimage (graphSpaceMap p hi' ≫
-    (spaceIso' (projectiveSpaceFrame N U) (graphTestScheme p)).inv.hom)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap : pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁ ⟶ projectiveSite B N T :=
+  yoneda.preimage (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap p hi' ≫
+    (spaceIso' (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)).inv.hom)
 
 /-- `graphClosedMap` followed by `ℙᴺ_T ≅ (ℙᴺ_U)_T` is `graphSpaceMap`. -/
-theorem graphClosedMap_spaceIso :
-    yoneda.map (graphClosedMap p hi') ≫
-        (spaceIso' (projectiveSpaceFrame N U) (graphTestScheme p)).hom.hom =
-      graphSpaceMap p hi' := by
-  rw [graphClosedMap, yoneda.map_preimage, Category.assoc]
-  change _ ≫ ((spaceIso' (projectiveSpaceFrame N U) (graphTestScheme p)).inv ≫
-    (spaceIso' (projectiveSpaceFrame N U) (graphTestScheme p)).hom).hom = _
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap_spaceIso :
+    yoneda.map (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap p hi') ≫
+        (spaceIso' (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)).hom.hom =
+      Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap p hi' := by
+  rw [Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap, yoneda.map_preimage, Category.assoc]
+  change _ ≫ ((spaceIso' (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)).inv ≫
+    (spaceIso' (projectiveSpaceFrame N U) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p)).hom).hom = _
   rw [Iso.inv_hom_id]
   exact Category.comp_id _
 
-variable (hsep : Space.IsSeparated B integerBase B.contains_integerBase (yoneda.map q₂))
-  (hfp : Space.IsFinitePresentation B integerBase B.contains_integerBase (yoneda.map q₁))
-  (hflat : Space.IsFlat B integerBase B.contains_integerBase (yoneda.map q₁))
-  (hproper : Space.IsProper B integerBase B.contains_integerBase (yoneda.map q₁))
+variable (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (yoneda.map q₂))
+  (hfp : IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (yoneda.map q₁))
+  (hflat : IsFlat B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (yoneda.map q₁))
+  (hproper : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (yoneda.map q₁))
 
 /-- **The image of `j` is the image of the graph in the Hilbert functor of `ℙᴺ_U ⟶ U`.** -/
-theorem range_graphSpaceMap :
-    Subfunctor.range (graphSpaceMap p hi') =
-      (hilbertFamilyImageOfClosed (graphEmbedding_comp hi') (isClosedImmersion_graphEmbedding hi'c)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.range_graphSpaceMap :
+    Subfunctor.range (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap p hi') =
+      (hilbertFamilyImageOfClosed (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding_comp hi') (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.isClosedImmersion_graphEmbedding hi'c)
         (CostructuredArrow.mk p.base)
-        (graphHilbertFamily (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase Z₁)
-          (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase Z₂)
-          (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase U) p hsep hfp hflat
+        (graphHilbertFamily (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase Z₁)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase Z₂)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase U) p hsep hfp hflat
           hproper)).Z := by
-  change Subfunctor.range ((graphSourceIso p).hom ≫ graphMap p ≫ _) =
+  change Subfunctor.range ((Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫ graphMap p ≫ _) =
     (Subfunctor.range (graphMap p)).image _
   rw [Subfunctor.range_comp,
-    @Subfunctor.range_eq_top _ _ _ _ (graphSourceIso p).hom (IsIso.epi_of_iso _),
+    @Subfunctor.range_eq_top _ _ _ _ (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom (IsIso.epi_of_iso _),
     Subfunctor.image_top]
   exact Subfunctor.range_comp _ _
 
 include hi'c hsep in
 /-- `j` is a closed immersion. -/
-theorem isClosedImmersion_graphClosedMap :
-    IsClosedImmersion ((𝒯).map (graphClosedMap p hi')) := by
-  have hg : Space.IsClosedImmersion B integerBase B.contains_integerBase (graphMap p) := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.isClosedImmersion_graphClosedMap :
+    IsClosedImmersion ((𝒯).map (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap p hi')) := by
+  have hg : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (graphMap p) := by
     have h := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) (𝒯)))
       (Subfunctor.toRange (graphMap p)) _ (isClosedSubspace_range_graphMap
-        (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase Z₁)
-        (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase U) p hsep).2
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase Z₁)
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase U) p hsep).2
     rwa [Subfunctor.toRange_ι] at h
-  have hG : Space.IsClosedImmersion B integerBase B.contains_integerBase
-      (graphSpaceMap p hi') :=
-    MorphismProperty.RespectsIso.precomp _ (graphSourceIso p).hom _
-      (Space.isClosedImmersion_comp B integerBase B.contains_integerBase _ _ hg
-        (isClosedImmersion_schemeBaseChangeOfMap (graphEmbedding_comp hi')
-          (isClosedImmersion_graphEmbedding hi'c) (CostructuredArrow.mk p.base)))
-  have hj : Space.IsClosedImmersion B integerBase B.contains_integerBase
-      (yoneda.map (graphClosedMap p hi')) := by
-    rw [graphClosedMap, yoneda.map_preimage]
+  have hG : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap p hi') :=
+    MorphismProperty.RespectsIso.precomp _ (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom _
+      (isClosedImmersion_comp B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase _ _ hg
+        (isClosedImmersion_schemeBaseChangeOfMap (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding_comp hi')
+          (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.isClosedImmersion_graphEmbedding hi'c) (CostructuredArrow.mk p.base)))
+  have hj : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (yoneda.map (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap p hi')) := by
+    rw [Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap, yoneda.map_preimage]
     exact MorphismProperty.RespectsIso.postcomp _ _ _ hG
   have : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
@@ -216,149 +216,149 @@ theorem isClosedImmersion_graphClosedMap :
 
 /-- `h_{ℙᴺ_T} ≅ (ℙᴺ_U)_T` followed by the projection to `ℙᴺ_U` is the morphism of projective
 spaces over `a : T ⟶ U`. -/
-theorem spaceIso_hom_sourceProjection :
-    (graphSpaceIso (N := N) p).hom ≫
-        (projectiveSpaceQuotSituation N U).sourceProjection (graphTestScheme p) =
-      schemeSpaceMap (projectiveSiteMap B N (graphBase p)) := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.spaceIso_hom_sourceProjection :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).hom ≫
+        (projectiveSpaceQuotSituation N U).sourceProjection (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p) =
+      Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteMap B N (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p)) := by
   refine (projectiveSpaceFrame N U).isPullback.hom_ext ?_ ?_
-  · rw [Category.assoc, graphSpaceIso_hom_sourceProjection_toProjective]
-    change _ = schemeSpaceMap (projectiveSiteMap B N (graphBase p)) ≫
-      schemeSpaceMap (projectiveSiteMap B N (toSiteBase B U))
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso_hom_sourceProjection_toProjective]
+    change _ = Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteMap B N (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p)) ≫
+      Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteMap B N (toSiteBase B U))
     refine ObjectProperty.hom_ext _ ?_
     change yoneda.map _ = yoneda.map _ ≫ yoneda.map _
     rw [← Functor.map_comp, ← projectiveSiteMap_comp]
     exact congrArg (fun k => yoneda.map (projectiveSiteMap B N k))
       ((isTerminal_siteBase B).hom_ext _ _)
-  · have hT : (graphTestScheme (N := N) p).hom = schemeSpaceMap (graphBase p) :=
-      ObjectProperty.hom_ext _ (yoneda_map_graphBase p).symm
-    have hsq : IsPullback ((projectiveSpaceQuotSituation N U).sourceProjection (graphTestScheme p))
-        ((projectiveSpaceQuotSituation N U).projection (graphTestScheme p))
-        (projectiveSpaceQuotSituation N U).f (graphTestScheme p).hom :=
-      AlgebraicSpaces.isPullback_fiberProduct B integerBase B.contains_integerBase _ _
-    rw [Category.assoc, hsq.w, ← Category.assoc, graphSpaceIso_hom_projection, hT]
-    change schemeSpaceMap (projectiveSiteStructure B N T) ≫ schemeSpaceMap (graphBase p) =
-      schemeSpaceMap (projectiveSiteMap B N (graphBase p)) ≫
-        schemeSpaceMap (projectiveSiteStructure B N U)
-    rw [← AlgebraicGeometry.schemeSpaceMap_comp, ← AlgebraicGeometry.schemeSpaceMap_comp,
-      (isPullback_projectiveSite B N (graphBase p)).w]
+  · have hT : (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme (N := N) p).hom = Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) :=
+      ObjectProperty.hom_ext _ (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphBase p).symm
+    have hsq : IsPullback ((projectiveSpaceQuotSituation N U).sourceProjection (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p))
+        ((projectiveSpaceQuotSituation N U).projection (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p))
+        (projectiveSpaceQuotSituation N U).f (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTestScheme p).hom :=
+      Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase _ _
+    rw [Category.assoc, hsq.w, ← Category.assoc, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso_hom_projection, hT]
+    change Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteStructure B N T) ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) =
+      Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteMap B N (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p)) ≫
+        Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteStructure B N U)
+    rw [← Stacks.AlgebraicGeometry.schemeSpaceMap_comp, ← Stacks.AlgebraicGeometry.schemeSpaceMap_comp,
+      (isPullback_projectiveSite B N (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p)).w]
 
 /-- `h_{ℙᴺ_T} ≅ (ℙᴺ_U)_T` as an isomorphism of presheaves, with `(ℙᴺ_U)_T` written as the fibre
 product it is. -/
-def graphSpaceIsoPresheaf : yoneda.obj (projectiveSite B N T) ≅
-    pullback (schemeSpaceMap (projectiveSiteStructure B N U)).hom
-      (CostructuredArrow.mk (S := yoneda) (T := (schemeSpace U).obj) p.base).hom where
-  hom := (graphSpaceIso (N := N) p).hom.hom
-  inv := (graphSpaceIso (N := N) p).inv.hom
-  hom_inv_id := congrArg (fun k => k.hom) (graphSpaceIso (N := N) p).hom_inv_id
-  inv_hom_id := congrArg (fun k => k.hom) (graphSpaceIso (N := N) p).inv_hom_id
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf : yoneda.obj (projectiveSite B N T) ≅
+    pullback (Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteStructure B N U)).hom
+      (CostructuredArrow.mk (S := yoneda) (T := (Stacks.AlgebraicGeometry.schemeSpace U).obj) p.base).hom where
+  hom := (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).hom.hom
+  inv := (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).inv.hom
+  hom_inv_id := congrArg (fun k => k.hom) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).hom_inv_id
+  inv_hom_id := congrArg (fun k => k.hom) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso (N := N) p).inv_hom_id
 
 /-- `graphSpaceIsoPresheaf` followed by the first projection is the morphism `ℙᴺ_T ⟶ ℙᴺ_U` over
 `a : T ⟶ U`. -/
-theorem graphSpaceIsoPresheaf_hom_fst :
-    (graphSpaceIsoPresheaf (N := N) p).hom ≫ pullback.fst _ _ =
-      yoneda.map (projectiveSiteMap B N (graphBase p)) :=
-  congrArg (fun k => k.hom) (spaceIso_hom_sourceProjection (N := N) p)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf_hom_fst :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf (N := N) p).hom ≫ pullback.fst _ _ =
+      yoneda.map (projectiveSiteMap B N (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p)) :=
+  congrArg (fun k => k.hom) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.spaceIso_hom_sourceProjection (N := N) p)
 
 /-- `graphSpaceIsoPresheaf` followed by the second projection is the structure morphism
 `ℙᴺ_T ⟶ T`. -/
-theorem graphSpaceIsoPresheaf_hom_snd :
-    (graphSpaceIsoPresheaf (N := N) p).hom ≫ pullback.snd _ _ =
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf_hom_snd :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf (N := N) p).hom ≫ pullback.snd _ _ =
       yoneda.map (projectiveSiteStructure B N T) :=
-  congrArg (fun k => k.hom) (graphSpaceIso_hom_projection (N := N) p)
+  congrArg (fun k => k.hom) (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIso_hom_projection (N := N) p)
 
 /-- `graphSpaceMap`, with its target written as the fibre product. -/
-abbrev graphSpaceMap' : yoneda.obj (pullback (graphBase p) q₁) ⟶
-    pullback (schemeSpaceMap (projectiveSiteStructure B N U)).hom
-      (CostructuredArrow.mk (S := yoneda) (T := (schemeSpace U).obj) p.base).hom :=
-  (graphSourceIso p).hom ≫ graphMap p ≫
-    schemeBaseChangeOfMap (graphEmbedding_comp hi') (CostructuredArrow.mk p.base)
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap' : yoneda.obj (pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁) ⟶
+    pullback (Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteStructure B N U)).hom
+      (CostructuredArrow.mk (S := yoneda) (T := (Stacks.AlgebraicGeometry.schemeSpace U).obj) p.base).hom :=
+  (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫ graphMap p ≫
+    schemeBaseChangeOfMap (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphEmbedding_comp hi') (CostructuredArrow.mk p.base)
 
 /-- `graphClosedMap` followed by `graphSpaceIsoPresheaf` is `graphSpaceMap'`. -/
-theorem graphClosedMap_isoPresheaf :
-    yoneda.map (graphClosedMap p hi') ≫ (graphSpaceIsoPresheaf (N := N) p).hom =
-      graphSpaceMap' p hi' :=
-  graphClosedMap_spaceIso p hi'
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap_isoPresheaf :
+    yoneda.map (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap p hi') ≫ (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf (N := N) p).hom =
+      Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap' p hi' :=
+  Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap_spaceIso p hi'
 
 /-- `j` lies over `T`: followed by `ℙᴺ_T ⟶ T` it is the projection `(Z₁)_T ⟶ T`. -/
-theorem graphClosedMap_comp_structure :
-    graphClosedMap p hi' ≫ projectiveSiteStructure B N T = pullback.fst (graphBase p) q₁ := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap_comp_structure :
+    Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap p hi' ≫ projectiveSiteStructure B N T = pullback.fst (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁ := by
   apply yoneda.map_injective
-  rw [Functor.map_comp, ← graphSpaceIsoPresheaf_hom_snd (N := N) p, ← Category.assoc,
-    graphClosedMap_isoPresheaf, graphSpaceMap', Category.assoc]
-  refine (congrArg ((graphSourceIso p).hom ≫ ·) ((Category.assoc _ _ _).trans
+  rw [Functor.map_comp, ← Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf_hom_snd (N := N) p, ← Category.assoc,
+    Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap_isoPresheaf, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap', Category.assoc]
+  refine (congrArg ((Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫ ·) ((Category.assoc _ _ _).trans
     ((congrArg (graphMap p ≫ ·) (schemeBaseChangeOfMap_snd _ _)).trans (graphMap_snd p)))).trans ?_
-  simp only [graphSourceIso, Iso.trans_hom, Category.assoc, pullback.congrHom_hom,
+  simp only [Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso, Iso.trans_hom, Category.assoc, pullback.congrHom_hom,
     pullback.lift_fst, Category.comp_id, PreservesPullback.iso_hom_fst]
 
 /-- The pair `((Z₁)_T ⟶ Z₁, b) : (Z₁)_T ⟶ Z₁ ×_U Z₂` of the relative morphism. -/
-def graphPairMap : pullback (graphBase p) q₁ ⟶ pullback q₁ q₂ :=
-  yoneda.preimage ((graphSourceIso p).hom ≫
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap : pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁ ⟶ pullback q₁ q₂ :=
+  yoneda.preimage ((Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫
     pullback.lift (pullback.snd p.base (yoneda.map q₁)) p.morphism p.commutes.symm ≫
       (PreservesPullback.iso yoneda q₁ q₂).inv)
 
 /-- **`j` followed by `ℙᴺ_T ⟶ ℙᴺ_U` is `((Z₁)_T ⟶ Z₁, b)` followed by `i'`.** -/
-theorem graphClosedMap_comp_projectiveSiteMap :
-    graphClosedMap p hi' ≫ projectiveSiteMap B N (graphBase p) = graphPairMap p ≫ i' := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap_comp_projectiveSiteMap :
+    Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap p hi' ≫ projectiveSiteMap B N (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) = Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap p ≫ i' := by
   apply yoneda.map_injective
-  rw [Functor.map_comp, ← graphSpaceIsoPresheaf_hom_fst (N := N) p, ← Category.assoc,
-    graphClosedMap_isoPresheaf, graphSpaceMap', Category.assoc]
-  refine (congrArg ((graphSourceIso p).hom ≫ ·) ((Category.assoc _ _ _).trans
+  rw [Functor.map_comp, ← Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceIsoPresheaf_hom_fst (N := N) p, ← Category.assoc,
+    Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphClosedMap_isoPresheaf, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSpaceMap', Category.assoc]
+  refine (congrArg ((Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫ ·) ((Category.assoc _ _ _).trans
     ((congrArg (graphMap p ≫ ·) (schemeBaseChangeOfMap_fst _ _)).trans
       (pullback.lift_fst_assoc _ _ _ _)))).trans ?_
-  rw [Functor.map_comp, graphPairMap, yoneda.map_preimage]
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap, yoneda.map_preimage]
   simp only [Category.assoc]
   rfl
 
 /-- `graphPairMap` followed by the projection to `Z₂` is `b`, read through `graphSourceIso`. -/
-theorem yoneda_map_graphPairMap_snd :
-    yoneda.map (graphPairMap p ≫ pullback.snd q₁ q₂) = (graphSourceIso p).hom ≫ p.morphism := by
-  rw [Functor.map_comp, graphPairMap, yoneda.map_preimage]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphPairMap_snd :
+    yoneda.map (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap p ≫ pullback.snd q₁ q₂) = (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫ p.morphism := by
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap, yoneda.map_preimage]
   simp only [Category.assoc, PreservesPullback.iso_inv_snd, pullback.lift_snd]
 
 /-- `graphPairMap` followed by the projection to `Z₁` is the projection `(Z₁)_T ⟶ Z₁`. -/
-theorem graphPairMap_fst : graphPairMap p ≫ pullback.fst q₁ q₂ = pullback.snd (graphBase p) q₁ := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap_fst : Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap p ≫ pullback.fst q₁ q₂ = pullback.snd (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁ := by
   apply yoneda.map_injective
-  rw [Functor.map_comp, graphPairMap, yoneda.map_preimage]
-  simp only [Category.assoc, PreservesPullback.iso_inv_fst, pullback.lift_fst, graphSourceIso,
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap, yoneda.map_preimage]
+  simp only [Category.assoc, PreservesPullback.iso_inv_fst, pullback.lift_fst, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso,
     Iso.trans_hom, pullback.congrHom_hom, pullback.lift_snd, Category.comp_id,
     PreservesPullback.iso_hom_snd]
 
 /-- The base change `(Z₂)_T`, as an object of the site, is the presheaf base change. -/
-def graphTargetIso : yoneda.obj (pullback (graphBase p) q₂) ≅ pullback p.base (yoneda.map q₂) :=
-  PreservesPullback.iso yoneda (graphBase p) q₂ ≪≫
-    pullback.congrHom (yoneda_map_graphBase p) rfl
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTargetIso : yoneda.obj (pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₂) ≅ pullback p.base (yoneda.map q₂) :=
+  PreservesPullback.iso yoneda (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₂ ≪≫
+    pullback.congrHom (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphBase p) rfl
 
 /-- **A relative isomorphism `(a, b)` identifies `(Z₁)_T` with `(Z₂)_T` over `T`.** -/
-def graphPairIso (hp : p.IsRelativeIso) : pullback (graphBase p) q₁ ≅ pullback (graphBase p) q₂ :=
+def _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairIso (hp : p.IsRelativeIso) : pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁ ≅ pullback (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₂ :=
   haveI : IsIso p.baseChangeMap := hp
-  yoneda.preimageIso ((graphSourceIso p) ≪≫ asIso p.baseChangeMap ≪≫ (graphTargetIso p).symm)
+  yoneda.preimageIso ((Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p) ≪≫ asIso p.baseChangeMap ≪≫ (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTargetIso p).symm)
 
 /-- The image of `graphPairIso` under the Yoneda embedding is the base change map of the relative
 morphism, read through `graphSourceIso` and `graphTargetIso`. -/
-theorem yoneda_map_graphPairIso_hom (hp : p.IsRelativeIso) :
-    yoneda.map (graphPairIso p hp).hom =
-      (graphSourceIso p).hom ≫ p.baseChangeMap ≫ (graphTargetIso p).inv := by
-  rw [graphPairIso, Functor.preimageIso_hom, yoneda.map_preimage]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphPairIso_hom (hp : p.IsRelativeIso) :
+    yoneda.map (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairIso p hp).hom =
+      (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso p).hom ≫ p.baseChangeMap ≫ (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTargetIso p).inv := by
+  rw [Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairIso, Functor.preimageIso_hom, yoneda.map_preimage]
   rfl
 
 /-- `graphPairIso` followed by the projection `(Z₂)_T ⟶ Z₂` is `b`. -/
-theorem graphPairIso_hom_snd (hp : p.IsRelativeIso) :
-    (graphPairIso p hp).hom ≫ pullback.snd (graphBase p) q₂ =
-      graphPairMap p ≫ pullback.snd q₁ q₂ := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairIso_hom_snd (hp : p.IsRelativeIso) :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairIso p hp).hom ≫ pullback.snd (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₂ =
+      Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairMap p ≫ pullback.snd q₁ q₂ := by
   apply yoneda.map_injective
-  rw [Functor.map_comp, yoneda_map_graphPairMap_snd, yoneda_map_graphPairIso_hom]
-  simp only [Category.assoc, graphTargetIso, Iso.trans_inv, pullback.congrHom_inv,
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphPairMap_snd, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphPairIso_hom]
+  simp only [Category.assoc, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTargetIso, Iso.trans_inv, pullback.congrHom_inv,
     PreservesPullback.iso_inv_snd, pullback.lift_snd, Category.comp_id,
     RelativeMorphism.baseChangeMap_comp_snd]
 
 /-- `graphPairIso` lies over `T`: followed by `(Z₂)_T ⟶ T` it is the projection `(Z₁)_T ⟶ T`. -/
-theorem graphPairIso_hom_fst (hp : p.IsRelativeIso) :
-    (graphPairIso p hp).hom ≫ pullback.fst (graphBase p) q₂ = pullback.fst (graphBase p) q₁ := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairIso_hom_fst (hp : p.IsRelativeIso) :
+    (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphPairIso p hp).hom ≫ pullback.fst (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₂ = pullback.fst (Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphBase p) q₁ := by
   apply yoneda.map_injective
-  rw [Functor.map_comp, yoneda_map_graphPairIso_hom]
-  simp only [Category.assoc, graphTargetIso, Iso.trans_inv, pullback.congrHom_inv,
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.yoneda_map_graphPairIso_hom]
+  simp only [Category.assoc, Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphTargetIso, Iso.trans_inv, pullback.congrHom_inv,
     PreservesPullback.iso_inv_fst, pullback.lift_fst, RelativeMorphism.baseChangeMap_comp_fst,
-    graphSourceIso, Iso.trans_hom, pullback.congrHom_hom, PreservesPullback.iso_hom_fst,
+    Stacks.AlgebraicGeometry.ProjectiveCurveGraphHilbert.graphSourceIso, Iso.trans_hom, pullback.congrHom_hom, PreservesPullback.iso_hom_fst,
     Category.comp_id]
 
 end Graph

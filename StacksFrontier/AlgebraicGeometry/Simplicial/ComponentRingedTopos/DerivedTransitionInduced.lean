@@ -30,13 +30,13 @@ restrictions and of `Lf_φ^*` with the functors they induce on complexes.
 -/
 
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.isLeftDerivedFunctor_derivedTransitionPullback
+  Stacks.CategoryTheory.SimplicialSiteSituation.isLeftDerivedFunctor_derivedTransitionPullback
 
 @[expose] public noncomputable section
 
@@ -67,21 +67,21 @@ variable {T : Type u₁} {A : Type u₂} {B : Type u₃}
 `Rm`, a transformation `τ : Rn ⋙ P ⟶ Rm` and a total left derived functor `LP` of `P`, the
 transition lifted from `τ` along the localization of the homotopy category is induced, along the
 localization of complexes, by the transformation of complexes induced by `τ`. -/
-theorem liftedTransition_isInducedBy :
-    NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
-      (Functor.compFactorization Rn.mapDerivedCategoryFactors
+theorem _root_.Stacks.CategoryTheory.liftedTransition_isInducedBy :
+    Stacks.CategoryTheory.NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
+      (Stacks.CategoryTheory.Functor.compFactorization Rn.mapDerivedCategoryFactors
         (Stacks.Homology.leftDerivedFactors P LP cmp))
       Rm.mapDerivedCategoryFactors
-      (liftedTransition Rn.mapDerivedCategoryFactorsh cmp Rm.mapDerivedCategoryFactorsh
-        (mapHomotopyCategoryTransition (ComplexShape.up ℤ) Rn P Rm τ)
+      (Stacks.CategoryTheory.liftedTransition Rn.mapDerivedCategoryFactorsh cmp Rm.mapDerivedCategoryFactorsh
+        (Stacks.CategoryTheory.mapHomotopyCategoryTransition (ComplexShape.up ℤ) Rn P Rm τ)
         (HomotopyCategory.quasiIso T (ComplexShape.up ℤ)))
       (NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)) := by
   intro C
   let iso := Stacks.Homology.leftDerivedIsoMapDerivedCategory P LP cmp
-  rw [liftedTransition_eq_derivedNatTrans Rn P Rm τ cmp iso
+  rw [Stacks.CategoryTheory.liftedTransition_eq_derivedNatTrans Rn P Rm τ cmp iso
     (Stacks.Homology.whiskerLeft_leftDerivedIsoMapDerivedCategory_hom P LP cmp)]
-  have h₁ := derivedNatTrans_app_Q (Rn ⋙ P) Rm τ C
-  have h₂ := derivedCompIso_refl_inv_app_Q Rn P C
+  have h₁ := Stacks.CategoryTheory.derivedNatTrans_app_Q (Rn ⋙ P) Rm τ C
+  have h₂ := Stacks.CategoryTheory.derivedCompIso_refl_inv_app_Q Rn P C
   have h₃ : (Stacks.Homology.leftDerivedFactors P LP cmp).hom.app
       ((Rn.mapHomologicalComplex (ComplexShape.up ℤ)).obj C) =
       iso.hom.app (DerivedCategory.Q.obj ((Rn.mapHomologicalComplex (ComplexShape.up ℤ)).obj C)) ≫
@@ -90,7 +90,7 @@ theorem liftedTransition_isInducedBy :
     rfl
   have h₄ := iso.hom.naturality (Rn.mapDerivedCategoryFactors.hom.app C)
   rw [NatTrans.comp_app, NatTrans.comp_app, Functor.whiskerLeft_app, Category.assoc,
-    Category.assoc, h₁, h₂, Functor.compFactorization_hom_app, h₃]
+    Category.assoc, h₁, h₂, Stacks.CategoryTheory.Functor.compFactorization_hom_app, h₃]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
   rw [← reassoc_of% h₄]
 
@@ -109,7 +109,7 @@ variable {A : Type*} {B : Type*} {D : Type*} [Category A] [Category B] [Category
 
 /-- The comparison `F_D ⋙ G_D ≅ H_D` of derived functors of exact functors induced by an
 isomorphism `e : F ⋙ G ≅ H`, as a lift along the localization of complexes. -/
-noncomputable def derivedCompLiftIso :
+noncomputable def _root_.Stacks.CategoryTheory.derivedCompLiftIso :
     F.mapDerivedCategory ⋙ G.mapDerivedCategory ≅ H.mapDerivedCategory :=
   letI : Localization.Lifting DerivedCategory.Q
       (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
@@ -131,14 +131,14 @@ noncomputable def derivedCompLiftIso :
       Functor.isoWhiskerRight (Functor.mapHomologicalComplexCompIso e _) DerivedCategory.Q)
 
 /-- `derivedCompLiftIso` is induced by the isomorphism of complexes induced by `e`. -/
-theorem derivedCompLiftIso_hom_isInducedBy :
-    NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
-      (Functor.compFactorization F.mapDerivedCategoryFactors G.mapDerivedCategoryFactors)
-      H.mapDerivedCategoryFactors (derivedCompLiftIso F G H e).hom
+theorem _root_.Stacks.CategoryTheory.derivedCompLiftIso_hom_isInducedBy :
+    Stacks.CategoryTheory.NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
+      (Stacks.CategoryTheory.Functor.compFactorization F.mapDerivedCategoryFactors G.mapDerivedCategoryFactors)
+      H.mapDerivedCategoryFactors (Stacks.CategoryTheory.derivedCompLiftIso F G H e).hom
       (Functor.mapHomologicalComplexCompIso e (ComplexShape.up ℤ)).hom := by
   intro C
-  simp [derivedCompLiftIso, Localization.liftNatIso_hom, Localization.liftNatTrans_app,
-    Localization.Lifting.iso, Functor.compFactorization_hom_app]
+  simp [Stacks.CategoryTheory.derivedCompLiftIso, Localization.liftNatIso_hom, Localization.liftNatTrans_app,
+    Localization.Lifting.iso, Stacks.CategoryTheory.Functor.compFactorization_hom_app]
 
 end Compositor
 
@@ -159,22 +159,22 @@ variable {A : Type*} {BU BV BW : Type*} [Category A] [Category BU] [Category BV]
 
 /-- **Compositors of restrictions compose**, on derived categories, when they do on the abelian
 categories and the comparison `rC` is induced by `κ`. -/
-theorem derivedCompLiftIso_comp
-    (hκ : NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
-      (Functor.compFactorization Mc.mapDerivedCategoryFactors Mb.mapDerivedCategoryFactors)
+theorem _root_.Stacks.CategoryTheory.derivedCompLiftIso_comp
+    (hκ : Stacks.CategoryTheory.NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
+      (Stacks.CategoryTheory.Functor.compFactorization Mc.mapDerivedCategoryFactors Mb.mapDerivedCategoryFactors)
       Mbc.mapDerivedCategoryFactors rC.inv
       (Functor.mapHomologicalComplexCompIso κ (ComplexShape.up ℤ)).hom)
     (hu : ∀ M : A, κ.hom.app (FU.obj M) ≫ ωbc.hom.app M = Mb.map (ωc.hom.app M) ≫ ωb.hom.app M)
     (N : DerivedCategory A) :
-    rC.inv.app (FU.mapDerivedCategory.obj N) ≫ (derivedCompLiftIso FU Mbc FW ωbc).hom.app N =
-      Mb.mapDerivedCategory.map ((derivedCompLiftIso FU Mc FV ωc).hom.app N) ≫
-        (derivedCompLiftIso FV Mb FW ωb).hom.app N := by
-  have hL := (NatTrans.IsInducedBy.whiskerLeft FU.mapDerivedCategoryFactors hκ).comp
-    (derivedCompLiftIso_hom_isInducedBy FU Mbc FW ωbc)
-  have hR := (NatTrans.IsInducedBy.associator_inv FU.mapDerivedCategoryFactors
+    rC.inv.app (FU.mapDerivedCategory.obj N) ≫ (Stacks.CategoryTheory.derivedCompLiftIso FU Mbc FW ωbc).hom.app N =
+      Mb.mapDerivedCategory.map ((Stacks.CategoryTheory.derivedCompLiftIso FU Mc FV ωc).hom.app N) ≫
+        (Stacks.CategoryTheory.derivedCompLiftIso FV Mb FW ωb).hom.app N := by
+  have hL := (Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerLeft FU.mapDerivedCategoryFactors hκ).comp
+    (Stacks.CategoryTheory.derivedCompLiftIso_hom_isInducedBy FU Mbc FW ωbc)
+  have hR := (Stacks.CategoryTheory.NatTrans.IsInducedBy.associator_inv FU.mapDerivedCategoryFactors
       Mc.mapDerivedCategoryFactors Mb.mapDerivedCategoryFactors).comp
-    ((NatTrans.IsInducedBy.whiskerRight (derivedCompLiftIso_hom_isInducedBy FU Mc FV ωc)
-      Mb.mapDerivedCategoryFactors).comp (derivedCompLiftIso_hom_isInducedBy FV Mb FW ωb))
+    ((Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerRight (Stacks.CategoryTheory.derivedCompLiftIso_hom_isInducedBy FU Mc FV ωc)
+      Mb.mapDerivedCategoryFactors).comp (Stacks.CategoryTheory.derivedCompLiftIso_hom_isInducedBy FV Mb FW ωb))
   have e := hL.ext_of_eq (HomologicalComplex.quasiIso A (ComplexShape.up ℤ)) hR (by
     refine NatTrans.ext (funext fun C ↦ HomologicalComplex.hom_ext _ _ fun p ↦ ?_)
     simpa using hu (C.X p))
@@ -208,65 +208,65 @@ variable {MC MT Mm Mn MUn MUm : Type*} [Category MC] [Category MT] [Category Mm]
   [LP.IsLeftDerivedFunctor cmp (HomotopyCategory.quasiIso Mm (ComplexShape.up ℤ))]
 
 /-- The identification `(R E)_{n,i} ≅ O_U E` of derived functors induced by `θn`. -/
-noncomputable abbrev derivedRestrictionIso :
+noncomputable abbrev _root_.Stacks.CategoryTheory.derivedRestrictionIso :
     R.mapDerivedCategory ⋙ Cn.mapDerivedCategory ⋙ Sn.mapDerivedCategory ≅ OU.mapDerivedCategory :=
-  NatIso.liftAlong (HomologicalComplex.quasiIso MC (ComplexShape.up ℤ))
-    (Functor.compFactorization R.mapDerivedCategoryFactors
-      (Functor.compFactorization Cn.mapDerivedCategoryFactors Sn.mapDerivedCategoryFactors))
+  Stacks.CategoryTheory.NatIso.liftAlong (HomologicalComplex.quasiIso MC (ComplexShape.up ℤ))
+    (Stacks.CategoryTheory.Functor.compFactorization R.mapDerivedCategoryFactors
+      (Stacks.CategoryTheory.Functor.compFactorization Cn.mapDerivedCategoryFactors Sn.mapDerivedCategoryFactors))
     OU.mapDerivedCategoryFactors (NatIso.mapHomologicalComplex θn (ComplexShape.up ℤ))
 
 /-- **Derived transitions under restriction identifications, from the underived ones.** If, on
 sheaves, the transition `τ` followed by `θn` is `π` followed by `θm` and `ω`, then the same holds
 for the derived transition lifted from `τ`, the derived identifications lifted from `θn`, `θm`,
 `π`, and the derived comparison of `ω`. -/
-theorem derived_transition_restriction_compat
+theorem _root_.Stacks.CategoryTheory.derived_transition_restriction_compat
     (hu : ∀ X : MC, Sn.map (τ.app (R.obj X)) ≫ θn.hom.app X =
       π.hom.app (Cm.obj (R.obj X)) ≫ M.map (θm.hom.app X) ≫ ω.hom.app X)
     (N : DerivedCategory MC) :
-    Sn.mapDerivedCategory.map ((liftedTransition Cm.mapDerivedCategoryFactorsh cmp
+    Sn.mapDerivedCategory.map ((Stacks.CategoryTheory.liftedTransition Cm.mapDerivedCategoryFactorsh cmp
           Cn.mapDerivedCategoryFactorsh
-          (mapHomotopyCategoryTransition (ComplexShape.up ℤ) Cm P Cn τ)
+          (Stacks.CategoryTheory.mapHomotopyCategoryTransition (ComplexShape.up ℤ) Cm P Cn τ)
           (HomotopyCategory.quasiIso MT (ComplexShape.up ℤ))).app
             (R.mapDerivedCategory.obj N)) ≫
-        (derivedRestrictionIso R Cn Sn OU θn).hom.app N =
-      (NatIso.liftAlong (HomologicalComplex.quasiIso Mm (ComplexShape.up ℤ))
-          (Functor.compFactorization (Stacks.Homology.leftDerivedFactors P LP cmp)
+        (Stacks.CategoryTheory.derivedRestrictionIso R Cn Sn OU θn).hom.app N =
+      (Stacks.CategoryTheory.NatIso.liftAlong (HomologicalComplex.quasiIso Mm (ComplexShape.up ℤ))
+          (Stacks.CategoryTheory.Functor.compFactorization (Stacks.Homology.leftDerivedFactors P LP cmp)
             Sn.mapDerivedCategoryFactors)
-          (Functor.compFactorization Sm.mapDerivedCategoryFactors M.mapDerivedCategoryFactors)
+          (Stacks.CategoryTheory.Functor.compFactorization Sm.mapDerivedCategoryFactors M.mapDerivedCategoryFactors)
           (NatIso.mapHomologicalComplex π (ComplexShape.up ℤ))).hom.app
             (Cm.mapDerivedCategory.obj (R.mapDerivedCategory.obj N)) ≫
-        M.mapDerivedCategory.map ((derivedRestrictionIso R Cm Sm OU' θm).hom.app N) ≫
-          (derivedCompLiftIso OU' M OU ω).hom.app N := by
-  have hL := (NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
-    (NatTrans.IsInducedBy.whiskerRight (liftedTransition_isInducedBy Cm P Cn τ LP cmp)
+        M.mapDerivedCategory.map ((Stacks.CategoryTheory.derivedRestrictionIso R Cm Sm OU' θm).hom.app N) ≫
+          (Stacks.CategoryTheory.derivedCompLiftIso OU' M OU ω).hom.app N := by
+  have hL := (Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
+    (Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerRight (Stacks.CategoryTheory.liftedTransition_isInducedBy Cm P Cn τ LP cmp)
       Sn.mapDerivedCategoryFactors)).comp
-    (NatTrans.isInducedBy_liftAlong (HomologicalComplex.quasiIso MC (ComplexShape.up ℤ))
-      (Functor.compFactorization R.mapDerivedCategoryFactors
-        (Functor.compFactorization Cn.mapDerivedCategoryFactors Sn.mapDerivedCategoryFactors))
+    (Stacks.CategoryTheory.NatTrans.isInducedBy_liftAlong (HomologicalComplex.quasiIso MC (ComplexShape.up ℤ))
+      (Stacks.CategoryTheory.Functor.compFactorization R.mapDerivedCategoryFactors
+        (Stacks.CategoryTheory.Functor.compFactorization Cn.mapDerivedCategoryFactors Sn.mapDerivedCategoryFactors))
       OU.mapDerivedCategoryFactors (NatIso.mapHomologicalComplex θn (ComplexShape.up ℤ)).hom)
-  have hR := (NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
-    (NatTrans.IsInducedBy.associator Cm.mapDerivedCategoryFactors
+  have hR := (Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
+    (Stacks.CategoryTheory.NatTrans.IsInducedBy.associator Cm.mapDerivedCategoryFactors
       (Stacks.Homology.leftDerivedFactors P LP cmp) Sn.mapDerivedCategoryFactors)).comp
-    ((NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
-      (NatTrans.IsInducedBy.whiskerLeft Cm.mapDerivedCategoryFactors
-        (NatTrans.isInducedBy_liftAlong (HomologicalComplex.quasiIso Mm (ComplexShape.up ℤ))
-          (Functor.compFactorization (Stacks.Homology.leftDerivedFactors P LP cmp)
+    ((Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
+      (Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerLeft Cm.mapDerivedCategoryFactors
+        (Stacks.CategoryTheory.NatTrans.isInducedBy_liftAlong (HomologicalComplex.quasiIso Mm (ComplexShape.up ℤ))
+          (Stacks.CategoryTheory.Functor.compFactorization (Stacks.Homology.leftDerivedFactors P LP cmp)
             Sn.mapDerivedCategoryFactors)
-          (Functor.compFactorization Sm.mapDerivedCategoryFactors M.mapDerivedCategoryFactors)
+          (Stacks.CategoryTheory.Functor.compFactorization Sm.mapDerivedCategoryFactors M.mapDerivedCategoryFactors)
           (NatIso.mapHomologicalComplex π (ComplexShape.up ℤ)).hom))).comp
-    ((NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
-      (NatTrans.IsInducedBy.associator_inv Cm.mapDerivedCategoryFactors
+    ((Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerLeft R.mapDerivedCategoryFactors
+      (Stacks.CategoryTheory.NatTrans.IsInducedBy.associator_inv Cm.mapDerivedCategoryFactors
         Sm.mapDerivedCategoryFactors M.mapDerivedCategoryFactors)).comp
-    ((NatTrans.IsInducedBy.associator_inv R.mapDerivedCategoryFactors
-      (Functor.compFactorization Cm.mapDerivedCategoryFactors Sm.mapDerivedCategoryFactors)
+    ((Stacks.CategoryTheory.NatTrans.IsInducedBy.associator_inv R.mapDerivedCategoryFactors
+      (Stacks.CategoryTheory.Functor.compFactorization Cm.mapDerivedCategoryFactors Sm.mapDerivedCategoryFactors)
       M.mapDerivedCategoryFactors).comp
-    ((NatTrans.IsInducedBy.whiskerRight
-      (NatTrans.isInducedBy_liftAlong (HomologicalComplex.quasiIso MC (ComplexShape.up ℤ))
-        (Functor.compFactorization R.mapDerivedCategoryFactors
-          (Functor.compFactorization Cm.mapDerivedCategoryFactors Sm.mapDerivedCategoryFactors))
+    ((Stacks.CategoryTheory.NatTrans.IsInducedBy.whiskerRight
+      (Stacks.CategoryTheory.NatTrans.isInducedBy_liftAlong (HomologicalComplex.quasiIso MC (ComplexShape.up ℤ))
+        (Stacks.CategoryTheory.Functor.compFactorization R.mapDerivedCategoryFactors
+          (Stacks.CategoryTheory.Functor.compFactorization Cm.mapDerivedCategoryFactors Sm.mapDerivedCategoryFactors))
         OU'.mapDerivedCategoryFactors (NatIso.mapHomologicalComplex θm (ComplexShape.up ℤ)).hom)
       M.mapDerivedCategoryFactors).comp
-    (derivedCompLiftIso_hom_isInducedBy OU' M OU ω)))))
+    (Stacks.CategoryTheory.derivedCompLiftIso_hom_isInducedBy OU' M OU ω)))))
   have e := hL.ext_of_eq (HomologicalComplex.quasiIso MC (ComplexShape.up ℤ)) hR (by
     refine NatTrans.ext (funext fun C ↦ HomologicalComplex.hom_ext _ _ fun p ↦ ?_)
     simpa using hu (C.X p))
@@ -277,11 +277,11 @@ end Compatibility
 end CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
-  CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
+  Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
   [∀ (m n : SimplexCategory) (φ : m ⟶ n),
     (pullbackOnHomotopy (S.transitionRingedToposHom O φ)).HasLeftDerivedFunctor
       (targetQuasiIso (S.componentRingedTopos O m))]
@@ -290,17 +290,17 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 for a flat transition morphism: on the image `Q(C)` of a complex, `K(φ)` composed with the
 identification of `(Q C)_n` is the identification of `Lf_φ^*(Q C)_m` composed with the transition
 `f_φ^*(C_m) ⟶ C_n` of complexes. -/
-theorem derivedComponentModuleTransition_isInducedBy {m n : SimplexCategory} (φ : m ⟶ n)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedComponentModuleTransition_isInducedBy {m n : SimplexCategory} (φ : m ⟶ n)
     (hφ : (S.transitionRingedToposHom O φ).IsFlat) :
     letI := S.transitionPullbackModules_preservesFiniteLimits O φ hφ
-    NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
-      (Functor.compFactorization (S.componentModulesRestriction O m).mapDerivedCategoryFactors
+    Stacks.CategoryTheory.NatTrans.IsInducedBy (L₁ := DerivedCategory.Q) (L₂ := DerivedCategory.Q)
+      (Stacks.CategoryTheory.Functor.compFactorization (S.componentModulesRestriction O m).mapDerivedCategoryFactors
         (S.derivedTransitionPullbackFactors O φ hφ))
       (S.componentModulesRestriction O n).mapDerivedCategoryFactors
       (S.derivedComponentModuleTransition O φ)
       (NatTrans.mapHomologicalComplex (S.componentModulesTransition O φ) (ComplexShape.up ℤ)) :=
   let := S.transitionPullbackModules_preservesFiniteLimits O φ hφ
-  liftedTransition_isInducedBy (S.componentModulesRestriction O m)
+  Stacks.CategoryTheory.liftedTransition_isInducedBy (S.componentModulesRestriction O m)
     (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules
     (S.componentModulesRestriction O n) (S.componentModulesTransition O φ)
     (S.derivedTransitionPullback O φ) (S.derivedTransitionComparison O φ)

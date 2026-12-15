@@ -35,7 +35,7 @@ is an isomorphism. Through `D(Spec(k)_étale, ℤ/nℤ) = D(ℤ/nℤ)` this is t
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -57,7 +57,7 @@ finite cohomological dimension**, on the constant ringed topoi: for every `E ∈
 and every `K ∈ D(Spec(k)_étale, ℤ/nℤ)`, unbounded, `Rπ_*E ⊗^L K ⟶ Rπ_*(E ⊗^L π^{-1}K)` is an
 isomorphism. -/
 theorem isIso_projectionFormulaMap_zmod_of_etaleCohomologicalDimension_lt_top
-    (hcd : π.etaleCohomologicalDimension < ⊤)
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension π) < ⊤)
     (E : DerivedCategory (EtaleRingedModules.{u, 0} (ZMod n) X))
     (K : DerivedCategory (EtaleRingedModules.{u, 0} (ZMod n) (Spec (.of k)))) :
     IsIso (projectionFormulaMap (etaleRingedToposHom.{u, 0} (ZMod n) π) E K) :=
@@ -76,7 +76,7 @@ finite cohomological dimension**, on `D(X_étale, ℤ/nℤ)`: for every `E ∈ D
 every `K ∈ D(Spec(k)_étale, ℤ/nℤ)`, unbounded, the projection map
 `Rπ_*E ⊗^L K ⟶ Rπ_*(E ⊗^L π^{-1}K)` is an isomorphism. -/
 theorem isIso_etalePushforwardProjectionMap_zmod_of_etaleCohomologicalDimension_lt_top
-    (hcd : π.etaleCohomologicalDimension < ⊤)
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension π) < ⊤)
     (E : DerivedCategory (EtaleModules.{u, 0} (ZMod n) X))
     (K : DerivedCategory (EtaleModules.{u, 0} (ZMod n) (Spec (.of k)))) :
     IsIso (etalePushforwardProjectionMap.{u, 0} (ZMod n) π E K) :=

@@ -28,9 +28,11 @@ instance essentially small) models of them.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Functor
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {C D C' D' Cm Dm Cm' Dm' : Type*} [Category* C] [Category* D] [Category* C']
   [Category* D'] [Category* Cm] [Category* Dm] [Category* Cm'] [Category* Dm']
@@ -88,12 +90,12 @@ theorem mateEquiv_twoSquareConjLeft (α : TwoSquare G L₁ L₂ H) :
         (twoSquareConjLeft eC eD eC' eD' α) =
       twoSquareConjRight eC eD eC' eD' (mateEquiv adj₁ adj₂ α) := by
   ext V
-  simp only [symm_inverse, comp_obj, symm_functor, Adjunction.comp, toAdjunction_unit,
-    whiskerRight_comp, Category.assoc, toAdjunction_counit, symm_unit, Adjunction.mk'_unit,
-    whiskerLeft_comp, symm_counit, Adjunction.mk'_counit, twoSquareConjLeft, id_obj, map_comp,
+  simp only [Equivalence.symm_inverse, comp_obj, Equivalence.symm_functor, Adjunction.comp, Equivalence.toAdjunction_unit,
+    whiskerRight_comp, Category.assoc, Equivalence.toAdjunction_counit, Equivalence.symm_unit, Adjunction.mk'_unit,
+    whiskerLeft_comp, Equivalence.symm_counit, Adjunction.mk'_counit, twoSquareConjLeft, id_obj, map_comp,
     mateEquiv_apply, whiskerRight_twice, Iso.inv_hom_id_assoc, NatTrans.comp_app,
-    rightUnitor_inv_app, whiskerLeft_app, counitInv_app_functor, whiskerRight_app, map_id,
-    associator_inv_app, associator_hom_app, Functor.comp_map, inv_fun_map,
+    rightUnitor_inv_app, whiskerLeft_app, Equivalence.counitInv_app_functor, whiskerRight_app, map_id,
+    associator_inv_app, associator_hom_app, Functor.comp_map, Equivalence.inv_fun_map,
     Iso.hom_inv_id_app_assoc, rightUnitor_hom_app, leftUnitor_hom_app, Category.comp_id,
     Category.id_comp, twoSquareConjRight]
   simp only [← Functor.map_comp, ← Functor.map_comp_assoc]
@@ -125,3 +127,4 @@ instance isIso_twoSquareConjLeft (α : TwoSquare G L₁ L₂ H) [IsIso α] :
   infer_instance
 
 end CategoryTheory.Equivalence
+end Stacks

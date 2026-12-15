@@ -45,15 +45,17 @@ existence.
 * [Stacks Project, Tag 046S](https://stacks.math.columbia.edu/tag/046S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w u' v' w'
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
 
 open CategoryTheory.Pseudofunctor Opposite
@@ -192,7 +194,7 @@ private noncomputable def evaluation_fullyFaithful_of_isPullback
   letI := evaluation_faithful_of_isPullback f hp T
   exact Functor.FullyFaithful.ofFullyFaithful _
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 private noncomputable def cogrothendieckMapFullyFaithful
     {D : Type u} [Category.{v} D]
@@ -238,17 +240,17 @@ private noncomputable def fullyFaithful_component_of_map
     (α.app ⟨op T⟩).toFunctor.FullyFaithful := by
   let I := Functor.Fiber.inducedFunctor (CoGrothendieck.comp_const P T)
   let K := Functor.Fiber.inducedFunctor (CoGrothendieck.comp_const Q T)
-  let M := Functor.Fiber.mapOfComp (CoGrothendieck.forget P) (CoGrothendieck.forget Q)
+  let M := CategoryTheory.Functor.Fiber.mapOfComp (CoGrothendieck.forget P) (CoGrothendieck.forget Q)
     (CoGrothendieck.map α) (CoGrothendieck.map_comp_forget α) T
   have : (CoGrothendieck.map α).Full := h.full
   have : (CoGrothendieck.map α).Faithful := h.faithful
-  have : M.Full := Functor.Fiber.full_mapOfComp (CoGrothendieck.map_comp_forget α) T
-  have : M.Faithful := Functor.Fiber.faithful_mapOfComp (CoGrothendieck.map_comp_forget α) T
+  have : M.Full := CategoryTheory.Functor.Fiber.full_mapOfComp (CoGrothendieck.map_comp_forget α) T
+  have : M.Faithful := CategoryTheory.Functor.Fiber.faithful_mapOfComp (CoGrothendieck.map_comp_forget α) T
   let e : I ⋙ M ≅ (α.app ⟨op T⟩).toFunctor ⋙ K :=
     NatIso.ofComponents (fun a => Iso.refl _) (by
       intro a b m
       apply Functor.Fiber.hom_ext
-      simpa [I, M, K, Functor.Fiber.inducedFunctor, Functor.Fiber.mapOfComp,
+      simpa [I, M, K, Functor.Fiber.inducedFunctor, CategoryTheory.Functor.Fiber.mapOfComp,
         Functor.Fiber.fiberInclusion, cogrothendieckInclusionMapIso] using
         (cogrothendieckInclusionMapIso α T).hom.naturality m)
   exact ((Functor.FullyFaithful.ofFullyFaithful (I ⋙ M)).ofIso e).ofCompFaithful
@@ -344,7 +346,7 @@ alias isPullback_mapArrows_of_evaluation_fullyFaithful := isPullback_of_evaluati
 private noncomputable def toQuotientStack_fullyFaithful
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toQuotientStack G).FullyFaithful := by
-  have h := (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+  have h := (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
     (quotientPrestack G).p (quotientStack G).p
     (isFiberedInGroupoids_quotientPrestack G)
     (isFiberedInGroupoids_quotientStack G)
@@ -407,7 +409,7 @@ public theorem fullyFaithful_quotientStackMap_iff_isPullback
       (toQuotientStack G)
       (isFibredOneMorphism_toQuotientStack G).comp_eq
       (toQuotientStack_fullyFaithful G)
-      (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
+      (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
         (isFiberedInGroupoids_quotientStack H) (quotientStackMap f).w)
       hEF (isFiberedInGroupoids_quotientStack G)
       (isFiberedInGroupoids_quotientStack H)
@@ -420,3 +422,4 @@ public theorem fullyFaithful_quotientStackMap_iff_isPullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

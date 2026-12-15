@@ -22,6 +22,7 @@ of `ConnectedComponents X`.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 /-- A topological space is profinite if it is compact (quasi-compact in the Stacks/Bourbaki sense,
@@ -99,3 +100,4 @@ theorem isProfiniteSpacePropForm_connectedComponents
   -- `connectedComponent a`.
   intro hmemV
   exact Set.disjoint_left.mp ha mem_connectedComponent hmemV
+end Stacks

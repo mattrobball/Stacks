@@ -51,11 +51,13 @@ route, not the statement of the remark.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u w wX wY
 
-open CategoryTheory Deformation.Artin
+open _root_.CategoryTheory Deformation.Artin
 
 namespace AlgebraicGeometry.PolarizedVersality.OpennessTransfer
+open scoped _root_.AlgebraicGeometry
 
 /-- **Openness of versality does not transfer to the source of an algebraic 1-morphism** (the
 second route of Stacks 0D4W). Over the big fppf site of `S = Spec k[s,t]`, for any field `k`, it
@@ -63,12 +65,12 @@ is not true that for every algebraic 1-morphism `F : 𝒳 ⟶ 𝒴` of stacks in
 versality of `𝒴` implies openness of versality of `𝒳`. -/
 theorem not_forall_hasOpenVersality_of_algebraic_of_hasOpenVersality
     {k : Type u} [Field k] (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :
-    ¬ ∀ (𝒳 : StackInGroupoids.{wX, u, u, u + 1, u + 1}
-          (BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) :
+    ¬ ∀ (𝒳 : CategoryTheory.StackInGroupoids.{wX, u, u, u + 1, u + 1}
+          (BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS)
           (BigFppfOver.topology B _ hS))
-        (𝒴 : StackInGroupoids.{wY, u, u, u + 1, u + 1}
-          (BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
+        (𝒴 : CategoryTheory.StackInGroupoids.{wY, u, u, u + 1, u + 1}
+          (BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS)
           (BigFppfOver.topology B _ hS))
         (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory),
         Stack.IsAlgebraicMorphism.{u, wX, wY, w} B _ hS F →
@@ -79,3 +81,4 @@ theorem not_forall_hasOpenVersality_of_algebraic_of_hasOpenVersality
       (isAlgebraicMorphism_zeroSection B hS) (hasOpenVersality_targetBased B hS))
 
 end AlgebraicGeometry.PolarizedVersality.OpennessTransfer
+end Stacks

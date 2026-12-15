@@ -36,18 +36,20 @@ is cocontinuous (`Stacks.SheafOfModules.PushforwardSheafification.isIso_pushforw
 * [Stacks Project, Tag 0BR0](https://stacks.math.columbia.edu/tag/0BR0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.PresheafOfModules
   Stacks.SheafOfModules.PushforwardSheafification
 
 universe w t a v u v' u'
 
 namespace SheafOfModules.ContinuousPushforward
+open scoped _root_.SheafOfModules
 
 section Pushforward
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {Cs : Type u} [Category.{v} Cs] {Ct : Type u'} [Category.{v'} Ct]
   (Js : GrothendieckTopology Cs) {Jt : GrothendieckTopology Ct} (Φ : Cs ⥤ Ct)
@@ -57,15 +59,15 @@ variable {Cs : Type u} [Category.{v} Cs] {Ct : Type u'} [Category.{v'} Ct]
   [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
   [Js.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Js AddCommGrpCat.{w}]
-  (M : SheafOfModules.{w} (toRingCat Jt Osharp))
-  (A : GradedAlgebra.{w, w} (toRingCat Jt Osharp)) (gen : M ⟶ A.piece 1)
+  (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Jt Osharp))
+  (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp)) (gen : M ⟶ A.piece 1)
   (hgen : GradedAlgebra.SquareZero gen)
 
 /-- The degree-one generator pushed forward along `Φ`. -/
 noncomputable def pushforwardGen :
-    (sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M ⟶
+    (sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M ⟶
       (GradedAlgebra.pushforwardAlg.{w, w} Js Φ A).piece 1 :=
-  (sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).map gen
+  (sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).map gen
 
 omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
@@ -84,109 +86,109 @@ omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 `Stacks.SheafOfModules.PushforwardSheafification.pushforwardSheafifyHom`, is the same
 functor. -/
 theorem sitePushforward_eq_presheafPushforwardFunctor :
-    sitePushforward Φ (O := Osharp.obj) =
-      presheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp) := rfl
+    Stacks.PresheafOfModules.sitePushforward Φ (O := Osharp.obj) =
+      presheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) := rfl
 
 /-- Pushforward along `Φ` in the two spellings, as an isomorphism. It is the identity: the two
 functors are equal (`sitePushforward_eq_presheafPushforwardFunctor`). -/
-noncomputable def pushforwardRestrictIso (P : PresheafOfModules.{w} (toRingCat Jt Osharp).obj) :
-    (sitePushforward Φ (O := Osharp.obj)).obj P ≅
-      (presheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj P := Iso.refl _
+noncomputable def pushforwardRestrictIso (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Jt Osharp).obj) :
+    (Stacks.PresheafOfModules.sitePushforward Φ (O := Osharp.obj)).obj P ≅
+      (presheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj P := Iso.refl _
 
 omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
   [Js.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Js AddCommGrpCat.{w}] in
 /-- `SheafOfModules.ContinuousPushforward.pushforwardRestrictIso` is the identity on sections. -/
-theorem pushforwardRestrictIso_hom_apply (P : PresheafOfModules.{w} (toRingCat Jt Osharp).obj)
-    (V : Csᵒᵖ) (z : ((sitePushforward Φ (O := Osharp.obj)).obj P).obj V) :
-    Hom.app (pushforwardRestrictIso.{w} Js Φ (Osharp := Osharp) P).hom V z = z := rfl
+theorem pushforwardRestrictIso_hom_apply (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Jt Osharp).obj)
+    (V : Csᵒᵖ) (z : ((Stacks.PresheafOfModules.sitePushforward Φ (O := Osharp.obj)).obj P).obj V) :
+    _root_.PresheafOfModules.Hom.app (pushforwardRestrictIso.{w} Js Φ (Osharp := Osharp) P).hom V z = z := rfl
 
 /-- The isomorphism between the presheaf of sectionwise exterior powers of the pushforward of
 `M` and the pushforward, along `presheafPushforwardFunctor`, of the presheaf of sectionwise
 exterior powers of `M`. -/
 noncomputable def extPowPushforwardPresheafIso (n : ℕ) :=
-  (extPowPushforwardIso (O := Osharp.obj) Φ n M.val).symm ≪≫
-    pushforwardRestrictIso.{w} Js Φ (Osharp := Osharp) (extPow n M.val)
+  (Stacks.PresheafOfModules.extPowPushforwardIso (O := Osharp.obj) Φ n M.val).symm ≪≫
+    pushforwardRestrictIso.{w} Js Φ (Osharp := Osharp) (Stacks.PresheafOfModules.extPow n M.val)
 
 omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
   [Js.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Js AddCommGrpCat.{w}] in
 /-- `extPowPushforwardPresheafIso` is the identity on sections. -/
 theorem extPowPushforwardPresheafIso_hom_apply (n : ℕ) (V : Csᵒᵖ)
-    (z : (extPow (O := Φ.op ⋙ Osharp.obj) n
-      ((sitePushforward Φ (O := Osharp.obj)).obj M.val)).obj V) :
-    Hom.app (extPowPushforwardPresheafIso.{w} Js Φ M n).hom V z =
-      Hom.app (extPowPushforwardIso (O := Osharp.obj) Φ n M.val).inv V z := rfl
+    (z : (Stacks.PresheafOfModules.extPow (O := Φ.op ⋙ Osharp.obj) n
+      ((Stacks.PresheafOfModules.sitePushforward Φ (O := Osharp.obj)).obj M.val)).obj V) :
+    _root_.PresheafOfModules.Hom.app (extPowPushforwardPresheafIso.{w} Js Φ M n).hom V z =
+      _root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.extPowPushforwardIso (O := Osharp.obj) Φ n M.val).inv V z := rfl
 
 /-- Pushforward along `Φ` commutes with the sheafified sectionwise exterior power in degree `n`,
 as soon as the comparison `Stacks.SheafOfModules.PushforwardSheafification.pushforwardSheafifyHom`
 of the sheafification of the pushforward with the pushforward of the sheafification is
 invertible at the `n`-th sectionwise exterior power of `M`. -/
 noncomputable def sectionwiseExtPowPushforwardIso (n : ℕ)
-    [IsIso (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val))] :=
+    [IsIso (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val))] :=
   (PresheafOfModules.sheafification.{w}
-        (𝟙 (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)).mapIso
+        (𝟙 (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)).mapIso
       (extPowPushforwardPresheafIso.{w} Js Φ M n) ≪≫
-    asIso (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val))
+    asIso (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val))
 
 omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- `sectionwiseExtPowPushforwardIso` acts on sections as the composite of its two legs. -/
 theorem sectionwiseExtPowPushforwardIso_hom_val_app (n : ℕ)
-    [IsIso (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val))] (V : Csᵒᵖ)
+    [IsIso (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val))] (V : Csᵒᵖ)
     (x : ((PresheafOfModules.sheafification.{w}
-      (𝟙 (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)).obj
-        (extPow (O := Φ.op ⋙ Osharp.obj) n
-          ((sitePushforward Φ (O := Osharp.obj)).obj M.val))).val.obj V) :
+      (𝟙 (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)).obj
+        (Stacks.PresheafOfModules.extPow (O := Φ.op ⋙ Osharp.obj) n
+          ((Stacks.PresheafOfModules.sitePushforward Φ (O := Osharp.obj)).obj M.val))).val.obj V) :
     (sectionwiseExtPowPushforwardIso.{w} Js Φ M n).hom.val.app V x =
-      (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val)).val.app V
+      (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val)).val.app V
         (((PresheafOfModules.sheafification.{w}
-              (𝟙 (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)).map
+              (𝟙 (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)).map
             (extPowPushforwardPresheafIso.{w} Js Φ M n).hom).val.app V x) := rfl
 
 omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The comparison morphism `pushforwardSheafifyHom` carries the image of a local section over
 `V` under the sheafification unit over `Cs` to the image of the same section over `Φ V` under the
 sheafification unit over `Ct`. -/
-theorem pushforwardSheafifyHom_sheafifyUnit (P : PresheafOfModules.{w} (toRingCat Jt Osharp).obj)
+theorem pushforwardSheafifyHom_sheafifyUnit (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Jt Osharp).obj)
     (V : Csᵒᵖ)
-    (y : ((presheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj P).obj V) :
-    (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) P).val.app V
-        (Hom.app (sheafifyUnit (𝟙 (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)
-          ((presheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj P)) V y) =
-      Hom.app (sheafifyUnit (𝟙 (toRingCat Jt Osharp).obj) P) (Φ.op.obj V) y :=
+    (y : ((presheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj P).obj V) :
+    (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) P).val.app V
+        (_root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)
+          ((presheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj P)) V y) =
+      _root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat Jt Osharp).obj) P) (Φ.op.obj V) y :=
   sheafificationHomEquiv_symm_app
-    (R₀ := (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)
-    (Rs := pushforwardRingSheaf Js Φ (toRingCat Jt Osharp))
-    (𝟙 (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)
-    (P := (presheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj P)
-    (T := (sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj
-      ((PresheafOfModules.sheafification.{w} (𝟙 (toRingCat Jt Osharp).obj)).obj P))
-    (pushforwardUnit.{w} Js Φ (toRingCat Jt Osharp) P) V y
+    (R₀ := (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)
+    (Rs := pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp))
+    (𝟙 (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)
+    (P := (presheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj P)
+    (T := (sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj
+      ((PresheafOfModules.sheafification.{w} (𝟙 (CategoryTheory.Sheaf.toRingCat Jt Osharp).obj)).obj P))
+    (pushforwardUnit.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) P) V y
 
 omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- `sectionwiseExtPowPushforwardIso` carries the unit-image of a local section of the
 sectionwise exterior power over an object `V` of the source site to the unit-image of the
 corresponding section over `Φ V`. -/
 theorem sectionwiseExtPowPushforwardIso_hom_sheafifyUnit (n : ℕ)
-    [IsIso (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val))] (V : Csᵒᵖ)
-    (z : (extPow (O := Φ.op ⋙ Osharp.obj) n
-      ((sitePushforward Φ (O := Osharp.obj)).obj M.val)).obj V) :
+    [IsIso (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val))] (V : Csᵒᵖ)
+    (z : (Stacks.PresheafOfModules.extPow (O := Φ.op ⋙ Osharp.obj) n
+      ((Stacks.PresheafOfModules.sitePushforward Φ (O := Osharp.obj)).obj M.val)).obj V) :
     (sectionwiseExtPowPushforwardIso.{w} Js Φ M n).hom.val.app V
-        (Hom.app (sheafifyUnit (𝟙 (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)
-          (extPow (O := Φ.op ⋙ Osharp.obj) n
-            ((sitePushforward Φ (O := Osharp.obj)).obj M.val))) V z) =
-      Hom.app (sheafifyUnit (𝟙 (toRingCat Jt Osharp).obj) (extPow n M.val)) (Φ.op.obj V)
-        (Hom.app (extPowPushforwardPresheafIso.{w} Js Φ M n).hom V z) := by
+        (_root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)
+          (Stacks.PresheafOfModules.extPow (O := Φ.op ⋙ Osharp.obj) n
+            ((Stacks.PresheafOfModules.sitePushforward Φ (O := Osharp.obj)).obj M.val))) V z) =
+      _root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat Jt Osharp).obj) (Stacks.PresheafOfModules.extPow n M.val)) (Φ.op.obj V)
+        (_root_.PresheafOfModules.Hom.app (extPowPushforwardPresheafIso.{w} Js Φ M n).hom V z) := by
   refine Eq.trans (sectionwiseExtPowPushforwardIso_hom_val_app.{w} Js Φ M n V _) ?_
   refine Eq.trans (congrArg (fun t =>
-    (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val)).val.app V t)
+    (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val)).val.app V t)
     (PresheafOfModules.unit_naturality_apply
-      (R₀ := (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)
-      (R := pushforwardRingSheaf Js Φ (toRingCat Jt Osharp))
-      (α := 𝟙 (pushforwardRingSheaf Js Φ (toRingCat Jt Osharp)).obj)
+      (R₀ := (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)
+      (R := pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp))
+      (α := 𝟙 (pushforwardRingSheaf Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)
       (extPowPushforwardPresheafIso.{w} Js Φ M n).hom V z)) ?_
-  exact pushforwardSheafifyHom_sheafifyUnit.{w} Js Φ (extPow n M.val) V
-    (Hom.app (extPowPushforwardPresheafIso.{w} Js Φ M n).hom V z)
+  exact pushforwardSheafifyHom_sheafifyUnit.{w} Js Φ (Stacks.PresheafOfModules.extPow n M.val) V
+    (_root_.PresheafOfModules.Hom.app (extPowPushforwardPresheafIso.{w} Js Φ M n).hom V z)
 
 omit [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
@@ -212,22 +214,22 @@ is invertible, the comparison homomorphism `exteriorDescSq` over the source site
 `sectionwiseExtPowPushforwardIso` followed by the pushforward of the comparison homomorphism
 over the target site. -/
 theorem exteriorDescSq_pushforward_app (n : ℕ)
-    [IsIso (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val))] :
+    [IsIso (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val))] :
     (exteriorDescSq (J := Js)
         (Osharp := _root_.Stacks.SheafOfModules.pushforwardCommRingSheaf Js Φ
           (Osharp := Osharp))
-        ((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M)
+        ((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M)
         (GradedAlgebra.pushforwardAlg.{w, w} Js Φ A) (pushforwardGen.{w} Js Φ M A gen)
         (squareZero_pushforwardGen.{w} Js Φ M A gen hgen)).app (n : ℤ) =
       (sectionwiseExtPowPushforwardIso.{w} Js Φ M n).hom ≫
-        (sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).map
+        (sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).map
           ((exteriorDescSq M A gen hgen).app (n : ℤ)) := by
   refine PresheafOfModules.sheafification_hom_ext
     (PresheafOfModules.hom_ext fun V => ModuleCat.hom_ext ?_)
   refine ExteriorAlgebra.powExtₛₗ fun s => ?_
   have hL := exteriorDescSq_sheafifyUnit_ιMulti (J := Js)
     (Osharp := _root_.Stacks.SheafOfModules.pushforwardCommRingSheaf Js Φ (Osharp := Osharp))
-    ((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M)
+    ((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M)
     (GradedAlgebra.pushforwardAlg.{w, w} Js Φ A) (pushforwardGen.{w} Js Φ M A gen)
     (squareZero_pushforwardGen.{w} Js Φ M A gen hgen) n V s
   have hR := sectionwiseExtPowPushforwardIso_hom_sheafifyUnit.{w} Js Φ M n V
@@ -235,7 +237,7 @@ theorem exteriorDescSq_pushforward_app (n : ℕ)
   have hR2 := exteriorDescSq_sheafifyUnit_ιMulti M A gen hgen n (Φ.op.obj V) s
   refine Eq.trans hL (Eq.symm ?_)
   refine Eq.trans (congrArg (fun z =>
-    ((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).map
+    ((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).map
       ((exteriorDescSq M A gen hgen).app (n : ℤ))).val.app V z) hR) ?_
   exact Eq.trans hR2 (homogeneousProd_pushforward.{w} Js Φ A V n _).symm
 
@@ -243,7 +245,7 @@ end Pushforward
 
 section PushforwardUniversal
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {Cs : Type u} [Category.{v} Cs] {Ct : Type u'} [Category.{v'} Ct]
   (Js : GrothendieckTopology Cs) {Jt : GrothendieckTopology Ct} (Φ : Cs ⥤ Ct)
@@ -253,10 +255,10 @@ variable {Cs : Type u} [Category.{v} Cs] {Ct : Type u'} [Category.{v'} Ct]
   [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
   [Js.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Js AddCommGrpCat.{w}]
-  (M : SheafOfModules.{w} (toRingCat Jt Osharp))
-  (A : GradedAlgebra.{w, w} (toRingCat Jt Osharp)) (gen : M ⟶ A.piece 1)
+  (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Jt Osharp))
+  (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp)) (gen : M ⟶ A.piece 1)
   (hA : GradedAlgebra.IsExteriorAlgebra A gen)
-  [∀ n : ℕ, IsIso (pushforwardSheafifyHom.{w} Js Φ (toRingCat Jt Osharp) (extPow n M.val))]
+  [∀ n : ℕ, IsIso (pushforwardSheafifyHom.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp) (Stacks.PresheafOfModules.extPow n M.val))]
 
 include hA in
 /-- The comparison homomorphism `exteriorDescSq` over the source site is invertible in every
@@ -265,7 +267,7 @@ invertible. -/
 theorem isIso_exteriorDescSq_pushforward_app (n : ℤ) :
     IsIso ((exteriorDescSq (J := Js)
       (Osharp := _root_.Stacks.SheafOfModules.pushforwardCommRingSheaf Js Φ (Osharp := Osharp))
-        ((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M)
+        ((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M)
         (GradedAlgebra.pushforwardAlg.{w, w} Js Φ A) (pushforwardGen.{w} Js Φ M A gen)
         (squareZero_pushforwardGen.{w} Js Φ M A gen hA.1)).app n) := by
   by_cases hn : n < 0
@@ -275,7 +277,7 @@ theorem isIso_exteriorDescSq_pushforward_app (n : ℤ) :
       exact sectionwiseExteriorAlgebra_piece_eq_zero_of_neg Js
         (𝟙 (_root_.Stacks.SheafOfModules.pushforwardCommRingSheaf Js Φ
           (Osharp := Osharp)).obj)
-        ((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M).val hn V x
+        ((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M).val hn V x
     · rw [Limits.IsZero.iff_id_eq_zero]
       ext V y
       exact exteriorPiece_eq_zero_of_neg M A gen hA hn (Φ.op.obj V) y
@@ -284,7 +286,7 @@ theorem isIso_exteriorDescSq_pushforward_app (n : ℤ) :
         (exteriorPieceIso M A gen hA (m : ℤ)).hom := rfl
     rw [exteriorDescSq_pushforward_app.{w} Js Φ M A gen hA.1 m, he]
     exact IsIso.comp_isIso' (Iso.isIso_hom _)
-      (((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).mapIso
+      (((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).mapIso
         (exteriorPieceIso M A gen hA (m : ℤ))).isIso_hom)
 
 include hA in
@@ -297,11 +299,11 @@ theorem isExteriorAlgebra_pushforward :
       (pushforwardGen.{w} Js Φ M A gen) := by
   set e := sheafifySectionsIso (J := Js)
     (Osharp := _root_.Stacks.SheafOfModules.pushforwardCommRingSheaf Js Φ (Osharp := Osharp))
-    ((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M)
+    ((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M)
   have huniv := GradedAlgebra.IsExteriorAlgebra.of_desc_isIso
     (isExteriorAlgebra_sectionwiseExteriorAlgebra Js
       (𝟙 (_root_.Stacks.SheafOfModules.pushforwardCommRingSheaf Js Φ (Osharp := Osharp)).obj)
-      ((sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M).val)
+      ((sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M).val)
     (e.hom ≫ pushforwardGen.{w} Js Φ M A gen)
     (GradedAlgebra.squareZero_comp _ (squareZero_pushforwardGen.{w} Js Φ M A gen hA.1))
     (fun n => isIso_exteriorDescSq_pushforward_app.{w} Js Φ M A gen hA n)
@@ -309,9 +311,9 @@ theorem isExteriorAlgebra_pushforward :
   rwa [show e.inv ≫ e.hom ≫ pushforwardGen.{w} Js Φ M A gen = _ from
     Iso.inv_hom_id_assoc _ _] at h2
 
-variable (B : GradedAlgebra.{w, w} (toRingCat Js
+variable (B : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Js
     (_root_.Stacks.SheafOfModules.pushforwardCommRingSheaf Js Φ (Osharp := Osharp))))
-  (gen' : (sheafPushforwardFunctor.{w} Js Φ (toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
+  (gen' : (sheafPushforwardFunctor.{w} Js Φ (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
   (hB : GradedAlgebra.IsExteriorAlgebra B gen')
 
 /-- The degree-`n` isomorphism between the pushforward of an exterior algebra `A` of `M` and an
@@ -351,3 +353,4 @@ end PushforwardUniversal
 end SheafOfModules.ContinuousPushforward
 
 end
+end Stacks

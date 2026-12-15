@@ -55,13 +55,15 @@ unique isomorphism, while `adicQuotientSystemOfSize` exhibits one.
 * [Stacks Project, Tag 099Q](https://stacks.math.columbia.edu/tag/099Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of a sheaf of ideals over an object of the site, read as an ideal of the ring
 of sections there.
@@ -204,3 +206,4 @@ def adicQuotientSystemOfSize
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

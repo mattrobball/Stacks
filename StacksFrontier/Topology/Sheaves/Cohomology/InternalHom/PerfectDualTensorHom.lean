@@ -153,7 +153,7 @@ theorem isIso_derivedTensorDualToSheafHom_of_isPerfect
     (K M : DerivedCategory (StructureSheafModules Rc))
     (hK : (ringedSite Rc).IsPerfect K) :
     IsIso (derivedTensorDualToSheafHom Rc K M) :=
-  RingedSite.isIso_derivedTensorDualToSheafHom_of_isPerfect (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.isIso_derivedTensorDualToSheafHom_of_isPerfect (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) K M hK
 
 end Stacks.SheafOfModules

@@ -41,6 +41,7 @@ squares of rings, between which
 * [Stacks Project, Tag 0GAY](https://stacks.math.columbia.edu/tag/0GAY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -174,3 +175,4 @@ theorem isRigEtaleOver_of_isRigEtale_adicCompletion {R : Type v} [CommRing R]
 end Rig
 
 end
+end Stacks

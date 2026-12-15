@@ -100,22 +100,24 @@ in preference to the locally small one.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.TorFormula
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Quasi-coherence of the cohomology of a total tensor complex -/
 
 /-- The cohomology of a complex is quasi-coherent iff that of its class in `D(𝒪_X)` is. -/
-private theorem isQuasicoherent_homology_Q_obj_iff.{w} (X : Scheme.{u})
+private theorem isQuasicoherent_homology_Q_obj_iff.{w} (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{w} X.Modules]
     (A : Stacks.Duality.TensorComplex X) (j : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules j).obj (DerivedCategory.Q.obj A)).IsQuasicoherent ↔
@@ -127,7 +129,7 @@ private theorem isQuasicoherent_homology_Q_obj_iff.{w} (X : Scheme.{u})
 quasi-coherent cohomology are quasi-coherent.** This is [Stacks, Tag 08DX] part (1) read at the
 level of complexes: `Tot(P ⊗_{𝒪_X} Q)` represents the derived tensor product of the classes of
 `P` and of `Q`, and the cohomology of the class of a complex is the cohomology of the complex. -/
-theorem isQuasicoherent_homology_totalTensorComplex (X : Scheme.{u})
+theorem isQuasicoherent_homology_totalTensorComplex (X : AlgebraicGeometry.Scheme.{u})
     (P Q : Stacks.Duality.TensorComplex X)
     (hP : Stacks.SheafOfModules.KFlat.{u, u, u} X.sheaf P)
     (hQ : Stacks.SheafOfModules.KFlat.{u, u, u} X.sheaf Q)
@@ -157,13 +159,13 @@ attribute [local instance 100000] HasDerivedCategory.standard
 /-- **`⊗ᴸ_{𝒪_X}`, the derived tensor product on `D(𝒪_X)` for a scheme `X`.** A scheme is a ringed
 space and a ringed space is the ringed site of its opens, so this is the derived tensor product
 of [Stacks, Tag 06YH]. -/
-abbrev derivedTensor (X : Scheme.{u}) :
+abbrev derivedTensor (X : AlgebraicGeometry.Scheme.{u}) :
     DerivedCategory X.Modules ⥤ DerivedCategory X.Modules ⥤ DerivedCategory X.Modules :=
   (Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace).tensor
 
 /-- **The Tor sheaf `Tor_p^{𝒪_X}(ℱ, 𝒢)`**: the `(-p)`-th cohomology sheaf of the derived tensor
 product of `ℱ` and `𝒢`, each placed in degree `0`. -/
-def torSheaf (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) : X.Modules :=
+def torSheaf (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (p : ℕ) : X.Modules :=
   (DerivedCategory.homologyFunctor X.Modules (-(p : ℤ))).obj
     (((derivedTensor X).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F)).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj G))
@@ -173,7 +175,7 @@ def torSheaf (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) : X.Modules :=
 /-- **Every object of `D(𝒪_X)` is the class of a K-flat complex**, by the existence of K-flat
 resolutions ([Stacks, Tag 06YS]) and the invertibility of a quasi-isomorphism in the derived
 category. -/
-theorem exists_kFlatComplex_iso (X : Scheme.{u}) (E : DerivedCategory X.Modules) :
+theorem exists_kFlatComplex_iso (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory X.Modules) :
     ∃ P : Stacks.Duality.TensorComplex X, Stacks.SheafOfModules.KFlat.{u, u, u} X.sheaf P ∧
       Nonempty ((DerivedCategory.Q.obj P : DerivedCategory X.Modules) ≅ E) := by
   obtain ⟨P, p, hP, hp⟩ := Stacks.DerivedTensor.RingedSite.exists_kFlat_quasiIso X.sheaf
@@ -186,7 +188,7 @@ theorem exists_kFlatComplex_iso (X : Scheme.{u}) (E : DerivedCategory X.Modules)
 /-- **[Stacks, Tag 08DX] part (1): the cohomology sheaves of `K ⊗ᴸ_{𝒪_X} L` are quasi-coherent
 as soon as those of `K` and of `L` are.** Each factor is replaced by a K-flat representative, on
 which the derived tensor product is the total tensor complex. -/
-theorem isQuasicoherent_homology_derivedTensor (X : Scheme.{u})
+theorem isQuasicoherent_homology_derivedTensor (X : AlgebraicGeometry.Scheme.{u})
     (K L : DerivedCategory X.Modules)
     (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent)
     (hL : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj L).IsQuasicoherent)
@@ -218,10 +220,10 @@ theorem isQuasicoherent_homology_derivedTensor (X : Scheme.{u})
 [Stacks, Tag 08E8] at a locally Noetherian scheme: a coherent module placed in a single degree
 is pseudo-coherent in every degree, and an object bounded above whose cohomology sheaves are
 pseudo-coherent in the shifted degrees is pseudo-coherent. -/
-theorem isPseudoCoherent_of_isBoundedAbove_of_isCoherent_homology (X : Scheme.{u})
-    [IsLocallyNoetherian X] (E : DerivedCategory X.Modules)
+theorem isPseudoCoherent_of_isBoundedAbove_of_isCoherent_homology (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (E : DerivedCategory X.Modules)
     (hb : DerivedCategoryB.IsBoundedAbove E)
-    (hc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent) :
+    (hc : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E))) :
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E := by
   obtain ⟨b, hbz⟩ := hb
   have hfrom : ∀ m : ℤ, RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m := fun m =>
@@ -243,18 +245,18 @@ derived tensor product to be quasi-coherent, which is [Stacks, Tag 08DX]; the bo
 `a + b` for bounds `a` and `b` of the two factors. -/
 @[stacks 0AZS "part (2): D⁻_Coh is closed under the derived tensor product",
   sga "6 I 2.16.1" "b), special case"]
-theorem derivedCategoryBMinus_derivedTensor (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem derivedCategoryBMinus_derivedTensor (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (K L : DerivedCategory X.Modules)
-    (hK : DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => F.IsCoherent) K)
-    (hL : DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => F.IsCoherent) L) :
-    DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => F.IsCoherent)
+    (hK : DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) K)
+    (hL : DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) L) :
+    DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F))
       (((derivedTensor X).obj K).obj L) := by
   obtain ⟨hKb, hKc⟩ := hK
   obtain ⟨hLb, hLc⟩ := hL
   have hKq : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent :=
-    fun j => have := hKc j; _root_.isQuasicoherent_of_isCoherent _
+    fun j => have := hKc j; isQuasicoherent_of_isCoherent _
   have hLq : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj L).IsQuasicoherent :=
-    fun j => have := hLc j; _root_.isQuasicoherent_of_isCoherent _
+    fun j => have := hLc j; isQuasicoherent_of_isCoherent _
   have hpc := RingedSpace.isPseudoCoherent_derivedTensorProduct X.toRingedSpace
     (Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace) K L
     (isPseudoCoherent_of_isBoundedAbove_of_isCoherent_homology X K hKb hKc)
@@ -274,12 +276,12 @@ theorem derivedCategoryBMinus_derivedTensor (X : Scheme.{u}) [IsLocallyNoetheria
 /-! ### Coherence of the Tor sheaves -/
 
 /-- **A module placed in degree `0` is bounded above**, with bound `0`. -/
-theorem isBoundedAbove_singleFunctor_obj (X : Scheme.{u}) (F : X.Modules) :
+theorem isBoundedAbove_singleFunctor_obj (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
     DerivedCategoryB.IsBoundedAbove ((DerivedCategory.singleFunctor X.Modules 0).obj F) :=
   ⟨0, fun n hn => DerivedCategory.isZero_of_isLE _ 0 n hn⟩
 
 /-- The cohomology sheaves of a module placed in degree `0` vanish away from degree `0`. -/
-private theorem isZero_homology_singleFunctor_obj (X : Scheme.{u}) (F : X.Modules) {i : ℤ}
+private theorem isZero_homology_singleFunctor_obj (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) {i : ℤ}
     (hi : i ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj F)) := by
@@ -288,10 +290,10 @@ private theorem isZero_homology_singleFunctor_obj (X : Scheme.{u}) (F : X.Module
 
 /-- **The cohomology sheaves of a coherent module placed in degree `0` are coherent**: the one in
 degree `0` is the module itself, and the others vanish. -/
-theorem isCoherent_homology_singleFunctor_obj (X : Scheme.{u}) (F : X.Modules)
-    (hF : F.IsCoherent) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj
-      ((DerivedCategory.singleFunctor X.Modules 0).obj F)).IsCoherent := by
+theorem isCoherent_homology_singleFunctor_obj (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
+    (hF : (Root.SheafOfModules.IsCoherent F)) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj
+      ((DerivedCategory.singleFunctor X.Modules 0).obj F))) := by
   by_cases hi : i = 0
   · subst hi
     exact (Stacks.AlgebraicGeometry.PerfectCohomology.isCoherentStacks_of_iso
@@ -306,8 +308,8 @@ coherent `𝒪_X`-modules then so is `Tor_p^{𝒪_X}(ℱ, 𝒢)` for every `p`.
 A coherent module placed in degree `0` lies in `D⁻_Coh(𝒪_X)`, so part (2) applies to the two
 factors and every cohomology sheaf of their derived tensor product is coherent. -/
 @[stacks 0AZS "part (1): the Tor sheaves of two coherent modules are coherent"]
-theorem isCoherent_torSheaf (X : Scheme.{u}) [IsLocallyNoetherian X] (F G : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (p : ℕ) : (torSheaf X F G p).IsCoherent :=
+theorem isCoherent_torSheaf (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    (hF : (Root.SheafOfModules.IsCoherent F)) (hG : (Root.SheafOfModules.IsCoherent G)) (p : ℕ) : (Root.SheafOfModules.IsCoherent (torSheaf X F G p)) :=
   (derivedCategoryBMinus_derivedTensor X _ _
     ⟨isBoundedAbove_singleFunctor_obj X F, isCoherent_homology_singleFunctor_obj X F hF⟩
     ⟨isBoundedAbove_singleFunctor_obj X G,
@@ -319,7 +321,7 @@ theorem isCoherent_torSheaf (X : Scheme.{u}) [IsLocallyNoetherian X] (F G : X.Mo
 K-flat complexes whose classes in `D(𝒪_X)` are `ℱ` and `𝒢` placed in degree `0`, then the stalk
 at `x` of `Tor_p^{𝒪_X}(ℱ, 𝒢)` is the `(-p)`-th cohomology module of the complex of stalks of
 `Tot(P ⊗_{𝒪_X} Q)`. -/
-def stalkTorSheafIso (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) (x : X)
+def stalkTorSheafIso (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (p : ℕ) (x : X)
     (P Q : Stacks.Duality.TensorComplex X)
     (hP : Stacks.SheafOfModules.KFlat.{u, u, u} X.sheaf P)
     (hQ : Stacks.SheafOfModules.KFlat.{u, u, u} X.sheaf Q)
@@ -352,7 +354,7 @@ def stalkTorSheafIso (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) (x : X)
 stalks at `x`.** The cohomology of the complex of stalks is the stalk of the cohomology, and the
 cohomology sheaves of a module placed in degree `0` are that module in degree `0` and zero
 elsewhere. -/
-theorem acyclic_stalkComplex_of_isZero_stalk (X : Scheme.{u}) (F : X.Modules) (x : X)
+theorem acyclic_stalkComplex_of_isZero_stalk (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) (x : X)
     (P : Stacks.Duality.TensorComplex X)
     (eP : (DerivedCategory.Q.obj P : DerivedCategory X.Modules) ≅
       (DerivedCategory.singleFunctor X.Modules 0).obj F)
@@ -383,7 +385,7 @@ theorem acyclic_stalkComplex_of_isZero_stalk (X : Scheme.{u}) (F : X.Modules) (x
 
 /-- A Tor sheaf has vanishing stalk at `x` as soon as `Tot(P_x ⊗ Q_x)` is acyclic for all
 K-flat representatives `P` and `Q`. -/
-private theorem isZero_stalk_torSheaf_of_acyclic (X : Scheme.{u}) (F G : X.Modules) (p : ℕ)
+private theorem isZero_stalk_torSheaf_of_acyclic (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (p : ℕ)
     (x : X)
     (h : ∀ P Q : Stacks.Duality.TensorComplex X,
       Stacks.SheafOfModules.KFlat.{u, u, u} X.sheaf P →
@@ -405,7 +407,7 @@ private theorem isZero_stalk_torSheaf_of_acyclic (X : Scheme.{u}) (F G : X.Modul
 /-- **A Tor sheaf has vanishing stalk wherever the first factor does.** A K-flat representative
 of `ℱ` has acyclic complex of stalks at such a point, and the total tensor complex of an acyclic
 complex with a K-flat one is acyclic. -/
-theorem isZero_stalk_torSheaf_of_isZero_stalk_left (X : Scheme.{u}) (F G : X.Modules) (p : ℕ)
+theorem isZero_stalk_torSheaf_of_isZero_stalk_left (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (p : ℕ)
     (x : X) (hF : IsZero ((Scheme.Modules.stalkFunctor X x).obj F)) :
     IsZero ((Scheme.Modules.stalkFunctor X x).obj (torSheaf X F G p)) := by
   refine isZero_stalk_torSheaf_of_acyclic X F G p x fun P Q hP hQ eP _ => ?_
@@ -418,7 +420,7 @@ theorem isZero_stalk_torSheaf_of_isZero_stalk_left (X : Scheme.{u}) (F G : X.Mod
 /-- **A Tor sheaf has vanishing stalk wherever the second factor does.** The companion of
 `isZero_stalk_torSheaf_of_isZero_stalk_left`, using that over a commutative ring a K-flat
 complex is K-flat in the left variable of the tensor product as well. -/
-theorem isZero_stalk_torSheaf_of_isZero_stalk_right (X : Scheme.{u}) (F G : X.Modules) (p : ℕ)
+theorem isZero_stalk_torSheaf_of_isZero_stalk_right (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (p : ℕ)
     (x : X) (hG : IsZero ((Scheme.Modules.stalkFunctor X x).obj G)) :
     IsZero ((Scheme.Modules.stalkFunctor X x).obj (torSheaf X F G p)) := by
   refine isZero_stalk_torSheaf_of_acyclic X F G p x fun P Q hP _ _ eQ => ?_
@@ -439,7 +441,7 @@ No hypothesis on `X` or on the two modules is needed: the argument is the stalkw
 of the derived tensor product on K-flat representatives. -/
 @[stacks 0AZT "the Tor sheaves are supported on the intersection of the supports of the two \
 modules"]
-theorem supp_torSheaf_subset_inter (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) :
+theorem supp_torSheaf_subset_inter (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (p : ℕ) :
     SheafOfModules.supp (torSheaf X F G p) ⊆
       SheafOfModules.supp F ∩ SheafOfModules.supp G := by
   intro x hx
@@ -458,10 +460,10 @@ coherent.** A regular — that is, nonsingular — scheme is locally Noetherian,
 characterization of regularity as local Noetherianity together with regularity of all the local
 rings, so [Stacks, Tag 0AZS] part (1) applies. -/
 @[stacks 0AZT "the Tor sheaves of two coherent modules on a regular scheme are coherent"]
-theorem isCoherent_torSheaf_of_isRegular (X : Scheme.{u}) (hX : IsRegular X)
-    (F G : X.Modules) (hF : F.IsCoherent) (hG : G.IsCoherent) (p : ℕ) :
-    (torSheaf X F G p).IsCoherent :=
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+theorem isCoherent_torSheaf_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRegular X)
+    (F G : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (hG : (Root.SheafOfModules.IsCoherent G)) (p : ℕ) :
+    (Root.SheafOfModules.IsCoherent (torSheaf X F G p)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
   isCoherent_torSheaf X F G hF hG p
 
 end
@@ -469,3 +471,4 @@ end
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

@@ -35,15 +35,17 @@ of `X' ⟶ Y'` is that of `X ⟶ Y`; this is
 * [Stacks Project, Tag 08LP](https://stacks.math.columbia.edu/tag/08LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space.SchemesOver
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y)
 
 /-- Reading a test scheme over `Y'` as one over `Y` does not change its scheme. -/
@@ -111,12 +113,13 @@ end AlgebraicGeometry.Space.SchemesOver
 /-! ### The Picard functor of a base change -/
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 open SchemesOver
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS) {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ D.Y)
 
 /-- **The presheaf `T ↦ Pic(X'_T)` of the base change is the presheaf `T ↦ Pic(X_T)` read on the
@@ -165,3 +168,4 @@ def picardFunctorBaseChangeIso :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

@@ -66,7 +66,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable (Λ : Type r) [Ring Λ] {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X}
-  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **Extension by zero commutes with inverse image across the base change of a compactification,
 on unbounded derived categories** ([Stacks, Tag 03S6]): `(g')⁻¹ ⋙ Rj'_! ≅ Rj_! ⋙ (ḡ')⁻¹` on
@@ -78,21 +78,21 @@ derived categories. -/
 def etaleModuleDerivedExtensionByZeroUnboundedBaseChangeIso :
     (etaleModuleInverseImage.{u, r} Λ g').mapDerivedCategory ⋙
         etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ
-          (CompactificationOf.baseChangeImmersion sq j) ≅
+          (AlgebraicGeometry.CompactificationOf.baseChangeImmersion sq j) ≅
       etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j.immersion ⋙
         (etaleModuleInverseImage.{u, r} Λ (pullback.fst j.toBase g)).mapDerivedCategory :=
   Functor.isoWhiskerLeft _ (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ _) ≪≫
     (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _).symm ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
       (etaleModuleInverseImageExtensionByZeroIso.{u, r} Λ
-        (CompactificationOf.isPullback_baseChangeImmersion sq j)) ≪≫
+        (AlgebraicGeometry.CompactificationOf.isPullback_baseChangeImmersion sq j)) ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _ ≪≫
     Functor.isoWhiskerRight (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ _).symm _
 
 section Map
 
 variable (Λ : Type r) [CommRing Λ] {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y}
-  {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The base change map for `Rf_!` on unbounded derived categories** ([Stacks, Tag 0F7L]): for
 a cartesian square `f' ≫ g = g' ≫ f` and a compactification `j` of `X` over `Y`, the map
@@ -130,7 +130,7 @@ section Iso
 
 variable (Λ : Type) [CommRing Λ] (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y X' Y' : Scheme.{u}}
   {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 include hΛ in
 /-- **The base change map for `Rf_!` is invertible on `D(X_étale, Λ)` for a torsion ring `Λ`**

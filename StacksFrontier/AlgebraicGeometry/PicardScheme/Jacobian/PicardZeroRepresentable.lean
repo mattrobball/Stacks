@@ -40,7 +40,7 @@ No Stacks attribute is attached.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -58,7 +58,7 @@ theorem exists_grp_iso_functorZero
     (hOiso : ∀ U : Over (Spec (.of k)), IsIso (bcProj f U).toLRSHom.toHom.c)
     (h0B91 : PerfectDerivedPushforward.{u}) (hbc : BaseChangeDerivedPushforward.{u})
     (θ : Stacks.Picard.ofScheme X) {g : ℕ}
-    (hθ : ∀ s, relativeInvertibleDegreeHomAt f hdim s θ = g) {H : Over (Spec (.of k))}
+    (hθ : ∀ s, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = g) {H : Over (Spec (.of k))}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H g)
     (hexists : ∀ (T : Over (Spec (.of k))) (c : Stacks.Picard.ofScheme (bc f T)),
       HasInvertibleDirectImage f T c →
@@ -70,20 +70,20 @@ theorem exists_grp_iso_functorZero
           abelClass f Z' = abelClass f Z + Stacks.Picard.schemePullbackClass (bcProj f T) n) →
           Z = Z')
     (hfield : ∀ (K : Type u) [Field K] [Algebra k K]
-      (c : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op (fieldExtensionPoint k K))),
+      (c : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op (AlgebraicGeometry.fieldExtensionPoint k K))),
       ∃ r : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op (Over.mk (𝟙 (Spec (.of k))))),
-        (functorZero f hdim σ hσ).map (Over.homMk (fieldExtensionPoint k K).hom).op r * c ∈
-          (cohomologySubfunctorZero f hdim σ hσ h0B91 hbc θ).obj (op (fieldExtensionPoint k K))) :
+        (functorZero f hdim σ hσ).map (Over.homMk (AlgebraicGeometry.fieldExtensionPoint k K).hom).op r * c ∈
+          (cohomologySubfunctorZero f hdim σ hσ h0B91 hbc θ).obj (op (AlgebraicGeometry.fieldExtensionPoint k K))) :
     ∃ A : Grp (Over (Spec (.of k))), Nonempty (yonedaGrp.obj A ≅ functorZero f hdim σ hσ) ∧
       ∀ (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P], P H.hom → P A.X.hom := by
   obtain ⟨W, ⟨R⟩⟩ := exists_representableBy_cohomologySubfunctorZero f hdim σ hσ h0B91 hbc θ hH
     hθ hexists huniq
   have hopen := isOpenImmersion_presheaf_cohomologySubfunctorZero f hdim σ hσ h0B91 hbc θ
-  obtain ⟨A, ⟨e⟩⟩ := exists_grp_iso_of_representable_openSubfunctor k (functorZero f hdim σ hσ)
+  obtain ⟨A, ⟨e⟩⟩ := AlgebraicGeometry.exists_grp_iso_of_representable_openSubfunctor k (functorZero f hdim σ hσ)
     (isSheaf_functorZero f hdim σ hσ hOiso) _ ⟨_, ⟨R⟩⟩ hopen hfield
   refine ⟨A, ⟨e⟩, fun P _ hPH => ?_⟩
   have hPW : P (Over.mk (W.ι ≫ H.hom)).hom := IsZariskiLocalAtSource.comp hPH W.ι
-  exact of_chart_of_isZariskiLocalAtSource A e P _ _ (Functor.representableByEquiv R) hopen
+  exact AlgebraicGeometry.of_chart_of_isZariskiLocalAtSource A e P _ _ (Functor.representableByEquiv R) hopen
     hfield hPW
 
 end Stacks.RigidifiedPicard

@@ -101,12 +101,12 @@ a tower `B → C` of `A`-algebras: zero in degree zero, and the restriction of f
 def deRhamShiftTowerF : (p : ℕ) → ((LaurentDeRham.deRhamComplexShift A B).X p ⟶
       (LaurentDeRham.deRhamComplexShift A C).X p)
   | 0 => 0
-  | p + 1 => ModuleCat.ofHom ((mapExteriorPower A B C p).restrictScalars A)
+  | p + 1 => ModuleCat.ofHom ((KaehlerDifferential.mapExteriorPower A B C p).restrictScalars A)
 
 /-- In degree `p + 1`, `deRhamShiftTowerF` is the map of exterior powers `mapExteriorPower`. -/
 @[simp]
 theorem deRhamShiftTowerF_succ_apply (p : ℕ) (ω : ↥(⋀[B]^p (Ω[B⁄A]))) :
-    (deRhamShiftTowerF A B C (p + 1)).hom ω = mapExteriorPower A B C p ω := rfl
+    (deRhamShiftTowerF A B C (p + 1)).hom ω = KaehlerDifferential.mapExteriorPower A B C p ω := rfl
 
 /-- **The shifted de Rham complex is functorial in the algebra variable**: a tower `B → C` of
 `A`-algebras induces `Ω^•_{B/A}[-1] ⟶ Ω^•_{C/A}[-1]`. The differential of the shift is `-d`, and
@@ -128,9 +128,9 @@ def deRhamShiftTowerMap :
           ((LaurentDeRham.deRhamComplexShift A C).d (q + 1) (q + 1 + 1)).hom
             ((deRhamShiftTowerF A B C (q + 1)).hom ω)
         rw [LaurentDeRham.deRhamComplexShift_d_succ, LaurentDeRham.deRhamComplexShift_d_succ]
-        change mapExteriorPower A B C (q + 1) (-deRhamDifferential (A := A) (B := B) q ω) =
-          -deRhamDifferential (A := A) (B := C) q (mapExteriorPower A B C q ω)
-        rw [map_neg, mapExteriorPower_deRhamDifferential]
+        change KaehlerDifferential.mapExteriorPower A B C (q + 1) (-KaehlerDifferential.deRhamDifferential (A := A) (B := B) q ω) =
+          -KaehlerDifferential.deRhamDifferential (A := A) (B := C) q (KaehlerDifferential.mapExteriorPower A B C q ω)
+        rw [map_neg, KaehlerDifferential.mapExteriorPower_deRhamDifferential]
 
 /-- The degree-`p` component of `deRhamShiftTowerMap` is `deRhamShiftTowerF`. -/
 @[simp]
@@ -158,7 +158,7 @@ theorem deRhamShiftTowerMap_comp :
       obtain ⟨ω, rfl⟩ : ∃ y : ⋀[B]^q (Ω[B⁄A]), y = ω := ⟨ω, rfl⟩
       change (deRhamShiftTowerF A C D (q + 1)).hom ((deRhamShiftTowerF A B C (q + 1)).hom ω) =
         (deRhamShiftTowerF A B D (q + 1)).hom ω
-      exact mapExteriorPower_mapExteriorPower A B C D q ω
+      exact KaehlerDifferential.mapExteriorPower_mapExteriorPower A B C D q ω
 
 end ShiftComp
 
@@ -231,10 +231,10 @@ variable {A R R' : Type u} [CommRing A] [CommRing R] [CommRing R']
 `Y` and then along `Y' → Y` is restricting to `X'` and then to `Y'`. Both are the restriction
 along `R → R' ⧸ (s)`. This is the whole content of the residue square. -/
 theorem mapExteriorPower_quotient_comm (p : ℕ) (ω : ↥(⋀[R]^p (Ω[R⁄A]))) :
-    mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p
-        (mapExteriorPower A R (R ⧸ Ideal.span {t}) p ω) =
-      mapExteriorPower A R' (R' ⧸ Ideal.span {s}) p (mapExteriorPower A R R' p ω) := by
-  rw [mapExteriorPower_mapExteriorPower, mapExteriorPower_mapExteriorPower]
+    KaehlerDifferential.mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p
+        (KaehlerDifferential.mapExteriorPower A R (R ⧸ Ideal.span {t}) p ω) =
+      KaehlerDifferential.mapExteriorPower A R' (R' ⧸ Ideal.span {s}) p (KaehlerDifferential.mapExteriorPower A R R' p ω) := by
+  rw [KaehlerDifferential.mapExteriorPower_mapExteriorPower, KaehlerDifferential.mapExteriorPower_mapExteriorPower]
 
 /-- **The residue square commutes.** Taking a form with a logarithmic pole along `Y` to `X'` and
 then taking its residue along `Y'` is taking its residue along `Y` and then restricting that form
@@ -295,7 +295,7 @@ theorem logResidue_logComplexTowerMap_apply (hs : s = algebraMap R R' t)
     ((logResidue hs' hsplit').f (p + 1)).hom
         (((logComplexTowerMap hs ht hs').f (p + 1)).hom
           (Submodule.Quotient.mk (p := Submodule.restrictScalars A (logRel A t p)) x)) =
-      mapExteriorPower A R' (R' ⧸ Ideal.span {s}) p (mapExteriorPower A R R' p x.2) := rfl
+      KaehlerDifferential.mapExteriorPower A R' (R' ⧸ Ideal.span {s}) p (KaehlerDifferential.mapExteriorPower A R R' p x.2) := rfl
 
 end Value
 
@@ -315,14 +315,14 @@ theorem surjective_logResidue_comp_deRhamShiftTowerMap_f_succ
     (hsplit : ∃ r : Ω[R⁄A] →ₗ[R] R,
       r ∘ₗ LinearMap.toSpanSingleton R Ω[R⁄A] (KaehlerDifferential.D A R t) = LinearMap.id)
     (hsurj : ∀ p : ℕ, Function.Surjective
-      (mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p)) (p : ℕ) :
+      (KaehlerDifferential.mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p)) (p : ℕ) :
     Function.Surjective
       (((logResidue ht hsplit ≫
         deRhamShiftTowerMap A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s})).f (p + 1)).hom) := by
   intro ζ
   obtain ⟨η, rfl⟩ := hsurj p ζ
   obtain ⟨y, hy⟩ := surjective_logResidue_f_succ ht hsplit p η
-  exact ⟨y, congrArg (mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p) hy⟩
+  exact ⟨y, congrArg (KaehlerDifferential.mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p) hy⟩
 
 end NonVacuity
 
@@ -352,7 +352,7 @@ theorem surjective_logResidue_comp_logComplexTowerMap_f_succ (hs : s = algebraMa
       r ∘ₗ LinearMap.toSpanSingleton R' Ω[R'⁄A] (KaehlerDifferential.D A R' s) =
         LinearMap.id)
     (hsurj : ∀ p : ℕ, Function.Surjective
-      (mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p)) (p : ℕ) :
+      (KaehlerDifferential.mapExteriorPower A (R ⧸ Ideal.span {t}) (R' ⧸ Ideal.span {s}) p)) (p : ℕ) :
     Function.Surjective
       (((logComplexTowerMap hs ht hs' ≫ logResidue hs' hsplit').f (p + 1)).hom) := by
   rw [logComplexTowerMap_comp_logResidue hs ht hs' hsplit hsplit']

@@ -65,15 +65,15 @@ first step of the computation holds by definition. The cup product is
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
-open AlgebraicGeometry.DeRhamLerayHirsch (baseMap relativeDirectImage cohomologyFunctor)
+open _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch (baseMap relativeDirectImage cohomologyFunctor)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ)
 open Stacks.Cohomology.RealizationShift (shiftHomologyIsoU)
 open Stacks.Cohomology.LerayCupPairing (lerayCohomologyIso lerayCohomologyIso_naturality_apply
@@ -92,38 +92,38 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 /-- The Hodge complex `ℋ_{X/S} = ⨁_p Ω^p_{X/S}[-p]` as an object of `D(X, p⁻¹𝒪_S)`. -/
 abbrev hodgeObject (p : X ⟶ S) :
     DerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing (inverseImageBase p))) :=
-  DerivedCategory.Q.obj (hodgeDGA (Scheme.Hom.deRhamAlgebras p)).complex
+  DerivedCategory.Q.obj (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)).complex
 
 /-- **The canonical map `ℋ_{Y/S} ⟶ Rf_*ℋ_{X/S}`** in `D(Y, g⁻¹𝒪_S)`: the canonical map of Hodge
 complexes `ℋ_{Y/S} ⟶ f_*ℋ_{X/S}` followed by the comparison `f_* ⟶ Rf_*`. -/
 def hodgeDirectImageMap :
     hodgeObject g ⟶ (relativeDirectImage f g).obj (hodgeObject (f ≫ g)) :=
   DerivedCategory.Q.map (hodgeDgaPushforward f (f ≫ g) g (𝟙 S) (Category.comp_id _).symm) ≫
-    pushforwardComparisonQ (baseMap f g) (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))).complex
+    pushforwardComparisonQ (baseMap f g) (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))).complex
 
 /-- **The pullback `f^* : H^m(Y, ℋ_{Y/S}) ⟶ H^m(X, ℋ_{X/S})`** of Hodge cohomology, the pullback
 along the canonical map of Hodge complexes of the square `(f, 𝟙 S)`. -/
-abbrev hodgeDgaPullback (m : ℤ) (a : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) m) :
-    dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) m :=
+abbrev hodgeDgaPullback (m : ℤ) (a : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) :
+    AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m :=
   (cohomologyPullback (baseMap f g)
     (hodgeDgaPushforward f (f ≫ g) g (𝟙 S) (Category.comp_id _).symm) m).hom a
 
 /-- The morphism `ξ' : ℋ_{X/S} ⟶ ℋ_{X/S}[n]` of Section 0FU3 attached to `ξ ∈ H^n(X, ℋ_{X/S})`. -/
 abbrev hodgeClassMorphism (p : X ⟶ S) (n : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras p)) n) :
+    (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n) :
     hodgeObject p ⟶ (hodgeObject p)⟦n⟧ :=
-  dgaClassMorphism (hodgeDGA (Scheme.Hom.deRhamAlgebras p)) n ξ
+  AlgebraicGeometry.SheafOfModules.dgaClassMorphism (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n ξ
 
 /-- `ξ̃ : ℋ_{Y/S} ⟶ Rf_*ℋ_{X/S}[n]`, the canonical map followed by `Rf_*ξ'`. -/
 def hodgeClassDirectImageMorphism (n : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) n) :
+    (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) n) :
     hodgeObject g ⟶ ((relativeDirectImage f g).obj (hodgeObject (f ≫ g)))⟦n⟧ :=
   hodgeDirectImageMap f g ≫ (relativeDirectImage f g).map (hodgeClassMorphism (f ≫ g) n ξ) ≫
     ((relativeDirectImage f g).commShiftIso n).hom.app _
 
 /-- `ξ̃[-n] : ℋ_{Y/S}[-n] ⟶ Rf_*ℋ_{X/S}`. -/
 def hodgeClassDirectImageSummand (n : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) n) :
+    (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) n) :
     (hodgeObject g)⟦-n⟧ ⟶ (relativeDirectImage f g).obj (hodgeObject (f ≫ g)) :=
   (hodgeClassDirectImageMorphism f g n ξ)⟦-n⟧' ≫
     (shiftFunctorCompIsoId _ n (-n) (add_neg_cancel n)).hom.app _
@@ -131,7 +131,7 @@ def hodgeClassDirectImageSummand (n : ℤ)
 /-- **The morphism `ξ̃ = ⨁ ξ̃_i[-n_i] : ⨁ ℋ_{Y/S}[-n_i] ⟶ Rf_*ℋ_{X/S}`** of Proposition 0FMR, for
 Hodge cohomology. -/
 def hodgeLerayHirschMorphism {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) :
+    (ξ : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) :
     (⨁ fun i => (hodgeObject g)⟦-(n i : ℤ)⟧) ⟶
       (relativeDirectImage f g).obj (hodgeObject (f ≫ g)) :=
   biproduct.desc fun i => hodgeClassDirectImageSummand f g (n i) (ξ i)
@@ -142,7 +142,7 @@ def hodgeLerayHirschMorphism {N : ℕ} (n : Fin N → ℕ)
 `H^m(Y, -)`, followed by the Leray identification `H^m(Y, Rf_*ℋ_{X/S}) = H^m(X, ℋ_{X/S})`, it is
 `f^* : H^m(Y, ℋ_{Y/S}) ⟶ H^m(X, ℋ_{X/S})`. -/
 theorem lerayCohomologyIso_hodgeDirectImageMap (m : ℤ)
-    (a : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) m) :
+    (a : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) :
     (lerayCohomologyIso (baseMap f g) (hodgeObject (f ≫ g)) m).hom
         (((DerivedCategory.homologyFunctor _ m).map
           ((baseSections (inverseImageBase g)).map (hodgeDirectImageMap f g))).hom a) =
@@ -152,13 +152,13 @@ theorem lerayCohomologyIso_hodgeDirectImageMap (m : ℤ)
 /-- **`ξ'` on cohomology is the cup product with `ξ`** (Remark 0FU7, property (3)), read in
 degree `k = n + m`. -/
 theorem shiftHomologyIsoU_hodgeClassMorphism (p : X ⟶ S) (n m k : ℤ) (h : n + m = k)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras p)) n)
-    (η : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras p)) m) :
+    (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n)
+    (η : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) m) :
     (shiftHomologyIsoU (baseSections (inverseImageBase p)) (hodgeObject p) n m k h).hom
         (((DerivedCategory.homologyFunctor _ m).map
           ((baseSections (inverseImageBase p)).map (hodgeClassMorphism p n ξ))).hom η) =
-      (eqToHom (congrArg (dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras p))) h)).hom
-        (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras p)) n m ξ η) := by
+      (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))) h)).hom
+        (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n m ξ η) := by
   subst h
   rw [← hodgeDgaCup, hodgeDgaCup_eq_dgaClassMorphism, eqToHom_refl]
   rfl
@@ -169,15 +169,15 @@ Proposition 0FMR, for Hodge cohomology): the map
 `H^k(Y, ℋ_{Y/S}[-n]) = H^m(Y, ℋ_{Y/S})` and the Leray identification
 `H^k(Y, Rf_*ℋ_{X/S}) = H^k(X, ℋ_{X/S})`, sends `a` to `ξ ∪ f^*a`, for `n + m = k`. -/
 theorem lerayCohomologyIso_hodgeClassDirectImageSummand (n k m : ℤ) (h₁ : -n + k = m)
-    (h₂ : n + m = k) (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) n)
-    (a : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) m) :
+    (h₂ : n + m = k) (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) n)
+    (a : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) :
     (lerayCohomologyIso (baseMap f g) (hodgeObject (f ≫ g)) k).hom
         (((DerivedCategory.homologyFunctor _ k).map ((baseSections (inverseImageBase g)).map
           (hodgeClassDirectImageSummand f g n ξ))).hom
           ((shiftHomologyIsoU (baseSections (inverseImageBase g)) (hodgeObject g) (-n) k m
             h₁).inv.hom a)) =
-      (eqToHom (congrArg (dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g)))) h₂)).hom
-        (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) n m ξ
+      (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))) h₂)).hom
+        (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) n m ξ
           (hodgeDgaPullback f g m a)) := by
   have e₁ := ConcreteCategory.congr_hom
     (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU_inv_comp_map_shift
@@ -225,7 +225,7 @@ abbrev hodgeSourceSummand {N : ℕ} (n : Fin N → ℕ) (i : Fin N) :
 
 /-- The map `(a_i) ↦ (a_i)` from `∏_i H^{k-n_i}(Y, ℋ_{Y/S})` to `∏_i H^k(Y, ℋ_{Y/S}[-n_i])`. -/
 abbrev hodgeShiftProdMap (k : ℤ) {N : ℕ} (n : Fin N → ℕ)
-    (a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) (k - n i)) (i : Fin N) :
+    (a : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i)) (i : Fin N) :
     (cohomologyFunctor g k).obj (hodgeSourceSummand g n i) :=
   (hodgeShiftIso g (n i) k (k - n i) (by omega)).inv.hom (a i)
 
@@ -242,11 +242,11 @@ Proposition 0FMR, for Hodge cohomology): read through
 `H^k(Y, Rf_*ℋ_{X/S}) = H^k(X, ℋ_{X/S})`, the map induced by `ξ̃ = ⨁ ξ̃_i[-n_i]` on `H^k(Y, -)` is
 `(a_i) ↦ ∑ ξ_i ∪ f^*a_i`. -/
 theorem sum_dgaCohomologyCup_eq_lerayCohomologyIso {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ)
-    (a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) (k - n i)) :
-    ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+    (ξ : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ)
+    (a : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i)) :
+    ∑ i, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
           (add_sub_cancel (n i : ℤ) k))).hom
-        (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i) (ξ i)
+        (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i) (ξ i)
           (hodgeDgaPullback f g (k - n i) (a i))) =
       (lerayCohomologyIso (baseMap f g) (hodgeObject (f ≫ g)) k).hom.hom
         (((cohomologyFunctor g k).map (hodgeLerayHirschMorphism f g n ξ)).hom
@@ -267,13 +267,13 @@ theorem sum_dgaCohomologyCup_eq_lerayCohomologyIso {N : ℕ} (n : Fin N → ℕ)
 `k`**: the two differ by the bijections `H^k(Y, ⨁ ℋ_{Y/S}[-n_i]) = ⨁_i H^{k-n_i}(Y, ℋ_{Y/S})`
 and `H^k(Y, Rf_*ℋ_{X/S}) = H^k(X, ℋ_{X/S})`. -/
 theorem bijective_cohomologyFunctor_hodgeLerayHirschMorphism_iff {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ) :
+    (ξ : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ) :
     Function.Bijective ((cohomologyFunctor g k).map (hodgeLerayHirschMorphism f g n ξ)).hom ↔
       Function.Bijective
-        (fun a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-          ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+        (fun a : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+          ∑ i, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
               (add_sub_cancel (n i : ℤ) k))).hom
-            (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
+            (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
               (ξ i) (hodgeDgaPullback f g (k - n i) (a i)))) := by
   have hB := (CategoryTheory.Limits.bijective_sum_map_biproduct_ι (hodgeSourceSummand g n)
     (cohomologyFunctor g k)).comp (bijective_hodgeShiftProdMap g k n)
@@ -293,13 +293,13 @@ If `ξ̃ : ⨁ ℋ_{Y/S}[-n_i] ⟶ Rf_*ℋ_{X/S}` is an isomorphism in `D(Y, g�
 
 is bijective. -/
 theorem bijective_sum_dgaCohomologyCup_of_isIso {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
+    (ξ : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
     [IsIso (hodgeLerayHirschMorphism f g n ξ)] (k : ℤ) :
     Function.Bijective
-      (fun a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-        ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+      (fun a : ∀ i, AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+        ∑ i, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
             (add_sub_cancel (n i : ℤ) k))).hom
-          (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
+          (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
             (ξ i) (hodgeDgaPullback f g (k - n i) (a i)))) :=
   (bijective_cohomologyFunctor_hodgeLerayHirschMorphism_iff f g n ξ k).1
     ((ConcreteCategory.isIso_iff_bijective _).1 inferInstance)

@@ -316,7 +316,7 @@ end Stacks.EppTheorem
 
 namespace Stacks.EppTheorem
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 attribute [local instance]
   IsDiscreteValuationRing.IntegralClosureBaseChange.commRingL₁
@@ -340,20 +340,20 @@ variable {A B K L K₁ K₂ : Type*}
     [Field K] [Field L] [Field K₁] [Field K₂]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K K₁] [IsScalarTower A K K₂]
     [Module.Finite K K₁] [Module.Finite K K₂]
     [Algebra K₁ K₂]
 
 /-- **A package's compositum is reduced**, being a quotient by a nilradical. -/
-theorem isReduced_L₁ (D : IntegralClosureBaseChange A B K L K₁) : IsReduced D.L₁ :=
+theorem isReduced_L₁ (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁) : IsReduced D.L₁ :=
   have : IsReduced ((L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)) :=
     (Ideal.isRadical_iff_quotient_reduced _).mp (Ideal.radical_isRadical ⊥)
   isReduced_of_injective D.eL₁.toRingEquiv D.eL₁.injective
 
 /-- **A package's `B₁` is reduced**, sitting inside the reduced compositum. -/
-theorem isReduced_B₁ (D : IntegralClosureBaseChange A B K L K₁) : IsReduced D.B₁ :=
+theorem isReduced_B₁ (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁) : IsReduced D.B₁ :=
   have := isReduced_L₁ D
   isReduced_of_injective (algebraMap D.B₁ D.L₁)
     (IsIntegralClosure.algebraMap_injective D.B₁ B D.L₁)
@@ -362,8 +362,8 @@ theorem isReduced_B₁ (D : IntegralClosureBaseChange A B K L K₁) : IsReduced 
 over `D₁.L₁` by `[K₂ : K₁]` elements, then at every minimal prime `p` of `D₁.B₁` the fibre of
 `D₂.B₁` has dimension at most `[K₂ : K₁]`. -/
 theorem finrank_fiber_le_of_span_of_isLocalizationAway
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.B₁ D₂.B₁] [Algebra D₁.B₁ D₂.L₁] [Algebra D₁.L₁ D₂.L₁]
     [IsScalarTower D₁.B₁ D₂.B₁ D₂.L₁] [IsScalarTower D₁.B₁ D₁.L₁ D₂.L₁]
     (π : D₁.B₁) [IsLocalization.Away π D₁.L₁] (hπ : π ∈ nonZeroDivisors D₁.B₁)
@@ -378,13 +378,13 @@ theorem finrank_fiber_le_of_span_of_isLocalizationAway
   simpa using finrank_fiber_le_of_isLocalizationAway (F := D₁.L₁) π hπ _ hinj v hv p hp
 
 /-- `eL₁` sends the image of `x ∈ L` to the class of `x ⊗ 1`. -/
-private theorem eL₁_algebraMap_left (D : IntegralClosureBaseChange A B K L K₁) (x : L) :
+private theorem eL₁_algebraMap_left (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁) (x : L) :
     D.eL₁ (algebraMap L D.L₁ x)
       = Ideal.Quotient.mk (nilradical (L ⊗[K] K₁)) (x ⊗ₜ[K] (1 : K₁)) := by
   simpa using D.eL₁_left x
 
 /-- `eL₁` sends the image of `y ∈ K₁` to the class of `1 ⊗ y`. -/
-private theorem eL₁_algebraMap_right (D : IntegralClosureBaseChange A B K L K₁) (y : K₁) :
+private theorem eL₁_algebraMap_right (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁) (y : K₁) :
     D.eL₁ (algebraMap K₁ D.L₁ y)
       = Ideal.Quotient.mk (nilradical (L ⊗[K] K₁)) ((1 : L) ⊗ₜ[K] y) := by
   simpa using D.eL₁_right y
@@ -395,7 +395,7 @@ private theorem eL₁_algebraMap_right (D : IntegralClosureBaseChange A B K L K�
 
 `L ⊗[K] K₁` is finite over `L` because `K₁` is finite over `K`, the reduction is a quotient of it,
 and `eL₁` is `L`-linear by `eL₁_left`. -/
-theorem module_finite_L₁ (D : IntegralClosureBaseChange A B K L K₁) :
+theorem module_finite_L₁ (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁) :
     Module.Finite L D.L₁ := by
   have hq : Module.Finite L ((L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)) :=
     Module.Finite.of_surjective
@@ -410,7 +410,7 @@ theorem module_finite_L₁ (D : IntegralClosureBaseChange A B K L K₁) :
 `IsLocalization.Away π L` into `IsLocalization.Away (algebraMap B B₁ π) L₁`, given that `B₁` is the
 integral closure of `B` in `L₁` — which is a package field — and that `L₁` is integral over `L`,
 which `module_finite_L₁` supplies. -/
-theorem isLocalization_away_algebraMap_B₁ (D : IntegralClosureBaseChange A B K L K₁)
+theorem isLocalization_away_algebraMap_B₁ (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
     {π : B} (hπ : Irreducible π) :
     IsLocalization.Away (algebraMap B D.B₁ π) D.L₁ := by
   have : IsLocalization.Away π L := isLocalization_away_of_irreducible B L hπ
@@ -419,7 +419,7 @@ theorem isLocalization_away_algebraMap_B₁ (D : IntegralClosureBaseChange A B K
   exact IsDiscreteValuationRing.isLocalization_away_of_isIntegralClosure B L D.L₁ D.B₁ π
 
 /-- **The image of a uniformizer in `B₁` is a non-zerodivisor**, being a unit in `L₁`. -/
-theorem algebraMap_mem_nonZeroDivisors_B₁ (D : IntegralClosureBaseChange A B K L K₁)
+theorem algebraMap_mem_nonZeroDivisors_B₁ (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
     {π : B} (hπ : Irreducible π) :
     algebraMap B D.B₁ π ∈ nonZeroDivisors D.B₁ := by
   have := isLocalization_away_algebraMap_B₁ D hπ
@@ -440,7 +440,7 @@ theorem algebraMap_mem_nonZeroDivisors_B₁ (D : IntegralClosureBaseChange A B K
 
 `L₁` is a quotient of `L ⊗[K] K₁` through `eL₁`, so it is generated as a ring by the images of `L`
 and `K₁`; `eL₁_left` and `eL₁_right` say where those images go. -/
-theorem ringHom_ext_L₁ (D : IntegralClosureBaseChange A B K L K₁)
+theorem ringHom_ext_L₁ (D : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
     {T : Type*} [CommRing T] (f g : D.L₁ →+* T)
     (hL : ∀ x : L, f (algebraMap L D.L₁ x) = g (algebraMap L D.L₁ x))
     (hK : ∀ x : K₁, f (algebraMap K₁ D.L₁ x) = g (algebraMap K₁ D.L₁ x)) :
@@ -480,8 +480,8 @@ of two packages, through three identifications:
 The two identities returned say that the resulting map sends `x ⊗ 1` to the image of `x ∈ L` and
 `1 ⊗ y` to the image of `y ∈ K₂`. -/
 theorem exists_surjective_ringHom_compositum
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [IsScalarTower K K₁ K₂] :
     ∃ Ψ : (D₁.L₁ ⊗[K₁] K₂) →+* D₂.L₁, Function.Surjective Ψ ∧
       (∀ x : L, Ψ (algebraMap L D₁.L₁ x ⊗ₜ[K₁] (1 : K₂)) = algebraMap L D₂.L₁ x) ∧
@@ -539,8 +539,8 @@ of `L₁ ⊗[K₁] K₂` induced by a `K₁`-basis of `K₂` (`Algebra.TensorPro
 family. Its restriction to the left factor is `algebraMap L₁ L₂` by `ringHom_ext_L₁`, given that
 this map respects the two squares `L → L₁ → L₂` and `K₁ → K₂ → L₂` (`hL` and `hK`). -/
 theorem exists_span_compositum
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.L₁ D₂.L₁] [IsScalarTower K K₁ K₂] [FiniteDimensional K₁ K₂]
     (hL : ∀ x : L, algebraMap D₁.L₁ D₂.L₁ (algebraMap L D₁.L₁ x) = algebraMap L D₂.L₁ x)
     (hK : ∀ x : K₁, algebraMap D₁.L₁ D₂.L₁ (algebraMap K₁ D₁.L₁ x)
@@ -584,8 +584,8 @@ For every minimal prime of `D₁.B₁` the fibre of `D₂.B₁` has dimension at
 presentation of `L₁` over `B₁` from `isLocalization_away_algebraMap_B₁`, and the spanning family
 from `exists_span_compositum`. -/
 theorem finrank_fiber_le_minimalPrimes
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.B₁ D₂.B₁] [Algebra D₁.B₁ D₂.L₁] [Algebra D₁.L₁ D₂.L₁]
     [IsScalarTower D₁.B₁ D₂.B₁ D₂.L₁] [IsScalarTower D₁.B₁ D₁.L₁ D₂.L₁]
     [IsScalarTower K K₁ K₂] [FiniteDimensional K₁ K₂]
@@ -617,8 +617,8 @@ with its degree inequality at the minimal primes of `D₁.B₁` supplied by
 
 Unconditional in the residue characteristic, and free of completeness and henselianness. -/
 theorem isWeakSolution_of_totallyRamified
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.B₁ D₂.B₁] [Algebra D₁.A₁ D₂.B₁]
     [Algebra D₁.B₁ D₂.L₁] [Algebra D₁.L₁ D₂.L₁]
     [IsScalarTower D₁.A₁ D₁.B₁ D₂.B₁]
@@ -630,7 +630,7 @@ theorem isWeakSolution_of_totallyRamified
     [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂] [IsScalarTower K K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
-    (htot : IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
+    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
     (hmaxdown : ∀ q' : Ideal D₂.B₁, q'.IsMaximal → (q'.under D₂.A₁).IsMaximal)
     (hL : ∀ x : L, algebraMap D₁.L₁ D₂.L₁ (algebraMap L D₁.L₁ x) = algebraMap L D₂.L₁ x)
     (hK : ∀ x : K₁, algebraMap D₁.L₁ D₂.L₁ (algebraMap K₁ D₁.L₁ x)
@@ -682,21 +682,21 @@ A package records its compositum only up to `eL₁`, and the reduced composita a
 squares `L → L₁ → L₂` and `K₁ → K₂ → L₂` (`compositumMap_algebraMap_left`,
 `compositumMap_algebraMap_right`), by the package fields `eL₁_left` and `eL₁_right`. -/
 def compositumMap [IsScalarTower K K₁ K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂) : D₁.L₁ →+* D₂.L₁ :=
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂) : D₁.L₁ →+* D₂.L₁ :=
   ((D₂.eL₁.symm.toRingEquiv).toRingHom).comp
     ((reductionTensorMap K L K₁ K₂).comp (D₁.eL₁.toRingEquiv.toRingHom))
 
 /-- `compositumMap D₁ D₂` is `D₂.eL₁.symm ∘ reductionTensorMap K L K₁ K₂ ∘ D₁.eL₁`. -/
 theorem compositumMap_apply [IsScalarTower K K₁ K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂) (x : D₁.L₁) :
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂) (x : D₁.L₁) :
     compositumMap D₁ D₂ x = D₂.eL₁.symm (reductionTensorMap K L K₁ K₂ (D₁.eL₁ x)) := rfl
 
 /-- `compositumMap` is the identity on the image of `L`. -/
 theorem compositumMap_algebraMap_left [IsScalarTower K K₁ K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂) (x : L) :
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂) (x : L) :
     compositumMap D₁ D₂ (algebraMap L D₁.L₁ x) = algebraMap L D₂.L₁ x := by
   rw [compositumMap_apply, eL₁_algebraMap_left, reductionTensorMap_mk,
     Algebra.TensorProduct.map_tmul, AlgEquiv.symm_apply_eq, D₂.eL₁_left]
@@ -704,8 +704,8 @@ theorem compositumMap_algebraMap_left [IsScalarTower K K₁ K₂]
 
 /-- `compositumMap` carries the image of `K₁` to the image of `K₂`. -/
 theorem compositumMap_algebraMap_right [IsScalarTower K K₁ K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂) (y : K₁) :
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂) (y : K₁) :
     compositumMap D₁ D₂ (algebraMap K₁ D₁.L₁ y)
       = algebraMap K₂ D₂.L₁ (algebraMap K₁ K₂ y) := by
   rw [compositumMap_apply, eL₁_algebraMap_right, reductionTensorMap_mk,
@@ -714,8 +714,8 @@ theorem compositumMap_algebraMap_right [IsScalarTower K K₁ K₂]
 
 /-- **`compositumMap` is a `B`-algebra map**, hence lifts to the integral closures. -/
 theorem compositumMap_algebraMap_base [IsScalarTower K K₁ K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂) (b : B) :
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂) (b : B) :
     compositumMap D₁ D₂ (algebraMap B D₁.L₁ b) = algebraMap B D₂.L₁ b := by
   rw [IsScalarTower.algebraMap_apply B L D₁.L₁, compositumMap_algebraMap_left,
     ← IsScalarTower.algebraMap_apply B L D₂.L₁]
@@ -725,8 +725,8 @@ theorem compositumMap_algebraMap_base [IsScalarTower K K₁ K₂]
 `D₁.B₁` is integral over `B` and `D₂.B₁` is the integral closure of `B` in `L₂`, so the composite
 `D₁.B₁ → L₁ → L₂` factors through `D₂.B₁` by `IsIntegralClosure.lift`. -/
 theorem exists_algHom_B₁_compositum [IsScalarTower K K₁ K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂) :
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂) :
     ∃ b : D₁.B₁ →ₐ[B] D₂.B₁, ∀ x : D₁.B₁,
       algebraMap D₂.B₁ D₂.L₁ (b x)
         = compositumMap D₁ D₂ (algebraMap D₁.B₁ D₁.L₁ x) := by
@@ -753,15 +753,15 @@ so that the squares `hL` and `hK` hold by `compositumMap_algebraMap_left` and
 * `Module.Finite`, `Module.Flat` for `D₁.B₁ → D₂.B₁`, and `htot`, `hmaxdown`. -/
 theorem isWeakSolution_of_totallyRamified_compositum
     [IsScalarTower K K₁ K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₂.A₁ D₂.B₁] [Module.Flat D₂.A₁ D₂.B₁]
     [IsDomain D₁.A₁] [IsDiscreteValuationRing D₁.A₁] [IsFractionRing D₁.A₁ K₁]
     [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
-    (htot : IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
+    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
     (hmaxdown : ∀ q' : Ideal D₂.B₁, q'.IsMaximal → (q'.under D₂.A₁).IsMaximal)
     (bmap : D₁.B₁ →ₐ[B] D₂.B₁)
     (hb : ∀ x : D₁.B₁, algebraMap D₂.B₁ D₂.L₁ (bmap x)

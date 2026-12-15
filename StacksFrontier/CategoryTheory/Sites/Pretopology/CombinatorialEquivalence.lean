@@ -37,11 +37,13 @@ restriction the source does not impose.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreZeroHypercover
 
 universe w w' v u
 
-variable {C : Type u} [Category.{v} C] {U : C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {U : C}
 
 /-- **Stacks 00VU (1).** Two families of morphisms with the same fixed target `U` are
 *combinatorially equivalent* if there are maps `α : I → J` and `β : J → I` with
@@ -51,11 +53,11 @@ An equality of morphisms `φ_i = ψ_{α i}` presupposes an equality of their sou
 `U_i = V_{α i}`, which is the `h` below; `eqToHom` transports along it. -/
 @[stacks 00VU "(1)"]
 def CombinatoriallyEquivalent
-    (E : PreZeroHypercover.{w} U) (F : PreZeroHypercover.{w'} U) : Prop :=
+    (E : CategoryTheory.PreZeroHypercover.{w} U) (F : CategoryTheory.PreZeroHypercover.{w'} U) : Prop :=
   (∃ α : E.I₀ → F.I₀, ∃ h : ∀ i, E.X i = F.X (α i),
-    ∀ i, E.f i = eqToHom (h i) ≫ F.f (α i)) ∧
+    ∀ i, E.f i = CategoryTheory.eqToHom (h i) ≫ F.f (α i)) ∧
   (∃ β : F.I₀ → E.I₀, ∃ h : ∀ j, F.X j = E.X (β j),
-    ∀ j, F.f j = eqToHom (h j) ≫ E.f (β j))
+    ∀ j, F.f j = CategoryTheory.eqToHom (h j) ≫ E.f (β j))
 
 /-- **Stacks 00VU (2).** Two families of morphisms with the same fixed target `U` are
 *tautologically equivalent* if there are maps `α : I → J` and `β : J → I` together with, for
@@ -63,33 +65,33 @@ every index, a commutative triangle over `U` whose horizontal arrow is an *isomo
 `U_i ≅ V_{α i}` over `U`, and `V_j ≅ U_{β j}` over `U`. -/
 @[stacks 00VU "(2)"]
 def TautologicallyEquivalent
-    (E : PreZeroHypercover.{w} U) (F : PreZeroHypercover.{w'} U) : Prop :=
+    (E : CategoryTheory.PreZeroHypercover.{w} U) (F : CategoryTheory.PreZeroHypercover.{w'} U) : Prop :=
   (∃ α : E.I₀ → F.I₀, ∀ i, ∃ e : E.X i ≅ F.X (α i), e.hom ≫ F.f (α i) = E.f i) ∧
   (∃ β : F.I₀ → E.I₀, ∀ j, ∃ e : F.X j ≅ E.X (β j), e.hom ≫ E.f (β j) = F.f j)
 
 /-- Combinatorial equivalence is symmetric, by swapping the two halves of the definition. -/
-lemma CombinatoriallyEquivalent.symm {E : PreZeroHypercover.{w} U}
-    {F : PreZeroHypercover.{w'} U} (h : CombinatoriallyEquivalent E F) :
+lemma CombinatoriallyEquivalent.symm {E : CategoryTheory.PreZeroHypercover.{w} U}
+    {F : CategoryTheory.PreZeroHypercover.{w'} U} (h : CombinatoriallyEquivalent E F) :
     CombinatoriallyEquivalent F E :=
   ⟨h.2, h.1⟩
 
 /-- Tautological equivalence is symmetric, by swapping the two halves of the definition. -/
-lemma TautologicallyEquivalent.symm {E : PreZeroHypercover.{w} U}
-    {F : PreZeroHypercover.{w'} U} (h : TautologicallyEquivalent E F) :
+lemma TautologicallyEquivalent.symm {E : CategoryTheory.PreZeroHypercover.{w} U}
+    {F : CategoryTheory.PreZeroHypercover.{w'} U} (h : TautologicallyEquivalent E F) :
     TautologicallyEquivalent F E :=
   ⟨h.2, h.1⟩
 
 /-- A morphism that factors through `F.f j` after transport along an equality of sources
 belongs to the presieve `F` generates. -/
-lemma presieve₀_of_eq (F : PreZeroHypercover.{w'} U) (j : F.I₀) {Y : C} (g : Y ⟶ U)
-    (hX : Y = F.X j) (hg : g = eqToHom hX ≫ F.f j) : F.presieve₀ g := by
+lemma presieve₀_of_eq (F : CategoryTheory.PreZeroHypercover.{w'} U) (j : F.I₀) {Y : C} (g : Y ⟶ U)
+    (hX : Y = F.X j) (hg : g = CategoryTheory.eqToHom hX ≫ F.f j) : F.presieve₀ g := by
   subst hX
   -- `presieve₀_f` is a `simp` lemma, so rewriting by `hg` and cancelling `eqToHom rfl` closes it.
   simp [hg]
 
 /-- One half of `presieve₀_eq_of_combinatoriallyEquivalent`. -/
-lemma presieve₀_le_of_combinatoriallyEquivalent {E : PreZeroHypercover.{w} U}
-    {F : PreZeroHypercover.{w'} U} (h : CombinatoriallyEquivalent E F) :
+lemma presieve₀_le_of_combinatoriallyEquivalent {E : CategoryTheory.PreZeroHypercover.{w} U}
+    {F : CategoryTheory.PreZeroHypercover.{w'} U} (h : CombinatoriallyEquivalent E F) :
     E.presieve₀ ≤ F.presieve₀ := by
   obtain ⟨⟨α, hX, hf⟩, -⟩ := h
   rintro Y g ⟨i⟩
@@ -98,10 +100,11 @@ lemma presieve₀_le_of_combinatoriallyEquivalent {E : PreZeroHypercover.{w} U}
 /-- Combinatorially equivalent families generate the *same* presieve. Only the two index maps
 are used, so the two families' index types may differ entirely: `Presieve.ofArrows` forgets
 the indexing, and combinatorial equivalence gives mutual inclusion of the images. -/
-lemma presieve₀_eq_of_combinatoriallyEquivalent {E : PreZeroHypercover.{w} U}
-    {F : PreZeroHypercover.{w'} U} (h : CombinatoriallyEquivalent E F) :
+lemma presieve₀_eq_of_combinatoriallyEquivalent {E : CategoryTheory.PreZeroHypercover.{w} U}
+    {F : CategoryTheory.PreZeroHypercover.{w'} U} (h : CombinatoriallyEquivalent E F) :
     E.presieve₀ = F.presieve₀ :=
   le_antisymm (presieve₀_le_of_combinatoriallyEquivalent h)
     (presieve₀_le_of_combinatoriallyEquivalent h.symm)
 
 end CategoryTheory.PreZeroHypercover
+end Stacks

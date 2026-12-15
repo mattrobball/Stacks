@@ -29,39 +29,41 @@ of `|X|` meeting `|C|`, and its image contains `|C|`. These are the inputs of th
 * [Stacks Project, Tag 0GUP](https://stacks.math.columbia.edu/tag/0GUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type*} [Category C] {A E F G : C ⥤ Type u}
 
 /-- If `i ≫ g = f` and the range of `f` lies in `Z`, then the range of `i` lies in
 `Z.preimage g`. -/
 private theorem range_le_preimage_of_fac {i : A ⟶ F} {g : F ⟶ G} {f : A ⟶ G} {Z : Subfunctor G}
-    (h : i ≫ g = f) (hf : range f ≤ Z) : range i ≤ Z.preimage g := by
+    (h : i ≫ g = f) (hf : CategoryTheory.Subfunctor.range f ≤ Z) : CategoryTheory.Subfunctor.range i ≤ Z.preimage g := by
   subst h
   rintro Q _ ⟨a, rfl⟩
   exact hf Q ⟨a, rfl⟩
 
 /-- If `i ≫ g = f ≫ Z.ι`, then the range of `i` lies in `Z.preimage g`. -/
 private theorem range_le_preimage_of_comp_eq {Z : Subfunctor G} {i : A ⟶ F} {g : F ⟶ G}
-    {f : A ⟶ Z.toFunctor} (h : i ≫ g = f ≫ Z.ι) : range i ≤ Z.preimage g :=
+    {f : A ⟶ Z.toFunctor} (h : i ≫ g = f ≫ Z.ι) : CategoryTheory.Subfunctor.range i ≤ Z.preimage g :=
   range_le_preimage_of_fac h (by rintro Q _ ⟨a, rfl⟩; exact (f.app Q a).property)
 
 /-- If `i ≫ g = f ≫ Z.ι`, the lift of `i` to `Z.preimage g` followed by the projection to `Z`
 is `f`. -/
 private theorem lift_comp_fromPreimage {Z : Subfunctor G} {i : A ⟶ F} {g : F ⟶ G}
     {f : A ⟶ Z.toFunctor} (h : i ≫ g = f ≫ Z.ι) :
-    lift i (range_le_preimage_of_comp_eq h) ≫ Z.fromPreimage g = f := by
-  rw [← cancel_mono Z.ι, Category.assoc, fromPreimage_ι, ← Category.assoc, lift_ι, h]
+    CategoryTheory.Subfunctor.lift i (range_le_preimage_of_comp_eq h) ≫ Z.fromPreimage g = f := by
+  rw [← cancel_mono Z.ι, Category.assoc, CategoryTheory.Subfunctor.fromPreimage_ι, ← Category.assoc, CategoryTheory.Subfunctor.lift_ι, h]
 
 /-- The lift of a monomorphism through a subfunctor contained in its range is an isomorphism. -/
-private theorem isIso_lift_of_le (j : A ⟶ F) [hj : Mono j] {Z : Subfunctor F} (hle : range j ≤ Z)
-    (hge : Z ≤ range j) : IsIso (lift j hle) := by
+private theorem isIso_lift_of_le (j : A ⟶ F) [hj : Mono j] {Z : Subfunctor F} (hle : CategoryTheory.Subfunctor.range j ≤ Z)
+    (hge : Z ≤ CategoryTheory.Subfunctor.range j) : IsIso (CategoryTheory.Subfunctor.lift j hle) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro Q
   rw [isIso_iff_bijective]
@@ -74,11 +76,11 @@ private theorem isIso_lift_of_le (j : A ⟶ F) [hj : Mono j] {Z : Subfunctor F} 
 /-- If `i = i' ≫ s` with `s` and `i'` monomorphisms, the range of `i` lies in `D`, and the range
 of `s` lies in `T` with `T ⊓ D ≤ range i`, then `i'` is the base change of `D.ι` along `s`. -/
 private theorem isPullback_lift_of_inf_le {D T : Subfunctor F} {i : A ⟶ F} {s : E ⟶ F} {i' : A ⟶ E}
-    [hs : Mono s] [Mono i'] (hi' : i' ≫ s = i) (hD : range i ≤ D) (hsT : range s ≤ T)
-    (hTD : T ⊓ D ≤ range i) : IsPullback (lift i hD) i' D.ι s := by
-  let k := lift i' (range_le_preimage_of_fac hi' hD)
-  have hk : k ≫ (D.preimage s).ι = i' := lift_ι _ _
-  have hiD : lift i hD ≫ D.ι = i := lift_ι _ _
+    [hs : Mono s] [Mono i'] (hi' : i' ≫ s = i) (hD : CategoryTheory.Subfunctor.range i ≤ D) (hsT : CategoryTheory.Subfunctor.range s ≤ T)
+    (hTD : T ⊓ D ≤ CategoryTheory.Subfunctor.range i) : IsPullback (CategoryTheory.Subfunctor.lift i hD) i' D.ι s := by
+  let k := CategoryTheory.Subfunctor.lift i' (range_le_preimage_of_fac hi' hD)
+  have hk : k ≫ (D.preimage s).ι = i' := CategoryTheory.Subfunctor.lift_ι _ _
+  have hiD : CategoryTheory.Subfunctor.lift i hD ≫ D.ι = i := CategoryTheory.Subfunctor.lift_ι _ _
   have : IsIso k := isIso_lift_of_le i' _ fun Q c hc => by
     obtain ⟨a, ha⟩ := hTD Q ⟨hsT Q ⟨c, rfl⟩, hc⟩
     refine ⟨a, (mono_iff_injective _).1 (NatTrans.mono_iff_mono_app _ |>.1 hs Q) ?_⟩
@@ -88,14 +90,15 @@ private theorem isPullback_lift_of_inf_le {D T : Subfunctor F} {i : A ⟶ F} {s 
   refine (isPullback_preimage s D).of_iso (asIso k).symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
     ?_ ?_ (by simp) (by simp)
   · rw [Iso.refl_hom, Category.comp_id, Iso.symm_hom, asIso_inv, IsIso.eq_inv_comp,
-      ← cancel_mono D.ι, Category.assoc, fromPreimage_ι, ← Category.assoc, hk, hi', hiD]
+      ← cancel_mono D.ι, Category.assoc, CategoryTheory.Subfunctor.fromPreimage_ι, ← Category.assoc, hk, hi', hiD]
   · rw [Iso.refl_hom, Category.comp_id, Iso.symm_hom, asIso_inv, IsIso.eq_inv_comp, hk]
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 attribute [local instance] pointTopology
@@ -117,20 +120,20 @@ private theorem isFinitePresentation_range_preimage_ι (hX : IsAlgebraicSpace B 
   have hYP : IsClosedSubspace B S hS YP :=
     isClosedSubspace_range_of_isClosedImmersion B S hS i hY hi
   change IsFinitePresentation B S hS (YP.preimage D.ι).ι
-  have hYPD : YP ≤ D := Subfunctor.range_le_preimage_of_comp_eq hig
+  have hYPD : YP ≤ D := CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq hig
   have hmono_i : Mono i := mono_of_isClosedImmersion B S hS i hi
   let iD : yoneda.obj Y ⟶ D.toFunctor := Subfunctor.lift i hYPD
   have hiD : iD ≫ D.ι = i := Subfunctor.lift_ι _ _
-  have hiDf : iD ≫ C₀.fromPreimage g = f := Subfunctor.lift_comp_fromPreimage hig
+  have hiDf : iD ≫ C₀.fromPreimage g = f := CategoryTheory.Subfunctor.lift_comp_fromPreimage hig
   have hmono_iD : Mono iD := mono_of_mono_fac hiD
   let k : yoneda.obj Y ⟶ (YP.preimage D.ι).toFunctor :=
     Subfunctor.lift iD (by rintro Q _ ⟨a, rfl⟩; exact ⟨a, rfl⟩)
   have hk : k ≫ (YP.preimage D.ι).ι = iD := Subfunctor.lift_ι _ _
   have hkiso : IsIso k :=
-    Subfunctor.isIso_lift_of_le iD _ fun Q c ⟨a, ha⟩ => ⟨a, Subtype.ext ha⟩
+    CategoryTheory.Subfunctor.isIso_lift_of_le iD _ fun Q c ⟨a, ha⟩ => ⟨a, Subtype.ext ha⟩
   have hfpD : IsFinitePresentation B S hS (C₀.fromPreimage g) :=
     IsFinitePresentation.of_isPullback B S hS hD.1 hT hC₀.1 hX
-      (Subfunctor.isPullback_preimage g C₀).flip hgfp
+      (CategoryTheory.Subfunctor.isPullback_preimage g C₀).flip hgfp
   have hYD' : IsClosedSubspace B S hS (YP.preimage D.ι) :=
     isClosedSubspace_preimage B S hS D.ι YP hT hD.1 hYP
   refine (isFinitePresentation_comp_iff_of_isClosedImmersion B S hS hYD'.1 hD.1 hC₀.1 _
@@ -145,7 +148,7 @@ private theorem isFinitePresentation_range_preimage_ι (hX : IsAlgebraicSpace B 
 closed immersion `i : Y ⟶ T` of schemes over `X` lands, over a closed subspace `C`, in `T ×_X C`
 with `Y ⟶ C` of finite presentation, then some closed subscheme `T' ⊆ T` of finite presentation
 contains `Y` and satisfies `T' ×_X C = Y`: the square `Y ⟶ T'`, `Y ⟶ C` is cartesian. -/
-theorem exists_isPullback_closedImmersion_cut (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isPullback_closedImmersion_cut (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : IsAlgebraicSpace B S hS X) (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X) {C₀ : Subfunctor X}
     (hC₀ : IsClosedSubspace B S hS C₀) {Y T : BigFppfOver B S hS}
@@ -168,11 +171,11 @@ theorem exists_isPullback_closedImmersion_cut (hZ : B.Contains (⊤_ Scheme.{u})
   let YP : Subfunctor P.obj := Subfunctor.range i
   have hYP : IsClosedSubspace B S hS YP :=
     isClosedSubspace_range_of_isClosedImmersion B S hS i (isAlgebraicSpace_yoneda B S hS Y) hi
-  have hYPD : YP ≤ D := Subfunctor.range_le_preimage_of_comp_eq hig
+  have hYPD : YP ≤ D := CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq hig
   have hmono_i : Mono i := mono_of_isClosedImmersion B S hS i hi
   -- `Y` as a subfunctor of `D`
   let iD : yoneda.obj Y ⟶ D.toFunctor := Subfunctor.lift i hYPD
-  have hiDf : iD ≫ C₀.fromPreimage g = f := Subfunctor.lift_comp_fromPreimage hig
+  have hiDf : iD ≫ C₀.fromPreimage g = f := CategoryTheory.Subfunctor.lift_comp_fromPreimage hig
   -- cut `T` down
   obtain ⟨Ts, hTsfp, hYTs, hTsD⟩ := exists_isFinitePresentation_inf_le hZ P hPqc hPqs ⟨D, hD⟩
     ⟨YP, hYP⟩ hYPD (isFinitePresentation_range_preimage_ι hX hC₀ hffp hgfp hi hig)
@@ -191,16 +194,16 @@ theorem exists_isPullback_closedImmersion_cut (hZ : B.Contains (⊤_ Scheme.{u})
       sqTs hTsfp
   have hmono_s : Mono (yoneda.map s') := mono_of_isClosedImmersion B S hS _ hs'ci
   have hsTs : Subfunctor.range (yoneda.map s') ≤ Ts.val :=
-    Subfunctor.range_le_preimage_of_comp_eq (g := 𝟙 _) sqTs.w.symm
+    CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq (g := 𝟙 _) sqTs.w.symm
   let i' : yoneda.obj Y ⟶ yoneda.obj T' :=
     sqTs.lift (Subfunctor.lift i hYTs) i (by rw [Subfunctor.lift_ι, Category.comp_id])
   have hi' : i' ≫ yoneda.map s' = i := sqTs.lift_snd _ _ _
   have hmono_i' : Mono i' := mono_of_mono_fac hi'
   -- `Y` is `T' ×_T D`
   have sq2 : IsPullback iD i' D.ι (yoneda.map s') :=
-    Subfunctor.isPullback_lift_of_inf_le hi' hYPD hsTs hTsD
+    CategoryTheory.Subfunctor.isPullback_lift_of_inf_le hi' hYPD hsTs hTsD
   exact ⟨T', s', i', hs'ci, hs'fp, hi',
-    hiDf ▸ sq2.paste_horiz (Subfunctor.isPullback_preimage g C₀)⟩
+    hiDf ▸ sq2.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage g C₀)⟩
 
 /-- **The induction step of Stacks 0GUP from a cover of the closed piece which extends.** Let
 `C ⊆ X` be closed with all proper closed subsets of `|C|` in cover-stratified closed subspaces of
@@ -208,7 +211,7 @@ finite presentation, and let `f : Y ⟶ C` be surjective, finite and of finite p
 scheme, étale over an open subspace `U` of `C` with dense points. If `Y ⟶ C ⟶ X` factors through a
 closed immersion into a scheme finite and of finite presentation over `X`, then `|C|` lies in a
 cover-stratified closed subspace of finite presentation. -/
-theorem exists_isCoverStratified_of_closedImmersion (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isCoverStratified_of_closedImmersion (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : IsAlgebraicSpace B S hS X) (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X) {C₀ : Subfunctor X}
     (hC₀ : IsClosedSubspace B S hS C₀)
@@ -268,7 +271,7 @@ theorem exists_isCoverStratified_of_closedImmersion (hZ : B.Contains (⊤_ Schem
     rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, ← sq.w]
   · intro t ht
     have hfst : pullback.fst C₀.ι g' = sq.isoPullback.inv ≫ f := sq.isoPullback_inv_fst.symm
-    have hP : IsAlgebraicSpace B S hS (pullback C₀.ι g') :=
+    have hP : IsAlgebraicSpace B S hS (Limits.pullback C₀.ι g') :=
       isAlgebraicSpace_pullback B S hS _ _ hC₀.1 (isAlgebraicSpace_yoneda B S hS T') hX
     rw [hfst]
     refine IsEtaleAt.comp B S hS hY (isEtaleAt_of_isEtale B S hS hP _
@@ -279,3 +282,4 @@ theorem exists_isCoverStratified_of_closedImmersion (hZ : B.Contains (⊤_ Schem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

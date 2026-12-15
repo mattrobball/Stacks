@@ -61,12 +61,13 @@ modules on an affine scheme is an isomorphism once it is one on global sections.
 * [Stacks Project, Tag 08DV](https://stacks.math.columbia.edu/tag/08DV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] _root_.Stacks.Cohomology.TorAmplitude.hasDerivedCategoryModules
@@ -74,6 +75,7 @@ attribute [local instance 20000] _root_.Stacks.Cohomology.TorAmplitude.hasDerive
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pasting a naturality square with the image of a commuting square under a functor. -/
 private lemma comp_comp_eq_of_naturality {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
@@ -137,7 +139,7 @@ end ProInverse
 
 section Naturality
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
 
 /-- **The map of inverse systems `(K ⊗^L 𝓘^n)_n ⟶ (L ⊗^L 𝓘^n)_n`** induced by a morphism
 `K ⟶ L` of `D(𝒪_X)`. -/
@@ -273,7 +275,7 @@ end Naturality
 
 section Resolution
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **On a K-flat complex whose multiplication maps are isomorphisms, the canonical map
 `𝓕^• ⊗^L 𝓘^n ⟶ 𝓘^n 𝓕^•` is an isomorphism**: it is computed on the identity resolution
@@ -301,7 +303,7 @@ end Resolution
 
 section AffineSections
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
 
 /-- Over an affine open, every section of `𝓘^n 𝓜 ⊆ 𝓜` is the image of a section of `𝓜 ⊗ 𝓘^n`
 under multiplication, for `𝓜` quasi-coherent: the sections of `𝓘^n 𝓜` there are `𝓘(W)^n 𝓜(W)`,
@@ -335,39 +337,39 @@ end AffineSections
 
 section Affine
 
-variable {R : CommRingCat.{u}} (J : (Spec R).IdealSheafData) (n : ℕ)
+variable {R : CommRingCat.{u}} (J : (AlgebraicGeometry.Spec R).IdealSheafData) (n : ℕ)
 
 /-- The structure sheaf `𝒪_{Spec R}`, read in `(Spec R).Modules`. -/
-private abbrev specUnit : (Spec R).Modules := SheafOfModules.unit (Spec R).ringCatSheaf
+private abbrev specUnit : (AlgebraicGeometry.Spec R).Modules := SheafOfModules.unit (AlgebraicGeometry.Spec R).ringCatSheaf
 
 /-- The inclusion `𝓘^n ⟶ 𝒪_{Spec R}`, read in `(Spec R).Modules`. -/
-private abbrev idealPowerSheafι : idealPowerSheaf J n ⟶ (specUnit : (Spec R).Modules) :=
-  (idealPowerMultiple J n (SheafOfModules.unit (Spec R).ringCatSheaf)).ι
+private abbrev idealPowerSheafι : idealPowerSheaf J n ⟶ (specUnit : (AlgebraicGeometry.Spec R).Modules) :=
+  (idealPowerMultiple J n (SheafOfModules.unit (AlgebraicGeometry.Spec R).ringCatSheaf)).ι
 
 /-- The inclusion `𝓘^n 𝓖 ⟶ 𝓖`, read in `(Spec R).Modules`. -/
-private abbrev idealPowerObjι (G : (Spec R).Modules) :
-    ((idealPowerMultiple J n G).toSheafOfModules : (Spec R).Modules) ⟶ G :=
+private abbrev idealPowerObjι (G : (AlgebraicGeometry.Spec R).Modules) :
+    ((idealPowerMultiple J n G).toSheafOfModules : (AlgebraicGeometry.Spec R).Modules) ⟶ G :=
   (idealPowerMultiple J n G).ι
 
 /-- The multiplication map `𝓖 ⊗ 𝓘^n ⟶ 𝓘^n 𝓖`, with its source retyped as
 `AlgebraicGeometry.TildeTensor.modTensor`. -/
-private abbrev specIdealPowerTensorMul (G : (Spec R).Modules) :
+private abbrev specIdealPowerTensorMul (G : (AlgebraicGeometry.Spec R).Modules) :
     TildeTensor.modTensor G (idealPowerSheaf J n) ⟶
-      ((idealPowerMultiple J n G).toSheafOfModules : (Spec R).Modules) :=
+      ((idealPowerMultiple J n G).toSheafOfModules : (AlgebraicGeometry.Spec R).Modules) :=
   idealPowerTensorMul J n G
 
 /-- `m ⊗ a ↦ a • m`, with its source retyped as `AlgebraicGeometry.TildeTensor.modTensor`. -/
-private abbrev specIdealPowerTensorMulAmbient (G : (Spec R).Modules) :
+private abbrev specIdealPowerTensorMulAmbient (G : (AlgebraicGeometry.Spec R).Modules) :
     TildeTensor.modTensor G (idealPowerSheaf J n) ⟶ G :=
   idealPowerTensorMulAmbient J n G
 
 /-- `TildeTensor.gammaMap` is functorial. -/
-private lemma gammaMap_comp {F F' F'' : (Spec R).Modules} (φ : F ⟶ F') (ψ : F' ⟶ F'')
+private lemma gammaMap_comp {F F' F'' : (AlgebraicGeometry.Spec R).Modules} (φ : F ⟶ F') (ψ : F' ⟶ F'')
     (y : Γ(F, ⊤)) :
     TildeTensor.gammaMap (φ ≫ ψ) y = TildeTensor.gammaMap ψ (TildeTensor.gammaMap φ y) :=
-  DFunLike.congr_fun (congrArg ModuleCat.Hom.hom (moduleSpecΓFunctor.map_comp φ ψ)) y
+  DFunLike.congr_fun (congrArg ModuleCat.Hom.hom (AlgebraicGeometry.moduleSpecΓFunctor.map_comp φ ψ)) y
 
-private lemma gammaMap_idealPowerTensorMul_ι (G : (Spec R).Modules)
+private lemma gammaMap_idealPowerTensorMul_ι (G : (AlgebraicGeometry.Spec R).Modules)
     (y : Γ(TildeTensor.modTensor G (idealPowerSheaf J n), ⊤)) :
     TildeTensor.gammaMap (idealPowerObjι J n G)
         (TildeTensor.gammaMap (specIdealPowerTensorMul J n G) y) =
@@ -378,22 +380,22 @@ private lemma gammaMap_idealPowerTensorMul_ι (G : (Spec R).Modules)
   exact (gammaMap_comp _ _ y).symm
 
 /-- The tensor product of the identity of `𝓖` with the inclusion `𝓘^n ⟶ 𝒪`, retyped. -/
-private abbrev specTensorι (G : (Spec R).Modules) :
+private abbrev specTensorι (G : (AlgebraicGeometry.Spec R).Modules) :
     TildeTensor.modTensor G (idealPowerSheaf J n) ⟶ TildeTensor.modTensor G specUnit :=
   (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (⟨(Spec R).presheaf, (Spec R).IsSheaf⟩ :
-        Sheaf (JX (Spec R).toRingedSpace) CommRingCat.{u}))).map
+      (⟨(AlgebraicGeometry.Spec R).presheaf, (AlgebraicGeometry.Spec R).IsSheaf⟩ :
+        Sheaf (JX (AlgebraicGeometry.Spec R).toRingedSpace) CommRingCat.{u}))).map
     (X := (G, idealPowerSheaf J n)) (Y := (G, specUnit)) (𝟙 _, idealPowerSheafι J n)
 
 /-- The right unitor `𝓖 ⊗ 𝒪 ≅ 𝓖`, retyped. -/
-private abbrev specUnitor (G : (Spec R).Modules) :
+private abbrev specUnitor (G : (AlgebraicGeometry.Spec R).Modules) :
     TildeTensor.modTensor G specUnit ⟶ G :=
-  (AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso (Spec R).toRingedSpace G).hom
+  (AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso (AlgebraicGeometry.Spec R).toRingedSpace G).hom
 
-private lemma specIdealPowerTensorMulAmbient_eq (G : (Spec R).Modules) :
+private lemma specIdealPowerTensorMulAmbient_eq (G : (AlgebraicGeometry.Spec R).Modules) :
     specIdealPowerTensorMulAmbient J n G = specTensorι J n G ≫ specUnitor G := rfl
 
-private lemma gammaMap_idealPowerTensorMulAmbient (G : (Spec R).Modules)
+private lemma gammaMap_idealPowerTensorMulAmbient (G : (AlgebraicGeometry.Spec R).Modules)
     (x : Γ(G, ⊤) ⊗[R] Γ(idealPowerSheaf J n, ⊤)) :
     TildeTensor.gammaMap (specIdealPowerTensorMulAmbient J n G)
         (TildeTensor.gammaTensorMap G (idealPowerSheaf J n) x) =
@@ -417,16 +419,16 @@ factors as `Γ(𝓖) ⊗_R Γ(𝓘^n) ⟶ Γ(𝓖) ⊗_R Γ(𝒪) ≅ Γ(𝓖)`,
 flatness; it is onto `Γ(𝓘^n 𝓖)` by `AlgebraicGeometry.exists_idealPowerTensorMulAmbient_app_eq`.
 A morphism of quasi-coherent modules on an affine scheme which is bijective on global sections is
 an isomorphism. -/
-public theorem isIso_idealPowerTensorMul_of_flat (G : (Spec R).Modules) [G.IsQuasicoherent]
+public theorem isIso_idealPowerTensorMul_of_flat (G : (AlgebraicGeometry.Spec R).Modules) [G.IsQuasicoherent]
     (hG : Module.Flat R Γ(G, ⊤)) : IsIso (idealPowerTensorMul J n G) := by
-  have hu : (specUnit : (Spec R).Modules).IsQuasicoherent :=
+  have hu : (specUnit : (AlgebraicGeometry.Spec R).Modules).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
   have h𝓘 : (idealPowerSheaf J n).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.IdealPowerComparison.isQuasicoherent_idealPowerMultiple J n _
-  have hS : ((idealPowerMultiple J n G).toSheafOfModules : (Spec R).Modules).IsQuasicoherent :=
+  have hS : ((idealPowerMultiple J n G).toSheafOfModules : (AlgebraicGeometry.Spec R).Modules).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.IdealPowerComparison.isQuasicoherent_idealPowerMultiple J n G
   have hT : (TildeTensor.modTensor G (idealPowerSheaf J n)).IsQuasicoherent :=
-    @AlgebraicGeometry.tensorSheaf_isQuasicoherent (Spec R).toRingedSpace G
+    @AlgebraicGeometry.tensorSheaf_isQuasicoherent (AlgebraicGeometry.Spec R).toRingedSpace G
       (idealPowerSheaf J n) ‹_› ‹_›
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_moduleSpecΓ
     (specIdealPowerTensorMul J n G) ?_
@@ -444,7 +446,7 @@ public theorem isIso_idealPowerTensorMul_of_flat (G : (Spec R).Modules) [G.IsQua
     (TildeTensor.bijective_gammaTensorMap G specUnit).1
   have hLu : Function.Injective (TildeTensor.gammaMap (specUnitor G)) :=
     (@TildeTensor.bijective_gammaMap R _ _ _ (TildeTensor.isIso_specModules (Iso.isIso_hom
-      (AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso (Spec R).toRingedSpace G)))).1
+      (AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso (AlgebraicGeometry.Spec R).toRingedSpace G)))).1
   have hkey : ∀ x, L3 (L2 (L1 x)) = TildeTensor.gammaMap (specUnitor G)
       (TildeTensor.gammaTensorMap G specUnit
         ((TildeTensor.gammaMap (idealPowerSheafι J n)).lTensor Γ(G, ⊤) x)) := fun x =>
@@ -455,45 +457,45 @@ public theorem isIso_idealPowerTensorMul_of_flat (G : (Spec R).Modules) [G.IsQua
     rw [← hkey, ← hkey]
     exact congrArg L3 h
   · obtain ⟨s, hs⟩ := exists_idealPowerTensorMulAmbient_app_eq J n G
-      ⟨⊤, isAffineOpen_top (Spec R)⟩ (L3 y) y.property
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩ (L3 y) y.property
     obtain ⟨x, rfl⟩ := hL1.2 s
     exact ⟨x, hL3 ((gammaMap_idealPowerTensorMul_ι J n G (L1 x)).trans hs)⟩
 
 /-- **The ideal of global sections** of a quasi-coherent sheaf of ideals `𝓘` on `Spec R`: the
 ideal `I ⊆ R` corresponding to `𝓘(Spec R) ⊆ Γ(Spec R, 𝒪)` under `R ≅ Γ(Spec R, 𝒪)`. -/
 private def globalIdeal : Ideal R :=
-  (J.ideal ⟨⊤, isAffineOpen_top (Spec R)⟩).comap (Scheme.ΓSpecIso R).inv.hom
+  (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩).comap (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom
 
 /-- The scalar of `Γ(Spec R, 𝒪)` through which `r : R` acts on global sections is the image of
 `r` under `R ≅ Γ(Spec R, 𝒪)`. -/
-private lemma cTop_eq (r : R) : TildeTensor.cTop r = (Scheme.ΓSpecIso R).inv.hom r := by
+private lemma cTop_eq (r : R) : TildeTensor.cTop r = (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom r := by
   unfold TildeTensor.cTop
-  have h : (Opens.leTop (⊤ : (Spec R).Opens)).op = 𝟙 (op (⊤ : (Spec R).Opens)) :=
+  have h : (Opens.leTop (⊤ : (AlgebraicGeometry.Spec R).Opens)).op = 𝟙 (op (⊤ : (AlgebraicGeometry.Spec R).Opens)) :=
     Subsingleton.elim _ _
   rw [h, CategoryTheory.Functor.map_id]
   rfl
 
 /-- The image of `globalIdeal J ^ k` in `Γ(Spec R, 𝒪)` is `𝓘(Spec R) ^ k`. -/
 private lemma map_globalIdeal_pow (k : ℕ) :
-    (globalIdeal J ^ k).map (Scheme.ΓSpecIso R).inv.hom =
-      J.ideal ⟨⊤, isAffineOpen_top (Spec R)⟩ ^ k := by
-  have hs : Function.Surjective (Scheme.ΓSpecIso R).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv).2
+    (globalIdeal J ^ k).map (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom =
+      J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩ ^ k := by
+  have hs : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).inv).2
   rw [Ideal.map_pow, globalIdeal, Ideal.map_comap_of_surjective _ hs]
 
 /-- An element of `globalIdeal J ^ k` acts on global sections through an element of
 `𝓘(Spec R) ^ k`. -/
 private lemma cTop_mem_pow (k : ℕ) (a : R) (ha : a ∈ globalIdeal J ^ k) :
-    TildeTensor.cTop a ∈ J.ideal ⟨⊤, isAffineOpen_top (Spec R)⟩ ^ k := by
+    TildeTensor.cTop a ∈ J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩ ^ k := by
   rw [cTop_eq, ← map_globalIdeal_pow]
   exact Ideal.mem_map_of_mem _ ha
 
 /-- Every element of `𝓘(Spec R) ^ k` is the scalar of an element of `globalIdeal J ^ k`. -/
-private lemma exists_cTop_eq (k : ℕ) (r : Γ(Spec R, ⊤))
-    (hr : r ∈ J.ideal ⟨⊤, isAffineOpen_top (Spec R)⟩ ^ k) :
+private lemma exists_cTop_eq (k : ℕ) (r : Γ(AlgebraicGeometry.Spec R, ⊤))
+    (hr : r ∈ J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩ ^ k) :
     ∃ a ∈ globalIdeal J ^ k, TildeTensor.cTop a = r := by
-  have hs : Function.Surjective (Scheme.ΓSpecIso R).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv).2
+  have hs : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).inv).2
   rw [← map_globalIdeal_pow, Ideal.mem_map_iff_of_surjective _ hs] at hr
   obtain ⟨a, ha, rfl⟩ := hr
   exact ⟨a, ha, cTop_eq a⟩
@@ -506,23 +508,23 @@ variable (k : ℕ) {A B : ModuleCat.{u} R} (g : A ⟶ B)
 `𝓘^k B̃`. -/
 private lemma topSec_mem_idealPowerMultiple (b : B)
     (hb : b ∈ globalIdeal J ^ k • (⊤ : Submodule R B)) :
-    TildeTensor.topSec B b ∈ (idealPowerMultiple J k (tilde B)).toSubmodule.obj (op ⊤) := by
+    TildeTensor.topSec B b ∈ (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).toSubmodule.obj (op ⊤) := by
   refine Submodule.smul_induction_on hb (fun a ha b _ => ?_) (fun x y hx hy => ?_)
   · rw [TildeTensor.topSec_smul]
-    exact le_idealPowerMultiple_obj J k (tilde B) ⟨⊤, isAffineOpen_top (Spec R)⟩
+    exact le_idealPowerMultiple_obj J k (AlgebraicGeometry.tilde B) ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩
       (Submodule.smul_mem_smul (cTop_mem_pow J k a ha) Submodule.mem_top)
   · rw [TildeTensor.topSec_add]
     exact add_mem hx hy
 
 /-- Conversely every global section of `𝓘^k B̃` is the canonical section of an element of
 `I^k B`. -/
-private lemma exists_topSec_eq (z : Γ(tilde B, ⊤))
-    (hz : z ∈ (idealPowerMultiple J k (tilde B)).toSubmodule.obj (op ⊤)) :
+private lemma exists_topSec_eq (z : Γ(AlgebraicGeometry.tilde B, ⊤))
+    (hz : z ∈ (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).toSubmodule.obj (op ⊤)) :
     ∃ b ∈ globalIdeal J ^ k • (⊤ : Submodule R B), TildeTensor.topSec B b = z := by
-  rw [Stacks.AlgebraicGeometry.IdealPowerComparison.obj_idealPowerMultiple J k (tilde B)
-    ⟨⊤, isAffineOpen_top (Spec R)⟩] at hz
+  rw [Stacks.AlgebraicGeometry.IdealPowerComparison.obj_idealPowerMultiple J k (AlgebraicGeometry.tilde B)
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩] at hz
   have hsurj : Function.Surjective (TildeTensor.topSec B) :=
-    (ConcreteCategory.bijective_of_isIso (tilde.toOpen B ⊤)).2
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.tilde.toOpen B ⊤)).2
   refine Submodule.smul_induction_on hz (fun r hr z _ => ?_) (fun x y hx hy => ?_)
   · obtain ⟨a, ha, rfl⟩ := exists_cTop_eq J k r hr
     obtain ⟨b, rfl⟩ := hsurj z
@@ -534,37 +536,37 @@ private lemma exists_topSec_eq (z : Γ(tilde B, ⊤))
 /-- `f ↦ f̃` on global sections: the adjoint of `tilde.map g` is `g` followed by the canonical
 global sections. -/
 private lemma tildeAdjoint_apply (a : A) :
-    ((tilde.adjunction.homEquiv A (tilde B)) (tilde.map g)).hom a = TildeTensor.topSec B (g a) :=
-  (congrArg (fun φ : A ⟶ moduleSpecΓFunctor.obj (tilde B) => φ.hom a)
-    (tilde.adjunction.homEquiv_unit A (tilde B) (tilde.map g))).trans
+    ((AlgebraicGeometry.tilde.adjunction.homEquiv A (AlgebraicGeometry.tilde B)) (AlgebraicGeometry.tilde.map g)).hom a = TildeTensor.topSec B (g a) :=
+  (congrArg (fun φ : A ⟶ AlgebraicGeometry.moduleSpecΓFunctor.obj (AlgebraicGeometry.tilde B) => φ.hom a)
+    (AlgebraicGeometry.tilde.adjunction.homEquiv_unit A (AlgebraicGeometry.tilde B) (AlgebraicGeometry.tilde.map g))).trans
     (TildeTensor.toOpen_map_app_apply g ⊤ a)
 
 /-- The global sections of `𝓘^k B̃ ⟶ B̃` are injective. -/
 private lemma injective_gammaMap_ι :
-    Function.Injective (moduleSpecΓFunctor.map
-      (idealPowerMultiple J k (tilde B)).ι).hom :=
+    Function.Injective (AlgebraicGeometry.moduleSpecΓFunctor.map
+      (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).ι).hom :=
   fun _ _ h => Subtype.val_injective h
 
 variable {k g} in
 /-- For `g : A ⟶ B` with image in `I^k B`, the morphism `A ⟶ Γ(𝓘^k B̃)` it induces. -/
 private def tildeIdealPowerSections
     (hg : LinearMap.range g.hom ≤ globalIdeal J ^ k • (⊤ : Submodule R B)) :
-    A ⟶ moduleSpecΓFunctor.obj
-      ((idealPowerMultiple J k (tilde B)).toSheafOfModules : (Spec R).Modules) :=
-  let L3 := (moduleSpecΓFunctor.map (idealPowerMultiple J k (tilde B)).ι).hom
-  let f0 := ((tilde.adjunction.homEquiv A (tilde B)) (tilde.map g)).hom
+    A ⟶ AlgebraicGeometry.moduleSpecΓFunctor.obj
+      ((idealPowerMultiple J k (AlgebraicGeometry.tilde B)).toSheafOfModules : (AlgebraicGeometry.Spec R).Modules) :=
+  let L3 := (AlgebraicGeometry.moduleSpecΓFunctor.map (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).ι).hom
+  let f0 := ((AlgebraicGeometry.tilde.adjunction.homEquiv A (AlgebraicGeometry.tilde B)) (AlgebraicGeometry.tilde.map g)).hom
   have hf0 : ∀ a, f0 a ∈ LinearMap.range L3 := fun a =>
     ⟨(⟨f0 a, (tildeAdjoint_apply g a).symm ▸
         topSec_mem_idealPowerMultiple J k (g a) (hg (LinearMap.mem_range_self _ a))⟩ :
-      ↥((idealPowerMultiple J k (tilde B)).toSubmodule.obj (op ⊤))), rfl⟩
+      ↥((idealPowerMultiple J k (AlgebraicGeometry.tilde B)).toSubmodule.obj (op ⊤))), rfl⟩
   ModuleCat.homEquiv.symm ((LinearEquiv.ofInjective L3 (injective_gammaMap_ι J k)).symm.toLinearMap
     ∘ₗ f0.codRestrict (LinearMap.range L3) hf0)
 
 variable {k g} in
 private lemma tildeIdealPowerSections_comp
     (hg : LinearMap.range g.hom ≤ globalIdeal J ^ k • (⊤ : Submodule R B)) :
-    tildeIdealPowerSections J hg ≫ moduleSpecΓFunctor.map (idealPowerMultiple J k (tilde B)).ι =
-      (tilde.adjunction.homEquiv A (tilde B)) (tilde.map g) := by
+    tildeIdealPowerSections J hg ≫ AlgebraicGeometry.moduleSpecΓFunctor.map (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).ι =
+      (AlgebraicGeometry.tilde.adjunction.homEquiv A (AlgebraicGeometry.tilde B)) (AlgebraicGeometry.tilde.map g) := by
   ext a
   exact LinearEquiv.ofInjective_symm_apply (h := injective_gammaMap_ι J k) _ _
 
@@ -572,16 +574,16 @@ variable {k g} in
 /-- For `g : A ⟶ B` with image in `I^k B`, the morphism `Ã ⟶ 𝓘^k B̃` through which `g̃` factors. -/
 private def tildeIdealPowerHom
     (hg : LinearMap.range g.hom ≤ globalIdeal J ^ k • (⊤ : Submodule R B)) :
-    tilde A ⟶ ((idealPowerMultiple J k (tilde B)).toSheafOfModules : (Spec R).Modules) :=
-  (tilde.adjunction.homEquiv A _).symm (tildeIdealPowerSections J hg)
+    AlgebraicGeometry.tilde A ⟶ ((idealPowerMultiple J k (AlgebraicGeometry.tilde B)).toSheafOfModules : (AlgebraicGeometry.Spec R).Modules) :=
+  (AlgebraicGeometry.tilde.adjunction.homEquiv A _).symm (tildeIdealPowerSections J hg)
 
 variable {k g} in
 private lemma tildeIdealPowerHom_ι
     (hg : LinearMap.range g.hom ≤ globalIdeal J ^ k • (⊤ : Submodule R B)) :
-    tildeIdealPowerHom J hg ≫ (idealPowerMultiple J k (tilde B)).ι = tilde.map g :=
-  (tilde.adjunction.homEquiv A (tilde B)).injective <|
-    (tilde.adjunction.homEquiv_naturality_right _ _).trans
-      ((congrArg (· ≫ moduleSpecΓFunctor.map (idealPowerMultiple J k (tilde B)).ι)
+    tildeIdealPowerHom J hg ≫ (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).ι = AlgebraicGeometry.tilde.map g :=
+  (AlgebraicGeometry.tilde.adjunction.homEquiv A (AlgebraicGeometry.tilde B)).injective <|
+    (AlgebraicGeometry.tilde.adjunction.homEquiv_naturality_right _ _).trans
+      ((congrArg (· ≫ AlgebraicGeometry.moduleSpecΓFunctor.map (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).ι)
         (Equiv.apply_symm_apply _ _)).trans (tildeIdealPowerSections_comp J hg))
 
 variable {k g} in
@@ -590,21 +592,21 @@ isomorphism: on global sections it is `A ≅ I^k B = Γ(𝓘^k B̃)`. -/
 private lemma isIso_tildeIdealPowerHom (hinj : Function.Injective g.hom)
     (hrange : LinearMap.range g.hom = globalIdeal J ^ k • (⊤ : Submodule R B)) :
     IsIso (tildeIdealPowerHom J hrange.le) := by
-  have : ((idealPowerMultiple J k (tilde B)).toSheafOfModules :
-      (Spec R).Modules).IsQuasicoherent :=
+  have : ((idealPowerMultiple J k (AlgebraicGeometry.tilde B)).toSheafOfModules :
+      (AlgebraicGeometry.Spec R).Modules).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.IdealPowerComparison.isQuasicoherent_idealPowerMultiple J k _
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_moduleSpecΓ _ ?_
   let h := tildeIdealPowerSections J hrange.le
-  have e : tilde.adjunction.unit.app A ≫ moduleSpecΓFunctor.map (tildeIdealPowerHom J hrange.le) =
+  have e : AlgebraicGeometry.tilde.adjunction.unit.app A ≫ AlgebraicGeometry.moduleSpecΓFunctor.map (tildeIdealPowerHom J hrange.le) =
       h :=
-    (tilde.adjunction.homEquiv_unit A _ (tildeIdealPowerHom J hrange.le)).symm.trans
+    (AlgebraicGeometry.tilde.adjunction.homEquiv_unit A _ (tildeIdealPowerHom J hrange.le)).symm.trans
       (Equiv.apply_symm_apply _ _)
-  have hcomp : ∀ a, (moduleSpecΓFunctor.map (idealPowerMultiple J k (tilde B)).ι).hom (h.hom a) =
+  have hcomp : ∀ a, (AlgebraicGeometry.moduleSpecΓFunctor.map (idealPowerMultiple J k (AlgebraicGeometry.tilde B)).ι).hom (h.hom a) =
       TildeTensor.topSec B (g a) := fun a =>
-    (congrArg (fun φ : A ⟶ moduleSpecΓFunctor.obj (tilde B) => φ.hom a)
+    (congrArg (fun φ : A ⟶ AlgebraicGeometry.moduleSpecΓFunctor.obj (AlgebraicGeometry.tilde B) => φ.hom a)
       (tildeIdealPowerSections_comp J hrange.le)).trans (tildeAdjoint_apply g a)
   have htop : Function.Bijective (TildeTensor.topSec B) :=
-    ConcreteCategory.bijective_of_isIso (tilde.toOpen B ⊤)
+    ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.tilde.toOpen B ⊤)
   have hh : IsIso h := by
     rw [ConcreteCategory.isIso_iff_bijective]
     refine ⟨fun a a' haa => hinj (htop.1 ?_), fun y => ?_⟩
@@ -614,12 +616,12 @@ private lemma isIso_tildeIdealPowerHom (hinj : Function.Injective g.hom)
       rw [← hrange] at hb
       obtain ⟨a, rfl⟩ := hb
       exact ⟨a, injective_gammaMap_ι J k ((hcomp a).trans hby)⟩
-  have hc : IsIso (tilde.adjunction.unit.app A ≫
-      moduleSpecΓFunctor.map (tildeIdealPowerHom J hrange.le)) := by
+  have hc : IsIso (AlgebraicGeometry.tilde.adjunction.unit.app A ≫
+      AlgebraicGeometry.moduleSpecΓFunctor.map (tildeIdealPowerHom J hrange.le)) := by
     rw [e]
     exact hh
-  exact @IsIso.of_isIso_comp_left _ _ _ _ _ (tilde.adjunction.unit.app A)
-    (moduleSpecΓFunctor.map (tildeIdealPowerHom J hrange.le)) inferInstance hc
+  exact @IsIso.of_isIso_comp_left _ _ _ _ _ (AlgebraicGeometry.tilde.adjunction.unit.app A)
+    (AlgebraicGeometry.moduleSpecΓFunctor.map (tildeIdealPowerHom J hrange.le)) inferInstance hc
 
 end TildeIdealPower
 
@@ -650,48 +652,48 @@ private lemma injective_image_ι_f :
 /-- **The associated sheaf of `I^{n+1} N^i` is `𝓘^{n+1} Ñ^i`**, for the ideal of global sections
 `I` of `𝓘`. -/
 private def tildeIdealPowerIso :
-    tilde ((idealPowerComplex N (globalIdeal J) n).X i) ≅
-      ((idealPowerMultiple J (n + 1) (tilde (N.X i))).toSheafOfModules : (Spec R).Modules) :=
+    AlgebraicGeometry.tilde ((idealPowerComplex N (globalIdeal J) n).X i) ≅
+      ((idealPowerMultiple J (n + 1) (AlgebraicGeometry.tilde (N.X i))).toSheafOfModules : (AlgebraicGeometry.Spec R).Modules) :=
   @asIso _ _ _ _ (tildeIdealPowerHom J (range_image_ι_f J n N i).le)
     (isIso_tildeIdealPowerHom J (injective_image_ι_f J n N i) (range_image_ι_f J n N i))
 
 private lemma tildeIdealPowerIso_hom_ι :
-    (tildeIdealPowerIso J n N i).hom ≫ (idealPowerMultiple J (n + 1) (tilde (N.X i))).ι =
-      tilde.map ((image.ι (idealPowerMultiplication N (globalIdeal J) n)).f i) :=
+    (tildeIdealPowerIso J n N i).hom ≫ (idealPowerMultiple J (n + 1) (AlgebraicGeometry.tilde (N.X i))).ι =
+      AlgebraicGeometry.tilde.map ((image.ι (idealPowerMultiplication N (globalIdeal J) n)).f i) :=
   tildeIdealPowerHom_ι J _
 
 /-- The complex of sheaves associated to a complex of `R`-modules. -/
 private abbrev tildeC (N : CochainComplex (ModuleCat.{u} R) ℤ) :
-    CochainComplex (Spec R).Modules ℤ :=
-  ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj N
+    CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ :=
+  ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj N
 
 /-- **The associated complex of `I^{n+1} N` is `𝓘^{n+1} Ñ`.** -/
 private def tildeIdealPowerComplexIso :
     tildeC (idealPowerComplex N (globalIdeal J) n) ≅
       (idealPowerComplexSystem J (tildeC N)).complex (n + 1) :=
   HomologicalComplex.Hom.isoOfComponents (fun i => tildeIdealPowerIso J n N i) fun i j _ => by
-    refine cancel_sheafSubmodule_ι (idealPowerMultiple J (n + 1) (tilde (N.X j))) _ _ ?_
+    refine cancel_sheafSubmodule_ι (idealPowerMultiple J (n + 1) (AlgebraicGeometry.tilde (N.X j))) _ _ ?_
     have hc := ((idealPowerComplexSystem J (tildeC N)).inclusion (n + 1)).comm i j
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg ((tildeIdealPowerIso J n N i).hom ≫ ·) hc.symm).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
-    refine (congrArg (· ≫ tilde.map (N.d i j)) (tildeIdealPowerIso_hom_ι J n N i)).trans ?_
-    refine (tilde.map_comp _ _).symm.trans ?_
-    refine (congrArg tilde.map
+    refine (congrArg (· ≫ AlgebraicGeometry.tilde.map (N.d i j)) (tildeIdealPowerIso_hom_ι J n N i)).trans ?_
+    refine (AlgebraicGeometry.tilde.map_comp _ _).symm.trans ?_
+    refine (congrArg AlgebraicGeometry.tilde.map
       ((image.ι (idealPowerMultiplication N (globalIdeal J) n)).comm i j)).trans ?_
-    refine (tilde.map_comp _ _).trans ?_
-    refine (congrArg (tilde.map _ ≫ ·) (tildeIdealPowerIso_hom_ι J n N j).symm).trans ?_
+    refine (AlgebraicGeometry.tilde.map_comp _ _).trans ?_
+    refine (congrArg (AlgebraicGeometry.tilde.map _ ≫ ·) (tildeIdealPowerIso_hom_ι J n N j).symm).trans ?_
     exact (Category.assoc _ _ _).symm
 
 private lemma tildeIdealPowerComplexIso_hom_inclusion :
     (tildeIdealPowerComplexIso J n N).hom ≫
         (idealPowerComplexSystem J (tildeC N)).inclusion (n + 1) =
-      ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (image.ι (idealPowerMultiplication N (globalIdeal J) n)) := by
   ext i : 1
   exact tildeIdealPowerIso_hom_ι J n N i
 
-private lemma mono_idealPowerComplexSystem_inclusion (F : CochainComplex (Spec R).Modules ℤ)
+private lemma mono_idealPowerComplexSystem_inclusion (F : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ)
     (m : ℕ) : Mono ((idealPowerComplexSystem J F).inclusion m) :=
   HomologicalComplex.mono_of_mono_f _ fun i =>
     SheafOfModules.Submodule.instMonoι (idealPowerMultiple J m (F.X i))
@@ -702,11 +704,11 @@ private lemma tildeIdealPowerComplexIso_naturality {M : CochainComplex (ModuleCa
     (p : N ⟶ M) :
     (tildeIdealPowerComplexIso J n N).hom ≫
         DeligneTriangle.idealPowerComplexMap J
-          (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map p) (n + 1) =
-      ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map p) (n + 1) =
+      ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (idealPowerComplexMap p (globalIdeal J) n) ≫ (tildeIdealPowerComplexIso J n M).hom := by
   have := mono_idealPowerComplexSystem_inclusion J (tildeC M) (n + 1)
-  let T := (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
+  let T := (AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
   apply (cancel_mono ((idealPowerComplexSystem J (tildeC M)).inclusion (n + 1))).1
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) (DeligneTriangle.idealPowerComplexMap_comp_inclusion J (T.map p)
@@ -723,11 +725,11 @@ private lemma tildeIdealPowerComplexIso_naturality {M : CochainComplex (ModuleCa
 private lemma tildeIdealPowerComplexIso_transition :
     (tildeIdealPowerComplexIso J (n + 1) N).hom ≫
         (idealPowerComplexSystem J (tildeC N)).transition (n + 1) =
-      ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (idealPowerComplexTransition N (globalIdeal J) n) ≫
         (tildeIdealPowerComplexIso J n N).hom := by
   have := mono_idealPowerComplexSystem_inclusion J (tildeC N) (n + 1)
-  let T := (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
+  let T := (AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
   apply (cancel_mono ((idealPowerComplexSystem J (tildeC N)).inclusion (n + 1))).1
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) ((idealPowerComplexSystem J (tildeC N)).transition_include
@@ -751,22 +753,22 @@ system `(𝓘^{n+1} Ñ)_n` of `D(𝒪_{Spec R})`. -/
 private def tildeIdealPowerSystemHom :
     Stacks.AdicSystem.IdealPowerTensorComparison.idealPowerSystem N (globalIdeal J)
         (idealPowerComplexTransition N (globalIdeal J)) ⋙
-        (tilde.functor R).mapDerivedCategory ⟶
+        (AlgebraicGeometry.tilde.functor R).mapDerivedCategory ⟶
       Stacks.AdicSystem.DerivedReductionProIso.successorOp ⋙
         (DeligneTriangle.idealPowerComplexFunctor J (tildeC N) ⋙ DerivedCategory.Q) :=
   NatTrans.ofOpSequence
-    (fun n => (tilde.functor R).mapDerivedCategoryFactors.hom.app
+    (fun n => (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom.app
         (idealPowerComplex N (globalIdeal J) n) ≫
       DerivedCategory.Q.map (tildeIdealPowerComplexIso J n N).hom)
     (fun n => by
-      let T := (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
-      let fac := (tilde.functor R).mapDerivedCategoryFactors.hom
+      let T := (AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
+      let fac := (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom
       have h1 : (Stacks.AdicSystem.IdealPowerTensorComparison.idealPowerSystem N (globalIdeal J)
           (idealPowerComplexTransition N (globalIdeal J))
-          ⋙ (tilde.functor R).mapDerivedCategory).map (homOfLE (Nat.le_succ n)).op =
-          (tilde.functor R).mapDerivedCategory.map
+          ⋙ (AlgebraicGeometry.tilde.functor R).mapDerivedCategory).map (homOfLE (Nat.le_succ n)).op =
+          (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map
             (DerivedCategory.Q.map (idealPowerComplexTransition N (globalIdeal J) n)) :=
-        congrArg (tilde.functor R).mapDerivedCategory.map
+        congrArg (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map
           (Functor.ofOpSequence_map_homOfLE_succ _ n)
       have h2 : (Stacks.AdicSystem.DerivedReductionProIso.successorOp ⋙
           (DeligneTriangle.idealPowerComplexFunctor J (tildeC N) ⋙ DerivedCategory.Q)).map
@@ -781,28 +783,28 @@ private def tildeIdealPowerSystemHom :
 
 private lemma tildeIdealPowerSystemHom_app (n : ℕ) :
     (tildeIdealPowerSystemHom J N).app (op n) =
-      (tilde.functor R).mapDerivedCategoryFactors.hom.app (idealPowerComplex N (globalIdeal J) n) ≫
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom.app (idealPowerComplex N (globalIdeal J) n) ≫
         DerivedCategory.Q.map (tildeIdealPowerComplexIso J n N).hom :=
   NatTrans.ofOpSequence_app _ _ (op n)
 
 private lemma isIso_tildeIdealPowerSystemHom_app (n : ℕ) :
     IsIso ((tildeIdealPowerSystemHom J N).app (op n)) := by
   rw [tildeIdealPowerSystemHom_app]
-  exact (((tilde.functor R).mapDerivedCategoryFactors.app _) ≪≫
+  exact (((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app _) ≪≫
     DerivedCategory.Q.mapIso (tildeIdealPowerComplexIso J n N)).isIso_hom
 
 variable {N} in
 private lemma tildeIdealPowerSystemHom_comm {M : CochainComplex (ModuleCat.{u} R) ℤ}
     (p : N ⟶ M) :
     Functor.whiskerRight (idealPowerSystemMap p (globalIdeal J))
-        (tilde.functor R).mapDerivedCategory ≫ tildeIdealPowerSystemHom J M =
+        (AlgebraicGeometry.tilde.functor R).mapDerivedCategory ≫ tildeIdealPowerSystemHom J M =
       tildeIdealPowerSystemHom J N ≫
         Functor.whiskerLeft Stacks.AdicSystem.DerivedReductionProIso.successorOp
           (Functor.whiskerRight (DeligneTriangle.idealPowerComplexMapNatTrans J
-            (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map p))
+            (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map p))
             DerivedCategory.Q) := by
   ext ⟨n⟩
-  let fac := (tilde.functor R).mapDerivedCategoryFactors.hom
+  let fac := (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom
   refine ((NatTrans.comp_app _ _ _).trans ?_).trans (NatTrans.comp_app _ _ _).symm
   rw [tildeIdealPowerSystemHom_app, tildeIdealPowerSystemHom_app]
   exact comp_comp_eq_of_naturality DerivedCategory.Q (tildeIdealPowerComplexIso_naturality J n p)
@@ -815,7 +817,7 @@ private lemma hasProInv_idealPowerComplexMapNatTrans_tilde
     {P M : CochainComplex (ModuleCat.{u} R) ℤ} (p : P ⟶ M)
     (halg : HasProInv (idealPowerSystemMap p (globalIdeal J))) :
     HasProInv (Functor.whiskerRight (DeligneTriangle.idealPowerComplexMapNatTrans J
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map p))
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map p))
         DerivedCategory.Q) := by
   apply hasProInv_of_whiskerLeft_successor
   have : ∀ X, IsIso ((tildeIdealPowerSystemHom J P).app X) := fun X =>
@@ -826,7 +828,7 @@ private lemma hasProInv_idealPowerComplexMapNatTrans_tilde
   have := NatIso.isIso_of_isIso_app (tildeIdealPowerSystemHom J M)
   refine CategoryTheory.ProSeq.proInverse_of_natIso _ _
     (asIso (tildeIdealPowerSystemHom J P)).symm (asIso (tildeIdealPowerSystemHom J M)).symm ?_
-    (hasProInv_whiskerRight halg (tilde.functor R).mapDerivedCategory)
+    (hasProInv_whiskerRight halg (AlgebraicGeometry.tilde.functor R).mapDerivedCategory)
   refine Eq.symm ((Iso.inv_comp_eq _).2 ?_)
   refine Eq.trans ?_ (Category.assoc _ _ _)
   exact ((Iso.eq_comp_inv _).2 (tildeIdealPowerSystemHom_comm J p))
@@ -837,7 +839,7 @@ section Main
 
 open Stacks.AdicSystem.IdealPowerTensorComparison
 
-private lemma idealPowerComplexMapNatTrans_comp {F G H : CochainComplex (Spec R).Modules ℤ}
+private lemma idealPowerComplexMapNatTrans_comp {F G H : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ}
     (f : F ⟶ G) (g : G ⟶ H) :
     Functor.whiskerRight (DeligneTriangle.idealPowerComplexMapNatTrans J (f ≫ g))
         DerivedCategory.Q =
@@ -859,7 +861,7 @@ private lemma isIso_derivedTensorIdealPowerMap_tilde (P : CochainComplex (Module
   have hrow : IsIso (idealPowerRowMap J n (tildeC P)) := by
     have : ∀ i, IsIso ((idealPowerRowMap J n (tildeC P)).f i) := fun i =>
       have := hP i
-      isIso_idealPowerTensorMul_of_flat J n (tilde (P.X i))
+      isIso_idealPowerTensorMul_of_flat J n (AlgebraicGeometry.tilde (P.X i))
         (Module.Flat.of_linearEquiv (TildeTensor.topEquiv (P.X i)).symm)
     exact HomologicalComplex.Hom.isIso_of_components _
   exact @IsIso.comp_isIso _ _ _ _ _ _ _
@@ -876,8 +878,8 @@ quasi-coherent sheaf of ideals on `Spec R` and `𝓕^•` a bounded complex of c
 `AlgebraicGeometry.derivedTensorIdealPowerNatTrans` have pro-inverses in `D(𝒪_{Spec R})`: each
 level acquires a two-sided inverse after passing to a later level. -/
 public theorem proInverse_derivedTensorIdealPowerNatTrans_spec (R : CommRingCat.{u})
-    [IsNoetherianRing R] (J : (Spec R).IdealSheafData) (F : CochainComplex (Spec R).Modules ℤ)
-    (hcoh : ∀ i, (F.X i).IsCoherent) (hge : ∃ a, F.IsStrictlyGE a)
+    [IsNoetherianRing R] (J : (AlgebraicGeometry.Spec R).IdealSheafData) (F : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ)
+    (hcoh : ∀ i, (Root.SheafOfModules.IsCoherent (F.X i))) (hge : ∃ a, F.IsStrictlyGE a)
     (hle : ∃ b, F.IsStrictlyLE b) :
     ∀ n : ℕ, ∃ (m : ℕ) (h : n ≤ m)
       (s : (Functor.ofOpSequence (idealPowerComplexSystem J F).transition ⋙
@@ -890,9 +892,9 @@ public theorem proInverse_derivedTensorIdealPowerNatTrans_spec (R : CommRingCat.
             DerivedCategory.Q).map (homOfLE h).op := by
   have hq : ∀ i, (F.X i).IsQuasicoherent := fun i =>
     have := hcoh i
-    _root_.isQuasicoherent_of_isCoherent (F.X i)
+    isQuasicoherent_of_isCoherent (F.X i)
   let M : CochainComplex (ModuleCat.{u} R) ℤ :=
-    (moduleSpecΓFunctor.mapHomologicalComplex (ComplexShape.up ℤ)).obj F
+    (AlgebraicGeometry.moduleSpecΓFunctor.mapHomologicalComplex (ComplexShape.up ℤ)).obj F
   let c : tildeC M ≅ F := Stacks.AffineTilde.tildeGammaComplexIso F fun i =>
     have := hq i
     inferInstance
@@ -901,10 +903,10 @@ public theorem proInverse_derivedTensorIdealPowerNatTrans_spec (R : CommRingCat.
     obtain ⟨b, hb⟩ := hle
     refine ⟨a, b, ?_, ?_⟩
     · rw [CochainComplex.isStrictlyGE_iff]
-      exact fun i hi => Functor.map_isZero (moduleSpecΓFunctor (R := R))
+      exact fun i hi => Functor.map_isZero (AlgebraicGeometry.moduleSpecΓFunctor (R := R))
         (F.isZero_of_isStrictlyGE a i hi)
     · rw [CochainComplex.isStrictlyLE_iff]
-      exact fun i hi => Functor.map_isZero (moduleSpecΓFunctor (R := R))
+      exact fun i hi => Functor.map_isZero (AlgebraicGeometry.moduleSpecΓFunctor (R := R))
         (F.isZero_of_isStrictlyLE b i hi)
   have hMfinite : ∀ i : ℤ, Module.Finite R (M.X i) := fun i =>
     have := hq i
@@ -920,21 +922,21 @@ public theorem proInverse_derivedTensorIdealPowerNatTrans_spec (R : CommRingCat.
     StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P b fun i =>
       have := (hPfinite i).2
       inferInstance
-  let T := (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
+  let T := (AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
   let π : tildeC P ⟶ F := T.map p ≫ c.hom
   have hQp : IsIso (DerivedCategory.Q.map (T.map p)) := by
-    let fac := (tilde.functor R).mapDerivedCategoryFactors.hom
+    let fac := (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom
     have hnat := fac.naturality p
     have := hp
     have h1 : IsIso (fac.app P ≫ DerivedCategory.Q.map (T.map p)) := by
       change IsIso (fac.app P ≫ (T ⋙ DerivedCategory.Q).map p)
       rw [← hnat]
       exact @IsIso.comp_isIso _ _ _ _ _ _ _
-        (Functor.map_isIso (F := (tilde.functor R).mapDerivedCategory)
+        (Functor.map_isIso (F := (AlgebraicGeometry.tilde.functor R).mapDerivedCategory)
           (f := DerivedCategory.Q.map p))
-        ((tilde.functor R).mapDerivedCategoryFactors.app M).isIso_hom
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app M).isIso_hom
     exact @IsIso.of_isIso_comp_left _ _ _ _ _ (fac.app P) _
-      ((tilde.functor R).mapDerivedCategoryFactors.app P).isIso_hom h1
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app P).isIso_hom h1
   have hQπ : IsIso (DerivedCategory.Q.map π) := by
     have e : DerivedCategory.Q.map π =
         DerivedCategory.Q.map (T.map p) ≫ DerivedCategory.Q.map c.hom :=
@@ -959,3 +961,4 @@ public theorem proInverse_derivedTensorIdealPowerNatTrans_spec (R : CommRingCat.
 end AlgebraicGeometry
 
 end
+end Stacks

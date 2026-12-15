@@ -72,16 +72,18 @@ Noetherianity of `A` comes from the monomial filtration, not from `X`.
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-! ### Transport along an equality of ideal sheaves -/
 
@@ -89,16 +91,16 @@ variable {X : Scheme.{u}} (D : X.IdealSheafData)
 sheaves. Two equal ideal sheaves that are not the same term cut out different terms, so their
 restricted twists are different terms with the same sections. -/
 def castSections {I J : X.IdealSheafData} (h : I = J) :
-    Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I),
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I),
         (⊤ : D.subscheme.Opens)) ≃+
-      Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
         (⊤ : D.subscheme.Opens)) := by
   subst h; exact AddEquiv.refl _
 
 /-- The transport along an equality of an ideal sheaf with itself is the identity: proofs are
 irrelevant, so such an equality is `rfl` and the transport is `AddEquiv.refl`. -/
 theorem castSections_rfl {I : X.IdealSheafData} (h : I = I)
-    (y : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I),
+    (y : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I),
       (⊤ : D.subscheme.Opens))) :
     castSections D h y = y := rfl
 
@@ -109,7 +111,7 @@ read through the transport. -/
 theorem gradedSectionsHom_castSections [IsEffectiveCartierDivisor D] {J : X.IdealSheafData}
     [IsEffectiveCartierDivisor J] {N : ℕ} (hJ : J = D ^ (N + 1))
     (h : D * J = D ^ (N + 1 + 1))
-    (y : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
+    (y : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
       (⊤ : D.subscheme.Opens))) :
     gradedSectionsHom D N (castSections D hJ y) = gradedSectionsHomOfEq D J h y := by
   subst hJ
@@ -124,9 +126,9 @@ membership in
 `AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsDegreeOneProducts` asks for. -/
 theorem castSections_restrictedIdealMulSections_mem [IsEffectiveCartierDivisor D] {p : ℕ}
     (h : D ^ 1 * D ^ (p + 1) = D ^ (p + 1 + 1))
-    (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ 1)),
+    (a : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ 1)),
       (⊤ : D.subscheme.Opens)))
-    (b : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1))),
+    (b : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1))),
       (⊤ : D.subscheme.Opens))) :
     castSections D h
         (restrictedIdealMulSections D (D ^ 1) (D ^ (p + 1)) inferInstance a b) ∈
@@ -152,12 +154,12 @@ inside the proof the equation is substituted away first, and the set is opaque. 
 theorem mem_closure_of_castSections_restrictedIdealMulSections_mem
     [IsEffectiveCartierDivisor D] (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ)
     {J : X.IdealSheafData} (hJ : D ^ 1 * D ^ n = J)
-    (T : Set Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
+    (T : Set Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
       (⊤ : D.subscheme.Opens)))
     (hT : ∀ a b, castSections D hJ
       (restrictedIdealMulSections D (D ^ 1) (D ^ n) inferInstance a b) ∈
         AddSubgroup.closure T)
-    (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J),
       (⊤ : D.subscheme.Opens))) :
     x ∈ AddSubgroup.closure T := by
   subst hJ
@@ -177,7 +179,7 @@ of a degree-one product is
 `AlgebraicGeometry.Scheme.IdealSheafData.castSections_restrictedIdealMulSections_mem`. -/
 theorem mem_closure_gradedSectionsDegreeOneProducts [IsEffectiveCartierDivisor D]
     (hE : IsExceptionalCurveOfFirstKind D k e) (p : ℕ)
-    (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1 + 1))),
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1 + 1))),
       (⊤ : D.subscheme.Opens))) :
     x ∈ AddSubgroup.closure (gradedSectionsDegreeOneProducts D p) := by
   have h : D ^ 1 * D ^ (p + 1) = D ^ (p + 1 + 1) :=
@@ -216,7 +218,7 @@ variable (k : Type u) [Field k] {e : projectiveLineProj k ≅ D.subscheme}
 kind on a Noetherian scheme, the ring of compatible global functions on the infinitesimal
 thickenings is a Noetherian complete local ring. -/
 @[stacks 0C2K "the complete Noetherian local clause, unconditionally"]
-public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing_of_monomialData [IsNoetherian X]
+public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing_of_monomialData [AlgebraicGeometry.IsNoetherian X]
     (hE : IsExceptionalCurveOfFirstKind D k e) :
     IsNoetherianCompleteLocalRing (formalNeighborhoodRing D) :=
   formalNeighborhoodRing_isNoetherianCompleteLocalRing D
@@ -224,7 +226,7 @@ public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing_of_monomialD
 
 /-- **Stacks 0C2K, the regularity clause.** -/
 @[stacks 0C2K "the regularity clause, unconditionally"]
-public theorem isRegularLocalRing_formalNeighborhoodRing_of_monomialData [IsNoetherian X]
+public theorem isRegularLocalRing_formalNeighborhoodRing_of_monomialData [AlgebraicGeometry.IsNoetherian X]
     (hE : IsExceptionalCurveOfFirstKind D k e) :
     IsRegularLocalRing (formalNeighborhoodRing D) :=
   formalNeighborhoodRing_isRegularLocalRing D
@@ -232,7 +234,7 @@ public theorem isRegularLocalRing_formalNeighborhoodRing_of_monomialData [IsNoet
 
 /-- **Stacks 0C2K, the dimension clause.** -/
 @[stacks 0C2K "the dimension clause, unconditionally"]
-public theorem ringKrullDim_formalNeighborhoodRing_eq_two_of_monomialData [IsNoetherian X]
+public theorem ringKrullDim_formalNeighborhoodRing_eq_two_of_monomialData [AlgebraicGeometry.IsNoetherian X]
     (hE : IsExceptionalCurveOfFirstKind D k e) :
     ringKrullDim (formalNeighborhoodRing D) = 2 :=
   formalNeighborhoodRing_ringKrullDim D
@@ -242,7 +244,7 @@ public theorem ringKrullDim_formalNeighborhoodRing_eq_two_of_monomialData [IsNoe
 `(n + 1)`-st thickening is the `(n + 1)`-st power of the maximal ideal. -/
 @[stacks 0C2K "the projection-kernel clause, unconditionally"]
 public theorem ker_formalNeighborhoodProjection_eq_maximalIdeal_pow_of_monomialData
-    [IsNoetherian X] (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ) :
+    [AlgebraicGeometry.IsNoetherian X] (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ) :
     letI : IsLocalRing (formalNeighborhoodRing D) :=
       (ExceptionalMonomialData.ofIsExceptionalCurveOfFirstKind k hE).monomialFiltration.isLocalRing
     RingHom.ker (formalNeighborhoodProjection D n) =
@@ -254,3 +256,4 @@ public theorem ker_formalNeighborhoodProjection_eq_maximalIdeal_pow_of_monomialD
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

@@ -25,9 +25,10 @@ itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksDraft.PseudoCoherence
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory
 open scoped ZeroObject
 
 -- We use the standard construction of the derived category of an abelian category, which
@@ -113,7 +114,7 @@ private lemma homologyRange_tensorProductComparison_of_finite_terms
     (R : Type u) [CommRing R] [Small.{v} R]
     (T : DerivedTensorProduct.{u, v} R) (P : DerivedProducts.{u, v} R)
     (E : CochainComplex (ModuleCat.{v} (SmallRing.{u, v} R)) ℤ)
-    (hE : E.KFlat) (m : ℤ)
+    (hE : (Stacks.CochainComplex.KFlat E)) (m : ℤ)
     (hi : ∀ i, m < i → Module.FinitePresentation (SmallRing.{u, v} R) (E.X i))
     (hm : Module.Finite (SmallRing.{u, v} R) (E.X m))
     (A : Type v) (Q : A → ModuleCat.{v} (SmallRing.{u, v} R)) :
@@ -407,7 +408,7 @@ private lemma homologyRange_tensorProductComparison_of_isPseudoCoherentFrom
   have hflat (i : ℤ) : Module.Flat (SmallRing.{u, v} R) (E.X i) := by
     have := hp i
     infer_instance
-  have hkflat : E.KFlat := kFlat_of_flat_of_isStrictlyLE E b
+  have hkflat : (Stacks.CochainComplex.KFlat E) := kFlat_of_flat_of_isStrictlyLE E b
   apply (homologyRange_tensorProductComparison_iff_of_iso R T P e m A Q).mp
   apply homologyRange_tensorProductComparison_of_finite_terms R T P E hkflat m
   · exact fun i hi => finitePresentation_of_finiteFree (hf i hi.le)
@@ -688,7 +689,7 @@ private lemma isPseudoCoherentFrom_of_homologyRange_tensorRingPowerComparison
   obtain ⟨E, hEb, hEp, ⟨e⟩⟩ := exists_projective_representative_le K.obj b
   have hEp' (i : ℤ) : Projective (E.X i) := hEp i
   have hEf (i : ℤ) : Module.Flat (SmallRing.{u, v} R) (E.X i) := inferInstance
-  have hflat : E.KFlat := kFlat_of_flat_of_isStrictlyLE E b
+  have hflat : (Stacks.CochainComplex.KFlat E) := kFlat_of_flat_of_isStrictlyLE E b
   have hE : RingPowerHomologyRange E m := by
     intro A
     have hβ := (homologyRange_tensorRingPowerComparison_iff R T P K.obj m A).mp (hK A)
@@ -756,3 +757,4 @@ theorem pseudoCoherent_iff_derivedTensor_preserves_products
   · exact isPseudoCoherentFrom_of_homologyRange_tensorRingPowerComparison R T P K m
 
 end StacksDraft.PseudoCoherence
+end Stacks

@@ -58,7 +58,7 @@ forms `c_{i₀…i_q}` along `g'` and restricting them to `g'⁻¹U_{i₀} ∩ �
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry ComplexShape
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.LerayCupPairing (restrictGlobal)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
@@ -66,7 +66,7 @@ open Stacks.Cohomology.CechDerived (cechBicomplex cechAugmentationInt)
 open Stacks.Cohomology.CechRefinement (cechBicomplexRefinementMap cechComplexRefinementMapInt
   cechComplexRefinementMap cechComplexRefinementMap_comp_map_π
   cechComplexRefinementMapInt_naturality pushforwardCounit cechAugmentationInt_pushforwardCounit)
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 open Stacks.Cech.Hypercohomology (singlePlus cochainOfAt sliceCochain cocycleClass)
 open Stacks.Cohomology.CechSheaf (abSections coverObject SectionRing)
 open Stacks.Cech.LinearCupProduct (ιTotalCechTo)
@@ -289,7 +289,7 @@ theorem cechPullbackHomology_homologyπ (K' : CochainComplex (Modules Z') ℤ) (
     (homologyMap_sectionsToTotalCech_comp_cechPullbackHomology h U hU hU' K' n)
     (((((Cech.Linear.sectionsComplexFunctor Z'.carrier (ringCatSheaf Z') ⊤).obj
       K').sc n).map (restrictGlobal h)).homologyπ.hom s)
-  have h2 := ConcreteCategory.congr_hom (ShortComplex.homologyπ_comp_mapHomologyIso_hom
+  have h2 := ConcreteCategory.congr_hom (CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom
     (((Cech.Linear.sectionsComplexFunctor Z'.carrier (ringCatSheaf Z') ⊤).obj K').sc n)
     (restrictGlobal h)) s
   exact h1.trans (congrArg (HomologicalComplex.homologyMap
@@ -324,7 +324,7 @@ theorem cechPullbackHomology_cocycleClass (K' : CochainComplex (Modules Z') ℤ)
       (n + 1))).trans ((Category.assoc _ _ _).symm.trans ((eq_whisker hw _).trans zero_comp)))
   have e0 := ConcreteCategory.congr_hom (Stacks.Cech.Hypercohomology.cocycleClass_comp_homologyMap
     (cechPullbackTotalMap h U hU hU' K') n w hw) 1
-  have e2 := ConcreteCategory.congr_hom (ShortComplex.homologyπ_comp_mapHomologyIso_hom
+  have e2 := ConcreteCategory.congr_hom (CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom
     (((Cech.Linear.totalCechComplexFunctor Z'.carrier (ringCatSheaf Z') ⊤
       (fun i => (Opens.map h.hom.base).obj (U i)) hU').obj K').sc n) (restrictGlobal h))
     ((HomologicalComplex.liftCycles _ (w ≫ (cechPullbackTotalMap h U hU hU' K').f n) (n + 1)
@@ -1176,7 +1176,7 @@ end Pullback
 section Hodge
 
 open Stacks.Cohomology.CechSheaf (abSections)
-open AlgebraicGeometry.SheafOfModules (deRhamTerm)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (deRhamTerm)
 
 variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S)
   (w : g' ≫ f = f' ≫ g) {I : Type u} (U : I → X.Opens)
@@ -1188,15 +1188,15 @@ def pullbackCochain (p : ℕ) {q : ℕ}
     (c : CechCochains.Cochain U (abSections (deRhamTerm (formsAlgebras f) p)) q) :
     CechCochains.Cochain (fun i => g' ⁻¹ᵁ U i) (abSections (deRhamTerm (formsAlgebras f') p)) q :=
   fun s => CechCochains.restr _ (cechInter_map_le g'.base U s)
-    (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) (CechCochains.inter U s)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) (CechCochains.inter U s)
       (c s))
 
 /-- The pullback of differential forms of degree `p` on an open, as an additive map. -/
 def formsPullbackAddHom (p : ℕ) (V : X.Opens) :
-    Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) →+
-      Γ(Scheme.Hom.relativeDifferentialForms f' (p : ℤ), g' ⁻¹ᵁ V) :=
-  AddMonoidHom.mk' (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) V)
-    (Scheme.Hom.relativeDifferentialFormsPullback_add g' f f' g w (p : ℤ) V)
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) →+
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ), g' ⁻¹ᵁ V) :=
+  AddMonoidHom.mk' (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) V)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_add g' f f' g w (p : ℤ) V)
 
 /-- **The pullback of Čech cochains of differential forms commutes with the Čech
 differential.** -/
@@ -1224,7 +1224,7 @@ theorem pullbackCochain_cechD (p : ℕ) {q : ℕ}
     (map_zsmul (formsPullbackAddHom g' f' f g w p (CechCochains.inter U s)) _ _)).trans
     ((map_zsmul (CechCochains.restr ℱ' (cechInter_map_le g'.base U s)) _ _).trans ?_)
   refine congrArg (((-1 : ℤ) ^ (j : ℕ)) • ·) ?_
-  have hm := Scheme.Hom.relativeDifferentialFormsPullback_map g' f f' g w (p : ℤ)
+  have hm := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_map g' f f' g w (p : ℤ)
     (CechCochains.inter_le_omit U s j) (c (s ∘ j.succAbove))
   refine (congrArg (CechCochains.restr ℱ' (cechInter_map_le g'.base U s)) hm).trans ?_
   exact (CechCochains.restr_restr ℱ' _ _ _).trans (CechCochains.restr_restr ℱ' _ _ _).symm

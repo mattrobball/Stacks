@@ -133,9 +133,10 @@ that are equal only by unfolding the structure sheaf of `T'` — which is why th
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -424,3 +425,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

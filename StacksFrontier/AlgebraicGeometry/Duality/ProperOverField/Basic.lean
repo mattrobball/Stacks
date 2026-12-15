@@ -28,7 +28,7 @@ affine chart description of `a(𝒪_{Spec k})`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -86,7 +86,7 @@ along `Stacks.Duality.upperShriekProperIso` and from the locally small to the st
 theorem hasCharts : HasCharts f := by
   have : IsProper (ftsHomToBase f).left := ‹IsProper f›
   intro U hU p
-  have : IsAffine (FTS.mk (𝟙 (Spec (.of k)))).left := inferInstanceAs (IsAffine (Spec (.of k)))
+  have : IsAffine (AlgebraicGeometry.FTS.mk (𝟙 (Spec (.of k)))).left := inferInstanceAs (IsAffine (Spec (.of k)))
   obtain ⟨e⟩ := upperShriekStructureSheafCharts (ftsHomToBase f)
     (properCompactification (ftsHomToBase f))
     ⊤ (isAffineOpen_top _) U hU le_top p
@@ -134,15 +134,15 @@ theorem vanishing_and_support_of_charts (hchart : HasCharts f) :
       (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj
     (∀ i : ℤ, ¬ Limits.IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj ω) →
       i ≤ 0 ∧ (((-i).toNat : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) ∧
-    (∀ i : ℤ, topologicalKrullDim (_root_.SheafOfModules.supp
+    (∀ i : ℤ, topologicalKrullDim (SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules i).obj ω)) ≤
       if i ≤ 0 then (((-i).toNat : ℕ) : WithBot ℕ∞) else ⊥) ∧
-    (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-        (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).IsCoherent ∧
-    SheafHasPropertySk X (relativeDualizingModule f
+    (Root.SheafOfModules.IsCoherent (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
+        (DerivedPushforward.derivedStructureSheaf (Spec (.of k))))) ∧
+    AlgebraicGeometry.SheafHasPropertySk X (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) 2 ∧
-    _root_.SheafOfModules.supp (relativeDualizingModule f
+    SheafOfModules.supp (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) =
       ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = topologicalKrullDim X} :=

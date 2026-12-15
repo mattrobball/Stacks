@@ -37,6 +37,7 @@ are `⋀²_{Γ(T, W)} Γ(W, Ω_{T/Y,δ})`, the exterior product of two sections 
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,7 +47,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.AffineChartLocalization (bijective_sheafifyUnit_app_of_isAffineOpen)
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange (isLocalizedModule_restrictₗ)
@@ -110,3 +111,4 @@ theorem bijective_dpSecondExteriorToSheaf_app {W : T.scheme.Opens} (hW : IsAffin
 end Crystalline
 
 end
+end Stacks

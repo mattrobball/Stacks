@@ -43,8 +43,8 @@ perfect as an object of `D(𝒪_X)`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -66,7 +66,7 @@ which is perfect as an object of `D(𝒪_Y)` and whose singleton weakly generate
 def HasPerfectGeneratorSupported (Y : Scheme.{u}) (T : Set Y) : Prop :=
   ∃ G : Stacks.Duality.QuasiCoherentSupportedDerivedCategory Y T,
     IsPerfect (X := Y.toRingedSpace) G.obj ∧
-      (ObjectProperty.singleton G).IsWeakTriangulatedGenerator
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))
 
 /-- **Perfect generators over the open subschemes with image `W`**: for every open immersion
 `h : Y ⟶ X` with image `W`, `D_{QCoh,h⁻¹T}(𝒪_Y)` has a perfect weak generator. -/
@@ -131,7 +131,7 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_supported (X : Scheme.{u}) 
     [QuasiSeparatedSpace X] (T : Set X) (hT : IsClosed T) (hTc : IsCompact Tᶜ) :
     ∃ G : Stacks.Duality.QuasiCoherentSupportedDerivedCategory X T,
       IsPerfect (X := X.toRingedSpace) G.obj ∧
-        (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
   have hgen := Stacks.AlgebraicGeometry.InductionPrinciple.induction_top (X := X)
     (HasPerfectGeneratorSupportedOn T)
     (fun W hW => hasPerfectGeneratorSupportedOn_of_isAffineOpen T hT hTc W hW)
@@ -160,7 +160,7 @@ theorem exists_isPerfect_isZero_iff_forall_hom_eq_zero_supported (X : Scheme.{u}
   obtain ⟨G, hGperf, hGgen⟩ :=
     exists_isPerfect_isWeakTriangulatedGenerator_supported X T hT hTc
   exact ⟨G.obj, hGperf, fun E hE => ⟨fun hz n g => hz.eq_of_tgt _ _, fun hzero =>
-    (@ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _ _ _
+    (@CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _ _ _
       (Stacks.Duality.quasiCoherentSupported X T)
       (Stacks.Duality.Supported.quasiCoherentSupported_isTriangulated X T).toIsStableUnderShift
       G).1 hGgen E hE hzero⟩⟩

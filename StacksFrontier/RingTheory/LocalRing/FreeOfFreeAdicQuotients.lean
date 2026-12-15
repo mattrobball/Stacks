@@ -32,6 +32,7 @@ Noetherian, and freeness of `M / tM` over `R / (t)` lifts to freeness of `M` ove
   free.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped Pointwise
@@ -39,6 +40,7 @@ open scoped Pointwise
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R]
 
@@ -118,3 +120,4 @@ theorem free_of_free_quotient_pow_smul {R : Type u} [CommRing R] [IsNoetherianRi
 end Module
 
 end
+end Stacks

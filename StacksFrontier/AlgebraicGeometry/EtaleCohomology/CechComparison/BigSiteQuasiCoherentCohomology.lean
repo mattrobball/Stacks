@@ -114,12 +114,13 @@ arbitrary object of `𝒞`, but in its comment on the theorem rather than in the
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Adequate
 open Stacks.Cohomology.HigherDirectImageOnACover
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -132,13 +133,13 @@ attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_e
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] (τ : CoveringTopology)
-  (B : BigSite.{u} τ) (hS : S.size < cutoff τ B)
+variable (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] (τ : CoveringTopology)
+  (B : BigSite.{u} τ) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 /-- **An affine open of `S`, read as an object of a localized big `τ`-site, has affine total
 space.**  The total space of the resulting object is the open subscheme itself, so this is
 `AlgebraicGeometry.IsAffineOpen` unfolded. -/
-public theorem mem_overAffineObjects_opensBelowToOver {V : S.Opens} (hV : IsAffineOpen V) :
+public theorem mem_overAffineObjects_opensBelowToOver {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     (opensBelowToOver (κ := cutoff τ B) hS).obj V ∈ overAffineObjects τ B S hS := hV
 
 /-- **The higher direct images of `Fᵃ` along the comparison `ε : (Sch/S)_τ ⟶ S_Zar` vanish.**
@@ -232,3 +233,4 @@ public def bigOverQuasiCoherentGlobalCohomologyIso (p : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

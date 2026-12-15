@@ -83,17 +83,19 @@ supplied explicitly from
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06WV (3), the existence half, at the big fppf site of `S`.**  The quasi-coherent
 modules on `(Sch/S)_fppf` have finite colimits, which is what the inclusion into all module
@@ -177,9 +179,9 @@ end BigFppfOver
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 06WV (3), the existence half**, for the fppf topology and over the closure of
 quasi-coherence under colimits: the quasi-coherent modules on the associated fppf site of an
@@ -215,3 +217,4 @@ end FibredSite
 end AlgebraicGeometry
 
 end
+end Stacks

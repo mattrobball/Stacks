@@ -36,11 +36,12 @@ of the chosen pushforwards enters, so the conclusion holds for every choice of t
 * [Stacks Project, Tag 06HR](https://stacks.math.columbia.edu/tag/06HR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₂ v₂
 
@@ -94,3 +95,4 @@ public theorem isSmooth_of_subsingleton_restrictedCoyoneda
 end Deformation
 
 end
+end Stacks

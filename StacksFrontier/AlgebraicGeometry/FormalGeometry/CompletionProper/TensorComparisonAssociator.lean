@@ -33,9 +33,10 @@ multiplication that restricts to `AlgebraicGeometry.tensorDescentApp`.
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.RelativeSpec.AlgebraSheaf (multiplication multiplication_tmul mulSection
   unitModuleMap unitModuleMap_apply structSection structSection_eq_smul_oneSection oneSection)
@@ -48,17 +49,18 @@ open Stacks.SheafOfModules (comp_val_app_apply)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The monoidal structure of [Stacks, Tag 01CA] on sheaves of modules over a scheme, as an
 instance on `AlgebraicGeometry.Scheme.Modules`: it is
 `Stacks.PullbackGradedAlgebra.monoidalCategory X.toSheafedSpace`. -/
 @[instance_reducible]
-local instance monoidalOfScheme (X : Scheme.{u}) : MonoidalCategory X.Modules :=
+local instance monoidalOfScheme (X : AlgebraicGeometry.Scheme.{u}) : MonoidalCategory X.Modules :=
   Stacks.PullbackGradedAlgebra.monoidalCategory X.toSheafedSpace
 
 /-- The induced map on a tensor product sheaf sends a local pure tensor `x ⊗ y`, written with
 `Stacks.PullbackTensorCoherence.tmul`, to the pure tensor `a x ⊗ b y`. -/
-theorem tensorSheafMap_tmul {X : Scheme.{u}} {A A' B B' : X.Modules} (a : A ⟶ A') (b : B ⟶ B')
+theorem tensorSheafMap_tmul {X : AlgebraicGeometry.Scheme.{u}} {A A' B B' : X.Modules} (a : A ⟶ A') (b : B ⟶ B')
     (U : (X.Opens)ᵒᵖ) (x : A.val.obj U) (y : B.val.obj U) :
     (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
@@ -68,7 +70,7 @@ theorem tensorSheafMap_tmul {X : Scheme.{u}} {A A' B B' : X.Modules} (a : A ⟶ 
 
 /-- The multiplication of an algebra sheaf sends a local pure tensor `x ⊗ y`, written with
 `Stacks.PullbackTensorCoherence.tmul`, to the product of sections `mulSection C U x y`. -/
-theorem multiplication_tmul' {W : Scheme.{u}} (C : AlgebraSheaf W) (U : (W.Opens)ᵒᵖ)
+theorem multiplication_tmul' {W : AlgebraicGeometry.Scheme.{u}} (C : AlgebraSheaf W) (U : (W.Opens)ᵒᵖ)
     (x y : (AlgebraSheaf.underlyingModule C).val.obj U) :
     ((multiplication C).val.app U).hom
         (tmul W.toRingedSpace (AlgebraSheaf.underlyingModule C)
@@ -77,7 +79,7 @@ theorem multiplication_tmul' {W : Scheme.{u}} (C : AlgebraSheaf W) (U : (W.Opens
 
 /-- The induced map on a tensor product sheaf is the monoidal product `a ⊗ₘ b` of the two
 morphisms. -/
-theorem tensorSheafMap_eq_tensorHom {X : Scheme.{u}} {A A' B B' : X.Modules}
+theorem tensorSheafMap_eq_tensorHom {X : AlgebraicGeometry.Scheme.{u}} {A A' B B' : X.Modules}
     (a : A ⟶ A') (b : B ⟶ B') :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
@@ -87,7 +89,7 @@ theorem tensorSheafMap_eq_tensorHom {X : Scheme.{u}} {A A' B B' : X.Modules}
 /-- The multiplication of an algebra sheaf is associative, as a morphism of sheaves of modules:
 the two bracketings of the triple tensor product of the underlying module agree once the
 associator of [Stacks, Tag 01CA] is inserted. -/
-theorem multiplication_assoc {W : Scheme.{u}} (C : AlgebraSheaf W)
+theorem multiplication_assoc {W : AlgebraicGeometry.Scheme.{u}} (C : AlgebraSheaf W)
     (mul : (AlgebraSheaf.underlyingModule C ⊗ AlgebraSheaf.underlyingModule C : W.Modules) ⟶
       AlgebraSheaf.underlyingModule C)
     (hmul : mul = multiplication C) :
@@ -126,7 +128,7 @@ theorem multiplication_assoc {W : Scheme.{u}} (C : AlgebraSheaf W)
 
 /-- The structure morphism of an algebra sheaf is a left unit for its multiplication, as a
 morphism of sheaves of modules: `(u ▷ C) ≫ mul` is the left unitor of [Stacks, Tag 01CA]. -/
-theorem unitModuleMap_comp_multiplication {W : Scheme.{u}} (C : AlgebraSheaf W)
+theorem unitModuleMap_comp_multiplication {W : AlgebraicGeometry.Scheme.{u}} (C : AlgebraSheaf W)
     (mul : (AlgebraSheaf.underlyingModule C ⊗ AlgebraSheaf.underlyingModule C : W.Modules) ⟶
       AlgebraSheaf.underlyingModule C)
     (hmul : mul = multiplication C)
@@ -208,50 +210,50 @@ private theorem assocDescentChain {C : Type*} [Category C] [MonoidalCategory C]
 
 /-- The comparison `Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso` of
 [Stacks, Tag 01CD] is natural in the first variable, in whiskered form. -/
-public theorem schemePullbackTensorIso_whiskerRight {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem schemePullbackTensorIso_whiskerRight {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     {A A' : Y.Modules} (u : A ⟶ A') (B : Y.Modules) :
-    (Scheme.Modules.pullback g).map (u ▷ B) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map (u ▷ B) ≫
         (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g A' B).hom =
       (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g A B).hom ≫
-        ((Scheme.Modules.pullback g).map u ▷ (Scheme.Modules.pullback g).obj B) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).map u ▷ (AlgebraicGeometry.Scheme.Modules.pullback g).obj B) :=
   Stacks.PullbackTensorCoherence.pullbackTensorComparison_naturality_left g.toLRSHom.toShHom u
 
 /-- The comparison `Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso` of
 [Stacks, Tag 01CD] is natural in the second variable, in whiskered form. -/
-public theorem schemePullbackTensorIso_whiskerLeft {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem schemePullbackTensorIso_whiskerLeft {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (A : Y.Modules) {B B' : Y.Modules} (v : B ⟶ B') :
-    (Scheme.Modules.pullback g).map (A ◁ v) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map (A ◁ v) ≫
         (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g A B').hom =
       (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g A B).hom ≫
-        ((Scheme.Modules.pullback g).obj A ◁ (Scheme.Modules.pullback g).map v) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A ◁ (AlgebraicGeometry.Scheme.Modules.pullback g).map v) :=
   Stacks.PullbackTensorCoherence.pullbackTensorComparison_naturality_right g.toLRSHom.toShHom v
 
 /-- The comparison of [Stacks, Tag 01CD] intertwines the associator of [Stacks, Tag 01CA]:
 splitting the inverse image of a triple tensor product and then rebracketing is rebracketing
 first and then splitting. -/
-public theorem schemePullbackTensorIso_associator {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem schemePullbackTensorIso_associator {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (A B D : Y.Modules) :
-    (Scheme.Modules.pullback g).map (α_ A B D).hom ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map (α_ A B D).hom ≫
         (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g A (B ⊗ D)).hom ≫
-          ((Scheme.Modules.pullback g).obj A ◁
+          ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A ◁
             (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g B D).hom) =
       (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g (A ⊗ B) D).hom ≫
         ((Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g A B).hom ▷
-            (Scheme.Modules.pullback g).obj D) ≫
-          (α_ ((Scheme.Modules.pullback g).obj A) ((Scheme.Modules.pullback g).obj B)
-            ((Scheme.Modules.pullback g).obj D)).hom :=
+            (AlgebraicGeometry.Scheme.Modules.pullback g).obj D) ≫
+          (α_ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A) ((AlgebraicGeometry.Scheme.Modules.pullback g).obj B)
+            ((AlgebraicGeometry.Scheme.Modules.pullback g).obj D)).hom :=
   Stacks.PullbackTensorCoherence.pullbackTensorComparison_associator g.toLRSHom.toShHom A B D
 
 /-! ### The associativity of the descended multiplication, on a thickening -/
 
 /-- If the inverse image of `μ` is `AlgebraicGeometry.tensorDescentApp w N M ε δ mul`, it is the
 comparison of [Stacks, Tag 01CD] followed by `(ε ⊗ₘ ε) ≫ mul ≫ δ`. -/
-private theorem map_eq_comparison_of_tensorDescentApp {W W'' : Scheme.{u}} (w : W ⟶ W'')
+private theorem map_eq_comparison_of_tensorDescentApp {W W'' : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ W'')
     (N : W''.Modules) (μ : (N ⊗ N : W''.Modules) ⟶ N) {M : W.Modules}
-    (ε : (Scheme.Modules.pullback w).obj N ⟶ M) (δ : M ⟶ (Scheme.Modules.pullback w).obj N)
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback w).obj N ⟶ M) (δ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback w).obj N)
     (mul : (M ⊗ M : W.Modules) ⟶ M)
-    (hμ : (Scheme.Modules.pullback w).map μ = tensorDescentApp w N M ε δ mul) :
-    (Scheme.Modules.pullback w).map μ =
+    (hμ : (AlgebraicGeometry.Scheme.Modules.pullback w).map μ = tensorDescentApp w N M ε δ mul) :
+    (AlgebraicGeometry.Scheme.Modules.pullback w).map μ =
       (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso w N N).hom ≫
         (ε ⊗ₘ ε) ≫ mul ≫ δ :=
   hμ.trans ((tensorDescentApp_eq w N M ε δ mul).trans
@@ -263,34 +265,34 @@ private theorem map_eq_comparison_of_tensorDescentApp {W W'' : Scheme.{u}} (w : 
 /-- For `w : W ⟶ W''` and a multiplication `μ` on a module `N` over `W''` whose inverse image
 along `w` is `AlgebraicGeometry.tensorDescentApp w N M ε δ mul`, the inverse images of the two
 bracketings of `μ` agree as soon as `mul` is associative and `δ ≫ ε = 𝟙 M`. -/
-public theorem map_assoc_of_tensorDescentApp {W W'' : Scheme.{u}} (w : W ⟶ W'')
+public theorem map_assoc_of_tensorDescentApp {W W'' : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ W'')
     (N : W''.Modules) (μ : (N ⊗ N : W''.Modules) ⟶ N) {M : W.Modules}
-    (ε : (Scheme.Modules.pullback w).obj N ⟶ M) (δ : M ⟶ (Scheme.Modules.pullback w).obj N)
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback w).obj N ⟶ M) (δ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback w).obj N)
     (hδε : δ ≫ ε = 𝟙 M) (mul : (M ⊗ M : W.Modules) ⟶ M)
     (hassoc : (mul ▷ M) ≫ mul = (α_ M M M).hom ≫ (M ◁ mul) ≫ mul)
-    (hμ : (Scheme.Modules.pullback w).map μ = tensorDescentApp w N M ε δ mul) :
-    (Scheme.Modules.pullback w).map ((μ ▷ N) ≫ μ) =
-      (Scheme.Modules.pullback w).map ((α_ N N N).hom ≫ (N ◁ μ) ≫ μ) := by
+    (hμ : (AlgebraicGeometry.Scheme.Modules.pullback w).map μ = tensorDescentApp w N M ε δ mul) :
+    (AlgebraicGeometry.Scheme.Modules.pullback w).map ((μ ▷ N) ≫ μ) =
+      (AlgebraicGeometry.Scheme.Modules.pullback w).map ((α_ N N N).hom ≫ (N ◁ μ) ≫ μ) := by
   have hμ' := map_eq_comparison_of_tensorDescentApp w N μ ε δ mul hμ
-  refine ((Scheme.Modules.pullback w).map_comp (μ ▷ N) μ).trans
+  refine ((AlgebraicGeometry.Scheme.Modules.pullback w).map_comp (μ ▷ N) μ).trans
     ((assocDescentChain (schemePullbackTensorIso_whiskerRight w μ N)
         (schemePullbackTensorIso_whiskerLeft w N μ) (schemePullbackTensorIso_associator w N N N)
         hμ' hδε hassoc).trans ?_)
-  exact (((Scheme.Modules.pullback w).map_comp (α_ N N N).hom ((N ◁ μ) ≫ μ)).trans
-    (congrArg (fun z => (Scheme.Modules.pullback w).map (α_ N N N).hom ≫ z)
-      ((Scheme.Modules.pullback w).map_comp (N ◁ μ) μ))).symm
+  exact (((AlgebraicGeometry.Scheme.Modules.pullback w).map_comp (α_ N N N).hom ((N ◁ μ) ≫ μ)).trans
+    (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback w).map (α_ N N N).hom ≫ z)
+      ((AlgebraicGeometry.Scheme.Modules.pullback w).map_comp (N ◁ μ) μ))).symm
 
 /-! ### The left unitor crossing and the unit law on a thickening -/
 
 /-- The comparison of [Stacks, Tag 01CD] intertwines the left unitor of [Stacks, Tag 01CA], the
 unit object being matched by `Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso`. -/
-public theorem schemePullbackTensorIso_leftUnitor {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem schemePullbackTensorIso_leftUnitor {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (A : Y.Modules) :
-    (Scheme.Modules.pullback g).map (λ_ A).hom =
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map (λ_ A).hom =
       (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g (𝟙_ Y.Modules) A).hom ≫
         ((Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso g).hom ▷
-            (Scheme.Modules.pullback g).obj A) ≫
-          (λ_ ((Scheme.Modules.pullback g).obj A)).hom :=
+            (AlgebraicGeometry.Scheme.Modules.pullback g).obj A) ≫
+          (λ_ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A)).hom :=
   Stacks.PullbackTensorCoherence.pullbackTensorComparison_leftUnitor g.toLRSHom.toShHom A
 
 /-- The transport of a left unit law along a comparison of tensor products, in a monoidal
@@ -326,34 +328,35 @@ private theorem unitDescentChain {C : Type*} [Category C] [MonoidalCategory C]
 inverse images along `w` are `AlgebraicGeometry.tensorDescentApp w N M ε δ mul` and the unit `u`
 of `M` read through `δ`, the endomorphism `λ⁻¹ ≫ (η ▷ N) ≫ μ` pulls back to the identity, as soon
 as `u` is a left unit for `mul` and `ε`, `δ` are mutually inverse. -/
-public theorem map_one_of_tensorDescentApp {W W'' : Scheme.{u}} (w : W ⟶ W'')
+public theorem map_one_of_tensorDescentApp {W W'' : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ W'')
     (N : W''.Modules) (μ : (N ⊗ N : W''.Modules) ⟶ N) (η : (𝟙_ W''.Modules) ⟶ N)
-    {M : W.Modules} (ε : (Scheme.Modules.pullback w).obj N ⟶ M)
-    (δ : M ⟶ (Scheme.Modules.pullback w).obj N) (hδε : δ ≫ ε = 𝟙 M)
-    (hεδ : ε ≫ δ = 𝟙 ((Scheme.Modules.pullback w).obj N))
+    {M : W.Modules} (ε : (AlgebraicGeometry.Scheme.Modules.pullback w).obj N ⟶ M)
+    (δ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback w).obj N) (hδε : δ ≫ ε = 𝟙 M)
+    (hεδ : ε ≫ δ = 𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback w).obj N))
     (mul : (M ⊗ M : W.Modules) ⟶ M) (u : (𝟙_ W.Modules) ⟶ M)
     (hone : (u ▷ M) ≫ mul = (λ_ M).hom)
-    (hμ : (Scheme.Modules.pullback w).map μ = tensorDescentApp w N M ε δ mul)
+    (hμ : (AlgebraicGeometry.Scheme.Modules.pullback w).map μ = tensorDescentApp w N M ε δ mul)
     (hη : (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso w).inv ≫
-      (Scheme.Modules.pullback w).map η = u ≫ δ) :
-    (Scheme.Modules.pullback w).map ((λ_ N).inv ≫ (η ▷ N) ≫ μ) =
-      𝟙 ((Scheme.Modules.pullback w).obj N) := by
+      (AlgebraicGeometry.Scheme.Modules.pullback w).map η = u ≫ δ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback w).map ((λ_ N).inv ≫ (η ▷ N) ≫ μ) =
+      𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback w).obj N) := by
   have hμ' := map_eq_comparison_of_tensorDescentApp w N μ ε δ mul hμ
-  have hli : (Scheme.Modules.pullback w).map (λ_ N).inv ≫
-      (Scheme.Modules.pullback w).map (λ_ N).hom =
-        𝟙 ((Scheme.Modules.pullback w).obj N) :=
-    ((Scheme.Modules.pullback w).map_comp (λ_ N).inv (λ_ N).hom).symm.trans
-      ((congrArg (Scheme.Modules.pullback w).map (λ_ N).inv_hom_id).trans
-        ((Scheme.Modules.pullback w).map_id N))
-  have hη' : (Scheme.Modules.pullback w).map η =
+  have hli : (AlgebraicGeometry.Scheme.Modules.pullback w).map (λ_ N).inv ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback w).map (λ_ N).hom =
+        𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback w).obj N) :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback w).map_comp (λ_ N).inv (λ_ N).hom).symm.trans
+      ((congrArg (AlgebraicGeometry.Scheme.Modules.pullback w).map (λ_ N).inv_hom_id).trans
+        ((AlgebraicGeometry.Scheme.Modules.pullback w).map_id N))
+  have hη' : (AlgebraicGeometry.Scheme.Modules.pullback w).map η =
       (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso w).hom ≫ u ≫ δ :=
     (Iso.inv_comp_eq (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso w)).mp hη
   refine Eq.trans ?_ (unitDescentChain (schemePullbackTensorIso_leftUnitor w N) hli
     (schemePullbackTensorIso_whiskerRight w η N) hμ' hη' hδε hεδ hone)
-  exact ((Scheme.Modules.pullback w).map_comp (λ_ N).inv ((η ▷ N) ≫ μ)).trans
-    (congrArg (fun z => (Scheme.Modules.pullback w).map (λ_ N).inv ≫ z)
-      ((Scheme.Modules.pullback w).map_comp (η ▷ N) μ))
+  exact ((AlgebraicGeometry.Scheme.Modules.pullback w).map_comp (λ_ N).inv ((η ▷ N) ≫ μ)).trans
+    (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback w).map (λ_ N).inv ≫ z)
+      ((AlgebraicGeometry.Scheme.Modules.pullback w).map_comp (η ▷ N) μ))
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -13,15 +13,16 @@ towers of field extensions.
 
 @[expose] public section
 
+namespace Stacks
 namespace BrauerGroup
 
 universe u u₂ u₃
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable (K : Type u) (L : Type (max u u₂)) [Field K] [Field L] [Algebra K L]
 
-open Algebra.TensorProduct in
+open _root_.Algebra.TensorProduct in
 /-- Base change along a field extension `L/K` as a monoid homomorphism
 `BrauerGroup K →* BrauerGroup L`, sending the class of `A` to the class of `L ⊗[K] A`. -/
 def baseChange : BrauerGroup K →* BrauerGroup L where
@@ -30,7 +31,7 @@ def baseChange : BrauerGroup K →* BrauerGroup L where
     simp only [IsBrauerEquivalent]
     refine ⟨n, m, hn, hm, ⟨?_⟩⟩
     exact (matrixBaseChange K L (Fin n) A).trans <|
-      (congr AlgEquiv.refl e).trans <| (matrixBaseChange K L (Fin m) B).symm
+      (_root_.Algebra.TensorProduct.congr AlgEquiv.refl e).trans <| (matrixBaseChange K L (Fin m) B).symm
   map_one' := by
     rw [← mk_self_eq_one, ← mk_self_eq_one, map_mk]
     exact mk_congr (Algebra.TensorProduct.rid _ _ _)
@@ -39,7 +40,7 @@ def baseChange : BrauerGroup K →* BrauerGroup L where
     induction y using BrauerGroup.induction with | h B =>
     rw [map_mk, map_mk, mk_mul_mk, mk_mul_mk, map_mk]
     refine mk_congr <| ((Algebra.TensorProduct.assoc K K L L A B).symm.trans
-      (congr (Algebra.TensorProduct.rid L L (L ⊗[K] A)).symm AlgEquiv.refl)).trans
+      (_root_.Algebra.TensorProduct.congr (Algebra.TensorProduct.rid L L (L ⊗[K] A)).symm AlgEquiv.refl)).trans
       (Algebra.TensorProduct.assoc K L L (L ⊗[K] A) L B)
 
 @[simp]
@@ -68,3 +69,4 @@ lemma baseChange_comp (M : Type (max u u₂ u₃)) [Field M] [Algebra L M]
     (Algebra.TensorProduct.congr (Algebra.TensorProduct.rid L M M) AlgEquiv.refl)
 
 end BrauerGroup
+end Stacks

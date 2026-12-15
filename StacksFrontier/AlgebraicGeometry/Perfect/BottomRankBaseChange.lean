@@ -18,10 +18,11 @@ pullback `Lg^* τ^{≥a+1} K` still has no cohomology in degrees `≤ a`, then
 pullback has `g^* H^a(K)` as its top cohomology.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-  TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
+  _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -284,7 +285,7 @@ theorem exists_piece
   have hQ := (c.isUniversallyFreeBottom_comp_iff (pullback.snd j c.ι) r).1 hsnd
   rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff] at hQ
   obtain ⟨V, hz'V⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    ((iSup_affineOpens_eq_top (pullback j c.ι)).ge (Set.mem_univ z'))
+    ((iSup_affineOpens_eq_top (Limits.pullback j c.ι)).ge (Set.mem_univ z'))
   have : IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
   obtain ⟨y, hy⟩ : z' ∈ Set.range V.property.fromSpec.base := by rwa [V.property.range_fromSpec]
   set φ := Spec.preimage (V.property.fromSpec ≫ pullback.snd j c.ι)
@@ -295,7 +296,7 @@ theorem exists_piece
   let := φ.hom.toAlgebra
   have : y.asIdeal.IsPrime := y.isPrime
   obtain ⟨g, hg, ⟨eQ⟩⟩ := hring.exists_away_baseChange_equiv _ y.asIdeal
-  let lg : Γ(pullback j c.ι, V.val) ⟶ CommRingCat.of (Localization.Away g) :=
+  let lg : Γ(Limits.pullback j c.ι, V.val) ⟶ CommRingCat.of (Localization.Away g) :=
     CommRingCat.ofHom (algebraMap _ _)
   have : IsOpenImmersion (Spec.map lg) := Scheme.isOpenImmersion_SpecMap_localizationAway g
   refine ⟨CommRingCat.of (Localization.Away g),
@@ -392,7 +393,7 @@ theorem isGE_derivedPullback_truncGE
         ((derivedPullback j.toLRSHom.toShHom).obj E))).IsGE (a + 1) := by
   refine isGE_of_forall_exists_openImmersion _ _ fun y => ?_
   obtain ⟨T, w, hw, c, ψ, hz, hwj, hd, -⟩ := exists_piece hE b htor j hj (g.base y)
-  refine ⟨pullback g w, pullback.fst g w, inferInstance, ?_, ?_⟩
+  refine ⟨Limits.pullback g w, pullback.fst g w, inferInstance, ?_, ?_⟩
   · rwa [IsOpenImmersion.range_pullbackFst]
   obtain ⟨e₂⟩ := nonempty_derivedPullback_truncGE_iso w
     ((derivedPullback j.toLRSHom.toShHom).obj E) (a + 1)
@@ -423,3 +424,4 @@ end Pieces
 end AlgebraicGeometry.BottomRankStratum
 
 end
+end Stacks

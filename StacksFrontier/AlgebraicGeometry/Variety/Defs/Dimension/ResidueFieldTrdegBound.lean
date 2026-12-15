@@ -27,6 +27,7 @@ of [Stacks, Tag 0F10]: a sheaf on `X` always has support in `E_d(X)`.
 * [Stacks Project, Tag 0F0X](https://stacks.math.columbia.edu/tag/0F0X)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -34,24 +35,25 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The transcendence degrees of the residue fields of a scheme of finite type over a field are
 uniformly bounded.** -/
-theorem exists_trdeg_residueField_le (K : Type u) [Field K] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of K)) [LocallyOfFiniteType g] [QuasiCompact g] :
+theorem exists_trdeg_residueField_le (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g] :
     ∃ d : ℕ, ∀ x : X,
       letI : Algebra K (X.residueField x) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop ≫ X.Γevaluation x).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.trdeg K (X.residueField x) ≤ d := by
   classical
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
-  have : IsNoetherian X := ⟨⟩
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : Finite (genericPoints X) :=
-    genericPoints.finite finite_irreducibleComponents_of_isNoetherian
+    genericPoints.finite AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   have : Fintype (genericPoints X) := Fintype.ofFinite _
   let : ∀ y : X, Algebra K (X.residueField y) := fun y =>
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop ≫ X.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop ≫ X.Γevaluation y).hom.toAlgebra
   let trdegNat : genericPoints X → ℕ := fun η =>
     Cardinal.toNat (Algebra.trdeg K (X.residueField η.val))
   refine ⟨Finset.univ.sup trdegNat, fun x => ?_⟩
@@ -77,3 +79,4 @@ theorem exists_trdeg_residueField_le (K : Type u) [Field K] {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

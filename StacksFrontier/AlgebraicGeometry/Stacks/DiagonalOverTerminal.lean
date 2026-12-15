@@ -54,27 +54,29 @@ between the two ways of producing it.
 * [Stacks Project, Tag 04XT](https://stacks.math.columbia.edu/tag/04XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The final object of the 2-category of categories fibred in groupoids over the big fppf site
 of `S`: the site itself, with the identity functor as structure functor. -/
-def terminalCFG : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
-    Functor.isFiberedInGroupoids_id
+def terminalCFG : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
+    CategoryTheory.Functor.isFiberedInGroupoids_id
 
 /-- The structure 1-morphism of a category fibred in groupoids to the final object: its structure
 functor, which is a 1-morphism over the site because composing with the identity changes
 nothing. -/
-def toTerminalCFG (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+def toTerminalCFG (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     𝒳.val ⥤ᵇ (terminalCFG B S hS).val where
   toFunctor := 𝒳.val.p
   w := Functor.comp_id _
@@ -82,7 +84,7 @@ def toTerminalCFG (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B 
 /-- **The absolute diagonal is the relative diagonal of the structure 1-morphism to the final
 object.** -/
 lemma diagonalBasedFunctor_eq_relativeDiagonalBasedFunctor
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     diagonalBasedFunctor B S hS 𝒳
       = relativeDiagonalBasedFunctor B S hS 𝒳 (terminalCFG B S hS) (toTerminalCFG B S hS 𝒳) :=
   rfl
@@ -94,11 +96,11 @@ presheaf of vertical morphisms between the two components of `Y` is an algebraic
 This is Stacks 04XT (`isRepresentableByAlgebraicSpaces_relativeDiagonal_iff`) applied to the
 structure 1-morphism to the final object. -/
 theorem isRepresentableByAlgebraicSpaces_diagonal_iff
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳) ↔
       ∀ (U : BigFppfOver B S hS)
         (Y : BigFppfOver B U.left.obj U.left.property ⥤
-          TwoFibreProductOver 𝒳.val.p 𝒳.val.p (terminalCFG B S hS).val.p
+          CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p (terminalCFG B S hS).val.p
             (toTerminalCFG B S hS 𝒳).toFunctor (toTerminalCFG B S hS 𝒳).toFunctor)
         (hY : Y ⋙ RelProdP 𝒳.val.p (terminalCFG B S hS).val.p
             (toTerminalCFG B S hS 𝒳).toFunctor = Over.map U.hom),
@@ -113,3 +115,4 @@ theorem isRepresentableByAlgebraicSpaces_diagonal_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -21,6 +21,7 @@ Artinian ring, simple module, finite-dimensional
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 @[stacks 0746 "(2)"]
@@ -49,3 +50,4 @@ lemma Module.finite_of_simple_tower (k A M : Type*) [CommSemiring k] [Ring A] [A
   obtain ⟨m, hm⟩ := exists_ne (0 : M)
   exact ⟨Submodule.FG.restrictScalars (IsSimpleModule.span_singleton_eq_top A hm ▸
     Submodule.fg_span_singleton m)⟩
+end Stacks

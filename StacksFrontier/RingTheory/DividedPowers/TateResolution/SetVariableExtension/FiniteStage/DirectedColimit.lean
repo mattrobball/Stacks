@@ -48,6 +48,7 @@ subalgebra costs nothing, since the image of `ι` contains the image of `algebra
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v w z
@@ -199,3 +200,4 @@ public theorem finiteVariableStages_directedColimit
   exact (hg' S ⟨x, hx⟩).trans (hcompat _ _ _ _ rfl)
 
 end DividedPowers.TateResolution
+end Stacks

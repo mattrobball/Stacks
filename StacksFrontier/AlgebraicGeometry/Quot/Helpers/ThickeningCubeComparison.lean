@@ -17,7 +17,8 @@ on the top, the map adjoint to the corresponding map `f₁^*N₁ ⟶ j_*f₂^*N�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 -- The instance search of `AlgebraicGeometry.Space.homEquiv_thickeningIdealMap`'s file, so that the
 -- instance terms of the small étale sites agree with it.
@@ -26,8 +27,9 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The comparisons `f_* ⋙ g_* ≅ k_*` of direct images are associative.** -/
 theorem modulePushforwardCompIsoOfEq_assoc {W X Y Z : AlgebraicSpaces B S hS} (f : W ⟶ X)
@@ -195,3 +197,4 @@ theorem homEquiv_cubeSideMap_comp_eq_cubeTopTranspose_comp
     h.1 h.2.1 h.2.2 κ lam hlam y
 
 end AlgebraicGeometry.Space
+end Stacks

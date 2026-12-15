@@ -25,6 +25,7 @@ case of schemes, [Stacks, Tag 05B0], by étale localization.
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_over_hasWeakSheafify_over
 attribute [local instance]
@@ -33,13 +34,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `F` be a quasi-coherent `𝒪_X`-module on an algebraic space `X` and let
 `{f_i : X_i → X}` be an fpqc covering such that each `f_i^* F` is an `𝒪_{X_i}`-module of finite
@@ -47,7 +49,7 @@ presentation. Then `F` is an `𝒪_X`-module of finite presentation. -/
 @[stacks 060V]
 theorem isFinitePresentation_of_pullback_fpqc {I : Type v} {X : AlgebraicSpaces B S hS}
     (Xᵢ : I → AlgebraicSpaces B S hS) (f : ∀ i, Xᵢ i ⟶ X)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
     (hfp : ∀ i, ((modulePullback B S hS (f i)).obj F).IsFinitePresentation) :
     F.IsFinitePresentation := by
@@ -56,7 +58,7 @@ theorem isFinitePresentation_of_pullback_fpqc {I : Type v} {X : AlgebraicSpaces 
   refine (isFinitePresentation_restrictToChart_iff B S hS X F hF V).1 ?_
   have : (restrictToChart B S hS X.property F V).IsQuasicoherent :=
     isQuasicoherent_restrictToChart_viaIdEtaleChart B S hS X F hF V
-  refine _root_.AlgebraicGeometry.isFinitePresentation_of_pullback_fpqcCover
+  refine isFinitePresentation_of_pullback_fpqcCover
     (restrictToChart B S hS X.property F V)
     { I₀ := I
       X := fun i ↦ (BigFppfOver.toScheme B S hS).obj (T i)
@@ -72,3 +74,5 @@ theorem isFinitePresentation_of_pullback_fpqc {I : Type v} {X : AlgebraicSpaces 
     ((isFinitePresentation_iff_forall_over B S hS (Xᵢ i).obj (Xᵢ i).property _).1 (hfp i) _)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

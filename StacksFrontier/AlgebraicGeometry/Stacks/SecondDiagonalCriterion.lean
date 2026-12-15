@@ -96,9 +96,10 @@ through `CategoryTheory.BasedFunctor.toFunctor` of an anonymous constructor.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
@@ -117,7 +118,7 @@ Composing with the equivalence of `𝒱` with the category represented by a sche
 Stacks 02ZZ, for which both source and target are represented by algebraic spaces; the
 composite and the original have the same representability by Stacks 0457 in the target. -/
 theorem isRepresentableFromSchemes_of_isRepresentableCFG
-    (𝒱 : CatFiberedInGroupoids.{u, a, u + 1, b} (BigFppfOver B S hS))
+    (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, a, u + 1, b} (BigFppfOver B S hS))
     (h : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒱.val.p) :
     IsRepresentableFromSchemes B S hS 𝒱 := by
   obtain ⟨X, E, hE⟩ := h
@@ -138,7 +139,7 @@ theorem isRepresentableFromSchemes_of_isRepresentableCFG
 spaces.** This is condition (1) of Stacks 045G, reached from condition (3) along the
 equivalences (3) ⇔ (2) ⇔ (1). -/
 theorem isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_of_isRepresentableCFG
-    (𝒱 : CatFiberedInGroupoids.{u, a, u + 1, b} (BigFppfOver B S hS))
+    (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, a, u + 1, b} (BigFppfOver B S hS))
     (h : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒱.val.p) :
     IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒱) :=
   (hasRepresentableDiagonal_iff B S hS 𝒱).1
@@ -150,9 +151,9 @@ theorem isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_of_isRepresentable
 
 section RelativeDiagonalBaseChange
 
-variable (𝒜 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-  (𝒱 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS))
+variable (𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+  (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS))
   (h : 𝒳.val ⥤ᵇ 𝒜.val) (s : 𝒱.val ⥤ᵇ 𝒜.val)
 
 /-- The second projection of a 2-fibre product, as a 1-morphism of categories over the site. -/
@@ -232,27 +233,27 @@ end RelativeDiagonalBaseChange
 
 section ToProduct
 
-variable (𝒮 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒮 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
   (F : 𝒳.val ⥤ᵇ 𝒮.val) (G : 𝒴.val ⥤ᵇ 𝒮.val)
 
 /-- The product `F × G : 𝒳 × 𝒴 ⟶ 𝒮 × 𝒮` of two 1-morphisms with a common target. -/
 noncomputable def prodMapBasedFunctor :
-    (CatFiberedInGroupoids.product 𝒳 𝒴).val ⥤ᵇ (CatFiberedInGroupoids.product 𝒮 𝒮).val where
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒴).val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.product 𝒮 𝒮).val where
   toFunctor := prodMap F.toFunctor G.toFunctor F.w G.w
   w := rfl
 
 /-- The projection `𝒳 ×_𝒮 𝒴 ⟶ 𝒳 × 𝒴` of a 2-fibre product onto the product. -/
 noncomputable def toProductBasedFunctor :
-    (twoFibreProduct B S hS 𝒮 𝒳 𝒴 F G).val ⥤ᵇ (CatFiberedInGroupoids.product 𝒳 𝒴).val where
+    (twoFibreProduct B S hS 𝒮 𝒳 𝒴 F G).val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒴).val where
   toFunctor := toProduct 𝒳.val.p 𝒴.val.p 𝒮.val.p F.toFunctor G.toFunctor
   w := rfl
 
 /-- The comparison 1-morphism of Stacks 02XE over the site: it exhibits `𝒳 ×_𝒮 𝒴` as the 2-fibre
 product of `F × G` and the diagonal of `𝒮`. -/
 noncomputable def prodDiagComparisonBasedFunctor :
-    (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒮 𝒮)
-        (CatFiberedInGroupoids.product 𝒳 𝒴) 𝒮
+    (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒮 𝒮)
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒴) 𝒮
         (prodMapBasedFunctor B S hS 𝒮 𝒳 𝒴 F G) (diagonalBasedFunctor B S hS 𝒮)).val ⥤ᵇ
       (twoFibreProduct B S hS 𝒮 𝒳 𝒴 F G).val where
   toFunctor := prodDiagComparison F.toFunctor G.toFunctor F.w G.w
@@ -272,8 +273,8 @@ theorem isRepresentableByAlgebraicSpaces_toProduct
     IsRepresentableByAlgebraicSpaces B S hS (toProductBasedFunctor B S hS 𝒮 𝒳 𝒴 F G) :=
   (isRepresentableByAlgebraicSpaces_iff_of_equivalence_source B S hS
     (toProductBasedFunctor B S hS 𝒮 𝒳 𝒴 F G)
-    (twoFibreProductFst B S hS (CatFiberedInGroupoids.product 𝒮 𝒮)
-      (CatFiberedInGroupoids.product 𝒳 𝒴) 𝒮
+    (twoFibreProductFst B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒮 𝒮)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒴) 𝒮
       (prodMapBasedFunctor B S hS 𝒮 𝒳 𝒴 F G) (diagonalBasedFunctor B S hS 𝒮))
     (prodDiagComparisonBasedFunctor B S hS 𝒮 𝒳 𝒴 F G)
     (BasedNatIso.mkNatIso (prodDiagComparisonToProductIso F.toFunctor G.toFunctor F.w G.w)
@@ -285,9 +286,9 @@ end ToProduct
 /-- The projection of a 2-fibre product over a representable category fibred in groupoids onto the
 product is representable by algebraic spaces. -/
 private theorem isRepresentableByAlgebraicSpaces_toProduct_of_isRepresentableCFG
-    (𝒱 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+    (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
     (h𝒱 : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒱.val.p)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
     (F : 𝒳.val ⥤ᵇ 𝒱.val) (G : 𝒴.val ⥤ᵇ 𝒱.val) :
     IsRepresentableByAlgebraicSpaces B S hS (toProductBasedFunctor B S hS 𝒱 𝒳 𝒴 F G) :=
   isRepresentableByAlgebraicSpaces_toProduct B S hS 𝒱 𝒳 𝒴 F G
@@ -295,9 +296,9 @@ private theorem isRepresentableByAlgebraicSpaces_toProduct_of_isRepresentableCFG
 
 section Factorization
 
-variable (𝒜 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-  (𝒱 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS))
+variable (𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+  (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS))
   (h : 𝒳.val ⥤ᵇ 𝒜.val) (s : 𝒱.val ⥤ᵇ 𝒜.val)
 
 /-- **The diagonal of a 2-fibre product factors through its relative diagonal.** The diagonal of
@@ -321,25 +322,25 @@ end Factorization
 
 section Criterion
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- The forward implication of **Stacks 07WG**: if the second diagonal of `𝒳` is representable by
 algebraic spaces then so is the diagonal of every base change `𝒳 ×_{Δ, 𝒳 × 𝒳, g} 𝒱` of the
 diagonal along a 1-morphism out of a representable category fibred in groupoids. -/
 theorem isRepresentableByAlgebraicSpaces_diagonal_baseChange_of_secondDiagonal
-    (𝒱 : CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'} (BigFppfOver B S hS))
-    (g : 𝒱.val ⥤ᵇ (CatFiberedInGroupoids.product 𝒳 𝒳).val)
+    (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'} (BigFppfOver B S hS))
+    (g : 𝒱.val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val)
     (hd : IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳)))
     (h𝒱 : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒱.val.p) :
     IsRepresentableByAlgebraicSpaces B S hS
       (diagonalBasedFunctor B S hS
-        (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
+        (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
           (diagonalBasedFunctor B S hS 𝒳) g)) :=
   isRepresentableByAlgebraicSpaces_comp_basedFunctor B S hS _ _
     (isRepresentableByAlgebraicSpaces_relativeDiagonal_twoFibreProduct B S hS
-      (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱 (diagonalBasedFunctor B S hS 𝒳) g hd)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱 (diagonalBasedFunctor B S hS 𝒳) g hd)
     (isRepresentableByAlgebraicSpaces_toProduct_of_isRepresentableCFG B S hS 𝒱 h𝒱 _ _ _ _)
 
 end Criterion
@@ -348,38 +349,38 @@ end Criterion
 
 section Converse
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
   (U : BigFppfOver B S hS)
   (Y : BigFppfOver B U.left.obj U.left.property ⥤
-    TwoFibreProductOver 𝒳.val.p 𝒳.val.p (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+    CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
       (diagonalBasedFunctor B S hS 𝒳).toFunctor (diagonalBasedFunctor B S hS 𝒳).toFunctor)
-  (hY : Y ⋙ structureFunctor 𝒳.val.p 𝒳.val.p (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+  (hY : Y ⋙ structureFunctor 𝒳.val.p 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
       (diagonalBasedFunctor B S hS 𝒳).toFunctor (diagonalBasedFunctor B S hS 𝒳).toFunctor
     = Over.map U.hom)
 
 /-- The representable category fibred in groupoids the converse of Stacks 07WG is tested with:
 the universe lift of the category represented by `U`, at the universes the criterion quantifies
 over. -/
-noncomputable def testCategory : CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'}
+noncomputable def testCategory : CategoryTheory.CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'}
     (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.ulift.{u, u + 1, u, u + 1, v', w'} (schemeFibredCategory B S hS U)
+  CategoryTheory.CatFiberedInGroupoids.ulift.{u, u + 1, u, u + 1, v', w'} (schemeFibredCategory B S hS U)
 
 /-- The test category is representable. -/
 lemma isRepresentableCFG_testCategory :
     Stacks.RepresentableMorphism.IsRepresentableCFG (testCategory.{u, v', w'} B S hS U).val.p :=
   Stacks.RepresentableMorphism.isRepresentableCFG_of_isRepresentable _
-    ⟨U, ⟨BasedCategory.uliftEquivalenceOver (schemeFibredCategory B S hS U).val⟩⟩
+    ⟨U, ⟨CategoryTheory.BasedCategory.uliftEquivalenceOver (schemeFibredCategory B S hS U).val⟩⟩
 
 /-- The big fppf site of `U` includes into the test category, by the iterated-slice equivalence
 followed by the universe lift. -/
 noncomputable def testInclusion :
     BigFppfOver B U.left.obj U.left.property ⥤ (testCategory.{u, v', w'} B S hS U).val.obj :=
-  Over.iteratedSliceBackward U ⋙ BasedCategory.uliftUp (schemeFibredCategory B S hS U).val
+  Over.iteratedSliceBackward U ⋙ CategoryTheory.BasedCategory.uliftUp (schemeFibredCategory B S hS U).val
 
 /-- The quasi-inverse of `testInclusion`. -/
 noncomputable def testProjection :
     (testCategory.{u, v', w'} B S hS U).val.obj ⥤ BigFppfOver B U.left.obj U.left.property :=
-  BasedCategory.uliftDown (schemeFibredCategory B S hS U).val ⋙ Over.iteratedSliceForward U
+  CategoryTheory.BasedCategory.uliftDown (schemeFibredCategory B S hS U).val ⋙ Over.iteratedSliceForward U
 
 /-- Including and then projecting is the identity, on the nose. -/
 lemma testInclusion_comp_testProjection :
@@ -390,8 +391,8 @@ lemma testProjection_comp :
     testProjection.{u, v', w'} B S hS U ⋙ Over.map U.hom =
       (testCategory.{u, v', w'} B S hS U).val.p :=
   congrArg (fun F : Over U ⥤ BigFppfOver B S hS =>
-    BasedCategory.uliftDown (schemeFibredCategory B S hS U).val ⋙ F)
-    (Over.iteratedSliceForward_comp_map U)
+    CategoryTheory.BasedCategory.uliftDown (schemeFibredCategory B S hS U).val ⋙ F)
+    (CategoryTheory.Over.iteratedSliceForward_comp_map U)
 
 /-- The inclusion is a 1-morphism over the site. -/
 lemma testInclusion_comp :
@@ -401,12 +402,12 @@ lemma testInclusion_comp :
 
 /-- The first component of a test point of the second 2-fibre product. -/
 noncomputable abbrev testFst := Y ⋙ fst 𝒳.val.p 𝒳.val.p
-  (CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
+  (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
   (diagonalBasedFunctor B S hS 𝒳).toFunctor
 
 /-- The second component of a test point of the second 2-fibre product. -/
 noncomputable abbrev testSnd := Y ⋙ snd 𝒳.val.p 𝒳.val.p
-  (CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
+  (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
   (diagonalBasedFunctor B S hS 𝒳).toFunctor
 
 include hY in
@@ -423,14 +424,14 @@ include hY in
 /-- The first component followed by the diagonal is a 1-morphism over the site. -/
 lemma testFst_comp_diagonal_comp :
     testFst B S hS 𝒳 U Y ⋙ (diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map U.hom := by
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map U.hom := by
   rw [(diagonalBasedFunctor B S hS 𝒳).w]; exact testFst_comp B S hS 𝒳 U Y hY
 
 /-- The 1-morphism `g : 𝒱 ⟶ 𝒳 × 𝒳` the converse of Stacks 07WG is tested with: the first
 component of the test point, followed by the diagonal. -/
 noncomputable def testMorphism :
     (testCategory.{u, v', w'} B S hS U).val ⥤ᵇ
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val where
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val where
   toFunctor := testProjection.{u, v', w'} B S hS U ⋙ testFst B S hS 𝒳 U Y ⋙
     (diagonalBasedFunctor B S hS 𝒳).toFunctor
   w :=
@@ -442,12 +443,12 @@ noncomputable def testMorphism :
 /-- The first of the two points of `𝒴` the test point gives rise to: the test point's first
 component, over the test category, with the identity comparison. -/
 noncomputable def testFirstPoint : BigFppfOver B U.left.obj U.left.property ⥤
-    TwoFibreProductOver 𝒳.val.p (testCategory.{u, v', w'} B S hS U).val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+    CategoryTheory.TwoFibreProductOver 𝒳.val.p (testCategory.{u, v', w'} B S hS U).val.p
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
       (diagonalBasedFunctor B S hS 𝒳).toFunctor
       (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY).toFunctor :=
   lift 𝒳.val.p (testCategory.{u, v', w'} B S hS U).val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
     (diagonalBasedFunctor B S hS 𝒳).toFunctor
     (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY).toFunctor
     (Over.map U.hom) (testFst B S hS 𝒳 U Y) (testInclusion.{u, v', w'} B S hS U)
@@ -458,39 +459,39 @@ noncomputable def testFirstPoint : BigFppfOver B U.left.obj U.left.property ⥤
 /-- The second of the two points of `𝒴`: the test point's second component, over the test
 category, with the test point's own comparison isomorphism as comparison. -/
 noncomputable def testSecondPoint : BigFppfOver B U.left.obj U.left.property ⥤
-    TwoFibreProductOver 𝒳.val.p (testCategory.{u, v', w'} B S hS U).val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+    CategoryTheory.TwoFibreProductOver 𝒳.val.p (testCategory.{u, v', w'} B S hS U).val.p
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
       (diagonalBasedFunctor B S hS 𝒳).toFunctor
       (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY).toFunctor :=
   lift 𝒳.val.p (testCategory.{u, v', w'} B S hS U).val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
     (diagonalBasedFunctor B S hS 𝒳).toFunctor
     (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY).toFunctor
     (Over.map U.hom) (testSnd B S hS 𝒳 U Y) (testInclusion.{u, v', w'} B S hS U)
     (testSnd_comp B S hS 𝒳 U Y hY) (testInclusion_comp.{u, v', w'} B S hS U)
     (Functor.isoWhiskerLeft Y (psiIso 𝒳.val.p 𝒳.val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
       (diagonalBasedFunctor B S hS 𝒳).toFunctor)).symm
     (fun x => by
       have hv := (Y.obj x).vertical
       rw [show (Y.obj x).base = (Over.map U.hom).obj x from Functor.congr_obj hY x] at hv
-      exact IsHomLift.lift_id_inv (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+      exact IsHomLift.lift_id_inv (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
         ((Over.map U.hom).obj x) (Y.obj x).iso)
 
 /-- The point of `𝒴 ×_𝒱 𝒴` the test point gives rise to: the pair of the two points above, with
 the identity comparison in the test category. -/
 noncomputable def testRelativePoint : BigFppfOver B U.left.obj U.left.property ⥤
     (twoFibreProduct B S hS (testCategory.{u, v', w'} B S hS U)
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))).val.obj :=
   lift _ _ _ _ _ (Over.map U.hom)
@@ -505,16 +506,16 @@ noncomputable def testRelativePoint : BigFppfOver B U.left.obj U.left.property �
 lemma testRelativePoint_comp :
     testRelativePoint.{u, v, w, v', w'} B S hS 𝒳 U Y hY ⋙
         (twoFibreProduct B S hS (testCategory.{u, v', w'} B S hS U)
-          (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+          (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
             (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
             (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-          (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+          (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
             (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
             (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-          (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+          (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
             (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
             (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-          (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+          (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
             (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
             (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))).val.p =
       Over.map U.hom :=
@@ -539,12 +540,12 @@ the test category and the inverse of the second point's comparison is the test p
 comparison. -/
 lemma testRelativePoint_mapDiag_obj_iso_hom (x : BigFppfOver B U.left.obj U.left.property) :
     ((testRelativePoint.{u, v, w, v', w'} B S hS 𝒳 U Y hY ⋙
-      (mapDiagBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (mapDiagBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)).toFunctor).obj x).iso.hom
       = (Y.obj x).iso.hom := by
   have h : ((testRelativePoint.{u, v, w, v', w'} B S hS 𝒳 U Y hY ⋙
-      (mapDiagBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (mapDiagBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)).toFunctor).obj x).iso.hom
       = 𝟙 _ ≫ (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY).toFunctor.map
@@ -555,7 +556,7 @@ lemma testRelativePoint_mapDiag_obj_iso_hom (x : BigFppfOver B U.left.obj U.left
 /-- The component at `x` of the comparison `w ⋙ (r × r) ≅ Y`. -/
 noncomputable def testComparisonApp (x : BigFppfOver B U.left.obj U.left.property) :
     (testRelativePoint.{u, v, w, v', w'} B S hS 𝒳 U Y hY ⋙
-      (mapDiagBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (mapDiagBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)).toFunctor).obj x ≅ Y.obj x :=
   isoMkVertical (U := (Over.map U.hom).obj x) (Iso.refl _) (Iso.refl _)
@@ -583,7 +584,7 @@ noncomputable def testComparisonApp (x : BigFppfOver B U.left.obj U.left.propert
 2-isomorphism which is the identity in both components. -/
 noncomputable def testComparison :
     testRelativePoint.{u, v, w, v', w'} B S hS 𝒳 U Y hY ⋙
-      (mapDiagBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (mapDiagBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)).toFunctor ≅ Y :=
   NatIso.ofComponents (testComparisonApp.{u, v, w, v', w'} B S hS 𝒳 U Y hY) (by
@@ -593,7 +594,7 @@ noncomputable def testComparison :
 
 /-- The comparison is a 2-isomorphism over the site. -/
 lemma isHomLift_testComparison_hom_app (x : BigFppfOver B U.left.obj U.left.property) :
-    (structureFunctor 𝒳.val.p 𝒳.val.p (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+    (structureFunctor 𝒳.val.p 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
         (diagonalBasedFunctor B S hS 𝒳).toFunctor
         (diagonalBasedFunctor B S hS 𝒳).toFunctor).IsHomLift
       (𝟙 ((Over.map U.hom).obj x))
@@ -608,7 +609,7 @@ end Converse
 
 section Statement
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- The converse implication of **Stacks 07WG**: if the diagonal of every base change of the
 diagonal of `𝒳` along a 1-morphism out of a representable category fibred in groupoids is
@@ -620,16 +621,16 @@ Given a scheme `U` over `S` and a point `Y` of `𝒳 ×_{Δ, 𝒳 × 𝒳, Δ} �
 itself, up to a vertical 2-isomorphism, and the 2-fibre product the conclusion asks about is that
 lifted point's one after cancelling the middle factor. -/
 theorem isRepresentableByAlgebraicSpaces_secondDiagonal_of_diagonal_baseChange
-    (h : ∀ (𝒱 : CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'}
+    (h : ∀ (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'}
         (BigFppfOver B S hS)),
       Stacks.RepresentableMorphism.IsRepresentableCFG 𝒱.val.p →
-      ∀ (g : 𝒱.val ⥤ᵇ (CatFiberedInGroupoids.product 𝒳 𝒳).val),
+      ∀ (g : 𝒱.val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val),
         IsRepresentableByAlgebraicSpaces B S hS
           (diagonalBasedFunctor B S hS
-            (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
+            (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
               (diagonalBasedFunctor B S hS 𝒳) g))) :
     IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳)) := by
   dsimp only [IsRepresentableByAlgebraicSpaces]
   intro U Y hY
@@ -638,75 +639,75 @@ theorem isRepresentableByAlgebraicSpaces_secondDiagonal_of_diagonal_baseChange
     (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)
   have hι := isRepresentableByAlgebraicSpaces_toProduct_of_isRepresentableCFG B S hS
     (testCategory.{u, v', w'} B S hS U) (isRepresentableCFG_testCategory.{u, v', w'} B S hS U)
-    _ _ (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+    _ _ (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
       (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
       (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)) (sndBasedFunctor B S hS
-      (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (testCategory.{u, v', w'} B S hS U)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (testCategory.{u, v', w'} B S hS U)
       (diagonalBasedFunctor B S hS 𝒳) (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
   have hΔrel := isRepresentableByAlgebraicSpaces_of_postcomp B S hS
     (toProductBasedFunctor B S hS (testCategory.{u, v', w'} B S hS U)
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)))
     (diagonalBasedFunctor B S hS
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)))
     (relativeDiagonalBasedFunctor B S hS
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
       (testCategory.{u, v', w'} B S hS U)
-      (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)))
     (Iso.refl _) hι hΔ𝒴
   obtain ⟨F, hF, ⟨e⟩⟩ :=
     (isRepresentableByAlgebraicSpaces_relativeDiagonal_twoFibreProduct_iff B S hS
-      (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (testCategory.{u, v', w'} B S hS U)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (testCategory.{u, v', w'} B S hS U)
       (diagonalBasedFunctor B S hS 𝒳)
       (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)).2 hΔrel U
       (testRelativePoint.{u, v, w, v', w'} B S hS 𝒳 U Y hY)
       (testRelativePoint_comp.{u, v, w, v', w'} B S hS 𝒳 U Y hY)
   have ecancel := cancelMiddleEquivalenceOver (Over.map U.hom) 𝒳.val.p
-    (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒳
+    (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒳
       (diagonalBasedFunctor B S hS 𝒳) (diagonalBasedFunctor B S hS 𝒳)).val.p
     (twoFibreProduct B S hS (testCategory.{u, v', w'} B S hS U)
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))
-      (sndBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+      (sndBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
         (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
         (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY))).val.p
     (testRelativePoint.{u, v, w, v', w'} B S hS 𝒳 U Y hY)
-    (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+    (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
       (diagonalBasedFunctor B S hS 𝒳)).toFunctor
-    (mapDiagBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+    (mapDiagBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
       (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
       (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)).toFunctor
     (testRelativePoint_comp.{u, v, w, v', w'} B S hS 𝒳 U Y hY)
-    (mapDiagBasedFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
+    (mapDiagBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳
       (testCategory.{u, v', w'} B S hS U) (diagonalBasedFunctor B S hS 𝒳)
       (testMorphism.{u, v, w, v', w'} B S hS 𝒳 U Y hY)).w
   have ereindex := reindexEquivalenceOver (p𝒴 := 𝒳.val.p)
-    (p𝒮 := (twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒳
+    (p𝒮 := (twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒳
       (diagonalBasedFunctor B S hS 𝒳) (diagonalBasedFunctor B S hS 𝒳)).val.p)
-    (G := (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+    (G := (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
       (diagonalBasedFunctor B S hS 𝒳)).toFunctor)
     (testComparison.{u, v, w, v', w'} B S hS 𝒳 U Y hY)
     (isHomLift_testComparison_hom_app.{u, v, w, v', w'} B S hS 𝒳 U Y hY)
@@ -723,13 +724,13 @@ representable by algebraic spaces. -/
 @[stacks 07WG]
 theorem isRepresentableByAlgebraicSpaces_secondDiagonal_iff :
     IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳)) ↔
-    ∀ (𝒱 : CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'}
+    ∀ (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, max u v', u + 1, max (u + 1) w'}
         (BigFppfOver B S hS))
       (_h𝒱 : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒱.val.p)
-      (g : 𝒱.val ⥤ᵇ (CatFiberedInGroupoids.product 𝒳 𝒳).val),
-      let 𝒴 := twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
+      (g : 𝒱.val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val),
+      let 𝒴 := twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
         (diagonalBasedFunctor B S hS 𝒳) g
       IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒴) :=
   ⟨fun hd 𝒱 h𝒱 g =>
@@ -744,3 +745,4 @@ end Statement
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

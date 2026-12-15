@@ -42,11 +42,12 @@ and it is quasi-compact over the base because it is the image of the affine, hen
 * [Stacks Project, Tag 05L4](https://stacks.math.columbia.edu/tag/05L4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,10 +55,10 @@ namespace AlgebraicGeometry
 
 /-- The image of the chart in the base change, as an open subscheme. It is open because the
 induced morphism `X' ⟶ X ×_S S'` is étale, hence an open map. -/
-def chartImageOpens {X S X' : Scheme.{u}} (f : X ⟶ S) {s : S} (U : EtaleNeighborhood S s)
-    (p : X' ⟶ U.scheme) (g : X' ⟶ X) [Etale g] (hcomm : g ≫ f = p ≫ U.toBase) :
-    (pullback (C := Scheme.{u}) f U.toBase).Opens :=
-  letI : Etale (pullback.lift g p hcomm) := etale_pullback_lift_of_etale f U.toBase g p hcomm
+def chartImageOpens {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S} (U : EtaleNeighborhood S s)
+    (p : X' ⟶ U.scheme) (g : X' ⟶ X) [AlgebraicGeometry.Etale g] (hcomm : g ≫ f = p ≫ U.toBase) :
+    (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f U.toBase).Opens :=
+  letI : AlgebraicGeometry.Etale (pullback.lift g p hcomm) := etale_pullback_lift_of_etale f U.toBase g p hcomm
   ⟨Set.range (pullback.lift g p hcomm), (pullback.lift g p hcomm).isOpenMap.isOpen_range⟩
 
 /-- Tags 05KR and 05LW applied to the range statement of Tag 05L4: there is an affine open
@@ -68,30 +69,30 @@ The hypothesis `hrange` is the conclusion of
 `AlgebraicGeometry.relativeAssassin_specializing_mem_range_of_isPureAlong`; no purity is assumed
 directly here. -/
 theorem exists_affineOpen_fibrewiseContainment_of_mem_range
-    {X S X' : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f]
-    [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
-    {s : S} (U : EtaleNeighborhood S s) [IsAffine U.scheme]
-    (p : X' ⟶ U.scheme) [IsAffine X'] (g : X' ⟶ X) [Etale g]
+    {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
+    {s : S} (U : EtaleNeighborhood S s) [AlgebraicGeometry.IsAffine U.scheme]
+    (p : X' ⟶ U.scheme) [AlgebraicGeometry.IsAffine X'] (g : X' ⟶ X) [AlgebraicGeometry.Etale g]
     (hcomm : g ≫ f = p ≫ U.toBase)
-    (hrange : ∀ x : pullback (C := Scheme.{u}) f U.toBase,
+    (hrange : ∀ x : Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f U.toBase,
       x ∈ Stacks.Divisors.relativeAssassin (pullback.snd f U.toBase)
-          ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
         pullback.snd f U.toBase x ⤳ U.point →
           x ∈ Set.range (pullback.lift g p hcomm)) :
-    ∃ WO : (U.scheme).Opens, IsAffineOpen WO ∧ U.point ∈ WO ∧
+    ∃ WO : (U.scheme).Opens, AlgebraicGeometry.IsAffineOpen WO ∧ U.point ∈ WO ∧
       (WO : Set U.scheme) ⊆ Stacks.RelativeAssassin.fibrewiseContainment
         (pullback.snd f U.toBase)
-        ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)
         (chartImageOpens f U p g hcomm) := by
   set q := pullback.lift g p hcomm with hq
   set fU := pullback.snd f U.toBase with hfU
-  set FU := (Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F with hFU
-  set W : (pullback (C := Scheme.{u}) f U.toBase).Opens := chartImageOpens f U p g hcomm with hW
+  set FU := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F with hFU
+  set W : (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f U.toBase).Opens := chartImageOpens f U p g hcomm with hW
   -- `W` is quasi-compact over the base, being the image of the affine scheme `X'`
-  have hWcompact : IsCompact (W : Set (pullback (C := Scheme.{u}) f U.toBase)) :=
+  have hWcompact : IsCompact (W : Set (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f U.toBase)) :=
     isCompact_range q.continuous
   have hWcs : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hWcompact
-  have hWqc : QuasiCompact (W.ι ≫ fU) := (quasiCompact_iff_compactSpace _).mpr inferInstance
+  have hWqc : AlgebraicGeometry.QuasiCompact (W.ι ≫ fU) := (AlgebraicGeometry.quasiCompact_iff_compactSpace _).mpr inferInstance
   -- Tag 05KR: the fibrewise containment locus is locally constructible
   have hfp : FinitePresentation fU := ⟨inferInstance, inferInstance, inferInstance⟩
   have hFUqc : FU.IsQuasicoherent := isQuasicoherent_pullback_obj _ F
@@ -112,7 +113,7 @@ theorem exists_affineOpen_fibrewiseContainment_of_mem_range
   have hnhds := mem_nhds_of_isLocallyConstructible_of_specializes_subset hcons hsub
   obtain ⟨V, hVsub, hVopen, hVmem⟩ := mem_nhds_iff.mp hnhds
   obtain ⟨WO, hWOaff, hWOmem, hWOsub⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⟨V, hVopen⟩ : (U.scheme).Opens)) hVmem
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⟨V, hVopen⟩ : (U.scheme).Opens)) hVmem
   exact ⟨WO, hWOaff, hWOmem, hWOsub.trans hVsub⟩
 
 /-- The shrink of `AlgebraicGeometry.exists_affineOpen_fibrewiseContainment_of_mem_range`
@@ -125,8 +126,8 @@ whose sections are projective over `Γ(S', 𝒪_{S'})`, and an affine open `W₀
 every point of which the associated points of the fibre of `ℱ ×_S S'` lie in the image of
 `X' ⟶ X ×_S S'`. -/
 theorem exists_chart_affineOpen_fibrewiseContainment_of_isPureAlong
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f]
-    [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation] (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation] (s : S)
     (hflat : ∀ x : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s x))
     (hpure : IsPureAlong
       ({ S := S
@@ -135,16 +136,16 @@ theorem exists_chart_affineOpen_fibrewiseContainment_of_isPureAlong
          F := F
          isFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
          s := s } : PrePureSituation.{u})) :
-    ∃ (U : EtaleNeighborhood S s) (X' : Scheme.{u}) (p : X' ⟶ U.scheme) (g : X' ⟶ X)
-      (hcomm : g ≫ f = p ≫ U.toBase) (_ : IsAffine U.scheme) (_ : IsAffine X') (_ : Etale g),
-      U.IsElementary ∧ LocallyOfFiniteType p ∧
-      (let N := Γ((Scheme.Modules.pullback g).obj F, ⊤)
+    ∃ (U : EtaleNeighborhood S s) (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ U.scheme) (g : X' ⟶ X)
+      (hcomm : g ≫ f = p ≫ U.toBase) (_ : AlgebraicGeometry.IsAffine U.scheme) (_ : AlgebraicGeometry.IsAffine X') (_ : AlgebraicGeometry.Etale g),
+      U.IsElementary ∧ AlgebraicGeometry.LocallyOfFiniteType p ∧
+      (let N := Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F, ⊤)
        letI : Module Γ(U.scheme, ⊤) N := Module.compHom N p.appTop.hom
        Module.Projective Γ(U.scheme, ⊤) N) ∧
-      ∃ WO : (U.scheme).Opens, IsAffineOpen WO ∧ U.point ∈ WO ∧
+      ∃ WO : (U.scheme).Opens, AlgebraicGeometry.IsAffineOpen WO ∧ U.point ∈ WO ∧
         (WO : Set U.scheme) ⊆ Stacks.RelativeAssassin.fibrewiseContainment
           (pullback.snd f U.toBase)
-          ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)
           (chartImageOpens f U p g hcomm) := by
   obtain ⟨U, X', p, g, hcomm, hUe, hUa, hX'a, hgE, hLFT, hproj, hrange⟩ :=
     exists_chart_relativeAssassin_specializing_mem_range f F s hflat hpure
@@ -154,3 +155,4 @@ theorem exists_chart_affineOpen_fibrewiseContainment_of_isPureAlong
 end AlgebraicGeometry
 
 end
+end Stacks

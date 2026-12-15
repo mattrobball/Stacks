@@ -22,9 +22,11 @@ special endpoint scales (weight `2 * W` or `W / 2`) at both of its ends.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 private lemma quadraticForm_lt_zero_of_proper_support
     (T : NumericalType) (x : Fin T.componentCount → ℝ)
@@ -59,9 +61,9 @@ private lemma quadraticForm_lt_zero_of_proper_support
     have hzero : (T.intersection i j : ℝ) = 0 := hcut i hi j hj
     exact_mod_cast hzero
   have hnonpos :=
-    dotProduct_mulVec_nonpos_of_positive_kernel hsymm hoff hm hAm x
+    Stacks.Matrix.dotProduct_mulVec_nonpos_of_positive_kernel hsymm hoff hm hAm x
   have hzero_iff :=
-    dotProduct_mulVec_eq_zero_iff_of_positive_kernel
+    Stacks.Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel
       hsymm hoff hm hAm hconnected (x := x)
   have hne : x ⬝ᵥ (A *ᵥ x) ≠ 0 := by
     intro hq
@@ -474,3 +476,4 @@ lemma two_special_endpoints_impossible {t : ℕ} (T : NumericalType)
   exact_mod_cast hrowsZ j
 
 end AlgebraicGeometry.NumericalType
+end Stacks

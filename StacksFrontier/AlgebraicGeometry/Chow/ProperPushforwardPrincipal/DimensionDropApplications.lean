@@ -119,7 +119,7 @@ is zero.
 applied to that morphism; the identification of the two cycles is functoriality of the weighted
 pushforward along `V.subschemeι ≫ p = V.subschemeι ≫ p`. -/
 theorem properPushforwardPrincipalDivisor_eq_zero_of_schemeDeltaDimension_map_ne (k : ℤ)
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt))
     (hne : schemeDeltaDimension C ((V.map p).subschemeι ≫ sY) ≠ ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) :
@@ -182,7 +182,7 @@ by `Stacks.Chow.fibreDifference_eq_properPushforward` the difference is the prop
 a principal divisor along the first projection, and the dimension-drop branch of Stacks 02S2 kills
 it. -/
 theorem fibreDifference_eq_zero_of_schemeDeltaDimension_ker_ne
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hdim : schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt))
     (hker : schemeDeltaDimension C ((fibreBaseProjection f W).ker.subschemeι ≫ f) ≠
       ((k + 1 : ℤ) : EInt))
@@ -219,7 +219,7 @@ theorem fibreCyclesRationallyEquivalentWithin : FibreCyclesRationallyEquivalentW
 /-- **Stacks 02S4 part (2), in the two-cycle form the tag states.** -/
 @[stacks 02S4 "part (2)"]
 theorem fibreCycles_rationallyEquivalent
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
@@ -282,10 +282,10 @@ section NonVacuity
 field is zero: the image is a closed subscheme of a point, so the inclusion is a preimmersion and
 contributes no transcendence degree, while the base dimension function vanishes. -/
 theorem schemeDeltaDimension_image_eq_zero_of_fieldChowSituation (k : Type u) [Field k]
-    {X : Scheme.{u}} [IsIntegral X] (c : X ⟶ (fieldChowSituation k).S) [IsProper c] :
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (c : X ⟶ (fieldChowSituation k).S) [IsProper c] :
     schemeDeltaDimension (fieldChowSituation k) (c.imageι ≫ 𝟙 (fieldChowSituation k).S) =
       ((0 : ℤ) : EInt) := by
-  have _ : IsIntegral c.image := isIntegral_image c
+  have _ : AlgebraicGeometry.IsIntegral c.image := isIntegral_image c
   rw [schemeDeltaDimension_eq_genericPoint, relativeDimension_comp_eq_add_trdeg,
     residueTrdeg_eq_zero_of_isPreimmersion, relativeDimension_id,
     fieldChowSituation_dimensionFunction]
@@ -303,14 +303,14 @@ the two sums that proof identifies are identified correctly only if the indices,
 vanishing and the residue degrees all line up. It is **not** independent evidence for Stacks
 02RU, which the general proof consumes. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_fieldChowSituation (k : Type u)
-    [Field k] {X : Scheme.{u}} [IsIntegral X] (c : X ⟶ (fieldChowSituation k).S) [IsProper c]
+    [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (c : X ⟶ (fieldChowSituation k).S) [IsProper c]
     (hdim : schemeDeltaDimension (fieldChowSituation k) c = ((1 : ℤ) : EInt))
     (g : X.functionField) :
     properPushforward (fieldChowSituation k) c (𝟙 (fieldChowSituation k).S) c
       (Category.comp_id c) (1 - 1)
       (principalDivisorCycle (fieldChowSituation k) c hdim g) = 0 := by
-  have _ : IsIntegral ((fieldChowSituation k).S) :=
-    inferInstanceAs (IsIntegral (AlgebraicGeometry.Spec (.of k)))
+  have _ : AlgebraicGeometry.IsIntegral ((fieldChowSituation k).S) :=
+    inferInstanceAs (AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of k)))
   exact properPushforward_principalDivisorCycle_eq_zero_of_schemeDeltaDimension_image_ne
     (fieldChowSituation k) c (𝟙 (fieldChowSituation k).S) hdim c (Category.comp_id c)
     (by

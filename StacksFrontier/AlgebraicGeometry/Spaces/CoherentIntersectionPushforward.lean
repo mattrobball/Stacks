@@ -97,18 +97,20 @@ hence has the fibre product.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The unit `F ⟶ f_*f^*F` of the adjunction between the inverse image and the direct image of
@@ -124,7 +126,7 @@ direct image `f_*G ⟶ f_*f^*F` of `φ`.  The fibre product exists because the c
 def intersectionPushforward (f : Y ⟶ X) {F : Modules.{u, u} B S hS X.obj X.property}
     {G : Modules.{u, u} B S hS Y.obj Y.property} (φ : G ⟶ (modulePullback B S hS f).obj F) :
     Modules.{u, u} B S hS X.obj X.property :=
-  pullback (pullbackPushforwardUnit B S hS f F) ((modulePushforward B S hS f).map φ)
+  Limits.pullback (pullbackPushforwardUnit B S hS f F) ((modulePushforward B S hS f).map φ)
 
 /-- The projection of `F ∩ f_*G` to `F`. -/
 abbrev intersectionPushforwardι (f : Y ⟶ X) {F : Modules.{u, u} B S hS X.obj X.property}
@@ -176,15 +178,15 @@ cartesian on affine charts is stable under kernels, and Descent, Proposition 03D
 between the two conditions in both directions. -/
 theorem isQuasicoherentOnSite_intersectionPushforward (f : Y ⟶ X)
     {F : Modules.{u, u} B S hS X.obj X.property} {G : Modules.{u, u} B S hS Y.obj Y.property}
-    (φ : G ⟶ (modulePullback B S hS f).obj F) (hF : F.IsQuasicoherentOnSite)
-    (hpushG : ((modulePushforward B S hS f).obj G).IsQuasicoherentOnSite)
-    (hpushPullF : ((modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj F)).IsQuasicoherentOnSite) :
-    (intersectionPushforward B S hS f φ).IsQuasicoherentOnSite := by
-  have hbip : (F ⊞ (modulePushforward B S hS f).obj G).IsQuasicoherentOnSite :=
+    (φ : G ⟶ (modulePullback B S hS f).obj F) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hpushG : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj G)))
+    (hpushPullF : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj
+      ((modulePullback B S hS f).obj F)))) :
+    (SheafOfModules.IsQuasicoherentOnSite (intersectionPushforward B S hS f φ)) := by
+  have hbip : (SheafOfModules.IsQuasicoherentOnSite (F ⊞ (modulePushforward B S hS f).obj G)) :=
     SheafOfModules.isQuasicoherentOnSite_biprod hF hpushG
   have hcart : IsCartesianOnAffineCharts
-      (pullback (pullbackPushforwardUnit B S hS f F)
+      (Limits.pullback (pullbackPushforwardUnit B S hS f F)
         ((modulePushforward B S hS f).map φ)) := by
     refine isCartesianOnAffineCharts_of_isLimit
       (ι := Abelian.PullbackToBiproductIsKernel.pullbackToBiproduct
@@ -262,3 +264,4 @@ theorem mono_intersectionPushforwardAdj (f : Y ⟶ X) {F : Modules.{u, u} B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

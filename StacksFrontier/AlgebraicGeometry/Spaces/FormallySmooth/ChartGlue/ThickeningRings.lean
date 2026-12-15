@@ -20,20 +20,22 @@ kernel, and `T' ≅ specObj A'`.
   `T'` are equal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- The spectrum of `A' = Γ(T', ⊤)` is contained in the site `B`. -/
-lemma contains_specRingOf : B.Contains (Spec (CommRingCat.of (ringOf B S hS T'))) := by
-  change (Spec Γ((BigFppfOver.toScheme B S hS).obj T', ⊤)).size < B.cutoff
+lemma contains_specRingOf : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ringOf B S hS T'))) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj T', ⊤))) < B.cutoff
   rw [← Scheme.size_congr ((BigFppfOver.toScheme B S hS).obj T').isoSpec]
   exact T'.left.property
 
@@ -41,7 +43,7 @@ lemma contains_specRingOf : B.Contains (Spec (CommRingCat.of (ringOf B S hS T'))
 lemma specStr_self :
     specStr B S hS T' (ringOf B S hS T') = ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv := by
   rw [specStr, show CommRingCat.ofHom (algebraMap (ringOf B S hS T') (ringOf B S hS T')) = 𝟙 _
-    from rfl, Spec.map_id, Category.id_comp]
+    from rfl, AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- The isomorphism `specObj A' ≅ T'` over `S`, where `A' = Γ(T', ⊤)`. -/
 def specSelfIso : specObj B S hS T' (ringOf B S hS T') (contains_specRingOf B S hS T') ≅ T' where
@@ -72,9 +74,9 @@ lemma eq_of_specObj_self {C₀ : BigFppfOver B S hS}
   rw [← specSelfIso_hom] at h
   exact (cancel_mono _).1 h
 
-variable {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
+variable {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- For a square-zero closed immersion `i : T ⟶ T'` of affine objects, the ring map
 `Γ(T', ⊤) → Γ(T, ⊤)` is surjective. -/
 lemma surjective_thickening (hi : IsSquareZeroClosedImmersion B S hS i) :
@@ -84,7 +86,7 @@ lemma surjective_thickening (hi : IsSquareZeroClosedImmersion B S hS i) :
   exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map i)).2
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- For a square-zero closed immersion `i : T ⟶ T'` of affine objects, the kernel of the ring map
 `Γ(T', ⊤) → Γ(T, ⊤)` has square zero. -/
 lemma ker_sq_thickening (hi : IsSquareZeroClosedImmersion B S hS i) :
@@ -97,3 +99,4 @@ lemma ker_sq_thickening (hi : IsSquareZeroClosedImmersion B S hS i) :
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

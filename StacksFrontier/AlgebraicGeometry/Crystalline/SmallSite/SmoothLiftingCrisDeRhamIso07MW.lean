@@ -64,6 +64,7 @@ No tag attribute is placed.
 * [Stacks Project, Tag 07LP](https://stacks.math.columbia.edu/tag/07LP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,7 +77,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' w'' w''' u
 
@@ -85,6 +86,7 @@ noncomputable section
 /-! ### Independence of the injective resolution -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **Two quasi-isomorphisms out of one complex into K-injective complexes are related by a
 homotopy equivalence** `J ⟶ J₀`: the derived-category map `φ₀ ∘ φ⁻¹` comes from the homotopy
@@ -94,7 +96,7 @@ theorem exists_homotopyEquiv_of_quasiIso {C : Type*} [Category* C] [Abelian C]
     {K J J₀ : CochainComplex C ℤ} (φ : K ⟶ J) (φ₀ : K ⟶ J₀) [QuasiIso φ] [QuasiIso φ₀]
     [J.IsKInjective] [J₀.IsKInjective] : Nonempty (HomotopyEquiv J J₀) := by
   let := HasDerivedCategory.standard C
-  obtain ⟨g', hg'⟩ := (IsKInjective.Qh_map_bijective
+  obtain ⟨g', hg'⟩ := (_root_.CochainComplex.IsKInjective.Qh_map_bijective
     ((HomotopyCategory.quotient _ _).obj J) J₀).surjective
       ((DerivedCategory.quotientCompQhIso C).hom.app J ≫ inv (DerivedCategory.Q.map φ) ≫
         DerivedCategory.Q.map φ₀ ≫ (DerivedCategory.quotientCompQhIso C).inv.app J₀)
@@ -108,13 +110,14 @@ theorem exists_homotopyEquiv_of_quasiIso {C : Type*} [Category* C] [Abelian C]
   rw [(DerivedCategory.quotientCompQhIso C).hom.naturality g] at h2
   have : IsIso (DerivedCategory.Q.map g) :=
     IsIso.of_isIso_comp_left ((DerivedCategory.quotientCompQhIso C).hom.app J) _
-  obtain ⟨e, he⟩ := (IsKInjective.quasiIso_iff g).1
+  obtain ⟨e, he⟩ := (_root_.CochainComplex.IsKInjective.quasiIso_iff g).1
     ((DerivedCategory.isIso_Q_map_iff_quasiIso C g).1 this)
   exact ⟨e⟩
 
 end CochainComplex
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
+open scoped _root_.Crystalline
 
 /-- **The sectionwise condition does not depend on the complex up to homotopy equivalence**: if
 `J ≃ J₀` and `Γ(W, u_{X/S, *}J₀) ⟶ Γ(h⁻¹(W), (J₀)_T)` is a quasi-isomorphism, so is the same map
@@ -155,9 +158,10 @@ theorem quasiIso_sections_zariskiDirectImageToAmbient_of_homotopyEquiv
 end Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} (T : Situation07MW S)
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The sectionwise hypothesis of Step 3**: for an injective resolution `φ : F ⊗ Ω^•_{X/S} ⟶ J`
 concentrated in nonnegative degrees and an open `W ⊆ X` whose preimage `V = h⁻¹(W)` in `Y` is
@@ -187,8 +191,8 @@ theorem quasiIso_sections_zariskiDirectImageToAmbient
       (R.mapHomologicalComplex (ComplexShape.up ℤ)).obj (crystalDeRhamSheafData hF).complex :=
     (ComplexShape.embeddingUpNat.extendFunctor _).mapIso
         (smallExtendCrystalDeRhamIso ⊤ W hW hF).symm ≪≫
-      (R.mapHomologicalComplexExtendIso (crystalDeRhamSheafData hF).natComplex
-        ComplexShape.embeddingUpNat).symm
+      ((CategoryTheory.Functor.mapHomologicalComplexExtendIso R (crystalDeRhamSheafData hF).natComplex
+        ComplexShape.embeddingUpNat)).symm
   have : R.PreservesHomology := Functor.preservesHomologyOfExact _
   let φ' : (crystalDeRhamSheafData hF').complex ⟶ J' :=
     ι.hom ≫ (R.mapHomologicalComplex (ComplexShape.up ℤ)).map φ
@@ -268,3 +272,5 @@ theorem isIso_crystallineToAmbientDeRham :
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 
 end
+end
+end Stacks

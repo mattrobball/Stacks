@@ -43,6 +43,7 @@ perturbation series finite here.
 * [Stacks Project, Lemma 60.19.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,9 +51,9 @@ attribute [local instance high]
 attribute [local instance high]
   Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 open Stacks.DeRham.DifferentialDescent
 
 universe u w
@@ -82,9 +83,9 @@ private theorem polyCancel_map_baseChangeValues (p : ℕ)
     calc polyCancel A B W M (p + 1) (TensorProduct.map LinearMap.id ((leftWedge p).flip omega)
           (Connection.baseChangeValues (oneFormComparison A B W) (m' ⊗ₜ eta)))
         = polyCancel A B W M (p + 1)
-            (((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m') ⊗ₜ
+            (((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m') ⊗ₜ
               leftWedge p (oneFormComparison A B W eta) omega) := rfl
-      _ = m' ⊗ₜ ((1 : setIndexedDividedPowerPolynomialAlgebra B W) •
+      _ = m' ⊗ₜ ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) •
             leftWedge p (oneFormComparison A B W eta) omega) := polyCancel_tmul A B W M _ _ _ _
       _ = _ :=
         congrArg (m' ⊗ₜ[(B : Type u)] ·)
@@ -100,16 +101,16 @@ private theorem polyTermEquiv_extendedConnection
         (polyBaseChangeConnection A B W nabla)).toLinearMap p
           ((polyTermEquiv A B W M p).symm (m ⊗ₜ omega))) =
       LinearMap.lTensor M (polyWedgeOne A B W p omega) (nabla m) +
-        m ⊗ₜ dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) p omega := by
+        m ⊗ₜ dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) p omega := by
   have hmt := (extendedConnection (polySource A B W) (polyProjection A B W)
     (Submodule.mkQ_surjective _) (polyGenerationHypothesis A B W)
     (polyBaseChangeConnection A B W nabla)).map_tmul p
-    ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) omega
-  have hd : RestrictScalars.addEquiv A (setIndexedDividedPowerPolynomialAlgebra B W) _
+    ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) omega
+  have hd : RestrictScalars.addEquiv A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _
       ((extendedConnection (polySource A B W) (polyProjection A B W)
         (Submodule.mkQ_surjective _) (polyGenerationHypothesis A B W)
         (polyBaseChangeConnection A B W nabla)).deRhamDifferential p omega) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) p omega := by
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) p omega := by
     rw [extendedConnection_deRhamDifferential]
     rfl
   calc polyTermEquiv A B W M (p + 1) ((extendedConnection (polySource A B W) (polyProjection A B W)
@@ -120,27 +121,27 @@ private theorem polyTermEquiv_extendedConnection
           ((extendedConnection (polySource A B W) (polyProjection A B W)
             (Submodule.mkQ_surjective _) (polyGenerationHypothesis A B W)
             (polyBaseChangeConnection A B W nabla)).toLinearMap p
-              ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m ⊗ₜ
+              ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m ⊗ₜ
                 omega))) := rfl
     _ = polyCancel A B W M (p + 1) (TensorProduct.map LinearMap.id ((leftWedge p).flip omega)
             (polyBaseChangeConnection A B W nabla
-              ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m)) +
-          ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ
-            RestrictScalars.addEquiv A (setIndexedDividedPowerPolynomialAlgebra B W) _
+              ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m)) +
+          ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ
+            RestrictScalars.addEquiv A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _
               ((extendedConnection (polySource A B W) (polyProjection A B W)
                 (Submodule.mkQ_surjective _) (polyGenerationHypothesis A B W)
                 (polyBaseChangeConnection A B W nabla)).deRhamDifferential p omega)) :=
         congrArg (polyCancel A B W M (p + 1)) hmt
     _ = polyCancel A B W M (p + 1) (TensorProduct.map LinearMap.id ((leftWedge p).flip omega)
             (Connection.baseChangeValues (oneFormComparison A B W) (nabla m))) +
-          m ⊗ₜ ((1 : setIndexedDividedPowerPolynomialAlgebra B W) •
-          dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) p omega) :=
+          m ⊗ₜ ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) •
+          dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) p omega) :=
         (map_add (polyCancel A B W M (p + 1)) _ _).trans (congrArg₂ (· + ·)
           (congrArg (fun z ↦ polyCancel A B W M (p + 1)
             (TensorProduct.map LinearMap.id ((leftWedge p).flip omega) z))
             (polyBaseChangeConnection_one_tmul A B W nabla m))
           ((congrArg (fun z ↦ polyCancel A B W M (p + 1)
-            (((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ z)) hd).trans
+            (((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ z)) hd).trans
             (polyCancel_tmul A B W M _ _ _ _)))
     _ = _ := congrArg₂ (· + ·) (polyCancel_map_baseChangeValues A B W p omega (nabla m))
           (congrArg (m ⊗ₜ[(B : Type u)] ·) (one_smul _ _))
@@ -188,7 +189,7 @@ private theorem projB_comp_polyWedgeOne (n l i : ℕ) (hli : l ≤ i)
     ((exteriorPower.oneEquiv (B : Type u) _).symm eta)
   rw [ite_eq_left rfl] at h11
   change formsBidegreeProjection A B W (n + 1) l
-      (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+      (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
         (formsBidegreeProjection A B W n i omega)
         (coefficientFormsMap A B W 1 ((exteriorPower.oneEquiv (B : Type u) _).symm eta))) = 0
   rw [← h11]
@@ -229,7 +230,7 @@ private theorem polyTermEquiv_extendedConnection_apply (n : ℕ)
 private theorem dC_tmul (n : ℕ) (m : M) (omega : dividedPowerPolynomialForms A B W n) :
     dC A B W nabla n (m ⊗ₜ omega) =
       LinearMap.lTensor M (polyWedgeOne A B W n omega) (nabla m) +
-        m ⊗ₜ dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n omega :=
+        m ⊗ₜ dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n omega :=
   polyTermEquiv_extendedConnection A B W nabla n m omega
 
 private theorem dC_dC
@@ -742,3 +743,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

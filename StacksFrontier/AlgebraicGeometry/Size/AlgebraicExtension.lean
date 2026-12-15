@@ -31,9 +31,10 @@ site: no hypothesis on the site is needed.
 * [Stacks Project, Tag 0E98](https://stacks.math.columbia.edu/tag/0E98)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal
+open _root_.Cardinal
 
 universe u
 
@@ -50,14 +51,15 @@ theorem mk_le_max_of_isAlgebraic (A A' : Type u) [CommRing A] [IsDomain A] [Comm
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of an algebraic extension of a domain whose spectrum is below an uncountable
 cutoff is below that cutoff. -/
 theorem schemeSizeBelow_spec_of_isAlgebraic {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (A A' : Type u)
     [CommRing A] [IsDomain A] [CommRing A'] [IsDomain A'] [Algebra A A']
     [Module.IsTorsionFree A A'] [Algebra.IsAlgebraic A A']
-    (hA : schemeSizeBelow κ (Spec (CommRingCat.of A))) :
-    schemeSizeBelow κ (Spec (CommRingCat.of A')) :=
+    (hA : schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of A))) :
+    schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of A')) :=
   (schemeSizeBelow_spec_iff hκ A').2 ((Cardinal.mk_le_max_of_isAlgebraic A A').trans_lt
     (max_lt ((schemeSizeBelow_spec_iff hκ A).1 hA) hκ))
 
@@ -66,8 +68,8 @@ an uncountable cutoff is below that cutoff. -/
 theorem schemeSizeBelow_spec_subalgebra_of_isAlgebraic {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
     (A L : Type u) [CommRing A] [IsDomain A] [CommRing L] [IsDomain L] [Algebra A L]
     [Module.IsTorsionFree A L] [Algebra.IsAlgebraic A L] (A' : Subalgebra A L)
-    (hA : schemeSizeBelow κ (Spec (CommRingCat.of A))) :
-    schemeSizeBelow κ (Spec (CommRingCat.of A')) :=
+    (hA : schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of A))) :
+    schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of A')) :=
   (schemeSizeBelow_spec_iff hκ A').2 ((mk_subtype_le _).trans_lt
     ((schemeSizeBelow_spec_iff hκ L).1 (schemeSizeBelow_spec_of_isAlgebraic hκ A L hA)))
 
@@ -79,8 +81,8 @@ below the cutoff; e.g. a discrete valuation ring of `L` dominating a discrete va
 theorem schemeSizeBelow_spec_subalgebra_of_fractionRing {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
     (A K L : Type u) [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
     [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [Algebra.IsAlgebraic K L]
-    (A' : Subalgebra A L) (hA : schemeSizeBelow κ (Spec (CommRingCat.of A))) :
-    schemeSizeBelow κ (Spec (CommRingCat.of A')) :=
+    (A' : Subalgebra A L) (hA : schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of A))) :
+    schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of A')) :=
   have : Module.IsTorsionFree A L := .trans_faithfulSMul A K L
   have : Algebra.IsAlgebraic A K := IsLocalization.isAlgebraic K (nonZeroDivisors A)
   have : Algebra.IsAlgebraic A L := .trans A K L
@@ -91,10 +93,11 @@ theorem schemeSizeBelow_spec_subalgebra_of_fractionRing {κ : Cardinal.{u}} (hκ
 theorem BigFppfSite.contains_spec_subalgebra_of_fractionRing (B : BigFppfSite.{u})
     (A K L : Type u) [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
     [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [Algebra.IsAlgebraic K L]
-    (A' : Subalgebra A L) (hA : B.Contains (Spec (CommRingCat.of A))) :
-    B.Contains (Spec (CommRingCat.of A')) :=
+    (A' : Subalgebra A L) (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) :
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A')) :=
   schemeSizeBelow_spec_subalgebra_of_fractionRing B.aleph0_lt_cutoff A K L A' hA
 
 end AlgebraicGeometry
 
 end
+end Stacks

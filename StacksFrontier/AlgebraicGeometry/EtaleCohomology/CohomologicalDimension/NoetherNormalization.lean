@@ -25,13 +25,15 @@ proof of Stacks 0F0V that reduces the proposition to the affine spaces over `K`.
 * [Stacks Project, Tag 0CBI](https://stacks.math.columbia.edu/tag/0CBI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- Over a field, the fiber inclusion of any morphism at any point is an isomorphism. -/
 private theorem isIso_fiberι_of_field {K : Type u} [Field K] {X : Scheme.{u}}
@@ -70,3 +72,4 @@ public theorem etaleCohomologicalDimension_le_of_isEmpty {K : Type u} [Field K] 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

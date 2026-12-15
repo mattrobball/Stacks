@@ -49,15 +49,17 @@ fibre products.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Condition
 
@@ -72,7 +74,7 @@ def HasContainedChartLimits (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : 
   ∀ (i₀ : I) (U₀ : BigFppfOver B S hS) (f₀ : yoneda.obj U₀ ⟶ D.obj i₀)
     (V : Over i₀ ⥤ BigFppfOver B S hS) (π : V ⋙ yoneda ⟶ Over.forget i₀ ⋙ D)
     (b : V ⋙ yoneda ⟶ (Functor.const (Over i₀)).obj (yoneda.obj U₀)),
-    (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j))) →
+    (∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j))) →
     (∀ j : Over i₀, IsPullback (π.app j) (b.app j) (D.map j.hom) f₀) →
     ∃ c : Cone (V ⋙ BigFppfOver.toScheme B S hS), Nonempty (IsLimit c) ∧ B.Contains c.pt
 
@@ -90,7 +92,7 @@ theorem of_mk_lt [IsCofiltered I] (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     HasContainedChartLimits B S hS D := by
   intro i₀ U₀ f₀ V π b hV _
   have hJ : #(Over i₀) < B.cutoff.ord.cof := mk_over_lt B.aleph0_lt_cutoff_cof hI hhom i₀
-  have hV' : ∀ j, IsAffine ((V ⋙ BigFppfOver.toScheme B S hS).obj j) := hV
+  have hV' : ∀ j, AlgebraicGeometry.IsAffine ((V ⋙ BigFppfOver.toScheme B S hS).obj j) := hV
   have : HasLimit (V ⋙ BigFppfOver.toScheme B S hS) :=
     CofilteredLimit.hasLimit_of_isAffine (V ⋙ BigFppfOver.toScheme B S hS)
   exact ⟨limit.cone _, ⟨limit.isLimit _⟩,
@@ -217,7 +219,7 @@ end LimitBridge
 
 section Products
 
-variable {B S hS} {K : Type u} [Category.{u} K] [IsConnected K]
+variable {B S hS} {K : Type u} [Category.{u} K] [CategoryTheory.IsConnected K]
 
 /-- **Products with a fixed object preserve limits that the underlying scheme functor
 preserves.** If the index category is connected and the image of a cone `c` in schemes is a
@@ -333,7 +335,7 @@ theorem HasContainedChartLimits.of_isLimit_toScheme (T : I ⥤ BigFppfOver B S h
   have hcG : IsLimit ((F.mapCone c).whisker (Over.forget i₀)) :=
     (Functor.Initial.isLimitWhiskerEquiv (Over.forget i₀) (F.mapCone c)).symm hcS
   have hcF : IsLimit cF := by
-    have : IsConnected (Over i₀) := IsCofiltered.isConnected _
+    have : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
     refine isLimitOfIsPullbackOfIsConnected (I := Over i₀) (F := V ⋙ F)
       (G := Over.forget i₀ ⋙ T ⋙ F)
       { app := fun j => F.map (pj j)
@@ -433,3 +435,4 @@ end Restrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

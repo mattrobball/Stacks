@@ -46,6 +46,7 @@ derived category is an arbitrary `HasDerivedCategory.{w}` instance.
 
 * [Stacks: Tag 091F](https://stacks.math.columbia.edu/tag/091F)
 -/
+namespace Stacks
 section
 
 open CategoryTheory Opposite Limits Pretriangulated
@@ -333,3 +334,4 @@ public theorem exists_representative_with_surjective_transition_maps
 end ModuleSystemRepresentative
 
 end
+end Stacks

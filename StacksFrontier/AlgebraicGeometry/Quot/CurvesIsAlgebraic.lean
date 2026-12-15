@@ -31,13 +31,15 @@ Stacks 0DSS): by Stacks 0CMY this is limit preservation, Stacks 0D55.
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u z
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -68,3 +70,4 @@ theorem curvesAlgebraicStack_isLocallyOfFinitePresentation :
 end AlgebraicGeometry
 
 end
+end Stacks

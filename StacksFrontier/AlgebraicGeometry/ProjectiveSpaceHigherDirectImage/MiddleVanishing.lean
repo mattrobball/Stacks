@@ -117,15 +117,15 @@ sheaf is a module over. -/
 theorem isZero_Hgroup_twistingSheaf_of_isZero (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (q : ℕ)
     (h0 : IsZero (twistCohomology R n d q)) :
     IsZero (Hgroup (projRingSheaf (polyGrading R n)) ⊤ q
-      (twistingSheaf (polyGrading R n) d)) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) := by
   have h1 : IsZero (((Stacks.Cohomology.sectionsFunctor
       (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).rightDerived q).obj
-      (twistingSheaf (polyGrading R n) d)) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) := by
     have hs : Subsingleton (twistCohomology R n d q) := ModuleCat.subsingleton_of_isZero h0
     rw [ModuleCat.isZero_iff_subsingleton]
     exact hs
   exact (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
-    (projRingSheaf (polyGrading R n)) ⊤ q (twistingSheaf (polyGrading R n) d)).mp h1
+    (projRingSheaf (polyGrading R n)) ⊤ q (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)).mp h1
 
 /-- Vanishing of `Hᵍ` transfers along an isomorphism of schemes `φ : X ≅ Y` and an isomorphism of
 a module `N` on `X` with the inverse image of a module `F` on `Y`. -/
@@ -165,8 +165,8 @@ theorem isZero_Hgroup_twistOver_of_isAffine_of_isZero (n : ℕ) (W : Scheme.{u})
 the coefficient ring `Γ(W, ⊤)`. -/
 theorem isZero_rightDerivedPlus_pushforward_twistOver_of_isAffine (n : ℕ) (W : Scheme.{u})
     [IsAffine W] (d : ℤ) (q : ℕ) (h0 : IsZero (twistCohomology ↥(Γ(W, ⊤)) n d q)) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver n W ↘ W)).rightDerivedPlus
-      (q : ℤ)).obj (twistOver n W d)) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n W ↘ W))
+      (q : ℤ))).obj (twistOver n W d)) :=
   isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
     (projectiveSpaceOver n W ↘ W) (q : ℤ) (twistOver n W d)
     ((isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup
@@ -177,8 +177,8 @@ theorem isZero_rightDerivedPlus_pushforward_twistOver_of_isAffine (n : ℕ) (W :
 over every commutative coefficient ring. -/
 theorem isZero_rightDerivedPlus_pushforward_twistOver_of_isZero (n : ℕ) (S : Scheme.{u}) (d : ℤ)
     (q : ℕ) (h0 : ∀ (R : Type u) [CommRing R], IsZero (twistCohomology R n d q)) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus
-      (q : ℤ)).obj (twistOver n S d)) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S))
+      (q : ℤ))).obj (twistOver n S d)) := by
   classical
   have hcov : ∀ y : S, ∃ V : S.Opens, y ∈ V ∧ IsAffineOpen V := fun y => by
     obtain ⟨-, ⟨V, hV, rfl⟩, hyV, -⟩ :=
@@ -220,8 +220,8 @@ theorem isZero_rightDerivedPlus_pushforward_twistOver_of_isZero (n : ℕ) (S : S
 @[sga "7 XI 1.1" "partial"]
 theorem isZero_rightDerivedPlus_pushforward_twistOver_vanishing (n : ℕ) (S : Scheme.{u}) (d : ℤ)
     (q : ℕ) (hq : ¬ ((q = 0 ∧ 0 ≤ d) ∨ (q = n ∧ d < 0))) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus
-      (q : ℤ)).obj (twistOver n S d)) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S))
+      (q : ℤ))).obj (twistOver n S d)) :=
   isZero_rightDerivedPlus_pushforward_twistOver_of_isZero n S d q
     fun R _ => isZero_twistCohomology R n d q hq
 
@@ -237,7 +237,7 @@ rows in one statement at n >= 1, is \
 ...rightDerivedPlusPushforwardTwistOverDisplay in ...Display"]
 theorem isZero_rightDerivedPlus_pushforward_twistOver_of_ne (n : ℕ) (S : Scheme.{u}) (d : ℤ)
     (q : ℤ) (hq0 : q ≠ 0) (hqn : q ≠ (n : ℤ)) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus q).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) q)).obj
       (twistOver n S d)) := by
   rcases lt_trichotomy q 0 with h | h | h
   · exact isZero_rightDerivedPlus_pushforward_twistOver n S d q (Or.inl h)
@@ -260,7 +260,7 @@ degree. -/
 @[ega "II 4.2.7" "special case", sga "6 VI 2.8" "partial"]
 theorem isZero_rightDerivedPlus_pushforward_twistOver_zero_of_neg (n : ℕ) (hn : 0 < n)
     (S : Scheme.{u}) (d : ℤ) (hd : d < 0) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus 0).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) 0)).obj
       (twistOver n S d)) := by
   have h := isZero_rightDerivedPlus_pushforward_twistOver_vanishing n S d 0
     (by rintro (⟨-, h⟩ | ⟨h, -⟩) <;> omega)

@@ -69,9 +69,10 @@ factors, not the morphism out of the total complex.
 * [Stacks Project, Tag 0A91](https://stacks.math.columbia.edu/tag/0A91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -170,3 +171,4 @@ end Composition
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

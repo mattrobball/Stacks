@@ -32,15 +32,17 @@ essentially `u`-small (`AlgebraicGeometry.Stack.essentiallySmall_obj_algebraicSt
 * [Stacks Project, Tag 06TV](https://stacks.math.columbia.edu/tag/06TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Modules on the site of an algebraic stack form a Grothendieck abelian category**, for any
@@ -84,3 +86,4 @@ theorem enoughInjectives_fppfModules : EnoughInjectives (fppfModules B S hS 𝒳
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

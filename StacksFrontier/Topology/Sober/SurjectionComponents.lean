@@ -25,6 +25,7 @@ gives both the finiteness and the cardinality bound.
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 /-- For every irreducible component `T` of `Y`, there exists an irreducible component `S` of
@@ -73,3 +74,4 @@ theorem ncard_irreducibleComponents_le_of_surjective
     exact ⟨S, hS, hTS.symm⟩
   exact ⟨(hX.image _).subset hsub,
     (Set.ncard_le_ncard hsub (hX.image _)).trans (Set.ncard_image_le hX)⟩
+end Stacks

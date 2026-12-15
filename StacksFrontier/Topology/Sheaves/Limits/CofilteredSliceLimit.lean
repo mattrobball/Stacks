@@ -25,6 +25,7 @@ a compatible family indexed by all of `J`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe v w
@@ -88,3 +89,4 @@ theorem nonempty_limitSet_inter_over {F : J ⥤ TopCat.{w}} (hF : IsSpectralDiag
   exact ⟨x, hx_lim, fun B ↦ (hx B).symm ▸ hy_mem B⟩
 
 end SpectralLimits
+end Stacks

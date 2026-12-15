@@ -12,6 +12,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0BMH "injective" IntermediateField.fixingSubgroupEquiv
 add_to_stacks 0BMM "injective" IntermediateField.fixingSubgroupEquiv
 add_to_stacks 0BMH "injective" AlgEquiv.restrictScalars_injective
@@ -20,7 +21,7 @@ add_to_stacks 0BMH "surjective" AlgEquiv.restrictNormalHom_surjective
 add_to_stacks 0BMM "surjective" AlgEquiv.restrictNormalHom_surjective
 add_to_stacks 09I3 "G is the Galois group" IsGaloisGroup.fixedPoints
 
-open IntermediateField
+open _root_.IntermediateField
 
 /-- **Stacks 0EXM** (predicate version, absolute).
 If `K/F` is separable and `L/F` is a normal closure of `K/F` (in the sense of
@@ -39,7 +40,7 @@ Galois over `F`. -/
 @[stacks 0EXM "absolute normal closure"]
 instance IsGalois.normalClosure' (F K : Type*) [Field F] [Field K] [Algebra F K]
     [Algebra.IsSeparable F K] : IsGalois F (NormalClosure F K) :=
-  .of_isNormalClosure F K (NormalClosure F K)
+  of_isNormalClosure F K (NormalClosure F K)
 
 /-- Restricting `σ.restrictScalars F` to a normal subextension `K` gives the identity. -/
 private theorem restrictNormal_restrictScalars_aux {F K L : Type*} [Field F] [Field K] [Field L]
@@ -93,8 +94,8 @@ it fixes every element of the generating set `s`. -/
 @[simp high]
 theorem IntermediateField.mem_fixingSubgroup_adjoin_iff
     (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L] (s : Set L) (σ : Gal(L/K)) :
-    σ ∈ fixingSubgroup (adjoin K s) ↔ ∀ x ∈ s, σ x = x := by
-  refine ⟨fun h x hx ↦ h ⟨x, subset_adjoin _ _ hx⟩, fun h ↦ (mem_fixingSubgroup_iff _ _).mpr
+    σ ∈ IntermediateField.fixingSubgroup (adjoin K s) ↔ ∀ x ∈ s, σ x = x := by
+  refine ⟨fun h x hx ↦ h ⟨x, subset_adjoin _ _ hx⟩, fun h ↦ (IntermediateField.mem_fixingSubgroup_iff _ _).mpr
     fun x hx ↦ ?_⟩
   induction hx using adjoin_induction with
   | mem _ hx => exact h _ hx
@@ -120,3 +121,4 @@ theorem IntermediateField.mem_fixedField_zpowers_iff {F K : Type*} [Field F] [Fi
   | succ n ih => rw [zpow_add_one, AlgEquiv.mul_apply, h, ih]
   | pred n ih =>
     rw [zpow_sub_one, AlgEquiv.mul_apply, AlgEquiv.coe_inv, σ.symm_apply_eq.mpr h.symm, ih]
+end Stacks

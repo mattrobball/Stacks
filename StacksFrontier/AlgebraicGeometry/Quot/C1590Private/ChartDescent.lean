@@ -23,22 +23,24 @@ site. If `{Vᵢ ⟶ T}` is a jointly surjective family of étale morphisms and e
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An étale-chart condition descends along an étale covering of the target scheme.** -/
-theorem holdsOnEveryEtaleChart_of_etaleCover {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_of_etaleCover {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T₀ : BigFppfOver B S hS} (f : F ⟶ yoneda.obj T₀)
     {ι : Type*} (Vi : ι → BigFppfOver B S hS) (vi : ∀ i, Vi i ⟶ T₀)
-    (hv : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (vi i)))
+    (hv : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (vi i)))
     (hsurj : ∀ t : (BigFppfOver.toScheme B S hS).obj T₀,
       ∃ i, t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (vi i)))
     (Fi : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (fi : ∀ i, Fi i ⟶ yoneda.obj (Vi i))
@@ -51,18 +53,18 @@ theorem holdsOnEveryEtaleChart_of_etaleCover {P : MorphismProperty Scheme.{u}}
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
   obtain ⟨b₀, rfl⟩ : ∃ b₀ : V ⟶ T₀, yoneda.map b₀ = b :=
     ⟨_, Yoneda.fullyFaithful.map_preimage b⟩
-  have hb₀ : Etale (L.map b₀) :=
+  have hb₀ : AlgebraicGeometry.Etale (L.map b₀) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ b₀).1 hb
   rw [hP.iff_forall_exists_etale_neighborhood]
   intro x
   obtain ⟨i, t, ht⟩ := hsurj (L.map b₀ (L.map h x))
   have hpbV := (IsPullback.of_hasPullback b₀ (vi i)).map L
   have hpbU := (IsPullback.of_hasPullback h (pullback.fst b₀ (vi i))).map L
-  have hfst : Etale (L.map (pullback.fst b₀ (vi i))) :=
+  have hfst : AlgebraicGeometry.Etale (L.map (pullback.fst b₀ (vi i))) :=
     MorphismProperty.of_isPullback hpbV.flip (hv i)
-  have hsnd : Etale (L.map (pullback.snd b₀ (vi i))) :=
+  have hsnd : AlgebraicGeometry.Etale (L.map (pullback.snd b₀ (vi i))) :=
     MorphismProperty.of_isPullback hpbV hb₀
-  have hfst' : Etale (L.map (pullback.fst h (pullback.fst b₀ (vi i)))) :=
+  have hfst' : AlgebraicGeometry.Etale (L.map (pullback.fst h (pullback.fst b₀ (vi i)))) :=
     MorphismProperty.of_isPullback hpbU.flip hfst
   -- a point over `x`
   obtain ⟨w, hw⟩ := Artin.ContractionSituation.exists_toScheme_map_pullback_fst_eq b₀ (vi i)
@@ -87,7 +89,7 @@ theorem holdsOnEveryEtaleChart_of_etaleCover {P : MorphismProperty Scheme.{u}}
       IsPullback.of_right (by rw [(hsq i).lift_snd]; exact hbig) ((hsq i).lift_fst _ _ _)
         (hsq i).flip
     have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u})
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     refine hFi i _ _ a'' (yoneda.map (pullback.snd b₀ (vi i))) _
@@ -99,3 +101,4 @@ theorem holdsOnEveryEtaleChart_of_etaleCover {P : MorphismProperty Scheme.{u}}
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

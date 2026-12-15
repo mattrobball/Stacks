@@ -93,7 +93,7 @@ variable (d c) in
 surjective with `Y₀` reduced, `c : X ⟶ Y` with `Y` separated, and let `V₀ i` cover `Y₀` with
 `Γ(Y₀, V₀ i) ≅ Γ(X, d⁻¹V₀ i)` and `d⁻¹V₀ i ⊆ c⁻¹V i` for affine opens `V i ⊆ Y`. Then `c`
 factors through `d`. -/
-theorem exists_comp_eq [Surjective d] [IsReduced Y₀] [Y.IsSeparated] {ι : Type*}
+theorem exists_comp_eq [Surjective d] [AlgebraicGeometry.IsReduced Y₀] [Y.IsSeparated] {ι : Type*}
     (V₀ : ι → Y₀.Opens) (V : ι → Y.Opens) (hV : ∀ i, IsAffineOpen (V i))
     (hle : ∀ i, d ⁻¹ᵁ V₀ i ≤ c ⁻¹ᵁ V i) (hd : ∀ i, IsIso (d.app (V₀ i)))
     (hcov : IsOpenCover V₀) : ∃ e : Y₀ ⟶ Y, d ≫ e = c := by
@@ -104,7 +104,7 @@ theorem exists_comp_eq [Surjective d] [IsReduced Y₀] [Y.IsSeparated] {ι : Typ
     intro i j
     have := hd i
     have := hd j
-    have : IsReduced (pullback (V₀ i).ι (V₀ j).ι) :=
+    have : AlgebraicGeometry.IsReduced (pullback (V₀ i).ι (V₀ j).ι) :=
       isReduced_of_isOpenImmersion (pullback.fst (V₀ i).ι (V₀ j).ι ≫ (V₀ i).ι)
     let q := pullback.fst (pullback.fst (V₀ i).ι (V₀ j).ι ≫ (V₀ i).ι) d
     let t := pullback.snd (pullback.fst (V₀ i).ι (V₀ j).ι ≫ (V₀ i).ι) d
@@ -185,29 +185,29 @@ theorem exists_preimage_nonvanishingOpen_eq {Y : Scheme.{u}} (c : X ⟶ Y)
         L (n : ℤ)).sections,
       d ⁻¹ᵁ Stacks.SheafOfModules.nonvanishingOpen (X := Y₀.toRingedSpace) _ s₀ =
         c ⁻¹ᵁ Stacks.SheafOfModules.nonvanishingOpen (X := Y.toRingedSpace) _ s := by
-  let t₀ := SheafOfModules.sectionsMap (Scheme.Modules.pullbackTensorPowerIso d L₀ n).hom
+  let t₀ := SheafOfModules.sectionsMap (AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso d L₀ n).hom
     (Stacks.SheafOfModules.modulePullbackSection d.toLRSHom _ s₀)
   let ψ := tensorPowerCongr X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property
     _ _ φ n
   let t := SheafOfModules.sectionsMap ψ.hom t₀
-  let v := SheafOfModules.sectionsMap (Scheme.Modules.pullbackTensorPowerIso c L n).inv t
+  let v := SheafOfModules.sectionsMap (AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso c L n).inv t
   have : Stacks.SheafOfModules.IsInvertible Y.sheaf.obj
       (structureRingSheaf Y.toRingedSpace).property
       (tensorPower Y.toRingedSpace.presheaf (structureSheafRing Y.toRingedSpace).property
         L (n : ℤ)) :=
-    Scheme.Modules.isInvertible_tensorPower Y L n
+    AlgebraicGeometry.Scheme.Modules.isInvertible_tensorPower Y L n
   obtain ⟨s, hs⟩ := exists_modulePullbackSection_eq c hc _ v
   refine ⟨s, ?_⟩
-  have h₁ := Scheme.Modules.nonvanishingOpen_pullbackTensorPowerIso d L₀ n s₀
-  have h₂ := Scheme.Modules.nonvanishingOpen_pullbackTensorPowerIso c L n s
+  have h₁ := AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_pullbackTensorPowerIso d L₀ n s₀
+  have h₂ := AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_pullbackTensorPowerIso c L n s
   have hψ : Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) _ t =
       Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) _ t₀ :=
     Opens.ext (Stacks.SheafOfModules.nonvanishingLocus_sectionsMap X.toRingedSpace ψ t₀)
-  have hv : SheafOfModules.sectionsMap (Scheme.Modules.pullbackTensorPowerIso c L n).hom
+  have hv : SheafOfModules.sectionsMap (AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso c L n).hom
       (Stacks.SheafOfModules.modulePullbackSection c.toLRSHom _ s) = t := by
     rw [hs]
-    exact (SheafOfModules.sectionsMap_comp (Scheme.Modules.pullbackTensorPowerIso c L n).inv
-      (Scheme.Modules.pullbackTensorPowerIso c L n).hom t).symm.trans
+    exact (SheafOfModules.sectionsMap_comp (AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso c L n).inv
+      (AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso c L n).hom t).symm.trans
       ((congrArg (fun g => SheafOfModules.sectionsMap g t) (Iso.inv_hom_id _)).trans
         (SheafOfModules.sectionsMap_id t))
   exact h₁.symm.trans (hψ.symm.trans ((congrArg
@@ -229,7 +229,7 @@ be surjective with `𝒪_{Y₀} = d_*𝒪_X` and `Y₀` reduced, `c : X ⟶ Y` w
 and let `L₀`, `L` be invertible on `Y₀`, `Y` with `L` ample and `d^*L₀ ≅ c^*L`. Then
 `c` factors through `d`: each affine `Y_s`, `s ∈ Γ(Y, L^{⊗ n})`, has `c⁻¹Y_s = d⁻¹(Y₀)_{s₀}`
 for some `s₀`, and these charts glue (`exists_comp_eq`). -/
-theorem exists_comp_eq_of_isAmple [Surjective d] [IsReduced Y₀] [Y.IsSeparated]
+theorem exists_comp_eq_of_isAmple [Surjective d] [AlgebraicGeometry.IsReduced Y₀] [Y.IsSeparated]
     (hd : IsIso (SheafOfModules.unitToPushforwardObjUnit d.toRingCatSheafHom))
     (L₀ : Y₀.Modules) (L : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
@@ -237,7 +237,7 @@ theorem exists_comp_eq_of_isAmple [Surjective d] [IsReduced Y₀] [Y.IsSeparated
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property L]
     (φ : (Scheme.Modules.pullback d).obj L₀ ≅ (Scheme.Modules.pullback c).obj L)
-    (hL : Scheme.Modules.IsAmple Y L) : ∃ e : Y₀ ⟶ Y, d ≫ e = c := by
+    (hL : AlgebraicGeometry.Scheme.Modules.IsAmple Y L) : ∃ e : Y₀ ⟶ Y, d ≫ e = c := by
   have key := fun (n : ℕ) (s : (tensorPower Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections) =>
     exists_preimage_nonvanishingOpen_eq c d hd L L₀ φ.symm n s
@@ -265,8 +265,8 @@ theorem exists_comp_eq_of_isAmple [Surjective d] [IsReduced Y₀] [Y.IsSeparated
 `d : X ⟶ Y₀` and `c : X ⟶ Y` be surjective with `𝒪_{Y₀} = d_*𝒪_X`, `𝒪_Y = c_*𝒪_X` and reduced
 separated targets, and let `L₀`, `L` be ample invertible modules on `Y₀`, `Y` with
 `d^*L₀ ≅ c^*L`. Then `Y₀ ≅ Y` under `X`. -/
-theorem exists_iso_comp_eq_of_isAmple [Surjective d] [Surjective c] [IsReduced Y₀]
-    [IsReduced Y] [Y₀.IsSeparated] [Y.IsSeparated]
+theorem exists_iso_comp_eq_of_isAmple [Surjective d] [Surjective c] [AlgebraicGeometry.IsReduced Y₀]
+    [AlgebraicGeometry.IsReduced Y] [Y₀.IsSeparated] [Y.IsSeparated]
     (hd : IsIso (SheafOfModules.unitToPushforwardObjUnit d.toRingCatSheafHom))
     (hc : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (L₀ : Y₀.Modules) (L : Y.Modules)
@@ -275,7 +275,7 @@ theorem exists_iso_comp_eq_of_isAmple [Surjective d] [Surjective c] [IsReduced Y
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property L]
     (φ : (Scheme.Modules.pullback d).obj L₀ ≅ (Scheme.Modules.pullback c).obj L)
-    (hL₀ : Scheme.Modules.IsAmple Y₀ L₀) (hL : Scheme.Modules.IsAmple Y L) :
+    (hL₀ : AlgebraicGeometry.Scheme.Modules.IsAmple Y₀ L₀) (hL : AlgebraicGeometry.Scheme.Modules.IsAmple Y L) :
     ∃ e : Y₀ ≅ Y, d ≫ e.hom = c := by
   obtain ⟨e, he⟩ := exists_comp_eq_of_isAmple d c hd L₀ L φ hL
   obtain ⟨e', he'⟩ := exists_comp_eq_of_isAmple c d hc L L₀ φ.symm hL₀

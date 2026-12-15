@@ -95,108 +95,108 @@ namespace AlgebraicGeometry.Space
 
 namespace GradedAlgebraRestriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {r : GradedAlgebraPoints B S hS X} {r' : GradedAlgebraPoints B S hS X'}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X X' : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {r : Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints B S hS X} {r' : Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints B S hS X'}
 
 /-- **A comparison of restriction data along `g : X' ⟶ X`.**  For every scheme point `f` of `X'`
 a degreewise invertible unital homomorphism from the algebra of `ρ'` at `f` to the algebra of `ρ`
 at `g ∘ f`, compatible with the restriction maps of the two data along every morphism of test
 objects.  For the restriction datum of `g^*𝒜` and that of `𝒜` this is the identification
 `(f')^*(g^*𝒜) = (g ∘ f')^*𝒜` of the proof of Stacks 085C. -/
-structure ComapHom (ρ' : GradedAlgebraRestriction r') (ρ : GradedAlgebraRestriction r)
+structure _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom (ρ' : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction r') (ρ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction r)
     (g : X' ⟶ X) where
   /-- The comparison at a scheme point of `X'`. -/
-  hom {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') :
-    SheafOfModules.GradedAlgebra.UnitalHom (r'.algebra T f) (r.algebra T (f ≫ g))
+  hom {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (r'.algebra T f) (r.algebra T (f ≫ g))
   /-- The comparison is invertible in every degree. -/
-  isIso_hom_app {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') (n : ℤ) : IsIso ((hom f).app n)
+  isIso_hom_app {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') (n : ℤ) : IsIso ((hom f).app n)
   /-- The comparison commutes with the restriction maps of the two data. -/
-  restrict_comp_hom {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X')
+  restrict_comp_hom {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X')
       (f₂ : yoneda.obj T' ⟶ X') (hf : yoneda.map τ ≫ f = f₂)
       (h : yoneda.map τ ≫ f ≫ g = f₂ ≫ g) :
     (ρ'.restrict τ f f₂ hf).comp
-        (baseAlgebraMapHom ((BigFppfOver.toScheme B S hS).map τ) (hom f)) =
+        (baseAlgebraMapHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) (hom f)) =
       (hom f₂).comp (ρ.restrict τ (f ≫ g) (f₂ ≫ g) h)
 
-attribute [instance] ComapHom.isIso_hom_app
+attribute [instance] Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.isIso_hom_app
 
 namespace ComapHom
 
-variable {ρ' : GradedAlgebraRestriction r'} {ρ : GradedAlgebraRestriction r} {g : X' ⟶ X}
-  (e : ComapHom ρ' ρ g)
+variable {ρ' : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction r'} {ρ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction r} {g : X' ⟶ X}
+  (e : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom ρ' ρ g)
 
 /-- **The bijection of the fibres**: a class of quadruples `(d, g ∘ f, ℒ, ψ)` for `ρ` over
 `g ∘ f` gives the class of `(d, f, ℒ, ψ)` for `ρ'` over `f`, `ψ` read through the comparison. -/
-def fibreMap {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
-    (q : Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T))
+def _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreMap {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
+    (q : Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
       (A := r.algebra T (f ≫ g)))) :
-    Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f)) :=
+    Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f)) :=
   (F.algebraTransport (e.hom f) (e.isIso_hom_app f)
-    (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((BigFppfOver.toScheme B S hS).obj T))).2
+    (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))).2
 
 /-- The inverse of the bijection of the fibres. -/
-def fibreInv {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
-    (q : Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f))) :
-    Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T)) (A := r.algebra T (f ≫ g))) :=
+def _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreInv {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
+    (q : Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f))) :
+    Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (A := r.algebra T (f ≫ g))) :=
   (F.algebraTransport (unitalHomInverse (e.hom f) (e.isIso_hom_app f))
     (isIso_unitalHomInverse_app _ _)
-    (⟨𝟙 _, q⟩ : F (r'.algebra T f) ((BigFppfOver.toScheme B S hS).obj T))).2
+    (⟨𝟙 _, q⟩ : F (r'.algebra T f) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))).2
 
 /-- `fibreInv` is a left inverse of `fibreMap`. -/
-theorem fibreInv_fibreMap {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
-    (q : Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T))
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreInv_fibreMap {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
+    (q : Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
       (A := r.algebra T (f ≫ g)))) :
     e.fibreInv f (e.fibreMap f q) = q :=
   eq_of_heq (Sigma.mk.inj
     ((F.algebraTransportEquiv (e.hom f) (e.isIso_hom_app f) _).symm_apply_apply
-      (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((BigFppfOver.toScheme B S hS).obj T)))).2
+      (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)))).2
 
 /-- `fibreInv` is a right inverse of `fibreMap`. -/
-theorem fibreMap_fibreInv {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
-    (q : Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f))) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreMap_fibreInv {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X')
+    (q : Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f))) :
     e.fibreMap f (e.fibreInv f q) = q :=
   eq_of_heq (Sigma.mk.inj
     ((F.algebraTransportEquiv (e.hom f) (e.isIso_hom_app f) _).apply_symm_apply
-      (⟨𝟙 _, q⟩ : F (r'.algebra T f) ((BigFppfOver.toScheme B S hS).obj T)))).2
+      (⟨𝟙 _, q⟩ : F (r'.algebra T f) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)))).2
 
 /-- The bijection of the fibres is injective. -/
-theorem fibreMap_injective {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreMap_injective {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') :
     Function.Injective (e.fibreMap f) :=
   Function.LeftInverse.injective (e.fibreInv_fibreMap f)
 
 /-- The inverse of the bijection of the fibres is injective. -/
-theorem fibreInv_injective {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreInv_injective {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : yoneda.obj T ⟶ X') :
     Function.Injective (e.fibreInv f) :=
   Function.LeftInverse.injective (e.fibreMap_fibreInv f)
 
 /-- **The bijection of the fibres commutes with the restriction maps of `F` and `F'`.** -/
-theorem fibreRestrict_fibreMap {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X')
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreRestrict_fibreMap {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X')
     (f₂ : yoneda.obj T' ⟶ X') (hf : yoneda.map τ ≫ f = f₂) (h : yoneda.map τ ≫ f ≫ g = f₂ ≫ g)
-    (q : Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T))
+    (q : Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
       (A := r.algebra T (f ≫ g)))) :
     ρ'.fibreRestrict τ f f₂ hf (e.fibreMap f q) =
       e.fibreMap f₂ (ρ.fibreRestrict τ (f ≫ g) (f₂ ≫ g) h q) := by
   have h1 := ρ'.sigma_fibreRestrict τ f f₂ hf (e.fibreMap f q)
   have h2 := ρ.sigma_fibreRestrict τ (f ≫ g) (f₂ ≫ g) h q
-  have h3' : (F.pullback ((BigFppfOver.toScheme B S hS).map τ)
-      (⟨𝟙 _, e.fibreMap f q⟩ : F (r'.algebra T f) ((BigFppfOver.toScheme B S hS).obj T))).2 =
+  have h3' : (F.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
+      (⟨𝟙 _, e.fibreMap f q⟩ : F (r'.algebra T f) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))).2 =
       (F.algebraTransport (e.hom f) (e.isIso_hom_app f)
-        (F.pullback ((BigFppfOver.toScheme B S hS).map τ)
-          (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((BigFppfOver.toScheme B S hS).obj T)))).2 :=
+        (F.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
+          (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)))).2 :=
     eq_of_heq (Sigma.mk.inj (F.algebraTransport_pullback (e.hom f) (e.isIso_hom_app f)
-      ((BigFppfOver.toScheme B S hS).map τ)
-      (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((BigFppfOver.toScheme B S hS).obj T))).symm).2
-  have h4 := F.baseChangeDownQ_algebraTransport_pullback ((BigFppfOver.toScheme B S hS).map τ)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
+      (⟨𝟙 _, q⟩ : F (r.algebra T (f ≫ g)) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))).symm).2
+  have h4 := F.baseChangeDownQ_algebraTransport_pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
     (e.hom f) (e.isIso_hom_app f) q
   have key : (⟨𝟙 _, ρ'.fibreRestrict τ f f₂ hf (e.fibreMap f q)⟩ :
-        F (r'.algebra T' f₂) ((BigFppfOver.toScheme B S hS).obj T')) =
+        F (r'.algebra T' f₂) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')) =
       ⟨𝟙 _, e.fibreMap f₂ (ρ.fibreRestrict τ (f ≫ g) (f₂ ≫ g) h q)⟩ := by
     refine h1.trans ?_
     refine (congrArg (fun x : Quot (UnionRel
-        (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T') ≫ (BigFppfOver.toScheme B S hS).map τ)
+        (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T') ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
         (A := r'.algebra T f)) => F.algebraTransport (ρ'.restrict τ f f₂ hf)
-          (ρ'.isIso_restrict_app τ f f₂ hf) (F.baseChangeDownQ ((BigFppfOver.toScheme B S hS).map τ)
+          (ρ'.isIso_restrict_app τ f f₂ hf) (F.baseChangeDownQ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
             (r'.algebra T f) (𝟙 _) x)) h3').trans ?_
     rw [h4, F.algebraTransport_algebraTransport _ _ _ _ (fun n => inferInstance),
       F.algebraTransport_congr (e.restrict_comp_hom τ f f₂ hf h) _ (fun n => inferInstance),
@@ -206,9 +206,9 @@ theorem fibreRestrict_fibreMap {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : 
   exact eq_of_heq (Sigma.mk.inj key).2
 
 /-- The inverse bijection of the fibres commutes with the restriction maps. -/
-theorem fibreRestrict_fibreInv {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X')
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.fibreRestrict_fibreInv {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X')
     (f₂ : yoneda.obj T' ⟶ X') (hf : yoneda.map τ ≫ f = f₂) (h : yoneda.map τ ≫ f ≫ g = f₂ ≫ g)
-    (q : Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f))) :
+    (q : Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (A := r'.algebra T f))) :
     ρ.fibreRestrict τ (f ≫ g) (f₂ ≫ g) h (e.fibreInv f q) =
       e.fibreInv f₂ (ρ'.fibreRestrict τ f f₂ hf q) := by
   apply e.fibreMap_injective f₂
@@ -219,7 +219,7 @@ theorem fibreRestrict_fibreInv {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : 
 /-- **The map `F'(T) ⟶ F(T)` on the limits over the quasi-compact test objects**: a point of `X'`
 with a compatible family of classes of quadruples `(d, f', ℒ, ψ)` goes to its image in `X` with the
 family of classes of `(d, g ∘ f', ℒ, ψ)`. -/
-def limPointMap {T : BigFppfOver B S hS} (ξ : LimPoint ρ' T) : LimPoint ρ T where
+def _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.limPointMap {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (ξ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ' T) : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ T where
   point := ξ.point ≫ g
   val W hW w := e.fibreInv (yoneda.map w ≫ ξ.point) (ξ.val W hW w)
   compat W W' hW hW' k w := by
@@ -228,49 +228,49 @@ def limPointMap {T : BigFppfOver B S hS} (ξ : LimPoint ρ' T) : LimPoint ρ T w
       rfl (ξ.val W hW w)
 
 /-- The image of a point under `limPointMap` lies over its composite with `g`. -/
-theorem limPointMap_point {T : BigFppfOver B S hS} (ξ : LimPoint ρ' T) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.limPointMap_point {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (ξ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ' T) :
     (e.limPointMap ξ).point = ξ.point ≫ g :=
   rfl
 
 /-- `limPointMap` commutes with restriction along a morphism of test objects. -/
-theorem limPointMap_restrict {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (ξ : LimPoint ρ' T) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.limPointMap_restrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T) (ξ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ' T) :
     e.limPointMap (ξ.restrict τ) = (e.limPointMap ξ).restrict τ :=
   rfl
 
 /-- **Injectivity on the fibres of the projection to `X'`.** -/
-theorem limPointMap_injective {T : BigFppfOver B S hS} {ξ η : LimPoint ρ' T}
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.limPointMap_injective {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {ξ η : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ' T}
     (hp : ξ.point = η.point) (h : e.limPointMap ξ = e.limPointMap η) : ξ = η := by
   obtain ⟨p, v, c⟩ := ξ
   obtain ⟨p', v', c'⟩ := η
   obtain rfl : p = p' := hp
-  exact LimPoint.ext' rfl fun W hW w => heq_of_eq (e.fibreInv_injective _
-    (eq_of_heq (congr_arg_heq (fun ζ : LimPoint ρ T => ζ.val W hW w) h)))
+  exact Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint.ext' rfl fun W hW w => heq_of_eq (e.fibreInv_injective _
+    (eq_of_heq (congr_arg_heq (fun ζ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ T => ζ.val W hW w) h)))
 
 /-- **Surjectivity onto the fibre product**: a point of `F(T)` over `g ∘ f` comes from a point of
 `F'(T)` over `f`. -/
-theorem exists_limPointMap {T : BigFppfOver B S hS} (ζ : LimPoint ρ T) (f : yoneda.obj T ⟶ X')
-    (hf : ζ.point = f ≫ g) : ∃ ξ : LimPoint ρ' T, ξ.point = f ∧ e.limPointMap ξ = ζ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.exists_limPointMap {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (ζ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ T) (f : yoneda.obj T ⟶ X')
+    (hf : ζ.point = f ≫ g) : ∃ ξ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint ρ' T, ξ.point = f ∧ e.limPointMap ξ = ζ := by
   obtain ⟨p, v, c⟩ := ζ
   subst hf
   refine ⟨⟨f, fun W hW w => e.fibreMap (yoneda.map w ≫ f) (v W hW w), fun W W' hW hW' k w => ?_⟩,
-    rfl, LimPoint.ext' rfl fun W hW w => heq_of_eq (e.fibreInv_fibreMap _ _)⟩
+    rfl, Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.LimPoint.ext' rfl fun W hW w => heq_of_eq (e.fibreInv_fibreMap _ _)⟩
   rw [← c W W' hW hW' k w]
   exact e.fibreRestrict_fibreMap k (yoneda.map w ≫ f) (yoneda.map (k ≫ w) ≫ f) rfl rfl (v W hW w)
 
-variable {Â : ∀ T : BigFppfOver B S hS, (yoneda.obj T ⟶ X) →
-      SheafGradedAlgebra ((BigFppfOver.toScheme B S hS).obj T)}
-    {Â' : ∀ T : BigFppfOver B S hS, (yoneda.obj T ⟶ X') →
-      SheafGradedAlgebra ((BigFppfOver.toScheme B S hS).obj T)}
-    {ρ₁ : GradedAlgebraRestriction (GradedAlgebraPoints.ofQuasicoherentFamily Â)}
-    {ρ₁' : GradedAlgebraRestriction (GradedAlgebraPoints.ofQuasicoherentFamily Â')}
-    (e₁ : ComapHom ρ₁' ρ₁ g)
-    (hc : ∀ (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X),
+variable {Â : ∀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS, (yoneda.obj T ⟶ X) →
+      SheafGradedAlgebra ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)}
+    {Â' : ∀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS, (yoneda.obj T ⟶ X') →
+      SheafGradedAlgebra ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)}
+    {ρ₁ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction (Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints.ofQuasicoherentFamily Â)}
+    {ρ₁' : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction (Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints.ofQuasicoherentFamily Â')}
+    (e₁ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom ρ₁' ρ₁ g)
+    (hc : ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (f : yoneda.obj T ⟶ X),
       B.Contains (relativeProj (Â T f)).scheme)
-    (hc' : ∀ (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X'),
+    (hc' : ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (f : yoneda.obj T ⟶ X'),
       B.Contains (relativeProj (Â' T f)).scheme)
 
 /-- **The morphism `F' ⟶ F`** on the presheaves of `u`-small sets of the limits. -/
-def relativeProjMap : ρ₁'.relativeProjFunctor hc' ⟶ ρ₁.relativeProjFunctor hc where
+def _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.relativeProjMap : ρ₁'.relativeProjFunctor hc' ⟶ ρ₁.relativeProjFunctor hc where
   app T := TypeCat.ofHom fun x => (ρ₁.relativeProjFunctorEquiv hc T.unop).symm
     (e₁.limPointMap (ρ₁'.relativeProjFunctorEquiv hc' T.unop x))
   naturality T T' τ := by
@@ -282,11 +282,11 @@ def relativeProjMap : ρ₁'.relativeProjFunctor hc' ⟶ ρ₁.relativeProjFunct
       ρ₁.relativeProjFunctorEquiv hc T'.unop ((ρ₁.relativeProjFunctor hc).map τ.unop.op
         ((ρ₁.relativeProjFunctorEquiv hc T.unop).symm
           (e₁.limPointMap (ρ₁'.relativeProjFunctorEquiv hc' T.unop x))))
-    rw [relativeProjFunctorEquiv_map, relativeProjFunctorEquiv_map, Equiv.apply_symm_apply,
-      Equiv.apply_symm_apply, limPointMap_restrict]
+    rw [Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.relativeProjFunctorEquiv_map, Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.relativeProjFunctorEquiv_map, Equiv.apply_symm_apply,
+      Equiv.apply_symm_apply, Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.limPointMap_restrict]
 
 /-- The morphism `F' ⟶ F` read on the limits is `limPointMap`. -/
-theorem relativeProjFunctorEquiv_relativeProjMap {T : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.relativeProjFunctorEquiv_relativeProjMap {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (x : (ρ₁'.relativeProjFunctor hc').obj (op T)) :
     ρ₁.relativeProjFunctorEquiv hc T ((e₁.relativeProjMap hc hc').app (op T) x) =
       e₁.limPointMap (ρ₁'.relativeProjFunctorEquiv hc' T x) :=
@@ -294,7 +294,7 @@ theorem relativeProjFunctorEquiv_relativeProjMap {T : BigFppfOver B S hS}
 
 /-- **Stacks 085C on the functors of quadruples: `F' = X' ×_X F`.**  The square formed by the
 morphism `F' ⟶ F`, the projections `F' ⟶ X'` and `F ⟶ X`, and `g : X' ⟶ X` is cartesian. -/
-theorem isPullback_relativeProjMap :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.isPullback_relativeProjMap :
     IsPullback (e₁.relativeProjMap hc hc') (ρ₁'.relativeProjπ hc') (ρ₁.relativeProjπ hc) g := by
   apply IsPullback.of_forall_isPullback_app
   intro T
@@ -304,7 +304,7 @@ theorem isPullback_relativeProjMap :
     change yonedaEquiv (ρ₁.relativeProjFunctorEquiv hc T.unop
       ((e₁.relativeProjMap hc hc').app T x)).point = g.app T (yonedaEquiv
         (ρ₁'.relativeProjFunctorEquiv hc' T.unop x).point)
-    rw [relativeProjFunctorEquiv_relativeProjMap, limPointMap_point, yonedaEquiv_comp]
+    rw [Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.relativeProjFunctorEquiv_relativeProjMap, Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.limPointMap_point, yonedaEquiv_comp]
   · rintro x y ⟨h1, h2⟩
     apply (ρ₁'.relativeProjFunctorEquiv hc' T.unop).injective
     refine e₁.limPointMap_injective (yonedaEquiv.injective h2) ?_
@@ -317,26 +317,26 @@ theorem isPullback_relativeProjMap :
       (yonedaEquiv.injective (by rwa [yonedaEquiv_comp, Equiv.apply_symm_apply]))
     refine ⟨(ρ₁'.relativeProjFunctorEquiv hc' T.unop).symm ξ, ?_, ?_⟩
     · apply (ρ₁.relativeProjFunctorEquiv hc T.unop).injective
-      rw [relativeProjFunctorEquiv_relativeProjMap, Equiv.apply_symm_apply, hξ']
+      rw [Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.relativeProjFunctorEquiv_relativeProjMap, Equiv.apply_symm_apply, hξ']
     · change yonedaEquiv (ρ₁'.relativeProjFunctorEquiv hc' T.unop
         ((ρ₁'.relativeProjFunctorEquiv hc' T.unop).symm ξ)).point = x
       rw [Equiv.apply_symm_apply, hξ, Equiv.apply_symm_apply]
 
-variable (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
-  (hX' : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X')
+variable (hX : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) X)
+  (hX' : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) X')
 
 /-- **The morphism `F' ⟶ F` of the functors of quadruples of Stacks 084A**, sending the class of
 `(d, f', ℒ, ψ)` to the class of `(d, g ∘ f', ℒ, ψ)`. -/
-def quadrupleSpaceMap : ρ₁'.quadrupleSpace hc' hX' ⟶ ρ₁.quadrupleSpace hc hX :=
+def _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.quadrupleSpaceMap : ρ₁'.quadrupleSpace hc' hX' ⟶ ρ₁.quadrupleSpace hc hX :=
   (ρ₁'.quadrupleSpaceIso hc' hX').inv ≫ e₁.relativeProjMap hc hc' ≫ (ρ₁.quadrupleSpaceIso hc hX).hom
 
 /-- **Stacks 085C on the functors of quadruples of Stacks 084A: `F' = X' ×_X F`.** -/
-theorem isPullback_quadrupleSpaceMap :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.isPullback_quadrupleSpaceMap :
     IsPullback (e₁.quadrupleSpaceMap hc hc' hX hX') (ρ₁'.quadrupleSpaceπ hc' hX')
       (ρ₁.quadrupleSpaceπ hc hX) g :=
   (e₁.isPullback_relativeProjMap hc hc').of_iso (ρ₁'.quadrupleSpaceIso hc' hX')
-    (ρ₁.quadrupleSpaceIso hc hX) (Iso.refl _) (Iso.refl _) (by simp [quadrupleSpaceMap])
-    (by simp [quadrupleSpaceπ]) (by simp [quadrupleSpaceπ]) (by simp)
+    (ρ₁.quadrupleSpaceIso hc hX) (Iso.refl _) (Iso.refl _) (by simp [Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.ComapHom.quadrupleSpaceMap])
+    (by simp [Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.quadrupleSpaceπ]) (by simp [Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.quadrupleSpaceπ]) (by simp)
 
 end ComapHom
 

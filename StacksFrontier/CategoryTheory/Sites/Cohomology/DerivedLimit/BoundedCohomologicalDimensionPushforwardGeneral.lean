@@ -68,7 +68,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_add
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (derivedPushforward)
 open Stacks.Cohomology.UnboundedHigherDirectImageOnSites
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}]
@@ -77,7 +77,7 @@ variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
 
 variable (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-  [hA : A.IsWeakSerreClass]
+  [hA : (CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
   (B : Set X.C)
   (basisCover : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{u} U,
     𝒰.sieve₀ ∈ X.J U ∧ ∀ i, 𝒰.X i ∈ B)

@@ -32,9 +32,10 @@ comparison hypothesis is then `le_rfl`; see the "Generality of `τ`" section of
 * [Stacks Project, Tag 06WG](https://stacks.math.columbia.edu/tag/06WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -50,10 +51,11 @@ again at `τ = .fppf` and is equal to it by `rfl`; this declaration is deliberat
 untagged, so do not add a tag registration here. -/
 abbrev quasicoherentModules (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) :=
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :=
   (SheafOfModules.isQuasicoherentOnSite
     (ringStructureSheafCore B S hS p hp B.topology le_rfl)).FullSubcategory
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

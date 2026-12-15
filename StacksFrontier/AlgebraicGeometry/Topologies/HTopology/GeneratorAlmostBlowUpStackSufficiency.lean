@@ -41,17 +41,19 @@ Stacks 026F to Stacks 02ZI is `CategoryTheory.Functor.IsStack.isStackInGroupoids
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 
 /-- **The functor from a fibre to the descent data of a covering family is essentially
@@ -69,45 +71,45 @@ public theorem essSurj_toDescentData_of_generatorSquares
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     {U : BigHOver B S hS} {I : Type (u + 1)} {V : I → BigHOver B S hS} (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ BigHOver.topology B S hS U) :
-    ((Functor.IsFibered.pullbackPseudofunctor p).toDescentData f).EssSurj := by
+    ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData f).EssSurj := by
   refine ⟨fun Dd ↦ ?_⟩
   obtain ⟨s⟩ := nonempty_descentSolution_id (D := Dd) h1 h2 h3 h4 hf
   -- the identification of the chosen pullback of the descended object with the object of the
   -- datum, over each member of the family
-  obtain ⟨eI, heI⟩ : ∃ eI : ∀ i, Functor.pullbackFiber p s.obj (f i) ≅ descentObj Dd i,
+  obtain ⟨eI, heI⟩ : ∃ eI : ∀ i, CategoryTheory.Functor.pullbackFiber p s.obj (f i) ≅ descentObj Dd i,
       ∀ i, (eI i).hom = (s.iso i (f i) (𝟙 (V i)) (f i) (Category.comp_id (f i))
         (Category.id_comp (f i))).hom ≫
-          (Functor.pullbackFiberIdIso (descentObj Dd i)).hom :=
+          (CategoryTheory.Functor.pullbackFiberIdIso (descentObj Dd i)).hom :=
     ⟨fun i ↦ s.iso i (f i) (𝟙 (V i)) (f i) (Category.comp_id (f i))
-      (Category.id_comp (f i)) ≪≫ Functor.pullbackFiberIdIso (descentObj Dd i), fun _ ↦ rfl⟩
+      (Category.id_comp (f i)) ≪≫ CategoryTheory.Functor.pullbackFiberIdIso (descentObj Dd i), fun _ ↦ rfl⟩
   -- its base change along a morphism into a member of the family
   have hE : ∀ (i : I) ⦃Z : BigHOver B S hS⦄ (g : Z ⟶ V i) (q : Z ⟶ U) (hq : g ≫ f i = q),
-      Functor.pullbackFiberHom (eI i).hom g =
-        (Functor.pullbackFiberCompIso' s.obj (f i) g q hq).hom ≫
+      CategoryTheory.Functor.pullbackFiberHom (eI i).hom g =
+        (CategoryTheory.Functor.pullbackFiberCompIso' s.obj (f i) g q hq).hom ≫
           (s.iso i q g q (Category.comp_id q) hq).hom := by
     intro i Z g q hq
     have hbc := s.iso_baseChange i (f i) (𝟙 (V i)) (f i) (Category.comp_id (f i))
       (Category.id_comp (f i)) g q hq g (Category.comp_id g) q (Category.comp_id q) hq
-    rw [Functor.baseChangeFiberMor] at hbc
-    rw [heI i, Functor.pullbackFiberHom_comp, pullbackFiberHom_pullbackFiberIdIso_hom_eq,
+    rw [CategoryTheory.Functor.baseChangeFiberMor] at hbc
+    rw [heI i, CategoryTheory.Functor.pullbackFiberHom_comp, pullbackFiberHom_pullbackFiberIdIso_hom_eq,
       ← hbc, Iso.hom_inv_id_assoc]
   refine ⟨s.obj, ⟨Pseudofunctor.DescentData.isoMk eI ?_⟩⟩
   intro Z q i₁ i₂ f₁ f₂ hf₁ hf₂
   have heqq : f₁ ≫ f i₁ = f₂ ≫ f i₂ := by rw [hf₁, hf₂]
   have hmap : ∀ (i : I) ⦃Z : BigHOver B S hS⦄ (g : Z ⟶ V i),
-      Functor.pullbackFiberHom (eI i).hom g =
-        ((Functor.IsFibered.pullbackPseudofunctor p).map g.op.toLoc).toFunctor.map (eI i).hom :=
-    fun i _ g ↦ (Functor.pullbackPseudofunctor_map_map p g (eI i).hom).symm
-  have htd : (((Functor.IsFibered.pullbackPseudofunctor p).toDescentData f).obj s.obj).hom q
-        f₁ f₂ hf₁ hf₂ = (Functor.pullbackFiberComparison s.obj f₁ f₂ heqq).hom :=
-    Functor.toDescentData_obj_hom p f s.obj q f₁ f₂ hf₁ hf₂ heqq
+      CategoryTheory.Functor.pullbackFiberHom (eI i).hom g =
+        ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).map g.op.toLoc).toFunctor.map (eI i).hom :=
+    fun i _ g ↦ (CategoryTheory.Functor.pullbackPseudofunctor_map_map p g (eI i).hom).symm
+  have htd : (((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData f).obj s.obj).hom q
+        f₁ f₂ hf₁ hf₂ = (CategoryTheory.Functor.pullbackFiberComparison s.obj f₁ f₂ heqq).hom :=
+    CategoryTheory.Functor.toDescentData_obj_hom p f s.obj q f₁ f₂ hf₁ hf₂ heqq
   -- the commutation condition, in the chosen-pullback spelling
-  have hgoal : Functor.pullbackFiberHom (eI i₁).hom f₁ ≫
+  have hgoal : CategoryTheory.Functor.pullbackFiberHom (eI i₁).hom f₁ ≫
         (descentIso Dd i₁ i₂ f₁ f₂ q hf₁ hf₂).hom =
-      (Functor.pullbackFiberComparison s.obj f₁ f₂ heqq).hom ≫
-        Functor.pullbackFiberHom (eI i₂).hom f₂ := by
+      (CategoryTheory.Functor.pullbackFiberComparison s.obj f₁ f₂ heqq).hom ≫
+        CategoryTheory.Functor.pullbackFiberHom (eI i₂).hom f₂ := by
     rw [hE i₁ f₁ q hf₁, hE i₂ f₂ q hf₂,
-      ← Functor.pullbackFiberCompIso'_hom_comp_inv p s.obj (f i₁) (f i₂) f₁ f₂ q hf₁ hf₂ heqq]
+      ← CategoryTheory.Functor.pullbackFiberCompIso'_hom_comp_inv p s.obj (f i₁) (f i₂) f₁ f₂ q hf₁ hf₂ heqq]
     simp only [Category.assoc]
     rw [s.compat i₁ i₂ q f₁ f₂ q (Category.comp_id q) hf₁ hf₂, Iso.inv_hom_id_assoc]
   -- and crossed into the spelling of the pullback pseudofunctor
@@ -127,8 +129,8 @@ public theorem isStack_of_generatorSquares
     (h2 : IsAffineFlatProperFinitePresentationDescent B S hS p)
     (h3 : IsOneGeneratorAlmostBlowUpStack B S hS p)
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p) :
-    p.IsStack (BigHOver.topology B S hS) := by
-  rw [Functor.isStack_iff_isEquivalence_toDescentData]
+    (CategoryTheory.Functor.IsStack p (BigHOver.topology B S hS)) := by
+  rw [CategoryTheory.Functor.isStack_iff_isEquivalence_toDescentData]
   intro T 𝒰 h𝒰
   obtain ⟨hff⟩ := nonempty_fullyFaithful_toDescentData_of_generatorSquares h1 h2 h3 h4 𝒰.f h𝒰
   exact
@@ -173,7 +175,7 @@ public theorem isStackInGroupoids_of_generatorSquares
     (h2 : IsAffineFlatProperFinitePresentationDescent B S hS p)
     (h3 : IsOneGeneratorAlmostBlowUpStack B S hS p)
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p) :
-    p.IsStackInGroupoids.{u + 1} (BigHOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} p (BigHOver.topology B S hS)) :=
   (isStack_of_generatorSquares h1 h2 h3 h4).isStackInGroupoids h1.isFiberedInGroupoids
 
 end BigHOver
@@ -181,3 +183,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

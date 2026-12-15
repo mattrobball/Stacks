@@ -48,6 +48,7 @@ after `N₁` is killed, they are distinct, and neither of them kills `N₁`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AdequateFunctor.TangentEqualizer
 
 open CategoryTheory
@@ -165,3 +166,4 @@ theorem free_not_equalizer :
     exact one_ne_zero (show (1 : ℚ) = 0 from congrArg TrivSqZeroExt.fst hzero)
 
 end AdequateFunctor.TangentEqualizer
+end Stacks

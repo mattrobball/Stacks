@@ -71,15 +71,17 @@ pushed-forward structure sheaf of a relative spectrum with the algebra it is bui
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec (AlgebraSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A scheme affine over `S` is sent by the pushforward functor to the pushforward of its
 structure sheaf. -/
@@ -88,10 +90,10 @@ theorem affinePushforwardAlgebraFunctor_obj (Y : AffineOver S) :
 
 section
 
-variable (f : X ⟶ S) [IsAffineHom f] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
+variable (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
 
 /-- The source of an affine morphism, as a scheme affine over the target. -/
-def affineOverOfIsAffineHom : AffineOver S := ⟨Over.mk f, ‹IsAffineHom f›⟩
+def affineOverOfIsAffineHom : AffineOver S := ⟨Over.mk f, ‹AlgebraicGeometry.IsAffineHom f›⟩
 
 end
 
@@ -99,15 +101,15 @@ end
 
 section Comparison
 
-variable (f : X ⟶ S) [IsAffineHom f] (A : AlgebraSheaf S) [AlgebraSheaf.IsQuasicoherent A]
+variable (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] (A : AlgebraSheaf S) [AlgebraSheaf.IsQuasicoherent A]
   (e : pushforwardAlgebra f ≅ A)
 
 /-- The structure morphism of `CategoryTheory.Over.mk h` is affine when `h` is. Instance search
 does not unfold `CategoryTheory.Over.mk`, so the two constructions below could not otherwise
 name `Stacks.AffineAlgebraEquivalence.overHomOfAlgebraHom`. -/
-instance isAffineHom_over_mk_hom {T : Scheme.{u}} (h : T ⟶ S) [IsAffineHom h] :
-    IsAffineHom (Over.mk h).hom :=
-  inferInstanceAs (IsAffineHom h)
+instance isAffineHom_over_mk_hom {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S) [AlgebraicGeometry.IsAffineHom h] :
+    AlgebraicGeometry.IsAffineHom (Over.mk h).hom :=
+  inferInstanceAs (AlgebraicGeometry.IsAffineHom h)
 
 /-- **The comparison morphism `X ⟶ Spec_S(A)` over `S`** attached to an identification
 `e : f_* 𝒪_X ≅ A` of the pushforward of the structure sheaf with a quasi-coherent algebra sheaf:
@@ -123,7 +125,7 @@ def toRelativeSpecOfAlgebraIso : Over.mk f ⟶ Over.mk (relativeSpecToBase A) :=
 def fromRelativeSpecOfAlgebraIso : Over.mk (relativeSpecToBase A) ⟶ Over.mk f :=
   overHomOfAlgebraHom (e.hom ≫ (pushforwardAlgebraIso A).inv)
 
-omit [IsAffineHom f] in
+omit [AlgebraicGeometry.IsAffineHom f] in
 /-- The defining property of `AlgebraicGeometry.toRelativeSpecOfAlgebraIso`: the canonical map
 it induces on pushed-forward structure sheaves is the given algebra map. -/
 theorem pushforwardAlgebraMap_toRelativeSpecOfAlgebraIso :
@@ -186,7 +188,7 @@ end AlgebraFunctoriality
 
 section
 
-variable (f : X ⟶ S) [IsAffineHom f] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
+variable (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
 
 /-- The identification, over `S`, of the source of an affine morphism with the relative
 spectrum of the pushforward of its structure sheaf. -/
@@ -201,7 +203,7 @@ end
 pushforward `f_* 𝒪_X` of its structure sheaf, which is a quasi-coherent sheaf of
 `𝒪_S`-algebras. -/
 @[stacks 01S8 "the source is the relative spectrum of the pushforward algebra", ega "II 1.3.2"]
-def relativeSpecPushforwardAlgebraIso (f : X ⟶ S) [IsAffineHom f] :
+def relativeSpecPushforwardAlgebraIso (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] :
     Over.mk f ≅ Over.mk (@relativeSpecToBase S (pushforwardAlgebra f)
       (isQuasicoherent_pushforwardAlgebra f)) :=
   haveI := isQuasicoherent_pushforwardAlgebra f
@@ -209,7 +211,7 @@ def relativeSpecPushforwardAlgebraIso (f : X ⟶ S) [IsAffineHom f] :
 
 /-- The comparison isomorphism of [Stacks, Tag 01S8] is the glued comparison morphism: its
 forward map is exhibited, not merely shown to exist. -/
-theorem relativeSpecPushforwardAlgebraIso_hom (f : X ⟶ S) [IsAffineHom f] :
+theorem relativeSpecPushforwardAlgebraIso_hom (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] :
     (relativeSpecPushforwardAlgebraIso f).hom =
       haveI := isQuasicoherent_pushforwardAlgebra f
       toRelativeSpecOfAlgebraIso f (pushforwardAlgebra f) (Iso.refl _) :=
@@ -217,7 +219,7 @@ theorem relativeSpecPushforwardAlgebraIso_hom (f : X ⟶ S) [IsAffineHom f] :
 
 /-- The inverse of the comparison isomorphism of [Stacks, Tag 01S8] is likewise the glued
 comparison morphism in the other direction. -/
-theorem relativeSpecPushforwardAlgebraIso_inv (f : X ⟶ S) [IsAffineHom f] :
+theorem relativeSpecPushforwardAlgebraIso_inv (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] :
     (relativeSpecPushforwardAlgebraIso f).inv =
       haveI := isQuasicoherent_pushforwardAlgebra f
       fromRelativeSpecOfAlgebraIso f (pushforwardAlgebra f) (Iso.refl _) :=
@@ -228,7 +230,7 @@ and only if it is isomorphic, as an object over its target, to the structure mor
 relative spectrum of a quasi-coherent sheaf of algebras on the target. -/
 @[stacks 01S8 "equivalence of (1) and (3)", ega "II 1.3.1" "partial", sga "3 I 4.2" "partial"]
 theorem isAffineHom_iff_exists_relativeSpecIso (f : X ⟶ S) :
-    IsAffineHom f ↔
+    AlgebraicGeometry.IsAffineHom f ↔
       ∃ (A : AlgebraSheaf S) (hA : AlgebraSheaf.IsQuasicoherent A),
         Nonempty (Over.mk f ≅ Over.mk (@relativeSpecToBase S A hA)) := by
   refine ⟨fun hf => ?_, ?_⟩
@@ -245,3 +247,4 @@ theorem isAffineHom_iff_exists_relativeSpecIso (f : X ⟶ S) :
     infer_instance
 
 end AlgebraicGeometry
+end Stacks

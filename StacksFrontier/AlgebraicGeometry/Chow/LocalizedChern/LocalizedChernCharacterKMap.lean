@@ -77,8 +77,8 @@ multiplicativity `ch(Z ⟶ X, α β) = ch(Z ⟶ X, α) ch(Z ⟶ X, β)` of Remar
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -95,7 +95,7 @@ variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Pread
 `f(Y) = f(X) + f(Z)` for every distinguished triangle `X ⟶ Y ⟶ Z ⟶ X[1]`: the lift of `f` to the
 free abelian group on the objects of `D` kills the relations `[Y] - [X] - [Z]`, so it descends to
 `K₀(D)`, with `[X] ↦ f(X)` (`CategoryTheory.Pretriangulated.K0.lift_cls`). -/
-def lift (f : D → A) (hf : ∀ T ∈ distTriang D, f T.obj₂ = f T.obj₁ + f T.obj₃) : K0 D →+ A :=
+def _root_.Stacks.CategoryTheory.Pretriangulated.K0.lift (f : D → A) (hf : ∀ T ∈ distTriang D, f T.obj₂ = f T.obj₁ + f T.obj₃) : Stacks.CategoryTheory.Pretriangulated.K0 D →+ A :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift f) fun x hx ↦ by
     refine (AddSubgroup.closure_le (K := (FreeAddCommGroup.lift f).ker)).2 ?_ hx
     rintro _ ⟨T, hT, rfl⟩
@@ -105,15 +105,15 @@ def lift (f : D → A) (hf : ∀ T ∈ distTriang D, f T.obj₂ = f T.obj₁ + f
 
 /-- The value of `CategoryTheory.Pretriangulated.K0.lift` on a class: `[X] ↦ f(X)`. -/
 @[simp]
-theorem lift_cls (f : D → A) (hf : ∀ T ∈ distTriang D, f T.obj₂ = f T.obj₁ + f T.obj₃) (X : D) :
-    lift f hf (cls X) = f X :=
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.K0.lift_cls (f : D → A) (hf : ∀ T ∈ distTriang D, f T.obj₂ = f T.obj₁ + f T.obj₃) (X : D) :
+    Stacks.CategoryTheory.Pretriangulated.K0.lift f hf (Stacks.CategoryTheory.Pretriangulated.K0.cls X) = f X :=
   FreeAddCommGroup.lift_apply_of _ _
 
 /-- **Uniqueness**: `CategoryTheory.Pretriangulated.K0.lift` is the only homomorphism `K₀(D) ⟶ A`
 with `[X] ↦ f(X)`. -/
-theorem lift_unique (f : D → A) (hf : ∀ T ∈ distTriang D, f T.obj₂ = f T.obj₁ + f T.obj₃)
-    (φ : K0 D →+ A) (hφ : ∀ X : D, φ (cls X) = f X) : φ = lift f hf :=
-  hom_ext fun X ↦ by rw [hφ, lift_cls]
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.K0.lift_unique (f : D → A) (hf : ∀ T ∈ distTriang D, f T.obj₂ = f T.obj₁ + f T.obj₃)
+    (φ : Stacks.CategoryTheory.Pretriangulated.K0 D →+ A) (hφ : ∀ X : D, φ (Stacks.CategoryTheory.Pretriangulated.K0.cls X) = f X) : φ = Stacks.CategoryTheory.Pretriangulated.K0.lift f hf :=
+  Stacks.CategoryTheory.Pretriangulated.K0.hom_ext fun X ↦ by rw [hφ, Stacks.CategoryTheory.Pretriangulated.K0.lift_cls]
 
 end CategoryTheory.Pretriangulated.K0
 
@@ -133,7 +133,7 @@ variable (C : ChowSituation.{u}) {X Z : Scheme.{u}} (a : X ⟶ C.S) [LocallyOfFi
 /-- **The data of Situation 0GUJ for a supported perfect object**: for `E ∈ D_{Z,perf}(𝒪_X)`, the
 scheme `X`, the closed subscheme `Z`, the object `E` and the degree `0`; condition (2) holds since
 `E` vanishes on `X ∖ Z` (`AlgebraicGeometry.supportedPerfect_isZero_derivedPullback_compl`). -/
-abbrev supportedPerfectData (E : supportedPerfectDerivedCategory i) : LocalizedChernData.{u} where
+abbrev supportedPerfectData (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) : LocalizedChernData.{u} where
   base := C
   X := X
   a := a
@@ -142,20 +142,20 @@ abbrev supportedPerfectData (E : supportedPerfectDerivedCategory i) : LocalizedC
   E := E.obj
   p := 0
   perfect := E.property.1
-  restriction := Or.inl (supportedPerfect_isZero_derivedPullback_compl i E)
+  restriction := Or.inl (AlgebraicGeometry.supportedPerfect_isZero_derivedPullback_compl i E)
 
 variable {i}
 
 /-- A supported perfect object vanishes off its support: the first alternative of condition (2) of
 Situation 0GUJ. -/
-theorem supportedPerfectData_isZeroOnComplement (E : supportedPerfectDerivedCategory i) :
+theorem supportedPerfectData_isZeroOnComplement (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     (supportedPerfectData C a i E).IsZeroOnComplement :=
   LocalizedChernData.isZeroOnComplement_of_supportedPerfect _ E rfl
 
 /-- If the irreducible components of `X` are quasi-compact, the data of a supported perfect object
 are an instance of Situation 0GUJ, through the second finiteness alternative. -/
 abbrev supportedPerfectSituation (hX : ∀ T ∈ irreducibleComponents X, IsCompact T)
-    (E : supportedPerfectDerivedCategory i) : LocalizedSituation.{u} where
+    (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) : LocalizedSituation.{u} where
   toLocalizedChernData := supportedPerfectData C a i E
   finiteness := Or.inr (Or.inl hX)
 
@@ -163,7 +163,7 @@ abbrev supportedPerfectSituation (hX : ∀ T ∈ irreducibleComponents X, IsComp
 perfect object** `E ∈ D_{Z,perf}(𝒪_X)`, for `X` with quasi-compact irreducible components: the
 class of Remark 0GUK (Definition 0FB5 (1)), `E` vanishing off `Z`. -/
 def supportedLocalizedChernChar (hX : ∀ T ∈ irreducibleComponents X, IsCompact T)
-    (E : supportedPerfectDerivedCategory i) (p : ℕ) :
+    (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) (p : ℕ) :
     TensorProduct ℤ ℚ (BivariantClass C (gysinSystemOfInvertible C) (i ≫ a) a i rfl (p : ℤ)) :=
   (supportedPerfectData C a i E).localizedChernChar
     (hasDefinedChernClasses_of_isCompact_irreducibleComponents C a hX E.obj
@@ -172,7 +172,7 @@ def supportedLocalizedChernChar (hX : ∀ T ∈ irreducibleComponents X, IsCompa
 
 /-- `ch_p(Z ⟶ X, E) = P_p(Z ⟶ X, E)/p!`. -/
 theorem supportedLocalizedChernChar_apply (hX : ∀ T ∈ irreducibleComponents X, IsCompact T)
-    (E : supportedPerfectDerivedCategory i) (p : ℕ) :
+    (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) (p : ℕ) :
     supportedLocalizedChernChar C a hX E p = ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ]
       (supportedPerfectData C a i E).localizedPowerSum
         (hasDefinedChernClasses_of_isCompact_irreducibleComponents C a hX E.obj
@@ -183,7 +183,7 @@ theorem supportedLocalizedChernChar_apply (hX : ∀ T ∈ irreducibleComponents 
 /-- In Situation 0GUJ the localized Chern character of a supported perfect object is that of
 Definition 0FB5. -/
 theorem supportedLocalizedChernChar_eq_localizedChernChar
-    (hX : ∀ T ∈ irreducibleComponents X, IsCompact T) (E : supportedPerfectDerivedCategory i)
+    (hX : ∀ T ∈ irreducibleComponents X, IsCompact T) (E : AlgebraicGeometry.supportedPerfectDerivedCategory i)
     (p : ℕ) :
     supportedLocalizedChernChar C a hX E p =
       (supportedPerfectSituation C a hX E).localizedChernChar
@@ -193,7 +193,7 @@ theorem supportedLocalizedChernChar_eq_localizedChernChar
 /-- **The last sentence of Stacks 0FET, objectwise.** If `X` is quasi-compact,
 `ch_p(Z ⟶ X, E) = 0` for all large `p`. -/
 theorem exists_supportedLocalizedChernChar_eq_zero [CompactSpace X]
-    (hX : ∀ T ∈ irreducibleComponents X, IsCompact T) (E : supportedPerfectDerivedCategory i) :
+    (hX : ∀ T ∈ irreducibleComponents X, IsCompact T) (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     ∃ N, ∀ p ≥ N, supportedLocalizedChernChar C a hX E p = 0 :=
   LocalizedChernData.exists_localizedChernChar_eq_zero (D := supportedPerfectData C a i E)
     (hasDefinedChernClasses_of_isCompact_irreducibleComponents C a hX E.obj
@@ -206,15 +206,15 @@ components and let `E₁ ⟶ E₂ ⟶ E₃ ⟶ E₁[1]` be a distinguished trian
 perfect objects of `D(𝒪_X)` vanishing on `X ∖ Z`, and condition (b) of Stacks 0FBD holds
 (`Stacks.Chow.LocalizedChernData.localizedChernChar_triangle`). -/
 theorem supportedLocalizedChernChar_triangle (hX : ∀ T ∈ irreducibleComponents X, IsCompact T)
-    (T : Triangle (supportedPerfectDerivedCategory i))
-    (hT : T ∈ distTriang (supportedPerfectDerivedCategory i)) :
+    (T : Triangle (AlgebraicGeometry.supportedPerfectDerivedCategory i))
+    (hT : T ∈ distTriang (AlgebraicGeometry.supportedPerfectDerivedCategory i)) :
     supportedLocalizedChernChar C a hX T.obj₂ =
       supportedLocalizedChernChar C a hX T.obj₁ + supportedLocalizedChernChar C a hX T.obj₃ := by
   obtain ⟨E₁, E₂, E₃, f, g, h⟩ := T
   exact funext fun p ↦ (supportedPerfectData C a i E₁).localizedChernChar_triangle
     E₁.property.1 E₂.property.1 E₃.property.1 _ _ _ hT
-    (supportedPerfect_isZero_derivedPullback_compl i E₁)
-    (supportedPerfect_isZero_derivedPullback_compl i E₃) (Or.inr (Or.inr (Or.inl hX))) p
+    (AlgebraicGeometry.supportedPerfect_isZero_derivedPullback_compl i E₁)
+    (AlgebraicGeometry.supportedPerfect_isZero_derivedPullback_compl i E₃) (Or.inr (Or.inr (Or.inl hX))) p
 
 end Data
 
@@ -230,26 +230,26 @@ localized Chern character is additive along distinguished triangles (Lemma 0FBE,
 `Stacks.Chow.supportedLocalizedChernChar_triangle`). -/
 @[stacks 0FET]
 def localizedChernCharKMap :
-    K0 (supportedPerfectDerivedCategory i) →+
+    CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i) →+
       ∀ p : ℕ, TensorProduct ℤ ℚ (BivariantClass C (gysinSystemOfInvertible C) (i ≫ a) a i rfl
         (p : ℤ)) :=
-  K0.lift (supportedLocalizedChernChar C a hX) (supportedLocalizedChernChar_triangle C a hX)
+  CategoryTheory.Pretriangulated.K0.lift (supportedLocalizedChernChar C a hX) (supportedLocalizedChernChar_triangle C a hX)
 
 /-- The localized Chern character map on a class: `[E] ↦ ch(Z ⟶ X, E)`. -/
 @[simp, stacks 0FET "localized_chern_character_k_map: the generator [E] is sent to \
   ch(Z → X, E), and the map is the additive extension"]
-theorem localizedChernCharKMap_cls (E : supportedPerfectDerivedCategory i) :
-    localizedChernCharKMap C a hX (K0.cls E) = supportedLocalizedChernChar C a hX E :=
-  K0.lift_cls _ _ E
+theorem localizedChernCharKMap_cls (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
+    localizedChernCharKMap C a hX (CategoryTheory.Pretriangulated.K0.cls E) = supportedLocalizedChernChar C a hX E :=
+  CategoryTheory.Pretriangulated.K0.lift_cls _ _ E
 
 /-- The localized Chern character map is the only additive map with `[E] ↦ ch(Z ⟶ X, E)`. -/
 theorem localizedChernCharKMap_unique
-    (φ : K0 (supportedPerfectDerivedCategory i) →+
+    (φ : CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i) →+
       ∀ p : ℕ, TensorProduct ℤ ℚ (BivariantClass C (gysinSystemOfInvertible C) (i ≫ a) a i rfl
         (p : ℤ)))
-    (hφ : ∀ E, φ (K0.cls E) = supportedLocalizedChernChar C a hX E) :
+    (hφ : ∀ E, φ (CategoryTheory.Pretriangulated.K0.cls E) = supportedLocalizedChernChar C a hX E) :
     φ = localizedChernCharKMap C a hX :=
-  K0.lift_unique _ _ φ hφ
+  CategoryTheory.Pretriangulated.K0.lift_unique _ _ φ hφ
 
 end KMap
 
@@ -273,7 +273,7 @@ variable (C : ChowSituation.{u}) {X Z : Scheme.{u}} (a : X ⟶ C.S) [LocallyOfFi
 
 /-- `ch(Z ⟶ X, E)` as an element of `A^*(Z ⟶ X) ⊗ 𝐐 = ⨁_p A^p(Z ⟶ X) ⊗ 𝐐`, for `X`
 quasi-compact. -/
-def supportedLocalizedChernCharDirectSum (E : supportedPerfectDerivedCategory i) :
+def supportedLocalizedChernCharDirectSum (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     DirectSum ℕ fun p : ℕ ↦
       TensorProduct ℤ ℚ (BivariantClass C (gysinSystemOfInvertible C) (i ≫ a) a i rfl (p : ℤ)) :=
   DFinsupp.mk (Finset.range (exists_supportedLocalizedChernChar_eq_zero C a hX E).choose)
@@ -282,13 +282,13 @@ def supportedLocalizedChernCharDirectSum (E : supportedPerfectDerivedCategory i)
 /-- The components of `Stacks.Chow.supportedLocalizedChernCharDirectSum` are those of
 `ch(Z ⟶ X, E)`. -/
 @[simp]
-theorem coe_supportedLocalizedChernCharDirectSum (E : supportedPerfectDerivedCategory i) :
+theorem coe_supportedLocalizedChernCharDirectSum (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     ⇑(supportedLocalizedChernCharDirectSum C a hX E) = supportedLocalizedChernChar C a hX E :=
   coe_dfinsuppMk_range _ _ (exists_supportedLocalizedChernChar_eq_zero C a hX E).choose_spec
 
 /-- The class in `⨁_p A^p(Z ⟶ X) ⊗ 𝐐` is additive along distinguished triangles. -/
-theorem supportedLocalizedChernCharDirectSum_add (T : Triangle (supportedPerfectDerivedCategory i))
-    (hT : T ∈ distTriang (supportedPerfectDerivedCategory i)) :
+theorem supportedLocalizedChernCharDirectSum_add (T : Triangle (AlgebraicGeometry.supportedPerfectDerivedCategory i))
+    (hT : T ∈ distTriang (AlgebraicGeometry.supportedPerfectDerivedCategory i)) :
     supportedLocalizedChernCharDirectSum C a hX T.obj₂ =
       supportedLocalizedChernCharDirectSum C a hX T.obj₁ +
         supportedLocalizedChernCharDirectSum C a hX T.obj₃ :=
@@ -302,26 +302,26 @@ theorem supportedLocalizedChernCharDirectSum_add (T : Triangle (supportedPerfect
 `K₀(D_{Z,perf}(𝒪_X)) ⟶ ⨁_p A^p(Z ⟶ X) ⊗ 𝐐`, `[E] ↦ ch(Z ⟶ X, E)`. Its components are those of
 `Stacks.Chow.localizedChernCharKMap` (`Stacks.Chow.coe_localizedChernCharKMapDirectSum`). -/
 def localizedChernCharKMapDirectSum :
-    K0 (supportedPerfectDerivedCategory i) →+
+    CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i) →+
       DirectSum ℕ fun p : ℕ ↦
         TensorProduct ℤ ℚ (BivariantClass C (gysinSystemOfInvertible C) (i ≫ a) a i rfl (p : ℤ)) :=
-  K0.lift (supportedLocalizedChernCharDirectSum C a hX)
+  CategoryTheory.Pretriangulated.K0.lift (supportedLocalizedChernCharDirectSum C a hX)
     (supportedLocalizedChernCharDirectSum_add C a hX)
 
 /-- The value of `Stacks.Chow.localizedChernCharKMapDirectSum` on a class. -/
 @[simp]
-theorem localizedChernCharKMapDirectSum_cls (E : supportedPerfectDerivedCategory i) :
-    localizedChernCharKMapDirectSum C a hX (K0.cls E) =
+theorem localizedChernCharKMapDirectSum_cls (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
+    localizedChernCharKMapDirectSum C a hX (CategoryTheory.Pretriangulated.K0.cls E) =
       supportedLocalizedChernCharDirectSum C a hX E :=
-  K0.lift_cls _ _ E
+  CategoryTheory.Pretriangulated.K0.lift_cls _ _ E
 
 /-- **The two forms of the localized Chern character map agree**: the components of
 `Stacks.Chow.localizedChernCharKMapDirectSum` are those of `Stacks.Chow.localizedChernCharKMap`. -/
-theorem coe_localizedChernCharKMapDirectSum (x : K0 (supportedPerfectDerivedCategory i)) :
+theorem coe_localizedChernCharKMapDirectSum (x : CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i)) :
     ⇑(localizedChernCharKMapDirectSum C a hX x) = localizedChernCharKMap C a hX x := by
   have h : (DFinsupp.coeFnAddMonoidHom.comp (localizedChernCharKMapDirectSum C a hX (i := i))) =
       localizedChernCharKMap C a hX :=
-    K0.hom_ext fun E ↦ by
+    CategoryTheory.Pretriangulated.K0.hom_ext fun E ↦ by
       rw [AddMonoidHom.comp_apply, DFinsupp.coeFnAddMonoidHom_apply,
         localizedChernCharKMapDirectSum_cls, coe_supportedLocalizedChernCharDirectSum,
         localizedChernCharKMap_cls]
@@ -331,7 +331,7 @@ theorem coe_localizedChernCharKMapDirectSum (x : K0 (supportedPerfectDerivedCate
 every value has only finitely many nonzero components. -/
 @[stacks 0FET "localized_chern_character_k_finite_support: for X quasi-compact the image lies \
   in A^*(Z → X) ⊗ Q, every value having finitely many nonzero components"]
-theorem exists_localizedChernCharKMap_eq_zero (x : K0 (supportedPerfectDerivedCategory i)) :
+theorem exists_localizedChernCharKMap_eq_zero (x : CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i)) :
     ∃ N, ∀ p ≥ N, localizedChernCharKMap C a hX x p = 0 := by
   classical
   refine ⟨(localizedChernCharKMapDirectSum C a hX x).support.sup id + 1, fun p hp ↦ ?_⟩
@@ -356,7 +356,7 @@ variable (C : ChowSituation.{u}) {X Z Z' : Scheme.{u}} (a : X ⟶ C.S) [LocallyO
 `D_{Z',perf}(𝒪_X)`. Then `P_p(Z' ⟶ X, E) = (Z ⟶ Z')_* ∘ P_p(Z ⟶ X, E)` in `A^p(Z' ⟶ X)`, with `∘`
 as in Stacks 0EPK. -/
 theorem supportedLocalizedPowerSum_eq_bivariantProperPushforward
-    (E : supportedPerfectDerivedCategory i) (E' : supportedPerfectDerivedCategory i')
+    (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) (E' : AlgebraicGeometry.supportedPerfectDerivedCategory i')
     (hE : E'.obj = E.obj) (p : ℕ) :
     (supportedPerfectData C a i' E').localizedPowerSum
         (hasDefinedChernClasses_of_isCompact_irreducibleComponents C a hX E'.obj

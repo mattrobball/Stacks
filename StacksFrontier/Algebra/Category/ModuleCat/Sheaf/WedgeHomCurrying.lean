@@ -46,7 +46,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] {Osharp : Sheaf J CommRingCat.{u}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
 
-variable (E : _root_.SheafOfModules.GradedAlgebra.{u, u} (toRingCat J Osharp)) (i j : ℤ)
+variable (E : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)) (i j : ℤ)
 
 /-- **The transpose of the multiplication `E_i ⊗ E_j ⟶ E_{i+j}` is the wedge pairing**
 `E_i ⟶ SheafHom(E_j, E_{i+j})`: both send a section `x` over `U` and a section `y` over `V ⟶ U`
@@ -62,13 +62,13 @@ theorem sheafTensorHomEquiv_mulSheaf :
   rw [Stacks.SheafOfModules.InternalHom.sheafifyForgetAdjunction_homEquiv Osharp
     (E.piece (i + j)) (MonoidalCategoryStruct.tensorObj (E.piece i).val (E.piece j).val)
     (E.mulSheaf i j)]
-  exact _root_.SheafOfModules.GradedAlgebra.mulSheaf_unit E i j (op V.unop.left) _ y
+  exact GradedAlgebra.mulSheaf_unit E i j (op V.unop.left) _ y
 
 /-- **The multiplication is a perfect pairing of sheaves when the wedge pairing is an
 isomorphism**: every morphism `T ⊗ E_j ⟶ E_{i+j}` is `μ ∘ (g ⊗ 1)` for exactly one
 `g : T ⟶ E_i`, `μ` the multiplication. -/
 theorem bijective_map_app_comp_mulSheaf [IsIso (wedgeHom E i j)]
-    (T : _root_.SheafOfModules.{u} (toRingCat J Osharp)) :
+    (T : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     Function.Bijective (fun g : T ⟶ E.piece i =>
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).map g).app (E.piece j) ≫
         E.mulSheaf i j) := by

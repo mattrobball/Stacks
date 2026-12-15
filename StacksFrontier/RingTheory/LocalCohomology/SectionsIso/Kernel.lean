@@ -103,7 +103,7 @@ variable {R : Type u} [CommRing R] (f : Fin r → R) (M : ModuleCat.{v} R)
 
 /-- The component of a Čech cochain of degree `p` at a given `p`-element set of indices. -/
 abbrev cechComponent (p : ℕ) (t : {t : Finset (Fin r) // t.card = p}) :
-    Cech.cechTerm f (M : Type _) p →ₗ[R] Cech.cechMod f (M : Type _) t.val :=
+    Root.Cech.cechTerm f (M : Type _) p →ₗ[R] Cech.cechMod f (M : Type _) t.val :=
   DirectSum.component R {t : Finset (Fin r) // t.card = p}
     (fun u => Cech.cechMod f (M : Type _) u.val) t
 
@@ -129,7 +129,7 @@ theorem cechComponent_lof_of_ne {p : ℕ} (j t : {t : Finset (Fin r) // t.card =
 /-- The component of a degree-one Čech cochain at the singleton `{i}`: its `i`-th coordinate as an
 element of `M_{f_i}`. -/
 abbrev cechComponentOne (i : Fin r) :
-    Cech.cechTerm f (M : Type _) 1 →ₗ[R] Cech.cechMod f (M : Type _) {i} :=
+    Root.Cech.cechTerm f (M : Type _) 1 →ₗ[R] Cech.cechMod f (M : Type _) {i} :=
   cechComponent f M 1 ⟨{i}, Finset.card_singleton i⟩
 
 /-! ### The degree-one differential in coordinates -/
@@ -138,7 +138,7 @@ abbrev cechComponentOne (i : Fin r) :
 `{a, b}` contribute, through the transition maps into `M_{f_a f_b}` and with the signs of the two
 insertion orders. -/
 theorem cechComponentTwo_cechD_one {a b : Fin r} (hab : a ≠ b)
-    (x : Cech.cechTerm f (M : Type _) 1) :
+    (x : Root.Cech.cechTerm f (M : Type _) 1) :
     cechComponent f M 2 ⟨{a, b}, Finset.card_pair hab⟩ (Cech.cechD f (M : Type _) 1 x) =
       Cech.cechSign ({a} : Finset (Fin r)) b •
           Cech.cechι f (M : Type _) (Finset.singleton_subset_iff.2
@@ -205,7 +205,7 @@ def cardOneEquiv (r : ℕ) : {s : Finset (Fin r) // s.card = 1} ≃ Fin r where
 /-- **`C¹ ≅ ∏ i, M_{f_i}`.** The degree-one term of the Čech complex, written as the product of
 the localizations at the individual elements. -/
 def cechTermOneEquiv :
-    Cech.cechTerm f (M : Type _) 1 ≃ₗ[R] ∀ i : Fin r, Cech.cechMod f (M : Type _) {i} :=
+    Root.Cech.cechTerm f (M : Type _) 1 ≃ₗ[R] ∀ i : Fin r, Cech.cechMod f (M : Type _) {i} :=
   (DirectSum.linearEquivFunOnFintype R {s : Finset (Fin r) // s.card = 1}
       (fun s => Cech.cechMod f (M : Type _) s.val)).trans
     (LinearEquiv.piCongrLeft' R (fun s : {s : Finset (Fin r) // s.card = 1} =>
@@ -214,7 +214,7 @@ def cechTermOneEquiv :
 /-- The coordinate of `cechTermOneEquiv f M x` at `i` is the component of `x` at the singleton
 `{i}`. -/
 @[simp]
-theorem cechTermOneEquiv_apply (x : Cech.cechTerm f (M : Type _) 1) (i : Fin r) :
+theorem cechTermOneEquiv_apply (x : Root.Cech.cechTerm f (M : Type _) 1) (i : Fin r) :
     cechTermOneEquiv f M x i = cechComponentOne f M i x :=
   rfl
 
@@ -222,7 +222,7 @@ theorem cechTermOneEquiv_apply (x : Cech.cechTerm f (M : Type _) 1) (i : Fin r) 
 killed by the differential exactly when the images of its coordinates in every further
 localization agree: the component of `d¹ x` at a two-element set is the difference of the two
 images, up to the common sign. -/
-theorem mem_ker_cechD_one_iff (x : Cech.cechTerm f (M : Type _) 1) :
+theorem mem_ker_cechD_one_iff (x : Root.Cech.cechTerm f (M : Type _) 1) :
     x ∈ LinearMap.ker (Cech.cechD f (M : Type _) 1) ↔
       cechTermOneEquiv f M x ∈ cechCompatible f M := by
   rw [LinearMap.mem_ker]

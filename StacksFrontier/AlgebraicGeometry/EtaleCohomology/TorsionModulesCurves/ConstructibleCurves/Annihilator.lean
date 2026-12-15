@@ -81,7 +81,7 @@ section Germs
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} (Φ : J.Point.{w})
   {Λ : Type r} [Ring Λ] [HasColimitsOfSize.{w, w} (ModuleCat.{s} Λ)]
-  [PreservesFilteredColimitsOfSize.{w, w} (forget (ModuleCat.{s} Λ))] [LocallySmall.{w} C]
+  [PreservesFilteredColimitsOfSize.{w, w} (CategoryTheory.forget (ModuleCat.{s} Λ))] [LocallySmall.{w} C]
 
 /-- **Germs of locally annihilated sections are annihilated.** If every section of a presheaf of
 `Λ`-modules is, on the members of some covering sieve, killed by an integer satisfying `Q`, then
@@ -131,29 +131,29 @@ end FiniteModules
 
 section Stalks
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type r) [CommRing Λ]
 
 attribute [local instance] AlgebraicGeometry.preservesFilteredColimitsOfSize_forget_moduleCatMax
 
 /-- **A sheaf of modules on the small étale site of Tag 021B is killed by `n` as soon as all its
 geometric stalks are.** -/
 theorem nsmul_id_eq_zero_of_forall_etaleStalk
-    (G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{max (u + 1) r} Λ)) (n : ℕ)
-    (h : ∀ (t : GeometricPoint S) (y : ((geometricPointSitePoint B S hS t).presheafFiber
+    (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{max (u + 1) r} Λ)) (n : ℕ)
+    (h : ∀ (t : AlgebraicGeometry.GeometricPoint S) (y : ((AlgebraicGeometry.geometricPointSitePoint B S hS t).presheafFiber
       (A := ModuleCat.{max (u + 1) r} Λ)).obj G.obj),
       n • y = 0) :
     n • 𝟙 G = 0 := by
-  have hsec : ∀ (U : (SmallEtale B S hS)ᵒᵖ) (a : G.obj.obj U), n • a = 0 := by
+  have hsec : ∀ (U : (AlgebraicGeometry.SmallEtale B S hS)ᵒᵖ) (a : G.obj.obj U), n • a = 0 := by
     intro U a
     have hcov : Presheaf.equalizerSieve (n • a) (0 : G.obj.obj U) ∈
-        SmallEtale.topology B S hS U.unop := by
-      refine _root_.AlgebraicGeometry.mem_topology_of_forall_geometricPointFiber_lift B S hS _
+        AlgebraicGeometry.SmallEtale.topology B S hS U.unop := by
+      refine AlgebraicGeometry.mem_topology_of_forall_geometricPointFiber_lift B S hS _
         fun t q => ?_
-      have heq : (geometricPointSitePoint B S hS t).toPresheafFiber U.unop q G.obj (n • a) =
-          (geometricPointSitePoint B S hS t).toPresheafFiber U.unop q G.obj 0 := by
+      have heq : (AlgebraicGeometry.geometricPointSitePoint B S hS t).toPresheafFiber U.unop q G.obj (n • a) =
+          (AlgebraicGeometry.geometricPointSitePoint B S hS t).toPresheafFiber U.unop q G.obj 0 := by
         rw [map_nsmul, h, map_zero]
       obtain ⟨V, g, y, hfiber, hsection⟩ :=
-        ((geometricPointSitePoint B S hS t).toPresheafFiber_eq_iff' U.unop q _ _).mp heq
+        ((AlgebraicGeometry.geometricPointSitePoint B S hS t).toPresheafFiber_eq_iff' U.unop q _ _).mp heq
       exact ⟨V, g, hsection, y, hfiber⟩
     exact G.property.isSeparated _ _ hcov _ _ fun _ _ hf => hf
   apply (sheafToPresheaf _ _).map_injective
@@ -167,34 +167,34 @@ of Tag 021B of a quasi-compact scheme `S`, every element of every geometric stal
 killed by a positive integer prime to `p`. Then one positive integer prime to `p` kills every
 geometric stalk of `H`. -/
 theorem exists_nsmul_eq_zero_etaleStalk_of_isFiniteTypeLocallyConstant [CompactSpace S]
-    (p : ℕ) (H : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{max (u + 1) r} Λ))
-    (hH : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B S hS) H)
-    (htors : ∀ (t : GeometricPoint S) (y : ((geometricPointSitePoint B S hS t).presheafFiber
+    (p : ℕ) (H : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{max (u + 1) r} Λ))
+    (hH : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B S hS) H)
+    (htors : ∀ (t : AlgebraicGeometry.GeometricPoint S) (y : ((AlgebraicGeometry.geometricPointSitePoint B S hS t).presheafFiber
       (A := ModuleCat.{max (u + 1) r} Λ)).obj H.obj), ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ n • y = 0) :
-    ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ ∀ (t : GeometricPoint S)
-      (y : ((geometricPointSitePoint B S hS t).presheafFiber
+    ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ ∀ (t : AlgebraicGeometry.GeometricPoint S)
+      (y : ((AlgebraicGeometry.geometricPointSitePoint B S hS t).presheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj H.obj), n • y = 0 := by
   classical
   choose V x E hE ψ hinj hsurj using fun z : S =>
-    exists_locallyBijective_constantHom_of_isFiniteTypeLocallyConstantModuleSheaf B S hS Λ H hH
-      (GeometricPoint.ofPoint S z)
-  have hbij := fun z : S => bijective_moduleConstantGerm B S hS Λ (GeometricPoint.ofPoint S z)
+    AlgebraicGeometry.exists_locallyBijective_constantHom_of_isFiniteTypeLocallyConstantModuleSheaf B S hS Λ H hH
+      (AlgebraicGeometry.GeometricPoint.ofPoint S z)
+  have hbij := fun z : S => AlgebraicGeometry.bijective_moduleConstantGerm B S hS Λ (AlgebraicGeometry.GeometricPoint.ofPoint S z)
     (x z) (ψ z) (hinj z) (hsurj z)
   have hkillE : ∀ z, ∃ m : ℕ, 0 < m ∧ m.Coprime p ∧ ∀ e : E z, m • e = 0 := by
     intro z
     have : Module.Finite Λ (E z) := (ModuleCat.isFG_iff (E z)).1 (hE z)
     refine exists_nsmul_eq_zero_of_module_finite (Λ := Λ) p fun e => ?_
-    obtain ⟨m, hm0, hmp, hm⟩ := htors _ (moduleConstantGerm B S hS Λ _ (x z) (ψ z) e)
+    obtain ⟨m, hm0, hmp, hm⟩ := htors _ (AlgebraicGeometry.moduleConstantGerm B S hS Λ _ (x z) (ψ z) e)
     refine ⟨m, hm0, hmp, (hbij z).1 ?_⟩
     rw [map_nsmul]
-    exact hm.trans (moduleConstantGerm B S hS Λ _ (x z) (ψ z)).hom.map_zero.symm
+    exact hm.trans (AlgebraicGeometry.moduleConstantGerm B S hS Λ _ (x z) (ψ z)).hom.map_zero.symm
   choose m hm0 hmp hm using hkillE
   let O : S → Set S := fun z => Set.range (B.inclusion.map (V z).obj.hom).base
   have hOopen : ∀ z, IsOpen (O z) := fun z => (B.inclusion.map (V z).obj.hom).isOpenMap.isOpen_range
   have hOmem : ∀ z, z ∈ O z := fun z => ⟨(x z).val.base default,
-    (congrArg (fun φ => φ.base (default : (GeometricPoint.ofPoint S z).source))
+    (congrArg (fun φ => φ.base (default : (AlgebraicGeometry.GeometricPoint.ofPoint S z).source))
         (x z).property).trans
-      (GeometricPoint.ofPoint_liesOver S z)⟩
+      (AlgebraicGeometry.GeometricPoint.ofPoint_liesOver S z)⟩
   obtain ⟨Z, hZ⟩ := isCompact_univ.elim_finite_subcover O hOopen
     fun z _ => Set.mem_iUnion.2 ⟨z, hOmem z⟩
   refine ⟨∏ z ∈ Z, m z, Finset.prod_pos fun z _ => hm0 z,
@@ -203,29 +203,29 @@ theorem exists_nsmul_eq_zero_etaleStalk_of_isFiniteTypeLocallyConstant [CompactS
     simpa using hZ (Set.mem_univ (t.hom.base default))
   obtain ⟨l, hl, -⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
     (B.inclusion.map (V z).obj.hom) t.hom v hv
-  let q : (geometricPointFiber B S hS t).obj (V z) := ⟨l, hl⟩
-  obtain ⟨e, rfl⟩ := (bijective_moduleConstantGerm B S hS Λ t q (ψ z) (hinj z) (hsurj z)).2 y
+  let q : (AlgebraicGeometry.geometricPointFiber B S hS t).obj (V z) := ⟨l, hl⟩
+  obtain ⟨e, rfl⟩ := (AlgebraicGeometry.bijective_moduleConstantGerm B S hS Λ t q (ψ z) (hinj z) (hsurj z)).2 y
   exact (map_nsmul _ _ e).symm.trans (by
     rw [prod_nsmul_eq_zero Z m hz (hm z e)]
-    exact (moduleConstantGerm B S hS Λ t q (ψ z)).hom.map_zero)
+    exact (AlgebraicGeometry.moduleConstantGerm B S hS Λ t q (ψ z)).hom.map_zero)
 
 end Stalks
 
 section Constructible
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
 
 /-- The pieces of a constructible stratification of an affine open are quasi-compact. -/
 theorem compactSpace_piece {X : B.Scheme} (U : X.obj.affineOpens)
-    (st : ConstructibleStratification B X U.val) (i : Fin st.n) :
+    (st : AlgebraicGeometry.ConstructibleStratification B X U.val) (i : Fin st.n) :
     CompactSpace (st.piece i).obj := by
   have : CompactSpace (U.val : Set X.obj) := isCompact_iff_compactSpace.1 U.property.isCompact
   have hc : IsCompact ((U.val.ι.base) '' (U.val.ι.base ⁻¹' Set.range
       (B.inclusion.map (st.inclusion i)).base)) :=
-    ((st.constructible i).isCompact).image (U.val.ι.base.hom.continuous)
+    ((Topology.IsConstructible.isCompact (st.constructible i))).image (U.val.ι.base.hom.continuous)
   rw [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι,
     Set.inter_eq_left.2 (st.contained i)] at hc
   have := st.isImmersion i
@@ -248,13 +248,13 @@ constructible sheaf of `Λ`-modules on the small étale site of Tag 021B of a qu
 `p`. Then one positive integer prime to `p` kills every geometric stalk of `G`. -/
 theorem exists_nsmul_eq_zero_etaleStalk_of_isConstructibleModuleSheaf (X : B.Scheme)
     [CompactSpace X.obj] (p : ℕ)
-    (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
-    (hG : IsConstructibleModuleSheaf B X Λ G)
-    (htors : ∀ (t : GeometricPoint X.obj)
-      (y : ((geometricPointSitePoint B X.obj X.property t).presheafFiber
+    (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+    (hG : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ G)
+    (htors : ∀ (t : AlgebraicGeometry.GeometricPoint X.obj)
+      (y : ((AlgebraicGeometry.geometricPointSitePoint B X.obj X.property t).presheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj G.obj), ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ n • y = 0) :
-    ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ ∀ (t : GeometricPoint X.obj)
-      (y : ((geometricPointSitePoint B X.obj X.property t).presheafFiber
+    ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ ∀ (t : AlgebraicGeometry.GeometricPoint X.obj)
+      (y : ((AlgebraicGeometry.geometricPointSitePoint B X.obj X.property t).presheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj G.obj), n • y = 0 := by
   classical
   let : HasProducts.{u} (ModuleCat.{max (u + 1) r} Λ) := ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
@@ -267,18 +267,18 @@ theorem exists_nsmul_eq_zero_etaleStalk_of_isConstructibleModuleSheaf (X : B.Sch
       exact Set.mem_iUnion.2 ⟨U, hU⟩)
   choose st hst using hG
   have hiso : ∀ (U : X.obj.affineOpens) (i : Fin (st U).n)
-      (t' : GeometricPoint ((st U).piece i).obj) (t : GeometricPoint X.obj),
+      (t' : AlgebraicGeometry.GeometricPoint ((st U).piece i).obj) (t : AlgebraicGeometry.GeometricPoint X.obj),
       (t'.map (B.inclusion.map ((st U).inclusion i))).hom default = t.hom default →
-      Nonempty (((geometricPointSitePoint B _ ((st U).piece i).property t').presheafFiber
+      Nonempty (((AlgebraicGeometry.geometricPointSitePoint B _ ((st U).piece i).property t').presheafFiber
           (A := ModuleCat.{max (u + 1) r} Λ)).obj
             (((AlgebraicGeometry.smallEtaleBaseChange B ((st U).inclusion i)).sheafPullback
-              (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B X.obj X.property)
-              (SmallEtale.topology B ((st U).piece i).obj ((st U).piece i).property)).obj G).obj ≅
-        ((geometricPointSitePoint B X.obj X.property t).presheafFiber
+              (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+              (AlgebraicGeometry.SmallEtale.topology B ((st U).piece i).obj ((st U).piece i).property)).obj G).obj ≅
+        ((AlgebraicGeometry.geometricPointSitePoint B X.obj X.property t).presheafFiber
           (A := ModuleCat.{max (u + 1) r} Λ)).obj G.obj) := fun U i t' t hbase =>
-    ⟨(smallEtalePullbackSheafFiberIso B ((st U).inclusion i) t'
+    ⟨(AlgebraicGeometry.smallEtalePullbackSheafFiberIso B ((st U).inclusion i) t'
         (ModuleCat.{max (u + 1) r} Λ)).app G ≪≫
-      (etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property hbase
+      (AlgebraicGeometry.etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property hbase
         (ModuleCat.{max (u + 1) r} Λ)).app G.obj⟩
   choose N hN0 hNp hN using fun (U : X.obj.affineOpens) (i : Fin (st U).n) =>
     have := compactSpace_piece B U (st U) i
@@ -298,10 +298,10 @@ theorem exists_nsmul_eq_zero_etaleStalk_of_isConstructibleModuleSheaf (X : B.Sch
     have hx : t.hom default ∈ ⋃ i, Set.range (B.inclusion.map ((st U).inclusion i)).base := by
       rw [← (st U).covers]; exact htU
     exact Set.mem_iUnion.mp hx
-  set t' := GeometricPoint.ofPoint ((st U).piece i).obj z
+  set t' := AlgebraicGeometry.GeometricPoint.ofPoint ((st U).piece i).obj z
   have hbase : (t'.map (B.inclusion.map ((st U).inclusion i))).hom default = t.hom default := by
     change (B.inclusion.map ((st U).inclusion i)).base (t'.hom default) = t.hom default
-    rwa [show t'.hom default = z from GeometricPoint.ofPoint_liesOver _ z]
+    rwa [show t'.hom default = z from AlgebraicGeometry.GeometricPoint.ofPoint_liesOver _ z]
   obtain ⟨e⟩ := hiso U i t' t hbase
   obtain ⟨n, hn, hy⟩ := exists_nsmul_eq_zero_of_iso.{u, r} Λ e (fun n => n = ∏ U ∈ Us, ∏ i, N U i)
     (fun m => ⟨_, rfl, prod_nsmul_eq_zero Us (fun U => ∏ i, N U i) hU
@@ -314,23 +314,23 @@ section EtaleModules
 
 variable (Λ : Type r) [CommRing Λ]
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
   AlgebraicGeometry.preservesFilteredColimitsOfSize_forget_moduleCatMax
 
 /-- **Torsion prime to `p` on the small étale site of Tag 021B.** The restriction of a sheaf of
 `Λ`-modules which is torsion prime to `p` to the small étale site of Tag 021B of a big étale site
 satisfies the same local condition there. -/
-theorem isTorsionPrimeTo_etaleModuleToBoundedSite {X : Scheme.{u}} (B : BigEtaleSite.{u})
+theorem isTorsionPrimeTo_etaleModuleToBoundedSite {X : Scheme.{u}} (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hX : B.Contains X) (p : ℕ) (F : EtaleModules.{u, r} Λ X)
-    (hF : IsTorsionPrimeToEtaleModule Λ p X F) (V : SmallEtale B X hX)
+    (hF : IsTorsionPrimeToEtaleModule Λ p X F) (V : AlgebraicGeometry.SmallEtale B X hX)
     (x : ((etaleModuleToBoundedSite Λ B hX).obj F).obj.obj (op V)) :
-    ∃ R : Sieve V, R ∈ SmallEtale.topology B X hX V ∧ ∀ (W : SmallEtale B X hX) (g : W ⟶ V),
+    ∃ R : Sieve V, R ∈ AlgebraicGeometry.SmallEtale.topology B X hX V ∧ ∀ (W : AlgebraicGeometry.SmallEtale B X hX) (g : W ⟶ V),
       R g → ∃ n : ℕ, (0 < n ∧ n.Coprime p) ∧
         n • ((etaleModuleToBoundedSite Λ B hX).obj F).obj.map g.op x = 0 := by
-  obtain ⟨R, hR, hk⟩ := hF ((SmallEtale.toEtaleSite B X hX).obj V) x
-  refine ⟨R.functorPullback (SmallEtale.toEtaleSite B X hX),
-    (SmallEtale.toEtaleSite B X hX).cover_lift (SmallEtale.topology B X hX)
+  obtain ⟨R, hR, hk⟩ := hF ((AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).obj V) x
+  refine ⟨R.functorPullback (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX),
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).cover_lift (AlgebraicGeometry.SmallEtale.topology B X hX)
       X.smallEtaleTopology hR, fun W g hg => ?_⟩
   obtain ⟨n, hn0, hnp, hn⟩ := hk _ _ hg
   exact ⟨n, ⟨hn0, hnp⟩, hn⟩
@@ -341,19 +341,19 @@ theorem exists_nsmul_id_eq_zero_of_isConstructibleEtaleModule {X : Scheme.{u}} [
     (p : ℕ) (F : EtaleModules.{u, r} Λ X) (hF : IsConstructibleEtaleModule Λ F)
     (hFp : IsTorsionPrimeToEtaleModule Λ p X F) :
     ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ n • 𝟙 F = 0 := by
-  let B := BigEtaleSite.containing X
-  let hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   let G := (etaleModuleToBoundedSite Λ B hX).obj F
   have : CompactSpace (B.obj X hX).obj := inferInstanceAs (CompactSpace X)
   obtain ⟨n, hn0, hnp, hn⟩ := exists_nsmul_eq_zero_etaleStalk_of_isConstructibleModuleSheaf B Λ
     (B.obj X hX) p G hF fun t y => by
       obtain ⟨n, ⟨hn0, hnp⟩, hn⟩ := exists_nsmul_eq_zero_presheafFiber
-        (geometricPointSitePoint B X hX t) (fun n => 0 < n ∧ n.Coprime p) G.obj
+        (AlgebraicGeometry.geometricPointSitePoint B X hX t) (fun n => 0 < n ∧ n.Coprime p) G.obj
         (isTorsionPrimeTo_etaleModuleToBoundedSite Λ B hX p F hFp) y
       exact ⟨n, hn0, hnp, hn⟩
   have hG : n • 𝟙 G = 0 := nsmul_id_eq_zero_of_forall_etaleStalk B X hX Λ G n hn
   refine ⟨n, hn0, hnp, ?_⟩
-  let E := SmallEtale.sheafEquiv B X hX (ModuleCat.{max (u + 1) r} Λ)
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX (ModuleCat.{max (u + 1) r} Λ)
   have : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   let e : E.functor.obj G ≅ F := E.counitIso.app F
   calc n • 𝟙 F = e.inv ≫ (n • 𝟙 (E.functor.obj G)) ≫ e.hom := by

@@ -74,7 +74,7 @@ namespace Stacks.Chow
 /-- **Stacks 02RP for a power.** The principal divisor of a power of a rational function on an
 integral scheme of delta-dimension `n` is the corresponding multiple of its principal divisor. -/
 theorem principalDivisorCycle_pow (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] [IsIntegral X] {n : ℤ}
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt)) (g : X.functionField) (m : ℕ) :
     principalDivisorCycle C p hn (g ^ m) = (m : ℤ) • principalDivisorCycle C p hn g := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
@@ -99,16 +99,16 @@ No Stacks attribute is attached; see the module documentation. -/
 @[ega "IV 21.10.19" "special case"]
 theorem properPushforward_principalDivisorCycle_algebraMap (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
-    [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y] {n : ℤ}
+    [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (p : X ⟶ Y) [IsProper p] [IsDominant p] (hp : p ≫ sY = sX)
     (g : Y.functionField) (hg : g ≠ 0) :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
     properPushforward C sX sY p hp (n - 1)
         (principalDivisorCycle C sX hnX (algebraMap Y.functionField X.functionField g)) =
       (Module.finrank Y.functionField X.functionField : ℤ) • principalDivisorCycle C sY hnY g := by
-  let _ : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+  let _ : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
   have hga : algebraMap Y.functionField X.functionField g ≠ 0 :=
     fun h ↦ hg ((map_eq_zero_iff _ (algebraMap Y.functionField X.functionField).injective).1 h)
   change properPushforward C sX sY p hp (n - 1)

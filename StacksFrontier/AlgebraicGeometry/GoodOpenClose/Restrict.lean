@@ -123,9 +123,9 @@ theorem isInvertible_of_iso {C : Type u} [Category.{u} C] {J : GrothendieckTopol
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
     {L L' : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)} (e
       : L ≅ L')
-    (h : SheafOfModules.IsInvertible O hO L) :
-    SheafOfModules.IsInvertible O hO L' := by
-  rw [SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence] at h ⊢
+    (h : Stacks.SheafOfModules.IsInvertible O hO L) :
+    Stacks.SheafOfModules.IsInvertible O hO L' := by
+  rw [Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence] at h ⊢
   exact Functor.isEquivalence_of_iso
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩).mapIso
@@ -137,7 +137,7 @@ theorem isInvertible_restrictFunctor_of_trivialization {X : Scheme.{u}} (U : X.O
     (M : X.Modules) {I : Type u} (Y : I → U.toScheme.Opens) (hY : iSup Y = ⊤)
     (t : ∀ i, Stacks.SheafDescent.Trivialization U.toScheme.presheaf
       ((Scheme.Modules.restrictFunctor U.ι).obj M).val (Y i)) :
-    SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+    Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
       ((Scheme.Modules.restrictFunctor U.ι).obj M) :=
   Stacks.SheafDescent.isInvertible_of_trivialization U.toScheme.presheaf
     U.toScheme.ringCatSheaf.property _ ((Opens.coversTop_iff _ Y).mpr
@@ -149,7 +149,7 @@ theorem isInvertible_pullback_of_trivializing_cover {X : Scheme.{u}} (U : X.Open
     (M : X.Modules) {I : Type u} (Y : I → U.toScheme.Opens) (hY : iSup Y = ⊤)
     (V : I → X.Opens) (hV : ∀ i, Y i ≤ U.ι ⁻¹ᵁ V i)
     (t : ∀ i, Stacks.SheafDescent.Trivialization X.presheaf M.val (V i)) :
-    SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+    Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback U.ι).obj M) :=
   isInvertible_of_iso U.toScheme.presheaf U.toScheme.ringCatSheaf.property
     ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M)

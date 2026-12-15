@@ -29,9 +29,11 @@ Galois covering trivializing `D(A[H])` in Step 7 of the proof of [Stacks, Tag 03
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [Ring R] [IsNoetherianRing R] {M : Type v} [AddCommGroup M] [Module R M]
 
@@ -113,3 +115,4 @@ theorem injective_locallyConstant [Small.{v} R] [Module.Injective R M]
   (baer_locallyConstant T).injective
 
 end Module
+end Stacks

@@ -15,18 +15,19 @@ change of scalar universe.
 This is part 6 of 10 of `StacksFrontier.Homology.RelativelyPerfect.Colimit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open Stacks.HomologyColimit
 
 namespace PseudoCoherence
 
-open StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
+open _root_.Stacks.StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
     homCochainBaseChange_bijective homCochainBaseChange_tmul homCochainExtendScalars
     homCochainRestrict homComplexBaseChange linearMap_isBaseChange_of_finiteFree)
 
@@ -705,7 +706,7 @@ private theorem isZero_derivedTensorHomology_of_termwiseDerived
     IsZero (StacksDraft.TorAmplitude.FaithfullyFlat.derivedTensorHomology K N i) := by
   obtain ⟨E, π, hE, _, hπ, _⟩ := CochainComplex.KFlat.exists_kFlat_resolution K
   have := hπ
-  have hPN : (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex N).KFlat :=
+  have hPN : (Stacks.CochainComplex.KFlat (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex N)) :=
     kFlat_of_isStrictlyLE_projective (ProjectiveResolution.of N).cochainComplex 0 inferInstance
   have := quasiIso_tensorRight_map hPN π
   have h₁ : IsIso (HomologicalComplex.homologyMap
@@ -844,3 +845,4 @@ private theorem exists_bounded_homComplex_representatives
 end PseudoCoherence
 
 end
+end Stacks

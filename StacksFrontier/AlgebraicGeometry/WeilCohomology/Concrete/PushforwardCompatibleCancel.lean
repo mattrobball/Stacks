@@ -43,7 +43,7 @@ the last step of the proof of Stacks 0FIQ. -/
 theorem PushforwardCompatible.of_comp {hA : W.PerfectPairing}
     {Y X Z : (SmoothProjectiveScheme k).FullSubcategory} {u : Y ⟶ X} {v : X ⟶ Z}
     (hYdim : ∀ d c : ℕ, IsNonemptyEquidimensional X d → IsNonemptyEquidimensional Z c →
-      ∃ e : ℕ, RelativeDimension Y.obj.hom e ∧
+      ∃ e : ℕ, AlgebraicGeometry.RelativeDimension Y.obj.hom e ∧
         ∀ (p q : ℤ) (h : q = p + d - e),
           Function.Surjective (equidimensionalPushforward u e d p q h))
     (hu : W.PushforwardCompatible hA u) (huv : W.PushforwardCompatible hA (u ≫ v)) :

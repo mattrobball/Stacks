@@ -76,8 +76,8 @@ vanishes: the local ring of `Spec A` there is the fraction field of `A`. -/
 @[ega "II 7.3.2" "partial"]
 theorem stalkFibreIdeal_eq_bot_genericPoint {A : Type u} [CommRing A] [IsDomain A]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (y : X)
-    (hy : f y = genericPoint (Spec (.of A))) : f.stalkFibreIdeal y = ⊥ := by
-  refine Scheme.Hom.stalkFibreIdeal_eq_bot f y ?_
+    (hy : f y = genericPoint (Spec (.of A))) : (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f y) = ⊥ := by
+  refine AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal_eq_bot f y ?_
   rw [hy]
   let : Field ((Spec (.of A)).presheaf.stalk (genericPoint (Spec (.of A)))) :=
     inferInstanceAs (Field (Spec (.of A)).functionField)
@@ -98,7 +98,7 @@ theorem mem_associatedPrimes_stalk_of_mem_relativeAssassin
   obtain ⟨s, ys, hys, hsy⟩ := hy
   rw [Stacks.Divisors.mem_associatedPoints_iff,
     Stacks.Divisors.isAssociatedPoint_pullback_iff_quotient (f.fiberι s) F ys,
-    Scheme.Hom.ker_stalkMap_fiberι f s ys, hsy,
+    AlgebraicGeometry.Scheme.Hom.ker_stalkMap_fiberι f s ys, hsy,
     stalkFibreIdeal_eq_bot_genericPoint f y hyt] at hys
   rw [← LinearEquiv.AssociatedPrimes.eq
     (Submodule.quotEquivOfEqBot
@@ -123,7 +123,7 @@ theorem mem_relativeAssassin_of_isGenericPoint_closedFibre
     (ξ : (Y.subschemeι ≫ f).fiber (closedPoint A))
     (hξ : closure ({ξ} : Set ((Y.subschemeι ≫ f).fiber (closedPoint A))) ∈
       irreducibleComponents ((Y.subschemeι ≫ f).fiber (closedPoint A)))
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F
+    (hflat : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F
       (Y.subschemeι ((Y.subschemeι ≫ f).fiberι (closedPoint A) ξ))) :
     Y.subschemeι ((Y.subschemeι ≫ f).fiberι (closedPoint A) ξ)
       ∈ Stacks.Divisors.relativeAssassin f F := by
@@ -174,7 +174,7 @@ theorem mem_relativeAssassin_of_isGenericPoint_closedFibre
       (Stacks.ModuleStalkSpecialization.stalkSpecializesₗ F hyx) :=
     Stacks.ModuleStalkSpecialization.isLocalizedModule_atPrime_stalkSpecializes F hyx
   have hI : Ideal.map (algebraMap A (X.presheaf.stalk x)) (maximalIdeal A)
-      = f.stalkFibreIdeal x := Stacks.BaseStalk.map_maximalIdeal_baseStalkHom f x hx
+      = (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f x) := Stacks.BaseStalk.map_maximalIdeal_baseStalkHom f x hx
   have hqrad : (((maximalIdeal (X.presheaf.stalk y)).under (X.presheaf.stalk x)) ⊔
       Ideal.map (algebraMap A (X.presheaf.stalk x)) (maximalIdeal A)).radical
       = maximalIdeal (X.presheaf.stalk x) := by
@@ -191,7 +191,7 @@ theorem mem_relativeAssassin_of_isGenericPoint_closedFibre
     Algebra.EssFiniteType.isNoetherianRing (A ⧸ maximalIdeal A) _
   let : Nontrivial ((X.presheaf.stalk x) ⧸
       Ideal.map (algebraMap A (X.presheaf.stalk x)) (maximalIdeal A)) :=
-    Ideal.Quotient.nontrivial_iff.mpr (hI ▸ f.stalkFibreIdeal_ne_top x)
+    Ideal.Quotient.nontrivial_iff.mpr (hI ▸ (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal_ne_top f x))
   let : IsLocalRing ((X.presheaf.stalk x) ⧸
       Ideal.map (algebraMap A (X.presheaf.stalk x)) (maximalIdeal A)) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective

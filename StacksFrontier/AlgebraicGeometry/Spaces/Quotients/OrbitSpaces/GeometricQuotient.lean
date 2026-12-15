@@ -51,15 +51,17 @@ valued in the algebraically closed field as soon as it is surjective on topologi
 * [Stacks Project, Tag 04A0](https://stacks.math.columbia.edu/tag/04A0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS} {R U : Over B}
 
 /-! ### No field extension is needed in the locally finite type case -/
@@ -259,3 +261,4 @@ theorem isOrbitSpace_iff_geometricPoints_quotient_bijective {X : Over B}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

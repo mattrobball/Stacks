@@ -36,17 +36,19 @@ smooth morphism is versal at every finite type point.
 * [Stacks Project, Tag 0GIA](https://stacks.math.columbia.edu/tag/0GIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space locally of finite type over `S` is, as an algebraic stack, locally of
 finite type over `S`.** By Stacks 06FM for represented source and target the smooth-diagram test
@@ -71,7 +73,7 @@ theorem isLocallyOfFiniteType_structureMorphism_algebraicSpaceStack
     (algebraicSpaceStack.{u, w} B S hS F hF).property 𝒯.property F
     (yoneda.obj (Over.mk (𝟙 (B.obj hS)))) hF (isAlgebraicSpace_yoneda B S hS _)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _) _).2 ?_
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _) _).2 ?_
   refine Space.isLocallyOfFiniteType_of_comp B S hS hF (isAlgebraicSpace_yoneda B S hS _) hT _
     e.hom ?_
   have h : ∀ g : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))), g ≫ e.hom = terminal.from F :=
@@ -82,7 +84,7 @@ end Stack
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- The versal situation of Stacks 0DQU attached to the algebraic space `X'` of the situation of
@@ -113,7 +115,7 @@ On `V° = V ∖ Z` versality of `ξ` is versality of the point `u'` of `X'`
 the algebraic space `X'` the point `u'` is smooth on an open neighbourhood `W` of `v₀` in `V°`,
 and a smooth morphism is versal at every finite type point. -/
 theorem exists_isVersalAt_of_not_mem (x : (contractionFunctor c).Elementsᵒᵖ)
-    (hU : LocallyOfFiniteType
+    (hU : AlgebraicGeometry.LocallyOfFiniteType
       ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x).hom)
     (v₀ : (BigFppfOver.toScheme B S hS).obj x.unop.obj.unop.obj)
     (hv₀ : IsFiniteTypePoint v₀)
@@ -136,17 +138,17 @@ theorem exists_isVersalAt_of_not_mem (x : (contractionFunctor c).Elementsᵒᵖ)
     inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion t.openPart.ι)
   have hjU : j ≫ U.hom = U'.hom := Over.w ((Over.post B.inclusion).map t.openHom)
   have := c.isLocallyNoetherian_base
-  have hj' : LocallyOfFiniteType j := inferInstanceAs (LocallyOfFiniteType t.openPart.ι)
-  have hU' : LocallyOfFiniteType U'.hom := by
-    rw [← hjU]; exact @locallyOfFiniteType_comp _ _ _ j U.hom hj' hU
-  have : LocallyOfFiniteType ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj t.openObject).hom :=
+  have hj' : AlgebraicGeometry.LocallyOfFiniteType j := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType t.openPart.ι)
+  have hU' : AlgebraicGeometry.LocallyOfFiniteType U'.hom := by
+    rw [← hjU]; exact @AlgebraicGeometry.locallyOfFiniteType_comp _ _ _ j U.hom hj' hU
+  have : AlgebraicGeometry.LocallyOfFiniteType ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj t.openObject).hom :=
     hU'
   have hjrange : Set.range j = (t.openPart : Set x.unop.obj.unop.obj.left.obj) :=
-    Scheme.Opens.range_ι t.openPart
+    AlgebraicGeometry.Scheme.Opens.range_ι t.openPart
   obtain ⟨v₀', hv₀'⟩ : v₀ ∈ Set.range j := by
     rw [hjrange]; exact t.mem_openPart_of_not_mem c v₀ hZ
   have hft' : ∀ v' : U'.left, IsFiniteTypePoint (j v') →
-      LocallyOfFiniteType (U'.left.fromSpecResidueField v' ≫ U'.hom) := by
+      AlgebraicGeometry.LocallyOfFiniteType (U'.left.fromSpecResidueField v' ≫ U'.hom) := by
     intro v' hv'
     have := (Deformation.Artin.isFiniteTypePoint_of_isOpenImmersion j v' hv').1
     infer_instance
@@ -167,3 +169,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

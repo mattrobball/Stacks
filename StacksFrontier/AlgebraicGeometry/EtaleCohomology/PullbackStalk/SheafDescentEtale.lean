@@ -92,26 +92,28 @@ sites of algebraic spaces.
 * [Stacks Project, Tag 0GF5](https://stacks.math.columbia.edu/tag/0GF5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Bicategory Opposite
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (S : B.Scheme)
 
 /-- The morphism of schemes underlying a morphism of the small étale site of `S` is étale. -/
 public instance etale_inclusion_map_hom_left {V' V : SmallEtale B S.obj S.property} (φ : V' ⟶ V) :
-    Etale (B.inclusion.map φ.hom.left) :=
+    AlgebraicGeometry.Etale (B.inclusion.map φ.hom.left) :=
   B.etale_map_of_postcomp φ.hom.left V.obj.hom V'.obj.hom V'.property V.property (Over.w φ.hom)
 
 /-- The forgetful functor from the small étale site preserves fibre products. -/
 public instance preservesPullbacks_smallEtaleForget :
     PreservesLimitsOfShape WalkingCospan
-      (_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S) := by
-  dsimp only [_root_.AlgebraicGeometry.SmallEtaleGluing.forget]
+      (SmallEtaleGluing.forget B S) := by
+  dsimp only [SmallEtaleGluing.forget]
   infer_instance
 
 /-- The equivalence of sheaf categories induced by the slice equivalence
@@ -132,10 +134,10 @@ sets on the small étale site of the scheme `V`; it is the transport of
 `AlgebraicGeometry.smallEtaleSliceSheafEquiv`. -/
 public abbrev smallEtaleSliceSheafSystem :
     Pseudofunctor (LocallyDiscrete (SmallEtale B S.obj S.property)ᵒᵖ) Cat :=
-  Pseudofunctor.transport
+  CategoryTheory.Pseudofunctor.transport
     ((SmallEtale.topology B S.obj S.property).pseudofunctorOver (Type (u + 1)))
-    (fun a => ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.restrict
-      (_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S)).obj a)
+    (fun a => ((CategoryTheory.Pseudofunctor.restrict (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
+      (SmallEtaleGluing.forget B S))).obj a)
     (fun a => smallEtaleSliceSheafEquiv B S (unop a.as))
 
 /-! ### The slice pullback is the inverse image -/
@@ -395,7 +397,7 @@ coherence: the identification of the inverse image with restriction along compos
 and composed with the composition comparison of the inverse images, is the composition
 comparison of the restriction functors followed by the two inverted identifications. -/
 public theorem smallInverseImageIsoPostcomposePushforward_inv_comp {T'' T' T : B.Scheme}
-    (h : T'' ⟶ T') (k : T' ⟶ T) [Etale (B.inclusion.map h)] [Etale (B.inclusion.map k)]
+    (h : T'' ⟶ T') (k : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map h)] [AlgebraicGeometry.Etale (B.inclusion.map k)]
     (M : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1))) :
     (smallInverseImageIsoPostcomposePushforward B (h ≫ k) (Type (u + 1))).inv.app M ≫
         (smallEtaleMorphism_comp_inverseImageIso B T'' T' T h k).inv.app M =
@@ -476,8 +478,8 @@ public theorem smallEtaleSheafPullbackSystem_restrict_mapId_hom_app
     (a : LocallyDiscrete (SmallEtale B S.obj S.property)ᵒᵖ)
     (M : Sheaf (SmallEtale.topology B (unop a.as).obj.left.obj (unop a.as).obj.left.property)
       (Type (u + 1))) :
-    (((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.restrict
-        (_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S)).mapId a).hom.toNatTrans.app M =
+    (((CategoryTheory.Pseudofunctor.restrict (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
+        (SmallEtaleGluing.forget B S))).mapId a).hom.toNatTrans.app M =
       (Adjunction.leftAdjointIdIso (B.smallPullbackAdjunction (𝟙 (unop a.as).obj.left)
         (Type (u + 1))) (Functor.sheafPushforwardContinuousId'
           (C := SmallEtale B (unop a.as).obj.left.obj (unop a.as).obj.left.property)
@@ -491,8 +493,8 @@ public theorem smallEtaleSheafPullbackSystem_restrict_mapComp_hom_app
     {a b c : LocallyDiscrete (SmallEtale B S.obj S.property)ᵒᵖ} (f : a ⟶ b) (g : b ⟶ c)
     (M : Sheaf (SmallEtale.topology B (unop a.as).obj.left.obj (unop a.as).obj.left.property)
       (Type (u + 1))) :
-    (((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.restrict
-        (_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S)).mapComp f g).hom.toNatTrans.app M =
+    (((CategoryTheory.Pseudofunctor.restrict (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
+        (SmallEtaleGluing.forget B S))).mapComp f g).hom.toNatTrans.app M =
       (smallEtaleMorphism_comp_inverseImageIso B _ _ _ g.as.unop.hom.left
         f.as.unop.hom.left).inv.app M := rfl
 
@@ -514,7 +516,7 @@ public theorem smallEtaleSliceSheafSystemStrongTrans_naturality_id_app
           (((SmallEtale.topology B S.obj S.property).overMapPullbackId (Type (u + 1))
             (unop a.as)).hom.app ((smallEtaleSliceSheafEquiv B S (unop a.as)).inverse.obj M)) ≫
         (smallEtaleSliceSheafEquiv B S (unop a.as)).counitIso.hom.app M :=
-  glueCounit (smallEtaleSliceSheafEquiv B S (unop a.as))
+  CategoryTheory.glueCounit (smallEtaleSliceSheafEquiv B S (unop a.as))
     ((smallEtaleOverMapPullbackInverseImageIso B S (𝟙 (unop a.as))).hom.app M) _ _
     (NatTrans.congr_app (overMapPullbackInverseImageIso_id B S (unop a.as)) M)
 
@@ -551,11 +553,11 @@ public theorem smallEtaleSliceSheafSystemStrongTrans_naturality_comp_app
             (smallEtaleSliceSheafEquiv B S V').counitIso.hom.app
               (((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.map
                 φ.hom.left.op.toLoc).toFunctor.obj M)) :=
-  (glueCounit (smallEtaleSliceSheafEquiv B S V'')
+  (CategoryTheory.glueCounit (smallEtaleSliceSheafEquiv B S V'')
       ((smallEtaleOverMapPullbackInverseImageIso B S (ψ ≫ φ)).hom.app M)
       ((smallEtaleMorphism_comp_inverseImageIso B _ _ _ ψ.hom.left φ.hom.left).inv.app M) _
       (overMapPullbackInverseImageIso_comp B S φ ψ M)).trans
-    (glueComp (smallEtaleSliceSheafEquiv B S V') (smallEtaleSliceSheafEquiv B S V'')
+    (CategoryTheory.glueComp (smallEtaleSliceSheafEquiv B S V') (smallEtaleSliceSheafEquiv B S V'')
       ((SmallEtale.topology B S.obj S.property).overMapPullback (Type (u + 1)) ψ)
       (B.smallInverseImage ψ.hom.left (Type (u + 1)))
       (smallEtaleOverMapPullbackInverseImageIso B S ψ)
@@ -571,17 +573,17 @@ the strong naturality constraint identifying their transition functors is the co
 slice pullback with the inverse image. -/
 public def smallEtaleSliceSheafSystemStrongTrans :
     Pseudofunctor.StrongTrans (smallEtaleSliceSheafSystem B S)
-      ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.restrict
-        (_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S)) where
+      ((CategoryTheory.Pseudofunctor.restrict (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
+        (SmallEtaleGluing.forget B S))) where
   app a := 𝟙 _
   naturality {a b} φ := Cat.Hom.isoMk (smallEtaleSliceOverMapPullbackIso B S φ.as.unop)
   naturality_naturality := by
     intro a b f g η
     obtain rfl := LocallyDiscrete.eq_of_hom η
     obtain rfl : η = 𝟙 _ := Subsingleton.elim _ _
-    rw [Pseudofunctor.map₂_eq_eqToHom (smallEtaleSliceSheafSystem B S),
-      Pseudofunctor.map₂_eq_eqToHom ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.restrict
-        (_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S))]
+    rw [CategoryTheory.Pseudofunctor.map₂_eq_eqToHom (smallEtaleSliceSheafSystem B S),
+      CategoryTheory.Pseudofunctor.map₂_eq_eqToHom ((CategoryTheory.Pseudofunctor.restrict (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
+        (SmallEtaleGluing.forget B S)))]
     exact (Category.id_comp _).trans (Category.comp_id _).symm
   naturality_id := by
     intro a
@@ -596,11 +598,11 @@ public def smallEtaleSliceSheafSystemStrongTrans :
     · simp only [Cat.Hom₂.comp_app, Cat.whiskerRight_app, Cat.whiskerLeft_app,
         Cat.associator_hom_app, Cat.associator_inv_app, eqToHom_refl, Category.id_comp,
         Category.comp_id]
-      change _ = (((SmallEtale.topology B S.obj S.property).pseudofunctorOver
-            (Type (u + 1))).transportMapComp
+      change _ = ((CategoryTheory.Pseudofunctor.transportMapComp ((SmallEtale.topology B S.obj S.property).pseudofunctorOver
+            (Type (u + 1)))
             (fun a ↦ (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.obj
-              { as := op ((_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S).obj (unop a.as)) })
-            (fun a ↦ smallEtaleSliceSheafEquiv B S (unop a.as)) f g).hom.toNatTrans.app M ≫
+              { as := op ((SmallEtaleGluing.forget B S).obj (unop a.as)) })
+            (fun a ↦ smallEtaleSliceSheafEquiv B S (unop a.as)) f g)).hom.toNatTrans.app M ≫
           (smallEtaleSliceOverMapPullbackIso B S g.as.unop).hom.app
             ((smallEtaleSliceSheafEquiv B S (unop b.as)).functor.obj
               (((SmallEtale.topology B S.obj S.property).overMapPullback (Type (u + 1))
@@ -627,7 +629,7 @@ morphisms.** Let `{f i : X i ⟶ S}` be a family of morphisms of a big étale si
 and jointly surjective. Then the canonical functor from sheaves on the small étale site of `S` to
 descent data for small étale sheaves with respect to `{f i}` is an equivalence of categories. -/
 public theorem isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etale
-    {I : Type t} {X : I → B.Scheme} (f : ∀ i, X i ⟶ S) [∀ i, Etale (B.inclusion.map (f i))]
+    {I : Type t} {X : I → B.Scheme} (f : ∀ i, X i ⟶ S) [∀ i, AlgebraicGeometry.Etale (B.inclusion.map (f i))]
     (hsurj : ∀ s : B.inclusion.obj S, ∃ i, s ∈ Set.range (B.inclusion.map (f i))) :
     ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.toDescentData f).IsEquivalence := by
   let U : I → SmallEtale B S.obj S.property := fun i ↦ SmallEtale.ofEtaleHom B (f i)
@@ -637,14 +639,14 @@ public theorem isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etal
       SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property) :=
     SmallEtale.generate_ofArrows_mem_topology_of_jointlySurjective B S.obj S.property U p hsurj
   have h1 : ((smallEtaleSliceSheafSystem B S).toDescentData p).IsEquivalence :=
-    (Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ p).mp
-      (GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
+    (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ p).mp
+      (CategoryTheory.GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
         (SmallEtale.topology B S.obj S.property) (Type (u + 1)) p hcov)
-  have h2 := ((smallEtaleSliceSheafSystemStrongTrans B S).isEquivalence_toDescentData_iff p
-    (isEquivalence_smallEtaleSliceSheafSystemStrongTrans_app B S)).mp h1
-  exact (Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves
+  have h2 := ((CategoryTheory.Pseudofunctor.StrongTrans.isEquivalence_toDescentData_iff (smallEtaleSliceSheafSystemStrongTrans B S) p
+    (isEquivalence_smallEtaleSliceSheafSystemStrongTrans_app B S))).mp h1
+  exact (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves
     (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
-    (_root_.AlgebraicGeometry.SmallEtaleGluing.forget B S) p).mp h2
+    (SmallEtaleGluing.forget B S) p).mp h2
 
 
 /-- **The pseudofunctor of small étale sheaves is a stack for the étale topology** on the
@@ -652,19 +654,19 @@ underlying category of a big étale site, the topology generated by the families
 are étale and jointly surjective as families of morphisms of schemes. -/
 public theorem smallEtaleSheafPullbackSystem_isStack :
     (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.IsStack
-      (Scheme.etalePrecoverage.comap B.inclusion).toGrothendieck := by
-  let P : MorphismProperty Scheme.{u} := @Etale
-  have : Scheme.etalePrecoverage.HasIsos := (inferInstance : (Scheme.precoverage P).HasIsos)
-  have : Scheme.etalePrecoverage.IsStableUnderComposition :=
-    (inferInstance : (Scheme.precoverage P).IsStableUnderComposition)
-  have : Scheme.etalePrecoverage.IsStableUnderBaseChange :=
-    (inferInstance : (Scheme.precoverage P).IsStableUnderBaseChange)
+      (AlgebraicGeometry.Scheme.etalePrecoverage.comap B.inclusion).toGrothendieck := by
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Etale
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.HasIsos := (inferInstance : (AlgebraicGeometry.Scheme.precoverage P).HasIsos)
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.IsStableUnderComposition :=
+    (inferInstance : (AlgebraicGeometry.Scheme.precoverage P).IsStableUnderComposition)
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.IsStableUnderBaseChange :=
+    (inferInstance : (AlgebraicGeometry.Scheme.precoverage P).IsStableUnderBaseChange)
   refine Pseudofunctor.IsStack.of_precoverage fun S R hR ↦ ?_
   obtain ⟨ι, X, f, rfl⟩ := R.exists_eq_ofArrows
   rw [Pseudofunctor.isStackFor_ofArrows_iff]
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR
-  have hR' := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hR
-  have : ∀ i, Etale (B.inclusion.map (f i)) := hR'.2
+  have hR' := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mp hR
+  have : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (f i)) := hR'.2
   exact isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etale B S f hR'.1
 
 /-- **Effective descent for small étale sheaves along a family with sections étale locally on the
@@ -673,7 +675,7 @@ soon as there is a jointly surjective family of étale morphisms `j c : W c ⟶ 
 which factors through some member of the family. -/
 public theorem isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etale_sections
     {I : Type t} {X : I → B.Scheme} {Z : B.Scheme} (h : ∀ i, X i ⟶ Z) {K : Type*}
-    (W : K → B.Scheme) (j : ∀ c, W c ⟶ Z) (hétale : ∀ c, Etale (B.inclusion.map (j c)))
+    (W : K → B.Scheme) (j : ∀ c, W c ⟶ Z) (hétale : ∀ c, AlgebraicGeometry.Etale (B.inclusion.map (j c)))
     (hsurj : ∀ z : B.inclusion.obj Z, ∃ c, z ∈ Set.range (B.inclusion.map (j c)))
     (hsec : ∀ c, ∃ i, ∃ s : W c ⟶ X i, s ≫ h i = j c) :
     ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.toDescentData h).IsEquivalence := by
@@ -681,10 +683,10 @@ public theorem isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etal
   have : ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.toDescentData j).IsEquivalence :=
     isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etale B Z j hsurj
   refine Pseudofunctor.DescentData.isEquivalence_toDescentData_of_sieve_le (f' := j)
-    (J := (Scheme.etalePrecoverage.comap B.inclusion).toGrothendieck) _ ?_ ?_
+    (J := (AlgebraicGeometry.Scheme.etalePrecoverage.comap B.inclusion).toGrothendieck) _ ?_ ?_
   · apply Precoverage.generate_mem_toGrothendieck
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    exact (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mpr ⟨hsurj, hétale⟩
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mpr ⟨hsurj, hétale⟩
   · rw [Sieve.ofArrows, Sieve.generate_le_iff]
     rintro _ _ ⟨c⟩
     obtain ⟨i, s, hs⟩ := hsec c
@@ -693,3 +695,4 @@ public theorem isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etal
 end AlgebraicGeometry
 
 end
+end Stacks

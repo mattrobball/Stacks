@@ -46,6 +46,7 @@ prescribed bound, and no single member of the given covering of `Z` contains suc
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace Set
 
 variable {X : Type*} [TopologicalSpace X]
@@ -236,3 +237,4 @@ theorem uOpens_cocontinuous_inter_nonempty_and_not_sufficient :
       ¬ CocontinuousZar (X := ℝ) {x : ℝ | x ≠ 0} :=
   ⟨fun _ _ _ h U hU => h.inter_nonempty U hU, real_punctured_inter_nonempty,
     real_punctured_uOpens_not_cocontinuous⟩
+end Stacks

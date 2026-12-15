@@ -53,28 +53,30 @@ a finite locally free morphism is stable under base change.
 * [Stacks Project, Tag 03J5](https://stacks.math.columbia.edu/tag/03J5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X)
 
 /-- A scheme finite locally free of rank `r` over the spectrum of a field has at most `r`
 points. -/
-private theorem cardinalMk_le_of_isFiniteLocallyFreeOfRank {Y T : Scheme.{u}} (g : Y ⟶ T) (r : ℕ)
+private theorem cardinalMk_le_of_isFiniteLocallyFreeOfRank {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) (r : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank g r] {k : Type u} [Field k]
-    (e : T ≅ Spec (CommRingCat.of k)) : Cardinal.mk Y ≤ (r : Cardinal.{u}) := by
-  have hdeg : ∀ (k' : Type u) [Field k'] (g' : Spec (CommRingCat.of k') ⟶ T),
+    (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) : Cardinal.mk Y ≤ (r : Cardinal.{u}) := by
+  have hdeg : ∀ (k' : Type u) [Field k'] (g' : AlgebraicGeometry.Spec (CommRingCat.of k') ⟶ T),
       ∃ s ≤ r, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g' g) s := fun _ _ g' ↦
     ⟨r, le_rfl, Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
       (IsPullback.of_hasPullback g' g).flip⟩
   have : IsIso (pullback.snd e.inv g) := (IsPullback.of_hasPullback e.inv g).isIso_snd_of_isIso
-  exact (Cardinal.mk_congr (Scheme.homeoOfIso (asIso (pullback.snd e.inv g)).symm).toEquiv).trans_le
+  exact (Cardinal.mk_congr (AlgebraicGeometry.Scheme.homeoOfIso (asIso (pullback.snd e.inv g)).symm).toEquiv).trans_le
     (cardinalMk_pullback_le_of_degree_le g r hdeg k e.inv)
 
 /-- **Stacks 03JQ.** If the fibres of a morphism `f : h_U ⟶ X` from a represented presheaf
@@ -92,7 +94,7 @@ theorem cardinalMk_pointFiber_le_of_hasUniversallyBoundedFibers
   -- The field-valued representative `q` of `x` presents it by a morphism out of the
   -- presheaf represented by the spectrum of its field of definition.
   have hT : (BigFppfOver.toScheme B S hS).obj (q.siteObject B S hS X) ≅
-      Spec (CommRingCat.of q.carrier) := Iso.refl _
+      AlgebraicGeometry.Spec (CommRingCat.of q.carrier) := Iso.refl _
   obtain ⟨P, p, i, r, hr, hrank, hpb⟩ :=
     hN q.carrier (q.siteObject B S hS X) hT (fieldMorphism B S hS X q)
   have : Subsingleton (points B S hS (yoneda.obj (q.siteObject B S hS X))) :=
@@ -147,3 +149,4 @@ theorem finite_pointFiber_of_hasUniversallyBoundedFibers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,15 +48,15 @@ universe v u
 namespace AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
 
 /-- A finite locally free sheaf of modules on a scheme is of finite presentation. -/
-theorem isFinitePresentation {X : Scheme.{u}} (E : X.Modules)
-    (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) : E.IsFinitePresentation :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation {X : Scheme.{u}} (E : X.Modules)
+    (hE : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) : E.IsFinitePresentation :=
   (Stacks.FiniteLocallyFree.isLocallyFree_isFiniteType_isFinitePresentation E).2.2
 
 end AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
   [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] (c : Cone D)

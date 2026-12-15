@@ -61,6 +61,7 @@ injective, the fibre ring being a field.
 * [Stacks Project, Tag 04DH](https://stacks.math.columbia.edu/tag/04DH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits TopologicalSpace
@@ -68,6 +69,7 @@ open CategoryTheory Limits TopologicalSpace
 universe u
 
 namespace Algebra.FormallyUnramified
+open scoped _root_.Algebra _root_.Algebra.FormallyUnramified
 
 /-- A nontrivial algebra over a field which is module-finite, formally unramified and has a
 single prime ideal is a field.
@@ -85,6 +87,7 @@ theorem isField_of_subsingleton_primeSpectrum (K C : Type*) [Field K] [CommRing 
 end Algebra.FormallyUnramified
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite flat morphism locally of finite presentation whose rank at a point `s` of the target
 is `1` is an isomorphism over an open neighbourhood of `s`.
@@ -92,57 +95,57 @@ is `1` is an isomorphism over an open neighbourhood of `s`.
 The rank function of such a morphism is locally constant, so it is constantly `1` on some open
 neighbourhood `U` of `s`; the restriction over `U` is a base change of `f`, hence has the same
 rank function, and a finite flat morphism of constant rank `1` is an isomorphism. -/
-theorem exists_open_restrict_isIso_of_finrank_eq_one {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
-    [Flat f] [LocallyOfFinitePresentation f] (s : S) (hs : f.finrank s = 1) :
+theorem exists_open_restrict_isIso_of_finrank_eq_one {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (s : S) (hs : f.finrank s = 1) :
     ∃ U : S.Opens, s ∈ U ∧ IsIso (f ∣_ U) := by
   obtain ⟨V, hV, hsV, hconst⟩ :=
     (IsLocallyConstant.iff_exists_open f.finrank).mp f.isLocallyConstant_finrank s
   refine ⟨⟨V, hV⟩, hsV, ?_⟩
-  rw [Scheme.Hom.isIso_iff_finrank_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq]
   funext t
-  rw [Scheme.Hom.finrank_of_isPullback _ _ _ _
-    (isPullback_morphismRestrict f ⟨V, hV⟩).flip t]
+  rw [AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback _ _ _ _
+    (AlgebraicGeometry.isPullback_morphismRestrict f ⟨V, hV⟩).flip t]
   simp only [Pi.one_apply]
   exact (hconst _ t.property).trans hs
 
 /-- For a finite étale morphism `f : X ⟶ S` whose fibre over `f x` is the single point `x` and
 whose residue field map at `x` is surjective, the scheme-theoretic fibre over `f x` is the
 spectrum of `κ(f x)`. -/
-theorem isIso_fiberToSpecResidueField_of_preimage_singleton {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsFinite f] [Etale f] (x : X) (hfiber : f ⁻¹' {f x} = {x})
+theorem isIso_fiberToSpecResidueField_of_preimage_singleton {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f] (x : X) (hfiber : f ⁻¹' {f x} = {x})
     (hsurj : Function.Surjective (f.residueFieldMap x).hom) :
     IsIso (f.fiberToSpecResidueField (f x)) := by
   have hsub0 : Subsingleton (f ⁻¹' {f x} : Set X) := by
     rw [hfiber]
     infer_instance
   have hsub : Subsingleton (f.fiber (f x)) := (f.fiberHomeo (f x)).toEquiv.subsingleton
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective
     ((f.fiber (f x)).isoSpec.inv ≫ f.fiberToSpecResidueField (f x))
-  obtain ⟨ψ, hψ⟩ := Spec.map_surjective
+  obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.Spec.map_surjective
     (f.asFiberHom x ≫ (f.fiber (f x)).isoSpec.hom)
   have hfac : f.residueFieldMap x = φ ≫ ψ := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hψ, hφ, ← f.asFiberHom_fiberToSpecResidueField x]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hψ, hφ, ← f.asFiberHom_fiberToSpecResidueField x]
     simp
-  have hφ' : IsFinite (Spec.map φ) ∧ Etale (Spec.map φ) := by
-    have : IsFinite (f.fiberToSpecResidueField (f x)) :=
-      inferInstanceAs (IsFinite (pullback.snd f (S.fromSpecResidueField (f x))))
-    have : Etale (f.fiberToSpecResidueField (f x)) :=
-      inferInstanceAs (Etale (pullback.snd f (S.fromSpecResidueField (f x))))
+  have hφ' : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map φ) ∧ AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map φ) := by
+    have : AlgebraicGeometry.IsFinite (f.fiberToSpecResidueField (f x)) :=
+      inferInstanceAs (AlgebraicGeometry.IsFinite (pullback.snd f (S.fromSpecResidueField (f x))))
+    have : AlgebraicGeometry.Etale (f.fiberToSpecResidueField (f x)) :=
+      inferInstanceAs (AlgebraicGeometry.Etale (pullback.snd f (S.fromSpecResidueField (f x))))
     rw [hφ]
     exact ⟨inferInstance, inferInstance⟩
   have hnontriv : Nontrivial Γ(f.fiber (f x), ⊤) :=
     PrimeSpectrum.nontrivial ((f.fiber (f x)).isoSpec.hom (f.asFiber x))
   have hspec : Subsingleton (PrimeSpectrum Γ(f.fiber (f x), ⊤)) :=
-    (Scheme.homeoOfIso (f.fiber (f x)).isoSpec).symm.toEquiv.subsingleton
+    (AlgebraicGeometry.Scheme.homeoOfIso (f.fiber (f x)).isoSpec).symm.toEquiv.subsingleton
   let _ : Algebra (S.residueField (f x)) Γ(f.fiber (f x), ⊤) := φ.hom.toAlgebra
   have : Module.Finite (S.residueField (f x)) Γ(f.fiber (f x), ⊤) :=
     RingHom.finite_algebraMap.mp
-      (by rw [RingHom.algebraMap_toAlgebra]; exact (IsFinite.SpecMap_iff φ).mp hφ'.1)
+      (by rw [RingHom.algebraMap_toAlgebra]; exact (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp hφ'.1)
   have : Algebra.FormallyUnramified (S.residueField (f x)) Γ(f.fiber (f x), ⊤) :=
     RingHom.formallyUnramified_algebraMap.mp (by
       rw [RingHom.algebraMap_toAlgebra]
-      exact ((HasRingHomProperty.Spec_iff (P := @Etale)).mp hφ'.2).formallyUnramified)
+      exact ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp hφ'.2).formallyUnramified)
   have hfield : IsField Γ(f.fiber (f x), ⊤) :=
     Algebra.FormallyUnramified.isField_of_subsingleton_primeSpectrum
       (S.residueField (f x)) Γ(f.fiber (f x), ⊤)
@@ -155,7 +158,7 @@ theorem isIso_fiberToSpecResidueField_of_preimage_singleton {X S : Scheme.{u}} (
     rw [← hk, hfac]
     rfl
   have : IsIso φ := (ConcreteCategory.isIso_iff_bijective _).mpr ⟨φ.hom.injective, hφsurj⟩
-  have hiso : IsIso (Spec.map φ) := inferInstance
+  have hiso : IsIso (AlgebraicGeometry.Spec.map φ) := inferInstance
   rw [hφ] at hiso
   exact IsIso.of_isIso_comp_left (f.fiber (f x)).isoSpec.inv _
 
@@ -164,7 +167,7 @@ inseparable residue-field extension is an isomorphism over some open neighbourho
 point in the target. -/
 @[stacks 04DH]
 theorem exists_open_restrict_isIso_of_finite_etale_fiber_eq_singleton
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] [Etale f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (s : S) (x : X) (hfiber : f ⁻¹' {s} = {x})
     (hpure :
       let hxs : f x = s := by
@@ -187,10 +190,10 @@ theorem exists_open_restrict_isIso_of_finite_etale_fiber_eq_singleton
   have hiso := isIso_fiberToSpecResidueField_of_preimage_singleton f x hfiber hsurj
   have hrank : f.finrank (f x) = 1 := by
     have key : (f.fiberToSpecResidueField (f x)).finrank = 1 :=
-      Scheme.Hom.finrank_eq_one_of_isIso _
-    have hpb := Scheme.Hom.finrank_pullback_snd f (S.fromSpecResidueField (f x))
-      (default : Spec (S.residueField (f x)))
-    rw [Scheme.fromSpecResidueField_apply] at hpb
+      AlgebraicGeometry.Scheme.Hom.finrank_eq_one_of_isIso _
+    have hpb := AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd f (S.fromSpecResidueField (f x))
+      (default : AlgebraicGeometry.Spec (S.residueField (f x)))
+    rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at hpb
     rw [← hpb]
     exact congrFun key default
   exact exists_open_restrict_isIso_of_finrank_eq_one f (f x) hrank
@@ -198,3 +201,4 @@ theorem exists_open_restrict_isIso_of_finite_etale_fiber_eq_singleton
 end AlgebraicGeometry
 
 end
+end Stacks

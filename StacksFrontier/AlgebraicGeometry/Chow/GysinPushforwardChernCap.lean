@@ -151,9 +151,9 @@ the zero scheme `D = Z(s)`, putting the support of `W` inside the support of `D`
 reduced it is the vanishing ideal of its support, so that would force `D ≤ W`, which is exactly
 the containment `W ⊆ D` excluded. -/
 theorem pullbackGlobalSections_subschemeι_ne_zero (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     (ConcreteCategory.hom (AlgebraicGeometry.pullbackGlobalSections W.subschemeι L)) s ≠ 0 := by
-  have _ : IsIntegral W.subscheme := hW
+  have _ : AlgebraicGeometry.IsIntegral W.subscheme := hW
   intro h0
   obtain ⟨g, hg⟩ := (Stacks.Divisors.pullbackSection_eq_zero_iff_factorsThrough_zeroScheme
     X L s W.subschemeι).mp h0
@@ -165,7 +165,7 @@ theorem pullbackGlobalSections_subschemeι_ne_zero (W : X.IdealSheafData)
   have hle : Stacks.Divisors.zeroScheme X L s ≤
       Scheme.IdealSheafData.vanishingIdeal W.support :=
     Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp (SetLike.coe_subset_coe.mp hsub)
-  rwa [← Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl] at hle
+  rwa [← AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl] at hle
 
 /-! ### The component comparison -/
 
@@ -197,7 +197,7 @@ subscheme of `X`, and the second is Stacks 02SK on `W` — the component rule ch
 cycle of some nonzero meromorphic section of `L|_W`, and the ratio of that section with the
 restriction `s|_W` is the rational function witnessing the equivalence. -/
 theorem exists_properPushforward_gysinComponentCycle_eq (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     ∃ c : CycleGroup C (W.subschemeι ≫ p) k,
       properPushforward C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) p
@@ -217,7 +217,7 @@ theorem exists_properPushforward_gysinComponentCycle_eq (W : X.IdealSheafData)
         (by simp) rfl k]
     exact properPushforward_hom_congr C (W.subschemeι ≫ p) p
       (Scheme.IdealSheafData.inclusion_subschemeι h) _ rfl k _
-  · have _ : IsIntegral W.subscheme := hW
+  · have _ : AlgebraicGeometry.IsIntegral W.subscheme := hW
     have _ : IsLocallyNoetherian W.subscheme :=
       LocallyOfFiniteType.isLocallyNoetherian (W.subschemeι ≫ p)
     refine ⟨cycleAssociatedToClosedSubscheme C (W.subschemeι ≫ p)
@@ -262,7 +262,7 @@ theorem properChowPushforward_gysinHomomorphismOfInvertible (α : CycleGroup C p
       firstChernClassCapOfInvertible C p k L α := by
   classical
   -- the canonical presentation of `α` by the integral components through the points of its support
-  have hW : ∀ i : cycleSupportIndex α, IsIntegral (integralComponentAt i.val).subscheme :=
+  have hW : ∀ i : cycleSupportIndex α, AlgebraicGeometry.IsIntegral (integralComponentAt i.val).subscheme :=
     fun i ↦ isIntegral_integralComponentAt i.val
   have hDimW : ∀ i : cycleSupportIndex α,
       schemeDeltaDimension C ((integralComponentAt i.val).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) :=

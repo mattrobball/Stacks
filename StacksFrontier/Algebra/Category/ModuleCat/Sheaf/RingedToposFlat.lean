@@ -41,7 +41,7 @@ containing the site. -/
 lemma hasSheafify_addCommGrp.{v, u, z} {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) [UnivLE.{max u v, z}] :
     HasSheafify J AddCommGrpCat.{z} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat J
 
 /-- Sheafification of presheaves of commutative rings exists in any universe of sections
 containing the site. -/

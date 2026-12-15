@@ -57,11 +57,12 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07RR](https://stacks.math.columbia.edu/tag/07RR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w w'
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace MvPolynomial
 
@@ -94,7 +95,7 @@ theorem exists_ge_etale_surjective_quotient_of_directed [IsDirectedOrder ι]
         Function.Surjective (PrimeSpectrum.comap
           (algebraMap (G j) (MvPolynomial (Fin n) (G j) ⧸ Ideal.span (Set.range q)))) ∧
         Nonempty (D ≃ₐ[A] MvPolynomial (Fin n) A ⧸
-          Ideal.span (Set.range fun k ↦ map (φ j) (q k))) := by
+          Ideal.span (Set.range fun k ↦ MvPolynomial.map (φ j) (q k))) := by
   classical
   have : Nonempty ι := ⟨i₀⟩
   -- Stacks 00U9: present `D` over `A` by a square family with invertible Jacobian.
@@ -105,14 +106,14 @@ theorem exists_ge_etale_surjective_quotient_of_directed [IsDirectedOrder ι]
     exists_ge_forall_map_eq_square_of_directed (f := f) hφ hsurj g i₀
   -- Mapping a lifted family further up the system and then to `A` still gives `g`.
   have hmap : ∀ {j j' : ι} (h : j ≤ j') (q : Fin n → MvPolynomial (Fin n) (G j)),
-      (∀ k, map (φ j) (q k) = g k) → ∀ k, map (φ j') (map (f j j' h) (q k)) = g k :=
+      (∀ k, MvPolynomial.map (φ j) (q k) = g k) → ∀ k, MvPolynomial.map (φ j') (MvPolynomial.map (f j j' h) (q k)) = g k :=
     fun h q hq k ↦ by rw [map_map_eq_of_comp hφ, hq]
   -- Step (3): the Jacobian determinant is still invertible at a later stage, so the
   -- presentation there is étale.
   obtain ⟨j₁, h₀₁, hetale₁⟩ :=
     exists_ge_etale_quotient_of_directed hφ hsurj hzero q₀ (by rwa [funext hq₀])
-  set q₁ : Fin n → MvPolynomial (Fin n) (G j₁) := fun k ↦ map (f j₀ j₁ h₀₁) (q₀ k) with hq₁def
-  have hq₁ : ∀ k, map (φ j₁) (q₁ k) = g k := hmap h₀₁ q₀ hq₀
+  set q₁ : Fin n → MvPolynomial (Fin n) (G j₁) := fun k ↦ MvPolynomial.map (f j₀ j₁ h₀₁) (q₀ k) with hq₁def
+  have hq₁ : ∀ k, MvPolynomial.map (φ j₁) (q₁ k) = g k := hmap h₀₁ q₀ hq₀
   -- The map out of the stage's presentation into `D`, and the square it makes commute.
   have himg : Ideal.map
       (MvPolynomial.map (φ j₁) : MvPolynomial (Fin n) (G j₁) →+* MvPolynomial (Fin n) A)
@@ -140,7 +141,7 @@ theorem exists_ge_etale_surjective_quotient_of_directed [IsDirectedOrder ι]
   -- Step (4): surjectivity on spectra at a yet later stage.
   obtain ⟨j₂, h₁₂, hsurj₂⟩ :=
     exists_ge_surjective_comap_quotient_of_directed hφ hsurj hzero q₁ (algebraMap A D) θ hcomm hD
-  set q₂ : Fin n → MvPolynomial (Fin n) (G j₂) := fun k ↦ map (f j₁ j₂ h₁₂) (q₁ k) with hq₂def
+  set q₂ : Fin n → MvPolynomial (Fin n) (G j₂) := fun k ↦ MvPolynomial.map (f j₁ j₂ h₁₂) (q₁ k) with hq₂def
   refine ⟨n, j₂, hi₀.trans (h₀₁.trans h₁₂), q₂, ?_, hsurj₂, ?_⟩
   · -- Étaleness is carried from `j₁` to `j₂`: the family there presents the base change.
     let := (f j₁ j₂ h₁₂).toAlgebra
@@ -154,3 +155,4 @@ theorem exists_ge_etale_surjective_quotient_of_directed [IsDirectedOrder ι]
 end MvPolynomial
 
 end
+end Stacks

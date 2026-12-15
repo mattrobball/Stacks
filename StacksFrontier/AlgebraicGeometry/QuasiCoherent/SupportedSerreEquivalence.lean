@@ -44,15 +44,17 @@ full subcategory are definitionally equal.
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -104,3 +106,4 @@ theorem supportContained_map_equivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

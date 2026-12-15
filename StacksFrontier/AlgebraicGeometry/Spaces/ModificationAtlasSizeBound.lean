@@ -51,15 +51,17 @@ condition of Stacks 0AIS and so is covered by a representable.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space locally of finite type over an object of the site has an atlas no
 larger than its set of points allows.**
@@ -76,13 +78,13 @@ theorem exists_atlas_size_le_of_injective_points {Z : (BigFppfOver B S hS)ᵒᵖ
     (hZ : IsAlgebraicSpace B S hS Z) {R : BigFppfOver B S hS} (p : Z ⟶ yoneda.obj R)
     (hp : IsLocallyOfFiniteType B S hS p) {K : Type u} (e : points B S hS Z → K)
     (he : Function.Injective e) {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff)
-    (hK : #K ≤ μ) (hR : ((BigFppfOver.toScheme B S hS).obj R).size ≤ μ) :
+    (hK : #K ≤ μ) (hR : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R)) ≤ μ) :
     ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ Z),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := by
   classical
   let A := BigFppfOver.toScheme B S hS
   obtain ⟨U, q, hqs, hqe⟩ := hZ.exists_atlas
@@ -92,13 +94,13 @@ theorem exists_atlas_size_le_of_injective_points {Z : (BigFppfOver B S hS)ᵒᵖ
   have hcomp : IsLocallyOfFiniteType B S hS (q ≫ p) :=
     isLocallyOfFiniteType_comp B S hS hU hZ hR' q p
       (holdsOnEveryEtaleChart_of_isEtale B S hS
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (fun _ hg => have := hg; inferInstance) hZ
         ((isEtale_iff_presheaf_of_yoneda B S hS q).2 hqe))
       hp
   have hgmap : IsLocallyOfFiniteType B S hS (yoneda.map (yoneda.preimage (q ≫ p))) := by
     rwa [Functor.map_preimage]
-  have _ : LocallyOfFiniteType (A.map (yoneda.preimage (q ≫ p))) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (A.map (yoneda.preimage (q ≫ p))) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget (yoneda.preimage (q ≫ p))).1 hgmap
   -- every point of `Z` comes from a point of the atlas
@@ -111,14 +113,14 @@ theorem exists_atlas_size_le_of_injective_points {Z : (BigFppfOver B S hS)ᵒᵖ
       pointsMap B S hS (yoneda.obj U) q ((pointsEquivScheme B S hS U).symm x) = y :=
     hsurj.comp (pointsEquivScheme B S hS U).symm.surjective
   choose x hx using fun k : K' => hsurj' (z k)
-  have hO : ∀ k : K', ∃ O : (A.obj U).Opens, IsAffineOpen O ∧ x k ∈ O := fun k =>
+  have hO : ∀ k : K', ∃ O : (A.obj U).Opens, AlgebraicGeometry.IsAffineOpen O ∧ x k ∈ O := fun k =>
     let ⟨O, hO, hxO, _⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
       (A.obj U).isBasis_affineOpens (TopologicalSpace.Opens.mem_top (x k))
     ⟨O, hO, hxO⟩
   choose O hOaff hxO using hO
-  have hsizeO : ∀ k, (O k).toScheme.size ≤ μ := by
+  have hsizeO : ∀ k, (AlgebraicGeometry.Scheme.size (O k).toScheme) ≤ μ := by
     intro k
-    have : IsAffine (O k).toScheme := hOaff k
+    have : AlgebraicGeometry.IsAffine (O k).toScheme := hOaff k
     exact (Scheme.size_le_of_locallyOfFiniteType
       ((O k).ι ≫ A.map (yoneda.preimage (q ≫ p)))).trans hR
   -- the affine opens, as objects of the site, and their disjoint union
@@ -134,23 +136,23 @@ theorem exists_atlas_size_le_of_injective_points {Z : (BigFppfOver B S hS)ᵒᵖ
     rw [← A.map_comp, hd]
     rfl
   -- the underlying scheme of `V` is the coproduct of the affine opens
-  let eV : A.obj V ≅ ∐ fun k : K' => ((O k).toScheme : Scheme.{u}) :=
+  let eV : A.obj V ≅ ∐ fun k : K' => ((O k).toScheme : AlgebraicGeometry.Scheme.{u}) :=
     hVs.coconePointUniqueUpToIso
-      (colimit.isColimit (Discrete.functor fun k : K' => ((O k).toScheme : Scheme.{u})))
-  have hdeq : A.map d = eV.hom ≫ Sigma.desc fun k : K' => (O k).ι := by
+      (colimit.isColimit (Discrete.functor fun k : K' => ((O k).toScheme : AlgebraicGeometry.Scheme.{u})))
+  have hdeq : A.map d = eV.hom ≫ Limits.Sigma.desc fun k : K' => (O k).ι := by
     refine hVs.hom_ext fun k => ?_
     rw [← Category.assoc, IsColimit.comp_coconePointUniqueUpToIso_hom]
     simp only [Cofan.mk_ι_app, colimit.cocone_ι, Discrete.functor_obj_eq_as]
     rw [hdA k.as]
     exact (Sigma.ι_comp_desc (fun k : K' => (O k).ι) k.as).symm
-  have hdet : Etale (A.map d) := by
-    let : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u})
-    have : Etale (Sigma.desc fun k : K' => (O k).ι) :=
-      IsZariskiLocalAtSource.sigmaDesc (P := @Etale.{u}) (fun k => by infer_instance)
+  have hdet : AlgebraicGeometry.Etale (A.map d) := by
+    let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u})
+    have : AlgebraicGeometry.Etale (Limits.Sigma.desc fun k : K' => (O k).ι) :=
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale.{u}) (fun k => by infer_instance)
     rw [hdeq]
     infer_instance
-  have hsizeV : (A.obj V).size ≤ μ := by
+  have hsizeV : (AlgebraicGeometry.Scheme.size (A.obj V)) ≤ μ := by
     rw [Scheme.size_congr eV]
     exact schemeSize_coproduct_le _ μ hℵ hK' hsizeO
   -- the induced map on points, through the representing schemes
@@ -170,7 +172,7 @@ theorem exists_atlas_size_le_of_injective_points {Z : (BigFppfOver B S hS)ᵒᵖ
   refine ⟨(pointsEquivScheme B S hS V).symm (A.map (j k) y), ?_⟩
   rw [pointsMap_comp_apply, hpts, ← hzk, ← hx k]
   congr 2
-  rw [← Scheme.Hom.comp_apply, hdA k]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hdA k]
   rfl
 
 /-- **A modification is injective on the points over the open part.** If the base change of
@@ -239,15 +241,15 @@ theorem exists_atlas_size_le_of_isIso_pullback_snd {Z : (BigFppfOver B S hS)ᵒ�
       (openSubspaceOfPoints B S hS Z (pointsMap B S hS Z p ⁻¹' T)).toFunctor)
     (hc : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) c)
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff)
-    (hR : ((BigFppfOver.toScheme B S hS).obj R).size ≤ μ)
+    (hR : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R)) ≤ μ)
     (hRpts : #((BigFppfOver.toScheme B S hS).obj R) ≤ μ)
     (hPpts : #((BigFppfOver.toScheme B S hS).obj P) ≤ μ) :
     ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ Z),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := by
   classical
   let T' := pointsMap B S hS Z p ⁻¹' T
   have hcov := subset_range_pointsMap_of_isLocallySurjective _ c hc
@@ -321,18 +323,19 @@ theorem exists_atlas_size_le_of_epi_completionSheaf {Z : (BigFppfOver B S hS)ᵒ
     (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj P ⟶
       completionSheaf B S hS Z (pointsMap B S hS Z p ⁻¹' T)) [Epi q]
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff)
-    (hR : ((BigFppfOver.toScheme B S hS).obj R).size ≤ μ)
+    (hR : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R)) ≤ μ)
     (hRpts : #((BigFppfOver.toScheme B S hS).obj R) ≤ μ)
     (hPpts : #((BigFppfOver.toScheme B S hS).obj P) ≤ μ) :
     ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ Z),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := by
   obtain ⟨c, hc⟩ := exists_isLocallySurjective_of_epi_completionSheaf hZ.isSheaf _ P q
   exact exists_atlas_size_le_of_isIso_pullback_snd hZ p hp T hiso c hc hℵ hμ hR hRpts hPpts
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

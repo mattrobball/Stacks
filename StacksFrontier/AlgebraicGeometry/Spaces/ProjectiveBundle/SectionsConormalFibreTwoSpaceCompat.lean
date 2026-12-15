@@ -31,9 +31,10 @@ of the base-change isomorphisms of the Zariski reading.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -101,8 +102,9 @@ theorem CategoryTheory.Functor.mapIso_trans_mapIso_trans_mapIso_eq {𝒞 𝒟 : 
   simp only [Functor.mapIso_trans]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ZariskiNaturality
 
@@ -112,15 +114,15 @@ variable {T₀ T₁ : BigFppfOver B S hS}
 of two isomorphisms. -/
 theorem zariskiReadingPullbackIso_symm_hom_naturality_trans (τ : T₁ ⟶ T₀)
     {M K N : Modules.{u, u} B S hS (yoneda.obj T₀) (isAlgebraicSpace_yoneda B S hS T₀)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (a : M ≅ K) (b : K ≅ N) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (a : M ≅ K) (b : K ≅ N) :
     (zariskiReadingPullbackIso τ M hM).symm.hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).map
           (((zariskiReadingFunctor T₀).mapIso a).hom ≫ ((zariskiReadingFunctor T₀).mapIso b).hom) =
       (zariskiReadingFunctor T₁).map
           ((modulePullback B S hS (representedSpaceMap B S hS τ)).map (a.hom ≫ b.hom)) ≫
         (zariskiReadingPullbackIso τ N hN).symm.hom :=
   (congrArg (fun x => (zariskiReadingPullbackIso τ M hM).inv ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).map x)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).map x)
       ((zariskiReadingFunctor T₀).map_comp a.hom b.hom).symm).trans
     (zariskiReadingPullbackIso_inv_naturality τ hM hN (a.hom ≫ b.hom))
 
@@ -128,9 +130,9 @@ theorem zariskiReadingPullbackIso_symm_hom_naturality_trans (τ : T₁ ⟶ T₀)
 of two isomorphisms, as isomorphisms. -/
 theorem zariskiReadingPullbackIso_symm_trans_mapIso_trans (τ : T₁ ⟶ T₀)
     {M K N : Modules.{u, u} B S hS (yoneda.obj T₀) (isAlgebraicSpace_yoneda B S hS T₀)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (a : M ≅ K) (b : K ≅ N) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (a : M ≅ K) (b : K ≅ N) :
     (zariskiReadingPullbackIso τ M hM).symm ≪≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).mapIso
           ((zariskiReadingFunctor T₀).mapIso a ≪≫ (zariskiReadingFunctor T₀).mapIso b) =
       (zariskiReadingFunctor T₁).mapIso
           ((modulePullback B S hS (representedSpaceMap B S hS τ)).mapIso (a ≪≫ b)) ≪≫
@@ -141,12 +143,12 @@ variable {T₂ : BigFppfOver B S hS} in
 /-- **The cocycle of the base-change isomorphisms of the Zariski reading**, as isomorphisms. -/
 theorem zariskiReadingPullbackIso_symm_trans_comp (τ₁ : T₂ ⟶ T₁) (τ₂ : T₁ ⟶ T₀)
     (N : Modules.{u, u} B S hS (yoneda.obj T₀) (isAlgebraicSpace_yoneda B S hS T₀))
-    (hN : N.IsQuasicoherentOnSite)
-    (hN' : ((modulePullback B S hS (representedSpaceMap B S hS τ₂)).obj N).IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (hN' : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (representedSpaceMap B S hS τ₂)).obj N))) :
     (zariskiReadingPullbackIso τ₁ _ hN').symm ≪≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).mapIso
           (zariskiReadingPullbackIso τ₂ N hN).symm ≪≫
-        (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
           ((BigFppfOver.toScheme B S hS).map τ₂)).app ((zariskiReadingFunctor T₀).obj N) =
       (zariskiReadingFunctor T₂).mapIso ((modulePullbackCompIso B S hS
           (representedSpaceMap B S hS τ₁) (representedSpaceMap B S hS τ₂)).app N) ≪≫
@@ -181,7 +183,7 @@ theorem modulePullbackCompIso_inv_app_heq_of_eq {W X₁ X₀ : AlgebraicSpaces B
   rfl
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite)
+  (hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E))
   {T : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj)
   {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) {T' : BigFppfOver B S hS}
   (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T) (hvh : v ≫ g.hom = yoneda.map h ≫ u)
@@ -354,11 +356,11 @@ theorem pointZariskiModuleBaseChangeIso_eq_twoSpace :
       ((zariskiReadingFunctor Z).mapIso (pointTwoSpaceCompIso X E u g v h hvh f') ≪≫
           pointZariskiModuleBaseChangeIso X' ((modulePullback B S hS g).obj E)
               (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) v f') ≪≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map f')).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map f')).mapIso
           (pointZariskiModuleTwoSpaceIso X E hE g u v h hvh) ≪≫
-        (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map f')
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map f')
             ((BigFppfOver.toScheme B S hS).map h)).app (pointZariskiModule X E T u) ≪≫
-        (Scheme.Modules.pullbackCongr ((BigFppfOver.toScheme B S hS).map_comp f' h).symm).app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr ((BigFppfOver.toScheme B S hS).map_comp f' h).symm).app
           (pointZariskiModule X E T u) := by
   rw [pointZariskiModuleTwoSpaceIso_eq X E hE u g v h hvh]
   simp only [pointZariskiModuleBaseChangeIso]
@@ -413,14 +415,15 @@ theorem pointZariskiModuleBaseChangeIso_twoSpace :
       ((zariskiReadingFunctor Z).mapIso (pointTwoSpaceCompIso X E u g v h hvh f') ≪≫
           pointZariskiModuleBaseChangeIso X' ((modulePullback B S hS g).obj E)
               (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) v f').hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map f')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map f')).map
           (pointZariskiModuleTwoSpaceIso X E hE g u v h hvh).hom ≫
-        (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map f')
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map f')
             ((BigFppfOver.toScheme B S hS).map h)).hom.app (pointZariskiModule X E T u) ≫
-        (Scheme.Modules.pullbackCongr ((BigFppfOver.toScheme B S hS).map_comp f' h).symm).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr ((BigFppfOver.toScheme B S hS).map_comp f' h).symm).hom.app
           (pointZariskiModule X E T u) :=
   congrArg Iso.hom (pointZariskiModuleBaseChangeIso_eq_twoSpace X E hE u g v h hvh f')
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

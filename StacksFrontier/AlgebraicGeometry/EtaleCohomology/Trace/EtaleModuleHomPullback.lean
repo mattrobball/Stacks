@@ -297,7 +297,7 @@ theorem isIso_coefficientMate_of_finite [IsNoetherianRing R]
       exact @mono_comp _ _ _ _ _ _ hmL _ hFm
     exact @mono_of_mono _ _ _ _ _ _ _ hc
   obtain ⟨k, g, hg⟩ := hsurj N
-  have : IsNoetherian R (freeModuleU.{u} R k) := inferInstance
+  have : _root_.IsNoetherian R (freeModuleU.{u} R k) := inferInstance
   have : Module.Finite R ↑(kernel g : ModuleCat.{u + 1} R) :=
     Module.Finite.of_injective (kernel.ι g).hom ((ModuleCat.mono_iff_injective _).1 inferInstance)
   have := hfree k G
@@ -376,12 +376,12 @@ theorem isIso_coefficientMate_inverseImage {X Y : Scheme.{u}} (f : X ⟶ Y)
 finite `R`-module `N` and an étale `j`. -/
 theorem isIso_coefficientMate_extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
     (N : ModuleCat.{u + 1} R) [Module.Finite R N] (G : EtaleModules.{u, 0} R U) :
-    IsIso ((coefficientMate (Scheme.Etale.smallEtaleCompose j)
+    IsIso ((coefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
       (etaleModuleExtensionByZeroAdj.{u, 0} R j) (etaleModuleExtensionByZero.{u, 0} A j)
       (etaleModuleExtensionByZeroAdj.{u, 0} A j)
       (homFunctor N (centralScalars (A := A) N))).app G) := by
   have hres : ∀ H : EtaleModules.{u, 0} R U, IsIso ((coefficientMate
-      (Scheme.Etale.smallEtaleCompose j) (etaleModuleExtensionByZeroAdj.{u, 0} R j)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) (etaleModuleExtensionByZeroAdj.{u, 0} R j)
       (etaleModuleExtensionByZero.{u, 0} A j) (etaleModuleExtensionByZeroAdj.{u, 0} A j)
       (ModuleCat.restrictScalars.{u + 1} (algebraMap A R))).app H) := fun H =>
     (inferInstance :

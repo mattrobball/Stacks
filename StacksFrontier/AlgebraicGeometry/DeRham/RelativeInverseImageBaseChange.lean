@@ -44,7 +44,7 @@ transports are compared on local sections, where both act trivially.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.FlatSourceBaseChange
 
 universe u
@@ -58,11 +58,11 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 /-- **The two spellings of pullback agree**: `modulePullback f`, in which the underived base
 change map is written, and `pullback f`, in which `relativeInverseImageToPullback` is written, are
 the same functor. (For pushforward see `Stacks.RelativeLeray.pushforward_eq_modulePushforward`.) -/
-theorem modulePullback_eq_pullback : modulePullback f = _root_.pullback f := rfl
+theorem modulePullback_eq_pullback : modulePullback f = pullback f := rfl
 
 /-- The two spellings of the adjunction `f^* ⊣ f_*` agree. -/
 theorem modulePullbackPushforwardAdjunction_eq_pullbackPushforwardAdjunction :
-    modulePullbackPushforwardAdjunction f = _root_.pullbackPushforwardAdjunction f := rfl
+    modulePullbackPushforwardAdjunction f = pullbackPushforwardAdjunction f := rfl
 
 end Bridges
 
@@ -133,9 +133,9 @@ theorem mateEquiv_moduleBaseChangeSquare_app_relative (F : Modules X.toRingedSpa
         (toInverseImageBase a) (relativeInverseImageProjection p a)
         (toInverseImageBase_comp_relativeInverseImageProjection p a).symm)).app
         ((modulePullback p.toLRSHom.toShHom).obj F) =
-      (_root_.pushforwardComp p.toLRSHom.toShHom (toInverseImageBase a)).inv.app _ ≫
+      (pushforwardComp p.toLRSHom.toShHom (toInverseImageBase a)).inv.app _ ≫
         relativeSquareTransport p a _ ≫
-        (_root_.pushforwardComp (toInverseImageBase (p ≫ a))
+        (pushforwardComp (toInverseImageBase (p ≫ a))
           (relativeInverseImageProjection p a)).hom.app _ := by
   refine (mateEquiv_moduleBaseChangeSquare_app p.toLRSHom.toShHom (toInverseImageBase (p ≫ a))
     (toInverseImageBase a) (relativeInverseImageProjection p a)
@@ -151,7 +151,7 @@ theorem moduleBaseChangeSquare_app_relative (F : Modules X.toRingedSpace) :
       (relativeInverseImageProjection p a)
       (toInverseImageBase_comp_relativeInverseImageProjection p a).symm).app F =
       relativeInverseImageToPullback p a F := by
-  apply ((_root_.pullbackPushforwardAdjunction (relativeInverseImageProjection p a)).homEquiv
+  apply ((pullbackPushforwardAdjunction (relativeInverseImageProjection p a)).homEquiv
     _ _).injective
   refine (Adjunction.homEquiv_unit _ _ _ _).trans (Eq.trans ?_
     (homEquiv_relativeInverseImageToPullback p a F).symm)

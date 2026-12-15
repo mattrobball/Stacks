@@ -60,11 +60,13 @@ module universe to the same one. This is the case the whole strictly-perfect lad
 * [Stacks Project, Tag 08C4](https://stacks.math.columbia.edu/tag/08C4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -107,3 +109,4 @@ theorem exists_local_homotopy_zero_of_acyclic
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

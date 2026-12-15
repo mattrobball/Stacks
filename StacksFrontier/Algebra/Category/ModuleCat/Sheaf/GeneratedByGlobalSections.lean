@@ -83,6 +83,7 @@ is the standard sheaf-theoretic reformulation of "germs generate the stalk modul
 engine of the proof of Tag 01AN.
 -/
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Limits Opposite
 
 
@@ -375,3 +376,4 @@ theorem generate_iff_generateStalks (s : I → F.sections) :
     ← CategoryTheory.Sheaf.isLocallySurjective_sheafToPresheaf_map_iff ψ]
   -- Step 4: presheaf local surjectivity ↔ surjective on all stalks; defeq to `GenerateStalks`.
   exact TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks _
+end Stacks

@@ -54,16 +54,18 @@ which one extends.
 * [Stacks Project, Tag 06WG](https://stacks.math.columbia.edu/tag/06WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The commutative ring of global functions on the scheme underlying an object of `𝒳`.  It is the
 ring of sections of the structure sheaf of `𝒳` at that object. -/
@@ -84,7 +86,7 @@ abbrev objAlgebra {x y : 𝒳} (n : y ⟶ x) : Algebra (objRing B S hS p x) (obj
 variable {B S hS p hp}
 
 variable (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-  (hM : M.IsQuasicoherentOnSite) {x y : 𝒳} (n : y ⟶ x)
+  (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {x y : 𝒳} (n : y ⟶ x)
   (hx : IsAffineOver B S hS (p.obj x)) (hy : IsAffineOver B S hS (p.obj y))
 
 /-- The restriction map of a module along a morphism `n : y ⟶ x` of `𝒳`, as a linear map over the
@@ -362,3 +364,4 @@ theorem extendAlong_comp {x' : 𝒳} (c : x ⟶ x') (hx' : IsAffineOver B S hS (
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

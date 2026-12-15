@@ -76,23 +76,23 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 /-- **The map of associated graded rings `Gr_I(A) ⟶ Gr_{I'}(B)` induced by a ring homomorphism
 `f : A ⟶ B` carrying `I` into `I'`**: in degree `n` it is `AssociatedGraded.pieceMapOfRingHom`,
 the class of `a ∈ Iⁿ` going to the class of `f a ∈ I'ⁿ`. -/
-def gradedRingMapOfRingHom (f : A →+* B) {I : Ideal A} {I' : Ideal B} (hI : I.map f ≤ I') :
-    gradedRing I →+* gradedRing I' :=
+def _root_.Stacks.AssociatedGraded.gradedRingMapOfRingHom (f : A →+* B) {I : Ideal A} {I' : Ideal B} (hI : I.map f ≤ I') :
+    Stacks.AssociatedGraded.gradedRing I →+* Stacks.AssociatedGraded.gradedRing I' :=
   DirectSum.toSemiring
-    (fun n => (DirectSum.of (fun m => piece (M := B) I' m) n).comp (pieceMapOfRingHom f hI n))
-    (congrArg (DirectSum.of (fun m => piece (M := B) I' m) 0)
-      (pieceMapOfRingHom_homogeneousOne f hI))
+    (fun n => (DirectSum.of (fun m => Stacks.AssociatedGraded.piece (M := B) I' m) n).comp (Stacks.AssociatedGraded.pieceMapOfRingHom f hI n))
+    (congrArg (DirectSum.of (fun m => Stacks.AssociatedGraded.piece (M := B) I' m) 0)
+      (Stacks.AssociatedGraded.pieceMapOfRingHom_homogeneousOne f hI))
     (fun {i j} x y =>
-      (congrArg (DirectSum.of (fun m => piece (M := B) I' m) (i + j))
-        (pieceMapOfRingHom_homogeneousMul f hI i j x y)).trans
-        (of_mul_of I' (pieceMapOfRingHom f hI i x) (pieceMapOfRingHom f hI j y)).symm)
+      (congrArg (DirectSum.of (fun m => Stacks.AssociatedGraded.piece (M := B) I' m) (i + j))
+        (Stacks.AssociatedGraded.pieceMapOfRingHom_homogeneousMul f hI i j x y)).trans
+        (Stacks.AssociatedGraded.of_mul_of I' (Stacks.AssociatedGraded.pieceMapOfRingHom f hI i x) (Stacks.AssociatedGraded.pieceMapOfRingHom f hI j y)).symm)
 
 /-- On the degree-`n` summand, `gradedRingMapOfRingHom f hI` is `pieceMapOfRingHom f hI n`. -/
 @[simp]
-theorem gradedRingMapOfRingHom_of (f : A →+* B) {I : Ideal A} {I' : Ideal B} (hI : I.map f ≤ I')
-    (n : ℕ) (x : piece (M := A) I n) :
-    gradedRingMapOfRingHom f hI (DirectSum.of (fun m => piece (M := A) I m) n x) =
-      DirectSum.of (fun m => piece (M := B) I' m) n (pieceMapOfRingHom f hI n x) :=
+theorem _root_.Stacks.AssociatedGraded.gradedRingMapOfRingHom_of (f : A →+* B) {I : Ideal A} {I' : Ideal B} (hI : I.map f ≤ I')
+    (n : ℕ) (x : Stacks.AssociatedGraded.piece (M := A) I n) :
+    Stacks.AssociatedGraded.gradedRingMapOfRingHom f hI (DirectSum.of (fun m => Stacks.AssociatedGraded.piece (M := A) I m) n x) =
+      DirectSum.of (fun m => Stacks.AssociatedGraded.piece (M := B) I' m) n (Stacks.AssociatedGraded.pieceMapOfRingHom f hI n x) :=
   DirectSum.toSemiring_of _ _ _ n x
 
 end AssociatedGraded
@@ -118,7 +118,7 @@ def pieceSectionIncl (n : ℕ) :
       (conormalAlgebra i).algebra.toPresheafGradedAlgebra.Total (op (i ⁻¹ᵁ U.val)) :=
   (DirectSum.of (fun m : ℤ =>
       (((conormalAlgebra i).algebra.piece m).val.obj (op (i ⁻¹ᵁ U.val)) : Type u)) (n : ℤ)).comp
-    ((affineSectionsEquiv i U hU).equiv n).toAddMonoidHom
+    ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n).toAddMonoidHom
 
 /-- `pieceSectionIncl` sends `x ∈ Iⁿ/Iⁿ⁺¹` to the degree-`n` inclusion of its image under the
 degree-`n` identification. -/
@@ -126,7 +126,7 @@ theorem pieceSectionIncl_apply (n : ℕ)
     (x : AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) n) :
     pieceSectionIncl i U hU n x =
       (conormalAlgebra i).algebra.toPresheafGradedAlgebra.incl (n : ℤ)
-        ((affineSectionsEquiv i U hU).equiv n x) :=
+        ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n x) :=
   rfl
 
 /-- **The degreewise identification, as a ring homomorphism** out of the associated graded ring
@@ -137,12 +137,12 @@ def gradedSectionsHom : AssociatedGraded.gradedRing (chartIdeal i U) →+*
   DirectSum.toSemiring (pieceSectionIncl i U hU)
     ((congrArg (DirectSum.of (fun m : ℤ =>
         (((conormalAlgebra i).algebra.piece m).val.obj (op (i ⁻¹ᵁ U.val)) : Type u)) 0)
-        (affineSectionsEquiv i U hU).map_one).trans
+        (AlgebraicGeometry.affineSectionsEquiv i U hU).map_one).trans
       ((conormalAlgebra i).algebra.toPresheafGradedAlgebra.one_eq_incl (op (i ⁻¹ᵁ U.val))).symm)
     (fun {n m} a b =>
       ((congrArg (DirectSum.of (fun k : ℤ =>
           (((conormalAlgebra i).algebra.piece k).val.obj (op (i ⁻¹ᵁ U.val)) : Type u)) _)
-          ((affineSectionsEquiv i U hU).map_mul n m a b)).trans
+          ((AlgebraicGeometry.affineSectionsEquiv i U hU).map_mul n m a b)).trans
         ((conormalAlgebra i).algebra.toPresheafGradedAlgebra.incl_mul_incl (n : ℤ) (m : ℤ)
           _ _).symm))
 
@@ -160,22 +160,22 @@ theorem gradedSectionsHom_apply_eq (z : AssociatedGraded.gradedRing (chartIdeal 
     gradedSectionsHom i U hU z =
       directSumNatToIntApp (fun m : ℤ => ((conormalAlgebra i).algebra.piece m).val)
         (op (i ⁻¹ᵁ U.val))
-        (DFinsupp.mapRange.addEquiv (fun n => (affineSectionsEquiv i U hU).equiv n) z) := by
+        (DFinsupp.mapRange.addEquiv (fun n => (AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n) z) := by
   induction z using DirectSum.induction_on with
   | zero =>
       exact (map_zero (gradedSectionsHom i U hU)).trans
         ((congrArg (directSumNatToIntApp (fun m : ℤ => ((conormalAlgebra i).algebra.piece m).val)
             (op (i ⁻¹ᵁ U.val))) (map_zero _)).trans (map_zero _)).symm
   | of n x =>
-      have hmap : DFinsupp.mapRange.addEquiv (fun n => (affineSectionsEquiv i U hU).equiv n)
+      have hmap : DFinsupp.mapRange.addEquiv (fun n => (AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n)
           (DirectSum.of (fun k => AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) k) n x) =
           DirectSum.of (fun k : ℕ =>
             (((conormalAlgebra i).algebra.piece (k : ℤ)).val.obj (op (i ⁻¹ᵁ U.val)) : Type u)) n
-            ((affineSectionsEquiv i U hU).equiv n x) :=
-        DFinsupp.mapRange_single (hf := fun k => ((affineSectionsEquiv i U hU).equiv k).map_zero)
+            ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n x) :=
+        DFinsupp.mapRange_single (hf := fun k => ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv k).map_zero)
       exact (gradedSectionsHom_of i U hU n x).trans
         ((directSumNatToIntApp_of (fun m : ℤ => ((conormalAlgebra i).algebra.piece m).val)
-          (op (i ⁻¹ᵁ U.val)) n ((affineSectionsEquiv i U hU).equiv n x)).symm.trans
+          (op (i ⁻¹ᵁ U.val)) n ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n x)).symm.trans
           (congrArg (directSumNatToIntApp (fun m : ℤ => ((conormalAlgebra i).algebra.piece m).val)
             (op (i ⁻¹ᵁ U.val))) hmap.symm))
   | add z z' hz hz' =>
@@ -194,7 +194,7 @@ theorem bijective_gradedSectionsHom : Function.Bijective (gradedSectionsHom i U 
       ((conormalAlgebra i).eq_zero_of_neg n hn _ b).symm⟩
   have hcomp := (bijective_directSumNatToIntApp
       (fun m : ℤ => ((conormalAlgebra i).algebra.piece m).val) (op (i ⁻¹ᵁ U.val)) hzero).comp
-    (DFinsupp.mapRange.addEquiv (fun n => (affineSectionsEquiv i U hU).equiv n)).bijective
+    (DFinsupp.mapRange.addEquiv (fun n => (AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n)).bijective
   exact (funext fun z => gradedSectionsHom_apply_eq i U hU z) ▸ hcomp
 
 /-! ### The ring of sections over the chart -/
@@ -226,7 +226,7 @@ theorem conormalAlgebraSheafSectionsEquiv_of_mk (n : ℕ) (a : Γ(X, U))
       (Opens.grothendieckTopology Z) (op (i ⁻¹ᵁ U.val)))
     ((gradedSectionsHom_of i U hU n _).trans
       (congrArg ((conormalAlgebra i).algebra.toPresheafGradedAlgebra.incl (n : ℤ))
-        ((affineSectionsEquiv i U hU).map_mk n ⟨a, by simpa using ha⟩)))
+        ((AlgebraicGeometry.affineSectionsEquiv i U hU).map_mk n ⟨a, by simpa using ha⟩)))
 
 /-- **On degree-zero classes the identification is the structure map**: the class of
 `r ∈ Γ(X, U)` in `I⁰/I¹` goes to the image of `r` under
@@ -247,10 +247,10 @@ theorem conormalAlgebraSheafSectionsEquiv_of_gradeZeroMk (r : Γ(X, U)) :
         ((i.app U).hom r) :=
     ((gradedSectionsHom_of i U hU 0 _).trans (pieceSectionIncl_apply i U hU 0 _)).trans
       ((congrArg ((conormalAlgebra i).algebra.toPresheafGradedAlgebra.incl (0 : ℤ))
-        ((congrArg ((affineSectionsEquiv i U hU).equiv 0) hmk).trans
-          (((affineSectionsEquiv i U hU).map_smul 0 r _).trans
+        ((congrArg ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv 0) hmk).trans
+          (((AlgebraicGeometry.affineSectionsEquiv i U hU).map_smul 0 r _).trans
             (congrArg (fun y => (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)) from
-              (i.app U).hom r) • y) (affineSectionsEquiv i U hU).map_one)))).trans
+              (i.app U).hom r) • y) (AlgebraicGeometry.affineSectionsEquiv i U hU).map_one)))).trans
         ((conormalAlgebra i).algebra.toPresheafGradedAlgebra.incl_smul (0 : ℤ) _ _))
   exact congrArg ((conormalAlgebra i).algebra.toPresheafGradedAlgebra.totalUnit
     (Opens.grothendieckTopology Z) (op (i ⁻¹ᵁ U.val))) h

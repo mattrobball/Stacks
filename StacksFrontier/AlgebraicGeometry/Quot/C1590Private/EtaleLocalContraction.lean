@@ -39,11 +39,13 @@ base changes of `m₀`, hence stable contractions (`isStableContraction_of_isPul
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,17 +53,17 @@ universe u
 
 /-- The germ of a morphism of schemes at a point whose fibre has dimension at most `n` has fibre
 dimension a natural number at most `n`. -/
-theorem exists_hasFiberDimensionAt_ofSchemeHom_of_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) (n : ℕ)
-    (hdim : f.fiberDimension (f x) ≤ ((n : ℕ∞) : WithBot ℕ∞)) :
+theorem exists_hasFiberDimensionAt_ofSchemeHom_of_fiberDimension {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (n : ℕ)
+    (hdim : (AlgebraicGeometry.Scheme.Hom.fiberDimension f (f x)) ≤ ((n : ℕ∞) : WithBot ℕ∞)) :
     ∃ e : ℕ, e ≤ n ∧ HasFiberDimensionAt (e : ℕ∞) (MorphismOfGerms.ofSchemeHom f x) := by
-  set h : ((⊤ : X.Opens) : Scheme.{u}) ⟶ Y := X.topIso.hom ≫ f
-  set z : ((⊤ : X.Opens) : Scheme.{u}) := ⟨x, by simp⟩
+  set h : ((⊤ : X.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ Y := X.topIso.hom ≫ f
+  set z : ((⊤ : X.Opens) : AlgebraicGeometry.Scheme.{u}) := ⟨x, by simp⟩
   have hsq : IsPullback X.topIso.hom h f (𝟙 Y) :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id]⟩
   have e1 := congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback hsq) (h z)
   have e2 : (𝟙 Y : Y ⟶ Y) (h z) = f x := rfl
-  have hle : topologicalKrullDimAt (h.fiber (h z)) (h.asFiber z) ≤ f.fiberDimension (f x) := by
+  have hle : topologicalKrullDimAt (h.fiber (h z)) (h.asFiber z) ≤ (AlgebraicGeometry.Scheme.Hom.fiberDimension f (f x)) := by
     have := Scheme.Hom.topologicalKrullDimAt_fiber_le_fiberDimension h (rfl : h z = h z)
     rwa [e1, Function.comp_apply, e2] at this
   have hnat : ∀ d : WithBot ℕ∞, 0 ≤ d → d ≤ ((n : ℕ∞) : WithBot ℕ∞) →
@@ -90,8 +92,8 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 morphism of the site over `ℤ` whose fibres have dimension at most `n` induces a morphism of
 algebraic spaces of relative dimension at most `n`. -/
 theorem relativeDimensionLE_schemeSpaceMap_of_fiberDimension {T U : BigFppfOver B integerBase hZ}
-    (g : T ⟶ U) [LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g)] (n : ℕ)
-    (hdim : ∀ y, ((BigFppfOver.toScheme B integerBase hZ).map g).fiberDimension y ≤
+    (g : T ⟶ U) [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g)] (n : ℕ)
+    (hdim : ∀ y, (AlgebraicGeometry.Scheme.Hom.fiberDimension ((BigFppfOver.toScheme B integerBase hZ).map g) y) ≤
       ((n : ℕ∞) : WithBot ℕ∞))
     (x : Space.points B integerBase hZ (schemeSpace T).obj) :
     ∃ e : ℕ, e ≤ n ∧
@@ -108,10 +110,10 @@ theorem relativeDimensionLE_schemeSpaceMap_of_fiberDimension {T U : BigFppfOver 
 flat proper morphism of finite presentation `g : T ⟶ U` of the site over `ℤ` whose fibres have
 dimension at most one. -/
 def curveFamilyOfFiberDimension {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hdim : ∀ y, ((BigFppfOver.toScheme B integerBase hZ).map g).fiberDimension y ≤
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hdim : ∀ y, (AlgebraicGeometry.Scheme.Hom.fiberDimension ((BigFppfOver.toScheme B integerBase hZ).map g) y) ≤
       ((1 : ℕ∞) : WithBot ℕ∞)) :
     CurveFamily B hZ where
   base := U
@@ -130,7 +132,7 @@ def curveFamilyOfFiberDimension {T U : BigFppfOver B integerBase hZ} (g : T ⟶ 
           (isAlgebraicSpace_yoneda B integerBase hZ T)
           (isAlgebraicSpace_yoneda B integerBase hZ U) hrep).1
         (Space.presheaf_yoneda_map_of_inverseImage B integerBase hZ
-          (P := @UniversallyClosed.{u}) inferInstance g inferInstance)
+          (P := @AlgebraicGeometry.UniversallyClosed.{u}) inferInstance g inferInstance)
   finitePresentation :=
     ⟨(Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
         LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget g).2 hlfp,
@@ -143,16 +145,16 @@ def curveFamilyOfFiberDimension {T U : BigFppfOver B integerBase hZ} (g : T ⟶ 
 /-- **A lift of a residue field point has the same residue field.** Let `φ : U ⟶ S` map `x` to
 `s`, and let `β : κ(x) ⟶ K` and an isomorphism `γ : κ(s) ⟶ K` define the same morphism
 `Spec K ⟶ S` through `x` and `s`. Then `β` is an isomorphism. -/
-theorem isIso_of_specMap_fromSpecResidueField_comp {K : Type u} [Field K] {U S : Scheme.{u}}
+theorem isIso_of_specMap_fromSpecResidueField_comp {K : Type u} [Field K] {U S : AlgebraicGeometry.Scheme.{u}}
     (φ : U ⟶ S) (x : U) (s : S) (hx : φ x = s)
     (β : CommRingCat.of (U.residueField x) ⟶ CommRingCat.of K)
     (γ : CommRingCat.of (S.residueField s) ⟶ CommRingCat.of K) [IsIso γ]
-    (h : Spec.map β ≫ U.fromSpecResidueField x ≫ φ = Spec.map γ ≫ S.fromSpecResidueField s) :
+    (h : AlgebraicGeometry.Spec.map β ≫ U.fromSpecResidueField x ≫ φ = AlgebraicGeometry.Spec.map γ ≫ S.fromSpecResidueField s) :
     IsIso β := by
   subst hx
-  rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
-    ← Spec.map_comp, cancel_mono] at h
-  have h2 : φ.residueFieldMap x ≫ β = γ := Spec.map_injective h
+  rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
+    ← AlgebraicGeometry.Spec.map_comp, cancel_mono] at h
+  have h2 : φ.residueFieldMap x ≫ β = γ := AlgebraicGeometry.Spec.map_injective h
   have hsurj : Function.Surjective β := fun y => by
     obtain ⟨z, rfl⟩ := ((ConcreteCategory.isIso_iff_bijective γ).1 inferInstance).2 y
     exact ⟨φ.residueFieldMap x z, by
@@ -189,7 +191,7 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
     (hP : ∃ e : CommRingCat.of
         ((BigFppfOver.toScheme B integerBase hZ).obj X.base |>.residueField s) ⟶
         CommRingCat.of P.carrier,
-      IsIso e ∧ Spec.map e ≫
+      IsIso e ∧ AlgebraicGeometry.Spec.map e ≫
           ((BigFppfOver.toScheme B integerBase hZ).obj X.base).fromSpecResidueField s =
         (BigFppfOver.toScheme B integerBase hZ).map P.value)
     ⦃V W₀ : BigFppfOver B integerBase hZ⦄ (v : V ⟶ P.siteObject)
@@ -200,11 +202,11 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
       ((BigFppfOver.toScheme B integerBase hZ).map w₀)
       ((BigFppfOver.toScheme B integerBase hZ).map m₀))
     (hdimV : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) ≤ 1)
-    (hH0 : IsIso ((Scheme.ΓSpecIso (.of P.carrier)).inv ≫
+    (hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).inv ≫
       ((BigFppfOver.toScheme B integerBase hZ).map v).appTop)) :
     ∃ (Y : CurveFamily B hZ) (t : Y.base ⟶ X.base)
       (u : (BigFppfOver.toScheme B integerBase hZ).obj Y.base),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
       (BigFppfOver.toScheme B integerBase hZ).map t u = s ∧
       ∃ (A : AlgebraicSpaces B integerBase hZ) (iA : A ⟶ X.total) (pA : A ⟶ schemeSpace Y.base),
         IsPullback iA pA X.toBase (schemeSpaceMap t) ∧
@@ -219,60 +221,60 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
   have hq0 : IsPullback q (yoneda.map v) X.toBase.hom (yoneda.map pv) := by
     rwa [yonedaEquiv_symm_value] at hq
   have hqA := isPullback_homMk_of_isPullback _ v q hq0
-  have : IsProper (T.map v) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap hqA
-  have : IsProper (T.map w₀) := hc.isProper
-  have : IsProper (T.map m₀) := by
-    have : IsProper (T.map m₀ ≫ T.map w₀) := by
+  have : AlgebraicGeometry.IsProper (T.map v) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap hqA
+  have : AlgebraicGeometry.IsProper (T.map w₀) := hc.isProper
+  have : AlgebraicGeometry.IsProper (T.map m₀) := by
+    have : AlgebraicGeometry.IsProper (T.map m₀ ≫ T.map w₀) := by
       rw [← Functor.map_comp, hm₀]
       infer_instance
-    exact IsProper.of_comp (T.map m₀) (T.map w₀)
+    exact AlgebraicGeometry.IsProper.of_comp (T.map m₀) (T.map w₀)
   -- a scheme chart, restricted to an affine neighbourhood
   obtain ⟨U₀, Z, φ₀, qZ, pZ, hφ₀, ⟨u₀, hu₀⟩, sqZ⟩ := h0E6F X s
-  obtain ⟨W, hW, hu₀W, -⟩ := exists_isAffineOpen_mem_and_subset (x := u₀) (U := ⊤) trivial
+  obtain ⟨W, hW, hu₀W, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := u₀) (U := ⊤) trivial
   have hWc : B.Contains W.toScheme := Scheme.size_lt_of_isOpenImmersion W.ι U₀.left.property
   let U₁ := BigFppfOver.siteObjectOver B integerBase hZ U₀ hWc W.ι
   let eW : U₁ ⟶ U₀ := BigFppfOver.siteMapOver B integerBase hZ U₀ hWc W.ι
-  have : IsAffine (T.obj U₁) := hW
+  have : AlgebraicGeometry.IsAffine (T.obj U₁) := hW
   let u₁ : T.obj U₁ := ⟨u₀, hu₀W⟩
   let φ₁ := eW ≫ φ₀
-  have : Etale (T.map φ₀) := hφ₀
-  have : Etale (T.map φ₁) := by
+  have : AlgebraicGeometry.Etale (T.map φ₀) := hφ₀
+  have : AlgebraicGeometry.Etale (T.map φ₁) := by
     rw [Functor.map_comp]
-    exact inferInstanceAs (Etale (W.ι ≫ T.map φ₀))
+    exact inferInstanceAs (AlgebraicGeometry.Etale (W.ι ≫ T.map φ₀))
   have hu₁ : T.map φ₁ u₁ = s := by
-    rwa [Functor.map_comp, Scheme.Hom.comp_apply]
+    rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   let qZ₁ := pullback.snd qZ eW
   have sqZ₁ : IsPullback (schemeSpaceMap (pullback.fst qZ eW) ≫ pZ) (schemeSpaceMap qZ₁)
       X.toBase (schemeSpaceMap φ₁) := by
     have := (isPullback_schemeSpaceMap (IsPullback.of_hasPullback qZ eW)).paste_horiz sqZ
     rwa [← schemeSpaceMap_comp] at this
-  have : IsProper (T.map qZ₁) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap sqZ₁
-  have : Flat (T.map qZ₁) := X.flat_toScheme_map_of_isPullback sqZ₁
-  have : LocallyOfFinitePresentation (T.map qZ₁) :=
+  have : AlgebraicGeometry.IsProper (T.map qZ₁) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap sqZ₁
+  have : AlgebraicGeometry.Flat (T.map qZ₁) := X.flat_toScheme_map_of_isPullback sqZ₁
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map qZ₁) :=
     X.locallyOfFinitePresentation_toScheme_map_of_isPullback sqZ₁
   -- the residue field point at `u₁`, and its comparison with `P`
   let P' := residuePointVia φ₁ u₁
   let ν : P'.siteObject ⟶ U₁ := Space.residueFieldMap B integerBase hZ U₁ u₁ _
   have hst : (T.map ν ≫ T.map φ₁) (IsLocalRing.closedPoint P'.carrier) = s :=
-    (congrArg (T.map φ₁) (Scheme.fromSpecResidueField_apply _ _)).trans hu₁
+    (congrArg (T.map φ₁) (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)).trans hu₁
   obtain ⟨ψ, hψ⟩ := exists_comp_fromSpecResidueField (T.map ν ≫ T.map φ₁) s hst
   let ρ : CommRingCat.of P.carrier ⟶ CommRingCat.of P'.carrier := inv φK ≫ ψ
-  let τ : T.obj P'.siteObject ⟶ T.obj P.siteObject := Spec.map ρ
+  let τ : T.obj P'.siteObject ⟶ T.obj P.siteObject := AlgebraicGeometry.Spec.map ρ
   have hτ : τ ≫ T.map P.value = T.map ν ≫ T.map φ₁ := by
-    change Spec.map (inv φK ≫ ψ) ≫ T.map P.value = _
-    rw [← hφK, Spec.map_comp, Category.assoc, ← Category.assoc (Spec.map (inv φK)),
-      ← Spec.map_comp, IsIso.hom_inv_id, Spec.map_id, Category.id_comp, hψ]
+    change AlgebraicGeometry.Spec.map (inv φK ≫ ψ) ≫ T.map P.value = _
+    rw [← hφK, AlgebraicGeometry.Spec.map_comp, Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map (inv φK)),
+      ← AlgebraicGeometry.Spec.map_comp, IsIso.hom_inv_id, AlgebraicGeometry.Spec.map_id, Category.id_comp, hψ]
   let τB : P'.siteObject ⟶ P.siteObject := homOfToScheme τ
   have hτB : τB ≫ pv = ν ≫ φ₁ := hom_ext_of_toScheme (by
     rwa [Functor.map_comp, toScheme_map_homOfToScheme, Functor.map_comp])
-  have hτflat : Flat τ :=
+  have hτflat : AlgebraicGeometry.Flat τ :=
     (Stacks.AlgebraicGeometry.TopDegreeBaseChange.flat_and_surjective_specMap_of_field ρ).1
   -- the base change of `m₀` to the residue field of `u₁`
   let fV := pullback.fst v τB
   let sV := pullback.snd v τB
   let fW := pullback.fst w₀ τB
   let sW := pullback.snd w₀ τB
-  let m₀' : pullback v τB ⟶ pullback w₀ τB :=
+  let m₀' : Limits.pullback v τB ⟶ Limits.pullback w₀ τB :=
     pullback.map v τB w₀ τB m₀ (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hm₀]) (by simp)
   have hm₀'w : m₀' ≫ sW = sV := (pullback.lift_snd _ _ _).trans (Category.comp_id _)
   have hm₀'f : m₀' ≫ fW = fV ≫ m₀ := pullback.lift_fst _ _ _
@@ -286,14 +288,14 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
       rw [hm₀'w, hm₀]
       exact IsPullback.of_hasPullback v τB
     exact h1.map T
-  have : Flat (T.map fW) := MorphismProperty.of_isPullback sqWτ.flip hτflat
-  have : IsProper (T.map sW) := MorphismProperty.of_isPullback sqWτ inferInstance
+  have : AlgebraicGeometry.Flat (T.map fW) := MorphismProperty.of_isPullback sqWτ.flip hτflat
+  have : AlgebraicGeometry.IsProper (T.map sW) := MorphismProperty.of_isPullback sqWτ inferInstance
   -- the conditions on the base change
   let : Algebra P.carrier P'.carrier := ρ.hom.toAlgebra
-  have hτalg : τ = Spec.map (CommRingCat.ofHom (algebraMap P.carrier P'.carrier)) := rfl
-  have hdimV₁ : topologicalKrullDim (T.obj (pullback v τB)) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
+  have hτalg : τ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.carrier P'.carrier)) := rfl
+  have hdimV₁ : topologicalKrullDim (T.obj (Limits.pullback v τB)) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
     rwa [topologicalKrullDim_baseChange P.carrier P'.carrier _ _ (T.map v) (hτalg ▸ sqVτ)]
-  have hdimW₁ : topologicalKrullDim (T.obj (pullback w₀ τB)) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
+  have hdimW₁ : topologicalKrullDim (T.obj (Limits.pullback w₀ τB)) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
     rw [topologicalKrullDim_baseChange P.carrier P'.carrier _ _ (T.map w₀) (hτalg ▸ sqWτ),
       hc.topologicalKrullDim_eq]
     exact le_rfl
@@ -314,7 +316,7 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
     rw [← schemeSpaceMap_comp] at this
     exact AlgebraicSpaces.isPullback_hom _ _ _ this
   let θ := presV.isoIsPullback _ _ presZ
-  let θs : pullback v τB ≅ pullback qZ₁ ν := Yoneda.fullyFaithful.preimageIso θ
+  let θs : Limits.pullback v τB ≅ Limits.pullback qZ₁ ν := Yoneda.fullyFaithful.preimageIso θ
   have hθs : θs.hom ≫ pullback.snd qZ₁ ν = sV := Yoneda.fullyFaithful.map_injective (by
     rw [Functor.map_comp, show yoneda.map θs.hom = θ.hom from
       Yoneda.fullyFaithful.map_preimage θ.hom]
@@ -326,7 +328,7 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
       IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, ← Functor.map_comp, hθs]⟩
     have := h1.paste_horiz ((IsPullback.of_hasPullback qZ₁ ν).map T)
     rwa [Category.id_comp] at this
-  let e₁ : T.obj P'.siteObject ⟶ Spec ((T.obj U₁).residueField u₁) := 𝟙 _
+  let e₁ : T.obj P'.siteObject ⟶ AlgebraicGeometry.Spec ((T.obj U₁).residueField u₁) := 𝟙 _
   have : IsIso e₁ := IsIso.id _
   have he₁ : e₁ ≫ (T.obj U₁).fromSpecResidueField u₁ = T.map ν := Category.id_comp _
   obtain ⟨U, φ, tU, _, _, htU, XU, pXU, fXU, hXU, Y, fY, h, hh, hYp, hYf, hYl, hYdim, qVU,
@@ -344,24 +346,24 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
   have hYc : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fY hUc
   let Ys := BigFppfOver.siteObjectOver B integerBase hZ Us hYc fY
   let fYs : Ys ⟶ Us := BigFppfOver.siteMapOver B integerBase hZ Us hYc fY
-  have : IsProper fXU := MorphismProperty.of_isPullback hXU inferInstance
+  have : AlgebraicGeometry.IsProper fXU := MorphismProperty.of_isPullback hXU inferInstance
   have hXc : B.Contains XU := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fXU hUc
   let XUs := BigFppfOver.siteObjectOver B integerBase hZ Us hXc fXU
   let fXUs : XUs ⟶ Us := BigFppfOver.siteMapOver B integerBase hZ Us hXc fXU
-  let pXUs : XUs ⟶ pullback qZ eW := homOfToScheme pXU
+  let pXUs : XUs ⟶ Limits.pullback qZ eW := homOfToScheme pXU
   let hs : XUs ⟶ Ys := homOfToScheme h
   have hhs : hs ≫ fYs = fXUs := hom_ext_of_toScheme (by rwa [Functor.map_comp])
   have sqXs : IsPullback pXUs fXUs qZ₁ φs :=
     IsPullback.of_map T (hom_ext_of_toScheme (by
       rw [Functor.map_comp, Functor.map_comp]
       exact hXU.w)) hXU
-  have hYdim' : ∀ y, (T.map fYs).fiberDimension y ≤ ((1 : ℕ∞) : WithBot ℕ∞) := fun y => by
+  have hYdim' : ∀ y, (AlgebraicGeometry.Scheme.Hom.fiberDimension (T.map fYs) y) ≤ ((1 : ℕ∞) : WithBot ℕ∞) := fun y => by
     exact_mod_cast hYdim y
   let Yc : CurveFamily B hZ := curveFamilyOfFiberDimension fYs hYf hYp hYl hYdim'
   let t : Us ⟶ X.base := φs ≫ φ₁
-  have ht : Etale (T.map t) := by
+  have ht : AlgebraicGeometry.Etale (T.map t) := by
     rw [Functor.map_comp]
-    exact inferInstanceAs (Etale (φ ≫ T.map φ₁))
+    exact inferInstanceAs (AlgebraicGeometry.Etale (φ ≫ T.map φ₁))
   let u : T.obj Us := tU (IsLocalRing.closedPoint P'.carrier)
   have hu : T.map t u = s := by
     have e1 : (tU ≫ φ ≫ T.map φ₁) (IsLocalRing.closedPoint P'.carrier) = s := by
@@ -378,8 +380,8 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
     rfl
   -- the data of the scheme case, spelled through the objects of the site
   let tUs : T.obj P'.siteObject ⟶ T.obj Us := tU
-  let qVUs : T.obj (pullback v τB) ⟶ T.obj XUs := qVU
-  let iYs : T.obj (pullback w₀ τB) ⟶ T.obj Ys := iY
+  let qVUs : T.obj (Limits.pullback v τB) ⟶ T.obj XUs := qVU
+  let iYs : T.obj (Limits.pullback w₀ τB) ⟶ T.obj Ys := iY
   have hXs : IsPullback (T.map pXUs) (T.map fXUs) (T.map qZ₁) (T.map φs) := hXU
   have hiYs : IsPullback iYs (T.map sW) (T.map fYs) tUs := hiY
   have hhhs : T.map m₀' ≫ iYs = qVUs ≫ T.map hs := hhh
@@ -420,15 +422,15 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
   have hu1 : T.map φs u = u₁ := by
     change (tUs ≫ T.map φs) (IsLocalRing.closedPoint P'.carrier) = u₁
     rw [htUs]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   let γ : CommRingCat.of ↑((T.obj U₁).residueField u₁) ⟶ CommRingCat.of P'.carrier := 𝟙 _
   have : IsIso γ := IsIso.id _
-  have hγ : Spec.map γ ≫ (T.obj U₁).fromSpecResidueField u₁ = T.map ν :=
-    (congrArg (· ≫ (T.obj U₁).fromSpecResidueField u₁) (Spec.map_id _)).trans
+  have hγ : AlgebraicGeometry.Spec.map γ ≫ (T.obj U₁).fromSpecResidueField u₁ = T.map ν :=
+    (congrArg (· ≫ (T.obj U₁).fromSpecResidueField u₁) (AlgebraicGeometry.Spec.map_id _)).trans
       (Category.id_comp _)
   have : IsIso β := isIso_of_specMap_fromSpecResidueField_comp (T.map φs) u u₁ hu1 β γ (by
     rw [reassoc_of% hβ, htUs, hγ])
-  let χ : Spec (.of Q.carrier) ⟶ T.obj P'.siteObject := Spec.map α ≫ inv (Spec.map β)
+  let χ : AlgebraicGeometry.Spec (.of Q.carrier) ⟶ T.obj P'.siteObject := AlgebraicGeometry.Spec.map α ≫ inv (AlgebraicGeometry.Spec.map β)
   have hχ : χ ≫ tUs = T.map Qv := by
     rw [Category.assoc, ← hβ, IsIso.inv_hom_id_assoc, hα]
   -- presentations of the fibres at `Q` over `V` and `W₀`
@@ -461,9 +463,9 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
     rw [← Category.assoc, hml, Category.assoc, ← Functor.map_comp, hm₀'f, Functor.map_comp,
       Category.assoc]
   -- the base change of `m₀` along `Spec K_Q ⟶ Spec K`
-  let : Algebra P.carrier Q.carrier := (Spec.preimage (χ ≫ τ)).hom.toAlgebra
-  have hQalg : χ ≫ τ = Spec.map (CommRingCat.ofHom (algebraMap P.carrier Q.carrier)) :=
-    (Spec.map_preimage _).symm
+  let : Algebra P.carrier Q.carrier := (AlgebraicGeometry.Spec.preimage (χ ≫ τ)).hom.toAlgebra
+  have hQalg : χ ≫ τ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.carrier Q.carrier)) :=
+    (AlgebraicGeometry.Spec.map_preimage _).symm
   rw [hQalg] at sqVfull sqWfull
   exact isStableContraction_of_isPullback_baseChange (lV ≫ T.map fV) (lW ≫ T.map fW) sqVfull
     sqWfull (by rw [← Functor.map_comp, hmw]) hcomp hc
@@ -471,3 +473,4 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

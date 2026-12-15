@@ -51,9 +51,10 @@ faithfulness hypothesis from part (1) of Stacks Tag 0EXH,
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe v u₁ u₂ u
 
@@ -100,8 +101,9 @@ def mapIsoMapOfComm : map F F' Φ α ≅ mapOfComm Φ α :=
 end CategoryTheory.EndoColim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
 
 /-- The functor `colim_F Vect(Y) ⥤ colim_F Vect(X)` of Stacks Tag 0EXH is isomorphic to the
@@ -109,16 +111,16 @@ transition functor `AlgebraicGeometry.OneGeneratorSquare.colimVectPullback` of t
 Stacks Tag 0EXB, by the identity on objects. -/
 def colimVectPullbackIsoFrobeniusColimitVectModelPullback :
     OneGeneratorSquare.colimVectPullback p hX hY f ≅ frobeniusColimitVectModelPullback f p hX hY :=
-  EndoColim.mapIsoMapOfComm _ _ _ _
+  CategoryTheory.EndoColim.mapIsoMapOfComm _ _ _ _
 
 /-- The comparison functor of Stacks Tag 0EXB is an equivalence for the source of a qcqs morphism
 to a qcqs scheme. -/
-private theorem isEquivalence_comparison_of_hom {X Y : Scheme.{u}} (f : X ⟶ Y) (p : ℕ)
+private theorem isEquivalence_comparison_of_hom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : ℕ)
     [Fact p.Prime] (hX : IsInCharacteristic X p) [CompactSpace Y] [QuasiSeparatedSpace Y]
-    [QuasiCompact f] [QuasiSeparated f] :
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     (frobeniusColimitVectComparison X p hX).IsEquivalence := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   exact isEquivalence_frobeniusColimitVectComparison X p hX
 
 /-- **Part (1) of Stacks Tag 0EXH for finite locally free `colim_F 𝒪`-modules.** For `f : X ⟶ Y`
@@ -127,7 +129,7 @@ scheme in characteristic `p`, the transition functor of finite locally free `col
 along `f` is fully faithful: it is the transition functor of `colim_F Vect`, which is fully
 faithful by part (1), conjugated by the equivalences of Stacks Tag 0EXB. -/
 theorem fullyFaithful_frobeniusColimitVectorBundlesPullback [CompactSpace Y]
-    [QuasiSeparatedSpace Y] [IsProper f] [Surjective f] [GeometricallyConnected f] :
+    [QuasiSeparatedSpace Y] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.GeometricallyConnected f] :
     (frobeniusColimitVectorBundlesPullback p f hX hY).Full ∧
       (frobeniusColimitVectorBundlesPullback p f hX hY).Faithful := by
   have := isEquivalence_frobeniusColimitVectComparison Y p hY
@@ -148,7 +150,7 @@ theorem fullyFaithful_frobeniusColimitVectorBundlesPullback [CompactSpace Y]
 
 /-- The comparison functor of Stacks Tag 0EXB carries the transition functor of `colim_F Vect`
 along `a` to that of finite locally free `colim_F 𝒪`-modules, at an object. -/
-def frobeniusColimitVectComparisonPullbackObjIso {S T : Scheme.{u}} (a : S ⟶ T)
+def frobeniusColimitVectComparisonPullbackObjIso {S T : AlgebraicGeometry.Scheme.{u}} (a : S ⟶ T)
     (hS : IsInCharacteristic S p) (hT : IsInCharacteristic T p)
     (M : frobeniusColimitVectModel T p hT) :
     (frobeniusColimitVectorBundlesPullback p a hS hT).obj
@@ -161,7 +163,7 @@ def frobeniusColimitVectComparisonPullbackObjIso {S T : Scheme.{u}} (a : S ⟶ T
 
 section BaseChange
 
-variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
 
 /-- **Stacks Tag 0EXH, the reduction to an h covering of the base.** Let `p` be a prime, `Y` a
 quasi-compact quasi-separated scheme in characteristic `p`, `f : X ⟶ Y` proper and surjective
@@ -173,8 +175,8 @@ object `A` of `colim_F Vect(X)` lies in the essential image of
 theorem mem_essImage_of_mem_essImage_baseChange (sq : IsPullback g' f' f g) (p : ℕ)
     [Fact p.Prime] (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hX' : IsInCharacteristic X' p) (hY' : IsInCharacteristic Y' p) [CompactSpace Y]
-    [QuasiSeparatedSpace Y] [IsProper f] [Surjective f] [GeometricallyConnected f] [IsProper g]
-    [Surjective g] [LocallyOfFinitePresentation g] (A : frobeniusColimitVectModel X p hX)
+    [QuasiSeparatedSpace Y] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.GeometricallyConnected f] [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.LocallyOfFinitePresentation g] (A : frobeniusColimitVectModel X p hX)
     (hA : (frobeniusColimitVectModelPullback f' p hX' hY').essImage
       ((frobeniusColimitVectModelPullback g' p hX' hX).obj A)) :
     (frobeniusColimitVectModelPullback f p hX hY).essImage A := by
@@ -205,3 +207,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

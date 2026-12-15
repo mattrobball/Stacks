@@ -37,7 +37,7 @@ factorization, as in [Stacks Project, Tag 01R2].
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Thickenings
 
 universe u
@@ -119,7 +119,7 @@ public theorem ker_eq_bot_of_isZero_immersionConormalSheaf (i : Z ⟶ X) [IsClos
   refine Scheme.IdealSheafData.ext (funext fun U => ?_)
   obtain ⟨I, e, he⟩ := exists_affineModel i U.val U.property
   have hI : i.ker.ideal U = I := by
-    rw [i.ker_apply U, ← Scheme.Hom.appLE_preimage_self i U.val]
+    rw [i.ker_apply U, ← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i U.val]
     exact ker_appLE_eq_of_affineModel i U.val U.property I e he
   have hI2 : I ^ 2 = ⊥ := by
     rw [← hI]

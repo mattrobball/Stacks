@@ -31,13 +31,15 @@ property of the relative morphism functor (Stacks 05Y3,
 * [Stacks Project, Tag 05Y3](https://stacks.math.columbia.edu/tag/05Y3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -48,7 +50,7 @@ def LocalModelHoms (X Y₁ Y₂ : CurveFamily B hZ) (b₁ : X.base ⟶ Y₁.base
     (b₂ : X.base ⟶ Y₂.base) (c₂ : X.total ⟶ Y₂.total) : Prop :=
   ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
     ∃ (U : BigFppfOver B integerBase hZ) (e : U ⟶ X.base),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
       s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
       ∀ ⦃A₁ A₂ : AlgebraicSpaces B integerBase hZ⦄ (j₁ : A₁ ⟶ Y₁.total) (j₂ : A₂ ⟶ Y₂.total)
         (p₁ : A₁ ⟶ schemeSpace U) (p₂ : A₂ ⟶ schemeSpace U),
@@ -64,7 +66,7 @@ def LocalModelHoms (X Y₁ Y₂ : CurveFamily B hZ) (b₁ : X.base ⟶ Y₁.base
 generates a covering sieve of `Y` in the big fppf site. -/
 theorem ofArrows_comp_mem_topology {X Y : BigFppfOver B integerBase hZ} (b : X ⟶ Y) [IsIso b]
     {I : Type u} (U : I → BigFppfOver B integerBase hZ) (e : ∀ i, U i ⟶ X)
-    (hopen : ∀ i, Etale ((BigFppfOver.toScheme B integerBase hZ).map (e i)))
+    (hopen : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (e i)))
     (hcov : ∀ x : (BigFppfOver.toScheme B integerBase hZ).obj X,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map (e i))) :
     Sieve.ofArrows U (fun i => e i ≫ b) ∈ BigFppfOver.topology B integerBase hZ Y := by
@@ -78,7 +80,7 @@ theorem ofArrows_comp_mem_topology {X Y : BigFppfOver B integerBase hZ} (b : X �
     rw [CategoryTheory.Functor.map_comp]
     change ((BigFppfOver.toScheme B integerBase hZ).map (e i) ≫
       (BigFppfOver.toScheme B integerBase hZ).map b) x = y
-    rw [Scheme.Hom.comp_apply, hx, ← Scheme.Hom.comp_apply, hb]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hx, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hb]
     rfl
   · have := hopen i
     rw [CategoryTheory.Functor.map_comp]
@@ -99,7 +101,7 @@ variable {g : ℕ} {X Y₁ Y₂ : CurveFamily B hZ} {b₁ : X.base ⟶ Y₁.base
 through Yoneda, as an algebraic space. -/
 private noncomputable def yonedaPullback (Y : CurveFamily B hZ) {W : BigFppfOver B integerBase hZ}
     (v : W ⟶ Y.base) : AlgebraicSpaces B integerBase hZ :=
-  ⟨pullback (yoneda.map v) (yonedaToBase Y), isAlgebraicSpace_pullback B integerBase hZ _ _
+  ⟨Limits.pullback (yoneda.map v) (yonedaToBase Y), isAlgebraicSpace_pullback B integerBase hZ _ _
     (isAlgebraicSpace_yoneda B integerBase hZ _) Y.total.property
     (isAlgebraicSpace_yoneda B integerBase hZ _)⟩
 
@@ -122,7 +124,7 @@ base change of `c₁` to `W` still has `𝒪 ≅ c_*𝒪` (condition (1) of Stac
 `AlgebraicGeometry.C1590Private.eq_of_comp_eq_of_isIso_structureSharp` applies. -/
 theorem IsStableModel.eq_of_forall_lift_comp (h₁ : IsStableModel B hZ g b₁ c₁)
     {W : BigFppfOver B integerBase hZ} (v : W ⟶ Y₁.base)
-    {u u' : pullback (yoneda.map v) (yonedaToBase Y₁) ⟶ Y₂.total.obj}
+    {u u' : Limits.pullback (yoneda.map v) (yonedaToBase Y₁) ⟶ Y₂.total.obj}
     (hu : u ≫ yonedaToBase Y₂ = u' ≫ yonedaToBase Y₂)
     (hk : ∀ {R : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (w : R ⟶ yoneda.obj W)
       (xR : R ⟶ X.total.obj) (hw : w ≫ yoneda.map v = (xR ≫ c₁.hom) ≫ yonedaToBase Y₁),
@@ -156,8 +158,8 @@ theorem IsStableModel.local_compat (h₁ : IsStableModel B hZ g b₁ c₁) (f' :
     [IsIso f'] {Ui Uj W : BigFppfOver B integerBase hZ} (vi : Ui ⟶ Y₁.base) (vj : Uj ⟶ Y₁.base)
     (gi : W ⟶ Ui) (gj : W ⟶ Uj)
     (h : yoneda.map gi ≫ yoneda.map vi = yoneda.map gj ≫ yoneda.map vj)
-    (μi : pullback (yoneda.map vi) (yonedaToBase Y₁) ⟶ Y₂.total.obj)
-    (μj : pullback (yoneda.map vj) (yonedaToBase Y₁) ⟶ Y₂.total.obj)
+    (μi : Limits.pullback (yoneda.map vi) (yonedaToBase Y₁) ⟶ Y₂.total.obj)
+    (μj : Limits.pullback (yoneda.map vj) (yonedaToBase Y₁) ⟶ Y₂.total.obj)
     (hμi : μi ≫ yonedaToBase Y₂ ≫ yoneda.map f' = pullback.snd _ _ ≫ yonedaToBase Y₁)
     (hμj : μj ≫ yonedaToBase Y₂ ≫ yoneda.map f' = pullback.snd _ _ ≫ yonedaToBase Y₁)
     (keyi : ∀ {R : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (w : R ⟶ yoneda.obj Ui)
@@ -188,7 +190,7 @@ theorem IsStableModel.local_compat (h₁ : IsStableModel B hZ g b₁ c₁) (f' :
   have hcomp : ∀ {U' : BigFppfOver B integerBase hZ} (gk : W ⟶ U') (vk : U' ⟶ Y₁.base)
       (hgk : (pullback.fst (yoneda.map (gi ≫ vi)) (yonedaToBase Y₁) ≫ yoneda.map gk) ≫
           yoneda.map vk = pullback.snd (yoneda.map (gi ≫ vi)) (yonedaToBase Y₁) ≫ (yonedaToBase Y₁))
-      (μk : pullback (yoneda.map vk) (yonedaToBase Y₁) ⟶ Y₂.total.obj)
+      (μk : Limits.pullback (yoneda.map vk) (yonedaToBase Y₁) ⟶ Y₂.total.obj)
       (keyk : ∀ {R : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (w : R ⟶ yoneda.obj U')
         (xR : R ⟶ X.total.obj) (hw : w ≫ yoneda.map vk = (xR ≫ c₁.hom) ≫ (yonedaToBase Y₁)),
         pullback.lift w (xR ≫ c₁.hom) hw ≫ μk = xR ≫ c₂.hom)
@@ -272,7 +274,7 @@ theorem IsStableModel.exists_totalMap_of_local (h₁ : IsStableModel B hZ g b₁
   have hb₁y : IsIso (yoneda.map b₁) := Functor.map_isIso _ _
   have hc₁ : c₁.hom ≫ z = tX ≫ yoneda.map b₁ := congrArg (fun k => k.hom) h₁.comp_toBase
   have hc₂ : c₂.hom ≫ t₂ = tX ≫ yoneda.map b₂ := congrArg (fun k => k.hom) h₂.comp_toBase
-  let μ : ∀ s, pullback (yoneda.map (v s)) z ⟶ Y₂.total.obj := fun s =>
+  let μ : ∀ s, Limits.pullback (yoneda.map (v s)) z ⟶ Y₂.total.obj := fun s =>
     (θ s ≫ ObjectProperty.homMk (pullback.snd _ _)).hom
   -- the local morphisms are compatible with the contractions
   have key : ∀ s {R : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (w : R ⟶ yoneda.obj (U s))
@@ -368,7 +370,7 @@ theorem IsStableModel.exists_hom_of_locallyIso (h₁ : IsStableModel B hZ g b₁
     (h₂ : IsStableModel B hZ g b₂ c₂)
     (hloc : ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
       ∃ (U : BigFppfOver B integerBase hZ) (e : U ⟶ X.base),
-        Etale ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
         s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
         ∀ ⦃A₁ A₂ : AlgebraicSpaces B integerBase hZ⦄ (j₁ : A₁ ⟶ Y₁.total) (j₂ : A₂ ⟶ Y₂.total)
           (p₁ : A₁ ⟶ schemeSpace U) (p₂ : A₂ ⟶ schemeSpace U),
@@ -416,7 +418,7 @@ theorem IsStableModel.exists_hom_of_locallyIso' (h₁ : IsStableModel B hZ g b�
     (h₂ : IsStableModel B hZ g b₂ c₂)
     (hloc : ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
       ∃ (U : BigFppfOver B integerBase hZ) (e : U ⟶ X.base),
-        Etale ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
         s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map e) ∧
         ∀ ⦃A₁ A₂ A : AlgebraicSpaces B integerBase hZ⦄ (j₁ : A₁ ⟶ Y₁.total)
           (p₁ : A₁ ⟶ schemeSpace U) (j₂ : A₂ ⟶ Y₂.total) (p₂ : A₂ ⟶ schemeSpace U)
@@ -449,3 +451,4 @@ theorem IsStableModel.exists_hom_of_locallyIso' (h₁ : IsStableModel B hZ g b�
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

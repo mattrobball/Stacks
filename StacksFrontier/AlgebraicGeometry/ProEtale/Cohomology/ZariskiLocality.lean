@@ -50,6 +50,7 @@ only canonically weakly final.
 * [Stacks Project, Tag 04D6](https://stacks.math.columbia.edu/tag/04D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -108,3 +109,4 @@ theorem isIso_natTrans_of_bijective_of_coversTop {C : Type u₁} [Category.{v₁
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

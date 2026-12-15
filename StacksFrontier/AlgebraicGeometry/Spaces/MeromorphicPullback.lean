@@ -127,15 +127,17 @@ Note also that part (2) of Stacks 0ENC says "invertible `𝒪_X`-module" where t
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0EN8.** *Pullbacks of meromorphic functions are defined for `f : X ⟶ Y`* when, for
 every commuting square of an étale chart `U` of `X` over an étale chart `V` of `Y`, the pullback
@@ -146,7 +148,7 @@ abbrev PullbacksMeromorphicSections {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   ∀ (d : ChartDiagram B S hS X Y f) (s : (structurePresheaf B S hS Y).obj (op d.V)),
     IsRegularSection B S hS Y d.V s →
       IsRegularSection B S hS X d.U
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op s)
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op s)
 
 /-- **Stacks 0EN9, part (2).** Pullbacks of meromorphic functions are defined along a flat
 morphism `f : X ⟶ Y`: the morphism of schemes underlying a commuting square of étale charts of
@@ -156,17 +158,17 @@ schemes. -/
 theorem pullbacksMeromorphicSections_of_flat {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsFlat B S hS f) : PullbacksMeromorphicSections B S hS f := by
   intro d s hs
-  have : Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
     hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
   have hvalue : pullbackSection ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom ⊤ ⊤ (by simp) s =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op s := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op s := by
     simp only [Functor.comp_obj, ObjectProperty.ι_obj, CostructuredArrow.proj_obj,
       Over.forget_obj, pullbackSection, Functor.comp_map, Over.forget_map, ObjectProperty.ι_map,
-      Scheme.Hom.toLRSHom, Opens.map_top, homOfLE_refl, op_id, CategoryTheory.Functor.map_id,
-      CommRingCat.hom_id, TopCat.Presheaf.pushforward_obj_obj, Scheme.Γ_obj, Scheme.Γ_map,
-      Scheme.Hom.appTop, Scheme.Hom.app, Quiver.Hom.unop_op]
+      AlgebraicGeometry.Scheme.Hom.toLRSHom, Opens.map_top, homOfLE_refl, op_id, CategoryTheory.Functor.map_id,
+      CommRingCat.hom_id, TopCat.Presheaf.pushforward_obj_obj, AlgebraicGeometry.Scheme.Γ_obj, AlgebraicGeometry.Scheme.Γ_map,
+      AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app, Quiver.Hom.unop_op]
     exact RingHom.id_apply _
-  simpa only [hvalue] using _root_.AlgebraicGeometry.pullbacksMeromorphicSections_of_flat
+  simpa only [hvalue] using AlgebraicGeometry.pullbacksMeromorphicSections_of_flat
     ((BigFppfOver.toScheme B S hS).map d.g) ⊤ ⊤ (by simp) s hs
 
 /-! ### The local fraction rule for pullback of meromorphic functions -/
@@ -219,7 +221,7 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
 `f^♯ : 𝒪_Y(V) ⟶ 𝒪_X(U)` attached to a commuting square of étale charts. -/
 abbrev chartSectionPullback (d : ChartDiagram B S hS X Y f) :
     (structurePresheaf B S hS Y).obj (op d.V) ⟶ (structurePresheaf B S hS X).obj (op d.U) :=
-  Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op
+  AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op
 
 /-- **The local fraction rule `a/b ↦ f^♯a/f^♯b`.**  When pullbacks of meromorphic functions
 are defined for `f`, the pullback along a chart diagram carries the sectionwise localization
@@ -317,7 +319,7 @@ theorem chartPullbackMeromorphicFunctions_comp
     chartPullbackMeromorphicFunctions_toLocalizationPresheaf,
     localizationPresheaf_map_toLocalizationPresheaf]
   congr 1
-  have hc := congrArg (fun k => Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op) h
+  have hc := congrArg (fun k => AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op) h
   exact (ConcreteCategory.congr_hom hc r).symm
 
 /-- The chartwise fraction rules assemble into an `f`-map of presheaves of sets from the
@@ -346,3 +348,4 @@ end FractionRule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

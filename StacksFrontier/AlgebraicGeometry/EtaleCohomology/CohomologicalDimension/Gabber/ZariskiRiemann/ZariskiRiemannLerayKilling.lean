@@ -262,36 +262,36 @@ open Stacks.EtaleCohomology Stacks.TruncationObstruction DerivedCategory
 variable {B : Type u} [CommRing B] [IsDomain B]
 
 /-- `Rj_* F` on a proper model, `F` placed in degree `0`. -/
-abbrev ProperModel.derivedDirectImage (M : ProperModel B)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.derivedDirectImage (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) :
     DerivedCategory (Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
   (etaleAbelianDerivedDirectImage.{u, 0} M.j).obj ((DerivedCategory.singleFunctor _ 0).obj F)
 
 /-- **Level `n` of the Leray filtration of `H^m(η, F)` is nonzero**: some proper model `Y` carries
 a class `y ∈ H^m(Y, τ^{<n} Rj_* F)` whose image in `H^m(Y, Rj_* F) ≅ H^m(η, F)` is nonzero. -/
-def LerayLevelNonzero
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.LerayLevelNonzero
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (m : ℕ)
     (n : ℤ) : Prop :=
-  ∃ (M : ProperModel B) (y : etaleConstantIntegers.{u, 0} M.Y m ⟶
+  ∃ (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (y : etaleConstantIntegers.{u, 0} M.Y m ⟶
       (TStructure.t.truncLT n).obj (M.derivedDirectImage F)),
     y ≫ (TStructure.t.truncLTι n).app (M.derivedDirectImage F) ≠ 0
 
 /-- `ℤ_Y[-m]` lies in `D^{≤ m}`. -/
-lemma isLE_etaleConstantIntegers (Y : Scheme.{u}) (m : ℤ) :
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.isLE_etaleConstantIntegers (Y : Scheme.{u}) (m : ℤ) :
     (etaleConstantIntegers.{u, 0} Y m).IsLE m :=
   isLE_mapDerivedCategory_obj (etaleAbelianInverseImage.{u, 0} (toSpecULiftZ Y)) _ m
 
 omit [IsDomain B] in
 /-- **The descent step.** If every class of every `E₂^{m-q,q}` dies in a refinement and level
 `q + 1` of the Leray filtration of `H^m(η, F)` is nonzero, so is level `q`. -/
-theorem lerayLevelNonzero_of_succ
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.lerayLevelNonzero_of_succ
     {F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}} {m : ℕ}
-    (hL : ∀ (M : ProperModel B) (q : ℕ), q ≤ m →
+    (hL : ∀ (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (q : ℕ), q ≤ m →
       ∀ c : Sheaf.H.{u + 1} (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F) (m - q),
-        ∃ (M' : ProperModel B) (φ : ProperModel.Refinement M' M),
+        ∃ (M' : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M),
           φ.lerayTermMap F (m - q) q c = 0)
-    (q : ℕ) (hq : q ≤ m) (h : LerayLevelNonzero F m ((q : ℤ) + 1)) :
-    LerayLevelNonzero F m q := by
+    (q : ℕ) (hq : q ≤ m) (h : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.LerayLevelNonzero F m ((q : ℤ) + 1)) :
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.LerayLevelNonzero F m q := by
   obtain ⟨M, y, hy⟩ := h
   -- the obstruction of `y`, as a class in `H^{m-q}(Y, R^q j_* F)`
   let eA := etaleAbelianRightDerivedDirectImageIsoHomology.{0, u} M.j q F
@@ -323,7 +323,7 @@ theorem lerayLevelNonzero_of_succ
       etaleAbelianInverseImageRightDerivedDirectImageBaseChange.{u} M.j φ.π (𝟙 _) M'.j hj F q ≫
       (etaleAbelianRightDerivedDirectImageIsoHomology.{0, u} M'.j q
         ((etaleAbelianInverseImage.{u, 0} (𝟙 (Spec (.of (FractionRing B))))).obj F)).hom =
-      (G.mapDerivedCategoryHomologyIso q).inv.app (M.derivedDirectImage F) ≫
+      ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).inv.app (M.derivedDirectImage F) ≫
         (homologyFunctor _ q).map b := by
     simp only [etaleAbelianInverseImageRightDerivedDirectImageBaseChange, G, b, bc, sI, eA,
       Functor.mapIso_hom, Iso.app_inv, Category.assoc, Iso.inv_hom_id_map_assoc, Iso.inv_hom_id,
@@ -337,7 +337,7 @@ theorem lerayLevelNonzero_of_succ
             G.mapDerivedCategory.map (obstructionMap q (M.derivedDirectImage F)) ≫
             (G.mapDerivedCategorySingleFunctor q).hom.app _ ≫
             (DerivedCategory.singleFunctor _ q).map
-              ((G.mapDerivedCategoryHomologyIso q).inv.app (M.derivedDirectImage F) ≫
+              (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).inv.app (M.derivedDirectImage F) ≫
                 (homologyFunctor _ q).map b) := by
           simp only [y₂, Category.assoc, e1]
       _ = (etaleConstantIntegersIso.{u, 0} φ.π m).hom ≫ (G.mapDerivedCategory.map w ≫
@@ -400,7 +400,7 @@ omit [IsDomain B] in
 /-- **The homological half of the Zariski–Riemann limit step** (Travaux de Gabber, Exposé
 XVIII-A, last remark of §2): for every ring `B`, if on every proper model every class of every
 `E₂`-term `H^{m-q}(Y, R^q j_* F)` with `q ≤ m` dies in a refinement, then `H^m(η, F) = 0`. -/
-theorem lerayKilling : LerayKilling B := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.lerayKilling : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.LerayKilling B := by
   intro F m hL
   rw [(Abelian.Ext.homEquiv).subsingleton_congr.trans
     (etaleDerivedCohomologyEquivShiftedHom.{u, 0} _ m _).toEquiv.subsingleton_congr.symm]
@@ -408,23 +408,23 @@ theorem lerayKilling : LerayKilling B := by
   rw [not_subsingleton_iff_nontrivial] at hns
   obtain ⟨x, hx⟩ := exists_ne (0 : etaleDerivedCohomology.{u, 0} (Spec (.of (FractionRing B))) m
     ((DerivedCategory.singleFunctor _ 0).obj F))
-  have base : LerayLevelNonzero F m ((m : ℤ) + 1) := by
-    have := isLE_etaleConstantIntegers (ProperModel.base (B := B)).Y m
-    refine ⟨ProperModel.base, TStructure.t.liftTruncLT
-      ((etaleDerivedCohomologyDirectImageEquiv.{u, 0} (ProperModel.base (B := B)).j m _).symm x)
+  have base : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.LerayLevelNonzero F m ((m : ℤ) + 1) := by
+    have := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.isLE_etaleConstantIntegers (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.base (B := B)).Y m
+    refine ⟨Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.base, TStructure.t.liftTruncLT
+      ((etaleDerivedCohomologyDirectImageEquiv.{u, 0} (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.base (B := B)).j m _).symm x)
       m (m + 1) rfl, ?_⟩
     rw [TStructure.t.liftTruncLT_ι]
     intro h0
     apply hx
     simpa using congrArg (etaleDerivedCohomologyDirectImageEquiv.{u, 0}
-      (ProperModel.base (B := B)).j m _) h0
-  have key : ∀ k : ℕ, k ≤ m + 1 → LerayLevelNonzero F m ((m : ℤ) + 1 - k) := by
+      (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.base (B := B)).j m _) h0
+  have key : ∀ k : ℕ, k ≤ m + 1 → Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.LerayLevelNonzero F m ((m : ℤ) + 1 - k) := by
     intro k
     induction k with
     | zero => intro _; simpa using base
     | succ k ih =>
       intro hk
-      have h1 := lerayLevelNonzero_of_succ hL (m - k) (by omega) (by
+      have h1 := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.lerayLevelNonzero_of_succ hL (m - k) (by omega) (by
         have h2 := ih (by omega)
         rwa [show ((m : ℤ) + 1 - (k : ℤ)) = (((m - k : ℕ) : ℤ) + 1) by omega] at h2)
       rwa [show (((m - k : ℕ) : ℤ)) = ((m : ℤ) + 1 - ((k + 1 : ℕ) : ℤ)) by omega] at h1
@@ -438,9 +438,9 @@ theorem lerayKilling : LerayKilling B := by
 
 /-- **Exposé XVIII-A, Corollary 1.2, from the geometric half of the Zariski–Riemann limit step
 alone**: the homological half `LerayKilling` holds for every domain (`lerayKilling`). -/
-theorem fractionFieldVanishingBound_of_zariskiRiemannKilling' {n : ℕ}
-    (hZR : ZariskiRiemannKilling.{u} n) : FractionFieldVanishingBound.{u} n :=
-  fractionFieldVanishingBound_of_zariskiRiemannKilling hZR fun _ _ _ _ _ => lerayKilling
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.fractionFieldVanishingBound_of_zariskiRiemannKilling' {n : ℕ}
+    (hZR : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ZariskiRiemannKilling.{u} n) : Stacks.AlgebraicGeometry.Scheme.FractionFieldVanishingBound.{u} n :=
+  Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.fractionFieldVanishingBound_of_zariskiRiemannKilling hZR fun _ _ _ _ _ => Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.lerayKilling
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 

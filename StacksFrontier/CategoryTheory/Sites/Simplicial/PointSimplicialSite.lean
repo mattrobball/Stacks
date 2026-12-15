@@ -31,9 +31,10 @@ cosimplicial commutative ring therefore defines a sheaf of rings on its total si
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -181,3 +182,4 @@ end PointSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

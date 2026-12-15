@@ -63,17 +63,19 @@ is dominant and proper, hence surjective onto the positive-dimensional `Y`.
 * [Stacks Project, Tag 0C1D](https://stacks.math.columbia.edu/tag/0C1D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sheaf of differentials of a smooth curve over a field is invertible. -/
-instance isInvertible_relativeDifferentials_of_isCurve {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsCurve k p] [Smooth p] :
+instance isInvertible_relativeDifferentials_of_isCurve {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k p] [AlgebraicGeometry.Smooth p] :
     SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Scheme.Hom.relativeDifferentials p) :=
   haveI := smoothOfRelativeDimension_one_of_isCurve _ p
@@ -82,8 +84,8 @@ instance isInvertible_relativeDifferentials_of_isCurve {k : Type u} [Field k] {X
 
 /-- A morphism which is étale on a nonempty open of an irreducible source is étale at the generic
 point of the source. -/
-theorem etaleAt_genericPoint_of_exists_etale_comp_ι {X Y : Scheme.{u}} [IrreducibleSpace X]
-    (f : X ⟶ Y) (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) :
+theorem etaleAt_genericPoint_of_exists_etale_comp_ι {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    (f : X ⟶ Y) (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f)) :
     EtaleAt f (genericPoint X) := by
   obtain ⟨U, hU, hEt⟩ := hgen
   have hη : genericPoint X ∈ U :=
@@ -93,9 +95,9 @@ theorem etaleAt_genericPoint_of_exists_etale_comp_ι {X Y : Scheme.{u}} [Irreduc
 
 /-- A morphism out of an integral locally Noetherian scheme which is étale on a nonempty open is
 étale at the associated points of its source, the generic point being the only one. -/
-theorem etaleAt_of_mem_schemeAssociatedPoints_of_exists_etale_comp_ι {X Y : Scheme.{u}}
-    [IsIntegral X] [IsLocallyNoetherian X] (f : X ⟶ Y)
-    (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) :
+theorem etaleAt_of_mem_schemeAssociatedPoints_of_exists_etale_comp_ι {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ Y)
+    (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f)) :
     ∀ x ∈ Stacks.Divisors.schemeAssociatedPoints X, EtaleAt f x := by
   rw [schemeAssociatedPoints_eq_singleton_genericPoint X]
   rintro x rfl
@@ -103,14 +105,14 @@ theorem etaleAt_of_mem_schemeAssociatedPoints_of_exists_etale_comp_ι {X Y : Sch
 
 section RiemannHurwitz
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-  (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [Smooth pX] [Smooth pY]
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.Smooth pY]
   (f : X ⟶ Y)
 
 /-- A morphism of smooth curves which is étale on a nonempty open is dominant: this is the
 implication (4) ⟹ (5) of [Stacks, Tag 0C1C]. -/
 theorem isDominant_of_exists_etale_comp_ι (hf : f ≫ pY = pX)
-    (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) : IsDominant f := by
+    (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f)) : AlgebraicGeometry.IsDominant f := by
   obtain ⟨h, -⟩ := ((genericallyEtale_tfae pX pY f hf).out 4 5).mp hgen
   exact h
 
@@ -118,10 +120,10 @@ theorem isDominant_of_exists_etale_comp_ι (hf : f ≫ pY = pX)
 nonempty open, the closed subscheme `R ⊆ X` cut out by the (Kähler) different of `f` is an
 effective Cartier divisor ([Stacks, Tag 0BWJ]). -/
 theorem isEffectiveCartierDivisor_kaehlerDifferent_of_exists_etale_comp_ι (hf : f ≫ pY = pX)
-    (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+    (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f)) :
+    letI : AlgebraicGeometry.LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
     Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.Discriminant.kaehlerDifferent f) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
   have hét := etaleAt_of_mem_schemeAssociatedPoints_of_exists_etale_comp_ι f hgen
   subst hf
   have := smoothOfRelativeDimension_one_of_isCurve _ pY
@@ -129,14 +131,14 @@ theorem isEffectiveCartierDivisor_kaehlerDifferent_of_exists_etale_comp_ι (hf :
   exact Stacks.Discriminant.isEffectiveCartierDivisor_kaehlerDifferent_of_etaleAt pY f 1 hét
 
 /-- A morphism of curves over a field which is étale on a nonempty open is not constant. -/
-theorem not_constant_of_exists_etale_comp_ι [IsProper pX] [IsProper pY] (hf : f ≫ pY = pX)
-    (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) :
+theorem not_constant_of_exists_etale_comp_ι [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] (hf : f ≫ pY = pX)
+    (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f)) :
     ¬ ∃ y : Y, ∀ x : X, f.base x = y := by
   rintro ⟨y, hy⟩
   have := isDominant_of_exists_etale_comp_ι pX pY f hf hgen
-  have : IsProper (f ≫ pY) := hf ▸ inferInstance
-  have : IsProper f := IsProper.of_comp (f := f) (g := pY)
-  have hsurj : Function.Surjective f.base := Surjective.surj
+  have : AlgebraicGeometry.IsProper (f ≫ pY) := hf ▸ inferInstance
+  have : AlgebraicGeometry.IsProper f := AlgebraicGeometry.IsProper.of_comp (f := f) (g := pY)
+  have hsurj : Function.Surjective f.base := AlgebraicGeometry.Surjective.surj
   have : Subsingleton Y := ⟨fun a b => by
     obtain ⟨x, rfl⟩ := hsurj a
     obtain ⟨x', rfl⟩ := hsurj b
@@ -159,12 +161,12 @@ where `deg(f) = [k(X) : k(Y)]` and `deg(R) = dim_k Γ(R, 𝒪_R)`. This is the c
 [Stacks, Tag 0BWJ] gives `f^*Ω_{Y/k} ⊗ 𝒪_X(R) ≅ Ω_{X/k}`; [Stacks, Tag 0AYY] evaluates the
 degree of the twist by `𝒪_X(R)` and [Stacks, Tag 0AYZ] the degree of the pullback. -/
 theorem invertibleCurveDegree_relativeDifferentials_eq_degreeOver_mul_add
-    [IsProper pX] [IsProper pY] (hf : f ≫ pY = pX)
-    (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
-    letI : IsDominant f := isDominant_of_exists_etale_comp_ι pX pY f hf hgen
+    [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] (hf : f ≫ pY = pX)
+    (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f)) :
+    letI : AlgebraicGeometry.LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+    letI : AlgebraicGeometry.IsDominant f := isDominant_of_exists_etale_comp_ι pX pY f hf hgen
     letI : Algebra k Γ((Stacks.Discriminant.kaehlerDifferent f).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         ((Stacks.Discriminant.kaehlerDifferent f).subschemeι ≫ pX).appTop).hom.toAlgebra
     invertibleCurveDegree k pX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pX)))
         (Scheme.Hom.relativeDifferentials pX) =
@@ -172,12 +174,12 @@ theorem invertibleCurveDegree_relativeDifferentials_eq_degreeOver_mul_add
           invertibleCurveDegree k pY (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pY)))
             (Scheme.Hom.relativeDifferentials pY) +
         (Module.finrank k Γ((Stacks.Discriminant.kaehlerDifferent f).subscheme, ⊤) : ℤ) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
   have hét := etaleAt_of_mem_schemeAssociatedPoints_of_exists_etale_comp_ι f hgen
   have hnc := not_constant_of_exists_etale_comp_ι pX pY f hf hgen
   have hcart := isEffectiveCartierDivisor_kaehlerDifferent_of_exists_etale_comp_ι pX pY f hf hgen
   subst hf
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f pY
+  have : AlgebraicGeometry.LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_comp f pY
   have := smoothOfRelativeDimension_one_of_isCurve _ pY
   have := smoothOfRelativeDimension_one_of_isCurve _ (f ≫ pY)
   have hΩY := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials pY 1
@@ -186,26 +188,26 @@ theorem invertibleCurveDegree_relativeDifferentials_eq_degreeOver_mul_add
   obtain ⟨e⟩ :=
     Stacks.Discriminant.nonempty_tensorIso_invertibleSheaf_kaehlerDifferent_of_etaleAt pY f 1 hét
   -- `Ω ≅ Ω¹` on both curves
-  let eY := (_root_.SheafOfModules.algebras _
+  let eY := (SheafOfModules.algebras _
     (Scheme.Hom.relativeDifferentials pY)).exteriorGeneratorIso
-  let eX := (_root_.SheafOfModules.algebras _
+  let eX := (SheafOfModules.algebras _
     (Scheme.Hom.relativeDifferentials (f ≫ pY))).exteriorGeneratorIso
   -- `f^*Ω_{Y/k} ⊗ 𝒪_X(R) ≅ Ω_{X/k}`
   let e' : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
-        ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY))).obj
           (Stacks.Divisors.invertibleSheaf' (Stacks.Discriminant.kaehlerDifferent f))) ≅
       Scheme.Hom.relativeDifferentials (f ≫ pY) :=
     Stacks.SheafOfModules.TensorStalkRingedSpace.tensorSheafMapIso (X := X.toRingedSpace)
-    ((Scheme.Modules.pullback f).mapIso eY) (Iso.refl _) ≪≫ e ≪≫ eX.symm
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).mapIso eY) (Iso.refl _) ≪≫ e ≪≫ eX.symm
   have hdimX : topologicalKrullDim X ≤ 1 :=
     le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f ≫ pY))
   have hT := isFiniteLocallyFreeOfRank_tensorSheaf_invertibleSheaf
-    (Stacks.Discriminant.kaehlerDifferent f) ((Scheme.Modules.pullback f).obj
+    (Stacks.Discriminant.kaehlerDifferent f) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
       (Scheme.Hom.relativeDifferentials pY)) 1
   have h0AYY := (isFinite_and_curveDegree_tensorSheaf_invertibleSheaf k (f ≫ pY) hdimX
     (Stacks.Discriminant.kaehlerDifferent f)
-    ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY)) 1).2.2
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY)) 1).2.2
   have h0AYZ := curveDegree_pullback_eq_degreeOver_mul k (f ≫ pY) pY f rfl hnc
     (Scheme.Hom.relativeDifferentials pY) 1
   have hiso := curveDegree_eq_of_iso k (f ≫ pY) hdimX 1 e'
@@ -224,16 +226,16 @@ effective Cartier divisor cut out by the different of `f`. If the differentials 
 The two hypotheses `hX` and `hY` are the degree formula of [Stacks, Tag 0C1A] for `X` and for
 `Y`; with them this is [Stacks, Tag 0C1D]. -/
 theorem two_mul_genus_sub_two_eq_of_invertibleCurveDegree_relativeDifferentials
-    [IsProper pX] [IsProper pY] (hf : f ≫ pY = pX)
-    (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f))
+    [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] (hf : f ≫ pY = pX)
+    (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f))
     (hX : invertibleCurveDegree k pX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pX)))
       (Scheme.Hom.relativeDifferentials pX) = 2 * genus pX - 2)
     (hY : invertibleCurveDegree k pY (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pY)))
       (Scheme.Hom.relativeDifferentials pY) = 2 * genus pY - 2) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
-    letI : IsDominant f := isDominant_of_exists_etale_comp_ι pX pY f hf hgen
+    letI : AlgebraicGeometry.LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+    letI : AlgebraicGeometry.IsDominant f := isDominant_of_exists_etale_comp_ι pX pY f hf hgen
     letI : Algebra k Γ((Stacks.Discriminant.kaehlerDifferent f).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         ((Stacks.Discriminant.kaehlerDifferent f).subschemeι ≫ pX).appTop).hom.toAlgebra
     2 * (genus pX : ℤ) - 2 =
       (2 * (genus pY : ℤ) - 2) * (degreeOver f : ℤ) +
@@ -248,3 +250,4 @@ end RiemannHurwitz
 end AlgebraicGeometry
 
 end
+end Stacks

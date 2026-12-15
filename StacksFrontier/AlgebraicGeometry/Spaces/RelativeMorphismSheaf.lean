@@ -47,19 +47,21 @@ along `CategoryTheory.Sieve.overEquiv`.
 * [Stacks Project, Tag 05Y3](https://stacks.math.columbia.edu/tag/05Y3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chosen covering families as fppf coverings of algebraic spaces -/
 
 /-- A chosen covering family of an object `T` of the big fppf site of `S`, read through the
 Yoneda embedding, is an fppf covering of algebraic spaces over `S`. -/
-theorem isFppfCovering_yonedaMap_of_isCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFppfCovering_yonedaMap_of_isCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (T : BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T.left)
     (hE : B.IsCovering ⟨T.left, E⟩) :
     IsFppfCovering B S hS
@@ -87,7 +89,7 @@ theorem isFppfCovering_yonedaMap_of_isCovering (B : BigFppfSite.{u}) (S : Scheme
 
 /-- Pulling back a sieve along `g`, transported to the slice, is transported pullback along
 `g.left ≫ f`. -/
-private theorem pullback_overEquiv_symm_pullback {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem pullback_overEquiv_symm_pullback {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {T Y : B.Schemes} (R : Sieve T) (f : Y ⟶ T) (t : Y ⟶ B.obj hS)
     {W : BigFppfOver B S hS} (g : W ⟶ Over.mk t) :
     ((Sieve.overEquiv (Over.mk t)).symm (R.pullback f)).pullback g =
@@ -96,7 +98,7 @@ private theorem pullback_overEquiv_symm_pullback {B : BigFppfSite.{u}} {S : Sche
   simp [Sieve.overEquiv_pullback, Sieve.pullback_comp]
 
 /-- The slice structure morphism of an object can be rebuilt from its `hom`. -/
-private theorem overEquiv_symm_mk_hom {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem overEquiv_symm_mk_hom {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (W : BigFppfOver B S hS) (R : Sieve W.left) :
     (Sieve.overEquiv (Over.mk W.hom)).symm R = (Sieve.overEquiv W).symm R := by
   apply (Sieve.overEquiv (Over.mk W.hom)).injective
@@ -110,7 +112,7 @@ pulled back along an arbitrary morphism and read in an arbitrary slice.
 The three cases of the induction are the three closure steps generating the topology from the
 chosen families; the base case uses the base-change axiom of the chosen system to refine the
 pullback of a chosen family by a chosen family. -/
-theorem isSheafFor_of_isSheafFor_isCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isSheafFor_of_isSheafFor_isCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : ∀ (T : BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T.left),
       B.IsCovering ⟨T.left, E⟩ →
@@ -171,7 +173,7 @@ theorem isSheafFor_of_isSheafFor_isCovering (B : BigFppfSite.{u}) (S : Scheme.{u
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
 
 /-- Restriction of pairs along an isomorphism of test objects is injective. -/
@@ -187,7 +189,7 @@ end
 /-- The relative morphism functor satisfies the sheaf condition for the presieve of a chosen
 covering family of the big fppf site of `S`: that condition is exactly descent of the pairs of
 Stacks 05Y1 along the corresponding fppf covering of representable presheaves. -/
-theorem relativeHom_isSheafFor_isCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem relativeHom_isSheafFor_isCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) (T : BigFppfOver B S hS)
@@ -266,7 +268,7 @@ over `S`, the relative morphism functor `Mor_Q(Z, X)` of Stacks 05Y2 is a sheaf 
 site of `S`. -/
 @[stacks 05Y3 "part (1): the relative morphism functor `Mor_B(Z, X)` is a sheaf on the big \
 fppf site of `S`"]
-theorem isSheaf_relativeHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isSheaf_relativeHom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) :
@@ -285,3 +287,4 @@ theorem isSheaf_relativeHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Conta
 end AlgebraicGeometry.Space
 
 end
+end Stacks

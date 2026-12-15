@@ -353,90 +353,90 @@ open Stacks.SheafOfModules
 variable {X : RingedSpace.{r, t}} {V U : Opens X.carrier}
 
 /-- Restriction of `O_X`-modules from the open `U` to a smaller open `V`. -/
-def restrictModulesOfLE (h : V ≤ U) :
-    OXMod.{r, w, t} (X.restrict U.isOpenEmbedding) ⥤
-      OXMod.{r, w, t} (X.restrict V.isOpenEmbedding) :=
-  restrictSheafOfModulesOfLE (structureSheafOfRings X) h
+def _root_.Stacks.StrictlyPerfect.restrictModulesOfLE (h : V ≤ U) :
+    Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding) ⥤
+      Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict V.isOpenEmbedding) :=
+  restrictSheafOfModulesOfLE (Stacks.StrictlyPerfect.structureSheafOfRings X) h
 
 /-- Restriction of `O_X`-modules from `U` to `V ≤ U` is an additive functor. -/
-instance (h : V ≤ U) : (restrictModulesOfLE.{w} h (X := X)).Additive :=
-  inferInstanceAs (restrictSheafOfModulesOfLE (structureSheafOfRings X) h).Additive
+instance _root_.Stacks.StrictlyPerfect.instAdditiveOXModRestrictCommRingCatRestrictModulesOfLE (h : V ≤ U) : (Stacks.StrictlyPerfect.restrictModulesOfLE.{w} h (X := X)).Additive :=
+  inferInstanceAs (restrictSheafOfModulesOfLE (Stacks.StrictlyPerfect.structureSheafOfRings X) h).Additive
 
 /-- Restricting to `U` and then to `V ≤ U` is restricting to `V`. -/
-def restrictModulesOfLEIso (h : V ≤ U) :
-    restrictModules.{w} X U ⋙ restrictModulesOfLE.{w} h ≅ restrictModules.{w} X V :=
-  restrictSheafOfModulesOfLEIso (structureSheafOfRings X) h
+def _root_.Stacks.StrictlyPerfect.restrictModulesOfLEIso (h : V ≤ U) :
+    Stacks.StrictlyPerfect.restrictModules.{w} X U ⋙ Stacks.StrictlyPerfect.restrictModulesOfLE.{w} h ≅ Stacks.StrictlyPerfect.restrictModules.{w} X V :=
+  restrictSheafOfModulesOfLEIso (Stacks.StrictlyPerfect.structureSheafOfRings X) h
 
 /-- Restriction of a complex of `O_X`-modules from the open `U` to a smaller open `V`. -/
-def restrictComplexOfLE (h : V ≤ U)
-    (E : CochainComplex (OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ) :
-    CochainComplex (OXMod.{r, w, t} (X.restrict V.isOpenEmbedding)) ℤ :=
-  ((restrictModulesOfLE.{w} h).mapHomologicalComplex (ComplexShape.up ℤ)).obj E
+def _root_.Stacks.StrictlyPerfect.restrictComplexOfLE (h : V ≤ U)
+    (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ) :
+    CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict V.isOpenEmbedding)) ℤ :=
+  ((Stacks.StrictlyPerfect.restrictModulesOfLE.{w} h).mapHomologicalComplex (ComplexShape.up ℤ)).obj E
 
 /-- Restricting a complex to `U` and then to `V ≤ U` is restricting it to `V`. -/
-def restrictComplexOfLEIso (h : V ≤ U) (E : CochainComplex (OXMod.{r, w, t} X) ℤ) :
-    restrictComplexOfLE.{w} h (restrictComplex.{w} E U) ≅ restrictComplex.{w} E V :=
-  (NatIso.mapHomologicalComplex (restrictModulesOfLEIso.{w} h) (ComplexShape.up ℤ)).app E
+def _root_.Stacks.StrictlyPerfect.restrictComplexOfLEIso (h : V ≤ U) (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} X) ℤ) :
+    Stacks.StrictlyPerfect.restrictComplexOfLE.{w} h (Stacks.StrictlyPerfect.restrictComplex.{w} E U) ≅ Stacks.StrictlyPerfect.restrictComplex.{w} E V :=
+  (NatIso.mapHomologicalComplex (Stacks.StrictlyPerfect.restrictModulesOfLEIso.{w} h) (ComplexShape.up ℤ)).app E
 
 /-! ### Exactness -/
 
 /-- Restriction of `O_X`-modules to an open `U` preserves finite limits. -/
-lemma preservesFiniteLimits_restrictModules (U : Opens X.carrier) :
-    PreservesFiniteLimits (restrictModules.{w} X U) :=
-  preservesFiniteLimits_restrictSheafOfModules U.isOpenEmbedding (structureSheafOfRings X)
+lemma _root_.Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModules (U : Opens X.carrier) :
+    PreservesFiniteLimits (Stacks.StrictlyPerfect.restrictModules.{w} X U) :=
+  preservesFiniteLimits_restrictSheafOfModules U.isOpenEmbedding (Stacks.StrictlyPerfect.structureSheafOfRings X)
 
 /-- Restriction of `O_X`-modules to an open `U` preserves finite colimits. -/
-lemma preservesFiniteColimits_restrictModules (U : Opens X.carrier) :
-    PreservesFiniteColimits (restrictModules.{w} X U) :=
-  preservesFiniteColimits_restrictSheafOfModules U.isOpenEmbedding (structureSheafOfRings X)
+lemma _root_.Stacks.StrictlyPerfect.preservesFiniteColimits_restrictModules (U : Opens X.carrier) :
+    PreservesFiniteColimits (Stacks.StrictlyPerfect.restrictModules.{w} X U) :=
+  preservesFiniteColimits_restrictSheafOfModules U.isOpenEmbedding (Stacks.StrictlyPerfect.structureSheafOfRings X)
 
 /-- Restriction of `O_X`-modules from `U` to `V ≤ U` preserves finite limits. -/
-lemma preservesFiniteLimits_restrictModulesOfLE (h : V ≤ U) :
-    PreservesFiniteLimits (restrictModulesOfLE.{w} h (X := X)) :=
-  preservesFiniteLimits_restrictSheafOfModulesOfLE (structureSheafOfRings X) h
+lemma _root_.Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModulesOfLE (h : V ≤ U) :
+    PreservesFiniteLimits (Stacks.StrictlyPerfect.restrictModulesOfLE.{w} h (X := X)) :=
+  preservesFiniteLimits_restrictSheafOfModulesOfLE (Stacks.StrictlyPerfect.structureSheafOfRings X) h
 
 /-- Restriction of `O_X`-modules from `U` to `V ≤ U` preserves finite colimits. -/
-lemma preservesFiniteColimits_restrictModulesOfLE (h : V ≤ U) :
-    PreservesFiniteColimits (restrictModulesOfLE.{w} h (X := X)) :=
-  preservesFiniteColimits_restrictSheafOfModulesOfLE (structureSheafOfRings X) h
+lemma _root_.Stacks.StrictlyPerfect.preservesFiniteColimits_restrictModulesOfLE (h : V ≤ U) :
+    PreservesFiniteColimits (Stacks.StrictlyPerfect.restrictModulesOfLE.{w} h (X := X)) :=
+  preservesFiniteColimits_restrictSheafOfModulesOfLE (Stacks.StrictlyPerfect.structureSheafOfRings X) h
 
 /-- Restriction to an open is exact, so it preserves the vanishing of a cohomology
 sheaf. -/
-lemma isZero_homology_restrictComplex [CategoryWithHomology (OXMod.{r, w, t} X)]
-    [CategoryWithHomology (OXMod.{r, w, t} (X.restrict U.isOpenEmbedding))]
-    (E : CochainComplex (OXMod.{r, w, t} X) ℤ) (i : ℤ) (hE : IsZero (E.homology i)) :
-    IsZero ((restrictComplex.{w} E U).homology i) := by
-  have h1 := preservesFiniteLimits_restrictModules.{w} (X := X) U
-  have h2 := preservesFiniteColimits_restrictModules.{w} (X := X) U
+lemma _root_.Stacks.StrictlyPerfect.isZero_homology_restrictComplex [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{r, w, t} X)]
+    [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding))]
+    (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} X) ℤ) (i : ℤ) (hE : IsZero (E.homology i)) :
+    IsZero ((Stacks.StrictlyPerfect.restrictComplex.{w} E U).homology i) := by
+  have h1 := Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModules.{w} (X := X) U
+  have h2 := Stacks.StrictlyPerfect.preservesFiniteColimits_restrictModules.{w} (X := X) U
   rw [← HomologicalComplex.exactAt_iff_isZero_homology]
   exact ((HomologicalComplex.exactAt_iff_isZero_homology E i).2 hE).map
-    (restrictModules.{w} X U)
+    (Stacks.StrictlyPerfect.restrictModules.{w} X U)
 
 /-- Restriction along `V ≤ U` is exact, so it preserves the vanishing of a cohomology
 sheaf. -/
-lemma isZero_homology_restrictComplexOfLE (h : V ≤ U)
-    [CategoryWithHomology (OXMod.{r, w, t} (X.restrict U.isOpenEmbedding))]
-    [CategoryWithHomology (OXMod.{r, w, t} (X.restrict V.isOpenEmbedding))]
-    (E : CochainComplex (OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ) (i : ℤ)
+lemma _root_.Stacks.StrictlyPerfect.isZero_homology_restrictComplexOfLE (h : V ≤ U)
+    [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding))]
+    [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict V.isOpenEmbedding))]
+    (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ) (i : ℤ)
     (hE : IsZero (E.homology i)) :
-    IsZero ((restrictComplexOfLE.{w} h E).homology i) := by
-  have h1 := preservesFiniteLimits_restrictModulesOfLE.{w} (X := X) h
-  have h2 := preservesFiniteColimits_restrictModulesOfLE.{w} (X := X) h
+    IsZero ((Stacks.StrictlyPerfect.restrictComplexOfLE.{w} h E).homology i) := by
+  have h1 := Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModulesOfLE.{w} (X := X) h
+  have h2 := Stacks.StrictlyPerfect.preservesFiniteColimits_restrictModulesOfLE.{w} (X := X) h
   rw [← HomologicalComplex.exactAt_iff_isZero_homology]
   exact ((HomologicalComplex.exactAt_iff_isZero_homology E i).2 hE).map
-    (restrictModulesOfLE.{w} h)
+    (Stacks.StrictlyPerfect.restrictModulesOfLE.{w} h)
 
 /-- Restriction along `V ≤ U` is exact, so it preserves the property of inducing an
 isomorphism on a cohomology sheaf. -/
-lemma isIso_homologyMap_restrictComplexOfLE (h : V ≤ U)
-    [CategoryWithHomology (OXMod.{r, w, t} (X.restrict U.isOpenEmbedding))]
-    [CategoryWithHomology (OXMod.{r, w, t} (X.restrict V.isOpenEmbedding))]
-    {E F : CochainComplex (OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ} (α : E ⟶ F)
+lemma _root_.Stacks.StrictlyPerfect.isIso_homologyMap_restrictComplexOfLE (h : V ≤ U)
+    [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding))]
+    [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict V.isOpenEmbedding))]
+    {E F : CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ} (α : E ⟶ F)
     (i : ℤ) (hα : IsIso (HomologicalComplex.homologyMap α i)) :
     IsIso (HomologicalComplex.homologyMap
-      ((restrictModulesOfLE.{w} h).mapHomologicalComplex (ComplexShape.up ℤ) |>.map α) i) := by
-  have h1 := preservesFiniteLimits_restrictModulesOfLE.{w} (X := X) h
-  have h2 := preservesFiniteColimits_restrictModulesOfLE.{w} (X := X) h
+      ((Stacks.StrictlyPerfect.restrictModulesOfLE.{w} h).mapHomologicalComplex (ComplexShape.up ℤ) |>.map α) i) := by
+  have h1 := Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModulesOfLE.{w} (X := X) h
+  have h2 := Stacks.StrictlyPerfect.preservesFiniteColimits_restrictModulesOfLE.{w} (X := X) h
   have : QuasiIsoAt α i := (quasiIsoAt_iff_isIso_homologyMap α i).2 hα
   exact (quasiIsoAt_iff_isIso_homologyMap _ i).1 inferInstance
 

@@ -141,13 +141,13 @@ by `ψ` restricts to zero on `T ⊓ D(f)`, which is a nonempty open of the integ
 `T` is nonempty, and restriction between nonempty opens of an integral scheme is injective
 (`AlgebraicGeometry.map_injective_of_isIntegral`). -/
 theorem exists_mono_pushforward_structureSheaf_of_basicOpen_le
-    [AlgebraicGeometry.IsNoetherian V] [IsIntegral V] [Nonempty U]
-    (hG : ((Scheme.Modules.pushforward j).obj
-      (SheafOfModules.unit.{u} U.ringCatSheaf)).IsCoherent)
+    [AlgebraicGeometry.IsNoetherian V] [AlgebraicGeometry.IsIntegral V] [Nonempty U]
+    (hG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
+      (SheafOfModules.unit.{u} U.ringCatSheaf))))
     (f : Γ(V, ⊤)) (hf0 : f ≠ 0) (hf : V.basicOpen f ≤ j.opensRange) :
     ∃ ψ : (Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} U.ringCatSheaf) ⟶
       SheafOfModules.unit.{u} V.ringCatSheaf, Mono ψ := by
-  have hUint : IsIntegral U := isIntegral_of_isOpenImmersion j
+  have hUint : AlgebraicGeometry.IsIntegral U := isIntegral_of_isOpenImmersion j
   have hiso := isIso_over_structureSheafToPushforward j hf
   set G := (Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} U.ringCatSheaf)
   set θ : G.over (V.basicOpen f) ⟶ (SheafOfModules.unit.{u} V.ringCatSheaf).over
@@ -161,7 +161,7 @@ theorem exists_mono_pushforward_structureSheaf_of_basicOpen_le
     have h0 : overApp θ hT (0 : Γ(G, T)) = 0 := map_zero _
     exact ((isUnit_restrictTop_of_le_basicOpen f hT).pow k).smul_eq_zero.mp
       (injective_overApp_of_isIso θ hT (((hψ hT y).symm.trans hy).trans h0.symm))
-  refine ⟨ψ, Scheme.Modules.mono_of_app_eq_zero ψ fun T y hy => ?_⟩
+  refine ⟨ψ, AlgebraicGeometry.Scheme.Modules.mono_of_app_eq_zero ψ fun T y hy => ?_⟩
   by_cases hTne : (T : Set V).Nonempty
   · -- shrink to `T ⊓ D(f)`, which is nonempty because `V` is irreducible
     have hbas : (V.basicOpen f : Set V).Nonempty := by
@@ -211,15 +211,15 @@ The injection of `exists_mono_pushforward_structureSheaf_of_basicOpen_le` is pus
 `j''`, which preserves monomorphisms because it is a right adjoint, and [Stacks, Tag 01Y1] then
 makes the quasi-coherent source coherent. -/
 theorem isCoherent_pushforward_structureSheaf_of_basicOpen_le {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [AlgebraicGeometry.IsNoetherian V] [IsIntegral V] [Nonempty U]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsNoetherian V] [AlgebraicGeometry.IsIntegral V] [Nonempty U]
     (j'' : V ⟶ X) [IsOpenImmersion j'']
-    (hG : ((Scheme.Modules.pushforward j).obj
-      (SheafOfModules.unit.{u} U.ringCatSheaf)).IsCoherent)
-    (hV : ((Scheme.Modules.pushforward j'').obj
-      (SheafOfModules.unit.{u} V.ringCatSheaf)).IsCoherent)
+    (hG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
+      (SheafOfModules.unit.{u} U.ringCatSheaf))))
+    (hV : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j'').obj
+      (SheafOfModules.unit.{u} V.ringCatSheaf))))
     (f : Γ(V, ⊤)) (hf0 : f ≠ 0) (hf : V.basicOpen f ≤ j.opensRange) :
-    ((Scheme.Modules.pushforward (j ≫ j'')).obj
-      (SheafOfModules.unit.{u} U.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (j ≫ j'')).obj
+      (SheafOfModules.unit.{u} U.ringCatSheaf))) := by
   obtain ⟨ψ, hψ⟩ := exists_mono_pushforward_structureSheaf_of_basicOpen_le j hG f hf0 hf
   have : CategoryTheory.Limits.PreservesFiniteLimits (Scheme.Modules.pushforward j'') :=
     inferInstance
@@ -241,8 +241,8 @@ theorem isCoherent_pushforward_structureSheaf_of_basicOpen_le {X : Scheme.{u}}
       ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} U.ringCatSheaf))
   have : Mono ((Scheme.Modules.pushforward j'').map ψ) :=
     CategoryTheory.Functor.map_mono (Scheme.Modules.pushforward j'') ψ
-  have hcoh : ((Scheme.Modules.pushforward j ⋙ Scheme.Modules.pushforward j'').obj
-      (SheafOfModules.unit.{u} U.ringCatSheaf)).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j ⋙ Scheme.Modules.pushforward j'').obj
+      (SheafOfModules.unit.{u} U.ringCatSheaf))) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent hV
       ((Scheme.Modules.pushforward j'').map ψ)
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso

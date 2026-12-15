@@ -48,17 +48,19 @@ of Section 0FU3 over `U` concludes.
 * [Stacks Project, Section 0FU3](https://stacks.math.columbia.edu/tag/0FU3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
@@ -515,11 +517,12 @@ end SheafOfModules.DifferentialGradedModule
 /-! ### The relative de Rham complex -/
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -563,51 +566,53 @@ its value `f(1)` at the unit is `ξ|_U`) if and only if it is the restriction `�
   xi|_U) is the restriction xi'|_U"]
 theorem lift_and_unit_iff_eq_restrictShiftedHom_deRhamClassMorphism (n : ℤ)
     (ξ : deRhamCohomology B D n) (U : Opens X.carrier)
-    (f : DerivedCategory.Q.obj (_root_.SheafOfModules.DifferentialGradedModule.regularModule
-        (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+    (f : DerivedCategory.Q.obj (Stacks.SheafOfModules.DifferentialGradedModule.regularModule
+        (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
           (deRhamDifferentialGradedAlgebra B D))).complex ⟶
-      (DerivedCategory.Q.obj (_root_.SheafOfModules.DifferentialGradedModule.regularModule
-        (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+      (DerivedCategory.Q.obj (Stacks.SheafOfModules.DifferentialGradedModule.regularModule
+        (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
           (deRhamDifferentialGradedAlgebra B D))).complex)⟦n⟧) :
-    ((∃ g' : (_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
-        (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+    ((∃ g' : (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
+        (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
           (deRhamDifferentialGradedAlgebra B D))).obj
-        ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
-          (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+        ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
+          (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
             (deRhamDifferentialGradedAlgebra B D))).obj
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule
-            (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+          (Stacks.SheafOfModules.DifferentialGradedModule.regularModule
+            (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
               (deRhamDifferentialGradedAlgebra B D)))) ⟶
-      ((_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
-        (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+      ((Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
+        (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
           (deRhamDifferentialGradedAlgebra B D))).obj
-        ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
-          (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+        ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
+          (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
             (deRhamDifferentialGradedAlgebra B D))).obj
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule
-            (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+          (Stacks.SheafOfModules.DifferentialGradedModule.regularModule
+            (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
               (deRhamDifferentialGradedAlgebra B D)))))⟦n⟧,
-        Eq (_root_.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom
-          (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+        Eq (Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom
+          (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
             (deRhamDifferentialGradedAlgebra B D))
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule
-            (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+          (Stacks.SheafOfModules.DifferentialGradedModule.regularModule
+            (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
               (deRhamDifferentialGradedAlgebra B D))) n g') f) ∧
-      Eq (DerivedCategory.Q.map (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
-          (_root_.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
+      Eq (DerivedCategory.Q.map (Stacks.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+          (Stacks.SheafOfModules.DifferentialGradedModule.dgaOver (X := baseSite A) U
             (deRhamDifferentialGradedAlgebra B D))) ≫ f)
         (DerivedCategory.Q.map
-          (_root_.SheafOfModules.DifferentialGradedModule.structureSheafComplexOverHom
+          (Stacks.SheafOfModules.DifferentialGradedModule.structureSheafComplexOverHom
             (X := baseSite A) U) ≫
-          _root_.SheafOfModules.DifferentialGradedModule.restrictShiftedHom (X := baseSite A) U n
+          Stacks.SheafOfModules.DifferentialGradedModule.restrictShiftedHom (X := baseSite A) U n
             (deRhamDerivedClass B D n ξ))) ↔
-      Eq f (_root_.SheafOfModules.DifferentialGradedModule.restrictShiftedHom (X := baseSite A) U n
+      Eq f (Stacks.SheafOfModules.DifferentialGradedModule.restrictShiftedHom (X := baseSite A) U n
         (deRhamClassMorphism B D n ξ)) := by
   rw [← deRhamUnitHom_comp_deRhamClassMorphism]
-  exact _root_.SheafOfModules.DifferentialGradedModule.lift_and_unit_iff_eq_restrictShiftedHom
+  exact Stacks.SheafOfModules.DifferentialGradedModule.lift_and_unit_iff_eq_restrictShiftedHom
     (X := baseSite A) U (deRhamDifferentialGradedAlgebra B D) n
     (deRhamClassDerivedEquiv B D n ξ) f
 
 end Standard
 
 end AlgebraicGeometry.SheafOfModules
+end
+end Stacks

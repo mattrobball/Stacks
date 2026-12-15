@@ -256,7 +256,7 @@ theorem quasiSeparatedSpace_and_exists_epi_biproduct_of_isAmple (L : X.Modules)
     QuasiSeparatedSpace X ∧ ∀ F : X.Modules, F.IsQuasicoherent →
       SheafOfModules.IsFiniteType.{u, u, u} F →
         ∃ (n : ℤ) (ι : Type u) (_ : Finite ι), 0 < n ∧
-          ∃ (b : Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
+          ∃ (b : Limits.Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
             (p : b.pt ⟶ F), Epi p := by
   refine ⟨Stacks.AmplePullbackPart1.quasiSeparatedSpace_of_isAmple L hL, fun F hFqc hFft => ?_⟩
   obtain ⟨n₀, hgen⟩ := isEventuallyGloballyGenerated_of_isAmple L hL F hFqc hFft

@@ -30,28 +30,31 @@ that wants this one asks for it with `attribute [local instance]`.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sheaves of modules on a scheme with the sheafified tensor product of [Stacks, Tag 01CA]:
 the tensor product is the sheafified tensor product and the unit is the structure sheaf. -/
 @[instance_reducible, sga "4 IV 12.7" "special case"]
-def onSpaceModulesMonoidal (X : Scheme.{u}) : MonoidalCategory X.Modules :=
+def onSpaceModulesMonoidal (X : AlgebraicGeometry.Scheme.{u}) : MonoidalCategory X.Modules :=
   Stacks.SheafOfModules.OnSpace.monoidal X.toRingedSpace
 
 /-- `AlgebraicGeometry.onSpaceModulesMonoidal` at the other spelling of the same category: instance
 search does not unfold the `def` `AlgebraicGeometry.Scheme.Modules`, so a goal written over
 `SheafOfModules X.ringCatSheaf` needs the structure named there as well. -/
 @[instance_reducible]
-def onSpaceModulesMonoidal' (X : Scheme.{u}) :
+def onSpaceModulesMonoidal' (X : AlgebraicGeometry.Scheme.{u}) :
     MonoidalCategory (SheafOfModules.{u} X.ringCatSheaf) :=
   Stacks.SheafOfModules.OnSpace.monoidal X.toRingedSpace
 
 end AlgebraicGeometry
 
 end
+end Stacks

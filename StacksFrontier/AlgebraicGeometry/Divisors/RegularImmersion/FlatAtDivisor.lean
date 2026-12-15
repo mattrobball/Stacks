@@ -53,28 +53,30 @@ the localized map of a surjection.
 * [Stacks Project, Tag 01WS](https://stacks.math.columbia.edu/tag/01WS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Divisors
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The kernel of the stalk map of a closed immersion, after localization.**  On affine charts
 `U ⊆ Y` and `V ⊆ f⁻¹U` the stalk map of `f` at `x ∈ V` is the localization of
 `Γ(Y, U) ⟶ Γ(X, V)` at the prime of `x`, so its kernel is the extension of the kernel of the
 map on sections. -/
 theorem stalkMap_ker_localized
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] (x : X)
-    (U : Y.Opens) (hU : IsAffineOpen U) (V : X.Opens) (hV : IsAffineOpen V)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] (x : X)
+    (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) (hx : x ∈ V)
     (hgsurj : Function.Surjective (f.appLE U V hVU).hom) :
     let p := hU.primeIdealOf ⟨f x, (show f x ∈ U from hVU hx)⟩
     let g := (f.appLE U V hVU).hom
-    let e := (asIso (IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hx).hom.left)
+    let e := (asIso (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hx).hom.left)
       |>.commRingCatIsoToRingEquiv
     Ideal.map e.toRingHom (RingHom.ker (f.stalkMap x).hom) =
       Ideal.map (algebraMap Γ(Y, U) (Localization.AtPrime p.asIdeal))
@@ -86,9 +88,9 @@ theorem stalkMap_ker_localized
   let q := hV.primeIdealOf ⟨x, hx⟩
   let g := (f.appLE U V hVU).hom
   have hcomap : p.asIdeal = Ideal.comap g q.asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm
+    congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm
   let loc := Localization.localRingHom p.asIdeal q.asIdeal g hcomap
-  let hArrow := IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hx
+  let hArrow := AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hx
   let e₁ := (asIso hArrow.hom.left).commRingCatIsoToRingEquiv
   let e₂ := (asIso hArrow.hom.right).commRingCatIsoToRingEquiv
   have hcomm (a : Y.presheaf.stalk (f x)) :
@@ -125,27 +127,27 @@ theorem stalkMap_ker_localized
 
 /-- **The stalk of the ideal sheaf of a closed immersion is the kernel of its stalk map.** -/
 theorem stalk_ker_eq_of_affine_target
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] (x : X)
-    (U : Y.Opens) (hU : IsAffineOpen U) (hx : f x ∈ U) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] (x : X)
+    (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hx : f x ∈ U) :
     IdealSheafData.stalk f.ker (f x) =
       RingHom.ker (f.stalkMap x).hom := by
   classical
   let V : X.Opens := f ⁻¹ᵁ U
-  have hV : IsAffineOpen V := hU.preimage f
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage f
   have hxV : x ∈ V := by simpa [V] using hx
   let hVU : V ≤ f ⁻¹ᵁ U := le_rfl
   let g := (f.appLE U V hVU).hom
   have hgsurj : Function.Surjective g := by
-    simpa [g, V, hVU, Scheme.Hom.appLE] using f.app_surjective U hU
+    simpa [g, V, hVU, AlgebraicGeometry.Scheme.Hom.appLE] using f.app_surjective U hU
   have hcomap : (hU.primeIdealOf ⟨f x, hx⟩).asIdeal =
       Ideal.comap g (hV.primeIdealOf ⟨x, hxV⟩).asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm
+    congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm
   let p := hU.primeIdealOf ⟨f x, hx⟩
   let _ : Algebra Γ(Y, U) (Y.presheaf.stalk (f x)) :=
     Y.presheaf.algebra_section_stalk ⟨f x, hx⟩
   have _ : IsLocalization p.asIdeal.primeCompl (Y.presheaf.stalk (f x)) :=
     hU.isLocalization_stalk ⟨f x, hx⟩
-  let hArrow := IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hxV
+  let hArrow := AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hxV
   let e₁ := (asIso hArrow.hom.left).commRingCatIsoToRingEquiv
   have hring : e₁.toRingHom.comp (Y.presheaf.germ U (f x) hx).hom =
       algebraMap Γ(Y, U) (Localization.AtPrime p.asIdeal) := by
@@ -159,13 +161,13 @@ theorem stalk_ker_eq_of_affine_target
     exact (IsLocalization.algEquiv p.asIdeal.primeCompl
       (Y.presheaf.stalk (f x)) (Localization.AtPrime p.asIdeal)).commutes s
   have happ : g = (f.app U).hom := by
-    simp [g, V, Scheme.Hom.appLE]
+    simp [g, V, AlgebraicGeometry.Scheme.Hom.appLE]
   have hmapIdeal :
       Ideal.map e₁.toRingHom (IdealSheafData.stalk f.ker (f x)) =
         Ideal.map (algebraMap Γ(Y, U)
           (Localization.AtPrime (hU.primeIdealOf ⟨f x, hx⟩).asIdeal))
           (RingHom.ker g) := by
-    rw [IdealSheafData.stalk_eq_map_germ f.ker (f x) ⟨U, hU⟩ hx, Scheme.Hom.ker_apply, ← happ,
+    rw [IdealSheafData.stalk_eq_map_germ f.ker (f x) ⟨U, hU⟩ hx, AlgebraicGeometry.Scheme.Hom.ker_apply, ← happ,
       Ideal.map_map]
     exact congrArg (fun φ : Γ(Y, U) →+* _ =>
       Ideal.map φ (RingHom.ker g)) hring
@@ -183,14 +185,14 @@ theorem stalk_ker_eq_of_affine_target
 effective Cartier divisor whose ambient local ring is Noetherian. -/
 @[stacks 062U]
 theorem isFlatAt_of_relativeEffectiveCartierDivisor
-    {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
     (hI : IsRelativeEffectiveCartierDivisor f I)
     (x : X) (hx : x ∈ I.supportSet)
     (hNoetherian : IsNoetherianRing (X.presheaf.stalk x)) :
     IsFlatAt f.toLRSHom.toShHom x := by
   classical
   have hxSupport : x ∈ I.support :=
-    Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hx
+    AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hx
   obtain ⟨U, hU, hxU, t, ht, e, he⟩ :=
     (isEffectiveCartierDivisor_iff_affineLocal I).mp hI.1 x hx
   let Ua : X.affineOpens := ⟨U, hU⟩
@@ -238,7 +240,7 @@ theorem isFlatAt_of_relativeEffectiveCartierDivisor
       _ = Ideal.span {h} := hStalkIdeal
   have hα : α = ψ.comp φ := by
     dsimp [α, ψ, φ]
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     rfl
   algebraize [φ, ψ, α]
   have _ : IsLocalHom (algebraMap A B) := by
@@ -247,7 +249,7 @@ theorem isFlatAt_of_relativeEffectiveCartierDivisor
   have _ : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' (by
     ext a
     exact congrArg (fun g : A →+* C => g a) hα)
-  have hflatC : Module.Flat A C := (Flat.iff_flat_stalkMap (i ≫ f)).mp hI.2 y
+  have hflatC : Module.Flat A C := (AlgebraicGeometry.Flat.iff_flat_stalkMap (i ≫ f)).mp hI.2 y
   let e : B ⧸ RingHom.ker ψ ≃+* C := RingHom.quotientKerEquivOfSurjective hsurj
   have heComm (a : A) : e (algebraMap A (B ⧸ RingHom.ker ψ) a) = algebraMap A C a := by
     change e (Ideal.Quotient.mk (RingHom.ker ψ) (φ a)) = α a
@@ -284,3 +286,4 @@ theorem isFlatAt_of_relativeEffectiveCartierDivisor
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -21,19 +21,22 @@ nonempty and `V ∩ Y ⊆ E`; the sets of that form are precisely the nonempty o
 
 @[expose] public section
 
+namespace Stacks
 open Set TopologicalSpace
 
 namespace TopologicalSpace.Closeds
+open scoped _root_.TopologicalSpace.Closeds
 
 /-- The supremum of a finite set of closed subsets is their union. -/
 lemma coe_sSup_of_finite {X : Type*} [TopologicalSpace X] {S : Set (Closeds X)} (hS : S.Finite) :
     (↑(sSup S) : Set X) = ⋃ t ∈ S, (↑t : Set X) := by
-  rw [coe_sSup, sUnion_image]
+  rw [_root_.TopologicalSpace.Closeds.coe_sSup, sUnion_image]
   exact (Set.Finite.isClosed_biUnion hS fun t _ => t.isClosed').closure_eq
 
 end TopologicalSpace.Closeds
 
 namespace Topology
+open scoped _root_.Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -127,7 +130,7 @@ lemma isOpen_of_inter_irreducible_closed [NoetherianSpace X] (E : Set X)
     NoetherianSpace.exists_finite_set_closeds_irreducible (⟨C, isClosed_closure⟩ : Closeds X)
   have hC_eq : C = ⋃ t ∈ S, (↑t : Set X) := by
     rw [show C = (↑(sSup S) : Set X) from congrArg Closeds.carrier hSsup,
-      Closeds.coe_sSup_of_finite hSfin]
+      Stacks.TopologicalSpace.Closeds.coe_sSup_of_finite hSfin]
   have hCover : C ⊆ ⋃ t ∈ hSfin.toFinset, (↑t : Set X) := by simp [hC_eq]
   obtain ⟨T, hTS, hTcover, hTirredundant⟩ := exists_irredundant_finite_subcover hCover
   obtain ⟨Ycl, hYmem, hxY⟩ := mem_iUnion₂.mp (hTcover hxC)
@@ -150,3 +153,4 @@ theorem isOpen_iff_inter_irreducible_closed [NoetherianSpace X] (E : Set X) :
   exact (eq_empty_or_nonempty (E ∩ Y)).imp id fun h => ⟨E, hE, h, inter_subset_left⟩
 
 end Topology
+end Stacks

@@ -40,11 +40,13 @@ pieces are independent; a ringed site `X` is the case `R := X.ringSheaf`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -61,3 +63,4 @@ abbrev IsKInjective (I : DifferentialGradedModule.{t, a, m} A) : Prop :=
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

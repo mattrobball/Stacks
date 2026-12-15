@@ -30,18 +30,20 @@ free of rank `r` in degree `i` is open.
 * `AlgebraicGeometry.Space.isOpen_singleDegreeFreePoints`: openness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An object of `D(𝒪_Z)` is *free of rank `r` in degree `i`* when it is isomorphic to the free
 module `𝒪^{⊕r}` placed in degree `i`. -/
@@ -106,3 +108,4 @@ theorem isOpen_singleDegreeFreePoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

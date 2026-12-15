@@ -387,7 +387,7 @@ def sheafificationIsoTilde [E.IsQuasicoherent] :
 quasi-coherent**: it is an associated sheaf. -/
 theorem isQuasicoherent_restrict_fromSpec_piece [E.IsQuasicoherent] :
     ((Scheme.Modules.restrictFunctor hV.fromSpec).obj
-      ((Scheme.Modules.symmetricAlgebra X E).piece n)).IsQuasicoherent :=
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent (Spec Γ(X, V)).ringCatSheaf).prop_of_iso
     ((sheafificationIsoTilde E hV n).symm ≪≫
       restrictSheafificationIso hV.fromSpec (siteGradedPiece E.val n)) inferInstance

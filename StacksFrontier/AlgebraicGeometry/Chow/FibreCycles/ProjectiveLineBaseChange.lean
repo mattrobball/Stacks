@@ -83,7 +83,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 `ℙ¹_ℤ`-coordinate. -/
 def projectiveLineBaseChange : relativeProjectiveLine X ⟶ relativeProjectiveLine S :=
   pullback.lift ((relativeProjectiveLine X ↘ X) ≫ f)
-    (pullback.snd (terminal.from X) (terminal.from (projectiveLine (ULift.{u} ℤ))))
+    (pullback.snd (terminal.from X) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))))
     (terminal.hom_ext _ _)
 
 /-- The base-change morphism `ℙ¹_X ⟶ ℙ¹_S` followed by the projection `ℙ¹_S ⟶ S` is the
@@ -91,7 +91,7 @@ structure morphism of `ℙ¹_X` followed by `f`. -/
 @[reassoc (attr := simp)]
 theorem projectiveLineBaseChange_comp_fst :
     projectiveLineBaseChange f ≫
-        pullback.fst (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))) =
+        pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) =
       (relativeProjectiveLine X ↘ X) ≫ f :=
   pullback.lift_fst _ _ _
 
@@ -99,8 +99,8 @@ theorem projectiveLineBaseChange_comp_fst :
 @[reassoc (attr := simp)]
 theorem projectiveLineBaseChange_comp_snd :
     projectiveLineBaseChange f ≫
-        pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))) =
-      pullback.snd (terminal.from X) (terminal.from (projectiveLine (ULift.{u} ℤ))) :=
+        pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) =
+      pullback.snd (terminal.from X) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) :=
   pullback.lift_snd _ _ _
 
 /-- The base-change morphism is a morphism over `f`. -/
@@ -125,7 +125,7 @@ theorem isPullback_projectiveLineBaseChange :
     IsPullback (relativeProjectiveLine X ↘ X) (projectiveLineBaseChange f) f
       (relativeProjectiveLine S ↘ S) := by
   refine (IsPullback.of_right
-    (h₁₂ := pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))))
+    (h₁₂ := pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))))
     ?_ (projectiveLineBaseChange_over f) (IsPullback.of_hasPullback _ _).flip).flip
   rw [projectiveLineBaseChange_comp_snd f,
     show f ≫ terminal.from S = terminal.from X from terminal.hom_ext _ _]
@@ -159,7 +159,7 @@ theorem relativeProjectiveLineIsoProjectiveLineProduct_hom_snd :
 @[reassoc (attr := simp)]
 theorem relativeProjectiveLineIsoProjectiveLineProduct_hom_projection :
     (relativeProjectiveLineIsoProjectiveLineProduct f).hom ≫ projectiveLineProjection f =
-      pullback.snd (terminal.from X) (terminal.from (projectiveLine (ULift.{u} ℤ))) := by
+      pullback.snd (terminal.from X) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) := by
   rw [projectiveLineProjection, ← Category.assoc,
     relativeProjectiveLineIsoProjectiveLineProduct_hom_snd,
     projectiveLineBaseChange_comp_snd]
@@ -190,7 +190,7 @@ end Functoriality
 section Sections
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
-  (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+  (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
 
 /-- The second component of a constant section of `X ×_S ℙ¹_S ⟶ X` is the point of `ℙ¹_S` over
 `f` with constant `ℙ¹_ℤ`-coordinate `e`. -/
@@ -204,7 +204,7 @@ end Sections
 
 section AbsoluteSections
 
-variable (X : Scheme.{u}) (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+variable (X : Scheme.{u}) (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
 
 /-- The section `X ⟶ ℙ¹_X` of the structure morphism determined by an integral point `e` of
 `ℙ¹_ℤ`. This is the `ℙ¹_X`-side form of `Stacks.Chow.constantSection`; the two agree under
@@ -217,7 +217,7 @@ def absoluteConstantSection : X ⟶ relativeProjectiveLine X :=
 @[reassoc (attr := simp)]
 theorem absoluteConstantSection_comp_fst :
     absoluteConstantSection X e ≫
-        pullback.fst (terminal.from X) (terminal.from (projectiveLine (ULift.{u} ℤ))) = 𝟙 X :=
+        pullback.fst (terminal.from X) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) = 𝟙 X :=
   pullback.lift_fst _ _ _
 
 /-- The absolute constant section at `e` followed by the projection `ℙ¹_X ⟶ ℙ¹_ℤ` is the constant
@@ -225,7 +225,7 @@ morphism `X ⟶ ℙ¹_ℤ` with value `e`. -/
 @[reassoc (attr := simp)]
 theorem absoluteConstantSection_comp_snd :
     absoluteConstantSection X e ≫
-        pullback.snd (terminal.from X) (terminal.from (projectiveLine (ULift.{u} ℤ))) =
+        pullback.snd (terminal.from X) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) =
       terminal.from X ≫ e :=
   pullback.lift_snd _ _ _
 

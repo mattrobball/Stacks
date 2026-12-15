@@ -64,7 +64,7 @@ variable (C : ChowSituation.{u}) {V : Scheme.{u}} (sV : V ⟶ C.S) [LocallyOfFin
 /-- The component class of an invertible module vanishes on an integral closed subscheme over
 which the module is trivial. -/
 theorem firstChernComponentClass_eq_zero_of_isTrivial (W : V.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sV) = ((k + 1 : ℤ) : EInt))
     (htriv : AlgebraicGeometry.SheafOfModules.IsTrivial W.subscheme.sheaf.obj
       W.subscheme.ringCatSheaf.property ((Scheme.Modules.pullback W.subschemeι).obj M)) :
@@ -91,7 +91,7 @@ theorem firstChernComponentClass_eq_zero_of_isTrivial (W : V.IdealSheafData)
       (show Γ(Stacks.Ample.unitModule W.subscheme, ⊤) from (1 : Γ(W.subscheme, ⊤)))
   have hs0 : Stacks.Divisors.IsStalkBasis (Stacks.Ample.unitModule W.subscheme)
       (genericPoint W.subscheme) s0 := isStalkBasis_germ_one ⊤ _ trivial
-  have hs : AlgebraicGeometry.stalkLinearMap _ _ f (genericPoint W.subscheme) s0 ≠ 0 :=
+  have hs : Root.AlgebraicGeometry.stalkLinearMap _ _ f (genericPoint W.subscheme) s0 ≠ 0 :=
     Stacks.Divisors.IsStalkBasis.ne_zero
       (Stacks.Divisors.IsStalkBasis.mapStalkLinearMap _ _ f _ hs0)
       (Stacks.Divisors.exists_ne_zero_genericStalk (hM (genericPoint W.subscheme)))
@@ -111,7 +111,7 @@ theorem firstChernComponentClass_eq_zero_of_isTrivial (W : V.IdealSheafData)
 global section does not vanish identically is the class of the zero scheme of that section on
 `W`: Stacks 02SK on `W`. -/
 theorem firstChernComponentClass_eq_mk_zeroScheme (σ : Γ(M, ⊤)) (W : V.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sV) = ((k + 1 : ℤ) : EInt))
     (hσ : AlgebraicGeometry.pullbackGlobalSections W.subschemeι M σ ≠ 0) :
     firstChernComponentClass C sV k M W hW hDim =
@@ -203,7 +203,7 @@ omit [LocallyOfFiniteType sV] in
 /-- If the generic point of `W` does not lie on the inverse image of `D`, it lies over the open
 complement of `D`. -/
 private theorem genericPoint_mem_preimage_of_notMem_comap (W : V.IdealSheafData)
-    [IsIntegral W.subscheme] (D : (relativeProjectiveLine C.S).IdealSheafData) {P : Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral W.subscheme] (D : (relativeProjectiveLine C.S).IdealSheafData) {P : Scheme.{u}}
     (c : P ⟶ relativeProjectiveLine C.S) [IsOpenImmersion c]
     (hc : (Set.range c.base)ᶜ = (D.support : Set _))
     (hg : genericPoint W.subscheme ∉ Set.range (D.comap (W.subschemeι ≫ q)).subschemeι.base) :
@@ -231,7 +231,7 @@ private theorem firstChernComponentClass_eq_of_pullbackGlobalSections_eq_zero {M
       (Stacks.Divisors.zeroScheme V M σ).subscheme.sheaf.obj
       (Stacks.Divisors.zeroScheme V M σ).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme V M σ).subschemeι).obj M))
-    (k : ℤ) (W : V.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (k : ℤ) (W : V.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sV) = ((k + 1 : ℤ) : EInt))
     (hσ : AlgebraicGeometry.pullbackGlobalSections W.subschemeι M σ = 0) :
     firstChernComponentClass C sV k M W hW hDim =
@@ -258,7 +258,7 @@ private theorem firstChernComponentClass_eq_of_pullbackGlobalSections_eq_zero {M
 include h₀ hi htriv₀ htrivi in
 /-- On every integral closed subscheme the component classes of the two modules agree. -/
 theorem firstChernComponentClass_zero_eq_infinity (k : ℤ) (W : V.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sV) = ((k + 1 : ℤ) : EInt)) :
     firstChernComponentClass C sV k M₀ W hW hDim = firstChernComponentClass C sV k Mi W hW hDim :=
         by

@@ -75,9 +75,10 @@ when all its stalks are.
 * [Stacks Project, Tag 06YB](https://stacks.math.columbia.edu/tag/06YB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
 
 universe u
@@ -227,3 +228,4 @@ def torSheafStalkIso (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) (x : X) :
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

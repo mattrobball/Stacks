@@ -60,38 +60,40 @@ from Stacks 045G, the diagonal of `𝒴` being representable.
 * [Stacks Project, Tag 06DV](https://stacks.math.columbia.edu/tag/06DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local essential surjectivity on fibres from local lifts.** If every object `y` of a fibre of
 `𝒴` has, over the members `k` of a covering sieve, a morphism `g(z) ⟶ y` lying over `k`, then `g`
 is locally essentially surjective on fibres in the sense of Stacks 06DV: the morphism is
 cartesian, `𝒴` being fibred in groupoids, so it identifies `g(z)` with the pullback of `y`. -/
 theorem locallyEssSurjOnFibers_of_localEssSurj
-    {𝒲 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (g : 𝒲 ⟶ 𝒴)
+    {𝒲 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (g : 𝒲 ⟶ 𝒴)
     (hess : ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ (z : 𝒲.val.obj) (φ : (CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val),
+          ∃ (z : 𝒲.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val),
             𝒴.val.p.IsHomLift k φ) :
-    Functor.LocallyEssSurjOnFibers 𝒴.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p g) (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒴.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) (BigFppfOver.topology B S hS) := by
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   intro U y
   obtain ⟨R, hR, hRl⟩ := hess U y
   refine ⟨R, hR, fun V k hk => ?_⟩
   obtain ⟨z, φ, hφ⟩ := hRl hk
   have hz : 𝒲.val.p.obj z = V :=
-    (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p g) z).symm.trans
+    (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) z).symm.trans
       (IsHomLift.domain_eq 𝒴.val.p k φ)
-  exact ⟨Functor.Fiber.mk hz, ⟨Functor.fiberIsoPullbackFiber 𝒴.val.p y k _ φ
+  exact ⟨Functor.Fiber.mk hz, ⟨CategoryTheory.Functor.fiberIsoPullbackFiber 𝒴.val.p y k _ φ
     (𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift k φ)⟩⟩
 
 /-- **Faithfulness descends along a locally essentially surjective 1-morphism (Stacks 06DV).** Let
@@ -104,37 +106,37 @@ The faithfulness is carried from the given square to the canonical 2-fibre produ
 is equivalent, and descends along `g` by `CategoryTheory.Functor.faithful_of_faithful_fst`. The
 universes are those at which the 2-category is closed under the canonical 2-fibre product. -/
 theorem faithful_homFunctor_of_isTwoFibreProduct_of_locallyEssSurjOnFibers
-    {𝒳 𝒴 𝒲 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    {𝒳 𝒴 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS)}
-    (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴) (h𝒳 : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
-    (hloc : Functor.LocallyEssSurjOnFibers 𝒴.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p g) (BigFppfOver.topology B S hS))
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
-    (hQfst : (CatFiberedInGroupoids.homFunctor Q.fst).Faithful) :
-    (CatFiberedInGroupoids.homFunctor f).Faithful := by
+    (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴) (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
+    (hloc : CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒴.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) (BigFppfOver.topology B S hS))
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (hQfst : (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst).Faithful) :
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful := by
   classical
-  let C : Bicategory.TwoCommSq g f :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w} g f
-  have hC : Bicategory.IsTwoFibreProduct C :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w} g f
-  let a : Bicategory.TwoCommSq.PreHom Q C := Quotient.out (hC.from Q)
-  let b : Bicategory.TwoCommSq.PreHom C Q := Quotient.out (hQ.from C)
+  let C : CategoryTheory.Bicategory.TwoCommSq g f :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w} g f
+  have hC : CategoryTheory.Bicategory.IsTwoFibreProduct C :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w} g f
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom Q C := Quotient.out (hC.from Q)
+  let b : CategoryTheory.Bicategory.TwoCommSq.PreHom C Q := Quotient.out (hQ.from C)
   obtain ⟨e₂, -, -⟩ :=
     Quotient.exact (hC.hom_ext (Quotient.mk _ (b.comp a)) (𝟙 C))
   have hb : b.hom.hom.toFunctor.Faithful := by
-    have : (Bicategory.TwoCommSq.PreHom.id C).hom.hom.toFunctor.Faithful :=
+    have : (CategoryTheory.Bicategory.TwoCommSq.PreHom.id C).hom.hom.toFunctor.Faithful :=
       inferInstanceAs (𝟭 _).Faithful
     exact Functor.Faithful.of_comp_iso (G := a.hom.hom.toFunctor)
-      (CatFiberedInGroupoids.underlyingIso e₂)
-  have hCfst : (TwoFibreProductOver.fst 𝒲.val.p 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor g) (CatFiberedInGroupoids.homFunctor f)).Faithful :=
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₂)
+  have hCfst : (CategoryTheory.TwoFibreProductOver.fst 𝒲.val.p 𝒳.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).Faithful :=
     have : (b.hom ≫ Q.fst).hom.toFunctor.Faithful :=
       @Functor.Faithful.comp _ _ _ _ _ _ _ _ hb hQfst
     Functor.Faithful.of_iso (F := (b.hom ≫ Q.fst).hom.toFunctor)
-      (CatFiberedInGroupoids.underlyingIso b.isoFst).symm
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst).symm
   -- Stacks 06DV
-  exact Functor.faithful_of_faithful_fst_univ (CatFiberedInGroupoids.homFunctor_comp_p g)
-    (CatFiberedInGroupoids.homFunctor_comp_p f) 𝒴.isFiberedInGroupoids
+  exact CategoryTheory.Functor.faithful_of_faithful_fst_univ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) 𝒴.isFiberedInGroupoids
     𝒳.isFiberedInGroupoids h𝒳 hloc hCfst
 
 namespace AlgebraicStacks
@@ -151,7 +153,7 @@ representable, and
 gives the local lifts, which are strongly cartesian because `𝒴` is fibred in groupoids. -/
 theorem locallyEssSurjOnFibers_of_isSurjective_isFlat_isLocallyOfFinitePresentation
     {𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒲 : IsRepresentableByAlgebraicSpace B S hS 𝒲) (g : 𝒲 ⟶ 𝒴.val)
     (hg : ∀ (V : BigFppfOver B S hS)
       (yv : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.val.obj)
@@ -159,16 +161,16 @@ theorem locallyEssSurjOnFibers_of_isSurjective_isFlat_isLocallyOfFinitePresentat
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
-          (CatFiberedInGroupoids.homFunctor g))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let h := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS h ∧ Space.IsFlat B S hS h ∧
          Space.IsLocallyOfFinitePresentation B S hS h))
     :
-    Functor.LocallyEssSurjOnFibers 𝒴.val.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p g) (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒴.val.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) (BigFppfOver.topology B S hS) := by
   -- `g` is representable by algebraic spaces, by Stacks 045G
   have hdiag : HasRepresentableDiagonal B S hS 𝒴.val := 𝒴.property.choose_spec.2.1
   have hgr : IsRepresentableByAlgebraicSpaces B S hS g.hom :=
@@ -189,7 +191,7 @@ This is the second half of the source's proof of Stacks 04ZP: the projection
 descends faithfulness along `g`, which is locally essentially surjective. -/
 theorem faithful_homFunctor_of_isTwoFibreProduct
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒲 : IsRepresentableByAlgebraicSpace B S hS 𝒲)
     (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴.val)
     (hg : ∀ (V : BigFppfOver B S hS)
@@ -198,24 +200,24 @@ theorem faithful_homFunctor_of_isTwoFibreProduct
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
-          (CatFiberedInGroupoids.homFunctor g))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let h := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS h ∧ Space.IsFlat B S hS h ∧
          Space.IsLocallyOfFinitePresentation B S hS h))
-    (Q : Bicategory.TwoCommSq g f.hom) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f.hom) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQpt : IsRepresentableByAlgebraicSpace B S hS Q.pt) :
-    (CatFiberedInGroupoids.homFunctor f.hom).Faithful := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful := by
   -- the projection of the given square to `𝒲` is faithful: its source has thin fibres
   have hthin := (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS Q.pt
     hQpt).fiber_isThin
-  have hQfst : (CatFiberedInGroupoids.homFunctor Q.fst).Faithful := by
+  have hQfst : (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst).Faithful := by
     have : 𝒲.val.p.IsFibered := 𝒲.isFiberedInGroupoids.isFibered
-    rw [Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber Q.pt.val.p 𝒲.val.p
+    rw [CategoryTheory.Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber Q.pt.val.p 𝒲.val.p
       Q.pt.isFiberedInGroupoids 𝒲.isFiberedInGroupoids _
-      (CatFiberedInGroupoids.homFunctor_comp_p Q.fst)]
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Q.fst)]
     intro U
     exact ⟨fun {a b} α β _ => @Subsingleton.elim _ (hthin U a b) α β⟩
   exact faithful_homFunctor_of_isTwoFibreProduct_of_locallyEssSurjOnFibers.{u, u, u + 1} B S hS
@@ -235,7 +237,7 @@ and faithfulness gives representability by the implication (2) ⟹ (3) of Stacks
 `AlgebraicGeometry.Stack.AlgebraicStacks.isRepresentableByAlgebraicSpaces_of_faithful`. -/
 theorem isRepresentableByAlgebraicSpaces_of_isTwoFibreProduct_of_bootstrap
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒲 : IsRepresentableByAlgebraicSpace B S hS 𝒲)
     (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴.val)
     (hg : ∀ (V : BigFppfOver B S hS)
@@ -244,14 +246,14 @@ theorem isRepresentableByAlgebraicSpaces_of_isTwoFibreProduct_of_bootstrap
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
-          (CatFiberedInGroupoids.homFunctor g))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let h := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS h ∧ Space.IsFlat B S hS h ∧
          Space.IsLocallyOfFinitePresentation B S hS h))
-    (Q : Bicategory.TwoCommSq g f.hom) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f.hom) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQpt : IsRepresentableByAlgebraicSpace B S hS Q.pt) :
     IsRepresentableByAlgebraicSpaces B S hS f.hom.hom :=
   isRepresentableByAlgebraicSpaces_of_faithful B S hS f
@@ -270,7 +272,7 @@ of the hypotheses on `g`; the converse is
 @[stacks 04ZP]
 theorem isRepresentableByAlgebraicSpaces_iff_isRepresentableByAlgebraicSpace_pt
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒲 : IsRepresentableByAlgebraicSpace B S hS 𝒲)
     (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴.val)
     (hg : ∀ (V : BigFppfOver B S hS)
@@ -279,14 +281,14 @@ theorem isRepresentableByAlgebraicSpaces_iff_isRepresentableByAlgebraicSpace_pt
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
-          (CatFiberedInGroupoids.homFunctor g))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.val.p yv
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let h := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS h ∧ Space.IsFlat B S hS h ∧
          Space.IsLocallyOfFinitePresentation B S hS h))
-    (Q : Bicategory.TwoCommSq g f.hom) (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f.hom) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ↔
       IsRepresentableByAlgebraicSpace B S hS Q.pt :=
   ⟨fun hf => Stack.isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
@@ -298,3 +300,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

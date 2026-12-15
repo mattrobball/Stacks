@@ -38,10 +38,11 @@ isomorphisms, whose search does not terminate at that spelling of the sheaf of r
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks (ringPresheaf)
 
 namespace AlgebraicGeometry.SheafOfModules
 
@@ -271,3 +272,4 @@ theorem familyMorphism_isFlat (X : RingedSite.{u, v, max u v w r})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

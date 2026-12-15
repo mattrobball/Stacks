@@ -164,7 +164,7 @@ def germKernelι (ζ : X) : germKernel ζ ⟶ SheafOfModules.unit X.ringCatSheaf
 
 /-- On an open containing `ζ`, an integral scheme has no nonzero section with vanishing germ
 at `ζ`. -/
-theorem subsingleton_germKernel [IsIntegral X] (ζ : X) {V : X.Opens} (hV : ζ ∈ V) :
+theorem subsingleton_germKernel [AlgebraicGeometry.IsIntegral X] (ζ : X) {V : X.Opens} (hV : ζ ∈ V) :
     Subsingleton Γ(germKernel ζ, V) := by
   refine ⟨fun a b => ?_⟩
   refine injective_map_kernelι (SheafOfModules.evaluation X.ringCatSheaf (op V)) (germSky ζ) ?_

@@ -36,14 +36,16 @@ with `u_m` for `g^* ker(q) ⟶ 𝒪_{T'}^{⊕ N}`, which factors through `ker(g^
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.AffinePushforward (baseChangeNatTrans)
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ}
 
@@ -74,39 +76,39 @@ theorem exists_cokernel_iso_of_comp {C : Type*} [Category* C] [Abelian C] {W X X
 `g' ≫ f = f' ≫ g` of schemes, `y : M ⟶ f_* F`, `b : (g')^* F ⟶ F'` and
 `z : g^* M ⟶ f'_* F'` with `g^* y ≫ bc_F ≫ f'_* b = z`, the inverse image along `g'` of the
 adjoint of `y`, followed by `b`, is the adjoint of `z`. -/
-theorem pullbackSquareIso_hom_app_comp_homEquiv_symm {X' X S' S : Scheme.{u}} {g' : X' ⟶ X}
+theorem pullbackSquareIso_hom_app_comp_homEquiv_symm {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X}
     {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (w : g' ≫ f = f' ≫ g)
     {M : S.Modules} {F : X.Modules} {F' : X'.Modules}
-    (y : M ⟶ (Scheme.Modules.pushforward f).obj F) (b : (Scheme.Modules.pullback g').obj F ⟶ F')
-    (z : (Scheme.Modules.pullback g).obj M ⟶ (Scheme.Modules.pushforward f').obj F')
-    (h : (Scheme.Modules.pullback g).map y ≫ (baseChangeNatTrans w).app F ≫
-      (Scheme.Modules.pushforward f').map b = z) :
+    (y : M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) (b : (AlgebraicGeometry.Scheme.Modules.pullback g').obj F ⟶ F')
+    (z : (AlgebraicGeometry.Scheme.Modules.pullback g).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f').obj F')
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback g).map y ≫ (baseChangeNatTrans w).app F ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f').map b = z) :
     (Stacks.Modules.pullbackSquareIso f f' g g' w).hom.app M ≫
-        (Scheme.Modules.pullback g').map
-          (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm y) ≫ b =
-      ((Scheme.Modules.pullbackPushforwardAdjunction f').homEquiv _ _).symm z := by
+        (AlgebraicGeometry.Scheme.Modules.pullback g').map
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm y) ≫ b =
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').homEquiv _ _).symm z := by
   subst h
   have hn := (Stacks.Modules.pullbackSquareIso f f' g g' w).hom.naturality y
   simp only [Functor.comp_map] at hn
   rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit]
   calc _ = (Stacks.Modules.pullbackSquareIso f f' g g' w).hom.app M ≫
-        (Scheme.Modules.pullback g').map ((Scheme.Modules.pullback f).map y) ≫
-        (Scheme.Modules.pullback g').map
-          ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app F) ≫ b := by
+        (AlgebraicGeometry.Scheme.Modules.pullback g').map ((AlgebraicGeometry.Scheme.Modules.pullback f).map y) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback g').map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app F) ≫ b := by
           rw [Functor.map_comp, Category.assoc]
-    _ = (Scheme.Modules.pullback f').map ((Scheme.Modules.pullback g).map y) ≫
+    _ = (AlgebraicGeometry.Scheme.Modules.pullback f').map ((AlgebraicGeometry.Scheme.Modules.pullback g).map y) ≫
         (Stacks.Modules.pullbackSquareIso f f' g g' w).hom.app
-          ((Scheme.Modules.pushforward f).obj F) ≫
-        (Scheme.Modules.pullback g').map
-          ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app F) ≫ b := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback g').map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app F) ≫ b := by
           rw [← reassoc_of% hn]
-    _ = (Scheme.Modules.pullback f').map ((Scheme.Modules.pullback g).map y) ≫
-        (Scheme.Modules.pullback f').map ((baseChangeNatTrans w).app F) ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction f').counit.app
-          ((Scheme.Modules.pullback g').obj F) ≫ b := by
+    _ = (AlgebraicGeometry.Scheme.Modules.pullback f').map ((AlgebraicGeometry.Scheme.Modules.pullback g).map y) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f').map ((baseChangeNatTrans w).app F) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').counit.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) ≫ b := by
           rw [← reassoc_of% Stacks.Modules.pullback_map_baseChangeNatTrans_app_comp_counit w F]
     _ = _ := by
-          rw [← (Scheme.Modules.pullbackPushforwardAdjunction f').counit_naturality b]
+          rw [← (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').counit_naturality b]
           simp only [Functor.map_comp, Category.assoc]
 
 /-- The canonical map `F(ker q) ⟶ ker(e⁻¹ ≫ F q)` for a functor `F` preserving zero morphisms
@@ -189,41 +191,41 @@ theorem comp_comp_comp_eq_of_eq {C : Type*} [Category* C] {A B D E F G : C} (x :
 
 /-- The map `π^* M ⟶ 𝒪^{⊕ r}(m)` on `ℙⁿ_T` adjoint to `x : M ⟶ 𝒪_T^{⊕ N} ≅ π_*(𝒪^{⊕ r}(m))`,
 `N = freeRank n r m`. -/
-def frameAdjoint (m : ℕ) {T : Scheme.{u}} {M : T.Modules}
+def frameAdjoint (m : ℕ) {T : AlgebraicGeometry.Scheme.{u}} {M : T.Modules}
     (x : M ⟶ SheafOfModules.free (R := T.ringCatSheaf) (ULift.{u} (Fin (freeRank.{u} n r m)))) :
-    (Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).obj M ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).obj M ⟶
       twist (m : ℤ) (freeModule n r T) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).homEquiv _ _).symm
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).homEquiv _ _).symm
     (x ≫ (pushforwardTwistFreeModuleIso (n := n) (r := r) T m).inv)
 
 /-- The twisted map of a presentation is the adjoint of the inclusion of its kernel. -/
-theorem presentationTwistMap_eq_frameAdjoint (m : ℕ) {T : Scheme.{u}} {k : ℕ}
+theorem presentationTwistMap_eq_frameAdjoint (m : ℕ) {T : AlgebraicGeometry.Scheme.{u}} {k : ℕ}
     (q : Grassmannian.QuotientPresentation T k (freeRank.{u} n r m)) :
     presentationTwistMap m q = frameAdjoint m (kernel.ι q.map) :=
   rfl
 
 /-- `frameAdjoint` is natural in the source: precomposing `x` with `c` precomposes its adjoint
 with `π^* c`. -/
-theorem frameAdjoint_comp (m : ℕ) {T : Scheme.{u}} {M M' : T.Modules} (c : M' ⟶ M)
+theorem frameAdjoint_comp (m : ℕ) {T : AlgebraicGeometry.Scheme.{u}} {M M' : T.Modules} (c : M' ⟶ M)
     (x : M ⟶ SheafOfModules.free (R := T.ringCatSheaf) (ULift.{u} (Fin (freeRank.{u} n r m)))) :
     frameAdjoint m (c ≫ x) =
-      (Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).map c ≫ frameAdjoint m x := by
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).map c ≫ frameAdjoint m x := by
   unfold frameAdjoint
-  exact (congrArg (fun y => ((Scheme.Modules.pullbackPushforwardAdjunction
+  exact (congrArg (fun y => ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (projectiveSpaceOver n T ↘ T)).homEquiv _ _).symm y) (Category.assoc c x _)).trans
-    ((Scheme.Modules.pullbackPushforwardAdjunction
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (projectiveSpaceOver n T ↘ T)).homEquiv_naturality_left_symm c _)
 
 variable (n r) in
 /-- `(ℙⁿ_g)^*(𝒪^{⊕ r}(m)) ≅ 𝒪^{⊕ r}(m)` on `ℙⁿ_{T'}`. -/
-def freeTwistPullbackIso {T' T : Scheme.{u}} (g : T' ⟶ T) (m : ℕ) :
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj
+def freeTwistPullbackIso {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (m : ℕ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj
         (twist (m : ℤ) (freeModule n r T)) ≅ twist (m : ℤ) (freeModule n r T') :=
   (twistPullbackIso g (m : ℤ) (freeModule n r T)).symm ≪≫
     (twistFunctor n T' (m : ℤ)).mapIso (freeModulePullbackIso n r g)
 
 /-- The forward map of `freeTwistPullbackIso`, written with `twistMap`. -/
-theorem freeTwistPullbackIso_hom {T' T : Scheme.{u}} (g : T' ⟶ T) (m : ℕ) :
+theorem freeTwistPullbackIso_hom {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (m : ℕ) :
     (freeTwistPullbackIso n r g m).hom =
       (twistPullbackIso g (m : ℤ) (freeModule n r T)).inv ≫
         twistMap (m : ℤ) (freeModulePullbackIso n r g).hom := by
@@ -232,17 +234,17 @@ theorem freeTwistPullbackIso_hom {T' T : Scheme.{u}} (g : T' ⟶ T) (m : ℕ) :
 
 /-- **Base change of `frameAdjoint`**: along `g : T' ⟶ T`, the inverse image of the adjoint of
 `x` is the adjoint of `g^* x` read on `𝒪_{T'}^{⊕ N}`. -/
-theorem pullbackSquareIso_hom_app_comp_frameAdjoint (m : ℕ) {T' T : Scheme.{u}} (g : T' ⟶ T)
+theorem pullbackSquareIso_hom_app_comp_frameAdjoint (m : ℕ) {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     {M : T.Modules}
     (x : M ⟶ SheafOfModules.free (R := T.ringCatSheaf) (ULift.{u} (Fin (freeRank.{u} n r m)))) :
     (Stacks.Modules.pullbackSquareIso _ _ _ _ (isPullback_projectiveSpaceOverMap n g).w).hom.app M ≫
-        (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (frameAdjoint m x) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (frameAdjoint m x) ≫
         (freeTwistPullbackIso n r g m).hom =
-      frameAdjoint m ((Scheme.Modules.pullback g).map x ≫
+      frameAdjoint m ((AlgebraicGeometry.Scheme.Modules.pullback g).map x ≫
         (Grassmannian.pullbackFreeIso g (freeRank.{u} n r m)).hom) := by
   refine pullbackSquareIso_hom_app_comp_homEquiv_symm _ _ _ _ ?_
   rw [freeTwistPullbackIso_hom]
-  exact (congrArg (· ≫ _) ((Scheme.Modules.pullback g).map_comp x _)).trans
+  exact (congrArg (· ≫ _) ((AlgebraicGeometry.Scheme.Modules.pullback g).map_comp x _)).trans
     (comp_comp_comp_eq_of_eq (C := T'.Modules) _ _ _ _ _ _
       (pushforwardTwistFreeModuleIso_baseChange n r g m))
 
@@ -250,40 +252,40 @@ theorem pullbackSquareIso_hom_app_comp_frameAdjoint (m : ℕ) {T' T : Scheme.{u}
 
 /-- The canonical map `g^* ker(q) ⟶ ker(g^* q)` of a Grassmannian presentation; it is an
 epimorphism (`AlgebraicGeometry.ProjectiveQuot.epi_kernelPullbackMap`). -/
-def kernelPullbackMap {T' T : Scheme.{u}} (g : T' ⟶ T) {k N : ℕ}
+def kernelPullbackMap {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {k N : ℕ}
     (q : Grassmannian.QuotientPresentation T k N) :
-    (Scheme.Modules.pullback g).obj (kernel q.map) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj (kernel q.map) ⟶
       kernel (Grassmannian.pullbackPresentation g q).map :=
-  kernelLiftMap (Scheme.Modules.pullback g) q.map (Grassmannian.pullbackFreeIso g N)
+  kernelLiftMap (AlgebraicGeometry.Scheme.Modules.pullback g) q.map (Grassmannian.pullbackFreeIso g N)
 
 /-- `kernelPullbackMap g q` followed by the kernel inclusion is `g^*` of the inclusion of
 `ker q` followed by `g^* 𝒪^{⊕ N} ≅ 𝒪^{⊕ N}`. -/
-theorem kernelPullbackMap_ι {T' T : Scheme.{u}} (g : T' ⟶ T) {k N : ℕ}
+theorem kernelPullbackMap_ι {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {k N : ℕ}
     (q : Grassmannian.QuotientPresentation T k N) :
     kernelPullbackMap g q ≫ kernel.ι (Grassmannian.pullbackPresentation g q).map =
-      (Scheme.Modules.pullback g).map (kernel.ι q.map) ≫ (Grassmannian.pullbackFreeIso g N).hom :=
+      (AlgebraicGeometry.Scheme.Modules.pullback g).map (kernel.ι q.map) ≫ (Grassmannian.pullbackFreeIso g N).hom :=
   kernelLiftMap_ι _ _ _
 
 /-- `kernelPullbackMap` is an epimorphism, since `g^*` is right exact. -/
-instance epi_kernelPullbackMap {T' T : Scheme.{u}} (g : T' ⟶ T) {k N : ℕ}
+instance epi_kernelPullbackMap {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {k N : ℕ}
     (q : Grassmannian.QuotientPresentation T k N) : Epi (kernelPullbackMap g q) := by
-  have : PreservesColimitsOfSize.{0, 0} (Scheme.Modules.pullback g) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction g).leftAdjoint_preservesColimits
-  exact @epi_kernelLiftMap _ _ _ _ _ _ (Scheme.Modules.pullback g) _ _ _ _ q.map q.map_epi _
+  have : PreservesColimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.pullback g) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).leftAdjoint_preservesColimits
+  exact @epi_kernelLiftMap _ _ _ _ _ _ (AlgebraicGeometry.Scheme.Modules.pullback g) _ _ _ _ q.map q.map_epi _
     (Grassmannian.pullbackFreeIso g N)
 
 /-- The inverse image of modules along a morphism of schemes preserves colimits. -/
-private theorem preservesColimitsOfSize_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    PreservesColimitsOfSize.{0, 0} (Scheme.Modules.pullback f) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
+private theorem preservesColimitsOfSize_pullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    PreservesColimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.pullback f) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
 
 /-- **Base change of `ℱ^{(m)}`**: for `g : T' ⟶ T`, `(ℙⁿ_g)^* ℱ^{(m)}_q ≅ ℱ^{(m)}_{g^* q}`,
 compatibly with the quotient maps out of `𝒪^{⊕ r}(m)`. -/
-theorem exists_pullback_presentationCokernel_iso (m : ℕ) {T' T : Scheme.{u}} (g : T' ⟶ T)
+theorem exists_pullback_presentationCokernel_iso (m : ℕ) {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     {k : ℕ} (q : Grassmannian.QuotientPresentation T k (freeRank.{u} n r m)) :
-    ∃ e : (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (presentationCokernel m q) ≅
+    ∃ e : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (presentationCokernel m q) ≅
         presentationCokernel m (Grassmannian.pullbackPresentation g q),
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (presentationCokernelπ m q) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (presentationCokernelπ m q) ≫
           e.hom =
         (freeTwistPullbackIso n r g m).hom ≫
           presentationCokernelπ m (Grassmannian.pullbackPresentation g q) := by
@@ -291,37 +293,37 @@ theorem exists_pullback_presentationCokernel_iso (m : ℕ) {T' T : Scheme.{u}} (
   have := preservesColimitsOfSize_pullback (projectiveSpaceOver n T' ↘ T')
   let A := (Stacks.Modules.pullbackSquareIso _ _ _ _
     (isPullback_projectiveSpaceOverMap n g).w).app (kernel q.map)
-  have hc : Epi ((Scheme.Modules.pullback (projectiveSpaceOver n T' ↘ T')).map
+  have hc : Epi ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T' ↘ T')).map
       (kernelPullbackMap g q)) :=
     inferInstance
-  have h : A.hom ≫ (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+  have h : A.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
         (presentationTwistMap m q) ≫ (freeTwistPullbackIso n r g m).hom =
-      (Scheme.Modules.pullback (projectiveSpaceOver n T' ↘ T')).map (kernelPullbackMap g q) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T' ↘ T')).map (kernelPullbackMap g q) ≫
         presentationTwistMap m (Grassmannian.pullbackPresentation g q) := by
     refine (pullbackSquareIso_hom_app_comp_frameAdjoint m g (kernel.ι q.map)).trans ?_
     rw [← kernelPullbackMap_ι]
     exact frameAdjoint_comp m _ _
   obtain ⟨e₂, he₂⟩ := @exists_cokernel_iso_of_comp _ _ _ _ _ _ _ _ _ _ A.hom
     (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom A)) _ hc (freeTwistPullbackIso n r g m) h
-  refine ⟨PreservesCokernel.iso (Scheme.Modules.pullback (projectiveSpaceOverMap n g))
+  refine ⟨PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g))
     (presentationTwistMap m q) ≪≫ e₂, ?_⟩
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ e₂.hom) (PreservesCokernel.π_iso_hom
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)) (presentationTwistMap m q))).trans he₂)
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)) (presentationTwistMap m q))).trans he₂)
 
 /-- **`ℱ^{(m)}_q` only depends on the isomorphism class of `q`**: isomorphic presentations have
 isomorphic twisted families, under `𝒪^{⊕ r}(m)`. -/
-theorem exists_presentationCokernel_iso_of_isomorphic (m : ℕ) {T : Scheme.{u}} {k : ℕ}
+theorem exists_presentationCokernel_iso_of_isomorphic (m : ℕ) {T : AlgebraicGeometry.Scheme.{u}} {k : ℕ}
     {q q' : Grassmannian.QuotientPresentation T k (freeRank.{u} n r m)} (h : q.Isomorphic q') :
     ∃ e : presentationCokernel m q ≅ presentationCokernel m q',
       presentationCokernelπ m q ≫ e.hom = presentationCokernelπ m q' := by
   obtain ⟨eT, heT⟩ := h
   have := preservesColimitsOfSize_pullback (projectiveSpaceOver n T ↘ T)
   have hc := epi_kernelLiftOfIso (C := T.Modules) q.map q'.map eT heT
-  have hpc := @Functor.map_epi _ _ _ _ (Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T))
+  have hpc := @Functor.map_epi _ _ _ _ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T))
     inferInstance _ _ _ hc
   have h : 𝟙 _ ≫ presentationTwistMap m q ≫ (Iso.refl _).hom =
-      (Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).map
         (kernelLiftOfIso (C := T.Modules) q.map q'.map eT heT) ≫ presentationTwistMap m q' :=
     (Category.id_comp _).trans ((Category.comp_id _).trans
       ((congrArg (frameAdjoint m)
@@ -334,3 +336,4 @@ theorem exists_presentationCokernel_iso_of_isomorphic (m : ℕ) {T : Scheme.{u}}
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

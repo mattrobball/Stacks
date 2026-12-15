@@ -47,18 +47,20 @@ sectionwise kernel has the same component.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The defining ideal sheaf of a closed immersion of schemes is quasi-coherent.** -/
-theorem isQuasicoherent_definingIdealOfHom {Z U : Scheme.{u}} (j : Z ⟶ U)
+theorem isQuasicoherent_definingIdealOfHom {Z U : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ U)
     [_root_.AlgebraicGeometry.IsClosedImmersion j] :
     SheafOfModules.IsQuasicoherent
       (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom j).toSheafOfModules :=
@@ -108,3 +110,4 @@ theorem definingIdealOfHom_obj_selfChart_eq_openChartIdeal (U : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

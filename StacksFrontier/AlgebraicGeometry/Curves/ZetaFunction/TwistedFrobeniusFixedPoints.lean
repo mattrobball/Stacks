@@ -45,23 +45,23 @@ variable {Ω : Type u} [Field Ω]
 
 /-- The structural map `Ω → 𝒪_{X, x}` is natural along morphisms of schemes over `Ω`. -/
 theorem fieldToStalk_comp_stalkMap {X Y : Scheme.{u}} (e : X ⟶ Y) (gY : Y ⟶ Spec (.of Ω))
-    (x : X) : fieldToStalk gY (e.base x) ≫ e.stalkMap x = fieldToStalk (e ≫ gY) x := by
+    (x : X) : AlgebraicGeometry.fieldToStalk gY (e.base x) ≫ e.stalkMap x = AlgebraicGeometry.fieldToStalk (e ≫ gY) x := by
   have h : Y.presheaf.germ ⊤ (e.base x) trivial ≫ e.stalkMap x =
       e.appTop ≫ X.presheaf.germ ⊤ x trivial :=
     Scheme.Hom.germ_stalkMap e ⊤ x trivial
-  simp only [fieldToStalk, Scheme.Hom.comp_appTop, Category.assoc]
+  simp only [AlgebraicGeometry.fieldToStalk, Scheme.Hom.comp_appTop, Category.assoc]
   rw [h]
 
 /-- The structural map `Ω → 𝒪_{X, x}` of `X` over `Spec Ω` twisted by a ring endomorphism `F`
 of `Ω` is `F` followed by the structural map. -/
 theorem fieldToStalk_comp_specMap {X : Scheme.{u}} (g : X ⟶ Spec (.of Ω)) (F : Ω →+* Ω)
     (x : X) :
-    fieldToStalk (g ≫ Spec.map (CommRingCat.ofHom F)) x =
-      CommRingCat.ofHom F ≫ fieldToStalk g x := by
-  simp only [fieldToStalk, Scheme.Hom.comp_appTop, Scheme.ΓSpecIso_inv_naturality_assoc,
+    AlgebraicGeometry.fieldToStalk (g ≫ Spec.map (CommRingCat.ofHom F)) x =
+      CommRingCat.ofHom F ≫ AlgebraicGeometry.fieldToStalk g x := by
+  simp only [AlgebraicGeometry.fieldToStalk, Scheme.Hom.comp_appTop, Scheme.ΓSpecIso_inv_naturality_assoc,
     Category.assoc]
 
-variable {C : Scheme.{u}} [IsIntegral C] (g : C ⟶ Spec (.of Ω)) (Ψ : C ≅ C) (F : Ω →+* Ω)
+variable {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] (g : C ⟶ Spec (.of Ω)) (Ψ : C ≅ C) (F : Ω →+* Ω)
   (hΨ : Ψ.hom ≫ g = g ≫ Spec.map (CommRingCat.ofHom F))
 
 include hΨ in
@@ -78,8 +78,8 @@ theorem functionFieldRingEquivOfIso_algebraMap_apply (c : Ω) :
     Stacks.Chow.functionFieldRingEquivOfIso_algebraMap,
     Stacks.BombieriStepanov.algebraMap_functionFieldAlgebra g (Ψ.hom.base η)]
   congr 1
-  have h : (fieldToStalk g η).hom (F c) =
-      Ψ.hom.stalkMap η ((fieldToStalk g (Ψ.hom.base η)).hom c) := by
+  have h : (AlgebraicGeometry.fieldToStalk g η).hom (F c) =
+      Ψ.hom.stalkMap η ((AlgebraicGeometry.fieldToStalk g (Ψ.hom.base η)).hom c) := by
     rw [← CommRingCat.comp_apply, fieldToStalk_comp_stalkMap, hΨ, fieldToStalk_comp_specMap]
     rfl
   rw [h, Stacks.Chow.stalkRingEquivOfIso_apply, Stacks.Chow.stalkIsoOfIso_hom_stalkMap_apply]
@@ -105,7 +105,7 @@ end Constants
 section Curve
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g]
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g]
 
 omit [IsAlgClosed Ω] [IsProper g] [Smooth g] in
 include g in
@@ -121,7 +121,7 @@ theorem ne_genericPoint_of_isClosed {x : C} (hx : IsClosed ({x} : Set C)) :
     have hb : b ∈ ({genericPoint C} : Set C) := huniv ▸ Set.mem_univ b
     rw [Set.mem_singleton_iff] at ha hb
     rw [ha, hb]⟩
-  have h1 := IsCurve.topologicalKrullDim_eq_one (k := Ω) (f := g)
+  have h1 := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := Ω) (f := g)
   have h2 := topologicalKrullDim_zero_of_discreteTopology C
   rw [h1] at h2
   exact absurd h2 (by decide)
@@ -132,11 +132,11 @@ include g in
 theorem coheight_eq_one_of_isClosed {x : C} (hx : IsClosed ({x} : Set C)) : coheight x = 1 :=
   AlgebraicGeometry.IsCurve.coheight_eq_one g (ne_genericPoint_of_isClosed g hx)
 
-omit [IsProper g] [IsCurve Ω g] in
+omit [IsProper g] [AlgebraicGeometry.IsCurve Ω g] in
 /-- At a closed point the structural map `Ω → κ(x)` is bijective. -/
 theorem bijective_fieldToResidue {x : C} (hx : IsClosed ({x} : Set C)) :
-    Function.Bijective (fieldToResidue g x).hom := by
-  let : Algebra Ω (C.residueField x) := (fieldToResidue g x).hom.toAlgebra
+    Function.Bijective (AlgebraicGeometry.fieldToResidue g x).hom := by
+  let : Algebra Ω (C.residueField x) := (AlgebraicGeometry.fieldToResidue g x).hom.toAlgebra
   have : Algebra.FiniteType Ω (C.residueField x) :=
     Stacks.EtaleCohomology.finiteType_fieldToResidue g x hx
   have : Module.Finite Ω (C.residueField x) :=
@@ -151,14 +151,14 @@ theorem exists_one_le_ord_sub [IsLocallyNoetherian C] {x : C} (hx : IsClosed ({x
     ∃ c : Ω, a = algebraMap Ω C.functionField c ∨
       1 ≤ C.ord (a - algebraMap Ω C.functionField c) x := by
   let := Stacks.BombieriStepanov.functionFieldAlgebra g
-  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed Ω g hx
+  have := AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed Ω g hx
   obtain ⟨s, rfl⟩ := (Scheme.exists_algebraMap_eq_iff_ord_nonneg a).mpr ha
   obtain ⟨c, hc⟩ := (bijective_fieldToResidue g hx).2 (C.residue x s)
   refine ⟨c, ?_⟩
-  set d := s - (fieldToStalk g x).hom c with hd
+  set d := s - (AlgebraicGeometry.fieldToStalk g x).hom c with hd
   have hdm : d ∈ IsLocalRing.maximalIdeal (C.presheaf.stalk x) := by
     rw [← IsLocalRing.residue_eq_zero_iff, hd, map_sub, sub_eq_zero]
-    change C.residue x s = (fieldToStalk g x ≫ C.residue x).hom c
+    change C.residue x s = (AlgebraicGeometry.fieldToStalk g x ≫ C.residue x).hom c
     exact hc.symm
   have heq : algebraMap (C.presheaf.stalk x) C.functionField s - algebraMap Ω C.functionField c =
       algebraMap (C.presheaf.stalk x) C.functionField d := by
@@ -175,7 +175,7 @@ end Curve
 section Finite
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g] (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] (n : ℕ)
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] (n : ℕ)
   (hn : 0 < n) (Ψ : C ≅ C)
   (hΨ : Ψ.hom ≫ g = g ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p n)))
 

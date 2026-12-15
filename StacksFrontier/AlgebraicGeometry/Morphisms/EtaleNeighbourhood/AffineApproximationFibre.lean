@@ -54,25 +54,27 @@ affine Noetherian case, which is exactly the case the limit argument asks for, a
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A fibre is geometrically irreducible exactly when its number of geometrically irreducible
 components is one: both say that the base change of the fibre to a separable closure of the
 residue field is irreducible. -/
 @[ega "IV 4.5.2" "more general"]
 private theorem geometricallyIrreducible_fiber_iff_componentCount_eq_one
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
-    GeometricallyIrreducible (f.fiberToSpecResidueField y) ↔
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) :
+    AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField y) ↔
       geometricIrreducibleComponentCount f y = 1 := by
   let k := Y.residueField y
   let ksep := SeparableClosure k
   let g := f.fiberToSpecResidueField y
-  let Z := pullback g (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))
-  have hgeom : GeometricallyIrreducible g ↔ IrreducibleSpace ↥Z := by
+  let Z := Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))
+  have hgeom : AlgebraicGeometry.GeometricallyIrreducible g ↔ IrreducibleSpace ↥Z := by
     simpa [Z] using
       (geometricallyIrreducible_tfae_of_isSepClosure k (f.fiber y) g ksep).out 1 3
   have hcount : geometricIrreducibleComponentCount f y = 1 ↔ IrreducibleSpace ↥Z := by
@@ -90,10 +92,10 @@ private theorem geometricallyIrreducible_fiber_iff_componentCount_eq_one
 /-- The locus of geometrically irreducible fibres is the level set at `1` of the number of
 geometrically irreducible components of the fibres, hence locally constructible by Tag 055B. -/
 @[ega "IV 9.7.7"]
-theorem isLocallyConstructible_geometricallyIrreducible_fiber {X Y : Scheme.{u}}
+theorem isLocallyConstructible_geometricallyIrreducible_fiber {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (hf : FinitePresentation f) :
     IsLocallyConstructible
-      {y : Y | GeometricallyIrreducible (f.fiberToSpecResidueField y)} := by
+      {y : Y | AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField y)} := by
   simp_rw [geometricallyIrreducible_fiber_iff_componentCount_eq_one]
   exact isLocallyConstructible_geometricIrreducibleComponentCount_fiber
     irreducibleComponentsLowerBoundAfterShrinking geometricallyIrreducibleAfterShrinking f hf 1
@@ -102,18 +104,18 @@ theorem isLocallyConstructible_geometricallyIrreducible_fiber {X Y : Scheme.{u}}
 compatible with base change and locally constructible, has an affine finite-type model satisfying
 `P` fibrewise. -/
 private theorem nonempty_finiteTypeAffineModel_of_fiber
-    (P : MorphismProperty Scheme.{u})
-    (hP : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), P f ↔ ∀ y, P (f.fiberToSpecResidueField y))
-    (hbc : ∀ {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y),
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), P f ↔ ∀ y, P (f.fiberToSpecResidueField y))
+    (hbc : ∀ {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y),
       IsPullback i f' f g → {y' : Y' | P (f'.fiberToSpecResidueField y')} =
         g ⁻¹' {y : Y | P (f.fiberToSpecResidueField y)})
-    (hloc : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsAffine X → IsAffine Y → IsLocallyNoetherian Y →
+    (hloc : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), AlgebraicGeometry.IsAffine X → AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsLocallyNoetherian Y →
       FinitePresentation f → IsLocallyConstructible {y : Y | P (f.fiberToSpecResidueField y)})
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
     (hf : FinitePresentation f) (hfib : P f) :
     Nonempty (FiniteTypeAffineModel P f) := by
-  have : LocallyOfFinitePresentation f := hf.1
-  have : QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
   obtain ⟨m, hm⟩ := exists_finiteTypeAffineModel_fiberwise
     (fun _ S' g => {y : S' | P (g.fiberToSpecResidueField y)})
     (fun _ hp => hbc _ _ _ _ hp) (fun _ _ g => hloc g)
@@ -125,21 +127,21 @@ geometrically irreducible fibres admits an affine finite-type model over a base 
 over `ℤ` whose fibres are geometrically irreducible as well. -/
 @[stacks 05FH]
 theorem exists_finiteTypeAffineModel_geometricallyIrreducible
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
-    (hf : FinitePresentation f) (hfib : GeometricallyIrreducible f) :
-    Nonempty (FiniteTypeAffineModel @GeometricallyIrreducible f) :=
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    (hf : FinitePresentation f) (hfib : AlgebraicGeometry.GeometricallyIrreducible f) :
+    Nonempty (FiniteTypeAffineModel @AlgebraicGeometry.GeometricallyIrreducible f) :=
   nonempty_finiteTypeAffineModel_of_fiber _
-    GeometricallyIrreducible.iff_geometricallyIrreducible_fiber
+    AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber
     geometricallyIrreducibleFiberLocus_eq_preimage_of_isPullback
     (fun g _ _ _ hg => isLocallyConstructible_geometricallyIrreducible_fiber g hg) f hf hfib
 
 /-- The locus of geometrically connected fibres pulls back exactly under an arbitrary cartesian
 square, because the number of geometric connected components of the fibres does (Tag 055F). -/
 private theorem geometricallyConnectedFiberLocus_eq_preimage_of_isPullback
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y)
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y)
     (h : IsPullback i f' f g) :
-    {y' : Y' | GeometricallyConnected (f'.fiberToSpecResidueField y')} =
-      g ⁻¹' {y : Y | GeometricallyConnected (f.fiberToSpecResidueField y)} := by
+    {y' : Y' | AlgebraicGeometry.GeometricallyConnected (f'.fiberToSpecResidueField y')} =
+      g ⁻¹' {y : Y | AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField y)} := by
   ext y'
   simp only [Set.mem_ofPred_eq, Set.mem_preimage,
     geometricallyConnected_iff_numGeometricConnectedComponents_eq_one]
@@ -149,10 +151,10 @@ private theorem geometricallyConnectedFiberLocus_eq_preimage_of_isPullback
 /-- The locus of geometrically connected fibres is the level set at `1` of the number of
 geometric connected components of the fibres, hence locally constructible by Tag 055I. -/
 @[ega "IV 9.7.7", ega "IV 9.7.9" "special case"]
-private theorem isLocallyConstructible_geometricallyConnected_fiber {X Y : Scheme.{u}}
+private theorem isLocallyConstructible_geometricallyConnected_fiber {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (hf : FinitePresentation f) :
     IsLocallyConstructible
-      {y : Y | GeometricallyConnected (f.fiberToSpecResidueField y)} := by
+      {y : Y | AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField y)} := by
   simp_rw [geometricallyConnected_iff_numGeometricConnectedComponents_eq_one]
   exact isLocallyConstructible_numGeometricConnectedComponents f hf 1
 
@@ -161,11 +163,11 @@ geometrically connected fibres admits an affine finite-type model over a base of
 over `ℤ` whose fibres are geometrically connected as well. -/
 @[stacks 05FI]
 theorem exists_finiteTypeAffineModel_geometricallyConnected
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
-    (hf : FinitePresentation f) (hfib : GeometricallyConnected f) :
-    Nonempty (FiniteTypeAffineModel @GeometricallyConnected f) :=
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    (hf : FinitePresentation f) (hfib : AlgebraicGeometry.GeometricallyConnected f) :
+    Nonempty (FiniteTypeAffineModel @AlgebraicGeometry.GeometricallyConnected f) :=
   nonempty_finiteTypeAffineModel_of_fiber _
-    GeometricallyConnected.iff_geometricallyConnected_fiber
+    AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber
     geometricallyConnectedFiberLocus_eq_preimage_of_isPullback
     (fun g _ _ _ hg => isLocallyConstructible_geometricallyConnected_fiber g hg) f hf hfib
 
@@ -180,12 +182,13 @@ constructibility over an affine Noetherian base is Tag 0579,
 `AlgebraicGeometry.isLocallyConstructible_geometricallyReduced_fiber_of_isAffine`. -/
 @[stacks 05FG, ega "IV 8.9.1" "(i), special case"]
 theorem exists_finiteTypeAffineModel_geometricallyReduced
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
-    (hf : FinitePresentation f) (hfib : GeometricallyReduced f) :
-    Nonempty (FiniteTypeAffineModel @GeometricallyReduced f) :=
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    (hf : FinitePresentation f) (hfib : AlgebraicGeometry.GeometricallyReduced f) :
+    Nonempty (FiniteTypeAffineModel @AlgebraicGeometry.GeometricallyReduced f) :=
   nonempty_finiteTypeAffineModel_of_fiber _
     GeometricallyReduced.iff_geometricallyReduced_fiber
     geometricallyReduced_fiber_set_eq_preimage_of_isPullback
     (fun g _ _ _ hg => isLocallyConstructible_geometricallyReduced_fiber_of_isAffine g hg) f hf hfib
 
 end AlgebraicGeometry
+end Stacks

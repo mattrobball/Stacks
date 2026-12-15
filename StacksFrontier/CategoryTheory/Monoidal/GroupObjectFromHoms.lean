@@ -33,6 +33,7 @@ here, so a consumer never mentions them.
 * `CategoryTheory.modObjOfHoms_hom_smul`: the same for the action.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CartesianMonoidalCategory MonoidalCategory
@@ -299,3 +300,4 @@ theorem isMonHom_of_homs {C : Type u} [Category.{v} C] [CartesianMonoidalCategor
 end CategoryTheory
 
 end
+end Stacks

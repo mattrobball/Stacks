@@ -70,6 +70,7 @@ isomorphism, are Tag 0EUS's `absolute_weak_normalization_initial` and
 * [Stacks Project, Tag 0EUR](https://stacks.math.columbia.edu/tag/0EUR)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
@@ -77,6 +78,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- For a tower `A → R → S`, the spectrum map of `A → S` is the composite of those of `R → S`
@@ -84,14 +86,14 @@ and `A → R`. -/
 public theorem specMap_composite
     (A R S : Type u) [CommRing A] [CommRing R] [CommRing S]
     [Algebra A R] [Algebra R S] [Algebra A S] [IsScalarTower A R S] :
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op =
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op ≫
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op := by
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op =
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op ≫
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op := by
   have h : CommRingCat.ofHom (algebraMap A S) =
       CommRingCat.ofHom (algebraMap A R) ≫ CommRingCat.ofHom (algebraMap R S) :=
     CommRingCat.hom_ext (IsScalarTower.algebraMap_eq A R S)
   rw [congrArg Quiver.Hom.op h]
-  simp only [op_comp, Scheme.Spec.map_comp]
+  simp only [op_comp, AlgebraicGeometry.Scheme.Spec.map_comp]
 
 /-- For a tower `A → R → S`, if `Spec R → Spec A` and `Spec S → Spec R` are universal
 homeomorphisms, so is `Spec S → Spec A`. -/
@@ -99,19 +101,19 @@ public theorem universalHomeomorphism_composite
     (A R S : Type u) [CommRing A] [CommRing R] [CommRing S]
     [Algebra A R] [Algebra R S] [Algebra A S] [IsScalarTower A R S]
     (hAR : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op))
     (hRS : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) := by
-  let : (topologically @IsHomeomorph).IsStableUnderComposition :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) := by
+  let : (AlgebraicGeometry.topologically @IsHomeomorph).IsStableUnderComposition :=
     AlgebraicGeometry.topologically_isStableUnderComposition _ (by
       intro X Y Z _ _ _ f g hf hg
       exact hg.comp hf)
-  let : ((topologically @IsHomeomorph).universally).IsStableUnderComposition :=
+  let : ((AlgebraicGeometry.topologically @IsHomeomorph).universally).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.universally _
   rw [specMap_composite A R S]
-  exact ⟨(topologically @IsHomeomorph).universally.comp_mem _ _
+  exact ⟨(AlgebraicGeometry.topologically @IsHomeomorph).universally.comp_mem _ _
     hRS.universally_isHomeomorph hAR.universally_isHomeomorph⟩
 
 /-- For a tower `A → R → S`, if `Spec R → Spec A` and `Spec S → Spec R` induce isomorphisms on
@@ -119,14 +121,14 @@ all residue fields, so does `Spec S → Spec A`. -/
 public theorem residueFieldIsomorphisms_composite
     (A R S : Type u) [CommRing A] [CommRing R] [CommRing S]
     [Algebra A R] [Algebra R S] [Algebra A S] [IsScalarTower A R S]
-    (hAR : ∀ z : Spec (.of R), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op).residueFieldMap z))
-    (hRS : ∀ z : Spec (.of S), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).residueFieldMap z)) :
-    ∀ z : Spec (.of S), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op).residueFieldMap z) := by
+    (hAR : ∀ z : AlgebraicGeometry.Spec (.of R), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op).residueFieldMap z))
+    (hRS : ∀ z : AlgebraicGeometry.Spec (.of S), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R S)).op).residueFieldMap z)) :
+    ∀ z : AlgebraicGeometry.Spec (.of S), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op).residueFieldMap z) := by
   intro z
-  rw [specMap_composite A R S, Scheme.residueFieldMap_comp]
+  rw [specMap_composite A R S, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' (hAR _) (hRS z)
 
 /-- If `R` is terminal in a full subcategory of `A`-algebras containing `R[X]/(s)`, then the
@@ -227,9 +229,9 @@ public theorem isAbsolutelyWeaklyNormalRing_of_isTerminal
         Polynomial.C (p : R.obj) * Polynomial.X - Polynomial.C y}
     have hB : IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A B) := by
       change UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
       have hRB : UniversalHomeomorphism
-          (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R.obj B)).op) := by
+          (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R.obj B)).op) := by
         simpa [B] using
           universalHomeomorphism_spec_quotient_of_pPower_mul
             (A := R.obj) x y p hp hxy
@@ -244,7 +246,7 @@ precisely when its underlying ring is absolutely weakly normal. -/
 public theorem isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (huniv : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     IsIso ((absoluteWeakNormalizationCategoryObject_isTerminal A).from
       (⟨CommAlgCat.of A B, huniv⟩ :
         AbsoluteWeakNormalizationCategory A)) ↔
@@ -261,16 +263,16 @@ public theorem isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNor
     let R := absoluteWeakNormalizationCategoryObject A
     have hR : IsAbsolutelyWeaklyNormalRing R.obj := isAbsolutelyWeaklyNormalRing_of_isTerminal A R T
     let fRing : B →+* R.obj := f.hom.hom.toRingHom
-    let fSpec : Spec (CommRingCat.of R.obj) ⟶ Spec (CommRingCat.of B) :=
-      Scheme.Spec.map (CommRingCat.ofHom fRing).op
-    let abSpec : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A) :=
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-    let arSpec : Spec (CommRingCat.of R.obj) ⟶ Spec (CommRingCat.of A) :=
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R.obj)).op
+    let fSpec : AlgebraicGeometry.Spec (CommRingCat.of R.obj) ⟶ AlgebraicGeometry.Spec (CommRingCat.of B) :=
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom fRing).op
+    let abSpec : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+    let arSpec : AlgebraicGeometry.Spec (CommRingCat.of R.obj) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R.obj)).op
     have hAR : UniversalHomeomorphism arSpec := R.property
     have hcomp : fSpec ≫ abSpec = arSpec := by
       dsimp [fSpec, abSpec, arSpec]
-      rw [← Spec.map_comp]
+      rw [← AlgebraicGeometry.Spec.map_comp]
       congr 1
       apply CommRingCat.hom_ext
       ext x
@@ -292,8 +294,8 @@ public theorem isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNor
         intro q
         obtain ⟨r, hr⟩ := hfHomeo.surjective q
         have hr' : PrimeSpectrum.comap fRingObj r = q := by
-          change (Spec.map (CommRingCat.ofHom fRing)) r = q at hr
-          rw [Spec.map_apply] at hr
+          change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom fRing)) r = q at hr
+          rw [AlgebraicGeometry.Spec.map_apply] at hr
           exact hr
         exact ⟨r, hr'⟩
       have hInjObj : Function.Injective fRingObj :=
@@ -307,16 +309,16 @@ public theorem isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNor
     let C : Subring R.obj := fRing.range
     let e : B ≃+* C := RingEquiv.ofBijective fRing.rangeRestrict
       ⟨fun x y hxy => hinj (congrArg Subtype.val hxy), RingHom.rangeRestrict_surjective fRing⟩
-    let cSpec : Spec (CommRingCat.of R.obj) ⟶ Spec (CommRingCat.of C) :=
-      Scheme.Spec.map (CommRingCat.ofHom C.subtype).op
-    let eSpec : Spec (CommRingCat.of C) ⟶ Spec (CommRingCat.of B) :=
-      Scheme.Spec.map (CommRingCat.ofHom e.toRingHom).op
+    let cSpec : AlgebraicGeometry.Spec (CommRingCat.of R.obj) ⟶ AlgebraicGeometry.Spec (CommRingCat.of C) :=
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.subtype).op
+    let eSpec : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ AlgebraicGeometry.Spec (CommRingCat.of B) :=
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom e.toRingHom).op
     have hfactor : cSpec ≫ eSpec = fSpec := by
       dsimp [cSpec, eSpec, fSpec]
-      rw [← Spec.map_comp]
+      rw [← AlgebraicGeometry.Spec.map_comp]
       rfl
-    have hIsoSpec : IsIso (Spec.map (CommRingCat.ofHom e.toRingHom)) :=
-      (isIso_SpecMap_iff).2 e.bijective
+    have hIsoSpec : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom)) :=
+      (AlgebraicGeometry.isIso_SpecMap_iff).2 e.bijective
     have : IsIso eSpec := by
       dsimp [eSpec]
       exact hIsoSpec
@@ -333,7 +335,7 @@ public theorem isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNor
     have hsurj : Function.Surjective fRing := by
       by_contra hsurj
       let : UniversalHomeomorphism
-          (Scheme.Spec.map (CommRingCat.ofHom C.subtype).op) := hCSpec
+          (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.subtype).op) := hCSpec
       rcases exists_special_element_of_universalHomeomorphism C
           (by intro htop; exact hsurj (RingHom.range_eq_top.mp htop)) with
         ⟨b, hb, hb2, hb3⟩ | ⟨p, hp, b, hb, hpb, hbp⟩
@@ -376,3 +378,4 @@ public theorem isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNor
 end AlgebraicGeometry
 
 end
+end Stacks

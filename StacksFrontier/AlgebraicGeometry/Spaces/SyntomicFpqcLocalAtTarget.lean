@@ -33,15 +33,17 @@ on the base (**Stacks 02VK**).
 * [Stacks Project, Tag 02VK](https://stacks.math.columbia.edu/tag/02VK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0428.**  Syntomicity of a morphism of algebraic spaces over `S` is local on the
 base for the fpqc topology of Stacks 03YH. -/
@@ -50,10 +52,11 @@ instance syntomic_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) => IsSyntomic B S hS f.hom)
       (Topology.precoverage.{u, v} .fpqc B S hS) :=
-  isLocalAtTarget_fpqc_of_schemes B S hS (@Syntomic.{u} : MorphismProperty Scheme.{u})
+  isLocalAtTarget_fpqc_of_schemes B S hS (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     syntomic_isEtaleLocalOnSourceAndTarget
     fun g hg => have := hg; syntomic_of_etale g
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

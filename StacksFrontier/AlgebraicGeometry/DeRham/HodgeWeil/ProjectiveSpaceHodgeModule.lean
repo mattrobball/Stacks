@@ -92,49 +92,49 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom (pullback.diagonal (termi
 /-- Čech cohomology computes the cohomology of `Ωᵖ_{X/S}` read over `f⁻¹𝒪_S`. -/
 theorem cechComputes_deRhamTerm_formsAlgebras (p : ℕ) :
     Stacks.Cech.Hypercohomology.CechComputes
-      (SheafOfModules.baseRingedSpace
+      (AlgebraicGeometry.SheafOfModules.baseRingedSpace
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).sheaf
       (Stacks.Cech.Hypercohomology.singlePlus
-        (SheafOfModules.baseRingedSpace
+        (AlgebraicGeometry.SheafOfModules.baseRingedSpace
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).sheaf
-        (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0) :=
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
+        (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0) :=
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
   Stacks.Cech.Hypercohomology.cechComputesSheaf_restrictScalars_of_isQuasicoherent X
-    (SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap f))
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ))
+    (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := AlgebraicGeometry.inverseImageStructureMap f))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))
 
 /-- Čech cohomology computes the cohomology of `Ωᵖ_{X/S}` as an `𝒪_X`-module. -/
 theorem cechComputesSheaf_relativeDifferentialForms (p : ℕ) :
     Stacks.Cech.Hypercohomology.CechComputesSheaf X.sheaf
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) :=
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) :=
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
   Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))
 
 /-- **`H^q(X, Ω^p_{X/S})` in the module realization is the Čech hypercohomology of `Ω^p_{X/S}` as
 an `𝒪_X`-module**: the two models of derived global sections over `f⁻¹𝒪_S`, followed by the
 identification of Čech cocycles across restriction of scalars along `f⁻¹𝒪_S ⟶ 𝒪_X`. -/
 def hodgeComponentCechEquiv (p q : ℕ) :
-    SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ) ≃+
+    AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ) ≃+
       Stacks.Cech.Hypercohomology.hypercohomology X.sheaf
         (Stacks.Cech.Hypercohomology.singlePlus X.sheaf
-          (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0) q :=
-  haveI := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0) q :=
+  haveI := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
   ((DerivedCategory.homologyFunctor _ (q : ℤ)).mapIso
     ((Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIsoBaseSections
-      (SheafOfModules.baseRingedSpace
+      (AlgebraicGeometry.SheafOfModules.baseRingedSpace
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).app
       (Stacks.Cech.Hypercohomology.singlePlus
-        (SheafOfModules.baseRingedSpace
+        (AlgebraicGeometry.SheafOfModules.baseRingedSpace
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).sheaf
-        (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)
+        (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)
           0))).symm.toLinearEquiv.toAddEquiv.trans
     (Stacks.Cech.Hypercohomology.restrictScalarsCechEquiv
-      (SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := inverseImageStructureMap f))
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
+      (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := AlgebraicGeometry.inverseImageStructureMap f))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
       (cechComputes_deRhamTerm_formsAlgebras f p)
       (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q)
 
 omit [IsAffineHom (pullback.diagonal (terminal.from X))] in
 /-- **Multiplication by a global function of `f⁻¹𝒪_S`, read over `f⁻¹𝒪_S`**: restricting the
@@ -144,87 +144,87 @@ theorem restrictScalars_map_smulHom_underlyingRingHom
     (s : ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf).obj.obj (op ⊤))
     (F : X.Modules) :
     (_root_.SheafOfModules.restrictScalars
-        (SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-          (φ := inverseImageStructureMap f))).map
+        (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+          (φ := AlgebraicGeometry.inverseImageStructureMap f))).map
         (Stacks.Cohomology.InvertibleDerived.smulHom (X := X.toRingedSpace)
-          (((SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-            (φ := inverseImageStructureMap f)).hom.app (op ⊤)).hom s) F) =
-      Stacks.Cohomology.InvertibleDerived.smulHom (X := SheafOfModules.baseRingedSpace
+          (((AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+            (φ := AlgebraicGeometry.inverseImageStructureMap f)).hom.app (op ⊤)).hom s) F) =
+      Stacks.Cohomology.InvertibleDerived.smulHom (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace
           (X := X.toRingedSpace) ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)) s
         ((_root_.SheafOfModules.restrictScalars
-          (SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-            (φ := inverseImageStructureMap f))).obj F) := by
+          (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+            (φ := AlgebraicGeometry.inverseImageStructureMap f))).obj F) := by
   refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V =>
     ModuleCat.hom_ext (LinearMap.ext fun y => ?_))
   have h := ConcreteCategory.congr_hom
-    ((SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-      (φ := inverseImageStructureMap f)).hom.naturality (homOfLE (le_top : V.unop ≤ ⊤)).op) s
+    ((AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+      (φ := AlgebraicGeometry.inverseImageStructureMap f)).hom.naturality (homOfLE (le_top : V.unop ≤ ⊤)).op) s
   exact (congrArg (fun r : (ringSheaf X.sheaf).obj.obj V =>
     (r • (show F.val.obj V from y) : F.val.obj V)) h).symm
 
 /-- **The comparison `hodgeComponentCechEquiv` is semilinear** along the structure map
 `Γ(X, f⁻¹𝒪_S) ⟶ Γ(X, 𝒪_X)`. -/
 theorem hodgeComponentCechEquiv_smul (p q : ℕ) (s : hodgeBaseRing f)
-    (x : SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ)) :
+    (x : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ)) :
     hodgeComponentCechEquiv f p q (s • x) =
       (show Stacks.Cohomology.CechSheaf.SectionRing (ringSheaf X.sheaf) ⊤ from
-        ((SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-          (φ := inverseImageStructureMap f)).hom.app (op ⊤)).hom s) •
+        ((AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+          (φ := AlgebraicGeometry.inverseImageStructureMap f)).hom.app (op ⊤)).hom s) •
         hodgeComponentCechEquiv f p q x := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
   let e := ((DerivedCategory.homologyFunctor _ (q : ℤ)).mapIso
     ((Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIsoBaseSections
-      (SheafOfModules.baseRingedSpace
+      (AlgebraicGeometry.SheafOfModules.baseRingedSpace
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).app
       (Stacks.Cech.Hypercohomology.singlePlus
-        (SheafOfModules.baseRingedSpace
+        (AlgebraicGeometry.SheafOfModules.baseRingedSpace
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).sheaf
-        (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0))).symm
+        (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0))).symm
   have he : e.hom.hom (s • x) = (show Stacks.Cohomology.CechSheaf.SectionRing
-      (structureSheafRing (SheafOfModules.baseRingedSpace
+      (structureSheafRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))) ⊤ from s) • e.hom.hom x :=
     e.hom.hom.map_smul _ x
   have h1 := Stacks.Cech.Hypercohomology.restrictScalarsCechEquiv_hypercohomologyMap
-    (SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := inverseImageStructureMap f))
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
+    (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := AlgebraicGeometry.inverseImageStructureMap f))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
     (Stacks.Cohomology.InvertibleDerived.smulHom (X := X.toRingedSpace)
-      (((SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-        (φ := inverseImageStructureMap f)).hom.app (op ⊤)).hom s)
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
+      (((AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+        (φ := AlgebraicGeometry.inverseImageStructureMap f)).hom.app (op ⊤)).hom s)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
     (cechComputes_deRhamTerm_formsAlgebras f p)
     (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
     (cechComputes_deRhamTerm_formsAlgebras f p)
     (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q (e.hom.hom x)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q (e.hom.hom x)
   have h2 := Stacks.Cech.Hypercohomology.hypercohomologyMap_smulHom
-    (X := SheafOfModules.baseRingedSpace (X := X.toRingedSpace)
+    (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace (X := X.toRingedSpace)
       ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)) s
-    ((_root_.SheafOfModules.restrictScalars (SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-      (φ := inverseImageStructureMap f))).obj (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) 0
+    ((_root_.SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+      (φ := AlgebraicGeometry.inverseImageStructureMap f))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) 0
     (cechComputes_deRhamTerm_formsAlgebras f p) _ (e.hom.hom x)
   have h3 := Stacks.Cech.Hypercohomology.hypercohomologyMap_smulHom (X := X.toRingedSpace)
-    (((SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
-      (φ := inverseImageStructureMap f)).hom.app (op ⊤)).hom s)
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
+    (((AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace)
+      (φ := AlgebraicGeometry.inverseImageStructureMap f)).hom.app (op ⊤)).hom s)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
     (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q
     (hodgeComponentCechEquiv f p q x)
   have h4 := congrArg (fun g => Stacks.Cech.Hypercohomology.hypercohomologyMap
-      (SheafOfModules.baseRingedSpace
+      (AlgebraicGeometry.SheafOfModules.baseRingedSpace
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).sheaf
       (Stacks.Cech.Hypercohomology.singlePlusMapAt
-        (SheafOfModules.baseRingedSpace
+        (AlgebraicGeometry.SheafOfModules.baseRingedSpace
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).sheaf
         g 0) ((q : ℤ) + 0) (e.hom.hom x))
     (restrictScalars_map_smulHom_underlyingRingHom f s
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
   exact (congrArg (Stacks.Cech.Hypercohomology.restrictScalarsCechEquiv
-        (SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := inverseImageStructureMap f))
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
+        (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := AlgebraicGeometry.inverseImageStructureMap f))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
         (cechComputes_deRhamTerm_formsAlgebras f p)
         (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-          (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q)
         ((he.trans h2.symm).trans h4.symm)).trans
     (h1.trans h3)
 
@@ -233,51 +233,51 @@ same cocycle in the Čech hypercohomology of `Ωᵖ_{X/S}` as an `𝒪_X`-module
 theorem hodgeComponentCechEquiv_hodgeCechClass (p : ℕ) {q : ℕ} {I : Type u} (U : I → X.Opens)
     (hU : (⊤ : X.Opens) = ⨆ i, U i)
     (c : CechCochains.Cochain U (Stacks.Cohomology.CechSheaf.abSections
-      (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q)
+      (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q)
     (hc : CechCochains.cechD U (Stacks.Cohomology.CechSheaf.abSections
-      (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q c = 0) :
+      (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q c = 0) :
     hodgeComponentCechEquiv f p q (hodgeCechClass f U hU p c hc) =
       Stacks.Cech.Hypercohomology.cechCocycleClass U hU
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) c hc := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) c hc := by
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
   rw [hodgeCechClass_eq]
   exact (congrArg (Stacks.Cech.Hypercohomology.restrictScalarsCechEquiv
-      (SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := inverseImageStructureMap f))
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
+      (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := AlgebraicGeometry.inverseImageStructureMap f))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
       (cechComputes_deRhamTerm_formsAlgebras f p)
       (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q)
     (Iso.hom_inv_id_apply ((DerivedCategory.homologyFunctor _ (q : ℤ)).mapIso
       ((Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIsoBaseSections
-        (SheafOfModules.baseRingedSpace
+        (AlgebraicGeometry.SheafOfModules.baseRingedSpace
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).app
         (Stacks.Cech.Hypercohomology.singlePlus
-          (SheafOfModules.baseRingedSpace
+          (AlgebraicGeometry.SheafOfModules.baseRingedSpace
             ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).sheaf
-          (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0))) _)).trans
+          (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0))) _)).trans
     (Stacks.Cech.Hypercohomology.restrictScalarsCechEquiv_cechCocycleClassAt U hU
-      (SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := inverseImageStructureMap f))
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
+      (AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := X.toRingedSpace) (φ := AlgebraicGeometry.inverseImageStructureMap f))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
       (cechComputes_deRhamTerm_formsAlgebras f p)
       (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) c hc)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) c hc)
 
 /-- **Every class is the class of a Čech cocycle**, in `Hᵠ(X, Ωᵖ_{X/S})`: through
 `hodgeComponentCechEquiv`, a class is the class of a Čech cocycle of `Ωᵖ_{X/S}` on some open
 covering ([Stacks, Tag 01XD]). -/
 theorem exists_hodgeCechClass_eq (p q : ℕ)
-    (x : SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ)) :
+    (x : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ)) :
     ∃ (J : Type u) (V : J → X.Opens) (hV : (⊤ : X.Opens) = ⨆ j, V j)
       (c : CechCochains.Cochain V (Stacks.Cohomology.CechSheaf.abSections
-        (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q)
+        (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q)
       (hc : CechCochains.cechD V (Stacks.Cohomology.CechSheaf.abSections
-        (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q c = 0),
+        (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q c = 0),
       hodgeCechClass f V hV p c hc = x := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
   obtain ⟨J, V, hV, c, hc, h⟩ := Stacks.Cech.Hypercohomology.exists_cechCocycleClassAt_eq
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0
     (Stacks.Cech.Hypercohomology.cechComputesSheaf_of_isQuasicoherent X
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q (hodgeComponentCechEquiv f p q x)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) q (hodgeComponentCechEquiv f p q x)
   exact ⟨J, V, hV, c, hc, (hodgeComponentCechEquiv f p q).injective
     ((hodgeComponentCechEquiv_hodgeCechClass f p V hV c hc).trans h)⟩
 
@@ -286,32 +286,32 @@ theorem hodgeCechClass_refinementMap (p : ℕ) {q : ℕ} {I J : Type u} (U : I �
     (hU : (⊤ : X.Opens) = ⨆ i, U i) (V : J → X.Opens) (hV : (⊤ : X.Opens) = ⨆ j, V j)
     (r : J → I) (hr : ∀ j, V j ≤ U (r j))
     (c : CechCochains.Cochain U (Stacks.Cohomology.CechSheaf.abSections
-      (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q)
+      (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q)
     (hc : CechCochains.cechD U (Stacks.Cohomology.CechSheaf.abSections
-      (SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q c = 0) :
+      (AlgebraicGeometry.SheafOfModules.deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) q c = 0) :
     hodgeCechClass f V hV p (CechCochains.refinementMap U V r hr _ q c)
         (by rw [← CechCochains.refinementMap_cechD, hc, map_zero]) =
       hodgeCechClass f U hU p c hc :=
   (hodgeComponentCechEquiv f p q).injective
     ((hodgeComponentCechEquiv_hodgeCechClass f p V hV _ _).trans
       ((Stacks.Cech.Hypercohomology.cechCocycleClassAt_refinement U hU
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0 V hV r hr c hc).trans
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) 0 V hV r hr c hc).trans
         (hodgeComponentCechEquiv_hodgeCechClass f p U hU c hc).symm))
 
 /-- **The comparison `hodgeComponentCechEquiv` carries the cup product of the Weil data to the Čech
 cup product along the wedge product**, up to the Koszul sign `(-1)^{q p'}`:
 `x ∪ y ↦ (-1)^{q p'} · (x ∪ y)` for `x ∈ H^q(X, Ωᵖ)` and `y ∈ H^{q'}(X, Ω^{p'})`. -/
 theorem hodgeComponentCechEquiv_hodgeCohomologyCup (p p' q q' : ℕ)
-    (x : SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ))
-    (y : SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p' (q' : ℤ)) :
+    (x : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ))
+    (y : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p' (q' : ℤ)) :
     hodgeComponentCechEquiv f (p + p') (q + q')
-        (SheafOfModules.reindexHodgeDeg (formsAlgebras f) (Nat.cast_add q q').symm
-          (SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p p' q q' x y)) =
+        (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg (formsAlgebras f) (Nat.cast_add q q').symm
+          (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p p' q q' x y)) =
       (((q : ℤ) * p').negOnePow : ℤ) •
         Stacks.Cech.Hypercohomology.cup X.sheaf (cechComputesSheaf_relativeDifferentialForms f p)
           (cechComputesSheaf_relativeDifferentialForms f p')
           (Stacks.Cech.Hypercohomology.singlePairing (Stacks.Cech.Hypercohomology.bilinearPairing
-            ((Scheme.Hom.relativeDifferentialFormsAlgebra f).mul (p : ℤ) (p' : ℤ))))
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mul (p : ℤ) (p' : ℤ))))
           q q' ((q + q' : ℕ) : ℤ) (by push_cast; rfl) (hodgeComponentCechEquiv f p q x)
           (hodgeComponentCechEquiv f p' q' y) := by
   obtain ⟨J, V, hV, c, hc, rfl⟩ := exists_hodgeCechClass_eq f p q x
@@ -319,11 +319,11 @@ theorem hodgeComponentCechEquiv_hodgeCohomologyCup (p p' q q' : ℕ)
   have hW := Stacks.Cech.Hypercohomology.iSup_inf_eq_top V hV V' hV'
   rw [← hodgeCechClass_refinementMap f p V hV _ hW Prod.fst (fun _ => inf_le_left) c hc,
     ← hodgeCechClass_refinementMap f p' V' hV' _ hW Prod.snd (fun _ => inf_le_right) e he,
-    hodgeCohomologyCup_hodgeCechClass, SheafOfModules.reindexHodgeDeg_zsmul]
+    hodgeCohomologyCup_hodgeCechClass, AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_zsmul]
   have hre : ∀ {a b : ℤ} (h : a = b)
-      (z : SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) (p + p') a),
-      SheafOfModules.reindexHodgeDeg (formsAlgebras f) h.symm
-        (SheafOfModules.reindexHodgeDeg (formsAlgebras f) h z) = z := by
+      (z : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) (p + p') a),
+      AlgebraicGeometry.SheafOfModules.reindexHodgeDeg (formsAlgebras f) h.symm
+        (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg (formsAlgebras f) h z) = z := by
     intro a b h z
     subst h
     rfl
@@ -332,7 +332,7 @@ theorem hodgeComponentCechEquiv_hodgeCohomologyCup (p p' q q' : ℕ)
   exact congrArg _ (Stacks.Cech.Hypercohomology.cup_cechCocycleClass _ hW
     (cechComputesSheaf_relativeDifferentialForms f p)
     (cechComputesSheaf_relativeDifferentialForms f p')
-    ((Scheme.Hom.relativeDifferentialFormsAlgebra f).mul (p : ℤ) (p' : ℤ)) _ _ _ _).symm
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mul (p : ℤ) (p' : ℤ)) _ _ _ _).symm
 
 end Groups
 
@@ -344,10 +344,10 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 `L ∈ Pic(X)`, for the cup product on Hodge cohomology: `c⁰ = 1` and `c^{p+1} = cᵖ ∪ c₁^{Hodge}(L)`,
 read in bidegree `(p + 1, p + 1)`. -/
 noncomputable def hodgeFirstChernClassPow (L : Stacks.Picard.ofScheme X) :
-    (p : ℕ) → SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (p : ℤ)
+    (p : ℕ) → AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p (p : ℤ)
   | 0 => hodgeOne (formsAlgebras f)
-  | p + 1 => SheafOfModules.reindexHodgeDeg (formsAlgebras f) (by push_cast; rfl)
-      (SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p 1 (p : ℤ) 1
+  | p + 1 => AlgebraicGeometry.SheafOfModules.reindexHodgeDeg (formsAlgebras f) (by push_cast; rfl)
+      (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p 1 (p : ℤ) 1
         (hodgeFirstChernClassPow L p) (hodgeFirstChernClassModule f L))
 
 /-- The zeroth cup power `c₁^{Hodge}(L)⁰` of the Hodge first Chern class is the unit class. -/
@@ -359,31 +359,31 @@ theorem hodgeFirstChernClassPow_zero (L : Stacks.Picard.ofScheme X) :
 read in bidegree `(p + 1, p + 1)`. -/
 theorem hodgeFirstChernClassPow_succ (L : Stacks.Picard.ofScheme X) (p : ℕ) :
     hodgeFirstChernClassPow f L (p + 1) =
-      SheafOfModules.reindexHodgeDeg (formsAlgebras f) (by push_cast; rfl)
-        (SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p 1 (p : ℤ) 1
+      AlgebraicGeometry.SheafOfModules.reindexHodgeDeg (formsAlgebras f) (by push_cast; rfl)
+        (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p 1 (p : ℤ) 1
           (hodgeFirstChernClassPow f L p) (hodgeFirstChernClassModule f L)) :=
   rfl
 
 /-- **`c₁^{Hodge}(L)¹ = c₁^{Hodge}(L)`**: the unit is a left unit for the cup product. -/
 theorem hodgeFirstChernClassPow_one (L : Stacks.Picard.ofScheme X) :
     hodgeFirstChernClassPow f L 1 = hodgeFirstChernClassModule f L :=
-  eq_of_heq ((SheafOfModules.reindexHodgeDeg_heq (formsAlgebras f) _ _).trans
+  eq_of_heq ((AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq (formsAlgebras f) _ _).trans
     (hodgeOne_hodgeCohomologyCup_heq (formsAlgebras f) 1 1 (hodgeFirstChernClassModule f L)))
 
 /-- The cup product of the zero class with any class is zero. -/
 theorem hodgeCohomologyCup_zero_left (p p' : ℕ) (q q' : ℤ)
-    (ζ : SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p' q') :
-    SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p p' q q' 0 ζ = 0 := by
-  have h := SheafOfModules.hodgeCupProduct_add_left (formsAlgebras f) p p' q q' 0 0 ζ
+    (ζ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) p' q') :
+    AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup (formsAlgebras f) p p' q q' 0 ζ = 0 := by
+  have h := AlgebraicGeometry.SheafOfModules.hodgeCupProduct_add_left (formsAlgebras f) p p' q q' 0 0 ζ
   rw [add_zero] at h
   exact left_eq_add.mp h
 
 /-- **The unit class is nonzero** as soon as `H⁰(X, Ω⁰_{X/S})` is: `1 ∪ x = x`. -/
 theorem hodgeOne_ne_zero
-    [Nontrivial (SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) 0 0)] :
+    [Nontrivial (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) 0 0)] :
     hodgeOne (formsAlgebras f) ≠ 0 := by
   intro h
-  obtain ⟨x, hx⟩ := exists_ne (0 : SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) 0 0)
+  obtain ⟨x, hx⟩ := exists_ne (0 : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) 0 0)
   have e := hodgeOne_hodgeCohomologyCup (formsAlgebras f) 0 0 x
   rw [h, hodgeCohomologyCup_zero_left] at e
   exact hx (e.symm.trans (by simp))
@@ -401,17 +401,17 @@ variable (k : Type u) [Field k] (r : ℕ)
 /-- **The scalars of Hodge cohomology of `ℙʳ_k` over `k` are the coefficients**: `c ∈ k`, read in
 `Γ(ℙʳ_k, π⁻¹𝒪_{Spec k})` and then in `Γ(ℙʳ_k, 𝒪)`, is the coefficient `c`. -/
 theorem underlyingRingHom_app_top_hodgeScalarsOverField (c : k) :
-    ((SheafOfModules.underlyingRingHom (X := (projectiveSpace k r).toRingedSpace)
-        (φ := inverseImageStructureMap (projToSpecCoeff k r))).hom.app (op ⊤)).hom
+    ((AlgebraicGeometry.SheafOfModules.underlyingRingHom (X := (projectiveSpace k r).toRingedSpace)
+        (φ := AlgebraicGeometry.inverseImageStructureMap (projToSpecCoeff k r))).hom.app (op ⊤)).hom
         (hodgeScalarsOverField (projToSpecCoeff k r) c) =
       coeffScalar k r c :=
   congrArg (fun g => g.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c))
-    (Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app (projToSpecCoeff k r))
+    (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app (projToSpecCoeff k r))
 
 /-- **`H^q(ℙʳ_k, Ωᵖ)` in the realization of the Weil data is `H^q(ℙʳ_k, Ωᵖ)` computed by right
 derived functors of sheaves of `𝒪`-modules**, as `k`-vector spaces. -/
 def projectiveHodgeComponentEquiv (p q : ℕ) :
-    SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p (q : ℤ) ≃ₗ[k]
+    AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p (q : ℤ) ≃ₗ[k]
       projectiveHodgeCohomology k r p q where
   toFun x := (projectiveHodgeCohomologyIso k r p q).inv.hom
     (hodgeComponentCechEquiv (projToSpecCoeff k r) p q x)
@@ -435,7 +435,7 @@ def projectiveHodgeComponentEquiv (p q : ℕ) :
 `H^q(ℙʳ_k, Ωᵖ) = 0` unless `p = q ≤ r`. -/
 theorem isZero_hodgeCohomologyComponent_projectiveSpace (p : ℕ) (q : ℤ)
     (h : (p : ℤ) ≠ q ∨ r < p) :
-    IsZero (SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p q) := by
+    IsZero (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p q) := by
   rcases lt_or_ge q 0 with hq | hq
   · exact isZero_hodgeCohomologyComponent_of_neg (formsAlgebras (projToSpecCoeff k r)) p hq
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hq
@@ -451,7 +451,7 @@ theorem isZero_hodgeCohomologyComponent_projectiveSpace (p : ℕ) (q : ℤ)
 `k`-vector space `Hᵖ(ℙʳ_k, Ωᵖ)` is free of rank one. -/
 theorem nonempty_basis_hodgeCohomologyComponent_projectiveSpace (p : ℕ) (hp : p ≤ r) :
     Nonempty (Module.Basis (Fin 1) k
-      (SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p
+      (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p
         (p : ℤ))) := by
   obtain ⟨b, -⟩ := exists_basis_projectiveHodgeChernPow k r p hp
   exact ⟨b.map (projectiveHodgeComponentEquiv k r p p).symm⟩
@@ -479,7 +479,7 @@ theorem hodgeFirstChernClassModule_projectiveTwistingSheafOne_ne_zero (hr : 1 �
     hodgeFirstChernClassModule (projToSpecCoeff k r) (projectiveTwistingSheafOnePicardClass k r) ≠
       0 := by
   intro h
-  have hc : Scheme.Hom.hodgeFirstChernClass (projToSpecCoeff k r)
+  have hc : AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass (projToSpecCoeff k r)
       (projectiveTwistingSheafOnePicardClass k r) = 0 :=
     (hodgeCohomologyOneIsoComponent_inv_hodgeFirstChernClassModule (projToSpecCoeff k r)
       (projectiveTwistingSheafOnePicardClass k r)).symm.trans
@@ -503,7 +503,7 @@ theorem hodgeFirstChernClassModule_projectiveTwistingSheafOne_ne_zero (hr : 1 �
       (e.trans (e2.trans (zero_smul _ _)))
   have h0 : projectiveHodgeFirstChernClassModule k r = 0 := by
     change Stacks.Cech.Hypercohomology.abelianToModuleH1 _
-      (Scheme.Hom.hodgeFirstChernClass (projToSpecCoeff k r)
+      (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass (projToSpecCoeff k r)
         (projectiveTwistingSheafOnePicardClass k r)) = 0
     rw [hc]
     exact hz
@@ -532,18 +532,18 @@ theorem cup_projectiveWedgePairing (p : ℕ)
       Stacks.Cech.Hypercohomology.cup (projectiveSpace k r).sheaf
         (cechComputesSheaf_projectiveForms k r p) (cechComputesSheaf_projectiveForms k r 1)
         (Stacks.Cech.Hypercohomology.singlePairing (Stacks.Cech.Hypercohomology.bilinearPairing
-          ((Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
             ((1 : ℕ) : ℤ))))
         p ((1 : ℕ) : ℤ) ((p + 1 : ℕ) : ℤ) (by push_cast; rfl) x
         (Stacks.Cech.Hypercohomology.hypercohomologyMap (projectiveSpace k r).sheaf
           (Stacks.Cech.Hypercohomology.singlePlusMap (projectiveSpace k r).sheaf
-            (Scheme.Modules.exteriorGenerator
-              (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1 c) := by
+            (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1 c) := by
   have hP := Stacks.Cech.Hypercohomology.pairingHom_singlePairing
     (O := (projectiveSpace k r).sheaf) (𝟙 (projectiveForms k r p))
-    (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))
     (𝟙 (projectiveForms k r (p + 1))) (projectiveWedgeBilinear k r p)
-    ((Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ) ((1 : ℕ) : ℤ))
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ) ((1 : ℕ) : ℤ))
     (fun _ _ _ => rfl)
   have hid : ∀ (F : _root_.SheafOfModules.{u} (ringSheaf (projectiveSpace k r).sheaf)) (n : ℤ)
       (z : Stacks.Cech.Hypercohomology.hypercohomology (projectiveSpace k r).sheaf
@@ -563,13 +563,13 @@ theorem cup_projectiveWedgePairing (p : ℕ)
     (congrArg (fun z => Stacks.Cech.Hypercohomology.cup (projectiveSpace k r).sheaf
       (cechComputesSheaf_projectiveForms k r p) (cechComputesSheaf_projectiveForms k r 1)
       (Stacks.Cech.Hypercohomology.singlePairing (Stacks.Cech.Hypercohomology.bilinearPairing
-        ((Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
           ((1 : ℕ) : ℤ))))
       p ((1 : ℕ) : ℤ) ((p + 1 : ℕ) : ℤ) (by push_cast; rfl) z
       (Stacks.Cech.Hypercohomology.hypercohomologyMap (projectiveSpace k r).sheaf
         (Stacks.Cech.Hypercohomology.singlePlusMap (projectiveSpace k r).sheaf
-          (Scheme.Modules.exteriorGenerator
-            (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1 c))
+          (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1 c))
       (hid (projectiveForms k r p) _ x)))
 
 /-- **A nonzero class of `Hᵖ(ℙʳ_k, Ωᵖ)` is a nonzero multiple of `c₁^{Hodge}(𝒪(1))ᵖ`** in the base
@@ -586,7 +586,7 @@ theorem exists_ne_zero_smul_projectiveChernPowR2 (p : ℕ) (hp : p ≤ r)
   have hb' : b' 0 = projectiveChernPowR2 k r p := by
     rw [Module.Basis.map_apply, hb]
     exact Iso.inv_hom_id_apply (projectiveHodgeCohomologyIso k r p p) _
-  have hv' := b'.eq_repr_smul v
+  have hv' := (Module.Basis.eq_repr_smul b' v)
   refine ⟨b'.repr v 0, fun ht => hv ?_, ?_⟩
   · rw [hv', ht, zero_smul]
     rfl
@@ -604,26 +604,26 @@ theorem exists_ne_zero_smul_hodgeFirstChernClassModule (hr : 1 ≤ r) :
         coeffScalar k r t) •
         Stacks.Cech.Hypercohomology.hypercohomologyMap (projectiveSpace k r).sheaf
           (Stacks.Cech.Hypercohomology.singlePlusMap (projectiveSpace k r).sheaf
-            (Scheme.Modules.exteriorGenerator
-              (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
+            (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
           (projectiveHodgeFirstChernClassModule k r) := by
   have hC : projectiveChernPowR2 k r 1 = Stacks.Cech.Hypercohomology.cup (projectiveSpace k r).sheaf
       (cechComputesSheaf_projectiveForms k r 0) (cechComputesSheaf_projectiveForms k r 1)
       (Stacks.Cech.Hypercohomology.singlePairing (Stacks.Cech.Hypercohomology.bilinearPairing
-        ((Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul ((0 : ℕ) : ℤ)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul ((0 : ℕ) : ℤ)
           ((1 : ℕ) : ℤ))))
       ((0 : ℕ) : ℤ) ((1 : ℕ) : ℤ) ((0 + 1 : ℕ) : ℤ) (by norm_num) (projectiveChernPowR2 k r 0)
       (Stacks.Cech.Hypercohomology.hypercohomologyMap (projectiveSpace k r).sheaf
         (Stacks.Cech.Hypercohomology.singlePlusMap (projectiveSpace k r).sheaf
-          (Scheme.Modules.exteriorGenerator
-            (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
+          (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
         (projectiveHodgeFirstChernClassModule k r)) :=
     cup_projectiveWedgePairing k r 0 _ _
   have hC1 := projectiveChernPowR2_ne_zero k r 1 hr
   have hg : Stacks.Cech.Hypercohomology.hypercohomologyMap (projectiveSpace k r).sheaf
       (Stacks.Cech.Hypercohomology.singlePlusMap (projectiveSpace k r).sheaf
-        (Scheme.Modules.exteriorGenerator
-          (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
+        (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
       (projectiveHodgeFirstChernClassModule k r) ≠ 0 := by
     intro hg
     apply hC1
@@ -658,7 +658,7 @@ theorem exists_ne_zero_smul_hodgeFirstChernClassPow : (p : ℕ) → p ≤ r →
         coeffScalar k r t) • projectiveChernPowR2 k r p
   | 0, _ => by
     obtain ⟨b⟩ := nonempty_basis_hodgeCohomologyComponent_projectiveSpace k r 0 (Nat.zero_le r)
-    have : Nontrivial (SheafOfModules.hodgeCohomologyComponent
+    have : Nontrivial (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent
         (formsAlgebras (projToSpecCoeff k r)) 0 0) := ⟨⟨b 0, 0, b.ne_zero 0⟩⟩
     have hv : hodgeComponentCechEquiv (projToSpecCoeff k r) 0 0
         (hodgeFirstChernClassPow (projToSpecCoeff k r)
@@ -677,28 +677,28 @@ theorem exists_ne_zero_smul_hodgeFirstChernClassPow : (p : ℕ) → p ≤ r →
     have eL := Stacks.Cech.Hypercohomology.cup_smul_left (projectiveSpace k r).sheaf
       (cechComputesSheaf_projectiveForms k r p) (cechComputesSheaf_projectiveForms k r 1)
       (Stacks.Cech.Hypercohomology.singlePairing (Stacks.Cech.Hypercohomology.bilinearPairing
-        ((Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
           ((1 : ℕ) : ℤ))))
       p ((1 : ℕ) : ℤ) ((p + 1 : ℕ) : ℤ) (Nat.cast_add p 1).symm (projectiveChernPowR2 k r p)
       ((show Stacks.Cohomology.CechSheaf.SectionRing (ringSheaf (projectiveSpace k r).sheaf) ⊤
         from coeffScalar k r t₁) •
         Stacks.Cech.Hypercohomology.hypercohomologyMap (projectiveSpace k r).sheaf
           (Stacks.Cech.Hypercohomology.singlePlusMap (projectiveSpace k r).sheaf
-            (Scheme.Modules.exteriorGenerator
-              (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
+            (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
           (projectiveHodgeFirstChernClassModule k r))
       (show Stacks.Cohomology.CechSheaf.SectionRing (ringSheaf (projectiveSpace k r).sheaf) ⊤
         from coeffScalar k r t)
     have eR := Stacks.Cech.Hypercohomology.cup_smul_right (projectiveSpace k r).sheaf
       (cechComputesSheaf_projectiveForms k r p) (cechComputesSheaf_projectiveForms k r 1)
       (Stacks.Cech.Hypercohomology.singlePairing (Stacks.Cech.Hypercohomology.bilinearPairing
-        ((Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (projToSpecCoeff k r)).mul (p : ℤ)
           ((1 : ℕ) : ℤ))))
       p ((1 : ℕ) : ℤ) ((p + 1 : ℕ) : ℤ) (Nat.cast_add p 1).symm (projectiveChernPowR2 k r p)
       (Stacks.Cech.Hypercohomology.hypercohomologyMap (projectiveSpace k r).sheaf
           (Stacks.Cech.Hypercohomology.singlePlusMap (projectiveSpace k r).sheaf
-            (Scheme.Modules.exteriorGenerator
-              (Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
+            (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (projToSpecCoeff k r)))) 1
           (projectiveHodgeFirstChernClassModule k r))
       (show Stacks.Cohomology.CechSheaf.SectionRing (ringSheaf (projectiveSpace k r).sheaf) ⊤
         from coeffScalar k r t₁)
@@ -730,11 +730,11 @@ theorem exists_ne_zero_smul_hodgeFirstChernClassPow : (p : ℕ) → p ≤ r →
 `Hᵖ(ℙʳ_k, Ωᵖ)` is a `k`-vector space of dimension one with basis `c₁^{Hodge}(𝒪(1))ᵖ`. -/
 theorem exists_basis_hodgeFirstChernClassPow (p : ℕ) (hp : p ≤ r) :
     ∃ b : Module.Basis (Fin 1) k
-      (SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p (p : ℤ)),
+      (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras (projToSpecCoeff k r)) p (p : ℤ)),
       b 0 = hodgeFirstChernClassPow (projToSpecCoeff k r)
         (projectiveTwistingSheafOnePicardClass k r) p := by
   obtain ⟨b⟩ := nonempty_basis_hodgeCohomologyComponent_projectiveSpace k r p hp
-  have hf : Module.finrank k (SheafOfModules.hodgeCohomologyComponent
+  have hf : Module.finrank k (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent
       (formsAlgebras (projToSpecCoeff k r)) p (p : ℤ)) = 1 := by
     rw [Module.finrank_eq_card_basis b, Fintype.card_fin]
   have hC := projectiveChernPowR2_ne_zero k r p hp

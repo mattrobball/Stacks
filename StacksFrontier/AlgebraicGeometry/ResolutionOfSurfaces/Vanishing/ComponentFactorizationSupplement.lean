@@ -16,13 +16,15 @@ Results about the objects of
 imports beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VanishingSituation
 
@@ -68,20 +70,20 @@ theorem exists_ne_zero_mem_maximalIdeal_factorization_of_le_topologicalKrullDim_
       ∀ i : Fin V.numberOfComponents,
         ∃ y : componentScheme V i,
           IsClosed
-              ({(Scheme.IdealSheafData.vanishingIdeal
+              ({(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι y} : Set V.X) ∧
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι y ∈ componentInSource V i ∧
           (∀ j : Fin V.numberOfComponents, j ≠ i →
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι y ∉ componentInSource V j) ∧
           ∃ g h : V.X.presheaf.stalk
-              ((Scheme.IdealSheafData.vanishingIdeal
+              ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι y),
             g ∈ IsLocalRing.maximalIdeal _ ∧
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι.stalkMap y g ≠ 0 ∧
-            ((StructureSheaf.toStalk V.A (V.f _) ≫ V.f.stalkMap _) a = g * h) := by
+            ((AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f _) ≫ V.f.stalkMap _) a = g * h) := by
   classical
   have hnotfield : ¬ IsField V.A := by
     intro hfield
@@ -92,18 +94,18 @@ theorem exists_ne_zero_mem_maximalIdeal_factorization_of_le_topologicalKrullDim_
     hnotfield (IsLocalRing.isField_iff_maximalIdeal_eq.mpr hm)
   have hdata : ∀ i : Fin V.numberOfComponents,
       ∃ y : componentScheme V i,
-        IsClosed ({(Scheme.IdealSheafData.vanishingIdeal
+        IsClosed ({(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (componentClosed V i)).subschemeι y} : Set V.X) ∧
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (componentClosed V i)).subschemeι y ∈ componentInSource V i ∧
         (∀ j : Fin V.numberOfComponents, j ≠ i →
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι y ∉ componentInSource V j) ∧
         ∃ g : V.X.presheaf.stalk
-            ((Scheme.IdealSheafData.vanishingIdeal
+            ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι y),
           g ∈ IsLocalRing.maximalIdeal _ ∧
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι.stalkMap y g ≠ 0 := by
     intro i
     obtain ⟨y, hyclosed, hysource, hynot⟩ := exists_componentScheme_point V i
@@ -114,30 +116,30 @@ theorem exists_ne_zero_mem_maximalIdeal_factorization_of_le_topologicalKrullDim_
   choose y hyclosed hysource hynot g hgmax hgne using hdata
   have hfractions : ∀ i : Fin V.numberOfComponents,
       ∃ a b : V.A, a ≠ 0 ∧ b ≠ 0 ∧
-        (StructureSheaf.toStalk V.A
-          (V.f ((Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.StructureSheaf.toStalk V.A
+          (V.f ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι (y i))) ≫
-          V.f.stalkMap ((Scheme.IdealSheafData.vanishingIdeal
+          V.f.stalkMap ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι (y i))) a =
-          g i * (StructureSheaf.toStalk V.A
-            (V.f ((Scheme.IdealSheafData.vanishingIdeal
+          g i * (AlgebraicGeometry.StructureSheaf.toStalk V.A
+            (V.f ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι (y i))) ≫
-            V.f.stalkMap ((Scheme.IdealSheafData.vanishingIdeal
+            V.f.stalkMap ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι (y i))) b := by
     intro i
     exact exists_fraction_for_stalk_element V
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι (y i)) (g i) fun hg0 => hgne i (by simp [hg0])
   choose a₀ b₀ ha₀ hb₀ hfactor using hfractions
   let a := c * ∏ i : Fin V.numberOfComponents, a₀ i
   let ρ (i : Fin V.numberOfComponents) : V.A →+*
       V.X.presheaf.stalk
-        ((Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (componentClosed V i)).subschemeι (y i)) :=
-    (StructureSheaf.toStalk V.A
-      (V.f ((Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.StructureSheaf.toStalk V.A
+      (V.f ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι (y i))) ≫
-      V.f.stalkMap ((Scheme.IdealSheafData.vanishingIdeal
+      V.f.stalkMap ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι (y i))).hom
   let hi (i : Fin V.numberOfComponents) :=
     ρ i c * (ρ i (b₀ i) * ∏ j ∈ Finset.univ.erase i, ρ i (a₀ j))
@@ -168,3 +170,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

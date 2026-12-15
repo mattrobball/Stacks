@@ -50,20 +50,22 @@ The finiteness statement is the case `U = ⊤` of
 * [Stacks Project, Tag 035P](https://stacks.math.columbia.edu/tag/035P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Hypothesis (a) of Stacks 0EN6 on an affine open.** If every weakly associated point of a
 scheme `X` is a generic point of an irreducible component, then every zerodivisor of the ring
 of sections over an affine open lies in a minimal prime of that ring. -/
-theorem exists_mem_minimalPrimes_of_notMem_nonZeroDivisors {X : Scheme.{u}} (U : X.Opens)
-    (hU : IsAffineOpen U)
+theorem exists_mem_minimalPrimes_of_notMem_nonZeroDivisors {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U)
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (a : Γ(X, U)) (ha : a ∉ Γ(X, U)⁰) :
     ∃ q ∈ minimalPrimes Γ(X, U), a ∈ q := by
@@ -94,11 +96,12 @@ finitely many minimal primes.
 
 This is the case `U = ⊤` of Stacks 035P, `AlgebraicGeometry.finite_minimalPrimes_of_affine_open`,
 the presenting isomorphism being `AlgebraicGeometry.Scheme.isoSpec`. -/
-theorem finite_minimalPrimes_appTop (X : Scheme.{u}) [IsAffine X]
+theorem finite_minimalPrimes_appTop (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
     (minimalPrimes Γ(X, ⊤)).Finite :=
-  finite_minimalPrimes_of_affine_open hX ⊤ (X.isoSpec.symm ≪≫ (Scheme.topIso X).symm)
+  finite_minimalPrimes_of_affine_open hX ⊤ (X.isoSpec.symm ≪≫ (AlgebraicGeometry.Scheme.topIso X).symm)
 
 end AlgebraicGeometry
 
 end
+end Stacks

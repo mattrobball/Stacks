@@ -90,12 +90,14 @@ choosing a basis.
 * [Stacks Project, Tag 01N2](https://stacks.math.columbia.edu/tag/01N2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 open Stacks.AlgebraicGeometry.ProjBaseChange Stacks.AlgebraicGeometry.ProjPolyChart
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -128,13 +130,13 @@ is the half of Tag 0FCY that reads the symmetric algebra of a module with a fini
 polynomial ring. -/
 def projectiveSpaceOfModuleIsoProjMvPolynomial :
     projectiveSpaceOfModule k V ≅
-      Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) :=
-  haveI : IsIso (Proj.map (SymPow.gradedMvPolynomialInv b)
+      AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) :=
+  haveI : IsIso (AlgebraicGeometry.Proj.map (SymPow.gradedMvPolynomialInv b)
       (irrelevant_le_map_gradedMvPolynomialInv b)) :=
     Proj.isIso_map (irrelevant_le_map_gradedMvPolynomialInv b)
       (irrelevant_le_map_gradedMvPolynomialHom b)
       (SymPow.gradedMvPolynomialHom_comp_inv b) (SymPow.gradedMvPolynomialInv_comp_hom b)
-  asIso (Proj.map (SymPow.gradedMvPolynomialInv b)
+  asIso (AlgebraicGeometry.Proj.map (SymPow.gradedMvPolynomialInv b)
     (irrelevant_le_map_gradedMvPolynomialInv b))
 
 /-- The forward map of `AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial` is
@@ -143,7 +145,7 @@ of the basis. -/
 @[simp]
 theorem projectiveSpaceOfModuleIsoProjMvPolynomial_hom :
     (projectiveSpaceOfModuleIsoProjMvPolynomial b).hom =
-      Proj.map (SymPow.gradedMvPolynomialInv b)
+      AlgebraicGeometry.Proj.map (SymPow.gradedMvPolynomialInv b)
         (irrelevant_le_map_gradedMvPolynomialInv b) :=
   rfl
 
@@ -161,12 +163,12 @@ theorem gradedZeroRingHom_gradedMvPolynomialInv_comp_algebraMap :
 This is Tag 0FCY. -/
 theorem projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero :
     (projectiveSpaceOfModuleIsoProjMvPolynomial b).hom ≫
-        Proj.toSpecZero (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) ≫
-        Spec.map (ofHom (algebraMap k
+        AlgebraicGeometry.Proj.toSpecZero (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) ≫
+        AlgebraicGeometry.Spec.map (ofHom (algebraMap k
           ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k 0))) =
       projectiveSpaceOfModuleToSpec k V := by
   rw [projectiveSpaceOfModuleIsoProjMvPolynomial_hom, ← Category.assoc,
-    Proj.map_toSpecZero, Category.assoc, ← Spec.map_comp, ← ofHom_comp,
+    Proj.map_toSpecZero, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← ofHom_comp,
     gradedZeroRingHom_gradedMvPolynomialInv_comp_algebraMap]
   rfl
 
@@ -178,26 +180,26 @@ the symmetric algebra on `V` is then a polynomial ring in `n + 1` variables. The
 taken in `Over (Spec k)`, so it records compatibility with both structure morphisms and not
 only an isomorphism of the underlying schemes. -/
 def basisProjectiveSpaceOfModuleIso :
-    (projectiveSpaceOfModule k V).asOver (Spec (.of k)) ≅
-      (projectiveSpaceOverRing n (.of k)).asOver (Spec (.of k)) := by
+    (projectiveSpaceOfModule k V).asOver (AlgebraicGeometry.Spec (.of k)) ≅
+      (projectiveSpaceOverRing n (.of k)).asOver (AlgebraicGeometry.Spec (.of k)) := by
   letI c := polynomialComparison k n
   letI e := projectiveSpaceOfModuleIsoProjMvPolynomial b ≪≫ c.iso.symm
-  letI : HomIsOver e.hom (Spec (.of k)) := by
+  letI : HomIsOver e.hom (AlgebraicGeometry.Spec (.of k)) := by
     refine ⟨?_⟩
     calc
       e.hom ≫ pullback.fst _ _
           = (projectiveSpaceOfModuleIsoProjMvPolynomial b).hom ≫ c.iso.symm.hom ≫
-              c.iso.hom ≫ Proj.toSpecZero (polyGrading k n) ≫
-              Spec.map (ofHom (algebraMap k ↥(polyGrading k n 0))) := by
+              c.iso.hom ≫ AlgebraicGeometry.Proj.toSpecZero (polyGrading k n) ≫
+              AlgebraicGeometry.Spec.map (ofHom (algebraMap k ↥(polyGrading k n 0))) := by
             rw [← Stacks.ProjBaseChange.projZeroRingHom'_comp_algebraMap, c.toBase]; rfl
       _ = (projectiveSpaceOfModuleIsoProjMvPolynomial b).hom ≫
-            Proj.toSpecZero (polyGrading k n) ≫
-            Spec.map (ofHom (algebraMap k ↥(polyGrading k n 0))) := by
+            AlgebraicGeometry.Proj.toSpecZero (polyGrading k n) ≫
+            AlgebraicGeometry.Spec.map (ofHom (algebraMap k ↥(polyGrading k n 0))) := by
             rw [← Category.assoc c.iso.symm.hom, Iso.symm_hom, Iso.inv_hom_id,
               Category.id_comp]
       _ = projectiveSpaceOfModuleToSpec k V :=
             projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero b
-  exact e.asOver (Spec (.of k))
+  exact e.asOver (AlgebraicGeometry.Spec (.of k))
 
 section GeneratingSystem
 
@@ -207,17 +209,17 @@ open Stacks.ProjectiveFromSections
 `AlgebraicGeometry.basisProjectiveSpaceOfModuleIso` with its structure morphisms forgotten. -/
 def basisProjectiveSpaceIso :
     projectiveSpaceOverRing n (.of k) ≅ projectiveSpaceOfModule k V :=
-  (Over.forget (Spec (.of k))).mapIso (basisProjectiveSpaceOfModuleIso b).symm
+  (Over.forget (AlgebraicGeometry.Spec (.of k))).mapIso (basisProjectiveSpaceOfModuleIso b).symm
 
 /-- The coordinate isomorphism commutes with the two structure morphisms to `Spec k`. -/
 theorem basisProjectiveSpaceIso_hom_comp_toSpec :
     (basisProjectiveSpaceIso b).hom ≫ projectiveSpaceOfModuleToSpec k V =
-      pullback.fst (terminal.from (Spec (.of k)))
+      pullback.fst (terminal.from (AlgebraicGeometry.Spec (.of k)))
         (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
   Over.w (basisProjectiveSpaceOfModuleIso b).inv
 
-variable {X : Scheme.{u}} {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L]
-  (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L]
+  (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The morphism `φ_{ℒ,ψ} : X ⟶ 𝐏(V)` of a linear system generating an invertible module.**
 Let `v₀, …, vₙ` be a basis of `V` and let `sᵢ = ψ(vᵢ)` be the images under `ψ : V → Γ(X, ℒ)` of
@@ -257,7 +259,7 @@ isomorphism and the integral model: it is the morphism attached to the ratios `s
 Together with the nonvanishing cover this pins the morphism down. -/
 theorem ι_toProjectiveSpaceOfModule (i : Fin (n + 1)) :
     (nvCover s i).ι ≫ toProjectiveSpaceOfModule b s hs f ≫ (basisProjectiveSpaceIso b).inv ≫
-        projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)) = chartHom s i := by
+        projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of k)) = ProjectiveFromSections.chartHom s i := by
   rw [← Category.assoc (toProjectiveSpaceOfModule b s hs f),
     toProjectiveSpaceOfModule_comp_basisProjectiveSpaceIso_inv]
   exact ι_toProjectiveSpaceOver s hs f i
@@ -265,10 +267,10 @@ theorem ι_toProjectiveSpaceOfModule (i : Fin (n + 1)) :
 /-- **Being an immersion does not depend on the coordinate presentation**: `φ_{ℒ,ψ}` is an
 immersion exactly when `φ_{(ℒ, (s₀, …, sₙ))}` is, because the two differ by an isomorphism. -/
 theorem isImmersion_toProjectiveSpaceOfModule_iff :
-    IsImmersion (toProjectiveSpaceOfModule b s hs f) ↔
-      IsImmersion (toProjectiveSpaceOver s hs f) := by
+    AlgebraicGeometry.IsImmersion (toProjectiveSpaceOfModule b s hs f) ↔
+      AlgebraicGeometry.IsImmersion (toProjectiveSpaceOver s hs f) := by
   rw [toProjectiveSpaceOfModule]
-  exact IsImmersion.comp_iff _ _
+  exact AlgebraicGeometry.IsImmersion.comp_iff _ _
 
 /-- **The automorphism of `𝐏(V)` attached to a change of basis of `V`**: the coordinate
 isomorphism of one basis inverted and followed by the coordinate isomorphism of the other. Under
@@ -307,8 +309,8 @@ substitution is not available here; see the implementation notes of
 `StacksFrontier.AlgebraicGeometry.Morphisms.Fibres.BertiniImmersionCondition`. -/
 theorem isImmersion_toProjectiveSpaceOfModule_congr_basis
     (b' : Module.Basis (Fin (n + 1)) k V) :
-    IsImmersion (toProjectiveSpaceOfModule b s hs f) ↔
-      IsImmersion (toProjectiveSpaceOfModule b' s hs f) := by
+    AlgebraicGeometry.IsImmersion (toProjectiveSpaceOfModule b s hs f) ↔
+      AlgebraicGeometry.IsImmersion (toProjectiveSpaceOfModule b' s hs f) := by
   rw [isImmersion_toProjectiveSpaceOfModule_iff, isImmersion_toProjectiveSpaceOfModule_iff]
 
 end GeneratingSystem
@@ -318,11 +320,12 @@ This is the form in which Tag 0FCY states the coordinate isomorphism: the hypoth
 dimension of `V`, and a basis indexed by `Fin (n + 1)` is then chosen. -/
 def finrankProjectiveSpaceOfModuleIso {K W : Type u} [Field K] [AddCommGroup W] [Module K W]
     {m : ℕ} (hdim : Module.finrank K W = m + 1) :
-    (projectiveSpaceOfModule K W).asOver (Spec (.of K)) ≅
-      (projectiveSpaceOverRing m (.of K)).asOver (Spec (.of K)) :=
+    (projectiveSpaceOfModule K W).asOver (AlgebraicGeometry.Spec (.of K)) ≅
+      (projectiveSpaceOverRing m (.of K)).asOver (AlgebraicGeometry.Spec (.of K)) :=
   haveI : Module.Finite K W := Module.finite_of_finrank_eq_succ hdim
   basisProjectiveSpaceOfModuleIso (Module.finBasisOfFinrankEq K W hdim)
 
 end AlgebraicGeometry
 
 end
+end Stacks

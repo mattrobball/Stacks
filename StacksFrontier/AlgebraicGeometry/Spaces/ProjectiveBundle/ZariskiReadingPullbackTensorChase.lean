@@ -19,6 +19,7 @@ square of left adjoints through two equivalences is monoidal.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -192,3 +193,4 @@ theorem Functor.mate_tensor_of_counit
 end MateTensor
 
 end CategoryTheory
+end Stacks

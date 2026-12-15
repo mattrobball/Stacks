@@ -47,20 +47,22 @@ with `AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι`.
 * [Stacks Project, Tag 080A](https://stacks.math.columbia.edu/tag/080A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A centre with finitely presented subscheme is of finite type. -/
-private theorem isFiniteType_of_finitePresentation {S : Scheme.{u}}
-    {K : S.IdealSheafData} (h : FinitePresentation K.subschemeι) : K.IsFiniteType := by
-  rwa [finitePresentation_iff_fg_ker, Scheme.IdealSheafData.ker_subschemeι] at h
+private theorem isFiniteType_of_finitePresentation {S : AlgebraicGeometry.Scheme.{u}}
+    {K : S.IdealSheafData} (h : FinitePresentation K.subschemeι) : (Scheme.IdealSheafData.IsFiniteType K) := by
+  rwa [finitePresentation_iff_fg_ker, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] at h
 
 /-- **Stacks Project, Tag 080B.** Let `X` be a quasi-compact and quasi-separated scheme, let `I`
 be a finitely presented centre on `X` with blowup `b : X' ⟶ X`, and let `Z'` be a finitely
@@ -112,3 +114,4 @@ theorem exists_centre_nonempty_blowUpCompositionIso [CompactSpace X] [QuasiSepar
 end AlgebraicGeometry
 
 end
+end Stacks

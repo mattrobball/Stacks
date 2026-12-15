@@ -71,15 +71,17 @@ and has no bounded base changes.
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace AffineChartSystem
 
@@ -147,7 +149,7 @@ theorem siteContainsBaseChangeLimits_iff :
   · exact (C.limitBridgeOfLimitInSite
       (C.limitInSite_of_siteContainsBaseChangeLimits h)).exists_cone
   · obtain ⟨c₀, ⟨hc₀⟩, hcont⟩ := h i Z g ⟨W, e⟩
-    change c.pt.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff
     rw [Scheme.size_congr (hc.conePointUniqueUpToIso hc₀)]
     exact hcont
 
@@ -162,7 +164,7 @@ theorem siteContainsBaseChangeLimits_of_hasBoundedBaseChanges
 is isomorphic to the reindexing along an equivalence of a diagram `E₁` whose limit in schemes
 lies in the site, then so does the limit of `E₂`, with the same vertex. -/
 theorem exists_isLimit_contains_of_iso {J₁ J₂ : Type*} [Category* J₁] [Category* J₂]
-    {E₁ : J₁ ⥤ Scheme.{u}} {E₂ : J₂ ⥤ Scheme.{u}} (e : J₂ ≌ J₁) (α : E₂ ≅ e.functor ⋙ E₁)
+    {E₁ : J₁ ⥤ AlgebraicGeometry.Scheme.{u}} {E₂ : J₂ ⥤ AlgebraicGeometry.Scheme.{u}} (e : J₂ ≌ J₁) (α : E₂ ≅ e.functor ⋙ E₁)
     (h : ∃ c : Cone E₁, Nonempty (IsLimit c) ∧ B.Contains c.pt) :
     ∃ c : Cone E₂, Nonempty (IsLimit c) ∧ B.Contains c.pt := by
   obtain ⟨c, ⟨hc⟩, hcont⟩ := h
@@ -172,3 +174,4 @@ theorem exists_isLimit_contains_of_iso {J₁ J₂ : Type*} [Category* J₁] [Cat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

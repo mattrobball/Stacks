@@ -133,7 +133,7 @@ the isomorphism, then redo the second datum's. Tag 01NR's second uniqueness asse
 exactly that this is the identity. -/
 public def chartEndo (D E : TwistData A) (e : D.algebra ≅ E.algebra) (U : S.Opens)
     (hU : IsAffineOpen U) (n : ℤ) :
-    twistingSheaf (A.grading U) n ⟶ twistingSheaf (A.grading U) n :=
+    ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n :=
   letI := D.chartData.chart_isOpenImmersion U hU
   (D.chartData.chartIso U hU n).inv ≫
     (Scheme.Modules.restrictFunctor ((relativeProj A).chart U hU)).map (e.hom.app n) ≫
@@ -161,7 +161,7 @@ public theorem mapSection_chartEndo (D E : TwistData A) (e : D.algebra ≅ E.alg
     (U : S.Opens) (hU : IsAffineOpen U)
     [IsOpenImmersion ((relativeProj A).chart U hU)] (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     E.chartData.mapSection U hU n V ((chartEndo D E e U hU n).val.app (op V) a) =
       (e.hom.app n).val.app (op (((relativeProj A).chart U hU) ''ᵁ V))
         (D.chartData.mapSection U hU n V a) := by

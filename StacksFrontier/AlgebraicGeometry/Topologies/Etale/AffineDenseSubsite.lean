@@ -53,7 +53,8 @@ property.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,7 +68,7 @@ private theorem isCovering_deduplicateFamily
   rcases R with ⟨Rtarget, Rfam⟩
   have htarget : T = Rtarget := hcomb.1
   cases htarget
-  have hcomb' : PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
+  have hcomb' : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
   refine ⟨?_, (deduplicateFamily_card_le hcomb').trans hR.2⟩
   change ((deduplicateFamily Q).map B.inclusion).presieve₀ ∈
     Scheme.etalePrecoverage (B.inclusion.obj T)
@@ -381,3 +382,4 @@ public theorem BigAffineEtale.inclusion_isSpecialCocontinuous
   exact ⟨hCocont, hSub⟩
 
 end AlgebraicGeometry
+end Stacks

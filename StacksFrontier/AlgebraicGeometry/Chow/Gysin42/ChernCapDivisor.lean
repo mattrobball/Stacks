@@ -130,7 +130,7 @@ universe u
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] {k : ℤ}
+  [AlgebraicGeometry.IsIntegral X] {k : ℤ}
 
 /-- **Stacks 02TM, pushed forward to the ambient scheme.** Let `X` be integral of
 delta-dimension `k + 2`, let `E` be an effective Cartier divisor on `X` and let `N` be an
@@ -152,11 +152,11 @@ theorem effectiveCartierIntersection_eq_firstChernClassCap_of_keyFormula
     (hn : schemeDeltaDimension C p = ((k + 2 : ℤ) : EInt)) (E : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor E] (D : KeyFormulaData X)
     (hKey : D.KeyFormula C p) (chernN : FirstChernComponentCycleRule C p k)
-    (hchernE : ∀ (i : D.Index) (hW : IsIntegral (D.component i).subscheme)
+    (hchernE : ∀ (i : D.Index) (hW : AlgebraicGeometry.IsIntegral (D.component i).subscheme)
       (hDim : schemeDeltaDimension C ((D.component i).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       (firstChernComponentCycleRule C p k (Stacks.Divisors.divisorSheaf E)
         (D.component i) hW hDim).val = D.restrictedDivisorL i)
-    (hchernN : ∀ (i : D.Index) (hW : IsIntegral (D.component i).subscheme)
+    (hchernN : ∀ (i : D.Index) (hW : AlgebraicGeometry.IsIntegral (D.component i).subscheme)
       (hDim : schemeDeltaDimension C ((D.component i).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       (chernN (D.component i) hW hDim).val = D.restrictedDivisorN i)
     (fundamentalCycle divN : CycleGroup C p (k + 1))
@@ -202,7 +202,7 @@ def KeyFormulaRationalEquivalenceOnDivisor
     (D : KeyFormulaData X) {J : Type u}
     (V : J → (Stacks.Divisors.zeroScheme X (Stacks.Divisors.divisorSheaf E)
       (Stacks.Divisors.divisorSheafGlobalSection E)).subscheme.IdealSheafData)
-    (hV : ∀ j, IsIntegral (V j).subscheme)
+    (hV : ∀ j, AlgebraicGeometry.IsIntegral (V j).subscheme)
     (hVdim : ∀ j, schemeDeltaDimension C ((V j).subschemeι ≫
         (Stacks.Divisors.zeroScheme X (Stacks.Divisors.divisorSheaf E)
           (Stacks.Divisors.divisorSheafGlobalSection E)).subschemeι ≫ p) =
@@ -271,7 +271,7 @@ theorem gysinHomomorphismOfInvertible_eq_firstChernClassCapOfInvertible_of_keyFo
     (D : KeyFormulaData X) {J : Type u}
     (V : J → (Stacks.Divisors.zeroScheme X (Stacks.Divisors.divisorSheaf E)
       (Stacks.Divisors.divisorSheafGlobalSection E)).subscheme.IdealSheafData)
-    (hV : ∀ j, IsIntegral (V j).subscheme)
+    (hV : ∀ j, AlgebraicGeometry.IsIntegral (V j).subscheme)
     (hVdim : ∀ j, schemeDeltaDimension C ((V j).subschemeι ≫
         (Stacks.Divisors.zeroScheme X (Stacks.Divisors.divisorSheaf E)
           (Stacks.Divisors.divisorSheafGlobalSection E)).subschemeι ≫ p) =

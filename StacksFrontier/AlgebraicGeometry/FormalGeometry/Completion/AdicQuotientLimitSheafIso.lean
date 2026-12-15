@@ -104,7 +104,7 @@ attribute [local instance]
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
 open Stacks.SheafOfModules (opensRingedSite)
 
 universe u
@@ -159,7 +159,7 @@ theorem hypercohomologyEdge_eq_sheafificationUnit (q : ℤ) (V : X.Opens)
 
 /-! ### The affine comparison as a family, and the canonical map it extends -/
 
-variable (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ)
+variable (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ)
 
 /-- **The canonical presheaf map `H^q(-, K) ⟶ Γ(-, lim H^q(K)/𝓘ⁿH^q(K))`.** It is the
 sheafification unit on the hypercohomology presheaf of `K` — which lands in the cohomology sheaf

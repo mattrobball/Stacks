@@ -95,11 +95,12 @@ the composite descends to the quotient.
 * [Stacks Project, Tag 01NW](https://stacks.math.columbia.edu/tag/01NW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open AlgebraicGeometry Stacks.RingedSpace
+open _root_.AlgebraicGeometry Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u
@@ -302,3 +303,4 @@ end GradedAlgebraRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

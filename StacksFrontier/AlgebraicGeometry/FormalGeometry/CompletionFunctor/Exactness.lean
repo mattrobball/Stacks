@@ -62,7 +62,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -92,15 +92,15 @@ private theorem mono_scheme_modules {X : Scheme.{u}} {M N : X.Modules} (f : M �
 finite limits: the coherent modules are a weak Serre subcategory. -/
 private theorem coherentInclusion_preservesFiniteLimits (X : Scheme.{u}) :
     PreservesFiniteLimits
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) :=
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the coherent modules on a scheme into all sheaves of modules preserves
 finite colimits. -/
 private theorem coherentInclusion_preservesFiniteColimits (X : Scheme.{u}) :
     PreservesFiniteColimits
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) :=
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- A monomorphism of coherent modules is a monomorphism of the underlying sheaves of
 modules. -/
@@ -110,7 +110,7 @@ private theorem mono_hom_of_mono {X : Scheme.{u}}
   have _ := hf
   have _ := coherentInclusion_preservesFiniteLimits X
   exact mono_scheme_modules _ (preserves_mono_of_preservesLimit
-    (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) f)
+    (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) f)
 
 /-- The quotient projection onto a cokernel of coherent modules is an epimorphism of the
 underlying sheaves of modules. -/
@@ -119,7 +119,7 @@ private theorem epi_cokernelπ_hom {X : Scheme.{u}}
     Epi (C := X.Modules) (cokernel.π f).hom := by
   have _ := coherentInclusion_preservesFiniteColimits X
   exact epi_scheme_modules _ (preserves_epi_of_preservesColimit
-    (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent))
+    (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)))
     (cokernel.π f))
 
 /-- The action of a morphism of modules on sections, in its two spellings. -/
@@ -158,7 +158,7 @@ public theorem completionProjection_app_eq_zero_iff (X : Scheme.{u})
     (U : X.affineOpens) (s : Γ(F.obj, U.val)) :
     Scheme.Modules.Hom.app (completionProjection X I F n) U.val s = 0 ↔
       s ∈ (idealPowerMultiple I (n + 1) F.obj).toSubmodule.obj (op U.val) := by
-  have _ : F.obj.IsCoherent := F.property
+  have _ : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have _ : F.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj).1
   rw [idealPowerMultiple_toSubmodule_obj_affine I (n + 1) F.obj U,
@@ -227,7 +227,7 @@ public theorem completionFunctor_preservesCokernel
   have _ := coherentInclusion_preservesFiniteColimits X
   have _ := epi_completionFunctor_map X I (cokernel.π f) (epi_cokernelπ_hom f)
   have hc := isColimitOfHasCokernelOfPreservesColimit
-    (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) f
+    (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) f
   refine preservesColimit_of_preserves_colimit_cocone (cokernelIsCokernel f) ?_
   refine (CokernelCofork.isColimitMapCoconeEquiv _ (completionFunctor X I)).invFun ?_
   have hw : (completionFunctor X I).map f ≫ (completionFunctor X I).map (cokernel.π f) = 0 := by
@@ -307,8 +307,8 @@ section dies at level `n`. -/
 public instance completionFunctor_preservesMonomorphisms :
     (completionFunctor X I).PreservesMonomorphisms where
   preserves {F G} f hf := by
-    have _ : F.obj.IsCoherent := F.property
-    have _ : G.obj.IsCoherent := G.property
+    have _ : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+    have _ : (Root.SheafOfModules.IsCoherent G.obj) := G.property
     have _ : F.obj.IsQuasicoherent :=
       (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj).1
     have _ : G.obj.IsQuasicoherent :=

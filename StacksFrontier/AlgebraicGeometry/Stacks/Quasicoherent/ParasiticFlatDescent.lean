@@ -63,15 +63,17 @@ the comparison is a refinement of sieves rather than an equality of families.
 * [Stacks Project, Tag 07AN](https://stacks.math.columbia.edu/tag/07AN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0774** (4). Let `f j : 𝒳 j ⟶ 𝒴` be a jointly surjective family of flat, locally
 finitely presented 1-morphisms of algebraic stacks over `S`, and let `ℱ` be a sheaf of
@@ -105,7 +107,7 @@ theorem isParasitic_of_isFlat_isLfp_jointlySurjective {J : Type v}
       (𝒴.val.val.p.obj y) ⟨y, rfl⟩ hy
   choose x hxflat α hα using hlift
   have hcov : Sieve.generate (Presieve.ofArrows
-      (fun i => (CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (x i)) α) ∈
+      (fun i => (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (x i)) α) ∈
       BigFppfOver.associatedTopology B S hS 𝒴.val.val.p SiteKind.fppf y := by
     apply Precoverage.generate_mem_toGrothendieck
     refine ⟨fun _ k _ => 𝒴.val.isFiberedInGroupoids.isStronglyCartesian k, ?_⟩
@@ -116,7 +118,7 @@ theorem isParasitic_of_isFlat_isLfp_jointlySurjective {J : Type v}
     obtain ⟨T, h, g, ⟨i⟩, rfl⟩ := hk
     have hαi := hα i
     refine Sieve.downward_closed _ ?_ h
-    refine ⟨𝒴.val.val.p.obj ((CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (x i)),
+    refine ⟨𝒴.val.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (x i)),
       eqToHom (IsHomLift.domain_eq 𝒴.val.val.p
         (Over.homMk (m i) rfl :
           (Over.mk (m i ≫ (𝒴.val.val.p.obj y).hom) : BigFppfOver B S hS) ⟶
@@ -139,3 +141,4 @@ theorem isParasitic_of_isFlat_isLfp_jointlySurjective {J : Type v}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

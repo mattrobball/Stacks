@@ -82,7 +82,7 @@ Tag 01N8 without stating it, so there is no tag whose covering set these declara
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace (structureRingSheaf sharp pullbackUnit pullbackUnit_smul
   pullbackUnit_restrict)
 

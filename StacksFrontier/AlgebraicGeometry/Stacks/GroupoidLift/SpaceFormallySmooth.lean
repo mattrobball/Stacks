@@ -20,15 +20,17 @@ lifting problem becomes that of extending a point of an algebraic space smooth o
 * `AlgebraicGeometry.Space.formallySmooth_of_isSmooth_unconditional`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A smooth morphism of algebraic spaces is formally smooth** (Stacks 04AM, (1) ⇒ (2), the
 formal smoothness). -/
@@ -43,12 +45,12 @@ theorem formallySmooth_of_isSmooth_unconditional {X Y : (BigFppfOver B S hS)ᵒ�
   have hπ : IsSmooth B S hS (pullback.snd f y') :=
     (isSmooth_isStableUnderBaseChange B S hS).of_isPullback
       (AlgebraicSpaces.isPullback_fiberProduct B S hS fA yA) hf
-  have hP : IsAlgebraicSpace B S hS (pullback f y') :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f y') :=
     (AlgebraicSpaces.fiberProduct B S hS fA yA).property
   have hw : yonedaEquiv.symm x ≫ f = yoneda.map i ≫ y' := by
     simp only [y']
     rw [yonedaEquiv_symm_naturality_right, yonedaEquiv_symm_naturality_left, hxy]
-  let xr : (pullback f y').obj (op T) := yonedaEquiv (pullback.lift _ _ hw)
+  let xr : (Limits.pullback f y').obj (op T) := yonedaEquiv (pullback.lift _ _ hw)
   have hxr : (pullback.snd f y').app (op T) xr = i := by
     simp only [xr]
     rw [← yonedaEquiv_comp, pullback.lift_snd, yonedaEquiv_yoneda_map]
@@ -64,3 +66,4 @@ theorem formallySmooth_of_isSmooth_unconditional {X Y : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,17 +55,19 @@ image of the given covering sieve.
 * [Stacks Project, Tag 05MJ](https://stacks.math.columbia.edu/tag/05MJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : ModuleMapSituation.{u, u} B S hS)
 
 /-! ### A flat jointly surjective family of base-change spaces inside a covering sieve -/
@@ -98,7 +100,7 @@ private theorem isSheaf_fpqcTopology_of_forall_mem_sieve {F : (D.SchemesOver)ᵒ
     (h : ∀ (T : D.SchemesOver) (R : Sieve T), R ∈ fpqcTopology D.Y T →
       (∀ ⦃T' : D.SchemesOver⦄ (k : T' ⟶ T), R.arrows k → P T') → P T) :
     Presheaf.IsSheaf (fpqcTopology D.Y) F := by
-  rw [Presheaf.isSheaf_iff_nonempty_of_subsingleton]
+  rw [CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton]
   exact fun T R hR hne => (hP T).2 (h T R hR fun _ k hk => (hP _).1 (hne k hk))
 
 /-! ### Stacks 083H -/
@@ -191,3 +193,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

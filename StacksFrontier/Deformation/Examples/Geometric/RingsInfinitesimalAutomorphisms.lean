@@ -62,9 +62,10 @@ arbitrary ring map is what the change of Artinian base needs here.
 * [Stacks Project, Tag 0DY3](https://stacks.math.columbia.edu/tag/0DY3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
@@ -594,3 +595,4 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquivDerivation
 end Deformation.Examples
 
 end
+end Stacks

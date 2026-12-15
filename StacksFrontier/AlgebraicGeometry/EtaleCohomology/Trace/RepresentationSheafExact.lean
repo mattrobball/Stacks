@@ -47,11 +47,13 @@ left-hand side of the right-derived assertion of Stacks Tag 03VM.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type r) [Ring Λ] [Finite Λ]
@@ -169,7 +171,7 @@ theorem preservesFiniteColimits_representationSheaf :
           (Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ)).functor))
   exact Limits.comp_preservesFiniteColimits _ _
 
-variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
+variable {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
 
 /-- **`ρ ↦ ℱ_ρ|_{X_K}` preserves finite limits.** -/
 theorem preservesFiniteLimits_geometricRepresentationSheaf :
@@ -188,3 +190,4 @@ theorem preservesFiniteColimits_geometricRepresentationSheaf :
   exact @Limits.comp_preservesFiniteColimits _ _ _ _ _ _ _ _ h₁ h₂
 
 end AlgebraicGeometry
+end Stacks

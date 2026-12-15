@@ -39,21 +39,23 @@ non-uniform statement being supplied as an argument.
 * [Stacks Project, Tag 0DUJ](https://stacks.math.columbia.edu/tag/0DUJ)
 -/
 
+namespace Stacks
 universe u w
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 noncomputable section
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism from an affine object of the site to an affine algebraic space is affine.** -/
 theorem isAffineHom_yoneda_of_isAffineSpace {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (M : AlgebraicSpaces B S hS)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (M : AlgebraicSpaces B S hS)
     (hM : Space.IsAffineSpace B S hS M.obj) (a : yoneda.obj T ⟶ M.obj) :
     Space.IsAffineHom B S hS a := by
   obtain ⟨T', _, ⟨e⟩⟩ := hM
@@ -71,7 +73,7 @@ theorem isAffineHom_yoneda_of_isAffineSpace {T : BigFppfOver B S hS}
 /-- **A morphism from an affine object of the site to an affine algebraic space induces an affine
 1-morphism of algebraic stacks.** -/
 theorem isAffineHom_algebraicSpaceStackMap_of_isAffineSpace {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (M : AlgebraicSpaces B S hS)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (M : AlgebraicSpaces B S hS)
     (hM : Space.IsAffineSpace B S hS M.obj) (a : yoneda.obj T ⟶ M.obj) :
     AlgebraicStacks.IsAffineHom B S hS
       (algebraicSpaceStackMap.{u, w} B S hS (isAlgebraicSpace_yoneda B S hS T) M.property a) := by
@@ -118,10 +120,10 @@ theorem isUniformCategoricalModuliSpace_of_isWellNighAffine_of
   let fS : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property :=
     Bicategory.InducedBicategory.mkHom f
   let Q := twoFibreProductSquareAlgebraicStacks B S hS aS fS
-  have hQ₀ : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a.hom).val f) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   refine isCategoricalModuliSpace_of_isTwoFibreProduct B S hS hP hQ₀ ?_
   have hwn : IsWellNighAffine.{u, w} B S hS Q.pt :=
     isWellNighAffine_of_isAffineHom B S hS Q.snd
@@ -129,7 +131,7 @@ theorem isUniformCategoricalModuliSpace_of_isWellNighAffine_of
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS aS fS)
         (isAffineHom_algebraicSpaceStackMap_of_isAffineSpace.{u, w} B S hS M hf.1 a.hom)) h𝒳
   exact H Q.pt hwn ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (associatedMap B S hS a.hom).val f).fst
     (hf.2 _ (Space.isAffineSpace_yoneda B S hS T hT) a ha _ hQ₀)
 
@@ -138,3 +140,4 @@ end AlgebraicGeometry.Stack
 end
 
 end
+end Stacks

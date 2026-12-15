@@ -61,7 +61,7 @@ theorem below carries two hypotheses the tag does not grant.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 
 universe u
 
@@ -83,25 +83,25 @@ with
 `Tag01YEStalkBridge.hasKilledIdealGenericIsoSubIn_of_hasGenericStalkIdealCoproductSub`;
 no new mathematics is added, and the point of recording it is that what remains of Tag 01YH is
 then exactly these two propositions. -/
-theorem property_of_irreducible_support_of_tag01YE [IsNoetherian X]
+theorem property_of_irreducible_support_of_tag01YE [AlgebraicGeometry.IsNoetherian X]
     (h01YE : Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X)
     {Z₀ : Set X}
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧ (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
     (hproper : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base ⊂ Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base ⊂ Z₀ →
       ∀ (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [I.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (htop : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base = Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base = Z₀ →
       ∀ (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [I.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
-    (G : X.Modules) (hG : G.IsCoherent) (hPG : P G) :
-    ∀ F : X.Modules, F.IsCoherent → SheafOfModules.supp F ⊆ Z₀ → P F :=
+    (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (hPG : P G) :
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ Z₀ → P F :=
   ConfinedDevissage.property_of_irreducible_support_of_topIdeals_of_genericIsoSub P
     (Tag01YEStalkBridge.hasKilledIdealGenericIsoSubIn_of_hasGenericStalkIdealCoproductSub X h01YE)
     hexact hproper htop G hG hPG

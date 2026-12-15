@@ -47,27 +47,29 @@ The basis statement is the neighbourhood criterion
 * [Stacks Project, Tag 0GE5](https://stacks.math.columbia.edu/tag/0GE5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An affine object of `Sch/S` of finite presentation over an affine open of `S` is a test
 object of criterion (3) of Stacks 0GE5.** It is affine and lies over an affine open of `S` by
 assumption, and its structure morphism is locally of finite type, being the composite of a
 morphism of finite presentation with an open immersion. -/
-theorem isAffineFiniteTypeOverAffineOpen_of_finitePresentation {X : Over S} (hX : IsAffine X.left)
+theorem isAffineFiniteTypeOverAffineOpen_of_finitePresentation {X : Over S} (hX : AlgebraicGeometry.IsAffine X.left)
     (U : S.affineOpens) (g : X.left ⟶ U.val.toScheme) (hg : g ≫ U.val.ι = X.hom)
     (hfp : FinitePresentation g) : IsAffineFiniteTypeOverAffineOpen X := by
   refine ⟨⟨hX, U, g, hg⟩, ?_⟩
-  have hlfp : LocallyOfFinitePresentation g := hfp.1
-  have hgt : LocallyOfFiniteType g := inferInstance
-  have : LocallyOfFiniteType (g ≫ U.val.ι) := inferInstance
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation g := hfp.1
+  have hgt : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ U.val.ι) := inferInstance
   rw [← hg]
   exact this
 
@@ -86,7 +88,7 @@ the subcategory to filtered colimits.** This is the hypothesis of Stacks 0GE4: t
 points on the subcategory is the restriction of the functor of points on `Sch/S`, which is limit
 preserving by Stacks 01ZC. -/
 theorem preservesAffineLimitsOnSubcategory_uliftYoneda {P : ObjectProperty (Over S)}
-    (X : P.FullSubcategory) [LocallyOfFinitePresentation X.obj.hom] :
+    (X : P.FullSubcategory) [AlgebraicGeometry.LocallyOfFinitePresentation X.obj.hom] :
     PreservesAffineLimitsOnSubcategory P (uliftYoneda.{max w (u + 1)}.obj X) :=
   preservesAffineLimitsOnSubcategory_of_natIso
     (uliftYonedaIotaIso.{max w (u + 1), u, u + 1} P X)
@@ -96,3 +98,4 @@ theorem preservesAffineLimitsOnSubcategory_uliftYoneda {P : ObjectProperty (Over
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

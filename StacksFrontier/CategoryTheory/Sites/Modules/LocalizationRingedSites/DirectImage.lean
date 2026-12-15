@@ -46,7 +46,8 @@ The source and target of the direct image are spelled with
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules
 
 -- Restriction of a sheaf of modules to the localized site is Mathlib's `SheafOfModules.over`,
@@ -86,3 +87,4 @@ theorem moduleRestriction_obj {C : Type u} [Category.{v} C] {J : GrothendieckTop
   rfl
 
 end AlgebraicGeometry.RingedSite
+end Stacks

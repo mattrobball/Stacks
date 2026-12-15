@@ -47,6 +47,7 @@ unit of `ℤ_[p]` whose image in the fraction field `ℚ_[p]` is that quotient. 
 * [Stacks Project, Tag 02PQ](https://stacks.math.columbia.edu/tag/02PQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -54,6 +55,7 @@ noncomputable section
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -355,3 +357,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

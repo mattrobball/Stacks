@@ -55,13 +55,15 @@ section: the two composites are the identity, which is the transition map along 
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -91,11 +93,11 @@ theorem isDerivedLimitWithProjections_derivedSheafHom_of_coprojections
         ∏ᶜ fun n : ℕ ↦ (derivedSheafHomSystem X F E).obj (op n)))
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     {i : ∀ n : ℕ, F.obj n ⟶ K} {c : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧}
-    (hK : IsHomotopyColimitWithCoprojections F K i c) :
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWithCoprojections F K i c) :
     NoetherianAdicCompletion.IsDerivedLimitWithProjections (derivedSheafHomSystem X F E)
       (((derivedSheafHomBifunctor X).flip.obj E).obj (op K))
       (fun n : ℕ ↦ ((derivedSheafHomBifunctor X).flip.obj E).map (i n).op) :=
-  exists_distTriang_pi_lift_map_coprojections ((derivedSheafHomBifunctor X).flip.obj E) F
+  CategoryTheory.Pretriangulated.exists_distTriang_pi_lift_map_coprojections ((derivedSheafHomBifunctor X).flip.obj E) F
     (fun T hT ↦ exists_distinguished_derivedSheafHom X E T hT) hcomp hK
 
 variable
@@ -131,7 +133,7 @@ theorem isDerivedLimitWithProjections_tensorDerivedDual_of_coprojections
     (hdual : ∀ n : ℕ, IsIso (derivedTensorDualToSheafHom X T (F.obj n) E))
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     {i : ∀ n : ℕ, F.obj n ⟶ K} {c : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧}
-    (hK : IsHomotopyColimitWithCoprojections F K i c) :
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWithCoprojections F K i c) :
     NoetherianAdicCompletion.IsDerivedLimitWithProjections (tensorDerivedDualSystem X T F E)
       (((derivedSheafHomBifunctor X).flip.obj E).obj (op K))
       (fun n : ℕ ↦ ((derivedSheafHomBifunctor X).flip.obj E).map (i n).op ≫
@@ -145,3 +147,4 @@ theorem isDerivedLimitWithProjections_tensorDerivedDual_of_coprojections
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

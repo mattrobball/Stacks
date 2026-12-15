@@ -34,6 +34,7 @@ torsion free ring the divided powers are themselves determined by the ambient ri
 * [Stacks Project, Tag 07GM](https://stacks.math.columbia.edu/tag/07GM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -96,3 +97,4 @@ public theorem liftDividedPowerDifferentials_apply (d : Derivation A B B) (b : B
 end Crystalline
 
 end
+end Stacks

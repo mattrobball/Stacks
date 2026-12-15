@@ -34,16 +34,18 @@ derived version of part (3) consumes it.
 * [Stacks Project, Tag 0GKG](https://stacks.math.columbia.edu/tag/0GKG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **A family of weighted trace maps is a natural transformation.** Given, for each abelian
 sheaf `F` on the small étale site of `Y`, a morphism `τ F : f_! f^{-1}F ⟶ F` with the behaviour
@@ -85,3 +87,4 @@ public theorem weightedTraceFamilyNatTrans_unique (w : X.obj → ℤ)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

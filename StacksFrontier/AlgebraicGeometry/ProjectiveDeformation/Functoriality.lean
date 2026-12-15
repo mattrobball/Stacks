@@ -93,7 +93,7 @@ images of the powers `(ℒ'₂)^{⊗ d}`, `d ≥ d₀`, vanish — which is conc
 [Stacks, Tag 0D4F] for `D₂`. -/
 theorem isIso_algebraPullbackHom_app
     (hvan : ∀ d : ℕ, d₀ ≤ d → ∀ p : ℤ, 0 < p →
-      IsZero (((Scheme.Modules.pushforward D₂.f').rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D₂.f') p)).obj
         (Stacks.Ample.tensorPowModule D₂.X' D₂.L' (d : ℤ)))) (n : ℤ) :
     IsIso ((algebraPullbackHom φ d₀ hd₀).app n) := by
   have := D₁.finitePresentation.quasiCompact
@@ -106,7 +106,7 @@ theorem isIso_algebraPullbackHom_app
   exact Stacks.AlgebraicGeometry.SectionRingBaseChange.isIso_baseChangePowHom φ.total D₂.f'
     D₁.f' φ.base D₂.L' D₁.L' φ.polarization φ.isPullback D₂.finitePresentation (k : ℤ)
     fun p hp => (hvan k (by omega) p hp).of_iso
-      (((Scheme.Modules.pushforward D₂.f').rightDerivedPlus p).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D₂.f') p)).mapIso
         (Stacks.PowerFamilyBridge.tensorPowerModuleIso D₂.X' D₂.L' (k : ℤ)))
 
 end PolarizedFamily.AdmissibleDeformation

@@ -77,14 +77,15 @@ condition away from the topological nilradical.
 * [Stacks Project, Tag 0GGJ](https://stacks.math.columbia.edu/tag/0GGJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
 
 section
 
-open scoped TensorProduct
-open TensorProduct
+open scoped _root_.TensorProduct
+open _root_.TensorProduct
 
 universe u
 
@@ -1423,3 +1424,4 @@ end
 end Rig
 
 end
+end Stacks

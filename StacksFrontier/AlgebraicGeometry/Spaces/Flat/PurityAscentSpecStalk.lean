@@ -180,15 +180,17 @@ consumers in this development require.
 * [Stacks Project, Tag 0CW4](https://stacks.math.columbia.edu/tag/0CW4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -252,8 +254,8 @@ noncomputable def PrePureSituation.specStalkDiagram (P : PrePureSituation.{u, u}
     (hv : pointsMap B S hS (yoneda.obj V) a v = P.y)
     (t' : points B S hS
       (yoneda.obj (BigFppfOver.specStalk B S hS V (pointsToScheme B S hS V v))))
-    (xi : points B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f))
-    (hxi : pointsMap B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f)
+    (xi : points B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f))
+    (hxi : pointsMap B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f)
       (pullback.fst (P.specStalkPointedOver V a v hv).g P.f) xi = t') :
     ImpurityDiagram P where
   T := BigFppfOver.specStalk B S hS V (pointsToScheme B S hS V v)
@@ -283,8 +285,8 @@ def SpecStalkAffineLimitPresentation (P : PrePureSituation.{u, u} B S hS)
     (hv : pointsMap B S hS (yoneda.obj V) a v = P.y) : Prop :=
   ∀ (t' : points B S hS
       (yoneda.obj (BigFppfOver.specStalk B S hS V (pointsToScheme B S hS V v))))
-    (xi : points B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f))
-    (hxi : pointsMap B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f)
+    (xi : points B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f))
+    (hxi : pointsMap B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f)
       (pullback.fst (P.specStalkPointedOver V a v hv).g P.f) xi = t'),
     ∃ A : AffineLimitPresentation (P.specStalkDiagram V a v hv t' xi hxi),
       ∀ i, IsQuasiFiniteAt B S hS (A.base i) (A.stagePoint i)
@@ -316,7 +318,7 @@ theorem exists_specializes_fibre_of_isPureAbove (P : PrePureSituation.{u, u} B S
           (P.specStalkPointedOver V a v hv).baseChange.y := by
   intro x hx
   obtain ⟨A, hA⟩ := hlim (pointsMap B S hS
-    (pullback (P.specStalkPointedOver V a v hv).g P.f)
+    (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f)
     (pullback.fst (P.specStalkPointedOver V a v hv).g P.f) x) x rfl
   have hnot := not_isImpurity_of_affineLimitPresentation hpure A hA
   have hass : (P.specStalkDiagram V a v hv _ x rfl).IsRelativeWeakAssassinPoint
@@ -408,3 +410,4 @@ theorem isPureAbove_baseChange_iff_forall_exists_isImpurity_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

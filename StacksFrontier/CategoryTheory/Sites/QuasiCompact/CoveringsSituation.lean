@@ -177,7 +177,7 @@ theorem isSite_coveringsOfTopology [HasPullbacks C] (J : GrothendieckTopology C)
 quasi-compactness for the Grothendieck topology. -/
 theorem isQuasiCompactForCoverings_coveringsOfTopology_iff (J : GrothendieckTopology C)
     (U : C) :
-    IsQuasiCompactForCoverings (coveringsOfTopology J) U ↔ J.IsQuasiCompactObject U :=
+    IsQuasiCompactForCoverings (coveringsOfTopology J) U ↔ (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) :=
   Iff.rfl
 
 namespace QuasiCompactObjectsSituation

@@ -105,18 +105,20 @@ below — the convention of
 * [Stacks Project, Tag 09LX](https://stacks.math.columbia.edu/tag/09LX)
 -/
 
+namespace Stacks
 attribute [local instance 100] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_above
 attribute [local instance 100]
   AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_above
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe m u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The right-hand map of a short exact sequence of `𝒪_F`-modules whose left term is
@@ -133,12 +135,12 @@ This is `AlgebraicGeometry.Space.surjective_g_val_app_of_shortExact` at the enla
 universe; see the implementation notes for why that statement is not reused. -/
 theorem surjective_g_val_app_of_shortExact_of_isQuasicoherentOnSite
     (T : ShortComplex (Modules.{u, max (u + 1) m} B S hS F hF)) (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (T.g.val.app (op W)) := by
   have hfl : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : HasSheafify (SmallEtale.topology B S hS F) AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
   let : (SmallEtale.topology B S hS F).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max (u + 1) m, u + 1,
       u} _
@@ -153,7 +155,7 @@ theorem surjective_g_val_app_of_shortExact_of_isQuasicoherentOnSite
       max (u + 1) m}
     (SmallEtale.topology B S hS F) _ hTab W
     {E : PreZeroHypercover.{max (u + 1) m} W | Finite E.I₀ ∧
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
       E.sieve₀ ∈ SmallEtale.topology B S hS F W}
     (fun _ hE ↦ hE.2.2)
@@ -181,10 +183,10 @@ there; this is the arrangement of
 `AlgebraicGeometry.Space.SmallEtale.exists_hasSectionBaseChangeOn_of_isQuasicoherentOnSite`. -/
 theorem SmallEtale.hasSectionBaseChangeOn_of_isCartesianOnAffineCharts
     {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     (G : Modules.{u, max (u + 1) m} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
     {Q : Over V → Prop}
-    (hQ : ∀ W : Over V, Q W → IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hQ : ∀ W : Over V, Q W → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left))) :
     SmallEtale.HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, max (u + 1) m, u + 1} (G.over V)) Q := by
@@ -264,8 +266,8 @@ the identity family of the slice, with its base-change hypothesis discharged by
 theorem hasGlobalPresentation_over_of_isCartesianOnAffineCharts
     (G : Modules.{u, max (u + 1) m} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
-    (G.over V).HasGlobalPresentation :=
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
+    (SheafOfModules.HasGlobalPresentation (G.over V)) :=
   SmallEtale.hasGlobalPresentation_of_hasSectionBaseChangeOn B S hS F hF (G.over V) hV
     (fun _ : PUnit.{1} => 𝟙 (Over.mk (𝟙 V) : Over V))
     (SmallEtale.sieve_ofArrows_id_mem B S hS F hF V)
@@ -286,7 +288,7 @@ implication for `AlgebraicGeometry.Space.Modules.{u, u}`, reached through the re
 tautological generators over a chart. -/
 theorem isQuasicoherentOnSite_of_isCartesianOnAffineCharts_enlarged
     (G : Modules.{u, max (u + 1) m} B S hS F hF) (hG : IsCartesianOnAffineCharts G) :
-    G.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite G) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation G
     (SmallEtale.coversTop_affineCharts B S hS F)
     fun V =>
@@ -302,9 +304,9 @@ This is `AlgebraicGeometry.Space.bijective_sectionsBaseChange_shortExact_X₂`, 
 the module universe `u` of the schemes, at a free module universe `m`; the argument only uses
 that the category of modules is balanced, which is an instance argument here. -/
 theorem bijective_sectionsBaseChange_shortExact_X₂_freeModuleUniverse
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-    [Balanced (Modules.{u, m} B S hS F hF)]
+    [CategoryTheory.Balanced (Modules.{u, m} B S hS F hF)]
     (T : ShortComplex (Modules.{u, m} B S hS F hF)) (hT : T.ShortExact)
     {U V : SmallEtale B S hS F} (f : V ⟶ U)
     (hgU : Function.Surjective (T.g.val.app (op U)))
@@ -328,12 +330,12 @@ This is `AlgebraicGeometry.Space.isCartesianOnAffineCharts_shortExact_X₂`, whi
 module universe `u` of the schemes, at a free module universe `m`, the category of modules being
 balanced. -/
 theorem isCartesianOnAffineCharts_shortExact_X₂_freeModuleUniverse
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-    [Balanced (Modules.{u, m} B S hS F hF)]
+    [CategoryTheory.Balanced (Modules.{u, m} B S hS F hF)]
     (T : ShortComplex (Modules.{u, m} B S hS F hF)) (hT : T.ShortExact)
     (hg : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective (T.g.val.app (op U)))
     (h₁ : IsCartesianOnAffineCharts T.X₁) (h₃ : IsCartesianOnAffineCharts T.X₃) :
     IsCartesianOnAffineCharts T.X₂ :=
@@ -353,8 +355,8 @@ a module cartesian on affine charts is quasi-coherent by
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_enlarged`. -/
 theorem isQuasicoherentOnSite_X₂_of_shortExact
     (T : ShortComplex (Modules.{u, max (u + 1) m} B S hS F hF)) (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) :
-    T.X₂.IsQuasicoherentOnSite := by
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₂) := by
   let _hab : Abelian (Modules.{u, max (u + 1) m} B S hS F hF) :=
     SheafOfModules.instAbelian.{max (u + 1) m, u, u, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
@@ -384,3 +386,4 @@ theorem isClosedUnderExtensions :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

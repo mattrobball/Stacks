@@ -167,15 +167,17 @@ nothing here is stated over it.
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart value of a morphism of direct-image algebras -/
 
@@ -263,11 +265,11 @@ theorem exists_chartHom_of_algebraHom {X : AlgebraicSpaces B S hS} {Y : Over X}
             φ.right.hom.app (op V) ≫
             (pushforwardAlgebraSectionsIso B S hS Y hY V).hom ∧
         m ≫ hZ.snd V.obj.hom = hY.snd V.obj.hom := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hZ.pullback V.obj.hom)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hZ.pullback V.obj.hom)) :=
     isAffine_smallBaseChange_obj B S hS Z.obj.hom hZ Z.property V hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS X.obj).obj V)) := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   obtain ⟨v, hvapp⟩ : ∃ v : (BigFppfOver.toScheme B S hS).obj (hY.pullback V.obj.hom) ⟶
       (BigFppfOver.toScheme B S hS).obj (hZ.pullback V.obj.hom),
       v.appTop = (pushforwardAlgebraSectionsIso B S hS Z.obj hZ V).inv ≫
@@ -278,7 +280,7 @@ theorem exists_chartHom_of_algebraHom {X : AlgebraicSpaces B S hS} {Y : Over X}
   have htri : v ≫ (BigFppfOver.toScheme B S hS).map (hZ.snd V.obj.hom) =
       (BigFppfOver.toScheme B S hS).map (hY.snd V.obj.hom) := by
     refine AlgebraicGeometry.ext_of_isAffine ?_
-    refine (Scheme.Hom.comp_appTop _ _).trans ?_
+    refine (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _).trans ?_
     refine Eq.trans (congrArg
       (fun k => ((BigFppfOver.toScheme B S hS).map (hZ.snd V.obj.hom)).appTop ≫ k) hvapp) ?_
     exact cartesianProjectionAppTop_comp_algebraHom_app B S hS hY hZ φ V
@@ -296,7 +298,7 @@ theorem exists_chartHom_of_algebraHom {X : AlgebraicSpaces B S hS} {Y : Over X}
           rw [CategoryTheory.Functor.map_comp]; rfl
       _ = B.inclusion.map (hY.pullback V.obj.hom).hom := by rw [Over.w]
   have hm := BigFppfOver.toScheme_map_homOfCompEq B S hS v hv
-  refine ⟨BigFppfOver.homOfCompEq B S hS v hv, (congrArg Scheme.Hom.appTop hm).trans hvapp, ?_⟩
+  refine ⟨BigFppfOver.homOfCompEq B S hS v hv, (congrArg AlgebraicGeometry.Scheme.Hom.appTop hm).trans hvapp, ?_⟩
   refine (BigFppfOver.toScheme B S hS).map_injective ?_
   refine ((BigFppfOver.toScheme B S hS).map_comp _ _).trans ?_
   exact (congrArg (· ≫ (BigFppfOver.toScheme B S hS).map (hZ.snd V.obj.hom)) hm).trans htri
@@ -343,3 +345,4 @@ theorem pushforwardAlgebraMap_eq_of_appTop_smallBaseChangeOverMap_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,9 +22,10 @@ from a factorization `Δ = θ ∘ d_N` of the difference homomorphism through th
 * [Stacks Project, Tag 0GQ1](https://stacks.math.columbia.edu/tag/0GQ1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal conormalClass tensorDifferential)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf freeAlgebraSheafDesc
@@ -1197,3 +1198,4 @@ end Morphism
 end AlgebraicGeometry.RingedSpaceThickening.LiftGluing
 
 end
+end Stacks

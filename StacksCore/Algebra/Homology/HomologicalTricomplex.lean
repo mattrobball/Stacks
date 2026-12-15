@@ -41,7 +41,8 @@ Mathlib API.
 
 @[expose] public section
 
-open CategoryTheory Category Limits
+namespace Stacks
+open _root_.CategoryTheory Category Limits
 
 variable {C : Type*} [Category* C] {I₁ I₂ I₃ I₁₂ I₂₃ : Type*}
   {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c₃ : ComplexShape I₃}
@@ -155,3 +156,4 @@ noncomputable abbrev int₁₂ [K.HasInt₁₂ c₁₂] : HomologicalComplex₂ 
 end
 
 end HomologicalComplex₃
+end Stacks

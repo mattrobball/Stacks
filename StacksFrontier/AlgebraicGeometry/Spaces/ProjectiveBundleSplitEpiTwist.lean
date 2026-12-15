@@ -74,13 +74,15 @@ in the spelling of the lemma's binders (see the implementation notes of
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- See `StacksFrontier.AlgebraicGeometry.Spaces.ProjectiveBundleTwistPullback`.
 attribute [-instance] CategoryTheory.catToReflQuiver
@@ -89,7 +91,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver
 
 section Comparison
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The coherence of the comparisons of iterated inverse images around a square over the
 base.** For `θ ≫ π = π'` and a factorization `a ≫ θ = r₁ ≫ φ`, the identification of
@@ -205,10 +207,10 @@ private theorem eq_comp₆_of_pieces {C₀ : Type*} [Category C₀] {a₀ a₁ a
 
 /-- The transport `AlgebraicGeometry.Scheme.Modules.pullbackCongr` at a module, as an `eqToHom`.
 Comparing two such transports whose morphisms are spelled differently is cheap for `eqToHom`. -/
-private theorem schemeModulesPullbackCongr_hom_app_eq_eqToHom {A B : Scheme.{u}} {p₁ p₂ : A ⟶ B}
+private theorem schemeModulesPullbackCongr_hom_app_eq_eqToHom {A B : AlgebraicGeometry.Scheme.{u}} {p₁ p₂ : A ⟶ B}
     (h : p₁ = p₂) (M : B.Modules) :
-    (Scheme.Modules.pullbackCongr h).hom.app M =
-      eqToHom (congrArg (fun p => (Scheme.Modules.pullback p).obj M) h) := by
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app M =
+      eqToHom (congrArg (fun p => (AlgebraicGeometry.Scheme.Modules.pullback p).obj M) h) := by
   subst h
   rfl
 
@@ -218,9 +220,9 @@ section Chart
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
-  [hE' : E'.IsQuasicoherentOnSite] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hE' : (SheafOfModules.IsQuasicoherentOnSite E')] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite E')
 
@@ -228,7 +230,7 @@ omit hE hE' in
 /-- The square `𝐏(ℰ|_U) ⟶ U ⟶ X` equals `𝐏(ℰ|_U) ⟶ 𝐏(ℰ) ⟶ X`, with the chart bundle spelled as
 the object of the chart family. -/
 theorem representedSpaceMap_siteToChart_bundleBaseChart_comp
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hF : SheafOfModules.IsFiniteLocallyFreeOnSite F) :
     representedSpaceMap B S hS ((projectiveBundleChartFamily F hF).siteToChart
       (bundleBaseChart X)) ≫
@@ -244,7 +246,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.CartesianChartFamil
 /-- `AlgebraicGeometry.Space.quotientReadingHyp_projectiveBundle`, with the presenting chart bundle
 spelled as the object of the chart family. -/
 theorem quotientReadingHyp_projectiveBundle_site (F : Modules.{u, u} B S hS X.obj X.property)
-    [hF' : F.IsQuasicoherentOnSite] (hF : SheafOfModules.IsFiniteLocallyFreeOnSite F) :
+    [hF' : (SheafOfModules.IsQuasicoherentOnSite F)] (hF : SheafOfModules.IsFiniteLocallyFreeOnSite F) :
     QuotientReadingHyp F hF' (ρ := (projectiveBundleChartFamily F hF).siteToChart
       (bundleBaseChart X))
       (representedSpaceMap_siteToChart_bundleBaseChart_comp F hF)
@@ -312,54 +314,54 @@ by piece (`AlgebraicGeometry.Space.eq_comp₆_of_pieces`), with the transports a
 morphisms written as `eqToHom`, since comparing two differently spelled transports
 `AlgebraicGeometry.Scheme.Modules.pullbackCongr` exhausts the kernel. -/
 theorem tautologicalDatumTwistMapOfEpiIso_spec_siteApp
-    (univ : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
         (associatedBigEtaleSite B) ((projectiveBundleChartFamily E hfree).siteToChart
           (bundleBaseChart X)).left)).obj
         (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ⟶ chartBundleTwist E
           (bundleBaseChart X))
     (hu : univ = chartBundleTautological E (bundleBaseChart X))
-    (univ' : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (univ' : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
         (associatedBigEtaleSite B) ((projectiveBundleChartFamily E' hfree').siteToChart
           (bundleBaseChart X)).left)).obj
         (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ⟶ chartBundleTwist E'
           (bundleBaseChart X))
-    (hu' : univ' = (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (hu' : univ' = (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
         (associatedBigEtaleSite B) ((projectiveBundleChartFamily E' hfree').siteToChart
           (bundleBaseChart X)).left)).map
         (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) u) ≫
           chartBundleTautological E' (bundleBaseChart X))
-    (θ : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
       (associatedBigEtaleSite B)
         ((projectiveBundleChartFamilyHomOfSplitEpi E E' u σ hσ hfree hfree').siteApp
           (bundleBaseChart X)).left)).obj (chartBundleTwist E (bundleBaseChart X)) ≅
             chartBundleTwist E' (bundleBaseChart X))
     (hθ : θ = @Stacks.RelativeProj.tautologicalDatumTwistMapOfEpiIso _ _ _ _ _
       (chartModuleMap u (bundleBaseChart X)) (epi_chartModuleMap u σ hσ (bundleBaseChart X))) :
-    (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
       (associatedBigEtaleSite B)
         ((projectiveBundleChartFamilyHomOfSplitEpi E E' u σ hσ hfree hfree').siteApp
           (bundleBaseChart X)).left)).map univ ≫ θ.hom =
-      (Scheme.Modules.pullbackComp (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.SmallEtale.schemeHom
         (associatedBigEtaleSite B)
         ((projectiveBundleChartFamilyHomOfSplitEpi E E' u σ hσ hfree hfree').siteApp
           (bundleBaseChart X)).left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
             ((projectiveBundleChartFamily E hfree).siteToChart
               (bundleBaseChart X)).left)).hom.app
           (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ≫
-        (Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq
           (siteApp_comp_projectiveBundleChartProj E E' u σ hσ hfree hfree'))).hom.app
           (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ≫
-        (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
             ((projectiveBundleChartFamily E' hfree').siteToChart (bundleBaseChart X)).left)
-              (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+              (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
         (𝟙 ((SmallEtale.toOver B S hS X.obj).obj (bundleBaseChart X)) :
           (SmallEtale.toOver B S hS X.obj).obj (bundleBaseChart X) ⟶
             (SmallEtale.toOver B S hS X.obj).obj
                 (bundleBaseChart X)).left)).inv.app (schemeReading E
               (chartToSpace B S hS X (bundleBaseChart X))) ≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B) ((projectiveBundleChartFamily E' hfree').siteToChart
             (bundleBaseChart X)).left)).map
           (schemeReadingPullbackIso E hE
@@ -393,7 +395,7 @@ theorem exists_quotientReadingHyp_siteApp_projectiveBundleChartQuotient :
           (bundleBaseChart X)))).obj (projectiveBundleChartTwist E hfree)) ≅
         chartBundleTwist E' (bundleBaseChart X),
       QuotientReadingHyp E hE (representedSpaceMap_siteToChart_bundleBaseChart_comp E' hfree')
-        ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B) ((projectiveBundleChartFamily E' hfree').siteToChart
             (bundleBaseChart X)).left)).map
           (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) u) ≫
@@ -429,8 +431,8 @@ by
     (representedSpaceMap_siteApp_comp_projectiveBundleAtlas_comp_proj E E' u σ hσ hfree hfree')
     (representedSpaceMap_id_comp_chartToSpace (bundleBaseChart X))
     (representedSpaceMap_siteToChart_bundleBaseChart_comp E' hfree')
-    (chartBundleTautological E (bundleBaseChart X)) ((Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (chartBundleTautological E (bundleBaseChart X)) ((AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B) ((projectiveBundleChartFamily E' hfree').siteToChart
             (bundleBaseChart X)).left)).map
           (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) u) ≫
@@ -456,7 +458,7 @@ theorem exists_quotientReadingHyp_precomp_projectiveBundleChartQuotient :
     ∃ ε : representedZariskiModule B S hS (projectiveBundleChartPresentation E' hfree').U
         (projectiveBundleChartTwist E' hfree') ≅ chartBundleTwist E' (bundleBaseChart X),
       QuotientReadingHyp E hE (representedSpaceMap_siteToChart_bundleBaseChart_comp E' hfree')
-        ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B) ((projectiveBundleChartFamily E' hfree').siteToChart
             (bundleBaseChart X)).left)).map
           (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) u) ≫
@@ -727,7 +729,7 @@ section Completion
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
   (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
 
@@ -761,3 +763,4 @@ end Completion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

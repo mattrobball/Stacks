@@ -67,17 +67,19 @@ long exact sequence is Mathlib's homology sequence of a distinguished triangle.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Global sections as sections at the terminal object of the spaces-étale site -/
 
@@ -328,7 +330,7 @@ end Restriction
 
 section Derived
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 -- `smallEtaleDerivedCategory` is stated at `HasDerivedCategory.standard`.
 attribute [local instance 100000] HasDerivedCategory.standard
@@ -345,7 +347,7 @@ instance hasPointwiseRightDerivedFunctor_smallEtaleSections
     Functor.HasPointwiseRightDerivedFunctor
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (HomotopyCategory.quasiIso (abelianSheaves.{u + 1} B S hS X) (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, _, u + 2, u + 2, u + 2, u + 2}
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (exists_quasiIso_isKInjective_smallEtaleAbelianSheaf B S hS X.obj)).1
@@ -503,3 +505,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

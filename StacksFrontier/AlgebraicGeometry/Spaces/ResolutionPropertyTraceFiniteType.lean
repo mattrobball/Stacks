@@ -33,16 +33,18 @@ trace is still surjective over `V`.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -53,9 +55,9 @@ variable (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
 /-- **A finite type quasi-coherent `𝒪_Y`-module mapping to `π^!ℱ` through which the trace,
 cut down by a split section over the chart `V`, is surjective over `V`.** -/
 theorem exists_finiteType_modulePullback_epi_traceAction
-    (hfp : (pushforwardStructureModule B S hS
-      (D.piHom B S hS hZ X hqc hqs)).IsFinitePresentationOnSite)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFq : F.IsQuasicoherentOnSite)
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS
+      (D.piHom B S hS hZ X hqc hqs))))
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFft : SheafOfModules.IsFiniteTypeOnSite F)
     (ε : SheafOfModules.unit (structureRingSheaf B S hS (D.chartSpace B S hS hZ X hqc hqs)) ⟶
       (etaleModulePullback B S hS (D.chartHom B S hS hZ X hqc hqs)
@@ -66,7 +68,7 @@ theorem exists_finiteType_modulePullback_epi_traceAction
         (directImageAlgebraUnitModule B S hS (D.piHom B S hS hZ X hqc hqs)) ⟶
       SheafOfModules.unit (structureRingSheaf B S hS (D.chartSpace B S hS hZ X hqc hqs)))
     (hε : ε ≫ pr = 𝟙 _) :
-    ∃ (M' : Modules.{u, u} B S hS X.obj X.property) (_ : M'.IsQuasicoherentOnSite)
+    ∃ (M' : Modules.{u, u} B S hS X.obj X.property) (_ : (SheafOfModules.IsQuasicoherentOnSite M'))
       (_ : SheafOfModules.IsFiniteTypeOnSite M')
       (θ : (modulePullback B S hS (D.piHom B S hS hZ X hqc hqs)).obj M' ⟶
         (affinePushforwardRightAdjoint B S hS (D.piHom B S hS hZ X hqc hqs)).obj F),
@@ -89,7 +91,7 @@ theorem exists_finiteType_modulePullback_epi_traceAction
   have hπA : IsAffineHom B S hS π.hom := D.isFinite_π.isAffineHom
   let e := moduleDirectImage_affinePushforwardRightAdjointIso B S hS π hπA hfp F hFq
   let G := (affinePushforwardRightAdjoint B S hS π).obj F
-  have hGq : G.IsQuasicoherentOnSite :=
+  have hGq : (SheafOfModules.IsQuasicoherentOnSite G) :=
     isQuasicoherentOnSite_affinePushforwardRightAdjoint_obj B S hS π hπA hfp F hFq
   -- the trace cut down by `ε`, on `π_*𝒢`, transported along `e`
   let c := (etaleModulePullback B S hS g hg).map
@@ -107,7 +109,7 @@ theorem exists_finiteType_modulePullback_epi_traceAction
   let T₀ : SmallEtale B S hS (D.chartSpace B S hS hZ X hqc hqs).obj :=
     isoChart B S hS (Iso.refl (yoneda.obj D.V))
   have hT : IsTerminal T₀ := isTerminal_isoChart B S hS (Iso.refl (yoneda.obj D.V))
-  have hTa : IsAffine ((SmallEtale.toOver B S hS (D.chartSpace B S hS hZ X hqc hqs).obj ⋙
+  have hTa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (D.chartSpace B S hS hZ X hqc hqs).obj ⋙
       BigFppfOver.toScheme B S hS).obj T₀) := D.isAffine_V
   have hgFq := isQuasicoherentOnSite_etaleModulePullback B S hS g hg F hFq
   have hgFft := isFiniteTypeOnSite_etaleModulePullback B S hS g hg F hFft
@@ -117,20 +119,20 @@ theorem exists_finiteType_modulePullback_epi_traceAction
       hTa)
   -- lifts to `π_*𝒢` over the chart
   let N := (modulePushforward B S hS π).obj G
-  have hNq : N.IsQuasicoherentOnSite :=
+  have hNq : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS π hπA G hGq
   have hgNq := isQuasicoherentOnSite_etaleModulePullback B S hS g hg N hNq
   have hsurj := surjective_val_app_of_epi_of_isQuasicoherentOnSite c hc hgNq hgFq T₀ hTa
   choose x hx using fun i => hsurj (s i)
   -- the chart `V ⟶ X`, and a finite type quasi-coherent submodule of `π_*𝒢` containing the lifts
   let VX : SmallEtale B S hS X.obj := (smallEtalePostcomp B S hS g hg).obj T₀
-  have hVXa : IsAffine (chartScheme VX) := D.isAffine_V
+  have hVXa : AlgebraicGeometry.IsAffine (chartScheme VX) := D.isAffine_V
   have hNcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property N hNq
   obtain ⟨Dsub, hDsub⟩ := (chartExtensionProperty_id hZ hqc hqs hNcart).exists_forall_mem hNcart
     (Finset.univ : Finset (Fin n)) (fun _ => VX) (fun _ => VX.obj.hom) (fun _ => Category.comp_id _)
     (fun _ => hVXa) (fun i => (x i : N.val.obj (op VX)))
   let M'sub := Dsub.toSubmodule _
-  have hM'q : M'sub.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hM'q : (SheafOfModules.IsQuasicoherentOnSite M'sub.toSheafOfModules) :=
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X.obj X.property _).2
       (Dsub.isCartesianOnAffineCharts_toSubmodule hNcart)
   have hM'ft : SheafOfModules.IsFiniteTypeOnSite M'sub.toSheafOfModules :=
@@ -164,3 +166,4 @@ theorem exists_finiteType_modulePullback_epi_traceAction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

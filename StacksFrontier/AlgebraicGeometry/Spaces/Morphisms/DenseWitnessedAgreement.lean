@@ -43,17 +43,19 @@ inclusion of that range in the agreement locus.
 * [Stacks Project, Tag 084N](https://stacks.math.columbia.edu/tag/084N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {T X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The range of a morphism into `X` lies in the agreement locus of two morphisms out of `X`
@@ -92,7 +94,7 @@ a closed subspace of a reduced algebraic space whose point set is everything is 
 by Stacks 03JJ. -/
 theorem eq_of_eq_on_dense_witnessed (hT : IsAlgebraicSpace B S hS T)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun W : Scheme.{u} => IsReduced W))
+    (hXred : HasEtaleLocalProperty B S hS X (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (q : Y ⟶ T) (hq : IsSeparated B S hS q) (f g : X ⟶ Y) (hfg : f ≫ q = g ≫ q)
     (D : Set (points B S hS X)) (hdense : Dense D)
     (hwit : ∀ p ∈ D, ∃ (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (a : W ⟶ X),
@@ -124,7 +126,7 @@ on the site, so the hypothesis that the two morphisms agree after the structure 
 target is automatic. -/
 theorem eq_of_eq_on_dense_witnessed_base (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun W : Scheme.{u} => IsReduced W))
+    (hXred : HasEtaleLocalProperty B S hS X (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (hT : IsTerminal T) (hTalg : IsAlgebraicSpace B S hS T) (q : Y ⟶ T)
     (hq : IsSeparated B S hS q) (f g : X ⟶ Y)
     (D : Set (points B S hS X)) (hdense : Dense D)
@@ -136,3 +138,4 @@ theorem eq_of_eq_on_dense_witnessed_base (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

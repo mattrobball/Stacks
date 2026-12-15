@@ -76,20 +76,20 @@ theorem weaklyContractible_over
     {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) {V U : C} [HasSheafify J (Type v)]
     [J.WEqualsLocallyBijective (Type v)] [HasSheafify (J.over U) (Type v)]
-    (f : V ⟶ U) (hV : J.IsWeaklyContractible V) :
-    (J.over U).IsWeaklyContractible (Over.mk f) := by
-  let Φ := OverShriek.sheafFunctorToOver (U := U) J
-  let Ψ := OverShriek.sheafFiberFunctor (U := U) J
-  let : Φ.Full := OverShriek.full_sheafFunctorToOver (U := U) J
-  let : Φ.Faithful := OverShriek.faithful_sheafFunctorToOver (U := U) J
-  let : Φ.EssSurj := OverShriek.essSurj_sheafFunctorToOver (U := U) J
+    (f : V ⟶ U) (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J V)) :
+    (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (J.over U) (Over.mk f)) := by
+  let Φ := CategoryTheory.OverShriek.sheafFunctorToOver (U := U) J
+  let Ψ := CategoryTheory.OverShriek.sheafFiberFunctor (U := U) J
+  let : Φ.Full := CategoryTheory.OverShriek.full_sheafFunctorToOver (U := U) J
+  let : Φ.Faithful := CategoryTheory.OverShriek.faithful_sheafFunctorToOver (U := U) J
+  let : Φ.EssSurj := CategoryTheory.OverShriek.essSurj_sheafFunctorToOver (U := U) J
   let : Φ.IsEquivalence := ⟨inferInstance, inferInstance, inferInstance⟩
   intro F G φ hφ s
   let : Epi φ := Sheaf.epi_of_isLocallySurjective φ
   let α := Φ.map φ
   have hαlocal : Sheaf.IsLocallySurjective α.left :=
     (Sheaf.isLocallySurjective_iff_epi α.left).2 ((Over.epi_iff_epi_left α).mp inferInstance)
-  let η := OverShriek.sheafUnitIso (U := U) J
+  let η := CategoryTheory.OverShriek.sheafUnitIso (U := U) J
   let s' := (η.hom.app G).hom.app (op (Over.mk f)) s
   obtain ⟨x, hx⟩ := hV (Φ.obj F).left (Φ.obj G).left α.left hαlocal s'.val
   have hcomp : (Φ.obj G).hom.hom.app (op V) ((α.left).hom.app (op V) x) =

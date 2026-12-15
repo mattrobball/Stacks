@@ -47,11 +47,13 @@ induces on global functions factor through each of the two double overlaps.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory _root_.CategoryTheory.IsPullback
 
 /-- **The two remaining projections of a triple overlap of a covering family onto double
 overlaps.**
@@ -69,13 +71,13 @@ Together these say that the three projections of `Pb₃ i j k` onto the members 
 conclusions themselves.  Those three equalities are the commutations
 `PresheafOfModules.exists_family_datum_of_baseChange` consumes, while the identifications with
 `q i j k` are what identify the ring maps a triple overlap of affine objects induces. -/
-theorem exists_familyCechProjections {C : Type u} [Category.{v} C] {T : C} {ι : Type*}
+theorem exists_familyCechProjections {C : Type u} [CategoryTheory.Category.{v} C] {T : C} {ι : Type*}
     {Y : ι → C} {g : ∀ i, Y i ⟶ T} {Pb : ι → ι → C}
     {pr₁ : ∀ i j, Pb i j ⟶ Y i} {pr₂ : ∀ i j, Pb i j ⟶ Y j}
-    (hpb : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (g i) (g j))
+    (hpb : ∀ i j, CategoryTheory.IsPullback (pr₁ i j) (pr₂ i j) (g i) (g j))
     {Pb₃ : ι → ι → ι → C} {q : ∀ i j k, Pb₃ i j k ⟶ Y i}
     {t₂₃ : ∀ i j k, Pb₃ i j k ⟶ Pb j k}
-    (hpb₃ : ∀ i j k, IsPullback (q i j k) (t₂₃ i j k) (g i) (pr₁ j k ≫ g j)) :
+    (hpb₃ : ∀ i j k, CategoryTheory.IsPullback (q i j k) (t₂₃ i j k) (g i) (pr₁ j k ≫ g j)) :
     ∃ (t₁₂ : ∀ i j k, Pb₃ i j k ⟶ Pb i j) (t₁₃ : ∀ i j k, Pb₃ i j k ⟶ Pb i k),
       (∀ i j k, t₁₂ i j k ≫ pr₁ i j = q i j k) ∧
       (∀ i j k, t₁₃ i j k ≫ pr₁ i k = q i j k) ∧
@@ -85,7 +87,7 @@ theorem exists_familyCechProjections {C : Type u} [Category.{v} C] {T : C} {ι :
       ∃ t : Pb₃ i j k ⟶ Pb i m, t ≫ pr₁ i m = q i j k ∧ t ≫ pr₂ i m = t₂₃ i j k ≫ h :=
     fun i j k m h hw =>
       ⟨(hpb i m).lift (q i j k) (t₂₃ i j k ≫ h)
-          (by rw [Category.assoc, ← hw]; exact (hpb₃ i j k).w),
+          (by rw [CategoryTheory.Category.assoc, ← hw]; exact (hpb₃ i j k).w),
         (hpb i m).lift_fst .., (hpb i m).lift_snd ..⟩
   choose t₁₂ h₁ h₃ using fun i j k => key i j k j (pr₁ j k) rfl
   choose t₁₃ h₂ h₄ using fun i j k => key i j k k (pr₂ j k) (hpb j k).w
@@ -94,3 +96,4 @@ theorem exists_familyCechProjections {C : Type u} [Category.{v} C] {T : C} {ι :
 end CategoryTheory.IsPullback
 
 end
+end Stacks

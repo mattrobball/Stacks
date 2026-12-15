@@ -87,18 +87,20 @@ instance synthesis could see its fields.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace OneStepDevissage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- The finite morphism of a one-step dévissage, as an algebra structure on the functions of
 the closed subscheme over those of the smooth scheme. -/
@@ -121,14 +123,14 @@ public theorem topologicalKrullDim_fiber_eq_topologicalKrullDim_supp {s : S}
     letI := D.algebraSmooth
     topologicalKrullDim ↥(PrimeSpectrum.comap (algebraMap Γ(S, ⊤) Γ(D.Y, ⊤)) ⁻¹' {p}) =
       topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
   let _ := D.affine_S
   let _ := D.affine_Y
   let _ := D.algebraSmooth
   have hsp : S.isoSpec.hom (S.isoSpec.inv p) = p :=
-    (Scheme.homeoOfIso S.isoSpec).apply_symm_apply p
-  exact (D.g.topologicalKrullDim_fiber_eq (RingHom.algebraMap_toAlgebra _)
-    (S.isoSpec.inv p) p.asIdeal (congrArg PrimeSpectrum.asIdeal hsp)).symm.trans
+    (AlgebraicGeometry.Scheme.homeoOfIso S.isoSpec).apply_symm_apply p
+  exact ((AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_fiber_eq D.g (RingHom.algebraMap_toAlgebra _)
+    (S.isoSpec.inv p) p.asIdeal (congrArg PrimeSpectrum.asIdeal hsp))).symm.trans
     (D.fiber_dimension _)
 
 /-- **The relative dimension of the functions on the smooth scheme of a one-step dévissage is
@@ -141,7 +143,7 @@ public theorem relativeDimension_eq_topologicalKrullDim_supp {s : S}
     letI := D.algebraSmooth
     Algebra.relativeDimension Γ(S, ⊤) Γ(D.Y, ⊤) =
       topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
   let _ := D.affine_S
   let _ := D.affine_Y
   let _ := D.algebraSmooth
@@ -157,7 +159,7 @@ comparison when `π` has the single point `z` over `y`. -/
 private theorem mem_and_topologicalKrullDimAt_fiberSupport_lowerPrime (hiz : D.i z = x)
     (hπz : D.π z = y)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (r : Ideal Γ(S, ⊤)) [r.IsPrime]
     (hr : letI := D.affine_S; (S.isoSpec.hom (f x)).asIdeal = r)
     (qY : Ideal Γ(D.Y, ⊤)) [hqYp : qY.IsPrime]
@@ -170,7 +172,7 @@ private theorem mem_and_topologicalKrullDimAt_fiberSupport_lowerPrime (hiz : D.i
         topologicalKrullDimAt ↥(Module.fiberSupport Γ(S, ⊤) Γ(D.Y, ⊤) Γ(D.G, ⊤) r)
             ⟨⟨qY, hqYp⟩, hmem⟩ =
           topologicalKrullDimAt ↥(SheafOfModules.supp
-            ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ := by
   let _ := D.affine_X
   let _ := D.affine_S
   let _ := D.affine_Y
@@ -198,7 +200,7 @@ private theorem mem_and_topologicalKrullDimAt_fiberSupport_lowerPrime (hiz : D.i
   have hfinYG : Module.Finite Γ(D.Y, ⊤) Γ(D.G, ⊤) := Module.Finite.trans Γ(D.Z, ⊤) Γ(D.G, ⊤)
   have hfinXG : Module.Finite Γ(X, ⊤) Γ(D.G, ⊤) := Module.Finite.trans Γ(D.Z, ⊤) Γ(D.G, ⊤)
   have hfinXF : Module.Finite Γ(X, ⊤) Γ(F, ⊤) :=
-    Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F (isAffineOpen_top X)
+    Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F (AlgebraicGeometry.isAffineOpen_top X)
   have hzp : ((D.Z.isoSpec.hom z).asIdeal).IsPrime := (D.Z.isoSpec.hom z).isPrime
   have hxp : ((X.isoSpec.hom x).asIdeal).IsPrime := (X.isoSpec.hom x).isPrime
   have hintYZ : Algebra.IsIntegral Γ(D.Y, ⊤) Γ(D.Z, ⊤) := Algebra.IsIntegral.of_finite _ _
@@ -263,7 +265,7 @@ private theorem mem_and_topologicalKrullDimAt_fiberSupport_lowerPrime (hiz : D.i
           ⟨_, hpXF⟩ :=
         topologicalKrullDimAt_eq_of_homeomorph (Homeomorph.setCongr hFG) ⟨_, hpXG⟩
     _ = topologicalKrullDimAt ↥(SheafOfModules.supp
-          ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ :=
         (topologicalKrullDimAt_supp_fiber f F (RingHom.algebraMap_toAlgebra _) x hx r hr
           ((X.isoSpec.hom x).asIdeal) rfl hpXF).symm
 
@@ -276,7 +278,7 @@ functions is surjective, so the prime attached to `z` lies in the support of `Γ
 `Γ(Z, ⊤)`; and contracting along the finite morphism lands in the support over `Γ(Y, ⊤)`. -/
 public theorem mem_fiberSupport_lowerPrime (hiz : D.i z = x) (hπz : D.π z = y)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (r : Ideal Γ(S, ⊤)) [r.IsPrime]
     (hr : letI := D.affine_S; (S.isoSpec.hom (f x)).asIdeal = r)
     (qY : Ideal Γ(D.Y, ⊤)) [hqYp : qY.IsPrime]
@@ -298,7 +300,7 @@ comparisons are `Module.topologicalKrullDimAt_fiberSupport_eq_of_isIntegral`. -/
 public theorem topologicalKrullDimAt_fiberSupport_lowerPrime (hiz : D.i z = x) (hπz : D.π z = y)
     (hfib : D.π ⁻¹' {y} = {z})
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (r : Ideal Γ(S, ⊤)) [r.IsPrime]
     (hr : letI := D.affine_S; (S.isoSpec.hom (f x)).asIdeal = r)
     (qY : Ideal Γ(D.Y, ⊤)) [hqYp : qY.IsPrime]
@@ -312,7 +314,7 @@ public theorem topologicalKrullDimAt_fiberSupport_lowerPrime (hiz : D.i z = x) (
     topologicalKrullDimAt ↥(Module.fiberSupport Γ(S, ⊤) Γ(D.Y, ⊤) Γ(D.G, ⊤) r)
           ⟨⟨qY, hqYp⟩, hmem⟩ =
       topologicalKrullDimAt ↥(SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ :=
   (mem_and_topologicalKrullDimAt_fiberSupport_lowerPrime D z y hiz hπz hx r hr qY
     hqY).elim fun _ h => h hfib
 
@@ -322,8 +324,8 @@ end OneStepDevissage
 
 namespace OneStepDevissageAt
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- **The point of the fibre ring corresponding to the chosen prime of `Γ(Y, ⊤)` belongs to the
 support of the fibre module.** This is the field
@@ -401,7 +403,7 @@ public theorem topologicalKrullDim_supp_eq_support (D : OneStepDevissageAt f F x
     letI : Algebra Γ(D.toOneStepDevissage.Y, ⊤) (r.Fiber Γ(D.toOneStepDevissage.Y, ⊤)) :=
       Algebra.TensorProduct.rightAlgebra
     topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) =
       topologicalKrullDimAt
         ↥(Module.support (r.Fiber Γ(D.toOneStepDevissage.Y, ⊤))
           (TensorProduct Γ(D.toOneStepDevissage.Y, ⊤)
@@ -425,9 +427,9 @@ public theorem topologicalKrullDim_supp_eq_support (D : OneStepDevissageAt f F x
   have hmemY := (D.toOneStepDevissage.mem_fiberSupport_lowerPrime D.z D.y D.i_z D.π_z
     D.mem_fiber_support r hr qY hqY)
   calc topologicalKrullDim (SheafOfModules.supp
-          ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
       = topologicalKrullDimAt (SheafOfModules.supp
-          ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
           ⟨f.asFiber x, D.mem_fiber_support⟩ := D.dimension.symm
     _ = topologicalKrullDimAt ↥(Module.fiberSupport Γ(S, ⊤) Γ(D.toOneStepDevissage.Y, ⊤)
           Γ(D.toOneStepDevissage.G, ⊤) r) ⟨⟨qY, hqYp⟩, hmemY⟩ :=
@@ -532,3 +534,4 @@ end OneStepDevissageAt
 end AlgebraicGeometry
 
 end
+end Stacks

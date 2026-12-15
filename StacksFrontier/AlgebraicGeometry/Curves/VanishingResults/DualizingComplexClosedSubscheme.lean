@@ -63,12 +63,12 @@ All derived categories are the locally small models, at which the right adjoints
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -118,7 +118,7 @@ and let `K ∈ D_QCoh(𝒪_S)`. If `f^×K` is bounded below then
 of `f` (`rightAdjointClosedImmersionCompIso`), and the twisted inverse image of `i` is
 `R𝓗om(𝒪_Y, -)` on bounded-below objects ([Stacks, Tag 0A9X]). -/
 def relativeDualizingComplexClosedImmersionIso [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (hpc : PseudoCoherent i)
+    (hpc : AlgebraicGeometry.PseudoCoherent i)
     [(quasiCoherentDerivedPushforward f hpushf).IsLeftAdjoint]
     [(quasiCoherentDerivedPushforward (i ≫ f) hpushg).IsLeftAdjoint]
     (K : quasiCoherentDerivedCategory S)
@@ -166,7 +166,7 @@ theorem nonempty_homologyRightDerivedIso_of_isGE (F : C ⥤ D) [F.Additive]
     let : ∀ m : ℤ, Injective (I.X m) := hIinj
     CochainComplex.isKInjective_of_injective I n
   have hα : IsIso (α.app ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (fun K => ⟨(Stacks.Injectives.kInjectiveResolutionFunctor C).obj K,
         (Stacks.Injectives.kInjectiveResolutionInclusion C).app K, inferInstance,
@@ -241,7 +241,7 @@ def dualizingComplexOverFieldClosedImmersionIso
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   haveI := isGE_dualizingComplexOverField f hdim
   relativeDualizingComplexClosedImmersionIso i f _ _
-    ((pseudoCoherent_iff_locallyOfFiniteType i).2 inferInstance) _
+    ((AlgebraicGeometry.pseudoCoherent_iff_locallyOfFiniteType i).2 inferInstance) _
     ⟨-1, fun n hn => DerivedCategory.isZero_of_isGE (dualizingComplexOverField f).obj (-1) n hn⟩
 
 /-- **[Stacks, Tag 0E33], part (2), first half: `ω_Y = 𝓗om(𝒪_Y, ω_X)`.** Taking `H^{-1}` of

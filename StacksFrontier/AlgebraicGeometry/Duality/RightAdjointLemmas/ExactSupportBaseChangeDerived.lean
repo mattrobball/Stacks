@@ -98,9 +98,10 @@ by a different route (the projection formula, not [Stacks, Tag 0A77]).
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -149,3 +150,4 @@ theorem rightAdjointBaseChange_app
 end RingedSpaceModuleAdjunction.ClosedQuotientBaseChange
 
 end
+end Stacks

@@ -19,10 +19,11 @@ for instance on `i⁻¹𝒪_{X'}` for a first order thickening `i : X ⟶ X'`.
   original one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -126,3 +127,4 @@ theorem isomorphic_transportExtension : Isomorphic P (P.transportExtension φ) :
 end Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening
 
 end
+end Stacks

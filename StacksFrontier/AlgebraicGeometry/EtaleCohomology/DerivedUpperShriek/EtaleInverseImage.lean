@@ -108,7 +108,7 @@ variable (Λ : Type r) [Ring Λ] {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 étale morphism `j` with `j̄` finite, the derived lower shriek `Rj_! = Rj̄_* ∘ j'_!` is the functor
 induced on unbounded derived categories by extension by zero `j_!`: `j̄_*` is exact, so
 `Rj̄_* = j̄_*`, and `j̄_* ∘ j'_! = j_!`. -/
-def derivedLowerShriekUnboundedIsoOfIsFinite (c : CompactificationOf (Over.mk j))
+def derivedLowerShriekUnboundedIsoOfIsFinite (c : AlgebraicGeometry.CompactificationOf (Over.mk j))
     [IsFinite c.toBase] :
     derivedLowerShriekUnbounded.{u, r} j c Λ ≅
       (etaleModuleExtensionByZero.{u, r} Λ j).mapDerivedCategory :=
@@ -129,7 +129,7 @@ variable [IsSeparated j] [CompactSpace U] [CompactSpace X] [QuasiSeparatedSpace 
 /-- A separated étale morphism `j : U ⟶ X` with `U` quasi-compact and `X` quasi-compact and
 quasi-separated has a compactification `j = j̄ ∘ j'` with `j̄` finite (Zariski's main theorem). -/
 theorem exists_compactificationOf_isFinite_toBase :
-    ∃ c : CompactificationOf (Over.mk j), IsFinite c.toBase := by
+    ∃ c : AlgebraicGeometry.CompactificationOf (Over.mk j), IsFinite c.toBase := by
   have : QuasiCompact j := (quasiCompact_iff_compactSpace j).2 ‹_›
   obtain ⟨T, j', π, hj', -, hπ, hfac⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_factorization j
@@ -142,7 +142,7 @@ compactification `j = j̄ ∘ j'`, the derived lower shriek `Rj_! = Rj̄_* ∘ j
 induced on unbounded derived categories by extension by zero `j_!`. It is so for the
 compactification of Zariski's main theorem, and the functors `Rj_!` of two compactifications are
 canonically isomorphic, [Stacks, Tag 0F7I]. -/
-def derivedLowerShriekUnboundedIsoExtensionByZero (c : CompactificationOf (Over.mk j))
+def derivedLowerShriekUnboundedIsoExtensionByZero (c : AlgebraicGeometry.CompactificationOf (Over.mk j))
     (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
     derivedLowerShriekUnbounded.{u, r} j c Λ ≅
       (etaleModuleExtensionByZero.{u, r} Λ j).mapDerivedCategory :=
@@ -155,11 +155,11 @@ def derivedLowerShriekUnboundedIsoExtensionByZero (c : CompactificationOf (Over.
 /-- The adjunction `Rj_! ⊣ j^{-1}` for a separated étale `j` and every compactification: `Rj_!` is
 `j_!` (`Stacks.EtaleCohomology.derivedLowerShriekUnboundedIsoExtensionByZero`), whose derived
 form is left adjoint to `j^{-1}`. -/
-def derivedLowerShriekUnboundedInverseImageAdj (c : CompactificationOf (Over.mk j))
+def derivedLowerShriekUnboundedInverseImageAdj (c : AlgebraicGeometry.CompactificationOf (Over.mk j))
     (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
     derivedLowerShriekUnbounded.{u, r} j c Λ ⊣
       (etaleModuleInverseImage.{u, r} Λ j).mapDerivedCategory :=
-  (etaleModuleExtensionByZeroInverseImageAdjOfEtale.{u, r} Λ j).mapDerivedCategory.ofNatIsoLeft
+  (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleExtensionByZeroInverseImageAdjOfEtale.{u, r} Λ j)).ofNatIsoLeft
     (derivedLowerShriekUnboundedIsoExtensionByZero Λ j c hΛ).symm
 
 /-- **[Stacks, Tag 0GL9].** Let `j : U ⟶ X` be a separated étale morphism of quasi-compact and
@@ -173,7 +173,7 @@ of `U` is not needed and not assumed. The coefficient ring `Λ : Type r` is in a
 universe. -/
 @[stacks 0GL9 "for every compactification of j and every torsion ring Λ, in any universe; \
 j^{-1} is the inverse image of sheaves of Λ-modules"]
-def derivedUpperShriekUnboundedIsoInverseImage (c : CompactificationOf (Over.mk j))
+def derivedUpperShriekUnboundedIsoInverseImage (c : AlgebraicGeometry.CompactificationOf (Over.mk j))
     (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
     derivedUpperShriekUnbounded.{u, r} Λ c hΛ ≅
       (etaleModuleInverseImage.{u, r} Λ j).mapDerivedCategory :=

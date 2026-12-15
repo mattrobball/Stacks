@@ -79,17 +79,19 @@ them, while `CategoryTheory.ObjectProperty.ι` lands in the former.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03DT on each of the five big sites of `S`.**  The pullback-sections presheaf of
 modules of a quasi-coherent module `F` on `S` is a sheaf for each of the five localized
@@ -150,16 +152,16 @@ public noncomputable abbrev baseAssociatedModuleQcoh (τ : SiteKind) :
 /-- **Stacks 0GN7 for the big site, the fullness half**, at every `τ`. -/
 public theorem full_baseAssociatedModuleQcoh (τ : SiteKind) :
     (baseAssociatedModuleQcoh B S hS τ).Full :=
-  (baseAssociatedModuleAdjunction B S hS τ).full_comp_L_of_isIso_unit_app
+  (CategoryTheory.Adjunction.full_comp_L_of_isIso_unit_app (baseAssociatedModuleAdjunction B S hS τ)
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.full_ι _)
-    (baseUnitIsoOnQuasicoherent B S hS τ)
+    (baseUnitIsoOnQuasicoherent B S hS τ))
 
 /-- **Stacks 0GN7 for the big site, the faithfulness half**, at every `τ` — of which only the
 weaker statement that the unit is a monomorphism at the quasi-coherent modules is used. -/
 public theorem faithful_baseAssociatedModuleQcoh (τ : SiteKind) :
     (baseAssociatedModuleQcoh B S hS τ).Faithful :=
-  (baseAssociatedModuleAdjunction B S hS τ).faithful_comp_L_of_mono_unit_app
-    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.faithful_ι _) fun M => by
+  (CategoryTheory.Adjunction.faithful_comp_L_of_mono_unit_app (baseAssociatedModuleAdjunction B S hS τ)
+    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.faithful_ι _)) fun M => by
       have := baseUnitIsoOnQuasicoherent B S hS τ M
       exact inferInstanceAs
         (Mono ((baseAssociatedModuleAdjunction B S hS τ).unit.app M.obj))
@@ -216,3 +218,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

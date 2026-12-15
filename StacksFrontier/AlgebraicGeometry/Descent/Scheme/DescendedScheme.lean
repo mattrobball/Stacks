@@ -118,17 +118,19 @@ scheme of the datum.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- **Two opens of a scheme with the same preimage in every member of an open cover are
 equal.** -/
-lemma Scheme.opens_eq_of_isOpenCover {Y : Scheme.{u}} {ι : Type*} {U : ι → Y.Opens}
+lemma Scheme.opens_eq_of_isOpenCover {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type*} {U : ι → Y.Opens}
     (hU : TopologicalSpace.IsOpenCover U) {A B : Y.Opens}
     (h : ∀ i, (U i).ι ⁻¹ᵁ A = (U i).ι ⁻¹ᵁ B) : A = B := by
   refine TopologicalSpace.Opens.ext (Set.ext fun y ↦ ?_)
@@ -138,7 +140,7 @@ lemma Scheme.opens_eq_of_isOpenCover {Y : Scheme.{u}} {ι : Type*} {U : ι → Y
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 attribute [local implicit_reducible] restrictOpen
 
@@ -154,7 +156,7 @@ abbrev restrictOpenLE {Z W : D.over.left.Opens} (hle : Z ≤ W) :
     D.restrictOpenObj Z ⟶ D.restrictOpenObj W :=
   Over.homMk (D.over.left.homOfLE hle)
     (by change D.over.left.homOfLE hle ≫ W.ι ≫ D.over.hom = Z.ι ≫ D.over.hom
-        rw [← Category.assoc, Scheme.homOfLE_ι])
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι])
 
 /-- The inclusion of nested opens factors the larger inclusion into `V`. -/
 lemma restrictOpenLE_comp_restrictOpenι {Z W : D.over.left.Opens} (hle : Z ≤ W) :
@@ -206,15 +208,15 @@ theorem isEffective (Q : D.Descended) : D.IsEffective :=
   DescentData.isEffective_of_isPullback Q.base Q.proj Q.isPullback.flip Q.proj_invariant
 
 /-- The projection of a descended scheme is surjective, being a base change of `f`. -/
-instance (Q : D.Descended) [Surjective f] : Surjective Q.proj :=
+instance (Q : D.Descended) [AlgebraicGeometry.Surjective f] : AlgebraicGeometry.Surjective Q.proj :=
   MorphismProperty.of_isPullback Q.isPullback inferInstance
 
 /-- The projection of a descended scheme is flat, being a base change of `f`. -/
-instance (Q : D.Descended) [Flat f] : Flat Q.proj :=
+instance (Q : D.Descended) [AlgebraicGeometry.Flat f] : AlgebraicGeometry.Flat Q.proj :=
   MorphismProperty.of_isPullback Q.isPullback inferInstance
 
 /-- The projection of a descended scheme is quasi-compact, being a base change of `f`. -/
-instance (Q : D.Descended) [QuasiCompact f] : QuasiCompact Q.proj :=
+instance (Q : D.Descended) [AlgebraicGeometry.QuasiCompact f] : AlgebraicGeometry.QuasiCompact Q.proj :=
   MorphismProperty.of_isPullback Q.isPullback inferInstance
 
 variable (Q : D.Descended)
@@ -248,12 +250,12 @@ include Q in
 /-- **An invariant open of `V` descends to the base.** For `f` surjective, flat and
 quasi-compact, an open of `V` invariant under the gluing isomorphism is the preimage of
 exactly one open of the descended scheme. -/
-theorem existsUnique_opens_preimage_eq [Surjective f] [Flat f] [QuasiCompact f]
+theorem existsUnique_opens_preimage_eq [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
     (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W) :
     ∃! W₀ : Q.base.left.Opens, Q.proj ⁻¹ᵁ W₀ = W := by
   have hpb := Q.isPullback_legs
   have hesurj : Function.Surjective hpb.isoPullback.hom.base :=
-    (Scheme.homeoOfIso hpb.isoPullback).surjective
+    (AlgebraicGeometry.Scheme.homeoOfIso hpb.isoPullback).surjective
   refine existsUnique_opens_preimage_eq_of_flat_of_quasiCompact_of_surjective
     Q.proj W (hesurj.preimage_injective ?_)
   change (hpb.isoPullback.hom ≫ pullback.fst Q.proj Q.proj).base ⁻¹' (W : Set _) =
@@ -269,9 +271,9 @@ theorem isTransitionInvariant_proj_preimage (W₀ : Q.base.left.Opens) :
   calc D.transitionPullbackIso.hom ''ᵁ
         (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ (Q.proj ⁻¹ᵁ W₀))
       = (D.transitionPullbackIso.inv ≫ pullback.fst (D.over.hom ≫ f) f ≫ Q.proj) ⁻¹ᵁ W₀ := by
-        rw [Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, Scheme.Hom.inv_preimage]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.inv_preimage]
     _ = pullback.snd f (D.over.hom ≫ f) ⁻¹ᵁ (Q.proj ⁻¹ᵁ W₀) := by
-        rw [← Q.proj_invariant, Iso.inv_hom_id_assoc, Scheme.Hom.comp_preimage]
+        rw [← Q.proj_invariant, Iso.inv_hom_id_assoc, AlgebraicGeometry.Scheme.Hom.comp_preimage]
 
 /-- The projection of a descended scheme, precomposed with the component of a morphism of
 descent data, equalises the two legs of the gluing isomorphism of the source datum. -/
@@ -321,11 +323,11 @@ def restrict (W₀ : Q.base.left.Opens) :
     (D.restrictOpen (Q.proj ⁻¹ᵁ W₀) (Q.isTransitionInvariant_proj_preimage W₀)).Descended where
   base := Over.mk (W₀.ι ≫ Q.base.hom)
   proj := Q.proj ∣_ W₀
-  isPullback := ((isPullback_morphismRestrict Q.proj W₀).paste_vert Q.isPullback.flip).flip
+  isPullback := ((AlgebraicGeometry.isPullback_morphismRestrict Q.proj W₀).paste_vert Q.isPullback.flip).flip
   proj_invariant := by
     refine (cancel_mono W₀.ι).mp ?_
-    rw [Category.assoc, Category.assoc, morphismRestrict_ι, Category.assoc,
-      morphismRestrict_ι]
+    rw [Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc,
+      AlgebraicGeometry.morphismRestrict_ι]
     exact comp_proj_invariant
       (D.restrictOpenHom (Q.proj ⁻¹ᵁ W₀) (Q.isTransitionInvariant_proj_preimage W₀)) Q
 
@@ -340,7 +342,7 @@ theorem fst_comp_proj (Q' : D.Descended) :
     hiso.isoPullback_hom_fst, hiso.isoPullback_hom_snd]
   exact Q'.proj_invariant
 
-variable [Surjective f] [Flat f] [QuasiCompact f]
+variable [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
 
 include Q in
 /-- **Two descended schemes of one descent datum are canonically isomorphic.** There is
@@ -401,7 +403,7 @@ section Shrink
 variable {D : DescentDatum f} {W : D.over.left.Opens} {hW : D.IsTransitionInvariant W}
   (Q : (D.restrictOpen W hW).Descended)
 
-omit [Surjective f] [Flat f] [QuasiCompact f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] in
 /-- An invariant open of `V` cuts out an invariant open of the scheme of the restriction of
 the datum to a larger invariant open. -/
 theorem isTransitionInvariant_ι_preimage {Z : D.over.left.Opens}
@@ -437,15 +439,15 @@ lemma shrinkOpens_congr {Z Z' : D.over.left.Opens} (hZ : D.IsTransitionInvariant
 the open it descends to. -/
 def shrinkIso {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z) (hle : Z ≤ W) :
     Z.toScheme ≅ (Q.proj ⁻¹ᵁ Q.shrinkOpens hZ).toScheme :=
-  IsOpenImmersion.isoOfRangeEq (D.over.left.homOfLE hle) (Q.proj ⁻¹ᵁ Q.shrinkOpens hZ).ι
-    (by simp only [← Scheme.Hom.coe_opensRange, Scheme.Opens.opensRange_ι,
-      Scheme.opensRange_homOfLE, Q.proj_preimage_shrinkOpens])
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (D.over.left.homOfLE hle) (Q.proj ⁻¹ᵁ Q.shrinkOpens hZ).ι
+    (by simp only [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
+      AlgebraicGeometry.Scheme.opensRange_homOfLE, Q.proj_preimage_shrinkOpens])
 
 /-- That identification is the inclusion of the smaller open. -/
 lemma shrinkIso_hom_ι {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z) (hle : Z ≤ W) :
     (Q.shrinkIso hZ hle).hom ≫ (Q.proj ⁻¹ᵁ Q.shrinkOpens hZ).ι =
       D.over.left.homOfLE hle :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The projection of the descended scheme of the restriction to a smaller invariant open. -/
 @[implicit_reducible]
@@ -459,7 +461,7 @@ descended open it is the inclusion of the smaller open followed by the projectio
 lemma shrinkProj_comp_ι {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z)
     (hle : Z ≤ W) :
     Q.shrinkProj hZ hle ≫ (Q.shrinkOpens hZ).ι = D.over.left.homOfLE hle ≫ Q.proj := by
-  rw [shrinkProj, Category.assoc, morphismRestrict_ι, ← Category.assoc, Q.shrinkIso_hom_ι]
+  rw [shrinkProj, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, Q.shrinkIso_hom_ι]
 
 /-- **The descended scheme of the restriction to a smaller invariant open.** -/
 @[implicit_reducible]
@@ -470,7 +472,7 @@ def shrink {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z) (hle : Z ≤
   isPullback := by
     have s : IsPullback (Q.shrinkProj hZ hle) (D.over.left.homOfLE hle)
         (Q.shrinkOpens hZ).ι Q.proj :=
-      (isPullback_morphismRestrict Q.proj (Q.shrinkOpens hZ)).of_iso'
+      (AlgebraicGeometry.isPullback_morphismRestrict Q.proj (Q.shrinkOpens hZ)).of_iso'
         (Q.shrinkIso hZ hle) (Iso.refl _) (Iso.refl _) (Iso.refl _)
         (by rw [Iso.refl_hom, Category.comp_id]; rfl)
         (by rw [Iso.refl_hom, Category.comp_id]; exact Q.shrinkIso_hom_ι hZ hle)
@@ -479,7 +481,7 @@ def shrink {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z) (hle : Z ≤
     rw [show D.over.left.homOfLE hle ≫ (D.restrictOpen W hW).over.hom =
         (D.restrictOpen Z hZ).over.hom from by
       change D.over.left.homOfLE hle ≫ W.ι ≫ D.over.hom = Z.ι ≫ D.over.hom
-      rw [← Category.assoc, Scheme.homOfLE_ι]] at h
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]] at h
     exact h.flip
   proj_invariant := by
     refine (cancel_mono (Q.shrinkOpens hZ).ι).mp ?_
@@ -499,18 +501,18 @@ lemma shrink_base {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z) (hle 
 
 /-- The restricted projection is surjective, being the projection of a descended scheme. -/
 instance surjective_shrinkProj {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z)
-    (hle : Z ≤ W) : Surjective (Q.shrinkProj hZ hle) :=
-  inferInstanceAs (Surjective (Q.shrink hZ hle).proj)
+    (hle : Z ≤ W) : AlgebraicGeometry.Surjective (Q.shrinkProj hZ hle) :=
+  inferInstanceAs (AlgebraicGeometry.Surjective (Q.shrink hZ hle).proj)
 
 /-- The restricted projection is flat, being the projection of a descended scheme. -/
 instance flat_shrinkProj {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z)
-    (hle : Z ≤ W) : Flat (Q.shrinkProj hZ hle) :=
-  inferInstanceAs (Flat (Q.shrink hZ hle).proj)
+    (hle : Z ≤ W) : AlgebraicGeometry.Flat (Q.shrinkProj hZ hle) :=
+  inferInstanceAs (AlgebraicGeometry.Flat (Q.shrink hZ hle).proj)
 
 /-- The restricted projection is an epimorphism, being surjective and flat. -/
 instance epi_shrinkProj {Z : D.over.left.Opens} (hZ : D.IsTransitionInvariant Z)
     (hle : Z ≤ W) : Epi (Q.shrinkProj hZ hle) :=
-  Flat.epi_of_flat_of_surjective _
+  AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
 
 end Shrink
 
@@ -585,8 +587,8 @@ two members of the family. -/
 lemma pullbackFst_comp_proj_comp_ι (i j : C.glue.J) :
     pullback.fst (C.opens i).ι (C.opens j).ι ≫ C.proj i ≫ C.glue.ι i =
       pullback.snd (C.opens i).ι (C.opens j).ι ≫ C.proj j ≫ C.glue.ι j := by
-  rw [← (isPullback_opens_inf (C.opens i) (C.opens j)).isoPullback_inv_fst,
-    ← (isPullback_opens_inf (C.opens i) (C.opens j)).isoPullback_inv_snd, Category.assoc,
+  rw [← (AlgebraicGeometry.isPullback_opens_inf (C.opens i) (C.opens j)).isoPullback_inv_fst,
+    ← (AlgebraicGeometry.isPullback_opens_inf (C.opens i) (C.opens j)).isoPullback_inv_snd, Category.assoc,
     Category.assoc, C.proj_comp_ι i j]
 
 /-- **The projection of `V` onto the glued scheme.** On the `i`-th member of the family it is
@@ -599,12 +601,12 @@ def glueProj : D.over.left ⟶ C.glue.glued :=
 @[reassoc]
 lemma ι_comp_glueProj (i : C.glue.J) :
     (C.opens i).ι ≫ C.glueProj = C.proj i ≫ C.glue.ι i :=
-  Scheme.Cover.ι_glueMorphisms C.cover _ _ i
+  AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms C.cover _ _ i
 
 /-- The projection onto the glued scheme is a morphism over `S`. -/
 @[reassoc (attr := simp)]
 lemma glueProj_comp_toBase : C.glueProj ≫ C.glue.toBase = D.over.hom ≫ f := by
-  refine Scheme.Cover.hom_ext C.cover _ _ fun (i : C.glue.J) ↦ ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext C.cover _ _ fun (i : C.glue.J) ↦ ?_
   change (C.opens i).ι ≫ C.glueProj ≫ C.glue.toBase = (C.opens i).ι ≫ D.over.hom ≫ f
   rw [← Category.assoc, C.ι_comp_glueProj i, Category.assoc, C.glue.ι_toBase,
     ← (C.isPullback i).w, Category.assoc]
@@ -616,8 +618,8 @@ lemma glueProj_preimage_opensRange (i : C.glue.J) :
   refine Scheme.opens_eq_of_isOpenCover C.isOpenCover fun j ↦ ?_
   calc (C.opens j).ι ⁻¹ᵁ (C.glueProj ⁻¹ᵁ (C.glue.ι i).opensRange)
       = (C.proj j ≫ C.glue.ι j) ⁻¹ᵁ (C.glue.ι i).opensRange := by
-        rw [← Scheme.Hom.comp_preimage, C.ι_comp_glueProj j]
-    _ = C.proj j ⁻¹ᵁ (C.glue.ι j ⁻¹ᵁ (C.glue.ι i).opensRange) := Scheme.Hom.comp_preimage _ _ _
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, C.ι_comp_glueProj j]
+    _ = C.proj j ⁻¹ᵁ (C.glue.ι j ⁻¹ᵁ (C.glue.ι i).opensRange) := AlgebraicGeometry.Scheme.Hom.comp_preimage _ _ _
     _ = C.proj j ⁻¹ᵁ C.glue.overlap j i := by rw [C.glue.preimage_opensRange_ι j i]
     _ = (C.opens j).ι ⁻¹ᵁ C.opens i := C.proj_preimage_overlap j i
 
@@ -633,17 +635,17 @@ def gluedPreimageIso (i : C.glue.J) :
 `i`-th piece with `V` over the glued scheme. -/
 lemma isPullback_proj_glueProj (i : C.glue.J) :
     IsPullback (C.proj i) (C.opens i).ι (C.glue.ι i) C.glueProj := by
-  refine (isPullback_morphismRestrict C.glueProj (C.glue.ι i).opensRange).of_iso'
+  refine (AlgebraicGeometry.isPullback_morphismRestrict C.glueProj (C.glue.ι i).opensRange).of_iso'
     (C.gluedPreimageIso i) (C.glue.ι i).isoOpensRange (Iso.refl _) (Iso.refl _)
     ?_ ?_ ?_ (by simp)
   · refine (cancel_mono (C.glue.ι i).opensRange.ι).mp ?_
-    rw [Category.assoc, morphismRestrict_ι, Category.assoc,
-      Scheme.Hom.isoOpensRange_hom_ι, ← C.ι_comp_glueProj i, ← Category.assoc]
-    exact congrArg (· ≫ C.glueProj) (Scheme.isoOfEq_hom_ι _ _)
+    rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc,
+      AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι, ← C.ι_comp_glueProj i, ← Category.assoc]
+    exact congrArg (· ≫ C.glueProj) (AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _)
   · rw [Iso.refl_hom, Category.comp_id]
-    exact Scheme.isoOfEq_hom_ι _ _
+    exact AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _
   · rw [Iso.refl_hom, Category.comp_id]
-    exact Scheme.Hom.isoOpensRange_hom_ι _
+    exact AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι _
 
 /-- The open cover of the glued scheme by its charts. -/
 @[implicit_reducible]
@@ -652,7 +654,7 @@ def gluedCover : C.glue.glued.OpenCover where
   X i := C.glue.obj i
   f i := C.glue.ι i
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     exact ⟨fun y ↦ C.glue.ι_jointly_surjective y, fun i ↦ C.glue.isOpenImmersion_ι i⟩
 
 /-- **The glued scheme descends the datum**: the projection onto the glued scheme and the
@@ -686,7 +688,7 @@ def sourcePart (i : C.glue.J) :
         ((pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ C.opens i).ι ≫
           pullback.snd (D.over.hom ≫ f) f) ≫ f
       rw [Category.assoc, ← Category.assoc ((pullback.fst (D.over.hom ≫ f) f) ∣_ C.opens i),
-        morphismRestrict_ι, Category.assoc, Category.assoc, pullback.condition])
+        AlgebraicGeometry.morphismRestrict_ι, Category.assoc, Category.assoc, pullback.condition])
 
 /-- The part of `V ×_S X` lying over the `i`-th member of the family factors through the base
 change of the inclusion of that member. -/
@@ -697,7 +699,7 @@ lemma sourcePart_comp_homSourceMap (i : C.glue.J) :
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, DescentDatum.homSourceMap_comp_fst,
       DescentDatum.restrictOpenHom_hom_left, sourcePart, ← Category.assoc, pullback.lift_fst,
-      morphismRestrict_ι]
+      AlgebraicGeometry.morphismRestrict_ι]
   · rw [Category.assoc, pullback.lift_snd, Category.comp_id, sourcePart, pullback.lift_snd]
 
 /-- The cover of `V ×_S X` by the parts lying over the members of the family. -/
@@ -706,7 +708,7 @@ def sourceCover : (pullback (D.over.hom ≫ f) f).OpenCover :=
   (pullback (D.over.hom ≫ f) f).openCoverOfIsOpenCover
     (fun i ↦ pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ C.opens i)
     (TopologicalSpace.IsOpenCover.mk (by
-      rw [← Scheme.Hom.preimage_iSup, C.isOpenCover.iSup_eq_top, Scheme.Hom.preimage_top]))
+      rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, C.isOpenCover.iSup_eq_top, AlgebraicGeometry.Scheme.Hom.preimage_top]))
 
 /-- **The invariance of the glued projection, checked over the `i`-th member of the family**:
 the two legs of the gluing isomorphism followed by the projection onto the glued scheme agree
@@ -726,7 +728,7 @@ isomorphism.** -/
 lemma glueProj_invariant :
     D.transitionPullbackIso.hom ≫ pullback.snd f (D.over.hom ≫ f) ≫ C.glueProj =
       pullback.fst (D.over.hom ≫ f) f ≫ C.glueProj := by
-  refine Scheme.Cover.hom_ext C.sourceCover _ _ fun (i : C.glue.J) ↦ ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext C.sourceCover _ _ fun (i : C.glue.J) ↦ ?_
   change (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ C.opens i).ι ≫ _ =
     (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ C.opens i).ι ≫ _
   rw [← C.sourcePart_comp_homSourceMap i, Category.assoc, Category.assoc,
@@ -781,7 +783,7 @@ theorem invariant_inf₃ (v w x : D.over.left) :
     D.IsTransitionInvariant (C.opens v ⊓ C.opens w ⊓ C.opens x) :=
   DescentDatum.isTransitionInvariant_inf D (C.invariant_inf v w) (C.invariant x)
 
-variable [Surjective f] [Flat f] [QuasiCompact f]
+variable [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
 
 /-- The part of the `v`-th chart glued to the `w`-th: the open of the `v`-th descended scheme
 cut out by `W v ⊓ W w`. -/
@@ -802,14 +804,14 @@ def interChart' (v w : D.over.left) :
   (C.chart w).shrink (C.invariant_inf v w) inf_le_right
 
 /-- The projection of the descended scheme of the restriction to `W v ⊓ W w` is surjective. -/
-instance (v w : D.over.left) : Surjective (C.interChart v w).proj := inferInstance
+instance (v w : D.over.left) : AlgebraicGeometry.Surjective (C.interChart v w).proj := inferInstance
 
 /-- The projection of the descended scheme of the restriction to `W v ⊓ W w` is flat. -/
-instance (v w : D.over.left) : Flat (C.interChart v w).proj := inferInstance
+instance (v w : D.over.left) : AlgebraicGeometry.Flat (C.interChart v w).proj := inferInstance
 
 /-- The projection onto the overlap is an epimorphism, being surjective and flat. -/
 instance epi_interChart_proj (v w : D.over.left) : Epi (C.interChart v w).proj :=
-  Flat.epi_of_flat_of_surjective _
+  AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
 
 /-- The open of the `w`-th chart cut out by `W v ⊓ W w` is the one cut out by `W w ⊓ W v`. -/
 lemma shrinkOpens_inf_comm (v w : D.over.left) :
@@ -848,11 +850,11 @@ lemma interChart_proj_comp_t_comp_ι (v w : D.over.left) :
     (C.interChart v w).proj ≫ C.t v w ≫ (C.overlap w v).ι =
       D.over.left.homOfLE (inf_le_right : C.opens v ⊓ C.opens w ≤ C.opens w) ≫
         (C.chart w).proj := by
-  simp only [t, Category.assoc, Scheme.isoOfEq_hom_ι,
+  simp only [t, Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι,
     Descended.proj_comp_compare_assoc]
   exact C.interChart'_proj_comp_ι v w
 
-omit [Surjective f] [Flat f] [QuasiCompact f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] in
 /-- The projection of a chart, restricted to a smaller open `Z`, followed by the structure
 morphism of the descended scheme, is the inclusion of `Z` followed by the structure morphism of
 `V` over `S`. -/
@@ -862,16 +864,16 @@ lemma homOfLE_comp_proj_comp_base_hom (v : D.over.left) {Z : D.over.left.Opens}
       Z.ι ≫ D.over.hom ≫ f := by
   rw [← (C.chart v).isPullback.w]
   change D.over.left.homOfLE hle ≫ ((C.opens v).ι ≫ D.over.hom) ≫ f = Z.ι ≫ D.over.hom ≫ f
-  rw [← Category.assoc, ← Category.assoc, Scheme.homOfLE_ι, Category.assoc]
+  rw [← Category.assoc, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, Category.assoc]
 
 /-- **A chart is glued to itself along the whole of itself.** -/
 lemma overlap_self (v : D.over.left) : C.overlap v v = ⊤ :=
   ((C.chart v).eq_shrinkOpens (C.invariant_inf v v)
-    (by rw [Scheme.Hom.preimage_top, inf_idem, Scheme.Opens.ι_preimage_self])).symm
+    (by rw [AlgebraicGeometry.Scheme.Hom.preimage_top, inf_idem, AlgebraicGeometry.Scheme.Opens.ι_preimage_self])).symm
 
 /-- Two maps out of the `v`-th and `w`-th charts agree on `W v ⊓ W w`, after precomposing with the
 restricted projections, exactly when they are compatible with the transition morphism. -/
-private lemma homOfLE_comp_proj_eq_iff (v w : D.over.left) {T : Scheme.{u}}
+private lemma homOfLE_comp_proj_eq_iff (v w : D.over.left) {T : AlgebraicGeometry.Scheme.{u}}
     (k : (C.chart v).base.left ⟶ T) (k' : (C.chart w).base.left ⟶ T) :
     D.over.left.homOfLE (inf_le_left : C.opens v ⊓ C.opens w ≤ C.opens v) ≫
         (C.chart v).proj ≫ k =
@@ -905,9 +907,9 @@ lemma overlap_inf (v w x : D.over.left) :
   have h : (C.opens v ⊓ C.opens w) ⊓ (C.opens v ⊓ C.opens x) =
       C.opens v ⊓ C.opens w ⊓ C.opens x := by
     rw [inf_inf_inf_comm, inf_idem, inf_assoc]
-  rw [Scheme.Hom.preimage_inf]
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_inf]
   simp only [overlap, Descended.proj_preimage_shrinkOpens]
-  rw [← Scheme.Hom.preimage_inf, h]
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_inf, h]
 
 /-! ### The transition morphisms on triple overlaps -/
 
@@ -946,7 +948,7 @@ lemma shrinkProj_comp_tripleCompare (v w x : D.over.left) :
       (C.chart w).shrinkProj (C.invariant_inf₃ v w x) (le_trans inf_le_left inf_le_right) :=
   (C.tripleChart v w x).proj_comp_compare (C.tripleChart' v w x)
 
-omit [Surjective f] [Flat f] [QuasiCompact f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] in
 /-- The triple intersections attached to the three cyclic orders of a triple of indices are
 equal. -/
 lemma opens_inf₃_cycle (v w x : D.over.left) :
@@ -980,7 +982,7 @@ lemma tripleProj_comp_ι (v w x : D.over.left) :
       D.over.left.homOfLE
           (le_trans inf_le_left inf_le_left : C.opens v ⊓ C.opens w ⊓ C.opens x ≤ C.opens v) ≫
         (C.chart v).proj := by
-  rw [tripleProj_eq, Category.assoc, Scheme.isoOfEq_inv_ι]
+  rw [tripleProj_eq, Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_inv_ι]
   exact (C.chart v).shrinkProj_comp_ι _ _
 
 /-- The projection onto the triple overlap, followed by the inclusion of the triple overlap in
@@ -998,7 +1000,7 @@ lemma tripleProj_comp_homOfLE (v w x : D.over.left) :
       D.over.left.homOfLE
           (le_trans inf_le_left inf_le_left : C.opens v ⊓ C.opens w ⊓ C.opens x ≤ C.opens v) ≫
         (C.chart v).proj := by
-    rw [Category.assoc, Scheme.homOfLE_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact C.tripleProj_comp_ι v w x
   have hR : (D.over.left.homOfLE
         (inf_le_left : C.opens v ⊓ C.opens w ⊓ C.opens x ≤ C.opens v ⊓ C.opens w) ≫
@@ -1007,7 +1009,7 @@ lemma tripleProj_comp_homOfLE (v w x : D.over.left) :
           (le_trans inf_le_left inf_le_left : C.opens v ⊓ C.opens w ⊓ C.opens x ≤ C.opens v) ≫
         (C.chart v).proj := by
     rw [Category.assoc, C.interChart_proj_comp_ι v w, ← Category.assoc,
-      Scheme.homOfLE_homOfLE]
+      AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   exact hL.trans hR.symm
 
 /-- **The transition morphism of the glueing datum on triple overlaps.** The comparison of the
@@ -1040,7 +1042,7 @@ lemma tripleProj_comp_t' (v w x : D.over.left) :
           (le_trans inf_le_left inf_le_right : C.opens v ⊓ C.opens w ⊓ C.opens x ≤ C.opens w) ≫
         (C.chart w).proj := by
     rw [tripleProj_eq, t'_eq]
-    simp only [Category.assoc, Iso.inv_hom_id_assoc, Scheme.isoOfEq_hom_ι,
+    simp only [Category.assoc, Iso.inv_hom_id_assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι,
       shrinkProj_comp_tripleCompare_assoc]
     exact (C.chart w).shrinkProj_comp_ι _ _
   have hR : ((D.over.left.isoOfEq (C.opens_inf₃_cycle v w x)).hom ≫ C.tripleProj w x v) ≫
@@ -1048,8 +1050,8 @@ lemma tripleProj_comp_t' (v w x : D.over.left) :
       D.over.left.homOfLE
           (le_trans inf_le_left inf_le_right : C.opens v ⊓ C.opens w ⊓ C.opens x ≤ C.opens w) ≫
         (C.chart w).proj := by
-    rw [Category.assoc, C.tripleProj_comp_ι w x v, Scheme.isoOfEq_hom, ← Category.assoc,
-      Scheme.homOfLE_homOfLE]
+    rw [Category.assoc, C.tripleProj_comp_ι w x v, AlgebraicGeometry.Scheme.isoOfEq_hom, ← Category.assoc,
+      AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   exact hL.trans hR.symm
 
 /-- **The transition morphism on triple overlaps restricts the one on double overlaps.** -/
@@ -1066,9 +1068,9 @@ lemma t'_fac (v w x : D.over.left) :
       D.over.left.homOfLE
           (le_trans inf_le_left inf_le_right : C.opens v ⊓ C.opens w ⊓ C.opens x ≤ C.opens w) ≫
         (C.chart w).proj := by
-    rw [Category.assoc, Scheme.homOfLE_ι, ← Category.assoc, C.tripleProj_comp_t' v w x,
-      Category.assoc, C.tripleProj_comp_ι w x v, Scheme.isoOfEq_hom, ← Category.assoc,
-      Scheme.homOfLE_homOfLE]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, ← Category.assoc, C.tripleProj_comp_t' v w x,
+      Category.assoc, C.tripleProj_comp_ι w x v, AlgebraicGeometry.Scheme.isoOfEq_hom, ← Category.assoc,
+      AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   have hR : C.tripleProj v w x ≫ ((C.chart v).base.left.homOfLE
         (inf_le_left : C.overlap v w ⊓ C.overlap v x ≤ C.overlap v w) ≫ C.t v w) ≫
         (C.overlap w v).ι =
@@ -1077,7 +1079,7 @@ lemma t'_fac (v w x : D.over.left) :
         (C.chart w).proj := by
     rw [Category.assoc, ← Category.assoc (C.tripleProj v w x),
       C.tripleProj_comp_homOfLE v w x, Category.assoc, C.interChart_proj_comp_t_comp_ι v w,
-      ← Category.assoc, Scheme.homOfLE_homOfLE]
+      ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   exact hL.trans hR.symm
 
 /-- **The cocycle condition for the transition morphisms on triple overlaps.** -/
@@ -1087,8 +1089,8 @@ lemma cocycle (v w x : D.over.left) :
   rw [Category.comp_id, ← Category.assoc, C.tripleProj_comp_t' v w x, Category.assoc,
     ← Category.assoc (C.tripleProj w x v), C.tripleProj_comp_t' w x v, Category.assoc,
     C.tripleProj_comp_t' x v w]
-  simp only [Scheme.isoOfEq_hom]
-  rw [← Category.assoc, Scheme.homOfLE_homOfLE, ← Category.assoc, Scheme.homOfLE_homOfLE]
+  simp only [AlgebraicGeometry.Scheme.isoOfEq_hom]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   simp
 
 /-! ### Glueing the charts -/
@@ -1128,7 +1130,7 @@ lemma glueData_overlap (v w : D.over.left) : C.glueData.overlap v w = C.overlap 
 lemma glueData_t (v w : D.over.left) : C.glueData.t v w = C.t v w := rfl
 
 /-- The charts of the glued scheme are open immersions. -/
-instance isOpenImmersion_gluedι (v : D.over.left) : IsOpenImmersion (C.glueData.ι v) :=
+instance isOpenImmersion_gluedι (v : D.over.left) : AlgebraicGeometry.IsOpenImmersion (C.glueData.ι v) :=
   C.glueData.isOpenImmersion_ι v
 
 /-- The charts of the glued scheme are compatible with the transition morphisms of the chart
@@ -1158,7 +1160,7 @@ end ChartFamily
 the base is `AlgebraicGeometry.DescentDatum.ChartFamily.glueData`, whose transition morphisms
 are the comparison isomorphisms of the two descended schemes of the restriction of the datum to
 an intersection of two members. -/
-def ChartFamily.toGluedChartFamily [Surjective f] [Flat f] [QuasiCompact f]
+def ChartFamily.toGluedChartFamily [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
     {D : DescentDatum f} (C : D.ChartFamily) : D.GluedChartFamily where
   glue := C.glueData
   opens := C.opens
@@ -1171,10 +1173,10 @@ def ChartFamily.toGluedChartFamily [Surjective f] [Flat f] [QuasiCompact f]
   proj_preimage_overlap v w := by
     change (C.chart v).proj ⁻¹ᵁ C.overlap v w = _
     rw [ChartFamily.overlap, (C.chart v).proj_preimage_shrinkOpens (C.invariant_inf v w),
-      Scheme.Hom.preimage_inf, Scheme.Opens.ι_preimage_self, top_inf_eq]
+      AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Opens.ι_preimage_self, top_inf_eq]
 
 /-- **A descent datum with a family of charts is effective.** -/
-theorem isEffective_of_chartFamily [Surjective f] [Flat f] [QuasiCompact f]
+theorem isEffective_of_chartFamily [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
     {D : DescentDatum f} (C : D.ChartFamily) : D.IsEffective :=
   C.toGluedChartFamily.descended.isEffective
 
@@ -1184,8 +1186,8 @@ descent datum relative to `X/S`. If every point of `V` has an invariant open nei
 `W ⊆ V` such that the restricted datum `(W, φ|_{W ×_S X})` is effective, then `(V, φ)` is
 effective. -/
 @[stacks 0AP4, sga "1 VIII 7.2" "local eff ⇒ effective"]
-theorem isEffective_of_forall_exists_restrictOpen {S X : Scheme.{u}} {f : X ⟶ S}
-    [Surjective f] [Flat f] [QuasiCompact f] (D : DescentDatum f)
+theorem isEffective_of_forall_exists_restrictOpen {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
     (h : ∀ v : D.over.left, ∃ (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W),
       v ∈ W ∧ DescentData.IsEffective (D.restrictOpen W hW)) :
     DescentData.IsEffective D := by
@@ -1201,3 +1203,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,6 +40,7 @@ carries the registration of Tag 00NQ's content, along a surjection, not the stat
 * [Stacks Project, Tag 00NU](https://stacks.math.columbia.edu/tag/00NU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory IsLocalRing
@@ -63,6 +64,7 @@ theorem IsRegularLocalRing.of_surjective_of_ker_eq_span_singleton {A B : Type*} 
     ((Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hφ))
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A hypersurface in a regular scheme is regular at a point where its local equation avoids
 the square of the maximal ideal.** Let `f : Z ⟶ Y` be surjective on stalks — a closed immersion,
@@ -74,8 +76,8 @@ This is the step of a Jacobian criterion that turns the non-vanishing of the dif
 local equation into regularity of the zero locus; combined with
 `AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk` it turns it into smoothness over a
 field. -/
-theorem isRegularLocalRing_stalk_of_ker_stalkMap_eq_span_singleton {Y Z : Scheme.{u}} (f : Z ⟶ Y)
-    [SurjectiveOnStalks f] (z : Z) [IsRegularLocalRing (Y.presheaf.stalk (f z))]
+theorem isRegularLocalRing_stalk_of_ker_stalkMap_eq_span_singleton {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y)
+    [AlgebraicGeometry.SurjectiveOnStalks f] (z : Z) [IsRegularLocalRing (Y.presheaf.stalk (f z))]
     {x : Y.presheaf.stalk (f z)} (hx : x ∈ maximalIdeal (Y.presheaf.stalk (f z)))
     (hx2 : x ∉ maximalIdeal (Y.presheaf.stalk (f z)) ^ 2)
     (hker : RingHom.ker (f.stalkMap z).hom = Ideal.span {x}) :
@@ -86,3 +88,4 @@ theorem isRegularLocalRing_stalk_of_ker_stalkMap_eq_span_singleton {Y Z : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

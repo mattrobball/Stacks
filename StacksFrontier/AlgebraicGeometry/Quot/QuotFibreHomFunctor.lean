@@ -29,17 +29,19 @@ over `X_T`, naturally in `T'`.
   the test schemes over `T`, is the Hom functor on the base changes `X ×_B T'`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
   (A : CoherentObject D.toCoherentSituation)
 
 /-- **The relative Hom situation attached to an object `(T, 𝒢)` of `Coh_{X/B}`**: the morphism
@@ -151,3 +153,4 @@ def fibreHomIso (hc : ModulePushforwardCoherence B S hS) :
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

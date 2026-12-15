@@ -65,15 +65,17 @@ of every 1-morphism, and `HasPropertyOnSomeEtaleSmoothDiagram` at `⊤` is
 * [Stacks Project, Tag 0CIT](https://stacks.math.columbia.edu/tag/0CIT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism of algebraic stacks representable by algebraic spaces admits a surjective
 étale-smooth diagram.** This is
@@ -172,3 +174,4 @@ theorem isUnramified_of_hasRelativeProperty_unramified
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

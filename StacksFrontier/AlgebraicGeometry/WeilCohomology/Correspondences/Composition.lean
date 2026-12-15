@@ -83,17 +83,17 @@ section Products
 variable {S X Y Z : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) (sZ : Z ⟶ S)
 
 /-- The structure morphism `X ×_S Y ⟶ S`. -/
-abbrev prodBase : (pullback sX sY : Scheme.{u}) ⟶ S := pullback.fst sX sY ≫ sX
+abbrev prodBase : (Limits.pullback sX sY : Scheme.{u}) ⟶ S := pullback.fst sX sY ≫ sX
 
 /-- The triple product `(X ×_S Y) ×_S Z`. -/
-abbrev tripleProduct : Scheme.{u} := pullback (prodBase sX sY) sZ
+abbrev tripleProduct : Scheme.{u} := Limits.pullback (prodBase sX sY) sZ
 
 /-- The structure morphism of the triple product. -/
 abbrev tripleBase : tripleProduct sX sY sZ ⟶ S :=
   pullback.fst (prodBase sX sY) sZ ≫ prodBase sX sY
 
 /-- The projection `pr₁₂ : X × Y × Z ⟶ X × Y`. -/
-abbrev pr₁₂ : tripleProduct sX sY sZ ⟶ pullback sX sY := pullback.fst (prodBase sX sY) sZ
+abbrev pr₁₂ : tripleProduct sX sY sZ ⟶ Limits.pullback sX sY := pullback.fst (prodBase sX sY) sZ
 
 /-- The two morphisms `X × Y × Z ⟶ S` through `Y` and through `Z` agree. -/
 theorem pr₁₂_snd_comp : pr₁₂ sX sY sZ ≫ pullback.snd sX sY ≫ sY =
@@ -101,12 +101,12 @@ theorem pr₁₂_snd_comp : pr₁₂ sX sY sZ ≫ pullback.snd sX sY ≫ sY =
   rw [← pullback.condition, ← pullback.condition]
 
 /-- The projection `pr₂₃ : X × Y × Z ⟶ Y × Z`. -/
-def pr₂₃ : tripleProduct sX sY sZ ⟶ pullback sY sZ :=
+def pr₂₃ : tripleProduct sX sY sZ ⟶ Limits.pullback sY sZ :=
   pullback.lift (pr₁₂ sX sY sZ ≫ pullback.snd sX sY) (pullback.snd (prodBase sX sY) sZ)
     (by rw [Category.assoc, pr₁₂_snd_comp])
 
 /-- The projection `pr₁₃ : X × Y × Z ⟶ X × Z`. -/
-def pr₁₃ : tripleProduct sX sY sZ ⟶ pullback sX sZ :=
+def pr₁₃ : tripleProduct sX sY sZ ⟶ Limits.pullback sX sZ :=
   pullback.lift (pr₁₂ sX sY sZ ≫ pullback.fst sX sY) (pullback.snd (prodBase sX sY) sZ)
     (by rw [Category.assoc, pullback.condition])
 
@@ -207,27 +207,27 @@ instance [IsProper sY] : IsProper (pr₁₃ sX sY sZ) :=
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] in
 /-- `pr₁₂ : X × Y × Z ⟶ X × Y` has relative dimension `f` when `Z` has dimension `f`. -/
-theorem relativeDimension_pr₁₂ {f : ℕ} (hZ : RelativeDimension sZ f) :
-    RelativeDimension (pr₁₂ sX sY sZ) f :=
-  RelativeDimension.of_isPullback (isPullback_snd_pr₁₂ sX sY sZ) hZ
+theorem relativeDimension_pr₁₂ {f : ℕ} (hZ : AlgebraicGeometry.RelativeDimension sZ f) :
+    AlgebraicGeometry.RelativeDimension (pr₁₂ sX sY sZ) f :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_snd_pr₁₂ sX sY sZ) hZ
 
 omit [LocallyOfFiniteType sY] in
 /-- `pr₂ : X × Y ⟶ Y` has relative dimension `d` when `X` has dimension `d`. -/
-theorem relativeDimension_snd {d : ℕ} (hX : RelativeDimension sX d) :
-    RelativeDimension (pullback.snd sX sY) d :=
-  RelativeDimension.of_isPullback (IsPullback.of_hasPullback sX sY) hX
+theorem relativeDimension_snd {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) :
+    AlgebraicGeometry.RelativeDimension (pullback.snd sX sY) d :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback sX sY) hX
 
 omit [LocallyOfFiniteType sX] in
 /-- `pr₁ : X × Y ⟶ X` has relative dimension `e` when `Y` has dimension `e`. -/
-theorem relativeDimension_fst {e : ℕ} (hY : RelativeDimension sY e) :
-    RelativeDimension (pullback.fst sX sY) e :=
-  RelativeDimension.of_isPullback (IsPullback.of_hasPullback sX sY).flip hY
+theorem relativeDimension_fst {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension sY e) :
+    AlgebraicGeometry.RelativeDimension (pullback.fst sX sY) e :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback sX sY).flip hY
 
 omit [LocallyOfFiniteType sY] [LocallyOfFiniteType sZ] in
 /-- `pr₂₃ : X × Y × Z ⟶ Y × Z` has relative dimension `d` when `X` has dimension `d`. -/
-theorem relativeDimension_pr₂₃ {d : ℕ} (hX : RelativeDimension sX d) :
-    RelativeDimension (pr₂₃ sX sY sZ) d :=
-  RelativeDimension.of_isPullback (isPullback_pr₁₂_pr₂₃ sX sY sZ) (relativeDimension_snd k sX sY hX)
+theorem relativeDimension_pr₂₃ {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) :
+    AlgebraicGeometry.RelativeDimension (pr₂₃ sX sY sZ) d :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_pr₁₂_pr₂₃ sX sY sZ) (relativeDimension_snd k sX sY hX)
 
 /-- The Gysin system of the field situation: the genuine first Chern class rule of Stacks 02SO
 with the unconditional vanishing of Stacks 02TO. -/
@@ -240,23 +240,23 @@ Stacks 0FC0 on `W` is formed with it. -/
 abbrev DiagonalClassFamily : Type (u + 1) :=
   ∀ {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
     (n : ℕ),
-    RelativeDimension sW n →
+    AlgebraicGeometry.RelativeDimension sW n →
       BivariantClass (fieldChowSituation k) (fieldGysinSystem k) sW
         (selfProductStructure (fieldChowSituation k) sW) (pullback.diagonal sW)
         (diagonal_comp_selfProductStructure (fieldChowSituation k) sW) (n : ℤ)
 
 /-- `X × Y` has dimension `e + d` when `X` and `Y` have dimensions `d` and `e`. -/
-theorem relativeDimension_prodBase {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) : RelativeDimension (prodBase sX sY) (e + d) := by
+theorem relativeDimension_prodBase {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) : AlgebraicGeometry.RelativeDimension (prodBase sX sY) (e + d) := by
   have : Flat (pullback.fst sX sY) := inferInstance
-  exact RelativeDimension.comp_of_flat _ _ (relativeDimension_fst k sX sY hY) hX
+  exact AlgebraicGeometry.RelativeDimension.comp_of_flat _ _ (relativeDimension_fst k sX sY hY) hX
 
 /-- `X × Y × Z` has dimension `f + (e + d)`. -/
-theorem relativeDimension_tripleBase {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) :
-    RelativeDimension (tripleBase sX sY sZ) (f + (e + d)) := by
+theorem relativeDimension_tripleBase {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) :
+    AlgebraicGeometry.RelativeDimension (tripleBase sX sY sZ) (f + (e + d)) := by
   have : Flat (pr₁₂ sX sY sZ) := inferInstance
-  exact RelativeDimension.comp_of_flat _ _ (relativeDimension_pr₁₂ k sX sY sZ hZ)
+  exact AlgebraicGeometry.RelativeDimension.comp_of_flat _ _ (relativeDimension_pr₁₂ k sX sY sZ hZ)
     (relativeDimension_prodBase k sX sY hX hY)
 
 variable [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSeparated sY] [Smooth sZ]
@@ -264,8 +264,8 @@ variable [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSeparated sY] [Smooth sZ]
 
 /-- The class `pr₁₂^* c · pr₂₃^* c'` on `X × Y × Z`, before the pushforward to `X × Z`, as a
 `ℤ`-bilinear map, the product being formed with the diagonal class `Δ` of `X × Y × Z`. -/
-def compositionCycle {d e f : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
-    (hZ : RelativeDimension sZ f) (r s : ℤ) :
+def compositionCycle {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ) :
     chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r) →ₗ[ℤ]
       chowGroup (fieldChowSituation k) (prodBase sY sZ) ((f : ℤ) - s) →ₗ[ℤ]
         chowGroup (fieldChowSituation k) (tripleBase sX sY sZ) ((f : ℤ) - (r + s)) :=
@@ -286,8 +286,8 @@ def compositionCycle {d e f : ℕ} (hX : RelativeDimension sX d) (hY : RelativeD
 
 /-- **Composition of correspondences**, `c' ∘ c = pr₁₃,*(pr₁₂^* c · pr₂₃^* c')`, on integral
 Chow groups, as a `ℤ`-bilinear map in `c` and `c'`. -/
-def compositionInt [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (r s : ℤ) :
+def compositionInt [IsProper sY] {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ) :
     chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r) →ₗ[ℤ]
       chowGroup (fieldChowSituation k) (prodBase sY sZ) ((f : ℤ) - s) →ₗ[ℤ]
         chowGroup (fieldChowSituation k) (prodBase sX sZ) ((f : ℤ) - (r + s)) :=
@@ -297,7 +297,7 @@ def compositionInt [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
       (properPushforwardDescends _ _ _ _ _ _)).toIntLinearMap
 
 /-- The class `c · pr₂^* β` on `X × Y` for `c ∈ A_{e-r}(X × Y)` and `β ∈ CH_m(Y)`. -/
-def pullbackCycle {d e : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
+def pullbackCycle {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
     (r m : ℤ) :
     chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r) →ₗ[ℤ]
       chowGroup (fieldChowSituation k) sY m →ₗ[ℤ]
@@ -313,7 +313,7 @@ def pullbackCycle {d e : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimens
       (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _)).toIntLinearMap
 
 /-- The class `c · pr₁^* α` on `X × Y` for `c ∈ A_{e-r}(X × Y)` and `α ∈ A_{d-i}(X) = CH^i(X)`. -/
-def pushforwardCycle {d e : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
+def pushforwardCycle {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
     (r i : ℤ) :
     chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r) →ₗ[ℤ]
       chowGroup (fieldChowSituation k) sX ((d : ℤ) - i) →ₗ[ℤ]
@@ -331,8 +331,8 @@ def pushforwardCycle {d e : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDim
 /-- **Composition of correspondences** `Corrʳ(X, Y) × Corrˢ(Y, Z) ⟶ Corr^{r+s}(X, Z)`,
 `(c, c') ↦ c' ∘ c = pr₁₃,*(pr₁₂^* c · pr₂₃^* c')`, as a `ℚ`-bilinear map, for `X`, `Y`, `Z` of
 dimensions `d`, `e`, `f`. -/
-def composition [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (r s : ℤ) :
+def composition [IsProper sY] {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ) :
     Correspondence (fieldChowSituation k) sX sY e r →ₗ[ℚ]
       Correspondence (fieldChowSituation k) sY sZ f s →ₗ[ℚ]
         Correspondence (fieldChowSituation k) sX sZ f (r + s) :=
@@ -340,8 +340,8 @@ def composition [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
 
 /-- **Pullback by a correspondence**, `c^*(β) = pr₁,*(c · pr₂^* β) ∈ CH_{m-r}(X) ⊗ ℚ` for
 `c ∈ Corrʳ(X, Y)` and `β ∈ CH_m(Y) ⊗ ℚ`, as a `ℚ`-bilinear map. -/
-def correspondencePullback [IsProper sY] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (r m : ℤ) :
+def correspondencePullback [IsProper sY] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (r m : ℤ) :
     Correspondence (fieldChowSituation k) sX sY e r →ₗ[ℚ]
       TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sY m) →ₗ[ℚ]
         TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sX (m - r)) :=
@@ -352,8 +352,8 @@ def correspondencePullback [IsProper sY] {d e : ℕ} (hX : RelativeDimension sX 
 /-- **Pushforward by a correspondence**, `c_*(α) = pr₂,*(c · pr₁^* α) ∈ CH^{i+r}(Y) ⊗ ℚ` for
 `c ∈ Corrʳ(X, Y)` and `α ∈ CH^i(X) ⊗ ℚ`, as a `ℚ`-bilinear map; codimension in `X` and `Y` is
 dimension `d - i` and `e - (i + r)`. -/
-def correspondencePushforward [IsProper sX] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (r i : ℤ) :
+def correspondencePushforward [IsProper sX] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (r i : ℤ) :
     Correspondence (fieldChowSituation k) sX sY e r →ₗ[ℚ]
       TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sX ((d : ℤ) - i)) →ₗ[ℚ]
         TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sY ((e : ℤ) - (i + r))) :=
@@ -365,8 +365,8 @@ omit [IsSeparated sX] [IsSeparated sY] [IsSeparated sZ] in
 /-- On pure tensors, `composition` is `compositionInt` with the rational coefficients
 multiplied. -/
 @[simp]
-theorem composition_tmul [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (r s : ℤ) (q q' : ℚ)
+theorem composition_tmul [IsProper sY] {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ) (q q' : ℚ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sY sZ) ((f : ℤ) - s)) :
     composition k sX sY sZ Δ hX hY hZ r s (q ⊗ₜ[ℤ] c) (q' ⊗ₜ[ℤ] c') =
@@ -411,8 +411,8 @@ def DiagonalClassFamily.CompositionAssoc {k : Type u} [Field k] (Δ : DiagonalCl
     [LocallyOfFiniteType sZ] [LocallyOfFiniteType sW] [Smooth sX] [IsSeparated sX] [Smooth sY]
     [IsSeparated sY] [Smooth sZ] [IsSeparated sZ]
     [Smooth sW] [IsSeparated sW] [IsProper sY] [IsProper sZ] {d e f g : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f)
-    (hW : RelativeDimension sW g) (r s t : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f)
+    (hW : AlgebraicGeometry.RelativeDimension sW g) (r s t : ℤ)
     (c : Correspondence (fieldChowSituation k) sX sY e r)
     (c' : Correspondence (fieldChowSituation k) sY sZ f s)
     (c'' : Correspondence (fieldChowSituation k) sZ sW g t),

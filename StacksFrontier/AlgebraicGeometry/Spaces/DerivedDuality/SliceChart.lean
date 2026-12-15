@@ -27,6 +27,7 @@ of `K` to the slice at `V`.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.chartSliceEquiv_inverse_isDenseSubsite
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -39,13 +40,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
   [_root_.AlgebraicGeometry.IsAffine (reprScheme B S hS U)]
   [_root_.AlgebraicGeometry.IsNoetherian (reprScheme B S hS U)]
 
@@ -224,7 +226,7 @@ theorem affineChart_coversTop :
     (SmallEtale.topology B S hS F)).1 ?_
   apply smallEtale_sieve_of_pointwise_covering B S hS F (e.functor.obj W)
   intro z
-  obtain ⟨A, hA, hzA, -⟩ := exists_isAffineOpen_mem_and_subset (x := z)
+  obtain ⟨A, hA, hzA, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := z)
     (U := (⊤ : ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
       (e.functor.obj W))).Opens)) (by simp)
   let c' := chartOpenRestriction B S hS F (e.functor.obj W) A
@@ -237,7 +239,7 @@ theorem affineChart_coversTop :
         ((SmallEtale.toOver B S hS F).obj ((𝟭 (SmallEtale B S hS F)).obj c'))) := hc'
     have : IsIso ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map (e.counit.app c'))) := inferInstance
-    exact IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map
+    exact AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS F).map (e.counit.app c')))
   refine ⟨c', g, ⟨e.inverse.obj c', e.inverse.map g ≫ e.unitInv.app W, e.counitInv.app c',
     (show ∃ i : AffineChart B S hS F, Nonempty (e.inverse.obj c' ⟶ i.val) from
@@ -249,3 +251,5 @@ theorem affineChart_coversTop :
 end Slice
 
 end AlgebraicGeometry.Space
+end
+end Stacks

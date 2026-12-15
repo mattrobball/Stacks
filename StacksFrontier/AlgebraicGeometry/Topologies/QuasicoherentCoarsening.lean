@@ -51,9 +51,10 @@ of modules.  This is one direction of Stacks 0EM8, and it holds on an arbitrary 
 * [Stacks Project, Tag 0EM8](https://stacks.math.columbia.edu/tag/0EM8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m t
 
@@ -79,6 +80,7 @@ noncomputable def isColimitCofanMkOfIso {C : Type u} [Category.{v} C] {I : Type 
 end Limits
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J J' : GrothendieckTopology C}
   {A : Type*} [Category A]
@@ -89,17 +91,18 @@ def ofLE (h : J' ≤ J) (F : Sheaf J A) : Sheaf J' A :=
   ⟨F.obj, F.property.of_le h⟩
 
 /-- The underlying presheaf of `CategoryTheory.Sheaf.ofLE h F` is that of `F`. -/
-@[simp] theorem ofLE_obj (h : J' ≤ J) (F : Sheaf J A) : (F.ofLE h).obj = F.obj := rfl
+@[simp] theorem ofLE_obj (h : J' ≤ J) (F : Sheaf J A) : ((CategoryTheory.Sheaf.ofLE (F := F) h)).obj = F.obj := rfl
 
 /-- Coarsening commutes with localization at an object. -/
 theorem over_ofLE (h : J' ≤ J) (F : Sheaf J A) (X : C) :
-    (F.ofLE h).over X = (F.over X).ofLE (GrothendieckTopology.over_mono h X) := rfl
+    ((CategoryTheory.Sheaf.ofLE (F := F) h)).over X = (CategoryTheory.Sheaf.ofLE (F := (F.over X)) (GrothendieckTopology.over_mono h X)) := rfl
 
 end Sheaf
 
 end CategoryTheory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J J' : GrothendieckTopology C}
 
@@ -109,7 +112,7 @@ variable (h : J' ≤ J) (R : Sheaf J RingCat.{r})
 
 /-- A sheaf of modules for a topology, read as a sheaf of modules for a coarser topology.  The
 underlying presheaf of modules is unchanged. -/
-def ofLE : SheafOfModules.{m} R ⥤ SheafOfModules.{m} (R.ofLE h) where
+def ofLE : SheafOfModules.{m} R ⥤ SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)) where
   obj M := ⟨M.val, M.isSheaf.of_le h⟩
   map f := ⟨f.val⟩
 
@@ -133,12 +136,12 @@ instance : (ofLE.{u, v, r, m} h R).Faithful := (fullyFaithfulOfLE h R).faithful
 
 /-- Coarsening does not change the underlying presheaf of modules. -/
 theorem ofLE_comp_forget :
-    ofLE.{u, v, r, m} h R ⋙ forget _ = forget R := rfl
+    ofLE.{u, v, r, m} h R ⋙ _root_.SheafOfModules.forget _ = _root_.SheafOfModules.forget R := rfl
 
 /-- Coarsening commutes with localization at an object. -/
 theorem over_ofLE_obj (M : SheafOfModules.{m} R) (X : C) :
     ((ofLE.{u, v, r, m} h R).obj M).over X =
-      (ofLE (GrothendieckTopology.over_mono h X) (R.over X)).obj (M.over X) := rfl
+      (ofLE (CategoryTheory.GrothendieckTopology.over_mono h X) (R.over X)).obj (M.over X) := rfl
 
 /-- Coarsening commutes with the universe lift used by global presentations. -/
 theorem uliftForPresentation_ofLE_obj (M : SheafOfModules.{m} R) :
@@ -146,12 +149,12 @@ theorem uliftForPresentation_ofLE_obj (M : SheafOfModules.{m} R) :
       (ofLE h R).obj (uliftForPresentation.{u, v, r, m, t} M) := rfl
 
 /-- Coarsening carries the structure sheaf to the structure sheaf. -/
-theorem ofLE_obj_unit : (ofLE.{u, v, r, r} h R).obj (unit R) = unit (R.ofLE h) := rfl
+theorem ofLE_obj_unit : (ofLE.{u, v, r, r} h R).obj (_root_.SheafOfModules.unit R) = _root_.SheafOfModules.unit ((CategoryTheory.Sheaf.ofLE (F := R) h)) := rfl
 
 /-- The underlying presheaf of modules of a sheaf of modules for the coarser topology, taken over
 the ring sheaf for the finer topology: `SheafOfModules.forget` with its target written in terms of
 `R` rather than `R.ofLE h`. -/
-def forgetOfLE : SheafOfModules.{m} (R.ofLE h) ⥤ PresheafOfModules.{m} R.obj where
+def forgetOfLE : SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)) ⥤ PresheafOfModules.{m} R.obj where
   obj M := M.val
   map f := f.val
 
@@ -169,7 +172,7 @@ variable (h : J' ≤ J) (R : Sheaf J RingCat.{r})
 /-- The `J`-sheafification of a sheaf of modules for the coarser topology `J'`.  This is the left
 adjoint of `SheafOfModules.ofLE`. -/
 noncomputable def sheafifyOfLE :
-    SheafOfModules.{m} (R.ofLE h) ⥤ SheafOfModules.{m} R :=
+    SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)) ⥤ SheafOfModules.{m} R :=
   forgetOfLE h R ⋙ PresheafOfModules.sheafification (𝟙 R.obj)
 
 /-- Sheafifying for the finer topology is left adjoint to reading a sheaf of modules for the
@@ -181,7 +184,7 @@ noncomputable def sheafifyOfLEAdjunction :
     (fullyFaithfulForgetOfLE h R)
     (Functor.FullyFaithful.id _)
     (Iso.refl (forgetOfLE.{u, v, r, m} h R ⋙ PresheafOfModules.sheafification (𝟙 R.obj)))
-    (Iso.refl (forget.{m} R))
+    (Iso.refl (_root_.SheafOfModules.forget.{m} R))
 
 /-- `SheafOfModules.sheafifyOfLE` is a left adjoint. -/
 instance : (sheafifyOfLE.{u, v, r, m} h R).IsLeftAdjoint :=
@@ -203,18 +206,18 @@ theorem HasGlobalPresentation.of_functor {J J' : GrothendieckTopology C}
     {M : SheafOfModules.{m} S} {N : SheafOfModules.{m} R}
     (H : SheafOfModules.{max u v r m} S ⥤ SheafOfModules.{max u v r m} R)
     [PreservesColimitsOfSize.{max u v r m, max u v r m} H] [H.PreservesZeroMorphisms]
-    (e : uliftForPresentation.{u, v, r, r, max u v m} (unit R) ≅
-      H.obj (uliftForPresentation.{u, v, r, r, max u v m} (unit S)))
+    (e : uliftForPresentation.{u, v, r, r, max u v m} (_root_.SheafOfModules.unit R) ≅
+      H.obj (uliftForPresentation.{u, v, r, r, max u v m} (_root_.SheafOfModules.unit S)))
     (eM : H.obj (uliftForPresentation.{u, v, r, m, max u v r} M) ≅
       uliftForPresentation.{u, v, r, m, max u v r} N)
-    (hM : M.HasGlobalPresentation) : N.HasGlobalPresentation := by
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) : (Stacks.SheafOfModules.HasGlobalPresentation N) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, hc⟩ := hM
   have hab' : H.map a ≫ H.map b ≫ eM.hom = 0 := by
     rw [← Category.assoc, ← H.map_comp, hab, H.map_zero, zero_comp]
   refine ⟨I, K, H.obj P, H.obj Q,
     fun i ↦ e.hom ≫ H.map (ι i), fun i ↦ e.hom ≫ H.map (κ i), ?_, ?_,
     H.map a, H.map b ≫ eM.hom, hab', ?_⟩
-  iterate 2 exact ⟨isColimitCofanMkOfIso e _ ((isColimitMapCoconeCofanMkEquiv H _ _)
+  iterate 2 exact ⟨CategoryTheory.Limits.isColimitCofanMkOfIso e _ ((isColimitMapCoconeCofanMkEquiv H _ _)
       (isColimitOfPreserves H (by assumption)))⟩
   · exact ⟨((isColimitMapCoconeCoforkEquiv' H hab)
       (isColimitOfPreserves H hc.some)).ofIsoColimit (Cofork.ext eM (by rfl))⟩
@@ -227,11 +230,11 @@ variable {h : J' ≤ J} {R : Sheaf J RingCat.{r}}
 
 /-- A global presentation for a coarser topology is a global presentation for a finer one. -/
 theorem HasGlobalPresentation.of_coarser {M : SheafOfModules.{m} R}
-    (hM : ((ofLE.{u, v, r, m} h R).obj M).HasGlobalPresentation) : M.HasGlobalPresentation := by
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation ((ofLE.{u, v, r, m} h R).obj M))) : (Stacks.SheafOfModules.HasGlobalPresentation M) := by
   exact HasGlobalPresentation.of_functor (M := (ofLE.{u, v, r, m} h R).obj M) (N := M)
     (sheafifyOfLE.{u, v, r, max u v r m} h R)
     (sheafifyOfLEObjOfLEIso.{u, v, r, max u v r m} h R
-      (uliftForPresentation.{u, v, r, r, max u v m} (unit R))).symm
+      (uliftForPresentation.{u, v, r, r, max u v m} (_root_.SheafOfModules.unit R))).symm
     (sheafifyOfLEObjOfLEIso.{u, v, r, max u v r m} h R
       (uliftForPresentation.{u, v, r, m, max u v r} M)) hM
 
@@ -244,11 +247,11 @@ theorem IsQuasicoherentOnSite.of_coarser {h : J' ≤ J} {R : Sheaf J RingCat.{r}
     [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{max u v r m}]
     [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{max u v r m}]
     {M : SheafOfModules.{m} R}
-    (hM : ((ofLE.{u, v, r, m} h R).obj M).IsQuasicoherentOnSite) : M.IsQuasicoherentOnSite where
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((ofLE.{u, v, r, m} h R).obj M))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpresentation⟩ := hM.locally_hasGlobalPresentation U
     exact ⟨I, V, f, h _ hcover, fun i ↦
-      HasGlobalPresentation.of_coarser (h := GrothendieckTopology.over_mono h (V i))
+      HasGlobalPresentation.of_coarser (h := CategoryTheory.GrothendieckTopology.over_mono h (V i))
         (hpresentation i)⟩
 
 /-- Quasi-coherence of a sheaf of modules for a coarser topology implies quasi-coherence for a
@@ -256,10 +259,10 @@ finer one, when the universe of the module sections contains those of the object
 morphisms of the site. -/
 theorem isQuasicoherentOnSite_of_coarser (h : J' ≤ J) {R : Sheaf J RingCat.{r}}
     {M : SheafOfModules.{max u v r m} R}
-    (hM : ((ofLE.{u, v, r, max u v r m} h R).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((ofLE.{u, v, r, max u v r m} h R).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   have : ∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{max u v r m} := fun X ↦
-    (GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v}
+    (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v}
         (J.over X)).isRightAdjoint
   have : ∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{max u v r m} := fun X ↦
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
@@ -269,3 +272,4 @@ theorem isQuasicoherentOnSite_of_coarser (h : J' ≤ J) {R : Sheaf J RingCat.{r}
 end SheafOfModules
 
 end
+end Stacks

@@ -127,15 +127,17 @@ Nothing here is registered as 03M0, 03DX or 03LY.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### A morphism of charts restricted to an open inside a preimage -/
@@ -162,11 +164,11 @@ theorem exists_isAffine_le_preimage {U V : SmallEtale B S hS F} (g : V ⟶ U)
     (x : chartScheme V) :
     ∃ (O : (chartScheme U).Opens) (O' : (chartScheme V).Opens)
       (_ : O' ≤ chartSchemeMap g ⁻¹ᵁ O), x ∈ O' ∧
-        IsAffine (chartScheme ((chartOpens B S hS U).obj O)) ∧
-        IsAffine (chartScheme ((chartOpens B S hS V).obj O')) := by
-  obtain ⟨O, hOaff, hxO, -⟩ := exists_isAffineOpen_mem_and_subset
+        AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS U).obj O)) ∧
+        AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V).obj O')) := by
+  obtain ⟨O, hOaff, hxO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := chartScheme U) (x := (chartSchemeMap g).base x) (U := ⊤) trivial
-  obtain ⟨O', hO'aff, hxO', hsub⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨O', hO'aff, hxO', hsub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := chartScheme V) (x := x) (U := chartSchemeMap g ⁻¹ᵁ O) hxO
   exact ⟨O, O', hsub, hxO', hOaff, hO'aff⟩
 
@@ -226,8 +228,8 @@ multiplicative, so it is an identification of algebras. -/
 theorem bijective_sectionsBaseChange_of_isQuasicoherent
     (A : AlgebraSheaf.{u, m} B S hS F hF) (hA : A.IsQuasicoherent)
     {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (f : V ⟶ U) :
     Function.Bijective (sectionsBaseChange A.underlyingModule f) :=
   bijective_sectionsBaseChange_of_isQuasicoherentOnSite_anyUniverse B S hS F hF
@@ -271,8 +273,8 @@ chart morphism. -/
 theorem bijective_sectionsBaseChange_chartOpensRestrict
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
     {V W : SmallEtale B S hS X.obj} (g : W ⟶ V) (O : (chartScheme V).Opens)
-    (hO : IsAffine (chartScheme ((chartOpens B S hS V).obj O)))
-    (hO' : IsAffine
+    (hO : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V).obj O)))
+    (hO' : AlgebraicGeometry.IsAffine
       (chartScheme ((chartOpens B S hS W).obj (chartSchemeMap g ⁻¹ᵁ O)))) :
     Function.Bijective
       (sectionsBaseChange A.underlyingModule (chartOpensRestrict B S hS g O)) :=
@@ -300,8 +302,8 @@ theorem bijective_sectionsBaseChange_chartOpensRestrictLE
     {U V : SmallEtale B S hS F} (g : V ⟶ U)
     {O : (chartScheme U).Opens} {O' : (chartScheme V).Opens}
     (hle : O' ≤ chartSchemeMap g ⁻¹ᵁ O)
-    (hO : IsAffine (chartScheme ((chartOpens B S hS U).obj O)))
-    (hO' : IsAffine (chartScheme ((chartOpens B S hS V).obj O'))) :
+    (hO : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS U).obj O)))
+    (hO' : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V).obj O'))) :
     Function.Bijective
       (sectionsBaseChange A.underlyingModule (chartOpensRestrictLE g hle)) :=
   bijective_sectionsBaseChange_of_isQuasicoherent A hA
@@ -313,3 +315,4 @@ end AlgebraSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

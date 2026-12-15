@@ -201,7 +201,7 @@ It is conclusion (a) followed by the affine-base comparison
 `isZero_cohomology_of_isZero_rightDerivedPlus_pushforward`. -/
 theorem isZero_cohomology_of_lt [IsAffine S.Y'] (i : ℤ) (hi : (S.d : ℤ) < i)
     (F' : S.X'.Modules) [F'.IsQuasicoherent] :
-    IsZero (((moduleGlobalSections S.X').rightDerivedPlus i).obj F') :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections S.X') i)).obj F') :=
   have := S.quasiCompact_f'
   have := S.quasiSeparated_f'
   TopDegreeBaseChange.isZero_cohomology_of_isZero_rightDerivedPlus_pushforward S.f' i F'

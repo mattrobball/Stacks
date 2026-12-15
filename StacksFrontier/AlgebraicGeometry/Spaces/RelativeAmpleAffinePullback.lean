@@ -41,16 +41,18 @@ applies, and the reading of `h^* M` on `U` is the pullback of the reading of `M`
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0892 (2) for algebraic spaces, relative form.** Let `h : X ⟶ Z` be an affine
 morphism of algebraic spaces and let `M` be an invertible `𝒪_Z`-module ample relative to
@@ -119,3 +121,4 @@ theorem isRelativelyAmple_of_isAffineHom_of_comp_eq {X Z Y : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

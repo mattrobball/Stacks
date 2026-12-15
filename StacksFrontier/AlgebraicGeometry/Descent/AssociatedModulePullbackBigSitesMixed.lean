@@ -133,13 +133,15 @@ small same-topology entries, (25) and (27), are
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -151,7 +153,7 @@ sieve it generates upstairs is covering, so the inequality transports verbatim.
 
 This is `AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf` with the fppf topology on the
 right replaced by an arbitrary one of the five. -/
-public theorem baseOverTopology_le_of_baseTopology_le (S : Scheme.{u}) (hS : B.Contains S)
+public theorem baseOverTopology_le_of_baseTopology_le (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {τ τ' : SiteKind} (h : B.baseTopology τ' ≤ B.baseTopology τ) :
     baseOverTopology B S hS τ' ≤ baseOverTopology B S hS τ := by
   intro X R hR
@@ -168,7 +170,7 @@ three inequalities of
 
 section TenPairs
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Entry (14) of Section 03FE: `(Sch/X)_étale ⟶ (Sch/Y)_{Zar}`. -/
 public theorem baseOverTopology_zariski_le_etale :
@@ -224,7 +226,7 @@ end TenPairs
 
 /-! ### `id_{τ,τ'}^*`, the pullback along the identity functor -/
 
-variable (S : Scheme.{u}) (hS : B.Contains S) {τ τ' : SiteKind}
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {τ τ' : SiteKind}
 
 /-- **`id_{τ,τ'}^*`.**  The pullback of sheaves of modules along the morphism of ringed sites
 
@@ -276,7 +278,7 @@ public noncomputable def baseAssociatedModuleTopologyPullbackIso
 
 /-! ### `f_sites^*` for a mixed pair of topologies -/
 
-variable {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y) (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y) (f : X ⟶ Y)
 
 /-- **`f_sites^*` for the mixed-topology `f_sites`.**  The pullback of sheaves of modules along
 the morphism of ringed sites
@@ -343,9 +345,9 @@ carried by the chosen big fppf site, is
 states it for the pullback written out above and carries no `stacks` attribute. -/
 public noncomputable def associatedModuleBaseMixedPullbackIso
     (h : baseOverTopology B X hX τ' ≤ baseOverTopology B X hX τ) :
-    Scheme.Modules.pullback f ⋙ baseAssociatedModule B X hX τ ≅
+    AlgebraicGeometry.Scheme.Modules.pullback f ⋙ baseAssociatedModule B X hX τ ≅
       baseAssociatedModule B Y hY τ' ⋙ baseMixedPullback B hX hY f h :=
-  Functor.isoWhiskerLeft (Scheme.Modules.pullback f)
+  Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback f)
       (baseAssociatedModuleTopologyPullbackIso B X hX h).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (associatedModuleBasePullbackIso B hX hY f τ')
@@ -363,10 +365,11 @@ carried by the chosen big fppf site, is
 states it for the pullback written out above and carries no `stacks` attribute. -/
 public noncomputable def associatedModuleBaseMixedObjPullbackIso
     (h : baseOverTopology B X hX τ' ≤ baseOverTopology B X hX τ) (𝓕 : Y.Modules) :
-    (baseAssociatedModule B X hX τ).obj ((Scheme.Modules.pullback f).obj 𝓕) ≅
+    (baseAssociatedModule B X hX τ).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj 𝓕) ≅
       (baseMixedPullback B hX hY f h).obj ((baseAssociatedModule B Y hY τ').obj 𝓕) :=
   (associatedModuleBaseMixedPullbackIso B hX hY f h).app 𝓕
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

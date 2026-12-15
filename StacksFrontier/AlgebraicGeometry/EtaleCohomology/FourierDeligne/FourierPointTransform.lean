@@ -77,7 +77,7 @@ theorem affineLinePoint_comp_structureMap (c : k) : affineLinePoint k c ≫ 𝔸
 
 /-- **The section `s_c : t ↦ (c, t)` of `pr₂ : 𝔸¹ ×_k 𝔸¹ ⟶ 𝔸¹`.** -/
 def affineLinePointSection (c : k) :
-    Spec (CommRingCat.of (Polynomial k)) ⟶ pullback 𝔸f 𝔸f :=
+    Spec (CommRingCat.of (Polynomial k)) ⟶ Limits.pullback 𝔸f 𝔸f :=
   pullback.lift (𝔸f ≫ affineLinePoint k c) (𝟙 _) (by
     rw [Category.assoc, affineLinePoint_comp_structureMap, Category.comp_id, Category.id_comp])
 
@@ -125,13 +125,13 @@ end Geometry
 section Transform
 
 variable [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **The Fourier transform of a point sheaf**: for a rational point `c` of `𝔸¹_k` and a sheaf `N`
 of `Λ`-modules on `Spec k`, `Φ(i_{c*} N) ≅ (N_{𝔸¹} ⊗ L_ψ(ct))[0]`, `L_ψ(ct)` the inverse image of
 `L_ψ(x)` along the multiplication by `c`. -/
-theorem nonempty_fourierTransform_affineLinePoint_iso (j : CompactificationOf (Over.mk 𝔸f))
+theorem nonempty_fourierTransform_affineLinePoint_iso (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (c : k) (N : EtaleModules.{u, 0} Λ (Spec (CommRingCat.of k))) :
     Nonempty ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleDirectImage.{u, 0} Λ (affineLinePoint k c)).obj N)) ≅
@@ -148,9 +148,9 @@ theorem nonempty_fourierTransform_affineLinePoint_iso (j : CompactificationOf (O
   have h𝓛e := isExactTensorRight_fourierKernel k Λ ψ B p₀
   have hsc𝓛 : IsExactTensorRight Λ ((etaleModuleInverseImage.{u, 0} Λ sc).obj 𝓛) :=
     isExactTensorRight_of_isLocallyFreeEtaleModule (isLocallyFreeEtaleModule_inverseImage Λ _ h𝓛)
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
-  have : CompactSpace ↥(pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
-  have : QuasiSeparatedSpace ↥(pullback 𝔸f 𝔸f) := quasiSeparatedSpace_of_quasiSeparated pr₂
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
+  have : CompactSpace ↥(Limits.pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
+  have : QuasiSeparatedSpace ↥(Limits.pullback 𝔸f 𝔸f) := quasiSeparatedSpace_of_quasiSeparated pr₂
   have pb := IsPullback.of_hasPullback 𝔸f 𝔸f
   have : LocallyOfFiniteType pr₂ := MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
     pb inferInstance
@@ -161,10 +161,10 @@ theorem nonempty_fourierTransform_affineLinePoint_iso (j : CompactificationOf (O
   have : IsProper (sc ≫ pr₂) := by rw [hsc]; infer_instance
   have : IsIntegralHom (sc ≫ pr₂) := by rw [hsc]; infer_instance
   let sq := (isPullback_affineLinePointSection k c).flip
-  let jc := CompactificationOf.ofProper ic
+  let jc := AlgebraicGeometry.CompactificationOf.ofProper ic
   let jsc := jc.baseChange sq
   let jP := j.baseChange pb
-  let jid := CompactificationOf.ofProper (sc ≫ pr₂)
+  let jid := AlgebraicGeometry.CompactificationOf.ofProper (sc ≫ pr₂)
   let N0 :=
     (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ (Spec (CommRingCat.of k))) 0).obj N
   let T𝓛 := etaleModuleDerivedTensorRight Λ 𝓛 h𝓛e

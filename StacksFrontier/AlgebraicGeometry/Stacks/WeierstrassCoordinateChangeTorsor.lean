@@ -59,19 +59,21 @@ coordinate change.
 * [Stacks Project, Tag 072T](https://stacks.math.columbia.edu/tag/072T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Triples obtained by pulling back an isomorphism of restricted families -/
 
 namespace Comparison
 
-variable {W W' S S' T U : Scheme.{u}} {F : PointedFamily W} {F' : PointedFamily W'}
+variable {W W' S S' T U : AlgebraicGeometry.Scheme.{u}} {F : PointedFamily W} {F' : PointedFamily W'}
 
 /-- The triple `(a, b, ρ ×_S T)` for an isomorphism `ρ : F ×_{W,c} S ≅ F' ×_{W',c'} S` of
 restricted families and a morphism `t : T ⟶ S` with `a = t ≫ c` and `b = t ≫ c'`. -/
@@ -129,7 +131,7 @@ end Comparison
 /-- The base change of a composite of isomorphisms of pointed families is the composite of their
 base changes. -/
 @[simp]
-theorem FamilyIso.trans_pullback_iso_hom {S T : Scheme.{u}} {E F G : PointedFamily S}
+theorem FamilyIso.trans_pullback_iso_hom {S T : AlgebraicGeometry.Scheme.{u}} {E F G : PointedFamily S}
     (e : FamilyIso E F) (f : FamilyIso F G) (a : T ⟶ S) :
     ((e.trans f).pullback a).iso.hom = (e.pullback a).iso.hom ≫ (f.pullback a).iso.hom := by
   ext <;> simp
@@ -179,11 +181,11 @@ Weierstrass equations. -/
 theorem familyOfMapIso_familyOfEq {S : Type u} [CommRing S] (φ : R →+* S)
     {D D' : WeierstrassCurve R} (h : D = D') :
     (familyOfMapIso D φ).iso.inv ≫
-        ((familyOfEq h).pullback (Spec.map (CommRingCat.ofHom φ))).iso.hom =
+        ((familyOfEq h).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).iso.hom =
       (familyOfEq (congrArg (fun E : WeierstrassCurve R => E.map φ) h)).iso.hom ≫
         (familyOfMapIso D' φ).iso.inv := by
   subst h
-  have e : ((familyOfEq (rfl : D = D)).pullback (Spec.map (CommRingCat.ofHom φ))).iso.hom =
+  have e : ((familyOfEq (rfl : D = D)).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).iso.hom =
       𝟙 _ := by
     refine Limits.pullback.hom_ext ?_ ?_
     · exact (FamilyIso.pullback_hom_fst _ _).trans
@@ -219,7 +221,7 @@ theorem familyOfMapIso_changeIso_familyOfEq {S : Type u} [CommRing S]
     (γ : WeierstrassCurve.VariableChange R)
     (C : WeierstrassCurve R) (ψ : R →+* S) :
     (familyOfMapIso (γ • C) ψ).iso.inv ≫
-        ((changeIso γ C).pullback (Spec.map (CommRingCat.ofHom ψ))).iso.hom ≫
+        ((changeIso γ C).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))).iso.hom ≫
           (familyOfMapIso C ψ).iso.hom =
       (familyOfEq (WeierstrassCurve.map_variableChange C γ ψ).symm).iso.hom ≫
         (changeIso (γ.map ψ) (C.map ψ)).iso.hom :=
@@ -250,10 +252,10 @@ theorem mapMap_comp (C : WeierstrassCurve R) (φ : R →+* S) (ψ : S →+* S') 
     rw [C.map_map φ ψ]
     exact map_cubicOf_mem C (ψ.comp φ)
   have e : mapMap (C.map φ) ψ ≫ mapMap C φ =
-      Proj.map ((mapHom (C.map φ) ψ).comp (mapHom C φ))
+      AlgebraicGeometry.Proj.map ((mapHom (C.map φ) ψ).comp (mapHom C φ))
         (HomogeneousIdeal.irrelevant_le_map_comp (irrelevant_le_map_mapHom C φ)
           (irrelevant_le_map_mapHom (C.map φ) ψ)) :=
-    (Proj.map_comp _ _ _ _).symm
+    (AlgebraicGeometry.Proj.map_comp _ _ _ _).symm
   rw [e]
   refine map_eq_eqToHom_comp_map (C.map_map φ ψ) _ (map_cubicOf_mem C (ψ.comp φ)) h₂ _ _ rfl ?_
     _ _
@@ -277,11 +279,11 @@ theorem familyOfEq_mapMap_comp (C : WeierstrassCurve R) (φ : R →+* S) (ψ : S
 theorem familyOfEq_familyOfMapIso_inv_fst (C : WeierstrassCurve R) (φ : R →+* S)
     (ψ : S →+* S') :
     (familyOfEq (C.map_map φ ψ)).iso.hom ≫ (familyOfMapIso C (ψ.comp φ)).iso.inv ≫
-        Limits.pullback.fst (familyOf C).map (Spec.map (CommRingCat.ofHom (ψ.comp φ))) =
+        Limits.pullback.fst (familyOf C).map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.comp φ))) =
       (familyOfMapIso (C.map φ) ψ).iso.inv ≫
-        Limits.pullback.fst (familyOf (C.map φ)).map (Spec.map (CommRingCat.ofHom ψ)) ≫
+        Limits.pullback.fst (familyOf (C.map φ)).map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) ≫
           (familyOfMapIso C φ).iso.inv ≫
-            Limits.pullback.fst (familyOf C).map (Spec.map (CommRingCat.ofHom φ)) := by
+            Limits.pullback.fst (familyOf C).map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
   rw [familyOfMapIso_inv_fst, familyOfMapIso_inv_fst]
   exact (familyOfEq_mapMap_comp C φ ψ).trans (familyOfMapIso_inv_fst_assoc _ _ _).symm
 
@@ -290,9 +292,9 @@ theorem familyOfEq_familyOfMapIso_inv_fst (C : WeierstrassCurve R) (φ : R →+*
 restriction followed by `familyOfMapIso C (ψ.comp φ)`, up to the identification of the plane
 cubics of `(C.map φ).map ψ` and `C.map (ψ.comp φ)`. -/
 theorem familyOfMapIso_comp (C : WeierstrassCurve R) (φ : R →+* S) (ψ : S →+* S')
-    (hb : Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φ)) :
-    ((familyOfMapIso C φ).pullback (Spec.map (CommRingCat.ofHom ψ))).iso.hom ≫
+    (hb : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :
+    ((familyOfMapIso C φ).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))).iso.hom ≫
         (familyOfMapIso (C.map φ) ψ).iso.hom ≫ (familyOfEq (C.map_map φ ψ)).iso.hom =
       ((familyOf C).pullbackPullbackIso _ _ hb).iso.hom ≫
         (familyOfMapIso C (ψ.comp φ)).iso.hom := by
@@ -321,8 +323,8 @@ identification `E_{curve.map φa} = E_{γ • curve.map φb}`, `changeIso γ (cu
 inverse of `familyOfMapIso`. -/
 def ringIso (φa φb : baseRing.{u} →+* R) (γ : WeierstrassCurve.VariableChange R)
     (h : curve.{u}.map φa = γ • curve.{u}.map φb) :
-    FamilyIso (family.{u}.pullback (Spec.map (CommRingCat.ofHom φa)))
-      (family.{u}.pullback (Spec.map (CommRingCat.ofHom φb))) :=
+    FamilyIso (family.{u}.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φa)))
+      (family.{u}.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φb))) :=
   ((familyOfMapIso curve.{u} φa).trans (familyOfEq h)).trans
     ((changeIso γ (curve.{u}.map φb)).trans (familyOfMapIso curve.{u} φb).symm)
 
@@ -340,23 +342,23 @@ restrictions, is `ringIso (ψ.comp φa) (ψ.comp φb) (γ.map ψ)`. -/
 theorem ringIso_pullback {R' : Type u} [CommRing R'] (φa φb : baseRing.{u} →+* R)
     (γ : WeierstrassCurve.VariableChange R) (h : curve.{u}.map φa = γ • curve.{u}.map φb)
     (ψ : R →+* R')
-    (ha : Spec.map (CommRingCat.ofHom (ψ.comp φa)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φa))
-    (hb : Spec.map (CommRingCat.ofHom (ψ.comp φb)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φb)) :
+    (ha : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.comp φa)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φa))
+    (hb : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.comp φb)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φb)) :
     (((family.{u}.pullbackPullbackIso _ _ ha).symm.trans
-        ((ringIso φa φb γ h).pullback (Spec.map (CommRingCat.ofHom ψ)))).trans
+        ((ringIso φa φb γ h).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)))).trans
           (family.{u}.pullbackPullbackIso _ _ hb)).iso.hom =
       (ringIso (ψ.comp φa) (ψ.comp φb) (γ.map ψ) (map_comp_eq_smul_map_comp h ψ)).iso.hom := by
   have k₁ : (family.{u}.pullbackPullbackIso _ _ ha).iso.inv ≫
-      ((familyOfMapIso curve.{u} φa).pullback (Spec.map (CommRingCat.ofHom ψ))).iso.hom =
+      ((familyOfMapIso curve.{u} φa).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))).iso.hom =
         (familyOfMapIso curve.{u} (ψ.comp φa)).iso.hom ≫
           (familyOfEq (curve.{u}.map_map φa ψ).symm).iso.hom ≫
             (familyOfMapIso (curve.{u}.map φa) ψ).iso.inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, ← familyOfMapIso_comp curve.{u} φa ψ ha]
     simp only [Category.assoc, familyOfEq_trans_assoc, familyOfEq_refl_hom, Category.id_comp,
       Iso.hom_inv_id, Category.comp_id]
-  have k₂ : ((familyOfMapIso curve.{u} φb).pullback (Spec.map (CommRingCat.ofHom ψ))).iso.inv ≫
+  have k₂ : ((familyOfMapIso curve.{u} φb).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))).iso.inv ≫
       (family.{u}.pullbackPullbackIso _ _ hb).iso.hom =
         (familyOfMapIso (curve.{u}.map φb) ψ).iso.hom ≫
           (familyOfEq (curve.{u}.map_map φb ψ)).iso.hom ≫
@@ -411,15 +413,15 @@ maps. -/
 theorem ofFamilyIsoPullback_ringIso {R R' : Type u} [CommRing R] [CommRing R']
     (φa φb : baseRing.{u} →+* R) (γ : WeierstrassCurve.VariableChange R)
     (h : curve.{u}.map φa = γ • curve.{u}.map φb) (ψ : R →+* R')
-    {a b : Spec (CommRingCat.of R') ⟶ base.{u}}
-    (ha : a = Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φa))
-    (hb : b = Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φb)) :
-    Comparison.ofFamilyIsoPullback (ringIso φa φb γ h) (Spec.map (CommRingCat.ofHom ψ)) ha hb =
+    {a b : AlgebraicGeometry.Spec (CommRingCat.of R') ⟶ base.{u}}
+    (ha : a = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φa))
+    (hb : b = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φb)) :
+    Comparison.ofFamilyIsoPullback (ringIso φa φb γ h) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) ha hb =
       Comparison.ofFamilyIso _ _
         (ringIso (ψ.comp φa) (ψ.comp φb) (γ.map ψ) (map_comp_eq_smul_map_comp h ψ)) := by
-  have hc (φ : baseRing.{u} →+* R) : Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φ) := by
-    rw [CommRingCat.ofHom_comp, Spec.map_comp]
+  have hc (φ : baseRing.{u} →+* R) : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+    rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
   obtain rfl : a = _ := ha.trans (hc φa).symm
   obtain rfl : b = _ := hb.trans (hc φb).symm
   exact Comparison.ofFamilyIso_ext (ringIso_pullback φa φb γ h ψ ha hb)
@@ -429,19 +431,19 @@ with `ψ : Γ(H × W, ⊤) → A` the ring map of `g ≫ (H × W ⟶ Spec Γ(H �
 of the universal triple along `g` is `ringIso` of the composites of `ψ` with the ring maps of
 the two projections to `W`, for the coordinate change `(changeAt productToGroup).map ψ`. -/
 theorem baseChange_universalComparison {A : CommRingCat.{u}}
-    (g : Spec A ⟶ coordinateChangeProduct.{u}) :
+    (g : AlgebraicGeometry.Spec A ⟶ coordinateChangeProduct.{u}) :
     universalComparison.{u}.baseChange g =
       Comparison.ofFamilyIso _ _ (ringIso
-        ((Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+        ((AlgebraicGeometry.Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
           (ringOf actionMap.{u}).hom)
-        ((Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+        ((AlgebraicGeometry.Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
           (ringOf productToBase.{u}).hom)
         ((changeAt productToGroup.{u}).map
-          (Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom)
+          (AlgebraicGeometry.Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom)
         (map_comp_eq_smul_map_comp curveAt_actionMap _)) := by
   refine (Comparison.baseChange_ofFamilyIsoPullback _ _ _ _ g).trans ?_
   refine (Comparison.ofFamilyIsoPullback_congr_t _
-    (Spec.map_preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).symm _ _).trans ?_
+    (AlgebraicGeometry.Spec.map_preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).symm _ _).trans ?_
   exact ofFamilyIsoPullback_ringIso _ _ _ _ _ _ _
 
 end Universal
@@ -452,24 +454,24 @@ section Affine
 
 /-- Ring maps with equal spectra are equal. -/
 theorem ringHom_eq_of_SpecMap_eq {R S : Type u} [CommRing R] [CommRing S] {f f' : R →+* S}
-    (h : Spec.map (CommRingCat.ofHom f) = Spec.map (CommRingCat.ofHom f')) : f = f' :=
-  congrArg CommRingCat.Hom.hom (Spec.map_injective h)
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom f')) : f = f' :=
+  congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h)
 
 /-- The ring map of `Spec A ⟶ T ⟶ Spec Γ(T, ⊤)`, composed with the ring map of `q : T ⟶ Spec R`,
 is the ring map of `g ≫ q`. -/
-theorem SpecMap_preimage_comp_ringOf {A R : CommRingCat.{u}} {T : Scheme.{u}} (g : Spec A ⟶ T)
-    (q : T ⟶ Spec R) :
-    Spec.map (CommRingCat.ofHom ((Spec.preimage (g ≫ T.toSpecΓ)).hom.comp (ringOf q).hom)) =
+theorem SpecMap_preimage_comp_ringOf {A R : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}} (g : AlgebraicGeometry.Spec A ⟶ T)
+    (q : T ⟶ AlgebraicGeometry.Spec R) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((AlgebraicGeometry.Spec.preimage (g ≫ T.toSpecΓ)).hom.comp (ringOf q).hom)) =
       g ≫ q := by
-  rw [CommRingCat.ofHom_comp, Spec.map_comp, CommRingCat.ofHom_hom, CommRingCat.ofHom_hom,
-    Spec.map_preimage, Category.assoc]
+  rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, CommRingCat.ofHom_hom, CommRingCat.ofHom_hom,
+    AlgebraicGeometry.Spec.map_preimage, Category.assoc]
   exact congrArg (g ≫ ·) (homOfRing_ringOf q)
 
 /-- The ring map of `Spec A ⟶ T ⟶ Spec Γ(T, ⊤)`, composed with the ring map of `q : T ⟶ Spec R`,
 is `φ` as soon as `g ≫ q` is `Spec.map φ`. -/
-private theorem preimage_comp_ringOf_eq {A R : CommRingCat.{u}} {T : Scheme.{u}} (g : Spec A ⟶ T)
-    (q : T ⟶ Spec R) {φ : R →+* A} (h : g ≫ q = Spec.map (CommRingCat.ofHom φ)) :
-    (Spec.preimage (g ≫ T.toSpecΓ)).hom.comp (ringOf q).hom = φ :=
+private theorem preimage_comp_ringOf_eq {A R : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}} (g : AlgebraicGeometry.Spec A ⟶ T)
+    (q : T ⟶ AlgebraicGeometry.Spec R) {φ : R →+* A} (h : g ≫ q = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :
+    (AlgebraicGeometry.Spec.preimage (g ≫ T.toSpecΓ)).hom.comp (ringOf q).hom = φ :=
   ringHom_eq_of_SpecMap_eq ((SpecMap_preimage_comp_ringOf g q).trans h)
 
 /-- The triple `ofFamilyIso _ _ (ringIso φa φb γ h)` depends only on `φa`, `φb` and `γ`. -/
@@ -484,7 +486,7 @@ theorem ofFamilyIso_ringIso_congr {R : Type u} [CommRing R] {φa φa' φb φb' :
 
 /-- Two triples `(a, b, α)` and `(a, b, β)` with the same morphisms to the bases are equal only if
 `α = β`. -/
-theorem iso_hom_eq_of_ofFamilyIso_eq {S S' T : Scheme.{u}} {E : PointedFamily S}
+theorem iso_hom_eq_of_ofFamilyIso_eq {S S' T : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S}
     {E' : PointedFamily S'} {a : T ⟶ S} {b : T ⟶ S'}
     {ρ σ : FamilyIso (E.pullback a) (E'.pullback b)}
     (h : Comparison.ofFamilyIso a b ρ = Comparison.ofFamilyIso a b σ) : ρ.iso.hom = σ.iso.hom :=
@@ -504,8 +506,8 @@ theorem ringIso_iso_hom (φa φb : baseRing.{u} →+* R) (γ : WeierstrassCurve.
 /-- An isomorphism `E_W ×_{W,φa} Spec R ≅ E_W ×_{W,φb} Spec R` is `ringIso φa φb γ h` as soon as
 it is `changeIso γ` once both sides are identified with plane cubics by `familyOfMapIso`. -/
 theorem iso_hom_eq_ringIso {φa φb : baseRing.{u} →+* R}
-    (σ : FamilyIso (family.{u}.pullback (Spec.map (CommRingCat.ofHom φa)))
-      (family.{u}.pullback (Spec.map (CommRingCat.ofHom φb))))
+    (σ : FamilyIso (family.{u}.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φa)))
+      (family.{u}.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φb))))
     (γ : WeierstrassCurve.VariableChange R) (h : curve.{u}.map φa = γ • curve.{u}.map φb)
     (hσ : (familyOfMapIso curve.{u} φa).iso.inv ≫ σ.iso.hom ≫
         (familyOfMapIso curve.{u} φb).iso.hom =
@@ -527,16 +529,16 @@ theorem ringHom_eq_of_universalChange_map_eq {R : Type u} [CommRing R]
 
 /-- Every triple over an affine scheme `Spec A` is the base change of the universal triple. -/
 theorem surjective_baseChange_universalComparison (A : CommRingCat.{u}) :
-    Function.Surjective fun g : Spec A ⟶ coordinateChangeProduct.{u} =>
+    Function.Surjective fun g : AlgebraicGeometry.Spec A ⟶ coordinateChangeProduct.{u} =>
       universalComparison.{u}.baseChange g := by
   intro x
   obtain ⟨a, b, i, hi₁, hi₂⟩ := x
-  obtain ⟨φa, rfl⟩ : ∃ φ : baseRing.{u} →+* A, Spec.map (CommRingCat.ofHom φ) = a :=
-    ⟨(Spec.preimage a).hom, Spec.map_preimage a⟩
-  obtain ⟨φb, rfl⟩ : ∃ φ : baseRing.{u} →+* A, Spec.map (CommRingCat.ofHom φ) = b :=
-    ⟨(Spec.preimage b).hom, Spec.map_preimage b⟩
-  let σ : FamilyIso (family.{u}.pullback (Spec.map (CommRingCat.ofHom φa)))
-      (family.{u}.pullback (Spec.map (CommRingCat.ofHom φb))) := ⟨i, hi₁, hi₂⟩
+  obtain ⟨φa, rfl⟩ : ∃ φ : baseRing.{u} →+* A, AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = a :=
+    ⟨(AlgebraicGeometry.Spec.preimage a).hom, AlgebraicGeometry.Spec.map_preimage a⟩
+  obtain ⟨φb, rfl⟩ : ∃ φ : baseRing.{u} →+* A, AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = b :=
+    ⟨(AlgebraicGeometry.Spec.preimage b).hom, AlgebraicGeometry.Spec.map_preimage b⟩
+  let σ : FamilyIso (family.{u}.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φa)))
+      (family.{u}.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φb))) := ⟨i, hi₁, hi₂⟩
   obtain ⟨γ, ⟨h₀, hγ⟩, -⟩ := exists_unique_variableChange (curve.{u}.map φb) (curve.{u}.map φa)
     (((familyOfMapIso curve.{u} φa).symm.trans σ).trans (familyOfMapIso curve.{u} φb))
   have h : curve.{u}.map φa = γ • curve.{u}.map φb := h₀.symm
@@ -546,19 +548,19 @@ theorem surjective_baseChange_universalComparison (A : CommRingCat.{u}) :
     simp only [FamilyIso.trans_iso, FamilyIso.symm_iso, Iso.trans_hom, Iso.symm_hom,
       Category.assoc] at hγ
     exact hγ
-  let g : Spec A ⟶ coordinateChangeProduct.{u} :=
-    productLift (Spec.map (CommRingCat.ofHom (changeRingHom γ))) (Spec.map (CommRingCat.ofHom φb))
+  let g : AlgebraicGeometry.Spec A ⟶ coordinateChangeProduct.{u} :=
+    productLift (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (changeRingHom γ))) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φb))
   refine ⟨g, ?_⟩
-  have eb : (Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+  have eb : (AlgebraicGeometry.Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
       (ringOf productToBase.{u}).hom = φb :=
     preimage_comp_ringOf_eq g productToBase (productLift_snd _ _)
-  have eg : (Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+  have eg : (AlgebraicGeometry.Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
       (ringOf productToGroup.{u}).hom = changeRingHom γ :=
     preimage_comp_ringOf_eq g productToGroup (productLift_fst _ _)
   have eγ : (changeAt productToGroup.{u}).map
-      (Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom = γ := by
+      (AlgebraicGeometry.Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom = γ := by
     rw [changeAt, WeierstrassCurve.VariableChange.map_map, eg, universalChange_map_changeRingHom]
-  have ea : (Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+  have ea : (AlgebraicGeometry.Spec.preimage (g ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
       (ringOf actionMap.{u}).hom = φa := by
     refine (baseRingHom_eq_of_curve_map _ (curve.{u}.map φa) ?_).trans
       (baseRingHom_eq_of_curve_map φa _ rfl).symm
@@ -569,43 +571,43 @@ theorem surjective_baseChange_universalComparison (A : CommRingCat.{u}) :
 
 /-- Distinct morphisms `Spec A ⟶ H × W` give distinct base changes of the universal triple. -/
 theorem injective_baseChange_universalComparison (A : CommRingCat.{u}) :
-    Function.Injective fun g : Spec A ⟶ coordinateChangeProduct.{u} =>
+    Function.Injective fun g : AlgebraicGeometry.Spec A ⟶ coordinateChangeProduct.{u} =>
       universalComparison.{u}.baseChange g := by
   intro g₁ g₂ hg
   have hb : g₁ ≫ productToBase.{u} = g₂ ≫ productToBase.{u} := congrArg Comparison.snd hg
   have ha : g₁ ≫ actionMap.{u} = g₂ ≫ actionMap.{u} := congrArg Comparison.fst hg
   have hg' := (baseChange_universalComparison g₁).symm.trans
     (hg.trans (baseChange_universalComparison g₂))
-  have eb : (Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+  have eb : (AlgebraicGeometry.Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
       (ringOf productToBase.{u}).hom =
-        (Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+        (AlgebraicGeometry.Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
           (ringOf productToBase.{u}).hom :=
     preimage_comp_ringOf_eq _ _ (hb.trans (SpecMap_preimage_comp_ringOf _ _).symm)
-  have ea : (Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+  have ea : (AlgebraicGeometry.Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
       (ringOf actionMap.{u}).hom =
-        (Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+        (AlgebraicGeometry.Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
           (ringOf actionMap.{u}).hom :=
     preimage_comp_ringOf_eq _ _ (ha.trans (SpecMap_preimage_comp_ringOf _ _).symm)
   have h' := map_comp_eq_smul_map_comp curveAt_actionMap
-    (Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom
+    (AlgebraicGeometry.Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom
   rw [← ea, ← eb] at h'
   have key := iso_hom_eq_of_ofFamilyIso_eq
     (hg'.trans (ofFamilyIso_ringIso_congr _ h' ea.symm eb.symm rfl))
   rw [ringIso_iso_hom, ringIso_iso_hom, Iso.cancel_iso_hom_left,
     Iso.cancel_iso_inv_right_assoc] at key
   have eγ : (changeAt productToGroup.{u}).map
-      (Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom =
+      (AlgebraicGeometry.Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom =
         (changeAt productToGroup.{u}).map
-          (Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom := by
+          (AlgebraicGeometry.Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom := by
     obtain ⟨γ, -, hγ⟩ := exists_unique_variableChange _ _
       ((familyOfEq (map_comp_eq_smul_map_comp curveAt_actionMap
-        (Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom)).trans
+        (AlgebraicGeometry.Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom)).trans
           (changeIso _ _))
     exact (hγ _ ⟨(map_comp_eq_smul_map_comp curveAt_actionMap _).symm, rfl⟩).trans
       (hγ _ ⟨h'.symm, key⟩).symm
-  have eg : (Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+  have eg : (AlgebraicGeometry.Spec.preimage (g₁ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
       (ringOf productToGroup.{u}).hom =
-        (Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
+        (AlgebraicGeometry.Spec.preimage (g₂ ≫ coordinateChangeProduct.{u}.toSpecΓ)).hom.comp
           (ringOf productToGroup.{u}).hom := by
     refine (ringHom_eq_of_universalChange_map_eq _ _ ?_)
     exact eγ
@@ -616,7 +618,7 @@ theorem injective_baseChange_universalComparison (A : CommRingCat.{u}) :
 /-- The base change of the universal triple to `Spec A` is a bijection from the `Spec A`-points of
 `H × W` to the triples over `Spec A`. -/
 theorem bijective_baseChange_universalComparison (A : CommRingCat.{u}) :
-    Function.Bijective fun g : Spec A ⟶ coordinateChangeProduct.{u} =>
+    Function.Bijective fun g : AlgebraicGeometry.Spec A ⟶ coordinateChangeProduct.{u} =>
       universalComparison.{u}.baseChange g :=
   ⟨injective_baseChange_universalComparison A, surjective_baseChange_universalComparison A⟩
 
@@ -634,7 +636,7 @@ def representsComparisons_coordinateChange :
 
 /-- The triple classified by a `T`-point `g` of `H × W` is the base change of the universal
 triple along `g`. -/
-theorem representsComparisons_coordinateChange_homEquiv {T : Scheme.{u}}
+theorem representsComparisons_coordinateChange_homEquiv {T : AlgebraicGeometry.Scheme.{u}}
     (g : T ⟶ coordinateChangeProduct.{u}) :
     representsComparisons_coordinateChange.{u}.homEquiv T g =
       universalComparison.{u}.baseChange g :=
@@ -660,3 +662,4 @@ end Weierstrass
 end AlgebraicGeometry.ModuliEllipticCurves
 
 end
+end Stacks

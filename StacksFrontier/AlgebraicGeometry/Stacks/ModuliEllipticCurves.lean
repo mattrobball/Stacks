@@ -62,18 +62,20 @@ residue field of its point.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
 /-- A family of schemes over `S` together with a section of its structure morphism, that is, a
 triple `(E, f, 0)`. -/
 @[stacks 072J "the triple (E, f, 0)"]
-structure PointedFamily (S : Scheme.{u}) where
+structure PointedFamily (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The total space `E`. -/
-  total : Scheme.{u}
+  total : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism `f : E ⟶ S`. -/
   map : total ⟶ S
   /-- The section `0 : S ⟶ E`. -/
@@ -87,15 +89,15 @@ namespace PointedFamily
 relative dimension one and each of its fibres is a connected curve of genus one, that is, has
 one-dimensional `H⁰` and `H¹`. -/
 @[stacks 072J "an elliptic curve over S"]
-def IsElliptic {S : Scheme.{u}} (E : PointedFamily S) : Prop :=
-  IsProper E.map ∧ SmoothOfRelativeDimension 1 E.map ∧
+def IsElliptic {S : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) : Prop :=
+  AlgebraicGeometry.IsProper E.map ∧ AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map ∧
     ∀ s : S, Module.finrank ↥(S.residueField s)
         (structureSheafCohomology (R := ↥(S.residueField s))
           (E.map.fiberToSpecResidueField s) 0) = 1 ∧
       genus (E.map.fiberToSpecResidueField s) = 1
 
 /-- The base change `(E ×_{S,a} T, pr₂, (a ≫ 0, 1))` of a pointed family along `a : T ⟶ S`. -/
-abbrev pullback {S T : Scheme.{u}} (E : PointedFamily S) (a : T ⟶ S) : PointedFamily T where
+abbrev pullback {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) (a : T ⟶ S) : PointedFamily T where
   total := Limits.pullback E.map a
   map := Limits.pullback.snd E.map a
   zero := Limits.pullback.lift (a ≫ E.zero) (𝟙 T)
@@ -103,28 +105,28 @@ abbrev pullback {S T : Scheme.{u}} (E : PointedFamily S) (a : T ⟶ S) : Pointed
   zero_map := Limits.pullback.lift_snd _ _ _
 
 /-- The canonical morphism `E ×_{S,b} U ⟶ E ×_{S,a} T` over `h : U ⟶ T`, for `b = h ≫ a`. -/
-def pullbackMap {S T U : Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
+def pullbackMap {S T U : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
     (h : U ⟶ T) (hb : b = h ≫ a) : (E.pullback b).total ⟶ (E.pullback a).total :=
   Limits.pullback.lift (Limits.pullback.fst E.map b) (Limits.pullback.snd E.map b ≫ h)
     (by subst hb; simp [Limits.pullback.condition])
 
 /-- The canonical morphism of pulled-back families commutes with the projections to `E`. -/
 @[simp]
-theorem pullbackMap_fst {S T U : Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
+theorem pullbackMap_fst {S T U : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
     (h : U ⟶ T) (hb : b = h ≫ a) :
     E.pullbackMap h hb ≫ Limits.pullback.fst E.map a = Limits.pullback.fst E.map b :=
   Limits.pullback.lift_fst _ _ _
 
 /-- The canonical morphism of pulled-back families lies over `h : U ⟶ T`. -/
 @[simp]
-theorem pullbackMap_snd {S T U : Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
+theorem pullbackMap_snd {S T U : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
     (h : U ⟶ T) (hb : b = h ≫ a) :
     E.pullbackMap h hb ≫ Limits.pullback.snd E.map a = Limits.pullback.snd E.map b ≫ h :=
   Limits.pullback.lift_snd _ _ _
 
 /-- Base change along the identity is the identity of the pulled-back family. -/
 @[simp]
-theorem pullbackMap_id {S T : Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S}
+theorem pullbackMap_id {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S}
     (ha : a = 𝟙 T ≫ a) : E.pullbackMap (𝟙 T) ha = 𝟙 (E.pullback a).total := by
   refine Limits.pullback.hom_ext ?_ ?_ <;> simp
 
@@ -135,31 +137,31 @@ end PointedFamily
 namespace PointedFamily
 
 /-- Equal morphisms to the base pull a family back to the same family. -/
-def pullbackIsoOfEq {S T : Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S} (h : a = b) :
+def pullbackIsoOfEq {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S} (h : a = b) :
     (E.pullback a).total ≅ (E.pullback b).total :=
   eqToIso (by rw [h])
 
 /-- The inverse of `pullbackIsoOfEq h` is `pullbackIsoOfEq h.symm`. -/
 @[simp]
-theorem pullbackIsoOfEq_inv {S T : Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S} (h : a = b) :
+theorem pullbackIsoOfEq_inv {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S} (h : a = b) :
     (E.pullbackIsoOfEq h).inv = (E.pullbackIsoOfEq h.symm).hom :=
   rfl
 
 /-- Reindexing along `a = a` is the identity. -/
 @[simp]
-theorem pullbackIsoOfEq_self_hom {S T : Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} (h : a = a) :
+theorem pullbackIsoOfEq_self_hom {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} (h : a = a) :
     (E.pullbackIsoOfEq h).hom = 𝟙 _ :=
   rfl
 
 /-- Reindexing along `a = b` commutes with the structure morphisms of the pulled-back families. -/
 @[reassoc]
-theorem pullbackIsoOfEq_hom_map {S T : Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S} (h : a = b) :
+theorem pullbackIsoOfEq_hom_map {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S} (h : a = b) :
     (E.pullbackIsoOfEq h).hom ≫ (E.pullback b).map = (E.pullback a).map := by
   subst h; simp
 
 /-- Reindexing along `a = b` carries the zero section over `a` to the zero section over `b`. -/
 @[reassoc]
-theorem zero_pullbackIsoOfEq_hom {S T : Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S}
+theorem zero_pullbackIsoOfEq_hom {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S}
     (h : a = b) :
     (E.pullback a).zero ≫ (E.pullbackIsoOfEq h).hom = (E.pullback b).zero := by
   subst h; simp
@@ -170,8 +172,8 @@ end PointedFamily
 isomorphism `α : E ×_{S,a} T ⟶ E' ×_{S',a'} T` of elliptic curves over `T`, that is, one
 compatible with the structure morphisms and the sections. -/
 @[stacks 072L "the triples (a, a', α)"]
-structure Comparison {S S' : Scheme.{u}} (E : PointedFamily S) (E' : PointedFamily S')
-    (T : Scheme.{u}) where
+structure Comparison {S S' : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) (E' : PointedFamily S')
+    (T : AlgebraicGeometry.Scheme.{u}) where
   /-- The morphism `a : T ⟶ S`. -/
   fst : T ⟶ S
   /-- The morphism `a' : T ⟶ S'`. -/
@@ -189,13 +191,13 @@ namespace Comparison
 when the two morphisms to the bases compose with `h` and the two isomorphisms agree after the
 canonical projections of the pulled-back families. -/
 @[stacks 072L "pullback of the triples"]
-def IsBaseChange {S S' T : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
-    (x : Comparison E E' T) {U : Scheme.{u}} (h : U ⟶ T) (y : Comparison E E' U) : Prop :=
+def IsBaseChange {S S' T : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+    (x : Comparison E E' T) {U : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ T) (y : Comparison E E' U) : Prop :=
   ∃ hfst : y.fst = h ≫ x.fst, ∃ hsnd : y.snd = h ≫ x.snd,
     y.iso.hom ≫ E'.pullbackMap h hsnd = E.pullbackMap h hfst ≫ x.iso.hom
 
 /-- A triple is its own base change along the identity. -/
-theorem isBaseChange_id {S S' T : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+theorem isBaseChange_id {S S' T : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
     (x : Comparison E E' T) : x.IsBaseChange (𝟙 T) x :=
   ⟨(Category.id_comp _).symm, (Category.id_comp _).symm, by
     rw [E.pullbackMap_id, E'.pullbackMap_id, Category.comp_id, Category.id_comp]⟩
@@ -206,7 +208,7 @@ end Comparison
 
 namespace Comparison
 
-variable {S S' T : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {S S' T : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 /-- Equal triples `(a, a', α)` have the same isomorphism, after the identification of the
 pullbacks along their equal morphisms to the two bases. -/
@@ -234,21 +236,21 @@ end Comparison
 /-- A scheme `P` is a fibre product `S ×_{𝓜₁,₁} S'` when its `T`-points are the triples
 `(a, a', α)`, naturally in `T`. -/
 @[stacks 072L "the scheme S ×_{M_{1,1}} S'"]
-structure RepresentsComparisons {S S' : Scheme.{u}} (E : PointedFamily S)
-    (E' : PointedFamily S') (P : Scheme.{u}) where
+structure RepresentsComparisons {S S' : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S)
+    (E' : PointedFamily S') (P : AlgebraicGeometry.Scheme.{u}) where
   /-- The classification of `T`-points of `P` by triples. -/
-  homEquiv (T : Scheme.{u}) : (T ⟶ P) ≃ Comparison E E' T
+  homEquiv (T : AlgebraicGeometry.Scheme.{u}) : (T ⟶ P) ≃ Comparison E E' T
   /-- The classification is natural in the test scheme. -/
-  naturality {T U : Scheme.{u}} (h : U ⟶ T) (g : T ⟶ P) :
+  naturality {T U : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ T) (g : T ⟶ P) :
     (homEquiv T g).IsBaseChange h (homEquiv U (h ≫ g))
 
 namespace RepresentsComparisons
 
-variable {S S' P : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {S S' P : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 /-- The two morphisms of the triple classified by a `T`-point are the composites of the point
 with those of the triple classified by the identity of `P`. -/
-private theorem fst_snd_homEquiv (r : RepresentsComparisons E E' P) {T : Scheme.{u}} (g : T ⟶ P) :
+private theorem fst_snd_homEquiv (r : RepresentsComparisons E E' P) {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ P) :
     (r.homEquiv T g).fst = g ≫ (r.homEquiv P (𝟙 P)).fst ∧
       (r.homEquiv T g).snd = g ≫ (r.homEquiv P (𝟙 P)).snd := by
   obtain ⟨hfst, hsnd, -⟩ := r.naturality g (𝟙 P)
@@ -257,13 +259,13 @@ private theorem fst_snd_homEquiv (r : RepresentsComparisons E E' P) {T : Scheme.
 
 /-- The first morphism of the triple classified by a `T`-point of `S ×_{𝓜₁,₁} S'` is its
 composite with the projection to `S`. -/
-theorem fst_homEquiv (r : RepresentsComparisons E E' P) {T : Scheme.{u}} (g : T ⟶ P) :
+theorem fst_homEquiv (r : RepresentsComparisons E E' P) {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ P) :
     (r.homEquiv T g).fst = g ≫ (r.homEquiv P (𝟙 P)).fst :=
   (fst_snd_homEquiv r g).1
 
 /-- The second morphism of the triple classified by a `T`-point of `S ×_{𝓜₁,₁} S'` is its
 composite with the projection to `S'`. -/
-theorem snd_homEquiv (r : RepresentsComparisons E E' P) {T : Scheme.{u}} (g : T ⟶ P) :
+theorem snd_homEquiv (r : RepresentsComparisons E E' P) {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ P) :
     (r.homEquiv T g).snd = g ≫ (r.homEquiv P (𝟙 P)).snd :=
   (fst_snd_homEquiv r g).2
 
@@ -272,8 +274,9 @@ end RepresentsComparisons
 /-- A morphism `S ⟶ 𝓜₁,₁`, that is, an elliptic curve over `S`, is smooth when for every
 morphism `S' ⟶ 𝓜₁,₁` the projection `S ×_{𝓜₁,₁} S' ⟶ S'` is a smooth morphism of schemes. -/
 @[stacks 072P]
-def PointedFamily.IsSmooth {S : Scheme.{u}} (E : PointedFamily S) (_hE : E.IsElliptic) : Prop :=
-  ∀ {S' : Scheme.{u}} (E' : PointedFamily S'), E'.IsElliptic →
-    ∀ (P : Scheme.{u}) (r : RepresentsComparisons E E' P), Smooth (r.homEquiv P (𝟙 P)).snd
+def PointedFamily.IsSmooth {S : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) (_hE : E.IsElliptic) : Prop :=
+  ∀ {S' : AlgebraicGeometry.Scheme.{u}} (E' : PointedFamily S'), E'.IsElliptic →
+    ∀ (P : AlgebraicGeometry.Scheme.{u}) (r : RepresentsComparisons E E' P), AlgebraicGeometry.Smooth (r.homEquiv P (𝟙 P)).snd
 
 end AlgebraicGeometry.ModuliEllipticCurves
+end Stacks

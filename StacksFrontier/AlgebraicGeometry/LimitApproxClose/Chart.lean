@@ -95,11 +95,13 @@ attached to anything in this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R]
 
@@ -181,18 +183,18 @@ backwards, then the spectrum of the localization map of `B'`. -/
 lemma basicOpen_ι_comp_SpecMap_eq (e : Localization.Away q ≃ₐ[ℤ] Localization.Away (φ q))
     (he : ∀ b : B', e (algebraMap B' (Localization.Away q) b) =
       algebraMap R' (Localization.Away (φ q)) (φ b)) :
-    Scheme.Opens.ι (X := Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
-        Spec.map (CommRingCat.ofHom φ) =
-      (basicOpenIsoSpecAway (R := CommRingCat.of R') (φ q)).hom ≫
-        Spec.map e.toRingEquiv.toCommRingCatIso.hom ≫
-        Spec.map (CommRingCat.ofHom (algebraMap B' (Localization.Away q))) := by
-  let eR := basicOpenIsoSpecAway (R := CommRingCat.of R') (φ q)
+    AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
+      (AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of R') (φ q)).hom ≫
+        AlgebraicGeometry.Spec.map e.toRingEquiv.toCommRingCatIso.hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B' (Localization.Away q))) := by
+  let eR := AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of R') (φ q)
   let kR : R' →+* Localization.Away (φ q) := algebraMap R' (Localization.Away (φ q))
   let kB : B' →+* Localization.Away q := algebraMap B' (Localization.Away q)
-  rw [← basicOpenIsoSpecAway_hom_SpecMap (R := CommRingCat.of R')]
-  change eR.hom ≫ (Spec.map (CommRingCat.ofHom kR) ≫ Spec.map (CommRingCat.ofHom φ)) =
-    eR.hom ≫ (Spec.map e.toRingEquiv.toCommRingCatIso.hom ≫ Spec.map (CommRingCat.ofHom kB))
-  rw [cancel_epi, ← Spec.map_comp, ← Spec.map_comp, Spec.map_injective.eq_iff]
+  rw [← AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap (R := CommRingCat.of R')]
+  change eR.hom ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom kR) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) =
+    eR.hom ≫ (AlgebraicGeometry.Spec.map e.toRingEquiv.toCommRingCatIso.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom kB))
+  rw [cancel_epi, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_injective.eq_iff]
   ext x
   exact (he x).symm
 
@@ -216,19 +218,19 @@ lemma awayAlgEquivOfBijective_algebraMap
 by bijectivity of the away map. -/
 private lemma basicOpen_ι_comp_SpecMap_eq_of_bijective
     (hbij : Function.Bijective (Localization.awayMap φ q)) :
-    Scheme.Opens.ι (X := Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
-        Spec.map (CommRingCat.ofHom φ) =
-      (basicOpenIsoSpecAway (R := CommRingCat.of R') (φ q)).hom ≫
-        Spec.map (awayAlgEquivOfBijective φ q hbij).toRingEquiv.toCommRingCatIso.hom ≫
-        Spec.map (CommRingCat.ofHom (algebraMap B' (Localization.Away q))) :=
+    AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
+      (AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of R') (φ q)).hom ≫
+        AlgebraicGeometry.Spec.map (awayAlgEquivOfBijective φ q hbij).toRingEquiv.toCommRingCatIso.hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B' (Localization.Away q))) :=
   basicOpen_ι_comp_SpecMap_eq φ q _ (awayAlgEquivOfBijective_algebraMap φ q hbij)
 
 /-- **A standard open on which the away map is bijective is carried by an open immersion into
 the spectrum of the source.** -/
 lemma isOpenImmersion_basicOpen_ι_comp_SpecMap
     (hbij : Function.Bijective (Localization.awayMap φ q)) :
-    IsOpenImmersion (Scheme.Opens.ι (X := Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
-      Spec.map (CommRingCat.ofHom φ)) := by
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
   rw [basicOpen_ι_comp_SpecMap_eq_of_bijective φ q hbij]
   infer_instance
 
@@ -237,12 +239,12 @@ open of the element itself, read inside the spectrum of the source. -/
 lemma opensRange_basicOpen_ι_comp_SpecMap
     (hbij : Function.Bijective (Localization.awayMap φ q)) :
     haveI := isOpenImmersion_basicOpen_ι_comp_SpecMap φ q hbij
-    (Scheme.Opens.ι (X := Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
-        Spec.map (CommRingCat.ofHom φ)).opensRange = PrimeSpectrum.basicOpen q := by
+    (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R')) (PrimeSpectrum.basicOpen (φ q)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).opensRange = PrimeSpectrum.basicOpen q := by
   have := isOpenImmersion_basicOpen_ι_comp_SpecMap φ q hbij
   simp only [basicOpen_ι_comp_SpecMap_eq_of_bijective φ q hbij]
-  rw [Scheme.Hom.opensRange_comp_of_isIso, Scheme.Hom.opensRange_comp_of_isIso,
-    Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of B')]
+  rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso,
+    AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of B')]
 
 end General
 
@@ -250,8 +252,8 @@ end General
 spectrum of the subalgebra.** -/
 lemma HasAwayNumerators.isOpenImmersion_basicOpen_ι_comp_SpecMap_val {A : Subalgebra ℤ R}
     {r : R} (hr : r ∈ A) (h : HasAwayNumerators A r) :
-    IsOpenImmersion (Scheme.Opens.ι (X := Spec (.of R)) (PrimeSpectrum.basicOpen r) ≫
-      Spec.map (CommRingCat.ofHom (A.val : A →+* R))) :=
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R)) (PrimeSpectrum.basicOpen r) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R))) :=
   isOpenImmersion_basicOpen_ι_comp_SpecMap (A.val : A →+* R) (⟨r, hr⟩ : A)
     (h.bijective_awayMap hr)
 
@@ -262,9 +264,10 @@ that the gluing step of Tag 07RN needs and that
 lemma HasAwayNumerators.opensRange_basicOpen_ι_comp_SpecMap_val {A : Subalgebra ℤ R} {r : R}
     (hr : r ∈ A) (h : HasAwayNumerators A r) :
     haveI := h.isOpenImmersion_basicOpen_ι_comp_SpecMap_val hr
-    (Scheme.Opens.ι (X := Spec (.of R)) (PrimeSpectrum.basicOpen r) ≫
-        Spec.map (CommRingCat.ofHom (A.val : A →+* R))).opensRange =
+    (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R)) (PrimeSpectrum.basicOpen r) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R))).opensRange =
       PrimeSpectrum.basicOpen (⟨r, hr⟩ : A) :=
   opensRange_basicOpen_ι_comp_SpecMap (A.val : A →+* R) (⟨r, hr⟩ : A) (h.bijective_awayMap hr)
 
 end AlgebraicGeometry
+end Stacks

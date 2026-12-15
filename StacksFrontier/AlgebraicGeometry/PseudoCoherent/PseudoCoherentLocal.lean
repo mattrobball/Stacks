@@ -61,9 +61,10 @@ spelling of the category of `𝒪`-modules.
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u u₁ v₁
 
@@ -86,8 +87,9 @@ public theorem CategoryTheory.epi_homologyMap_of_iso {C : Type u₁} [Category.{
   IsIso.epi_of_iso _
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-! ### Moving an approximation from a doubly restricted space to an open of `X` -/
 
@@ -187,3 +189,4 @@ public theorem isPseudoCoherentFrom_of_local_restrict [HasDerivedCategory.{d} (O
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

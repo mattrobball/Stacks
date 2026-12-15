@@ -73,13 +73,15 @@ an extra assumption on the conclusion.
 * [Stacks Project, Tag 03MF](https://stacks.math.columbia.edu/tag/03MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -95,7 +97,7 @@ private theorem isClosedMap_of_comp_of_surjective {α β γ : Type*} [Topologica
     rw [Set.image_comp, Set.image_preimage_eq _ hvs]]
   exact hc _ (hC.preimage hv)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -126,11 +128,11 @@ theorem universallyClosed_of_comp_of_isSurjective (hW : IsAlgebraicSpace B S hS 
     (hc : IsSurjective B S hS c) (hcf : UniversallyClosed B S hS (c ≫ f)) :
     UniversallyClosed B S hS f := by
   intro Z hZ g
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f hZ hX hY
   have hq : IsSurjective B S hS (pullback.fst (pullback.snd g f) c) :=
     isSurjective_pullback_fst B S hS hP hX hW (pullback.snd g f) c hc
-  have hcl : IsClosedMap (pointsMap B S hS (pullback (pullback.snd g f) c)
+  have hcl : IsClosedMap (pointsMap B S hS (Limits.pullback (pullback.snd g f) c)
       (pullback.fst (pullback.snd g f) c ≫ pullback.fst g f)) :=
     isClosedMap_pointsMap_of_comp_isIso B S hS (pullbackLeftPullbackSndIso g f c).hom
       (pullbackLeftPullbackSndIso_hom_fst g f c) (hcf Z hZ g)
@@ -166,21 +168,22 @@ end Criterion
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-! ### Surjectivity of the two morphisms of the example -/
 
 /-- The projection of the affine line onto the involution quotient is surjective on points: it
 is locally surjective for the fppf topology, by construction of the quotient sheaf. -/
 theorem isSurjective_toQuotientSheaf :
-    Space.IsSurjective B (Spec (.of k)) hk
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+    Space.IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
         (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k)) :=
-  Space.surjective_pointsMap_of_isLocallySurjective B (Spec (.of k)) hk _
+  Space.surjective_pointsMap_of_isLocallySurjective B (AlgebraicGeometry.Spec (.of k)) hk _
     (Stacks.Groupoids.toQuotientSheaf_isLocallySurjective
-      (BigFppfOver.topology B (Spec (.of k)) hk)
+      (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
       (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k))
 
 /-- The squaring map out of the involution quotient is surjective.
@@ -189,13 +192,13 @@ Its composite with the quotient projection is squaring the coordinate of the aff
 is locally surjective for the fppf topology, hence surjective on points; a composite can only
 be surjective if its second factor is. -/
 theorem isSurjective_squaringMap :
-    Space.IsSurjective B (Spec (.of k)) hk (squaringMap k B hk) := by
-  have hcomp : Function.Surjective (Space.pointsMap B (Spec (.of k)) hk _
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+    Space.IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) := by
+  have hcomp : Function.Surjective (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
           (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) ≫
         squaringMap k B hk)) := by
     rw [toQuotientSheaf_comp_squaringMap]
-    exact Space.surjective_pointsMap_of_isLocallySurjective B (Spec (.of k)) hk _
+    exact Space.surjective_pointsMap_of_isLocallySurjective B (AlgebraicGeometry.Spec (.of k)) hk _
       (affineLineSquare_points_locallySurjective k B hk)
   rw [Space.pointsMap_comp] at hcomp
   exact hcomp.of_comp
@@ -209,8 +212,8 @@ Its composite with the quotient projection is universally closed
 projection is surjective, so this follows from
 `AlgebraicGeometry.Space.universallyClosed_of_comp_of_isSurjective`. -/
 theorem universallyClosed_squaringMap (hchar : (2 : k) ≠ 0) :
-    Space.UniversallyClosed B (Spec (.of k)) hk (squaringMap k B hk) :=
-  Space.universallyClosed_of_comp_of_isSurjective B (Spec (.of k)) hk
+    Space.UniversallyClosed B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) :=
+  Space.universallyClosed_of_comp_of_isSurjective B (AlgebraicGeometry.Spec (.of k)) hk
     (Space.isAlgebraicSpace_points_affineLine B k hk)
     (isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar)
     (Space.isAlgebraicSpace_points_affineLine B k hk) _ (squaringMap k B hk)
@@ -228,8 +231,8 @@ applies. Together with
 `AlgebraicGeometry.AffineLineInvolution.not_isSeparated_squaringMap` this exhibits a universal
 homeomorphism of algebraic spaces which is not separated, which is the point of the example. -/
 theorem universalHomeomorphism_squaringMap (hchar : (2 : k) ≠ 0) :
-    Space.UniversalHomeomorphism B (Spec (.of k)) hk (squaringMap k B hk) :=
-  Space.universalHomeomorphism_of_universallyInjective_of_universallyClosed B (Spec (.of k)) hk
+    Space.UniversalHomeomorphism B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) :=
+  Space.universalHomeomorphism_of_universallyInjective_of_universallyClosed B (AlgebraicGeometry.Spec (.of k)) hk
     (isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar)
     (Space.isAlgebraicSpace_points_affineLine B k hk)
     (universallyInjective_squaringMap k hchar B hk)
@@ -239,3 +242,4 @@ theorem universalHomeomorphism_squaringMap (hchar : (2 : k) ≠ 0) :
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

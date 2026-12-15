@@ -41,7 +41,7 @@ namespace Stacks.EtaleCohomology
 theorem topologicalKrullDim_le_of_isIntegralHom {T S : Scheme.{u}} (i : T ⟶ S)
     [IsIntegralHom i] : topologicalKrullDim T ≤ topologicalKrullDim S :=
   Topology.topologicalKrullDim_le_of_continuous_of_specializes_injective i.base i.continuous
-    fun _ _ h hi => eq_of_specializes_of_base_eq_of_isIntegralHom i h hi
+    fun _ _ h hi => AlgebraicGeometry.eq_of_specializes_of_base_eq_of_isIntegralHom i h hi
 
 /-- Sheafification of presheaves of `F_ℓ`-modules on a slice of a small étale site. -/
 instance hasSheafify_smallEtale_over_moduleCat_zmod (Y : Scheme.{u}) (V : Y.Etale) (ℓ : ℕ) :
@@ -74,15 +74,15 @@ theorem extensionByZero_of_isFiniteLocallyConstant {X : Scheme.{u}} (fX : X ⟶ 
         ∃ S : RelSeries (ConstantRankOneStep.{u + 1, u} ℓ
             ((smallEtalePullbackZMod.{u + 1, u} ℓ g).obj F)),
           IsZero (Subobject.underlying.obj S.head) ∧ IsIso S.last.arrow)
-    (hnormal : ∀ (T : Scheme.{u}) (g : T ⟶ (U : Scheme.{u})), Etale g → IsNormal T)
+    (hnormal : ∀ (T : Scheme.{u}) (g : T ⟶ (U : Scheme.{u})), Etale g → AlgebraicGeometry.IsNormal T)
     (h0A5B : ∀ (Yb : Scheme.{u}) (pY : Yb ⟶ Spec (.of k)) [IsSeparated pY]
       [LocallyOfFiniteType pY] [QuasiCompact pY]
       [HasExt.{u + 1} (Sheaf Yb.smallEtaleTopology AddCommGrpCat.{u + 1})],
-      topologicalKrullDim Yb ≤ 1 → IsNormal Yb →
+      topologicalKrullDim Yb ≤ 1 → AlgebraicGeometry.IsNormal Yb →
         TorsionCurveAssertions pY (StrongTorsionCurveAssertions.constantZModAb Yb ℓ)) :
     TorsionCurveAssertions fX ((extensionByZero.{u, u + 1} U.ι).obj
       ((etaleRestriction.{u, u + 1} U.ι).obj G)) := by
-  have : IsNoetherian X := isNoetherian_of_finiteType fX
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_finiteType fX
   set H := (etaleRestriction.{u, u + 1} U.ι).obj G
   have hH : ℓ • 𝟙 H = 0 := nsmul_id_map_eq_zero _ hℓG
   set F := Stacks.ModuleCatLift.sheafOfEndAction (ZMod ℓ) (smallEtaleTopology (U : Scheme.{u})) H
@@ -94,14 +94,14 @@ theorem extensionByZero_of_isFiniteLocallyConstant {X : Scheme.{u}} (fX : X ⟶ 
   have := hg
   have := hge
   have := hrk
-  have : IsNormal T := hnormal T g hge
+  have : AlgebraicGeometry.IsNormal T := hnormal T g hge
   obtain ⟨Yb, π, j', hπ, hj', sq, hdom, hnorm⟩ :=
-    exists_isPullback_isFinite_relativeNormalization k fX U.ι g
+    AlgebraicGeometry.exists_isPullback_isFinite_relativeNormalization k fX U.ι g
   have := hπ
   have := hj'
-  have : IsNormal Yb := hnorm ‹_›
+  have : AlgebraicGeometry.IsNormal Yb := hnorm ‹_›
   have := hasExt_of_enoughInjectives.{u + 1} (Sheaf Yb.smallEtaleTopology AddCommGrpCat.{u + 1})
-  have : IsNoetherian Yb := isNoetherian_of_finiteType (π ≫ fX)
+  have : AlgebraicGeometry.IsNoetherian Yb := isNoetherian_of_finiteType (π ≫ fX)
   have hdimYb : topologicalKrullDim Yb ≤ 1 := (topologicalKrullDim_le_of_isIntegralHom π).trans hdim
   have hden : Dense (Set.range j'.base) := hdom.denseRange
   have hbase := StrongTorsionCurveAssertions.extensionByZero_constant_of_dense (π ≫ fX) hdimYb j'

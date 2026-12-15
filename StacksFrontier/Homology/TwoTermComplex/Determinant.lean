@@ -34,6 +34,7 @@ the derived category `D(R)`.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory Matrix
 
@@ -212,3 +213,4 @@ theorem Q_map_detSmul_eq_zero :
 end Matrix
 
 end
+end Stacks

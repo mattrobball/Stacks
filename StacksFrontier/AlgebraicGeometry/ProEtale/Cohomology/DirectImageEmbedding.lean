@@ -87,13 +87,15 @@ contractible objects, which is Stacks 0990; neither is in the library.
 * [Stacks Project, Tag 04D6](https://stacks.math.columbia.edu/tag/04D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -183,3 +185,4 @@ theorem smallProetaleMorphism_preservesLimits_fullyFaithful_counit_isIso {ι : T
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

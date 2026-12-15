@@ -445,7 +445,7 @@ theorem exists_refinement_isIso_cokernelMap
     [∀ i, Finite (𝒱 i).I₀] [∀ i, (𝒱 i).HasPullbacks]
     (h𝒱cov : ∀ i, (𝒱 i).sieve₀ ∈ S.topology (U i))
     (hpbqc : ∀ i (k k' : (𝒱 i).I₀),
-      S.topology.IsQuasiCompactObject (pullback ((𝒱 i).f k) ((𝒱 i).f k')))
+      (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject S.topology (pullback ((𝒱 i).f k) ((𝒱 i).f k'))))
     (f : (∐ fun j ↦ extensionByZeroUnit.{u₁, v₁, w, t} R (V j)) ⟶
       ∐ fun i ↦ extensionByZeroUnit.{u₁, v₁, w, t} R (U i)) :
     ∃ (L : Type (max u₁ v₁)) (_ : Finite L) (W : L → C), (∀ l, W l ∈ S.objects) ∧
@@ -540,9 +540,9 @@ theorem exists_finite_refinement_isIso_cokernelMap
   have hpb : ∀ i, ((𝒰 i).restrictIndex (Subtype.val : T i → (𝒰 i).I₀)).HasPullbacks :=
     fun i k k' ↦ (hqs (U i) _ (hTcov i) (hU i) (fun c ↦ h𝒰obj i c.val) k k').1
   have hpbqc : ∀ i (k k' : ((𝒰 i).restrictIndex (Subtype.val : T i → (𝒰 i).I₀)).I₀),
-      S.topology.IsQuasiCompactObject (pullback
+      (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject S.topology (pullback
         (((𝒰 i).restrictIndex (Subtype.val : T i → (𝒰 i).I₀)).f k)
-        (((𝒰 i).restrictIndex (Subtype.val : T i → (𝒰 i).I₀)).f k')) := by
+        (((𝒰 i).restrictIndex (Subtype.val : T i → (𝒰 i).I₀)).f k'))) := by
     intro i k k'
     have _ := hpb i
     exact (hqs (U i) _ (hTcov i) (hU i) (fun c ↦ h𝒰obj i c.val) k k').2

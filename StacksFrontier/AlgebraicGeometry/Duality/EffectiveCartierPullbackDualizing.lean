@@ -147,7 +147,7 @@ theorem isDualizingComplex_single_one_extendScalars_chartHom (ω : X.Modules)
       ((DerivedCategory.singleFunctor X.Modules n).obj ω))
     {U : X.Opens} (hU : IsAffineOpen U) {f : Γ(X, U)} (hf : IsRegular f)
     (hgen : D.ideal ⟨U, hU⟩ = Ideal.span {f}) :
-    letI : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+    letI : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
     letI : IsNoetherianRing Γ(D.subscheme, D.subschemeι ⁻¹ᵁ U) :=
       IsLocallyNoetherian.component_noetherian
         ⟨D.subschemeι ⁻¹ᵁ U, hU.preimage D.subschemeι⟩
@@ -156,7 +156,7 @@ theorem isDualizingComplex_single_one_extendScalars_chartHom (ω : X.Modules)
           (ModuleCat.{u} Γ(D.subscheme, D.subschemeι ⁻¹ᵁ U)) 1).obj
         ((ModuleCat.extendScalars
           (D.subschemeι.appLE U (D.subschemeι ⁻¹ᵁ U) le_rfl).hom).obj (specModule ω hU))) := by
-  let : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+  let : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
   let : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let : IsNoetherianRing Γ(D.subscheme, D.subschemeι ⁻¹ᵁ U) :=
     IsLocallyNoetherian.component_noetherian
@@ -178,11 +178,11 @@ dualizing complex on `X`, then `i^*ω` placed in degree one is a dualizing compl
 theorem isDualizingComplex_single_one_pullback (ω : X.Modules) [ω.IsQuasicoherent] (n : ℤ)
     (hω : Stacks.Duality.IsDualizingComplex
       ((DerivedCategory.singleFunctor X.Modules n).obj ω)) :
-    letI : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+    letI : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
     Stacks.Duality.IsDualizingComplex
       ((DerivedCategory.singleFunctor D.subscheme.Modules 1).obj
         ((Scheme.Modules.pullback D.subschemeι).obj ω)) := by
-  let : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+  let : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
   refine Stacks.Duality.isDualizingComplex_single_of_forall_exists_module_iso _ 1 fun y => ?_
   obtain ⟨U, hU, hyU, f, hfreg, hgen⟩ :=
     exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor D ‹_›
@@ -191,7 +191,7 @@ theorem isDualizingComplex_single_one_pullback (ω : X.Modules) [ω.IsQuasicoher
     (ModuleCat.extendScalars
       (D.subschemeι.appLE U (D.subschemeι ⁻¹ᵁ U) le_rfl).hom).obj (specModule ω hU), ?_,
     isDualizingComplex_single_one_extendScalars_chartHom D ω n hω hU hfreg hgen⟩
-  exact Scheme.Modules.restrictedPullbackModelIso D.subschemeι hU
+  exact AlgebraicGeometry.Scheme.Modules.restrictedPullbackModelIso D.subschemeι hU
       (hU.preimage D.subschemeι) le_rfl ω ≪≫
     eqToIso (Functor.comp_obj _ _ _).symm
 
@@ -201,9 +201,9 @@ of `Stacks.Divisors.isDualizingComplex_single_one_pullback`. -/
 theorem isDualizingModule_pullback (ω : X.Modules) [ω.IsQuasicoherent] (n : ℤ)
     (hω : Stacks.Duality.IsDualizingComplex
       ((DerivedCategory.singleFunctor X.Modules n).obj ω)) :
-    letI : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+    letI : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
     Stacks.Duality.IsDualizingModule ((Scheme.Modules.pullback D.subschemeι).obj ω) := by
-  let : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+  let : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
   have hd := isDualizingComplex_single_one_pullback D ω n hω
   refine ⟨?_, 1, hd⟩
   have hcoh := Stacks.Duality.isCoherent_homology_of_isDualizingComplex hd 1

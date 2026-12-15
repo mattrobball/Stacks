@@ -42,7 +42,7 @@ complex of the chart ring map (Remark [Stacks, Tag 0BV2], proved as
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.Duality
 
 attribute [local instance 5000] HasDerivedCategory.standard
-attribute [local instance 10000] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 namespace Stacks.Duality
 
@@ -62,7 +62,7 @@ open DerivedPushforward
 
 section Shriek
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **Stacks Project, Tag 0BV6 (Lemma 48.21.4), the first assertion.** In Situation 48.16.1 let
@@ -96,13 +96,13 @@ end Geometric
 
 section TorAmplitude
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StacksDraft.TorAmplitude
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StacksDraft.TorAmplitude
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **Stacks Project, Tag 0BV6 (Lemma 48.21.4), the second assertion.** In Situation 48.16.1 let
@@ -118,12 +118,12 @@ dimension at most d"]
 theorem hasTorAmplitude_derivedScalarRestriction_upperShriek [Flat f.left] (d : ℕ)
     (hd : ∀ y : Y.left, topologicalKrullDim (f.left.fiber y) ≤ (d : WithBot ℕ∞)) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude
-      (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)
-      ((Scheme.Hom.derivedScalarRestriction f.left).obj (relativeDualizingComplexObj f j))
+      (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)
+      ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f.left).obj (relativeDualizingComplexObj f j))
       (-(d : ℤ)) 0 := by
   refine (Stacks.SheafOfModules.DerivedTensorStalk.hasTorAmplitudeCanonical_forall_stalk_iff
-    (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base).sheaf _ _ _).2 fun x => ?_
-  refine (Scheme.Hom.hasTorAmplitudeCanonical_derivedStalk_relative_iff f.left x _ _ _).2 ?_
+    (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base).sheaf _ _ _).2 fun x => ?_
+  refine (AlgebraicGeometry.Scheme.Hom.hasTorAmplitudeCanonical_derivedStalk_relative_iff f.left x _ _ _).2 ?_
   obtain ⟨U, hU, V, hV, hUV, hxU, p, he⟩ :=
     isShriekOfStructureSheafOnCharts_of_upperShriekStructureSheafCharts f j
       (upperShriekStructureSheafCharts f j) x
@@ -146,7 +146,7 @@ theorem hasTorAmplitude_derivedScalarRestriction_upperShriek [Flat f.left] (d : 
     exact (Stacks.Flatness.topologicalKrullDimAt_fiber_eq_relativeDimensionAt
       f.left ⟨V, hV⟩ ⟨U, hU⟩ hUV w hw).symm.trans_le
         ((topologicalKrullDimAt_le_topologicalKrullDim _).trans (hd _))
-  exact BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso (Iso.refl _) _ _
+  exact AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso (Iso.refl _) _ _
     ((hasTorAmplitudeIn_canonicalCertified_iff _ _ _ _).1
       (Dualizing.upperShriekFunctor_hasTorAmplitude_of_relativeDimension_le p d hdim))
 

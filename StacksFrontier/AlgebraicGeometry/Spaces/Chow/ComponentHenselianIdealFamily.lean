@@ -57,15 +57,17 @@ therefore done here.
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### One closed immersion, read at a named point of the ambient space -/
 
@@ -134,7 +136,7 @@ theorem exists_componentIdealFamily_isReduced_ringKrullDim_eq_one
     (hX' : ∀ i, IsAlgebraicSpace B S hS (X' i))
     (hX'int : ∀ i, IsIntegralSpace B S hS (X' i))
     (hX'N : ∀ i, HasEtaleLocalProperty B S hS (X' i)
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (f : ∀ i, X' i ⟶ X) (hf : ∀ i, IsClosedImmersion B S hS (f i))
     (Z : ∀ i, PrimeDivisor B S hS (X' i)) (x : points B S hS X)
     (hx : ∀ i, pointsMap B S hS (X' i) (f i)
@@ -163,3 +165,4 @@ theorem exists_componentIdealFamily_isReduced_ringKrullDim_eq_one
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,13 +55,15 @@ Nothing here is tagged: the reduction is an implication, not one of the clauses 
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Sections
 
@@ -73,21 +75,21 @@ sections then every morphism from a free sheaf of modules to `N` factors through
 out of `free I` is a family of sections indexed by `I`, and lifting the family lifts the
 morphism. -/
 public theorem exists_comp_eq_of_surjective_sectionsMap {M N : SheafOfModules.{u} R} (u : M ⟶ N)
-    (hu : Function.Surjective (sectionsMap u)) {I : Type u} (γ : free I ⟶ N) :
-    ∃ β : free (R := R) I ⟶ M, β ≫ u = γ := by
-  choose s hs using fun i => hu (freeHomEquiv N γ i)
-  refine ⟨(freeHomEquiv M).symm s, ?_⟩
-  rw [freeHomEquiv_symm_comp, funext hs]
-  exact (freeHomEquiv N).symm_apply_apply γ
+    (hu : Function.Surjective (_root_.SheafOfModules.sectionsMap u)) {I : Type u} (γ : _root_.SheafOfModules.free I ⟶ N) :
+    ∃ β : _root_.SheafOfModules.free (R := R) I ⟶ M, β ≫ u = γ := by
+  choose s hs using fun i => hu (_root_.SheafOfModules.freeHomEquiv N γ i)
+  refine ⟨(_root_.SheafOfModules.freeHomEquiv M).symm s, ?_⟩
+  rw [_root_.SheafOfModules.freeHomEquiv_symm_comp, funext hs]
+  exact (_root_.SheafOfModules.freeHomEquiv N).symm_apply_apply γ
 
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- An isomorphism of sheaves of modules is surjective on sections.  The hypothesis is explicit
 because the morphisms this is applied to are definitionally, but not syntactically, the units of
 the adjunction that instance search would have to recognize. -/
 public theorem surjective_sectionsMap_of_isIso {M N : SheafOfModules.{u} R} (u : M ⟶ N)
-    (hu : IsIso u) : Function.Surjective (sectionsMap u) :=
+    (hu : IsIso u) : Function.Surjective (_root_.SheafOfModules.sectionsMap u) :=
   let := hu
-  fun t => ⟨sectionsMap (inv u) t, by rw [← sectionsMap_comp, IsIso.inv_hom_id, sectionsMap_id]⟩
+  fun t => ⟨_root_.SheafOfModules.sectionsMap (inv u) t, by rw [← _root_.SheafOfModules.sectionsMap_comp, IsIso.inv_hom_id, _root_.SheafOfModules.sectionsMap_id]⟩
 
 end Sections
 
@@ -104,11 +106,11 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 `β` composed with the unit of the adjunction. -/
 public theorem pullbackPushforwardAdjunction_homEquiv_pullback_map
     {M N : SheafOfModules.{u} S} (β : M ⟶ N) :
-    (pullbackPushforwardAdjunction.{u} φ).homEquiv M ((pullback.{u} φ).obj N)
-        ((pullback.{u} φ).map β)
-      = β ≫ (pullbackPushforwardAdjunction.{u} φ).unit.app N := by
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).homEquiv M ((_root_.SheafOfModules.pullback.{u} φ).obj N)
+        ((_root_.SheafOfModules.pullback.{u} φ).map β)
+      = β ≫ (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app N := by
   rw [Adjunction.homEquiv_unit, ← Functor.comp_map]
-  exact ((pullbackPushforwardAdjunction.{u} φ).unit.naturality β).symm
+  exact ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.naturality β).symm
 
 variable [HasWeakSheafify J AddCommGrpCat.{u}] [HasWeakSheafify K AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -119,22 +121,22 @@ If the unit of the pullback–pushforward adjunction at `free I₁` is surjectiv
 every morphism between the pullbacks of `free I₂` and `free I₁` is the pullback of a morphism
 `free I₂ ⟶ free I₁`. -/
 public theorem exists_pullback_map_eq_of_surjective_sectionsMap_unit {I₁ I₂ : Type u}
-    (hu : Function.Surjective (sectionsMap
-      ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I₁))))
-    (α : (pullback.{u} φ).obj (free I₂) ⟶ (pullback.{u} φ).obj (free I₁)) :
-    ∃ β : free (R := S) I₂ ⟶ free I₁, (pullback.{u} φ).map β = α := by
+    (hu : Function.Surjective (_root_.SheafOfModules.sectionsMap
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I₁))))
+    (α : (_root_.SheafOfModules.pullback.{u} φ).obj (_root_.SheafOfModules.free I₂) ⟶ (_root_.SheafOfModules.pullback.{u} φ).obj (_root_.SheafOfModules.free I₁)) :
+    ∃ β : _root_.SheafOfModules.free (R := S) I₂ ⟶ _root_.SheafOfModules.free I₁, (_root_.SheafOfModules.pullback.{u} φ).map β = α := by
   obtain ⟨β, hβ⟩ := exists_comp_eq_of_surjective_sectionsMap _ hu
-    ((pullbackPushforwardAdjunction.{u} φ).homEquiv _ _ α)
-  refine ⟨β, ((pullbackPushforwardAdjunction.{u} φ).homEquiv _ _).injective ?_⟩
+    ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).homEquiv _ _ α)
+  refine ⟨β, ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).homEquiv _ _).injective ?_⟩
   rw [pullbackPushforwardAdjunction_homEquiv_pullback_map]
   exact hβ
 
 omit [HasWeakSheafify K AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Fullness of the pullback on free modules, from the unit being an isomorphism.** -/
 public theorem exists_pullback_map_eq_of_isIso_unit {I₁ I₂ : Type u}
-    [IsIso ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I₁))]
-    (α : (pullback.{u} φ).obj (free I₂) ⟶ (pullback.{u} φ).obj (free I₁)) :
-    ∃ β : free (R := S) I₂ ⟶ free I₁, (pullback.{u} φ).map β = α :=
+    [IsIso ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I₁))]
+    (α : (_root_.SheafOfModules.pullback.{u} φ).obj (_root_.SheafOfModules.free I₂) ⟶ (_root_.SheafOfModules.pullback.{u} φ).obj (_root_.SheafOfModules.free I₁)) :
+    ∃ β : _root_.SheafOfModules.free (R := S) I₂ ⟶ _root_.SheafOfModules.free I₁, (_root_.SheafOfModules.pullback.{u} φ).map β = α :=
   exists_pullback_map_eq_of_surjective_sectionsMap_unit φ
     (surjective_sectionsMap_of_isIso _ inferInstance) α
 
@@ -159,16 +161,17 @@ variable [(SheafOfModules.pushforward.{u} φ).IsRightAdjoint]
 
 /-- The pullback of sheaves of modules along a morphism of ringed sites is additive, being a
 left adjoint of an additive functor. -/
-public instance pullback_additive : (pullback.{u} φ).Additive :=
-  (pullbackPushforwardAdjunction.{u} φ).left_adjoint_additive
+public instance pullback_additive : (_root_.SheafOfModules.pullback.{u} φ).Additive :=
+  (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).left_adjoint_additive
 
 end Additive
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The reduction of `IsFullOnFree` to a statement about sections.**  If the unit
 `𝓕 ⟶ (𝓕^a)|_{S_Zar}` of the adjunction between the associated-module functor and restriction is
@@ -193,3 +196,4 @@ public theorem isFullOnFree_of_isIso_unit
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -89,8 +89,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.symmetricCategory _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory monoidalClosed
 
 variable (H : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R))
 
@@ -130,7 +130,7 @@ along `SheafOfModules.unitIso`, which identifies the monoidal unit with the stru
 public def ihomUnitIso :
     (MonoidalClosed.internalHom.flip.obj H).obj
       (op (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R))) ≅ H :=
-  (MonoidalClosed.internalHom.flip.obj H).mapIso (_root_.SheafOfModules.unitIso R).op ≪≫
+  (MonoidalClosed.internalHom.flip.obj H).mapIso (unitIso R).op ≪≫
     (MonoidalClosed.unitNatIso.app H).symm
 
 /-- **The dual of a free module is a product of copies of `H`.**  Combining

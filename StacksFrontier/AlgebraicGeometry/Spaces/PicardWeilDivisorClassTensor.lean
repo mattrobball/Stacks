@@ -84,32 +84,34 @@ In the namespace `AlgebraicGeometry.Space.PrimeDivisor`:
 * [Stacks Project, Tag 0EPW](https://stacks.math.columbia.edu/tag/0EPW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (L N : Modules.{u, u} B S hS X hX)
     (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (hNinv : IsInvertibleModule (B := B) ⟨X, hX⟩ N)
     (hInt : IsIntegralSpace B S hS X)
-    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- The generic Henselian local rings of the prime divisors are nontrivial, Noetherian and of
 Krull dimension at most one. -/
 private theorem genericHenselianLocalRing_instances (hInt : IsIntegralSpace B S hS X)
-    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :
+    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :
     (∀ W : PrimeDivisor B S hS X, Nontrivial ↥(W.genericHenselianLocalRing B S hS hX hdec)) ∧
       (∀ W : PrimeDivisor B S hS X,
         IsNoetherianRing ↥(W.genericHenselianLocalRing B S hS hX hdec)) ∧
@@ -706,3 +708,4 @@ theorem exists_divisorOfSection_canonicalLocalRatioFamily_picardTensorModule_eq_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

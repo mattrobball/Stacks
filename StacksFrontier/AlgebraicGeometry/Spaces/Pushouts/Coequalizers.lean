@@ -34,13 +34,15 @@ that is, the existence of a surjective étale atlas by a locally Noetherian sche
 * [Stacks Project, Tag 0AGH](https://stacks.math.columbia.edu/tag/0AGH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0AGH.** The standing situation for the coequalizer construction: a locally
 Noetherian algebraic space `X` over `S`, a closed immersion `i : Z ⟶ X` with complementary open
@@ -50,7 +52,7 @@ structure CoequalizerGlueSituation where
   /-- The ambient big fppf site. -/
   B : BigFppfSite.{u}
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme belongs to the site. -/
   hS : B.Contains S
   /-- The target algebraic space. -/
@@ -59,7 +61,7 @@ structure CoequalizerGlueSituation where
   hX : IsAlgebraicSpace B S hS X
   /-- `X` is locally Noetherian. -/
   locallyNoetherian :
-    HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
   /-- The closed algebraic subspace. -/
   Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   /-- `Z` is an algebraic space. -/
@@ -89,3 +91,4 @@ structure CoequalizerGlueSituation where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

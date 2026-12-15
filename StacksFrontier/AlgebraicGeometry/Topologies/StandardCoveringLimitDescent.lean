@@ -39,18 +39,20 @@ field of the bundled cover.
 * [Stacks Project, Tag 03X9](https://stacks.math.columbia.edu/tag/03X9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The index of a member of a jointly surjective family covering a given point, together with a
 preimage of the point. -/
-private lemma exists_idx_of_jointly_surjective {T : Scheme.{u}} {J : Type w}
-    {U : J → Scheme.{u}} {f : ∀ j, U j ⟶ T} (h : (⋃ j, Set.range (f j)) = Set.univ) (x : T) :
+private lemma exists_idx_of_jointly_surjective {T : AlgebraicGeometry.Scheme.{u}} {J : Type w}
+    {U : J → AlgebraicGeometry.Scheme.{u}} {f : ∀ j, U j ⟶ T} (h : (⋃ j, Set.range (f j)) = Set.univ) (x : T) :
     ∃ j, ∃ y : U j, f j y = x :=
   let hx : x ∈ ⋃ j, Set.range (f j) := h ▸ Set.mem_univ x
   let ⟨j, hj⟩ := Set.mem_iUnion.mp hx
@@ -58,8 +60,8 @@ private lemma exists_idx_of_jointly_surjective {T : Scheme.{u}} {J : Type w}
 
 /-- A family reindexed along a surjection of index types is jointly surjective when the original
 family is, the reindexing being recorded by an index map and an identification of the members. -/
-private lemma iUnion_range_eq_univ_of_covers {T : Scheme.{u}} {J K : Type w}
-    {X : K → Scheme.{u}} {g : ∀ k, X k ⟶ T} (e : J ≃ K) (idx : T → K)
+private lemma iUnion_range_eq_univ_of_covers {T : AlgebraicGeometry.Scheme.{u}} {J K : Type w}
+    {X : K → AlgebraicGeometry.Scheme.{u}} {g : ∀ k, X k ⟶ T} (e : J ≃ K) (idx : T → K)
     (covers : ∀ x : T, x ∈ Set.range (g (idx x))) :
     (⋃ j, Set.range (g (e j))) = Set.univ := by
   refine Set.eq_univ_iff_forall.mpr fun x => Set.mem_iUnion.mpr ⟨e.symm (idx x), ?_⟩
@@ -74,11 +76,11 @@ stage `i`, for each of the five topologies. -/
 than separately in the idiom native to each of the five topologies"]
 theorem exists_isStandardCovering_of_isLimit (τ : CoveringTopology)
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [IsAffine c.pt] [∀ i, IsAffine (D.obj i)]
-    {J : Type w} (U : J → Scheme.{u}) (f : ∀ j, U j ⟶ c.pt)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [AlgebraicGeometry.IsAffine c.pt] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    {J : Type w} (U : J → AlgebraicGeometry.Scheme.{u}) (f : ∀ j, U j ⟶ c.pt)
     (h : IsStandardCovering τ U f) :
-    ∃ (i : I) (Uᵢ : J → Scheme.{u}) (fᵢ : ∀ j, Uᵢ j ⟶ D.obj i),
+    ∃ (i : I) (Uᵢ : J → AlgebraicGeometry.Scheme.{u}) (fᵢ : ∀ j, Uᵢ j ⟶ D.obj i),
       IsStandardCovering τ Uᵢ fᵢ ∧
         ∀ j : J, Nonempty ((Over.pullback (c.π.app i)).obj (Over.mk (fᵢ j)) ≅
           Over.mk (f j)) := by
@@ -111,7 +113,7 @@ theorem exists_isStandardCovering_of_isLimit (τ : CoveringTopology)
           jointly_surjective := hfᵢ.jointly_surjective
           standard := hfᵢ.standard_syntomic }, he⟩
   | smooth =>
-      have hUaff : ∀ j, IsAffine (U j) := h.affine_source
+      have hUaff : ∀ j, AlgebraicGeometry.IsAffine (U j) := h.affine_source
       obtain ⟨i, Uᵢ, hUᵢ, fᵢ, hfᵢ, he⟩ := exists_standardSmoothCovering_of_isLimit D c hc U f
         ⟨h.standard, h.jointly_surjective⟩
       exact ⟨i, Uᵢ, fᵢ,
@@ -120,23 +122,23 @@ theorem exists_isStandardCovering_of_isLimit (τ : CoveringTopology)
           jointly_surjective := hfᵢ.2
           standard := hfᵢ.1 }, he⟩
   | etale =>
-      have hUaff : ∀ j, IsAffine (U j) := h.affine_source
-      have hetale : ∀ j, Etale (f j) := h.standard
+      have hUaff : ∀ j, AlgebraicGeometry.IsAffine (U j) := h.affine_source
+      have hetale : ∀ j, AlgebraicGeometry.Etale (f j) := h.standard
       have hcov := exists_idx_of_jointly_surjective h.jointly_surjective
-      let 𝒰 : c.pt.AffineCover.{w} @Etale :=
+      let 𝒰 : c.pt.AffineCover.{w} @AlgebraicGeometry.Etale :=
         { I₀ := J
           X j := Γ(U j, ⊤)
           f j := (U j).isoSpec.inv ≫ f j
           idx x := (hcov x).choose
           covers x := by
             refine ⟨(U (hcov x).choose).isoSpec.hom (hcov x).choose_spec.choose, ?_⟩
-            rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
+            rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
             exact (hcov x).choose_spec.choose_spec
           map_prop j := by
             have := hetale j
             infer_instance }
       obtain ⟨i, 𝒰ᵢ, hfinᵢ, e, he⟩ := exists_standardEtaleCovering_of_isLimit D c hc 𝒰
-      refine ⟨i, fun j => Spec (𝒰ᵢ.X (e j)), fun j => 𝒰ᵢ.f (e j),
+      refine ⟨i, fun j => AlgebraicGeometry.Spec (𝒰ᵢ.X (e j)), fun j => 𝒰ᵢ.f (e j),
         { finite_index := hfin
           affine_source := fun j => inferInstance
           jointly_surjective :=
@@ -144,13 +146,13 @@ theorem exists_isStandardCovering_of_isLimit (τ : CoveringTopology)
           standard := fun j => 𝒰ᵢ.map_prop (e j) }, fun j => ?_⟩
       exact ⟨(he j).some ≪≫ Over.isoMk (U j).isoSpec.symm rfl⟩
   | zariski =>
-      have hopen : ∀ j, IsOpenImmersion (f j) := by
+      have hopen : ∀ j, AlgebraicGeometry.IsOpenImmersion (f j) := by
         intro j
         obtain ⟨a, eq, hfj⟩ := h.standard j
         rw [hfj]
         infer_instance
-      let 𝒰 : c.pt.Cover.{w} Scheme.zariskiPrecoverage :=
-        Scheme.Cover.mkOfCovers J U f (exists_idx_of_jointly_surjective h.jointly_surjective)
+      let 𝒰 : c.pt.Cover.{w} AlgebraicGeometry.Scheme.zariskiPrecoverage :=
+        AlgebraicGeometry.Scheme.Cover.mkOfCovers J U f (exists_idx_of_jointly_surjective h.jointly_surjective)
           hopen
       obtain ⟨i, 𝒰ᵢ, h𝒰ᵢ, e, he⟩ := exists_standardZariskiCovering_of_isLimit D c hc 𝒰
         ⟨h.finite_index, h.standard⟩
@@ -161,10 +163,11 @@ theorem exists_isStandardCovering_of_isLimit (τ : CoveringTopology)
             iUnion_range_eq_univ_of_covers e 𝒰ᵢ.idx 𝒰ᵢ.covers
           standard := fun j => h𝒰ᵢ.2 (e j) }, fun j => ⟨(he j).some⟩⟩
       obtain ⟨a, eq, -⟩ := h𝒰ᵢ.2 (e j)
-      have : IsAffine ((D.obj i).basicOpen a).toScheme :=
-        (isAffineOpen_top (D.obj i)).basicOpen a
-      exact (IsAffine.iff_of_isIso eq.hom).2 inferInstance
+      have : AlgebraicGeometry.IsAffine ((D.obj i).basicOpen a).toScheme :=
+        (AlgebraicGeometry.isAffineOpen_top (D.obj i)).basicOpen a
+      exact (AlgebraicGeometry.IsAffine.iff_of_isIso eq.hom).2 inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

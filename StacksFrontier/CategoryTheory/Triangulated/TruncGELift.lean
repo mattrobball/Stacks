@@ -17,6 +17,7 @@ the composite of the morphism with its connecting map.
   the triviality of the obstruction group.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -24,9 +25,10 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe v u
 
 namespace CategoryTheory.Triangulated.TStructure
+open scoped _root_.CategoryTheory.Triangulated _root_.CategoryTheory.Triangulated.TStructure
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ p : ℤ, (shiftFunctor C p).Additive] [Pretriangulated C] (t : TStructure C)
+  [∀ p : ℤ, (shiftFunctor C p).Additive] [Pretriangulated C] (t : Triangulated.TStructure C)
 
 /-- **A morphism into `τ^{≥n}E` lifts to `E` once the obstruction group is trivial.** If every
 morphism `A ⟶ (τ^{<n}E)⟦1⟧` is zero, then every morphism `g : A ⟶ τ^{≥n}E` is `f ≫ π` for some
@@ -42,3 +44,4 @@ theorem exists_lift_truncGEπ_of_subsingleton (n : ℤ) (E A : C)
 end CategoryTheory.Triangulated.TStructure
 
 end
+end Stacks

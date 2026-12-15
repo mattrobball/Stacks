@@ -95,6 +95,7 @@ not a type-correct rewrite.
 * [Stacks Project, Tag 0CWE](https://stacks.math.columbia.edu/tag/0CWE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -102,21 +103,22 @@ open CategoryTheory CategoryTheory.Limits TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open immersion over `Spec k` changes neither the dimension of the local ring nor the
 transcendence degree of the residue field over `k`. -/
-private theorem stalk_and_trdeg_eq_of_isOpenImmersion {k : Type u} [Field k] {F G : Scheme.{u}}
-    (π : F ⟶ Spec (.of k)) (ρ : G ⟶ Spec (.of k)) (i : G ⟶ F) [IsOpenImmersion i]
+private theorem stalk_and_trdeg_eq_of_isOpenImmersion {k : Type u} [Field k] {F G : AlgebraicGeometry.Scheme.{u}}
+    (π : F ⟶ AlgebraicGeometry.Spec (.of k)) (ρ : G ⟶ AlgebraicGeometry.Spec (.of k)) (i : G ⟶ F) [AlgebraicGeometry.IsOpenImmersion i]
     (hi : i ≫ π = ρ) (y : G) (z : F) (hz : i y = z) :
     letI : Algebra k (F.residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
     letI : Algebra k (G.residueField y) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ ρ.appTop ≫ G.Γevaluation y).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ ρ.appTop ≫ G.Γevaluation y).hom.toAlgebra
     ringKrullDim (G.presheaf.stalk y) = ringKrullDim (F.presheaf.stalk z) ∧
       Algebra.trdeg k (G.residueField y) = Algebra.trdeg k (F.residueField z) := by
   subst hi
   subst hz
-  have : Etale i := HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
+  have : AlgebraicGeometry.Etale i := AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
   exact ⟨ringKrullDim_stalk_eq_of_etale i y,
     (trdeg_residueField_of_surjectiveOnStalks k π i y).symm⟩
 
@@ -149,25 +151,25 @@ a prime and of `Spec A` at the prime below it differ by the one natural number o
 private theorem exists_spec_of_isPushout (k K A T : Type u) [Field k] [Field K]
     [CommRing A] [CommRing T] [Algebra k K] [Algebra k A] [Algebra k T] [Algebra K T]
     [Algebra A T] [IsScalarTower k K T] [IsScalarTower k A T] [Algebra.IsPushout k K A T]
-    [Algebra.FiniteType k A] (w : Spec (.of T)) (z : Spec (.of A))
-    (hz : Spec.map (CommRingCat.ofHom (algebraMap A T)) w = z) :
-    letI : Algebra k ((Spec (.of A)).residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
-        (Spec (.of A)).Γevaluation z).hom.toAlgebra
-    letI : Algebra K ((Spec (.of T)).residueField w) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (Spec.map (CommRingCat.ofHom (algebraMap K T))).appTop ≫
-        (Spec (.of T)).Γevaluation w).hom.toAlgebra
+    [Algebra.FiniteType k A] (w : AlgebraicGeometry.Spec (.of T)) (z : AlgebraicGeometry.Spec (.of A))
+    (hz : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A T)) w = z) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of A)).residueField z) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
+        (AlgebraicGeometry.Spec (.of A)).Γevaluation z).hom.toAlgebra
+    letI : Algebra K ((AlgebraicGeometry.Spec (.of T)).residueField w) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K T))).appTop ≫
+        (AlgebraicGeometry.Spec (.of T)).Γevaluation w).hom.toAlgebra
     ∃ n : ℕ,
-      ringKrullDim ((Spec (.of T)).presheaf.stalk w) =
-          ringKrullDim ((Spec (.of A)).presheaf.stalk z) + n ∧
-        Cardinal.toENat (Algebra.trdeg k ((Spec (.of A)).residueField z)) =
-          Cardinal.toENat (Algebra.trdeg K ((Spec (.of T)).residueField w)) + n := by
+      ringKrullDim ((AlgebraicGeometry.Spec (.of T)).presheaf.stalk w) =
+          ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk z) + n ∧
+        Cardinal.toENat (Algebra.trdeg k ((AlgebraicGeometry.Spec (.of A)).residueField z)) =
+          Cardinal.toENat (Algebra.trdeg K ((AlgebraicGeometry.Spec (.of T)).residueField w)) + n := by
   subst hz
   have hQ := w.isPrime
   obtain ⟨n, h1, h2⟩ := exists_height_eq_add k K A T w.asIdeal
   refine ⟨n, ?_, ?_⟩
   · rw [ringKrullDim_stalk_spec, ringKrullDim_stalk_spec,
-      show (Spec.map (CommRingCat.ofHom (algebraMap A T)) w).asIdeal = w.asIdeal.under A from rfl,
+      show (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A T)) w).asIdeal = w.asIdeal.under A from rfl,
       h1]
     push_cast
     rfl
@@ -179,71 +181,71 @@ private theorem exists_spec_of_isPushout (k K A T : Type u) [Field k] [Field K]
 differ by the natural number of Stacks 0CWE. -/
 private theorem exists_canonical_of_isAffine (k K A : Type u) [Field k] [Field K] [CommRing A]
     [Algebra k K] [Algebra k A] [Algebra.FiniteType k A]
-    (v : ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
-    (z : Spec (.of A))
-    (hz : pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z) :
-    letI : Algebra k ((Spec (.of A)).residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
-        (Spec (.of A)).Γevaluation z).hom.toAlgebra
-    letI : Algebra K ((pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫
-        (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
-        (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
+    (v : ↥(pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+    (z : AlgebraicGeometry.Spec (.of A))
+    (hz : pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of A)).residueField z) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
+        (AlgebraicGeometry.Spec (.of A)).Γevaluation z).hom.toAlgebra
+    letI : Algebra K ((pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+        (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
+        (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
     ∃ n : ℕ,
-      ringKrullDim ((pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
-          ringKrullDim ((Spec (.of A)).presheaf.stalk z) + n ∧
-        Cardinal.toENat (Algebra.trdeg k ((Spec (.of A)).residueField z)) =
+      ringKrullDim ((pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
+          ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk z) + n ∧
+        Cardinal.toENat (Algebra.trdeg k ((AlgebraicGeometry.Spec (.of A)).residueField z)) =
           Cardinal.toENat (Algebra.trdeg K
-            ((pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-              (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) + n := by
+            ((pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) + n := by
   let _ := Algebra.TensorProduct.rightAlgebra (R := k) (A := A) (B := K)
   obtain ⟨hdim, htr⟩ := stalk_and_trdeg_eq_of_isOpenImmersion
-    (Spec.map (CommRingCat.ofHom (algebraMap K (A ⊗[k] K))))
-    (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    (pullbackSpecIso k A K).hom (pullbackSpecIso_hom_snd k A K) v _ rfl
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (A ⊗[k] K))))
+    (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (AlgebraicGeometry.pullbackSpecIso k A K).hom (AlgebraicGeometry.pullbackSpecIso_hom_snd k A K) v _ rfl
   obtain ⟨n, h1, h2⟩ := exists_spec_of_isPushout k K A (A ⊗[k] K)
-    ((pullbackSpecIso k A K).hom v) z
-    (by rw [← hz, ← Scheme.Hom.comp_apply, pullbackSpecIso_hom_fst' k A K])
+    ((AlgebraicGeometry.pullbackSpecIso k A K).hom v) z
+    (by rw [← hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.pullbackSpecIso_hom_fst' k A K])
   exact ⟨n, hdim.trans h1, h2.trans (by rw [htr])⟩
 
 /-- The affine case for an arbitrary morphism `Spec A ⟶ Spec k` locally of finite type. -/
 private theorem exists_canonical_of_isAffine' {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {A : CommRingCat.{u}} (π : Spec A ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType π]
-    (v : ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
-    (z : Spec A)
-    (hz : pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z) :
-    letI : Algebra k ((Spec A).residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ (Spec A).Γevaluation z).hom.toAlgebra
+    {A : CommRingCat.{u}} (π : AlgebraicGeometry.Spec A ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType π]
+    (v : ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+    (z : AlgebraicGeometry.Spec A)
+    (hz : pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z) :
+    letI : Algebra k ((AlgebraicGeometry.Spec A).residueField z) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ (AlgebraicGeometry.Spec A).Γevaluation z).hom.toAlgebra
     letI : Algebra K
-        ((pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫
-        (pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
+        ((pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+        (pullback.snd π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
         (pullback π
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
     ∃ n : ℕ,
       ringKrullDim ((pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
-          ringKrullDim ((Spec A).presheaf.stalk z) + n ∧
-        Cardinal.toENat (Algebra.trdeg k ((Spec A).residueField z)) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
+          ringKrullDim ((AlgebraicGeometry.Spec A).presheaf.stalk z) + n ∧
+        Cardinal.toENat (Algebra.trdeg k ((AlgebraicGeometry.Spec A).residueField z)) =
           Cardinal.toENat (Algebra.trdeg K ((pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) + n := by
-  obtain ⟨ψ, rfl⟩ := Spec.map_surjective π
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) + n := by
+  obtain ⟨ψ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective π
   have hft : RingHom.FiniteType ψ.hom :=
-    HasRingHomProperty.Spec_iff.mp (show LocallyOfFiniteType (Spec.map ψ) from inferInstance)
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map ψ) from inferInstance)
   algebraize [ψ.hom]
   exact exists_canonical_of_isAffine k K ↥A v z hz
 
 /-- The map of base changes along `g` induced by a morphism `i : G ⟶ F` over `Spec k`. -/
-private noncomputable abbrev pullbackMap {k K : Type u} [Field k] [Field K] {F G : Scheme.{u}}
-    (π : F ⟶ Spec (CommRingCat.of k)) (g : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k))
+private noncomputable abbrev pullbackMap {k K : Type u} [Field k] [Field K] {F G : AlgebraicGeometry.Scheme.{u}}
+    (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (g : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     (i : G ⟶ F) : pullback (i ≫ π) g ⟶ pullback π g :=
   pullback.map (i ≫ π) g π g i (𝟙 _) (𝟙 _) (by simp) (by simp)
 
@@ -251,14 +253,14 @@ private noncomputable abbrev pullbackMap {k K : Type u} [Field k] [Field K] {F G
 changes along `g : Spec K ⟶ Spec k` preserves the dimension of the local ring, the transcendence
 degree of the residue field over `K`, and the image point in `F`. -/
 private theorem stalk_and_trdeg_eq_pullback_map {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {F G : Scheme.{u}} (π : F ⟶ Spec (CommRingCat.of k))
-    (g : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k))
-    (i : G ⟶ F) [IsOpenImmersion i] (v : ↥(pullback (i ≫ π) g)) :
+    {F G : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (g : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (i : G ⟶ F) [AlgebraicGeometry.IsOpenImmersion i] (v : ↥(pullback (i ≫ π) g)) :
     letI : Algebra K ((pullback (i ≫ π) g).residueField v) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd (i ≫ π) g).appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd (i ≫ π) g).appTop ≫
         (pullback (i ≫ π) g).Γevaluation v).hom.toAlgebra
     letI : Algebra K ((pullback π g).residueField (pullbackMap π g i v)) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd π g).appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd π g).appTop ≫
         (pullback π g).Γevaluation (pullbackMap π g i v)).hom.toAlgebra
     ringKrullDim ((pullback (i ≫ π) g).presheaf.stalk v) =
         ringKrullDim ((pullback π g).presheaf.stalk (pullbackMap π g i v)) ∧
@@ -267,43 +269,43 @@ private theorem stalk_and_trdeg_eq_pullback_map {k K : Type u} [Field k] [Field 
       pullback.fst π g (pullbackMap π g i v) = i (pullback.fst (i ≫ π) g v) := by
   have h := stalk_and_trdeg_eq_of_isOpenImmersion _ _ (pullbackMap π g i)
     (pullback.lift_snd _ _ _) v _ rfl
-  exact ⟨h.1, h.2, by rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.lift_fst]⟩
+  exact ⟨h.1, h.2, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_fst]⟩
 
 /-- The canonical pullback of an arbitrary morphism locally of finite type to the spectrum of a
 field along a field extension. -/
 private theorem exists_canonical {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {F : Scheme.{u}} (π : F ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType π]
-    (v : ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+    {F : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType π]
+    (v : ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
     (z : F)
-    (hz : pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z) :
+    (hz : pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z) :
     letI : Algebra k (F.residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
     letI : Algebra K
-        ((pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫
-        (pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
+        ((pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+        (pullback.snd π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
         (pullback π
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
     ∃ n : ℕ,
       ringKrullDim ((pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
           ringKrullDim (F.presheaf.stalk z) + n ∧
         Cardinal.toENat (Algebra.trdeg k (F.residueField z)) =
           Cardinal.toENat (Algebra.trdeg K ((pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) + n := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) + n := by
   obtain ⟨j, v', rfl⟩ : ∃ (j : F.affineOpenCover.I₀)
       (v' : ↥(pullback (F.affineOpenCover.f j ≫ π)
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
-      pullbackMap π (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))),
+      pullbackMap π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
         (F.affineOpenCover.f j) v' = v := by
-    obtain ⟨i, v₀, hv⟩ := (Scheme.Pullback.openCoverOfLeft F.affineOpenCover.openCover π
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))).exists_eq v
+    obtain ⟨i, v₀, hv⟩ := (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft F.affineOpenCover.openCover π
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).exists_eq v
     exact ⟨i, v₀, hv⟩
   obtain ⟨hdimP, htrP, hfst⟩ := stalk_and_trdeg_eq_pullback_map π
-    (Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j) v'
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j) v'
   obtain ⟨hdimF, htrF⟩ := stalk_and_trdeg_eq_of_isOpenImmersion π
     (F.affineOpenCover.f j ≫ π) (F.affineOpenCover.f j) rfl
-    (pullback.fst (F.affineOpenCover.f j ≫ π) (Spec.map (CommRingCat.ofHom (algebraMap k K))) v') z
+    (pullback.fst (F.affineOpenCover.f j ≫ π) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v') z
     (by rw [← hz, hfst])
   obtain ⟨n, h1, h2⟩ := exists_canonical_of_isAffine' (F.affineOpenCover.f j ≫ π) v' _ rfl
   exact ⟨n, hdimP.symm.trans (h1.trans (by rw [hdimF])),
@@ -317,22 +319,22 @@ image of `w`, and the drop of the transcendence degree of the residue field from
 to `κ(w) / K`. -/
 public theorem exists_add_ringKrullDim_stalk_and_trdeg_of_isPullback_over_field
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {F P : Scheme.{u}} (π : F ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType π]
-    {p₁ : P ⟶ F} {p₂ : P ⟶ Spec (CommRingCat.of K)}
-    (hP : IsPullback p₁ p₂ π (Spec.map (CommRingCat.ofHom (algebraMap k K)))) (w : P) :
+    {F P : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType π]
+    {p₁ : P ⟶ F} {p₂ : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)}
+    (hP : IsPullback p₁ p₂ π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) (w : P) :
     letI : Algebra k (F.residueField (p₁ w)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation (p₁ w)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation (p₁ w)).hom.toAlgebra
     letI : Algebra K (P.residueField w) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ p₂.appTop ≫ P.Γevaluation w).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p₂.appTop ≫ P.Γevaluation w).hom.toAlgebra
     ∃ n : ℕ,
       ringKrullDim (P.presheaf.stalk w) = ringKrullDim (F.presheaf.stalk (p₁ w)) + n ∧
         Cardinal.toENat (Algebra.trdeg k (F.residueField (p₁ w))) =
           Cardinal.toENat (Algebra.trdeg K (P.residueField w)) + n := by
   obtain ⟨hdimP, htrP⟩ := stalk_and_trdeg_eq_of_isOpenImmersion
-    (pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k K)))) p₂
+    (pullback.snd π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) p₂
     hP.isoPullback.hom hP.isoPullback_hom_snd w _ rfl
   obtain ⟨n, h1, h2⟩ := exists_canonical π (hP.isoPullback.hom w) (p₁ w)
-    (by rw [← Scheme.Hom.comp_apply, hP.isoPullback_hom_fst])
+    (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hP.isoPullback_hom_fst])
   exact ⟨n, hdimP.trans h1, h2.trans (by rw [htrP])⟩
 
 /-- **The last conjunct of Stacks 0CWE.** In a pushout square `T = K ⊗[k] S` of a finite type
@@ -356,22 +358,22 @@ private theorem exists_liesOver_height_eq (k K S T : Type u) [Field k] [Field K]
 private theorem exists_point_spec_of_isPushout (k K A T : Type u) [Field k] [Field K]
     [CommRing A] [CommRing T] [Algebra k K] [Algebra k A] [Algebra k T] [Algebra K T]
     [Algebra A T] [IsScalarTower k K T] [IsScalarTower k A T] [Algebra.IsPushout k K A T]
-    [Algebra.FiniteType k A] (z : Spec (.of A)) :
-    letI : Algebra k ((Spec (.of A)).residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
-        (Spec (.of A)).Γevaluation z).hom.toAlgebra
-    ∃ w : Spec (.of T), Spec.map (CommRingCat.ofHom (algebraMap A T)) w = z ∧
-      ringKrullDim ((Spec (.of T)).presheaf.stalk w) =
-          ringKrullDim ((Spec (.of A)).presheaf.stalk z) ∧
-      letI : Algebra K ((Spec (.of T)).residueField w) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫
-          (Spec.map (CommRingCat.ofHom (algebraMap K T))).appTop ≫
-          (Spec (.of T)).Γevaluation w).hom.toAlgebra
-      Cardinal.toENat (Algebra.trdeg k ((Spec (.of A)).residueField z)) =
-        Cardinal.toENat (Algebra.trdeg K ((Spec (.of T)).residueField w)) := by
+    [Algebra.FiniteType k A] (z : AlgebraicGeometry.Spec (.of A)) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of A)).residueField z) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
+        (AlgebraicGeometry.Spec (.of A)).Γevaluation z).hom.toAlgebra
+    ∃ w : AlgebraicGeometry.Spec (.of T), AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A T)) w = z ∧
+      ringKrullDim ((AlgebraicGeometry.Spec (.of T)).presheaf.stalk w) =
+          ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk z) ∧
+      letI : Algebra K ((AlgebraicGeometry.Spec (.of T)).residueField w) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K T))).appTop ≫
+          (AlgebraicGeometry.Spec (.of T)).Γevaluation w).hom.toAlgebra
+      Cardinal.toENat (Algebra.trdeg k ((AlgebraicGeometry.Spec (.of A)).residueField z)) =
+        Cardinal.toENat (Algebra.trdeg K ((AlgebraicGeometry.Spec (.of T)).residueField w)) := by
   have hz := z.isPrime
   obtain ⟨Q, hQp, hunder, hh, htr⟩ := exists_liesOver_height_eq k K A T z.asIdeal
-  let w : ↥(Spec (CommRingCat.of T)) := ⟨Q, hQp⟩
+  let w : ↥(AlgebraicGeometry.Spec (CommRingCat.of T)) := ⟨Q, hQp⟩
   refine ⟨w, PrimeSpectrum.ext hunder, ?_, ?_⟩
   · rw [ringKrullDim_stalk_spec, ringKrullDim_stalk_spec]
     exact congrArg _ hh
@@ -381,100 +383,100 @@ private theorem exists_point_spec_of_isPushout (k K A T : Type u) [Field k] [Fie
 /-- The statement with `n = 0` for the base change of `Spec A` along `K / k`, in the canonical
 pullback. -/
 private theorem exists_point_canonical_of_isAffine (k K A : Type u) [Field k] [Field K]
-    [CommRing A] [Algebra k K] [Algebra k A] [Algebra.FiniteType k A] (z : Spec (.of A)) :
-    letI : Algebra k ((Spec (.of A)).residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
-        (Spec (.of A)).Γevaluation z).hom.toAlgebra
-    ∃ v : ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
-      pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z ∧
-      ringKrullDim ((pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
-          ringKrullDim ((Spec (.of A)).presheaf.stalk z) ∧
-      letI : Algebra K ((pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫
-          (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
-          (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
-      Cardinal.toENat (Algebra.trdeg k ((Spec (.of A)).residueField z)) =
+    [CommRing A] [Algebra k K] [Algebra k A] [Algebra.FiniteType k A] (z : AlgebraicGeometry.Spec (.of A)) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of A)).residueField z) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop ≫
+        (AlgebraicGeometry.Spec (.of A)).Γevaluation z).hom.toAlgebra
+    ∃ v : ↥(pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+      pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z ∧
+      ringKrullDim ((pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
+          ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk z) ∧
+      letI : Algebra K ((pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+          (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
+          (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
+      Cardinal.toENat (Algebra.trdeg k ((AlgebraicGeometry.Spec (.of A)).residueField z)) =
         Cardinal.toENat (Algebra.trdeg K
-          ((pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) := by
+          ((pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) := by
   let _ := Algebra.TensorProduct.rightAlgebra (R := k) (A := A) (B := K)
   obtain ⟨w, hwz, hdim, htr⟩ := exists_point_spec_of_isPushout k K A (A ⊗[k] K) z
-  refine ⟨(pullbackSpecIso k A K).inv w, ?_, ?_, ?_⟩
-  · rw [← hwz, ← Scheme.Hom.comp_apply, pullbackSpecIso_inv_fst' k A K]
+  refine ⟨(AlgebraicGeometry.pullbackSpecIso k A K).inv w, ?_, ?_, ?_⟩
+  · rw [← hwz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.pullbackSpecIso_inv_fst' k A K]
   · obtain ⟨hd, -⟩ := stalk_and_trdeg_eq_of_isOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap K (A ⊗[k] K))))
-      (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-      (pullbackSpecIso k A K).hom (pullbackSpecIso_hom_snd k A K)
-      ((pullbackSpecIso k A K).inv w) w (by simp)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (A ⊗[k] K))))
+      (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+      (AlgebraicGeometry.pullbackSpecIso k A K).hom (AlgebraicGeometry.pullbackSpecIso_hom_snd k A K)
+      ((AlgebraicGeometry.pullbackSpecIso k A K).inv w) w (by simp)
     exact hd.trans hdim
   · obtain ⟨-, ht⟩ := stalk_and_trdeg_eq_of_isOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap K (A ⊗[k] K))))
-      (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-      (pullbackSpecIso k A K).hom (pullbackSpecIso_hom_snd k A K)
-      ((pullbackSpecIso k A K).inv w) w (by simp)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (A ⊗[k] K))))
+      (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+      (AlgebraicGeometry.pullbackSpecIso k A K).hom (AlgebraicGeometry.pullbackSpecIso_hom_snd k A K)
+      ((AlgebraicGeometry.pullbackSpecIso k A K).inv w) w (by simp)
     rw [ht]
     exact htr
 
 /-- The statement with `n = 0` for an affine source and an arbitrary structure morphism. -/
 private theorem exists_point_canonical_of_isAffine' {k K : Type u} [Field k] [Field K]
-    [Algebra k K] {A : CommRingCat.{u}} (π : Spec A ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType π] (z : Spec A) :
-    letI : Algebra k ((Spec A).residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ (Spec A).Γevaluation z).hom.toAlgebra
-    ∃ v : ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
-      pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z ∧
+    [Algebra k K] {A : CommRingCat.{u}} (π : AlgebraicGeometry.Spec A ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType π] (z : AlgebraicGeometry.Spec A) :
+    letI : Algebra k ((AlgebraicGeometry.Spec A).residueField z) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ (AlgebraicGeometry.Spec A).Γevaluation z).hom.toAlgebra
+    ∃ v : ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+      pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z ∧
       ringKrullDim ((pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
-          ringKrullDim ((Spec A).presheaf.stalk z) ∧
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
+          ringKrullDim ((AlgebraicGeometry.Spec A).presheaf.stalk z) ∧
       letI : Algebra K
-          ((pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫
-          (pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
+          ((pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+          (pullback.snd π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
           (pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
-      Cardinal.toENat (Algebra.trdeg k ((Spec A).residueField z)) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
+      Cardinal.toENat (Algebra.trdeg k ((AlgebraicGeometry.Spec A).residueField z)) =
         Cardinal.toENat (Algebra.trdeg K ((pullback π
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) := by
-  obtain ⟨ψ, rfl⟩ := Spec.map_surjective π
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) := by
+  obtain ⟨ψ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective π
   have hft : RingHom.FiniteType ψ.hom :=
-    HasRingHomProperty.Spec_iff.mp (show LocallyOfFiniteType (Spec.map ψ) from inferInstance)
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map ψ) from inferInstance)
   algebraize [ψ.hom]
   exact exists_point_canonical_of_isAffine k K ↥A z
 
 /-- The statement with `n = 0` for the canonical pullback of an arbitrary morphism locally of
 finite type to the spectrum of a field. -/
 private theorem exists_point_canonical {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {F : Scheme.{u}} (π : F ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType π] (z : F) :
+    {F : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType π] (z : F) :
     letI : Algebra k (F.residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
-    ∃ v : ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
-      pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z ∧
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
+    ∃ v : ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+      pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v = z ∧
       ringKrullDim ((pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk v) =
           ringKrullDim (F.presheaf.stalk z) ∧
       letI : Algebra K
-          ((pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫
-          (pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
+          ((pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+          (pullback.snd π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop ≫
           (pullback π
-            (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).Γevaluation v).hom.toAlgebra
       Cardinal.toENat (Algebra.trdeg k (F.residueField z)) =
         Cardinal.toENat (Algebra.trdeg K ((pullback π
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) := by
-  obtain ⟨j, zj, hzj⟩ : ∃ (j : F.affineOpenCover.I₀) (zj : ↥(Spec (F.affineOpenCover.X j))),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueField v)) := by
+  obtain ⟨j, zj, hzj⟩ : ∃ (j : F.affineOpenCover.I₀) (zj : ↥(AlgebraicGeometry.Spec (F.affineOpenCover.X j))),
       F.affineOpenCover.f j zj = z := F.affineOpenCover.openCover.exists_eq z
   obtain ⟨v', hv', hdim', htr'⟩ :=
     exists_point_canonical_of_isAffine' (K := K) (F.affineOpenCover.f j ≫ π) zj
   obtain ⟨hdimP, htrP, hfst⟩ := stalk_and_trdeg_eq_pullback_map π
-    (Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j) v'
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j) v'
   obtain ⟨hdimF, htrF⟩ := stalk_and_trdeg_eq_of_isOpenImmersion π
     (F.affineOpenCover.f j ≫ π) (F.affineOpenCover.f j) rfl zj z hzj
   exact ⟨_, by rw [hfst, hv', hzj], hdimP.symm.trans (hdim'.trans hdimF),
@@ -487,23 +489,23 @@ and the transcendence degree of the residue field are unchanged, that is, at whi
 number of part (2) is `0`. -/
 public theorem exists_point_eq_ringKrullDim_stalk_and_trdeg_of_isPullback_over_field
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {F P : Scheme.{u}} (π : F ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType π]
-    {p₁ : P ⟶ F} {p₂ : P ⟶ Spec (CommRingCat.of K)}
-    (hP : IsPullback p₁ p₂ π (Spec.map (CommRingCat.ofHom (algebraMap k K)))) (z : F) :
+    {F P : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType π]
+    {p₁ : P ⟶ F} {p₂ : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)}
+    (hP : IsPullback p₁ p₂ π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) (z : F) :
     letI : Algebra k (F.residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ F.Γevaluation z).hom.toAlgebra
     ∃ w : P, p₁ w = z ∧
       ringKrullDim (P.presheaf.stalk w) = ringKrullDim (F.presheaf.stalk z) ∧
       letI : Algebra K (P.residueField w) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫ p₂.appTop ≫ P.Γevaluation w).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p₂.appTop ≫ P.Γevaluation w).hom.toAlgebra
       Cardinal.toENat (Algebra.trdeg k (F.residueField z)) =
         Cardinal.toENat (Algebra.trdeg K (P.residueField w)) := by
   obtain ⟨v, hv, hdim, htr⟩ := exists_point_canonical (K := K) π z
   obtain ⟨hdimP, htrP⟩ := stalk_and_trdeg_eq_of_isOpenImmersion
-    (pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k K)))) p₂
+    (pullback.snd π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) p₂
     hP.isoPullback.hom hP.isoPullback_hom_snd (hP.isoPullback.inv v) v (by simp)
   refine ⟨hP.isoPullback.inv v, ?_, hdimP.trans hdim, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, hP.isoPullback_inv_fst]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hP.isoPullback_inv_fst]
     exact hv
   · rw [htrP]
     exact htr
@@ -511,3 +513,4 @@ public theorem exists_point_eq_ringKrullDim_stalk_and_trdeg_of_isPullback_over_f
 end AlgebraicGeometry
 
 end
+end Stacks

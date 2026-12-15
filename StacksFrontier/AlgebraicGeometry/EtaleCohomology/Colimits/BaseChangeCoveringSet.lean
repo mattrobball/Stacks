@@ -198,7 +198,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.QcqsBaseChange
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.ColimitsOfCohomology
 open Stacks.EtaleCohomology.AffineEtaleTopOneHypercover
 open Stacks.EtaleCohomology.AffineLimitCohomology
@@ -312,7 +312,7 @@ def equalizerι {A A' : AlgebraicGeometry.SmallAffineEtale B S hS} (a b : A ⟶ 
 the diagonal of an etale morphism is an open immersion. -/
 instance isOpenImmersion_equalizerι {A A' : AlgebraicGeometry.SmallAffineEtale B S hS}
     (a b : A ⟶ A') : IsOpenImmersion (equalizerι B S hS a b) :=
-  isOpenImmersion_equalizer_ι_left _ _
+  AlgebraicGeometry.isOpenImmersion_equalizer_ι_left _ _
 
 /-- **The equalizer of two morphisms into a separated object is a closed subscheme of the
 source**: the diagonal of a separated morphism is a closed immersion. -/
@@ -325,7 +325,7 @@ it.** -/
 def equalizerObj {A A' : AlgebraicGeometry.SmallAffineEtale B S hS} (a b : A ⟶ A') :
     AlgebraicGeometry.SmallAffineEtale B S hS :=
   objOfEtale B S hS (equalizer (overHom B S hS a) (overHom B S hS b)).left
-    (Scheme.size_lt_of_isClosedImmersion (equalizerι B S hS a b)
+    (AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion (equalizerι B S hS a b)
       (contains_toScheme_obj B S hS A))
     (equalizerι B S hS a b ≫ structMap B S hS A) inferInstance
     (isAffine_of_isAffineHom (equalizerι B S hS a b))
@@ -507,8 +507,8 @@ theorem exists_finite_affineOpen_cover_prodScheme [CompactSpace S] [QuasiSeparat
 def prodObj (O : (prodScheme B S hS A A').Opens) (hO : AlgebraicGeometry.IsAffineOpen O) :
     AlgebraicGeometry.SmallAffineEtale B S hS :=
   objOfEtale B S hS (O : Scheme.{u})
-    (Scheme.size_lt_of_isOpenImmersion O.ι
-      (Scheme.size_pullback_lt _ _ (contains_toScheme_obj B S hS A)
+    (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion O.ι
+      (AlgebraicGeometry.Scheme.size_pullback_lt _ _ (contains_toScheme_obj B S hS A)
         (contains_toScheme_obj B S hS A')))
     (O.ι ≫ pullback.fst (structMap B S hS A) (structMap B S hS A') ≫ structMap B S hS A)
     (have : IsAffine (O : Scheme.{u}) := hO; inferInstance) hO
@@ -694,12 +694,12 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] [IsAffine T] in
 quasi-separated: the projection `Y_i ⟶ Z_i` is quasi-separated and `Z_i` is affine, hence a
 quasi-separated scheme. This is the exact mirror of `compactSpace_baseChange_obj`. -/
 instance quasiSeparatedSpace_baseChange_obj [QuasiSeparated X.hom] (i : Iᵒᵖ) :
-    QuasiSeparatedSpace ((baseChange T X Z).obj i) :=
+    QuasiSeparatedSpace ((BaseChangeAlgebraSystem.baseChange T X Z).obj i) :=
   have : QuasiSeparatedSpace ((Z.obj i).left : Scheme.{u}) := inferInstance
   @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ _ _
     (quasiSeparated_baseChange_fst T X Z i)
 
-variable (cY : Cone (baseChange T X Z)) (hcY : IsLimit cY)
+variable (cY : Cone (BaseChangeAlgebraSystem.baseChange T X Z)) (hcY : IsLimit cY)
 
 include hcY in
 /-- **The limit `Y` of the system of base changes is a quasi-compact scheme** when `X ⟶ T` is
@@ -707,7 +707,7 @@ quasi-compact: the transitions of the system are affine (`isAffineHom_baseChange
 legs of the limit cone are affine, and the levels are quasi-compact. -/
 @[ega "III 6.9.4" "more general"]
 theorem compactSpace_limit_baseChange [QuasiCompact X.hom] : CompactSpace cY.pt :=
-  AlgebraicGeometry.Scheme.compactSpace_of_isLimit (baseChange T X Z) cY hcY
+  AlgebraicGeometry.Scheme.compactSpace_of_isLimit (BaseChangeAlgebraSystem.baseChange T X Z) cY hcY
 
 include hcY in
 /-- **The limit `Y` of the system of base changes is a quasi-separated scheme** when `X ⟶ T` is
@@ -717,11 +717,11 @@ theorem quasiSeparatedSpace_limit_baseChange [QuasiSeparated X.hom] :
     QuasiSeparatedSpace cY.pt := by
   obtain ⟨i⟩ : Nonempty Iᵒᵖ := inferInstance
   have : IsAffineHom (cY.π.app i) :=
-    AlgebraicGeometry.isAffineHom_π_app (baseChange T X Z) cY hcY i
+    AlgebraicGeometry.isAffineHom_π_app (BaseChangeAlgebraSystem.baseChange T X Z) cY hcY i
   exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (cY.π.app i)
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u})
-  (hD : ∀ i, B.Contains ((baseChange T X Z).obj i)) (hY : B.Contains cY.pt)
+  (hD : ∀ i, B.Contains ((BaseChangeAlgebraSystem.baseChange T X Z).obj i)) (hY : B.Contains cY.pt)
 
 /-! ### The candidate covering set -/
 
@@ -809,7 +809,7 @@ quasi-compact sheaves is quasi-compact. -/
 theorem isQuasiCompact_mem_bcCoveringSet
     {K : Sheaf (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck (Type (u + 1))}
     (hK : K ∈ bcCoveringSet T X Z cY hcY B hD hY) :
-    Sheaf.IsQuasiCompact K :=
+    CategoryTheory.Sheaf.IsQuasiCompact K :=
   isQuasiCompact_of_finiteCoproductSheafifiedYoneda
     (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck Set.univ
     (fun W _ => bcHasFiniteCoverRefinements_univ T X Z cY hcY B hD hY W) hK
@@ -833,8 +833,8 @@ theorem bcCoversTop_univ [QuasiCompact X.hom] [QuasiSeparated X.hom] :
     ∃ (m : ℕ) (U : Fin m → bcLimitSiteGen T X Z cY hcY B hD hY),
       (∀ i, U i ∈ (Set.univ : Set (bcLimitSiteGen T X Z cY hcY B hD hY))) ∧
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i => terminal.from
-            ((Sheaf.sheafifiedYoneda
+          (Limits.Sigma.desc fun i => terminal.from
+            ((CategoryTheory.Sheaf.sheafifiedYoneda
               (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).obj (U i))) := by
   classical
   have : CompactSpace cY.pt := compactSpace_limit_baseChange T X Z cY hcY
@@ -855,7 +855,7 @@ theorem bcCoversTop_univ [QuasiCompact X.hom] [QuasiSeparated X.hom] :
   have : Finite κ := hκ
   let e : κ ≃ Fin (Nat.card κ) := Finite.equivFin κ
   refine ⟨Nat.card κ, fun i => W (e.symm i), fun _ => Set.mem_univ _, ?_⟩
-  refine Sheaf.isLocallySurjective_sigmaDesc_of_exists_section _ ?_
+  refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_of_exists_section _ ?_
   intro V s
   refine ⟨Sieve.ofObjects (fun i => W (e.symm i)) V, ?_, ?_⟩
   · refine GrothendieckTopology.superset_covering _ ?_ (hTop.coversTop V)
@@ -866,10 +866,10 @@ theorem bcCoversTop_univ [QuasiCompact X.hom] [QuasiSeparated X.hom] :
     exact hk
   · intro V' g hg
     obtain ⟨i, ⟨h⟩⟩ := (Sieve.mem_ofObjects_iff _ _).1 hg
-    refine ⟨i, ((Sheaf.sheafifiedYoneda
+    refine ⟨i, ((CategoryTheory.Sheaf.sheafifiedYoneda
       (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).obj (W (e.symm i))).obj.map h.op
-      (Sheaf.tautologicalSection _ (W (e.symm i))), ?_⟩
-    exact (Sheaf.subsingleton_terminalSheaf_obj
+      (CategoryTheory.Sheaf.tautologicalSection _ (W (e.symm i))), ?_⟩
+    exact (CategoryTheory.Sheaf.subsingleton_terminalSheaf_obj
       (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck V').elim _ _
 
 /-! ### Covering sieves of the raised site from jointly surjective families -/
@@ -929,23 +929,23 @@ theorem bcEqualizer_univ {U U' : bcLimitSiteGen T X Z cY hcY B hD hY} (a b : U �
     ∃ (m : ℕ) (V : Fin m → bcLimitSiteGen T X Z cY hcY B hD hY),
       (∀ i, V i ∈ (Set.univ : Set (bcLimitSiteGen T X Z cY hcY B hD hY))) ∧
         ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
-        Sheaf.IsLocallySurjective (Sigma.desc fun i =>
+        Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
           equalizer.lift
-            (f := (Sheaf.sheafifiedYoneda
+            (f := (CategoryTheory.Sheaf.sheafifiedYoneda
               (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).map a)
-            (g := (Sheaf.sheafifiedYoneda
+            (g := (CategoryTheory.Sheaf.sheafifiedYoneda
               (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).map b)
-            ((Sheaf.sheafifiedYoneda
+            ((CategoryTheory.Sheaf.sheafifiedYoneda
               (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).map (p i)) (by
               simpa only [Functor.map_comp] using
-                congrArg (Sheaf.sheafifiedYoneda
+                congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                   (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).map (hp i))) := by
   refine ⟨1, fun _ => AsSmall.up.obj
       (equalizerObj B cY.pt hY (AsSmall.down.map a) (AsSmall.down.map b)),
     fun _ => Set.mem_univ _,
     fun _ => ⟨equalizerHom B cY.pt hY (AsSmall.down.map a) (AsSmall.down.map b)⟩,
     fun _ => ULift.ext (equalizerHom_comp B cY.pt hY _ _), ?_⟩
-  refine Sheaf.isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering a b _ _
+  refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering a b _ _
     (fun _ => ULift.ext (equalizerHom_comp B cY.pt hY _ _)) ?_
   intro Y' α hα
   refine ⟨⊤, (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck.top_mem Y', ?_⟩
@@ -977,11 +977,11 @@ theorem bcProduct_univ [QuasiCompact X.hom] [QuasiSeparated X.hom]
     ∃ (m : ℕ) (V : Fin m → bcLimitSiteGen T X Z cY hcY B hD hY),
       (∀ i, V i ∈ (Set.univ : Set (bcLimitSiteGen T X Z cY hcY B hD hY))) ∧
         ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
-        Sheaf.IsLocallySurjective (Sigma.desc fun i =>
+        Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
           prod.lift
-            ((Sheaf.sheafifiedYoneda
+            ((CategoryTheory.Sheaf.sheafifiedYoneda
               (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).map (p i))
-            ((Sheaf.sheafifiedYoneda
+            ((CategoryTheory.Sheaf.sheafifiedYoneda
               (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck).map (q i))) := by
   classical
   have : CompactSpace cY.pt := compactSpace_limit_baseChange T X Z cY hcY
@@ -990,7 +990,7 @@ theorem bcProduct_univ [QuasiCompact X.hom] [QuasiSeparated X.hom]
     exists_prodCover_factorization B cY.pt hY (AsSmall.down.obj U) (AsSmall.down.obj U')
   refine ⟨m, fun i => AsSmall.up.obj (V₀ i), fun _ => Set.mem_univ _,
     fun i => ⟨p₀ i⟩, fun i => ⟨q₀ i⟩, ?_⟩
-  refine Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering
+  refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering
     (J := (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck) _ _ _ ?_
   intro Y' α β
   choose idx Wj wj rj hpj hqj hzj using

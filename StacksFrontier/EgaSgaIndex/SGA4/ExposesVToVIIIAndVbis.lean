@@ -386,7 +386,7 @@ add_to_sga "4 VI 1.22.1" "small étale site X_et" AlgebraicGeometry.Scheme.small
 add_to_sga "4 VI 1.24.2" CategoryTheory.IsFinitelyPresentable
 add_to_sga "4 VI 1.24.2" CategoryTheory.ObjectProperty.isFinitelyPresentable
 add_to_sga "4 VI 1.24.2" CategoryTheory.Retract
-add_to_sga "4 VI 1.24.2" "partial" CategoryTheory.Retract.idem
+add_to_sga "4 VI 1.24.2" "partial" Stacks.CategoryTheory.Retract.idem
 add_to_sga "4 VI 1.24.2" CategoryTheory.isCardinalPresentable
 add_to_sga "4 VI 1.24.2" CategoryTheory.isFinitelyPresentable_iff_preservesFilteredColimitsOfSize
 add_to_sga "4 VI 1.30" CategoryTheory.IsNoetherianObject
@@ -736,7 +736,7 @@ add_to_sga "4 Vbis 2.2.5" "partial" CategoryTheory.Adjunction.fullyFaithfulLOfCo
 add_to_sga "4 Vbis 2.2.5" "partial" CategoryTheory.Adjunction.fullyFaithfulLOfIsIsoUnit
 add_to_sga "4 Vbis 2.2.5" "partial" CategoryTheory.Adjunction.instIsIsoAppUnitOfFullOfFaithful
 add_to_sga "4 Vbis 2.2.5" "partial" CategoryTheory.Adjunction.unit_isIso_of_L_fully_faithful
-add_to_sga "4 Vbis 2.3.2" "more general" HomologicalComplex₂.DoubleComplex.toHomologicalComplex₂
+add_to_sga "4 Vbis 2.3.2" "more general" Stacks.HomologicalComplex₂.DoubleComplex.toHomologicalComplex₂
 add_to_sga "4 Vbis 2.3.3" DerivedCategory.Plus.Qh
 add_to_sga "4 Vbis 2.3.3" "(A)" DerivedCategory.Plus.instIsLocalizationPlusQhQuasiIso
 add_to_sga "4 Vbis 2.3.3" "more general" HomotopyCategory.instIsTriangulatedIntUpMapHomotopyCategory
@@ -755,7 +755,7 @@ add_to_sga "4 Vbis 2.4.9" "partial" CategoryTheory.Adjunction.instIsIsoAppUnitOf
 add_to_sga "4 Vbis 2.4.9" "partial" CategoryTheory.Adjunction.unit_isIso_of_L_fully_faithful
 add_to_sga "4 Vbis 2.5.1" "more general" CategoryTheory.FilteredObject
 add_to_sga "4 Vbis 2.5.1" "more general" CategoryTheory.FilteredObject.Hom
-add_to_sga "4 Vbis 2.5.1" "partial" CategoryTheory.FilteredObject.preadditive
+add_to_sga "4 Vbis 2.5.1" "partial" Stacks.CategoryTheory.FilteredObject.preadditive
 add_to_sga "4 Vbis 2.5.1" "more general" HomotopyCategory.instIsTriangulatedIntUp
 add_to_sga "4 Vbis 2.5.1" "partial" HomotopyCategory.instPretriangulatedIntUp
 add_to_sga "4 Vbis 2.5.1" "partial" HomotopyCategory.plus

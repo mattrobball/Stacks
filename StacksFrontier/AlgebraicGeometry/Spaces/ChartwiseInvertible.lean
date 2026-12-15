@@ -47,25 +47,27 @@ is needed, not every étale chart of `X`.
 * [Stacks Project, Tag 0E6R](https://stacks.math.columbia.edu/tag/0E6R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Invertibility of a quasi-coherent module is read on an étale covering by schemes.** Let
 `F` be a quasi-coherent `𝒪_X`-module and `cᵢ : Vᵢ → X` an étale covering of `X` by schemes of
 the site. If every pullback `AlgebraicGeometry.Space.baseChangeModule F Vᵢ cᵢ` is an invertible
 `𝒪_{Vᵢ}`-module, then `F` is invertible. -/
 theorem isInvertibleModule_of_isEtaleCovering_baseChangeModule (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) {I : Type v}
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {I : Type v}
     (V : I → BigFppfOver B S hS) (c : ∀ i, yoneda.obj (V i) ⟶ X.obj)
     (hc : IsEtaleCovering B S hS (fun i ↦ yoneda.obj (V i)) c)
     (h : ∀ i, Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj (V i))
@@ -86,7 +88,7 @@ theorem isInvertibleModule_of_isEtaleCovering_baseChangeModule (X : AlgebraicSpa
 conclusion spelled as the invertibility hypothesis `hωinv` of
 `CurveFamily.hasNoRationalTailNoRationalBridge_iff_exists_isRelativelyAmple_of`. -/
 theorem isInvertible_of_isEtaleCovering_baseChangeModule (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) {I : Type v}
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {I : Type v}
     (V : I → BigFppfOver B S hS) (c : ∀ i, yoneda.obj (V i) ⟶ X.obj)
     (hc : IsEtaleCovering B S hS (fun i ↦ yoneda.obj (V i)) c)
     (h : ∀ i, Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj (V i))
@@ -101,12 +103,13 @@ theorem isInvertible_of_isEtaleCovering_baseChangeModule (X : AlgebraicSpaces B 
 sheaves of an object of `D_QCoh(𝒪_X)` (Stacks 071X) are quasi-coherent by definition; here in
 degree `-1`, at `AlgebraicGeometry.Space.affineRelativeDualizingComplex`. -/
 theorem isQuasicoherentOnSite_affineRelativeDualizingSheaf {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hfp : IsFinitePresentation B S hS f.hom)
     (hY : IsAffineSpace B S hS Y.obj) :
-    (affineRelativeDualizingSheaf hZ f hfp hY).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (affineRelativeDualizingSheaf hZ f hfp hY)) :=
   (affineRelativeDualizingComplex hZ f hfp hY).property (-1)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

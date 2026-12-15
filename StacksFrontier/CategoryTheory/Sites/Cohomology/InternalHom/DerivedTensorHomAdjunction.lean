@@ -74,9 +74,10 @@ be an adjunction with a fixed *source*, and `RSheafHom(−, Z)` has no left adjo
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -207,3 +208,4 @@ instance commShift_derivedTensorHomAdjunction :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

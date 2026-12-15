@@ -58,6 +58,7 @@ The index `n = 0` is not excluded: there `I ^ 0 = ⊤`, the ring `R / I ^ 0` is 
 spectrum is empty, so the hypothesis at `n = 0` carries no information and is not used.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
@@ -206,3 +207,4 @@ theorem exists_section_of_mono_of_forall_section_quotient_maximalIdeal_pow {R : 
 end AlgebraicGeometry
 
 end
+end Stacks

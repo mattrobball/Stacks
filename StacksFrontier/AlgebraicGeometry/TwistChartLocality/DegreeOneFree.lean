@@ -107,17 +107,17 @@ public theorem coe_awayUnit_zpow_eq_mk_exp (f : A) (t : ℤ) :
 /-- The numerator `f ^ a` is homogeneous of the degree the `t`-th twist asks of a fraction with
 denominator `f ^ b`. This is where `f` being of degree one is used. -/
 public theorem pow_numExp_mem_twistGrading (hf : f ∈ 𝒜 1) (t : ℤ) :
-    f ^ numExp t ∈ twistGrading (S := A) 𝒜 t (denExp t • (1 : ℤ)) := by
+    f ^ numExp t ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t (denExp t • (1 : ℤ)) := by
   have h : (denExp t • (1 : ℤ)) + t = (numExp t : ℤ) := by
     rw [nsmul_eq_mul, mul_one, numExp_eq]; ring
-  rw [twistGrading_apply, h, integerGrading_natCast, mem_homogeneousSubmodule]
+  rw [ProjectiveSpectrum.Proj.twistGrading_apply, h, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
   simpa using SetLike.pow_mem_graded (numExp t) hf
 
 /-- **The generator of the chart sections of the `t`-th twist**, the homogeneous fraction
 `f ^ a / f ^ b` with `a - b = t`. -/
 public def twistGen (hf : f ∈ 𝒜 1) (t : ℤ) :
-    GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f :=
-  degreeZeroFraction 𝒜 (twistGrading (S := A) 𝒜 t) hf (denExp t) (f ^ numExp t)
+    GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f :=
+  ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) hf (denExp t) (f ^ numExp t)
     (pow_numExp_mem_twistGrading 𝒜 hf t)
 
 /-- **The generator is the integer power `f ^ t`**, read in the base-change model. -/
@@ -168,7 +168,7 @@ homogeneous of degree one: the basis of the base-change model, transported along
 identification of the two models. -/
 public def twistDegreeZeroBasis (hf : f ∈ 𝒜 1) (t : ℤ) :
     Module.Basis Unit (Away 𝒜 f)
-      (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f) :=
+      (GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f) :=
   (twistAwayBasis 𝒜 hf t).map (twistAwayEquiv 𝒜 hf t).symm
 
 /-- **The basis vector of the chart-sections model is the generator.** -/
@@ -182,7 +182,7 @@ public theorem twistDegreeZeroBasis_apply (hf : f ∈ 𝒜 1) (t : ℤ) (u : Uni
 of degree one. -/
 public theorem free_twistDegreeZero (hf : f ∈ 𝒜 1) (t : ℤ) :
     Module.Free (Away 𝒜 f)
-      (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f) :=
+      (GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f) :=
   Module.Free.of_basis (twistDegreeZeroBasis 𝒜 hf t)
 
 end Stacks.AlgebraicGeometry.TwistChartDegreeOne

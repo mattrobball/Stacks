@@ -72,9 +72,10 @@ graded opposite Koszul algebras must never be applied to an element.
   structure a homomorphism of differential graded algebras provides.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite DifferentialGraded.Bimodule
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite DifferentialGraded.Bimodule
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -150,8 +151,8 @@ theorem nonempty_iso_of_isDerivedLimit_powKoszulTensorBalanceRegular
     [HasProduct fun n : ℕ => (powRegularTower f ht).obj (op n)]
     [HasProduct fun n : ℕ => (powRegularBaseTower f ht).obj (op n)]
     (K K' : derivedCategory' (oppAlgebra (powAlgebra f t)))
-    (hK : Pretriangulated.IsDerivedLimit (powRegularTower f ht) K)
-    (hK' : Pretriangulated.IsDerivedLimit (powRegularBaseTower f ht) K') :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (powRegularTower f ht) K)
+    (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit (powRegularBaseTower f ht) K') :
     Nonempty (K ≅ K') :=
   nonempty_iso_of_isDerivedLimit_powKoszulTensorBalance f ht
     (powRegularBimoduleSystem f ht).toBimoduleSystem (powRegularBimoduleTrans f ht)
@@ -160,3 +161,4 @@ theorem nonempty_iso_of_isDerivedLimit_powKoszulTensorBalanceRegular
 end Koszul
 
 end
+end Stacks

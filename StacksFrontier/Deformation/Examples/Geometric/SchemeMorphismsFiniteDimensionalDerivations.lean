@@ -41,9 +41,10 @@ category of `X` ([Stacks Project, Tag 0DY9]).
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -53,8 +54,8 @@ namespace Deformation.Examples
 model of the derived category: its cohomology is the module itself in degree zero and zero in
 every other degree. -/
 theorem derivedCategoryBBounded_singleFunctor_isCoherent (Z : Scheme.{u})
-    [HasDerivedCategory Z.Modules] (F : Z.Modules) (hF : F.IsCoherent) :
-    DerivedCategoryB.derivedCategoryBBounded (fun M : Z.Modules => M.IsCoherent)
+    [HasDerivedCategory Z.Modules] (F : Z.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    DerivedCategoryB.derivedCategoryBBounded (fun M : Z.Modules => (Root.SheafOfModules.IsCoherent M))
       ((DerivedCategory.singleFunctor Z.Modules 0).obj F) := by
   have e : ∀ i : ℤ, (DerivedCategory.homologyFunctor Z.Modules i).obj
       ((DerivedCategory.singleFunctor Z.Modules 0).obj F) ≅
@@ -70,7 +71,7 @@ theorem derivedCategoryBBounded_singleFunctor_isCoherent (Z : Scheme.{u})
   · subst hn
     exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
       (e 0 ≪≫ HomologicalComplex.singleObjHomologySelfIso _ _ _)
-  · exact ProperCoherentFiniteType.isCoherent_of_isZero (hzero n hn)
+  · exact AlgebraicGeometry.ProperCoherentFiniteType.isCoherent_of_isZero (hzero n hn)
 
 /-- **On a scheme proper over a field `k`, the maps between two coherent modules form a finite
 dimensional `k`-vector space**, for the `k`-structure `AlgebraicGeometry.modulesLinear` induced
@@ -78,10 +79,10 @@ by the structure morphism. Placing the modules in degree zero embeds `Hom(F, G)`
 into `Ext⁰(F, G)`, which is finite dimensional by [Stacks Project, Tag 0D0D]. -/
 theorem finiteDimensional_hom_of_isCoherent_of_isProper {k : Type u} [Field k]
     (Z : Over (Spec (CommRingCat.of k))) [IsProper Z.hom] (F G : Z.left.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) :
-    letI : Module k (F ⟶ G) := (modulesLinear k Z).homModule F G
+    (hF : (Root.SheafOfModules.IsCoherent F)) (hG : (Root.SheafOfModules.IsCoherent G)) :
+    letI : Module k (F ⟶ G) := (AlgebraicGeometry.modulesLinear k Z).homModule F G
     FiniteDimensional k (F ⟶ G) := by
-  let : Linear k Z.left.Modules := modulesLinear k Z
+  let : Linear k Z.left.Modules := AlgebraicGeometry.modulesLinear k Z
   let : HasDerivedCategory Z.left.Modules := HasDerivedCategory.standard _
   have hFb := derivedCategoryBBounded_singleFunctor_isCoherent Z.left F hF
   have hGb := derivedCategoryBBounded_singleFunctor_isCoherent Z.left G hG
@@ -89,7 +90,7 @@ theorem finiteDimensional_hom_of_isCoherent_of_isProper {k : Type u} [Field k]
     ((DerivedCategory.singleFunctor Z.left.Modules 0).obj F)
     ((DerivedCategory.singleFunctor Z.left.Modules 0).obj G) ⟨hFb.1.2, hFb.2⟩
     ⟨hGb.1.1, hGb.2⟩ 0
-  let φ : (F ⟶ G) →ₗ[k] DerivedCategory.Ext ((DerivedCategory.singleFunctor Z.left.Modules 0).obj F)
+  let φ : (F ⟶ G) →ₗ[k] CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor Z.left.Modules 0).obj F)
       ((DerivedCategory.singleFunctor Z.left.Modules 0).obj G) 0 :=
     { toFun := fun g => ShiftedHom.mk₀ (0 : ℤ) rfl ((DerivedCategory.singleFunctor _ 0).map g)
       map_add' := fun a b => by
@@ -119,28 +120,29 @@ theorem finiteDimensional_schemeMorphismDerivations [IsProper f] [IsProper pY] :
   have : IsProper Z.hom := ‹IsProper pY›
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian pY
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ pY)
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have hG : ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf)).IsCoherent :=
-    ProperCoherenceWitness.isCoherent_pushforward f _
-  have hF : (Scheme.Hom.relativeDifferentials pY).IsCoherent :=
-    Scheme.Hom.isCoherent_relativeDifferentials pY
-  let : Module k (Scheme.Hom.relativeDifferentials pY ⟶
+  have hG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))) :=
+    AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _
+  have hF : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pY)) :=
+    AlgebraicGeometry.Scheme.Hom.isCoherent_relativeDifferentials pY
+  let : Module k (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pY ⟶
       (Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf)) :=
-    (modulesLinear k Z).homModule _ _
+    (AlgebraicGeometry.modulesLinear k Z).homModule _ _
   have := finiteDimensional_hom_of_isCoherent_of_isProper Z _ _ hF hG
   let : Module k (Stacks.Sheaves.RingedSpaceDifferentials.moduleOfDifferentials
       pY.toLRSHom.toShHom ⟶ schemeMorphismPushforwardStructureSheaf f) :=
-    (modulesLinear k (Over.mk pY)).homModule _ _
-  let : Linear k Y.Modules := modulesLinear k Z
-  let e₁ : (Scheme.Hom.relativeDifferentials pY ⟶
+    (AlgebraicGeometry.modulesLinear k (Over.mk pY)).homModule _ _
+  let : Linear k Y.Modules := AlgebraicGeometry.modulesLinear k Z
+  let e₁ : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pY ⟶
       (Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf)) ≃ₗ[k]
       (Stacks.Smooth.cotangentSheaf pY ⟶
         (Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf)) :=
-    Linear.homCongr k (Scheme.Hom.cotangentSheafIso pY) (Iso.refl _)
+    Linear.homCongr k (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso pY) (Iso.refl _)
   exact Module.Finite.equiv (e₁.trans (schemeMorphismDerivationsLinearEquiv f pY
     (SheafOfModules.unit (structureSheafRing X.toRingedSpace))).symm)
 
 end Deformation.Examples
 
 end
+end Stacks

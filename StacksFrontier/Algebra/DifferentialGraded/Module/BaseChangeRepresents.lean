@@ -35,13 +35,15 @@ No flatness of `R'` over `R` is assumed.
 * [Stacks Project, Tag 09KP](https://stacks.math.columbia.edu/tag/09KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 /-- A quasi-isomorphism between K-flat complexes remains a quasi-isomorphism after tensoring on
 the right with any complex `K` and taking the total complex. -/
@@ -149,3 +151,4 @@ theorem isIso_derivedBaseChangeCounit_app_of_kFlat
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

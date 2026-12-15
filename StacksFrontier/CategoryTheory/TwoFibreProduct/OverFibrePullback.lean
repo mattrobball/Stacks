@@ -57,16 +57,18 @@ why the two sets of names coexist:
 * [Stacks Project, Tag 0CMT](https://stacks.math.columbia.edu/tag/0CMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
   (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮)
 
 section FibrePullback
@@ -80,29 +82,29 @@ variable [p𝒳.IsFibered] [p𝒴.IsFibered]
 2-fibre product. -/
 noncomputable abbrev pullbackHomFst :
     (Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P f).val.x ⟶ P.val.x :=
-  (Functor.IsPreFibered.pullbackMap P.property f).a
+  (CategoryTheory.Functor.IsPreFibered.pullbackMap P.property f).a
 
 /-- The `𝒴`-component of the chosen cartesian lift of `f` at an object of the fibre of the
 2-fibre product. -/
 noncomputable abbrev pullbackHomSnd :
     (Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P f).val.y ⟶ P.val.y :=
-  (Functor.IsPreFibered.pullbackMap P.property f).b
+  (CategoryTheory.Functor.IsPreFibered.pullbackMap P.property f).b
 
 /-- The `𝒳`-component of the chosen cartesian lift of `f` lies over `f`. -/
 instance isHomLift_pullbackHomFst :
     p𝒳.IsHomLift f (pullbackHomFst p𝒳 p𝒴 p𝒮 F G P f) :=
-  isHomLift_a (Functor.IsPreFibered.pullbackMap P.property f) f inferInstance
+  isHomLift_a (CategoryTheory.Functor.IsPreFibered.pullbackMap P.property f) f inferInstance
 
 /-- The `𝒴`-component of the chosen cartesian lift of `f` lies over `f`. -/
 instance isHomLift_pullbackHomSnd :
     p𝒴.IsHomLift f (pullbackHomSnd p𝒳 p𝒴 p𝒮 F G P f) :=
-  isHomLift_b (Functor.IsPreFibered.pullbackMap P.property f) f inferInstance
+  isHomLift_b (CategoryTheory.Functor.IsPreFibered.pullbackMap P.property f) f inferInstance
 
 /-- **The `𝒳`-component of a chosen pullback in the 2-fibre product is a chosen pullback in
 `𝒳`.** Both carry a cartesian lift of `f` into the `𝒳`-component of the target: the chosen one by
 construction, and the component of the chosen lift of `f` in the 2-fibre product because `p𝒳` is
 fibred in groupoids, so that *every* morphism of `𝒳` over `f` is strongly cartesian. -/
-noncomputable def pullbackFiberFstIsoOfFiberedInGroupoids (h𝒳 : p𝒳.IsFiberedInGroupoids) :
+noncomputable def pullbackFiberFstIsoOfFiberedInGroupoids (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) :
     ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG V).obj
         (Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P f)).fst ≅
       Functor.pullbackFiber p𝒳
@@ -110,19 +112,19 @@ noncomputable def pullbackFiberFstIsoOfFiberedInGroupoids (h𝒳 : p𝒳.IsFiber
   haveI : p𝒳.IsStronglyCartesian f (pullbackHomFst p𝒳 p𝒴 p𝒮 F G P f) :=
     h𝒳.isStronglyCartesian_homLift f (pullbackHomFst p𝒳 p𝒴 p𝒮 F G P f)
   Functor.fiberIsoOfCartesian f (pullbackHomFst p𝒳 p𝒴 p𝒮 F G P f)
-    (Functor.IsPreFibered.pullbackMap
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap
       ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U).obj P).fst.property f)
-    inferInstance (Functor.IsPreFibered.pullbackMap.IsCartesian _ f)
+    inferInstance (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ f)
 
 omit [p𝒴.IsFibered] in
 /-- The comparison of
 `CategoryTheory.TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids` factors the
 `𝒳`-component of the chosen lift of `f` through the chosen `𝒳`-lift of `f`. -/
 @[reassoc (attr := simp)]
-lemma pullbackFiberFstIsoOfFiberedInGroupoids_hom_fac (h𝒳 : p𝒳.IsFiberedInGroupoids) :
-    Functor.Fiber.fiberInclusion.map
+lemma pullbackFiberFstIsoOfFiberedInGroupoids_hom_fac (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) :
+    CategoryTheory.Functor.Fiber.fiberInclusion.map
           (pullbackFiberFstIsoOfFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G hF hG P f h𝒳).hom ≫
-        Functor.IsPreFibered.pullbackMap
+        CategoryTheory.Functor.IsPreFibered.pullbackMap
           ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U).obj P).fst.property f =
       pullbackHomFst p𝒳 p𝒴 p𝒮 F G P f :=
   have : p𝒳.IsStronglyCartesian f (pullbackHomFst p𝒳 p𝒴 p𝒮 F G P f) :=
@@ -132,7 +134,7 @@ lemma pullbackFiberFstIsoOfFiberedInGroupoids_hom_fac (h𝒳 : p𝒳.IsFiberedIn
 /-- **The `𝒴`-component of a chosen pullback in the 2-fibre product is a chosen pullback in
 `𝒴`**, by the argument of
 `CategoryTheory.TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids` on the other side. -/
-noncomputable def pullbackFiberSndIsoOfFiberedInGroupoids (h𝒴 : p𝒴.IsFiberedInGroupoids) :
+noncomputable def pullbackFiberSndIsoOfFiberedInGroupoids (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) :
     ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG V).obj
         (Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P f)).snd ≅
       Functor.pullbackFiber p𝒴
@@ -140,19 +142,19 @@ noncomputable def pullbackFiberSndIsoOfFiberedInGroupoids (h𝒴 : p𝒴.IsFiber
   haveI : p𝒴.IsStronglyCartesian f (pullbackHomSnd p𝒳 p𝒴 p𝒮 F G P f) :=
     h𝒴.isStronglyCartesian_homLift f (pullbackHomSnd p𝒳 p𝒴 p𝒮 F G P f)
   Functor.fiberIsoOfCartesian f (pullbackHomSnd p𝒳 p𝒴 p𝒮 F G P f)
-    (Functor.IsPreFibered.pullbackMap
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap
       ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U).obj P).snd.property f)
-    inferInstance (Functor.IsPreFibered.pullbackMap.IsCartesian _ f)
+    inferInstance (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ f)
 
 omit [p𝒳.IsFibered] in
 /-- The comparison of
 `CategoryTheory.TwoFibreProductOver.pullbackFiberSndIsoOfFiberedInGroupoids` factors the
 `𝒴`-component of the chosen lift of `f` through the chosen `𝒴`-lift of `f`. -/
 @[reassoc (attr := simp)]
-lemma pullbackFiberSndIsoOfFiberedInGroupoids_hom_fac (h𝒴 : p𝒴.IsFiberedInGroupoids) :
-    Functor.Fiber.fiberInclusion.map
+lemma pullbackFiberSndIsoOfFiberedInGroupoids_hom_fac (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) :
+    CategoryTheory.Functor.Fiber.fiberInclusion.map
           (pullbackFiberSndIsoOfFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G hF hG P f h𝒴).hom ≫
-        Functor.IsPreFibered.pullbackMap
+        CategoryTheory.Functor.IsPreFibered.pullbackMap
           ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U).obj P).snd.property f =
       pullbackHomSnd p𝒳 p𝒴 p𝒮 F G P f :=
   have : p𝒴.IsStronglyCartesian f (pullbackHomSnd p𝒳 p𝒴 p𝒮 F G P f) :=
@@ -164,3 +166,4 @@ end FibrePullback
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

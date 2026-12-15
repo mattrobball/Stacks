@@ -51,9 +51,10 @@ complex on `ULift R`.  `Dualizing.uliftRestrictLinearEquiv` strips it on the sou
 * [Stacks Project, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -70,7 +71,7 @@ This is [Stacks, Tag 06XS] at `n = 0`, `a = a' = b = 0`: `M[0]` lies in `D^{≤ 
 lies in `D^{≥ 0}(R)`, so taking cohomology in degree `0` is a bijection on `Ext^0`, and it is
 `R`-linear by `Dualizing.extremalExtLinearEquiv`. -/
 noncomputable def extZeroSingleLinearEquiv {R : Type u} [CommRing R] (M N : ModuleCat.{u} R) :
-    DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)
+    CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N) 0 ≃ₗ[R] (M →ₗ[R] N) :=
   (extremalExtLinearEquiv ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N) 0 0 0 0 (by norm_num)
@@ -95,7 +96,7 @@ noncomputable def derivedHomHomologyLinearEquivExtStandard {R A : Type u} [CommR
     ((ModuleCat.restrictScalars.{u} f).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
           ((derivedHom.{u, u, u} f).obj K))) ≃ₗ[R]
-      DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
+      CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         ((ModuleCat.restrictScalars.{u} f).obj (ModuleCat.of A (ULift.{u} A)))) K q :=
   (derivedCoextendScalarsHomologyLinearEquivExt f (derivedHom.{u, u, u} f)
     ((coextendScalarsToDerivedCategory f).totalRightDerivedUnit DerivedCategory.Qh
@@ -140,3 +141,4 @@ noncomputable def derivedHomHomologyZeroLinearEquivDual {R A : Type u} [CommRing
 end Dualizing
 
 end
+end Stacks

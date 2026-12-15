@@ -33,6 +33,7 @@ holds when that ring is Noetherian, adic, complete and separated
 * [Stacks Project, Tag 0AMZ](https://stacks.math.columbia.edu/tag/0AMZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **The closure of an ideal is itself in a Noetherian ring which is adic, complete and
@@ -51,7 +52,7 @@ namespace TopologicalRing
 
 section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable {A B R C : Type*} [CommRing A] [CommRing B] [CommRing R] [CommRing C]
   [Algebra A B] [Algebra A R] [Algebra A C]
@@ -97,3 +98,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

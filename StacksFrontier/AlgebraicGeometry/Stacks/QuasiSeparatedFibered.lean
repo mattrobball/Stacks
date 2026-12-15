@@ -58,19 +58,21 @@ is not an object of the 2-category `AlgebraicGeometry.Stack.AlgebraicStacks` of 
 * [Stacks Project, Tag 0DLZ](https://stacks.math.columbia.edu/tag/0DLZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Affine
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids which is affine in the sense of Stacks 04XB is
 quasi-compact in that sense: an affine morphism of algebraic spaces is quasi-compact. -/
@@ -90,7 +92,7 @@ end Affine
 
 section Fibered
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S` is
 *quasi-separated* when its relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_{f, 𝒴, f} 𝒳` is representable by
@@ -163,3 +165,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

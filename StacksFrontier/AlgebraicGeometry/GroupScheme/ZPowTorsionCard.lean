@@ -93,7 +93,7 @@ noncomputable section
 /-- **The rational points killed by `d` are the sections of the fibre of `[d]` over the unit.** -/
 def powEqOneEquivSections (d : ℤ) :
     {a : 𝟙_ (Over (Spec (.of k))) ⟶ A // a ^ d = 1} ≃
-      {σ : Spec (CommRingCat.of k) ⟶ pullback ((𝟙 A : A ⟶ A) ^ d).left η[A].left //
+      {σ : Spec (CommRingCat.of k) ⟶ Limits.pullback ((𝟙 A : A ⟶ A) ^ d).left η[A].left //
         σ ≫ pullback.snd _ _ = 𝟙 _} where
   toFun a := ⟨pullback.lift a.val.left (𝟙 _) (by
       rw [← Over.comp_left, comp_zpow_id, a.property, one_eq_unit, Category.id_comp]),

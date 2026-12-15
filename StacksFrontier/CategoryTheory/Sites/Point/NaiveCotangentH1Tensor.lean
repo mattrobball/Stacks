@@ -166,7 +166,7 @@ theorem h1Tensor_tmul (X : C) (s : ToType (B.obj (op X))) (h : H1Cotangent R Γ)
 
 /-- Restriction of tensors along `g : Y ⟶ X`. -/
 abbrev restrictTensor {X Y : C} (g : Y ⟶ X) :=
-  Point.restrictTensor B ε hε (H1Cotangent R Γ) g
+  CategoryTheory.GrothendieckTopology.Point.restrictTensor B ε hε (H1Cotangent R Γ) g
 
 include hρ in
 omit [LocallySmall.{w} C] in
@@ -181,7 +181,7 @@ theorem h1Tensor_restrict {X Y : C} (g : Y ⟶ X)
   let := algX A B a Y
   induction t using TensorProduct.inductionOn with
   | tmul s h =>
-    rw [Point.restrictTensor_tmul, h1Tensor_tmul, h1Tensor_tmul]
+    rw [CategoryTheory.GrothendieckTopology.Point.restrictTensor_tmul, h1Tensor_tmul, h1Tensor_tmul]
     refine Eq.trans ?_ (NaiveCotangent.h1CotangentMapOfSquare_smul _ _ _ s _).symm
     exact congrArg (_ • ·) (h1Map_restrict A B a R Γ ρ hρ ε hε hsq g h).symm
   | add x y hx hy => simp only [map_add, hx, hy]
@@ -289,7 +289,7 @@ theorem stalkBaseChange_tmul (X : C) (x : Φ.fiber.obj X)
 
 /-- The germ map on tensors. -/
 abbrev germTensor (X : C) (x : Φ.fiber.obj X) :=
-  Point.germTensor Φ B ε εΦ hεΦ (H1Cotangent R Γ) X x
+  CategoryTheory.GrothendieckTopology.Point.germTensor Φ B ε εΦ hεΦ (H1Cotangent R Γ) X x
 
 omit [LocallySmall.{w} C] in
 /-- **`τ` at the point is the base change map of the point.** -/
@@ -304,7 +304,7 @@ theorem germH1_h1Tensor (X : C) (x : Φ.fiber.obj X)
   let := algΦ A B a Φ
   induction t using TensorProduct.inductionOn with
   | tmul s h =>
-    rw [h1Tensor_tmul, Point.germTensor_tmul, stalkBaseChange_tmul]
+    rw [h1Tensor_tmul, CategoryTheory.GrothendieckTopology.Point.germTensor_tmul, stalkBaseChange_tmul]
     refine (NaiveCotangent.h1CotangentMapOfSquare_smul _ _ _ s _).trans ?_
     exact congrArg (_ • ·) (germH1_h1Map A B a R Γ ρ ε hsq Φ ρΦ hρΦ εΦ hεΦ X x h)
   | add p q hp hq => simp only [map_add, hp, hq]
@@ -371,7 +371,7 @@ theorem exists_h1Tensor_eq_h1Restrict (X : C) (x : Φ.fiber.obj X) (z : H1X A B 
         h1Tensor A B a R Γ ρ ε hsq Y t = h1Restrict A B a g z := by
   obtain ⟨ξ, hξ⟩ := (stalkBaseChange_bijective A B a R Γ ρ ε hsq Φ ρΦ hρΦ εΦ hεΦ X x
     hA hB).surjective (germH1 A B a Φ X x z)
-  obtain ⟨Y₁, g₁, y₁, hy₁, t₁, ht₁⟩ := Point.exists_germTensor_eq Φ B ε εΦ hεΦ
+  obtain ⟨Y₁, g₁, y₁, hy₁, t₁, ht₁⟩ := CategoryTheory.GrothendieckTopology.Point.exists_germTensor_eq Φ B ε εΦ hεΦ
     (H1Cotangent R Γ) x ξ
   let z₁ := h1Tensor A B a R Γ ρ ε hsq Y₁ t₁ - h1Restrict A B a g₁ z
   have hz₁ : germH1 A B a Φ Y₁ y₁ z₁ = 0 := by

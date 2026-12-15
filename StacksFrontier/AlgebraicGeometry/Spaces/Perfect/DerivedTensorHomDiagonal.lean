@@ -78,14 +78,16 @@ the variable block in which Stacks 0ATN is stated, read at the model site.
 * [Stacks Project, Definition 20.48.2 (Tag 08FZ)](https://stacks.math.columbia.edu/tag/08FZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
@@ -120,6 +122,7 @@ def PseudoCoherentTensorHomDiagonal : Prop :=
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] RingedSite.ringSheafSectionsCommRing
@@ -127,7 +130,7 @@ attribute [local instance] RingedSite.ringSheafSectionsCommRing
   RingedSite.curriedTensorPreservesZeroMorphisms
   RingedSite.curriedTensorObjPreservesZeroMorphisms
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   [HasSheafify (smallEtaleModelRingedSite B S hS F hF).J AddCommGrpCat.{u}]
   [(smallEtaleModelRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -226,3 +229,4 @@ theorem isIso_derivedTensorHomDiagonal_of_isPseudoCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

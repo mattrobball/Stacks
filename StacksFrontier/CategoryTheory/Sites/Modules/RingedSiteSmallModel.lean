@@ -43,9 +43,10 @@ the comparison being a dense subsite inclusion for the induced topology.
 * [Stacks Project, Tag 03A0](https://stacks.math.columbia.edu/tag/03A0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.DenseSubsiteModules
 
 universe c u
@@ -61,17 +62,17 @@ abbrev smallModelEquiv : X.C ≌ SmallModel.{u} X.C :=
 /-- The topology of `X`, transported to the small model: the topology induced by the comparison
 `SmallModel.{u} X.C ⥤ X.C`. -/
 abbrev smallModelTopology : GrothendieckTopology (SmallModel.{u} X.C) :=
-  X.J.smallModelTopology
+  (CategoryTheory.GrothendieckTopology.smallModelTopology X.J)
 
 /-- The structure sheaf of the model: the restriction of `𝒪_X` along the comparison. -/
 abbrev smallModelStructureSheaf : Sheaf (smallModelTopology X) CommRingCat.{u} :=
-  X.J.smallModelStructureSheaf X.O
+  (CategoryTheory.GrothendieckTopology.smallModelStructureSheaf X.J X.O)
 
 /-- **The small model of `X`**, a ringed site whose objects, morphisms and structure rings all
 lie in `Type u`: the model `CategoryTheory.GrothendieckTopology.smallModel` of its topology and
 its structure sheaf. -/
 abbrev smallModel : RingedSite.{u, u, u} :=
-  X.J.smallModel X.O
+  (CategoryTheory.GrothendieckTopology.smallModel X.J X.O)
 
 /-- **The Comparison Lemma for sheaves of modules, for the small model.** Restriction of
 sections along the comparison is an equivalence from sheaves of `𝒪_X`-modules to sheaves of
@@ -85,3 +86,4 @@ def smallModelModulesEquiv :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

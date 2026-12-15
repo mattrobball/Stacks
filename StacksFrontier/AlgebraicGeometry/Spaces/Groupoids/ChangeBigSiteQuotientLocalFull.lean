@@ -57,11 +57,13 @@ morphism of `[U/R]` built from `δ₀` induces `Θ` there.
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite Deformation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,7 +73,7 @@ attribute [local implicit_reducible] Functor.toPseudofunctor'
   pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc BasedCategory.ofFunctor
   Grpd.forgetToCat Grpd.of
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -83,7 +85,7 @@ theorem changeBigSitePointwiseMap_map_cartesianLift {W W₂ : BigFppfOver B S hS
     ∃ pf, (changeBigSitePointwiseMap B B' h S hS G).map
         (CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor') a d) =
-      CoGrothendieck.homOf ((inclusionOver h S hS).map d) (eqToHom pf) := by
+      CategoryTheory.Pseudofunctor.CoGrothendieck.homOf ((inclusionOver h S hS).map d) (eqToHom pf) := by
   obtain ⟨hgeq, hnat⟩ := (pointwiseMapData (changeBigSiteGroupoidHom B B' h S hS G)).property.2
     (Quiver.Hom.toLoc (op d))
   refine ⟨changeBigSiteSectionEquiv_restrict B B' h S hS G.objects d a, ?_⟩
@@ -100,16 +102,16 @@ theorem changeBigSitePointwiseMap_map_cartesianLift {W W₂ : BigFppfOver B S hS
       (Quiver.Hom.toLoc (op d))).hom.toNatTrans.app a = eqToHom pn :=
     ⟨_, by rw [hnat, eqToIso.hom, Cat.eqToHom_app]⟩
   refine Eq.trans key ?_
-  refine CoGrothendieck.eq_of_exists_eqToHom (CoGrothendieck.exists_eqToHom_comp
-    (CoGrothendieck.exists_eqToHom_map _ (CoGrothendieck.exists_eqToHom_id _)) hB) ?_
-  exact CoGrothendieck.exists_eqToHom_comp
+  refine CategoryTheory.Pseudofunctor.CoGrothendieck.eq_of_exists_eqToHom (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_comp
+    (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_map _ (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_id _)) hB) ?_
+  exact CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_comp
     ⟨changeBigSiteSectionEquiv_restrict B B' h S hS G.objects d a, rfl⟩ ⟨_, rfl⟩
 
 end Transport
 
 section Presentation
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -171,27 +173,27 @@ theorem exists_covering_presented_cartesianPair
     (inclusionOver_isMorphismOfSites (τ := .fppf) B B' h S hS).toIsContinuous
   have hFib := isFibered_quotientStack G
   obtain ⟨R₁, hR₁, hs₁⟩ := exists_covering_presented G W₀
-    (Functor.pullbackFiber (quotientStack G).p
+    (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
       (Functor.Fiber.mk (rfl : (quotientStack G).p.obj x₀ = _)) c₁)
   obtain ⟨R₂, hR₂, hs₂⟩ := exists_covering_presented G W₀
-    (Functor.pullbackFiber (quotientStack G).p
+    (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
       (Functor.Fiber.mk (rfl : (quotientStack G).p.obj y = _)) c₂)
-  refine ⟨_, mem_pullback_functorPushforward (inclusionOver h S hS)
+  refine ⟨_, CategoryTheory.mem_pullback_functorPushforward (inclusionOver h S hS)
     (BigFppfOver.topology B S hS) (BigFppfOver.topology B' S (largerContains h hS))
     ((BigFppfOver.topology B S hS).intersection_covering hR₁ hR₂) ξ, ?_⟩
   intro V₁ β hβ
   obtain ⟨W, d₀, χ, hd, hfac⟩ :=
-    exists_factorisation_of_mem_pullback_functorPushforward (inclusionOver h S hS) ξ hβ
+    CategoryTheory.exists_factorisation_of_mem_pullback_functorPushforward (inclusionOver h S hS) ξ hβ
   obtain ⟨a, ⟨e⟩⟩ := hs₁ hd.1
   obtain ⟨a', ⟨e'⟩⟩ := hs₂ hd.2
-  have eA : Functor.FiberIso (presentedFiber G W a)
-      (Functor.pullbackFiber (quotientStack G).p
+  have eA : CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
         (Functor.Fiber.mk (rfl : (quotientStack G).p.obj x₀ = _)) (d₀ ≫ c₁)) :=
-    e.trans (Functor.FiberIso.pullbackComp hFib _ c₁ d₀)
-  have eB : Functor.FiberIso (presentedFiber G W a')
-      (Functor.pullbackFiber (quotientStack G).p
+    e.trans (CategoryTheory.Functor.FiberIso.pullbackComp hFib _ c₁ d₀)
+  have eB : CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
         (Functor.Fiber.mk (rfl : (quotientStack G).p.obj y = _)) (d₀ ≫ c₂)) :=
-    e'.trans (Functor.FiberIso.pullbackComp hFib _ c₂ d₀)
+    e'.trans (CategoryTheory.Functor.FiberIso.pullbackComp hFib _ c₂ d₀)
   exact ⟨W, d₀, χ, a, a', _, _, hfac.symm,
     isStronglyCartesian_presentedComparison G (d₀ ≫ c₁) eA,
     isStronglyCartesian_presentedComparison G (d₀ ≫ c₂) eB⟩
@@ -241,9 +243,9 @@ theorem exists_frameChange_changeBigSitePointwiseMap
             (changeBigSiteSectionEquiv B B' h S hS G.objects W a)) β' ⟶
         CoGrothendieck.domainCartesianLift (changeBigSiteSectionEquiv B B' h S hS G.objects W₂
           (G.objects.obj.map d₂.op a)) χ₂,
-      ((presheafOfGroupoids (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
+      ((CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
         G).toGroupoidInFunctors)).p).IsHomLift (𝟙 V') v₀ ∧
-      ((presheafOfGroupoids (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
+      ((CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
         G).toGroupoidInFunctors)).p).IsStronglyCartesian (χ₂ ≫ (inclusionOver h S hS).map d₂)
         ((CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B'
         h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
@@ -269,7 +271,7 @@ theorem exists_frameChange_changeBigSitePointwiseMap
         hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
         ((((evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙
         Grpd.forgetToCat).toPseudofunctor').map χ.op.toLoc).toFunctor.obj (changeBigSiteSectionEquiv
-        B B' h S hS G.objects W a)) β') ≫ CoGrothendieck.homOf χ γ =
+        B B' h S hS G.objects W a)) β') ≫ CategoryTheory.Pseudofunctor.CoGrothendieck.homOf χ γ =
         v₀ ≫ (CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B
           B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
           (changeBigSiteSectionEquiv B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a)) χ₂) ≫
@@ -293,13 +295,13 @@ theorem exists_frameChange_changeBigSitePointwiseMap
       ∃ pf, (changeBigSitePointwiseMap B B' h S hS G).map (CoGrothendieck.cartesianLift
         (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor') b d₂) =
-        CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf) ∧
+        CategoryTheory.Pseudofunctor.CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf) ∧
       (CoGrothendieck.ι ((evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
         G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor') V').map (eqToHom (hpv b)) ≫
         ((CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B'
           h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
           (changeBigSiteSectionEquiv B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op b)) χ₂) ≫
-          CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf)) =
+          CategoryTheory.Pseudofunctor.CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf)) =
       (CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S
         hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
         ((((evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙
@@ -310,17 +312,17 @@ theorem exists_frameChange_changeBigSitePointwiseMap
         (changeBigSiteSectionEquiv B B' h S hS G.objects W b) χ := by
     intro b
     obtain ⟨pf, hpf⟩ := changeBigSitePointwiseMap_map_cartesianLift B B' h S hS G d₂ b
-    refine ⟨pf, hpf, CoGrothendieck.ι_map_eqToHom_comp_eq
+    refine ⟨pf, hpf, CategoryTheory.Pseudofunctor.CoGrothendieck.ι_map_eqToHom_comp_eq
       ((evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙
         Grpd.forgetToCat)) (hpv b) _ _ hfac₂.symm
-      (CoGrothendieck.exists_eqToHom_fiber_comp ((evaluationGroupoidFunctor (changeBigSiteGroupoid B
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_fiber_comp ((evaluationGroupoidFunctor (changeBigSiteGroupoid B
         B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat)) _ _
-        (CoGrothendieck.exists_eqToHom_fiber_cartesianLift _ _)
-        (CoGrothendieck.exists_eqToHom_fiber_cartesianLift _ _))
-      (CoGrothendieck.exists_eqToHom_fiber_comp ((evaluationGroupoidFunctor (changeBigSiteGroupoid B
+        (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_fiber_cartesianLift _ _)
+        (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_fiber_cartesianLift _ _))
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_fiber_comp ((evaluationGroupoidFunctor (changeBigSiteGroupoid B
         B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat)) _ _
-        (CoGrothendieck.exists_eqToHom_fiber_cartesianLift _ _)
-        (CoGrothendieck.exists_eqToHom_fiber_homOf _ ⟨pf, rfl⟩))⟩
+        (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_fiber_cartesianLift _ _)
+        (CategoryTheory.Pseudofunctor.CoGrothendieck.exists_eqToHom_fiber_homOf _ ⟨pf, rfl⟩))⟩
   obtain ⟨pf, hpf, hv₀⟩ := hgen a
   obtain ⟨pf', hpf', hv₀'⟩ := hgen a'
   have p_v := hpv a
@@ -383,7 +385,7 @@ theorem exists_frameChange_changeBigSitePointwiseMap
         ((CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B'
           h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
           (changeBigSiteSectionEquiv B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a')) χ₂) ≫
-          CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf')) := by
+          CategoryTheory.Pseudofunctor.CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf')) := by
     refine Eq.trans (congrArg (fun t => (CoGrothendieck.cartesianLift (F :=
       (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙
       Grpd.forgetToCat).toPseudofunctor') (changeBigSiteSectionEquiv B B' h S hS G.objects W₂
@@ -408,9 +410,9 @@ theorem exists_frameChange_changeBigSitePointwiseMap
         W₂)).map (((changeBigSiteGroupoidHom B B' h S hS G).evaluation (op W₂)).map δ₀) ≫ t) hpf')
         ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
-    refine Eq.trans (congrArg (fun t => t ≫ CoGrothendieck.homOf ((inclusionOver h S hS).map d₂)
+    refine Eq.trans (congrArg (fun t => t ≫ CategoryTheory.Pseudofunctor.CoGrothendieck.homOf ((inclusionOver h S hS).map d₂)
       (eqToHom pf'))
-      (CoGrothendieck.cartesianLift_comp_ι_map ((evaluationGroupoidFunctor (changeBigSiteGroupoid B
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.cartesianLift_comp_ι_map ((evaluationGroupoidFunctor (changeBigSiteGroupoid B
         B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat)) χ₂ (((changeBigSiteGroupoidHom B B' h
         S hS G).evaluation (op W₂)).map δ₀))) ?_
     exact Category.assoc ((CoGrothendieck.ι ((evaluationGroupoidFunctor (changeBigSiteGroupoid B B'
@@ -420,29 +422,29 @@ theorem exists_frameChange_changeBigSitePointwiseMap
       (((changeBigSiteGroupoidHom B B' h S hS G).evaluation (op W₂)).map δ₀)))
       ((CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h
       S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor') (changeBigSiteSectionEquiv
-      B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a')) χ₂)) (CoGrothendieck.homOf
+      B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a')) χ₂)) (CategoryTheory.Pseudofunctor.CoGrothendieck.homOf
       ((inclusionOver h S hS).map d₂) (eqToHom pf'))
-  have hv₀lift : (presheafOfGroupoids (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
+  have hv₀lift : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
     G).toGroupoidInFunctors)).p.IsHomLift (𝟙 V')
       ((CoGrothendieck.ι ((evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
         G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor') V').map (eqToHom p_v)) :=
-    CoGrothendieck.isHomLift_ι_map (eqToHom p_v)
+    CategoryTheory.Pseudofunctor.CoGrothendieck.isHomLift_ι_map (eqToHom p_v)
   refine ⟨(CoGrothendieck.ι ((evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS
     G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor') V').map (eqToHom p_v), hv₀lift,
     ?_, ?_, ?_⟩
-  · refine Eq.mp (congrArg (fun t => ((presheafOfGroupoids (evaluationGroupoidFunctor
+  · refine Eq.mp (congrArg (fun t => ((CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
     (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors)).p).IsStronglyCartesian (χ₂ ≫
     (inclusionOver h S hS).map d₂)
       ((CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h
         S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
         (changeBigSiteSectionEquiv B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a)) χ₂) ≫ t))
         hpf.symm) ?_
-    exact Functor.isStronglyCartesian_comp'
+    exact CategoryTheory.Functor.isStronglyCartesian_comp'
       (CoGrothendieck.isStronglyCartesian_homCartesianLift (F := (evaluationGroupoidFunctor
         (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙
         Grpd.forgetToCat).toPseudofunctor') (changeBigSiteSectionEquiv B B' h S hS G.objects W₂
         (G.objects.obj.map d₂.op a)) χ₂)
-      (CoGrothendieck.isStronglyCartesian_homOf_of_isIso ((evaluationGroupoidFunctor
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.isStronglyCartesian_homOf_of_isIso ((evaluationGroupoidFunctor
         (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat))
         ((inclusionOver h S hS).map d₂) (eqToHom pf)
         ⟨eqToHom pf.symm, (eqToHom_trans pf pf.symm).trans (eqToHom_refl _ _),
@@ -454,7 +456,7 @@ theorem exists_frameChange_changeBigSitePointwiseMap
       (CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S
         hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor') (changeBigSiteSectionEquiv
         B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a)) χ₂) ≫ t) hpf.symm
-  · exact CoGrothendieck.cartesianLift_comp_homOf_eq ((evaluationGroupoidFunctor
+  · exact CategoryTheory.Pseudofunctor.CoGrothendieck.cartesianLift_comp_homOf_eq ((evaluationGroupoidFunctor
     (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat)) β' χ γ p_v p_v'
       (((((evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙
         Grpd.forgetToCat).toPseudofunctor').map χ₂.op.toLoc).toFunctor).map
@@ -462,7 +464,7 @@ theorem exists_frameChange_changeBigSitePointwiseMap
       ((CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h
         S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
         (changeBigSiteSectionEquiv B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a')) χ₂) ≫
-        CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf'))
+        CategoryTheory.Pseudofunctor.CoGrothendieck.homOf ((inclusionOver h S hS).map d₂) (eqToHom pf'))
       ((CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B B' h
         S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
         (changeBigSiteSectionEquiv B B' h S hS G.objects W₂ (G.objects.obj.map d₂.op a)) χ₂) ≫
@@ -476,7 +478,7 @@ end Presentation
 
 section Core
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -513,7 +515,7 @@ theorem hfullCore_changeBigSiteQuotientMap
   have hμl := hμ.toIsHomLift
   have hz : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.obj z = V :=
     IsHomLift.domain_eq _ φ μ
-  obtain ⟨ψ, hψ⟩ := PullbackAdjunction.exists_isHomLift_of_obj_eq (quotientStack G).p
+  obtain ⟨ψ, hψ⟩ := CategoryTheory.PullbackAdjunction.exists_isHomLift_of_obj_eq (quotientStack G).p
     (inclusionOver h S hS) (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (changeBigSiteQuotientMap B B' h S hS G) (changeBigSiteQuotientMap_comp B B' h S hS G) hz Θ
   obtain ⟨W₀, c₁, c₂, ξ, hξ₁, hξ₂⟩ := Space.exists_commonBase B B' h S hS
@@ -522,7 +524,7 @@ theorem hfullCore_changeBigSiteQuotientMap
   have hFcomp := changeBigSiteQuotientMap_comp B B' h S hS G
   have hN' := isFibredOneMorphism_pointwiseToQuotientStack (changeBigSiteGroupoid B B' h S hS G)
   have hfib' : ∀ T : BigFppfOver B' S (largerContains h hS),
-      Nonempty (Functor.Fiber.inducedFunctor (CoGrothendieck.ι_comp_comp_eq hN' T)).Full :=
+      Nonempty (Functor.Fiber.inducedFunctor (CategoryTheory.Pseudofunctor.CoGrothendieck.ι_comp_comp_eq hN' T)).Full :=
     fun T => ⟨(fullyFaithful_pointwiseToQuotientStackFiber
       (changeBigSiteGroupoid B B' h S hS G) T).some.full⟩
   have key : ∀ ⦃V₁ : BigFppfOver B' S (largerContains h hS)⦄ ⦃β : V₁ ⟶ V⦄, T₁.arrows β →
@@ -550,14 +552,14 @@ theorem hfullCore_changeBigSiteQuotientMap
     have hχd := hχ c₁ φ hξ₁
     have hχd' := hχ c₂ ψ hξ₂
     -- restrict the strongly cartesian morphism along `β`
-    obtain ⟨z₁, ν, hν, hνμ⟩ := Functor.exists_isStronglyCartesian_restrict
+    obtain ⟨z₁, ν, hν, hνμ⟩ := CategoryTheory.Functor.exists_isStronglyCartesian_restrict
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p β φ μ hμ
     -- the images of the two presenting cartesian morphisms are strongly cartesian
     have hFmap : ∀ {R R' : BigFppfOver B S hS} {f : R ⟶ R'} {x x' : (quotientStack G).obj}
         {m : x ⟶ x'}, (quotientStack G).p.IsStronglyCartesian f m →
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian
           ((inclusionOver h S hS).map f) ((changeBigSiteQuotientMap B B' h S hS G).map m) :=
-      fun hm => Functor.isStronglyCartesian_map_of_comp_eq hFcomp
+      fun hm => CategoryTheory.Functor.isStronglyCartesian_map_of_comp_eq hFcomp
         (isStronglyCartesian_changeBigSiteQuotientMap_map B B' h S hS G) hm
     have hFex := hFmap hex
     have hFgy := hFmap hgy
@@ -566,14 +568,14 @@ theorem hfullCore_changeBigSiteQuotientMap
         (χ ≫ (inclusionOver h S hS).map (d₀ ≫ c₁)) (ν ≫ μ) :=
       Eq.mp (congrArg (fun t => (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift
         t (ν ≫ μ)) hχd.symm) hνμ.toIsHomLift
-    obtain ⟨κ, hκlift, hκfac⟩ := Functor.exists_factor_of_isStronglyCartesian χ
+    obtain ⟨κ, hκlift, hκfac⟩ := CategoryTheory.Functor.exists_factor_of_isStronglyCartesian χ
       ((inclusionOver h S hS).map (d₀ ≫ c₁)) _ hFex (ν ≫ μ) hνμ'
     have hΘ₁ : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift
         (χ ≫ (inclusionOver h S hS).map (d₀ ≫ c₂)) (ν ≫ Θ) :=
       Eq.mp (congrArg (fun t =>
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift t (ν ≫ Θ)) hχd'.symm)
-        (Functor.isHomLift_comp' hν.toIsHomLift hψ)
-    obtain ⟨lam, hlamlift, hlamfac⟩ := Functor.exists_factor_of_isStronglyCartesian χ
+        (CategoryTheory.Functor.isHomLift_comp' hν.toIsHomLift hψ)
+    obtain ⟨lam, hlamlift, hlamfac⟩ := CategoryTheory.Functor.exists_factor_of_isStronglyCartesian χ
       ((inclusionOver h S hS).map (d₀ ≫ c₂)) _ hFgy (ν ≫ Θ) hΘ₁
     -- the presenting comparison of the source is strongly cartesian over `χ`
     have hκcomp : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian
@@ -586,7 +588,7 @@ theorem hfullCore_changeBigSiteQuotientMap
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian t (ν ≫ μ))
         hχd.symm) hνμ
     have hκcart : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian χ κ :=
-      Functor.isStronglyCartesian_of_comp' hκcomp hFex hκlift
+      CategoryTheory.Functor.isStronglyCartesian_of_comp' hκcomp hFex hκlift
     -- the two components of the 2-isomorphism at the presented objects
     have hUnlift : ∀ (W' : BigFppfOver B S hS) (a'' : G.objects.obj.obj (op W')),
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift
@@ -599,9 +601,9 @@ theorem hfullCore_changeBigSiteQuotientMap
     have hκ' : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian χ
         (κ ≫ (changeBigSiteQuotientMapUnit B B' h S hS G).hom.app
           ((quotientPrestackEquivalence G).functor.obj ⟨W, a⟩)) :=
-      Functor.isStronglyCartesian_comp_isoOverId hκcart _ (hUnlift _ _) (hUniso _)
+      CategoryTheory.Functor.isStronglyCartesian_comp_isoOverId hκcart _ (hUnlift _ _) (hUniso _)
     obtain ⟨ι₀, hι₀iso, hι₀lift, hι₀fac⟩ :=
-      CoGrothendieck.exists_isoOverId_of_isStronglyCartesian hN'
+      CategoryTheory.Pseudofunctor.CoGrothendieck.exists_isoOverId_of_isStronglyCartesian hN'
         (T := (inclusionOver h S hS).obj W)
         (b := changeBigSiteSectionEquiv B B' h S hS G.objects W a) χ
         (κ ≫ (changeBigSiteQuotientMapUnit B B' h S hS G).hom.app
@@ -613,8 +615,8 @@ theorem hfullCore_changeBigSiteQuotientMap
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift t
           (lam ≫ (changeBigSiteQuotientMapUnit B B' h S hS G).hom.app
             ((quotientPrestackEquivalence G).functor.obj ⟨W, a'⟩))) (Category.comp_id χ))
-        (Functor.isHomLift_comp' hlamlift (hUnlift _ _))
-    obtain ⟨γ, hγ⟩ := CoGrothendieck.exists_homOf_eq_of_isHomLift hN' hfib' χ ι₀ hι₀iso hι₀lift
+        (CategoryTheory.Functor.isHomLift_comp' hlamlift (hUnlift _ _))
+    obtain ⟨γ, hγ⟩ := CategoryTheory.Pseudofunctor.CoGrothendieck.exists_homOf_eq_of_isHomLift hN' hfib' χ ι₀ hι₀iso hι₀lift
       (lam ≫ (changeBigSiteQuotientMapUnit B B' h S hS G).hom.app
         ((quotientPrestackEquivalence G).functor.obj ⟨W, a'⟩)) hθlift
     -- the section of the arrow space that the resulting arrow of the groupoid of points gives
@@ -658,12 +660,12 @@ theorem hfullCore_changeBigSiteQuotientMap
         ((pointwiseToQuotientStack G).map (CoGrothendieck.cartesianLift
           (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
             Grpd.forgetToCat).toPseudofunctor') a d₂) ≫ ex) :=
-      Functor.isStronglyCartesian_comp' hcld₂ hex
+      CategoryTheory.Functor.isStronglyCartesian_comp' hcld₂ hex
     have hsc₁ : stronglyCartesianOver (quotientStack G).p
         ((pointwiseToQuotientStack G).map (CoGrothendieck.cartesianLift
           (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
             Grpd.forgetToCat).toPseudofunctor') a d₂) ≫ ex) :=
-      Comma.stronglyCartesianOver_of_isStronglyCartesian (quotientStack G).p he₁
+      CategoryTheory.Comma.stronglyCartesianOver_of_isStronglyCartesian (quotientStack G).p he₁
     have hwcompat : (χ₂ ≫ (inclusionOver h S hS).map (eqToHom
           (IsHomLift.domain_eq (quotientStack G).p (d₂ ≫ d₀ ≫ c₁)
             ((pointwiseToQuotientStack G).map (CoGrothendieck.cartesianLift
@@ -674,7 +676,7 @@ theorem hfullCore_changeBigSiteQuotientMap
               (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
                 Grpd.forgetToCat).toPseudofunctor') a d₂) ≫ ex) =
         (β' ≫ β) ≫ φ := by
-      refine Eq.trans (PullbackAdjunction.comp_map_eqToHom_of_isHomLift (quotientStack G).p
+      refine Eq.trans (CategoryTheory.PullbackAdjunction.comp_map_eqToHom_of_isHomLift (quotientStack G).p
         (inclusionOver h S hS) he₁.toIsHomLift χ₂) ?_
       refine Eq.trans (congrArg (fun t => χ₂ ≫ t)
         (Functor.map_comp (inclusionOver h S hS) d₂ (d₀ ≫ c₁))) ?_
@@ -683,25 +685,25 @@ theorem hfullCore_changeBigSiteQuotientMap
       refine Eq.trans (Category.assoc _ _ _) ?_
       exact (congrArg (fun t => β' ≫ t) hχd).trans (Category.assoc _ _ _).symm
     -- restrict the cartesian morphism once more and factor it through the chosen lift of `d₂`
-    obtain ⟨z₂, ν₂, hν₂, hν₂ν⟩ := Functor.exists_isStronglyCartesian_restrict
+    obtain ⟨z₂, ν₂, hν₂, hν₂ν⟩ := CategoryTheory.Functor.exists_isStronglyCartesian_restrict
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p β' β ν hν
     have hFcl := hFmap hcld₂
     have hν₂κ : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift
         (χ₂ ≫ (inclusionOver h S hS).map d₂) (ν₂ ≫ κ) :=
       Eq.mp (congrArg (fun t =>
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsHomLift t (ν₂ ≫ κ)) hfac₂.symm)
-        (Functor.isHomLift_comp' hν₂.toIsHomLift hκlift)
-    obtain ⟨μ₁, hμ₁lift, hμ₁fac⟩ := Functor.exists_factor_of_isStronglyCartesian χ₂
+        (CategoryTheory.Functor.isHomLift_comp' hν₂.toIsHomLift hκlift)
+    obtain ⟨μ₁, hμ₁lift, hμ₁fac⟩ := CategoryTheory.Functor.exists_factor_of_isStronglyCartesian χ₂
       ((inclusionOver h S hS).map d₂) _ hFcl (ν₂ ≫ κ) hν₂κ
     have hμ₁cart : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian
         χ₂ μ₁ := by
-      refine Functor.isStronglyCartesian_of_comp' ?_ hFcl hμ₁lift
+      refine CategoryTheory.Functor.isStronglyCartesian_of_comp' ?_ hFcl hμ₁lift
       refine Eq.mp (congrArg (fun t =>
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian
           (χ₂ ≫ (inclusionOver h S hS).map d₂) t) hμ₁fac.symm) ?_
       exact Eq.mp (congrArg (fun t =>
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian t (ν₂ ≫ κ))
-        hfac₂.symm) (Functor.isStronglyCartesian_comp' hν₂ hκcart)
+        hfac₂.symm) (CategoryTheory.Functor.isStronglyCartesian_comp' hν₂ hκcart)
     have hμ₁φ₁ : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian
         (χ₂ ≫ (inclusionOver h S hS).map (eqToHom
           (IsHomLift.domain_eq (quotientStack G).p (d₂ ≫ d₀ ≫ c₁)
@@ -711,7 +713,7 @@ theorem hfullCore_changeBigSiteQuotientMap
       refine Eq.mp (congrArg (fun t =>
         (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian (χ₂ ≫ t) μ₁)
         (eqToHom_map (inclusionOver h S hS) _).symm) ?_
-      exact PullbackAdjunction.isStronglyCartesian_comp_eqToHom _ χ₂ μ₁ hμ₁cart
+      exact CategoryTheory.PullbackAdjunction.isStronglyCartesian_comp_eqToHom _ χ₂ μ₁ hμ₁cart
     -- the two identities of the presentation
     have hμeq : (ν₂ ≫ ν) ≫ μ = μ₁ ≫ (changeBigSiteQuotientMap B B' h S hS G).map
         ((pointwiseToQuotientStack G).map (CoGrothendieck.cartesianLift
@@ -735,12 +737,12 @@ theorem hfullCore_changeBigSiteQuotientMap
           r₀ hδ₀ hres
       have hAcart : ((quotientStack (changeBigSiteGroupoid B B' h S hS G)).p).IsStronglyCartesian β'
         (ν₂ ≫ ι₀) :=
-        Functor.isStronglyCartesian_comp_isoOverId hν₂ ι₀ hι₀lift hι₀iso
+        CategoryTheory.Functor.isStronglyCartesian_comp_isoOverId hν₂ ι₀ hι₀lift hι₀iso
       have hBbcart : ((quotientStack (changeBigSiteGroupoid B B' h S hS G)).p).IsStronglyCartesian
         χ₂ (μ₁ ≫ (changeBigSiteQuotientMapUnit B B' h S hS G).hom.app ((quotientPrestackEquivalence
         G).functor.obj ⟨W₂, (((evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
         Grpd.forgetToCat).toPseudofunctor').map d₂.op.toLoc).toFunctor.obj a⟩)) :=
-        Functor.isStronglyCartesian_comp_isoOverId hμ₁cart _ (hUnlift _ _) (hUniso _)
+        CategoryTheory.Functor.isStronglyCartesian_comp_isoOverId hμ₁cart _ (hUnlift _ _) (hUniso _)
       have hdag : (ν₂ ≫ ι₀) ≫ (pointwiseToQuotientStack (changeBigSiteGroupoid B B' h S hS G)).map
             (CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor (changeBigSiteGroupoid B
               B' h S hS G).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor')
@@ -763,7 +765,7 @@ theorem hfullCore_changeBigSiteQuotientMap
             (CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
             Grpd.forgetToCat).toPseudofunctor') a d₂))) ?_
         exact (Category.assoc _ _ _).symm
-      have hfinal := Functor.comp_map_eq_of_frameChange hN'
+      have hfinal := CategoryTheory.Functor.comp_map_eq_of_frameChange hN'
         (CoGrothendieck.isStronglyCartesian_homCartesianLift (F := (evaluationGroupoidFunctor
           (changeBigSiteGroupoid B B' h S hS G).toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor')
@@ -822,23 +824,23 @@ This is the generic reduction of
 supplied by `AlgebraicGeometry.Stack.hfullCore_changeBigSiteQuotientMap` through
 `CategoryTheory.PullbackAdjunction.hfull_of_core`. -/
 theorem exists_covering_changeBigSiteQuotientComparison_map_comp
-    {A Bo : Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
+    {A Bo : CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
     (θ : (changeBigSiteQuotientComparison B B' h S hS G).obj A ⟶
       (changeBigSiteQuotientComparison B B' h S hS G).obj Bo) :
     ∃ T ∈ BigFppfOver.topology B' S (largerContains h hS)
       ((pullbackQuotientStackProj h S hS G).obj A),
-      ∀ ⦃w : Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)⦄ (ρ : w ⟶ A),
+      ∀ ⦃w : CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)⦄ (ρ : w ⟶ A),
         T.arrows ((pullbackQuotientStackProj h S hS G).map ρ) →
         ∃ k : w ⟶ Bo, (changeBigSiteQuotientComparison B B' h S hS G).map ρ ≫ θ =
           (changeBigSiteQuotientComparison B B' h S hS G).map k := by
-  have hfull := fun Z Θ => @PullbackAdjunction.hfull_of_core _ _ _ _ _ _ _ _
+  have hfull := fun Z Θ => @CategoryTheory.PullbackAdjunction.hfull_of_core _ _ _ _ _ _ _ _
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
     (changeBigSiteQuotientMap B B' h S hS G) (changeBigSiteQuotientMap_comp B B' h S hS G)
     (BigFppfOver.topology B' S (largerContains h hS))
     (hfullCore_changeBigSiteQuotientMap B B' h S hS G) Z Θ
-  exact @PullbackAdjunction.exists_covering_leftToRight_map_comp _ _ _ _ _ _ _ _
+  exact @CategoryTheory.PullbackAdjunction.exists_covering_leftToRight_map_comp _ _ _ _ _ _ _ _
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
@@ -853,3 +855,4 @@ end Core
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

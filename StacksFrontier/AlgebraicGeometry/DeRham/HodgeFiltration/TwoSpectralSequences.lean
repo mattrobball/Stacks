@@ -69,21 +69,23 @@ read off that presentation: `H^0 = E_2^{0,0}` for both, and the five-term exact 
 * [Stacks Project, Tag 015J](https://stacks.math.columbia.edu/tag/015J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
-open CochainComplex FilteredComplexSpectralSequence CochainComplex.Filtered
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
+open _root_.CochainComplex FilteredComplexSpectralSequence CochainComplex.Filtered
 open Stacks.Cohomology.Leray (sectionsFunctor FirstQuadrantAbutment)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 variable {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -109,18 +111,21 @@ category in which H^*_dR(X/S) is computed"]
 theorem exists_hodgeToDeRham_and_conjugate_spectralSequences :
     ∃ E₁ E₂ : CohomologicalSpectralSequence AddCommGrpCat.{u} 0,
       (∃ α : ∀ p q : ℤ, (E₁.page 1 zero_le_one).X (p, q) ≅
-          ((sectionsFunctor X.carrier ⊤).rightDerivedPlus q).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) q)).obj
             ((deRhamAbelianComplexInt B D).X p),
         ∀ p q : ℤ, (E₁.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (α (p + 1) q).hom =
-          (α p q).hom ≫ ((sectionsFunctor X.carrier ⊤).rightDerivedPlus q).map
+          (α p q).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) q)).map
             ((deRhamAbelianComplexInt B D).d p (p + 1))) ∧
       Nonempty (∀ p q : ℤ, (E₂.page 2 zero_le_two).X (p, q) ≅
-        ((sectionsFunctor X.carrier ⊤).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) p)).obj
           ((deRhamAbelianComplexInt B D).homology q)) ∧
       IsBounded E₁ ∧ IsBounded E₂ ∧
-      SpectralSequence.AbutsTo E₁ (deRhamCohomologyAbelian B D) ∧
-      SpectralSequence.AbutsTo E₂ (deRhamCohomologyAbelian B D) := by
-  obtain ⟨I, -⟩ := (deRhamAbelianComplexInt B D).exists_cartanEilenbergResolution 0
+      CategoryTheory.SpectralSequence.AbutsTo E₁ (deRhamCohomologyAbelian B D) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E₂ (deRhamCohomologyAbelian B D) := by
+  obtain ⟨I, -⟩ :=
+    Stacks.CochainComplex.exists_cartanEilenbergResolution
+      (C := Stacks.Cohomology.Leray.AbelianSheaf X.carrier)
+      (deRhamAbelianComplexInt (X := X) B D) 0
   obtain ⟨hα, -, hβ, hb₁, hb₂, -, -, -, -, -, ha₁, ha₂⟩ :=
     I.spectralSequences_rightDerivedPlus (sectionsFunctor X.carrier ⊤)
       (deRhamAbelianComplexPlus B D).property
@@ -132,7 +137,8 @@ section LowDegrees
 
 variable {B D}
 
-variable (I : (deRhamAbelianComplexInt B D).CartanEilenbergResolution)
+variable (I : Stacks.CochainComplex.CartanEilenbergResolution
+  (C := Stacks.Cohomology.Leray.AbelianSheaf X.carrier) (deRhamAbelianComplexInt (X := X) B D))
 
 /-- The double complex `Γ(X, I^{•,•})` of global sections of a Cartan-Eilenberg resolution of
 the de Rham complex. -/
@@ -161,7 +167,7 @@ include hI in
 /-- The spectral sequence of `Tot(Γ(X, I^{•,•}))` filtered by the first coordinate, as a
 first-quadrant `E₂` spectral sequence abutting to `H^*(Tot(Γ(X, I^{•,•})))`. -/
 private def firstAbutment :=
-  firstQuadrantAbutmentOfFiltered (cartanEilenbergSections I).totalFiltration₁
+  firstQuadrantAbutmentOfFiltered (HomologicalComplex₂.totalFiltration₁ (cartanEilenbergSections I))
     (HomologicalComplex₂.isIso_totalFiltration₁_ι_f _
       (isZero_cartanEilenbergSections_of_fst_neg hI))
     (HomologicalComplex₂.isZero_totalFiltration₁_obj_X _
@@ -171,7 +177,7 @@ include hI in
 /-- The spectral sequence of `Tot(Γ(X, I^{•,•}))` filtered by the second coordinate, as a
 first-quadrant `E₂` spectral sequence abutting to `H^*(Tot(Γ(X, I^{•,•})))`. -/
 private def secondAbutment :=
-  firstQuadrantAbutmentOfFiltered (cartanEilenbergSections I).totalFiltration₂
+  firstQuadrantAbutmentOfFiltered (HomologicalComplex₂.totalFiltration₂ (cartanEilenbergSections I))
     (HomologicalComplex₂.isIso_totalFiltration₂_ι_f _
       isZero_cartanEilenbergSections_of_snd_neg)
     (HomologicalComplex₂.isZero_totalFiltration₂_obj_X _
@@ -188,16 +194,19 @@ H^0_dR(X/S) = Ker(d : H^0(X, O_X) → H^0(X, Ω^1_{X/S})), with O_X = Ω^0_{X/S}
 of the de Rham complex"]
 theorem nonempty_deRhamCohomologyAbelian_zero_iso_kernel :
     Nonempty (deRhamCohomologyAbelian B D 0 ≅
-      kernel (((sectionsFunctor X.carrier ⊤).rightDerivedPlus 0).map
+      kernel (((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 0)).map
         ((deRhamAbelianComplexInt B D).d 0 1))) := by
-  obtain ⟨I, hI⟩ := (deRhamAbelianComplexInt B D).exists_cartanEilenbergResolution 0
+  obtain ⟨I, hI⟩ :=
+    Stacks.CochainComplex.exists_cartanEilenbergResolution
+      (C := Stacks.Cohomology.Leray.AbelianSheaf X.carrier)
+      (deRhamAbelianComplexInt (X := X) B D) 0
   obtain ⟨⟨α, hα⟩, -, -, -, -, -, -, -, -, ⟨eH⟩, -, -⟩ :=
     I.spectralSequences_rightDerivedPlus (sectionsFunctor X.carrier ⊤)
       (deRhamAbelianComplexPlus B D).property
-  let K := (cartanEilenbergSections I).totalFiltration₁
-  have hfq := isFirstQuadrant_of_firstQuadrantFiltration K (filtrationSubobject K)
-    (fun _ _ => rfl) (cycles K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
-    (boundaries K.X (filtrationSubobject K)) (fun _ _ _ => rfl) (spectralSequenceFunctor.obj K)
+  let K := (HomologicalComplex₂.totalFiltration₁ (cartanEilenbergSections I))
+  have hfq := isFirstQuadrant_of_firstQuadrantFiltration K (CochainComplex.filtrationSubobject K)
+    (fun _ _ => rfl) (cycles K.X (CochainComplex.filtrationSubobject K)) (fun _ _ _ => rfl)
+    (boundaries K.X (CochainComplex.filtrationSubobject K)) (fun _ _ _ => rfl) (spectralSequenceFunctor.obj K)
     (fun r p' q' n' hr hn' => by subst hn'; exact pageIso K r p' q' hr)
     (HomologicalComplex₂.isIso_totalFiltration₁_ι_f _
       (isZero_cartanEilenbergSections_of_fst_neg hI))
@@ -223,7 +232,7 @@ theorem nonempty_deRhamCohomologyAbelian_zero_iso_kernel :
     (P.isoHomologyπ _ _ hprev hd).symm ≪≫
       IsLimit.conePointUniqueUpToIso (P.cyclesIsKernel _ _ hnext) (limit.isLimit _)
   have hα₀ : P.d ((0 : ℤ), (0 : ℤ)) ((1 : ℤ), (0 : ℤ)) ≫ (α 1 0).hom =
-      (α 0 0).hom ≫ ((sectionsFunctor X.carrier ⊤).rightDerivedPlus 0).map
+      (α 0 0).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 0)).map
         ((deRhamAbelianComplexInt B D).d 0 1) :=
     hα 0 0
   exact ⟨e₁ ≪≫ e₂ ≪≫ e₃ ≪≫ kernel.mapIso _ _ (α 0 0) (α 1 0) hα₀⟩
@@ -235,9 +244,12 @@ is the zeroth cohomology sheaf of the de Rham complex. -/
 H^0_dR(X/S) = H^0(X, H^0), with H^0 = H^0(Ω^•_{X/S}) the zeroth cohomology sheaf"]
 theorem nonempty_deRhamCohomologyAbelian_zero_iso_cohomologySheaf :
     Nonempty (deRhamCohomologyAbelian B D 0 ≅
-      ((sectionsFunctor X.carrier ⊤).rightDerivedPlus 0).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 0)).obj
         ((deRhamAbelianComplexInt B D).homology 0)) := by
-  obtain ⟨I, hI⟩ := (deRhamAbelianComplexInt B D).exists_cartanEilenbergResolution 0
+  obtain ⟨I, hI⟩ :=
+    Stacks.CochainComplex.exists_cartanEilenbergResolution
+      (C := Stacks.Cohomology.Leray.AbelianSheaf X.carrier)
+      (deRhamAbelianComplexInt (X := X) B D) 0
   obtain ⟨-, -, ⟨eE⟩, -, -, -, -, -, -, ⟨eH⟩, -, -⟩ :=
     I.spectralSequences_rightDerivedPlus (sectionsFunctor X.carrier ⊤)
       (deRhamAbelianComplexPlus B D).property
@@ -252,20 +264,23 @@ It is the five term exact sequence of the first-quadrant spectral sequence
 @[stacks 0FM6 "the exact sequence read off the conjugate spectral sequence in degree 1:
 0 → H^1(X, H^0) → H^1_dR(X/S) → H^0(X, H^1) → H^2(X, H^0) → H^2_dR(X/S)"]
 theorem exists_exact_deRhamCohomologyAbelian_one_two :
-    ∃ (a : ((sectionsFunctor X.carrier ⊤).rightDerivedPlus 1).obj
+    ∃ (a : ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 1)).obj
           ((deRhamAbelianComplexInt B D).homology 0) ⟶ deRhamCohomologyAbelian B D 1)
-      (b : deRhamCohomologyAbelian B D 1 ⟶ ((sectionsFunctor X.carrier ⊤).rightDerivedPlus 0).obj
+      (b : deRhamCohomologyAbelian B D 1 ⟶ ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 0)).obj
           ((deRhamAbelianComplexInt B D).homology 1))
-      (c : ((sectionsFunctor X.carrier ⊤).rightDerivedPlus 0).obj
+      (c : ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 0)).obj
           ((deRhamAbelianComplexInt B D).homology 1) ⟶
-        ((sectionsFunctor X.carrier ⊤).rightDerivedPlus 2).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 2)).obj
           ((deRhamAbelianComplexInt B D).homology 0))
-      (t : ((sectionsFunctor X.carrier ⊤).rightDerivedPlus 2).obj
+      (t : ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.carrier ⊤) 2)).obj
           ((deRhamAbelianComplexInt B D).homology 0) ⟶ deRhamCohomologyAbelian B D 2)
       (hab : a ≫ b = 0) (hbc : b ≫ c = 0) (hct : c ≫ t = 0),
       Mono a ∧ (ShortComplex.mk a b hab).Exact ∧ (ShortComplex.mk b c hbc).Exact ∧
         (ShortComplex.mk c t hct).Exact := by
-  obtain ⟨I, hI⟩ := (deRhamAbelianComplexInt B D).exists_cartanEilenbergResolution 0
+  obtain ⟨I, hI⟩ :=
+    Stacks.CochainComplex.exists_cartanEilenbergResolution
+      (C := Stacks.Cohomology.Leray.AbelianSheaf X.carrier)
+      (deRhamAbelianComplexInt (X := X) B D) 0
   obtain ⟨-, -, ⟨eE⟩, -, -, -, -, -, -, ⟨eH⟩, -, -⟩ :=
     I.spectralSequences_rightDerivedPlus (sectionsFunctor X.carrier ⊤)
       (deRhamAbelianComplexPlus B D).property
@@ -276,10 +291,11 @@ end AlgebraicGeometry.SheafOfModules
 /-! ### For a morphism of schemes -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The Hodge-to-de Rham and the conjugate spectral sequences of a morphism of schemes**
 `f : X → S` (Stacks Section 0FM6): two bounded spectral sequences converging to
@@ -294,22 +310,23 @@ E_2^{p,q} = H^p(X, H^q(Ω^•_{X/S})), both bounded and converging to H^*_dR(X/S
 theorem exists_hodgeToDeRham_and_conjugate_spectralSequences :
     ∃ E₁ E₂ : CohomologicalSpectralSequence AddCommGrpCat.{u} 0,
       (∃ α : ∀ p q : ℤ, (E₁.page 1 zero_le_one).X (p, q) ≅
-          ((Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤).rightDerivedPlus q).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤) q)).obj
             ((SheafOfModules.deRhamAbelianComplexInt (deRhamAlgebras f)
               (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).X p),
         ∀ p q : ℤ, (E₁.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (α (p + 1) q).hom =
-          (α p q).hom ≫ ((Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤).rightDerivedPlus
-            q).map ((SheafOfModules.deRhamAbelianComplexInt (deRhamAlgebras f)
+          (α p q).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤)
+            q)).map ((SheafOfModules.deRhamAbelianComplexInt (deRhamAlgebras f)
               (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).d p (p + 1))) ∧
       Nonempty (∀ p q : ℤ, (E₂.page 2 zero_le_two).X (p, q) ≅
-        ((Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.Leray.sectionsFunctor X.carrier ⊤) p)).obj
           ((SheafOfModules.deRhamAbelianComplexInt (deRhamAlgebras f)
             (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).homology q)) ∧
       IsBounded E₁ ∧ IsBounded E₂ ∧
-      SpectralSequence.AbutsTo E₁ (f.deRhamCohomology) ∧
-      SpectralSequence.AbutsTo E₂ (f.deRhamCohomology) :=
+      CategoryTheory.SpectralSequence.AbutsTo E₁ ((deRhamCohomology f)) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E₂ ((deRhamCohomology f)) :=
   SheafOfModules.exists_hodgeToDeRham_and_conjugate_spectralSequences _ _
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

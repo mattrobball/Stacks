@@ -31,10 +31,11 @@ with the forgetful functor. The two differ by
   change-of-rings tensor product.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -73,3 +74,4 @@ def absExtTensorRightTotalNatIso (f : R →+* A) :
 end DifferentialGraded
 
 end
+end Stacks

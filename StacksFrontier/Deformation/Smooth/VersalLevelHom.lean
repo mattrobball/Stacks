@@ -29,9 +29,10 @@ morphism `ξ_n ⟶ x`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w uF vF
 
@@ -55,3 +56,4 @@ theorem FormalObject.exists_level_hom_of_isVersal (hp : IsPredeformationCategory
   exact ⟨H.level α, ⟨H.pointInclusion α ≫ (H.toBasedFunctor.toFunctor.objObjPreimageIso x).hom⟩⟩
 
 end Deformation
+end Stacks

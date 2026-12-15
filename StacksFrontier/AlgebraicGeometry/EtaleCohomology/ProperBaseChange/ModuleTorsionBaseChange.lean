@@ -45,8 +45,8 @@ underlying abelian sheaves. So the base change theorem for unbounded complexes o
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -116,7 +116,7 @@ def etaleModuleForgetDerivedZModIso :
     etaleModuleForgetDerived.{u, r} Λ X ≅
       (etaleModuleToZMod.{u, r} Λ hn X).mapDerivedCategory ⋙
         (zmodToSheaf.{u, r} X n).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfIso (etaleModuleToZModCompToSheaf.{u, r} Λ hn X)
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso (etaleModuleToZModCompToSheaf.{u, r} Λ hn X)
 
 variable {X} {X' Y Y' : Scheme.{u}}
 

@@ -101,13 +101,13 @@ theorem isIso_tensorBaseChangeMap_obj_of_finiteType_of_isGE (K : Type u) [Field 
     (F : DerivedModules (ULift.{u + 1} (ZMod n)) T) :
     IsIso (tensorBaseChangeMap (ULift.{u + 1} (ZMod n)) f' g h e hY.w (P.obj E) F) := by
   have : LocallyOfFiniteType g := locallyOfFiniteType_of_comp g πS
-  have : QuasiCompact g := quasiCompact_of_finiteType K (g ≫ πS) πS g
-  have : QuasiSeparated g := quasiSeparated_of_finiteType K (g ≫ πS) g
+  have : QuasiCompact g := AlgebraicGeometry.Scheme.quasiCompact_of_finiteType K (g ≫ πS) πS g
+  have : QuasiSeparated g := AlgebraicGeometry.Scheme.quasiSeparated_of_finiteType K (g ≫ πS) g
   obtain ⟨_, _⟩ := locallyOfFiniteType_and_quasiCompact_of_isPullback hY.flip
-  have : QuasiSeparated h := quasiSeparated_of_finiteType K (h ≫ f' ≫ πS) h
+  have : QuasiSeparated h := AlgebraicGeometry.Scheme.quasiSeparated_of_finiteType K (h ≫ f' ≫ πS) h
   exact isIso_tensorBaseChangeMap_obj_of_isGE _ f' g h e hY.w
-    (Hom.etaleCohomologicalDimension_lt_top_of_finiteType K (g ≫ πS) πS g rfl)
-    (Hom.etaleCohomologicalDimension_lt_top_of_finiteType K (h ≫ f' ≫ πS) (f' ≫ πS) h
+    (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_lt_top_of_finiteType K (g ≫ πS) πS g rfl)
+    (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_lt_top_of_finiteType K (h ≫ f' ≫ πS) (f' ≫ πS) h
       (Category.assoc _ _ _).symm)
     (isTorsion_ulift_zmod n) P isIso_of_isGE E F
 

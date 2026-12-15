@@ -51,9 +51,10 @@ the pushforward exists along every arrow, invertible or not.
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -404,7 +405,7 @@ theorem globalLiftsOverBaseConjDerivationLocalizedTangentCross_smul
   let := naturalLocalizedTangentModule QY hrsY
   let := schemeMorphismDerivationsModule f pY
     (SheafOfModules.unit (structureSheafRing X.toRingedSpace))
-  let : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+  let : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
   intro c t
   let G := localizedTangentPairEquivGlobalLiftsOverBaseAutPairCross pX pY hpX hpY QX QY
     (eqToHom ((firstOrderPushforwardCross_base QY).trans
@@ -483,3 +484,4 @@ end Linear
 end Deformation.Examples
 
 end
+end Stacks

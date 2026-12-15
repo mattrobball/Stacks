@@ -48,9 +48,10 @@ derived functor; for `j < 0` it is left t-exactness of that derived functor.
 * [Stacks Project, Tag 07KY](https://stacks.math.columbia.edu/tag/07KY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open Stacks.Cohomology.Localization (derivedSectionsOverObject sectionsOverObject)
 open Stacks.SheafOfModules.InternalHom (spaceRingedSite)
@@ -58,17 +59,18 @@ open Stacks.SheafOfModules.InternalHom (spaceRingedSite)
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The site of opens of a scheme, with its structure sheaf, read as a ringed site. -/
-noncomputable abbrev schemeOpensRingedSite (X : Scheme.{u}) : RingedSite.{u, u, u} :=
+noncomputable abbrev schemeOpensRingedSite (X : AlgebraicGeometry.Scheme.{u}) : RingedSite.{u, u, u} :=
   spaceRingedSite X.toRingedSpace.sheaf
 
 /-- Over an open of a scheme, the hypercohomology of a sheaf placed in degree zero with no higher
 cohomology on that open vanishes outside degree zero: above degree zero by the vanishing, below
 it by left t-exactness of the derived sections functor. -/
-private lemma isZero_cohomology_single (X : Scheme.{u}) (U : X.Opens)
+private lemma isZero_cohomology_single (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     [(sectionsOverObject (schemeOpensRingedSite X) U).Additive]
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (schemeOpensRingedSite X).O))
     (hM : ∀ p : ℕ, 0 < p →
@@ -107,12 +109,12 @@ the Milnor short exact sequence `0 → lim¹ H^{i-1}(U, 𝓕ₙ) → H^i(U, L) �
 outer terms then vanish as soon as `i ≠ 0` and `i ≠ 1`. -/
 @[stacks 0CSB "the cohomology computation on an affine open: H^i(U, R lim 𝓕ₙ) = 0 for i outside \
 [0, 1]"]
-theorem isZero_cohomology_of_isDerivedLimit_single_of_isAffineOpen (X : Scheme.{u})
+theorem isZero_cohomology_of_isDerivedLimit_single_of_isAffineOpen (X : AlgebraicGeometry.Scheme.{u})
     (𝓕 : ℕᵒᵖ ⥤ X.Modules) (hqc : ∀ n : ℕ, (𝓕.obj ⟨n⟩).IsQuasicoherent)
     [HasProduct fun n : ℕ ↦ (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩]
     (L : DerivedCategory.{u + 1} X.Modules)
-    (hL : IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L)
-    (U : X.Opens) (hU : IsAffineOpen U) (i : ℤ) (hi0 : i ≠ 0) (hi1 : i ≠ 1) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (i : ℤ) (hi0 : i ≠ 0) (hi1 : i ≠ 1) :
     IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
       ((derivedSectionsOverObject (schemeOpensRingedSite X) U).obj L)) := by
   let Y : RingedSite.{u, u, u} := schemeOpensRingedSite X
@@ -123,7 +125,7 @@ theorem isZero_cohomology_of_isDerivedLimit_single_of_isAffineOpen (X : Scheme.{
   let : HasProduct fun n : ℕ ↦ K.obj ⟨n⟩ :=
     ‹HasProduct fun n : ℕ ↦ (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩›
   obtain ⟨p, δ, hδ⟩ := hL
-  have hDL : IsDerivedLimit K L' := ⟨p, δ, hδ⟩
+  have hDL : CategoryTheory.Pretriangulated.IsDerivedLimit K L' := ⟨p, δ, hδ⟩
   obtain ⟨hprodΓ, hRL⟩ :=
     Stacks.Cohomology.DerivedSectionsMilnor.isDerivedLimit_map_derivedSectionsOverObject
       Y U K L' hDL
@@ -142,11 +144,12 @@ theorem isZero_cohomology_of_isDerivedLimit_single_of_isAffineOpen (X : Scheme.{
     DerivedCategory.isDerivedLimit_homology_shortExact
       (K ⋙ derivedSectionsOverObject Y U) ((derivedSectionsOverObject Y U).obj L') hRL
   obtain ⟨e, ι, q, w, -, -, -, hShortExact⟩ := hdeg i
-  refine isZero_X₂_of_shortExact hShortExact ?_ ?_
-  · exact isZero_cokernel_of_isZero
-      (isZero_limit_of_forall_isZero _ fun n ↦ hterm n.as (i - 1) (by omega)) _
-  · exact isZero_limit_of_forall_isZero _ fun n ↦ hterm n.unop i hi0
+  refine CategoryTheory.Limits.isZero_X₂_of_shortExact hShortExact ?_ ?_
+  · exact CategoryTheory.Limits.isZero_cokernel_of_isZero
+      (CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun n ↦ hterm n.as (i - 1) (by omega)) _
+  · exact CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun n ↦ hterm n.unop i hi0
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,24 +40,26 @@ cartesian, so they are compared on the two projections.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Deformation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The Yoneda transpose of the image of a section under a morphism of presheaves is the
 transpose of the section followed by that morphism. -/
-private theorem yonedaEquiv_symm_app {C : BigFppfSite.{u}} {S₀ : Scheme.{u}}
+private theorem yonedaEquiv_symm_app {C : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}}
     {hS₀ : C.Contains S₀} {F H : (BigFppfOver C S₀ hS₀)ᵒᵖ ⥤ Type u} (α : F ⟶ H)
     {T : BigFppfOver C S₀ hS₀} (x : F.obj (op T)) :
     yonedaEquiv.symm (α.app (op T) x) = yonedaEquiv.symm x ≫ α := by
   apply yonedaEquiv.injective
   rw [Equiv.apply_symm_apply, yonedaEquiv_comp, Equiv.apply_symm_apply]
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -209,3 +211,4 @@ def changeBigSiteGroupoidHom :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -63,13 +63,15 @@ extension into a short exact sequence with the coinduced module in the middle tw
 * [Stacks Project, Tag 0A6J](https://stacks.math.columbia.edu/tag/0A6J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 section Split
 
@@ -120,7 +122,7 @@ variable {C : Type u} [Category.{v, u} C] [Abelian C]
 
 private lemma pullback_kernel_eq_bot {A B J : C} (i : A ⟶ B) (f : B ⟶ J) [Mono (i ≫ f)] :
     (Subobject.pullback i).obj (kernelSubobject f) = ⊥ := by
-  rw [Subobject.pullback_kernelSubobject f i, Subobject.kernelSubobject_eq_bot_of_mono]
+  rw [Subobject.pullback_kernelSubobject f i, CategoryTheory.Subobject.kernelSubobject_eq_bot_of_mono]
 
 private lemma inf_kernel_mk_eq_bot {A B J : C} (i : A ⟶ B) (f : B ⟶ J) [Mono i]
     [Mono (i ≫ f)] : kernelSubobject f ⊓ Subobject.mk i = ⊥ := by
@@ -300,25 +302,25 @@ private theorem extensionOfMax_adjoin_apply_eq
     {R : Type u} [CommRing R] {Q X Y : Type w} [AddCommGroup Q] [Module R Q]
     [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
     {f : X →ₗ[R] Y} [Fact (Function.Injective f)] {g : X →ₗ[R] Q} {y : Y} {q : Q}
-    (hq : ∀ (r : R) (hr : r • y ∈ (Baer.extensionOfMax f g).domain),
-      (Baer.extensionOfMax f g).toLinearPMap.toFun ⟨r • y, hr⟩ = r • q)
-    (x : Baer.supExtensionOfMaxSingleton f g y)
-    (a : (Baer.extensionOfMax f g).domain) (r : R) (hxr : (x : Y) = a.val + r • y) :
-    (Baer.extensionOfMax f g).toLinearPMap.toFun (Baer.ExtensionOfMaxAdjoin.fst f x) +
-        Baer.ExtensionOfMaxAdjoin.snd f x • q =
-      (Baer.extensionOfMax f g).toLinearPMap.toFun a + r • q := by
-  have heq : (r - Baer.ExtensionOfMaxAdjoin.snd f x) • y =
-      (Baer.ExtensionOfMaxAdjoin.fst f x : Y) - a.val := by
-    rw [sub_smul, sub_eq_sub_iff_add_eq_add, ← hxr.symm.trans (Baer.ExtensionOfMaxAdjoin.eqn f x),
+    (hq : ∀ (r : R) (hr : r • y ∈ (_root_.Module.Baer.extensionOfMax f g).domain),
+      (_root_.Module.Baer.extensionOfMax f g).toLinearPMap.toFun ⟨r • y, hr⟩ = r • q)
+    (x : _root_.Module.Baer.supExtensionOfMaxSingleton f g y)
+    (a : (_root_.Module.Baer.extensionOfMax f g).domain) (r : R) (hxr : (x : Y) = a.val + r • y) :
+    (_root_.Module.Baer.extensionOfMax f g).toLinearPMap.toFun (_root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x) +
+        _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x • q =
+      (_root_.Module.Baer.extensionOfMax f g).toLinearPMap.toFun a + r • q := by
+  have heq : (r - _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x) • y =
+      (_root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x : Y) - a.val := by
+    rw [sub_smul, sub_eq_sub_iff_add_eq_add, ← hxr.symm.trans (_root_.Module.Baer.ExtensionOfMaxAdjoin.eqn f x),
       add_comm]
-  have hm : (r - Baer.ExtensionOfMaxAdjoin.snd f x) • y ∈ (Baer.extensionOfMax f g).domain := by
+  have hm : (r - _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x) • y ∈ (_root_.Module.Baer.extensionOfMax f g).domain := by
     rw [heq]
-    exact Submodule.sub_mem _ (Baer.ExtensionOfMaxAdjoin.fst f x).property a.property
-  have hsub : (⟨(r - Baer.ExtensionOfMaxAdjoin.snd f x) • y, hm⟩ :
-      (Baer.extensionOfMax f g).domain) = Baer.ExtensionOfMaxAdjoin.fst f x - a := Subtype.ext heq
-  have hdiff : (Baer.extensionOfMax f g).toLinearPMap.toFun (Baer.ExtensionOfMaxAdjoin.fst f x) -
-      (Baer.extensionOfMax f g).toLinearPMap.toFun a =
-        (r - Baer.ExtensionOfMaxAdjoin.snd f x) • q := by
+    exact Submodule.sub_mem _ (_root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x).property a.property
+  have hsub : (⟨(r - _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x) • y, hm⟩ :
+      (_root_.Module.Baer.extensionOfMax f g).domain) = _root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x - a := Subtype.ext heq
+  have hdiff : (_root_.Module.Baer.extensionOfMax f g).toLinearPMap.toFun (_root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x) -
+      (_root_.Module.Baer.extensionOfMax f g).toLinearPMap.toFun a =
+        (r - _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x) • q := by
     rw [← map_sub, ← hsub]
     exact hq _ hm
   rw [sub_eq_iff_eq_add.mp hdiff, sub_smul]
@@ -328,38 +330,38 @@ private theorem exists_extensionOf_le_mem_domain
     {R : Type u} [CommRing R] {Q X Y : Type w} [AddCommGroup Q] [Module R Q]
     [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
     {f : X →ₗ[R] Y} [Fact (Function.Injective f)] {g : X →ₗ[R] Q} {y : Y} {q : Q}
-    (hq : ∀ (r : R) (hr : r • y ∈ (Baer.extensionOfMax f g).domain),
-      (Baer.extensionOfMax f g).toLinearPMap.toFun ⟨r • y, hr⟩ = r • q) :
-    ∃ p' : Baer.ExtensionOf f g, Baer.extensionOfMax f g ≤ p' ∧ y ∈ p'.domain := by
-  let p := Baer.extensionOfMax f g
+    (hq : ∀ (r : R) (hr : r • y ∈ (_root_.Module.Baer.extensionOfMax f g).domain),
+      (_root_.Module.Baer.extensionOfMax f g).toLinearPMap.toFun ⟨r • y, hr⟩ = r • q) :
+    ∃ p' : _root_.Module.Baer.ExtensionOf f g, _root_.Module.Baer.extensionOfMax f g ≤ p' ∧ y ∈ p'.domain := by
+  let p := _root_.Module.Baer.extensionOfMax f g
   let hA := p.toLinearPMap.toFun
-  let extFun : Baer.supExtensionOfMaxSingleton f g y → Q := fun x =>
-    hA (Baer.ExtensionOfMaxAdjoin.fst f x) + Baer.ExtensionOfMaxAdjoin.snd f x • q
-  have hext (x : Baer.supExtensionOfMaxSingleton f g y) (a : p.domain) (r : R)
+  let extFun : _root_.Module.Baer.supExtensionOfMaxSingleton f g y → Q := fun x =>
+    hA (_root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x) + _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x • q
+  have hext (x : _root_.Module.Baer.supExtensionOfMaxSingleton f g y) (a : p.domain) (r : R)
       (hxr : (x : Y) = a.val + r • y) : extFun x = hA a + r • q :=
     extensionOfMax_adjoin_apply_eq hq x a r hxr
-  let p' : Baer.ExtensionOf f g := {
-    domain := Baer.supExtensionOfMaxSingleton f g y
+  let p' : _root_.Module.Baer.ExtensionOf f g := {
+    domain := _root_.Module.Baer.supExtensionOfMaxSingleton f g y
     le := le_trans p.le le_sup_left
     toFun := {
       toFun := extFun
       map_add' := fun x x' => by
         have hx : (↑(x + x') : Y) =
-            ↑(Baer.ExtensionOfMaxAdjoin.fst f x + Baer.ExtensionOfMaxAdjoin.fst f x') +
-              (Baer.ExtensionOfMaxAdjoin.snd f x + Baer.ExtensionOfMaxAdjoin.snd f x') • y := by
+            ↑(_root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x + _root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x') +
+              (_root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x + _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x') • y := by
           change (x : Y) + (x' : Y) = _
-          rw [Baer.ExtensionOfMaxAdjoin.eqn f x, Baer.ExtensionOfMaxAdjoin.eqn f x',
+          rw [_root_.Module.Baer.ExtensionOfMaxAdjoin.eqn f x, _root_.Module.Baer.ExtensionOfMaxAdjoin.eqn f x',
             Submodule.coe_add, add_smul]
           abel
         rw [hext (x + x') _ _ hx, map_add, add_smul,
-          hext x _ _ (Baer.ExtensionOfMaxAdjoin.eqn f x),
-          hext x' _ _ (Baer.ExtensionOfMaxAdjoin.eqn f x')]
+          hext x _ _ (_root_.Module.Baer.ExtensionOfMaxAdjoin.eqn f x),
+          hext x' _ _ (_root_.Module.Baer.ExtensionOfMaxAdjoin.eqn f x')]
         abel
       map_smul' := fun r x => by
-        have hx : (↑(r • x) : Y) = ↑(r • Baer.ExtensionOfMaxAdjoin.fst f x) +
-            (r * Baer.ExtensionOfMaxAdjoin.snd f x) • y := by
+        have hx : (↑(r • x) : Y) = ↑(r • _root_.Module.Baer.ExtensionOfMaxAdjoin.fst f x) +
+            (r * _root_.Module.Baer.ExtensionOfMaxAdjoin.snd f x) • y := by
           change r • (x : Y) = _
-          rw [Baer.ExtensionOfMaxAdjoin.eqn f x, smul_add, smul_smul, Submodule.coe_smul]
+          rw [_root_.Module.Baer.ExtensionOfMaxAdjoin.eqn f x, smul_add, smul_smul, Submodule.coe_smul]
         rw [hext (r • x) _ _ hx, map_smul, smul_add, mul_smul]
         rfl }
     is_extension := fun x => by
@@ -887,3 +889,4 @@ end Polynomial
 end Module
 
 end
+end Stacks

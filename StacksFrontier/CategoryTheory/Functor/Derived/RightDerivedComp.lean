@@ -38,13 +38,15 @@ step "`F` carries a coresolving object to an object acyclic for `G`".
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category
+namespace Stacks
+open _root_.CategoryTheory Category
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
 namespace CategoryTheory
 
 namespace MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type u₁} [Category.{v₁} C] (W : MorphismProperty C)
 
@@ -56,6 +58,7 @@ def IsLocalOn (P : C → Prop) (M : C) : Prop :=
 end MorphismProperty
 
 namespace Localization
+open scoped _root_.CategoryTheory.Localization
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
@@ -68,7 +71,7 @@ morphism of `D` as a right fraction; in both the auxiliary object is first repla
 `P`. -/
 theorem bijective_map_of_isLocalOn [W.HasRightCalculusOfFractions] [W.IsMultiplicative]
     (P : C → Prop) (hres : ∀ X : C, ∃ (Y : C) (s : Y ⟶ X), W s ∧ P Y)
-    {M : C} (hM : W.IsLocalOn P M) {X : C} (hX : P X) :
+    {M : C} (hM : (MorphismProperty.IsLocalOn W P M)) {X : C} (hX : P X) :
     Function.Bijective (L.map : (X ⟶ M) → (L.obj X ⟶ L.obj M)) := by
   refine ⟨fun a b hab => ?_, fun φ => ?_⟩
   · obtain ⟨Z, t, ht, fac⟩ := (MorphismProperty.map_eq_iff_precomp L W a b).1 hab
@@ -89,7 +92,7 @@ include L in
 of an object with `P`. -/
 theorem bijective_comp_map_of_isLocalOn [W.HasRightCalculusOfFractions] [W.IsMultiplicative]
     (P : C → Prop) (hres : ∀ X : C, ∃ (Y : C) (s : Y ⟶ X), W s ∧ P Y)
-    {M M' : C} (hM : W.IsLocalOn P M) (hM' : W.IsLocalOn P M') (s : M ⟶ M') (hs : W s)
+    {M M' : C} (hM : (MorphismProperty.IsLocalOn W P M)) (hM' : (MorphismProperty.IsLocalOn W P M')) (s : M ⟶ M') (hs : W s)
     {X : C} (hX : P X) :
     Function.Bijective (fun a : X ⟶ M => a ≫ s) := by
   have : IsIso (L.map s) := Localization.inverts L W s hs
@@ -111,7 +114,7 @@ morphisms out of every object with `P`: every object of `D` is isomorphic to the
 with `P`, and on morphisms out of such an object into a local object `L` is bijective. -/
 theorem isIso_map_of_bijective_comp [W.HasRightCalculusOfFractions] [W.IsMultiplicative]
     (P : C → Prop) (hres : ∀ X : C, ∃ (Y : C) (s : Y ⟶ X), W s ∧ P Y)
-    {M N : C} (hM : W.IsLocalOn P M) (hN : W.IsLocalOn P N) (u : M ⟶ N)
+    {M N : C} (hM : (MorphismProperty.IsLocalOn W P M)) (hN : (MorphismProperty.IsLocalOn W P N)) (u : M ⟶ N)
     (hu : ∀ X : C, P X → Function.Bijective (fun a : X ⟶ M => a ≫ u)) :
     IsIso (L.map u) := by
   have hess := Localization.essSurj L W
@@ -143,6 +146,7 @@ theorem isIso_map_of_bijective_comp [W.HasRightCalculusOfFractions] [W.IsMultipl
 end Localization
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
   {C₃ : Type u₃} [Category.{v₃} C₃] {D₁ : Type u₄} [Category.{v₄} D₁]
@@ -186,3 +190,4 @@ theorem isRightDerivedFunctor_comp_of_isIso (W₁ : MorphismProperty C₁) [L₁
 end Functor
 
 end CategoryTheory
+end Stacks

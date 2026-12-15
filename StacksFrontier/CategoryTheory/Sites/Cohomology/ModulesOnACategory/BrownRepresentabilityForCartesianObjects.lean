@@ -96,7 +96,7 @@ theorem exists_iso_preadditiveYoneda_of_isHomological_of_generating
     [∀ J : Type (max u v r w), PreservesLimitsOfShape (Discrete J) H] :
     ∃ K : QC.{w} bc, Nonempty (preadditiveYoneda.obj K ≅ H) :=
   have := hasCoproducts_qc.{w} bc
-  Pretriangulated.exists_iso_preadditiveYoneda_of_generating_of_factorsThroughSigma
+  CategoryTheory.Pretriangulated.exists_iso_preadditiveYoneda_of_generating_of_factorsThroughSigma
     E hE hE' H
 
 end Stacks.ModulesOnACategory.QuasiCoherentEquivalence

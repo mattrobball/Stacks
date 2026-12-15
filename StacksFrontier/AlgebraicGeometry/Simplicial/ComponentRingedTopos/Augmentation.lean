@@ -63,9 +63,10 @@ unchanged.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -176,3 +177,4 @@ end RingedAugmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

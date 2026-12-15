@@ -31,12 +31,12 @@ variable (A : Type u) [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 
 /-- **Global sections with scalars restricted to the base is an `A`-linear functor.** -/
 theorem sectionsOverBase_linear :
-    letI := Scheme.linearOfRingHom.{u, max u v} X A (baseScalars A f)
+    letI := AlgebraicGeometry.Scheme.linearOfRingHom.{u, max u v} X A (baseScalars A f)
     Functor.Linear A (sectionsOverBase.{u, v} A f) := by
-  let _ := Scheme.linearOfRingHom.{u, max u v} X A (baseScalars A f)
+  let _ := AlgebraicGeometry.Scheme.linearOfRingHom.{u, max u v} X A (baseScalars A f)
   refine ⟨fun {M N} g a => ?_⟩
   ext x
-  exact Scheme.smul_val_app_top X A (baseScalars A f) a g x
+  exact AlgebraicGeometry.Scheme.smul_val_app_top X A (baseScalars A f) a g x
 
 end Stacks.LocalCohomology
 

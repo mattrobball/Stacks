@@ -37,15 +37,17 @@ the carrier of `ModuleCat.extendScalars` is a tensor product with, and `extend �
 two are identified by `RingTheory.TorIndependence.baseModuleIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 universe u w v₁ v₂ u₁ u₂
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### Left derived functors on a chosen projective resolution -/
 
@@ -240,3 +242,4 @@ end Tor
 end RingTheory.TorIndependence
 
 end
+end Stacks

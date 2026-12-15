@@ -99,17 +99,20 @@ same declaration.
 * [The Stacks Project, Lemma 20.46.9 (08CC)](https://stacks.math.columbia.edu/tag/08CC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AffineSpace
+open scoped _root_.AlgebraicGeometry.AffineSpace
 
 /-- Renaming the variables of a polynomial ring along `Fin n ≃ ULift (Fin n)`. This is what lets
 the `n`-dimensional affine space over a scheme in `Scheme.{u}`, whose index type must live in
@@ -124,29 +127,29 @@ public def mvPolynomialFinUliftIso (n : ℕ) (R : CommRingCat.{u}) :
 variables.** This is `AlgebraicGeometry.AffineSpace.isoOfIsAffine`, whose polynomial ring is
 indexed by the index type `ULift (Fin n)` of the affine space, followed by the renaming
 `AlgebraicGeometry.AffineSpace.mvPolynomialFinUliftIso`. -/
-public def isoSpecFin (n : ℕ) (S : Scheme.{u}) [IsAffine S] :
-    AffineSpace (ULift.{u} (Fin n)) S ≅
-      Spec (CommRingCat.of (MvPolynomial (Fin n) Γ(S, ⊤))) :=
-  isoOfIsAffine (ULift.{u} (Fin n)) S ≪≫
-    { hom := Spec.map (mvPolynomialFinUliftIso n Γ(S, ⊤)).hom
-      inv := Spec.map (mvPolynomialFinUliftIso n Γ(S, ⊤)).inv
-      hom_inv_id := by rw [← Spec.map_comp, Iso.inv_hom_id, Spec.map_id]
-      inv_hom_id := by rw [← Spec.map_comp, Iso.hom_inv_id, Spec.map_id] }
+public def isoSpecFin (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
+    AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ≅
+      AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin n) Γ(S, ⊤))) :=
+  AlgebraicGeometry.AffineSpace.isoOfIsAffine (ULift.{u} (Fin n)) S ≪≫
+    { hom := AlgebraicGeometry.Spec.map (mvPolynomialFinUliftIso n Γ(S, ⊤)).hom
+      inv := AlgebraicGeometry.Spec.map (mvPolynomialFinUliftIso n Γ(S, ⊤)).inv
+      hom_inv_id := by rw [← AlgebraicGeometry.Spec.map_comp, Iso.inv_hom_id, AlgebraicGeometry.Spec.map_id]
+      inv_hom_id := by rw [← AlgebraicGeometry.Spec.map_comp, Iso.hom_inv_id, AlgebraicGeometry.Spec.map_id] }
 
 /-- The identification `AlgebraicGeometry.AffineSpace.isoSpecFin` is compatible with the structure
 morphisms: it carries the structure morphism of `𝔸(ULift (Fin n); S)` to the spectrum of the
 inclusion of constants. -/
-public theorem isoSpecFin_inv_over (n : ℕ) (S : Scheme.{u}) [IsAffine S] :
-    (isoSpecFin n S).inv ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom =
-      Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin n) (R := Γ(S, ⊤)))) ≫
+public theorem isoSpecFin_inv_over (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
+    (isoSpecFin n S).inv ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin n) (R := Γ(S, ⊤)))) ≫
         S.isoSpec.inv := by
   have hC : CommRingCat.ofHom (MvPolynomial.C (σ := ULift.{u} (Fin n)) (R := Γ(S, ⊤))) ≫
       (mvPolynomialFinUliftIso n Γ(S, ⊤)).inv =
       CommRingCat.ofHom (MvPolynomial.C (σ := Fin n) (R := Γ(S, ⊤))) := by
     ext r
     simp [mvPolynomialFinUliftIso]
-  rw [isoSpecFin, Iso.trans_inv, Category.assoc, over_hom_eq, isoOfIsAffine_inv_over,
-    ← Spec.map_comp_assoc, hC]
+  rw [isoSpecFin, Iso.trans_inv, Category.assoc, over_hom_eq, AlgebraicGeometry.AffineSpace.isoOfIsAffine_inv_over,
+    ← AlgebraicGeometry.Spec.map_comp_assoc, hC]
 
 /-- **A closed immersion of finite-dimensional affine spaces over an affine base is the spectrum
 of a surjection of polynomial algebras.** Let `p : 𝔸ᵃ_S ⟶ 𝔸ᵇ_S` be a closed immersion over an
@@ -157,48 +160,49 @@ Surjectivity of `α` is surjectivity on global sections of a closed immersion of
 (`AlgebraicGeometry.Scheme.Hom.app_surjective`), and that `α` is a morphism of `Γ(S, ⊤)`-algebras
 is the hypothesis that `p` lies over `S`, read through
 `AlgebraicGeometry.AffineSpace.isoSpecFin_inv_over` and the faithfulness of `Spec`. -/
-public theorem exists_algHom_specMap {S : Scheme.{u}} [IsAffine S] {a b : ℕ}
-    (p : AffineSpace (ULift.{u} (Fin a)) S ⟶ AffineSpace (ULift.{u} (Fin b)) S)
-    [IsClosedImmersion p]
-    (hp : p ≫ (AffineSpace.over (ULift.{u} (Fin b)) S).hom =
-      (AffineSpace.over (ULift.{u} (Fin a)) S).hom) :
+public theorem exists_algHom_specMap {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] {a b : ℕ}
+    (p : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin a)) S ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin b)) S)
+    [AlgebraicGeometry.IsClosedImmersion p]
+    (hp : p ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin b)) S).hom =
+      (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin a)) S).hom) :
     ∃ α : MvPolynomial (Fin b) Γ(S, ⊤) →ₐ[Γ(S, ⊤)] MvPolynomial (Fin a) Γ(S, ⊤),
       Function.Surjective α ∧
-        Spec.map (CommRingCat.ofHom α.toRingHom) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) =
           (isoSpecFin a S).inv ≫ p ≫ (isoSpecFin b S).hom := by
   generalize hq : (isoSpecFin a S).inv ≫ p ≫ (isoSpecFin b S).hom = q at *
-  have hci : IsClosedImmersion q := hq ▸ inferInstance
-  have hmap := Spec.map_preimage q
-  have key : q ≫ Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin b) (R := Γ(S, ⊤)))) =
-      Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin a) (R := Γ(S, ⊤)))) := by
+  have hci : AlgebraicGeometry.IsClosedImmersion q := hq ▸ inferInstance
+  have hmap := AlgebraicGeometry.Spec.map_preimage q
+  have key : q ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin b) (R := Γ(S, ⊤)))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin a) (R := Γ(S, ⊤)))) := by
     rw [← cancel_mono S.isoSpec.inv, ← hq, Category.assoc, Category.assoc, Category.assoc,
       ← isoSpecFin_inv_over b S, ← isoSpecFin_inv_over a S, Iso.hom_inv_id_assoc, hp]
   have hcomm : CommRingCat.ofHom (MvPolynomial.C (σ := Fin b) (R := Γ(S, ⊤))) ≫
-      Spec.preimage q = CommRingCat.ofHom (MvPolynomial.C (σ := Fin a) (R := Γ(S, ⊤))) := by
-    refine Spec.map_injective ?_
-    rw [Spec.map_comp, hmap]
+      AlgebraicGeometry.Spec.preimage q = CommRingCat.ofHom (MvPolynomial.C (σ := Fin a) (R := Γ(S, ⊤))) := by
+    refine AlgebraicGeometry.Spec.map_injective ?_
+    rw [AlgebraicGeometry.Spec.map_comp, hmap]
     exact key
-  have hsurj : Function.Surjective (CommRingCat.Hom.hom (Spec.preimage q)) := by
-    have hnat := Scheme.ΓSpecIso_naturality (Spec.preimage q)
+  have hsurj : Function.Surjective (CommRingCat.Hom.hom (AlgebraicGeometry.Spec.preimage q)) := by
+    have hnat := AlgebraicGeometry.Scheme.ΓSpecIso_naturality (AlgebraicGeometry.Spec.preimage q)
     rw [hmap] at hnat
     have hq : Function.Surjective (CommRingCat.Hom.hom q.appTop) :=
-      Scheme.Hom.app_surjective _ ⊤ (isAffineOpen_top _)
+      AlgebraicGeometry.Scheme.Hom.app_surjective _ ⊤ (AlgebraicGeometry.isAffineOpen_top _)
     have heq := congrArg (fun f => (CommRingCat.Hom.hom f : _ → _)) hnat
     simp only [CommRingCat.hom_comp, RingHom.coe_comp] at heq
     have hcomp : Function.Surjective
-        ((CommRingCat.Hom.hom (Spec.preimage q)) ∘
+        ((CommRingCat.Hom.hom (AlgebraicGeometry.Spec.preimage q)) ∘
           (CommRingCat.Hom.hom
-            ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin b) Γ(S, ⊤)))).hom))) :=
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin b) Γ(S, ⊤)))).hom))) :=
       heq ▸ ((ConcreteCategory.bijective_of_isIso
-        ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin a) Γ(S, ⊤)))).hom)).2.comp hq)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin a) Γ(S, ⊤)))).hom)).2.comp hq)
     exact hcomp.of_comp
-  exact ⟨{ CommRingCat.Hom.hom (Spec.preimage q) with
+  exact ⟨{ CommRingCat.Hom.hom (AlgebraicGeometry.Spec.preimage q) with
       commutes' := fun r => congrArg (fun f => (CommRingCat.Hom.hom f) r) hcomm },
     hsurj, by rw [CommRingCat.ofHom_hom]; exact hmap⟩
 
 end AffineSpace
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **An object of the derived category of `𝒪_X`-modules which is `m`-pseudo-coherent for every
 `m` is pseudo-coherent.** Pseudo-coherence asks for one complex which is `m`-pseudo-coherent for
@@ -206,7 +210,7 @@ every `m`, and the complexes supplied degree by degree need not agree; but by St
 (`AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_of_iso`) *every* representative of an
 `m`-pseudo-coherent object is `m`-pseudo-coherent, so the representative obtained at `m = 0`
 serves for all `m`. -/
-public theorem isPseudoCoherent_of_forall {X : RingedSpace.{u, u}}
+public theorem isPseudoCoherent_of_forall {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{u + 1} (StrictlyPerfect.OXMod.{u, u} X)]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X))
     (h : ∀ m : ℤ, IsPseudoCoherentFrom E m) : IsPseudoCoherent E := by
@@ -216,15 +220,16 @@ public theorem isPseudoCoherent_of_forall {X : RingedSpace.{u, u}}
 end RingedSpace
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **Sheaf-level pseudo-coherence is unchanged by pushing forward along an isomorphism of
 schemes.** This is the degreewise statement
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFrom_pushforward_isIso_iff` in every degree,
 reassembled by `AlgebraicGeometry.RingedSpace.isPseudoCoherent_of_forall`. -/
-public theorem isPseudoCoherent_pushforward_isIso_iff {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k]
+public theorem isPseudoCoherent_pushforward_isIso_iff {Y Z : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z) [IsIso k]
     (A : DerivedCategory Y.Modules) :
     RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace)
-        ((pushforward k).mapDerivedCategory.obj A) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).mapDerivedCategory.obj A) ↔
       RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) A :=
   ⟨fun h => RingedSpace.isPseudoCoherent_of_forall.{u} _ fun m =>
       (isPseudoCoherentFrom_pushforward_isIso_iff k A m).1 (h.isPseudoCoherentFrom m),
@@ -235,9 +240,9 @@ public theorem isPseudoCoherent_pushforward_isIso_iff {Y Z : Scheme.{u}} (k : Y 
 ring with its scalars restricted along `φ`. This is `AlgebraicGeometry.pushforwardTildeIso`
 (Stacks 01I9) at the ring itself, read through `AlgebraicGeometry.tildeSelf`. -/
 public def pushforwardUnitTildeIso {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    (pushforward (Spec.map φ)).obj (SheafOfModules.unit (Spec S).ringCatSheaf) ≅
-      (tilde.functor R).obj ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S)) :=
-  (pushforward (Spec.map φ)).mapIso tildeSelf.symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).obj (SheafOfModules.unit (AlgebraicGeometry.Spec S).ringCatSheaf) ≅
+      (AlgebraicGeometry.tilde.functor R).obj ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S)) :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).mapIso AlgebraicGeometry.tildeSelf.symm ≪≫
     (pushforwardTildeIso R S φ).app (ModuleCat.of S S)
 
 /-- **The side condition of Stacks 09VA at the spectrum of a ring map.** If the target ring, with
@@ -254,12 +259,12 @@ public theorem isPseudoCoherent_singleFunctor_pushforward_unit_specMap {R S : Co
     (h : ∀ m : ℤ, StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S))) m) :
-    RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace)
-      ((DerivedCategory.singleFunctor (Spec R).Modules 0).obj
-        ((pushforward (Spec.map φ)).obj (SheafOfModules.unit (Spec S).ringCatSheaf))) :=
+    RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace)
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).obj (SheafOfModules.unit (AlgebraicGeometry.Spec S).ringCatSheaf))) :=
   RingedSpace.isPseudoCoherent_of_forall.{u} _ fun m =>
     ((RingedSpace.isPseudoCoherentFrom_singleFunctor_tilde_iff _ m).2 (h m)).of_iso
-      ((DerivedCategory.singleFunctor (Spec R).Modules 0).mapIso
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).mapIso
         (pushforwardUnitTildeIso φ)).symm
 
 /-- Transporting the pushforward of a structure sheaf along isomorphisms of the source and of the
@@ -269,15 +274,15 @@ target. If `q` is `p` read through isomorphisms `u` of the sources and `v` of th
 Only the pushforward of the structure sheaf along the isomorphism `u⁻¹`
 (`AlgebraicGeometry.Scheme.Modules.pushforwardUnitIso`) and the functoriality of pushforward are
 needed; no equivalence of categories of modules intervenes. -/
-public def pushforwardUnitCongrIso {Y Z Y' Z' : Scheme.{u}} (p : Y ⟶ Z) (q : Y' ⟶ Z')
+public def pushforwardUnitCongrIso {Y Z Y' Z' : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ Z) (q : Y' ⟶ Z')
     (u : Y ≅ Y') (v : Z ≅ Z') (h : u.inv ≫ p ≫ v.hom = q) :
-    (pushforward v.inv).obj ((pushforward q).obj (SheafOfModules.unit Y'.ringCatSheaf)) ≅
-      (pushforward p).obj (SheafOfModules.unit Y.ringCatSheaf) :=
-  (pushforwardComp q v.inv).app _ ≪≫
-    (pushforwardCongr (show q ≫ v.inv = u.inv ≫ p by
+    (AlgebraicGeometry.Scheme.Modules.pushforward v.inv).obj ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj (SheafOfModules.unit Y'.ringCatSheaf)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward p).obj (SheafOfModules.unit Y.ringCatSheaf) :=
+  (AlgebraicGeometry.Scheme.Modules.pushforwardComp q v.inv).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (show q ≫ v.inv = u.inv ≫ p by
       rw [← h, Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id])).app _ ≪≫
-    ((pushforwardComp u.inv p).app _).symm ≪≫
-    (pushforward p).mapIso (pushforwardUnitIso u.inv)
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp u.inv p).app _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward p).mapIso (pushforwardUnitIso u.inv)
 
 /-- **The side condition of Stacks 09VA at a closed immersion of finite-dimensional affine spaces
 over an affine base.** Let `S` be an affine scheme and `p : 𝔸ᵃ_S ⟶ 𝔸ᵇ_S` a closed immersion over
@@ -294,28 +299,28 @@ over an affine base.** Let `S` be an affine scheme and `p : 𝔸ᵃ_S ⟶ 𝔸�
 
 The hypothesis that `p` lies over `S` is what makes `α` a morphism of `Γ(S, ⊤)`-algebras, and the
 conclusion is false without it; see the implementation notes of this file. -/
-public theorem isPseudoCoherent_singleFunctor_pushforward_unit_affineSpace {S : Scheme.{u}}
-    [IsAffine S] {a b : ℕ}
-    (p : AffineSpace (ULift.{u} (Fin a)) S ⟶ AffineSpace (ULift.{u} (Fin b)) S)
-    [IsClosedImmersion p]
-    (hp : p ≫ (AffineSpace.over (ULift.{u} (Fin b)) S).hom =
-      (AffineSpace.over (ULift.{u} (Fin a)) S).hom) :
-    RingedSpace.IsPseudoCoherent (X := (AffineSpace (ULift.{u} (Fin b)) S).toRingedSpace)
-      ((DerivedCategory.singleFunctor (AffineSpace (ULift.{u} (Fin b)) S).Modules 0).obj
-        ((pushforward p).obj
-          (SheafOfModules.unit (AffineSpace (ULift.{u} (Fin a)) S).ringCatSheaf))) := by
+public theorem isPseudoCoherent_singleFunctor_pushforward_unit_affineSpace {S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine S] {a b : ℕ}
+    (p : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin a)) S ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin b)) S)
+    [AlgebraicGeometry.IsClosedImmersion p]
+    (hp : p ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin b)) S).hom =
+      (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin a)) S).hom) :
+    RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin b)) S).toRingedSpace)
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin b)) S).Modules 0).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward p).obj
+          (SheafOfModules.unit (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin a)) S).ringCatSheaf))) := by
   obtain ⟨α, hα, hspec⟩ := AffineSpace.exists_algHom_specMap p hp
   have hmod := fun m : ℤ =>
     PseudoCoherence.isModulePseudoCoherentFrom_mvPolynomial_of_surjective α hα m
   have hside := isPseudoCoherent_singleFunctor_pushforward_unit_specMap
     (CommRingCat.ofHom α.toRingHom) hmod
   have e := (Functor.mapDerivedCategorySingleFunctor
-        (pushforward (AffineSpace.isoSpecFin b S).inv) 0).app
-      ((pushforward (Spec.map (CommRingCat.ofHom α.toRingHom))).obj
-        (SheafOfModules.unit (Spec (CommRingCat.of (MvPolynomial (Fin a) Γ(S, ⊤)))).ringCatSheaf))
+        (AlgebraicGeometry.Scheme.Modules.pushforward (AffineSpace.isoSpecFin b S).inv) 0).app
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom))).obj
+        (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin a) Γ(S, ⊤)))).ringCatSheaf))
       ≪≫ (DerivedCategory.singleFunctor
-        (AffineSpace (ULift.{u} (Fin b)) S).Modules 0).mapIso
-      (pushforwardUnitCongrIso p (Spec.map (CommRingCat.ofHom α.toRingHom))
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin b)) S).Modules 0).mapIso
+      (pushforwardUnitCongrIso p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom))
         (AffineSpace.isoSpecFin a S) (AffineSpace.isoSpecFin b S) hspec.symm)
   exact ((isPseudoCoherent_pushforward_isIso_iff (AffineSpace.isoSpecFin b S).inv _).mpr
     hside).of_iso e
@@ -335,15 +340,15 @@ whose side condition is
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_singleFunctor_pushforward_unit_affineSpace`.
 Nothing is assumed. -/
 @[stacks 09VC]
-public theorem isPseudoCoherentFrom_some_iff_forall_fin {X S : Scheme.{u}} [IsAffine X]
-    [IsAffine S] (f : X ⟶ S) [LocallyOfFiniteType f] (E : DerivedCategory X.Modules) (m : ℤ) :
-    (∃ (n : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-      IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = f ∧
+public theorem isPseudoCoherentFrom_some_iff_forall_fin {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (E : DerivedCategory X.Modules) (m : ℤ) :
+    (∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = f ∧
           IsPseudoCoherentFromAfterPushforward i E m) ↔
-      (∀ (n : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-        IsClosedImmersion i →
-          i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = f →
+      (∀ (n : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+        AlgebraicGeometry.IsClosedImmersion i →
+          i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = f →
             IsPseudoCoherentFromAfterPushforward i E m) :=
   isPseudoCoherentFrom_some_iff_forall_of_transport_fin f E m fun p _ hp A =>
     ⟨isPseudoCoherentFrom_pushforward_mapDerivedCategory p
@@ -356,3 +361,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

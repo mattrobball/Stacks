@@ -35,22 +35,24 @@ change of `f'` is the transport of a base change of `f`
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The scheme of an affine étale chart of `X'` belongs to the smaller site.** -/
 theorem size_lt_cutoff_of_isAffineChart_changeBigSite
     (V : SmallEtale B' S (largerContains h hS) ((changeBigSite B B' h S hS).obj X).obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V.obj.left)) :
-    ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V.obj.left).size < B.cutoff := by
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V.obj.left)) :
+    (Scheme.size ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V.obj.left)) < B.cutoff := by
   let G := changeBigSiteSmallEtale B B' h S hS X
   let hS' : B'.Contains S := largerContains h hS
   let K' := BigFppfOver.toScheme B' S hS'
@@ -58,18 +60,18 @@ theorem size_lt_cutoff_of_isAffineChart_changeBigSite
   let A : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk q, hqe⟩
   let ψ := (G.obj A).obj.hom
   have hψe : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) K') ψ := (G.obj A).property
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) K') ψ := (G.obj A).property
   have hψs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) K') ψ :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) K') ψ :=
     presheaf_surjective_changeBigSiteChart B B' h S hS X (U := CostructuredArrow.mk q) hqs hqe
   let P := hψe.rep.pullback V.obj.hom
   let p₁ : P ⟶ (G.obj A).obj.left := hψe.rep.fst' V.obj.hom
   let p₂ : P ⟶ V.obj.left := hψe.rep.snd V.obj.hom
   have hpb : IsPullback (yoneda.map p₁) (yoneda.map p₂) ψ V.obj.hom :=
     hψe.rep.isPullback' V.obj.hom
-  have hp₂e : Etale (K'.map p₂) := hψe.property V.obj.hom (yoneda.map p₁) p₂ hpb
-  have hp₂s : Surjective (K'.map p₂) := hψs.property V.obj.hom (yoneda.map p₁) p₂ hpb
-  have hp₁e : Etale (K'.map p₁) := V.property.property ψ (yoneda.map p₂) p₁ hpb.flip
+  have hp₂e : AlgebraicGeometry.Etale (K'.map p₂) := hψe.property V.obj.hom (yoneda.map p₁) p₂ hpb
+  have hp₂s : AlgebraicGeometry.Surjective (K'.map p₂) := hψs.property V.obj.hom (yoneda.map p₁) p₂ hpb
+  have hp₁e : AlgebraicGeometry.Etale (K'.map p₁) := V.property.property ψ (yoneda.map p₂) p₁ hpb.flip
   have := hp₁e
   have := hp₂e
   have : CompactSpace (K'.obj V.obj.left) := inferInstance
@@ -116,3 +118,4 @@ theorem isAffineHom_changeBigSite_map {Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -75,44 +75,46 @@ proves it.
 * [Stacks Project, Tag 0BY1](https://stacks.math.columbia.edu/tag/0BY1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The reduction `(X_K)_red` of the base change of a geometrically irreducible curve along a
 field extension `K/k` is a curve over `K`: it is separated and of finite type, reduced, irreducible
 because `X` is geometrically irreducible, and of dimension one because the reduction is a
 homeomorphism and extension of the ground field preserves dimension. -/
 instance isCurve_reducedBaseChangeStructureMap_of_isCurve (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [IsCurve k sX]
-    [GeometricallyIrreducible sX] :
+    [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX]
+    [AlgebraicGeometry.GeometricallyIrreducible sX] :
     IsCurve K (reducedBaseChangeStructureMap k K sX) := by
   have : IrreducibleSpace (reducedBaseChange k K sX) :=
-    GeometricallyIrreducible.irreducibleSpace_of_subsingleton
+    AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton
       (reducedBaseChangeStructureMap k K sX)
-  have : IsIntegral (reducedBaseChange k K sX) :=
-    isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsIntegral (reducedBaseChange k K sX) :=
+    AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
   have hhomeo : IsHomeomorph
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
     (inferInstance : UniversalHomeomorphism
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
+      (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
       |>.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   have hdim : topologicalKrullDim (reducedBaseChange k K sX) = 1 := by
     rw [IsHomeomorph.topologicalKrullDim_eq _ hhomeo,
       topologicalKrullDim_baseChange k K
-        (pullback.fst sX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-        (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
+        (pullback.fst sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+        (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
         (IsPullback.of_hasPullback _ _)]
     exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := sX)
   exact { topologicalKrullDim_eq_one := hdim }
 
 /-- The structure morphism of a nonsingular projective model is a curve. -/
 instance NonsingularProjectiveModel.instIsCurveStructureMap {F : Type u} [Field F]
-    {Z : Scheme.{u}} {sZ : Z ⟶ Spec (.of F)} [IsCurve F sZ]
+    {Z : AlgebraicGeometry.Scheme.{u}} {sZ : Z ⟶ AlgebraicGeometry.Spec (.of F)} [IsCurve F sZ]
     (M : NonsingularProjectiveModel F Z sZ) :
     IsCurve F M.structureMap :=
   M.isCurve
@@ -120,30 +122,30 @@ instance NonsingularProjectiveModel.instIsCurveStructureMap {F : Type u} [Field 
 /-- A nonsingular projective model of a geometrically irreducible curve is geometrically
 irreducible. -/
 instance NonsingularProjectiveModel.instGeometricallyIrreducibleStructureMap {F : Type u}
-    [Field F] {Z : Scheme.{u}} {sZ : Z ⟶ Spec (.of F)} [IsCurve F sZ] [GeometricallyIrreducible sZ]
-    (M : NonsingularProjectiveModel F Z sZ) : GeometricallyIrreducible M.structureMap :=
+    [Field F] {Z : AlgebraicGeometry.Scheme.{u}} {sZ : Z ⟶ AlgebraicGeometry.Spec (.of F)} [IsCurve F sZ] [AlgebraicGeometry.GeometricallyIrreducible sZ]
+    (M : NonsingularProjectiveModel F Z sZ) : AlgebraicGeometry.GeometricallyIrreducible M.structureMap :=
   M.geometricallyIrreducible_structureMap F
 
 /-- The `F`-algebra structure on the function field of a curve over `F`, read in the residue field
 at the generic point: it is evaluation of the pulled back global function. -/
-theorem genericResidueEquiv_algebraMap {F : Type u} [Field F] {T : Scheme.{u}}
-    (t : T ⟶ Spec (.of F)) [IsCurve F t] (a : F) :
+theorem genericResidueEquiv_algebraMap {F : Type u} [Field F] {T : AlgebraicGeometry.Scheme.{u}}
+    (t : T ⟶ AlgebraicGeometry.Spec (.of F)) [IsCurve F t] (a : F) :
     letI := functionFieldAlgebra F t
     genericResidueEquiv T (algebraMap F T.functionField a) =
-      T.Γevaluation (genericPoint T) (t.appTop ((Scheme.ΓSpecIso (.of F)).inv a)) :=
+      T.Γevaluation (genericPoint T) (t.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of F)).inv a)) :=
   rfl
 
 section BaseChange
 
 variable (k K Ω : Type u) [Field k] [Field K] [Field Ω] [Algebra k K] [Algebra K Ω]
-  [Algebra k Ω] [IsScalarTower k K Ω] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-  [IsCurve k sX] [GeometricallyIrreducible sX]
+  [Algebra k Ω] [IsScalarTower k K Ω] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX]
 
 /-- A dominant morphism over `S` between irreducible schemes which is surjective on stalks induces
 a residue field isomorphism at the generic points, compatible with the global functions of `S`. -/
-private theorem exists_residueField_ringEquiv_genericPoint {T T' S : Scheme.{u}}
+private theorem exists_residueField_ringEquiv_genericPoint {T T' S : AlgebraicGeometry.Scheme.{u}}
     [IrreducibleSpace T] [IrreducibleSpace T'] (t : T ⟶ S) (t' : T' ⟶ S) (h : T ⟶ T')
-    (hh : h ≫ t' = t) [IsDominant h] [SurjectiveOnStalks h] :
+    (hh : h ≫ t' = t) [AlgebraicGeometry.IsDominant h] [AlgebraicGeometry.SurjectiveOnStalks h] :
     ∃ Φ : T'.residueField (genericPoint T') ≃+* T.residueField (genericPoint T),
       ∀ a : Γ(S, ⊤), Φ (T'.Γevaluation _ (t'.appTop a)) = T.Γevaluation _ (t.appTop a) :=
   exists_residueField_ringEquiv_of_surjective_stalkMap t t' h hh _ _
@@ -154,35 +156,35 @@ omit [IsCurve k sX] in
 `X_Ω`, compatibly with `Ω`: the closed immersion `((X_K)_red)_Ω ⟶ (X_K)_Ω` is a homeomorphism
 which is surjective on local rings, and `(X_K)_Ω = X_Ω`. -/
 theorem exists_residueField_ringEquiv_reducedBaseChange_baseChange :
-    ∃ Φ : (pullback (reducedBaseChangeStructureMap k K sX)
-          (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}).residueField
+    ∃ Φ : (Limits.pullback (reducedBaseChangeStructureMap k K sX)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}).residueField
           (genericPoint _) ≃+*
-        (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) : Scheme.{u}).residueField
+        (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))) : AlgebraicGeometry.Scheme.{u}).residueField
           (genericPoint _),
-      ∀ ω : Ω, Φ (Scheme.Γevaluation _ _
+      ∀ ω : Ω, Φ (AlgebraicGeometry.Scheme.Γevaluation _ _
           ((pullback.snd (reducedBaseChangeStructureMap k K sX)
-            (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
-              ((Scheme.ΓSpecIso (.of Ω)).inv ω))) =
-        Scheme.Γevaluation _ _
-          ((pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).appTop
-            ((Scheme.ΓSpecIso (.of Ω)).inv ω)) := by
-  set gK := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  set gΩK := Spec.map (CommRingCat.ofHom (algebraMap K Ω))
-  set gΩ := Spec.map (CommRingCat.ofHom (algebraMap k Ω))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
+              ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ω))) =
+        AlgebraicGeometry.Scheme.Γevaluation _ _
+          ((pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).appTop
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ω)) := by
+  set gK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  set gΩK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))
+  set gΩ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))
   have htower : gΩK ≫ gK = gΩ := by
-    simp only [gK, gΩK, gΩ, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    simp only [gK, gΩK, gΩ, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       ← IsScalarTower.algebraMap_eq]
   -- the reduction step
-  let ι := (pullback sX gK).reductionι
-  let h₂ : (pullback (ι ≫ pullback.snd sX gK) gΩK : Scheme.{u}) ⟶
-      pullback (pullback.snd sX gK) gΩK :=
+  let ι := (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX gK))
+  let h₂ : (Limits.pullback (ι ≫ pullback.snd sX gK) gΩK : AlgebraicGeometry.Scheme.{u}) ⟶
+      Limits.pullback (pullback.snd sX gK) gΩK :=
     (pullbackRightPullbackFstIso (pullback.snd sX gK) gΩK ι).inv ≫ pullback.snd _ _
   have hh₂ : h₂ ≫ pullback.snd (pullback.snd sX gK) gΩK = pullback.snd _ _ := by
     simp [h₂]
-  have : Surjective ι := ⟨Scheme.surjective_reductionι _⟩
+  have : AlgebraicGeometry.Surjective ι := ⟨Scheme.surjective_reductionι _⟩
   obtain ⟨Φ₂, hΦ₂⟩ := exists_residueField_ringEquiv_genericPoint _ _ h₂ hh₂
   -- the comparison of the two base changes of `X`
-  let h₃ : (pullback (pullback.snd sX gK) gΩK : Scheme.{u}) ⟶ pullback sX gΩ :=
+  let h₃ : (Limits.pullback (pullback.snd sX gK) gΩK : AlgebraicGeometry.Scheme.{u}) ⟶ Limits.pullback sX gΩ :=
     (pullbackLeftPullbackSndIso sX gK gΩK).hom ≫ (pullback.congrHom rfl htower).hom
   have hh₃ : h₃ ≫ pullback.snd sX gΩ = pullback.snd _ _ := by
     simp only [h₃, pullback.congrHom, pullback.map, Category.assoc, Category.comp_id,
@@ -199,18 +201,18 @@ theorem exists_residueField_ringEquiv_model_baseChange
     [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
       (reducedBaseChangeStructureMap k K sX)) :
-    ∃ Φ : (pullback M.structureMap
-          (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}).residueField
+    ∃ Φ : (Limits.pullback M.structureMap
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}).residueField
           (genericPoint _) ≃+*
-        (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) : Scheme.{u}).residueField
+        (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))) : AlgebraicGeometry.Scheme.{u}).residueField
           (genericPoint _),
-      ∀ ω : Ω, Φ (Scheme.Γevaluation _ _
+      ∀ ω : Ω, Φ (AlgebraicGeometry.Scheme.Γevaluation _ _
           ((pullback.snd M.structureMap
-            (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
-              ((Scheme.ΓSpecIso (.of Ω)).inv ω))) =
-        Scheme.Γevaluation _ _
-          ((pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).appTop
-            ((Scheme.ΓSpecIso (.of Ω)).inv ω)) := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
+              ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ω))) =
+        AlgebraicGeometry.Scheme.Γevaluation _ _
+          ((pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).appTop
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ω)) := by
   let := functionFieldAlgebra K M.structureMap
   let := functionFieldAlgebra K (reducedBaseChangeStructureMap k K sX)
   obtain ⟨Φ₁, hΦ₁⟩ := exists_residueField_genericPoint_ringEquiv K Ω M.structureMap
@@ -231,21 +233,21 @@ theorem genus_eq_genus_of_smooth_baseChange [IsCurve K (reducedBaseChangeStructu
       (reducedBaseChangeStructureMap k K sX))
     (M' : NonsingularProjectiveModel K' (reducedBaseChange k K' sX)
       (reducedBaseChangeStructureMap k K' sX))
-    [Smooth M.structureMap] [Smooth M'.structureMap] :
+    [AlgebraicGeometry.Smooth M.structureMap] [AlgebraicGeometry.Smooth M'.structureMap] :
     genus M.structureMap = genus M'.structureMap := by
   have := M.isProper_structureMap
   have := M'.isProper_structureMap
   obtain ⟨Φ, hΦ⟩ := exists_residueField_ringEquiv_model_baseChange k K Ω sX M
   obtain ⟨Φ', hΦ'⟩ := exists_residueField_ringEquiv_model_baseChange k K' Ω sX M'
-  set t := pullback.snd M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
-  set t' := pullback.snd M'.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K' Ω)))
+  set t := pullback.snd M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
+  set t' := pullback.snd M'.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K' Ω)))
   have : IsCurve Ω t := isCurve_pullback_snd K Ω M.structureMap
   have : IsCurve Ω t' := isCurve_pullback_snd K' Ω M'.structureMap
   let := functionFieldAlgebra Ω t
   let := functionFieldAlgebra Ω t'
-  let e : (pullback M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).functionField
-      ≃ₐ[Ω] (pullback M'.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K' Ω)))).functionField :=
+  let e : (Limits.pullback M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).functionField
+      ≃ₐ[Ω] (Limits.pullback M'.structureMap
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K' Ω)))).functionField :=
     AlgEquiv.ofCommutes ((genericResidueEquiv _).trans
       ((Φ.trans Φ'.symm).trans (genericResidueEquiv _).symm)) fun ω => by
       rw [RingEquiv.trans_apply, RingEquiv.trans_apply, RingEquiv.trans_apply,
@@ -258,8 +260,8 @@ theorem genus_eq_genus_of_smooth_baseChange [IsCurve K (reducedBaseChangeStructu
 
 end BaseChange
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [IsCurve k sX]
-  [GeometricallyIrreducible sX]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX]
+  [AlgebraicGeometry.GeometricallyIrreducible sX]
 
 /-- **Stacks Project, Tag 0BYF, well-definedness.** Two smooth projective models of a
 geometrically irreducible curve `X` over `k`, possibly defined over different extension fields
@@ -270,7 +272,7 @@ theorem genus_eq_genus_of_smooth_model (K K' : Type u) [Field K] [Field K'] [Alg
       (reducedBaseChangeStructureMap k K sX))
     (M' : NonsingularProjectiveModel K' (reducedBaseChange k K' sX)
       (reducedBaseChangeStructureMap k K' sX))
-    (hM : Smooth M.structureMap) (hM' : Smooth M'.structureMap) :
+    (hM : AlgebraicGeometry.Smooth M.structureMap) (hM' : AlgebraicGeometry.Smooth M'.structureMap) :
     genus M.structureMap = genus M'.structureMap := by
   obtain ⟨Ω, _, _, _, _, _, _⟩ := exists_field_isScalarTower_isScalarTower k K K'
   exact genus_eq_genus_of_smooth_baseChange k K Ω sX K' M M'
@@ -289,7 +291,7 @@ structure SmoothModelOverExtension where
   model : NonsingularProjectiveModel K (reducedBaseChange k K sX)
     (reducedBaseChangeStructureMap k K sX)
   /-- The model is smooth over `K`. -/
-  smooth : Smooth model.structureMap
+  smooth : AlgebraicGeometry.Smooth model.structureMap
 
 attribute [instance] SmoothModelOverExtension.field SmoothModelOverExtension.algebra
 
@@ -320,7 +322,7 @@ theorem geometricGenusOfCurve_eq_genus (N : SmoothModelOverExtension k sX) :
 `(X_K)_red`, for every extension field `K` of `k`. -/
 theorem geometricGenusOfCurve_eq_genus_of_smooth (K : Type u) [Field K] [Algebra k K]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
-      (reducedBaseChangeStructureMap k K sX)) (hM : Smooth M.structureMap) :
+      (reducedBaseChangeStructureMap k K sX)) (hM : AlgebraicGeometry.Smooth M.structureMap) :
     geometricGenusOfCurve k sX = genus M.structureMap :=
   geometricGenusOfCurve_eq_genus k sX ⟨K, M, hM⟩
 
@@ -328,14 +330,14 @@ theorem geometricGenusOfCurve_eq_genus_of_smooth (K : Type u) [Field K] [Algebra
 `AlgebraicGeometry.geometricGenusOfModel` is the geometric genus. -/
 theorem geometricGenusOfModel_eq_geometricGenusOfCurve (K : Type u) [Field K] [Algebra k K]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
-      (reducedBaseChangeStructureMap k K sX)) (hM : Smooth M.structureMap) :
+      (reducedBaseChangeStructureMap k K sX)) (hM : AlgebraicGeometry.Smooth M.structureMap) :
     geometricGenusOfModel k K sX M = geometricGenusOfCurve k sX :=
   (geometricGenusOfCurve_eq_genus_of_smooth k sX K M hM).symm
 
 /-- **Stacks Project, Tag 0BY4 (2), as used by Tag 0BYF.** A proper geometrically irreducible
 curve over `k` has a smooth projective model over a finite purely inseparable extension of `k`, so
 its geometric genus is the genus of an actual model. -/
-theorem nonempty_smoothModelOverExtension_of_isProper [IsProper sX] :
+theorem nonempty_smoothModelOverExtension_of_isProper [AlgebraicGeometry.IsProper sX] :
     Nonempty (SmoothModelOverExtension k sX) := by
   obtain ⟨K, _, _, _, _, M, hM⟩ :=
     exists_isPurelyInseparable_smooth_nonsingularProjectiveModel k sX
@@ -344,3 +346,4 @@ theorem nonempty_smoothModelOverExtension_of_isProper [IsProper sX] :
 end AlgebraicGeometry
 
 end
+end Stacks

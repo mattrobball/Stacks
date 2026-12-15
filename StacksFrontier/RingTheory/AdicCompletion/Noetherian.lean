@@ -154,7 +154,7 @@ condition has to be supplied. The three assertions of Stacks 031C together are
 @[stacks 031C "The first assertion, `M^∧` is `I`-adically complete, as an instance for type class
 inference. The full lemma, all three assertions, is
 `AdicCompletion.isAdicComplete_and_pow_smul_top_eq_range_ofPowSMul_and_bijective_liftQ_eval`."]
-public instance instIsAdicComplete {R : Type*} [CommRing R] [IsNoetherianRing R] (I : Ideal R)
+public instance _root_.Stacks.AdicCompletion.instIsAdicComplete {R : Type*} [CommRing R] [IsNoetherianRing R] (I : Ideal R)
     (M : Type*) [AddCommGroup M] [Module R M] :
     IsAdicComplete I (AdicCompletion I M) :=
       by apply Stacks.AdicCompletion.NoetherianComplete.solution

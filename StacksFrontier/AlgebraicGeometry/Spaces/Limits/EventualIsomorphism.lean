@@ -30,35 +30,37 @@ base is already an isomorphism onto `Xᵢ` for all sufficiently large `i`.
 * [Stacks Project, Tag 081B](https://stacks.math.columbia.edu/tag/081B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Limits of systems of closed subschemes -/
 
 /-- A connected system of closed immersions into a fixed scheme has a limit, which is a closed
 subscheme of that scheme cut out by the supremum of their ideal sheaves. -/
-private lemma exists_isLimit_of_isClosedImmersion {J : Type v} [Category.{w} J] [IsConnected J]
-    {U : Scheme.{u}} (D : J ⥤ Scheme.{u}) (t : D ⟶ (Functor.const J).obj U)
-    (ht : ∀ j, IsClosedImmersion (t.app j)) :
+private lemma exists_isLimit_of_isClosedImmersion {J : Type v} [Category.{w} J] [CategoryTheory.IsConnected J]
+    {U : AlgebraicGeometry.Scheme.{u}} (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const J).obj U)
+    (ht : ∀ j, AlgebraicGeometry.IsClosedImmersion (t.app j)) :
     ∃ (c : Cone D) (r : c.pt ⟶ U),
-      Nonempty (IsLimit c) ∧ IsClosedImmersion r ∧
+      Nonempty (IsLimit c) ∧ AlgebraicGeometry.IsClosedImmersion r ∧
       (∀ j, c.π.app j ≫ t.app j = r) ∧ r.ker = ⨆ j, (t.app j).ker := by
   classical
   let K : U.IdealSheafData := ⨆ j, (t.app j).ker
   let r := K.subschemeι
-  have hker : r.ker = K := Scheme.IdealSheafData.ker_subschemeι K
+  have hker : r.ker = K := AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι K
   have hle' (j : J) : (t.app j).ker ≤ r.ker := by
     rw [hker]
     exact @le_iSup U.IdealSheafData J _ (fun j : J => (t.app j).ker) j
   let p (j : J) : K.subscheme ⟶ D.obj j :=
-    @IsClosedImmersion.lift _ _ _ (t.app j) r (ht j) (hle' j)
+    @AlgebraicGeometry.IsClosedImmersion.lift _ _ _ (t.app j) r (ht j) (hle' j)
   have hp (j : J) : p j ≫ t.app j = r := by
-    dsimp [p]; apply IsClosedImmersion.lift_fac
+    dsimp [p]; apply AlgebraicGeometry.IsClosedImmersion.lift_fac
   let c : Cone D :=
     { pt := K.subscheme
       π :=
@@ -80,25 +82,25 @@ private lemma exists_isLimit_of_isClosedImmersion {J : Type v} [Category.{w} J] 
     rw [hker]
     refine iSup_le fun j => ?_
     rw [← hb s j]
-    exact Scheme.Hom.le_ker_comp _ _
-  refine { lift := fun s => IsClosedImmersion.lift r (base s) (hle s), fac := ?_, uniq := ?_ }
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+  refine { lift := fun s => AlgebraicGeometry.IsClosedImmersion.lift r (base s) (hle s), fac := ?_, uniq := ?_ }
   · intro s j
     have := ht j
     apply (cancel_mono (t.app j)).1
-    change (IsClosedImmersion.lift r (base s) (hle s) ≫ p j) ≫ t.app j = _
-    rw [Category.assoc, hp, IsClosedImmersion.lift_fac, hb]
+    change (AlgebraicGeometry.IsClosedImmersion.lift r (base s) (hle s) ≫ p j) ≫ t.app j = _
+    rw [Category.assoc, hp, AlgebraicGeometry.IsClosedImmersion.lift_fac, hb]
   · intro s m hm
     apply (cancel_mono r).1
-    rw [IsClosedImmersion.lift_fac, ← hp j₀, ← Category.assoc,
+    rw [AlgebraicGeometry.IsClosedImmersion.lift_fac, ← hp j₀, ← Category.assoc,
       show m ≫ p j₀ = s.π.app j₀ from hm j₀]
 
 /-- The ideal of global sections cut out by a closed immersion of finite presentation into an
 affine scheme is finitely generated. -/
-private lemma fg_ker_ideal_top_of_locallyOfFinitePresentation {X U : Scheme.{u}} [IsAffine U]
-    (r : X ⟶ U) [IsClosedImmersion r] [LocallyOfFinitePresentation r] :
-    (r.ker.ideal ⟨⊤, isAffineOpen_top U⟩).FG := by
-  have : IsAffine X := (IsClosedImmersion.isAffine_surjective_of_isAffine r).1
-  have hs := (IsClosedImmersion.isAffine_surjective_of_isAffine r).2
+private lemma fg_ker_ideal_top_of_locallyOfFinitePresentation {X U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    (r : X ⟶ U) [AlgebraicGeometry.IsClosedImmersion r] [AlgebraicGeometry.LocallyOfFinitePresentation r] :
+    (r.ker.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top U⟩).FG := by
+  have : AlgebraicGeometry.IsAffine X := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine r).1
+  have hs := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine r).2
   let f := r.appTop.hom
   let _ : Algebra (↑(U.presheaf.obj (op ⊤))) (↑(X.presheaf.obj (op ⊤))) := f.toAlgebra
   have : Algebra.FinitePresentation (↑(U.presheaf.obj (op ⊤))) (↑(X.presheaf.obj (op ⊤))) :=
@@ -106,17 +108,17 @@ private lemma fg_ker_ideal_top_of_locallyOfFinitePresentation {X U : Scheme.{u}}
   let g : (↑(U.presheaf.obj (op ⊤))) →ₐ[(↑(U.presheaf.obj (op ⊤)))]
       (↑(X.presheaf.obj (op ⊤))) := { __ := f, commutes' := fun _ => rfl }
   have hf := Algebra.FinitePresentation.ker_fG_of_surjective g hs
-  rw [Scheme.ker_of_isAffine]
-  simpa [Scheme.IdealSheafData.ofIdealTop_ideal, g, f] using hf
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine]
+  simpa [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, g, f] using hf
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A connected system of closed subobjects of an object of the site has a limit in the site,
 which is a closed subobject cut out by the supremum of their ideal sheaves. -/
 private lemma exists_isLimit_site_of_isClosedImmersion {J : Type v} [Category.{w} J]
-    [IsConnected J] {U : BigFppfOver B S hS} (D : J ⥤ BigFppfOver B S hS)
+    [CategoryTheory.IsConnected J] {U : BigFppfOver B S hS} (D : J ⥤ BigFppfOver B S hS)
     (t : D ⟶ (Functor.const J).obj U)
     (ht : ∀ j, _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (t.app j))) :
@@ -207,28 +209,28 @@ private lemma exists_isIso_π_app_of_locallyOfFinitePresentation {J : Type v} [C
     (hw : ∀ j, c.π.app j ≫ t.app j = r)
     (hk : ((BigFppfOver.toScheme B S hS).map r).ker =
       ⨆ j, ((BigFppfOver.toScheme B S hS).map (t.app j)).ker)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r)) :
     ∃ j, IsIso (c.π.app j) := by
   classical
   let F := BigFppfOver.toScheme B S hS
   have := hU
   have := hr
   have := hfp
-  let topU : (F.obj U).affineOpens := ⟨⊤, isAffineOpen_top _⟩
+  let topU : (F.obj U).affineOpens := ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   let K : J → Ideal (↑((F.obj U).presheaf.obj (op ⊤))) :=
     fun j => (F.map (t.app j)).ker.ideal topU
   have hle {i j : J} (f : i ⟶ j) : K j ≤ K i := by
     have he : F.map (D.map f) ≫ F.map (t.app j) = F.map (t.app i) := by
       rw [← F.map_comp]
       exact congrArg F.map ((t.naturality f).trans (Category.comp_id _))
-    have hl := Scheme.Hom.le_ker_comp (F.map (D.map f)) (F.map (t.app j))
+    have hl := AlgebraicGeometry.Scheme.Hom.le_ker_comp (F.map (D.map f)) (F.map (t.app j))
     rw [he] at hl
     exact hl topU
   have hdir : Directed (· ≤ ·) K := fun i j =>
     ⟨IsCofiltered.min i j, hle (IsCofiltered.minToLeft i j), hle (IsCofiltered.minToRight i j)⟩
   have htop : (F.map r).ker.ideal topU = ⨆ j, K j := by
-    rw [hk, Scheme.IdealSheafData.ideal_iSup]
+    rw [hk, AlgebraicGeometry.Scheme.IdealSheafData.ideal_iSup]
     exact iSup_apply
   have hfg : (⨆ j, K j).FG := htop ▸ fg_ker_ideal_top_of_locallyOfFinitePresentation (F.map r)
   have : Nonempty J := IsCofiltered.nonempty
@@ -237,7 +239,7 @@ private lemma exists_isIso_π_app_of_locallyOfFinitePresentation {J : Type v} [C
     (isLUB_iSup (f := K)) le_rfl
   have hj : K j = ⨆ k, K k := le_antisymm (le_iSup K j) hj
   have heq : (F.map r).ker = (F.map (t.app j)).ker :=
-    Scheme.IdealSheafData.ext_of_isAffine (htop.trans hj.symm)
+    AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine (htop.trans hj.symm)
   have := ht j
   have : IsIso (F.map (c.π.app j)) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq (F.map r) (F.map (t.app j)) _
@@ -279,16 +281,16 @@ private lemma isIso_of_mono_of_isLocallySurjective {C : Type v} [Category.{w} C]
 base changes. -/
 private lemma presheafEtale_of_isEtale (U : BigFppfOver B S hS)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : yoneda.obj U ⟶ X) (hq : IsEtale B S hS q) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q := by
-  let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let E := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hid : E.presheaf (𝟙 (yoneda.obj U)) := by
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda _, ?_⟩
     intro A W g fst snd hpb
     have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
     have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
-    change Etale ((BigFppfOver.toScheme B S hS).map snd)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
     infer_instance
   exact hq U (𝟙 _) hid
 
@@ -298,18 +300,18 @@ private lemma presheafSurjective_and_presheafEtale_of_isPullback
     (U V : BigFppfOver B S hS) (q₀ : yoneda.obj U ⟶ Y) (qᵢ : yoneda.obj V ⟶ X) (v : V ⟶ U)
     (hpb : IsPullback qᵢ (yoneda.map v) p q₀)
     (hSurjective₀ : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q₀)
     (hEtale₀ : IsEtale B S hS q₀) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf qᵢ ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf qᵢ := by
   have hEtale₀' := presheafEtale_of_isEtale B S hS U q₀ hEtale₀
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hSurjective₀,
@@ -321,9 +323,9 @@ private lemma isLocallySurjective_of_isIso_pullback
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G)
     (U V : BigFppfOver B S hS) (q : yoneda.obj U ⟶ G) (a : yoneda.obj V ⟶ F) (r : V ⟶ U)
     (hsq : a ≫ p = yoneda.map r ≫ q)
-    (hSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hr : IsIso (yoneda.map r)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) p := by
@@ -337,9 +339,9 @@ private lemma isLocallySurjective_of_isIso_pullback
   let targetPr := hrep.snd g
   have hpbq : IsPullback sourcePr (yoneda.map targetPr) q g := hrep.isPullback g
   let q₀ := (BigFppfOver.forget B S hS).map targetPr
-  have hsurj : Surjective ((BigFppfOver.toScheme B S hS).map targetPr) :=
+  have hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map targetPr) :=
     hSurj.2 g sourcePr targetPr hpbq
-  have hetale : Etale ((BigFppfOver.toScheme B S hS).map targetPr) :=
+  have hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map targetPr) :=
     hEtale.2 g sourcePr targetPr hpbq
   have hbase : Sieve.generate (Presieve.singleton q₀) ∈
       B.topology ((BigFppfOver.forget B S hS).obj T) :=
@@ -385,7 +387,7 @@ private lemma isLocallyOfFinitePresentation_of_isIso_precomp
     (h : IsLocallyOfFinitePresentation B S hS (e ≫ g)) :
     IsLocallyOfFinitePresentation B S hS g := by
   intro U V a b φ ha hb hφ
-  let E := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let E := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
   have : E.RespectsIso := inferInstance
   refine h U V (a ≫ inv e) b φ (MorphismProperty.RespectsIso.postcomp E (inv e) a ha) hb ?_
@@ -416,7 +418,7 @@ over `Bspace`, the transition morphisms are closed immersions, and `Y` is locall
 presentation over `Bspace`, then `Y ⟶ Xᵢ` is an isomorphism for all sufficiently large `i`. -/
 @[stacks 0828 "part (3): isomorphism", sga "3 XI 3.11" "more general"]
 theorem eventually_isIso_comp_limitπ
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (contains : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (contains : B.Contains S)
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (Bspace : (BigFppfOver B S contains)ᵒᵖ ⥤ Type u)
     (algebraicBase : IsAlgebraicSpace B S contains Bspace)
@@ -460,7 +462,7 @@ theorem eventually_isIso_comp_limitπ
     let E := P ⋙ Over.forget (yoneda.obj U₀)
     let pc : Cone E := (Over.forget (yoneda.obj U₀)).mapCone
       ((Over.pullback q₀).mapCone (c.overPost (op i₀)))
-    have : IsConnected (Over (op i₀)) := IsCofiltered.isConnected _
+    have : CategoryTheory.IsConnected (Over (op i₀)) := IsCofiltered.isConnected _
     have hpc : IsLimit pc :=
       isLimitOfPreserves (Over.forget (yoneda.obj U₀))
         (isLimitOfPreserves (Over.pullback q₀) (isLimit.overPost (op i₀)))
@@ -469,7 +471,7 @@ theorem eventually_isIso_comp_limitπ
         naturality := fun _ _ g => (Over.w (P.map g)).trans (Category.comp_id _).symm }
     have hτ (j : Over (op i₀)) : IsClosedImmersion B S contains (τ.app j) := by
       have : (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S contains)).presheaf.IsStableUnderBaseChange :=
         MorphismProperty.relative_isStableUnderBaseChange _
       refine MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -499,7 +501,7 @@ theorem eventually_isIso_comp_limitπ
       rw [← hav]
       exact (Category.assoc _ _ _).trans
         ((congrArg (fun z => a.hom ≫ z) pullback.condition).trans (Category.assoc _ _ _).symm)
-    have hfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S contains).map v₀) :=
+    have hfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S contains).map v₀) :=
       hProjFP i₀ lc.pt U₀ alim q₀ v₀
         (presheafSurjective_and_presheafEtale_of_isPullback B S contains (c.π.app (op i₀)) U₀ lc.pt
           q₀ alim v₀ hpbLim hSurjective₀ hEtale₀).2
@@ -556,3 +558,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

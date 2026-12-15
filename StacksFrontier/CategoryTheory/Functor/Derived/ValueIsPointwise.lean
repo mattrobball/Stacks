@@ -90,29 +90,32 @@ Inside `namespace CategoryTheory.MorphismProperty` the name `CostructuredArrow` 
 * [Stacks, Tag 04E6](https://stacks.math.columbia.edu/tag/04E6) (cofinal, i.e. final, functors)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  (W : MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W] (X : C)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  (W : CategoryTheory.MorphismProperty C) (L : C ⥤ D) [L.IsLocalization W] (X : C)
 
 /-- The isomorphism `L(X) ≅ L(X')` attached to an object `(s : X ⟶ X')` of the index category
 `X/W` of Stacks 05S9, available because a localization functor inverts `W`.
 
 This is `CategoryTheory.Localization.isoOfHom` at `s.hom`, with source `L.obj X`. -/
 noncomputable def underIso (s : W.Under ⊤ X) : L.obj X ≅ L.obj s.right :=
-  Localization.isoOfHom L W s.hom s.prop
+  CategoryTheory.Localization.isoOfHom L W s.hom s.prop
 
 /-- The forward map of `W.underIso L X s` is `L.map s.hom`. -/
 @[simp]
-lemma underIso_hom (s : W.Under ⊤ X) : (W.underIso L X s).hom = L.map s.hom :=
+lemma underIso_hom (s : W.Under ⊤ X) : ((CategoryTheory.MorphismProperty.underIso W L X s)).hom = L.map s.hom :=
   rfl
 
 /-- The comparison functor `Φ : X/W ⥤ CostructuredArrow L (L.obj X)` between Deligne's index
@@ -125,13 +128,13 @@ sent to the underlying morphism `u.right` of `𝒞`; the commutation condition i
 category is `L(u.right) ≫ L(t)⁻¹ = L(s)⁻¹`, which follows from `s ≫ u.right = t`. -/
 noncomputable def underToCostructuredArrow :
     W.Under ⊤ X ⥤ CategoryTheory.CostructuredArrow L (L.obj X) where
-  obj s := CategoryTheory.CostructuredArrow.mk (W.underIso L X s).inv
+  obj s := CategoryTheory.CostructuredArrow.mk ((CategoryTheory.MorphismProperty.underIso W L X s)).inv
   map {s t} u := CategoryTheory.CostructuredArrow.homMk u.right (by
-    have hw : (s.hom ≫ u.right : X ⟶ t.right) = t.hom := MorphismProperty.Under.w u
-    have hL : (W.underIso L X s).hom ≫ L.map u.right = (W.underIso L X t).hom := by
-      simp only [underIso_hom, ← Functor.map_comp, hw]
-    change L.map u.right ≫ (W.underIso L X t).inv = (W.underIso L X s).inv
-    rw [Iso.comp_inv_eq, Iso.eq_inv_comp]
+    have hw : (s.hom ≫ u.right : X ⟶ t.right) = t.hom := CategoryTheory.MorphismProperty.Under.w u
+    have hL : ((CategoryTheory.MorphismProperty.underIso W L X s)).hom ≫ L.map u.right = ((CategoryTheory.MorphismProperty.underIso W L X t)).hom := by
+      simp only [underIso_hom, ← CategoryTheory.Functor.map_comp, hw]
+    change L.map u.right ≫ ((CategoryTheory.MorphismProperty.underIso W L X t)).inv = ((CategoryTheory.MorphismProperty.underIso W L X s)).inv
+    rw [CategoryTheory.Iso.comp_inv_eq, CategoryTheory.Iso.eq_inv_comp]
     exact hL)
   map_id s := by ext; simp
   map_comp u v := by ext; simp
@@ -140,23 +143,23 @@ noncomputable def underToCostructuredArrow :
 `s.right`. -/
 @[simp]
 lemma underToCostructuredArrow_obj_left (s : W.Under ⊤ X) :
-    ((W.underToCostructuredArrow L X).obj s).left = s.right :=
+    (((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X)).obj s).left = s.right :=
   rfl
 
 /-- The underlying morphism of the image of `u` under `W.underToCostructuredArrow L X` is
 `u.right`. -/
 @[simp]
 lemma underToCostructuredArrow_map_left {s t : W.Under ⊤ X} (u : s ⟶ t) :
-    ((W.underToCostructuredArrow L X).map u).left = u.right :=
+    (((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X)).map u).left = u.right :=
   rfl
 
 /-- The image in the localization of the left fraction `f s⁻¹`, computed by its defining
 property: it is `g` as soon as `L(f) = g ≫ L(s)`. -/
 lemma leftFraction_map_eq {Y A : C} (g : L.obj Y ⟶ L.obj X) (f : Y ⟶ A) (s : X ⟶ A) (hs : W s)
     (w : L.map f = g ≫ L.map s) :
-    (LeftFraction.mk f s hs).map L (Localization.inverts L W) = g := by
-  have := Localization.inverts L W s hs
-  rw [← cancel_mono (L.map s), LeftFraction.map_comp_map_s]
+    (CategoryTheory.MorphismProperty.LeftFraction.mk f s hs).map L (CategoryTheory.Localization.inverts L W) = g := by
+  have := CategoryTheory.Localization.inverts L W s hs
+  rw [← CategoryTheory.cancel_mono (L.map s), CategoryTheory.MorphismProperty.LeftFraction.map_comp_map_s]
   exact w
 
 /-- An object of `StructuredArrow d Φ`, for `d` an object of `CostructuredArrow L (L.obj X)`,
@@ -164,20 +167,20 @@ out of a left fraction: an arrow `s : X ⟶ A` in `W`, an arrow `f : d.left ⟶ 
 `L(f) = d.hom ≫ L(s)`, which says that `d.hom` is the fraction `f s⁻¹`. -/
 noncomputable def structuredArrowMk (d : CategoryTheory.CostructuredArrow L (L.obj X)) {A : C}
     (f : d.left ⟶ A) (s : X ⟶ A) (hs : W s) (w : L.map f = d.hom ≫ L.map s) :
-    StructuredArrow d (W.underToCostructuredArrow L X) :=
-  StructuredArrow.mk (Y := MorphismProperty.Under.mk ⊤ s hs)
+    CategoryTheory.StructuredArrow d ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X)) :=
+  CategoryTheory.StructuredArrow.mk (Y := CategoryTheory.MorphismProperty.Under.mk ⊤ s hs)
     (CategoryTheory.CostructuredArrow.homMk f
-      ((Iso.comp_inv_eq (W.underIso L X (MorphismProperty.Under.mk ⊤ s hs))).2 w))
+      ((CategoryTheory.Iso.comp_inv_eq ((CategoryTheory.MorphismProperty.underIso W L X (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs)))).2 w))
 
 /-- Every object of `StructuredArrow d Φ` is of the form
 `CategoryTheory.MorphismProperty.structuredArrowMk`: it is a factorization of `d.hom` as a left
 fraction. -/
 lemma exists_eq_structuredArrowMk (d : CategoryTheory.CostructuredArrow L (L.obj X))
-    (A : StructuredArrow d (W.underToCostructuredArrow L X)) :
+    (A : CategoryTheory.StructuredArrow d ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X))) :
     ∃ (A' : C) (f : d.left ⟶ A') (s : X ⟶ A') (hs : W s) (w : L.map f = d.hom ≫ L.map s),
-      A = W.structuredArrowMk L X d f s hs w :=
+      A = (CategoryTheory.MorphismProperty.structuredArrowMk W L X d f s hs w) :=
   ⟨A.right.right, A.hom.left, A.right.hom, A.right.prop,
-    (Iso.comp_inv_eq (W.underIso L X A.right)).1 (CategoryTheory.CostructuredArrow.w A.hom), rfl⟩
+    (CategoryTheory.Iso.comp_inv_eq ((CategoryTheory.MorphismProperty.underIso W L X A.right))).1 (CategoryTheory.CostructuredArrow.w A.hom), rfl⟩
 
 /-- **The comparison functor is final.** For `W` with a left calculus of fractions, the functor
 `Φ : X/W ⥤ CostructuredArrow L (L.obj X)` of
@@ -191,47 +194,48 @@ with the same image in the localization are related by `LeftFractionRel`
 (`CategoryTheory.MorphismProperty.LeftFraction.map_eq_iff`), whose witnessing object receives
 morphisms from both, giving a zigzag of length two. -/
 theorem final_underToCostructuredArrow [W.HasLeftCalculusOfFractions] :
-    (W.underToCostructuredArrow L X).Final where
+    ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X)).Final where
   out d := by
-    have hne : Nonempty (StructuredArrow d (W.underToCostructuredArrow L X)) := by
-      obtain ⟨φ, hφ⟩ := Localization.exists_leftFraction L W d.hom
-      refine ⟨W.structuredArrowMk L X d φ.f φ.s φ.hs ?_⟩
-      rw [hφ, LeftFraction.map_comp_map_s]
-    have hzz : ∀ A B : StructuredArrow d (W.underToCostructuredArrow L X), Zigzag A B := by
+    have hne : Nonempty (CategoryTheory.StructuredArrow d ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X))) := by
+      obtain ⟨φ, hφ⟩ := CategoryTheory.Localization.exists_leftFraction L W d.hom
+      refine ⟨(CategoryTheory.MorphismProperty.structuredArrowMk W L X d φ.f φ.s φ.hs) ?_⟩
+      rw [hφ, CategoryTheory.MorphismProperty.LeftFraction.map_comp_map_s]
+    have hzz : ∀ A B : CategoryTheory.StructuredArrow d ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X)), CategoryTheory.Zigzag A B := by
       intro A B
-      obtain ⟨A', fA, sA, hsA, wA, rfl⟩ := W.exists_eq_structuredArrowMk L X d A
-      obtain ⟨B', fB, sB, hsB, wB, rfl⟩ := W.exists_eq_structuredArrowMk L X d B
-      have key : (LeftFraction.mk fA sA hsA).map L (Localization.inverts L W)
-          = (LeftFraction.mk fB sB hsB).map L (Localization.inverts L W) := by
-        rw [W.leftFraction_map_eq L X _ _ _ _ wA, W.leftFraction_map_eq L X _ _ _ _ wB]
-      obtain ⟨Z, t₁, t₂, hst, hft, ht⟩ := (LeftFraction.map_eq_iff L W _ _).1 key
+      obtain ⟨A', fA, sA, hsA, wA, rfl⟩ := (CategoryTheory.MorphismProperty.exists_eq_structuredArrowMk W L X d A)
+      obtain ⟨B', fB, sB, hsB, wB, rfl⟩ := (CategoryTheory.MorphismProperty.exists_eq_structuredArrowMk W L X d B)
+      have key : (CategoryTheory.MorphismProperty.LeftFraction.mk fA sA hsA).map L (CategoryTheory.Localization.inverts L W)
+          = (CategoryTheory.MorphismProperty.LeftFraction.mk fB sB hsB).map L (CategoryTheory.Localization.inverts L W) := by
+        rw [(CategoryTheory.MorphismProperty.leftFraction_map_eq W L X _ _ _ _ wA), (CategoryTheory.MorphismProperty.leftFraction_map_eq W L X _ _ _ _ wB)]
+      obtain ⟨Z, t₁, t₂, hst, hft, ht⟩ := (CategoryTheory.MorphismProperty.LeftFraction.map_eq_iff L W _ _).1 key
       have wT : L.map (fA ≫ t₁) = d.hom ≫ L.map (sA ≫ t₁) := by
-        simp only [Functor.map_comp, wA, Category.assoc]
-      exact Zigzag.of_hom_inv
-        (StructuredArrow.homMk (f' := W.structuredArrowMk L X d (fA ≫ t₁) (sA ≫ t₁) ht wT)
-          (MorphismProperty.Under.homMk t₁ rfl)
+        simp only [CategoryTheory.Functor.map_comp, wA, assoc]
+      exact CategoryTheory.Zigzag.of_hom_inv
+        (CategoryTheory.StructuredArrow.homMk (f' := (CategoryTheory.MorphismProperty.structuredArrowMk W L X d (fA ≫ t₁) (sA ≫ t₁) ht wT))
+          (CategoryTheory.MorphismProperty.Under.homMk t₁ rfl)
           (CategoryTheory.CostructuredArrow.hom_ext _ _ rfl))
-        (StructuredArrow.homMk (f' := W.structuredArrowMk L X d (fA ≫ t₁) (sA ≫ t₁) ht wT)
-          (MorphismProperty.Under.homMk t₂ hst.symm)
+        (CategoryTheory.StructuredArrow.homMk (f' := (CategoryTheory.MorphismProperty.structuredArrowMk W L X d (fA ≫ t₁) (sA ≫ t₁) ht wT))
+          (CategoryTheory.MorphismProperty.Under.homMk t₂ hst.symm)
           (CategoryTheory.CostructuredArrow.hom_ext _ _ hft.symm))
-    exact @zigzag_isConnected _ _ hne hzz
+    exact @CategoryTheory.zigzag_isConnected _ _ hne hzz
 
 end MorphismProperty
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {H : Type u₃} [Category.{v₃} H]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {H : Type u₃} [CategoryTheory.Category.{v₃} H]
 
 /-- Deligne's ind-object `X/W ⟶ ℋ`, `(s : X ⟶ X') ↦ F(X')` of Stacks 05S9 is the comparison
 functor `CategoryTheory.MorphismProperty.underToCostructuredArrow` followed by the diagram whose
 colimit is the pointwise left Kan extension of `F` along `L` at `L(X)`. The two functors agree on
 objects and on morphisms, so the isomorphism has identity components. -/
-noncomputable def underToCostructuredArrowCompProjCompIso (F : C ⥤ H) (W : MorphismProperty C)
+noncomputable def underToCostructuredArrowCompProjCompIso (F : C ⥤ H) (W : CategoryTheory.MorphismProperty C)
     (L : C ⥤ D) [L.IsLocalization W] (X : C) :
-    W.underToCostructuredArrow L X ⋙ CostructuredArrow.proj L (L.obj X) ⋙ F ≅
-      MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F :=
-  NatIso.ofComponents (fun s => Iso.refl (F.obj s.right)) (fun u => by simp)
+    (CategoryTheory.MorphismProperty.underToCostructuredArrow W L X) ⋙ CategoryTheory.CostructuredArrow.proj L (L.obj X) ⋙ F ≅
+      CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F :=
+  CategoryTheory.NatIso.ofComponents (fun s => CategoryTheory.Iso.refl (F.obj s.right)) (fun u => by simp)
 
 /-- If `W` has a left calculus of fractions and some cocone on the ind-object
 `X/W ⟶ ℋ`, `(s : X ⟶ X') ↦ F(X')` is a value of the right derived functor of `F` at `X` in
@@ -244,31 +248,32 @@ colimit; the ind-object is the comparison functor `Φ` followed by the Kan-exten
 `Φ` is final (`MorphismProperty.final_underToCostructuredArrow`, which is where the calculus of
 fractions is used), so the Kan-extension diagram has a colimit too. -/
 theorem hasPointwiseRightDerivedFunctorAt_of_isRightDerivedValueAt (F : C ⥤ H)
-    (W : MorphismProperty C) [W.HasLeftCalculusOfFractions] (X : C)
-    {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) :
+    (W : CategoryTheory.MorphismProperty C) [W.HasLeftCalculusOfFractions] (X : C)
+    {c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+    (hc : (IsRightDerivedValueAt F W X c)) :
     F.HasPointwiseRightDerivedFunctorAt W X := by
   have : HasColimit
-      (MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F) :=
+      (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F) :=
     HasColimit.mk ⟨c, hc.isColimit⟩
-  have : (W.underToCostructuredArrow W.Q X).Final :=
-    W.final_underToCostructuredArrow W.Q X
-  have : HasColimit (W.underToCostructuredArrow W.Q X ⋙
-      CostructuredArrow.proj W.Q (W.Q.obj X) ⋙ F) :=
-    hasColimit_of_iso (F.underToCostructuredArrowCompProjCompIso W W.Q X)
+  have : ((CategoryTheory.MorphismProperty.underToCostructuredArrow W W.Q X)).Final :=
+    (CategoryTheory.MorphismProperty.final_underToCostructuredArrow W W.Q X)
+  have : HasColimit ((CategoryTheory.MorphismProperty.underToCostructuredArrow W W.Q X) ⋙
+      CategoryTheory.CostructuredArrow.proj W.Q (W.Q.obj X) ⋙ F) :=
+    hasColimit_of_iso ((Functor.underToCostructuredArrowCompProjCompIso F W W.Q X))
   rw [F.hasPointwiseRightDerivedFunctorAt_iff W.Q W X]
-  exact Final.hasColimit_of_comp (W.underToCostructuredArrow W.Q X)
+  exact CategoryTheory.Functor.Final.hasColimit_of_comp ((CategoryTheory.MorphismProperty.underToCostructuredArrow W W.Q X))
 
 /-- A functor that is right derivable relative to a class of
 morphisms with a left calculus of fractions has a pointwise right derived functor. -/
 theorem hasPointwiseRightDerivedFunctor_of_isRightDerivable (F : C ⥤ H)
-    (W : MorphismProperty C) [W.HasLeftCalculusOfFractions] (hF : F.IsRightDerivable W) :
+    (W : CategoryTheory.MorphismProperty C) [W.HasLeftCalculusOfFractions] (hF : (IsRightDerivable F W)) :
     F.HasPointwiseRightDerivedFunctor W := fun X =>
   (hF X).elim fun _ hc =>
-    F.hasPointwiseRightDerivedFunctorAt_of_isRightDerivedValueAt W X hc
+    (Functor.hasPointwiseRightDerivedFunctorAt_of_isRightDerivedValueAt F W X hc)
 
 end Functor
 
 end CategoryTheory
 
 end
+end Stacks

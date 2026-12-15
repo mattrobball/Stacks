@@ -100,11 +100,11 @@ theorem twistMap_degreeSection_twistHomInv (n : ℕ) (a : 𝒜 n) :
     ((projMapData ℬ 𝒜 (tw.twistHomInv h𝓛 hgen)).twistMap (n : ℤ)).val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction
             (projMapData ℬ 𝒜 (tw.twistHomInv h𝓛 hgen)).hom).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-          (degreeSection ℬ n (tw.pieceMap h𝓛 hℓ n a)))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n (tw.pieceMap h𝓛 hℓ n a)))
       = ((Scheme.Modules.pullbackPushforwardAdjunction
             (mapDomain ℬ 𝒜 (tw.twistHomInv h𝓛 hgen)).ι).unit.app
-          (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (degreeSection 𝒜 n a) := by
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a) := by
   have hpiece : tw.pieceMap h𝓛 hℓ n a = tw.pieceEquiv h𝓛 hgen n a :=
     (tw.pieceMap_apply h𝓛 hℓ n a).trans (tw.pieceEquiv_apply h𝓛 hgen n a).symm
   have hinv : tw.twistHomInv h𝓛 hgen ((tw.pieceMap h𝓛 hℓ n a : B)) = (a : A) := by
@@ -114,7 +114,7 @@ theorem twistMap_degreeSection_twistHomInv (n : ℕ) (a : 𝒜 n) :
   exact congrArg
     (fun x : 𝒜 n => ((Scheme.Modules.pullbackPushforwardAdjunction
           (mapDomain ℬ 𝒜 (tw.twistHomInv h𝓛 hgen)).ι).unit.app
-        (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (degreeSection 𝒜 n x)) (Subtype.ext hinv)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n x)) (Subtype.ext hinv)
 
 end InvertibleTwist
 

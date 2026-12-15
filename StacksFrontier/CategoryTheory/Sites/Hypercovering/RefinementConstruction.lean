@@ -70,8 +70,8 @@ noncomputable def constPowerMap {D : Type u} [Category.{v} D]
       HasProduct fun _ : U.obj n.unop => ((SimplicialObject.const D).obj B).obj n]
     [∀ n : SimplexCategoryᵒᵖ, HasProduct fun _ : U.obj n.unop => A]
     [∀ n : SimplexCategoryᵒᵖ, HasProduct fun _ : U.obj n.unop => B] :
-    ((SimplicialObject.const D).obj A).power U ⟶
-      ((SimplicialObject.const D).obj B).power U where
+    (CategoryTheory.SimplicialObject.power ((SimplicialObject.const D).obj A) U) ⟶
+      (CategoryTheory.SimplicialObject.power ((SimplicialObject.const D).obj B) U) where
   app n := CategoryTheory.Limits.Pi.map fun _ => f
   naturality := by
     intro i j φ
@@ -114,7 +114,7 @@ instance hasProduct_constSimplexPowerFactor (m : SimplexCategoryᵒᵖ) :
 /-- `Hom(C[k], T)`: the `C[k]`-power of the constant simplicial object at `T`. Its degree-`n`
 term is the product of copies of `T` indexed by the maps `⦋k⦌ ⟶ ⦋n⦌`. -/
 noncomputable abbrev constSimplexPower : SimplicialObject E :=
-  ((SimplicialObject.const E).obj T).power (simplexPowerIndex.{w} k)
+  (CategoryTheory.SimplicialObject.power ((SimplicialObject.const E).obj T) (simplexPowerIndex.{w} k))
 
 /-- The coordinate of `Hom(C[k], T)` in degree `n` at a map `α : ⦋k⦌ ⟶ ⦋n⦌`. A degree of the
 power is the product it is built from only definitionally, so the projection is taken once here,

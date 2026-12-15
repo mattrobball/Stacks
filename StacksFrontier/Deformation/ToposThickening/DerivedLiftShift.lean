@@ -29,9 +29,10 @@ The `k`-linear groups `Hom(K, K⟦n⟧)` do not change under the shift
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d' d₀ v' u u'
 
@@ -139,8 +140,8 @@ theorem isomorphic_shift_iff (L₁ L₂ : DerivedLift T K₀) (m : ℤ) (e : K�
 /-- **Shifting isomorphism classes of lifts**, the map of classes induced by
 `Deformation.ComplexLift.DerivedLift.shift`. -/
 def classShift (m : ℤ) (e : K₀.obj⟦m⟧ ≅ K₀'.obj) :
-    Quotient (setoid.{d, d₀, v', u, u'} (T := T) (K₀ := K₀)) →
-      Quotient (setoid.{d, d₀, v', u, u'} (T := T) (K₀ := K₀')) :=
+    _root_.Quotient (setoid.{d, d₀, v', u, u'} (T := T) (K₀ := K₀)) →
+      _root_.Quotient (setoid.{d, d₀, v', u, u'} (T := T) (K₀ := K₀')) :=
   Quotient.map (fun L => L.shift m e) fun L₁ L₂ h => (isomorphic_shift_iff L₁ L₂ m e).2 h
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -199,7 +200,7 @@ theorem isomorphic_baseChange_shift (L : DerivedLift T K₀) (m : ℤ) (e : K₀
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- Shifting classes of lifts commutes with base change of classes. -/
 theorem liftClassMap_classShift (m : ℤ) (e : K₀.obj⟦m⟧ ≅ K₀'.obj)
-    (a : Quotient (setoid.{d, d₀, v', u, u'} (T := T) (K₀ := K₀))) :
+    (a : _root_.Quotient (setoid.{d, d₀, v', u, u'} (T := T) (K₀ := K₀))) :
     B.liftClassMap (classShift m e a) = classShift m e (B.liftClassMap a) := by
   induction a using Quotient.inductionOn with
   | h L => exact Quotient.sound (isomorphic_baseChange_shift B L m e)
@@ -211,3 +212,4 @@ end BaseChange
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -60,9 +60,10 @@ consumer wants `c = 0` only because the coevaluation lands there.
 * [Stacks Project, Tag 0FPD](https://stacks.math.columbia.edu/tag/0FPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -101,3 +102,4 @@ theorem tensorComplexMap_sum_tensorComplexSection_lift (j : K ⟶ A) (c : ℤ) {
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

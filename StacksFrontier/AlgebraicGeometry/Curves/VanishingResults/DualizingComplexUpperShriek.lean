@@ -29,7 +29,7 @@ compactification that a proper morphism is of itself: `ω_X^• = f^!𝒪_{Spec 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -45,12 +45,12 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of
 
 /-- `X`, with its proper structure morphism, as an object of the category of schemes separated
 and of finite type over `Spec k` ([Stacks, Tag 0F42]). -/
-abbrev curveFTS : FTS (Spec (CommRingCat.of k)) := FTS.mk f
+abbrev curveFTS : AlgebraicGeometry.FTS (Spec (CommRingCat.of k)) := AlgebraicGeometry.FTS.mk f
 
 variable (k) in
 /-- `Spec k` as the final object of the category of schemes separated and of finite type over
 `Spec k` ([Stacks, Tag 0F42]). -/
-abbrev baseFTS : FTS (Spec (CommRingCat.of k)) := FTS.mk (𝟙 (Spec (CommRingCat.of k)))
+abbrev baseFTS : AlgebraicGeometry.FTS (Spec (CommRingCat.of k)) := AlgebraicGeometry.FTS.mk (𝟙 (Spec (CommRingCat.of k)))
 
 /-- The structure morphism `f : X ⟶ Spec k` as a morphism of `FTS (Spec k)`. -/
 abbrev curveFTSHom : curveFTS f ⟶ baseFTS k :=

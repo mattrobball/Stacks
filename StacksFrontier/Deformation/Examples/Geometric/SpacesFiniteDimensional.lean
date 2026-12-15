@@ -41,19 +41,20 @@ finite dimensional by `Deformation.Examples.finiteDimensional_spaceDerivations` 
 * [Stacks Project, Tag 06JV](https://stacks.math.columbia.edu/tag/06JV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- Along an equivalence `e : α ≃ β` to a module, with the transported structures on `α`,
@@ -95,7 +96,7 @@ Inf(Def_X), with the vector space structure of 06JV (addition is composition; c 
 pushforward along eps -> c eps), is finite dimensional over k, at every point x0 over k and every \
 pushforward x0 -> x_eps along a dual-number pair"]
 theorem spaceInfinitesimalAutomorphisms_finiteDimensional
-    (hproper : Space.IsProper B (Spec (.of Λ)) hΛ toK)
+    (hproper : AlgebraicGeometry.Space.IsProper B (Spec (.of Λ)) hΛ toK)
     {Aε : ArtinianLocalAlgCat.{u, u, u} Λ k}
     {x₀ : (spaceDeformationProjection B hΛ hSpec X hX toK).Fiber
       (residueFieldObject.{u, u, u} Λ k)}
@@ -133,7 +134,7 @@ theorem spaceInfinitesimalAutomorphisms_finiteDimensional
         hpair i hi) := by
   let hp := (isDeformationCategory_spaceDeformationProjection B hΛ hSpec X hX toK).predeformation
   let : Module k (SpaceDerivations B hΛ (spaceStructureMap B hΛ hSpec X hX toK)) :=
-    Space.derivationModuleOfRingHom B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
+    AlgebraicGeometry.Space.derivationModuleOfRingHom B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
       (spaceResidueFieldRingHom B hΛ hSpec X hX toK)
       (spaceStructureMap B hΛ hSpec X hX toK) (spaceStructureModule B hΛ (spaceOf B hΛ X hX))
   have hDer := finiteDimensional_spaceDerivations B hΛ hSpec X hX toK hproper
@@ -160,3 +161,4 @@ theorem spaceInfinitesimalAutomorphisms_finiteDimensional
 end Deformation.Examples
 
 end
+end Stacks

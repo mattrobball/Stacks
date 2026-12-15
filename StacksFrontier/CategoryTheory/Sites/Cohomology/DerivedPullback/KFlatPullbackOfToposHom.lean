@@ -112,7 +112,7 @@ open AlgebraicGeometry.RingedToposHom
 open Stacks.SheafOfModules.KFlatOfSize (isFlat_truncLE_X_ofSize
   kernelSequence_resolution_facts_ofSize)
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -124,7 +124,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 
 /-- The degreewise pullback of complexes of modules along a morphism of ringed topoi, the functor
 on complexes that Stacks 0G7E is a statement about. -/
-abbrev pullbackComplex (f : RingedToposHom X Y) :
+abbrev pullbackComplex (f : AlgebraicGeometry.RingedToposHom X Y) :
     CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ ⥤
       CochainComplex (SheafOfModules.{w} (SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
   (f.toModulesHom.pullbackModules).mapHomologicalComplex (ComplexShape.up ℤ)
@@ -135,7 +135,7 @@ abbrev pullbackComplex (f : RingedToposHom X Y) :
 modules along a morphism of ringed topoi is flat.  The inverse image of a morphism of topoi is
 exact by definition, so no hypothesis on the underlying sites intervenes. -/
 @[sga "4 V 1.7.1" "special case"]
-theorem isFlat_pullbackModules_obj (f : RingedToposHom X Y)
+theorem isFlat_pullbackModules_obj (f : AlgebraicGeometry.RingedToposHom X Y)
     (M : SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O))
     (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) M) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O)
@@ -144,7 +144,7 @@ theorem isFlat_pullbackModules_obj (f : RingedToposHom X Y)
 
 /-- **Stacks 0G6R** for the pullback of Stacks 03D6 part (2): pullback along a morphism of ringed
 topoi keeps a short exact sequence of modules short exact when its third term is flat. -/
-theorem shortExact_map_pullbackModules (f : RingedToposHom X Y)
+theorem shortExact_map_pullbackModules (f : AlgebraicGeometry.RingedToposHom X Y)
     (S : ShortComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)))
     (hS : S.ShortExact)
     (hflat : AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) S.X₃) :
@@ -156,7 +156,7 @@ theorem shortExact_map_pullbackModules (f : RingedToposHom X Y)
 /-- **The flat-terms clause of Stacks 0G7E.**  The degree `i` term of `f^*K` is `f^*(K^i)` on the
 nose, so the content is one application of Stacks 05VD per degree and nothing about
 K-flatness. -/
-theorem isFlat_pullbackComplex_X (f : RingedToposHom X Y)
+theorem isFlat_pullbackComplex_X (f : AlgebraicGeometry.RingedToposHom X Y)
     (K : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hflatK : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) (K.X i))
     (i : ℤ) :
@@ -170,7 +170,7 @@ omit [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}] in
 /-- The degreewise pullback of a complex bounded above by `b` is bounded above by `b`, since
 `f^*` carries a zero module to a zero module. -/
-lemma isStrictlyLE_pullbackComplex (f : RingedToposHom X Y)
+lemma isStrictlyLE_pullbackComplex (f : AlgebraicGeometry.RingedToposHom X Y)
     (L : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) (b : ℤ)
     [L.IsStrictlyLE b] : ((pullbackComplex f).obj L).IsStrictlyLE b := by
   rw [CochainComplex.isStrictlyLE_iff]
@@ -179,7 +179,7 @@ lemma isStrictlyLE_pullbackComplex (f : RingedToposHom X Y)
 
 /-- The pullback of a bounded above complex of flat modules is K-flat: its terms are flat by
 Stacks 05VD and it is still bounded above, so Stacks 06YQ applies. -/
-theorem kFlat_pullbackComplex_of_isStrictlyLE (f : RingedToposHom X Y)
+theorem kFlat_pullbackComplex_of_isStrictlyLE (f : AlgebraicGeometry.RingedToposHom X Y)
     (L : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) (b : ℤ)
     [L.IsStrictlyLE b]
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) (L.X i)) :
@@ -194,7 +194,7 @@ theorem kFlat_pullbackComplex_of_isStrictlyLE (f : RingedToposHom X Y)
 /-- **The engine.**  The pullback of a sequential colimit of bounded above complexes of flat
 modules is K-flat: `f^*` is a left adjoint, so it commutes with the colimit degreewise, and each
 stage pulls back to a bounded above complex of flat modules. -/
-theorem kFlat_pullbackComplex_of_isColimit (f : RingedToposHom X Y)
+theorem kFlat_pullbackComplex_of_isColimit (f : AlgebraicGeometry.RingedToposHom X Y)
     (D : ℕ ⥤ CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (c : Cocone D) (hc : IsColimit c)
     (hLE : ∀ n : ℕ, ∃ b : ℤ, (D.obj n).IsStrictlyLE b)
@@ -216,7 +216,7 @@ theorem kFlat_pullbackComplex_of_isColimit (f : RingedToposHom X Y)
 sequential colimit of its canonical truncations, each of which is bounded above with flat terms,
 so the engine applies.  This is the acyclic case of the source's argument; acyclicity itself is
 used only to know that the cycles are flat (Stacks 0G7C). -/
-theorem kFlat_pullbackComplex_of_isFlat_cycles (f : RingedToposHom X Y)
+theorem kFlat_pullbackComplex_of_isFlat_cycles (f : AlgebraicGeometry.RingedToposHom X Y)
     (M : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) (M.X i))
     (hcyc : ∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O)
@@ -231,7 +231,7 @@ theorem kFlat_pullbackComplex_of_isFlat_cycles (f : RingedToposHom X Y)
 /-- **The acyclic case of Stacks 0G7E.**  The pullback of an acyclic K-flat complex with flat
 terms is K-flat: Stacks 0G7C makes its cycles flat, and flat cycles are all that the engine
 needs. -/
-theorem kFlat_pullbackComplex_of_acyclic (f : RingedToposHom X Y)
+theorem kFlat_pullbackComplex_of_acyclic (f : AlgebraicGeometry.RingedToposHom X Y)
     (M : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hacyc : M.Acyclic) (hM : Stacks.SheafOfModules.KFlat Y.O M)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) (M.X i)) :
@@ -243,7 +243,7 @@ theorem kFlat_pullbackComplex_of_acyclic (f : RingedToposHom X Y)
 
 /-- Pullback of a short exact sequence of complexes whose third complex has flat terms is short
 exact, degree by degree, by Stacks 0G6R. -/
-theorem shortExact_map_pullbackComplex (f : RingedToposHom X Y)
+theorem shortExact_map_pullbackComplex (f : AlgebraicGeometry.RingedToposHom X Y)
     (S : ShortComplex
       (CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ))
     (hS : S.ShortExact)
@@ -258,7 +258,7 @@ theorem shortExact_map_pullbackComplex (f : RingedToposHom X Y)
 complexes of `O`-modules with `S₃` of flat terms, `f^*S₃` is K-flat as soon as `f^*S₁` and
 `f^*S₂` are: the pulled-back sequence is still short exact by Stacks 0G6R, and Stacks 0G7B gives
 the third term. -/
-theorem kFlat_pullbackComplex_of_shortExact (f : RingedToposHom X Y)
+theorem kFlat_pullbackComplex_of_shortExact (f : AlgebraicGeometry.RingedToposHom X Y)
     (S : ShortComplex
       (CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ))
     (hS : S.ShortExact)
@@ -277,7 +277,7 @@ with flat terms along a morphism of ringed topoi is a K-flat complex of `O'`-mod
 The complex is resolved by Stacks 06YS out of a colimit of bounded above flat complexes; the
 kernel of that resolution is acyclic, K-flat and termwise flat, so both outer terms of the kernel
 sequence have K-flat pullback, and the two-out-of-three step gives the third. -/
-theorem kFlat_pullbackComplex (f : RingedToposHom X Y)
+theorem kFlat_pullbackComplex (f : AlgebraicGeometry.RingedToposHom X Y)
     (K : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.KFlat Y.O K)
     (hflatK : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O)
@@ -304,7 +304,7 @@ Nothing happens on passage to the homotopy category: the underlying complex of `
 of the underlying complex of `K`.  The K-flatness clause is `kFlat_pullbackComplex` and the
 flat-terms clause is `isFlat_pullbackComplex_X`, i.e. Stacks 05VD alone. -/
 @[stacks 0G7E "K-flat with flat terms is preserved, for an arbitrary morphism of ringed topoi"]
-theorem isKFlat_pullbackMapHomotopy (f : RingedToposHom X Y)
+theorem isKFlat_pullbackMapHomotopy (f : AlgebraicGeometry.RingedToposHom X Y)
     (K : HomotopyCategory (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))
     (hK : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat (Y := Y) K) :

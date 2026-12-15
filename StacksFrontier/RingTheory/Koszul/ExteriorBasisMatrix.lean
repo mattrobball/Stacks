@@ -27,6 +27,7 @@ with the sign of the alternating Čech complex, `Cech.cechSign`.
   elements of `T` with the alternating Čech sign.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped ExteriorAlgebra
@@ -143,7 +144,7 @@ theorem coord_d_exteriorBasis {q : ℕ} (φ : Module.Dual R (Fin r → R))
 
 /-- A linear form is the combination of the coordinate forms of a basis with its values on the
 basis as coefficients. -/
-theorem _root_.Module.Basis.eq_sum_smul_coord {ι M : Type*} [Fintype ι] [AddCommGroup M]
+theorem _root_.Stacks.Module.Basis.eq_sum_smul_coord {ι M : Type*} [Fintype ι] [AddCommGroup M]
     [Module R M] (b : Module.Basis ι R M) (φ : M →ₗ[R] R) :
     φ = ∑ i, φ (b i) • b.coord i := by
   exact (b.sum_dual_apply_smul_coord φ).symm
@@ -155,10 +156,11 @@ theorem coord_comp_d {q : ℕ} (φ : Module.Dual R (Fin r → R)) (S : Set.power
       ∑ T : Set.powersetCard (Fin r) (q + 1), (∑ i ∈ T.val.attach, if T.val.erase i = S.val then
         ((Cech.cechSign T.val i : ℤ) : R) * φ (Pi.single i.val 1) else 0) •
           (exteriorBasis R r (q + 1)).coord T := by
-  refine ((exteriorBasis R r (q + 1)).eq_sum_smul_coord _).trans ?_
+  refine ((Stacks.Module.Basis.eq_sum_smul_coord (exteriorBasis R r (q + 1)) _)).trans ?_
   refine Finset.sum_congr rfl fun T _ => ?_
   rw [LinearMap.comp_apply, coord_d_exteriorBasis]
 
 end Koszul
 
 end
+end Stacks

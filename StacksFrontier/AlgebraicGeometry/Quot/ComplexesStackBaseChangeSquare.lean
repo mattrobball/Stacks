@@ -56,6 +56,7 @@ calculus `CategoryTheory.Functor.conjFibre` of that file is used unchanged.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -64,7 +65,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ u₁ v₂ u₂
 
@@ -167,8 +168,9 @@ theorem IsCoherent.square_comp (hP : P.IsCoherent) {V V' V'' W W' W'' : A} {ε :
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] complexesCategory
 
@@ -217,7 +219,7 @@ def baseChangeObject (g : Y' ⟶ D.Y) (A : ComplexesObject (D.baseChange g)) :
       have h := (isPullback_baseChangeMap D.f y).paste_horiz
         (D.isPullback_baseChangeSpaceIso_inv g A.T)
       rwa [Category.comp_id] at h
-    exact subsingleton_hom_shift_of_iso
+    exact CategoryTheory.subsingleton_hom_shift_of_iso
       (((smallEtaleDerivedPullbackData B S hS).compIso _ _).app A.E) i
       (HasNoNegativeFibreExt.of_isPullback (D.baseChange g) A.noNegativeFibreExt
         (T₀ := T₁) hT₀ y' hpb i hi)
@@ -290,8 +292,8 @@ def baseChangeHom (g : Y' ⟶ D.Y) {A A' : ComplexesObject (D.baseChange g)}
     (m : ComplexesHom A A') :
     ComplexesHom (D.baseChangeObject g A) (D.baseChangeObject g A') where
   base := (D.overBase g).map m.base
-  fibre := Functor.conjFibre (D.baseChangeDerivedSquare g m.base) m.fibre
-  isIso_fibre := @Functor.isIso_conjFibre _ _ _ _ _ _ _ _ _ _ _ _
+  fibre := CategoryTheory.Functor.conjFibre (D.baseChangeDerivedSquare g m.base) m.fibre
+  isIso_fibre := @CategoryTheory.Functor.isIso_conjFibre _ _ _ _ _ _ _ _ _ _ _ _
     (D.baseChangeDerivedSquare g m.base) _ _ m.fibre m.isIso_fibre
 
 /-- The base map of a transported morphism is the given one read over `B`. -/
@@ -304,7 +306,7 @@ theorem baseChangeHom_base (g : Y' ⟶ D.Y) {A A' : ComplexesObject (D.baseChang
 theorem baseChangeHom_fibre (g : Y' ⟶ D.Y) {A A' : ComplexesObject (D.baseChange g)}
     (m : ComplexesHom A A') :
     (D.baseChangeHom g m).fibre =
-      Functor.conjFibre (D.baseChangeDerivedSquare g m.base) m.fibre :=
+      CategoryTheory.Functor.conjFibre (D.baseChangeDerivedSquare g m.base) m.fibre :=
   rfl
 
 /-- The underlying morphism of schemes of the base map of a transported morphism. -/
@@ -346,11 +348,11 @@ theorem baseChangeHom_id (g : Y' ⟶ D.Y) (A : ComplexesObject (D.baseChange g))
     rfl
   refine complexesHom_eq_of_heq (D.baseChangeHom_id_base g A) ?_
   refine HEq.trans (heq_of_eq ((D.baseChangeHom_fibre g (ComplexesHom.id A)).trans
-    ((congrArg (fun σ => Functor.conjFibre σ (ComplexesHom.id A).fibre)
+    ((congrArg (fun σ => CategoryTheory.Functor.conjFibre σ (ComplexesHom.id A).fibre)
         (D.baseChangeDerivedSquare_idBase g A)).trans
-      ((congrArg (Functor.conjFibre (D.baseChangeDerivedSquare g (𝟙 A.T)))
+      ((congrArg (CategoryTheory.Functor.conjFibre (D.baseChangeDerivedSquare g (𝟙 A.T)))
           (ComplexesHom.id_fibre A)).trans
-        (Functor.conjFibre_id (D.baseChangeDerivedSquare g (𝟙 A.T))
+        (CategoryTheory.Functor.conjFibre_id (D.baseChangeDerivedSquare g (𝟙 A.T))
           ((D.baseChange g).idComparison A.T)
           (D.idComparison ((D.overBase g).obj A.T))
           (D.baseChangeDerivedSquare_id g A.T) A.E)))))
@@ -376,14 +378,14 @@ theorem baseChangeHom_comp (g : Y' ⟶ D.Y) {A A' A'' : ComplexesObject (D.baseC
     D.baseChangeHom g (m.comp n) = (D.baseChangeHom g m).comp (D.baseChangeHom g n) := by
   refine complexesHom_eq_of_heq (D.baseChangeHom_comp_base g m n) (heq_of_eq ?_)
   refine (D.baseChangeHom_fibre g (m.comp n)).trans ?_
-  refine (congrArg (fun σ => Functor.conjFibre σ (m.comp n).fibre)
+  refine (congrArg (fun σ => CategoryTheory.Functor.conjFibre σ (m.comp n).fibre)
     (D.baseChangeDerivedSquare_compBase g m n)).trans ?_
-  refine (congrArg (Functor.conjFibre (D.baseChangeDerivedSquare g (m.base ≫ n.base)))
+  refine (congrArg (CategoryTheory.Functor.conjFibre (D.baseChangeDerivedSquare g (m.base ≫ n.base)))
     (ComplexesHom.comp_fibre m n)).trans ?_
-  refine (congrArg (fun σ => Functor.conjFibre σ
-      (Functor.fibreComp ((D.baseChange g).compComparison m.base n.base) m.fibre n.fibre))
+  refine (congrArg (fun σ => CategoryTheory.Functor.conjFibre σ
+      (CategoryTheory.Functor.fibreComp ((D.baseChange g).compComparison m.base n.base) m.fibre n.fibre))
     (D.baseChangeDerivedSquare_comp_eq g m.base n.base)).trans ?_
-  refine (Functor.conjFibre_fibreComp ((D.baseChange g).compComparison m.base n.base)
+  refine (CategoryTheory.Functor.conjFibre_fibreComp ((D.baseChange g).compComparison m.base n.base)
     (D.compComparison ((D.overBase g).map m.base) ((D.overBase g).map n.base))
     (D.baseChangeDerivedSquare g m.base) (D.baseChangeDerivedSquare g n.base) _
     ((smallEtaleDerivedPullbackData_isCoherent B S hS).square_comp
@@ -393,15 +395,15 @@ theorem baseChangeHom_comp (g : Y' ⟶ D.Y) {A A' A'' : ComplexesObject (D.baseC
       (D.baseChangeSpaceIso_inv_naturality g n.base) rfl
       (D.baseChangeSpaceIso_inv_naturality g (m.base ≫ n.base)))
     m.fibre n.fibre).trans ?_
-  refine (congrArg (fun a => Functor.fibreComp
+  refine (congrArg (fun a => CategoryTheory.Functor.fibreComp
       (D.compComparison ((D.overBase g).map m.base) ((D.overBase g).map n.base)) a
-      (Functor.conjFibre (D.baseChangeDerivedSquare g n.base) n.fibre))
+      (CategoryTheory.Functor.conjFibre (D.baseChangeDerivedSquare g n.base) n.fibre))
     (D.baseChangeHom_fibre g m).symm).trans ?_
-  refine (congrArg (fun b => Functor.fibreComp
+  refine (congrArg (fun b => CategoryTheory.Functor.fibreComp
       (D.compComparison ((D.overBase g).map m.base) ((D.overBase g).map n.base))
       (D.baseChangeHom g m).fibre b)
     (D.baseChangeHom_fibre g n).symm).trans ?_
-  refine (congrArg (fun υ => Functor.fibreComp υ (D.baseChangeHom g m).fibre
+  refine (congrArg (fun υ => CategoryTheory.Functor.fibreComp υ (D.baseChangeHom g m).fibre
       (D.baseChangeHom g n).fibre)
     (D.compComparison_baseChangeHom g m n).symm).trans ?_
   exact (ComplexesHom.comp_fibre (D.baseChangeHom g m) (D.baseChangeHom g n)).symm
@@ -418,7 +420,7 @@ theorem baseChangeHom_injective (g : Y' ⟶ D.Y) {A A' : ComplexesObject (D.base
   obtain ⟨nb, nf, ni⟩ := n
   obtain rfl : mb = nb := hb
   refine complexesHom_eq_of_heq rfl (heq_of_eq ?_)
-  refine Functor.conjFibre_injective (D.baseChangeDerivedSquare g mb)
+  refine CategoryTheory.Functor.conjFibre_injective (D.baseChangeDerivedSquare g mb)
     (D.fullyFaithful_pull_baseChangeSpaceIso g A.T) ?_
   have hmid : (D.baseChangeHom g (⟨mb, mf, mi⟩ : ComplexesHom A A')).fibre =
       (D.baseChangeHom g (⟨mb, nf, ni⟩ : ComplexesHom A A')).fibre :=
@@ -438,10 +440,10 @@ theorem exists_baseChangeHom (g : Y' ⟶ D.Y) {A A' : ComplexesObject (D.baseCha
   obtain ⟨mb, mf, mi⟩ := m
   obtain rfl : (D.overBase g).map β = mb := hβ
   have hE := D.fullyFaithful_pull_baseChangeSpaceIso g A.T
-  refine ⟨⟨β, Functor.conjFibreInv (D.baseChangeDerivedSquare g β) hE mf,
-    Functor.isIso_conjFibreInv (D.baseChangeDerivedSquare g β) hE mf mi⟩, rfl, ?_⟩
+  refine ⟨⟨β, CategoryTheory.Functor.conjFibreInv (D.baseChangeDerivedSquare g β) hE mf,
+    CategoryTheory.Functor.isIso_conjFibreInv (D.baseChangeDerivedSquare g β) hE mf mi⟩, rfl, ?_⟩
   exact complexesHom_eq_of_heq rfl
-    (heq_of_eq (Functor.conjFibre_conjFibreInv (D.baseChangeDerivedSquare g β) hE mf))
+    (heq_of_eq (CategoryTheory.Functor.conjFibre_conjFibreInv (D.baseChangeDerivedSquare g β) hE mf))
 
 /-! ### The top row of the square -/
 
@@ -471,7 +473,7 @@ theorem baseChangeFunctor_faithful (g : Y' ⟶ D.Y) : (D.baseChangeFunctor g).Fa
 theorem complexesBaseChangeMap_comp_toBase (g : Y' ⟶ D.Y) :
     BasedFunctor.comp (D.complexesBaseChangeMap g) (complexesToBase D) =
       BasedFunctor.comp (complexesToBase (D.baseChange g)) (baseBasedMap g) := by
-  refine BasedCategory.BasedFunctor.ext'
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext'
     (CategoryTheory.Functor.hext (fun _ => rfl) (fun A A' m => heq_of_eq ?_))
   exact congrArg ULift.up (D.baseChangeHom_base g m)
 
@@ -516,7 +518,7 @@ def baseChangeLift (g : Y' ⟶ D.Y) (A : ComplexesObject D) (T₀ : SchemesOver 
               have h := (isPullback_baseChangeMap (D.baseChange g).f y).paste_horiz
                 (D.isPullback_baseChangeSpaceIso_hom g T₀)
               rwa [Category.comp_id] at h
-            exact subsingleton_hom_shift_of_iso
+            exact CategoryTheory.subsingleton_hom_shift_of_iso
               (((smallEtaleDerivedPullbackData B S hS).compIso _ _).app AE) i
               (HasNoNegativeFibreExt.of_isPullback D hne (T₀ := (D.overBase g).obj T₁) hT₁
                 ((D.overBase g).map y) hpb i hi) }
@@ -541,7 +543,7 @@ forget the complex, and whose bottom row is the morphism induced by `g : B' ⟶ 
 scheme over `B'` as one over `B` does not change the underlying scheme, so the square commutes on
 the nose and its filler is an identification. -/
 def baseChangeSquare (g : Y' ⟶ D.Y) :
-    @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+    @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
       (complexesBasedCategory D) (baseBasedCategory Y') (baseBasedCategory D.Y)
       (complexesToBase D) (baseBasedMap g) where
   pt := complexesBasedCategory (D.baseChange g)
@@ -579,11 +581,11 @@ and the filler of that square, lying over an identity of the site, identifies `T
 over `B`.  The derived pullback of `E` along the comparison of base changes is then an object of
 `Complexes_{X'/B'}` whose transport is isomorphic to `(T, E)`, the comparison being vertical. -/
 def baseChangeSquareLiftedObject (g : Y' ⟶ D.Y)
-    (T : @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+    (T : @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
       (complexesBasedCategory D) (baseBasedCategory Y') (baseBasedCategory D.Y)
       (complexesToBase D) (baseBasedMap g))
     (x : T.pt.obj) :
-    Bicategory.SquareLiftedObject (D.baseChangeSquare g) T x := by
+    CategoryTheory.Bicategory.SquareLiftedObject (D.baseChangeSquare g) T x := by
   have hobj : (ULiftHom.objUp.{u + 1, u + 1} ((T.fst.obj x : ComplexesObject D)).T :
         BaseObjects D.Y) =
       ULiftHom.objUp.{u + 1, u + 1}
@@ -606,7 +608,7 @@ def baseChangeSquareLiftedObject (g : Y' ⟶ D.Y)
     simp only [Category.id_comp, eqToHom_trans]
     rfl
   have hiso : IsIso (L.hom : D.baseChangeObject g L.obj ⟶ T.fst.obj x) :=
-    Functor.isIso_of_isHomLift_id' (complexesFunctor D)
+    CategoryTheory.Functor.isIso_of_isHomLift_id' (complexesFunctor D)
       (complexesFunctor_isFiberedInGroupoids D) _ hvert
   have hb' : (baseBasedCategory Y').p.obj (T.snd.obj x) = T.pt.p.obj x := T.snd.w_obj x
   have ha' : (baseBasedCategory Y').p.obj (ULiftHom.objUp.{u + 1, u + 1} L.obj.T) =
@@ -619,7 +621,7 @@ def baseChangeSquareLiftedObject (g : Y' ⟶ D.Y)
       sndIso := eqToIso (congrArg ULiftHom.objUp.{u + 1, u + 1} L.objT)
       fst_vertical := hvert
       snd_vertical :=
-        Functor.isHomLift_id_eqToHom_of_obj_eq (baseBasedCategory Y').p
+        CategoryTheory.Functor.isHomLift_id_eqToHom_of_obj_eq (baseBasedCategory Y').p
           (congrArg ULiftHom.objUp.{u + 1, u + 1} L.objT) ha' }
 
 /-- **The square
@@ -632,10 +634,10 @@ projection which forgets the complex, is a 2-fibre product of the projection
 @[stacks 0DLI "the square Complexes_{X'/B'} → Complexes_{X/B} over 𝒮_{B'} → 𝒮_B is a 2-fibre
 product"]
 def baseChangeSquare_isTwoFibreProduct (g : Y' ⟶ D.Y) :
-    Bicategory.IsTwoFibreProduct (D.baseChangeSquare g) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (D.baseChangeSquare g) :=
   have _h1 : (baseBasedCategory D.Y).p.Faithful := baseBasedCategory_faithful D.Y
   have _h2 : (D.baseChangeSquare g).fst.toFunctor.Faithful := D.baseChangeFunctor_faithful g
-  Bicategory.squareIsTerminal (D.baseChangeSquare g) (D.baseChangeSquare_hlift g)
+  CategoryTheory.Bicategory.squareIsTerminal (D.baseChangeSquare g) (D.baseChangeSquare_hlift g)
     (fun T x => D.baseChangeSquareLiftedObject g T x)
 
 /-- **Remark 0DLI as an existence statement**: there is a 2-commutative square over
@@ -645,9 +647,9 @@ theorem exists_baseChangeSquare (g : Y' ⟶ D.Y) :
       (t : complexesBasedCategory (D.baseChange g) ⟶ complexesBasedCategory D)
       (q' : complexesBasedCategory (D.baseChange g) ⟶ baseBasedCategory Y')
       (e : t ≫ q ≅ q' ≫ baseBasedMap g),
-      Nonempty (Bicategory.IsTwoFibreProduct
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         (⟨complexesBasedCategory (D.baseChange g), t, q', e⟩ :
-          @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+          @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
             _ _ _ q (baseBasedMap g))) :=
   ⟨complexesToBase D, D.complexesBaseChangeMap g, complexesToBase (D.baseChange g),
     (D.baseChangeSquare g).iso, ⟨D.baseChangeSquare_isTwoFibreProduct g⟩⟩
@@ -655,3 +657,4 @@ theorem exists_baseChangeSquare (g : Y' ⟶ D.Y) :
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

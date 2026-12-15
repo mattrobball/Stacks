@@ -179,7 +179,7 @@ theorem pastedSquare_eq_of_conjugate
     rw [conjugateEquiv_whiskerLeft, hcQ]
   have hv : conjugateEquiv (adjE.comp (adjQg.comp adjQh)) (adjPg.comp (adjE'.comp adjQh))
       (Functor.whiskerRight sqPg.hom LQh) = Functor.whiskerLeft RQh sqRg.hom := by
-    rw [Adjunction.comp_assoc adjE adjQg adjQh, Adjunction.comp_assoc adjPg adjE' adjQh,
+    rw [CategoryTheory.Adjunction.comp_assoc adjE adjQg adjQh, CategoryTheory.Adjunction.comp_assoc adjPg adjE' adjQh,
       conjugateEquiv_whiskerRight, hg]
   have hw : conjugateEquiv (adjPg.comp (adjE'.comp adjQh)) (adjPg.comp (adjPh.comp adjE''))
       (Functor.whiskerLeft LPg sqPh.hom) = Functor.whiskerRight sqRh.hom RPg := by
@@ -193,7 +193,7 @@ theorem pastedSquare_eq_of_conjugate
       Functor.whiskerRight dR.inv RE ≫
         Functor.whiskerLeft RQh sqRg.hom ≫ Functor.whiskerRight sqRh.hom RPg := by
     rw [Iso.trans_hom, Iso.trans_hom, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
-      Functor.isoWhiskerLeft_hom, ← Adjunction.comp_assoc adjPg adjPh adjE'',
+      Functor.isoWhiskerLeft_hom, ← CategoryTheory.Adjunction.comp_assoc adjPg adjPh adjE'',
       ← conjugateEquiv_comp (adjE.comp adjQk) (adjPg.comp (adjE'.comp adjQh))
         (adjPg.comp (adjPh.comp adjE'')), hw,
       ← conjugateEquiv_comp (adjE.comp adjQk) (adjE.comp (adjQg.comp adjQh))
@@ -219,11 +219,11 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Represented
 
-variable {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
+variable {T'' T' T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
   (hh : yoneda.relativelyRepresentable (yoneda.map h))
   (hg : yoneda.relativelyRepresentable (yoneda.map g))
   (hhg : yoneda.relativelyRepresentable (yoneda.map (h ≫ g)))
@@ -232,45 +232,45 @@ variable {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
 the morphism represented by the composite.  The transport is
 `AlgebraicGeometry.Space.representedSpaceMap_comp`, exactly as for the direct images in
 `AlgebraicGeometry.Space.representedModulePushforwardCompIso`. -/
-noncomputable abbrev representedModulePullbackCompIso :
-    modulePullback B S hS (representedSpaceMap B S hS g) ⋙
-        modulePullback B S hS (representedSpaceMap B S hS h) ≅
-      modulePullback B S hS (representedSpaceMap B S hS (h ≫ g)) :=
-  modulePullbackCompIso B S hS (representedSpaceMap B S hS h)
-      (representedSpaceMap B S hS g) ≪≫
-    eqToIso (congrArg (modulePullback B S hS) (representedSpaceMap_comp B S hS h g))
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso :
+    Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ⋙
+        Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h) ≅
+      Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g)) :=
+  Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ≪≫
+    eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g))
 
 /-- The contraction of the two pullbacks along the morphisms of small étale ringed sites of
 Stacks 070R (2) of the underlying morphisms of schemes: this is
 `AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso`, the mate of the contraction
 `AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso` of the direct images. -/
-noncomputable abbrev representedSchemeModulePullbackCompIso :
-    SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g) ⋙
-        SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS h) ≅
-      SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS (h ≫ g)) :=
-  _root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso
-    (associatedBigEtaleSite B) h.left g.left
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSchemeModulePullbackCompIso :
+    SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g) ⋙
+        SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h) ≅
+      SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS (h ≫ g)) :=
+  Stacks.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso
+    (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left g.left
 
 /-- **The contraction of the two pullbacks along base change of schemes is conjugate to the
 contraction of the two direct images.**  This is
 `AlgebraicGeometry.SmallEtale.conjugateEquiv_smallEtalePullbackCompIso_inv` turned round:
 that lemma characterises the contraction on its inverse, and this is the characterisation on
 its morphism, which is the orientation a composite of conjugates consumes. -/
-theorem conjugateEquiv_representedSchemeModulePullbackCompIso :
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSchemeModulePullbackCompIso :
     conjugateEquiv
         (SheafOfModules.pullbackPushforwardAdjunction.{u}
-          (representedSchemeStructureMapRing B S hS (h ≫ g)))
+          (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS (h ≫ g)))
         ((SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (representedSchemeStructureMapRing B S hS g)).comp
+            (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g)).comp
           (SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (representedSchemeStructureMapRing B S hS h)))
-        (representedSchemeModulePullbackCompIso B S hS h g).hom =
-      (representedSchemeModulePushforwardCompIso B S hS h g).inv :=
+            (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h)))
+        (Stacks.AlgebraicGeometry.Space.representedSchemeModulePullbackCompIso B S hS h g).hom =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso B S hS h g).inv :=
   Stacks.CategoryTheory.conjugateEquiv_inv_of_hom _ _
-    (representedSchemeModulePullbackCompIso B S hS h g).symm
-    (representedSchemeModulePushforwardCompIso B S hS h g)
-    (_root_.AlgebraicGeometry.SmallEtale.conjugateEquiv_smallEtalePullbackCompIso_inv
-      (associatedBigEtaleSite B) h.left g.left)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeModulePullbackCompIso B S hS h g).symm
+    (Stacks.AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.SmallEtale.conjugateEquiv_smallEtalePullbackCompIso_inv
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left g.left)
 
 /-- **The contraction of the two inverse images of Stacks 03LU is conjugate to the contraction
 of the two direct images.**  The contraction is
@@ -279,33 +279,33 @@ of the two direct images.**  The contraction is
 `CategoryTheory.Adjunction.leftAdjointUniq` of the adjunction transported along
 `AlgebraicGeometry.Space.modulePushforwardCompIso`, whose conjugate is that isomorphism
 inverted, and the conjugate of the transport is the transport of the direct images. -/
-theorem conjugateEquiv_representedModulePullbackCompIso :
-    conjugateEquiv (modulePullbackAdjunction B S hS (representedSpaceMap B S hS (h ≫ g)))
-        ((modulePullbackAdjunction B S hS (representedSpaceMap B S hS g)).comp
-          (modulePullbackAdjunction B S hS (representedSpaceMap B S hS h)))
-        (representedModulePullbackCompIso B S hS h g).hom =
-      (representedModulePushforwardCompIso B S hS h g).inv := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedModulePullbackCompIso :
+    conjugateEquiv (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g)))
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).comp
+          (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)))
+        (Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso B S hS h g).hom =
+      (Stacks.AlgebraicGeometry.Space.representedModulePushforwardCompIso B S hS h g).inv := by
   have hcomp : conjugateEquiv
-        (modulePullbackAdjunction B S hS
-          (representedSpaceMap B S hS h ≫ representedSpaceMap B S hS g))
-        ((modulePullbackAdjunction B S hS (representedSpaceMap B S hS g)).comp
-          (modulePullbackAdjunction B S hS (representedSpaceMap B S hS h)))
-        (modulePullbackCompIso B S hS (representedSpaceMap B S hS h)
-          (representedSpaceMap B S hS g)).hom =
-      (modulePushforwardCompIso B S hS (representedSpaceMap B S hS h)
-        (representedSpaceMap B S hS g)).inv :=
+        (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).comp
+          (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)))
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).hom =
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).inv :=
     Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _
-  rw [show (representedModulePullbackCompIso B S hS h g).hom =
-        (modulePullbackCompIso B S hS (representedSpaceMap B S hS h)
-            (representedSpaceMap B S hS g)).hom ≫
-          eqToHom (congrArg (modulePullback B S hS)
-            (representedSpaceMap_comp B S hS h g)) from rfl,
+  rw [show (Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso B S hS h g).hom =
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).hom ≫
+          eqToHom (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g)) from rfl,
     ← conjugateEquiv_comp _
-      (modulePullbackAdjunction B S hS
-        (representedSpaceMap B S hS h ≫ representedSpaceMap B S hS g)),
-    hcomp, Stacks.CategoryTheory.conjugateEquiv_eqToHom (modulePullback B S hS)
-      (modulePushforward B S hS) (modulePullbackAdjunction B S hS)
-      (representedSpaceMap_comp B S hS h g)]
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)),
+    hcomp, Stacks.CategoryTheory.conjugateEquiv_eqToHom (Stacks.AlgebraicGeometry.Space.modulePullback B S hS)
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS) (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g)]
   rfl
 
 /-- **The square of inverse images of a representable morphism satisfies the pasting
@@ -317,45 +317,45 @@ schemes is contracting the two inverse images of Stacks 03LU and then taking the
 Both sides are isomorphisms of left adjoints, so the coherence is the coherence of their mates,
 `AlgebraicGeometry.Space.representedModulePushforwardSquareIso_comp`, read back through
 `CategoryTheory.conjugateEquiv` by `Stacks.Mates.pastedSquare_eq_of_conjugate`. -/
-theorem representedModulePullbackIso_comp :
-    Functor.isoWhiskerLeft (modulePullback B S hS (representedSpaceMap B S hS g))
-          (representedModulePullbackIso B S hS h hh) ≪≫
-        Functor.isoWhiskerRight (representedModulePullbackIso B S hS g hg)
-          (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS h)) ≪≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedModulePullbackIso_comp :
+    Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+          (Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS h hh) ≪≫
+        Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS g hg)
+          (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h)) ≪≫
         Functor.isoWhiskerLeft
-          ((representedSmallEtaleModuleEquivalence B S hS T).inverse)
-          (representedSchemeModulePullbackCompIso B S hS h g) =
-      Functor.isoWhiskerRight (representedModulePullbackCompIso B S hS h g)
-          ((representedSmallEtaleModuleEquivalence B S hS T'').inverse) ≪≫
-        representedModulePullbackIso B S hS (h ≫ g) hhg :=
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T).inverse)
+          (Stacks.AlgebraicGeometry.Space.representedSchemeModulePullbackCompIso B S hS h g) =
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso B S hS h g)
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T'').inverse) ≪≫
+        Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS (h ≫ g) hhg :=
   Stacks.Mates.pastedSquare_eq_of_conjugate
-    (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
-    (modulePullbackAdjunction B S hS (representedSpaceMap B S hS h))
-    (modulePullbackAdjunction B S hS (representedSpaceMap B S hS (h ≫ g)))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g)))
     (SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (representedSchemeStructureMapRing B S hS g))
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g))
     (SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (representedSchemeStructureMapRing B S hS h))
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h))
     (SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (representedSchemeStructureMapRing B S hS (h ≫ g)))
-    (representedSmallEtaleModuleEquivalence B S hS T).symm.toAdjunction
-    (representedSmallEtaleModuleEquivalence B S hS T').symm.toAdjunction
-    (representedSmallEtaleModuleEquivalence B S hS T'').symm.toAdjunction
-    (representedModulePullbackIso B S hS g hg) (representedModulePullbackIso B S hS h hh)
-    (representedModulePullbackIso B S hS (h ≫ g) hhg)
-    (representedModulePullbackCompIso B S hS h g)
-    (representedSchemeModulePullbackCompIso B S hS h g)
-    (representedModulePushforwardSquareIso B S hS g hg)
-    (representedModulePushforwardSquareIso B S hS h hh)
-    (representedModulePushforwardSquareIso B S hS (h ≫ g) hhg)
-    (representedModulePushforwardCompIso B S hS h g)
-    (representedSchemeModulePushforwardCompIso B S hS h g)
-    (conjugateEquiv_representedModulePullbackIso_hom B S hS g hg)
-    (conjugateEquiv_representedModulePullbackIso_hom B S hS h hh)
-    (conjugateEquiv_representedModulePullbackIso_hom B S hS (h ≫ g) hhg)
-    (conjugateEquiv_representedModulePullbackCompIso B S hS h g)
-    (conjugateEquiv_representedSchemeModulePullbackCompIso B S hS h g)
-    (representedModulePushforwardSquareIso_comp B S hS h g hh hg hhg)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS (h ≫ g)))
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T).symm.toAdjunction
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T').symm.toAdjunction
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T'').symm.toAdjunction
+    (Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS g hg) (Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS h hh)
+    (Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS (h ≫ g) hhg)
+    (Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeModulePullbackCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS h hh)
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS (h ≫ g) hhg)
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforwardCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedModulePullbackIso_hom B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedModulePullbackIso_hom B S hS h hh)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedModulePullbackIso_hom B S hS (h ≫ g) hhg)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedModulePullbackCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSchemeModulePullbackCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso_comp B S hS h g hh hg hhg)
 
 end Represented
 

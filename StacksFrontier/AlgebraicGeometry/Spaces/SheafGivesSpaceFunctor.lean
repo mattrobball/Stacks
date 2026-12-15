@@ -43,15 +43,17 @@ corresponding to it under the equivalence of Stacks 03G1
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibres of the spaces-étale inverse-image pseudofunctor have terminal objects, being
 categories of sheaves of sets. -/
@@ -84,7 +86,7 @@ an algebraic space `T` to the set of pairs `(y, s)` with `y : T ⟶ Y` a morphis
 noncomputable def sheafPairsPresheaf {Y : AlgebraicSpaces B S hS}
     (G : spacesEtaleSheafCat B S hS Y) :
     (AlgebraicSpaces B S hS)ᵒᵖ ⥤ Type (u + 1) :=
-  LocallyDiscrete.sectionsPresheaf (spacesEtaleSheafCat B S hS)
+  CategoryTheory.LocallyDiscrete.sectionsPresheaf (spacesEtaleSheafCat B S hS)
     (fun {_ _} f => spacesEtaleInverseImage B S hS f)
     (fun X => terminalSpacesEtaleSheaf B S hS X)
     (fun X => terminalSpacesEtaleSheaf_isTerminal B S hS X)
@@ -145,3 +147,4 @@ noncomputable abbrev sheafPairsFunctor {Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

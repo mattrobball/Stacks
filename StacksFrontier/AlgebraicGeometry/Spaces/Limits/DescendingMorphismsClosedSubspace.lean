@@ -74,16 +74,18 @@ on a closed set of points can be fed in directly from
 * [Stacks Project, Tag 03XG](https://stacks.math.columbia.edu/tag/03XG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.MorphismDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I) (W : Subfunctor D.source₀)
   (hW : IsAlgebraicSpace B S hS W.toFunctor) (hWci : IsClosedImmersion B S hS W.ι)
 
@@ -268,3 +270,4 @@ theorem isLocallyOfFiniteType_restrictSource_map₀
 end AlgebraicGeometry.Space.MorphismDescentSituation
 
 end
+end Stacks

@@ -45,6 +45,7 @@ equivalences with the small models
   étale base change for the derived direct image on the models.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostcomp_ringedTopos
@@ -53,13 +54,14 @@ attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostco
 
 universe u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- On sections, the conjugate of the identification of inverse images along equal morphisms is
 restriction along the identification of the base changes. -/
@@ -91,7 +93,7 @@ composites of spaces-étale base change, conjugated by the equivalences with the
 def smallModelBaseChangeSquare :
     TwoSquare (smallModelBaseChange B S hS j) (smallModelBaseChange B S hS g)
       (smallModelBaseChange B S hS h) (smallModelBaseChange B S hS j') :=
-  Equivalence.twoSquareConjRight (equivSmallModel.{u} (SpacesEtale B S hS Y))
+  CategoryTheory.Equivalence.twoSquareConjRight (equivSmallModel.{u} (SpacesEtale B S hS Y))
     (equivSmallModel.{u} (SpacesEtale B S hS W)) (equivSmallModel.{u} (SpacesEtale B S hS Y'))
     (equivSmallModel.{u} (SpacesEtale B S hS W'))
     (TwoSquare.mk _ _ _ _ (spacesBaseChangeCompSquare B S hS j' h g j comm.symm))
@@ -105,7 +107,7 @@ theorem smallModelBaseChangeSquare_app (V : SmallModel.{u} (SpacesEtale B S hS W
           ((eqToHom (congrArg (fun m : Y' ⟶ W => (spacesBaseChange B S hS m).functor) comm)).app
             ((equivSmallModel.{u} (SpacesEtale B S hS W)).inverse.obj V)) ≫
         (smallModelBaseChangeComp B S hS j' g).inv.app V := by
-  simp [smallModelBaseChangeSquare, Equivalence.twoSquareConjRight, spacesBaseChangeCompSquare,
+  simp [smallModelBaseChangeSquare, CategoryTheory.Equivalence.twoSquareConjRight, spacesBaseChangeCompSquare,
     smallModelBaseChangeComp]
 
 /-- **On sections, the conjugate square of direct images is restriction along the square of base
@@ -167,14 +169,14 @@ theorem isIso_mateEquiv_symm_smallModelBaseChangeSquare (hj : IsEtale B S hS j.h
   have e2 : (mateEquiv (smallModelPostcompAdjunction B S hS j hj)
       (smallModelPostcompAdjunction B S hS j' hj')).symm
         (smallModelBaseChangeSquare B S hS g h j j' comm) =
-      Equivalence.twoSquareConjLeft (equivSmallModel.{u} (SpacesEtale B S hS Y))
+      CategoryTheory.Equivalence.twoSquareConjLeft (equivSmallModel.{u} (SpacesEtale B S hS Y))
         (equivSmallModel.{u} (SpacesEtale B S hS W)) (equivSmallModel.{u} (SpacesEtale B S hS Y'))
         (equivSmallModel.{u} (SpacesEtale B S hS W'))
         ((mateEquiv (spacesEtalePostcompBaseChangeAdjunction B S hS j hj)
           (spacesEtalePostcompBaseChangeAdjunction B S hS j' hj')).symm
             (TwoSquare.mk _ _ _ _ (spacesBaseChangeCompSquare B S hS j' h g j comm.symm))) := by
     rw [Equiv.symm_apply_eq]
-    refine Eq.trans ?_ (Equivalence.mateEquiv_twoSquareConjLeft _ _ _ _
+    refine Eq.trans ?_ (CategoryTheory.Equivalence.mateEquiv_twoSquareConjLeft _ _ _ _
       (spacesEtalePostcompBaseChangeAdjunction B S hS j hj)
       (spacesEtalePostcompBaseChangeAdjunction B S hS j' hj') _).symm
     rw [Equiv.apply_symm_apply]
@@ -227,3 +229,4 @@ theorem isIso_spacesEtaleModelDerivedPushforwardBaseChange_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

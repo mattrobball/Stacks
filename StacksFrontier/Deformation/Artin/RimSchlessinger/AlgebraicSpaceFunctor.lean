@@ -25,22 +25,24 @@ form `Deformation.Artin.SatisfiesRSFunctor`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space satisfies condition (RS).** For an algebraic space `F` over `S` and a
 pushout `Y' = Y ⨿_X X'` of spectra of Artinian local rings of finite type over `S` along a
 closed immersion, every pair of points of `F` over `Y` and `X'` agreeing over `X` is the pair of
 restrictions of exactly one point over `Y'`. This is Stacks 07WQ for the algebraic stack of `F`,
 read through its discrete fibres. -/
-theorem satisfiesRSFunctor_of_isAlgebraicSpace {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B S hS F) : SatisfiesRSFunctor B S hS F :=
+theorem satisfiesRSFunctor_of_isAlgebraicSpace {F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : AlgebraicGeometry.IsAlgebraicSpace B S hS F) : SatisfiesRSFunctor B S hS F :=
   satisfiesRSFunctor_of_satisfiesRS
-    (satisfiesRS_of_isAlgebraicStack B S hS (Stack.algebraicSpaceStack.{u, u} B S hS F hF))
+    (satisfiesRS_of_isAlgebraicStack B S hS (AlgebraicGeometry.Stack.algebraicSpaceStack.{u, u} B S hS F hF))
 
 end Deformation.Artin
+end Stacks

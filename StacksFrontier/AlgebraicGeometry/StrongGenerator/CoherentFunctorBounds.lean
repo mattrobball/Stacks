@@ -112,8 +112,8 @@ homological one.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -161,7 +161,7 @@ is the image of their binary product, taken in the subcategory. -/
 private lemma binaryProductsClosure_map_ι_le (S : ObjectProperty P.FullSubcategory) :
     (S.map P.ι).binaryProductsClosure ≤ S.binaryProductsClosure.map P.ι := by
   have : (S.binaryProductsClosure.map P.ι).IsClosedUnderBinaryProducts := by
-    refine isClosedUnderBinaryProducts_of_prop_prod _ ?_
+    refine CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_of_prop_prod _ ?_
     rintro A B ⟨M₁, hM₁, ⟨e₁⟩⟩ ⟨M₂, hM₂, ⟨e₂⟩⟩
     exact ⟨M₁ ⨯ M₂, prop_prod _ _ _ hM₁ hM₂,
       ⟨PreservesLimitPair.iso P.ι M₁ M₂ ≪≫ prod.mapIso e₁ e₂⟩⟩
@@ -246,7 +246,7 @@ private instance (u v : ℤ) : (vanishingOutside G u v).IsClosedUnderIsomorphism
   of_iso e hX i hi := (hX i hi).of_iso ((shiftFunctor C i ⋙ G).mapIso e.symm)
 
 private instance (u v : ℤ) : (vanishingOutside G u v).IsStableUnderRetracts where
-  of_retract r hY i hi := (hY i hi).of_retract (r.map (shiftFunctor C i ⋙ G))
+  of_retract r hY i hi := (CategoryTheory.Limits.IsZero.of_retract (hY i hi) (r.map (shiftFunctor C i ⋙ G)))
 
 omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
   [Pretriangulated C] in
@@ -261,9 +261,9 @@ omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive
 private lemma vanishingOutside_shift (u v j : ℤ) :
     (vanishingOutside G u v).shift j = vanishingOutside G (u + j) (v + j) := by
   ext Y
-  exact ⟨fun hX i hi ↦ (G.isZero_obj_shift_shift_iff Y (i := i - j) (by omega)).1
+  exact ⟨fun hX i hi ↦ ((CategoryTheory.Functor.isZero_obj_shift_shift_iff G Y (i := i - j) (by omega))).1
       (hX _ (by simp only [Set.mem_Icc] at hi ⊢; omega)),
-    fun hX i hi ↦ (G.isZero_obj_shift_shift_iff Y (k := j + i) rfl).2
+    fun hX i hi ↦ ((CategoryTheory.Functor.isZero_obj_shift_shift_iff G Y (k := j + i) rfl)).2
       (hX _ (by simp only [Set.mem_Icc] at hi ⊢; omega))⟩
 
 omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -297,7 +297,7 @@ middle object of the distinguished triangle `A ⟶ A ⨯ B ⟶ B ⟶ A⟦1⟧`. 
 private lemma isClosedUnderBinaryProducts_vanishingOutside (u v : ℤ) :
     (vanishingOutside G u v).IsClosedUnderBinaryProducts := by
   have := isTriangulatedClosed₂_vanishingOutside G hext u v
-  refine isClosedUnderBinaryProducts_of_prop_prod _ ?_
+  refine CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_of_prop_prod _ ?_
   intro A B hA hB
   exact ext_of_isTriangulatedClosed₂ _ _ (binaryProductTriangle_distinguished A B) hA hB
 
@@ -365,7 +365,7 @@ open Stacks.Cohomology.PerfectComplexes Stacks.TriangulatedGenerators
 derived category of `𝒪_X`-modules. This is
 `Stacks.Cohomology.PerfectTriangulatedSubcategory.isTriangulated_isPerfect` read on the ringed
 space underlying `X`, with the universe arguments written out. -/
-instance isTriangulated_isPerfect_scheme (X : Scheme.{u}) :
+instance _root_.Stacks.AlgebraicGeometry.isTriangulated_isPerfect_scheme (X : Scheme.{u}) :
     (show ObjectProperty (DerivedCategory X.Modules) from
       fun K => IsPerfect (X := X.toRingedSpace) K).IsTriangulated :=
   @Stacks.Cohomology.PerfectTriangulatedSubcategory.isTriangulated_isPerfect.{u, u}
@@ -375,7 +375,7 @@ instance isTriangulated_isPerfect_scheme (X : Scheme.{u}) :
 derived category of `𝒪_X`-modules. This is
 `Stacks.Cohomology.PerfectComplexes.isClosedUnderIsomorphisms_isPerfect` read on the ringed space
 underlying `X`, with the universe arguments written out. -/
-instance isClosedUnderIsomorphisms_isPerfect_scheme (X : Scheme.{u}) :
+instance _root_.Stacks.AlgebraicGeometry.isClosedUnderIsomorphisms_isPerfect_scheme (X : Scheme.{u}) :
     (show ObjectProperty (DerivedCategory X.Modules) from
       fun K => IsPerfect (X := X.toRingedSpace) K).IsClosedUnderIsomorphisms :=
   @Stacks.Cohomology.PerfectComplexes.isClosedUnderIsomorphisms_isPerfect.{u, u, u}
@@ -384,12 +384,12 @@ instance isClosedUnderIsomorphisms_isPerfect_scheme (X : Scheme.{u}) :
 /-- A coherent module on a scheme smooth over a field, placed in cohomological degree zero, as an
 object of `D_perf(𝒪_X)`: it is perfect because such a scheme is regular ([Stacks, Tag 056S]) and
 a coherent module on a regular scheme is perfect ([Stacks, Tag 0FDC]). -/
-def coherentPerfect {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [Smooth f] (F : X.Modules) [F.IsCoherent] :
+def _root_.Stacks.AlgebraicGeometry.coherentPerfect {k : Type u} [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of k)) [Smooth f] (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] :
     ObjectProperty.FullSubcategory
       (fun K : DerivedCategory X.Modules => IsPerfect (X := X.toRingedSpace) K) :=
   ⟨(DerivedCategory.singleFunctor X.Modules 0).obj F,
-    isPerfect_single_of_isCoherent_of_isRegular (isRegular_of_smooth_over_field f) F⟩
+    Stacks.AlgebraicGeometry.isPerfect_single_of_isCoherent_of_isRegular (Stacks.AlgebraicGeometry.isRegular_of_smooth_over_field f) F⟩
 
 section Uniform
 
@@ -397,7 +397,7 @@ open Opposite CategoryTheory.Pretriangulated.Opposite
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
   [IsProper f] [Smooth f]
-  (G : X.Modules) (hG : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G)
+  (G : X.Modules) (hG : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G)
   (box diag : DerivedCategory (pullback f f).Modules)
   (hdiag : (ObjectProperty.singleton box).triangEnvelope diag)
   (Φ : ObjectProperty.FullSubcategory
@@ -407,7 +407,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of
   (hdiagΦ : ∀ K, (Φ K).obj diag ≅ K.obj)
   (hboxΦ : ∀ K (a b : ℤ) (t : ℕ), K.obj.IsGE a → K.obj.IsLE b →
     (∀ M : X.Modules, M.IsQuasicoherent → ∀ i : ℕ, t ≤ i →
-      IsZero (cohomologyOverField k f M i)) →
+      IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f M i)) →
     ((⨆ i ∈ Set.Icc a (b + (t : ℤ)), (ObjectProperty.singleton
       ((DerivedCategory.singleFunctor X.Modules 0).obj G)).isoClosure.shift
         i).binaryProductsClosure).retractClosure ((Φ K).obj box))
@@ -418,31 +418,31 @@ and a perfect object `Z` — a finite locally free module in degree zero — suc
 `𝒪_X`-module, viewed in `D_perf(𝒪_X)`, is a direct summand of an `n`-fold extension of finite
 direct sums of the shifts of `Z` by the degrees in `[-m, m]`, the membership being read in
 `D_perf(𝒪_X)` rather than in `D(𝒪_X)`. -/
-private theorem exists_uniform_generator_coherentPerfect :
+private theorem _root_.Stacks.AlgebraicGeometry.exists_uniform_generator_coherentPerfect :
     ∃ (m n : ℕ) (Z : ObjectProperty.FullSubcategory
       (fun K : DerivedCategory X.Modules => IsPerfect (X := X.toRingedSpace) K)),
-      1 ≤ m ∧ 1 ≤ n ∧ ∀ (F : X.Modules) [F.IsCoherent],
+      1 ≤ m ∧ 1 ≤ n ∧ ∀ (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)],
         ((⨆ j ∈ Set.Icc (-(m : ℤ)) (m : ℤ),
           (ObjectProperty.singleton Z).isoClosure.shift
             j).binaryProductsClosure.extensionProductIter n).retractClosure
-              (coherentPerfect f F) := by
+              (Stacks.AlgebraicGeometry.coherentPerfect f F) := by
   obtain ⟨m, n, 𝒢, hm, hn, h𝒢, hall⟩ :=
-    exists_uniform_generator_isCoherent_of_diagonalEnvelope f
+    Stacks.AlgebraicGeometry.exists_uniform_generator_isCoherent_of_diagonalEnvelope f
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have := h𝒢
-  have : 𝒢.IsCoherent :=
+  have : (Stacks.Root.SheafOfModules.IsCoherent 𝒢) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree X 𝒢
-  refine ⟨m, n, coherentPerfect f 𝒢, hm, hn, ?_⟩
+  refine ⟨m, n, Stacks.AlgebraicGeometry.coherentPerfect f 𝒢, hm, hn, ?_⟩
   intro F hF
   refine retractClosure_extensionProductIter_biSup_shift_of_map_ι
     (fun K : DerivedCategory X.Modules => IsPerfect (X := X.toRingedSpace) K)
-    (ObjectProperty.singleton (coherentPerfect f 𝒢)) (-(m : ℤ)) (m : ℤ) n ?_
+    (ObjectProperty.singleton (Stacks.AlgebraicGeometry.coherentPerfect f 𝒢)) (-(m : ℤ)) (m : ℤ) n ?_
   simp only [map_singleton, isoClosure_eq_self]
   exact hall F hF
 
 /-- A property holding off a finite set of integers holds off a window `[a, b]`, and the window
 `[a - m₀, b + m₀]` lies inside some `[-m, m]` with `1 ≤ m`. -/
-private lemma exists_window_bound {P : ℤ → Prop} (h : {i | ¬ P i}.Finite) (m₀ : ℕ) :
+private lemma _root_.Stacks.AlgebraicGeometry.exists_window_bound {P : ℤ → Prop} (h : {i | ¬ P i}.Finite) (m₀ : ℕ) :
     ∃ (a b : ℤ) (m : ℕ), (∀ i ∉ Set.Icc a b, P i) ∧ 1 ≤ m ∧
       ∀ i ∉ Set.Icc (-(m : ℤ)) (m : ℤ), i ∉ Set.Icc (a + -(m₀ : ℤ)) (b + (m₀ : ℤ)) := by
   obtain ⟨a, ha⟩ := h.bddBelow
@@ -465,19 +465,19 @@ the single generator it supplies exists because the cohomology of `H` is finitel
 makes the bound uniform. -/
 @[stacks 0FZ8 "the homological case, from Stacks 0FZ7 as it stands. The cohomological case of \
 the final sentence is `AlgebraicGeometry.exists_uniform_bound_isZero_of_isCohomological`"]
-theorem exists_uniform_bound_isZero_of_isHomological {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
+theorem _root_.Stacks.AlgebraicGeometry.exists_uniform_bound_isZero_of_isHomological {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
     (H : ObjectProperty.FullSubcategory
       (fun K : DerivedCategory X.Modules => IsPerfect (X := X.toRingedSpace) K) ⥤ 𝒜)
     [H.IsHomological]
     (hfin : ∀ Z, {i : ℤ | ¬ IsZero (H.obj (Z⟦i⟧))}.Finite) :
-    ∃ m : ℕ, 1 ≤ m ∧ ∀ (F : X.Modules) [F.IsCoherent] (i : ℤ),
-      i ∉ Set.Icc (-(m : ℤ)) (m : ℤ) → IsZero (H.obj ((coherentPerfect f F)⟦i⟧)) := by
-  obtain ⟨m₀, n, Z, hm₀, hn, hall⟩ := exists_uniform_generator_coherentPerfect f
-  obtain ⟨a, b, m, hwin, hm, hbd⟩ := exists_window_bound (hfin Z) m₀
+    ∃ m : ℕ, 1 ≤ m ∧ ∀ (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] (i : ℤ),
+      i ∉ Set.Icc (-(m : ℤ)) (m : ℤ) → IsZero (H.obj ((Stacks.AlgebraicGeometry.coherentPerfect f F)⟦i⟧)) := by
+  obtain ⟨m₀, n, Z, hm₀, hn, hall⟩ := Stacks.AlgebraicGeometry.exists_uniform_generator_coherentPerfect f
+  obtain ⟨a, b, m, hwin, hm, hbd⟩ := Stacks.AlgebraicGeometry.exists_window_bound (hfin Z) m₀
   refine ⟨m, hm, ?_⟩
   intro F hF i hi
-  refine H.isZero_obj_shift_of_retractClosure_extensionProductIter
-    (ObjectProperty.singleton Z) (a := a) (b := b) ?_ (-(m₀ : ℤ)) (m₀ : ℤ) n (hall F) ?_
+  refine (Stacks.CategoryTheory.Functor.isZero_obj_shift_of_retractClosure_extensionProductIter H
+    (ObjectProperty.singleton Z) (a := a) (b := b)) ?_ (-(m₀ : ℤ)) (m₀ : ℤ) n (hall F) ?_
   · intro Y hY
     obtain rfl := (ObjectProperty.singleton_iff _ _).1 hY
     exact hwin
@@ -497,15 +497,15 @@ homological case. -/
 @[stacks 0FZ8 "the cohomological case of the final sentence, with a cohomological functor read \
 as a homological functor on the opposite category, and from Stacks 0FZ7 as it stands, as in the \
 homological case"]
-theorem exists_uniform_bound_isZero_of_isCohomological {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
+theorem _root_.Stacks.AlgebraicGeometry.exists_uniform_bound_isZero_of_isCohomological {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
     (H : (ObjectProperty.FullSubcategory
       (fun K : DerivedCategory X.Modules => IsPerfect (X := X.toRingedSpace) K))ᵒᵖ ⥤ 𝒜)
     [H.IsHomological]
     (hfin : ∀ Z, {i : ℤ | ¬ IsZero (H.obj (op (Z⟦i⟧)))}.Finite) :
-    ∃ m : ℕ, 1 ≤ m ∧ ∀ (F : X.Modules) [F.IsCoherent] (i : ℤ),
-      i ∉ Set.Icc (-(m : ℤ)) (m : ℤ) → IsZero (H.obj (op ((coherentPerfect f F)⟦i⟧))) := by
-  obtain ⟨m₀, n, Z, hm₀, hn, hall⟩ := exists_uniform_generator_coherentPerfect f
-  obtain ⟨a, b, m, hwin, hm, hbd⟩ := exists_window_bound (hfin Z) m₀
+    ∃ m : ℕ, 1 ≤ m ∧ ∀ (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] (i : ℤ),
+      i ∉ Set.Icc (-(m : ℤ)) (m : ℤ) → IsZero (H.obj (op ((Stacks.AlgebraicGeometry.coherentPerfect f F)⟦i⟧))) := by
+  obtain ⟨m₀, n, Z, hm₀, hn, hall⟩ := Stacks.AlgebraicGeometry.exists_uniform_generator_coherentPerfect f
+  obtain ⟨a, b, m, hwin, hm, hbd⟩ := Stacks.AlgebraicGeometry.exists_window_bound (hfin Z) m₀
   refine ⟨m, hm, ?_⟩
   intro F hF i hi
   refine isZero_obj_op_shift_of_retractClosure_extensionProductIter H

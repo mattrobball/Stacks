@@ -54,13 +54,15 @@ continuity; the two statements about it are therefore instances of
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
   {v : SmallProetale B T.obj T.property ⥤ SmallProetale B S.obj S.property}
@@ -81,7 +83,7 @@ public noncomputable def smallProetaleMorphismPushforwardFullyFaithfulOfAdjoint
   change ((smallProetaleBaseChange B T S f).sheafPushforwardContinuous
     (Type (u + 1)) (SmallProetale.topology B S.obj S.property)
     (SmallProetale.topology B T.obj T.property)).FullyFaithful
-  exact Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint _ _ adjv _ _
+  exact CategoryTheory.Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint _ _ adjv _ _
 
 include adjv in
 /-- **Stacks 09AA (3) given the adjoint of Stacks 09BK.** If small pro-étale base change along
@@ -108,3 +110,4 @@ public theorem smallProetaleMorphism_inverseImage_preservesLimits
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

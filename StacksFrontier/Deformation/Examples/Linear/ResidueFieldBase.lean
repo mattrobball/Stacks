@@ -37,6 +37,7 @@ datum does not transport across the difference for free.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Examples
 
 universe u w
@@ -65,3 +66,4 @@ public theorem maximalIdeal_residueFieldBase :
   IsLocalRing.maximalIdeal_eq_bot (R := k)
 
 end Deformation.Examples
+end Stacks

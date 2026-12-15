@@ -99,7 +99,7 @@ The rational equivalence on `f^{-1}(W)` is the one
 into `X'` along the closed immersion of `f^{-1}(W)` confines its witnesses to the image of that
 immersion, which is `f^{-1}(W)`. -/
 theorem firstChernCapRule_extendCycleGroup_sub_flatPullback_isRationallyEquivalentToZeroWithin
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     IsRationallyEquivalentToZeroWithin C (f ≫ p) (k + (r : ℤ))
       ((firstChernCapRule C (f ≫ p) (k + (r : ℤ))
@@ -159,7 +159,7 @@ being locally of finite type is a `Prop`, so substituting the factorisation cost
 theorem
     firstChernCapRule_extendCycleGroup_sub_flatPullback_isRationallyEquivalentToZeroWithin_of_base
     (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX'] (hbase : f ≫ p = sX')
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     IsRationallyEquivalentToZeroWithin C sX' (k + (r : ℤ))
       ((firstChernCapRule C sX' (k + (r : ℤ))

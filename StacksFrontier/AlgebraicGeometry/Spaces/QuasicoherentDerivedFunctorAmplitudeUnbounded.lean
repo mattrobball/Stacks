@@ -123,12 +123,13 @@ The abelian structure is Mathlib's `SheafOfModules.instAbelian`, found by instan
 * [Stacks Project, Tag 0BK7](https://stacks.math.columbia.edu/tag/0BK7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.DerivedLimit Stacks.SmallDerivedCategory
 
 universe u
@@ -154,10 +155,11 @@ private theorem DerivedCategory.exists_truncGESucc_triangle' {C : Type*} [Catego
   exact DerivedCategory.exists_truncGESucc_triangle E a
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-! ### Instances for the `𝒪_X`-modules at the universe of the structure rings -/
@@ -240,9 +242,9 @@ limit argument below consumes, not a second proof of Tag 08F6.  The scheme analo
 `AlgebraicGeometry.isDerivedLimit_truncGETower` is untagged for the same reason. -/
 theorem isDerivedLimit_truncGETower_modules
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite) :
-    IsDerivedLimit (truncGETower (Modules.{u, u} B S hS X hX) E) E := by
+    (hE : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E))) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (truncGETower (Modules.{u, u} B S hS X hX) E) E := by
   obtain ⟨hprod, L, hL⟩ :=
     DerivedCategory.exists_isDerivedLimit_of_forall_isGE
       (truncGETower (Modules.{u, u} B S hS X hX) E)
@@ -253,7 +255,7 @@ theorem isDerivedLimit_truncGETower_modules
   change truncGETowerCone E = c ≫ p at hc
   have hciso : IsIso c := isIso_of_isDerivedLimit_truncGETower_unconditional B S hS X hX E hE
     L c p δ hT (fun n ↦ by rw [← Category.assoc, ← hc]; exact truncGETowerCone_comp_π E n)
-  exact isDerivedLimit_of_iso _ ⟨p, δ, hT⟩ (asIso c).symm
+  exact CategoryTheory.Pretriangulated.isDerivedLimit_of_iso _ ⟨p, δ, hT⟩ (asIso c).symm
 
 /-! ### The upper bound with no lower bound on the complex -/
 
@@ -294,11 +296,11 @@ This is the input of the unbounded-below halves of assertions (2) and (3) below,
 lower bound `a` by writing `E` as the derived limit of its truncations `τ_{≥ -n} E` and applying
 this bound to each of them. -/
 private theorem isLE_rightDerived_obj_of_bounded (N : ℕ)
-    (hRF : ∀ M : Modules.{u, u} B S hS X hX, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+    (hRF : ∀ M : Modules.{u, u} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E)))
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
     (RF.obj E).IsLE (b + (N : ℤ) - 1) := by
   let _ := Functor.IsRightDerivedFunctor.commShift RF α
@@ -331,11 +333,11 @@ quasi-coherent module, so `RF` of that difference lies in degrees `≤ -n-1+N-1`
 that is below `i + 1`, and the connecting map of the long exact homology sequence, whose target
 is `H ^ (i+1)` of the difference, vanishes. -/
 private theorem isMittagLeffler_homology_rightDerived_truncGETower (N : ℕ)
-    (hRF : ∀ M : Modules.{u, u} B S hS X hX, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+    (hRF : ∀ M : Modules.{u, u} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E)))
     (i : ℤ) :
     (((truncGETower (Modules.{u, u} B S hS X hX) E ⋙ RF) ⋙
       DerivedCategory.homologyFunctor AddCommGrpCat.{u} i) ⋙
@@ -351,8 +353,8 @@ private theorem isMittagLeffler_homology_rightDerived_truncGETower (N : ℕ)
     omega
   obtain ⟨f, δ, hT⟩ := DerivedCategory.exists_truncGESucc_triangle' E
     (-((n + 1 : ℕ) : ℤ)) (-(n : ℤ)) (by push_cast; ring)
-  have hMqc : ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX)
-      (-((n + 1 : ℕ) : ℤ))).obj E).IsQuasicoherentOnSite := hqc _
+  have hMqc : (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX)
+      (-((n + 1 : ℕ) : ℤ))).obj E)) := hqc _
   have hsingle := isLE_obj_singleFunctor_obj F RF α (isIso_app_isKInjective B S hS X hX F RF α) _
     ((N : ℤ) - 1) (fun p hp ↦ hRF _ hMqc p (by omega)) (-((n + 1 : ℕ) : ℤ))
   have hz : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} (i + 1)).obj
@@ -393,18 +395,18 @@ tower are Mittag-Leffler, so the derived limit keeps that bound
 `R¹ lim` term of the Milnor sequence, which is what the hypothesis-free bound
 `Stacks.SmallDerivedCategory.isLE_of_isDerivedLimit` has to pay a degree for, vanishes. -/
 theorem isLE_rightDerived_obj_of_isLE (N : ℕ)
-    (hRF : ∀ M : Modules.{u, u} B S hS X hX, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+    (hRF : ∀ M : Modules.{u, u} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E)))
     (c : ℤ) (hLE : E.IsLE c) : (RF.obj E).IsLE (c + (N : ℤ) - 1) := by
   have := hLE
   obtain ⟨p, δ₀, hT₀⟩ := isDerivedLimit_truncGETower_modules B S hS X hX E hqc
   obtain ⟨hp', δ, hδ⟩ := Stacks.Injectives.isDerivedLimit_map_rightDerivedFunctor F RF α
     (truncGETower (Modules.{u, u} B S hS X hX) E) E p ⟨δ₀, hT₀⟩
   let := hp'
-  have hlim : IsDerivedLimit
+  have hlim : CategoryTheory.Pretriangulated.IsDerivedLimit
       (truncGETower (Modules.{u, u} B S hS X hX) E ⋙ RF) (RF.obj E) := ⟨_, δ, hδ⟩
   have hbound : ∀ n : ℕ, ((truncGETower (Modules.{u, u} B S hS X hX) E ⋙ RF).obj ⟨n⟩).IsLE
       (c + (N : ℤ) - 1) := by
@@ -446,11 +448,11 @@ half: H^i(RF E) = 0 for i > b + N - 1 once H^j(E) = 0 for j > b, for every E of 
 boundedness hypothesis, so for a = -infinity too.  Hypothesis (2) on F is the binder \
 PreservesLimitsOfShape (Discrete N) F, hypothesis (3) is hRF, hypothesis (1) is unused"]
 theorem isZero_homology_rightDerived_of_isZero_gt_unbounded (N : ℕ)
-    (hRF : ∀ M : Modules.{u, u} B S hS X hX, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+    (hRF : ∀ M : Modules.{u, u} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E)))
     (b : ℤ)
     (hEb : ∀ j : ℤ, b < j → IsZero ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS X hX) j).obj E))
@@ -484,11 +486,11 @@ H^i(RF(tau_{>= b - N + 1} E)) is an isomorphism for i >= b, for every E of D_QCo
 boundedness hypothesis.  Hypothesis (2) on F is the binder \
 PreservesLimitsOfShape (Discrete N) F, hypothesis (3) is hRF, hypothesis (1) is unused"]
 theorem isIso_homologyFunctor_map_rightDerived_truncGE_unbounded (N : ℕ)
-    (hRF : ∀ M : Modules.{u, u} B S hS X hX, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+    (hRF : ∀ M : Modules.{u, u} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E)))
     (b i : ℤ) (hi : b ≤ i) :
     IsIso ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).map
       (RF.map ((DerivedCategory.TStructure.t.truncGEπ (b - (N : ℤ) + 1)).app E))) := by
@@ -520,3 +522,4 @@ theorem isIso_homologyFunctor_map_rightDerived_truncGE_unbounded (N : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

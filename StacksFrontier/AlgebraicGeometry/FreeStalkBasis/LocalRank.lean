@@ -77,10 +77,10 @@ namespace AlgebraicGeometry
 
 /-- The stalk at `x` of a finite locally free sheaf of modules of rank `n` on a scheme has a
 basis indexed by `Fin n` over the local ring `𝒪_{X,x}`. -/
-theorem nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
-    (E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (n : ℕ)
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := structureSheafRing X.toRingedSpace) E n) (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
+    (E : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) (n : ℕ)
+    (hE : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.structureSheafRing X.toRingedSpace) E n) (x : X) :
     Nonempty (Module.Basis (Fin n) (ringStalk X.toRingedSpace x)
       (grpStalk X.toRingedSpace E.val x)) := by
   rw [show Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule X.toRingedSpace E.val x
@@ -92,7 +92,7 @@ theorem nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
     { exists_isFiniteLocallyFreeData :=
         ⟨q, hq, { isFiniteType := fun i => ⟨Finite.of_equiv (Fin n) (hr i).some.symm⟩ }⟩ }
   obtain ⟨hft, hfree, -⟩ :=
-    @Scheme.Modules.isFiniteType_and_free_stalks_and_isLocallyConstant_fiberRank X E hflf
+    @Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteType_and_free_stalks_and_isLocallyConstant_fiberRank X E hflf
   let A := ToType (ringStalk X.toRingedSpace x)
   let M := ToType (grpStalk X.toRingedSpace E.val x)
   let : Module A M :=
@@ -100,40 +100,40 @@ theorem nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
       (R := X.toRingedSpace.presheaf) E.val x
   have : Module.Free A M := hfree x
   have : _root_.SheafOfModules.IsFiniteType.{u, u, u} E := hft
-  have : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf E x
+  have : Module.Finite A M := Stacks.SheafOfModules.finite_stalk X.sheaf E x
   have : IsLocalRing A := X.isLocalRing x
   let b := Module.Free.chooseBasis A M
   let : Fintype (Module.Free.ChooseBasisIndex A M) := Fintype.ofFinite _
   have hcard : Fintype.card (Module.Free.ChooseBasisIndex A M) = n :=
     (Module.finrank_eq_card_chooseBasisIndex A M).symm.trans
-      ((@Scheme.Modules.fiberRank_eq_finrank_stalk X E x hft (hfree x)).symm.trans
-        (@Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank X E n hE x))
+      ((@Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_finrank_stalk X E x hft (hfree x)).symm.trans
+        (@Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank X E n hE x))
   exact ⟨b.reindex (Fintype.equivFinOfCardEq hcard)⟩
 
 /-- A finite locally free sheaf of modules `ℰ` of rank `n` on a scheme has, around every point
 `x`, an open `W` and sections `a : Fin n → ℰ(W)` such that `c ↦ ∑ j, c j • germ_x (a j)` is a
 bijection `(Fin n → 𝒪_{X,x}) → ℰ_x`. -/
-theorem exists_germ_basis_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
-    (E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (n : ℕ)
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := structureSheafRing X.toRingedSpace) E n) (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_germ_basis_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
+    (E : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) (n : ℕ)
+    (hE : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.structureSheafRing X.toRingedSpace) E n) (x : X) :
     ∃ (W : X.Opens) (hx : x ∈ W) (a : Fin n → E.val.obj (op W)),
       Function.Bijective fun c : Fin n → ringStalk X.toRingedSpace x =>
         ∑ j, c j • grpGerm X.toRingedSpace E.val x W hx (a j) :=
   Stacks.SheafOfModules.exists_sections_germ_basis_of_nonempty_stalkBasis E x
-    (nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank E n hE x)
+    (Stacks.AlgebraicGeometry.nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank E n hE x)
 
 /-- A finite locally free sheaf of modules `ℰ` of rank one on a scheme has, around every point
 `x`, an open `W` and a section `a ∈ ℰ(W)` such that `c ↦ c • germ_x a` is a bijection
 `𝒪_{X,x} → ℰ_x`. -/
-theorem exists_germ_basis_of_isFiniteLocallyFreeOfRank_one {X : Scheme.{u}}
-    (E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := structureSheafRing X.toRingedSpace) E 1) (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_germ_basis_of_isFiniteLocallyFreeOfRank_one {X : Scheme.{u}}
+    (E : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
+    (hE : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.structureSheafRing X.toRingedSpace) E 1) (x : X) :
     ∃ (W : X.Opens) (hx : x ∈ W) (a : E.val.obj (op W)),
       Function.Bijective fun c : ringStalk X.toRingedSpace x =>
         c • grpGerm X.toRingedSpace E.val x W hx a := by
-  obtain ⟨W, hx, a, hbij⟩ := exists_germ_basis_of_isFiniteLocallyFreeOfRank E 1 hE x
+  obtain ⟨W, hx, a, hbij⟩ := Stacks.AlgebraicGeometry.exists_germ_basis_of_isFiniteLocallyFreeOfRank E 1 hE x
   refine ⟨W, hx, a 0, ?_⟩
   have hfun : (fun c : ringStalk X.toRingedSpace x =>
         c • grpGerm X.toRingedSpace E.val x W hx (a 0))
@@ -150,17 +150,17 @@ theorem exists_germ_basis_of_isFiniteLocallyFreeOfRank_one {X : Scheme.{u}}
 /-- The structure sheaf `𝒪_X` of a scheme, as a sheaf of modules over itself, has around every
 point `x` an open `W` and sections `a : Fin 1 → 𝒪_X(W)` such that `c ↦ ∑ j, c j • germ_x (a j)`
 is a bijection `(Fin 1 → 𝒪_{X,x}) → 𝒪_{X,x}`. -/
-theorem exists_germ_basis_unit {X : Scheme.{u}} (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_germ_basis_unit {X : Scheme.{u}} (x : X) :
     ∃ (W : X.Opens) (hx : x ∈ W)
       (a : Fin 1 → (_root_.SheafOfModules.unit
-        (structureSheafRing X.toRingedSpace)).val.obj (op W)),
+        (Stacks.structureSheafRing X.toRingedSpace)).val.obj (op W)),
       Function.Bijective fun c : Fin 1 → ringStalk X.toRingedSpace x =>
         ∑ j, c j • grpGerm X.toRingedSpace
-          (_root_.SheafOfModules.unit (structureSheafRing X.toRingedSpace)).val x W hx (a j) := by
-  refine exists_germ_basis_of_isFiniteLocallyFreeOfRank _ 1 ?_ x
+          (_root_.SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace)).val x W hx (a j) := by
+  refine Stacks.AlgebraicGeometry.exists_germ_basis_of_isFiniteLocallyFreeOfRank _ 1 ?_ x
   obtain ⟨q, hq, hr⟩ :=
     (Stacks.SheafOfModules.Invertible.isFiniteLocallyFreeOfRank_one_unit
-      (R := structureSheafRing X.toRingedSpace)).exists_isFiniteLocallyFreeOfRankData
+      (R := Stacks.structureSheafRing X.toRingedSpace)).exists_isFiniteLocallyFreeOfRankData
   exact { exists_isFiniteLocallyFreeOfRankData := ⟨q, hq, hr⟩ }
 
 end AlgebraicGeometry

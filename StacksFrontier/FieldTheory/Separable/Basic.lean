@@ -47,7 +47,7 @@ isomorphic over `k` to its image in `K`, which is finitely generated over `k`, h
 generated over `k`; a separating transcendence basis of the image transports back along the
 isomorphism. -/
 @[stacks 030P "tower form; separable is `Algebra.IsTranscendentalSeparable`, Definition 030O (2)"]
-public theorem Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSeparable
+public theorem _root_.Stacks.Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSeparable
     (k K' K : Type*) [Field k] [Field K'] [Field K] [Algebra k K'] [Algebra k K] [Algebra K' K]
     [IsScalarTower k K' K] [Algebra.IsTranscendentalSeparable k K] :
     Algebra.IsTranscendentalSeparable k K' := by
@@ -57,7 +57,7 @@ public theorem Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSe
   have : Algebra.EssFiniteType k (L.map f) :=
     (Algebra.EssFiniteType.iff_of_algEquiv e).mpr ‹_›
   obtain ⟨s, hs, hsep⟩ :=
-    (Algebra.IsTranscendentalSeparable.isSeparablyGenerated (k := k) (L.map f)
+    (Stacks.Algebra.IsTranscendentalSeparable.isSeparablyGenerated (k := k) (L.map f)
       ).isSeparable
   have hmap : (IntermediateField.adjoin k s).map (e : L.map f →ₐ[k] L)
       = IntermediateField.adjoin k (e '' s) := IntermediateField.adjoin_map k s _
@@ -70,10 +70,10 @@ public theorem Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSe
 /-- Tag 030P: if `K/k` is separable in the sense of Definition 030O (2), then for every
 subextension `K/K'/k` the extension `K'/k` is separable. -/
 @[stacks 030P "separable is `Algebra.IsTranscendentalSeparable`, Definition 030O (2)"]
-public theorem IntermediateField.isTranscendentalSeparable_tower_bot {k K : Type*} [Field k]
+public theorem _root_.Stacks.IntermediateField.isTranscendentalSeparable_tower_bot {k K : Type*} [Field k]
     [Field K] [Algebra k K] [Algebra.IsTranscendentalSeparable k K] (K' : IntermediateField k K) :
     Algebra.IsTranscendentalSeparable k K' :=
-  Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSeparable k K' K
+  Stacks.Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSeparable k K' K
 
 namespace Stacks.Separable.SeparablyGenerated
 
@@ -118,7 +118,7 @@ separable algebraic over `k(s)`. Then every subextension `k ⊆ L ⊆ K` which i
 over `k` again has a separating transcendence basis: there is a finite transcendence basis `t` of
 `L/k` such that `L` is separable algebraic over `k(t)`. -/
 @[stacks 030X]
-public theorem exists_isTranscendenceBasis_and_isSeparable_of_isSeparable_adjoin_of_essFiniteType
+public theorem _root_.Stacks.exists_isTranscendenceBasis_and_isSeparable_of_isSeparable_adjoin_of_essFiniteType
     {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L] [Algebra L K]
     [IsScalarTower k L K] [Algebra.EssFiniteType k L] {s : Set K}
     (hs : IsTranscendenceBasis k ((↑) : s → K))

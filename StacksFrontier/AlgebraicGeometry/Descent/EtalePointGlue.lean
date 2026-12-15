@@ -70,16 +70,17 @@ in `AlgebraicGeometry.existsUnique_glue_etale`.
 * [Stacks Project, Tag 03DT](https://stacks.math.columbia.edu/tag/03DT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite Limits
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
 namespace AlgebraicGeometry
 
-variable {S T V : Scheme.{u}}
+variable {S T V : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Points and global sections -/
 
@@ -108,8 +109,8 @@ lemma unitHomEquivTop_pointSectionEquiv (M : S.Modules) (p : Scheme.unitModule S
 `𝒪_S ⟶ M` back along `φ` and identify `φ⁺𝒪_S` with `𝒪_T` by
 `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso`. -/
 noncomputable def pullbackPoint (φ : T ⟶ S) {M : S.Modules} (p : Scheme.unitModule S ⟶ M) :
-    Scheme.unitModule T ⟶ (Scheme.Modules.pullback φ).obj M :=
-  (Scheme.Modules.pullbackUnitIso φ).inv ≫ (Scheme.Modules.pullback φ).map p
+    Scheme.unitModule T ⟶ (AlgebraicGeometry.Scheme.Modules.pullback φ).obj M :=
+  (Scheme.Modules.pullbackUnitIso φ).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback φ).map p
 
 /-- **Restriction of a point of `φ⁺M` along a morphism over `S`.**  For a factorisation
 `ρ ≫ φ = ψ`, a point of `φ⁺M` on `T` restricts to a point of `ψ⁺M` on `V`: pull the morphism
@@ -117,11 +118,11 @@ noncomputable def pullbackPoint (φ : T ⟶ S) {M : S.Modules} (p : Scheme.unitM
 the comparison isomorphisms `AlgebraicGeometry.Scheme.Modules.pullbackComp` and
 `AlgebraicGeometry.Scheme.Modules.pullbackCongr`. -/
 noncomputable def restrictPoint (ρ : V ⟶ T) (φ : T ⟶ S) (ψ : V ⟶ S) (w : ρ ≫ φ = ψ)
-    {M : S.Modules} (q : Scheme.unitModule T ⟶ (Scheme.Modules.pullback φ).obj M) :
-    Scheme.unitModule V ⟶ (Scheme.Modules.pullback ψ).obj M :=
-  (Scheme.Modules.pullbackUnitIso ρ).inv ≫ (Scheme.Modules.pullback ρ).map q ≫
-    (Scheme.Modules.pullbackComp ρ φ).hom.app M ≫
-    (Scheme.Modules.pullbackCongr w).hom.app M
+    {M : S.Modules} (q : Scheme.unitModule T ⟶ (AlgebraicGeometry.Scheme.Modules.pullback φ).obj M) :
+    Scheme.unitModule V ⟶ (AlgebraicGeometry.Scheme.Modules.pullback ψ).obj M :=
+  (Scheme.Modules.pullbackUnitIso ρ).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback ρ).map q ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp ρ φ).hom.app M ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.app M
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp_eq` with the comparison isomorphisms
 inverted: the identification of `ψ⁺𝒪_S` with `𝒪_V` is the identification of `φ⁺𝒪_S` with `𝒪_T`
@@ -129,9 +130,9 @@ pulled back along `ρ`. -/
 private lemma pullbackUnitIso_inv_comp (ρ : V ⟶ T) (φ : T ⟶ S) (ψ : V ⟶ S) (w : ρ ≫ φ = ψ) :
     (Scheme.Modules.pullbackUnitIso ψ).inv =
       (Scheme.Modules.pullbackUnitIso ρ).inv ≫
-        (Scheme.Modules.pullback ρ).map (Scheme.Modules.pullbackUnitIso φ).inv ≫
-        (Scheme.Modules.pullbackComp ρ φ).hom.app (Scheme.unitModule S) ≫
-        (Scheme.Modules.pullbackCongr w).hom.app (Scheme.unitModule S) := by
+        (AlgebraicGeometry.Scheme.Modules.pullback ρ).map (Scheme.Modules.pullbackUnitIso φ).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ρ φ).hom.app (Scheme.unitModule S) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.app (Scheme.unitModule S) := by
   rw [← cancel_epi ((Scheme.Modules.pullbackUnitIso ψ).hom), Iso.hom_inv_id,
     ← Scheme.Modules.pullbackUnitIso_comp_eq ρ φ ψ w]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, ← Functor.map_comp_assoc, Iso.hom_inv_id,
@@ -141,8 +142,8 @@ private lemma pullbackUnitIso_inv_comp (ρ : V ⟶ T) (φ : T ⟶ S) (ψ : V ⟶
 lemma restrictPoint_pullbackPoint (ρ : V ⟶ T) (φ : T ⟶ S) (ψ : V ⟶ S) (w : ρ ≫ φ = ψ)
     {M : S.Modules} (p : Scheme.unitModule S ⟶ M) :
     restrictPoint ρ φ ψ w (pullbackPoint φ p) = pullbackPoint ψ p := by
-  have h1 := (Scheme.Modules.pullbackComp ρ φ).hom.naturality p
-  have h2 := (Scheme.Modules.pullbackCongr w).hom.naturality p
+  have h1 := (AlgebraicGeometry.Scheme.Modules.pullbackComp ρ φ).hom.naturality p
+  have h2 := (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.naturality p
   simp only [Functor.comp_map] at h1
   simp only [restrictPoint, pullbackPoint, pullbackUnitIso_inv_comp ρ φ ψ w, Functor.map_comp,
     Category.assoc]
@@ -151,7 +152,7 @@ lemma restrictPoint_pullbackPoint (ρ : V ⟶ T) (φ : T ⟶ S) (ψ : V ⟶ S) (
 /-! ### The dictionary is compatible with restriction -/
 
 /-- The section of a module attached to a global section is natural in the module. -/
-private lemma sectionsTopEquiv_naturality {X : Scheme.{u}} {M N : X.Modules} (α : M ⟶ N)
+private lemma sectionsTopEquiv_naturality {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (α : M ⟶ N)
     (x : Γ(M, ⊤)) :
     Scheme.Modules.sectionsTopEquiv N (α.app ⊤ x) =
       SheafOfModules.sectionsMap α (Scheme.Modules.sectionsTopEquiv M x) := by
@@ -162,7 +163,7 @@ private lemma sectionsTopEquiv_naturality {X : Scheme.{u}} {M N : X.Modules} (α
 /-- **The point attached to a global section is natural in the module.**  The point of `N`
 attached to the image of a global section of `M` under `α : M ⟶ N` is the point of `M` attached
 to that section, followed by `α`. -/
-private lemma unitHomEquivTop_naturality {X : Scheme.{u}} {M N : X.Modules} (α : M ⟶ N)
+private lemma unitHomEquivTop_naturality {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (α : M ⟶ N)
     (x : Γ(M, ⊤)) :
     Scheme.Modules.unitHomEquivTop N (α.app ⊤ x) =
       Scheme.Modules.unitHomEquivTop M x ≫ α :=
@@ -178,14 +179,14 @@ private lemma unitHomEquivTop_naturality {X : Scheme.{u}} {M N : X.Modules} (α 
 isomorphisms of iterated pullback.  This is
 `AlgebraicGeometry.modulePullbackPseudofunctor_pullHom` read at a morphism of `Over S`. -/
 private lemma presheafHom_map_apply (M : S.Modules) {U T : Over S} (g : U ⟶ T)
-    (z : (Scheme.Modules.pullback T.hom).obj (Scheme.unitModule S) ⟶
-      (Scheme.Modules.pullback T.hom).obj M) :
+    (z : (AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj (Scheme.unitModule S) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj M) :
     (modulePullbackPseudofunctor.presheafHom (Scheme.unitModule S) M).map (op g) z =
-      (Scheme.Modules.pullbackCongr (Over.w g)).inv.app (Scheme.unitModule S) ≫
-        (Scheme.Modules.pullbackComp g.left T.hom).inv.app (Scheme.unitModule S) ≫
-        (Scheme.Modules.pullback g.left).map z ≫
-        (Scheme.Modules.pullbackComp g.left T.hom).hom.app M ≫
-        (Scheme.Modules.pullbackCongr (Over.w g)).hom.app M :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).inv.app (Scheme.unitModule S) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp g.left T.hom).inv.app (Scheme.unitModule S) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback g.left).map z ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp g.left T.hom).hom.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app M :=
   modulePullbackPseudofunctor_pullHom g.left T.hom U.hom (Over.w g) (Scheme.unitModule S) M z
 
 /-- **The dictionary carries `AlgebraicGeometry.pullbackSectionsMap` to
@@ -193,7 +194,7 @@ private lemma presheafHom_map_apply (M : S.Modules) {U T : Over S} (g : U ⟶ T)
 of `φ⁺M` along a morphism `g` of `Over S` is the restriction of the global section attached to
 that point. -/
 private lemma pointSectionEquiv_restrictPoint_over (M : S.Modules) {U T : Over S} (g : U ⟶ T)
-    (q : Scheme.unitModule T.left ⟶ (Scheme.Modules.pullback T.hom).obj M) :
+    (q : Scheme.unitModule T.left ⟶ (AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj M) :
     pointSectionEquiv _ (restrictPoint g.left T.hom U.hom (Over.w g) q) =
       pullbackSectionsMap M g (pointSectionEquiv _ q) := by
   have h := pullbackSectionsHomEquiv_naturality M g (pointSectionEquiv _ q)
@@ -209,21 +210,21 @@ private lemma pointSectionEquiv_restrictPoint_over (M : S.Modules) {U T : Over S
 with `(𝟙 S)⁺M`, pulling that back along `f` and identifying `f⁺(𝟙 S)⁺M` with `f⁺M` is the
 identity.  This is a component of
 `AlgebraicGeometry.Scheme.Modules.pseudofunctor_left_unitality`. -/
-private lemma map_pullbackId_inv_app {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules) :
-    (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackId Y).inv.app F) ≫
-        (Scheme.Modules.pullbackComp f (𝟙 Y)).hom.app F ≫
-        (Scheme.Modules.pullbackCongr (Category.comp_id f)).hom.app F =
-      𝟙 ((Scheme.Modules.pullback f).obj F) := by
-  have p := NatTrans.congr_app (Scheme.Modules.pseudofunctor_left_unitality f) F
+private lemma map_pullbackId_inv_app {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackId Y).inv.app F) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f (𝟙 Y)).hom.app F ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.comp_id f)).hom.app F =
+      𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) := by
+  have p := NatTrans.congr_app (AlgebraicGeometry.Scheme.Modules.pseudofunctor_left_unitality f) F
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app,
     Functor.comp_obj, CategoryTheory.Functor.id_obj, eqToHom_app, Category.comp_id] at p
-  have hD : (Scheme.Modules.pullbackCongr (Category.comp_id f)).hom.app F =
-      (Scheme.Modules.pullbackComp f (𝟙 Y)).inv.app F ≫
-        (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackId Y).hom.app F) := by
+  have hD : (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.comp_id f)).hom.app F =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f (𝟙 Y)).inv.app F ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackId Y).hom.app F) := by
     rw [p]
-    simp [Scheme.Modules.pullbackCongr]
+    simp [AlgebraicGeometry.Scheme.Modules.pullbackCongr]
   rw [hD, Iso.hom_inv_id_app_assoc, ← Functor.map_comp, Iso.inv_hom_id_app]
-  exact (Scheme.Modules.pullback f).map_id _
+  exact (AlgebraicGeometry.Scheme.Modules.pullback f).map_id _
 
 /-- **The dictionary carries `AlgebraicGeometry.coverSectionsMap` to
 `AlgebraicGeometry.pullbackPoint`.**  The global section attached to the restriction of a point
@@ -232,17 +233,17 @@ theorem pointSectionEquiv_pullbackPoint (φ : T ⟶ S) (M : S.Modules)
     (p : Scheme.unitModule S ⟶ M) :
     pointSectionEquiv _ (pullbackPoint φ p) = coverSectionsMap M φ (pointSectionEquiv M p) := by
   have h := pointSectionEquiv_restrictPoint_over M (Over.homMk φ : Over.mk φ ⟶ Over.mk (𝟙 S))
-    (p ≫ (Scheme.Modules.pullbackId S).inv.app M)
-  have h2 : Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback (𝟙 S)).obj M)
+    (p ≫ (AlgebraicGeometry.Scheme.Modules.pullbackId S).inv.app M)
+  have h2 : Scheme.Modules.unitHomEquivTop ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 S)).obj M)
         ((pullbackIdSectionsIso S M).inv (pointSectionEquiv M p)) =
       Scheme.Modules.unitHomEquivTop M (pointSectionEquiv M p) ≫
-        (Scheme.Modules.pullbackId S).inv.app M :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackId S).inv.app M :=
     unitHomEquivTop_naturality _ _
   rw [unitHomEquivTop_pointSectionEquiv] at h2
   replace h2 := congrArg (pointSectionEquiv _) h2.symm
   rw [pointSectionEquiv_unitHomEquivTop] at h2
   have h3 : restrictPoint φ (𝟙 S) φ (Category.comp_id φ)
-      (p ≫ (Scheme.Modules.pullbackId S).inv.app M) = pullbackPoint φ p := by
+      (p ≫ (AlgebraicGeometry.Scheme.Modules.pullbackId S).inv.app M) = pullbackPoint φ p := by
     rw [restrictPoint, pullbackPoint, Functor.map_comp]
     simp only [Category.assoc]
     rw [map_pullbackId_inv_app, Category.comp_id]
@@ -253,7 +254,7 @@ theorem pointSectionEquiv_pullbackPoint (φ : T ⟶ S) (M : S.Modules)
 of `φ⁺M` along `ρ : V ⟶ T` over `S` is the restriction of the global section attached to that
 point, along the corresponding morphism of `Over S`. -/
 theorem pointSectionEquiv_restrictPoint (ρ : V ⟶ T) (φ : T ⟶ S) (ψ : V ⟶ S) (w : ρ ≫ φ = ψ)
-    (M : S.Modules) (q : Scheme.unitModule T ⟶ (Scheme.Modules.pullback φ).obj M) :
+    (M : S.Modules) (q : Scheme.unitModule T ⟶ (AlgebraicGeometry.Scheme.Modules.pullback φ).obj M) :
     pointSectionEquiv _ (restrictPoint ρ φ ψ w q) =
       pullbackSectionsMap M (Over.homMk ρ w : Over.mk ψ ⟶ Over.mk φ)
         (pointSectionEquiv _ q) :=
@@ -272,8 +273,8 @@ pullback of `M` along the structure morphism `pullback.fst ≫ 𝒰.f i` of
 `AlgebraicGeometry.coverPair`, with `CategoryTheory.Limits.pullback.condition` identifying it
 with `pullback.snd ≫ 𝒰.f j`. -/
 theorem existsUnique_glue_point (M : S.Modules) [M.IsQuasicoherent]
-    (𝒰 : S.Cover.{v} Scheme.etalePrecoverage.{u})
-    (q : ∀ i, Scheme.unitModule (𝒰.X i) ⟶ (Scheme.Modules.pullback (𝒰.f i)).obj M)
+    (𝒰 : S.Cover.{v} AlgebraicGeometry.Scheme.etalePrecoverage.{u})
+    (q : ∀ i, Scheme.unitModule (𝒰.X i) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (𝒰.f i)).obj M)
     (hq : ∀ i j, restrictPoint (pullback.fst (𝒰.f i) (𝒰.f j)) (𝒰.f i)
           (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i) rfl (q i) =
         restrictPoint (pullback.snd (𝒰.f i) (𝒰.f j)) (𝒰.f j)
@@ -305,7 +306,7 @@ separatedness half of `AlgebraicGeometry.existsUnique_glue_point`, stated on its
 `AlgebraicGeometry.section_eq_of_etale_cover` transported along
 `AlgebraicGeometry.pointSectionEquiv`. -/
 theorem point_eq_of_etale_cover (M : S.Modules) [M.IsQuasicoherent]
-    (𝒰 : S.Cover.{v} Scheme.etalePrecoverage.{u}) {p₁ p₂ : Scheme.unitModule S ⟶ M}
+    (𝒰 : S.Cover.{v} AlgebraicGeometry.Scheme.etalePrecoverage.{u}) {p₁ p₂ : Scheme.unitModule S ⟶ M}
     (h : ∀ i, pullbackPoint (𝒰.f i) p₁ = pullbackPoint (𝒰.f i) p₂) : p₁ = p₂ := by
   apply (pointSectionEquiv M).injective
   refine section_eq_of_etale_cover M 𝒰 fun i ↦ ?_
@@ -314,3 +315,4 @@ theorem point_eq_of_etale_cover (M : S.Modules) [M.IsQuasicoherent]
 end AlgebraicGeometry
 
 end
+end Stacks

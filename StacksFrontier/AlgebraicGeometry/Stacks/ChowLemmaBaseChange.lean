@@ -34,15 +34,17 @@ Stacks 0CQ8 which passes from a Noetherian approximation `𝒳ᵢ ⟶ Yᵢ` (Sta
 * [Stacks Project, Tag 0CN4](https://stacks.math.columbia.edu/tag/0CN4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -76,13 +78,13 @@ universal property of `P` is a base change of `a₀` (Stacks 003Q), hence proper
 theorem HasChowCover.of_isTwoFibreProduct {Y Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hY₀ : IsAlgebraicSpace B S hS Y₀) (b : Y ⟶ Y₀)
     {𝒳₀ : AlgebraicStacks.{u, w} B S hS} (f₀ : 𝒳₀ ⟶ algebraicSpaceStack.{u, w} B S hS Y₀ hY₀)
-    (P : Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hY hY₀ b) f₀)
-    (hP : Bicategory.IsTwoFibreProduct P) (h₀ : HasChowCover.{u, w} B S hS hY₀ f₀) :
+    (P : CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hY hY₀ b) f₀)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (h₀ : HasChowCover.{u, w} B S hS hY₀ f₀) :
     HasChowCover.{u, w} B S hS hY P.fst := by
   obtain ⟨X₀, Xb₀, hX₀, hXb₀, a₀, i₀, p₀, ha₀, has₀, hi₀, hp₀, ⟨ea⟩⟩ := h₀
-  have hXb : IsAlgebraicSpace B S hS (pullback b p₀) :=
+  have hXb : IsAlgebraicSpace B S hS (Limits.pullback b p₀) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS b p₀ hY hXb₀ hY₀
-  have hX : IsAlgebraicSpace B S hS (pullback (pullback.snd b p₀) i₀) :=
+  have hX : IsAlgebraicSpace B S hS (Limits.pullback (pullback.snd b p₀) i₀) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS _ i₀ hXb hX₀ hXb₀
   have sq₁ : IsPullback (pullback.fst b p₀) (pullback.snd b p₀) b p₀ :=
     IsPullback.of_hasPullback b p₀
@@ -91,21 +93,21 @@ theorem HasChowCover.of_isTwoFibreProduct {Y Y₀ : (BigFppfOver B S hS)ᵒᵖ �
     IsPullback.of_hasPullback _ _
   have sq := sq₂.paste_horiz sq₁
   let R := algebraicSpaceStackSquare.{u, w} B S hS hY hX₀ hY₀ hX sq.w
-  have hR : Bicategory.IsTwoFibreProduct R :=
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
     isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS hY hX₀ hY₀ hX sq
   let Z := R.reindexSnd ea.symm
-  have hZ : Bicategory.IsTwoFibreProduct Z := Bicategory.isTwoFibreProduct_reindexSnd ea.symm hR
+  have hZ : CategoryTheory.Bicategory.IsTwoFibreProduct Z := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd ea.symm hR
   have hI := isTwoFibreProduct_innerSq.{u, w} B S hS hP hZ
   have hbc := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    ((@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}).inverseImage
+    ((@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}).inverseImage
       (BigFppfOver.toScheme B S hS))
-  exact ⟨pullback (pullback.snd b p₀) i₀, pullback b p₀, hX, hXb, (Bicategory.innerSq hP Z).fst,
+  exact ⟨Limits.pullback (pullback.snd b p₀) i₀, Limits.pullback b p₀, hX, hXb, (CategoryTheory.Bicategory.innerSq hP Z).fst,
     pullback.fst _ i₀, pullback.fst b p₀,
     isProper_baseChange B S hS a₀ P.snd _ hI ha₀,
-    isSurjective_of_isTwoFibreProduct B S hS _ (Bicategory.isTwoFibreProduct_swap hI) has₀,
+    isSurjective_of_isTwoFibreProduct B S hS _ (CategoryTheory.Bicategory.isTwoFibreProduct_swap hI) has₀,
     hbc.of_isPullback sq₂.flip hi₀,
     Space.isProper_of_isPullback B S hS hXb hXb₀ hY hY₀ sq₁.flip hp₀,
-    ⟨(Bicategory.canLower hP Z).isoFst.symm⟩⟩
+    ⟨(CategoryTheory.Bicategory.canLower hP Z).isoFst.symm⟩⟩
 
 /-- **Chow covers base change along the target, in the shape of Stacks 0CN4.** Let
 `b : Y ⟶ Y₀` be a morphism of algebraic spaces, `f₀ : 𝒳₀ ⟶ Y₀` a 1-morphism from an algebraic
@@ -118,18 +120,18 @@ theorem HasChowCover.of_equivalence_twoFibreProduct {Y Y₀ : (BigFppfOver B S h
     (hY : IsAlgebraicSpace B S hS Y) (hY₀ : IsAlgebraicSpace B S hS Y₀) (b : Y ⟶ Y₀)
     {𝒳₀ 𝒳 : AlgebraicStacks.{u, w} B S hS}
     (f₀ : 𝒳₀ ⟶ algebraicSpaceStack.{u, w} B S hS Y₀ hY₀)
-    (Q : Bicategory.TwoCommSq f₀ (algebraicSpaceStackMap.{u, w} B S hS hY hY₀ b))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq f₀ (algebraicSpaceStackMap.{u, w} B S hS hY hY₀ b))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY) (e : Bicategory.Equivalence 𝒳 Q.pt)
     (he : e.hom ≫ Q.snd ≅ f) (h₀ : HasChowCover.{u, w} B S hS hY₀ f₀) :
     HasChowCover.{u, w} B S hS hY f := by
-  let T : Bicategory.TwoCommSq f₀ (algebraicSpaceStackMap.{u, w} B S hS hY hY₀ b) :=
+  let T : CategoryTheory.Bicategory.TwoCommSq f₀ (algebraicSpaceStackMap.{u, w} B S hS hY hY₀ b) :=
     { pt := 𝒳
       fst := e.hom ≫ Q.fst
       snd := e.hom ≫ Q.snd
       iso := Bicategory.associator _ _ _ ≪≫ Bicategory.whiskerLeftIso e.hom Q.iso ≪≫
         (Bicategory.associator _ _ _).symm }
-  let a : Bicategory.TwoCommSq.PreHom T Q :=
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q :=
     { hom := e.hom
       isoFst := Iso.refl _
       isoSnd := Iso.refl _
@@ -137,12 +139,13 @@ theorem HasChowCover.of_equivalence_twoFibreProduct {Y Y₀ : (BigFppfOver B S h
         simp only [T, Iso.trans_hom, Iso.symm_hom, Bicategory.whiskerLeftIso_hom, Iso.refl_hom,
           Bicategory.id_whiskerRight, Category.id_comp, Category.comp_id, Category.assoc,
           Iso.inv_hom_id, Bicategory.associator] }
-  have hT : Bicategory.IsTwoFibreProduct T :=
-    Bicategory.isTwoFibreProduct_of_section hQ (a.ofSection e.inv e.counit) e.hom e.unit.symm
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_section hQ (a.ofSection e.inv e.counit) e.hom e.unit.symm
   exact HasChowCover.of_iso B S hS hY he
     (HasChowCover.of_isTwoFibreProduct B S hS hY hY₀ b f₀ T.swap
-      (Bicategory.isTwoFibreProduct_swap hT) h₀)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT) h₀)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

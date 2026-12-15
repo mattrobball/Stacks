@@ -81,9 +81,10 @@ need no twist: on both sides they multiply the factor `S` by `∏_{i ∈ S} a_i^
 * [Stacks Project, Tag 0G3E](https://stacks.math.columbia.edu/tag/0G3E)
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -231,6 +232,7 @@ theorem termι_comp_d (S : Idx r p) :
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) (A : Type u) [CommRing A]
   (ρ : A →+* RingCat.sectionsSubring ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj)
@@ -310,3 +312,4 @@ theorem moduleGlobalSectionsOverHomComplexIso_hom_f_apply
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

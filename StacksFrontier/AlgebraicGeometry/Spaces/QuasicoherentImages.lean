@@ -54,13 +54,14 @@ an epimorphic image of the coherent `M` and `AlgebraicGeometry.Space.isCoherent_
 * [Stacks Project, Tag 07UD](https://stacks.math.columbia.edu/tag/07UD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -76,10 +77,10 @@ quasi-coherent. -/
 theorem isCoherent_image
     [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
     {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N)
-    (hM : IsCoherent B S hS F hF M) [N.IsQuasicoherentOnSite] :
+    (hM : IsCoherent B S hS F hF M) [(SheafOfModules.IsQuasicoherentOnSite N)] :
     IsCoherent B S hS F hF (Abelian.image φ) := by
-  have hMq : M.IsQuasicoherentOnSite := hM.toIsQuasicoherentOnSite
-  have hq : (Abelian.image φ).IsQuasicoherentOnSite :=
+  have hMq : (SheafOfModules.IsQuasicoherentOnSite M) := hM.toIsQuasicoherentOnSite
+  have hq : (SheafOfModules.IsQuasicoherentOnSite (Abelian.image φ)) :=
     ObjectProperty.prop_of_iso _ (Abelian.imageIsoImage φ).symm
       (isQuasicoherentOnSite_image_unconditional B S hS F hF φ hMq inferInstance)
   exact isCoherent_of_epi_of_isQuasicoherentOnSite B S hS F hF
@@ -88,3 +89,4 @@ theorem isCoherent_image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

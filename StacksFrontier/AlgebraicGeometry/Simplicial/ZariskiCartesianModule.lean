@@ -80,25 +80,27 @@ are supplied as local instances in the body of `componentModuleDirectTransition`
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
 variable {n m : SimplexCategoryᵒᵖ}
 
 /-- The site functor of the composite `(X φ)_* ∘ (-)_n`: it sends an open `V` of `X_m` to the
 object `(n, (X φ)⁻¹V)` of the total Zariski site. -/
-public def transitionLevelFunctor (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m) :
+public def transitionLevelFunctor (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m) :
     Opens ((zariskiSpace X).obj m) ⥤ ZariskiOpen X :=
   Opens.map ((zariskiSpace X).map φ) ⋙ levelFunctor (zariskiSpace X) n
 
 /-- The site functor `transitionLevelFunctor X φ` is continuous. -/
-public instance transitionLevelFunctor_isContinuous (X : SimplicialObject Scheme.{u})
+public instance transitionLevelFunctor_isContinuous (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (φ : n ⟶ m) :
     (transitionLevelFunctor X φ).IsContinuous
       (Opens.grothendieckTopology ((zariskiSpace X).obj m)) (zariskiTopology X) :=
@@ -106,7 +108,7 @@ public instance transitionLevelFunctor_isContinuous (X : SimplicialObject Scheme
 
 /-- The inclusion of one simplicial degree into the total Zariski site is continuous, in the
 spelling of the degree site that goes through the scheme. -/
-public instance levelFunctor_isContinuous_opens (X : SimplicialObject Scheme.{u})
+public instance levelFunctor_isContinuous_opens (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (k : SimplexCategoryᵒᵖ) :
     @Functor.IsContinuous (Opens ↥(X.obj k)) _ (ZariskiOpen X) _
       (levelFunctor (zariskiSpace X) k)
@@ -115,7 +117,7 @@ public instance levelFunctor_isContinuous_opens (X : SimplicialObject Scheme.{u}
 
 /-- The site functor `transitionLevelFunctor X φ` is continuous, in the spelling of the degree site
 that goes through the scheme. -/
-public instance transitionLevelFunctor_isContinuous_opens (X : SimplicialObject Scheme.{u})
+public instance transitionLevelFunctor_isContinuous_opens (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (φ : n ⟶ m) :
     @Functor.IsContinuous (Opens ↥(X.obj m)) _ (ZariskiOpen X) _
       (transitionLevelFunctor X φ)
@@ -124,7 +126,7 @@ public instance transitionLevelFunctor_isContinuous_opens (X : SimplicialObject 
 
 /-- Pulling back opens along the transition map `X φ : X_n ⟶ X_m` is continuous for the open-set
 sites. -/
-public instance opensMap_base_isContinuous (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m) :
+public instance opensMap_base_isContinuous (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m) :
     (Opens.map (X.map φ).base).IsContinuous
       (Opens.grothendieckTopology ((zariskiSpace X).obj m))
       (Opens.grothendieckTopology ((zariskiSpace X).obj n)) :=
@@ -134,7 +136,7 @@ public instance opensMap_base_isContinuous (X : SimplicialObject Scheme.{u}) (φ
 
 /-- The arrows `(n, (X φ)⁻¹V) ⟶ (m, V)` of the total Zariski site lying over `φ`, natural in the
 open `V` of `X_m`. -/
-public def transitionLevelNatTrans (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m) :
+public def transitionLevelNatTrans (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m) :
     transitionLevelFunctor X φ ⟶ levelFunctor (zariskiSpace X) m where
   app V := SimplicialSheafSystem.transitionHom φ V
   naturality _ _ _ := by
@@ -145,7 +147,7 @@ public def transitionLevelNatTrans (X : SimplicialObject Scheme.{u}) (φ : n ⟶
 /-- The structure map of the composite pushforward `(X φ)_* ∘ (-)_n`: the structure map `(X φ)^♯`
 of the scheme morphism followed by the identification of the degree-`n` component of `𝒪_X` with
 the structure sheaf of `X_n`. -/
-public noncomputable def transitionStructureHom (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m) :
+public noncomputable def transitionStructureHom (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m) :
     (X.obj m).ringCatSheaf ⟶
       ((transitionLevelFunctor X φ).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology ((zariskiSpace X).obj m)) (zariskiTopology X)).obj
@@ -157,7 +159,7 @@ public noncomputable def transitionStructureHom (X : SimplicialObject Scheme.{u}
 
 /-- Restriction of `𝒪_X` along the arrows of the total Zariski site lying over `φ`, as a
 morphism of the two restrictions of `𝒪_X` to the site of degree `m`. -/
-public noncomputable def transitionRingNatTrans (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m) :
+public noncomputable def transitionRingNatTrans (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m) :
     ((levelFunctor (zariskiSpace X) m).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology ((zariskiSpace X).obj m)) (zariskiTopology X)).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O) ⟶
@@ -170,14 +172,14 @@ public noncomputable def transitionRingNatTrans (X : SimplicialObject Scheme.{u}
 
 /-- The identification of the degree-`k` component of `𝒪_X` with the structure sheaf of `X_k` is
 the identity on sections over every open of `X_k`. -/
-public theorem componentStructureHom_app_eq (X : SimplicialObject Scheme.{u})
+public theorem componentStructureHom_app_eq (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (k : SimplexCategoryᵒᵖ) (V : (Opens ((zariskiSpace X).obj k))ᵒᵖ) :
     (componentStructureHom X k).hom.app V = 𝟙 _ :=
   (forget₂ CommRingCat RingCat.{u}).map_id _
 
 /-- On sections over an open `V` of `X_m`, restriction of `𝒪_X` along the arrows over `φ` is the
 restriction map of the presheaf of section rings. -/
-public theorem transitionRingNatTrans_app (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m)
+public theorem transitionRingNatTrans_app (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m)
     (V : (Opens ((zariskiSpace X).obj m))ᵒᵖ) :
     (transitionRingNatTrans X φ).hom.app V =
       (forget₂ CommRingCat RingCat.{u}).map
@@ -186,7 +188,7 @@ public theorem transitionRingNatTrans_app (X : SimplicialObject Scheme.{u}) (φ 
 
 /-- On sections over an open `V` of `X_m`, the structure map of `X φ` as a morphism of sheaves of
 rings is the map `X φ` induces on sections over `V`. -/
-public theorem toRingCatSheafHom_app (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m)
+public theorem toRingCatSheafHom_app (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m)
     (V : (Opens ((zariskiSpace X).obj m))ᵒᵖ) :
     ((X.map φ).toRingCatSheafHom).hom.app V =
       (forget₂ CommRingCat RingCat.{u}).map ((X.map φ).c.app V) :=
@@ -194,7 +196,7 @@ public theorem toRingCatSheafHom_app (X : SimplicialObject Scheme.{u}) (φ : n �
 
 /-- The structure map that the comparison of the degree-`m` and degree-`n` restrictions produces
 is the structure map of the composite pushforward `(X φ)_* ∘ (-)_n`. -/
-public theorem transitionStructureHom_eq (X : SimplicialObject Scheme.{u}) (φ : n ⟶ m) :
+public theorem transitionStructureHom_eq (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (φ : n ⟶ m) :
     componentStructureHom X m ≫ transitionRingNatTrans X φ = transitionStructureHom X φ := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun V => ?_))
   change (componentStructureHom X m).hom.app V ≫ (transitionRingNatTrans X φ).hom.app V =
@@ -203,14 +205,14 @@ public theorem transitionStructureHom_eq (X : SimplicialObject Scheme.{u}) (φ :
     toRingCatSheafHom_app]
   erw [Category.id_comp, Category.comp_id]
   exact congrArg ((forget₂ CommRingCat RingCat.{u}).map)
-    (Scheme.Hom.appLE_eq_app (X.map φ) (U := V.unop))
+    (AlgebraicGeometry.Scheme.Hom.appLE_eq_app (X.map φ) (U := V.unop))
 
 /-- **The direct form of the transition of Stacks 09WF for the total Zariski site.** For a map of
 simplicial degrees `φ : n ⟶ m` the restriction maps of a sheaf of `𝒪_X`-modules along the arrows
 of the total site lying over `φ` give a morphism `F_m ⟶ (X φ)_* F_n`, natural in `F`. -/
-public noncomputable def componentModuleDirectTransition (X : SimplicialObject Scheme.{u})
+public noncomputable def componentModuleDirectTransition (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (φ : n ⟶ m) :
-    componentModule X m ⟶ componentModule X n ⋙ Scheme.Modules.pushforward (X.map φ) := by
+    componentModule X m ⟶ componentModule X n ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ) := by
   have : (levelFunctor (zariskiSpace X) n).IsContinuous
       (Opens.grothendieckTopology ↥(X.obj n)) (zariskiTopology X) :=
     levelFunctor_isContinuous (zariskiSpace X) n
@@ -230,7 +232,7 @@ public noncomputable def componentModuleDirectTransition (X : SimplicialObject S
 
 /-- On sections over an open `V` of `X_m` the direct transition is the restriction map of `F`
 along the morphism `(n, (X φ)⁻¹V) ⟶ (m, V)` of the total Zariski site lying over `φ`. -/
-public theorem componentModuleDirectTransition_app_val_app (X : SimplicialObject Scheme.{u})
+public theorem componentModuleDirectTransition_app_val_app (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (φ : n ⟶ m) (F : Modules X) (V : (Opens ((zariskiSpace X).obj m))ᵒᵖ)
     (x : ((componentModule X m).obj F).val.obj V) :
     (((componentModuleDirectTransition X φ).app F).val.app V) x =
@@ -240,11 +242,11 @@ public theorem componentModuleDirectTransition_app_val_app (X : SimplicialObject
 /-- **Stacks 09WF for the total Zariski site of a simplicial scheme.** The transition
 `(X φ)^* F_m ⟶ F_n` attached to a map of simplicial degrees `φ : n ⟶ m`: the mate of the direct
 transition under the adjunction `(X φ)^* ⊣ (X φ)_*` of sheaves of modules on schemes. -/
-public noncomputable def componentModuleTransition (X : SimplicialObject Scheme.{u})
+public noncomputable def componentModuleTransition (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (φ : n ⟶ m) (F : Modules X) :
-    (Scheme.Modules.pullback (X.map φ)).obj ((componentModule X m).obj F) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback (X.map φ)).obj ((componentModule X m).obj F) ⟶
       (componentModule X n).obj F :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv _ _).symm
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv _ _).symm
     ((componentModuleDirectTransition X φ).app F)
 
 /-- **Stacks 07TF (2) for the total Zariski site of a simplicial scheme.** A sheaf of
@@ -253,9 +255,10 @@ transition `(X φ)^* F_m ⟶ F_n` is an isomorphism. -/
 @[stacks 07TF "part (2), for the total Zariski site of a simplicial scheme (the site of 09VL, \
 which this development does not carry as a term of Situation 09WE), with the component modules \
 of `ZariskiModulePushforward` and the transition of 09WF constructed here"]
-public def IsCartesianModule (X : SimplicialObject Scheme.{u}) (F : Modules X) : Prop :=
+public def IsCartesianModule (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (F : Modules X) : Prop :=
   ∀ ⦃n m : SimplexCategoryᵒᵖ⦄ (φ : n ⟶ m), IsIso (componentModuleTransition X φ F)
 
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

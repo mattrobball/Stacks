@@ -100,7 +100,7 @@ degree `0^{2 dim A} = 0`. Every result here assumes `d ≠ 0`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -110,7 +110,7 @@ namespace AlgebraicGeometry
 spectrum of its global sections is an open immersion, and it is proper because the composite with
 the separated morphism to the spectrum of the base ring is; so it is a closed immersion into an
 affine scheme. -/
-theorem isAffine_of_isQuasiAffine_of_isProper {R : CommRingCat.{u}} {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isAffine_of_isQuasiAffine_of_isProper {R : CommRingCat.{u}} {X : Scheme.{u}}
     (f : X ⟶ Spec R) [IsProper f] [X.IsQuasiAffine] : IsAffine X := by
   have h : X.toSpecΓ ≫ Spec.map f.appTop = f ≫ (Spec R).toSpecΓ :=
     (Scheme.toSpecΓ_naturality f).symm
@@ -122,9 +122,9 @@ theorem isAffine_of_isQuasiAffine_of_isProper {R : CommRingCat.{u}} {X : Scheme.
 
 /-- **A quasi-affine scheme proper over an affine scheme is finite over it.** It is affine, so its
 structure morphism is affine and proper, which is finiteness. -/
-theorem isFinite_of_isQuasiAffine_of_isProper {R : CommRingCat.{u}} {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isFinite_of_isQuasiAffine_of_isProper {R : CommRingCat.{u}} {X : Scheme.{u}}
     (f : X ⟶ Spec R) [IsProper f] [X.IsQuasiAffine] : IsFinite f := by
-  have := isAffine_of_isQuasiAffine_of_isProper f
+  have := Stacks.AlgebraicGeometry.isAffine_of_isQuasiAffine_of_isProper f
   rw [IsFinite.iff_isProper_and_isAffineHom]
   exact ⟨inferInstance, inferInstance⟩
 
@@ -132,12 +132,12 @@ theorem isFinite_of_isQuasiAffine_of_isProper {R : CommRingCat.{u}} {X : Scheme.
 trivial.** An invertible module on the spectrum of a field is trivial, the Picard group of a local
 ring being trivial, and pulling back carries the structure sheaf to the structure sheaf. -/
 @[ega "I 2.4.8" "special case"]
-noncomputable def modulePullbackIsoUnitOfSpecField {K : Type u} [Field K]
+noncomputable def _root_.Stacks.AlgebraicGeometry.modulePullbackIsoUnitOfSpecField {K : Type u} [Field K]
     {X Y : Scheme.{u}} (p : X ⟶ Spec (.of K)) (s : Spec (.of K) ⟶ Y) (N : Y.Modules)
     [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property N] :
     (modulePullback (p ≫ s).toLRSHom.toShHom).obj N ≅ SheafOfModules.unit X.ringCatSheaf :=
   have : Stacks.SheafOfModules.IsInvertible (Spec (.of K)).presheaf
-      (structureSheafRing (Spec (.of K)).toRingedSpace).property
+      (Stacks.structureSheafRing (Spec (.of K)).toRingedSpace).property
       ((modulePullback s.toLRSHom.toShHom).obj N) :=
     modulePullback_isInvertible_scheme s N
   (modulePullbackComp p.toLRSHom.toShHom s.toLRSHom.toShHom).app N ≪≫
@@ -155,7 +155,7 @@ also the pullback of `N` to `Spec κ(y)` pulled back once more, hence trivial. S
 sheaf of `X_y` is ample, `X_y` is quasi-affine, and being proper over `κ(y)` it is finite over
 it. Every fibre being finite, `f` is locally quasi-finite, and a proper locally quasi-finite
 morphism is finite. -/
-theorem isFinite_of_isProper_of_isAmple_modulePullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isFinite_of_isProper_of_isAmple_modulePullback {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsProper f] (hY : ∀ y : Y, IsAffineHom (Y.fromSpecResidueField y)) (N : Y.Modules)
     [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property N]
     (hN : Stacks.Ample.IsAmple X ((modulePullback f.toLRSHom.toShHom).obj N)) :
@@ -175,7 +175,7 @@ theorem isFinite_of_isProper_of_isAmple_modulePullback {X Y : Scheme.{u}} (f : X
       have : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
           ((modulePullback f.toLRSHom.toShHom).obj N) := modulePullback_isInvertible_scheme f N
       modulePullback_isInvertible_scheme (f.fiberι y) _
-    have : IsQuasiAffineHom (f.fiberι y) := isQuasiAffineHom_of_isAffineHom _
+    have : Stacks.AlgebraicGeometry.IsQuasiAffineHom (f.fiberι y) := Stacks.AlgebraicGeometry.isQuasiAffineHom_of_isAffineHom _
     have hM := Stacks.SectionRatioNoAmple.isAmple_modulePullback_of_isQuasiAffineHom
       (f.fiberι y) ((modulePullback f.toLRSHom.toShHom).obj N) hN
     let e : (modulePullback (f.fiberι y).toLRSHom.toShHom).obj
@@ -183,12 +183,12 @@ theorem isFinite_of_isProper_of_isAmple_modulePullback {X Y : Scheme.{u}} (f : X
       ((modulePullbackComp (f.fiberι y).toLRSHom.toShHom f.toLRSHom.toShHom).app N).symm ≪≫
         eqToIso (congrArg (fun φ => (modulePullback φ).obj N)
           (congrArg (fun m : f.fiber y ⟶ Y => m.toLRSHom.toShHom) (Scheme.Hom.fiber_fac f y))) ≪≫
-        modulePullbackIsoUnitOfSpecField (K := Y.residueField y) (f.fiberToSpecResidueField y)
+        Stacks.AlgebraicGeometry.modulePullbackIsoUnitOfSpecField (K := Y.residueField y) (f.fiberToSpecResidueField y)
           (Y.fromSpecResidueField y) N
     have : (f.fiber y).IsQuasiAffine :=
       (Stacks.RelativeAmple.isQuasiAffine_iff_isAmple_of_iso_unitModule _ _ e).mpr hM
     have : IsFinite (f.fiberToSpecResidueField y) :=
-      isFinite_of_isQuasiAffine_of_isProper _
+      Stacks.AlgebraicGeometry.isFinite_of_isQuasiAffine_of_isProper _
     infer_instance
   have := LocallyQuasiFinite.of_fiberToSpecResidueField f hfib
   exact (IsFinite.iff_isProper_and_locallyQuasiFinite f).mpr ⟨inferInstance, inferInstance⟩
@@ -198,7 +198,7 @@ theorem isFinite_of_isProper_of_isAmple_modulePullback {X Y : Scheme.{u}} (f : X
 /-- **The fibre ring of a quasi-finite local homomorphism of local rings has dimension zero.**
 Every prime of `S` containing `𝔪_R S` lies over `𝔪_R`, as does `𝔪_S`; quasi-finiteness makes
 primes over one prime incomparable, so each of them is `𝔪_S`. -/
-theorem ringKrullDim_quotient_map_maximalIdeal_eq_zero_of_quasiFinite {R S : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.ringKrullDim_quotient_map_maximalIdeal_eq_zero_of_quasiFinite {R S : Type*}
     [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [Algebra.QuasiFinite R S] :
     ringKrullDim (S ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S)) = 0 := by
@@ -232,18 +232,18 @@ homomorphism from a regular local ring to a Noetherian Cohen–Macaulay local ri
 Krull dimension is flat: its fibre ring has dimension zero, so the dimension formula of
 [Stacks, Tag 00R4] reduces to the equality of the two dimensions. -/
 @[ega "IV 15.4.2" "e′)⇒b), partial", ega "IV 6.1.5" "special case"]
-theorem Module.Flat.of_isMaximalCohenMacaulay_of_quasiFinite
+theorem _root_.Stacks.AlgebraicGeometry.Module.Flat.of_isMaximalCohenMacaulay_of_quasiFinite
     {R S : Type*} [CommRing R] [IsRegularLocalRing R] [CommRing S] [IsLocalRing S]
     [IsNoetherianRing S] [Algebra R S] [IsLocalHom (algebraMap R S)] [Algebra.QuasiFinite R S]
-    (hS : Module.IsMaximalCohenMacaulay S S) (hdim : ringKrullDim S = ringKrullDim R) :
+    (hS : Stacks.Module.IsMaximalCohenMacaulay S S) (hdim : ringKrullDim S = ringKrullDim R) :
     Module.Flat R S := by
-  refine Module.Flat.of_isMaximalCohenMacaulay_of_ringKrullDim_eq_add hS ?_
-  rw [ringKrullDim_quotient_map_maximalIdeal_eq_zero_of_quasiFinite, add_zero, hdim]
+  refine Stacks.Module.Flat.of_isMaximalCohenMacaulay_of_ringKrullDim_eq_add hS ?_
+  rw [Stacks.AlgebraicGeometry.ringKrullDim_quotient_map_maximalIdeal_eq_zero_of_quasiFinite, add_zero, hdim]
 
 /-- **Miracle flatness at a point of a scheme.** If `g : X ⟶ Y` is quasi-finite at `x`, the local
 rings `𝒪_{Y, g x}` and `𝒪_{X, x}` are regular and of the same Krull dimension, then the stalk
 map of `g` at `x` is flat. -/
-theorem flat_stalkMap_of_quasiFiniteAt {X Y : Scheme.{u}} (g : X ⟶ Y) (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.flat_stalkMap_of_quasiFiniteAt {X Y : Scheme.{u}} (g : X ⟶ Y) (x : X)
     [IsRegularLocalRing (Y.presheaf.stalk (g x))] [IsRegularLocalRing (X.presheaf.stalk x)]
     (hqf : g.QuasiFiniteAt x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (g x))) :
@@ -253,14 +253,14 @@ theorem flat_stalkMap_of_quasiFiniteAt {X Y : Scheme.{u}} (g : X ⟶ Y) (x : X)
     inferInstanceAs (IsLocalHom (g.stalkMap x).hom)
   have : Algebra.QuasiFinite (Y.presheaf.stalk (g x)) (X.presheaf.stalk x) := hqf
   exact RingHom.flat_algebraMap_iff.mpr
-    (Module.Flat.of_isMaximalCohenMacaulay_of_quasiFinite
-      (IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
+    (Stacks.AlgebraicGeometry.Module.Flat.of_isMaximalCohenMacaulay_of_quasiFinite
+      (Stacks.IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
         (X.presheaf.stalk x)).2 hdim)
 
 /-- **A closed set which is not everything is nowhere dense in an irreducible space**: a nonempty
 open subset of it would be dense, and so would the closed set. -/
 @[ega "0 2.1.1" "partial"]
-theorem _root_.IsClosed.isNowhereDense_of_ne_univ {T : Type*} [TopologicalSpace T]
+theorem _root_.Stacks.IsClosed.isNowhereDense_of_ne_univ {T : Type*} [TopologicalSpace T]
     [IrreducibleSpace T] {Z : Set T} (hZ : IsClosed Z) (hne : Z ≠ Set.univ) :
     IsNowhereDense Z := by
   rw [IsNowhereDense, hZ.closure_eq, Set.eq_empty_iff_forall_notMem]
@@ -274,7 +274,7 @@ theorem _root_.IsClosed.isNowhereDense_of_ne_univ {T : Type*} [TopologicalSpace 
 dimension, from a scheme of the same dimension, is surjective.** Its image is closed and, the
 fibres being discrete, has dimension at least that of the source; a proper closed subset of an
 irreducible Noetherian space of finite dimension has strictly smaller dimension. -/
-theorem surjective_of_isFinite_of_topologicalKrullDim_le {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.surjective_of_isFinite_of_topologicalKrullDim_le {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsFinite f] [IrreducibleSpace Y] [TopologicalSpace.NoetherianSpace Y]
     (hfin : topologicalKrullDim Y ≠ ⊤) (hdim : topologicalKrullDim Y ≤ topologicalKrullDim X) :
     Surjective f := by
@@ -282,9 +282,9 @@ theorem surjective_of_isFinite_of_topologicalKrullDim_le {X Y : Scheme.{u}} (f :
   by_contra hy
   have hne : Set.range f ≠ Set.univ := fun h => hy (h.symm ▸ Set.mem_univ y : y ∈ Set.range f)
   have hclosed : IsClosed (Set.range f) := f.isClosedMap.isClosed_range
-  have hlt := (hclosed.isNowhereDense_of_ne_univ hne).topologicalKrullDim_lt hclosed ⟨y⟩ hfin
+  have hlt := (Stacks.IsNowhereDense.topologicalKrullDim_lt ((Stacks.IsClosed.isNowhereDense_of_ne_univ hclosed hne)) hclosed ⟨y⟩ hfin)
   have hle : topologicalKrullDim X ≤ topologicalKrullDim (Set.range f) :=
-    Topology.topologicalKrullDim_le_of_injOn_specializes (Set.rangeFactorization f)
+    Stacks.Topology.topologicalKrullDim_le_of_injOn_specializes (Set.rangeFactorization f)
       (f.continuous.subtype_mk _) fun a b hab he =>
         (f.isDiscrete_preimage_singleton (f b)).eq_of_specializes hab
           (by simpa using congrArg Subtype.val he) (by simp)
@@ -294,23 +294,23 @@ theorem surjective_of_isFinite_of_topologicalKrullDim_le {X Y : Scheme.{u}} (f :
 field extension**, provided its fibre over the generic point of the target is the generic point
 of the source. The rank of `f_*𝒪_X` at the generic point is `[R(X) : R(Y)]`, and the rank of a
 finite locally free module on an integral scheme is constant. -/
-theorem isFiniteLocallyFreeOfRank_degreeOver {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_degreeOver {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
     (f : X ⟶ Y) [IsFinite f] [LocallyOfFiniteType f] [IsDominant f]
     [h : Stacks.Morphisms.IsFiniteLocallyFree f]
     (hgen : f (genericPoint X) = genericPoint Y)
     (hpre : f ⁻¹' ({genericPoint Y} : Set Y) = {genericPoint X}) :
-    Stacks.Morphisms.IsFiniteLocallyFreeOfRank f (degreeOver f) :=
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    Stacks.Morphisms.IsFiniteLocallyFreeOfRank f (Stacks.AlgebraicGeometry.degreeOver f) :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.Morphisms.pushforwardStructureSheaf.{u} f) := h.toIsFiniteLocallyFree
   (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff f _).mpr ⟨h.toIsAffineHom,
-    Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq _ _ (genericPoint Y)
-      (fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite f hgen hpre)⟩
+    Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq _ _ (genericPoint Y)
+      (Stacks.AlgebraicGeometry.fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite f hgen hpre)⟩
 
 /-- **The fibre of a locally quasi-finite morphism over the image of the generic point of an
 irreducible source is that generic point.** Every point of the source is a specialization of the
 generic point, and two points of a fibre of a locally quasi-finite morphism one of which
 specializes to the other are equal. -/
-theorem preimage_genericPoint_of_locallyQuasiFinite {X Y : Scheme.{u}} [IrreducibleSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.preimage_genericPoint_of_locallyQuasiFinite {X Y : Scheme.{u}} [IrreducibleSpace X]
     [IrreducibleSpace Y] (f : X ⟶ Y) [LocallyQuasiFinite f]
     (hgen : f (genericPoint X) = genericPoint Y) :
     f ⁻¹' ({genericPoint Y} : Set Y) = {genericPoint X} := by
@@ -324,52 +324,52 @@ section SelfIntersection
 
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
-attribute [local instance] isInvertible_update
+attribute [local instance] Stacks.AlgebraicGeometry.isInvertible_update
 
 variable (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
   (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞))
 
 /-- The family which is `M'` on the slots in `s` and `M` elsewhere. -/
-private noncomputable abbrev slotFamily (M M' : X.Modules) (s : Finset (Fin d)) :
+private noncomputable abbrev _root_.Stacks.AlgebraicGeometry.slotFamily (M M' : X.Modules) (s : Finset (Fin d)) :
     Fin d → X.Modules := fun j => if j ∈ s then M' else M
 
-private theorem isInvertible_slotFamily (M M' : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M'] (s : Finset (Fin d))
+private theorem _root_.Stacks.AlgebraicGeometry.isInvertible_slotFamily (M M' : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M'] (s : Finset (Fin d))
     (j : Fin d) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (slotFamily d M M' s j) := by
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (Stacks.AlgebraicGeometry.slotFamily d M M' s j) := by
   by_cases h : j ∈ s
-  · simp only [slotFamily, ite_eq_left h]; infer_instance
-  · simp only [slotFamily, ite_eq_right h]; infer_instance
+  · simp only [Stacks.AlgebraicGeometry.slotFamily, ite_eq_left h]; infer_instance
+  · simp only [Stacks.AlgebraicGeometry.slotFamily, ite_eq_right h]; infer_instance
 
 /-- **The self-intersection number depends only on the isomorphism class of the module.** Each
 of the `d` slots is replaced in turn, by `AlgebraicGeometry.intersectionNumber_eq_of_iso_at`. -/
-theorem selfIntersectionNumber_eq_of_iso (M M' : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M'] (e : M ≅ M') :
-    selfIntersectionNumber k f i d hd M = selfIntersectionNumber k f i d hd M' := by
-  have := isInvertible_slotFamily d M M'
-  have key : ∀ s : Finset (Fin d), intersectionNumber k f i d hd (slotFamily d M M' ∅) =
-      intersectionNumber k f i d hd (slotFamily d M M' s) := by
+theorem _root_.Stacks.AlgebraicGeometry.selfIntersectionNumber_eq_of_iso (M M' : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M'] (e : M ≅ M') :
+    Stacks.AlgebraicGeometry.selfIntersectionNumber k f i d hd M = Stacks.AlgebraicGeometry.selfIntersectionNumber k f i d hd M' := by
+  have := Stacks.AlgebraicGeometry.isInvertible_slotFamily d M M'
+  have key : ∀ s : Finset (Fin d), Stacks.AlgebraicGeometry.intersectionNumber k f i d hd (Stacks.AlgebraicGeometry.slotFamily d M M' ∅) =
+      Stacks.AlgebraicGeometry.intersectionNumber k f i d hd (Stacks.AlgebraicGeometry.slotFamily d M M' s) := by
     intro s
     induction s using Finset.induction_on with
     | empty => rfl
     | insert a s has ih =>
-      refine ih.trans (intersectionNumber_eq_of_iso_at k f i d hd _ _ a (fun q hq => ?_) ?_)
-      · simp [slotFamily, Finset.mem_insert, hq]
-      · exact eqToIso (by simp [slotFamily, has]) ≪≫ e ≪≫ eqToIso (by simp [slotFamily])
-  have h0 : slotFamily d M M' ∅ = fun _ => M := funext fun j => by simp [slotFamily]
-  have h1 : slotFamily d M M' Finset.univ = fun _ => M' := funext fun j => by simp [slotFamily]
-  rw [selfIntersectionNumber_eq_intersectionNumber, selfIntersectionNumber_eq_intersectionNumber,
-    ← intersectionNumber_congr_family k f i d hd h0,
-    ← intersectionNumber_congr_family k f i d hd h1]
+      refine ih.trans (Stacks.AlgebraicGeometry.intersectionNumber_eq_of_iso_at k f i d hd _ _ a (fun q hq => ?_) ?_)
+      · simp [Stacks.AlgebraicGeometry.slotFamily, Finset.mem_insert, hq]
+      · exact eqToIso (by simp [Stacks.AlgebraicGeometry.slotFamily, has]) ≪≫ e ≪≫ eqToIso (by simp [Stacks.AlgebraicGeometry.slotFamily])
+  have h0 : Stacks.AlgebraicGeometry.slotFamily d M M' ∅ = fun _ => M := funext fun j => by simp [Stacks.AlgebraicGeometry.slotFamily]
+  have h1 : Stacks.AlgebraicGeometry.slotFamily d M M' Finset.univ = fun _ => M' := funext fun j => by simp [Stacks.AlgebraicGeometry.slotFamily]
+  rw [Stacks.AlgebraicGeometry.selfIntersectionNumber_eq_intersectionNumber, Stacks.AlgebraicGeometry.selfIntersectionNumber_eq_intersectionNumber,
+    ← Stacks.AlgebraicGeometry.intersectionNumber_congr_family k f i d hd h0,
+    ← Stacks.AlgebraicGeometry.intersectionNumber_congr_family k f i d hd h1]
   exact key Finset.univ
 
 /-- The tensor power of a module equal to `M` is the tensor power of `M`, whatever the
 invertibility instances. -/
-private theorem tensorPower_eq_of_eq {M N : X.Modules}
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] (h : N = M) (n : ℤ) :
+private theorem _root_.Stacks.AlgebraicGeometry.tensorPower_eq_of_eq {M N : X.Modules}
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] (h : N = M) (n : ℤ) :
     tensorPower X.presheaf X.ringCatSheaf.property N n =
       tensorPower X.presheaf X.ringCatSheaf.property M n := by
   subst h; rfl
@@ -377,41 +377,41 @@ private theorem tensorPower_eq_of_eq {M N : X.Modules}
 /-- **The self-intersection number of a tensor power.** `((𝓛^{⊗ n})^d · Z) = n^d (𝓛^d · Z)`:
 each of the `d` slots is replaced in turn, by
 `AlgebraicGeometry.intersectionNumber_update_tensorPower`. -/
-theorem selfIntersectionNumber_tensorPower (M : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] (n : ℕ) :
-    selfIntersectionNumber k f i d hd (tensorPower X.presheaf X.ringCatSheaf.property M (n : ℤ)) =
-      (n : ℤ) ^ d * selfIntersectionNumber k f i d hd M := by
+theorem _root_.Stacks.AlgebraicGeometry.selfIntersectionNumber_tensorPower (M : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] (n : ℕ) :
+    Stacks.AlgebraicGeometry.selfIntersectionNumber k f i d hd (tensorPower X.presheaf X.ringCatSheaf.property M (n : ℤ)) =
+      (n : ℤ) ^ d * Stacks.AlgebraicGeometry.selfIntersectionNumber k f i d hd M := by
   set T := tensorPower X.presheaf X.ringCatSheaf.property M (n : ℤ) with hT
-  have := isInvertible_slotFamily d M T
+  have := Stacks.AlgebraicGeometry.isInvertible_slotFamily d M T
   have key : ∀ s : Finset (Fin d),
-      intersectionNumber k f i d hd (slotFamily d M T s) =
-        (n : ℤ) ^ s.card * intersectionNumber k f i d hd (slotFamily d M T ∅) := by
+      Stacks.AlgebraicGeometry.intersectionNumber k f i d hd (Stacks.AlgebraicGeometry.slotFamily d M T s) =
+        (n : ℤ) ^ s.card * Stacks.AlgebraicGeometry.intersectionNumber k f i d hd (Stacks.AlgebraicGeometry.slotFamily d M T ∅) := by
     intro s
     induction s using Finset.induction_on with
     | empty => simp
     | insert a s has ih =>
-      have h := intersectionNumber_update_tensorPower k f i d hd (slotFamily d M T s) a n
-      have : ∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-          (Function.update (slotFamily d M T s) a
-            (tensorPower X.presheaf X.ringCatSheaf.property (slotFamily d M T s a) (n : ℤ)) q) :=
-        isInvertible_update (slotFamily d M T s) a _
-      have hiso := intersectionNumber_eq_of_iso_at k f i d hd
-        (Function.update (slotFamily d M T s) a
-          (tensorPower X.presheaf X.ringCatSheaf.property (slotFamily d M T s a) (n : ℤ)))
-        (slotFamily d M T (insert a s)) a
-        (fun q hq => (Function.update_of_ne hq _ _).symm ▸ (by simp [slotFamily, hq]))
+      have h := Stacks.AlgebraicGeometry.intersectionNumber_update_tensorPower k f i d hd (Stacks.AlgebraicGeometry.slotFamily d M T s) a n
+      have : ∀ q, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+          (Function.update (Stacks.AlgebraicGeometry.slotFamily d M T s) a
+            (tensorPower X.presheaf X.ringCatSheaf.property (Stacks.AlgebraicGeometry.slotFamily d M T s a) (n : ℤ)) q) :=
+        Stacks.AlgebraicGeometry.isInvertible_update (Stacks.AlgebraicGeometry.slotFamily d M T s) a _
+      have hiso := Stacks.AlgebraicGeometry.intersectionNumber_eq_of_iso_at k f i d hd
+        (Function.update (Stacks.AlgebraicGeometry.slotFamily d M T s) a
+          (tensorPower X.presheaf X.ringCatSheaf.property (Stacks.AlgebraicGeometry.slotFamily d M T s a) (n : ℤ)))
+        (Stacks.AlgebraicGeometry.slotFamily d M T (insert a s)) a
+        (fun q hq => (Function.update_of_ne hq _ _).symm ▸ (by simp [Stacks.AlgebraicGeometry.slotFamily, hq]))
         (eqToIso (Function.update_self _ _ _) ≪≫
-          eqToIso (tensorPower_eq_of_eq (N := slotFamily d M T s a) (M := M)
-            (by simp [slotFamily, has]) _) ≪≫
+          eqToIso (Stacks.AlgebraicGeometry.tensorPower_eq_of_eq (N := Stacks.AlgebraicGeometry.slotFamily d M T s a) (M := M)
+            (by simp [Stacks.AlgebraicGeometry.slotFamily, has]) _) ≪≫
           eqToIso (ite_eq_left (Finset.mem_insert_self a s)).symm)
       rw [← hiso, h, ih, Finset.card_insert_of_notMem has, pow_succ]
       ring
-  have h0 : slotFamily d M T ∅ = fun _ => M := funext fun j => by simp [slotFamily]
-  have h1 : slotFamily d M T Finset.univ = fun _ => T :=
+  have h0 : Stacks.AlgebraicGeometry.slotFamily d M T ∅ = fun _ => M := funext fun j => by simp [Stacks.AlgebraicGeometry.slotFamily]
+  have h1 : Stacks.AlgebraicGeometry.slotFamily d M T Finset.univ = fun _ => T :=
     funext fun j => ite_eq_left (Finset.mem_univ j)
   have h := key Finset.univ
-  rwa [intersectionNumber_congr_family k f i d hd h0,
-    intersectionNumber_congr_family k f i d hd h1, Finset.card_univ, Fintype.card_fin] at h
+  rwa [Stacks.AlgebraicGeometry.intersectionNumber_congr_family k f i d hd h0,
+    Stacks.AlgebraicGeometry.intersectionNumber_congr_family k f i d hd h1, Finset.card_univ, Fintype.card_fin] at h
 
 end SelfIntersection
 
@@ -434,16 +434,16 @@ theorem exists_isAmple_of_isAbelianVariety [AlgebraicGeometry.IsAbelianVariety k
       Stacks.Ample.IsAmple A.left L := by
   have : LocallyOfFiniteType (Grp.mk A).X.hom := inferInstanceAs (LocallyOfFiniteType A.hom)
   have : QuasiCompact (Grp.mk A).X.hom := inferInstanceAs (QuasiCompact A.hom)
-  have hqp : IsQuasiProjective A.hom := isQuasiProjective_of_groupScheme_over_field (Grp.mk A)
+  have hqp : AlgebraicGeometry.IsQuasiProjective A.hom := AlgebraicGeometry.isQuasiProjective_of_groupScheme_over_field (Grp.mk A)
   obtain ⟨M, hM, hMa⟩ := Stacks.HProjective.exists_isAmple_of_isAffine (Spec (.of k))
-  exact exists_isAmple_of_isQuasiProjective A.hom M hMa hqp
+  exact AlgebraicGeometry.exists_isAmple_of_isQuasiProjective A.hom M hMa hqp
 
 /-- **The pullback of an ample module along an isomorphism is ample**, an isomorphism being an
 affine morphism. -/
 theorem isAmple_modulePullback_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (L : Y.Modules)
     [Stacks.Ample.IsInvertibleModule Y L] (hL : Stacks.Ample.IsAmple Y L) :
     Stacks.Ample.IsAmple X ((modulePullback f.toLRSHom.toShHom).obj L) :=
-  have : IsQuasiAffineHom f := isQuasiAffineHom_of_isAffineHom f
+  have : AlgebraicGeometry.IsQuasiAffineHom f := AlgebraicGeometry.isQuasiAffineHom_of_isAffineHom f
   Stacks.SectionRatioNoAmple.isAmple_modulePullback_of_isQuasiAffineHom f L hL
 
 /-- **An abelian variety carries a symmetric ample invertible module.** For `L` ample, the
@@ -451,7 +451,7 @@ module `N = L ⊗ [-1]^* L` is ample, being a tensor product of two ample module
 `[-1]^* N ≅ N` because `[-1] ∘ [-1]` is the identity. -/
 theorem exists_isAmple_symmetric [AlgebraicGeometry.IsAbelianVariety k A] :
     ∃ (N : A.left.Modules) (_ : Stacks.SheafOfModules.IsInvertible A.left.presheaf
-        A.left.ringCatIsSheaf N),
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N),
       Stacks.Ample.IsAmple A.left N ∧ Nonempty (pullbackOver (ι : A ⟶ A) N ≅ N) := by
   obtain ⟨L, hL, hLa⟩ := exists_isAmple_of_isAbelianVariety A
   have hι : IsIso (ι : A ⟶ A).left :=
@@ -462,20 +462,20 @@ theorem exists_isAmple_symmetric [AlgebraicGeometry.IsAbelianVariety k A] :
     isAmple_modulePullback_of_isIso _ L hLa
   have hL' := Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple A.left L hLa
   have hM' := Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple A.left _ hMa
-  have hNa := Scheme.Modules.isAmple_tensor_of_power_sections_cover A.left L
+  have hNa := AlgebraicGeometry.Scheme.Modules.isAmple_tensor_of_power_sections_cover A.left L
     (pullbackOver (ι : A ⟶ A) L) hL' (fun x => by
       obtain ⟨n, hn, s, hx, -⟩ := hM'.2 x
       exact ⟨n, hn, s, hx⟩)
   let hNinv := isInvertible_schemeTensor A.left L (pullbackOver (ι : A ⟶ A) L) hL hM
   refine ⟨schemeTensor A.left L (pullbackOver (ι : A ⟶ A) L), hNinv,
     Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple A.left _ hNa, ?_⟩
-  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
     (isInvertible_pullbackOver (ι : A ⟶ A) _ hNinv) hNinv).mp ?_
   have hιι : pullbackPicardClass (ι : A ⟶ A).left (pullbackOver (ι : A ⟶ A) L) hM =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf L hL := by
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL := by
     have h2 : (ι : A ⟶ A).left ≫ (ι : A ⟶ A).left = 𝟙 A.left := by
       rw [← Over.comp_left, GrpObj.inv_comp_inv, Over.id_left]
-    exact (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+    exact (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
       (Stacks.RingedSpace.modulePullback_isInvertible _ _) hL).mpr
       ⟨((modulePullbackComp (ι : A ⟶ A).left.toLRSHom.toShHom
           (ι : A ⟶ A).left.toLRSHom.toShHom).app L).symm ≪≫
@@ -501,15 +501,15 @@ integer `n`, granted the theorem of the cube for `A` (`HasTheoremOfTheCube A`, t
 theorem nonempty_zpowId_pullback_iso_of_symmetric [AlgebraicGeometry.IsAbelianVariety k A]
     (hcube : HasTheoremOfTheCube A)
     (N : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N)
     (e : pullbackOver (ι : A ⟶ A) N ≅ N) (n : ℤ) :
     Nonempty (pullbackOver ((𝟙 A : A ⟶ A) ^ n) N ≅ schemeTensorPower A.left N hN (n * n)) := by
-  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
     (isInvertible_pullbackOver ((𝟙 A : A ⟶ A) ^ n) N hN)
     (Stacks.SheafOfModules.isInvertible_schemeTensorPower A.left N hN (n * n))).mp ?_
   have hι : pullbackPicardClass (ι : A ⟶ A).left N hN =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf N hN :=
-    (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _ _ hN).mpr
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N hN :=
+    (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _ _ hN).mpr
       ⟨e⟩
   have key := zpowIdPicardClass_eq A N hN hcube n
   rw [hι, ← add_smul, triangularNumber_add_triangularNumber_neg] at key
@@ -542,7 +542,7 @@ theorem isFinite_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
   have hample : Stacks.Ample.IsAmple A.left (pullbackOver ((𝟙 A : A ⟶ A) ^ d) N) :=
     (Stacks.RelativeVeryAmple.isAmple_congr _ _
       (f ≪≫ Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso A.left N (d * d))).mpr hpow
-  exact isFinite_of_isProper_of_isAmple_modulePullback _ (isAffineHom_fromSpecResidueField A) N
+  exact AlgebraicGeometry.isFinite_of_isProper_of_isAmple_modulePullback _ (isAffineHom_fromSpecResidueField A) N
     hample
 
 /-- A finite multiplication by a nonzero integer on an abelian variety is surjective: the source
@@ -551,9 +551,9 @@ private theorem surjective_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
     [IsFinite ((𝟙 A : A ⟶ A) ^ d).left] : Surjective ((𝟙 A : A ⟶ A) ^ d).left :=
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
   have := isLocallyNoetherian_left A
-  have : IsNoetherian A.left := {}
-  surjective_of_isFinite_of_topologicalKrullDim_le _
-    (topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
+  have : AlgebraicGeometry.IsNoetherian A.left := {}
+  AlgebraicGeometry.surjective_of_isFinite_of_topologicalKrullDim_le _
+    (AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
 
 /-- **Multiplication by a nonzero integer on an abelian variety is flat**, granted the theorem of
 the cube for `A`. It is finite (`isFinite_zpow_id_left`), hence surjective, the source and target
@@ -567,16 +567,16 @@ theorem flat_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
   have := smooth_hom A
   have := isLocallyNoetherian_left A
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
-  have : IsNoetherian A.left := {}
+  have : AlgebraicGeometry.IsNoetherian A.left := {}
   have := surjective_zpow_id_left A d
   have hdom : IsDominant ((𝟙 A : A ⟶ A) ^ d).left := inferInstance
-  have hS := Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_field k A.hom
+  have hS := AlgebraicGeometry.Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_field k A.hom
   rw [Flat.iff_flat_stalkMap]
   intro x
-  have := isRegularLocalRing_stalk_of_smooth_over_field A.hom x
-  have := isRegularLocalRing_stalk_of_smooth_over_field A.hom (((𝟙 A : A ⟶ A) ^ d).left x)
-  exact flat_stalkMap_of_quasiFiniteAt _ x (Scheme.Hom.quasiFiniteAt _ x)
-    (ringKrullDim_stalk_eq_of_locallyQuasiFinite _ hS x)
+  have := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom x
+  have := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom (((𝟙 A : A ⟶ A) ^ d).left x)
+  exact AlgebraicGeometry.flat_stalkMap_of_quasiFiniteAt _ x (Scheme.Hom.quasiFiniteAt _ x)
+    (AlgebraicGeometry.ringKrullDim_stalk_eq_of_locallyQuasiFinite _ hS x)
 
 /-- **Multiplication by a nonzero integer on an abelian variety is finite locally free**, granted
 the theorem of the cube for `A`: it is finite and flat, over a locally Noetherian base. -/
@@ -591,7 +591,7 @@ theorem isFiniteLocallyFree_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A
 underlying scheme is nonempty and of finite dimension, being proper over a field. -/
 theorem topologicalKrullDim_eq_abelianVarietyDimension [AlgebraicGeometry.IsAbelianVariety k A] :
     topologicalKrullDim A.left = (abelianVarietyDimension A : WithBot ℕ∞) := by
-  have htop := topologicalKrullDim_ne_top_of_isProper k A.hom
+  have htop := AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k A.hom
   have hbot : topologicalKrullDim A.left ≠ ⊥ := fun h =>
     (not_isEmpty_of_nonempty A.left) ((topologicalKrullDim_eq_bot_iff_isEmpty _).mp h)
   obtain ⟨m, hm⟩ := WithBot.ne_bot_iff_exists.mp hbot
@@ -606,7 +606,7 @@ private theorem selfIntersectionNumber_congr_structure {X : Scheme.{u}} {p p' : 
     (h : p = p') [IsProper p] [IsProper p'] (d : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (M : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] :
-    selfIntersectionNumber k p (𝟙 X) d hd M = selfIntersectionNumber k p' (𝟙 X) d hd M := by
+    AlgebraicGeometry.selfIntersectionNumber k p (𝟙 X) d hd M = AlgebraicGeometry.selfIntersectionNumber k p' (𝟙 X) d hd M := by
   subst h; rfl
 
 /-- **The degree of multiplication by a nonzero integer `d` on an abelian variety is
@@ -620,10 +620,10 @@ theorem degreeOver_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
     haveI : Surjective ((𝟙 A : A ⟶ A) ^ d).left :=
       have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
       have := isLocallyNoetherian_left A
-      have : IsNoetherian A.left := {}
-      surjective_of_isFinite_of_topologicalKrullDim_le _
-        (topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
-    degreeOver ((𝟙 A : A ⟶ A) ^ d).left = d.natAbs ^ (2 * abelianVarietyDimension A) := by
+      have : AlgebraicGeometry.IsNoetherian A.left := {}
+      AlgebraicGeometry.surjective_of_isFinite_of_topologicalKrullDim_le _
+        (AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
+    AlgebraicGeometry.degreeOver ((𝟙 A : A ⟶ A) ^ d).left = d.natAbs ^ (2 * abelianVarietyDimension A) := by
   have := isFinite_zpow_id_left A hcube d hd
   have := surjective_zpow_id_left A d
   set f := ((𝟙 A : A ⟶ A) ^ d).left with hfdef
@@ -633,9 +633,9 @@ theorem degreeOver_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
   obtain ⟨e₁⟩ := nonempty_zpowId_pullback_iso_of_symmetric A hcube N hN e d
   have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property N := hN
   have hfp : f ≫ A.hom = A.hom := zpow_id_left_comp_hom A d
-  have : IsVariety k (f ≫ A.hom) := by rw [hfp]; infer_instance
+  have : AlgebraicGeometry.IsVariety k (f ≫ A.hom) := by rw [hfp]; infer_instance
   have : IsProper (f ≫ A.hom) := by rw [hfp]; infer_instance
-  have h0BEX := selfIntersectionNumber_pullback_of_isFinite k A.hom f g hdim N
+  have h0BEX := AlgebraicGeometry.selfIntersectionNumber_pullback_of_isFinite k A.hom f g hdim N
   rw [selfIntersectionNumber_congr_structure hfp] at h0BEX
   have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property
       ((Scheme.Modules.pullback f).obj N) := modulePullback_isInvertible_scheme f N
@@ -645,13 +645,13 @@ theorem degreeOver_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A]
       Stacks.SheafOfModules.Invertible.tensorPower A.left.presheaf A.left.ringCatSheaf.property N
         ((m : ℕ) : ℤ) :=
     e₁ ≪≫ eqToIso (by rw [hcast]; rfl)
-  rw [selfIntersectionNumber_eq_of_iso k A.hom (𝟙 A.left) g _ _ _ e₂,
-    selfIntersectionNumber_tensorPower] at h0BEX
-  have hpos := selfIntersectionNumber_pos k A.hom (𝟙 A.left) g hdim N
+  rw [AlgebraicGeometry.selfIntersectionNumber_eq_of_iso k A.hom (𝟙 A.left) g _ _ _ e₂,
+    AlgebraicGeometry.selfIntersectionNumber_tensorPower] at h0BEX
+  have hpos := AlgebraicGeometry.selfIntersectionNumber_pos k A.hom (𝟙 A.left) g hdim N
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple A.left N hNa)
-  have key : (degreeOver f : ℤ) = (m : ℤ) ^ g :=
+  have key : (AlgebraicGeometry.degreeOver f : ℤ) = (m : ℤ) ^ g :=
     (mul_right_cancel₀ hpos.ne' h0BEX).symm
-  have : degreeOver f = m ^ g := by exact_mod_cast key
+  have : AlgebraicGeometry.degreeOver f = m ^ g := by exact_mod_cast key
   rw [this, hm, ← pow_two, ← pow_mul]
 
 /-- **Multiplication by a nonzero integer `d` on an abelian variety is finite locally free of
@@ -672,9 +672,9 @@ theorem isFiniteLocallyFreeOfRank_zpow_id_left_of_hasTheoremOfTheCube
   have := isFinite_zpow_id_left A hcube d hd
   have := isFiniteLocallyFree_zpow_id_left A hcube d hd
   have := surjective_zpow_id_left A d
-  have hgen := genericPoint_eq_of_surjective ((𝟙 A : A ⟶ A) ^ d).left
-  have h := isFiniteLocallyFreeOfRank_degreeOver ((𝟙 A : A ⟶ A) ^ d).left hgen
-    (preimage_genericPoint_of_locallyQuasiFinite _ hgen)
+  have hgen := AlgebraicGeometry.genericPoint_eq_of_surjective ((𝟙 A : A ⟶ A) ^ d).left
+  have h := AlgebraicGeometry.isFiniteLocallyFreeOfRank_degreeOver ((𝟙 A : A ⟶ A) ^ d).left hgen
+    (AlgebraicGeometry.preimage_genericPoint_of_locallyQuasiFinite _ hgen)
   rwa [degreeOver_zpow_id_left A hcube d hd] at h
 
 end Stacks.Groupoids

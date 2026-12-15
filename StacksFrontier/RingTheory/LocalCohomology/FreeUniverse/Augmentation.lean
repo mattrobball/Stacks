@@ -78,7 +78,7 @@ variable (M : Type w) (N : Type w') [AddCommGroup M] [Module R M] [AddCommGroup 
 /-- The degree-zero term of the Čech complex is `M` itself: the only index set of cardinality
 zero is the empty one, and localizing at the empty product inverts nothing. This is
 `Stacks.LocalCohomology.cechTermZeroEquiv` with the module universe free. -/
-def cechTermZeroEquivFree : Cech.cechTerm f M 0 ≃ₗ[R] M :=
+def cechTermZeroEquivFree : Root.Cech.cechTerm f M 0 ≃ₗ[R] M :=
   (DirectSum.linearEquivFunOnFintype R _ _).trans
     ((LinearEquiv.piUnique (R := R)
       (fun s : ExtendedAlternatingCech.Idx r 0 => Cech.cechMod f M s.val)).trans
@@ -109,7 +109,7 @@ theorem cechModEmptyEquivFree_naturality (g : M →ₗ[R] N)
 
 /-- The identification of the degree-zero Čech term with the module is natural, with the two
 module universes independent. -/
-theorem cechTermZeroEquivFree_naturality (g : M →ₗ[R] N) (x : Cech.cechTerm f M 0) :
+theorem cechTermZeroEquivFree_naturality (g : M →ₗ[R] N) (x : Root.Cech.cechTerm f M 0) :
     cechTermZeroEquivFree f N (Cech.cechTermMap f g 0 x) =
       g (cechTermZeroEquivFree f M x) := by
   have h : (cechTermZeroEquivFree f N).toLinearMap.comp (Cech.cechTermMap f g 0) =

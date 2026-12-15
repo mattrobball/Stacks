@@ -29,17 +29,19 @@ The global sections are read on the model of the small étale site, as
   isomorphism of functors to abelian groups, the target being the sections functor at `U`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Global sections of an `𝒪_X`-module, read on the model of the small étale site as an
 `R`-module along `φ` and then as an abelian group. -/
@@ -154,3 +156,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,25 +40,25 @@ universe u
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- A morphism killing a differential, through a commutative square, with every object and
 morphism a variable. -/
-private theorem comp_comm_zero {C : Type*} [Category* C] [Preadditive C] {p q r s t : C}
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.comp_comm_zero {C : Type*} [Category* C] [Preadditive C] {p q r s t : C}
     (a : p ⟶ q) (e₁ : q ⟶ r) (d' : r ⟶ s) (d : q ⟶ t) (e₂ : t ⟶ s) (hc : e₁ ≫ d' = d ≫ e₂)
     (h : a ≫ d = 0) : a ≫ e₁ ≫ d' = 0 := by
   rw [hc, ← Category.assoc, h, zero_comp]
 
 /-- **`d log u` is a closed one-form**, read in the complex underlying the de Rham complex of
 sheaves of `A`-modules. -/
-theorem logarithmicDifferentialAbelian_comp_iso_d :
-    logarithmicDifferentialAbelian B D ≫ (deRhamAbelianComplexPlusIso B D).hom.hom.f 1 ≫
-      ((_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).mapCochainComplexPlus.obj
-        (deRhamComplexPlus B D)).obj.d 1 2 = 0 :=
-  comp_comm_zero _ _ _ _ _ ((deRhamAbelianComplexPlusIso B D).hom.hom.comm 1 2)
-    (logarithmicDifferentialAbelian_comp_d B D)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian_comp_iso_d :
+    Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian B D ≫ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso B D).hom.hom.f 1 ≫
+      ((_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).mapCochainComplexPlus.obj
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexPlus B D)).obj.d 1 2 = 0 :=
+  Stacks.AlgebraicGeometry.SheafOfModules.comp_comm_zero _ _ _ _ _ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso B D).hom.hom.comm 1 2)
+    (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian_comp_d B D)
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -68,7 +68,7 @@ variable {V : Type*} [Category* V] [Abelian V]
 
 /-- **A morphism from an object in degree zero to a translate, translated back by one**, is the
 morphism from that object placed in degree one with the same component. -/
-theorem singleFunctors_shiftIso_inv_comp_shift_mkHomFromSingle (K : CochainComplex V ℤ)
+theorem _root_.Stacks.CochainComplex.singleFunctors_shiftIso_inv_comp_shift_mkHomFromSingle (K : CochainComplex V ℤ)
     {Z : V} (i : Z ⟶ (K⟦(1 : ℤ)⟧).X 0)
     (hi : ∀ k, (ComplexShape.up ℤ).Rel 0 k → i ≫ (K⟦(1 : ℤ)⟧).d 0 k = 0)
     (hi' : ∀ k, (ComplexShape.up ℤ).Rel 1 k → (i : Z ⟶ K.X 1) ≫ K.d 1 k = 0) :
@@ -90,7 +90,7 @@ theorem singleFunctors_shiftIso_inv_comp_shift_mkHomFromSingle (K : CochainCompl
       change Z = ((HomologicalComplex.single V (ComplexShape.up ℤ) 0).obj Z).X (1 + -1)
       rw [show (1 : ℤ) + -1 = 0 by omega]
       exact (HomologicalComplex.single_obj_X_self (ComplexShape.up ℤ) 0 Z).symm)
-  rw [AlgebraicGeometry.SheafOfModules.singleFunctors_shiftIso_inv_app_f (-1) 1 0 (by omega) Z 1 e,
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.singleFunctors_shiftIso_inv_app_f (-1) 1 0 (by omega) Z 1 e,
     eqToHom_trans_assoc]
 
 end CochainComplex
@@ -171,19 +171,19 @@ abbrev Situation.unitsSheafBase : AbelianSheaf D.baseSpace.carrier :=
 `Ω^•[1]`. -/
 abbrev Situation.logarithmicDifferentialBase :
     D.unitsSheafBase ⟶ D.deRhamAbelianPlus.obj.X 1 :=
-  AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian (Scheme.Hom.deRhamAlgebras D.f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) ≫
-    (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso (Scheme.Hom.deRhamAlgebras D.f)
+  AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) ≫
+    (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras D.f))).hom.hom.f 1
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).hom.hom.f 1
 
 /-- `d log u` is a closed one-form. -/
 theorem Situation.logarithmicDifferentialBase_comp_d :
     D.logarithmicDifferentialBase ≫ D.deRhamAbelianPlus.obj.d 1 2 = 0 :=
   (Category.assoc _ _ _).trans
     (AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian_comp_iso_d
-      (X := D.X.toRingedSpace) (Scheme.Hom.deRhamAlgebras D.f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))
+      (X := D.X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))
 
 /-- `d log u` is killed by the differential out of degree one. -/
 theorem Situation.logarithmicDifferentialBase_d :

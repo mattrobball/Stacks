@@ -67,15 +67,17 @@ are both proved, as the two conclusions of the cover descent at the final preshe
 * [Stacks Project, Tag 07AC](https://stacks.math.columbia.edu/tag/07AC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -262,3 +264,4 @@ theorem derivedAbelianLowerShriek_constantSheaf :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

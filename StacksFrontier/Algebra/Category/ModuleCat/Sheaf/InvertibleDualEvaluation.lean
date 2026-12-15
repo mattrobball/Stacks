@@ -263,8 +263,8 @@ theorem isIso_evaluation [IsInvertible 𝒪 h𝒪 L] : IsIso (evaluation 𝒪 h�
   have e' : L ⊗ N ≅
       𝟙_ (SheafOfModules.{max u v} (TensorSheafification.structureSheaf 𝒪 h𝒪)) := e
   have hequiv : (MonoidalCategory.tensorRight L).IsEquivalence :=
-    (MonoidalCategory.HasInverse.ofBraided e').tensorRightEquivalence.isEquivalence_functor
-  exact @ExactPairing.isIso_evaluation _ _ _ L (dualSheaf 𝒪 h𝒪 L)
+    (CategoryTheory.MonoidalCategory.HasInverse.ofBraided e').tensorRightEquivalence.isEquivalence_functor
+  exact @CategoryTheory.ExactPairing.isIso_evaluation _ _ _ L (dualSheaf 𝒪 h𝒪 L)
     (exactPairingDualSheafOfIsInvertible 𝒪 h𝒪 L) hequiv
 
 /-- **Stacks Project, Tag 040A (2) and Tag 01CT (2), the evaluation clause in the order the tags
@@ -316,7 +316,7 @@ noncomputable def tensorInverseIsoDualSheaf
   have hev : dualSheaf 𝒪 h𝒪 L ⊗ L ≅
       𝟙_ (SheafOfModules.{max u v} (TensorSheafification.structureSheaf 𝒪 h𝒪)) :=
     @asIso _ _ _ _ (evaluation 𝒪 h𝒪 L) (isIso_evaluation 𝒪 h𝒪 L)
-  exact MonoidalCategory.HasInverse.inv_iso (MonoidalCategory.HasInverse.ofBraided e')
+  exact CategoryTheory.MonoidalCategory.HasInverse.inv_iso (CategoryTheory.MonoidalCategory.HasInverse.ofBraided e')
     { inv := dualSheaf 𝒪 h𝒪 L
       isoLeft := β_ L (dualSheaf 𝒪 h𝒪 L) ≪≫ hev
       isoRight := hev }

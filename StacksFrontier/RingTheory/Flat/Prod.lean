@@ -20,6 +20,7 @@ of the two maps `N ⊗ X → P ⊗ X` and `N ⊗ Y → P ⊗ Y` into injectivity
 * `Module.Flat.prod_iff`: a product of two modules is flat if and only if both factors are.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -74,3 +75,4 @@ theorem Module.Flat.prod_iff : Module.Flat T (X × Y) ↔ Module.Flat T X ∧ Mo
 end Prod
 
 end
+end Stacks

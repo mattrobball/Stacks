@@ -36,6 +36,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MS](https://stacks.math.columbia.edu/tag/07MS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,8 +47,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wS' wA wA'
 
@@ -76,7 +77,7 @@ theorem isZero_cohomology_of_abelianDegreewiseBaseChangeIso07MU_zero (f : S.S �
     (g : S.X ⟶ S'.X) (F' : SheafOfModules.{u} (structureSheaf S'))
     (F : SheafOfModules.{u} (structureSheaf S))
     (h : AbelianDegreewiseBaseChangeIso07MU f g F' F (0 : BaseChangeMap07MT f F' F))
-    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : F'.IsQuasicoherentOnSite)
+    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
     (hcr : IsSheafCrystal F') (hqcpt : QuasiCompact S'.toClosedFiber)
     (hqsep : QuasiSeparated S'.toClosedFiber)
     (hpb : IsPullback g S.toClosedFiber S'.toClosedFiber (DividedPowerScheme.closedFiberMap f))
@@ -96,7 +97,7 @@ theorem isZero_homology_derivedBaseChangeTensorGlobalSections_of_zero (f : S.S �
     (g : S.X ⟶ S'.X) (F' : SheafOfModules.{u} (structureSheaf S'))
     (F : SheafOfModules.{u} (structureSheaf S))
     (h : AbelianDegreewiseBaseChangeIso07MU f g F' F (0 : BaseChangeMap07MT f F' F))
-    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : F'.IsQuasicoherentOnSite)
+    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
     (hcr : IsSheafCrystal F') (hqcpt : QuasiCompact S'.toClosedFiber)
     (hqsep : QuasiSeparated S'.toClosedFiber)
     (hpb : IsPullback g S.toClosedFiber S'.toClosedFiber (DividedPowerScheme.closedFiberMap f))
@@ -117,7 +118,7 @@ are available. -/
 theorem not_abelianDegreewiseBaseChangeIso07MU_zero (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (F' : SheafOfModules.{u} (structureSheaf S'))
     (F : SheafOfModules.{u} (structureSheaf S))
-    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : F'.IsQuasicoherentOnSite)
+    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
     (hcr : IsSheafCrystal F') (hqcpt : QuasiCompact S'.toClosedFiber)
     (hqsep : QuasiSeparated S'.toClosedFiber)
     (hpb : IsPullback g S.toClosedFiber S'.toClosedFiber (DividedPowerScheme.closedFiberMap f))
@@ -135,7 +136,7 @@ is nonzero in a single degree and the nine hypotheses of the tag are available. 
 theorem not_isBaseChangeIso07MU_zero (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (F' : SheafOfModules.{u} (structureSheaf S'))
     (F : SheafOfModules.{u} (structureSheaf S))
-    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : F'.IsQuasicoherentOnSite)
+    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
     (hcr : IsSheafCrystal F') (hqcpt : QuasiCompact S'.toClosedFiber)
     (hqsep : QuasiSeparated S'.toClosedFiber)
     (hpb : IsPullback g S.toClosedFiber S'.toClosedFiber (DividedPowerScheme.closedFiberMap f))
@@ -167,7 +168,7 @@ theorem not_transportedDegreewiseBaseChangeIso07MU_zero (f : S.S ⟶ S'.S) (gX :
     (F' : SheafOfModules.{u} (structureSheaf S'))
     (F : SheafOfModules.{u} (structureSheaf S)) {D : ℕ → AddCommGrpCat.{u + 1}}
     (Γ : ∀ j : ℕ, D j ≅ (cohomologyFunctor S j).obj (abelianSheaf F))
-    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : F'.IsQuasicoherentOnSite)
+    (hp : IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤))) (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
     (hcr : IsSheafCrystal F') (hqcpt : QuasiCompact S'.toClosedFiber)
     (hqsep : QuasiSeparated S'.toClosedFiber)
     (hpb : IsPullback gX S.toClosedFiber S'.toClosedFiber (DividedPowerScheme.closedFiberMap f))
@@ -190,3 +191,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

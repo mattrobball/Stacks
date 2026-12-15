@@ -30,9 +30,10 @@ carried across, which is what makes this route short.
 * [Stacks Project, Tag 07ZD](https://stacks.math.columbia.edu/tag/07ZD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u v w
 
@@ -73,3 +74,4 @@ theorem Module.IsFiniteLocallyFreeOfRank.baseChange {R : Type u} [CommRing R]
     rw [hbc (d - 1), hprev, Ideal.map_bot]
 
 end
+end Stacks

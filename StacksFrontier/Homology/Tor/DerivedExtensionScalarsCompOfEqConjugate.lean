@@ -14,9 +14,10 @@ public import StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.RingCo
   adjunctions is `derivedRestrictScalarsComp f g c`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -41,3 +42,4 @@ theorem conjugateEquiv_totalDerivedExtensionScalarsCompOfEq_inv (c : A →+* C)
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

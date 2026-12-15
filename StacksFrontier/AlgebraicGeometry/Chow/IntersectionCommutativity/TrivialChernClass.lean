@@ -65,12 +65,12 @@ variable {C : ChowSituation.{u}} {X Y : Scheme.{u}} {p : X ⟶ C.S} [LocallyOfFi
 
 /-- A rule on integral components whose cycles all vanish has vanishing totalization. -/
 theorem totalize_eq_zero
-    (hR : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hR : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       R.cycle W hW hDim = 0) (W : X.IdealSheafData) :
     R.totalize W = 0 := by
   classical
-  by_cases h : IsIntegral W.subscheme ∧
+  by_cases h : AlgebraicGeometry.IsIntegral W.subscheme ∧
       schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)
   · rw [R.totalize_eq W h.1 h.2, hR W h.1 h.2]
     rfl
@@ -79,7 +79,7 @@ theorem totalize_eq_zero
 /-- A rule on integral components whose cycles all vanish extends to the zero homomorphism on
 cycle groups: every coefficient of the extension is a locally finite sum of zeros. -/
 theorem extendCycleGroup_eq_zero
-    (hR : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hR : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       R.cycle W hW hDim = 0) :
     R.extendCycleGroup = 0 := by
@@ -93,7 +93,7 @@ theorem extendCycleGroup_eq_zero
 /-- A rule on integral components whose cycles all vanish extends to the zero homomorphism to the
 Chow group. -/
 theorem extendChow_eq_zero
-    (hR : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hR : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       R.cycle W hW hDim = 0) :
     R.extendChow = 0 := by
@@ -116,7 +116,7 @@ def trivialChernComponentCycleRule : FirstChernComponentCycleRule C p k := fun _
 structure sheaf is zero. -/
 @[simp]
 theorem firstChernComponentCycle_trivialChernComponentCycleRule (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     firstChernComponentCycle C p k (trivialChernComponentCycleRule C p k) W hW hDim = 0 := by
   apply Subtype.ext

@@ -51,21 +51,23 @@ The generic point map is identified with `Spec` of the localization map
 * [Stacks Project, Tag 02Z7](https://stacks.math.columbia.edu/tag/02Z7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reading `AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality` on elements: the global
 sections of `Spec f` carry the inverse of the canonical isomorphism at `x` to its value
 at `f x`. -/
 theorem Scheme.specMap_appTop_ΓSpecIso_inv {R S : CommRingCat.{u}} (f : R ⟶ S) (x : R) :
-    (Spec.map f).appTop ((Scheme.ΓSpecIso R).inv x) = (Scheme.ΓSpecIso S).inv (f.hom x) := by
+    (AlgebraicGeometry.Spec.map f).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv x) = (AlgebraicGeometry.Scheme.ΓSpecIso S).inv (f.hom x) := by
   have h := congrArg (fun q : CommRingCat.Hom _ _ => q.hom x)
-    (Scheme.ΓSpecIso_inv_naturality f).symm
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality f).symm
   exact h
 
 namespace AffineLineTranslation
@@ -76,15 +78,15 @@ variable (k : Type u) [Field k]
 
 /-- The generic point of the affine line over `k`, the spectrum of the field of rational
 functions, viewed over `Spec k`. -/
-abbrev genericPointOver : Over (Spec (.of k)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k (RatFunc k))))
+abbrev genericPointOver : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (RatFunc k))))
 
 /-- The generic point of the affine line over `k`, as a morphism to `𝔸¹_k`: it sends the
 standard coordinate to the indeterminate. -/
 def genericPointMap : genericPointOver k ⟶ affineLine k :=
   Over.homMk
-    (AffineSpace.homOfVector (genericPointOver k).hom
-      (fun _ : PUnit.{u + 1} => (Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X))
+    (AlgebraicGeometry.AffineSpace.homOfVector (genericPointOver k).hom
+      (fun _ : PUnit.{u + 1} => (AlgebraicGeometry.Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X))
 
 /-- Translation of the indeterminate of `k(x)` by an element of `k`, as an algebra
 automorphism. -/
@@ -96,16 +98,16 @@ def ratFuncTranslationEquiv (r : k) : RatFunc k ≃ₐ[k] RatFunc k :=
 /-- The automorphism of the generic point of the affine line induced by translating the
 indeterminate by an integer. -/
 def genericPointTranslationIso (n : ℤ) : genericPointOver k ≅ genericPointOver k := by
-  refine Over.isoMk (Scheme.Spec.mapIso
+  refine Over.isoMk (AlgebraicGeometry.Scheme.Spec.mapIso
     (ratFuncTranslationEquiv k (n : k)).toRingEquiv.toCommRingCatIso.op) ?_
-  change Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k)) = _
-  rw [← Spec.map_comp (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k))
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k)) = _
+  rw [← AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k))
     (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom)]
-  change Spec.map (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k) ≫
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k) ≫
       CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom) =
-    Spec.map (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k))
-  apply congrArg Spec.map
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RatFunc.C : k →+* RatFunc k))
+  apply congrArg AlgebraicGeometry.Spec.map
   ext x
   exact RatFunc.laurent (n : k) |>.commutes x
 
@@ -113,20 +115,20 @@ def genericPointTranslationIso (n : ℤ) : genericPointOver k ≅ genericPointOv
 spectrum of the Laurent translation. -/
 theorem genericPointTranslationIso_left (n : ℤ) :
     (genericPointTranslationIso k n).hom.left =
-      Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom) := by
   simp only [genericPointTranslationIso, Over.isoMk_hom_left, Functor.mapIso_hom]
-  change Spec.map (CommRingCat.ofHom
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (ratFuncTranslationEquiv k (n : k)).toRingEquiv.toRingHom) = _
-  apply congrArg Spec.map
+  apply congrArg AlgebraicGeometry.Spec.map
   apply CommRingCat.hom_ext
   ext x
   rfl
 
 /-- The Laurent translation by `n` carries the indeterminate to `x + n`. -/
 theorem spec_laurent_appTop (n : ℤ) :
-    (Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom)).appTop
-      ((Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X) =
-    (Scheme.ΓSpecIso (.of (RatFunc k))).inv (RatFunc.X + RatFunc.C (n : k)) := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom)).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (RatFunc k))).inv (RatFunc.X + RatFunc.C (n : k)) := by
   simpa [RatFunc.laurent_X] using Scheme.specMap_appTop_ΓSpecIso_inv
     (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom) RatFunc.X
 
@@ -136,7 +138,7 @@ theorem genericPointMap_translation (n : ℤ) :
     (genericPointTranslationIso k n).hom ≫ genericPointMap k =
       genericPointMap k ≫ (translationAction k (Multiplicative.ofAdd n)).asIso.hom := by
   ext
-  apply AffineSpace.hom_ext
+  apply AlgebraicGeometry.AffineSpace.hom_ext
   · simp only [Over.comp_left]
     calc
       (Over.Hom.left (genericPointTranslationIso k n).hom ≫
@@ -152,29 +154,29 @@ theorem genericPointMap_translation (n : ℤ) :
   · intro i
     obtain rfl : i = PUnit.unit := Subsingleton.elim _ _
     simp only [Over.comp_left]
-    rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
       CommRingCat.comp_apply, genericPointTranslationIso_left]
-    simp only [genericPointMap, Over.homMk_left, AffineSpace.homOfVector_appTop_coord]
-    change (Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom)).appTop
-        ((Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X) =
-      (AffineSpace.homOfVector (genericPointOver k).hom
-        (fun _ : PUnit.{u + 1} => (Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X)).appTop
+    simp only [genericPointMap, Over.homMk_left, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RatFunc.laurent (n : k)).toRingHom)).appTop
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X) =
+      (AlgebraicGeometry.AffineSpace.homOfVector (genericPointOver k).hom
+        (fun _ : PUnit.{u + 1} => (AlgebraicGeometry.Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X)).appTop
         (((translationAction k (Multiplicative.ofAdd n)).asIso.hom.left).appTop
-          (AffineSpace.coord (Spec (.of k)) PUnit.unit))
+          (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit))
     rw [spec_laurent_appTop, translationAction_apply]
-    simp only [map_add, AffineSpace.homOfVector_appTop_coord, map_intCast]
+    simp only [map_add, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, map_intCast]
 
 /-- The generic point map is a monomorphism: it is the spectrum of the localization of
 `k[X]` at its nonzero divisors, hence a preimmersion. -/
 theorem genericPointMap_mono : Mono (genericPointMap k).left := by
   let α : MvPolynomial PUnit.{u + 1} k ≃ₐ[k] Polynomial k := MvPolynomial.uniqueAlgEquiv k PUnit
-  let e := (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).trans
-    (Scheme.Spec.mapIso (α.toRingEquiv.toCommRingCatIso.op)).symm
+  let e := (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).trans
+    (AlgebraicGeometry.Scheme.Spec.mapIso (α.toRingEquiv.toCommRingCatIso.op)).symm
   let φ : CommRingCat.of (Polynomial k) ⟶ CommRingCat.of (RatFunc k) :=
     CommRingCat.ofHom (algebraMap (Polynomial k) (RatFunc k))
-  let q : Spec (.of (RatFunc k)) ⟶ (affineLine k).left := Spec.map φ ≫ e.inv
-  have hpre : IsPreimmersion (Spec.map φ) :=
-    IsPreimmersion.of_isLocalization (nonZeroDivisors (Polynomial k))
+  let q : AlgebraicGeometry.Spec (.of (RatFunc k)) ⟶ (affineLine k).left := AlgebraicGeometry.Spec.map φ ≫ e.inv
+  have hpre : AlgebraicGeometry.IsPreimmersion (AlgebraicGeometry.Spec.map φ) :=
+    AlgebraicGeometry.IsPreimmersion.of_isLocalization (nonZeroDivisors (Polynomial k))
   have hbase : CommRingCat.ofHom (algebraMap k (RatFunc k)) =
       CommRingCat.ofHom (MvPolynomial.C : k →+* MvPolynomial PUnit.{u + 1} k) ≫
         CommRingCat.ofHom α.toRingEquiv.toRingHom ≫ φ := by
@@ -186,49 +188,49 @@ theorem genericPointMap_mono : Mono (genericPointMap k).left := by
       α.commutes]
     rfl
   have hq : (genericPointMap k).left = q := by
-    apply AffineSpace.hom_ext
+    apply AlgebraicGeometry.AffineSpace.hom_ext
     · change (genericPointMap k).left ≫ (affineLine k).hom = q ≫ (affineLine k).hom
-      simp only [q, e, Iso.trans_inv, Iso.symm_inv, Scheme.Spec.mapIso_hom]
+      simp only [q, e, Iso.trans_inv, Iso.symm_inv, AlgebraicGeometry.Scheme.Spec.mapIso_hom]
       change (genericPointMap k).left ≫ (affineLine k).hom =
-        Spec.map φ ≫ Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
-          (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv ≫ (affineLine k).hom
+        AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
+          (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv ≫ (affineLine k).hom
       calc
         _ = (genericPointOver k).hom := (genericPointMap k).w
-        _ = Spec.map (CommRingCat.ofHom (algebraMap k (RatFunc k))) := rfl
-        _ = Spec.map (CommRingCat.ofHom MvPolynomial.C ≫
-            CommRingCat.ofHom α.toRingEquiv.toRingHom ≫ φ) := congrArg Spec.map hbase
-        _ = Spec.map φ ≫ Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
-            Spec.map (CommRingCat.ofHom MvPolynomial.C) := by
-              rw [← Spec.map_comp, ← Spec.map_comp, Category.assoc]
+        _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (RatFunc k))) := rfl
+        _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C ≫
+            CommRingCat.ofHom α.toRingEquiv.toRingHom ≫ φ) := congrArg AlgebraicGeometry.Spec.map hbase
+        _ = AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C) := by
+              rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, Category.assoc]
         _ = q ≫ (affineLine k).hom := by
-              have hline := AffineSpace.SpecIso_inv_over (n := PUnit.{u + 1}) (.of k)
-              change Spec.map φ ≫ Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
-                  Spec.map (CommRingCat.ofHom MvPolynomial.C) =
-                Spec.map φ ≫ (Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
-                  ((AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv ≫ (affineLine k).hom))
+              have hline := AlgebraicGeometry.AffineSpace.SpecIso_inv_over (n := PUnit.{u + 1}) (.of k)
+              change AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
+                  AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C) =
+                AlgebraicGeometry.Spec.map φ ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
+                  ((AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv ≫ (affineLine k).hom))
               rw [← hline]
               rfl
     · intro i
       obtain rfl : i = PUnit.unit := Subsingleton.elim _ _
-      simp only [genericPointMap, Over.homMk_left, AffineSpace.homOfVector_appTop_coord]
-      change (Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X =
-        (Spec.map φ ≫ Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
-          (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv).appTop
-          (AffineSpace.coord (Spec (.of k)) PUnit.unit)
-      have hecoord : (e.inv).appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit) =
-          (Scheme.ΓSpecIso (.of (Polynomial k))).inv Polynomial.X := by
-        change ((Scheme.Spec.mapIso α.toRingEquiv.toCommRingCatIso.op).hom ≫
-          (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv).appTop
-          (AffineSpace.coord (Spec (.of k)) PUnit.unit) = _
-        rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.SpecIso_inv_appTop_coord]
-        change (Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom)).appTop
-            ((Scheme.ΓSpecIso (.of (MvPolynomial PUnit.{u + 1} k))).inv
+      simp only [genericPointMap, Over.homMk_left, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
+      change (AlgebraicGeometry.Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X =
+        (AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom) ≫
+          (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv).appTop
+          (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)
+      have hecoord : (e.inv).appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) =
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial k))).inv Polynomial.X := by
+        change ((AlgebraicGeometry.Scheme.Spec.mapIso α.toRingEquiv.toCommRingCatIso.op).hom ≫
+          (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv).appTop
+          (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) = _
+        rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord]
+        change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingEquiv.toRingHom)).appTop
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial PUnit.{u + 1} k))).inv
               (MvPolynomial.X PUnit.unit)) = _
         rw [Scheme.specMap_appTop_ΓSpecIso_inv]
         congr 1
         simp [α]
-      change (Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X =
-        (Spec.map φ).appTop ((e.inv).appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit))
+      change (AlgebraicGeometry.Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X =
+        (AlgebraicGeometry.Spec.map φ).appTop ((e.inv).appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit))
       rw [hecoord, Scheme.specMap_appTop_ΓSpecIso_inv]
       congr 1
   rw [hq]
@@ -236,7 +238,7 @@ theorem genericPointMap_mono : Mono (genericPointMap k).left := by
 
 /-- The disjoint union of one copy of the generic point of the affine line over `k` for
 every integer. -/
-abbrev genericPointCopies : Over (Spec (.of k)) :=
+abbrev genericPointCopies : Over (AlgebraicGeometry.Spec (.of k)) :=
   ∐ fun _ : Multiplicative ℤ => genericPointOver k
 
 /-- The fibre product of the generic point map against its translate by `n` is the generic
@@ -258,7 +260,7 @@ generic point is one copy of the generic point for each integer. -/
 def genericPointSourceFiberIso :
     genericPointCopies k ≅ pullback
       (Space.actionRelationSource (affineLine k) (Multiplicative ℤ)) (genericPointMap k) := by
-  let X : Multiplicative ℤ → Over (Spec (.of k)) := fun _ ↦ affineLine k
+  let X : Multiplicative ℤ → Over (AlgebraicGeometry.Spec (.of k)) := fun _ ↦ affineLine k
   let f : ∀ n : Multiplicative ℤ, X n ⟶ affineLine k := fun _ ↦ 𝟙 (affineLine k)
   let c : Cofan X :=
     Cofan.mk (Space.actionRelationScheme (affineLine k) (Multiplicative ℤ)) (Sigma.ι X)
@@ -266,8 +268,8 @@ def genericPointSourceFiberIso :
       c.inj n ≫ Space.actionRelationSource (affineLine k) (Multiplicative ℤ) = f n := by
     change Sigma.ι X n ≫ Space.actionRelationSource (affineLine k) (Multiplicative ℤ) = 𝟙 _
     rw [Space.actionRelationSource, Sigma.ι_comp_desc]
-  exact Sigma.mapIso (fun _ : Multiplicative ℤ => pullbackRightIdIso (genericPointMap k)) ≪≫
-    coproductPullbackIso X f c (isUniversalColimit_sigmaCofanOver X)
+  exact Sigma.mapIso (fun _ : Multiplicative ℤ => CategoryTheory.Limits.pullbackRightIdIso (genericPointMap k)) ≪≫
+    CategoryTheory.Limits.coproductPullbackIso X f c (isUniversalColimit_sigmaCofanOver X)
       (Space.actionRelationSource (affineLine k) (Multiplicative ℤ)) huι (genericPointMap k) ≪≫
         (pullbackSymmetry _ _).symm
 
@@ -279,8 +281,8 @@ theorem genericPointSourceFiberIso_fst (n : Multiplicative ℤ) :
         pullback.fst (Space.actionRelationSource (affineLine k) (Multiplicative ℤ))
           (genericPointMap k) =
       genericPointMap k ≫ Sigma.ι (fun _ : Multiplicative ℤ => affineLine k) n := by
-  simp [genericPointSourceFiberIso, coproductPullbackIso_ι_snd,
-    pullbackSymmetry_inv_comp_fst, pullbackRightIdIso, Category.assoc]
+  simp [genericPointSourceFiberIso, CategoryTheory.Limits.coproductPullbackIso_ι_snd,
+    pullbackSymmetry_inv_comp_fst, CategoryTheory.Limits.pullbackRightIdIso, Category.assoc]
 
 /-- The self-fibre of the generic point along the graph relation of the translation action
 is one copy of the generic point for each integer. -/
@@ -314,7 +316,7 @@ def genericPointRelationFiberIso :
       Space.actionRelationTarget (affineLine k) (Multiplicative ℤ) (translationAction k) = _
     simp [f, Space.actionRelationTarget]
   exact (Sigma.mapIso (fun n : Multiplicative ℤ => genericPointTranslationFiberIso k n.toAdd) ≪≫
-    coproductPullbackIso (fun _ : Multiplicative ℤ => genericPointOver k) f c hu φ huι
+    CategoryTheory.Limits.coproductPullbackIso (fun _ : Multiplicative ℤ => genericPointOver k) f c hu φ huι
       (genericPointMap k) ≪≫ pullbackSymmetry _ _).symm
 
 end AffineLineTranslation
@@ -322,3 +324,4 @@ end AffineLineTranslation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,9 +50,11 @@ Let `φ : R → S` be a ring map and let `I ⊂ R` be an ideal. An element `g �
 integrality.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- An element `g ∈ S` is *integral over the ideal `I ⊂ R`* with respect to the
 ring map `φ : R →+* S` if there exists a monic polynomial `P ∈ R[X]` of degree
@@ -73,7 +75,7 @@ def IsIntegralElemOverIdeal {R S : Type*} [CommRing R] [Ring S]
 /-- An element integral over the ideal `I` is, in particular, an integral element of the ring
 map `φ` in the sense of `RingHom.IsIntegralElem`. -/
 theorem IsIntegralElemOverIdeal.isIntegralElem {R S : Type*} [CommRing R] [Ring S]
-    {φ : R →+* S} {I : Ideal R} {g : S} (h : φ.IsIntegralElemOverIdeal I g) :
+    {φ : R →+* S} {I : Ideal R} {g : S} (h : (RingHom.IsIntegralElemOverIdeal φ I g)) :
     φ.IsIntegralElem g :=
   let ⟨P, hMonic, _, hEval⟩ := h
   ⟨P, hMonic, hEval⟩
@@ -221,7 +223,7 @@ A monic witness of degree zero is `1`, whose vanishing at `s` makes `s = 0`, and
 is zero and `X` is a witness; otherwise `forwardWitness` multiplies the `i`-th coefficient by
 `X ^ (n - i)` to land in the Rees algebra. -/
 theorem isIntegralElem_of_isIntegralOverIdeal (φ : R →+* S) (I : Ideal R) (s : S)
-    (h : φ.IsIntegralElemOverIdeal I s) :
+    (h : (RingHom.IsIntegralElemOverIdeal φ I s)) :
     (reesToPolyS φ I).IsIntegralElem (C s * X) := by
   obtain ⟨p, hp, hcoeff, heval⟩ := h
   have hc : ∀ i, i < p.natDegree → p.coeff i ∈ I ^ (p.natDegree - i) := fun i _ => hcoeff i
@@ -244,7 +246,7 @@ coefficient of `X ^ d` in `Q (C s · X) = 0` is `∑_{i ≤ d} φ (Q_i)_{d - i} 
 `∑_{i ≤ d} (Q_i)_{d - i} X ^ i` witnesses that `s` is integral over `I`. -/
 theorem isIntegralElemOverIdeal_of_isIntegralElem (φ : R →+* S) (I : Ideal R) (s : S)
     (h : (reesToPolyS φ I).IsIntegralElem (C s * X)) :
-    φ.IsIntegralElemOverIdeal I s := by
+    (RingHom.IsIntegralElemOverIdeal φ I s) := by
   rcases subsingleton_or_nontrivial R with _ | _
   · exact ⟨0, Subsingleton.elim _ _, fun j => by rw [coeff_zero]; exact Submodule.zero_mem _,
       Polynomial.eval₂_zero _ _⟩
@@ -288,7 +290,7 @@ Both directions are proved: `isIntegralElem_of_isIntegralOverIdeal` (forward) an
 `isIntegralElemOverIdeal_of_isIntegralElem` (converse, by taking the `X ^ d` coefficient). -/
 @[stacks 00H3]
 theorem isIntegralElemOverIdeal_iff_isIntegralElem (φ : R →+* S) (I : Ideal R) (s : S) :
-    φ.IsIntegralElemOverIdeal I s ↔ (reesToPolyS φ I).IsIntegralElem (C s * X) :=
+    (RingHom.IsIntegralElemOverIdeal φ I s) ↔ (reesToPolyS φ I).IsIntegralElem (C s * X) :=
   ⟨isIntegralElem_of_isIntegralOverIdeal φ I s,
     isIntegralElemOverIdeal_of_isIntegralElem φ I s⟩
 
@@ -371,8 +373,8 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 `isIntegralElemOverIdeal_iff_isIntegralElem`, `C g · X` and `C g' · X` are integral over the
 Rees algebra of `I`, hence so is their sum `C (g + g') · X`. -/
 theorem add_isIntegralElemOverIdeal (φ : R →+* S) (I : Ideal R) {g g' : S}
-    (hg : φ.IsIntegralElemOverIdeal I g) (hg' : φ.IsIntegralElemOverIdeal I g') :
-    φ.IsIntegralElemOverIdeal I (g + g') := by
+    (hg : (RingHom.IsIntegralElemOverIdeal φ I g)) (hg' : (RingHom.IsIntegralElemOverIdeal φ I g')) :
+    (RingHom.IsIntegralElemOverIdeal φ I (g + g')) := by
   rw [isIntegralElemOverIdeal_iff_isIntegralElem] at hg hg' ⊢
   rw [C_add, add_mul]
   exact RingHom.IsIntegralElem.add _ hg hg'
@@ -391,8 +393,8 @@ theorem isIntegralElem_C_of_isIntegralElem (φ : R →+* S) (I : Ideal R) {s : S
 `C (s * g) · X = C s · (C g · X)` is a product of two elements of `S[X]` integral over the Rees
 algebra of `I`. -/
 theorem mul_isIntegralElemOverIdeal_of_isIntegralElem (φ : R →+* S) (I : Ideal R) {s g : S}
-    (hs : φ.IsIntegralElem s) (hg : φ.IsIntegralElemOverIdeal I g) :
-    φ.IsIntegralElemOverIdeal I (s * g) := by
+    (hs : φ.IsIntegralElem s) (hg : (RingHom.IsIntegralElemOverIdeal φ I g)) :
+    (RingHom.IsIntegralElemOverIdeal φ I (s * g)) := by
   rw [isIntegralElemOverIdeal_iff_isIntegralElem] at hg ⊢
   rw [C_mul, mul_assoc]
   exact RingHom.IsIntegralElem.mul _ (isIntegralElem_C_of_isIntegralElem φ I hs) hg
@@ -402,7 +404,7 @@ variable (S) [Algebra R S]
 /-- The `R`-submodule of the `R`-algebra `S` consisting of the elements integral over the ideal
 `I ⊆ R` along `algebraMap R S`. -/
 def Ideal.integralClosureSubmodule (I : Ideal R) : Submodule R S where
-  carrier := {g | (algebraMap R S).IsIntegralElemOverIdeal I g}
+  carrier := {g | (RingHom.IsIntegralElemOverIdeal (algebraMap R S) I g)}
   add_mem' := add_isIntegralElemOverIdeal _ I
   zero_mem' := zero_isIntegralElemOverIdeal _ I
   smul_mem' r g hg := by
@@ -413,7 +415,7 @@ variable {S}
 
 /-- Membership in `Ideal.integralClosureSubmodule` is integrality over the ideal. -/
 theorem Ideal.mem_integralClosureSubmodule {I : Ideal R} {g : S} :
-    g ∈ I.integralClosureSubmodule S ↔ (algebraMap R S).IsIntegralElemOverIdeal I g :=
+    g ∈ (integralClosureSubmodule (I := I) S) ↔ (RingHom.IsIntegralElemOverIdeal (algebraMap R S) I g) :=
   Iff.rfl
 
 /-- **[Stacks, Tag 00H4].** Let `S` be an `R`-algebra and `I ⊆ R` an ideal. The elements of `S`
@@ -421,10 +423,10 @@ integral over `I` form an `R`-submodule of `S`; furthermore, if `s ∈ S` is int
 `g ∈ S` is integral over `I`, then `s * g` is integral over `I`. -/
 @[stacks 00H4]
 theorem Ideal.exists_submodule_and_mul_isIntegralElemOverIdeal (I : Ideal R) :
-    (∃ M : Submodule R S, ∀ g, g ∈ M ↔ (algebraMap R S).IsIntegralElemOverIdeal I g) ∧
-      ∀ s g : S, IsIntegral R s → (algebraMap R S).IsIntegralElemOverIdeal I g →
-        (algebraMap R S).IsIntegralElemOverIdeal I (s * g) :=
-  ⟨⟨I.integralClosureSubmodule S, fun _ => Iff.rfl⟩,
+    (∃ M : Submodule R S, ∀ g, g ∈ M ↔ (RingHom.IsIntegralElemOverIdeal (algebraMap R S) I g)) ∧
+      ∀ s g : S, IsIntegral R s → (RingHom.IsIntegralElemOverIdeal (algebraMap R S) I g) →
+        (RingHom.IsIntegralElemOverIdeal (algebraMap R S) I (s * g)) :=
+  ⟨⟨(integralClosureSubmodule (I := I) S), fun _ => Iff.rfl⟩,
     fun _ _ hs hg => mul_isIntegralElemOverIdeal_of_isIntegralElem _ I hs hg⟩
 
 end Closure
@@ -447,3 +449,4 @@ on the weaker `Polynomial.exists_monic_aeval_eq_zero_forall_mem_of_mem_map`.
 add_to_stacks 00H5 Polynomial.exists_monic_aeval_eq_zero_forall_mem_pow_of_mem_map
 
 end
+end Stacks

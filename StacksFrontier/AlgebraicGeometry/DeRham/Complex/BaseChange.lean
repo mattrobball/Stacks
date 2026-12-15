@@ -35,15 +35,17 @@ an isomorphism in every degree.**
 * [Stacks Project, Tag 04BX](https://stacks.math.columbia.edu/tag/04BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
 
 /-- In a cartesian square of schemes, the canonical map `f^*Ω^n_{X/S} ⟶ Ω^n_{X'/S'}` on relative
 differential forms is an isomorphism in every degree. -/
@@ -58,7 +60,7 @@ are étale, the canonical map `f^*Ω^n_{X/S} ⟶ Ω^n_{X'/S'}` on relative diffe
 isomorphism in every degree. -/
 @[stacks 0FLV "isomorphism on each exterior power"]
 theorem isIso_relativeDifferentialFormsMap_of_etale (hcomm : f ≫ p = p' ≫ g)
-    [Etale f] [Etale g] (n : ℤ) :
+    [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale g] (n : ℤ) :
     IsIso (relativeDifferentialFormsMap f p p' g hcomm n) :=
   isIso_relativeDifferentialFormsMap f p p' g hcomm
     (isIso_relativeDifferentialsMap_of_etale f p p' g hcomm) n
@@ -66,3 +68,4 @@ theorem isIso_relativeDifferentialFormsMap_of_etale (hcomm : f ≫ p = p' ≫ g)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

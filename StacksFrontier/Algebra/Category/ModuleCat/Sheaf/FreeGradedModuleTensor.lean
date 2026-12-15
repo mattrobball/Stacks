@@ -83,11 +83,13 @@ why the ones upstream are not found.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -96,7 +98,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 section Transport
 
-variable {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- Transporting the algebra argument of the action of a left graded module along an equality
 of degrees. -/
@@ -119,7 +121,7 @@ end Transport
 
 section Presentation
 
-variable [HasWeakSheafify J (Type m)] (A : GradedAlgebra.{t, m} (toRingCat J Osharp))
+variable [HasWeakSheafify J (Type m)] (A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (S : SheafOfGradedSets.{m} J) (N : LeftGradedModule.{t, m, m} A)
 
 /-- The degree bookkeeping of the identification `A[S] ⊗_A N = N[S]`: a generator of degree `j`
@@ -163,7 +165,7 @@ theorem freeTensorCoeffPres_add_right (p q n : ℤ) (h : p + q = n) (U : Cᵒᵖ
 
 /-- The coefficients of `ζ ⊗ y` are linear over `O` in `ζ`. -/
 theorem freeTensorCoeffPres_smul_left (p q n : ℤ) (h : p + q = n) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) (y : (N.piece q).val.obj U)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (y : (N.piece q).val.obj U)
     (ζ : freeSections A S p U) :
     freeTensorCoeffPres A S N p q n h U y (r • ζ) =
       r • freeTensorCoeffPres A S N p q n h U y ζ := by
@@ -176,7 +178,7 @@ theorem freeTensorCoeffPres_smul_left (p q n : ℤ) (h : p + q = n) (U : Cᵒᵖ
 
 /-- The coefficients of `ζ ⊗ y` are linear over `O` in `y`. -/
 theorem freeTensorCoeffPres_smul_right (p q n : ℤ) (h : p + q = n) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) (y : (N.piece q).val.obj U)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (y : (N.piece q).val.obj U)
     (ζ : freeSections A S p U) :
     freeTensorCoeffPres A S N p q n h U (r • y) ζ =
       r • freeTensorCoeffPres A S N p q n h U y ζ := by
@@ -249,7 +251,7 @@ end Presentation
 
 section PresentationNaturality
 
-variable [HasWeakSheafify J (Type m)] (A : GradedAlgebra.{t, m} (toRingCat J Osharp))
+variable [HasWeakSheafify J (Type m)] (A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (S : SheafOfGradedSets.{m} J) {N N' : LeftGradedModule.{t, m, m} A} (f : N ⟶ N')
 
 /-- The coefficients of `ζ ⊗ y` are natural in the left graded module. -/
@@ -262,7 +264,7 @@ theorem coeffPresAddHom_freeTensorCoeffPres (p q n : ℤ) (h : p + q = n) (U : C
   | hof j s hs x =>
     rw [freeTensorCoeffPres_freeOf, coeffPresAddHom_coeffOf, freeTensorCoeffPres_freeOf]
     refine coeffOf_congr S N'.piece n U j hs hs rfl ?_
-    rw [show homSections (f.app (n - j)) U
+    rw [show Root.SheafOfModules.homSections (f.app (n - j)) U
           (castHom N.piece (freeTensorDeg h j) U (N.smul (p - j) q U x y)) =
         (f.app (n - j)).val.app U
           (castHom N.piece (freeTensorDeg h j) U (N.smul (p - j) q U x y)) from rfl,
@@ -274,7 +276,7 @@ end PresentationNaturality
 section TensorIndexTransport
 
 variable [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
-  {A : GradedAlgebra.{t, m} (toRingCat J Osharp)} (P : GradedModule.{t, m, m} A)
+  {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)} (P : GradedModule.{t, m, m} A)
   (N : LeftGradedModule.{t, m, m} A)
 
 /-- A local section `x ⊗ y` of the relative tensor product with a zero left factor is zero. -/
@@ -312,7 +314,7 @@ section Sheafify
 
 variable [HasWeakSheafify J (Type m)] [HasWeakSheafify J AddCommGrpCat.{m}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
-  (A : GradedAlgebra.{t, m} (toRingCat J Osharp)) (S : SheafOfGradedSets.{m} J)
+  (A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)) (S : SheafOfGradedSets.{m} J)
   (N : LeftGradedModule.{t, m, m} A)
 
 /-! The two local bijectivity instances of `SheafOfModules.freeUnit` are restated for the
@@ -327,14 +329,14 @@ resolution does not reach them. -/
 instance isLocallySurjective_freeUnit_toRingCat (p : ℤ) :
     PresheafOfModules.IsLocallySurjective J (freeUnit A S p) :=
   inferInstanceAs (PresheafOfModules.IsLocallySurjective J
-    (PresheafOfModules.toSheafify (𝟙 (toRingCat J Osharp).obj)
+    (PresheafOfModules.toSheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (CategoryTheory.toSheafify J (coeffPres S A.piece p).presheaf)))
 
 /-- The map from the presentation of `A[S]^p` to its sheafification is locally injective. -/
 instance isLocallyInjective_freeUnit_toRingCat (p : ℤ) :
     PresheafOfModules.IsLocallyInjective J (freeUnit A S p) :=
   inferInstanceAs (PresheafOfModules.IsLocallyInjective J
-    (PresheafOfModules.toSheafify (𝟙 (toRingCat J Osharp).obj)
+    (PresheafOfModules.toSheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (CategoryTheory.toSheafify J (coeffPres S A.piece p).presheaf)))
 
 /-- The bilinear map `A[S]^p × N^q → N[S]^n`, for `p + q = n`: the unique extension to the
@@ -430,7 +432,7 @@ canonical generator of `A[S]` attached to `s`. -/
   _root_.DirectSum.toAddMonoid_of _ _ _
 
 /-- `SheafOfModules.coeffTensorPresAddHom` is linear over `O`. -/
-theorem coeffTensorPresAddHom_smul (n : ℤ) (U : Cᵒᵖ) (r : (toRingCat J Osharp).obj.obj U)
+theorem coeffTensorPresAddHom_smul (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
     (ξ : coeffSections S N.piece n U) :
     coeffTensorPresAddHom A S N n U (r • ξ) = r • coeffTensorPresAddHom A S N n U ξ := by
   induction ξ using coeffSections_induction with
@@ -477,7 +479,7 @@ noncomputable def coeffTensorPres (n : ℤ) :
 noncomputable def coeffTensorFree (n : ℤ) :
     coeffPiece S N.piece n ⟶ RelativeTensor.gradedTensor (freeGradedModule A S) N n :=
   (Adjunction.homEquiv (PresheafOfModules.sheafificationAdjunction
-    (𝟙 (toRingCat J Osharp).obj)) (coeffPres S N.piece n)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)) (coeffPres S N.piece n)
       (RelativeTensor.gradedTensor (freeGradedModule A S) N n)).symm (coeffTensorPres A S N n)
 
 /-- On the image of a section `ξ` of the presentation of `N[S]^n`,
@@ -488,7 +490,7 @@ noncomputable def coeffTensorFree (n : ℤ) :
       coeffTensorPresAddHom A S N n U ξ :=
   (PresheafOfModules.hom_congr_apply
     (PresheafOfModules.sheafificationAdjunction_unit_comp_homEquiv_symm
-      (𝟙 (toRingCat J Osharp).obj)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (N := RelativeTensor.gradedTensor (freeGradedModule A S) N n)
       (coeffTensorPres A S N n)) U ξ).trans rfl
 
@@ -633,7 +635,7 @@ section SheafifyNaturality
 
 variable [HasWeakSheafify J (Type m)] [HasWeakSheafify J AddCommGrpCat.{m}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
-  (A : GradedAlgebra.{t, m} (toRingCat J Osharp)) (S : SheafOfGradedSets.{m} J)
+  (A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)) (S : SheafOfGradedSets.{m} J)
   {N N' : LeftGradedModule.{t, m, m} A} (f : N ⟶ N')
 
 /-- Sheafification is compatible with the maps of presentations of `N[S]`: the morphism of
@@ -641,7 +643,7 @@ pieces induced by a morphism of the coefficients restricts to the morphism of pr
 theorem coeffPieceMap_coeffUnit (n : ℤ) (U : Cᵒᵖ) (ξ : (coeffPres S N.piece n).obj U) :
     (coeffPieceMap S (fun k => f.app k) n).val.app U ((coeffUnit S N.piece n).app U ξ) =
       (coeffUnit S N'.piece n).app U ((coeffPresMap S (fun k => f.app k) n).app U ξ) :=
-  PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (φ := coeffPresMap S (fun k => f.app k) n) U ξ
 
 /-- The coefficient map `A[S]^p × N^q → N[S]^n` is natural in the left graded module `N`. -/
@@ -685,3 +687,4 @@ theorem freeTensorCoeff_naturality (n : ℤ) :
 end SheafifyNaturality
 
 end SheafOfModules
+end Stacks

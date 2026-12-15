@@ -45,15 +45,17 @@ The cartesian chart diagram of `V` is `AlgebraicGeometry.Space.baseChangeChartDi
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
 
 /-- **The chart projection of the direct image is bijective**: it is the projection of a limit
@@ -63,17 +65,17 @@ theorem bijective_chartModProj (N : Modules.{u, u} B S hS X.obj X.property) (V :
     hS Y.obj) :
     Function.Bijective (chartModProj B S hS f hf N V) := by
   have h₁ : Function.Bijective (chartRanApp B S hS f hf
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N).obj V) := by
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N).obj V) := by
     rw [← chartRanAppIso_hom]
     exact (isIso_iff_bijective _).1 inferInstance
   have h₂ : Function.Bijective (((smallEtaleComparisonRanIso B S hS X).hom.app
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N)).hom.app
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N)).hom.app
         (op (chartBaseChange B S hS f V))) := by
     have : IsIso (((smallEtaleComparisonRanIso B S hS X).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N)).hom) :=
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N)).hom) :=
       Functor.map_isIso (sheafToPresheaf (SpacesEtale.topology B S hS X) (Type u))
         ((smallEtaleComparisonRanIso B S hS X).hom.app
-          (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N))
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N))
     exact (isIso_iff_bijective _).1 (NatIso.isIso_app_of_isIso _ _)
   exact h₁.comp h₂
 
@@ -267,3 +269,4 @@ theorem sections_of_isPullback {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

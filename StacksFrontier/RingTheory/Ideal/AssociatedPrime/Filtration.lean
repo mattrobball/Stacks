@@ -52,6 +52,7 @@ isomorphisms; the statement for `M` follows at `k = Fin.last n` via
 
 @[expose] public section
 
+namespace Stacks
 open Submodule
 
 /-- The annihilator (in `R`) of an element `m` of an `R`-module `M`:
@@ -245,3 +246,4 @@ theorem ass_subset_of_filtration
   -- The top stage is all of `M`: transport along `M ≃ₗ[R] ↥(Mfil (Fin.last n))`.
   exact (assPrimes_congr ((Submodule.topEquiv (R := R) (M := M)).symm.trans
     (LinearEquiv.ofEq _ _ htop.symm))).subset.trans (key _)
+end Stacks

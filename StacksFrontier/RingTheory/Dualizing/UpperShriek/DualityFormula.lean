@@ -111,9 +111,10 @@ Derived base change `- ⊗_A^L B` is likewise an arbitrary normalized model, tak
 * [Stacks Project, Tag 0C0G](https://stacks.math.columbia.edu/tag/0C0G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -542,3 +543,4 @@ end
 end Dualizing
 
 end
+end Stacks

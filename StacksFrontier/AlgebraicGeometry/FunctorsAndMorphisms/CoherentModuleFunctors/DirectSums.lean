@@ -41,12 +41,14 @@ the category of quasi-coherent modules on `Y` has arbitrary direct sums for ever
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 
 universe u
 
 namespace AlgebraicGeometry.CoherentModuleFunctors
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Additive functors commuting with filtered colimits commute with direct sums -/
 
@@ -155,14 +157,14 @@ private lemma preservesColimit_discrete_functor_of_additive
   have hcD : IsColimit cD := (IsColimit.precomposeHomEquiv α.symm cG).invFun
     (isColimitOfPreserves G (CoproductsFromFiniteFiltered.isColimitFiniteSubproductsCocone f))
   have : HasColimit Dg' := ⟨⟨cD, hcD⟩⟩
-  let ctgt := Limits.finiteSubsetCoproductCocone K'
+  let ctgt := CategoryTheory.Limits.finiteSubsetCoproductCocone K'
   let cCoprod : Cocone K := Cofan.mk (∐ f) (Sigma.ι f)
   have hmap : IsColimit (G.mapCocone cCoprod) := by
     let e := hcD.coconePointUniqueUpToIso (colimit.isColimit Dg')
     apply IsColimit.ofIsoColimit ctgt.isColimit
     refine Cocone.ext (show ctgt.cocone.pt ≅ (G.mapCocone cCoprod).pt from ?_) ?_
-    · simpa [ctgt, Limits.finiteSubsetCoproductCocone,
-        Limits.finiteSubsetCoconeOfColimit, Dg', cCoprod, cD, cG, csrc,
+    · simpa [ctgt, CategoryTheory.Limits.finiteSubsetCoproductCocone,
+        CategoryTheory.Limits.finiteSubsetCoconeOfColimit, Dg', cCoprod, cD, cG, csrc,
         CoproductsFromFiniteFiltered.finiteSubcoproductsCocone] using e.symm
     intro j
     have hleg : colimit.ι Dg' {j} ≫ e.inv = cD.ι.app {j} :=
@@ -200,21 +202,21 @@ end General
 
 section Additive
 
-variable {X Y : Scheme.{u}} [IsNoetherian X]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
   {F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf} [F.Additive]
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` is additive: it leaves morphisms of `𝒪_X`-modules
 unchanged. -/
-private instance additive_coherentToQuasicoherent (Z : Scheme.{u}) :
+private instance additive_coherentToQuasicoherent (Z : AlgebraicGeometry.Scheme.{u}) :
     (coherentToQuasicoherent Z).Additive :=
   ⟨ObjectProperty.hom_ext _ rfl⟩
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- An extension of an additive functor is additive on the coherent modules: there the
 identification with the original functor transports additivity. -/
 private lemma extension_map_add_of_isCoherent (E : FilteredColimitExtension X Y F)
     {A B : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory}
-    (hA : A.obj.IsCoherent) (hB : B.obj.IsCoherent) (f g : A ⟶ B) :
+    (hA : (Root.SheafOfModules.IsCoherent A.obj)) (hB : (Root.SheafOfModules.IsCoherent B.obj)) (f g : A ⟶ B) :
     E.functor.map (f + g) = E.functor.map f + E.functor.map g :=
   map_add_of_comp_iso E.iso (A := ⟨A.obj, hA⟩) (B := ⟨B.obj, hB⟩) f g
 
@@ -246,13 +248,13 @@ lemma FilteredColimitExtension.additive (E : FilteredColimitExtension X Y F) :
     extension_map_add_at_stage E f g presB filtB hcohB (hcohA i) (presA.ι.app i)
 
 /-- The category of quasi-coherent modules on a scheme has finite biproducts, being abelian. -/
-lemma hasFiniteBiproducts_quasicoherent (Z : Scheme.{u}) :
+lemma hasFiniteBiproducts_quasicoherent (Z : AlgebraicGeometry.Scheme.{u}) :
     HasFiniteBiproducts (SheafOfModules.isQuasicoherent Z.ringCatSheaf).FullSubcategory :=
   HasFiniteBiproducts.of_hasFiniteProducts
 
 /-- The category of quasi-coherent modules on a scheme has all colimits of the scheme's size:
 the inclusion into all modules is coreflective. -/
-lemma hasColimitsOfSize_quasicoherent (Z : Scheme.{u}) :
+lemma hasColimitsOfSize_quasicoherent (Z : AlgebraicGeometry.Scheme.{u}) :
     HasColimitsOfSize.{u, u}
       (SheafOfModules.isQuasicoherent Z.ringCatSheaf).FullSubcategory :=
   have := quasicoherentInclusion_isLeftAdjoint Z
@@ -278,3 +280,4 @@ lemma FilteredColimitExtension.preservesCoproducts (E : FilteredColimitExtension
 end Additive
 
 end AlgebraicGeometry.CoherentModuleFunctors
+end Stacks

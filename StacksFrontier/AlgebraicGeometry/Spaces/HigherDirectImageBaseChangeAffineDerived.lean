@@ -36,6 +36,7 @@ carries the quasi-isomorphism across them and concludes.
 * [Stacks Project, Tag 0736](https://stacks.math.columbia.edu/tag/0736)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
@@ -46,13 +47,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace BaseChangeDiagram
 
@@ -72,8 +74,8 @@ theorem isIso_toposModuleDerivedBaseChangeMap_app_single_of_affine
     [PreservesFiniteColimits (modulePullback B S hS D.g)]
     (hg : IsFlat B S hS D.g.hom)
     (hqc : IsQuasiCompact B S hS D.f.hom) (hqs : IsQuasiSeparated B S hS D.f.hom)
-    (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (chartScheme V₀)]
-    (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀')] :
+    (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀')] :
     IsIso ((toposModuleDerivedBaseChangeMap D.f D.g D.f' D.g' D.isPullback.w).app
       ((DerivedCategory.Plus.singleFunctor (Modules.{u, u} B S hS D.X.obj D.X.property) 0).obj
           D.F)) := by
@@ -104,3 +106,4 @@ end BaseChangeDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

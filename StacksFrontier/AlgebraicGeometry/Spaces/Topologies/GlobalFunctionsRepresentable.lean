@@ -24,15 +24,17 @@ then pullback of global sections.
   represented presheaves induced by a morphism of schemes is pullback of global sections.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Compatible families of regular functions on the scheme charts of the presheaf represented by
 a scheme `W` are the global sections of `W`**: the identity chart is terminal, so a family is
@@ -73,7 +75,7 @@ noncomputable def chartFunctionsYonedaEquiv (W : BigFppfOver B S hS) :
 /-- The ring of global sections of the identity chart of `yoneda W` is `Γ(W, 𝒪_W)`. -/
 lemma chartPresheaf_obj_id (W : BigFppfOver B S hS) :
     (chartPresheaf B S hS (yoneda.obj W)).obj (op (CostructuredArrow.mk (𝟙 (yoneda.obj W)))) =
-      Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj W)) := rfl
+      AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj W)) := rfl
 
 /-- The restriction map of chart functions along the morphism of charts induced by a morphism of
 schemes is pullback of global sections. -/
@@ -82,7 +84,7 @@ lemma chartPresheaf_map_homMk {V W : BigFppfOver B S hS} (g : V ⟶ W) :
         (CostructuredArrow.homMk (S := yoneda) (T := yoneda.obj W)
           (f' := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
           (f := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op := rfl
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op := rfl
 
 /-- **Precomposition of chart functions along the morphism of represented presheaves induced by a
 morphism of schemes is restriction along the induced morphism of identity charts.** -/
@@ -101,3 +103,4 @@ theorem chartFunctionsYonedaEquiv_map {V W : BigFppfOver B S hS} (g : V ⟶ W)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -51,17 +51,19 @@ is representable over `Uᵢ`, through the universe-lifted Stacks 05LA.
 * [Stacks Project, Tag 0GH6](https://stacks.math.columbia.edu/tag/0GH6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped Cardinal
+open scoped _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A discrete valuation point of an étale sheaf over a Noetherian formal spectrum lifts to an
 affine étale chart.** Let `A₀` be a Noetherian adic ring, let `φ : P ⟶ Spf A₀` be representable
@@ -186,7 +188,7 @@ theorem exists_affine_chart_lift_of_isRigSurjective {X Y V : FppfSheaf B S hS} (
   let D₀ := hA₀pres.2.some.quotientSystem
   let eU : U i ≅ formalSpectrum D₀ := hA₀pres.2.some.formalSpectrumIso
   have hsnd := isRepresentableEtale_pullback_snd B S hS a (u i ≫ f) ha
-  let z : formalSpectrum D₂ ⟶ pullback a (u i ≫ f) :=
+  let z : formalSpectrum D₂ ⟶ Limits.pullback a (u i ≫ f) :=
     pullback.lift (formalSpectrumMap hR e₂ ≫ y) x₂ (by rw [hx₂, Category.assoc])
   have hzfst : z ≫ pullback.fst a (u i ≫ f) = formalSpectrumMap hR e₂ ≫ y :=
     pullback.lift_fst _ _ _
@@ -222,3 +224,4 @@ theorem exists_affine_chart_lift_of_isRigSurjective {X Y V : FppfSheaf B S hS} (
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

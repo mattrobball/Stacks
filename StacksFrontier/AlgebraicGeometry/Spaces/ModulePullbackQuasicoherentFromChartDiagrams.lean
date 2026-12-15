@@ -69,15 +69,17 @@ index type in `Type (u + 1)`, which is the universe of the objects of the small 
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The étale scheme charts of `X` carrying an affine chart diagram over `f`, as a family
@@ -107,8 +109,8 @@ turns that into quasi-coherence of the pullback of `f^*F` to the chart space, an
 cover the final object of the small étale site of `X`. -/
 @[stacks 03GA "the pullback functor preserves quasi-coherence"]
 theorem isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite := by
+    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)) := by
   refine isQuasicoherentOnSite_of_coversTop_etaleModulePullback B S hS X
     (affineChartDiagramCharts B S hS f) (coversTop_affineChartDiagramCharts B S hS f) _
     fun i => ?_
@@ -138,3 +140,4 @@ noncomputable def quasicoherentPullbackFunctor (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

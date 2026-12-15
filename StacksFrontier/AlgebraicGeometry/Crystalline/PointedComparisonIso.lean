@@ -78,6 +78,7 @@ the assignment).
 * [Stacks Project, Tag 07HM](https://stacks.math.columbia.edu/tag/07HM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -87,9 +88,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u uI v w
 
@@ -223,3 +224,4 @@ end Iso
 end Crystalline
 
 end
+end Stacks

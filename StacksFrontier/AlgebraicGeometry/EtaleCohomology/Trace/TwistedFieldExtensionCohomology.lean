@@ -27,7 +27,7 @@ derived category, which is therefore a local instance here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -47,22 +47,22 @@ private theorem map_square_twisted {C D : Type*} [Category* C] [Category* D] (G 
     G.map a ≫ G.map b = G.map c ≫ G.map d := by
   rw [← G.map_comp, ← G.map_comp, h]
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 section Levels
 
 variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
-  [Module.Finite k k'] [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
+  [Module.Finite k k'] [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj]
 
 /-- **The identification of the levels of `g⁻¹F` with the inverse images of the levels of `F` is
 natural in `F`.** -/
@@ -87,10 +87,10 @@ public theorem padicComplexFieldExtensionIso_hom_naturality {F G : LAdicSheaf.{u
 end Levels
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra k' kbar] [IsScalarTower k k' kbar]
-  [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj] (i : ℤ)
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj] (i : ℤ)
 
 omit [Fintype k] [Fintype k'] in
 /-- The finite-level identification is natural in the sheaf. -/

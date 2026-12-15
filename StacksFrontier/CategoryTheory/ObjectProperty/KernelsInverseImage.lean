@@ -38,6 +38,7 @@ functor is assumed here, and nothing is required of it beyond exactness in the r
 direction.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,6 +46,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v v' u u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   [HasZeroMorphisms C] [HasZeroMorphisms D]
@@ -71,3 +73,4 @@ instance IsClosedUnderCokernels.inverseImage [P.IsClosedUnderCokernels]
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

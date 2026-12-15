@@ -27,6 +27,7 @@ contraction lowers the filtration by one while the differential raises it by one
   `I ^ n • K_j`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -35,6 +36,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- Contraction against the variable `e`: the `A`-linear map `⋀^j → ⋀^(j+1)` sending `X^m • e_s`
 to `(X^m / X e) • (e ∧ e_s)`, where `X^m / X e` is `variableDivX A E e (X^m)`. -/
@@ -538,7 +540,7 @@ lemma variableKoszulFiltration_smul_mem
           variableKoszulTermBasis A E j p.val =
           a • variableKoszulTermBasis A E j (m + p.val.1, p.val.2) := by
         rw [variableKoszulTermBasis_apply, variableKoszulTermBasis_apply]
-        simp only [coe_basisMonomials, exteriorPower.coe_basis, Finsupp.coe_basisSingleOne]
+        simp only [_root_.MvPolynomial.coe_basisMonomials, exteriorPower.coe_basis, Finsupp.coe_basisSingleOne]
         rw [← algebraMap_smul (MvPolynomial E A) a]
         simp [smul_smul, MvPolynomial.C_mul_monomial]
       rw [heq]
@@ -681,3 +683,4 @@ lemma variableKoszul_d_maps_filtration
 end MvPolynomial
 
 end
+end Stacks

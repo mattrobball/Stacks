@@ -58,7 +58,7 @@ open Stacks.Cohomology.DerivedLimitAcyclic (cohomologyPresheafComparison
   isIso_evaluation_cohomologyPresheafComparison cokernelInverseSystemDifferenceIso
   mapCokernelInverseSystemDifferenceIso isIso_map_unit_app)
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [IsGrothendieckAbelian.{g} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
@@ -290,7 +290,7 @@ theorem isIso_sheafification_map_limitComparisonPresheaf
             K.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang
           (DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hedge : ∀ U, B U → ∀ (m : ℤ) (n : ℕ),
       IsIso ((hypercohomologyEdge (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U m).app
         (K.obj ⟨n⟩)))
@@ -330,7 +330,7 @@ theorem isIso_cohomologyLimitComparison
             K.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang
           (DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hedge : ∀ U, B U → ∀ (m : ℤ) (n : ℕ),
       IsIso ((hypercohomologyEdge (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U m).app
         (K.obj ⟨n⟩)))
@@ -411,9 +411,9 @@ theorem cohomology_isLimit_of_isDerivedLimit_of_acyclic_cover
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (L : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
-    (hL : IsDerivedLimit K L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L)
     (B : ObjectProperty X.C)
-    (hB : X.J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hacyclic : ∀ U, B U → ∀ q : ℤ, ∀ n : ℕ, ∀ r : ℕ, 0 < r →
       IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (op U)).rightDerived r).obj
@@ -478,9 +478,9 @@ theorem isLimit_cohomology_of_isDerivedLimit
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (L : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
-    (hL : IsDerivedLimit K L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L)
     (B : ObjectProperty X.C)
-    (hB : X.J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hacyclic : ∀ U, B U → ∀ q : ℤ, ∀ n : ℕ, ∀ r : ℕ, 0 < r →
       IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (op U)).rightDerived r).obj

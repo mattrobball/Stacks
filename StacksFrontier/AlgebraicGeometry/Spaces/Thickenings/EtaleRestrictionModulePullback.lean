@@ -29,18 +29,20 @@ of Stacks 03LV is the identity on sections, so the two shapes are the same funct
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U X : AlgebraicSpaces B S hS} (a : U ⟶ X) (ha : IsEtale B S hS a.hom)
 
 /-- **The identification `a⁻¹𝒪_X ≅ 𝒪_U` of Stacks 03LV is the identity on sections.** It is the
@@ -98,3 +100,4 @@ def modulePullbackIsoEtaleRestrictionModule :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

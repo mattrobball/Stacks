@@ -202,7 +202,7 @@ theorem chartRingHom_chartT :
   change SymPow.symAlgMap (sectionsSplit 𝒞 V).toLinearMap
     (AffinePieces.symSectionRingEquiv (module 𝒞) hV (bundlePieces (module 𝒞))
       (DirectSum.of ((symAlg 𝒞).sectionPieces V) 1
-        ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
           ((module 𝒞).presheaf.map (homOfLE le_top).op (sectionT 𝒞))))) = _
   rw [AffinePieces.symSectionRingEquiv_of_symmetricAlgebraGen, SymPow.symAlgMap_ι,
     LinearEquiv.coe_toLinearMap, sectionsSplit_sectionT]
@@ -216,7 +216,7 @@ theorem chartRingInv_adjoinedGen :
 
 /-- A homogeneous localization is unchanged by mapping along a graded ring homomorphism and back
 along a left inverse of it. -/
-theorem _root_.HomogeneousLocalization.map_map_of_leftInverse {ι A B σ τ : Type*}
+theorem _root_.Stacks.HomogeneousLocalization.map_map_of_leftInverse {ι A B σ τ : Type*}
     [AddCommMonoid ι] [DecidableEq ι] [CommRing A] [CommRing B] [SetLike σ A] [SetLike τ B]
     [AddSubgroupClass σ A] [AddSubgroupClass τ B] {𝒜 : ι → σ} {ℬ : ι → τ} [GradedRing 𝒜]
     [GradedRing ℬ] {P : Submonoid A} {Q : Submonoid B} (g : 𝒜 →+*ᵍ ℬ) (g' : ℬ →+*ᵍ 𝒜)
@@ -252,7 +252,7 @@ theorem powers_adjoinedGen_le_comap :
   rw [map_pow, chartRingInv_adjoinedGen]
 
 /-- Mapping a fraction `x / f ^ n` along a graded ring homomorphism. -/
-theorem _root_.HomogeneousLocalization.map_away_mk {ι A B σ τ : Type*}
+theorem _root_.Stacks.HomogeneousLocalization.map_away_mk {ι A B σ τ : Type*}
     [AddCommMonoid ι] [DecidableEq ι] [CommRing A] [CommRing B] [SetLike σ A] [SetLike τ B]
     [AddSubgroupClass σ A] [AddSubgroupClass τ B] {𝒜 : ι → σ} {ℬ : ι → τ} [GradedRing 𝒜]
     [GradedRing ℬ] (g : 𝒜 →+*ᵍ ℬ) {f : A} {f' : B} (hff' : g f = f') {d : ι} (hf : f ∈ 𝒜 d)
@@ -297,7 +297,7 @@ def chartAwayEquiv :
 /-- The degree-one element of `Γ(V, Sym^*(𝒞)[T])` attached to a section `m` of `𝒞` over `V`. -/
 def chartE (m : Γ(𝒞, V)) : (symAlg 𝒞).grading V 1 :=
   ⟨DirectSum.of ((symAlg 𝒞).sectionPieces V) 1
-      ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
         (Scheme.Modules.Hom.app (inl 𝒞) V m)),
     (symAlg 𝒞).of_mem_grading V _⟩
 

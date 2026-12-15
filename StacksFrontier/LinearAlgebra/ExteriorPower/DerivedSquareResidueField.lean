@@ -97,7 +97,7 @@ variable {V V' Z V₀ V₀' : Type*} [AddCommGroup V] [Module A V] [AddCommGroup
 
 /-- In an exact sequence `V →a V' →b Z →d V₀ →a₀ V₀'`, the length of `Z` is the length of the
 cokernel of `a` plus the length of the kernel of `a₀`. -/
-theorem length_eq_length_quotient_range_add_length_ker (hab : Function.Exact a b)
+theorem _root_.Stacks.Module.length_eq_length_quotient_range_add_length_ker (hab : Function.Exact a b)
     (hbd : Function.Exact b d) (hda : Function.Exact d a₀) :
     length A Z = length A (V' ⧸ LinearMap.range a) + length A (LinearMap.ker a₀) := by
   rw [length_eq_add_of_exact (LinearMap.ker d).subtype d.rangeRestrict
@@ -107,7 +107,7 @@ theorem length_eq_length_quotient_range_add_length_ker (hab : Function.Exact a b
 
 /-- In an exact sequence `V →a V' →b Z` with `Z` of finite length, the cokernel of `a` has finite
 length. -/
-theorem isFiniteLength_quotient_range_of_exact (hab : Function.Exact a b)
+theorem _root_.Stacks.Module.isFiniteLength_quotient_range_of_exact (hab : Function.Exact a b)
     (hZ : IsFiniteLength A Z) : IsFiniteLength A (V' ⧸ LinearMap.range a) := by
   rw [← LinearMap.exact_iff.mp hab]
   exact IsFiniteLength.of_injective (f := (LinearMap.range b).subtype ∘ₗ
@@ -116,7 +116,7 @@ theorem isFiniteLength_quotient_range_of_exact (hab : Function.Exact a b)
 
 /-- In an exact sequence `Z →d V₀ →a₀ V₀'` with `Z` of finite length, the kernel of `a₀` has
 finite length. -/
-theorem isFiniteLength_ker_of_exact (hda : Function.Exact d a₀) (hZ : IsFiniteLength A Z) :
+theorem _root_.Stacks.Module.isFiniteLength_ker_of_exact (hda : Function.Exact d a₀) (hZ : IsFiniteLength A Z) :
     IsFiniteLength A (LinearMap.ker a₀) := by
   rw [LinearMap.exact_iff.mp hda]
   exact IsFiniteLength.of_surjective hZ d.surjective_rangeRestrict
@@ -125,12 +125,12 @@ end Spot
 
 /-- For a linear map `g : M → N` between modules of finite length, the length of the cokernel
 minus the length of the kernel is `length N - length M`. -/
-theorem toNat_length_quotient_range_sub_toNat_length_ker {M N : Type*} [AddCommGroup M]
+theorem _root_.Stacks.Module.toNat_length_quotient_range_sub_toNat_length_ker {M N : Type*} [AddCommGroup M]
     [Module A M] [AddCommGroup N] [Module A N] (g : M →ₗ[A] N) (hM : IsFiniteLength A M)
     (hN : IsFiniteLength A N) :
     ((length A (N ⧸ LinearMap.range g)).toNat : ℤ) - ((length A (LinearMap.ker g)).toNat : ℤ) =
       ((length A N).toNat : ℤ) - ((length A M).toNat : ℤ) := by
-  have h₁ := lengthToNat_eq_ker_add_range g hM
+  have h₁ := Stacks.Module.lengthToNat_eq_ker_add_range g hM
   have h₂ : length A N = length A (LinearMap.range g) + length A (N ⧸ LinearMap.range g) :=
     length_eq_add_of_exact (LinearMap.range g).subtype (LinearMap.range g).mkQ
       (Submodule.subtype_injective _) (Submodule.mkQ_surjective _)
@@ -144,7 +144,7 @@ theorem toNat_length_quotient_range_sub_toNat_length_ker {M N : Type*} [AddCommG
 
 /-- A telescoping identity: if `z₀ = c₀` and `zᵢ₊₁ = cᵢ₊₁ + kᵢ`, then the alternating sum of the
 `zᵢ` for `i ≤ m` is that of the `cᵢ - kᵢ` plus the boundary term `(-1)ᵐ kₘ`. -/
-private theorem sum_range_succ_neg_one_pow_mul_telescope (z c k : ℕ → ℤ) (h0 : z 0 = c 0)
+private theorem _root_.Stacks.Module.sum_range_succ_neg_one_pow_mul_telescope (z c k : ℕ → ℤ) (h0 : z 0 = c 0)
     (hs : ∀ i, z (i + 1) = c (i + 1) + k i) (m : ℕ) :
     ∑ i ∈ Finset.range (m + 1), (-1 : ℤ) ^ i * z i =
       ∑ i ∈ Finset.range (m + 1), (-1 : ℤ) ^ i * (c i - k i) + (-1) ^ m * k m := by
@@ -162,7 +162,7 @@ private theorem sum_range_succ_neg_one_pow_mul_telescope (z c k : ℕ → ℤ) (
 
 No finiteness is assumed on the `Vᵢ` and `V'ᵢ`: the kernels and cokernels of the `aᵢ` have finite
 length because they are a quotient and a submodule of the `Zᵢ`. -/
-theorem sum_range_neg_one_pow_mul_length_eq_sum_index {V V' Z : ℕ → ModuleCat.{v} A}
+theorem _root_.Stacks.Module.sum_range_neg_one_pow_mul_length_eq_sum_index {V V' Z : ℕ → ModuleCat.{v} A}
     (a : ∀ i, V i ⟶ V' i) (b : ∀ i, V' i ⟶ Z i) (d : ∀ i, Z (i + 1) ⟶ V i)
     (hab : ∀ i, Function.Exact (a i).hom (b i).hom)
     (hbd : ∀ i, Function.Exact (b (i + 1)).hom (d i).hom)
@@ -175,15 +175,15 @@ theorem sum_range_neg_one_pow_mul_length_eq_sum_index {V V' Z : ℕ → ModuleCa
   have hsucc : ∀ i, length A (Z (i + 1)) =
       length A (V' (i + 1) ⧸ LinearMap.range (a (i + 1)).hom) +
         length A (LinearMap.ker (a i).hom) := fun i =>
-    length_eq_length_quotient_range_add_length_ker (hab (i + 1)) (hbd i) (hda i)
+    Stacks.Module.length_eq_length_quotient_range_add_length_ker (hab (i + 1)) (hbd i) (hda i)
   have hfin : ∀ i, length A (Z (i + 1)) ≠ ⊤ := fun i => length_ne_top_iff.2 (hZ (i + 1))
   cases n with
   | zero => simp
   | succ m =>
-    rw [sum_range_succ_neg_one_pow_mul_telescope (fun i => ((length A (Z i)).toNat : ℤ))
+    rw [Stacks.Module.sum_range_succ_neg_one_pow_mul_telescope (fun i => ((length A (Z i)).toNat : ℤ))
       (fun i => ((length A (V' i ⧸ LinearMap.range (a i).hom)).toNat : ℤ))
       (fun i => ((length A (LinearMap.ker (a i).hom)).toNat : ℤ))
-      (by rw [Module.length_eq_length_quotient_range_of_surjective _ _ hb
+      (by rw [Stacks.Module.length_eq_length_quotient_range_of_surjective _ _ hb
         (LinearMap.exact_iff.mp (hab 0)).symm])
       (fun i => by
         have h := hfin i
@@ -199,7 +199,7 @@ theorem sum_range_neg_one_pow_mul_length_eq_sum_index {V V' Z : ℕ → ModuleCa
 /-- **The index of multiplication by a square.** On a module where multiplication by `c` has
 kernel and cokernel of finite length, multiplication by `c²` has index twice that of
 multiplication by `c`. -/
-theorem lengthIndex_smul_pow_two {M : Type*} [AddCommGroup M] [Module A M] (c : A)
+theorem _root_.Stacks.Module.lengthIndex_smul_pow_two {M : Type*} [AddCommGroup M] [Module A M] (c : A)
     (hk : IsFiniteLength A (LinearMap.ker (c • LinearMap.id : M →ₗ[A] M)))
     (hq : IsFiniteLength A (M ⧸ LinearMap.range (c • LinearMap.id : M →ₗ[A] M))) :
     ((length A (M ⧸ LinearMap.range (c ^ 2 • LinearMap.id : M →ₗ[A] M))).toNat : ℤ) -
@@ -210,9 +210,9 @@ theorem lengthIndex_smul_pow_two {M : Type*} [AddCommGroup M] [Module A M] (c : 
       c ^ 2 • LinearMap.id := by
     ext x
     simp [pow_two, mul_smul]
-  obtain ⟨hk₂, hq₂⟩ := finiteLength_kernel_cokernel_comp (c • LinearMap.id : M →ₗ[A] M)
+  obtain ⟨hk₂, hq₂⟩ := Stacks.Module.finiteLength_kernel_cokernel_comp (c • LinearMap.id : M →ₗ[A] M)
     (c • LinearMap.id) hk hq hk hq
-  have h := lengthIndex_comp (c • LinearMap.id : M →ₗ[A] M) (c • LinearMap.id) hk hq hk hk₂ hq₂
+  have h := Stacks.Module.lengthIndex_comp (c • LinearMap.id : M →ₗ[A] M) (c • LinearMap.id) hk hq hk hk₂ hq₂
   rw [hcomp] at h
   rw [h]
   ring
@@ -224,7 +224,7 @@ end Module
 /-- Two simple modules over a local ring are isomorphic: both are isomorphic to the residue
 field. -/
 @[sga "3 VIIB 0.2.1" "special case"]
-theorem IsLocalRing.nonempty_linearEquiv_of_isSimpleModule {R : Type*} [CommRing R]
+theorem _root_.Stacks.IsLocalRing.nonempty_linearEquiv_of_isSimpleModule {R : Type*} [CommRing R]
     [IsLocalRing R] (M N : Type*) [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [IsSimpleModule R M] [IsSimpleModule R N] : Nonempty (M ≃ₗ[R] N) := by
   obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.1 ‹IsSimpleModule R M›
@@ -235,7 +235,7 @@ theorem IsLocalRing.nonempty_linearEquiv_of_isSimpleModule {R : Type*} [CommRing
 
 /-- **`(R ⧸ J) ⧸ f(R ⧸ J)` is the residue field.** If `J` is an ideal and `f` an element of a local
 ring `R` with `J + (f) = 𝔪`, then `(R ⧸ J) ⧸ f(R ⧸ J)` is a simple `R`-module. -/
-theorem IsLocalRing.isSimpleModule_quotient_smul_top {R : Type*} [CommRing R] [IsLocalRing R]
+theorem _root_.Stacks.IsLocalRing.isSimpleModule_quotient_smul_top {R : Type*} [CommRing R] [IsLocalRing R]
     {J : Ideal R} {f : R} (h : J ⊔ Ideal.span {f} = maximalIdeal R) :
     IsSimpleModule R ((R ⧸ J) ⧸ Ideal.span {f} • (⊤ : Submodule R (R ⧸ J))) := by
   let π : R →ₗ[R] (R ⧸ J) ⧸ Ideal.span {f} • (⊤ : Submodule R (R ⧸ J)) :=
@@ -268,10 +268,10 @@ theorem IsLocalRing.isSimpleModule_quotient_smul_top {R : Type*} [CommRing R] [I
 
 /-- An `S`-module which is simple as an `R`-module, for a surjective ring map `R → S`, is a simple
 `S`-module: the two lengths agree. -/
-theorem ModuleCat.isSimpleModule_of_isSimpleModule_restrictScalars {R S : Type*} [CommRing R]
+theorem _root_.Stacks.ModuleCat.isSimpleModule_of_isSimpleModule_restrictScalars {R S : Type*} [CommRing R]
     [CommRing S] (φ : R →+* S) (hφ : Function.Surjective φ) (M : ModuleCat S)
     [h : IsSimpleModule R ((ModuleCat.restrictScalars φ).obj M)] : IsSimpleModule S M := by
-  rw [← Module.length_eq_one_iff, ← length_restrictScalars_eq_of_surjective R S φ hφ M]
+  rw [← Module.length_eq_one_iff, ← Stacks.length_restrictScalars_eq_of_surjective R S φ hφ M]
   exact (Module.length_eq_one_iff (M := (ModuleCat.restrictScalars φ).obj M)).2 h
 
 /-! ### A regular system of parameters, split off its last element -/
@@ -285,9 +285,9 @@ variable {R : Type u} [CommRing R] [IsRegularLocalRing R]
 `f` which is regular on `R ⧸ (y₁, …, y_c)` and such that `R ⧸ (f)` is regular local of dimension
 `c`. Take a minimal set of generators of the maximal ideal: it is a regular sequence in any
 order, and each of its quotients by an initial segment is regular local ([Stacks, Tag 00NQ]). -/
-theorem exists_isKoszulRegular_isSMulRegular_of_ringKrullDim_eq_succ {c : ℕ}
+theorem _root_.Stacks.IsRegularLocalRing.exists_isKoszulRegular_isSMulRegular_of_ringKrullDim_eq_succ {c : ℕ}
     (hc : ringKrullDim R = (c + 1 : ℕ)) :
-    ∃ (y : Fin c → R) (f : R), Koszul.IsKoszulRegular y ∧
+    ∃ (y : Fin c → R) (f : R), Stacks.Koszul.IsKoszulRegular y ∧
       Ideal.span (Set.range y) ⊔ Ideal.span {f} = maximalIdeal R ∧ f ∈ nonZeroDivisors R ∧
       IsSMulRegular (R ⧸ Ideal.span (Set.range y)) f ∧
       IsRegularLocalRing (R ⧸ Ideal.span {f}) ∧ ringKrullDim (R ⧸ Ideal.span {f}) = c := by
@@ -317,7 +317,7 @@ theorem exists_isKoszulRegular_isSMulRegular_of_ringKrullDim_eq_succ {c : ℕ}
   have hlen' : (f :: l).length = (maximalIdeal R).spanFinrank := by
     rw [← hlen, hxs]
     simp
-  have H := (isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay R).1
+  have H := (Stacks.IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay R).1
   obtain ⟨hreg, -⟩ := H _ hgen hlen
   obtain ⟨hreg', hquot'⟩ := H _ hgen' hlen'
   obtain ⟨hloc, hdim⟩ := hquot' 1 (by simp)
@@ -335,14 +335,14 @@ theorem exists_isKoszulRegular_isSMulRegular_of_ringKrullDim_eq_succ {c : ℕ}
     rw [← hofList, ← Ideal.ofList_singleton, ← Ideal.ofList_append, ← hxs, hgen]
   subst hl
   refine ⟨l.get, f, ?_, hmax, ?_, hfl, hloc, ?_⟩
-  · refine (Koszul.isKoszulRegularOn_and_isKoszulRegular_of_regular (M := R)).2.2 ?_
+  · refine (Stacks.Koszul.isKoszulRegularOn_and_isKoszulRegular_of_regular (M := R)).2.2 ?_
     rw [List.ofFn_get]
     refine ⟨hlw, fun h => ?_⟩
     rw [hsmul] at h
     have hle : Ideal.span (Set.range l.get) ≤ maximalIdeal R := hmax ▸ le_sup_left
     rw [← h] at hle
     exact (maximalIdeal.isMaximal R).ne_top (top_le_iff.1 hle)
-  · have := IsRegularLocalRing.isDomain R
+  · have := Stacks.IsRegularLocalRing.isDomain R
     refine mem_nonZeroDivisors_of_ne_zero fun h0 => ?_
     have h1 : f • (1 : R) = f • (0 : R) := by simp [h0]
     exact one_ne_zero (hfR h1)
@@ -364,7 +364,7 @@ end IsRegularLocalRing
 
 namespace Stacks.DerivedSquare
 
-open SimplicialProjectiveResolution AlgebraicTopology Opposite Simplicial
+open SimplicialProjectiveResolution _root_.AlgebraicTopology Opposite Simplicial
 
 section General
 
@@ -602,7 +602,7 @@ end General
 
 /-- If `y` is Koszul-regular in a local ring and `X` is a simple module, then
 `length Torᵢ(R ⧸ (y), X) = (c choose i)`. -/
-private theorem _root_.IsLocalRing.length_tor_quotient_of_isSimpleModule {R : Type u} [CommRing R]
+private theorem _root_.Stacks.IsLocalRing.length_tor_quotient_of_isSimpleModule {R : Type u} [CommRing R]
     [IsLocalRing R] {c : ℕ} (y : Fin c → R) (hy : Koszul.IsKoszulRegular y)
     (hle : Ideal.span (Set.range y) ≤ maximalIdeal R) (X : Type u) [AddCommGroup X] [Module R X]
     [IsSimpleModule R X] (i : ℕ) :
@@ -613,7 +613,7 @@ private theorem _root_.IsLocalRing.length_tor_quotient_of_isSimpleModule {R : Ty
   · rw [Module.length_eq_one R X, mul_one]
 
 /-- An alternating sum of binomial coefficients `c.choose i` over `i < n`, for `c < n`. -/
-private theorem _root_.Int.alternating_sum_range_choose_of_lt {c n : ℕ} (h : c < n) :
+private theorem _root_.Stacks.Int.alternating_sum_range_choose_of_lt {c n : ℕ} (h : c < n) :
     ∑ i ∈ Finset.range n, ((-1) ^ i * c.choose i : ℤ) = if c = 0 then 1 else 0 := by
   rw [Finset.eventually_constant_sum (N := c + 1) (fun i hi => by
     rw [Nat.choose_eq_zero_of_lt (by omega)]

@@ -38,21 +38,23 @@ change of `g`, so its direct image commutes with base change, by [Stacks, Tag 0E
 * [Stacks Project, Tag 0GF0](https://stacks.math.columbia.edu/tag/0GF0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Z ⟶ Y)
 
 /-- The base change `X ×_Y (Z ×_Y Z ×_Y Z) ⟶ X ×_Y (Z ×_Y Z)` of the projection
 `Z ×_Y Z ×_Y Z ⟶ Z ×_Y Z` onto the first two factors. -/
 abbrev coverBaseChangeProj :
-    pullback f (pullback.fst (pullback.fst g g ≫ g) g ≫ pullback.fst g g ≫ g) ⟶
-      pullback f (pullback.fst g g ≫ g) :=
+    Limits.pullback f (pullback.fst (pullback.fst g g ≫ g) g ≫ pullback.fst g g ≫ g) ⟶
+      Limits.pullback f (pullback.fst g g ≫ g) :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ pullback.fst (pullback.fst g g ≫ g) g)
     (by rw [Category.assoc]; exact pullback.condition)
 
@@ -72,7 +74,7 @@ variable {B f g}
 
 /-- A morphism property stable under base change holds for `pullback.fst t g` if it holds for `g`.
 -/
-private lemma inclusion_map_pullback_fst {P : MorphismProperty Scheme.{u}}
+private lemma inclusion_map_pullback_fst {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange] (hg : P (B.inclusion.map g)) {T : B.Scheme} (t : T ⟶ Y) :
     P (B.inclusion.map (pullback.fst t g)) :=
   MorphismProperty.of_isPullback
@@ -94,12 +96,12 @@ lemma smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_baseChange
     (hZZ : (smallEtaleSheafInverseImageDescentFunctor B
       (pullback.snd f (pullback.fst g g ≫ g))).IsEquivalence) :
     (smallEtaleSheafInverseImageDescentFunctor B f).IsEquivalence := by
-  refine Pseudofunctor.isEquivalence_toDescentData_of_baseChange f g hg
-    (fun T t ↦ Pseudofunctor.isPrestackFor_pullback_of_equivalence _ (fun _ : Unit ↦ g) t
-      (fun _ ↦ pullback t g) (fun _ ↦ pullback.fst t g) (fun _ ↦ pullback.snd t g)
+  refine CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_baseChange f g hg
+    (fun T t ↦ CategoryTheory.Pseudofunctor.isPrestackFor_pullback_of_equivalence _ (fun _ : Unit ↦ g) t
+      (fun _ ↦ Limits.pullback t g) (fun _ ↦ pullback.fst t g) (fun _ ↦ pullback.snd t g)
       (fun _ ↦ IsPullback.of_hasPullback t g) (heff t)) hZ hZZ ?_
   intro M N u v huv
-  refine Pseudofunctor.eq_of_map_eq_of_isIso_mateEquiv (isPullback_coverBaseChangeProj B f g).w
+  refine CategoryTheory.Pseudofunctor.eq_of_map_eq_of_isIso_mateEquiv (isPullback_coverBaseChangeProj B f g).w
     (smallEtaleSheafPseudofunctorAdjunction B _) (smallEtaleSheafPseudofunctorAdjunction B _)
     ?_ (fun a b h ↦ (smallEtaleSheafInverseImageDescentFunctor B
       (pullback.snd f (pullback.fst g g ≫ g))).map_injective
@@ -119,33 +121,33 @@ to descent data for `{X ⟶ Y}`. -/
 @[stacks 0GF1]
 public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_baseChange_of_surjective
     (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Z ⟶ Y)
-    [Surjective (B.inclusion.map g)]
-    (hg : IsIntegralHom (B.inclusion.map g) ∨ IsProper (B.inclusion.map g))
+    [AlgebraicGeometry.Surjective (B.inclusion.map g)]
+    (hg : AlgebraicGeometry.IsIntegralHom (B.inclusion.map g) ∨ AlgebraicGeometry.IsProper (B.inclusion.map g))
     (hZ : (smallEtaleSheafDescentFunctor B (pullback.snd f g)).IsEquivalence)
     (hZZ : (smallEtaleSheafDescentFunctor B
       (pullback.snd f (pullback.fst g g ≫ g))).IsEquivalence) :
     (smallEtaleSheafDescentFunctor B f).IsEquivalence := by
   have := preservesPullbacks_bigEtaleSiteInclusion B
   rw [isEquivalence_smallEtaleSheafDescentFunctor_iff] at hZ hZZ ⊢
-  have hsurj : ∀ ⦃T : B.Scheme⦄ (t : T ⟶ Y), Surjective (B.inclusion.map (pullback.fst t g)) :=
-    fun _ t ↦ inclusion_map_pullback_fst (P := @Surjective) ‹_› t
+  have hsurj : ∀ ⦃T : B.Scheme⦄ (t : T ⟶ Y), AlgebraicGeometry.Surjective (B.inclusion.map (pullback.fst t g)) :=
+    fun _ t ↦ inclusion_map_pullback_fst (P := @AlgebraicGeometry.Surjective) ‹_› t
   have sq := B.inclusion.map_isPullback (isPullback_coverBaseChangeProj B f g)
   have hdesc :=
     smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_surjective_proper_of_properBaseChange
   rcases hg with hg | hg
-  · have hint : ∀ ⦃T : B.Scheme⦄ (t : T ⟶ Y), IsIntegralHom (B.inclusion.map (pullback.fst t g)) :=
-      fun _ t ↦ inclusion_map_pullback_fst (P := @IsIntegralHom) ‹_› t
+  · have hint : ∀ ⦃T : B.Scheme⦄ (t : T ⟶ Y), AlgebraicGeometry.IsIntegralHom (B.inclusion.map (pullback.fst t g)) :=
+      fun _ t ↦ inclusion_map_pullback_fst (P := @AlgebraicGeometry.IsIntegralHom) ‹_› t
     have := hint (pullback.fst g g ≫ g)
     refine smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_baseChange
       (smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_isIntegralHom_of_surjective B g)
       (fun _ t ↦ have := hsurj t; have := hint t
         smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_isIntegralHom_of_surjective B _)
       (fun N ↦ isIso_smallEtaleBaseChangeNatTrans_app_of_isIntegralHom B _ _ _ _ sq _ N) hZ hZZ
-  · have hprop : ∀ ⦃T : B.Scheme⦄ (t : T ⟶ Y), IsProper (B.inclusion.map (pullback.fst t g)) :=
-      fun _ t ↦ inclusion_map_pullback_fst (P := @IsProper) ‹_› t
+  · have hprop : ∀ ⦃T : B.Scheme⦄ (t : T ⟶ Y), AlgebraicGeometry.IsProper (B.inclusion.map (pullback.fst t g)) :=
+      fun _ t ↦ inclusion_map_pullback_fst (P := @AlgebraicGeometry.IsProper) ‹_› t
     have := hprop (pullback.fst g g ≫ g)
-    have h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
-        (f' : X' ⟶ Y') (sq : IsPullback g' f' f g), IsProper f →
+    have h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
+        (f' : X' ⟶ Y') (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
           IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w) :=
       fun f g g' f' sq _ ↦ Stacks.EtaleCohomology.isIso_smallEtaleSetBaseChange_of_isProper
         f g g' f' sq
@@ -159,3 +161,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_baseChange_of_surj
 end AlgebraicGeometry
 
 end
+end Stacks

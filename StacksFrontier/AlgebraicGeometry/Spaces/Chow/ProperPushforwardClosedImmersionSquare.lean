@@ -98,13 +98,15 @@ Stacks 0EP2 is stated for proper morphisms and that is what is transported.
 * [Stacks Project, Tag 0EP2](https://stacks.math.columbia.edu/tag/0EP2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -112,7 +114,7 @@ attribute [local instance] pointTopology
 
 section ClosedImmersion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The morphism to `X` from the spectrum of the residue field of `Y` at a point, along a closed
@@ -459,3 +461,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

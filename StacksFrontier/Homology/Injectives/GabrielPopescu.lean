@@ -87,22 +87,22 @@ private noncomputable def homotopyAdjunction
     L.mapHomotopyCategory (ComplexShape.up ℤ) ⊣
       R.mapHomotopyCategory (ComplexShape.up ℤ) where
   unit := Quotient.natTransLift _
-    (Functor.whiskerRight (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit
+    (Functor.whiskerRight ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)))
   counit := Quotient.natTransLift _
-    (Functor.whiskerRight (adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit
+    (Functor.whiskerRight ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit
       (HomotopyCategory.quotient B (ComplexShape.up ℤ)))
   left_triangle_components := by
     rintro ⟨X⟩
     exact ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map_comp _ _).symm.trans
-      ((congrArg _ ((adj.mapHomologicalComplex
-        (ComplexShape.up ℤ)).left_triangle_components X)).trans
+      ((congrArg _ (((CategoryTheory.Adjunction.mapHomologicalComplex adj
+        (ComplexShape.up ℤ))).left_triangle_components X)).trans
         ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map_id _))
   right_triangle_components := by
     rintro ⟨Y⟩
     exact ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map_comp _ _).symm.trans
-      ((congrArg _ ((adj.mapHomologicalComplex
-        (ComplexShape.up ℤ)).right_triangle_components Y)).trans
+      ((congrArg _ (((CategoryTheory.Adjunction.mapHomologicalComplex adj
+        (ComplexShape.up ℤ))).right_triangle_components Y)).trans
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map_id _))
 
 /-- The counit of the descended adjunction is, at the homotopy class of a complex, the homotopy
@@ -114,7 +114,7 @@ private lemma homotopyAdjunction_counit_app
   (homotopyAdjunction adj).counit.app
         ((HomotopyCategory.quotient B _).obj I) =
       (HomotopyCategory.quotient B _).map
-        ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app I) := rfl
+        (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app I) := rfl
 
 /-- A quasi-isomorphism into a K-injective complex is a terminal object of the category of
 quasi-isomorphisms out of its source: any other quasi-isomorphism out of that source maps to
@@ -163,7 +163,7 @@ lemma coneOfInvertedMorphisms_isLeftDerivedValueAt
     {A : Type*} {B : Type*} [Category A] [Category B]
     (F : CategoryTheory.Functor A B) (W : MorphismProperty A)
     [W.ContainsIdentities] (hF : W.IsInvertedBy F) (X : A) :
-    F.IsLeftDerivedValueAt W X (coneOfInvertedMorphisms F W hF X) := by
+    (CategoryTheory.Functor.IsLeftDerivedValueAt F W X (coneOfInvertedMorphisms F W hF X)) := by
   let s₀ : W.Over ⊤ X := MorphismProperty.Over.mk ⊤ (𝟙 X) (MorphismProperty.id_mem W X)
   let v : ∀ s : W.Over ⊤ X, s ⟶ s₀ := fun s =>
     MorphismProperty.Over.homMk (A := s) (B := s₀) s.hom (by
@@ -191,9 +191,9 @@ lemma coconeOfTerminalUnder_isRightDerivedValueAt
     (F : CategoryTheory.Functor A B) (W : MorphismProperty A)
     [W.ContainsIdentities] (X : A) (t₀ : W.Under ⊤ X)
     (ht : Limits.IsTerminal t₀) :
-    F.IsRightDerivedValueAt W X
+    (CategoryTheory.Functor.IsRightDerivedValueAt F W X
       (Limits.coconeOfDiagramTerminal ht
-        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)) := by
+        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))) := by
   refine ⟨t₀, 𝟙 _, (Category.id_comp _).trans (by simp), fun s => ?_⟩
   refine ⟨t₀, ht.from s, ht.from t₀, ?_⟩
   change F.map (ht.from s).right =
@@ -284,7 +284,7 @@ theorem exists_derivedGabrielPopescuData (G : C) (hG : IsSeparator G) :
   let Q' := DerivedCategory.Qh (C := ModuleCat.{v} (End G)ᵐᵒᵖ)
   let F := R.mapHomotopyCategory (ComplexShape.up ℤ)
   have hPoint :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F ⋙ Q') fun K => ⟨_, _, kInjectiveResolutionFunctor_obj_isKInjective C K,
         kInjectiveResolutionInclusion_quasiIso C K⟩
   let : (F ⋙ Q').HasPointwiseRightDerivedFunctor W := hPoint.1
@@ -306,7 +306,7 @@ theorem exists_derivedGabrielPopescuData (G : C) (hG : IsSeparator G) :
       ∀ K : HomotopyCategory C (ComplexShape.up ℤ),
       ∃ (c : Cocone (MorphismProperty.Under.forget
           (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) ⊤ K ⋙ Under.forget K ⋙ F₀)),
-        ∃ (_ : F₀.IsRightDerivedValueAt (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) K c),
+        ∃ (_ : (CategoryTheory.Functor.IsRightDerivedValueAt F₀ (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) K c)),
           ∃ (e : c.pt ≅ RF₀.obj (DerivedCategory.Qh.obj K)),
             ∀ s : (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)).Under ⊤ K,
               c.ι.app s ≫ e.hom ≫ RF₀.map (DerivedCategory.Qh.map s.hom) = β₀.app s.right := by
@@ -341,9 +341,9 @@ theorem exists_derivedGabrielPopescuData (G : C) (hG : IsSeparator G) :
       ∃ (d : Cone (MorphismProperty.Over.forget
           (HomotopyCategory.quasiIso (ModuleCat.{v} (End G)ᵐᵒᵖ) (ComplexShape.up ℤ)) ⊤ N ⋙
             Over.forget N ⋙ L.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)),
-        ∃ (_ : (L.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-            DerivedCategory.Qh).IsLeftDerivedValueAt
-            (HomotopyCategory.quasiIso (ModuleCat.{v} (End G)ᵐᵒᵖ) (ComplexShape.up ℤ)) N d),
+        ∃ (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (L.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+            DerivedCategory.Qh)
+            (HomotopyCategory.quasiIso (ModuleCat.{v} (End G)ᵐᵒᵖ) (ComplexShape.up ℤ)) N d)),
           ∃ (e : L.mapDerivedCategory.obj (DerivedCategory.Qh.obj N) ≅ d.pt),
             ∀ t : (HomotopyCategory.quasiIso (ModuleCat.{v} (End G)ᵐᵒᵖ)
                 (ComplexShape.up ℤ)).Over ⊤ N,
@@ -388,13 +388,13 @@ theorem exists_derivedGabrielPopescuData (G : C) (hG : IsSeparator G) :
       L.mapDerivedCategoryFactorsh.hom
       (hRF _ RF β (hPoint.2 Q RF β)) hLG
   have hc : IsIso adjDerived.counit := hkinj _ fun I hI => by
-    have : IsIso ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app I) :=
+    have : IsIso (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app I) :=
       HomologicalComplex.Hom.isIso_of_components _
     have : IsIso ((homotopyAdjunction adj).counit.app
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj I)) := by
       rw [homotopyAdjunction_counit_app]
       exact ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).mapIso
-        (asIso ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app I))).isIso_hom
+        (asIso (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app I))).isIso_hom
     have := hPoint.2 Q RF β I hI
     have : IsIso (L.mapDerivedCategory.map
         (β.app ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj I)) ≫

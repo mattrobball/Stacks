@@ -66,13 +66,15 @@ the comparison lemmas below be applied to goals whose two sides are bracketed di
 * [Stacks Project, Tag 05YB](https://stacks.math.columbia.edu/tag/05YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A morphism of presheaves from its values on representables -/
 
@@ -100,7 +102,7 @@ theorem exists_hom_of_yoneda {C : Type*} [Category.{u} C] {F G : Cᵒᵖ ⥤ Typ
     change yonedaEquiv (a U (yonedaEquiv.symm (yonedaEquiv i))) = _
     rw [Equiv.symm_apply_apply]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The two projections of a point of a pullback satisfy the pullback condition. -/
 private theorem comp_pullback_condition {C : Type*} [Category C] {P X Y W : C}
@@ -425,3 +427,4 @@ noncomputable def restrictionOfScalarsMap {X' : AlgebraicSpaces B S hS} (g : X' 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,11 +29,13 @@ localization functor `Q` with the translation, at the underlying complex of `M`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -306,3 +308,4 @@ theorem derivedForget_map_shortExactδTwo
       (hE'.trans (Functor.map_comp _ _ _)))).trans (Category.assoc _ _ _))
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

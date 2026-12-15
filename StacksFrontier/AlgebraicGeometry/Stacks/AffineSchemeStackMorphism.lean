@@ -27,15 +27,17 @@ affine schemes, hence affine; the relative condition of Stacks 04XB follows by b
 * `AlgebraicGeometry.Stack.AlgebraicStacks.isAffineRepresentable_of_isAffineHom`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03WI**: affineness of morphisms of algebraic spaces over `S` is stable under base
 change. -/
@@ -58,8 +60,9 @@ theorem isAffineHom_of_forall_yoneda {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism between algebraic stacks representable by affine schemes is affine**
 (**Stacks 0CHQ**). Both stacks are represented by the algebraic spaces `h_A`, `h_{A'}`, so the
@@ -71,8 +74,8 @@ theorem isAffineHom_of_isAffineRepresentable {𝒳 𝒴 : AlgebraicStacks.{u, w}
     IsAffineHom B S hS c := by
   obtain ⟨A, hA, ⟨E⟩⟩ := h𝒳
   obtain ⟨A', hA', ⟨E'⟩⟩ := h𝒴
-  let eA := E.trans (PresheafOfCategories.sliceElementsEquivalenceOver A)
-  let eA' := E'.trans (PresheafOfCategories.sliceElementsEquivalenceOver A')
+  let eA := E.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver A)
+  let eA' := E'.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver A')
   refine ⟨isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS c.hom
     ⟨yoneda.obj A, isAlgebraicSpace_yoneda B S hS A, ⟨eA⟩⟩
     ⟨yoneda.obj A', isAlgebraicSpace_yoneda B S hS A', ⟨eA'⟩⟩, ?_⟩
@@ -96,7 +99,7 @@ theorem isAffineRepresentable_of_isAffineHom {𝒵 𝒴 : AlgebraicStacks.{u, w}
     (h𝒴 : IsAffineRepresentable B S hS 𝒴) (k : 𝒵 ⟶ 𝒴) (hk : IsAffineHom B S hS k) :
     IsAffineRepresentable B S hS 𝒵 := by
   obtain ⟨A, hA, ⟨E⟩⟩ := h𝒴
-  let eG := E.trans (PresheafOfCategories.sliceElementsEquivalenceOver A)
+  let eG := E.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver A)
   obtain ⟨Z, hZ, ⟨eZ⟩⟩ := isRepresentableByAlgebraicSpace_of_representable B S hS 𝒵.val
     𝒴.val k.hom hk.1 ⟨yoneda.obj A, isAlgebraicSpace_yoneda B S hS A, ⟨eG⟩⟩
   obtain ⟨W, p, q, hpq⟩ := prop_representingMap_of_relativeProperty B S hS
@@ -105,9 +108,10 @@ theorem isAffineRepresentable_of_isAffineHom {𝒵 𝒴 : AlgebraicStacks.{u, w}
     (fun _ _ _ _ m hm => Space.isAffineHom_of_forall_yoneda B S hS m hm) hk.1 hk.2 ⟨A, hA⟩ (𝟙 _)
   have : IsIso p := hpq.isIso_fst_of_isIso
   exact ⟨(BigAffineFppf.inclusion B S hS).obj W, W.property,
-    ⟨eZ.trans ((PresheafOfCategories.equivalenceOverOfIso (asIso p).symm).trans
-      (PresheafOfCategories.sliceElementsEquivalenceOver _).symm)⟩⟩
+    ⟨eZ.trans ((CategoryTheory.PresheafOfCategories.equivalenceOverOfIso (asIso p).symm).trans
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _).symm)⟩⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

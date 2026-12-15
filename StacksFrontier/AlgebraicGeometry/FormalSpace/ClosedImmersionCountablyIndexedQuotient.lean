@@ -25,15 +25,17 @@ implication (1) ⟹ (3).
 * [Stacks Project, Tag 0AQI](https://stacks.math.columbia.edu/tag/0AQI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `X` be a countably indexed affine formal algebraic space over `S` and let `f : Y ⟶ X` be a
 closed immersion of fppf sheaves over `S`. Then `Y` is a countably indexed affine formal algebraic
@@ -70,3 +72,4 @@ theorem IsClosedImmersion.isCountablyIndexedAffine_and_exists_closedIdealQuotien
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

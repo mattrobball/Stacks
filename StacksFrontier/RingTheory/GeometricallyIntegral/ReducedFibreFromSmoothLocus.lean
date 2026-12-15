@@ -92,11 +92,12 @@ used about it are `Algebra.basicOpen_subset_smoothLocus_iff_smooth` and
 * [Stacks Project, Tag 05DY](https://stacks.math.columbia.edu/tag/05DY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum Topology
+open _root_.PrimeSpectrum _root_.Topology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -132,6 +133,7 @@ public theorem exists_fin_basicOpen_cover {R : Type u} [CommRing R] [IsNoetheria
 end PrimeSpectrum
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The good half of the generic-fibre dichotomy for reducedness, from the smooth locus.** Let
 `D` be a Noetherian domain, `T` a finite type `D`-algebra and `K` a field over `D` which is flat
@@ -214,3 +216,4 @@ public theorem isConstructible_geometricallyIntegralFibreLocus_of_finiteType
 end Algebra
 
 end
+end Stacks

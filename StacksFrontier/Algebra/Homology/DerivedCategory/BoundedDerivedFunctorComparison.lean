@@ -31,6 +31,7 @@ computes the other; dually for `K⁻(A)` and left derived functors. "Defined at"
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -80,7 +81,7 @@ An exact functor `F : D ⥤ D'` of triangulated categories together with a
   the image of the bounded value, compatible with the canonical maps.
 -/
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace StacksDerivedFunctorComparison
 
@@ -623,9 +624,9 @@ embedding `D⁺(B) ↪ D(B)`, and conversely a value in `D(B)` of the restricted
 functor of `F⁺ : K⁺(A) ⥤ D⁺(B)` is defined at `X`. -/
 @[stacks 05T5 "(1)", sga "4 XVII 1.2.4" "Definedness clause"]
 theorem definedAtR_big_iff_plus (X : HomotopyCategory.Plus A) :
-    (∃ c, (Fbig F).IsRightDerivedValueAt (qisBig A) ((HomotopyCategory.Plus.ι A).obj X) c) ↔
-      ∃ c, (Fplus F).IsRightDerivedValueAt (qisPlus A) X c := by
-  rw [Functor.exists_isRightDerivedValueAt_iff, Functor.exists_isRightDerivedValueAt_iff]
+    (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt (Fbig F) (qisBig A) ((HomotopyCategory.Plus.ι A).obj X) c)) ↔
+      ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt (Fplus F) (qisPlus A) X c) := by
+  rw [CategoryTheory.Functor.exists_isRightDerivedValueAt_iff, CategoryTheory.Functor.exists_isRightDerivedValueAt_iff]
   have hdom := plusComparison_dominated (A := A) X
   constructor
   · rintro ⟨c, i, r, h⟩
@@ -634,7 +635,7 @@ theorem definedAtR_big_iff_plus (X : HomotopyCategory.Plus A) :
     obtain ⟨a, r', h'⟩ := h.exists_whisker (plusComparison X) hdom
     have hmem : DplusProp B c.pt :=
       dplusProp_of_retract r' _ h'.retraction (Fbig_obj_mem_Dplus F a.right)
-    exact EssentiallyConstantInd.IsEssentiallyConstantInd.of_comp_fullyFaithful
+    exact CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantInd.of_comp_fullyFaithful
       (G := Dplus.ι B) (ObjectProperty.fullyFaithfulι _) h' (Y := ⟨c.pt, hmem⟩) (Iso.refl _)
   · rintro ⟨c, i, r, h⟩
     -- carry the value to `D(B)` and extend it along the final `plusComparison X`
@@ -647,7 +648,7 @@ theorem definedAtR_big_iff_plus (X : HomotopyCategory.Plus A) :
         rw [Cocone.whisker_ι, Functor.whiskerLeft_app,
           Functor.Final.extendCocone_obj_ι_app' c' (𝟙 ((plusComparison X).obj j))]
         simp
-    have hE : EssentiallyConstantInd.IsEssentiallyConstantWith (plusComparison X ⋙
+    have hE : CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith (plusComparison X ⋙
         MorphismProperty.Under.forget (qisBig A) ⊤ _ ⋙ Under.forget _ ⋙ Fbig F) c' i
         ((Dplus.ι B).map r) := h.map (Dplus.ι B)
     exact ⟨_, _, _, (hE.of_iso e).of_whisker _ hdom⟩
@@ -661,15 +662,15 @@ every `s : X ⟶ X'` in `Qis⁺(A)`, in particular with the canonical maps at `�
 theorem valueR_big_iso_plus (X : HomotopyCategory.Plus A)
     {cbig : Cocone (MorphismProperty.Under.forget (qisBig A) ⊤ ((HomotopyCategory.Plus.ι A).obj X) ⋙
       Under.forget _ ⋙ Fbig F)}
-    (hbig : (Fbig F).IsRightDerivedValueAt (qisBig A) ((HomotopyCategory.Plus.ι A).obj X) cbig)
+    (hbig : (CategoryTheory.Functor.IsRightDerivedValueAt (Fbig F) (qisBig A) ((HomotopyCategory.Plus.ι A).obj X) cbig))
     {cplus : Cocone (MorphismProperty.Under.forget (qisPlus A) ⊤ X ⋙ Under.forget X ⋙ Fplus F)}
-    (hplus : (Fplus F).IsRightDerivedValueAt (qisPlus A) X cplus) :
+    (hplus : (CategoryTheory.Functor.IsRightDerivedValueAt (Fplus F) (qisPlus A) X cplus)) :
     ∃ e : cbig.pt ≅ (Dplus.ι B).obj cplus.pt,
       ∀ s : (qisPlus A).Under ⊤ X,
         cbig.ι.app (MorphismProperty.Under.mk ⊤ ((HomotopyCategory.Plus.ι A).map s.hom) s.prop) ≫
           e.hom = (Dplus.ι B).map (cplus.ι.app s) := by
   have := plusComparison_final (A := A) X
-  obtain ⟨i, r, h⟩ := (Functor.isRightDerivedValueAt_iff _ _ _ _).1 hplus
+  obtain ⟨i, r, h⟩ := (CategoryTheory.Functor.isRightDerivedValueAt_iff _ _ _ _).1 hplus
   -- both cocones are colimits of `plusComparison X ⋙ (big ind-object) = (bounded ind-object) ⋙ ι`
   have colBig : IsColimit (cbig.whisker (plusComparison X)) :=
     (Functor.Final.isColimitWhiskerEquiv _ cbig).symm hbig.isColimit
@@ -682,8 +683,8 @@ theorem valueR_big_iso_plus (X : HomotopyCategory.Plus A)
 `F⁺ : K⁺(A) ⥤ D⁺(B)`. -/
 @[stacks 05T5 "(2)"]
 theorem computesR_big_iff_plus (X : HomotopyCategory.Plus A) :
-    (Fbig F).ComputesRightDerived (qisBig A) ((HomotopyCategory.Plus.ι A).obj X) ↔
-      (Fplus F).ComputesRightDerived (qisPlus A) X := by
+    (CategoryTheory.Functor.ComputesRightDerived (Fbig F) (qisBig A) ((HomotopyCategory.Plus.ι A).obj X)) ↔
+      (CategoryTheory.Functor.ComputesRightDerived (Fplus F) (qisPlus A) X) := by
   -- The "defined at" parts agree by (1); the compatibility of (1, values) at `s = 𝟙 X` identifies
   -- the two canonical maps up to the isomorphism of values and the fully faithful `D⁺(B) ↪ D(B)`.
   have : (Dplus.ι B).Full := (ObjectProperty.fullyFaithfulι _).full
@@ -714,16 +715,16 @@ theorem computesR_big_iff_plus (X : HomotopyCategory.Plus A) :
 functor of `F⁻ : K⁻(A) ⥤ D⁻(B)` is defined at `X`. -/
 @[stacks 05T5 "(3)", sga "4 XVII 1.2.5" "(iv), single functor"]
 theorem definedAtL_big_iff_minus (X : KMinus A) :
-    (∃ c, (Fbig F).IsLeftDerivedValueAt (qisBig A) ((KMinus.ι A).obj X) c) ↔
-      ∃ c, (Fminus F).IsLeftDerivedValueAt (qisMinus A) X c := by
-  rw [Functor.exists_isLeftDerivedValueAt_iff, Functor.exists_isLeftDerivedValueAt_iff]
+    (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt (Fbig F) (qisBig A) ((KMinus.ι A).obj X) c)) ↔
+      ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt (Fminus F) (qisMinus A) X c) := by
+  rw [CategoryTheory.Functor.exists_isLeftDerivedValueAt_iff, CategoryTheory.Functor.exists_isLeftDerivedValueAt_iff]
   have hdom := minusComparison_dominated (A := A) X
   constructor
   · rintro ⟨c, i, r, h⟩
     obtain ⟨a, r', h'⟩ := h.exists_whisker (minusComparison X) hdom
     have hmem : DminusProp B c.pt :=
       dminusProp_of_retract _ r' h'.retraction (Fbig_obj_mem_Dminus F a.left)
-    exact EssentiallyConstantPro.IsEssentiallyConstantPro.of_comp_fullyFaithful
+    exact CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro.of_comp_fullyFaithful
       (G := Dminus.ι B) (ObjectProperty.fullyFaithfulι _) h' (Y := ⟨c.pt, hmem⟩) (Iso.refl _)
   · rintro ⟨c, i, r, h⟩
     have := minusComparison_initial (A := A) X
@@ -735,7 +736,7 @@ theorem definedAtL_big_iff_minus (X : KMinus A) :
         rw [Cone.whisker_π, Functor.whiskerLeft_app,
           Functor.Initial.extendCone_obj_π_app' c' (𝟙 ((minusComparison X).obj j))]
         simp
-    have hE : EssentiallyConstantPro.IsEssentiallyConstantWith (minusComparison X ⋙
+    have hE : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith (minusComparison X ⋙
         MorphismProperty.Over.forget (qisBig A) ⊤ _ ⋙ Over.forget _ ⋙ Fbig F) c' i
         ((Dminus.ι B).map r) := h.map (Dminus.ι B)
     exact ⟨_, _, _, (hE.of_iso e).of_whisker _ hdom⟩
@@ -749,19 +750,19 @@ with the canonical maps at `𝟙 X`. -/
 theorem valueL_big_iso_minus (X : KMinus A)
     {cbig : Cone (MorphismProperty.Over.forget (qisBig A) ⊤ ((KMinus.ι A).obj X) ⋙
       Over.forget _ ⋙ Fbig F)}
-    (hbig : (Fbig F).IsLeftDerivedValueAt (qisBig A) ((KMinus.ι A).obj X) cbig)
+    (hbig : (CategoryTheory.Functor.IsLeftDerivedValueAt (Fbig F) (qisBig A) ((KMinus.ι A).obj X) cbig))
     {cminus : Cone (MorphismProperty.Over.forget (qisMinus A) ⊤ X ⋙ Over.forget X ⋙ Fminus F)}
-    (hminus : (Fminus F).IsLeftDerivedValueAt (qisMinus A) X cminus) :
+    (hminus : (CategoryTheory.Functor.IsLeftDerivedValueAt (Fminus F) (qisMinus A) X cminus)) :
     ∃ e : cbig.pt ≅ (Dminus.ι B).obj cminus.pt,
       ∀ s : (qisMinus A).Over ⊤ X,
         e.hom ≫ (Dminus.ι B).map (cminus.π.app s) =
           cbig.π.app (MorphismProperty.Over.mk ⊤ ((KMinus.ι A).map s.hom) s.prop) := by
   have := minusComparison_initial (A := A) X
-  obtain ⟨i, r, h⟩ := (Functor.isLeftDerivedValueAt_iff _ _ _ _).1 hminus
+  obtain ⟨i, r, h⟩ := (CategoryTheory.Functor.isLeftDerivedValueAt_iff _ _ _ _).1 hminus
   have limBig : IsLimit (cbig.whisker (minusComparison X)) :=
     (Functor.Initial.isLimitWhiskerEquiv _ cbig).symm hbig.isLimit
   have limMinus : IsLimit ((Dminus.ι B).mapCone cminus) := isLimitOfOp
-    (EssentiallyConstantPro.isEssentiallyConstantWith_op (h.map (Dminus.ι B))).isColimit
+    (CategoryTheory.EssentiallyConstantPro.isEssentiallyConstantWith_op (h.map (Dminus.ι B))).isColimit
   exact ⟨limBig.conePointUniqueUpToIso limMinus,
     fun s => limBig.conePointUniqueUpToIso_hom_comp limMinus s⟩
 
@@ -770,8 +771,8 @@ theorem valueL_big_iso_minus (X : KMinus A)
 `F⁻ : K⁻(A) ⥤ D⁻(B)`. -/
 @[stacks 05T5 "(4)", sga "4 XVII 1.2.5" "(iv), single functor"]
 theorem computesL_big_iff_minus (X : KMinus A) :
-    (Fbig F).ComputesLeftDerived (qisBig A) ((KMinus.ι A).obj X) ↔
-      (Fminus F).ComputesLeftDerived (qisMinus A) X := by
+    (CategoryTheory.Functor.ComputesLeftDerived (Fbig F) (qisBig A) ((KMinus.ι A).obj X)) ↔
+      (CategoryTheory.Functor.ComputesLeftDerived (Fminus F) (qisMinus A) X) := by
   have : (Dminus.ι B).Full := (ObjectProperty.fullyFaithfulι _).full
   have : (Dminus.ι B).Faithful := (ObjectProperty.fullyFaithfulι _).faithful
   constructor
@@ -798,3 +799,4 @@ theorem computesL_big_iff_minus (X : KMinus A) :
 end Concrete
 
 end StacksDerivedFunctorComparison
+end Stacks

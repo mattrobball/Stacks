@@ -74,20 +74,20 @@ attribute [local instance 100000] HasDerivedCategory.standard
 /-- **The canonical map out of the derived completion into a derived-complete object exists and
 is unique**: for `N` derived complete, every map `u : K ⟶ N` factors through the unit
 `K ⟶ K^∧` by exactly one map `K^∧ ⟶ N`. -/
-theorem existsUnique_derivedCompletionUnit_comp (X : RingedSite.{u, u, u})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.existsUnique_derivedCompletionUnit_comp (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
     {K N : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
-    (hN : IsDerivedComplete.{u, u, u, u} X I N) (u : K ⟶ N) :
-    ∃! c : (derivedCompletion X I).obj K ⟶ N,
-      (derivedCompletionUnit X I).app K ≫ c = u := by
-  obtain ⟨g, hg⟩ := ((derivedCompletionAdjunction X I).homEquiv K
+    (hN : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I N) (u : K ⟶ N) :
+    ∃! c : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj K ⟶ N,
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I).app K ≫ c = u := by
+  obtain ⟨g, hg⟩ := ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdjunction X I).homEquiv K
       (⟨N, hN⟩ : ObjectProperty.FullSubcategory
-        (IsDerivedComplete.{u, u, u, u} X I))).surjective u
+        (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I))).surjective u
   rw [Adjunction.homEquiv_unit] at hg
-  exact ⟨(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).map g, hg,
-    fun _ hc => hom_ext_derivedCompletionUnit X I hN (hc.trans hg.symm)⟩
+  exact ⟨(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).map g, hg,
+    fun _ hc => Stacks.AlgebraicGeometry.RingedSite.hom_ext_derivedCompletionUnit X I hN (hc.trans hg.symm)⟩
 
 end AlgebraicGeometry.RingedSite
 
@@ -170,7 +170,7 @@ theorem isDerivedComplete_single_adicQuotientSystem_obj (I : X.IdealSheafData) (
 
 /-- **The ordinary limit `lim ℱ/𝓘ⁿℱ`, placed in degree zero, is derived complete along `𝓘`.** -/
 theorem isDerivedComplete_single_limit_adicQuotientSystem [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (ℱ : X.Modules) [ℱ.IsCoherent] :
+    (I : X.IdealSheafData) (ℱ : X.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] :
     AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.SheafOfModules.opensRingedSite X.sheaf) (idealSheafSiteSubmodule I)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u}
@@ -237,7 +237,7 @@ def toLimitAdicQuotientSystem (I : X.IdealSheafData) (ℱ : X.Modules) :
 
 /-- **The canonical comparison `ℱ^∧ ⟶ (lim ℱ/𝓘ⁿℱ)[0]` exists and is unique.** -/
 theorem existsUnique_comparison_derivedCompletion_limit_adicQuotientSystem
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (ℱ : X.Modules) [ℱ.IsCoherent] :
+    [IsLocallyNoetherian X] (I : X.IdealSheafData) (ℱ : X.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] :
     ∃! c : (AlgebraicGeometry.RingedSite.derivedCompletion
           (Stacks.SheafOfModules.opensRingedSite X.sheaf) (idealSheafSiteSubmodule I)).obj
           ((DerivedCategory.singleFunctor (SheafOfModules.{u}

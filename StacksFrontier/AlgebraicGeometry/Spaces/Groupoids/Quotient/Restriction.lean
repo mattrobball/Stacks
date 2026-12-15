@@ -61,15 +61,17 @@ coproduct over a singleton index type, whose canonical map to `U` is `g` itself.
 * [Stacks Project, Tag 046P](https://stacks.math.columbia.edu/tag/046P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Restriction of a pre-relation -/
@@ -398,3 +400,4 @@ theorem restrictQuotientSheafMap_isIso_of_isFppfCovering (j : PreRelation R U) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

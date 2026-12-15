@@ -86,7 +86,7 @@ The remaining sentences of the remark are not mathematical assertions and are no
 
 open CategoryTheory AlgebraicGeometry Opposite
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamCohomology
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamCohomology
   deRhamComplexInt deRhamDifferential baseRingedSpace)
 open Stacks.Cohomology.FilteredComplex (StupidTruncationSpectralSequence)
 
@@ -106,7 +106,7 @@ variable (X : (SmoothProjectiveScheme k).FullSubcategory)
 ([Stacks, Tag 02O6]: `Ω^p_{X/k}` is coherent and `X` is proper over `k`). -/
 theorem finiteDimensional_hodgeCohomologyComponent (p : ℕ) (q : ℤ) :
     FiniteDimensional k (hodgeCohomologyComponent (formsAlgebras X.obj.hom) p q) := by
-  have : IsProper X.obj.hom := (isProjective X).isProper
+  have : IsProper X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isProper
   have := finiteDimensional_pointCohomology_derivedFormsDirectImage X.obj.hom p q
   exact (hodgeLerayEquiv X p q).finiteDimensional
 
@@ -168,10 +168,10 @@ theorem degeneratesAt_one_of_finrank_hodgeGradeOf_eq
     (S : StupidTruncationSpectralSequence (baseRingedSpace _)
       (deRhamComplexInt (X := X.obj.left.toRingedSpace) (formsAlgebras X.obj.hom)
         (deRhamDifferential (formsAlgebras X.obj.hom))))
-    (hS : SpectralSequence.AbutsTo S.spectralSequence
+    (hS : CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence
       (deRhamCohomology (X := X.obj.left.toRingedSpace) (formsAlgebras X.obj.hom)
         (deRhamDifferential (formsAlgebras X.obj.hom)))) :
-    S.spectralSequence.DegeneratesAt 1 le_rfl := by
+    (CategoryTheory.SpectralSequence.DegeneratesAt S.spectralSequence 1 le_rfl) := by
   refine (degeneratesAt_one_iff_finrank_deRham_eq_sum_hodge _ _
     (hodgeScalarsOverField X.obj.hom) S hS
     fun p q => finiteDimensional_hodgeCohomologyComponent X p q).2 fun n => ?_
@@ -266,10 +266,10 @@ theorem degeneratesAt_one_of_finrank_grade_eq [CharZero k]
     (S : StupidTruncationSpectralSequence (baseRingedSpace _)
       (deRhamComplexInt (X := X.obj.left.toRingedSpace) (formsAlgebras X.obj.hom)
         (deRhamDifferential (formsAlgebras X.obj.hom))))
-    (hS : SpectralSequence.AbutsTo S.spectralSequence
+    (hS : CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence
       (deRhamCohomology (X := X.obj.left.toRingedSpace) (formsAlgebras X.obj.hom)
         (deRhamDifferential (formsAlgebras X.obj.hom)))) :
-    S.spectralSequence.DegeneratesAt 1 := by
+    (CategoryTheory.SpectralSequence.DegeneratesAt S.spectralSequence 1) := by
   obtain ⟨WH, _, _, hWH⟩ := exists_weilCohomologyTheory_hodge k
   obtain ⟨WdR, _, _, hWdR⟩ := Stacks.WeilDeRham.exists_weilCohomologyTheory_deRham (k := k)
   refine degeneratesAt_one_of_finrank_hodgeGradeOf_eq X (fun n => ?_) S hS

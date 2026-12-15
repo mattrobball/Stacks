@@ -44,8 +44,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance high] CompactificationOf.etale_restrictBaseι
-  CompactificationOf.etale_overBar_immersion
+attribute [local instance high] AlgebraicGeometry.CompactificationOf.etale_restrictBaseι
+  AlgebraicGeometry.CompactificationOf.etale_overBar_immersion
 
 variable (Λ : Type) [Ring Λ] (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
 
@@ -117,8 +117,8 @@ end LerayUnit
 
 /-- The map `θ̃_ψ` of the square `j ≫ ψ̄ = 𝟙 ≫ k` is pinned by `ε`. -/
 theorem isExtensionByZeroBaseChange_refinementSquareIso {X Y : Scheme.{u}} {f : X ⟶ Y}
-    {j k : CompactificationOf (Over.mk f)} (ψ : j ⟶ k) :
-    IsExtensionByZeroBaseChange Λ k.immersion (CompactificationOf.immersion_comp_map ψ).symm
+    {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (ψ : j ⟶ k) :
+    IsExtensionByZeroBaseChange Λ k.immersion (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ).symm
       (Category.id_comp k.immersion).symm (refinementSquareIso Λ ψ).hom := by
   rw [refinementSquareIso_hom]
   exact isExtensionByZeroBaseChange_etaleModuleRefinementSquare Λ _
@@ -145,13 +145,13 @@ lemma etaleModuleSquareVerticalPaste_paste {P T Y S Y₂ S₂ : Scheme.{u}}
 
 /-- The map of [Stacks, Tag 0F7G] along `ψ` at an object, through the map of its square. -/
 lemma derivedRefinementComparisonUnboundedUniv_app_eq_squareMap {X Y : Scheme.{u}} {f : X ⟶ Y}
-    {j k : CompactificationOf (Over.mk f)} (ψ : j ⟶ k)
+    {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (ψ : j ⟶ k)
     (N : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ ψ).app N =
       (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ k.immersion).map
           ((etaleModuleDerivedDirectImageUnboundedIdIso.{u, 0} Λ X).inv.app N) ≫
         (derivedExtensionByZeroSquareMap Λ j.immersion k.immersion (𝟙 X)
-          (CompactificationOf.Hom.map ψ) (refinementSquareIso Λ ψ)).app N := by
+          (AlgebraicGeometry.CompactificationOf.Hom.map ψ) (refinementSquareIso Λ ψ)).app N := by
   rw [derivedRefinementComparisonUnboundedUniv_eq_squareMap]
   simp only [NatTrans.comp_app, Functor.leftUnitor_inv_app, Functor.whiskerRight_app,
     Category.id_comp]
@@ -258,21 +258,21 @@ end Chain
 
 section SecondSlot
 
-open CompactificationOf CompactificationOf.SecondSlot
+open CompactificationOf _root_.Stacks.AlgebraicGeometry.CompactificationOf _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {jG jG' : CompactificationOf (Over.mk g)}
-  (ψ : jG ⟶ jG') (jX : CompactificationOf (Over.mk (f ≫ jG.immersion)))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {jG jG' : AlgebraicGeometry.CompactificationOf (Over.mk g)}
+  (ψ : jG ⟶ jG') (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jG.immersion)))
 
 /-- `X̄ ×_Ȳ Y ⟶ X̄ ×_Ȳ' Y` is an open immersion, its composite with the open immersion
 `X̄ ×_Ȳ' Y ⟶ X̄` being the open immersion `X̄ ×_Ȳ Y ⟶ X̄`. -/
 instance (priority := high) isOpenImmersion_map_r : IsOpenImmersion (Hom.map (r ψ jX)) := by
   have : IsOpenImmersion (Hom.map (r ψ jX) ≫ restrictBaseι jG' (pushX ψ jX)) :=
     (congrArg (@IsOpenImmersion _ _) (rmap_fst ψ jX)).mpr
-      (CompactificationOf.isOpenImmersion_restrictBaseι jG jX)
+      (isOpenImmersion_restrictBaseι jG jX)
   exact IsOpenImmersion.of_comp _ (restrictBaseι jG' (pushX ψ jX))
 
 /-- The ambient morphism of `c₀' ψ jX`, the identity of `X̄`. -/
-local notation "c̄" => CompactificationOf.Hom.map (j := overBar jG jX) (k := k₂ ψ jX) (c₀' ψ jX)
+local notation "c̄" => Hom.map (j := overBar jG jX) (k := k₂ ψ jX) (c₀' ψ jX)
 
 /-- The ambient morphism of `c₀' ψ jX` is proper. -/
 instance (priority := high) isProper_map_c₀' : IsProper (c̄) :=
@@ -286,7 +286,7 @@ instance (priority := high) isProper_map_c₀'_pushX :
 /-- The open immersion `X̄ ×_Ȳ' Y ⟶ X̄`. -/
 instance (priority := high) isOpenImmersion_restrictBaseι_pushX :
     IsOpenImmersion (restrictBaseι jG' (pushX ψ jX)) :=
-  CompactificationOf.isOpenImmersion_restrictBaseι jG' (pushX ψ jX)
+  isOpenImmersion_restrictBaseι jG' (pushX ψ jX)
 
 /-- The square `X̄ ×_Ȳ Y ⟶ X̄` over `X̄ ×_Ȳ' Y ⟶ X̄`, with sides `X̄ ×_Ȳ Y ⟶ X̄ ×_Ȳ' Y` and the
 identity of `X̄`, commutes. -/
@@ -474,7 +474,7 @@ theorem secondSlot_right (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ jG'.immersion).mapIso
       ((etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (Hom.map (r ψ jX))
         (restrictBase jG' (pushX ψ jX)).toBase (restrictBase jG jX).toBase
-        (CompactificationOf.map_comp_toBase (r ψ jX)).symm).app
+        (map_comp_toBase (r ψ jX)).symm).app
         ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
           (restrictBase jG jX).immersion).obj K))).inv_hom_id
     ((derivedExtensionByZeroSquareMap Λ (restrictBaseι jG' (pushX ψ jX)) jG'.immersion
@@ -543,13 +543,13 @@ theorem secondSlot_left (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
           ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
             (restrictBase jG jX).immersion).obj K)) := by
   have A := etaleModuleDerivedDirectImageUnboundedLerayIso_assoc_app Λ (c̄) (k₂ ψ jX).toBase
-    (Hom.map ψ) (overBar jG jX).toBase (CompactificationOf.map_comp_toBase (c₀' ψ jX)).symm
+    (Hom.map ψ) (overBar jG jX).toBase (map_comp_toBase (c₀' ψ jX)).symm
     (pushX ψ jX).toBase rfl (pushX ψ jX).toBase rfl (Category.id_comp _).symm
     ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (overBar jG jX).immersion).obj K)
   have hb := invSwap_chain _ _ _ _ _ _ A
     ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map ψ)).mapIso
       ((etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (c̄) (k₂ ψ jX).toBase
-        (overBar jG jX).toBase (CompactificationOf.map_comp_toBase (c₀' ψ jX)).symm).app
+        (overBar jG jX).toBase (map_comp_toBase (c₀' ψ jX)).symm).app
         ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
           (overBar jG jX).immersion).obj K))).hom_inv_id
     (Iso.inv_hom_id_app _ _)
@@ -726,7 +726,7 @@ end SecondSlot
 
 section Independence
 
-open CompactificationOf CompactificationOf.SecondSlot
+open CompactificationOf _root_.Stacks.AlgebraicGeometry.CompactificationOf _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot
 
 variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [CompactSpace X] [QuasiSeparatedSpace X]
   [CompactSpace Y] [QuasiSeparatedSpace Y] [CompactSpace Z] [QuasiSeparatedSpace Z]
@@ -735,9 +735,9 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [CompactSpace X] [Quas
 /-- **The isomorphism of [Stacks, Tag 0F7J] on `D(X_étale, Λ)` along a morphism of
 compactifications of `g`**: for `ψ : jG ⟶ jG'`, the isomorphism through `jG` is that through `jG'`
 followed by the comparison `Rg_!^{jG'} ⟶ Rg_!^{jG}` of [Stacks, Tag 0F7I]. -/
-theorem derivedLowerShriekUnboundedCompIso_hom_app_of_hom (jf : CompactificationOf (Over.mk f))
-    {jG jG' : CompactificationOf (Over.mk g)} (ψ : jG ⟶ jG')
-    (j : CompactificationOf (Over.mk (f ≫ g))) (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
+theorem derivedLowerShriekUnboundedCompIso_hom_app_of_hom (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    {jG jG' : AlgebraicGeometry.CompactificationOf (Over.mk g)} (ψ : jG ⟶ jG')
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     (derivedLowerShriekUnboundedCompIso Λ hΛ f g jf jG j).hom.app K =
       (derivedLowerShriekUnboundedCompIso Λ hΛ f g jf jG' j).hom.app K ≫
         (derivedLowerShriekUnboundedHomUniv.{u, 0} Λ ψ).app
@@ -760,8 +760,8 @@ theorem derivedLowerShriekUnboundedCompIso_hom_app_of_hom (jf : Compactification
 /-- **The isomorphism of [Stacks, Tag 0F7J] on `D(X_étale, Λ)` does not depend on the
 compactification of `g`**: for two compactifications `jG` and `jG'` of `g`, the isomorphisms
 through them correspond under the comparison `Rg_!^{jG} ≅ Rg_!^{jG'}` of [Stacks, Tag 0F7I]. -/
-theorem derivedLowerShriekUnboundedCompIso_hom_app_second (jf : CompactificationOf (Over.mk f))
-    (jG jG' : CompactificationOf (Over.mk g)) (j : CompactificationOf (Over.mk (f ≫ g)))
+theorem derivedLowerShriekUnboundedCompIso_hom_app_second (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jG jG' : AlgebraicGeometry.CompactificationOf (Over.mk g)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
     (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     haveI : QuasiCompact g := quasiCompact_of_compactSpace g
     (derivedLowerShriekUnboundedCompIso Λ hΛ f g jf jG' j).hom.app K =

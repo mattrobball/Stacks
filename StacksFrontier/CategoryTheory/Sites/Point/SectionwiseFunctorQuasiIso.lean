@@ -24,9 +24,10 @@ an injective resolution of `f_* A`: the stalks of `f_* A` are free over the self
 * `CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.quasiIso_sheafCompose_map`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u u'
 
@@ -44,6 +45,7 @@ instance sheafCompose_additive {C : Type*} [Category* C] (J : GrothendieckTopolo
 end CategoryTheory
 
 namespace CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
+open scoped _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R S : Type u'} [Ring R]
   [Ring S] {P : ObjectProperty (GrothendieckTopology.Point.{max u' w} J)}
@@ -68,7 +70,7 @@ theorem quasiIso_sheafCompose_map {K L : CochainComplex (Sheaf J (ModuleCat.{max
     (hL : ∀ (Φ : P.FullSubcategory) (n : ℤ),
       Module.Injective R ((Φ.obj.sheafFiber (A := ModuleCat.{max u' w} R)).obj (L.X n))) :
     QuasiIso (((sheafCompose J H).mapHomologicalComplex _).map φ) := by
-  refine hP.quasiIso_of_sheafFiber _ fun Φ => ?_
+  refine (quasiIso_of_sheafFiber hP _) fun Φ => ?_
   let F := Φ.obj.sheafFiber (A := ModuleCat.{max u' w} R)
   have e : Arrow.mk (((Φ.obj.sheafFiber (A := ModuleCat.{max u' w} S)).mapHomologicalComplex
         (ComplexShape.up ℤ)).map (((sheafCompose J H).mapHomologicalComplex _).map φ)) ≅
@@ -90,3 +92,4 @@ theorem quasiIso_sheafCompose_map {K L : CochainComplex (Sheaf J (ModuleCat.{max
 end CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 end
+end Stacks

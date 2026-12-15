@@ -116,7 +116,7 @@ category in `Type t` is equivalent to a small category in `Type (max t t')`.
 
 Both halves of `CategoryTheory.essentiallySmall_iff` — smallness of the skeleton and local
 smallness — are smallness of a type, which `small_lift` moves up. -/
-theorem essentiallySmall_of_le {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{t} C] :
+theorem _root_.Stacks.CategoryTheory.essentiallySmall_of_le {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{t} C] :
     EssentiallySmall.{max t t'} C := by
   rw [essentiallySmall_iff] at *
   obtain ⟨hskel, hloc⟩ := ‹Small.{t} (Skeleton C) ∧ LocallySmall.{t} C›
@@ -133,7 +133,7 @@ square commutes automatically because `f e` is terminal.
 This is the general statement behind the identification of `g_! O_C` with `O_D` in
 `Stacks.Cohomology.BiggerSiteModules.moduleCohomologyIsoOfAcyclic`; Mathlib has finality from an
 adjunction (`CategoryTheory.Functor.final_of_adjunction`) but not from terminal objects. -/
-theorem final_of_isTerminal_obj {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+theorem _root_.Stacks.CategoryTheory.Functor.final_of_isTerminal_obj {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     (f : C ⥤ D) {e : C} (he : IsTerminal e) (hfe : IsTerminal (f.obj e)) : f.Final where
   out d :=
     let t : StructuredArrow d f := StructuredArrow.mk (hfe.from d)
@@ -275,7 +275,7 @@ def moduleCohomologyIsoOfAcyclic {e : C} (he : IsTerminal e) (hfe : IsTerminal (
     (p : ℕ) :
     restrictionModules J K f O ⋙ moduleFunctorH J (inverseImageRing J K f O) p ≅
       moduleFunctorH K O p :=
-  haveI := Functor.final_of_isTerminal_obj f he hfe
+  haveI := CategoryTheory.Functor.final_of_isTerminal_obj f he hfe
   (Stacks.Cohomology.ExtComparison.extFunctorObjIsoCompOfIsoOfAcyclic
     (adjunctionModules J K f O)
     (asIso (SheafOfModules.pullbackObjUnitToUnit.{_, _, _, _, max u v w} (idRingMap J K f O)))

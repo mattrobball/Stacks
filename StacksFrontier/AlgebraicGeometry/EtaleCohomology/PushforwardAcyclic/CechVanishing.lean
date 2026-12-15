@@ -30,11 +30,13 @@ the direct image, which `AlgebraicGeometry.injective_smallEtalePushforward_obj` 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03QB.** The direct image of an injective abelian sheaf on the small étale site of
 `X` has vanishing positive-degree Čech cohomology for every family of morphisms in the small
@@ -55,3 +57,4 @@ public theorem pushforward_injective_cechCohomology_isZero
   Stacks.CechSite.injective_presheaf_cechCohomology_isZero.{u + 1, u, u + 1, 0} E.2 _ p hp
 
 end AlgebraicGeometry
+end Stacks

@@ -49,7 +49,7 @@ section AffineLine
 diagram `D` of schemes indexed by a connected category, then `𝔸ⁿ` applied to `c` is a limit cone
 over `𝔸ⁿ ∘ D`: each square formed by `𝔸ⁿ_{c.pt} ⟶ 𝔸ⁿ_{D j}` and the structure morphisms is
 cartesian (`AlgebraicGeometry.AffineSpace.isPullback_map`). -/
-def isLimitMapConeAffineSpace (n : Type u) {J : Type*} [Category* J] [IsConnected J]
+def isLimitMapConeAffineSpace (n : Type u) {J : Type*} [Category* J] [CategoryTheory.IsConnected J]
     {D : J ⥤ Scheme.{u}} {c : Cone D} (hc : IsLimit c) :
     IsLimit ((AffineSpace.functor.obj (op n)).mapCone c) := by
   let α : D ⋙ AffineSpace.functor.obj (op n) ⟶ D :=
@@ -75,13 +75,13 @@ subsets (`AlgebraicGeometry.affineStageCone`), `𝔸¹_Y` is the limit of the `�
 theorem exists_isConstructibleEtaleModule_etaleModuleInverseImage_affineLine_iso
     (Y : Scheme.{u}) [IsAffine Y] (F : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y))
     (hF : IsConstructibleEtaleModule Λ F) :
-    ∃ (Y₀ : Scheme.{u}) (_ : IsAffine Y₀) (_ : IsNoetherian Y₀) (g : Y ⟶ Y₀)
+    ∃ (Y₀ : Scheme.{u}) (_ : IsAffine Y₀) (_ : AlgebraicGeometry.IsNoetherian Y₀) (g : Y ⟶ Y₀)
       (F₀ : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y₀)), IsConstructibleEtaleModule Λ F₀ ∧
         Nonempty ((etaleModuleInverseImage.{u, u + 1} Λ
           (AffineSpace.map (ULift.{u} (Fin 1)) g)).obj F₀ ≅ F) := by
   let A := AffineSpace.functor.obj (op (ULift.{u} (Fin 1)))
-  let D₀ := specAdjoinFinsetDiagram Γ(Y, ⊤)
-  have : IsConnected (Finset Γ(Y, ⊤))ᵒᵖ := IsCofiltered.isConnected _
+  let D₀ := AlgebraicGeometry.specAdjoinFinsetDiagram Γ(Y, ⊤)
+  have : CategoryTheory.IsConnected (Finset Γ(Y, ⊤))ᵒᵖ := IsCofiltered.isConnected _
   have : ∀ i, CompactSpace ((D₀ ⋙ A).obj i) := fun i ↦
     inferInstanceAs (CompactSpace 𝔸(ULift.{u} (Fin 1); D₀.obj i))
   have : ∀ i, QuasiSeparatedSpace ((D₀ ⋙ A).obj i) := fun i ↦
@@ -90,9 +90,9 @@ theorem exists_isConstructibleEtaleModule_etaleModuleInverseImage_affineLine_iso
     inferInstanceAs (IsAffineHom (AffineSpace.map (ULift.{u} (Fin 1)) (D₀.map g)))
   obtain ⟨i, F₀, hF₀, ⟨e⟩⟩ :=
     exists_isConstructibleEtaleModule_etaleModuleInverseImage_iso Λ (D₀ ⋙ A)
-      (A.mapCone (affineStageCone Y))
-      (isLimitMapConeAffineSpace (ULift.{u} (Fin 1)) (isLimit_affineStageCone Y)) F hF
-  exact ⟨D₀.obj i, inferInstance, inferInstance, (affineStageCone Y).π.app i, F₀, hF₀, ⟨e⟩⟩
+      (A.mapCone (AlgebraicGeometry.affineStageCone Y))
+      (isLimitMapConeAffineSpace (ULift.{u} (Fin 1)) (AlgebraicGeometry.isLimit_affineStageCone Y)) F hF
+  exact ⟨D₀.obj i, inferInstance, inferInstance, (AlgebraicGeometry.affineStageCone Y).π.app i, F₀, hF₀, ⟨e⟩⟩
 
 end AffineLine
 

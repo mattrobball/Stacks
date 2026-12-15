@@ -35,9 +35,11 @@ No Stacks tag is registered: this is a commutative-algebra input, not an asserti
 project.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable (R S T : Type*) [CommRing R] [CommRing S] [CommRing T]
 variable [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
@@ -64,3 +66,4 @@ theorem annihilator_eq_map_of_isLocalization_top (M : Submonoid S) [IsLocalizati
 end KaehlerDifferential
 
 end
+end Stacks

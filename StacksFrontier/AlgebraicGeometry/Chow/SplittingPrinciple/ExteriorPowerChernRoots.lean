@@ -48,35 +48,35 @@ variable {X : Scheme.{u}} {N V Q : X.Modules}
 /-- **The exterior powers of a module with an invertible submodule, on a scheme.** For
 `0 → N → V → Q → 0` short exact with `N` of rank one and `Q` finite locally free of rank `m`,
 the sequence `0 → ⋀¹ N ⊗ ⋀ᵏ⁺¹ Q → ⋀ᵏ⁺² V → ⋀ᵏ⁺² Q → 0` is short exact. -/
-theorem shortExact_exteriorPower_of_rankOne (f : N ⟶ V) (g : V ⟶ Q) (hfg : f ≫ g = 0)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.shortExact_exteriorPower_of_rankOne (f : N ⟶ V) (g : V ⟶ Q) (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).ShortExact)
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1] (m : ℕ)
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Q m] (k : ℕ) :
-    ∃ (φ : tensorObj (exteriorPower N 1) (exteriorPower Q ((k + 1 : ℕ) : ℤ)) ⟶
-        exteriorPower V ((1 + (k + 1) : ℕ) : ℤ))
-      (w : φ ≫ exteriorPowerMap g ((1 + (k + 1) : ℕ) : ℤ) = 0),
-      (ShortComplex.mk φ (exteriorPowerMap g ((1 + (k + 1) : ℕ) : ℤ)) w).ShortExact := by
-  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) N 1 := ‹_›
-  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) Q m := ‹_›
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1] (m : ℕ)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Q m] (k : ℕ) :
+    ∃ (φ : Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower N 1) (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) ⟶
+        Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((1 + (k + 1) : ℕ) : ℤ))
+      (w : φ ≫ Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerMap g ((1 + (k + 1) : ℕ) : ℤ) = 0),
+      (ShortComplex.mk φ (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerMap g ((1 + (k + 1) : ℕ) : ℤ)) w).ShortExact := by
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) N 1 := ‹_›
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) Q m := ‹_›
   have : Mono (C := _root_.SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)) f := hS.mono_f
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)) f := hS.mono_f
   have : Epi (C := _root_.SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)) g := hS.epi_g
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)) g := hS.epi_g
   have hz := Stacks.SheafOfModules.TopWedge.lineComparison_comp_extHom (X := X.toTopCat)
-      (Osharp := X.sheaf) (_root_.SheafOfModules.algebras _ N)
-      (_root_.SheafOfModules.algebras _ V) (_root_.SheafOfModules.algebras _ Q) f g hfg
+      (Osharp := X.sheaf) (Stacks.SheafOfModules.algebras _ N)
+      (Stacks.SheafOfModules.algebras _ V) (Stacks.SheafOfModules.algebras _ Q) f g hfg
       hS.exact m k
   have hw : (Stacks.SheafOfModules.TopWedge.lineComparison (X := X.toTopCat) (Osharp := X.sheaf)
-      (_root_.SheafOfModules.algebras _ N) (_root_.SheafOfModules.algebras _ V)
-      (_root_.SheafOfModules.algebras _ Q) f g hfg hS.exact k : tensorObj (exteriorPower N 1)
-        (exteriorPower Q ((k + 1 : ℕ) : ℤ)) ⟶ exteriorPower V ((1 + (k + 1) : ℕ) : ℤ)) ≫
-      exteriorPowerMap g ((1 + (k + 1) : ℕ) : ℤ) = 0 :=
+      (Stacks.SheafOfModules.algebras _ N) (Stacks.SheafOfModules.algebras _ V)
+      (Stacks.SheafOfModules.algebras _ Q) f g hfg hS.exact k : Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower N 1)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((1 + (k + 1) : ℕ) : ℤ)) ≫
+      Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerMap g ((1 + (k + 1) : ℕ) : ℤ) = 0 :=
     _root_.SheafOfModules.hom_ext (congrArg (fun φ => φ.val) hz)
   have hse := Stacks.SheafOfModules.TopWedge.shortExact_lineComparison (X := X.toTopCat)
-      (Osharp := X.sheaf) (_root_.SheafOfModules.algebras _ N)
-      (_root_.SheafOfModules.algebras _ V) (_root_.SheafOfModules.algebras _ Q) f g hfg
+      (Osharp := X.sheaf) (Stacks.SheafOfModules.algebras _ N)
+      (Stacks.SheafOfModules.algebras _ V) (Stacks.SheafOfModules.algebras _ Q) f g hfg
       hS.exact m k
   exact ⟨_, hw, hse⟩
 
@@ -92,7 +92,7 @@ variable {R : Type*} [Ring R] {N F V L QF Q : Type*} [AddCommGroup N] [Module R 
 
 /-- **The third isomorphism theorem, read on exact sequences.** For `N ⊆ F ⊆ V`, with
 `QF = F/N`, `Q = V/N` and `L = V/F`, the induced sequence `0 → QF → Q → L → 0` is exact. -/
-theorem third_iso_exact (f₁ : N →ₗ[R] F) (g₁ : F →ₗ[R] QF) (f₀ : F →ₗ[R] V) (g₀ : V →ₗ[R] L)
+theorem _root_.Stacks.LinearMap.third_iso_exact (f₁ : N →ₗ[R] F) (g₁ : F →ₗ[R] QF) (f₀ : F →ₗ[R] V) (g₀ : V →ₗ[R] L)
     (π : V →ₗ[R] Q) (a : QF →ₗ[R] Q) (b : Q →ₗ[R] L) (hf₀ : Function.Injective f₀)
     (hg₁ : Function.Surjective g₁) (hg₀ : Function.Surjective g₀)
     (hex₀ : ∀ v, g₀ v = 0 → ∃ y, f₀ y = v) (hg₀f₀ : ∀ y, g₀ (f₀ y) = 0)

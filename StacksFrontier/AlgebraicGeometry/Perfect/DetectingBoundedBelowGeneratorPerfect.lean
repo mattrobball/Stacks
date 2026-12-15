@@ -118,7 +118,7 @@ theorem eventually_subsingleton_ext_iff_isZero_homology_atBot
         (∀ (n : ℤ) (f : G⟦n⟧ ⟶ K), f = 0) → IsZero K)
     (_hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj E).IsQuasicoherent) :
-    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext G E i)) ↔
+    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext G E i)) ↔
       ∃ N : ℤ, ∀ n ≤ N, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj E).obj (derivedDual X.sheaf G)))) :=

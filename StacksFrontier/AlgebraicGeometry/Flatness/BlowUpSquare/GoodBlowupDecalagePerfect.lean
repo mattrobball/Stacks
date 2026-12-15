@@ -27,13 +27,15 @@ tag 0F8Q and `Lb^*` the derived pullback of modules.
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -42,7 +44,7 @@ variable (S : ComplexAndDivisorSituation.{u, d})
 /-- If `D` pulls back along `b : X' ⟶ X` to an effective Cartier divisor `D'` with ideal sheaf
 `ℐ'` and `(X', D', Lb^*M)` is a good triple, then `Lη_{ℐ'}Lb^*M` is perfect: this is Stacks tag
 0GTW for the pulled-back triple. -/
-theorem isPerfect_etaDerivedPullbackObject_of_isGoodOver {X' : Scheme.{u}} (b : X' ⟶ S.X)
+theorem isPerfect_etaDerivedPullbackObject_of_isGoodOver {X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ S.X)
     (hb : S.IsGoodOver b) :
     RingedSpace.IsPerfect (X := X'.toRingedSpace)
       (S.etaDerivedPullbackObject b hb.pullbackDefined) :=
@@ -64,3 +66,4 @@ theorem isPerfect_etaDerivedPullbackObject_goodBlowup :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

@@ -5,6 +5,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! ## Additive functors in preadditive categories. -/
 
+namespace Stacks
 add_to_stacks 0103 CategoryTheory.Functor.preservesFiniteBiproductsOfAdditive
 
 @[expose] public section
@@ -34,3 +35,5 @@ lemma Functor.additive_of_epi_biprodComparison' [HasBinaryBiproducts C] [HasBina
 
 add_to_stacks 010N "part 1 (i)" CategoryTheory.AdditiveFunctor.ofLeftExact
 add_to_stacks 010N "part 1 (ii)" CategoryTheory.AdditiveFunctor.ofRightExact
+end
+end Stacks

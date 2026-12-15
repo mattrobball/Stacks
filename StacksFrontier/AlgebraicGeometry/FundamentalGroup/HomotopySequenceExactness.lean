@@ -57,31 +57,33 @@ geometric fibre is an isomorphism, so `V ≅ T ×_S X` comes from `S`.
 * [Stacks Project, Tag 03H2](https://stacks.math.columbia.edu/tag/03H2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Recognising isomorphisms of finite étale covers on a geometric fibre -/
 
 /-- A finite étale cover admitting an isomorphism to the terminal one has invertible structure
 morphism. -/
-private theorem isIso_hom_of_isIso_to_finiteEtaleOverTerminal {B : Scheme.{u}}
+private theorem isIso_hom_of_isIso_to_finiteEtaleOverTerminal {B : AlgebraicGeometry.Scheme.{u}}
     {V : FiniteEtaleOver B} (g : V ⟶ finiteEtaleOverTerminal B) [IsIso g] : IsIso V.hom := by
   have : IsIso (finiteEtaleOverTerminal B).hom := inferInstanceAs (IsIso (𝟙 B))
   have : IsIso g.left :=
     (Over.forget B).map_isIso ((MorphismProperty.Over.forget
-      (finiteEtale : MorphismProperty Scheme.{u}) ⊤ B).map g)
+      (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ B).map g)
   have hcomp : IsIso (g.left ≫ (finiteEtaleOverTerminal B).hom) := inferInstance
   rwa [MorphismProperty.Over.w g] at hcomp
 
 /-- A finite étale cover of a connected scheme whose geometric fibre at some geometric point is a
 one-element set is the base itself: its structure morphism is an isomorphism. -/
 @[sga "1 V 3.7" "case X′ = Y"]
-theorem isIso_hom_of_nonempty_subsingleton_finiteEtaleFiber {B : Scheme.{u}} [ConnectedSpace B]
+theorem isIso_hom_of_nonempty_subsingleton_finiteEtaleFiber {B : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace B]
     (b : GeometricPoint B) (V : FiniteEtaleOver B)
     (hne : Nonempty (finiteEtaleFiber b V)) (hsub : Subsingleton (finiteEtaleFiber b V)) :
     IsIso V.hom := by
@@ -100,7 +102,7 @@ theorem isIso_hom_of_nonempty_subsingleton_finiteEtaleFiber {B : Scheme.{u}} [Co
 
 /-- A finite étale morphism onto a connected scheme whose geometric fibre at some geometric point
 is a one-element set is an isomorphism. -/
-theorem isIso_of_nonempty_subsingleton_finiteEtaleFiber {B E : Scheme.{u}} [ConnectedSpace B]
+theorem isIso_of_nonempty_subsingleton_finiteEtaleFiber {B E : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace B]
     (g : E ⟶ B) (hg : finiteEtale g) (b : GeometricPoint B)
     (hne : Nonempty (finiteEtaleFiber b (MorphismProperty.Over.mk ⊤ g hg)))
     (hsub : Subsingleton (finiteEtaleFiber b (MorphismProperty.Over.mk ⊤ g hg))) : IsIso g :=
@@ -108,7 +110,7 @@ theorem isIso_of_nonempty_subsingleton_finiteEtaleFiber {B E : Scheme.{u}} [Conn
     (MorphismProperty.Over.mk ⊤ g hg) hne hsub
 
 /-- The structure morphism of a terminal finite étale cover is an isomorphism. -/
-theorem isIso_hom_of_isTerminal_finiteEtaleOver {B : Scheme.{u}} (V : FiniteEtaleOver B)
+theorem isIso_hom_of_isTerminal_finiteEtaleOver {B : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver B)
     (hV : IsTerminal V) : IsIso V.hom := by
   let e : V ≅ finiteEtaleOverTerminal B := hV.uniqueUpToIso (MorphismProperty.Over.mkIdTerminal _ _)
   exact isIso_hom_of_isIso_to_finiteEtaleOverTerminal e.hom
@@ -120,42 +122,42 @@ its Stein image.** Let `f : X ⟶ S` be proper, flat, of finite presentation wit
 connected and geometrically reduced fibres, let `v : W ⟶ X` be finite étale with `W` connected,
 and let `T` be the Stein image of `v`. If the projection `W ×_X X_s ⟶ X_s` to a geometric fibre
 admits a section, then the comparison morphism `W ⟶ T ×_S X` is an isomorphism. -/
-theorem isIso_steinComparison_of_section {W X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Flat f]
-    [GeometricallyReduced f] [GeometricallyConnected f] (hfp : FinitePresentation f)
-    (v : W ⟶ X) [IsFinite v] [Etale v] [ConnectedSpace W] (s : GeometricPoint S)
-    (z : GeometricPoint (pullback f s.hom))
-    (σ : pullback f s.hom ⟶ pullback v (pullback.fst f s.hom))
+theorem isIso_steinComparison_of_section {W X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.GeometricallyReduced f] [AlgebraicGeometry.GeometricallyConnected f] (hfp : FinitePresentation f)
+    (v : W ⟶ X) [AlgebraicGeometry.IsFinite v] [AlgebraicGeometry.Etale v] [ConnectedSpace W] (s : GeometricPoint S)
+    (z : GeometricPoint (Limits.pullback f s.hom))
+    (σ : Limits.pullback f s.hom ⟶ Limits.pullback v (pullback.fst f s.hom))
     (hσ : σ ≫ pullback.snd v (pullback.fst f s.hom) = 𝟙 _) :
     IsIso (steinComparison f hfp v) := by
-  let : LocallyOfFinitePresentation f := hfp.1
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
   let T := steinImage f hfp v
   let c : W ⟶ T.left := (v ≫ f).toNormalization
   have hc : c ≫ T.hom = v ≫ f :=
-    Scheme.Hom.toNormalization_fromNormalization (v ≫ f)
-  let : GeometricallyConnected c :=
+    AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization (v ≫ f)
+  let : AlgebraicGeometry.GeometricallyConnected c :=
     Stacks.SteinFactorization.geometricallyConnected_toNormalization_of_isProper (v ≫ f)
-  let : UniversallyClosed c :=
+  let : AlgebraicGeometry.UniversallyClosed c :=
     Stacks.SteinFactorization.universallyClosed_toNormalization (v ≫ f)
   have hTconn : ConnectedSpace ↥T.left := c.surjective.connectedSpace c.continuous
-  have : ConnectedSpace ↥((𝟭 Scheme.{u}).obj T.left) := by simpa using hTconn
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (P := @GeometricallyConnected) T.hom :=
+  have : ConnectedSpace ↥((𝟭 AlgebraicGeometry.Scheme.{u}).obj T.left) := by simpa using hTconn
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (P := @AlgebraicGeometry.GeometricallyConnected) T.hom :=
     ⟨fun pb h ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback pb h⟩
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (P := @Flat) T.hom :=
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (P := @AlgebraicGeometry.Flat) T.hom :=
     ⟨fun pb h ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback pb h⟩
-  let : GeometricallyConnected (pullback.fst T.hom f) :=
+  let : AlgebraicGeometry.GeometricallyConnected (pullback.fst T.hom f) :=
     MorphismProperty.pullback_fst T.hom f inferInstance
-  let : Flat (pullback.fst T.hom f) := MorphismProperty.pullback_fst T.hom f inferInstance
-  have : ConnectedSpace ↥(pullback T.hom f : Scheme.{u}) :=
-    GeometricallyConnected.connectedSpace (pullback.fst T.hom f)
+  let : AlgebraicGeometry.Flat (pullback.fst T.hom f) := MorphismProperty.pullback_fst T.hom f inferInstance
+  have : ConnectedSpace ↥(Limits.pullback T.hom f : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace (pullback.fst T.hom f)
       (pullback.fst T.hom f).isOpenMap
   let j := pullback.fst f s.hom
   let k := pullback.snd f s.hom
   let a := pullback.fst v j
   let p := pullback.snd v j
-  let : IsFinite p := MorphismProperty.of_isPullback (IsPullback.of_hasPullback v j) inferInstance
-  let : Etale p := MorphismProperty.of_isPullback (IsPullback.of_hasPullback v j) inferInstance
-  obtain ⟨σ, hσ⟩ : ∃ τ : pullback f s.hom ⟶ pullback v j, τ ≫ p = 𝟙 _ := ⟨σ, hσ⟩
-  let cs : pullback v j ⟶ pullback T.hom s.hom :=
+  let : AlgebraicGeometry.IsFinite p := MorphismProperty.of_isPullback (IsPullback.of_hasPullback v j) inferInstance
+  let : AlgebraicGeometry.Etale p := MorphismProperty.of_isPullback (IsPullback.of_hasPullback v j) inferInstance
+  obtain ⟨σ, hσ⟩ : ∃ τ : Limits.pullback f s.hom ⟶ Limits.pullback v j, τ ≫ p = 𝟙 _ := ⟨σ, hσ⟩
+  let cs : Limits.pullback v j ⟶ Limits.pullback T.hom s.hom :=
     pullback.lift (a ≫ c) (p ≫ k) (by
       simp only [Category.assoc, hc]
       rw [← Category.assoc a, pullback.condition, Category.assoc, pullback.condition])
@@ -165,18 +167,18 @@ theorem isIso_steinComparison_of_section {W X S : Scheme.{u}} (f : X ⟶ S) [IsP
       (h₃₁ := s.hom) ?_ (pullback.lift_fst (a ≫ c) (p ≫ k) _).symm
       (IsPullback.of_hasPullback T.hom s.hom)
     simpa only [cs, pullback.lift_snd, ← hc] using hout
-  let : GeometricallyConnected cs :=
+  let : AlgebraicGeometry.GeometricallyConnected cs :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hcs inferInstance
-  let : UniversallyClosed cs :=
+  let : AlgebraicGeometry.UniversallyClosed cs :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hcs inferInstance
   have hcomponents := closedMap_connectedFibres_bijective_connectedComponentsMap cs.base
     cs.continuous cs.isClosedMap cs.isConnected_preimage_singleton
-  let g : W ⟶ pullback T.hom f := steinComparison f hfp v
+  let g : W ⟶ Limits.pullback T.hom f := steinComparison f hfp v
   have hg : finiteEtale g := finiteEtale_steinComparison f hfp v
-  let b : GeometricPoint (pullback T.hom f) := z.map (σ ≫ a ≫ g)
+  let b : GeometricPoint (Limits.pullback T.hom f) := z.map (σ ≫ a ≫ g)
   have hgi : g ≫ pullback.snd T.hom f = v := steinComparison_comp_snd f hfp v
   have hgc : g ≫ pullback.fst T.hom f = c := steinComparison_comp_fst f hfp v
-  let Q := {q : z.source ⟶ pullback v j //
+  let Q := {q : z.source ⟶ Limits.pullback v j //
     q ≫ cs = z.hom ≫ σ ≫ cs ∧ q ≫ p = z.hom}
   have : Subsingleton Q :=
     geometricFiber_pair_subsingleton_of_section cs p σ hσ hcomponents.1 z
@@ -210,20 +212,20 @@ theorem isIso_steinComparison_of_section {W X S : Scheme.{u}} (f : X ⟶ S) [IsP
 
 /-- **A connected finite étale cover of `X` which splits over a geometric fibre comes from the
 base**: it is the base change of its Stein image. -/
-theorem essImage_finiteEtaleBaseChange_of_isConnected_of_section {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [GeometricallyReduced f] [GeometricallyConnected f]
+theorem essImage_finiteEtaleBaseChange_of_isConnected_of_section {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyReduced f] [AlgebraicGeometry.GeometricallyConnected f]
     (hfp : FinitePresentation f) (s : GeometricPoint S)
-    (z : GeometricPoint (pullback f s.hom)) (V : FiniteEtaleOver X)
+    (z : GeometricPoint (Limits.pullback f s.hom)) (V : FiniteEtaleOver X)
     (hV : PreGaloisCategory.IsConnected V)
-    (hsection : ∃ Z : FiniteEtaleOver (pullback f s.hom), Nonempty (IsTerminal Z) ∧
+    (hsection : ∃ Z : FiniteEtaleOver (Limits.pullback f s.hom), Nonempty (IsTerminal Z) ∧
       Nonempty (Z ⟶ (finiteEtaleBaseChange (pullback.fst f s.hom)).obj V)) :
     (finiteEtaleBaseChange f).essImage V := by
   obtain ⟨Z, ⟨hZ⟩, ⟨α⟩⟩ := hsection
-  let : IsFinite V.hom := V.prop.1
-  let : Etale V.hom := V.prop.2
+  let : AlgebraicGeometry.IsFinite V.hom := V.prop.1
+  let : AlgebraicGeometry.Etale V.hom := V.prop.2
   have : IsIso Z.hom := isIso_hom_of_isTerminal_finiteEtaleOver Z hZ
   have hVconn : ConnectedSpace ↥V.left := connectedSpace_left_of_isConnected V hV
-  have : ConnectedSpace ↥((𝟭 Scheme.{u}).obj V.left) := by simpa using hVconn
+  have : ConnectedSpace ↥((𝟭 AlgebraicGeometry.Scheme.{u}).obj V.left) := by simpa using hVconn
   have hα : α.left ≫ ((finiteEtaleBaseChange (pullback.fst f s.hom)).obj V).hom = Z.hom :=
     MorphismProperty.Over.w α
   have hi : (inv Z.hom ≫ α.left) ≫
@@ -233,22 +235,22 @@ theorem essImage_finiteEtaleBaseChange_of_isConnected_of_section {X S : Scheme.{
     isIso_steinComparison_of_section f hfp V.hom s z (inv Z.hom ≫ α.left) hi
   exact ⟨steinImage f hfp V.hom, ⟨(MorphismProperty.Over.isoMk
     (asIso (steinComparison f hfp V.hom) :
-      V.left ≅ pullback (steinImage f hfp V.hom).hom f)
+      V.left ≅ Limits.pullback (steinImage f hfp V.hom).hom f)
     (steinComparison_comp_snd f hfp V.hom)).symm⟩⟩
 
 /-- **The second condition of [Stacks, Tag 0BS9] for the base-change functors of a proper flat
 family.** A finite étale cover of `X` is the base change of a finite étale cover of `S` exactly
 when its base change to a geometric fibre `X_s` is a finite coproduct of copies of `X_s`. -/
-theorem essImage_finiteEtaleBaseChange_iff_isFiniteCoproductOfTerminal {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] [Flat f] [GeometricallyReduced f] [GeometricallyConnected f]
+theorem essImage_finiteEtaleBaseChange_iff_isFiniteCoproductOfTerminal {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyReduced f] [AlgebraicGeometry.GeometricallyConnected f]
     (hfp : FinitePresentation f) [ConnectedSpace ↥S] (s : GeometricPoint S)
-    (z : GeometricPoint (pullback f s.hom)) (V : FiniteEtaleOver X) :
+    (z : GeometricPoint (Limits.pullback f s.hom)) (V : FiniteEtaleOver X) :
     (finiteEtaleBaseChange f).essImage V ↔
-      IsFiniteCoproductOfTerminal
+      CategoryTheory.IsFiniteCoproductOfTerminal
         ((finiteEtaleBaseChange (pullback.fst f s.hom)).obj V) := by
-  let : LocallyOfFinitePresentation f := hfp.1
-  have : ConnectedSpace ↥X := GeometricallyConnected.connectedSpace f f.isOpenMap
-  have : ConnectedSpace ↥(pullback f s.hom) :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
+  have : ConnectedSpace ↥X := AlgebraicGeometry.GeometricallyConnected.connectedSpace f f.isOpenMap
+  have : ConnectedSpace ↥(Limits.pullback f s.hom) :=
     connectedSpace_pullback_geometricPoint_of_geometricallyConnected f s
   refine ⟨fun hV ↦ ?_, fun hV ↦ ?_⟩
   · obtain ⟨U, ⟨e⟩⟩ := hV
@@ -259,7 +261,7 @@ theorem essImage_finiteEtaleBaseChange_iff_isFiniteCoproductOfTerminal {X S : Sc
     have : PreservesFiniteLimits (finiteEtaleBaseChange (pullback.fst f s.hom)) := hex.1
     have : PreservesFiniteColimits (finiteEtaleBaseChange f) :=
       (exactFunctor_finiteEtaleBaseChange f (z.map (pullback.fst f s.hom))).2
-    exact essImage_of_trivial_of_connected_lifting
+    exact CategoryTheory.essImage_of_trivial_of_connected_lifting
       (finiteEtaleFiberFunctor (z.map (pullback.fst f s.hom))) (finiteEtaleFiberFunctor z)
       (finiteEtaleBaseChange f) (finiteEtaleBaseChange (pullback.fst f s.hom))
       (finiteEtaleFiberProjectionIso (pullback.fst f s.hom) z)
@@ -284,19 +286,19 @@ the second map is the smallest closed normal subgroup containing the image of th
   sga "1 X 1.4" "Surjectivity of π₁(X",
   sga "1 XIII 4.1" "Surjectivity of v",
   sga "1 XIII 4.4" "partial"]
-theorem isExactSequence_etaleFundamentalGroupMap_of_properFlat {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [IsProper f] (hfp : FinitePresentation f) [GeometricallyConnected f]
-    [GeometricallyReduced f] [ConnectedSpace ↥S] (s : GeometricPoint S)
-    (z : GeometricPoint (pullback f s.hom)) :
-    letI : LocallyOfFinitePresentation f := hfp.1
-    letI : ConnectedSpace ↥X := GeometricallyConnected.connectedSpace f f.isOpenMap
-    letI : ConnectedSpace ↥(pullback f s.hom) :=
+theorem isExactSequence_etaleFundamentalGroupMap_of_properFlat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f) [AlgebraicGeometry.GeometricallyConnected f]
+    [AlgebraicGeometry.GeometricallyReduced f] [ConnectedSpace ↥S] (s : GeometricPoint S)
+    (z : GeometricPoint (Limits.pullback f s.hom)) :
+    letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
+    letI : ConnectedSpace ↥X := AlgebraicGeometry.GeometricallyConnected.connectedSpace f f.isOpenMap
+    letI : ConnectedSpace ↥(Limits.pullback f s.hom) :=
       connectedSpace_pullback_geometricPoint_of_geometricallyConnected f s
     IsExactSequence (etaleFundamentalGroupMap (pullback.fst f s.hom) z)
       (etaleFundamentalGroupMap f (z.map (pullback.fst f s.hom))) := by
-  let : LocallyOfFinitePresentation f := hfp.1
-  have : ConnectedSpace ↥X := GeometricallyConnected.connectedSpace f f.isOpenMap
-  have : ConnectedSpace ↥(pullback f s.hom) :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
+  have : ConnectedSpace ↥X := AlgebraicGeometry.GeometricallyConnected.connectedSpace f f.isOpenMap
+  have : ConnectedSpace ↥(Limits.pullback f s.hom) :=
     connectedSpace_pullback_geometricPoint_of_geometricallyConnected f s
   exact isExactSequence_etaleFundamentalGroupMap (pullback.fst f s.hom) f z
     (fullyFaithful_finiteEtaleBaseChange_of_geometricallyConnected f
@@ -306,3 +308,4 @@ theorem isExactSequence_etaleFundamentalGroupMap_of_properFlat {X S : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

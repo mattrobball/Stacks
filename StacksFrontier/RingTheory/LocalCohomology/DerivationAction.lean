@@ -76,7 +76,7 @@ that, `rw` rejects the composites as not type-correct at `implicit` transparency
 @[expose] public noncomputable section
 
 open CategoryTheory
-open ExtendedAlternatingCech (Idx)
+open _root_.Stacks.ExtendedAlternatingCech (Idx)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -119,9 +119,9 @@ theorem cechIso_naturality (f : Fin r → A) {s : ℕ} (g : Fin s → A) (I : Id
 /-- **The identification of Čech cohomology with local cohomology** in a fixed degree. -/
 def cechHomologyEquiv (f : Fin r → A) (I : Ideal A) (hI : I.FG)
     (hf : Ideal.span (Set.range f) = I) (i : ℕ) :
-    (Cech.cechComplex f A).homology i ≃ₗ[A]
+    (Root.Cech.cechComplex f A).homology i ≃ₗ[A]
       localCohomologyModule A I hI (ModuleCat.of A A) (i : ℤ) :=
-  ((HomologicalComplex.extendHomologyIso (Cech.cechComplex f A)
+  ((HomologicalComplex.extendHomologyIso (Root.Cech.cechComplex f A)
         ComplexShape.embeddingUpNat (j := i) (j' := (i : ℤ)) (by simp)).symm ≪≫
       ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} A) (i : ℤ)).app
         (extendedCechComplex f (ModuleCat.of A A))).symm ≪≫
@@ -131,7 +131,7 @@ def cechHomologyEquiv (f : Fin r → A) (I : Ideal A) (hI : I.FG)
 /-- A chain map compatible with the Čech augmentations is compatible with the augmentations in
 the derived category. -/
 theorem Q_map_comp_extendedCechAugmentationHom {f : Fin r → A} {s : ℕ} {g : Fin s → A}
-    (k : Cech.cechComplex f A ⟶ Cech.cechComplex g A)
+    (k : Root.Cech.cechComplex f A ⟶ Root.Cech.cechComplex g A)
     (hk : HomologicalComplex.extendMap k ComplexShape.embeddingUpNat ≫
         extendedCechAugmentation g (ModuleCat.of A A) =
       extendedCechAugmentation f (ModuleCat.of A A)) :
@@ -144,23 +144,23 @@ theorem Q_map_comp_extendedCechAugmentationHom {f : Fin r → A} {s : ℕ} {g : 
 /-- **The comparison is natural on cohomology.** -/
 theorem cechHomologyEquiv_naturality {f : Fin r → A} {s : ℕ} {g : Fin s → A} (I : Ideal A)
     (hI : I.FG) (hf : Ideal.span (Set.range f) = I) (hg : Ideal.span (Set.range g) = I)
-    (k : Cech.cechComplex f A ⟶ Cech.cechComplex g A)
+    (k : Root.Cech.cechComplex f A ⟶ Root.Cech.cechComplex g A)
     (hk : HomologicalComplex.extendMap k ComplexShape.embeddingUpNat ≫
         extendedCechAugmentation g (ModuleCat.of A A) =
       extendedCechAugmentation f (ModuleCat.of A A))
-    (i : ℕ) (x : (Cech.cechComplex f A).homology i) :
+    (i : ℕ) (x : (Root.Cech.cechComplex f A).homology i) :
     cechHomologyEquiv g I hI hg i (HomologicalComplex.homologyMap k i x) =
       cechHomologyEquiv f I hI hf i x := by
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} A) (i : ℤ)
   let q : extendedCechComplex f (ModuleCat.of A A) ⟶ extendedCechComplex g (ModuleCat.of A A) :=
     HomologicalComplex.extendMap k ComplexShape.embeddingUpNat
   let a : (extendedCechComplex f (ModuleCat.of A A)).homology (i : ℤ) ≅
-      (Cech.cechComplex f A).homology i :=
-    (Cech.cechComplex f A).extendHomologyIso ComplexShape.embeddingUpNat
+      (Root.Cech.cechComplex f A).homology i :=
+    (Root.Cech.cechComplex f A).extendHomologyIso ComplexShape.embeddingUpNat
       (j := i) (j' := (i : ℤ)) (by simp)
   let b : (extendedCechComplex g (ModuleCat.of A A)).homology (i : ℤ) ≅
-      (Cech.cechComplex g A).homology i :=
-    (Cech.cechComplex g A).extendHomologyIso ComplexShape.embeddingUpNat
+      (Root.Cech.cechComplex g A).homology i :=
+    (Root.Cech.cechComplex g A).extendHomologyIso ComplexShape.embeddingUpNat
       (j := i) (j' := (i : ℤ)) (by simp)
   let c : H.obj (DerivedCategory.Q.obj (extendedCechComplex f (ModuleCat.of A A))) ≅
       (extendedCechComplex f (ModuleCat.of A A)).homology (i : ℤ) :=
@@ -206,13 +206,13 @@ theorem cechRestrict_augmentation (f : Fin r → A) (g : Fin s → A) (e : Fin r
       extendedCechAugmentation g (ModuleCat.of A A) := by
   have haug : ∀ {n : ℕ} (u : Fin n → A),
       (extendedCechAugmentation u (ModuleCat.of A A)).f 0 =
-        (HomologicalComplex.extendXIso (Cech.cechComplex u A) ComplexShape.embeddingUpNat
+        (HomologicalComplex.extendXIso (Root.Cech.cechComplex u A) ComplexShape.embeddingUpNat
             ComplexShape.embeddingUpNat_f_zero).hom ≫
           (cechZeroIso u (ModuleCat.of A A)).hom ≫
             (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (ModuleCat.of A A)).inv := by
     intro n u
     rw [extendedCechAugmentation_f_zero]
-    change ((HomologicalComplex.extendXIso (Cech.cechComplex u A) ComplexShape.embeddingUpNat
+    change ((HomologicalComplex.extendXIso (Root.Cech.cechComplex u A) ComplexShape.embeddingUpNat
       ComplexShape.embeddingUpNat_f_zero).hom ≫ (cechZeroIso u (ModuleCat.of A A)).hom) ≫ _ = _
     rw [Category.assoc]
   have hzero : (Cech.cechRestrict f A g e he).f 0 ≫
@@ -254,7 +254,7 @@ def transportedCechAction (f : Fin r → A) (I : Ideal A) (hI : I.FG)
 /-- The transported operator, read on a class coming from Čech cohomology. -/
 theorem transportedCechAction_apply (f : Fin r → A) (I : Ideal A) (hI : I.FG)
     (hf : Ideal.span (Set.range f) = I) (θ : Derivation ℤ A A) (i : ℕ)
-    (x : (Cech.cechComplex f A).homology i) :
+    (x : (Root.Cech.cechComplex f A).homology i) :
     transportedCechAction f I hI hf θ i (cechHomologyEquiv f I hI hf i x) =
       cechHomologyEquiv f I hI hf i (Cech.cechHomologyAction f θ i x) := by
   change cechHomologyEquiv f I hI hf i (Cech.cechHomologyAction f θ i
@@ -277,11 +277,11 @@ theorem transportedCechAction_leibniz (f : Fin r → A) (I : Ideal A) (hI : I.FG
 families**, as long as that map preserves the augmentation and commutes with the Čech action. -/
 theorem transportedCechAction_naturality {f : Fin r → A} {g : Fin s → A} (I : Ideal A)
     (hI : I.FG) (hf : Ideal.span (Set.range f) = I) (hg : Ideal.span (Set.range g) = I)
-    (θ : Derivation ℤ A A) (k : Cech.cechComplex f A ⟶ Cech.cechComplex g A)
+    (θ : Derivation ℤ A A) (k : Root.Cech.cechComplex f A ⟶ Root.Cech.cechComplex g A)
     (hk : HomologicalComplex.extendMap k ComplexShape.embeddingUpNat ≫
         extendedCechAugmentation g (ModuleCat.of A A) =
       extendedCechAugmentation f (ModuleCat.of A A))
-    (hact : ∀ (p : ℕ) (x : Cech.cechTerm f A p),
+    (hact : ∀ (p : ℕ) (x : Root.Cech.cechTerm f A p),
       k.f p (Cech.cechTermAction f θ p x) = Cech.cechTermAction g θ p (k.f p x))
     (i : ℕ) : transportedCechAction f I hI hf θ i = transportedCechAction g I hI hg θ i := by
   refine AddMonoidHom.ext fun x => ?_
@@ -340,21 +340,21 @@ structure DerivationOperator (A : Type u) [CommRing A] (I : Ideal A) (hI : I.FG)
     toAddMonoidHom (a • x) = θ a • x + a • toAddMonoidHom x
   /-- **The Čech characterization**, for every finite generating family of `I`. -/
   cech {n : ℕ} (f : Fin n → A) (hf : Ideal.span (Set.range f) = I)
-      (z : (Cech.cechComplex f A).cycles i) :
+      (z : (Root.Cech.cechComplex f A).cycles i) :
     toAddMonoidHom
-        (cechHomologyEquiv f I hI hf i ((Cech.cechComplex f A).homologyπ i z)) =
+        (cechHomologyEquiv f I hI hf i ((Root.Cech.cechComplex f A).homologyπ i z)) =
       cechHomologyEquiv f I hI hf i
-        ((Cech.cechComplex f A).homologyπ i (Cech.cechCyclesAction f θ i z))
+        ((Root.Cech.cechComplex f A).homologyπ i (Cech.cechCyclesAction f θ i z))
 
 /-- Every element of local cohomology comes from a Čech cycle of a generating family. -/
 private theorem exists_cechHomologyEquiv_homologyπ {f : Fin r → A} {I : Ideal A} {hI : I.FG}
     (hf : Ideal.span (Set.range f) = I) (i : ℕ)
     (x : localCohomologyModule A I hI (ModuleCat.of A A) (i : ℤ)) :
-    ∃ z : (Cech.cechComplex f A).cycles i,
-      cechHomologyEquiv f I hI hf i ((Cech.cechComplex f A).homologyπ i z) = x := by
+    ∃ z : (Root.Cech.cechComplex f A).cycles i,
+      cechHomologyEquiv f I hI hf i ((Root.Cech.cechComplex f A).homologyπ i z) = x := by
   obtain ⟨y, rfl⟩ := (cechHomologyEquiv f I hI hf i).surjective x
   obtain ⟨z, rfl⟩ := (ModuleCat.epi_iff_surjective _).mp
-    (inferInstance : Epi ((Cech.cechComplex f A).homologyπ i)) y
+    (inferInstance : Epi ((Root.Cech.cechComplex f A).homologyπ i)) y
   exact ⟨z, rfl⟩
 
 /-- **The Čech characterization determines the operator.** -/
@@ -376,15 +376,15 @@ of `z` under the Čech operator. -/
 theorem DerivationOperator.cech_apply {I : Ideal A} {hI : I.FG} {i : ℕ}
     {θ : Derivation ℤ A A} (D : DerivationOperator A I hI i θ) {f : Fin r → A}
     (hf : Ideal.span (Set.range f) = I) (δ : Cech.DerivationAction f θ)
-    (z w : (Cech.cechComplex f A).cycles i)
-    (hw : (Cech.cechComplex f A).iCycles i w =
-      δ.toAddMonoidHom i ((Cech.cechComplex f A).iCycles i z)) :
-    D.toAddMonoidHom (cechHomologyEquiv f I hI hf i ((Cech.cechComplex f A).homologyπ i z)) =
-      cechHomologyEquiv f I hI hf i ((Cech.cechComplex f A).homologyπ i w) := by
+    (z w : (Root.Cech.cechComplex f A).cycles i)
+    (hw : (Root.Cech.cechComplex f A).iCycles i w =
+      δ.toAddMonoidHom i ((Root.Cech.cechComplex f A).iCycles i z)) :
+    D.toAddMonoidHom (cechHomologyEquiv f I hI hf i ((Root.Cech.cechComplex f A).homologyπ i z)) =
+      cechHomologyEquiv f I hI hf i ((Root.Cech.cechComplex f A).homologyπ i w) := by
   obtain rfl := Cech.DerivationAction.ext f δ (Cech.derivationAction f θ)
   obtain rfl : w = Cech.cechCyclesAction f θ i z :=
     (ModuleCat.mono_iff_injective _).mp
-      (inferInstance : Mono ((Cech.cechComplex f A).iCycles i))
+      (inferInstance : Mono ((Root.Cech.cechComplex f A).iCycles i))
       (hw.trans (Cech.cechCyclesAction_i f θ i z).symm)
   exact D.cech f hf z
 
@@ -413,12 +413,12 @@ def derivationOperator (A : Type u) [CommRing A] (I : Ideal A) (hI : I.FG)
 cohomology class. -/
 theorem derivationOperator_cech (I : Ideal A) (hI : I.FG) (θ : Derivation ℤ A A) (i : ℕ)
     {f : Fin r → A} (hf : Ideal.span (Set.range f) = I) (δ : Cech.DerivationAction f θ)
-    (z w : (Cech.cechComplex f A).cycles i)
-    (hw : (Cech.cechComplex f A).iCycles i w =
-      δ.toAddMonoidHom i ((Cech.cechComplex f A).iCycles i z)) :
+    (z w : (Root.Cech.cechComplex f A).cycles i)
+    (hw : (Root.Cech.cechComplex f A).iCycles i w =
+      δ.toAddMonoidHom i ((Root.Cech.cechComplex f A).iCycles i z)) :
     (derivationOperator A I hI θ i).toAddMonoidHom
-        (cechHomologyEquiv f I hI hf i ((Cech.cechComplex f A).homologyπ i z)) =
-      cechHomologyEquiv f I hI hf i ((Cech.cechComplex f A).homologyπ i w) :=
+        (cechHomologyEquiv f I hI hf i ((Root.Cech.cechComplex f A).homologyπ i z)) =
+      cechHomologyEquiv f I hI hf i ((Root.Cech.cechComplex f A).homologyπ i w) :=
   (derivationOperator A I hI θ i).cech_apply hf δ z w hw
 
 /-- **The zero derivation induces the zero operator**, in every ring, support and degree. The

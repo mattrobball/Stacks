@@ -47,6 +47,7 @@ The degree `n` quotient is formed inside the subtype `I^n M`, with denominator t
   preceding Lemma 07VF
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AssociatedGraded
@@ -428,3 +429,4 @@ noncomputable def GradedLinearEquiv.ofPieceEquiv (I : Ideal A) {N : Type*}
 end AssociatedGraded
 
 end
+end Stacks

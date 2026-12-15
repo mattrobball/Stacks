@@ -98,7 +98,7 @@ needs. For `i` the full first-order thickening hypothesis is used.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -123,7 +123,7 @@ theorem conormalClass_firstOrderImmersionConormalSheafι (hi : i.ker ^ 2 = ⊥) 
   obtain ⟨y, hy⟩ :
       ∃ y, (Stacks.Immersion.canonicalConormalQuotientMap i).val.app (op U) y = m := by
     refine ⟨(inv (Stacks.Immersion.canonicalConormalQuotientMap i)).val.app (op U) m, ?_⟩
-    have hsplit := comp_val_app_apply
+    have hsplit := AlgebraicGeometry.RingedSpace.comp_val_app_apply
       (inv (Stacks.Immersion.canonicalConormalQuotientMap i))
       (Stacks.Immersion.canonicalConormalQuotientMap i) (op U) m
     have hid := congrArg (fun φ ↦ φ.val.app (op U) m)
@@ -134,7 +134,7 @@ theorem conormalClass_firstOrderImmersionConormalSheafι (hi : i.ker ^ 2 = ⊥) 
       (firstOrderImmersionConormalSheafι i hi).val.app (op U) m := by
     have hpin := congrArg (fun φ ↦ φ.val.app (op U) y)
       (canonicalConormalQuotientMap_comp_firstOrderImmersionConormalSheafι i hi)
-    have hsplit := comp_val_app_apply (Stacks.Immersion.canonicalConormalQuotientMap i)
+    have hsplit := AlgebraicGeometry.RingedSpace.comp_val_app_apply (Stacks.Immersion.canonicalConormalQuotientMap i)
       (firstOrderImmersionConormalSheafι i hi) (op U) y
     exact (hsplit.symm.trans hpin).symm.trans
       (congrArg (fun z ↦ (firstOrderImmersionConormalSheafι i hi).val.app (op U) z) hy)
@@ -179,29 +179,29 @@ differentials.** Transposing along `j^* ⊣ j_*` turns such a morphism into a mo
 universal differentials `d_{Y'/S} s`. -/
 theorem pullback_relativeDifferentials_hom_ext {Y Y' S : Scheme.{u}} (j : Y ⟶ Y') (q : Y' ⟶ S)
     {N : Y.Modules}
-    {ψ₁ ψ₂ : (Scheme.Modules.pullback j).obj (Scheme.Hom.relativeDifferentials q) ⟶ N}
+    {ψ₁ ψ₂ : (Scheme.Modules.pullback j).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) ⟶ N}
     (h : ∀ (V : Y'.Opens) (s : Γ(Y', V)),
       (((Scheme.Modules.pullbackPushforwardAdjunction j).homEquiv
-            (Scheme.Hom.relativeDifferentials q) N ψ₁).val.app (op V)).hom
-          ((Scheme.Hom.universalRelativeDerivation q).d s) =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) N ψ₁).val.app (op V)).hom
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s) =
         (((Scheme.Modules.pullbackPushforwardAdjunction j).homEquiv
-            (Scheme.Hom.relativeDifferentials q) N ψ₂).val.app (op V)).hom
-          ((Scheme.Hom.universalRelativeDerivation q).d s)) :
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) N ψ₂).val.app (op V)).hom
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s)) :
     ψ₁ = ψ₂ := by
   refine ((Scheme.Modules.pullbackPushforwardAdjunction j).homEquiv
-    (Scheme.Hom.relativeDifferentials q) N).injective ?_
-  have hd : (Scheme.Hom.universalRelativeDerivation q).postcomp
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) N).injective ?_
+  have hd : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).postcomp
         (((Scheme.Modules.pullbackPushforwardAdjunction j).homEquiv
-          (Scheme.Hom.relativeDifferentials q) N ψ₁)).val =
-      (Scheme.Hom.universalRelativeDerivation q).postcomp
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) N ψ₁)).val =
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).postcomp
         (((Scheme.Modules.pullbackPushforwardAdjunction j).homEquiv
-          (Scheme.Hom.relativeDifferentials q) N ψ₂)).val :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) N ψ₂)).val :=
     PresheafOfModulesOfCommRing.Derivation.ext (funext fun U ↦ AddMonoidHom.ext fun s ↦ h U.unop s)
   obtain ⟨f, -, hu⟩ := AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal
-    (inverseImageStructureMap q) ((Scheme.Modules.pushforward j).obj N)
-    ((Scheme.Hom.universalRelativeDerivation q).postcomp
+    (AlgebraicGeometry.inverseImageStructureMap q) ((Scheme.Modules.pushforward j).obj N)
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).postcomp
       (((Scheme.Modules.pullbackPushforwardAdjunction j).homEquiv
-        (Scheme.Hom.relativeDifferentials q) N ψ₂)).val)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) N ψ₂)).val)
   exact (hu _ hd).trans (hu _ rfl).symm
 
 end Ext
@@ -214,7 +214,7 @@ variable {S X X' Y Y' : Scheme.{u}} {i : X ⟶ X'} {j : Y ⟶ Y'} {a : X ⟶ Y} 
   [AlgebraicGeometry.IsClosedImmersion i] [IsImmersion j]
 
 variable (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a ≫ j)
-  (θ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+  (θ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
     Stacks.Conormal.conormalSheaf i)
 
 /-- A restricted comorphism is the comorphism followed by the restriction map. -/
@@ -280,9 +280,9 @@ theorem liftDifferenceDerivation_d_derivationActionSheaf (V : Y'.Opens) (s : Γ(
     (liftDifferenceDerivation (derivationActionSheaf_comp_self hi q ca θ).symm
           (derivationActionSheaf_comm hi q ca θ) ca).d (X := op V) s =
       (((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-          (Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i)
           θ).val.app (op (j ⁻¹ᵁ V))).hom
-        ((Scheme.Hom.universalRelativeDerivation (j ≫ q)).d ((j.app V).hom s)) := by
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d ((j.app V).hom s)) := by
   have hLi : i ⁻¹ᵁ liftPairOpen (derivationActionSheaf hi q ca θ) a' V = a ⁻¹ᵁ (j ⁻¹ᵁ V) :=
     preimage_liftPairOpen (derivationActionSheaf_comm hi q ca θ) ca V
   have hLa : liftPairOpen (derivationActionSheaf hi q ca θ) a' V ≤ a' ⁻¹ᵁ V := inf_le_left
@@ -318,26 +318,26 @@ differential `d_{Y'/S} s`, which determines them
 theorem differenceDerivationMap_derivationActionSheaf :
     differenceDerivationMap q (derivationActionSheaf_comp_self hi q ca θ).symm
         (derivationActionSheaf_comm hi q ca θ) ca =
-      Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S) (by simp) ≫
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S) (by simp) ≫
         (Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-          (Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i) θ := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i) θ := by
   refine pullback_relativeDifferentials_hom_ext j q (fun V s ↦ ?_)
   rw [homEquiv_val_app_apply, homEquiv_val_app_apply]
-  have hrdm : ((Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S)
+  have hrdm : ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S)
           (by simp)).val.app (op (j ⁻¹ᵁ V))).hom
         ((((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
-          (Scheme.Hom.relativeDifferentials q)).val.app (op V)).hom
-          ((Scheme.Hom.universalRelativeDerivation q).d s)) =
-      (Scheme.Hom.universalRelativeDerivation (j ≫ q)).d ((j.app V).hom s) :=
-    (homEquiv_val_app_apply j (Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S) (by simp))
-        V ((Scheme.Hom.universalRelativeDerivation q).d s)).symm.trans
-      (Scheme.Hom.relativeDifferentialsMap_app_d (𝟙 S) (by simp) V s)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)).hom
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s)) =
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d ((j.app V).hom s) :=
+    (homEquiv_val_app_apply j (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S) (by simp))
+        V ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s)).symm.trans
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d (𝟙 S) (by simp) V s)
   refine Eq.trans ((differenceDerivationMap_unit_d q
     (derivationActionSheaf_comp_self hi q ca θ).symm
     (derivationActionSheaf_comm hi q ca θ) ca V s).trans
       (liftDifferenceDerivation_d_derivationActionSheaf hi q ca θ V s)) ?_
   exact (congrArg (fun z ↦ ((((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-      (Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i)
       θ).val.app (op (j ⁻¹ᵁ V))).hom z)) hrdm).symm
 
 /-- **The difference derivation of the pair `(θ ⬝ a', a')` is `d_{Y/S}` followed by `θ`**, as a
@@ -349,9 +349,9 @@ theorem differenceDerivationHom_derivationActionSheaf :
         (derivationActionSheaf_comm hi q ca θ) ca
         (immersionConormalSheafMap_derivationActionSheaf hi q ca θ) =
       (Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-        (Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i) θ := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i) θ := by
   have := Stacks.ConormalSequenceRight.differentialsMapOver_epi j q
-  refine (cancel_epi (Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S)
+  refine (cancel_epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q (j ≫ q) (𝟙 S)
     (Category.comp_id (j ≫ q)).symm)).mp ?_
   exact (relativeDifferentialsMap_comp_differenceDerivationHom q hi
     (derivationActionSheaf_comp_self hi q ca θ).symm
@@ -370,7 +370,7 @@ sheaves (`Stacks.Thickenings.immersionConormalSheafMap_derivationActionSheaf`).
 The two lifts are taken in the order that makes `D` the difference `(θ ⬝ a')^♯ - (a')^♯`, which
 is the sign convention of [Stacks Project, Tag 02H5]. -/
 def derivationActionDifferenceDerivation :
-    SheafOfModules.SheafDerivation (inverseImageStructureMap (j ≫ q))
+    AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap (j ≫ q))
       ((Scheme.Modules.pushforward a).obj (Stacks.Conormal.conormalSheaf i)) :=
   differenceDerivation q hi (derivationActionSheaf_comp_self hi q ca θ).symm
     (derivationActionSheaf_comm hi q ca θ) ca
@@ -380,13 +380,13 @@ def derivationActionDifferenceDerivation :
 [Stacks Project, Tag 04FG] attached to the pair `(a', θ ⬝ a')` is `d_{Y/S}` followed by `θ`. -/
 theorem derivationActionDifferenceDerivation_eq :
     derivationActionDifferenceDerivation hi q ca θ =
-      (Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
         ((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-          (Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i) θ).val :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i) θ).val :=
   congrArg
-    (fun φ : Scheme.Hom.relativeDifferentials (j ≫ q) ⟶
+    (fun φ : AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q) ⟶
         (Scheme.Modules.pushforward a).obj (Stacks.Conormal.conormalSheaf i) ↦
-      (Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp φ.val)
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp φ.val)
     (differenceDerivationHom_derivationActionSheaf hi q ca θ)
 
 /-- **[Stacks Project, Tag 0CK1], for arbitrary schemes.** Let `S` be a scheme, let
@@ -415,9 +415,9 @@ discharged for it — in particular condition (2), which is
 @[stacks 0CK1]
 theorem differenceDerivation_derivationActionSheaf :
     derivationActionDifferenceDerivation hi q ca θ =
-        (Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
+        (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
           ((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-            (Scheme.Hom.relativeDifferentials (j ≫ q))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q))
             (Stacks.Conormal.conormalSheaf i) θ).val ∧
       ∀ (V : Y'.Opens) (s : Γ(Y', V)),
         ((derivationActionSheaf hi q ca θ).app V).hom s =
@@ -429,9 +429,9 @@ theorem differenceDerivation_derivationActionSheaf :
   have hD : (derivationActionDifferenceDerivation hi q ca θ).d (X := op (j ⁻¹ᵁ V))
         ((j.app V).hom s) =
       (((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-          (Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) (Stacks.Conormal.conormalSheaf i)
           θ).val.app (op (j ⁻¹ᵁ V))).hom
-        ((Scheme.Hom.universalRelativeDerivation (j ≫ q)).d ((j.app V).hom s)) :=
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d ((j.app V).hom s)) :=
     PresheafOfModulesOfCommRing.Derivation.congr_d
       (derivationActionDifferenceDerivation_eq hi q ca θ)
       ((j.app V).hom s)

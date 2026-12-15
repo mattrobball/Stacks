@@ -102,13 +102,15 @@ caller has identified that ring with.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe w u v r t
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -300,10 +302,11 @@ end FinsuppAdapter
 end Module.BaseChange
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   {I : Type w} {N : SheafOfModules.{max t r} R}
-  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ N)
+  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ⟶ N)
 
 /-- **The tautological generators of a coproduct of copies of the universe lift of the structure
 sheaf form a basis of its sections** over an object with the finite subcovering property.  This
@@ -311,14 +314,14 @@ is `SheafOfModules.sectionsEquivFinsupp` read as a basis; `Module.Basis.mapCoeff
 along a ring equivalence identifying the sections of the structure sheaf with a commutative
 ring. -/
 noncomputable def tautBasis (hN : IsColimit (Cofan.mk N ι)) {V : C}
-    (hV : J.HasFiniteSubcovering V) :
+    (hV : (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering J V)) :
     Module.Basis I (R.obj.obj (op V)) (N.val.obj (op V)) :=
   Module.Basis.ofRepr (sectionsEquivFinsupp ι hN hV).symm
 
 /-- `SheafOfModules.tautBasis` is the family of tautological generators. -/
 @[simp]
 lemma tautBasis_apply (hN : IsColimit (Cofan.mk N ι)) {V : C}
-    (hV : J.HasFiniteSubcovering V) (i : I) :
+    (hV : (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering J V)) (i : I) :
     tautBasis ι hN hV i = tautGen ι i (op V) := by
   have h : (sectionsEquivFinsupp ι hN hV) (Finsupp.single i 1) = tautGen ι i (op V) := by
     rw [sectionsEquivFinsupp_apply, Finsupp.linearCombination_single, one_smul]
@@ -327,3 +330,4 @@ lemma tautBasis_apply (hN : IsColimit (Cofan.mk N ι)) {V : C}
 end SheafOfModules
 
 end
+end Stacks

@@ -37,38 +37,40 @@ derived global sections `RΓ(X, G)` form a perfect object of `D(R)`.
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Over an affine base, a perfect object of `D(𝒪_{Spec R})` with quasi-coherent cohomology has
 perfect derived global sections. -/
 theorem isPerfect_derivedGlobalSectionsOver_id_of_isPerfect (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPerfect (X := (Spec R).toRingedSpace) E)
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPerfect (X := (AlgebraicGeometry.Spec R).toRingedSpace) E)
     (hQ : ∀ n : ℤ,
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E).IsQuasicoherent) :
-    StacksDraft.Perfect.IsPerfect ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj E) := by
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj E).IsQuasicoherent) :
+    StacksDraft.Perfect.IsPerfect ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj E) := by
   obtain ⟨M, ⟨e⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E hQ
   have hM : StacksDraft.Perfect.IsPerfect M :=
     (isPerfect_tilde_iff M).1 (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (Spec R).toRingedSpace) e.symm hE)
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) e.symm hE)
   have := StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_unit R
-  let eu : M ≅ (derivedGlobalSectionsOver (𝟙 (Spec R))).obj
-      ((derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).obj M) :=
+  let eu : M ≅ (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj
+      ((derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι).obj M) :=
     asIso ((derivedTildeGlobalSectionsAdjunction R).val.unit.app M)
   exact StacksDraft.Perfect.isPerfect_of_iso
-    (eu ≪≫ (derivedGlobalSectionsOver (𝟙 (Spec R))).mapIso ((derivedTildeCompι R).app M ≪≫ e)).symm
+    (eu ≪≫ (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).mapIso ((derivedTildeCompι R).app M ≪≫ e)).symm
     hM
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- `Γ(X, 𝒪_X)`-linear global sections on the homotopy category of `𝒪_X`-modules, with values
 in `D(Γ(X, 𝒪_X))`. -/
@@ -134,8 +136,8 @@ theorem nonempty_derivedGlobalSectionsOver_iso_derivedGlobalSectionsOverBase (G 
 `𝒪_X`-module, if the derived direct image `Rf_*G` is perfect in `D(𝒪_{Spec R})` then
 `RΓ(X, G)`, in the form `derivedGlobalSectionsOverBase`, is perfect in `D(R)`. -/
 theorem isPerfect_derivedGlobalSectionsOverBase_of_isPerfect_derivedPushforward
-    [QuasiCompact f] [QuasiSeparated f] (G : X.Modules) [G.IsQuasicoherent]
-    (h : RingedSpace.IsPerfect (X := (Spec (CommRingCat.of A)).toRingedSpace)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (G : X.Modules) [G.IsQuasicoherent]
+    (h : RingedSpace.IsPerfect (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace)
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           f.toLRSHom.toShHom).obj
         (DerivedCategory.Q.obj (ProperFlatBaseChange.singleDegreeComplex G)))) :
@@ -146,10 +148,10 @@ theorem isPerfect_derivedGlobalSectionsOverBase_of_isPerfect_derivedPushforward
     (DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app G
   let E := (derivedPushforwardModules f).obj
     (DerivedCategory.Q.obj (ProperFlatBaseChange.singleDegreeComplex G))
-  have hQ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules
+  have hQ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules
       n).obj E).IsQuasicoherent :=
     fun n => isQuasicoherent_of_iso _ _ _
-      ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules n).mapIso
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules n).mapIso
         ((derivedPushforwardModules f).mapIso s))
       (isQuasicoherent_homology_derivedPushforward_single_zero f G ‹_› n)
   obtain ⟨eB⟩ := nonempty_derivedGlobalSectionsOver_iso_derivedGlobalSectionsOverBase f G
@@ -161,3 +163,4 @@ theorem isPerfect_derivedGlobalSectionsOverBase_of_isPerfect_derivedPushforward
 end AlgebraicGeometry
 
 end
+end Stacks

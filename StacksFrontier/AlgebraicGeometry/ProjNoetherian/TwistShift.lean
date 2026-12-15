@@ -184,7 +184,7 @@ proofs, never as data. -/
 lemma associatedModuleSheaf_congr (𝒩 𝒩' : ℤ → τ)
     [DirectSum.Decomposition 𝒩] [SetLike.GradedSMul 𝒜 𝒩]
     [DirectSum.Decomposition 𝒩'] [SetLike.GradedSMul 𝒜 𝒩'] (h : 𝒩 = 𝒩') :
-    associatedModuleSheaf 𝒜 𝒩 = associatedModuleSheaf 𝒜 𝒩' := by
+    ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒩 = ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒩' := by
   subst h
   rfl
 
@@ -194,8 +194,8 @@ and the other `A_{i + (q + c)}` — and the decomposition instances the two side
 irrelevant by `associatedModuleSheaf_congr`. This is what identifies the target of the
 comparison map at the graded module `A(q)` with the twisting sheaf `𝒪_X(q + c)`. -/
 lemma associatedModuleSheaf_shiftedGrading_twistGrading (q c : ℤ) :
-    associatedModuleSheaf 𝒜 (shiftedGrading (twistGrading (S := A) 𝒜 q) c) =
-      twistingSheaf 𝒜 (q + c) :=
+    ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 (shiftedGrading (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 q) c) =
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (q + c) :=
   associatedModuleSheaf_congr 𝒜 _ _ (ModuleTwistIso.shiftedGrading_twistGrading 𝒜 q c)
 
 /-! ### The multiplication isomorphism between the twists -/
@@ -213,11 +213,11 @@ one `moduleTwistMap` is stated over, namely
 noncomputable def twistingSheafTensorIso {d : ℕ} (hd : ProjShared.ratioLocus 𝒜 d = ⊤) (q n : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((AlgebraicGeometry.Proj
         𝒜).toRingedSpace)).presheaf, (((AlgebraicGeometry.Proj
-        𝒜).toRingedSpace)).IsSheaf⟩).obj ((twistingSheaf 𝒜 q))).obj
-        ((twistingSheaf 𝒜 ((d : ℤ) * n)))) ≅
-      twistingSheaf 𝒜 (q + (d : ℤ) * n) :=
-  haveI := isIso_moduleTwistMap_of_ratioLocus_eq_top 𝒜 (twistGrading (S := A) 𝒜 q) hd n
-  asIso (moduleTwistMap 𝒜 (twistGrading (S := A) 𝒜 q) ((d : ℤ) * n)) ≪≫
+        𝒜).toRingedSpace)).IsSheaf⟩).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 q))).obj
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n)))) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (q + (d : ℤ) * n) :=
+  haveI := isIso_moduleTwistMap_of_ratioLocus_eq_top 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 q) hd n
+  asIso (moduleTwistMap 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 q) ((d : ℤ) * n)) ≪≫
     eqToIso (associatedModuleSheaf_shiftedGrading_twistGrading 𝒜 q ((d : ℤ) * n))
 
 /-! ### Functoriality of the tensor product sheaf in its right argument -/
@@ -246,11 +246,11 @@ associator forces the elaborator to settle both nestings at once, which exhausts
 heartbeat budget. -/
 noncomputable def twistSheafOfModulesShiftIso {d : ℕ} (hd : ProjShared.ratioLocus 𝒜 d = ⊤)
     (F : SheafOfModules.{u} (ProjTwistFunctor.projRingSheaf 𝒜)) (q n : ℤ) :
-    twistSheafOfModules 𝒜 (twistSheafOfModules 𝒜 F q) ((d : ℤ) * n) ≅
-      twistSheafOfModules 𝒜 F (q + (d : ℤ) * n) :=
+    ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F q) ((d : ℤ) * n) ≅
+      ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F (q + (d : ℤ) * n) :=
   letI : MonoidalCategory (SheafOfModules.{u} (ProjTwistFunctor.projRingSheaf 𝒜)) :=
     Stacks.SheafOfModules.OnSpace.monoidal (AlgebraicGeometry.Proj 𝒜).toRingedSpace
-  MonoidalCategory.associator F (twistingSheaf 𝒜 q) (twistingSheaf 𝒜 ((d : ℤ) * n)) ≪≫
+  MonoidalCategory.associator F (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 q) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n)) ≪≫
     Stacks.SheafOfModules.TensorStalkRingedSpace.tensorSheafMapIso (Iso.refl F)
       (twistingSheafTensorIso 𝒜 hd q n)
 

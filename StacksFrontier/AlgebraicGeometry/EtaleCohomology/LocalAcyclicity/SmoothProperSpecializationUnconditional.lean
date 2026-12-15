@@ -37,8 +37,9 @@ The unbounded derived functors of the small étale sites are defined in the mode
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -87,3 +88,4 @@ theorem isIso_specializationMap_of_smooth_of_isProper_unconditional (B : BigEtal
     hX hS f F hFlc hFtors s t
 
 end AlgebraicGeometry
+end Stacks

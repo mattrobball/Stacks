@@ -164,7 +164,7 @@ namespace Stacks.Chow
 /-- The base change `T ×_Z X ⟶ T ×_Z Y` of `f : X ⟶ Y` along a test scheme `t : T ⟶ Z`, for a
 composable pair `f : X ⟶ Y`, `g : Y ⟶ Z`. -/
 def bivariantPushforwardBaseChange {X Y Z T : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (t : T ⟶ Z) :
-    pullback (f ≫ g) t ⟶ pullback g t :=
+    Limits.pullback (f ≫ g) t ⟶ Limits.pullback g t :=
   pullback.map (f ≫ g) t g t f (𝟙 T) (𝟙 Z) (by simp) (by simp)
 
 /-- The base change of `f` is compatible with the projections to `X` and to `Y`. -/
@@ -255,7 +255,7 @@ schemes. -/
 @[stacks 0EPK "the proper-pushforward axiom of the pushed-forward class"]
 theorem bivariantProperPushforwardCap_proper_naturality {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ)
     (α : chowGroup C ((h ≫ t) ≫ sZ) k) :
@@ -267,7 +267,7 @@ theorem bivariantProperPushforwardCap_proper_naturality {T T' : Scheme.{u}} (t :
         (by rw [← Category.assoc, hfst]) (k - p) (hpp _ _ _ _ _)
         (bivariantProperPushforwardCap C G sX sY sZ f g hf hg hpp p c (h ≫ t) k α) := by
   have : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
-  set hX : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t :=
+  set hX : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t :=
     bivariantBaseChangeMap (f ≫ g) t h with hXdef
   have hXfst : hX ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t) := by
     rw [hXdef, pullbackMap_fst, Category.comp_id]

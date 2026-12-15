@@ -115,11 +115,12 @@ Lemma 47.16.7 requires.
 * [Stacks Project, Tag 0EHS](https://stacks.math.columbia.edu/tag/0EHS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Module
-open CochainComplex.HomComplex HomologicalComplex
-open CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.Module
+open _root_.CochainComplex.HomComplex _root_.HomologicalComplex
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -245,7 +246,7 @@ monoidal structure, and evaluation at `1` identifies the Hom complex out of the 
 target. -/
 private noncomputable def extEquivHomology {A : Type u} [CommRing A]
     (K : DerivedCategory (ModuleCat.{u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K i ≃
       (forget₂ (ModuleCat.{u} A) AddCommGrpCat).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) := by
@@ -254,7 +255,7 @@ private noncomputable def extEquivHomology {A : Type u} [CommRing A]
   haveI : P.IsStrictlyLE 0 := by
     dsimp [P]
     infer_instance
-  haveI : ∀ j : ℤ, Projective (P.X j) := by
+  haveI : ∀ j : ℤ, CategoryTheory.Projective (P.X j) := by
     intro j
     by_cases hj : j = 0
     · subst j
@@ -268,7 +269,7 @@ private noncomputable def extEquivHomology {A : Type u} [CommRing A]
   let eK := DerivedCategory.Q.objObjPreimageIso K
   let eMorph :
       (DerivedCategory.Qh.obj (q.obj P) ⟶ DerivedCategory.Qh.obj (q.obj (L⟦i⟧))) ≃
-        DerivedCategory.Ext (DerivedCategory.Q.obj P) K i :=
+        CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj P) K i :=
     (Iso.homCongr eP eShift).trans
       (Iso.homCongr (Iso.refl (DerivedCategory.Q.obj P))
         ((shiftFunctor (DerivedCategory (ModuleCat.{u} A)) i).mapIso eK))
@@ -283,7 +284,7 @@ private noncomputable def extEquivHomology {A : Type u} [CommRing A]
 
 private lemma ext_subsingleton_iff {A : Type u} [CommRing A] [IsNoetherianRing A]
     [IsLocalRing A] (K : DerivedCategory (ModuleCat.{u} A)) (i : ℤ) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K i) ↔
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) := by
   rw [(extEquivHomology K i).subsingleton_congr]
@@ -292,7 +293,7 @@ private lemma ext_subsingleton_iff {A : Type u} [CommRing A] [IsNoetherianRing A
 
 private lemma ext_nontrivial_iff {A : Type u} [CommRing A] [IsNoetherianRing A]
     [IsLocalRing A] (K : DerivedCategory (ModuleCat.{u} A)) (i : ℤ) :
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K i) ↔
       Nontrivial ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) := by
   simpa using (extEquivHomology K i).nontrivial_congr
@@ -315,7 +316,7 @@ public theorem depth_eq_least_nonzero_homology {A : Type u} [CommRing A] [IsNoet
   have hset :
       {i : ℕ |
         Nontrivial
-          (DerivedCategory.Ext
+          (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A))
             K (-(i : ℤ)))} =
       {i : ℕ |
@@ -384,7 +385,7 @@ public abbrev IsCohomologicallyConcentratedInOneDegree {A : Type u} [CommRing A]
 private lemma homology_isZero_of_not_ext_nontrivial {A : Type u} [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] (K : DerivedCategory (ModuleCat.{u} A))
     (i : ℤ)
-    (h : ¬ Nontrivial (DerivedCategory.Ext
+    (h : ¬ Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K i)) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) :=
   ModuleCat.isZero_iff_subsingleton.mpr
@@ -401,7 +402,7 @@ private lemma homology_isZero_off_dimension_of_cm {A : Type u} [CommRing A]
   have hcriterion3 : Module.IsCohenMacaulayAtMaximalIdeal A A ↔
       (∀ i : ℤ,
         ¬ (0 ≤ i ∧ Module.supportDim A A = ((i.toNat : ℕ∞) : WithBot ℕ∞)) →
-          Subsingleton (DerivedCategory.Ext
+          Subsingleton (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K (-i))) :=
     hcrit.out 1 3
   have hdim : Module.supportDim A A = ((localRingDimension A : ℕ∞) : WithBot ℕ∞) :=
@@ -463,9 +464,9 @@ private lemma isCohenMacaulayLocalRing_of_concentrated {A : Type u} [CommRing A]
     (hconc : IsCohomologicallyConcentratedInOneDegree K) : IsCohenMacaulayLocalRing A := by
   have hcrit := isCohenMacaulay_iff_ext_concentrated.{u, 0} (M := A) K hK
   have hext : ∀ i j : ℤ,
-      Nontrivial (DerivedCategory.Ext
+      Nontrivial (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K i) →
-      Nontrivial (DerivedCategory.Ext
+      Nontrivial (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K j) →
       i = j := by
     rcases hconc with ⟨n, hn⟩
@@ -641,7 +642,7 @@ private noncomputable def flatExtensionSingleIso {A B : Type u} [CommRing A] [Co
 private noncomputable def extTargetShiftEquiv
     {A : Type u} [CommRing A] (X K : DerivedCategory (ModuleCat.{v} A))
     (a i : ℤ) :
-    DerivedCategory.Ext X (K⟦a⟧) i ≃ DerivedCategory.Ext X K (a + i) := by
+    CategoryTheory.DerivedCategory.Ext X (K⟦a⟧) i ≃ CategoryTheory.DerivedCategory.Ext X K (a + i) := by
   let e := (shiftFunctorAdd' (DerivedCategory (ModuleCat.{v} A)) a i (a + i) rfl).app K
   exact Iso.homCongr (Iso.refl X) e.symm
 
@@ -655,20 +656,20 @@ private theorem cohenMacaulay_iff_ext_unique
     (n : ℤ) (hn : IsNormalizedDualizingComplex (K⟦-n⟧)) :
     Module.IsCohenMacaulayAtMaximalIdeal A M ↔
       ∀ i j : ℤ,
-        Nontrivial (DerivedCategory.Ext
+        Nontrivial (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max u w} A) 0).obj (ModuleCat.of A M)) K i) →
-        Nontrivial (DerivedCategory.Ext
+        Nontrivial (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max u w} A) 0).obj (ModuleCat.of A M)) K j) →
         i = j := by
   let X := (DerivedCategory.singleFunctor (ModuleCat.{max u w} A) 0).obj (ModuleCat.of A M)
   have hforward := (isCohenMacaulay_iff_ext_concentrated (M := M) (K⟦-n⟧) hn).out 1 2
-  have up : ∀ k, Nontrivial (DerivedCategory.Ext X K k) →
-      Nontrivial (DerivedCategory.Ext X (K⟦-n⟧) (k + n)) := fun k hk => by
+  have up : ∀ k, Nontrivial (CategoryTheory.DerivedCategory.Ext X K k) →
+      Nontrivial (CategoryTheory.DerivedCategory.Ext X (K⟦-n⟧) (k + n)) := fun k hk => by
     apply (extTargetShiftEquiv (A := A) X K (-n) (k + n)).symm.nontrivial_congr.mp
     convert hk using 1
     abel_nf
-  have down : ∀ k, Nontrivial (DerivedCategory.Ext X (K⟦-n⟧) k) →
-      Nontrivial (DerivedCategory.Ext X K (-n + k)) := fun k hk => by
+  have down : ∀ k, Nontrivial (CategoryTheory.DerivedCategory.Ext X (K⟦-n⟧) k) →
+      Nontrivial (CategoryTheory.DerivedCategory.Ext X K (-n + k)) := fun k hk => by
     simpa only [neg_one_smul] using
       (extTargetShiftEquiv (A := A) X K (-n) k).nontrivial_congr.mp hk
   refine ⟨fun hcm i j hi hj => ?_, fun hu => hforward.mpr fun i j hi hj => ?_⟩
@@ -717,7 +718,7 @@ private noncomputable def localizedHomologyExtEquiv
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i).obj
         ((Dualizing.dualizingDerivedHomFunctor.{u,max u v} A K).obj (.op
           ((DerivedCategory.singleFunctor _ 0).obj M)))) ≃
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} (Localization.AtPrime p.asIdeal)) 0).obj
         (ModuleCat.of (Localization.AtPrime p.asIdeal) (LocalizedModule.AtPrime p.asIdeal M)))
       ((StacksDraft.PseudoCoherence.derivedExtensionScalars
@@ -996,7 +997,7 @@ public theorem isOpen_cohenMacaulayLocus
   refine (cohenMacaulay_iff_ext_unique Kp n hn).trans ?_
   have hs (i : ℤ) : p.val ∈ Module.support A
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u w} A) i).obj H) ↔
-      Nontrivial (DerivedCategory.Ext
+      Nontrivial (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor
           (ModuleCat.{max u w} (Localization.AtPrime p.val.asIdeal)) 0).obj
           (ModuleCat.of (Localization.AtPrime p.val.asIdeal)
@@ -1038,3 +1039,4 @@ public theorem dense_cohenMacaulayLocus
 end Dualizing
 
 end
+end Stacks

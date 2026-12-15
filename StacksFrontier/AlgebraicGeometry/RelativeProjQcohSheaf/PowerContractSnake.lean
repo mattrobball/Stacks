@@ -197,7 +197,7 @@ open Stacks.SheafOfModules (tensorSheafBraiding braiding_eq_tensorSheafBraiding
   tensorSheafAssociator tensorLeftFunctorObjUnitIso associator_eq_tensorSheafAssociator
   rightUnitor_eq_tensorSheafRightUnitor tensorSheafMapIso_hom_eq)
 
-variable (L : SheafOfModules.{v} (structureSheaf O hO)) [Stacks.SheafOfModules.IsInvertible O hO L]
+variable (L : SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)) [Stacks.SheafOfModules.IsInvertible O hO L]
 
 omit [J.HasSheafCompose (CategoryTheory.forget₂ CommRingCat.{v} RingCat.{v})] in
 /-- Two reindexings of tensor powers compose to a reindexing: the three equalities of integers are
@@ -253,7 +253,7 @@ omit [J.HasSheafCompose (CategoryTheory.forget₂ CommRingCat.{v} RingCat.{v})] 
 /-- The tensor product sheaf of an isomorphism with the identity is right whiskering in the strict
 monoidal structure of [Stacks, Tag 01CA]. -/
 theorem tensorSheafMapIso_refl_right_hom
-    {A A' B : SheafOfModules.{v} (structureSheaf O hO)} (e : A ≅ A') :
+    {A A' B : SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)} (e : A ≅ A') :
     (tensorSheafMapIso O hO e (Iso.refl B)).hom = e.hom ▷ B := by
   rw [tensorSheafMapIso_hom_eq, Iso.refl_hom, MonoidalCategory.tensorHom_id]
 
@@ -265,11 +265,11 @@ untwists, along the multiplication in the bidegree `(-n, n)`, to the identity.
 The three hypotheses pin `m₁`, `m₂` and the contraction; each is `rfl` at the point of use. They
 are hypotheses rather than substituted values because a goal naming both
 `tensorPower O hO L 0` and `𝟙_` is not type-correct at the `implicit` transparency level. -/
-theorem untwist_contract_coherentMul (N : SheafOfModules.{v} (structureSheaf O hO)) (n : ℤ)
+theorem untwist_contract_coherentMul (N : SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)) (n : ℤ)
     (m₁ : tensorPower O hO L n ⊗ tensorPower O hO L (-n) ≅
-      𝟙_ (SheafOfModules.{v} (structureSheaf O hO)))
+      𝟙_ (SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)))
     (m₂ : tensorPower O hO L (-n) ⊗ tensorPower O hO L n ≅
-      𝟙_ (SheafOfModules.{v} (structureSheaf O hO)))
+      𝟙_ (SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)))
     (contract : (N ⊗ tensorPower O hO L n) ⊗ tensorPower O hO L (-n) ≅ N)
     (hm₁ : m₁.hom = (coherentMulIso O hO L n (-n)).hom ≫
       (tensorPowerReindex O hO L (add_neg_cancel n)).hom)
@@ -284,7 +284,7 @@ theorem untwist_contract_coherentMul (N : SheafOfModules.{v} (structureSheaf O h
   have hcomm : (β_ (tensorPower O hO L (-n)) (tensorPower O hO L n)).hom ≫ m₁.hom = m₂.hom := by
     rw [hm₁, hm₂]; exact braiding_comp_coherentMulIso O hO L n
   have hsnake := Stacks.Monoidal.braiding_eval_snake
-    (C := SheafOfModules.{v} (structureSheaf O hO)) (L := tensorPower O hO L n)
+    (C := SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)) (L := tensorPower O hO L n)
     (L' := tensorPower O hO L (-n)) m₁.hom
   rw [hcomm] at hsnake
   have hc : contract.hom =
@@ -305,11 +305,11 @@ isomorphism.** This is `untwist_contract_coherentMul` composed with
 product sheaf of an isomorphism with the identity, which is the form the comparison of [Stacks,
 Tag 01O6]'s degreewise summands is built in. -/
 theorem untwist_contract_whiskerRight_coherentMul
-    {X N : SheafOfModules.{v} (structureSheaf O hO)} (n : ℤ)
+    {X N : SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)} (n : ℤ)
     (m₁ : tensorPower O hO L n ⊗ tensorPower O hO L (-n) ≅
-      𝟙_ (SheafOfModules.{v} (structureSheaf O hO)))
+      𝟙_ (SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)))
     (m₂ : tensorPower O hO L (-n) ⊗ tensorPower O hO L n ≅
-      𝟙_ (SheafOfModules.{v} (structureSheaf O hO)))
+      𝟙_ (SheafOfModules.{v} (TensorSheafification.structureSheaf O hO)))
     (contract : (N ⊗ tensorPower O hO L n) ⊗ tensorPower O hO L (-n) ≅ N)
     (shift : X ≅ N ⊗ tensorPower O hO L n)
     (w : X ⊗ tensorPower O hO L (-n) ⟶ N)
@@ -339,7 +339,7 @@ open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.RelationSections
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.GradedModule (shiftedGrading)
 open Stacks.RelativeVeryAmple (tensorModules)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 

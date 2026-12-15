@@ -62,7 +62,7 @@ under `CategoryTheory.HasDerivedCategory.standard` at priority `10000`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived RingedSpaceModuleAdjunction
+open Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -193,7 +193,7 @@ theorem exists_isPullback_finitePresentation_model_of_isProper (hc : IsLimit c)
   let cE₀ : Cone E := (Over.forget Z).mapCone ((Over.pullback q).mapCone (c.overPost j))
   let hcE₀ : IsLimit cE₀ :=
     isLimitOfPreserves (Over.forget Z) (isLimitOfPreserves (Over.pullback q) (hc.overPost j))
-  let isoX : X ≅ pullback (c.π.app j) q := hsq₀.isoPullback
+  let isoX : X ≅ Limits.pullback (c.π.app j) q := hsq₀.isoPullback
   let cE : Cone E := cE₀.extend (isoX.hom : X ⟶ cE₀.pt)
   let hcE : IsLimit cE :=
     hcE₀.ofIsoLimit (Cone.ext isoX.symm (fun k => (Iso.inv_hom_id_assoc isoX _).symm))
@@ -201,7 +201,7 @@ theorem exists_isPullback_finitePresentation_model_of_isProper (hc : IsLimit c)
     Stacks.AlgebraicGeometry.ModuleLimits.exists_isFinitePresentation_pullback_iso_of_qcqs
       E cE hcE G
   let hk : E.obj k ⟶ D.obj k.left := pullback.fst (D.map k.hom) q
-  let π₀ : pullback (c.π.app j) q ⟶ E.obj k := cE₀.π.app k
+  let π₀ : Limits.pullback (c.π.app j) q ⟶ E.obj k := cE₀.π.app k
   have hpbk := hpb k
   have hP : IsPullback (pullback.fst (c.π.app j) q) π₀ (c.π.app k.left) hk :=
     overPullback_map_isPullback q ((c.overPost j).π.app k)
@@ -231,8 +231,8 @@ theorem exists_isFlatOver_stage_of_isPullback (hc : IsLimit c) {i : I} {X Y : Sc
   have hY₀ : FinitePresentation Y₀.hom :=
     show FinitePresentation (𝟙 (D.obj i)) from ⟨inferInstance, inferInstance, inferInstance⟩
   have : Gₖ.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation Gₖ
-  let τ : X ≅ pullback hk (c.π.app i) := hP₁.isoPullback
-  let s₁ : pullback (𝟙 (D.obj i)) (c.π.app i) ⟶ c.pt := pullback.snd (𝟙 _) (c.π.app i)
+  let τ : X ≅ Limits.pullback hk (c.π.app i) := hP₁.isoPullback
+  let s₁ : Limits.pullback (𝟙 (D.obj i)) (c.π.app i) ⟶ c.pt := pullback.snd (𝟙 _) (c.π.app i)
   have hm : ∀ {T : Scheme.{u}} (t : T ⟶ D.obj i),
       ((Over.pullback t).map fX).left ≫ pullback.snd (𝟙 (D.obj i)) t = pullback.snd hk t :=
     fun t => by simp [fX, X₀, Y₀, Over.pullback_map_left]
@@ -279,16 +279,16 @@ theorem exists_isPullback_model_of_isProper (hc : IsLimit c) {X : Scheme.{u}} (f
     exists_isPullback_finitePresentation_model_of_isProper D c hc f hf G
   obtain ⟨k', e', hfl⟩ := exists_isFlatOver_stage_of_isPullback D c hc hk hkfp hP₁ G hflat Gₖ eG
   let a := D.map e'
-  let pk : pullback hk a ⟶ Y := pullback.fst hk a
-  let fk : pullback hk a ⟶ D.obj k' := pullback.snd hk a
+  let pk : Limits.pullback hk a ⟶ Y := pullback.fst hk a
+  let fk : Limits.pullback hk a ⟶ D.obj k' := pullback.snd hk a
   have hwg : π ≫ hk = (f ≫ c.π.app k') ≫ a := by
     rw [hP₁.w, Category.assoc, c.w e']
-  let g : X ⟶ pullback hk a := pullback.lift π (f ≫ c.π.app k') hwg
+  let g : X ⟶ Limits.pullback hk a := pullback.lift π (f ≫ c.π.app k') hwg
   have hgpk : g ≫ pk = π := pullback.lift_fst _ _ _
   have hgfk : g ≫ fk = f ≫ c.π.app k' := pullback.lift_snd _ _ _
   have hpb : IsPullback pk fk hk a := IsPullback.of_hasPullback hk a
   obtain ⟨hfkp, hfkfp⟩ := isProper_and_finitePresentation_of_isPullback hpb hkfp
-  refine ⟨k', pullback hk a, fk, g, (Scheme.Modules.pullback pk).obj Gₖ, hfkp, hfkfp,
+  refine ⟨k', Limits.pullback hk a, fk, g, (Scheme.Modules.pullback pk).obj Gₖ, hfkp, hfkfp,
     ?_, inferInstance, hfl, ⟨eG ≪≫ (Scheme.Modules.pullbackCongr hgpk.symm).app Gₖ ≪≫
       ((Scheme.Modules.pullbackComp g pk).app Gₖ).symm⟩⟩
   refine IsPullback.of_right ?_ hgfk hpb
@@ -327,7 +327,7 @@ theorem isPerfect_derivedGlobalSectionsOverBase_of_isProper {R : Type u} [CommRi
   have : LocallyOfFiniteType fk' := inferInstance
   have : IsLocallyNoetherian Xk := LocallyOfFiniteType.isLocallyNoetherian fk'
   have := hGk
-  have : Gk.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent Gk) :=
     (Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_iff_isFinitePresentation Gk).2 hGk
   have : Gk.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation Gk
   have hsq' : IsPullback g f fk' (Spec.map (CommRingCat.ofHom φ)) := hsq

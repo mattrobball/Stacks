@@ -106,10 +106,11 @@ two upper topoi at one section universe, which is what that definition is stated
 * [Stacks Project, Tag 08MP](https://stacks.math.columbia.edu/tag/08MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules (imageProductSubmodule imageProductSubmodule_congr_range
   imageProductSubmodule_comp_of_epi)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules fSharpCommRing
@@ -293,7 +294,7 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasSheafify X'.J AddCommGrpCat.{w}] [X'.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- The ideal product of Stacks 08MP for the square-zero ideal datum of Stacks 08MB is the
 image product of its inclusion into `O'`: the two are the same infimum. -/
-theorem _root_.Deformation.ToposThickening.idealProductSubmodule_eq_imageProductSubmodule
+theorem _root_.Stacks.Deformation.ToposThickening.idealProductSubmodule_eq_imageProductSubmodule
     {i : RingedToposHom X X'} (hi : FirstOrderThickening i)
     (G' : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) :
     idealProductSubmodule hi G' = imageProductSubmodule hi.incl G' :=
@@ -337,3 +338,4 @@ end MorphismOfThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

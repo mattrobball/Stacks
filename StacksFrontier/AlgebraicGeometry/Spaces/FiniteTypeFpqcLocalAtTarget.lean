@@ -62,15 +62,17 @@ It introduces no new notion: both conjuncts, the packaging abbreviation
 * [Stacks Project, Tag 041U](https://stacks.math.columbia.edu/tag/041U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 041U.** Being of finite type, as a property of morphisms of algebraic spaces over
 `S`, is local on the target for the fpqc topology.
@@ -98,3 +100,4 @@ instance isFiniteType_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

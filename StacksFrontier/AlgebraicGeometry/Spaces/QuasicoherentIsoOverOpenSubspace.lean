@@ -58,15 +58,17 @@ whose restrictions to the members all vanish is zero.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### A single affine chart covering a quasi-compact open subspace -/
@@ -83,7 +85,7 @@ theorem SmallEtale.exists_affine_ofObjects_mem_of_isOpenImmersion
     (hF : IsAlgebraicSpace B S hS F) (V : Subfunctor F)
     (hV : IsOpenImmersion B S hS V.ι) (hVqc : IsQuasiCompactSpace B S hS V.toFunctor) :
     ∃ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
         Subfunctor.range U.obj.hom ≤ V ∧
         ∀ W : SmallEtale B S hS F, Subfunctor.range W.obj.hom ≤ V →
           Sieve.ofObjects (fun _ : PUnit.{u + 2} => U) W ∈ SmallEtale.topology B S hS F W := by
@@ -110,9 +112,9 @@ theorem SmallEtale.exists_affine_ofObjects_mem_of_isOpenImmersion
   have hw : yoneda.map p ≫ a = yoneda.map q ≫ w := by
     rw [hp, Functor.relativelyRepresentable.map_fst']
     exact hrep.w w
-  have hqEtale : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
     hetP.property w (hrep.fst w) (hrep.snd w) (hrep.isPullback w)
-  have hqSurj : Surjective ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) :=
     hsurj.property w (hrep.fst w) (hrep.snd w) (hrep.isPullback w)
   -- The base change is an étale chart of `F`, over `W` and over `U`.
   set Vc : SmallEtale B S hS F :=
@@ -148,8 +150,8 @@ member is zero. -/
 theorem bijective_val_app_of_ofObjects_mem {G H : Modules.{u, u} B S hS F hF} (q : G ⟶ H)
     (hG : IsCartesianOnAffineCharts G) (hH : IsCartesianOnAffineCharts H)
     {U W : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (hUW : Sieve.ofObjects (fun _ : PUnit.{u + 2} => U) W ∈ SmallEtale.topology B S hS F W)
     (hq : Function.Bijective (q.val.app (op U))) :
     Function.Bijective (q.val.app (op W)) := by
@@ -192,7 +194,7 @@ every affine chart lying in `V`. -/
 theorem AlgebraSheaf.isIsoOver_of_bijective_of_ofObjects_mem
     {A₁ A₂ : AlgebraSheaf.{u, u} B S hS F hF} (h₁ : A₁.IsQuasicoherent)
     (h₂ : A₂.IsQuasicoherent) (a : A₁ ⟶ A₂) {V : Subfunctor F} {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (hUcov : ∀ W : SmallEtale B S hS F, Subfunctor.range W.obj.hom ≤ V →
       Sieve.ofObjects (fun _ : PUnit.{u + 2} => U) W ∈ SmallEtale.topology B S hS F W)
     (ha : Function.Bijective (a.right.hom.app (op U)).hom) :
@@ -206,3 +208,4 @@ theorem AlgebraSheaf.isIsoOver_of_bijective_of_ofObjects_mem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

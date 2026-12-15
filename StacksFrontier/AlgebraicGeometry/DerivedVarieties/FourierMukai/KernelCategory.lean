@@ -53,9 +53,10 @@ where the tag is registered.
 * [Stacks Project, Tag 0G0F](https://stacks.math.columbia.edu/tag/0G0F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
@@ -63,6 +64,7 @@ open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -70,13 +72,13 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section Congr
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- **Convolution respects isomorphisms of kernels**: isomorphisms `K ≅ L` on `X ×_S Y` and
 `K' ≅ L'` on `Y ×_S Z` induce an isomorphism `K' ∘ K ≅ L' ∘ L` of convolutions, each of the
 three derived functors the convolution is built from being a functor. -/
-def fourierMukaiConvolutionCongr {K L : DerivedCategory (pullback f g).Modules} (e : K ≅ L)
-    {K' L' : DerivedCategory (pullback g h).Modules} (e' : K' ≅ L') :
+def fourierMukaiConvolutionCongr {K L : DerivedCategory (Limits.pullback f g).Modules} (e : K ≅ L)
+    {K' L' : DerivedCategory (Limits.pullback g h).Modules} (e' : K' ≅ L') :
     fourierMukaiConvolution f g h K K' ≅ fourierMukaiConvolution f g h L L' :=
   (dpush (fourierMukaiPr13 f g h)).mapIso
     (((derivedTensorProductFunctor _).mapIso
@@ -87,7 +89,7 @@ def fourierMukaiConvolutionCongr {K L : DerivedCategory (pullback f g).Modules} 
           ((dpull (fourierMukaiPr23 f g h)).mapIso e'))
 
 /-- A perfect object has quasi-coherent cohomology sheaves. -/
-theorem isQCohAll_of_isPerfect {W : Scheme.{u}} {K : DerivedCategory W.Modules}
+theorem isQCohAll_of_isPerfect {W : AlgebraicGeometry.Scheme.{u}} {K : DerivedCategory W.Modules}
     (hK : IsPerfect (X := W.toRingedSpace) K) : IsQCohAll K :=
   PerfectApproximation.isQuasicoherent_homology_of_isPerfect W K hK
 
@@ -97,35 +99,35 @@ end Congr
 
 /-- **Clause (1) of Section 0G0F**: an object of the category of Fourier-Mukai kernels over `S`
 is a scheme `X` with a proper smooth morphism `X ⟶ S`. -/
-structure FourierMukaiKernelObj (S : Scheme.{u}) where
+structure FourierMukaiKernelObj (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The underlying scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism. -/
   f : X ⟶ S
-  [smooth : Smooth f]
-  [proper : IsProper f]
+  [smooth : AlgebraicGeometry.Smooth f]
+  [proper : AlgebraicGeometry.IsProper f]
 
 attribute [instance] FourierMukaiKernelObj.smooth FourierMukaiKernelObj.proper
 
 namespace FourierMukaiKernelObj
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- `D_perf(𝒪_{X ×_S Y})`, the full subcategory of perfect objects of `D(𝒪_{X ×_S Y})`. -/
 abbrev PerfectKernel (X Y : FourierMukaiKernelObj S) :=
   ObjectProperty.FullSubcategory
-    (fun K : DerivedCategory (pullback X.f Y.f).Modules =>
-      IsPerfect (X := (pullback X.f Y.f).toRingedSpace) K)
+    (fun K : DerivedCategory (Limits.pullback X.f Y.f).Modules =>
+      IsPerfect (X := (Limits.pullback X.f Y.f).toRingedSpace) K)
 
 /-- **Clause (2) of Section 0G0F**: a morphism from `X` to `Y` is an isomorphism class of
 objects of `D_perf(𝒪_{X ×_S Y})`. -/
 abbrev Hom (X Y : FourierMukaiKernelObj S) :=
-  Quotient (isIsomorphicSetoid (PerfectKernel X Y))
+  _root_.Quotient (isIsomorphicSetoid (PerfectKernel X Y))
 
 /-- The convolution of two perfect kernels, granted that it is perfect. -/
 def convolve
     (hconv : ∀ {X Y Z : FourierMukaiKernelObj S} (K : PerfectKernel X Y) (K' : PerfectKernel Y Z),
-      IsPerfect (X := (pullback X.f Z.f).toRingedSpace)
+      IsPerfect (X := (Limits.pullback X.f Z.f).toRingedSpace)
         (fourierMukaiConvolution X.f Y.f Z.f K.obj K'.obj))
     {X Y Z : FourierMukaiKernelObj S} (K : PerfectKernel X Y) (K' : PerfectKernel Y Z) :
     PerfectKernel X Z :=
@@ -142,7 +144,7 @@ lemma isIsomorphic_mk {X Y : FourierMukaiKernelObj S} {K L : PerfectKernel X Y}
   ⟨ObjectProperty.isoMk _ e⟩
 
 variable (hconv : ∀ {X Y Z : FourierMukaiKernelObj S} (K : PerfectKernel X Y)
-  (K' : PerfectKernel Y Z), IsPerfect (X := (pullback X.f Z.f).toRingedSpace)
+  (K' : PerfectKernel Y Z), IsPerfect (X := (Limits.pullback X.f Z.f).toRingedSpace)
     (fourierMukaiConvolution X.f Y.f Z.f K.obj K'.obj))
 
 /-- **Clause (3) of Section 0G0F**: composition is convolution, on isomorphism classes. -/
@@ -178,3 +180,4 @@ end FourierMukaiKernelObj
 end AlgebraicGeometry
 
 end
+end Stacks

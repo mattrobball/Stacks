@@ -65,18 +65,20 @@ a quasi-compact, quasi-separated scheme, namely Tag 01H7 for the basis of affine
 * [Stacks Project, Tag 0GN5](https://stacks.math.columbia.edu/tag/0GN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w u
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial TopologicalSpace
 open Stacks.CategoryTheory.Hypercovering
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
-variable {X' X : Scheme.{u}} (g' : X' ⟶ X)
+variable {X' X : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
 
 /-- The base change along `g' : X' ⟶ X` of the semi-representable objects over an open `V` of
 `X`: a family of opens of `V` is sent to the family of their preimages in `(g')⁻¹V`. -/
@@ -110,10 +112,10 @@ theorem baseChangeFormalCoproduct_obj_obj_left {V : X.Opens}
 
 /-- Along an affine morphism the base change of an affine member of a hypercovering is an affine
 open. -/
-theorem isAffineOpen_baseChange_obj_left [IsAffineHom g'] {V : X.Opens}
+theorem isAffineOpen_baseChange_obj_left [AlgebraicGeometry.IsAffineHom g'] {V : X.Opens}
     (K : SimplicialObject (FormalCoproduct.{w} (Over V))) (n : SimplexCategoryᵒᵖ)
-    (i : (K.obj n).I) (hi : IsAffineOpen ((K.obj n).obj i).left) :
-    IsAffineOpen (((K ⋙ baseChangeFormalCoproduct.{w} g' V).obj n).obj i).left :=
+    (i : (K.obj n).I) (hi : AlgebraicGeometry.IsAffineOpen ((K.obj n).obj i).left) :
+    AlgebraicGeometry.IsAffineOpen (((K ⋙ baseChangeFormalCoproduct.{w} g' V).obj n).obj i).left :=
   hi.preimage g'
 
 end BaseChange
@@ -132,24 +134,25 @@ be a cartesian diagram of schemes with `S` and `S'` affine. A hypercovering of `
 finite in every simplicial degree and all of whose members are affine opens base changes to a
 hypercovering of `X'` with the same index types and with the affine opens `S' ×_S U_i` as
 members. -/
-theorem exists_isHypercovering_baseChange {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-    {f : X ⟶ S} {g : S' ⟶ S} (H : IsPullback g' f' f g) [IsAffine S] [IsAffine S']
+theorem exists_isHypercovering_baseChange {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+    {f : X ⟶ S} {g : S' ⟶ S} (H : IsPullback g' f' f g) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
     (K : SimplicialObject (FormalCoproduct.{u} (Over (⊤ : X.Opens))))
     (hK : IsHypercovering (Opens.pretopology X) K)
     (hfin : ∀ n : ℕ, Finite (K.obj (op ⦋n⦌)).I)
     (haffine : ∀ (n : ℕ) (i : (K.obj (op ⦋n⦌)).I),
-      IsAffineOpen ((K.obj (op ⦋n⦌)).obj i).left) :
+      AlgebraicGeometry.IsAffineOpen ((K.obj (op ⦋n⦌)).obj i).left) :
     ∃ K' : SimplicialObject (FormalCoproduct.{u} (Over (⊤ : X'.Opens))),
       IsHypercovering (Opens.pretopology X') K' ∧
         ∀ n : ℕ, Finite (K'.obj (op ⦋n⦌)).I ∧
           ∀ i : (K'.obj (op ⦋n⦌)).I,
-            IsAffineOpen ((K'.obj (op ⦋n⦌)).obj i).left := by
-  have : IsAffineHom g' :=
+            AlgebraicGeometry.IsAffineOpen ((K'.obj (op ⦋n⦌)).obj i).left := by
+  have : AlgebraicGeometry.IsAffineHom g' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback H.flip
-      (inferInstanceAs (IsAffineHom g))
+      (inferInstanceAs (AlgebraicGeometry.IsAffineHom g))
   exact ⟨K ⋙ baseChangeFormalCoproduct.{u} g' ⊤, isHypercovering_baseChange g' K hK,
     fun n ↦ ⟨hfin n, fun i ↦ isAffineOpen_baseChange_obj_left g' K _ i (haffine n i)⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

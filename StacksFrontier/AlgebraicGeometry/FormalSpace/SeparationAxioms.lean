@@ -67,15 +67,17 @@ fppf sheaves over `S`, hence is the fibre product over `S`, and closed immersion
 * [Stacks Project, Tag 0ARS](https://stacks.math.columbia.edu/tag/0ARS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-separatedness -/
 
@@ -89,8 +91,8 @@ abbrev IsQuasiSeparated (X : FppfSheaf B S hS) : Prop :=
   ∀ (U V P : BigFppfOver B S hS)
       (f : (fppfYoneda B S hS).obj U ⟶ X) (g : (fppfYoneda B S hS).obj V ⟶ X)
       (p : P ⟶ U) (q : P ⟶ V),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
     IsPullback ((fppfYoneda B S hS).map p) ((fppfYoneda B S hS).map q) f g →
     CompactSpace ((BigFppfOver.toScheme B S hS).obj P)
 
@@ -112,11 +114,11 @@ theorem IsAffineFormalAlgebraicSpace.isSeparated {X : FppfSheaf B S hS}
   let T := BigFppfOver.toScheme B S hS
   let F := fppfYoneda B S hS
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
   let _ : F.Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp only [F, fppfYoneda, Sheaf.sheafifiedYoneda]
+    dsimp only [F, fppfYoneda, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let _ := hU
   let _ := hV
@@ -125,10 +127,10 @@ theorem IsAffineFormalAlgebraicSpace.isSeparated {X : FppfSheaf B S hS}
   have hthick : Stacks.Thickenings.IsThickening (T.map (hr₁.snd b)) :=
     ht₁.property b (hr₁.fst b) (hr₁.snd b) (hr₁.isPullback b)
   have _ := hthick.1
-  obtain ⟨hQaff, hQsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine
+  obtain ⟨hQaff, hQsurj⟩ := AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     (T.map (hr₁.snd b))
   have _ := hQaff
-  have _ : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj T₁)) := T₁.property
+  have _ : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj T₁)) := T₁.property
   let m : U ⟶ (BigAffineFppf.inclusion B S hS).obj T₁ := F.preimage g₁
   let n : hr₁.pullback b ⟶ (BigAffineFppf.inclusion B S hS).obj T₁ := hr₁.fst' b
   have sqTot : IsPullback (F.map (pullback.fst m n))
@@ -141,7 +143,7 @@ theorem IsAffineFormalAlgebraicSpace.isSeparated {X : FppfSheaf B S hS}
     have h2 := h1.paste_vert (hr₁.isPullback b)
     rw [F.map_comp]
     rwa [he₁] at h2
-  obtain ⟨e, hefst, hesnd⟩ : ∃ e : P ≅ pullback m n,
+  obtain ⟨e, hefst, hesnd⟩ : ∃ e : P ≅ Limits.pullback m n,
       e.hom ≫ pullback.fst m n = p ∧ e.hom ≫ pullback.snd m n ≫ hr₁.snd b = q := by
     refine ⟨F.preimageIso (sq.isoIsPullback _ _ sqTot), F.map_injective ?_, F.map_injective ?_⟩
     all_goals rw [F.map_comp, Functor.preimageIso_hom, F.map_preimage]
@@ -149,7 +151,7 @@ theorem IsAffineFormalAlgebraicSpace.isSeparated {X : FppfSheaf B S hS}
     · exact sq.isoIsPullback_hom_snd _ _ sqTot
   have sqSch : IsPullback (T.map (pullback.fst m n)) (T.map (pullback.snd m n)) (T.map m)
       (T.map n) := (IsPullback.of_hasPullback m n).map T
-  have _ : IsAffine (T.obj (pullback m n)) := IsAffine.of_isPullback sqSch
+  have _ : AlgebraicGeometry.IsAffine (T.obj (Limits.pullback m n)) := AlgebraicGeometry.IsAffine.of_isPullback sqSch
   have hsurjR : Function.Surjective (Algebra.TensorProduct.lift
       (T.map (pullback.fst m n)).appTop.hom.toIntAlgHom
       (T.map (pullback.snd m n) ≫ T.map (hr₁.snd b)).appTop.hom.toIntAlgHom
@@ -157,7 +159,7 @@ theorem IsAffineFormalAlgebraicSpace.isSeparated {X : FppfSheaf B S hS}
     tensor_lift_surjective_of_isPullback_comp sqSch _ hQsurj
   have hiso : Function.Surjective (T.map e.hom).appTop.hom :=
     (ConcreteCategory.bijective_of_isIso ((T.map e.hom).app ⊤)).2
-  refine ⟨IsAffine.of_isIso (T.mapIso e).hom, ?_⟩
+  refine ⟨AlgebraicGeometry.IsAffine.of_isIso (T.mapIso e).hom, ?_⟩
   refine tensor_lift_surjective_congr
     (p := T.map e.hom ≫ T.map (pullback.fst m n))
     (q := T.map e.hom ≫ T.map (pullback.snd m n) ≫ T.map (hr₁.snd b))
@@ -167,7 +169,7 @@ theorem IsAffineFormalAlgebraicSpace.isSeparated {X : FppfSheaf B S hS}
 /-- An affine formal algebraic space over `S` admitting a morphism to a sheaf represented by an
 affine scheme of the site is separated. -/
 theorem isSeparated_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B S hS}
-    {Z : BigFppfOver B S hS} (_hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    {Z : BigFppfOver B S hS} (_hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (_f : X ⟶ (fppfYoneda B S hS).obj Z) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     IsSeparated B S hS X :=
   IsAffineFormalAlgebraicSpace.isSeparated (X := X) (hX := hX)
@@ -177,29 +179,29 @@ noncomputable def fppfYonedaTerminalIsTerminal :
     IsTerminal ((fppfYoneda B S hS).obj (⊤_ (BigFppfOver B S hS))) := by
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let eH : J.uliftYoneda.{u + 1} ≅ Sheaf.sheafifiedYoneda J :=
+  let eH : J.uliftYoneda.{u + 1} ≅ CategoryTheory.Sheaf.sheafifiedYoneda J :=
     Functor.isoWhiskerLeft J.uliftYoneda
         (sheafificationNatIso.{u, u + 1, u + 1, u + 2} J (Type (u + 1))) ≪≫
       Functor.isoWhiskerRight J.uliftYonedaCompSheafToPresheaf
         (presheafToSheaf J (Type (u + 1)))
-  let _ : PreservesLimit (Functor.empty (BigFppfOver B S hS)) (Sheaf.sheafifiedYoneda J) :=
+  let _ : PreservesLimit (Functor.empty (BigFppfOver B S hS)) (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
     preservesLimit_of_natIso (Functor.empty _) eH
   exact (terminalIsTerminal : IsTerminal (⊤_ (BigFppfOver B S hS))).isTerminalObj
-    (Sheaf.sheafifiedYoneda J)
+    (CategoryTheory.Sheaf.sheafifiedYoneda J)
 
 /-- The terminal object of the big fppf site of `S` has affine underlying scheme when `S` is
 affine. -/
-theorem isAffine_toScheme_terminal (hSaff : IsAffine S) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS))) :=
+theorem isAffine_toScheme_terminal (hSaff : AlgebraicGeometry.IsAffine S) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS))) :=
   have e : (BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS)) ≅ S :=
     (BigFppfOver.toScheme B S hS).mapIso
       (terminalIsTerminal.uniqueUpToIso (Over.mkIdTerminal (X := B.obj hS)))
   have _ := hSaff
-  IsAffine.of_isIso e.hom
+  AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 /-- Over an affine base every affine formal algebraic space is separated. -/
 theorem isSeparated_of_isAffineFormalAlgebraicSpace_of_isAffineBase {X : FppfSheaf B S hS}
-    (_hSaff : IsAffine S) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
+    (_hSaff : AlgebraicGeometry.IsAffine S) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     IsSeparated B S hS X :=
   IsAffineFormalAlgebraicSpace.isSeparated B S hS hX
 
@@ -215,7 +217,7 @@ theorem isQuasiSeparated_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B S hS}
 
 /-- Over an affine base every affine formal algebraic space is quasi-separated. -/
 theorem isQuasiSeparated_of_isAffineFormalAlgebraicSpace_of_isAffineBase
-    {X : FppfSheaf B S hS} (_hSaff : IsAffine S)
+    {X : FppfSheaf B S hS} (_hSaff : AlgebraicGeometry.IsAffine S)
     (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     IsQuasiSeparated B S hS X :=
   isQuasiSeparated_of_isAffineFormalAlgebraicSpace B S hS hX
@@ -228,7 +230,7 @@ whose diagonal `U ⟶ U ⨯ U` is a closed immersion, is separated. -/
 theorem isSeparatedMorphism_of_isClosedImmersion_diag {U X : FppfSheaf B S hS}
     (hU : IsClosedImmersion B S hS (diag U)) (f : U ⟶ X) :
     IsSeparatedMorphism B S hS f :=
-  isClosedImmersion_of_isPullback B S hS (pullback.isPullback_diagonal_diag f) hU
+  isClosedImmersion_of_isPullback B S hS (CategoryTheory.Limits.pullback.isPullback_diagonal_diag f) hU
 
 /-- A morphism out of a sheaf separated over `S` stays separated after a base change: for
 `ξ : T ⟶ X` the projection `U ×_X T ⟶ T` is a separated morphism. -/
@@ -241,3 +243,4 @@ theorem isSeparatedMorphism_pullbackSnd_of_isClosedImmersion_diag {U X T : FppfS
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -20,17 +20,19 @@ sequence of Stacks 0DNM, `Pic(X') → Pic(X) → H²(X, 𝓘)`, shows that every
 * [Stacks Project, Tag 0DPJ](https://stacks.math.columbia.edu/tag/0DPJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
   (hG : IsFirstOrderThickening B S hS X G)
 
@@ -45,3 +47,4 @@ theorem surjective_picardRestriction_of_subsingleton
 end AlgebraicGeometry.Space
 
 end
+end Stacks

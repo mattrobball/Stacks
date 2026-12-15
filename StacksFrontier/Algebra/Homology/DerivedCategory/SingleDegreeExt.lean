@@ -42,6 +42,7 @@ what an application to [Stacks, Tag 0G2H] needs, are proved in
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
@@ -49,6 +50,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 universe w w' v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -56,8 +58,8 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 degree `p` to `B` placed in degree `q` is zero when `p < q`: the source is in `D^{≤p}`, the
 target in `D^{≥q}`, and `p < q`. -/
 public lemma hom_singleFunctor_obj_eq_zero [HasDerivedCategory.{w'} 𝒜] (A B : 𝒜) (p q : ℤ)
-    (hpq : p < q) (f : (singleFunctor 𝒜 p).obj A ⟶ (singleFunctor 𝒜 q).obj B) : f = 0 :=
-  TStructure.t.zero_of_isLE_of_isGE f p q hpq inferInstance inferInstance
+    (hpq : p < q) (f : (_root_.DerivedCategory.singleFunctor 𝒜 p).obj A ⟶ (_root_.DerivedCategory.singleFunctor 𝒜 q).obj B) : f = 0 :=
+  _root_.DerivedCategory.TStructure.t.zero_of_isLE_of_isGE f p q hpq inferInstance inferInstance
 
 variable [HasDerivedCategory.{w'} 𝒜] [HasExt.{w} 𝒜]
 
@@ -70,14 +72,15 @@ The two objects are the two objects of `CategoryTheory.Abelian.Ext.homEquiv`, na
 `A[0]` and `B[0]` with the single functors, `CategoryTheory.shiftFunctorAdd'` splits the shift of
 the target in two, and the shift by `-p` is an equivalence. -/
 public noncomputable def singleHomEquivExt (A B : 𝒜) (p q : ℤ) (i : ℕ) (hi : q + (i : ℤ) = p) :
-    ((singleFunctor 𝒜 p).obj A ⟶ (singleFunctor 𝒜 q).obj B) ≃ Ext.{w} A B i :=
-  (Iso.homCongr (((singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).app A).symm
-      ((((singleFunctors 𝒜).shiftIso (-q) q 0 (by lia)).app B).symm ≪≫
+    ((_root_.DerivedCategory.singleFunctor 𝒜 p).obj A ⟶ (_root_.DerivedCategory.singleFunctor 𝒜 q).obj B) ≃ Ext.{w} A B i :=
+  (Iso.homCongr (((_root_.DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).app A).symm
+      ((((_root_.DerivedCategory.singleFunctors 𝒜).shiftIso (-q) q 0 (by lia)).app B).symm ≪≫
         (shiftFunctorAdd' (DerivedCategory 𝒜) (i : ℤ) (-p) (-q) (by lia)).app
-          ((singleFunctor 𝒜 0).obj B))).trans
+          ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj B))).trans
     (((Functor.FullyFaithful.ofFullyFaithful
           (shiftFunctor (DerivedCategory 𝒜) (-p))).homEquiv).symm.trans Ext.homEquiv.symm)
 
 end DerivedCategory
 
 end
+end Stacks

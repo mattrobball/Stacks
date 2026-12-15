@@ -52,18 +52,18 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard Stacks.ProjectiveSpaceModuli
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   [Flat f] [LocallyOfFinitePresentation f] [LocallyOfFiniteType f]
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
   (A : Grp (Over (Spec (.of k)))) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
   (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : Spec (.of k), AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over (Spec (.of k))} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -112,27 +112,27 @@ theorem famHom_left_congr {R : Scheme.{u}} {h₁ h₂ : R ⟶ Spec (.of k)} (hh 
 
 
 /-- The structure map of `ℙᵐ_{V'}` to `Spec k`. -/
-abbrev chartStructure : projectiveSpaceOver m V'.toScheme ⟶ Spec (.of k) :=
-  (projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ V'.ι ≫ A.X.hom
+abbrev chartStructure : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ Spec (.of k) :=
+  (AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ V'.ι ≫ A.X.hom
 
 include hj in
 /-- The composite `R ⟶ ℙᵐ_{V'} ⟶ V' ⟶ B₀` commutes with the structure maps to `Spec k`. -/
-theorem chartBase_w {R : Scheme.{u}} (r : R ⟶ projectiveSpaceOver m V'.toScheme) :
-    (r ≫ (projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ jV) ≫ B₀.hom =
+theorem chartBase_w {R : Scheme.{u}} (r : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme) :
+    (r ≫ (AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ jV) ≫ B₀.hom =
       (Over.mk (r ≫ chartStructure A V' (m := m))).hom := by
   rw [← Over.w ι₀]
   simp only [Over.mk_hom, Category.assoc]
   rw [← Category.assoc jV, hj]
 
 /-- The map `R ⟶ B₀` over `k` induced by `r : R ⟶ ℙᵐ_{V'}`. -/
-abbrev chartBase {R : Scheme.{u}} (r : R ⟶ projectiveSpaceOver m V'.toScheme) :
+abbrev chartBase {R : Scheme.{u}} (r : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme) :
     Over.mk (r ≫ chartStructure A V' (m := m)) ⟶ B₀ :=
-  Over.homMk (r ≫ (projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ jV)
+  Over.homMk (r ≫ (AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ jV)
     (chartBase_w A ι₀ V' jV hj r)
 
 include hjV in
 /-- The underlying morphism of `chartBase r` has range contained in `V`. -/
-theorem range_chartBase {R : Scheme.{u}} (r : R ⟶ projectiveSpaceOver m V'.toScheme) :
+theorem range_chartBase {R : Scheme.{u}} (r : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme) :
     Set.range (chartBase A ι₀ V' jV hj r).left ⊆ V := by
   rintro _ ⟨x, rfl⟩
   exact hjV ⟨_, rfl⟩
@@ -142,8 +142,8 @@ omit [Flat f] [LocallyOfFinitePresentation f] in
 include hbasis hjV in
 /-- The key compatibility for the chart maps to the Hilbert scheme: restricting the classifying
 map of a chart along `o` gives the classifying map of the restricted coordinates. -/
-theorem comp_famHom_chartBase {R U : Scheme.{u}} (r : R ⟶ projectiveSpaceOver m V'.toScheme)
-    (ιU : U ⟶ projectiveSpaceOver m V'.toScheme) (o : R ⟶ U) (ho : o ≫ ιU = r)
+theorem comp_famHom_chartBase {R U : Scheme.{u}} (r : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme)
+    (ιU : U ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme) (o : R ⟶ U) (ho : o ≫ ιU = r)
     (bU : Fin (m + 1) → Γ(U, ⊤)) (hbU : Ideal.span (Set.range bU) = ⊤)
     (b : Fin (m + 1) → Γ(R, ⊤)) (hb : Ideal.span (Set.range b) = ⊤)
     (hcoord : o ≫ homOfCoords bU hbU = homOfCoords b hb) :
@@ -177,18 +177,18 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard Stacks.ProjectiveSpaceModuli
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   [Flat f] [LocallyOfFinitePresentation f] [LocallyOfFiniteType f]
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
   (A : Grp (Over (Spec (.of k)))) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
   (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : Spec (.of k), AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over (Spec (.of k))} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -199,19 +199,19 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 omit [Flat f] [LocallyOfFinitePresentation f] in
 include hbasis hjV in
 /-- **The map `ℙᵐ_{V'} ⟶ Hilb^d`**, glued from the classifying maps of the charts. -/
-theorem exists_projectiveSpaceOver_hom_hilb : ∃ Ψ₀ : projectiveSpaceOver m V'.toScheme ⟶ H.left,
-    ∀ {R : Scheme.{u}} (r : R ⟶ projectiveSpaceOver m V'.toScheme)
+theorem exists_projectiveSpaceOver_hom_hilb : ∃ Ψ₀ : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ H.left,
+    ∀ {R : Scheme.{u}} (r : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme)
       (b : Fin (m + 1) → Γ(R, ⊤)) (hb : Ideal.span (Set.range b) = ⊤),
-      r ≫ (pullback.snd _ _ : projectiveSpaceOver m V'.toScheme ⟶ _) = homOfCoords b hb →
+      r ≫ (pullback.snd _ _ : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ _) = homOfCoords b hb →
       r ≫ Ψ₀ = (famHom f L₀ hL₀ es hbasis hdim hdeg₀ hH (chartBase A ι₀ V' jV hj r)
         (range_chartBase A ι₀ V' jV hj hjV r) b hb).left := by
   classical
-  set s : projectiveSpaceOver m V'.toScheme ⟶ projectiveSpaceAtUniverse.{u} m := pullback.snd _ _
+  set s : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m := pullback.snd _ _
   choose U hxU hUaff b hb hUs using fun x => exists_isAffineOpen_comp_eq_homOfCoords s x
   let ψ : ∀ x, (U x).toScheme ⟶ H.left := fun x =>
     (famHom f L₀ hL₀ es hbasis hdim hdeg₀ hH (chartBase A ι₀ V' jV hj (U x).ι)
       (range_chartBase A ι₀ V' jV hj hjV (U x).ι) (b x) (hb x)).left
-  have key : ∀ {R : Scheme.{u}} (r₀ : R ⟶ projectiveSpaceOver m V'.toScheme) (x)
+  have key : ∀ {R : Scheme.{u}} (r₀ : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme) (x)
       (o : R ⟶ U x) (ho : o ≫ (U x).ι = r₀) (b' : Fin (m + 1) → Γ(R, ⊤))
       (hb' : Ideal.span (Set.range b') = ⊤) (hrs : r₀ ≫ s = homOfCoords b' hb'),
       o ≫ ψ x = (famHom f L₀ hL₀ es hbasis hdim hdeg₀ hH (chartBase A ι₀ V' jV hj r₀)
@@ -224,7 +224,7 @@ theorem exists_projectiveSpaceOver_hom_hilb : ∃ Ψ₀ : projectiveSpaceOver m 
       homOfCoords (fun i => o.appTop (b x i)) (span_range_appTop_comp o (b x) (hb x)) =
         o ≫ (U x).ι ≫ s := fun x o =>
     (comp_homOfCoords o (b x) (hb x)).symm.trans (by rw [hUs x])
-  obtain ⟨Ψ₀, hΨ⟩ := Scheme.exists_hom_of_affine_compat U hxU ψ (by
+  obtain ⟨Ψ₀, hΨ⟩ := AlgebraicGeometry.Scheme.exists_hom_of_affine_compat U hxU ψ (by
     intro x y R _ r r' h
     have h1 := key (r ≫ (U x).ι) x r rfl _ (span_range_appTop_comp r (b x) (hb x))
       (by rw [Category.assoc, hUs, comp_homOfCoords])
@@ -255,18 +255,18 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard Stacks.ProjectiveSpaceModuli
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   [Flat f] [LocallyOfFinitePresentation f]
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
   (A : Grp (Over (Spec (.of k)))) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
   (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : Spec (.of k), AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over (Spec (.of k))} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -290,7 +290,7 @@ abbrev abelPreimageHilb {R : Scheme.{u}} (r : R ⟶ (abelPreimage f hdim σ hσ 
     Over.mk (r ≫ abelPreimageStructure f hdim σ hσ A e θ hθ hH V') ⟶ H :=
   Over.homMk (r ≫ (abelPreimage f hdim σ hσ A e θ hθ hH V').ι) (by simp)
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 include hj in
 /-- The composite `R ⟶ γ⁻¹(V') ⟶ V' ⟶ B₀` commutes with the structure maps to `Spec k`. -/
 theorem abelPreimageBase_w {R : Scheme.{u}} (r : R ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH
@@ -308,7 +308,7 @@ abbrev abelPreimageBase {R : Scheme.{u}} (r : R ⟶ (abelPreimage f hdim σ hσ 
   Over.homMk (r ≫ ((abelMorphism f hdim σ hσ θ hθ hH A e).left ∣_ V') ≫ jV)
     (abelPreimageBase_w f hdim σ hσ A e θ hθ hH ι₀ V' jV hj r)
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 include hjV in
 /-- The underlying morphism of `abelPreimageBase r` has range contained in `V`. -/
 theorem range_abelPreimageBase {R : Scheme.{u}} (r : R ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH
@@ -347,7 +347,7 @@ theorem abelPreimageHilb_eq_famHom_of_comp {R U : Scheme.{u}}
     (by rintro _ ⟨x, rfl⟩; exact hjV ⟨_, rfl⟩)]
   exact famHom_congr_v f hdim hH L₀ hL₀ es hbasis hdeg₀ h2 _ _ _ _
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- The chart maps lie over `B₀`. -/
 theorem abelPreimageHilb_comp_abelMorphism {R : Scheme.{u}}
     (r : R ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH V').toScheme) :
@@ -358,7 +358,7 @@ theorem abelPreimageHilb_comp_abelMorphism {R : Scheme.{u}}
   rw [hj, morphismRestrict_ι]
 
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 include hclass in
 /-- On a piece `r` of `γ⁻¹(V')` killing the twist `n`, the Abel class of the chart family is the
 pull-back of the class of `L₀`. -/
@@ -444,15 +444,15 @@ include hbasis hclass hjV in
 /-- **The map `γ⁻¹(V') ⟶ ℙᵐ_{V'}`**, glued from the coordinates of the charts. -/
 theorem exists_abelPreimage_hom_projectiveSpaceOver : ∃ Φ : (abelPreimage f hdim σ hσ A e θ hθ hH
     V').toScheme ⟶
-      projectiveSpaceOver m V'.toScheme,
-    Φ ≫ (projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) =
+      AlgebraicGeometry.projectiveSpaceOver m V'.toScheme,
+    Φ ≫ (AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) =
         (abelMorphism f hdim σ hσ θ hθ hH A e).left ∣_ V' ∧
     (∀ {R : Scheme.{u}} [IsAffine R] (r : R ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH V').toScheme)
       (c : Fin (m + 1) → Γ(R, ⊤)) (hc : Ideal.span (Set.range c) = ⊤),
       abelPreimageHilb f hdim σ hσ A e θ hθ hH V' r = famHom f L₀ hL₀ es hbasis hdim hdeg₀ hH
         (abelPreimageBase f hdim σ hσ A e θ hθ hH ι₀ V' jV hj r)
         (range_abelPreimageBase f hdim σ hσ A e θ hθ hH ι₀ V' jV hj hjV r) c hc →
-      r ≫ Φ ≫ (pullback.snd _ _ : projectiveSpaceOver m V'.toScheme ⟶ _) = homOfCoords c hc) ∧
+      r ≫ Φ ≫ (pullback.snd _ _ : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ _) = homOfCoords c hc) ∧
     ∀ x : abelPreimage f hdim σ hσ A e θ hθ hH V', ∃ (O : (abelPreimage f hdim σ hσ A e θ hθ hH
         V').toScheme.Opens)
       (_ : x ∈ O) (_ : IsAffineOpen O) (c : Fin (m + 1) → Γ(O, ⊤))
@@ -476,9 +476,9 @@ theorem exists_abelPreimage_hom_projectiveSpaceOver : ∃ Φ : (abelPreimage f h
     (abelClass_family_abelPreimageHilb_eq f hdim σ hσ A e θ hθ hH L₀ hL₀ ι₀ hclass V' jV hj
       (U x).ι nG hnG (hn0 x))
   set γ' := (abelMorphism f hdim σ hσ θ hθ hH A e).left ∣_ V'
-  let φ : ∀ x, (U x).toScheme ⟶ projectiveSpaceOver m V'.toScheme := fun x =>
+  let φ : ∀ x, (U x).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme := fun x =>
     pullback.lift ((U x).ι ≫ γ') (homOfCoords (c x) (hc x)) (terminal.hom_ext _ _)
-  obtain ⟨Φ, hΦ⟩ := Scheme.exists_hom_of_affine_compat U hxU φ (by
+  obtain ⟨Φ, hΦ⟩ := AlgebraicGeometry.Scheme.exists_hom_of_affine_compat U hxU φ (by
     intro x y R _ r r' h
     refine pullback.hom_ext ?_ ?_
     · simp only [φ, Category.assoc, pullback.lift_fst]
@@ -509,21 +509,21 @@ theorem exists_abelPreimage_hom_projectiveSpaceOver : ∃ Φ : (abelPreimage f h
 include hbasis hclass hjV in
 /-- A map `ℙᵐ_{V'} ⟶ Hilb^d` restricting to the chart classifying maps factors through
 `γ⁻¹(V')`, over `V'`. -/
-private theorem exists_lift_abelPreimage (Ψ₀ : projectiveSpaceOver m V'.toScheme ⟶ H.left)
-    (hΨ : ∀ {R : Scheme.{u}} (r : R ⟶ projectiveSpaceOver m V'.toScheme)
+private theorem exists_lift_abelPreimage (Ψ₀ : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ H.left)
+    (hΨ : ∀ {R : Scheme.{u}} (r : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme)
       (b : Fin (m + 1) → Γ(R, ⊤)) (hb : Ideal.span (Set.range b) = ⊤),
-      r ≫ (pullback.snd _ _ : projectiveSpaceOver m V'.toScheme ⟶ _) = homOfCoords b hb →
+      r ≫ (pullback.snd _ _ : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ _) = homOfCoords b hb →
       r ≫ Ψ₀ = (famHom f L₀ hL₀ es hbasis hdim hdeg₀ hH (chartBase A ι₀ V' jV hj r)
         (range_chartBase A ι₀ V' jV hj hjV r) b hb).left) :
-    ∃ Ψ : projectiveSpaceOver m V'.toScheme ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH V').toScheme,
+    ∃ Ψ : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH V').toScheme,
       Ψ ≫ (abelPreimage f hdim σ hσ A e θ hθ hH V').ι = Ψ₀ ∧
       Ψ ≫ ((abelMorphism f hdim σ hσ θ hθ hH A e).left ∣_ V') =
-        projectiveSpaceOver m V'.toScheme ↘ V'.toScheme := by
+        AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme := by
   set G := abelPreimage f hdim σ hσ A e θ hθ hH V'
   set γ := abelMorphism f hdim σ hσ θ hθ hH A e
-  set s : projectiveSpaceOver m V'.toScheme ⟶ projectiveSpaceAtUniverse.{u} m := pullback.snd _ _
+  set s : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m := pullback.snd _ _
   choose U hxU hUaff b hb hUs using fun x => exists_isAffineOpen_comp_eq_homOfCoords s x
-  have hA : Ψ₀ ≫ γ.left = (projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ V'.ι := by
+  have hA : Ψ₀ ≫ γ.left = (AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) ≫ V'.ι := by
     refine Scheme.hom_ext_of_forall _ _ fun x => ⟨U x, hxU x, ?_⟩
     rw [← Category.assoc, hΨ (U x).ι (b x) (hb x) (hUs x)]
     have h := congrArg CommaMorphism.left (famHom_comp_abelMorphism (f := f) (hdim := hdim)
@@ -535,11 +535,11 @@ private theorem exists_lift_abelPreimage (Ψ₀ : projectiveSpaceOver m V'.toSch
   have hrange : Set.range Ψ₀ ⊆ Set.range G.ι := by
     rintro _ ⟨y, rfl⟩
     rw [Scheme.Opens.range_ι]
-    have hy := congrArg (fun g : projectiveSpaceOver m V'.toScheme ⟶ A.X.left => g y) hA
-    change γ.left (Ψ₀ y) = V'.ι ((projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) y) at hy
+    have hy := congrArg (fun g : AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ⟶ A.X.left => g y) hA
+    change γ.left (Ψ₀ y) = V'.ι ((AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) y) at hy
     change γ.left (Ψ₀ y) ∈ V'
     rw [hy]
-    exact ((projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) y).property
+    exact ((AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) y).property
   have hΨι : IsOpenImmersion.lift G.ι Ψ₀ hrange ≫ G.ι = Ψ₀ := IsOpenImmersion.lift_fac _ _ _
   have hγ' : ((γ.left ∣_ V') ≫ V'.ι) = G.ι ≫ γ.left := morphismRestrict_ι _ _
   refine ⟨_, hΨι, ?_⟩
@@ -548,9 +548,9 @@ private theorem exists_lift_abelPreimage (Ψ₀ : projectiveSpaceOver m V'.toSch
 /-- The classifying maps of a chart over `ℙᵐ_{V'}` and over `γ⁻¹(V')` agree when `r` and `r'` agree
 over `V'`. -/
 private theorem famHom_chartBase_eq_abelPreimageBase {R : Scheme.{u}}
-    (r : R ⟶ projectiveSpaceOver m V'.toScheme) (r' : R ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH
+    (r : R ⟶ AlgebraicGeometry.projectiveSpaceOver m V'.toScheme) (r' : R ⟶ (abelPreimage f hdim σ hσ A e θ hθ hH
       V').toScheme)
-    (h : r ≫ (projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) =
+    (h : r ≫ (AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) =
       r' ≫ (abelMorphism f hdim σ hσ θ hθ hH A e).left ∣_ V')
     (c : Fin (m + 1) → Γ(R, ⊤)) (hc : Ideal.span (Set.range c) = ⊤) :
     (famHom f L₀ hL₀ es hbasis hdim hdeg₀ hH (chartBase A ι₀ V' jV hj r)
@@ -568,14 +568,14 @@ private theorem famHom_chartBase_eq_abelPreimageBase {R : Scheme.{u}}
 include hbasis hdeg₀ hclass hj hjV in
 /-- **`γ⁻¹(V') ≅ ℙᵐ_{V'}` over `V'`.** -/
 theorem exists_abelPreimage_iso : ∃ eI : (abelPreimage f hdim σ hσ A e θ hθ hH V').toScheme ≅
-      projectiveSpaceOver m V'.toScheme,
-    eI.hom ≫ (projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) =
+      AlgebraicGeometry.projectiveSpaceOver m V'.toScheme,
+    eI.hom ≫ (AlgebraicGeometry.projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) =
       (abelMorphism f hdim σ hσ θ hθ hH A e).left ∣_ V' := by
   classical
   set G := abelPreimage f hdim σ hσ A e θ hθ hH V'
   set γ := abelMorphism f hdim σ hσ θ hθ hH A e
-  set P := projectiveSpaceOver m V'.toScheme
-  set s : P ⟶ projectiveSpaceAtUniverse.{u} m := pullback.snd _ _
+  set P := AlgebraicGeometry.projectiveSpaceOver m V'.toScheme
+  set s : P ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m := pullback.snd _ _
   obtain ⟨Ψ₀, hΨ⟩ :=
     exists_projectiveSpaceOver_hom_hilb f hdim A hH L₀ hL₀ es hbasis hdeg₀ ι₀ V' jV hj hjV
   obtain ⟨Φ, hΦq, hΦ, hcov⟩ := exists_abelPreimage_hom_projectiveSpaceOver f hdim σ hσ A e θ hθ hH
@@ -626,18 +626,18 @@ open Stacks.Picard Stacks.ProjectiveSpaceModuli
 /-- **The Abel morphism of degree `d ≥ 2g - 1` is Zariski-locally on `Pic⁰` the projective space
 `ℙ^{d-g}`.** -/
 theorem isLocallyProjectiveSpace_abelMorphism {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] [GeometricallyIrreducible f]
+    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     [SmoothOfRelativeDimension 1 f] (hdim : ∀ s, topologicalKrullDim ↥(f.fiber s) ≤ 1)
     (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-    (hθ : ∀ s, relativeInvertibleDegreeHomAt f hdim s θ = d) {H : Over (Spec (.of k))}
+    (hθ : ∀ s, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d) {H : Over (Spec (.of k))}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (A : Grp (Over (Spec (.of k)))) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
-    [LocallyOfFiniteType A.X.hom] (hd : 2 * (genus f : ℤ) - 1 ≤ d) :
+    [LocallyOfFiniteType A.X.hom] (hd : 2 * (AlgebraicGeometry.genus f : ℤ) - 1 ≤ d) :
     Stacks.ProjectiveBundle.IsLocallyProjectiveSpace
-      (abelMorphism f hdim σ hσ θ hθ hH A e).left (d - genus f) := by
+      (abelMorphism f hdim σ hσ θ hθ hH A e).left (d - AlgebraicGeometry.genus f) := by
   intro y
   have hex := exists_abelSectionBasis f hdim σ hσ A e θ hθ hd y
-  rw [show d + 1 - genus f = (d - genus f) + 1 by omega] at hex
+  rw [show d + 1 - AlgebraicGeometry.genus f = (d - AlgebraicGeometry.genus f) + 1 by omega] at hex
   obtain ⟨W, hW, hyW, g, eW, hy, hbij⟩ := hex
   have : IsAffine W.toScheme := hW
   let B₀ : Over (Spec (.of k)) := Over.mk (W.ι ≫ A.X.hom)
@@ -654,11 +654,11 @@ theorem isLocallyProjectiveSpace_abelMorphism {k : Type u} [Field k] {X : Scheme
       schemePullbackClass (bcMap f ι₀) (abelTranslatedClass f hdim σ hσ A e θ) := by
     rw [picardClass_pullback (bcMap f ι₀) L.obj L.property hL₀]
     exact congrArg _ (classOf_picardRepresentative _ _)
-  have hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  have hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
       (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
       (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
         (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d := fun b => by
-    rw [hclass, relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
+    rw [hclass, AlgebraicGeometry.relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
       (bcMap_isPullback_proj f ι₀) (topologicalKrullDim_fiber_bcProj_le f hdim A.X)]
     exact relativeInvertibleDegreeHomAt_abelTranslatedClass f hdim σ hσ A e θ hθ _
   let V : B₀.left.Opens := W.toScheme.basicOpen g

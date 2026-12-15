@@ -37,6 +37,7 @@ facts found by instance search. Their discrimination keys mention
 * [Stacks Project, Tag 022P](https://stacks.math.columbia.edu/tag/022P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,39 +45,41 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {Z W : Over S} (f : Z ⟶ W)
+variable {S : AlgebraicGeometry.Scheme.{u}} {Z W : Over S} (f : Z ⟶ W)
 
 /-- The source map of the Čech groupoid of `f` is the second projection of the kernel pair of
 `f`, so on underlying schemes it inherits from `f` every property stable under base change. -/
-theorem cechGroupoid_source_left {P : MorphismProperty Scheme.{u}}
+theorem cechGroupoid_source_left {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange] (hf : P f.left) : P (cechGroupoid f).source.left :=
   overFibreProduct_snd f f hf
 
 /-- The target map of the Čech groupoid of `f` is the first projection of the kernel pair of
 `f`, so on underlying schemes it inherits from `f` every property stable under base change. -/
-theorem cechGroupoid_target_left {P : MorphismProperty Scheme.{u}}
+theorem cechGroupoid_target_left {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange] (hf : P f.left) : P (cechGroupoid f).target.left :=
   overFibreProduct_fst f f hf
 
 /-- The source map of the Čech groupoid of a flat morphism is flat. -/
-instance flat_cechGroupoid_source [Flat f.left] : Flat (cechGroupoid f).source.left :=
-  cechGroupoid_source_left (P := @Flat) f ‹Flat f.left›
+instance flat_cechGroupoid_source [AlgebraicGeometry.Flat f.left] : AlgebraicGeometry.Flat (cechGroupoid f).source.left :=
+  cechGroupoid_source_left (P := @AlgebraicGeometry.Flat) f ‹AlgebraicGeometry.Flat f.left›
 
 /-- The target map of the Čech groupoid of a flat morphism is flat. -/
-instance flat_cechGroupoid_target [Flat f.left] : Flat (cechGroupoid f).target.left :=
-  cechGroupoid_target_left (P := @Flat) f ‹Flat f.left›
+instance flat_cechGroupoid_target [AlgebraicGeometry.Flat f.left] : AlgebraicGeometry.Flat (cechGroupoid f).target.left :=
+  cechGroupoid_target_left (P := @AlgebraicGeometry.Flat) f ‹AlgebraicGeometry.Flat f.left›
 
 /-- The source map of the Čech groupoid of a quasi-compact morphism is quasi-compact. -/
-instance quasiCompact_cechGroupoid_source [QuasiCompact f.left] :
-    QuasiCompact (cechGroupoid f).source.left :=
-  cechGroupoid_source_left (P := @QuasiCompact) f ‹QuasiCompact f.left›
+instance quasiCompact_cechGroupoid_source [AlgebraicGeometry.QuasiCompact f.left] :
+    AlgebraicGeometry.QuasiCompact (cechGroupoid f).source.left :=
+  cechGroupoid_source_left (P := @AlgebraicGeometry.QuasiCompact) f ‹AlgebraicGeometry.QuasiCompact f.left›
 
 /-- The target map of the Čech groupoid of a quasi-compact morphism is quasi-compact. -/
-instance quasiCompact_cechGroupoid_target [QuasiCompact f.left] :
-    QuasiCompact (cechGroupoid f).target.left :=
-  cechGroupoid_target_left (P := @QuasiCompact) f ‹QuasiCompact f.left›
+instance quasiCompact_cechGroupoid_target [AlgebraicGeometry.QuasiCompact f.left] :
+    AlgebraicGeometry.QuasiCompact (cechGroupoid f).target.left :=
+  cechGroupoid_target_left (P := @AlgebraicGeometry.QuasiCompact) f ‹AlgebraicGeometry.QuasiCompact f.left›
 
 end AlgebraicGeometry
 
 end
+end Stacks

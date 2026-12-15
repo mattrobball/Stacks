@@ -70,15 +70,17 @@ combinatorially equivalent chosen representative and the two present the same pr
 * [Stacks Project, Tag 0DF2](https://stacks.math.columbia.edu/tag/0DF2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
 
 /-! ### The inclusion functor and its continuity -/
 
@@ -188,11 +190,11 @@ theorem smallEtale_generator_sieve_covering
   cases hTarget
   have hE'cover : Sieve.generate E'fam.presieve₀ ∈ T.topology (G.obj A) :=
     Precoverage.generate_mem_toGrothendieck (by rw [T.mem_precoverage_iff]; exact ⟨E'fam, rfl, hE'⟩)
-  rw [← PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb] at hE'cover
+  rw [← CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb] at hE'cover
   have hEcover : Sieve.generate E.2.presieve₀ ∈ T.topology E.1 := by simpa using hE'cover
-  have hLift : PreZeroHypercover.CombinatoriallyEquivalent (F.map G) E.2 :=
+  have hLift : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (F.map G) E.2 :=
     ⟨⟨fun i ↦ ULift.up i, fun _ ↦ rfl, fun _ ↦ rfl⟩, ⟨fun i ↦ i.down, fun _ ↦ rfl, fun _ ↦ rfl⟩⟩
-  rw [← PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hLift] at hEcover
+  rw [← CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hLift] at hEcover
   simpa [E, G, Space.SpacesEtale.toSpaces, Space.SpacesEtale.inclusion] using hEcover
 
 private theorem generate_functorPushforward_eq_generate_map
@@ -349,7 +351,7 @@ noncomputable abbrev lowerShriek :
 @[stacks 0DF2 "lower shriek preserves fibre products"]
 noncomputable instance lowerShriek_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan (lowerShriek T f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (inclusionFunctor T f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (inclusionFunctor T f)
     (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y) (T.bigEtaleTopology X)
     (I := WalkingCospan)
 
@@ -357,10 +359,11 @@ noncomputable instance lowerShriek_preservesPullbacks :
 @[stacks 0DF2 "lower shriek preserves equalizers"]
 noncomputable instance lowerShriek_preservesEqualizers :
     PreservesLimitsOfShape WalkingParallelPair (lowerShriek T f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (inclusionFunctor T f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (inclusionFunctor T f)
     (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y) (T.bigEtaleTopology X)
     (I := WalkingParallelPair)
 
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

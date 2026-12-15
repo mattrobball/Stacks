@@ -50,12 +50,13 @@ arbitrary module in an arbitrary universe.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Condition (S2) for the slice predeformation category at a point -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -118,7 +119,7 @@ end
 /-! ### Linearity of the differential at a point -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -214,7 +215,7 @@ theorem mapIsomorphismClasses_isLinearMap_artinianDualNumbers
 end
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -253,3 +254,4 @@ theorem differentialAtPoint_isLinearMap
 end
 
 end Deformation
+end Stacks

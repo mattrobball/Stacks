@@ -194,22 +194,22 @@ open Classical in
 /-- The dimension function on `Spec(k × k)` that is `1` at the prime containing `(1, 0)` and `0`
 at the other one. Both conditions on a dimension function concern non-trivial specializations,
 and `Spec(k × k)` has none. -/
-def twoPointDimensionFunction : DimensionFunction (twoPointBase k) where
+def twoPointDimensionFunction : TopologicalSpace.DimensionFunction (twoPointBase k) where
   toFun x := if ((1, 0) : k × k) ∈ (x : PrimeSpectrum (k × k)).asIdeal then 1 else 0
   strictAnti_specializes := fun {_ _} h hne => absurd (eq_of_specializes_twoPointBase k h) hne
   step_immediate := fun {_ _} h => absurd (eq_of_specializes_twoPointBase k h.1) h.2.1
 
 /-- `Spec(k × k)` is universally catenary: it is finite over `Spec k`, which is universally
 catenary, and universal catenarity passes to schemes locally of finite type (Stacks 02J9). -/
-theorem isUniversallyCatenary_twoPointBase : Scheme.IsUniversallyCatenary (twoPointBase k) := by
+theorem isUniversallyCatenary_twoPointBase : AlgebraicGeometry.Scheme.IsUniversallyCatenary (twoPointBase k) := by
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k (k × k)))) := by
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
     change (algebraMap k (k × k)).FiniteType
     rw [RingHom.finiteType_algebraMap]
     infer_instance
-  exact Scheme.isUniversallyCatenary_of_locallyOfFiniteType
+  exact AlgebraicGeometry.Scheme.isUniversallyCatenary_of_locallyOfFiniteType
     (Spec.map (CommRingCat.ofHom (algebraMap k (k × k))))
-    (Scheme.isUniversallyCatenary_spec_of_field k)
+    (AlgebraicGeometry.Scheme.isUniversallyCatenary_spec_of_field k)
 
 /-- The base situation `(Spec(k × k), δ)` with `δ = 0` and `δ = 1` at the two points. -/
 abbrev twoPointChowSituation : ChowSituation.{u} where
@@ -246,7 +246,7 @@ instance : IsClosedImmersion (firstPointInclusion k) :=
 /-- The inclusion of the first point is flat of relative dimension `0`: it is étale. -/
 theorem relativeDimension_firstPointInclusion :
     AlgebraicGeometry.RelativeDimension (firstPointInclusion k) 0 :=
-  relativeDimension_zero_of_etale _
+  AlgebraicGeometry.relativeDimension_zero_of_etale _
 
 /-- The image of the inclusion of the first point is the point where `δ` vanishes. -/
 theorem twoPointDimensionFunction_firstPointInclusion (x : Spec (.of k)) :

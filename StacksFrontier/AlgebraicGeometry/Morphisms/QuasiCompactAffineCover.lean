@@ -30,31 +30,34 @@ Mathlib's instance is passed by name.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a morphism of schemes `f : X ⟶ S` the following are equivalent:
 1. `f` is quasi-compact;
 2. the preimage of every affine open of `S` is quasi-compact;
 3. there is a covering `S = ⋃ᵢ Uᵢ` by affine opens such that every `f⁻¹(Uᵢ)` is quasi-compact. -/
 @[stacks 01K4]
-theorem quasiCompact_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
-    List.TFAE [QuasiCompact f,
-      ∀ U : S.Opens, IsAffineOpen U → IsCompact (f ⁻¹ᵁ U : Set X),
-      ∃ (ι : Type u) (U : ι → S.Opens), (∀ i, IsAffineOpen (U i)) ∧ iSup U = ⊤ ∧
+theorem quasiCompact_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    List.TFAE [AlgebraicGeometry.QuasiCompact f,
+      ∀ U : S.Opens, AlgebraicGeometry.IsAffineOpen U → IsCompact (f ⁻¹ᵁ U : Set X),
+      ∃ (ι : Type u) (U : ι → S.Opens), (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧ iSup U = ⊤ ∧
         ∀ i, IsCompact (f ⁻¹ᵁ U i : Set X)] := by
-  tfae_have 1 ↔ 2 := quasiCompact_iff_forall_isAffineOpen
+  tfae_have 1 ↔ 2 := AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen
   tfae_have 2 → 3 := fun h ↦
-    ⟨S.affineOpens, fun U ↦ U.val, fun U ↦ U.property, iSup_affineOpens_eq_top S,
+    ⟨S.affineOpens, fun U ↦ U.val, fun U ↦ U.property, AlgebraicGeometry.iSup_affineOpens_eq_top S,
         fun U ↦ h _ U.property⟩
   tfae_have 3 → 1 := by
     rintro ⟨ι, U, hU, hTop, hc⟩
-    exact (@HasAffineProperty.iff_of_iSup_eq_top @QuasiCompact _
-      instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat _ _ f _
+    exact (@AlgebraicGeometry.HasAffineProperty.iff_of_iSup_eq_top @AlgebraicGeometry.QuasiCompact _
+      AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat _ _ f _
       (fun i ↦ ⟨U i, hU i⟩) hTop).mpr fun i ↦ isCompact_iff_compactSpace.mp (hc i)
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

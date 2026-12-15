@@ -129,8 +129,8 @@ public theorem fiberDimensionAt_eq_of_submersivePresentation
     (P : Algebra.SubmersivePresentation Γ(S, V.val) Γ(X, U.val) ι σ) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x)
       = ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) := by
-  have : P.toPresentation.IsRelativeGlobalCompleteIntersection :=
-    P.isRelativeGlobalCompleteIntersection
+  have : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P.toPresentation) :=
+    (Stacks.Algebra.SubmersivePresentation.isRelativeGlobalCompleteIntersection P)
   have key := AlgebraicGeometry.fiberDimensionAt_eq_card_sub_card P.toPresentation
     (U.property.primeIdealOf ⟨x, hxU⟩)
   have hmap : CommRingCat.ofHom (algebraMap Γ(S, V.val) Γ(X, U.val)) = f.appLE V.val U.val hUV := by
@@ -200,7 +200,7 @@ public theorem condition1_imp_condition3 (h : Condition1 f x) : Condition3 f x :
       (relativeDifferentialsStalkKaehlerEquiv f x).symm.surjective hgen :
     GeneratedByAtMost (ToType (X.sheaf.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials f).val.presheaf x)) _)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)) _)
 
 /-- **Condition (1) of Tag 01V9 implies condition (4).** -/
 public theorem condition1_imp_condition4 (h : Condition1 f x) : Condition4 f x :=

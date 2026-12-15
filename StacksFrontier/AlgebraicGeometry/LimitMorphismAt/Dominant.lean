@@ -76,23 +76,25 @@ image, is in `StacksFrontier/AlgebraicGeometry/SchemeTheoreticImage/Basic.lean`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y Z W T : Scheme.{u}}
+variable {X Y Z W T : AlgebraicGeometry.Scheme.{u}}
 
 /-- The kernel of the closed embedding of the scheme-theoretic image is the kernel of `f`. -/
 lemma Scheme.Hom.ker_imageι (f : X ⟶ Y) : f.imageι.ker = f.ker :=
-  Scheme.IdealSheafData.ker_subschemeι _
+  AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _
 
 /-- Composing the closed embedding of the scheme-theoretic image with a further morphism does
 not change the kernel. -/
 lemma Scheme.Hom.ker_imageι_comp (f : X ⟶ Y) (q : Y ⟶ Z) :
     (f.imageι ≫ q).ker = (f ≫ q).ker := by
-  rw [Scheme.Hom.ker_comp, Scheme.Hom.ker_imageι, Scheme.Hom.ker_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.ker_comp, Scheme.Hom.ker_imageι, AlgebraicGeometry.Scheme.Hom.ker_comp]
 
 /-- The affine opens of the scheme-theoretic image of `f` obtained by restricting an affine
 open of the target along the closed embedding `AlgebraicGeometry.Scheme.Hom.imageι`. -/
@@ -103,18 +105,18 @@ noncomputable def Scheme.Hom.imageAffineOpens (f : X ⟶ Y) (U : Y.affineOpens) 
 /-- The opens `Scheme.Hom.imageAffineOpens f U`, for `U` ranging over the affine opens of the
 target, cover the scheme-theoretic image of `f`. -/
 lemma Scheme.Hom.iSup_imageAffineOpens (f : X ⟶ Y) :
-    ⨆ U : Y.affineOpens, (f.imageAffineOpens U).val = ⊤ :=
-  f.imageι.iSup_preimage_eq_top (iSup_affineOpens_eq_top Y)
+    ⨆ U : Y.affineOpens, ((imageAffineOpens f U)).val = ⊤ :=
+  f.imageι.iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top Y)
 
 /-- The canonical morphism from the source to the scheme-theoretic image has trivial kernel:
 the image is the smallest closed subscheme of the target through which `f` factors, so no
 proper closed subscheme of it absorbs `f`. -/
-instance Scheme.Hom.isSchemeTheoreticallyDominant_toImage (f : X ⟶ Y) [QuasiCompact f] :
-    IsSchemeTheoreticallyDominant f.toImage := by
-  rw [isSchemeTheoreticallyDominant_iff]
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top f.imageAffineOpens
-    f.iSup_imageAffineOpens fun U ↦ ?_
-  simp only [Scheme.Hom.ker_apply, Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
+instance Scheme.Hom.isSchemeTheoreticallyDominant_toImage (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant f.toImage := by
+  rw [AlgebraicGeometry.isSchemeTheoreticallyDominant_iff]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top (imageAffineOpens f)
+    (iSup_imageAffineOpens f) fun U ↦ ?_
+  simp only [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
   rw [← RingHom.injective_iff_ker_eq_bot]
   exact f.toImage_app_injective U
 
@@ -129,7 +131,7 @@ literally a morphism out of; the two are definitionally but not reducibly equal,
 instance matching misses the available instance. Passing the proof explicitly checks the types
 at default transparency, where they do agree. -/
 lemma eq_of_isSchemeTheoreticallyDominant {p : X ⟶ Z} {u v : Z ⟶ W} {g : W ⟶ T}
-    (hp : IsSchemeTheoreticallyDominant p) (hsep : IsSeparated g)
+    (hp : AlgebraicGeometry.IsSchemeTheoreticallyDominant p) (hsep : AlgebraicGeometry.IsSeparated g)
     (hg : u ≫ g = v ≫ g) (h : p ≫ u = p ≫ v) :
     u = v := by
   have := hp
@@ -140,7 +142,7 @@ lemma eq_of_isSchemeTheoreticallyDominant {p : X ⟶ Z} {u v : Z ⟶ W} {g : W �
     have hle := (pullback.lift p (p ≫ u) hfac).le_ker_comp
       (pullback.fst (pullback.lift u v hg) (pullback.diagonal g))
     rw [pullback.lift_fst, p.ker_eq_bot, le_bot_iff] at hle
-    exact IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hle
+    exact AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hle
   have hcond := pullback.condition (f := pullback.lift u v hg) (g := pullback.diagonal g)
   have e₁ := congrArg (· ≫ pullback.fst g g) hcond
   have e₂ := congrArg (· ≫ pullback.snd g g) hcond
@@ -150,3 +152,4 @@ lemma eq_of_isSchemeTheoreticallyDominant {p : X ⟶ Z} {u v : Z ⟶ W} {g : W �
     (e₁.trans e₂.symm)
 
 end AlgebraicGeometry
+end Stacks

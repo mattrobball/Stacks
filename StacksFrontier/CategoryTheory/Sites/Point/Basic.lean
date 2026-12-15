@@ -33,13 +33,15 @@ functor of a Mathlib point, is `Functor.IsPointOfSite.toPoint`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
 
 /-- **Stacks 00Y5 (1)** for Mathlib's notion of a point: for a covering family
 `{U_i → U}_{i ∈ I}` of a site `C` and a point `Φ`, the map `∐ u(U_i) → u(U)` is
@@ -49,7 +51,7 @@ Mathlib's `Point.jointly_surjective` field is stated for covering *sieves*, givi
 some `g : Y ⟶ U` in the sieve; here the factorisation of `g` through one of the `f i`,
 which is what membership in `Sieve.ofArrows` means, is used to land in `u(U_i)`. -/
 theorem Point.fiber_jointly_surjective_of_ofArrows {I : Type*} {U : C} {Ui : I → C}
-    (f : ∀ i, Ui i ⟶ U) (hf : Sieve.ofArrows Ui f ∈ J U) (x : Φ.fiber.obj U) :
+    (f : ∀ i, Ui i ⟶ U) (hf : CategoryTheory.Sieve.ofArrows Ui f ∈ J U) (x : Φ.fiber.obj U) :
     ∃ (i : I) (y : Φ.fiber.obj (Ui i)), Φ.fiber.map (f i) y = x := by
   obtain ⟨Y, g, hg, y, hy⟩ := Φ.jointly_surjective _ hf x
   obtain ⟨Z, a, h, ⟨i⟩, rfl⟩ := hg
@@ -62,18 +64,19 @@ products into fibre products, i.e. the comparison map
 Stacks assumes this for the members of a covering; Mathlib derives it — from
 cofilteredness of the category of elements of `u` — for *every* pair of morphisms with
 common target, which is the stronger statement proved here. -/
-theorem Point.fiber_pullbackComparison_bijective [LocallySmall.{w} C]
+theorem Point.fiber_pullbackComparison_bijective [CategoryTheory.LocallySmall.{w} C]
     {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
     Function.Bijective (pullbackComparison Φ.fiber f g) :=
-  (isIso_iff_bijective _).mp inferInstance
+  (CategoryTheory.isIso_iff_bijective _).mp inferInstance
 
 /-- **Stacks 00Y5 (3)** for Mathlib's notion of a point: the stalk functor
 `Sh(C) ⥤ Set`, `F ↦ F_p`, is left exact.
 
 `Point.sheafFiber` is Mathlib's stalk functor, `sheafToPresheaf J _ ⋙ Φ.presheafFiber`,
 the filtered colimit of the sections of `F` over the category of elements of `u`. -/
-theorem Point.sheafFiber_leftExact [LocallySmall.{w} C] :
+theorem Point.sheafFiber_leftExact [CategoryTheory.LocallySmall.{w} C] :
     PreservesFiniteLimits (Φ.sheafFiber (A := Type w)) :=
   inferInstance
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

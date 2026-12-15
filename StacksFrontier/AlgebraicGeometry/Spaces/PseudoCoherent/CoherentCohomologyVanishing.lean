@@ -34,6 +34,7 @@ pseudo-coherent object of `D(𝒪_F)` lies in `D⁻_Coh(𝒪_F)`.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -43,15 +44,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 attribute [local instance high] modules_over_abelian
@@ -68,12 +70,12 @@ theorem exists_isZero_homology_gt_of_isPseudoCoherentFrom
   set Y := smallEtaleRingedSite B S hS F hF with hY
   obtain ⟨U, a, hUaff, hasurj, haet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS F hF).mp hqc
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 U)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 U)).2
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 U)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-  have haet' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have haet' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
     have h := haet U (yoneda.map (𝟙 U)) hid
     rwa [CategoryTheory.Functor.map_id, Category.id_comp] at h
@@ -82,7 +84,7 @@ theorem exists_isZero_homology_gt_of_isPseudoCoherentFrom
     (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U a).1 hasurj
   have hcovU : Y.J.CoversTop (fun _ : PUnit.{u + 2} => Uc) :=
     SmallEtale.coversTop_of_isSurjective B S hS F hF Uc hUcsurj
-  have hUcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Uc)) := hUaff
   obtain ⟨Sv, hSv, hdata⟩ :=
     AlgebraicGeometry.RingedSite.exists_local_isZero_homology_gt_general Y E m hE Uc
@@ -111,11 +113,11 @@ object of `D_QCoh(𝒪_F)`.  If `E` is `m`-pseudo-coherent then `Hⁱ(E)` is coh
 `i ≥ m` and `Hⁱ(E)` vanishes for `i ≫ 0`. -/
 @[stacks 08IK "(2) gives (1)"]
 theorem isCoherentOnSite_homology_and_isBoundedAbove_of_isPseudoCoherentFrom_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
     (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (m : ℤ)
     (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m)
-    (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) i).obj E).IsQuasicoherentOnSite) :
+    (hqc : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) i).obj E))) :
     (∀ i : ℤ, m ≤ i → SheafOfModules.IsCoherentOnSite
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj E)) ∧
       DerivedCategoryB.IsBoundedAbove E :=
@@ -128,7 +130,7 @@ pseudo-coherent object of `D(𝒪_F)`.  Then `E` is an object of `D⁻_Coh(𝒪_
 vanishes in all sufficiently large degrees and is coherent in every degree. -/
 @[stacks 08IK "pseudo-coherent gives D⁻_Coh"]
 theorem isCoherentOnSite_homology_and_isBoundedAbove_of_isPseudoCoherent_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
     (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherent E) :
     DerivedCategoryB.IsBoundedAbove E ∧
@@ -144,3 +146,4 @@ theorem isCoherentOnSite_homology_and_isBoundedAbove_of_isPseudoCoherent_of_isNo
 end AlgebraicGeometry.Space
 
 end
+end Stacks

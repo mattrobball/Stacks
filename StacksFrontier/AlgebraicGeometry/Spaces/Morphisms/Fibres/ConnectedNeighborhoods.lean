@@ -62,9 +62,10 @@ neighborhoods into a statement about all finite separable extensions of one resi
 * [Stacks Project, Tag 0A1A](https://stacks.math.columbia.edu/tag/0A1A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -93,33 +94,35 @@ noncomputable def pullback_compIso_of_iso {C : Type u} [Category.{u} C] [HasPull
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 
 /-- A finite separable extension of the residue field at the image of a geometric point is
 realized by an étale neighborhood into which the geometric point lifts. -/
 @[ega "IV 18.8.6" "more general", sga "2 XIV 3.4" "partial"]
-theorem exists_etaleNeighborhood_residueField_extension_lift {V : Scheme.{u}} (v : V)
-    (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (p : Spec (.of Ω) ⟶ V) (hp : p default = v)
+theorem exists_etaleNeighborhood_residueField_extension_lift {V : AlgebraicGeometry.Scheme.{u}} (v : V)
+    (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (p : AlgebraicGeometry.Spec (.of Ω) ⟶ V) (hp : p default = v)
     (K : Type u) [Field K] [Algebra (V.residueField v) K]
     [Module.Finite (V.residueField v) K] [Algebra.IsSeparable (V.residueField v) K] :
     ∃ U : EtaleNeighborhood V v,
       letI := U.residueFieldMap.hom.toAlgebra
       Nonempty (U.scheme.residueField U.point ≃ₐ[V.residueField v] K) ∧
-        ∃ l : Spec (.of Ω) ⟶ U.scheme, l ≫ U.toBase = p ∧ l default = U.point := by
+        ∃ l : AlgebraicGeometry.Spec (.of Ω) ⟶ U.scheme, l ≫ U.toBase = p ∧ l default = U.point := by
   obtain ⟨U, he⟩ := exists_etaleNeighborhood_residueField_algEquiv V v K
   refine ⟨U, ?_⟩
   let := U.residueFieldMap.hom.toAlgebra
-  exact ⟨he, Scheme.exists_fac_of_etale_of_isSepClosed U.toBase p U.point
+  exact ⟨he, AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed U.toBase p U.point
     (by rw [U.map_point, hp])⟩
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point space of a presheaf on the big fppf site of `S`, with the point topology of
 Stacks 03BX, is connected. For an algebraic space this is connectedness in the sense of the
@@ -144,7 +147,7 @@ the representing scheme. -/
 noncomputable def schemeResidueFieldPoint (U : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj U) : FieldValuedPoint B S hS (yoneda.obj U) := by
   let X := (BigFppfOver.toScheme B S hS).obj U
-  let hx : B.Contains (Spec (.of (X.residueField x))) :=
+  let hx : B.Contains (AlgebraicGeometry.Spec (.of (X.residueField x))) :=
     Scheme.size_lt_of_mono_quasiCompact (X.fromSpecResidueField x) U.left.property
   exact ⟨X.residueField x, hx, X.fromSpecResidueField x ≫ U.hom.hom,
     residueFieldMap B S hS U x hx⟩
@@ -157,25 +160,25 @@ theorem dominates_schemeResidueFieldPoint (U : BigFppfOver B S hS)
       (schemeResidueFieldPoint B S hS U (schemePoint B S hS U p)) := by
   let X := (BigFppfOver.toScheme B S hS).obj U
   let x := schemePoint B S hS U p
-  let hx : B.Contains (Spec (.of (X.residueField x))) :=
+  let hx : B.Contains (AlgebraicGeometry.Spec (.of (X.residueField x))) :=
     Scheme.size_lt_of_mono_quasiCompact (X.fromSpecResidueField x) U.left.property
   let R := residueFieldObject B S hS U x hx
   let rmap := residueFieldMap B S hS U x hx
   let pm : FieldValuedPoint.siteObject B S hS (yoneda.obj U) p ⟶ U := p.value
-  let sp : Spec (.of p.carrier) ⟶ X := (BigFppfOver.toScheme B S hS).map pm
+  let sp : AlgebraicGeometry.Spec (.of p.carrier) ⟶ X := (BigFppfOver.toScheme B S hS).map pm
   let ep := X.SpecToEquivOfField p.carrier sp
-  have hsp : Spec.map ep.2 ≫ X.fromSpecResidueField ep.1 = sp :=
+  have hsp : AlgebraicGeometry.Spec.map ep.2 ≫ X.fromSpecResidueField ep.1 = sp :=
     (X.SpecToEquivOfField p.carrier).symm_apply_apply sp
   have hpbase : sp ≫ U.hom.hom = p.toBase := by
     have h := congrArg B.inclusion.map p.value.w
     rwa [B.inclusion.map_comp] at h
-  let e₀ : B.obj p.contained ⟶ B.obj hx := B.inclusion.preimage (Spec.map ep.2)
+  let e₀ : B.obj p.contained ⟶ B.obj hx := B.inclusion.preimage (AlgebraicGeometry.Spec.map ep.2)
   have he₀ : e₀ ≫ R.hom = (FieldValuedPoint.siteObject B S hS (yoneda.obj U) p).hom := by
     apply B.inclusion.map_injective
     change B.inclusion.map e₀ ≫ B.inclusion.map R.hom =
       B.inclusion.map (FieldValuedPoint.siteObject B S hS (yoneda.obj U) p).hom
     rw [B.inclusion.map_preimage]
-    change Spec.map ep.2 ≫ X.fromSpecResidueField ep.1 ≫ U.hom.hom = p.toBase
+    change AlgebraicGeometry.Spec.map ep.2 ≫ X.fromSpecResidueField ep.1 ≫ U.hom.hom = p.toBase
     rw [← Category.assoc, hsp, hpbase]
   let e : FieldValuedPoint.siteObject B S hS (yoneda.obj U) p ⟶ R := Over.homMk e₀ he₀
   refine ⟨e, ?_⟩
@@ -185,7 +188,7 @@ theorem dominates_schemeResidueFieldPoint (U : BigFppfOver B S hS)
   change B.inclusion.map e₀ ≫ B.inclusion.map (Over.Hom.left rmap) =
     B.inclusion.map (Over.Hom.left pm)
   rw [B.inclusion.map_preimage]
-  change Spec.map ep.2 ≫ X.fromSpecResidueField x = sp
+  change AlgebraicGeometry.Spec.map ep.2 ≫ X.fromSpecResidueField x = sp
   exact hsp
 
 /-- A field-valued point of a represented presheaf has the same class as the residue field point
@@ -202,7 +205,7 @@ theorem fieldPoint_class_eq_schemeResidueFieldPoint (U : BigFppfOver B S hS)
 /-- A morphism of the big fppf site over `S` whose underlying morphism of schemes is
 quasi-compact induces a quasi-compact morphism of algebraic spaces. -/
 theorem quasiCompact_schemeMap_isQuasiCompact {A D : BigFppfOver B S hS} (s : A ⟶ D)
-    (h : QuasiCompact ((BigFppfOver.toScheme B S hS).map s)) :
+    (h : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s)) :
     IsQuasiCompact B S hS (yoneda.map s) := by
   intro Z hZ hZqc g
   rcases hZqc with ⟨U, φ, hUc, hφSurj, hφEtale⟩
@@ -221,13 +224,13 @@ theorem quasiCompact_schemeMap_isQuasiCompact {A D : BigFppfOver B S hS} (s : A 
   let kP : Ksp ⟶ Psp := ObjectProperty.homMk (pullback.snd φ pZ.hom)
   have hKpb := AlgebraicSpaces.isPullback_fiberProduct B S hS φsp pZ
   let QKSurj :=
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) Q).presheaf
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q).presheaf
   let : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) Q).IsStableUnderBaseChange := by
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q).IsStableUnderBaseChange := by
     refine ⟨?_⟩
     intro X Y Y' T f' g f g' hs hg
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Surjective) (hs.map Q) hg
+      (P := @AlgebraicGeometry.Surjective) (hs.map Q) hg
   let : QKSurj.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
   have hKetale : IsEtale B S hS kP.hom :=
     isEtale_of_isPullback B S hS kU kP φsp pZ hKpb hφEtale
@@ -251,11 +254,11 @@ theorem quasiCompact_schemeMap_isQuasiCompact {A D : BigFppfOver B S hS} (s : A 
     eY ≪≫ eCompare ≪≫ eAssoc.symm
   let j : yoneda.obj P ⟶ pullback g (yoneda.map s) :=
     e.hom ≫ pullback.snd φ (pullback.fst g (yoneda.map s))
-  let : QuasiCompact (Q.map t) := by
+  let : AlgebraicGeometry.QuasiCompact (Q.map t) := by
     have hmap : IsPullback (Q.map (pullback.fst m s)) (Q.map (pullback.snd m s)) (Q.map m)
         (Q.map s) := Functor.map_isPullback Q (IsPullback.of_hasPullback m s)
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hmap.flip h
-  have hPcompact : CompactSpace (Q.obj P) := QuasiCompact.compactSpace_of_compactSpace (Q.map t)
+  have hPcompact : CompactSpace (Q.obj P) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (Q.map t)
   have hjSurj : QKSurj j := by
     have hbase : QKSurj (pullback.snd φ (pullback.fst g (yoneda.map s))) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -265,7 +268,7 @@ theorem quasiCompact_schemeMap_isQuasiCompact {A D : BigFppfOver B S hS} (s : A 
   have hjEtale : IsEtale B S hS j := by
     intro T ψ hψ
     let QEtale :=
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Q).presheaf
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q).presheaf
     let : QEtale.RespectsIso := inferInstance
     have hψ' : QEtale (ψ ≫ e.hom) := MorphismProperty.RespectsIso.postcomp QEtale e.hom ψ hψ
     exact hKetale T (ψ ≫ e.hom) hψ'
@@ -277,7 +280,7 @@ theorem mono_schemeResidueFieldPoint (U : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     Mono (yonedaEquiv.symm (schemeResidueFieldPoint B S hS U x).value) := by
   let hx : B.Contains
-      (Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField x))) :=
+      (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField x))) :=
     Scheme.size_lt_of_mono_quasiCompact
       (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField x) U.left.property
   let rmap := residueFieldMap B S hS U x hx
@@ -294,12 +297,12 @@ theorem quasiCompact_schemeResidueFieldPoint (U : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     IsQuasiCompact B S hS (yonedaEquiv.symm (schemeResidueFieldPoint B S hS U x).value) := by
   let X := (BigFppfOver.toScheme B S hS).obj U
-  let hx : B.Contains (Spec (.of (X.residueField x))) :=
+  let hx : B.Contains (AlgebraicGeometry.Spec (.of (X.residueField x))) :=
     Scheme.size_lt_of_mono_quasiCompact (X.fromSpecResidueField x) U.left.property
   let rmap := residueFieldMap B S hS U x hx
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map rmap) := by
-    change QuasiCompact (X.fromSpecResidueField x)
-    rw [quasiCompact_iff_forall_isAffineOpen]
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map rmap) := by
+    change AlgebraicGeometry.QuasiCompact (X.fromSpecResidueField x)
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     intro W hW
     exact (Set.toFinite (X.fromSpecResidueField x ⁻¹' (W : Set X))).isCompact
   exact quasiCompact_schemeMap_isQuasiCompact B S hS rmap hqc
@@ -315,7 +318,7 @@ theorem IsQuasiCompact.postcomp_iso {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 
 /-- An étale chart of an étale neighborhood of a geometric point, together with a lift of the
 chosen point, is again an étale neighborhood. -/
-noncomputable def representedEtaleRefinement {B : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def representedEtaleRefinement {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hY : IsAlgebraicSpace B S hS Y} {y : GeometricPoint B S hS Y}
     (U : EtaleNeighborhood B S hS Y hY y) (V : BigFppfOver B S hS)
@@ -334,7 +337,7 @@ noncomputable def representedEtaleRefinement {B : BigFppfSite.{u}} {S : Scheme.{
     exact U.point_comp
 
 /-- The lift in an étale neighborhood, regarded as a field-valued point of the neighborhood. -/
-noncomputable def liftedPoint {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+noncomputable def liftedPoint {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hY : IsAlgebraicSpace B S hS Y} {y : GeometricPoint B S hS Y}
     (U : EtaleNeighborhood B S hS Y hY y) : FieldValuedPoint B S hS U.space where
@@ -442,22 +445,22 @@ theorem connectedPullback_of_iso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (
 /-- A morphism of the big fppf site over `S` whose underlying morphism of schemes is étale is
 étale as a morphism of algebraic spaces. -/
 theorem etale_yoneda {W V : BigFppfOver B S hS} (m : W ⟶ V)
-    (hm : Etale ((BigFppfOver.toScheme B S hS).map m)) : IsEtale B S hS (yoneda.map m) := by
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hm : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m)) : IsEtale B S hS (yoneda.map m) := by
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : P.IsStableUnderBaseChange := by
     constructor
     intro A D E T a b c d hp hb
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Etale.{u}) (hp.map (BigFppfOver.toScheme B S hS)) hb
+      (P := @AlgebraicGeometry.Etale.{u}) (hp.map (BigFppfOver.toScheme B S hS)) hb
   let : P.IsStableUnderComposition := by
     constructor
     intro A D E a b ha hb
-    change Etale ((BigFppfOver.toScheme B S hS).map a) at ha
-    change Etale ((BigFppfOver.toScheme B S hS).map b) at hb
-    change Etale ((BigFppfOver.toScheme B S hS).map (a ≫ b))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) at ha
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b) at hb
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (a ≫ b))
     rw [Functor.map_comp]
-    exact Etale.etale_comp _ _
+    exact AlgebraicGeometry.Etale.etale_comp _ _
   have hp : P.presheaf (yoneda.map m) :=
     (MorphismProperty.relative_map_iff (P := P) (F := yoneda)).mpr hm
   intro T φ hφ
@@ -474,10 +477,10 @@ noncomputable def geometricPointRepresentableMap (V : BigFppfOver B S hS)
 private theorem contains_etaleNeighborhood_of_isAffine {V : BigFppfOver B S hS}
     {v : (BigFppfOver.toScheme B S hS).obj V}
     (U₀ : AlgebraicGeometry.EtaleNeighborhood ((BigFppfOver.toScheme B S hS).obj V) v)
-    [IsAffine U₀.scheme] :
+    [AlgebraicGeometry.IsAffine U₀.scheme] :
     B.Contains U₀.scheme := by
   apply Scheme.size_lt_of_locallyOfFiniteType_of_affineCover B.aleph0_lt_cutoff
-    B.cutoff_isStrongPrelimit U₀.toBase (fun _ : PUnit => ⟨⊤, isAffineOpen_top U₀.scheme⟩)
+    B.cutoff_isStrongPrelimit U₀.toBase (fun _ : PUnit => ⟨⊤, AlgebraicGeometry.isAffineOpen_top U₀.scheme⟩)
   · simp
   · exact (Cardinal.mk_le_aleph0.trans
       (Scheme.aleph0_le_size ((BigFppfOver.toScheme B S hS).obj V))).trans
@@ -501,7 +504,7 @@ theorem exists_siteEtaleNeighborhood_residueField_extension_lift (V : BigFppfOve
       letI := U₀.residueFieldMap.hom.toAlgebra
       Nonempty (U₀.scheme.residueField U₀.point ≃ₐ[
           ((BigFppfOver.toScheme B S hS).obj V).residueField v] K) ∧
-        ∃ (_hU : B.Contains U₀.scheme) (l : Spec (.of p.val.carrier) ⟶ U₀.scheme),
+        ∃ (_hU : B.Contains U₀.scheme) (l : AlgebraicGeometry.Spec (.of p.val.carrier) ⟶ U₀.scheme),
           l ≫ U₀.toBase =
             B.inclusion.map (Over.Hom.left (geometricPointRepresentableMap B S hS V p)) ∧
           l default = U₀.point ∧
@@ -511,22 +514,22 @@ theorem exists_siteEtaleNeighborhood_residueField_extension_lift (V : BigFppfOve
             Nonempty (U.space ≅ yoneda.obj W) := by
   let Vsch := (BigFppfOver.toScheme B S hS).obj V
   let : IsAlgClosed p.val.carrier := p.property
-  let pSpec : Spec (.of p.val.carrier) ⟶ Vsch :=
+  let pSpec : AlgebraicGeometry.Spec (.of p.val.carrier) ⟶ Vsch :=
     B.inclusion.map (Over.Hom.left (geometricPointRepresentableMap B S hS V p))
   have hpSpec : pSpec default = v :=
-    (congrArg pSpec (Subsingleton.elim (default : Spec (.of p.val.carrier))
+    (congrArg pSpec (Subsingleton.elim (default : AlgebraicGeometry.Spec (.of p.val.carrier))
       (IsLocalRing.closedPoint p.val.carrier))).trans hv
   obtain ⟨U₀, hdata⟩ := exists_etaleNeighborhood_residueField_algEquiv_and_isAffine Vsch v K
   let : Algebra (Vsch.residueField v) (U₀.scheme.residueField U₀.point) :=
     U₀.residueFieldMap.hom.toAlgebra
   rcases hdata with ⟨he₀, hUaff⟩
-  let : IsAffine U₀.scheme := hUaff
+  let : AlgebraicGeometry.IsAffine U₀.scheme := hUaff
   let : IsSepClosed p.val.carrier := inferInstance
   have hp' : U₀.toBase U₀.point = pSpec default := by rw [U₀.map_point, hpSpec]
   obtain ⟨l, hl, hlpt⟩ :=
-    Scheme.exists_fac_of_etale_of_isSepClosed U₀.toBase pSpec U₀.point hp'
-  let : LocallyOfFiniteType U₀.toBase := inferInstance
-  have hsize : U₀.scheme.size < B.cutoff := contains_etaleNeighborhood_of_isAffine B S hS U₀
+    AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed U₀.toBase pSpec U₀.point hp'
+  let : AlgebraicGeometry.LocallyOfFiniteType U₀.toBase := inferInstance
+  have hsize : (AlgebraicGeometry.Scheme.size U₀.scheme) < B.cutoff := contains_etaleNeighborhood_of_isAffine B S hS U₀
   let Wsite := B.obj hsize
   let mleft : Wsite ⟶ V.left := B.inclusion.preimage (X := Wsite) (Y := V.left) U₀.toBase
   let W : BigFppfOver B S hS := Over.mk (mleft ≫ V.hom)
@@ -552,7 +555,7 @@ theorem exists_siteEtaleNeighborhood_residueField_extension_lift (V : BigFppfOve
       toBase := yoneda.map m
       etale_toBase := by
         apply etale_yoneda B S hS m
-        change Etale (B.inclusion.map mleft)
+        change AlgebraicGeometry.Etale (B.inclusion.map mleft)
         rw [B.inclusion.map_preimage]
         exact U₀.etale_toBase
       point := qval
@@ -591,27 +594,27 @@ theorem connectedPullback_finite_residueExtension
     [Algebra (((BigFppfOver.toScheme B S hS).obj V).residueField v) K]
     [FiniteDimensional (((BigFppfOver.toScheme B S hS).obj V).residueField v) K]
     [Algebra.IsSeparable (((BigFppfOver.toScheme B S hS).obj V).residueField v) K]
-    (hK : B.Contains (Spec (.of K))) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     let r := schemeResidueFieldPoint B S hS V v
     let g := r.siteObject.hom
     let h : B.obj hK ⟶ B.obj r.contained :=
-      B.inclusion.preimage (Spec.map (CommRingCat.ofHom (algebraMap
+      B.inclusion.preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
         (((BigFppfOver.toScheme B S hS).obj V).residueField v) K)))
     ConnectedPullback B S hS f
       (yoneda.map (Over.homMk h rfl : Over.mk (h ≫ g) ⟶ r.siteObject) ≫
         yoneda.map r.value ≫ a) := by
   let Vsch := (BigFppfOver.toScheme B S hS).obj V
-  let pSpec : Spec (.of y.val.carrier) ⟶ Vsch := (BigFppfOver.toScheme B S hS).map q
+  let pSpec : AlgebraicGeometry.Spec (.of y.val.carrier) ⟶ Vsch := (BigFppfOver.toScheme B S hS).map q
   let : IsAlgClosed y.val.carrier := y.property
   obtain ⟨U₀, he₀, hUaff⟩ := exists_etaleNeighborhood_residueField_algEquiv_and_isAffine Vsch v K
   let := U₀.residueFieldMap.hom.toAlgebra
   obtain ⟨e₀⟩ := he₀
-  let : IsAffine U₀.scheme := hUaff
+  let : AlgebraicGeometry.IsAffine U₀.scheme := hUaff
   have hp' : U₀.toBase U₀.point = pSpec default := by
     rw [U₀.map_point]
     exact hv.symm.trans (congrArg pSpec (Subsingleton.elim _ _))
   obtain ⟨l, hl, hlpt⟩ :=
-    Scheme.exists_fac_of_etale_of_isSepClosed U₀.toBase pSpec U₀.point hp'
+    AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed U₀.toBase pSpec U₀.point hp'
   have hsize : B.Contains U₀.scheme := contains_etaleNeighborhood_of_isAffine B S hS U₀
   let mleft : B.obj hsize ⟶ V.left := ⟨U₀.toBase⟩
   let W : BigFppfOver B S hS := Over.mk (mleft ≫ V.hom)
@@ -645,36 +648,36 @@ theorem connectedPullback_finite_residueExtension
   let r := schemeResidueFieldPoint B S hS V v
   let g := r.siteObject.hom
   let h : B.obj hK ⟶ B.obj r.contained :=
-    B.inclusion.preimage (Spec.map (CommRingCat.ofHom (algebraMap (Vsch.residueField v) K)))
+    B.inclusion.preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Vsch.residueField v) K)))
   let RK : BigFppfOver B S hS := Over.mk (h ≫ g)
   let toR : RK ⟶ r.siteObject := Over.homMk h rfl
-  have hr : Spec.map U₀.residueFieldMap ≫ Vsch.fromSpecResidueField v =
+  have hr : AlgebraicGeometry.Spec.map U₀.residueFieldMap ≫ Vsch.fromSpecResidueField v =
       U₀.scheme.fromSpecResidueField U₀.point ≫ U₀.toBase := by
-    simp [AlgebraicGeometry.EtaleNeighborhood.residueFieldMap, Spec.map_comp,
+    simp [AlgebraicGeometry.EtaleNeighborhood.residueFieldMap, AlgebraicGeometry.Spec.map_comp,
       Category.assoc]
   have halg : U₀.residueFieldMap ≫ CommRingCat.ofHom e₀.toRingHom =
       CommRingCat.ofHom (algebraMap (Vsch.residueField v) K) := by
     ext z
     exact e₀.commutes z
-  have hfac : Spec.map (CommRingCat.ofHom e₀.toRingHom) ≫
+  have hfac : AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₀.toRingHom) ≫
       U₀.scheme.fromSpecResidueField U₀.point ≫ U₀.toBase =
-      Spec.map (CommRingCat.ofHom (algebraMap (Vsch.residueField v) K)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Vsch.residueField v) K)) ≫
         Vsch.fromSpecResidueField v := by
-    rw [← hr, ← Spec.map_comp_assoc]
-    exact congrArg (fun φ => Spec.map φ ≫ Vsch.fromSpecResidueField v) halg
+    rw [← hr, ← AlgebraicGeometry.Spec.map_comp_assoc]
+    exact congrArg (fun φ => AlgebraicGeometry.Spec.map φ ≫ Vsch.fromSpecResidueField v) halg
   let i : B.obj hK ≅ B.obj rW.contained :=
-    B.inclusion.preimageIso (Scheme.Spec.mapIso e₀.toRingEquiv.toCommRingCatIso.op)
+    B.inclusion.preimageIso (AlgebraicGeometry.Scheme.Spec.mapIso e₀.toRingEquiv.toCommRingCatIso.op)
   have hi : i.hom ≫ rW.value.left ≫ m.left = h ≫ r.value.left := by
     apply B.inclusion.map_injective
     simp only [Functor.map_comp]
-    have hi_map : B.inclusion.map i.hom = Spec.map (CommRingCat.ofHom e₀.toRingHom) := by
+    have hi_map : B.inclusion.map i.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₀.toRingHom) := by
       change B.inclusion.map (B.inclusion.preimage _) = _
       rw [B.inclusion.map_preimage]
-      change (Scheme.Spec.mapIso e₀.toRingEquiv.toCommRingCatIso.op).hom = _
-      rw [Functor.mapIso_hom, Scheme.Spec_map]
+      change (AlgebraicGeometry.Scheme.Spec.mapIso e₀.toRingEquiv.toCommRingCatIso.op).hom = _
+      rw [Functor.mapIso_hom, AlgebraicGeometry.Scheme.Spec_map]
       rfl
     rw [hi_map]
-    change Spec.map (CommRingCat.ofHom e₀.toRingHom) ≫
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₀.toRingHom) ≫
       U₀.scheme.fromSpecResidueField U₀.point ≫ U₀.toBase =
       B.inclusion.map h ≫ Vsch.fromSpecResidueField v
     rw [B.inclusion.map_preimage]
@@ -694,3 +697,4 @@ theorem connectedPullback_finite_residueExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

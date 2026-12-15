@@ -55,15 +55,17 @@ Stacks 0AJ6 then holds with clause (2) in the source's own form.
 * [Stacks Project, Tag 0AJ6](https://stacks.math.columbia.edu/tag/0AJ6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Clause (2) asserting representability -/
 
@@ -82,11 +84,11 @@ abbrev HasRepresentableAffineIntersectionsULift
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) : Prop :=
   ∀ (U V : BigFppfOver B S hS)
     (a : (uliftYoneda.{u + 1}).obj U ⟶ X) (b : (uliftYoneda.{u + 1}).obj V ⟶ X),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
     ∃ (Q : BigFppfOver B S hS) (p : Q ⟶ U) (q : Q ⟶ V),
       IsPullback ((uliftYoneda.{u + 1}).map p) ((uliftYoneda.{u + 1}).map q) a b ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Q) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) ∧
           Function.Surjective (globalSectionsTensorLift
             ((BigFppfOver.toScheme B S hS).map p) ((BigFppfOver.toScheme B S hS).map q))
 
@@ -123,7 +125,7 @@ theorem hasAffineIntersectionsULift_of_hasRepresentableAffineIntersectionsULift
   intro U V Q a b p q hU hV sq
   obtain ⟨Q', p', q', sq', hQ'aff, hQ'surj⟩ := h U V a b hU hV
   obtain ⟨φ, hφiso, hφp, hφq⟩ := exists_isIso_comp_eq_of_isPullback B S hS sq sq'
-  obtain ⟨hQaff, hφsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine
+  obtain ⟨hQaff, hφsurj⟩ := AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map φ)
   refine ⟨hQaff, ?_⟩
   rw [← hφp, ← hφq, Functor.map_comp, Functor.map_comp, globalSectionsTensorLift_comp]
@@ -147,7 +149,7 @@ theorem hasRepresentableAffineIntersectionsULift_iff
 
 /-! ### Stacks 0AJ6 with clause (2) in the source's form -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0AJ6, with clause (2) asserting representability.** Let `X` be a formal algebraic
 space over `S` and let `i : X_red ⟶ X` be a reduction of `X`, presented by a presheaf `Xred` of
@@ -226,3 +228,4 @@ theorem exists_isReduction_and_isAbsolutelySeparated_iff_hasRepresentableAffineI
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

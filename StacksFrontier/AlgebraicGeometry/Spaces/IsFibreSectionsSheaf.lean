@@ -39,15 +39,17 @@ space over `S` as soon as it has a surjective étale atlas by an object of the s
 * [Stacks Project, Tag 05YA](https://stacks.math.columbia.edu/tag/05YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Z Q : AlgebraicSpaces B S hS} {x : X ⟶ Z} {z : Z ⟶ Q}
 
 /-- **The diagonal of `Res_{Z/Q}(X)` is representable by objects of the site.** For `x` étale and
@@ -57,7 +59,7 @@ theorem relativelyRepresentable_diag_restrictionOfScalars (hx : IsEtale B S hS x
     yoneda.relativelyRepresentable (diag (restrictionOfScalars B S hS x z).presheaf) :=
   have := mono_restrictionOfScalarsToFinitePart hx hz
   (Functor.relativelyRepresentable.isStableUnderBaseChange yoneda).of_isPullback
-    (isPullback_diag_of_mono (restrictionOfScalarsToFinitePart hx hz))
+    (CategoryTheory.Limits.isPullback_diag_of_mono (restrictionOfScalarsToFinitePart hx hz))
     (relativelyRepresentable_diag_finiteOpenSubspacePresheaf B S hS (x ≫ z))
 
 /-- For `x` étale and `z` finite, every morphism to `Res_{Z/Q}(X)` from an algebraic space over
@@ -78,10 +80,10 @@ theorem isAlgebraicSpace_restrictionOfScalars_of_exists_atlas (hx : IsEtale B S 
     (hatlas : ∃ (U : BigFppfOver B S hS)
       (f : yoneda.obj U ⟶ (restrictionOfScalars B S hS x z).presheaf),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f) :
     IsAlgebraicSpace B S hS (restrictionOfScalars B S hS x z).presheaf :=
   ⟨isSheaf_restrictionOfScalars x z, relativelyRepresentable_diag_restrictionOfScalars hx hz,
@@ -90,3 +92,4 @@ theorem isAlgebraicSpace_restrictionOfScalars_of_exists_atlas (hx : IsEtale B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

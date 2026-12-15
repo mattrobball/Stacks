@@ -19,9 +19,10 @@ and the identification is semilinear along `C → C[M]` because it is natural in
 (`Deformation.Artin.ChartLift.tangentToMod`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 open AlgebraicGeometry.Stack.GroupoidLift AlgebraicGeometry.Space.ChartDescent
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart
 
@@ -148,8 +149,8 @@ theorem comp_heq_comp {R R' T T' : 𝒟} (hT : T = T') (k : R' ⟶ R) {f : R ⟶
 
 /-- Isomorphism classes of objects of equal fibres of `Under.post p`. -/
 def classesCongr {x : 𝒞} {u v : Under (p.obj x)} (h : u = v) :
-    Quotient (isIsomorphicSetoid ((Under.post p).Fiber u)) ≃
-      Quotient (isIsomorphicSetoid ((Under.post p).Fiber v)) where
+    _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber u)) ≃
+      _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber v)) where
   toFun := Quotient.map (fun t ↦ ⟨t.val, t.property.trans h⟩) (by subst h; exact fun _ _ hst ↦ hst)
   invFun := Quotient.map (fun t ↦
       ⟨t.val, t.property.trans h.symm⟩) (by subst h; exact fun _ _ hst ↦ hst)
@@ -162,15 +163,15 @@ end Transport
 
 section Site
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- `C[M]` is small (of cardinality `< B.cutoff`) for a site module `M`. -/
 theorem card_sqz_lt {C : SmallAlg (ringOf B S hS T') B.cutoff} (M : SiteModule C.obj B) :
     Cardinal.mk (TrivSqZeroExt C.obj M.obj) < B.cutoff := by
-  have hM : (Spec (squareZeroRing C.obj M.obj)).size < B.cutoff := M.property
-  rw [Scheme.size_Spec] at hM
+  have hM : (AlgebraicGeometry.Scheme.size (Spec (squareZeroRing C.obj M.obj))) < B.cutoff := M.property
+  rw [AlgebraicGeometry.Scheme.size_Spec] at hM
   exact lt_of_le_of_lt (le_max_right _ _) hM
 
 variable (C : SmallAlg (ringOf B S hS T') B.cutoff)
@@ -199,14 +200,14 @@ theorem squareZeroOver_eq_specOver (M : SiteModule C.obj B) :
     congr 1
     exact specMap_comp_specToBase (SmallAlg.homMk (sqzInl C M.obj (card_sqz_lt M)))
   exact congrArg (fun g ↦ (Over.mk (ObjectProperty.homMk g :
-    B.obj (contains_spec (sqzAlgOf C M)) ⟶ B.obj hS) : BigFppfOver B S hS)) h
+    B.obj (contains_spec (sqzAlgOf C M)) ⟶ B.obj hS) : AlgebraicGeometry.BigFppfOver B S hS)) h
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- Two morphisms of `BigFppfOver B S hS` between equal objects are heterogeneously equal if their
 images in schemes are. -/
-theorem hom_heq_of_toScheme {X X' Y Y' : BigFppfOver B S hS} (hX : X = X') (hY : Y = Y')
+theorem hom_heq_of_toScheme {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (hX : X = X') (hY : Y = Y')
     {f : X ⟶ Y} {g : X' ⟶ Y'}
-    (h : HEq ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map g)) :
+    (h : HEq ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)) :
     HEq f g := by
   subst hX hY
   exact heq_of_eq (Over.OverMorphism.ext (B.inclusion.map_injective (eq_of_heq h)))
@@ -216,11 +217,11 @@ theorem hom_heq_of_toScheme {X X' Y Y' : BigFppfOver B S hS} (hX : X = X') (hY :
 theorem squareZeroOverMap_heq {M N : SiteModule C.obj B} (f : M ⟶ N) :
     HEq (squareZeroOverMap C.obj B S hS (toSOf C) f)
       (specOverMap (sqzMap C f.hom (card_sqz_lt M) (card_sqz_lt N))) := by
-  have h₁ : ((BigFppfOver.toScheme B S hS).map (squareZeroOverMap C.obj B S hS (toSOf C) f) :
+  have h₁ : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverMap C.obj B S hS (toSOf C) f) :
       Spec (squareZeroRing C.obj N.obj) ⟶ Spec (squareZeroRing C.obj M.obj)) =
       Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map f.hom.hom).toRingHom) := rfl
   have h₂ : Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map f.hom.hom).toRingHom) =
-      ((BigFppfOver.toScheme B S hS).map
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (specOverMap (sqzMap C f.hom (card_sqz_lt M) (card_sqz_lt N))) :
           Spec (squareZeroRing C.obj N.obj) ⟶ Spec (squareZeroRing C.obj M.obj)) := rfl
   exact hom_heq_of_toScheme (squareZeroOver_eq_specOver C N) (squareZeroOver_eq_specOver C M)
@@ -231,12 +232,12 @@ theorem squareZeroOverMap_heq {M N : SiteModule C.obj B} (f : M ⟶ N) :
 theorem squareZeroArrow_heq (M : SiteModule C.obj B) :
     HEq (squareZeroArrow C.obj B S hS (toSOf C) (contains_spec C) M)
       (specOverMap (sqzEOf C M).q) := by
-  have h₁ : ((BigFppfOver.toScheme B S hS).map
+  have h₁ : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (squareZeroArrow C.obj B S hS (toSOf C) (contains_spec C) M) :
         Spec (.of C.obj) ⟶ Spec (squareZeroRing C.obj M.obj)) =
       Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom C.obj C.obj M.obj).toRingHom) := rfl
   have h₂ : Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom C.obj C.obj M.obj).toRingHom) =
-      ((BigFppfOver.toScheme B S hS).map (specOverMap (sqzEOf C M).q) :
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (specOverMap (sqzEOf C M).q) :
         Spec (.of C.obj) ⟶ Spec (squareZeroRing C.obj M.obj)) := rfl
   exact hom_heq_of_toScheme (algebraOver_eq_specOver C) (squareZeroOver_eq_specOver C M)
     ((heq_of_eq h₁).trans (heq_of_eq h₂))
@@ -245,7 +246,7 @@ end Site
 
 /-- Two vectors of an additive functor on the site modules at `M` are the two projections of one
 vector at `M × M`, whose image under the sum of the projections is their sum. -/
-theorem exists_sum_siteModuleProd {A : Type u} [CommRing A] {B : BigFppfSite.{u}}
+theorem exists_sum_siteModuleProd {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}}
     (hA : B.Contains (Spec (.of A))) (Fu : SiteModule A B ⥤ ModuleCat.{v} A)
     [Fu.Additive] {M : SiteModule A B} (z₁ z₂ : (Fu.obj M : Type v)) :
     ∃ z : (Fu.obj (siteModuleProd A B hA M M) : Type v),
@@ -270,17 +271,17 @@ theorem exists_sum_siteModuleProd {A : Type u} [CommRing A] {B : BigFppfSite.{u}
 
 section Bridge
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-  {U₀ : BigFppfOver B S hS} (a : Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
+  {U₀ : AlgebraicGeometry.BigFppfOver B S hS} (a : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
   {C : SmallAlg (ringOf B S hS T') B.cutoff} (w : P.obj →ₐ[ringOf B S hS T'] C.obj)
 
 /-- The transition `trans a ι h u` along equal maps `h = h'`, up to an `eqToHom`. -/
 theorem trans_congr {C₁ D₁ : SmallAlg (ringOf B S hS T') B.cutoff} {h h' : C₁ ⟶ D₁} (hh : h = h')
     (u : P.obj →ₐ[ringOf B S hS T'] C₁.obj) :
-    trans a ι h u = eqToHom (by rw [hh]) ≫ trans a ι h' u := by
+    StackChart.trans a ι h u = eqToHom (by rw [hh]) ≫ StackChart.trans a ι h' u := by
   subst hh
   simp
 
@@ -290,7 +291,7 @@ theorem liftArrow_comp_trans {C₁ C₂ : SmallAlg (ringOf B S hS T') B.cutoff} 
     {e₂ : SqZero C₂ C} (g : C₁ ⟶ C₂) (hg : g ≫ e₂.q = e₁.q)
     (ℓ : P.obj →ₐ[ringOf B S hS T'] C₁.obj) (hℓ : e₁.q.hom.hom.comp ℓ = w)
     (hℓ' : e₂.q.hom.hom.comp (g.hom.hom.comp ℓ) = w) :
-    liftArrow (a := a) (ι := ι) (e := e₂) (g.hom.hom.comp ℓ) hℓ' ≫ trans a ι g ℓ =
+    liftArrow (a := a) (ι := ι) (e := e₂) (g.hom.hom.comp ℓ) hℓ' ≫ StackChart.trans a ι g ℓ =
       liftArrow (a := a) (ι := ι) (e := e₁) ℓ hℓ := by
   subst hℓ
   simp only [liftArrow, Category.assoc]
@@ -303,7 +304,7 @@ variable (M : SiteModule C.obj B)
 abbrev ℓ₀ : P.obj →ₐ[ringOf B S hS T'] (sqzAlgOf C M).obj :=
   (sqzInl C M.obj (card_sqz_lt M)).comp w
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- The base point `ℓ₀ = (w, 0)` is a lift of `w` to `C[M]`. -/
 theorem ℓ₀_reduce : (sqzEOf C M).q.hom.hom.comp (ℓ₀ w M) = w := by
   ext
@@ -336,9 +337,9 @@ variable {a ι w}
 
 variable (hrel : ∀ (M : SiteModule C.obj B) {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] (sqzAlgOf C M).obj},
     (sqzEOf C M).q.hom.hom.comp ℓ₁ = w → (sqzEOf C M).q.hom.hom.comp ℓ₂ = w →
-      (Rel (stackGroupoid a ι) (sqzEOf C M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
+      (AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) (sqzEOf C M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
         AlgebraicGeometry.Stack.GroupoidLift.S (stackGroupoid a ι) (sqzEOf C M) w))
-  (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+  (ha : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
   (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
       (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
       specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
@@ -349,7 +350,7 @@ variable (hrel : ∀ (M : SiteModule C.obj B) {ℓ₁ ℓ₂ : P.obj →ₐ[ring
 
 /-- **The tangent module at a chart point is the module of the groupoid of the chart**:
 `T_{ξ w}(M) ≃ Mod (C[M] → C) w`, through the lift classes. -/
-def tangentToMod : (F.functor.obj M : Type _) ≃ Mod (stackGroupoid a ι) (sqzEOf C M) w :=
+def tangentToMod : (F.functor.obj M : Type _) ≃ AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf C M) w :=
   (F.liftEquiv M).trans ((sqzLiftClassesEquiv a ι w M).trans
     (Equiv.ofBijective _ (bijective_modToLiftClasses (ℓ₀ w M) (ℓ₀_reduce w M) (hrel M) ha hι)).symm)
 
@@ -391,7 +392,7 @@ variable {M N : SiteModule C.obj B} (f : M ⟶ N)
 abbrev sqzHomOf : SqZero.Hom (sqzEOf C M) (sqzEOf C N) :=
   sqzHom C f.hom (card_sqz_lt M) (card_sqz_lt N)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- The map of thickenings `C[M] → C[N]` is the identity on the base `C`. -/
 theorem sqzHom_bot_comp : (sqzHomOf f).bot.hom.hom.comp w = w := rfl
 
@@ -404,7 +405,7 @@ theorem isPullback_sqzLift (ℓ : P.obj →ₐ[ringOf B S hS T'] (sqzAlgOf C M).
       (ξ_obj a ι w) f (Quotient.mk _ (sqzLift a ι w M ℓ hℓ))
       (Quotient.mk _ (sqzLift a ι w N _ hℓ')) := by
   refine ⟨sqzLift a ι w M ℓ hℓ, sqzLift a ι w N _ hℓ', rfl, rfl,
-    trans a ι (sqzHomOf f).top ℓ, ?_, ?_⟩
+    StackChart.trans a ι (sqzHomOf f).top ℓ, ?_, ?_⟩
   · exact isStronglyCartesian_of_heq 𝒳.val.p (squareZeroOver_eq_specOver C N).symm
       (squareZeroOver_eq_specOver C M).symm (squareZeroOverMap_heq C f).symm
       (trans_isStronglyCartesian a ι _ ℓ)
@@ -452,7 +453,7 @@ theorem tangentToMod_map (z : (F.functor.obj M : Type _)) :
   exact (tangentToMod_of_liftEquiv N hrel ha hι F hℓ' hu).trans (modMap_sqzHom_mk f D hD).symm
 
 /-- `modMap` of `C[M] → C[N]` is additive in the map of site modules. -/
-theorem modMap_sqzHom_add (g : M ⟶ N) (m : Mod (stackGroupoid a ι) (sqzEOf C M) w) :
+theorem modMap_sqzHom_add (g : M ⟶ N) (m : AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf C M) w) :
     modMap (G := stackGroupoid a ι) (sqzHomOf (f + g)) (sqzHom_bot_comp (w := w) (f + g)) m =
       modMap (G := stackGroupoid a ι) (sqzHomOf f) (sqzHom_bot_comp (w := w) f) m +
         modMap (G := stackGroupoid a ι) (sqzHomOf g) (sqzHom_bot_comp (w := w) g) m := by
@@ -464,7 +465,7 @@ theorem modMap_sqzHom_add (g : M ⟶ N) (m : Mod (stackGroupoid a ι) (sqzEOf C 
   exact tsze_map_add_apply f.hom.hom g.hom.hom (D x) (hD.1 x)
 
 /-- `modMap` of `C[M] → C[M]` induced by `c • 𝟙 M` is multiplication by `(c, 0)`. -/
-theorem modMap_sqzHom_smul (c : C.obj) (m : Mod (stackGroupoid a ι) (sqzEOf C M) w) :
+theorem modMap_sqzHom_smul (c : C.obj) (m : AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf C M) w) :
     modMap (G := stackGroupoid a ι) (sqzHomOf (c • 𝟙 M)) (sqzHom_bot_comp (w := w) (c • 𝟙 M)) m =
       sqzInl C M.obj (card_sqz_lt M) c • m := by
   induction m using Submodule.Quotient.induction_on with
@@ -511,3 +512,4 @@ end Bridge
 end Deformation.Artin.ChartLift
 
 end
+end Stacks

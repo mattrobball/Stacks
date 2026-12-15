@@ -49,13 +49,15 @@ finite presentation, so its ideal is finitely generated and one power does for a
 * [Stacks Project, Tag 0EVI](https://stacks.math.columbia.edu/tag/0EVI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finitely generated ideal contained in the kernel of a localization away from `t` is
 annihilated by a single power of `t`: each of its finitely many generators is, and the largest of
@@ -89,31 +91,31 @@ public theorem exists_pow_mul_eq_zero_of_fg_of_le_ker_away {A : Type*} [CommRing
 
 /-- The ideal of global sections of the kernel ideal sheaf of a morphism into an affine scheme
 is the kernel of the map on global sections. -/
-private theorem ker_ideal_top_eq_ker_appTop {X X' : Scheme.{u}} [IsAffine X] (b : X' ⟶ X)
-    [IsClosedImmersion b] :
-    b.ker.ideal ⟨⊤, isAffineOpen_top X⟩ = RingHom.ker (b.appTop).hom := by
-  rw [Scheme.ker_of_isAffine b]
-  exact (Scheme.IdealSheafData.equivOfIsAffine (X := X)).apply_symm_apply _
+private theorem ker_ideal_top_eq_ker_appTop {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (b : X' ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion b] :
+    b.ker.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = RingHom.ker (b.appTop).hom := by
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine b]
+  exact (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := X)).apply_symm_apply _
 
 /-- **The ideal of a closed immersion of finite presentation into an affine scheme is finitely
 generated.** The closed immersion is its own scheme-theoretic image up to an isomorphism, so the
 inclusion of that image is of finite presentation, and over an affine base finite presentation of
 a closed immersion is finite generation of its ideal of global sections. -/
 @[sga "3 XI 6.4" "special case"]
-public theorem fg_ker_appTop_of_finitePresentation {X X' : Scheme.{u}} [IsAffine X]
-    (b : X' ⟶ X) [IsClosedImmersion b] (hb : FinitePresentation b) :
+public theorem fg_ker_appTop_of_finitePresentation {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b] (hb : FinitePresentation b) :
     (RingHom.ker (b.appTop).hom).FG := by
   have hker := ker_ideal_top_eq_ker_appTop b
   have hfp : FinitePresentation b.ker.subschemeι := by
     have he : inv b.toImage ≫ b = b.ker.subschemeι :=
-      (IsIso.inv_comp_eq b.toImage).2 (Scheme.Hom.toImage_imageι b).symm
+      (IsIso.inv_comp_eq b.toImage).2 (AlgebraicGeometry.Scheme.Hom.toImage_imageι b).symm
     rw [← he]
     refine FinitePresentation.mk ?_ ?_ ?_
-    · have : LocallyOfFinitePresentation b := hb.locallyOfFinitePresentation
+    · have : AlgebraicGeometry.LocallyOfFinitePresentation b := hb.locallyOfFinitePresentation
       infer_instance
-    · have : QuasiCompact b := hb.quasiCompact
+    · have : AlgebraicGeometry.QuasiCompact b := hb.quasiCompact
       infer_instance
-    · have : QuasiSeparated b := hb.quasiSeparated
+    · have : AlgebraicGeometry.QuasiSeparated b := hb.quasiSeparated
       infer_instance
   rw [← hker]
   exact (Stacks.Flatness.finitePresentation_subschemeι_iff b.ker).1 hfp _
@@ -126,10 +128,10 @@ annihilates the ideal of global functions cutting out `X'`.
 
 Only two of the five requirements on an almost blowup square are used, and this is the form in
 which the statement is applied where the square is not yet known to be one. -/
-public theorem exists_pow_mul_eq_zero_of_restrict_isIso {X X' : Scheme.{u}} [IsAffine X]
-    (I : X.IdealSheafData) (b : X' ⟶ X) [IsClosedImmersion b] (hfp : FinitePresentation b)
+public theorem exists_pow_mul_eq_zero_of_restrict_isIso {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (I : X.IdealSheafData) (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b] (hfp : FinitePresentation b)
     (hiso : IsIso (b ∣_ (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : X.Opens)))
-    (t : Γ(X, ⊤)) (ht : I.ideal ⟨⊤, isAffineOpen_top X⟩ = Ideal.span {t}) :
+    (t : Γ(X, ⊤)) (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = Ideal.span {t}) :
     ∃ n : ℕ, ∀ x ∈ RingHom.ker (b.appTop).hom, t ^ n * x = 0 := by
   -- the ideal of the modification, as an ideal of the global functions of the base
   have hker := ker_ideal_top_eq_ker_appTop b
@@ -143,11 +145,11 @@ public theorem exists_pow_mul_eq_zero_of_restrict_isIso {X X' : Scheme.{u}} [IsA
     refine (restrict_isIso_iff_comap_bot b.ker _).2 ?_
     rw [← ker_morphismRestrict_eq_comap b]
     have := hiso
-    exact Scheme.Hom.ker_eq_bot_of_isIso _
+    exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso _
   -- over an affine base with principal centre that ideal is the kernel of a localization
   have hle' : RingHom.ker (b.appTop).hom ≤
       RingHom.ker (algebraMap Γ(X, ⊤) (Localization.Away t)) := by
-    have h1 := hle ⟨⊤, isAffineOpen_top X⟩
+    have h1 := hle ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
     rwa [hker, supportedSectionsIdeal_ideal_top_eq_ker I t ht] at h1
   exact exists_pow_mul_eq_zero_of_fg_of_le_ker_away t (Localization.Away t) _ hfg hle'
 
@@ -160,10 +162,10 @@ This is the converse of Stacks 0EVG: it says that such a square is one of the sq
 Example 0EVG.  Of the five requirements on an almost blowup square only finite presentation of
 the modification and its being an isomorphism away from the centre are used, which is
 `AlgebraicGeometry.exists_pow_mul_eq_zero_of_restrict_isIso`. -/
-public theorem exists_pow_mul_eq_zero_of_isAlmostBlowUpSquare {X X' : Scheme.{u}} [IsAffine X]
-    (I : X.IdealSheafData) (b : X' ⟶ X) [IsClosedImmersion b]
+public theorem exists_pow_mul_eq_zero_of_isAlmostBlowUpSquare {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (I : X.IdealSheafData) (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b]
     (h : IsAlmostBlowUpSquare I b) (t : Γ(X, ⊤))
-    (ht : I.ideal ⟨⊤, isAffineOpen_top X⟩ = Ideal.span {t}) :
+    (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = Ideal.span {t}) :
     ∃ n : ℕ, ∀ x ∈ RingHom.ker (b.appTop).hom, t ^ n * x = 0 :=
   exists_pow_mul_eq_zero_of_restrict_isIso I b h.finitePresentation
     (isIso_restrict_compl_support I b h) t ht
@@ -171,3 +173,4 @@ public theorem exists_pow_mul_eq_zero_of_isAlmostBlowUpSquare {X X' : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

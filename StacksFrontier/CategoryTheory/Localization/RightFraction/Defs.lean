@@ -34,6 +34,7 @@ op-dual model `(LeftFraction.Localization W.op)ᵒᵖ` instead — see `rightFra
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.MorphismProperty
@@ -278,3 +279,4 @@ noncomputable instance RightLocalization.category [W.HasRightCalculusOfFractions
   assoc f g h := RightLocalization.Hom.assoc W f g h
 
 end CategoryTheory.MorphismProperty
+end Stacks

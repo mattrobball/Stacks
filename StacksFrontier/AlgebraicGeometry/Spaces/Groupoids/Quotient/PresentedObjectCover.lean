@@ -63,11 +63,13 @@ the diagonal case of it.
 * [Stacks Project, Tag 06PJ](https://stacks.math.columbia.edu/tag/06PJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₀ v₁
 
@@ -78,18 +80,18 @@ surjective, flat, locally finitely presented morphism to the test object.** This
 044X** (1) with the covering it produces gathered into one morphism, as in the proof of
 Stacks 04TB. -/
 theorem exists_fppf_cover_presented_object
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (x : (quotientStack G).p.Fiber T) :
     ∃ (V : BigFppfOver C S hS) (f : V ⟶ T),
-      Flat (C.inclusion.map f.left) ∧
-      LocallyOfFinitePresentation (C.inclusion.map f.left) ∧
-      Surjective (C.inclusion.map f.left) ∧
+      AlgebraicGeometry.Flat (C.inclusion.map f.left) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map f.left) ∧
+      AlgebraicGeometry.Surjective (C.inclusion.map f.left) ∧
       ∃ a : G.objects.obj.obj (Opposite.op V),
         Nonempty ((pointwiseToQuotientStackFiber G V).obj a ≅
-          Functor.pullbackFiber (quotientStack G).p x f) := by
+          CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) := by
   obtain ⟨V, f, hfFlat, hfLfp, hfSurj, a, -, ha, -⟩ :=
     exists_single_cover_presented_pair C S hS G T x x
   exact ⟨V, f, hfFlat, hfLfp, hfSurj, a, ha⟩
@@ -105,7 +107,7 @@ theorem yonedaEquiv_comp_apply
 /-- **Stacks 044V.** An isomorphism of two objects of a fibre of `[U/R]` presented by points of
 the object space comes from an arrow of the arrow space with those source and target. -/
 theorem exists_arrow_of_presented_iso
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
@@ -116,7 +118,7 @@ theorem exists_arrow_of_presented_iso
       G.source.hom.app (op T) r = x ∧ G.target.hom.app (op T) r = y := by
   let X := (pointwiseToQuotientStackFiber G T).obj x
   let Y := (pointwiseToQuotientStackFiber G T).obj y
-  let e' := Functor.pullbackFiberIdIso X ≪≫ e ≪≫ (Functor.pullbackFiberIdIso Y).symm
+  let e' := CategoryTheory.Functor.pullbackFiberIdIso X ≪≫ e ≪≫ (CategoryTheory.Functor.pullbackFiberIdIso Y).symm
   let a := ((isomPresheafPullbackIso G T x y X Y rfl rfl).inv.app
     (op (Over.mk (𝟙 T))) ⟨e'.hom, by change IsIso e'.hom; infer_instance⟩).down
   let q := prod.lift (yonedaEquiv.symm y) (yonedaEquiv.symm x)
@@ -142,7 +144,7 @@ theorem exists_arrow_of_presented_iso
 the object space is, locally on its test object, presented by the same object of `[U/R]` as a
 point of `U'`. -/
 theorem isLocallySurjective_saturation_of_local_presented_iso
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -180,7 +182,7 @@ theorem isLocallySurjective_saturation_of_local_presented_iso
 surjection of fppf sheaves: its base change along any point of the target is such a morphism
 again, so the point lifts locally. -/
 theorem isLocallySurjective_of_surjective_flat_lfp
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {F H : AlgebraicSpaces C S hS} (f : F ⟶ H)
     (hflat : Space.IsFlat C S hS f.hom)
     (hlfp : Space.IsLocallyOfFinitePresentation C S hS f.hom)
@@ -209,7 +211,7 @@ theorem isLocallySurjective_of_surjective_flat_lfp
 /-- The source of the restriction of **Stacks 044B** along `g` is the base change of the
 saturation map `U' ×_{g, U, t} R ⟶ U` of `g` along `g`. -/
 theorem isPullback_restrictionSource
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -227,7 +229,7 @@ theorem isPullback_restrictionSource
 /-- Every property of morphisms of algebraic spaces stable under base change passes from the
 saturation map of `g` to the source of the restriction of **Stacks 044B** along `g`. -/
 theorem restrictionSource_property_of_saturation
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (P : MorphismProperty (AlgebraicSpaces C S hS)) [P.IsStableUnderBaseChange]
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
@@ -240,7 +242,7 @@ theorem restrictionSource_property_of_saturation
 the restriction of **Stacks 044B** along `g` as soon as it holds for its source: the inversion of
 arrows of the restricted groupoid is an isomorphism exchanging the two. -/
 theorem restrictionTarget_property_of_restrictionSource
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (P : MorphismProperty (AlgebraicSpaces C S hS)) [P.RespectsIso]
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
@@ -261,16 +263,16 @@ theorem restrictionTarget_property_of_restrictionSource
 /-- A morphism of the big fppf site over `S` which is surjective, flat and locally of finite
 presentation induces a surjection of fppf sheaves on representable presheaves. -/
 theorem isLocallySurjective_yoneda_map_of_fppf
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {V W : BigFppfOver C S hS} (b : V ⟶ W)
-    (hflat : Flat (C.inclusion.map b.left))
-    (hlfp : LocallyOfFinitePresentation (C.inclusion.map b.left))
-    (hsurj : Surjective (C.inclusion.map b.left)) :
+    (hflat : AlgebraicGeometry.Flat (C.inclusion.map b.left))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map b.left))
+    (hsurj : AlgebraicGeometry.Surjective (C.inclusion.map b.left)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
       (yoneda.map b) := by
   let E : PreZeroHypercover.{u + 1} W := PreZeroHypercover.singleton b
   have hE : (E.map (BigFppfOver.toScheme C S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage (C.inclusion.obj W.left) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage (C.inclusion.obj W.left) := by
     change (PreZeroHypercover.singleton (C.inclusion.map b.left)).presieve₀ ∈ _
     simpa only [PreZeroHypercover.presieve₀_singleton] using
       (C.inclusion.map b.left).singleton_mem_fppfPrecoverage
@@ -291,3 +293,4 @@ theorem isLocallySurjective_yoneda_map_of_fppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

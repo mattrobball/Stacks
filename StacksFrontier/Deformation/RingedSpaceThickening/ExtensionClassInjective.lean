@@ -67,13 +67,14 @@ degree `0` term of `𝖭𝖫(α)`, whose derivation rules are
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq
   presentationScalar)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf
@@ -180,7 +181,7 @@ second map is. -/
 instance isLocallySurjective_fibreProductFst {C : Type*} [Category C]
     (K : GrothendieckTopology C) {F G' H : Cᵒᵖ ⥤ Type u} (mF : F ⟶ H) (mG : G' ⟶ H)
     [Presheaf.IsLocallySurjective K mG] :
-    Presheaf.IsLocallySurjective K (Presheaf.fibreProductFst mF mG) where
+    Presheaf.IsLocallySurjective K (CategoryTheory.Presheaf.fibreProductFst mF mG) where
   imageSieve_mem {U} s := by
     refine K.superset_covering ?_ (Presheaf.imageSieve_mem K mG (mF.app (op U) s))
     rintro V k ⟨b, hb⟩
@@ -409,7 +410,7 @@ instance isLocallySurjective_pairRefinementFst_liftGen :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
       (pairRefinementFst P₁ P₂).liftGen := by
   have h : (pairRefinementFst P₁ P₂).liftGen =
-      Presheaf.fibreProductFst P₁.generatorsMap P₂.generatorsMap :=
+      CategoryTheory.Presheaf.fibreProductFst P₁.generatorsMap P₂.generatorsMap :=
     Category.comp_id _
   rw [h]
   exact isLocallySurjective_fibreProductFst _ _ _
@@ -697,3 +698,4 @@ end AlgebraSquareZeroExtension
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

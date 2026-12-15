@@ -60,22 +60,24 @@ the algebraic stack represented by their product in the site.
 * [Stacks Project, Tag 0GW2](https://stacks.math.columbia.edu/tag/0GW2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- A morphism of schemes whose source has subsingleton underlying space is quasi-compact. -/
-theorem quasiCompact_of_subsingleton {X Y : Scheme.{u}} [Subsingleton X] (f : X ⟶ Y) :
-    QuasiCompact f :=
+theorem quasiCompact_of_subsingleton {X Y : AlgebraicGeometry.Scheme.{u}} [Subsingleton X] (f : X ⟶ Y) :
+    AlgebraicGeometry.QuasiCompact f :=
   ⟨fun _ _ _ ↦ Set.Subsingleton.isCompact Set.subsingleton_of_subsingleton⟩
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two facts about represented algebraic stacks -/
 
@@ -107,16 +109,16 @@ variable (V T : BigFppfOver B S hS)
 iterated-slice equivalence: the functor from the 2-fibre product taken over the identity functor
 of the site to the one taken over the final object of the site. -/
 noncomputable def schemeStackProdRetarget :
-    TwoFibreProductOver (Over.forget V) (Over.forget T) (𝟭 (BigFppfOver B S hS))
+    CategoryTheory.TwoFibreProductOver (Over.forget V) (Over.forget T) (𝟭 (BigFppfOver B S hS))
         (Over.forget V) (Over.forget T) ⥤
-      TwoFibreProductOver (Over.forget V) (Over.forget T)
+      CategoryTheory.TwoFibreProductOver (Over.forget V) (Over.forget T)
         (Over.forget (Over.mk (𝟙 (B.obj hS))))
         (Over.forget V ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS))))
         (Over.forget T ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS)))) :=
-  TwoFibreProductOver.mapBase (pT := Over.forget V) (p𝒜 := Over.forget T)
+  CategoryTheory.TwoFibreProductOver.mapBase (pT := Over.forget V) (p𝒜 := Over.forget T)
     (Over.forget V) (Over.forget T)
     (Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS))))
-    (Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
+    (CategoryTheory.Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
 
 /-- The comparison functor from the slice of the site over `V ⨯ T` to the 2-fibre product of the
 two represented algebraic stacks over the final stack:
@@ -126,7 +128,7 @@ noncomputable def schemeStackProdFunctor :
     Over (V ⨯ T) ⥤ (twoFibreProductAlgebraicStack.{u, w} B S hS
       (structureMorphism.{u, w} B S hS (schemeStack.{u, w} B S hS V))
       (structureMorphism.{u, w} B S hS (schemeStack.{u, w} B S hS T))).val.val.obj :=
-  TwoFibreProductOver.sliceProd V T ⋙ schemeStackProdRetarget B S hS V T
+  CategoryTheory.TwoFibreProductOver.sliceProd V T ⋙ schemeStackProdRetarget B S hS V T
 
 /-- The comparison functor `AlgebraicGeometry.Stack.schemeStackProdFunctor` is an equivalence. -/
 theorem isEquivalence_schemeStackProdFunctor :
@@ -134,12 +136,12 @@ theorem isEquivalence_schemeStackProdFunctor :
   have _hb : (Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS)))).IsEquivalence :=
     (Over.iteratedSliceEquiv (Over.mk (𝟙 (B.obj hS)))).isEquivalence_inverse
   have _hr : (schemeStackProdRetarget B S hS V T).IsEquivalence :=
-    TwoFibreProductOver.isEquivalence_mapBase
+    CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase
       (pT := Over.forget V) (p𝒜 := Over.forget T)
       (G := Over.forget V) (F := Over.forget T)
       (b := Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS))))
-      (Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
-  Functor.isEquivalence_trans (TwoFibreProductOver.sliceProd V T)
+      (CategoryTheory.Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
+  Functor.isEquivalence_trans (CategoryTheory.TwoFibreProductOver.sliceProd V T)
     (schemeStackProdRetarget B S hS V T)
 
 /-- The comparison functor `AlgebraicGeometry.Stack.schemeStackProdFunctor` as a 1-morphism of
@@ -180,19 +182,19 @@ theorem compactSpace_prod_of_subsingleton
     Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hPB : IsPullback (Limits.prod.fst : V ⨯ T ⟶ V) Limits.prod.snd
       (terminal.from V) (terminal.from T) := IsPullback.of_hasBinaryProduct' V T
-  have hqcfst : QuasiCompact ((BigFppfOver.toScheme B S hS).map
+  have hqcfst : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map
       (Limits.prod.fst : V ⨯ T ⟶ V)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (hPB.flip.map (BigFppfOver.toScheme B S hS))
       (quasiCompact_of_subsingleton ((BigFppfOver.toScheme B S hS).map (terminal.from T)))
-  exact QuasiCompact.compactSpace_of_compactSpace
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme B S hS).map (Limits.prod.fst : V ⨯ T ⟶ V))
 
 /-- The structure morphism of a represented algebraic stack over `S` is a quasi-compact
 1-morphism as soon as the product of its object with every affine object of the site has compact
 underlying space. -/
 theorem isQuasiCompactMorphism_structureMorphism_schemeStack
-    (hT : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hT : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       CompactSpace ((BigFppfOver.toScheme B S hS).obj (V ⨯ T))) :
     IsQuasiCompactMorphism.{u, w} B S hS
       (structureMorphism.{u, w} B S hS (schemeStack.{u, w} B S hS T)) := by
@@ -219,15 +221,16 @@ theorem isQuasiCompactMorphism_structureMorphism_schemeStack_of_subsingleton
 /-- The structure morphism of the algebraic stack of the base of a field-valued point is a
 quasi-compact 1-morphism. -/
 theorem isQuasiCompactMorphism_structureMorphism_fieldValuedPointBase
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (p : FieldValuedPoint B S hS 𝒳.val) :
     IsQuasiCompactMorphism.{u, w} B S hS
       (structureMorphism.{u, w} B S hS (schemeStack.{u, w} B S hS p.base)) :=
   isQuasiCompactMorphism_structureMorphism_schemeStack_of_subsingleton.{u, w} B S hS p.base
-    (Scheme.homeoOfIso p.isSpec).symm.surjective.subsingleton
+    (AlgebraicGeometry.Scheme.homeoOfIso p.isSpec).symm.surjective.subsingleton
 
 end Stack
 
 end AlgebraicGeometry
 
 end
+end Stacks

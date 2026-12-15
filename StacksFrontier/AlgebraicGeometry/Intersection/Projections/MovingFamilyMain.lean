@@ -149,9 +149,10 @@ a plane and `T i` a point of `𝐏³` violates. The intersection `C ∩ T i` is 
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -160,7 +161,7 @@ universe u
 /-- **Disjoint closed subvarieties intersect properly.** Their intersection is empty, so its
 dimension is `⊥`, and `⊥` absorbs the ambient dimension on the left of the criterion of Tag
 0AZQ. -/
-public theorem _root_.AlgebraicGeometry.intersectProperly_of_inter_eq_empty {Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.intersectProperly_of_inter_eq_empty {Y : Scheme.{u}}
     (W Z : IrreducibleCloseds Y) (h : (W : Set Y) ∩ (Z : Set Y) = ∅) :
     IntersectProperly W Z := by
   have hbot : topologicalKrullDim ↥((W : Set Y) ∩ (Z : Set Y)) = ⊥ :=
@@ -580,3 +581,4 @@ public theorem exists_intersectProperly_and_not_exists_finrank_lineSpace_eq_two
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

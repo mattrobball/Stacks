@@ -78,7 +78,7 @@ while the right derived functors are indexed by natural numbers, hence the compa
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open scoped ZeroObject
 
 namespace Stacks.Cohomology.CohomologicalDescent
@@ -146,7 +146,7 @@ structure LocalSerreFamily where
   /-- The family of subcategories, represented by their object properties. -/
   A : SliceProperties X
   /-- The standing assumption: each member of the family is a weak Serre subcategory. -/
-  weakSerre : ∀ U : X.C, (A U).IsWeakSerreClass
+  weakSerre : ∀ U : X.C, (CategoryTheory.ObjectProperty.IsWeakSerreClass (A U))
   /-- Restriction along a morphism of the site sends `A_V` into `A_U`. -/
   restriction : IsStableUnderRestriction X A
   /-- Membership in `A_U` is local on coverings. -/
@@ -167,7 +167,7 @@ def globalProperty :
 
 /-- The subcategory of `O_C`-modules cut out by a family of weak Serre subcategories on the
 localizations is itself a weak Serre subcategory. -/
-instance isWeakSerreClass_globalProperty : T.globalProperty.IsWeakSerreClass := by
+instance isWeakSerreClass_globalProperty : (CategoryTheory.ObjectProperty.IsWeakSerreClass T.globalProperty) := by
   have hsh : HasSheafify X.J AddCommGrpCat.{w} :=
     Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{w, w, w}
   have hwl : X.J.WEqualsLocallyBijective AddCommGrpCat.{w} :=

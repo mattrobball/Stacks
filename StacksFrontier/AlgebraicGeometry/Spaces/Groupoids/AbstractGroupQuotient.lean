@@ -72,15 +72,17 @@ here either.
 * [Stacks Project, Tag 071S](https://stacks.math.columbia.edu/tag/071S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type*) [Group G]
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) [∀ T, MulAction G (X.obj T)]
 
@@ -92,7 +94,7 @@ abbrev IsNaturalAction : Prop :=
 
 /-- The map on orbit sets induced by a restriction map of `X`. -/
 def orbitMap (hnat : IsNaturalAction B S hS G X) {T U : (BigFppfOver B S hS)ᵒᵖ} (f : T ⟶ U) :
-    Quotient (MulAction.orbitRel G (X.obj T)) → Quotient (MulAction.orbitRel G (X.obj U)) :=
+    _root_.Quotient (MulAction.orbitRel G (X.obj T)) → _root_.Quotient (MulAction.orbitRel G (X.obj U)) :=
   Quotient.map (X.map f)
     (show ∀ ⦃x y : X.obj T⦄, MulAction.orbitRel G (X.obj T) x y →
       MulAction.orbitRel G (X.obj U) (X.map f x) (X.map f y) from by
@@ -104,7 +106,7 @@ def orbitMap (hnat : IsNaturalAction B S hS G X) {T U : (BigFppfOver B S hS)ᵒ�
 fppf site of `S` to the orbit set `X(T)/G`. -/
 def orbitPresheaf (hnat : IsNaturalAction B S hS G X) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type u where
-  obj T := Quotient (MulAction.orbitRel G (X.obj T))
+  obj T := _root_.Quotient (MulAction.orbitRel G (X.obj T))
   map f := ↾(orbitMap B S hS G X hnat f)
   map_id T := by
     ext q
@@ -162,7 +164,7 @@ isomorphism. -/
 private noncomputable def orbitPresheafIso (hnat : IsNaturalAction B S hS G X)
     [Subsingleton G] : orbitPresheaf B S hS G X hnat ≅ X := by
   let e (T : (BigFppfOver B S hS)ᵒᵖ) :
-      Quotient (MulAction.orbitRel G (X.obj T)) ≃ X.obj T :=
+      _root_.Quotient (MulAction.orbitRel G (X.obj T)) ≃ X.obj T :=
     { toFun := Quotient.lift id fun _ _ h => (orbitRel_iff_eq_of_subsingleton G).mp h
       invFun := Quotient.mk _
       left_inv := fun q => by induction q using Quotient.inductionOn with | _ x => rfl
@@ -193,7 +195,7 @@ theorem forall_isCancelSMul_iff_subsingleton
   refine ⟨fun hfree => ?_, fun _ _ => isCancelSMul_of_subsingleton G⟩
   let emptyOver : BigFppfOver B S hS :=
     Over.mk (B.inclusion.preimage (X := B.obj B.contains_empty) (Y := B.obj hS)
-      (Scheme.emptyTo (B.inclusion.obj (B.obj hS))))
+      (AlgebraicGeometry.Scheme.emptyTo (B.inclusion.obj (B.obj hS))))
   let A : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨X, hX⟩
   have hterm := A.isTerminalOfBotCover emptyOver
     (BigFppfOver.bot_mem_topology_of_left_eq_empty B S hS emptyOver rfl)
@@ -250,3 +252,4 @@ theorem isAlgebraicSpace_orbitQuotientSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

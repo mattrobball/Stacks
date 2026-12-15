@@ -60,9 +60,10 @@ it by definition.
 * [Stacks Project, Tag 04UJ](https://stacks.math.columbia.edu/tag/04UJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t₂ t₁ w₂ w₁ v u
 
@@ -260,3 +261,4 @@ theorem bridge_base {𝒢 : SheafOfGroups.{w₁} (C := C) J} {ℋ : SheafOfGroup
 end SheafOfGroups.Torsors
 
 end
+end Stacks

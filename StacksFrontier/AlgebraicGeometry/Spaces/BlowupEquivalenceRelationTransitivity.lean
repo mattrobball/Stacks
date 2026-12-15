@@ -92,9 +92,10 @@ No `@[stacks]` attribute is attached here. The `heq`-free restatements of Tag 08
 * [Stacks Project, Tag 085Q](https://stacks.math.columbia.edu/tag/085Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -108,7 +109,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **The composable pairs `R ×_U R`** of the relation of an étale presentation: the fibre
 product of the source leg against the target leg, formed in the big fppf category over `S`. -/
 def presentationDouble (P : Presentation B S hS X.obj X.property) : BigFppfOver B S hS :=
-  pullback P.source P.target
+  Limits.pullback P.source P.target
 
 /-- The first projection `R ×_U R ⟶ R`, which records the second of a composable pair. -/
 def presentationDoubleFst (P : Presentation B S hS X.obj X.property) :
@@ -709,3 +710,4 @@ theorem isEquivalenceRelation_post_reesProj :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

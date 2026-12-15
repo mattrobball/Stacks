@@ -65,17 +65,19 @@ Lemma 07Y4 concludes.
 * [Stacks Project, Tag 06NR](https://stacks.math.columbia.edu/tag/06NR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Stack
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The algebraic space of the core of Stacks 07Y1 is locally of finite type over `S`.** Under
 the hypotheses of `AlgebraicGeometry.Space.isAlgebraicSpace_isoClassPresheafModel_of_artinAxioms`,
@@ -87,10 +89,10 @@ The atlas of the proof, a scheme `W` locally of finite type over `S`
 maps onto the model by a smooth surjective morphism, which is a surjection of fppf sheaves; as
 `W → S` is locally of finite type, Stacks 06NR concludes. -/
 theorem isAlgebraicSpace_and_exists_isLocallyOfFiniteType_of_artinAxioms
-    [IsLocallyNoetherian S]
-    (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    [𝒵.val.p.IsFibered] [𝒵.val.p.IsFiberedInSetoids]
-    [CategoryTheory.FunctorToTypes.Small.{u} 𝒵.val.p.isoClassPresheaf]
+    [AlgebraicGeometry.IsLocallyNoetherian S]
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    [𝒵.val.p.IsFibered] [(CategoryTheory.Functor.IsFiberedInSetoids 𝒵.val.p)]
+    [CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf 𝒵.val.p)]
     (hdiag : HasRepresentableDiagonal B S hS 𝒵)
     (hsize : IsSizeBounded B S hS 𝒵)
     (hsheaf : Presheaf.IsSheaf ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))
@@ -100,7 +102,7 @@ theorem isAlgebraicSpace_and_exists_isLocallyOfFiniteType_of_artinAxioms
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒵)
     (heffective : ∀ ξ : Deformation.Artin.FormalObject B S hS 𝒵.val.p,
       Deformation.Artin.FormalObject.IsEffective B S hS 𝒵.val.p 𝒵.property ξ)
-    (hopen : ∀ U : Over S, LocallyOfFiniteType U.hom →
+    (hopen : ∀ U : Over S, AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : 𝒵.val.obj) (hy : (𝒵.val.p ⋙ Over.post B.inclusion).obj y = U) (u : U.left),
         AlgebraicGeometry.IsFiniteTypePoint u →
         Deformation.Artin.IsVersalAt U (𝒵.val.p ⋙ Over.post B.inclusion) u y hy →
@@ -125,15 +127,15 @@ theorem isAlgebraicSpace_and_exists_isLocallyOfFiniteType_of_artinAxioms
   obtain ⟨h𝒰set, h𝒰iso⟩ := (isRepresentableByAlgebraicSpace_iff B S hS 𝒰).1
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS W)
   let : 𝒰.val.p.IsFibered := 𝒰.isFiberedInGroupoids.isFibered
-  have : CategoryTheory.FunctorToTypes.Small.{u} 𝒰.val.p.isoClassPresheaf :=
+  have : CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf 𝒰.val.p) :=
     small_isoClassPresheaf_of_isAlgebraicSpaceIsoClassPresheaf B S hS _ h𝒰iso
-  let 𝒵s : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk 𝒵.val inferInstance
-  let 𝒰s : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk 𝒰.val h𝒰set
+  let 𝒵s : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk 𝒵.val inferInstance
+  let 𝒰s : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk 𝒰.val h𝒰set
   let fs : 𝒰s ⟶ 𝒵s := Bicategory.InducedBicategory.mkHom g
   let a := CategoryTheory.Functor.isoClassPresheafModelMap.{u} 𝒰s.val.p 𝒵s.val.p
-    (CatFiberedInGroupoids.homFunctor_comp_p fs)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p fs)
   have ha : IsoClassCompatible B S hS fs
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒰s.val.p)
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒵s.val.p)
@@ -141,7 +143,7 @@ theorem isAlgebraicSpace_and_exists_isLocallyOfFiniteType_of_artinAxioms
       (CategoryTheory.Functor.isoClassPresheafModelEquiv.{u} 𝒵s.val.p) a := fun V z =>
     CategoryTheory.Functor.isoClassPresheafModelMap_app_isoClassMk.{u} 𝒰s.val.p 𝒵s.val.p _ z
   have hfrep : Stack.IsRepresentableByAlgebraicSpaces B S hS
-      (CatFiberedInSetoids.inclusion.map fs).hom := hrep
+      (CategoryTheory.CatFiberedInSetoids.inclusion.map fs).hom := hrep
   have harep := (isoClassMap_isRepresentableByAlgebraicSpaces_iff_model.{u, u, u + 1}
     B S hS fs a ha).2 hfrep
   have hasurj := (isoClassMap_holdsOnEverySchemePoint_iff_model.{u, u, u + 1, u + 1} B S hS fs
@@ -151,17 +153,17 @@ theorem isAlgebraicSpace_and_exists_isLocallyOfFiniteType_of_artinAxioms
   -- a smooth surjective morphism is a surjection of sheaves
   have hloc : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) a :=
     Presheaf.isLocallySurjective_of_le
-      (GrothendieckTopology.over_le_over_of_le (etaleTopology_le_topology B) (B.obj hS)) a
+      (CategoryTheory.GrothendieckTopology.over_le_over_of_le (etaleTopology_le_topology B) (B.obj hS)) a
       (isLocallySurjective_etaleTopology_of_space_atlas_smooth B S hS a harep hasurj hasmooth)
   -- the model of the presheaf of isomorphism classes of `(Sch/W)_{fppf}` is `h_W`
-  let eW (U : (BigFppfOver B S hS)ᵒᵖ) : 𝒰.val.p.isoClassPresheaf.obj U ≃ (yoneda.obj W).obj U :=
-    PresheafOfCategories.elementsIsoClassEquiv (yoneda.obj W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) U.unop
+  let eW (U : (BigFppfOver B S hS)ᵒᵖ) : (CategoryTheory.Functor.isoClassPresheaf 𝒰.val.p).obj U ≃ (yoneda.obj W).obj U :=
+    CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv (yoneda.obj W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) U.unop
   have hnatW : ∀ ⦃U U' : (BigFppfOver B S hS)ᵒᵖ⦄ (f : U ⟶ U')
-      (z : 𝒰.val.p.isoClassPresheaf.obj U),
-      eW U' (𝒰.val.p.isoClassPresheaf.map f z) = (yoneda.obj W).map f (eW U z) :=
-    fun _ _ f z => PresheafOfCategories.elementsIsoClassEquiv_naturality 𝒰.isFiberedInGroupoids
-      (yoneda.obj W) (PresheafOfCategories.sliceElementsEquivalenceOver W) f.unop z
+      (z : (CategoryTheory.Functor.isoClassPresheaf 𝒰.val.p).obj U),
+      eW U' ((CategoryTheory.Functor.isoClassPresheaf 𝒰.val.p).map f z) = (yoneda.obj W).map f (eW U z) :=
+    fun _ _ f z => CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv_naturality 𝒰.isFiberedInGroupoids
+      (yoneda.obj W) (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) f.unop z
   let iW : CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒰.val.p ≅ yoneda.obj W :=
     CategoryTheory.Functor.isoClassPresheafModelIso.{u} 𝒰.val.p eW hnatW
   have hfloc : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (iW.inv ≫ a) :=
@@ -179,22 +181,23 @@ theorem isAlgebraicSpace_and_exists_isLocallyOfFiniteType_of_artinAxioms
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {V : BigFppfOver B S hS}
-  {y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj}
+  {y : BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj}
 
-variable (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+variable (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
 /-- **The category `𝒴` of the proof of Stacks 07Y5**: the 2-fibre product
 `(Sch/V)_{fppf} ×_{y, 𝒳 × 𝒳, Δ} 𝒳`, as a category fibred in groupoids over `(Sch/S)_{fppf}`
 through its structure functor. -/
-abbrev diagonalPointCategory : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (diagonalPointFibreOverBase B S hS 𝒳 V y))
+abbrev diagonalPointCategory : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (diagonalPointFibreOverBase B S hS 𝒳 V y))
     (diagonalPointFibreOverBase_isFiberedInGroupoids hy)
 
 /-- **The diagonal of `𝒴` is representable by algebraic spaces** once the second diagonal of `𝒳`
@@ -203,25 +206,25 @@ proof of Stacks 07Y5). Stacks 07WG gives this for `𝒳 ×_{Δ, 𝒳 × 𝒳, y}
 exchanging the two factors is an equivalence over the site. -/
 theorem hasRepresentableDiagonal_diagonalPointCategory
     (hΔΔ : IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳))) :
     HasRepresentableDiagonal B S hS (diagonalPointCategory hy) := by
-  let 𝒱 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map V.hom))
-      (Functor.IsFiberedInGroupoids.over_map V.hom)
-  let g : 𝒱.val ⥤ᵇ (CatFiberedInGroupoids.product 𝒳 𝒳).val := ⟨y, hy⟩
-  let 𝒲 := twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
+  let 𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map V.hom))
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
+  let g : 𝒱.val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val := ⟨y, hy⟩
+  let 𝒲 := twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 𝒱
     (diagonalBasedFunctor B S hS 𝒳) g
-  have hswap : (TwoFibreProductOver.swap 𝒳.val.p (Over.map V.hom)
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
+  have hswap : (CategoryTheory.TwoFibreProductOver.swap 𝒳.val.p (Over.map V.hom)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor
       y).IsEquivalence := inferInstance
   let e : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p (diagonalPointCategory hy).val.p :=
     StacksRepresentableCFG.equivalenceOverOfIsEquivalence 𝒲.property
       (diagonalPointCategory hy).property
-      (TwoFibreProductOver.swap 𝒳.val.p (Over.map V.hom)
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor y)
+      (CategoryTheory.TwoFibreProductOver.swap 𝒳.val.p (Over.map V.hom)
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p (diagonalBasedFunctor B S hS 𝒳).toFunctor y)
       rfl hswap
-  exact (hasRepresentableDiagonal_iff_of_equivalence B S hS e.toBasedEquivalence).1
+  exact (hasRepresentableDiagonal_iff_of_equivalence B S hS (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e)).1
     ((hasRepresentableDiagonal_iff B S hS 𝒲).2
       (isRepresentableByAlgebraicSpaces_diagonal_baseChange_of_secondDiagonal.{u, u, u + 1, u, u}
         B S hS 𝒳 𝒱 g hΔΔ (Stacks.RepresentableMorphism.isRepresentableCFG_overMap V)))
@@ -244,26 +247,26 @@ The hypotheses of the core of Stacks 07Y1 for `𝒴` are
 `Deformation.Artin.hasFiniteDimensionalTangentSpacesOf_diagonalBaseChange` (Stacks 07X1, 07X2),
 `Deformation.Artin.isEffective_of_equivalenceOver_diagonalBaseChange` (Stacks 07X8, 07X9) and
 `Deformation.Artin.hasOpenVersality_diagonalBaseChange`. -/
-theorem isAlgebraicSpace_diagonalPointFunctorOverBase_of_artinAxioms [IsLocallyNoetherian S]
-    [IsAffine V.left.obj] (hV : LocallyOfFinitePresentation (B.inclusion.map V.hom))
+theorem isAlgebraicSpace_diagonalPointFunctorOverBase_of_artinAxioms [AlgebraicGeometry.IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsAffine V.left.obj] (hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom))
     (hΔΔ : IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳)))
     (hsize : ∃ T₀ : BigFppfOver B S hS,
       ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-        U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
+        U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
         Cardinal.lift.{u, u + 1} (Cardinal.mk (Σ a b : 𝒳.val.p.Fiber U, a ⟶ b)) ≤
-          Cardinal.lift.{u + 1, u} T₀.left.obj.size)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+          Cardinal.lift.{u + 1, u} (AlgebraicGeometry.Scheme.size T₀.left.obj))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.property)
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒳)
     (hInf : Deformation.Artin.HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p)
     (happrox : (Deformation.Artin.approximationFunctor B S hS 𝒳.val.p 𝒳.property).IsEquivalence)
     (hopenΔ : Deformation.Artin.HasOpenVersality
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion))
     (hG : ∀ s : S, AlgebraicGeometry.IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)) :
     IsAlgebraicSpace B S hS (diagonalPointFunctorOverBase hy) ∧
@@ -271,12 +274,12 @@ theorem isAlgebraicSpace_diagonalPointFunctorOverBase_of_artinAxioms [IsLocallyN
         Space.IsLocallyOfFiniteType B S hS t := by
   let : (diagonalPointCategory hy).val.p.IsFibered :=
     (diagonalPointFibreOverBase_isFiberedInGroupoids hy).isFibered
-  let : (diagonalPointCategory hy).val.p.IsFiberedInSetoids :=
+  let : (CategoryTheory.Functor.IsFiberedInSetoids (diagonalPointCategory hy).val.p) :=
     diagonalPointFibreOverBase_isFiberedInSetoids hy
   let : CategoryTheory.FunctorToTypes.Small.{u}
-      (diagonalPointCategory hy).val.p.isoClassPresheaf :=
+      (CategoryTheory.Functor.isoClassPresheaf (diagonalPointCategory hy).val.p) :=
     small_isoClassPresheaf_diagonalPointFibreOverBase hy
-  have : LocallyOfFinitePresentation (B.inclusion.map V.hom) := hV
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom) := hV
   have : (AlgebraicGeometry.etaleTopology B).Subcanonical :=
     GrothendieckTopology.Subcanonical.of_le (etaleTopology_le_topology B)
   exact Space.isAlgebraicSpace_and_exists_isLocallyOfFiniteType_of_artinAxioms
@@ -303,37 +306,37 @@ Stacks 07Y5 (its first paragraph, with the set-theoretic condition of the footno
 (`AlgebraicGeometry.Stack.isAlgebraicSpace_diagonalPointFunctorOverBase_of_artinAxioms`), so
 `AlgebraicGeometry.Stack.hasRepresentableDiagonal_of_isAlgebraicSpace_diagonalPointFunctorOverBase`
 (Stacks 07WH) applies, with the bound of axiom [-1] as the size of the object `T` it provides. -/
-theorem hasRepresentableDiagonal_of_artinAxioms_of_secondDiagonal [IsLocallyNoetherian S]
+theorem hasRepresentableDiagonal_of_artinAxioms_of_secondDiagonal [AlgebraicGeometry.IsLocallyNoetherian S]
     (hΔΔ : IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳)))
     (hsize : ∃ T₀ : BigFppfOver B S hS,
       ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-        U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
+        U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
         Cardinal.lift.{u, u + 1} (Cardinal.mk (Σ a b : 𝒳.val.p.Fiber U, a ⟶ b)) ≤
-          Cardinal.lift.{u + 1, u} T₀.left.obj.size)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+          Cardinal.lift.{u + 1, u} (AlgebraicGeometry.Scheme.size T₀.left.obj))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.property)
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒳)
     (hInf : Deformation.Artin.HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p)
     (happrox : (Deformation.Artin.approximationFunctor B S hS 𝒳.val.p 𝒳.property).IsEquivalence)
-    (hopenΔ : ∀ V : BigFppfOver B S hS, LocallyOfFiniteType (B.inclusion.map V.hom) →
+    (hopenΔ : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map V.hom) →
       ∀ (y : BigFppfOver B V.left.obj V.left.property ⥤
-          (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj),
-        y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom →
+          (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj),
+        y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom →
         Deformation.Artin.HasOpenVersality
-          (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-            (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
+            (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
             (diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion))
     (hG : ∀ s : S, AlgebraicGeometry.IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)) :
     HasRepresentableDiagonal B S hS 𝒳 := by
   obtain ⟨T₀, hT₀⟩ := hsize
   refine hasRepresentableDiagonal_of_isAlgebraicSpace_diagonalPointFunctorOverBase hlimit hstack
-    T₀.left.obj.size T₀.left.property hT₀ fun V hVaff hVlfp y hy => ?_
-  have : IsAffine V.left.obj := hVaff
-  have : LocallyOfFinitePresentation (B.inclusion.map V.hom) := hVlfp
+    (AlgebraicGeometry.Scheme.size T₀.left.obj) T₀.left.property hT₀ fun V hVaff hVlfp y hy => ?_
+  have : AlgebraicGeometry.IsAffine V.left.obj := hVaff
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom) := hVlfp
   exact isAlgebraicSpace_diagonalPointFunctorOverBase_of_artinAxioms hy hVlfp hΔΔ ⟨T₀, hT₀⟩
     hstack hlimit hRS htangent hInf happrox (hopenΔ V inferInstance y hy) hG
 
@@ -350,12 +353,12 @@ in which the proof of Stacks 07Y5 closes: a category fibred in groupoids over a 
 finite type points are G-rings, is an algebraic stack. Axiom [4] gives the effectivity of every
 formal object, an equivalence being essentially surjective. -/
 theorem isAlgebraicStack_of_artinAxioms_of_isEquivalence_approximationFunctor
-    [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    [AlgebraicGeometry.IsLocallyNoetherian S]
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hsize : IsSizeBounded B S hS 𝒳)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.property)
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒳)
@@ -394,34 +397,34 @@ The proof is the source's:
 diagonal representable (Stacks 07WH, 07WG and Proposition 07Y1 for the functors `Y`), and
 Lemma 07Y4 concludes. -/
 @[stacks 07Y5]
-theorem isAlgebraicStack_of_artinAxioms_of_secondDiagonal [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+theorem isAlgebraicStack_of_artinAxioms_of_secondDiagonal [AlgebraicGeometry.IsLocallyNoetherian S]
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (hΔΔ : IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳)))
     (hsize : ∃ T : BigFppfOver B S hS,
       ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-        U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
+        U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
         Cardinal.lift.{u, u + 1}
-            (Cardinal.mk (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U)))) ≤
-          Cardinal.lift.{u + 1, u} T.left.obj.size ∧
+            (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U)))) ≤
+          Cardinal.lift.{u + 1, u} (AlgebraicGeometry.Scheme.size T.left.obj) ∧
         Cardinal.lift.{u, u + 1} (Cardinal.mk (Σ a b : 𝒳.val.p.Fiber U, a ⟶ b)) ≤
-          Cardinal.lift.{u + 1, u} T.left.obj.size)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+          Cardinal.lift.{u + 1, u} (AlgebraicGeometry.Scheme.size T.left.obj))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.property)
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒳)
     (hInf : Deformation.Artin.HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p)
     (happrox : (Deformation.Artin.approximationFunctor B S hS 𝒳.val.p 𝒳.property).IsEquivalence)
     (hopen : Deformation.Artin.HasOpenVersality (𝒳.val.p ⋙ Over.post B.inclusion))
-    (hopenΔ : ∀ V : BigFppfOver B S hS, LocallyOfFiniteType (B.inclusion.map V.hom) →
+    (hopenΔ : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map V.hom) →
       ∀ (y : BigFppfOver B V.left.obj V.left.property ⥤
-          (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj),
-        y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom →
+          (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj),
+        y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom →
         Deformation.Artin.HasOpenVersality
-          (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-            (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
+            (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
             (diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion))
     (hG : ∀ s : S, AlgebraicGeometry.IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)) :
     IsAlgebraicStack.{u, z, u, u + 1} B S hS 𝒳.val := by
@@ -437,3 +440,4 @@ end Statement
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

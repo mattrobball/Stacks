@@ -59,13 +59,13 @@ map with the map of complexes of abelian sheaves
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage AlgebraicGeometry.ProperSmoothDeRham
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 
 universe u
 
@@ -83,16 +83,16 @@ degree `p`**: the map `Ω^p_{X/S} ⟶ g'_*Ω^p_{X'/S'}` adjoint to
 `(g')^*Ω^p_{X/S} ⟶ Ω^p_{X'/S'}` is the degree-`p` component of
 `⋀ Ω_{X/S} ⟶ g'_*(⋀ Ω_{X'/S'})`. -/
 theorem formsAdjoint_eq_deRhamFormsPushforwardHom (p : ℕ) :
-    formsAdjoint g' f' f g w p = (Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app (p : ℤ) :=
+    formsAdjoint g' f' f g w p = (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app (p : ℤ) :=
   (formsAdjoint_eq g' f' f g w p).trans
     (((modulePullbackPushforwardAdjunction g'.toLRSHom.toShHom).homEquiv_unit _ _ _).symm.trans
-      (Scheme.Hom.homEquiv_relativeDifferentialFormsMap g' f f' g w (p : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.homEquiv_relativeDifferentialFormsMap g' f f' g w (p : ℤ)))
 
 /-- **The abelian de Rham pushforward map is the forgetful image of its module refinement**, in
 each degree: the degree-`n` component of `Ω^•_{X/S} ⟶ g'_*Ω^•_{X'/S'}` read in abelian sheaves is
 the underlying map of abelian sheaves of the degree-`n` component of `deRhamPushforwardChain`. -/
 theorem deRhamAbelianPushforwardMap_f (n : ℕ) :
-    (Scheme.Hom.deRhamAbelianPushforwardMap g' f f' g w).f n =
+    (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap g' f f' g w).f n =
       (_root_.SheafOfModules.toSheaf.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
               ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).map
@@ -101,7 +101,7 @@ theorem deRhamAbelianPushforwardMap_f (n : ℕ) :
   exact (congrArg (fun φ => φ.val.app U x)
     (formsAdjoint_eq_deRhamFormsPushforwardHom g' f' f g w n)).symm.trans
     (pushforwardSquareIso_inv_val_app g' f' f g w
-      (Scheme.Hom.relativeDifferentialForms f' (n : ℤ)) U
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (n : ℤ)) U
       ((formsAdjoint g' f' f g w n).val.app U x)).symm
 
 /-- **The abelian de Rham pushforward map is the forgetful image of `deRhamPushforwardChain`**:
@@ -109,7 +109,7 @@ the canonical map `Ω^•_{X/S} ⟶ g'_*Ω^•_{X'/S'}` of complexes of abelian 
 the map `Ω^•_{X/S} ⟶ (g₀)_*Ω^•_{X'/S'}` of complexes of `f^{-1}𝒪_S`-modules under the forgetful
 functor to abelian sheaves. -/
 theorem deRhamAbelianPushforwardMap_eq_toSheaf_map :
-    Scheme.Hom.deRhamAbelianPushforwardMap g' f f' g w =
+    AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap g' f f' g w =
       ((_root_.SheafOfModules.toSheaf.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
               ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
@@ -126,8 +126,8 @@ def deRhamPushforwardInt :
     deRhamComplexInt f ⟶
       ((modulePushforward (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (deRhamComplexInt f') :=
-  (((modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _) (deRhamPullbackInt g' f' f g w)
+  (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w))
+    (ComplexShape.up ℤ))).homEquiv _ _) (deRhamPullbackInt g' f' f g w)
 
 /-- The transpose of a morphism of complexes under the degreewise adjunction is, in each degree,
 the transpose of its component. -/
@@ -135,7 +135,7 @@ private theorem mapHomologicalComplex_homEquiv_apply_f {A B : Type*} [Category A
     [Category B] [Abelian B] {F : A ⥤ B} {G : B ⥤ A} [F.Additive] [G.Additive] (adj : F ⊣ G)
     {ι : Type*} (c : ComplexShape ι) {K : HomologicalComplex A c} {L : HomologicalComplex B c}
     (ψ : (F.mapHomologicalComplex c).obj K ⟶ L) (n : ι) :
-    (((adj.mapHomologicalComplex c).homEquiv K L) ψ).f n =
+    ((((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).homEquiv K L) ψ).f n =
       (adj.homEquiv (K.X n) (L.X n)) (ψ.f n) :=
   rfl
 
@@ -223,20 +223,20 @@ abbrev deRhamPushforwardIntPlus :
 /-- **The bounded-below complex `g'_*Ω^•_{X'/S'}` of abelian sheaves is the underlying complex
 of `(g₀)_*Ω^•_{X'/S'}`.** -/
 def deRhamPushforwardPlusIso :
-    Scheme.Hom.deRhamPushforwardPlus g' f' ≅
+    AlgebraicGeometry.Scheme.Hom.deRhamPushforwardPlus g' f' ≅
       (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).mapCochainComplexPlus.obj
         (deRhamPushforwardIntPlus g' f' f g w) :=
   ObjectProperty.isoMk _
     (((Stacks.Cohomology.LerayLowDegree.abelianPushforward.{u, u} g'.base).mapHomologicalComplex
       (ComplexShape.up ℤ)).mapIso
-      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexIntIso (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))))
+      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexIntIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))))
 
 /-- `deRhamPushforwardInt` as a morphism of bounded-below complexes of `f^{-1}𝒪_S`-modules. -/
 abbrev deRhamPushforwardIntPlusHom :
-    AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (Scheme.Hom.deRhamAlgebras f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) ⟶
+    AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) ⟶
       deRhamPushforwardIntPlus g' f' f g w :=
   ⟨deRhamPushforwardInt g' f' f g w⟩
 
@@ -254,10 +254,10 @@ commutative square of bounded-below complexes of abelian sheaves on `X`: followe
 `AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso` of `Ω^•_{X/S}` followed by the
 underlying map of `deRhamPushforwardInt`. -/
 theorem deRhamAbelianPushforwardMapPlus_comp_iso :
-    Scheme.Hom.deRhamAbelianPushforwardMapPlus g' f f' g w ≫
+    AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus g' f f' g w ≫
         (deRhamPushforwardPlusIso g' f' f g w).hom =
-      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso (Scheme.Hom.deRhamAlgebras f)
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))).hom ≫
+      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).hom ≫
         (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).mapCochainComplexPlus.map
           (deRhamPushforwardIntPlusHom g' f' f g w) := by
@@ -275,7 +275,7 @@ theorem deRhamAbelianPushforwardMapPlus_comp_iso :
     (HomologicalComplex.mapHomologicalComplexExtendIso_hom_f
       (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)))
-      (Scheme.Hom.deRhamComplex f) ComplexShape.embeddingUpNat (i := i) rfl)
+      (AlgebraicGeometry.Scheme.Hom.deRhamComplex f) ComplexShape.embeddingUpNat (i := i) rfl)
     ((Functor.mapHomologicalComplex_map_f _ _ _ _).trans
       (congrArg _ (deRhamPushforwardInt_f g' f' f g w i)))).trans ?_
   refine (comp_map_inv_comp_map_hom_comp _ _ _ _ _).trans ?_
@@ -290,7 +290,7 @@ theorem deRhamAbelianPushforwardMapPlus_comp_iso :
 pushforward of `deRhamPullbackInt`. -/
 theorem deRhamPushforwardInt_eq_unit_comp :
     deRhamPushforwardInt g' f' f g w =
-      (Adjunction.mapHomologicalComplexAdjunction
+      (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w))
           (ComplexShape.up ℤ)).unit.app (deRhamComplexInt f) ≫
         ((modulePushforward (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex

@@ -63,15 +63,17 @@ the neighbourhood being representable there; under Yoneda the two agree.
 * [Stacks Project, Tag 04JX](https://stacks.math.columbia.edu/tag/04JX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace EtaleNeighborhood
@@ -325,9 +327,9 @@ theorem exists_smallEtaleNeighborhood_refinement (U : EtaleNeighborhood B S hS F
   let snd := hrep.snd g
   let fst := hrep.fst g
   have hpb : IsPullback fst (yoneda.map snd) atlas g := hrep.isPullback g
-  have : Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
     hatlas_surjective.property_snd g
-  have : Etale ((BigFppfOver.toScheme B S hS).map snd) :=
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) :=
     hatlas_etale.property g fst snd hpb
   have : IsAlgClosed x.val.carrier := x.property
   obtain ⟨sec, hsec⟩ := exists_section_of_surjective_etale_spec x.val.carrier
@@ -382,7 +384,7 @@ end EtaleNeighborhood
 /-- Transport of a section of a presheaf along an equality of field-valued points: if a
 morphism of presheaves carries `p` to `q`, then it carries the section of `p`, cast into the
 site object of `q`, to the section of `q`. -/
-private theorem fieldValue_map_eq {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+private theorem fieldValue_map_eq {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (p : FieldValuedPoint B S hS F) (q : FieldValuedPoint B S hS G)
     (h : FieldValuedPoint.map B S hS F f p = q) :
@@ -396,7 +398,7 @@ private theorem fieldValue_map_eq {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B
 /-- The object of the spaces-étale site of `X` underlying an étale neighbourhood of a
 geometric point of `X`: the neighbourhood's algebraic space, with its étale structure
 morphism to `X`. -/
-def etaleSiteObjectOfNeighborhood (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def etaleSiteObjectOfNeighborhood (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
     (U : EtaleNeighborhood B S hS X.obj X.property x) :
     SpacesEtale B S hS X :=
@@ -407,7 +409,7 @@ def etaleSiteObjectOfNeighborhood (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
 /-- An object `V` of the spaces-étale site of `X` together with a lift `v` of the geometric
 point `x`, regarded as an étale neighbourhood of `x`. This is inverse to
 `AlgebraicGeometry.Space.etaleSiteObjectOfNeighborhood` on the data. -/
-def etaleNeighborhoodOfSitePoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def etaleNeighborhoodOfSitePoint (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
     (V : SpacesEtale B S hS X)
     (v : ((SpacesEtale.toSpaces B S hS X).obj V).obj.obj (Opposite.op x.val.siteObject))
@@ -426,7 +428,7 @@ taken in the spaces-étale site of `X`, has a member to which `x` lifts; that me
 lift, is again an étale neighbourhood of `x`, and the covering arrow is a morphism of étale
 neighbourhoods. -/
 @[stacks 04JX]
-theorem exists_lift_to_etaleCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_lift_to_etaleCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
     (U : EtaleNeighborhood B S hS X.obj X.property x)
     (E : PreZeroHypercover.{u + 1} (etaleSiteObjectOfNeighborhood B S hS X x U))
@@ -483,3 +485,4 @@ theorem exists_lift_to_etaleCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

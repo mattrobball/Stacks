@@ -102,11 +102,12 @@ image of the point after transporting the open.
 * [Stacks Project, Tag 0593](https://stacks.math.columbia.edu/tag/0593)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -322,7 +323,7 @@ private noncomputable def openPullbackSectionsLinearEquiv
   letI : Module R Γ(F, j ''ᵁ U) := Module.compHom _ α.hom
   let e₁ : Γ((Scheme.Modules.pullback j).obj F, U) ≃ₗ[Γ(D, U)]
       Γ(F.restrict j, U) :=
-    ((SheafOfModules.evaluation _ (.op U)).mapIso
+    ((_root_.SheafOfModules.evaluation _ (.op U)).mapIso
       ((Scheme.Modules.restrictFunctorIsoPullback j).app F).symm).toLinearEquiv
   let e₂ := Scheme.Modules.restrictAppIso j F U
   let e : Γ((Scheme.Modules.pullback j).obj F, U) ≃ Γ(F, j ''ᵁ U) :=
@@ -358,7 +359,7 @@ private lemma free_sections_of_iso {Z : Scheme.{u}} {G H : Z.Modules} (e : G ≅
   have : IsScalarTower R Γ(Z, U) Γ(H, U) := IsScalarTower.of_compHom _ _ _
   have : Module.Free R Γ(G, U) := hfree
   let eΓ : Γ(G, U) ≃ₗ[Γ(Z, U)] Γ(H, U) :=
-    ((SheafOfModules.evaluation _ (.op U)).mapIso e).toLinearEquiv
+    ((_root_.SheafOfModules.evaluation _ (.op U)).mapIso e).toLinearEquiv
   exact Module.Free.of_equiv (eΓ.restrictScalars R)
 
 private lemma free_sections_image_of_isOpenImmersion_at_open
@@ -510,7 +511,7 @@ private lemma exists_projective_sections_over_local_base
     (hflat : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     ∃ (N : AlgebraicGeometry.EtaleNeighborhood S (f x)) (_ : N.IsElementary),
       let b := N.scheme.fromSpecStalk N.point ≫ N.toBase
-      let P : Scheme.{u} := pullback f b
+      let P : Scheme.{u} := Limits.pullback f b
       ∃ (V : P.Opens) (v : V),
         pullback.fst f b (V.ι v) = x ∧
         pullback.snd f b (V.ι v) = IsLocalRing.closedPoint (N.scheme.presheaf.stalk N.point) ∧
@@ -519,7 +520,7 @@ private lemma exists_projective_sections_over_local_base
         ∃ (E : AlgebraicGeometry.EtaleNeighborhood (Spec (N.scheme.presheaf.stalk N.point))
           (IsLocalRing.closedPoint (N.scheme.presheaf.stalk N.point)))
           (_ : E.IsElementary) (_ : IsAffine E.scheme)
-          (y : pullback (C := Scheme.{u}) q E.toBase) (U : (pullback q E.toBase).Opens),
+          (y : Limits.pullback (C := Scheme.{u}) q E.toBase) (U : (Limits.pullback q E.toBase).Opens),
           pullback.fst q E.toBase y = v ∧ pullback.snd q E.toBase y = E.point ∧
           IsAffineOpen U ∧ y ∈ U ∧
           let G := (Scheme.Modules.pullback (pullback.fst q E.toBase)).obj FV
@@ -602,15 +603,15 @@ private lemma exists_affine_elementaryEtale_local_lift
 which is the base change of `V ×_B E` along `t`, compatibly with the projections to `X`. -/
 private lemma exists_isPullback_of_comp_eq
     {X S B Q E : Scheme.{u}} (f : X ⟶ S) (b : B ⟶ S) (g : Q ⟶ S)
-    (V : (pullback f b).Opens) (e : E ⟶ B) (t : Q ⟶ E) (ht : t ≫ e ≫ b = g) :
-    ∃ (D : (pullback f g).Opens) (d : D.toScheme ⟶ pullback (V.ι ≫ pullback.snd f b) e),
+    (V : (Limits.pullback f b).Opens) (e : E ⟶ B) (t : Q ⟶ E) (ht : t ≫ e ≫ b = g) :
+    ∃ (D : (Limits.pullback f g).Opens) (d : D.toScheme ⟶ Limits.pullback (V.ι ≫ pullback.snd f b) e),
       IsPullback d (D.ι ≫ pullback.snd f g) (pullback.snd (V.ι ≫ pullback.snd f b) e) t ∧
         d ≫ pullback.fst (V.ι ≫ pullback.snd f b) e ≫ V.ι ≫ pullback.fst f b =
           D.ι ≫ pullback.fst f g := by
   let q : V.toScheme ⟶ B := V.ι ≫ pullback.snd f b
   let c : Q ⟶ B := t ≫ e
   have hgc : c ≫ b = g := by simpa only [c, Category.assoc] using ht
-  let a : pullback f g ⟶ pullback f b := pullback.lift (pullback.fst f g)
+  let a : Limits.pullback f g ⟶ Limits.pullback f b := pullback.lift (pullback.fst f g)
     (pullback.snd f g ≫ c) (by rw [Category.assoc, hgc, pullback.condition])
   have haX : a ≫ pullback.fst f b = pullback.fst f g := pullback.lift_fst _ _ _
   have haB : a ≫ pullback.snd f b = pullback.snd f g ≫ c := pullback.lift_snd _ _ _
@@ -620,10 +621,10 @@ private lemma exists_isPullback_of_comp_eq
       exact IsPullback.of_hasPullback f g
     exact h.of_right haB (IsPullback.of_hasPullback f b)
   let D := a ⁻¹ᵁ V
-  let j : D.toScheme ⟶ pullback f g := D.ι
+  let j : D.toScheme ⟶ Limits.pullback f g := D.ι
   have hjPB : IsPullback (a ∣_ V) (j ≫ pullback.snd f g) q c :=
     (isPullback_morphismRestrict a V).paste_vert haPB
-  let d : D.toScheme ⟶ pullback q e := pullback.lift (a ∣_ V)
+  let d : D.toScheme ⟶ Limits.pullback q e := pullback.lift (a ∣_ V)
     (j ≫ pullback.snd f g ≫ t) (by
       dsimp only [q]
       rw [← Category.assoc, morphismRestrict_ι, Category.assoc, haB]
@@ -667,7 +668,7 @@ private lemma exists_free_sections_of_locallyFinitePresentation
     ∃ (M : AlgebraicGeometry.EtaleNeighborhood S (f x)),
       M.IsElementary ∧ IsAffine M.scheme ∧
         let g := M.scheme.fromSpecStalk M.point ≫ M.toBase
-        let T := pullback f g
+        let T := Limits.pullback f g
         ∃ (z : T) (W : T.Opens),
           pullback.fst f g z = x ∧
             M.scheme.fromSpecStalk M.point (pullback.snd f g z) = M.point ∧
@@ -690,9 +691,9 @@ private lemma exists_free_sections_of_locallyFinitePresentation
   let L := M.scheme.presheaf.stalk M.point
   let b : B ⟶ S := N.scheme.fromSpecStalk N.point ≫ N.toBase
   let g : Spec L ⟶ S := M.scheme.fromSpecStalk M.point ≫ M.toBase
-  let T := pullback f g
+  let T := Limits.pullback f g
   let q : V.toScheme ⟶ B := V.ι ≫ pullback.snd f b
-  let Z := pullback q E.toBase
+  let Z := Limits.pullback q E.toBase
   obtain ⟨D, d, hdPB, hpath⟩ : ∃ (D : T.Opens) (d : D.toScheme ⟶ Z),
       IsPullback d (D.ι ≫ pullback.snd f g) (pullback.snd q E.toBase) t ∧
         d ≫ pullback.fst q E.toBase ≫ V.ι ≫ pullback.fst f b = D.ι ≫ pullback.fst f g :=
@@ -840,13 +841,13 @@ private lemma isFlatOverAt_pushforward_of_comp_eq
 private lemma exists_isOpenImmersion_pullback_of_comp_eq {V X A S B : Scheme.{u}}
     (v : V ⟶ X) [IsOpenImmersion v] (f : X ⟶ S) (i : V ⟶ A) (p : A ⟶ S) (b : B ⟶ S)
     (hcomp : i ≫ p = v ≫ f) :
-    ∃ k : pullback i (pullback.fst p b) ⟶ pullback f b, IsOpenImmersion k ∧
+    ∃ k : Limits.pullback i (pullback.fst p b) ⟶ Limits.pullback f b, IsOpenImmersion k ∧
       k ≫ pullback.fst f b = pullback.fst i (pullback.fst p b) ≫ v ∧
       k ≫ pullback.snd f b = pullback.snd i (pullback.fst p b) ≫ pullback.snd p b := by
   let a₀ := pullback.fst i (pullback.fst p b)
-  let eC : pullback i (pullback.fst p b) ≅ pullback (v ≫ f) b :=
+  let eC : Limits.pullback i (pullback.fst p b) ≅ Limits.pullback (v ≫ f) b :=
     pullbackRightPullbackFstIso p b i ≪≫ pullback.congrHom hcomp rfl
-  let eO : pullback v (pullback.fst f b) ≅ pullback (v ≫ f) b :=
+  let eO : Limits.pullback v (pullback.fst f b) ≅ Limits.pullback (v ≫ f) b :=
     pullbackRightPullbackFstIso f b v
   let eQ := eO ≪≫ eC.symm
   let kQ := pullback.snd v (pullback.fst f b)
@@ -894,7 +895,7 @@ public theorem exists_elementaryEtaleNeighborhood_free_sections_of_finiteType
     ∃ (N : AlgebraicGeometry.EtaleNeighborhood S (f x)),
       N.IsElementary ∧ IsAffine N.scheme ∧
         let g := N.scheme.fromSpecStalk N.point ≫ N.toBase
-        let P := pullback f g
+        let P := Limits.pullback f g
         ∃ (x' : P) (W : P.Opens),
           pullback.fst f g x' = x ∧
             N.scheme.fromSpecStalk N.point (pullback.snd f g x') = N.point ∧
@@ -931,9 +932,9 @@ public theorem exists_elementaryEtaleNeighborhood_free_sections_of_finiteType
   obtain ⟨N, hN, hNA, y, W, hyA, hyN, hyB, hW, hyW, hfree⟩ := hresult
   let b : Spec (N.scheme.presheaf.stalk N.point) ⟶ S :=
     N.scheme.fromSpecStalk N.point ≫ N.toBase
-  let T := pullback f b
-  let R₀ := pullback i (pullback.fst p b)
-  let i₀ : R₀ ⟶ pullback p b := pullback.snd i (pullback.fst p b)
+  let T := Limits.pullback f b
+  let R₀ := Limits.pullback i (pullback.fst p b)
+  let i₀ : R₀ ⟶ Limits.pullback p b := pullback.snd i (pullback.fst p b)
   let a₀ : R₀ ⟶ V.val.toScheme := pullback.fst i (pullback.fst p b)
   obtain ⟨k, hk, hkX, hkB⟩ : ∃ k : R₀ ⟶ T, IsOpenImmersion k ∧
       k ≫ pullback.fst f b = a₀ ≫ V.val.ι ∧ k ≫ pullback.snd f b = i₀ ≫ pullback.snd p b :=
@@ -965,3 +966,4 @@ public theorem exists_elementaryEtaleNeighborhood_free_sections_of_finiteType
 end AlgebraicGeometry
 
 end
+end Stacks

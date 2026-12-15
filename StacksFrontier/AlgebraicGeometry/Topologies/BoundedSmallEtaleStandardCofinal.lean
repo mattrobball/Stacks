@@ -39,20 +39,22 @@ sieve of such an object contains a family of the size-bounded site whose image u
 * [Stacks Project, Tag 03XA](https://stacks.math.columbia.edu/tag/03XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme below the size cutoff of `B`, étale over `S`, as an object of the size-bounded
 small étale site of `S`. -/
 @[implicit_reducible]
-public def objOfEtale {V : Scheme.{u}} (hV : B.Contains V) (p : V ⟶ S) (hp : Etale p) :
+public def objOfEtale {V : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V) (p : V ⟶ S) (hp : AlgebraicGeometry.Etale p) :
     SmallEtale B S hS :=
   ⟨Over.mk (ObjectProperty.homMk (X := B.obj V hV) (Y := B.obj S hS) p), hp⟩
 
@@ -68,8 +70,8 @@ public def homMk {X Y : SmallEtale B S hS} (g : X.obj.left.obj ⟶ Y.obj.left.ob
 `AlgebraicGeometry.SmallEtale.objOfEtale`, from a morphism of the underlying schemes commuting
 with the structure morphisms. -/
 @[implicit_reducible]
-public def homOfEtale (T : SmallEtale B S hS) {V : Scheme.{u}} (hV : B.Contains V) {p : V ⟶ S}
-    (hp : Etale p) (g : V ⟶ T.obj.left.obj) (hg : g ≫ T.obj.hom.hom = p) :
+public def homOfEtale (T : SmallEtale B S hS) {V : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V) {p : V ⟶ S}
+    (hp : AlgebraicGeometry.Etale p) (g : V ⟶ T.obj.left.obj) (hg : g ≫ T.obj.hom.hom = p) :
     objOfEtale B S hS hV p hp ⟶ T :=
   homMk B S hS (X := objOfEtale B S hS hV p hp) g hg
 
@@ -86,19 +88,19 @@ public theorem exists_isSmallEtaleStandardCovering_map_sieve₀_le (T : SmallEta
       IsSmallEtaleStandardCovering S (𝒱.map (toEtaleSite B S hS)) ∧ 𝒱.sieve₀ ≤ R := by
   classical
   have _ := hT
-  have hTet : Etale T.obj.hom.hom := T.property
+  have hTet : AlgebraicGeometry.Etale T.obj.hom.hom := T.property
   choose W g hgR hgx using fun x ↦ exists_mem_arrows_mem_range B S hS hR x
   have h𝒰 : (PreZeroHypercover.mk (I₀ := T.obj.left.obj.carrier)
       (fun x ↦ (toScheme B S hS).obj (W x))
       (fun x ↦ (toScheme B S hS).map (g x))).presieve₀ ∈
-        Scheme.precoverage (coveringMorphismProperty .etale) T.obj.left.obj :=
-    (Scheme.ofArrows_mem_precoverage_iff _).mpr
-      ⟨fun x ↦ ⟨x, hgx x⟩, fun x ↦ inferInstanceAs (Etale ((toScheme B S hS).map (g x)))⟩
+        AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .etale) T.obj.left.obj :=
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr
+      ⟨fun x ↦ ⟨x, hgx x⟩, fun x ↦ inferInstanceAs (AlgebraicGeometry.Etale ((toScheme B S hS).map (g x)))⟩
   obtain ⟨𝒲, r, h𝒲⟩ := exists_standardCovering_refinement .etale _ h𝒰
   have hsize : ∀ j, B.Contains (𝒲.X j) := fun j ↦
     size_lt_cutoff_of_isStandardCovering .etale B h𝒲 T.obj.left.property j
-  have hpet : ∀ j, Etale (𝒲.f j ≫ T.obj.hom.hom) := fun j ↦
-    have : Etale (𝒲.f j) := h𝒲.standard j
+  have hpet : ∀ j, AlgebraicGeometry.Etale (𝒲.f j ≫ T.obj.hom.hom) := fun j ↦
+    have : AlgebraicGeometry.Etale (𝒲.f j) := h𝒲.standard j
     inferInstance
   refine ⟨{ I₀ := 𝒲.I₀
             X := fun j ↦ objOfEtale B S hS (hsize j) (𝒲.f j ≫ T.obj.hom.hom) (hpet j)
@@ -121,3 +123,4 @@ public theorem exists_isSmallEtaleStandardCovering_map_sieve₀_le (T : SmallEta
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

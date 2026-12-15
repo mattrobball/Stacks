@@ -162,10 +162,10 @@ public def AmplePowerSectionsCompleteFromDepth : Prop :=
   ∀ (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L],
     AlgebraicGeometry.Scheme.Modules.IsAmple X L →
-    ∀ s : Γ(L, ⊤), DepthAddDimGtOneOutsideSupport X (zeroScheme X L s) →
-      SectionsCompleteAmplePowers (zeroScheme X L s).subschemeι ∧
-        ∀ W : Neighborhood X (zeroScheme X L s),
-          SectionsCompleteAmplePowers (Neighborhood.toSchemeHom X (zeroScheme X L s) W)
+    ∀ s : Γ(L, ⊤), DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s) →
+      SectionsCompleteAmplePowers (AlgebraicGeometry.zeroScheme X L s).subschemeι ∧
+        ∀ W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s),
+          SectionsCompleteAmplePowers (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)
 
 /-! ### Tag 0ELC -/
 
@@ -173,7 +173,7 @@ public def AmplePowerSectionsCompleteFromDepth : Prop :=
 first of the two implications of that tag which this library does not carry, and which
 [Stacks, Tag 0EJZ] therefore asks for. -/
 public def AmplePowersImpliesFiniteLocallyFreeSections : Prop :=
-  ∀ {X Y : Scheme.{u}} [IsNoetherian X] (i : Y ⟶ X) [IsClosedImmersion i],
+  ∀ {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (i : Y ⟶ X) [IsClosedImmersion i],
     SectionsCompleteAmplePowers i → SectionsCompleteFiniteLocallyFree i
 
 /-- The implication `(3) ⇒ (4)` of [Stacks, Tag 0EKP], as a statement about general objects:
@@ -181,7 +181,7 @@ condition (3) gives full faithfulness of the completion functor on the finite lo
 coherent modules. This is the second implication of that tag which this library does not carry,
 and which [Stacks, Tag 0EJZ] therefore asks for. -/
 public def FiniteLocallyFreeSectionsImpliesCompletionFullyFaithful : Prop :=
-  ∀ {X Y : Scheme.{u}} [IsNoetherian X] (i : Y ⟶ X) [IsClosedImmersion i],
+  ∀ {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (i : Y ⟶ X) [IsClosedImmersion i],
     SectionsCompleteFiniteLocallyFree i →
       Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker
 
@@ -192,7 +192,7 @@ and quasi-compact because that is the first clause of
 public theorem isNoetherian_of_isProper_of_isAmple (k : Type u) [Field k] {X : Scheme.{u}}
     (g : X ⟶ Spec (.of k)) [IsProper g] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L]
-    (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) : IsNoetherian X := by
+    (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) : AlgebraicGeometry.IsNoetherian X := by
   have : IsNoetherianRing (CommRingCat.of k) := inferInstanceAs (IsNoetherianRing k)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
   have : CompactSpace X := hL.1

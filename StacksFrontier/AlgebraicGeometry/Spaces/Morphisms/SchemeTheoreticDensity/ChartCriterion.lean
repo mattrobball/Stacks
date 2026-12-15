@@ -14,18 +14,20 @@ removed by Stacks 05IE). See
 `StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.SchemeTheoreticDensity` for an overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Density
 
@@ -36,9 +38,9 @@ variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 /-- An étale morphism of schemes is locally quasi-finite: over affine opens it is an étale ring
 map, hence essentially of finite type and formally unramified, hence quasi-finite. -/
 @[ega "IV 17.4.3" "étale morphisms"]
-private lemma locallyQuasiFinite_of_etale {A A' : Scheme.{u}} (f : A ⟶ A') (hf : Etale f) :
-    LocallyQuasiFinite f := by
-  rw [locallyQuasiFinite_iff]
+private lemma locallyQuasiFinite_of_etale {A A' : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ A') (hf : AlgebraicGeometry.Etale f) :
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff]
   intro P hP Q hQ e
   have hring : (f.appLE P Q e).hom.Etale := hf.etale_appLE hP hQ e
   algebraize [(f.appLE P Q e).hom]
@@ -70,7 +72,7 @@ private lemma opensRange_snd_comp {U : Subfunctor X} (hU : IsOpenImmersion B S h
       ((BigFppfOver.toScheme B S hS).map k) ⁻¹ᵁ
         (((BigFppfOver.toScheme B S hS).map p) ⁻¹ᵁ
           ((BigFppfOver.toScheme B S hS).map (hU.rep.snd φ)).opensRange) := by
-    rw [(BigFppfOver.toScheme B S hS).map_comp, Scheme.Hom.comp_preimage]
+    rw [(BigFppfOver.toScheme B S hS).map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   exact (mem_preimage_iff_factors B S hS U hU.rep (yoneda.map p ≫ φ) Q k).symm.trans
     (h1.trans ((mem_preimage_iff_factors B S hS U hU.rep φ Q (k ≫ p)).trans
       ((siteMap_factors_openImmersion_iff B S hS Q (hU.rep.pullback φ) V
@@ -92,7 +94,7 @@ private theorem isSchemeTheoreticallyDense_opensRange_snd_of_forall
   have hr := opensRange_snd_comp B S hS hU φ (siteOpenObject_ι B S hS V P)
   rw [siteOpenObject_ι_map] at hr
   exact isSchemeTheoreticallyDominant_of_opensRange_eq _ _
-    (by rw [hr, Scheme.Opens.opensRange_ι])
+    (by rw [hr, AlgebraicGeometry.Scheme.Opens.opensRange_ι])
     ((schemeTheoreticImageSubfunctor_preimage_eq_top_iff B S hS hU _).1 (h P))
 
 /-- **Descent of density along a chart.** Let `φ : V ⟶ X` be a surjective étale chart whose
@@ -104,9 +106,9 @@ private theorem schemeTheoreticImageSubfunctor_preimage_eq_top_of_isPullback
     (φ : yoneda.obj V ⟶ X) (g : yoneda.obj C ⟶ X) (q : T ⟶ C) (p : T ⟶ V)
     [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (hU.rep.snd φ))]
     (hpb : IsPullback (yoneda.map p) (yoneda.map q) φ g)
-    (hqE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q))
-    (hqS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q))
     (hTdense : Scheme.Opens.IsSchemeTheoreticallyDense
       (((BigFppfOver.toScheme B S hS).map p) ⁻¹ᵁ
@@ -118,7 +120,7 @@ private theorem schemeTheoreticImageSubfunctor_preimage_eq_top_of_isPullback
     (((BigFppfOver.toScheme B S hS).map p ⁻¹ᵁ
       ((BigFppfOver.toScheme B S hS).map (hU.rep.snd φ)).opensRange).ι)
     ((BigFppfOver.toScheme B S hS).map (hU.rep.snd (yoneda.map p ≫ φ)))
-    (by rw [Scheme.Opens.opensRange_ι]; exact hrp.symm)
+    (by rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]; exact hrp.symm)
     (Stacks.SchemeTheoreticImage.isSchemeTheoreticallyDominant_of_dense _ hTdense)
   have hchart : schemeTheoreticImageSubfunctor B S hS
       ((U.preimage g).preimage (yoneda.map q)).ι = ⊤ := by
@@ -127,7 +129,7 @@ private theorem schemeTheoreticImageSubfunctor_preimage_eq_top_of_isPullback
       (yoneda.map p ≫ φ)).2 hdomp
   have hsq : ((U.preimage g).preimage (yoneda.map q)).ι ≫ yoneda.map q =
       (U.preimage g).fromPreimage (yoneda.map q) ≫ (U.preimage g).ι :=
-    (Subfunctor.isPullback_preimage (yoneda.map q) (U.preimage g)).w.symm
+    (CategoryTheory.Subfunctor.isPullback_preimage (yoneda.map q) (U.preimage g)).w.symm
   have hle := schemeTheoreticImageSubfunctor_le_preimage B S hS
     (isAlgebraicSpace_yoneda B S hS T) (isAlgebraicSpace_yoneda B S hS C) hsq
   rw [hchart] at hle
@@ -193,18 +195,18 @@ theorem isSchemeTheoreticallyDense_iff_exists_surjective_etale_chart
     obtain ⟨V, φ, hsurj, hetale⟩ := hX.exists_atlas
     refine ⟨V, φ, (presheafSurjective_iff_isSurjective_yoneda B S hS X hX V φ).1 hsurj,
       isEtale_of_presheafEtale B S hS φ hetale, fun W ψ hψ => ?_⟩
-    have hψE : Etale ((BigFppfOver.toScheme B S hS).map ψ) :=
+    have hψE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ψ) :=
       @AlgebraicGeometry.Etale.instOfIsOpenImmersion _ _ _ hψ
     exact hdense (isAlgebraicSpace_yoneda B S hS W) (yoneda.map ψ ≫ φ)
       (isEtale_of_presheafEtale B S hS _
         (isEtale_of_presheafEtale B S hS φ hetale W (yoneda.map ψ)
-          (presheaf_yoneda_map_of_property B S hS (@Etale.{u}) ψ hψE)))
+          (presheaf_yoneda_map_of_property B S hS (@AlgebraicGeometry.Etale.{u}) ψ hψE)))
   · rintro ⟨V, φ, hsurj, hφetale, hdense⟩
-    have hφps : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hφps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf φ :=
       presheafEtale_of_isEtale_chart B S hS φ hφetale
     have hφsurj : (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf φ :=
       (presheafSurjective_iff_isSurjective_yoneda B S hS X hX V φ).2 hsurj
     have hsndφ := isOpenImmersion_snd B S hS hU.2 φ
@@ -216,15 +218,15 @@ theorem isSchemeTheoreticallyDense_iff_exists_surjective_etale_chart
     obtain ⟨T, q, pfst, hpb⟩ := hφps.rep C.obj.hom
     obtain ⟨p, rfl⟩ := yoneda.map_surjective pfst
     have hbase := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
     have hpE₀ := MorphismProperty.of_relative_map (hbase.of_isPullback hpb.flip C.property)
-    have hpE : Etale ((BigFppfOver.toScheme B S hS).map p) := hpE₀
+    have hpE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := hpE₀
     have hqE := hbase.of_isPullback hpb hφps
     have hqS := (MorphismProperty.relative_isStableUnderBaseChange
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback hpb hφsurj
-    have hpQF : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map p) :=
+    have hpQF : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map p) :=
       locallyQuasiFinite_of_etale _ hpE
     have hTdense := isSchemeTheoreticallyDense_preimage
       ((BigFppfOver.toScheme B S hS).map p) hVdense
@@ -245,7 +247,7 @@ carries it to algebraic spaces exactly as in the proof of Stacks 0833 itself. -/
 
 /-- Restriction of regular functions to a scheme-theoretically dense open subscheme is
 injective. -/
-public lemma dense_restrict_injective {A : Scheme.{u}} (U : A.Opens)
+public lemma dense_restrict_injective {A : AlgebraicGeometry.Scheme.{u}} (U : A.Opens)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) :
     Function.Injective (A.presheaf.map (homOfLE (show U ≤ ⊤ from le_top)).op) := by
   have hmono : Mono U.ι.c :=
@@ -286,7 +288,7 @@ public lemma eq_zero_of_forall_pow_smul_eq_zero
 /-- A regular function on an affine scheme killed by a power of every function whose basic open
 is contained in a scheme-theoretically dense open subscheme is zero: its restriction to that
 open subscheme has vanishing germ at every point, and restriction there is injective. -/
-public lemma eq_zero_of_dense_basicOpen_pow {A : Scheme.{u}} [IsAffine A]
+public lemma eq_zero_of_dense_basicOpen_pow {A : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A]
     (U : A.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) (r : Γ(A, ⊤))
     (hr : ∀ s : {s : Γ(A, ⊤) // A.basicOpen s ≤ U}, ∃ n : ℕ, s.val ^ n * r = 0) :
     r = 0 := by
@@ -294,7 +296,7 @@ public lemma eq_zero_of_dense_basicOpen_pow {A : Scheme.{u}} [IsAffine A]
   rw [map_zero]
   apply TopCat.Presheaf.section_ext A.sheaf U _ 0
   intro x hx
-  obtain ⟨s, hs, hxs⟩ := (isAffineOpen_top A).exists_basicOpen_le ⟨x, hx⟩ trivial
+  obtain ⟨s, hs, hxs⟩ := (AlgebraicGeometry.isAffineOpen_top A).exists_basicOpen_le ⟨x, hx⟩ trivial
   obtain ⟨n, hn⟩ := hr ⟨s, hs⟩
   have hu : IsUnit (A.presheaf.germ ⊤ x trivial s) := (A.mem_basicOpen s x trivial).mp hxs
   have hz := congrArg (fun z => A.presheaf.germ ⊤ x trivial z) hn
@@ -309,7 +311,7 @@ public lemma eq_zero_of_dense_basicOpen_pow {A : Scheme.{u}} [IsAffine A]
 an affine base, vanishing on the inverse image of a scheme-theoretically dense open subscheme of
 the base, is zero. -/
 public lemma eq_zero_of_restrict_preimage_eq_zero
-    {A A' : Scheme.{u}} [IsAffine A] [IsAffine A'] (f : A ⟶ A')
+    {A A' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine A'] (f : A ⟶ A')
     (U : A'.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hproj : letI : Module Γ(A', ⊤) Γ(A, ⊤) := Module.compHom _ f.appTop.hom
       Module.Projective Γ(A', ⊤) Γ(A, ⊤))
@@ -328,15 +330,15 @@ public lemma eq_zero_of_restrict_preimage_eq_zero
     have hh := congrArg (fun z => A.presheaf.map (homOfLE hle).op z) hm
     simpa only [← CommRingCat.comp_apply, ← Functor.map_comp,
       ← op_comp, map_zero, homOfLE_comp] using hh
-  obtain ⟨n, hn⟩ := exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isAffineOpen A
-    (isAffineOpen_top A) m (f.appTop s.val) hz
+  obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isAffineOpen A
+    (AlgebraicGeometry.isAffineOpen_top A) m (f.appTop s.val) hz
   refine ⟨n, ?_⟩
   change f.appTop.hom (s.val ^ n) * m = 0
   simpa only [map_pow] using hn
 
 /-- The pullback of a regular function vanishing on an open subscheme vanishes on the inverse
 image of that open subscheme: this is naturality of the structure-sheaf map. -/
-public lemma restriction_pullback_eq_zero {A A' : Scheme.{u}}
+public lemma restriction_pullback_eq_zero {A A' : AlgebraicGeometry.Scheme.{u}}
     (f : A ⟶ A') (U : A'.Opens) (s : Γ(A', ⊤))
     (hs : A'.presheaf.map (homOfLE (show U ≤ ⊤ from le_top)).op s = 0) :
     A.presheaf.map (homOfLE (show f ⁻¹ᵁ U ≤ ⊤ from le_top)).op (f.appTop s) = 0 := by
@@ -348,10 +350,10 @@ public lemma restriction_pullback_eq_zero {A A' : Scheme.{u}}
 
 /-- The stalk maps of a flat morphism of schemes are injective: a flat local homomorphism of
 local rings is faithfully flat. -/
-public lemma flat_stalkMap_injective {A A' : Scheme.{u}} (f : A ⟶ A') [Flat f] (x : A) :
+public lemma flat_stalkMap_injective {A A' : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ A') [AlgebraicGeometry.Flat f] (x : A) :
     Function.Injective (f.stalkMap x) := by
   let := (f.stalkMap x).hom.toAlgebra
-  have : Module.Flat (A'.presheaf.stalk (f x)) (A.presheaf.stalk x) := Flat.stalkMap f x
+  have : Module.Flat (A'.presheaf.stalk (f x)) (A.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap f x
   have : IsLocalHom (algebraMap (A'.presheaf.stalk (f x)) (A.presheaf.stalk x)) :=
     show IsLocalHom (f.stalkMap x).hom from inferInstance
   have : Module.FaithfullyFlat (A'.presheaf.stalk (f x)) (A.presheaf.stalk x) :=
@@ -369,20 +371,20 @@ Stacks 0832 applied to the etale -- hence locally quasi-finite -- morphism `V �
 pullback of the function to `W` vanishes; injectivity of the stalk map of the flat morphism
 `W ⟶ A` then kills the germ at the point. -/
 public lemma eq_zero_of_restrict_flat_lfp_preimage
-    {A A' : Scheme.{u}} (f : A ⟶ A') [Flat f] [LocallyOfFinitePresentation f]
+    {A A' : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ A') [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (U : A'.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) (m : Γ(A, ⊤))
     (hm : A.presheaf.map (homOfLE (show f ⁻¹ᵁ U ≤ ⊤ from le_top)).op m = 0) : m = 0 := by
   apply TopCat.Presheaf.section_ext A.sheaf ⊤ m 0
   intro x hx
   obtain ⟨V, W, h, _, _, hc, _, hW, hV, hproj⟩ :=
     exists_elementaryEtaleNeighborhood_projective_structureSheafSections_of_isFlatAt
-      f x ((Flat.iff_flat_stalkMap f).mp inferInstance x)
+      f x ((AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp inferInstance x)
   let := hW
   let := hV
   let := locallyQuasiFinite_of_etale V.toBase inferInstance
   have hdense := isSchemeTheoreticallyDense_preimage V.toBase hU
   have hp : h ⁻¹ᵁ (V.toBase ⁻¹ᵁ U) = W.toBase ⁻¹ᵁ (f ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, hc, Scheme.Hom.comp_preimage]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hc, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   have hm' := restriction_pullback_eq_zero W.toBase (f ⁻¹ᵁ U) m hm
   rw [← hp] at hm'
   have hz := eq_zero_of_restrict_preimage_eq_zero h _ hdense hproj (W.toBase.appTop m) hm'
@@ -391,7 +393,7 @@ public lemma eq_zero_of_restrict_flat_lfp_preimage
     intro y hy hyeq
     subst hyeq
     apply flat_stalkMap_injective W.toBase W.point
-    rw [map_zero, Scheme.Hom.germ_stalkMap_apply]
+    rw [map_zero, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply]
     change W.scheme.presheaf.germ ⊤ W.point (TopologicalSpace.Opens.mem_top W.point)
       (W.toBase.appTop m) = 0
     rw [hz, map_zero]
@@ -412,12 +414,12 @@ section to the global sections of that open subscheme reduces the claim to
 inclusion with the given morphism. -/
 @[ega "IV 20.5.7" "more general"]
 public lemma scheme_dense_preimage_flat_lfp
-    {A A' : Scheme.{u}} (f : A ⟶ A') [Flat f] [LocallyOfFinitePresentation f]
+    {A A' : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ A') [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (U : A'.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) :
     Scheme.Opens.IsSchemeTheoreticallyDense (f ⁻¹ᵁ U) := by
   let P := f ⁻¹ᵁ U
   suffices Mono P.ι.c from by
-    simpa only [Scheme.Opens.opensRange_ι] using
+    simpa only [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
       (isSchemeTheoreticallyDense_opensRange_iff_mono P.ι).mpr this
   rw [NatTrans.mono_iff_mono_app]
   intro W
@@ -428,8 +430,8 @@ public lemma scheme_dense_preimage_flat_lfp
   let O : A.Opens := W.unop
   let D := O.ι ⁻¹ᵁ P
   have heq : O.ι ''ᵁ D = P.ι ''ᵁ (P.ι ⁻¹ᵁ O) := by
-    simp only [D, Scheme.Hom.image_preimage_eq_opensRange_inf,
-      Scheme.Opens.opensRange_ι, inf_comm]
+    simp only [D, AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf,
+      AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_comm]
   let n := O.topIso.inv s
   have hn : O.toScheme.presheaf.map
       (homOfLE (show (O.ι ≫ f) ⁻¹ᵁ U ≤ ⊤ from le_top)).op n = 0 := by
@@ -438,9 +440,9 @@ public lemma scheme_dense_preimage_flat_lfp
         (A.presheaf.map (homOfLE (P.ι.image_preimage_le O)).op s) = 0 := by
       rw [hs', map_zero]
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp] at hcast
-    rw [Scheme.Hom.comp_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
     change (ConcreteCategory.hom (A.presheaf.map
-        ((Scheme.Hom.opensFunctor O.ι).map (homOfLE (show D ≤ ⊤ from le_top))).op))
+        ((AlgebraicGeometry.Scheme.Hom.opensFunctor O.ι).map (homOfLE (show D ≤ ⊤ from le_top))).op))
       ((ConcreteCategory.hom (A.presheaf.map (eqToHom O.ι_image_top).op)) s) = 0
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
     exact hcast
@@ -479,7 +481,7 @@ theorem isSchemeTheoreticallyDense_preimage_of_isFlat
       (yoneda.map (siteOpenObject_ι B S hS V P) ≫ φ)
       (isEtale_of_presheafEtale B S hS _
         (hφE _ (yoneda.map (siteOpenObject_ι B S hS V P))
-          (presheaf_yoneda_map_of_property B S hS (@Etale.{u}) _
+          (presheaf_yoneda_map_of_property B S hS (@AlgebraicGeometry.Etale.{u}) _
             (@AlgebraicGeometry.Etale.instOfIsOpenImmersion _ _ _
               (isOpenImmersion_siteOpenObject_ι B S hS V P)))))
   rw [isSchemeTheoreticallyDense_iff_forall_chart]
@@ -488,27 +490,27 @@ theorem isSchemeTheoreticallyDense_preimage_of_isFlat
   obtain ⟨T, q, pfst, hpb⟩ := hφps.rep (C.obj.hom ≫ f)
   obtain ⟨p, rfl⟩ := yoneda.map_surjective pfst
   have hbase := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have hqE := hbase.of_isPullback hpb hφps
   have hqS := (MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hpb hφsurj
-  have ha' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ C.obj.hom) := by
     have := etale_isStableUnderComposition.{u}
-    have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
       MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
-    have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition _
     exact MorphismProperty.comp_mem _ (yoneda.map q) C.obj.hom hqE C.property
   have hcomm : yoneda.map p ≫ φ = (yoneda.map q ≫ C.obj.hom) ≫ f :=
     hpb.w.trans (Category.assoc _ _ _).symm
-  have hpFlat : Flat ((BigFppfOver.toScheme B S hS).map p) :=
+  have hpFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p) :=
     hflat T V (yoneda.map q ≫ C.obj.hom) φ p ha' hφps hcomm
-  have hpLFP : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) :=
+  have hpLFP : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) :=
     hlfp T V (yoneda.map q ≫ C.obj.hom) φ p ha' hφps hcomm
   have := hpFlat
   have := hpLFP
@@ -524,3 +526,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

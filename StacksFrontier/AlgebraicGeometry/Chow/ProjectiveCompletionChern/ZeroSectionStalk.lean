@@ -41,7 +41,7 @@ variable {X : Scheme.{u}} (𝒞 : X.Modules)
 abbrev unitToZeroSec :
     SheafOfModules.unit (space 𝒞).ringCatSheaf ⟶
       (Scheme.Modules.pushforward (zeroSec 𝒞 r)).obj (SheafOfModules.unit X.ringCatSheaf) :=
-  ClosedImmersionCoherentImage.unitToPushforwardUnit (zeroSec 𝒞 r)
+  AlgebraicGeometry.ClosedImmersionCoherentImage.unitToPushforwardUnit (zeroSec 𝒞 r)
 
 /-- `ε_ξ`, read on the stalk ring `𝒪_{E, ξ}`. -/
 def epsStalk (ξ : space 𝒞) :
@@ -106,7 +106,7 @@ theorem mem_span_of_epsStalk_eq_zero {V : X.Opens} (hV : IsAffineOpen V)
   rw [epsStalk_germ] at h1
   have : ((Scheme.Modules.pushforward (zeroSec 𝒞 r)).obj
       (SheafOfModules.unit X.ringCatSheaf)).IsQuasicoherent :=
-    ClosedImmersionCoherentImage.isQuasicoherent_pushforward_unit (zeroSec 𝒞 r)
+    AlgebraicGeometry.ClosedImmersionCoherentImage.isQuasicoherent_pushforward_unit (zeroSec 𝒞 r)
   obtain ⟨d, hd, hds⟩ := Stacks.ModuleStalkSpecialization.exists_smul_eq_of_germ_eq
     ((Scheme.Modules.pushforward (zeroSec 𝒞 r)).obj (SheafOfModules.unit X.ringCatSheaf))
     (isAffineOpen_openW 𝒞 hV) hξ ((zeroSec 𝒞 r).app (openW 𝒞 hV) s) 0 (h1.trans (map_zero _).symm)

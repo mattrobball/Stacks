@@ -72,7 +72,7 @@ elaborator rather than in a rewrite.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
   (associatedRingMap moduleSheafification moduleSheafificationUnit)
 
 universe v u w
@@ -190,8 +190,8 @@ noncomputable def constantTensorAction :
             ((constantSheaf J (ModuleCat.{w} R)).obj M),
           sheafOfModulesOfConstantRing J (associatedRingMap J a) F) ⟶
       sheafOfModulesOfConstantRing J (associatedRingMap J a) F :=
-  letI : Presheaf.IsLocallyInjective J (Sheaf.toRingCatMap J a) := locallyInjective
-  letI : Presheaf.IsLocallySurjective J (Sheaf.toRingCatMap J a) := locallySurjective
+  letI : Presheaf.IsLocallyInjective J (CategoryTheory.Sheaf.toRingCatMap J a) := locallyInjective
+  letI : Presheaf.IsLocallySurjective J (CategoryTheory.Sheaf.toRingCatMap J a) := locallySurjective
   PresheafOfModules.tensorSheafifyDesc J a
       (ofConstantRingPresheaf ((constantSheaf J (ModuleCat.{w} R)).obj M).obj)
       (ofConstantRingPresheaf F.obj) ≫
@@ -221,8 +221,8 @@ theorem constantTensorAction_unit_tmul (U : Cᵒᵖ)
         (sheafOfModulesOfConstantRing J (associatedRingMap J a) F).val U
         ((constantScalarMap J a φ).app U i)
         ((moduleSheafificationUnit J a (ofConstantRingPresheaf F.obj)).app U s) := by
-  let : Presheaf.IsLocallyInjective J (Sheaf.toRingCatMap J a) := locallyInjective
-  let : Presheaf.IsLocallySurjective J (Sheaf.toRingCatMap J a) := locallySurjective
+  let : Presheaf.IsLocallyInjective J (CategoryTheory.Sheaf.toRingCatMap J a) := locallyInjective
+  let : Presheaf.IsLocallySurjective J (CategoryTheory.Sheaf.toRingCatMap J a) := locallySurjective
   have h1 := PresheafOfModules.tensorSheafifyDesc_unit_tmul J a
       (ofConstantRingPresheaf ((constantSheaf J (ModuleCat.{w} R)).obj M).obj)
       (ofConstantRingPresheaf F.obj) U

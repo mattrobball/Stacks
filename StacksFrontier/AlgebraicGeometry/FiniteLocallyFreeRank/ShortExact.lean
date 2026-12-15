@@ -50,16 +50,18 @@ underlying presheaf of abelian groups, which is the spelling of the trivialisati
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits Opposite TopologicalSpace
 open Stacks.SheafOfModules.FlatShortExact
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The stalk of a finite locally free sheaf of rank `r` is isomorphic to the free module
 `Fin r →₀ 𝒪_{X,x}` of rank `r` over the local ring. -/
@@ -132,3 +134,4 @@ public theorem rank_add_of_shortExact (S : ShortComplex X.Modules) (hS : S.Short
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

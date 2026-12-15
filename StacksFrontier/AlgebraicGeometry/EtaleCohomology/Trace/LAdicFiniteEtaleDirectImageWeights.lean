@@ -46,7 +46,7 @@ line in which a lisse sheaf is pushed along a finite étale map).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -56,8 +56,8 @@ namespace Stacks.EtaleCohomology
 /-! ### Iterates of an endomorphism of a geometric point -/
 
 /-- The underlying morphisms of iterates compose like exponents. -/
-public theorem GeometricPoint.Hom.iterate_hom_comp {S : Scheme.{u}} {s : GeometricPoint S}
-    (a : GeometricPoint.Hom s s) (i j : ℕ) :
+public theorem GeometricPoint.Hom.iterate_hom_comp {S : Scheme.{u}} {s : AlgebraicGeometry.GeometricPoint S}
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (i j : ℕ) :
     (a.iterate i).hom ≫ (a.iterate j).hom = (a.iterate (i + j + 1)).hom := by
   induction j with
   | zero => rfl
@@ -70,28 +70,28 @@ public theorem GeometricPoint.Hom.iterate_hom_comp {S : Scheme.{u}} {s : Geometr
 
 section LiftPoint
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (π : X ⟶ Y) (v : Y.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (π : X ⟶ Y) (v : Y.obj)
 
 /-- The point of `X` under a lift `x̄` of the geometric point at `v`, with the embedding
 `κ(u) ⟶ κ(v)‾` of its residue field. -/
-public abbrev geometricLiftData (x : GeometricLifts B π (geometricPointAt Y.obj v)) :
+public abbrev geometricLiftData (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) :
     Σ u : X.obj, X.obj.residueField u ⟶ CommRingCat.of (AlgebraicClosure (Y.obj.residueField v)) :=
   Scheme.SpecToEquivOfField (AlgebraicClosure (Y.obj.residueField v)) X.obj x.val
 
 /-- The point of `X` under a lift of the geometric point at `v`. -/
-public abbrev geometricLiftPoint (x : GeometricLifts B π (geometricPointAt Y.obj v)) : X.obj :=
+public abbrev geometricLiftPoint (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) : X.obj :=
   (geometricLiftData B π v x).1
 
 /-- A lift `x̄` of the geometric point at `v` factors as `Spec κ(v)‾ ⟶ Spec κ(u) ⟶ X`, through
 the embedding of `geometricLiftData` and the residue field of its point `u`. -/
-public theorem geometricLift_eq (x : GeometricLifts B π (geometricPointAt Y.obj v)) :
+public theorem geometricLift_eq (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) :
     x.val = Spec.map (geometricLiftData B π v x).2 ≫
       X.obj.fromSpecResidueField (geometricLiftPoint B π v x) :=
   ((Scheme.SpecToEquivOfField (AlgebraicClosure (Y.obj.residueField v)) X.obj).symm_apply_apply
     x.val).symm
 
 /-- The point under a lift of the geometric point at `v` lies over `v`. -/
-public theorem base_geometricLiftPoint (x : GeometricLifts B π (geometricPointAt Y.obj v)) :
+public theorem base_geometricLiftPoint (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) :
     (B.inclusion.map π).base (geometricLiftPoint B π v x) = v := by
   have h1 : geometricLiftPoint B π v x = x.val.base default := by
     simp only [geometricLiftPoint, geometricLiftData, Scheme.SpecToEquivOfField]
@@ -101,13 +101,13 @@ public theorem base_geometricLiftPoint (x : GeometricLifts B π (geometricPointA
   exact geometricPointAt_liesOver Y.obj v
 
 /-- `κ(u)‾` and `κ(v)‾`: the embedding `κ(u) → κ(v)‾` makes the latter a `κ(u)`-algebra. -/
-public abbrev geometricLiftAlgebra (x : GeometricLifts B π (geometricPointAt Y.obj v)) :
+public abbrev geometricLiftAlgebra (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) :
     Algebra (X.obj.residueField (geometricLiftPoint B π v x))
       (AlgebraicClosure (Y.obj.residueField v)) :=
   (geometricLiftData B π v x).2.hom.toAlgebra
 
 /-- An embedding `κ(u)‾ → κ(v)‾` over `κ(u) → κ(v)‾`. -/
-public def geometricLiftEmbedding (x : GeometricLifts B π (geometricPointAt Y.obj v)) :
+public def geometricLiftEmbedding (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) :
     AlgebraicClosure (X.obj.residueField (geometricLiftPoint B π v x)) →+*
       AlgebraicClosure (Y.obj.residueField v) :=
   letI := geometricLiftAlgebra B π v x
@@ -116,7 +116,7 @@ public def geometricLiftEmbedding (x : GeometricLifts B π (geometricPointAt Y.o
     (S := AlgebraicClosure (X.obj.residueField (geometricLiftPoint B π v x)))).toRingHom
 
 /-- `geometricLiftEmbedding` extends the embedding `κ(u) → κ(v)‾` of `geometricLiftData`. -/
-public theorem geometricLiftEmbedding_algebraMap (x : GeometricLifts B π (geometricPointAt Y.obj v))
+public theorem geometricLiftEmbedding_algebraMap (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))
     (z : X.obj.residueField (geometricLiftPoint B π v x)) :
     geometricLiftEmbedding B π v x (algebraMap _ _ z) = (geometricLiftData B π v x).2.hom z := by
   let := geometricLiftAlgebra B π v x
@@ -126,8 +126,8 @@ public theorem geometricLiftEmbedding_algebraMap (x : GeometricLifts B π (geome
 
 /-- **The morphism of geometric points from a lift of `v̄` to the geometric point at the point
 under it**: `Spec` of an embedding of algebraic closures. -/
-public def geometricLiftPointHom (x : GeometricLifts B π (geometricPointAt Y.obj v)) :
-    GeometricPoint.Hom (geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x)
+public def geometricLiftPointHom (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) :
+    AlgebraicGeometry.GeometricPoint.Hom (AlgebraicGeometry.geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x)
       (geometricPointAt X.obj (geometricLiftPoint B π v x)) where
   hom := Spec.map (CommRingCat.ofHom (geometricLiftEmbedding B π v x))
   comm := by
@@ -159,17 +159,17 @@ variable [Finite (Y.obj.residueField v)]
 `#κ(u) ^ (m + 1) = #κ(v) ^ (d + 1)`, the embedding of algebraic closures intertwines
 `π_u ^ (m + 1)` and `π_v ^ (d + 1)`, both inverse to raising to that power. -/
 public theorem geometricLiftPointHom_comp_frobenius_iterate
-    (x : GeometricLifts B π (geometricPointAt Y.obj v))
+    (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))
     [Finite (X.obj.residueField (geometricLiftPoint B π v x))] (m d : ℕ)
     (hmd : Nat.card (X.obj.residueField (geometricLiftPoint B π v x)) ^ (m + 1) =
       Nat.card (Y.obj.residueField v) ^ (d + 1))
-    (b : GeometricPoint.Hom (geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x)
-      (geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x))
+    (b : AlgebraicGeometry.GeometricPoint.Hom (AlgebraicGeometry.geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x)
+      (AlgebraicGeometry.geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x))
     (hb : b.hom = ((frobeniusPointHom Y.obj v).iterate d).hom) :
     (geometricLiftPointHom B π v x).comp
         ((frobeniusPointHom X.obj (geometricLiftPoint B π v x)).iterate m) =
       b.comp (geometricLiftPointHom B π v x) := by
-  refine GeometricPoint.Hom.ext' ?_
+  refine AlgebraicGeometry.GeometricPoint.Hom.ext' ?_
   change Spec.map (CommRingCat.ofHom (geometricLiftEmbedding B π v x)) ≫
       ((frobeniusPointHom X.obj (geometricLiftPoint B π v x)).iterate m).hom =
     b.hom ≫ Spec.map (CommRingCat.ofHom (geometricLiftEmbedding B π v x))
@@ -203,7 +203,7 @@ private theorem residueFieldMap_finite [LocallyQuasiFinite (B.inclusion.map π)]
 /-- The residue field at the point under a lift is finite when that at `v` is: it is a finite
 extension of `κ(v)`, `π` being quasi-finite. -/
 public theorem finite_residueField_geometricLiftPoint [LocallyQuasiFinite (B.inclusion.map π)]
-    (x : GeometricLifts B π (geometricPointAt Y.obj v)) :
+    (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) :
     Finite (X.obj.residueField (geometricLiftPoint B π v x)) := by
   set w := geometricLiftPoint B π v x
   have hw := base_geometricLiftPoint B π v x
@@ -221,7 +221,7 @@ public theorem finite_residueField_geometricLiftPoint [LocallyQuasiFinite (B.inc
 every element of `κ(u)` is fixed by raising to the power `#κ(v) ^ (e + 1)`; hence
 `[κ(u) : κ(v)]` divides `e + 1` (`AlgebraicGeometry.forall_pow_card_pow_eq_iff`). -/
 public theorem exists_natCard_pow_eq_of_iterate_fixed [LocallyQuasiFinite (B.inclusion.map π)]
-    (x : GeometricLifts B π (geometricPointAt Y.obj v))
+    (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))
     [Finite (X.obj.residueField (geometricLiftPoint B π v x))] (e : ℕ)
     (hx : ((frobeniusPointHom Y.obj v).iterate e).hom ≫ x.val = x.val) :
     ∃ m : ℕ, Nat.card (X.obj.residueField (geometricLiftPoint B π v x)) ^ (m + 1) =
@@ -280,22 +280,22 @@ end LiftPoint
 
 section Weights
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
   [AlgebraicGeometry.Etale (B.inclusion.map π)] {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
   (F : LAdicSheaf.{u, u + 1} B X ℓ)
   (hF : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-    (SmallEtale.topology B X.obj X.property) (F.level n))
+    (topology B X.obj X.property) (F.level n))
   {k : Type u} [Field k] [Finite k] (fV : Y.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fV]
 
 /-- The geometric Frobenius at a point with finite residue field is an isomorphism. -/
@@ -316,17 +316,17 @@ with characteristic roots `z` satisfying `z ^ deg u = α ^ (d · deg v)` for a c
 `α` of `π_u`, `u` the point under `x̄`. -/
 public theorem LAdicSheaf.IsPointwiseMixedOfWeightLE.directImage {q : ℕ} {ι : ℚ_[ℓ] →+* ℂ}
     {w : ℤ} (hFw : LAdicSheaf.IsPointwiseMixedOfWeightLE B X ℓ (B.inclusion.map π ≫ fV) F q ι w) :
-    LAdicSheaf.IsPointwiseMixedOfWeightLE B Y ℓ fV (SmallEtale.LAdicSheaf.directImage π F hF)
+    LAdicSheaf.IsPointwiseMixedOfWeightLE B Y ℓ fV (LAdicSheaf.directImage π F hF)
       q ι w := by
   classical
   intro v z hz
   have hv : Finite (Y.obj.residueField v.val) := finite_residueField fV v.val v.property
   let := Fintype.ofFinite k
-  have := finite_geometricLifts B π (geometricPointAt Y.obj v.val)
-  let : Fintype (GeometricLifts B π (geometricPointAt Y.obj v.val)) := Fintype.ofFinite _
+  have := AlgebraicGeometry.finite_geometricLifts B π (geometricPointAt Y.obj v.val)
+  let : Fintype (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v.val)) := Fintype.ofFinite _
   have : IsIso (frobeniusPointHom Y.obj v.val).hom := isIso_frobeniusPointHom_hom Y.obj v.val
   set a := frobeniusPointHom Y.obj v.val
-  have hz' : ((LAdicSheaf.rationalStalkEnd B Y ℓ (SmallEtale.LAdicSheaf.directImage π F hF)
+  have hz' : ((LAdicSheaf.rationalStalkEnd B Y ℓ (LAdicSheaf.directImage π F hF)
       a).charpoly.map ι).IsRoot z := hz
   have key := norm_eq_of_permutedBlocks (q := q) (a := residueDegree fV v.val) (b := w) ι
     (LAdicSheaf.directImageRationalPr π F hF _) (LAdicSheaf.directImageRationalInc π F hF _)
@@ -342,9 +342,9 @@ public theorem LAdicSheaf.IsPointwiseMixedOfWeightLE.directImage {q : ℕ} {ι :
   have hfix : (a.iterate e).hom ≫ x.val = x.val := by
     have := congrArg Subtype.val hx
     rwa [geometricLiftsPerm_pow_succ_apply] at this
-  let b : GeometricPoint.Hom (geometricPointLift (B.inclusion.map π)
+  let b : AlgebraicGeometry.GeometricPoint.Hom (AlgebraicGeometry.geometricPointLift (B.inclusion.map π)
       (geometricPointAt Y.obj v.val) x)
-      (geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v.val) x) :=
+      (AlgebraicGeometry.geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v.val) x) :=
     ⟨(a.iterate e).hom, hfix⟩
   rw [LAdicSheaf.directImageRationalPr_comp_rationalStalkEnd_pow_comp_inc π F hF a x e hx b rfl]
     at hw0
@@ -353,7 +353,7 @@ public theorem LAdicSheaf.IsPointwiseMixedOfWeightLE.directImage {q : ℕ} {ι :
   have : Finite ((B.inclusion.obj X).residueField u) := hu
   have : Finite ((B.inclusion.obj Y).residueField v.val) := hv
   have huc : IsClosed ({u} : Set X.obj) :=
-    isClosed_singleton_of_module_finite_residueField (B.inclusion.map π ≫ fV) u (by
+    AlgebraicGeometry.isClosed_singleton_of_module_finite_residueField (B.inclusion.map π ≫ fV) u (by
       let : Algebra k ((B.inclusion.obj X).residueField u) :=
         ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (B.inclusion.map π ≫ fV).appTop ≫
           (B.inclusion.obj X).Γevaluation u).hom.toAlgebra

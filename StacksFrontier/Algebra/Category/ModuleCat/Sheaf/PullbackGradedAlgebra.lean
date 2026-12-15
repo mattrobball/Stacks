@@ -162,7 +162,7 @@ these statements would register one result twice.
 
 open CategoryTheory MonoidalCategory Localization AlgebraicGeometry TopologicalSpace
 open CategoryTheory.Sheaf PresheafOfModules
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 open scoped TensorProduct
 
@@ -244,33 +244,33 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (A : GradedAlgebra.{w, w} (toRingCat J Osharp))
+variable (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **The global unit of a sheaf of graded algebras, read as a morphism `𝟙_ ⟶ A_0`.** The unit
 object of the monoidal structure of Tag 01CA is the structure sheaf viewed as a module over
 itself, and a morphism out of it is the same thing as a global section of the target. -/
-noncomputable def oneHom : 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)) ⟶ A.piece 0 :=
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.oneHom : 𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ A.piece 0 :=
   (A.piece 0).unitHomEquiv.symm A.one
 
 /-- `oneHom` on local sections: a local section `r` of the structure sheaf is carried to
 `r` times the global unit. -/
-theorem oneHom_val_app (U : Cᵒᵖ) (r : (toRingCat J Osharp).obj.obj U) :
-    (oneHom A).val.app U r = r • A.one.eval U := rfl
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.oneHom_val_app (U : Cᵒᵖ) (r : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :
+    (Stacks.SheafOfModules.GradedAlgebra.oneHom A).val.app U r = r • A.one.eval U := rfl
 
 /-- The global section of `A_0` that `oneHom` corresponds to is the unit of `A`. -/
-theorem unitHomEquiv_oneHom : (A.piece 0).unitHomEquiv (oneHom A) = A.one :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.unitHomEquiv_oneHom : (A.piece 0).unitHomEquiv (Stacks.SheafOfModules.GradedAlgebra.oneHom A) = A.one :=
   (A.piece 0).unitHomEquiv.apply_symm_apply A.one
 
 section Sections
 
-variable (i : ℤ) (U : Cᵒᵖ) (r : (toRingCat J Osharp).obj.obj U) (x : (A.piece i).val.obj U)
+variable (i : ℤ) (U : Cᵒᵖ) (r : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (x : (A.piece i).val.obj U)
 
 /-- Multiplying a local section on the left by the image of a scalar under `oneHom` is
 multiplication by that scalar, transported along `0 + i = i`. -/
-theorem mul_oneHom_left :
-    (A.mul 0 i).app U ((oneHom A).val.app U r) x =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mul_oneHom_left :
+    (A.mul 0 i).app U ((Stacks.SheafOfModules.GradedAlgebra.oneHom A).val.app U r) x =
       (eqToHom (congrArg A.piece (zero_add i).symm)).val.app U (r • x) :=
-  (congrArg (fun t ↦ (A.mul 0 i).app U t x) (oneHom_val_app A U r)).trans
+  (congrArg (fun t ↦ (A.mul 0 i).app U t x) (Stacks.SheafOfModules.GradedAlgebra.oneHom_val_app A U r)).trans
     (((A.mul 0 i).map_smul_left U r (A.one.eval U) x).trans
       ((congrArg (r • ·) (eq_of_heq ((A.one_mul i U x).trans
         (Stacks.TensorSheafWorld.heq_eqToHom_val_app A.piece
@@ -279,10 +279,10 @@ theorem mul_oneHom_left :
 
 /-- Multiplying a local section on the right by the image of a scalar under `oneHom` is
 multiplication by that scalar, transported along `i + 0 = i`. -/
-theorem mul_oneHom_right :
-    (A.mul i 0).app U x ((oneHom A).val.app U r) =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mul_oneHom_right :
+    (A.mul i 0).app U x ((Stacks.SheafOfModules.GradedAlgebra.oneHom A).val.app U r) =
       (eqToHom (congrArg A.piece (add_zero i).symm)).val.app U (r • x) :=
-  (congrArg ((A.mul i 0).app U x) (oneHom_val_app A U r)).trans
+  (congrArg ((A.mul i 0).app U x) (Stacks.SheafOfModules.GradedAlgebra.oneHom_val_app A U r)).trans
     (((A.mul i 0).map_smul_right U r x (A.one.eval U)).trans
       ((congrArg (r • ·) (eq_of_heq ((A.mul_one i U x).trans
         (Stacks.TensorSheafWorld.heq_eqToHom_val_app A.piece
@@ -304,34 +304,34 @@ functor can transport.
 It is **not** the left unitor of the monoidal structure of Tag 01CA: the left unitor is the
 statement that a scalar acts on a local section, and the content here is that the global unit
 of `A` acts trivially. The section formula for the left unitor is one of the four inputs. -/
-theorem mulSheaf_one_mul :
-    oneHom A ▷ A.piece i ≫ mulSheaf A 0 i =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheaf_one_mul :
+    Stacks.SheafOfModules.GradedAlgebra.oneHom A ▷ A.piece i ≫ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A 0 i =
       (λ_ (A.piece i)).hom ≫ eqToHom (congrArg A.piece (zero_add i).symm) := by
-  refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp)
-    (F := 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp))) (G := A.piece i)
+  refine Stacks.PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp)
+    (F := 𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))) (G := A.piece i)
     (Q := A.piece (0 + i)) fun V s y ↦ ?_
-  exact (congrArg ((mulSheaf A 0 i).val.app V)
+  exact (congrArg ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf A 0 i).val.app V)
       (Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit Osharp hO V
-        (oneHom A) (A.piece i) s y)).trans
-    ((mulSheaf_unit A 0 i V ((oneHom A).val.app V s) y).trans
-      ((mul_oneHom_left A i V s y).trans
+        (Stacks.SheafOfModules.GradedAlgebra.oneHom A) (A.piece i) s y)).trans
+    ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A 0 i V ((Stacks.SheafOfModules.GradedAlgebra.oneHom A).val.app V s) y).trans
+      ((Stacks.SheafOfModules.GradedAlgebra.mul_oneHom_left A i V s y).trans
         (congrArg ((eqToHom (congrArg A.piece (zero_add i).symm)).val.app V)
           (Stacks.TensorSheafWorld.leftUnitor_hom_val_app_tensorSheafUnit Osharp hO
             (A.piece i) V s y).symm)))
 
 /-- **The global unit of a sheaf of graded algebras is a right identity, as an equality of
 morphisms out of `A_i ⊗ 𝟙_`.** The right-handed counterpart of `mulSheaf_one_mul`. -/
-theorem mulSheaf_mul_one :
-    A.piece i ◁ oneHom A ≫ mulSheaf A i 0 =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheaf_mul_one :
+    A.piece i ◁ Stacks.SheafOfModules.GradedAlgebra.oneHom A ≫ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i 0 =
       (ρ_ (A.piece i)).hom ≫ eqToHom (congrArg A.piece (add_zero i).symm) := by
-  refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp)
-    (F := A.piece i) (G := 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))
+  refine Stacks.PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp)
+    (F := A.piece i) (G := 𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)))
     (Q := A.piece (i + 0)) fun V y s ↦ ?_
-  exact (congrArg ((mulSheaf A i 0).val.app V)
+  exact (congrArg ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i 0).val.app V)
       (Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit Osharp hO V
-        (A.piece i) (oneHom A) y s)).trans
-    ((mulSheaf_unit A i 0 V y ((oneHom A).val.app V s)).trans
-      ((mul_oneHom_right A i V s y).trans
+        (A.piece i) (Stacks.SheafOfModules.GradedAlgebra.oneHom A) y s)).trans
+    ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A i 0 V y ((Stacks.SheafOfModules.GradedAlgebra.oneHom A).val.app V s)).trans
+      ((Stacks.SheafOfModules.GradedAlgebra.mul_oneHom_right A i V s y).trans
         (congrArg ((eqToHom (congrArg A.piece (add_zero i).symm)).val.app V)
           (Stacks.TensorSheafWorld.rightUnitor_hom_val_app_tensorSheafUnit Osharp hO
             (A.piece i) V y s).symm)))
@@ -351,23 +351,23 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 variable (hO : Presheaf.IsSheaf J (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf
   Osharp.obj))
-  (piece : ℤ → SheafOfModules.{w} (toRingCat J Osharp))
+  (piece : ℤ → SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
   (mul : ∀ i j : ℤ, piece i ⊗ piece j ⟶ piece (i + j))
-  (one : 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)) ⟶ piece 0)
+  (one : 𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ piece 0)
 
 /-- The bilinear map on local sections underlying a morphism out of the tensor product sheaf:
 `x, y ↦ φ (η (x ⊗ₜ y))`, for `η` the sheafification unit. -/
-noncomputable def bilinearOfHom (i j : ℤ) :
-    SheafOfModules.BilinearMap (piece i) (piece j) (piece (i + j)) :=
-  PresheafOfModules.toBilinear
-    (PresheafOfModules.tensorSheafUnit (piece i) (piece j) ≫ (mul i j).val)
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom (i j : ℤ) :
+    Stacks.SheafOfModules.BilinearMap (piece i) (piece j) (piece (i + j)) :=
+  Stacks.PresheafOfModules.toBilinear
+    (Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j) ≫ (mul i j).val)
 
 /-- `bilinearOfHom` on a pure tensor of local sections. -/
-theorem bilinearOfHom_app (i j : ℤ) (U : Cᵒᵖ) (x : (piece i).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom_app (i j : ℤ) (U : Cᵒᵖ) (x : (piece i).val.obj U)
     (y : (piece j).val.obj U) :
-    (bilinearOfHom piece mul i j).app U x y =
+    (Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul i j).app U x y =
       (mul i j).val.app U
-        ((PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) :=
+        ((Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) :=
   rfl
 
 include hO
@@ -381,7 +381,7 @@ sheafification-unit images of pure tensors.
 No hypothesis that such sections generate is needed, and that is the point: the bilinear map a
 morphism out of the tensor product sheaf induces is *defined* by its values there
 (`bilinearOfHom_app`), so the evaluation already quantifies over arbitrary local sections. -/
-noncomputable def ofMorphismData
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.ofMorphismData
     (hassoc : ∀ i j k : ℤ, mul i j ▷ piece k ≫ mul (i + j) k =
       (α_ (piece i) (piece j) (piece k)).hom ≫ piece i ◁ mul j k ≫ mul i (j + k) ≫
         eqToHom (congrArg piece (add_assoc i j k).symm))
@@ -389,27 +389,27 @@ noncomputable def ofMorphismData
       (λ_ (piece i)).hom ≫ eqToHom (congrArg piece (zero_add i).symm))
     (hone' : ∀ i : ℤ, piece i ◁ one ≫ mul i 0 =
       (ρ_ (piece i)).hom ≫ eqToHom (congrArg piece (add_zero i).symm)) :
-    GradedAlgebra.{w, w} (toRingCat J Osharp) where
+    Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) where
   piece := piece
-  mul := bilinearOfHom piece mul
+  mul := Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul
   one := (piece 0).unitHomEquiv one
   mul_assoc i j k U x y z := by
     have hL : (mul i j ▷ piece k ≫ mul (i + j) k).val.app U
-          ((PresheafOfModules.tensorSheafUnit (piece i ⊗ piece j) (piece k)).app U
-            ((PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
-        (bilinearOfHom piece mul (i + j) k).app U
-          ((bilinearOfHom piece mul i j).app U x y) z :=
+          ((Stacks.PresheafOfModules.tensorSheafUnit (piece i ⊗ piece j) (piece k)).app U
+            ((Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
+        (Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul (i + j) k).app U
+          ((Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul i j).app U x y) z :=
       congrArg ((mul (i + j) k).val.app U)
         (Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit Osharp hO U
           (mul i j) (piece k)
-          ((PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) z)
+          ((Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) z)
     have hR : ((α_ (piece i) (piece j) (piece k)).hom ≫ piece i ◁ mul j k ≫
           mul i (j + k) ≫ eqToHom (congrArg piece (add_assoc i j k).symm)).val.app U
-          ((PresheafOfModules.tensorSheafUnit (piece i ⊗ piece j) (piece k)).app U
-            ((PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
+          ((Stacks.PresheafOfModules.tensorSheafUnit (piece i ⊗ piece j) (piece k)).app U
+            ((Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
         (eqToHom (congrArg piece (add_assoc i j k).symm)).val.app U
-          ((bilinearOfHom piece mul i (j + k)).app U x
-            ((bilinearOfHom piece mul j k).app U y z)) :=
+          ((Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul i (j + k)).app U x
+            ((Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul j k).app U y z)) :=
       congrArg ((eqToHom (congrArg piece (add_assoc i j k).symm)).val.app U)
         (congrArg ((mul i (j + k)).val.app U)
           ((congrArg ((piece i ◁ mul j k).val.app U)
@@ -417,61 +417,61 @@ noncomputable def ofMorphismData
                 (piece i) (piece j) (piece k) U x y z)).trans
             (Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit Osharp hO U
               (piece i) (mul j k) x
-              ((PresheafOfModules.tensorSheafUnit (piece j) (piece k)).app U (y ⊗ₜ z)))))
+              ((Stacks.PresheafOfModules.tensorSheafUnit (piece j) (piece k)).app U (y ⊗ₜ z)))))
     refine HEq.trans (heq_of_eq (hL.symm.trans ((congrArg
       (fun ψ : (piece i ⊗ piece j) ⊗ piece k ⟶ piece (i + j + k) ↦ ψ.val.app U
-        ((PresheafOfModules.tensorSheafUnit (piece i ⊗ piece j) (piece k)).app U
-          ((PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y) ⊗ₜ z)))
+        ((Stacks.PresheafOfModules.tensorSheafUnit (piece i ⊗ piece j) (piece k)).app U
+          ((Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y) ⊗ₜ z)))
       (hassoc i j k)).trans hR))) ?_
     exact Stacks.TensorSheafWorld.heq_eqToHom_val_app piece (add_assoc i j k).symm U _
   one_mul i U x := by
     have hL : (one ▷ piece i ≫ mul 0 i).val.app U
-          ((PresheafOfModules.tensorSheafUnit
-            (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp))) (piece i)).app U
-              ((1 : (toRingCat J Osharp).obj.obj U) ⊗ₜ x)) =
-        (bilinearOfHom piece mul 0 i).app U
+          ((Stacks.PresheafOfModules.tensorSheafUnit
+            (𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))) (piece i)).app U
+              ((1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ⊗ₜ x)) =
+        (Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul 0 i).app U
           (((piece 0).unitHomEquiv one).eval U) x :=
       congrArg ((mul 0 i).val.app U)
         (Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit Osharp hO U
-          one (piece i) (1 : (toRingCat J Osharp).obj.obj U) x)
+          one (piece i) (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) x)
     have hR : ((λ_ (piece i)).hom ≫ eqToHom (congrArg piece (zero_add i).symm)).val.app U
-          ((PresheafOfModules.tensorSheafUnit
-            (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp))) (piece i)).app U
-              ((1 : (toRingCat J Osharp).obj.obj U) ⊗ₜ x)) =
+          ((Stacks.PresheafOfModules.tensorSheafUnit
+            (𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))) (piece i)).app U
+              ((1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ⊗ₜ x)) =
         (eqToHom (congrArg piece (zero_add i).symm)).val.app U x :=
       congrArg ((eqToHom (congrArg piece (zero_add i).symm)).val.app U)
         ((Stacks.TensorSheafWorld.leftUnitor_hom_val_app_tensorSheafUnit Osharp hO
-          (piece i) U (1 : (toRingCat J Osharp).obj.obj U) x).trans (one_smul _ x))
+          (piece i) U (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) x).trans (one_smul _ x))
     refine HEq.trans (heq_of_eq (hL.symm.trans ((congrArg
-      (fun ψ : 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)) ⊗ piece i ⟶ piece (0 + i) ↦
-        ψ.val.app U ((PresheafOfModules.tensorSheafUnit
-          (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp))) (piece i)).app U
-            ((1 : (toRingCat J Osharp).obj.obj U) ⊗ₜ x)))
+      (fun ψ : 𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ⊗ piece i ⟶ piece (0 + i) ↦
+        ψ.val.app U ((Stacks.PresheafOfModules.tensorSheafUnit
+          (𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))) (piece i)).app U
+            ((1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ⊗ₜ x)))
       (hone i)).trans hR))) ?_
     exact Stacks.TensorSheafWorld.heq_eqToHom_val_app piece (zero_add i).symm U x
   mul_one i U x := by
     have hL : (piece i ◁ one ≫ mul i 0).val.app U
-          ((PresheafOfModules.tensorSheafUnit (piece i)
-            (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))).app U
-              (x ⊗ₜ (1 : (toRingCat J Osharp).obj.obj U))) =
-        (bilinearOfHom piece mul i 0).app U x
+          ((Stacks.PresheafOfModules.tensorSheafUnit (piece i)
+            (𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)))).app U
+              (x ⊗ₜ (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U))) =
+        (Stacks.SheafOfModules.GradedAlgebra.bilinearOfHom piece mul i 0).app U x
           (((piece 0).unitHomEquiv one).eval U) :=
       congrArg ((mul i 0).val.app U)
         (Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit Osharp hO U
-          (piece i) one x (1 : (toRingCat J Osharp).obj.obj U))
+          (piece i) one x (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U))
     have hR : ((ρ_ (piece i)).hom ≫ eqToHom (congrArg piece (add_zero i).symm)).val.app U
-          ((PresheafOfModules.tensorSheafUnit (piece i)
-            (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))).app U
-              (x ⊗ₜ (1 : (toRingCat J Osharp).obj.obj U))) =
+          ((Stacks.PresheafOfModules.tensorSheafUnit (piece i)
+            (𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)))).app U
+              (x ⊗ₜ (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U))) =
         (eqToHom (congrArg piece (add_zero i).symm)).val.app U x :=
       congrArg ((eqToHom (congrArg piece (add_zero i).symm)).val.app U)
         ((Stacks.TensorSheafWorld.rightUnitor_hom_val_app_tensorSheafUnit Osharp hO
-          (piece i) U x (1 : (toRingCat J Osharp).obj.obj U)).trans (one_smul _ x))
+          (piece i) U x (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)).trans (one_smul _ x))
     refine HEq.trans (heq_of_eq (hL.symm.trans ((congrArg
-      (fun ψ : piece i ⊗ 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)) ⟶ piece (i + 0) ↦
-        ψ.val.app U ((PresheafOfModules.tensorSheafUnit (piece i)
-          (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))).app U
-            (x ⊗ₜ (1 : (toRingCat J Osharp).obj.obj U))))
+      (fun ψ : piece i ⊗ 𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ piece (i + 0) ↦
+        ψ.val.app U ((Stacks.PresheafOfModules.tensorSheafUnit (piece i)
+          (𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)))).app U
+            (x ⊗ₜ (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U))))
       (hone' i)).trans hR))) ?_
     exact Stacks.TensorSheafWorld.heq_eqToHom_val_app piece (add_zero i).symm U x
 
@@ -484,22 +484,22 @@ variable (hassoc : ∀ i j k : ℤ, mul i j ▷ piece k ≫ mul (i + j) k =
     (ρ_ (piece i)).hom ≫ eqToHom (congrArg piece (add_zero i).symm))
 
 /-- The homogeneous pieces of `ofMorphismData` are the given ones. -/
-theorem ofMorphismData_piece (i : ℤ) :
-    (ofMorphismData hO piece mul one hassoc hone hone').piece i = piece i :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ofMorphismData_piece (i : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.ofMorphismData hO piece mul one hassoc hone hone').piece i = piece i :=
   rfl
 
 /-- The multiplication of `ofMorphismData` on a pure tensor of local sections. -/
-theorem ofMorphismData_mul_app (i j : ℤ) (U : Cᵒᵖ) (x : (piece i).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ofMorphismData_mul_app (i j : ℤ) (U : Cᵒᵖ) (x : (piece i).val.obj U)
     (y : (piece j).val.obj U) :
-    ((ofMorphismData hO piece mul one hassoc hone hone').mul i j).app U x y =
+    ((Stacks.SheafOfModules.GradedAlgebra.ofMorphismData hO piece mul one hassoc hone hone').mul i j).app U x y =
       (mul i j).val.app U
-        ((PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) :=
+        ((Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) :=
   rfl
 
 /-- The global unit of `ofMorphismData` is the global section the given morphism corresponds
 to. -/
-theorem ofMorphismData_one :
-    (ofMorphismData hO piece mul one hassoc hone hone').one = (piece 0).unitHomEquiv one :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ofMorphismData_one :
+    (Stacks.SheafOfModules.GradedAlgebra.ofMorphismData hO piece mul one hassoc hone hone').one = (piece 0).unitHomEquiv one :=
   rfl
 
 end OfMorphismData
@@ -511,7 +511,7 @@ namespace Stacks.PullbackGradedAlgebra
 /-! ### The pullback of sheaves of modules is monoidal for the strict structure of Tag 01CA -/
 
 open Stacks.PullbackMonoidalSheaf Stacks.SheafOfModules.SliceRestriction
-open SheafOfModules.GradedAlgebra
+open _root_.SheafOfModules.GradedAlgebra
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
@@ -521,7 +521,7 @@ sheaf condition, and `CategoryTheory.Sheaf.toRingCat` of the structure sheaf. -/
 theorem structureSheaf_eq (Z : RingedSpace.{u, u}) :
     Stacks.SheafOfModules.TensorSheafification.structureSheaf Z.presheaf
       (structureSheafRing Z).property =
-      toRingCat (Opens.grothendieckTopology Z.carrier) Z.sheaf :=
+      CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Z.carrier) Z.sheaf :=
   rfl
 
 /-- The two names for the strict monoidal structure of Tag 01CA on sheaves of modules on a
@@ -591,7 +591,7 @@ noncomputable def pullbackStrictMonoidal : (pullbackFunctor f).Monoidal :=
 section Mul
 
 variable (A : SheafOfModules.GradedAlgebra.{u, u}
-  (toRingCat (Opens.grothendieckTopology Y.carrier) Y.sheaf))
+  (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) Y.sheaf))
 
 /-- **The multiplication of `f^*A`**: the multiplication of `A` in degrees `i` and `j`,
 conjugated by the tensorator of the monoidal pullback functor. -/
@@ -600,14 +600,14 @@ noncomputable def pullbackMul (i j : ℤ) :
       (pullbackFunctor f).obj (A.piece (i + j)) :=
   letI := pullbackStrictMonoidal f
   Stacks.MonoidalGraded.mapMul (F := pullbackFunctor f) (X := A.piece i) (Y := A.piece j)
-    (Z := A.piece (i + j)) (mulSheaf A i j)
+    (Z := A.piece (i + j)) (SheafOfModules.GradedAlgebra.mulSheaf A i j)
 
 /-- **The global unit of `f^*A`**, as a morphism `𝟙_ ⟶ f^*(A_0)`: the global unit of `A`,
 conjugated by the unit morphism of the monoidal pullback functor. -/
 noncomputable def pullbackOne : 𝟙_ (SheafOfModules.{u} (structureRingSheaf X)) ⟶
     (pullbackFunctor f).obj (A.piece 0) :=
   letI := pullbackStrictMonoidal f
-  Stacks.MonoidalGraded.mapOne (F := pullbackFunctor f) (X := A.piece 0) (oneHom A)
+  Stacks.MonoidalGraded.mapOne (F := pullbackFunctor f) (X := A.piece 0) (SheafOfModules.GradedAlgebra.oneHom A)
 
 variable (hY : Presheaf.IsSheaf (Opens.grothendieckTopology Y.carrier)
   (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Y.sheaf.obj))
@@ -626,14 +626,14 @@ theorem pullbackMul_assoc (i j k : ℤ) :
             eqToHom (congrArg (fun n ↦ (pullbackFunctor f).obj (A.piece n))
               (add_assoc i j k).symm) := by
   let _ := pullbackStrictMonoidal f
-  refine (Stacks.MonoidalGraded.mapMul_assoc (pullbackFunctor f) (mulSheaf A i j)
-    (mulSheaf A j k) (mulSheaf A (i + j) k)
-    (mulSheaf A i (j + k) ≫ eqToHom (congrArg A.piece (add_assoc i j k).symm))
+  refine (Stacks.MonoidalGraded.mapMul_assoc (pullbackFunctor f) (SheafOfModules.GradedAlgebra.mulSheaf A i j)
+    (SheafOfModules.GradedAlgebra.mulSheaf A j k) (SheafOfModules.GradedAlgebra.mulSheaf A (i + j) k)
+    (SheafOfModules.GradedAlgebra.mulSheaf A i (j + k) ≫ eqToHom (congrArg A.piece (add_assoc i j k).symm))
     (Stacks.TensorSheafWorld.mulSheaf_assoc Y.sheaf hY A i j k)).trans ?_
   refine congrArg (fun ϑ ↦ (α_ ((pullbackFunctor f).obj (A.piece i))
       ((pullbackFunctor f).obj (A.piece j)) ((pullbackFunctor f).obj (A.piece k))).hom ≫
     (pullbackFunctor f).obj (A.piece i) ◁ pullbackMul f A j k ≫ ϑ) ?_
-  exact (Stacks.MonoidalGraded.mapMul_comp (pullbackFunctor f) (mulSheaf A i (j + k))
+  exact (Stacks.MonoidalGraded.mapMul_comp (pullbackFunctor f) (SheafOfModules.GradedAlgebra.mulSheaf A i (j + k))
     (eqToHom (congrArg A.piece (add_assoc i j k).symm))).trans
     (congrArg (fun ϑ ↦ pullbackMul f A i (j + k) ≫ ϑ)
       (eqToHom_map (pullbackFunctor f) (congrArg A.piece (add_assoc i j k).symm)))
@@ -647,8 +647,8 @@ theorem pullbackOne_mul (i : ℤ) :
         eqToHom (congrArg (fun n ↦ (pullbackFunctor f).obj (A.piece n)) (zero_add i).symm) := by
   let _ := pullbackStrictMonoidal f
   simpa only [pullbackOne, pullbackMul, eqToHom_map] using
-    Stacks.MonoidalGraded.mapOne_mul (pullbackFunctor f) (oneHom A) (mulSheaf A 0 i)
-      (eqToHom (congrArg A.piece (zero_add i).symm)) (mulSheaf_one_mul A hY i)
+    Stacks.MonoidalGraded.mapOne_mul (pullbackFunctor f) (SheafOfModules.GradedAlgebra.oneHom A) (SheafOfModules.GradedAlgebra.mulSheaf A 0 i)
+      (eqToHom (congrArg A.piece (zero_add i).symm)) (SheafOfModules.GradedAlgebra.mulSheaf_one_mul A hY i)
 
 /-- **The global unit of `f^*A` is a right identity**, as an equality of morphisms. This is
 `SheafOfModules.GradedAlgebra.mulSheaf_mul_one` transported along the monoidal pullback
@@ -659,8 +659,8 @@ theorem pullbackMul_one (i : ℤ) :
         eqToHom (congrArg (fun n ↦ (pullbackFunctor f).obj (A.piece n)) (add_zero i).symm) := by
   let _ := pullbackStrictMonoidal f
   simpa only [pullbackOne, pullbackMul, eqToHom_map] using
-    Stacks.MonoidalGraded.mapMul_one (pullbackFunctor f) (oneHom A) (mulSheaf A i 0)
-      (eqToHom (congrArg A.piece (add_zero i).symm)) (mulSheaf_mul_one A hY i)
+    Stacks.MonoidalGraded.mapMul_one (pullbackFunctor f) (SheafOfModules.GradedAlgebra.oneHom A) (SheafOfModules.GradedAlgebra.mulSheaf A i 0)
+      (eqToHom (congrArg A.piece (add_zero i).symm)) (SheafOfModules.GradedAlgebra.mulSheaf_mul_one A hY i)
 
 /-! ### The sheaf of graded algebras `f^*A` -/
 
@@ -671,7 +671,7 @@ This is `SheafOfModules.GradedAlgebra.ofMorphismData` applied to the three trans
 morphism-level identities. -/
 noncomputable def pullbackGradedAlgebra :
     SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf X) :=
-  ofMorphismData (Osharp := X.sheaf) (structureSheafRing X).property
+  SheafOfModules.GradedAlgebra.ofMorphismData (Osharp := X.sheaf) (structureSheafRing X).property
     (fun n ↦ (pullbackFunctor f).obj (A.piece n)) (pullbackMul f A) (pullbackOne f A)
     (pullbackMul_assoc f A hY) (pullbackOne_mul f A hY) (pullbackMul_one f A hY)
 

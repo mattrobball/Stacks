@@ -189,7 +189,7 @@ theorem hasGenericDecomposition_specMap_C (C : ChowSituation.{u}) (R : CommRingC
     obtain ⟨s, hs0, hws, hdiv⟩ := exists_principalCycle_polyBasicOpen_eq_single w hcomap hw0
     set D := polyBasicOpen s with hD
     have : Nonempty D := ⟨⟨w, hws⟩⟩
-    have : IsIntegral D.toScheme := isIntegral_of_isOpenImmersion D.ι
+    have : AlgebraicGeometry.IsIntegral D.toScheme := isIntegral_of_isOpenImmersion D.ι
     have : IsLocallyNoetherian D.toScheme :=
       LocallyOfFiniteType.isLocallyNoetherian (D.ι ≫ q ≫ sR)
     obtain ⟨g, hg0, hgdiv⟩ := hdiv
@@ -336,7 +336,7 @@ theorem genericDecompositionHolds_one (C : ChowSituation.{u}) (k : ℤ) :
     rw [relativeDimension_eq_of_isOpenImmersion C _ _ _ hmA2, hw2, hdim1]
   -- the affine open `V` is `Spec R`, and `𝔸¹_V` is `Spec R[X]`
   have : Nonempty U.toScheme := ⟨pU.base w1⟩
-  have : IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
   have : Nonempty V := ⟨⟨_, hw1V⟩⟩
   set R : CommRingCat.{u} := Γ(U.toScheme, V) with hR
   have : IsDomain R := IsIntegral.component_integral V

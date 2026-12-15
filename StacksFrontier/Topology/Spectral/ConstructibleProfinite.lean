@@ -55,11 +55,12 @@ separating them.
 
 @[expose] public section
 
-open Topology TopologicalSpace
+namespace Stacks
+open _root_.Topology TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
-open WithConstructibleTopology in
+open _root_.WithConstructibleTopology in
 /-- The total separation part: a quasi-compact open `V` separating the two underlying points of
 `X` is clopen for the constructible topology, so `ofConstructible ⁻¹' V` and its complement
 separate the two points of `WithConstructibleTopology X` in the strong sense. -/
@@ -69,19 +70,19 @@ instance totallySeparatedSpace_withConstructibleTopology
     TotallySeparatedSpace (WithConstructibleTopology X) := by
   refine ⟨fun x _ y _ hxy ↦ ?_⟩
   obtain ⟨U, hU, hUxor⟩ := exists_isOpen_xor_mem (X := X)
-    (show ofConstructible x ≠ ofConstructible y from fun h => hxy (ofConstructible.injective h))
+    (show WithConstructibleTopology.ofConstructible x ≠ WithConstructibleTopology.ofConstructible y from fun h => hxy (WithConstructibleTopology.ofConstructible.injective h))
   rcases hUxor with ⟨hxU, hyU⟩ | ⟨hyU, hxU⟩
   · obtain ⟨V, hV, hxV, hyV⟩ := exists_isClopen_constructibleTopology_of_mem_isOpen hU hxU hyU
-    exact ⟨ofConstructible ⁻¹' V, ofConstructible ⁻¹' Vᶜ,
-      isOpen_preimage_ofConstructible.mpr hV.2,
-      isOpen_preimage_ofConstructible.mpr (@IsClopen.compl X (constructibleTopology X) V hV).2,
-      hxV, hyV, fun z _ => (Classical.em (ofConstructible z ∈ V)).imp id id,
+    exact ⟨WithConstructibleTopology.ofConstructible ⁻¹' V, WithConstructibleTopology.ofConstructible ⁻¹' Vᶜ,
+      WithConstructibleTopology.isOpen_preimage_ofConstructible.mpr hV.2,
+      WithConstructibleTopology.isOpen_preimage_ofConstructible.mpr (@IsClopen.compl X (constructibleTopology X) V hV).2,
+      hxV, hyV, fun z _ => (Classical.em (WithConstructibleTopology.ofConstructible z ∈ V)).imp id id,
       disjoint_compl_right.preimage _⟩
   · obtain ⟨V, hV, hyV, hxV⟩ := exists_isClopen_constructibleTopology_of_mem_isOpen hU hyU hxU
-    exact ⟨ofConstructible ⁻¹' Vᶜ, ofConstructible ⁻¹' V,
-      isOpen_preimage_ofConstructible.mpr (@IsClopen.compl X (constructibleTopology X) V hV).2,
-      isOpen_preimage_ofConstructible.mpr hV.2,
-      hxV, hyV, fun z _ => (Classical.em (ofConstructible z ∈ V)).symm.imp id id,
+    exact ⟨WithConstructibleTopology.ofConstructible ⁻¹' Vᶜ, WithConstructibleTopology.ofConstructible ⁻¹' V,
+      WithConstructibleTopology.isOpen_preimage_ofConstructible.mpr (@IsClopen.compl X (constructibleTopology X) V hV).2,
+      WithConstructibleTopology.isOpen_preimage_ofConstructible.mpr hV.2,
+      hxV, hyV, fun z _ => (Classical.em (WithConstructibleTopology.ofConstructible z ∈ V)).symm.imp id id,
       disjoint_compl_left.preimage _⟩
 
 /-- Totally disconnected follows from totally separated. -/
@@ -102,3 +103,4 @@ theorem withConstructibleTopology_t2_totallyDisconnected_compact (X : Type*) [To
   ⟨inferInstance, inferInstance, inferInstance⟩
 
 add_to_ega "IV 1.9.15" "(iii) suff., spectral" compactSpace_withConstructibleTopology
+end Stacks

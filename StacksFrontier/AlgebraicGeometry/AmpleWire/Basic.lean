@@ -165,31 +165,31 @@ attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
   Stacks.SheafInternalHom.braidedCategory
 
 /-- A sheaf of modules isomorphic to the structure sheaf is invertible. -/
-theorem isInvertible_of_iso_unit (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
-    (e : L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) : IsInvertible 𝒪 h𝒪 L :=
-  (isInvertible_iff_isEquivalence_tensorLeft 𝒪 h𝒪 L).mpr
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isInvertible_of_iso_unit (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+    (e : L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L :=
+  (Stacks.AlgebraicGeometry.SheafOfModules.isInvertible_iff_isEquivalence_tensorLeft 𝒪 h𝒪 L).mpr
     (Stacks.TensorPowers.isEquivalence_tensorLeft_of_iso_unit e)
 
 /-- **The structure sheaf, as a module over itself, is invertible.** -/
-instance isInvertible_unit :
-    IsInvertible 𝒪 h𝒪 (_root_.SheafOfModules.unit (structureSheaf 𝒪 h𝒪)) :=
-  isInvertible_of_iso_unit 𝒪 h𝒪 _ (unitIso 𝒪 h𝒪).symm
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.isInvertible_unit :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 (_root_.SheafOfModules.unit (structureSheaf 𝒪 h𝒪)) :=
+  Stacks.AlgebraicGeometry.SheafOfModules.isInvertible_of_iso_unit 𝒪 h𝒪 _ (Stacks.AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).symm
 
 /-- The chosen tensor inverse of a sheaf of modules isomorphic to the structure sheaf is itself
 isomorphic to the structure sheaf: its defining isomorphism `L ⊗ L⁻¹ ≅ 𝒪` becomes
 `𝒪 ⊗ L⁻¹ ≅ 𝒪`, and a unitor finishes. -/
-noncomputable def tensorInvIsoUnit (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
-    [IsInvertible 𝒪 h𝒪 L] (e : L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) :
-    tensorInv 𝒪 h𝒪 L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
-  (λ_ (tensorInv 𝒪 h𝒪 L)).symm ≪≫ whiskerRightIso e.symm (tensorInv 𝒪 h𝒪 L) ≪≫
-    tensorInvMulIso 𝒪 h𝒪 L
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorInvIsoUnit (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L] (e : L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) :
+    Stacks.AlgebraicGeometry.SheafOfModules.tensorInv 𝒪 h𝒪 L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
+  (λ_ (Stacks.AlgebraicGeometry.SheafOfModules.tensorInv 𝒪 h𝒪 L)).symm ≪≫ whiskerRightIso e.symm (Stacks.AlgebraicGeometry.SheafOfModules.tensorInv 𝒪 h𝒪 L) ≪≫
+    Stacks.AlgebraicGeometry.SheafOfModules.tensorInvMulIso 𝒪 h𝒪 L
 
 /-- **Every integer tensor power of a sheaf of modules isomorphic to the structure sheaf is
 isomorphic to the structure sheaf.** -/
-noncomputable def tensorPowIsoUnit (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
-    [IsInvertible 𝒪 h𝒪 L] (e : L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)))
-    (n : ℤ) : tensorPow 𝒪 h𝒪 L n ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
-  Stacks.TensorPowers.intTensorPowIsoUnit e (tensorInvIsoUnit 𝒪 h𝒪 L e) n
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPowIsoUnit (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L] (e : L ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)))
+    (n : ℤ) : Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L n ≅ 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
+  Stacks.TensorPowers.intTensorPowIsoUnit e (Stacks.AlgebraicGeometry.SheafOfModules.tensorInvIsoUnit 𝒪 h𝒪 L e) n
 
 end Unit
 
@@ -197,17 +197,17 @@ end AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.Ample
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 
 /-- Invertibility of an `𝒪_X`-module on a scheme: the repository's `IsInvertible` with the sheaf
 condition on the structure presheaf of rings supplied. Deliberately an `abbrev`, so that an
 instance proved in either spelling is found in the other. -/
 abbrev IsInvertibleModule (X : Scheme.{u}) (L : X.Modules) : Prop :=
-  IsInvertible X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L
+  AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L
 
 /-- `𝒪_X` is an invertible `𝒪_X`-module. -/
 instance isInvertibleModule_unit (X : Scheme.{u}) : IsInvertibleModule X (unitModule X) :=
-  isInvertible_unit X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)
+  AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)
 
 variable (X : Scheme.{u}) (L : X.Modules) [IsInvertibleModule X L]
 
@@ -215,15 +215,15 @@ variable (X : Scheme.{u}) (L : X.Modules) [IsInvertibleModule X L]
 family `ℤ → X.Modules`. This is the family that `Stacks.Ample.IsAmpleForPowers` was written to
 be instantiated at. -/
 noncomputable def tensorPowModule (n : ℤ) : X.Modules :=
-  tensorPow X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L n
+  AlgebraicGeometry.SheafOfModules.tensorPow X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L n
 
 /-- The first tensor power is `L`. -/
 noncomputable def tensorPowModuleOneIso : tensorPowModule X L 1 ≅ L :=
-  tensorPowOneIso X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L
+  AlgebraicGeometry.SheafOfModules.tensorPowOneIso X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L
 
 /-- The zeroth tensor power is `𝒪_X`. -/
 noncomputable def tensorPowModuleZeroIso : tensorPowModule X L 0 ≅ unitModule X :=
-  tensorPowZeroIso X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L
+  AlgebraicGeometry.SheafOfModules.tensorPowZeroIso X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L
 
 /-- **The addition law for the powers**, `L ^⊗ n ⊗ L ^⊗ m ≅ L ^⊗ (n + m)`, in the tensor-product
 spelling that needs no monoidal instance to state. This is what makes
@@ -236,13 +236,13 @@ noncomputable def tensorPowModuleAddIso (n m : ℤ) :
           ((Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X))⟩).obj
         ((tensorPowModule X L n))).obj ((tensorPowModule X L m))) ≅
       tensorPowModule X L (n + m) :=
-  tensorPowAddIsoSheaf X.presheaf
+  AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf X.presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L n m
 
 /-- Every tensor power of an invertible `𝒪_X`-module is invertible. -/
 instance isInvertibleModule_tensorPowModule (n : ℤ) :
     IsInvertibleModule X (tensorPowModule X L n) :=
-  isInvertible_tensorPow X.presheaf
+  AlgebraicGeometry.SheafOfModules.isInvertible_tensorPow X.presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) L n
 
 /-- **Stacks Tag 01PS.** An invertible `𝒪_X`-module `L` is *ample* when `X` is quasi-compact and
@@ -324,14 +324,14 @@ attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
 noncomputable def unitModuleIsoTensorUnit (Y : Scheme.{u}) :
     unitModule Y ≅ 𝟙_ (SheafOfModules.{u}
       (structureSheaf Y.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf Y))) :=
-  (unitIso Y.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf Y)).symm
+  (AlgebraicGeometry.SheafOfModules.unitIso Y.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf Y)).symm
 
 /-- **Every tensor power of `𝒪_X` is `𝒪_X`**, which is what Stacks Tag 01QE uses silently when
 it says that the ampleness condition for `𝒪_X` is about global sections of `𝒪_X`. -/
 noncomputable def unitTensorPowIso (Y : Scheme.{u}) (n : ℤ) :
     unitModule Y ≅ tensorPowModule Y (unitModule Y) n :=
   unitModuleIsoTensorUnit Y ≪≫
-    (tensorPowIsoUnit Y.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf Y)
+    (AlgebraicGeometry.SheafOfModules.tensorPowIsoUnit Y.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf Y)
       (unitModule Y) (unitModuleIsoTensorUnit Y) n).symm
 
 end Monoidal

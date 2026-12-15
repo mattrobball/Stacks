@@ -70,6 +70,7 @@ them, while `CategoryTheory.ObjectProperty.ι` lands in the former.
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -77,8 +78,9 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The structure sheaf `𝒪_S` of the ringed site `(S_Zar, 𝒪_S)`, which is
 `AlgebraicGeometry.Scheme.ringCatSheaf` read at the site of opens of `S` rather than at
@@ -183,3 +185,4 @@ public noncomputable def fullyFaithfulAssociatedModuleQcohOfIdentity :
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

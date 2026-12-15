@@ -68,16 +68,18 @@ them) `h03DW` as hypotheses; the attribute for Stacks 03M1 is on
 * [Stacks Project, Tag 01IE](https://stacks.math.columbia.edu/tag/01IE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -122,7 +124,7 @@ theorem exact_val_app_of_isKernelIso {K M N : SheafOfModules.{m} R} {ι : K ⟶ 
     rw [val_app_eq_of_isKernelIso e he X w]
     exact (exact_kernel_ι_val_app b X _).mpr ⟨_, rfl⟩
 
-variable [Balanced (SheafOfModules.{m} R)]
+variable [CategoryTheory.Balanced (SheafOfModules.{m} R)]
 
 /-- The canonical identification of the left term of a short exact sequence of sheaves of
 modules with the kernel of its right-hand map, available because the category is balanced. -/
@@ -148,6 +150,7 @@ theorem exact_val_app_of_shortExact {T : ShortComplex (SheafOfModules.{m} R)}
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The commutative-algebra step for the middle term -/
 
@@ -189,7 +192,7 @@ theorem bijective_baseChange_of_shortExact_middle
 
 /-! ### The base change criterion along a short exact sequence -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- Let
@@ -219,7 +222,7 @@ soon as the other two terms are, provided `T.g` is surjective on the sections ov
 theorem isCartesianOnAffineCharts_shortExact_X₂
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
     (hg : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective (T.g.val.app (op U)))
     (h₁ : IsCartesianOnAffineCharts T.X₁) (h₃ : IsCartesianOnAffineCharts T.X₃) :
     IsCartesianOnAffineCharts T.X₂ :=
@@ -232,7 +235,7 @@ soon as the other two terms are, provided `T.g` is surjective on the sections ov
 theorem isCartesianOnAffineCharts_shortExact_X₃
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
     (hg : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective (T.g.val.app (op U)))
     (h₁ : IsCartesianOnAffineCharts T.X₁) (h₂ : IsCartesianOnAffineCharts T.X₂) :
     IsCartesianOnAffineCharts T.X₃ :=
@@ -247,13 +250,13 @@ cartesian on affine charts (`h03DX`, Stacks 03DX(2)): the kernel term of a short
 theorem isQuasicoherent_left_of_shortExact
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
     (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G)
-    [T.X₂.IsQuasicoherentOnSite] [T.X₃.IsQuasicoherentOnSite] :
-    T.X₁.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_shortExact_X₁ T hT
-      (h03DX T.X₂ ‹T.X₂.IsQuasicoherentOnSite›)
-      (h03DX T.X₃ ‹T.X₃.IsQuasicoherentOnSite›))
+      (h03DX T.X₂ ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)›)
+      (h03DX T.X₃ ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)›))
 
 /-- Stacks 03M1 for short exact sequences, middle term, given that quasi-coherent modules are
 cartesian on affine charts (`h03DX`, Stacks 03DX(2)) and that `T.g` is surjective on the sections
@@ -262,16 +265,16 @@ over every affine étale chart (`h03DW`, Stacks 03DW): an extension of quasi-coh
 theorem isQuasicoherent_middle_of_shortExact
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
     (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G)
     (h03DW : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective (T.g.val.app (op U)))
-    [T.X₁.IsQuasicoherentOnSite] [T.X₃.IsQuasicoherentOnSite] :
-    T.X₂.IsQuasicoherentOnSite :=
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_shortExact_X₂ T hT h03DW
-      (h03DX T.X₁ ‹T.X₁.IsQuasicoherentOnSite›)
-      (h03DX T.X₃ ‹T.X₃.IsQuasicoherentOnSite›))
+      (h03DX T.X₁ ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)›)
+      (h03DX T.X₃ ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)›))
 
 /-- Stacks 03M1 for short exact sequences, right term, given that quasi-coherent modules are
 cartesian on affine charts (`h03DX`, Stacks 03DX(2)) and that `T.g` is surjective on the sections
@@ -280,17 +283,18 @@ of `𝒪_F`-modules on an algebraic space is quasi-coherent if the other two ter
 theorem isQuasicoherent_right_of_shortExact
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
     (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G)
     (h03DW : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective (T.g.val.app (op U)))
-    [T.X₁.IsQuasicoherentOnSite] [T.X₂.IsQuasicoherentOnSite] :
-    T.X₃.IsQuasicoherentOnSite :=
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_shortExact_X₃ T hT h03DW
-      (h03DX T.X₁ ‹T.X₁.IsQuasicoherentOnSite›)
-      (h03DX T.X₂ ‹T.X₂.IsQuasicoherentOnSite›))
+      (h03DX T.X₁ ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)›)
+      (h03DX T.X₂ ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)›))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

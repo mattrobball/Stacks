@@ -47,13 +47,13 @@ the cohomology maps are, and a morphism of a derived category all of whose cohom
 isomorphisms is an isomorphism. -/
 theorem isIso_of_isIso_smallEtaleDerivedStalkAb {Z : Scheme.{u}}
     {M N : smallEtaleDerivedCategory Z} (φ : M ⟶ N)
-    (h : ∀ z : GeometricPoint Z, IsIso ((smallEtaleDerivedStalkAb z.hom).map φ)) : IsIso φ := by
+    (h : ∀ z : AlgebraicGeometry.GeometricPoint Z, IsIso ((smallEtaleDerivedStalkAb z.hom).map φ)) : IsIso φ := by
   rw [DerivedCategory.isIso_iff]
   intro n
   rw [isIso_iff_forall_isIso_smallEtaleStalkAb]
   intro z
   have := h z
-  exact ((smallEtaleStalkAb z.hom).isIso_mapDerivedCategory_map_iff φ).1 this n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (smallEtaleStalkAb z.hom) φ)).1 this n
 
 end Stacks.EtaleCohomology
 

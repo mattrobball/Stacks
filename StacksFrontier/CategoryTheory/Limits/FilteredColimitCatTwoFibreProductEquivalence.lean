@@ -69,11 +69,13 @@ collapsed by `exact` with `CategoryTheory.Cat.eqToHom_conj_assoc` and its varian
 * [Stacks Project, Tag 0CMS](https://stacks.math.columbia.edu/tag/0CMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe t u v w
 
@@ -104,21 +106,21 @@ variable (H : 𝒳 ⥤ 𝒵) (I : 𝒴 ⥤ 𝒵) (L : 𝒳 ⥤ 𝒜) (K : 𝒴 �
 product. -/
 @[simp]
 lemma categoricalPullback_mapEq_obj_fst (R : CategoricalPullback H I) :
-    ((CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj R).fst =
+    ((Limits.CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj R).fst =
       L.obj R.fst := rfl
 
 /-- The second component of the image of an object under the functoriality of the 2-fibre
 product. -/
 @[simp]
 lemma categoricalPullback_mapEq_obj_snd (R : CategoricalPullback H I) :
-    ((CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj R).snd =
+    ((Limits.CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj R).snd =
       K.obj R.snd := rfl
 
 /-- The structural isomorphism of the image of an object under the functoriality of the 2-fibre
 product built from two strictly commuting squares, with its two 2-cells written as
 transports. -/
 lemma categoricalPullback_mapEq_obj_iso_hom (R : CategoricalPullback H I) :
-    ((CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj R).iso.hom =
+    ((Limits.CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj R).iso.hom =
       eqToHom (Functor.congr_obj hHM R.fst).symm ≫ M.map R.iso.hom ≫
         eqToHom (Functor.congr_obj hKG R.snd).symm := by
   change (eqToIso hHM).inv.app R.fst ≫ M.map R.iso.hom ≫ (eqToIso hKG).inv.app R.snd = _
@@ -132,8 +134,8 @@ source have the same image under the functor filling the squares. -/
 lemma categoricalPullback_mapEq_hom_w_iff
     {P Q : CategoricalPullback H I} (cX : P.fst ⟶ Q.fst) (cZ : P.snd ⟶ Q.snd) :
     (F.map (L.map cX) : F.obj (L.obj P.fst) ⟶ F.obj (L.obj Q.fst)) ≫
-          ((CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj Q).iso.hom =
-        ((CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj P).iso.hom ≫
+          ((Limits.CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj Q).iso.hom =
+        ((Limits.CategoricalPullback.map H I L K M F G (eqToIso hKG) (eqToIso hHM)).obj P).iso.hom ≫
           (G.map (K.map cZ) : G.obj (K.obj P.snd) ⟶ G.obj (K.obj Q.snd)) ↔
       M.map (H.map cX ≫ Q.iso.hom) = M.map (P.iso.hom ≫ I.map cZ) := by
   dsimp only [categoricalPullback_mapEq_obj_fst, categoricalPullback_mapEq_obj_snd,
@@ -472,11 +474,11 @@ lemma exists_stage_iso_of_colimit (W : J ⥤ Cat.{max u v w, max u v w}) [HasCol
     hg'.trans (eqToHom_conj_assoc _ _ _ _ _ _ _)
   have h₁ : (colimit.ι W k₂).toFunctor.map ((W.map r₂).toFunctor.map g ≫ g') =
       (colimit.ι W k₂).toFunctor.map (𝟙 _) := by
-    rw [Functor.map_comp, hG, hG', Functor.map_id]
+    rw [Functor.map_comp, hG, hG', CategoryTheory.Functor.map_id]
     exact eqToHom_conj_comp_self (A p) (A q).symm n.hom n.inv n.hom_inv_id
   have h₂ : (colimit.ι W k₂).toFunctor.map (g' ≫ (W.map r₂).toFunctor.map g) =
       (colimit.ι W k₂).toFunctor.map (𝟙 _) := by
-    rw [Functor.map_comp, hG, hG', Functor.map_id]
+    rw [Functor.map_comp, hG, hG', CategoryTheory.Functor.map_id]
     exact eqToHom_conj_comp_self (A q) (A p).symm n.inv n.hom n.inv_hom_id
   obtain ⟨k, t, H₁, H₂⟩ := exists_common_stage_map_eq₂.{u, v, w} W W _ _ _ _ h₁ h₂
   have E (x : W.obj j) : (W.map (r₁ ≫ r₂ ≫ t)).toFunctor.obj x =
@@ -493,8 +495,8 @@ lemma exists_stage_iso_of_colimit (W : J ⥤ Cat.{max u v w, max u v w}) [HasCol
   refine ⟨k, r₁ ≫ r₂ ≫ t, eqToIso (E p) ≪≫
     { hom := (W.map t).toFunctor.map ((W.map r₂).toFunctor.map g)
       inv := (W.map t).toFunctor.map g'
-      hom_inv_id := by rw [← Functor.map_comp, H₁, Functor.map_id]
-      inv_hom_id := by rw [← Functor.map_comp, H₂, Functor.map_id] } ≪≫
+      hom_inv_id := by rw [← Functor.map_comp, H₁, CategoryTheory.Functor.map_id]
+      inv_hom_id := by rw [← Functor.map_comp, H₂, CategoryTheory.Functor.map_id] } ≪≫
     eqToIso (E q).symm, ?_⟩
   change (colimit.ι W k).toFunctor.map (eqToHom (E p) ≫
     (W.map t).toFunctor.map ((W.map r₂).toFunctor.map g) ≫ eqToHom (E q).symm) = _
@@ -668,3 +670,4 @@ end Equivalence
 end CategoryTheory.Cat
 
 end
+end Stacks

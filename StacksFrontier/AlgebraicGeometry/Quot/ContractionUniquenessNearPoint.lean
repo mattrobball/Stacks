@@ -40,11 +40,11 @@ namespace AlgebraicGeometry.Space
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibre of a base change over a point factoring through it.** If `P = P₁ ≫ P₂`, the base
 change along `P₁` of the base change of `h` along `P₂` is the base change of `h` along `P`. -/
-theorem exists_iso_pullback_pullback_of_comp {Z T T₁ T₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_pullback_pullback_of_comp {Z T T₁ T₂ : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (h : Z ⟶ T) (P₁ : T₁ ⟶ T₂) (P₂ : T₂ ⟶ T) (P : T₁ ⟶ T) (hP : P₁ ≫ P₂ = P) :
     ∃ τ : pullback (pullback.snd h P₂) P₁ ≅ pullback h P,
       τ.hom ≫ pullback.fst h P = pullback.fst _ _ ≫ pullback.fst _ _ ∧
@@ -59,42 +59,42 @@ end General
 
 section Integers
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains Stacks.AlgebraicGeometry.integerBase}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ
 
 /-- The spectrum of the residue field of a point `s` of a scheme `S` of the site. -/
-abbrev pointFieldObject (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    BigFppfOver B integerBase hZ :=
-  integerSiteObject B hZ (B.residueField_spec_contains S.left.property s)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.pointFieldObject (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ :=
+  Stacks.AlgebraicGeometry.integerSiteObject B hZ (B.residueField_spec_contains S.left.property s)
 
 /-- The point `Spec κ(s) ⟶ S`. -/
-def pointFieldMap (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    pointFieldObject S s ⟶ S :=
+def _root_.Stacks.AlgebraicGeometry.Space.pointFieldMap (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    Stacks.AlgebraicGeometry.Space.pointFieldObject S s ⟶ S :=
   Over.homMk (ObjectProperty.homMk (((𝒯).obj S).fromSpecResidueField s))
     (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
 
 /-- The spectrum `Spec 𝒪_{S,s}` of the local ring of `S` at `s`. -/
-abbrev localSchemeObject (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    BigFppfOver B integerBase hZ :=
-  integerSiteObject B hZ (B.contains_spec_stalk_of_contains S.left.property s)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.localSchemeObject (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ :=
+  Stacks.AlgebraicGeometry.integerSiteObject B hZ (B.contains_spec_stalk_of_contains S.left.property s)
 
 /-- The canonical morphism `Spec 𝒪_{S,s} ⟶ S`. -/
-def localSchemeMap (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    localSchemeObject S s ⟶ S :=
+def _root_.Stacks.AlgebraicGeometry.Space.localSchemeMap (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    Stacks.AlgebraicGeometry.Space.localSchemeObject S s ⟶ S :=
   Over.homMk (ObjectProperty.homMk (((𝒯).obj S).fromSpecStalk s))
     (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
 
 /-- The closed point `Spec κ(s) ⟶ Spec 𝒪_{S,s}`. -/
-abbrev localSchemeClosedPoint (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    pointFieldObject S s ⟶ localSchemeObject S s :=
-  integerSiteMap B hZ _ _ (Spec.map (((𝒯).obj S).residue s))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    Stacks.AlgebraicGeometry.Space.pointFieldObject S s ⟶ Stacks.AlgebraicGeometry.Space.localSchemeObject S s :=
+  Stacks.AlgebraicGeometry.integerSiteMap B hZ _ _ (Spec.map (((𝒯).obj S).residue s))
 
 /-- The closed point `Spec κ(s) ⟶ Spec 𝒪_{S,s}` followed by `Spec 𝒪_{S,s} ⟶ S` is the point
 `Spec κ(s) ⟶ S`. -/
-theorem localSchemeClosedPoint_localSchemeMap (S : BigFppfOver B integerBase hZ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint_localSchemeMap (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)
     (s : (𝒯).obj S) :
-    localSchemeClosedPoint S s ≫ localSchemeMap S s = pointFieldMap S s := by
+    Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s ≫ Stacks.AlgebraicGeometry.Space.localSchemeMap S s = Stacks.AlgebraicGeometry.Space.pointFieldMap S s := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
   change Spec.map (((𝒯).obj S).residue s) ≫ ((𝒯).obj S).fromSpecStalk s =
@@ -102,21 +102,21 @@ theorem localSchemeClosedPoint_localSchemeMap (S : BigFppfOver B integerBase hZ)
   rfl
 
 /-- The base change of an algebraic space along a morphism of the site is an algebraic space. -/
-private theorem isAlgebraicSpace_pullback_yoneda {S U : BigFppfOver B integerBase hZ}
-    (j : U ⟶ S) {Y : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (g : Y ⟶ yoneda.obj S)
-    (hY : IsAlgebraicSpace B integerBase hZ Y) :
-    IsAlgebraicSpace B integerBase hZ (pullback g (yoneda.map j)) :=
-  isAlgebraicSpace_pullback B integerBase hZ _ _ hY (isAlgebraicSpace_yoneda B integerBase hZ U)
-    (isAlgebraicSpace_yoneda B integerBase hZ S)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda {S U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    (j : U ⟶ S) {Y : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} (g : Y ⟶ yoneda.obj S)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ Y) :
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ (pullback g (yoneda.map j)) :=
+  Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B Stacks.AlgebraicGeometry.integerBase hZ _ _ hY (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ U)
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ S)
 
 /-- The base change of a morphism of finite presentation along a morphism of the site is of finite
 presentation. -/
-private theorem isFinitePresentation_snd_pullback_yoneda {S U : BigFppfOver B integerBase hZ}
-    (j : U ⟶ S) {Y : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
-    (hY : IsAlgebraicSpace B integerBase hZ Y) (hg : IsFinitePresentation B integerBase hZ g) :
-    IsFinitePresentation B integerBase hZ (pullback.snd g (yoneda.map j)) :=
-  isFinitePresentation_of_isPullback B integerBase hZ (isAlgebraicSpace_pullback_yoneda j g hY) hY
-    (isAlgebraicSpace_yoneda B integerBase hZ U) (isAlgebraicSpace_yoneda B integerBase hZ S)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentation_snd_pullback_yoneda {S U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    (j : U ⟶ S) {Y : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ Y) (hg : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ g) :
+    Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ (pullback.snd g (yoneda.map j)) :=
+  Stacks.AlgebraicGeometry.Space.isFinitePresentation_of_isPullback B Stacks.AlgebraicGeometry.integerBase hZ (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda j g hY) hY
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ S)
     (IsPullback.of_hasPullback _ _) hg
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
@@ -126,86 +126,86 @@ to `Spec 𝒪_{S,s}` are isomorphic, compatibly with the `cᵢ` and with the giv
 fibres over `s`. This is the local case
 `AlgebraicGeometry.Space.exists_iso_of_closedFibre_of_isLocalRing_of_siteObject`, the fibres over
 the closed point of `Spec 𝒪_{S,s}` being the fibres over `s`. -/
-theorem exists_iso_stalk_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S)
-    {X Y₁ Y₂ : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B integerBase hZ X) (hY₁ : IsAlgebraicSpace B integerBase hZ Y₁)
-    (hY₂ : IsAlgebraicSpace B integerBase hZ Y₂)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_stalk_of_iso_fibre (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S)
+    {X Y₁ Y₂ : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u}
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ X) (hY₁ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ Y₁)
+    (hY₂ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ Y₂)
     (f : X ⟶ yoneda.obj S) (g₁ : Y₁ ⟶ yoneda.obj S) (g₂ : Y₂ ⟶ yoneda.obj S)
-    (hfl : IsFlat B integerBase hZ f) (hpr : IsProper B integerBase hZ f)
-    (hfp : IsFinitePresentation B integerBase hZ f)
-    (hd : HasRelativeDimensionLE 1 B integerBase hZ f)
-    (hfl₁ : IsFlat B integerBase hZ g₁) (hpr₁ : IsProper B integerBase hZ g₁)
-    (hfp₁ : IsFinitePresentation B integerBase hZ g₁)
-    (hd₁ : HasRelativeDimensionLE 1 B integerBase hZ g₁)
-    (hfl₂ : IsFlat B integerBase hZ g₂) (hpr₂ : IsProper B integerBase hZ g₂)
-    (hfp₂ : IsFinitePresentation B integerBase hZ g₂)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ f) (hpr : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hd : Stacks.AlgebraicGeometry.Space.HasRelativeDimensionLE 1 B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hfl₁ : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ g₁) (hpr₁ : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ g₁)
+    (hfp₁ : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ g₁)
+    (hd₁ : Stacks.AlgebraicGeometry.Space.HasRelativeDimensionLE 1 B Stacks.AlgebraicGeometry.integerBase hZ g₁)
+    (hfl₂ : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ g₂) (hpr₂ : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ g₂)
+    (hfp₂ : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ g₂)
     (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) (hc₁ : c₁ ≫ g₁ = f) (hc₂ : c₂ ≫ g₂ = f)
-    {FX F₁ : BigFppfOver B integerBase hZ}
-    (eX : yoneda.obj FX ≅ pullback f (yoneda.map (pointFieldMap S s)))
-    (e₁ : yoneda.obj F₁ ≅ pullback g₁ (yoneda.map (pointFieldMap S s)))
-    (tX : FX ⟶ pointFieldObject S s) (t₁ : F₁ ⟶ pointFieldObject S s)
-    (heX : eX.hom ≫ pullback.snd f (yoneda.map (pointFieldMap S s)) = yoneda.map tX)
-    (he₁ : e₁.hom ≫ pullback.snd g₁ (yoneda.map (pointFieldMap S s)) = yoneda.map t₁)
+    {FX F₁ : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    (eX : yoneda.obj FX ≅ pullback f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (e₁ : yoneda.obj F₁ ≅ pullback g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (tX : FX ⟶ Stacks.AlgebraicGeometry.Space.pointFieldObject S s) (t₁ : F₁ ⟶ Stacks.AlgebraicGeometry.Space.pointFieldObject S s)
+    (heX : eX.hom ≫ pullback.snd f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) = yoneda.map tX)
+    (he₁ : e₁.hom ≫ pullback.snd g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) = yoneda.map t₁)
     (a₁ : FX ⟶ F₁)
     (ha₁ : yoneda.map a₁ ≫ e₁.hom =
-      eX.hom ≫ pullback.map f (yoneda.map (pointFieldMap S s)) g₁
-        (yoneda.map (pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp))
-    (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit ((𝒯).map a₁)))
+      eX.hom ≫ pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₁
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp))
+    (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit ((𝒯).map a₁)))
     (hR : IsZero (firstDirectImageStructureSheaf ((𝒯).map a₁)))
-    (φ : pullback g₁ (yoneda.map (pointFieldMap S s)) ≅
-      pullback g₂ (yoneda.map (pointFieldMap S s)))
-    (hφ : φ.hom ≫ pullback.snd g₂ (yoneda.map (pointFieldMap S s)) =
-      pullback.snd g₁ (yoneda.map (pointFieldMap S s)))
-    (hφc : pullback.map f (yoneda.map (pointFieldMap S s)) g₁
-        (yoneda.map (pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp) ≫ φ.hom =
-      pullback.map f (yoneda.map (pointFieldMap S s)) g₂
-        (yoneda.map (pointFieldMap S s)) c₂ (𝟙 _) (𝟙 _) (by simp [hc₂]) (by simp)) :
-    ∃ ψ : pullback g₁ (yoneda.map (localSchemeMap S s)) ≅
-        pullback g₂ (yoneda.map (localSchemeMap S s)),
+    (φ : pullback g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) ≅
+      pullback g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (hφ : φ.hom ≫ pullback.snd g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) =
+      pullback.snd g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (hφc : pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₁
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp) ≫ φ.hom =
+      pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₂
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) c₂ (𝟙 _) (𝟙 _) (by simp [hc₂]) (by simp)) :
+    ∃ ψ : pullback g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) ≅
+        pullback g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)),
       ψ.hom ≫ pullback.snd _ _ = pullback.snd _ _ ∧
-      pullback.map f (yoneda.map (localSchemeMap S s)) g₁ (yoneda.map (localSchemeMap S s)) c₁ (𝟙 _)
+      pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) c₁ (𝟙 _)
           (𝟙 _) (by simp [hc₁]) (by simp) ≫ ψ.hom =
-        pullback.map f (yoneda.map (localSchemeMap S s)) g₂ (yoneda.map (localSchemeMap S s)) c₂
+        pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) c₂
           (𝟙 _) (𝟙 _) (by simp [hc₂]) (by simp) ∧
-      pullback.map g₁ (yoneda.map (pointFieldMap S s)) g₁ (yoneda.map (localSchemeMap S s))
-          (𝟙 _) (yoneda.map (localSchemeClosedPoint S s)) (𝟙 _) (by simp)
-          (by rw [Category.comp_id, ← Functor.map_comp, localSchemeClosedPoint_localSchemeMap]) ≫
+      pullback.map g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))
+          (𝟙 _) (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) (𝟙 _) (by simp)
+          (by rw [Category.comp_id, ← Functor.map_comp, Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint_localSchemeMap]) ≫
           ψ.hom =
-        φ.hom ≫ pullback.map g₂ (yoneda.map (pointFieldMap S s)) g₂
-          (yoneda.map (localSchemeMap S s)) (𝟙 _) (yoneda.map (localSchemeClosedPoint S s)) (𝟙 _)
+        φ.hom ≫ pullback.map g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₂
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) (𝟙 _) (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) (𝟙 _)
           (by simp)
           (by rw [Category.comp_id, ← Functor.map_comp,
-            localSchemeClosedPoint_localSchemeMap]) := by
-  have hk : (yoneda.map (localSchemeClosedPoint S s)) ≫ (yoneda.map (localSchemeMap S s)) =
-      (yoneda.map (pointFieldMap S s)) := by
-    rw [← Functor.map_comp, localSchemeClosedPoint_localSchemeMap]
-  have hXW := isAlgebraicSpace_pullback_yoneda (localSchemeMap S s) f hX
-  have hY₁W := isAlgebraicSpace_pullback_yoneda (localSchemeMap S s) g₁ hY₁
-  have hY₂W := isAlgebraicSpace_pullback_yoneda (localSchemeMap S s) g₂ hY₂
-  obtain ⟨hflW, hprW, hfpW, hdW⟩ := curveFamilyConditions_of_isPullback B integerBase hZ
-    (IsPullback.of_hasPullback f (yoneda.map (localSchemeMap S s))) hX hXW hfl hpr hfp hd
-  obtain ⟨hfl₁W, hpr₁W, hfp₁W, hd₁W⟩ := curveFamilyConditions_of_isPullback B integerBase hZ
-    (IsPullback.of_hasPullback g₁ (yoneda.map (localSchemeMap S s))) hY₁ hY₁W hfl₁ hpr₁ hfp₁ hd₁
-  obtain ⟨hfl₂W, hpr₂W, hfp₂W⟩ := isFlat_isProper_isFinitePresentation_of_isPullback B integerBase
-    hZ (IsPullback.of_hasPullback g₂ (yoneda.map (localSchemeMap S s))) hY₂ hY₂W hfl₂ hpr₂ hfp₂
-  obtain ⟨τX, hτXf, hτXs⟩ := exists_iso_pullback_pullback_of_comp B integerBase hZ f _ _ _ hk
-  obtain ⟨τ₁, hτ₁f, hτ₁s⟩ := exists_iso_pullback_pullback_of_comp B integerBase hZ g₁ _ _ _ hk
-  obtain ⟨τ₂, hτ₂f, hτ₂s⟩ := exists_iso_pullback_pullback_of_comp B integerBase hZ g₂ _ _ _ hk
-  have hτc : ∀ {Y : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+            Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint_localSchemeMap]) := by
+  have hk : (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) ≫ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) =
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) := by
+    rw [← Functor.map_comp, Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint_localSchemeMap]
+  have hXW := Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda (Stacks.AlgebraicGeometry.Space.localSchemeMap S s) f hX
+  have hY₁W := Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda (Stacks.AlgebraicGeometry.Space.localSchemeMap S s) g₁ hY₁
+  have hY₂W := Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda (Stacks.AlgebraicGeometry.Space.localSchemeMap S s) g₂ hY₂
+  obtain ⟨hflW, hprW, hfpW, hdW⟩ := Stacks.AlgebraicGeometry.Space.curveFamilyConditions_of_isPullback B Stacks.AlgebraicGeometry.integerBase hZ
+    (IsPullback.of_hasPullback f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))) hX hXW hfl hpr hfp hd
+  obtain ⟨hfl₁W, hpr₁W, hfp₁W, hd₁W⟩ := Stacks.AlgebraicGeometry.Space.curveFamilyConditions_of_isPullback B Stacks.AlgebraicGeometry.integerBase hZ
+    (IsPullback.of_hasPullback g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))) hY₁ hY₁W hfl₁ hpr₁ hfp₁ hd₁
+  obtain ⟨hfl₂W, hpr₂W, hfp₂W⟩ := Stacks.AlgebraicGeometry.Space.isFlat_isProper_isFinitePresentation_of_isPullback B Stacks.AlgebraicGeometry.integerBase
+    hZ (IsPullback.of_hasPullback g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))) hY₂ hY₂W hfl₂ hpr₂ hfp₂
+  obtain ⟨τX, hτXf, hτXs⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_pullback_pullback_of_comp B Stacks.AlgebraicGeometry.integerBase hZ f _ _ _ hk
+  obtain ⟨τ₁, hτ₁f, hτ₁s⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_pullback_pullback_of_comp B Stacks.AlgebraicGeometry.integerBase hZ g₁ _ _ _ hk
+  obtain ⟨τ₂, hτ₂f, hτ₂s⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_pullback_pullback_of_comp B Stacks.AlgebraicGeometry.integerBase hZ g₂ _ _ _ hk
+  have hτc : ∀ {Y : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
       (c : X ⟶ Y) (hc : c ≫ g = f)
-      (τ : pullback (pullback.snd g (yoneda.map (localSchemeMap S s)))
-          (yoneda.map (localSchemeClosedPoint S s)) ≅ pullback g (yoneda.map (pointFieldMap S s)))
-      (_ : τ.hom ≫ pullback.fst g (yoneda.map (pointFieldMap S s)) =
+      (τ : pullback (pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) ≅ pullback g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+      (_ : τ.hom ≫ pullback.fst g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) =
         pullback.fst _ _ ≫ pullback.fst _ _)
-      (_ : τ.hom ≫ pullback.snd g (yoneda.map (pointFieldMap S s)) = pullback.snd _ _),
-      pullback.map (pullback.snd f (yoneda.map (localSchemeMap S s)))
-          (yoneda.map (localSchemeClosedPoint S s))
-          (pullback.snd g (yoneda.map (localSchemeMap S s)))
-          (yoneda.map (localSchemeClosedPoint S s))
-          (pullback.map f (yoneda.map (localSchemeMap S s)) g (yoneda.map (localSchemeMap S s)) c
+      (_ : τ.hom ≫ pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) = pullback.snd _ _),
+      pullback.map (pullback.snd f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s))
+          (pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s))
+          (pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) c
             (𝟙 _) (𝟙 _) (by simp [hc]) (by simp)) (𝟙 _) (𝟙 _)
           (by simp) (by simp) ≫ τ.hom =
-        τX.hom ≫ pullback.map f (yoneda.map (pointFieldMap S s)) g (yoneda.map (pointFieldMap S s))
+        τX.hom ≫ pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s))
           c (𝟙 _) (𝟙 _) (by simp [hc]) (by simp) := by
     intro Y g c hc τ hτf hτs
     apply pullback.hom_ext
@@ -213,22 +213,22 @@ theorem exists_iso_stalk_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s : (�
     · simp [hτs, hτXs]
   have hτc₁ := hτc c₁ hc₁ τ₁ hτ₁f hτ₁s
   have hι : (Iso.refl (Spec (.of (ResidueField ((𝒯).obj S |>.presheaf.stalk s))))).hom ≫
-      (𝒯).map (localSchemeClosedPoint S s) ≫
+      (𝒯).map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s) ≫
         (Iso.refl (Spec (.of ((𝒯).obj S |>.presheaf.stalk s)))).hom =
-      ContractionUniquenessComplete.closedPoint ((𝒯).obj S |>.presheaf.stalk s) := by
+      Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint ((𝒯).obj S |>.presheaf.stalk s) := by
     simp only [Iso.refl_hom, Category.id_comp]
     rfl
-  obtain ⟨ψ, hψg, hψc, hψf⟩ := exists_iso_of_closedFibre_of_isLocalRing_of_siteObject
-    ((𝒯).obj S |>.presheaf.stalk s) (W := localSchemeObject S s) (Iso.refl _) hXW hY₁W hY₂W
-    (pullback.snd f (yoneda.map (localSchemeMap S s)))
-    (pullback.snd g₁ (yoneda.map (localSchemeMap S s)))
-    (pullback.snd g₂ (yoneda.map (localSchemeMap S s))) hflW hprW hfpW hdW hfl₁W
+  obtain ⟨ψ, hψg, hψc, hψf⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_of_closedFibre_of_isLocalRing_of_siteObject
+    ((𝒯).obj S |>.presheaf.stalk s) (W := Stacks.AlgebraicGeometry.Space.localSchemeObject S s) (Iso.refl _) hXW hY₁W hY₂W
+    (pullback.snd f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+    (pullback.snd g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+    (pullback.snd g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))) hflW hprW hfpW hdW hfl₁W
     hpr₁W hfp₁W hd₁W hfl₂W hpr₂W hfp₂W
-    (pullback.map f (yoneda.map (localSchemeMap S s)) g₁ (yoneda.map (localSchemeMap S s)) c₁
+    (pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) c₁
       (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp))
-    (pullback.map f (yoneda.map (localSchemeMap S s)) g₂ (yoneda.map (localSchemeMap S s)) c₂
+    (pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) c₂
       (𝟙 _) (𝟙 _) (by simp [hc₂]) (by simp)) (by simp) (by simp)
-    (localSchemeClosedPoint S s) (Iso.refl _) hι (eX ≪≫ τX.symm) (e₁ ≪≫ τ₁.symm) tX t₁
+    (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s) (Iso.refl _) hι (eX ≪≫ τX.symm) (e₁ ≪≫ τ₁.symm) tX t₁
     (by rw [Iso.trans_hom, Iso.symm_hom, Category.assoc, ← heX, ← hτXs, Iso.inv_hom_id_assoc])
     (by rw [Iso.trans_hom, Iso.symm_hom, Category.assoc, ← he₁, ← hτ₁s, Iso.inv_hom_id_assoc])
     a₁ (by
@@ -243,14 +243,14 @@ theorem exists_iso_stalk_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s : (�
       ← Category.assoc, ← hτc c₂ hc₂ τ₂ hτ₂f hτ₂s, Category.assoc, Iso.hom_inv_id,
       Category.comp_id])
   refine ⟨ψ, hψg, hψc, ?_⟩
-  have hfib : ∀ {Y : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
-      (τ : pullback (pullback.snd g (yoneda.map (localSchemeMap S s)))
-          (yoneda.map (localSchemeClosedPoint S s)) ≅ pullback g (yoneda.map (pointFieldMap S s)))
-      (_ : τ.hom ≫ pullback.fst g (yoneda.map (pointFieldMap S s)) =
+  have hfib : ∀ {Y : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+      (τ : pullback (pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) ≅ pullback g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+      (_ : τ.hom ≫ pullback.fst g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) =
         pullback.fst _ _ ≫ pullback.fst _ _)
-      (_ : τ.hom ≫ pullback.snd g (yoneda.map (pointFieldMap S s)) = pullback.snd _ _),
-      pullback.map g (yoneda.map (pointFieldMap S s)) g (yoneda.map (localSchemeMap S s)) (𝟙 _)
-          (yoneda.map (localSchemeClosedPoint S s)) (𝟙 _) (by simp) (by rw [Category.comp_id, hk]) =
+      (_ : τ.hom ≫ pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) = pullback.snd _ _),
+      pullback.map g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) (𝟙 _)
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) (𝟙 _) (by simp) (by rw [Category.comp_id, hk]) =
         τ.inv ≫ pullback.fst _ _ := by
     intro Y g τ hτf hτs
     rw [Iso.eq_inv_comp]
@@ -268,13 +268,13 @@ theorem exists_iso_stalk_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s : (�
 `c₁ⱼ ≫ ψⱼ = c₂ⱼ` gives an isomorphism of the fibre products `Y₁ ×_S U ≅ Y₂ ×_S U` over `U`
 compatible with the `cₖ`; and if the fibre maps `mₖ` over a point `k'` of `U` are compatible with
 `ψⱼ` and `φ`, so are the canonical fibre maps. -/
-theorem exists_iso_pullback_of_isPullback_models {S U K : BigFppfOver B integerBase hZ}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_pullback_of_isPullback_models {S U K : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
     (jU : U ⟶ S) (kS : K ⟶ S) (k' : K ⟶ U) (hk : k' ≫ jU = kS)
-    {X Y₁ Y₂ : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ yoneda.obj S}
+    {X Y₁ Y₂ : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ yoneda.obj S}
     {g₁ : Y₁ ⟶ yoneda.obj S} {g₂ : Y₂ ⟶ yoneda.obj S} (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂)
     (hc₁ : c₁ ≫ g₁ = f) (hc₂ : c₂ ≫ g₂ = f)
     (φ : pullback g₁ (yoneda.map kS) ≅ pullback g₂ (yoneda.map kS))
-    {Xj Y₁j Y₂j : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {fXj : Xj ⟶ yoneda.obj U}
+    {Xj Y₁j Y₂j : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {fXj : Xj ⟶ yoneda.obj U}
     {g₁j : Y₁j ⟶ yoneda.obj U} {g₂j : Y₂j ⟶ yoneda.obj U} {pX : Xj ⟶ X} {p₁ : Y₁j ⟶ Y₁}
     {p₂ : Y₂j ⟶ Y₂} (sqX : IsPullback pX fXj f (yoneda.map jU))
     (sq₁ : IsPullback p₁ g₁j g₁ (yoneda.map jU)) (sq₂ : IsPullback p₂ g₂j g₂ (yoneda.map jU))
@@ -299,7 +299,7 @@ theorem exists_iso_pullback_of_isPullback_models {S U K : BigFppfOver B integerB
   refine ⟨sq₁.isoPullback.symm ≪≫ ψj ≪≫ sq₂.isoPullback, ?_, ?_, ?_⟩
   · simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, IsPullback.isoPullback_hom_snd, hψg,
       IsPullback.isoPullback_inv_snd]
-  · have hmod : ∀ {Y Yj : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+  · have hmod : ∀ {Y Yj : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
         {gj : Yj ⟶ yoneda.obj U} {p : Yj ⟶ Y} (sq : IsPullback p gj g (yoneda.map jU))
         (c : X ⟶ Y) (hc : c ≫ g = f) (cj : Xj ⟶ Yj) (hcj : cj ≫ gj = fXj)
         (hcp : cj ≫ p = pX ≫ c),
@@ -316,7 +316,7 @@ theorem exists_iso_pullback_of_isPullback_models {S U K : BigFppfOver B integerB
     rw [hmod sq₁ c₁ hc₁ c₁j hc₁j hcp₁, hmod sq₂ c₂ hc₂ c₂j hc₂j hcp₂]
     simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.hom_inv_id_assoc,
       reassoc_of% hψc]
-  · have hfib : ∀ {Y Yj : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+  · have hfib : ∀ {Y Yj : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
         {gj : Yj ⟶ yoneda.obj U} {p : Yj ⟶ Y} (sq : IsPullback p gj g (yoneda.map jU))
         (m : pullback g (yoneda.map kS) ⟶ Yj) (_ : m ≫ p = pullback.fst _ _)
         (_ : m ≫ gj = pullback.snd _ _ ≫ yoneda.map k'),
@@ -333,66 +333,66 @@ theorem exists_iso_pullback_of_isPullback_models {S U K : BigFppfOver B integerB
       reassoc_of% hm]
 
 /-- An open of a scheme of the site is in the site. -/
-theorem contains_affineNhds_opens (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S)
-    (i : Scheme.AffineNhds ((𝒯).obj S) s) : B.Contains i.opens.toScheme :=
-  Scheme.size_lt_of_isOpenImmersion i.opens.ι S.left.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.contains_affineNhds_opens (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S)
+    (i : Stacks.AlgebraicGeometry.Scheme.AffineNhds ((𝒯).obj S) s) : B.Contains i.opens.toScheme :=
+  Stacks.AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion i.opens.ι S.left.property
 
 /-- The affine open neighbourhoods of a point `s` of a scheme `S` of the site, as a diagram of the
 site of the integers. -/
-def integerAffineNhdsDiagram (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    (Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ ⥤ BigFppfOver B integerBase hZ :=
-  (ObjectProperty.lift _ (Scheme.AffineNhds.diagram ((𝒯).obj S) s)
-    (fun i => contains_affineNhds_opens S s i.unop) :
-      _ ⥤ B.Schemes) ⋙ schemeOverIntegers B
+def _root_.Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    (Stacks.AlgebraicGeometry.Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ ⥤ Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ :=
+  (ObjectProperty.lift _ (Stacks.AlgebraicGeometry.Scheme.AffineNhds.diagram ((𝒯).obj S) s)
+    (fun i => Stacks.AlgebraicGeometry.Space.contains_affineNhds_opens S s i.unop) :
+      _ ⥤ B.Schemes) ⋙ Stacks.AlgebraicGeometry.schemeOverIntegers B
 
 /-- The canonical morphism from `Spec 𝒪_{S,s}` to an affine open neighbourhood of `s`. -/
-def integerAffineNhdsPi (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S)
-    (i : (Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ) :
-    localSchemeObject S s ⟶ (integerAffineNhdsDiagram (hZ := hZ) S s).obj i :=
-  integerSiteMap B hZ _ _ ((Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.app i)
+def _root_.Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S)
+    (i : (Stacks.AlgebraicGeometry.Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ) :
+    Stacks.AlgebraicGeometry.Space.localSchemeObject S s ⟶ (Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s).obj i :=
+  Stacks.AlgebraicGeometry.integerSiteMap B hZ _ _ ((Stacks.AlgebraicGeometry.Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.app i)
 
 /-- The cone of the affine open neighbourhoods of `s` with vertex `Spec 𝒪_{S,s}`. -/
-def integerAffineNhdsCone (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    Cone (integerAffineNhdsDiagram (hZ := hZ) S s) where
-  pt := localSchemeObject S s
+def _root_.Stacks.AlgebraicGeometry.Space.integerAffineNhdsCone (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    Cone (Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s) where
+  pt := Stacks.AlgebraicGeometry.Space.localSchemeObject S s
   π :=
-    { app i := integerAffineNhdsPi S s i
+    { app i := Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s i
       naturality {_ _} e := Over.OverMorphism.ext (ObjectProperty.hom_ext _
-        ((Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.naturality e)) }
+        ((Stacks.AlgebraicGeometry.Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.naturality e)) }
 
 /-- **`Spec 𝒪_{S,s}` is the limit of the affine open neighbourhoods of `s`, in the site.** -/
-def isLimitIntegerAffineNhdsCone (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S) :
-    IsLimit ((𝒯).mapCone (integerAffineNhdsCone (hZ := hZ) S s)) :=
-  let hl := Scheme.isLimitAffineNhdsSpecStalkCone ((𝒯).obj S) s
-  let α : Scheme.AffineNhds.diagram ((𝒯).obj S) s ≅ integerAffineNhdsDiagram (hZ := hZ) S s ⋙ 𝒯 :=
+def _root_.Stacks.AlgebraicGeometry.Space.isLimitIntegerAffineNhdsCone (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S) :
+    IsLimit ((𝒯).mapCone (Stacks.AlgebraicGeometry.Space.integerAffineNhdsCone (hZ := hZ) S s)) :=
+  let hl := Stacks.AlgebraicGeometry.Scheme.isLimitAffineNhdsSpecStalkCone ((𝒯).obj S) s
+  let α : Stacks.AlgebraicGeometry.Scheme.AffineNhds.diagram ((𝒯).obj S) s ≅ Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s ⋙ 𝒯 :=
     NatIso.ofComponents (fun i => Iso.refl _) (fun {i j} e => by
       simp only [Iso.refl_hom]
       rfl)
   ((IsLimit.postcomposeHomEquiv α _).symm hl).ofIsoLimit (Cone.ext (Iso.refl _) fun i => by
-    change (Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.app i ≫ 𝟙 _ =
-      𝟙 _ ≫ (Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.app i
+    change (Stacks.AlgebraicGeometry.Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.app i ≫ 𝟙 _ =
+      𝟙 _ ≫ (Stacks.AlgebraicGeometry.Scheme.affineNhdsSpecStalkCone ((𝒯).obj S) s).π.app i
     simp)
 
 /-- The inclusion of an affine open neighbourhood of `s` into `S`. -/
-def integerAffineNhdsMap (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S)
-    (i : (Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ) :
-    (integerAffineNhdsDiagram (hZ := hZ) S s).obj i ⟶ S :=
+def _root_.Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S)
+    (i : (Stacks.AlgebraicGeometry.Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s).obj i ⟶ S :=
   Over.homMk (ObjectProperty.homMk (Scheme.Opens.ι i.unop.opens))
     (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
 
 /-- The morphism `Spec 𝒪_{S,s} ⟶ U` to an affine open neighbourhood `U` of `s`, followed by the
 inclusion `U ⟶ S`, is the canonical morphism `Spec 𝒪_{S,s} ⟶ S`. -/
-theorem integerAffineNhdsPi_integerAffineNhdsMap (S : BigFppfOver B integerBase hZ)
-    (s : (𝒯).obj S) (i : (Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ) :
-    integerAffineNhdsPi S s i ≫ integerAffineNhdsMap S s i = localSchemeMap S s :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi_integerAffineNhdsMap (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)
+    (s : (𝒯).obj S) (i : (Stacks.AlgebraicGeometry.Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ) :
+    Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s i ≫ Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s i = Stacks.AlgebraicGeometry.Space.localSchemeMap S s :=
   Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Scheme.Opens.fromSpecStalkOfMem_ι _ _ _))
 
 /-- The inclusions of the affine open neighbourhoods of `s` into `S` commute with the inclusions
 between neighbourhoods. -/
-theorem integerAffineNhdsDiagram_map_integerAffineNhdsMap (S : BigFppfOver B integerBase hZ)
-    (s : (𝒯).obj S) {i j : (Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ} (e : i ⟶ j) :
-    (integerAffineNhdsDiagram (hZ := hZ) S s).map e ≫ integerAffineNhdsMap S s j =
-      integerAffineNhdsMap S s i :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram_map_integerAffineNhdsMap (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)
+    (s : (𝒯).obj S) {i j : (Stacks.AlgebraicGeometry.Scheme.AffineNhds ((𝒯).obj S) s)ᵒᵖ} (e : i ⟶ j) :
+    (Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s).map e ≫ Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s j =
+      Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s i :=
   Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Scheme.homOfLE_ι _ (leOfHom e.unop)))
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
@@ -412,89 +412,89 @@ algebraic spaces `X`, `Y₁`, `Y₂` with morphisms to `S` which are flat, prope
 presentation and of relative dimension at most one. The fibres over `s` are the fibre products \
 along `Spec κ(s) ⟶ S`; the hypotheses on `c₁,ₛ` are read on the morphism of schemes presenting \
 it (the fibres being schemes by Stacks 0ADD)."]
-theorem exists_iso_near_point_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s : (𝒯).obj S)
-    {X Y₁ Y₂ : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B integerBase hZ X) (hY₁ : IsAlgebraicSpace B integerBase hZ Y₁)
-    (hY₂ : IsAlgebraicSpace B integerBase hZ Y₂)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_near_point_of_iso_fibre (S : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (s : (𝒯).obj S)
+    {X Y₁ Y₂ : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u}
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ X) (hY₁ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ Y₁)
+    (hY₂ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ Y₂)
     (f : X ⟶ yoneda.obj S) (g₁ : Y₁ ⟶ yoneda.obj S) (g₂ : Y₂ ⟶ yoneda.obj S)
-    (hfl : IsFlat B integerBase hZ f) (hpr : IsProper B integerBase hZ f)
-    (hfp : IsFinitePresentation B integerBase hZ f)
-    (hd : HasRelativeDimensionLE 1 B integerBase hZ f)
-    (hfl₁ : IsFlat B integerBase hZ g₁) (hpr₁ : IsProper B integerBase hZ g₁)
-    (hfp₁ : IsFinitePresentation B integerBase hZ g₁)
-    (hd₁ : HasRelativeDimensionLE 1 B integerBase hZ g₁)
-    (hfl₂ : IsFlat B integerBase hZ g₂) (hpr₂ : IsProper B integerBase hZ g₂)
-    (hfp₂ : IsFinitePresentation B integerBase hZ g₂)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ f) (hpr : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hd : Stacks.AlgebraicGeometry.Space.HasRelativeDimensionLE 1 B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hfl₁ : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ g₁) (hpr₁ : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ g₁)
+    (hfp₁ : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ g₁)
+    (hd₁ : Stacks.AlgebraicGeometry.Space.HasRelativeDimensionLE 1 B Stacks.AlgebraicGeometry.integerBase hZ g₁)
+    (hfl₂ : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ g₂) (hpr₂ : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ g₂)
+    (hfp₂ : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ g₂)
     (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) (hc₁ : c₁ ≫ g₁ = f) (hc₂ : c₂ ≫ g₂ = f)
-    {FX F₁ : BigFppfOver B integerBase hZ}
-    (eX : yoneda.obj FX ≅ pullback f (yoneda.map (pointFieldMap S s)))
-    (e₁ : yoneda.obj F₁ ≅ pullback g₁ (yoneda.map (pointFieldMap S s)))
-    (tX : FX ⟶ pointFieldObject S s) (t₁ : F₁ ⟶ pointFieldObject S s)
-    (heX : eX.hom ≫ pullback.snd f (yoneda.map (pointFieldMap S s)) = yoneda.map tX)
-    (he₁ : e₁.hom ≫ pullback.snd g₁ (yoneda.map (pointFieldMap S s)) = yoneda.map t₁)
+    {FX F₁ : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    (eX : yoneda.obj FX ≅ pullback f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (e₁ : yoneda.obj F₁ ≅ pullback g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (tX : FX ⟶ Stacks.AlgebraicGeometry.Space.pointFieldObject S s) (t₁ : F₁ ⟶ Stacks.AlgebraicGeometry.Space.pointFieldObject S s)
+    (heX : eX.hom ≫ pullback.snd f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) = yoneda.map tX)
+    (he₁ : e₁.hom ≫ pullback.snd g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) = yoneda.map t₁)
     (a₁ : FX ⟶ F₁)
     (ha₁ : yoneda.map a₁ ≫ e₁.hom =
-      eX.hom ≫ pullback.map f (yoneda.map (pointFieldMap S s)) g₁
-        (yoneda.map (pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp))
-    (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit ((𝒯).map a₁)))
+      eX.hom ≫ pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₁
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp))
+    (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit ((𝒯).map a₁)))
     (hR : IsZero (firstDirectImageStructureSheaf ((𝒯).map a₁)))
-    (φ : pullback g₁ (yoneda.map (pointFieldMap S s)) ≅
-      pullback g₂ (yoneda.map (pointFieldMap S s)))
-    (hφ : φ.hom ≫ pullback.snd g₂ (yoneda.map (pointFieldMap S s)) =
-      pullback.snd g₁ (yoneda.map (pointFieldMap S s)))
-    (hφc : pullback.map f (yoneda.map (pointFieldMap S s)) g₁
-        (yoneda.map (pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp) ≫ φ.hom =
-      pullback.map f (yoneda.map (pointFieldMap S s)) g₂
-        (yoneda.map (pointFieldMap S s)) c₂ (𝟙 _) (𝟙 _) (by simp [hc₂]) (by simp)) :
-    ∃ (U : BigFppfOver B integerBase hZ) (j : U ⟶ S),
+    (φ : pullback g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) ≅
+      pullback g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (hφ : φ.hom ≫ pullback.snd g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) =
+      pullback.snd g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)))
+    (hφc : pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₁
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁]) (by simp) ≫ φ.hom =
+      pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₂
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) c₂ (𝟙 _) (𝟙 _) (by simp [hc₂]) (by simp)) :
+    ∃ (U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (j : U ⟶ S),
       _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map j) ∧
       s ∈ Set.range ((𝒯).map j) ∧
       ∃ (ψ : pullback g₁ (yoneda.map j) ≅ pullback g₂ (yoneda.map j))
-        (k : pointFieldObject S s ⟶ U),
+        (k : Stacks.AlgebraicGeometry.Space.pointFieldObject S s ⟶ U),
         ψ.hom ≫ pullback.snd g₂ (yoneda.map j) = pullback.snd g₁ (yoneda.map j) ∧
         pullback.map f (yoneda.map j) g₁ (yoneda.map j) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁])
             (by simp) ≫ ψ.hom =
           pullback.map f (yoneda.map j) g₂ (yoneda.map j) c₂ (𝟙 _) (𝟙 _) (by simp [hc₂])
             (by simp) ∧
-        ∃ (hk : k ≫ j = pointFieldMap S s),
-          pullback.map g₁ (yoneda.map (pointFieldMap S s)) g₁ (yoneda.map j) (𝟙 _) (yoneda.map k)
+        ∃ (hk : k ≫ j = Stacks.AlgebraicGeometry.Space.pointFieldMap S s),
+          pullback.map g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₁ (yoneda.map j) (𝟙 _) (yoneda.map k)
               (𝟙 _) (by simp) (by rw [Category.comp_id, ← Functor.map_comp, hk]) ≫ ψ.hom =
-            φ.hom ≫ pullback.map g₂ (yoneda.map (pointFieldMap S s)) g₂ (yoneda.map j) (𝟙 _)
+            φ.hom ≫ pullback.map g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g₂ (yoneda.map j) (𝟙 _)
               (yoneda.map k) (𝟙 _) (by simp)
               (by rw [Category.comp_id, ← Functor.map_comp, hk]) := by
-  obtain ⟨ψst, hψs, hψc, hψf⟩ := exists_iso_stalk_of_iso_fibre S s hX hY₁ hY₂ f g₁ g₂ hfl hpr hfp
+  obtain ⟨ψst, hψs, hψc, hψf⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_stalk_of_iso_fibre S s hX hY₁ hY₂ f g₁ g₂ hfl hpr hfp
     hd hfl₁ hpr₁ hfp₁ hd₁ hfl₂ hpr₂ hfp₂ c₁ c₂ hc₁ hc₂ eX e₁ tX t₁ heX he₁ a₁ ha₁ h0 hR φ hφ hφc
-  have hc := isLimitIntegerAffineNhdsCone (hZ := hZ) S s
-  have hD : ∀ j, IsAffine ((𝒯).obj ((integerAffineNhdsDiagram (hZ := hZ) S s).obj j)) :=
+  have hc := Stacks.AlgebraicGeometry.Space.isLimitIntegerAffineNhdsCone (hZ := hZ) S s
+  have hD : ∀ j, IsAffine ((𝒯).obj ((Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s).obj j)) :=
     fun j => j.unop.property.1
-  have P : FinitePresentationSpacesOver.IsFinitePresentationColimit B integerBase hZ
-      (integerAffineNhdsDiagram (hZ := hZ) S s) (localSchemeObject S s) (integerAffineNhdsPi S s)
-      (fun {_ _} e => (integerAffineNhdsCone (hZ := hZ) S s).w e) :=
-    isFinitePresentationColimit_of_isLimit_of_isAffine hD hc
-  obtain ⟨i₀⟩ : Nonempty (Scheme.AffineNhds ((𝒯).obj S) s) := inferInstance
-  have hfac₀ : yoneda.map (integerAffineNhdsPi S s (op i₀)) ≫
-      yoneda.map (integerAffineNhdsMap S s (op i₀)) = yoneda.map (localSchemeMap S s) := by
-    rw [← Functor.map_comp, integerAffineNhdsPi_integerAffineNhdsMap]
-  have sqX := isPullback_lift_of_isPullback_of_fac B integerBase hZ
-    (IsPullback.of_hasPullback f (yoneda.map (localSchemeMap S s))) _ _ hfac₀
-  have sq₁ := isPullback_lift_of_isPullback_of_fac B integerBase hZ
-    (IsPullback.of_hasPullback g₁ (yoneda.map (localSchemeMap S s))) _ _ hfac₀
-  have sq₂ := isPullback_lift_of_isPullback_of_fac B integerBase hZ
-    (IsPullback.of_hasPullback g₂ (yoneda.map (localSchemeMap S s))) _ _ hfac₀
-  have hcq : ∀ {Y : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S} (c : X ⟶ Y)
+  have P : Stacks.AlgebraicGeometry.FinitePresentationSpacesOver.IsFinitePresentationColimit B Stacks.AlgebraicGeometry.integerBase hZ
+      (Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s) (Stacks.AlgebraicGeometry.Space.localSchemeObject S s) (Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s)
+      (fun {_ _} e => (Stacks.AlgebraicGeometry.Space.integerAffineNhdsCone (hZ := hZ) S s).w e) :=
+    Stacks.AlgebraicGeometry.Space.isFinitePresentationColimit_of_isLimit_of_isAffine hD hc
+  obtain ⟨i₀⟩ : Nonempty (Stacks.AlgebraicGeometry.Scheme.AffineNhds ((𝒯).obj S) s) := inferInstance
+  have hfac₀ : yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s (op i₀)) ≫
+      yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀)) = yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s) := by
+    rw [← Functor.map_comp, Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi_integerAffineNhdsMap]
+  have sqX := Stacks.AlgebraicGeometry.Space.isPullback_lift_of_isPullback_of_fac B Stacks.AlgebraicGeometry.integerBase hZ
+    (IsPullback.of_hasPullback f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))) _ _ hfac₀
+  have sq₁ := Stacks.AlgebraicGeometry.Space.isPullback_lift_of_isPullback_of_fac B Stacks.AlgebraicGeometry.integerBase hZ
+    (IsPullback.of_hasPullback g₁ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))) _ _ hfac₀
+  have sq₂ := Stacks.AlgebraicGeometry.Space.isPullback_lift_of_isPullback_of_fac B Stacks.AlgebraicGeometry.integerBase hZ
+    (IsPullback.of_hasPullback g₂ (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s))) _ _ hfac₀
+  have hcq : ∀ {Y : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S} (c : X ⟶ Y)
       (hc : c ≫ g = f),
-      pullback.map f (yoneda.map (localSchemeMap S s)) g (yoneda.map (localSchemeMap S s)) c
+      pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) c
           (𝟙 _) (𝟙 _) (by simp [hc]) (by simp) ≫
-        pullback.lift (pullback.fst g (yoneda.map (localSchemeMap S s)))
-          (pullback.snd g (yoneda.map (localSchemeMap S s)) ≫
-            yoneda.map (integerAffineNhdsPi S s (op i₀)))
+        pullback.lift (pullback.fst g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+          (pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) ≫
+            yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s (op i₀)))
           (by rw [Category.assoc, hfac₀, pullback.condition]) =
-      pullback.lift (pullback.fst f (yoneda.map (localSchemeMap S s)))
-          (pullback.snd f (yoneda.map (localSchemeMap S s)) ≫
-            yoneda.map (integerAffineNhdsPi S s (op i₀)))
+      pullback.lift (pullback.fst f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+          (pullback.snd f (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) ≫
+            yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s (op i₀)))
           (by rw [Category.assoc, hfac₀, pullback.condition]) ≫
-        pullback.map f (yoneda.map (integerAffineNhdsMap S s (op i₀))) g
-          (yoneda.map (integerAffineNhdsMap S s (op i₀))) c (𝟙 _) (𝟙 _) (by simp [hc])
+        pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀))) g
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀))) c (𝟙 _) (𝟙 _) (by simp [hc])
           (by simp) := by
     intro Y g c hc
     apply pullback.hom_ext
@@ -503,73 +503,73 @@ theorem exists_iso_near_point_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s
         Category.comp_id]
   obtain ⟨j, e, Xj, Y₁j, Y₂j, fXj, g₁j, g₂j, rX, r₁, r₂, c₁j, c₂j, q₁j, q₂j, ψj, sqrX, sqr₁,
       sqr₂, hcj₁, hcj₂, hcr₁, hcr₂, hψjg, hψjc, hq₁r, hq₂r, hq₁g, hq₂g, hψq⟩ :=
-    exists_iso_stage_of_iso P (op i₀) (isAlgebraicSpace_pullback_yoneda _ f hX)
-      (isAlgebraicSpace_pullback_yoneda _ g₁ hY₁) (isAlgebraicSpace_pullback_yoneda _ g₂ hY₂)
-      (isFinitePresentation_snd_pullback_yoneda _ hX hfp)
-      (isFinitePresentation_snd_pullback_yoneda _ hY₁ hfp₁)
-      (isFinitePresentation_snd_pullback_yoneda _ hY₂ hfp₂)
+    Stacks.AlgebraicGeometry.Space.exists_iso_stage_of_iso P (op i₀) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda _ f hX)
+      (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda _ g₁ hY₁) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_pullback_yoneda _ g₂ hY₂)
+      (Stacks.AlgebraicGeometry.Space.isFinitePresentation_snd_pullback_yoneda _ hX hfp)
+      (Stacks.AlgebraicGeometry.Space.isFinitePresentation_snd_pullback_yoneda _ hY₁ hfp₁)
+      (Stacks.AlgebraicGeometry.Space.isFinitePresentation_snd_pullback_yoneda _ hY₂ hfp₂)
       sqX sq₁ sq₂ _ _ (by simp) (by simp) _ _ (by simp) (by simp) (hcq c₁ hc₁)
       (hcq c₂ hc₂) ψst
       hψs hψc
-  have hjj := integerAffineNhdsDiagram_map_integerAffineNhdsMap (hZ := hZ) S s e
-  have paste : ∀ {Y Yj : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
-      {gj : Yj ⟶ yoneda.obj ((integerAffineNhdsDiagram (hZ := hZ) S s).obj j)}
-      {r : Yj ⟶ pullback g (yoneda.map (integerAffineNhdsMap S s (op i₀)))}
-      (_ : IsPullback r gj (pullback.snd g (yoneda.map (integerAffineNhdsMap S s (op i₀))))
-        (yoneda.map ((integerAffineNhdsDiagram (hZ := hZ) S s).map e))),
-      IsPullback (r ≫ pullback.fst g (yoneda.map (integerAffineNhdsMap S s (op i₀)))) gj g
-        (yoneda.map (integerAffineNhdsMap S s j)) := by
+  have hjj := Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram_map_integerAffineNhdsMap (hZ := hZ) S s e
+  have paste : ∀ {Y Yj : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+      {gj : Yj ⟶ yoneda.obj ((Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s).obj j)}
+      {r : Yj ⟶ pullback g (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀)))}
+      (_ : IsPullback r gj (pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀))))
+        (yoneda.map ((Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s).map e))),
+      IsPullback (r ≫ pullback.fst g (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀)))) gj g
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s j)) := by
     intro Y Yj g gj r sqr
     rw [← hjj, Functor.map_comp]
     exact sqr.paste_horiz (IsPullback.of_hasPullback g _)
-  have hk : (localSchemeClosedPoint S s ≫ integerAffineNhdsPi S s j) ≫ integerAffineNhdsMap S s j =
-      pointFieldMap S s := by
-    rw [Category.assoc, integerAffineNhdsPi_integerAffineNhdsMap,
-      localSchemeClosedPoint_localSchemeMap]
-  have hcp : ∀ {Y Yj : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
-      {r : Yj ⟶ pullback g (yoneda.map (integerAffineNhdsMap S s (op i₀)))} (c : X ⟶ Y)
+  have hk : (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s ≫ Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s j) ≫ Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s j =
+      Stacks.AlgebraicGeometry.Space.pointFieldMap S s := by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi_integerAffineNhdsMap,
+      Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint_localSchemeMap]
+  have hcp : ∀ {Y Yj : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+      {r : Yj ⟶ pullback g (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀)))} (c : X ⟶ Y)
       (hc : c ≫ g = f) (cj : Xj ⟶ Yj)
-      (_ : cj ≫ r = rX ≫ pullback.map f (yoneda.map (integerAffineNhdsMap S s (op i₀))) g
-        (yoneda.map (integerAffineNhdsMap S s (op i₀))) c (𝟙 _) (𝟙 _) (by simp [hc]) (by simp)),
-      cj ≫ r ≫ pullback.fst g (yoneda.map (integerAffineNhdsMap S s (op i₀))) =
-        (rX ≫ pullback.fst f (yoneda.map (integerAffineNhdsMap S s (op i₀)))) ≫ c := by
+      (_ : cj ≫ r = rX ≫ pullback.map f (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀))) g
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀))) c (𝟙 _) (𝟙 _) (by simp [hc]) (by simp)),
+      cj ≫ r ≫ pullback.fst g (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀))) =
+        (rX ≫ pullback.fst f (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀)))) ≫ c := by
     intro Y Yj g r c hc cj hcr
     rw [← Category.assoc, hcr]
     simp only [Category.assoc, pullback.lift_fst]
-  have hmp : ∀ {Y Yj : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
-      {r : Yj ⟶ pullback g (yoneda.map (integerAffineNhdsMap S s (op i₀)))}
-      (q : pullback g (yoneda.map (localSchemeMap S s)) ⟶ Yj)
-      (_ : q ≫ r = pullback.lift (pullback.fst g (yoneda.map (localSchemeMap S s)))
-        (pullback.snd g (yoneda.map (localSchemeMap S s)) ≫
-          yoneda.map (integerAffineNhdsPi S s (op i₀)))
+  have hmp : ∀ {Y Yj : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+      {r : Yj ⟶ pullback g (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀)))}
+      (q : pullback g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) ⟶ Yj)
+      (_ : q ≫ r = pullback.lift (pullback.fst g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)))
+        (pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) ≫
+          yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s (op i₀)))
         (by rw [Category.assoc, hfac₀, pullback.condition])),
-      (pullback.map g (yoneda.map (pointFieldMap S s)) g (yoneda.map (localSchemeMap S s)) (𝟙 _)
-          (yoneda.map (localSchemeClosedPoint S s)) (𝟙 _) (by simp)
-          (by rw [Category.comp_id, ← Functor.map_comp, localSchemeClosedPoint_localSchemeMap]) ≫
-          q) ≫ r ≫ pullback.fst g (yoneda.map (integerAffineNhdsMap S s (op i₀))) =
+      (pullback.map g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) (𝟙 _)
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) (𝟙 _) (by simp)
+          (by rw [Category.comp_id, ← Functor.map_comp, Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint_localSchemeMap]) ≫
+          q) ≫ r ≫ pullback.fst g (yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s (op i₀))) =
         pullback.fst _ _ := by
     intro Y Yj g r q hqr
     rw [Category.assoc, reassoc_of% hqr]
     simp only [pullback.lift_fst, Category.comp_id]
-  have hmg : ∀ {Y Yj : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
-      {gj : Yj ⟶ yoneda.obj ((integerAffineNhdsDiagram (hZ := hZ) S s).obj j)}
-      (q : pullback g (yoneda.map (localSchemeMap S s)) ⟶ Yj)
+  have hmg : ∀ {Y Yj : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {g : Y ⟶ yoneda.obj S}
+      {gj : Yj ⟶ yoneda.obj ((Stacks.AlgebraicGeometry.Space.integerAffineNhdsDiagram (hZ := hZ) S s).obj j)}
+      (q : pullback g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) ⟶ Yj)
       (_ : q ≫ gj =
-        pullback.snd g (yoneda.map (localSchemeMap S s)) ≫ yoneda.map (integerAffineNhdsPi S s j)),
-      (pullback.map g (yoneda.map (pointFieldMap S s)) g (yoneda.map (localSchemeMap S s)) (𝟙 _)
-          (yoneda.map (localSchemeClosedPoint S s)) (𝟙 _) (by simp)
-          (by rw [Category.comp_id, ← Functor.map_comp, localSchemeClosedPoint_localSchemeMap]) ≫
+        pullback.snd g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) ≫ yoneda.map (Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s j)),
+      (pullback.map g (yoneda.map (Stacks.AlgebraicGeometry.Space.pointFieldMap S s)) g (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeMap S s)) (𝟙 _)
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s)) (𝟙 _) (by simp)
+          (by rw [Category.comp_id, ← Functor.map_comp, Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint_localSchemeMap]) ≫
           q) ≫ gj =
-        pullback.snd _ _ ≫ yoneda.map (localSchemeClosedPoint S s ≫ integerAffineNhdsPi S s j) := by
+        pullback.snd _ _ ≫ yoneda.map (Stacks.AlgebraicGeometry.Space.localSchemeClosedPoint S s ≫ Stacks.AlgebraicGeometry.Space.integerAffineNhdsPi S s j) := by
     intro Y Yj g gj q hqg
     rw [Category.assoc, hqg]
     simp only [pullback.lift_snd_assoc, Functor.map_comp, Category.assoc]
-  obtain ⟨ψ, h1, h2, h3⟩ := exists_iso_pullback_of_isPullback_models (integerAffineNhdsMap S s j)
-    (pointFieldMap S s) _ hk c₁ c₂ hc₁ hc₂ φ (paste sqrX) (paste sqr₁) (paste sqr₂) c₁j c₂j hcj₁
+  obtain ⟨ψ, h1, h2, h3⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_pullback_of_isPullback_models (Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s j)
+    (Stacks.AlgebraicGeometry.Space.pointFieldMap S s) _ hk c₁ c₂ hc₁ hc₂ φ (paste sqrX) (paste sqr₁) (paste sqr₂) c₁j c₂j hcj₁
     hcj₂ (hcp c₁ hc₁ c₁j hcr₁) (hcp c₂ hc₂ c₂j hcr₂) ψj hψjg hψjc _ _ (hmp q₁j hq₁r)
     (hmp q₂j hq₂r) (hmg q₁j hq₁g) (hmg q₂j hq₂g)
     (by rw [Category.assoc, ← hψq, reassoc_of% hψf])
-  refine ⟨_, integerAffineNhdsMap S s j, ?_, ?_, ψ, _, h1, h2, hk, h3⟩
+  refine ⟨_, Stacks.AlgebraicGeometry.Space.integerAffineNhdsMap S s j, ?_, ?_, ψ, _, h1, h2, hk, h3⟩
   · change _root_.AlgebraicGeometry.IsOpenImmersion (Scheme.Opens.ι j.unop.opens)
     infer_instance
   · change s ∈ Set.range (Scheme.Opens.ι j.unop.opens)

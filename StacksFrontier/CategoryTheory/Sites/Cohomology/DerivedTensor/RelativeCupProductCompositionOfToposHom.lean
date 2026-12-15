@@ -79,7 +79,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -107,7 +107,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O) (ComplexShape.up ℤ)]
-  (f : RingedToposHom X Y) (f' : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (f' : AlgebraicGeometry.RingedToposHom Y Z)
 
 /-- **[Stacks, Tag 0FPN].**  Let `f : (Sh(C), 𝒪) ⟶ (Sh(C'), 𝒪')` and
 `f' : (Sh(C'), 𝒪') ⟶ (Sh(C''), 𝒪'')` be morphisms of ringed topoi.  The relative cup product of
@@ -134,7 +134,7 @@ the derived categories and derived tensor products exist. -/
   of the composition isomorphism of derived pushforward, the conjugate of the Tag 0D6D \
   isomorphism"]
 theorem relativeCupProduct_comp_pushforwardCompIso (K L : DerivedModules X.O) :
-    relativeCupProduct (RingedToposHom.comp (X := X) f' f) K L ≫
+    relativeCupProduct (AlgebraicGeometry.RingedToposHom.comp (X := X) f' f) K L ≫
         (derivedPushforwardCompIsoOfAdjoints f f').inv.app
           ((uncurriedDerivedTensor X).obj (K, L)) =
       (uncurriedDerivedTensor Z).map
@@ -143,11 +143,11 @@ theorem relativeCupProduct_comp_pushforwardCompIso (K L : DerivedModules X.O) :
         relativeCupProduct f' ((derivedPushforward f).obj K) ((derivedPushforward f).obj L) ≫
           (derivedPushforward f').map (relativeCupProduct f K L) := by
   have key := adjunctionCupProduct_conjugate
-    (derivedAdjunction (RingedToposHom.comp (X := X) f' f))
+    (derivedAdjunction (AlgebraicGeometry.RingedToposHom.comp (X := X) f' f))
     ((derivedAdjunction f').comp (derivedAdjunction f))
     (uncurriedDerivedTensor Z) (uncurriedDerivedTensor X)
     (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso
-      (RingedToposHom.comp (X := X) f' f)).hom
+      (AlgebraicGeometry.RingedToposHom.comp (X := X) f' f)).hom
     (compComparison (uncurriedDerivedTensor X) (uncurriedDerivedTensor Y)
       (uncurriedDerivedTensor Z)
       (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso f).hom

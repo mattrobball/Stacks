@@ -46,26 +46,27 @@ functor, so the API for categories fibered in groupoids applies after passing to
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Categories cofibered in groupoids -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 /-- A functor `p : F ⥤ C` is *cofibered in groupoids* when the opposite
 functor `p.op : Fᵒᵖ ⥤ Cᵒᵖ` is fibered in groupoids. -/
 @[stacks 06GJ]
 public abbrev IsCofiberedInGroupoids {F : Type u₁} [Category.{v₁} F]
-    {C : Type u₂} [Category.{v₂} C] (p : F ⥤ C) : Prop := p.op.IsFiberedInGroupoids
+    {C : Type u₂} [Category.{v₂} C] (p : F ⥤ C) : Prop := (CategoryTheory.Functor.IsFiberedInGroupoids p.op)
 
 end
 
 /-! ### Shared consequences of the cofibered condition -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v u₁ v₁
 /-- In a category cofibered in groupoids, a morphism out of an object can be
 pushed forward along any morphism of the base. -/
@@ -82,7 +83,7 @@ public lemma exists_pushforward {F : Type u₁} [Category.{v₁} F]
 /-- The opposite of a functor fibered in groupoids is cofibered in groupoids: passing to
 opposites twice gives back a functor fibered in groupoids. -/
 public lemma isCofiberedInGroupoids_op_of_isFiberedInGroupoids {F : Type u₁} [Category.{v₁} F]
-    {C : Type u} [Category.{v} C] {p : F ⥤ C} (hp : p.IsFiberedInGroupoids) :
+    {C : Type u} [Category.{v} C] {p : F ⥤ C} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsCofiberedInGroupoids p.op := by
   refine ⟨fun {V U} f x hx ↦ ?_, fun {x y z} φ ψ f hf ↦ ?_⟩
   · subst hx
@@ -236,3 +237,4 @@ public lemma pushforwardDesc_fac
 end
 
 end Deformation
+end Stacks

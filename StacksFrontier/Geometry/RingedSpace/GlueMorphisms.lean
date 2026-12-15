@@ -50,33 +50,35 @@ propositionally equal, is absorbed by quantifying over the comparison map:
 * [Stacks Project, Tag 0AI2](https://stacks.math.columbia.edu/tag/0AI2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u w
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Topology
-open TopCat.Presheaf
+open _root_.TopCat.Presheaf
 
 namespace AlgebraicGeometry.PresheafedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.PresheafedSpace
 
 variable {C : Type u} [Category.{v} C]
 
 /-- Two morphisms of presheafed spaces with equal underlying maps are equal as soon as their
 `c`-components agree after a comparison map; the comparison map is quantified over, so that any
 `eqToHom` identifying the two preimages of an open subset of the target will do. -/
-theorem hom_ext_of_base_eq {X Y : PresheafedSpace.{v, u, w} C} {α β : X ⟶ Y}
+theorem hom_ext_of_base_eq {X Y : AlgebraicGeometry.PresheafedSpace.{v, u, w} C} {α β : X ⟶ Y}
     (w : α.base = β.base)
     (hc : ∀ (W : Opens (Y : TopCat))
         (m : op ((Opens.map α.base).obj W) ⟶ op ((Opens.map β.base).obj W)),
       α.c.app (op W) ≫ X.presheaf.map m = β.c.app (op W)) :
     α = β :=
-  PresheafedSpace.ext α β w (NatTrans.ext (funext fun W => hc W.unop _))
+  AlgebraicGeometry.PresheafedSpace.ext α β w (NatTrans.ext (funext fun W => hc W.unop _))
 
 section ResLE
 
 /-- The image in `X` of an open subset of `V` cut out from an open subset of `W` is contained in
 the image in `X` of the latter, for `V ≤ W` open subsets of `X`. -/
-theorem functor_obj_inclusion_le (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
+theorem functor_obj_inclusion_le (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
     (h : V ≤ W) (O : Opens ((Opens.toTopCat (X : TopCat)).obj W)) :
     V.isOpenEmbedding.functor.obj
         ((Opens.map ((Opens.toTopCat (X : TopCat)).map (homOfLE h))).obj O)
@@ -86,65 +88,65 @@ theorem functor_obj_inclusion_le (X : PresheafedSpace.{v, u, w} C) {V W : Opens 
 
 /-- The natural transformation of `Opens`-valued functors underlying the `c`-component of
 `AlgebraicGeometry.PresheafedSpace.resLE`. -/
-def resLENatTrans (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W) :
+def resLENatTrans (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W) :
     (Opens.map ((Opens.toTopCat (X : TopCat)).map (homOfLE h)) ⋙ V.isOpenEmbedding.functor)
       ⟶ W.isOpenEmbedding.functor where
-  app O := homOfLE (X.functor_obj_inclusion_le h O)
+  app O := homOfLE ((AlgebraicGeometry.PresheafedSpace.functor_obj_inclusion_le X h O))
   naturality _ _ _ := rfl
 
 /-- For open subsets `V ≤ W` of a presheafed space `X`, the morphism `X|_V ⟶ X|_W` whose
 underlying map is the inclusion and whose map on sections is restriction. -/
-def resLE (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W) :
+def resLE (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W) :
     X.restrict V.isOpenEmbedding ⟶ X.restrict W.isOpenEmbedding where
   base := (Opens.toTopCat (X : TopCat)).map (homOfLE h)
-  c := Functor.whiskerRight (NatTrans.op (X.resLENatTrans h)) X.presheaf
+  c := Functor.whiskerRight (NatTrans.op ((AlgebraicGeometry.PresheafedSpace.resLENatTrans X h))) X.presheaf
 
 /-- The underlying map of `resLE h` is the inclusion of `V` into `W`. -/
 @[simp]
-theorem resLE_base (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W) :
-    (X.resLE h).base = (Opens.toTopCat (X : TopCat)).map (homOfLE h) := rfl
+theorem resLE_base (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W) :
+    ((AlgebraicGeometry.PresheafedSpace.resLE X h)).base = (Opens.toTopCat (X : TopCat)).map (homOfLE h) := rfl
 
 /-- The `c`-component of `resLE h` at an open subset `O` of `W` is the restriction map of the
 presheaf of `X` from the image of `O` to the image of its preimage in `V`. -/
-theorem resLE_c_app (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W)
+theorem resLE_c_app (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W)
     (O : (Opens ((Opens.toTopCat (X : TopCat)).obj W))ᵒᵖ) :
-    (X.resLE h).c.app O
-      = X.presheaf.map (homOfLE (X.functor_obj_inclusion_le h O.unop)).op := rfl
+    ((AlgebraicGeometry.PresheafedSpace.resLE X h)).c.app O
+      = X.presheaf.map (homOfLE ((AlgebraicGeometry.PresheafedSpace.functor_obj_inclusion_le X h O.unop))).op := rfl
 
 /-- The underlying map of `resLE h` sends a point of `V` to the same point of `X`. -/
 @[simp]
-theorem resLE_base_apply (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W)
-    (x : V) : ((X.resLE h).base x).val = x.val := rfl
+theorem resLE_base_apply (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)} (h : V ≤ W)
+    (x : V) : (((AlgebraicGeometry.PresheafedSpace.resLE X h)).base x).val = x.val := rfl
 
 /-- For open subsets `V ≤ W ≤ T`, the composite `X|_V ⟶ X|_W ⟶ X|_T` is `X|_V ⟶ X|_T`. -/
-theorem resLE_comp_resLE (X : PresheafedSpace.{v, u, w} C) {V W T : Opens (X : TopCat)}
-    (h₁ : V ≤ W) (h₂ : W ≤ T) : X.resLE h₁ ≫ X.resLE h₂ = X.resLE (h₁.trans h₂) := by
-  refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
-  exact NatTrans.ext (funext fun _ => map_comp_map X.presheaf _ _ _)
+theorem resLE_comp_resLE (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W T : Opens (X : TopCat)}
+    (h₁ : V ≤ W) (h₂ : W ≤ T) : (AlgebraicGeometry.PresheafedSpace.resLE X h₁) ≫ (AlgebraicGeometry.PresheafedSpace.resLE X h₂) = (AlgebraicGeometry.PresheafedSpace.resLE X (h₁.trans h₂)) := by
+  refine AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
+  exact NatTrans.ext (funext fun _ => Stacks.TopCat.Presheaf.map_comp_map X.presheaf _ _ _)
 
 /-- For open subsets `V ≤ W`, the composite `X|_V ⟶ X|_W ⟶ X` is the inclusion `X|_V ⟶ X`. -/
-theorem resLE_comp_ofRestrict (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
+theorem resLE_comp_ofRestrict (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
     (h : V ≤ W) :
-    X.resLE h ≫ X.ofRestrict W.isOpenEmbedding = X.ofRestrict V.isOpenEmbedding := by
-  refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
-  exact NatTrans.ext (funext fun _ => map_comp_map X.presheaf _ _ _)
+    (AlgebraicGeometry.PresheafedSpace.resLE X h) ≫ X.ofRestrict W.isOpenEmbedding = X.ofRestrict V.isOpenEmbedding := by
+  refine AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
+  exact NatTrans.ext (funext fun _ => Stacks.TopCat.Presheaf.map_comp_map X.presheaf _ _ _)
 
 /-- Membership in the preimage of an open subset, unfolded. -/
 theorem mem_opens_map {Z T : TopCat.{w}} (g : Z ⟶ T) (W : Opens T) (x : Z) :
     x ∈ ((Opens.map g).obj W : Set Z) ↔ g x ∈ W := Iff.rfl
 
 /-- The underlying map of `resLE h` is an open embedding. -/
-theorem isOpenEmbedding_resLE_base (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
-    (h : V ≤ W) : IsOpenEmbedding (X.resLE h).base :=
+theorem isOpenEmbedding_resLE_base (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
+    (h : V ≤ W) : IsOpenEmbedding ((AlgebraicGeometry.PresheafedSpace.resLE X h)).base :=
   IsOpenEmbedding.of_comp _ W.is_open'.isOpenEmbedding_subtypeVal
     V.is_open'.isOpenEmbedding_subtypeVal
 
 /-- The morphism `resLE h : X|_V ⟶ X|_W` is an open immersion. -/
-instance isOpenImmersion_resLE (X : PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
-    (h : V ≤ W) : PresheafedSpace.IsOpenImmersion (X.resLE h) where
-  base_open := X.isOpenEmbedding_resLE_base h
+instance isOpenImmersion_resLE (X : AlgebraicGeometry.PresheafedSpace.{v, u, w} C) {V W : Opens (X : TopCat)}
+    (h : V ≤ W) : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion ((AlgebraicGeometry.PresheafedSpace.resLE X h)) where
+  base_open := (AlgebraicGeometry.PresheafedSpace.isOpenEmbedding_resLE_base X h)
   c_iso O := by
-    refine isIso_map_of_eq X.presheaf _ (le_antisymm (X.functor_obj_inclusion_le h _) ?_)
+    refine Stacks.TopCat.Presheaf.isIso_map_of_eq X.presheaf _ (le_antisymm ((AlgebraicGeometry.PresheafedSpace.functor_obj_inclusion_le X h _)) ?_)
     rintro z ⟨w, ⟨o, hoO, rfl⟩, rfl⟩
     exact ⟨o, ⟨o, hoO, rfl⟩, rfl⟩
 
@@ -152,13 +154,13 @@ end ResLE
 
 section SecOf
 
-variable {X Y : PresheafedSpace.{v, u, w} C}
+variable {X Y : AlgebraicGeometry.PresheafedSpace.{v, u, w} C}
 
 /-- Two restriction maps of a presheaf following a morphism compose to a single restriction. -/
 private theorem comp_map_comp_map {T : TopCat.{w}} (F : (Opens T)ᵒᵖ ⥤ C) {Z : C}
     {A B D : (Opens T)ᵒᵖ} (φ : Z ⟶ F.obj A) {a : A ⟶ B} {b : B ⟶ D} (c : A ⟶ D) :
     (φ ≫ F.map a) ≫ F.map b = φ ≫ F.map c := by
-  rw [Category.assoc, map_comp_map]
+  rw [Category.assoc, Stacks.TopCat.Presheaf.map_comp_map]
 
 /-- If a morphism `g : X|_V ⟶ Y` maps `V` into the open subset `W` of `Y`, then `V` is contained
 in the image in `X` of the preimage of `W`. -/
@@ -185,7 +187,7 @@ theorem secOf_congr {V : Opens (X : TopCat)} {g g' : X.restrict V.isOpenEmbeddin
 composite `X|_{V'} ⟶ X|_V ⟶ Y`. -/
 theorem secOf_res {V V' : Opens (X : TopCat)} (h : V' ≤ V)
     (g : X.restrict V.isOpenEmbedding ⟶ Y) (W : Opens (Y : TopCat)) (hg) (hg') :
-    secOf g W hg ≫ X.presheaf.map (homOfLE h).op = secOf (X.resLE h ≫ g) W hg' :=
+    secOf g W hg ≫ X.presheaf.map (homOfLE h).op = secOf ((AlgebraicGeometry.PresheafedSpace.resLE X h) ≫ g) W hg' :=
   (comp_map_comp_map X.presheaf (g.c.app (op W)) (homOfLE (h.trans hg)).op).trans
     (comp_map_comp_map X.presheaf (g.c.app (op W)) (homOfLE (h.trans hg)).op).symm
 
@@ -198,14 +200,14 @@ theorem secOf_map {V : Opens (X : TopCat)} (g : X.restrict V.isOpenEmbedding ⟶
     (congrArg (fun m => m ≫ X.presheaf.map (homOfLE hg').op) (g.c.naturality (homOfLE h).op))
     (Eq.trans (Category.assoc _ _ _)
       (congrArg (fun m => g.c.app (op W) ≫ m)
-        (map_comp_map X.presheaf _ _ (homOfLE hg).op))))
+        (Stacks.TopCat.Presheaf.map_comp_map X.presheaf _ _ (homOfLE hg).op))))
 
 /-- The sections map of `X|_{V'} ⟶ X|_V ⟶ Y` is the sections map of `X|_V ⟶ Y` followed by
 restriction. -/
 theorem secOf_resLE {V V' : Opens (X : TopCat)} (h : V' ≤ V)
     (g : X.restrict V.isOpenEmbedding ⟶ Y) (W : Opens (Y : TopCat)) (hg)
     (hVT : V' ≤ V.isOpenEmbedding.functor.obj ((Opens.map g.base).obj W)) :
-    secOf (X.resLE h ≫ g) W hg = g.c.app (op W) ≫ X.presheaf.map (homOfLE hVT).op :=
+    secOf ((AlgebraicGeometry.PresheafedSpace.resLE X h) ≫ g) W hg = g.c.app (op W) ≫ X.presheaf.map (homOfLE hVT).op :=
   comp_map_comp_map X.presheaf (g.c.app (op W)) _
 
 /-- The sections map of `X|_V ⟶ X ⟶ Y` is the sections map of `X ⟶ Y` followed by
@@ -220,7 +222,7 @@ end SecOf
 
 section Glue
 
-variable {X Y : PresheafedSpace.{v, u, w} C} {ι : Type*} (U : ι → Opens (X : TopCat))
+variable {X Y : AlgebraicGeometry.PresheafedSpace.{v, u, w} C} {ι : Type*} (U : ι → Opens (X : TopCat))
 
 /-- An open subset contained in an open subset `P` and in a member `U i` of a family is contained
 in the image in `X` of the preimage of `P` in `U i`. -/
@@ -276,7 +278,7 @@ theorem hom_ext_of_openCover (hX : X.presheaf.IsSheaf) {g₁ g₂ : X ⟶ Y}
     have hVU : V ≤ U i := hVi.trans inf_le_right
     have hVP₁ : V ≤ (Opens.map g₁.base).obj W := le_trans hVP hP.ge
     have e₃ : X.ofRestrict V.isOpenEmbedding ≫ g₁ = X.ofRestrict V.isOpenEmbedding ≫ g₂ := by
-      rw [← X.resLE_comp_ofRestrict hVU, Category.assoc, Category.assoc, h i]
+      rw [← (AlgebraicGeometry.PresheafedSpace.resLE_comp_ofRestrict X hVU), Category.assoc, Category.assoc, h i]
     have hg₁ : V ≤ V.isOpenEmbedding.functor.obj
         ((Opens.map (X.ofRestrict V.isOpenEmbedding ≫ g₁).base).obj W) :=
       le_functor_obj_map_base _ W fun x => hVP₁ x.property
@@ -286,25 +288,25 @@ theorem hom_ext_of_openCover (hX : X.presheaf.IsSheaf) {g₁ g₂ : X ⟶ Y}
     rw [comp_map_comp_map _ _ (homOfLE hVP₁).op, comp_map_comp_map _ _ (homOfLE hVP).op,
       ← secOf_ofRestrict_comp hg₁ hVP₁, ← secOf_ofRestrict_comp hg₂ hVP]
     exact secOf_congr W hg₁ hg₂ e₃
-  have hres := amalgamation_unique hX (fun i => (Opens.map g₂.base).obj W ⊓ U i)
+  have hres := Stacks.TopCat.Presheaf.amalgamation_unique hX (fun i => (Opens.map g₂.base).obj W ⊓ U i)
     (iSup_inf_eq_self U hU _) key
-  exact res_eq_of_res_eq X.presheaf (g₁.c.app (op W)) (g₂.c.app (op W)) (le_refl _) (le_refl _)
+  exact Stacks.TopCat.Presheaf.res_eq_of_res_eq X.presheaf (g₁.c.app (op W)) (g₂.c.app (op W)) (le_refl _) (le_refl _)
     hP.ge hres m
 
 variable (f : ∀ i, X.restrict (U i).isOpenEmbedding ⟶ Y)
-  (hf : ∀ i j, X.resLE (inf_le_left : U i ⊓ U j ≤ U i) ≫ f i
-      = X.resLE (inf_le_right : U i ⊓ U j ≤ U j) ≫ f j)
+  (hf : ∀ i j, (AlgebraicGeometry.PresheafedSpace.resLE X (inf_le_left : U i ⊓ U j ≤ U i)) ≫ f i
+      = (AlgebraicGeometry.PresheafedSpace.resLE X (inf_le_right : U i ⊓ U j ≤ U j)) ≫ f j)
 
 include hf in
 /-- The compatibility of the `f i` on the pairwise overlaps spreads to every open subset
 contained in two members of the cover. -/
 theorem resLE_comp_eq {V : Opens (X : TopCat)} (i j : ι) (hi : V ≤ U i) (hj : V ≤ U j) :
-    X.resLE hi ≫ f i = X.resLE hj ≫ f j := by
+    (AlgebraicGeometry.PresheafedSpace.resLE X hi) ≫ f i = (AlgebraicGeometry.PresheafedSpace.resLE X hj) ≫ f j := by
   have hij : V ≤ U i ⊓ U j := le_inf hi hj
-  have e₁ : X.resLE hi = X.resLE hij ≫ X.resLE (inf_le_left : U i ⊓ U j ≤ U i) :=
-    (X.resLE_comp_resLE hij inf_le_left).symm
-  have e₂ : X.resLE hj = X.resLE hij ≫ X.resLE (inf_le_right : U i ⊓ U j ≤ U j) :=
-    (X.resLE_comp_resLE hij inf_le_right).symm
+  have e₁ : (AlgebraicGeometry.PresheafedSpace.resLE X hi) = (AlgebraicGeometry.PresheafedSpace.resLE X hij) ≫ (AlgebraicGeometry.PresheafedSpace.resLE X (inf_le_left : U i ⊓ U j ≤ U i)) :=
+    ((AlgebraicGeometry.PresheafedSpace.resLE_comp_resLE X hij inf_le_left)).symm
+  have e₂ : (AlgebraicGeometry.PresheafedSpace.resLE X hj) = (AlgebraicGeometry.PresheafedSpace.resLE X hij) ≫ (AlgebraicGeometry.PresheafedSpace.resLE X (inf_le_right : U i ⊓ U j ≤ U j)) :=
+    ((AlgebraicGeometry.PresheafedSpace.resLE_comp_resLE X hij inf_le_right)).symm
   rw [e₁, e₂, Category.assoc, Category.assoc, hf i j]
 
 include hf in
@@ -340,9 +342,9 @@ theorem glueBase_apply (i : ι) (x : (X : TopCat)) (hx : x ∈ U i) :
 small open subset. -/
 theorem le_functor_obj_resLE_comp {W : Opens (Y : TopCat)} {V : Opens (X : TopCat)} (i : ι)
     (hiV : V ≤ U i) (hVP : V ≤ (Opens.map (glueBase U hU f hf)).obj W) :
-    V ≤ V.isOpenEmbedding.functor.obj ((Opens.map (X.resLE hiV ≫ f i).base).obj W) := by
-  refine le_functor_obj_map_base (X.resLE hiV ≫ f i) W fun x => ?_
-  have e : (X.resLE hiV ≫ f i).base x = glueBase U hU f hf x.val :=
+    V ≤ V.isOpenEmbedding.functor.obj ((Opens.map ((AlgebraicGeometry.PresheafedSpace.resLE X hiV) ≫ f i).base).obj W) := by
+  refine le_functor_obj_map_base ((AlgebraicGeometry.PresheafedSpace.resLE X hiV) ≫ f i) W fun x => ?_
+  have e : ((AlgebraicGeometry.PresheafedSpace.resLE X hiV) ≫ f i).base x = glueBase U hU f hf x.val :=
     (glueBase_apply U hU f hf i x.val (hiV x.property)).symm
   rw [e]
   exact hVP x.property
@@ -352,7 +354,7 @@ family. -/
 noncomputable def glueSec (W : Opens (Y : TopCat)) {V : Opens (X : TopCat)} (i : ι)
     (hiV : V ≤ U i) (hVP : V ≤ (Opens.map (glueBase U hU f hf)).obj W) :
     Y.presheaf.obj (op W) ⟶ X.presheaf.obj (op V) :=
-  secOf (X.resLE hiV ≫ f i) W (le_functor_obj_resLE_comp U hU f hf i hiV hVP)
+  secOf ((AlgebraicGeometry.PresheafedSpace.resLE X hiV) ≫ f i) W (le_functor_obj_resLE_comp U hU f hf i hiV hVP)
 
 /-- The map on sections `glueSec` does not depend on the member `U i` containing `V`. -/
 theorem glueSec_indep (W : Opens (Y : TopCat)) {V : Opens (X : TopCat)} (i j : ι)
@@ -367,7 +369,7 @@ theorem glueSec_res (W : Opens (Y : TopCat)) {V V' : Opens (X : TopCat)} (i : ι
       = glueSec U hU f hf W i (h.trans hiV) (h.trans hVP) := by
   refine Eq.trans (secOf_res h _ W _ ?_) (secOf_congr _ _ _ ?_)
   · exact le_functor_obj_resLE_comp U hU f hf i (h.trans hiV) (h.trans hVP)
-  · rw [← Category.assoc, X.resLE_comp_resLE]
+  · rw [← Category.assoc, (AlgebraicGeometry.PresheafedSpace.resLE_comp_resLE X)]
 
 /-- The maps `glueSec` are compatible with the restriction maps of the presheaf of `Y`. -/
 theorem glueSec_map {W W' : Opens (Y : TopCat)} (hW : W' ≤ W) {V : Opens (X : TopCat)} (i : ι)
@@ -386,7 +388,7 @@ theorem exists_glueC (hX : X.presheaf.IsSheaf) (W : Opens (Y : TopCat)) :
         (hVP : V ≤ (Opens.map (glueBase U hU f hf)).obj W),
         t ≫ X.presheaf.map (homOfLE hVP).op = glueSec U hU f hf W i hiV hVP := by
   set P := (Opens.map (glueBase U hU f hf)).obj W with hPdef
-  refine Exists.imp ?_ (exists_amalgamation hX (fun i => P ⊓ U i) (iSup_inf_eq_self U hU P)
+  refine Exists.imp ?_ (Stacks.TopCat.Presheaf.exists_amalgamation hX (fun i => P ⊓ U i) (iSup_inf_eq_self U hU P)
     (fun V hV => glueSec U hU f hf W hV.choose (hV.choose_spec.trans inf_le_right)
       (hV.choose_spec.trans inf_le_left)) ?_)
   · intro t ht V i hiV hVP
@@ -446,14 +448,14 @@ theorem existsUnique_hom_of_openCover (hX : X.presheaf.IsSheaf) :
         = t W₁.unop ≫ ((glueBase U hU f hf) _* X.presheaf).map m := by
     intro W₁ W₂ m
     have hW : W₂.unop ≤ W₁.unop := leOfHom m.unop
-    refine amalgamation_unique hX (fun i => (Opens.map (glueBase U hU f hf)).obj W₂.unop ⊓ U i)
+    refine Stacks.TopCat.Presheaf.amalgamation_unique hX (fun i => (Opens.map (glueBase U hU f hf)).obj W₂.unop ⊓ U i)
       (iSup_inf_eq_self U hU _) fun V hV hVP => ?_
     obtain ⟨i, hVi⟩ := hV
     have hVU : V ≤ U i := hVi.trans inf_le_right
     have hVP₁ : V ≤ (Opens.map (glueBase U hU f hf)).obj W₁.unop := fun x hx => hW (hVP hx)
     have e₂' : ((glueBase U hU f hf) _* X.presheaf).map m ≫ X.presheaf.map (homOfLE hVP).op
         = X.presheaf.map (homOfLE hVP₁).op :=
-      map_comp_map X.presheaf _ _ (homOfLE hVP₁).op
+      Stacks.TopCat.Presheaf.map_comp_map X.presheaf _ _ (homOfLE hVP₁).op
     rw [Category.assoc, Category.assoc, e₂', ht W₂.unop V i hVU hVP,
       ht W₁.unop V i hVU hVP₁]
     exact glueSec_map U hU f hf hW i hVU hVP₁ hVP
@@ -471,7 +473,7 @@ theorem existsUnique_hom_of_openCover (hX : X.presheaf.IsSheaf) :
     have hTV : (U i).isOpenEmbedding.functor.obj ((Opens.map (f i).base).obj W)
         ≤ (Opens.map (glueBase U hU f hf)).obj W ⊓ U i :=
       (functor_obj_preimage_eq U hU f hf i W).le
-    refine res_eq_of_res_eq X.presheaf _ ((f i).c.app (op W)) hVT hTV
+    refine Stacks.TopCat.Presheaf.res_eq_of_res_eq X.presheaf _ ((f i).c.app (op W)) hVT hTV
       (le_functor_obj_map_inclusion U (inf_le_left) (inf_le_right)) ?_
       ((U i).isOpenEmbedding.functor.op.map m)
     have e₁ := ofRestrict_comp_c_app_res U (g := g)
@@ -492,3 +494,4 @@ end Glue
 end AlgebraicGeometry.PresheafedSpace
 
 end
+end Stacks

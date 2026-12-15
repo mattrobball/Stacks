@@ -52,15 +52,17 @@ jointly surjective étale family of test schemes, which generates an fppf coveri
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace PicardSituation
 
@@ -101,7 +103,7 @@ theorem exists_forall_of_picardClassMap_eq {T : s.SchemesOver} (x y : s.picardAt
 sieve.** -/
 theorem ofArrows_mem_fppfTopology_of_etale {T : s.SchemesOver} {I : Type (u + 1)}
     (U : I → s.SchemesOver) (g : ∀ i, U i ⟶ T)
-    (hetale : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (g i).left))
+    (hetale : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (g i).left))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj T.left,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i).left)) :
     Sieve.ofArrows U g ∈ s.fppfTopology T := by
@@ -125,7 +127,7 @@ whose image contains `t` and along which the given class pulls back to zero. -/
 theorem exists_etale_picardPullback_eq_zero (T : s.SchemesOver) (y : s.basePicardAt T)
     (t : (BigFppfOver.toScheme B S hS).obj T.left) :
     ∃ (U : BigFppfOver B S hS) (γ : U ⟶ T.left) (v : (BigFppfOver.toScheme B S hS).obj U),
-      Etale ((BigFppfOver.toScheme B S hS).map γ) ∧ (BigFppfOver.toScheme B S hS).map γ v = t ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map γ) ∧ (BigFppfOver.toScheme B S hS).map γ v = t ∧
       picardPullback ((schemeSpaceFunctor B S hS).map γ) y = 0 := by
   obtain ⟨N, hN, rfl⟩ := exists_picardClass (s.baseSpaceAt T) y
   let x := (pointsEquivScheme B S hS T.left).symm t
@@ -184,3 +186,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

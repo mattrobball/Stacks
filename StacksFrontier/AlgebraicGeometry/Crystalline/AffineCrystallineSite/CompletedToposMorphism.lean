@@ -68,9 +68,10 @@ the right Kan extension.
 * [Stacks Project, Tag 07JL](https://stacks.math.columbia.edu/tag/07JL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -353,3 +354,4 @@ public noncomputable def abelianSheafPushforwardObjObjIsoLimitFiniteLevelSection
 end Crystalline
 
 end
+end Stacks

@@ -96,13 +96,15 @@ associativity of the comparisons of factorisations, which the induction also nee
 * [Stacks Project, Tag 0E92](https://stacks.math.columbia.edu/tag/0E92)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C]
 
@@ -143,8 +145,9 @@ theorem pullbackSquareObjIso_comp_factor {Z M U L N : C} {m : M ⟶ Z} {v : U �
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two coherence identities between the pinned comparison isomorphisms -/
 
@@ -160,8 +163,8 @@ theorem baseChangeSquareIso_comp_base {Z M U L N : BigFppfOver B S hS} {m : M �
         (baseChange B S hS nl).map ((baseChangeFactorIso B S hS hlm).hom.app A) := by
   refine (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS N)).map_injective ?_
   simp only [Functor.map_comp, baseChangeSquareIso_hom_app_left, ι_map_baseChange_map,
-    baseChangeFactorIso_hom_app_left, Over.pullbackSquareIso_hom_app]
-  exact Over.pullbackSquareObjIso_comp_base (by rw [← Functor.map_comp, hum])
+    baseChangeFactorIso_hom_app_left, CategoryTheory.Over.pullbackSquareIso_hom_app]
+  exact CategoryTheory.Over.pullbackSquareObjIso_comp_base (by rw [← Functor.map_comp, hum])
     (by rw [← Functor.map_comp, hlm]) (by rw [← Functor.map_comp, ← Functor.map_comp, w₂])
     (by rw [← Functor.map_comp, ← Functor.map_comp, w₁]) A.obj
 
@@ -176,8 +179,8 @@ theorem baseChangeSquareIso_comp_factor {Z M U L N : BigFppfOver B S hS} {m : M 
         (baseChangeSquareIso B S hS w₁).hom.app A := by
   refine (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS N)).map_injective ?_
   simp only [Functor.map_comp, baseChangeSquareIso_hom_app_left,
-    baseChangeFactorIso_hom_app_left, Over.pullbackSquareIso_hom_app]
-  exact Over.pullbackSquareObjIso_comp_factor
+    baseChangeFactorIso_hom_app_left, CategoryTheory.Over.pullbackSquareIso_hom_app]
+  exact CategoryTheory.Over.pullbackSquareObjIso_comp_factor
     (by rw [← Functor.map_comp, ← Functor.map_comp, w₁])
     (by rw [← Functor.map_comp, ← Functor.map_comp, w₂])
     (by rw [← Functor.map_comp, h₁]) (by rw [← Functor.map_comp, h₂]) A.obj
@@ -253,7 +256,7 @@ part `U`, and for each of `n` points a local part `Sᵢ` over the base and an ov
 both `U` and `Sᵢ`, such that the two composites to the base agree. In the situation of
 Stacks 0E92 the base is `S`, the open part is `S ∖ {s₀, …, s_{n-1}}`, the `i`th local part is
 `Spec 𝒪_{S,sᵢ}` and the `i`th overlap is its puncture. -/
-structure ClosedPointsGlueingData (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure ClosedPointsGlueingData (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (n : ℕ) where
   /-- The base, over which everything lies. -/
   base : BigFppfOver B S hS
@@ -316,8 +319,8 @@ presentation over the base to its base change to the open part, the family of it
 to the local parts, and the family of the canonical identifications of the two further base
 changes to the overlaps. -/
 noncomputable def comparisonFunctor :
-    FinitePresentationSpacesOver B S hS D.base ⥤ IsoComma D.openToOverlaps D.localsToOverlaps :=
-  IsoComma.lift _ _ (baseChange B S hS D.openToBase)
+    FinitePresentationSpacesOver B S hS D.base ⥤ CategoryTheory.IsoComma D.openToOverlaps D.localsToOverlaps :=
+  CategoryTheory.IsoComma.lift _ _ (baseChange B S hS D.openToBase)
     (Functor.pi' fun i ↦ baseChange B S hS (D.localToBase i))
     (NatIso.pi' fun i ↦ baseChangeSquareIso B S hS (D.w i))
 
@@ -332,21 +335,21 @@ theorem comparisonFunctor_obj_hom (A : FinitePresentationSpacesOver B S hS D.bas
 /-- The first projection of the comparison functor is base change along the structure morphism
 of the open part. -/
 theorem comparisonFunctor_comp_fst :
-    D.comparisonFunctor ⋙ IsoComma.fst D.openToOverlaps D.localsToOverlaps =
+    D.comparisonFunctor ⋙ CategoryTheory.IsoComma.fst D.openToOverlaps D.localsToOverlaps =
       baseChange B S hS D.openToBase :=
   rfl
 
 /-- The second projection of the comparison functor is the family of the base changes along the
 structure morphisms of the local parts. -/
 theorem comparisonFunctor_comp_snd :
-    D.comparisonFunctor ⋙ IsoComma.snd D.openToOverlaps D.localsToOverlaps =
+    D.comparisonFunctor ⋙ CategoryTheory.IsoComma.snd D.openToOverlaps D.localsToOverlaps =
       Functor.pi' fun i ↦ baseChange B S hS (D.localToBase i) :=
   rfl
 
 /-- The square condition of a morphism out of the image of the comparison functor, read in each
 coordinate: this is the commuting square of the morphism of the `2`-fibre product. -/
 theorem comparisonFunctor_hom_w {Y : FinitePresentationSpacesOver B S hS D.base}
-    {T : IsoComma D.openToOverlaps D.localsToOverlaps} (f : D.comparisonFunctor.obj Y ⟶ T)
+    {T : CategoryTheory.IsoComma D.openToOverlaps D.localsToOverlaps} (f : D.comparisonFunctor.obj Y ⟶ T)
     (i : Fin n) :
     (baseChange B S hS (D.overlapToOpen i)).map f.hom.left ≫ T.obj.hom i =
       (baseChangeSquareIso B S hS (D.w i)).hom.app Y ≫
@@ -357,7 +360,7 @@ theorem comparisonFunctor_hom_w {Y : FinitePresentationSpacesOver B S hS D.base}
 functor as soon as some algebraic space of finite presentation over the base has base changes
 isomorphic to its components, compatibly with the comparisons over the overlaps. -/
 theorem comparisonFunctor_essImage_of_iso {Y : FinitePresentationSpacesOver B S hS D.base}
-    {T : IsoComma D.openToOverlaps D.localsToOverlaps}
+    {T : CategoryTheory.IsoComma D.openToOverlaps D.localsToOverlaps}
     (α : (baseChange B S hS D.openToBase).obj Y ≅ T.obj.left)
     (β : ∀ i, (baseChange B S hS (D.localToBase i)).obj Y ≅ T.obj.right i)
     (hw : ∀ i, (baseChange B S hS (D.overlapToOpen i)).map α.hom ≫ T.obj.hom i =
@@ -414,7 +417,7 @@ def tail : ClosedPointsGlueingData B S hS n where
 attached to the square at the last point, read over the intermediate base. -/
 noncomputable abbrev lastFunctor :
     FinitePresentationSpacesOver B S hS p.mid ⥤
-      IsoComma (baseChange B S hS (D.overlapToOpen (Fin.last n)))
+      CategoryTheory.IsoComma (baseChange B S hS (D.overlapToOpen (Fin.last n)))
         (baseChange B S hS (D.overlapToLocal (Fin.last n))) :=
   glueingFunctor B S hS p.last_w
 
@@ -444,12 +447,12 @@ private theorem essSurj_comparisonFunctor_peel {n : ℕ}
   -- the last point, by the comparison functor of Stacks 0E90 over the intermediate base
   obtain ⟨Y', ⟨Ξ⟩⟩ := hlast.mem_essImage
     (⟨⟨T.obj.left, T.obj.right (Fin.last n), T.obj.hom (Fin.last n)⟩, hTi _⟩ :
-      IsoComma (baseChange B S hS (D.overlapToOpen (Fin.last n)))
+      CategoryTheory.IsoComma (baseChange B S hS (D.overlapToOpen (Fin.last n)))
         (baseChange B S hS (D.overlapToLocal (Fin.last n))))
   set a' : (baseChange B S hS p.openToMid).obj Y' ≅ T.obj.left :=
-    (IsoComma.fst _ _).mapIso Ξ with ha'
+    (CategoryTheory.IsoComma.fst _ _).mapIso Ξ with ha'
   set e : (baseChange B S hS p.lastToMid).obj Y' ≅ T.obj.right (Fin.last n) :=
-    (IsoComma.snd _ _).mapIso Ξ with he
+    (CategoryTheory.IsoComma.snd _ _).mapIso Ξ with he
   have hS1 : (baseChange B S hS (D.overlapToOpen (Fin.last n))).map a'.hom ≫
       T.obj.hom (Fin.last n) =
         (baseChangeSquareIso B S hS p.last_w).hom.app Y' ≫
@@ -465,10 +468,10 @@ private theorem essSurj_comparisonFunctor_peel {n : ℕ}
   -- the remaining points, by the induction hypothesis
   obtain ⟨Y, ⟨Θ⟩⟩ := htail.mem_essImage
     (⟨⟨Y', fun j ↦ T.obj.right j.castSucc, E.hom⟩, E.isIso_hom⟩ :
-      IsoComma p.tail.openToOverlaps p.tail.localsToOverlaps)
-  set c : (baseChange B S hS p.midToBase).obj Y ≅ Y' := (IsoComma.fst _ _).mapIso Θ with hc
+      CategoryTheory.IsoComma p.tail.openToOverlaps p.tail.localsToOverlaps)
+  set c : (baseChange B S hS p.midToBase).obj Y ≅ Y' := (CategoryTheory.IsoComma.fst _ _).mapIso Θ with hc
   set b : ∀ j : Fin n, (baseChange B S hS (D.localToBase j.castSucc)).obj Y ≅
-      T.obj.right j.castSucc := fun j ↦ Pi.isoApp ((IsoComma.snd _ _).mapIso Θ) j with hb
+      T.obj.right j.castSucc := fun j ↦ Pi.isoApp ((CategoryTheory.IsoComma.snd _ _).mapIso Θ) j with hb
   have hS2 : ∀ j : Fin n,
       (baseChange B S hS (D.overlapToOpen j.castSucc ≫ p.openToMid)).map c.hom ≫ E.hom j =
         (baseChangeSquareIso B S hS (p.tail.w j)).hom.app Y ≫
@@ -535,3 +538,4 @@ end ClosedPointsGlueingData
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

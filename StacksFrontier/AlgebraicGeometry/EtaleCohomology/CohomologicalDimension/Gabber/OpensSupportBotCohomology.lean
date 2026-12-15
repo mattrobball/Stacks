@@ -47,15 +47,17 @@ Travaux de Gabber, Exposé XVIII-A, passes from a bound on `H^*_{X∖U}(X, -)` t
   proof of Theorem 1.1, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`Γ_{V,∅}` is the functor of sections over `V`**: the inclusion of the sections vanishing on
 the empty open subscheme, which are all sections. -/
@@ -127,7 +129,7 @@ theorem isZero_rightDerived_opensSupport_bot_of_isZero {U : X.Opens}
     (h₁ : IsZero (((opensSupport (bot_le : (⊥ : X.Opens) ≤ ⊤)).rightDerived i).obj F))
     (h₂ : IsZero (((opensSupport (le_top : U ≤ ⊤)).rightDerived (i + 1)).obj F)) :
     IsZero (((opensSupport (bot_le : (⊥ : X.Opens) ≤ U)).rightDerived i).obj F) := by
-  have hE := exact_rightDerived_composableArrows₅
+  have hE := CategoryTheory.exact_rightDerived_composableArrows₅
     (opensSupportRestrict (le_top : U ≤ ⊤) ((bot_le : (⊥ : X.Opens) ≤ U).trans le_top) le_rfl
       bot_le)
     (opensSupportRestrict ((bot_le : (⊥ : X.Opens) ≤ U).trans le_top) bot_le le_top le_rfl)
@@ -152,3 +154,4 @@ theorem subsingleton_sheafH_etaleRestriction_of_subsingleton_of_isZero (U : X.Op
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

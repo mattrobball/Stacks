@@ -75,15 +75,17 @@ rest of the cotangent library uses for derived-category statements, as in
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### The terms of the naive complex -/
 
@@ -207,3 +209,4 @@ theorem isPerfect_and_hasTorAmplitude_cotangentComplexDerived_of_isLocalComplete
 end CommAlgCat
 
 end
+end Stacks

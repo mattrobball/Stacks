@@ -46,13 +46,15 @@ defining conditions.
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-! ### Being a dimension function is local -/
 
@@ -121,17 +123,18 @@ theorem exists_dimensionFunction_of_specializingMap {X Y : Type*} [TopologicalSp
 end TopologicalSpace
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-open TopologicalSpace
+open TopologicalSpace _root_.TopologicalSpace
 
 /-- Let `q : Z ⟶ X` be a surjective finite morphism of algebraic spaces and let `δ` be a function
 on the points of `X`. If the pullback of `δ` along the map on points of `q` is a dimension
 function, then `δ` is a dimension function. -/
 @[stacks 0ED9 "decency and local Noetherianity not needed"]
 theorem exists_dimensionFunction_of_isFinite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hZ : IsAlgebraicSpace B S hS Z) (q : Z ⟶ X) (hqfin : IsFinite B S hS q)
     (hqsurj : IsSurjective B S hS q) (δ : points B S hS X → ℤ)
@@ -149,7 +152,7 @@ and the induced function `AlgebraicGeometry.Space.inducedDimensionValue` for `f`
 a dimension function after pulling it back along `q`, then it is a dimension function on the
 points of `X`. -/
 theorem exists_dimensionFunction_inducedDimensionValue_of_isFinite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hZ : IsAlgebraicSpace B S hS Z) (δ : points B S hS Y → ℤ) (f : X ⟶ Y) (q : Z ⟶ X)
     (hqfin : IsFinite B S hS q) (hqsurj : IsSurjective B S hS q)
@@ -162,3 +165,4 @@ theorem exists_dimensionFunction_inducedDimensionValue_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

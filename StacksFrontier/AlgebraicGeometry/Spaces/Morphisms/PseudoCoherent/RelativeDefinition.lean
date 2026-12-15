@@ -135,20 +135,22 @@ local instance as in `StacksFrontier/AlgebraicGeometry/PseudoCoherent/Relative.l
 * [Stacks Project, Tag 03XF](https://stacks.math.columbia.edu/tag/03XF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-! ### Derived sections over an étale chart -/
@@ -166,7 +168,7 @@ theorem hasRightDerivedFunctor_chartSections (U : SmallEtale B S hS X) :
       (Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.homotopySections.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)) U)
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X hX) (ComplexShape.up ℤ)) :=
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     (Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.homotopySections.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)) U)
@@ -206,17 +208,17 @@ def IsRelativelyPseudoCoherentFrom {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (
   ∀ (U : SmallEtale B S hS X) (V : SmallEtale B S hS Y)
       (g : (SmallEtale.toOver B S hS X).obj U ⟶ (SmallEtale.toOver B S hS Y).obj V)
       (hc : yoneda.map g ≫ V.obj.hom = U.obj.hom ≫ f)
-      (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)),
+      (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)),
     letI := hU
     letI := hV
-    letI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
       hf _ _ U.obj.hom V.obj.hom g U.property V.property hc
     letI : Algebra ((structurePresheaf B S hS Y).obj (op V))
         ((structurePresheaf B S hS X).obj (op U)) :=
       (((BigFppfOver.toScheme B S hS).map g).appTop.hom).toAlgebra
     letI : Algebra.FiniteType ((structurePresheaf B S hS Y).obj (op V))
         ((structurePresheaf B S hS X).obj (op U)) :=
-      HasRingHomProperty.appTop (@LocallyOfFiniteType) ((BigFppfOver.toScheme B S hS).map g)
+      AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType) ((BigFppfOver.toScheme B S hS).map g)
         inferInstance
     PseudoCoherence.IsRelativelyPseudoCoherentFrom
       (R := (structurePresheaf B S hS Y).obj (op V))
@@ -238,7 +240,7 @@ to `Y`* when the complex it determines in degree zero, an object of `D_QCoh(𝒪
 @[stacks 0CSY "part (3): m-pseudo-coherence relative to Y of a quasi-coherent module"]
 def IsModuleRelativelyPseudoCoherentFrom {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) (m : ℤ) : Prop :=
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (m : ℤ) : Prop :=
   IsRelativelyPseudoCoherentFrom B S hS X hX f hf
     ⟨(DerivedCategory.singleFunctor (Modules.{u, u} B S hS X hX) 0).obj F,
       derivedCategoryB_singleFunctor_obj B S hS X hX F hF⟩ m
@@ -248,7 +250,7 @@ def IsModuleRelativelyPseudoCoherentFrom {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 @[stacks 0CSY "part (4): pseudo-coherence relative to Y of a quasi-coherent module"]
 def IsModuleRelativelyPseudoCoherent {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) : Prop :=
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : Prop :=
   IsRelativelyPseudoCoherent B S hS X hX f hf
     ⟨(DerivedCategory.singleFunctor (Modules.{u, u} B S hS X hX) 0).obj F,
       derivedCategoryB_singleFunctor_obj B S hS X hX F hF⟩
@@ -269,7 +271,7 @@ theorem isRelativelyPseudoCoherent_iff_forall
 /-- Relative pseudo-coherence of a quasi-coherent `𝒪_X`-module is relative
 `m`-pseudo-coherence for every `m`, by definition. -/
 theorem isModuleRelativelyPseudoCoherent_iff_forall
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsModuleRelativelyPseudoCoherent B S hS X hX f hf F hF ↔
       ∀ m : ℤ, IsModuleRelativelyPseudoCoherentFrom B S hS X hX f hf F hF m :=
   Iff.rfl
@@ -277,3 +279,4 @@ theorem isModuleRelativelyPseudoCoherent_iff_forall
 end AlgebraicGeometry.Space
 
 end
+end Stacks

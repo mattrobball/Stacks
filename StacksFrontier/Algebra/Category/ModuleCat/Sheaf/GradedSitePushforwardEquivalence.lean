@@ -98,12 +98,12 @@ namespace SheafOfModules.GradedAlgebra
 section Propagation
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {A B : GradedAlgebra.{t, a} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
 
 /-- **Restriction along an isomorphism of the site is surjective on sections.** Every section
 over the target of an invertible morphism of the site is the restriction of a section over its
 source, namely of the restriction along the inverse. -/
-theorem exists_val_map_eq {M : _root_.SheafOfModules.{a} R} {V W : Cᵒᵖ} (e : V ≅ W)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.exists_val_map_eq {M : _root_.SheafOfModules.{a} R} {V W : Cᵒᵖ} (e : V ≅ W)
     (y : M.val.obj W) : ∃ x : M.val.obj V, M.val.map e.hom x = y :=
   ⟨M.val.map e.inv y, by
     rw [← PresheafOfModules.map_comp_apply, e.inv_hom_id]
@@ -114,15 +114,15 @@ theorem exists_val_map_eq {M : _root_.SheafOfModules.{a} R} {V W : Cᵒᵖ} (e :
 the site.** If the degreewise morphisms `u` carry products of homogeneous local sections over
 `W` to products, they do so over any object `V` isomorphic to `W`: every section over `V`
 restricts from one over `W`, and both multiplications and `u` commute with restriction. -/
-theorem map_mul_of_iso (u : ∀ n : ℤ, A.piece n ⟶ B.piece n) (i j : ℤ) {V W : Cᵒᵖ} (e : W ≅ V)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.map_mul_of_iso (u : ∀ n : ℤ, A.piece n ⟶ B.piece n) (i j : ℤ) {V W : Cᵒᵖ} (e : W ≅ V)
     (h : ∀ (x : (A.piece i).val.obj W) (y : (A.piece j).val.obj W),
       (u (i + j)).val.app W ((A.mul i j).app W x y) =
         (B.mul i j).app W ((u i).val.app W x) ((u j).val.app W y))
     (x : (A.piece i).val.obj V) (y : (A.piece j).val.obj V) :
     (u (i + j)).val.app V ((A.mul i j).app V x y) =
       (B.mul i j).app V ((u i).val.app V x) ((u j).val.app V y) := by
-  obtain ⟨x₀, rfl⟩ := exists_val_map_eq (M := A.piece i) e x
-  obtain ⟨y₀, rfl⟩ := exists_val_map_eq (M := A.piece j) e y
+  obtain ⟨x₀, rfl⟩ := Stacks.SheafOfModules.GradedAlgebra.exists_val_map_eq (M := A.piece i) e x
+  obtain ⟨y₀, rfl⟩ := Stacks.SheafOfModules.GradedAlgebra.exists_val_map_eq (M := A.piece j) e y
   rw [PresheafOfModules.naturality_apply (u i).val e.hom x₀,
     PresheafOfModules.naturality_apply (u j).val e.hom y₀,
     ← (A.mul i j).naturality e.hom x₀ y₀,
@@ -132,7 +132,7 @@ theorem map_mul_of_iso (u : ∀ n : ℤ, A.piece n ⟶ B.piece n) (i j : ℤ) {V
 /-- **Unitality of a degreewise family of morphisms propagates along any morphism of the
 site.** The unit is a global section, so there is nothing to quantify over and no invertibility
 is needed: a morphism `W ⟶ V` of the site suffices. -/
-theorem map_one_of_hom (u : ∀ n : ℤ, A.piece n ⟶ B.piece n) {V W : Cᵒᵖ} (g : W ⟶ V)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.map_one_of_hom (u : ∀ n : ℤ, A.piece n ⟶ B.piece n) {V W : Cᵒᵖ} (g : W ⟶ V)
     (h : (u 0).val.app W (A.one.eval W) = B.one.eval W) :
     (u 0).val.app V (A.one.eval V) = B.one.eval V := by
   have hA : A.one.eval V = (A.piece 0).val.map g (A.one.eval W) :=
@@ -146,10 +146,10 @@ variable {M : _root_.SheafOfModules.{a} R}
 /-- **The square-zero condition on a degree-one generator propagates along an isomorphism of
 the site.** Every local section over `V` restricts from one over `W`, the generator and the
 multiplication commute with restriction, and restriction carries `0` to `0`. -/
-theorem SquareZero.of_iso {ι : M ⟶ A.piece 1} {V W : Cᵒᵖ} (e : W ≅ V)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.SquareZero.of_iso {ι : M ⟶ A.piece 1} {V W : Cᵒᵖ} (e : W ≅ V)
     (h : ∀ s : M.val.obj W, (A.mul 1 1).app W (ι.val.app W s) (ι.val.app W s) = 0)
     (s : M.val.obj V) : (A.mul 1 1).app V (ι.val.app V s) (ι.val.app V s) = 0 := by
-  obtain ⟨s₀, rfl⟩ := exists_val_map_eq (M := M) e s
+  obtain ⟨s₀, rfl⟩ := Stacks.SheafOfModules.GradedAlgebra.exists_val_map_eq (M := M) e s
   rw [PresheafOfModules.naturality_apply ι.val e.hom s₀, ← (A.mul 1 1).naturality e.hom, h s₀]
   exact map_zero _
 
@@ -161,12 +161,12 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
   [F.IsContinuous J K] {S : Sheaf J RingCat.{t}} {R : Sheaf K RingCat.{t}}
   (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{t} J K).obj R)
-  {A B : GradedAlgebra.{t, a} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
 
 /-- The isomorphism witnessing essential surjectivity of the functor of sites, read in the
 opposite category: every object of the target site is isomorphic to the image of its
 preimage. -/
-abbrev objPreimageOpIso [F.EssSurj] (V : Dᵒᵖ) :
+abbrev _root_.Stacks.SheafOfModules.GradedAlgebra.objPreimageOpIso [F.EssSurj] (V : Dᵒᵖ) :
     (op (F.obj (F.objPreimage V.unop)) : Dᵒᵖ) ≅ V :=
   (F.objObjPreimageIso V.unop).op.symm
 
@@ -174,19 +174,19 @@ abbrev objPreimageOpIso [F.EssSurj] (V : Dᵒᵖ) :
 two laws are known over every object in the image of the functor of sites, the pushforward of a
 sheaf of modules having the sections of the original over the image object, and propagate from
 there by `SheafOfModules.GradedAlgebra.map_mul_of_iso` and `map_one_of_hom`. -/
-noncomputable def UnitalHom.ofPushforwardMap [F.EssSurj] (u : ∀ n : ℤ, A.piece n ⟶ B.piece n)
-    (W : UnitalHom (_root_.SheafOfModules.GradedAlgebra.pushforward φ A)
-      (_root_.SheafOfModules.GradedAlgebra.pushforward φ B))
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofPushforwardMap [F.EssSurj] (u : ∀ n : ℤ, A.piece n ⟶ B.piece n)
+    (W : Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A)
+      (Stacks.SheafOfModules.GradedAlgebra.pushforward φ B))
     (hu : ∀ n : ℤ, (_root_.SheafOfModules.pushforward.{a} φ).map (u n) = W.app n) :
-    UnitalHom A B where
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B where
   app := u
   map_mul i j V x y := by
-    refine map_mul_of_iso u i j (objPreimageOpIso (F := F) V) (fun x₀ y₀ => ?_) x y
+    refine Stacks.SheafOfModules.GradedAlgebra.map_mul_of_iso u i j (Stacks.SheafOfModules.GradedAlgebra.objPreimageOpIso (F := F) V) (fun x₀ y₀ => ?_) x y
     have h := W.map_mul i j (op (F.objPreimage V.unop)) x₀ y₀
     simp only [← hu] at h
     exact h
   map_one V := by
-    refine map_one_of_hom u (objPreimageOpIso (F := F) V).hom ?_
+    refine Stacks.SheafOfModules.GradedAlgebra.map_one_of_hom u (Stacks.SheafOfModules.GradedAlgebra.objPreimageOpIso (F := F) V).hom ?_
     have h := W.map_one (op (F.objPreimage V.unop))
     simp only [← hu] at h
     exact h
@@ -195,26 +195,26 @@ noncomputable def UnitalHom.ofPushforwardMap [F.EssSurj] (u : ∀ n : ℤ, A.pie
 degreewise morphism plus two conditions, so it is determined by its degreewise morphisms, and
 those are determined by their pushforwards as soon as the pushforward of sheaves of modules is
 faithful. -/
-theorem UnitalHom.sitePushforward_injective
-    [(_root_.SheafOfModules.pushforward.{a} φ).Faithful] {g h : UnitalHom A B}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.sitePushforward_injective
+    [(_root_.SheafOfModules.pushforward.{a} φ).Faithful] {g h : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B}
     (e : g.sitePushforward φ = h.sitePushforward φ) : g = h :=
-  UnitalHom.ext fun n => (_root_.SheafOfModules.pushforward.{a} φ).map_injective
-    (congrArg (UnitalHom.app · n) e)
+  Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ext fun n => (_root_.SheafOfModules.pushforward.{a} φ).map_injective
+    (congrArg (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app · n) e)
 
 /-- **Fullness of the pushforward on unital homomorphisms.** Every homomorphism of the
 pushed-forward sheaves of graded algebras is the pushforward of one of the originals: fullness
 of the pushforward of sheaves of modules produces the degreewise morphisms, and
 `SheafOfModules.GradedAlgebra.UnitalHom.ofPushforwardMap` supplies their two laws. -/
-theorem UnitalHom.exists_sitePushforward_eq [F.EssSurj]
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.exists_sitePushforward_eq [F.EssSurj]
     [(_root_.SheafOfModules.pushforward.{a} φ).Full]
-    (W : UnitalHom (_root_.SheafOfModules.GradedAlgebra.pushforward φ A)
-      (_root_.SheafOfModules.GradedAlgebra.pushforward φ B)) :
-    ∃ w : UnitalHom A B, w.sitePushforward φ = W :=
-  ⟨UnitalHom.ofPushforwardMap φ
+    (W : Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A)
+      (Stacks.SheafOfModules.GradedAlgebra.pushforward φ B)) :
+    ∃ w : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B, w.sitePushforward φ = W :=
+  ⟨Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofPushforwardMap φ
     (fun n => (_root_.SheafOfModules.pushforward.{a} φ).preimage (W.app n)) W
     (fun n => Functor.map_preimage _ _),
-   UnitalHom.ext fun n => by
-    rw [UnitalHom.sitePushforward_app]
+   Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ext fun n => by
+    rw [Stacks.SheafOfModules.GradedAlgebra.UnitalHom.sitePushforward_app]
     exact Functor.map_preimage _ _⟩
 
 /-- **The universal property of an exterior algebra descends along the pushforward of sheaves of
@@ -235,27 +235,27 @@ What has to travel backwards is only the homomorphism the hypothesis produces, w
 which is `UnitalHom.sitePushforward_injective`. No sheaf of graded algebras is ever constructed
 on the site of `A`, so essential surjectivity of the pushforward on graded algebras — the
 hypothesis one might expect — is not used. -/
-theorem IsExteriorAlgebra.of_sitePushforward [F.EssSurj]
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_sitePushforward [F.EssSurj]
     [(_root_.SheafOfModules.pushforward.{a} φ).Full]
     [(_root_.SheafOfModules.pushforward.{a} φ).Faithful]
     {M : _root_.SheafOfModules.{a} R} {ι : M ⟶ A.piece 1}
-    (h : IsExteriorAlgebra (_root_.SheafOfModules.GradedAlgebra.pushforward φ A)
-      (genSitePushforward φ ι)) : IsExteriorAlgebra A ι := by
-  refine ⟨fun V s => SquareZero.of_iso (objPreimageOpIso (F := F) V)
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A)
+      (Stacks.SheafOfModules.GradedAlgebra.genSitePushforward φ ι)) : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι := by
+  refine ⟨fun V s => Stacks.SheafOfModules.GradedAlgebra.SquareZero.of_iso (Stacks.SheafOfModules.GradedAlgebra.objPreimageOpIso (F := F) V)
     (fun s₀ => h.1 (op (F.objPreimage V.unop)) s₀) s, fun T κ hκ => ?_⟩
-  obtain ⟨w, hw⟩ := UnitalHom.exists_sitePushforward_eq φ
-    (h.desc (_root_.SheafOfModules.GradedAlgebra.pushforward φ T)
-      (genSitePushforward φ κ) (hκ.sitePushforward φ))
-  have hdesc : ∀ g : UnitalHom A T, ι ≫ g.app 1 = κ →
+  obtain ⟨w, hw⟩ := Stacks.SheafOfModules.GradedAlgebra.UnitalHom.exists_sitePushforward_eq φ
+    (h.desc (Stacks.SheafOfModules.GradedAlgebra.pushforward φ T)
+      (Stacks.SheafOfModules.GradedAlgebra.genSitePushforward φ κ) (hκ.sitePushforward φ))
+  have hdesc : ∀ g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A T, ι ≫ g.app 1 = κ →
       g.sitePushforward φ = w.sitePushforward φ := fun g hg =>
     (h.desc_unique _ _ (hκ.sitePushforward φ)
       ((CategoryTheory.Functor.map_comp _ ι (g.app 1)).symm.trans
         (congrArg (_root_.SheafOfModules.pushforward.{a} φ).map hg))).trans hw.symm
   have hwκ : ι ≫ w.app 1 = κ := by
     refine (_root_.SheafOfModules.pushforward.{a} φ).map_injective ?_
-    rw [CategoryTheory.Functor.map_comp, ← UnitalHom.sitePushforward_app, hw]
-    exact h.desc_extends _ (genSitePushforward φ κ) (hκ.sitePushforward φ)
-  exact ⟨w, hwκ, fun g hg => UnitalHom.sitePushforward_injective φ (hdesc g hg)⟩
+    rw [CategoryTheory.Functor.map_comp, ← Stacks.SheafOfModules.GradedAlgebra.UnitalHom.sitePushforward_app, hw]
+    exact h.desc_extends _ (Stacks.SheafOfModules.GradedAlgebra.genSitePushforward φ κ) (hκ.sitePushforward φ)
+  exact ⟨w, hwκ, fun g hg => Stacks.SheafOfModules.GradedAlgebra.UnitalHom.sitePushforward_injective φ (hdesc g hg)⟩
 
 /-- **The descent of the universal property at the identity generator.** If the pushforward of
 `A` is the exterior algebra of its own degree-one piece, then so is `A`.
@@ -265,14 +265,14 @@ its chain of presentations that changes the site: neither the source nor the tar
 appears, so it composes with
 `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.id_ofDegreewiseIso` at the links that stay on
 one site, with no bookkeeping about generators. -/
-theorem IsExteriorAlgebra.id_of_sitePushforward [F.EssSurj]
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.id_of_sitePushforward [F.EssSurj]
     [(_root_.SheafOfModules.pushforward.{a} φ).Full]
     [(_root_.SheafOfModules.pushforward.{a} φ).Faithful]
-    (h : IsExteriorAlgebra (_root_.SheafOfModules.GradedAlgebra.pushforward φ A)
-      (𝟙 ((_root_.SheafOfModules.GradedAlgebra.pushforward φ A).piece 1))) :
-    IsExteriorAlgebra A (𝟙 (A.piece 1)) :=
-  IsExteriorAlgebra.of_sitePushforward φ (ι := 𝟙 (A.piece 1)) (by
-    rwa [genSitePushforward, CategoryTheory.Functor.map_id])
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A)
+      (𝟙 ((Stacks.SheafOfModules.GradedAlgebra.pushforward φ A).piece 1))) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A (𝟙 (A.piece 1)) :=
+  Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_sitePushforward φ (ι := 𝟙 (A.piece 1)) (by
+    rwa [Stacks.SheafOfModules.GradedAlgebra.genSitePushforward, CategoryTheory.Functor.map_id])
 
 end Descent
 

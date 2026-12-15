@@ -66,7 +66,7 @@ tag.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 
@@ -209,7 +209,7 @@ theorem exists_unique_solutionIso_nonDegenerate
         ((nonDegenerateSystem.{u} F).restriction W O hWO).obj L),
       homEquivSlice (nonDegenerateSystem.{u} F) K L (hTW.trans hWO)
           (restrictHomBelow (nonDegenerateSystem.{u} F) hTW hWO φ) =
-        RingedSite.restrictDerivedHom
+        AlgebraicGeometry.RingedSite.restrictDerivedHom
           (Stacks.SheafOfModules.ringedSite (specULiftProdRingedSpace.{u}).sheaf) hTW.hom
           ((jShriek O
             (underlyingRingSheaf specULiftProdRingedSpace.{u})).mapDerivedCategory.obj K)

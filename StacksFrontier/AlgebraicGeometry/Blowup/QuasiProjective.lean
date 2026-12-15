@@ -38,9 +38,10 @@ Projective space over a base is `AlgebraicGeometry.projectiveSpaceOver` (Tag 01N
 * [Stacks Project, Tag 01VW](https://stacks.math.columbia.edu/tag/01VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -63,3 +64,4 @@ abbrev IsLocallyQuasiProjective {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
 end AlgebraicGeometry
 
 end
+end Stacks

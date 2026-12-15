@@ -68,7 +68,7 @@ the slice over `x` reindexes these along `Over.forget x`, which is by definition
 rings `R.over x`. This is the `overFunctor` analogue of
 `SheafOfModules.overMapUnitIso`. -/
 @[simps! +dsimpLhs]
-noncomputable def overFunctorUnitIso (x : C) :
+noncomputable def _root_.Stacks.Root.SheafOfModules.overFunctorUnitIso (x : C) :
     (overFunctor.{u} R x).obj (unit R) ≅ unit (R.over x) :=
   Iso.refl _
 
@@ -85,17 +85,17 @@ variable [HasBinaryProducts C] [HasSheafify J AddCommGrpCat.{u}]
 free sheaf of modules on `I` is the `I`-indexed coproduct of copies of the unit; restriction to
 a slice is a left adjoint, hence preserves that coproduct, and it carries the unit to the unit
 by `SheafOfModules.overFunctorUnitIso`. -/
-noncomputable def overFunctorFreeIso :
+noncomputable def _root_.Stacks.SheafOfModules.overFunctorFreeIso :
     free (R := R.over x) I ≅ (overFunctor.{u} R x).obj (free I) :=
-  mapFreeIso (overFunctor.{u} R x) I (overFunctorUnitIso R x).symm
+  mapFreeIso (overFunctor.{u} R x) I (Stacks.Root.SheafOfModules.overFunctorUnitIso R x).symm
 
 /-- The inclusion of the `i`-th summand into `free I` over the slice, followed by the
 identification of `free I` with the restriction of `free I`, is the restriction of the `i`-th
 inclusion. -/
 @[reassoc]
-lemma ιFree_overFunctorFreeIso_hom (i : I) :
-    ιFree (R := R.over x) i ≫ (overFunctorFreeIso R x I).hom =
-      (overFunctorUnitIso R x).inv ≫ (overFunctor.{u} R x).map (ιFree i) :=
+lemma _root_.Stacks.SheafOfModules.ιFree_overFunctorFreeIso_hom (i : I) :
+    ιFree (R := R.over x) i ≫ (Stacks.SheafOfModules.overFunctorFreeIso R x I).hom =
+      (Stacks.Root.SheafOfModules.overFunctorUnitIso R x).inv ≫ (overFunctor.{u} R x).map (ιFree i) :=
   ιFree_mapFreeIso_hom _ _ _ _
 
 /-- `SheafOfModules.ιFree_overFunctorFreeIso_hom` with the identity morphism
@@ -104,10 +104,10 @@ lemma ιFree_overFunctorFreeIso_hom (i : I) :
 `overFunctor`, so stating the lemma this way is what lets a rewrite in a goal mentioning
 `unit (R.over x)` succeed without `erw`. -/
 @[reassoc]
-lemma ιFree_overFunctorFreeIso_hom' (i : I) :
-    ιFree (R := R.over x) i ≫ (overFunctorFreeIso R x I).hom =
+lemma _root_.Stacks.SheafOfModules.ιFree_overFunctorFreeIso_hom' (i : I) :
+    ιFree (R := R.over x) i ≫ (Stacks.SheafOfModules.overFunctorFreeIso R x I).hom =
       (overFunctor.{u} R x).map (ιFree i) :=
-  (ιFree_overFunctorFreeIso_hom R x I i).trans (Category.id_comp _)
+  (Stacks.SheafOfModules.ιFree_overFunctorFreeIso_hom R x I i).trans (Category.id_comp _)
 
 end OverFunctorFree
 
@@ -122,7 +122,7 @@ variable [HasPullbacks C] {x y : C} (f : x ⟶ y)
 /-- **Extension between slices carries free sheaves of modules to free sheaves of modules.**
 The same argument as for `SheafOfModules.overFunctorFreeIso`, using Mathlib's
 `SheafOfModules.overMapUnitIso` on the unit. -/
-noncomputable def overMapFreeIso :
+noncomputable def _root_.Stacks.SheafOfModules.overMapFreeIso :
     free (R := R.over x) I ≅ (overMap.{u} R f).obj (free I) :=
   mapFreeIso (overMap.{u} R f) I (overMapUnitIso f).symm
 
@@ -130,8 +130,8 @@ noncomputable def overMapFreeIso :
 identification of `free I` with the extension of `free I`, is the extension of the `i`-th
 inclusion. -/
 @[reassoc]
-lemma ιFree_overMapFreeIso_hom (i : I) :
-    ιFree (R := R.over x) i ≫ (overMapFreeIso R f I).hom =
+lemma _root_.Stacks.SheafOfModules.ιFree_overMapFreeIso_hom (i : I) :
+    ιFree (R := R.over x) i ≫ (Stacks.SheafOfModules.overMapFreeIso R f I).hom =
       (overMapUnitIso f).inv ≫ (overMap.{u} R f).map (ιFree i) :=
   ιFree_mapFreeIso_hom _ _ _ _
 
@@ -139,10 +139,10 @@ lemma ιFree_overMapFreeIso_hom (i : I) :
 `(overMapUnitIso f).inv` cancelled, so that `rw` applies it to a goal mentioning
 `unit (R.over x)` without `erw`. -/
 @[reassoc]
-lemma ιFree_overMapFreeIso_hom' (i : I) :
-    ιFree (R := R.over x) i ≫ (overMapFreeIso R f I).hom =
+lemma _root_.Stacks.SheafOfModules.ιFree_overMapFreeIso_hom' (i : I) :
+    ιFree (R := R.over x) i ≫ (Stacks.SheafOfModules.overMapFreeIso R f I).hom =
       (overMap.{u} R f).map (ιFree i) :=
-  (ιFree_overMapFreeIso_hom R f I i).trans (Category.id_comp _)
+  (Stacks.SheafOfModules.ιFree_overMapFreeIso_hom R f I i).trans (Category.id_comp _)
 
 end OverMapFree
 

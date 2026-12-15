@@ -51,49 +51,51 @@ fibre products exist is named and applied explicitly.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreZeroHypercover
 
 open CategoryTheory.Limits
 
 universe w w' v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- Transporting a source along an equality of indices and then applying the family returns
 the family at the original index. -/
-lemma eqToHom_f {S : C} {E : PreZeroHypercover.{w} S} {i j : E.I₀} (h : i = j) :
-    eqToHom (congrArg E.X h) ≫ E.f j = E.f i := by
+lemma eqToHom_f {S : C} {E : CategoryTheory.PreZeroHypercover.{w} S} {i j : E.I₀} (h : i = j) :
+    CategoryTheory.eqToHom (congrArg E.X h) ≫ E.f j = E.f i := by
   cases h; simp
 
 /-- A family refines any reindexing of itself along an equivalence of index types: the index
 map is the inverse equivalence and the refinement morphisms are the transports. -/
-def Hom.toReindex {S : C} (E : PreZeroHypercover.{w} S) {ι : Type w'} (e : ι ≃ E.I₀) :
+def Hom.toReindex {S : C} (E : CategoryTheory.PreZeroHypercover.{w} S) {ι : Type w'} (e : ι ≃ E.I₀) :
     E.Hom (E.reindex e) where
   s₀ i := e.symm i
-  h₀ i := eqToHom (congrArg E.X (e.apply_symm_apply i).symm)
+  h₀ i := CategoryTheory.eqToHom (congrArg E.X (e.apply_symm_apply i).symm)
   w₀ i := eqToHom_f (e.apply_symm_apply i).symm
 
 /-- A family is combinatorially equivalent to any reindexing of itself along an equivalence
 of index types. -/
-lemma combinatoriallyEquivalent_reindex {S : C} (E : PreZeroHypercover.{w} S) {ι : Type w'}
+lemma combinatoriallyEquivalent_reindex {S : C} (E : CategoryTheory.PreZeroHypercover.{w} S) {ι : Type w'}
     (e : ι ≃ E.I₀) : CombinatoriallyEquivalent E (E.reindex e) :=
   ⟨⟨fun i ↦ e.symm i, fun i ↦ congrArg E.X (e.apply_symm_apply i).symm,
       fun i ↦ (eqToHom_f (e.apply_symm_apply i).symm).symm⟩,
-    ⟨fun j ↦ e j, fun _ ↦ rfl, fun _ ↦ (Category.id_comp _).symm⟩⟩
+    ⟨fun j ↦ e j, fun _ ↦ rfl, fun _ ↦ (CategoryTheory.Category.id_comp _).symm⟩⟩
 
 /-- A refinement of families with target `S`, composed with a morphism `g : S ⟶ T` of the
 targets, is a refinement of the pushed-forward families. -/
-def Hom.pushforward {S T : C} {E : PreZeroHypercover.{w} S} {F : PreZeroHypercover.{w'} S}
+def Hom.pushforward {S T : C} {E : CategoryTheory.PreZeroHypercover.{w} S} {F : CategoryTheory.PreZeroHypercover.{w'} S}
     (φ : E.Hom F) (g : S ⟶ T) : (E.pushforward g).Hom (F.pushforward g) where
   s₀ := φ.s₀
   h₀ := φ.h₀
-  w₀ i := (Category.assoc (φ.h₀ i) (F.f (φ.s₀ i)) g).symm.trans
+  w₀ i := (CategoryTheory.Category.assoc (φ.h₀ i) (F.f (φ.s₀ i)) g).symm.trans
     (congrArg (fun k ↦ k ≫ g) (φ.w₀ i))
 
 /-- The base change of a family along `g : S ⟶ T`, pushed forward along `g` again, refines
 the original family: the refinement morphism at an index is the first projection of the
 fibre product. -/
-noncomputable def pullback₂PushforwardHom {S T : C} (g : S ⟶ T) (E : PreZeroHypercover.{w} T)
+noncomputable def pullback₂PushforwardHom {S T : C} (g : S ⟶ T) (E : CategoryTheory.PreZeroHypercover.{w} T)
     [hpb : ∀ i, HasPullback (E.f i) g] : ((E.pullback₂ g).pushforward g).Hom E where
   s₀ i := i
   h₀ i := @pullback.fst _ _ _ _ _ (E.f i) g (hpb i)
@@ -101,21 +103,22 @@ noncomputable def pullback₂PushforwardHom {S T : C} (g : S ⟶ T) (E : PreZero
 
 /-- The component at one index of the base change of a refinement along `g`: the morphism of
 fibre products induced by the refinement morphism `E.X i ⟶ F.X (φ.s₀ i)` over the target. -/
-noncomputable def Hom.pullback₂Map {S T : C} (g : S ⟶ T) {E : PreZeroHypercover.{w} T}
-    {F : PreZeroHypercover.{w'} T} [∀ i, HasPullback (E.f i) g]
+noncomputable def Hom.pullback₂Map {S T : C} (g : S ⟶ T) {E : CategoryTheory.PreZeroHypercover.{w} T}
+    {F : CategoryTheory.PreZeroHypercover.{w'} T} [∀ i, HasPullback (E.f i) g]
     [∀ i, HasPullback (F.f i) g] (φ : E.Hom F) (i : E.I₀) :
     pullback (E.f i) g ⟶ pullback (F.f (φ.s₀ i)) g :=
   pullback.lift (pullback.fst (E.f i) g ≫ φ.h₀ i) (pullback.snd (E.f i) g)
-    (by rw [Category.assoc, φ.w₀]; exact pullback.condition)
+    (by rw [CategoryTheory.Category.assoc, φ.w₀]; exact pullback.condition)
 
 /-- Base change of a refinement along `g : S ⟶ T`: if `E` refines `F` over `T`, then the base
 change of `E` refines the base change of `F` over `S`. -/
-noncomputable def Hom.pullback₂ {S T : C} (g : S ⟶ T) {E : PreZeroHypercover.{w} T}
-    {F : PreZeroHypercover.{w'} T} [∀ i, HasPullback (E.f i) g]
+noncomputable def Hom.pullback₂ {S T : C} (g : S ⟶ T) {E : CategoryTheory.PreZeroHypercover.{w} T}
+    {F : CategoryTheory.PreZeroHypercover.{w'} T} [∀ i, HasPullback (E.f i) g]
     [∀ i, HasPullback (F.f i) g] (φ : E.Hom F) :
     (E.pullback₂ g).Hom (F.pullback₂ g) where
   s₀ := φ.s₀
-  h₀ i := φ.pullback₂Map g i
+  h₀ i := (pullback₂Map (φ := φ) g i)
   w₀ _ := pullback.lift_snd _ _ _
 
 end CategoryTheory.PreZeroHypercover
+end Stacks

@@ -32,6 +32,7 @@ filteredness arguments which need nothing more.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -149,3 +150,4 @@ public theorem etale_coequalize_maps (A C D : Type u) [CommRing A] [CommRing C]
     Limits.pushout.inr_desc (CommRingCat.ofHom s.toRingHom) (CommRingCat.ofHom r.toRingHom) hw'
 
 end AlgebraicGeometry.ProEtale
+end Stacks

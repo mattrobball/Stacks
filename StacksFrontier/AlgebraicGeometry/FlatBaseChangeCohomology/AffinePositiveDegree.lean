@@ -51,11 +51,12 @@ isomorphism assembled from the Čech comparison rather than the canonical base c
 * [Stacks Project, Tag 02N7](https://stacks.math.columbia.edu/tag/02N7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.Cohomology.CechSheaf (cechComplex)
 open Stacks.AlgebraicGeometry.SectionsBaseChange (baseRestrictScalars baseExtendScalars
   preservesHomology_baseChange cechBaseChangeIsoOfPreimage top_eq_iSup_preimage le_preimage_top)
@@ -118,10 +119,10 @@ def cohomologyBaseChangeIsoOfCover [IsAffine S] [IsAffine T] [Flat q]
     (U : ι → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)
     (hUaff : ∀ (r : ℕ) (s : Fin (r + 1) → ι), IsAffineOpen (⨅ j, U (s j))) (n : ℕ) :
     (baseRestrictScalars iX ⋙ baseExtendScalars q).obj
-        (((SheafOfModules.evaluation.{u} X.ringCatSheaf
+        (((_root_.SheafOfModules.evaluation.{u} X.ringCatSheaf
           (op (⊤ : X.Opens))).rightDerived n).obj F) ≅
       (baseRestrictScalars kY).obj
-        (((SheafOfModules.evaluation.{u} Y.ringCatSheaf
+        (((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf
           (op (⊤ : Y.Opens))).rightDerived n).obj ((Scheme.Modules.pullback p).obj F)) :=
   have hq : RingHom.Flat (q.appLE ⊤ ⊤ (le_preimage_top q ⊤)).hom :=
     Flat.flat_appLE q (isAffineOpen_top S) (isAffineOpen_top T) (le_preimage_top q ⊤)
@@ -155,10 +156,10 @@ theorem nonempty_cohomologyBaseChangeIso [IsAffine S] [IsAffine T] [Flat q]
     (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
     Nonempty
       ((baseRestrictScalars iX ⋙ baseExtendScalars q).obj
-          (((SheafOfModules.evaluation.{u} X.ringCatSheaf
+          (((_root_.SheafOfModules.evaluation.{u} X.ringCatSheaf
             (op (⊤ : X.Opens))).rightDerived n).obj F) ≅
         (baseRestrictScalars kY).obj
-          (((SheafOfModules.evaluation.{u} Y.ringCatSheaf
+          (((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf
             (op (⊤ : Y.Opens))).rightDerived n).obj ((Scheme.Modules.pullback p).obj F))) := by
   obtain ⟨ι, hι, U, hU, hUaff⟩ := exists_finite_affineOpen_cover_inter_of_isAffine iX
   exact ⟨cohomologyBaseChangeIsoOfCover H F U hU hUaff n⟩
@@ -168,3 +169,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

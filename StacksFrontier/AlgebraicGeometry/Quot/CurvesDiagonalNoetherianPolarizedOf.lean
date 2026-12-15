@@ -35,13 +35,15 @@ of Stacks 0DQ0 and `hproj` follows from Stacks 0DPR.
 * [Stacks Project, Tag 0DSS](https://stacks.math.columbia.edu/tag/0DSS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -55,8 +57,8 @@ theorem isSeparated_isRelativelyFinitePresentation_diagonal_curves_of_isNoetheri
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B integerBase hZ
       (curvesFiberedCategory B hZ))
     (hN : ∀ (F' G' : CurveFamily B hZ) (hb' : G'.base = F'.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
         Space.IsQuasiCompact B integerBase hZ
           (CurveFamily.isomFunctorProjection F' G' (G'.toBase.hom ≫ yoneda.map (eqToHom hb')))) :
     Stack.IsSeparated B integerBase hZ
@@ -84,8 +86,8 @@ theorem isSeparated_isRelativelyFinitePresentation_diagonal_curves_of_isSmoothLo
     (hpol : ∀ X : CurveFamily B hZ, X.IsSmoothLocallyPolarized)
     (hproj : ∀ (F G : CurveFamily B hZ) (hb : G.base = F.base) (U : BigFppfOver B integerBase hZ)
       (φ : U ⟶ F.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
         IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q)) →
@@ -115,8 +117,8 @@ theorem isQuasiSeparated_isLocallyOfFinitePresentation_curves_of_isNoetherian
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B integerBase hZ
       (curvesFiberedCategory B hZ))
     (hN : ∀ (F' G' : CurveFamily B hZ) (hb' : G'.base = F'.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
         Space.IsQuasiCompact B integerBase hZ
           (CurveFamily.isomFunctorProjection F' G' (G'.toBase.hom ≫ yoneda.map (eqToHom hb')))) :
     Stack.AlgebraicStacks.IsQuasiSeparated B integerBase hZ
@@ -140,8 +142,8 @@ theorem isQuasiSeparated_isLocallyOfFinitePresentation_curves_of_isSmoothLocally
     (hpol : ∀ X : CurveFamily B hZ, X.IsSmoothLocallyPolarized)
     (hproj : ∀ (F G : CurveFamily B hZ) (hb : G.base = F.base) (U : BigFppfOver B integerBase hZ)
       (φ : U ⟶ F.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
         IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q)) →
@@ -162,3 +164,4 @@ theorem isQuasiSeparated_isLocallyOfFinitePresentation_curves_of_isSmoothLocally
 end AlgebraicGeometry
 
 end
+end Stacks

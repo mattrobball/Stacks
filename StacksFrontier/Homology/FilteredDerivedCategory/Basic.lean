@@ -79,11 +79,13 @@ the inclusion of `P`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -126,7 +128,7 @@ open ofFilteredObjects in
 /-- The filtered complex `(K^•, F^p K^•)` attached to a complex of filtered objects. -/
 noncomputable def ofFilteredObjects :
     CochainComplex (FilteredObject 𝒜 ℤᵒᵖ) ℤ ⥤ FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ where
-  obj K := ⟨_, Filtration.ofDiagram (diagram K) (ι K)⟩
+  obj K := ⟨_, CategoryTheory.Filtration.ofDiagram (diagram K) (ι K)⟩
   map {K L} φ := FilteredObject.homMk ((FilteredObject.forget).mapHomologicalComplex _ |>.map φ)
     (fun i => { f n := (φ.f n).natTrans.app i
                 comm' n m _ := by
@@ -184,7 +186,7 @@ abbrev Filf : ObjectProperty (FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ
 /-- A complex of finite filtered objects, as a filtered complex with degreewise finite
 filtration. -/
 noncomputable def toFilf :
-    CochainComplex (FiniteFilteredObject 𝒜) ℤ ⥤ (Filf (𝒜 := 𝒜)).FullSubcategory :=
+    CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ ⥤ (Filf (𝒜 := 𝒜)).FullSubcategory :=
   ObjectProperty.lift _
     ((ObjectProperty.ι _).mapHomologicalComplex _ ⋙ ofFilteredObjects) (fun K n => by
       obtain ⟨p, hp⟩ := (K.X n).property.exists_isIso_ι
@@ -198,7 +200,7 @@ instance : (toFilf (𝒜 := 𝒜)).Faithful := by dsimp [toFilf]; infer_instance
 
 /-- A degreewise finite filtered complex, as a complex of finite filtered objects. -/
 noncomputable def ofFilf (M : (Filf (𝒜 := 𝒜)).FullSubcategory) :
-    CochainComplex (FiniteFilteredObject 𝒜) ℤ where
+    CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ where
   X n := ⟨evalFil M.obj n, by
     obtain ⟨p, q, hp, hq⟩ := M.property n
     exact .of_exists ⟨p, hp⟩ ⟨q, hq⟩⟩
@@ -227,41 +229,41 @@ open FilteredObject
 variable (p : ℤ)
 
 /-- The degreewise projections `F^p K^n ⟶ gr^p K^n`, forming a morphism of complexes. -/
-noncomputable def grπ (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) :
+noncomputable def grπ (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) :
     (toFilf.obj K).obj.filtration.obj (op p) ⟶
-      ((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K where
-  f n := grMapπ (succHom p) (K.X n).obj
-  comm' n m _ := grMapπ_map (succHom p) (K.d n m).hom
+      ((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K where
+  f n := CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (K.X n).obj
+  comm' n m _ := CategoryTheory.FilteredObject.grMapπ_map (CategoryTheory.FilteredObject.succHom p) (K.d n m).hom
 
 /-- The step of the filtration at `succHom p` followed by `grπ p K` is zero. -/
-lemma grπ_condition (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) :
-    (toFilf.obj K).obj.filtration.step (succHom p) ≫ grπ p K = 0 := by
+lemma grπ_condition (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) :
+    (CategoryTheory.Filtration.step (toFilf.obj K).obj.filtration (CategoryTheory.FilteredObject.succHom p)) ≫ grπ p K = 0 := by
   ext n
-  exact step_grMapπ (succHom p) (K.X n).obj
+  exact CategoryTheory.FilteredObject.step_grMapπ (CategoryTheory.FilteredObject.succHom p) (K.X n).obj
 
 /-- `grπ p K` is a cokernel of the step of the filtration at `succHom p`. -/
-noncomputable def isColimitGrπ (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) :
+noncomputable def isColimitGrπ (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) :
     IsColimit (CokernelCofork.ofπ (grπ p K) (grπ_condition p K)) :=
   HomologicalComplex.isColimitOfEval _ _ (fun n =>
     (isColimitMapCoconeCoforkEquiv' (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
-      (grπ_condition p K)).symm (grMapIsCokernel (succHom p) (K.X n).obj :))
+      (grπ_condition p K)).symm (CategoryTheory.FilteredObject.grMapIsCokernel (CategoryTheory.FilteredObject.succHom p) (K.X n).obj :))
 
 /-- `gr^p` of the filtered complex attached to a complex of finite filtered objects is computed
 degreewise. -/
 noncomputable def grIso :
-    toFilf ⋙ (Filf (𝒜 := 𝒜)).ι ⋙ FilteredObject.gr p ≅
-      (FiniteFilteredObject.grP p).mapHomologicalComplex (ComplexShape.up ℤ) :=
+    toFilf ⋙ (Filf (𝒜 := 𝒜)).ι ⋙ CategoryTheory.FilteredObject.gr p ≅
+      (CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex (ComplexShape.up ℤ) :=
   NatIso.ofComponents
-    (fun K => (grMapIsCokernel (succHom p) (toFilf.obj K).obj).coconePointUniqueUpToIso
+    (fun K => (CategoryTheory.FilteredObject.grMapIsCokernel (CategoryTheory.FilteredObject.succHom p) (toFilf.obj K).obj).coconePointUniqueUpToIso
       (isColimitGrπ p K)) (fun {K L} φ => by
-      apply grMap_hom_ext
-      erw [grMapπ_map_assoc]
-      erw [IsColimit.comp_coconePointUniqueUpToIso_hom (grMapIsCokernel (succHom p) _)
+      apply CategoryTheory.FilteredObject.grMap_hom_ext
+      erw [CategoryTheory.FilteredObject.grMapπ_map_assoc]
+      erw [IsColimit.comp_coconePointUniqueUpToIso_hom (CategoryTheory.FilteredObject.grMapIsCokernel (CategoryTheory.FilteredObject.succHom p) _)
         (isColimitGrπ p L) WalkingParallelPair.one]
-      erw [IsColimit.comp_coconePointUniqueUpToIso_hom_assoc (grMapIsCokernel (succHom p) _)
+      erw [IsColimit.comp_coconePointUniqueUpToIso_hom_assoc (CategoryTheory.FilteredObject.grMapIsCokernel (CategoryTheory.FilteredObject.succHom p) _)
         (isColimitGrπ p K) WalkingParallelPair.one]
       ext n
-      exact (grMapπ_map (succHom p) (φ.f n).hom).symm)
+      exact (CategoryTheory.FilteredObject.grMapπ_map (CategoryTheory.FilteredObject.succHom p) (φ.f n).hom).symm)
 
 end GradedPieces
 
@@ -292,28 +294,29 @@ lemma ObjectProperty.isTriangulated_iInf (P : ι → ObjectProperty C)
 end iInf
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 variable (𝒜 : Type u) [Category.{v} 𝒜] [Abelian 𝒜]
 
 /-- The **filtered acyclic** objects `FAc(𝒜)` of `K(Fil^f(𝒜))`: the complexes `K^•` of finite
 filtered objects all of whose graded pieces `gr^p(K^•)` are acyclic. -/
-def filteredAcyclic : ObjectProperty (HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)) :=
-  ⨅ p : ℤ, (subcategoryAcyclic 𝒜).inverseImage
-    ((FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ))
+def filteredAcyclic : ObjectProperty (HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)) :=
+  ⨅ p : ℤ, (_root_.HomotopyCategory.subcategoryAcyclic 𝒜).inverseImage
+    ((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ))
 
 /-- The **filtered quasi-isomorphisms** `FQis(𝒜)` of `K(Fil^f(𝒜))`: the morphisms `α` such that
 every `gr^p(α)` is a quasi-isomorphism. -/
-def filteredQuasiIso : MorphismProperty (HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)) :=
-  fun _ _ α => ∀ p : ℤ, quasiIso 𝒜 (.up ℤ)
-    (((FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).map α)
+def filteredQuasiIso : MorphismProperty (HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)) :=
+  fun _ _ α => ∀ p : ℤ, _root_.HomotopyCategory.quasiIso 𝒜 (.up ℤ)
+    (((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).map α)
 
 variable {𝒜}
 
 /-- An object of `K(Fil^f(𝒜))` is filtered acyclic if and only if each of its graded pieces is
 acyclic. -/
-lemma filteredAcyclic_iff (X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)) :
-    filteredAcyclic 𝒜 X ↔ ∀ p : ℤ, subcategoryAcyclic 𝒜
-      (((FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).obj X) := by
+lemma filteredAcyclic_iff (X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)) :
+    filteredAcyclic 𝒜 X ↔ ∀ p : ℤ, _root_.HomotopyCategory.subcategoryAcyclic 𝒜
+      (((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).obj X) := by
   simp [filteredAcyclic]
 
 /-- `FAc(𝒜)` is closed under isomorphisms. -/
@@ -329,8 +332,8 @@ instance : (filteredAcyclic 𝒜).IsStableUnderRetracts where
   of_retract {X Y} h hY := by
     rw [filteredAcyclic_iff] at hY ⊢
     intro p n
-    have r := (h.map ((FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ) ⋙
-      shiftFunctor _ n ⋙ homologyFunctor 𝒜 (.up ℤ) 0))
+    have r := (h.map ((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ) ⋙
+      shiftFunctor _ n ⋙ _root_.HomotopyCategory.homologyFunctor 𝒜 (.up ℤ) 0))
     exact (IsZero.iff_id_eq_zero _).2 (by
       refine (r.retract.symm.trans ?_ :)
       rw [(hY p n).eq_zero_of_tgt r.i, zero_comp])
@@ -343,29 +346,30 @@ lemma filteredAcyclic_trW : (filteredAcyclic 𝒜).trW = filteredQuasiIso 𝒜 :
   refine ((filteredAcyclic 𝒜).trW_iff_of_distinguished _ hT).trans ?_
   rw [filteredAcyclic_iff]
   refine forall_congr' fun p => ?_
-  rw [quasiIso_eq_trW_subcategoryAcyclic]
-  exact ((subcategoryAcyclic 𝒜).trW_iff_of_distinguished _
-    (((FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).map_distinguished _ hT)).symm
+  rw [_root_.HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
+  exact ((_root_.HomotopyCategory.subcategoryAcyclic 𝒜).trW_iff_of_distinguished _
+    (((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).map_distinguished _ hT)).symm
 
 end HomotopyCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 /-! ### The localisation functor `K(Fil^f(𝒜)) ⥤ DF(𝒜)` -/
 
 /-- The filtered quasi-isomorphisms between complexes of finite filtered objects. -/
-def filteredQuasiIsoC : MorphismProperty (CochainComplex (FiniteFilteredObject 𝒜) ℤ) :=
-  fun _ _ f => ∀ p : ℤ, QuasiIso (((FiniteFilteredObject.grP p).mapHomologicalComplex _).map f)
+def filteredQuasiIsoC : MorphismProperty (CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) :=
+  fun _ _ f => ∀ p : ℤ, QuasiIso (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).map f)
 
 /-- A morphism of complexes of finite filtered objects is a filtered quasi-isomorphism if and only
 if its image under `toFilf` is one. -/
-lemma filteredQuasiIso_toFilf_map_iff {K L : CochainComplex (FiniteFilteredObject 𝒜) ℤ}
+lemma filteredQuasiIso_toFilf_map_iff {K L : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ}
     (f : K ⟶ L) : filteredQuasiIso 𝒜 (toFilf.map f).hom ↔ filteredQuasiIsoC f :=
   forall_congr' fun p => by
-    have e : Arrow.mk ((toFilf ⋙ (Filf (𝒜 := 𝒜)).ι ⋙ FilteredObject.gr p).map f) ≅
-      Arrow.mk (((FiniteFilteredObject.grP p).mapHomologicalComplex (.up ℤ)).map f) :=
+    have e : Arrow.mk ((toFilf ⋙ (Filf (𝒜 := 𝒜)).ι ⋙ CategoryTheory.FilteredObject.gr p).map f) ≅
+      Arrow.mk (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex (.up ℤ)).map f) :=
       Arrow.isoOfNatIso (grIso (𝒜 := 𝒜) p) f
     exact quasiIso_iff_of_arrow_mk_iso _ _ e
 
@@ -377,7 +381,7 @@ abbrev Wf : MorphismProperty (Filf (𝒜 := 𝒜)).FullSubcategory :=
 instance : (Wf (𝒜 := 𝒜)).RespectsIso :=
   MorphismProperty.RespectsIso.of_respects_arrow_iso _ (fun _ _ e hf p =>
     (quasiIso_iff_of_arrow_mk_iso _ _
-      (((Filf (𝒜 := 𝒜)).ι ⋙ FilteredObject.gr p).mapArrow.mapIso e)).1 (hf p))
+      (((Filf (𝒜 := 𝒜)).ι ⋙ CategoryTheory.FilteredObject.gr p).mapArrow.mapIso e)).1 (hf p))
 
 /-- The composite of `toFilf` with the localisation functor at `Wf` is a localisation at
 `filteredQuasiIsoC`. -/
@@ -402,11 +406,11 @@ lemma homotopyEquivalences_le_filteredQuasiIsoC :
     HomologicalComplex.homotopyEquivalences _ _ ≤ filteredQuasiIsoC (𝒜 := 𝒜) := by
   rintro K L _ ⟨e, rfl⟩ p
   exact homotopyEquivalences_le_quasiIso _ _ _
-    ⟨(FiniteFilteredObject.grP p).mapHomotopyEquiv e, rfl⟩
+    ⟨(CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyEquiv e, rfl⟩
 
 /-- A morphism of complexes of finite filtered objects is a filtered quasi-isomorphism if and only
 if its image in `K(Fil^f(𝒜))` is one. -/
-lemma filteredQuasiIso_quotient_map_iff {K L : CochainComplex (FiniteFilteredObject 𝒜) ℤ}
+lemma filteredQuasiIso_quotient_map_iff {K L : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ}
     (f : K ⟶ L) :
     HomotopyCategory.filteredQuasiIso 𝒜 ((HomotopyCategory.quotient _ _).map f) ↔
       filteredQuasiIsoC f :=
@@ -418,7 +422,7 @@ lemma filteredQuasiIso_quotient_map_iff {K L : CochainComplex (FiniteFilteredObj
 instance : (HomotopyCategory.filteredQuasiIso 𝒜).RespectsIso :=
   MorphismProperty.RespectsIso.of_respects_arrow_iso _ (fun _ _ e hf p =>
     ((HomotopyCategory.quasiIso 𝒜 (.up ℤ)).arrow_mk_iso_iff
-      (((FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).mapArrow.mapIso e)).1 (hf p))
+      (((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory (.up ℤ)).mapArrow.mapIso e)).1 (hf p))
 
 /-- `FQis(𝒜)` is the image of `filteredQuasiIsoC` in `K(Fil^f(𝒜))`. -/
 lemma filteredQuasiIso_eq_map :
@@ -438,7 +442,7 @@ namespace FilteredDerivedCategory
 /-- The localisation functor `Q : K(Fil^f(𝒜)) ⥤ DF(𝒜)`, from the homotopy category of complexes
 of finite filtered objects to the filtered derived category. -/
 noncomputable def Qh :
-    HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ) ⥤ FilteredDerivedCategory 𝒜 :=
+    HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ) ⥤ FilteredDerivedCategory 𝒜 :=
   haveI := isLocalization_toFilf_comp_Q (𝒜 := 𝒜)
   Localization.lift (toFilf ⋙ (Wf (𝒜 := 𝒜)).Q)
     (MorphismProperty.IsInvertedBy.of_le _ _ _
@@ -467,21 +471,22 @@ end CochainComplex
 /-! ### Triangulated subcategories of `K(Fil^f(𝒜))` -/
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
-open Pretriangulated
+open Pretriangulated _root_.HomotopyCategory.Pretriangulated
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 /-- A property of objects that is stable under retracts is saturated ([Stacks, Tag 05RB]). -/
 lemma isSaturated_of_isStableUnderRetracts {C : Type*} [Category* C] [HasZeroMorphisms C]
     (P : ObjectProperty C) [P.IsStableUnderRetracts] [P.IsClosedUnderIsomorphisms] :
-    P.IsSaturated where
+    (CategoryTheory.ObjectProperty.IsSaturated P) where
   isoClosure_of_biprod_left h := by
     rw [P.isoClosure_eq_self] at h ⊢; exact ObjectProperty.IsStableUnderRetracts.of_biprod_left _ h
   isoClosure_of_biprod_right h := by
     rw [P.isoClosure_eq_self] at h ⊢; exact ObjectProperty.IsStableUnderRetracts.of_biprod_right _ h
 
-variable (P : ObjectProperty (HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ))) [P.IsTriangulated]
+variable (P : ObjectProperty (HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))) [P.IsTriangulated]
 
 /-- The filtered acyclic objects of a triangulated subcategory `P` of `K(Fil^f(𝒜))` are stable
 under retracts. -/
@@ -502,15 +507,15 @@ lemma isSaturated_and_kernel_eq {D : Type*} [Category* D] (L : P.FullSubcategory
     [L.IsLocalization ((filteredQuasiIso 𝒜).inverseImage P.ι)] :
     (((filteredAcyclic 𝒜).inverseImage P.ι).IsClosedUnderIsomorphisms ∧
         ((filteredAcyclic 𝒜).inverseImage P.ι).IsTriangulated ∧
-        ((filteredAcyclic 𝒜).inverseImage P.ι).IsSaturated) ∧
-      (((filteredQuasiIso 𝒜).inverseImage P.ι).IsSaturated ∧
+        (CategoryTheory.ObjectProperty.IsSaturated ((filteredAcyclic 𝒜).inverseImage P.ι))) ∧
+      ((CategoryTheory.MorphismProperty.IsSaturated ((filteredQuasiIso 𝒜).inverseImage P.ι)) ∧
         ((filteredQuasiIso 𝒜).inverseImage P.ι).IsCompatibleWithTriangulation ∧
         ((filteredAcyclic 𝒜).inverseImage P.ι).trW = (filteredQuasiIso 𝒜).inverseImage P.ι) ∧
       L.kernel = (filteredAcyclic 𝒜).inverseImage P.ι := by
   have hsat := isSaturated_of_isStableUnderRetracts ((filteredAcyclic 𝒜).inverseImage P.ι)
   have heq := filteredAcyclic_inverseImage_trW P
   obtain ⟨⟨-, -, h₁⟩, h₂⟩ :=
-    ObjectProperty.hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff
+    CategoryTheory.ObjectProperty.hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff
       ((filteredAcyclic 𝒜).inverseImage P.ι) ((filteredQuasiIso 𝒜).inverseImage P.ι)
       (fun X Y f => by
         rw [← heq, ← ObjectProperty.trW_isoClosure]
@@ -519,37 +524,38 @@ lemma isSaturated_and_kernel_eq {D : Type*} [Category* D] (L : P.FullSubcategory
   have : L.IsLocalization ((filteredAcyclic 𝒜).inverseImage P.ι).trW := by
     rw [heq]; infer_instance
   exact ⟨⟨inferInstance, inferInstance, hsat⟩, ⟨h₂.2 hsat, h₁, heq⟩,
-    ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 _ L⟩
+    CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 _ L⟩
 
 end HomotopyCategory
 
 /-! ### `FAc(𝒜)`, `FQis(𝒜)` and the localisation `K(Fil^f(𝒜)) ⥤ DF(𝒜)` -/
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 /-- A morphism of complexes of finite filtered objects all of whose graded pieces `gr^p` are
 quasi-isomorphisms induces a quasi-isomorphism `gr(f)` of complexes of `Gr(𝒜)`: homology in
 `Gr(𝒜)` is computed degreewise. -/
-lemma quasiIso_gr_map_of_filteredQuasiIsoC {K L : CochainComplex (FiniteFilteredObject 𝒜) ℤ}
+lemma quasiIso_gr_map_of_filteredQuasiIsoC {K L : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ}
     (f : K ⟶ L) (hf : CochainComplex.filteredQuasiIsoC f) :
-    QuasiIso (((FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).map f) := by
+    QuasiIso (((CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).map f) := by
   rw [quasiIso_iff]
   intro i
   rw [quasiIsoAt_iff_isIso_homologyMap]
   have hp : ∀ p : ℤ, IsIso (HomologicalComplex.homologyMap
-      (((FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).map f) i p) := by
+      (((CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).map f) i p) := by
     intro p
     have h := (hf p).quasiIsoAt i
     rw [quasiIsoAt_iff_isIso_homologyMap] at h
     let φ := (HomologicalComplex.shortComplexFunctor _ (.up ℤ) i).map
-      (((FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).map f)
+      (((CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).map f)
     have h' : IsIso (ShortComplex.homologyMap ((GradedObject.eval p).mapShortComplex.map φ)) := h
     have e := ShortComplex.mapHomologyIso_hom_naturality φ (GradedObject.eval p)
     let E := ShortComplex.mapHomologyIso
       ((HomologicalComplex.shortComplexFunctor _ (.up ℤ) i).obj
-        (((FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).obj K))
+        (((CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomologicalComplex (.up ℤ)).obj K))
       (GradedObject.eval p)
     have : IsIso (E.hom ≫ (GradedObject.eval p).map (ShortComplex.homologyMap φ)) := by
       rw [← e]; infer_instance
@@ -559,14 +565,14 @@ lemma quasiIso_gr_map_of_filteredQuasiIsoC {K L : CochainComplex (FiniteFiltered
 /-- Every `H^n ∘ gr : K(Fil^f(𝒜)) ⥤ Gr(𝒜)` inverts the filtered quasi-isomorphisms. -/
 lemma filteredQuasiIso_isInvertedBy_homologyFunctor_gr (n : ℤ) :
     (filteredQuasiIso 𝒜).IsInvertedBy
-      ((FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ) ⋙
+      ((CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ) ⋙
         HomotopyCategory.homologyFunctor (GradedObject ℤ 𝒜) (.up ℤ) n) := by
   rintro ⟨K⟩ ⟨L⟩ f hf
   obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective f
   have hg := quasiIso_gr_map_of_filteredQuasiIsoC g
     ((CochainComplex.filteredQuasiIso_quotient_map_iff g).1 hf)
-  have hq : quasiIso (GradedObject ℤ 𝒜) (.up ℤ)
-      (((FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ)).map
+  have hq : _root_.HomotopyCategory.quasiIso (GradedObject ℤ 𝒜) (.up ℤ)
+      (((CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ)).map
         ((HomotopyCategory.quotient _ _).map g)) := by
     rw [Functor.mapHomotopyCategory_map]
     exact (HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 hg
@@ -574,13 +580,13 @@ lemma filteredQuasiIso_isInvertedBy_homologyFunctor_gr (n : ℤ) :
 
 /-- Every localisation of `K(Fil^f(𝒜))` at `FQis(𝒜)` has kernel `FAc(𝒜)`. -/
 lemma kernel_eq_filteredAcyclic {D : Type*} [Category* D]
-    (L : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ) ⥤ D)
+    (L : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ) ⥤ D)
     [L.IsLocalization (filteredQuasiIso 𝒜)] :
     L.kernel = filteredAcyclic 𝒜 := by
   have := isSaturated_of_isStableUnderRetracts (filteredAcyclic 𝒜)
   have : L.IsLocalization (filteredAcyclic 𝒜).trW := by
     rw [filteredAcyclic_trW]; infer_instance
-  exact ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 _ L
+  exact CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 _ L
 
 /-- **Stacks 05S1.** Let `𝒜` be an abelian category. The full subcategory `FAc(𝒜)` of
 `K(Fil^f(𝒜))` of filtered acyclic complexes is a strictly full saturated triangulated subcategory
@@ -594,22 +600,22 @@ localisation of `K(Fil^f(𝒜))` at `FQis(𝒜)` — is `FAc(𝒜)`, and the fun
 @[stacks 05S1]
 theorem filteredAcyclic_isTriangulated_and_trW_eq_filteredQuasiIso :
     ((filteredAcyclic 𝒜).IsClosedUnderIsomorphisms ∧ (filteredAcyclic 𝒜).IsTriangulated ∧
-        (filteredAcyclic 𝒜).IsSaturated) ∧
+        (CategoryTheory.ObjectProperty.IsSaturated (filteredAcyclic 𝒜))) ∧
       ((filteredAcyclic 𝒜).trW = filteredQuasiIso 𝒜 ∧
         (filteredQuasiIso 𝒜).HasLeftCalculusOfFractions ∧
         (filteredQuasiIso 𝒜).HasRightCalculusOfFractions ∧
         (filteredQuasiIso 𝒜).IsCompatibleWithTriangulation ∧
-        (filteredQuasiIso 𝒜).IsSaturated) ∧
+        (CategoryTheory.MorphismProperty.IsSaturated (filteredQuasiIso 𝒜))) ∧
       (CochainComplex.FilteredDerivedCategory.Qh (𝒜 := 𝒜)).kernel = filteredAcyclic 𝒜 ∧
-      (∀ {D : Type*} [Category* D] (L : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ) ⥤ D)
+      (∀ {D : Type*} [Category* D] (L : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ) ⥤ D)
           [L.IsLocalization (filteredQuasiIso 𝒜)], L.kernel = filteredAcyclic 𝒜) ∧
       ∃ F : CochainComplex.FilteredDerivedCategory 𝒜 ⥤ GradedObject ℤ 𝒜,
         Nonempty (CochainComplex.FilteredDerivedCategory.Qh ⋙ F ≅
-          (FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ) ⋙
+          (CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ) ⋙
           HomotopyCategory.homologyFunctor (GradedObject ℤ 𝒜) (.up ℤ) 0) := by
   have hsat := isSaturated_of_isStableUnderRetracts (filteredAcyclic 𝒜)
   obtain ⟨⟨h₁, h₂, h₃⟩, h₄⟩ :=
-    ObjectProperty.hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff
+    CategoryTheory.ObjectProperty.hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff
       (filteredAcyclic 𝒜) (filteredQuasiIso 𝒜) (fun X Y f => by
         rw [← filteredAcyclic_trW, ← ObjectProperty.trW_isoClosure]
         exact ⟨fun ⟨Z, g, h, hT, hZ⟩ => ⟨Z, g, h, hT, hZ⟩,
@@ -625,6 +631,7 @@ end HomotopyCategory
 /-! ### The bounded filtered derived categories -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 namespace FilteredDerivedCategory
 
@@ -653,58 +660,58 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 is. -/
 lemma isGE_iff_of_quasiIso {K L : CochainComplex 𝒜 ℤ} (f : K ⟶ L) [QuasiIso f] (n : ℤ) :
     K.IsGE n ↔ L.IsGE n := by
-  simp only [isGE_iff]
+  simp only [_root_.CochainComplex.isGE_iff]
   exact forall₂_congr fun i _ => exactAt_iff_of_quasiIsoAt f i
 
 /-- If `f : K ⟶ L` is a quasi-isomorphism, then `K` is cohomologically `≤ n` if and only if `L`
 is. -/
 lemma isLE_iff_of_quasiIso {K L : CochainComplex 𝒜 ℤ} (f : K ⟶ L) [QuasiIso f] (n : ℤ) :
     K.IsLE n ↔ L.IsLE n := by
-  simp only [isLE_iff]
+  simp only [_root_.CochainComplex.isLE_iff]
   exact forall₂_congr fun i _ => exactAt_iff_of_quasiIsoAt f i
 
 /-- The graded pieces of a strictly `≥ n` complex of finite filtered objects are strictly `≥ n`. -/
-lemma isStrictlyGE_grP (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
+lemma isStrictlyGE_grP (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
     [K.IsStrictlyGE n] (p : ℤ) :
     CochainComplex.IsStrictlyGE
-      (((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K) n := by
-  rw [isStrictlyGE_iff]
+      (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K) n := by
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro i hi
-  exact (FiniteFilteredObject.grP p).map_isZero (K.isZero_of_isStrictlyGE n i hi)
+  exact (CategoryTheory.FiniteFilteredObject.grP p).map_isZero (K.isZero_of_isStrictlyGE n i hi)
 
 /-- The graded pieces of a strictly `≤ n` complex of finite filtered objects are strictly `≤ n`. -/
-lemma isStrictlyLE_grP (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
+lemma isStrictlyLE_grP (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
     [K.IsStrictlyLE n] (p : ℤ) :
     CochainComplex.IsStrictlyLE
-      (((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K) n := by
-  rw [isStrictlyLE_iff]
+      (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K) n := by
+  rw [_root_.CochainComplex.isStrictlyLE_iff]
   intro i hi
-  exact (FiniteFilteredObject.grP p).map_isZero (K.isZero_of_isStrictlyLE n i hi)
+  exact (CategoryTheory.FiniteFilteredObject.grP p).map_isZero (K.isZero_of_isStrictlyLE n i hi)
 
 /-- The complex of finite filtered objects attached to a degreewise finite filtered complex has
 the same zero terms. -/
 lemma isZero_ofFilf_X (M : (Filf (𝒜 := 𝒜)).FullSubcategory) (n : ℤ)
     (h : IsZero (M.obj.X.X n)) : IsZero ((ofFilf M).X n) :=
   IsZero.of_full_of_faithful_of_isZero (ObjectProperty.ι _) _
-    ((FilteredObject.isZero_iff _).2 h)
+    ((CategoryTheory.FilteredObject.isZero_iff _).2 h)
 
 /-- `ofFilf M` is strictly `≥ n` when the underlying complex of `M` is. -/
 lemma isStrictlyGE_ofFilf (M : (Filf (𝒜 := 𝒜)).FullSubcategory) (n : ℤ)
     [M.obj.X.IsStrictlyGE n] : (ofFilf M).IsStrictlyGE n := by
-  rw [isStrictlyGE_iff]
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro i hi
   exact isZero_ofFilf_X M i (M.obj.X.isZero_of_isStrictlyGE n i hi)
 
 /-- `ofFilf M` is strictly `≤ n` when the underlying complex of `M` is. -/
 lemma isStrictlyLE_ofFilf (M : (Filf (𝒜 := 𝒜)).FullSubcategory) (n : ℤ)
     [M.obj.X.IsStrictlyLE n] : (ofFilf M).IsStrictlyLE n := by
-  rw [isStrictlyLE_iff]
+  rw [_root_.CochainComplex.isStrictlyLE_iff]
   intro i hi
   exact isZero_ofFilf_X M i (M.obj.X.isZero_of_isStrictlyLE n i hi)
 
 /-- If `α : toFilf K ⟶ M` is a filtered quasi-isomorphism, so is the morphism `K ⟶ ofFilf M` it
 induces through `toFilfOfFilfIso M`. -/
-lemma filteredQuasiIsoC_preimage {K : CochainComplex (FiniteFilteredObject 𝒜) ℤ}
+lemma filteredQuasiIsoC_preimage {K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ}
     {M : (Filf (𝒜 := 𝒜)).FullSubcategory} (α : (toFilf.obj K).obj ⟶ M.obj)
     (hα : filteredQuasiIso 𝒜 α) :
     filteredQuasiIsoC (toFilf.preimage (ObjectProperty.homMk α ≫ (toFilfOfFilfIso M).inv)) := by
@@ -713,7 +720,7 @@ lemma filteredQuasiIsoC_preimage {K : CochainComplex (FiniteFilteredObject 𝒜)
 
 /-- If `α : M ⟶ toFilf K` is a filtered quasi-isomorphism, so is the morphism `ofFilf M ⟶ K` it
 induces through `toFilfOfFilfIso M`. -/
-lemma filteredQuasiIsoC_preimage' {K : CochainComplex (FiniteFilteredObject 𝒜) ℤ}
+lemma filteredQuasiIsoC_preimage' {K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ}
     {M : (Filf (𝒜 := 𝒜)).FullSubcategory} (α : M.obj ⟶ (toFilf.obj K).obj)
     (hα : filteredQuasiIso 𝒜 α) :
     filteredQuasiIsoC (toFilf.preimage ((toFilfOfFilfIso M).hom ≫ ObjectProperty.homMk α)) := by
@@ -723,8 +730,9 @@ lemma filteredQuasiIsoC_preimage' {K : CochainComplex (FiniteFilteredObject 𝒜
 end CochainComplex
 
 namespace CochainComplex.FilteredDerivedCategory
+open scoped _root_.CochainComplex
 
-open HomotopyCategory
+open HomotopyCategory _root_.HomotopyCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -732,34 +740,34 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 /-- The graded pieces of the filtered complex attached to a strictly `≥ n` complex of finite
 filtered objects are `≥ n`. -/
-private lemma isGE_gr_toFilf (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
-    [K.IsStrictlyGE n] (p : ℤ) : ((FilteredObject.gr p).obj (toFilf.obj K).obj).IsGE n := by
+private lemma isGE_gr_toFilf (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
+    [K.IsStrictlyGE n] (p : ℤ) : ((CategoryTheory.FilteredObject.gr p).obj (toFilf.obj K).obj).IsGE n := by
   have := isStrictlyGE_grP K n p
-  exact isGE_of_iso ((grIso (𝒜 := 𝒜) p).app K).symm n
+  exact _root_.CochainComplex.isGE_of_iso ((grIso (𝒜 := 𝒜) p).app K).symm n
 
 /-- The graded pieces of the filtered complex attached to a strictly `≤ n` complex of finite
 filtered objects are `≤ n`. -/
-private lemma isLE_gr_toFilf (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
-    [K.IsStrictlyLE n] (p : ℤ) : ((FilteredObject.gr p).obj (toFilf.obj K).obj).IsLE n := by
+private lemma isLE_gr_toFilf (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
+    [K.IsStrictlyLE n] (p : ℤ) : ((CategoryTheory.FilteredObject.gr p).obj (toFilf.obj K).obj).IsLE n := by
   have := isStrictlyLE_grP K n p
-  exact isLE_of_iso ((grIso (𝒜 := 𝒜) p).app K).symm n
+  exact _root_.CochainComplex.isLE_of_iso ((grIso (𝒜 := 𝒜) p).app K).symm n
 
 /-- The image in `DF(𝒜)` of a strictly bounded below complex of finite filtered objects lies in
 `DF⁺(𝒜)`. -/
-lemma plus_Qh_obj (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
+lemma plus_Qh_obj (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
     [K.IsStrictlyGE n] : plus 𝒜 ((Qh (𝒜 := 𝒜)).obj ((HomotopyCategory.quotient _ _).obj K)) :=
   ⟨toFilf.obj K, ⟨n, isGE_gr_toFilf K n⟩,
     ⟨(quotientCompQhIso.app K).symm⟩⟩
 
 /-- `Qh` sends `K⁺(Fil^f(𝒜))` into `DF⁺(𝒜)`. -/
-lemma plus_Qh_obj_of_plus {X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)}
+lemma plus_Qh_obj_of_plus {X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)}
     (hX : HomotopyCategory.plus _ X) : plus 𝒜 ((Qh (𝒜 := 𝒜)).obj X) := by
   obtain ⟨K, ⟨n, _⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
   exact plus_Qh_obj K n
 
 /-- The functor `K⁺(Fil^f(𝒜)) ⥤ DF⁺(𝒜)` induced by `Qh`. -/
 noncomputable abbrev Qplus :
-    HomotopyCategory.Plus (FiniteFilteredObject 𝒜) ⥤ (plus 𝒜).FullSubcategory :=
+    HomotopyCategory.Plus (CategoryTheory.FiniteFilteredObject 𝒜) ⥤ (plus 𝒜).FullSubcategory :=
   (plus 𝒜).lift (HomotopyCategory.Plus.ι _ ⋙ Qh) (fun X => plus_Qh_obj_of_plus X.property)
 
 /-- The functor `K⁺(Fil^f(𝒜)) ⥤ DF⁺(𝒜)` is essentially surjective. -/
@@ -779,7 +787,7 @@ instance : (Qplus (𝒜 := 𝒜)).EssSurj where
       (asIso ((Wf (𝒜 := 𝒜)).Q.map (ObjectProperty.homMk α : K ⟶ L'))).symm ≪≫ e
 
 /-- `K⁺(Fil^f(𝒜))` is right localizing with respect to `FAc(𝒜)`, in the sense of Verdier. -/
-instance : (HomotopyCategory.plus (FiniteFilteredObject 𝒜)).IsVerdierRightLocalizing
+instance : (HomotopyCategory.plus (CategoryTheory.FiniteFilteredObject 𝒜)).IsVerdierRightLocalizing
     (HomotopyCategory.filteredAcyclic 𝒜) := by
   rw [ObjectProperty.isVerdierRightLocalizing_iff]
   intro X Y s hX hs
@@ -787,12 +795,12 @@ instance : (HomotopyCategory.plus (FiniteFilteredObject 𝒜)).IsVerdierRightLoc
   obtain ⟨M, rfl⟩ := HomotopyCategory.quotient_obj_surjective Y
   obtain ⟨s, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective s
   rw [filteredAcyclic_trW, filteredQuasiIso_quotient_map_iff] at hs
-  have hM : ∀ p, ((FilteredObject.gr p).obj (toFilf.obj M).obj).IsGE a := fun p => by
+  have hM : ∀ p, ((CategoryTheory.FilteredObject.gr p).obj (toFilf.obj M).obj).IsGE a := fun p => by
     have := hs p
     have := isStrictlyGE_grP K a p
-    have := (isGE_iff_of_quasiIso (((FiniteFilteredObject.grP p).mapHomologicalComplex _).map s)
+    have := (isGE_iff_of_quasiIso (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).map s)
       a).1 inferInstance
-    exact isGE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm a
+    exact _root_.CochainComplex.isGE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm a
   obtain ⟨L, α, hα, hL, hLf⟩ :=
     (exists_filteredQuasiIso_bounded_of_isGE_of_isLE_gradedPiece _ (toFilf.obj M).property).1 a hM
   let L' : (Filf (𝒜 := 𝒜)).FullSubcategory := ⟨L, hLf⟩
@@ -832,22 +840,22 @@ lemma isLocalization_Qplus :
 /-! ### Bounded above complexes -/
 
 /-- `K⁻(Fil^f(𝒜))`, the objects of `K(Fil^f(𝒜))` represented by a bounded above complex. -/
-abbrev Kminus : ObjectProperty (HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)) :=
+abbrev Kminus : ObjectProperty (HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)) :=
   (CochainComplex.minus _).strictMap (HomotopyCategory.quotient _ (.up ℤ))
 
 /-- `K⁻(Fil^f(𝒜))` is a triangulated subcategory of `K(Fil^f(𝒜))`. -/
 instance : (Kminus (𝒜 := 𝒜)).IsTriangulated :=
-  (isTriangulated_minus_bounded (FiniteFilteredObject 𝒜)).1
+  (isTriangulated_minus_bounded (CategoryTheory.FiniteFilteredObject 𝒜)).1
 
 /-- The image in `DF(𝒜)` of a strictly bounded above complex of finite filtered objects lies in
 `DF⁻(𝒜)`. -/
-lemma minus_Qh_obj (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
+lemma minus_Qh_obj (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (n : ℤ)
     [K.IsStrictlyLE n] : minus 𝒜 ((Qh (𝒜 := 𝒜)).obj ((HomotopyCategory.quotient _ _).obj K)) :=
   ⟨toFilf.obj K, ⟨n, isLE_gr_toFilf K n⟩,
     ⟨(quotientCompQhIso.app K).symm⟩⟩
 
 /-- `Qh` sends `K⁻(Fil^f(𝒜))` into `DF⁻(𝒜)`. -/
-lemma minus_Qh_obj_of_minus {X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)}
+lemma minus_Qh_obj_of_minus {X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)}
     (hX : Kminus X) : minus 𝒜 ((Qh (𝒜 := 𝒜)).obj X) := by
   obtain ⟨K, ⟨n, _⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
   exact minus_Qh_obj K n
@@ -857,7 +865,7 @@ noncomputable abbrev Qminus : (Kminus (𝒜 := 𝒜)).FullSubcategory ⥤ (minus
   (minus 𝒜).lift ((Kminus (𝒜 := 𝒜)).ι ⋙ Qh) (fun X => minus_Qh_obj_of_minus X.property)
 
 /-- The image in `K(Fil^f(𝒜))` of a strictly bounded above complex lies in `K⁻(Fil^f(𝒜))`. -/
-lemma kminus_quotient_obj {K : CochainComplex (FiniteFilteredObject 𝒜) ℤ} (n : ℤ)
+lemma kminus_quotient_obj {K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ} (n : ℤ)
     [K.IsStrictlyLE n] : Kminus ((HomotopyCategory.quotient _ _).obj K) :=
   ObjectProperty.strictMap.mk _ ⟨n, inferInstance⟩
 
@@ -886,12 +894,12 @@ instance : (Kminus (𝒜 := 𝒜)).IsVerdierLeftLocalizing
   obtain ⟨M, rfl⟩ := HomotopyCategory.quotient_obj_surjective X
   obtain ⟨s, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective s
   rw [filteredAcyclic_trW, filteredQuasiIso_quotient_map_iff] at hs
-  have hM : ∀ p, ((FilteredObject.gr p).obj (toFilf.obj M).obj).IsLE b := fun p => by
+  have hM : ∀ p, ((CategoryTheory.FilteredObject.gr p).obj (toFilf.obj M).obj).IsLE b := fun p => by
     have := hs p
     have := isStrictlyLE_grP K b p
-    have := (isLE_iff_of_quasiIso (((FiniteFilteredObject.grP p).mapHomologicalComplex _).map s)
+    have := (isLE_iff_of_quasiIso (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).map s)
       b).2 inferInstance
-    exact isLE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm b
+    exact _root_.CochainComplex.isLE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm b
   obtain ⟨L, α, hα, hL, hLf⟩ :=
     (exists_filteredQuasiIso_bounded_of_isGE_of_isLE_gradedPiece _
       (toFilf.obj M).property).2.1 b hM
@@ -935,7 +943,7 @@ end CochainComplex.FilteredDerivedCategory
 
 section TruncLE
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -962,15 +970,16 @@ strictly `≤ b`. -/
 lemma isIso_ιFilteredTruncLE (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (b : ℤ)
     [X.X.IsStrictlyLE b] (h : ∀ p : ℤᵒᵖ, (X.filtration.obj p).IsStrictlyLE b) :
     IsIso (ιFilteredTruncLE X b) :=
-  (FilteredObject.isIso_iff _).2 ⟨(inferInstance : IsIso (X.X.ιTruncLE b)), fun p => by
+  (CategoryTheory.FilteredObject.isIso_iff _).2 ⟨(inferInstance : IsIso (X.X.ιTruncLE b)), fun p => by
     have := h p
     exact (inferInstance : IsIso ((X.filtration.obj p).ιTruncLE b))⟩
 
 end TruncLE
 
 namespace CochainComplex.FilteredDerivedCategory
+open scoped _root_.CochainComplex
 
-open HomotopyCategory Pretriangulated
+open HomotopyCategory _root_.HomotopyCategory Pretriangulated
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -996,12 +1005,12 @@ lemma isTriangulated_inverseImage_ι {C : Type*} [Category* C] [HasZeroObject C]
     exact ⟨⟨Z, h _ hZ⟩, hZ, ⟨P.fullyFaithfulι.preimageIso e⟩⟩⟩
 
 /-- `Kᵇ(Fil^f(𝒜))`, the objects of `K(Fil^f(𝒜))` represented by a bounded complex. -/
-abbrev Kbounded : ObjectProperty (HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)) :=
+abbrev Kbounded : ObjectProperty (HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)) :=
   (CochainComplex.plus _ ⊓ CochainComplex.minus _).strictMap (HomotopyCategory.quotient _ (.up ℤ))
 
 /-- `Kᵇ(Fil^f(𝒜))` is a triangulated subcategory of `K(Fil^f(𝒜))`. -/
 instance : (Kbounded (𝒜 := 𝒜)).IsTriangulated :=
-  (isTriangulated_minus_bounded (FiniteFilteredObject 𝒜)).2
+  (isTriangulated_minus_bounded (CategoryTheory.FiniteFilteredObject 𝒜)).2
 
 /-- `Kᵇ(Fil^f(𝒜))` is contained in `K⁻(Fil^f(𝒜))`. -/
 lemma Kbounded_le_Kminus : Kbounded (𝒜 := 𝒜) ≤ Kminus := by
@@ -1031,20 +1040,20 @@ noncomputable def KboundedEquiv :
 
 /-- The filtered complex attached to a strictly `≤ b` complex of finite filtered objects is
 strictly `≤ b`. -/
-lemma isStrictlyLE_toFilf_X (M : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (b : ℤ)
+lemma isStrictlyLE_toFilf_X (M : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (b : ℤ)
     [M.IsStrictlyLE b] : (toFilf.obj M).obj.X.IsStrictlyLE b := by
-  rw [isStrictlyLE_iff]
+  rw [_root_.CochainComplex.isStrictlyLE_iff]
   intro i hi
-  exact (FilteredObject.isZero_iff _).1
+  exact (CategoryTheory.FilteredObject.isZero_iff _).1
     ((ObjectProperty.ι _).map_isZero (M.isZero_of_isStrictlyLE b i hi))
 
 /-- Every step of the filtration of the filtered complex attached to a strictly `≤ b` complex of
 finite filtered objects is strictly `≤ b`. -/
-lemma isStrictlyLE_toFilf_filtration (M : CochainComplex (FiniteFilteredObject 𝒜) ℤ)
+lemma isStrictlyLE_toFilf_filtration (M : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ)
     (b : ℤ) [M.IsStrictlyLE b] (p : ℤᵒᵖ) :
     ((toFilf.obj M).obj.filtration.obj p).IsStrictlyLE b := by
   have := isStrictlyLE_toFilf_X M b
-  rw [isStrictlyLE_iff]
+  rw [_root_.CochainComplex.isStrictlyLE_iff]
   intro i hi
   exact IsZero.of_mono (((toFilf.obj M).obj.filtration.ι.app p).f i)
     ((toFilf.obj M).obj.X.isZero_of_isStrictlyLE b i hi)
@@ -1061,20 +1070,20 @@ instance : (Abd (𝒜 := 𝒜)).IsVerdierRightLocalizing (Bm (𝒜 := 𝒜)) := 
   have hs₁ : filteredQuasiIsoC s₀ := by
     rw [ObjectProperty.inverseImage_trW_iff, filteredAcyclic_trW] at hs
     rwa [← filteredQuasiIso_quotient_map_iff, hs₀]
-  have hM : ∀ p, ((FilteredObject.gr p).obj (toFilf.obj M).obj).IsGE a := fun p => by
+  have hM : ∀ p, ((CategoryTheory.FilteredObject.gr p).obj (toFilf.obj M).obj).IsGE a := fun p => by
     have := hs₁ p
     have := isStrictlyGE_grP K a p
-    have := (isGE_iff_of_quasiIso (((FiniteFilteredObject.grP p).mapHomologicalComplex _).map s₀)
+    have := (isGE_iff_of_quasiIso (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).map s₀)
       a).1 inferInstance
-    exact isGE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm a
+    exact _root_.CochainComplex.isGE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm a
   obtain ⟨L, α, hα, hL, hLf⟩ :=
     (exists_filteredQuasiIso_bounded_of_isGE_of_isLE_gradedPiece _ (toFilf.obj M).property).1 a hM
-  have hLb : ∀ p, ((FilteredObject.gr p).obj L).IsLE b := fun p => by
+  have hLb : ∀ p, ((CategoryTheory.FilteredObject.gr p).obj L).IsLE b := fun p => by
     have := hα p
     have := isStrictlyLE_grP M b p
-    have : ((FilteredObject.gr p).obj (toFilf.obj M).obj).IsLE b :=
-      isLE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm b
-    exact (isLE_iff_of_quasiIso ((FilteredObject.gr p).map α) b).1 inferInstance
+    have : ((CategoryTheory.FilteredObject.gr p).obj (toFilf.obj M).obj).IsLE b :=
+      _root_.CochainComplex.isLE_of_iso ((grIso (𝒜 := 𝒜) p).app M).symm b
+    exact (isLE_iff_of_quasiIso ((CategoryTheory.FilteredObject.gr p).map α) b).1 inferInstance
   have hι := filteredQuasiIso_ιFilteredTruncLE L (fun n => by
     obtain ⟨-, q, -, hq⟩ := hLf n
     exact ⟨q, hq⟩) b hLb
@@ -1087,16 +1096,16 @@ instance : (Abd (𝒜 := 𝒜)).IsVerdierRightLocalizing (Bm (𝒜 := 𝒜)) := 
       (inv (ιFilteredTruncLE (toFilf.obj M).obj b) ≫ truncLEFilteredMap α b) := fun p => by
     have := hα p
     have := hι p
-    have : QuasiIso ((FilteredObject.gr p).map
+    have : QuasiIso ((CategoryTheory.FilteredObject.gr p).map
         (inv (ιFilteredTruncLE (toFilf.obj M).obj b) ≫ truncLEFilteredMap α b) ≫
-          (FilteredObject.gr p).map (ιFilteredTruncLE L b)) := by
+          (CategoryTheory.FilteredObject.gr p).map (ιFilteredTruncLE L b)) := by
       rw [← Functor.map_comp, hα']; infer_instance
-    exact quasiIso_of_comp_right _ ((FilteredObject.gr p).map (ιFilteredTruncLE L b))
+    exact quasiIso_of_comp_right _ ((CategoryTheory.FilteredObject.gr p).map (ιFilteredTruncLE L b))
   let T' : (Filf (𝒜 := 𝒜)).FullSubcategory := ⟨filteredTruncLE L b, finite_filteredTruncLE L hLf b⟩
   have : L.X.IsStrictlyGE a := hL
   have : T'.obj.X.IsStrictlyLE b := (inferInstance : (L.X.truncLE b).IsStrictlyLE b)
   have : T'.obj.X.IsStrictlyGE a := by
-    rw [isStrictlyGE_iff]
+    rw [_root_.CochainComplex.isStrictlyGE_iff]
     intro i hi
     exact isZero_truncLE_X _ b i (L.X.isZero_of_isStrictlyGE a i hi)
   have := isStrictlyGE_ofFilf T' a
@@ -1124,14 +1133,14 @@ instance : (Abd (𝒜 := 𝒜)).IsVerdierRightLocalizing (Bm (𝒜 := 𝒜)) := 
 
 /-- The image in `DF(𝒜)` of a strictly bounded complex of finite filtered objects lies in
 `DFᵇ(𝒜)`. -/
-lemma bounded_Qh_obj (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (a b : ℤ)
+lemma bounded_Qh_obj (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (a b : ℤ)
     [K.IsStrictlyGE a] [K.IsStrictlyLE b] :
     bounded 𝒜 ((Qh (𝒜 := 𝒜)).obj ((HomotopyCategory.quotient _ _).obj K)) :=
   ⟨toFilf.obj K, ⟨⟨a, isGE_gr_toFilf K a⟩, ⟨b, isLE_gr_toFilf K b⟩⟩,
     ⟨(quotientCompQhIso.app K).symm⟩⟩
 
 /-- `Qh` sends `Kᵇ(Fil^f(𝒜))` into `DFᵇ(𝒜)`. -/
-lemma bounded_Qh_obj_of_bounded {X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)}
+lemma bounded_Qh_obj_of_bounded {X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)}
     (hX : Kbounded X) : bounded 𝒜 ((Qh (𝒜 := 𝒜)).obj X) := by
   obtain ⟨K, ⟨⟨a, _⟩, ⟨b, _⟩⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
   exact bounded_Qh_obj K a b
@@ -1194,8 +1203,9 @@ lemma isLocalization_Qbounded :
 end CochainComplex.FilteredDerivedCategory
 
 namespace CochainComplex.FilteredDerivedCategory
+open scoped _root_.CochainComplex
 
-open HomotopyCategory
+open HomotopyCategory _root_.HomotopyCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -1218,44 +1228,44 @@ Moreover:
    localisation at `FQisᵇ(𝒜)`. -/
 @[stacks 05S6]
 public theorem isSaturated_filteredAcyclic_and_isLocalization :
-    (∀ (P : ObjectProperty (HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ))) [P.IsTriangulated]
+    (∀ (P : ObjectProperty (HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))) [P.IsTriangulated]
         {D : Type*} [Category* D] (L : P.FullSubcategory ⥤ D)
         [L.IsLocalization ((HomotopyCategory.filteredQuasiIso 𝒜).inverseImage P.ι)],
       (((HomotopyCategory.filteredAcyclic 𝒜).inverseImage P.ι).IsClosedUnderIsomorphisms ∧
           ((HomotopyCategory.filteredAcyclic 𝒜).inverseImage P.ι).IsTriangulated ∧
-          ((HomotopyCategory.filteredAcyclic 𝒜).inverseImage P.ι).IsSaturated) ∧
-        (((HomotopyCategory.filteredQuasiIso 𝒜).inverseImage P.ι).IsSaturated ∧
+          (CategoryTheory.ObjectProperty.IsSaturated ((HomotopyCategory.filteredAcyclic 𝒜).inverseImage P.ι))) ∧
+        ((CategoryTheory.MorphismProperty.IsSaturated ((HomotopyCategory.filteredQuasiIso 𝒜).inverseImage P.ι)) ∧
           ((HomotopyCategory.filteredQuasiIso 𝒜).inverseImage P.ι).IsCompatibleWithTriangulation ∧
           ((HomotopyCategory.filteredAcyclic 𝒜).inverseImage P.ι).trW =
             (HomotopyCategory.filteredQuasiIso 𝒜).inverseImage P.ι) ∧
         L.kernel = (HomotopyCategory.filteredAcyclic 𝒜).inverseImage P.ι) ∧
-    (∃ F : HomotopyCategory.Plus (FiniteFilteredObject 𝒜) ⥤ (plus 𝒜).FullSubcategory,
+    (∃ F : HomotopyCategory.Plus (CategoryTheory.FiniteFilteredObject 𝒜) ⥤ (plus 𝒜).FullSubcategory,
       Nonempty (F ⋙ (plus 𝒜).ι ≅ HomotopyCategory.Plus.ι _ ⋙ Qh) ∧
         F.IsLocalization ((HomotopyCategory.filteredQuasiIso 𝒜).inverseImage
           (HomotopyCategory.Plus.ι _)) ∧
         F.kernel = (HomotopyCategory.filteredAcyclic 𝒜).inverseImage (HomotopyCategory.Plus.ι _)) ∧
     (∃ F : ((CochainComplex.minus _).strictMap
-          (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).FullSubcategory ⥤
+          (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).FullSubcategory ⥤
         (minus 𝒜).FullSubcategory,
       Nonempty (F ⋙ (minus 𝒜).ι ≅ ((CochainComplex.minus _).strictMap
-          (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).ι ⋙ Qh) ∧
+          (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).ι ⋙ Qh) ∧
         F.IsLocalization ((HomotopyCategory.filteredQuasiIso 𝒜).inverseImage
           ((CochainComplex.minus _).strictMap
-            (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).ι) ∧
+            (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).ι) ∧
         F.kernel = (HomotopyCategory.filteredAcyclic 𝒜).inverseImage
           ((CochainComplex.minus _).strictMap
-            (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).ι) ∧
+            (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).ι) ∧
     (∃ F : ((CochainComplex.plus _ ⊓ CochainComplex.minus _).strictMap
-          (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).FullSubcategory ⥤
+          (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).FullSubcategory ⥤
         (bounded 𝒜).FullSubcategory,
       Nonempty (F ⋙ (bounded 𝒜).ι ≅ ((CochainComplex.plus _ ⊓ CochainComplex.minus _).strictMap
-          (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).ι ⋙ Qh) ∧
+          (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).ι ⋙ Qh) ∧
         F.IsLocalization ((HomotopyCategory.filteredQuasiIso 𝒜).inverseImage
           ((CochainComplex.plus _ ⊓ CochainComplex.minus _).strictMap
-            (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).ι) ∧
+            (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).ι) ∧
         F.kernel = (HomotopyCategory.filteredAcyclic 𝒜).inverseImage
           ((CochainComplex.plus _ ⊓ CochainComplex.minus _).strictMap
-            (HomotopyCategory.quotient (FiniteFilteredObject 𝒜) (.up ℤ))).ι) := by
+            (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))).ι) := by
   have := isLocalization_Qplus (𝒜 := 𝒜)
   have := isLocalization_Qminus (𝒜 := 𝒜)
   have := isLocalization_Qbounded (𝒜 := 𝒜)
@@ -1268,3 +1278,4 @@ public theorem isSaturated_filteredAcyclic_and_isLocalization :
       (isSaturated_and_kernel_eq _ Qbounded).2.2⟩⟩
 
 end CochainComplex.FilteredDerivedCategory
+end Stacks

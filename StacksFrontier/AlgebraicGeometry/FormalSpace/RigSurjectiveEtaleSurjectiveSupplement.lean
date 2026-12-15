@@ -24,9 +24,10 @@ and étale is `Spf` of the completion of an étale `R`-algebra.
   `AlgebraicGeometry.FormalSpace.IsEssentiallySurjectiveSpfOfHasLargeSite` holds.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal
+open _root_.Cardinal
 
 universe u
 
@@ -42,7 +43,7 @@ end Lift
 
 section Geometry
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.FormalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry AlgebraicGeometry.FormalSpace
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -54,13 +55,13 @@ end Geometry
 
 section Nontriviality
 
-open AlgebraicGeometry AlgebraicGeometry.FormalSpace
+open AlgebraicGeometry _root_.AlgebraicGeometry AlgebraicGeometry.FormalSpace
 
 end Nontriviality
 
 section Main
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -105,3 +106,4 @@ end AlgebraicGeometry.FormalSpace
 end Main
 
 end
+end Stacks

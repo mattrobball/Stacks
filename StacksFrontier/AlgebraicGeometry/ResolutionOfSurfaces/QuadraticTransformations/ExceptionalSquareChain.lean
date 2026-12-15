@@ -163,7 +163,7 @@ one is birational because the ideal of the point is nonzero. -/
 public theorem isBirational_of_pointBlowupChain {X Z : Scheme.{u}} {T : Set X} {p : Z ⟶ X}
     (hp : PointBlowupChain X T Z p) (hint : AlgebraicGeometry.IsIntegral X)
     (hnoeth : AlgebraicGeometry.IsNoetherian X) (hdim : topologicalKrullDim X = 2) :
-    IsBirational p := by
+    AlgebraicGeometry.IsBirational p := by
   induction hp with
   | refl => exact isBirational_id X
   | step hh w hw hwT ih =>
@@ -171,7 +171,7 @@ public theorem isBirational_of_pointBlowupChain {X Z : Scheme.{u}} {T : Set X} {
       isIntegral_and_topologicalKrullDim_and_isProper_of_pointBlowupChain hh hint hnoeth hdim
     have h1 := hWint
     have h2 : IsLocallyNoetherian _ := hWnoeth.toIsLocallyNoetherian
-    exact (isBirational_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hWdim w hw)).comp ih
+    exact (AlgebraicGeometry.isBirational_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hWdim w hw)).comp ih
 
 /-- The composite of a chain of blowups at closed points of an integral Noetherian scheme of
 dimension two is surjective: it is proper, hence has closed range, and birational, hence
@@ -194,8 +194,8 @@ maximal isomorphism open of a proper birational morphism onto a regular Noetheri
 inverse image under the surjection `q` therefore has infinite image, hence is infinite; so the
 fibre of `q ≫ g` is infinite too and [Stacks, Tag 0BFP] keeps the point out. -/
 public theorem notMem_isomorphism_open_comp {A B C : Scheme.{u}}
-    [AlgebraicGeometry.IsNoetherian A] [IsReduced B] (hA : IsRegular A) (g : B ⟶ A)
-    (hg : IsProper g) (hbg : IsBirational g) {a : A}
+    [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsReduced B] (hA : AlgebraicGeometry.IsRegular A) (g : B ⟶ A)
+    (hg : IsProper g) (hbg : AlgebraicGeometry.IsBirational g) {a : A}
     (haU : ∀ U : A.Opens, IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U)
     (q : C ⟶ B) (hq : Function.Surjective q.base) (U' : A.Opens)
     (hU' : IsGreatest { V : A.Opens | IsIso ((q ≫ g) ∣_ V) } U') : a ∉ U' := by
@@ -247,7 +247,7 @@ public theorem isIso_pointBlowUpToBase_or_ringKrullDim_stalk_eq_two {W : Scheme.
     have hc : Order.coheight w = 0 := by exact_mod_cast h0
     have hs : w ⤳ genericPoint W := Order.coheight_eq_zero.mp hc (show w ≤ (⊤ : W) from le_top)
     have hwη : w = genericPoint W := (hs.antisymm (genericPoint_specializes w)).eq
-    refine genericPoint_notMem_supportSet
+    refine AlgebraicGeometry.genericPoint_notMem_supportSet
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
       (vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw) ?_
     exact (mem_support_vanishingIdeal_singleton_iff hw).2 hwη.symm
@@ -292,7 +292,7 @@ irreducible and the generic point of `B` lies over the generic point of `A`. [St
 then supplies the chain, with centres outside that domain, i.e. over `a`. -/
 public theorem exists_pointBlowupChain_comp_eq_pointBlowUpToBase {A B : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hB : IsIntegralRegularSurface B) (g : B ⟶ A)
-    (_hg : IsProper g) (hbg : IsBirational g) {a : A} (ha : IsClosed ({a} : Set A)) :
+    (_hg : IsProper g) (hbg : AlgebraicGeometry.IsBirational g) {a : A} (ha : IsClosed ({a} : Set A)) :
     ∃ (Z : Scheme.{u}) (T : Set B) (p : Z ⟶ B) (φ : Z ⟶ pointBlowUp ha),
       (∀ b ∈ T, g.base b = a) ∧ PointBlowupChain B T Z p ∧
         φ ≫ pointBlowUpToBase ha = p ≫ g := by
@@ -306,7 +306,7 @@ public theorem exists_pointBlowupChain_comp_eq_pointBlowUpToBase {A B : Scheme.{
     ⟨(Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)).supportᶜ,
       (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)).support.isClosed.isOpen_compl⟩
   have hbiso : IsIso (pointBlowUpToBase ha ∣_ Vc) :=
-    isIso_blowUp_restrict_compl_support _
+    AlgebraicGeometry.isIso_blowUp_restrict_compl_support _
   let : B.Over A := ⟨g⟩
   let : (pointBlowUp ha).Over A := ⟨pointBlowUpToBase ha⟩
   have : IsProper (pointBlowUp ha ↘ A) := (inferInstance : IsProper (pointBlowUpToBase ha))
@@ -316,7 +316,7 @@ public theorem exists_pointBlowupChain_comp_eq_pointBlowUpToBase {A B : Scheme.{
     refine (g ⁻¹ᵁ Vc : B.Opens).is_open'.dense ⟨genericPoint B, ?_⟩
     change g (genericPoint B) ∈ Vc
     rw [hgen]
-    exact genericPoint_notMem_supportSet _
+    exact AlgebraicGeometry.genericPoint_notMem_supportSet _
       (vanishingIdeal_singleton_ne_bot hA.topologicalKrullDim_eq a ha)
   let fpm : B.PartialMap (pointBlowUp ha) :=
     { domain := g ⁻¹ᵁ Vc
@@ -344,7 +344,7 @@ public theorem exists_pointBlowupChain_comp_eq_pointBlowUpToBase {A B : Scheme.{
 /-- The exceptional curve of the blowup of a scheme at a reduced closed point. -/
 public abbrev pointExceptionalCurve {W : Scheme.{u}} {w : W} (hw : IsClosed ({w} : Set W)) :
     (pointBlowUp hw).IdealSheafData :=
-  exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
+  AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
 
 /-- **The exceptional curve of a point blowup lies over the point blown up.** The exceptional ideal
 is the inverse image of the centre, so its support is the inverse image of the support of the
@@ -404,7 +404,7 @@ comparison map that nothing in the library proves. -/
 public def PointBlowupDichotomy : Prop :=
   ∀ (A W : Scheme.{u}) (f : W ⟶ A) (a : A) (ha : IsClosed ({a} : Set A)) (w : W)
       (hw : IsClosed ({w} : Set W)) (g' : pointBlowUp hw ⟶ pointBlowUp ha),
-    IsIntegralRegularSurface A → IsIntegralRegularSurface W → IsProper f → IsBirational f →
+    IsIntegralRegularSurface A → IsIntegralRegularSurface W → IsProper f → AlgebraicGeometry.IsBirational f →
       (∀ U : A.Opens, IsGreatest { V : A.Opens | IsIso (f ∣_ V) } U → a ∉ U) → f.base w = a →
         g' ≫ pointBlowUpToBase ha = pointBlowUpToBase hw ≫ f →
           ExceptionalCurveDichotomy A (pointBlowUp hw) a ha (pointExceptionalCurve hw) g'
@@ -420,7 +420,7 @@ curve, and the two alternatives of the dichotomy are discharged by [Stacks, Tag 
 contradiction of the source's steps 5(i) to 5(iii). -/
 public theorem exists_comp_eq_pointBlowUpToBase_of_pointBlowupDichotomy
     (dich : PointBlowupDichotomy.{u}) {A W : Scheme.{u}} (hA : IsIntegralRegularSurface A)
-    (hW : IsIntegralRegularSurface W) (f : W ⟶ A) (hf : IsProper f) (hbf : IsBirational f)
+    (hW : IsIntegralRegularSurface W) (f : W ⟶ A) (hf : IsProper f) (hbf : AlgebraicGeometry.IsBirational f)
     {a : A} (ha : IsClosed ({a} : Set A))
     (haU : ∀ U : A.Opens, IsGreatest { V : A.Opens | IsIso (f ∣_ V) } U → a ∉ U)
     (w : W) (hw : IsClosed ({w} : Set W)) (hwa : f.base w = a)
@@ -444,22 +444,22 @@ public theorem exists_comp_eq_pointBlowUpToBase_of_pointBlowupDichotomy
     have hZsurf : IsIntegralRegularSurface (pointBlowUp hw) :=
       isIntegralRegularSurface_blowUp_vanishingIdeal w hw hW
     have hZint := hZsurf.isIntegral
-    have hπbir : IsBirational (pointBlowUpToBase hw) :=
-      isBirational_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw)
+    have hπbir : AlgebraicGeometry.IsBirational (pointBlowUpToBase hw) :=
+      AlgebraicGeometry.isBirational_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw)
     have hπprop : IsProper (pointBlowUpToBase hw) := inferInstance
     have hπdom := hπbir.isDominant
     have hπsurj : Function.Surjective (pointBlowUpToBase hw).base :=
       (pointBlowUpToBase hw).surjective
     have hcompprop : IsProper (pointBlowUpToBase hw ≫ f) :=
       MorphismProperty.comp_mem _ _ _ hπprop hf
-    have hcompbir : IsBirational (pointBlowUpToBase hw ≫ f) := hπbir.comp hbf
+    have hcompbir : AlgebraicGeometry.IsBirational (pointBlowUpToBase hw ≫ f) := hπbir.comp hbf
     have hg'prop : IsProper g' :=
       isProper_of_comp_pointBlowUpToBase ha hcompprop g' hsq
-    have hg'bir : IsBirational g' :=
+    have hg'bir : AlgebraicGeometry.IsBirational g' :=
       isBirational_of_comp_pointBlowUpToBase hA.topologicalKrullDim_eq ha hcompbir g' hsq
-    have hcontr : IsContractionOfExceptionalCurve (pointExceptionalCurve hw)
+    have hcontr : AlgebraicGeometry.IsContractionOfExceptionalCurve (pointExceptionalCurve hw)
         (pointBlowUpToBase hw) :=
-      isContractionOfExceptionalCurve_blowUpToBase w hw
+      AlgebraicGeometry.isContractionOfExceptionalCurve_blowUpToBase w hw
         (AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hW.isRegular w) hdim2
     rcases dich A W f a ha w hw g' hA hW hf hbf haU hwa hsq with hconst | ⟨k, fk, hmaps⟩
     · obtain ⟨ψ, -, hψ⟩ := exists_comp_eq_of_isContraction_of_const_on_exceptionalCurve hcontr f
@@ -491,7 +491,7 @@ hypothesis. The chosen point stays outside the maximal isomorphism open of that 
 public theorem exists_comp_eq_pointBlowUpToBase_of_pointBlowupChain
     (dich : PointBlowupDichotomy.{u}) {A : Scheme.{u}} (hA : IsIntegralRegularSurface A)
     {a : A} (ha : IsClosed ({a} : Set A)) {B : Scheme.{u}} (hB : IsIntegralRegularSurface B)
-    (g : B ⟶ A) (hg : IsProper g) (hbg : IsBirational g)
+    (g : B ⟶ A) (hg : IsProper g) (hbg : AlgebraicGeometry.IsBirational g)
     (haU : ∀ U : A.Opens, IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U)
     {Z : Scheme.{u}} {T : Set B} {p : Z ⟶ B} (hT : ∀ b ∈ T, g.base b = a)
     (hchain : PointBlowupChain B T Z p) :
@@ -505,12 +505,12 @@ public theorem exists_comp_eq_pointBlowUpToBase_of_pointBlowupChain
     intro φ hsq
     obtain ⟨hVsurf, hqproper⟩ := isIntegralRegularSurface_and_isProper_of_pointBlowupChain
       blowUpSurface_of_isIntegralRegularSurface hq hB
-    have hqbir : IsBirational q :=
+    have hqbir : AlgebraicGeometry.IsBirational q :=
       isBirational_of_pointBlowupChain hq hB.isIntegral hB.isNoetherian hB.topologicalKrullDim_eq
     have hqsurj : Function.Surjective q.base :=
       surjective_of_pointBlowupChain hq hB.isIntegral hB.isNoetherian hB.topologicalKrullDim_eq
     have hfp : IsProper (q ≫ g) := MorphismProperty.comp_mem _ _ _ hqproper hg
-    have hfb : IsBirational (q ≫ g) := hqbir.comp hbg
+    have hfb : AlgebraicGeometry.IsBirational (q ≫ g) := hqbir.comp hbg
     have hwa : (q ≫ g).base w = a := by
       rw [Scheme.Hom.comp_apply]
       exact hT _ hwT
@@ -529,7 +529,7 @@ morphism `g : B ⟶ A` of integral Noetherian schemes regular of dimension two f
 blowup of `A` at any closed point outside the maximal open over which `g` is an isomorphism. -/
 public theorem exists_comp_eq_pointBlowUpToBase_of_dichotomy
     (dich : PointBlowupDichotomy.{u}) {A B : Scheme.{u}} (hA : IsIntegralRegularSurface A)
-    (hB : IsIntegralRegularSurface B) (g : B ⟶ A) (hg : IsProper g) (hbg : IsBirational g)
+    (hB : IsIntegralRegularSurface B) (g : B ⟶ A) (hg : IsProper g) (hbg : AlgebraicGeometry.IsBirational g)
     {a : A} (ha : IsClosed ({a} : Set A)) (U : A.Opens)
     (hU : IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U) (haU : a ∉ U) :
     ∃ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g := by
@@ -561,7 +561,7 @@ hypotheses and nothing more; Tag 0C5R is registered there and, over its own four
 public theorem factorsAsPointBlowups_of_exceptionalCurveDichotomy
     (dich : PointBlowupDichotomy.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hY : IsIntegralRegularSurface Y) (hX : IsIntegralRegularSurface X) (hproper : IsProper f)
-    (hbirational : IsBirational f) : FactorsAsPointBlowups Y Set.univ X f :=
+    (hbirational : AlgebraicGeometry.IsBirational f) : FactorsAsPointBlowups Y Set.univ X f :=
   factorsAsPointBlowups_of_pointBlowupFactorization
     (fun _ _ g hA hB hp hb _ _ ha U hU haU =>
       exists_comp_eq_pointBlowUpToBase_of_dichotomy dich hA hB g hp hb ha U hU haU)

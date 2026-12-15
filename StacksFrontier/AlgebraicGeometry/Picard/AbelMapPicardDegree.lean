@@ -43,9 +43,9 @@ namespace Stacks.AbelMap
 section Fibre
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
 
-omit [IsCurve k f] in
+omit [AlgebraicGeometry.IsCurve k f] in
 /-- **The fibres of the structure sheaf of a family of curves.** For a geometrically irreducible
 smooth proper curve `X` of genus `g` over `k` and a `k`-scheme `T`, every fibre of `X_T ⟶ T` has
 `dim H⁰(X_t, 𝒪) = 1` and `dim H¹(X_t, 𝒪) = g`. -/
@@ -55,7 +55,7 @@ theorem fibreCohomology_unit (T : Over (Spec (.of k))) (t : T.left) :
           (SheafOfModules.unit _) t 0) = 1 ∧
       Module.finrank (T.left.residueField t)
         (fibreCohomology ((Over.pullback T.hom).obj (Over.mk f)).hom
-          (SheafOfModules.unit _) t 1) = genus f := by
+          (SheafOfModules.unit _) t 1) = AlgebraicGeometry.genus f := by
   let g := residueFieldPointι t
   have : IsProper ((Over.pullback T.hom).obj (Over.mk f)).hom :=
     inferInstanceAs (IsProper (pullback.snd f T.hom))
@@ -73,15 +73,15 @@ theorem fibreCohomology_unit (T : Over (Spec (.of k))) (t : T.left) :
     exact Category.id_comp _
   have := isProper_of_isPullback f _ _ hsq
   have := isIso_globalSections_of_isPullback f _ _ hsq
-  let eM := (Scheme.Modules.pullbackUnitIso (Stacks.Hilbert.familyBaseChangeMap (Over.mk f) g)).symm
+  let eM := (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (Stacks.Hilbert.familyBaseChangeMap (Over.mk f) g)).symm
   let fZ : ((Over.pullback (residueFieldPoint t).hom).obj (Over.mk f)).left ⟶
       Spec (.of ↑(T.left.residueField t)) :=
     ((Over.pullback (residueFieldPoint t).hom).obj (Over.mk f)).hom
   have e := Stacks.FibreCohomology.finrank_eq_of_isPullback (K := ↑(T.left.residueField t))
     _ _ t (𝟙 _) _ fZ hfib _ eM
-  exact ⟨(e 0).symm.trans (finrank_cohomologyOverField_unit_zero_eq_one fZ), (e 1).symm.trans
-    ((genus_eq_finrank_cohomologyOverField_unit_one' (↑(T.left.residueField t)) fZ).symm.trans
-      (genus_baseChange k _ _ fZ f hsq))⟩
+  exact ⟨(e 0).symm.trans (AlgebraicGeometry.finrank_cohomologyOverField_unit_zero_eq_one fZ), (e 1).symm.trans
+    ((AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one' (↑(T.left.residueField t)) fZ).symm.trans
+      (AlgebraicGeometry.genus_baseChange k _ _ fZ f hsq))⟩
 
 end Fibre
 
@@ -89,18 +89,18 @@ section Site
 
 open Stacks.PicardFunctor Stacks.PicardCurve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- The fibre rank of the class of an invertible module on `X_T`. -/
-theorem fibreRank_toPicardFunctor (T : BigFppfOver B (Spec (.of k)) hk)
-    (L : (baseChange B hX hk f T).Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible (baseChange B hX hk f T).presheaf
-      (Stacks.RingedSpace.structureIsSheaf (baseChange B hX hk f T).toRingedSpace) L)
+theorem fibreRank_toPicardFunctor (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+    (L : (PicardFunctor.baseChange B hX hk f T).Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible (PicardFunctor.baseChange B hX hk f T).presheaf
+      (Stacks.RingedSpace.structureIsSheaf (PicardFunctor.baseChange B hX hk f T).toRingedSpace) L)
     (t : B.inclusion.obj T.left) (n : ℕ) :
     fibreRank B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) T
         ((toPicardFunctor B hX hk f).app (op T) (Stacks.SheafOfModules.picardClass _ _ L hL)) t n =
@@ -110,10 +110,10 @@ theorem fibreRank_toPicardFunctor (T : BigFppfOver B (Spec (.of k)) hk)
   rfl
 
 /-- The fibre Euler characteristic of the trivial point is `1 - g`. -/
-theorem fibreEuler_zero (T : BigFppfOver B (Spec (.of k)) hk) (t : B.inclusion.obj T.left) :
+theorem fibreEuler_zero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (t : B.inclusion.obj T.left) :
     fibreEuler B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) T 0 t =
-      1 - genus (B.inclusion.map f) := by
-  let Y := baseChange B hX hk f T
+      1 - AlgebraicGeometry.genus (B.inclusion.map f) := by
+  let Y := PicardFunctor.baseChange B hX hk f T
   let O : Y.Modules := SheafOfModules.unit Y.ringCatSheaf
   have hO : Stacks.SheafOfModules.IsInvertible Y.presheaf
       (Stacks.RingedSpace.structureIsSheaf Y.toRingedSpace) O :=
@@ -166,10 +166,10 @@ instance mono_picardDegreeComponentι (d : ℤ) :
     B.inclusion.mono_of_mono_map this
   exact Over.mono_of_mono_left _
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- The morphism `T ⟶ Pic_{X/k}` corresponding to a section of the degree-`d` subfunctor over
 `T` factors through the inclusion `Pic^d_{X/k} ⟶ Pic_{X/k}`. -/
-theorem exists_comp_picardDegreeComponentι_of_mem (d : ℤ) {T : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_comp_picardDegreeComponentι_of_mem (d : ℤ) {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (ξ : (degreeSubfunctor B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)
       d).toFunctor.obj (op T)) :
     ∃ ψ : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ d,
@@ -203,7 +203,7 @@ def degreeComponentRepresentableBy (d : ℤ) :
     rw [Category.assoc]
     exact (picardFunctor B hX hk f).representableBy.homEquiv_comp _ _
 
-variable {d : ℕ} (H : BigFppfOver B (Spec (.of k)) hk)
+variable {d : ℕ} (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
   (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
     (Over.mk (B.inclusion.map H.hom)) d)
 
@@ -216,7 +216,7 @@ def curveAbelMap : H ⟶ picardSchemeDegreeComponent B hX hk f σ hσ d :=
 
 /-- The point of `Pic^d_{X/k}` that `γ_d` assigns to a degree-`d` family `D` on `X_T` is the
 class of `𝒪(D)`. -/
-theorem picardHomEquiv_comp_curveAbelMap {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
+theorem picardHomEquiv_comp_curveAbelMap {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
     picardHomEquiv B hX hk f (t ≫ curveAbelMap B hX hk f σ hσ H hH ≫
         picardSchemeDegreeComponentι B hX hk f σ hσ d) =
       (toPicardFunctor B hX hk f).app (op T)
@@ -227,7 +227,7 @@ theorem picardHomEquiv_comp_curveAbelMap {T : BigFppfOver B (Spec (.of k)) hk} (
     (degreeComponentRepresentableBy B hX hk f σ hσ d) t)
 
 /-- **Stacks Project, Tag 0BA0, clause (5): `γ_d` is surjective for `d ≥ g`.** -/
-theorem surjective_curveAbelMap (hdg : genus (B.inclusion.map f) ≤ d) :
+theorem surjective_curveAbelMap (hdg : AlgebraicGeometry.genus (B.inclusion.map f) ≤ d) :
     Surjective (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) :=
   surjective_abelMap B hX hk f σ hσ (isDegreeComponent_degreeSubfunctor B hX hk f σ hσ d) H hH
     (degreeComponentRepresentableBy B hX hk f σ hσ d) hdg

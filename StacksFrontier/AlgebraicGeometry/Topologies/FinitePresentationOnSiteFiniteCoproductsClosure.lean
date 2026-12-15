@@ -27,11 +27,13 @@ elaborating the binary coproduct instance.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -44,17 +46,18 @@ instance isFinitePresentationOnSite_containsZero [HasZeroObject (SheafOfModules.
 
 /-- Finite presentation of sheaves of modules is closed under finite coproducts. -/
 instance isFinitePresentationOnSite_isClosedUnderFiniteCoproducts
-    [Balanced (SheafOfModules.{w} R)] [HasZeroObject (SheafOfModules.{w} R)]
+    [CategoryTheory.Balanced (SheafOfModules.{w} R)] [HasZeroObject (SheafOfModules.{w} R)]
     [HasFiniteCoproducts (SheafOfModules.{w} R)] :
     (isFinitePresentationOnSite.{u, v, w, w} R).IsClosedUnderFiniteCoproducts :=
   ObjectProperty.IsClosedUnderFiniteCoproducts.mk'
 
 /-- **A finite direct sum of sheaves of modules of finite presentation is of finite
 presentation.** -/
-theorem isFinitePresentationOnSite_coproduct [Balanced (SheafOfModules.{w} R)]
+theorem isFinitePresentationOnSite_coproduct [CategoryTheory.Balanced (SheafOfModules.{w} R)]
     [HasZeroObject (SheafOfModules.{w} R)] [HasFiniteCoproducts (SheafOfModules.{w} R)]
     {ι : Type*} [Finite ι] (F : ι → SheafOfModules.{w} R) [HasCoproduct F]
-    (h : ∀ i, (F i).IsFinitePresentationOnSite) : (∐ F).IsFinitePresentationOnSite :=
+    (h : ∀ i, (Stacks.SheafOfModules.IsFinitePresentationOnSite (F i))) : (Stacks.SheafOfModules.IsFinitePresentationOnSite (∐ F)) :=
   ObjectProperty.prop_coproduct (isFinitePresentationOnSite.{u, v, w, w} R) h
 
 end SheafOfModules
+end Stacks

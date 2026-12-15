@@ -50,13 +50,15 @@ every constructible sheaf of sets is covered by finitely many representable ones
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -115,7 +117,7 @@ public theorem smallEtaleUnderlyingSetCommutes : SmallEtaleUnderlyingSetCommutes
         (forget AddCommGrpCat.{u + 1})
     exact PreservesFilteredColimitsOfSize.preserves_filtered_colimits
       (CostructuredArrow Φ.op Y)
-  exact ⟨Φ.sheafPullbackSheafComposeIso AddCommGrpCat.{u + 1}
+  exact ⟨(CategoryTheory.Functor.sheafPullbackSheafComposeIso Φ AddCommGrpCat.{u + 1})
     (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B T.obj T.property)
     (forget AddCommGrpCat.{u + 1}) F⟩
 
@@ -165,7 +167,7 @@ scheme is constructible. It assumes `hunderlying : SmallEtaleUnderlyingSetCommut
 -/
 @[stacks 09BH "part (2), subsheaf, with Stacks 00YT as hunderlying, Stacks 03S8 as hrep and the \
 surjection half of Stacks 09Y9 as hcover"]
-public theorem isConstructibleAbelianSheaf_of_mono [IsNoetherian X.obj]
+public theorem isConstructibleAbelianSheaf_of_mono [AlgebraicGeometry.IsNoetherian X.obj]
     (hunderlying : SmallEtaleUnderlyingSetCommutes B X)
     (hrep : RepresentableIsConstructibleSetSheaf B X)
     (hcover : HasFiniteRepresentableCover B X)
@@ -180,7 +182,7 @@ public theorem isConstructibleAbelianSheaf_of_mono [IsNoetherian X.obj]
 closed under subobjects. It assumes `hunderlying : SmallEtaleUnderlyingSetCommutes B X`,
 `hrep : RepresentableIsConstructibleSetSheaf B X` and `hcover : HasFiniteRepresentableCover B X`.
 -/
-public theorem isClosedUnderSubobjects_isConstructibleAbelianSheaf [IsNoetherian X.obj]
+public theorem isClosedUnderSubobjects_isConstructibleAbelianSheaf [AlgebraicGeometry.IsNoetherian X.obj]
     (hunderlying : SmallEtaleUnderlyingSetCommutes B X)
     (hrep : RepresentableIsConstructibleSetSheaf B X)
     (hcover : HasFiniteRepresentableCover B X) :
@@ -191,7 +193,7 @@ public theorem isClosedUnderSubobjects_isConstructibleAbelianSheaf [IsNoetherian
 
 /-- The constructible abelian sheaves on the small étale site of a Noetherian scheme form a Serre
 subcategory, given the three hypotheses of `isSerreClass_isConstructibleAbelianSheaf`. -/
-private theorem isSerreClass_isConstructibleAbelianSheaf_aux [IsNoetherian X.obj]
+private theorem isSerreClass_isConstructibleAbelianSheaf_aux [AlgebraicGeometry.IsNoetherian X.obj]
     (hunderlying : SmallEtaleUnderlyingSetCommutes B X)
     (hrep : RepresentableIsConstructibleSetSheaf B X)
     (hcover : HasFiniteRepresentableCover B X) :
@@ -202,11 +204,11 @@ private theorem isSerreClass_isConstructibleAbelianSheaf_aux [IsNoetherian X.obj
       ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.{u + 1})).IsClosedUnderSubobjects :=
     isClosedUnderSubobjects_isConstructibleAbelianSheaf B X hunderlying hrep hcover
-  have : (isConstructibleAbelianSheafProperty B X :
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (isConstructibleAbelianSheafProperty B X :
       ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
-        AddCommGrpCat.{u + 1})).IsWeakSerreClass :=
+        AddCommGrpCat.{u + 1}))) :=
     constructibleAbelianSheaf_isWeakSerreClass B X
-  exact (isConstructibleAbelianSheafProperty B X).isSerreClass_of_isClosedUnderSubobjects
+  exact (CategoryTheory.ObjectProperty.isSerreClass_of_isClosedUnderSubobjects (isConstructibleAbelianSheafProperty B X))
 
 /-- A quotient of a constructible sheaf of abelian groups on the small étale site of a Noetherian
 scheme is constructible. It assumes `hunderlying : SmallEtaleUnderlyingSetCommutes B X`,
@@ -214,7 +216,7 @@ scheme is constructible. It assumes `hunderlying : SmallEtaleUnderlyingSetCommut
 -/
 @[stacks 09BH "part (2), quotient sheaf, with Stacks 00YT as hunderlying, Stacks 03S8 as hrep \
 and the surjection half of Stacks 09Y9 as hcover"]
-public theorem isConstructibleAbelianSheaf_of_epi [IsNoetherian X.obj]
+public theorem isConstructibleAbelianSheaf_of_epi [AlgebraicGeometry.IsNoetherian X.obj]
     (hunderlying : SmallEtaleUnderlyingSetCommutes B X)
     (hrep : RepresentableIsConstructibleSetSheaf B X)
     (hcover : HasFiniteRepresentableCover B X)
@@ -232,7 +234,7 @@ under subobjects, quotients and extensions. It assumes
 -/
 @[stacks 09BH "part (2), the strong Serre property, with Stacks 00YT as hunderlying, Stacks 03S8 \
 as hrep and the surjection half of Stacks 09Y9 as hcover"]
-public theorem isSerreClass_isConstructibleAbelianSheaf [IsNoetherian X.obj]
+public theorem isSerreClass_isConstructibleAbelianSheaf [AlgebraicGeometry.IsNoetherian X.obj]
     (hunderlying : SmallEtaleUnderlyingSetCommutes B X)
     (hrep : RepresentableIsConstructibleSetSheaf B X)
     (hcover : HasFiniteRepresentableCover B X) :
@@ -244,3 +246,4 @@ public theorem isSerreClass_isConstructibleAbelianSheaf [IsNoetherian X.obj]
 end AlgebraicGeometry
 
 end
+end Stacks

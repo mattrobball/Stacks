@@ -74,15 +74,17 @@ of modules open, where it defaults one universe too high.
 * [Stacks Project, Tag 041E](https://stacks.math.columbia.edu/tag/041E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -125,3 +127,4 @@ theorem isEquivalence_memberRestriction_of_isEtaleCovering
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

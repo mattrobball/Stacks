@@ -63,15 +63,17 @@ hypothesis `hPiso`, as in
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The charts of a locally Noetherian formal algebraic space are Noetherian.** Let `X` be a
 locally Noetherian formal algebraic space over `S` and let `g : Z ⟶ X` be representable by
@@ -203,3 +205,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_afterSourceCover_of_isLocallyNoe
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

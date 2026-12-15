@@ -49,7 +49,7 @@ section Fibres
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+variable (Λ : Type) [_root_.Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`H^q(Rf_! K) = 0` as soon as it vanishes on presentations of the geometric fibres**: for
 every point `y` of `Y`, a cartesian square `P = X ×_Y Spec Ω` over the geometric point at an
@@ -59,21 +59,21 @@ theorem isZero_homology_derivedLowerShriek_of_isPullback_geometricFibres
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (m : ℕ) (hm : 0 < m) (hK : m • 𝟙 K = 0)
     (q : ℤ)
     (h : ∀ y : Y, ∃ (P : Scheme.{u}) (u : P ⟶ X)
-      (f' : P ⟶ Spec (.of (GeometricPoint.ofPoint Y y).residueField))
-      (sq : IsPullback u f' f (GeometricPoint.ofPoint Y y).hom),
+      (f' : P ⟶ Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint Y y).residueField))
+      (sq : IsPullback u f' f (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom),
       IsZero ((DerivedCategory.Plus.homologyFunctor _ q).obj
         ((derivedLowerShriek.{u, 0} f' (j.baseChange sq) Λ).obj
           ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ u).obj K)))) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ q).obj
       ((derivedLowerShriek.{u, 0} f j Λ).obj K)) := by
   refine isZero_of_forall_isZero_etaleModuleInverseImage Λ
-    (fun y : Y => (GeometricPoint.ofPoint Y y).hom) (iUnion_range_geometricPoint_ofPoint Y) _
+    (fun y : Y => (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom) (iUnion_range_geometricPoint_ofPoint Y) _
     fun y => ?_
   obtain ⟨P, u, f', sq, hy⟩ := h y
   have := isIso_derivedLowerShriekBaseChange_app Λ sq j K
     (isTorsionPlus_of_nsmul_id_eq_zero K m hm hK)
   obtain ⟨e⟩ := nonempty_homology_etaleModuleDerivedInverseImagePlus_iso Λ
-    (GeometricPoint.ofPoint Y y).hom ((derivedLowerShriek.{u, 0} f j Λ).obj K) q
+    (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom ((derivedLowerShriek.{u, 0} f j Λ).obj K) q
   exact hy.of_iso ((DerivedCategory.Plus.homologyFunctor _ q).mapIso
     (asIso ((derivedLowerShriekBaseChange.{u, 0} Λ sq j).app K)).symm ≪≫ e).symm
 

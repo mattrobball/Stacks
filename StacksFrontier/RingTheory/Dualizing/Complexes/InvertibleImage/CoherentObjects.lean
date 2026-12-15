@@ -40,9 +40,10 @@ structures are induced from the ambient derived category, by the four subcategor
 proved here. The subcategory instances allow independent ring and module universes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u v w x y
 
@@ -481,3 +482,4 @@ public theorem exists_nonzero_negative_shift_hom_of_two_nonzero_homology
 end Dualizing
 
 end
+end Stacks

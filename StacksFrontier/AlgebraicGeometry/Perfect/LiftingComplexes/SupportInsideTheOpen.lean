@@ -88,10 +88,10 @@ object with that support by [Stacks, Tag 08DF]. -/
 theorem isPerfect_jShriek_of_cohomologySupportedOn
     (X : Scheme.{u}) (U : X.Opens) (T : Set X) (hT : IsClosed T) (hTU : T ⊆ (U : Set X))
     (P : DerivedCategory.{u + 1} (U : Scheme.{u}).Modules)
-    (hP : RingedSpace.IsPerfect (X := (U : Scheme.{u}).toRingedSpace) P)
-    (hPT : CohomologySupportedOn (U : Scheme.{u}).ringCatSheaf
+    (hP : AlgebraicGeometry.RingedSpace.IsPerfect (X := (U : Scheme.{u}).toRingedSpace) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn (U : Scheme.{u}).ringCatSheaf
       ((fun x : U ↦ (x.val : X)) ⁻¹' T) P) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace)
       ((ExtensionByZeroModules.jShriek U X.ringCatSheaf).mapDerivedCategory.obj P) := by
   classical
   set O := X.ringCatSheaf
@@ -108,7 +108,7 @@ theorem isPerfect_jShriek_of_cohomologySupportedOn
     let R := (Stacks.Injectives.exists_functorial_quasiIso_isKInjective C).some
     exact fun K => ⟨R.functor.obj K, R.inclusion.app K, R.isKInjective K, R.quasiIso K⟩
   have : J.HasPointwiseRightDerivedFunctor W :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} J hC).1
   let Rj := J.totalRightDerived (DerivedCategory.Qh (C := C)) W
   let αj := J.totalRightDerivedUnit (DerivedCategory.Qh (C := C)) W
@@ -134,8 +134,8 @@ invertible on every object: a derived unit is invertible wherever the underived 
 cohomology sheaves. -/
 theorem isIso_derivedJShriekAdjunction_unit (X : Scheme.{u}) (U : X.Opens)
     (P : DerivedCategory.{u + 1} (U : Scheme.{u}).Modules) :
-    IsIso ((ExtensionByZeroModules.jShriekAdjunction U
-      X.ringCatSheaf).mapDerivedCategory.unit.app P) := by
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction U
+      X.ringCatSheaf)).unit.app P) := by
   have := ExtensionByZeroModules.isIso_jShriekAdjunction_unit U X.ringCatSheaf
   exact @Dualizing.PowerTorsionBaseChange.mapDerivedAdjunction_unit_isIso.{u + 1, u + 1, u, u}
     (SheafOfModules.{u} (ExtensionByZeroModules.resRing U X.ringCatSheaf)) _ _
@@ -159,23 +159,23 @@ theorem exists_isPerfect_lift_of_isClosed_subset
     (X : Scheme.{u}) (U : X.Opens) (T : Set X) (hT : IsClosed T) (hTU : T ⊆ (U : Set X))
     (E : DerivedCategory.{u + 1} X.Modules)
     (P : DerivedCategory.{u + 1} (U : Scheme.{u}).Modules)
-    (hP : RingedSpace.IsPerfect (X := (U : Scheme.{u}).toRingedSpace) P)
-    (hPT : CohomologySupportedOn (U : Scheme.{u}).ringCatSheaf
+    (hP : AlgebraicGeometry.RingedSpace.IsPerfect (X := (U : Scheme.{u}).toRingedSpace) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn (U : Scheme.{u}).ringCatSheaf
       ((fun x : U ↦ (x.val : X)) ⁻¹' T) P)
-    (α : P ⟶ (RingedSpace.restrictModules.{u, u} X.toRingedSpace U).mapDerivedCategory.obj E) :
+    (α : P ⟶ (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X.toRingedSpace U).mapDerivedCategory.obj E) :
     ∃ (R : DerivedCategory.{u + 1} X.Modules) (β : R ⟶ E),
-      RingedSpace.IsPerfect (X := X.toRingedSpace) R ∧
-      CohomologySupportedOn X.ringCatSheaf T R ∧
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) R ∧
+      AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T R ∧
       ∃ (i : P ⟶
-            (RingedSpace.restrictModules.{u, u} X.toRingedSpace U).mapDerivedCategory.obj R)
-        (p : (RingedSpace.restrictModules.{u, u} X.toRingedSpace U).mapDerivedCategory.obj R ⟶
+            (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X.toRingedSpace U).mapDerivedCategory.obj R)
+        (p : (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X.toRingedSpace U).mapDerivedCategory.obj R ⟶
             P),
         i ≫ p = 𝟙 P ∧
-        i ≫ (RingedSpace.restrictModules.{u, u}
+        i ≫ (AlgebraicGeometry.RingedSpace.restrictModules.{u, u}
           X.toRingedSpace U).mapDerivedCategory.map β = α := by
   classical
   have hunit := isIso_derivedJShriekAdjunction_unit X U P
-  let adj := (ExtensionByZeroModules.jShriekAdjunction U X.ringCatSheaf).mapDerivedCategory
+  let adj := (CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction U X.ringCatSheaf))
   let e := @asIso _ _ _ _ (adj.unit.app P) hunit
   exact ⟨(ExtensionByZeroModules.jShriek U X.ringCatSheaf).mapDerivedCategory.obj P,
     (adj.homEquiv P E).symm α,

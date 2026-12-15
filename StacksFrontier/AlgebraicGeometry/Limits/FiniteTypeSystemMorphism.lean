@@ -47,11 +47,13 @@ are derived inside the proof.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -61,10 +63,10 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 realized by a morphism of the systems of images on a sufficiently late common tail. -/
 @[stacks 0CNR "existence"]
 theorem exists_morphismAt (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY) :
     ∃ (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀),
       Nonempty (MorphismAt D f GX GY i₀ hX hY) :=
@@ -74,7 +76,7 @@ theorem exists_morphismAt (D : LimitNoetherianSituation.{v, u} I)
 limit morphism agree at every sufficiently late stage. -/
 @[stacks 0CNR "eventual uniqueness"]
 theorem eventually_eq_morphismAt (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F G : MorphismAt D f GX GY i₀ hX hY) :
@@ -90,3 +92,4 @@ theorem eventually_eq_morphismAt (D : LimitNoetherianSituation.{v, u} I)
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

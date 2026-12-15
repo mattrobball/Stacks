@@ -31,6 +31,7 @@ All spaces of the cube are spelled through `AlgebraicGeometry.schemeSpaceFunctor
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseTop_hasSheafCompose_forget
 attribute [local instance 10000]
@@ -40,7 +41,7 @@ attribute [local instance 10000]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
@@ -50,6 +51,7 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -71,18 +73,18 @@ attribute [local instance 10000] smallEtaleRingedTopos_hasSheafCompose_forget_ri
   smallEtaleRingedTopos_hasSheafify_addCommGrpCat
   smallEtaleRingedTopos_wEqualsLocallyBijective_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T'₁ T'₂ : SchemesOver D.Y} (h₁ : ξ.T ⟶ T'₁) (h₂ : ξ.T ⟶ T'₂)
   (g : T'₂ ⟶ T'₁) (hg : h₂ ≫ g = h₁)
   (hh₁ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₁.left))
   (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₂.left))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
 /-- `AlgebraicGeometry.Space.homEquiv_comp_map_eq_cubeTopTranspose_comp_of_eq_spaceModuleAdj` at
 the cube of the relative squares of `h₁` and `h₂`, with every space given explicitly. -/
 theorem relativeSquareIdealMap_reduction_aux :
@@ -326,3 +328,5 @@ theorem relativeSquareIdealMap_reduction :
       (relativeSquareBasePullbackIdealIso_hom_eq_cubeSide h₂ hh₂)
 
 end AlgebraicGeometry.Space.CoherentSituation
+end
+end Stacks

@@ -54,7 +54,8 @@ in `[-d, 0]`, hence vanishes degreewise outside `[a - d, b]`.
 * [Stacks Project, Tag 066P](https://stacks.math.columbia.edu/tag/066P)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 namespace StacksDraft.TorAmplitude
 
@@ -95,7 +96,7 @@ dimension at most `d` in degrees above `d`. -/
 @[ega "0 17.2.2" "(ii), special case"]
 public theorem isZero_leftDerived_of_hasProjectiveDimensionLE
     {C : Type v} [Category.{u} C] [Abelian C] [HasProjectiveResolutions C]
-    (F : Functor C C) [F.Additive] (X : C) (d n : ℕ)
+    (F : CategoryTheory.Functor C C) [F.Additive] (X : C) (d n : ℕ)
     (hX : HasProjectiveDimensionLE X d) (hdn : d < n) :
     IsZero ((F.leftDerived n).obj X) := by
   obtain ⟨P, hP⟩ :=
@@ -275,10 +276,10 @@ public theorem hasTorAmplitude_of_isZero_homology (R : Type u) [CommRing R] (d :
   -- The chosen projective resolution of `M`, and the length-`d` one, are both K-flat.
   obtain ⟨hPMLE, hPMproj⟩ := isStrictlyLE_and_projective_extend (ProjectiveResolution.of M)
   have : (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex M).IsStrictlyLE 0 := hPMLE
-  have hPMKF : (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex M).KFlat :=
+  have hPMKF : (Stacks.CochainComplex.KFlat (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex M)) :=
     kFlat_of_isStrictlyLE_projective (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex M) 0
       hPMproj
-  have hQKF : Q.KFlat := kFlat_of_isStrictlyLE_projective Q 0 hQproj
+  have hQKF : (Stacks.CochainComplex.KFlat Q) := kFlat_of_isStrictlyLE_projective Q 0 hQproj
   -- Replace `K` by a bounded above complex of projectives.
   have hKLE : K.IsLE b := by
     rw [CochainComplex.isLE_iff]
@@ -291,7 +292,7 @@ public theorem hasTorAmplitude_of_isZero_homology (R : Type u) [CommRing R] (d :
   have hPLE : P.IsStrictlyLE b := PR.boundedAbove
   have := hPLE
   have hφ : QuasiIso (PR.α ≫ K.ιTruncLE b) := quasiIso_comp (hφ := PR.quasiIso) (hφ' := hι) _ _
-  have hPKF : P.KFlat := kFlat_of_isStrictlyLE_projective P b PR.projective
+  have hPKF : (Stacks.CochainComplex.KFlat P) := kFlat_of_isStrictlyLE_projective P b PR.projective
   -- `P` has no cohomology below `a`, so its canonical truncation at `a` is quasi-isomorphic.
   have hPGE : P.IsGE a := by
     rw [CochainComplex.isGE_iff]
@@ -356,3 +357,4 @@ public theorem torAmplitude_and_finiteTorDimension_of_globalDimension_le
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

@@ -100,15 +100,17 @@ quasi-inverse over the site is **Stacks 003Z**,
 * [Stacks Project, Tag 0506](https://stacks.math.columbia.edu/tag/0506)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **An immersion of algebraic stacks is fully faithful.** An immersion is a monomorphism by
@@ -118,8 +120,8 @@ implication (1) ⟹ (2) of **Stacks 04ZZ**
 (`AlgebraicGeometry.Stack.full_and_faithful_homFunctor_of_mono_representingMaps`). -/
 theorem full_and_faithful_homFunctor_of_isImmersion (i : 𝒵 ⟶ 𝒳)
     (hi : IsImmersion B S hS i) :
-    (CatFiberedInGroupoids.homFunctor i.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor i.hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful :=
   Stack.full_and_faithful_homFunctor_of_mono_representingMaps B S hS i.hom hi.1
     fun U y hy F hF he => Space.mono_of_isImmersion B S hS (hi.2 U y hy F hF he)
 
@@ -131,12 +133,12 @@ strongly cartesian lift of `f` in `𝒵` at an object of `𝒵` lying over the b
 whose image is therefore a second strongly cartesian lift of `f` at `x`; the two have isomorphic
 domains by the uniqueness of cartesian lifts. -/
 theorem closedUnderStronglyCartesian_essImage (i : 𝒵 ⟶ 𝒳) :
-    Functor.ClosedUnderStronglyCartesian 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor i.hom).essImage := by
+    CategoryTheory.Functor.ClosedUnderStronglyCartesian 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage := by
   set p := 𝒳.val.val.p
   set pZ := 𝒵.val.val.p
-  set F := CatFiberedInGroupoids.homFunctor i.hom
-  apply (Functor.closedUnderStronglyCartesian_iff_upToIso p F.essImage).2
+  set F := CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom
+  apply (CategoryTheory.Functor.closedUnderStronglyCartesian_iff_upToIso p F.essImage).2
   intro V U y x f φ hφ hx
   have : p.IsHomLift f φ := hφ.toIsHomLift
   have hxU : p.obj x = U := IsHomLift.codomain_eq p f φ
@@ -156,9 +158,9 @@ theorem closedUnderStronglyCartesian_essImage (i : 𝒵 ⟶ 𝒳) :
     simpa [e0] using (IsHomLift.comp p c.inv c.hom (F.mapIso eU).inv e.hom)
   obtain ⟨zV, ψ, hψ⟩ := 𝒵.val.property.exists_lift f zU hzU
   have hFψSC : p.IsStronglyCartesian f (F.map ψ) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map i.hom f ψ
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map i.hom f ψ
   have hE0SC : p.IsStronglyCartesian (𝟙 U) e0.hom :=
-    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒳.val.property (𝟙 U) e0.hom
+    CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒳.val.property (𝟙 U) e0.hom
   have hcompSC : p.IsStronglyCartesian f (F.map ψ ≫ e0.hom) := by
     simpa using (show p.IsStronglyCartesian (f ≫ 𝟙 U) (F.map ψ ≫ e0.hom) from inferInstance)
   have : p.IsStronglyCartesian f φ := hφ
@@ -172,34 +174,34 @@ It is fibred by `CategoryTheory.Functor.isFibered_restrict_of_closed`, and its f
 groupoids because they embed fully faithfully into the fibres of `𝒳`, which are groupoids, and a
 fully faithful functor reflects isomorphisms. -/
 theorem isFiberedInGroupoids_essImage (i : 𝒵 ⟶ 𝒳) :
-    ((CatFiberedInGroupoids.homFunctor i.hom).essImage.ι ⋙
-      𝒳.val.val.p).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids ((CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage.ι ⋙
+      𝒳.val.val.p)) := by
   set p := 𝒳.val.val.p
-  set P := (CatFiberedInGroupoids.homFunctor i.hom).essImage
+  set P := (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage
   have : p.IsFibered := 𝒳.val.property.isFibered
   have hFib : (P.ι ⋙ p).IsFibered :=
-    Functor.isFibered_restrict_of_closed p P (closedUnderStronglyCartesian_essImage i)
+    CategoryTheory.Functor.isFibered_restrict_of_closed p P (closedUnderStronglyCartesian_essImage i)
   have hGroups : ∀ U : BigFppfOver B S hS, IsGroupoid ((P.ι ⋙ p).Fiber U) := by
     intro U
     have hrfl : P.ι ⋙ p = P.ι ⋙ p := rfl
-    set L := Functor.Fiber.mapOfComp (P.ι ⋙ p) p P.ι hrfl U
+    set L := CategoryTheory.Functor.Fiber.mapOfComp (P.ι ⋙ p) p P.ι hrfl U
     have : P.ι.Full := ObjectProperty.full_ι P
     have : P.ι.Faithful := ObjectProperty.faithful_ι P
-    have : L.Full := Functor.Fiber.full_mapOfComp hrfl U
-    have : L.Faithful := Functor.Fiber.faithful_mapOfComp hrfl U
+    have : L.Full := CategoryTheory.Functor.Fiber.full_mapOfComp hrfl U
+    have : L.Faithful := CategoryTheory.Functor.Fiber.faithful_mapOfComp hrfl U
     have hAmbient : IsGroupoid (p.Fiber U) := 𝒳.val.property.fiber_isGroupoid U
     refine { all_isIso := ?_ }
     intro a b f
     have : IsIso (L.map f) := hAmbient.all_isIso (L.map f)
     exact isIso_of_fully_faithful L f
-  exact Functor.IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid.mpr ⟨hFib, hGroups⟩
+  exact CategoryTheory.Functor.IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid.mpr ⟨hFib, hGroups⟩
 
 /-- The full subcategory of an algebraic stack cut out by the essential image of a 1-morphism of
 algebraic stacks, as a category fibred in groupoids over the big fppf site of `S`. -/
 abbrev essImageFibered (i : 𝒵 ⟶ 𝒳) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
-    (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
+    (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)
     (isFiberedInGroupoids_essImage i)
 
 /-- The 1-morphism over the big fppf site of `S` from the source of a 1-morphism of algebraic
@@ -207,8 +209,8 @@ stacks onto the full subcategory of its target cut out by its essential image: o
 the image with the proof that it lies in the essential image. -/
 def toEssImageBased (i : 𝒵 ⟶ 𝒳) :
     𝒵.val.val ⥤ᵇ
-      fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage where
-  toFunctor := (CatFiberedInGroupoids.homFunctor i.hom).toEssImage
+      fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage where
+  toFunctor := (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).toEssImage
   w := i.hom.hom.w
 
 /-- For an immersion, the 1-morphism onto the full subcategory cut out by the essential image has
@@ -216,10 +218,10 @@ underlying functor an equivalence of categories: it is full and faithful because
 and essentially surjective by construction. -/
 theorem isEquivalence_toEssImageBased (i : 𝒵 ⟶ 𝒳) (hi : IsImmersion B S hS i) :
     Functor.IsEquivalence (toEssImageBased i).toFunctor := by
-  change Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor i.hom).toEssImage
+  change Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).toEssImage
   obtain ⟨hfull, hfaithful⟩ := full_and_faithful_homFunctor_of_isImmersion i hi
-  have : (CatFiberedInGroupoids.homFunctor i.hom).Full := hfull
-  have : (CatFiberedInGroupoids.homFunctor i.hom).Faithful := hfaithful
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full := hfull
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful := hfaithful
   exact Functor.IsEquivalence.mk
 
 /-- The identity of `𝒳`, read as a 1-morphism over the big fppf site of `S`, has underlying
@@ -238,13 +240,13 @@ over identities of the site. -/
 def toEssImageBasedSquareIso (i : 𝒵 ⟶ 𝒳) :
     BasedFunctor.comp (toEssImageBased i)
         (fullSubcategoryBasedInclusion 𝒳
-          (CatFiberedInGroupoids.homFunctor i.hom).essImage) ≅
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage) ≅
       BasedFunctor.comp i.hom.hom (BasedFunctor.id 𝒳.val.val) := by
   refine BasedNatIso.mkNatIso
-    (Functor.toEssImageCompι (CatFiberedInGroupoids.homFunctor i.hom)) ?_
+    (Functor.toEssImageCompι (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom)) ?_
   intro x
   change 𝒳.val.val.p.IsHomLift (𝟙 (𝒵.val.val.p.obj x))
-    ((Functor.toEssImageCompι (CatFiberedInGroupoids.homFunctor i.hom)).hom.app x)
+    ((Functor.toEssImageCompι (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom)).hom.app x)
   rw [Functor.toEssImageCompι_hom_app]
   exact IsHomLift.id (BasedFunctor.w_obj i.hom.hom x)
 
@@ -256,10 +258,10 @@ underlying functor is an equivalence of categories; a quasi-inverse *over the si
 unit and counit, is then supplied by **Stacks 003Z**,
 `CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over`. -/
 noncomputable def essImageEquivalence (i : 𝒵 ⟶ 𝒳) (hi : IsImmersion B S hS i) :
-    BasedCategory.Equivalence 𝒵.val.val
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
-  let h0 := Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p
-    ((CatFiberedInGroupoids.homFunctor i.hom).essImage.ι ⋙ 𝒳.val.val.p) 𝒵.val.property
+    CategoryTheory.BasedCategory.Equivalence 𝒵.val.val
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
+  let h0 := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage.ι ⋙ 𝒳.val.val.p) 𝒵.val.property
     (isFiberedInGroupoids_essImage i) (toEssImageBased i).toFunctor (toEssImageBased i).w
     (isEquivalence_toEssImageBased i hi)
   let h1 := Classical.choose_spec h0
@@ -275,7 +277,7 @@ stack: it is equivalent over the big fppf site of `S` to the source of the immer
 algebraic stack is invariant under such an equivalence (**Stacks 03YQ**). -/
 theorem isAlgebraicStack_essImage (i : 𝒵 ⟶ 𝒳) (hi : IsImmersion B S hS i) :
     IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
   (isAlgebraicStack_iff_of_equivalence B S hS (essImageEquivalence i hi)).mp 𝒵.property
 
 /-- The inclusion of the full subcategory cut out by the essential image of an immersion is
@@ -285,14 +287,14 @@ theorem isRepresentableByAlgebraicSpaces_essImageInclusion (i : 𝒵 ⟶ 𝒳)
     (hi : IsImmersion B S hS i) :
     IsRepresentableByAlgebraicSpaces B S hS
       (fullSubcategoryBasedInclusion 𝒳
-        (CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
   have _h1 : Functor.IsEquivalence (toEssImageBased i).toFunctor :=
     isEquivalence_toEssImageBased i hi
   have _h2 : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
     isEquivalence_basedFunctorId
   (isRepresentableByAlgebraicSpaces_iff_of_equivalences B S hS
     (𝒳' := 𝒵.val) (𝒳 := essImageFibered i) (𝒴' := 𝒳.val) (𝒴 := 𝒳.val) i.hom.hom
-    (fullSubcategoryBasedInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)
+    (fullSubcategoryBasedInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)
     (toEssImageBased i) (BasedFunctor.id 𝒳.val.val) (toEssImageBasedSquareIso i)).mpr hi.1
 
 /-- The inclusion of the full subcategory cut out by the essential image of an immersion of
@@ -300,9 +302,9 @@ algebraic stacks is an immersion: the Stacks 04XB condition transports from `i` 
 of equivalences by **Stacks 0457**. -/
 theorem isImmersion_essImageInclusion (i : 𝒵 ⟶ 𝒳) (hi : IsImmersion B S hS i)
     (hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
     IsImmersion B S hS
-      (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hP) :=
+      (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP) :=
   have _h1 : Functor.IsEquivalence (toEssImageBased i).toFunctor :=
     isEquivalence_toEssImageBased i hi
   have _h2 : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
@@ -311,7 +313,7 @@ theorem isImmersion_essImageInclusion (i : 𝒵 ⟶ 𝒳) (hi : IsImmersion B S 
     relativeProperty_of_equivalences_symm B S hS
       (𝒳' := 𝒵.val) (𝒳 := essImageFibered i) (𝒴' := 𝒳.val) (𝒴 := 𝒳.val)
       (Space.immersionProperty B S hS) i.hom.hom
-      (fullSubcategoryBasedInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)
+      (fullSubcategoryBasedInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)
       (toEssImageBased i) (BasedFunctor.id 𝒳.val.val) (toEssImageBasedSquareIso i) hi.2⟩
 
 /-- The inclusion of the full subcategory cut out by the essential image of a closed immersion of
@@ -319,9 +321,9 @@ algebraic stacks is a closed immersion, by the same transport. -/
 theorem isClosedImmersion_essImageInclusion (i : 𝒵 ⟶ 𝒳) (hi : IsClosedImmersion B S hS i)
     (hiImm : IsImmersion B S hS i)
     (hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
     IsClosedImmersion B S hS
-      (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hP) :=
+      (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP) :=
   have _h1 : Functor.IsEquivalence (toEssImageBased i).toFunctor :=
     isEquivalence_toEssImageBased i hiImm
   have _h2 : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
@@ -330,7 +332,7 @@ theorem isClosedImmersion_essImageInclusion (i : 𝒵 ⟶ 𝒳) (hi : IsClosedIm
     relativeProperty_of_equivalences_symm B S hS
       (𝒳' := 𝒵.val) (𝒳 := essImageFibered i) (𝒴' := 𝒳.val) (𝒴 := 𝒳.val)
       (Space.closedImmersionProperty B S hS) i.hom.hom
-      (fullSubcategoryBasedInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)
+      (fullSubcategoryBasedInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)
       (toEssImageBased i) (BasedFunctor.id 𝒳.val.val) (toEssImageBasedSquareIso i) hi.2⟩
 
 /-- The inclusion of the full subcategory cut out by the essential image of an open immersion of
@@ -338,9 +340,9 @@ algebraic stacks is an open immersion, by the same transport. -/
 theorem isOpenImmersion_essImageInclusion (i : 𝒵 ⟶ 𝒳) (hi : IsOpenImmersion B S hS i)
     (hiImm : IsImmersion B S hS i)
     (hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
     IsOpenImmersion B S hS
-      (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hP) :=
+      (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP) :=
   have _h1 : Functor.IsEquivalence (toEssImageBased i).toFunctor :=
     isEquivalence_toEssImageBased i hiImm
   have _h2 : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
@@ -349,7 +351,7 @@ theorem isOpenImmersion_essImageInclusion (i : 𝒵 ⟶ 𝒳) (hi : IsOpenImmers
     relativeProperty_of_equivalences_symm B S hS
       (𝒳' := 𝒵.val) (𝒳 := essImageFibered i) (𝒴' := 𝒳.val) (𝒴 := 𝒳.val)
       (Space.openImmersionProperty B S hS) i.hom.hom
-      (fullSubcategoryBasedInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)
+      (fullSubcategoryBasedInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)
       (toEssImageBased i) (BasedFunctor.id 𝒳.val.val) (toEssImageBasedSquareIso i) hi.2⟩
 
 /-- **Stacks 0506**, the image is a locally closed substack. The essential image of an immersion
@@ -361,7 +363,7 @@ the immersion `i` factors through it by an equivalence, so Stacks 0457 transport
 representability by algebraic spaces and the Stacks 04XB immersion condition. -/
 @[stacks 0506 "the image is a locally closed substack"]
 theorem isLocallyClosedSubstack_essImage (i : 𝒵 ⟶ 𝒳) (hi : IsImmersion B S hS i) :
-    IsLocallyClosedSubstack 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage :=
+    IsLocallyClosedSubstack 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage :=
   ⟨inferInstance, isAlgebraicStack_essImage i hi,
     isImmersion_essImageInclusion i hi (isAlgebraicStack_essImage i hi)⟩
 
@@ -371,12 +373,12 @@ equivalence of categories, followed by the inclusion of that full subcategory. -
 @[stacks 0506 "the factorization through the image"]
 theorem exists_isEquivalence_to_essImage (i : 𝒵 ⟶ 𝒳) (hi : IsImmersion B S hS i)
     (hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
     ∃ f : 𝒵 ⟶ fullSubcategoryAlgebraicStack 𝒳
-        (CatFiberedInGroupoids.homFunctor i.hom).essImage hP,
-      Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor f.hom) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP,
+      Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) ∧
         Nonempty (f ≫ fullSubcategoryInclusion 𝒳
-          (CatFiberedInGroupoids.homFunctor i.hom).essImage hP ≅ i) :=
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP ≅ i) :=
   ⟨Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom (toEssImageBased i)),
     isEquivalence_toEssImageBased i hi,
@@ -395,11 +397,11 @@ theorem eq_essImage_of_isEquivalence_factorization (i : 𝒵 ⟶ 𝒳)
     (P : ObjectProperty 𝒳.val.val.obj) (hstrict : P.IsClosedUnderIsomorphisms)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
     (f : 𝒵 ⟶ fullSubcategoryAlgebraicStack 𝒳 P hP)
-    (hf : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor f.hom))
+    (hf : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
     (α : f ≫ fullSubcategoryInclusion 𝒳 P hP ≅ i) :
-    P = (CatFiberedInGroupoids.homFunctor i.hom).essImage := by
-  have hNat : (CatFiberedInGroupoids.homFunctor f.hom ⋙ P.ι) ≅
-      CatFiberedInGroupoids.homFunctor i.hom := by
+    P = (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage := by
+  have hNat : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ P.ι) ≅
+      CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom := by
     refine ⟨α.hom.hom.hom.toNatTrans, α.inv.hom.hom.toNatTrans, ?_, ?_⟩
     · have hh : α.hom.hom.hom ≫ α.inv.hom.hom = 𝟙 _ :=
         congrArg (fun z => z.hom.hom) α.hom_inv_id
@@ -412,10 +414,10 @@ theorem eq_essImage_of_isEquivalence_factorization (i : 𝒵 ⟶ 𝒳)
   calc P = P.ι.essImage := by
         ext x
         exact ⟨fun hx => ⟨⟨x, hx⟩, ⟨Iso.refl _⟩⟩, fun ⟨y, ⟨e⟩⟩ => P.prop_of_iso e y.property⟩
-    _ = (CatFiberedInGroupoids.homFunctor f.hom ⋙ P.ι).essImage :=
+    _ = (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ P.ι).essImage :=
         (Functor.essImage_comp_of_essSurj
-          (F := CatFiberedInGroupoids.homFunctor f.hom) (G := P.ι)).symm
-    _ = (CatFiberedInGroupoids.homFunctor i.hom).essImage :=
+          (F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (G := P.ι)).symm
+    _ = (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage :=
         Functor.essImage_eq_of_natIso hNat
 
 /-- **Stacks 0506.** For an immersion `i : 𝒵 ⟶ 𝒳` of algebraic stacks over `S` there is a
@@ -430,11 +432,11 @@ theorem existsUnique_locallyClosedSubstack_of_isImmersion (i : 𝒵 ⟶ 𝒳)
       IsLocallyClosedSubstack 𝒳 P ∧
         ∃ (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
           (f : 𝒵 ⟶ fullSubcategoryAlgebraicStack 𝒳 P hP),
-          Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor f.hom) ∧
+          Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) ∧
             Nonempty (f ≫ fullSubcategoryInclusion 𝒳 P hP ≅ i) := by
   obtain ⟨f, hfe, hfα⟩ :=
     exists_isEquivalence_to_essImage i hi (isAlgebraicStack_essImage i hi)
-  refine ⟨(CatFiberedInGroupoids.homFunctor i.hom).essImage,
+  refine ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage,
     ⟨isLocallyClosedSubstack_essImage i hi, isAlgebraicStack_essImage i hi, f, hfe, hfα⟩, ?_⟩
   rintro P ⟨⟨hstrict, -⟩, hPalg, g, hge, ⟨β⟩⟩
   exact eq_essImage_of_isEquivalence_factorization i P hstrict hPalg g hge β
@@ -447,7 +449,7 @@ closed-immersion condition on the inclusion is the condition on `i` transported 
 equivalence by Stacks 0457. -/
 @[stacks 0506 "the image of a closed immersion is a closed substack"]
 theorem isClosedSubstack_essImage (i : 𝒵 ⟶ 𝒳) (hi : IsClosedImmersion B S hS i) :
-    IsClosedSubstack 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage :=
+    IsClosedSubstack 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage :=
   have hiImm : IsImmersion B S hS i :=
     ⟨hi.1, fun U y hy F hF he =>
       Space.isImmersion_of_isClosedImmersion B S hS (hi.2 U y hy F hF he)⟩
@@ -463,14 +465,15 @@ equivalence by Stacks 0457. -/
 @[stacks 0506 "the image of an open immersion is an open substack"]
 theorem exists_openSubstack_essImage (i : 𝒵 ⟶ 𝒳) (hi : IsOpenImmersion B S hS i) :
     ∃ U : OpenSubstack 𝒳,
-      U.property = (CatFiberedInGroupoids.homFunctor i.hom).essImage :=
+      U.property = (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage :=
   have hiImm : IsImmersion B S hS i :=
     ⟨hi.1, fun U y hy F hF he =>
       Space.isImmersion_of_isOpenImmersion B S hS (hi.2 U y hy F hF he)⟩
-  ⟨⟨(CatFiberedInGroupoids.homFunctor i.hom).essImage, inferInstance,
+  ⟨⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage, inferInstance,
     isAlgebraicStack_essImage i hiImm,
     isOpenImmersion_essImageInclusion i hi hiImm (isAlgebraicStack_essImage i hiImm)⟩, rfl⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

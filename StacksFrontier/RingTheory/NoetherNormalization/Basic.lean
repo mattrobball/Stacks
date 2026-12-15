@@ -53,6 +53,7 @@ a genuine natural number and `dim_x(X)` is finite.
 
 @[expose] public section
 
+namespace Stacks
 open Algebra
 
 /-- The Krull dimension of `X = Spec(S)` at the point corresponding to a prime ideal `q`:
@@ -416,19 +417,19 @@ are used by the substitution, and we fix `e 0 = 1` in the statement to encode
 `e_n = 1`. -/
 noncomputable def subst (n : ℕ) (e : Fin (n + 1) → ℕ) :
     MvPolynomial (Fin (n + 1)) R →ₐ[R] MvPolynomial (Fin (n + 1)) R :=
-  aeval (fun i => if i = 0 then (X 0 : MvPolynomial (Fin (n + 1)) R)
-                  else X i + (X 0) ^ (e i))
+  MvPolynomial.aeval (fun i => if i = 0 then (MvPolynomial.X 0 : MvPolynomial (Fin (n + 1)) R)
+                  else MvPolynomial.X i + (MvPolynomial.X 0) ^ (e i))
 
 /-- `subst` fixes the distinguished variable `X 0` (i.e. $\Phi_e(x_n) = x_n$). -/
 theorem subst_X_zero (n : ℕ) (e : Fin (n + 1) → ℕ) :
-    subst n e (X 0 : MvPolynomial (Fin (n + 1)) R) = X 0 := by
+    subst n e (MvPolynomial.X 0 : MvPolynomial (Fin (n + 1)) R) = MvPolynomial.X 0 := by
   simp [subst]
 
 /-- `subst` sends every non-distinguished variable `X i` to `X i + (X 0)^(e i)`
 (i.e. $\Phi_e(x_i) = x_i + x_n^{e_i}$ for $i < n$). -/
 theorem subst_X_ne_zero (n : ℕ) (e : Fin (n + 1) → ℕ) (i : Fin (n + 1))
     (hi : i ≠ 0) :
-    subst n e (X i : MvPolynomial (Fin (n + 1)) R) = X i + (X 0) ^ (e i) := by
+    subst n e (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R) = MvPolynomial.X i + (MvPolynomial.X 0) ^ (e i) := by
   simp [subst, hi]
 
 /-- Base-`M` representations are unique: if all coordinates of `g` and `h` are `< M` and
@@ -481,14 +482,14 @@ theorem psi_monomial {n : ℕ}
     (Ψ : MvPolynomial (Fin (n + 1)) R →ₐ[R] Polynomial (MvPolynomial (Fin n) R))
     (ν : Fin (n + 1) →₀ ℕ) (c : R) :
     Ψ (MvPolynomial.monomial ν c)
-      = Polynomial.C (MvPolynomial.C c) * ∏ i, (Ψ (X i)) ^ (ν i) := by
+      = Polynomial.C (MvPolynomial.C c) * ∏ i, (Ψ (MvPolynomial.X i)) ^ (ν i) := by
   have hC : Ψ (MvPolynomial.C c) = Polynomial.C (MvPolynomial.C c) := by
     simpa only [MvPolynomial.algebraMap_eq, Polynomial.algebraMap_apply] using Ψ.commutes c
   rw [MvPolynomial.monomial_eq, map_mul, hC]
   congr 1
   rw [Finsupp.prod, map_prod]
   simp only [map_pow]
-  rw [← Finsupp.prod_fintype (f := ν) (g := fun i e => Ψ (X i) ^ e)
+  rw [← Finsupp.prod_fintype (f := ν) (g := fun i e => Ψ (MvPolynomial.X i) ^ e)
       (fun i => by simp)]
   rfl
 
@@ -579,8 +580,8 @@ theorem exists_natDegree_leadingCoeff_subst_of_injOn
     ∃ (d : ℕ) (a : R),
       (∃ ν ∈ g.support, a = g.coeff ν) ∧
       0 < d ∧
-      (finSuccEquiv R n (subst n e g)).natDegree = d ∧
-      (finSuccEquiv R n (subst n e g)).leadingCoeff = MvPolynomial.C a := by
+      (MvPolynomial.finSuccEquiv R n (subst n e g)).natDegree = d ∧
+      (MvPolynomial.finSuccEquiv R n (subst n e g)).leadingCoeff = MvPolynomial.C a := by
   classical
   have hg0 : g ≠ 0 := by
     rintro rfl; exact hg ⟨0, by simp⟩
@@ -595,22 +596,22 @@ theorem exists_natDegree_leadingCoeff_subst_of_injOn
   set D : (Fin (n + 1) →₀ ℕ) → ℕ := fun ν => ∑ i, e i * ν i with hD
   set Ψ : MvPolynomial (Fin (n + 1)) R →ₐ[R]
       Polynomial (MvPolynomial (Fin n) R) :=
-    (finSuccEquiv R n).toAlgHom.comp (subst n e) with hΨ
-  have hΨX0 : Ψ (X 0) = Polynomial.X := by
-    change (finSuccEquiv R n) (subst n e (X 0 : MvPolynomial (Fin (n + 1)) R))
+    (MvPolynomial.finSuccEquiv R n).toAlgHom.comp (subst n e) with hΨ
+  have hΨX0 : Ψ (MvPolynomial.X 0) = Polynomial.X := by
+    change (MvPolynomial.finSuccEquiv R n) (subst n e (MvPolynomial.X 0 : MvPolynomial (Fin (n + 1)) R))
         = Polynomial.X
     rw [subst_X_zero]
     exact finSuccEquiv_X_zero
   have hΨXsucc : ∀ j : Fin n,
-      Ψ (X j.succ) = Polynomial.C (MvPolynomial.X j) + Polynomial.X ^ (e j.succ) := by
+      Ψ (MvPolynomial.X j.succ) = Polynomial.C (MvPolynomial.X j) + Polynomial.X ^ (e j.succ) := by
     intro j
     have hne : (j.succ : Fin (n + 1)) ≠ 0 := Fin.succ_ne_zero j
-    change (finSuccEquiv R n) (subst n e (X j.succ))
+    change (MvPolynomial.finSuccEquiv R n) (subst n e (MvPolynomial.X j.succ))
         = Polynomial.C (MvPolynomial.X j) + Polynomial.X ^ (e j.succ)
     rw [subst_X_ne_zero n e j.succ hne, map_add, map_pow,
       finSuccEquiv_X_succ, finSuccEquiv_X_zero]
   have hΨX_monic_deg : ∀ i : Fin (n + 1),
-      (Ψ (X i)).Monic ∧ (Ψ (X i)).natDegree = e i := by
+      (Ψ (MvPolynomial.X i)).Monic ∧ (Ψ (MvPolynomial.X i)).natDegree = e i := by
     intro i
     refine Fin.cases ?_ ?_ i
     · rw [hΨX0, he0]
@@ -631,11 +632,11 @@ theorem exists_natDegree_leadingCoeff_subst_of_injOn
         rw [add_comm]; exact hmonicXpow.add_of_left hdegC
       refine ⟨hmonic, ?_⟩
       rw [add_comm, Polynomial.natDegree_add_eq_left_of_degree_lt hdegC, natDegree_X_pow]
-  have hΨX_monic : ∀ i : Fin (n + 1), (Ψ (X i)).Monic := fun i => (hΨX_monic_deg i).left
-  have hΨX_deg : ∀ i : Fin (n + 1), (Ψ (X i)).natDegree = e i :=
+  have hΨX_monic : ∀ i : Fin (n + 1), (Ψ (MvPolynomial.X i)).Monic := fun i => (hΨX_monic_deg i).left
+  have hΨX_deg : ∀ i : Fin (n + 1), (Ψ (MvPolynomial.X i)).natDegree = e i :=
     fun i => (hΨX_monic_deg i).right
   set P : (Fin (n + 1) →₀ ℕ) → Polynomial (MvPolynomial (Fin n) R) :=
-    fun ν => ∏ i, (Ψ (X i)) ^ (ν i) with hP
+    fun ν => ∏ i, (Ψ (MvPolynomial.X i)) ^ (ν i) with hP
   have hP_monic : ∀ ν, (P ν).Monic := fun ν =>
     monic_prod_of_monic _ _ fun i _ => (hΨX_monic i).pow _
   have hP_deg : ∀ ν, (P ν).natDegree = D ν := by
@@ -708,8 +709,8 @@ theorem exists_substitution_with_constant_leadingCoeff_of_nonconstant
       e 0 = 1 ∧
       (∃ ν ∈ g.support, a = g.coeff ν) ∧
       0 < d ∧
-      (finSuccEquiv R n (subst n e g)).natDegree = d ∧
-      (finSuccEquiv R n (subst n e g)).leadingCoeff = MvPolynomial.C a := by
+      (MvPolynomial.finSuccEquiv R n (subst n e g)).natDegree = d ∧
+      (MvPolynomial.finSuccEquiv R n (subst n e g)).leadingCoeff = MvPolynomial.C a := by
   obtain ⟨e, he0, he1, hinj⟩ := supporting_lemma_normalized n g.support
   obtain ⟨d, a, h⟩ := exists_natDegree_leadingCoeff_subst_of_injOn n g hg e he0 he1 hinj
   exact ⟨e, d, a, he0, h⟩
@@ -755,7 +756,7 @@ theorem eventuallyRapid_pos_injOn (k : ℕ) (N : Finset (Fin (k + 1) → ℕ)) :
         (N : Set (Fin (k + 1) → ℕ)) := by
   induction k with
   | zero =>
-    refine ⟨fun i => i.elim0, fun ν _ ν' _ h => funext fun i => ?_⟩
+    refine ⟨fun i => i.elim0, fun ν _ ν' _ h => _root_.funext fun i => ?_⟩
     fin_cases i
     simpa using h
   | succ k ih =>
@@ -811,8 +812,8 @@ theorem eventuallyRapid_subst_constant_leadingCoeff_of_nonconstant
     EventuallyRapid n fun e' => ∃ (d : ℕ) (a : R),
       (∃ ν ∈ g.support, a = g.coeff ν) ∧
       0 < d ∧
-      (finSuccEquiv R n (subst n (Fin.cons 1 e') g)).natDegree = d ∧
-      (finSuccEquiv R n (subst n (Fin.cons 1 e') g)).leadingCoeff = MvPolynomial.C a := by
+      (MvPolynomial.finSuccEquiv R n (subst n (Fin.cons 1 e') g)).natDegree = d ∧
+      (MvPolynomial.finSuccEquiv R n (subst n (Fin.cons 1 e') g)).leadingCoeff = MvPolynomial.C a := by
   classical
   refine (eventuallyRapid_pos_injOn n (g.support.image (⇑))).mono fun e' ⟨hpos, hinj⟩ => ?_
   refine exists_natDegree_leadingCoeff_subst_of_injOn n g hg _ (Fin.cons_zero _ _)
@@ -823,3 +824,6 @@ theorem eventuallyRapid_subst_constant_leadingCoeff_of_nonconstant
   · exact DFunLike.coe_injective
       (hinj (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hν))
         (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hν')) h)
+end
+end
+end Stacks

@@ -70,17 +70,19 @@ faithfulness of the inclusion.
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y X' Y' : AlgebraicSpaces B S hS}
 
@@ -108,12 +110,12 @@ quasi-coherent by Stacks 03GA. -/
 being membership of the relative flat locus of Stacks 0DLR"]
 theorem mem_flatLocus_modulePullback_of_mem_flatLocus {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
     {g : Y' ⟶ Y} (sq : IsPullback g'.hom f'.hom f.hom g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (x' : points B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (x' : points B S
         hS X'.obj)
     (hx : pointsMap B S hS X'.obj g'.hom x' ∈ flatLocus B S hS X.property f.hom F) :
     x' ∈ flatLocus B S hS X'.property f'.hom ((modulePullback B S hS g').obj F) := by
   have hcat : IsPullback g' f' f g := IsPullback.of_map_of_faithful (F := ObjectProperty.ι _) sq
-  have : ((modulePullback B S hS g').obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F
       inferInstance
   obtain ⟨xbar, hxbar⟩ := exists_geometricRepresentative B S hS X'.obj x'
@@ -148,13 +150,13 @@ quasi-coherent by Stacks 03GA. -/
 being membership of the relative flat locus of Stacks 0DLR"]
 theorem mem_flatLocus_of_mem_flatLocus_modulePullback {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
     {g : Y' ⟶ Y} (sq : IsPullback g'.hom f'.hom f.hom g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (x' : points B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (x' : points B S
         hS X'.obj)
     (hg : IsFlatAt B S hS g.hom (pointsMap B S hS X'.obj f'.hom x'))
     (hx : x' ∈ flatLocus B S hS X'.property f'.hom ((modulePullback B S hS g').obj F)) :
     pointsMap B S hS X'.obj g'.hom x' ∈ flatLocus B S hS X.property f.hom F := by
   have hcat : IsPullback g' f' f g := IsPullback.of_map_of_faithful (F := ObjectProperty.ι _) sq
-  have : ((modulePullback B S hS g').obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F
       inferInstance
   obtain ⟨xbar, hxbar⟩ := exists_geometricRepresentative B S hS X'.obj x'
@@ -201,7 +203,7 @@ and the final assertion, for a quasi-coherent module"]
 theorem isFlatOverAtPoint_baseChange {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     {f : X ⟶ Y} {g : Y' ⟶ Y} (hpb : IsPullback g' f' f g) (F : Modules.{u, u} B S hS X.obj
         X.property)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     (∀ x' : points B S hS X'.obj,
         IsFlatOverAtPoint B S hS X.property f.hom F (pointsMap B S hS X'.obj g'.hom x') →
           IsFlatOverAtPoint B S hS X'.property f'.hom ((modulePullback B S hS g').obj F) x') ∧
@@ -210,7 +212,7 @@ theorem isFlatOverAtPoint_baseChange {g' : X' ⟶ X} {f' : X' ⟶ Y'}
           IsFlatOverAtPoint B S hS X.property f.hom F (pointsMap B S hS X'.obj g'.hom x')) ∧
       (IsFlatOver B S hS X.property f.hom F →
         IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS g').obj F)) := by
-  have : ((modulePullback B S hS g').obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F inferInstance
   refine ⟨fun x' hx => ?_, fun x' hg hx => ?_, isFlatOver_modulePullback B S hS hpb F⟩
   · obtain ⟨xbar, rfl⟩ := exists_geometricRepresentative B S hS X'.obj x'
@@ -227,3 +229,4 @@ theorem isFlatOverAtPoint_baseChange {g' : X' ⟶ X} {f' : X' ⟶ Y'}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

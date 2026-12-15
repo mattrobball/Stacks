@@ -80,6 +80,7 @@ contains the final scheme, is the one the library's notion of a Noetherian algeb
 * [Stacks Project, Tag 0658](https://stacks.math.columbia.edu/tag/0658)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -94,11 +95,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -106,14 +108,14 @@ attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjec
 
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
 /-- Over a Noetherian ring, an object of finite Tor dimension with finite cohomology modules is
 perfect (Stacks 066E and 0658). -/
-theorem _root_.StacksDraft.Perfect.isPerfect_of_hasFiniteTorDimensionCanonical_of_moduleFinite
+theorem _root_.Stacks.StacksDraft.Perfect.isPerfect_of_hasFiniteTorDimensionCanonical_of_moduleFinite
     {R : Type u} [CommRing R] [IsNoetherianRing R] (K : DerivedCategory (ModuleCat.{u} R))
     (hTor : StacksDraft.TorAmplitude.HasFiniteTorDimensionCanonical R K)
     (hfin : ∀ i : ℤ,
@@ -148,7 +150,7 @@ theorem hasProperSupport_of_isCoherent_of_isProper {X Y : AlgebraicSpaces B S hS
 /-- Over an affine object `U`, the derived sections of a quasi-coherent object with coherent
 cohomology sheaves have finite cohomology modules. -/
 theorem moduleFinite_homology_representedAffineDerivedSections (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (K : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))
     (hKq : QcohDerived B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ K)
     (hK : ∀ i : ℤ, IsCoherent B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -168,8 +170,8 @@ theorem moduleFinite_homology_representedAffineDerivedSections (U : BigFppfOver 
 /-- Over an affine object `U`, the derived sections of `Rf_*E` have finite Tor dimension for `f`
 perfect with qcqs source and `E` perfect. -/
 theorem hasFiniteTorDimensionCanonical_representedAffineDerivedSections_of_isPerfect
-    (hZ : B.Contains (⊤_ Scheme.{u})) (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (U : BigFppfOver B S hS)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] {X : AlgebraicSpaces B S hS}
     (f : X ⟶ (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS))
     (hfPerfect : IsPerfect B S hS f.hom) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -193,7 +195,7 @@ theorem hasFiniteTorDimensionCanonical_representedAffineDerivedSections_of_isPer
       (RingedSite.IsPerfect.of_iso _ hE eI))
 
 /-- On a Noetherian algebraic space, a perfect object of `D(𝒪_X)` lies in `D^b_{Coh}`. -/
-theorem derivedCategoryBBounded_isCoherent_of_isPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem derivedCategoryBBounded_isCoherent_of_isPerfect (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXN : IsNoetherian B S hS hZ X.obj) (E : DerivedCategory
         (Modules.{u, u} B S hS X.obj X.property))
@@ -212,9 +214,9 @@ morphism of algebraic spaces and `E` a perfect object of `D(𝒪_X)`.  Then `Rf_
 `RΓ(U, Rf_*E)` is pseudo-coherent (Stacks 08GK) and of finite Tor dimension, hence perfect
 (Stacks 0658), and `Rf_*E` is its associated object. -/
 theorem isPerfect_derivedModulePushforward_of_isProper_of_isAffine
-    (hZ : B.Contains (⊤_ Scheme.{u})) (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    (hU : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (U : BigFppfOver B S hS)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (hU : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
     {X : AlgebraicSpaces B S hS}
     (f : X ⟶ (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS))
     (hfPerfect : IsPerfect B S hS f.hom) (hfProper : IsProper B S hS f.hom)
@@ -226,7 +228,7 @@ theorem isPerfect_derivedModulePushforward_of_isProper_of_isAffine
   let := additive_modulePushforward B S hS f
   let Y : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hYaff : IsAffineSpace B S hS Y.obj := isAffineSpace_yoneda B S hS U inferInstance
   have hYqc : IsQuasiCompactSpace B S hS Y.obj :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS U inferInstance
@@ -237,7 +239,7 @@ theorem isPerfect_derivedModulePushforward_of_isProper_of_isAffine
     isQuasiCompactSpace_of_isQuasiCompact B S hS Y.property hYqc f.hom hfqc
   have hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated_hom_of_isAffineSpace B S hS hZ f hfqs hYaff
-  have hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+  have hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_of_representable B S hS _ _ U (Iso.refl _) hU
   have hXN : IsNoetherian B S hS hZ X.obj :=
     ⟨hXqc, hXqs,
@@ -268,7 +270,7 @@ the derived direct image along the base change of `f` (Stacks 08GE), and the aff
 `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_of_isProper_of_isAffine`. -/
 @[stacks 0E4U]
 theorem isPerfect_derivedModulePushforward_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hY : IsNoetherian B S hS hZ Y.obj) (hfPerfect : IsPerfect B S hS f.hom)
     (hfProper : IsProper B S hS f.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
@@ -283,7 +285,7 @@ theorem isPerfect_derivedModulePushforward_of_isProper
     isPullback_chartBaseChangeInclusion B S hS f V
   have hc : IsEtale B S hS (chartToSpace B S hS Y V).hom := isEtale_chartToSpace B S hS Y V
   have hi : IsEtale B S hS i.hom := isEtale_chartBaseChangeInclusion B S hS f V
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) := hV
   have hg := isPerfect_derivedModulePushforward_of_isProper_of_isAffine B S hS hZ
     ((SmallEtale.toOver B S hS Y.obj).obj V) (isLocallyNoetherian_chartScheme B S hS Y hY.2.2 V) g
     (isPerfect_of_isPullback_of_isFlat B S hS inferInstance sq (isFlat_of_isEtale B S hS hc)
@@ -311,3 +313,5 @@ theorem isPerfect_derivedModulePushforward_of_isProper
     (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _).app _
 
 end AlgebraicGeometry.Space
+end
+end Stacks

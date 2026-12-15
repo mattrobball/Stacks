@@ -44,17 +44,19 @@ specify the canonical identifications.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Comparing iterated base change with direct base change -/
 
 section Comparison
 
-variable {S S' T : Scheme.{u}}
+variable {S S' T : AlgebraicGeometry.Scheme.{u}}
 
 /-- Two morphisms into a base change of `X` along `r` agree if they agree after composing with the
 first projection. -/
@@ -112,24 +114,24 @@ end Comparison
 section Descent
 
 variable {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D)
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- Two morphisms out of a stage of a cofiltered system into a scheme locally of finite type over
 the base, which agree after base change to the limit, agree at some later stage. This is the
 universe-independent form of
 `AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`. -/
 private lemma exists_hom_comp_eq_comp_of_locallyOfFiniteType_of_essentiallySmall (hc : IsLimit c)
-    {S X : Scheme.{u}} (t : D ⟶ (Functor.const I).obj S) (f : X ⟶ S) [LocallyOfFiniteType f]
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i : I, CompactSpace (D.obj i)]
+    {S X : AlgebraicGeometry.Scheme.{u}} (t : D ⟶ (Functor.const I).obj S) (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i : I, CompactSpace (D.obj i)]
     {i : I} (a b : D.obj i ⟶ X) (ha : t.app i = a ≫ f) (hb : t.app i = b ≫ f)
     (hab : c.π.app i ≫ a = c.π.app i ≫ b) :
     ∃ (j : I) (e : j ⟶ i), D.map e ≫ a = D.map e ≫ b := by
   let e := equivSmallModel.{u} I
   have : IsCofiltered (SmallModel.{u} I) := IsCofiltered.of_equivalence e
   have (j : SmallModel.{u} I) : CompactSpace ((e.inverse ⋙ D).obj j) := by dsimp; infer_instance
-  have {j k} (h : j ⟶ k) : IsAffineHom ((e.inverse ⋙ D).map h) := by dsimp; infer_instance
+  have {j k} (h : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((e.inverse ⋙ D).map h) := by dsimp; infer_instance
   let q := e.unitIso.inv.app i
-  obtain ⟨j, h, hh⟩ := Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
+  obtain ⟨j, h, hh⟩ := AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
     (e.inverse ⋙ D) (Functor.whiskerLeft e.inverse t) f (c.whisker e.inverse)
     ((Functor.Initial.isLimitWhiskerEquiv e.inverse c).symm hc)
     (D.map q ≫ a) (D.map q ≫ b)
@@ -138,14 +140,14 @@ private lemma exists_hom_comp_eq_comp_of_locallyOfFiniteType_of_essentiallySmall
     (by simpa using hab)
   exact ⟨e.inverse.obj j, e.inverse.map h ≫ q, by simpa using hh⟩
 
-variable [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i : I, CompactSpace (D.obj i)]
+variable [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i : I, CompactSpace (D.obj i)]
   [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 /-- The version of `AlgebraicGeometry.exists_morphism_after_baseChange` that asks of the source
 only that it be quasi-compact and quasi-separated over the stage. -/
 private theorem exists_morphism_after_baseChange_of_quasiCompact (hc : IsLimit c) (i : I)
-    (X Y : Over (D.obj i)) (hX : QuasiCompact X.hom) (hXqs : QuasiSeparated X.hom)
-    (hY : LocallyOfFinitePresentation Y.hom)
+    (X Y : Over (D.obj i)) (hX : AlgebraicGeometry.QuasiCompact X.hom) (hXqs : AlgebraicGeometry.QuasiSeparated X.hom)
+    (hY : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom)
     (f : (Over.pullback (c.π.app i)).obj X ⟶ (Over.pullback (c.π.app i)).obj Y) :
     ∃ (j : I) (e : j ⟶ i)
       (g : (Over.pullback (D.map e)).obj X ⟶ (Over.pullback (D.map e)).obj Y)
@@ -160,13 +162,13 @@ private theorem exists_morphism_after_baseChange_of_quasiCompact (hc : IsLimit c
           pullback.fst ((Over.pullback (D.map e)).obj Y).hom (c.π.app j) ≫
             pullback.fst Y.hom (D.map e) ∧
         α.hom ≫ f = (Over.pullback (c.π.app j)).map g ≫ β.hom := by
-  have : LocallyOfFinitePresentation Y.hom := hY
-  have : QuasiCompact X.hom := hX
-  have : QuasiSeparated X.hom := hXqs
-  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hY
+  have : AlgebraicGeometry.QuasiCompact X.hom := hX
+  have : AlgebraicGeometry.QuasiSeparated X.hom := hXqs
+  have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : QuasiSeparatedSpace X.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
   have : InitiallySmall.{u} (Over i) := initiallySmall_of_essentiallySmall _
-  have {j k : Over i} (e : j ⟶ k) : IsAffineHom ((baseChangeDiagram D i X).map e) :=
+  have {j k : Over i} (e : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i X).map e) :=
     isAffineHom_baseChangeDiagram_map D i X e
   have (j : Over i) : CompactSpace ((baseChangeDiagram D i X).obj j) :=
     compactSpace_baseChangeDiagram_obj D i X j
@@ -244,15 +246,15 @@ omit [∀ i : I, QuasiSeparatedSpace (D.obj i)] in
 that it be quasi-compact over the stage and of the target only that it be locally of finite
 type. -/
 private theorem eventually_eq_of_baseChange_eq_of_locallyOfFiniteType (hc : IsLimit c) (i : I)
-    (X Y : Over (D.obj i)) (hX : QuasiCompact X.hom) (hY : LocallyOfFiniteType Y.hom)
+    (X Y : Over (D.obj i)) (hX : AlgebraicGeometry.QuasiCompact X.hom) (hY : AlgebraicGeometry.LocallyOfFiniteType Y.hom)
     (f g : X ⟶ Y)
     (hfg : (Over.pullback (c.π.app i)).map f = (Over.pullback (c.π.app i)).map g) :
     ∃ (j : I) (e : j ⟶ i),
       (Over.pullback (D.map e)).map f = (Over.pullback (D.map e)).map g := by
-  have : LocallyOfFiniteType Y.hom := hY
-  have : QuasiCompact X.hom := hX
-  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have {j k : Over i} (e : j ⟶ k) : IsAffineHom ((baseChangeDiagram D i X).map e) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType Y.hom := hY
+  have : AlgebraicGeometry.QuasiCompact X.hom := hX
+  have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  have {j k : Over i} (e : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i X).map e) :=
     isAffineHom_baseChangeDiagram_map D i X e
   have (j : Over i) : CompactSpace ((baseChangeDiagram D i X).obj j) :=
     compactSpace_baseChangeDiagram_obj D i X j
@@ -301,8 +303,8 @@ descends after passing to a later stage of a cofiltered inverse system. -/
 @[stacks 01ZM "part (2)"]
 theorem exists_morphism_after_baseChange
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
@@ -328,8 +330,8 @@ inverse limit are equal after passing to a later stage. -/
 @[stacks 01ZM "part (3)"]
 theorem eventually_eq_of_baseChange_eq
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
@@ -337,8 +339,9 @@ theorem eventually_eq_of_baseChange_eq
     (hfg : (Over.pullback (c.π.app i)).map f = (Over.pullback (c.π.app i)).map g) :
     ∃ (j : I) (e : j ⟶ i),
       (Over.pullback (D.map e)).map f = (Over.pullback (D.map e)).map g := by
-  have : LocallyOfFinitePresentation Y.hom := hY.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hY.1
   exact eventually_eq_of_baseChange_eq_of_locallyOfFiniteType D c hc i X Y hX.2.1 inferInstance
     f g hfg
 
 end AlgebraicGeometry
+end Stacks

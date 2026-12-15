@@ -136,7 +136,7 @@ namespace Stacks.DerivedTensor.RingedSite
 
 open Stacks.SheafOfModules.DerivedMonoidal CochainComplex.KFlatBifunctor
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -176,7 +176,7 @@ instance commShift_rightUnitTrans :
     NatTrans.CommShift (rightUnitTrans X (canonicalDerivedTensorProduct X.O)) ℤ := by
   have := kFlatComplexQLeft_essSurj X.O
   have hc := commShift_comparisonRightFirst X.O (Stacks.SheafOfModules.isKFlat_single_unit X.O)
-  apply NatTrans.commShift_of_whiskerLeft
+  apply CategoryTheory.NatTrans.commShift_of_whiskerLeft
     (kFlatComplexQLeft (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O))
   rw [whiskerLeft_kFlatComplexQLeft_rightUnitTrans]
   infer_instance

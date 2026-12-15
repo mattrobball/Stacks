@@ -51,11 +51,13 @@ Stacks 084Q.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}}
 
@@ -64,17 +66,17 @@ infimum of the inverse images. -/
 theorem comap_iInf_of_isOpenImmersion {V : Scheme.{u}} (a : V ⟶ X) [IsOpenImmersion a]
     {ι : Type*} [Finite ι] (M : ι → X.IdealSheafData) :
     (⨅ i, M i).comap a = ⨅ i, (M i).comap a := by
-  refine IdealSheafData.ext (funext fun W => ?_)
-  simp only [ideal_comap_of_isOpenImmersion, ideal_iInf, iInf_apply, Ideal.comap_iInf]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun W => ?_)
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion, AlgebraicGeometry.Scheme.IdealSheafData.ideal_iInf, iInf_apply, Ideal.comap_iInf]
 
 /-- The direct image along `f` of an ideal sheaf, pulled back along an open immersion `a`, is
 the kernel of the base change of `I.subschemeι ≫ f` along `a`. -/
 theorem comap_map_eq_ker_pullback_snd {V Z : Scheme.{u}} (I : Z.IdealSheafData) (f : Z ⟶ X)
     [QuasiCompact (I.subschemeι ≫ f)] (a : V ⟶ X) [IsOpenImmersion a] :
     (I.map f).comap a = (pullback.snd (I.subschemeι ≫ f) a).ker := by
-  refine IdealSheafData.ext (funext fun W => ?_)
-  rw [ideal_comap_of_isOpenImmersion,
-    ker_ideal_of_isPullback_of_isOpenImmersion (I.subschemeι ≫ f) (pullback.snd _ a)
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun W => ?_)
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
+    AlgebraicGeometry.Scheme.ker_ideal_of_isPullback_of_isOpenImmersion (I.subschemeι ≫ f) (pullback.snd _ a)
       (pullback.fst _ a) a (IsPullback.of_hasPullback (I.subschemeι ≫ f) a).flip W]
   rfl
 
@@ -95,17 +97,17 @@ theorem le_comap_map_of_inf_le {Vi Vj : Scheme.{u}} (Ai : Vi ⟶ X) [IsOpenImmer
         ⟨pullback.fst (Ii.subschemeι ≫ Ai) Aj, pullback.condition⟩
     · exact (Subobject.mk_factors_iff _ _).2 ⟨pullback.snd (Ii.subschemeι ≫ Ai) Aj, rfl⟩
   obtain ⟨g₀, hg₀⟩ := (Subobject.mk_factors_iff _ _).1 hf
-  let g : pullback (Ii.subschemeι ≫ Ai) Aj ⟶ Ij.subscheme := g₀
+  let g : Limits.pullback (Ii.subschemeι ≫ Ai) Aj ⟶ Ij.subscheme := g₀
   have hg : g ≫ Ij.subschemeι ≫ Aj = pullback.snd (Ii.subschemeι ≫ Ai) Aj ≫ Aj := hg₀
   have hg' : g ≫ Ij.subschemeι = pullback.snd (Ii.subschemeι ≫ Ai) Aj :=
     (cancel_mono Aj).1 (by rw [Category.assoc]; exact hg)
   rw [← hg']
   calc Ij = Ij.subschemeι.ker := Ij.ker_subschemeι.symm
-    _ ≤ (g ≫ Ij.subschemeι).ker := Hom.le_ker_comp g _
+    _ ≤ (g ≫ Ij.subschemeι).ker := AlgebraicGeometry.Scheme.Hom.le_ker_comp g _
 
 /-- A finite supremum of finite type ideal sheaves is of finite type. -/
 theorem isFiniteType_iSup {ι : Type*} [Finite ι] (J : ι → X.IdealSheafData)
-    (hJ : ∀ i, (J i).IsFiniteType) : (⨆ i, J i).IsFiniteType := by
+    (hJ : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (J i))) : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (⨆ i, J i)) := by
   classical
   have := Fintype.ofFinite ι
   rw [← Finset.sup_univ_eq_iSup]
@@ -128,18 +130,18 @@ theorem inf_mk_eq_mk_comap {V : Scheme.{u}} (J : X.IdealSheafData) (a : V ⟶ X)
       rw [Category.assoc, Subobject.underlyingIso_hom_comp_eq_mk, Subobject.factorThru_arrow]
     have key : (pullback.lift v u (hv.trans hu.symm) ≫ (J.comapIso a).inv) ≫
         (J.comap a).subschemeι ≫ a = P.arrow := by
-      rw [Category.assoc, comapIso_inv_subschemeι_assoc, pullback.lift_fst_assoc, hv]
+      rw [Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι_assoc, pullback.lift_fst_assoc, hv]
     exact (Subobject.mk_factors_iff _ _).2 ⟨_, key⟩
   · exact Subobject.mk_le_mk_of_comm ((J.comapIso a).hom ≫ pullback.snd a J.subschemeι)
-      (by rw [Category.assoc, ← pullback.condition, comapIso_hom_fst_assoc])
+      (by rw [Category.assoc, ← pullback.condition, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst_assoc])
   · exact Subobject.mk_le_mk_of_comm _ rfl
 
 /-- Two monomorphisms defining the same subobject have the same kernel. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.ker_eq_of_mk_eq {Z₁ Z₂ : Scheme.{u}} {f : Z₁ ⟶ X}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ker_eq_of_mk_eq {Z₁ Z₂ : Scheme.{u}} {f : Z₁ ⟶ X}
     {g : Z₂ ⟶ X} [Mono f] [Mono g] (h : Subobject.mk f = Subobject.mk g) : f.ker = g.ker := by
   refine le_antisymm ?_ ?_
-  · rw [← Subobject.ofMkLEMk_comp h.ge]; exact Hom.le_ker_comp _ _
-  · rw [← Subobject.ofMkLEMk_comp h.le]; exact Hom.le_ker_comp _ _
+  · rw [← Subobject.ofMkLEMk_comp h.ge]; exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+  · rw [← Subobject.ofMkLEMk_comp h.le]; exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 variable [IsAffine X]
 
@@ -157,15 +159,15 @@ type `J ≤ K` by `Stacks.FiniteTypeIdealSheaf.exists_isFiniteType_le_forall_mem
 @[ega "II 8.10.6" "special case"]
 theorem exists_isFiniteType_comap_eq {ι : Type*} [Finite ι] {V : ι → Scheme.{u}}
     (A : ∀ i, V i ⟶ X) [∀ i, IsOpenImmersion (A i)] [∀ i, CompactSpace (V i)]
-    (I : ∀ i, (V i).IdealSheafData) (hI : ∀ i, (I i).IsFiniteType)
+    (I : ∀ i, (V i).IdealSheafData) (hI : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I i)))
     (hcompat : ∀ i j, Subobject.mk ((I i).subschemeι ≫ A i) ⊓ Subobject.mk (A j) =
       Subobject.mk ((I j).subschemeι ≫ A j) ⊓ Subobject.mk (A i)) :
-    ∃ J : X.IdealSheafData, J.IsFiniteType ∧ ∀ i, J.comap (A i) = I i := by
+    ∃ J : X.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ ∀ i, J.comap (A i) = I i := by
   classical
   set K : X.IdealSheafData := ⨅ i, (I i).map (A i) with hKdef
   have hK : ∀ j, K.comap (A j) = I j := by
     intro j
-    refine le_antisymm ((comap_mono (A j) (iInf_le _ j)).trans (comap_map_le _ _)) ?_
+    refine le_antisymm ((AlgebraicGeometry.Scheme.IdealSheafData.comap_mono (A j) (iInf_le _ j)).trans (AlgebraicGeometry.Scheme.IdealSheafData.comap_map_le _ _)) ?_
     rw [hKdef, comap_iInf_of_isOpenImmersion]
     refine le_iInf fun i => le_comap_map_of_inf_le (A i) (A j) (I i) (I j) ?_
     rw [hcompat i j]
@@ -182,12 +184,12 @@ theorem exists_isFiniteType_comap_eq {ι : Type*} [Finite ι] {V : ι → Scheme
     intro i w
     have h2 : K.ideal (W' i w) = ((I i).ideal w.val).map
         ((A i).appIso (w.val : (V i).affineOpens)).inv.hom := by
-      rw [← hK i, ideal_comap_of_isOpenImmersion K (A i) w.val, Ideal.map_comap_of_surjective]
+      rw [← hK i, AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion K (A i) w.val, Ideal.map_comap_of_surjective]
       exact (ConcreteCategory.bijective_of_isIso
         ((A i).appIso (w.val : (V i).affineOpens)).inv).2
     rw [h2]
     exact (hI i w.val).map _
-  have hcap : ∀ i (w : σ i), ∃ J : X.IdealSheafData, J.IsFiniteType ∧ J ≤ K ∧
+  have hcap : ∀ i (w : σ i), ∃ J : X.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K ∧
       K.ideal (W' i w) ≤ J.ideal (W' i w) := by
     intro i w
     obtain ⟨s, hs⟩ := hKfg i w
@@ -200,10 +202,10 @@ theorem exists_isFiniteType_comap_eq {ι : Type*} [Finite ι] {V : ι → Scheme
   refine ⟨⨆ p : (Σ i, σ i), Jf p.1 p.2, isFiniteType_iSup _ fun p => hJfft p.1 p.2, ?_⟩
   have hJK : (⨆ p : (Σ i, σ i), Jf p.1 p.2) ≤ K := iSup_le fun p => hJfK p.1 p.2
   intro i
-  refine le_antisymm ((comap_mono (A i) hJK).trans (hK i).le) ?_
+  refine le_antisymm ((AlgebraicGeometry.Scheme.IdealSheafData.comap_mono (A i) hJK).trans (hK i).le) ?_
   rw [← hK i]
-  refine le_of_iSup_eq_top (fun w : σ i => w.val) (hσ i) fun w => ?_
-  rw [ideal_comap_of_isOpenImmersion, ideal_comap_of_isOpenImmersion]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top (fun w : σ i => w.val) (hσ i) fun w => ?_
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion, AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion]
   refine Ideal.comap_mono ((hJfW i w).trans ?_)
   exact (le_iSup (fun p : (Σ i, σ i) => Jf p.1 p.2) ⟨i, w⟩) (W' i w)
 
@@ -319,7 +321,7 @@ theorem exists_isFiniteType_preimage_eq_subschemePoints {Y : (BigFppfOver B S hS
     (hTf : IsFinitePresentation B S hS (T.preimage U.ι).ι) :
     ∃ (V : Scheme.{u}) (A : V ⟶ (BigFppfOver.toScheme B S hS).obj T₀)
       (_ : AlgebraicGeometry.IsOpenImmersion A) (_ : CompactSpace V) (I : V.IdealSheafData),
-      I.IsFiniteType ∧ U.preimage φ = subschemePoints B S hS (Subobject.mk A) ∧
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) ∧ U.preimage φ = subschemePoints B S hS (Subobject.mk A) ∧
         T.preimage φ = subschemePoints B S hS (Subobject.mk (I.subschemeι ≫ A)) := by
   let F := BigFppfOver.toScheme B S hS
   let r := hU.2.rep
@@ -330,7 +332,7 @@ theorem exists_isFiniteType_preimage_eq_subschemePoints {Y : (BigFppfOver B S hS
   have : AlgebraicGeometry.IsClosedImmersion (F.map (c.snd b)) := hTc.2.property_snd b
   have : CompactSpace (F.obj (r.pullback φ)) := compactSpace_of_isQuasiCompactSpace_yoneda_obj
     B S hS (isQuasiCompactSpace_of_iso B S hS (asIso b).symm hUqc)
-  have hfg : (F.map (c.snd b)).ker.IsFiniteType := fun A =>
+  have hfg : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (F.map (c.snd b)).ker) := fun A =>
     fg_ideal_ker_rep_snd_of_isFinitePresentation B S hS
       (Z := ⟨(T.preimage U.ι).toFunctor, hTc.1⟩) (X := ⟨U.toFunctor, hU.1⟩)
       (ObjectProperty.homMk (T.preimage U.ι).ι) hTc.2 hTf
@@ -355,7 +357,7 @@ of `T₀`, a finite type ideal sheaf `J` on `X₀` restricting to `I i` on open 
 of the closed subscheme cut out by `I i`. -/
 theorem exists_closedSubspace_of_isFiniteType {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) {T₀ : BigFppfOver B S hS} (e : Y ≅ yoneda.obj T₀)
-    {J : ((BigFppfOver.toScheme B S hS).obj T₀).IdealSheafData} (hJ : J.IsFiniteType)
+    {J : ((BigFppfOver.toScheme B S hS).obj T₀).IdealSheafData} (hJ : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J))
     {ι : Type*} (U T : ι → Subfunctor Y) {V : ι → Scheme.{u}}
     (A : ∀ i, V i ⟶ (BigFppfOver.toScheme B S hS).obj T₀)
     [∀ i, AlgebraicGeometry.IsOpenImmersion (A i)] (I : ∀ i, (V i).IdealSheafData)
@@ -380,7 +382,7 @@ theorem exists_closedSubspace_of_isFiniteType {Y : (BigFppfOver B S hS)ᵒᵖ �
   let T' := T'₀.preimage e.hom
   have hT'φ : T'.preimage e.inv = T'₀ := by
     simp only [T', ← Subfunctor.preimage_comp, e.inv_hom_id, Subfunctor.preimage_id]
-  have hpb := Subfunctor.isPullback_preimage e.hom T'₀
+  have hpb := CategoryTheory.Subfunctor.isPullback_preimage e.hom T'₀
   have hT'c : IsClosedSubspace B S hS T' := by
     have : IsIso (T'₀.fromPreimage e.hom) := hpb.isIso_fst_of_isIso
     exact ⟨isAlgebraicSpace_of_iso B S hS (asIso (T'₀.fromPreimage e.hom)).symm hT'₀c.1,
@@ -449,3 +451,4 @@ theorem exists_closedSubspace_extension_of_isAffineSpace
   exact exists_closedSubspace_of_isFiniteType B S hS hY e hJft U T A I hJ hUpts hTpts
 
 end AlgebraicGeometry.Space
+end Stacks

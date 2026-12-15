@@ -47,36 +47,38 @@ the smooth group schemes over an algebraically closed field.
 * [Stacks Project, Tag 0B7R](https://stacks.math.columbia.edu/tag/0B7R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
 /-- A scheme locally of finite type and quasi-compact over a field is Noetherian. -/
-theorem isNoetherian_of_locallyOfFiniteType_over_field {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f] [QuasiCompact f] :
-    IsNoetherian X :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+theorem isNoetherian_of_locallyOfFiniteType_over_field {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.IsNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
 
 /-- On a scheme over a field of characteristic `p`, the natural number `p` vanishes in the global
 sections. -/
-theorem natCast_eq_zero_sectionsTop_of_charP {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) (p : ℕ) [CharP k p] : (p : Γ(X, ⊤)) = 0 := by
-  rw [← map_natCast ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop).hom p,
+theorem natCast_eq_zero_sectionsTop_of_charP {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (p : ℕ) [CharP k p] : (p : Γ(X, ⊤)) = 0 := by
+  rw [← map_natCast ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop).hom p,
     CharP.cast_eq_zero, map_zero]
 
 /-- An algebraic group scheme over a field is quasi-projective over that field exactly when its
 underlying scheme carries an ample invertible sheaf. -/
 theorem isQuasiProjective_groupScheme_iff_exists_isAmple
-    (G : Grp (Over (Spec (CommRingCat.of k)))) [LocallyOfFiniteType G.X.hom]
-    [QuasiCompact G.X.hom] :
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) [AlgebraicGeometry.LocallyOfFiniteType G.X.hom]
+    [AlgebraicGeometry.QuasiCompact G.X.hom] :
     IsQuasiProjective G.X.hom ↔
       ∃ M : G.X.left.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
           G.X.left.toRingedSpace.presheaf
@@ -88,20 +90,20 @@ theorem isQuasiProjective_groupScheme_iff_exists_isAmple
     exact ⟨M, hM, Scheme.Modules.isAmple_of_isRelativelyAmple G.X.hom M hrel⟩
   · obtain ⟨M, hM, hamp⟩ := h
     have := hM
-    exact IsQuasiProjective.mk' ‹LocallyOfFiniteType G.X.hom› M
+    exact IsQuasiProjective.mk' ‹AlgebraicGeometry.LocallyOfFiniteType G.X.hom› M
       (Scheme.Modules.isRelativelyAmple_of_isAmple G.X.hom M hamp)
 
 /-- Over a perfect field an algebraic group scheme carries an ample invertible sheaf as soon as
 every smooth algebraic group scheme over that field does. -/
 theorem exists_isAmple_of_groupScheme_of_smooth_case [PerfectField k]
-    (hSmooth : ∀ H : Grp (Over (Spec (CommRingCat.of k))), LocallyOfFiniteType H.X.hom →
-      QuasiCompact H.X.hom → Smooth H.X.hom →
+    (hSmooth : ∀ H : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k))), AlgebraicGeometry.LocallyOfFiniteType H.X.hom →
+      AlgebraicGeometry.QuasiCompact H.X.hom → AlgebraicGeometry.Smooth H.X.hom →
       ∃ M : H.X.left.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
           H.X.left.toRingedSpace.presheaf
           (structureSheafRing H.X.left.toRingedSpace).property M,
         Scheme.Modules.IsAmple H.X.left M)
-    (G : Grp (Over (Spec (CommRingCat.of k)))) [LocallyOfFiniteType G.X.hom]
-    [QuasiCompact G.X.hom] :
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) [AlgebraicGeometry.LocallyOfFiniteType G.X.hom]
+    [AlgebraicGeometry.QuasiCompact G.X.hom] :
     ∃ M : G.X.left.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         G.X.left.toRingedSpace.presheaf
         (structureSheafRing G.X.left.toRingedSpace).property M,
@@ -109,24 +111,24 @@ theorem exists_isAmple_of_groupScheme_of_smooth_case [PerfectField k]
   have : GrpObj (Over.mk G.X.hom) := inferInstanceAs (GrpObj G.X)
   rcases CharP.char_is_prime_or_zero k (ringChar k) with hp | hp
   · obtain ⟨H, e, -⟩ := exists_closedSubgroupScheme_reduction G
-    set I := Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds G.X.left)
+    set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds G.X.left)
     have hw : e.hom.left ≫ H.carrier.X.hom = I.subschemeι ≫ G.X.hom := e.hom.w
     have hiso : IsIso e.hom.left :=
       inferInstanceAs (IsIso ((Over.forget _).mapIso e).hom)
     have hhom : inv e.hom.left ≫ I.subschemeι ≫ G.X.hom = H.carrier.X.hom :=
       (IsIso.inv_comp_eq _).mpr hw.symm
-    have hft : LocallyOfFiniteType (inv e.hom.left ≫ I.subschemeι ≫ G.X.hom) := inferInstance
-    have hqc : QuasiCompact (inv e.hom.left ≫ I.subschemeι ≫ G.X.hom) := inferInstance
+    have hft : AlgebraicGeometry.LocallyOfFiniteType (inv e.hom.left ≫ I.subschemeι ≫ G.X.hom) := inferInstance
+    have hqc : AlgebraicGeometry.QuasiCompact (inv e.hom.left ≫ I.subschemeι ≫ G.X.hom) := inferInstance
     rw [hhom] at hft hqc
-    have hred : IsReduced (Over.mk (I.subschemeι ≫ G.X.hom)).left :=
+    have hred : AlgebraicGeometry.IsReduced (Over.mk (I.subschemeι ≫ G.X.hom)).left :=
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-    have : IsReduced H.carrier.X.left := isReduced_of_isOpenImmersion (inv e.hom.left)
+    have : AlgebraicGeometry.IsReduced H.carrier.X.left := AlgebraicGeometry.isReduced_of_isOpenImmersion (inv e.hom.left)
     have : GrpObj (Over.mk H.carrier.X.hom) := inferInstanceAs (GrpObj H.carrier.X)
     obtain ⟨N, hN, hampN⟩ := hSmooth H.carrier hft hqc
       (smooth_of_isReduced_groupScheme_of_perfectField k H.carrier.X.left H.carrier.X.hom)
     obtain ⟨N', hN', hampN'⟩ :=
       Scheme.Modules.exists_isAmple_of_isIso e.hom.left ⟨N, hN, hampN⟩
-    have : IsNoetherian G.X.left :=
+    have : AlgebraicGeometry.IsNoetherian G.X.left :=
       isNoetherian_of_locallyOfFiniteType_over_field G.X.hom
     have hNB : Stacks.Ample.IsInvertibleModule _ N' := hN'
     have := ringChar.charP k
@@ -141,20 +143,20 @@ theorem exists_isAmple_of_groupScheme_of_smooth_case [PerfectField k]
 /-- A smooth algebraic group scheme over an algebraically closed field carries an ample invertible
 sheaf. -/
 theorem exists_isAmple_of_smooth_of_isAlgClosed (K : Type u) [Field K] [IsAlgClosed K]
-    (H : Grp (Over (Spec (CommRingCat.of K)))) [LocallyOfFiniteType H.X.hom]
-    [QuasiCompact H.X.hom] [Smooth H.X.hom] :
+    (H : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of K)))) [AlgebraicGeometry.LocallyOfFiniteType H.X.hom]
+    [AlgebraicGeometry.QuasiCompact H.X.hom] [AlgebraicGeometry.Smooth H.X.hom] :
     ∃ M : H.X.left.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         H.X.left.toRingedSpace.presheaf
         (structureSheafRing H.X.left.toRingedSpace).property M,
       Scheme.Modules.IsAmple H.X.left M := by
   have : IsNormal H.X.left := isNormal_of_smooth_over_field H.X.hom
   let H₀ := (identityComponent K H).carrier
-  have : LocallyOfFiniteType H₀.X.hom := locallyOfFiniteType_identityComponent H
-  have : QuasiCompact H₀.X.hom := quasiCompact_identityComponent H
-  have : Smooth H₀.X.hom := smooth_identityComponent H
-  have : GeometricallyIrreducible H₀.X.hom := identityComponent_geometricallyIrreducible K H
+  have : AlgebraicGeometry.LocallyOfFiniteType H₀.X.hom := locallyOfFiniteType_identityComponent H
+  have : AlgebraicGeometry.QuasiCompact H₀.X.hom := quasiCompact_identityComponent H
+  have : AlgebraicGeometry.Smooth H₀.X.hom := smooth_identityComponent H
+  have : AlgebraicGeometry.GeometricallyIrreducible H₀.X.hom := identityComponent_geometricallyIrreducible K H
   have : IrreducibleSpace H₀.X.left :=
-    GeometricallyIrreducible.irreducibleSpace_of_subsingleton H₀.X.hom
+    AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton H₀.X.hom
   obtain ⟨M, hM, hamp⟩ := exists_isAmple_of_smooth_of_irreducibleSpace K H₀
   have h₀ : IsQuasiProjective H₀.X.hom :=
     (isQuasiProjective_groupScheme_iff_exists_isAmple H₀).mpr
@@ -166,20 +168,20 @@ theorem exists_isAmple_of_smooth_of_isAlgClosed (K : Type u) [Field K] [IsAlgClo
 over `k`. -/
 @[stacks 0BF7, sga "3 VIB 5.5" "special case"]
 theorem isQuasiProjective_of_groupScheme_over_field
-    (G : Grp (Over (Spec (CommRingCat.of k)))) [LocallyOfFiniteType G.X.hom]
-    [QuasiCompact G.X.hom] :
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) [AlgebraicGeometry.LocallyOfFiniteType G.X.hom]
+    [AlgebraicGeometry.QuasiCompact G.X.hom] :
     IsQuasiProjective G.X.hom := by
   have : GrpObj (Over.mk G.X.hom) := inferInstanceAs (GrpObj G.X)
   set K := AlgebraicClosure k
-  set g : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k K))
+  set g : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   have hgrp : GrpObj (Over.mk (pullback.snd G.X.hom g)) := Over.grpObjMkPullbackSnd
-  set GK : Grp (Over (Spec (CommRingCat.of K))) :=
+  set GK : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of K))) :=
     Grp.mk (Over.mk (pullback.snd G.X.hom g))
-  have hft : LocallyOfFiniteType GK.X.hom :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd G.X.hom g))
-  have hqc : QuasiCompact GK.X.hom :=
-    inferInstanceAs (QuasiCompact (pullback.snd G.X.hom g))
+  have hft : AlgebraicGeometry.LocallyOfFiniteType GK.X.hom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd G.X.hom g))
+  have hqc : AlgebraicGeometry.QuasiCompact GK.X.hom :=
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.snd G.X.hom g))
   have hampK := exists_isAmple_of_groupScheme_of_smooth_case
     (fun H _ _ _ => exists_isAmple_of_smooth_of_isAlgClosed K H) GK
   rw [isQuasiProjective_groupScheme_iff_exists_isAmple G]
@@ -189,3 +191,4 @@ theorem isQuasiProjective_of_groupScheme_over_field
 end AlgebraicGeometry
 
 end
+end Stacks

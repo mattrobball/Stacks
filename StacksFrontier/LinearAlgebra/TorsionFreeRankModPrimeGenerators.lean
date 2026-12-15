@@ -24,9 +24,11 @@ and concludes by induction on `∑ |gᵢ|`. Hence `dim_{𝔽_ℓ} (A / ℓA) ≤
 * `AddCommGroup.exists_generators_mod_nsmul`: `A / ℓA` has at most `r` generators.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AddCommGroup
+open scoped _root_.AddCommGroup
 
 variable {A : Type*} [AddCommGroup A] {ℓ : ℕ}
 
@@ -133,3 +135,4 @@ theorem exists_generators_mod_nsmul (hℓ : ℓ.Prime) (htf : ∀ x : A, ℓ •
 end AddCommGroup
 
 end
+end Stacks

@@ -75,7 +75,7 @@ where the universe lift is that of types, which preserves limits; and a sheaf of
 rings has a sheaf of underlying sets, the forgetful functor of rings being corepresentable. -/
 theorem isSheaf_comp_commRingCatULift (P : Cᵒᵖ ⥤ CommRingCat.{r}) (hP : Presheaf.IsSheaf J P) :
     Presheaf.IsSheaf J (P ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{r, z}) := by
-  apply Presheaf.isSheaf_of_isSheaf_comp_forget_commRingCat
+  apply CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp_forget_commRingCat
   have h₁ : Presheaf.IsSheaf J (P ⋙ forget₂ CommRingCat RingCat) :=
     GrothendieckTopology.HasSheafCompose.isSheaf P hP
   have h₂ : Presheaf.IsSheaf J ((P ⋙ forget₂ CommRingCat RingCat) ⋙ forget RingCat) :=
@@ -109,8 +109,8 @@ open Stacks.UniverseLift
 its section rings raised to a larger universe. For a ringed site `X` and an equivalence
 `e : X.C ≌ D`, this is the ringed site with underlying category `D`, the topology induced along
 `e.inverse`, and the structure sheaf `V ↦ ULift (O_X(e⁻¹ V))`. -/
-noncomputable abbrev transport (X : RingedSite.{u, v, r}) {D : Type z'} [Category.{w'} D]
-    (e : X.C ≌ D) : RingedSite.{z', w', max r z} where
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.transport (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) {D : Type z'} [Category.{w'} D]
+    (e : X.C ≌ D) : Stacks.AlgebraicGeometry.RingedSite.{z', w', max r z} where
   C := D
   J := e.inverse.inducedTopology X.J
   O := transportCommRingSheaf.{z} e X.O
@@ -118,23 +118,23 @@ noncomputable abbrev transport (X : RingedSite.{u, v, r}) {D : Type z'} [Categor
 /-- The ring transport from a ringed site to its transport along an equivalence `e`: the section
 rings `ULift (O_X(e⁻¹ V))` of the transported structure sheaf are identified with the section
 rings `O_X(e⁻¹ V)` by `ULift.ringEquiv`. -/
-noncomputable def transportRingTransport (X : RingedSite.{u, v, r}) {D : Type z'}
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.transportRingTransport (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) {D : Type z'}
     [Category.{w'} D] (e : X.C ≌ D) :
     RingTransport e (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (transport.{z} X e).O).obj where
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.transport.{z} X e).O).obj where
   iso _ := ULift.ringEquiv
   naturality _ _ := rfl
 
 /-- The inverse of the equivalence `X.C ≌ D` is a dense subsite inclusion for the transported
 topology. -/
-theorem transport_inverse_isDenseSubsite (X : RingedSite.{u, v, r}) {D : Type z'}
-    [Category.{w'} D] (e : X.C ≌ D) : e.inverse.IsDenseSubsite (transport.{z} X e).J X.J :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.transport_inverse_isDenseSubsite (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) {D : Type z'}
+    [Category.{w'} D] (e : X.C ≌ D) : e.inverse.IsDenseSubsite (Stacks.AlgebraicGeometry.RingedSite.transport.{z} X e).J X.J :=
   inferInstanceAs (e.inverse.IsDenseSubsite (e.inverse.inducedTopology X.J) X.J)
 
 /-- The functor of the equivalence `X.C ≌ D` is a dense subsite inclusion for the transported
 topology. -/
-theorem transport_functor_isDenseSubsite (X : RingedSite.{u, v, r}) {D : Type z'}
-    [Category.{w'} D] (e : X.C ≌ D) : e.functor.IsDenseSubsite X.J (transport.{z} X e).J :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.transport_functor_isDenseSubsite (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) {D : Type z'}
+    [Category.{w'} D] (e : X.C ≌ D) : e.functor.IsDenseSubsite X.J (Stacks.AlgebraicGeometry.RingedSite.transport.{z} X e).J :=
   inferInstanceAs (e.functor.IsDenseSubsite X.J (e.inverse.inducedTopology X.J))
 
 /-- **The lift of a ringed site to a single universe.** For a ringed site `X` whose underlying
@@ -142,50 +142,50 @@ category has objects in `u` and morphisms in `v` and whose section rings are in 
 the ringed site in the universe `M = max u v r w` with underlying category the small model
 `AsSmall X.C`, the induced topology, and the structure sheaf `U ↦ ULift (O_X(U))`: the transport
 of `X` along `AsSmall.equiv`. -/
-noncomputable abbrev lift (X : RingedSite.{u, v, r}) :
-    RingedSite.{max u v r w, max u v r w, max u v r w} :=
-  transport.{max u v w} X (AsSmall.equiv : X.C ≌ AsSmall.{max r w} X.C)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.lift (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) :
+    Stacks.AlgebraicGeometry.RingedSite.{max u v r w, max u v r w, max u v r w} :=
+  Stacks.AlgebraicGeometry.RingedSite.transport.{max u v w} X (AsSmall.equiv : X.C ≌ AsSmall.{max r w} X.C)
 
 /-- The underlying category of the lift is the small model of the underlying category. -/
-lemma lift_C (X : RingedSite.{u, v, r}) : (lift.{w} X).C = AsSmall.{max r w} X.C := rfl
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.lift_C (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) : (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).C = AsSmall.{max r w} X.C := rfl
 
 /-- The topology of the lift is the induced topology. -/
-lemma lift_J (X : RingedSite.{u, v, r}) : (lift.{w} X).J = liftTopology.{max r w} X.J := rfl
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.lift_J (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) : (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).J = liftTopology.{max r w} X.J := rfl
 
 /-- The ring transport from a ringed site to its lift: along the equivalence
 `X.C ≌ AsSmall X.C`, the section rings `ULift (O_X(U))` of the lifted structure sheaf are
 identified with the section rings `O_X(U)` by `ULift.ringEquiv`. -/
-noncomputable def liftRingTransport (X : RingedSite.{u, v, r}) :
-    RingTransport (AsSmall.equiv : X.C ≌ (lift.{w} X).C)
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.liftRingTransport (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) :
+    RingTransport (AsSmall.equiv : X.C ≌ (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).C)
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (lift.{w} X).O).obj :=
-  transportRingTransport.{max u v w} X AsSmall.equiv
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).O).obj :=
+  Stacks.AlgebraicGeometry.RingedSite.transportRingTransport.{max u v w} X AsSmall.equiv
 
 /-- The inverse of the equivalence `X.C ≌ X↑.C` is continuous. -/
-theorem lift_asSmallDown_isContinuous (X : RingedSite.{u, v, r}) :
-    (AsSmall.equiv : X.C ≌ (lift.{w} X).C).inverse.IsContinuous (lift.{w} X).J X.J :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.lift_asSmallDown_isContinuous (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) :
+    (AsSmall.equiv : X.C ≌ (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).C).inverse.IsContinuous (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).J X.J :=
   asSmallDown_isContinuous.{max r w} X.J
 
-attribute [local instance] AlgebraicGeometry.RingedSite.lift_asSmallDown_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.lift_asSmallDown_isContinuous
 
 /-- The functor of the equivalence `X.C ≌ X↑.C` is continuous. -/
-theorem lift_asSmallUp_isContinuous (X : RingedSite.{u, v, r}) :
-    (AsSmall.equiv : X.C ≌ (lift.{w} X).C).functor.IsContinuous X.J (lift.{w} X).J :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.lift_asSmallUp_isContinuous (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) :
+    (AsSmall.equiv : X.C ≌ (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).C).functor.IsContinuous X.J (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).J :=
   asSmallUp_isContinuous.{max r w} X.J
 
-attribute [local instance] AlgebraicGeometry.RingedSite.lift_asSmallUp_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.lift_asSmallUp_isContinuous
 
 /-- The inverse of the equivalence `X.C ≌ X↑.C` is a dense subsite inclusion. -/
-theorem lift_asSmallDown_isDenseSubsite (X : RingedSite.{u, v, r}) :
-    (AsSmall.equiv : X.C ≌ (lift.{w} X).C).inverse.IsDenseSubsite (lift.{w} X).J X.J :=
-  transport_inverse_isDenseSubsite.{max u v w} X AsSmall.equiv
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.lift_asSmallDown_isDenseSubsite (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) :
+    (AsSmall.equiv : X.C ≌ (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).C).inverse.IsDenseSubsite (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).J X.J :=
+  Stacks.AlgebraicGeometry.RingedSite.transport_inverse_isDenseSubsite.{max u v w} X AsSmall.equiv
 
 /-- **Sheaves of modules on a ringed site and on its lift agree**, at every module universe:
 the equivalence of `Stacks.UniverseLift.RingTransport.sheafEquivalence` for the ring transport
 `AlgebraicGeometry.RingedSite.liftRingTransport`. -/
-noncomputable def liftModulesEquivalence (X : RingedSite.{u, v, r}) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.liftModulesEquivalence (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) :
     SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
-      SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf (lift.{w} X).O) :=
-  (liftRingTransport.{w} X).sheafEquivalence
+      SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.lift.{w} X).O) :=
+  (Stacks.AlgebraicGeometry.RingedSite.liftRingTransport.{w} X).sheafEquivalence
 
 end AlgebraicGeometry.RingedSite

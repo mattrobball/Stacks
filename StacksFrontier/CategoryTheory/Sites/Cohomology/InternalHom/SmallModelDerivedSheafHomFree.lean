@@ -37,7 +37,7 @@ whole cohomology of `∏_{ι} J` is not used and is in general not concentrated 
 * [Stacks Project, Tag 0A97](https://stacks.math.columbia.edu/tag/0A97)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.smallModelModulesEquiv_functor_additive
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquiv_functor_additive
 
 @[expose] public noncomputable section
 
@@ -108,29 +108,29 @@ namespace AlgebraicGeometry.RingedSite
 
 section Model
 
-variable (Y : RingedSite.{u, u, u})
+variable (Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
 
 /-- An injective resolution of the structure sheaf, as a cochain complex in degrees `≥ 0`. -/
-abbrev structureSheafInjectiveComplex :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplex :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ :=
   (injectiveResolution
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).cochainComplex
 
 /-- The internal Hom complex from `𝒪^{⊕ ι}[0]` is the product of `ι` copies of the target. -/
-def sheafHomComplexFreeIsoPi (ι : Type u)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexFreeIsoPi (ι : Type u)
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
-    (sheafHomComplex Y (freeComplex Y ι) I).obj ≅ ∏ᶜ fun _ : ι => I :=
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y (Stacks.AlgebraicGeometry.RingedSite.freeComplex Y ι) I).obj ≅ ∏ᶜ fun _ : ι => I :=
   IsLimit.conePointUniqueUpToIso
-    (isLimitFanCompIso (isLimitFanHomFree Y ι I) fun _ : ι => structureSheafHomIso Y I)
+    (Stacks.AlgebraicGeometry.RingedSite.isLimitFanCompIso (Stacks.AlgebraicGeometry.RingedSite.isLimitFanHomFree Y ι I) fun _ : ι => Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso Y I)
     (productIsProduct fun _ : ι => I)
 
 /-- The zeroth cohomology of an injective resolution of the structure sheaf is the structure
 sheaf. -/
-def structureSheafInjectiveComplexHomologyIso :
-    (structureSheafInjectiveComplex Y).homology 0 ≅
+def _root_.Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplexHomologyIso :
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplex Y).homology 0 ≅
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
   (asIso (HomologicalComplex.homologyMap
       (injectiveResolution
@@ -138,41 +138,41 @@ def structureSheafInjectiveComplexHomologyIso :
     HomologicalComplex.singleObjHomologySelfIso _ _ _
 
 /-- **`H⁰(R𝓗om(𝒪^{⊕ ι}[0], 𝒪[0])) ≅ ∏_{ι} 𝒪`** on a ringed site all of whose universes agree. -/
-def derivedSheafHomFreeHomologyIso (ι : Type u) :
-    (DerivedCategory.homologyFunctor _ 0).obj (((derivedSheafHomBifunctor Y).obj
-        (op (DerivedCategory.Q.obj (freeComplex Y ι)))).obj (derivedStructureSheaf Y)) ≅
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomFreeHomologyIso (ι : Type u) :
+    (DerivedCategory.homologyFunctor _ 0).obj (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj
+        (op (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.freeComplex Y ι)))).obj (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y)) ≅
       ∏ᶜ fun _ : ι => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
-  have : (structureSheafInjectiveComplex Y).IsKInjective :=
+  have : (Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplex Y).IsKInjective :=
     CochainComplex.isKInjective_of_injective _ 0
   have : IsIso (DerivedCategory.Q.map (injectiveResolution
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).ι') :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 inferInstance
   (DerivedCategory.homologyFunctor _ 0).mapIso
-      (((derivedSheafHomBifunctor Y).obj (op (DerivedCategory.Q.obj (freeComplex Y ι)))).mapIso
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.freeComplex Y ι)))).mapIso
           (asIso (DerivedCategory.Q.map (injectiveResolution
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).ι')) ≪≫
-        derivedSheafHomComparison Y (freeComplex Y ι) (structureSheafInjectiveComplex Y)) ≪≫
+        Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomComparison Y (Stacks.AlgebraicGeometry.RingedSite.freeComplex Y ι) (Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplex Y)) ≪≫
     (DerivedCategory.homologyFunctorFactors _ 0).app _ ≪≫
     (HomologicalComplex.homologyFunctor _ _ 0).mapIso
-      (sheafHomComplexFreeIsoPi Y ι (structureSheafInjectiveComplex Y)) ≪≫
-    Stacks.Homology.homologyZeroPiIso (fun _ : ι => structureSheafInjectiveComplex Y)
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexFreeIsoPi Y ι (Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplex Y)) ≪≫
+    Stacks.Homology.homologyZeroPiIso (fun _ : ι => Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplex Y)
       (fun _ => CochainComplex.isZero_of_isStrictlyGE _ 0 _ (by decide)) ≪≫
-    Pi.mapIso fun _ => structureSheafInjectiveComplexHomologyIso Y
+    Pi.mapIso fun _ => Stacks.AlgebraicGeometry.RingedSite.structureSheafInjectiveComplexHomologyIso Y
 
 end Model
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] smallModelHasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.smallModelHasDerivedCategory
 
 variable [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
 
 /-- The Comparison Lemma carries the free module `𝒪_X^{⊕ ι}` to the free module of the model. -/
-def smallModelModulesEquivFreeIso (ι : Type u) :
-    (smallModelModulesEquiv X).functor.obj
+def _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquivFreeIso (ι : Type u) :
+    (Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquiv X).functor.obj
         (SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf X.O) ι) ≅
-      SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf (smallModel X).O) ι :=
+      SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.smallModel X).O) ι :=
   haveI : HasCoproducts.{u}
       (PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :=
     ⟨fun _ => PresheafOfModules.hasColimitsOfShape _ _⟩
@@ -181,36 +181,36 @@ def smallModelModulesEquivFreeIso (ι : Type u) :
     ⟨fun J =>
       SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
         _ (Discrete J)⟩
-  PreservesCoproduct.iso (smallModelModulesEquiv X).functor _ ≪≫
-    Sigma.mapIso fun _ => smallModelModulesEquivUnitIso X
+  PreservesCoproduct.iso (Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquiv X).functor _ ≪≫
+    Sigma.mapIso fun _ => Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquivUnitIso X
 
 /-- The functor to the model carries `𝒪_X^{⊕ ι}[0]` to `𝒪_model^{⊕ ι}[0]`. -/
-def toSmallModelDerivedFreeIso (ι : Type u) :
-    (toSmallModelDerived X).obj ((DerivedCategory.singleFunctor _ 0).obj
+def _root_.Stacks.AlgebraicGeometry.RingedSite.toSmallModelDerivedFreeIso (ι : Type u) :
+    (Stacks.AlgebraicGeometry.RingedSite.toSmallModelDerived X).obj ((DerivedCategory.singleFunctor _ 0).obj
         (SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf X.O) ι)) ≅
-      DerivedCategory.Q.obj (freeComplex (smallModel X) ι) :=
-  ((smallModelModulesEquiv X).functor.mapDerivedCategorySingleFunctor 0).app _ ≪≫
-    (DerivedCategory.singleFunctor _ 0).mapIso (smallModelModulesEquivFreeIso X ι) ≪≫
+      DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.freeComplex (Stacks.AlgebraicGeometry.RingedSite.smallModel X) ι) :=
+  ((Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquiv X).functor.mapDerivedCategorySingleFunctor 0).app _ ≪≫
+    (DerivedCategory.singleFunctor _ 0).mapIso (Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquivFreeIso X ι) ≪≫
     (DerivedCategory.singleFunctorIsoCompQ _ 0).app _
 
 /-- **`H⁰(R𝓗om_{𝒪_X}(𝒪_X^{⊕ ι}[0], 𝒪_X[0])) ≅ ∏_{ι} 𝒪_X`.** -/
-def smallModelDerivedSheafHomFreeHomologyIso (ι : Type u) :
-    (DerivedCategory.homologyFunctor _ 0).obj (((smallModelDerivedSheafHom X).obj
+def _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedSheafHomFreeHomologyIso (ι : Type u) :
+    (DerivedCategory.homologyFunctor _ 0).obj (((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedSheafHom X).obj
         (op ((DerivedCategory.singleFunctor _ 0).obj
           (SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf X.O) ι)))).obj
         ((DerivedCategory.singleFunctor _ 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) ≅
       ∏ᶜ fun _ : ι => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-  smallModelDerivedSheafHomHomologyIso X 0 _ _ ≪≫
-    (smallModelModulesEquiv X).inverse.mapIso
+  Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedSheafHomHomologyIso X 0 _ _ ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquiv X).inverse.mapIso
       ((DerivedCategory.homologyFunctor _ 0).mapIso
-          ((((derivedSheafHomBifunctor (smallModel X)).mapIso
-              (toSmallModelDerivedFreeIso X ι).op).app _).symm ≪≫
-            ((derivedSheafHomBifunctor (smallModel X)).obj _).mapIso
-              (toSmallModelDerivedStructureSheafIso X)) ≪≫
-        derivedSheafHomFreeHomologyIso (smallModel X) ι) ≪≫
-    PreservesProduct.iso (smallModelModulesEquiv X).inverse _ ≪≫
-    Pi.mapIso fun _ => ((smallModelModulesEquiv X).unitIso.app
+          ((((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.AlgebraicGeometry.RingedSite.smallModel X)).mapIso
+              (Stacks.AlgebraicGeometry.RingedSite.toSmallModelDerivedFreeIso X ι).op).app _).symm ≪≫
+            ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.AlgebraicGeometry.RingedSite.smallModel X)).obj _).mapIso
+              (Stacks.AlgebraicGeometry.RingedSite.toSmallModelDerivedStructureSheafIso X)) ≪≫
+        Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomFreeHomologyIso (Stacks.AlgebraicGeometry.RingedSite.smallModel X) ι) ≪≫
+    PreservesProduct.iso (Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquiv X).inverse _ ≪≫
+    Pi.mapIso fun _ => ((Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquiv X).unitIso.app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).symm
 
 end AlgebraicGeometry.RingedSite

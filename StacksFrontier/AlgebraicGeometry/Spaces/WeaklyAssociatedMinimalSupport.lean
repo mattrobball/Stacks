@@ -62,15 +62,17 @@ maximal ideal containing the annihilator then contains every non-unit.
 * [Stacks Project, Tag 0CTX](https://stacks.math.columbia.edu/tag/0CTX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 attribute [local instance] pointTopology
@@ -145,7 +147,7 @@ theorem mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk
 /-- The refinement of a small étale neighbourhood along an open immersion into its chart through
 which the chart's geometric point lifts. -/
 private noncomputable def openImmersionRefinement {x : GeometricPoint B S hS X.obj}
-    (N : SmallEtaleNeighborhood x) {W : Scheme.{u}} (j : W ⟶ chartScheme N.chart)
+    (N : SmallEtaleNeighborhood x) {W : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ chartScheme N.chart)
     [_root_.AlgebraicGeometry.IsOpenImmersion j] (q : (chartGeometricPoint N).source ⟶ W)
     (hq : q ≫ j = (chartGeometricPoint N).hom) : Over N :=
   chartRefinement N (Scheme.size_lt_of_isOpenImmersion j N.chart.obj.left.left.property) j
@@ -157,7 +159,7 @@ its non-vanishing locus is a unit.**
 The restriction along the inclusion of the basic open subscheme factors the restriction map of
 the structure presheaf to that basic open, where the function is a unit by
 `AlgebraicGeometry.RingedSpace.isUnit_res_basicOpen`. -/
-theorem isUnit_appTop_basicOpen (T : Scheme.{u}) (r : Γ(T, ⊤)) :
+theorem isUnit_appTop_basicOpen (T : AlgebraicGeometry.Scheme.{u}) (r : Γ(T, ⊤)) :
     IsUnit ((T.basicOpen r).ι.appTop r) := by
   let f : Γ(T, ⊤) ⟶ Γ(T, T.basicOpen r) := T.presheaf.map (homOfLE (T.basicOpen_le r)).op
   let g : Γ(T, T.basicOpen r) ⟶ Γ(T, (T.basicOpen r).ι ''ᵁ ⊤) :=
@@ -180,13 +182,13 @@ theorem isUnit_etaleLocalRingGerm_of_mem_basicOpen (x : GeometricPoint B S hS X.
   let T := chartScheme N.chart
   let V := T.basicOpen a
   have hrange : Set.range (chartGeometricPoint N).hom ⊆ Set.range V.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
     rw [Subsingleton.elim z (IsLocalRing.closedPoint (chartGeometricPoint N).residueField)]
     exact ha
   let M := openImmersionRefinement B S hS X N V.ι
-    (IsOpenImmersion.lift V.ι (chartGeometricPoint N).hom hrange)
-    (IsOpenImmersion.lift_fac V.ι (chartGeometricPoint N).hom hrange)
+    (AlgebraicGeometry.IsOpenImmersion.lift V.ι (chartGeometricPoint N).hom hrange)
+    (AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι (chartGeometricPoint N).hom hrange)
   have heq : etaleLocalRingGerm B S hS X.obj x (op M.left) (V.ι.appTop a) =
       etaleLocalRingGerm B S hS X.obj x (op N) a :=
     DFunLike.congr_fun (spaceGerm_naturality (x := x) M.hom.op) a
@@ -200,12 +202,12 @@ affine scheme: the chosen lift factors through an affine open of the chart, whic
 étale chart of the algebraic space. -/
 theorem exists_smallEtaleNeighborhoodHom_isAffine (x : GeometricPoint B S hS X.obj)
     (N : SmallEtaleNeighborhood x) :
-    ∃ (M : SmallEtaleNeighborhood x) (_ : M ⟶ N), IsAffine (chartScheme M.chart) := by
+    ∃ (M : SmallEtaleNeighborhood x) (_ : M ⟶ N), AlgebraicGeometry.IsAffine (chartScheme M.chart) := by
   obtain ⟨R, j, hj, q, hq⟩ := exists_affine_point_refinement (chartGeometricPoint N)
     (chartGeometricPoint N).hom
   have : _root_.AlgebraicGeometry.IsOpenImmersion j := hj
   let M := openImmersionRefinement B S hS X N j q hq
-  exact ⟨M.left, M.hom, inferInstanceAs (IsAffine (Spec R))⟩
+  exact ⟨M.left, M.hom, inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R))⟩
 
 /-! ### Weak association at a geometric point -/
 
@@ -234,3 +236,4 @@ theorem isWeaklyAssociatedPoint_of_forall_exists_pow_smul_eq_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

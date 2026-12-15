@@ -60,116 +60,118 @@ that this API asks for is supplied from `Scheme.Modules.pullbackPushforwardAdjun
 * [Stacks Project, Tag 0EXG](https://stacks.math.columbia.edu/tag/0EXG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleCodimensionOne
+open scoped _root_.AlgebraicGeometry
 
 /-- The pushforward of sheaves of modules along `f` is a right adjoint. -/
-private instance isRightAdjoint_pushforward_toRingCatSheafHom {X S : Scheme.{u}} (f : X ⟶ S) :
+private instance isRightAdjoint_pushforward_toRingCatSheafHom {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
-  (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
 
-private instance final_opens_map_base {X S : Scheme.{u}} (f : X ⟶ S) : (Opens.map f.base).Final :=
+private instance final_opens_map_base {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : (Opens.map f.base).Final :=
   Stacks.Topology.final_opensMap _
 
 /-- The unit of `f^* ⊣ f_*` at the structure sheaf is invertible when the comparison map
 `𝒪_S ⟶ f_*𝒪_X` is. -/
-theorem isIso_unit_app_unit_of_isIso_c {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isIso_unit_app_unit_of_isIso_c {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hO : IsIso f.toLRSHom.toHom.c) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
       (SheafOfModules.unit S.ringCatSheaf)) := by
   let O : S.Modules := SheafOfModules.unit S.ringCatSheaf
   let OX : X.Modules := SheafOfModules.unit X.ringCatSheaf
-  let t : O ⟶ (Scheme.Modules.pushforward f).obj OX :=
+  let t : O ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj OX :=
     SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom
   have hunitTo : IsIso t := by
-    rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
+    rw [AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app]
     intro U
     have : IsIso (f.app U) := NatIso.isIso_app_of_isIso f.toLRSHom.toHom.c (op U)
     rw [ConcreteCategory.isIso_iff_bijective]
     exact (ConcreteCategory.isIso_iff_bijective (f.app U)).mp inferInstance
-  let q : (Scheme.Modules.pullback f).obj O ⟶ OX :=
+  let q : (AlgebraicGeometry.Scheme.Modules.pullback f).obj O ⟶ OX :=
     SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom
-  have heq : (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app O ≫
-      (Scheme.Modules.pushforward f).map q = t :=
+  have heq : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app O ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map q = t :=
     (Adjunction.homEquiv_unit _ _ _ _).symm.trans
       (SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit _)
   have : IsIso q := SheafOfModules.instIsIsoPullbackObjUnitToUnitOfFinal _
-  have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app O ≫
-      (Scheme.Modules.pushforward f).map q) := by
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app O ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map q) := by
     rwa [heq]
-  exact IsIso.of_isIso_comp_right _ ((Scheme.Modules.pushforward f).map q)
+  exact IsIso.of_isIso_comp_right _ ((AlgebraicGeometry.Scheme.Modules.pushforward f).map q)
 
 section BaseChange
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
 
 /-- Invertibility of the unit at the structure sheaf passes along a flat base change. -/
-theorem isIso_unit_app_unit_of_isPullback (H : IsPullback g' f' f g) [Flat g]
-    [QuasiCompact f] [QuasiSeparated f]
-    (h : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+theorem isIso_unit_app_unit_of_isPullback (H : IsPullback g' f' f g) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
       (SheafOfModules.unit S.ringCatSheaf))) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f').unit.app
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').unit.app
       (SheafOfModules.unit S'.ringCatSheaf)) := by
   let O : S.Modules := SheafOfModules.unit S.ringCatSheaf
-  have : ((Scheme.Modules.pullback f).obj O).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj O).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ f.toLRSHom.toShHom O
       (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit S)
   have hbc := Stacks.AlgebraicGeometry.FlatBaseChangeCohomology.isIso_baseChangeNatTrans_of_flat
-    H ((Scheme.Modules.pullback f).obj O)
+    H ((AlgebraicGeometry.Scheme.Modules.pullback f).obj O)
   have key := Stacks.Modules.map_unit_comp_baseChangeNatTrans_app H.w O
-  have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f').unit.app
-        ((Scheme.Modules.pullback g).obj O) ≫
-      (Scheme.Modules.pushforward f').map
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj O) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f').map
         ((Stacks.Modules.pullbackSquareIso f f' g g' H.w).hom.app O)) := by
     rw [← key]
     infer_instance
-  have hu : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f').unit.app
-      ((Scheme.Modules.pullback g).obj O)) :=
-    IsIso.of_isIso_comp_right _ ((Scheme.Modules.pushforward f').map
+  have hu : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').unit.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj O)) :=
+    IsIso.of_isIso_comp_right _ ((AlgebraicGeometry.Scheme.Modules.pushforward f').map
       ((Stacks.Modules.pullbackSquareIso f f' g g' H.w).hom.app O))
-  let q : (Scheme.Modules.pullback g).obj O ⟶ SheafOfModules.unit S'.ringCatSheaf :=
+  let q : (AlgebraicGeometry.Scheme.Modules.pullback g).obj O ⟶ SheafOfModules.unit S'.ringCatSheaf :=
     SheafOfModules.pullbackObjUnitToUnit g.toRingCatSheafHom
   have : IsIso q := SheafOfModules.instIsIsoPullbackObjUnitToUnitOfFinal _
-  exact (NatTrans.isIso_app_iff_of_iso (Scheme.Modules.pullbackPushforwardAdjunction f').unit
+  exact (NatTrans.isIso_app_iff_of_iso (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').unit
     (asIso q)).mp hu
 
 /-- The counit of `f^* ⊣ f_*` at `ℰ` becomes invertible after pulling back along `g'` as soon as
 the counit of the base change `f'` is invertible at the pullback of `ℰ`; this is flat base change
 in degree zero, Tag 02KH. -/
-theorem isIso_pullback_map_counit_of_isPullback (H : IsPullback g' f' f g) [Flat g]
-    [QuasiCompact f] [QuasiSeparated f] (E : X.Modules) [E.IsQuasicoherent]
-    (h : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f').counit.app
-      ((Scheme.Modules.pullback g').obj E))) :
-    IsIso ((Scheme.Modules.pullback g').map
-      ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)) := by
+theorem isIso_pullback_map_counit_of_isPullback (H : IsPullback g' f' f g) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (E : X.Modules) [E.IsQuasicoherent]
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f').counit.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback g').obj E))) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback g').map
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)) := by
   have hbc :=
     Stacks.AlgebraicGeometry.FlatBaseChangeCohomology.isIso_baseChangeNatTrans_of_flat H E
   have key := Stacks.Modules.pullback_map_baseChangeNatTrans_app_comp_counit H.w E
   have : IsIso ((Stacks.Modules.pullbackSquareIso f f' g g' H.w).hom.app
-        ((Scheme.Modules.pushforward f).obj E) ≫
-      (Scheme.Modules.pullback g').map
-        ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback g').map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)) := by
     rw [← key]
     infer_instance
   exact IsIso.of_isIso_comp_left
     ((Stacks.Modules.pullbackSquareIso f f' g g' H.w).hom.app
-      ((Scheme.Modules.pushforward f).obj E)) _
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E)) _
 
 end BaseChange
 
 /-- If the unit of `f^* ⊣ f_*` is invertible at the structure sheaf, then the counit is
 invertible at every module isomorphic to a free module of finite rank. -/
-theorem isIso_counit_app_of_iso_free {X S : Scheme.{u}} (f : X ⟶ S)
-    (h : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+theorem isIso_counit_app_of_iso_free {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
       (SheafOfModules.unit S.ringCatSheaf)))
     (E : X.Modules) (I : Type u) [Finite I] (e : E ≅ SheafOfModules.free I) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E) := by
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction f
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E) := by
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f
   let K : Discrete I ⥤ S.Modules :=
     Discrete.functor (fun _ : I => SheafOfModules.unit S.ringCatSheaf)
   have (i : Discrete I) : IsIso ((K.whiskerLeft adj.unit).app i) := h
@@ -178,10 +180,10 @@ theorem isIso_counit_app_of_iso_free {X S : Scheme.{u}} (f : X ⟶ S)
   have hunit : IsIso (adj.unit.app F) :=
     isIso_app_coconePt_of_preservesColimit K adj.unit
       (SheafOfModules.freeCofan I) (SheafOfModules.isColimitFreeCofan I)
-  have hcounit : IsIso (adj.counit.app ((Scheme.Modules.pullback f).obj F)) := by
+  have hcounit : IsIso (adj.counit.app ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)) := by
     rw [← adj.inv_map_unit]
     infer_instance
-  let e' : (Scheme.Modules.pullback f).obj F ≅ SheafOfModules.free I :=
+  let e' : (AlgebraicGeometry.Scheme.Modules.pullback f).obj F ≅ SheafOfModules.free I :=
     SheafOfModules.pullbackObjFreeIso f.toRingCatSheafHom I
   exact (NatTrans.isIso_app_iff_of_iso adj.counit (e ≪≫ e'.symm)).mpr hcounit
 
@@ -204,7 +206,7 @@ theorem finite_of_moduleFinite_finsupp {R N I : Type*} [Semiring R] [AddCommMono
 
 /-- A free module `𝒪_X^{(I)}` of finite type on a scheme with a point has a finite index set: its
 stalk at that point is `𝒪_{X,x}^{(I)}`, which is finitely generated only for finite `I`. -/
-theorem finite_of_isFiniteType_free {X : Scheme.{u}} (x : X) (I : Type u)
+theorem finite_of_isFiniteType_free {X : AlgebraicGeometry.Scheme.{u}} (x : X) (I : Type u)
     (hI : (SheafOfModules.free (R := X.ringCatSheaf) I).IsFiniteType) : Finite I := by
   classical
   let R := X.presheaf.stalk x
@@ -224,20 +226,20 @@ theorem finite_of_isFiniteType_free {X : Scheme.{u}} (x : X) (I : Type u)
 /-- A morphism of modules whose pullback along a flat morphism `g` is invertible is invertible on
 stalks at the points of the image of `g`: the stalk of the pullback is the base change of the
 stalk along the flat local homomorphism of local rings, which is faithfully flat. -/
-theorem isIso_stalk_of_isIso_pullback_map {X Y : Scheme.{u}} (g : Y ⟶ X) [Flat g]
-    {F G : X.Modules} (φ : F ⟶ G) (h : IsIso ((Scheme.Modules.pullback g).map φ)) (y : Y) :
+theorem isIso_stalk_of_isIso_pullback_map {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    {F G : X.Modules} (φ : F ⟶ G) (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ)) (y : Y) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (g y)).map
       ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map φ.val)) := by
   let Fx := Stacks.ModuleSkyscraper.modulesStalkFunctor X (g y)
   let Fy := Stacks.ModuleSkyscraper.modulesStalkFunctor Y y
   have h2 : IsIso ((ModuleCat.extendScalars.{_, _, u} (g.stalkMap y).hom).map (Fx.map φ)) :=
     (NatIso.isIso_map_iff (Stacks.ModuleSkyscraper.pullbackStalkIso g y) φ).mpr
-      (inferInstanceAs (IsIso (Fy.map ((Scheme.Modules.pullback g).map φ))))
+      (inferInstanceAs (IsIso (Fy.map ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ))))
   have hff : (g.stalkMap y).hom.FaithfullyFlat := by
     algebraize [(g.stalkMap y).hom]
     have : Module.FaithfullyFlat (X.presheaf.stalk (g y)) (Y.presheaf.stalk y) :=
       @Module.FaithfullyFlat.of_flat_of_isLocalHom _ _ _ _ _ _ _
-        (Flat.stalkMap g y) (g.toLRSHom.prop y)
+        (AlgebraicGeometry.Flat.stalkMap g y) (g.toLRSHom.prop y)
     exact ‹RingHom.FaithfullyFlat _›
   have := ModuleCat.reflectsIsomorphisms_extendScalars_of_faithfullyFlat hff
   have h3 : IsIso (Fx.map φ) :=
@@ -256,22 +258,22 @@ invertible because that pullback is free of finite rank and `𝒪 = f_*𝒪` sur
 The points of `X ×_S Spec 𝒪_{S,s}` lie over the points of `X` mapping to generizations of `s`
 (Tag 01J7), and the stalk there of the pulled-back counit is the faithfully flat base change of
 the stalk of the counit. -/
-theorem isIso_stalk_counit_of_iso_free {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
-    [QuasiSeparated f] (hO : IsIso f.toLRSHom.toHom.c) (E : X.Modules) [E.IsQuasicoherent]
+theorem isIso_stalk_counit_of_iso_free {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (hO : IsIso f.toLRSHom.toHom.c) (E : X.Modules) [E.IsQuasicoherent]
     (s : S) (I : Type u)
-    (e : (Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
       SheafOfModules.free I)
-    (hfin : ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E).IsFiniteType)
+    (hfin : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E).IsFiniteType)
     (x : X) (hx : f x ⤳ s) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val)) := by
   let g := S.fromSpecStalk s
   have H : IsPullback (pullback.fst f g) (pullback.snd f g) f g := IsPullback.of_hasPullback f g
-  have : Flat g := flat_fromSpecStalk S s
+  have : AlgebraicGeometry.Flat g := flat_fromSpecStalk S s
   obtain ⟨t, ht⟩ : f x ∈ Set.range g := by
-    rwa [Scheme.range_fromSpecStalk]
-  obtain ⟨x', hx', -⟩ := Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x t ht.symm
+    rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
+  obtain ⟨x', hx', -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x t ht.symm
   have : Finite I := finite_of_isFiniteType_free x' I
     (Stacks.SheafOfModules.Site.isFiniteType_of_iso
       (R := (pullback f g).ringCatSheaf) e hfin)
@@ -284,3 +286,4 @@ theorem isIso_stalk_counit_of_iso_free {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCo
 end AlgebraicGeometry.VectorBundleCodimensionOne
 
 end
+end Stacks

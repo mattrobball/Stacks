@@ -68,9 +68,10 @@ cannot be stated either.
 * [Stacks Project, Lemma 20.46.6 (Tag 09J5)](https://stacks.math.columbia.edu/tag/09J5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -121,3 +122,4 @@ public theorem isPerfect_koszulRoof_two_stages :
 end Koszul.DerivedSystem
 
 end
+end Stacks

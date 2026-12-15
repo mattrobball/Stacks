@@ -61,24 +61,24 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 `Ext` class of abelian sheaves and pulled back along the bijection
 `Ext¹_{𝒪_X}(𝒪_X, Ω_{X/S}) ≃ Ext¹_{Ab(X)}(ℤ, Ω_{X/S})`. -/
 def firstChernExt (c : ofScheme X) :
-    Ext.{u} (Scheme.Modules.unitModule X) (Scheme.Hom.relativeDifferentials f) 1 :=
+    Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Modules.unitModule X) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 1 :=
   (Equiv.ofBijective _
-    (Scheme.Modules.extToAbelian_bijective X (Scheme.Hom.relativeDifferentials f) 1)).symm
-    (toExt (Scheme.Hom.hodgeFirstChernClass f c))
+    (AlgebraicGeometry.Scheme.Modules.extToAbelian_bijective X (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 1)).symm
+    (toExt (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c))
 
 theorem extToAbelian_firstChernExt (c : ofScheme X) :
-    Scheme.Modules.extToAbelian X _ 1 (firstChernExt f c) =
-      toExt (Scheme.Hom.hodgeFirstChernClass f c) :=
-  (Equiv.ofBijective _ (Scheme.Modules.extToAbelian_bijective X _ 1)).apply_symm_apply _
+    AlgebraicGeometry.Scheme.Modules.extToAbelian X _ 1 (firstChernExt f c) =
+      toExt (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c) :=
+  (Equiv.ofBijective _ (AlgebraicGeometry.Scheme.Modules.extToAbelian_bijective X _ 1)).apply_symm_apply _
 
 /-- `firstChernExt f c` vanishes only when the Hodge first Chern class does. -/
-theorem firstChernExt_ne_zero {c : ofScheme X} (hc : Scheme.Hom.hodgeFirstChernClass f c ≠ 0) :
+theorem firstChernExt_ne_zero {c : ofScheme X} (hc : AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c ≠ 0) :
     firstChernExt f c ≠ 0 := by
   intro h
   apply hc
   apply toExt_injective
   refine (extToAbelian_firstChernExt f c).symm.trans ?_
-  refine (congrArg (Scheme.Modules.extToAbelian X _ 1) h).trans ?_
+  refine (congrArg (AlgebraicGeometry.Scheme.Modules.extToAbelian X _ 1) h).trans ?_
   exact (map_zero _).trans (map_zero ((extCohomologyOneIso X).hom.app _).hom).symm
 
 end Classes
@@ -95,7 +95,7 @@ abbrev conormalModule {X X' : Scheme.{u}} (i : X ⟶ X') [IsImmersion i] : X.Mod
 `Ext¹_{𝒪_X}(Ω_{X/S}, 𝒞_{X/X'})` of the conormal sequence
 `0 ⟶ 𝒞_{X/X'} ⟶ i^*Ω_{X'/S} ⟶ Ω_{X/S} ⟶ 0`, for `X` smooth over `S` ([Stacks, Tag 06AA]). -/
 def kodairaSpencerClass (hsm : AlgebraicGeometry.Smooth (i ≫ q)) :
-    Ext.{u} (Scheme.Hom.relativeDifferentials (i ≫ q))
+    Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ q))
       (conormalModule i) 1 :=
   (Stacks.ConormalSequenceRight.conormalShortComplex_shortExact i q hsm).extClass
 
@@ -104,8 +104,8 @@ theorem firstChernExt_comp_kodairaSpencerClass_eq_zero (hsm : AlgebraicGeometry.
     (c' : ofScheme X') :
     (firstChernExt (i ≫ q) (schemePullbackClassHom i c')).comp
       (kodairaSpencerClass i q hsm) (show 1 + 1 = 2 from rfl) = 0 := by
-  apply (Scheme.Modules.extToAbelian_bijective X _ 2).1
-  rw [Scheme.Modules.extToAbelian_comp, extToAbelian_firstChernExt, map_zero]
+  apply (AlgebraicGeometry.Scheme.Modules.extToAbelian_bijective X _ 2).1
+  rw [AlgebraicGeometry.Scheme.Modules.extToAbelian_comp, extToAbelian_firstChernExt, map_zero]
   exact hodgeFirstChernClass_comp_extClass_eq_zero i q hsm c'
 
 end Obstruction
@@ -120,20 +120,20 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsPro
 `α ∈ Extᵉ(Ω_{X/k}, ω_X)` with `c₁ ∪ α ≠ 0`. -/
 theorem exists_firstChernExt_comp_ne_zero (hequi : TopologicalSpace.Equidimensional X) (e : ℕ)
     (hd : topologicalKrullDim X = (e + 1 : ℕ)) (c : ofScheme X)
-    (hc : Scheme.Hom.hodgeFirstChernClass f c ≠ 0) :
-    ∃ α : Ext.{u} (Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) e,
+    (hc : AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c ≠ 0) :
+    ∃ α : Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) e,
       (firstChernExt f c).comp α (add_comm 1 e) ≠ 0 := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentials f
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials f
   exact Stacks.Duality.exists_ext_comp_ne_zero_of_ne_zero f
-    (isCohenMacaulay_of_syntomic_over_field f (syntomic_of_smooth f)) hequi (e + 1) hd
-    (Scheme.Hom.relativeDifferentials f) e 1 (add_comm 1 e) (firstChernExt f c)
+    (AlgebraicGeometry.isCohenMacaulay_of_syntomic_over_field f (AlgebraicGeometry.syntomic_of_smooth f)) hequi (e + 1) hd
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) e 1 (add_comm 1 e) (firstChernExt f c)
     (firstChernExt_ne_zero f hc)
 
 /-- The Kodaira–Spencer class of an immersion `i : X ⟶ X'` over `q`, read in
 `Ext¹(Ω_{X/k}, 𝒞_{X/X'})` for a fixed structure morphism `f = i ≫ q`. -/
 def kodairaSpencerClassOf {X' : Scheme.{u}} (i : X ⟶ X') [IsImmersion i] (q : X' ⟶ Spec (.of k))
     (hq : i ≫ q = f) :
-    Ext.{u} (Scheme.Hom.relativeDifferentials f)
+    Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
       (conormalModule i) 1 := by
   subst hq
   exact kodairaSpencerClass i q inferInstance
@@ -145,8 +145,8 @@ Chern class. There is `α ∈ Ext¹(Ω_{X/k}, ω_X)` such that `c` does not exte
 `ψ : 𝒞_{X/X'} ≅ ω_X`. That is, `c` is not the pullback of a Picard class of `X'`. -/
 theorem not_extends_of_firstChern_ne_zero (hequi : TopologicalSpace.Equidimensional X)
     (hd : topologicalKrullDim X = (2 : ℕ)) (c : ofScheme X)
-    (hc : Scheme.Hom.hodgeFirstChernClass f c ≠ 0) :
-    ∃ α : Ext.{u} (Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) 1,
+    (hc : AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c ≠ 0) :
+    ∃ α : Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) 1,
       ∀ {X' : Scheme.{u}} (i : X ⟶ X') [IsImmersion i] (q : X' ⟶ Spec (.of k))
         (hq : i ≫ q = f)
         (ψ : conormalModule i ≅ Stacks.Duality.dualizingModule f),

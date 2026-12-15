@@ -92,7 +92,7 @@ holding the two `UnivLE` instances has this one synthesized for it, so nothing i
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.Cohomology.DerivedPushforward
 
@@ -170,7 +170,7 @@ This is the adjunction that Stacks 09T5 derives. -/
 def pullbackAdjPushforwardMapHomotopy (f : RingedToposHom X Y) :
     pullbackMapHomotopy f ⊣ pushforwardMapHomotopy f :=
   letI := (pullbackAdjPushforwardModules f).right_adjoint_additive
-  (pullbackAdjPushforwardModules f).mapHomotopyCategory (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomotopyCategory (pullbackAdjPushforwardModules f) (ComplexShape.up ℤ))
 
 /-- The input that **Stacks 06YY** supplies to the derived adjunction of Stacks 07A6: a total
 left derived pullback `Lf^*`, *computed by a resolving class*.
@@ -229,7 +229,7 @@ def ofResolving (f : RingedToposHom X Y)
       IsIso ((pullbackOnHomotopy f).map s)) :
     LeftDerivedPullback f :=
   letI : (pullbackOnHomotopy f).HasPointwiseLeftDerivedFunctor (targetQuasiIso Y) :=
-    LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _ P hP _
+    CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _ P hP _
       (fun s hs hM hN => hF s hs hM hN)
   { resolving := P
     exists_resolution := hP
@@ -238,7 +238,7 @@ def ofResolving (f : RingedToposHom X Y)
     comparison :=
       (pullbackOnHomotopy f).totalLeftDerivedCounit DerivedCategory.Qh (targetQuasiIso Y)
     isIso_comparison := fun M hM =>
-      LeftDerivedByResolutions.isIso_app_of_resolutions _ P hP _
+      CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions _ P hP _
         (fun s hs hM' hN' => hF s hs hM' hN') DerivedCategory.Qh _ _ M hM }
 
 /-- `Lf^*` is a left derived functor of degreewise pullback: its comparison map is invertible on
@@ -246,7 +246,7 @@ a resolving class, which is the criterion
 `LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions`. -/
 theorem isLeftDerivedFunctor (d : LeftDerivedPullback f) :
     d.functor.IsLeftDerivedFunctor d.comparison (targetQuasiIso Y) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions _ d.resolving
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions _ d.resolving
     d.exists_resolution _ (fun s hs hM hN => d.isIso_map s hs hM hN) DerivedCategory.Qh
     d.functor d.comparison d.isIso_comparison
 
@@ -263,7 +263,7 @@ theorem isLeftDerivedFunctor_comp (d : LeftDerivedPullback f) :
         Functor.whiskerRight d.comparison (derivedPushforward (X := X) (Y := Y) f))
       (targetQuasiIso Y) :=
   letI := d.isLeftDerivedFunctor
-  LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions _ d.resolving
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions _ d.resolving
     d.exists_resolution _
     (fun s hs hM hN => d.isIso_map s hs hM hN) DerivedCategory.Qh d.functor d.comparison
     (derivedPushforward (X := X) (Y := Y) f)

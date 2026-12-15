@@ -129,7 +129,7 @@ variable {C : Type*} [Category* C] {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) 
 open LocallyDiscreteOpToCat in
 /-- Forgetting the property `P` commutes with
 `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom`. -/
-theorem hom_pullHom {X₁ X₂ : C} (M₁ : P.Obj (.mk (op X₁))) (M₂ : P.Obj (.mk (op X₂))) {Y : C}
+theorem _root_.Stacks.CategoryTheory.Pseudofunctor.ObjectProperty.hom_pullHom {X₁ X₂ : C} (M₁ : P.Obj (.mk (op X₁))) (M₂ : P.Obj (.mk (op X₂))) {Y : C}
     {f₁ : Y ⟶ X₁} {f₂ : Y ⟶ X₂}
     (φ : (P.fullsubcategory.map f₁.op.toLoc).toFunctor.obj M₁ ⟶
       (P.fullsubcategory.map f₂.op.toLoc).toFunctor.obj M₂)
@@ -140,11 +140,11 @@ theorem hom_pullHom {X₁ X₂ : C} (M₁ : P.Obj (.mk (op X₁))) (M₂ : P.Obj
 
 /-- The descent datum for `F` underlying a descent datum for the sub-pseudofunctor
 `P.fullsubcategory`: the same objects and transition morphisms, read in the fibres of `F`. -/
-def descentDataForget (D : P.fullsubcategory.DescentData f) : F.DescentData f where
+def _root_.Stacks.CategoryTheory.Pseudofunctor.ObjectProperty.descentDataForget (D : P.fullsubcategory.DescentData f) : F.DescentData f where
   obj i := (D.obj i).obj
   hom _ q _ _ f₁ f₂ hf₁ hf₂ := (D.hom q f₁ f₂ hf₁ hf₂).hom
   pullHom_hom _ _ g q q' hq _ _ f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂ :=
-    (P.hom_pullHom _ _ (D.hom q f₁ f₂ hf₁ hf₂) g gf₁ gf₂ hgf₁ hgf₂).symm.trans
+    ((Stacks.CategoryTheory.Pseudofunctor.ObjectProperty.hom_pullHom P _ _ (D.hom q f₁ f₂ hf₁ hf₂) g gf₁ gf₂ hgf₁ hgf₂)).symm.trans
       (congrArg InducedCategory.Hom.hom
         (D.pullHom_hom g q q' hq f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂))
   hom_self _ q _ g hg := congrArg InducedCategory.Hom.hom (D.hom_self q g hg)
@@ -153,8 +153,8 @@ def descentDataForget (D : P.fullsubcategory.DescentData f) : F.DescentData f wh
 
 /-- Forgetting the property `P` from the canonical descent datum of an object of
 `P.fullsubcategory` gives the canonical descent datum of the underlying object of `F`. -/
-theorem descentDataForget_toDescentData_obj (M : P.Obj (.mk (op S))) :
-    P.descentDataForget ((P.fullsubcategory.toDescentData f).obj M) =
+theorem _root_.Stacks.CategoryTheory.Pseudofunctor.ObjectProperty.descentDataForget_toDescentData_obj (M : P.Obj (.mk (op S))) :
+    (Stacks.CategoryTheory.Pseudofunctor.ObjectProperty.descentDataForget P ((P.fullsubcategory.toDescentData f).obj M)) =
       (F.toDescentData f).obj M.obj :=
   rfl
 
@@ -164,7 +164,7 @@ namespace Stacks.Descent
 
 /-- Quasi-coherence, as a property of objects of the categories of modules through which
 `AlgebraicGeometry.modulePullbackPseudofunctor` takes its values. -/
-def quasicoherentProperty : modulePullbackPseudofunctor.{u}.ObjectProperty where
+def quasicoherentProperty : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.ObjectProperty where
   prop X := SheafOfModules.isQuasicoherent X.as.unop.ringCatSheaf
 
 /-- Quasi-coherence is stable under the pullback functors. -/
@@ -202,12 +202,12 @@ theorem hom_pullHom {X₁ X₂ : Scheme.{u}} (M₁ : quasicoherentProperty.Obj (
 datum for `Stacks.Descent.qcohPseudofunctor`: the general
 `CategoryTheory.Pseudofunctor.ObjectProperty.descentDataForget` for quasi-coherence. -/
 def descentDataForget (D : qcohPseudofunctor.DescentData f) :
-    modulePullbackPseudofunctor.DescentData f :=
-  quasicoherentProperty.descentDataForget D
+    AlgebraicGeometry.modulePullbackPseudofunctor.DescentData f :=
+  (CategoryTheory.Pseudofunctor.ObjectProperty.descentDataForget quasicoherentProperty D)
 
 /-- The descent datum for `Stacks.Descent.qcohPseudofunctor` carried by a quasi-coherent descent
 datum. -/
-def descentDataLift (D : QuasicoherentDescentData f) : qcohPseudofunctor.DescentData f where
+def descentDataLift (D : AlgebraicGeometry.QuasicoherentDescentData f) : qcohPseudofunctor.DescentData f where
   obj i := ⟨D.obj.obj i, D.property i⟩
   hom _ q _ _ f₁ f₂ hf₁ hf₂ := ⟨D.obj.hom q f₁ f₂ hf₁ hf₂⟩
   pullHom_hom _ _ g q q' hq i₁ i₂ f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂ :=
@@ -223,7 +223,7 @@ def descentDataLift (D : QuasicoherentDescentData f) : qcohPseudofunctor.Descent
 quasi-coherent descent data of Stacks 023B. -/
 @[simps]
 def descentDataForgetFunctor :
-    qcohPseudofunctor.DescentData f ⥤ QuasicoherentDescentData f where
+    qcohPseudofunctor.DescentData f ⥤ AlgebraicGeometry.QuasicoherentDescentData f where
   obj D := ⟨descentDataForget D, fun i ↦ (D.obj i).property⟩
   map φ := ObjectProperty.homMk
     { hom i := (φ.hom i).hom
@@ -257,14 +257,14 @@ data of Stacks 023B: the two categories carry the same data, differing only in w
 quasi-coherence of the components is packaged into the objects or into the ambient full
 subcategory. -/
 def descentDataEquivalence :
-    qcohPseudofunctor.DescentData f ≌ QuasicoherentDescentData f :=
+    qcohPseudofunctor.DescentData f ≌ AlgebraicGeometry.QuasicoherentDescentData f :=
   descentDataForgetFunctor.asEquivalence
 
 /-- Forgetting quasi-coherence commutes with the pullback functors on morphisms. -/
 theorem hom_map_map {b₀ b₁ : LocallyDiscrete Scheme.{u}ᵒᵖ} (g : b₀ ⟶ b₁)
     {M₁ M₂ : quasicoherentProperty.Obj b₀} (φ : M₁ ⟶ M₂) :
     ((qcohPseudofunctor.map g).toFunctor.map φ).hom =
-      (modulePullbackPseudofunctor.map g).toFunctor.map φ.hom :=
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map g).toFunctor.map φ.hom :=
   rfl
 
 /-- Forgetting quasi-coherence commutes with the composition comparison of the pseudofunctor. -/
@@ -272,7 +272,7 @@ theorem hom_mapComp'_hom_app {b₀ b₁ b₂ : LocallyDiscrete Scheme.{u}ᵒᵖ}
     (a : b₀ ⟶ b₁) (b : b₁ ⟶ b₂) (ab : b₀ ⟶ b₂) (h : a ≫ b = ab)
     (M : quasicoherentProperty.Obj b₀) :
     ((qcohPseudofunctor.mapComp' a b ab h).hom.toNatTrans.app M).hom =
-      (modulePullbackPseudofunctor.mapComp' a b ab h).hom.toNatTrans.app M.obj :=
+      (AlgebraicGeometry.modulePullbackPseudofunctor.mapComp' a b ab h).hom.toNatTrans.app M.obj :=
   rfl
 
 /-- Inverse form of `Stacks.Descent.hom_mapComp'_hom_app`. -/
@@ -280,7 +280,7 @@ theorem hom_mapComp'_inv_app {b₀ b₁ b₂ : LocallyDiscrete Scheme.{u}ᵒᵖ}
     (a : b₀ ⟶ b₁) (b : b₁ ⟶ b₂) (ab : b₀ ⟶ b₂) (h : a ≫ b = ab)
     (M : quasicoherentProperty.Obj b₀) :
     ((qcohPseudofunctor.mapComp' a b ab h).inv.toNatTrans.app M).hom =
-      (modulePullbackPseudofunctor.mapComp' a b ab h).inv.toNatTrans.app M.obj :=
+      (AlgebraicGeometry.modulePullbackPseudofunctor.mapComp' a b ab h).inv.toNatTrans.app M.obj :=
   rfl
 
 /-- The transition morphisms of the canonical descent datum of `Stacks.Descent.qcohPseudofunctor`
@@ -289,7 +289,7 @@ theorem hom_toDescentData_obj_hom (M : quasicoherentProperty.Obj (.mk (op S)))
     {Y : Scheme.{u}} (q : Y ⟶ S) {i₁ i₂ : I} (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) :
     (((qcohPseudofunctor.toDescentData f).obj M).hom q f₁ f₂ hf₁ hf₂).hom =
-      ((canonicalDescentFunctor f).obj M).obj.hom q f₁ f₂ hf₁ hf₂ :=
+      ((AlgebraicGeometry.canonicalDescentFunctor f).obj M).obj.hom q f₁ f₂ hf₁ hf₂ :=
   rfl
 
 /-- Forgetting quasi-coherence from the canonical descent datum of
@@ -297,11 +297,11 @@ theorem hom_toDescentData_obj_hom (M : quasicoherentProperty.Obj (.mk (op S)))
 theorem descentDataForgetFunctor_obj_toDescentData
     (M : quasicoherentProperty.Obj (.mk (op S))) :
     descentDataForgetFunctor.obj ((qcohPseudofunctor.toDescentData f).obj M) =
-      (canonicalDescentFunctor f).obj M :=
-  ObjectProperty.FullSubcategory.ext (quasicoherentProperty.descentDataForget_toDescentData_obj M)
+      (AlgebraicGeometry.canonicalDescentFunctor f).obj M :=
+  ObjectProperty.FullSubcategory.ext ((CategoryTheory.Pseudofunctor.ObjectProperty.descentDataForget_toDescentData_obj quasicoherentProperty M))
 
 /-- `Stacks.Descent.descentDataForgetFunctor` undoes `Stacks.Descent.descentDataLift`. -/
-theorem descentDataForgetFunctor_obj_descentDataLift (D : QuasicoherentDescentData f) :
+theorem descentDataForgetFunctor_obj_descentDataLift (D : AlgebraicGeometry.QuasicoherentDescentData f) :
     descentDataForgetFunctor.obj (descentDataLift D) = D :=
   rfl
 
@@ -316,10 +316,10 @@ def homMk {D₁ D₂ : qcohPseudofunctor.DescentData f}
     (b : ∀ i, (D₁.obj i).obj ⟶ (D₂.obj i).obj)
     (hb : ∀ (Y : Scheme.{u}) (q : Y ⟶ S) (i₁ i₂ : I) (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
       (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q),
-      (modulePullbackPseudofunctor.map f₁.op.toLoc).toFunctor.map (b i₁) ≫
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map f₁.op.toLoc).toFunctor.map (b i₁) ≫
           (D₂.hom q f₁ f₂ hf₁ hf₂).hom =
         (D₁.hom q f₁ f₂ hf₁ hf₂).hom ≫
-          (modulePullbackPseudofunctor.map f₂.op.toLoc).toFunctor.map (b i₂)) :
+          (AlgebraicGeometry.modulePullbackPseudofunctor.map f₂.op.toLoc).toFunctor.map (b i₂)) :
     D₁ ⟶ D₂ where
   hom i := ⟨b i⟩
   comm Y q i₁ i₂ f₁ f₂ hf₁ hf₂ := ObjectProperty.hom_ext _ (hb Y q i₁ i₂ f₁ f₂ hf₁ hf₂)
@@ -338,7 +338,7 @@ variable {M N : quasicoherentProperty.Obj (.mk (op S))}
 morphism of the canonical descent data of Stacks 023D. -/
 def homForget (ψ : (qcohPseudofunctor.toDescentData f).obj M ⟶
     (qcohPseudofunctor.toDescentData f).obj N) :
-    (canonicalDescentFunctor f).obj M ⟶ (canonicalDescentFunctor f).obj N :=
+    (AlgebraicGeometry.canonicalDescentFunctor f).obj M ⟶ (AlgebraicGeometry.canonicalDescentFunctor f).obj N :=
   ObjectProperty.homMk
     { hom i := (ψ.hom i).hom
       comm _ q _ _ f₁ f₂ hf₁ hf₂ := by
@@ -353,7 +353,7 @@ theorem homForget_injective : Function.Injective (homForget (f := f) (M := M) (N
 /-- The canonical descent functor of Stacks 023D acts on morphisms as the canonical descent
 functor of `Stacks.Descent.qcohPseudofunctor` does. -/
 theorem canonicalDescentFunctor_map_eq (φ : M ⟶ N) :
-    (canonicalDescentFunctor f).map φ = homForget ((qcohPseudofunctor.toDescentData f).map φ) := by
+    (AlgebraicGeometry.canonicalDescentFunctor f).map φ = homForget ((qcohPseudofunctor.toDescentData f).map φ) := by
   apply ObjectProperty.hom_ext
   apply Pseudofunctor.DescentData.hom_ext
   intro i
@@ -369,7 +369,7 @@ theorem homForget_hom_hom (ψ : (qcohPseudofunctor.toDescentData f).obj M ⟶
 descent data for `Stacks.Descent.qcohPseudofunctor`.  This is the inverse of
 `Stacks.Descent.homForget`; see the implementation notes for the two devices that make it
 elaborate. -/
-def homLift (ψ : (canonicalDescentFunctor f).obj M ⟶ (canonicalDescentFunctor f).obj N) :
+def homLift (ψ : (AlgebraicGeometry.canonicalDescentFunctor f).obj M ⟶ (AlgebraicGeometry.canonicalDescentFunctor f).obj N) :
     (qcohPseudofunctor.toDescentData f).obj M ⟶ (qcohPseudofunctor.toDescentData f).obj N :=
   homMk (fun i ↦ ψ.hom.hom i) fun _ q _ _ f₁ f₂ hf₁ hf₂ ↦ by
     rw [hom_toDescentData_obj_hom N q f₁ f₂ hf₁ hf₂,
@@ -379,7 +379,7 @@ def homLift (ψ : (canonicalDescentFunctor f).obj M ⟶ (canonicalDescentFunctor
 
 /-- `Stacks.Descent.homForget` undoes `Stacks.Descent.homLift`. -/
 theorem homForget_homLift
-    (ψ : (canonicalDescentFunctor f).obj M ⟶ (canonicalDescentFunctor f).obj N) :
+    (ψ : (AlgebraicGeometry.canonicalDescentFunctor f).obj M ⟶ (AlgebraicGeometry.canonicalDescentFunctor f).obj N) :
     homForget (homLift ψ) = ψ :=
   ObjectProperty.hom_ext _ <| Pseudofunctor.DescentData.hom_ext fun i ↦
     (homForget_hom_hom _ i).trans (homMk_hom_hom _ _ i)
@@ -402,7 +402,7 @@ covering family the canonical descent functor on quasi-coherent modules is faith
 theorem faithful_canonicalDescentFunctor_of_isPrestack
     [qcohPseudofunctor.IsPrestack Scheme.fpqcTopology.{u}]
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
-    (canonicalDescentFunctor f).Faithful where
+    (AlgebraicGeometry.canonicalDescentFunctor f).Faithful where
   map_injective {_M _N φ φ'} hφ :=
     (qcohPseudofunctor.fullyFaithfulToDescentData f
       (sieve_ofArrows_mem_fpqcTopology hfpqc)).map_injective
@@ -419,13 +419,13 @@ is available from the stack condition alone, as is
 theorem nonempty_fullyFaithful_canonicalDescentFunctor_of_isPrestack
     [qcohPseudofunctor.IsPrestack Scheme.fpqcTopology.{u}]
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
-    Nonempty (canonicalDescentFunctor f).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful := by
   have hb := (Functor.FullyFaithful.nonempty_iff_map_bijective
     (qcohPseudofunctor.toDescentData f)).1
       ⟨qcohPseudofunctor.fullyFaithfulToDescentData f
         (sieve_ofArrows_mem_fpqcTopology hfpqc)⟩
   refine (Functor.FullyFaithful.nonempty_iff_map_bijective _).2 fun M N ↦ ?_
-  have hcomp : ((canonicalDescentFunctor f).map : (M ⟶ N) → _) =
+  have hcomp : ((AlgebraicGeometry.canonicalDescentFunctor f).map : (M ⟶ N) → _) =
       homForget ∘ ((qcohPseudofunctor.toDescentData f).map : (M ⟶ N) → _) :=
     funext fun φ ↦ canonicalDescentFunctor_map_eq φ
   rw [hcomp]
@@ -436,7 +436,7 @@ of quasi-coherent modules is a stack for the fpqc topology, then every quasi-coh
 datum for an fpqc covering family is effective. -/
 theorem isEffective_of_isStack [qcohPseudofunctor.IsStack Scheme.fpqcTopology.{u}]
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S)
-    (D : QuasicoherentDescentData f) : D.IsEffective := by
+    (D : AlgebraicGeometry.QuasicoherentDescentData f) : D.IsEffective := by
   have := qcohPseudofunctor.isEquivalence_toDescentData f
     (sieve_ofArrows_mem_fpqcTopology hfpqc)
   obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage
@@ -455,7 +455,7 @@ No hypothesis on the family: the two categories of descent data are equivalent b
 `Stacks.Descent.descentDataForgetFunctor_obj_toDescentData`, so an effectivity witness
 transports back along it. -/
 theorem essSurj_toDescentData_of_forall_isEffective
-    (h : ∀ D : QuasicoherentDescentData f, D.IsEffective) :
+    (h : ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective) :
     (qcohPseudofunctor.toDescentData f).EssSurj where
   mem_essImage D := by
     obtain ⟨M, ⟨e⟩⟩ := h (descentDataForgetFunctor.obj D)

@@ -133,13 +133,15 @@ once at each end of the inequality.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category C] [Abelian C] {A B : C}
 
@@ -170,8 +172,9 @@ def cokernelFactorThruCoimageIso (φ : A ⟶ B) :
 end CategoryTheory.Abelian
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- If the cohomology groups `M ⟶ N ⟶ P` are exact at `N` and `P` is a zero object, then
 `M ⟶ N` is onto. -/
@@ -215,12 +218,12 @@ theorem surjective_cohomologyOverFieldMap_of_isZero {F G : X.Modules} (φ : F �
     Function.Surjective (cohomologyOverFieldMap k g φ n) := by
   have h₁ : Function.Surjective (cohomologyOverFieldMap k g (Abelian.coimage.π φ) n) :=
     surjective_cohomologyOverFieldMap_g_of_isZero_succ_X₁ k g
-      (Abelian.shortExact_cokernelSequence_kernel_ι φ) n hker
+      (CategoryTheory.Abelian.shortExact_cokernelSequence_kernel_ι φ) n hker
   have hcoker' : IsZero (cohomologyOverField k g (cokernel (Abelian.factorThruCoimage φ)) n) :=
-    hcoker.of_iso (cohomologyOverFieldIso k g (Abelian.cokernelFactorThruCoimageIso φ) n)
+    hcoker.of_iso (cohomologyOverFieldIso k g (CategoryTheory.Abelian.cokernelFactorThruCoimageIso φ) n)
   have h₂ : Function.Surjective (cohomologyOverFieldMap k g (Abelian.factorThruCoimage φ) n) :=
     surjective_cohomologyOverFieldMap_f_of_isZero_X₃ k g
-      (Abelian.shortExact_cokernelSequence_factorThruCoimage φ) n hcoker'
+      (CategoryTheory.Abelian.shortExact_cokernelSequence_factorThruCoimage φ) n hcoker'
   intro y
   obtain ⟨x, hx⟩ := h₂ y
   obtain ⟨z, hz⟩ := h₁ x
@@ -242,7 +245,7 @@ theorem finrank_cohomologyOverField_le_of_isZero {F G : X.Modules} (φ : F ⟶ G
   LinearMap.finrank_le_finrank_of_surjective (f := (cohomologyOverFieldMap k g φ n).hom)
     (surjective_cohomologyOverFieldMap_of_isZero k g φ n hcoker hker)
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The surjectivity of `H¹(X, 𝒪_X) ⟶ H¹(X, f_*𝒪_Y)`**, for the canonical comparison map of a
 morphism `f : Y ⟶ X`, given that the cokernel of that map has vanishing `H¹` and its kernel
@@ -271,7 +274,7 @@ hypothesis that `f` is a closed immersion over a dense open, which the source us
 produce them. The tag itself, under exactly the source's hypotheses, is
 `AlgebraicGeometry.genus_le_of_isFinite_of_isClosedImmersion_over_dense_open`, which discharges
 all three. -/
-theorem genus_le_of_isAffineHom_of_isZero (f : Y ⟶ X) [IsAffineHom f]
+theorem genus_le_of_isAffineHom_of_isZero (f : Y ⟶ X) [AlgebraicGeometry.IsAffineHom f]
     (hcoker : IsZero (cohomologyOverField k g (cokernel (structureSheafToPushforward f)) 1))
     (hker : IsZero (cohomologyOverField k g (kernel (structureSheafToPushforward f)) 2))
     (hfin : FiniteDimensional k (cohomologyOverField k g (structureSheafModule X) 1)) :
@@ -289,7 +292,7 @@ abelian-group spelling of cohomology.** This is
 `AlgebraicGeometry.genus_le_of_isAffineHom_of_isZero` with the two vanishing hypotheses stated
 for `Hgroup`, the right derived functor of the abelian-group-valued sections, which is the
 spelling in which the vanishing theorems of the library are stated. -/
-theorem genus_le_of_isAffineHom_of_isZero_hgroup (f : Y ⟶ X) [IsAffineHom f]
+theorem genus_le_of_isAffineHom_of_isZero_hgroup (f : Y ⟶ X) [AlgebraicGeometry.IsAffineHom f]
     (hcoker : IsZero
       (Hgroup X.ringCatSheaf ⊤ 1 (cokernel (structureSheafToPushforward f))))
     (hker : IsZero
@@ -309,7 +312,7 @@ dimension. The transport is
 `Stacks.LocalCohomology.isZero_Hgroup_of_subsingleton_sheafCohomology`, which is why both
 degrees are required to be positive and the two hypotheses are stated in degrees one and two. -/
 theorem genus_le_of_isAffineHom_of_subsingleton_sheafCohomology (f : Y ⟶ X)
-    [IsAffineHom f]
+    [AlgebraicGeometry.IsAffineHom f]
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
     (hcoker : Subsingleton (Sheaf.H ((SheafOfModules.toSheaf X.ringCatSheaf).obj
       (cokernel (structureSheafToPushforward f))) 1))
@@ -324,3 +327,4 @@ theorem genus_le_of_isAffineHom_of_subsingleton_sheafCohomology (f : Y ⟶ X)
 end AlgebraicGeometry
 
 end
+end Stacks

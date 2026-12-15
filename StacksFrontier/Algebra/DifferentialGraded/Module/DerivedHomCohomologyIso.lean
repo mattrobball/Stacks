@@ -100,13 +100,15 @@ part here.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 universe u w
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (B : Type u) [Category.{0} B] [Preadditive B] (K : CochainComplex B ℤ)
 
@@ -436,3 +438,4 @@ def homologyCoyonedaNatIso (n : ℤ) :
 end CochainComplex
 
 end
+end Stacks

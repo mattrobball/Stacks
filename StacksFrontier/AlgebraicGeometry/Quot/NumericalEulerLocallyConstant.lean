@@ -34,6 +34,7 @@ not prove.
 * [Stacks Project, Tag 0A1P](https://stacks.math.columbia.edu/tag/0A1P)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -47,18 +48,19 @@ constancy of `χ_i` unconditionally. -/
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model is forced by the base
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullback`. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 namespace NumericalSituation
 
@@ -78,3 +80,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

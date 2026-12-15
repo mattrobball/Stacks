@@ -69,8 +69,8 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D 
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
 
 /-- Two derived limits of one inverse system are isomorphic. -/
-theorem IsDerivedLimit.nonempty_iso {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩]
-    {K K' : D} (h : IsDerivedLimit F K) (h' : IsDerivedLimit F K') : Nonempty (K ≅ K') := by
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit.nonempty_iso {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩]
+    {K K' : D} (h : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K) (h' : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K') : Nonempty (K ≅ K') := by
   obtain ⟨p, δ, hT⟩ := h
   obtain ⟨p', δ', hT'⟩ := h'
   obtain ⟨e, -⟩ := exists_iso_of_arrow_iso _ _ (rot_of_distTriang _ hT)
@@ -81,11 +81,11 @@ variable {D' : Type*} [Category D'] [Preadditive D'] [HasZeroObject D'] [HasShif
   [∀ n : ℤ, (shiftFunctor D' n).Additive] [Pretriangulated D']
 
 /-- A triangulated functor preserving the product carries a derived limit to a derived limit. -/
-theorem IsDerivedLimit.map {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩] {K : D}
-    (h : IsDerivedLimit F K) (G : D ⥤ D') [G.CommShift ℤ] [G.IsTriangulated]
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit.map {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩] {K : D}
+    (h : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K) (G : D ⥤ D') [G.CommShift ℤ] [G.IsTriangulated]
     [HasProduct fun n : ℕ => (F ⋙ G).obj ⟨n⟩]
     [PreservesLimit (Discrete.functor fun n : ℕ => F.obj ⟨n⟩) G] :
-    IsDerivedLimit (F ⋙ G) (G.obj K) := by
+    Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ G) (G.obj K) := by
   have : HasProduct fun n : ℕ => G.obj (F.obj ⟨n⟩) := ‹HasProduct fun n : ℕ => (F ⋙ G).obj ⟨n⟩›
   obtain ⟨p, δ, hT⟩ := h
   let e := PreservesProduct.iso G fun n : ℕ => F.obj ⟨n⟩
@@ -121,7 +121,7 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
 /-- The first map of a distinguished triangle is an isomorphism on cohomology in the degrees
 `≥ t + 2` when its third vertex lies in `D^{≤ t}`. -/
-theorem isIso_homologyMap_mor₁_of_isLE (T : Pretriangulated.Triangle (DerivedCategory C))
+theorem _root_.Stacks.DerivedCategory.isIso_homologyMap_mor₁_of_isLE (T : Pretriangulated.Triangle (DerivedCategory C))
     (hT : T ∈ distTriang _) (t : ℤ) (h : T.obj₃.IsLE t) (i : ℤ) (hi : t + 2 ≤ i) :
     IsIso ((homologyFunctor C i).map T.mor₁) := by
   have hepi : Epi ((homologyFunctor C i).map T.mor₁) :=
@@ -133,7 +133,7 @@ theorem isIso_homologyMap_mor₁_of_isLE (T : Pretriangulated.Triangle (DerivedC
   exact isIso_of_mono_of_epi _
 
 /-- The truncation map `K ⟶ τ_{≥ a} K` is an isomorphism on cohomology in the degree `a`. -/
-theorem isIso_homologyFunctor_map_truncGEπ_app_self (K : DerivedCategory C) (a : ℤ) :
+theorem _root_.Stacks.DerivedCategory.isIso_homologyFunctor_map_truncGEπ_app_self (K : DerivedCategory C) (a : ℤ) :
     IsIso ((homologyFunctor C a).map ((TStructure.t.truncGEπ a).app K)) := by
   let T := (TStructure.t.triangleLEGE (a - 1) a (by omega)).obj K
   have hT := TStructure.t.triangleLEGE_distinguished (a - 1) a (by omega) K
@@ -148,7 +148,7 @@ theorem isIso_homologyFunctor_map_truncGEπ_app_self (K : DerivedCategory C) (a 
 
 /-- If `D ∈ D^{≤ m}`, the `m`-th cohomology of `D` satisfies a property `P` closed under
 isomorphism, and every morphism from `D` to `Y[-m]` with `P Y` is zero, then `D ∈ D^{≤ m - 1}`. -/
-theorem isLE_pred_of_subsingleton_hom_single (P : C → Prop)
+theorem _root_.Stacks.DerivedCategory.isLE_pred_of_subsingleton_hom_single (P : C → Prop)
     (hP : ∀ {Y Y' : C}, (Y ≅ Y') → P Y → P Y') (D : DerivedCategory C) (m : ℤ) (hm : D.IsLE m)
     (hD : P ((homologyFunctor C m).obj D))
     (hvan : ∀ Y : C, P Y → Subsingleton (D ⟶ (singleFunctor C m).obj Y)) : D.IsLE (m - 1) := by
@@ -159,7 +159,7 @@ theorem isLE_pred_of_subsingleton_hom_single (P : C → Prop)
   · let π := (TStructure.t.truncGEπ m).app D
     obtain ⟨Y, ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE
       ((TStructure.t.truncGE m).obj D) m
-    have := isIso_homologyFunctor_map_truncGEπ_app_self D m
+    have := Stacks.DerivedCategory.isIso_homologyFunctor_map_truncGEπ_app_self D m
     have hY : P Y := hP ((asIso ((homologyFunctor C m).map π)) ≪≫
       (homologyFunctor C m).mapIso e ≪≫ (singleFunctorCompHomologyFunctorIso C m).app Y) hD
     have h0 : π ≫ e.hom = 0 := (hvan Y hY).elim _ _
@@ -172,7 +172,7 @@ theorem isLE_pred_of_subsingleton_hom_single (P : C → Prop)
 
 /-- A bounded above object of `D(𝒜)` whose cohomology objects satisfy a property `P` closed under
 isomorphism, with no nonzero map to any `Y[-j]` with `j > t` and `P Y`, lies in `D^{≤ t}`. -/
-theorem isLE_of_subsingleton_hom_single (P : C → Prop)
+theorem _root_.Stacks.DerivedCategory.isLE_of_subsingleton_hom_single (P : C → Prop)
     (hP : ∀ {Y Y' : C}, (Y ≅ Y') → P Y → P Y') (D : DerivedCategory C) (b t : ℤ) (hb : D.IsLE b)
     (hD : ∀ j, P ((homologyFunctor C j).obj D))
     (hvan : ∀ j, t < j → ∀ Y : C, P Y → Subsingleton (D ⟶ (singleFunctor C j).obj Y)) :
@@ -191,7 +191,7 @@ theorem isLE_of_subsingleton_hom_single (P : C → Prop)
         rwa [max_eq_left h] at ih
       · rw [max_eq_right (by omega : t ≤ b - ((k + 1 : ℕ) : ℤ))]
         rw [max_eq_right h.le] at ih
-        have := isLE_pred_of_subsingleton_hom_single P hP D (b - k) ih (hD _)
+        have := Stacks.DerivedCategory.isLE_pred_of_subsingleton_hom_single P hP D (b - k) ih (hD _)
           (hvan (b - k) h)
         rwa [show b - (k : ℤ) - 1 = b - ((k + 1 : ℕ) : ℤ) by push_cast; ring] at this
   have := key (b - t).toNat
@@ -366,8 +366,8 @@ abbrev pushforwardSheafHomSystem (F : ℕ ⥤ DStd X) (E : DStd X) : ℕᵒᵖ �
 
 /-- `Rf_* R𝓗om(hocolim Kₙ, E)` is a derived limit of the system `n ↦ Rf_* R𝓗om(Kₙ, E)`. -/
 theorem isDerivedLimit_pushforwardSheafHomSystem (F : ℕ ⥤ DStd X) (E : DStd X) {K : DStd X}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (pushforwardSheafHomSystem f F E)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (pushforwardSheafHomSystem f F E)
       ((pushStd f).obj (((derivedSheafHom X.sheaf).obj (op K)).obj E)) :=
   (isDerivedLimit_derivedSheafHom_of_isHomotopyColimit X.sheaf F E hK).map (pushStd f)
 
@@ -375,17 +375,17 @@ theorem isDerivedLimit_pushforwardSheafHomSystem (F : ℕ ⥤ DStd X) (E : DStd 
 objects. -/
 theorem isDerivedLimit_of_isHomotopyColimit_dualSystem (M : ℕᵒᵖ ⥤ DStd S)
     (hM : ∀ n, IsPerfectSite (M.obj n)) {L : DStd S}
-    (hL : IsHomotopyColimit (dualSystem M) L) :
-    IsDerivedLimit M (((derivedSheafHom S.sheaf).obj (op L)).obj (unitObj S)) :=
-  IsDerivedLimit.of_natIso (bidualSystemIso M hM).symm
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimit (dualSystem M) L) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit M (((derivedSheafHom S.sheaf).obj (op L)).obj (unitObj S)) :=
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso (bidualSystemIso M hM).symm
     (isDerivedLimit_derivedSheafHom_of_isHomotopyColimit S.sheaf (dualSystem M) (unitObj S) hL)
 
 /-- If `K = hocolim Kₙ`, the objects `Mₙ = Rf_* R𝓗om(Kₙ, E)` are perfect and `L = hocolim Mₙ^∨`,
 then `Rf_* R𝓗om(K, E) ≅ R𝓗om(L, 𝒪_S)`. -/
 theorem nonempty_iso_pushforward_sheafHom (F : ℕ ⥤ DStd X) (E : DStd X) {K : DStd X}
-    (hK : IsHomotopyColimit F K)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K)
     (hM : ∀ n, IsPerfectSite ((pushforwardSheafHomSystem f F E).obj n))
-    {L : DStd S} (hL : IsHomotopyColimit (dualSystem (pushforwardSheafHomSystem f F E)) L) :
+    {L : DStd S} (hL : CategoryTheory.Pretriangulated.IsHomotopyColimit (dualSystem (pushforwardSheafHomSystem f F E)) L) :
     Nonempty ((pushStd f).obj (((derivedSheafHom X.sheaf).obj (op K)).obj E) ≅
       ((derivedSheafHom S.sheaf).obj (op L)).obj (unitObj S)) :=
   (isDerivedLimit_pushforwardSheafHomSystem f F E hK).nonempty_iso
@@ -523,16 +523,16 @@ square `g' ≫ f = f' ≫ g`,
 
 `Rf'_* R𝓗om(L(g')^*K, L(g')^*E) ≅ R𝓗om(Lg^*L, 𝒪_{S'})`. -/
 theorem nonempty_iso_pushforward_sheafHom_pullback (F : ℕ ⥤ DStd X)
-    (hF : ∀ n, IsPerfectSite (F.obj n)) (E : DStd X) {K : DStd X} (hK : IsHomotopyColimit F K)
+    (hF : ∀ n, IsPerfectSite (F.obj n)) (E : DStd X) {K : DStd X} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K)
     (hM : ∀ n, IsPerfectSite ((pushforwardSheafHomSystem f F E).obj n))
     (hbc : ∀ n, IsIso ((derivedBaseChangeSquare g'.toLRSHom.toShHom f'.toLRSHom.toShHom
       f.toLRSHom.toShHom g.toLRSHom.toShHom sq).app ((homSystem F E).obj n)))
-    {L : DStd S} (hL : IsHomotopyColimit (dualSystem (pushforwardSheafHomSystem f F E)) L) :
+    {L : DStd S} (hL : CategoryTheory.Pretriangulated.IsHomotopyColimit (dualSystem (pushforwardSheafHomSystem f F E)) L) :
     Nonempty ((pushStd f').obj (((derivedSheafHom X'.sheaf).obj
         (op ((pullStd g').obj K))).obj ((pullStd g').obj E)) ≅
       ((derivedSheafHom S'.sheaf).obj (op ((pullStd g).obj L))).obj (unitObj S')) :=
   (isDerivedLimit_pushforwardSheafHomSystem f' (F ⋙ pullStd g') ((pullStd g').obj E)
-    (hK.map (pullStd g'))).nonempty_iso (IsDerivedLimit.of_natIso
+    (hK.map (pullStd g'))).nonempty_iso (CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso
       (baseChangeSystemsIso f f' g g' sq F hF E hM hbc)
       (isDerivedLimit_derivedSheafHom_of_isHomotopyColimit S'.sheaf
         (dualSystem (pushforwardSheafHomSystem f F E) ⋙ pullStd g) (unitObj S')
@@ -549,7 +549,7 @@ abbrev IsPseudoCoherentStd {X : Scheme.{u}} (K : DStd X) : Prop :=
 /-- Relative perfectness ([Stacks, Tag 0DI0]) at the standard model. -/
 abbrev IsRelPerfect {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
     (E : DStd X) : Prop :=
-  f.IsRelativelyPerfect E
+  (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f E)
 
 /-- An `S`-perfect object is pseudo-coherent: this is the first clause of [Stacks, Tag 0DI0]. -/
 theorem isPseudoCoherentStd_of_isRelPerfect {X S : Scheme.{u}} {f : X ⟶ S} [Flat f]
@@ -564,10 +564,12 @@ theorem isPerfectSite_of_isPerfect_ringedSpace {X : Scheme.{u}} {K : DStd X}
 variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
 
 /-- Relative perfectness is invariant under isomorphism in `D(𝒪_X)`. -/
-theorem isRelativelyPerfect_of_iso {E E' : DStd X} (e : E ≅ E') (h : f.IsRelativelyPerfect E) :
-    f.IsRelativelyPerfect E' := by
+theorem isRelativelyPerfect_of_iso {E E' : DStd X} (e : E ≅ E') (h : (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f E)) :
+    (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f E') := by
   obtain ⟨⟨K, hK, ⟨e₀⟩⟩, I, U, hU, h₂⟩ := h
-  refine ⟨⟨K, hK, ⟨e₀ ≪≫ e⟩⟩, I, U, hU, fun i => ?_⟩
+  have eStd : (DerivedCategory.Q (C := StructureSheafModules X.sheaf)).obj K ≅ E := e₀
+  have eComp := eStd ≪≫ e
+  refine ⟨⟨K, hK, ⟨eComp⟩⟩, I, U, hU, fun i => ?_⟩
   obtain ⟨a, b, hab⟩ := h₂ i
   refine ⟨a, b, fun F j hj => (hab F j hj).of_iso ?_⟩
   exact (DerivedCategory.homologyFunctor _ j).mapIso

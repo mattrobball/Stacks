@@ -117,9 +117,10 @@ anywhere in this library; see above.
 * [Stacks Project, Lemma 60.20.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -320,3 +321,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

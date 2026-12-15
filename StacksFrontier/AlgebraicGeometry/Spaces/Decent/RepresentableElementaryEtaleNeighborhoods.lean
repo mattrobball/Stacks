@@ -32,22 +32,24 @@ by one whose distinguished point is the only point above `w`.
   only point above the given one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ElementaryEtaleNeighborhood
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The scheme of an object of the site, pointed at one of its points, as an elementary étale
 neighbourhood of the point of the represented algebraic space defined by that point. -/
 abbrev self (W : BigFppfOver B S hS) (w : W.left.obj)
-    (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) :
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) :
     ElementaryEtaleNeighborhood B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
       (presheafPoint B S hS W w hw) where
   scheme := W
@@ -75,12 +77,12 @@ theorem pointsToScheme_pointsMap_of_eq {U V : BigFppfOver B S hS} (f : U ⟶ V)
 /-- **An affine elementary étale neighbourhood of a point of an affine representable space is
 refined by one whose distinguished point is the only point above the given one.** -/
 theorem exists_hom_of_unique_point (W : BigFppfOver B S hS) (w : W.left.obj)
-    (hw : B.Contains (Spec (.of (W.left.obj.residueField w))))
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w))))
     (E : ElementaryEtaleNeighborhood B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
-      (presheafPoint B S hS W w hw)) (hE : IsAffine E.scheme.left.obj) :
+      (presheafPoint B S hS W w hw)) (hE : AlgebraicGeometry.IsAffine E.scheme.left.obj) :
     ∃ E' : ElementaryEtaleNeighborhood B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
         (presheafPoint B S hS W w hw),
-      IsAffine E'.scheme.left.obj ∧
+      AlgebraicGeometry.IsAffine E'.scheme.left.obj ∧
       (∀ y : points B S hS (yoneda.obj E'.scheme),
         pointsMap B S hS (yoneda.obj E'.scheme) E'.toSpace y = presheafPoint B S hS W w hw →
           y = presheafPoint B S hS E'.scheme E'.point E'.residueField_contained) ∧
@@ -88,10 +90,10 @@ theorem exists_hom_of_unique_point (W : BigFppfOver B S hS) (w : W.left.obj)
   let q : E.scheme ⟶ W := yoneda.preimage E.toSpace
   have hq : yoneda.map q = E.toSpace := Functor.map_preimage _ _
   let f : E.scheme.left.obj ⟶ W.left.obj := (BigFppfOver.toScheme B S hS).map q
-  have hfe : Etale f := (presheaf_yoneda_map_etale_iff B S hS q).mp
+  have hfe : AlgebraicGeometry.Etale f := (presheaf_yoneda_map_etale_iff B S hS q).mp
     ((isEtale_iff_presheaf_of_yoneda B S hS _).mp (hq.symm ▸ E.etale_toSpace))
-  have hlqf : LocallyQuasiFinite f := by
-    rw [HasRingHomProperty.iff_appLE (P := @LocallyQuasiFinite)]
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite f := by
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.LocallyQuasiFinite)]
     intro U V e
     algebraize [(f.appLE U V e).hom]
     have := RingHom.Etale.toAlgebra (f.etale_appLE U.property V.property e)
@@ -111,10 +113,10 @@ theorem exists_hom_of_unique_point (W : BigFppfOver B S hS) (w : W.left.obj)
         (by rw [yoneda.map_id, Category.id_comp]; exact E.map_point)
   obtain ⟨o, ho, hos⟩ := isDiscrete_iff_forall_mem_exists_isOpen.mp
     (f.isDiscrete_preimage_singleton w) E.point hew
-  obtain ⟨g, hgo, hge⟩ := (isAffineOpen_top E.scheme.left.obj).exists_basicOpen_le
+  obtain ⟨g, hgo, hge⟩ := (AlgebraicGeometry.isAffineOpen_top E.scheme.left.obj).exists_basicOpen_le
     (V := ⟨o, ho⟩) ⟨E.point, (Set.ext_iff.mp hos E.point).mpr rfl |>.1⟩ trivial
   let O := E.scheme.left.obj.basicOpen g
-  have hO : IsAffineOpen O := (isAffineOpen_top E.scheme.left.obj).basicOpen g
+  have hO : AlgebraicGeometry.IsAffineOpen O := (AlgebraicGeometry.isAffineOpen_top E.scheme.left.obj).basicOpen g
   let E' := openRestrictionNeighborhood B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
     (presheafPoint B S hS W w hw) E O hge
   refine ⟨E', hO, ?_, ⟨openRestrictionNeighborhoodHom B S hS (yoneda.obj W)
@@ -135,3 +137,4 @@ end ElementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

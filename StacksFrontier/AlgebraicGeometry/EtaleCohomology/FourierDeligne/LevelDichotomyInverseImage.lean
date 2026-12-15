@@ -92,36 +92,36 @@ variable {Λ : Type} [CommRing Λ] [Finite Λ]
 morphism of connected schemes of `B` inducing surjections `π₁(Y, y) ⟶ π₁(X, f(y))`, and `F`
 locally constant of finite type on `X_étale` whose monodromy modules satisfy the dichotomy at
 every geometric point, so do those of `f⁻¹ F` (Tag 0DV6). -/
-theorem continuousModuleLevelDichotomy_inverseImage (B : BigEtaleSite.{u}) {X Y : B.Scheme}
+theorem continuousModuleLevelDichotomy_inverseImage (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme}
     [ConnectedSpace X.obj] [ConnectedSpace Y.obj] (f : Y ⟶ X)
-    (hf : ∀ y : GeometricPoint Y.obj, Function.Surjective (etaleFundamentalGroupMap f.hom y))
+    (hf : ∀ y : AlgebraicGeometry.GeometricPoint Y.obj, Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y))
     {F : EtaleModules.{u, 0} Λ X.obj}
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F)
     (hF' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ Y.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ f.hom).obj F)) {ℓ N c₀ : ℕ}
-    (hdich : ∀ x : GeometricPoint X.obj, ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj ⟨F, hF⟩)
-      ℓ N c₀) (y : GeometricPoint Y.obj) :
+    (hdich : ∀ x : AlgebraicGeometry.GeometricPoint X.obj, ContinuousModuleLevelDichotomy
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj ⟨F, hF⟩)
+      ℓ N c₀) (y : AlgebraicGeometry.GeometricPoint Y.obj) :
     ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ).functor.obj
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ).functor.obj
         ⟨_, hF'⟩) ℓ N c₀ := by
-  obtain ⟨α⟩ := nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso
+  obtain ⟨α⟩ := AlgebraicGeometry.nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso
     B f Λ y
-  let EY := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ
+  let EY := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ
   let FX : ObjectProperty.FullSubcategory
       (fun F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F) :=
     ⟨F, hF⟩
   let e : (etaleModuleInverseImage.{u, 0} Λ f.hom).obj F ≅
-      (etaleSiteSheafPullbackModule B f Λ).obj F :=
+      (AlgebraicGeometry.etaleSiteSheafPullbackModule B f Λ).obj F :=
     ((etaleModuleInverseImageAdj.{u, 0} Λ f.hom).leftAdjointUniq
-      (etaleSiteSheafPullbackModuleAdjunction B f Λ)).app F
+      (AlgebraicGeometry.etaleSiteSheafPullbackModuleAdjunction B f Λ)).app F
   let e' : (etaleModuleInverseImage.{u, 0} Λ f.hom).obj F ≅
-      ((etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ).obj FX).obj :=
+      ((AlgebraicGeometry.etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ).obj FX).obj :=
     e ≪≫ eqToIso (Functor.congr_obj
-      (etaleSiteFiniteTypeLocallyConstantModuleSheafPullback_comp_ι B f Λ) FX).symm
+      (AlgebraicGeometry.etaleSiteFiniteTypeLocallyConstantModuleSheafPullback_comp_ι B f Λ) FX).symm
   let e'' : (⟨_, hF'⟩ : ObjectProperty.FullSubcategory
       (fun F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ Y.obj.smallEtaleTopology F)) ≅
-      (etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ).obj FX :=
+      (AlgebraicGeometry.etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ).obj FX :=
     (ObjectProperty.fullyFaithfulι _).preimageIso e'
   exact ((hdich (y.map f.hom)).res _ (hf y)).of_iso (α.app FX ≪≫ EY.functor.mapIso e''.symm)
 

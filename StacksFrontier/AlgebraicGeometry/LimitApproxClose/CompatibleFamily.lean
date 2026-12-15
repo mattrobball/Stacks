@@ -137,7 +137,7 @@ lemma preimage_SpecMap_ringCocone_iSup_basicOpen (j : StageSubalgebra F P)
         (⨆ l, PrimeSpectrum.basicOpen (⟨c (stage j) l, hmem l⟩ : sub j) :
           (Spec (CommRingCat.of (sub j))).Opens) =
       (⨆ l, PrimeSpectrum.basicOpen (g l) : (Spec B).Opens) := by
-  refine (SpecMap_preimage_iSup_basicOpen ((ringCocone (P := P) τ).ι.app j)
+  refine (AlgebraicGeometry.SpecMap_preimage_iSup_basicOpen ((ringCocone (P := P) τ).ι.app j)
     (fun l ↦ (⟨c (stage j) l, hmem l⟩ : sub j))).trans ?_
   exact iSup_congr fun l ↦ congrArg PrimeSpectrum.basicOpen (hc (stage j) l)
 

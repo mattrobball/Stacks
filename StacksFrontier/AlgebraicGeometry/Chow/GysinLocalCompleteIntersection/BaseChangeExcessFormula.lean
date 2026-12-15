@@ -46,7 +46,7 @@ The restriction `res(f^!)` lives on the chosen fibre product `X ×_Y Y'`; it is 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
@@ -79,16 +79,16 @@ free `𝒦` isomorphic to the kernel of `(g')^*𝒞_{X/P} ⟶ 𝒞_{X'/P'}`,
 
 in `A^*(X' ⟶ Y')^∧`, the restriction being carried from `X ×_Y Y'` to `X'`. -/
 theorem SmoothFactorization.completedBivariantTransport_completedBivariantRestriction_gysinMap
-    (F : SmoothFactorization f) (hlf : IsLocalCompleteIntersectionMorphism f)
-    (hlf' : IsLocalCompleteIntersectionMorphism f') (𝒦 : X'.Modules)
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒦] (e : 𝒦 ≅ F.baseChangeExcessConormal hsq) :
+    (F : SmoothFactorization f) (hlf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
+    (hlf' : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f') (𝒦 : X'.Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒦] (e : 𝒦 ≅ F.baseChangeExcessConormal hsq) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian sX'
     haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-    haveI : IsLocallyNoetherian (pullback f g) :=
+    haveI : IsLocallyNoetherian (Limits.pullback f g) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
-    haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf 𝒦) :=
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf 𝒦) :=
       isFiniteLocallyFree_dualSheaf_of_schemeOpens 𝒦 inferInstance
     completedBivariantTransport C (pullback.fst f g ≫ sX) sX' (g ≫ sY) (pullback.snd f g)
         (pullbackSnd_comp_structureMorphism_eq C sX sY f hf g) f' hf' hsq.isoPullback.symm
@@ -101,16 +101,16 @@ theorem SmoothFactorization.completedBivariantTransport_completedBivariantRestri
   obtain ⟨P, i, h, _, _, rfl⟩ := F
   obtain ⟨_, _, _, _⟩ := isLocallyNoetherian_quadruple C sX sY sX' g
   have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian (h ≫ sY)
-  have : IsLocallyNoetherian (pullback h g) :=
+  have : IsLocallyNoetherian (Limits.pullback h g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst h g ≫ h ≫ sY)
-  have : IsLocallyNoetherian (pullback (i ≫ h) g) :=
+  have : IsLocallyNoetherian (Limits.pullback (i ≫ h) g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i ≫ h) g ≫ sX)
-  have : IsLocallyNoetherian (pullback i (pullback.fst h g)) :=
+  have : IsLocallyNoetherian (Limits.pullback i (pullback.fst h g)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i (pullback.fst h g) ≫ sX)
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf 𝒦) :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf 𝒦) :=
     isFiniteLocallyFree_dualSheaf_of_schemeOpens 𝒦 inferInstance
   set F : SmoothFactorization (i ≫ h) := ⟨P, i, h, inferInstance, inferInstance, rfl⟩ with hF
-  have : IsLocallyNoetherian (F.baseChange hsq).ambient := ‹IsLocallyNoetherian (pullback h g)›
+  have : IsLocallyNoetherian (F.baseChange hsq).ambient := ‹IsLocallyNoetherian (Limits.pullback h g)›
   have : IsLocallyNoetherian F.ambient := ‹IsLocallyNoetherian P›
   have : IsImmersion (F.baseChangeImm hsq.w) := F.isImmersion_baseChangeImm hsq
   have hiF : i ≫ (h ≫ sY) = sX := hf
@@ -191,7 +191,7 @@ with f, f' local complete intersection morphisms and the Gysin map existing for 
 of H^{-1}((g')^*NL_{X/Y}) → H^{-1}(NL_{X'/Y'}) is finite locally free, the Gysin map exists for \
 f', and res(f^!) = c_top(C^∨) ∘ (f')^! in A^*(X' → Y')^∧"]
 theorem completedBivariantTransport_completedBivariantRestriction_lciGysinMap
-    (hlf : IsLocalCompleteIntersectionMorphism f) (hlf' : IsLocalCompleteIntersectionMorphism f')
+    (hlf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (hlf' : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f')
     (hG : GysinMapExists f) :
     ∃ hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (kernel (HomologicalComplex.homologyMap
@@ -203,9 +203,9 @@ theorem completedBivariantTransport_completedBivariantRestriction_lciGysinMap
         haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
         haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian sX'
         haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-        haveI : IsLocallyNoetherian (pullback f g) :=
+        haveI : IsLocallyNoetherian (Limits.pullback f g) :=
           LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
-        haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf (kernel
+        haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf (kernel
             (HomologicalComplex.homologyMap
               (Stacks.NaiveCotangentFlatBaseChange.baseChangeMapOfComparison f f' g'
                 (AlgebraicGeometry.BaseChangeStalk.baseRingComparison f f' g' g hsq.w)

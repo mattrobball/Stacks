@@ -139,16 +139,16 @@ end Stalk
 
 section Main
 
-open _root_.AlgebraicGeometry Stacks.SheafOfModules
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry Stacks.SheafOfModules
 
 /-- [Stacks, Tag 0FZ3] (1) for the `Ext` groups of the standard model of the derived category:
 on a regular Noetherian scheme of dimension `d`, `Ext^n(F, G) = 0` for coherent `F`, `G` and
 `n > d`. The model-independent statement is `subsingleton_zExt_of_isRegular`. -/
-theorem subsingleton_zExt_of_isRegular_standard (X : Scheme.{u}) [IsNoetherian X] (hX : IsRegular X)
+theorem subsingleton_zExt_of_isRegular_standard (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) (F G : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (hG : _root_.SheafOfModules.IsCoherent G)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G)
     (n : ℤ) (hn : (d : ℤ) < n) :
-    Subsingleton (Abelian.zExt F G n) := by
+    Subsingleton (CategoryTheory.Abelian.zExt F G n) := by
   have _ : (Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).Additive :=
     Tensor.sheafTensor_additive.{u, u, u, u, u} (J := Opens.grothendieckTopology (X : TopCat.{u}))
       X.sheaf
@@ -193,7 +193,7 @@ theorem subsingleton_zExt_of_isRegular_standard (X : Scheme.{u}) [IsNoetherian X
     let eI := mapComplexSingleIso Fo I G eM
     exact (Equiv.subsingleton_congr (Iso.homCongr eN ((shiftFunctor _ j).mapIso eI))).mpr h
   have hloc : ∀ (W : X.Opens) (j : ℤ),
-      Subsingleton (Abelian.zExt (F.restrict W.ι) (G.restrict W.ι) j) →
+      Subsingleton (CategoryTheory.Abelian.zExt (F.restrict W.ι) (G.restrict W.ι) j) →
       (sectionComplex X.sheaf C W).ExactAt j := by
     intro W j h
     exact ((sectionComplex X.sheaf C W).exactAt_iff_isZero_homology j).mpr
@@ -307,9 +307,9 @@ end Standard
 
 section Parts
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
 
 /-- **Stacks Project, Tag 0FZ3, part (1).** Let `X` be a regular Noetherian scheme of dimension
 `d < ∞`. For coherent `𝒪_X`-modules `F` and `G`, `Ext^n_X(F, G) = 0` for every `n > d`.
@@ -318,10 +318,10 @@ The statement holds for every model of the derived category of `𝒪_X`-modules,
 non-negative degrees all of them compute the same `Ext` groups (`Abelian.Ext.homEquiv`). -/
 @[stacks 0FZ3 "part (1)"]
 theorem subsingleton_zExt_of_isRegular [HasDerivedCategory.{u + 1} X.Modules]
-    (hX : IsRegular X) (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
-    (F G : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F)
-    (hG : _root_.SheafOfModules.IsCoherent G) (n : ℤ) (hn : (d : ℤ) < n) :
-    Subsingleton (Abelian.zExt F G n) := by
+    (hX : AlgebraicGeometry.IsRegular X) (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
+    (F G : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
+    (hG : Root.SheafOfModules.IsCoherent G) (n : ℤ) (hn : (d : ℤ) < n) :
+    Subsingleton (CategoryTheory.Abelian.zExt F G n) := by
   obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ n by omega)
   let := HasExt.standard X.Modules
   have e₀ := (let := HasDerivedCategory.standard X.Modules
@@ -338,18 +338,18 @@ draws by induction along the truncation triangles, which is
 `Stacks.SeparatedCohomology.subsingleton_hom_of_isGE_of_isLE`. -/
 @[stacks 0FZ3 "part (2)"]
 theorem subsingleton_hom_of_homology_separated_of_isRegular
-    [HasDerivedCategory.{u + 1} X.Modules] (hX : IsRegular X) (d : ℕ)
+    [HasDerivedCategory.{u + 1} X.Modules] (hX : AlgebraicGeometry.IsRegular X) (d : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (K L : DerivedCategory X.Modules) (a : ℤ)
     (hKb : DerivedCategory.TStructure.t.bounded K)
     (hLb : DerivedCategory.TStructure.t.bounded L)
-    (hKcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hKcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)))
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (hK : ∀ i : ℤ, i < a + d → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K))
     (hL : ∀ i : ℤ, a ≤ i → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj L)) :
     Subsingleton (K ⟶ L) :=
   Stacks.SeparatedCohomology.subsingleton_hom_of_isGE_of_isLE
-    (fun M : X.Modules => M.IsCoherent) d
+    (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) d
     (subsingleton_zExt_of_isRegular hX d hd)
     K L a hKb hLb hKcoh hLcoh
     ((DerivedCategory.isGE_iff K (a + d)).2 hK)
@@ -366,8 +366,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- The predicate `AlgebraicGeometry.SeparatedCohomologyHomVanishing`, which [Stacks, Tag 0FZ4]
 is stated against, holds on every Noetherian scheme in every dimension: it is [Stacks, Tag 0FZ3]
 (2), `Stacks.RegularExtVanishing.subsingleton_hom_of_homology_separated_of_isRegular`. -/
-theorem separatedCohomologyHomVanishing (X : Scheme.{u}) [IsNoetherian X] (d : ℕ) :
-    SeparatedCohomologyHomVanishing X d :=
+theorem _root_.Stacks.AlgebraicGeometry.separatedCohomologyHomVanishing (X : Scheme.{u}) [IsNoetherian X] (d : ℕ) :
+    Stacks.AlgebraicGeometry.SeparatedCohomologyHomVanishing X d :=
   fun hX hd K L hKb hLb hKcoh hLcoh a hK hL =>
     Stacks.RegularExtVanishing.subsingleton_hom_of_homology_separated_of_isRegular hX d hd K L a
       hKb hLb hKcoh hLcoh hK hL
@@ -375,8 +375,8 @@ theorem separatedCohomologyHomVanishing (X : Scheme.{u}) [IsNoetherian X] (d : �
 /-- The predicate `AlgebraicGeometry.HomVanishingAcrossCohomologyGap` holds: it is
 `AlgebraicGeometry.separatedCohomologyHomVanishing` quantified over the scheme and the
 dimension. -/
-theorem homVanishingAcrossCohomologyGap : HomVanishingAcrossCohomologyGap.{u} :=
-  fun W _ e => separatedCohomologyHomVanishing W e
+theorem _root_.Stacks.AlgebraicGeometry.homVanishingAcrossCohomologyGap : Stacks.AlgebraicGeometry.HomVanishingAcrossCohomologyGap.{u} :=
+  fun W _ e => Stacks.AlgebraicGeometry.separatedCohomologyHomVanishing W e
 
 end AlgebraicGeometry
 

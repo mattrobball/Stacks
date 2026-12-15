@@ -36,7 +36,7 @@ units, by the general fact that an isomorphism of sheaves of graded algebras doe
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped TensorProduct
 
 universe u
@@ -44,18 +44,18 @@ universe u
 namespace SheafOfModules.GradedAlgebra
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
-  {A B : GradedAlgebra.{u, u} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R}
 
 /-- A homomorphism of sheaves of graded algebras carries heterogeneously equal sections of two
 pieces whose degrees are equal to heterogeneously equal sections. -/
-theorem heq_hom_app (f : A ⟶ B) {n m : ℤ} (h : n = m) (U : Cᵒᵖ) {a : (A.piece n).val.obj U}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.heq_hom_app (f : A ⟶ B) {n m : ℤ} (h : n = m) (U : Cᵒᵖ) {a : (A.piece n).val.obj U}
     {b : (A.piece m).val.obj U} (hab : HEq a b) :
     HEq ((f.app n).val.app U a) ((f.app m).val.app U b) := by
   subst h
   rw [eq_of_heq hab]
 
 /-- An isomorphism of sheaves of graded algebras carries the unit section to the unit section. -/
-theorem iso_hom_app_one_eval (e : A ≅ B) (U : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.iso_hom_app_one_eval (e : A ≅ B) (U : Cᵒᵖ) :
     (e.hom.app 0).val.app U (A.one.eval U) = B.one.eval U := by
   set u := (e.hom.app 0).val.app U (A.one.eval U)
   set x := (e.inv.app 0).val.app U (B.one.eval U)
@@ -64,7 +64,7 @@ theorem iso_hom_app_one_eval (e : A ≅ B) (U : Cᵒᵖ) :
     rw [e.inv_hom_id]
     rfl
   have h2 : HEq ((e.hom.app (0 + 0)).val.app U ((A.mul 0 0).app U (A.one.eval U) x))
-      ((e.hom.app 0).val.app U x) := heq_hom_app e.hom (zero_add 0) U (A.one_mul 0 U x)
+      ((e.hom.app 0).val.app U x) := Stacks.SheafOfModules.GradedAlgebra.heq_hom_app e.hom (zero_add 0) U (A.one_mul 0 U x)
   rw [e.hom.map_mul 0 0 U, hx] at h2
   exact eq_of_heq ((B.mul_one 0 U u).symm.trans h2)
 
@@ -110,7 +110,7 @@ theorem map_mul_of_mulSheaf_comp_tensorSheafMap {W : Scheme.{u}}
   refine Eq.trans (congrArg (Hom.app (e (i + j)).val U)
     (SheafOfModules.GradedAlgebra.mulSheaf_unit A i j U x y).symm) ?_
   refine Eq.trans (congrArg (fun φ => Hom.app (SheafOfModules.Hom.val φ) U
-    ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y))) hsq) ?_
+    ((PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y))) hsq) ?_
   refine Eq.trans (congrArg (Hom.app (SheafOfModules.GradedAlgebra.mulSheaf B i j).val U)
     (Stacks.RingedSpace.tensorSheaf_map_unit_tmul W.toRingedSpace (e i) (e j) U x y)) ?_
   exact SheafOfModules.GradedAlgebra.mulSheaf_unit B i j U _ _

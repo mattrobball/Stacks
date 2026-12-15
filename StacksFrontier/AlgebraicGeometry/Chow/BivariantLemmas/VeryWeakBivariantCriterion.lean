@@ -154,19 +154,19 @@ variable {X Y T : Scheme.{u}} (f : X ⟶ Y) (g : T ⟶ Y) (L : T.Modules)
 
 /-- The invertible module `𝒩'` of condition (3) of Stacks 0B76: the pullback of `ℒ'` to the base
 change `X' = Y' ×_Y X`. -/
-abbrev bivariantPullbackModule : (pullback f g).Modules :=
+abbrev bivariantPullbackModule : (Limits.pullback f g).Modules :=
   (Scheme.Modules.pullback (pullback.snd f g)).obj L
 
 /-- The section `t'` of condition (3) of Stacks 0B76: the pullback of `s'` to the base change
 `X' = Y' ×_Y X`. -/
 abbrev bivariantPullbackSection (s : Γ(L, ⊤)) : Γ(bivariantPullbackModule f g L, ⊤) :=
-  pullbackGlobalSections (pullback.snd f g) L s
+  AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s
 
 /-- The divisor `E'` of condition (3) of Stacks 0B76: the zero scheme on the base change
 `X' = Y' ×_Y X` of the pulled-back section, which by Stacks 0B6Y is the inverse image of the
 divisor `D' = Z(s')` on `Y'`. -/
-abbrev bivariantPullbackZeroScheme (s : Γ(L, ⊤)) : (pullback f g).IdealSheafData :=
-  Stacks.Divisors.zeroScheme (pullback f g) (bivariantPullbackModule f g L)
+abbrev bivariantPullbackZeroScheme (s : Γ(L, ⊤)) : (Limits.pullback f g).IdealSheafData :=
+  Stacks.Divisors.zeroScheme (Limits.pullback f g) (bivariantPullbackModule f g L)
     (bivariantPullbackSection f g L s)
 
 end BivariantPullback
@@ -237,7 +237,7 @@ def VeryWeakCapRule.IsGysinNaturalOnCycles {C : ChowSituation.{u}} {X Y : Scheme
       ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme T L s).subschemeι).obj L))
     (i : D ⟶ T) [IsClosedImmersion i] (hker : i.ker = Stacks.Divisors.zeroScheme T L s)
     (gZ : D ⟶ Y) [LocallyOfFiniteType gZ] (hgZ : i ≫ g = gZ) (k : ℤ)
-    (e : pullback f gZ ≅ (bivariantPullbackZeroScheme f g L s).subscheme)
+    (e : Limits.pullback f gZ ≅ (bivariantPullbackZeroScheme f g L s).subscheme)
     (_he₁ : e.hom ≫ (bivariantPullbackZeroScheme f g L s).subschemeι =
       pullback.map f gZ f g (𝟙 X) i (𝟙 Y) (by simp)
         (by rw [Category.comp_id]; exact hgZ.symm))
@@ -289,7 +289,7 @@ def VeryWeakCapRule.IsCycleGysinNatural {C : ChowSituation.{u}} {X Y : Scheme.{u
           ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme T L s).subschemeι).obj L))
         (i : D ⟶ T) [IsClosedImmersion i] (hker : i.ker = Stacks.Divisors.zeroScheme T L s)
         (gZ : D ⟶ Y) [LocallyOfFiniteType gZ] (hgZ : i ≫ g = gZ)
-        (e : pullback f gZ ≅ (bivariantPullbackZeroScheme f g L s).subscheme)
+        (e : Limits.pullback f gZ ≅ (bivariantPullbackZeroScheme f g L s).subscheme)
         (_he₁ : e.hom ≫ (bivariantPullbackZeroScheme f g L s).subschemeι =
           pullback.map f gZ f g (𝟙 X) i (𝟙 Y) (by simp)
             (by rw [Category.comp_id]; exact hgZ.symm))
@@ -396,7 +396,7 @@ fundamental cycle of the fibre, which is exactly the summand of
 theorem sub_gysinCycleMapAlong_sections_eq_of_familyFibreDifference (C : ChowSituation.{u})
     {Z : Scheme.{u}} (q : Z ⟶ C.S) [LocallyOfFiniteType q] (k : ℤ) {J : Type u}
     (W : J → (projectiveLineProduct q).IdealSheafData)
-    (hInt : ∀ j, IsIntegral (W j).subscheme)
+    (hInt : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ familyStructureMorphism q) =
       ((k + 1 : ℤ) : EInt))
     (hn0 : ∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (zeroSection q))
@@ -662,8 +662,8 @@ theorem cap_gysinCycleMapAlong_zeroSection_eq_infinitySection_of_isCycleGysinNat
   obtain ⟨δ, -, hcond⟩ := hc (pullback.fst (g ≫ sY) (relativeProjectiveLine C.S ↘ C.S) ≫ g) k β
   -- condition (3) at a section `σ = constantSection e` presented by `(L, s)`
   have key : ∀ (σ : T ⟶ projectiveLineProduct (g ≫ sY)) [IsClosedImmersion σ]
-      (σ' : pullback f g ⟶ projectiveLineProduct (pullback.fst f g ≫ f ≫ sY))
-      [IsClosedImmersion σ'] (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)),
+      (σ' : Limits.pullback f g ⟶ projectiveLineProduct (pullback.fst f g ≫ f ≫ sY))
+      [IsClosedImmersion σ'] (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)),
       σ = constantSection (g ≫ sY) e → σ' = constantSection (pullback.fst f g ≫ f ≫ sY) e →
       ∀ (L : (projectiveLineProduct (g ≫ sY)).Modules)
       [AlgebraicGeometry.SheafOfModules.IsInvertible (projectiveLineProduct (g ≫ sY)).sheaf.obj
@@ -677,7 +677,7 @@ theorem cap_gysinCycleMapAlong_zeroSection_eq_infinitySection_of_isCycleGysinNat
           (Stacks.Divisors.zeroScheme (projectiveLineProduct (g ≫ sY)) L s).subschemeι).obj L))
       (hker : σ.ker = Stacks.Divisors.zeroScheme (projectiveLineProduct (g ≫ sY)) L s)
       (hq : σ ≫ familyStructureMorphism (g ≫ sY) = g ≫ sY),
-      ∃ (E : pullback f g ≅ (bivariantPullbackZeroScheme f
+      ∃ (E : Limits.pullback f g ≅ (bivariantPullbackZeroScheme f
           (pullback.fst (g ≫ sY) (relativeProjectiveLine C.S ↘ C.S) ≫ g) L s).subscheme)
         (hb : E.hom ≫ ((bivariantPullbackZeroScheme f (pullback.fst (g ≫ sY)
           (relativeProjectiveLine C.S ↘ C.S) ≫ g) L s).subschemeι ≫
@@ -713,7 +713,7 @@ theorem cap_gysinCycleMapAlong_zeroSection_eq_infinitySection_of_isCycleGysinNat
     have hgZ : constantSection (g ≫ sY) e ≫
         (pullback.fst (g ≫ sY) (relativeProjectiveLine C.S ↘ C.S) ≫ g) = g := by
       rw [← Category.assoc, constantSection_comp_fst, Category.id_comp]
-    have hkerSC := ker_eq_comap_ker_of_isPullback (isPullback_sectionComparison f g sY e)
+    have hkerSC := AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (isPullback_sectionComparison f g sY e)
     rw [← constantSection_comp_familyProductIso, hker] at hkerSC
     replace hkerSC := hkerSC.trans (Stacks.Divisors.zeroScheme_pullback _ _ _).symm
     refine ⟨isoSubschemeOfKer _ _ hkerSC, ?_, isoSubschemeOfKer_hom_subschemeι _ _ hkerSC,

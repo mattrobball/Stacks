@@ -130,13 +130,13 @@ abbrev one (R : Sheaf (Opens.grothendieckTopology T) CommRingCat.{u}) :
 
 /-- The structure sheaf in degree zero. -/
 abbrev unitComplexR (R : Sheaf (Opens.grothendieckTopology T) CommRingCat.{u}) :
-    CochainComplex (Mod R) ℤ :=
-  (CochainComplex.singleFunctor (Mod R) 0).obj
+    CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ :=
+  (CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).obj
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R))
 
 /-- The morphism of complexes out of `O_Y[0]` sending `1` to a global section of degree `0`
 killed by the differential. -/
-def cocycleHom (A : CochainComplex (Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
+def cocycleHom (A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
     (hs : (A.d 0 1).val.app (op ⊤) s = 0) : unitComplexR R ⟶ A :=
   HomologicalComplex.mkHomFromSingle (unitHomOfTop (A.X 0) s) (fun k hk => by
     obtain rfl : k = 1 := by simpa using hk.symm
@@ -145,38 +145,38 @@ def cocycleHom (A : CochainComplex (Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
     rfl)
 
 /-- The degree-zero component of `cocycleHom A s hs` is `unitHomOfTop (A.X 0) s`. -/
-theorem cocycleHom_f (A : CochainComplex (Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
+theorem cocycleHom_f (A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
     (hs : (A.d 0 1).val.app (op ⊤) s = 0) :
     (cocycleHom A s hs).f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).hom ≫ unitHomOfTop (A.X 0) s :=
   HomologicalComplex.mkHomFromSingle_f _ _
 
 /-- The global section of degree `0` that a morphism out of `O_Y[0]` sends `1` to. -/
-def cocycleOf {A : CochainComplex (Mod R) ℤ} (β : unitComplexR R ⟶ A) :
+def cocycleOf {A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (β : unitComplexR R ⟶ A) :
     (A.X 0).val.obj (op ⊤) :=
   ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).inv ≫ β.f 0).val.app (op ⊤)
     (one R)
 
 /-- Equal morphisms of sheaves of modules agree on global sections. -/
-private theorem app_top_congr {M N : Mod R} {f g : M ⟶ N} (h : f = g) (x : M.val.obj (op ⊤)) :
+private theorem app_top_congr {M N : Stacks.SheafOfModules.DerivedMonoidal.Mod R} {f g : M ⟶ N} (h : f = g) (x : M.val.obj (op ⊤)) :
     f.val.app (op ⊤) x = g.val.app (op ⊤) x :=
   congrArg (fun φ => φ.val.app (op ⊤) x) h
 
 /-- The section `cocycleOf β` is killed by the differential `d⁰`. -/
-theorem cocycleOf_d {A : CochainComplex (Mod R) ℤ} (β : unitComplexR R ⟶ A) :
+theorem cocycleOf_d {A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (β : unitComplexR R ⟶ A) :
     (A.d 0 1).val.app (op ⊤) (cocycleOf β) = 0 := by
   have h : β.f 0 ≫ A.d 0 1 = 0 := (β.comm 0 1).trans (by simp)
   exact app_top_congr (f := (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).inv ≫
     β.f 0 ≫ A.d 0 1) (g := 0) (by rw [h, comp_zero]) (one R)
 
 /-- Every morphism of complexes out of `O_Y[0]` is `cocycleHom` of its cocycle. -/
-theorem eq_cocycleHom {A : CochainComplex (Mod R) ℤ} (β : unitComplexR R ⟶ A) :
+theorem eq_cocycleHom {A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (β : unitComplexR R ⟶ A) :
     β = cocycleHom A (cocycleOf β) (cocycleOf_d β) :=
   HomologicalComplex.from_single_hom_ext
     (((Iso.inv_comp_eq _).mp (eq_unitHomOfTop _)).trans (cocycleHom_f _ _ _).symm)
 
 /-- The image of a global degree-zero cocycle under a morphism of complexes is a cocycle. -/
-theorem cocycleHom_d_comp {A B : CochainComplex (Mod R) ℤ} (s : (A.X 0).val.obj (op ⊤))
+theorem cocycleHom_d_comp {A B : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (s : (A.X 0).val.obj (op ⊤))
     (hs : (A.d 0 1).val.app (op ⊤) s = 0) (g : A ⟶ B) :
     (B.d 0 1).val.app (op ⊤) ((g.f 0).val.app (op ⊤) s) = 0 := by
   refine (app_top_congr (g.comm 0 1) s).trans ?_
@@ -184,7 +184,7 @@ theorem cocycleHom_d_comp {A B : CochainComplex (Mod R) ℤ} (s : (A.X 0).val.ob
     map_zero]
 
 /-- Composing `cocycleHom A s hs` with `g` gives `cocycleHom` of the image of `s` under `g`. -/
-theorem cocycleHom_comp {A B : CochainComplex (Mod R) ℤ} (s : (A.X 0).val.obj (op ⊤))
+theorem cocycleHom_comp {A B : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (s : (A.X 0).val.obj (op ⊤))
     (hs : (A.d 0 1).val.app (op ⊤) s = 0) (g : A ⟶ B) :
     cocycleHom A s hs ≫ g = cocycleHom B ((g.f 0).val.app (op ⊤) s) (cocycleHom_d_comp s hs g) :=
   HomologicalComplex.from_single_hom_ext
@@ -192,7 +192,7 @@ theorem cocycleHom_comp {A B : CochainComplex (Mod R) ℤ} (s : (A.X 0).val.obj 
       ((congrArg (_ ≫ ·) (unitHomOfTop_comp s (g.f 0))).trans (cocycleHom_f B _ _).symm)))
 
 /-- The null-homotopic map out of `O[0]` whose degree-zero component is `1 ↦ d u`. -/
-def boundaryHomotopyData (A : CochainComplex (Mod R) ℤ) (u : (A.X (-1)).val.obj (op ⊤)) :
+def boundaryHomotopyData (A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ) (u : (A.X (-1)).val.obj (op ⊤)) :
     ∀ i j, (ComplexShape.up ℤ).Rel j i → ((unitComplexR R).X i ⟶ A.X j) :=
   fun i j hij =>
     if hi : i = 0 then
@@ -203,7 +203,7 @@ def boundaryHomotopyData (A : CochainComplex (Mod R) ℤ) (u : (A.X (-1)).val.ob
 
 /-- The degree-zero component of the null-homotopic map of `boundaryHomotopyData A u` sends `1`
 to `d u`. -/
-theorem nullHomotopicMap'_boundaryHomotopyData_f (A : CochainComplex (Mod R) ℤ)
+theorem nullHomotopicMap'_boundaryHomotopyData_f (A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ)
     (u : (A.X (-1)).val.obj (op ⊤)) :
     (Homotopy.nullHomotopicMap' (boundaryHomotopyData A u)).f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).hom ≫
@@ -217,7 +217,7 @@ theorem nullHomotopicMap'_boundaryHomotopyData_f (A : CochainComplex (Mod R) ℤ
 
 /-- Adding the boundary `d u` to a cocycle adds the null-homotopic map of
 `boundaryHomotopyData A u` to its `cocycleHom`. -/
-theorem cocycleHom_add_boundary (A : CochainComplex (Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
+theorem cocycleHom_add_boundary (A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
     (hs : (A.d 0 1).val.app (op ⊤) s = 0) (u : (A.X (-1)).val.obj (op ⊤))
     (hs' : (A.d 0 1).val.app (op ⊤) (s + (A.d (-1) 0).val.app (op ⊤) u) = 0) :
     cocycleHom A (s + (A.d (-1) 0).val.app (op ⊤) u) hs' =
@@ -228,7 +228,7 @@ theorem cocycleHom_add_boundary (A : CochainComplex (Mod R) ℤ) (s : (A.X 0).va
 
 /-- Two global cocycles of degree `0` differing by a boundary give the same morphism of the
 derived category out of `O[0]`. -/
-theorem Q_map_cocycleHom_eq [HasDerivedCategory (Mod R)] (A : CochainComplex (Mod R) ℤ)
+theorem Q_map_cocycleHom_eq [HasDerivedCategory (Stacks.SheafOfModules.DerivedMonoidal.Mod R)] (A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ)
     (s₁ s₂ : (A.X 0).val.obj (op ⊤)) (hs₁ : (A.d 0 1).val.app (op ⊤) s₁ = 0)
     (hs₂ : (A.d 0 1).val.app (op ⊤) s₂ = 0) (u : (A.X (-1)).val.obj (op ⊤))
     (h : s₁ = s₂ + (A.d (-1) 0).val.app (op ⊤) u) :
@@ -239,12 +239,12 @@ theorem Q_map_cocycleHom_eq [HasDerivedCategory (Mod R)] (A : CochainComplex (Mo
     Functor.map_zero, add_zero]
 
 /-- The cocycle of `β ≫ g` is the image under `g` of the cocycle of `β`. -/
-theorem cocycleOf_comp {A B : CochainComplex (Mod R) ℤ} (β : unitComplexR R ⟶ A) (g : A ⟶ B) :
+theorem cocycleOf_comp {A B : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (β : unitComplexR R ⟶ A) (g : A ⟶ B) :
     cocycleOf (β ≫ g) = (g.f 0).val.app (op ⊤) (cocycleOf β) :=
   rfl
 
 /-- The cocycle of `cocycleHom A s hs` is `s`. -/
-theorem cocycleOf_cocycleHom (A : CochainComplex (Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
+theorem cocycleOf_cocycleHom (A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ) (s : (A.X 0).val.obj (op ⊤))
     (hs : (A.d 0 1).val.app (op ⊤) s = 0) : cocycleOf (cocycleHom A s hs) = s := by
   have h : (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).inv ≫
       (cocycleHom A s hs).f 0 = unitHomOfTop (A.X 0) s := by
@@ -253,7 +253,7 @@ theorem cocycleOf_cocycleHom (A : CochainComplex (Mod R) ℤ) (s : (A.X 0).val.o
 
 /-- A homotopy between two morphisms out of `O[0]` makes their cocycles differ by a
 boundary. -/
-theorem cocycleOf_eq_add_of_homotopy {A : CochainComplex (Mod R) ℤ}
+theorem cocycleOf_eq_add_of_homotopy {A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ}
     {β₁ β₂ : unitComplexR R ⟶ A} (H : Homotopy β₁ β₂) :
     cocycleOf β₁ = cocycleOf β₂ + (A.d (-1) 0).val.app (op ⊤)
       (((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).inv ≫
@@ -269,7 +269,7 @@ theorem cocycleOf_eq_add_of_homotopy {A : CochainComplex (Mod R) ℤ}
   rfl
 
 /-- A morphism out of `O_Y[0]` whose cocycle is `s` equals `cocycleHom A s hs`. -/
-theorem cocycleHom_eq_of_cocycleOf_eq {A : CochainComplex (Mod R) ℤ} (β : unitComplexR R ⟶ A)
+theorem cocycleHom_eq_of_cocycleOf_eq {A : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (β : unitComplexR R ⟶ A)
     (s : (A.X 0).val.obj (op ⊤)) (hs : (A.d 0 1).val.app (op ⊤) s = 0) (h : cocycleOf β = s) :
     cocycleHom A s hs = β := by
   subst h
@@ -277,8 +277,8 @@ theorem cocycleHom_eq_of_cocycleOf_eq {A : CochainComplex (Mod R) ℤ} (β : uni
 
 /-- If the cocycle of `g ∘ cocycleHom s` differs from that of `ι⁻¹ ≫ γ'` by a boundary, then
 `(ι ≫ cocycleHom s) ≫ g` and `γ'` agree in the derived category. -/
-theorem Q_map_iso_comp_cocycleHom_comp [HasDerivedCategory (Mod R)]
-    {A B E : CochainComplex (Mod R) ℤ} (ι : E ≅ unitComplexR R)
+theorem Q_map_iso_comp_cocycleHom_comp [HasDerivedCategory (Stacks.SheafOfModules.DerivedMonoidal.Mod R)]
+    {A B E : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (ι : E ≅ unitComplexR R)
     (s : (A.X 0).val.obj (op ⊤)) (hs : (A.d 0 1).val.app (op ⊤) s = 0) (g : A ⟶ B)
     (γ' : E ⟶ B) (u : (B.X (-1)).val.obj (op ⊤))
     (h : (g.f 0).val.app (op ⊤) s = cocycleOf (ι.inv ≫ γ') + (B.d (-1) 0).val.app (op ⊤) u) :
@@ -288,28 +288,28 @@ theorem Q_map_iso_comp_cocycleHom_comp [HasDerivedCategory (Mod R)]
     cocycleHom_eq_of_cocycleOf_eq _ _ _ rfl, ← Functor.map_comp, Iso.hom_inv_id_assoc]
 
 /-- Restriction of a section of a sheaf of modules to a smaller open. -/
-abbrev res (M : Mod R) {V' V : Opens T} (h : V' ≤ V) (s : M.val.obj (op V)) :
+abbrev res (M : Stacks.SheafOfModules.DerivedMonoidal.Mod R) {V' V : Opens T} (h : V' ≤ V) (s : M.val.obj (op V)) :
     M.val.obj (op V') :=
   M.val.map (homOfLE h).op s
 
 /-- Restricting twice is restricting once along the composite inclusion. -/
-theorem res_res (M : Mod R) {V'' V' V : Opens T} (h₁ : V'' ≤ V') (h₂ : V' ≤ V)
+theorem res_res (M : Stacks.SheafOfModules.DerivedMonoidal.Mod R) {V'' V' V : Opens T} (h₁ : V'' ≤ V') (h₂ : V' ≤ V)
     (s : M.val.obj (op V)) : res M h₁ (res M h₂ s) = res M (h₁.trans h₂) s := by
   rw [res, res, ← PresheafOfModules.map_comp_apply]
   rfl
 
 /-- A morphism of sheaves of modules commutes with restriction of sections. -/
-theorem map_res {M N : Mod R} (φ : M ⟶ N) {V' V : Opens T} (h : V' ≤ V)
+theorem map_res {M N : Stacks.SheafOfModules.DerivedMonoidal.Mod R} (φ : M ⟶ N) {V' V : Opens T} (h : V' ≤ V)
     (s : M.val.obj (op V)) : φ.val.app (op V') (res M h s) = res N h (φ.val.app (op V) s) :=
   PresheafOfModules.naturality_apply _ _ _
 
 /-- Restriction of sections is additive. -/
-theorem res_add (M : Mod R) {V' V : Opens T} (h : V' ≤ V) (s t : M.val.obj (op V)) :
+theorem res_add (M : Stacks.SheafOfModules.DerivedMonoidal.Mod R) {V' V : Opens T} (h : V' ≤ V) (s t : M.val.obj (op V)) :
     res M h (s + t) = res M h s + res M h t :=
   map_add _ _ _
 
 /-- Restricting an identity of the form `f(t) = c + d u` to a smaller open. -/
-theorem restrict_cocycle_identity {F G : CochainComplex (Mod R) ℤ} (f : F ⟶ G) {V' V : Opens T}
+theorem restrict_cocycle_identity {F G : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} (f : F ⟶ G) {V' V : Opens T}
     (hV : V' ≤ V) (t : (F.X 0).val.obj (op V)) (c : (G.X 0).val.obj (op ⊤))
     (u : (G.X (-1)).val.obj (op V))
     (hid : (f.f 0).val.app (op V) t = res (G.X 0) le_top c + (G.d (-1) 0).val.app (op V) u) :
@@ -318,7 +318,7 @@ theorem restrict_cocycle_identity {F G : CochainComplex (Mod R) ℤ} (f : F ⟶ 
   rw [map_res, hid, res_add, res_res, map_res]
 
 /-- The restriction of a cocycle is a cocycle. -/
-theorem restrict_cocycle {F : CochainComplex (Mod R) ℤ} {V' V : Opens T} (hV : V' ≤ V)
+theorem restrict_cocycle {F : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod R) ℤ} {V' V : Opens T} (hV : V' ≤ V)
     (t : (F.X 0).val.obj (op V)) (ht : (F.d 0 1).val.app (op V) t = 0) :
     (F.d 0 1).val.app (op V') (res (F.X 0) hV t) = 0 := by
   rw [map_res, ht]

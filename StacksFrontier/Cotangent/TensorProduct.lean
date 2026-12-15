@@ -83,14 +83,16 @@ model, as elsewhere in the cotangent-complex files.
   commutative square in a triangulated category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped TensorProduct
 
 universe u v w w₁ w₂
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -349,3 +351,4 @@ end TorIndependent
 end CommAlgCat
 
 end
+end Stacks

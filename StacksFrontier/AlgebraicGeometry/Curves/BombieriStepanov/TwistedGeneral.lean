@@ -116,7 +116,7 @@ private theorem ker_ne_bot_of_range_subset_finite {B B₁ Ω : Type*} [CommRing 
       exact hmem z
     · exact hinj (congrArg Subtype.val h)
   have : Finite B := Finite.of_injective _ hinjB
-  exact not_finite B
+  exact _root_.not_finite B
 
 /-- **Lifting a point along the constant extension.** A point of `B` over `ι` with maximal kernel
 extends to a point of `B₁` over the chosen embedding `ι₁A` of the constants: lift it along the
@@ -261,7 +261,7 @@ with `B` of transcendence degree one, the `σ`-twisted points `φ : B → Ω` nu
 theorem exists_ncard_twisted_le_of_isIntegral {E : Type u} [Field E] [Finite E] (pr : ℕ)
     [Fact pr.Prime] [CharP E pr] {L : Type u} [Field L] [Algebra E L] [Algebra.EssFiniteType E L]
     (htr : Algebra.trdeg E L = 1)
-    (hEint : ∀ c : L, IsIntegral E c → c ∈ (algebraMap E L).range)
+    (hEint : ∀ c : L, _root_.IsIntegral E c → c ∈ (algebraMap E L).range)
     {B : Type u} [CommRing B] [IsDedekindDomain B] [Algebra E B] [Algebra.FiniteType E B]
     [Algebra B L] [IsScalarTower E B L] [IsFractionRing B L]
     (σ : B ≃+* B) (hσE : ∀ c, σ (algebraMap E B c) = algebraMap E B c) {N : ℕ} (hN0 : N ≠ 0)
@@ -291,9 +291,9 @@ theorem exists_ncard_twisted_le_of_isIntegral {E : Type u} [Field E] [Finite E] 
   have : IsFractionRing B₁ L₁ := integralClosure.isFractionRing_of_finite_extension L L₁
   have : Module.Finite B B₁ := IsIntegralClosure.finite B L L₁ B₁
   -- the constants `E₁ ⊆ B₁`
-  have hint : ∀ c : B ⧸ P₀, IsIntegral B (constJ (L := L) pb c) := by
+  have hint : ∀ c : B ⧸ P₀, _root_.IsIntegral B (constJ (L := L) pb c) := by
     intro c
-    have h1 : IsIntegral E (constJ (L := L) pb c) :=
+    have h1 : _root_.IsIntegral E (constJ (L := L) pb c) :=
       (Algebra.IsIntegral.isIntegral c).map (constJ (L := L) pb)
     exact h1.tower_top
   let jE₁ : (B ⧸ P₀) →+* B₁ :=

@@ -38,15 +38,17 @@ what the source's "again because flat base change preserves the property" appeal
 * [Stacks Project, Tag 0419](https://stacks.math.columbia.edu/tag/0419)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0419.** Every fpqc covering of an algebraic space over `S` by algebraic spaces
 has an fpqc refinement by schemes, with each new member factoring through the corresponding
@@ -58,7 +60,7 @@ theorem exists_fpqc_scheme_refinement
     (hX : IsAlgebraicSpace B S hS X) (hXᵢ : ∀ i, IsAlgebraicSpace B S hS (Xᵢ i))
     (f : ∀ i, Xᵢ i ⟶ X) (hf : IsFpqcCovering B S hS f) :
     ∃ (T : I → BigFppfOver B S hS) (e : ∀ i, yoneda.obj (T i) ⟶ Xᵢ i),
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (e i)) ∧
         IsFpqcCovering B S hS (fun i => e i ≫ f i) := by
   classical
@@ -82,3 +84,4 @@ theorem exists_fpqc_scheme_refinement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

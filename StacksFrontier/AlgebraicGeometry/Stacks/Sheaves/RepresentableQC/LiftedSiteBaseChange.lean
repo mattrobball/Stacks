@@ -34,13 +34,14 @@ They give the invertibility of the `ε`-unit on every slice of `X↑` at a deriv
 * [Stacks Project, Tag 0GZS](https://stacks.math.columbia.edu/tag/0GZS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.TerminalBaseChange Stacks.Sites.OverModules Stacks.UniverseLift
 open Stacks.ModulesOnACategory.ChaoticComparison
 open Stacks.ModulesOnACategory.MorphismsOverAnObject (comm_overRingPresheaf)
@@ -56,11 +57,12 @@ attribute [local instance] Stacks.SheafOfModulesEvaluation.evaluation_additive
   HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The sheaf half of the base-change hypothesis on `𝒳_{affine, étale}`, at the module universe
 `max v w u t`. -/
@@ -189,3 +191,5 @@ theorem affineLiftedSite_isIso_derivedEpsilonAdjunction_unit
 end Unit
 
 end AlgebraicGeometry.Stack
+end
+end Stacks

@@ -75,9 +75,10 @@ proved here.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Tensor
 open Stacks.Cohomology.ModuleSections
 
@@ -205,3 +206,4 @@ theorem homAddEquivHomologyDerivedTensorOfDual_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

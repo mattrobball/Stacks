@@ -40,10 +40,11 @@ that lemma takes a morphism of `ModuleCat` rather than a bare linear map.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry ChangeOfRings
+open scoped _root_.AlgebraicGeometry ChangeOfRings
 
 universe u
 
@@ -93,18 +94,18 @@ namespace AlgebraicGeometry
 
 /-- Restricting a section of the structure sheaf over an open `U` to the global functions of the
 open subscheme `U` is the inverse of `AlgebraicGeometry.Scheme.Opens.topIso`. -/
-public theorem Scheme.Opens.ι_appLE_top {X : Scheme.{u}} (U : X.Opens)
+public theorem Scheme.Opens.ι_appLE_top {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (h : (⊤ : U.toScheme.Opens) ≤ U.ι ⁻¹ᵁ U) :
-    U.ι.appLE U ⊤ h = (Scheme.Opens.topIso U).inv := by
-  rw [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+    U.ι.appLE U ⊤ h = (AlgebraicGeometry.Scheme.Opens.topIso U).inv := by
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appLE, AlgebraicGeometry.Scheme.Opens.topIso_inv]
   exact congrArg X.presheaf.map (Subsingleton.elim _ _)
 
 /-- **Pullbacks of sections generate the sections of a pullback over an affine pair.**  For a
 quasi-coherent module `F` on `X`, a morphism `f : Y ⟶ X` and affine opens `U ⊆ X`, `V ⊆ Y` with
 `V ≤ f⁻¹U`, the sections of `f^*F` over `V` are generated, as a module over the functions on
 `V`, by the pullbacks of the sections of `F` over `U`. -/
-public theorem span_pullbackSection_eq_top {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
-    [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V)
+public theorem span_pullbackSection_eq_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+    [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) :
     Submodule.span Γ(Y, V)
         (Set.range fun a : Γ(F, U) => pullbackSectionHom f F U V hVU a) = ⊤ := by
@@ -113,7 +114,7 @@ public theorem span_pullbackSection_eq_top {X Y : Scheme.{u}} (f : Y ⟶ X) (F :
   set e := affinePullbackSectionsBaseChangeIso f F hU hV hVU
   have hsurj : Function.Surjective (ModuleCat.Hom.hom e.hom) := fun x =>
     ⟨ModuleCat.Hom.hom e.inv x, by simp⟩
-  refine ModuleCat.ExtendScalars.eq_top_of_surjective _ _ e.hom hsurj P
+  refine CategoryTheory.ModuleCat.ExtendScalars.eq_top_of_surjective _ _ e.hom hsurj P
     fun a => Submodule.subset_span ⟨a, ?_⟩
   exact (affinePullbackSectionsBaseChangeIso_one_tmul f F hU hV hVU a).symm
 
@@ -121,3 +122,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

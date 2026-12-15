@@ -81,13 +81,15 @@ computation in `A` by `IsLocalization.ringHom_ext`.
 * [The Stacks Project, Tag 09ES](https://stacks.math.columbia.edu/tag/09ES)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uA uB uK uL z₁ z₂ z₃
 
@@ -368,3 +370,4 @@ theorem exists_finite_extension_isWeakSolution_of_tame_or_charZero_of_isDVR
 end IsDiscreteValuationRing
 
 end
+end Stacks

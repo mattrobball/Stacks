@@ -50,15 +50,17 @@ jointly monomorphic in the category of algebraic spaces over `S`.
 * [Stacks Project, Tag 071S](https://stacks.math.columbia.edu/tag/071S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- A morphism of algebraic spaces into `U^n` whose components of index `i` and `j` agree
@@ -104,13 +106,13 @@ theorem eq_one_of_comp_diagonalComplementAut_of_nonempty_points (U : SpacesEtale
   obtain ⟨y⟩ := hT
   set ψ : T ⟶ underlying B S hS X (selfProd B S hS X U n) :=
     x ≫ (toSpaces B S hS X).map (diagonalComplementι B S hS X U n hsep) with hψ
-  have hfix : ψ ≫ (toSpaces B S hS X).map (permProd U n σ) = ψ := by
+  have hfix : ψ ≫ (toSpaces B S hS X).map (CategoryTheory.Limits.permProd U n σ) = ψ := by
     rw [hψ, Category.assoc, ← Functor.map_comp, ← diagonalComplementPerm_ι,
       Functor.map_comp, ← Category.assoc, ← diagonalComplementAut_hom, hx]
   have hπ : ψ ≫ (toSpaces B S hS X).map (Pi.π (fun _ : Fin n => U) i) =
       ψ ≫ (toSpaces B S hS X).map (Pi.π (fun _ : Fin n => U) (σ⁻¹ i)) := by
     conv_lhs => rw [← hfix]
-    rw [Category.assoc, ← Functor.map_comp, permProd_π]
+    rw [Category.assoc, ← Functor.map_comp, CategoryTheory.Limits.permProd_π]
   have hfactor := comp_toSpaces_map_projPair_eq B S hS X U n ψ i (σ⁻¹ i) hπ
   have hmemW : pointsMap B S hS T.obj ψ.hom ∈
       {g | ∀ z, g z ∈ diagonalComplementPoints B S hS X U n} := by
@@ -144,3 +146,4 @@ theorem eq_one_of_comp_diagonalComplementAut_of_nonempty_points (U : SpacesEtale
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

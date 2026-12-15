@@ -77,7 +77,8 @@ known about how the unit and the counit interact.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -112,7 +113,7 @@ theorem of_isEquivalenceOver_base (ha : a ⋙ F' = F)
     (e : Functor.IsEquivalenceOver (F ⋙ q) (F' ⋙ q) a) (h : IsGerbeOver J q F) :
     IsGerbeOver J q F' := by
   subst ha
-  have hF'q : (F' ⋙ q).IsFiberedInGroupoids :=
+  have hF'q : (Functor.IsFiberedInGroupoids (F' ⋙ q)) :=
     Functor.IsFiberedInGroupoids.of_isEquivalenceOver rfl e h.isFiberedInGroupoids
   refine ⟨h.base_isFiberedInGroupoids, hF'q, ?_, ?_⟩
   · intro U y hy
@@ -177,8 +178,8 @@ theorem of_isEquivalenceOver_base_symm (ha : a ⋙ F' = F)
   have hae : a.IsEquivalence :=
     ((CategoryTheory.Equivalence.mk a e.inv e.unitIso.symm e.counitIso : 𝒳 ≌ 𝒳')
       ).isEquivalence_functor
-  have hF'q : (F' ⋙ q).IsFiberedInGroupoids := h'.isFiberedInGroupoids
-  have hFq : ((a ⋙ F') ⋙ q).IsFiberedInGroupoids :=
+  have hF'q : (Functor.IsFiberedInGroupoids (F' ⋙ q)) := h'.isFiberedInGroupoids
+  have hFq : (Functor.IsFiberedInGroupoids ((a ⋙ F') ⋙ q)) :=
     Functor.IsFiberedInGroupoids.of_isEquivalenceOver e.inv_over
       (Functor.IsEquivalenceOver.symm e rfl) hF'q
   refine ⟨h'.base_isFiberedInGroupoids, hFq, ?_, ?_⟩
@@ -253,3 +254,4 @@ theorem isGerbeOver_iff_of_isEquivalenceOver_base (ha : a ⋙ F' = F)
   ⟨IsGerbeOver.of_isEquivalenceOver_base ha e, IsGerbeOver.of_isEquivalenceOver_base_symm ha e⟩
 
 end CategoryTheory
+end Stacks

@@ -55,11 +55,13 @@ no tag attribute itself, since those tags are realized elsewhere.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 universe u
 
 namespace CochainComplex.Koszul
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -559,3 +561,4 @@ theorem koszulSymmetric_braiding_ιTensorObj
   complexBraiding_ι K L p q n h
 
 end CochainComplex.Koszul
+end Stacks

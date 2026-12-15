@@ -58,9 +58,10 @@ canonical immersions.
 * [Stacks Project, Tag 0H7E](https://stacks.math.columbia.edu/tag/0H7E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -257,3 +258,4 @@ end DoubledOriginSource
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -126,7 +126,7 @@ theorem injective_pullback_pullback_kernel_ι {T Y : Scheme.{u}} (h : T ⟶ Y) (
       ((bundleTautologicalSequence E).f)) ⊤
         (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp h i).hom.app _) ⊤ b) := by
     rw [← e1, ← e2, hab]
-  exact pullbackGlobalSections_injective_pullbackComp h i _ (injective_pullback_kernel_ι E _ h3)
+  exact AlgebraicGeometry.pullbackGlobalSections_injective_pullbackComp h i _ (injective_pullback_kernel_ι E _ h3)
 
 /-- **The hyperplane `Z(t) ⊆ P`** cut out by the image `t` of `π^*s` in `𝒪_P(1)`. -/
 abbrev bundleHyperplane (s : Γ(E, ⊤)) : (bundle E).IdealSheafData :=
@@ -136,8 +136,8 @@ abbrev bundleHyperplane (s : Γ(E, ⊤)) : (bundle E).IdealSheafData :=
 abbrev bundleHyperplaneRestriction (s : Γ(E, ⊤)) :
     Γ((Scheme.Modules.pullback (bundleHyperplane E s).subschemeι).obj
       ((Scheme.Modules.pullback (bundleProj E)).obj E), ⊤) :=
-  pullbackGlobalSections (bundleHyperplane E s).subschemeι _
-    (pullbackGlobalSections (bundleProj E) E s)
+  AlgebraicGeometry.pullbackGlobalSections (bundleHyperplane E s).subschemeι _
+    (AlgebraicGeometry.pullbackGlobalSections (bundleProj E) E s)
 
 /-- `𝒪_P(1)` has rank one. -/
 theorem isFiniteLocallyFreeOfRank_bundleTwist :
@@ -188,19 +188,19 @@ theorem ker_zeroScheme_bundleRestrictedSection (m : ℕ)
     (bundleHyperplane E s).subschemeι ((bundleTautologicalSequence E).X₁) (m + 1)
   have := isFiniteLocallyFreeOfRank_bundleTwist E
   have key : ∀ {T : Scheme.{u}} (k : T ⟶ (bundleHyperplane E s).subscheme),
-      pullbackGlobalSections k _ (bundleRestrictedSection E s) = 0 ↔
-        pullbackGlobalSections (k ≫ (bundleHyperplane E s).subschemeι ≫ bundleProj E) E s = 0 :=
+      AlgebraicGeometry.pullbackGlobalSections k _ (bundleRestrictedSection E s) = 0 ↔
+        AlgebraicGeometry.pullbackGlobalSections (k ≫ (bundleHyperplane E s).subschemeι ≫ bundleProj E) E s = 0 :=
     fun {T} k => by
     rw [← Category.assoc, Stacks.Divisors.pullbackGlobalSections_comp_eq_zero_iff,
       Stacks.Divisors.pullbackGlobalSections_comp_eq_zero_iff]
-    change _ ↔ pullbackGlobalSections k _ (bundleHyperplaneRestriction E s) = 0
+    change _ ↔ AlgebraicGeometry.pullbackGlobalSections k _ (bundleHyperplaneRestriction E s) = 0
     rw [← app_bundleRestrictedSection E s, AlgebraicGeometry.pullbackGlobalSections_natural]
     exact ⟨fun h => by rw [h, map_zero], fun h =>
       injective_pullback_pullback_kernel_ι E k (bundleHyperplane E s).subschemeι
         (h.trans (map_zero _).symm)⟩
   refine idealSheafData_eq_of_forall_le_ker_iff fun {T} g => ?_
   rw [ker_le_ker_iff_exists_comp_eq, comap_le_ker_iff,
-    ← factorsThrough_ideal_iff_ideal_le_ker,
+    ← AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker,
     ← Stacks.RegularSectionSequence.pullbackGlobalSections_eq_zero_iff_factorsThrough_zeroScheme
       E (m + 1 + 1) s]
   constructor
@@ -209,7 +209,7 @@ theorem ker_zeroScheme_bundleRestrictedSection (m : ℕ)
       Stacks.Divisors.pullbackGlobalSections_comp_eq_zero_iff,
       Stacks.RegularSectionSequence.pullbackGlobalSections_subschemeι_eq_zero _ (m + 1), map_zero]
   · intro H0
-    have Ht : pullbackGlobalSections g (bundleTwist E) (bundleHyperplaneSection E s) = 0 := by
+    have Ht : AlgebraicGeometry.pullbackGlobalSections g (bundleTwist E) (bundleHyperplaneSection E s) = 0 := by
       rw [bundleHyperplaneSection, AlgebraicGeometry.pullbackGlobalSections_natural,
         (Stacks.Divisors.pullbackGlobalSections_comp_eq_zero_iff _ _ _ _).mp H0, map_zero]
     obtain ⟨k, rfl⟩ :=

@@ -15,7 +15,7 @@ base change map `L(g')^* a(K) ⟶ a'(Lg^*K)` of [Stacks, Tag 0AA6] is invertible
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -36,7 +36,7 @@ isomorphism for every `K ∈ D_QCoh(𝒪_Y)`. -/
 @[stacks 0AA8 "(1)"]
 theorem isIso_twistedInverseImageBaseChangeMap_app_of_flat (sq : IsPullback g' f' f g)
     [IsAffine Y] [IsAffine Y'] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
-    (hTor : TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
+    (hTor : AlgebraicGeometry.TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
     IsIso ((twistedInverseImageBaseChangeMap g' f' f g
       (isQuasicoherent_homology_derivedPushforward_of_qcqs g')

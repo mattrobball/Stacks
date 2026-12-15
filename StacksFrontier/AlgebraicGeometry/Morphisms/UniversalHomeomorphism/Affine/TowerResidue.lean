@@ -42,6 +42,7 @@ the cube of an element contains the element.
 * [Stacks Project, Tag 0CND](https://stacks.math.columbia.edu/tag/0CND)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -49,6 +50,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private def HasFiniteSquareCubeTower {A B : Type*} [CommRing A] [CommRing B]
     [Algebra A B] (E : Finset B) : Prop :=
@@ -246,29 +248,29 @@ private lemma squareCubeGood_iSup_of_isChain {A B : Type*} [CommRing A] [CommRin
 private lemma exists_sq_mem_cube_mem_of_ne_top {A B : Type u} [CommRing A] [CommRing B]
     [Algebra A B]
     (hAB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hres : ∀ x : Spec (.of B), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hres : ∀ x : AlgebraicGeometry.Spec (.of B), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x))
     (C : Subalgebra A B) (hC : C ≠ ⊤) :
     ∃ b : B, b ∉ C ∧ b ^ 2 ∈ C ∧ b ^ 3 ∈ C := by
   have := universalHomeomorphism_specMap_to_subring C
     (universalHomeomorphism_specMap_to_subalgebra hAB C)
   let e := subalgebraToSubringEquiv C
-  let fCB := Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
-  let gIso : Spec (.of C) ≅ Spec (.of C.toSubring) :=
-    Scheme.Spec.mapIso e.symm.toCommRingCatIso.op
+  let fCB := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
+  let gIso : AlgebraicGeometry.Spec (.of C) ≅ AlgebraicGeometry.Spec (.of C.toSubring) :=
+    AlgebraicGeometry.Scheme.Spec.mapIso e.symm.toCommRingCatIso.op
   let g := gIso.hom
   have hcomp : fCB ≫ g =
-      Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op := by
-    change Spec.map (CommRingCat.ofHom (algebraMap C B)) ≫
-      Spec.map e.symm.toCommRingCatIso.hom =
-      Spec.map (CommRingCat.ofHom C.toSubring.subtype)
-    rw [← Spec.map_comp]
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op := by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C B)) ≫
+      AlgebraicGeometry.Spec.map e.symm.toCommRingCatIso.hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.toSubring.subtype)
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
-  have hsubres : ∀ x : Spec (.of B), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op).residueFieldMap x) := by
+  have hsubres : ∀ x : AlgebraicGeometry.Spec (.of B), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op).residueFieldMap x) := by
     intro x
-    rw [← hcomp, Scheme.residueFieldMap_comp]
+    rw [← hcomp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
     have hgres : IsIso (g.residueFieldMap (fCB x)) := inferInstance
     exact IsIso.comp_isIso' hgres (isIso_residueFieldMap_specMap_to_subalgebra hAB hres C x)
   exact exists_not_mem_and_sq_mem_and_cube_mem_of_universalHomeomorphism_of_residueFieldMap_isIso
@@ -277,9 +279,9 @@ private lemma exists_sq_mem_cube_mem_of_ne_top {A B : Type u} [CommRing A] [Comm
 private lemma squareCubeGood_top {A B : Type u} [CommRing A] [CommRing B]
     [Algebra A B]
     (hAB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hres : ∀ x : Spec (.of B), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hres : ∀ x : AlgebraicGeometry.Spec (.of B), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x)) :
     SquareCubeGood (⊤ : Subalgebra A B) := by
   classical
   have hbottom : SquareCubeGood (⊥ : Subalgebra A B) := fun E hE =>
@@ -311,22 +313,22 @@ private lemma isIso_residueFieldMap_specMap_of_surjective
     (hsurj : ∀ (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime]
       (hpq : p = q.comap (algebraMap A B)),
       Function.Surjective (Ideal.ResidueField.map p q (algebraMap A B) hpq))
-    (x : Spec (.of B)) :
-    IsIso ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x) := by
-  let pSpec : Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A B)) x
+    (x : AlgebraicGeometry.Spec (.of B)) :
+    IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x) := by
+  let pSpec : AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) x
   let p : Ideal A := pSpec.asIdeal
   let q : Ideal B := x.asIdeal
   have : p.IsPrime := pSpec.isPrime
   have : q.IsPrime := x.isPrime
   have hpq : p = q.comap (algebraMap A B) := by
-    simpa [p, q, pSpec, Spec.map_apply] using
+    simpa [p, q, pSpec, AlgebraicGeometry.Spec.map_apply] using
       (PrimeSpectrum.comap_asIdeal (algebraMap A B) x)
   let ρ := Ideal.ResidueField.map p q (algebraMap A B) hpq
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-  let eP := Scheme.Spec.residueFieldIso (.of A) pSpec
-  let eQ := Scheme.Spec.residueFieldIso (.of B) x
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let eP := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) pSpec
+  let eQ := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of B) x
   have hbridge : (eP.inv ≫ f.residueFieldMap x ≫ eQ.hom).hom = ρ := by
-    simpa [eP, eQ, f, p, q, pSpec, ρ, Spec.map_apply] using
+    simpa [eP, eQ, f, p, q, pSpec, ρ, AlgebraicGeometry.Spec.map_apply] using
       specResidueFieldMap_bridge (CommRingCat.ofHom (algebraMap A B)) x
   have : IsIso (eP.inv ≫ f.residueFieldMap x ≫ eQ.hom) := by
     rw [(CommRingCat.hom_ext hbridge : _ = CommRingCat.ofHom ρ)]
@@ -341,7 +343,7 @@ successive elements have square and cube in the algebra generated by their prede
 public theorem universalHomeomorphism_and_residueFieldIso_iff_finite_adjoin_square_cube
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (hAB : Function.Injective (algebraMap A B)) :
-    let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+    let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
     (UniversalHomeomorphism f ∧ (∀ x, IsIso (f.residueFieldMap x))) ↔
       ∀ E : Finset B, ∃ (n : ℕ) (b : Fin n → B),
         (↑E : Set B) ⊆ Algebra.adjoin A (Set.range b) ∧
@@ -364,3 +366,4 @@ public theorem universalHomeomorphism_and_residueFieldIso_iff_finite_adjoin_squa
 end AlgebraicGeometry
 
 end
+end Stacks

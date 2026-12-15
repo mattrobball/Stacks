@@ -601,7 +601,7 @@ is of finite type as soon as the sub-object is: it is an extension of the finite
 that sub-object. -/
 theorem isFiniteType_pullback_of_shortExact {S : ShortComplex (SheafOfModules.{t} R)}
     (hS : S.ShortExact) (h₁ : S.X₁.IsFiniteType) {I : Type t} [Finite I] (ψ : free I ⟶ S.X₃) :
-    (pullback ψ S.g).IsFiniteType := by
+    (Limits.pullback ψ S.g).IsFiniteType := by
   have hepi : Epi S.g := hS.epi_g
   have hmono : Mono S.f := hS.mono_f
   have hw : (0 : S.X₁ ⟶ free I) ≫ ψ = S.f ≫ S.g := by rw [zero_comp, S.zero]
@@ -909,7 +909,7 @@ theorem isCoherent_X₃_of_shortExact {S : ShortComplex (SheafOfModules.{t} R)} 
   have hX₁ : (S.X₁.over U).IsFiniteType :=
     isFiniteType_over_of_isFiniteType U IsCoherent.isFiniteType
   -- the pullback of `ψ` along it is of finite type
-  have hQ : (pullback ψ (S.g.over U)).IsFiniteType :=
+  have hQ : (Limits.pullback ψ (S.g.over U)).IsFiniteType :=
     isFiniteType_pullback_of_shortExact (shortExact_over hS U) hX₁ ψ
   -- and the kernel of its second projection, which is the kernel of `ψ`, is of finite type
   have hj : pullback.lift (kernel.ι ψ) (0 : kernel ψ ⟶ S.X₂.over U) (by simp) ≫
@@ -985,7 +985,7 @@ instance coherentModules_isClosedUnderKernels :
 a weak Serre subcategory of the category of all sheaves of modules. -/
 @[sga "6 IV 2.4" "more general"]
 instance coherentModules_isWeakSerreClass :
-    ObjectProperty.IsWeakSerreClass (fun M : SheafOfModules.{t} R => IsCoherent M) where
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun M : SheafOfModules.{t} R => IsCoherent M) where
 
 /-! #### Finite coproducts -/
 

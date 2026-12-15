@@ -37,20 +37,23 @@ first projection; composing with `g_*` of the composition isomorphism identifies
 restriction maps of the two projections.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe v u v' u'
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-open DescentData LocallyDiscreteOpToCat
+open _root_.CategoryTheory.Pseudofunctor.DescentData _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
-variable {C₀ : Type u} [Category.{v} C₀]
-  (F : Pseudofunctor (LocallyDiscrete C₀ᵒᵖ) Cat.{v', u'})
+variable {C₀ : Type u} [CategoryTheory.Category.{v} C₀]
+  (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete C₀ᵒᵖ) CategoryTheory.Cat.{v', u'})
   {X Y : C₀} (f : X ⟶ Y) (sq : ChosenPullback f f)
   {R : F.obj (.mk (.op X)) ⥤ F.obj (.mk (.op Y))}
   (adj : (F.map f.op.toLoc).toFunctor ⊣ R)
@@ -66,10 +69,10 @@ noncomputable def unitForkRestriction (p : sq.pullback ⟶ X) (hp : p ≫ f = sq
     R.obj ((F.map f.op.toLoc).toFunctor.obj M) ⟶ T.obj ((F.map sq.p.op.toLoc).toFunctor.obj M) :=
   adjK.homEquiv _ _
     ((F.mapComp' f.op.toLoc p.op.toLoc sq.p.op.toLoc (by
-      rw [← Quiver.Hom.comp_toLoc, ← op_comp, hp])).hom.toNatTrans.app _ ≫
+      rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hp])).hom.toNatTrans.app _ ≫
       (F.map p.op.toLoc).toFunctor.map (adj.counit.app _) ≫
       (F.mapComp' f.op.toLoc p.op.toLoc sq.p.op.toLoc (by
-        rw [← Quiver.Hom.comp_toLoc, ← op_comp, hp])).inv.toNatTrans.app M)
+        rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hp])).inv.toNatTrans.app M)
 
 /-- **The unit of `f` followed by a restriction map is the unit of `g`.** In particular the unit
 `M ⟶ f_* f⁻¹ M` equalizes the restriction maps of the two projections. -/
@@ -81,35 +84,35 @@ theorem unit_comp_unitForkRestriction (p : sq.pullback ⟶ X) (hp : p ≫ f = sq
   refine Eq.trans ?_ (adjK.homEquiv_id M)
   congr 1
   have hnat := (F.mapComp' f.op.toLoc p.op.toLoc sq.p.op.toLoc (by
-    rw [← Quiver.Hom.comp_toLoc, ← op_comp, hp])).hom.toNatTrans.naturality (adj.unit.app M)
-  simp only [Cat.Hom.comp_toFunctor, Functor.comp_map, Functor.comp_obj, Functor.id_obj] at hnat
-  rw [← Category.assoc, hnat, Category.assoc, ← Functor.map_comp_assoc,
+    rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hp])).hom.toNatTrans.naturality (adj.unit.app M)
+  simp only [CategoryTheory.Cat.Hom.comp_toFunctor, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.id_obj] at hnat
+  rw [← assoc, hnat, assoc, ← CategoryTheory.Functor.map_comp_assoc,
     adj.left_triangle_components M]
-  simp only [Functor.id_obj, Functor.map_id, Category.id_comp,
-    Cat.Hom.hom_inv_id_toNatTrans_app]
+  simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.map_id, id_comp,
+    CategoryTheory.Cat.Hom.hom_inv_id_toNatTrans_app]
 
 /-- The reconstruction morphisms, followed by `g_*` of the composition isomorphism, are the
 restriction maps of the two projections. -/
 theorem reconstructionFirst_comp_eq (M : F.obj (.mk (.op Y))) :
     reconstructionFirst F f sq adj adjK ((F.toDescentData (fun _ : Unit ↦ f)).obj M) ≫
       T.map ((F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-        rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])).inv.toNatTrans.app M) =
+        rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])).inv.toNatTrans.app M) =
       unitForkRestriction F f sq adj adjK sq.p₁ sq.hp₁ M := by
   rw [reconstructionFirst, unitForkRestriction]
   exact (adjK.homEquiv_naturality_right _ _).symm.trans
-    (congrArg (adjK.homEquiv _ _) (Category.assoc _ _ _))
+    (congrArg (adjK.homEquiv _ _) (assoc _ _ _))
 
 /-- The second reconstruction morphism, followed by `g_*` of the composition isomorphism, is the
 restriction map of the second projection. -/
 theorem reconstructionSecond_comp_eq (M : F.obj (.mk (.op Y))) :
     reconstructionSecond F f sq adj adjK ((F.toDescentData (fun _ : Unit ↦ f)).obj M) ≫
       T.map ((F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-        rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])).inv.toNatTrans.app M) =
+        rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])).inv.toNatTrans.app M) =
       unitForkRestriction F f sq adj adjK sq.p₂ sq.hp₂ M := by
   rw [reconstructionSecond, unitForkRestriction]
   refine (adjK.homEquiv_naturality_right _ _).symm.trans (congrArg (adjK.homEquiv _ _) ?_)
-  dsimp only [toDescentData, ofObj]
-  simp only [Category.assoc, Cat.Hom.hom_inv_id_toNatTrans_app, Category.comp_id]
+  dsimp only [CategoryTheory.Pseudofunctor.toDescentData, ofObj]
+  simp only [assoc, CategoryTheory.Cat.Hom.hom_inv_id_toNatTrans_app, comp_id]
 
 /-- **The unit fork is a limit when descent along `{f}` is fully faithful.** The unit
 `M ⟶ f_* f⁻¹ M` is an equalizer of the restriction maps `f_* f⁻¹ M ⇉ g_* g⁻¹ M` of the two
@@ -123,28 +126,28 @@ noncomputable def isLimitUnitFork
         (unitForkRestriction F f sq adj adjK sq.p₂ sq.hp₂ M)) := by
   let D := (F.toDescentData (fun _ : Unit ↦ f)).obj M
   have h1 : (adj.homEquiv _ _).symm (adj.unit.app M) = 𝟙 _ := by
-    rw [Adjunction.homEquiv_counit]
+    rw [CategoryTheory.Adjunction.homEquiv_counit]
     exact adj.left_triangle_components M
-  have hmono : Mono (T.map ((F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-      rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])).inv.toNatTrans.app M)) :=
-    inferInstanceAs (Mono (T.mapIso ((Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₁.op.toLoc
-      sq.p.op.toLoc (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁]))).app M).symm).hom)
+  have hmono : CategoryTheory.Mono (T.map ((F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
+      rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])).inv.toNatTrans.app M)) :=
+    inferInstanceAs (CategoryTheory.Mono (T.mapIso ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₁.op.toLoc
+      sq.p.op.toLoc (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁]))).app M).symm).hom)
   have hcond : ∀ {N : F.obj (.mk (.op Y))} (ι : N ⟶ R.obj (D.obj ())),
       ι ≫ unitForkRestriction F f sq adj adjK sq.p₁ sq.hp₁ M =
         ι ≫ unitForkRestriction F f sq adj adjK sq.p₂ sq.hp₂ M →
       ι ≫ reconstructionFirst F f sq adj adjK D = ι ≫ reconstructionSecond F f sq adj adjK D :=
-    fun ι h ↦ (cancel_mono (T.map ((F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-      rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])).inv.toNatTrans.app M))).1
-      ((Category.assoc _ _ _).trans
+    fun ι h ↦ (CategoryTheory.cancel_mono (T.map ((F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
+      rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])).inv.toNatTrans.app M))).1
+      ((assoc _ _ _).trans
         ((congrArg (ι ≫ ·) (reconstructionFirst_comp_eq F f sq adj adjK M)).trans
           (h.trans ((congrArg (ι ≫ ·) (reconstructionSecond_comp_eq F f sq adj adjK M)).symm.trans
-            (Category.assoc _ _ _).symm))))
+            (assoc _ _ _).symm))))
   refine Fork.IsLimit.mk _
     (fun s ↦ hff.preimage (reconstructionHom F f sq adj adjK D s.ι (hcond s.ι s.condition)))
     (fun s ↦ ?_) (fun s m hm ↦ ?_)
   · change hff.preimage _ ≫ adj.unit.app M = s.ι
     apply (adj.homEquiv _ _).symm.injective
-    rw [adj.homEquiv_naturality_left_symm, h1, Category.comp_id, Adjunction.homEquiv_counit]
+    rw [adj.homEquiv_naturality_left_symm, h1, comp_id, CategoryTheory.Adjunction.homEquiv_counit]
     exact congrArg (fun φ ↦ φ.hom ()) (hff.map_preimage
       (reconstructionHom F f sq adj adjK D s.ι (hcond s.ι s.condition)))
   · have hm' : m ≫ adj.unit.app M = s.ι := hm
@@ -153,8 +156,8 @@ noncomputable def isLimitUnitFork
     ext ⟨⟩
     change (F.map f.op.toLoc).toFunctor.map m =
       (F.map f.op.toLoc).toFunctor.map s.ι ≫ adj.counit.app ((F.map f.op.toLoc).toFunctor.obj M)
-    rw [← hm', Functor.map_comp, Category.assoc]
-    exact (Category.comp_id _).symm.trans
+    rw [← hm', CategoryTheory.Functor.map_comp, assoc]
+    exact (comp_id _).symm.trans
       (congrArg (_ ≫ ·) (adj.left_triangle_components M).symm)
 
 end Pseudofunctor
@@ -162,3 +165,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

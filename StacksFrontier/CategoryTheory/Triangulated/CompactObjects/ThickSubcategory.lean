@@ -84,19 +84,21 @@ cokernels of split monomorphisms that the underlying criterion 05QV(2) asks for 
 * [Stacks project, Tag 07LS](https://stacks.math.columbia.edu/tag/07LS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Preadditive Pretriangulated ZeroObject
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive _root_.CategoryTheory.Pretriangulated ZeroObject
 
 /-! ### Compact objects -/
 
 section CompactObject
 
-variable {C : Type u} [Category.{v} C] [Preadditive C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
 
 /-- An object `K` of a preadditive category is *compact* if for every family `E : I → C` whose
 direct sum exists, the map `⨁ i, (K ⟶ E i) → (K ⟶ ∐ E)` sending a finitely supported family
@@ -109,7 +111,7 @@ public class IsCompactObject (K : C) : Prop where
   bijective_toAddMonoid_rightComp_sigmaι {I : Type w} [DecidableEq I] (E : I → C)
       [HasCoproduct E] :
     Function.Bijective
-      (DirectSum.toAddMonoid fun i => Preadditive.rightComp K (Limits.Sigma.ι E i))
+      (DirectSum.toAddMonoid fun i => rightComp K (Sigma.ι E i))
 
 end CompactObject
 
@@ -189,14 +191,14 @@ end DirectSumMap
 
 section Preadditive
 
-variable {D : Type u} [Category.{v} D] [Preadditive D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D]
 
 /-- The map `⨁ i, (K ⟶ E i) → (K ⟶ S)` attached to a family of morphisms `E i ⟶ S`, sending a
 finitely supported family `(f i)` to `∑ i, f i ≫ j i`. Compactness of `K` is its bijectivity
 whenever the `j i` exhibit `S` as the direct sum of the `E i`. -/
 def cofanMap (K : D) {I : Type*} [DecidableEq I] {E : I → D} {S : D}
     (j : ∀ i, E i ⟶ S) : (DirectSum I fun i => (K ⟶ E i)) →+ (K ⟶ S) :=
-  DirectSum.toAddMonoid fun i => Preadditive.rightComp K (j i)
+  DirectSum.toAddMonoid fun i => rightComp K (j i)
 
 /-- On the `i`-th summand, `cofanMap K j` sends `y : K ⟶ E i` to `y ≫ j i`. -/
 lemma cofanMap_of (K : D) {I : Type*} [DecidableEq I] {E : I → D} {S : D}
@@ -207,7 +209,7 @@ lemma cofanMap_of (K : D) {I : Type*} [DecidableEq I] {E : I → D} {S : D}
 /-- Precomposition with `u : L ⟶ K`, componentwise on `⨁ i, (K ⟶ E i)`. -/
 private def dsPrecomp {I : Type*} (E : I → D) {K L : D} (u : L ⟶ K) :
     (DirectSum I fun i => (K ⟶ E i)) →+ DirectSum I fun i => (L ⟶ E i) :=
-  dsMap fun i => Preadditive.leftComp (E i) u
+  dsMap fun i => leftComp (E i) u
 
 private lemma dsPrecomp_apply {I : Type*} (E : I → D) {K L : D} (u : L ⟶ K)
     (x : DirectSum I fun i => (K ⟶ E i)) (i : I) : dsPrecomp E u x i = u ≫ x i :=
@@ -215,13 +217,13 @@ private lemma dsPrecomp_apply {I : Type*} (E : I → D) {K L : D} (u : L ⟶ K)
 
 private lemma dsPrecomp_id {I : Type*} (E : I → D) {K : D}
     (x : DirectSum I fun i => (K ⟶ E i)) : dsPrecomp E (𝟙 K) x = x :=
-  DFinsupp.ext fun i => by rw [dsPrecomp_apply, Category.id_comp]
+  DFinsupp.ext fun i => by rw [dsPrecomp_apply, CategoryTheory.Category.id_comp]
 
 private lemma dsPrecomp_dsPrecomp {I : Type*} (E : I → D) {K L M : D} (u : L ⟶ K) (v : K ⟶ M)
     (x : DirectSum I fun i => (M ⟶ E i)) :
     dsPrecomp E u (dsPrecomp E v x) = dsPrecomp E (u ≫ v) x :=
   DFinsupp.ext fun i => by
-    rw [dsPrecomp_apply, dsPrecomp_apply, dsPrecomp_apply, Category.assoc]
+    rw [dsPrecomp_apply, dsPrecomp_apply, dsPrecomp_apply, CategoryTheory.Category.assoc]
 
 private lemma dsPrecomp_zero {I : Type*} (E : I → D) {K L : D}
     (x : DirectSum I fun i => (K ⟶ E i)) : dsPrecomp E (0 : L ⟶ K) x = 0 :=
@@ -231,40 +233,40 @@ private lemma cofanMap_dsPrecomp {I : Type*} [DecidableEq I] {E : I → D} {S : 
     (j : ∀ i, E i ⟶ S) {K L : D} (u : L ⟶ K) (x : DirectSum I fun i => (K ⟶ E i)) :
     cofanMap L j (dsPrecomp E u x) = u ≫ cofanMap K j x := by
   have h : (cofanMap L j).comp (dsPrecomp E u)
-      = (Preadditive.leftComp S u).comp (cofanMap K j) := by
+      = (leftComp S u).comp (cofanMap K j) := by
     refine DirectSum.addHom_ext fun i y => ?_
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, dsPrecomp, dsMap_of,
-      cofanMap_of, Preadditive.leftComp, AddMonoidHom.mk'_apply, Category.assoc]
-  simpa only [AddMonoidHom.coe_comp, Function.comp_apply, Preadditive.leftComp,
+      cofanMap_of, leftComp, AddMonoidHom.mk'_apply, CategoryTheory.Category.assoc]
+  simpa only [AddMonoidHom.coe_comp, Function.comp_apply, leftComp,
     AddMonoidHom.mk'_apply] using DFunLike.congr_fun h x
 
 /-- Composition with an isomorphism is bijective on morphism groups. -/
-private lemma bijective_rightComp_of_isIso (K : D) {S T : D} (v : S ⟶ T) [IsIso v] :
-    Function.Bijective (Preadditive.rightComp K v) := by
-  refine ⟨fun a b hab => ?_, fun g => ⟨g ≫ inv v, ?_⟩⟩
-  · simpa only [Preadditive.rightComp, AddMonoidHom.mk'_apply, cancel_mono] using hab
-  · simp [Preadditive.rightComp]
+private lemma bijective_rightComp_of_isIso (K : D) {S T : D} (v : S ⟶ T) [CategoryTheory.IsIso v] :
+    Function.Bijective (rightComp K v) := by
+  refine ⟨fun a b hab => ?_, fun g => ⟨g ≫ CategoryTheory.inv v, ?_⟩⟩
+  · simpa only [rightComp, AddMonoidHom.mk'_apply, CategoryTheory.cancel_mono] using hab
+  · simp [rightComp]
 
 /-- The compactness map of a colimit cofan factors the compactness map of the chosen coproduct
 through the canonical isomorphism of the two vertices. -/
 private lemma cofanMap_eq_of_isColimit (K : D) {I : Type*} [DecidableEq I] {E : I → D} {S : D}
     (j : ∀ i, E i ⟶ S) (hc : IsColimit (Cofan.mk S j)) [HasCoproduct E]
     (x : DirectSum I fun i => (K ⟶ E i)) :
-    cofanMap K j x = cofanMap K (Limits.Sigma.ι E) x ≫
+    cofanMap K j x = cofanMap K (Sigma.ι E) x ≫
       ((coproductIsCoproduct E).coconePointUniqueUpToIso hc).hom := by
-  have hj : ∀ i, Limits.Sigma.ι E i ≫ ((coproductIsCoproduct E).coconePointUniqueUpToIso hc).hom
+  have hj : ∀ i, Sigma.ι E i ≫ ((coproductIsCoproduct E).coconePointUniqueUpToIso hc).hom
       = j i := fun i => (coproductIsCoproduct E).comp_coconePointUniqueUpToIso_hom hc ⟨i⟩
   induction x using DirectSum.induction_on with
   | zero => rw [map_zero, map_zero, zero_comp]
-  | of i y => rw [cofanMap_of, cofanMap_of, Category.assoc, hj]
-  | add x y hx hy => rw [map_add, map_add, Preadditive.add_comp, hx, hy]
+  | of i y => rw [cofanMap_of, cofanMap_of, CategoryTheory.Category.assoc, hj]
+  | add x y hx hy => rw [map_add, map_add, add_comp, hx, hy]
 
 variable [HasCoproducts.{w} D]
 
 omit [HasCoproducts.{w} D] in
 private lemma bijective_cofanMap_sigmaι (K : D) (hK : IsCompactObject.{w} K) {I : Type w}
     [DecidableEq I] (E : I → D) [HasCoproduct E] :
-    Function.Bijective (cofanMap K (Limits.Sigma.ι E)) :=
+    Function.Bijective (cofanMap K (Sigma.ι E)) :=
   hK.bijective_toAddMonoid_rightComp_sigmaι E
 
 omit [HasCoproducts.{w} D] in
@@ -274,9 +276,9 @@ lemma bijective_cofanMap (K : D) (hK : IsCompactObject.{w} K) {I : Type w}
     [DecidableEq I] {E : I → D} {S : D} (j : ∀ i, E i ⟶ S)
     (hc : IsColimit (Cofan.mk S j)) : Function.Bijective (cofanMap K j) := by
   have : HasCoproduct E := ⟨_, hc⟩
-  have h : cofanMap K j = (Preadditive.rightComp K
+  have h : cofanMap K j = (rightComp K
       ((coproductIsCoproduct E).coconePointUniqueUpToIso hc).hom).comp
-      (cofanMap K (Limits.Sigma.ι E)) :=
+      (cofanMap K (Sigma.ι E)) :=
     AddMonoidHom.ext (cofanMap_eq_of_isColimit K j hc)
   rw [h]
   exact (bijective_rightComp_of_isIso K _).comp (bijective_cofanMap_sigmaι K hK E)
@@ -287,19 +289,19 @@ lemma isCompactObject_of_retract {X Y : D} (hX : IsCompactObject.{w} X)
     (i : Y ⟶ X) (e : X ⟶ Y) (hie : i ≫ e = 𝟙 Y) : IsCompactObject.{w} Y := by
   constructor
   intro I _ E _
-  change Function.Bijective (cofanMap Y (Limits.Sigma.ι E))
-  refine Bijective.of_retract (φ := cofanMap X (Limits.Sigma.ι E))
-    (ψ := cofanMap Y (Limits.Sigma.ι E)) (α := dsPrecomp E e) (β := dsPrecomp E i)
+  change Function.Bijective (cofanMap Y (Sigma.ι E))
+  refine Bijective.of_retract (φ := cofanMap X (Sigma.ι E))
+    (ψ := cofanMap Y (Sigma.ι E)) (α := dsPrecomp E e) (β := dsPrecomp E i)
     (γ := fun t => e ≫ t) (δ := fun t => i ≫ t) (fun a => ?_) (fun b => ?_)
     (fun a => cofanMap_dsPrecomp _ _ _) (fun a => cofanMap_dsPrecomp _ _ _)
     (bijective_cofanMap_sigmaι X hX E)
   · rw [dsPrecomp_dsPrecomp, hie, dsPrecomp_id]
-  · rw [← Category.assoc, hie, Category.id_comp]
+  · rw [← CategoryTheory.Category.assoc, hie, CategoryTheory.Category.id_comp]
 
 omit [HasCoproducts D] in
 /-- Compactness is closed under isomorphisms. -/
 lemma isClosedUnderIsomorphisms_isCompactObject :
-    ObjectProperty.IsClosedUnderIsomorphisms (IsCompactObject.{w, _, _} (C := D)) :=
+    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms (IsCompactObject.{w, _, _} (C := D)) :=
   ⟨fun φ hX => isCompactObject_of_retract hX φ.inv φ.hom φ.inv_hom_id⟩
 
 end Preadditive
@@ -310,24 +312,24 @@ attribute [local instance] isClosedUnderIsomorphisms_isCompactObject
 
 section Summands
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasCoproducts.{w} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasCoproducts.{w} D]
 
 omit [HasCoproducts D] in
 /-- Compactness is saturated: a direct summand of a compact object is compact. -/
 private lemma isSaturated_isCompactObject :
     ObjectProperty.IsSaturated (IsCompactObject.{w, _, _} (C := D)) where
   isoClosure_of_biprod_left {X Y} _ h := by
-    rw [ObjectProperty.isoClosure_eq_self] at h ⊢
+    rw [CategoryTheory.ObjectProperty.isoClosure_eq_self] at h ⊢
     exact isCompactObject_of_retract h biprod.inl biprod.fst biprod.inl_fst
   isoClosure_of_biprod_right {X Y} _ h := by
-    rw [ObjectProperty.isoClosure_eq_self] at h ⊢
+    rw [CategoryTheory.ObjectProperty.isoClosure_eq_self] at h ⊢
     exact isCompactObject_of_retract h biprod.inr biprod.snd biprod.inr_snd
 
 end Summands
 
 section Zero
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D]
 
 /-- The zero object is compact. -/
 private lemma isCompactObject_zero : IsCompactObject.{w} (0 : D) := by
@@ -337,7 +339,7 @@ private lemma isCompactObject_zero : IsCompactObject.{w} (0 : D) := by
     fun t => ⟨0, (isZero_zero D).eq_of_src _ _⟩⟩
 
 private lemma containsZero_isCompactObject :
-    ObjectProperty.ContainsZero (IsCompactObject.{w, _, _} (C := D)) :=
+    CategoryTheory.ObjectProperty.ContainsZero (IsCompactObject.{w, _, _} (C := D)) :=
   ⟨⟨0, isZero_zero D, isCompactObject_zero⟩⟩
 
 end Zero
@@ -346,8 +348,8 @@ end Zero
 
 section Shift
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [HasCoproducts.{w} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [HasCoproducts.{w} D]
 
 /-- A shift of a compact object is compact. -/
 lemma isCompactObject_shift {K : D} (hK : IsCompactObject.{w} K) (n : ℤ) :
@@ -355,36 +357,36 @@ lemma isCompactObject_shift {K : D} (hK : IsCompactObject.{w} K) (n : ℤ) :
   classical
   constructor
   intro I _ E _
-  change Function.Bijective (cofanMap (K⟦n⟧) (Limits.Sigma.ι E))
-  have hc : IsColimit (Cofan.mk ((shiftFunctor D (-n)).obj (∐ E))
-      fun i => (shiftFunctor D (-n)).map (Limits.Sigma.ι E i)) :=
+  change Function.Bijective (cofanMap (K⟦n⟧) (Sigma.ι E))
+  have hc : IsColimit (Cofan.mk ((CategoryTheory.shiftFunctor D (-n)).obj (∐ E))
+      fun i => (CategoryTheory.shiftFunctor D (-n)).map (Sigma.ι E i)) :=
     isColimitCofanMkObjOfIsColimit _ E _ (coproductIsCoproduct E)
-  let ε : K ≅ (shiftFunctor D (-n)).obj (K⟦n⟧) :=
-    (shiftFunctorCompIsoId D n (-n) (add_neg_cancel n)).symm.app K
-  let W : ∀ M : D, (K⟦n⟧ ⟶ M) →+ (K ⟶ (shiftFunctor D (-n)).obj M) := fun M =>
-    (Preadditive.leftComp ((shiftFunctor D (-n)).obj M) ε.hom).comp
-      (shiftFunctor D (-n)).mapAddHom
-  have hW : ∀ (M : D) (a : K⟦n⟧ ⟶ M), W M a = ε.hom ≫ (shiftFunctor D (-n)).map a :=
+  let ε : K ≅ (CategoryTheory.shiftFunctor D (-n)).obj (K⟦n⟧) :=
+    (CategoryTheory.shiftFunctorCompIsoId D n (-n) (add_neg_cancel n)).symm.app K
+  let W : ∀ M : D, (K⟦n⟧ ⟶ M) →+ (K ⟶ (CategoryTheory.shiftFunctor D (-n)).obj M) := fun M =>
+    (leftComp ((CategoryTheory.shiftFunctor D (-n)).obj M) ε.hom).comp
+      (CategoryTheory.shiftFunctor D (-n)).mapAddHom
+  have hW : ∀ (M : D) (a : K⟦n⟧ ⟶ M), W M a = ε.hom ≫ (CategoryTheory.shiftFunctor D (-n)).map a :=
     fun _ _ => rfl
   have hWbij : ∀ M : D, Function.Bijective (W M) := by
     intro M
-    refine ⟨fun a b hab => (shiftFunctor D (-n)).map_injective ?_, fun t => ?_⟩
+    refine ⟨fun a b hab => (CategoryTheory.shiftFunctor D (-n)).map_injective ?_, fun t => ?_⟩
     · rw [hW, hW] at hab
-      exact (cancel_epi ε.hom).1 hab
-    · obtain ⟨a, ha⟩ := (shiftFunctor D (-n)).map_surjective (ε.inv ≫ t)
-      exact ⟨a, by rw [hW, ha, Iso.hom_inv_id_assoc]⟩
-  have key : (cofanMap K fun i => (shiftFunctor D (-n)).map (Limits.Sigma.ι E i)).comp
+      exact (CategoryTheory.cancel_epi ε.hom).1 hab
+    · obtain ⟨a, ha⟩ := (CategoryTheory.shiftFunctor D (-n)).map_surjective (ε.inv ≫ t)
+      exact ⟨a, by rw [hW, ha, CategoryTheory.Iso.hom_inv_id_assoc]⟩
+  have key : (cofanMap K fun i => (CategoryTheory.shiftFunctor D (-n)).map (Sigma.ι E i)).comp
         (dsMap fun i => W (E i))
-      = (W (∐ E)).comp (cofanMap (K⟦n⟧) (Limits.Sigma.ι E)) := by
+      = (W (∐ E)).comp (cofanMap (K⟦n⟧) (Sigma.ι E)) := by
     refine DirectSum.addHom_ext fun i y => ?_
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, dsMap_of, cofanMap_of, hW,
-      Functor.map_comp, Category.assoc]
+      CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   refine Bijective.of_comm_bijective (bijective_dsMap _ fun i => hWbij (E i)) (hWbij (∐ E)).1
     (fun a => ?_) (bijective_cofanMap K hK _ hc)
   simpa only [AddMonoidHom.coe_comp, Function.comp_apply] using DFunLike.congr_fun key a
 
 private lemma isStableUnderShift_isCompactObject :
-    ObjectProperty.IsStableUnderShift (IsCompactObject.{w, _, _} (C := D)) ℤ :=
+    CategoryTheory.ObjectProperty.IsStableUnderShift (IsCompactObject.{w, _, _} (C := D)) ℤ :=
   ⟨fun n => ⟨fun _ hX => isCompactObject_shift hX n⟩⟩
 
 end Shift
@@ -393,8 +395,8 @@ end Shift
 
 section Pretriangulated
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- Exactness of `Hom(-, X)` at `T.obj₁⟦1⟧`, for `T` a distinguished triangle: this is the
 first member of Mathlib's family `CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂`,
@@ -404,7 +406,7 @@ private lemma triangle_yoneda_exact₁ (T : Triangle D) (hT : T ∈ distTriang D
     ∃ g : T.obj₂⟦(1 : ℤ)⟧ ⟶ X, f = T.mor₁⟦(1 : ℤ)⟧' ≫ g := by
   have hrot : Triangle.mk T.mor₂ T.mor₃ (-T.mor₁⟦(1 : ℤ)⟧') ∈ distTriang D :=
     rot_of_distTriang T hT
-  obtain ⟨g, hg⟩ := Pretriangulated.Triangle.yoneda_exact₃ _ hrot f hf
+  obtain ⟨g, hg⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₃ _ hrot f hf
   exact ⟨-g, by simpa using hg⟩
 
 /-- **The compactness map of the third vertex of a distinguished triangle**, against one given
@@ -420,7 +422,7 @@ lemma bijective_cofanMap_obj₃ (T : Triangle D) (hT : T ∈ distTriang D) {I : 
   have lift : ∀ {A B C : D} (u : A ⟶ B) (w : B ⟶ C),
       (∀ {X : D} (f : B ⟶ X), u ≫ f = 0 → ∃ g : C ⟶ X, f = w ≫ g) →
       ∀ a : DirectSum I fun i => (B ⟶ E i), dsPrecomp E u a = 0 → ∃ b, dsPrecomp E w b = a :=
-    fun u w ex a ha => exists_dsMap_eq (fun i => Preadditive.leftComp (E i) w) a fun i =>
+    fun u w ex a ha => exists_dsMap_eq (fun i => leftComp (E i) w) a fun i =>
       (ex (a i) (by rw [← dsPrecomp_apply, ha, DFinsupp.zero_apply])).imp fun _ hy => hy.symm
   refine ⟨?_, ?_⟩
   · rw [injective_iff_map_eq_zero]
@@ -441,12 +443,12 @@ lemma bijective_cofanMap_obj₃ (T : Triangle D) (hT : T ∈ distTriang D) {I : 
     obtain ⟨v, hv⟩ := h₂.2 (T.mor₂ ≫ t)
     have hfv : dsPrecomp E T.mor₁ v = 0 := by
       refine h₁.1 ?_
-      rw [map_zero, cofanMap_dsPrecomp, hv, ← Category.assoc,
+      rw [map_zero, cofanMap_dsPrecomp, hv, ← CategoryTheory.Category.assoc,
         comp_distTriang_mor_zero₁₂ T hT, zero_comp]
     obtain ⟨y, hy'⟩ := lift T.mor₁ T.mor₂ (fun f => Triangle.yoneda_exact₂ T hT f) v hfv
     have hu : T.mor₂ ≫ (t - cofanMap T.obj₃ j y) = 0 := by
-      rw [Preadditive.comp_sub, ← cofanMap_dsPrecomp, hy', hv, sub_self]
-    obtain ⟨r, hr⟩ := Pretriangulated.Triangle.yoneda_exact₃ T hT _ hu
+      rw [comp_sub, ← cofanMap_dsPrecomp, hy', hv, sub_self]
+    obtain ⟨r, hr⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₃ T hT _ hu
     obtain ⟨rc, hrc⟩ := h₁'.2 r
     refine ⟨y + dsPrecomp E T.mor₃ rc, ?_⟩
     rw [map_add, cofanMap_dsPrecomp, hrc, ← hr, add_sub_cancel]
@@ -464,7 +466,7 @@ lemma isCompactObject_obj₃ (T : Triangle D) (hT : T ∈ distTriang D)
   have h₂' : IsCompactObject.{w} (T.obj₂⟦(1 : ℤ)⟧) := isCompactObject_shift h₂ 1
   constructor
   intro I _ E _
-  exact bijective_cofanMap_obj₃ T hT (Limits.Sigma.ι E) (bijective_cofanMap_sigmaι _ h₁ E)
+  exact bijective_cofanMap_obj₃ T hT (Sigma.ι E) (bijective_cofanMap_sigmaι _ h₁ E)
     (bijective_cofanMap_sigmaι _ h₂ E) (bijective_cofanMap_sigmaι _ h₁' E)
     (bijective_cofanMap_sigmaι _ h₂' E)
 
@@ -477,24 +479,24 @@ lemma isCompactObject_biprod {X Y : D} [HasBinaryBiproduct X Y] (hX : IsCompactO
     (isCompactObject_shift hY (-1)) hX
 
 private lemma isTriangulatedClosed₃_isCompactObject :
-    ObjectProperty.IsTriangulatedClosed₃ (IsCompactObject.{w, _, _} (C := D)) :=
-  ObjectProperty.IsTriangulatedClosed₃.mk' fun T hT h₁ h₂ => isCompactObject_obj₃ T hT h₁ h₂
+    CategoryTheory.ObjectProperty.IsTriangulatedClosed₃ (IsCompactObject.{w, _, _} (C := D)) :=
+  CategoryTheory.ObjectProperty.IsTriangulatedClosed₃.mk' fun T hT h₁ h₂ => isCompactObject_obj₃ T hT h₁ h₂
 
 /-- The compact objects form a strictly full triangulated subcategory. -/
 lemma isTriangulated_isCompactObject :
-    ObjectProperty.IsTriangulated (IsCompactObject.{w, _, _} (C := D)) :=
+    CategoryTheory.ObjectProperty.IsTriangulated (IsCompactObject.{w, _, _} (C := D)) :=
   have := isStableUnderShift_isCompactObject.{w} (D := D)
   have := containsZero_isCompactObject.{w} (D := D)
   have := isTriangulatedClosed₃_isCompactObject.{w} (D := D)
-  have := ObjectProperty.IsTriangulatedClosed₂.of_isTriangulatedClosed₃
+  have := CategoryTheory.ObjectProperty.IsTriangulatedClosed₂.of_isTriangulatedClosed₃
     (P := IsCompactObject.{w, _, _} (C := D))
   { }
 
 /-- Compactness is closed under finite direct sums. -/
 private lemma isClosedUnderFiniteCoproducts_isCompactObject :
-    ObjectProperty.IsClosedUnderFiniteCoproducts (IsCompactObject.{w, _, _} (C := D)) :=
+    CategoryTheory.ObjectProperty.IsClosedUnderFiniteCoproducts (IsCompactObject.{w, _, _} (C := D)) :=
   have := isTriangulated_isCompactObject.{w} (D := D)
-  ⟨fun _ _ ↦ ObjectProperty.isClosedUnderColimitsOfShape_of_preservesColimitsOfShape_ι _ _⟩
+  ⟨fun _ _ ↦ CategoryTheory.ObjectProperty.isClosedUnderColimitsOfShape_of_preservesColimitsOfShape_ι _ _⟩
 
 /-- **A finite direct sum of compact objects is compact.** The compact objects form a strictly
 full triangulated subcategory (`CategoryTheory.isTriangulated_isCompactObject`), the full
@@ -505,20 +507,20 @@ compact. -/
 lemma isCompactObject_sigma {J : Type*} [Finite J] (Z : J → D) [HasCoproduct Z]
     (hZ : ∀ j, IsCompactObject.{w} (Z j)) : IsCompactObject.{w} (∐ Z) :=
   have := isClosedUnderFiniteCoproducts_isCompactObject.{w} (D := D)
-  ObjectProperty.prop_coproduct (P := IsCompactObject.{w, _, _} (C := D)) hZ
+  CategoryTheory.ObjectProperty.prop_coproduct (P := IsCompactObject.{w, _, _} (C := D)) hZ
 
 private lemma isIdempotentComplete_fullSubcategory :
-    IsIdempotentComplete
-      (ObjectProperty.FullSubcategory (IsCompactObject.{w, _, _} (C := D))) := by
-  have : IsIdempotentComplete D :=
-    (isIdempotentComplete_of_hasCountableProducts_or_coproducts D).2
+    CategoryTheory.IsIdempotentComplete
+      (CategoryTheory.ObjectProperty.FullSubcategory (IsCompactObject.{w, _, _} (C := D))) := by
+  have : CategoryTheory.IsIdempotentComplete D :=
+    (Pretriangulated.isIdempotentComplete_of_hasCountableProducts_or_coproducts D).2
   constructor
   intro X p hp
   have hp' : p.hom ≫ p.hom = p.hom := by
-    rw [← ObjectProperty.FullSubcategory.comp_hom, hp]
-  obtain ⟨Y, i, e, hie, hei⟩ := IsIdempotentComplete.idempotents_split X.obj p.hom hp'
+    rw [← CategoryTheory.ObjectProperty.FullSubcategory.comp_hom, hp]
+  obtain ⟨Y, i, e, hie, hei⟩ := CategoryTheory.IsIdempotentComplete.idempotents_split X.obj p.hom hp'
   refine ⟨⟨Y, isCompactObject_of_retract X.property i e hie⟩,
-    ObjectProperty.homMk i, ObjectProperty.homMk e, ?_, ?_⟩
+    CategoryTheory.ObjectProperty.homMk i, CategoryTheory.ObjectProperty.homMk e, ?_, ?_⟩
   · ext
     simpa using hie
   · ext
@@ -531,11 +533,11 @@ under direct summands), and idempotents split in the full subcategory it spans. 
 @[stacks 09QH]
 public theorem
     isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject :
-    ObjectProperty.IsClosedUnderIsomorphisms (IsCompactObject.{w, _, _} (C := D)) ∧
-      ObjectProperty.IsTriangulated (IsCompactObject.{w, _, _} (C := D)) ∧
+    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms (IsCompactObject.{w, _, _} (C := D)) ∧
+      CategoryTheory.ObjectProperty.IsTriangulated (IsCompactObject.{w, _, _} (C := D)) ∧
       ObjectProperty.IsSaturated (IsCompactObject.{w, _, _} (C := D)) ∧
-      IsIdempotentComplete
-        (ObjectProperty.FullSubcategory (IsCompactObject.{w, _, _} (C := D))) :=
+      CategoryTheory.IsIdempotentComplete
+        (CategoryTheory.ObjectProperty.FullSubcategory (IsCompactObject.{w, _, _} (C := D))) :=
   ⟨isClosedUnderIsomorphisms_isCompactObject, isTriangulated_isCompactObject,
     isSaturated_isCompactObject, isIdempotentComplete_fullSubcategory⟩
 
@@ -568,7 +570,7 @@ section Transfer
 
 universe v₂ u₂
 
-variable {D : Type u} [Category.{v} D] [Preadditive D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D]
 
 /-- `Bijective.of_comm_bijective` in the orientation used below: bijectivity travels from the top
 to the bottom map of a commutative square whose vertical maps are bijections. -/
@@ -621,18 +623,18 @@ private lemma exact_directSumMap {ι : Type*} {α β γ : ι → Type*}
 reads off the corresponding component. -/
 private lemma cofanMap_sigmaι_comp_sigmaπ (K : D) {I : Type*} [DecidableEq I] (E : I → D)
     [HasCoproduct E] (x : DirectSum I fun i => (K ⟶ E i)) (i : I) :
-    cofanMap K (Limits.Sigma.ι E) x ≫ Limits.Sigma.π E i = x i := by
+    cofanMap K (Sigma.ι E) x ≫ Sigma.π E i = x i := by
   induction x using DirectSum.induction_on with
   | zero => rw [map_zero, zero_comp, DFinsupp.zero_apply]
   | of j y =>
-    rw [cofanMap_of, Category.assoc]
+    rw [cofanMap_of, CategoryTheory.Category.assoc]
     by_cases hj : j = i
     · subst hj
-      rw [Limits.Sigma.ι_π_eq_id, Category.comp_id, DirectSum.of_eq_same]
-    · rw [Limits.Sigma.ι_π_of_ne E hj, comp_zero,
+      rw [Sigma.ι_π_eq_id, CategoryTheory.Category.comp_id, DirectSum.of_eq_same]
+    · rw [Sigma.ι_π_of_ne E hj, comp_zero,
         DirectSum.of_eq_of_ne _ _ _ (Ne.symm hj)]
   | add x y hx hy =>
-    rw [map_add, Preadditive.add_comp, hx, hy, DFinsupp.add_apply]
+    rw [map_add, add_comp, hx, hy, DFinsupp.add_apply]
 
 /-- The compactness map of a colimit cofan is injective, with no compactness hypothesis. -/
 lemma injective_cofanMap (K : D) {I : Type*} [DecidableEq I] {E : I → D} {S : D}
@@ -641,7 +643,7 @@ lemma injective_cofanMap (K : D) {I : Type*} [DecidableEq I] {E : I → D} {S : 
   have : HasCoproduct E := ⟨_, hc⟩
   intro x y hxy
   rw [cofanMap_eq_of_isColimit K j hc, cofanMap_eq_of_isColimit K j hc] at hxy
-  have hxy' := (cancel_mono ((coproductIsCoproduct E).coconePointUniqueUpToIso hc).hom).1 hxy
+  have hxy' := (CategoryTheory.cancel_mono ((coproductIsCoproduct E).coconePointUniqueUpToIso hc).hom).1 hxy
   refine DFinsupp.ext fun i => ?_
   rw [← cofanMap_sigmaι_comp_sigmaπ K E x i, ← cofanMap_sigmaι_comp_sigmaπ K E y i, hxy']
 
@@ -650,15 +652,15 @@ morphism of the vertices carries one compactness map to the other. -/
 lemma cofanMap_naturality (K : D) {I : Type*} [DecidableEq I] {A B : I → D} {X Y : D}
     (a : ∀ i, A i ⟶ X) (b : ∀ i, B i ⟶ Y) (f : ∀ i, A i ⟶ B i) (g : X ⟶ Y)
     (h : ∀ i, a i ≫ g = f i ≫ b i) (x : DirectSum I fun i => (K ⟶ A i)) :
-    cofanMap K b ((DirectSum.map fun i => Preadditive.rightComp K (f i)) x)
+    cofanMap K b ((DirectSum.map fun i => rightComp K (f i)) x)
       = cofanMap K a x ≫ g := by
   induction x using DirectSum.induction_on with
   | zero => rw [map_zero, map_zero, map_zero, zero_comp]
   | of i y =>
     rw [DirectSum.map_of, cofanMap_of, cofanMap_of]
     change (y ≫ f i) ≫ b i = (y ≫ a i) ≫ g
-    rw [Category.assoc, Category.assoc, h]
-  | add x y hx hy => simp only [map_add, Preadditive.add_comp, hx, hy]
+    rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h]
+  | add x y hx hy => simp only [map_add, add_comp, hx, hy]
 
 /-- Bijectivity of the compactness map is invariant under an isomorphism of the family and of its
 vertex. -/
@@ -667,14 +669,14 @@ lemma bijective_cofanMap_of_iso (K : D) {I : Type*} [DecidableEq I] {A B : I →
     (h : ∀ i, a i ≫ eS.hom = (e i).hom ≫ b i)
     (ha : Function.Bijective (cofanMap K a)) : Function.Bijective (cofanMap K b) :=
   bijective_of_comm_equiv
-    (directSumEquivOfBijective (fun i => Preadditive.rightComp K (e i).hom)
+    (directSumEquivOfBijective (fun i => rightComp K (e i).hom)
       fun i => bijective_rightComp_of_isIso K (e i).hom)
     (Equiv.ofBijective _ (bijective_rightComp_of_isIso K eS.hom))
     (fun x => cofanMap_naturality K a b (fun i => (e i).hom) eS.hom h x) ha
 
 /-- Bijectivity of the compactness map against the image of a family under a functor depends on
 the functor only up to natural isomorphism. -/
-lemma bijective_cofanMap_of_natIso {E : Type u₂} [Category.{v₂} E] (K : D) {F G : E ⥤ D}
+lemma bijective_cofanMap_of_natIso {E : Type u₂} [CategoryTheory.Category.{v₂} E] (K : D) {F G : E ⥤ D}
     (e : F ≅ G) {I : Type*} [DecidableEq I] {A : I → E} {X : E} (a : ∀ i, A i ⟶ X)
     (h : Function.Bijective (cofanMap K fun i => F.map (a i))) :
     Function.Bijective (cofanMap K fun i => G.map (a i)) :=
@@ -683,7 +685,7 @@ lemma bijective_cofanMap_of_natIso {E : Type u₂} [Category.{v₂} E] (K : D) {
 
 section Adjunction
 
-variable {E : Type u₂} [Category.{v₂} E] [Preadditive E]
+variable {E : Type u₂} [CategoryTheory.Category.{v₂} E] [CategoryTheory.Preadditive E]
 
 /-- Along an adjunction `L ⊣ G` of additive functors, the compactness map of `K` against a family
 of the shape `G.map (j i)` is the compactness map of `L.obj K` against `j`, read through the
@@ -697,7 +699,7 @@ lemma bijective_cofanMap_of_adjunction_of_bijective {L : D ⥤ E} {G : E ⥤ D} 
       (adj.homAddEquiv K S).toAddMonoidHom.comp (cofanMap (L.obj K) j) := by
     refine DirectSum.addHom_ext fun i f => ?_
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, DirectSum.map_of,
-      AddEquiv.coe_toAddMonoidHom, cofanMap_of, Adjunction.homAddEquiv_apply]
+      AddEquiv.coe_toAddMonoidHom, cofanMap_of, CategoryTheory.Adjunction.homAddEquiv_apply]
     exact (adj.homEquiv_naturality_right f (j i)).symm
   exact bijective_of_comm_equiv
     (directSumEquivOfAddEquiv fun i => adj.homAddEquiv K (A i))
@@ -716,33 +718,33 @@ lemma bijective_cofanMap_of_adjunction {L : D ⥤ E} {G : E ⥤ D} [L.Additive] 
 /-- Compactness descends along a functor that is full, faithful, additive and preserves the direct
 sums being tested. -/
 lemma isCompactObject_of_fullyFaithful (F : D ⥤ E) [F.Full] [F.Faithful] [F.Additive]
-    [∀ I : Type w, PreservesColimitsOfShape (Discrete I) F] (K : D)
+    [∀ I : Type w, PreservesColimitsOfShape (CategoryTheory.Discrete I) F] (K : D)
     (hFK : IsCompactObject.{w} (F.obj K)) : IsCompactObject.{w} K := by
   classical
   constructor
   intro I _ A _
   let e (X : D) : (K ⟶ X) ≃+ (F.obj K ⟶ F.obj X) :=
     AddEquiv.ofBijective F.mapAddHom ⟨F.map_injective, F.map_surjective⟩
-  have hc : IsColimit (Cofan.mk (F.obj (∐ A)) fun i => F.map (Limits.Sigma.ι A i)) :=
-    (isColimitMapCoconeCofanMkEquiv F A (Limits.Sigma.ι A))
+  have hc : IsColimit (Cofan.mk (F.obj (∐ A)) fun i => F.map (Sigma.ι A i)) :=
+    (isColimitMapCoconeCofanMkEquiv F A (Sigma.ι A))
       (isColimitOfPreserves F (coproductIsCoproduct A))
-  change Function.Bijective (cofanMap K (Limits.Sigma.ι A))
+  change Function.Bijective (cofanMap K (Sigma.ι A))
   refine bijective_of_comm_equiv
     (directSumEquivOfAddEquiv fun i => (e (A i)).symm) (e (∐ A)).symm.toEquiv (fun x => ?_)
     (bijective_cofanMap (F.obj K) hFK _ hc)
   refine (e (∐ A)).injective ?_
   rw [directSumEquivOfAddEquiv_apply,
     show (e (∐ A)) ((e (∐ A)).symm.toEquiv
-        ((cofanMap (F.obj K) fun i => F.map (Limits.Sigma.ι A i)) x)) =
-        (cofanMap (F.obj K) fun i => F.map (Limits.Sigma.ι A i)) x from
+        ((cofanMap (F.obj K) fun i => F.map (Sigma.ι A i)) x)) =
+        (cofanMap (F.obj K) fun i => F.map (Sigma.ι A i)) x from
       (e (∐ A)).apply_symm_apply _]
   induction x using DirectSum.induction_on with
   | zero => rw [map_zero, map_zero, map_zero, map_zero]
   | of i f =>
     rw [DirectSum.map_of, cofanMap_of, cofanMap_of]
-    change F.map ((e (A i)).symm f ≫ Limits.Sigma.ι A i) = _
+    change F.map ((e (A i)).symm f ≫ Sigma.ι A i) = _
     rw [F.map_comp]
-    exact congrArg (fun g => g ≫ F.map (Limits.Sigma.ι A i)) ((e (A i)).apply_symm_apply f)
+    exact congrArg (fun g => g ≫ F.map (Sigma.ι A i)) ((e (A i)).apply_symm_apply f)
   | add x y hx hy => simp only [map_add, hx, hy]
 
 end Adjunction
@@ -753,7 +755,7 @@ lemma isCompactObject_of_iso {K L : D} (e : K ≅ L) (hL : IsCompactObject.{w} L
   isCompactObject_of_retract hL e.hom e.inv e.hom_inv_id
 
 /-- Compactness is invariant under an additive equivalence of categories. -/
-lemma isCompactObject_iff_isCompactObject_obj {E : Type u₂} [Category.{v₂} E] [Preadditive E]
+lemma isCompactObject_iff_isCompactObject_obj {E : Type u₂} [CategoryTheory.Category.{v₂} E] [CategoryTheory.Preadditive E]
     (F : D ⥤ E) [F.IsEquivalence] [F.Additive] (K : D) :
     IsCompactObject.{w} K ↔ IsCompactObject.{w} (F.obj K) := by
   have : F.asEquivalence.functor.Additive := ‹F.Additive›
@@ -767,8 +769,8 @@ end Transfer
 
 section TransferTriangulated
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- In a family of morphisms `φ i : T i ⟶ U` of distinguished triangles, the compactness maps at
 the three vertices sit in a ladder of exact sequences of abelian groups. Surjectivity at the
@@ -781,8 +783,8 @@ lemma surjective_cofanMap_of_triangleHom (K : D) {I : Type*} [DecidableEq I]
     (h₃ : Function.Injective (cofanMap K fun i => (φ i).hom₃))
     (h₀ : Function.Surjective (cofanMap K fun i => ((invRotate D).map (φ i)).hom₁)) :
     Function.Surjective (cofanMap K fun i => (φ i).hom₁) := by
-  have he : ∀ i, Function.Exact (Preadditive.rightComp K (T i).mor₁)
-      (Preadditive.rightComp K (T i).mor₂) := by
+  have he : ∀ i, Function.Exact (rightComp K (T i).mor₁)
+      (rightComp K (T i).mor₂) := by
     intro i f
     constructor
     · intro hf
@@ -790,23 +792,23 @@ lemma surjective_cofanMap_of_triangleHom (K : D) {I : Type*} [DecidableEq I]
       exact ⟨g, hg.symm⟩
     · rintro ⟨g, rfl⟩
       change (g ≫ (T i).mor₁) ≫ (T i).mor₂ = 0
-      rw [Category.assoc, comp_distTriang_mor_zero₁₂ (T i) (hT i), comp_zero]
+      rw [CategoryTheory.Category.assoc, comp_distTriang_mor_zero₁₂ (T i) (hT i), comp_zero]
   intro f
   obtain ⟨b, hb⟩ := h₂ (f ≫ U.mor₁)
-  have hb₀ : DirectSum.map (fun i => Preadditive.rightComp K (T i).mor₂) b = 0 := by
+  have hb₀ : DirectSum.map (fun i => rightComp K (T i).mor₂) b = 0 := by
     apply h₃
     rw [map_zero, cofanMap_naturality K _ _ _ _ (fun i => (φ i).comm₂.symm), hb,
-      Category.assoc, comp_distTriang_mor_zero₁₂ U hU, comp_zero]
+      CategoryTheory.Category.assoc, comp_distTriang_mor_zero₁₂ U hU, comp_zero]
   obtain ⟨a, ha⟩ := (exact_directSumMap _ _ he b).1 hb₀
   have ha' : cofanMap K (fun i => (φ i).hom₁) a ≫ U.mor₁ = f ≫ U.mor₁ := by
     rw [← cofanMap_naturality K _ _ _ _ (fun i => (φ i).comm₁.symm), ha, hb]
   obtain ⟨c, hc⟩ := U.invRotate.coyoneda_exact₂ (inv_rot_of_distTriang _ hU)
     (f - cofanMap K (fun i => (φ i).hom₁) a) (by
       change (f - _) ≫ U.mor₁ = 0
-      rw [Preadditive.sub_comp, ha', sub_self])
+      rw [sub_comp, ha', sub_self])
   obtain ⟨z, hz⟩ := h₀ c
   let z' : DirectSum I fun i => (K ⟶ (T i).obj₁) :=
-    DirectSum.map (fun i => Preadditive.rightComp K ((invRotate D).obj (T i)).mor₁) z
+    DirectSum.map (fun i => rightComp K ((invRotate D).obj (T i)).mor₁) z
   have hz' : cofanMap K (fun i => (φ i).hom₁) z' = c ≫ U.invRotate.mor₁ :=
     (cofanMap_naturality K _ _ _ _
       (fun i => ((invRotate D).map (φ i)).comm₁.symm) z).trans
@@ -820,3 +822,4 @@ end TransferTriangulated
 end CategoryTheory
 
 end
+end Stacks

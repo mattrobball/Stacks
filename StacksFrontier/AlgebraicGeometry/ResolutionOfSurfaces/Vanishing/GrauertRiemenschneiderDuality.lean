@@ -147,17 +147,17 @@ namespace AlgebraicGeometry
 
 /-- Over a Noetherian affine base, a proper morphism carries a pseudo-coherent object to one with
 pseudo-coherent derived global sections. -/
-theorem isPseudoCoherent_derivedGlobalSectionsOver_of_isProper {A : Type u} [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_of_isProper {A : Type u} [CommRing A]
     [IsNoetherianRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) [IsProper f]
     (F : DerivedCategory X.Modules)
-    (hF : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) F) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedGlobalSectionsOver f).obj F) :=
+    (hF : Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) F) :
+    Stacks.PseudoCoherence.IsPseudoCoherent ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj F) :=
   have : IsNoetherian (Spec (CommRingCat.of A)) := isNoetherian_Spec.mpr ‹_›
-  (isPseudoCoherent_derivedGlobalSectionsOver_id_of_isPseudoCoherent (CommRingCat.of A)
-      ((derivedPushforwardModules f).obj F)
+  (Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_id_of_isPseudoCoherent (CommRingCat.of A)
+      ((Stacks.AlgebraicGeometry.derivedPushforwardModules f).obj F)
       (open Stacks.AlgebraicGeometry.ProperSupportCoherent in
         isPseudoCoherent_derivedPushforwardModules_of_isProper f F hF)).ofIso
-    ((derivedGlobalSectionsOverPushforwardIso f).app F).symm
+    ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso f).app F).symm
 
 end AlgebraicGeometry
 
@@ -172,34 +172,34 @@ theorem nonempty_iso_dualizingDerivedHom_derivedGlobalSections_relativeDualizing
     {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of A)) [IsProper f]
     (ωA : DerivedCategory (ModuleCat.{u} A)) (hωA : Dualizing.IsDualizingComplex ωA)
-    (hK : IsDualizingComplex ((derivedTilde (CommRingCat.of A)).obj ωA).obj) :
+    (hK : IsDualizingComplex ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA).obj) :
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     letI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X := ⟨⟩
+    letI : AlgebraicGeometry.IsNoetherian X := ⟨⟩
     letI := derivedMonoidalStructure X.sheaf
     Nonempty ((Dualizing.dualizingDerivedHomFunctor.{u, u} A ωA).obj
-        (op ((derivedGlobalSectionsOver f).obj
-          ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj)) ≅
-      (derivedGlobalSectionsOver f).obj
+        (op ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+          ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj)) ≅
+      (AlgebraicGeometry.derivedGlobalSectionsOver f).obj
         (𝟙_ (DerivedCategory (StructureSheafModules X.sheaf)))) := by
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsNoetherian X := ⟨⟩
-  let : IsNoetherian (Spec (CommRingCat.of A)) := isNoetherian_Spec.mpr ‹_›
+  let : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+  let : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of A)) := isNoetherian_Spec.mpr ‹_›
   have hdual : IsDualizingComplex
-      ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj :=
+      ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj :=
     isDualizingComplex_properRightAdjoint_obj f _ hK
-  have hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent)
-      ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj :=
+  have hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N))
+      ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj :=
     ⟨isBoundedAbove_of_isDualizingComplex _ hdual,
       fun i => isCoherent_homology_of_isDualizingComplex hdual i⟩
-  have hbb : DerivedCategoryB.IsBoundedBelow ((derivedTilde (CommRingCat.of A)).obj ωA).obj :=
+  have hbb : DerivedCategoryB.IsBoundedBelow ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA).obj :=
     AlgebraicGeometry.isBoundedBelow_tilde_mapDerivedCategory_obj (CommRingCat.of A) ωA
       (Dualizing.isBoundedBelow_of_bounded.{u, u} ωA hωA.bounded)
   have hpc := AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_of_isProper f
-    ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj
+    ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj
     (isPseudoCoherent_of_derivedCategoryBMinus_isCoherent _ hbm)
   exact nonempty_dualizingDerivedHomDerivedGlobalSectionsRelativeDualizing_iso f ωA
     hbm hbb hK hpc hωA.bounded.1
@@ -213,8 +213,8 @@ namespace Dualizing
 variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 
 /-- The shift `P[n]` of an object `P` of `D^b_{Coh}(A)`. -/
-def boundedCoherentShiftBy (P : BoundedCoherentDerivedCategory.{u, u} A) (n : ℤ) :
-    BoundedCoherentDerivedCategory.{u, u} A :=
+def _root_.Stacks.Dualizing.boundedCoherentShiftBy (P : Stacks.Dualizing.BoundedCoherentDerivedCategory.{u, u} A) (n : ℤ) :
+    Stacks.Dualizing.BoundedCoherentDerivedCategory.{u, u} A :=
   ⟨P.obj⟦n⟧, fun i => by
       have := P.property.1 (n + i)
       have e : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (n + i)).obj P.obj ≅
@@ -230,23 +230,23 @@ def boundedCoherentShiftBy (P : BoundedCoherentDerivedCategory.{u, u} A) (n : �
 /-- Let `ω` be a dualizing complex over `A`, let `K` and `L` be objects of `D^b_{Coh}(A)` and
 suppose `RHom_A(L, ω) ≅ P` and `RHom_A(K, ω) ≅ Q` with at most one morphism `P ⟶ Q`. Then there is
 at most one morphism `K ⟶ L`. -/
-theorem subsingleton_hom_of_dualizingDerivedHom {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsDualizingComplex ω)
-    (PK PL : BoundedCoherentDerivedCategory.{u, u} A)
+theorem _root_.Stacks.Dualizing.subsingleton_hom_of_dualizingDerivedHom {A : Type u} [CommRing A] [IsNoetherianRing A]
+    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : Stacks.Dualizing.IsDualizingComplex ω)
+    (PK PL : Stacks.Dualizing.BoundedCoherentDerivedCategory.{u, u} A)
     {P Q : DerivedCategory (ModuleCat.{u} A)}
-    (eP : (dualizingDerivedHomFunctor.{u, u} A ω).obj (op PL.obj) ≅ P)
-    (eQ : (dualizingDerivedHomFunctor.{u, u} A ω).obj (op PK.obj) ≅ Q)
+    (eP : (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} A ω).obj (op PL.obj) ≅ P)
+    (eQ : (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} A ω).obj (op PK.obj) ≅ Q)
     (hPQ : Subsingleton (P ⟶ Q)) : Subsingleton (PK.obj ⟶ PL.obj) := by
-  have : (boundedCoherentDualizingDerivedHomFunctor.{u, u} A ω hω).IsEquivalence :=
-    boundedCoherentDualizingDerivedHom_isEquivalence.{u, u} A ω hω
+  have : (Stacks.Dualizing.boundedCoherentDualizingDerivedHomFunctor.{u, u} A ω hω).IsEquivalence :=
+    Stacks.Dualizing.boundedCoherentDualizingDerivedHom_isEquivalence.{u, u} A ω hω
   exact Stacks.Duality.subsingleton_hom_map_of_subsingleton (ObjectProperty.ι _)
     (Stacks.Duality.subsingleton_hom_of_faithful_op (ObjectProperty.ι _)
-      (boundedCoherentDualizingDerivedHomFunctor.{u, u} A ω hω) eP eQ hPQ)
+      (Stacks.Dualizing.boundedCoherentDualizingDerivedHomFunctor.{u, u} A ω hω) eP eQ hPQ)
 
 /-- The isomorphism between `Dualizing.residueFieldSingle A`, which places `ULift κ` in degree
 zero, and the residue field `κ` itself placed in degree zero. -/
-def residueFieldSingleIso (A : Type u) [CommRing A] [IsLocalRing A] :
-    residueFieldSingle.{u, u} A ≅
+def _root_.Stacks.Dualizing.residueFieldSingleIso (A : Type u) [CommRing A] [IsLocalRing A] :
+    Stacks.Dualizing.residueFieldSingle.{u, u} A ≅
       (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
         (ModuleCat.of A (IsLocalRing.ResidueField A)) :=
   (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).mapIso
@@ -260,39 +260,39 @@ namespace AlgebraicGeometry.VanishingSituation
 
 open Stacks.Duality
 
-variable (V : VanishingSituation.{u})
+variable (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
 
 /-- In Situation [Stacks, Tag 0AX8] with `X` normal, `RΓ(X, ℱ)` lies in `D^{≤ 1}(A)` for every
 quasi-coherent `ℱ`, that is `Hⁿ(X, ℱ) = 0` for `n ≥ 2` ([Stacks, Tag 0B4X] (1)). -/
-theorem isLE_one_derivedGlobalSections [IsNormal V.X] (ℱ : V.X.Modules) [ℱ.IsQuasicoherent] :
-    ((derivedGlobalSectionsOver V.f).obj
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isLE_one_derivedGlobalSections [Stacks.AlgebraicGeometry.IsNormal V.X] (ℱ : V.X.Modules) [ℱ.IsQuasicoherent] :
+    ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
       ((DerivedCategory.singleFunctor V.X.Modules 0).obj ℱ)).IsLE 1 := by
   rw [DerivedCategory.isLE_iff]
   intro n hn
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = (m : ℤ) := ⟨n.toNat, by omega⟩
-  exact (DualizingDivisor.isZero_rightDerived_globalSectionsOver_of_one_lt V.dimension_two V.f
+  exact (Stacks.AlgebraicGeometry.DualizingDivisor.isZero_rightDerived_globalSectionsOver_of_one_lt V.dimension_two V.f
       V.modification ℱ m (by omega)).of_iso
-    ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (globalSectionsOver V.f)
-      (derivedGlobalSectionsOver V.f) (derivedGlobalSectionsOverUnit V.f)
-      (Scheme.Modules.exists_quasiIso_isKInjective V.X) m).app ℱ)
+    ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (Stacks.AlgebraicGeometry.globalSectionsOver V.f)
+      (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f) (Stacks.AlgebraicGeometry.derivedGlobalSectionsOverUnit V.f)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective V.X) m).app ℱ)
 
 /-- In Situation [Stacks, Tag 0AX8] with `X` normal, let `ω_A^•` be a normalized dualizing complex
 over `A` whose derived sheafification is a dualizing complex on `Spec A`, and let `ω_X` be a
 coherent module on `X` with `ω_X^• = f^×(ω̃_A^•) ≅ ω_X[2]`. Then every `A`-linear map
 `H¹(X, ω_X) → κ` to the residue field is zero. -/
-theorem forall_linearMap_residueField_eq_zero [IsNormal V.X] [CompactSpace V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.forall_linearMap_residueField_eq_zero [Stacks.AlgebraicGeometry.IsNormal V.X] [CompactSpace V.X]
     [QuasiSeparatedSpace V.X] [IsLocallyNoetherian V.X] [AlgebraicGeometry.IsNoetherian V.X]
     (ωA : DerivedCategory (ModuleCat.{u} V.A))
-    (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u} ωA)
-    (hK : IsDualizingComplex ((derivedTilde (CommRingCat.of V.A)).obj ωA).obj)
-    (ωX : V.X.Modules) (hωX : ωX.IsCoherent)
+    (hωA : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ωA)
+    (hK : IsDualizingComplex ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA).obj)
+    (ωX : V.X.Modules) (hωX : (Stacks.Root.SheafOfModules.IsCoherent ωX))
     (hshift : Nonempty (((properRightAdjoint V.f).obj
-        ((derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
+        ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
       ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX)⟦(2 : ℤ)⟧)) :
-    ∀ φ : firstCohomologySheafAsBaseModule V.X V.f ωX →ₗ[V.A]
+    ∀ φ : Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule V.X V.f ωX →ₗ[V.A]
       IsLocalRing.ResidueField V.A, φ = 0 := by
-  have : ωX.IsCoherent := hωX
-  have : ωX.IsQuasicoherent := isQuasicoherent_of_isCoherent ωX
+  have : (Stacks.Root.SheafOfModules.IsCoherent ωX) := hωX
+  have : ωX.IsQuasicoherent := Stacks.isQuasicoherent_of_isCoherent ωX
   have : Module.Finite V.A V.residueFieldModule :=
     Module.Finite.of_surjective (Submodule.mkQ (IsLocalRing.maximalIdeal V.A))
       (Submodule.mkQ_surjective _)
@@ -300,7 +300,7 @@ theorem forall_linearMap_residueField_eq_zero [IsNormal V.X] [CompactSpace V.X]
   obtain ⟨etr⟩ := nonempty_iso_dualizingDerivedHom_derivedGlobalSections_relativeDualizing
     V.f ωA hωA.1 hK
   obtain ⟨eres⟩ :=
-    Dualizing.nonempty_iso_dualizingDerivedHom_residueFieldSingleShiftOne.{u, u} ωA hωA
+    Stacks.Dualizing.nonempty_iso_dualizingDerivedHom_residueFieldSingleShiftOne.{u, u} ωA hωA
   have hYfin : ∀ i : ℤ, Module.Finite V.A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) i).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} V.A) 0).obj V.residueFieldModule)) := by
@@ -323,81 +323,81 @@ theorem forall_linearMap_residueField_eq_zero [IsNormal V.X] [CompactSpace V.X]
   have hYb : (DerivedCategory.TStructure.t).bounded
       ((DerivedCategory.singleFunctor (ModuleCat.{u} V.A) 0).obj V.residueFieldModule) :=
     ⟨⟨0, inferInstance⟩, ⟨0, inferInstance⟩⟩
-  have eN : (derivedGlobalSectionsOver V.f).obj
-        ((properRightAdjoint V.f).obj ((derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
-      ((derivedGlobalSectionsOver V.f).obj
+  have eN : (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
+        ((properRightAdjoint V.f).obj ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
         ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))⟦(2 : ℤ)⟧ :=
-    (derivedGlobalSectionsOver V.f).mapIso eshift ≪≫
-      ((derivedGlobalSectionsOver V.f).commShiftIso (2 : ℤ)).app _
-  have eP : (Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).obj
+    (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).mapIso eshift ≪≫
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).commShiftIso (2 : ℤ)).app _
+  have eP : (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).obj
         (op (((DerivedCategory.singleFunctor (ModuleCat.{u} V.A) 0).obj
           V.residueFieldModule)⟦(1 : ℤ)⟧)) ≅ V.standardResidueFieldShift :=
-    (Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).mapIso
+    (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).mapIso
         ((shiftFunctor (DerivedCategory (ModuleCat.{u} V.A)) (1 : ℤ)).mapIso
-          (Dualizing.residueFieldSingleIso V.A)).op ≪≫
+          (Stacks.Dualizing.residueFieldSingleIso V.A)).op ≪≫
       eres ≪≫ (shiftFunctor (DerivedCategory (ModuleCat.{u} V.A)) (-1 : ℤ)).mapIso
-        (Dualizing.residueFieldSingleIso V.A)
-  have eQ : (Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).obj
-        (op (((derivedGlobalSectionsOver V.f).obj
+        (Stacks.Dualizing.residueFieldSingleIso V.A)
+  have eQ : (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).obj
+        (op (((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
           ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))⟦(2 : ℤ)⟧)) ≅
-      standardDerivedGlobalSectionsStructureSheaf V.f :=
-    (Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).mapIso eN.op ≪≫ etr
+      Stacks.AlgebraicGeometry.standardDerivedGlobalSectionsStructureSheaf V.f :=
+    (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} V.A ωA).mapIso eN.op ≪≫ etr
   have hPQ : Subsingleton (V.standardResidueFieldShift ⟶
-      standardDerivedGlobalSectionsStructureSheaf V.f) :=
+      Stacks.AlgebraicGeometry.standardDerivedGlobalSectionsStructureSheaf V.f) :=
     ⟨fun a b => by
       rw [V.hom_standardResidueFieldShift_eq_zero a, V.hom_standardResidueFieldShift_eq_zero b]⟩
-  have hsub := Dualizing.subsingleton_hom_of_dualizingDerivedHom ωA hωA.1
-    (Dualizing.boundedCoherentShiftBy
-      ⟨(derivedGlobalSectionsOver V.f).obj
+  have hsub := Stacks.Dualizing.subsingleton_hom_of_dualizingDerivedHom ωA hωA.1
+    (Stacks.Dualizing.boundedCoherentShiftBy
+      ⟨(Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
         ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX),
-        moduleFinite_homology_derivedGlobalSections V.f ωX,
-        bounded_derivedGlobalSections V.f ωX⟩ 2)
-    (Dualizing.boundedCoherentShiftBy
+        Stacks.AlgebraicGeometry.moduleFinite_homology_derivedGlobalSections V.f ωX,
+        Stacks.AlgebraicGeometry.bounded_derivedGlobalSections V.f ωX⟩ 2)
+    (Stacks.Dualizing.boundedCoherentShiftBy
       ⟨(DerivedCategory.singleFunctor (ModuleCat.{u} V.A) 0).obj V.residueFieldModule,
         hYfin, hYb⟩ 1) eP eQ hPQ
-  have : ((derivedGlobalSectionsOver V.f).obj
+  have : ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
     ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX)).IsLE 1 :=
     V.isLE_one_derivedGlobalSections ωX
-  have : (((derivedGlobalSectionsOver V.f).obj
+  have : (((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
       ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))⟦(2 : ℤ)⟧).IsLE (-1) :=
     DerivedCategory.TStructure.t.isLE_shift _ 1 2 (-1) (by omega)
-  have hbij := DerivedCategory.bijective_homologyFunctor_shiftMap_of_isLE_of_isGE
-    (((derivedGlobalSectionsOver V.f).obj
+  have hbij := Stacks.DerivedCategory.bijective_homologyFunctor_shiftMap_of_isLE_of_isGE
+    (((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
       ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))⟦(2 : ℤ)⟧)
     ((DerivedCategory.singleFunctor (ModuleCat.{u} V.A) 0).obj V.residueFieldModule)
     (-1) 0 1 0 (by omega) (le_refl 0)
   have hhom : Subsingleton
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) (-1)).obj
-          (((derivedGlobalSectionsOver V.f).obj
+          (((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
             ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))⟦(2 : ℤ)⟧) ⟶
         (DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) 0).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} V.A) 0).obj V.residueFieldModule)) := by
     exact @Function.Surjective.subsingleton _ _ _ hsub hbij.2
   have e₀ : (DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) (-1)).obj
-        (((derivedGlobalSectionsOver V.f).obj
+        (((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
           ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))⟦(2 : ℤ)⟧) ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) 1).obj
-        ((derivedGlobalSectionsOver V.f).obj
+        ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
           ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX)) := by
     exact ((DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) 0).shiftIso 2 (-1) 1
-      (by omega)).app ((derivedGlobalSectionsOver V.f).obj
+      (by omega)).app ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
         ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))
   have e₁ : (DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) (-1)).obj
-        (((derivedGlobalSectionsOver V.f).obj
+        (((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver V.f).obj
           ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX))⟦(2 : ℤ)⟧) ≅
-      firstCohomologySheafAsBaseModule V.X V.f ωX :=
-    e₀ ≪≫ (firstCohomologySheafAsBaseModuleIsoDerivedCohomology V.f ωX).symm
+      Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule V.X V.f ωX :=
+    e₀ ≪≫ (Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModuleIsoDerivedCohomology V.f ωX).symm
   have e₂ : (DerivedCategory.homologyFunctor (ModuleCat.{u} V.A) 0).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} V.A) 0).obj V.residueFieldModule) ≅
       V.residueFieldModule :=
     (DerivedCategory.singleFunctorCompHomologyFunctorIso (ModuleCat.{u} V.A) 0).app _
-  have hsub2 : Subsingleton (firstCohomologySheafAsBaseModule V.X V.f ωX ⟶
+  have hsub2 : Subsingleton (Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule V.X V.f ωX ⟶
       V.residueFieldModule) := by
     have := hhom
     exact (Iso.homCongr e₁ e₂).symm.subsingleton
   intro φ
   obtain ⟨g, hg⟩ := ModuleCat.hom_surjective
-    (M := firstCohomologySheafAsBaseModule V.X V.f ωX) (N := V.residueFieldModule) φ
+    (M := Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule V.X V.f ωX) (N := V.residueFieldModule) φ
   rw [← hg, hsub2.allEq g 0]
   simp
 
@@ -406,18 +406,18 @@ theorem forall_linearMap_residueField_eq_zero [IsNormal V.X] [CompactSpace V.X]
 sheafification is a dualizing complex on `Spec A`, and let `ω_X` be a dualizing module of `X`
 normalized with respect to `ω_A^•`, in the sense that `f^×(ω̃_A^•) ≅ ω_X[2]`. Then
 `H¹(X, ω_X) = 0`. -/
-theorem isZero_firstCohomology_dualizingModule_of_isTildeDualizing [IsNormal V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isZero_firstCohomology_dualizingModule_of_isTildeDualizing [Stacks.AlgebraicGeometry.IsNormal V.X]
     [IsLocallyNoetherian V.X] [CompactSpace V.X] [QuasiSeparatedSpace V.X]
     [AlgebraicGeometry.IsNoetherian V.X]
-    (hnag : IsNagataRing V.A)
+    (hnag : Stacks.IsNagataRing V.A)
     (ωA : DerivedCategory (ModuleCat.{u} V.A))
-    (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u} ωA)
-    (hK : IsDualizingComplex ((derivedTilde (CommRingCat.of V.A)).obj ωA).obj)
+    (hωA : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ωA)
+    (hK : IsDualizingComplex ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA).obj)
     (ωX : V.X.Modules) (hωX : IsDualizingModule ωX)
     (hshift : Nonempty (((properRightAdjoint V.f).obj
-        ((derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
+        ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
       ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX)⟦(2 : ℤ)⟧)) :
-    IsZero (firstCohomologySheafAsBaseModule V.X V.f ωX) :=
+    IsZero (Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule V.X V.f ωX) :=
   V.isZero_firstCohomology_dualizingModule_of_forall_linearMap_eq_zero hnag ωA hωA.1 ωX hωX
     (V.forall_linearMap_residueField_eq_zero ωA hωA hK ωX hωX.1 hshift)
 

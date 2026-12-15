@@ -86,11 +86,12 @@ applied degreewise to complexes and hence right derived.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.toposModules_enoughInjectives
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules (pushforwardModules)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -98,8 +99,9 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image of `𝒪`-modules along a morphism of algebraic spaces, read through the
 morphism of small étale ringed topoi of **Stacks 03G8**, is additive.  This is the general
@@ -251,3 +253,4 @@ end BaseChangeDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

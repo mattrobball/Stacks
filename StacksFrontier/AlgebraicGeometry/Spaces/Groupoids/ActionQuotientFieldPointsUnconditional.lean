@@ -50,19 +50,21 @@ had a descent hypothesis and is tagged where it is stated.
 * [Stacks Project, Tag 02Z2](https://stacks.math.columbia.edu/tag/02Z2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (B : BigFppfSite.{u}) (hS : B.Contains S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (B : BigFppfSite.{u}) (hS : B.Contains S)
   (V : BigFppfOver B S hS) (G : Type v) [Group G] [Small.{u} G]
   (a : G →* Aut (underlyingOver B hS V))
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-  (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ S)
+  (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ S)
 
 /-- **Stacks 02Z5, the Galois-equivariant lift.** Let a group `G` act on an object `V` of the
 big fppf site over `S` so that no nonidentity element fixes a point of `V` together with its
@@ -81,11 +83,11 @@ theorem exists_galois_equivariant_lift
     (ξ : (actionQuotient G B hS V a).obj (op (fieldObject (hS := hS) K hK b))) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
       (_ : IsGalois K L) (H : Subgroup G) (_ : Finite H) (e : H ≃* (L ≃ₐ[K] L))
-      (f : Spec (.of L) ⟶ (underlyingOver B hS V).left)
+      (f : AlgebraicGeometry.Spec (.of L) ⟶ (underlyingOver B hS V).left)
       (hf : f ≫ (underlyingOver B hS V).hom =
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b),
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b),
       (∀ h : H,
-        Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) ∧
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) ∧
       IsQuotientLift B hS V G a K hK b ξ L f hf :=
   exists_galois_equivariant_lift_of_descent B hS V G a K hK b ha ξ
     (isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B S hS)
@@ -108,19 +110,19 @@ theorem exists_galois_equivariant_lift_and_existsUnique_quotientPoint
     (∀ ξ : (actionQuotient G B hS V a).obj (op (fieldObject (hS := hS) K hK b)),
       ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
         (_ : IsGalois K L) (H : Subgroup G) (_ : Finite H) (e : H ≃* (L ≃ₐ[K] L))
-        (f : Spec (.of L) ⟶ (underlyingOver B hS V).left)
+        (f : AlgebraicGeometry.Spec (.of L) ⟶ (underlyingOver B hS V).left)
         (hf : f ≫ (underlyingOver B hS V).hom =
-          Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b),
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b),
         (∀ h : H,
-          Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) ∧
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) ∧
         IsQuotientLift B hS V G a K hK b ξ L f hf) ∧
     (∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
       (H : Subgroup G) [Finite H] (e : H ≃* (L ≃ₐ[K] L))
-      (f : Spec (.of L) ⟶ (underlyingOver B hS V).left)
+      (f : AlgebraicGeometry.Spec (.of L) ⟶ (underlyingOver B hS V).left)
       (hf : f ≫ (underlyingOver B hS V).hom =
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b),
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b),
       (∀ h : H,
-        Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) →
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) →
       ∃! ξ : (actionQuotient G B hS V a).obj (op (fieldObject (hS := hS) K hK b)),
         IsQuotientLift B hS V G a K hK b ξ L f hf) :=
   ⟨exists_galois_equivariant_lift B hS V G a K hK b ha,
@@ -130,3 +132,4 @@ theorem exists_galois_equivariant_lift_and_existsUnique_quotientPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,19 +47,21 @@ representable source and target).
 * [Stacks Project, Tag 0DZR](https://stacks.math.columbia.edu/tag/0DZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 section SmallerBase
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- Being an open immersion of presheaves respects isomorphisms: it is a base-change-stable
@@ -67,7 +69,7 @@ property of morphisms of presheaves. -/
 theorem isOpenImmersion_respectsIso :
     MorphismProperty.RespectsIso (@Space.IsOpenImmersion B S hS) := by
   have h₁ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -75,17 +77,17 @@ theorem isOpenImmersion_respectsIso :
 /-- **Being an open immersion is unchanged by the lower-shriek extension.** -/
 theorem isOpenImmersion_relocalizeMap_iff {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (k : X ⟶ Y) :
-    IsOpenImmersion B S hS ((OverShriek.relocalizePresheafFunctor h).map k) ↔
+    IsOpenImmersion B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k) ↔
       IsOpenImmersion B W hW k :=
   ⟨presheaf_relocalizeMap_of B W S hW hS h
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) k,
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) k,
     presheaf_relocalizeMap B W S hW hS h
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) k⟩
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) k⟩
 
 /-- **The structural morphism of a lower-shriek extension is an open immersion exactly when the
 structural morphism over `W` is one.** -/
 theorem isOpenImmersion_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsOpenImmersion B S hS (OverShriek.relocalizeToYoneda h F) ↔
+    IsOpenImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       IsOpenImmersion B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   have _ := isOpenImmersion_respectsIso B S hS
@@ -93,13 +95,13 @@ theorem isOpenImmersion_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ �
     MorphismProperty.cancel_right_of_respectsIso (@Space.IsOpenImmersion B S hS)]
   exact isOpenImmersion_relocalizeMap_iff B W S hW hS h (toYonedaId B W hW F)
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The structural morphism of an algebraic space over `W` is an open immersion over `S`
 exactly when it is one over a larger base `S'`.** Both sides are the condition over `W`. -/
 theorem isOpenImmersion_relocalizeToYoneda_comp_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsOpenImmersion B S' hS' (OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
-      IsOpenImmersion B S hS (OverShriek.relocalizeToYoneda h F) :=
+    IsOpenImmersion B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
+      IsOpenImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) :=
   (isOpenImmersion_relocalizeToYoneda_iff B W S' hW hS' (h ≫ g) F).trans
     (isOpenImmersion_relocalizeToYoneda_iff B W S hW hS h F).symm
 
@@ -131,7 +133,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The open-immersion condition of Stacks 04XB is unchanged by Construction A.** A 1-morphism
@@ -139,7 +141,7 @@ of categories fibred in groupoids over the big fppf site of `S` is an open immer
 relative sense of Stacks 04XB exactly when the 1-morphism over the big fppf site of `S'` produced
 by Construction A is one. -/
 theorem isOpenImmersion_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     IsOpenImmersion B S' hS' (changeBaseHom B S S' hS hS' g f) ↔
       IsOpenImmersion B S hS f := by
   constructor
@@ -147,14 +149,14 @@ theorem isOpenImmersion_changeBaseHom_iff
     exact (Space.isOpenImmersion_spacesOverSmallerBaseFunctor_iff B U.left.obj S U.left.property hS
       U.hom S' hS' g (U.hom ≫ g) rfl F hF).1 (hbig ((Over.map g).obj U) y
         (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-        ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩)
+        ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩)
   · intro hsmall U' y hy' F hF ⟨E'⟩
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
     exact (Space.isOpenImmersion_spacesOverSmallerBaseFunctor_iff B U'.left.obj S U'.left.property
       hS h₀ S' hS' g U'.hom hg F hF).2
         (hsmall (Over.mk h₀) y hy F hF
-          ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩)
+          ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩)
 
 /-! ### Open substacks across Construction A -/
 
@@ -204,7 +206,7 @@ morphism of the site is.** Stacks 06FM for representable source and target. -/
 theorem isSmooth_iff_smooth_baseMapOfBasedFunctor {W U : BigFppfOver B S hS}
     (q : schemeStack.{u, w} B S hS W ⟶ schemeStack.{u, w} B S hS U) :
     AlgebraicStacks.IsSmooth B S hS q ↔
-      Smooth ((BigFppfOver.toScheme B S hS).map (baseMapOfBasedFunctor B S hS q.hom.hom)) :=
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (baseMapOfBasedFunctor B S hS q.hom.hom)) :=
   (hasPropertyOnSomeSmoothDiagram_iff_represented.{u, w} B S hS
     (fun _ _ h => Space.IsSmooth B S hS h)
     (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
@@ -212,15 +214,15 @@ theorem isSmooth_iff_smooth_baseMapOfBasedFunctor {W U : BigFppfOver B S hS}
     (schemeStack.{u, w} B S hS U).property
     (yoneda.obj W) (yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS W) (isAlgebraicSpace_yoneda B S hS U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) q.hom).trans
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) q.hom).trans
     ((Iff.of_eq (congrArg (Space.IsSmooth B S hS)
       (representingMap_eq_yoneda_map_baseMap B S hS q.hom.hom))).trans
       (Space.isSmooth_yoneda_map_iff B S hS _))
 
 /-- Precomposing with an isomorphism does not change smoothness of a morphism of schemes. -/
-theorem smooth_iso_comp_iff {X Y Z : Scheme.{u}} (e : X ⟶ Y) [IsIso e] (k : Y ⟶ Z) :
-    Smooth (e ≫ k) ↔ Smooth k := by
+theorem smooth_iso_comp_iff {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e] (k : Y ⟶ Z) :
+    AlgebraicGeometry.Smooth (e ≫ k) ↔ AlgebraicGeometry.Smooth k := by
   refine ⟨fun h => ?_, fun _ => inferInstance⟩
   rw [← IsIso.inv_hom_id_assoc e k]
   infer_instance
@@ -229,14 +231,14 @@ theorem smooth_iso_comp_iff {X Y Z : Scheme.{u}} (e : X ⟶ Y) [IsIso e] (k : Y 
 schemes. -/
 theorem smooth_toScheme_map_eqToHom_comp_iff {X Y Z : BigFppfOver B S hS} (h : X = Y)
     (k : Y ⟶ Z) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (eqToHom h ≫ k)) ↔
-      Smooth ((BigFppfOver.toScheme B S hS).map k) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (eqToHom h ≫ k)) ↔
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k) := by
   subst h
   simp
 
 /-- A 1-morphism is smooth exactly when its composite with a smooth surjective representable
 1-morphism into its source is. -/
-private theorem isSmooth_iff_isSmooth_comp_of_relative (S : Scheme.{u}) (hS : B.Contains S)
+private theorem isSmooth_iff_isSmooth_comp_of_relative (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒲 𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS} (a : 𝒲 ⟶ 𝒱) (b : 𝒱 ⟶ 𝒳)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS a.hom.hom)
     (hsm : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.smoothMorphismProperty B S hS)
@@ -274,18 +276,18 @@ theorem isSmooth_structureMorphism_iff_changeBase (𝒳 : AlgebraicStacks.{u, w}
       (𝒳' := schemeFibredCategory B S' hS' ((Over.map g).obj U))
       (𝒳 := changeBaseFiberedInGroupoids B S S' hS hS' g (schemeFibredCategory B S hS U))
       (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g
-        (CatFiberedInGroupoids.mk 𝒳.val.val hfib))
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val.val hfib))
       (changeBaseFunctor B S S' hS hS' g f) _
       (factorSliceInverse B S S' hS hS' g U) (Iso.refl _)).1 hrepb
   have _ : (Space.surjectiveMorphismProperty B S' hS').IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, u} B S' hS') := inferInstance
   have _ : (Space.smoothMorphismProperty B S' hS').IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, u} B S' hS') := inferInstance
-  let 𝒳b := changeBaseFiberedInGroupoids B S S' hS hS' g (CatFiberedInGroupoids.mk 𝒳.val.val hfib)
+  let 𝒳b := changeBaseFiberedInGroupoids B S S' hS hS' g (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val.val hfib)
   let bId : 𝒳b.val ⥤ᵇ 𝒳b.val := BasedFunctor.id 𝒳b.val
   have _ : Functor.IsEquivalence bId.toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳b.val.obj))
-  let fh : schemeFibredCategory B S hS U ⟶ CatFiberedInGroupoids.mk 𝒳.val.val hfib :=
+  let fh : schemeFibredCategory B S hS U ⟶ CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val.val hfib :=
     Bicategory.InducedBicategory.mkHom f
   let fprime : schemeFibredCategory B S' hS' ((Over.map g).obj U) ⟶ 𝒳b :=
     Bicategory.InducedBicategory.mkHom
@@ -304,24 +306,24 @@ theorem isSmooth_structureMorphism_iff_changeBase (𝒳 : AlgebraicStacks.{u, w}
     Bicategory.InducedBicategory.mkHom fprime
   -- both sides are smoothness of `U ⟶ S`
   have hleft : AlgebraicStacks.IsSmooth B S hS (structureMorphism B S hS 𝒳) ↔
-      Smooth (B.inclusion.map U.hom) := by
+      AlgebraicGeometry.Smooth (B.inclusion.map U.hom) := by
     rw [← isSmooth_structureMorphism_schemeStack_iff, ← comp_structureMorphism B S hS a]
     exact isSmooth_iff_isSmooth_comp_of_relative B S hS a _ hrep
       (fun V y hy G hG he => (hprop V y hy G hG he).2)
       (fun V y hy G hG he => (hprop V y hy G hG he).1)
   have hright : AlgebraicStacks.IsSmooth B S' hS'
-      (changeBaseStructureMorphism B S S' hS hS' g 𝒳) ↔ Smooth (B.inclusion.map U.hom) := by
+      (changeBaseStructureMorphism B S S' hS hS' g 𝒳) ↔ AlgebraicGeometry.Smooth (B.inclusion.map U.hom) := by
     have hcomp : AlgebraicStacks.IsSmooth B S' hS'
         (a' ≫ changeBaseStructureMorphism B S S' hS hS' g 𝒳) ↔
-          Smooth (B.inclusion.map U.hom) := by
+          AlgebraicGeometry.Smooth (B.inclusion.map U.hom) := by
       rw [isSmooth_iff_smooth_baseMapOfBasedFunctor, baseMapOfBasedFunctor]
       refine (smooth_toScheme_map_eqToHom_comp_iff B S' hS' _ _).trans ?_
       let Y : Over U := (Over.iteratedSliceBackward U).obj
         ((Over.iteratedSliceForward ((Over.map g).obj U)).obj (Over.mk (𝟙 _)))
       have hY : 𝒳.val.val.p.obj (f.obj Y) = (Over.forget U).obj Y := Functor.congr_obj f.w Y
-      change Smooth (B.inclusion.map (𝒳.val.val.p.obj (f.obj Y)).hom) ↔ _
+      change AlgebraicGeometry.Smooth (B.inclusion.map (𝒳.val.val.p.obj (f.obj Y)).hom) ↔ _
       rw [hY]
-      change Smooth (B.inclusion.map (𝟙 _ ≫ U.hom)) ↔ _
+      change AlgebraicGeometry.Smooth (B.inclusion.map (𝟙 _ ≫ U.hom)) ↔ _
       rw [Category.id_comp]
     rw [← hcomp]
     exact isSmooth_iff_isSmooth_comp_of_relative B S' hS' a' _ hrep'
@@ -368,3 +370,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

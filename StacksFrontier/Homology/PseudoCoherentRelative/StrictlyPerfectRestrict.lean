@@ -75,13 +75,15 @@ left-adjointness.
 * [Stacks Project, Tag 08E7](https://stacks.math.columbia.edu/tag/08E7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open StrictlyPerfect
 
@@ -98,9 +100,9 @@ of the category of `𝒪`-modules. -/
 theorem isStrictlyPerfect_restrictFunctor {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
     {E : CochainComplex (OXMod.{u, u} Y.toRingedSpace) ℤ} (hE : IsStrictlyPerfect E) :
     IsStrictlyPerfect (X := X.toRingedSpace)
-      (((restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).obj E) :=
-  @isStrictlyPerfect_map Y.toRingedSpace X.toRingedSpace (restrictFunctor f)
-    (additive_restrictFunctor f) (restrictUnitIso f) E hE
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).obj E) :=
+  @isStrictlyPerfect_map Y.toRingedSpace X.toRingedSpace (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)
+    (additive_restrictFunctor f) (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f) E hE
 
 /-- Restriction along an open immersion of schemes preserves being an isomorphism on cohomology
 in a given degree, because it is exact. Stated at the `Stacks.StrictlyPerfect.OXMod` spelling of
@@ -109,10 +111,10 @@ theorem isIso_homologyMap_restrictFunctor {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOp
     {P Q : CochainComplex (OXMod.{u, u} Y.toRingedSpace) ℤ} (β : P ⟶ Q) (j : ℤ)
     (h : IsIso (HomologicalComplex.homologyMap β j)) :
     IsIso (HomologicalComplex.homologyMap
-      (((restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).map β) j) :=
-  @isIso_homologyMap_mapHomologicalComplex _ _ _ _ _ _ (restrictFunctor f)
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).map β) j) :=
+  @CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ _ _ _ _ _ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)
     (additive_restrictFunctor f) (restrictFunctor_preservesFiniteLimits f)
-    (inferInstance : PreservesFiniteColimits (restrictFunctor f)) P Q β j h
+    (inferInstance : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)) P Q β j h
 
 /-- Restriction along an open immersion of schemes preserves being an epimorphism on cohomology
 in a given degree, because it is exact. -/
@@ -120,10 +122,10 @@ theorem epi_homologyMap_restrictFunctor {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpen
     {P Q : CochainComplex (OXMod.{u, u} Y.toRingedSpace) ℤ} (β : P ⟶ Q) (j : ℤ)
     (h : Epi (HomologicalComplex.homologyMap β j)) :
     Epi (HomologicalComplex.homologyMap
-      (((restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).map β) j) :=
-  @epi_homologyMap_mapHomologicalComplex _ _ _ _ _ _ (restrictFunctor f)
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).map β) j) :=
+  @CategoryTheory.epi_homologyMap_mapHomologicalComplex _ _ _ _ _ _ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)
     (additive_restrictFunctor f) (restrictFunctor_preservesFiniteLimits f)
-    (inferInstance : PreservesFiniteColimits (restrictFunctor f)) P Q β j h
+    (inferInstance : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)) P Q β j h
 
 /-- **A strictly perfect approximation travels along restriction to an open subscheme.** If a
 complex `A` of `𝒪_Y`-modules receives a morphism from a strictly perfect complex which is an
@@ -138,21 +140,22 @@ this area. -/
 theorem exists_approximation_restrictFunctor {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
     {A : CochainComplex (OXMod.{u, u} Y.toRingedSpace) ℤ}
     {B : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ}
-    (e : ((restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).obj A ≅ B) (m : ℤ)
+    (e : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).obj A ≅ B) (m : ℤ)
     {P : CochainComplex (OXMod.{u, u} Y.toRingedSpace) ℤ} (hP : IsStrictlyPerfect P) (α : P ⟶ A)
     (hα : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j))
     (hα₀ : Epi (HomologicalComplex.homologyMap α m)) :
     ∃ Q : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ, IsStrictlyPerfect Q ∧
       ∃ β : Q ⟶ B, (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap β j)) ∧
         Epi (HomologicalComplex.homologyMap β m) :=
-  ⟨((restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
+  ⟨((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
     isStrictlyPerfect_restrictFunctor f hP,
-    ((restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).map α ≫ e.hom,
-    fun j hj => isIso_homologyMap_comp _ _ j
-      (isIso_homologyMap_restrictFunctor f α j (hα j hj)) (isIso_homologyMap_iso_hom e j),
-    epi_homologyMap_comp _ _ m
-      (epi_homologyMap_restrictFunctor f α m hα₀) (epi_homologyMap_iso_hom e m)⟩
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).map α ≫ e.hom,
+    fun j hj => CategoryTheory.isIso_homologyMap_comp _ _ j
+      (isIso_homologyMap_restrictFunctor f α j (hα j hj)) (CategoryTheory.isIso_homologyMap_iso_hom e j),
+    CategoryTheory.epi_homologyMap_comp _ _ m
+      (epi_homologyMap_restrictFunctor f α m hα₀) (CategoryTheory.epi_homologyMap_iso_hom e m)⟩
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

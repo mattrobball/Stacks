@@ -60,9 +60,10 @@ instance; derived extension of scalars along a flat map is triangulated outright
 * [Stacks Project, Tag 0A7J](https://stacks.math.columbia.edu/tag/0A7J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -369,3 +370,4 @@ def mvPolynomialDualityBaseChangeNatIso [IsNoetherianRing A] (n : ℕ)
 end Dualizing
 
 end
+end Stacks

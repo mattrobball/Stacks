@@ -54,13 +54,15 @@ than `0`, so the dimension-zero equivalence does not apply to it; it is affine, 
 * [Stacks Project, Tag 0CKV](https://stacks.math.columbia.edu/tag/0CKV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme with discrete underlying space is a separated scheme.** Its topological Krull
 dimension is zero — at most zero because no two distinct irreducible closed subsets of a
@@ -69,11 +71,11 @@ space is Hausdorff, hence quasi-separated, so the equivalence of **Stacks 0CKV**
 quasi-separatedness and separatedness for a zero-dimensional scheme applies.
 
 The empty scheme is affine, and so separated, directly. -/
-theorem Scheme.isSeparated_of_discreteTopology (X : Scheme.{u}) [DiscreteTopology X] :
+theorem Scheme.isSeparated_of_discreteTopology (X : AlgebraicGeometry.Scheme.{u}) [DiscreteTopology X] :
     X.IsSeparated := by
   rcases isEmpty_or_nonempty X with hX | hX
   · have : IsEmpty X := hX
-    have : IsAffine X := inferInstance
+    have : AlgebraicGeometry.IsAffine X := inferInstance
     infer_instance
   · have hne : Nonempty (TopologicalSpace.IrreducibleCloseds X) :=
       ⟨({hX.some} : TopologicalSpace.IrreducibleCloseds X)⟩
@@ -86,7 +88,7 @@ theorem Scheme.isSeparated_of_discreteTopology (X : Scheme.{u}) [DiscreteTopolog
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A presheaf represented by a scheme with discrete underlying space is separated over the
@@ -102,7 +104,7 @@ theorem isSeparatedOver_of_discreteTopology_yoneda_iso (A : BigFppfOver B S hS)
     IsSeparatedOver B S hS F := by
   have hterminal : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hS)))) :=
     IsTerminal.isTerminalObj yoneda _ Over.mkIdTerminal
-  have hAsep : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj A) :=
+  have hAsep : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj A) :=
     have := hA
     Scheme.isSeparated_of_discreteTopology _
   refine (isSeparatedOver_iff_isSeparated_of_isTerminal B S hS hterminal
@@ -128,3 +130,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -98,7 +98,7 @@ integral `X` the fundamental class vanishes in every other degree.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf Stacks.AlgebraicGeometry.ReflexiveModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -113,11 +113,11 @@ Gysin map of `t` carries `p^* α` to `(p|_D)^* α`, for every class `α`. -/
 theorem gysinSystemOfInvertible_onChow_flatPullbackChow_of_isRelativeEffectiveCartierDivisor
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (p : X ⟶ Y) [LocallyOfFiniteType p] [Flat p]
-    (hbase : p ≫ sY = sX) (r : ℕ) (hp : RelativeDimension p (r + 1)) (L : X.Modules)
+    (hbase : p ≫ sY = sX) (r : ℕ) (hp : AlgebraicGeometry.RelativeDimension p (r + 1)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (t : Γ(L, ⊤))
     (hD : Stacks.Divisors.IsRelativeEffectiveCartierDivisor p (Stacks.Divisors.zeroScheme X L t))
-    (hq : RelativeDimension ((Stacks.Divisors.zeroScheme X L t).subschemeι ≫ p) r) (k : ℤ)
+    (hq : AlgebraicGeometry.RelativeDimension ((Stacks.Divisors.zeroScheme X L t).subschemeι ≫ p) r) (k : ℤ)
     (α : chowGroup C sY k) :
     haveI : Flat ((Stacks.Divisors.zeroScheme X L t).subschemeι ≫ p) := hD.2
     (gysinSystemOfInvertible C).onChow sX L t (k + (r : ℤ))
@@ -156,11 +156,11 @@ in which the class the Gysin map is applied to is only heterogeneously equal to 
 theorem gysinSystemOfInvertible_onChow_heq_flatPullbackChow_of_isRelativeEffectiveCartierDivisor
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (p : X ⟶ Y) [LocallyOfFiniteType p] [Flat p]
-    (hbase : p ≫ sY = sX) (r : ℕ) (hp : RelativeDimension p (r + 1)) (L : X.Modules)
+    (hbase : p ≫ sY = sX) (r : ℕ) (hp : AlgebraicGeometry.RelativeDimension p (r + 1)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (t : Γ(L, ⊤))
     (hD : Stacks.Divisors.IsRelativeEffectiveCartierDivisor p (Stacks.Divisors.zeroScheme X L t))
-    (hq : RelativeDimension ((Stacks.Divisors.zeroScheme X L t).subschemeι ≫ p) r) {k l : ℤ}
+    (hq : AlgebraicGeometry.RelativeDimension ((Stacks.Divisors.zeroScheme X L t).subschemeι ≫ p) r) {k l : ℤ}
     (hkl : k + (r : ℤ) = l) (α : chowGroup C sY k) (x : chowGroup C sX (l + 1))
     (hx : x ≍ flatPullbackChow C sX sY p hbase (r + 1) hp k (flatPullbackDescends C _ _ _ _ _ _ _)
       α) :
@@ -331,11 +331,11 @@ theorem heq_of_flatPullbackChow_eq_normalConeEmbedding_pushforward (n n' m m' : 
   have hCi : Stacks.Conormal.normalConeToBase i ≫ sZ = normalConeToX i ≫ j ≫ sX := by
     rw [normalConeToX, Category.assoc, hj, hi]
   -- the base change of `C_ZX ⟶ N₁` along the zero section
-  let h' : pullback (gysinTripleInclusion
+  let h' : Limits.pullback (gysinTripleInclusion
         (Stacks.Divisors.divisorSheaf (normalConeZeroSectionIdeal j))
         (Stacks.Divisors.divisorSheafGlobalSection (normalConeZeroSectionIdeal j)))
         (normalConeChangeOfCentreMap (i ≫ j) j hle) ⟶
-      pullback (gysinTripleInclusion (Stacks.Divisors.divisorSheaf (normalConeZeroSectionIdeal j))
+      Limits.pullback (gysinTripleInclusion (Stacks.Divisors.divisorSheaf (normalConeZeroSectionIdeal j))
         (Stacks.Divisors.divisorSheafGlobalSection (normalConeZeroSectionIdeal j))) Ψ :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ 𝒩₁.normalConeEmbedding)
       (by rw [Category.assoc, hΨ]; exact pullback.condition)
@@ -408,8 +408,8 @@ theorem heq_of_flatPullbackChow_eq_normalConeEmbedding_pushforward (n n' m m' : 
     IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, hΞ]⟩
   have hDflat : Flat ((gysinTripleDivisor L σ Ψ).subschemeι ≫ 𝒩₁.projection) :=
     MorphismProperty.of_isPullback hsqΞ (𝒩'.flat_projection_of_rank p)
-  have hDrel : RelativeDimension ((gysinTripleDivisor L σ Ψ).subschemeι ≫ 𝒩₁.projection) p :=
-    RelativeDimension.of_isPullback hsqΞ (𝒩'.relativeDimension_projection_of_rank p)
+  have hDrel : AlgebraicGeometry.RelativeDimension ((gysinTripleDivisor L σ Ψ).subschemeι ≫ 𝒩₁.projection) p :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback hsqΞ (𝒩'.relativeDimension_projection_of_rank p)
   have hDcart : Stacks.Divisors.IsRelativeEffectiveCartierDivisor 𝒩₁.projection
       (gysinTripleDivisor L σ Ψ) := ⟨hD''eq ▸ hcart, hDflat⟩
   -- `ι_*[C_ZX]_n = p₁^* γ` on `N₁`
@@ -567,9 +567,9 @@ section Subbundle
 along the identity, read through the identification `𝟙^*M ≅ M`, is the identity of `𝐕(M)`. -/
 theorem vectorBundleMap_pullbackId_hom_comp_vectorBundlePullbackProjection {Z : Scheme.{u}}
     (M : Z.Modules) [M.IsQuasicoherent] :
-    (Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M) (G := M)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M) (G := M)
       ((Scheme.Modules.pullbackId Z).hom.app M)).left ≫
-      (Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M).left = 𝟙 _ := by
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M).left = 𝟙 _ := by
   have hu : (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 Z)).unit.app M ≫
       (Scheme.Modules.pushforward (𝟙 Z)).map ((Scheme.Modules.pullbackId Z).hom.app M) =
       (Adjunction.id (C := Z.Modules)).unit.app M := by
@@ -577,27 +577,27 @@ theorem vectorBundleMap_pullbackId_hom_comp_vectorBundlePullbackProjection {Z : 
       (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 Z)) (Scheme.Modules.pullbackId Z).hom M
     rw [Scheme.Modules.conjugateEquiv_pullbackId_hom] at h
     exact h.symm
-  have h2 : Scheme.Modules.vectorBundleClassifyingMap M
-      (Over.homMk (U := (Over.map (𝟙 Z)).obj (Scheme.Modules.vectorBundleOver Z (F := M)))
-        (V := Scheme.Modules.vectorBundleOver Z (F := M)) (𝟙 _) (by simp)) =
+  have h2 : AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap M
+      (Over.homMk (U := (Over.map (𝟙 Z)).obj (AlgebraicGeometry.Scheme.Modules.vectorBundleOver Z (F := M)))
+        (V := AlgebraicGeometry.Scheme.Modules.vectorBundleOver Z (F := M)) (𝟙 _) (by simp)) =
       (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 Z)).unit.app M ≫
         (Scheme.Modules.pushforward (𝟙 Z)).map ((Scheme.Modules.pullbackId Z).hom.app M ≫
-          Scheme.Modules.vectorBundleClassifyingMap M (𝟙 _)) := by
+          AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap M (𝟙 _)) := by
     refine Eq.trans ?_ ((congrArg (· ≫ (Scheme.Modules.pushforward (𝟙 Z)).map
-      (Scheme.Modules.vectorBundleClassifyingMap M (𝟙 _))) hu).symm.trans ?_)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap M (𝟙 _))) hu).symm.trans ?_)
     · rfl
     · exact (Category.assoc _ _ _).trans
         (congrArg (_ ≫ ·) ((Scheme.Modules.pushforward (𝟙 Z)).map_comp _ _).symm)
-  have hV := Scheme.Modules.vectorBundleClassifyingMap_comp_vectorBundleMap
+  have hV := AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp_vectorBundleMap
     ((Scheme.Modules.pullback (𝟙 Z)).obj M) (G := M)
     ((Scheme.Modules.pullbackId Z).hom.app M) (𝟙 _)
   rw [Category.id_comp] at hV
-  have h1 := (Scheme.Modules.vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection
-    (𝟙 Z) M (Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M)
+  have h1 := (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection
+    (𝟙 Z) M (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M)
       (G := M) ((Scheme.Modules.pullbackId Z).hom.app M))).trans
     (congrArg (fun t => (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 Z)).unit.app M ≫
       (Scheme.Modules.pushforward (𝟙 Z)).map t) hV)
-  have h := Scheme.Modules.vectorBundle_hom_ext M (h1.trans h2.symm)
+  have h := AlgebraicGeometry.Scheme.Modules.vectorBundle_hom_ext M (h1.trans h2.symm)
   exact congrArg CommaMorphism.left h
 
 /-- **A corank-one subbundle is an effective Cartier divisor.** Let `0 ⟶ ℒ ⟶ 𝒩^∨ ⟶ (𝒩')^∨ ⟶ 0`
@@ -613,7 +613,7 @@ theorem isEffectiveCartierDivisor_ker_vectorBundleMap_of_shortExact {X : Scheme.
     (a : L ⟶ dualSheaf N) (b : dualSheaf N ⟶ dualSheaf N') (w : a ≫ b = 0)
     (hS : (ShortComplex.mk a b w).ShortExact) :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.Modules.vectorBundleMap X (F := dualSheaf N) (G := dualSheaf N') b).left.ker := by
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (F := dualSheaf N) (G := dualSheaf N') b).left.ker := by
   have hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
   have hdd := @Stacks.AlgebraicGeometry.ReflexiveModules.toDoubleDual_isIso_of_isFiniteLocallyFree X
@@ -651,7 +651,7 @@ theorem isEffectiveCartierDivisor_ker_vectorBundleMap_of_shortExact {X : Scheme.
     · simp [hdi]
   have : Epi (dualMap inc) := hS'.epi_g
   have : IsClosedImmersion (subbundleEmbedding N' N inc) :=
-    @Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi X _ _ _ _ (dualMap inc) hS'.epi_g
+    @AlgebraicGeometry.Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi X _ _ _ _ (dualMap inc) hS'.epi_g
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf L) :=
     isFiniteLocallyFree_dualSheaf L hL
   have key : Stacks.Divisors.IsEffectiveCartierDivisor (subbundleEmbedding N' N inc).ker := by
@@ -677,7 +677,7 @@ theorem isEffectiveCartierDivisor_ker_vectorBundleMap_of_shortExact {X : Scheme.
       simp only [Set.mem_range, Fin.exists_fin_one]
       exact ⟨fun h => h ▸ rfl, fun h => h.symm⟩
   have he : subbundleEmbedding N' N inc =
-      (Scheme.Modules.vectorBundleMap X (F := dualSheaf N) (G := dualSheaf N') b).left := by
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (F := dualSheaf N) (G := dualSheaf N') b).left := by
     rw [subbundleEmbedding, hdi]
   rw [← he]
   exact key
@@ -693,7 +693,7 @@ theorem isEffectiveCartierDivisor_ker_vectorBundleMap_excessRight [IsLocallyNoet
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleZY.bundle p]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule j) 1] :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
         (G := dualSheaf D.bundleZY.bundle) (D.excessRight hreg)).left.ker :=
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback i).obj (dualSheaf (dualSheaf (conormalModule j)))) 1 :=
@@ -716,7 +716,7 @@ It is the compatibility of `ι` with base change
 classifying maps. -/
 theorem normalConeEmbedding_comp_vectorBundleMap_excessRight {S : Scheme.{u}} (sX : X ⟶ S) :
     D.bundleZY.normalConeEmbedding ≫
-        (Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
           (G := dualSheaf D.bundleZY.bundle) (D.excessRight hreg)).left =
       normalConeBaseChangeMap j sX (i ≫ j) i (ker_eq_comap_ker_of_comp_eq j (i ≫ j) i rfl) ≫
         (D.excessKernelBundle hreg).normalConeEmbedding := by
@@ -725,7 +725,7 @@ theorem normalConeEmbedding_comp_vectorBundleMap_excessRight {S : Scheme.{u}} (s
   -- `IsImmersion (i ≫ j)` of `D.excessKernelBundle hreg` differently from its own type. `key` and
   -- `key2` compare the two spellings at `vectorBundleMap` and `conormalDegreeOneSurjection`, where
   -- the comparison is cheap, rather than inside a composite, where it unfolds `vectorBundleMap`.
-  have key : ∀ φ, φ = Scheme.Modules.vectorBundleMap Z
+  have key : ∀ φ, φ = AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
         (D.excessKernelBundle hreg).conormalDegreeOneSurjection →
       (normalConeBaseChangeOver sX (i ≫ j) i (𝟙 Z) j sq ≫ normalConeToNormalBundleOver (i ≫ j) ≫
         φ).left =
@@ -737,8 +737,8 @@ theorem normalConeEmbedding_comp_vectorBundleMap_excessRight {S : Scheme.{u}} (s
   let b' : (Scheme.Modules.pullback (𝟙 Z)).obj M₁ ⟶ dualSheaf D.bundleZY.bundle :=
     (Scheme.Modules.pullbackId Z).hom.app M₁ ≫ D.excessRight hreg
   let k := (normalConeToNormalBundleOver i ≫
-    Scheme.Modules.vectorBundleMap Z D.bundleZY.conormalDegreeOneSurjection) ≫
-      Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
+    AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z D.bundleZY.conormalDegreeOneSurjection) ≫
+      AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
         (G := dualSheaf D.bundleZY.bundle) b'
   -- the two surjections onto `𝒞_{Z/Y}`
   have hσ : pullbackDualMap (𝟙 Z) (D.excessKernelBundle hreg).bundle ≫
@@ -770,12 +770,12 @@ theorem normalConeEmbedding_comp_vectorBundleMap_excessRight {S : Scheme.{u}} (s
         ((D.excessKernelBundle hreg).baseChange (i ≫ j) i (𝟙 Z) j sq).conormalDegreeOneSurjection :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hb).trans (Category.assoc _ _ _))
   -- the classifying maps of the two morphisms `C_ZY ⟶ N₁` over `Z`
-  have hL := (Scheme.Modules.vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection
+  have hL := (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection
     (𝟙 Z) M₁ k).trans (congrArg (fun t => (Scheme.Modules.pullbackPushforwardAdjunction
       (𝟙 Z)).unit.app M₁ ≫ (Scheme.Modules.pushforward (𝟙 Z)).map t)
-      ((Scheme.Modules.vectorBundleClassifyingMap_comp_vectorBundleMap _ b' _).trans
+      ((AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp_vectorBundleMap _ b' _).trans
         (congrArg (b' ≫ ·) (vectorBundleClassifyingMap_normalConeEmbedding D.bundleZY))))
-  have hR := (Scheme.Modules.vectorBundleClassifyingMap_comp _
+  have hR := (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp _
     (normalConeBaseChangeOver sX (i ≫ j) i (𝟙 Z) j sq) _).trans
     ((congrArg (· ≫ _) (vectorBundleClassifyingMap_normalConeEmbedding
       (D.excessKernelBundle hreg))).trans
@@ -802,38 +802,38 @@ theorem normalConeEmbedding_comp_vectorBundleMap_excessRight {S : Scheme.{u}} (s
       (Scheme.Modules.pushforward (𝟙 Z)).map t) ?_
     exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hb').trans (Category.assoc _ _ _))
   have hLR := (hL.trans (key2 _ (by rfl))).trans hR.symm
-  have h := congrArg Over.Hom.left (Scheme.Modules.vectorBundle_hom_ext M₁ hLR)
+  have h := congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundle_hom_ext M₁ hLR)
   have hk : ((Over.map (𝟙 Z)).map k ≫
-      Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left =
+      AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left =
       D.bundleZY.normalConeEmbedding ≫
-        (Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
           (G := dualSheaf D.bundleZY.bundle) (D.excessRight hreg)).left := by
-    have e : (Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
+    have e : (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
         (G := dualSheaf D.bundleZY.bundle) b').left =
-        (Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
           (G := dualSheaf D.bundleZY.bundle) (D.excessRight hreg)).left ≫
-        (Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
           (G := M₁) ((Scheme.Modules.pullbackId Z).hom.app M₁)).left :=
-      congrArg CommaMorphism.left (Scheme.Modules.vectorBundleMap_comp Z
+      congrArg CommaMorphism.left (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z
         (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁) (G := M₁)
         (H := dualSheaf D.bundleZY.bundle) ((Scheme.Modules.pullbackId Z).hom.app M₁)
         (D.excessRight hreg))
     have hk1 : ((Over.map (𝟙 Z)).map k ≫
-        Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left =
+        AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left =
         (D.bundleZY.normalConeEmbedding ≫
-          (Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
             (G := dualSheaf D.bundleZY.bundle) b').left) ≫
-        (Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left := rfl
+        (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left := rfl
     rw [hk1, e]
     exact (Category.assoc D.bundleZY.normalConeEmbedding _
-        (Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left).trans
+        (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left).trans
       (congrArg (D.bundleZY.normalConeEmbedding ≫ ·) ((Category.assoc
-        (Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := dualSheaf (D.excessKernelBundle hreg).bundle)
           (G := dualSheaf D.bundleZY.bundle) (D.excessRight hreg)).left
-        (Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z (F := (Scheme.Modules.pullback (𝟙 Z)).obj M₁)
           (G := M₁) ((Scheme.Modules.pullbackId Z).hom.app M₁)).left
-        (Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left).trans
-        ((congrArg ((Scheme.Modules.vectorBundleMap Z
+        (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection (𝟙 Z) M₁).left).trans
+        ((congrArg ((AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
             (F := dualSheaf (D.excessKernelBundle hreg).bundle)
             (G := dualSheaf D.bundleZY.bundle) (D.excessRight hreg)).left ≫ ·)
           (vectorBundleMap_pullbackId_hom_comp_vectorBundlePullbackProjection M₁)).trans
@@ -881,7 +881,7 @@ theorem compositionFormulaAt_fundamentalChowClass_of_isEffectiveCartierDivisor
     (hj : j ≫ sX = sY) (D : ConormalCompatibleVirtualNormalBundles i j) (p q : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleZY.bundle p]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleYX.bundle q]
-    [IsIntegral X] (hY : Stacks.Divisors.IsEffectiveCartierDivisor j.ker)
+    [AlgebraicGeometry.IsIntegral X] (hY : Stacks.Divisors.IsEffectiveCartierDivisor j.ker)
     (hreg : IsRegularImmersion j)
     (Ψ : (D.excessKernelBundle hreg).totalSpace ⟶ Stacks.Conormal.normalCone j)
     (hΨ₀ : Ψ ≫ Stacks.Conormal.normalConeToBase j = (D.excessKernelBundle hreg).projection ≫ i)
@@ -927,13 +927,13 @@ theorem compositionFormulaAt_fundamentalChowClass_of_normalConeMap
     (hj : j ≫ sX = sY) (D : ConormalCompatibleVirtualNormalBundles i j) (p q : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleZY.bundle p]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleYX.bundle q]
-    [IsIntegral X] (hY : Stacks.Divisors.IsEffectiveCartierDivisor j.ker)
+    [AlgebraicGeometry.IsIntegral X] (hY : Stacks.Divisors.IsEffectiveCartierDivisor j.ker)
     (hreg : IsRegularImmersion j)
     (Ψ : (D.excessKernelBundle hreg).totalSpace ⟶ Stacks.Conormal.normalCone j)
     (hΨ₀ : Ψ ≫ Stacks.Conormal.normalConeToBase j = (D.excessKernelBundle hreg).projection ≫ i)
     (hΨ : (D.excessKernelBundle hreg).normalConeEmbedding ≫ Ψ =
       normalConeChangeOfCentreMap (i ≫ j) j (Scheme.Hom.le_ker_comp i j))
-    (hν : IsPullback (Scheme.Modules.vectorBundleMap Z
+    (hν : IsPullback (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
         (F := dualSheaf (D.excessKernelBundle hreg).bundle) (G := dualSheaf D.bundleZY.bundle)
         (D.excessRight hreg)).left (D.bundleZY.projection ≫ i) Ψ (normalConeZeroSection j))
     (k : ℤ) :

@@ -34,6 +34,7 @@ In the situation of [Stacks, Tag 0DIK], the tower `(Rjₙ,* Kₙ)` in `D(𝒪_X)
 * [Stacks Project, Tag 0DIL](https://stacks.math.columbia.edu/tag/0DIL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
@@ -42,12 +43,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -62,8 +64,8 @@ lemma spaceTower_obj (n : ℕ) : D.spaceTower.obj ⟨n⟩ = D.towerObj n := rfl
 
 /-- The terms of the tower have quasi-coherent cohomology sheaves. -/
 theorem isQuasicoherentOnSite_homology_spaceTower (n : ℕ) (q : ℤ) :
-    ((spaceDerivedHomology D.B (limitBase D.system) D.containsLimitBase D.X.left q).obj
-      (D.spaceTower.obj ⟨n⟩)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((spaceDerivedHomology D.B (limitBase D.system) D.containsLimitBase D.X.left q).obj
+      (D.spaceTower.obj ⟨n⟩))) :=
   D.isQuasicoherentOnSite_homology_towerObj n q
 
 /-- The terms of the tower are bounded above uniformly in `n`. -/
@@ -84,15 +86,15 @@ attribute [local instance]
 /-- **`R lim_{D(𝒪_X)} Kₙ` exists.** -/
 theorem exists_isDerivedLimit_spaceTower :
     ∃ L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left,
-      IsDerivedLimit D.spaceTower L :=
-  exists_isDerivedLimit D.spaceTower
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L :=
+  CategoryTheory.Pretriangulated.exists_isDerivedLimit D.spaceTower
 
 /-- **`R lim_{D(𝒪_X)} Kₙ` has bounded-above affine cohomology**: there is one `a` such that every
 derived limit `L` of the tower, on every K-injective complex `I` representing it, has no cohomology
 over the affine étale charts of `X` in degrees `> a`. -/
 theorem exists_sectionsAmplitudeLE_of_isDerivedLimit :
     ∃ a : ℤ, ∀ L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left,
-      IsDerivedLimit D.spaceTower L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L →
       ∀ (I : CochainComplex (Modules.{u, u} D.B (limitBase D.system) D.containsLimitBase
           D.X.left.obj D.X.left.property) ℤ), I.IsKInjective →
         ((spaceDerivedQ D.B (limitBase D.system) D.containsLimitBase D.X.left).obj I ≅ L) →
@@ -105,3 +107,5 @@ theorem exists_sectionsAmplitudeLE_of_isDerivedLimit :
 end SeparatedDerivedExistenceSystem
 
 end AlgebraicGeometry.Space
+end
+end Stacks

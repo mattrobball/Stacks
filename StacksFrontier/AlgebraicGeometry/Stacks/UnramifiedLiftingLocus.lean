@@ -43,46 +43,49 @@ sections agree after pulling back along `t` exactly when the pullback of `φ` li
 * [Stacks Project, Tag 0DUA](https://stacks.math.columbia.edu/tag/0DUA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the big fppf site of `S` factors through a morphism whose underlying morphism
 of schemes is an open immersion as soon as its image lies in the image of that open immersion. -/
 theorem exists_comp_eq_of_range_subset_of_isOpenImmersion {X Y Z : BigFppfOver B S hS}
-    (f : Y ⟶ X) (hf : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map f)) (g : Z ⟶ X)
+    (f : Y ⟶ X) (hf : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map f)) (g : Z ⟶ X)
     (hg : Set.range ((BigFppfOver.toScheme B S hS).map g) ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map f)) :
     ∃ h : Z ⟶ Y, h ≫ f = g := by
   refine ⟨Over.homMk (ObjectProperty.homMk
-    (IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map f)
+    (AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map g) hg)) ?_, ?_⟩
   · refine B.inclusion.map_injective ?_
     have hwg := congrArg B.inclusion.map (Over.w g)
     have hwf := congrArg B.inclusion.map (Over.w f)
     simp only [Functor.map_comp] at hwg hwf ⊢
-    have hfac := IsOpenImmersion.lift_fac ((BigFppfOver.toScheme B S hS).map f)
+    have hfac := AlgebraicGeometry.IsOpenImmersion.lift_fac ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map g) hg
     change _ ≫ B.inclusion.map f.left = B.inclusion.map g.left at hfac
     rw [← hwf, ← Category.assoc]
-    change (IsOpenImmersion.lift _ _ hg ≫ B.inclusion.map f.left) ≫ _ = _
+    change (AlgebraicGeometry.IsOpenImmersion.lift _ _ hg ≫ B.inclusion.map f.left) ≫ _ = _
     rw [hfac]
     exact hwg
   · refine (BigFppfOver.toScheme B S hS).map_injective ?_
     rw [Functor.map_comp]
-    exact IsOpenImmersion.lift_fac _ _ hg
+    exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hg
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -138,7 +141,7 @@ theorem exists_isOpen_map_eq_iff_range_subset (T : BigFppfOver B S hS)
       (pullback.fst τ (pullback.diagonal h)) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B T.left.obj T.left.property))).of_isPullback hsq.flip hΔ
   let j := pullback.fst τ (pullback.diagonal h)
   let i := hopen.rep.snd (𝟙 _)
@@ -191,7 +194,7 @@ theorem exists_isOpen_map_eq_iff_range_subset (T : BigFppfOver B S hS)
     ⟨?_, exists_comp_eq_of_range_subset_of_isOpenImmersion i hi t⟩))
   rintro ⟨l, rfl⟩ _ ⟨y, rfl⟩
   exact ⟨(BigFppfOver.toScheme B T.left.obj T.left.property).map l y, by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]⟩
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
 
 /-- **The locus where an isomorphism lifts along a representable unramified 1-morphism is
 open.** Let `g : 𝒜 ⟶ ℬ` be a 1-morphism of categories fibred in groupoids over the big fppf site
@@ -202,27 +205,27 @@ with structure morphism `t`, and all pullbacks `s₁' ⟶ s₁`, `s₂' ⟶ s₂
 `φ` is the image of a morphism `s₁' ⟶ s₂'` over `𝟙 a` exactly when the image of `a` in `T` lies
 in `V`. -/
 theorem exists_isOpen_lift_iff_range_subset
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ)
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS g.hom)
     (hur : IsRelativelyUnramified B S hS g)
     {T : BigFppfOver B S hS} {s₁ s₂ : 𝒜.val.obj} (h₁ : 𝒜.val.p.obj s₁ = T)
     (h₂ : 𝒜.val.p.obj s₂ = T)
-    (φ : (CatFiberedInGroupoids.homFunctor g).obj s₁ ⟶
-      (CatFiberedInGroupoids.homFunctor g).obj s₂)
+    (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj s₁ ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj s₂)
     (hφ : ℬ.val.p.IsHomLift (𝟙 T) φ) :
     ∃ V : Set ((BigFppfOver.toScheme B S hS).obj T), IsOpen V ∧
       ∀ (a : BigFppfOver B T.left.obj T.left.property) (t : a ⟶ Over.mk (𝟙 T.left))
         (s₁' s₂' : 𝒜.val.obj) (m₁ : s₁' ⟶ s₁) (m₂ : s₂' ⟶ s₂),
-        𝒜.val.p.IsHomLift ((Over.map T.hom).map t ≫ eqToHom (Functor.overMap_obj_mkId T)) m₁ →
-        𝒜.val.p.IsHomLift ((Over.map T.hom).map t ≫ eqToHom (Functor.overMap_obj_mkId T)) m₂ →
+        𝒜.val.p.IsHomLift ((Over.map T.hom).map t ≫ eqToHom (CategoryTheory.Functor.overMap_obj_mkId T)) m₁ →
+        𝒜.val.p.IsHomLift ((Over.map T.hom).map t ≫ eqToHom (CategoryTheory.Functor.overMap_obj_mkId T)) m₂ →
         ((∃ γ : s₁' ⟶ s₂', 𝒜.val.p.IsHomLift (𝟙 ((Over.map T.hom).obj a)) γ ∧
-            (CatFiberedInGroupoids.homFunctor g).map γ ≫
-                (CatFiberedInGroupoids.homFunctor g).map m₂ =
-              (CatFiberedInGroupoids.homFunctor g).map m₁ ≫ φ) ↔
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor g).map γ ≫
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor g).map m₂ =
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor g).map m₁ ≫ φ) ↔
           Set.range ((BigFppfOver.toScheme B T.left.obj T.left.property).map t) ⊆ V) := by
   classical
-  let G := CatFiberedInGroupoids.homFunctor g
-  have hG : G ⋙ ℬ.val.p = 𝒜.val.p := CatFiberedInGroupoids.homFunctor_comp_p g
+  let G := CategoryTheory.CatFiberedInGroupoids.homFunctor g
+  have hG : G ⋙ ℬ.val.p = 𝒜.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g
   have hq := ℬ.isFiberedInGroupoids
   let _ : ℬ.val.p.IsFibered := hq.isFibered
   have _ : ℬ.val.p.IsStronglyCartesian (𝟙 T) φ := hq.isStronglyCartesian_homLift (𝟙 T) φ
@@ -233,50 +236,50 @@ theorem exists_isOpen_lift_iff_range_subset
     (G.obj s₂) hs₂
   obtain ⟨F, hF, ⟨E⟩⟩ := hrep T y hy
   have hu := hur T y hy F hF ⟨E⟩
-  have hT' : (Over.map T.hom).obj (Over.mk (𝟙 T.left)) = T := Functor.overMap_obj_mkId T
+  have hT' : (Over.map T.hom).obj (Over.mk (𝟙 T.left)) = T := CategoryTheory.Functor.overMap_obj_mkId T
   have hm₁ : ℬ.val.p.IsHomLift (𝟙 T) (ξ.hom ≫ inv φ) := by
     have := hξ
     infer_instance
   -- the two objects of the 2-fibre product over the terminal object of the slice site
-  let c₁ : TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G :=
+  let c₁ : CategoryTheory.TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G :=
     { base := T, x := Over.mk (𝟙 T.left), y := s₁, hx := hT', hy := h₁,
       iso := asIso (ξ.hom ≫ inv φ), vertical := hm₁ }
-  let c₂ : TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G :=
+  let c₂ : CategoryTheory.TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G :=
     { base := T, x := Over.mk (𝟙 T.left), y := s₂, hx := hT', hy := h₂,
       iso := ξ, vertical := hξ }
-  have hE : ∀ c, (presheafOfCategories (F ⋙ typeToCat)).p.obj (E.hom.functor.obj c) =
-      (TwoFibreProductOver.fst (Over.map T.hom) 𝒜.val.p ℬ.val.p y G).obj c :=
+  have hE : ∀ c, (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.obj (E.hom.functor.obj c) =
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒜.val.p ℬ.val.p y G).obj c :=
     fun c => Functor.congr_obj E.hom.w c
-  let e₁ := PresheafOfCategories.elementOf F (hE c₁)
-  let e₂ := PresheafOfCategories.elementOf F (hE c₂)
-  have hel : ∀ {c c' : TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G} (u : c ⟶ c'),
-      PresheafOfCategories.elementOf F (hE c) =
-        F.map u.a.op (PresheafOfCategories.elementOf F (hE c')) := by
+  let e₁ := CategoryTheory.PresheafOfCategories.elementOf F (hE c₁)
+  let e₂ := CategoryTheory.PresheafOfCategories.elementOf F (hE c₂)
+  have hel : ∀ {c c' : CategoryTheory.TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G} (u : c ⟶ c'),
+      CategoryTheory.PresheafOfCategories.elementOf F (hE c) =
+        F.map u.a.op (CategoryTheory.PresheafOfCategories.elementOf F (hE c')) := by
     intro c c' u
-    have : (TwoFibreProductOver.fst (Over.map T.hom) 𝒜.val.p ℬ.val.p y G).IsHomLift u.a u :=
+    have : (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒜.val.p ℬ.val.p y G).IsHomLift u.a u :=
       IsHomLift.map _ u
-    exact PresheafOfCategories.elementOf_eq_map _ _ u.a (E.hom.functor.map u)
-      (Functor.isHomLift_map_of_comp_eq E.hom.w u.a u)
+    exact CategoryTheory.PresheafOfCategories.elementOf_eq_map _ _ u.a (E.hom.functor.map u)
+      (CategoryTheory.Functor.isHomLift_map_of_comp_eq E.hom.w u.a u)
   -- the pullback of a point of the 2-fibre product along `t : a ⟶ c.x`
   let mk (a : BigFppfOver B T.left.obj T.left.property) {s' s : 𝒜.val.obj} (i : y.obj a ≅ G.obj s')
       (hv : ℬ.val.p.IsHomLift (𝟙 _) i.hom) (m : s' ⟶ s)
       {r} {f : (Over.map T.hom).obj a ⟶ r} (hm : 𝒜.val.p.IsHomLift f m) :
-      TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G :=
+      CategoryTheory.TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G :=
     { base := (Over.map T.hom).obj a, x := a, y := s', hx := rfl,
       hy := IsHomLift.domain_eq _ f m, iso := i, vertical := hv }
-  have hpull : ∀ (c : TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G)
+  have hpull : ∀ (c : CategoryTheory.TwoFibreProductOver (Over.map T.hom) 𝒜.val.p ℬ.val.p y G)
       (a : BigFppfOver B T.left.obj T.left.property) (t : a ⟶
           c.x) (f : (Over.map T.hom).obj a ⟶ c.base)
       (s' : 𝒜.val.obj) (m : s' ⟶ c.y), (Over.map T.hom).IsHomLift f t →
       (hm : 𝒜.val.p.IsHomLift f m) → ∃ (i : y.obj a ≅ G.obj s')
         (hv : ℬ.val.p.IsHomLift (𝟙 _) i.hom),
         i.hom ≫ G.map m = y.map t ≫ c.iso.hom ∧ ℬ.val.p.IsStronglyCartesian f (G.map m) ∧
-        PresheafOfCategories.elementOf F (hE (mk a i hv m hm)) =
-          F.map t.op (PresheafOfCategories.elementOf F (hE c)) := by
+        CategoryTheory.PresheafOfCategories.elementOf F (hE (mk a i hv m hm)) =
+          F.map t.op (CategoryTheory.PresheafOfCategories.elementOf F (hE c)) := by
     intro c a t f s' m ht hm
     have _ := c.vertical
-    have _ : ℬ.val.p.IsHomLift f (y.map t) := Functor.isHomLift_map_of_comp_eq hy f t
-    have _ : ℬ.val.p.IsHomLift f (G.map m) := Functor.isHomLift_map_of_comp_eq hG f m
+    have _ : ℬ.val.p.IsHomLift f (y.map t) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hy f t
+    have _ : ℬ.val.p.IsHomLift f (G.map m) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hG f m
     have hc := hq.isStronglyCartesian_homLift f (G.map m)
     have _ := hq.isStronglyCartesian_homLift f (y.map t ≫ c.iso.hom)
     let i := Functor.IsCartesian.domainUniqueUpToIso ℬ.val.p f (G.map m) (y.map t ≫ c.iso.hom)
@@ -298,7 +301,7 @@ theorem exists_isOpen_lift_iff_range_subset
     have hw : y.map (𝟙 a) ≫ i₂.hom = i₁.hom ≫ G.map γ' := by
       rw [y.map_id, Category.id_comp]
       have _ : ℬ.val.p.IsHomLift (𝟙 ((Over.map T.hom).obj a)) (G.map γ') :=
-        Functor.isHomLift_map_of_comp_eq hG (𝟙 _) γ'
+        CategoryTheory.Functor.isHomLift_map_of_comp_eq hG (𝟙 _) γ'
       refine Functor.IsCartesian.ext ℬ.val.p t' (G.map m₂) _ _ ?_
       rw [hi₂, Category.assoc, hγeq, ← Category.assoc, hi₁]
       simp [c₁, c₂]
@@ -308,7 +311,7 @@ theorem exists_isOpen_lift_iff_range_subset
     exact k₁.symm.trans (k₃.trans k₂)
   · intro heq
     have hobj : E.hom.functor.obj c₁' = E.hom.functor.obj c₂' :=
-      PresheafOfCategories.obj_eq_of_elementOf_eq (hE c₁') (hE c₂') (k₁.trans (heq.trans k₂.symm))
+      CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (hE c₁') (hE c₂') (k₁.trans (heq.trans k₂.symm))
     have hfull : E.hom.functor.Full := E.toEquivalence.full_functor
     have hfaith : E.hom.functor.Faithful := E.toEquivalence.faithful_functor
     let ψ : c₁' ⟶ c₂' := E.hom.functor.preimage (eqToHom hobj)
@@ -336,3 +339,4 @@ theorem exists_isOpen_lift_iff_range_subset
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -102,13 +102,15 @@ maps in a rank-one free module, and the module universe here is free.
 * [Stacks Project, Tag 02GS](https://stacks.math.columbia.edu/tag/02GS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -142,6 +144,7 @@ theorem exact_kernel_ι_val_app {M N : SheafOfModules.{m} R} (b : M ⟶ N) (X : 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The commutative-algebra step -/
 
@@ -181,7 +184,7 @@ theorem bijective_baseChange_of_exact
 
 /-! ### Flatness of the restriction maps between affine charts -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- Restriction of regular functions along a morphism of étale charts of `F` is the map on
@@ -202,15 +205,15 @@ underlying schemes (`AlgebraicGeometry.Space.etale_toScheme_toOver_map`), an ét
 schemes is flat (Stacks 02GS), and for a flat morphism between affine schemes the induced map
 of global functions is a flat ring map. -/
 theorem flat_chartRestrict_of_isAffine {U V : SmallEtale B S hS F} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     RingHom.Flat (chartRestrict (hF := hF) f) := by
-  have hfl : Flat ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map f)) :=
-    (Etale.iff_flat_and_formallyUnramified.1 (etale_toScheme_toOver_map B S hS F f)).1
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) := hU
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)) := hV
+  have hfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map f)) :=
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.1 (etale_toScheme_toOver_map B S hS F f)).1
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)) := hV
   rw [chartRestrict_eq_appTop]
-  exact HasRingHomProperty.appTop (P := @Flat) _ hfl
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) _ hfl
 
 /-- The sections of `𝒪_F` over the smaller of two étale charts form a flat algebra over the
 sections over the larger one, when both charts are affine.
@@ -218,8 +221,8 @@ sections over the larger one, when both charts are affine.
 This is `AlgebraicGeometry.Space.flat_chartRestrict_of_isAffine` read through
 `AlgebraicGeometry.Space.chartAlgebra`, whose algebra map is the restriction map. -/
 theorem moduleFlat_chartRing_of_isAffine {U V : SmallEtale B S hS F} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     letI := chartAlgebra (hF := hF) f
     Module.Flat (chartRing B S hS F hF U) (chartRing B S hS F hF V) :=
   flat_chartRestrict_of_isAffine f hU hV
@@ -285,3 +288,4 @@ theorem isCartesianOnAffineCharts_of_isLimit {K G G' : Modules.{u, m} B S hS F h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

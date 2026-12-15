@@ -48,11 +48,13 @@ one morphism, so nothing is gained by lifting it.
 * [Stacks Project, Tag 0F3E](https://stacks.math.columbia.edu/tag/0F3E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The reduction `ℤ → ℤ/2`, as a morphism of `CommRingCat`. -/
 private def intToZModTwo : CommRingCat.of ℤ ⟶ CommRingCat.of (ZMod 2) :=
@@ -60,16 +62,16 @@ private def intToZModTwo : CommRingCat.of ℤ ⟶ CommRingCat.of (ZMod 2) :=
 
 /-- The closed immersion of the closed point `(2)` into `Spec ℤ`. -/
 private noncomputable def specZModTwoToSpecInt :
-    Spec (CommRingCat.of (ZMod 2)) ⟶ Spec (CommRingCat.of ℤ) :=
-  Spec.map intToZModTwo
+    AlgebraicGeometry.Spec (CommRingCat.of (ZMod 2)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of ℤ) :=
+  AlgebraicGeometry.Spec.map intToZModTwo
 
 private theorem isClosedImmersion_specZModTwoToSpecInt :
-    IsClosedImmersion specZModTwoToSpecInt :=
-  IsClosedImmersion.spec_of_surjective intToZModTwo
+    AlgebraicGeometry.IsClosedImmersion specZModTwoToSpecInt :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective intToZModTwo
     fun a => ZMod.intCast_surjective (n := 2) (show ZMod 2 from a)
 
 /-- Every point of the source is carried to a prime ideal of `ℤ` containing `2`. -/
-private theorem two_mem_specZModTwoToSpecInt (x : Spec (CommRingCat.of (ZMod 2))) :
+private theorem two_mem_specZModTwoToSpecInt (x : AlgebraicGeometry.Spec (CommRingCat.of (ZMod 2))) :
     (2 : ℤ) ∈ (specZModTwoToSpecInt x).asIdeal := by
   change ((2 : ℤ) : ZMod 2) ∈ x.asIdeal
   rw [show ((2 : ℤ) : ZMod 2) = 0 by decide]
@@ -80,8 +82,8 @@ point of `Spec ℤ` is not in its range, while an open range would have to conta
 private theorem not_isOpenMap_specZModTwoToSpecInt :
     ¬ IsOpenMap specZModTwoToSpecInt.base := by
   intro hopen
-  let source : Spec (CommRingCat.of (ZMod 2)) := ⟨⊥, Ideal.isPrime_bot⟩
-  let generic : Spec (CommRingCat.of ℤ) := ⟨⊥, Ideal.isPrime_bot⟩
+  let source : AlgebraicGeometry.Spec (CommRingCat.of (ZMod 2)) := ⟨⊥, Ideal.isPrime_bot⟩
+  let generic : AlgebraicGeometry.Spec (CommRingCat.of ℤ) := ⟨⊥, Ideal.isPrime_bot⟩
   obtain ⟨preimage, hpreimage⟩ : generic ∈ Set.range specZModTwoToSpecInt.base :=
     ((PrimeSpectrum.le_iff_specializes generic (specZModTwoToSpecInt source)).mp
       bot_le).mem_open hopen.isOpen_range ⟨source, rfl⟩
@@ -109,13 +111,13 @@ nonnegative weighting is what Stacks 0F3E, the lemma Stacks 0GKJ cites for its w
 produces, and everything the example asserts about the weighting other than that one word is
 carried in full. -/
 public theorem exists_locallyQuasiFinite_isNormal_not_exists_positive_weighting :
-    ∃ (X Y : Scheme.{0}) (f : X ⟶ Y),
-      LocallyOfFiniteType f ∧ LocallyQuasiFinite f ∧ IsLocallyNoetherian Y ∧ IsNormal Y ∧
+    ∃ (X Y : AlgebraicGeometry.Scheme.{0}) (f : X ⟶ Y),
+      AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.IsLocallyNoetherian Y ∧ IsNormal Y ∧
         IsGeometricallyUnibranch Y ∧
         (∃ w : X → ℤ, IsWeighting f w ∧ ∀ x : X, 0 ≤ w x) ∧
         ¬ ∃ w : X → ℤ, IsWeighting f w ∧ ∀ x : X, 0 < w x := by
   have := isClosedImmersion_specZModTwoToSpecInt
-  have hnormal : IsNormal (Spec (CommRingCat.of ℤ)) :=
+  have hnormal : IsNormal (AlgebraicGeometry.Spec (CommRingCat.of ℤ)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed ℤ)
   exact ⟨_, _, specZModTwoToSpecInt, inferInstance, inferInstance, inferInstance, hnormal,
     isGeometricallyUnibranch_of_isNormal,
@@ -123,8 +125,9 @@ public theorem exists_locallyQuasiFinite_isNormal_not_exists_positive_weighting 
       isGeometricallyUnibranch_of_isNormal,
     not_exists_positive_weighting_of_not_universallyOpen specZModTwoToSpecInt
       fun huniversallyOpen => not_isOpenMap_specZModTwoToSpecInt
-        (Scheme.Hom.isOpenMap specZModTwoToSpecInt)⟩
+        (AlgebraicGeometry.Scheme.Hom.isOpenMap specZModTwoToSpecInt)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

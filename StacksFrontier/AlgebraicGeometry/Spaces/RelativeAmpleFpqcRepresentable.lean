@@ -44,16 +44,18 @@ so `Z` is covered by open subschemes, and its schematic locus (Stacks 03JH) is e
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.TensorPowers (natTensorPow)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
 
@@ -68,17 +70,17 @@ private instance (priority := high) hasPullback_presheaf_relativeAmpleFpqc
 theorem surjective_and_flat_of_mem_fpqcPrecoverage (T : BigAffineFppf B S hS)
     (𝒰 : PreZeroHypercover.{u + 1} T)
     (hmem : Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T)) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T)) :
     (∀ x : (BigAffineFppf.toScheme B S hS).obj T, ∃ j,
         x ∈ Set.range ((BigAffineFppf.toScheme B S hS).map (𝒰.f j))) ∧
-      ∀ j, Flat ((BigAffineFppf.toScheme B S hS).map (𝒰.f j)) := by
+      ∀ j, AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B S hS).map (𝒰.f j)) := by
   have hmap : Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ =
       Presieve.ofArrows (fun j => (BigAffineFppf.toScheme B S hS).obj (𝒰.X j))
         (fun j => (BigAffineFppf.toScheme B S hS).map (𝒰.f j)) := by
     simp [PreZeroHypercover.presieve₀]
   rw [hmap] at hmem
-  exact (Scheme.ofArrows_mem_precoverage_iff @Flat).mp
-    (Scheme.propQCPrecoverage_le_precoverage _ hmem)
+  exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.Flat).mp
+    (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage _ hmem)
 
 /-- **The surjectivity locus of a section of a tensor power is a scheme.** In the situation of
 the module docstring, for a global section `σ` of `𝓛_Z^{⊗ n}` with `n ≥ 1`, the open subspace
@@ -94,7 +96,7 @@ theorem isRepresentable_surjectivityLocus_of_fpqcFamily {Z : AlgebraicSpaces B S
     (π : Z ⟶ (schemeSpace ((BigAffineFppf.inclusion B S hS).obj T) : AlgebraicSpaces B S hS))
     (𝒰 : PreZeroHypercover.{u + 1} T) (hfin : Finite 𝒰.I₀)
     (hmem : Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
     (U : 𝒰.I₀ → BigFppfOver B S hS)
     (q : ∀ j, U j ⟶ (BigAffineFppf.inclusion B S hS).obj (𝒰.X j))
     (w : ∀ j, yoneda.obj (U j) ⟶ Z.obj)
@@ -153,7 +155,7 @@ theorem isRepresentable_of_affineFpqcFamily {Z : AlgebraicSpaces B S hS}
     (hπqc : IsQuasiCompact B S hS π.hom) (hπqs : IsQuasiSeparated B S hS π.hom)
     (𝒰 : PreZeroHypercover.{u + 1} T) (hfin : Finite 𝒰.I₀)
     (hmem : Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
     (U : 𝒰.I₀ → BigFppfOver B S hS)
     (q : ∀ j, U j ⟶ (BigAffineFppf.inclusion B S hS).obj (𝒰.X j))
     (w : ∀ j, yoneda.obj (U j) ⟶ Z.obj)
@@ -170,9 +172,9 @@ theorem isRepresentable_of_affineFpqcFamily {Z : AlgebraicSpaces B S hS}
       (baseChangeModule B S hS L (U j) (w j))) :
     Z.obj.IsRepresentable := by
   obtain ⟨hjs, hflat⟩ := surjective_and_flat_of_mem_fpqcPrecoverage T 𝒰 hmem
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj T)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj T)) :=
     T.property
-  have : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (𝒰.X j))) := fun j => (𝒰.X j).property
   -- every point of `Z` lies in the image of a representable surjectivity locus
   refine isRepresentable_of_surjective_pointsMap_schematicLocus B S hS Z.property fun z => ?_
@@ -217,7 +219,7 @@ square `p, q`, and `w` lifts `p` along `pZ : Z ⟶ X`, then the base change of `
 ample. -/
 theorem isAmple_baseChangeModule_of_isAmpleOnBaseChange {X Y Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (L : Modules.{u, u} B S hS X.obj X.property) {T' U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] {g : yoneda.obj T' ⟶ Y.obj}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] {g : yoneda.obj T' ⟶ Y.obj}
     (h : IsAmpleOnBaseChange B S hS f L T' g) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ T')
     (hsq : IsPullback p (yoneda.map q) f.hom g) (pZ : Z ⟶ X) (w : yoneda.obj U ⟶ Z.obj)
     (hw : w ≫ pZ.hom = p)
@@ -239,12 +241,12 @@ theorem exists_isPullback_of_isRepresentable_pullback {X Y : AlgebraicSpaces B S
     [(@Limits.pullback _ _ _ _ _ f.hom g (HasLimitsOfShape.has_limit _)).IsRepresentable] :
     ∃ (U : BigFppfOver B S hS) (q : U ⟶ T) (p : yoneda.obj U ⟶ X.obj),
       IsPullback p (yoneda.map q) f.hom g := by
-  refine ⟨(pullback f.hom g).reprX,
-    yoneda.preimage ((pullback f.hom g).reprW.hom ≫ pullback.snd f.hom g),
-    (pullback f.hom g).reprW.hom ≫ pullback.fst f.hom g, ?_⟩
+  refine ⟨(Limits.pullback f.hom g).reprX,
+    yoneda.preimage ((Limits.pullback f.hom g).reprW.hom ≫ pullback.snd f.hom g),
+    (Limits.pullback f.hom g).reprW.hom ≫ pullback.fst f.hom g, ?_⟩
   rw [Functor.map_preimage]
   exact IsPullback.of_iso_pullback ⟨by rw [Category.assoc, pullback.condition, Category.assoc]⟩
-    (pullback f.hom g).reprW rfl rfl
+    (Limits.pullback f.hom g).reprW rfl rfl
 
 /-- **The base change of `f` to an affine scheme with an fpqc covering on whose members the
 clause of Stacks 0D36 holds is a scheme.** Let `f : X ⟶ Y` be quasi-compact and separated, `𝓛`
@@ -260,7 +262,7 @@ theorem exists_isPullback_of_affineFpqcFamily {X Y : AlgebraicSpaces B S hS} (f 
     (T : BigAffineFppf B S hS) (g : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj T) ⟶ Y.obj)
     (𝒰 : PreZeroHypercover.{u + 1} T) (hfin : Finite 𝒰.I₀)
     (hmem : Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
     (h : ∀ j : 𝒰.I₀, IsAmpleOnBaseChange B S hS f L
       ((BigAffineFppf.inclusion B S hS).obj (𝒰.X j))
       (yoneda.map ((BigAffineFppf.inclusion B S hS).map (𝒰.f j)) ≫ g)) :
@@ -308,11 +310,11 @@ theorem exists_isPullback_of_affineFpqcFamily {X Y : AlgebraicSpaces B S hS} (f 
   have : ∀ j, Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj (U j))
       (baseChangeModule B S hS LZ (U j) (w j)) := fun j =>
     isInvertibleModule_baseChangeModule LZ hLZ (U j) (w j)
-  have : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (𝒰.X j))) := fun j => (𝒰.X j).property
   -- the base change of `𝓛_Z` to each `Uⱼ` is ample, so `Z` is a scheme, and `X ×_Y T` is
   -- represented
-  have : (pullback f.hom g).IsRepresentable := isRepresentable_of_affineFpqcFamily LZ T π
+  have : (Limits.pullback f.hom g).IsRepresentable := isRepresentable_of_affineFpqcFamily LZ T π
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := quasiCompactProperty B S hS)
       hZsq hqc)
     (isQuasiSeparated_of_isSeparated B S hS
@@ -325,3 +327,4 @@ theorem exists_isPullback_of_affineFpqcFamily {X Y : AlgebraicSpaces B S hS} (f 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

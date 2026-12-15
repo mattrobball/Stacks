@@ -62,7 +62,9 @@ can use the extended divided powers as data.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 
 /-- A divided power structure `γ` on `I` extends along `f : A →+* B` if the extended ideal
@@ -764,3 +766,4 @@ public theorem
 end Existence
 
 end DividedPowers
+end Stacks

@@ -142,7 +142,7 @@ private theorem liftsAlong_of_iso {C : Type*} [Category C] {M N : C} (ψ : M ⟶
 is the family of its components, each of which lifts; the lifts assemble through the colimit
 property of the bicone. -/
 private theorem liftsAlong_of_isBilimit {C : Type*} [Category C] [HasZeroMorphisms C]
-    {M N : C} (ψ : M ⟶ N) {ι : Type*} {F : ι → C} (b : Bicone F) (hb : b.IsBilimit)
+    {M N : C} (ψ : M ⟶ N) {ι : Type*} {F : ι → C} (b : Limits.Bicone F) (hb : b.IsBilimit)
     (h : ∀ i, LiftsAlong ψ (F i)) : LiftsAlong ψ b.pt := by
   intro u
   choose v hv using fun i => h i (b.ι i ≫ u)
@@ -181,11 +181,11 @@ private theorem surjective_sectionsMap_of_isZero_hgroup {X : Scheme.{u}}
       (ConcreteCategory.hom (Scheme.Modules.Hom.app S.g (⊤ : X.Opens))) :=
     Stacks.SerreAffinenessCriterion.surjective_app_of_isZero_hgroup_one X ⊤ hS h
   intro s
-  obtain ⟨y, hy⟩ := hsurj ((Scheme.Modules.sectionsTopEquiv S.X₃).symm s)
-  refine ⟨Scheme.Modules.sectionsTopEquiv S.X₂ y, ?_⟩
+  obtain ⟨y, hy⟩ := hsurj ((AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv S.X₃).symm s)
+  refine ⟨AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv S.X₂ y, ?_⟩
   refine PresheafOfModules.sections_ext _ _ fun U => ?_
-  rw [Scheme.Modules.sectionsMap_val, Scheme.Modules.sectionsTopEquiv_val,
-    Scheme.Modules.Hom.app_presheaf_map, hy, ← Scheme.Modules.sectionsTopEquiv_val,
+  rw [AlgebraicGeometry.Scheme.Modules.sectionsMap_val, AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_val,
+    AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map, hy, ← AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_val,
     Equiv.apply_symm_apply]
 
 /-- **The structure sheaf lifts along the last map of a short exact sequence whose first term has
@@ -194,7 +194,7 @@ there by the long exact cohomology sequence. -/
 @[sga "6 II 2.1.2" "a), b)"]
 private theorem liftsAlong_unitModule {X : Scheme.{u}} {S : ShortComplex X.Modules}
     (hS : S.ShortExact) (h : IsZero (Hgroup X.ringCatSheaf ⊤ 1 S.X₁)) :
-    LiftsAlong S.g (Scheme.unitModule X) := by
+    LiftsAlong S.g (AlgebraicGeometry.Scheme.unitModule X) := by
   intro u
   obtain ⟨t, ht⟩ := surjective_sectionsMap_of_isZero_hgroup hS h
     (SheafOfModules.unitHomEquiv S.X₃ u)
@@ -225,7 +225,7 @@ private theorem liftsAlong_tensorPowModule {X : Scheme.{u}} (L : X.Modules)
     (Stacks.AmpleCohomologicalCriterion.isEquivalence_tensorRight X
       (Stacks.Ample.tensorPowModule X L d)) ?_
   refine liftsAlong_of_iso _
-    (Q := Scheme.unitModule X)
+    (Q := AlgebraicGeometry.Scheme.unitModule X)
     (Stacks.Ample.tensorPowModuleAddIso X L (-d) d ≪≫
       eqToIso (congrArg (Stacks.Ample.tensorPowModule X L) (neg_add_cancel d)) ≪≫
       Stacks.Ample.tensorPowModuleZeroIso X L) ?_
@@ -238,9 +238,9 @@ private theorem liftsAlong_tensorPowModule {X : Scheme.{u}} (L : X.Modules)
 /-- A module isomorphic to a finite direct sum of coherent modules is coherent, in the bicone
 presentation. -/
 private theorem isCoherent_of_iso_biconePt {X : Scheme.{u}} {ι : Type*} [Finite ι]
-    {F : ι → X.Modules} (b : Bicone F) (hb : b.IsBilimit) {Q : X.Modules} (e : Q ≅ b.pt)
-    (hF : ∀ i, _root_.SheafOfModules.IsCoherent (F i)) :
-    _root_.SheafOfModules.IsCoherent Q := by
+    {F : ι → X.Modules} (b : Limits.Bicone F) (hb : b.IsBilimit) {Q : X.Modules} (e : Q ≅ b.pt)
+    (hF : ∀ i, Root.SheafOfModules.IsCoherent (F i)) :
+    Root.SheafOfModules.IsCoherent Q := by
   have : HasCoproduct F := ⟨⟨⟨b.toCocone, hb.isColimit⟩⟩⟩
   have e' : b.pt ≅ ∐ F := hb.isColimit.coconePointUniqueUpToIso (colimit.isColimit _)
   exact AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent
@@ -325,7 +325,7 @@ public theorem exists_epi_completionFunctor_of_vanishing
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨d₀, hd₀⟩ := hvan
   -- the lowest term of the system is coherent, hence quasi-coherent of finite type
-  have hF₀ : _root_.SheafOfModules.IsCoherent (𝓕.obj.obj (op 0)) := 𝓕.property.1 0
+  have hF₀ : Root.SheafOfModules.IsCoherent (𝓕.obj.obj (op 0)) := 𝓕.property.1 0
   obtain ⟨hqc, hft⟩ :=
     _root_.Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       (𝓕.obj.obj (op 0))
@@ -345,7 +345,7 @@ public theorem exists_epi_completionFunctor_of_vanishing
     liftsAlong_of_iso _ e₂ <| liftsAlong_of_isBilimit _ b hb fun j =>
       liftsAlong_tensorPowModule L (dd j) (hSC n) (hd₀ (n + 1) (dd j) (hdd j))
   -- coherence of the chosen direct sum
-  have hQcoh : _root_.SheafOfModules.IsCoherent S₀.X₂ :=
+  have hQcoh : Root.SheafOfModules.IsCoherent S₀.X₂ :=
     isCoherent_of_iso_biconePt b hb e₂ fun j =>
       @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X _
         (Stacks.Ample.tensorPowModule X L (-dd j))

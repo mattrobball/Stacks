@@ -23,15 +23,17 @@ replace a morphism by its precomposition with an étale atlas.
 * [Stacks Project, Tag 0DGL](https://stacks.math.columbia.edu/tag/0DGL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-- **The essential image of `a⁻¹` is stable under `f_{big,fppf}⁻¹`.** If `H ≅ a_Y⁻¹F`, then
@@ -61,3 +63,4 @@ theorem fppfToSmallEtale_essImage_bigFppfInverseImage_comp {X' X Y : T.Spaces} (
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

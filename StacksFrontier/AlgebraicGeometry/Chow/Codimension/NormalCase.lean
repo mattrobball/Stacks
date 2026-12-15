@@ -94,11 +94,11 @@ subschemes on whose irreducible components any given integer-valued function is 
 generic points, the constant being the index of the piece. -/
 @[stacks 0FE3 "normal_case"]
 theorem HasDimensionDecomposition.of_isNormal (X : Scheme.{u}) [IsLocallyNoetherian X]
-    [IsNormal X] (δ : X → ℤ) : HasDimensionDecomposition δ := by
+    [AlgebraicGeometry.IsNormal X] (δ : X → ℤ) : HasDimensionDecomposition δ := by
   classical
   obtain ⟨ι, Y, -, hInt, ⟨e⟩⟩ :=
-    (isNormal_iff_exists_iso_coproduct_integral_normal X).mp inferInstance
-  let (i : ι) : IsIntegral (Y i) := hInt i
+    (AlgebraicGeometry.isNormal_iff_exists_iso_coproduct_integral_normal X).mp inferInstance
+  let (i : ι) : AlgebraicGeometry.IsIntegral (Y i) := hInt i
   let h : X ≃ₜ (Σ i, Y i) := e.hom.homeomorph.trans (AlgebraicGeometry.sigmaMk Y).symm
   let I : ℤ → Set ι := fun n ↦ {i | δ (h.symm ⟨i, genericPoint (Y i)⟩) = n}
   let U : ℤ → X.Opens := fun n ↦
@@ -128,14 +128,14 @@ theorem HasDimensionDecomposition.of_isNormal (X : Scheme.{u}) [IsLocallyNoether
 locally pure dimensional. -/
 @[stacks 0FE3 "normal_case"]
 theorem IsLocallyPureDimensional.of_isNormal (X : Scheme.{u}) [IsLocallyNoetherian X]
-    [IsNormal X] (δ : X → ℤ) : IsLocallyPureDimensional δ :=
+    [AlgebraicGeometry.IsNormal X] (δ : X → ℤ) : IsLocallyPureDimensional δ :=
   .of_hasDimensionDecomposition (.of_isNormal X δ)
 
 /-- **Stacks 0FE3.** On a locally Noetherian normal scheme every integer-valued function is
 locally equidimensional. -/
 @[stacks 0FE3 "normal_case"]
 theorem IsLocallyEquidimensional.of_isNormal (X : Scheme.{u}) [IsLocallyNoetherian X]
-    [IsNormal X] (δ : X → ℤ) : IsLocallyEquidimensional δ :=
+    [AlgebraicGeometry.IsNormal X] (δ : X → ℤ) : IsLocallyEquidimensional δ :=
   .of_isLocallyPureDimensional (.of_isNormal X δ)
 
 end Stacks.Chow

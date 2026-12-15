@@ -91,8 +91,8 @@ theorem canonicalBivariantProperPushforwardCap_gysin_naturality
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd g t)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s
-    let E := Stacks.Divisors.zeroScheme (pullback g t) L' s'
-    ∀ (e : pullback g (D.subschemeι ≫ t) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback g t) L' s'
+    ∀ (e : Limits.pullback g (D.subschemeι ≫ t) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap g t D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst g t ≫ sY) =
         pullback.fst g (D.subschemeι ≫ t) ≫ sY)

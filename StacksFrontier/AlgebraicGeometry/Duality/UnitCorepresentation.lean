@@ -30,8 +30,8 @@ canonical.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -42,7 +42,7 @@ universe u
 namespace Stacks.Duality.UnitCorepresentation
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-  [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
+  [Linear k X.Modules] [Functor.Linear k (AlgebraicGeometry.globalSectionsOver f)]
 
 variable (X) in
 /-- `𝒪_X[0]`, as a complex. -/
@@ -51,28 +51,28 @@ abbrev unitComplex : CochainComplex X.Modules ℤ :=
 
 /-- `Γ(X, -)` applied termwise. -/
 abbrev sectionsComplex (I : CochainComplex X.Modules ℤ) : CochainComplex (ModuleCat.{u} k) ℤ :=
-  ((globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
+  ((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
 
 /-- The section `1` of `𝒪_X`, as a `k`-linear map `k ⟶ Γ(X, 𝒪_X)`. -/
-def unitPoint : ModuleCat.of k k ⟶ (globalSectionsOver f).obj (Stacks.Ample.unitModule X) :=
-  ModuleCat.homEquiv.symm ((unitHomLinearEquivGlobalSections f _).toLinearMap ∘ₗ
+def unitPoint : ModuleCat.of k k ⟶ (AlgebraicGeometry.globalSectionsOver f).obj (Stacks.Ample.unitModule X) :=
+  ModuleCat.homEquiv.symm ((AlgebraicGeometry.unitHomLinearEquivGlobalSections f _).toLinearMap ∘ₗ
     LinearMap.toSpanSingleton k _ (𝟙 (Stacks.Ample.unitModule X)))
 
 /-- The value of `unitPoint ≫ Γ(a)` at `1` is the section `a(1)`. -/
 theorem unitPoint_comp_map {M : X.Modules} (a : Stacks.Ample.unitModule X ⟶ M) :
-    (unitPoint f ≫ (globalSectionsOver f).map a).hom 1 =
-      unitHomLinearEquivGlobalSections f M a := by
-  change (globalSectionsOver f).map a (unitHomLinearEquivGlobalSections f _ ((1 : k) • 𝟙 _)) = _
-  rw [one_smul, ← unitHomLinearEquivGlobalSections_naturality, Category.id_comp]
+    (unitPoint f ≫ (AlgebraicGeometry.globalSectionsOver f).map a).hom 1 =
+      AlgebraicGeometry.unitHomLinearEquivGlobalSections f M a := by
+  change (AlgebraicGeometry.globalSectionsOver f).map a (AlgebraicGeometry.unitHomLinearEquivGlobalSections f _ ((1 : k) • 𝟙 _)) = _
+  rw [one_smul, ← AlgebraicGeometry.unitHomLinearEquivGlobalSections_naturality, Category.id_comp]
 
 /-- The class in `H^0(Γ(X, I))` of the global section `a(1)` of `I^0`, for a map
 `a : 𝒪_X ⟶ I^0` killed by the differential. -/
 def sectionClass (I : CochainComplex X.Modules ℤ) (a : Stacks.Ample.unitModule X ⟶ I.X 0)
     (ha : a ≫ I.d 0 1 = 0) :
     ModuleCat.of k k ⟶ (sectionsComplex f I).homology 0 :=
-  (sectionsComplex f I).liftCycles (unitPoint f ≫ (globalSectionsOver f).map a) 1
+  (sectionsComplex f I).liftCycles (unitPoint f ≫ (AlgebraicGeometry.globalSectionsOver f).map a) 1
     (by simp) (by
-      change unitPoint f ≫ (globalSectionsOver f).map a ≫ (globalSectionsOver f).map (I.d 0 1) = 0
+      change unitPoint f ≫ (AlgebraicGeometry.globalSectionsOver f).map a ≫ (AlgebraicGeometry.globalSectionsOver f).map (I.d 0 1) = 0
       rw [← Functor.map_comp, ha, Functor.map_zero, Limits.comp_zero]) ≫
     (sectionsComplex f I).homologyπ 0
 
@@ -97,27 +97,27 @@ def unitH0 (I : CochainComplex X.Modules ℤ) :
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj I)) 0 :=
   (homologyBridge (sectionsComplex f I)).inv ≫
     (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-      ((derivedGlobalSectionsOverUnit f).app ((HomotopyCategory.quotient _ _).obj I))
+      ((AlgebraicGeometry.derivedGlobalSectionsOverUnit f).app ((HomotopyCategory.quotient _ _).obj I))
 
-omit [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)] in
+omit [Linear k X.Modules] [Functor.Linear k (AlgebraicGeometry.globalSectionsOver f)] in
 /-- `unitH0` is natural for morphisms of complexes. -/
 theorem unitH0_naturality {I J : CochainComplex X.Modules ℤ} (b : I ⟶ J) :
     HomologicalComplex.homologyMap
-        (((globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b) 0 ≫
+        (((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b) 0 ≫
       unitH0 f J =
       unitH0 f I ≫ (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-        ((derivedGlobalSectionsOver f).map
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
           (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map b))) := by
   have h1 : HomologicalComplex.homologyMap
-        (((globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b) 0 ≫
+        (((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b) 0 ≫
         (homologyBridge (sectionsComplex f J)).inv =
       (homologyBridge (sectionsComplex f I)).inv ≫
         (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map (DerivedCategory.Qh.map
           ((HomotopyCategory.quotient _ _).map
-            (((globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b))) :=
+            (((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b))) :=
     homologyBridgeNatIso.inv.naturality
-      (((globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b)
-  have h2 := (derivedGlobalSectionsOverUnit f).naturality ((HomotopyCategory.quotient _ _).map b)
+      (((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b)
+  have h2 := (AlgebraicGeometry.derivedGlobalSectionsOverUnit f).naturality ((HomotopyCategory.quotient _ _).map b)
   simp only [unitH0]
   rw [← Category.assoc, h1, Category.assoc]
   exact congrArg (fun z => _ ≫ z)
@@ -129,7 +129,7 @@ theorem unitH0_naturality {I J : CochainComplex X.Modules ℤ} (b : I ⟶ J) :
 theorem sectionClass_comp_homologyMap {I J : CochainComplex X.Modules ℤ}
     (a : Stacks.Ample.unitModule X ⟶ I.X 0) (ha : a ≫ I.d 0 1 = 0) (b : I ⟶ J) :
     sectionClass f I a ha ≫ HomologicalComplex.homologyMap
-        (((globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b) 0 =
+        (((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map b) 0 =
       sectionClass f J (a ≫ b.f 0)
         (by rw [Category.assoc, b.comm, reassoc_of% ha, Limits.zero_comp]) := by
   simp only [sectionClass, Category.assoc, HomologicalComplex.homologyπ_naturality]
@@ -153,14 +153,14 @@ of the class of `1` under `H^0(X, α)`. -/
 def evalUnit (M : DerivedCategory X.Modules) (α : DerivedCategory.Qh.obj (unitHomotopy X) ⟶ M) :
     ModuleCat.of k k ⟶ derivedCohomologyOverField f M 0 :=
   unitClass f ≫ (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-    ((derivedGlobalSectionsOver f).map α)
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f).map α)
 
 /-- `evalUnit` is natural in `M`. -/
 theorem evalUnit_naturality {M N : DerivedCategory X.Modules}
     (α : DerivedCategory.Qh.obj (unitHomotopy X) ⟶ M) (g : M ⟶ N) :
     evalUnit f N (α ≫ g) = evalUnit f M α ≫
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-        ((derivedGlobalSectionsOver f).map g) := by
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) := by
   simp only [evalUnit, Functor.map_comp, Category.assoc]
 
 /-- `evalUnit` on the class of a morphism of complexes `𝒪_X[0] ⟶ I`. -/
@@ -185,7 +185,7 @@ cycles. -/
 theorem sectionClass_eq_of_cycles (I : CochainComplex X.Modules ℤ)
     (a : Stacks.Ample.unitModule X ⟶ I.X 0) (ha : a ≫ I.d 0 1 = 0) {A : ModuleCat.{u} k}
     (z : A ⟶ (sectionsComplex f I).X 0) (hz : z ≫ (sectionsComplex f I).d 0 1 = 0) (x : A)
-    (hx : z.hom x = unitHomLinearEquivGlobalSections f _ a) :
+    (hx : z.hom x = AlgebraicGeometry.unitHomLinearEquivGlobalSections f _ a) :
     (sectionClass f I a ha).hom 1 =
       ((sectionsComplex f I).liftCycles z 1 (by simp) hz ≫
         (sectionsComplex f I).homologyπ 0).hom x := by
@@ -197,9 +197,9 @@ theorem sectionClass_eq_of_cycles (I : CochainComplex X.Modules ℤ)
 
 /-- `Hom(𝒪_X, -) = Γ(X, -)` is natural. -/
 theorem unitHom_comp_d {M N : X.Modules} (a : Stacks.Ample.unitModule X ⟶ M) (d : M ⟶ N) :
-    unitHomLinearEquivGlobalSections f N (a ≫ d) =
-      (globalSectionsOver f).map d (unitHomLinearEquivGlobalSections f M a) :=
-  unitHomLinearEquivGlobalSections_naturality f a d
+    AlgebraicGeometry.unitHomLinearEquivGlobalSections f N (a ≫ d) =
+      (AlgebraicGeometry.globalSectionsOver f).map d (AlgebraicGeometry.unitHomLinearEquivGlobalSections f M a) :=
+  AlgebraicGeometry.unitHomLinearEquivGlobalSections_naturality f a d
 
 section KInjective
 
@@ -207,14 +207,14 @@ variable (I : CochainComplex X.Modules ℤ) [I.IsKInjective]
 
 /-- On a K-injective complex `H^0(Γ(X, I)) ⟶ H^0(X, I)` is an isomorphism. -/
 instance isIso_unitH0 : IsIso (unitH0 f I) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
-    (homotopyGlobalSectionsOver f) (Scheme.Modules.exists_quasiIso_isKInjective X)).2
-    DerivedCategory.Qh (derivedGlobalSectionsOver f) (derivedGlobalSectionsOverUnit f) I
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (AlgebraicGeometry.homotopyGlobalSectionsOver f) (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X)).2
+    DerivedCategory.Qh (AlgebraicGeometry.derivedGlobalSectionsOver f) (AlgebraicGeometry.derivedGlobalSectionsOverUnit f) I
     inferInstance
-  have h : IsIso ((derivedGlobalSectionsOverUnit f).app
+  have h : IsIso ((AlgebraicGeometry.derivedGlobalSectionsOverUnit f).app
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)) := this
   have h' : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-      ((derivedGlobalSectionsOverUnit f).app
+      ((AlgebraicGeometry.derivedGlobalSectionsOverUnit f).app
         ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) :=
     @Functor.map_isIso _ _ _ _ _ _ (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0) _ h
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance h'
@@ -227,9 +227,9 @@ theorem evalUnit_surjective :
   obtain ⟨A', π, hπ, z, hz, hγ⟩ := (sectionsComplex f I).eq_liftCycles_homologyπ_up_to_refinements
     (y ≫ inv (unitH0 f I)) 1 (by simp)
   obtain ⟨a', ha'⟩ := (ModuleCat.epi_iff_surjective π).1 hπ 1
-  obtain ⟨a, hea⟩ := (unitHomLinearEquivGlobalSections f _).surjective (z.hom a')
+  obtain ⟨a, hea⟩ := (AlgebraicGeometry.unitHomLinearEquivGlobalSections f _).surjective (z.hom a')
   have ha : a ≫ I.d 0 1 = 0 := by
-    apply (unitHomLinearEquivGlobalSections f _).injective
+    apply (AlgebraicGeometry.unitHomLinearEquivGlobalSections f _).injective
     rw [unitHom_comp_d, hea, map_zero]
     exact congrArg (fun t => t.hom a') hz
   let b : unitComplex X ⟶ I := HomologicalComplex.mkHomFromSingle a (fun j hj => by
@@ -265,9 +265,9 @@ theorem evalUnit_eq_zero {α : DerivedCategory.Qh.obj (unitHomotopy X) ⟶
     ((sectionsComplex f I).liftCycles_comp_homologyπ_eq_zero_iff_up_to_refinements
       (-1) 0 1 (by simp) (by simp) _ _).1 h0
   obtain ⟨a'', ha''⟩ := (ModuleCat.epi_iff_surjective π).1 hπ 1
-  obtain ⟨w, hw₁⟩ := (unitHomLinearEquivGlobalSections f _).surjective (x₁.hom a'')
+  obtain ⟨w, hw₁⟩ := (AlgebraicGeometry.unitHomLinearEquivGlobalSections f _).surjective (x₁.hom a'')
   have hw : w ≫ I.d (-1) 0 = a := by
-    apply (unitHomLinearEquivGlobalSections f _).injective
+    apply (AlgebraicGeometry.unitHomLinearEquivGlobalSections f _).injective
     rw [unitHom_comp_d, hw₁, ← unitPoint_comp_map]
     have := congrArg (fun t => t.hom a'') hx₁
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ha''] at this
@@ -305,19 +305,19 @@ private theorem bijective_comp_hom {C : Type*} [Category C] {A B D : C} (e : B �
 /-- **`evalUnit` is bijective.** -/
 theorem evalUnit_bijective (M : DerivedCategory X.Modules) :
     Function.Bijective (evalUnit f M) := by
-  obtain ⟨I, hI, ⟨e⟩⟩ := exists_isKInjective_representative_atModel
-    (Scheme.Modules.exists_quasiIso_isKInjective X) M
+  obtain ⟨I, hI, ⟨e⟩⟩ := CategoryTheory.exists_isKInjective_representative_atModel
+    (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) M
   let e' : DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj I) ≅ M :=
     (DerivedCategory.quotientCompQhIso X.Modules).app I ≪≫ e
   have h : evalUnit f M = (fun β => β ≫ (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-      ((derivedGlobalSectionsOver f).map e'.hom)) ∘ evalUnit f _ ∘ (fun α => α ≫ e'.inv) := by
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).map e'.hom)) ∘ evalUnit f _ ∘ (fun α => α ≫ e'.inv) := by
     funext α
     simp only [Function.comp_apply, ← evalUnit_naturality, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
   rw [h]
   refine Function.Bijective.comp ?_ (Function.Bijective.comp ?_ ?_)
   · exact bijective_comp_hom ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).mapIso
-      ((derivedGlobalSectionsOver f).mapIso e'))
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).mapIso e'))
   · refine ⟨fun α β hαβ => ?_, evalUnit_surjective f I⟩
     have : evalUnit f _ (α - β) = 0 := by
       rw [show evalUnit f _ (α - β) = evalUnitLinear f _ (α - β) from rfl, map_sub]
@@ -342,7 +342,7 @@ theorem unitHomLinearEquiv_naturality {M N : DerivedCategory X.Modules}
     (α : DerivedCategory.Qh.obj (unitHomotopy X) ⟶ M) (g : M ⟶ N) :
     unitHomLinearEquiv f N (α ≫ g) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-        ((derivedGlobalSectionsOver f).map g)).hom (unitHomLinearEquiv f M α) := by
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g)).hom (unitHomLinearEquiv f M α) := by
   rw [unitHomLinearEquiv_apply, unitHomLinearEquiv_apply, evalUnit_naturality]
   rfl
 

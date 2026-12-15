@@ -102,20 +102,20 @@ universe u v
 
 /-- A transport along an equality of modules, evaluated at an element: if `x` and `y` correspond
 under `h`, then `eqToHom h` carries `x` to `y`. -/
-theorem ModuleCat.eqToHom_apply_of_heq {R : Type*} [Ring R] {X Y : ModuleCat.{v} R} (h : X = Y)
+theorem _root_.Stacks.ModuleCat.eqToHom_apply_of_heq {R : Type*} [Ring R] {X Y : ModuleCat.{v} R} (h : X = Y)
     (x : X) (y : Y) (hxy : HEq x y) : eqToHom h x = y := by
   subst h
   rw [eqToHom_refl, ModuleCat.id_apply]
   exact eq_of_heq hxy
 
 /-- Transporting forwards and back is the identity. -/
-theorem ModuleCat.eqToHom_symm_eqToHom_apply {R : Type*} [Ring R] {X Y : ModuleCat.{v} R}
+theorem _root_.Stacks.ModuleCat.eqToHom_symm_eqToHom_apply {R : Type*} [Ring R] {X Y : ModuleCat.{v} R}
     (h : X = Y) (x : X) : eqToHom h.symm (eqToHom h x) = x := by
   rw [← ModuleCat.comp_apply, eqToHom_trans, eqToHom_refl, ModuleCat.id_apply]
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -141,14 +141,14 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 to `Stacks.Cotangent.conormalExtension A B (op ⦋n⦌)`: the two extensions have the same ring and
 the same augmentation, and differ only in their set-theoretic section. -/
 def toConormalExtension (n : ℕ) :
-    (standardResolutionExtension A B n).Hom (conormalExtension A B (op ⦋n⦌)) where
+    (CommAlgCat.standardResolutionExtension A B n).Hom (conormalExtension A B (op ⦋n⦌)) where
   toRingHom := RingHom.id _
   toRingHom_algebraMap _ := rfl
   algebraMap_toRingHom _ := rfl
 
 /-- The identity of `Pₙ`, read in the other direction. -/
 def ofConormalExtension (n : ℕ) :
-    (conormalExtension A B (op ⦋n⦌)).Hom (standardResolutionExtension A B n) where
+    (conormalExtension A B (op ⦋n⦌)).Hom (CommAlgCat.standardResolutionExtension A B n) where
   toRingHom := RingHom.id _
   toRingHom_algebraMap _ := rfl
   algebraMap_toRingHom _ := rfl
@@ -156,7 +156,7 @@ def ofConormalExtension (n : ℕ) :
 /-- `ofConormalExtension` is a left inverse of `toConormalExtension`. -/
 theorem ofConormalExtension_comp_toConormalExtension (n : ℕ) :
     (ofConormalExtension A B n).comp (toConormalExtension A B n) =
-      Algebra.Extension.Hom.id (standardResolutionExtension A B n) := by
+      Algebra.Extension.Hom.id (CommAlgCat.standardResolutionExtension A B n) := by
   apply Algebra.Extension.Hom.ext
   rfl
 
@@ -170,7 +170,7 @@ theorem toConormalExtension_comp_ofConormalExtension (n : ℕ) :
 /-- The identity of `Pₙ` commutes with the faces of the standard resolution, read in the two
 spellings. -/
 theorem toConormalExtension_comp_face (n : ℕ) (i : Fin (n + 2)) :
-    (toConormalExtension A B n).comp (standardResolutionExtensionFace A B n i) =
+    (toConormalExtension A B n).comp (CommAlgCat.standardResolutionExtensionFace A B n i) =
       (conormalExtensionHom A B (SimplexCategory.δ i).op).comp
         (toConormalExtension A B (n + 1)) := by
   apply Algebra.Extension.Hom.ext
@@ -179,13 +179,13 @@ theorem toConormalExtension_comp_face (n : ℕ) (i : Fin (n + 2)) :
 /-- Every term of the standard resolution is a polynomial algebra over `A`, in the spelling
 `CommAlgCat.standardResolutionExtension` uses. -/
 theorem isPolynomialAlgebra_standardResolutionExtension_ring (n : ℕ) :
-    Algebra.IsPolynomialAlgebra A (standardResolutionExtension A B n).Ring :=
+    Algebra.IsPolynomialAlgebra A (CommAlgCat.standardResolutionExtension A B n).Ring :=
   isPolynomialAlgebra_conormalExtension_ring A B (op ⦋n⦌)
 
 /-- **The identification of the two spellings of `NL_{B/A}`**, induced by the identity of
 `A[B]`. -/
 def naiveSpellingIso (n : ℕ) :
-    Algebra.Extension.naiveComplex (standardResolutionExtension A B n) ≅
+    Algebra.Extension.naiveComplex (CommAlgCat.standardResolutionExtension A B n) ≅
       Algebra.Extension.naiveComplex (conormalExtension A B (op ⦋n⦌)) :=
   haveI := Algebra.Extension.isIso_naiveComplexMap (toConormalExtension A B n)
     (ofConormalExtension A B n) (ofConormalExtension_comp_toConormalExtension A B n)
@@ -203,22 +203,22 @@ theorem naiveSpellingIso_hom (n : ℕ) :
 /-- The differential of `L_{B/A}` out of simplicial degree two, read on the cotangent spaces of
 the extensions `Pₙ → B`: the alternating sum `δ₀ - δ₁ + δ₂` of the three faces `P₂ → P₁`. -/
 def faceSumTwo :
-    (standardResolutionExtension A B 2).CotangentSpace →ₗ[B]
-      (standardResolutionExtension A B 1).CotangentSpace :=
-  Algebra.Extension.CotangentSpace.map (standardResolutionExtensionFace A B 1 0) -
-    Algebra.Extension.CotangentSpace.map (standardResolutionExtensionFace A B 1 1) +
-    Algebra.Extension.CotangentSpace.map (standardResolutionExtensionFace A B 1 2)
+    (CommAlgCat.standardResolutionExtension A B 2).CotangentSpace →ₗ[B]
+      (CommAlgCat.standardResolutionExtension A B 1).CotangentSpace :=
+  Algebra.Extension.CotangentSpace.map (CommAlgCat.standardResolutionExtensionFace A B 1 0) -
+    Algebra.Extension.CotangentSpace.map (CommAlgCat.standardResolutionExtensionFace A B 1 1) +
+    Algebra.Extension.CotangentSpace.map (CommAlgCat.standardResolutionExtensionFace A B 1 2)
 
 /-- `Algebra.Extension.toKaehler` is unchanged by `δ₀ - δ₁ + δ₂`: being natural in the extension
 it is carried to itself by each of the three faces, and the three signs add up to one. -/
-theorem toKaehler_faceSumTwo (ξ : (standardResolutionExtension A B 2).CotangentSpace) :
-    (standardResolutionExtension A B 1).toKaehler (faceSumTwo A B ξ) =
-      (standardResolutionExtension A B 2).toKaehler ξ := by
-  have h : ∀ i : Fin 3, (standardResolutionExtension A B 1).toKaehler
-      (Algebra.Extension.CotangentSpace.map (standardResolutionExtensionFace A B 1 i) ξ) =
-      (standardResolutionExtension A B 2).toKaehler ξ := fun i => by
+theorem toKaehler_faceSumTwo (ξ : (CommAlgCat.standardResolutionExtension A B 2).CotangentSpace) :
+    (CommAlgCat.standardResolutionExtension A B 1).toKaehler (faceSumTwo A B ξ) =
+      (CommAlgCat.standardResolutionExtension A B 2).toKaehler ξ := by
+  have h : ∀ i : Fin 3, (CommAlgCat.standardResolutionExtension A B 1).toKaehler
+      (Algebra.Extension.CotangentSpace.map (CommAlgCat.standardResolutionExtensionFace A B 1 i) ξ) =
+      (CommAlgCat.standardResolutionExtension A B 2).toKaehler ξ := fun i => by
     have h' := LinearMap.congr_fun
-      (toKaehler_comp_cotangentSpaceMap (standardResolutionExtensionFace A B 1 i)) ξ
+      (toKaehler_comp_cotangentSpaceMap (CommAlgCat.standardResolutionExtensionFace A B 1 i)) ξ
     simpa using h'
   rw [faceSumTwo, LinearMap.add_apply, LinearMap.sub_apply, map_add, map_sub, h 0, h 1, h 2]
   abel
@@ -232,19 +232,19 @@ out of degree two is the identity: concretely, `Algebra.Extension.toKaehler` is 
 extension, so it carries `δ₀ - δ₁ + δ₂` to itself and is surjective already on
 `Ω[P₂⁄A] ⊗[P₂] B`, and the kernel of `toKaehler` is the image of `d`. -/
 theorem exists_eq_cotangentComplex_add_faceSumTwo
-    (ω : (standardResolutionExtension A B 1).CotangentSpace) :
-    ∃ (y : (standardResolutionExtension A B 1).Cotangent)
-      (ξ : (standardResolutionExtension A B 2).CotangentSpace),
-      ω = (standardResolutionExtension A B 1).cotangentComplex y + faceSumTwo A B ξ := by
+    (ω : (CommAlgCat.standardResolutionExtension A B 1).CotangentSpace) :
+    ∃ (y : (CommAlgCat.standardResolutionExtension A B 1).Cotangent)
+      (ξ : (CommAlgCat.standardResolutionExtension A B 2).CotangentSpace),
+      ω = (CommAlgCat.standardResolutionExtension A B 1).cotangentComplex y + faceSumTwo A B ξ := by
   obtain ⟨ξ, hξ⟩ := Algebra.Extension.toKaehler_surjective
-    (P := standardResolutionExtension A B 2)
-    ((standardResolutionExtension A B 1).toKaehler ω)
-  have h0 : (standardResolutionExtension A B 1).toKaehler (ω - faceSumTwo A B ξ) = 0 := by
+    (P := CommAlgCat.standardResolutionExtension A B 2)
+    ((CommAlgCat.standardResolutionExtension A B 1).toKaehler ω)
+  have h0 : (CommAlgCat.standardResolutionExtension A B 1).toKaehler (ω - faceSumTwo A B ξ) = 0 := by
     rw [map_sub, toKaehler_faceSumTwo, hξ, sub_self]
   have hmem : ω - faceSumTwo A B ξ ∈
-      LinearMap.range (standardResolutionExtension A B 1).cotangentComplex := by
+      LinearMap.range (CommAlgCat.standardResolutionExtension A B 1).cotangentComplex := by
     rw [← LinearMap.exact_iff.mp (Algebra.Extension.exact_cotangentComplex_toKaehler
-      (P := standardResolutionExtension A B 1)), LinearMap.mem_ker]
+      (P := CommAlgCat.standardResolutionExtension A B 1)), LinearMap.mem_ker]
     exact h0
   obtain ⟨y, hy⟩ := hmem
   refine ⟨y, ξ, ?_⟩
@@ -257,13 +257,13 @@ theorem exists_eq_cotangentComplex_add_faceSumTwo
 `d : 𝒥₁/𝒥₁² → Ω[P₁⁄A] ⊗[P₁] B`.  This is `Algebra.Extension.Cotangent.map_sub_map` for the two
 faces `P₁ → P₀`, `c` being `Algebra.Extension.Hom.sub` of them. -/
 theorem naiveCotangentComparison_cotangentComplex_apply
-    (y : (standardResolutionExtension A B 1).Cotangent) :
-    naiveCotangentComparison A B
-        ((standardResolutionExtension A B 1).cotangentComplex y) =
-      Algebra.Extension.Cotangent.map (standardResolutionExtensionFace A B 0 0) y -
-        Algebra.Extension.Cotangent.map (standardResolutionExtensionFace A B 0 1) y := by
+    (y : (CommAlgCat.standardResolutionExtension A B 1).Cotangent) :
+    CommAlgCat.naiveCotangentComparison A B
+        ((CommAlgCat.standardResolutionExtension A B 1).cotangentComplex y) =
+      Algebra.Extension.Cotangent.map (CommAlgCat.standardResolutionExtensionFace A B 0 0) y -
+        Algebra.Extension.Cotangent.map (CommAlgCat.standardResolutionExtensionFace A B 0 1) y := by
   have h := LinearMap.congr_fun (Algebra.Extension.Cotangent.map_sub_map
-    (standardResolutionExtensionFace A B 0 0) (standardResolutionExtensionFace A B 0 1)) y
+    (CommAlgCat.standardResolutionExtensionFace A B 0 0) (CommAlgCat.standardResolutionExtensionFace A B 0 1)) y
   simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply] at h
   exact h.symm
 
@@ -272,11 +272,11 @@ theorem naiveCotangentComparison_cotangentComplex_apply
 /-- The transport of `CommAlgCat.cotangentTerm_eq_cotangentSpace`, evaluated on a pure
 differential. -/
 theorem eqToHom_cotangentTermDifferential (n : ℕ)
-    (p : (standardResolutionExtension A B n).Ring) :
-    eqToHom (cotangentTerm_eq_cotangentSpace A B n)
-        (cotangentTermDifferential A B (op ⦋n⦌) p) =
-      (1 : (B : Type (max u v))) ⊗ₜ[(standardResolutionExtension A B n).Ring]
-        KaehlerDifferential.D A (standardResolutionExtension A B n).Ring p :=
+    (p : (CommAlgCat.standardResolutionExtension A B n).Ring) :
+    eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B n)
+        (CommAlgCat.cotangentTermDifferential A B (op ⦋n⦌) p) =
+      (1 : (B : Type (max u v))) ⊗ₜ[(CommAlgCat.standardResolutionExtension A B n).Ring]
+        KaehlerDifferential.D A (CommAlgCat.standardResolutionExtension A B n).Ring p :=
   ModuleCat.eqToHom_apply_of_heq _ _ _ HEq.rfl
 
 /-- Mutually inverse morphisms of extensions give mutually inverse maps on conormal modules. -/
@@ -310,9 +310,9 @@ theorem cotangentMapBridge_comp' (n : ℕ) :
 `CommAlgCat.cotangentTerm` with the cotangent space of
 `CommAlgCat.standardResolutionExtension`. -/
 theorem conormalToCotangentApp_comp_eqToHom (n : ℕ) :
-    conormalToCotangentApp A B (op ⦋n⦌) ≫ eqToHom (cotangentTerm_eq_cotangentSpace A B n) =
+    conormalToCotangentApp A B (op ⦋n⦌) ≫ eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B n) =
       ModuleCat.ofHom (Algebra.Extension.Cotangent.map (ofConormalExtension A B n)) ≫
-        ModuleCat.ofHom (standardResolutionExtension A B n).cotangentComplex := by
+        ModuleCat.ofHom (CommAlgCat.standardResolutionExtension A B n).cotangentComplex := by
   refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
   obtain ⟨x, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective y
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom]
@@ -324,8 +324,8 @@ theorem conormalToCotangentApp_comp_eqToHom (n : ℕ) :
 theorem cotangentMapBridge_comp_conormalToCotangentApp (n : ℕ) :
     ModuleCat.ofHom (Algebra.Extension.Cotangent.map (toConormalExtension A B n)) ≫
         conormalToCotangentApp A B (op ⦋n⦌) ≫
-        eqToHom (cotangentTerm_eq_cotangentSpace A B n) =
-      ModuleCat.ofHom (standardResolutionExtension A B n).cotangentComplex := by
+        eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B n) =
+      ModuleCat.ofHom (CommAlgCat.standardResolutionExtension A B n).cotangentComplex := by
   rw [conormalToCotangentApp_comp_eqToHom, ← Category.assoc, cotangentMapBridge_comp',
     Category.id_comp]
 
@@ -333,8 +333,8 @@ theorem cotangentMapBridge_comp_conormalToCotangentApp (n : ℕ) :
 theorem cotangentMapBridge_comp_conormalToCotangentApp' (n : ℕ) :
     ModuleCat.ofHom (Algebra.Extension.Cotangent.map (toConormalExtension A B n)) ≫
         conormalToCotangentApp A B (op ⦋n⦌) =
-      ModuleCat.ofHom (standardResolutionExtension A B n).cotangentComplex ≫
-        eqToHom (cotangentTerm_eq_cotangentSpace A B n).symm := by
+      ModuleCat.ofHom (CommAlgCat.standardResolutionExtension A B n).cotangentComplex ≫
+        eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B n).symm := by
   rw [← cotangentMapBridge_comp_conormalToCotangentApp, Category.assoc, Category.assoc,
     eqToHom_trans, eqToHom_refl, Category.comp_id]
 
@@ -342,19 +342,19 @@ theorem cotangentMapBridge_comp_conormalToCotangentApp' (n : ℕ) :
 
 /-- The explicit arrow of Tag 08UP, read as a map from `CommAlgCat.cotangentTerm` in simplicial
 degree one to `Stacks.Cotangent.conormalTerm` in simplicial degree zero. -/
-def bridgedComparison : cotangentTerm A B (op ⦋1⦌) ⟶ conormalTerm A B (op ⦋0⦌) :=
-  eqToHom (cotangentTerm_eq_cotangentSpace A B 1) ≫
-    ModuleCat.ofHom (naiveCotangentComparison A B) ≫
-    evalCotangent A B (standardResolutionExtension A B 0) (toConormalExtension A B 0)
+def bridgedComparison : CommAlgCat.cotangentTerm A B (op ⦋1⦌) ⟶ conormalTerm A B (op ⦋0⦌) :=
+  eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 1) ≫
+    ModuleCat.ofHom (CommAlgCat.naiveCotangentComparison A B) ≫
+    evalCotangent A B (CommAlgCat.standardResolutionExtension A B 0) (toConormalExtension A B 0)
 
 /-- **The arrow agrees with `δ₀ - δ₁` on the image of `d`**, read on an element. -/
 theorem bridgedComparison_conormalToCotangentApp (y : conormalTerm A B (op ⦋1⦌)) :
     bridgedComparison A B (conormalToCotangentApp A B (op ⦋1⦌) y) =
       conormalMap A B (SimplexCategory.δ (0 : Fin 2)).op y -
         conormalMap A B (SimplexCategory.δ (1 : Fin 2)).op y := by
-  have key : ∀ (i : Fin 2) (w : (standardResolutionExtension A B 1).Cotangent),
+  have key : ∀ (i : Fin 2) (w : (CommAlgCat.standardResolutionExtension A B 1).Cotangent),
       Algebra.Extension.Cotangent.map (toConormalExtension A B 0)
-          (Algebra.Extension.Cotangent.map (standardResolutionExtensionFace A B 0 i) w) =
+          (Algebra.Extension.Cotangent.map (CommAlgCat.standardResolutionExtensionFace A B 0 i) w) =
         Algebra.Extension.Cotangent.map (conormalExtensionHom A B (SimplexCategory.δ i).op)
           (Algebra.Extension.Cotangent.map (toConormalExtension A B 1) w) := by
     intro i w
@@ -370,8 +370,8 @@ theorem bridgedComparison_conormalToCotangentApp (y : conormalTerm A B (op ⦋1�
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom]
   rw [h0]
   change Algebra.Extension.Cotangent.map (toConormalExtension A B 0)
-      (naiveCotangentComparison A B
-        ((standardResolutionExtension A B 1).cotangentComplex
+      (CommAlgCat.naiveCotangentComparison A B
+        ((CommAlgCat.standardResolutionExtension A B 1).cotangentComplex
           (Algebra.Extension.Cotangent.map (ofConormalExtension A B 1) y))) = _
   rw [naiveCotangentComparison_cotangentComplex_apply, map_sub, key 0, key 1, hbr]
   rfl
@@ -389,10 +389,10 @@ theorem conormalToCotangentApp_comp_bridgedComparison :
 /-- **The arrow annihilates the image of `δ₀ - δ₁ + δ₂`.**  This is the upper square
 `CommAlgCat.core_upper` of the diagram of Tag 08UP. -/
 theorem faceAsTermMap_sum_comp_bridgedComparison :
-    (faceAsTermMap A B 1 0 - faceAsTermMap A B 1 1 + faceAsTermMap A B 1 2) ≫
+    (CommAlgCat.faceAsTermMap A B 1 0 - CommAlgCat.faceAsTermMap A B 1 1 + CommAlgCat.faceAsTermMap A B 1 2) ≫
       bridgedComparison A B = 0 := by
   refine ModuleCat.hom_ext (LinearMap.ext fun ξ => ?_)
-  have h := ConcreteCategory.congr_hom (core_upper A B) ξ
+  have h := ConcreteCategory.congr_hom (CommAlgCat.core_upper A B) ξ
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom, ModuleCat.hom_zero,
     LinearMap.zero_apply] at h
   rw [bridgedComparison]
@@ -405,21 +405,21 @@ theorem faceAsTermMap_sum_comp_bridgedComparison :
 /-- The differential of `L_{B/A}` out of simplicial degree two, read through the identification
 of `CommAlgCat.cotangentTerm` with the cotangent spaces of the extensions. -/
 theorem faceAsTermMap_sum_comp_eqToHom :
-    (faceAsTermMap A B 1 0 - faceAsTermMap A B 1 1 + faceAsTermMap A B 1 2) ≫
-        eqToHom (cotangentTerm_eq_cotangentSpace A B 1) =
-      eqToHom (cotangentTerm_eq_cotangentSpace A B 2) ≫
+    (CommAlgCat.faceAsTermMap A B 1 0 - CommAlgCat.faceAsTermMap A B 1 1 + CommAlgCat.faceAsTermMap A B 1 2) ≫
+        eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 1) =
+      eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 2) ≫
         ModuleCat.ofHom (faceSumTwo A B) := by
-  rw [Preadditive.add_comp, Preadditive.sub_comp, faceAsTermMap_comp_eqToHom,
-    faceAsTermMap_comp_eqToHom, faceAsTermMap_comp_eqToHom, ← Preadditive.comp_sub,
+  rw [Preadditive.add_comp, Preadditive.sub_comp, CommAlgCat.faceAsTermMap_comp_eqToHom,
+    CommAlgCat.faceAsTermMap_comp_eqToHom, CommAlgCat.faceAsTermMap_comp_eqToHom, ← Preadditive.comp_sub,
     ← Preadditive.comp_add]
   rfl
 
 /-- The differential of `L_{B/A}` out of simplicial degree two, read in the cotangent-space
 spelling on both sides. -/
 theorem eqToHom_symm_comp_faceAsTermMap_sum_comp_eqToHom :
-    eqToHom (cotangentTerm_eq_cotangentSpace A B 2).symm ≫
-        (faceAsTermMap A B 1 0 - faceAsTermMap A B 1 1 + faceAsTermMap A B 1 2) ≫
-        eqToHom (cotangentTerm_eq_cotangentSpace A B 1) =
+    eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 2).symm ≫
+        (CommAlgCat.faceAsTermMap A B 1 0 - CommAlgCat.faceAsTermMap A B 1 1 + CommAlgCat.faceAsTermMap A B 1 2) ≫
+        eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 1) =
       ModuleCat.ofHom (faceSumTwo A B) := by
   rw [faceAsTermMap_sum_comp_eqToHom, ← Category.assoc, eqToHom_trans, eqToHom_refl,
     Category.id_comp]
@@ -427,30 +427,30 @@ theorem eqToHom_symm_comp_faceAsTermMap_sum_comp_eqToHom :
 /-- The differential of `L_{B/A}` out of simplicial degree two, with the transport on the
 right. -/
 theorem eqToHom_symm_comp_faceAsTermMap_sum :
-    eqToHom (cotangentTerm_eq_cotangentSpace A B 2).symm ≫
-        (faceAsTermMap A B 1 0 - faceAsTermMap A B 1 1 + faceAsTermMap A B 1 2) =
+    eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 2).symm ≫
+        (CommAlgCat.faceAsTermMap A B 1 0 - CommAlgCat.faceAsTermMap A B 1 1 + CommAlgCat.faceAsTermMap A B 1 2) =
       ModuleCat.ofHom (faceSumTwo A B) ≫
-        eqToHom (cotangentTerm_eq_cotangentSpace A B 1).symm := by
+        eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 1).symm := by
   rw [← eqToHom_symm_comp_faceAsTermMap_sum_comp_eqToHom, Category.assoc, Category.assoc,
     eqToHom_trans, eqToHom_refl, Category.comp_id]
 
 /-- **The decomposition of Tag 08UP's degree-one term, on `CommAlgCat.cotangentTerm`.**  Every
 element is the image of something under `d` plus the image of something under the differential of
 `L_{B/A}` out of simplicial degree two. -/
-theorem exists_hub_decomposition (ω : cotangentTerm A B (op ⦋1⦌)) :
-    ∃ (y : conormalTerm A B (op ⦋1⦌)) (ξ : cotangentTerm A B (op ⦋2⦌)),
+theorem exists_hub_decomposition (ω : CommAlgCat.cotangentTerm A B (op ⦋1⦌)) :
+    ∃ (y : conormalTerm A B (op ⦋1⦌)) (ξ : CommAlgCat.cotangentTerm A B (op ⦋2⦌)),
       ω = conormalToCotangentApp A B (op ⦋1⦌) y +
-        (faceAsTermMap A B 1 0 - faceAsTermMap A B 1 1 + faceAsTermMap A B 1 2) ξ := by
+        (CommAlgCat.faceAsTermMap A B 1 0 - CommAlgCat.faceAsTermMap A B 1 1 + CommAlgCat.faceAsTermMap A B 1 2) ξ := by
   obtain ⟨y₁, ξ₁, hyξ⟩ := exists_eq_cotangentComplex_add_faceSumTwo A B
-    (eqToHom (cotangentTerm_eq_cotangentSpace A B 1) ω)
+    (eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 1) ω)
   refine ⟨Algebra.Extension.Cotangent.map (toConormalExtension A B 1) y₁,
-    eqToHom (cotangentTerm_eq_cotangentSpace A B 2).symm ξ₁, ?_⟩
+    eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 2).symm ξ₁, ?_⟩
   have e1 := ConcreteCategory.congr_hom
     (cotangentMapBridge_comp_conormalToCotangentApp' A B 1) y₁
   have e2 := ConcreteCategory.congr_hom (eqToHom_symm_comp_faceAsTermMap_sum A B) ξ₁
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom] at e1 e2
   rw [e1, e2, ← map_add, ← hyξ]
-  exact (ModuleCat.eqToHom_symm_eqToHom_apply (cotangentTerm_eq_cotangentSpace A B 1) ω).symm
+  exact (ModuleCat.eqToHom_symm_eqToHom_apply (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 1) ω).symm
 
 /-! ### The conormal complex in cohomological degrees `-1` and `0` -/
 
@@ -488,7 +488,7 @@ theorem conormalComplex_d_negOne_zero :
 theorem conormalToCotangentComplex_f_negOne :
     (conormalToCotangentComplex A B).f (-1) =
       (conormalComplexXNegOneIso A B).hom ≫ conormalToCotangentApp A B (op ⦋1⦌) ≫
-        (cotangentComplex_degreeIso A B 1).inv := by
+        (CommAlgCat.cotangentComplex_degreeIso A B 1).inv := by
   rw [conormalToCotangentComplex,
     HomologicalComplex.extendMap_f _ (ComplexShape.embeddingUpIntLE (0 : ℤ))
       (i := 1) (i' := -1) (by simp)]
@@ -499,20 +499,20 @@ theorem conormalToCotangentComplex_f_negOne :
 /-- The evaluation at `A[B] → B` along the identity of `A[B]`, read on the spelling of
 `NL_{B/A}` that `CommAlgCat.explicitNaiveComparison` lands in. -/
 abbrev evalConeSelf :
-    Algebra.Extension.naiveComplex (standardResolutionExtension A B 0) ⟶ cotangentCone A B :=
-  evalCone A B (standardResolutionExtension A B 0) (toConormalExtension A B 0)
+    Algebra.Extension.naiveComplex (CommAlgCat.standardResolutionExtension A B 0) ⟶ cotangentCone A B :=
+  evalCone A B (CommAlgCat.standardResolutionExtension A B 0) (toConormalExtension A B 0)
 
 /-- The difference `f ≫ e - ι`: the explicit chain map followed by the evaluation at
 `A[B] → B`, against the cone inclusion of `L_{B/A}`. -/
-def coneDiff : cotangentComplex A B ⟶ cotangentCone A B :=
-  explicitNaiveComparison A B ≫ evalConeSelf A B - cotangentConeInr A B
+def coneDiff : CommAlgCat.cotangentComplex A B ⟶ cotangentCone A B :=
+  CommAlgCat.explicitNaiveComparison A B ≫ evalConeSelf A B - cotangentConeInr A B
 
 /-- The identity of `Pₙ`, read on cotangent spaces, sends a pure differential to the pure
 differential of the image. -/
-theorem cotangentSpaceMap_tmul (n : ℕ) (p : (standardResolutionExtension A B n).Ring) :
+theorem cotangentSpaceMap_tmul (n : ℕ) (p : (CommAlgCat.standardResolutionExtension A B n).Ring) :
     Algebra.Extension.CotangentSpace.map (toConormalExtension A B n)
-        ((1 : (B : Type (max u v))) ⊗ₜ[(standardResolutionExtension A B n).Ring]
-          KaehlerDifferential.D A (standardResolutionExtension A B n).Ring p) =
+        ((1 : (B : Type (max u v))) ⊗ₜ[(CommAlgCat.standardResolutionExtension A B n).Ring]
+          KaehlerDifferential.D A (CommAlgCat.standardResolutionExtension A B n).Ring p) =
       (1 : (B : Type (max u v))) ⊗ₜ[(conormalExtension A B (op ⦋n⦌)).Ring]
         KaehlerDifferential.D A (conormalExtension A B (op ⦋n⦌)).Ring
           ((toConormalExtension A B n).toRingHom p) := by
@@ -524,15 +524,15 @@ theorem cotangentSpaceMap_tmul (n : ℕ) (p : (standardResolutionExtension A B n
 /-- `CommAlgCat.cotangentTermDifferential` is the pure differential of the cotangent space of
 `CommAlgCat.standardResolutionExtension`. -/
 theorem heq_cotangentTermDifferential_tmul (n : ℕ)
-    (p : (standardResolutionExtension A B n).Ring) :
-    HEq (cotangentTermDifferential A B (op ⦋n⦌) p)
-      ((1 : (B : Type (max u v))) ⊗ₜ[(standardResolutionExtension A B n).Ring]
-        KaehlerDifferential.D A (standardResolutionExtension A B n).Ring p) := HEq.rfl
+    (p : (CommAlgCat.standardResolutionExtension A B n).Ring) :
+    HEq (CommAlgCat.cotangentTermDifferential A B (op ⦋n⦌) p)
+      ((1 : (B : Type (max u v))) ⊗ₜ[(CommAlgCat.standardResolutionExtension A B n).Ring]
+        KaehlerDifferential.D A (CommAlgCat.standardResolutionExtension A B n).Ring p) := HEq.rfl
 
 /-- The pure differentials of the two spellings of the cotangent space of `Pₙ → B` agree. -/
-theorem heq_tmul_conormal (n : ℕ) (p : (standardResolutionExtension A B n).Ring) :
-    HEq ((1 : (B : Type (max u v))) ⊗ₜ[(standardResolutionExtension A B n).Ring]
-        KaehlerDifferential.D A (standardResolutionExtension A B n).Ring p)
+theorem heq_tmul_conormal (n : ℕ) (p : (CommAlgCat.standardResolutionExtension A B n).Ring) :
+    HEq ((1 : (B : Type (max u v))) ⊗ₜ[(CommAlgCat.standardResolutionExtension A B n).Ring]
+        KaehlerDifferential.D A (CommAlgCat.standardResolutionExtension A B n).Ring p)
       ((1 : (B : Type (max u v))) ⊗ₜ[(conormalExtension A B (op ⦋n⦌)).Ring]
         KaehlerDifferential.D A (conormalExtension A B (op ⦋n⦌)).Ring
           ((toConormalExtension A B n).toRingHom p)) := HEq.rfl
@@ -540,10 +540,10 @@ theorem heq_tmul_conormal (n : ℕ) (p : (standardResolutionExtension A B n).Rin
 /-- The identification of `CommAlgCat.cotangentTerm` in simplicial degree zero with the cotangent
 space, followed by the evaluation at the identity of `A[B]`, is the identity. -/
 theorem eqToHom_comp_evalCotangentSpace :
-    eqToHom (cotangentTerm_eq_cotangentSpace A B 0) ≫
-        evalCotangentSpace A B (standardResolutionExtension A B 0)
-          (toConormalExtension A B 0) = 𝟙 (cotangentTerm A B (op ⦋0⦌)) := by
-  refine cotangentTerm_hom_ext A B (op ⦋0⦌) _ _ fun p => ?_
+    eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 0) ≫
+        evalCotangentSpace A B (CommAlgCat.standardResolutionExtension A B 0)
+          (toConormalExtension A B 0) = 𝟙 (CommAlgCat.cotangentTerm A B (op ⦋0⦌)) := by
+  refine CommAlgCat.cotangentTerm_hom_ext A B (op ⦋0⦌) _ _ fun p => ?_
   rw [ModuleCat.comp_apply, ModuleCat.id_apply, eqToHom_cotangentTermDifferential A B 0 p]
   refine Eq.trans ?_ (eq_of_heq ((heq_cotangentTermDifferential_tmul A B 0 p).trans
     (heq_tmul_conormal A B 0 p)).symm)
@@ -552,21 +552,21 @@ theorem eqToHom_comp_evalCotangentSpace :
 /-- Precomposing a morphism `g` out of `CommAlgCat.cotangentTerm` in degree zero with the
 identification with the cotangent space and the evaluation at the identity of `A[B]` gives `g`. -/
 theorem eqToHom_comp_evalCotangentSpace_comp {Z : ModuleCat.{max u v} B}
-    (g : cotangentTerm A B (op ⦋0⦌) ⟶ Z) :
-    eqToHom (cotangentTerm_eq_cotangentSpace A B 0) ≫
-        evalCotangentSpace A B (standardResolutionExtension A B 0)
+    (g : CommAlgCat.cotangentTerm A B (op ⦋0⦌) ⟶ Z) :
+    eqToHom (CommAlgCat.cotangentTerm_eq_cotangentSpace A B 0) ≫
+        evalCotangentSpace A B (CommAlgCat.standardResolutionExtension A B 0)
           (toConormalExtension A B 0) ≫ g = g := by
   rw [← Category.assoc, eqToHom_comp_evalCotangentSpace, Category.id_comp]
 
 /-- The degree-zero term of `L_{B/A}` is identified with `Ω[P₀⁄A] ⊗[P₀] B` in only one way. -/
 theorem cotangentComplex_degreeIso_zero :
-    cotangentComplex_degreeIso A B 0 = cotangentComplexXZeroIso A B := rfl
+    CommAlgCat.cotangentComplex_degreeIso A B 0 = cotangentComplexXZeroIso A B := rfl
 
 /-- **The difference vanishes in cohomological degree `0`**: both maps are the identity of
 `Ω[P₀⁄A] ⊗[P₀] B` followed by the cone inclusion there. -/
 theorem coneDiff_f_zero : (coneDiff A B).f 0 = 0 := by
   rw [coneDiff, HomologicalComplex.sub_f_apply, HomologicalComplex.comp_f,
-    explicitNaiveComparison_f, comparisonComponent_zero, comparisonDegreeZero,
+    CommAlgCat.explicitNaiveComparison_f, CommAlgCat.comparisonComponent_zero, CommAlgCat.comparisonDegreeZero,
     evalCone_f_zero, evalConeZero]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   rw [eqToHom_comp_evalCotangentSpace_comp, cotangentComplex_degreeIso_zero,
@@ -576,13 +576,13 @@ theorem coneDiff_f_zero : (coneDiff A B).f 0 = 0 := by
 the cone, minus the cone inclusion of `L_{B/A}`. -/
 theorem coneDiff_f_negOne :
     (coneDiff A B).f (-1) =
-      (cotangentComplex_degreeIso A B 1).hom ≫ bridgedComparison A B ≫
+      (CommAlgCat.cotangentComplex_degreeIso A B 1).hom ≫ bridgedComparison A B ≫
           (conormalComplexXZeroIso A B).inv ≫
           (CochainComplex.mappingCone.inl (conormalToCotangentComplex A B)).v 0 (-1)
             (by norm_num) -
         (CochainComplex.mappingCone.inr (conormalToCotangentComplex A B)).f (-1) := by
   rw [coneDiff, HomologicalComplex.sub_f_apply, HomologicalComplex.comp_f,
-    explicitNaiveComparison_f, comparisonComponent_negOne, comparisonDegreeNegOne,
+    CommAlgCat.explicitNaiveComparison_f, CommAlgCat.comparisonComponent_negOne, CommAlgCat.comparisonDegreeNegOne,
     evalCone_f_negOne, evalConeNegOne, bridgedComparison]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
 
@@ -591,17 +591,17 @@ cone out of degree `-2`.**  Writing `ω = d₁ y + (δ₀ - δ₁ + δ₂) ξ` b
 `Stacks.Cotangent.exists_hub_decomposition`, the element `(-y, -ξ)` of
 `𝒥₁/𝒥₁² ⊕ (Ω[P₂⁄A] ⊗[P₂] B)` is carried by the cone differential to the value of the difference
 at `ω`. -/
-theorem exists_d_eq_coneDiff_f_negOne (ω : (cotangentComplex A B).X (-1)) :
+theorem exists_d_eq_coneDiff_f_negOne (ω : (CommAlgCat.cotangentComplex A B).X (-1)) :
     ∃ z : (cotangentCone A B).X (-2),
       (coneDiff A B).f (-1) ω = (cotangentCone A B).d (-2) (-1) z := by
-  obtain ⟨y, ξ, hyξ⟩ := exists_hub_decomposition A B ((cotangentComplex_degreeIso A B 1).hom ω)
+  obtain ⟨y, ξ, hyξ⟩ := exists_hub_decomposition A B ((CommAlgCat.cotangentComplex_degreeIso A B 1).hom ω)
   refine ⟨-((CochainComplex.mappingCone.inl (conormalToCotangentComplex A B)).v (-1) (-2)
       (by norm_num) ((conormalComplexXNegOneIso A B).inv y))
     - (CochainComplex.mappingCone.inr (conormalToCotangentComplex A B)).f (-2)
-      ((cotangentComplex_degreeIso A B 2).inv ξ), ?_⟩
+      ((CommAlgCat.cotangentComplex_degreeIso A B 2).inv ξ), ?_⟩
   have hy : (conormalComplex A B).d (-1) 0 ((conormalComplexXNegOneIso A B).inv y) =
       (conormalComplexXZeroIso A B).inv
-        (bridgedComparison A B ((cotangentComplex_degreeIso A B 1).hom ω)) := by
+        (bridgedComparison A B ((CommAlgCat.cotangentComplex_degreeIso A B 1).hom ω)) := by
     have e1 := ConcreteCategory.congr_hom (conormalToCotangentApp_comp_bridgedComparison A B) y
     have e2 := ConcreteCategory.congr_hom (faceAsTermMap_sum_comp_bridgedComparison A B) ξ
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_zero,
@@ -609,8 +609,8 @@ theorem exists_d_eq_coneDiff_f_negOne (ω : (cotangentComplex A B).X (-1)) :
     rw [conormalComplex_d_negOne_zero, ModuleCat.comp_apply, ModuleCat.comp_apply,
       ModuleCat.hom_inv_apply, hyξ, map_add, e1, e2, add_zero]
   have hω : (conormalToCotangentComplex A B).f (-1) ((conormalComplexXNegOneIso A B).inv y) +
-      (cotangentComplex A B).d (-2) (-1) ((cotangentComplex_degreeIso A B 2).inv ξ) = ω := by
-    rw [conormalToCotangentComplex_f_negOne, cotangentComplex_d_negTwo_negOne,
+      (CommAlgCat.cotangentComplex A B).d (-2) (-1) ((CommAlgCat.cotangentComplex_degreeIso A B 2).inv ξ) = ω := by
+    rw [conormalToCotangentComplex_f_negOne, CommAlgCat.cotangentComplex_d_negTwo_negOne,
       ModuleCat.comp_apply, ModuleCat.comp_apply, ModuleCat.comp_apply, ModuleCat.comp_apply,
       ModuleCat.hom_inv_apply, ModuleCat.hom_inv_apply, ← map_add, ← hyξ,
       ModuleCat.inv_hom_apply]
@@ -618,13 +618,13 @@ theorem exists_d_eq_coneDiff_f_negOne (ω : (cotangentComplex A B).X (-1)) :
         (-((CochainComplex.mappingCone.inl (conormalToCotangentComplex A B)).v (-1) (-2)
             (by norm_num) ((conormalComplexXNegOneIso A B).inv y))
           - (CochainComplex.mappingCone.inr (conormalToCotangentComplex A B)).f (-2)
-            ((cotangentComplex_degreeIso A B 2).inv ξ)) =
+            ((CommAlgCat.cotangentComplex_degreeIso A B 2).inv ξ)) =
       (CochainComplex.mappingCone.inl (conormalToCotangentComplex A B)).v 0 (-1) (by norm_num)
           ((conormalComplex A B).d (-1) 0 ((conormalComplexXNegOneIso A B).inv y)) -
         (CochainComplex.mappingCone.inr (conormalToCotangentComplex A B)).f (-1)
           ((conormalToCotangentComplex A B).f (-1) ((conormalComplexXNegOneIso A B).inv y) +
-            (cotangentComplex A B).d (-2) (-1)
-              ((cotangentComplex_degreeIso A B 2).inv ξ)) := by
+            (CommAlgCat.cotangentComplex A B).d (-2) (-1)
+              ((CommAlgCat.cotangentComplex_degreeIso A B 2).inv ξ)) := by
     have e3 : ∀ z : (conormalComplex A B).X (-1), (cotangentCone A B).d (-2) (-1)
         ((CochainComplex.mappingCone.inl (conormalToCotangentComplex A B)).v (-1) (-2)
           (by norm_num) z) =
@@ -637,10 +637,10 @@ theorem exists_d_eq_coneDiff_f_negOne (ω : (cotangentComplex A B).X (-1)) :
         (conormalToCotangentComplex A B) (-1) (-2) 0 (by norm_num) (by norm_num)) z
       simpa only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_sub,
         LinearMap.sub_apply] using h
-    have e4 : ∀ z : (cotangentComplex A B).X (-2), (cotangentCone A B).d (-2) (-1)
+    have e4 : ∀ z : (CommAlgCat.cotangentComplex A B).X (-2), (cotangentCone A B).d (-2) (-1)
         ((CochainComplex.mappingCone.inr (conormalToCotangentComplex A B)).f (-2) z) =
         (CochainComplex.mappingCone.inr (conormalToCotangentComplex A B)).f (-1)
-          ((cotangentComplex A B).d (-2) (-1) z) := by
+          ((CommAlgCat.cotangentComplex A B).d (-2) (-1) z) := by
       intro z
       have h := ConcreteCategory.congr_hom (CochainComplex.mappingCone.inr_f_d
         (conormalToCotangentComplex A B) (-2) (-1)) z
@@ -654,18 +654,18 @@ theorem exists_d_eq_coneDiff_f_negOne (ω : (cotangentComplex A B).X (-1)) :
 /-! ### The factorisation through the brutal quotient -/
 
 /-- The cotangent complex is concentrated in nonpositive cohomological degrees. -/
-instance cotangentComplex_isStrictlyLE_zero' : (cotangentComplex A B).IsStrictlyLE 0 :=
-  (CochainComplex.isStrictlyLE_iff _ 0).2 fun _ hi => cotangentComplex_isZero_pos A B _ hi
+instance cotangentComplex_isStrictlyLE_zero' : (CommAlgCat.cotangentComplex A B).IsStrictlyLE 0 :=
+  (CochainComplex.isStrictlyLE_iff _ 0).2 fun _ hi => CommAlgCat.cotangentComplex_isZero_pos A B _ hi
 
 /-- The brutal truncation of the cotangent complex at degree `0` is concentrated in cohomological
 degrees at most `-1`. -/
 instance cotangentBrutalTrunc_isStrictlyLE :
-    (CochainComplex.brutalTrunc (cotangentComplex A B) 0).IsStrictlyLE (-1) :=
+    (CochainComplex.brutalTrunc (CommAlgCat.cotangentComplex A B) 0).IsStrictlyLE (-1) :=
   CochainComplex.isStrictlyLE_of_le _ (0 - 1) (-1) (by norm_num)
 
 /-- The difference kills the degree-zero subcomplex of `L_{B/A}`. -/
 theorem topSingleHom_comp_coneDiff :
-    CochainComplex.topSingleHom (cotangentComplex A B) 0 ≫ coneDiff A B = 0 := by
+    CochainComplex.topSingleHom (CommAlgCat.cotangentComplex A B) 0 ≫ coneDiff A B = 0 := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
   simp only [HomologicalComplex.comp_f, HomologicalComplex.zero_f]
   by_cases hi : i = 0
@@ -674,21 +674,21 @@ theorem topSingleHom_comp_coneDiff :
 
 /-- The difference, factored through the brutal quotient. -/
 def coneDiffDesc :
-    CochainComplex.brutalTrunc (cotangentComplex A B) 0 ⟶ cotangentCone A B :=
-  cokernel.desc (CochainComplex.topSingleHom (cotangentComplex A B) 0) (coneDiff A B)
+    CochainComplex.brutalTrunc (CommAlgCat.cotangentComplex A B) 0 ⟶ cotangentCone A B :=
+  cokernel.desc (CochainComplex.topSingleHom (CommAlgCat.cotangentComplex A B) 0) (coneDiff A B)
     (topSingleHom_comp_coneDiff A B)
 
 /-- The projection to the brutal quotient followed by `coneDiffDesc` is `coneDiff`. -/
 theorem brutalTruncπ_comp_coneDiffDesc :
-    CochainComplex.brutalTruncπ (cotangentComplex A B) 0 ≫ coneDiffDesc A B = coneDiff A B :=
+    CochainComplex.brutalTruncπ (CommAlgCat.cotangentComplex A B) 0 ≫ coneDiffDesc A B = coneDiff A B :=
   cokernel.π_desc _ _ _
 
 /-- The factorisation dies in the opcycles of the cone in degree `-1`. -/
 theorem coneDiffDesc_f_negOne_comp_pOpcycles :
     (coneDiffDesc A B).f (-1) ≫ (cotangentCone A B).pOpcycles (-1) = 0 := by
-  have : IsIso ((CochainComplex.brutalTruncπ (cotangentComplex A B) 0).f (-1)) :=
+  have : IsIso ((CochainComplex.brutalTruncπ (CommAlgCat.cotangentComplex A B) 0).f (-1)) :=
     CochainComplex.isIso_brutalTruncπ_f _ _ (-1) (by norm_num)
-  rw [← cancel_epi ((CochainComplex.brutalTruncπ (cotangentComplex A B) 0).f (-1)), comp_zero,
+  rw [← cancel_epi ((CochainComplex.brutalTruncπ (CommAlgCat.cotangentComplex A B) 0).f (-1)), comp_zero,
     ← Category.assoc, ← HomologicalComplex.comp_f, brutalTruncπ_comp_coneDiffDesc]
   refine ModuleCat.hom_ext (LinearMap.ext fun ω => ?_)
   obtain ⟨z, hz⟩ := exists_d_eq_coneDiff_f_negOne A B ω
@@ -699,7 +699,7 @@ theorem coneDiffDesc_f_negOne_comp_pOpcycles :
 theorem homologyMap_coneDiffDesc_negOne :
     HomologicalComplex.homologyMap (coneDiffDesc A B) (-1) = 0 := by
   have h : HomologicalComplex.opcyclesMap (coneDiffDesc A B) (-1) = 0 :=
-    (cancel_epi ((CochainComplex.brutalTrunc (cotangentComplex.{u, v} A B) 0).pOpcycles
+    (cancel_epi ((CochainComplex.brutalTrunc (CommAlgCat.cotangentComplex.{u, v} A B) 0).pOpcycles
       (-1))).1 (by
         rw [HomologicalComplex.p_opcyclesMap, coneDiffDesc_f_negOne_comp_pOpcycles]
         exact comp_zero.symm)
@@ -739,7 +739,7 @@ theorem Q_coneDiff_comp_truncGEπ :
 
 /-- The two maps `f ≫ e` and `ι` into the cone agree in `D(B)` after the truncation `τ_{≥ -1}`. -/
 private theorem Q_explicitNaiveComparison_comp_evalConeSelf_comp_truncGEπ :
-    DerivedCategory.Q.map (explicitNaiveComparison A B ≫ evalConeSelf A B) ≫
+    DerivedCategory.Q.map (CommAlgCat.explicitNaiveComparison A B ≫ evalConeSelf A B) ≫
         (DerivedCategory.TStructure.t.truncGEπ (-1)).app
           (DerivedCategory.Q.obj (cotangentCone A B)) =
       DerivedCategory.Q.map (cotangentConeInr A B) ≫
@@ -755,7 +755,7 @@ theorem cotangentMap_comp_evalCotangent_id :
     ModuleCat.ofHom (Algebra.Extension.Cotangent.map (toConormalExtension A B 0)) ≫
         evalCotangent A B (conormalExtension A B (op ⦋0⦌))
           (Algebra.Extension.Hom.id (conormalExtension A B (op ⦋0⦌))) =
-      evalCotangent A B (standardResolutionExtension A B 0) (toConormalExtension A B 0) := by
+      evalCotangent A B (CommAlgCat.standardResolutionExtension A B 0) (toConormalExtension A B 0) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   change Algebra.Extension.Cotangent.map
       (Algebra.Extension.Hom.id (conormalExtension A B (op ⦋0⦌)))
@@ -769,7 +769,7 @@ theorem cotangentSpaceMap_comp_evalCotangentSpace_id :
     ModuleCat.ofHom (Algebra.Extension.CotangentSpace.map (toConormalExtension A B 0)) ≫
         evalCotangentSpace A B (conormalExtension A B (op ⦋0⦌))
           (Algebra.Extension.Hom.id (conormalExtension A B (op ⦋0⦌))) =
-      evalCotangentSpace A B (standardResolutionExtension A B 0)
+      evalCotangentSpace A B (CommAlgCat.standardResolutionExtension A B 0)
         (toConormalExtension A B 0) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   change Algebra.Extension.CotangentSpace.map
@@ -799,12 +799,12 @@ The proof reduces the equation, by the naturality of `truncGEπ` and the definit
   with the map of Tag 08R9 at the object A[B] → B it is the truncation map \
   L_{B/A} → τ_{≥ -1} L_{B/A} in D(B)"]
 theorem explicitNaiveComparison_comp_comparison :
-    DerivedCategory.Q.map (explicitNaiveComparison A B) ≫
-        comparison A B (standardResolutionExtension A B 0)
+    DerivedCategory.Q.map (CommAlgCat.explicitNaiveComparison A B) ≫
+        comparison A B (CommAlgCat.standardResolutionExtension A B 0)
           (isPolynomialAlgebra_standardResolutionExtension_ring A B 0) =
       (DerivedCategory.TStructure.t.truncGEπ (-1)).app
-        (DerivedCategory.Q.obj (cotangentComplex A B)) := by
-  rw [comparison_eq_comparisonOfHom A B (standardResolutionExtension A B 0)
+        (DerivedCategory.Q.obj (CommAlgCat.cotangentComplex A B)) := by
+  rw [comparison_eq_comparisonOfHom A B (CommAlgCat.standardResolutionExtension A B 0)
       (toConormalExtension A B 0) (isPolynomialAlgebra_standardResolutionExtension_ring A B 0),
     ← cancel_mono (truncGEConeIso A B).hom, Category.assoc,
     comparisonOfHom_comp_truncGEConeIso, truncGEConeIso_hom,
@@ -820,10 +820,10 @@ induced by the identity of `A[B]`. -/
   with comparisonAtNaive it is the truncation map L_{B/A} → τ_{≥ -1} L_{B/A} in D(B), after the \
   isomorphism naiveSpellingIso identifying the two spellings of NL_{B/A}"]
 theorem explicitNaiveComparison_comp_comparisonAtNaive :
-    DerivedCategory.Q.map (explicitNaiveComparison A B ≫ (naiveSpellingIso A B 0).hom) ≫
+    DerivedCategory.Q.map (CommAlgCat.explicitNaiveComparison A B ≫ (naiveSpellingIso A B 0).hom) ≫
         comparisonAtNaive A B =
       (DerivedCategory.TStructure.t.truncGEπ (-1)).app
-        (DerivedCategory.Q.obj (cotangentComplex A B)) := by
+        (DerivedCategory.Q.obj (CommAlgCat.cotangentComplex A B)) := by
   have hcomp : (naiveSpellingIso A B 0).hom ≫
       evalCone A B (conormalExtension A B (op ⦋0⦌))
         (Algebra.Extension.Hom.id (conormalExtension A B (op ⦋0⦌))) = evalConeSelf A B := by

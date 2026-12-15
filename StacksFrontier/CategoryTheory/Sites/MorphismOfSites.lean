@@ -36,9 +36,11 @@ and the image of a presieve under a composite functor.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -50,9 +52,9 @@ theorem map_comp (F : C ⥤ D) (G : D ⥤ E) {X : C} (R : Presieve X) :
     R.map (F ⋙ G) = (R.map F).map G := by
   refine le_antisymm ?_ ?_
   · rintro W f ⟨h⟩
-    exact map_map (map_map h)
+    exact CategoryTheory.Presieve.map_map (CategoryTheory.Presieve.map_map h)
   · rintro W f ⟨⟨h⟩⟩
-    exact map_map h
+    exact CategoryTheory.Presieve.map_map h
 
 /-- `CategoryTheory.Presieve.map_comp` read from right to left: mapping a presieve along two
 functors in turn is mapping it along their composite. -/
@@ -63,6 +65,7 @@ theorem map_map_eq_map_comp (F : C ⥤ D) (G : D ⥤ E) {X : C} (R : Presieve X)
 end CategoryTheory.Presieve
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe u
 
@@ -106,7 +109,7 @@ theorem preservesFiniteColimits_sheafPullback (u : C ⥤ D) (J : GrothendieckTop
 right-exactness half of Stacks 00X1 holds automatically. -/
 theorem isMorphismOfSites_iff_preservesFiniteLimits (u : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K] :
-    u.IsMorphismOfSites J K ↔ PreservesFiniteLimits (u.sheafPullback (Type u) J K) :=
+    (Functor.IsMorphismOfSites u J K) ↔ PreservesFiniteLimits (u.sheafPullback (Type u) J K) :=
   ⟨fun h => h.preservesFiniteLimits,
     fun h => ⟨inferInstance, h, preservesFiniteColimits_sheafPullback u J K⟩⟩
 
@@ -133,8 +136,8 @@ a morphism of sites `E → C`, the composition `f ∘ g`. -/
   composition of Stacks 03CC well defined."]
 theorem IsMorphismOfSites.comp {u : C ⥤ D} {u' : D ⥤ E} {J : GrothendieckTopology C}
     {K : GrothendieckTopology D} {L : GrothendieckTopology E}
-    (h : u.IsMorphismOfSites J K) (h' : u'.IsMorphismOfSites K L) :
-    (u ⋙ u').IsMorphismOfSites J L := by
+    (h : (Functor.IsMorphismOfSites u J K)) (h' : (Functor.IsMorphismOfSites u' K L)) :
+    (Functor.IsMorphismOfSites (u ⋙ u') J L) := by
   have := h.isContinuous
   have := h'.isContinuous
   have := h.preservesFiniteLimits
@@ -165,9 +168,10 @@ a continuous functor from `(C, K)` to `(C, J)`, so restriction along it carries 
 `J = K`. -/
 theorem isContinuous_id_of_le (J K : GrothendieckTopology C) (h : J ≤ K) :
     (𝟭 C).IsContinuous J K :=
-  isContinuous_of_coverPreserving (compatiblePreserving_id K)
+  Functor.isContinuous_of_coverPreserving (compatiblePreserving_id K)
     ⟨fun hR => by simpa using h _ hR⟩
 
 end ChangeOfTopology
 
 end CategoryTheory.Functor
+end Stacks

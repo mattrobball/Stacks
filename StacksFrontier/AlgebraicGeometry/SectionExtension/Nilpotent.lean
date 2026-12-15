@@ -194,9 +194,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
-variable {X : Scheme.{u}} (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-  [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L]
+variable {X : Scheme.{u}} (L : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+    (Stacks.structureSheafRing X.toRingedSpace).property L]
 
 local notation "Lpow[" n "]" => tensorPowerModule' L ((n : ℕ) : ℤ)
 
@@ -205,7 +205,7 @@ nonvanishing locus lying inside the frame's open.  This is
 `AlgebraicGeometry.Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_smul_eq` with the global
 trivializing section replaced by a local frame, which is the only form available when `L` has no
 nowhere-vanishing global section. -/
-theorem basicOpen_eq_inf_nonvanishingOpen_of_generator {n : ℕ} (s : Lpow[n].sections)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_generator {n : ℕ} (s : Lpow[n].sections)
     {U : X.Opens} (g : GeneratorSections X.toRingedSpace Lpow[n] U) (a : Γ(X, U))
     (ha : s.eval (op U) = a • g.val) :
     X.basicOpen a = nonvanishingOpen (X := X.toRingedSpace) Lpow[n] s ⊓ U := by
@@ -218,7 +218,7 @@ theorem basicOpen_eq_inf_nonvanishingOpen_of_generator {n : ℕ} (s : Lpow[n].se
 
 /-- **On a compact open carrying a frame of `L`, a section of `L^{⊗ n}` vanishing at every point
 of the open has a power vanishing there.** -/
-theorem exists_eval_sectionPow'_eq_zero_of_isCompact {n : ℕ} (s : Lpow[n].sections)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_eval_sectionPow'_eq_zero_of_isCompact {n : ℕ} (s : Lpow[n].sections)
     (U : X.Opens) (hU : IsCompact (U : Set X))
     (t : GeneratorSections X.toRingedSpace L U)
     (hs : ∀ x ∈ U, x ∉ nonvanishingLocus Lpow[n] s) :
@@ -229,7 +229,7 @@ theorem exists_eval_sectionPow'_eq_zero_of_isCompact {n : ℕ} (s : Lpow[n].sect
   obtain ⟨a₀, ha₀⟩ := hbij.surjective (s.eval (op U))
   obtain ⟨a, ha'⟩ : ∃ a : Γ(X, U), s.eval (op U) = a • g.val := ⟨a₀, ha₀.symm⟩
   have hbasic : X.basicOpen a = ⊥ := by
-    rw [basicOpen_eq_inf_nonvanishingOpen_of_generator L s g a ha']
+    rw [Stacks.AlgebraicGeometry.Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_generator L s g a ha']
     exact le_antisymm (fun x hx => absurd hx.1 (hs x hx.2)) bot_le
   obtain ⟨N, hN⟩ := (Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hU a).mpr hbasic
   have hak : ∀ k, N ≤ k → a ^ k = 0 := by
@@ -241,13 +241,13 @@ theorem exists_eval_sectionPow'_eq_zero_of_isCompact {n : ℕ} (s : Lpow[n].sect
 
 /-- **A section of `L^{⊗ n}` on a quasi-compact scheme whose nonvanishing locus is empty has a
 vanishing power.** -/
-theorem exists_eval_sectionPow'_eq_zero_of_nonvanishingLocus_eq_empty [CompactSpace X] {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_eval_sectionPow'_eq_zero_of_nonvanishingLocus_eq_empty [CompactSpace X] {n : ℕ}
     (s : Lpow[n].sections) (hs : nonvanishingLocus Lpow[n] s = ∅) :
     ∃ N : ℕ, 1 ≤ N ∧ ∀ V : _root_.TopologicalSpace.Opens X.toRingedSpace.carrier,
       (sectionPow' L s N).eval (op V) = 0 := by
   classical
   have hLinv : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L := isInvertible_of_tensorInvertible L
+    (Stacks.structureSheafRing X.toRingedSpace).property L := isInvertible_of_tensorInvertible L
   have hcov : ∀ x : X, ∃ V : X.Opens, x ∈ V ∧ IsCompact (V : Set X) ∧
       Nonempty (GeneratorSections X.toRingedSpace L V) := by
     intro x
@@ -258,7 +258,7 @@ theorem exists_eval_sectionPow'_eq_zero_of_nonvanishingLocus_eq_empty [CompactSp
       ⟨generatorRestrict L hVW' ⟨a, fun V' h => ha V' h⟩⟩⟩
   choose V hxV hVc hVgen using hcov
   have hNex : ∀ x : X, ∃ N : ℕ, ∀ k, N ≤ k → (sectionPow' L s k).eval (op (V x)) = 0 := fun x =>
-    exists_eval_sectionPow'_eq_zero_of_isCompact L s (V x) (hVc x) (hVgen x).some
+    Stacks.AlgebraicGeometry.Scheme.Modules.exists_eval_sectionPow'_eq_zero_of_isCompact L s (V x) (hVc x) (hVgen x).some
       (fun y _ => by rw [hs]; exact Set.notMem_empty y)
   choose N hNspec using hNex
   obtain ⟨σ, hσ⟩ := (CompactSpace.isCompact_univ (X := X)).elim_finite_subcover

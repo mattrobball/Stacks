@@ -112,8 +112,8 @@ theorem divisorAxiom : (deRhamFirstChernClassData k).DivisorAxiom := by
   have : Smooth (D.subschemeι ≫ X.obj.hom) := by
     rw [hι, Category.assoc, SmoothProjectiveScheme.w i]
     infer_instance
-  have hlog : X.obj.hom.HasLogPolesDeRhamComplex D := by
-    have h := Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth X.obj.hom (𝟙 _) D hD
+  have hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex X.obj.hom D) := by
+    have h := AlgebraicGeometry.Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth X.obj.hom (𝟙 _) D hD
     rwa [Category.comp_id] at h
   -- The components of `a` restrict to zero on the divisor.
   have hcomp : ∀ n, deRhamPullbackSquare D.subschemeι (D.subschemeι ≫ X.obj.hom) X.obj.hom (𝟙 _)
@@ -138,13 +138,13 @@ theorem divisorAxiom : (deRhamFirstChernClassData k).DivisorAxiom := by
         (X := ((toScheme k).obj X).toRingedSpace) (algebras X) (differential X)
         (Stacks.Divisors.invertibleSheaf' D) inferInstance) (a n) = 0 := by
     intro n
-    refine Scheme.Hom.deRhamCohomologyCup_firstChernClass_eq_zero X.obj.hom D hlog n (a n) ?_
+    refine AlgebraicGeometry.Scheme.Hom.deRhamCohomologyCup_firstChernClass_eq_zero X.obj.hom D hlog n (a n) ?_
     have h := hcomp n
     rw [deRhamPullbackSquare_apply] at h
     have h' := congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras (D.subschemeι ≫ X.obj.hom))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.subschemeι ≫ X.obj.hom))
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras (D.subschemeι ≫ X.obj.hom))) n).inv.hom h
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.subschemeι ≫ X.obj.hom))) n).inv.hom h
     simp only [AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp, Function.comp_apply,
       Iso.hom_inv_id_apply, map_zero] at h'
     exact h'

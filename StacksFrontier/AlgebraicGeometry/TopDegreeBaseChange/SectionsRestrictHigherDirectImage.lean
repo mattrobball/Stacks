@@ -83,13 +83,13 @@ quasi-separatedness and no quasi-coherence. The gated
 def rightDerivedPlusRestrictSectionsIso {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (d : ℕ)
     (F : X.Modules) :
     (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).obj
-        ((moduleGlobalSections (V : Scheme)).obj
-          (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (d : ℤ)).obj
+        ((Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (d : ℤ))).obj
             ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F))) ≅
       ModuleCat.of Γ(Y, V)
-        Γ(((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).obj F, V) :=
+        Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).obj F, V) :=
   (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).mapIso
-      ((moduleGlobalSections (V : Scheme)).mapIso
+      ((Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).mapIso
         (rightDerivedPlusRestrictObjIso f V d F)) ≪≫
     openSectionsModuleIso _ V
 
@@ -108,9 +108,10 @@ theorem affineOpenCohomologyIsoSections_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
           ((cohomologyIsoGlobalSectionsRightDerivedPushforward (f ∣_ V) (d : ℤ)).app
             ⟨(Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F, inferInstance⟩) ≪≫
         rightDerivedPlusRestrictSectionsIso f V d F := by
-  simp only [affineOpenCohomologyIsoSections, rightDerivedPlusRestrictSectionsIso,
-    Functor.mapIso_trans]
-  exact Iso.trans_assoc _ _ _
+  unfold affineOpenCohomologyIsoSections rightDerivedPlusRestrictSectionsIso
+  rw (config := { transparency := .default })
+    [← _root_.CategoryTheory.Iso.trans_assoc, ← _root_.CategoryTheory.Functor.mapIso_trans]
+  exact rfl
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange
 

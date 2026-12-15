@@ -37,6 +37,7 @@ hypothesis only on the cofinal condition (b) and the restricted power series pre
 * [Stacks Project, Tag 0ANU](https://stacks.math.columbia.edu/tag/0ANU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -698,3 +699,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

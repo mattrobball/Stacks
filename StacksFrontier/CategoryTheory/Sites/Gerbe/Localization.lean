@@ -68,18 +68,20 @@ construction: Stacks 06NU, which builds the site, is not available here — see
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒞}
 
 /-! ### The equivalence of categories `𝒳/x ⥤ 𝒞/p x` -/
 
 /-- For `p` fibred in groupoids, `Over.post p : 𝒳/x ⥤ 𝒞/p x` is faithful. -/
-theorem IsFiberedInGroupoids.faithful_overPost (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+theorem IsFiberedInGroupoids.faithful_overPost (hp : (IsFiberedInGroupoids p)) (x : 𝒳) :
     (Over.post (X := x) p).Faithful where
   map_injective {A B} f g h := by
     have hfac : p.map (Over.Hom.left f) = p.map (Over.Hom.left g) := congrArg Over.Hom.left h
@@ -89,7 +91,7 @@ theorem IsFiberedInGroupoids.faithful_overPost (hp : p.IsFiberedInGroupoids) (x 
       (huniq (Over.Hom.left g) ⟨hfac.symm, Over.w g⟩).symm)
 
 /-- For `p` fibred in groupoids, `Over.post p : 𝒳/x ⥤ 𝒞/p x` is full. -/
-theorem IsFiberedInGroupoids.full_overPost (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+theorem IsFiberedInGroupoids.full_overPost (hp : (IsFiberedInGroupoids p)) (x : 𝒳) :
     (Over.post (X := x) p).Full where
   map_surjective {A B} h := by
     obtain ⟨χ, ⟨hχ₁, hχ₂⟩, -⟩ := hp.unique_lift B.hom A.hom (Over.Hom.left h) (Over.w h)
@@ -97,7 +99,7 @@ theorem IsFiberedInGroupoids.full_overPost (hp : p.IsFiberedInGroupoids) (x : �
 
 /-- For `p` fibred in groupoids, `Over.post p : 𝒳/x ⥤ 𝒞/p x` is essentially surjective. -/
 @[sga "4 I 6.5" "(i)⇒(iii)"]
-theorem IsFiberedInGroupoids.essSurj_overPost (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+theorem IsFiberedInGroupoids.essSurj_overPost (hp : (IsFiberedInGroupoids p)) (x : 𝒳) :
     (Over.post (X := x) p).EssSurj where
   mem_essImage B := by
     obtain ⟨y, φ, hφ⟩ := hp.exists_lift B.hom x rfl
@@ -111,7 +113,7 @@ theorem IsFiberedInGroupoids.essSurj_overPost (hp : p.IsFiberedInGroupoids) (x :
 /-- For `p : 𝒳 ⥤ 𝒞` fibred in groupoids and `x` an object of `𝒳`, the functor
 `Over.post p : 𝒳/x ⥤ 𝒞/p x` induced by `p` is an equivalence of categories. -/
 @[stacks 0CN0 "the equivalence of categories 𝒳/x ⥤ 𝒞/U"]
-theorem IsFiberedInGroupoids.isEquivalence_overPost (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+theorem IsFiberedInGroupoids.isEquivalence_overPost (hp : (IsFiberedInGroupoids p)) (x : 𝒳) :
     (Over.post (X := x) p).IsEquivalence where
   faithful := hp.faithful_overPost x
   full := hp.full_overPost x
@@ -119,7 +121,7 @@ theorem IsFiberedInGroupoids.isEquivalence_overPost (hp : p.IsFiberedInGroupoids
 
 /-- `𝒳/x ≌ 𝒞/p x`, the equivalence of `IsFiberedInGroupoids.isEquivalence_overPost` as a bundled
 equivalence of categories. -/
-noncomputable def IsFiberedInGroupoids.overPostEquivalence (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+noncomputable def IsFiberedInGroupoids.overPostEquivalence (hp : (IsFiberedInGroupoids p)) (x : 𝒳) :
     Over x ≌ Over (p.obj x) :=
   have := hp.isEquivalence_overPost x
   (Over.post (X := x) p).asEquivalence
@@ -128,9 +130,9 @@ noncomputable def IsFiberedInGroupoids.overPostEquivalence (hp : p.IsFiberedInGr
 
 /-- For `p` fibred in groupoids, a sieve on an object `x` of `𝒳` is covering for the topology
 inherited from `(𝒞, J)` exactly when its image sieve is covering in `𝒞`. -/
-theorem IsInheritedTopology.mem_iff_functorPushforward (hp : p.IsFiberedInGroupoids)
+theorem IsInheritedTopology.mem_iff_functorPushforward (hp : (IsFiberedInGroupoids p))
     {J : GrothendieckTopology 𝒞} {J𝒳 : GrothendieckTopology 𝒳}
-    (hJ : _root_.CategoryTheory.Functor.IsInheritedTopology.{max u₂ v₂} p J J𝒳)
+    (hJ : IsInheritedTopology.{max u₂ v₂} p J J𝒳)
     {x : 𝒳} (T : Sieve x) :
     T ∈ J𝒳 x ↔ Sieve.functorPushforward p T ∈ J (p.obj x) := by
   have key := hJ (Y := x) (I := Σ z : 𝒳, {φ : z ⟶ x // T.arrows φ})
@@ -150,9 +152,9 @@ theorem IsInheritedTopology.mem_iff_functorPushforward (hp : p.IsFiberedInGroupo
 covering for the topology that `J𝒳` induces on `𝒳/x` exactly when its image under `Over.post p` is
 covering for the topology that `J` induces on `𝒞/p x`. -/
 @[stacks 0CN0 "coverings of x' in 𝒳/x correspond to coverings of p x' in 𝒞/U"]
-theorem IsInheritedTopology.mem_over_iff_functorPushforward (hp : p.IsFiberedInGroupoids)
+theorem IsInheritedTopology.mem_over_iff_functorPushforward (hp : (IsFiberedInGroupoids p))
     {J : GrothendieckTopology 𝒞} {J𝒳 : GrothendieckTopology 𝒳}
-    (hJ : _root_.CategoryTheory.Functor.IsInheritedTopology.{max u₂ v₂} p J J𝒳)
+    (hJ : IsInheritedTopology.{max u₂ v₂} p J J𝒳)
     {x : 𝒳} (Y : Over x) (S : Sieve Y) :
     S ∈ (J𝒳.over x) Y ↔
       Sieve.functorPushforward (Over.post p) S ∈
@@ -163,11 +165,12 @@ theorem IsInheritedTopology.mem_over_iff_functorPushforward (hp : p.IsFiberedInG
 
 /-- The localization functor `Over.post p : 𝒳/x ⥤ 𝒞/p x` preserves coverings, the forward half of
 `IsInheritedTopology.mem_over_iff_functorPushforward`. -/
-theorem IsInheritedTopology.coverPreserving_overPost (hp : p.IsFiberedInGroupoids)
+theorem IsInheritedTopology.coverPreserving_overPost (hp : (IsFiberedInGroupoids p))
     {J : GrothendieckTopology 𝒞} {J𝒳 : GrothendieckTopology 𝒳}
-    (hJ : _root_.CategoryTheory.Functor.IsInheritedTopology.{max u₂ v₂} p J J𝒳) (x : 𝒳) :
+    (hJ : IsInheritedTopology.{max u₂ v₂} p J J𝒳) (x : 𝒳) :
     CoverPreserving (J𝒳.over x) (J.over (p.obj x)) (Over.post (X := x) p) where
   cover_preserve {Y S} hS :=
     (IsInheritedTopology.mem_over_iff_functorPushforward hp hJ Y S).1 hS
 
 end CategoryTheory.Functor
+end Stacks

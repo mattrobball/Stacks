@@ -37,15 +37,17 @@ assembles them.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 086D.**  Let `X` be a quasi-compact and quasi-separated algebraic space over `S`,
 let `U, V ⊆ X` be quasi-compact open subspaces and let `b : V' ⟶ V` be a `U ∩ V`-admissible
@@ -62,7 +64,7 @@ and by `AlgebraicGeometry.Space.IsBlowupAlong.exists_restrictionToOpen` its rest
 is the blowup of `V` in `Z ∩ V = W`, hence isomorphic over `V` to `V'`. -/
 @[stacks 086D]
 theorem exists_isAdmissibleBlowup_isPullback'
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X V' : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X V' : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U V : OpenSubspaces B S hS X.obj)
@@ -89,3 +91,4 @@ theorem exists_isAdmissibleBlowup_isPullback'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

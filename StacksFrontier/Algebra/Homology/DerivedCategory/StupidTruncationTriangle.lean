@@ -79,48 +79,48 @@ variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A] (K : Cocha
 It is the triangle attached by `DerivedCategory.triangleOfSES` to the short exact sequence
 `stupidTruncGEShortComplex`, which exhibits the bottom term of a brutal truncation as its
 quotient by the next truncation. -/
-noncomputable def stupidTruncGETriangle (p : ℤ) : Triangle (DerivedCategory A) :=
-  DerivedCategory.triangleOfSES (stupidTruncGEShortComplex_shortExact K p)
+noncomputable def _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle (p : ℤ) : Triangle (DerivedCategory A) :=
+  DerivedCategory.triangleOfSES (Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplex_shortExact K p)
 
 /-- The triangle of the stupid filtration is distinguished. -/
-theorem stupidTruncGETriangle_distinguished (p : ℤ) :
-    stupidTruncGETriangle K p ∈ distTriang (DerivedCategory A) :=
+theorem _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle_distinguished (p : ℤ) :
+    Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle K p ∈ distTriang (DerivedCategory A) :=
   DerivedCategory.triangleOfSES_distinguished _
 
 /-- The first vertex of the filtration triangle at `p` is the truncation `σ^{≥p+1}K`. -/
 @[simp]
-theorem stupidTruncGETriangle_obj₁ (p : ℤ) :
-    (stupidTruncGETriangle K p).obj₁ =
+theorem _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle_obj₁ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle K p).obj₁ =
       DerivedCategory.Q.obj (K.stupidTrunc (embeddingUpIntGE (p + 1))) :=
   rfl
 
 /-- The second vertex of the filtration triangle at `p` is the truncation `σ^{≥p}K`. -/
 @[simp]
-theorem stupidTruncGETriangle_obj₂ (p : ℤ) :
-    (stupidTruncGETriangle K p).obj₂ =
+theorem _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle_obj₂ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle K p).obj₂ =
       DerivedCategory.Q.obj (K.stupidTrunc (embeddingUpIntGE p)) :=
   rfl
 
 /-- The third vertex of the filtration triangle is the degree-`p` term of `K` placed in
 degree `p`. -/
 @[simp]
-theorem stupidTruncGETriangle_obj₃ (p : ℤ) :
-    (stupidTruncGETriangle K p).obj₃ = (DerivedCategory.singleFunctor A p).obj (K.X p) :=
+theorem _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle_obj₃ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle K p).obj₃ = (DerivedCategory.singleFunctor A p).obj (K.X p) :=
   rfl
 
 /-- The first morphism of the filtration triangle at `p` is the image of the comparison
 `σ^{≥p+1}K ⟶ σ^{≥p}K` of brutal truncations. -/
 @[simp]
-theorem stupidTruncGETriangle_mor₁ (p : ℤ) :
-    (stupidTruncGETriangle K p).mor₁ =
-      DerivedCategory.Q.map (stupidTruncGEMapLE K (show p ≤ p + 1 by omega)) :=
+theorem _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle_mor₁ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle K p).mor₁ =
+      DerivedCategory.Q.map (Stacks.StacksDraft.StupidTruncation.stupidTruncGEMapLE K (show p ≤ p + 1 by omega)) :=
   rfl
 
 /-- The second morphism of the filtration triangle at `p` is the image of the projection
 `σ^{≥p}K ⟶ Kᵖ[-p]` onto the bottom term. -/
 @[simp]
-theorem stupidTruncGETriangle_mor₂ (p : ℤ) :
-    (stupidTruncGETriangle K p).mor₂ = DerivedCategory.Q.map (stupidTruncGEπ K p) :=
+theorem _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle_mor₂ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle K p).mor₂ = DerivedCategory.Q.map (Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ K p) :=
   rfl
 
 end Triangle
@@ -133,12 +133,12 @@ variable {A : Type*} [Category* A] [HasZeroMorphisms A] [HasZeroObject A]
 /-- A brutal truncation `σ^{≥a}K` of a complex with finitely many non-zero terms again has
 finitely many non-zero terms: in a degree `≥ a` its term is the corresponding term of `K`, and in
 every other degree it vanishes. -/
-theorem finite_support_stupidTruncGE (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite) (a : ℤ) :
+theorem _root_.Stacks.StacksDraft.StupidTruncation.finite_support_stupidTruncGE (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite) (a : ℤ) :
     {i : ℤ | ¬ IsZero ((K.stupidTrunc (embeddingUpIntGE a)).X i)}.Finite := by
   refine hK.subset fun i hi => ?_
   simp only [Set.mem_ofPred_eq] at hi ⊢
   by_cases hai : a ≤ i
-  · exact fun h => hi (h.of_iso (stupidTruncGEXIso K a i hai))
+  · exact fun h => hi (h.of_iso (Stacks.StacksDraft.StupidTruncation.stupidTruncGEXIso K a i hai))
   · exact (hi (CochainComplex.isZero_of_isStrictlyGE _ a i (by omega))).elim
 
 end Support
@@ -147,7 +147,7 @@ end StacksDraft.StupidTruncation
 
 namespace Stacks.DerivedCategory.BoundedInduction
 
-open StacksDraft.StupidTruncation
+open _root_.StacksDraft.StupidTruncation
 
 variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
 
@@ -187,9 +187,9 @@ theorem property_of_bounded_complex_stupidTruncGE (P : DerivedCategory A → Pro
     (hsingle : ∀ i, a ≤ i → P ((DerivedCategory.singleFunctor A i).obj (K.X i))) :
     P (DerivedCategory.Q.obj (K.stupidTrunc (embeddingUpIntGE a))) := by
   refine property_of_bounded_complex_of_distTriang P hiso hzero hext _
-    (finite_support_stupidTruncGE K hK a) fun i => ?_
+    (StacksDraft.StupidTruncation.finite_support_stupidTruncGE K hK a) fun i => ?_
   by_cases hai : a ≤ i
-  · exact hiso ((DerivedCategory.singleFunctor A i).mapIso (stupidTruncGEXIso K a i hai).symm)
+  · exact hiso ((DerivedCategory.singleFunctor A i).mapIso (StacksDraft.StupidTruncation.stupidTruncGEXIso K a i hai).symm)
       (hsingle i hai)
   · exact hzero _ (Functor.map_isZero _
       (CochainComplex.isZero_of_isStrictlyGE _ a i (by omega)))

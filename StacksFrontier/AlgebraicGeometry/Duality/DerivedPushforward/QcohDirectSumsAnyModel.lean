@@ -113,13 +113,13 @@ the declaration that carries the tag, which has no compactness in it.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace
-open StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
+open _root_.Stacks.StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
 
 universe w u
 
@@ -445,11 +445,11 @@ theorem isIso_homologyMap_sigmaComparison_of_isGE {α : Type u}
     have hRj : IsIso (sigmaComparison (derivedPullbackOpenAtModel.{w} j)
         (fun k ↦ (Stacks.Duality.derivedPushforward f).obj
           ((DerivedCategory.TStructure.t.truncLE q).obj (Z k)))) :=
-      isIso_sigmaComparison_of_preservesColimit _ _
+      CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _
         (preservesColimitsOfShape_discrete_derivedPullbackOpen.{w} j α).preservesColimit
     have hPsi : IsIso (sigmaComparison (derivedPushforwardPullbackAtModel.{w} f j)
         (fun k ↦ (DerivedCategory.TStructure.t.truncLE q).obj (Z k))) := by
-      rw [sigmaComparison_comp]
+      rw [CategoryTheory.Limits.sigmaComparison_comp]
       infer_instance
     infer_instance
   exact isIso_homologyMap_sigmaComparison_of_isIso_obj₁ (derivedPushforwardPullbackAtModel.{w} f j)

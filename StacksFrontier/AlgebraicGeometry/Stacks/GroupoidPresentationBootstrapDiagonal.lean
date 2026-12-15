@@ -34,23 +34,25 @@ and are not fixed by the conclusion, so the application is pinned explicitly.
 * [Stacks Project, Tag 05XW](https://stacks.math.columbia.edu/tag/05XW)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06DC** with the diagonal of the target no longer assumed: it is produced from the
 flat presentation by Stacks 05XW. What remains assumed is
 the smooth surjective cover of `𝒴` by an algebraic stack. -/
 theorem isAlgebraicStack_of_flatPresentation_of_bootstrap04S6
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒳 ⟶ 𝒴)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳)
     (hF : IsRepresentableByAlgebraicSpaces B S hS F.hom)
     (hFprops : ∀ (V : BigFppfOver B S hS)
@@ -59,14 +61,14 @@ theorem isAlgebraicStack_of_flatPresentation_of_bootstrap04S6
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor F))
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor F))
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
          Space.IsLocallyOfFinitePresentation B S hS g))
-    (hcover : ∃ (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (hcover : ∃ (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (q : 𝒲 ⟶ 𝒴) (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom),
       IsAlgebraicStack.{u, w} B S hS 𝒲.val ∧
         HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -84,3 +86,4 @@ theorem isAlgebraicStack_of_flatPresentation_of_bootstrap04S6
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

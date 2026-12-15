@@ -24,4 +24,4 @@ index `0` along `𝔪`.
 -/
 
 add_to_stacks 0AE7
-  AlgebraicGeometry.Space.C1605.exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
+  Stacks.AlgebraicGeometry.Space.C1605.exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one

@@ -58,22 +58,24 @@ taken as data, written as `letI` in the statements, exactly as in
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
-  (ch : BaseChangeChart f g f' g') (y : Spec ch.A') (w : g' ≫ f = f' ≫ g)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+  (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g)
 
 /-- **The source identification of the cube at a chart.** On a complex `P` of
 `𝒪_{X, g' x'}`-modules,
@@ -197,3 +199,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

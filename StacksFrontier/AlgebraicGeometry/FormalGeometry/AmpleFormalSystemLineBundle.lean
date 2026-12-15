@@ -105,8 +105,8 @@ variable {X : Scheme.{u}} {Xn : ℕ → Scheme.{u}}
 /-- **Each member of a cartesian adic tower over `X` is a closed subscheme of `X`**, being the
 base change of the closed immersion `Sₙ ⟶ S`. -/
 public lemma isClosedImmersion_of_isPullback (fX : X ⟶ Spec (.of A))
-    (q : ∀ n : ℕ, Xn n ⟶ adicThickening A I n) (k : ∀ n : ℕ, Xn n ⟶ X)
-    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (adicThickeningι A I n)) (n : ℕ) :
+    (q : ∀ n : ℕ, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (k : ∀ n : ℕ, Xn n ⟶ X)
+    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n)) (n : ℕ) :
     IsClosedImmersion (k n) :=
   MorphismProperty.of_isPullback (hkcart n).flip
     (Stacks.AmpleFormalSystemSections.isClosedImmersion_adicThickeningι A I n)
@@ -115,9 +115,9 @@ public lemma isClosedImmersion_of_isPullback (fX : X ⟶ Spec (.of A))
 Noetherian because `fX` is locally of finite type over the Noetherian ring `A`, and `Xₙ` is a
 closed subscheme of `X`. -/
 public lemma isLocallyNoetherian_of_isPullback [IsNoetherianRing A] (fX : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType fX] (q : ∀ n : ℕ, Xn n ⟶ adicThickening A I n)
+    [LocallyOfFiniteType fX] (q : ∀ n : ℕ, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (k : ∀ n : ℕ, Xn n ⟶ X)
-    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (adicThickeningι A I n)) (n : ℕ) :
+    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n)) (n : ℕ) :
     IsLocallyNoetherian (Xn n) :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
   have := isClosedImmersion_of_isPullback A I fX q k hkcart n
@@ -131,9 +131,9 @@ isomorphism. -/
 public lemma isInvertibleModule_of_iso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (h : IsInvertibleModule Y M) : IsInvertibleModule Y N :=
   (Stacks.InvertibleRankOneScheme.isInvertibleModule_iff_isFiniteLocallyFreeOfRank_one Y N).mpr
-    ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff N 1).mp
-      (Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
-        ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).mpr
+    ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff N 1).mp
+      (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
+        ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).mpr
           ((Stacks.InvertibleRankOneScheme.isInvertibleModule_iff_isFiniteLocallyFreeOfRank_one
             Y M).mp h))))
 
@@ -176,15 +176,15 @@ a morphism in `Stacks.CoherentTower.ModuleSystem`, which is what essential surje
 produces. -/
 public theorem exists_coherent_of_restriction_isEquivalence [IsNoetherianRing A]
     (fX : X ⟶ Spec (.of A)) [IsProper fX]
-    (q : ∀ n : ℕ, Xn n ⟶ adicThickening A I n) (i : ∀ n : ℕ, Xn n ⟶ Xn (n + 1))
+    (q : ∀ n : ℕ, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (i : ∀ n : ℕ, Xn n ⟶ Xn (n + 1))
     (k : ∀ n : ℕ, Xn n ⟶ X) (hk : ∀ n : ℕ, i n ≫ k (n + 1) = k n)
-    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (adicThickeningι A I n))
+    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n))
     (L : ∀ n : ℕ, (Xn n).Modules) (hL : ∀ n : ℕ, IsInvertibleModule (Xn n) (L n))
     (φ : ∀ n : ℕ, (Scheme.Modules.pullback (i n)).obj (L (n + 1)) ≅ L n)
     (hequiv : letI : ∀ n : ℕ, IsLocallyNoetherian (Xn n) :=
         fun n => isLocallyNoetherian_of_isPullback A I fX q k hkcart n
       (restriction i k hk).IsEquivalence) :
-    ∃ M : X.Modules, _root_.SheafOfModules.IsCoherent.{u} M ∧
+    ∃ M : X.Modules, Root.SheafOfModules.IsCoherent.{u} M ∧
       ∃ e : ∀ n : ℕ, L n ≅ (Scheme.Modules.pullback (k n)).obj M,
         ∀ n : ℕ, (φ n).hom ≫ (e n).hom =
           (Scheme.Modules.pullback (i n)).map (e (n + 1)).hom ≫
@@ -231,15 +231,15 @@ Three hypotheses carry what is not available in this library.
 The last two speak only of `X` and the tower, with no reference to the system `(ℒₙ, φₙ)`. -/
 public theorem exists_isAmple_of_restriction_isEquivalence [IsNoetherianRing A]
     (fX : X ⟶ Spec (.of A)) [IsProper fX]
-    (q : ∀ n : ℕ, Xn n ⟶ adicThickening A I n) (i : ∀ n : ℕ, Xn n ⟶ Xn (n + 1))
+    (q : ∀ n : ℕ, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (i : ∀ n : ℕ, Xn n ⟶ Xn (n + 1))
     (k : ∀ n : ℕ, Xn n ⟶ X) (hk : ∀ n : ℕ, i n ≫ k (n + 1) = k n)
-    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (adicThickeningι A I n))
+    (hkcart : ∀ n : ℕ, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n))
     (L : ∀ n : ℕ, (Xn n).Modules) (hL : ∀ n : ℕ, IsInvertibleModule (Xn n) (L n))
     (φ : ∀ n : ℕ, (Scheme.Modules.pullback (i n)).obj (L (n + 1)) ≅ L n)
     (hequiv : letI : ∀ n : ℕ, IsLocallyNoetherian (Xn n) :=
         fun n => isLocallyNoetherian_of_isPullback A I fX q k hkcart n
       (restriction i k hk).IsEquivalence)
-    (hinvertible : ∀ M : X.Modules, _root_.SheafOfModules.IsCoherent.{u} M →
+    (hinvertible : ∀ M : X.Modules, Root.SheafOfModules.IsCoherent.{u} M →
       (∀ n : ℕ, IsInvertibleModule (Xn n) ((Scheme.Modules.pullback (k n)).obj M)) →
       IsInvertibleModule X M)
     (hample : ∀ (M : X.Modules) (hM : IsInvertibleModule X M),

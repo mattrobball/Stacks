@@ -25,11 +25,13 @@ site therefore has exactly one morphism to the algebraic space it represents; th
   at most one morphism to the presheaf represented by it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,3 +70,4 @@ instance subsingleton_hom_schemeSpace_siteBase
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

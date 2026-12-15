@@ -26,22 +26,24 @@ finite type.
 * [Stacks Project, Tag 093Q](https://stacks.math.columbia.edu/tag/093Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u r
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **A locally constant sheaf of finite type on the small pro-étale site is constructible**:
 every affine open is its own single stratum, on which the inverse image is locally constant of
 finite type. -/
-theorem isConstructibleModuleSheaf'_of_isFiniteTypeLocallyConstant {X : Scheme.{u}} {Λ : Type v}
+theorem isConstructibleModuleSheaf'_of_isFiniteTypeLocallyConstant {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type v}
     [CommRing Λ] [IsNoetherianRing Λ]
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology X) Λ G) :
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ G) :
     IsConstructibleModuleSheaf'.{u, v, w} X Λ G := fun U ↦
   ⟨Scheme.ConstructibleStratification.single X U.val, fun _ ↦
     isFiniteTypeLocallyConstantModuleSheaf_proetaleModuleInverseImage U.val.ι G hG⟩
@@ -49,3 +51,4 @@ theorem isConstructibleModuleSheaf'_of_isFiniteTypeLocallyConstant {X : Scheme.{
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

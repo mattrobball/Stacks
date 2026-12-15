@@ -12,12 +12,14 @@ discrete valuation rings at maximal ideals of finite principal ideal rings.
 
 @[expose] public section
 
+namespace Stacks
 universe u₁ v₁ u₂ v₂
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open Polynomial IntermediateField
-open scoped TensorProduct
+open _root_.Polynomial _root_.IntermediateField
+open scoped _root_.TensorProduct
 
 private theorem mapIntegralClosure_surjective_of_ker_eq_span_idempotent
     {A S T : Type*} [CommRing A] [CommRing S] [CommRing T]
@@ -747,3 +749,4 @@ theorem localRingHom_injective_of_finite_of_nonZeroDivisor
       (Localization.AtPrime q) hreg)
 
 end IsDiscreteValuationRing
+end Stacks

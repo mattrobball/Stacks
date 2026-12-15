@@ -173,8 +173,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 `σ : 𝒪 ⟶ 𝒩` out of the structure sheaf, namely the inverse of the right unit constraint followed
 by left whiskering with `σ`. For `𝒩` a tensor power of an invertible module this is
 `Stacks.SheafOfModules.sectionPowerAction`. -/
-noncomputable def tensorSectionHom (F N : SheafOfModules.{w} (structureSheaf O hO))
-    (σ : SheafOfModules.unit (structureSheaf O hO) ⟶ N) :
+noncomputable def tensorSectionHom (F N : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
+    (σ : SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO) ⟶ N) :
     F ⟶ ((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩).obj F).obj N :=
   (tensorLeftFunctorObjUnitIso O hO F).inv ≫
@@ -184,22 +184,22 @@ noncomputable def tensorSectionHom (F N : SheafOfModules.{w} (structureSheaf O h
 /-- Multiplication by the power of a section represented by `t : 𝒪 ⟶ L ^⊗ n` is multiplication
 by `t` in the sense of `Stacks.InverseSection.tensorSectionHom`. -/
 theorem sectionPowerAction_eq_tensorSectionHom
-    (L : SheafOfModules.{w} (structureSheaf O hO))
+    (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
     [((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, w, w}
       ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩).flip.obj
         L).IsEquivalence]
-    (F : SheafOfModules.{w} (structureSheaf O hO)) (n : ℤ)
-    (t : SheafOfModules.unit (structureSheaf O hO) ⟶ tensorPower O hO L n) :
+    (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)) (n : ℤ)
+    (t : SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO) ⟶ tensorPower O hO L n) :
     sectionPowerAction O hO L F n t = tensorSectionHom O hO F (tensorPower O hO L n) t := rfl
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- A component of a morphism of sheaves of modules is an isomorphism of abelian groups as soon
 as it is bijective on sections. -/
 theorem isIso_toPresheaf_app_of_bijective
-    {M N : SheafOfModules.{w} (structureSheaf O hO)} (ψ : M ⟶ N) (Y : Cᵒᵖ)
+    {M N : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)} (ψ : M ⟶ N) (Y : Cᵒᵖ)
     (h : Function.Bijective fun m : M.val.obj Y => ψ.val.app Y m) :
-    IsIso (((PresheafOfModules.toPresheaf (structureSheaf O hO).obj).map
-      ((SheafOfModules.forget (structureSheaf O hO)).map ψ)).app Y) := by
+    IsIso (((PresheafOfModules.toPresheaf (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO).obj).map
+      ((SheafOfModules.forget (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)).map ψ)).app Y) := by
   rwa [← isIso_iff_of_reflects_iso _ (forget AddCommGrpCat.{w}), isIso_iff_bijective]
 
 variable (H : C' ⥤ C) [H.IsContinuous J' J] [H.IsCocontinuous J' J]
@@ -214,31 +214,31 @@ restriction at an object `Y` of the smaller site is the component of the origina
 `H.obj Y`, and isomorphy is reflected from presheaves of abelian groups through
 `PresheafOfModules.toPresheaf` and `SheafOfModules.forget`. -/
 theorem isIso_whiskerRestriction_map_of_bijective_app
-    {M N : SheafOfModules.{w} (structureSheaf O hO)} (ψ : M ⟶ N)
+    {M N : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)} (ψ : M ⟶ N)
     (h : ∀ Y : C', Function.Bijective fun m : M.val.obj (op (H.obj Y)) =>
       ψ.val.app (op (H.obj Y)) m) :
     IsIso ((whiskerRestriction (J' := J') O hO H).map ψ) := by
   have happ : ∀ Y : C'ᵒᵖ, IsIso (((PresheafOfModules.toPresheaf
-      (structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)).obj).map
+      (Stacks.SheafOfModules.TensorSheafification.structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)).obj).map
         ((SheafOfModules.forget
-          (structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H))).map
+          (Stacks.SheafOfModules.TensorSheafification.structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H))).map
             ((whiskerRestriction (J' := J') O hO H).map ψ))).app Y) := by
     intro Y
-    change IsIso (((PresheafOfModules.toPresheaf (structureSheaf O hO).obj).map
-      ((SheafOfModules.forget (structureSheaf O hO)).map ψ)).app (op (H.obj Y.unop)))
+    change IsIso (((PresheafOfModules.toPresheaf (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO).obj).map
+      ((SheafOfModules.forget (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)).map ψ)).app (op (H.obj Y.unop)))
     exact isIso_toPresheaf_app_of_bijective O hO ψ _ (h Y.unop)
   have h2 : IsIso ((PresheafOfModules.toPresheaf
-      (structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)).obj).map
+      (Stacks.SheafOfModules.TensorSheafification.structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)).obj).map
         ((SheafOfModules.forget
-          (structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H))).map
+          (Stacks.SheafOfModules.TensorSheafification.structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H))).map
             ((whiskerRestriction (J' := J') O hO H).map ψ))) := NatIso.isIso_of_isIso_app _
   have h3 : IsIso ((SheafOfModules.forget
-      (structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H))).map
+      (Stacks.SheafOfModules.TensorSheafification.structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H))).map
         ((whiskerRestriction (J' := J') O hO H).map ψ)) :=
     isIso_of_reflects_iso _ (PresheafOfModules.toPresheaf
-      (structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)).obj)
+      (Stacks.SheafOfModules.TensorSheafification.structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)).obj)
   exact isIso_of_reflects_iso _ (SheafOfModules.forget
-    (structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)))
+    (Stacks.SheafOfModules.TensorSheafification.structureSheaf (H.op ⋙ O) (whiskerStructureIsSheaf (J' := J') O hO H)))
 
 /-- **Multiplication by a morphism out of the structure sheaf that restricts to an isomorphism
 restricts to an isomorphism.** Through the comparison of restriction with the tensor product,
@@ -246,8 +246,8 @@ multiplication by `σ` becomes the identity of the restricted module tensored wi
 of `σ`, which is an isomorphism; the right unit constraint contributes another. This is the
 passage from the objectwise tensor product of sections to the sheafified tensor product. -/
 theorem isIso_whiskerRestriction_map_tensorSectionHom
-    (F N : SheafOfModules.{w} (structureSheaf O hO))
-    (σ : SheafOfModules.unit (structureSheaf O hO) ⟶ N)
+    (F N : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
+    (σ : SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO) ⟶ N)
     (hσ : IsIso ((whiskerRestriction (J' := J') O hO H).map σ)) :
     IsIso ((whiskerRestriction (J' := J') O hO H).map (tensorSectionHom O hO F N σ)) := by
   have hr : IsIso ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -264,7 +264,7 @@ theorem isIso_whiskerRestriction_map_tensorSectionHom
   let sourceTensor := Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, w, w}
     ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩
   have sourceIdentity := congrArg
-    (fun transformation => transformation.app (SheafOfModules.unit (structureSheaf O hO)))
+    (fun transformation => transformation.app (SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)))
     (sourceTensor.map_id F)
   have sourceAction :=
     (congrArg (fun morphism => morphism ≫ (sourceTensor.obj F).map σ) sourceIdentity).trans
@@ -279,12 +279,12 @@ theorem isIso_whiskerRestriction_map_tensorSectionHom
     isIso_of_comp_right (whiskerTensorSheafIso (J' := J') O hO H F N).isIso_hom
       (isIso_of_eq normalizedKey
         (isIso_comp (whiskerTensorSheafIso (J' := J') O hO H F
-          (SheafOfModules.unit (structureSheaf O hO))).isIso_hom hr))
+          (SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))).isIso_hom hr))
   exact isIso_map_comp (whiskerRestriction (J' := J') O hO H)
     (isIso_map (whiskerRestriction (J' := J') O hO H)
       (tensorLeftFunctorObjUnitIso O hO F).isIso_inv) hmap
 
-variable (L : SheafOfModules.{w} (structureSheaf O hO))
+variable (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
   [((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, w, w}
     ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩).flip.obj
       L).IsEquivalence]
@@ -302,7 +302,7 @@ theorem isIso_whiskerRestriction_map_sectionPowerHom (s : L.sections)
   | zero =>
       exact isIso_of_eq
         (((whiskerRestriction (J' := J') O hO H).map_id
-          (SheafOfModules.unit (structureSheaf O hO))).symm) (IsIso.id _)
+          (SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))).symm) (IsIso.id _)
   | succ n ih =>
       have hmid : IsIso ((whiskerRestriction (J' := J') O hO H).map
           (tensorSectionHom O hO (tensorPower O hO L n) L (L.unitHomEquiv.symm s))) :=
@@ -317,7 +317,7 @@ theorem isIso_whiskerRestriction_map_sectionPowerHom (s : L.sections)
 does**, for an arbitrary module in the first factor. -/
 theorem isIso_whiskerRestriction_map_sectionPowerAction (s : L.sections)
     (hs : IsIso ((whiskerRestriction (J' := J') O hO H).map (L.unitHomEquiv.symm s)))
-    (F : SheafOfModules.{w} (structureSheaf O hO)) (n : ℕ) :
+    (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO)) (n : ℕ) :
     IsIso ((whiskerRestriction (J' := J') O hO H).map
       (sectionPowerAction O hO L F n (sectionPowerHom O hO L s n))) :=
   isIso_whiskerRestriction_map_tensorSectionHom O hO H F _ _
@@ -329,9 +329,9 @@ section RingedSpace
 
 variable (X : RingedSpace.{u, u})
 
-variable (L : SheafOfModules.{u} (_root_.structureSheaf X.sheaf))
+variable (L : SheafOfModules.{u} (Stacks.structureSheaf X.sheaf))
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
-    (_root_.structureSheaf X.sheaf).property L]
+    (Stacks.structureSheaf X.sheaf).property L]
   [∀ x : X, IsLocalRing (X.presheaf.stalk x)]
 
 /-- **Multiplication by a global section restricts to an isomorphism on every open inside its
@@ -344,11 +344,11 @@ theorem isIso_restrict_unitHomEquiv_symm (s : L.sections) {W : Opens (X : TopCat
     (hW : W ≤ Stacks.NonvanishingTrivialize.nonvanishingOpen X L s) :
     IsIso ((whiskerRestriction
         (J' := Opens.grothendieckTopology ((Opens.toTopCat (X : TopCat)).obj W))
-        X.sheaf.obj (_root_.structureSheaf X.sheaf).property
+        X.sheaf.obj (Stacks.structureSheaf X.sheaf).property
         W.isOpenEmbedding.functor).map (L.unitHomEquiv.symm s)) := by
   refine isIso_whiskerRestriction_map_of_bijective_app X.sheaf.obj
-    (_root_.structureSheaf X.sheaf).property W.isOpenEmbedding.functor _ fun V => ?_
-  have hfun : (fun m : (SheafOfModules.unit (_root_.structureSheaf X.sheaf)).val.obj
+    (Stacks.structureSheaf X.sheaf).property W.isOpenEmbedding.functor _ fun V => ?_
+  have hfun : (fun m : (SheafOfModules.unit (Stacks.structureSheaf X.sheaf)).val.obj
       (op (W.isOpenEmbedding.functor.obj V)) =>
         (L.unitHomEquiv.symm s).val.app (op (W.isOpenEmbedding.functor.obj V)) m) =
       fun a : X.presheaf.obj (op (W.isOpenEmbedding.functor.obj V)) =>
@@ -362,7 +362,7 @@ theorem isIso_restrict_unitHomEquiv_symm (s : L.sections) {W : Opens (X : TopCat
 
 variable [((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u}
   ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ X.sheaf.obj (forget₂ CommRingCat RingCat)
-    (_root_.structureSheaf X.sheaf).property⟩).flip.obj L).IsEquivalence]
+    (Stacks.structureSheaf X.sheaf).property⟩).flip.obj L).IsEquivalence]
 
 /-- **For an arbitrary module `ℱ`, an arbitrary natural number `n` and every open `W` inside the
 nonvanishing locus of `s`, the map `Γ(W, ℱ) → Γ(W, ℱ ⊗ L ^⊗ n)`, `t ↦ t ⊗ (sⁿ)|_W`, is
@@ -373,23 +373,23 @@ open subspace `W`: multiplication by `s` restricts to an isomorphism there by
 top open of `W` is the component of the original morphism at `W`. -/
 theorem bijective_sectionPowerAction_app (s : L.sections) {W : Opens (X : TopCat)}
     (hW : W ≤ Stacks.NonvanishingTrivialize.nonvanishingOpen X L s)
-    (F : SheafOfModules.{u} (_root_.structureSheaf X.sheaf)) (n : ℕ) :
+    (F : SheafOfModules.{u} (Stacks.structureSheaf X.sheaf)) (n : ℕ) :
     Function.Bijective fun t : F.val.obj (op W) =>
-      (sectionPowerAction X.sheaf.obj (_root_.structureSheaf X.sheaf).property L F n
-        (sectionPowerHom X.sheaf.obj (_root_.structureSheaf X.sheaf).property L s n)).val.app
+      (sectionPowerAction X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L F n
+        (sectionPowerHom X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L s n)).val.app
           (op W) t := by
   have hiso : IsIso ((whiskerRestriction
       (J' := Opens.grothendieckTopology ((Opens.toTopCat (X : TopCat)).obj W))
-      X.sheaf.obj (_root_.structureSheaf X.sheaf).property W.isOpenEmbedding.functor).map
-        (sectionPowerAction X.sheaf.obj (_root_.structureSheaf X.sheaf).property L F n
-          (sectionPowerHom X.sheaf.obj (_root_.structureSheaf X.sheaf).property L s n))) :=
+      X.sheaf.obj (Stacks.structureSheaf X.sheaf).property W.isOpenEmbedding.functor).map
+        (sectionPowerAction X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L F n
+          (sectionPowerHom X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L s n))) :=
     isIso_whiskerRestriction_map_sectionPowerAction X.sheaf.obj
-      (_root_.structureSheaf X.sheaf).property W.isOpenEmbedding.functor L s
+      (Stacks.structureSheaf X.sheaf).property W.isOpenEmbedding.functor L s
       (isIso_restrict_unitHomEquiv_symm X L s hW) F n
   have hobj : Function.Bijective
       fun t : F.val.obj (op (W.isOpenEmbedding.functor.obj ⊤)) =>
-        (sectionPowerAction X.sheaf.obj (_root_.structureSheaf X.sheaf).property L F n
-          (sectionPowerHom X.sheaf.obj (_root_.structureSheaf X.sheaf).property L s n)).val.app
+        (sectionPowerAction X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L F n
+          (sectionPowerHom X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L s n)).val.app
             (op (W.isOpenEmbedding.functor.obj ⊤)) t :=
     bijective_val_app_of_isIso _ hiso
       (op (⊤ : Opens ((Opens.toTopCat (X : TopCat)).obj W)))

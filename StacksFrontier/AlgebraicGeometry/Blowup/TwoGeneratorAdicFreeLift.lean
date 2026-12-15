@@ -86,8 +86,8 @@ before this step and not after.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -101,10 +101,10 @@ namespace AlgebraicGeometry
 /-- **Global sections and their degree-zero derived functor detect the same surjections.**  The
 canonical identification `R⁰Γ(X, -) ≅ Γ(X, -)` is natural, so a morphism which `R⁰Γ(X, -)` sends
 to a surjection is sent to a surjection by `Γ(X, -)`. -/
-theorem surjective_moduleGlobalSections_map_of_surjective_rightDerivedZero {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.surjective_moduleGlobalSections_map_of_surjective_rightDerivedZero {X : Scheme.{u}}
     {M N : X.Modules} (φ : M ⟶ N)
-    (h : Function.Surjective (((moduleGlobalSections X).rightDerived 0).map φ).hom) :
-    Function.Surjective ((moduleGlobalSections X).map φ).hom := by
+    (h : Function.Surjective (((Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived 0).map φ).hom) :
+    Function.Surjective ((Stacks.AlgebraicGeometry.moduleGlobalSections X).map φ).hom := by
   intro y
   obtain ⟨z, hz⟩ := (ConcreteCategory.bijective_of_isIso
     ((Stacks.Cohomology.FormalFunctions.moduleGlobalSectionsRightDerivedZeroIso X).hom.app
@@ -122,15 +122,15 @@ theorem surjective_moduleGlobalSections_map_of_surjective_rightDerivedZero {X : 
 /-- **A morphism surjective on the sections over `⊤` is surjective on global sections.**  A
 compatible family of sections of a sheaf of modules on a scheme is determined by its value over
 `⊤`, the terminal open. -/
-theorem surjective_sectionsMap_of_surjective_moduleGlobalSections_map {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.surjective_sectionsMap_of_surjective_moduleGlobalSections_map {X : Scheme.{u}}
     {M N : X.Modules} (φ : M ⟶ N)
-    (h : Function.Surjective ((moduleGlobalSections X).map φ).hom) :
+    (h : Function.Surjective ((Stacks.AlgebraicGeometry.moduleGlobalSections X).map φ).hom) :
     Function.Surjective (SheafOfModules.sectionsMap φ) := by
   intro t
   obtain ⟨x, hx⟩ := h (Stacks.AmpleSectionConnected.sectionsEquivEvalTop X N t)
   obtain ⟨s, hs⟩ := (Stacks.AmpleSectionConnected.sectionsEquivEvalTop X M).surjective x
   exact ⟨s, (Stacks.AmpleSectionConnected.sectionsEquivEvalTop X N).injective
-    ((congrArg ((moduleGlobalSections X).map φ).hom hs).trans hx)⟩
+    ((congrArg ((Stacks.AlgebraicGeometry.moduleGlobalSections X).map φ).hom hs).trans hx)⟩
 
 end AlgebraicGeometry
 
@@ -271,7 +271,7 @@ theorem exists_epi_free_idealPowerQuotient_of_pullback_iso_free (r : ℕ)
               (idealQuotientPushforwardIso _ 1 _ (exceptionalToModification A f₁ f₂)
                   (ker_exceptionalToModification_eq_baseIdealSheaf_pow_one A f₁ f₂)).hom ≫
                 (Scheme.Modules.pushforward (exceptionalToModification A f₁ f₂)).map
-                    ((Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
+                    ((AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
                       (ULift.{u} (Fin r)) ≪≫ e.symm).hom) ≫
                   (idealQuotientPushforwardIso _ 1 G (exceptionalToModification A f₁ f₂)
                     (ker_exceptionalToModification_eq_baseIdealSheaf_pow_one A f₁ f₂)).inv := by
@@ -289,16 +289,16 @@ theorem exists_epi_free_idealPowerQuotient_of_pullback_iso_free (r : ℕ)
         (baseIdealSheaf A (centerIdeal A f₁ f₂) (modificationToBase A f₁ f₂)) 1 G :=
     idealQuotientPushforwardIso _ 1 _ (exceptionalToModification A f₁ f₂) hker ≪≫
       (Scheme.Modules.pushforward (exceptionalToModification A f₁ f₂)).mapIso
-        (Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
+        (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
           (ULift.{u} (Fin r)) ≪≫ e.symm) ≪≫
       (idealQuotientPushforwardIso _ 1 G (exceptionalToModification A f₁ f₂) hker).symm
   refine ⟨cokernel.π (C := _)
       (idealPowerMultiple (baseIdealSheaf A (centerIdeal A f₁ f₂)
         (modificationToBase A f₁ f₂)) 1 (_root_.SheafOfModules.free (ULift.{u} (Fin r)))).ι ≫
     θ.hom, epi_comp' inferInstance (⟨θ.inv, θ.inv_hom_id⟩ : SplitEpi θ.hom).epi, ?_, ?_⟩
-  · exact (Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).isIso_map_comp _ _
+  · exact (CategoryTheory.Functor.isIso_map_comp (Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)) _ _
       (isIso_pullback_map_cokernel_π_of_ker _ 1 _ (exceptionalToModification A f₁ f₂) hker)
-      ((Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).mapIso θ).isIso_hom
+      ((Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).mapIso θ).isIso_hom)
   · simp only [θ, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom]
     rfl
 
@@ -339,7 +339,7 @@ theorem exists_hom_free_isIso_near_exceptional (r : ℕ)
           (ULift.{u} (Fin r))) ⟶ G,
       IsIso ((Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).map α) ∧
         (Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).map α =
-            (Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
+            (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
               (ULift.{u} (Fin r))).hom ≫ e.inv ∧
           ∃ U : (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)).Opens,
             Set.range (exceptionalToModification A f₁ f₂).base ⊆ (U : Set _) ∧
@@ -357,7 +357,7 @@ theorem exists_hom_free_isIso_near_exceptional (r : ℕ)
       s := (idealPowerQuotient
         (baseIdealSheaf A (centerIdeal A f₁ f₂) (modificationToBase A f₁ f₂)) 1 G).freeHomEquiv β
       epi := by rwa [Equiv.symm_apply_apply] }
-  have hGroot : _root_.SheafOfModules.IsCoherent G := inferInstance
+  have hGroot : Root.SheafOfModules.IsCoherent G := inferInstance
   have hGc : Stacks.SheafOfModules.IsCoherent G :=
     ⟨hGroot.isFiniteType, hGroot.kernel_isFiniteType⟩
   have hsec : Function.Surjective (_root_.SheafOfModules.sectionsMap
@@ -366,15 +366,15 @@ theorem exists_hom_free_isIso_near_exceptional (r : ℕ)
     AlgebraicGeometry.surjective_sectionsMap_of_surjective_moduleGlobalSections_map _
       (AlgebraicGeometry.surjective_moduleGlobalSections_map_of_surjective_rightDerivedZero
         _ (surjective_adicCohomologyProj_twoGenerator A f₁ f₂ G hGc hQ 1))
-  obtain ⟨α, hα⟩ := _root_.SheafOfModules.exists_comp_eq_of_surjective_sectionsMap _ hsec β
+  obtain ⟨α, hα⟩ := SheafOfModules.exists_comp_eq_of_surjective_sectionsMap _ hsec β
   have hαe : (Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).map α =
-      (Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
+      (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
         (ULift.{u} (Fin r))).hom ≫ e.inv :=
     Stacks.Algebraization.pullback_map_eq_of_comp_cokernel_π_eq
       (baseIdealSheaf A (centerIdeal A f₁ f₂) (modificationToBase A f₁ f₂)) 1
       (exceptionalToModification A f₁ f₂)
       (ker_exceptionalToModification_eq_baseIdealSheaf_pow_one A f₁ f₂)
-      ((Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (exceptionalToModification A f₁ f₂)
         (ULift.{u} (Fin r)) ≪≫ e.symm).hom) α (hα.trans hβeq)
   have hαiso : IsIso ((Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).map α) := by
     rw [hαe]

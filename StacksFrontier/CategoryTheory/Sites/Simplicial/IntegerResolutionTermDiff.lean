@@ -44,9 +44,10 @@ the two computations omitted in the proof of Stacks 0D9K.
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.BrutalPostnikov
 open scoped Simplicial
 
@@ -165,3 +166,4 @@ end Derived
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

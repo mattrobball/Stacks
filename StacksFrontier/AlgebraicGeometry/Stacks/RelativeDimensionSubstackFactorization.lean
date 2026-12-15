@@ -31,15 +31,17 @@ relative dimension of Stacks 0DRL of `f` is that of the factorization.
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The factorization of a 1-morphism locally of finite type through a substack is locally of
 finite type.** Its composite with the inclusion of the substack is 2-isomorphic to the given
@@ -54,7 +56,7 @@ theorem isLocallyOfFiniteType_substackFactorizationHom
   AlgebraicStacks.isLocallyOfFiniteType_of_comp B S hS (factorsThroughSubstackHom f hA hfac)
     (fullSubcategoryInclusion 𝒳 P hA)
     (AlgebraicStacks.isLocallyOfFiniteType_of_twoIso B S hS
-      (Bicategory.InducedBicategory.isoHom (factorsThroughSubstackIso f hA hfac).symm) hf)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (factorsThroughSubstackIso f hA hfac).symm) hf)
 
 /-- **The relative dimension of Stacks 0DRL is unchanged when the target is replaced by a
 monomorphic substack the 1-morphism factors through.** Let `f : 𝒯 ⟶ 𝒳` be locally of finite type
@@ -86,9 +88,10 @@ theorem relativeStackDimensionAt_substackFactorizationHom
     (factorsThroughSubstackIso f hA hfac).symm hi hf
     (isLocallyOfFiniteType_substackFactorizationHom.{u, w} B S hS f hf hA hfac)
     (AlgebraicStacks.isLocallyOfFiniteType_of_twoIso B S hS
-      (Bicategory.InducedBicategory.isoHom (factorsThroughSubstackIso f hA hfac).symm) hf)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (factorsThroughSubstackIso f hA hfac).symm) hf)
     h𝒯 h𝒵 h𝒳 t
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

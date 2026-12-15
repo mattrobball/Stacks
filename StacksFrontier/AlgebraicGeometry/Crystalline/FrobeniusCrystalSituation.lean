@@ -27,9 +27,10 @@ divided powers are the divided powers on global sections of the ideal sheaf. Con
 * [Stacks Project, Tag 07N2](https://stacks.math.columbia.edu/tag/07N2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -61,3 +62,4 @@ attribute [instance] FCrystalSituation.affine
 end Crystalline
 
 end
+end Stacks

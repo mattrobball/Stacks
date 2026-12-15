@@ -39,11 +39,13 @@ finite free modules, and finally in an arbitrary module universe by restricting 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v u₁ u₂ t
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- A finite free module over a ring is a finitely presentable object of its module category. -/
 public lemma finiteFree_isFinitelyPresentable (A : Type u) [Ring A] (n : ℕ) :
@@ -145,3 +147,4 @@ public lemma finitePresentation_isFinitelyPresentable
     (finitePresentation_isFinitelyPresentable_sameUniverse S _)
 
 end ModuleCat
+end Stacks

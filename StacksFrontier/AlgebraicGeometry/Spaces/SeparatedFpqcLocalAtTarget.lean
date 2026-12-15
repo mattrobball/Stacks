@@ -55,17 +55,19 @@ is read off.
 * [Stacks Project, Tag 0421](https://stacks.math.columbia.edu/tag/0421)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SeparationLocal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0421.** Separatedness of morphisms of algebraic spaces over `S` is local on the
 base for the fpqc topology: a morphism is separated exactly when its base change to every member
@@ -89,7 +91,7 @@ instance separated_isLocalAtTarget_fpqc :
     isClosedImmersion_isLocalAtTarget_fpqc B S hS
   let Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have : Q.RespectsIso := MorphismProperty.relative_respectsIso _
   -- The relative diagonal of `f`, as a morphism of algebraic spaces to `X ×_Y X`.
@@ -131,3 +133,4 @@ instance separated_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

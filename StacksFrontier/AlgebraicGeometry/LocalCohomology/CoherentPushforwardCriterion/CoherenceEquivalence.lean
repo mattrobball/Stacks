@@ -69,10 +69,10 @@ comparison morphism exists there — between the restrictions of `i_{x,*} 𝒪_{
 private theorem isCoherent_pushforward_pointClosure_restrict_of_isAssociatedPoint
     {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (x : U)
     (F : U.Modules) [F.IsQuasicoherent] (hx : Stacks.Divisors.IsAssociatedPoint F x)
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent)
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)))
     (V : X.Opens) [IsAffine V.toScheme] :
-    ((Scheme.Modules.pushforward (j ∣_ V)).obj
-      ((pointClosureStructureSheaf x).restrict (j ⁻¹ᵁ V).ι)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (j ∣_ V)).obj
+      ((pointClosureStructureSheaf x).restrict (j ⁻¹ᵁ V).ι))) := by
   have : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
   have : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
   have : AlgebraicGeometry.IsNoetherian V.toScheme := {}
@@ -84,7 +84,7 @@ private theorem isCoherent_pushforward_pointClosure_restrict_of_isAssociatedPoin
     isLocallyNoetherian_of_isOpenImmersion (j ⁻¹ᵁ V).ι
   have : AlgebraicGeometry.IsNoetherian (j ⁻¹ᵁ V).toScheme := {}
   have : (j ⁻¹ᵁ V).toScheme.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion (j ∣_ V)
-  have hGcoh : ((pointClosureStructureSheaf x).restrict (j ⁻¹ᵁ V).ι).IsCoherent :=
+  have hGcoh : (Root.SheafOfModules.IsCoherent ((pointClosureStructureSheaf x).restrict (j ⁻¹ᵁ V).ι)) :=
     have := isCoherent_pointClosureStructureSheaf x
     AlgebraicGeometry.Modules.isCoherent_restrict _ (j ⁻¹ᵁ V)
   have hGq : ((pointClosureStructureSheaf x).restrict (j ⁻¹ᵁ V).ι).IsQuasicoherent :=
@@ -99,9 +99,9 @@ private theorem isCoherent_pushforward_pointClosure_restrict_of_isAssociatedPoin
   · have hFq : (F.restrict (j ⁻¹ᵁ V).ι).IsQuasicoherent :=
       Scheme.Modules.isQuasicoherent_restrictFunctor (j ⁻¹ᵁ V).ι F
     have hFpush :
-        ((Scheme.Modules.pushforward (j ∣_ V)).obj (F.restrict (j ⁻¹ᵁ V).ι)).IsCoherent :=
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (j ∣_ V)).obj (F.restrict (j ⁻¹ᵁ V).ι))) :=
       have := hF
-      have : (((Scheme.Modules.pushforward j).obj F).restrict V.ι).IsCoherent :=
+      have : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).obj F).restrict V.ι)) :=
         AlgebraicGeometry.Modules.isCoherent_restrict _ V
       CoherentDevissage.isCoherent_of_iso
         (show ((Scheme.Modules.pushforward (j ∣_ V)).obj (F.restrict (j ⁻¹ᵁ V).ι)) ≅
@@ -136,8 +136,8 @@ morphism needs. -/
 theorem isCoherent_pushforward_pointClosure_of_isAssociatedPoint' {U X : Scheme.{u}}
     [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (x : U) (F : U.Modules)
     [F.IsQuasicoherent] (hx : Stacks.Divisors.IsAssociatedPoint F x)
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)).IsCoherent :=
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x))) :=
   isCoherent_pushforward_of_forall_affineOpens j _ fun V =>
     have : IsAffine (V : X.Opens).toScheme := V.property
     isCoherent_pushforward_pointClosure_restrict_of_isAssociatedPoint j x F hx hF (V : X.Opens)
@@ -152,10 +152,10 @@ equivalent:
 2. `j_* F` is coherent. -/
 @[stacks 0BJZ]
 theorem isCoherent_pushforward_iff_forall_isAssociatedPoint {U X : Scheme.{u}}
-    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [F.IsCoherent] :
+    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     (∀ x ∈ Stacks.Divisors.associatedPoints F,
-        ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)).IsCoherent) ↔
-      ((Scheme.Modules.pushforward j).obj F).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)))) ↔
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)) := by
   have : F.IsQuasicoherent := (CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
   exact ⟨isCoherent_pushforward_of_forall_isAssociatedPoint' j F,
     fun hF x hx => isCoherent_pushforward_pointClosure_of_isAssociatedPoint' j x F hx hF⟩

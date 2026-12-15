@@ -54,17 +54,19 @@ strict transform finite locally free
 * [Stacks Project, Tag 0CZA](https://stacks.math.columbia.edu/tag/0CZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The Fitting ideal sheaves of isomorphic modules agree**: an isomorphism of modules is a
 linear isomorphism on the sections over every chart, and the chartwise Fitting ideals are
@@ -102,7 +104,7 @@ private theorem nonempty_iso_pushforwardStructureModule_pullback_snd_aux
   obtain ⟨e₀⟩ := nonempty_iso_modulePushforward_modulePullback_of_isAffineHom B S hS
     (pullback.fst g ι) (pullback.snd g ι) g ι (IsPullback.of_hasPullback g ι) hg hfaff
     (SheafOfModules.unit (structureRingSheaf B S hS Ub))
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   exact ⟨(modulePushforward B S hS (pullback.snd g ι)).mapIso
       (modulePullbackUnitIso B S hS (pullback.fst g ι)).symm ≪≫ e₀⟩
 
@@ -113,7 +115,7 @@ Then `(f_Z)_*𝒪_{U ×_X Z} ≅ ι^*F` (Stacks 07U8), and so a closed subspace 
 `Fit_k(F)` (Stacks 0CZ4). -/
 theorem range_pointsMap_eq_preimage_of_definingIdealSheaf_eq_fittingIdeal
     {X Ub W : AlgebraicSpaces B S hS} (g : Ub ⟶ X) (hg : IsAffineHom B S hS g.hom)
-    (ι : W ⟶ X) (hFqc : (pushforwardStructureModule B S hS g).IsQuasicoherentOnSite)
+    (ι : W ⟶ X) (hFqc : (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureModule B S hS g)))
     (hFft : SheafOfModules.IsFiniteTypeOnSite (pushforwardStructureModule B S hS g))
     (hfaff : IsAffineHom B S hS (pullback.snd g ι).hom) (k : ℕ) (Zk : ClosedSubspaces B S hS X.obj)
     (hZk : definingIdealSheaf B S hS X Zk =
@@ -161,7 +163,7 @@ the dense open `O ⊆ X'` of points not over `|Z_{r+1}|`, together with a surjec
 free `q : Y' ⟶ X'` (the strict transform, Stacks 0D0Q, 0866, 0864) and a morphism `σ : Y' ⟶ U`
 over `X`. -/
 theorem exists_blowup_fittingStratum {X Ub : AlgebraicSpaces B S hS}
-    (hnoeth : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (g : Ub ⟶ X) (hg : IsFinite B S hS g.hom) (hgs : IsSurjective B S hS g.hom)
     (Zc : ℕ → ClosedSubspaces B S hS X.obj)
     (hZc : ∀ r, definingIdealSheaf B S hS X (Zc r) =
@@ -187,10 +189,10 @@ theorem exists_blowup_fittingStratum {X Ub : AlgebraicSpaces B S hS}
     (isLocallyOfFiniteType_of_isFinite B S hS Ub.property X.property hg) hnoeth
   have hFcoh : IsCoherent B S hS X.obj X.property F := by
     have : Fact (HasEtaleLocalProperty B S hS Ub.obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) := ⟨hUnoeth⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hUnoeth⟩
     exact isCoherent_modulePushforward_of_isFinite' B S hS g hg hnoeth _
       (isCoherent_structureSheaf B S hS Ub.obj Ub.property)
-  have hFqc : F.IsQuasicoherentOnSite := hFcoh.toIsQuasicoherentOnSite
+  have hFqc : (SheafOfModules.IsQuasicoherentOnSite F) := hFcoh.toIsQuasicoherentOnSite
   have := SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite F hFcoh.toIsCoherentOnSite
   have hFft : SheafOfModules.IsFiniteTypeOnSite F := inferInstance
   -- the closed subspace `Z_r`
@@ -208,16 +210,16 @@ theorem exists_blowup_fittingStratum {X Ub : AlgebraicSpaces B S hS}
   have hf : IsFinite B S hS f.hom :=
     isFinite_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq) hg
   have hfaff : IsAffineHom B S hS f.hom := hf.isAffineHom
-  have hUknoeth := isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (pullback g
+  have hUknoeth := isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (Limits.pullback g
       ι).property Bsp.property f.hom
-    (isLocallyOfFiniteType_of_isFinite B S hS (pullback g ι).property Bsp.property hf) hBnoeth
+    (isLocallyOfFiniteType_of_isFinite B S hS (Limits.pullback g ι).property Bsp.property hf) hBnoeth
   set Fk := pushforwardStructureModule B S hS f with hFkdef
   have hFkcoh : IsCoherent B S hS Bsp.obj Bsp.property Fk := by
-    have : Fact (HasEtaleLocalProperty B S hS (pullback g ι).obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) := ⟨hUknoeth⟩
+    have : Fact (HasEtaleLocalProperty B S hS (Limits.pullback g ι).obj
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hUknoeth⟩
     exact isCoherent_modulePushforward_of_isFinite' B S hS f hf hBnoeth _
-      (isCoherent_structureSheaf B S hS (pullback g ι).obj (pullback g ι).property)
-  have hFkqc : Fk.IsQuasicoherentOnSite := hFkcoh.toIsQuasicoherentOnSite
+      (isCoherent_structureSheaf B S hS (Limits.pullback g ι).obj (Limits.pullback g ι).property)
+  have hFkqc : (SheafOfModules.IsQuasicoherentOnSite Fk) := hFkcoh.toIsQuasicoherentOnSite
   have hFkfp := SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite Fk
     hFkcoh.toIsCoherentOnSite
   have hFkft : SheafOfModules.IsFiniteTypeOnSite Fk := inferInstance
@@ -290,7 +292,7 @@ theorem exists_blowup_fittingStratum {X Ub : AlgebraicSpaces B S hS}
       hflf.isFiniteLocallyFree
     refine (isFiniteLocallyFree_presheaf_iff_isFiniteLocallyFree B S hS q).1 ?_
     have : (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf.RespectsIso := inferInstance
     exact MorphismProperty.RespectsIso.postcomp _ tb.hom (ιst ≫ g').hom h0
   set σ := ιst ≫ strictTransformPullbackToSource B S hS (f ≫ 𝟙 Bsp) b ≫ pullback.fst g ι
@@ -414,3 +416,4 @@ theorem exists_blowup_fittingStratum {X Ub : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

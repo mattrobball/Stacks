@@ -37,15 +37,17 @@ being the naturality `AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap`.
 * [Stacks Project, Tag 05UA](https://stacks.math.columbia.edu/tag/05UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Relative flatness at a point passes to every generalization of that point.** If a
 quasi-coherent `𝒪_X`-module is flat over `S` at `x`, then it is flat over `S` at every point `w`
@@ -57,7 +59,7 @@ maximal ideal (`Stacks.StalkSpecialization.isLocalization_atPrime_stalk_of_speci
 which flatness of an `𝒪_{S, f w}`-module is the same condition as flatness over `𝒪_{S, f x}` by
 `Module.flat_iff_of_isLocalization`. -/
 @[ega "IV 19.7.5" "more general"]
-theorem isFlatOverAt_of_specializes_acrossFibres {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem isFlatOverAt_of_specializes_acrossFibres {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     [F.IsQuasicoherent] {x w : X} (h : w ⤳ x)
     (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
     IsFlatOverAt f.toLRSHom.toShHom F w := by
@@ -83,7 +85,7 @@ theorem isFlatOverAt_of_specializes_acrossFibres {X S : Scheme.{u}} (f : X ⟶ S
     Module.Flat.of_isLocalizedModule_of_tower T g
   let : Algebra (S.presheaf.stalk (f.base x)) (S.presheaf.stalk (f.base w)) :=
     (S.presheaf.stalkSpecializes (f.base.hom.map_specializes h)).hom.toAlgebra
-  have hnat := Scheme.Hom.stalkSpecializes_stalkMap f w x h
+  have hnat := AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap f w x h
   have : IsScalarTower (S.presheaf.stalk (f.base x)) (S.presheaf.stalk (f.base w))
       (F.presheaf.stalk w) := by
     refine IsScalarTower.of_algebraMap_smul fun r m => ?_
@@ -107,3 +109,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

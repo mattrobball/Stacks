@@ -25,9 +25,10 @@ negation is the inverse pair.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
 open Stacks.Cohomology.Torsors.Generators
 open Stacks.SheafOfModules (IsInvertible)
@@ -35,33 +36,34 @@ open Stacks.SheafOfModules (IsInvertible)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The unit pair at the unit `1` is a unit for the tensor product of isomorphism classes of
 pairs.** -/
-theorem tensorPairClass_unitPair (S : Scheme.{u}) (n : ℕ) (x : PairClasses S n) :
+theorem tensorPairClass_unitPair (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (x : PairClasses S n) :
     tensorPairClass S n x (pairClass (unitPair S n 1)) = x :=
   Quotient.inductionOn x fun P ↦ (pairClass_eq_iff _ _).2 ⟨pairIsoTensorPairUnit P⟩
 
 /-- Addition of isomorphism classes of pairs: the tensor product of the pairs. -/
-instance instAddPairClasses (S : Scheme.{u}) (n : ℕ) : Add (PairClasses S n) :=
+instance instAddPairClasses (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : Add (PairClasses S n) :=
   ⟨tensorPairClass S n⟩
 
 /-- The zero isomorphism class of pairs: the structure sheaf with its canonical
 trivialization. -/
-instance instZeroPairClasses (S : Scheme.{u}) (n : ℕ) : Zero (PairClasses S n) :=
+instance instZeroPairClasses (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : Zero (PairClasses S n) :=
   ⟨pairClass (unitPair S n 1)⟩
 
 /-- Negation of isomorphism classes of pairs: the class inverse to a given class under the
 tensor product of pairs. -/
-instance instNegPairClasses (S : Scheme.{u}) (n : ℕ) : Neg (PairClasses S n) :=
+instance instNegPairClasses (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : Neg (PairClasses S n) :=
   ⟨fun x ↦ (exists_tensorPairClass_eq_unitPair S n x).choose⟩
 
 /-- **Addition of isomorphism classes of pairs is the tensor product of the pairs.** -/
-theorem pairClass_add (S : Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
+theorem pairClass_add (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
     pairClass P + pairClass Q = pairClass (tensorPair S n P Q) := rfl
 
 /-- **The zero of the isomorphism classes of pairs is the unit pair at the unit `1`.** -/
-theorem pairClasses_zero (S : Scheme.{u}) (n : ℕ) :
+theorem pairClasses_zero (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     (0 : PairClasses S n) = pairClass (unitPair S n 1) := rfl
 
 /-- **The isomorphism classes of pairs form an abelian group.** The
@@ -71,7 +73,7 @@ trivialization, and the negation is the inverse pair. -/
 addition the tensor product of pairs, zero the structure sheaf with its canonical \
 trivialization, and negation the inverse pair; this is the group the tag identifies with H^1 of \
 the roots of unity, but the identification itself is not stated here"]
-instance instAddCommGroupPairClasses (S : Scheme.{u}) (n : ℕ) :
+instance instAddCommGroupPairClasses (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     AddCommGroup (PairClasses S n) :=
   { AddGroup.ofLeftAxioms (tensorPairClass_assoc S n)
       (fun x ↦ (tensorPairClass_comm S n _ x).trans (tensorPairClass_unitPair S n x))
@@ -79,10 +81,11 @@ instance instAddCommGroupPairClasses (S : Scheme.{u}) (n : ℕ) :
     add_comm := tensorPairClass_comm S n }
 
 /-- **The negation of the class of a pair is the class of its inverse pair.** -/
-theorem neg_pairClass (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) :
+theorem neg_pairClass (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) :
     -(pairClass P) = pairClass (inversePair S n P) :=
   neg_eq_of_add_eq_zero_left ((pairClass_eq_iff _ _).2 ⟨pairIsoTensorPairInverse P⟩)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,10 +45,11 @@ the given one only propositionally; `compHomSubmodule` presents a piece for that
 * [Stacks Project, Tag 01TP](https://stacks.math.columbia.edu/tag/01TP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.HomogeneousLocalization
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u
 
@@ -105,6 +106,7 @@ private theorem flat_compHomSubmodule {R B : Type u} [CommRing R] [CommRing B] [
   exact Module.Flat.of_linearEquiv e
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry.Proj
 
 variable {R B : Type u} [CommRing R] [CommRing B] [Algebra R B]
   (𝒢 : ℕ → Submodule R B) [GradedAlgebra 𝒢]
@@ -121,7 +123,7 @@ private theorem toGradeZero_eq :
 theorem flat_toSpecZero_comp_algebraMap (hflat : ∀ d, Module.Flat R (𝒢 d)) :
     Flat (Proj.toSpecZero 𝒢 ≫ Spec.map (CommRingCat.ofHom (algebraMap R ↥(𝒢 0)))) := by
   refine flat_toSpecZero_comp_of_flat_away_forall 𝒢 _ fun m f => ?_
-  have h := Away.flat_fromZeroRingHom_comp 𝒢 (SetLike.algebraMap_mem_graded 𝒢) (a :=
+  have h := HomogeneousLocalization.Away.flat_fromZeroRingHom_comp 𝒢 (SetLike.algebraMap_mem_graded 𝒢) (a :=
       (f : B)) f.property 0
     (fun n _ => by rw [toSubmodules_eq]; exact hflat _)
   rwa [toGradeZero_eq] at h
@@ -129,7 +131,7 @@ theorem flat_toSpecZero_comp_algebraMap (hflat : ∀ d, Module.Flat R (𝒢 d)) 
 /-- **`Proj 𝒢` is of finite presentation over `Spec R`** when `B` is a finitely presented
 `R`-algebra. -/
 theorem finitePresentation_toSpecZero_comp_algebraMap [Algebra.FinitePresentation R B] :
-    _root_.AlgebraicGeometry.FinitePresentation
+    FinitePresentation
       (Proj.toSpecZero 𝒢 ≫ Spec.map (CommRingCat.ofHom (algebraMap R ↥(𝒢 0)))) := by
   have : Algebra.FiniteType (𝒢 0) B :=
     Algebra.FiniteType.of_restrictScalars_finiteType R (𝒢 0) B
@@ -187,20 +189,20 @@ graded piece of `𝒢` is a flat `R`-module: they are the degree-zero part of th
 localization, a direct limit of graded pieces. -/
 theorem flat_twistSections (hflat : ∀ d, Module.Flat R (𝒢 d)) {f : B} {d : ℕ} (hf : f ∈ 𝒢 d)
     (hd : 0 < d) (t : ℤ) :
-    let T : (Proj 𝒢).Modules := twistingSheaf 𝒢 t
+    let T : (AlgebraicGeometry.Proj 𝒢).Modules := ProjectiveSpectrum.Proj.twistingSheaf 𝒢 t
     letI : Module R Γ(T, Proj.basicOpen 𝒢 f) :=
       Module.compHom _ ((Proj.awayToSection 𝒢 f).hom.comp
         ((fromZeroRingHom 𝒢 (Submonoid.powers f)).comp (algebraMap R ↥(𝒢 0))))
     Module.Flat R Γ(T, Proj.basicOpen 𝒢 f) := by
-  let T : (Proj 𝒢).Modules := twistingSheaf 𝒢 t
+  let T : (AlgebraicGeometry.Proj 𝒢).Modules := ProjectiveSpectrum.Proj.twistingSheaf 𝒢 t
   let φ : R →+* Away 𝒢 f := (fromZeroRingHom 𝒢 (Submonoid.powers f)).comp (algebraMap R ↥(𝒢 0))
   let _ : Module R Γ(T, Proj.basicOpen 𝒢 f) :=
     Module.compHom _ ((Proj.awayToSection 𝒢 f).hom.comp φ)
-  let _ : Module R (GradedModuleDegreeZeroLocalization 𝒢 (twistGrading 𝒢 t) f) :=
+  let _ : Module R (GradedModuleDegreeZeroLocalization 𝒢 (ProjectiveSpectrum.Proj.twistGrading 𝒢 t) f) :=
     Module.compHom _ φ
-  let e := associatedModuleSheafStandardOpenEquiv 𝒢 (twistGrading 𝒢 t) hf hd
+  let e := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒢 (ProjectiveSpectrum.Proj.twistGrading 𝒢 t) hf hd
   let eR : Γ(T, Proj.basicOpen 𝒢 f) ≃ₗ[R]
-      GradedModuleDegreeZeroLocalization 𝒢 (twistGrading 𝒢 t) f :=
+      GradedModuleDegreeZeroLocalization 𝒢 (ProjectiveSpectrum.Proj.twistGrading 𝒢 t) f :=
     { e.toAddEquiv with map_smul' := fun r x => e.map_smul (φ r) x }
   refine (Module.Flat.equiv_iff eR).mpr ?_
   let K : ℕ := t.natAbs
@@ -210,14 +212,14 @@ theorem flat_twistSections (hflat : ∀ d, Module.Flat R (𝒢 d)) {f : B} {d : 
   let j : ℕ → ℕ := fun i => ((((K + i) * d : ℕ) : ℤ) + t).toNat
   have hψ : ∀ r, ((algebraMap (𝒢 0) B).comp (algebraMap R (𝒢 0))) r = algebraMap R B r :=
     fun _ => rfl
-  refine flat_degreeZeroLocalization 𝒢 (twistGrading 𝒢 t) (algebraMap R (𝒢 0)) hf K
+  refine ProjectiveSpectrum.Proj.flat_degreeZeroLocalization 𝒢 (ProjectiveSpectrum.Proj.twistGrading 𝒢 t) (algebraMap R (𝒢 0)) hf K
     (fun i => compHomSubmodule _ hψ (𝒢 (j i))) ?_ ?_
   · intro i x
     have hdeg : (K + i) • (d : ℤ) + t = ((j i : ℕ) : ℤ) := by
       rw [Int.toNat_of_nonneg (hbound i)]
       push_cast
       ring
-    rw [twistGrading_apply, hdeg, integerGrading_natCast]
+    rw [ProjectiveSpectrum.Proj.twistGrading_apply, hdeg, ProjectiveSpectrum.Proj.integerGrading_natCast]
     exact Iff.rfl
   · intro i
     have := hflat (j i)
@@ -229,16 +231,16 @@ theorem flat_twistSections (hflat : ∀ d, Module.Flat R (𝒢 d)) {f : B} {d : 
 theorem isFlatOver_twistingSheaf (hflat : ∀ d, Module.Flat R (𝒢 d)) (t : ℤ) :
     IsFlatOver
       (Proj.toSpecZero 𝒢 ≫ Spec.map (CommRingCat.ofHom (algebraMap R ↥(𝒢 0)))).toLRSHom.toShHom
-      (twistingSheaf 𝒢 t) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒢 t) := by
   classical
   let p := Proj.toSpecZero 𝒢 ≫ Spec.map (CommRingCat.ofHom (algebraMap R ↥(𝒢 0)))
-  let F : (Proj 𝒢).Modules := twistingSheaf 𝒢 t
+  let F : (AlgebraicGeometry.Proj 𝒢).Modules := ProjectiveSpectrum.Proj.twistingSheaf 𝒢 t
   have : F.IsQuasicoherent :=
-    (inferInstance : SheafOfModules.IsQuasicoherent.{u, u, u} (twistingSheaf 𝒢 t))
+    (inferInstance : SheafOfModules.IsQuasicoherent.{u, u, u} (ProjectiveSpectrum.Proj.twistingSheaf 𝒢 t))
   refine ((isFlatOver_tfae p F).out 4 1).mp ?_
   refine ⟨PUnit, fun _ => ⊤, TopologicalSpace.IsOpenCover.mk (iSup_const), fun _ =>
     isAffineOpen_top _, fun _ => ?_⟩
-  let V : (Σ m : ℕ+, 𝒢 (m : ℕ)) → (Proj 𝒢).Opens := fun i => Proj.basicOpen 𝒢 (i.2 : B)
+  let V : (Σ m : ℕ+, 𝒢 (m : ℕ)) → (AlgebraicGeometry.Proj 𝒢).Opens := fun i => Proj.basicOpen 𝒢 (i.2 : B)
   refine ⟨_, V, ?_, fun i => Proj.isAffineOpen_basicOpen 𝒢 _ i.2.property i.1.property, fun i => ?_⟩
   · rw [iSup_basicOpen_homogeneous_eq_top]
     rfl
@@ -255,3 +257,4 @@ theorem isFlatOver_twistingSheaf (hflat : ∀ d, Module.Flat R (𝒢 d)) (t : �
 end AlgebraicGeometry.Proj
 
 end
+end Stacks

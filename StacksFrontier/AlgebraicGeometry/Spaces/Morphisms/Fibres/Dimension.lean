@@ -53,18 +53,20 @@ local dimension of a fibre; it is stated in the `AlgebraicGeometry` namespace ra
 * [Stacks Project, Tag 0D4M](https://stacks.math.columbia.edu/tag/0D4M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre of a morphism to the spectrum of a field is the whole source, so the local
 dimension of a fibre coincides with the local dimension of the source. -/
 theorem topologicalKrullDimAt_fiber_eq_of_field {k : Type u} [Field k]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) (x : U) :
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of k)) (x : U) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = topologicalKrullDimAt U x := by
   let s : Set U := f ⁻¹' {f x}
   have hs : s = Set.univ := by
@@ -75,7 +77,7 @@ theorem topologicalKrullDimAt_fiber_eq_of_field {k : Type u} [Field k]
   let e₁ := f.fiberHomeo (f x)
   let e₂ : ↥s ≃ₜ U := (Homeomorph.setCongr hs).trans (Homeomorph.Set.univ U)
   let e : f.fiber (f x) ≃ₜ U := e₁.trans e₂
-  have hfi : e₁ (f.asFiber x) = ⟨x, hxs⟩ := Subtype.ext (Scheme.Hom.fiberι_asFiber f x)
+  have hfi : e₁ (f.asFiber x) = ⟨x, hxs⟩ := Subtype.ext (AlgebraicGeometry.Scheme.Hom.fiberι_asFiber f x)
   have hp : e (f.asFiber x) = x := by
     dsimp [e, e₂]
     rw [hfi]
@@ -86,7 +88,7 @@ theorem topologicalKrullDimAt_fiber_eq_of_field {k : Type u} [Field k]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is étale: composing with it is an
 isomorphism of arrows, and the étale property of a relatively representable morphism is
@@ -94,13 +96,13 @@ invariant under isomorphism of arrows. -/
 theorem isEtale_of_iso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) :
     IsEtale B S hS e.hom := by
   intro U φ hφ
-  have : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact ((MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))).arrow_mk_iso_iff
       (Arrow.isoMk (Iso.refl (yoneda.obj U)) e
         (Category.id_comp (φ ≫ e.hom)))).mp hφ
@@ -208,3 +210,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

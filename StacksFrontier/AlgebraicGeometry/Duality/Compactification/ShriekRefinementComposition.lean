@@ -80,7 +80,7 @@ isomorphisms.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -140,19 +140,19 @@ theorem alphaIso_comp
     (bg : Cg ⋙ Rj ⟶ Rk ⋙ I) (bh : Ch ⋙ Rk ⟶ Rl ⋙ I) (bgh : Cgh ⋙ Rj ⟶ Rl ⋙ I)
     [IsIso (Functor.whiskerLeft (W ⋙ Ak) bg)] [IsIso (Functor.whiskerLeft (W ⋙ Al) bh)]
     [IsIso (Functor.whiskerLeft (W ⋙ Al) bgh)]
-    (hE : Egh = Eg ≪≫ isoWhiskerRight Eh Cg ≪≫ associator Al Ch Cg ≪≫
+    (hE : Egh = Eg ≪≫ isoWhiskerRight Eh Cg ≪≫ Functor.associator Al Ch Cg ≪≫
       isoWhiskerLeft Al Phi.symm)
-    (hb : bgh = Functor.whiskerRight Phi.hom Rj ≫ (associator Ch Cg Rj).hom ≫
-      Functor.whiskerLeft Ch bg ≫ (associator Ch Rk I).inv ≫ Functor.whiskerRight bh I ≫
-        (associator Rl I I).hom ≫
+    (hb : bgh = Functor.whiskerRight Phi.hom Rj ≫ (Functor.associator Ch Cg Rj).hom ≫
+      Functor.whiskerLeft Ch bg ≫ (Functor.associator Ch Rk I).inv ≫ Functor.whiskerRight bh I ≫
+        (Functor.associator Rl I I).hom ≫
           Functor.whiskerLeft Rl (Functor.whiskerLeft I u.hom ≫ (rightUnitor I).hom)) :
-    isoWhiskerRight (isoWhiskerLeft W Egh) Rj ≪≫ associator (W ⋙ Al) Cgh Rj ≪≫
+    isoWhiskerRight (isoWhiskerLeft W Egh) Rj ≪≫ Functor.associator (W ⋙ Al) Cgh Rj ≪≫
           asIso (Functor.whiskerLeft (W ⋙ Al) bgh) ≪≫
         isoWhiskerLeft (W ⋙ Al) (isoWhiskerLeft Rl u ≪≫ rightUnitor Rl) =
-      (isoWhiskerRight (isoWhiskerLeft W Eg) Rj ≪≫ associator (W ⋙ Ak) Cg Rj ≪≫
+      (isoWhiskerRight (isoWhiskerLeft W Eg) Rj ≪≫ Functor.associator (W ⋙ Ak) Cg Rj ≪≫
             asIso (Functor.whiskerLeft (W ⋙ Ak) bg) ≪≫
           isoWhiskerLeft (W ⋙ Ak) (isoWhiskerLeft Rk u ≪≫ rightUnitor Rk)) ≪≫
-        (isoWhiskerRight (isoWhiskerLeft W Eh) Rk ≪≫ associator (W ⋙ Al) Ch Rk ≪≫
+        (isoWhiskerRight (isoWhiskerLeft W Eh) Rk ≪≫ Functor.associator (W ⋙ Al) Ch Rk ≪≫
             asIso (Functor.whiskerLeft (W ⋙ Al) bh) ≪≫
           isoWhiskerLeft (W ⋙ Al) (isoWhiskerLeft Rl u ≪≫ rightUnitor Rl)) := by
   have hE' : ∀ K, Egh.hom.app K =
@@ -336,7 +336,7 @@ theorem twistedInverseImageCongrCompIso_comp (e₁ : G ≫ b = p) (e₂ : H ≫ 
           twistedInverseImageCompIso G b hG hb hGb) ≪≫
         isoWhiskerRight (twistedInverseImageCongrIso hb hHc e₂.symm ≪≫
             twistedInverseImageCompIso H c hH hc hHc) (twistedInverseImage G hG) ≪≫
-          associator (twistedInverseImage c hc) (twistedInverseImage H hH)
+          Functor.associator (twistedInverseImage c hc) (twistedInverseImage H hH)
               (twistedInverseImage G hG) ≪≫
             isoWhiskerLeft (twistedInverseImage c hc)
               (twistedInverseImageCompIso G H hG hH hGH).symm := by
@@ -358,13 +358,13 @@ over a Noetherian base, from
 
 section Inputs
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k l : CompactificationOf (Over.mk f.left)}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 /-- [Stacks, Tag 08D5] part (1) for the structure morphism of a compactification. -/
-theorem isQuasicoherentPush_toBase (j : CompactificationOf (Over.mk f.left)) :
+theorem isQuasicoherentPush_toBase (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     ∀ (K : quasiCoherentDerivedCategory j.space) (i : ℤ),
       ((DerivedCategory.homologyFunctor Y.left.Modules i).obj
         ((derivedPushforward j.toBase).obj K.obj)).IsQuasicoherent :=
@@ -406,23 +406,23 @@ theorem isQuasicoherentPush_homMap_comp_comp_toBase (g : j ⟶ k) (h : k ⟶ l) 
   isQuasicoherent_homology_derivedPushforward_of_qcqs (Hom.map g ≫ Hom.map h ≫ l.toBase)
 
 /-- [Stacks, Tag 0A9E] for the structure morphism of a compactification. -/
-theorem isLeftAdjointPush_toBase (j : CompactificationOf (Over.mk f.left)) :
+theorem isLeftAdjointPush_toBase (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     (quasiCoherentDerivedPushforward j.toBase (isQuasicoherentPush_toBase f j)).IsLeftAdjoint :=
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward j.toBase
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward j.toBase
 
 /-- [Stacks, Tag 0A9E] for the morphism of ambient schemes of a morphism of compactifications. -/
 theorem isLeftAdjointPush_homMap (g : j ⟶ k) :
     (quasiCoherentDerivedPushforward (Hom.map g)
       (isQuasicoherentPush_homMap f g)).IsLeftAdjoint :=
   let := isProper_homMap g
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g)
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g)
 
 /-- [Stacks, Tag 0A9E] for `G ≫ k.toBase`. -/
 theorem isLeftAdjointPush_homMap_comp_toBase (g : j ⟶ k) :
     (quasiCoherentDerivedPushforward (Hom.map g ≫ k.toBase)
       (isQuasicoherentPush_homMap_comp_toBase f g)).IsLeftAdjoint :=
   let := isProper_homMap g
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g ≫ k.toBase)
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g ≫ k.toBase)
 
 /-- [Stacks, Tag 0A9E] for `G ≫ H`. -/
 theorem isLeftAdjointPush_homMap_comp (g : j ⟶ k) (h : k ⟶ l) :
@@ -430,7 +430,7 @@ theorem isLeftAdjointPush_homMap_comp (g : j ⟶ k) (h : k ⟶ l) :
       (isQuasicoherentPush_homMap_comp f g h)).IsLeftAdjoint :=
   let := isProper_homMap g
   let := isProper_homMap h
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g ≫ Hom.map h)
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g ≫ Hom.map h)
 
 /-- [Stacks, Tag 0A9E] for `G ≫ H ≫ l.toBase`. -/
 theorem isLeftAdjointPush_homMap_comp_comp_toBase (g : j ⟶ k) (h : k ⟶ l) :
@@ -438,7 +438,7 @@ theorem isLeftAdjointPush_homMap_comp_comp_toBase (g : j ⟶ k) (h : k ⟶ l) :
       (isQuasicoherentPush_homMap_comp_comp_toBase f g h)).IsLeftAdjoint :=
   let := isProper_homMap g
   let := isProper_homMap h
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g ≫ Hom.map h ≫ l.toBase)
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Hom.map g ≫ Hom.map h ≫ l.toBase)
 
 end Inputs
 
@@ -492,16 +492,16 @@ theorem twistedInverseImageBaseChangeMap_comp :
     twistedInverseImageBaseChangeMap ij (𝟙 Xs) (G ≫ H) il hij hGH hid hil sqr =
       Functor.whiskerRight (twistedInverseImageCompIso G H hG hH hGH).hom
           (quasiCoherentDerivedPullback' ij) ≫
-        (associator (twistedInverseImage H hH) (twistedInverseImage G hG)
+        (Functor.associator (twistedInverseImage H hH) (twistedInverseImage G hG)
             (quasiCoherentDerivedPullback' ij)).hom ≫
           Functor.whiskerLeft (twistedInverseImage H hH)
               (twistedInverseImageBaseChangeMap ij (𝟙 Xs) G ik hij hG hid hik sq₁) ≫
-            (associator (twistedInverseImage H hH) (quasiCoherentDerivedPullback' ik)
+            (Functor.associator (twistedInverseImage H hH) (quasiCoherentDerivedPullback' ik)
                 (twistedInverseImage (𝟙 Xs) hid)).inv ≫
               Functor.whiskerRight
                   (twistedInverseImageBaseChangeMap ik (𝟙 Xs) H il hik hH hid hil sq₂)
                   (twistedInverseImage (𝟙 Xs) hid) ≫
-                (associator (quasiCoherentDerivedPullback' il)
+                (Functor.associator (quasiCoherentDerivedPullback' il)
                     (twistedInverseImage (𝟙 Xs) hid) (twistedInverseImage (𝟙 Xs) hid)).hom ≫
                   Functor.whiskerLeft (quasiCoherentDerivedPullback' il)
                     (Functor.whiskerLeft (twistedInverseImage (𝟙 Xs) hid)
@@ -526,29 +526,29 @@ end BaseChangeComp
 
 section Refinement
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k l : CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
 
 /-- **The comparison `c̄_{g ≫ h} ≅ c̄_h ⋙ c̄_g` of [Stacks, Tag 0ATX]** for two composable
 morphisms of compactifications. -/
 def refinementTwistedComp :
     refinementTwisted f (g ≫ h) ≅ refinementTwisted f h ⋙ refinementTwisted f g :=
-  letI := CompactificationOf.isProper_homMap g
-  letI := CompactificationOf.isProper_homMap h
+  letI := AlgebraicGeometry.CompactificationOf.isProper_homMap g
+  letI := AlgebraicGeometry.CompactificationOf.isProper_homMap h
   @twistedInverseImageCompIso j.space k.space l.space
-    (CompactificationOf.Hom.map g) (CompactificationOf.Hom.map h)
-    (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map g))
-    (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map h))
+    (AlgebraicGeometry.CompactificationOf.Hom.map g) (AlgebraicGeometry.CompactificationOf.Hom.map h)
+    (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map g))
+    (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map h))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs
-      (CompactificationOf.Hom.map g ≫ CompactificationOf.Hom.map h))
+      (AlgebraicGeometry.CompactificationOf.Hom.map g ≫ AlgebraicGeometry.CompactificationOf.Hom.map h))
     (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (CompactificationOf.Hom.map g))
+      (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (CompactificationOf.Hom.map h))
+      (AlgebraicGeometry.CompactificationOf.Hom.map h))
     (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (CompactificationOf.Hom.map g ≫ CompactificationOf.Hom.map h))
+      (AlgebraicGeometry.CompactificationOf.Hom.map g ≫ AlgebraicGeometry.CompactificationOf.Hom.map h))
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 /-! #### The comparison of Tag 0ATX at a morphism of compactifications, unfolded
 
@@ -557,8 +557,8 @@ The definitional content of `Stacks.Duality.refinementTwistedCompIso` and
 
 section Raw
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k l : CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
   [(quasiCoherentDerivedPushforward j.toBase
       (isQuasicoherentPush_toBase f j)).IsLeftAdjoint]
   [(quasiCoherentDerivedPushforward k.toBase
@@ -644,10 +644,10 @@ end Raw
 
 section Cocycle0ATX
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k l : CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 /-- **The cocycle identity for the comparison of [Stacks, Tag 0ATX] at the compactifications of a
 morphism of `AlgebraicGeometry.FTS S`**: the comparison attached to `g ≫ h` is the comparison
@@ -657,7 +657,7 @@ theorem refinementTwistedCompIso_comp :
     refinementTwistedCompIso f (g ≫ h) =
       refinementTwistedCompIso f g ≪≫
         isoWhiskerRight (refinementTwistedCompIso f h) (refinementTwisted f g) ≪≫
-          associator (compactificationTwisted f l) (refinementTwisted f h)
+          Functor.associator (compactificationTwisted f l) (refinementTwisted f h)
               (refinementTwisted f g) ≪≫
             isoWhiskerLeft (compactificationTwisted f l)
               (refinementTwistedComp f g h).symm := by
@@ -687,10 +687,10 @@ end Cocycle0ATX
 
 section CocycleBaseChange
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k l : CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 /-- **The cocycle identity for the base change map of [Stacks, Tag 0AA6] at the compactifications
 of a morphism of `AlgebraicGeometry.FTS S`**: the base change map of the square of `g ≫ h` is the
@@ -703,16 +703,16 @@ theorem refinementBaseChange_comp (hg : PreservesInterior g) (hh : PreservesInte
     [IsIso (refinementXi f h hh)] [IsIso (refinementXi f (g ≫ h) hgh)] :
     refinementBaseChange f (g ≫ h) hgh =
       Functor.whiskerRight (refinementTwistedComp f g h).hom (compactificationRestrict f j) ≫
-        (associator (refinementTwisted f h) (refinementTwisted f g)
+        (Functor.associator (refinementTwisted f h) (refinementTwisted f g)
             (compactificationRestrict f j)).hom ≫
           Functor.whiskerLeft (refinementTwisted f h) (refinementBaseChange f g hg) ≫
-            (associator (refinementTwisted f h) (compactificationRestrict f k)
+            (Functor.associator (refinementTwisted f h) (compactificationRestrict f k)
                 (twistedInverseImage (𝟙 X.left)
                   (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)))).inv ≫
               Functor.whiskerRight (refinementBaseChange f h hh)
                   (twistedInverseImage (𝟙 X.left)
                     (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))) ≫
-                (associator (compactificationRestrict f l)
+                (Functor.associator (compactificationRestrict f l)
                     (twistedInverseImage (𝟙 X.left)
                       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)))
                     (twistedInverseImage (𝟙 X.left)
@@ -750,10 +750,10 @@ end CocycleBaseChange
 
 section Cocycle
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k l : CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k) (h : k ⟶ l)
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 /-- **The cocycle identity `α_{g ≫ h} = α_g ≫ α_h`** for the comparison
 `Stacks.Duality.refinementIso` of the upper shriek functors of two compactifications: the

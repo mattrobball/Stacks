@@ -46,14 +46,14 @@ theorem isAffineOpen_image_top {U : X.Opens} (hU : IsAffineOpen U) : IsAffineOpe
 of the section in a frame around the point. -/
 theorem exists_stalk_eq_span (s : Γ(F, ⊤)) (x : X) :
     ∃ g : Fin r → X.presheaf.stalk x,
-      IdealSheafData.stalk (zeroSchemeOfSection X F s) x = Ideal.span (Set.range g) := by
+      AlgebraicGeometry.IdealSheafData.stalk (zeroSchemeOfSection X F s) x = Ideal.span (Set.range g) := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree F r
   obtain ⟨U, hU, hxU, -, ⟨e⟩⟩ := exists_frame F r (W := ⊤) (x := x) trivial
   have hxU' : x ∈ U.ι ''ᵁ ⊤ := by rwa [Scheme.Opens.ι_image_top]
   refine ⟨fun i => X.presheaf.germ (U.ι ''ᵁ ⊤) x hxU'
     (frameCoord F U e ⟨i⟩ (F.presheaf.map (homOfLE le_top).op s)), ?_⟩
-  rw [IdealSheafData.stalk_eq_map_germ _ x ⟨U.ι ''ᵁ ⊤, isAffineOpen_image_top hU⟩ hxU',
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x ⟨U.ι ''ᵁ ⊤, isAffineOpen_image_top hU⟩ hxU',
     zeroSchemeOfSection_ideal_frame F U e s, Ideal.map_span, ← Set.range_comp]
   congr 1
   ext y
@@ -61,15 +61,15 @@ theorem exists_stalk_eq_span (s : Γ(F, ⊤)) (x : X) :
 
 /-- An ideal sheaf all of whose stalks vanish is the zero ideal sheaf. -/
 theorem eq_bot_of_stalk_eq_bot (I : X.IdealSheafData)
-    (h : ∀ x : X, IdealSheafData.stalk I x = ⊥) : I = ⊥ := by
+    (h : ∀ x : X, AlgebraicGeometry.IdealSheafData.stalk I x = ⊥) : I = ⊥ := by
   refine le_antisymm ?_ bot_le
   intro U a ha
   change a ∈ (⊥ : X.IdealSheafData).ideal U
   rw [Scheme.IdealSheafData.ideal_bot, Pi.bot_apply, Ideal.mem_bot]
   refine TopCat.Presheaf.section_ext X.sheaf U.val a 0 fun x hx => ?_
   change X.presheaf.germ U.val x hx a = X.presheaf.germ U.val x hx 0
-  have hmem : X.presheaf.germ U.val x hx a ∈ IdealSheafData.stalk I x := by
-    rw [IdealSheafData.stalk_eq_map_germ I x U hx]
+  have hmem : X.presheaf.germ U.val x hx a ∈ AlgebraicGeometry.IdealSheafData.stalk I x := by
+    rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x U hx]
     exact Ideal.mem_map_of_mem _ ha
   rw [h x, Ideal.mem_bot] at hmem
   rw [hmem, map_zero]

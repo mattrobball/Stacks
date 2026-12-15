@@ -101,17 +101,19 @@ general loci built on a hypothetical system stay polymorphic in it.
 * [Stacks Project, Tag 083H](https://stacks.math.columbia.edu/tag/083H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : ModuleMapSituation.{u, u} B S hS)
 
 /-! ### The isomorphism functor -/
@@ -196,3 +198,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

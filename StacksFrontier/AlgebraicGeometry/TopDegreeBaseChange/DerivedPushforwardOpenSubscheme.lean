@@ -78,11 +78,11 @@ uses and `derivedPullbackModuleRestrictionIso` is matched against it in term mod
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage (moduleRestriction)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPullback)
 open Stacks.Cohomology.DerivedOpenImmersion (derivedPullbackModuleRestrictionIso)
-open AlgebraicGeometry.DerivedChow (ofScheme derivedPushforwardRestrictOpenIso)
+open _root_.Stacks.AlgebraicGeometry.DerivedChow (ofScheme derivedPushforwardRestrictOpenIso)
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 

@@ -128,24 +128,26 @@ Stacks 03H4, which needs no algebraicity either.
 * [Stacks Project, Tag 0ABY](https://stacks.math.columbia.edu/tag/0ABY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf_decentRelativeConditions
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_decentRelativeConditions
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -203,7 +205,7 @@ private theorem hasFiniteRelationFiber_comp_iso (e : X ≅ Y) (U : BigFppfOver B
       pullback.snd φ φ := by
     simp [pullback.mapDesc, pullback.map]
   simp only [HasFiniteRelationFiber] at h ⊢
-  refine Set.Finite.subset (h.image (pointsMap B S hS (pullback φ φ) (pullback.mapDesc φ φ e.hom)))
+  refine Set.Finite.subset (h.image (pointsMap B S hS (Limits.pullback φ φ) (pullback.mapDesc φ φ e.hom)))
     fun z hz ↦ ?_
   obtain ⟨r, rfl⟩ := pointsMap_surjective_of_isIso B S hS (pullback.mapDesc φ φ e.hom) z
   simp only [Set.mem_ofPred_eq, ← pointsMap_comp_apply, hmapfst, hmapsnd] at hz
@@ -313,7 +315,7 @@ private theorem relativelyRepresentable_pullback_snd_of_isAlgebraicSpace
 presheaf is an algebraic space. -/
 private theorem isAlgebraicSpace_pullback_yoneda {T : BigFppfOver B S hS}
     (g : yoneda.obj T ⟶ Y) (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) : IsAlgebraicSpace B S hS (pullback g f) :=
+    (hY : IsAlgebraicSpace B S hS Y) : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
   isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS T) hX hY
 
 /-- **Stacks 0ABX, the decent case in the form of condition (4) of Stacks 03JU.** Let
@@ -326,8 +328,8 @@ theorem hasMonomorphicFieldRepresentative_pullback_of_source
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hmono : ∀ x : points B S hS X, HasMonomorphicFieldRepresentative B S hS X x)
     (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y)
-    (w : points B S hS (pullback g f)) :
-    HasMonomorphicFieldRepresentative B S hS (pullback g f) w :=
+    (w : points B S hS (Limits.pullback g f)) :
+    HasMonomorphicFieldRepresentative B S hS (Limits.pullback g f) w :=
   hasMonomorphicFieldRepresentative_of_relativelyRepresentable B S hS (pullback.snd g f)
     (relativelyRepresentable_pullback_snd_of_isAlgebraicSpace B S hS hY f T g) hmono w
 
@@ -399,8 +401,8 @@ of `x`. -/
 theorem hasMonomorphicFieldRepresentative_of_target_of_baseChange (f : X ⟶ Y)
     (hY : ∀ y : points B S hS Y, HasMonomorphicFieldRepresentative B S hS Y y)
     (hf : ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y)
-      (w : points B S hS (pullback g f)),
-      HasMonomorphicFieldRepresentative B S hS (pullback g f) w)
+      (w : points B S hS (Limits.pullback g f)),
+      HasMonomorphicFieldRepresentative B S hS (Limits.pullback g f) w)
     (x : points B S hS X) :
     HasMonomorphicFieldRepresentative B S hS X x := by
   obtain ⟨p, hp, hpmono⟩ := hY (pointsMap B S hS X f x)
@@ -418,7 +420,7 @@ theorem hasMonomorphicFieldRepresentative_of_target_of_baseChange (f : X ⟶ Y)
   obtain ⟨q, hq, hqmono⟩ := hf (FieldValuedPoint.siteObject B S hS Y p) g w
   have : Mono g := hgdef ▸ hpmono
   have : Mono (pullback.snd g f) := (IsPullback.of_hasPullback g f).mono_snd_of_mono
-  refine ⟨FieldValuedPoint.map B S hS (pullback g f) (pullback.snd g f) q, ?_, ?_⟩
+  refine ⟨FieldValuedPoint.map B S hS (Limits.pullback g f) (pullback.snd g f) q, ?_, ?_⟩
   · rw [← pointsMap_class, hq]
     exact hw
   · rw [fieldMorphism_map]
@@ -494,3 +496,4 @@ end Composition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

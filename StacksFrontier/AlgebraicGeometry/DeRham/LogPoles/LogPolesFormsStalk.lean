@@ -93,13 +93,13 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData) (p : ℕ)
 
 /-- `Ω^p_{X/S}(log Y) = SheafHom_{𝒪_X}(ℐ, 𝒦^p)` packaged as a `SheafHom` of
 [Stacks, Tag 01CO], the datum the stalk comparison of [Stacks, Tag 01CP] consumes. -/
-abbrev logPolesFormsSheafHom :
-    SheafHom X.sheaf (Stacks.Divisors.negativeTwist I) (formRestrictionKernelSheaf f I p) :=
-  sheafHomOfModules (Stacks.Divisors.negativeTwist I) (formRestrictionKernelSheaf f I p)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsSheafHom :
+    Stacks.SheafHom X.sheaf (Stacks.Divisors.negativeTwist I) (Stacks.AlgebraicGeometry.Scheme.Hom.formRestrictionKernelSheaf f I p) :=
+  sheafHomOfModules (Stacks.Divisors.negativeTwist I) (Stacks.AlgebraicGeometry.Scheme.Hom.formRestrictionKernelSheaf f I p)
 
 /-- The module underlying the packaging is `Ω^p_{X/S}(log Y)` on the nose. -/
-theorem logPolesFormsSheafHom_obj :
-    (logPolesFormsSheafHom f I p).obj = logPolesForms f I p :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsSheafHom_obj :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsSheafHom f I p).obj = Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I p :=
   rfl
 
 /-- **The stalk at `y` of the sheaf `Ω^p_{X/S}(log Y)` of relative `p`-forms with a logarithmic
@@ -113,10 +113,10 @@ that the identification sends the germ of a local homomorphism, evaluated at the
 section of `ℐ`, to the germ of the value; by
 `Stacks.SheafOfModules.SheafHomStalk.sheafHomStalkLinearMap_unique` that property determines
 it. -/
-def logPolesFormsStalkEquiv [Stacks.Divisors.IsEffectiveCartierDivisor I] (x : X) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsStalkEquiv [Stacks.Divisors.IsEffectiveCartierDivisor I] (x : X) :
     SheafHomStalkLinearEquiv X.sheaf (Stacks.Divisors.negativeTwist I)
-      (formRestrictionKernelSheaf f I p) (logPolesFormsSheafHom f I p) x :=
-  sheafHomStalkLinearEquivOfFinitePresentation (logPolesFormsSheafHom f I p) x
+      (Stacks.AlgebraicGeometry.Scheme.Hom.formRestrictionKernelSheaf f I p) (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsSheafHom f I p) x :=
+  sheafHomStalkLinearEquivOfFinitePresentation (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsSheafHom f I p) x
 
 end AlgebraicGeometry.Scheme.Hom
 

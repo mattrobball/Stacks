@@ -39,47 +39,49 @@ in `StacksCore.CategoryTheory.Abelian.DeltaFunctor.Effaceable`.
 
 @[expose] public section
 
+namespace Stacks
 universe v v' u u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable (A : Type u) [Category.{v} A] (B : Type u') [Category.{v'} B]
+variable (A : Type u) [CategoryTheory.Category.{v} A] (B : Type u') [CategoryTheory.Category.{v'} B]
 
 /-- Stacks 010Q: a cohomological δ-functor from `A` to `B`: additive functors `Fⁿ : A ⥤ B`
 (`n ≥ 0`) and, for every short exact sequence `0 → X₁ → X₂ → X₃ → 0` of `A`, connecting
 morphisms `δ : Fⁿ(X₃) ⟶ Fⁿ⁺¹(X₁)`, natural in the short exact sequence, such that
 `0 → F⁰(X₁) → F⁰(X₂) → F⁰(X₃) → F¹(X₁) → F¹(X₂) → …` is exact. -/
 @[stacks 010Q "cohomological δ-functor: additive `Fⁿ`, long exact sequence, natural `δ`"]
-structure DeltaFunctor [Preadditive A] [Preadditive B] where
+structure DeltaFunctor [CategoryTheory.Preadditive A] [CategoryTheory.Preadditive B] where
   /-- The functors `Fⁿ`, `n ≥ 0`. -/
   functor : ℕ → A ⥤ B
   /-- Each `Fⁿ` is additive. -/
   [additive : ∀ n, (functor n).Additive]
   /-- The connecting morphism `δ : Fⁿ(X₃) ⟶ Fⁿ⁺¹(X₁)` of a short exact sequence
   `0 → X₁ → X₂ → X₃ → 0`. -/
-  δ : ∀ {S : ShortComplex A}, S.ShortExact → ∀ n : ℕ,
+  δ : ∀ {S : CategoryTheory.ShortComplex A}, S.ShortExact → ∀ n : ℕ,
     (functor n).obj S.X₃ ⟶ (functor (n + 1)).obj S.X₁
   /-- `Fⁿ(X₂) → Fⁿ(X₃) → Fⁿ⁺¹(X₁)` composes to zero. -/
-  map_g_δ : ∀ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ), (functor n).map S.g ≫ δ hS n = 0
+  map_g_δ : ∀ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ), (functor n).map S.g ≫ δ hS n = 0
   /-- `Fⁿ(X₃) → Fⁿ⁺¹(X₁) → Fⁿ⁺¹(X₂)` composes to zero. -/
-  δ_map_f : ∀ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ),
+  δ_map_f : ∀ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ),
     δ hS n ≫ (functor (n + 1)).map S.f = 0
   /-- `0 → F⁰(X₁) → F⁰(X₂)` is exact: `F⁰` preserves the monomorphism of a short exact
   sequence. -/
-  mono_map_f : ∀ {S : ShortComplex A}, S.ShortExact → Mono ((functor 0).map S.f)
+  mono_map_f : ∀ {S : CategoryTheory.ShortComplex A}, S.ShortExact → CategoryTheory.Mono ((functor 0).map S.f)
   /-- `Fⁿ(X₁) → Fⁿ(X₂) → Fⁿ(X₃)` is exact. -/
-  exact_map : ∀ {S : ShortComplex A}, S.ShortExact → ∀ n : ℕ, (S.map (functor n)).Exact
+  exact_map : ∀ {S : CategoryTheory.ShortComplex A}, S.ShortExact → ∀ n : ℕ, (S.map (functor n)).Exact
   /-- `Fⁿ(X₂) → Fⁿ(X₃) → Fⁿ⁺¹(X₁)` is exact. -/
-  exact_δ₁ : ∀ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ),
-    (ShortComplex.mk ((functor n).map S.g) (δ hS n) (map_g_δ hS n)).Exact
+  exact_δ₁ : ∀ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ),
+    (CategoryTheory.ShortComplex.mk ((functor n).map S.g) (δ hS n) (map_g_δ hS n)).Exact
   /-- `Fⁿ(X₃) → Fⁿ⁺¹(X₁) → Fⁿ⁺¹(X₂)` is exact. -/
-  exact_δ₂ : ∀ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ),
-    (ShortComplex.mk (δ hS n) ((functor (n + 1)).map S.f) (δ_map_f hS n)).Exact
+  exact_δ₂ : ∀ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ),
+    (CategoryTheory.ShortComplex.mk (δ hS n) ((functor (n + 1)).map S.f) (δ_map_f hS n)).Exact
   /-- `δ` is natural in the short exact sequence: for a morphism `φ` of short exact sequences,
   `Fⁿ(φ₃) ≫ δ = δ ≫ Fⁿ⁺¹(φ₁)`. -/
-  δ_naturality : ∀ {S T : ShortComplex A} (hS : S.ShortExact) (hT : T.ShortExact) (φ : S ⟶ T)
+  δ_naturality : ∀ {S T : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (hT : T.ShortExact) (φ : S ⟶ T)
     (n : ℕ), (functor n).map φ.τ₃ ≫ δ hT n = δ hS n ≫ (functor (n + 1)).map φ.τ₁
 
 namespace DeltaFunctor
@@ -92,44 +94,44 @@ attribute [reassoc] map_g_δ δ_map_f
 
 attribute [reassoc] δ_naturality
 
-variable [Preadditive A] [Preadditive B] (F : DeltaFunctor A B)
+variable [CategoryTheory.Preadditive A] [CategoryTheory.Preadditive B] (F : DeltaFunctor A B)
 
 /-- `Fⁿ(X₁) → Fⁿ(X₂) → Fⁿ(X₃)` composes to zero (this needs no exactness: `Fⁿ` is additive). -/
 @[reassoc (attr := simp)]
-lemma map_f_comp_map_g {S : ShortComplex A} (n : ℕ) :
+lemma map_f_comp_map_g {S : CategoryTheory.ShortComplex A} (n : ℕ) :
     (F.functor n).map S.f ≫ (F.functor n).map S.g = 0 := by
-  rw [← Functor.map_comp, S.zero, Functor.map_zero]
+  rw [← CategoryTheory.Functor.map_comp, S.zero, CategoryTheory.Functor.map_zero]
 
 /-- The short complex `Fⁿ(X₂) → Fⁿ(X₃) → Fⁿ⁺¹(X₁)`. -/
-abbrev scδ₁ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) : ShortComplex B :=
-  ShortComplex.mk ((F.functor n).map S.g) (F.δ hS n) (F.map_g_δ hS n)
+abbrev scδ₁ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ) : CategoryTheory.ShortComplex B :=
+  CategoryTheory.ShortComplex.mk ((F.functor n).map S.g) (F.δ hS n) (F.map_g_δ hS n)
 
 /-- The short complex `Fⁿ(X₃) → Fⁿ⁺¹(X₁) → Fⁿ⁺¹(X₂)`. -/
-abbrev scδ₂ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) : ShortComplex B :=
-  ShortComplex.mk (F.δ hS n) ((F.functor (n + 1)).map S.f) (F.δ_map_f hS n)
+abbrev scδ₂ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ) : CategoryTheory.ShortComplex B :=
+  CategoryTheory.ShortComplex.mk (F.δ hS n) ((F.functor (n + 1)).map S.f) (F.δ_map_f hS n)
 
-lemma scδ₁_exact {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) : (F.scδ₁ hS n).Exact :=
+lemma scδ₁_exact {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ) : (F.scδ₁ hS n).Exact :=
   F.exact_δ₁ hS n
 
-lemma scδ₂_exact {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) : (F.scδ₂ hS n).Exact :=
+lemma scδ₂_exact {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ) : (F.scδ₂ hS n).Exact :=
   F.exact_δ₂ hS n
 
 /-- If `Fⁿ⁺¹(X₁) → Fⁿ⁺¹(X₂)` is zero then the connecting morphism `δ : Fⁿ(X₃) ⟶ Fⁿ⁺¹(X₁)` is
 an epimorphism (exactness of `Fⁿ(X₃) → Fⁿ⁺¹(X₁) → Fⁿ⁺¹(X₂)`). -/
-lemma epi_δ_of_map_f_eq_zero {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
-    (h : (F.functor (n + 1)).map S.f = 0) : Epi (F.δ hS n) :=
+lemma epi_δ_of_map_f_eq_zero {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ)
+    (h : (F.functor (n + 1)).map S.f = 0) : CategoryTheory.Epi (F.δ hS n) :=
   (F.exact_δ₂ hS n).epi_f h
 
 /-- If `Fⁿ(X₂) → Fⁿ(X₃)` is zero then the connecting morphism `δ : Fⁿ(X₃) ⟶ Fⁿ⁺¹(X₁)` is a
 monomorphism (exactness of `Fⁿ(X₂) → Fⁿ(X₃) → Fⁿ⁺¹(X₁)`). -/
-lemma mono_δ_of_map_g_eq_zero {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
-    (h : (F.functor n).map S.g = 0) : Mono (F.δ hS n) :=
+lemma mono_δ_of_map_g_eq_zero {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ)
+    (h : (F.functor n).map S.g = 0) : CategoryTheory.Mono (F.δ hS n) :=
   (F.exact_δ₁ hS n).mono_g h
 
 /-- When `Fⁿ⁺¹(X₁) → Fⁿ⁺¹(X₂)` is zero, `δ : Fⁿ(X₃) ⟶ Fⁿ⁺¹(X₁)` is a cokernel of
 `Fⁿ(X₂) → Fⁿ(X₃)`. This is the description `Fⁿ⁺¹(X₁) = Coker(Fⁿ(X₂) → Fⁿ(X₃))` used in the
 proof of Stacks 010T. -/
-noncomputable def δIsCokernel [Balanced B] {S : ShortComplex A}
+noncomputable def δIsCokernel [CategoryTheory.Balanced B] {S : CategoryTheory.ShortComplex A}
     (hS : S.ShortExact) (n : ℕ) (h : (F.functor (n + 1)).map S.f = 0) :
     IsColimit (CokernelCofork.ofπ (F.δ hS n) (F.map_g_δ hS n)) :=
   haveI := F.epi_δ_of_map_f_eq_zero hS n h
@@ -146,14 +148,14 @@ structure Hom (F G : DeltaFunctor A B) where
   /-- The components `tⁿ : Fⁿ ⟶ Gⁿ`. -/
   app : ∀ n : ℕ, F.functor n ⟶ G.functor n
   /-- Compatibility with the connecting morphisms: `tⁿ(X₃) ≫ δ_G = δ_F ≫ tⁿ⁺¹(X₁)`. -/
-  comm : ∀ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ),
+  comm : ∀ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ),
     (app n).app S.X₃ ≫ G.δ hS n = F.δ hS n ≫ (app (n + 1)).app S.X₁ := by cat_disch
 
 attribute [reassoc (attr := simp)] Hom.comm
 
 /-- δ-functors from `A` to `B` form a category. -/
 @[simps id_app comp_app]
-instance : Category (DeltaFunctor A B) where
+instance : CategoryTheory.Category (DeltaFunctor A B) where
   Hom := Hom
   id F := { app := fun _ ↦ 𝟙 _ }
   comp η γ := { app := fun n ↦ η.app n ≫ γ.app n }
@@ -203,3 +205,4 @@ end IsUniversal
 end DeltaFunctor
 
 end CategoryTheory
+end Stacks

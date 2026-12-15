@@ -203,17 +203,19 @@ tag with the clause of it that the declaration accounts for.
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Formal properties of open immersions of algebraic spaces -/
@@ -222,12 +224,12 @@ variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 sense: an open immersion of schemes is étale. -/
 private theorem presheafEtale_of_isOpenImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (hf : IsOpenImmersion B S hS f) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   have hmono : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
-      MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) := by
     intro A C g hg
     have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map g) := hg
@@ -349,7 +351,7 @@ point, read through the global sections of the field spectrum. -/
 noncomputable def evalPartial (p : FieldValuedPoint B S hS X)
     (hp : p.class B S hS X = genericPoint B S hS hX hInt)
     (f : PartialMap B S hS hX (affineLineFunctor B S hS)) : p.carrier :=
-  (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
     (evalSitePartial B S hS hX (factorsThroughDenseOpens_fieldMorphism B S hS hX hInt p hp) f)
 
 /-- Evaluation is computed by any lift of the generic field-valued point. -/
@@ -362,10 +364,10 @@ theorem evalPartial_eq (p : FieldValuedPoint B S hS X)
     (j : yoneda.obj (p.siteObject B S hS X) ⟶ f.domain.toFunctor)
     (hj : j ≫ f.domain.ι = fieldMorphism B S hS X p) :
     evalPartial B S hS hX hInt p hp f =
-      (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
         (affineLineCoordinate B S hS (Opposite.op (p.siteObject B S hS X))
           (yonedaEquiv (j ≫ f.hom))) :=
-  congrArg (fun t => (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom t)
+  congrArg (fun t => (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom t)
     (evalSitePartial_eq B S hS hX
       (factorsThroughDenseOpens_fieldMorphism B S hS hX hInt p hp) f j hj)
 
@@ -375,7 +377,7 @@ theorem evalPartial_congr (p : FieldValuedPoint B S hS X)
     {f g : PartialMap B S hS hX (affineLineFunctor B S hS)}
     (h : PartialMap.Equivalent B S hS f g) :
     evalPartial B S hS hX hInt p hp f = evalPartial B S hS hX hInt p hp g :=
-  congrArg (fun t => (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom t)
+  congrArg (fun t => (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom t)
     (evalSitePartial_congr B S hS hX
       (factorsThroughDenseOpens_fieldMorphism B S hS hX hInt p hp) h)
 
@@ -401,7 +403,7 @@ private theorem evalFun_eq_evalSiteFun (p : FieldValuedPoint B S hS X)
     (hp : p.class B S hS X = genericPoint B S hS hX hInt)
     (x : rationalFunctions B S hS hX) :
     evalFun B S hS hX hInt p hp x =
-      (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
         (evalSiteFun B S hS hX
           (factorsThroughDenseOpens_fieldMorphism B S hS hX hInt p hp) x) := by
   obtain ⟨f, hf⟩ := RationalMap.exists_rep B S hS x
@@ -463,7 +465,7 @@ theorem evalRingHom_eq_appTop (p : FieldValuedPoint B S hS X)
     (γ : yoneda.obj C ⟶ f.domain.toFunctor) (g : p.siteObject B S hS X ⟶ C)
     (hg : yoneda.map g ≫ γ ≫ f.domain.ι = fieldMorphism B S hS X p) :
     evalRingHom B S hS hX hInt p hp (f.toRationalMap B S hS) =
-      (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
         (((BigFppfOver.toScheme B S hS).map g).appTop
           (affineLineCoordinate B S hS (Opposite.op C) (yonedaEquiv (γ ≫ f.hom)))) := by
   change evalPartial B S hS hX hInt p hp f = _
@@ -539,19 +541,19 @@ private theorem injective_residue_of_isField_aux {R : Type*} [CommRing R] [IsLoc
 /-- On an integral scheme, evaluation at a point whose closure is the whole space is
 injective on the sections over any open neighbourhood: the germ map at that point is
 injective, and the stalk is a field, so its residue map is injective. -/
-theorem evaluation_injective_of_closure_eq_univ {Y : Scheme.{u}} [IsIntegral Y] (y : Y)
+theorem evaluation_injective_of_closure_eq_univ {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (y : Y)
     (hy : closure ({y} : Set Y) = Set.univ) (W : Y.Opens) (hyW : y ∈ W) :
     Function.Injective (Y.evaluation W y hyW) := by
   have hfield : IsField (Y.presheaf.stalk y) := by
-    refine isField_stalk_of_closure_mem_irreducibleComponents Y y ?_
+    refine AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents Y y ?_
     rw [hy, irreducibleComponents_eq_singleton]
     exact rfl
   intro s t hst
-  exact germ_injective_of_isIntegral Y y hyW (injective_residue_of_isField_aux hfield hst)
+  exact AlgebraicGeometry.germ_injective_of_isIntegral Y y hyW (injective_residue_of_isField_aux hfield hst)
 
 /-- On an integral scheme, every element of the residue field at a point whose closure is
 the whole space is the value at that point of a section over some open neighbourhood. -/
-theorem exists_evaluation_eq {Y : Scheme.{u}} [IsIntegral Y] (y : Y)
+theorem exists_evaluation_eq {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (y : Y)
     (k : Y.residueField y) :
     ∃ (W : Y.Opens) (hyW : y ∈ W) (s : Γ(Y, W)), Y.evaluation W y hyW s = k := by
   obtain ⟨τ, hτ⟩ := Y.residue_surjective y k
@@ -587,23 +589,23 @@ theorem isField_residueField_genericPoint (hX : IsAlgebraicSpace B S hS X)
 /-- The value at the closed point of a regular function pulled back along a morphism from the
 spectrum of a field: it is the evaluation of the function at the image point, read through the
 homomorphism out of the residue field there that the morphism determines. -/
-theorem ΓSpecIso_appLE_eq_descResidueField_evaluation {K : Type u} [Field K] {Y : Scheme.{u}}
-    (ρ : Spec (CommRingCat.of K) ⟶ Y) {V : Y.Opens}
+theorem ΓSpecIso_appLE_eq_descResidueField_evaluation {K : Type u} [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (ρ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ Y) {V : Y.Opens}
     (hmem : ρ (IsLocalRing.closedPoint K) ∈ V)
-    (hle : (⊤ : (Spec (CommRingCat.of K)).Opens) ≤ ρ ⁻¹ᵁ V) (s : Γ(Y, V)) :
-    (Scheme.ΓSpecIso (CommRingCat.of K)).hom.hom (ρ.appLE V ⊤ hle s) =
-      (Y.descResidueField (Scheme.stalkClosedPointTo ρ)).hom (Y.evaluation V _ hmem s) := by
+    (hle : (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of K)).Opens) ≤ ρ ⁻¹ᵁ V) (s : Γ(Y, V)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).hom.hom (ρ.appLE V ⊤ hle s) =
+      (Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ)).hom (Y.evaluation V _ hmem s) := by
   rw [show Y.evaluation V _ hmem s = (Y.residue _).hom (Y.presheaf.germ V _ hmem s) from rfl,
-    show (Y.descResidueField (Scheme.stalkClosedPointTo ρ)).hom
+    show (Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ)).hom
           ((Y.residue _).hom (Y.presheaf.germ V _ hmem s)) =
-        (Y.residue _ ≫ Y.descResidueField (Scheme.stalkClosedPointTo ρ))
+        (Y.residue _ ≫ Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ))
           (Y.presheaf.germ V _ hmem s) from rfl,
-    Scheme.residue_descResidueField,
-    show (Scheme.stalkClosedPointTo ρ) (Y.presheaf.germ V _ hmem s) =
-        (Y.presheaf.germ V _ hmem ≫ Scheme.stalkClosedPointTo ρ) s from rfl,
-    Scheme.germ_stalkClosedPointTo, Scheme.Hom.appLE,
+    AlgebraicGeometry.Scheme.residue_descResidueField,
+    show (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ) (Y.presheaf.germ V _ hmem s) =
+        (Y.presheaf.germ V _ hmem ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo ρ) s from rfl,
+    AlgebraicGeometry.Scheme.germ_stalkClosedPointTo, AlgebraicGeometry.Scheme.Hom.appLE,
     show (homOfLE hle).op =
-        (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem ρ hmem).symm).op.hom from
+        (eqToIso (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem ρ hmem).symm).op.hom from
       Subsingleton.elim _ _]
   rfl
 
@@ -611,10 +613,10 @@ theorem ΓSpecIso_appLE_eq_descResidueField_evaluation {K : Type u} [Field K] {Y
 `AlgebraicGeometry.Space.ΓSpecIso_appLE_eq_descResidueField_evaluation`: the pullback of a
 global regular function along a morphism from the spectrum of a field is its value at the
 image point. -/
-theorem ΓSpecIso_appTop_eq_descResidueField_evaluation {K : Type u} [Field K] {Y : Scheme.{u}}
-    (ρ : Spec (CommRingCat.of K) ⟶ Y) (s : Γ(Y, ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of K)).hom.hom (ρ.appTop s) =
-      (Y.descResidueField (Scheme.stalkClosedPointTo ρ)).hom
+theorem ΓSpecIso_appTop_eq_descResidueField_evaluation {K : Type u} [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (ρ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ Y) (s : Γ(Y, ⊤)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).hom.hom (ρ.appTop s) =
+      (Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ)).hom
         (Y.evaluation ⊤ _ trivial s) := by
   rw [← Stacks.AffineAlgebraEquivalence.appLE_top_top ρ le_top]
   exact ΓSpecIso_appLE_eq_descResidueField_evaluation ρ (V := ⊤) trivial le_top s
@@ -622,13 +624,13 @@ theorem ΓSpecIso_appTop_eq_descResidueField_evaluation {K : Type u} [Field K] {
 /-- On an integral scheme, pullback of global regular functions along a morphism from the
 spectrum of a field whose image point is dense is injective: the pullback is evaluation at
 that point followed by an extension of residue fields. -/
-theorem appTop_injective_of_closure_eq_univ {K : Type u} [Field K] {Y : Scheme.{u}}
-    [IsIntegral Y] (ρ : Spec (CommRingCat.of K) ⟶ Y)
+theorem appTop_injective_of_closure_eq_univ {K : Type u} [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral Y] (ρ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ Y)
     (hdense : closure ({ρ (IsLocalRing.closedPoint K)} : Set Y) = Set.univ) :
     Function.Injective ρ.appTop := by
   intro a b hab
   refine evaluation_injective_of_closure_eq_univ (ρ (IsLocalRing.closedPoint K)) hdense ⊤ trivial
-    ((Y.descResidueField (Scheme.stalkClosedPointTo ρ)).hom.injective ?_)
+    ((Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ)).hom.injective ?_)
   rw [← ΓSpecIso_appTop_eq_descResidueField_evaluation ρ a,
     ← ΓSpecIso_appTop_eq_descResidueField_evaluation ρ b, hab]
 
@@ -754,14 +756,14 @@ private theorem isIntegral_chart (hX : IsAlgebraicSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X) (C : BigFppfOver B S hS) (β : yoneda.obj C ⟶ X)
     (hβ : IsOpenImmersion B S hS β) (z : (BigFppfOver.toScheme B S hS).obj C)
     (hz : chartPointMap B S hS C β z = genericPoint B S hS hX hInt) :
-    IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := by
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj C) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} => IsReduced Y) hX).1 hInt.1 C β
+    AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := by
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj C) :=
+    (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) hX).1 hInt.1 C β
       (presheafEtale_of_isOpenImmersion B S hS β hβ)
   have : IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj C) :=
     irreducibleSpace_of_closure_singleton_eq_univ z
       (closure_singleton_eq_univ_of_chartPointMap_eq B S hS hX hInt C β hβ z hz)
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- A representable dense open chart of an integral algebraic space inside a prescribed dense
 open subspace, together with the factorization through it of the morphism presented by a
@@ -778,7 +780,7 @@ private theorem exists_chart_data (hX : IsAlgebraicSpace B S hS X)
         chartPointMap B S hS C (e.hom ≫ H.ι)
             ((BigFppfOver.toScheme B S hS).map g (IsLocalRing.closedPoint p.carrier)) =
           genericPoint B S hS hX hInt ∧
-        IsIntegral ((BigFppfOver.toScheme B S hS).obj C) ∧
+        AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj C) ∧
         closure ({(BigFppfOver.toScheme B S hS).map g
                     (IsLocalRing.closedPoint p.carrier)} :
           Set ((BigFppfOver.toScheme B S hS).obj C)) = Set.univ := by
@@ -821,7 +823,7 @@ the affine line agree over the base and on the single coordinate function. -/
 private theorem affineLineCoordinate_inj {T : (BigFppfOver B S hS)ᵒᵖ}
     {v w : (affineLineFunctor B S hS).obj T}
     (h : affineLineCoordinate B S hS T v = affineLineCoordinate B S hS T w) : v = w := by
-  refine Over.OverMorphism.ext (AffineSpace.hom_ext ?_ ?_)
+  refine Over.OverMorphism.ext (AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_)
   · exact (Over.w v).trans (Over.w w).symm
   · intro i
     rw [show i = ULift.up (0 : Fin 1) from Subsingleton.elim _ _]
@@ -869,13 +871,13 @@ theorem evalRingHom_injective (hX : IsAlgebraicSpace B S hS X)
     (⟨H, hH, Subfunctor.homOfLe hHU ≫ f.hom⟩ :
       PartialMap B S hS hX (affineLineFunctor B S hS)) C e.hom g hcomp
   rw [hxν, hx] at heval
-  have : IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := hint
+  have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := hint
   have hs : affineLineCoordinate B S hS (Opposite.op C)
       (yonedaEquiv (e.hom ≫ Subfunctor.homOfLe hHU ≫ f.hom)) = 0 := by
     refine appTop_injective_of_closure_eq_univ ((BigFppfOver.toScheme B S hS).map g) hclosure ?_
     rw [map_zero]
     refine ConcreteCategory.injective_of_mono_of_preservesPullback
-      (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom ?_
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom ?_
     rw [map_zero]
     exact heval.symm
   obtain ⟨z₀, o₀, hz₀, ho₀, hz₀R, ho₀R⟩ := exists_zero_one_rep B S hS hX H hH
@@ -906,10 +908,10 @@ spectra induced by the canonical homomorphism out of the residue field. -/
 private theorem isIso_descResidueField (C : BigFppfOver B S hS)
     (q : FieldValuedPoint B S hS (yoneda.obj C))
     (hmono : Mono (fieldMorphism B S hS (yoneda.obj C) q))
-    (ρ : Spec (CommRingCat.of q.carrier) ⟶ (BigFppfOver.toScheme B S hS).obj C)
+    (ρ : AlgebraicGeometry.Spec (CommRingCat.of q.carrier) ⟶ (BigFppfOver.toScheme B S hS).obj C)
     (hρ : (BigFppfOver.toScheme B S hS).map q.value = ρ) :
     IsIso (((BigFppfOver.toScheme B S hS).obj C).descResidueField
-      (Scheme.stalkClosedPointTo ρ)) := by
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ)) := by
   have hq0value := toScheme_map_schemePointRepresentative_value B S hS C
     (ρ (IsLocalRing.closedPoint q.carrier))
   have hq0mono : Mono (fieldMorphism B S hS (yoneda.obj C)
@@ -951,19 +953,19 @@ private theorem isIso_descResidueField (C : BigFppfOver B S hS)
         (ρ (IsLocalRing.closedPoint q.carrier))).value = q.value from he, hρ]
   have hmonoFrom : Mono (((BigFppfOver.toScheme B S hS).obj C).fromSpecResidueField
       (ρ (IsLocalRing.closedPoint q.carrier))) := inferInstance
-  have hspec : Spec.map (((BigFppfOver.toScheme B S hS).obj C).descResidueField
-      (Scheme.stalkClosedPointTo ρ)) = (BigFppfOver.toScheme B S hS).map e.hom :=
+  have hspec : AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj C).descResidueField
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ)) = (BigFppfOver.toScheme B S hS).map e.hom :=
     (cancel_mono (((BigFppfOver.toScheme B S hS).obj C).fromSpecResidueField
         (ρ (IsLocalRing.closedPoint q.carrier)))).1
-      ((Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField q.carrier _ ρ).trans
+      ((AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField q.carrier _ ρ).trans
         hcomp.symm)
-  have hiso : IsIso (Spec.map (((BigFppfOver.toScheme B S hS).obj C).descResidueField
-      (Scheme.stalkClosedPointTo ρ))) := by
+  have hiso : IsIso (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj C).descResidueField
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ))) := by
     rw [hspec]; exact Functor.map_isIso (BigFppfOver.toScheme B S hS) e.hom
-  have h1 : IsIso (Scheme.Spec.map (((BigFppfOver.toScheme B S hS).obj C).descResidueField
-      (Scheme.stalkClosedPointTo ρ)).op) := by simpa [Scheme.Spec] using hiso
+  have h1 : IsIso (AlgebraicGeometry.Scheme.Spec.map (((BigFppfOver.toScheme B S hS).obj C).descResidueField
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ)).op) := by simpa [AlgebraicGeometry.Scheme.Spec] using hiso
   exact (isIso_op_iff _).mp
-    ((Functor.FullyFaithful.ofFullyFaithful Scheme.Spec).isIso_of_isIso_map _)
+    ((Functor.FullyFaithful.ofFullyFaithful AlgebraicGeometry.Scheme.Spec).isIso_of_isIso_map _)
 
 /-- The point set of a subspace is contained in the point set of any larger subspace. -/
 private theorem range_pointsMap_ι_mono {U V : Subfunctor X} (h : U ≤ V) :
@@ -974,12 +976,12 @@ private theorem range_pointsMap_ι_mono {U V : Subfunctor X} (h : U ≤ V) :
 
 /-- Restricting a regular function to an open set and pulling it back along a factorization is
 pulling it back along the composite. -/
-private theorem appTop_appLE_comp {Q Z' Z : Scheme.{u}} {a : Q ⟶ Z'} {b : Z' ⟶ Z} {r : Q ⟶ Z}
+private theorem appTop_appLE_comp {Q Z' Z : AlgebraicGeometry.Scheme.{u}} {a : Q ⟶ Z'} {b : Z' ⟶ Z} {r : Q ⟶ Z}
     (hr : a ≫ b = r) {W : Z.Opens} (hb : (⊤ : Z'.Opens) ≤ b ⁻¹ᵁ W)
     (hrW : (⊤ : Q.Opens) ≤ r ⁻¹ᵁ W) (s : Γ(Z, W)) :
     a.appTop (b.appLE W ⊤ hb s) = r.appLE W ⊤ hrW s := by
   subst hr
-  have h := Scheme.Hom.appLE_comp_appLE a b W ⊤ ⊤ hb le_top
+  have h := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE a b W ⊤ ⊤ hb le_top
   rw [Stacks.AffineAlgebraEquivalence.appLE_top_top a le_top] at h
   exact congrArg (fun m : Γ(Z, W) ⟶ Γ(Q, ⊤) ↦ (ConcreteCategory.hom m) s) h
 
@@ -997,7 +999,7 @@ theorem evalRingHom_surjective (hX : IsAlgebraicSpace B S hS X)
   intro k
   obtain ⟨H, hH, -, C, e, g, hcomp, hzpt, hint, hclosure⟩ :=
     exists_chart_data B S hS hX hInt p hp (isDenseOpenSubspace_top B S hS hX)
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : Spec (CommRingCat.of p.carrier) ⟶ (BigFppfOver.toScheme B S hS).obj C,
+  obtain ⟨ρ, hρ⟩ : ∃ ρ : AlgebraicGeometry.Spec (CommRingCat.of p.carrier) ⟶ (BigFppfOver.toScheme B S hS).obj C,
       (BigFppfOver.toScheme B S hS).map g = ρ := ⟨_, rfl⟩
   rw [hρ] at hzpt hclosure
   have hβopen : IsOpenImmersion B S hS (e.hom ≫ H.ι) :=
@@ -1013,9 +1015,9 @@ theorem evalRingHom_surjective (hX : IsAlgebraicSpace B S hS X)
     (by rw [fieldMorphism_yoneda_eq]; exact hgmono) ρ hρ
   obtain ⟨k', hk'⟩ := (ConcreteCategory.bijective_of_isIso
     (((BigFppfOver.toScheme B S hS).obj C).descResidueField
-      (Scheme.stalkClosedPointTo ρ))).2 k
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo ρ))).2 k
   -- a regular function on an open set of the chart with value `k'` at that point
-  have : IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := hint
+  have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := hint
   obtain ⟨W, hzW, s, hs⟩ := exists_evaluation_eq (ρ (IsLocalRing.closedPoint p.carrier)) k'
   -- the dense open subspace cut out by that open set
   have hWopen : IsOpen (chartPointMap B S hS C (e.hom ≫ H.ι) '' (W : Set _)) :=
@@ -1067,8 +1069,8 @@ theorem evalRingHom_surjective (hX : IsAlgebraicSpace B S hS X)
     rwa [chartPointMap_injective B S hS C (e.hom ≫ H.ι) hw] at hwW
   have hle₃ : (⊤ : ((BigFppfOver.toScheme B S hS).obj C₃).Opens) ≤
       (BigFppfOver.toScheme B S hS).map c ⁻¹ᵁ W := fun t _ ↦ himg t
-  have hleρ : (⊤ : (Spec (CommRingCat.of p.carrier)).Opens) ≤ ρ ⁻¹ᵁ W :=
-    (Scheme.preimage_eq_top_of_closedPoint_mem ρ hzW).ge
+  have hleρ : (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)).Opens) ≤ ρ ⁻¹ᵁ W :=
+    (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem ρ hzW).ge
   -- the rational function given by the restricted regular function
   refine ⟨PartialMap.toRationalMap B S hS
     (⟨H₃, hH₃, e₃.inv ≫ yonedaEquiv.symm (ofSection B S hS (Opposite.op C₃)
@@ -1127,7 +1129,7 @@ theorem rationalFunctionsRingEquiv_toRationalMap (hX : IsAlgebraicSpace B S hS X
     (j : yoneda.obj ((genericRep B S hS hX hInt).siteObject B S hS X) ⟶ f.domain.toFunctor)
     (hj : j ≫ f.domain.ι = fieldMorphism B S hS X (genericRep B S hS hX hInt)) :
     rationalFunctionsRingEquiv B S hS hX hInt (f.toRationalMap B S hS) =
-      (Scheme.ΓSpecIso (CommRingCat.of
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
           (residueField B S hS X hInt.2.1 (genericPoint B S hS hX hInt)))).hom.hom
         (affineLineCoordinate B S hS
           (Opposite.op ((genericRep B S hS hX hInt).siteObject B S hS X))
@@ -1230,7 +1232,7 @@ theorem isField_neighborhoodStalk_genericPoint (hX : IsAlgebraicSpace B S hS X)
     (mem_genericPoints_iff_localRingDimension_eq_zero B S hS hX hInt.2.1 _).1 hgen
   have hpt : pointsToScheme B S hS E.scheme
       (presheafPoint B S hS E.scheme E.point E.residueField_contained) = E.point :=
-    Scheme.fromSpecResidueField_apply E.point _
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply E.point _
   have hchart : ChartPoint B S hS E.scheme E.toSpace E.point
       (genericPoint B S hS hX hInt) := by
     have h := chartPoint_pointsToScheme B S hS E.scheme E.toSpace
@@ -1241,8 +1243,8 @@ theorem isField_neighborhoodStalk_genericPoint (hX : IsAlgebraicSpace B S hS X)
       (genericPoint B S hS hX hInt) hchart
     rw [hdim] at h
     exact h.symm
-  have hred : IsReduced E.scheme.left.obj :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} => IsReduced Y) hX).1 hInt.1
+  have hred : AlgebraicGeometry.IsReduced E.scheme.left.obj :=
+    (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) hX).1 hInt.1
       E.scheme E.toSpace hetale
   have : _root_.IsReduced (E.scheme.left.obj.presheaf.stalk E.point) := inferInstance
   exact isField_of_ringKrullDim_eq_zero hkrull
@@ -1442,7 +1444,7 @@ theorem rationalFunctionsHenselianRingEquivOfNeighborhood_toRationalMap
       fieldMorphism B S hS X (genericNeighborhoodFieldPoint B S hS hX hInt E))
     (r : E.scheme.left.obj.presheaf.stalk E.point)
     (hr : IsLocalRing.residue (E.scheme.left.obj.presheaf.stalk E.point) r =
-      (Scheme.ΓSpecIso (CommRingCat.of
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
           (genericNeighborhoodFieldPoint B S hS hX hInt E).carrier)).hom.hom
         (affineLineCoordinate B S hS
           (Opposite.op ((genericNeighborhoodFieldPoint B S hS hX hInt E).siteObject B S hS X))
@@ -1485,3 +1487,4 @@ theorem rationalFunctionsHenselianRingEquiv_eq_trans (hX : IsAlgebraicSpace B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -86,31 +86,31 @@ end Torsion
 
 section Represented
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **The cohomology sheaves of a bounded complex of constructible flat sheaves over a finite ring
 are constructible as sheaves of abelian groups** (the direction (2) ⟹ (1) of [Stacks, Tag 03TT],
 followed by restriction of scalars to `ℤ`). -/
 theorem isConstructibleEtaleModule_restrictScalars_homology_of_isRepresented
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ] [Finite Λ]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ] [Finite Λ]
     (K : DerivedCategory (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsRepresentedByConstructibleFlatEtaleComplex B X Λ K) (i : ℤ) :
     IsBigSiteConstructibleEtaleModule B X ℤ
       ((etaleModuleRestrictScalars (Int.castRingHom Λ) X.obj).obj
         ((DerivedCategory.homologyFunctor _ i).obj K)) := by
-  have := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
-  have := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
-  have hS := isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X Λ
-  have := isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X ℤ
+  have := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
+  have := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
+  have hS := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X Λ
+  have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X ℤ
   let ρ := etaleModulesToSmallEtale B X Λ
   rw [isRepresentedByConstructibleFlatEtaleComplex_iff] at hK
   have h' :
-      IsConstructibleModuleSheaf B X Λ (ρ.obj ((DerivedCategory.homologyFunctor _ i).obj K)) :=
-    (isConstructibleModuleSheafProperty.{u, u + 1, 0} B X Λ).prop_of_iso
-      ((ρ.mapDerivedCategoryHomologyIso i).app K)
+      AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (ρ.obj ((DerivedCategory.homologyFunctor _ i).obj K)) :=
+    (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, u + 1, 0} B X Λ).prop_of_iso
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ρ i)).app K)
       (isConstructible_of_isRepresentedByConstructibleFlatComplex B X Λ hS _ hK i)
-  exact (isConstructibleModuleSheafProperty.{u, u + 1, 0} B X ℤ).prop_of_iso
+  exact (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, u + 1, 0} B X ℤ).prop_of_iso
     ((etaleModulesToSmallEtaleIntRestrictIso B X Λ).app _)
     (isIntConstructible_of_isConstructibleModuleSheaf B X Λ h')
 
@@ -123,23 +123,23 @@ proper with `Y` Noetherian and `F` a constructible torsion sheaf of abelian grou
 `R^p π_* F` is constructible. This is the hypothesis `hC` with the trivial compactification of
 `π`, through which `Rπ_!` is `Rπ_*`. -/
 theorem isConstructibleEtaleModule_rightDerived_etaleModuleDirectImage_of_isProper
-    (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [IsNoetherian Y]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [AlgebraicGeometry.IsNoetherian Y]
     (hX : B.Contains X) (hY : B.Contains Y) (hC : LowerShriekConstructibilityInput B)
     (M : EtaleModules.{u, 0} ℤ X) (hMc : IsBigSiteConstructibleEtaleModule B (B.obj X hX) ℤ M)
     (hMt : IsTorsionEtaleModule.{u, 0} ℤ X M) (p : ℕ) :
     IsBigSiteConstructibleEtaleModule B (B.obj Y hY) ℤ
       (((etaleModuleDirectImage.{u, 0} ℤ π).rightDerived p).obj M) := by
   have := isWeakSerreClass_isBigSiteConstructibleEtaleModule B (B.obj Y hY) ℤ
-  have hN : IsNoetherian (B.obj Y hY).obj := ‹IsNoetherian Y›
+  have hN : AlgebraicGeometry.IsNoetherian (B.obj Y hY).obj := ‹AlgebraicGeometry.IsNoetherian Y›
   -- the instances are given explicitly: instance search for them times out here
   have hs : IsSeparated π := IsProper.toIsSeparated
   have hl : LocallyOfFiniteType π := IsProper.toLocallyOfFiniteType
   have hq : QuasiCompact π := inferInstance
   have h : IsBigSiteConstructibleEtaleModule B (B.obj Y hY) ℤ
       ((DerivedCategory.Plus.homologyFunctor _ (p : ℤ)).obj
-        ((derivedLowerShriek.{u, 0} π (CompactificationOf.ofProper π) ℤ).obj
+        ((derivedLowerShriek.{u, 0} π (AlgebraicGeometry.CompactificationOf.ofProper π) ℤ).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj M))) :=
-    @hC (B.obj X hX) (B.obj Y hY) hN π hs hl hq (CompactificationOf.ofProper π) ℤ _ _ M
+    @hC (B.obj X hX) (B.obj Y hY) hN π hs hl hq (AlgebraicGeometry.CompactificationOf.ofProper π) ℤ _ _ M
       hMc hMt p
   let e₁ := (DerivedCategory.Plus.homologyFunctor _ (p : ℤ)).mapIso
     ((derivedLowerShriekOfProperIso ℤ π).app ((DerivedCategory.Plus.singleFunctor _ 0).obj M))
@@ -150,22 +150,22 @@ theorem isConstructibleEtaleModule_rightDerived_etaleModuleDirectImage_of_isProp
 `D_ctf(X_étale, Λ)`, `Λ` finite and `X` quasi-compact and quasi-separated, are constructible and
 torsion. -/
 theorem isConstructibleEtaleModule_and_isTorsion_homology_restrictScalars_of_isCtf
-    (B : BigEtaleSite.{u}) {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
     (hX : B.Contains X) (Λ : Type) [Ring Λ] [Finite Λ]
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
     (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Plus.ι.obj K)) (q : ℤ) :
     IsBigSiteConstructibleEtaleModule B (B.obj X hX) ℤ
       ((DerivedCategory.Plus.homologyFunctor _ q).obj
-        ((etaleModuleRestrictScalars (Int.castRingHom Λ) X).mapDerivedCategoryPlus.obj K)) ∧
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars (Int.castRingHom Λ) X)).obj K)) ∧
       IsTorsionEtaleModule.{u, 0} ℤ X ((DerivedCategory.Plus.homologyFunctor _ q).obj
-        ((etaleModuleRestrictScalars (Int.castRingHom Λ) X).mapDerivedCategoryPlus.obj K)) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars (Int.castRingHom Λ) X)).obj K)) := by
   have : CompactSpace (B.obj X hX).obj := ‹CompactSpace X›
   have : QuasiSeparatedSpace (B.obj X hX).obj := ‹QuasiSeparatedSpace X›
   have := isWeakSerreClass_isBigSiteConstructibleEtaleModule B (B.obj X hX) ℤ
   let rX := etaleModuleRestrictScalars (Int.castRingHom Λ) X
-  let e : (DerivedCategory.Plus.homologyFunctor _ q).obj (rX.mapDerivedCategoryPlus.obj K) ≅
+  let e : (DerivedCategory.Plus.homologyFunctor _ q).obj ((CategoryTheory.Functor.mapDerivedCategoryPlus rX).obj K) ≅
       rX.obj ((DerivedCategory.homologyFunctor _ q).obj (DerivedCategory.Plus.ι.obj K)) :=
-    (rX.mapDerivedCategoryHomologyIso q).app (DerivedCategory.Plus.ι.obj K)
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rX q)).app (DerivedCategory.Plus.ι.obj K)
   refine ⟨(IsBigSiteConstructibleEtaleModule B (B.obj X hX) ℤ).prop_of_iso e.symm ?_,
     IsTorsionEtaleModule.of_iso ℤ X e.symm
       (isTorsionEtaleModule_restrictScalars_int_of_finite Λ X _)⟩
@@ -179,7 +179,7 @@ of `D⁺(X_étale, Λ)` in `D_ctf(X_étale, Λ)`. Then the underlying sheaf of a
 cohomology sheaf of `Rπ_* K` is constructible. Tag 0GL0 itself, for constructible torsion sheaves,
 is the hypothesis `hC`, used with the ring `ℤ`. -/
 theorem isConstructibleEtaleModule_restrictScalars_homology_etaleModuleDerivedDirectImage
-    (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [IsNoetherian Y]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [AlgebraicGeometry.IsNoetherian Y]
     (hX : B.Contains X) (hY : B.Contains Y) (Λ : Type) [Ring Λ] [Finite Λ]
     (hC : LowerShriekConstructibilityInput B)
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
@@ -202,18 +202,18 @@ theorem isConstructibleEtaleModule_restrictScalars_homology_etaleModuleDerivedDi
   have : P.IsClosedUnderIsomorphisms := ⟨fun e hF =>
     ⟨(IsBigSiteConstructibleEtaleModule B (B.obj X hX) ℤ).prop_of_iso e hF.1,
       IsTorsionEtaleModule.of_iso ℤ X e hF.2⟩⟩
-  have hmain := Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
+  have hmain := CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
     (etaleModuleDirectImage.{u, 0} ℤ π) P (IsBigSiteConstructibleEtaleModule B (B.obj Y hY) ℤ)
     (fun M hM p => isConstructibleEtaleModule_rightDerived_etaleModuleDirectImage_of_isProper
       B π hX hY hC M hM.1 hM.2 p)
-    ((etaleModuleRestrictScalars (Int.castRingHom Λ) X).mapDerivedCategoryPlus.obj K)
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars (Int.castRingHom Λ) X)).obj K)
     (isConstructibleEtaleModule_and_isTorsion_homology_restrictScalars_of_isCtf B hX Λ K hK)
   let e : rY.obj ((DerivedCategory.homologyFunctor _ i).obj
         (DerivedCategory.Plus.ι.obj ((etaleModuleDerivedDirectImage.{u, 0} Λ π).obj K))) ≅
       (DerivedCategory.homologyFunctor _ i).obj
         (DerivedCategory.Plus.ι.obj ((etaleModuleDerivedDirectImage.{u, 0} ℤ π).obj
-          ((etaleModuleRestrictScalars (Int.castRingHom Λ) X).mapDerivedCategoryPlus.obj K))) :=
-    ((rY.mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars (Int.castRingHom Λ) X)).obj K))) :=
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rY i)).app _).symm ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso (DerivedCategory.Plus.ι.mapIso
         ((etaleModuleDerivedDirectImageRestrictScalars (Int.castRingHom Λ) π).app K))
   exact (IsBigSiteConstructibleEtaleModule B (B.obj Y hY) ℤ).prop_of_iso e.symm (hmain.2 i)
@@ -222,7 +222,7 @@ theorem isConstructibleEtaleModule_restrictScalars_homology_etaleModuleDerivedDi
 functor of the bounded below derived category: the same statement as
 `isConstructibleEtaleModule_restrictScalars_homology_etaleModuleDerivedDirectImage`. -/
 theorem isConstructibleEtaleModule_restrictScalars_plusHomology_etaleModuleDerivedDirectImage
-    (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [IsNoetherian Y]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [AlgebraicGeometry.IsNoetherian Y]
     (hX : B.Contains X) (hY : B.Contains Y) (Λ : Type) [Ring Λ] [Finite Λ]
     (hC : LowerShriekConstructibilityInput B)
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
@@ -250,7 +250,7 @@ theorem exists_isLE_etaleModuleDerivedDirectImage_of_isProper_of_isTorsionPlus
         (DerivedCategory.Plus.ι.obj ((etaleModuleDerivedDirectImage.{u, 0} R π).obj K)).IsLE
           (b + N) := by
   obtain ⟨N, hN⟩ :=
-    exists_isLE_derivedLowerShriek_of_isTorsionPlus R π (CompactificationOf.ofProper π)
+    exists_isLE_derivedLowerShriek_of_isTorsionPlus R π (AlgebraicGeometry.CompactificationOf.ofProper π)
   refine ⟨N, fun K hK b hb => ?_⟩
   have := hN K hK b ((DerivedCategory.Plus.isLE_ι_obj_iff K b).1 hb)
   exact DerivedCategory.TStructure.t.isLE_of_iso

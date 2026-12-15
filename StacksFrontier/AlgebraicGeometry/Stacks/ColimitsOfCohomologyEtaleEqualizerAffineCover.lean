@@ -71,9 +71,10 @@ statements being the corresponding instantiations at `AlgebraicGeometry.BigFppfS
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjectives_sheaf_join
@@ -100,10 +101,11 @@ local instance {C : Type u₀} [Category.{v₀} C]
   inferInstance
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Condition (4) of Stacks 0GN4 for the étale site of an algebraic stack quasi-separated over a
@@ -141,14 +143,14 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_etale
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ u = p i ≫ v),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map u)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map v)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (hp i))) :=
   exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTopology.{u, w}
     B S hS 𝒳 hqsS h𝒳 (etaleTopology B)
@@ -191,3 +193,4 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale_of_isQuasiCompact
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

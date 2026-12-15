@@ -60,7 +60,7 @@ namespace Stacks.EtaleCohomology
 /-- **An abelian étale sheaf with vanishing stalks is zero.** -/
 public theorem isZero_of_forall_isZero_smallEtaleStalkAb {X : Scheme.{u}}
     (G : Sheaf (smallEtaleTopology X) Ab.{u + 1})
-    (hG : ∀ s : GeometricPoint X, IsZero ((smallEtaleStalkAb s.hom).obj G)) : IsZero G := by
+    (hG : ∀ s : AlgebraicGeometry.GeometricPoint X, IsZero ((smallEtaleStalkAb s.hom).obj G)) : IsZero G := by
   have hiso : IsIso (0 : G ⟶ G) :=
     (isIso_iff_forall_isIso_smallEtaleStalkAb _).2 fun s =>
       ⟨⟨0, (hG s).eq_of_src _ _, (hG s).eq_of_src _ _⟩⟩
@@ -129,7 +129,7 @@ every geometric point of `X` not lying over `Z`. Then the unit `G ⟶ i_* i⁻¹
 isomorphism. -/
 public theorem isIso_smallEtaleAdjunctionAb_unit_app_of_isZero_stalk {Z X : Scheme.{u}}
     (i : Z ⟶ X) [IsClosedImmersion i] (G : Sheaf (smallEtaleTopology X) Ab.{u + 1})
-    (hG : ∀ s : GeometricPoint X, s.hom (IsLocalRing.closedPoint s.residueField) ∉ Set.range i →
+    (hG : ∀ s : AlgebraicGeometry.GeometricPoint X, s.hom (IsLocalRing.closedPoint s.residueField) ∉ Set.range i →
       IsZero ((smallEtaleStalkAb s.hom).obj G)) :
     IsIso ((smallEtaleAdjunctionAb i).unit.app G) := by
   let adj := smallEtaleAdjunctionAb i

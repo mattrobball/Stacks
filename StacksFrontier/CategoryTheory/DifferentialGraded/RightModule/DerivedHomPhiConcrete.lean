@@ -50,8 +50,9 @@ and `φ` is natural in every morphism `s : y₁ ⟶ y₂` of `K(C)`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 universe w v₁ v₂ u₁ u₂ u₀ v u v' u' r
 
@@ -131,10 +132,10 @@ theorem homEquivVerdierEmbeddingShift_naturality [A.IsVerdierLeftLocalizing N]
     homEquivVerdierEmbeddingShift A N L x y₂ n (h ≫ (shiftFunctor D n).map (L.map t)) =
       homEquivVerdierEmbeddingShift A N L x y₁ n h ≫
         (shiftFunctor N.trW.Localization n).map ((A.ι ⋙ N.trW.Q).map t) := by
-  let := A.verdierEmbeddingCommShift N L
+  let := (verdierEmbeddingCommShift A N L)
   simp only [homEquivVerdierEmbeddingShift_apply, verdierEmbeddingShiftIso, Iso.trans_hom,
     Functor.mapIso_hom, Iso.app_hom, Iso.app_inv, assoc]
-  exact conj_comp_shiftIso_naturality L (A.ι ⋙ N.trW.Q) (A.verdierEmbedding N L)
+  exact conj_comp_shiftIso_naturality L (A.ι ⋙ N.trW.Q) ((verdierEmbedding A N L))
     (verdierEmbeddingCompIso A N L) x y₁ y₂ n t h
 
 end Engine2
@@ -146,25 +147,25 @@ section Reflector
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] (P : ObjectProperty C)
   {D : Type u'} [Category.{v'} D] (Q : C ⥤ D)
-  [Q.IsLocalization P.localizingClosure.{w}.trW] [HasShift D ℤ] [IsTriangulated C]
+  [Q.IsLocalization (localizingClosure.{w} P).trW] [HasShift D ℤ] [IsTriangulated C]
   [Q.CommShift ℤ] {L : C ⥤ C} {η : 𝟭 C ⟶ L}
 
 /-- `CategoryTheory.ObjectProperty.homEquivReflectorShift` is natural in the reflected variable:
 it carries postcomposition with `(L t)⟦n⟧` to postcomposition with `(Q t)⟦n⟧`. -/
 theorem homEquivReflectorShift_naturality
-    (hL : ∀ X, P.localizingClosure.{w}.rightOrthogonal (L.obj X))
+    (hL : ∀ X, (localizingClosure.{w} P).rightOrthogonal (L.obj X))
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-      Triangle.mk f (η.app X) g ∈ distTriang C → P.localizingClosure.{w} Z)
+      Triangle.mk f (η.app X) g ∈ distTriang C → (localizingClosure.{w} P Z))
     (A : C) {X Y : C} (t : X ⟶ Y) (n : ℤ) (f : A ⟶ (L.obj X)⟦n⟧) :
-    P.homEquivReflectorShift Q hL hη A Y n (f ≫ (shiftFunctor C n).map (L.map t)) =
-      P.homEquivReflectorShift Q hL hη A X n f ≫ (shiftFunctor D n).map (Q.map t) := by
-  have hhom : Q.map t ≫ (P.localizingClosureUnitIso Q hη Y).hom =
-      (P.localizingClosureUnitIso Q hη X).hom ≫ Q.map (L.map t) := by
-    rw [P.localizingClosureUnitIso_hom Q hη, P.localizingClosureUnitIso_hom Q hη,
+    (homEquivReflectorShift P Q hL hη A Y n (f ≫ (shiftFunctor C n).map (L.map t))) =
+      (homEquivReflectorShift P Q hL hη A X n f) ≫ (shiftFunctor D n).map (Q.map t) := by
+  have hhom : Q.map t ≫ ((localizingClosureUnitIso P Q hη Y)).hom =
+      ((localizingClosureUnitIso P Q hη X)).hom ≫ Q.map (L.map t) := by
+    rw [(localizingClosureUnitIso_hom P Q hη), (localizingClosureUnitIso_hom P Q hη),
       ← Q.map_comp, ← Q.map_comp]
     exact congrArg Q.map (η.naturality t)
-  have hu : Q.map (L.map t) ≫ (P.localizingClosureUnitIso Q hη Y).inv =
-      (P.localizingClosureUnitIso Q hη X).inv ≫ Q.map t := by
+  have hu : Q.map (L.map t) ≫ ((localizingClosureUnitIso P Q hη Y)).inv =
+      ((localizingClosureUnitIso P Q hη X)).inv ≫ Q.map t := by
     rw [Iso.comp_inv_eq, assoc, hhom, Iso.inv_hom_id_assoc]
   rw [homEquivReflectorShift_apply, homEquivReflectorShift_apply, Q.map_comp]
   simp only [Iso.app_hom, assoc]
@@ -232,11 +233,11 @@ theorem homEquivDerivedYonedaOnK_naturality {DA : Type u'} [Category.{v'} DA] [H
   have := isLocalization_yonedaLift_comp C G
   have := isVerdierLeftLocalizing_yonedaImage C G
   change homEquivYonedaImageVerdier C G ((yonedaLift C).obj x) ((yonedaLift C).obj y₂) n
-      (homShiftEquivOfIsLocalization (yonedaInverseImage C G).trW q
+      (CategoryTheory.homShiftEquivOfIsLocalization (yonedaInverseImage C G).trW q
         (yonedaLift C ⋙ yonedaImageQ C G) x y₂ n
         (h ≫ (shiftFunctor DA n).map (q.map s))) = _
-  rw [homShiftEquivOfIsLocalization_naturality]
-  exact homEquivVerdierEmbeddingShift_naturality (yonedaImage C) (yonedaLocalizing C G)
+  rw [CategoryTheory.homShiftEquivOfIsLocalization_naturality]
+  exact CategoryTheory.ObjectProperty.homEquivVerdierEmbeddingShift_naturality (yonedaImage C) (yonedaLocalizing C G)
     (yonedaImageQ C G) ((yonedaLift C).obj x) ((yonedaLift C).obj y₁)
     ((yonedaLift C).obj y₂) n ((yonedaLift C).map s) _
 
@@ -248,9 +249,9 @@ theorem homEquivDerivedYonedaOnK'_naturality {DA : Type u'} [Category.{v'} DA] [
     (h : q.obj x ⟶ (q.obj y₁)⟦n⟧) :
     homEquivDerivedYonedaOnK' C G q x y₂ n (h ≫ (shiftFunctor DA n).map (q.map s)) =
       homEquivDerivedYonedaOnK' C G q x y₁ n h ≫
-        (shiftFunctor (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Localization
+        (shiftFunctor (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Localization
             n).map
-          ((ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q.map
+          ((CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q.map
             (((yonedaDGFunctor C).onK).map s)) :=
   homEquivDerivedYonedaOnK_naturality C G q x s n h
 
@@ -282,13 +283,13 @@ theorem chainEquivReflectorEvaluation_naturality (x : C.K) {y₁ y₂ : C.K} (s 
   refine homEquivDerivedYonedaOnK'_injective C G q x y₂ n ?_
   refine Eq.trans (Equiv.apply_symm_apply (homEquivDerivedYonedaOnK' C G q x y₂ n) _) ?_
   refine Eq.trans (congrArg
-    (fun z ↦ homEquivReflectorShift (ofObj fun i ↦ yonedaObjK (G i))
-      (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q hL hη
+    (fun z ↦ CategoryTheory.ObjectProperty.homEquivReflectorShift (ofObj fun i ↦ yonedaObjK (G i))
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q hL hη
       (yonedaObjK (x : C.Obj)) (yonedaObjK (y₂ : C.Obj)) n z)
     (homShiftEquivEvaluationGradedCohomology_symm_evaluationOnK_mapK
       (L.map (((yonedaDGFunctor C).onK).map s)) (x : C.Obj) e n c)) ?_
-  refine Eq.trans (homEquivReflectorShift_naturality (ofObj fun i ↦ yonedaObjK (G i))
-    (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q hL hη
+  refine Eq.trans (CategoryTheory.ObjectProperty.homEquivReflectorShift_naturality (ofObj fun i ↦ yonedaObjK (G i))
+    (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q hL hη
     (yonedaObjK (x : C.Obj)) (((yonedaDGFunctor C).onK).map s) n _) ?_
   refine Eq.trans ?_ (homEquivDerivedYonedaOnK'_naturality C G q x s n
     (chainEquivReflectorEvaluation C G hL hη q x y₁ e n c)).symm
@@ -462,3 +463,4 @@ theorem exists_derivedHomPhi (x : C.K) :
 end Phi
 
 end DGCategory
+end Stacks

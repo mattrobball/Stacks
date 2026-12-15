@@ -33,7 +33,8 @@ morphisms out of a single-term complex on a projective object compute cohomology
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v wA wB
 
@@ -425,7 +426,7 @@ private noncomputable def extHomologyAddEquiv
     [RF.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso (ModuleCat.{max v u} A) (.up ℤ))]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (q : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         ((ModuleCat.restrictScalars f).obj (ModuleCat.of B (ULift.{v} B)))) K q ≃+
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} B) q).obj (RF.obj K) :
@@ -438,7 +439,7 @@ private noncomputable def extHomologyAddEquiv
   let e := (DerivedCategory.singleFunctors (ModuleCat.{max v u} A)).shiftIso q 0 q (by simp)
   let shiftFF := Functor.FullyFaithful.ofFullyFaithful
     (shiftFunctor (DerivedCategory (ModuleCat.{max v u} A)) q)
-  let e₁ : DerivedCategory.Ext
+  let e₁ : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj M) K q ≃+
       (((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) q).obj M) ⟶ K) :=
     ((CategoryTheory.Linear.homCongr ℤ (e.app M).symm (Iso.refl _)).toAddEquiv).trans
@@ -456,7 +457,7 @@ private noncomputable def extHomologyAddEquiv
 associated morphism of the class of `id_B` supplied by the derived unit. -/
 private noncomputable def extToHomology
     (K : DerivedCategory (ModuleCat.{max v u} A)) (q : ℤ)
-    (h : DerivedCategory.Ext
+    (h : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         ((ModuleCat.restrictScalars f).obj (ModuleCat.of B (ULift.{v} B)))) K q) :
     ((ModuleCat.restrictScalars f).obj
@@ -851,7 +852,7 @@ private theorem extHomologyAddEquiv_eq_extToHomology
     [RF.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso (ModuleCat.{max v u} A) (.up ℤ))]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (q : ℤ)
-    (h : DerivedCategory.Ext
+    (h : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         ((ModuleCat.restrictScalars f).obj (ModuleCat.of B (ULift.{v} B)))) K q) :
     extHomologyAddEquiv f RF α K q h = extToHomology f RF α K q h := by
@@ -877,7 +878,7 @@ private theorem extHomologyAddEquiv_eq_extToHomology
 /-- The normalized map is natural in the derived argument. -/
 private theorem extToHomology_naturality {K L : DerivedCategory (ModuleCat.{max v u} A)}
     (k : K ⟶ L) (q : ℤ)
-    (h : DerivedCategory.Ext
+    (h : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         ((ModuleCat.restrictScalars f).obj (ModuleCat.of B (ULift.{v} B)))) K q) :
     extToHomology f RF α L q (h ≫ (shiftFunctor _ q).map k) =
@@ -932,7 +933,7 @@ private noncomputable def extToHomologyLinearMap
     [RF.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso (ModuleCat.{max v u} A) (.up ℤ))]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (q : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         ((ModuleCat.restrictScalars f).obj (ModuleCat.of B (ULift.{v} B)))) K q →ₗ[A]
       ((ModuleCat.restrictScalars f).obj
@@ -1029,3 +1030,4 @@ def derivedCoextendScalarsHomologyLinearEquivExt
 end
 
 end Dualizing
+end Stacks

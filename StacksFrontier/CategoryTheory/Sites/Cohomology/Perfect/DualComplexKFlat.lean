@@ -91,7 +91,7 @@ universe u
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -106,7 +106,7 @@ variable [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
 `𝒪|_V`-module.** The two morphisms are the restrictions of the global ones, composed with the
 comparison `Stacks.SheafOfModules.SliceFinite.freeOverIso` between the free `𝒪|_V`-module on the
 index type and the restriction of the free `𝒪`-module on it. -/
-theorem nonempty_retract_free_over_of_retract_free (V : X.C) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.nonempty_retract_free_over_of_retract_free (V : X.C) (n : ℕ)
     {M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
     (i : M ⟶ SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ULift.{u} (Fin n)))
@@ -129,16 +129,16 @@ theorem nonempty_retract_free_over_of_retract_free (V : X.C) (n : ℕ)
 `𝒪`-module** — the hypothesis of [Stacks, Tag 0FNY] from the global condition of
 [Stacks, Tag 08FM]. The covering sieve of an object is the whole sieve, and over each of its
 members the retract is the restriction of the global retract. -/
-theorem isLocallyDirectSummandOfFiniteFree_of_isDirectSummandOfFiniteFree
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isLocallyDirectSummandOfFiniteFree_of_isDirectSummandOfFiniteFree
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hM : _root_.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :
+    (hM : Stacks.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :
     Stacks.SheafOfModules.IsLocallyDirectSummandOfFiniteFree X.O.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O) M := by
   obtain ⟨n, i, r, hir⟩ :=
-    (_root_.isDirectSummandOfFiniteFree_iff_free
+    (Stacks.isDirectSummandOfFiniteFree_iff_free
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M).1 hM
   exact fun U => ⟨⊤, X.J.top_mem U, fun V _ _ => ⟨ULift.{u} (Fin n), inferInstance,
-    nonempty_retract_free_over_of_retract_free X V n i r hir⟩⟩
+    Stacks.AlgebraicGeometry.RingedSite.nonempty_retract_free_over_of_retract_free X V n i r hir⟩⟩
 
 end Local
 
@@ -148,24 +148,24 @@ end Local
 again one.** The dual sheaf `𝑆heafHom(M, 𝒪)` is the internal Hom sheaf of [Stacks, Tag 03EM]
 into the structure sheaf, so this is
 `AlgebraicGeometry.RingedSite.isDirectSummandOfFiniteFree_internalHomSheaf_unit`. -/
-theorem isDirectSummandOfFiniteFree_dualSheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDirectSummandOfFiniteFree_dualSheaf
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hM : _root_.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :
-    _root_.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (hM : Stacks.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :
+    Stacks.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (Stacks.SheafOfModules.dualSheaf X.O.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O) M) :=
-  isDirectSummandOfFiniteFree_internalHomSheaf_unit X M hM
+  Stacks.AlgebraicGeometry.RingedSite.isDirectSummandOfFiniteFree_internalHomSheaf_unit X M hM
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **The dual sheaf of a zero module is zero.** A local section of it is a morphism out of a
 zero module on the slice site; the dual sheaf is the internal Hom sheaf of [Stacks, Tag 03EM]
 into the structure sheaf, so this is
 `AlgebraicGeometry.RingedSite.internalHomSheaf_isZero_of_isZero`. -/
-theorem isZero_dualSheaf {M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isZero_dualSheaf {M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
     (hM : IsZero M) :
     IsZero (Stacks.SheafOfModules.dualSheaf X.O.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O) M) :=
-  internalHomSheaf_isZero_of_isZero X hM
+  Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf_isZero_of_isZero X hM
 
 /-! ### The dual complex of a strictly perfect complex -/
 
@@ -179,32 +179,32 @@ perfect.** Its degree-`j` term is the dual sheaf of the degree-`(-j)` term of `�
 direct summand of a finite free `𝒪`-module by `isDirectSummandOfFiniteFree_dualSheaf`, and it
 vanishes whenever the degree-`(-j)` term of `ℱ^•` does, by `isZero_dualSheaf`; the degrees where
 the dual complex is nonzero therefore form a subset of the negation of a finite set. -/
-theorem isStrictlyPerfect_dualComplex
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_dualComplex
     (F : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (hterm : ∀ n : ℤ, Stacks.SheafOfModules.IsLocallyDirectSummandOfFiniteFree X.O.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O) (F.X n))
-    (hF : _root_.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :
-    _root_.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (hF : Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :
+    Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (Stacks.SheafOfModules.Strict.dualComplex X.O F hterm) where
   bounded := by
     refine (hF.bounded.image fun i : ℤ => -i).subset fun j hj => ?_
     simp only [Set.mem_ofPred_eq] at hj
-    exact ⟨-j, fun h => hj (isZero_dualSheaf X h), neg_neg j⟩
+    exact ⟨-j, fun h => hj (Stacks.AlgebraicGeometry.RingedSite.isZero_dualSheaf X h), neg_neg j⟩
   termDirectSummand j :=
-    isDirectSummandOfFiniteFree_dualSheaf X (F.X (-j)) (hF.termDirectSummand (-j))
+    Stacks.AlgebraicGeometry.RingedSite.isDirectSummandOfFiniteFree_dualSheaf X (F.X (-j)) (hF.termDirectSummand (-j))
 
 /-- **The dual complex of [Stacks, Tag 0FPR] of a strictly perfect complex is K-flat**, in the
 form the subcategory of K-flat complexes that the derived tensor product of [Stacks, Tag 0FPT]
 is built from reads K-flatness in. This is the hypothesis `hG` of
 `AlgebraicGeometry.RingedSite.derivedDualIsoQDualComplex`. -/
-theorem kFlatComplexes_dualComplex
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.kFlatComplexes_dualComplex
     (F : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (hterm : ∀ n : ℤ, Stacks.SheafOfModules.IsLocallyDirectSummandOfFiniteFree X.O.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O) (F.X n))
-    (hF : _root_.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :
+    (hF : Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :
     Stacks.SheafOfModules.DerivedMonoidal.KFlatComplexes X.O
       (Stacks.SheafOfModules.Strict.dualComplex X.O F hterm) :=
-  kFlatComplexes_of_isStrictlyPerfect X _ (isStrictlyPerfect_dualComplex X F hterm hF)
+  Stacks.AlgebraicGeometry.RingedSite.kFlatComplexes_of_isStrictlyPerfect X _ (Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_dualComplex X F hterm hF)
 
 end DualComplex
 

@@ -16,9 +16,11 @@ modulo an ideal of `S` contained in the nilradical, then `S` is formally smooth 
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct KaehlerDifferential
 
 namespace Algebra.FormallySmooth
+open scoped _root_.Algebra _root_.Algebra.FormallySmooth
 
 variable {R P : Type*} [CommRing R] [CommRing P] [Algebra R P]
 
@@ -101,12 +103,12 @@ theorem cotangentBasisMap_surjective {r : ℕ} (f : Fin r → P) :
 /-- Let `P` be formally smooth over `R` and `S = P / (f₁, …, fᵣ)`. If some `S`-linear map
 `l : S ⊗_P Ω_{P/R} → Sʳ` sends each `1 ⊗ d fᵢ` to the `i`-th basis vector, then `S` is formally
 smooth over `R`. -/
-theorem quotient_span_of_retraction [FormallySmooth R P] {r : ℕ} (f : Fin r → P)
+theorem quotient_span_of_retraction [_root_.Algebra.FormallySmooth R P] {r : ℕ} (f : Fin r → P)
     (l : (P ⧸ Ideal.span (Set.range f)) ⊗[P] Ω[P⁄R] →ₗ[P ⧸ Ideal.span (Set.range f)]
       (Fin r → P ⧸ Ideal.span (Set.range f)))
     (hl : ∀ i, l (1 ⊗ₜ D R P (f i)) = Pi.single i 1) :
-    FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
-  rw [FormallySmooth.iff_split_injection (P := P) (A := P ⧸ Ideal.span (Set.range f))
+    _root_.Algebra.FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
+  rw [_root_.Algebra.FormallySmooth.iff_split_injection (P := P) (A := P ⧸ Ideal.span (Set.range f))
     Ideal.Quotient.mk_surjective]
   refine ⟨cotangentBasisMap f ∘ₗ l.restrictScalars P, ?_⟩
   refine LinearMap.ext_on_range (span_range_toCotangent_eq_top f) fun i => ?_
@@ -117,13 +119,13 @@ theorem quotient_span_of_retraction [FormallySmooth R P] {r : ℕ} (f : Fin r �
 /-- Let `P` be formally smooth over `R`, `S = P / (f₁, …, fᵣ)` and `K ⊆ S` an ideal inside the
 nilradical. If some `S`-linear map `ψ : S ⊗_P Ω_{P/R} → Sʳ` sends each `1 ⊗ d fᵢ` to the `i`-th
 basis vector modulo `K`, then `S` is formally smooth over `R`. -/
-theorem quotient_span_of_retraction_mod_nil [FormallySmooth R P] {r : ℕ} (f : Fin r → P)
+theorem quotient_span_of_retraction_mod_nil [_root_.Algebra.FormallySmooth R P] {r : ℕ} (f : Fin r → P)
     (K : Ideal (P ⧸ Ideal.span (Set.range f))) (hK : K ≤ nilradical _)
     (ψ : (P ⧸ Ideal.span (Set.range f)) ⊗[P] Ω[P⁄R] →ₗ[P ⧸ Ideal.span (Set.range f)]
       (Fin r → P ⧸ Ideal.span (Set.range f)))
     (hψ : ∀ i j, ψ (1 ⊗ₜ D R P (f i)) j -
       (Pi.single i 1 : Fin r → P ⧸ Ideal.span (Set.range f)) j ∈ K) :
-    FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
+    _root_.Algebra.FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
   set S := P ⧸ Ideal.span (Set.range f)
   let M : Matrix (Fin r) (Fin r) S := Matrix.of fun i j => ψ (1 ⊗ₜ D R P (f i)) j
   have hdet : M.det - 1 ∈ K := by
@@ -149,11 +151,11 @@ theorem quotient_span_of_retraction_mod_nil [FormallySmooth R P] {r : ℕ} (f : 
 formally smooth over `R`, `S = P / (f₁, …, fᵣ)` and `K ⊆ S` an ideal inside the nilradical. If
 some `R`-derivation `δ : P → (S / K)ʳ` sends each `fᵢ` to the `i`-th basis vector, then `S` is
 formally smooth over `R`. -/
-theorem quotient_span_of_derivation_mod_nil [FormallySmooth R P] {r : ℕ} (f : Fin r → P)
+theorem quotient_span_of_derivation_mod_nil [_root_.Algebra.FormallySmooth R P] {r : ℕ} (f : Fin r → P)
     (K : Ideal (P ⧸ Ideal.span (Set.range f))) (hK : K ≤ nilradical _)
     (δ : Derivation R P (Fin r → (P ⧸ Ideal.span (Set.range f)) ⧸ K))
     (hδ : ∀ i, δ (f i) = Pi.single i 1) :
-    FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
+    _root_.Algebra.FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
   set S := P ⧸ Ideal.span (Set.range f)
   let G : S ⊗[P] Ω[P⁄R] →ₗ[S] (Fin r → S ⧸ K) := δ.liftKaehlerDifferential.liftBaseChange S
   let q : (Fin r → S) →ₗ[S] (Fin r → S ⧸ K) :=
@@ -178,13 +180,13 @@ theorem quotient_span_of_derivation_mod_nil [FormallySmooth R P] {r : ℕ} (f : 
 classes of the `fᵢ` are `S₀`-linearly independent in the conormal module, then some
 `R₀`-derivation `P₀ → S₀ʳ` sends each `fᵢ` to the `i`-th basis vector. -/
 theorem exists_derivation_of_quotient_span {R₀ P₀ : Type*} [CommRing R₀] [CommRing P₀]
-    [Algebra R₀ P₀] [FormallySmooth R₀ P₀] {r : ℕ} (f : Fin r → P₀)
-    [FormallySmooth R₀ (P₀ ⧸ Ideal.span (Set.range f))]
+    [Algebra R₀ P₀] [_root_.Algebra.FormallySmooth R₀ P₀] {r : ℕ} (f : Fin r → P₀)
+    [_root_.Algebra.FormallySmooth R₀ (P₀ ⧸ Ideal.span (Set.range f))]
     (hinj : Function.Injective (cotangentBasisMap f)) :
     ∃ δ : Derivation R₀ P₀ (Fin r → P₀ ⧸ Ideal.span (Set.range f)),
       ∀ i, δ (f i) = Pi.single i 1 := by
   set S₀ := P₀ ⧸ Ideal.span (Set.range f)
-  obtain ⟨L, hL⟩ := (FormallySmooth.iff_split_injection (R := R₀) (P := P₀) (A := S₀)
+  obtain ⟨L, hL⟩ := (_root_.Algebra.FormallySmooth.iff_split_injection (R := R₀) (P := P₀) (A := S₀)
     Ideal.Quotient.mk_surjective).1 inferInstance
   let e := LinearEquiv.ofBijective (cotangentBasisMap f) ⟨hinj, cotangentBasisMap_surjective f⟩
   let l : Ω[P₀⁄R₀] →ₗ[P₀] (Fin r → S₀) :=
@@ -202,13 +204,13 @@ theorem exists_derivation_of_quotient_span {R₀ P₀ : Type*} [CommRing R₀] [
 formally smooth over `R`, let `J ⊆ R` be an ideal inside the nilradical, and write
 `P₀ = P / JP`. If some `R`-derivation `P₀ → (P₀ / (f̄₁, …, f̄ᵣ))ʳ` sends each `f̄ᵢ` to the
 `i`-th basis vector, then `P / (f₁, …, fᵣ)` is formally smooth over `R`. -/
-theorem quotient_span_of_derivation_reduction [FormallySmooth R P] (J : Ideal R)
+theorem quotient_span_of_derivation_reduction [_root_.Algebra.FormallySmooth R P] (J : Ideal R)
     (hJ : J ≤ nilradical R) {r : ℕ} (f : Fin r → P)
     (δ₀ : Derivation R (P ⧸ J.map (algebraMap R P))
       (Fin r → (P ⧸ J.map (algebraMap R P)) ⧸
         Ideal.span (Set.range (Ideal.Quotient.mk (J.map (algebraMap R P)) ∘ f))))
     (hδ₀ : ∀ i, δ₀ (Ideal.Quotient.mk _ (f i)) = Pi.single i 1) :
-    FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
+    _root_.Algebra.FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
   set S := P ⧸ Ideal.span (Set.range f)
   set K : Ideal S := J.map (algebraMap R S)
   let J' := J.map (algebraMap R P)
@@ -256,3 +258,4 @@ theorem quotient_span_of_derivation_reduction [FormallySmooth R P] (J : Ideal R)
     exact map_pi_single_one_apply φ i j
 
 end Algebra.FormallySmooth
+end Stacks

@@ -52,7 +52,7 @@ consumer must still supply is the computation of `η_𝒢 ≫ k` at its own coef
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -81,9 +81,10 @@ independently, as in `CategoryTheory.Sheaf.cotangentComplex`.
 * [Stacks Project, Tag 08SR](https://stacks.math.columbia.edu/tag/08SR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 
 namespace CategoryTheory
@@ -202,9 +203,9 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 /-- A comparison `G ⋙ H ≅ H ⋙ G'` of commuting endofunctors, iterated `n` times. -/
 def Functor.iterateCompIso {G : C ⥤ C} {G' : D ⥤ D} {H : C ⥤ D}
-    (e : G ⋙ H ≅ H ⋙ G') : (n : ℕ) → G.iterate n ⋙ H ≅ H ⋙ G'.iterate n
+    (e : G ⋙ H ≅ H ⋙ G') : (n : ℕ) → (iterate G n) ⋙ H ≅ H ⋙ (iterate G' n)
   | 0 => Iso.refl H
-  | n + 1 => Functor.isoWhiskerLeft (G.iterate n) e ≪≫
+  | n + 1 => Functor.isoWhiskerLeft ((iterate G n)) e ≪≫
       Functor.isoWhiskerRight (Functor.iterateCompIso e n) G'
 
 /-- At the first iterate the comparison still commutes with the given counits. -/
@@ -226,13 +227,13 @@ lemma Functor.iterateCompIso_godementFace {G : C ⥤ C} {G' : D ⥤ D} {H : C �
     simpa [Godement.face, Functor.iterateCompIso, Functor.iterate] using (hε X).symm
   | succ n ih =>
     refine Fin.cases ?_ (fun j => ?_) j
-    · simp only [Godement.Prep.face_zero, whiskerLeft_app]
-      change H.map (ε.app ((G.iterate (n + 1)).obj X)) ≫ _ =
+    · simp only [Godement.Prep.face_zero, Functor.whiskerLeft_app]
+      change H.map (ε.app (((iterate G (n + 1))).obj X)) ≫ _ =
         (e.hom.app _ ≫ G'.map ((Functor.iterateCompIso e (n + 1)).hom.app X)) ≫ _
       have hn := ε'.naturality ((Functor.iterateCompIso e (n + 1)).hom.app X)
       dsimp only [Functor.id_map, Functor.comp_obj] at hn
       rw [Category.assoc, hn, ← Category.assoc, hε]
-    · simp only [Godement.Prep.face_succ, whiskerRight_app]
+    · simp only [Godement.Prep.face_succ, Functor.whiskerRight_app]
       change H.map (G.map ((Godement.face ε n j).app X)) ≫
         (e.hom.app _ ≫ G'.map ((Functor.iterateCompIso e n).hom.app X)) =
         (e.hom.app _ ≫ G'.map ((Functor.iterateCompIso e (n + 1)).hom.app X)) ≫
@@ -257,8 +258,8 @@ lemma Functor.iterateCompIso_godementDegeneracy {G : C ⥤ C} {G' : D ⥤ D} {H 
     simpa [Godement.degeneracy, Functor.iterateCompIso, Functor.iterate] using hδ X
   | succ n ih =>
     refine Fin.cases ?_ (fun j => ?_) j
-    · simp only [Godement.Prep.degeneracy_zero, whiskerLeft_app]
-      change H.map (δ.app ((G.iterate (n + 1)).obj X)) ≫
+    · simp only [Godement.Prep.degeneracy_zero, Functor.whiskerLeft_app]
+      change H.map (δ.app (((iterate G (n + 1))).obj X)) ≫
         (e.hom.app _ ≫ G'.map (e.hom.app _ ≫
           G'.map ((Functor.iterateCompIso e (n + 1)).hom.app X))) =
         (e.hom.app _ ≫ G'.map ((Functor.iterateCompIso e (n + 1)).hom.app X)) ≫ _
@@ -268,8 +269,8 @@ lemma Functor.iterateCompIso_godementDegeneracy {G : C ⥤ C} {G' : D ⥤ D} {H 
       simpa only [Functor.map_comp, Category.assoc] using
         congrArg (fun k => k ≫ G'.map (G'.map
           ((Functor.iterateCompIso e (n + 1)).hom.app X)))
-          (hδ ((G.iterate (n + 1)).obj X))
-    · simp only [Godement.Prep.degeneracy_succ, whiskerRight_app]
+          (hδ (((iterate G (n + 1))).obj X))
+    · simp only [Godement.Prep.degeneracy_succ, Functor.whiskerRight_app]
       change H.map (G.map ((Godement.degeneracy δ n j).app X)) ≫
         (e.hom.app _ ≫ G'.map ((Functor.iterateCompIso e (n + 2)).hom.app X)) =
         (e.hom.app _ ≫ G'.map ((Functor.iterateCompIso e (n + 1)).hom.app X)) ≫
@@ -382,6 +383,7 @@ end RingUnit
 end CategoryTheory
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w u' v' w'
 
@@ -394,7 +396,7 @@ variable (J : GrothendieckTopology C) {A B : Sheaf J CommRingCat.{max u v w}}
 /-- The sheaf of `A`-algebras which freely generates the degree-`n` term of the standard
 resolution: the `n`-fold iterate of the free–forgetful comonad applied to `B`. -/
 noncomputable abbrev standardResolutionIterate (a : A ⟶ B) (n : ℕ) : Under A :=
-  (((standardResolutionComonad J A : Comonad (Under A)) : Under A ⥤ Under A).iterate n).obj
+  ((Functor.iterate ((standardResolutionComonad J A : Comonad (Under A)) : Under A ⥤ Under A) n)).obj
     (Under.mk a)
 
 /-- The degree-`n` term of the standard resolution is the free `A`-algebra sheaf on the
@@ -567,3 +569,4 @@ end FreeAlgebraComparison
 end CategoryTheory.Sheaf
 
 end
+end Stacks

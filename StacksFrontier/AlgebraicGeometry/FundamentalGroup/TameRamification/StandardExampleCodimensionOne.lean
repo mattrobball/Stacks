@@ -50,6 +50,7 @@ the standard morphism over `S` proved in
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 open scoped TensorProduct
@@ -57,11 +58,12 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The open subscheme `Spec(A_f)` of `Spec(A)` over which the standard cover lives. -/
 public abbrev standardTamelyRamifiedOpen (A : Type u) [CommRing A] (f : A) :
-    Spec (CommRingCat.of (Localization.Away f)) ⟶ Spec (CommRingCat.of A) :=
-  Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away f)))
+    AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away f)))
 
 /-- A prime containing `f` whose localization is a discrete valuation ring is minimal over
 `f`. -/
@@ -149,61 +151,61 @@ spectra of fields are `Spec` of ring maps `R → K` and `B → L` compatible wit
 the point, and no proper `K`-subalgebra of `L` contains the image of `B`. -/
 private theorem exists_ringHom_of_isFieldFactorAt
     {R₀ R B : Type u} [CommRing R₀] [CommRing R] [CommRing B]
-    (iota : R₀ →+* R) (beta : R →+* B) (x : Spec (CommRingCat.of R₀))
+    (iota : R₀ →+* R) (beta : R →+* B) (x : AlgebraicGeometry.Spec (CommRingCat.of R₀))
     {K L : Type u} [Field K] [Field L]
-    [Algebra R₀ ((Spec (CommRingCat.of R₀)).presheaf.stalk x)]
-    [Algebra ((Spec (CommRingCat.of R₀)).presheaf.stalk x) K] [Algebra K L]
+    [Algebra R₀ ((AlgebraicGeometry.Spec (CommRingCat.of R₀)).presheaf.stalk x)]
+    [Algebra ((AlgebraicGeometry.Spec (CommRingCat.of R₀)).presheaf.stalk x) K] [Algebra K L]
     [FiniteDimensional K L]
-    (hst : (Spec (CommRingCat.of R₀)).fromSpecStalk x = Spec.map (CommRingCat.ofHom
-      (algebraMap R₀ ((Spec (CommRingCat.of R₀)).presheaf.stalk x))))
-    (hFF : Stacks.FundamentalGroup.IsFieldFactorAt (Spec.map (CommRingCat.ofHom iota))
-      (Spec.map (CommRingCat.ofHom beta)) x K L) :
+    (hst : (AlgebraicGeometry.Spec (CommRingCat.of R₀)).fromSpecStalk x = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (algebraMap R₀ ((AlgebraicGeometry.Spec (CommRingCat.of R₀)).presheaf.stalk x))))
+    (hFF : Stacks.FundamentalGroup.IsFieldFactorAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom iota))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom beta)) x K L) :
     ∃ chi : R →+* K, ∃ psi : B →+* L,
-      chi.comp iota = (algebraMap ((Spec (CommRingCat.of R₀)).presheaf.stalk x) K).comp
-          (algebraMap R₀ ((Spec (CommRingCat.of R₀)).presheaf.stalk x)) ∧
+      chi.comp iota = (algebraMap ((AlgebraicGeometry.Spec (CommRingCat.of R₀)).presheaf.stalk x) K).comp
+          (algebraMap R₀ ((AlgebraicGeometry.Spec (CommRingCat.of R₀)).presheaf.stalk x)) ∧
         psi.comp beta = (algebraMap K L).comp chi ∧
         ∀ T : Subalgebra K L, (∀ b : B, psi b ∈ T) → T = ⊤ := by
   obtain ⟨w, v, hw, hv, eiso, heiso⟩ := hFF
-  obtain ⟨wh, rfl⟩ := Spec.map_surjective w
-  obtain ⟨vh, rfl⟩ := Spec.map_surjective v
-  rw [hst, ← Spec.map_comp, ← Spec.map_comp] at hw
-  rw [← Spec.map_comp, ← Spec.map_comp] at hv
-  have hw' := congrArg CommRingCat.Hom.hom (Spec.map_injective hw)
-  have hv' := congrArg CommRingCat.Hom.hom (Spec.map_injective hv)
+  obtain ⟨wh, rfl⟩ := AlgebraicGeometry.Spec.map_surjective w
+  obtain ⟨vh, rfl⟩ := AlgebraicGeometry.Spec.map_surjective v
+  rw [hst, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp] at hw
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp] at hv
+  have hw' := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective hw)
+  have hv' := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective hv)
   simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at hw' hv'
   refine ⟨wh.hom, vh.hom, hw', hv', ?_⟩
   revert eiso heiso
-  generalize Spec.map vh (IsLocalRing.closedPoint L) = y
+  generalize AlgebraicGeometry.Spec.map vh (IsLocalRing.closedPoint L) = y
   intro eiso heiso T hT
   let : Field ↥T := (isField_subalgebra T).toField
-  have hval : Spec.map (CommRingCat.ofHom (Subalgebra.val T).toRingHom)
-      ≫ Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT)) = Spec.map vh := by
-    rw [← Spec.map_comp]
+  have hval : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subalgebra.val T).toRingHom)
+      ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT)) = AlgebraicGeometry.Spec.map vh := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
   have hIso : IsIso (CommRingCat.ofHom
       (eiso.symm.toRingHom.comp (Subalgebra.val T).toRingHom)) := by
     refine Stacks.FundamentalGroup.isIso_of_specMap_comp_eq_fromSpecResidueField _ _
-      (Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT))) ?_
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT))) ?_
     have h2 : CommRingCat.ofHom eiso.toRingHom ≫ CommRingCat.ofHom eiso.symm.toRingHom = 𝟙 _ :=
       CommRingCat.hom_ext (RingHom.ext fun z => eiso.symm_apply_apply z)
-    have h3 : Spec.map (CommRingCat.ofHom eiso.symm.toRingHom)
-        ≫ Spec.map (CommRingCat.ofHom eiso.toRingHom) = 𝟙 _ := by
-      rw [← Spec.map_comp, h2, Spec.map_id]
-    calc Spec.map (CommRingCat.ofHom
+    have h3 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom eiso.symm.toRingHom)
+        ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eiso.toRingHom) = 𝟙 _ := by
+      rw [← AlgebraicGeometry.Spec.map_comp, h2, AlgebraicGeometry.Spec.map_id]
+    calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (eiso.symm.toRingHom.comp (Subalgebra.val T).toRingHom))
-          ≫ Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT))
-        = Spec.map (CommRingCat.ofHom eiso.symm.toRingHom)
-            ≫ Spec.map (CommRingCat.ofHom (Subalgebra.val T).toRingHom)
-              ≫ Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT)) := by
+          ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT))
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom eiso.symm.toRingHom)
+            ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subalgebra.val T).toRingHom)
+              ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT)) := by
           rw [← Category.assoc]
-          exact congrArg (· ≫ Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT)))
-            (Spec.map_comp (CommRingCat.ofHom (Subalgebra.val T).toRingHom)
+          exact congrArg (· ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (vh.hom.codRestrict T hT)))
+            (AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom (Subalgebra.val T).toRingHom)
               (CommRingCat.ofHom eiso.symm.toRingHom))
-      _ = Spec.map (CommRingCat.ofHom eiso.symm.toRingHom) ≫ Spec.map vh := by rw [hval]
-      _ = Spec.map (CommRingCat.ofHom eiso.symm.toRingHom)
-            ≫ Spec.map (CommRingCat.ofHom eiso.toRingHom)
-            ≫ (Spec (CommRingCat.of B)).fromSpecResidueField y := by rw [heiso]
-      _ = (Spec (CommRingCat.of B)).fromSpecResidueField y := by
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom eiso.symm.toRingHom) ≫ AlgebraicGeometry.Spec.map vh := by rw [hval]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom eiso.symm.toRingHom)
+            ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eiso.toRingHom)
+            ≫ (AlgebraicGeometry.Spec (CommRingCat.of B)).fromSpecResidueField y := by rw [heiso]
+      _ = (AlgebraicGeometry.Spec (CommRingCat.of B)).fromSpecResidueField y := by
           rw [← Category.assoc, h3, Category.id_comp]
   have hsurj : Function.Surjective (Subalgebra.val T) := by
     have hbij := (ConcreteCategory.isIso_iff_bijective _).mp hIso
@@ -261,29 +263,29 @@ private theorem standardTamelyRamifiedCover_isTamelyRamifiedAt
     (A : Type u) [CommRing A] [IsNoetherianRing A] (f : A) (e : ℕ) [NeZero e]
     (hf : f ∈ nonZeroDivisors A)
     (hred : _root_.IsReduced (A ⧸ Ideal.span ({f} : Set A)))
-    (hinv : IsUnit (e : A)) (x : Spec (CommRingCat.of A))
+    (hinv : IsUnit (e : A)) (x : AlgebraicGeometry.Spec (CommRingCat.of A))
     (hx : x ∉ Set.range (standardTamelyRamifiedOpen A f).base)
-    [IsDomain ((Spec (CommRingCat.of A)).presheaf.stalk x)]
-    [IsDiscreteValuationRing ((Spec (CommRingCat.of A)).presheaf.stalk x)]
+    [IsDomain ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x)]
+    [IsDiscreteValuationRing ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x)]
     (K L : Type u) [Field K] [Field L]
-    [Algebra ((Spec (CommRingCat.of A)).presheaf.stalk x) K]
-    [IsFractionRing ((Spec (CommRingCat.of A)).presheaf.stalk x) K]
+    [Algebra ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K]
+    [IsFractionRing ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K]
     [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]
-    [Algebra ((Spec (CommRingCat.of A)).presheaf.stalk x) L]
-    [IsScalarTower ((Spec (CommRingCat.of A)).presheaf.stalk x) K L]
+    [Algebra ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) L]
+    [IsScalarTower ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K L]
     (hFF : Stacks.FundamentalGroup.IsFieldFactorAt (standardTamelyRamifiedOpen A f)
       (standardTamelyRamifiedCover A f e) x K L) :
     IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo
-      ((Spec (CommRingCat.of A)).presheaf.stalk x) K L := by
-  let : Algebra A ((Spec (CommRingCat.of A)).presheaf.stalk x) :=
-    (StructureSheaf.toStalk (CommRingCat.of A) x).hom.toAlgebra
+      ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K L := by
+  let : Algebra A ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) :=
+    (AlgebraicGeometry.StructureSheaf.toStalk (CommRingCat.of A) x).hom.toAlgebra
   have : x.asIdeal.IsPrime := x.isPrime
-  have : IsLocalization.AtPrime ((Spec (CommRingCat.of A)).presheaf.stalk x) x.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk (CommRingCat.of A) x
-  have hst : (Spec (CommRingCat.of A)).fromSpecStalk x
-      = Spec.map (CommRingCat.ofHom
-        (algebraMap A ((Spec (CommRingCat.of A)).presheaf.stalk x))) :=
-    Spec.fromSpecStalk_eq' _ _
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) x.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (CommRingCat.of A) x
+  have hst : (AlgebraicGeometry.Spec (CommRingCat.of A)).fromSpecStalk x
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap A ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x))) :=
+    AlgebraicGeometry.Spec.fromSpecStalk_eq' _ _
   have hfp : f ∈ x.asIdeal := by
     by_contra hmem
     refine hx ?_
@@ -303,15 +305,15 @@ private theorem standardTamelyRamifiedCover_isTamelyRamifiedAt
       psi ((algebraMap (standardTamelyRamifiedAlgebra A f e)
           (Localization.Away (algebraMap A (standardTamelyRamifiedAlgebra A f e) f)))
         (algebraMap A (standardTamelyRamifiedAlgebra A f e) a))
-        = algebraMap ((Spec (CommRingCat.of A)).presheaf.stalk x) L
-          (algebraMap A ((Spec (CommRingCat.of A)).presheaf.stalk x) a) := by
+        = algebraMap ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) L
+          (algebraMap A ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) a) := by
     intro a
     have h0 := DFunLike.congr_fun hmapcomp a
     have h1 := DFunLike.congr_fun hpsi (algebraMap A (Localization.Away f) a)
     have h2 := DFunLike.congr_fun hchi a
     simp only [RingHom.comp_apply] at h0 h1 h2
     rw [h0, h1, h2,
-      IsScalarTower.algebraMap_apply ((Spec (CommRingCat.of A)).presheaf.stalk x) K L]
+      IsScalarTower.algebraMap_apply ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K L]
   have hrootpow : (AdjoinRoot.root (Polynomial.X ^ e - Polynomial.C f) :
       standardTamelyRamifiedAlgebra A f e) ^ e
       = algebraMap A (standardTamelyRamifiedAlgebra A f e) f := by
@@ -319,15 +321,15 @@ private theorem standardTamelyRamifiedCover_isTamelyRamifiedAt
     simp only [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C,
       sub_eq_zero] at h
     exact h
-  have hSne : algebraMap A ((Spec (CommRingCat.of A)).presheaf.stalk x) f ≠ 0 :=
+  have hSne : algebraMap A ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) f ≠ 0 :=
     nonZeroDivisors.ne_zero (IsLocalization.nonZeroDivisors_le_comap
-      (S := ↥((Spec (CommRingCat.of A)).presheaf.stalk x)) x.asIdeal.primeCompl hf)
+      (S := ↥((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x)) x.asIdeal.primeCompl hf)
   have hinj : Function.Injective
-      (algebraMap ((Spec (CommRingCat.of A)).presheaf.stalk x) L) := by
-    rw [IsScalarTower.algebraMap_eq ((Spec (CommRingCat.of A)).presheaf.stalk x) K L,
+      (algebraMap ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) L) := by
+    rw [IsScalarTower.algebraMap_eq ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K L,
       RingHom.coe_comp]
     exact (algebraMap K L).injective.comp
-      (IsFractionRing.injective ((Spec (CommRingCat.of A)).presheaf.stalk x) K)
+      (IsFractionRing.injective ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K)
   obtain ⟨t, hts⟩ : ∃ t : L, psi ((algebraMap (standardTamelyRamifiedAlgebra A f e)
       (Localization.Away (algebraMap A (standardTamelyRamifiedAlgebra A f e) f)))
       (AdjoinRoot.root (Polynomial.X ^ e - Polynomial.C f))) = t := ⟨_, rfl⟩
@@ -346,7 +348,7 @@ private theorem standardTamelyRamifiedCover_isTamelyRamifiedAt
           (algebraMap A (standardTamelyRamifiedAlgebra A f e) a))
           ∈ Algebra.adjoin K ({t} : Set L)
       rw [hAmem a,
-        IsScalarTower.algebraMap_apply ((Spec (CommRingCat.of A)).presheaf.stalk x) K L]
+        IsScalarTower.algebraMap_apply ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K L]
       exact Subalgebra.algebraMap_mem _ _
   have hgne : psi ((algebraMap (standardTamelyRamifiedAlgebra A f e)
       (Localization.Away (algebraMap A (standardTamelyRamifiedAlgebra A f e) f)))
@@ -355,7 +357,7 @@ private theorem standardTamelyRamifiedCover_isTamelyRamifiedAt
     intro hcon
     exact hSne (hinj (by rw [hcon, map_zero]))
   refine isTamelyRamified_of_adjoin_root hf hred hinv hfp
-    ((Spec (CommRingCat.of A)).presheaf.stalk x) K L t ?_ ?_
+    ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk x) K L t ?_ ?_
   · have hpow : psi ((algebraMap (standardTamelyRamifiedAlgebra A f e)
           (Localization.Away (algebraMap A (standardTamelyRamifiedAlgebra A f e) f)))
         (AdjoinRoot.root (Polynomial.X ^ e - Polynomial.C f))) ^ e
@@ -398,3 +400,4 @@ public theorem standardTamelyRamifiedCover_isTamelyRamifiedInCodimensionOne
     hFF
 
 end AlgebraicGeometry
+end Stacks

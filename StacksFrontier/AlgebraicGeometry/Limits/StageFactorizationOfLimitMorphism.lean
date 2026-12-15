@@ -33,18 +33,20 @@ and `CategoryTheory.Limits.IsLimit.inOver` transport them to `Over S`.
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure morphisms of a diagram given as a natural transformation to a constant functor
 are compatible with the transition morphisms. -/
-theorem map_comp_natTrans_app {I : Type u} [Category.{u} I] {S : Scheme.{u}}
-    (D : I ⥤ Scheme.{u}) (p : D ⟶ (Functor.const I).obj S) {i j : I} (e : i ⟶ j) :
+theorem map_comp_natTrans_app {I : Type u} [Category.{u} I] {S : AlgebraicGeometry.Scheme.{u}}
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (p : D ⟶ (Functor.const I).obj S) {i j : I} (e : i ⟶ j) :
     D.map e ≫ p.app j = p.app i := by
   simp
 
@@ -52,25 +54,26 @@ theorem map_comp_natTrans_app {I : Type u} [Category.{u} I] {S : Scheme.{u}}
 finite presentation over `S` factors through a stage**, by a morphism which is again a morphism
 over `S`. -/
 theorem exists_stage_comp_eq_of_locallyOfFinitePresentation
-    {S : Scheme.{u}} {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
+    {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Category.{u} I] [IsCofiltered I]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
     (c : Cone D) (hc : IsLimit c) (m : c.pt ⟶ S) (hm : ∀ i, c.π.app i ≫ p.app i = m)
-    (haff : ∀ i, IsAffine (D.obj i))
-    {T : Scheme.{u}} (q : T ⟶ S) [LocallyOfFinitePresentation q]
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (D.obj i))
+    {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation q]
     (g : c.pt ⟶ T) (hg : g ≫ q = m) :
     ∃ (i : I) (gi : D.obj i ⟶ T), gi ≫ q = p.app i ∧ c.π.app i ≫ gi = g := by
   have hf : ∀ {i j : I} (e : i ⟶ j), D.map e ≫ p.app j = p.app i :=
     fun {_ _} e => map_comp_natTrans_app D p e
   have : Nonempty I := IsCofiltered.nonempty
-  have : LocallyOfFinitePresentation (Over.mk q).hom := ‹LocallyOfFinitePresentation q›
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Over.mk q).hom := ‹AlgebraicGeometry.LocallyOfFinitePresentation q›
   have H : Scheme.IsLimitPreserving S (yoneda.obj (Over.mk q)) :=
     Scheme.isLimitPreserving_yoneda_of_locallyOfFinitePresentation (Over.mk q)
   obtain ⟨i, gi, hgi⟩ := Scheme.exists_comp_eq_of_isLimitPreserving H
-    (D.toOver S p.app hf) (Cone.inOver p.app hf c m hm)
-    (IsLimit.inOver p.app hf hc m hm) (fun i => haff i)
+    (D.toOver S p.app hf) (CategoryTheory.Limits.Cone.inOver p.app hf c m hm)
+    (CategoryTheory.Limits.IsLimit.inOver p.app hf hc m hm) (fun i => haff i)
     (Over.homMk g hg)
   exact ⟨i, gi.left, Over.w gi, congrArg Over.Hom.left hgi⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

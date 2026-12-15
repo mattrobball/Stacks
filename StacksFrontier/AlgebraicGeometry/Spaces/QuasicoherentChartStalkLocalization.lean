@@ -43,15 +43,17 @@ the sections of `AlgebraicGeometry.Space.restrictToChart` unfolds its sheafifica
 out.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The length of a stalk of a quasi-coherent module is the length of a localized module of
 sections.**  Let `M` be a quasi-coherent module on a scheme `Y`, let `x` be a point of an affine
@@ -59,8 +61,8 @@ open `U`, and let `E` be a `Γ(Y, U)`-module with a semilinear additive isomorph
 sections over `U` of a module `N` isomorphic to `M`.  Then the length of the stalk `M_x` over
 `𝒪_{Y, x}` is the length of `E` localized at the prime of `x`, over the localization of
 `Γ(Y, U)` at that prime. -/
-theorem length_stalk_eq_length_localizedModule {Y : Scheme.{u}} {M N : Y.Modules}
-    [M.IsQuasicoherent] (ι : N ≅ M) {U : Y.Opens} (hU : IsAffineOpen U) {x : Y} (hx : x ∈ U)
+theorem length_stalk_eq_length_localizedModule {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules}
+    [M.IsQuasicoherent] (ι : N ≅ M) {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : Y} (hx : x ∈ U)
     {E : Type u} [AddCommGroup E] [Module Γ(Y, U) E] (e : E ≃+ Γ(N, U))
     (he : ∀ (c : Γ(Y, U)) (y : E), e (c • y) = c • e y) :
     letI := Stacks.ModuleStalkSpecialization.stalkModule M x
@@ -85,9 +87,9 @@ theorem length_stalk_eq_length_localizedModule {Y : Scheme.{u}} {M N : Y.Modules
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk x))).primeCompl (Y.presheaf.stalk x) := by
     rwa [← hS]
   let ψ : E ≃ₗ[Γ(Y, U)] Γ(M, U) :=
-    { e.trans (((Scheme.Modules.toPresheaf Y).mapIso ι).app (op U)).addCommGroupIsoToAddEquiv with
+    { e.trans (((AlgebraicGeometry.Scheme.Modules.toPresheaf Y).mapIso ι).app (op U)).addCommGroupIsoToAddEquiv with
       map_smul' := fun c y => (congrArg (ι.hom.app U) (he c y)).trans
-        (Scheme.Modules.Hom.app_smul ι.hom c (e y)) }
+        (AlgebraicGeometry.Scheme.Modules.Hom.app_smul ι.hom c (e y)) }
   have : IsLocalizedModule (Ideal.comap (Y.presheaf.germ U x hx).hom
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk x))).primeCompl
       (Stacks.ModuleStalkSpecialization.germₗ M hx ∘ₗ ψ.toLinearMap) := by
@@ -102,8 +104,9 @@ theorem length_stalk_eq_length_localizedModule {Y : Scheme.{u}} {M N : Y.Modules
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The length of a quasi-coherent module at a geometric point, on an affine chart.**  Let `F`
 be a quasi-coherent `𝒪_X`-module, let `W` be an étale chart of `X` whose scheme is affine, and
@@ -116,9 +119,9 @@ The length at `x̄` is the length of the stalk of the chart restriction at `u`
 restriction is a quasi-coherent module on the affine scheme of `W` whose sections over `⊤` are
 `F(W)`, so `AlgebraicGeometry.length_stalk_eq_length_localizedModule` applies. -/
 theorem geometricLength_eq_length_localizedModule_chartPrimeAt (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (xbar : GeometricPoint B S hS X.obj) (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine (chartScheme W)) (u : chartScheme W)
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (u : chartScheme W)
     (hu : chartSchemeToPoints B S hS X.obj W u = xbar.image) :
     geometricLength B S hS X xbar F =
       Module.length (Localization.AtPrime (chartPrimeAt B S hS X.property W u))
@@ -135,9 +138,10 @@ theorem geometricLength_eq_length_localizedModule_chartPrimeAt (X : AlgebraicSpa
       e (c • y) = c • e y :=
     fun c y => congrArg ULift.up (F.val.map_smul (chartOpensTopHom B S hS X W).op c y)
   exact length_stalk_eq_length_localizedModule (M := M)
-    (restrictToChartIsoChartRestrictionSheaf B S hS X F W).symm (isAffineOpen_top _)
+    (restrictToChartIsoChartRestrictionSheaf B S hS X F W).symm (AlgebraicGeometry.isAffineOpen_top _)
     (x := u) trivial e he
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

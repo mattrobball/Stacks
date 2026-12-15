@@ -100,7 +100,7 @@ namespace BoundedComplex
 /-- Composing multiplication by two matrices is multiplication by their product.  Stated for
 matrices with explicit index ranks so that it can be applied in term mode to the differentials of
 a bounded matrix complex, whose index types are not syntactically of this form. -/
-private theorem ofHom_mulVecLin_comp {B : Type u} [CommRing B] {k l m : ℕ}
+private theorem _root_.Stacks.BoundedComplex.ofHom_mulVecLin_comp {B : Type u} [CommRing B] {k l m : ℕ}
     (S : Matrix (Fin l) (Fin k) B) (T : Matrix (Fin m) (Fin l) B) (T' : Matrix (Fin m) (Fin k) B)
     (h : T * S = T') :
     ModuleCat.ofHom S.mulVecLin ≫ ModuleCat.ofHom T.mulVecLin =
@@ -109,23 +109,23 @@ private theorem ofHom_mulVecLin_comp {B : Type u} [CommRing B] {k l m : ℕ}
 
 /-- A family of matrices intertwining the differentials of two bounded matrix complexes defines
 a morphism between the associated complexes of modules. -/
-def homOfMatrices {B : Type u} [CommRing B] (C D : BoundedComplex B)
+def _root_.Stacks.BoundedComplex.homOfMatrices {B : Type u} [CommRing B] (C D : Stacks.BoundedComplex B)
     (R : ∀ i : ℤ, Matrix (Fin (D.rank i)) (Fin (C.rank i)) B)
     (hR : ∀ i : ℤ, R (i + 1) * C.d i = D.d i * R i) :
     C.toCochainComplex ⟶ D.toCochainComplex where
   f i := ModuleCat.ofHom (R i).mulVecLin
   comm' i j hij := by
     obtain rfl : i + 1 = j := hij
-    simp only [toCochainComplex_d]
-    exact (ofHom_mulVecLin_comp (R i) (D.d i) _ rfl).trans
-      (ofHom_mulVecLin_comp (C.d i) (R (i + 1)) _ (hR i)).symm
+    simp only [Stacks.BoundedComplex.toCochainComplex_d]
+    exact (Stacks.BoundedComplex.ofHom_mulVecLin_comp (R i) (D.d i) _ rfl).trans
+      (Stacks.BoundedComplex.ofHom_mulVecLin_comp (C.d i) (R (i + 1)) _ (hR i)).symm
 
 /-- In degree `i` the morphism defined by a family of matrices is multiplication by the `i`-th
 matrix. -/
-@[simp] theorem homOfMatrices_f {B : Type u} [CommRing B] (C D : BoundedComplex B)
+@[simp] theorem _root_.Stacks.BoundedComplex.homOfMatrices_f {B : Type u} [CommRing B] (C D : Stacks.BoundedComplex B)
     (R : ∀ i : ℤ, Matrix (Fin (D.rank i)) (Fin (C.rank i)) B)
     (hR : ∀ i : ℤ, R (i + 1) * C.d i = D.d i * R i) (i : ℤ) :
-    (homOfMatrices C D R hR).f i = ModuleCat.ofHom (R i).mulVecLin := rfl
+    (Stacks.BoundedComplex.homOfMatrices C D R hR).f i = ModuleCat.ofHom (R i).mulVecLin := rfl
 
 end BoundedComplex
 
@@ -303,7 +303,7 @@ variable {X : Scheme.{u}}
 complex of `Γ(X, U)`-modules. -/
 def complex (U : X.Opens) (ℳ : CochainComplex X.Modules ℤ) :
     CochainComplex (ModuleCat.{u} Γ(X, U)) ℤ :=
-  ((_root_.AlgebraicGeometry.sectionsOn X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj ℳ
+  ((AlgebraicGeometry.sectionsOn X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj ℳ
 
 /-- In degree `i` the complex of sections is the module of sections of `ℳ^i`. -/
 @[simp] theorem complex_X (U : X.Opens) (ℳ : CochainComplex X.Modules ℤ) (i : ℤ) :
@@ -311,7 +311,7 @@ def complex (U : X.Opens) (ℳ : CochainComplex X.Modules ℤ) :
 
 /-- The differentials of the complex of sections are the differentials of `ℳ^•` on sections. -/
 @[simp] theorem complex_d (U : X.Opens) (ℳ : CochainComplex X.Modules ℤ) (i j : ℤ) :
-    (complex U ℳ).d i j = (_root_.AlgebraicGeometry.sectionsOn X U).map (ℳ.d i j) := rfl
+    (complex U ℳ).d i j = (AlgebraicGeometry.sectionsOn X U).map (ℳ.d i j) := rfl
 
 /-- Chosen bases for the modules of sections over `U` of the terms of a complex of
 `𝒪_X`-modules, almost all of rank zero, as a presentation of the complex of sections. -/
@@ -352,7 +352,7 @@ theorem toBoundedComplex_d (U : X.Opens) (ℳ : CochainComplex X.Modules ℤ) (r
     (hr : {i : ℤ | r i ≠ 0}.Finite) (i : ℤ) :
     (presentation U ℳ r b hr).toBoundedComplex.d i =
       LinearMap.toMatrix (b i) (b (i + 1))
-        ((_root_.AlgebraicGeometry.sectionsOn X U).map (ℳ.d i (i + 1))).hom := rfl
+        ((AlgebraicGeometry.sectionsOn X U).map (ℳ.d i (i + 1))).hom := rfl
 
 /-- The comparison sends a section over `U` to its coordinate vector in the chosen basis. -/
 theorem iso_hom_f_apply (U : X.Opens) (ℳ : CochainComplex X.Modules ℤ) (r : ℤ → ℕ)

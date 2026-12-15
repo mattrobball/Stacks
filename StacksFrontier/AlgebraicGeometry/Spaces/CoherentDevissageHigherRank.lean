@@ -165,6 +165,7 @@ the support of a direct image along a closed immersion is the image of the suppo
 * [Stacks Project, Tag 04ZK](https://stacks.math.columbia.edu/tag/04ZK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -172,15 +173,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two auxiliary facts about the zero sheaf of ideals -/
 
@@ -379,9 +381,9 @@ inclusion is a closed immersion, hence locally of finite type by
 finite type with locally Noetherian target has locally Noetherian source by Stacks 04ZK. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_closedSubfunctor
     (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {Z : Subfunctor X.obj} (hZ : IsClosedSubspace B S hS Z) :
-    HasEtaleLocalProperty B S hS Z.toFunctor (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
+    HasEtaleLocalProperty B S hS Z.toFunctor (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hZ.1 X.property Z.ι
     (isLocallyOfFiniteType_of_isClosedImmersion B S hS Z.ι hZ.2) hN
 
@@ -395,7 +397,7 @@ of a direct image along a closed immersion is the image of the support by
 closedness hypothesis is satisfied because that support is the whole space. -/
 theorem moduleSupportSet_idealPushforward_eq_image
     (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {Z : Subfunctor X.obj} (hZ : IsClosedSubspace B S hS Z) (hint : IsReducedIrreducible B S hS Z)
     (I : QuasicoherentIdeals B S hS (closedSubfunctorSpace B S hS hZ)) (hI : I.val ≠ ⊥) :
     moduleSupportSet B S hS X ((modulePushforward B S hS
@@ -422,7 +424,7 @@ Noetherian algebraic space, by applying
 `AlgebraicGeometry.Space.moduleSupportSet_idealPushforward_eq_image` to each of the two sheaves
 of ideals. -/
 theorem idealPushforwardSupportConstant (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     IdealPushforwardSupportConstant B S hS X := fun _ hZ hint I J hI hJ =>
   (moduleSupportSet_idealPushforward_eq_image B S hS X hN hZ hint I hI).trans
     (moduleSupportSet_idealPushforward_eq_image B S hS X hN hZ hint J hJ).symm
@@ -443,7 +445,7 @@ theorem moduleSupportSet_congr (X : AlgebraicSpaces B S hS)
 The structure sheaf is coherent by Stacks 07UB and a quasi-coherent submodule of a coherent
 module is coherent by Stacks 07UD. -/
 theorem isCoherent_quasicoherentIdeal (W : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS W.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS W.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (I : QuasicoherentIdeals B S hS W) :
     IsCoherent B S hS W.obj W.property I.val.toSheafOfModules :=
   @isCoherent_of_mono_of_isQuasicoherentOnSite B S hS W.obj W.property ⟨hN⟩ _ _ I.val.ι
@@ -577,14 +579,14 @@ lies in the zero locus `V(J)`, strictly inside `|Z|` because `J ≠ 0` and `Z` i
 `i_*K` by the second implication of hypothesis (1).  Symmetrically `i_*(J/K)` has `P`, using
 `I ≠ 0`, and the second sequence gives `P` for `i_*J` by the first implication. -/
 theorem idealPushforwardComparison (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hcoh : IdealPushforwardCoherent B S hS X) :
     IdealPushforwardComparison B S hS X := by
   intro P hzero h1 Z hZ hint I J hI hsmall hPI
   by_cases hJ : J.val = ⊥
   · exact hzero _ (isZero_modulePushforward_of_eq_bot B S hS X hZ J hJ)
   have hNW := hasEtaleLocalProperty_isLocallyNoetherian_closedSubfunctor B S hS X hN hZ
-  have hKq : ((I.val ⊓ J.val).toSheafOfModules).IsQuasicoherentOnSite :=
+  have hKq : (SheafOfModules.IsQuasicoherentOnSite ((I.val ⊓ J.val).toSheafOfModules)) :=
     isQuasicoherentOnSite_idealInf B S hS (closedSubfunctorSpace B S hS
         hZ) I.val J.val I.property J.property
   have hKZ := isCoherent_quasicoherentIdeal B S hS (closedSubfunctorSpace B S hS hZ) hNW
@@ -660,7 +662,7 @@ Three presentational differences are absorbed, none of them changing the content
   support of `i_*I` is the image of all of `|Z|`, by
   `AlgebraicGeometry.Space.moduleSupportSet_idealPushforward_eq_image`. -/
 theorem existsIdealInjectionDevissageStep (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hcoh : IdealPushforwardCoherent B S hS X)
     (hinputs : ExistsSupportModuleAndGenericTrivialization B S hS X) :
     ExistsIdealInjectionDevissageStep B S hS X := by
@@ -740,7 +742,7 @@ has `P` by hypothesis, `(i_*I₀)^{⊕r}` has `P` by the second implication of (
 by (2), and `i_*I` has `P` by `AlgebraicGeometry.Space.idealPushforwardComparison`, the
 comparison of `I₀` with `I` through `I₀ ⊓ I`. -/
 theorem property_idealPushforward_of_property_of_lt (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (h07UH : IdealPushforwardCoherent B S hS X)
     (hinputs : ExistsSupportModuleAndGenericTrivialization B S hS X)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
@@ -787,7 +789,7 @@ the inductive hypothesis gives the conclusion for every direct image supported s
 `T`, and `AlgebraicGeometry.Space.property_of_moduleSupportSet_subset` upgrades that to `P` for
 every coherent module supported strictly inside `T`, which is what the step at a minimal
 subspace consumes. -/
-theorem forall_property_idealPushforward (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem forall_property_idealPushforward (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (hdev : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property M →
       HasIdealDevissage B S hS X M)
@@ -876,7 +878,7 @@ The hypothesis `hzero` is not in the source's list and cannot be dropped, for th
 recorded at the library's Stacks 07US: on an algebraic space with no points the property
 `fun _ => False` satisfies the source's three conditions while the zero module is coherent and
 does not have it. -/
-theorem property_of_integralWitness_and_twoOutOfThree (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem property_of_integralWitness_and_twoOutOfThree (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (hdev : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property M →
       HasIdealDevissage B S hS X M)
@@ -898,3 +900,4 @@ theorem property_of_integralWitness_and_twoOutOfThree (hZtop : B.Contains (⊤_ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

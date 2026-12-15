@@ -95,13 +95,15 @@ replaced by their closures `W'_j ⊆ X`, and the resulting family is again local
 * [Stacks Project, Tag 0EQ7](https://stacks.math.columbia.edu/tag/0EQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -177,7 +179,7 @@ A Noetherian open neighbourhood of a point of the target pulls back to a quasi-c
 the source, which only finitely many members of the source family meet; and that neighbourhood
 being open, it meets the closure of the image of a member only if it already meets that image. -/
 theorem locallyFinite_of_isOpenEmbedding_extend {α β : Type*} [TopologicalSpace α]
-    [TopologicalSpace β] (hβ : IsLocallyNoetherianSpace β) {q : α → β}
+    [TopologicalSpace β] (hβ : Stacks.TopologicalSpace.IsLocallyNoetherianSpace β) {q : α → β}
     (hq : Topology.IsOpenEmbedding q) {ι κ : Type*} {e : ι → κ} {f : ι → Set α} {g : κ → Set β}
     (hempty : ∀ w : κ, (∀ i, e i ≠ w) → g w = ∅)
     (hsub : ∀ i, g (e i) ⊆ closure (q '' f i)) (hf : LocallyFinite f) : LocallyFinite g := by
@@ -462,7 +464,7 @@ theorem IntegralClosedSubspace.exists_closureImage_eq
 
 /-- The space of points of a good algebraic space over `D` is locally Noetherian. -/
 private theorem isLocallyNoetherianSpace_points_of_isGood (sX : X ⟶ D.space) (hX : D.IsGood sX) :
-    IsLocallyNoetherianSpace (points D.site D.base D.base_mem X) :=
+    Stacks.TopologicalSpace.IsLocallyNoetherianSpace (points D.site D.base D.base_mem X) :=
   isLocallyNoetherianSpace_of_isLocallyNoetherian D.site D.base D.base_mem X hX.1
     (isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base D.base_mem hX.1
       D.isAlgebraicSpace sX hX.2.2 D.locallyNoetherian)
@@ -640,3 +642,4 @@ end Localization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

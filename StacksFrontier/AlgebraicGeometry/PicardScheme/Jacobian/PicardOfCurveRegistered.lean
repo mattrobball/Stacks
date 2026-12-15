@@ -44,9 +44,9 @@ scheme `P` (`Pic_{X/k} ≅ Pic_{X/k,σ}`, [Stacks, Tag 0B9Z]), and:
 6. `γ_g` is birational. -/
 @[stacks 0BA0]
 theorem exists_picardScheme (k : Type u) [Field k] [IsSepClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] (hproj : IsProjectiveMorphism f) :
-    haveI : IsProper f := isProper_of_isProjectiveMorphism f hproj
-    haveI : GeometricallyIrreducible f := geometricallyIrreducible_of_isCurve_of_isSepClosed k f
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f) :
+    haveI : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
+    haveI : AlgebraicGeometry.GeometricallyIrreducible f := geometricallyIrreducible_of_isCurve_of_isSepClosed k f
     haveI : SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_one_of_isCurve k f
     ∃ (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (P : Grp (Over (Spec (.of k))))
       (e : yonedaGrp.obj P ≅ functor f σ hσ),
@@ -58,24 +58,24 @@ theorem exists_picardScheme (k : Type u) [Field k] [IsSepClosed k] {X : Scheme.{
       (∀ d : ℤ,
         IsClopen (degreeLocus f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e d :
           Set P.X.left) ∧
-        IsProperVariety k
+        AlgebraicGeometry.IsProperVariety k
           ((degreeLocus f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e d).ι ≫
             P.X.hom) ∧
-        SmoothOfRelativeDimension (genus f)
+        SmoothOfRelativeDimension (AlgebraicGeometry.genus f)
           ((degreeLocus f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e d).ι ≫
             P.X.hom) ∧
         topologicalKrullDim
           (degreeLocus f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e d) =
-            (genus f : WithBot ℕ∞)) ∧
+            (AlgebraicGeometry.genus f : WithBot ℕ∞)) ∧
       -- (2)
       (∀ d : ℤ, Set.BijOn (pointClassOf f σ hσ P e)
         {r | Set.range r.left ⊆
           (degreeLocus f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e d :
             Set P.X.left)}
-        {c | invertibleCurveDegreeHom k f (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+        {c | AlgebraicGeometry.invertibleCurveDegreeHom k f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
           c = d}) ∧
       -- (3)
-      (∃ K : OpenSubgroupScheme P, ∃ i : degreeLocusOver f
+      (∃ K : AlgebraicGeometry.OpenSubgroupScheme P, ∃ i : degreeLocusOver f
           (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e 0 ≅ K.carrier.X,
         degreeLocusι f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e 0 =
           i.hom ≫ K.ι.hom.hom) ∧
@@ -91,16 +91,16 @@ theorem exists_picardScheme (k : Type u) [Field k] [IsSepClosed k] {X : Scheme.{
             (e.hom.app (op T)).hom (m ≫ abelMorphismFull f σ hσ (hH d) P e) =
               abelElementFull f σ hσ (hH d) m) ∧
         -- (5), surjectivity
-        (∀ d : ℕ, genus f ≤ d → Surjective
+        (∀ d : ℕ, AlgebraicGeometry.genus f ≤ d → Surjective
           (abelMorphismDegree f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e
             (hH d))) ∧
         -- (5), smoothness
-        (∀ d : ℕ, 2 * (genus f : ℤ) - 1 ≤ d → Smooth
+        (∀ d : ℕ, 2 * (AlgebraicGeometry.genus f : ℤ) - 1 ≤ d → Smooth
           (abelMorphismDegree f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ P e
             (hH d))) ∧
         -- (6)
-        IsBirational (abelMorphismDegree f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ
-          P e (hH (genus f))) :=
+        AlgebraicGeometry.IsBirational (abelMorphismDegree f (topologicalKrullDim_fiber_le_one_of_isCurve k f) σ hσ
+          P e (hH (AlgebraicGeometry.genus f))) :=
   exists_picardScheme_of_abelMorphismSmooth k f hproj abelMorphismSmooth
 
 end Stacks.RigidifiedPicard

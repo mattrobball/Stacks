@@ -54,15 +54,17 @@ element of the source subgroup", which needs only additivity and injectivity, ra
 transport along a graded ring isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-! ### The degree-zero identification -/
 
@@ -190,7 +192,7 @@ theorem finiteType_sectionRing_reesSituation (U : X.affineOpens) (hfg : (I.ideal
 /-- **The blowup morphism is proper** when the ideal sheaf is finitely generated on every affine
 open. -/
 theorem isProper_blowUpToBase_of_fg (hfg : ∀ U : X.affineOpens, (I.ideal U).FG) :
-    IsProper (blowUpToBase I) :=
+    AlgebraicGeometry.IsProper (blowUpToBase I) :=
   (reesSituation I).isProper_relativeProjToBase
     (isIso_sectionRingZeroMap_reesSituation I)
     fun U => finiteType_sectionRing_reesSituation I U (hfg U)
@@ -199,12 +201,13 @@ theorem isProper_blowUpToBase_of_fg (hfg : ∀ U : X.affineOpens, (I.ideal U).FG
 ideal on an affine open is automatic there, and compactness of the whole space — the remaining
 half of `AlgebraicGeometry.IsNoetherian` — is not needed. -/
 @[ega "IV 19.4.10" "more general"]
-instance isProper_blowUpToBase [IsLocallyNoetherian X] :
-    IsProper (blowUpToBase I) :=
+instance isProper_blowUpToBase [AlgebraicGeometry.IsLocallyNoetherian X] :
+    AlgebraicGeometry.IsProper (blowUpToBase I) :=
   isProper_blowUpToBase_of_fg I fun U =>
-    have := IsLocallyNoetherian.component_noetherian U
+    have := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     Ideal.fg_of_isNoetherianRing _
 
 end AlgebraicGeometry
 
 end
+end Stacks

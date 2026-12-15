@@ -60,17 +60,17 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- Raising the universe of the sections of a sheaf of modules is the presheaf-level universe
 lift of its underlying presheaf of modules. -/
-theorem uliftForPresentation_val (M : SheafOfModules.{m} R) :
-    (uliftForPresentation.{u, v, r, m, t} M).val = M.val.uliftSections.{t} :=
+theorem _root_.Stacks.SheafOfModules.uliftForPresentation_val (M : SheafOfModules.{m} R) :
+    (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, t} M).val = (Stacks.PresheafOfModules.uliftSections.{t} M.val) :=
   rfl
 
 /-- Raising the universe of the sections of a sheaf of modules commutes with restriction of
 scalars along a morphism of coefficient rings. -/
-theorem restrictScalars_uliftForPresentation {R₀ : Cᵒᵖ ⥤ RingCat.{r}} (α : R₀ ⟶ R.obj)
+theorem _root_.Stacks.SheafOfModules.restrictScalars_uliftForPresentation {R₀ : Cᵒᵖ ⥤ RingCat.{r}} (α : R₀ ⟶ R.obj)
     (M : SheafOfModules.{m} R) :
     (PresheafOfModules.restrictScalars α).obj
-        ((forget R).obj (uliftForPresentation.{u, v, r, m, t} M)) =
-      ((PresheafOfModules.restrictScalars α).obj ((forget R).obj M)).uliftSections.{t} :=
+        ((forget R).obj (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, t} M)) =
+      (Stacks.PresheafOfModules.uliftSections.{t} ((PresheafOfModules.restrictScalars α).obj ((forget R).obj M))) :=
   rfl
 
 end SheafOfModules
@@ -87,16 +87,16 @@ section
 /-- The universe lift of the sheafification unit of a presheaf of modules, read as a morphism
 from the universe lift of the presheaf into the universe lift of the sections of its
 sheafification. -/
-noncomputable def uliftSheafificationUnit (M : PresheafOfModules.{m} R₀) :
-    M.uliftSections.{t} ⟶ (restrictScalars α).obj ((SheafOfModules.forget R).obj
-      (SheafOfModules.uliftForPresentation.{u, v, r, m, t} ((sheafification.{m} α).obj M))) :=
-  ulift.{t}.map ((sheafificationAdjunction.{m} α).unit.app M)
+noncomputable def _root_.Stacks.PresheafOfModules.uliftSheafificationUnit (M : PresheafOfModules.{m} R₀) :
+    (Stacks.PresheafOfModules.uliftSections.{t} M) ⟶ (restrictScalars α).obj ((SheafOfModules.forget R).obj
+      (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, t} ((sheafification.{m} α).obj M))) :=
+  Stacks.PresheafOfModules.ulift.{t}.map ((sheafificationAdjunction.{m} α).unit.app M)
 
 /-- On sections, the universe lift of the sheafification unit of a presheaf of modules is the
 sheafification unit of its presheaf of abelian groups, whiskered by the universe lift of abelian
 groups. -/
-theorem toPresheaf_map_uliftSheafificationUnit (M : PresheafOfModules.{m} R₀) :
-    (toPresheaf R₀).map (uliftSheafificationUnit.{u, v, r, m, t} α M) =
+theorem _root_.Stacks.PresheafOfModules.toPresheaf_map_uliftSheafificationUnit (M : PresheafOfModules.{m} R₀) :
+    (toPresheaf R₀).map (Stacks.PresheafOfModules.uliftSheafificationUnit.{u, v, r, m, t} α M) =
       Functor.whiskerRight (CategoryTheory.toSheafify J M.presheaf)
         AddCommGrpCat.uliftFunctor.{t} :=
   rfl
@@ -109,27 +109,27 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max t m}]
 
 /-- The universe lift of the sheafification unit of a presheaf of modules is inverted by
 sheafification. -/
-theorem w_uliftSheafificationUnit (M : PresheafOfModules.{m} R₀) :
-    (J.W.inverseImage (toPresheaf R₀)) (uliftSheafificationUnit.{u, v, r, m, t} α M) := by
+theorem _root_.Stacks.PresheafOfModules.w_uliftSheafificationUnit (M : PresheafOfModules.{m} R₀) :
+    (J.W.inverseImage (toPresheaf R₀)) (Stacks.PresheafOfModules.uliftSheafificationUnit.{u, v, r, m, t} α M) := by
   have h₁ : Presheaf.IsLocallyInjective J
-      ((toPresheaf R₀).map (uliftSheafificationUnit.{u, v, r, m, t} α M)) := by
-    rw [toPresheaf_map_uliftSheafificationUnit]
-    exact Presheaf.isLocallyInjective_whiskerRight_uliftFunctor J _
+      ((toPresheaf R₀).map (Stacks.PresheafOfModules.uliftSheafificationUnit.{u, v, r, m, t} α M)) := by
+    rw [Stacks.PresheafOfModules.toPresheaf_map_uliftSheafificationUnit]
+    exact Stacks.CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_uliftFunctor J _
   have h₂ : Presheaf.IsLocallySurjective J
-      ((toPresheaf R₀).map (uliftSheafificationUnit.{u, v, r, m, t} α M)) := by
-    rw [toPresheaf_map_uliftSheafificationUnit]
-    exact Presheaf.isLocallySurjective_whiskerRight_uliftFunctor J _
+      ((toPresheaf R₀).map (Stacks.PresheafOfModules.uliftSheafificationUnit.{u, v, r, m, t} α M)) := by
+    rw [Stacks.PresheafOfModules.toPresheaf_map_uliftSheafificationUnit]
+    exact Stacks.CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_uliftFunctor J _
   exact GrothendieckTopology.W_of_isLocallyBijective J _
 
 /-- Raising the universe of the sections commutes with sheafification of presheaves of modules:
 the sheafification of the universe lift of `M` is the universe lift of the sheafification of
 `M`. -/
-noncomputable def sheafificationUliftObjIso [HasWeakSheafify J AddCommGrpCat.{max t m}]
+noncomputable def _root_.Stacks.PresheafOfModules.sheafificationUliftObjIso [HasWeakSheafify J AddCommGrpCat.{max t m}]
     (M : PresheafOfModules.{m} R₀) :
-    (sheafification.{max t m} α).obj M.uliftSections.{t} ≅
-      SheafOfModules.uliftForPresentation.{u, v, r, m, t} ((sheafification.{m} α).obj M) :=
+    (sheafification.{max t m} α).obj (Stacks.PresheafOfModules.uliftSections.{t} M) ≅
+      Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, t} ((sheafification.{m} α).obj M) :=
   Localization.isoOfHom (sheafification.{max t m} α) (J.W.inverseImage (toPresheaf R₀))
-      (uliftSheafificationUnit.{u, v, r, m, t} α M) (w_uliftSheafificationUnit α M) ≪≫
+      (Stacks.PresheafOfModules.uliftSheafificationUnit.{u, v, r, m, t} α M) (Stacks.PresheafOfModules.w_uliftSheafificationUnit α M) ≪≫
     (asIso (sheafificationAdjunction.{max t m} α).counit).app _
 
 end
@@ -141,33 +141,33 @@ namespace SheafOfModules
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
 /-- A global presentation of a sheaf of modules gives one of the universe lift of its sections. -/
-theorem hasGlobalPresentation_uliftForPresentation {M : SheafOfModules.{m} R}
-    (h : M.HasGlobalPresentation) :
-    (uliftForPresentation.{u, v, r, m, max u v r} M).HasGlobalPresentation := by
+theorem _root_.Stacks.SheafOfModules.hasGlobalPresentation_uliftForPresentation {M : SheafOfModules.{m} R}
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M)) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
-  let γ : uliftForPresentation.{u, v, r, r, max u v m} (unit R) ≅
-      uliftForPresentation.{u, v, r, r, max u v r m} (unit R) :=
-    (uliftForPresentationSelfIso'.{u, v, r, m, max u v r m}
-      (uliftForPresentation.{u, v, r, r, max u v m} (unit R))).symm ≪≫
-        uliftForPresentationCompIso.{u, v, r, r, max u v m, max u v r m} (unit R)
-  let δ : uliftForPresentation.{u, v, r, max u v r m, max u v r}
-        (uliftForPresentation.{u, v, r, m, max u v r} M) ≅
-      uliftForPresentation.{u, v, r, m, max u v r} M :=
-    uliftForPresentationSelfIso'.{u, v, r, m, max u v r} _
+  let γ : Stacks.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m} (unit R) ≅
+      Stacks.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r m} (unit R) :=
+    (Stacks.SheafOfModules.uliftForPresentationSelfIso'.{u, v, r, m, max u v r m}
+      (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m} (unit R))).symm ≪≫
+        Stacks.SheafOfModules.uliftForPresentationCompIso.{u, v, r, r, max u v m, max u v r m} (unit R)
+  let δ : Stacks.SheafOfModules.uliftForPresentation.{u, v, r, max u v r m, max u v r}
+        (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M) ≅
+      Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M :=
+    Stacks.SheafOfModules.uliftForPresentationSelfIso'.{u, v, r, m, max u v r} _
   refine ⟨I, K, P, Q, fun i ↦ γ.inv ≫ ι i, fun k ↦ γ.inv ≫ κ k,
-    ⟨isColimit_cofan_comp_iso γ.symm ι hP⟩, ⟨isColimit_cofan_comp_iso γ.symm κ hQ⟩,
+    ⟨Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso γ.symm ι hP⟩, ⟨Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso γ.symm κ hQ⟩,
     a, b ≫ δ.inv, ?_, ⟨?_⟩⟩
   · rw [← Category.assoc, hab, zero_comp]
   · exact hb.ofIsoColimit (Cofork.ext δ.symm rfl)
 
 /-- If a sheaf of modules is quasi-coherent, so is the universe lift of its sections. -/
-theorem isQuasicoherentOnSite_uliftForPresentation {M : SheafOfModules.{m} R}
-    (h : M.IsQuasicoherentOnSite) :
-    (uliftForPresentation.{u, v, r, m, max u v r} M).IsQuasicoherentOnSite where
+theorem _root_.Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation {M : SheafOfModules.{m} R}
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M)) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpres⟩ := h.locally_hasGlobalPresentation U
     exact ⟨I, V, f, hcover,
-      fun i ↦ hasGlobalPresentation_uliftForPresentation.{max u v, v, r, m} (hpres i)⟩
+      fun i ↦ Stacks.SheafOfModules.hasGlobalPresentation_uliftForPresentation.{max u v, v, r, m} (hpres i)⟩
 
 end SheafOfModules
 

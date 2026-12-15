@@ -101,7 +101,7 @@ site is no larger than `w`. The hypothesis supplies the limit cone on underlying
 limit in play is therefore small, so the forgetful functor preserves and (reflecting
 isomorphisms) reflects it. -/
 @[ega "0 3.1.3" "special case"]
-theorem CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp_forget_commRingCat
+theorem _root_.Stacks.CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp_forget_commRingCat
     {C : Type*} [Category C] (J : GrothendieckTopology C) (P : Cᵒᵖ ⥤ CommRingCat.{w})
     (h : Presheaf.IsSheaf J (P ⋙ forget CommRingCat)) : Presheaf.IsSheaf J P := by
   rw [Presheaf.isSheaf_iff_isLimit] at h ⊢
@@ -265,12 +265,12 @@ theorem generate_mem_iff_map_generate
 `(D, J)` to `J`: restriction along `p.op` carries sheaves on `D` to sheaves on `C`. -/
 theorem isContinuous_inheritedTopology_of_isFibered
     {C D : Type*} [Category C] [Category D] (p : C ⥤ D) [p.IsFibered]
-    (J : GrothendieckTopology D) : p.IsContinuous (p.inheritedTopology J) J := by
+    (J : GrothendieckTopology D) : p.IsContinuous ((CategoryTheory.Functor.inheritedTopology p J)) J := by
   constructor
   intro G
   change Presieve.IsSheaf
-    (p.inheritedPrecoverage J.toPrecoverage).toGrothendieck (p.op ⋙ G.obj)
-  rw [(p.inheritedPrecoverage J.toPrecoverage).isSheaf_toGrothendieck_iff]
+    ((CategoryTheory.Functor.inheritedPrecoverage p J.toPrecoverage)).toGrothendieck (p.op ⋙ G.obj)
+  rw [((CategoryTheory.Functor.inheritedPrecoverage p J.toPrecoverage)).isSheaf_toGrothendieck_iff]
   intro X Y f R hR
   let B : Sieve (p.obj Y) := (Sieve.generate (R.map p)).pullback (p.map f)
   have hB : B ∈ J (p.obj Y) := J.pullback_stable (p.map f)
@@ -291,11 +291,11 @@ theorem isContinuous_inheritedTopology_of_isFibered
 at `U` of its members, and those lifts form a covering family of the inherited structure. -/
 theorem isCocontinuous_inheritedTopology_of_isFibered
     {C D : Type*} [Category C] [Category D] (p : C ⥤ D) [p.IsFibered]
-    (J : GrothendieckTopology D) : p.IsCocontinuous (p.inheritedTopology J) J := by
+    (J : GrothendieckTopology D) : p.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology p J)) J := by
   constructor
   intro U S hS
   let R : Presieve U := fun _ g => S (p.map g) ∧ p.IsStronglyCartesian (p.map g) g
-  have hR : R ∈ p.inheritedPrecoverage J.toPrecoverage U := by
+  have hR : R ∈ (CategoryTheory.Functor.inheritedPrecoverage p J.toPrecoverage U) := by
     refine ⟨fun Y g hg => hg.2, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff]
     apply J.superset_covering ?_ hS
@@ -310,7 +310,7 @@ theorem isCocontinuous_inheritedTopology_of_isFibered
       infer_instance
     have hgR : R g := ⟨by simpa [hfac] using hf, hcart⟩
     exact Sieve.le_generate (R.map p) _ _ (Presieve.map_iff.2 ⟨Z, rfl, g, hgR, by simp [hfac]⟩)
-  refine (p.inheritedTopology J).superset_covering ?_
+  refine ((CategoryTheory.Functor.inheritedTopology p J)).superset_covering ?_
     (Precoverage.generate_mem_toGrothendieck hR)
   rw [Sieve.generate_le_iff]
   exact fun _ _ hg => hg.1
@@ -337,7 +337,7 @@ namespace FibredCategorySituation
 variable (s : FibredCategorySituation.{uD, vD, uC, vC, w})
 
 /-- The topology on the total category inherited from the base site. -/
-abbrev topology : GrothendieckTopology s.C := s.p.inheritedTopology s.base.J
+abbrev topology : GrothendieckTopology s.C := (CategoryTheory.Functor.inheritedTopology s.p s.base.J)
 
 /-- The projection `p : C ⥤ D` is continuous for the inherited topology on `C`. -/
 theorem isContinuous : s.p.IsContinuous s.topology s.base.J :=

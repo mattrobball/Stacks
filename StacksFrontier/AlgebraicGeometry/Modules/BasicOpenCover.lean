@@ -44,12 +44,14 @@ finite index type the products below are the finite direct sums displayed in the
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
-open PrimeSpectrum
+open _root_.PrimeSpectrum
 
 universe u
 
 namespace AlgebraicGeometry.StructureSheaf
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.StructureSheaf
 
 variable {R : Type u} [CommRing R]
 variable {M : Type u} [AddCommGroup M] [Module R M]
@@ -58,22 +60,22 @@ variable {ι : Type u}
 /-- Restrict a section on the union of a family of standard opens to every member of the
 family. -/
 public noncomputable def basicOpenCoverRestriction (f : ι → R) :
-    ((structurePresheafInModuleCat R M).obj (op (⨆ i, basicOpen (f i)))) →ₗ[R]
-      ((i : ι) → (structurePresheafInModuleCat R M).obj (op (basicOpen (f i)))) :=
+    ((AlgebraicGeometry.structurePresheafInModuleCat R M).obj (op (⨆ i, basicOpen (f i)))) →ₗ[R]
+      ((i : ι) → (AlgebraicGeometry.structurePresheafInModuleCat R M).obj (op (basicOpen (f i)))) :=
   LinearMap.pi fun i ↦
-    ((structurePresheafInModuleCat R M).map
+    ((AlgebraicGeometry.structurePresheafInModuleCat R M).map
       (homOfLE (le_iSup (fun i ↦ basicOpen (f i)) i)).op).hom
 
 /-- The difference of the two restrictions of a family of sections on standard opens to each
 pairwise intersection, written as `D(f i * f j)`. -/
 public noncomputable def basicOpenCoverDifference (f : ι → R) :
-    ((i : ι) → (structurePresheafInModuleCat R M).obj (op (basicOpen (f i)))) →ₗ[R]
+    ((i : ι) → (AlgebraicGeometry.structurePresheafInModuleCat R M).obj (op (basicOpen (f i)))) →ₗ[R]
       ((i : ι) → (j : ι) →
-        (structurePresheafInModuleCat R M).obj (op (basicOpen (f i * f j)))) where
+        (AlgebraicGeometry.structurePresheafInModuleCat R M).obj (op (basicOpen (f i * f j)))) where
   toFun s i j :=
-    (structurePresheafInModuleCat R M).map
+    (AlgebraicGeometry.structurePresheafInModuleCat R M).map
         (homOfLE ((basicOpen_mul (f i) (f j)).le.trans inf_le_left)).op (s i) -
-      (structurePresheafInModuleCat R M).map
+      (AlgebraicGeometry.structurePresheafInModuleCat R M).map
         (homOfLE ((basicOpen_mul (f i) (f j)).le.trans inf_le_right)).op (s j)
   map_add' _ _ := by
     ext i j
@@ -87,22 +89,22 @@ public noncomputable def basicOpenCoverDifference (f : ι → R) :
 /-- A family of sections on standard opens killed by `basicOpenCoverDifference` is a compatible
 family for the structure sheaf. -/
 private lemma isCompatible_of_basicOpenCoverDifference_eq_zero (f : ι → R)
-    (s : (i : ι) → (structurePresheafInModuleCat R M).obj (op (basicOpen (f i))))
+    (s : (i : ι) → (AlgebraicGeometry.structurePresheafInModuleCat R M).obj (op (basicOpen (f i))))
     (hs : basicOpenCoverDifference (M := M) f s = 0) :
-    TopCat.Presheaf.IsCompatible (structureSheafInType R M).obj (fun i ↦ basicOpen (f i)) s := by
+    TopCat.Presheaf.IsCompatible (AlgebraicGeometry.structureSheafInType R M).obj (fun i ↦ basicOpen (f i)) s := by
   intro i j
   have hij := congrFun (congrFun hs i) j
   simp only [basicOpenCoverDifference, LinearMap.coe_mk, AddHom.coe_mk,
     Pi.zero_apply, sub_eq_zero] at hij
   change
-    (structurePresheafInModuleCat R M).map
+    (AlgebraicGeometry.structurePresheafInModuleCat R M).map
         (homOfLE (inf_le_left : basicOpen (f i) ⊓ basicOpen (f j) ≤ basicOpen (f i))).op
           (s i) =
-      (structurePresheafInModuleCat R M).map
+      (AlgebraicGeometry.structurePresheafInModuleCat R M).map
         (homOfLE (inf_le_right : basicOpen (f i) ⊓ basicOpen (f j) ≤ basicOpen (f j))).op
           (s j)
   have hij' := congrArg (fun x ↦
-    (structurePresheafInModuleCat R M).map
+    (AlgebraicGeometry.structurePresheafInModuleCat R M).map
       (eqToHom (basicOpen_mul (f i) (f j)).symm).op x) hij
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp,
     ← ConcreteCategory.comp_apply, ← Functor.map_comp] at hij'
@@ -116,7 +118,7 @@ private lemma basicOpenCover_exact_and_injective (f : ι → R) :
   · intro s
     constructor
     · intro hs
-      obtain ⟨t, ht, -⟩ := (structureSheafInType R M).existsUnique_gluing
+      obtain ⟨t, ht, -⟩ := (AlgebraicGeometry.structureSheafInType R M).existsUnique_gluing
         (fun i ↦ basicOpen (f i)) s (isCompatible_of_basicOpenCoverDifference_eq_zero f s hs)
       exact ⟨t, funext ht⟩
     · rintro ⟨t, rfl⟩
@@ -124,19 +126,19 @@ private lemma basicOpenCover_exact_and_injective (f : ι → R) :
       simp only [basicOpenCoverRestriction, basicOpenCoverDifference, LinearMap.coe_mk,
         AddHom.coe_mk, Pi.zero_apply]
       change
-        (structurePresheafInModuleCat R M).map
+        (AlgebraicGeometry.structurePresheafInModuleCat R M).map
             (homOfLE ((basicOpen_mul (f i) (f j)).le.trans inf_le_left)).op
-            ((structurePresheafInModuleCat R M).map
+            ((AlgebraicGeometry.structurePresheafInModuleCat R M).map
               (homOfLE (le_iSup (fun i ↦ basicOpen (f i)) i)).op t) -
-          (structurePresheafInModuleCat R M).map
+          (AlgebraicGeometry.structurePresheafInModuleCat R M).map
             (homOfLE ((basicOpen_mul (f i) (f j)).le.trans inf_le_right)).op
-            ((structurePresheafInModuleCat R M).map
+            ((AlgebraicGeometry.structurePresheafInModuleCat R M).map
               (homOfLE (le_iSup (fun i ↦ basicOpen (f i)) j)).op t) = 0
       rw [sub_eq_zero, ← ConcreteCategory.comp_apply, ← Functor.map_comp,
         ← ConcreteCategory.comp_apply, ← Functor.map_comp]
       congr 1
   · intro s t h
-    exact (structureSheafInType R M).eq_of_locally_eq _ _ _ fun i ↦ congrFun h i
+    exact (AlgebraicGeometry.structureSheafInType R M).eq_of_locally_eq _ _ _ fun i ↦ congrFun h i
 
 /-- A section on a union of standard opens is determined by all of its restrictions. -/
 public lemma basicOpenCoverRestriction_injective (f : ι → R) :
@@ -151,3 +153,4 @@ public lemma exact_basicOpenCoverRestriction_basicOpenCoverDifference (f : ι �
   (basicOpenCover_exact_and_injective (M := M) f).1
 
 end AlgebraicGeometry.StructureSheaf
+end Stacks

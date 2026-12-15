@@ -45,13 +45,15 @@ of `Curves → Spec(ℤ)` (Stacks 0DSS), through Stacks 0DZU.
 * [Stacks Project, Tag 0E79](https://stacks.math.columbia.edu/tag/0E79)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Examples
+open _root_.CategoryTheory Deformation Deformation.Examples
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -61,7 +63,7 @@ over `k` and smooth over `k` except at finitely many points. With `h` the algebr
 of curves (Stacks 0D5A) and `hlfp` its local finite presentation over `Spec ℤ` (Stacks 0DSS), the
 point classifying `X` lies in the open substack where `Curves → Spec ℤ` is smooth. -/
 theorem smoothLocus_property_curvesSmallPoint_of_lci {k : Type u} [Field k]
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hdim : topologicalKrullDim X.left ≤ 1)
     (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
     (hlfp : Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B integerBase hZ
@@ -154,3 +156,4 @@ theorem isSmoothOverIntegers_stableOfGenus
 end AlgebraicGeometry
 
 end
+end Stacks

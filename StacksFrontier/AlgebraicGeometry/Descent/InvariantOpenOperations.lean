@@ -43,6 +43,7 @@ of schemes commutes with composition definitionally, so the transport is a singl
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -50,18 +51,19 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section Operations
 
-variable {ι : Type v} {S : Scheme.{u}} {Z : ι → Scheme.{u}} {f : ∀ i, Z i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {Z : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Z i ⟶ S}
 
 /-- **The intersection of two invariant families of opens is invariant.** -/
 lemma IsInvariantOpens.inf {D : DescentData f} {W W' : ∀ i, (D.obj i).left.Opens}
     (hW : D.IsInvariantOpens W) (hW' : D.IsInvariantOpens W') :
     D.IsInvariantOpens fun i ↦ W i ⊓ W' i := fun i j ↦ by
-  rw [Scheme.Hom.preimage_inf, Scheme.Hom.preimage_inf, Scheme.Hom.preimage_inf, hW i j, hW' i j]
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Hom.preimage_inf, hW i j, hW' i j]
 
 /-- **The inverse image of an invariant family of opens along a morphism of descent data is
 invariant.** -/
@@ -95,23 +97,23 @@ lemma IsInvariantOpens.comap {D E : DescentData f} (φ : E ⟶ D)
       (prod.fst : (Over.map (f i)).obj (E.obj i) ⨯ Over.mk (f j) ⟶ _).left ≫
         (φ.hom i).left :=
     congrArg Over.Hom.left key2
-  simp only [← Scheme.Hom.comp_preimage] at hD ⊢
-  rw [keyL, Scheme.Hom.comp_preimage, hD, ← Scheme.Hom.comp_preimage, key2L]
+  simp only [← AlgebraicGeometry.Scheme.Hom.comp_preimage] at hD ⊢
+  rw [keyL, AlgebraicGeometry.Scheme.Hom.comp_preimage, hD, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, key2L]
 
 end Operations
 
 section Overlap
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) {D : DescentData (fun _ : Unit ↦ f)} {U U' : Over S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {D : DescentData (fun _ : Unit ↦ f)} {U U' : Over S}
 
 /-- The preimage under `φ` of the overlap of the images of `φ` and `φ'` is an invariant open. -/
 private theorem isInvariantOpens_comap_opensRange_inf {E E' : DescentData (fun _ : Unit ↦ f)}
-    (φ : E ⟶ D) (φ' : E' ⟶ D) [IsOpenImmersion (φ.hom ()).left]
-    [IsOpenImmersion (φ'.hom ()).left] :
+    (φ : E ⟶ D) (φ' : E' ⟶ D) [AlgebraicGeometry.IsOpenImmersion (φ.hom ()).left]
+    [AlgebraicGeometry.IsOpenImmersion (φ'.hom ()).left] :
     E.IsInvariantOpens fun i ↦
       (φ.hom i).left ⁻¹ᵁ ((φ.hom i).left.opensRange ⊓ (φ'.hom i).left.opensRange) := by
-  have hφ : ∀ i : Unit, IsOpenImmersion (φ.hom i).left := fun _ ↦ ‹_›
-  have hφ' : ∀ i : Unit, IsOpenImmersion (φ'.hom i).left := fun _ ↦ ‹_›
+  have hφ : ∀ i : Unit, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left := fun _ ↦ ‹_›
+  have hφ' : ∀ i : Unit, AlgebraicGeometry.IsOpenImmersion (φ'.hom i).left := fun _ ↦ ‹_›
   exact ((isInvariantOpens_opensRange φ).inf (isInvariantOpens_opensRange φ')).comap φ
 
 /-- **The overlap of two open-immersion morphisms into a descent datum descends.** If the
@@ -122,9 +124,9 @@ the image of `U' ×_S X` is the inverse image of a unique open subscheme of `U`.
 This is the step of Stacks 0AP4 which produces the opens `U_{ij} ⊆ U_i` from the opens
 `W_i ∩ W_j`. -/
 theorem canonicalFunctor_existsUnique_preimage_eq_inf_opensRange
-    (hf : Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ Scheme.fpqcPrecoverage S)
+    (hf : Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (φ : (canonicalFunctor f).obj U ⟶ D) (φ' : (canonicalFunctor f).obj U' ⟶ D)
-    [IsOpenImmersion (φ.hom ()).left] [IsOpenImmersion (φ'.hom ()).left] :
+    [AlgebraicGeometry.IsOpenImmersion (φ.hom ()).left] [AlgebraicGeometry.IsOpenImmersion (φ'.hom ()).left] :
     ∃! V : U.left.Opens, pullback.fst U.hom f ⁻¹ᵁ V =
       (φ.hom ()).left ⁻¹ᵁ ((φ.hom ()).left.opensRange ⊓ (φ'.hom ()).left.opensRange) := by
   exact canonicalFunctor_existsUnique_preimage_eq_of_isInvariantOpens f U hf _
@@ -133,9 +135,9 @@ theorem canonicalFunctor_existsUnique_preimage_eq_inf_opensRange
 /-- **The overlap of two open-immersion morphisms into a descent datum relative to a surjective
 quasi-compact flat morphism descends.** -/
 theorem canonicalFunctor_existsUnique_preimage_eq_inf_opensRange_of_flat
-    [Surjective f] [QuasiCompact f] [Flat f]
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f]
     (φ : (canonicalFunctor f).obj U ⟶ D) (φ' : (canonicalFunctor f).obj U' ⟶ D)
-    [IsOpenImmersion (φ.hom ()).left] [IsOpenImmersion (φ'.hom ()).left] :
+    [AlgebraicGeometry.IsOpenImmersion (φ.hom ()).left] [AlgebraicGeometry.IsOpenImmersion (φ'.hom ()).left] :
     ∃! V : U.left.Opens, pullback.fst U.hom f ⁻¹ᵁ V =
       (φ.hom ()).left ⁻¹ᵁ ((φ.hom ()).left.opensRange ⊓ (φ'.hom ()).left.opensRange) := by
   exact canonicalFunctor_existsUnique_preimage_eq_of_isInvariantOpens_of_flat f U _
@@ -148,3 +150,4 @@ end AlgebraicGeometry.DescentData
 end
 
 end
+end Stacks

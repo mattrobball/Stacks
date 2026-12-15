@@ -52,9 +52,10 @@ is the base change of local surjectivity of the quotient map, which is Tag 05VM.
 * [Stacks Project, Tag 0ABP](https://stacks.math.columbia.edu/tag/0ABP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -464,3 +465,4 @@ theorem isPullback_normQuotMap :
 end AlgebraicGeometry.Space.NormalizationGluing
 
 end
+end Stacks

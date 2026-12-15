@@ -71,13 +71,15 @@ while the Tag 01YB extension
 * [Stacks Project, Tag 02OJ](https://stacks.math.columbia.edu/tag/02OJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The general form of the last paragraph of [Stacks, Tag 0BJZ].** Let `X` be locally
 Noetherian, `j : U ⟶ X` an open immersion and `φ : G ⟶ F` a morphism of quasi-coherent
@@ -88,16 +90,16 @@ The hypothesis is the one of [Stacks, Tag 0AVL], so `φ` is a monomorphism; dire
 preserves monomorphisms and a quasi-coherent submodule of a coherent module is coherent by
 [Stacks, Tag 01Y1]. -/
 theorem isCoherent_pushforward_of_injective_on_associatedPoints
-    {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
+    {U X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     {G F : U.Modules} [G.IsQuasicoherent] [F.IsQuasicoherent]
     (φ : G ⟶ F)
     (hφ : ∀ y : U, Function.Injective
         ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map
           ((PresheafOfModules.toPresheaf U.ringCatSheaf.obj).map φ.val)).hom ∨
         y ∉ Stacks.Divisors.associatedPoints G)
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj G).IsCoherent := by
-  have : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
+    (hF : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj F))) :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj G)) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian U := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion j
   have : Mono φ := Stacks.Divisors.mono_of_stalk_injective_on_associatedPoints φ hφ
   exact Stacks.AlgebraicGeometry.PushforwardAssociatedPoints.isCoherent_pushforward_of_mono
     j φ hF
@@ -105,16 +107,16 @@ theorem isCoherent_pushforward_of_injective_on_associatedPoints
 /-- The `𝒪_U`-module `i_{x,*} 𝒪_{W_x}` of [Stacks, Tag 0BJZ]: the direct image of the structure
 sheaf of the integral closed subscheme of `U` with generic point `x` along its closed immersion
 into `U`. -/
-noncomputable abbrev pointClosureStructureSheaf {U : Scheme.{u}} (x : U) : U.Modules :=
-  (Scheme.Modules.pushforward
-      (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U))).subschemeι).obj
+noncomputable abbrev pointClosureStructureSheaf {U : AlgebraicGeometry.Scheme.{u}} (x : U) : U.Modules :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U))).subschemeι).obj
     (SheafOfModules.unit
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)
 
 /-- `i_{x,*} 𝒪_{W_x}` is quasi-coherent: it is a direct image of a quasi-coherent module along a
 closed immersion, which is quasi-compact and quasi-separated, so [Stacks, Tag 01LC] applies. -/
-theorem isQuasicoherent_pointClosureStructureSheaf {U : Scheme.{u}} (x : U) :
+theorem isQuasicoherent_pointClosureStructureSheaf {U : AlgebraicGeometry.Scheme.{u}} (x : U) :
     (pointClosureStructureSheaf x).IsQuasicoherent :=
   AlgebraicGeometry.pushforward_isQuasicoherent _ _
 
@@ -134,11 +136,11 @@ unconditional clause is `isCoherent_pushforward_pointClosure_of_isAssociatedPoin
 full equivalence `isCoherent_pushforward_iff_forall_isAssociatedPoint` in the same namespace. -/
 @[ega "IV 5.11.1" "a) => b)"]
 theorem isCoherent_pushforward_pointClosure_of_mono
-    {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (x : U)
+    {U X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (x : U)
     {F : U.Modules} [F.IsQuasicoherent]
     (φ : pointClosureStructureSheaf x ⟶ F) [Mono φ]
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)).IsCoherent := by
+    (hF : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj F))) :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x))) := by
   have := isQuasicoherent_pointClosureStructureSheaf x
   exact Stacks.AlgebraicGeometry.PushforwardAssociatedPoints.isCoherent_pushforward_of_mono
     j φ hF
@@ -148,18 +150,19 @@ of `isCoherent_pushforward_pointClosure_of_mono` whose hypothesis is the one of
 [Stacks, Tag 0AVL]: it is enough that the comparison morphism be injective on the stalk at each
 associated point of `i_{x,*} 𝒪_{W_x}`. -/
 theorem isCoherent_pushforward_pointClosure_of_injective_on_associatedPoints
-    {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (x : U)
+    {U X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (x : U)
     {F : U.Modules} [F.IsQuasicoherent]
     (φ : pointClosureStructureSheaf x ⟶ F)
     (hφ : ∀ y : U, Function.Injective
         ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map
           ((PresheafOfModules.toPresheaf U.ringCatSheaf.obj).map φ.val)).hom ∨
         y ∉ Stacks.Divisors.associatedPoints (pointClosureStructureSheaf x))
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)).IsCoherent := by
+    (hF : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj F))) :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x))) := by
   have := isQuasicoherent_pointClosureStructureSheaf x
   exact isCoherent_pushforward_of_injective_on_associatedPoints j φ hφ hF
 
 end AlgebraicGeometry
 
 end
+end Stacks

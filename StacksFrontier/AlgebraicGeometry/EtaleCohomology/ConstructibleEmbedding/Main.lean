@@ -72,23 +72,23 @@ kills the `Mᵢ`.
 The ring `Λ` lives in `Type (u + 1)`, the universe of the library's constructibility theory. -/
 @[stacks 09Z6 "(3)"]
 theorem exists_mono_biproduct_etaleModuleDirectImage_constantSheaf_and_nsmul
-    {X : Scheme.{u}} [IsNoetherian X] (F : EtaleModules.{u, u + 1} Λ X)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (F : EtaleModules.{u, u + 1} Λ X)
     (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (n : ℕ) (Y : Fin n → Scheme.{u}) (f : ∀ k, Y k ⟶ X) (_ : ∀ k, IsFinite (f k))
-      (_ : ∀ k, FinitePresentation (f k)) (M : Fin n → ModuleCat.{u + 1} Λ)
+      (_ : ∀ k, AlgebraicGeometry.FinitePresentation (f k)) (M : Fin n → ModuleCat.{u + 1} Λ)
       (_ : ∀ k, Module.Finite Λ (M k))
       (φ : F ⟶ ⨁ fun k => (etaleModuleDirectImage.{u, u + 1} Λ (f k)).obj
         ((constantSheaf (Y k).smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (M k))),
       Mono φ ∧ (∀ N : ℕ, N • 𝟙 F = 0 → ∀ k (m : M k), N • m = 0) ∧
-        ∀ k, IsGenericallyFiniteEtaleOntoImage (f k) := by
+        ∀ k, AlgebraicGeometry.IsGenericallyFiniteEtaleOntoImage (f k) := by
   obtain ⟨n, Y, f, hf, hfp, M, hM, φ, hmono, htor, hgen⟩ :=
     exists_mono_biproduct_lift_locallyConstant Λ F hF
   let e : (⨁ fun k => (etaleModuleDirectImage.{u, u + 1} Λ (f k)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Y k) (M k))) ≅
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Y k) (M k))) ≅
       ⨁ fun k => (etaleModuleDirectImage.{u, u + 1} Λ (f k)).obj
         ((constantSheaf (Y k).smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (M k)) :=
     biproduct.mapIso fun k => (etaleModuleDirectImage.{u, u + 1} Λ (f k)).mapIso
-      (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ (Y k) (M k)).symm
+      (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ (Y k) (M k)).symm
   exact ⟨n, Y, f, hf, hfp, M, hM, biproduct.lift φ ≫ e.hom, mono_comp _ _, htor, hgen⟩
 
 end Modules
@@ -121,14 +121,14 @@ the library's constructibility theory; the proof views them as sheaves of `ULift
 @[stacks 09Z6 "(2)", sga "4 XIV 1.11" "special case", sga "4½ Arcata 4.3.2" "(i) ⇒ (ii)"]
 theorem exists_mono_biproduct_etaleAbelianDirectImage_constantSheaf_isGenericallyFiniteEtale
     {X : Scheme.{u}}
-    [IsNoetherian X] (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
+    [AlgebraicGeometry.IsNoetherian X] (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} F) :
     ∃ (J : Type) (_ : Finite J) (Y : J → Scheme.{u}) (f : ∀ j, Y j ⟶ X)
-      (_ : ∀ j, IsFinite (f j)) (_ : ∀ j, FinitePresentation (f j))
+      (_ : ∀ j, IsFinite (f j)) (_ : ∀ j, AlgebraicGeometry.FinitePresentation (f j))
       (M : J → AddCommGrpCat.{u + 1}) (_ : ∀ j, Finite (M j))
       (m : F ⟶ ⨁ fun j => (etaleAbelianDirectImage.{u, 0} (f j)).obj
         ((constantSheaf (Y j).smallEtaleTopology AddCommGrpCat.{u + 1}).obj (M j))),
-      Mono m ∧ ∀ j, IsGenericallyFiniteEtaleOntoImage (f j) := by
+      Mono m ∧ ∀ j, AlgebraicGeometry.IsGenericallyFiniteEtaleOntoImage (f j) := by
   let E := etaleModuleULiftIntEquivalence.{0} X
   let G := E.inverse.obj F
   have hG : IsConstructibleEtaleModule (ULift.{u + 1} ℤ) G :=
@@ -162,10 +162,10 @@ scheme embeds into a finite direct sum `⨁ᵢ fᵢ_* M̲ᵢ`, `fᵢ` finite of 
 finite abelian groups. -/
 @[sga "4 XIV 1.11" "special case", sga "4½ Arcata 4.3.2" "(i) ⇒ (ii)"]
 theorem exists_mono_biproduct_etaleAbelianDirectImage_constantSheaf {X : Scheme.{u}}
-    [IsNoetherian X] (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
+    [AlgebraicGeometry.IsNoetherian X] (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} F) :
     ∃ (J : Type) (_ : Finite J) (Y : J → Scheme.{u}) (f : ∀ j, Y j ⟶ X)
-      (_ : ∀ j, IsFinite (f j)) (_ : ∀ j, FinitePresentation (f j))
+      (_ : ∀ j, IsFinite (f j)) (_ : ∀ j, AlgebraicGeometry.FinitePresentation (f j))
       (M : J → AddCommGrpCat.{u + 1}) (_ : ∀ j, Finite (M j))
       (m : F ⟶ ⨁ fun j => (etaleAbelianDirectImage.{u, 0} (f j)).obj
         ((constantSheaf (Y j).smallEtaleTopology AddCommGrpCat.{u + 1}).obj (M j))),

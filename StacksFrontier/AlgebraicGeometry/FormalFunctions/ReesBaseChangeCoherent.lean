@@ -87,7 +87,7 @@ theorem isCoherent_reesBaseChangeModule [IsNoetherianRing A]
     (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent)
     (hft : M.IsFiniteType)
     (hneg : ∀ n : ℤ, n < 0 → IsZero (M.piece n : X.left.Modules)) :
-    (reesBaseChangeModule I X M hqc hneg).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (reesBaseChangeModule I X M hqc hneg)) :=
   have : IsLocallyNoetherian (reesRelativeSpec I X).left :=
     isLocallyNoetherian_reesRelativeSpec I X hX
   have := isQuasicoherent_reesBaseChangeModule I X M hqc hneg

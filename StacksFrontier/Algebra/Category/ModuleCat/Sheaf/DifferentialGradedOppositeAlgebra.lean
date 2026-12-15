@@ -119,77 +119,77 @@ namespace SheafOfModules
 
 /-- Transport along an equality of degrees commutes with an integer multiple, read as a
 heterogeneous equality. -/
-theorem heq_zsmul {ι : Type*} (T : ι → Type*) [∀ i, SMul ℤ (T i)] {i j : ι} (h : i = j)
+theorem _root_.Stacks.SheafOfModules.heq_zsmul {ι : Type*} (T : ι → Type*) [∀ i, SMul ℤ (T i)] {i j : ι} (h : i = j)
     (ε : ℤ) {x : T i} {y : T j} (hxy : x ≍ y) : (ε • x) ≍ (ε • y) :=
-  heq_dependent_apply (fun i (x : T i) ↦ ε • x) h hxy
+  Stacks.SheafOfModules.heq_dependent_apply (fun i (x : T i) ↦ ε • x) h hxy
 
 /-- Applying a map commuting with integer multiples to both sides of `x ≍ ε • y` gives
 `f x ≍ ε • f y`. -/
-private theorem heq_apply_zsmul {ι : Type*} {T S : ι → Type*} [∀ i, SMul ℤ (T i)]
+private theorem _root_.Stacks.SheafOfModules.heq_apply_zsmul {ι : Type*} {T S : ι → Type*} [∀ i, SMul ℤ (T i)]
     [∀ i, SMul ℤ (S i)] {i j : ι} (h : i = j) (f : ∀ k, T k → S k)
     (hf : ∀ k (ε : ℤ) (x : T k), f k (ε • x) = ε • f k x) {ε : ℤ} {x : T i} {y : T j}
     (hxy : x ≍ ε • y) : f i x ≍ ε • f j y :=
-  (heq_dependent_apply f h hxy).trans (heq_of_eq (hf j ε y))
+  (Stacks.SheafOfModules.heq_dependent_apply f h hxy).trans (heq_of_eq (hf j ε y))
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
 /-- The value of a bilinear map whose target has been transported along an equality of degrees
 is the transported value. -/
-theorem gradedCast_bilinearMap_app {E : ℤ → SheafOfModules.{c} R} {M : SheafOfModules.{a} R}
-    {N : SheafOfModules.{b} R} {j k : ℤ} (h : j = k) (β : BilinearMap M N (E j)) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.gradedCast_bilinearMap_app {E : ℤ → SheafOfModules.{c} R} {M : SheafOfModules.{a} R}
+    {N : SheafOfModules.{b} R} {j k : ℤ} (h : j = k) (β : Stacks.SheafOfModules.BilinearMap M N (E j)) (X : Cᵒᵖ)
     (x : M.val.obj X) (y : N.val.obj X) :
-    (gradedCast (fun l ↦ BilinearMap M N (E l)) h β).app X x y =
-      gradedCast (fun l ↦ (E l).val.obj X) h (β.app X x y) := by
+    (Stacks.SheafOfModules.gradedCast (fun l ↦ Stacks.SheafOfModules.BilinearMap M N (E l)) h β).app X x y =
+      Stacks.SheafOfModules.gradedCast (fun l ↦ (E l).val.obj X) h (β.app X x y) := by
   cases h
   rfl
 
 /-- The differential of a cochain complex of sheaves of modules commutes with transport along
 an equality of degrees. -/
-theorem gradedCast_d_app (M : CochainComplex (SheafOfModules.{m} R) ℤ) {j k : ℤ} (h : j = k)
+theorem _root_.Stacks.SheafOfModules.gradedCast_d_app (M : CochainComplex (SheafOfModules.{m} R) ℤ) {j k : ℤ} (h : j = k)
     (U : Cᵒᵖ) (x : (M.X j).val.obj U) :
-    (M.d k (k + 1)).val.app U (gradedCast (fun q ↦ (M.X q).val.obj U) h x) =
-      gradedCast (fun q ↦ (M.X q).val.obj U) (congrArg (· + (1 : ℤ)) h)
+    (M.d k (k + 1)).val.app U (Stacks.SheafOfModules.gradedCast (fun q ↦ (M.X q).val.obj U) h x) =
+      Stacks.SheafOfModules.gradedCast (fun q ↦ (M.X q).val.obj U) (congrArg (· + (1 : ℤ)) h)
         ((M.d j (j + 1)).val.app U x) := by
   cases h
   rfl
 
 /-- A differential of a cochain complex of sheaves of modules commutes with integer
 multiples. -/
-theorem d_app_zsmul (M : CochainComplex (SheafOfModules.{m} R) ℤ) (j k : ℤ) (U : Cᵒᵖ) (ε : ℤ)
+theorem _root_.Stacks.SheafOfModules.d_app_zsmul (M : CochainComplex (SheafOfModules.{m} R) ℤ) (j k : ℤ) (U : Cᵒᵖ) (ε : ℤ)
     (x : (M.X j).val.obj U) :
     (M.d j k).val.app U (ε • x) = ε • (M.d j k).val.app U x :=
   map_zsmul (ConcreteCategory.hom ((M.d j k).val.app U)) ε x
 
 namespace DifferentialGradedAlgebra
 
-variable (A : DifferentialGradedAlgebra.{t, a} R)
+variable (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{t, a} R)
 
 /-- The multiplication of the opposite sheaf of differential graded algebras: the
 multiplication of `A` with its variables interchanged, twisted by the Koszul sign and
 transported from degree `i + n` to degree `n + i`. -/
-noncomputable def opMul (n i : ℤ) :
-    BilinearMap (A.complex.X n) (A.complex.X i) (A.complex.X (n + i)) :=
-  gradedCast (fun k ↦ BilinearMap (A.complex.X n) (A.complex.X i) (A.complex.X k))
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.opMul (n i : ℤ) :
+    Stacks.SheafOfModules.BilinearMap (A.complex.X n) (A.complex.X i) (A.complex.X (n + i)) :=
+  Stacks.SheafOfModules.gradedCast (fun k ↦ Stacks.SheafOfModules.BilinearMap (A.complex.X n) (A.complex.X i) (A.complex.X k))
     (Int.add_comm i n) ((A.mul i n).flip.intSmul (Int.negOnePow (n * i)))
 
 /-- The value of the opposite multiplication on homogeneous local sections. -/
-theorem opMul_app (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.opMul_app (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (A.opMul n i).app U x y =
-      gradedCast (fun k ↦ (A.complex.X k).val.obj U) (Int.add_comm i n)
+      Stacks.SheafOfModules.gradedCast (fun k ↦ (A.complex.X k).val.obj U) (Int.add_comm i n)
         ((Int.negOnePow (n * i) : ℤ) • (A.mul i n).app U y x) :=
-  gradedCast_bilinearMap_app (E := A.complex.X) _ _ _ _ _
+  Stacks.SheafOfModules.gradedCast_bilinearMap_app (E := A.complex.X) _ _ _ _ _
 
 /-- The value of the opposite multiplication, read as a heterogeneous equality with the
 untransported local section. -/
-theorem opMul_app_heq (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.opMul_app_heq (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (A.opMul n i).app U x y ≍ (Int.negOnePow (n * i) : ℤ) • (A.mul i n).app U y x := by
   rw [A.opMul_app]
-  exact gradedCast_heq _ _ _
+  exact Stacks.SheafOfModules.gradedCast_heq _ _ _
 
 /-- The interchanged multiplication is associative. -/
-theorem opMul_assoc (n i j : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.opMul_assoc (n i j : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) (z : (A.complex.X j).val.obj U) :
     (A.opMul (n + i) j).app U ((A.opMul n i).app U x y) z ≍
       (A.opMul n (i + j)).app U x ((A.opMul i j).app U y z) := by
@@ -197,12 +197,12 @@ theorem opMul_assoc (n i j : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
   refine HEq.trans ?_ (A.opMul_app_heq n (i + j) U x ((A.opMul i j).app U y z)).symm
   have hz {k l : ℤ} (h : k = l) (ε : ℤ) {u : (A.complex.X k).val.obj U}
       {v : (A.complex.X l).val.obj U} (huv : u ≍ v) : ε • u ≍ ε • v :=
-    heq_zsmul (fun q ↦ (A.complex.X q).val.obj U) h ε huv
+    Stacks.SheafOfModules.heq_zsmul (fun q ↦ (A.complex.X q).val.obj U) h ε huv
   refine HEq.trans (hz (congrArg (fun k ↦ j + k) (Int.add_comm n i)) _
-    (heq_apply_zsmul (Int.add_comm n i) (fun k w ↦ (A.mul j k).app U z w)
+    (Stacks.SheafOfModules.heq_apply_zsmul (Int.add_comm n i) (fun k w ↦ (A.mul j k).app U z w)
       (fun _ _ _ ↦ (A.mul j _).app_zsmul_right _ _ _ _) (A.opMul_app_heq n i U x y))) ?_
   refine HEq.trans ?_ (hz (congrArg (fun k ↦ k + n) (Int.add_comm i j)) _
-    (heq_apply_zsmul (Int.add_comm i j) (fun k w ↦ (A.mul k n).app U w x)
+    (Stacks.SheafOfModules.heq_apply_zsmul (Int.add_comm i j) (fun k w ↦ (A.mul k n).app U w x)
       (fun _ _ _ ↦ (A.mul _ n).app_zsmul_left _ _ _ _) (A.opMul_app_heq i j U y z))).symm
   refine HEq.trans (hz (add_assoc j i n).symm _
     (hz (add_assoc j i n).symm _ (A.mul_assoc j i n U z y x).symm)) ?_
@@ -213,14 +213,14 @@ theorem opMul_assoc (n i j : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
   ring_nf
 
 /-- The unit of `A` is a left identity for the interchanged multiplication. -/
-theorem opMul_one_mul (n : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.opMul_one_mul (n : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U) :
     (A.opMul 0 n).app U (A.one.eval U) x ≍ x := by
   refine HEq.trans (A.opMul_app_heq 0 n U (A.one.eval U) x) ?_
   rw [Int.zero_mul, Int.negOnePow_zero, Units.val_one, one_zsmul]
   exact A.mul_one n U x
 
 /-- The unit of `A` is a right identity for the interchanged multiplication. -/
-theorem opMul_mul_one (n : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.opMul_mul_one (n : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U) :
     (A.opMul n 0).app U x (A.one.eval U) ≍ x := by
   refine HEq.trans (A.opMul_app_heq n 0 U x (A.one.eval U)) ?_
   rw [Int.mul_zero, Int.negOnePow_zero, Units.val_one, one_zsmul]
@@ -230,13 +230,13 @@ theorem opMul_mul_one (n : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U) :
 sign is there for: the two terms of the Leibniz rule of `A` are interchanged with it, and the
 signs match because `(-1)^{n i}(-1)^{i} = (-1)^{(n + 1) i}` and
 `(-1)^{n}(-1)^{n (i + 1)} = (-1)^{n i}`. -/
-theorem opMul_leibniz (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.opMul_leibniz (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (A.complex.d (n + i) (n + i + 1)).val.app U ((A.opMul n i).app U x y) =
-      gradedCast (fun q ↦ (A.complex.X q).val.obj U) (add_right_comm n 1 i)
+      Stacks.SheafOfModules.gradedCast (fun q ↦ (A.complex.X q).val.obj U) (add_right_comm n 1 i)
           ((A.opMul (n + 1) i).app U ((A.complex.d n (n + 1)).val.app U x) y) +
         (Int.negOnePow n : ℤ) •
-          gradedCast (fun q ↦ (A.complex.X q).val.obj U) (add_assoc n i 1).symm
+          Stacks.SheafOfModules.gradedCast (fun q ↦ (A.complex.X q).val.obj U) (add_assoc n i 1).symm
             ((A.opMul n (i + 1)).app U x ((A.complex.d i (i + 1)).val.app U y)) := by
   have hsign₁ : (Int.negOnePow ((n + 1) * i) : ℤ) =
       (Int.negOnePow (n * i) : ℤ) * (Int.negOnePow i : ℤ) := by
@@ -248,8 +248,8 @@ theorem opMul_leibniz (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
     rw [← Units.val_mul, ← Int.negOnePow_add,
       show n + n * (i + 1) = n * i + 2 * n by ring, Int.negOnePow_add, Int.negOnePow_two_mul,
       _root_.mul_one]
-  simp only [A.opMul_app, gradedCast_d_app, d_app_zsmul, A.leibniz i n U y x,
-    gradedCast_smul, gradedCast_add, gradedCast_trans, smul_add, smul_smul]
+  simp only [A.opMul_app, Stacks.SheafOfModules.gradedCast_d_app, Stacks.SheafOfModules.d_app_zsmul, A.leibniz i n U y x,
+    Stacks.SheafOfModules.gradedCast_smul, Stacks.SheafOfModules.gradedCast_add, Stacks.SheafOfModules.gradedCast_trans, smul_add, smul_smul]
   rw [hsign₁, hsign₂]
   abel
 
@@ -257,7 +257,7 @@ theorem opMul_leibniz (n i : ℤ) (U : Cᵒᵖ) (x : (A.complex.X n).val.obj U)
 are those of `A`, and the multiplication interchanges its variables and twists by the Koszul
 sign. -/
 @[stacks 0FRF "the opposite of a sheaf of differential graded algebras"]
-noncomputable def op : DifferentialGradedAlgebra.{t, a} R where
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.op : Stacks.SheafOfModules.DifferentialGradedAlgebra.{t, a} R where
   complex := A.complex
   mul := A.opMul
   one := A.one
@@ -267,13 +267,13 @@ noncomputable def op : DifferentialGradedAlgebra.{t, a} R where
   leibniz := A.opMul_leibniz
 
 /-- The underlying complex of `A.op` is that of `A`. -/
-@[simp] theorem op_complex : A.op.complex = A.complex := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.op_complex : A.op.complex = A.complex := rfl
 
 /-- The multiplication of `A.op` is the interchanged multiplication `A.opMul`. -/
-@[simp] theorem op_mul (n i : ℤ) : A.op.mul n i = A.opMul n i := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.op_mul (n i : ℤ) : A.op.mul n i = A.opMul n i := rfl
 
 /-- The unit of `A.op` is that of `A`. -/
-@[simp] theorem op_one : A.op.one = A.one := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.op_one : A.op.one = A.one := rfl
 
 end DifferentialGradedAlgebra
 

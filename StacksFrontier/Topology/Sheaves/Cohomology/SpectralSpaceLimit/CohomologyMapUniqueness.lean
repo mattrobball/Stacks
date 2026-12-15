@@ -66,8 +66,8 @@ degree-zero commutation relations.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -82,7 +82,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasInjectiveResolutions C]
 
 /-- The identification of a right-derived object with the homology of a chosen injective
 resolution is compatible with any map of resolutions over the identity. -/
-theorem isoRightDerivedObj_hom_comp_homologyMap (I I' : InjectiveResolution Z)
+theorem _root_.Stacks.CategoryTheory.InjectiveResolution.isoRightDerivedObj_hom_comp_homologyMap (I I' : InjectiveResolution Z)
     (α : I.cocomplex ⟶ I'.cocomplex) (hα : I.ι.f 0 ≫ α.f 0 = I'.ι.f 0)
     (Φ : C ⥤ D) [Φ.Additive] (n : ℕ) :
     (I.isoRightDerivedObj Φ n).hom ≫
@@ -95,7 +95,7 @@ theorem isoRightDerivedObj_hom_comp_homologyMap (I I' : InjectiveResolution Z)
   exact h0.symm
 
 /-- The inverse form of `isoRightDerivedObj_hom_comp_homologyMap`. -/
-theorem homologyMap_comp_isoRightDerivedObj_inv (I I' : InjectiveResolution Z)
+theorem _root_.Stacks.CategoryTheory.InjectiveResolution.homologyMap_comp_isoRightDerivedObj_inv (I I' : InjectiveResolution Z)
     (α : I.cocomplex ⟶ I'.cocomplex) (hα : I.ι.f 0 ≫ α.f 0 = I'.ι.f 0)
     (Φ : C ⥤ D) [Φ.Additive] (n : ℕ) :
     HomologicalComplex.homologyMap ((Φ.mapHomologicalComplex _).map α) n ≫
@@ -256,7 +256,7 @@ theorem IsDerivedCohomologyMap.eq
   have hw : I₁.ι ≫ (α ≫ ψ₂) =
       I₁.ι ≫ (ψ₁ ≫ ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).mapHomologicalComplex _).map
         β) :=
-    InjectiveResolution.ι_comp_ext (I := I₁) _ _
+    CategoryTheory.InjectiveResolution.ι_comp_ext (I := I₁) _ _
       (((Category.assoc (I₁.ι.f 0) (α.f 0) (ψ₂.f 0)).symm.trans
         ((congrArg (fun t => t ≫ ψ₂.f 0) hα).trans hψ₂)).trans hψ₁'.symm)
   have e2 := CategoryTheory.InjectiveResolution.homologyMap_mapHomologicalComplex_map_eq

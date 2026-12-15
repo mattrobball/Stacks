@@ -150,7 +150,7 @@ namespace Stacks.EtaleCohomology.FirstFailureDiagram
 /-- **A monomorphism into a zero object is an isomorphism.** Every morphism out of a zero
 object is determined by its source, so a morphism into a zero object is epi; in a balanced
 category a morphism that is both mono and epi is invertible. -/
-public theorem isIso_of_mono_of_isZero {C : Type*} [Category* C] [Balanced C] {A B : C}
+public theorem isIso_of_mono_of_isZero {C : Type*} [Category* C] [CategoryTheory.Balanced C] {A B : C}
     (φ : A ⟶ B) [Mono φ] (hB : IsZero B) : IsIso φ :=
   have := hB.epi φ
   isIso_of_mono_of_epi φ
@@ -158,7 +158,7 @@ public theorem isIso_of_mono_of_isZero {C : Type*} [Category* C] [Balanced C] {A
 /-- **A monomorphism that is not an isomorphism has a nonzero target.** The contrapositive of
 `isIso_of_mono_of_isZero`; this is what turns a failure of an injective base change map into a
 nonvanishing statement about the higher direct image it maps into. -/
-public theorem not_isZero_of_mono_of_not_isIso {C : Type*} [Category* C] [Balanced C] {A B : C}
+public theorem not_isZero_of_mono_of_not_isIso {C : Type*} [Category* C] [CategoryTheory.Balanced C] {A B : C}
     (φ : A ⟶ B) [Mono φ] (hφ : ¬ IsIso φ) : ¬ IsZero B :=
   fun hB => hφ (isIso_of_mono_of_isZero φ hB)
 
@@ -248,7 +248,7 @@ field and `Spec K ⟶ S'` is dominant, obtained in the source by replacing `S'` 
 normalization in `Spec K` and invoking [Stacks, Tag 0F05]. Normality of the integral affine `S'`
 is normality of its ring of global sections. -/
 public def NormalConstantFailure {X S : Scheme.{u}} (f : X ⟶ S) (n : ℤ) (r : ℕ) : Prop :=
-  ∃ (S' X' Y : Scheme.{u}) (_ : IsAffine S') (_ : IsIntegral S')
+  ∃ (S' X' Y : Scheme.{u}) (_ : IsAffine S') (_ : AlgebraicGeometry.IsIntegral S')
     (_ : IsNormalDomain Γ(S', ⊤)) (_ : IsAlgClosed S'.functionField)
     (s : S' ⟶ S) (p : X' ⟶ X) (f' : X' ⟶ S') (_hp : IsPullback p f' f s)
     (K : Type u) (_ : Field K) (_ : IsAlgClosed K) (g : Spec (.of K) ⟶ S')
@@ -269,7 +269,7 @@ closed function field, `K` is algebraically closed and `g : Spec K ⟶ S'` is do
 integer `d ∣ n` for which `R^r h_*(ℤ/dℤ)` is nonzero, the sheaf `ℤ/dℤ` on `Y` being the inverse
 image along `e` of the constant sheaf `ℤ/dℤ` on `Spec K`. -/
 public def NormalFailureDiagram {X S : Scheme.{u}} (f : X ⟶ S) (n : ℤ) (r : ℕ) : Prop :=
-  ∃ (S' X' Y : Scheme.{u}) (_ : IsAffine S') (_ : IsIntegral S')
+  ∃ (S' X' Y : Scheme.{u}) (_ : IsAffine S') (_ : AlgebraicGeometry.IsIntegral S')
     (_ : IsNormalDomain Γ(S', ⊤)) (_ : IsAlgClosed S'.functionField)
     (s : S' ⟶ S) (p : X' ⟶ X) (f' : X' ⟶ S') (_hp : IsPullback p f' f s)
     (K : Type u) (_ : Field K) (_ : IsAlgClosed K) (g : Spec (.of K) ⟶ S')
@@ -355,7 +355,7 @@ public theorem normalFailureDiagram_of_isAlgClosed {X S S' X' Y : Scheme.{u}} (f
     NormalFailureDiagram f n (q + 1) := by
   -- Step 1 ([Stacks, Tag 0F05]): replace `S'` by the normalization of `S'` in `Spec K`.
   obtain ⟨S'', hS''a, hS''i, hS''n, hS''f, π₂, hπ₂, g'', hg'', rfl⟩ :=
-    exists_normalization_of_isAlgClosed K g
+    AlgebraicGeometry.exists_normalization_of_isAlgClosed K g
   let π₂' : pullback f' π₂ ⟶ X' := pullback.fst f' π₂
   let f'' : pullback f' π₂ ⟶ S'' := pullback.snd f' π₂
   have sq₂ : IsPullback π₂' f'' f' π₂ := IsPullback.of_hasPullback f' π₂

@@ -42,13 +42,15 @@ image of the cone sequence `L ⟶ C(f) ⟶ K[1]` of a homomorphism `f : K ⟶ L`
 * [Stacks Project, Tag 09K8](https://stacks.math.columbia.edu/tag/09K8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -115,7 +117,7 @@ section Chaotic
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 attribute [local instance 10000]
-  _root_.DifferentialGradedModule.instPretriangulatedHomotopyCategory'
+  Stacks.DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 variable {C : Type u} [Category.{u} C]
 
@@ -190,16 +192,16 @@ attribute [local instance]
 the first two morphisms of a distinguished triangle of `D(A, d)` to the first two morphisms of a
 distinguished triangle of `D(A(U), d)`. -/
 theorem derivedSections_isWeaklyTriangulated (U : Cᵒᵖ) :
-    (derivedSections A U).IsWeaklyTriangulated := by
+    (CategoryTheory.Functor.IsWeaklyTriangulated (derivedSections A U)) := by
   rintro T ⟨T₀, e, hT₀⟩
   obtain ⟨K, L, f, ⟨e'⟩⟩ := HomotopyCategory.exists_iso_coneRotatedTriangle T₀ hT₀
   let E : T ≅ (toDerivedCategory A).mapTriangle.obj (coneRotatedTriangle f) :=
     e ≪≫ (toDerivedCategory A).mapTriangle.mapIso e'
   have hadm := (isAdmissibleShortExact_conePackage f).sectionMap U
-  have hK : _root_.DifferentialGradedModule.associatedTriangle _ _ _ hadm ∈
-      distTriang (_root_.DifferentialGradedModule.HomotopyCategory (A.sectionAlgebra U)) := by
-    rw [_root_.DifferentialGradedModule.distinguishedTriangles_eq]
-    exact _root_.DifferentialGradedModule.isDistinguishedTriangle_associatedTriangle _ _ _ hadm
+  have hK : Stacks.DifferentialGradedModule.associatedTriangle _ _ _ hadm ∈
+      distTriang (Stacks.DifferentialGradedModule.HomotopyCategory (A.sectionAlgebra U)) := by
+    rw [Stacks.DifferentialGradedModule.distinguishedTriangles_eq]
+    exact Stacks.DifferentialGradedModule.isDistinguishedTriangle_associatedTriangle _ _ _ hadm
   let φ := derivedSectionsIso A U
   let S := derivedSections A U
   have key : ∀ {X Y P Q : derivedCategory A} {X' Y' : DifferentialGradedModule.derivedCategory'
@@ -208,8 +210,8 @@ theorem derivedSections_isWeaklyTriangulated (U : Cᵒᵖ) :
       S.map u ≫ S.map eQ.hom ≫ φQ = (S.map eP.hom ≫ φP) ≫ t := by
     intro X Y P Q X' Y' u eP eQ m φP φQ t h hn
     rw [← Functor.map_comp_assoc, h, Functor.map_comp, Category.assoc, hn, Category.assoc]
-  refine exists_distinguished_of_iso _ _ _
-    ((_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map_distinguished
+  refine CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _
+    ((Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map_distinguished
       _ hK) (S.mapIso (Triangle.π₁.mapIso E) ≪≫ φ.app L)
     (S.mapIso (Triangle.π₂.mapIso E) ≪≫ φ.app (conePackage f).cone)
     (S.mapIso (Triangle.π₃.mapIso E) ≪≫ φ.app (shift K)) ?_ ?_
@@ -223,3 +225,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

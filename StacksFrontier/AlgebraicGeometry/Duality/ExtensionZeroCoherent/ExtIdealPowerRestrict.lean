@@ -272,7 +272,7 @@ same assertion with the restriction taken in the Grothendieck slice; the content
 the transport across `AlgebraicGeometry.Scheme.Modules.overEquiv`. -/
 public theorem exists_comp_eq_zero_of_restrictFunctor_map_eq_zero
     [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (U : X.Opens)
-    (hU : U = I.support.compl) {n : ℕ} {G F : X.Modules} [G.IsCoherent] [F.IsQuasicoherent]
+    (hU : U = I.support.compl) {n : ℕ} {G F : X.Modules} [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent]
     {ψ : idealPowSmul I n G ⟶ F}
     (hψ : (Scheme.Modules.restrictFunctor U.ι).map ψ = 0) :
     ∃ N : ℕ, (idealPowSmulMap I G (Nat.le_add_right n N) ≫ ψ :
@@ -314,7 +314,7 @@ variable [AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules]
 the induction on `i` for the statement in positive degrees. -/
 public theorem exists_extIdealPowRestrict_eq (I : X.IdealSheafData) (U : X.Opens)
     (hU : U = I.support.compl) [HasExt.{w'} U.toScheme.Modules]
-    (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent]
+    (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent]
     (η : Ext.{w'} ((Scheme.Modules.restrictFunctor U.ι).obj G)
       ((Scheme.Modules.restrictFunctor U.ι).obj F) 0) :
     ∃ (n : ℕ) (ξ : Ext.{w} (idealPowSmul I n G) F 0),
@@ -332,7 +332,7 @@ to zero on `U` already dies in `Ext^0_X(I^{n+N} G, F)` for some `N`. Together wi
 bijectivity of `colim_n Ext^0_X(Iⁿ G, F) ⟶ Ext^0_U(G|_U, F|_U)`. -/
 public theorem exists_mk₀_comp_eq_zero_of_extIdealPowRestrict_eq_zero (I : X.IdealSheafData)
     (U : X.Opens) (hU : U = I.support.compl) [HasExt.{w'} U.toScheme.Modules]
-    {G F : X.Modules} [G.IsCoherent] [F.IsQuasicoherent] {n : ℕ}
+    {G F : X.Modules} [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent] {n : ℕ}
     (ξ : Ext.{w} (idealPowSmul I n G) F 0)
     (hξ : extIdealPowRestrict.{w, w'} I U (disjoint_support_of_eq_supportCompl hU) ξ = 0) :
     ∃ N : ℕ, (Ext.mk₀ (idealPowSmulMap I G (Nat.le_add_right n N))).comp ξ (zero_add 0) = 0 := by

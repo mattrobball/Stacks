@@ -36,55 +36,55 @@ instance isQuasicoherent_C : 𝒞.IsQuasicoherent :=
 
 /-- **The morphism `C ⟶ 𝐕(𝒞)` over `X`** classified by `m ↦ m / T`. -/
 def toVectorBundle :
-    Over.mk (openToBase 𝒞) ⟶ Scheme.Modules.vectorBundleOver X (F := 𝒞) :=
-  (Scheme.Modules.vectorBundleHomEquiv 𝒞 (Over.mk (openToBase 𝒞))).symm (nu 𝒞 r)
+    Over.mk (openToBase 𝒞) ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := 𝒞) :=
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv 𝒞 (Over.mk (openToBase 𝒞))).symm (nu 𝒞 r)
 
 /-- Under the universal property of `𝐕(𝒞)`, the morphism `toVectorBundle` corresponds to `nu`,
 the module map `m ↦ m / T`. -/
 theorem vectorBundleHomEquiv_toVectorBundle :
-    Scheme.Modules.vectorBundleHomEquiv 𝒞 (Over.mk (openToBase 𝒞)) (toVectorBundle 𝒞 r) =
+    AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv 𝒞 (Over.mk (openToBase 𝒞)) (toVectorBundle 𝒞 r) =
       nu 𝒞 r :=
   Equiv.apply_symm_apply _ _
 
 /-- The ring map `Γ(V, Sym(𝒞)) ⟶ Γ(C ∩ π⁻¹V)` induced by `C ⟶ 𝐕(𝒞)`. -/
 def toVectorBundleRing (V : X.Opens) :
-    (Scheme.Modules.symmetricAlgebraSheaf X 𝒞).right.obj.obj (op V) ⟶
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X 𝒞).right.obj.obj (op V) ⟶
       Γ((openT 𝒞).toScheme, openToBase 𝒞 ⁻¹ᵁ V) :=
-  haveI := Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
-  ((Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv ≫
+  haveI := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
+  ((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv ≫
     pushforwardAlgebraMap (toVectorBundle 𝒞 r)).right.hom.app (op V)
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒞]
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒞 r] in
 /-- The comparison of the two ungraded realizations of `Sym(𝒞)` on a homogeneous local section. -/
 theorem symmetricAlgebraSheafComparison_hom_ungradedAlgebraSheafIncl (V : X.Opens) (n : ℤ)
-    (x : ((Scheme.Modules.symmetricAlgebra X 𝒞).piece n).val.obj (op V)) :
-    (((Scheme.Modules.symmetricAlgebraSheafComparison 𝒞).hom.right.hom.app (op V)).hom
+    (x : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X 𝒞).piece n).val.obj (op V)) :
+    (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison 𝒞).hom.right.hom.app (op V)).hom
         (Stacks.RelativeSpec.ungradedAlgebraSheafIncl X _ _ n V x)) =
-      (Scheme.Modules.symmetricAlgebra X 𝒞).ungradedIncl n x :=
-  congrArg (fun φ : (Scheme.Modules.symmetricAlgebra X 𝒞).toPresheafGradedAlgebra.totalPresheaf ⟶
-      ((Scheme.Modules.symmetricAlgebra X 𝒞).toPresheafGradedAlgebra.totalSheaf
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X 𝒞).ungradedIncl n x :=
+  congrArg (fun φ : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X 𝒞).toPresheafGradedAlgebra.totalPresheaf ⟶
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X 𝒞).toPresheafGradedAlgebra.totalSheaf
         (Opens.grothendieckTopology (X : TopCat))).obj =>
         ConcreteCategory.hom (φ.app (op V))
-          ((Scheme.Modules.symmetricAlgebra X 𝒞).toPresheafGradedAlgebra.incl n x))
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X 𝒞).toPresheafGradedAlgebra.incl n x))
     (Stacks.RelativeSpec.ungradedRingUnit_comp_ringSheafIsoUngradedSheaf_inv X
-      (Scheme.Modules.symmetricAlgebra X 𝒞) (Scheme.Modules.symmetricAlgebra_mul_comm X 𝒞))
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X 𝒞) (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X 𝒞))
 
 /-- **`C ⟶ 𝐕(𝒞)` on the generators**: the section `m` of `𝒞`, read in `Γ(V, Sym(𝒞))`, goes to
 `m / T`. -/
 theorem toVectorBundleRing_ungradedIncl (V : X.Opens) (m : Γ(𝒞, V)) :
-    toVectorBundleRing 𝒞 r V ((Scheme.Modules.symmetricAlgebra X 𝒞).ungradedIncl 1
-        (((Scheme.Modules.symmetricAlgebraGen X 𝒞).val.app (op V)) m)) =
+    toVectorBundleRing 𝒞 r V ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X 𝒞).ungradedIncl 1
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X 𝒞).val.app (op V)) m)) =
       Scheme.Modules.Hom.app (nu 𝒞 r) V m := by
   have h3 := congrArg (fun φ => (SheafOfModules.Hom.val φ).app (op V) m)
-    ((Scheme.Modules.vectorBundleHomEquiv_apply 𝒞 (Over.mk (openToBase 𝒞))
+    ((AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_apply 𝒞 (Over.mk (openToBase 𝒞))
       (toVectorBundle 𝒞 r)).symm.trans (vectorBundleHomEquiv_toVectorBundle 𝒞 r))
   refine Eq.trans ?_ h3
-  change _ = ((((Scheme.Modules.symmetricAlgebraSheafComparison 𝒞).hom ≫
-    (Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv ≫
+  change _ = ((((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison 𝒞).hom ≫
+    (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv ≫
       pushforwardAlgebraMap (toVectorBundle 𝒞 r)).right.hom.app (op V)).hom
     (Stacks.RelativeSpec.ungradedAlgebraSheafIncl X _ _ 1 V
-      (((Scheme.Modules.symmetricAlgebraGen X 𝒞).val.app (op V)) m)))
+      (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X 𝒞).val.app (op V)) m)))
   rw [← symmetricAlgebraSheafComparison_hom_ungradedAlgebraSheafIncl]
   rfl
 
@@ -97,38 +97,38 @@ theorem pushforwardAlgebra_hom_app {Y : Scheme.{u}} (f : Y ⟶ X) (V : X.Opens) 
 /-- `toVectorBundleRing` is the pullback of functions along `toVectorBundle`, precomposed with
 the identification of `Sym(𝒞)` with the pushforward of the functions on `𝐕(𝒞)`. -/
 theorem toVectorBundleRing_apply (V : X.Opens)
-    (x : (Scheme.Modules.symmetricAlgebraSheaf X 𝒞).right.obj.obj (op V)) :
-    haveI := Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
+    (x : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X 𝒞).right.obj.obj (op V)) :
+    haveI := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
     toVectorBundleRing 𝒞 r V x =
       ((pushforwardAlgebraMap (toVectorBundle 𝒞 r)).right.hom.app (op V)).hom
-        (((Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv.right.hom.app (op V)).hom x) :=
+        (((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv.right.hom.app (op V)).hom x) :=
   rfl
 
 /-- **`C ⟶ 𝐕(𝒞)` is a morphism over `X`**, read on functions: the structure map of `Sym(𝒞)` goes to
 the pullback of functions along `C ⟶ X`. -/
 theorem toVectorBundleRing_structure (V : X.Opens) (c : Γ(X, V)) :
     toVectorBundleRing 𝒞 r V
-        (((Scheme.Modules.symmetricAlgebraSheaf X 𝒞).hom.hom.app (op V)).hom c) =
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X 𝒞).hom.hom.app (op V)).hom c) =
       (openToBase 𝒞).app V c := by
-  have := Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
   rw [toVectorBundleRing_apply]
-  have h1 : ((Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv.right.hom.app (op V)).hom
-      (((Scheme.Modules.symmetricAlgebraSheaf X 𝒞).hom.hom.app (op V)).hom c) =
-      (Scheme.Modules.vectorBundleToBase X 𝒞).app V c :=
+  have h1 : ((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv.right.hom.app (op V)).hom
+      (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X 𝒞).hom.hom.app (op V)).hom c) =
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞).app V c :=
     congrArg (fun φ : X.sheaf ⟶
-        (pushforwardAlgebra (Scheme.Modules.vectorBundleToBase X 𝒞)).right =>
-      (φ.hom.app (op V)).hom c) (Under.w (Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv)
+        (pushforwardAlgebra (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)).right =>
+      (φ.hom.app (op V)).hom c) (Under.w (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)).inv)
   rw [h1, pushforwardAlgebraMap_app (toVectorBundle 𝒞 r) V
     (preimage_le_preimage_preimage (toVectorBundle 𝒞 r) V)]
-  have hw : (toVectorBundle 𝒞 r).left ≫ Scheme.Modules.vectorBundleToBase X 𝒞 = openToBase 𝒞 :=
+  have hw : (toVectorBundle 𝒞 r).left ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 = openToBase 𝒞 :=
     Over.w (toVectorBundle 𝒞 r)
-  have h3 : ((toVectorBundle 𝒞 r).left ≫ Scheme.Modules.vectorBundleToBase X 𝒞).appLE V
+  have h3 : ((toVectorBundle 𝒞 r).left ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞).appLE V
       (openToBase 𝒞 ⁻¹ᵁ V) (preimage_le_preimage_preimage (toVectorBundle 𝒞 r) V) =
       (openToBase 𝒞).app V := by
     rw [← Scheme.Hom.appLE_eq_app]
     congr 1
   exact congrArg (fun φ => φ c) ((Scheme.Hom.comp_appLE (toVectorBundle 𝒞 r).left
-    (Scheme.Modules.vectorBundleToBase X 𝒞) V (openToBase 𝒞 ⁻¹ᵁ V)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞) V (openToBase 𝒞 ⁻¹ᵁ V)
     (preimage_le_preimage_preimage (toVectorBundle 𝒞 r) V)).symm.trans h3)
 
 /-! ### Over an affine open with `𝒞` free -/
@@ -151,7 +151,7 @@ theorem divT_eq_coordY (m : Γ(𝒞, V)) :
       (homOfLE (image_preimage_openToBase_eq 𝒞 hV).le).op (coordY 𝒞 hV m) := by
   refine (eq_divT 𝒞 r ?_).symm
   set sT := ((twistData 𝒞).ψ 1).val.app (op V)
-    ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
       ((module 𝒞).presheaf.map (homOfLE le_top).op (sectionT 𝒞)))
   have hψ : (twist 𝒞).presheaf.map (homOfLE (openW_le 𝒞 hV)).op (psiInl 𝒞 V m) =
       coordY 𝒞 hV m • (twist 𝒞).presheaf.map (homOfLE (openW_le 𝒞 hV)).op sT :=
@@ -260,24 +260,24 @@ end Affine
 /-- **`C ⟶ 𝐕(𝒞)` is bijective on functions over every affine open `V` of `X`.** -/
 theorem bijective_toVectorBundle_appLE {V : X.Opens} (hV : IsAffineOpen V)
     (hle : openToBase 𝒞 ⁻¹ᵁ V ≤
-      (toVectorBundle 𝒞 r).left ⁻¹ᵁ (Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V)) :
+      (toVectorBundle 𝒞 r).left ⁻¹ᵁ (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V)) :
     Function.Bijective ((toVectorBundle 𝒞 r).left.appLE
-      (Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) (openToBase 𝒞 ⁻¹ᵁ V) hle) := by
-  have := Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
-  set e := Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) (openToBase 𝒞 ⁻¹ᵁ V) hle) := by
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
+  set e := AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := 𝒞)
   have hinv1 : ∀ x, (e.hom.right.hom.app (op V)).hom ((e.inv.right.hom.app (op V)).hom x) = x :=
     fun x => congrArg (fun φ => (φ.right.hom.app (op V)).hom x) e.inv_hom_id
   have hinv2 : ∀ x, (e.inv.right.hom.app (op V)).hom ((e.hom.right.hom.app (op V)).hom x) = x :=
     fun x => congrArg (fun φ => (φ.right.hom.app (op V)).hom x) e.hom_inv_id
   have hfun2 : ((toVectorBundle 𝒞 r).left.appLE
-      (Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) (openToBase 𝒞 ⁻¹ᵁ V) hle : _ → _) =
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) (openToBase 𝒞 ⁻¹ᵁ V) hle : _ → _) =
       (toVectorBundleRing 𝒞 r V) ∘ (e.hom.right.hom.app (op V)).hom := by
     funext x
     refine Eq.trans ?_ (toVectorBundleRing_apply 𝒞 r V _).symm
     refine Eq.trans ?_ (congrArg ((pushforwardAlgebraMap (toVectorBundle 𝒞 r)).right.hom.app
       (op V)).hom (hinv2 x).symm)
-    exact congrArg (fun φ : Γ(Scheme.Modules.vectorBundle X 𝒞,
-        Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) ⟶ Γ((openT 𝒞).toScheme, openToBase 𝒞 ⁻¹ᵁ V) =>
+    exact congrArg (fun φ : Γ(AlgebraicGeometry.Scheme.Modules.vectorBundle X 𝒞,
+        AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) ⟶ Γ((openT 𝒞).toScheme, openToBase 𝒞 ⁻¹ᵁ V) =>
         φ.hom x) (pushforwardAlgebraMap_app (toVectorBundle 𝒞 r) V hle).symm
   rw [hfun2]
   exact (bijective_toVectorBundleRing 𝒞 r hV).comp
@@ -285,7 +285,7 @@ theorem bijective_toVectorBundle_appLE {V : X.Opens} (hV : IsAffineOpen V)
 
 /-- The preimage under `C ⟶ 𝐕(𝒞)` of the part of `𝐕(𝒞)` over `V` is `C ∩ π⁻¹V`. -/
 theorem preimage_toVectorBundle (V : X.Opens) :
-    (toVectorBundle 𝒞 r).left ⁻¹ᵁ (Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) =
+    (toVectorBundle 𝒞 r).left ⁻¹ᵁ (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V) =
       openToBase 𝒞 ⁻¹ᵁ V :=
   congrArg (· ⁻¹ᵁ V) (Over.w (toVectorBundle 𝒞 r))
 
@@ -301,13 +301,13 @@ theorem isIso_of_isAffine_of_isIso_appTop {Y Z : Scheme.{u}} (f : Y ⟶ Z) [IsAf
 /-- **`C = {T ≠ 0}` is the vector bundle `𝐕(𝒞) = Spec_X(Sym^*(𝒞))`**: the morphism `C ⟶ 𝐕(𝒞)`
 over `X` given by `m ↦ m / T` is an isomorphism. -/
 instance isIso_toVectorBundle : IsIso (toVectorBundle 𝒞 r).left := by
-  have := Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
-  let U : X.affineOpens → (Scheme.Modules.vectorBundle X 𝒞).Opens := fun V =>
-    Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V.val
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := 𝒞)
+  let U : X.affineOpens → (AlgebraicGeometry.Scheme.Modules.vectorBundle X 𝒞).Opens := fun V =>
+    AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ⁻¹ᵁ V.val
   have hU : ⨆ V, U V = ⊤ := by
     refine top_le_iff.1 fun z _ => ?_
     obtain ⟨V, hV, hzV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
-      (U := (⊤ : X.Opens)) (x := Scheme.Modules.vectorBundleToBase X 𝒞 z) trivial
+      (U := (⊤ : X.Opens)) (x := AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 z) trivial
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨V, hV⟩, hzV⟩
   rw [← MorphismProperty.isomorphisms.iff,
     IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme) U hU]
@@ -326,7 +326,7 @@ instance isIso_toVectorBundle : IsIso (toVectorBundle 𝒞 r).left := by
     exact (Scheme.Hom.appLE_congr _ _ (Scheme.Opens.ι_image_top _)
       ((Scheme.Opens.ι_image_top _).trans hpre) (IsIso ·)).2 hiso
   have : IsAffine (U V).toScheme :=
-    Scheme.Modules.isAffineOpen_preimage_vectorBundleToBase X 𝒞 V
+    AlgebraicGeometry.Scheme.Modules.isAffineOpen_preimage_vectorBundleToBase X 𝒞 V
   have h₁ : IsAffineOpen (openToBase 𝒞 ⁻¹ᵁ V.val) := by
     rw [← (openT 𝒞).ι.isAffineOpen_iff_of_isOpenImmersion,
         image_preimage_openToBase_eq 𝒞 V.property]

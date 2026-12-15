@@ -47,13 +47,15 @@ The section universe is `max (u + 1) w` because Tag 093T (2) is stated at the se
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w y
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 section Square
 
@@ -92,14 +94,14 @@ theorem ofHom_comp_adicQuotient_transitionMap
 
 end Square
 
-variable (X : Scheme.{u}) (Λ : Type v) [CommRing Λ] [IsNoetherianRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ] [IsNoetherianRing Λ] (I : Ideal Λ)
   (M : ModuleCat.{max (u + 1) w} Λ)
 
 section MittagLeffler
 
-variable [HasWeakSheafify (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)]
-  [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{max (u + 1) w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{max (u + 1) w} Λ))]
+variable [HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{max (u + 1) w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{max (u + 1) w} Λ))]
 
 /-- **The tower of self-isomorphisms of the constant sheaves of the adic quotients of `M` is
 Mittag-Leffler**, as soon as every reduction `M / IⁿM` is finite over `Λ` and the completion of `M`
@@ -109,14 +111,14 @@ theorem isMittagLeffler_isoTower_constantAdicQuotientTower
       ((M : Type (max (u + 1) w)) ⧸ (I ^ n • ⊤ : Submodule Λ (M : Type (max (u + 1) w)))))
     (hMcompl : Module.Finite (AdicCompletion I Λ)
       (AdicCompletion I (M : Type (max (u + 1) w)))) :
-    (Functor.isoTower (constantAdicQuotientTower X Λ I M) (constantAdicQuotientTower X Λ I M)
+    (CategoryTheory.Functor.isoTower (constantAdicQuotientTower X Λ I M) (constantAdicQuotientTower X Λ I M)
       (epi_constantAdicQuotientTower_map X Λ I M)
       (descendsIsos_constantAdicQuotientTower_self X Λ I M)).IsMittagLeffler := by
   have := hMcompl
   obtain ⟨tr, htr, hML⟩ :=
     Stacks.AdicSystem.CompleteBase.isom_quotient_system_isMittagLeffler_of_finite_adicCompletion
       (Λ := Λ) I (M := (M : Type (max (u + 1) w)))
-  exact Stacks.ConstantSheaf.isMittagLeffler_isoTower_constantSheaf (Scheme.ProEt.topology X) Λ
+  exact Stacks.ConstantSheaf.isMittagLeffler_isoTower_constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
     (adicQuotientModuleSystem Λ I M) tr
     (fun n => by
       have : Module.Finite Λ
@@ -131,16 +133,16 @@ end MittagLeffler
 
 section Main
 
-variable [HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)]
-  [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{max (u + 1) w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{max (u + 1) w} Λ))]
+variable [HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{max (u + 1) w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{max (u + 1) w} Λ))]
 
 /-- **The termwise isomorphisms of Tag 09BV can be chosen compatibly with the transition maps.**
 The tower of constant sheaves of the adic quotients of `M` is isomorphic, as a tower, to the adic
 quotient tower of `F`. -/
 theorem nonempty_natIso_constantAdicQuotientTower_of_isConstant
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
-    (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy X Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
     (hMfin : ∀ n : ℕ, Module.Finite Λ
@@ -149,7 +151,7 @@ theorem nonempty_natIso_constantAdicQuotientTower_of_isConstant
       (AdicCompletion I (M : Type (max (u + 1) w))))
     (hMiso : ∀ n : ℕ, Nonempty ((constantAdicQuotientTower X Λ I M).obj (op n) ≅ Q.obj (op n))) :
     Nonempty (constantAdicQuotientTower X Λ I M ≅ Q) :=
-  Functor.nonempty_natIso_of_isMittagLeffler_isoTower (constantAdicQuotientTower X Λ I M) Q
+  CategoryTheory.Functor.nonempty_natIso_of_isMittagLeffler_isoTower (constantAdicQuotientTower X Λ I M) Q
     (epi_constantAdicQuotientTower_map X Λ I M)
     (descendsIsos_constantAdicQuotientTower_self X Λ I M)
     (descendsIsos_constantAdicQuotientTower X Λ I M F Q q hq)
@@ -167,18 +169,18 @@ that
 Then `F ≅ M̲^∧` for an `I`-adically complete `Λ`-module `M` which is finite over `Λ^∧`. -/
 @[stacks 09BV "the sheaf is the completed constant sheaf of a finite complete module"]
 theorem exists_iso_completedConstantSheaf_of_isConstant
-    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ Scheme.ProEt.topology X U)
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
-    (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ AlgebraicGeometry.Scheme.ProEt.topology X U)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy X Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
     (hlim : IsLimit (Limits.Cone.mk F q))
     (hconst : ∀ n : ℕ, ∃ N : ModuleCat.{max (u + 1) w} Λ,
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X)
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
         (ModuleCat.{max (u + 1) w} Λ)).obj N ≅ Q.obj (op n)))
     (hfin : ∃ N : ModuleCat.{max (u + 1) w} Λ,
       Module.Finite Λ (N : Type (max (u + 1) w)) ∧
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X)
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
         (ModuleCat.{max (u + 1) w} Λ)).obj N ≅ Q.obj (op 1))) :
     ∃ M : ModuleCat.{max (u + 1) w} Λ,
       IsAdicComplete I (M : Type (max (u + 1) w)) ∧
@@ -197,3 +199,4 @@ end Main
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

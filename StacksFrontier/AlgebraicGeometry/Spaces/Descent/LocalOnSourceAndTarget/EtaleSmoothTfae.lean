@@ -47,15 +47,17 @@ Stacks 0CG0.
 * [Stacks Project, Tag 0CG1](https://stacks.math.columbia.edu/tag/0CG1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Base change of a morphism of algebraic spaces over `S` along the identity of its target
 does nothing: the first projection of `X ×_Y Y` is an isomorphism, and this is its inverse. -/
@@ -232,3 +234,4 @@ theorem etaleSmoothLocalOnSourceAndTarget_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

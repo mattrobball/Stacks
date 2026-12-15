@@ -45,7 +45,7 @@ section VirtualNormalGysinClass
 variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i]
   (hi : i ≫ sX = sZ) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **Stacks 0FEA.** Let `(S, δ)` be as in Stacks 02QL, let `X` be locally of finite type over
 `S`, let `𝒩` be a virtual normal sheaf for a closed subscheme `i : Z ⟶ X` (Stacks 0FBQ), and let
@@ -70,7 +70,7 @@ theorem virtualNormalGysinClass_cap_fundamentalChowClass_of_isCohenMacaulayLocal
       deltaDimension C (g ≫ sX)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y) W.property⟩ = n)
     (hZY : schemeDeltaDimension C (pullback.snd i g ≫ (g ≫ sX)) ≤ ((n - r : ℤ) : EInt))
-    (hCM : ∀ ξ : (pullback i g : Scheme.{u}),
+    (hCM : ∀ ξ : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base ξ) = n - r →
       letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
       IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.snd i g).base ξ))) :

@@ -26,15 +26,17 @@ presentation indexed by the directed preorder `ℕ`. Consequently `X` is the for
   a sheaf with a sequential presentation is isomorphic to a formal spectrum.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SequentialQuotients
 
@@ -56,7 +58,7 @@ theorem proj_comp_le' (P : SequentialQuotients B S hS X A) {m n : ℕ} (h : m �
         P.diagram.map (homOfLE h) ≫ P.diagram.map (homOfLE (Nat.le_succ n)) := by
       rw [← Functor.map_comp]
       congr 1
-    rw [hcomp, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+    rw [hcomp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
       RingHom.comp_assoc, P.proj_comp n]
     exact ih
 
@@ -85,3 +87,4 @@ end SequentialQuotients
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -184,10 +184,10 @@ local ring and let `M` be a finite `R`-module of finite projective dimension. Th
 @[stacks 00OB "Stated for an arbitrary finite module `M` rather than only for `κ`, the source's
 proof using nothing else; `pd_R M` is `Module.projectiveDimension` (Tag 00O4) and finiteness of
 it is `≠ ⊤`. See the module docstring."]
-public theorem projectiveDimension_le_ringKrullDim {R : Type u} [CommRing R] [IsNoetherianRing R]
+public theorem _root_.Stacks.Module.projectiveDimension_le_ringKrullDim {R : Type u} [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hM : projectiveDimension R M ≠ ⊤) :
-    projectiveDimension R M ≤ ringKrullDim R :=
+    (hM : Stacks.Module.projectiveDimension R M ≠ ⊤) :
+    Stacks.Module.projectiveDimension R M ≤ ringKrullDim R :=
   Stacks.ProjectiveDimension.KrullBound.solution M hM
 
 end Module

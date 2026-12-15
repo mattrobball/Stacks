@@ -34,18 +34,20 @@ Stacks 08IN, at `K = M[0]`, as the proof of Stacks 0D3F uses it.
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
 
 /-- **For flat `f : X ⟶ T` over an affine `T`, the inverse image along `X ⟶ (pt, Γ(T, 𝒪_T))` is
@@ -53,7 +55,7 @@ exact.**  It is right exact as a left adjoint; it is `M ↦ 𝒪_X ⊗_R M`
 (`AlgebraicGeometry.Space.pullbackToBaseRingIso`), which carries injections to monomorphisms for
 flat `f` (`AlgebraicGeometry.Space.mono_baseRingTensorModule_map`). -/
 theorem preservesFiniteLimits_pullbackTopos_toBaseRing (f : X ⟶ schemeSpace T)
-    (hflat : IsFlat B S hS f.hom) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hflat : IsFlat B S hS f.hom) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     PreservesFiniteLimits
       (spacesEtaleModelToBaseRing B S hS X (baseRingHomOfMap f)).pullbackTopos := by
   let e := (Stacks.PointRingedSite.modulesEquiv (CommRingCat.of (baseRing B S hS T))).trans
@@ -103,7 +105,7 @@ theorem hasLeftDerivedFunctor_pullbackOnHomotopy_toBaseRing
     [HasDerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelRingedTopos B S hS X).O))]
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     (pullbackOnHomotopy
         (spacesEtaleModelToBaseRing B S hS X (baseRingHomOfMap f))).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -119,7 +121,7 @@ attribute [local instance] HasDerivedCategory.standard in
 `X ⟶ (pt, Γ(T, 𝒪_T))`: the derived pullback along an exact inverse image is the inverse image
 placed in degree zero, and the inverse image is `M ↦ 𝒪_X ⊗_R M`. -/
 def derivedPullbackToBaseRingSingleIso (f : X ⟶ schemeSpace T)
-    (hflat : IsFlat B S hS f.hom) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hflat : IsFlat B S hS f.hom) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (M : ModuleCat.{u} (baseRing B S hS T)) :
     letI := hasLeftDerivedFunctor_pullbackOnHomotopy_toBaseRing f hflat hT
     (derivedPullback (spacesEtaleModelToBaseRing B S hS X (baseRingHomOfMap f))).obj
@@ -145,3 +147,4 @@ def derivedPullbackToBaseRingSingleIso (f : X ⟶ schemeSpace T)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

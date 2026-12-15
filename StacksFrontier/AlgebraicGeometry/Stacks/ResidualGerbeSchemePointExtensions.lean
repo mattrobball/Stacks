@@ -42,15 +42,17 @@ This file extends `StacksFrontier.AlgebraicGeometry.Stacks.ResidualGerbeSchemePo
 * [Stacks Project, Tag 06MT](https://stacks.math.columbia.edu/tag/06MT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The residual gerbe cut out by a fully faithful 1-morphism -/
 
@@ -69,19 +71,19 @@ algebraic stack of `F`, where the identity 1-morphism witnesses it. -/
 theorem exists_isEquivalence_essImage_of_full_of_faithful
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (F : FieldSpectrum B S hS)
     (i : schemeStack.{u, w} B S hS F.base ⟶ 𝒳)
-    (hfull : (CatFiberedInGroupoids.homFunctor i.hom).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor i.hom).Faithful) :
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful) :
     ∃ hP : IsAlgebraicStack.{u, w} B S hS
-        (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage),
+        (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage),
       HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS
-          (fullSubcategoryAlgebraicStack 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hP) ∧
+          (fullSubcategoryAlgebraicStack 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP) ∧
         ∃ t : schemeStack.{u, w} B S hS F.base ⟶
-            fullSubcategoryAlgebraicStack 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hP,
-          Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor t.hom) ∧
+            fullSubcategoryAlgebraicStack 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP,
+          Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor t.hom) ∧
             Nonempty (t ≫ fullSubcategoryInclusion 𝒳
-              (CatFiberedInGroupoids.homFunctor i.hom).essImage hP ≅ i ≫ 𝟙 𝒳) := by
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP ≅ i ≫ 𝟙 𝒳) := by
   classical
-  set P := (CatFiberedInGroupoids.homFunctor i.hom).essImage with hPdef
+  set P := (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage with hPdef
   have hequiv : Functor.IsEquivalence (AlgebraicStacks.toEssImageBased i).toFunctor :=
     isEquivalence_toEssImageBased_of_full_of_faithful B S hS i hfull hfaithful
   obtain ⟨e, -⟩ := exists_basedEquivalence_functor_eq B S hS
@@ -113,26 +115,26 @@ point lies over `x` because the factorization followed by the inclusion is 2-iso
 theorem isResidualGerbeAt_essImage_of_full_of_faithful
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (F : FieldSpectrum B S hS)
     (i : schemeStack.{u, w} B S hS F.base ⟶ 𝒳)
-    (hfull : (CatFiberedInGroupoids.homFunctor i.hom).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor i.hom).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful)
     (x : AlgebraicStacks.points B S hS 𝒳)
     (q : AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS F.base))
     (hx : AlgebraicStacks.pointsMap B S hS i q = x) :
-    IsResidualGerbeAt B S hS 𝒳 x (CatFiberedInGroupoids.homFunctor i.hom).essImage := by
+    IsResidualGerbeAt B S hS 𝒳 x (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage := by
   classical
   obtain ⟨hP, hcov, t, -, ⟨hκ⟩⟩ :=
     exists_isEquivalence_essImage_of_full_of_faithful.{u, w} B S hS 𝒳 F i hfull hfaithful
   obtain ⟨⟨hred, -, hsub⟩, hln⟩ :=
     isReducedLocallyNoetherianWithUniquePoint_of_locallyOfFinitePresentation.{u, w} B S hS
-      (fullSubcategoryAlgebraicStack 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hP) hcov
+      (fullSubcategoryAlgebraicStack 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP) hcov
   refine ⟨inferInstance, hP, hred, hln,
     AlgebraicStacks.pointsMap B S hS t q, fun z' => hsub.elim z' _, ?_⟩
   calc AlgebraicStacks.pointsMap B S hS
-          (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hP)
+          (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP)
           (AlgebraicStacks.pointsMap B S hS t q)
       = AlgebraicStacks.pointsMap B S hS
           (t ≫ fullSubcategoryInclusion 𝒳
-            (CatFiberedInGroupoids.homFunctor i.hom).essImage hP) q := by
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP) q := by
         simp only [AlgebraicStacks.pointsMap_comp, Function.comp_apply]
     _ = AlgebraicStacks.pointsMap B S hS (i ≫ 𝟙 𝒳) q := by
         rw [AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS hκ.hom]
@@ -224,23 +226,23 @@ full subcategory is a stack in setoids: it is a stack, being algebraic, and its 
 faithfully into those of `𝒳`, which are thin groupoids. -/
 theorem isStackInSetoids_fullSubcategory
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
-    (h𝒳 : 𝒳.val.val.p.IsStackInSetoids (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.val.p (BigFppfOver.topology B S hS)))
     (P : ObjectProperty 𝒳.val.val.obj)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P)) :
-    (fullSubcategoryAlgebraicStack 𝒳 P hP).val.val.p.IsStackInSetoids
-      (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStackInSetoids (fullSubcategoryAlgebraicStack 𝒳 P hP).val.val.p
+      (BigFppfOver.topology B S hS)) := by
   have hrfl : P.ι ⋙ 𝒳.val.val.p = P.ι ⋙ 𝒳.val.val.p := rfl
-  have hF := Functor.Fiber.faithful_mapOfComp (p := P.ι ⋙ 𝒳.val.val.p)
+  have hF := CategoryTheory.Functor.Fiber.faithful_mapOfComp (p := P.ι ⋙ 𝒳.val.val.p)
     (q := 𝒳.val.val.p) (F := P.ι) hrfl
   refine ⟨isStack_of_isAlgebraicStack B S hS hP, fun V ↦ ?_, fun V ↦ ?_⟩
-  · have hL := Functor.Fiber.full_mapOfComp (p := P.ι ⋙ 𝒳.val.val.p) (q := 𝒳.val.val.p)
+  · have hL := CategoryTheory.Functor.Fiber.full_mapOfComp (p := P.ι ⋙ 𝒳.val.val.p) (q := 𝒳.val.val.p)
       (F := P.ι) hrfl V
     have := h𝒳.fiber_isGroupoid V
     exact ⟨fun f ↦ isIso_of_fully_faithful
-      (Functor.Fiber.mapOfComp (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p P.ι hrfl V) f⟩
+      (CategoryTheory.Functor.Fiber.mapOfComp (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p P.ι hrfl V) f⟩
   · have := h𝒳.fiber_isThin V
     exact fun a b ↦ ⟨fun f g ↦
-      (Functor.Fiber.mapOfComp (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p P.ι hrfl V).map_injective
+      (CategoryTheory.Functor.Fiber.mapOfComp (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p P.ι hrfl V).map_injective
         (Subsingleton.elim _ _)⟩
 
 /-- **A strictly full algebraic substack of an algebraic space is an algebraic space.** Let `𝒳`
@@ -283,3 +285,4 @@ theorem eq_of_isReducedLocallyNoetherianUniquePointSubstack_of_representable
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -52,60 +52,60 @@ attribute [local instance] AlgebraicGeometry.isCurve_projectiveSpaceOver_one
 
 /-- The canonical identification of the generic fibre of `ℙ¹_R` with `ℙ¹_K`. -/
 noncomputable def projectiveLineGenericFibreIso :
-    projectiveSpaceOverRing 1 (.of K) ≅
-      pullback (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ≅
+      Limits.pullback (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
-  (projectiveSpaceOverBaseChangeIso 1 (Spec.map (CommRingCat.ofHom (algebraMap R K)))).symm
+  (AlgebraicGeometry.projectiveSpaceOverBaseChangeIso 1 (Spec.map (CommRingCat.ofHom (algebraMap R K)))).symm
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 /-- The canonical identification of the generic fibre of `ℙ¹_R` with `ℙ¹_K` lies over `K`. -/
 theorem projectiveLineGenericFibreIso_hom_snd :
     (projectiveLineGenericFibreIso (R := R) (K := K)).hom ≫
-        pullback.snd (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+        pullback.snd (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
           (Spec.map (CommRingCat.ofHom (algebraMap R K))) =
-      projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) := by
-  rw [projectiveLineGenericFibreIso, Iso.symm_hom, ← projectiveSpaceOverBaseChangeIso_hom_over,
+      AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) := by
+  rw [projectiveLineGenericFibreIso, Iso.symm_hom, ← AlgebraicGeometry.projectiveSpaceOverBaseChangeIso_hom_over,
     Iso.inv_hom_id_assoc]
 
 /-- `ℙ¹_R` is a regular scheme: it is smooth over the regular scheme `Spec R`. -/
-theorem isRegular_projectiveLine : IsRegular (projectiveSpaceOverRing 1 (.of R)) :=
-  isRegular_of_smooth (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) inferInstance
-    ((isRegular_spec_iff R).2 inferInstance)
+theorem isRegular_projectiveLine : AlgebraicGeometry.IsRegular (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R)) :=
+  AlgebraicGeometry.isRegular_of_smooth (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) inferInstance
+    ((AlgebraicGeometry.isRegular_spec_iff R).2 inferInstance)
 
 /-- The projective line over a discrete valuation ring contains no exceptional curve of the first
 kind: its special fibre is the projective line over the residue field, integral of dimension
 one. -/
 theorem projectiveLine_not_hasExceptionalCurveOfFirstKind :
-    ¬ (projectiveSpaceOverRing 1 (.of R)).HasExceptionalCurveOfFirstKind := by
-  let p := projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)
-  let eK := projectiveSpaceOverBaseChangeIso 1 (residueSpecMap R)
-  have : IsProper p := isProper_projectiveSpaceOver 1 _
-  have : IsIntegral (projectiveSpaceOverRing 1 (.of (IsLocalRing.ResidueField R))) :=
-    isIntegral_projectiveSpace_one _
-  have : Nonempty (pullback p (residueSpecMap R) : Scheme.{u}) :=
+    ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R))) := by
+  let p := AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)
+  let eK := AlgebraicGeometry.projectiveSpaceOverBaseChangeIso 1 (AlgebraicGeometry.residueSpecMap R)
+  have : IsProper p := AlgebraicGeometry.isProper_projectiveSpaceOver 1 _
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of (IsLocalRing.ResidueField R))) :=
+    AlgebraicGeometry.isIntegral_projectiveSpace_one _
+  have : Nonempty (Limits.pullback p (AlgebraicGeometry.residueSpecMap R) : Scheme.{u}) :=
     ⟨eK.inv (Nonempty.some inferInstance)⟩
-  have : IsIntegral (pullback p (residueSpecMap R)) := isIntegral_of_isOpenImmersion eK.hom
-  refine not_hasExceptionalCurveOfFirstKind_of_isIntegral_specialFibre p ?_
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback p (AlgebraicGeometry.residueSpecMap R)) := isIntegral_of_isOpenImmersion eK.hom
+  refine AlgebraicGeometry.not_hasExceptionalCurveOfFirstKind_of_isIntegral_specialFibre p ?_
   rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso eK).isHomeomorph]
-  exact (topologicalKrullDim_projectiveSpace_one _).le
+  exact (AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one _).le
 
 omit [IsFractionRing R K] in
 /-- **The projective line over a discrete valuation ring is a minimal model of the projective
 line over its fraction field** ([Stacks, Tag 0C2V]), for every identification `e` of its generic
 fibre with `ℙ¹_K` over `K`. -/
 theorem isMinimalModel_projectiveLine
-    (e : projectiveSpaceOverRing 1 (.of K) ≅
-      pullback (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    (e : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ≅
+      Limits.pullback (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (he : e.hom ≫ pullback.snd (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    (he : e.hom ≫ pullback.snd (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (Spec.map (CommRingCat.ofHom (algebraMap R K))) =
-      projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) :
-    IsMinimalModel (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
-      (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) e where
+      AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) :
+    IsMinimalModel (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
+      (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) e where
   curveProjective := Stacks.HProjective.isHProjective_over 1 _
-  isIso_globalSections := isIso_ΓSpecIso_inv_comp_appTop_projectiveSpaceOverRing K 1
+  isIso_globalSections := AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_projectiveSpaceOverRing K 1
   isModel := ⟨inferInstance, inferInstance, inferInstance, he⟩
-  isProper := isProper_projectiveSpaceOver 1 _
+  isProper := AlgebraicGeometry.isProper_projectiveSpaceOver 1 _
   regular := isRegular_projectiveLine
   not_hasExceptionalCurveOfFirstKind := projectiveLine_not_hasExceptionalCurveOfFirstKind
 

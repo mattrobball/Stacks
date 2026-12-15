@@ -154,15 +154,17 @@ two steps are separated here for that reason.
   sheaf of relative differentials of a morphism of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Transport of modules along the equivalence of small étale sites is faithful.**  It is the
 functor of the equivalence of module categories that reindexing along an equivalence of ringed
@@ -173,7 +175,7 @@ instance faithful_representedModulePushforward (U : BigFppfOver B S hS) :
   Equivalence.faithful_functor (Stacks.SheafOfModules.reindexEquivalence
     (J' := SmallEtale.topology B S hS (yoneda.obj U))
     (representedSmallEtaleEquivalence B S hS U)
-    (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+    (SmallEtale.structureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
 
 /-- **Transport along the equivalence of small étale sites reflects zero objects.**  A module on
@@ -181,7 +183,7 @@ the small étale site of the scheme underlying `U` whose transport to the small 
 algebraic space `yoneda.obj U` is a zero object is itself one: the transport is faithful, so it
 reflects the vanishing of the identity. -/
 theorem isZero_of_isZero_representedModulePushforward (U : BigFppfOver B S hS)
-    {N : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    {N : SheafOfModules.{u} (SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)}
     (hN : IsZero ((representedModulePushforward B S hS U).obj N)) : IsZero N :=
   (IsZero.iff_id_eq_zero N).mpr
@@ -202,16 +204,16 @@ theorem isZero_of_isZero_representedAssociatedModule (U : BigFppfOver B S hS)
     (M : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     (hM : SheafOfModules.IsQuasicoherent M)
     (hzero : IsZero ((representedAssociatedModule B S hS U hU).obj M)) : IsZero M := by
-  have h1 : IsZero ((_root_.AlgebraicGeometry.SmallEtale.associatedModule
+  have h1 : IsZero ((SmallEtale.associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
       U.left.property).obj M) :=
     isZero_of_isZero_representedModulePushforward B S hS U hzero
-  have hadd : (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  have hadd : (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).Additive :=
     inferInstance
-  have h2 := Functor.map_isZero (_root_.AlgebraicGeometry.SmallEtale.restrictModule
+  have h2 := Functor.map_isZero (SmallEtale.restrictModule
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property) h1
-  have hiso := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
+  have hiso := SmallEtale.unitIsoOnQuasicoherent
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⟨M, hM⟩
   exact h2.of_iso (@asIso _ _ _ _ _ hiso)
 
@@ -312,3 +314,4 @@ noncomputable def modulePullbackSheafOfDifferentialsChartIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

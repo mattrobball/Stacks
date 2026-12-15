@@ -44,17 +44,19 @@ for the `T`-side at the limit; on the `T`-side at the later stage the leg is alr
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The base change of `pullback f g` along `g' : W ⟶ Y`, identified with the fibre product of `f`
 and a morphism `h : W ⟶ Z` presented as the composite `g' ≫ g`. -/
-def pullbackSndPullbackIso {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+def pullbackSndPullbackIso {W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
     (h : W ⟶ Z) (hh : g' ≫ g = h) :
     pullback (pullback.snd f g) g' ≅ pullback f h :=
   pullbackLeftPullbackSndIso f g g' ≪≫ pullback.congrHom rfl hh
@@ -62,7 +64,7 @@ def pullbackSndPullbackIso {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g
 /-- The comparison isomorphism of `AlgebraicGeometry.pullbackSndPullbackIso` read through the
 first projections. -/
 @[reassoc]
-lemma pullbackSndPullbackIso_hom_fst {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+lemma pullbackSndPullbackIso_hom_fst {W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
     (h : W ⟶ Z) (hh : g' ≫ g = h) :
     (pullbackSndPullbackIso f g g' h hh).hom ≫ pullback.fst f h =
       pullback.fst (pullback.snd f g) g' ≫ pullback.fst f g := by
@@ -71,7 +73,7 @@ lemma pullbackSndPullbackIso_hom_fst {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y
 /-- The comparison isomorphism of `AlgebraicGeometry.pullbackSndPullbackIso` read through the
 second projections. -/
 @[reassoc]
-lemma pullbackSndPullbackIso_hom_snd {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+lemma pullbackSndPullbackIso_hom_snd {W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
     (h : W ⟶ Z) (hh : g' ≫ g = h) :
     (pullbackSndPullbackIso f g g' h hh).hom ≫ pullback.snd f h =
       pullback.snd (pullback.snd f g) g' := by
@@ -80,7 +82,7 @@ lemma pullbackSndPullbackIso_hom_snd {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y
 /-- The inverse of the comparison isomorphism of `AlgebraicGeometry.pullbackSndPullbackIso` read
 through the first projections. -/
 @[reassoc]
-lemma pullbackSndPullbackIso_inv_fst {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+lemma pullbackSndPullbackIso_inv_fst {W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
     (h : W ⟶ Z) (hh : g' ≫ g = h) :
     (pullbackSndPullbackIso f g g' h hh).inv ≫
         pullback.fst (pullback.snd f g) g' ≫ pullback.fst f g = pullback.fst f h := by
@@ -89,7 +91,7 @@ lemma pullbackSndPullbackIso_inv_fst {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y
 /-- The inverse of the comparison isomorphism of `AlgebraicGeometry.pullbackSndPullbackIso` read
 through the second projections. -/
 @[reassoc]
-lemma pullbackSndPullbackIso_inv_snd {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+lemma pullbackSndPullbackIso_inv_snd {W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
     (h : W ⟶ Z) (hh : g' ≫ g = h) :
     (pullbackSndPullbackIso f g g' h hh).inv ≫ pullback.snd (pullback.snd f g) g' =
       pullback.snd f h := by
@@ -98,17 +100,17 @@ lemma pullbackSndPullbackIso_inv_snd {W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y
 /-- The base change of a morphism of finite presentation is of finite presentation, read on the
 second projection of the fibre product. -/
 @[ega "IV 1.6.2"]
-lemma finitePresentation_pullback_snd {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+lemma finitePresentation_pullback_snd {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (hf : FinitePresentation f) : FinitePresentation (pullback.snd f g) := by
-  have : LocallyOfFinitePresentation f := hf.1
-  have : QuasiCompact f := hf.2.1
-  have : QuasiSeparated f := hf.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.QuasiSeparated f := hf.2.2
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- A morphism into the bare fibre product `pullback f h`, compatible with the structure morphism
 to `W`, read as a morphism of `Over W` into the base change of `Over.mk (pullback.snd f g)`
 along `g'`. -/
-def overHomMkPullbackSnd {A W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+def overHomMkPullbackSnd {A W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
     (h : W ⟶ Z) (hh : g' ≫ g = h) (pA : A ⟶ W) (al : A ⟶ pullback f h)
     (hal : al ≫ pullback.snd f h = pA) :
     (Over.mk pA : Over W) ⟶ (Over.pullback g').obj (Over.mk (pullback.snd f g)) :=
@@ -119,18 +121,18 @@ def overHomMkPullbackSnd {A W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g
 
 /-- The underlying morphism of schemes of `AlgebraicGeometry.overHomMkPullbackSnd`. -/
 @[simp]
-lemma overHomMkPullbackSnd_left {A W X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+lemma overHomMkPullbackSnd_left {A W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
     (h : W ⟶ Z) (hh : g' ≫ g = h) (pA : A ⟶ W) (al : A ⟶ pullback f h)
     (hal : al ≫ pullback.snd f h = pA) :
     (overHomMkPullbackSnd f g g' h hh pA al hal).left =
       al ≫ (pullbackSndPullbackIso f g g' h hh).inv := rfl
 
 /-- Composing an étale morphism with an isomorphism gives an étale morphism. -/
-private theorem etale_comp_of_isIso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIso g]
-    (hf : Etale f) : Etale (f ≫ g) := by
-  have : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+private theorem etale_comp_of_isIso {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIso g]
+    (hf : AlgebraicGeometry.Etale f) : AlgebraicGeometry.Etale (f ≫ g) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact (MorphismProperty.cancel_right_of_respectsIso (P := @Etale) _ _).mpr hf
+  exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.Etale) _ _).mpr hf
 
 /-- **A pair of étale morphisms into two bare fibre products over a cofiltered limit of affine
 schemes descends to a finite stage.**
@@ -145,20 +147,20 @@ configuration is the base change of one over a stage `j'` lying over `j`.
 This is `AlgebraicGeometry.exists_stage_etale_pair` restated with bare pullbacks in place of
 iterated base changes in over categories. -/
 theorem exists_stage_etale_pair_bare
-    {S T X Y : Scheme.{u}} (fX : X ⟶ S) (gY : Y ⟶ T)
+    {S T X Y : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ S) (gY : Y ⟶ T)
     (hfp : FinitePresentation fX) (hgp : FinitePresentation gY)
     {I : Type u} [SmallCategory I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
-    (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
+    (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
     (m : c.pt ⟶ S) (hm : ∀ i, c.π.app i ≫ p.app i = m)
     (j : I) (tj : D.obj j ⟶ T) (n : c.pt ⟶ T) (hn : c.π.app j ≫ tj = n)
-    (Usch : Scheme.{u}) (pU : Usch ⟶ c.pt) (hUfp : FinitePresentation pU)
+    (Usch : AlgebraicGeometry.Scheme.{u}) (pU : Usch ⟶ c.pt) (hUfp : FinitePresentation pU)
     (al : Usch ⟶ pullback fX m) (be : Usch ⟶ pullback gY n)
     (hal : al ≫ pullback.snd fX m = pU) (hbe : be ≫ pullback.snd gY n = pU)
-    (hale : Etale al) (hbee : Etale be) :
-    ∃ (j' : I) (e : j' ⟶ j) (U' : Scheme.{u}) (pU' : U' ⟶ D.obj j')
+    (hale : AlgebraicGeometry.Etale al) (hbee : AlgebraicGeometry.Etale be) :
+    ∃ (j' : I) (e : j' ⟶ j) (U' : AlgebraicGeometry.Scheme.{u}) (pU' : U' ⟶ D.obj j')
       (a' : U' ⟶ pullback fX (p.app j')) (b' : U' ⟶ pullback gY (D.map e ≫ tj)),
-      Etale a' ∧ Etale b' ∧
+      AlgebraicGeometry.Etale a' ∧ AlgebraicGeometry.Etale b' ∧
       a' ≫ pullback.snd fX (p.app j') = pU' ∧
       b' ≫ pullback.snd gY (D.map e ≫ tj) = pU' ∧
       ∃ psi : Usch ⟶ U',
@@ -194,3 +196,4 @@ theorem exists_stage_etale_pair_bare
 end AlgebraicGeometry
 
 end
+end Stacks

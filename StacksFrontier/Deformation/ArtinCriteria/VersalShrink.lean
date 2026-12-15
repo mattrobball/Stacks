@@ -62,9 +62,10 @@ instance synthesized from `[CommRing Λ] [Field k]` agree only up to unfolding.
 * [Stacks Project, Tag 07XQ](https://stacks.math.columbia.edu/tag/07XQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -443,7 +444,7 @@ public theorem isVersalAt_open_iff
 private theorem exists_restrict_open
     (B : AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
     {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (x : X)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : X)
     (W : ((p ⋙ Over.post B.inclusion).obj x).left.Opens) :
     ∃ (x' : X) (r : x' ⟶ x)
       (he₀ : ((p ⋙ Over.post B.inclusion).obj x').left = (W : Scheme.{u})),
@@ -456,11 +457,11 @@ private theorem exists_restrict_open
   have hfib : p.IsFibered := hp.isFibered
   let Uo := p.obj x
   let W' : B.Schemes := ⟨(W : Scheme.{u}),
-    (Scheme.size_coe_opens_le _ W).trans_lt Uo.left.property⟩
+    (AlgebraicGeometry.Scheme.size_coe_opens_le _ W).trans_lt Uo.left.property⟩
   let jW : W' ⟶ Uo.left := ObjectProperty.homMk W.ι
   let U' : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (jW ≫ Uo.hom)
   let jU : U' ⟶ Uo := Over.homMk jW
-  obtain ⟨x', r, hr⟩ := Functor.IsFibered.exists_isStronglyCartesian p (Y := x) jU
+  obtain ⟨x', r, hr⟩ := CategoryTheory.Functor.IsFibered.exists_isStronglyCartesian p (Y := x) jU
   have hy : p.obj x' = U' :=
     @IsHomLift.domain_eq _ _ _ _ p _ _ _ _ jU r hr.toIsHomLift
   have hmap : p.map r = eqToHom hy ≫ jU := by
@@ -501,7 +502,7 @@ public theorem exists_shrink_versal_everywhere
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
     {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hopen : ∀ U : Over S, LocallyOfFiniteType U.hom →
       ∀ (y : X) (hy : (p ⋙ Over.post B.inclusion).obj y = U) (u : U.left),
         AlgebraicGeometry.IsFiniteTypePoint u →
@@ -576,7 +577,7 @@ open `Spec(Λ)` of `S`" of Stacks 0G2K: `u` lies in every open neighbourhood of 
 public theorem exists_affine_shrink_of_specializes
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (x : X)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : X)
     (hfinite : LocallyOfFiniteType ((p ⋙ Over.post B.inclusion).obj x).hom)
     (u u₀ : ((p ⋙ Over.post B.inclusion).obj x).left)
     (hu : AlgebraicGeometry.IsFiniteTypePoint u) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
@@ -627,3 +628,4 @@ public theorem exists_affine_shrink_of_specializes
 end Deformation.Artin
 
 end
+end Stacks

@@ -29,13 +29,15 @@ sheaves of graded algebras on the scheme of `T`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u})
 
@@ -91,3 +93,4 @@ def shrinkPointAlgebraIso (T : BigFppfOver s.site s.base s.containsBase)
       eqToIso (situationAlgebra_pointAlgebra (t := s) T f).symm
 
 end AlgebraicGeometry.Space.RelativeProjSituation
+end Stacks

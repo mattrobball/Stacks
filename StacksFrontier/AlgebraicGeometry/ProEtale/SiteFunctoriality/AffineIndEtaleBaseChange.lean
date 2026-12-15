@@ -39,8 +39,9 @@ a precoverage which uses only that the functor preserves fibre products.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,37 +54,37 @@ variable (B : BigProetaleSite.{u})
 /-- The fibre product of an affine ind-étale object over `X` with an affine `Z` over `X` has
 affine underlying scheme. -/
 theorem appPullback_isAffine {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] (U : AffineIndEtaleProetale B X) :
-    IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] (U : AffineIndEtaleProetale B X) :
+    AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj
       ((AffineIndEtaleProetale.inclusion B X ⋙
         SmallProetale.inclusion B X.obj X.property).obj U)))) := by
   let U1 : BigProetaleOver B X.obj X.property :=
     (SmallProetale.inclusion B X.obj X.property).obj ((AffineIndEtaleProetale.inclusion B X).obj U)
-  let _ : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-  let _ : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
-  let _ : IsAffine (B.inclusion.obj U1.left) := U.property.1
-  exact IsAffine.of_isPullback
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj U1.left) := U.property.1
+  exact AlgebraicGeometry.IsAffine.of_isPullback
     (B.inclusion.map_isPullback (IsPullback.of_hasPullback U1.hom i))
 
 /-- Ind-étaleness on global sections base-changes: the fibre product of an affine ind-étale
 object over `X` with an affine `Z` over `X` is ind-étale over `Γ(Z, ⊤)`. -/
 theorem appPullback_indEtale {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] (U : AffineIndEtaleProetale B X) :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] (U : AffineIndEtaleProetale B X) :
     ObjectProperty.ind.{u} (fun C : Under Γ(Z.obj, ⊤) ↦ C.hom.hom.Etale)
       (Under.mk (B.inclusion.map ((Over.pullback i).obj
         ((AffineIndEtaleProetale.inclusion B X ⋙
           SmallProetale.inclusion B X.obj X.property).obj U)).hom).appTop) := by
   let U1 : BigProetaleOver B X.obj X.property :=
     (SmallProetale.inclusion B X.obj X.property).obj ((AffineIndEtaleProetale.inclusion B X).obj U)
-  let _ : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-  let _ : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
-  let _ : IsAffine (B.inclusion.obj U1.left) := U.property.1
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj U1.left) := U.property.1
   have hpbB := IsPullback.of_hasPullback U1.hom i
   have hpb : IsPullback (B.inclusion.map (pullback.fst U1.hom i))
       (B.inclusion.map (pullback.snd U1.hom i)) (B.inclusion.map U1.hom)
       (B.inclusion.map i) := B.inclusion.map_isPullback hpbB
-  let _ : IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj U1))) :=
-    IsAffine.of_isPullback hpb
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj U1))) :=
+    AlgebraicGeometry.IsAffine.of_isPullback hpb
   let A := Γ(X.obj, ⊤)
   let S := Γ(U1.left.obj, ⊤)
   let R := Γ(Z.obj, ⊤)
@@ -92,14 +93,14 @@ theorem appPullback_indEtale {X Z : B.Scheme} (i : Z ⟶ X)
   let g := (B.inclusion.map i).appTop
   let f' := (B.inclusion.map (pullback.fst U1.hom i)).appTop
   let g' := (B.inclusion.map (pullback.snd U1.hom i)).appTop
-  have hpush : IsPushout g f g' f' := (isPushout_appTop_of_isPullback hpb).flip
+  have hpush : IsPushout g f g' f' := (AlgebraicGeometry.isPushout_appTop_of_isPullback hpb).flip
   let _ : Algebra A S := f.hom.toAlgebra
   let _ : Algebra A R := g.hom.toAlgebra
   let _ : Algebra S T := f'.hom.toAlgebra
   let _ : Algebra R T := g'.hom.toAlgebra
   let _ : Algebra A T := (f ≫ f').hom.toAlgebra
   have hfg : (f ≫ f') = (g ≫ g') := by
-    simpa [f, g, f', g', Scheme.Hom.comp_appTop] using
+    simpa [f, g, f', g', AlgebraicGeometry.Scheme.Hom.comp_appTop] using
       congrArg (fun q => (B.inclusion.map q).appTop) hpbB.w
   let _ : IsScalarTower A S T := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun _ => rfl)
   let _ : IsScalarTower A R T := IsScalarTower.of_algebraMap_eq'
@@ -120,17 +121,17 @@ theorem appPullback_indEtale {X Z : B.Scheme} (i : Z ⟶ X)
 
 /-- Being affine and ind-étale over `X` is invariant under isomorphism in the small pro-étale
 site. -/
-instance appProetale_isClosedUnderIsomorphisms (X : B.Scheme) [IsAffine X.obj] :
+instance appProetale_isClosedUnderIsomorphisms (X : B.Scheme) [AlgebraicGeometry.IsAffine X.obj] :
     (IsAffineIndEtale B X).IsClosedUnderIsomorphisms where
   of_iso {U V} e hU := by
     refine ⟨?_, ?_⟩
     · let eSmall := (SmallProetale.inclusion B X.obj X.property).map e.inv
       let eOver := (Over.forget X).map eSmall
-      let _ : IsAffine (B.inclusion.obj ((Over.forget X).obj
+      let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget X).obj
           ((SmallProetale.inclusion B X.obj X.property).obj U))) := hU.1
       have _ : IsIso eSmall := Functor.map_isIso _ _
       have _ : IsIso eOver := Functor.map_isIso _ _
-      exact IsAffine.of_isIso (f := B.inclusion.map eOver)
+      exact AlgebraicGeometry.IsAffine.of_isIso (f := B.inclusion.map eOver)
     · let eSmall := (SmallProetale.inclusion B X.obj X.property).map e.inv
       let eOver := (Over.forget X).map eSmall
       let eScheme := B.inclusion.map eOver
@@ -147,7 +148,7 @@ instance appProetale_isClosedUnderIsomorphisms (X : B.Scheme) [IsAffine X.obj] :
       exact (ObjectProperty.ind _).prop_of_iso (Under.isoMk (asIso f) h) hU.2
 
 /-- Affine ind-étale objects are closed under fibre products in the small pro-étale site. -/
-instance appProetale_isClosedUnderPullbacks (X : B.Scheme) [IsAffine X.obj] :
+instance appProetale_isClosedUnderPullbacks (X : B.Scheme) [AlgebraicGeometry.IsAffine X.obj] :
     (IsAffineIndEtale B X).IsClosedUnderLimitsOfShape WalkingCospan := by
   refine ObjectProperty.IsClosedUnderLimitsOfShape.mk' ?_
   rintro Y ⟨F, hF⟩
@@ -159,28 +160,29 @@ instance appProetale_isClosedUnderPullbacks (X : B.Scheme) [IsAffine X.obj] :
   have hU : IsAffineIndEtale B X (F.obj .left) := hF .left
   have hV : IsAffineIndEtale B X (F.obj .right) := hF .right
   have hW : IsAffineIndEtale B X (F.obj .one) := hF .one
-  let _ : IsAffine (B.inclusion.obj ((F ⋙ G).obj .left)) := hU.1
-  let _ : IsAffine (B.inclusion.obj ((F ⋙ G).obj .right)) := hV.1
-  let _ : IsAffine (B.inclusion.obj ((F ⋙ G).obj .one)) := hW.1
-  have hPAff : IsAffine (B.inclusion.obj P.obj.left) :=
-    IsAffine.of_isPullback (hpb.map B.inclusion)
-  change IsAffine (B.inclusion.obj P.obj.left) ∧
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((F ⋙ G).obj .left)) := hU.1
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((F ⋙ G).obj .right)) := hV.1
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((F ⋙ G).obj .one)) := hW.1
+  have hPAff : AlgebraicGeometry.IsAffine (B.inclusion.obj P.obj.left) :=
+    AlgebraicGeometry.IsAffine.of_isPullback (hpb.map B.inclusion)
+  change AlgebraicGeometry.IsAffine (B.inclusion.obj P.obj.left) ∧
     ObjectProperty.ind.{u} (fun C : Under Γ(X.obj, ⊤) ↦ C.hom.hom.Etale)
       (Under.mk (B.inclusion.map P.obj.hom).appTop)
   refine ⟨hPAff, ?_⟩
   have hpV : G.map (limit.π F .right) ≫ (F.obj .right).obj.hom = P.obj.hom :=
     Over.w ((SmallProetale.inclusion B X.obj X.property).map (limit.π F .right))
   rw [← hpV]
-  let _ : IsAffine (G.obj P).obj := hPAff
+  let _ : AlgebraicGeometry.IsAffine (G.obj P).obj := hPAff
   exact indEtale_pullback_small B hU hV hW (F.map WalkingCospan.Hom.inl)
     (F.map WalkingCospan.Hom.inr) (G.map (limit.π F .left))
     (G.map (limit.π F .right)) hpb
 
 /-- The affine ind-étale site has fibre products; they are the fibre products of the ambient
 small pro-étale site. -/
-instance appProetale_hasPullbacks (X : B.Scheme) [IsAffine X.obj] :
+instance appProetale_hasPullbacks (X : B.Scheme) [AlgebraicGeometry.IsAffine X.obj] :
     HasPullbacks (AffineIndEtaleProetale B X) := by
   change HasLimitsOfShape WalkingCospan ((IsAffineIndEtale B X).FullSubcategory)
   infer_instance
 
 end AlgebraicGeometry.ProEtale
+end Stacks

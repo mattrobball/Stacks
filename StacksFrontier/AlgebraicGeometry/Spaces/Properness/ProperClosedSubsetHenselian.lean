@@ -41,22 +41,24 @@ which is therefore proper over `W` (Stacks 08AJ).
 * [Stacks Project, Tag 0DIR](https://stacks.math.columbia.edu/tag/0DIR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The part `T ∩ |X₀|` of a closed set `T ⊆ |X|` over the closed fibre `V(I)` of
 `e : W ≅ Spec A` is closed. -/
 theorem isClosed_inter_preimage_closedFibre {W : BigFppfOver B S hS} {A : Type u} [CommRing A]
-    (e : (BigFppfOver.toScheme B S hS).obj W ⟶ Spec (.of A)) (I : Ideal A)
+    (e : (BigFppfOver.toScheme B S hS).obj W ⟶ AlgebraicGeometry.Spec (.of A)) (I : Ideal A)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X ⟶ yoneda.obj W)
     {T : Set (points B S hS X)} (hT : IsClosed T) :
     IsClosed (T ∩ pointsMap B S hS X g ⁻¹'
@@ -71,7 +73,7 @@ separated and of finite type. Let `T ⊆ |X|` be closed, with `T ∩ |X₀|` pro
 point of `T ∩ |X₀|`. Then `T` is proper over `W`. -/
 theorem isProperOver_of_forall_specializes_closedFibre {W : BigFppfOver B S hS}
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I)
-    (e : (BigFppfOver.toScheme B S hS).obj W ⟶ Spec (.of A)) [IsIso e]
+    (e : (BigFppfOver.toScheme B S hS).obj W ⟶ AlgebraicGeometry.Spec (.of A)) [IsIso e]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj W) (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g)
     (T : Set (points B S hS X)) (hT : IsClosed T)
@@ -88,13 +90,13 @@ theorem isProperOver_of_forall_specializes_closedFibre {W : BigFppfOver B S hS}
     pointsToScheme B S hS W ⁻¹' (e ⁻¹' PrimeSpectrum.zeroLocus (I : Set A)) with hfib
   set T₀ := T ∩ pointsMap B S hS X g ⁻¹' fib with hT₀def
   have hT₀c : IsClosed T₀ := isClosed_inter_preimage_closedFibre B S hS e I g hT
-  have hWa : IsAffine (𝒯.obj W) := .of_isIso e
+  have hWa : AlgebraicGeometry.IsAffine (𝒯.obj W) := .of_isIso e
   -- Chow's lemma over the affine base.
   obtain ⟨Tb, θ, X', ψ, p, -, hp, hps, hpψ, n, j, hj, hjqc, hjψ⟩ :=
     exists_chowSchemeCover_over_isAffine B S hS W hWa hX g hsep hft
   let P := projectiveSpaceOver n (𝒯.obj Tb)
   have hPT : _root_.AlgebraicGeometry.IsProper (P ↘ 𝒯.obj Tb) := isProper_projectiveSpaceOver n _
-  let π : P ⟶ Spec (.of A) := (P ↘ 𝒯.obj Tb) ≫ 𝒯.map θ.hom ≫ e
+  let π : P ⟶ AlgebraicGeometry.Spec (.of A) := (P ↘ 𝒯.obj Tb) ≫ 𝒯.map θ.hom ≫ e
   have : _root_.AlgebraicGeometry.IsProper π := inferInstance
   -- The closed subspaces on `T` and on `T₀`, and their chart ideals along `p`.
   let D : ClosedSubspaces B S hS X :=
@@ -130,13 +132,13 @@ theorem isProperOver_of_forall_specializes_closedFibre {W : BigFppfOver B S hS}
       rw [← hpg, pointsMap_comp]
       rfl
     have h3 : (P ↘ 𝒯.obj Tb) (j x) = 𝒯.map ψ x := by
-      rw [← Scheme.Hom.comp_apply, hjψ]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hjψ]
     have h2 : (j ≫ π) x = e (𝒯.map θ.hom (𝒯.map ψ x)) := by
-      simp only [π, Scheme.Hom.comp_apply, h3]
+      simp only [π, AlgebraicGeometry.Scheme.Hom.comp_apply, h3]
     have h4 : pointsToScheme B S hS W (pointsMap B S hS _ (yoneda.map (ψ ≫ θ.hom)) (hpt.symm x)) =
         𝒯.map θ.hom (𝒯.map ψ x) := by
       rw [pointsToScheme_pointsMap_yoneda, ← schemePointsHomeomorph_apply B S hS X',
-        Homeomorph.apply_symm_apply, Functor.map_comp, Scheme.Hom.comp_apply]
+        Homeomorph.apply_symm_apply, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     have h5 : (j ≫ π) x = e (pointsToScheme B S hS W
         (pointsMap B S hS _ (yoneda.map (ψ ≫ θ.hom)) (hpt.symm x))) := by
       rw [h4, h2]
@@ -186,3 +188,4 @@ theorem isProperOver_of_forall_specializes_closedFibre {W : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

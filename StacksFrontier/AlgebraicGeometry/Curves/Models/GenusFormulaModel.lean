@@ -70,12 +70,12 @@ variable (S : RegularProperModelSituation.{u})
 /-! ### The generic fibre -/
 
 /-- The structure sheaf of the curve is coherent. -/
-public instance isCoherent_unit_C : (SheafOfModules.unit S.C.ringCatSheaf).IsCoherent :=
+public instance isCoherent_unit_C : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.C.ringCatSheaf)) :=
   Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.K S.C_to_K
 
 /-- The structure sheaf of the special fibre is coherent. -/
 public instance isCoherent_unit_specialFiber :
-    (SheafOfModules.unit S.specialFiber.ringCatSheaf).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.specialFiber.ringCatSheaf)) :=
   Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent S.specialFiber
 
 /-! ### The Euler characteristics of the two fibres -/
@@ -98,12 +98,12 @@ public instance isIso_fibreSubschemeι_specialFiberIdeal :
 Euler characteristic on `X_k` as the structure sheaf has on `E` itself. -/
 private theorem eulerCharacteristic_pushforward_unit (E : S.X.IdealSheafData)
     (h : S.specialFiberIdeal ≤ E) [IsLocallyNoetherian E.subscheme] :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι E h)).obj
           (SheafOfModules.unit E.subscheme.ringCatSheaf)) =
-      eulerCharacteristic S.k (S.fibreSubschemeι E h ≫ S.specialFiberToSpec)
+      AlgebraicGeometry.eulerCharacteristic S.k (S.fibreSubschemeι E h ≫ S.specialFiberToSpec)
         (SheafOfModules.unit E.subscheme.ringCatSheaf) :=
-  eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι _ h)
+  AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι _ h)
     S.specialFiberToSpec _ inferInstance inferInstance
 
 /-- **`χ(X_k, ι_*𝒪_{X_k}) = χ(X_k, 𝒪_{X_k})`** for the special fibre `X_k ⊆ X` itself, read as a
@@ -111,17 +111,17 @@ closed subscheme of `X` and mapped to `X_k` by the isomorphism
 `Stacks.Models.RegularProperModelSituation.fibreSubschemeι`. -/
 theorem eulerCharacteristic_pushforward_specialFiberIdeal (E : S.X.IdealSheafData)
     (h : S.specialFiberIdeal ≤ E) (hE : E = S.specialFiberIdeal) :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
       ((Scheme.Modules.pushforward (S.fibreSubschemeι E h)).obj
         (SheafOfModules.unit E.subscheme.ringCatSheaf)) =
-      eulerCharacteristic S.k S.specialFiberToSpec
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         (SheafOfModules.unit S.specialFiber.ringCatSheaf) := by
   subst hE
   have : IsLocallyNoetherian S.specialFiberIdeal.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι _ h)
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι _ h)
   refine (S.eulerCharacteristic_pushforward_unit _ h).trans ?_
-  exact eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq S.k S.k _ _ _ _ fun n =>
-    finrank_cohomologyOverField_unit_pushforward S.k (S.fibreSubschemeι _ h)
+  exact AlgebraicGeometry.eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq S.k S.k _ _ _ _ fun n =>
+    AlgebraicGeometry.finrank_cohomologyOverField_unit_pushforward S.k (S.fibreSubschemeι _ h)
       S.specialFiberToSpec n
 
 /-- **`χ(C, 𝒪_C) = χ(X_k, 𝒪_{X_k})`**: the Euler characteristic of the structure sheaf is the
@@ -130,11 +130,11 @@ same on the generic and on the special fibre of the regular proper model. This i
 which takes the special fibre as the closed subscheme of `X` it cuts out, read on `X_k`. -/
 @[sga "6 X 7.5" "special case"]
 public theorem eulerCharacteristic_C_eq_specialFiber :
-    eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
-      eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         (SheafOfModules.unit S.specialFiber.ringCatSheaf) := by
   have : IsLocallyNoetherian S.specialFiberIdeal.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι _ le_rfl)
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι _ le_rfl)
   refine S.eulerCharacteristic_unit_eq_eulerCharacteristic_unit_specialFibre.trans ?_
   refine (S.eulerCharacteristic_pushforward_unit _ le_rfl).symm.trans ?_
   exact S.eulerCharacteristic_pushforward_specialFiberIdeal _ le_rfl rfl
@@ -146,13 +146,13 @@ following its citation of [Stacks, Tag 04L2]: `κᵢ` is a field finite over `k`
 genus of `Cᵢ` over `κᵢ`. -/
 public theorem eulerCharacteristic_specialFiberComponent_eq
     (Z : irreducibleComponents S.specialFiber) :
-    eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+    AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
         (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf) =
       (S.specialFiberComponentWeight Z : ℤ) * (1 - (S.specialFiberComponentGenus Z : ℤ)) := by
-  have h1 := eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus S.k
+  have h1 := AlgebraicGeometry.eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus S.k
     (S.specialFiberComponentToSpec Z)
     (S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Z)
-  have h2 := genus_eq_finrank_globalSections_mul_genus_toSpecΓ S.k
+  have h2 := AlgebraicGeometry.genus_eq_finrank_globalSections_mul_genus_toSpecΓ S.k
     (S.specialFiberComponentToSpec Z)
     (S.isField_and_finite_globalSections_specialFiberComponent Z).1
   refine h1.trans ?_
@@ -173,7 +173,7 @@ public theorem specialFiberIdeal_le_prod_of_le (c : irreducibleComponents S.spec
     rw [← Finset.prod_mul_distrib]
     exact Finset.prod_congr rfl fun Z _ => by rw [← pow_add, Nat.add_sub_cancel' (hc Z)]
   rw [S.specialFiberIdeal_eq_prod, h]
-  exact Scheme.IdealSheafData.mul_le_left _ _
+  exact AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left _ _
 
 /-- The coefficients of `Σᵢ cᵢCᵢ` along the components are the `cᵢ`. -/
 public theorem specialFiberDivisorCoeff_prod (c : irreducibleComponents S.specialFiber → ℕ)
@@ -189,7 +189,7 @@ open scoped Classical in
 the structure sheaf of `D_c` being pushed forward to `X_k`. -/
 def specialFiberDivisorEulerChar (c : irreducibleComponents S.specialFiber → ℕ) : ℤ :=
   if h : S.specialFiberIdeal ≤ ∏ Z, S.specialFiberComponentIdeal Z ^ c Z then
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
       ((Scheme.Modules.pushforward (S.fibreSubschemeι _ h)).obj
         (SheafOfModules.unit (∏ Z, S.specialFiberComponentIdeal Z ^ c Z).subscheme.ringCatSheaf))
   else 0
@@ -197,14 +197,14 @@ def specialFiberDivisorEulerChar (c : irreducibleComponents S.specialFiber → �
 /-- The empty divisor has Euler characteristic zero. -/
 theorem eulerCharacteristic_pushforward_top (E : S.X.IdealSheafData) (h : S.specialFiberIdeal ≤ E)
     (hE : E = ⊤) :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
       ((Scheme.Modules.pushforward (S.fibreSubschemeι _ h)).obj
         (SheafOfModules.unit E.subscheme.ringCatSheaf)) = 0 := by
   subst hE
   have : IsLocallyNoetherian (⊤ : S.X.IdealSheafData).subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι _ h)
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι _ h)
   rw [S.eulerCharacteristic_pushforward_unit _ h]
-  exact eulerCharacteristic_eq_zero_of_isEmpty S.k _ _ _
+  exact AlgebraicGeometry.eulerCharacteristic_eq_zero_of_isEmpty S.k _ _ _
 
 /-- The divisor `D_0 = 0` has `χ(X_k, 𝒪_{D_0}) = 0`. -/
 theorem specialFiberDivisorEulerChar_zero : S.specialFiberDivisorEulerChar 0 = 0 := by
@@ -219,7 +219,7 @@ theorem specialFiberDivisorEulerChar_zero : S.specialFiberDivisorEulerChar 0 = 0
 `χ(X_k, 𝒪_{D_m}) = χ(X_k, 𝒪_{X_k})`. -/
 theorem specialFiberDivisorEulerChar_multiplicity :
     S.specialFiberDivisorEulerChar S.specialFiberMultiplicity =
-      eulerCharacteristic S.k S.specialFiberToSpec
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         (SheafOfModules.unit S.specialFiber.ringCatSheaf) := by
   rw [specialFiberDivisorEulerChar, dite_eq_left (S.specialFiberIdeal_le_prod_of_le _ le_rfl)]
   exact S.eulerCharacteristic_pushforward_specialFiberIdeal _ _ S.specialFiberIdeal_eq_prod.symm
@@ -233,7 +233,7 @@ theorem specialFiberDivisorEulerChar_add_single
     (hc : c + Pi.single Z 1 ≤ S.specialFiberMultiplicity) :
     S.specialFiberDivisorEulerChar (c + Pi.single Z 1) =
       S.specialFiberDivisorEulerChar c - (∑ Y, (c Y : ℤ) * S.specialFiberIntersectionMatrix Z Y) +
-        eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+        AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf) := by
   have hc' : c ≤ S.specialFiberMultiplicity := fun W =>
     (Nat.le_add_right _ _).trans (hc W)
@@ -271,10 +271,10 @@ theorem specialFiberDivisorEulerChar_add_single
 `2χ(X_k, 𝒪_{X_k}) = 2Σᵢ mᵢχ(Cᵢ, 𝒪_{Cᵢ}) + Σᵢ mᵢ(Cᵢ · Cᵢ)`, the off-diagonal part of the double
 sum cancelling against the diagonal part by part (2) of [Stacks, Tag 0C66]. -/
 public theorem two_mul_eulerCharacteristic_specialFiber_eq :
-    2 * eulerCharacteristic S.k S.specialFiberToSpec
+    2 * AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         (SheafOfModules.unit S.specialFiber.ringCatSheaf) =
       2 * (∑ Z, (S.specialFiberMultiplicity Z : ℤ) *
-        eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+        AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf)) +
         ∑ Z, (S.specialFiberMultiplicity Z : ℤ) * S.specialFiberIntersectionMatrix Z Z := by
   rw [← S.specialFiberDivisorEulerChar_multiplicity]
@@ -300,18 +300,18 @@ The hypothesis is the equality of the Euler characteristics of the structure she
 generic and the special fibre, which is
 `Stacks.Models.RegularProperModelSituation.eulerCharacteristic_C_eq_specialFiber`. -/
 public theorem cast_genus_eq_one_add_sum_of_eulerCharacteristic_eq
-    (h : eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
-      eulerCharacteristic S.k S.specialFiberToSpec
+    (h : AlgebraicGeometry.eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         (SheafOfModules.unit S.specialFiber.ringCatSheaf)) :
-    (genus S.C_to_K : ℚ) = 1 + ∑ Z, (S.specialFiberMultiplicity Z : ℚ) *
+    (AlgebraicGeometry.genus S.C_to_K : ℚ) = 1 + ∑ Z, (S.specialFiberMultiplicity Z : ℚ) *
       ((S.specialFiberComponentWeight Z : ℚ) * ((S.specialFiberComponentGenus Z : ℚ) - 1) -
         (S.specialFiberIntersectionMatrix Z Z : ℚ) / 2) := by
   have := cast_eq_one_add_sum S.specialFiberMultiplicity
     (fun Z Y => S.specialFiberIntersectionMatrix Z Y)
-    (fun Z => eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+    (fun Z => AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
       (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf))
     (fun Z => (S.specialFiberComponentWeight Z : ℤ)) (fun Z => (S.specialFiberComponentGenus Z : ℤ))
-    (genus S.C_to_K : ℤ) _ S.two_mul_eulerCharacteristic_specialFiber_eq
+    (AlgebraicGeometry.genus S.C_to_K : ℤ) _ S.two_mul_eulerCharacteristic_specialFiber_eq
     ((one_sub_genus_curve_eq_eulerCharacteristic S).trans h)
     S.eulerCharacteristic_specialFiberComponent_eq
   push_cast at this
@@ -333,7 +333,7 @@ The proof is the source's: `1 - g_C = χ(C, 𝒪_C) = χ(X_k, 𝒪_{X_k})`, the 
 [Stacks, Tag 0C66], and `χ(Cᵢ, 𝒪_{Cᵢ}) = [κᵢ : k](1 - gᵢ)`. -/
 @[stacks 0CA3 "g_C = 1 + Σ mᵢ([κᵢ : k](gᵢ - 1) - (Cᵢ · Cᵢ)/2) at the canonical data of the model"]
 public theorem cast_genus_eq_one_add_sum_specialFiberComponent :
-    (genus S.C_to_K : ℚ) = 1 + ∑ Z, (S.specialFiberMultiplicity Z : ℚ) *
+    (AlgebraicGeometry.genus S.C_to_K : ℚ) = 1 + ∑ Z, (S.specialFiberMultiplicity Z : ℚ) *
       ((S.specialFiberComponentWeight Z : ℚ) * ((S.specialFiberComponentGenus Z : ℚ) - 1) -
         (S.specialFiberIntersectionMatrix Z Z : ℚ) / 2) :=
   S.cast_genus_eq_one_add_sum_of_eulerCharacteristic_eq S.eulerCharacteristic_C_eq_specialFiber

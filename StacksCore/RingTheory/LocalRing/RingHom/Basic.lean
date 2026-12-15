@@ -30,6 +30,7 @@ converse, `Ideal.mapCotangent_surjective_of_comap_eq`.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 variable {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
@@ -87,3 +88,4 @@ theorem IsLocalRing.surjective_of_surjective_mapCotangent [Module.Finite A B]
   rw [ResidueField.map_residue] at hx
   exact ⟨a, by rw [LinearMap.comp_apply, ← sub_eq_zero, ← map_sub, Submodule.mkQ_apply,
     Submodule.Quotient.mk_eq_zero, Ideal.smul_top_eq_map, hmap]; exact Ideal.Quotient.eq.1 hx⟩
+end Stacks

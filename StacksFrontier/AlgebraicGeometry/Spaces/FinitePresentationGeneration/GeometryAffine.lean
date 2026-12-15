@@ -23,15 +23,17 @@ every section over `A` is a finite `𝒪(A)`-linear combination of restrictions 
 * `AlgebraicGeometry.Space.exists_sum_smul_sections_eval_of_isAffineSpace`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every chart maps to the chart `AlgebraicGeometry.Space.isoChart` of the inverse
 isomorphism. -/
@@ -80,8 +82,8 @@ quasi-coherent module over an affine chart of an affine algebraic space is a fin
 combination of restrictions of global sections. -/
 theorem exists_sum_smul_sections_eval_of_isAffineSpace {V : AlgebraicSpaces B S hS}
     (hV : IsAffineSpace B S hS V.obj) (F : Modules.{u, u} B S hS V.obj V.property)
-    (hF : F.IsQuasicoherentOnSite) (A : SmallEtale B S hS V.obj)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS V.obj).obj A)))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (A : SmallEtale B S hS V.obj)
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS V.obj).obj A)))
     (y : F.val.obj (op A)) :
     ∃ (n : ℕ) (m : Fin n → F.val.sections)
       (a : Fin n → (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -106,3 +108,4 @@ theorem exists_sum_smul_sections_eval_of_isAffineSpace {V : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

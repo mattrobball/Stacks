@@ -43,6 +43,7 @@ one with `AlgebraicGeometry.Space.IsAffineSpace`: this is **Stacks 08HM** as sta
 * [Stacks Project, Tag 08HJ](https://stacks.math.columbia.edu/tag/08HJ)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isContinuous_smallEtaleIsoEquivalence_functor_ringedSite
 attribute [local instance]
@@ -56,13 +57,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Postcomposition with an étale morphism preserves coverings -/
 
@@ -182,8 +184,8 @@ theorem supportOfSheaf_isoModuleRestriction (M : Modules.{u, u} B S hS X.obj X.p
 
 /-- The transport of a quasi-coherent module from `X` to `Y` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_isoModuleRestriction (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
-    ((isoModuleRestriction B S hS e).obj M).IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((isoModuleRestriction B S hS e).obj M)) :=
   have : (smallEtaleIsoEquivalence B S hS e).symm.inverse.IsDenseSubsite
       (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Y.obj) :=
     isDenseSubsite_smallEtaleIsoEquivalence_functor B S hS e
@@ -219,7 +221,7 @@ def isoQcohTransport (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.pro
     QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property :=
   ⟨(isoModuleRestriction B S hS e).mapDerivedCategory.obj E.obj, fun n =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso
-      (((isoModuleRestriction B S hS e).mapDerivedCategoryHomologyIso n).app E.obj).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (isoModuleRestriction B S hS e) n)).app E.obj).symm
       (isQuasicoherentOnSite_isoModuleRestriction B S hS e _ (E.property n))⟩
 
 /-- The support of a cohomology sheaf of the transport is the preimage of the support of the
@@ -233,7 +235,7 @@ theorem supportOfSheaf_homology_isoQcohTransport
         ((SheafOfModules.toSheaf _).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj E.obj)) :=
   (supportOfSheaf_eq_of_sheafIso B S hS Y.obj Y.property ((SheafOfModules.toSheaf _).mapIso
-      (((isoModuleRestriction B S hS e).mapDerivedCategoryHomologyIso i).app E.obj))).trans
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (isoModuleRestriction B S hS e) i)).app E.obj))).trans
     (supportOfSheaf_isoModuleRestriction B S hS e _)
 
 /-- `m`-pseudo-coherence is carried along the transport. -/
@@ -289,16 +291,16 @@ theorem approximationHolds_of_iso (Z : Set (points B S hS X.obj))
   · intro p hp
     have := hsupp i ((supportOfSheaf_isoModulePushforward B S hS e _).subset
       ((supportOfSheaf_eq_of_sheafIso B S hS X.obj X.property ((SheafOfModules.toSheaf _).mapIso
-        (((isoModulePushforward B S hS e).mapDerivedCategoryHomologyIso i).app P))).subset hp))
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (isoModulePushforward B S hS e) i)).app P))).subset hp))
     rwa [Set.mem_preimage, pointsMap_inv_pointsMap_hom] at this
-  · have h₁ := (isoModulePushforward B S hS e).isIso_homologyFunctor_map_mapDerivedCategory_map
-      α i (hiso i hi)
+  · have h₁ := (CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map (isoModulePushforward B S hS e)
+      α i (hiso i hi))
     have h₂ := (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property)
         i).map_isIso c
     rw [Functor.map_comp]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ h₂
-  · have h₁ := (isoModulePushforward B S hS e).epi_homologyFunctor_map_mapDerivedCategory_map
-      α m hepi
+  · have h₁ := (CategoryTheory.Functor.epi_homologyFunctor_map_mapDerivedCategory_map (isoModulePushforward B S hS e)
+      α m hepi)
     have h₂ := (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property)
         m).map_isIso c
     rw [Functor.map_comp]
@@ -320,7 +322,7 @@ private instance (priority := high) hasPullback_presheaf_approximationIso
 hence affine when it is. -/
 theorem isAffineSpace_preimage {G : Subfunctor X.obj} (hG : IsAffineSpace B S hS G.toFunctor) :
     IsAffineSpace B S hS (G.preimage e.inv.hom).toFunctor :=
-  have := (Subfunctor.isPullback_preimage e.inv.hom G).isIso_fst_of_isIso
+  have := (CategoryTheory.Subfunctor.isPullback_preimage e.inv.hom G).isIso_fst_of_isIso
   hG.of_iso (asIso (G.fromPreimage e.inv.hom)).symm
 
 /-- The inclusion of the preimage of an open subspace along an isomorphism is quasi-compact when
@@ -330,7 +332,7 @@ theorem isQuasiCompact_preimage_ι {G : Subfunctor X.obj} (hG : IsQuasiCompact B
     IsQuasiCompact B S hS (G.preimage e.inv.hom).ι := by
   intro W hW hWqc g
   have hsq := (IsPullback.paste_horiz (IsPullback.of_hasPullback g (G.preimage e.inv.hom).ι).flip
-    (Subfunctor.isPullback_preimage e.inv.hom G)).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage e.inv.hom G)).flip
   exact IsQuasiCompactSpace.of_iso B S hS (hG W hW hWqc (g ≫ e.inv.hom)) hsq.isoPullback.symm
 
 /-- The open subspace of `Y` cut out by the preimage of an open subset of `|X|` is the preimage of
@@ -448,3 +450,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

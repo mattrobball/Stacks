@@ -28,20 +28,23 @@ supplied here.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 variable (B : Type u) [Bicategory.{w, v} B]
 
 namespace Pith
+open scoped _root_.CategoryTheory.Bicategory.Pith
 
 /-- Transporting a `2`-morphism of `Pith B` along an equality of `1`-morphisms is transport along
 the corresponding equality of `1`-morphisms of `B`. -/
 @[simp]
-lemma eqToHom_iso_hom {a b : Pith B} {x y : a ⟶ b} (h : x = y) :
+lemma eqToHom_iso_hom {a b : Bicategory.Pith B} {x y : a ⟶ b} (h : x = y) :
     (eqToHom h).iso.hom = eqToHom (congrArg Core.of h) := by
   subst h; simp
 
@@ -51,7 +54,7 @@ variable [Bicategory.Strict B]
 `B` in a one-field wrapper and composition is computed on the wrapped morphism, so the three
 equations of `Bicategory.Strict` are inherited; the unitors and associator of `Pith B` are the
 images of those of `B`, hence are `eqToIso`s as well. -/
-instance instStrict : Bicategory.Strict (Pith B) where
+instance instStrict : Bicategory.Strict (Bicategory.Pith B) where
   id_comp f := congrArg Core.mk (Bicategory.Strict.id_comp f.of)
   comp_id f := congrArg Core.mk (Bicategory.Strict.comp_id f.of)
   assoc f g h := congrArg Core.mk (Bicategory.Strict.assoc f.of g.of h.of)
@@ -64,7 +67,7 @@ end Pith
 /-- Discarding the non-invertible `2`-morphisms of a `2`-category leaves a `(2,1)`-category
 (Stacks 003I): strictness is `Pith.instStrict` and local groupoidality is
 `Pith.homGroupoid`. -/
-lemma isTwoOneCategory_pith [Bicategory.Strict B] : IsTwoOneCategory (Pith B) :=
+lemma isTwoOneCategory_pith [Bicategory.Strict B] : IsTwoOneCategory (Bicategory.Pith B) :=
   ⟨inferInstance, inferInstance⟩
 
 /-- **Stacks 003K.** The `2`-category `Cat` of categories, functors and morphisms of functors
@@ -72,15 +75,16 @@ lemma isTwoOneCategory_pith [Bicategory.Strict B] : IsTwoOneCategory (Pith B) :=
 `2`-morphisms. The resulting `2`-category is `Bicategory.Pith Cat`; that its `2`-morphisms are
 precisely the isomorphisms of functors is `Pith.homEquivIso`. -/
 @[stacks 003K]
-lemma isTwoOneCategory_pith_cat : IsTwoOneCategory (Pith Cat.{v, u}) :=
+lemma isTwoOneCategory_pith_cat : IsTwoOneCategory (Bicategory.Pith Cat.{v, u}) :=
   isTwoOneCategory_pith _
 
 namespace Pith
+open scoped _root_.CategoryTheory.Bicategory.Pith
 
 /-- The `2`-morphisms of `Pith B` between two `1`-morphisms are exactly the isomorphisms, in
 `B`, of the underlying `1`-morphisms. Specialized to `B = Cat` this is the source's description
 of Stacks 003K: the `2`-morphisms are the isomorphisms of functors. -/
-def homEquivIso {a b : Pith B} (f g : a ⟶ b) : (f ⟶ g) ≃ (f.of ≅ g.of) where
+def homEquivIso {a b : Bicategory.Pith B} (f g : a ⟶ b) : (f ⟶ g) ≃ (f.of ≅ g.of) where
   toFun η := η.iso
   invFun e := ⟨e⟩
   left_inv _ := rfl
@@ -89,3 +93,4 @@ def homEquivIso {a b : Pith B} (f g : a ⟶ b) : (f ⟶ g) ≃ (f.of ≅ g.of) w
 end Pith
 
 end CategoryTheory.Bicategory
+end Stacks

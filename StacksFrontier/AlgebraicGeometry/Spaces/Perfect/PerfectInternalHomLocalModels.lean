@@ -25,6 +25,7 @@ members away from `Z` lying entirely outside `Z`.
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -34,11 +35,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -48,7 +50,7 @@ attribute [local instance] smallEtaleRingedSite_essentiallySmall
 
 open Stacks.SheafOfModules.DerivedTensorProduct.OfEssentiallySmall (exists_model_of_map)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The derived category of the modules on a slice of the small étale site, built from the abelian
 structure named in `AlgebraicGeometry.Space.smallEtaleRingedSite_over_abelian`. -/
@@ -147,3 +149,4 @@ theorem exists_coversTop_uniform_hom_models
 end AlgebraicGeometry.Space
 
 end
+end Stacks

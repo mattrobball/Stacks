@@ -23,25 +23,27 @@ structure on a component is the reduced closed subscheme cut out by its vanishin
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IrreducibleClosedsCodim
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace IrreducibleClosedsCodim
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
 /-- Every minimal prime of the ring of sections over an affine open is cut out by the
 vanishing ideal of some irreducible component of the scheme. -/
 private lemma exists_irreducibleComponent_ideal_eq_minimalPrime
-    (S : Scheme.{u}) [IsLocallyNoetherian S] (U : S.affineOpens)
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] (U : S.affineOpens)
     (p : Ideal Γ(S, U)) (hp : p ∈ minimalPrimes Γ(S, U)) :
     ∃ Z : irreducibleComponents S,
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).ideal U = p := by
   let x : PrimeSpectrum Γ(S, U) := ⟨p, hp.1.1⟩
   have hxcomp : closure ({x} : Set (PrimeSpectrum Γ(S, U))) ∈
       irreducibleComponents (PrimeSpectrum Γ(S, U)) :=
     PrimeSpectrum.vanishingIdeal_mem_minimalPrimes.mp (by simpa [x] using hp)
-  have : IsOpenImmersion U.property.fromSpec := IsAffineOpen.isOpenImmersion_fromSpec U.property
+  have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := AlgebraicGeometry.IsAffineOpen.isOpenImmersion_fromSpec U.property
   let f : PrimeSpectrum Γ(S, U) → S := fun y => U.property.fromSpec y
   have hf : Topology.IsOpenEmbedding f := U.property.fromSpec.isOpenEmbedding
   obtain ⟨Z, hZ, hxZ⟩ :=
@@ -62,7 +64,7 @@ private lemma exists_irreducibleComponent_ideal_eq_minimalPrime
 /-- The two formulations of catenarity of a ring agree: chains of primes with bounded length
 and equilong non-refinable chains, or the same condition phrased with `PrimeChain`. -/
 private lemma ringIsCatenary_iff_isCatenaryRing (R : Type u) [CommRing R] :
-    Ring.IsCatenary R ↔ _root_.IsCatenaryRing R := by
+    Ring.IsCatenary R ↔ IsCatenaryRing R := by
   classical
   constructor
   · intro h p q hpq
@@ -90,30 +92,30 @@ private lemma ringIsUniversallyCatenary_iff_isUniversallyCatenaryRing
 irreducible components are universally catenary. -/
 @[stacks 0G42]
 theorem isUniversallyCatenary_iff_irreducibleComponents
-    (S : Scheme.{u}) [IsLocallyNoetherian S] :
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] :
     IsUniversallyCatenary S ↔
       ∀ Z : irreducibleComponents S,
-        let I : S.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal
+        let I : S.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
-        let : IsLocallyNoetherian I.subscheme :=
-          LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
+        let : AlgebraicGeometry.IsLocallyNoetherian I.subscheme :=
+          AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
         IsUniversallyCatenary I.subscheme := by
   constructor
   · intro hS Z
-    exact isUniversallyCatenary_of_locallyOfFiniteType (Scheme.IdealSheafData.subschemeι _) hS
+    exact isUniversallyCatenary_of_locallyOfFiniteType (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι _) hS
   · intro hcomp
     classical
     apply (isUniversallyCatenary_iff_forall_affineOpens S).mpr
     intro U
-    have hnoeth : IsNoetherianRing Γ(S, U) := IsLocallyNoetherian.component_noetherian U
+    have hnoeth : IsNoetherianRing Γ(S, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     have hquot : ∀ p ∈ minimalPrimes Γ(S, U),
         Ring.IsUniversallyCatenary (Γ(S, U) ⧸ p) := by
       intro p hp
       obtain ⟨Z, hZideal⟩ := exists_irreducibleComponent_ideal_eq_minimalPrime S U p hp
-      let I : S.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal
+      let I : S.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
-      have hLN : IsLocallyNoetherian I.subscheme :=
-        LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
+      have hLN : AlgebraicGeometry.IsLocallyNoetherian I.subscheme :=
+        AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
       have hVring : Ring.IsUniversallyCatenary Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U.val) :=
         (isUniversallyCatenary_iff_forall_affineOpens I.subscheme).mp (hcomp Z)
           ⟨_, U.property.preimage I.subschemeι⟩
@@ -127,3 +129,4 @@ theorem isUniversallyCatenary_iff_irreducibleComponents
     exact (ringIsUniversallyCatenary_iff_isUniversallyCatenaryRing _).mp (hquot p hp)
 
 end AlgebraicGeometry.Scheme
+end Stacks

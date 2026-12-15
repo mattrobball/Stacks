@@ -210,7 +210,7 @@ open Stacks.Sites
 `Stacks.Sites.tensorToSections` whiskered along the Čech nerve of `Y ⟶ U`: a morphism of
 `AddCommGrpCat`-valued cosimplicial objects from the Amitsur coefficients of the coordinate
 algebras of the fibre powers of `Y` to the sections of `Fᵃ` on those powers. -/
-public def powerSectionsTensorToSections (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
+public def _root_.Stacks.AlgebraicGeometry.powerSectionsTensorToSections (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
     (U : Over S) (Y : Over U) :
     (Stacks.CechSite.powerSections Y (gammaAlg S (𝟭 (Over S)) U) ⋙
           Stacks.Descent.amitsurCoefficients.{u, u, u} (Γ(U.left, ⊤) : Type u)
@@ -222,7 +222,7 @@ public def powerSectionsTensorToSections (S : Scheme.{u}) (F : S.Modules) [F.IsQ
 
 /-- **The coefficient comparison along the Čech nerve is an isomorphism when the fibre powers
 are affine.**  Every component is `Stacks.Sites.isIso_tensorToSectionsApp` at one simplex. -/
-public def powerSectionsTensorToSectionsIso (S : Scheme.{u}) (F : S.Modules)
+public def _root_.Stacks.AlgebraicGeometry.powerSectionsTensorToSectionsIso (S : Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] (U : Over S) [IsAffine U.left] (Y : Over U)
     (hY : ∀ n : SimplexCategory,
       IsAffine ((cechNerveTerminalFrom Y).obj (Opposite.op n)).left.left) :
@@ -233,15 +233,15 @@ public def powerSectionsTensorToSectionsIso (S : Scheme.{u}) (F : S.Modules)
       Stacks.CechSite.powerSections Y (sliceAssociatedModuleCat F U) ⋙
         forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u} := by
   have h : ∀ n : SimplexCategory,
-      IsIso ((powerSectionsTensorToSections S F U Y).app n) := fun n => by
+      IsIso ((Stacks.AlgebraicGeometry.powerSectionsTensorToSections S F U Y).app n) := fun n => by
     have hn : IsAffine ((𝟭 (Over S)).obj
         ((cechNerveTerminalFrom Y).obj (Opposite.op n)).left).left :=
       inferInstanceAs (IsAffine ((cechNerveTerminalFrom Y).obj (Opposite.op n)).left.left)
     exact isIso_tensorToSectionsSlice_app S F U
       (Opposite.op ((cechNerveTerminalFrom Y).obj (Opposite.op n)))
-  have : IsIso (powerSectionsTensorToSections S F U Y) :=
+  have : IsIso (Stacks.AlgebraicGeometry.powerSectionsTensorToSections S F U Y) :=
     NatIso.isIso_of_isIso_app _
-  exact asIso (powerSectionsTensorToSections S F U Y)
+  exact asIso (Stacks.AlgebraicGeometry.powerSectionsTensorToSections S F U Y)
 
 /-- **The coefficient hypothesis of [Stacks, Tag 03FJ], proved.**  For `U` an object of `Over S`
 with affine total space and `Y` an object of the slice at `U` all of whose fibre powers have
@@ -254,18 +254,18 @@ This is the hypothesis `hpow` of
 `H = Stacks.Sites.sliceAssociatedModuleCat F U` and
 `M = Stacks.Sites.coeffModule S F (𝟭 (Over S)) U`, and for an arbitrary `Y` rather than only for
 `AlgebraicGeometry.overAffineAlgSpec U |>.obj (op a)`. -/
-public def powerSectionsSliceAssociatedModuleIso (S : Scheme.{u}) (F : S.Modules)
+public def _root_.Stacks.AlgebraicGeometry.powerSectionsSliceAssociatedModuleIso (S : Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] (U : Over S) [IsAffine U.left] (Y : Over U)
     (hY : ∀ n : SimplexCategory,
       IsAffine ((CategoryTheory.cechNerveTerminalFrom Y).obj (Opposite.op n)).left.left) :
     Stacks.CechSite.powerSections Y (Stacks.Sites.sliceAssociatedModuleCat F U) ≅
-      Stacks.CechSite.powerSections Y ((overAffineAlgΓ U).leftOp) ⋙
+      Stacks.CechSite.powerSections Y ((Stacks.AlgebraicGeometry.overAffineAlgΓ U).leftOp) ⋙
         Stacks.Descent.amitsurCoefficients.{u, u, u} (Γ(U.left, ⊤) : Type u)
           (Stacks.Sites.coeffModule S F (𝟭 (Over S)) U) :=
-  (Stacks.ModuleCatSites.natIsoOfForget₂ (powerSectionsTensorToSectionsIso S F U Y hY)
+  (Stacks.ModuleCatSites.natIsoOfForget₂ (Stacks.AlgebraicGeometry.powerSectionsTensorToSectionsIso S F U Y hY)
         (fun n r => tensorToSectionsSlice_app_comp_smul S F U
           (Opposite.op ((cechNerveTerminalFrom Y).obj (Opposite.op n))) r)).symm ≪≫
-    powerSectionsAmitsurCoefficientsIso U Y (coeffModule S F (𝟭 (Over S)) U)
+    Stacks.AlgebraicGeometry.powerSectionsAmitsurCoefficientsIso U Y (coeffModule S F (𝟭 (Over S)) U)
 
 end AlgebraicGeometry
 

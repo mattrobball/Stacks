@@ -37,7 +37,8 @@ both taken for the algebra structure given by this embedding.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,3 +92,4 @@ noncomputable abbrev IsAlgebraic {S : AlgebraicGeometry.Scheme.{u}}
   IsAlgClosure (S.residueField (sbar.hom default)) sbar.residueField
 
 end AlgebraicGeometry.GeometricPoint
+end Stacks

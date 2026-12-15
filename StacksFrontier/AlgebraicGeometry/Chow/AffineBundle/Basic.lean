@@ -175,10 +175,10 @@ relative dimension `r` is Zariski-local on the target by Stacks 02VJ. -/
 theorem relativeDimension_of_isAffineSpaceBundle {X Y : Scheme.{u}} (f : X ⟶ Y) (r : ℕ)
     (h : IsAffineSpaceBundle f r) [LocallyOfFiniteType f] :
     AlgebraicGeometry.RelativeDimension f r := by
-  have _ : IsZariskiLocalAtTarget (locallyOfFiniteTypeRelativeDimension.{u} r) :=
+  have _ : IsZariskiLocalAtTarget (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} r) :=
     MorphismProperty.IsLocalAtTarget.of_le Scheme.zariskiPrecoverage_le_fpqcPrecoverage
-  have hP : locallyOfFiniteTypeRelativeDimension.{u} r f :=
-    morphismProperty_of_isAffineSpaceBundle (locallyOfFiniteTypeRelativeDimension.{u} r) f r
+  have hP : AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} r f :=
+    morphismProperty_of_isAffineSpaceBundle (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} r) f r
       (fun T ↦ ⟨inferInstanceAs (LocallyOfFiniteType (𝔸(ULift.{u} (Fin r); T) ↘ T)),
         relativeDimension_affineSpaceOver T r⟩) h
   exact hP.choose_spec

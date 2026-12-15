@@ -115,20 +115,22 @@ above the universe `u` in which the slice is essentially small. Moving the small
 * [Stacks Project, Tag 0GR0](https://stacks.math.columbia.edu/tag/0GR0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian
 open Stacks.Cohomology.BiggerSiteModules Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
   (τ : GrothendieckTopology B.Schemes) (P : ObjectProperty X)
 
@@ -188,7 +190,7 @@ abbrev subsiteSliceRestriction (x : P.FullSubcategory)
     [P.ι.IsContinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)] :
     Sheaf ((associatedTopology B S hS p τ).over (P.ι.obj x)) AddCommGrpCat.{max v w} ⥤
       Sheaf ((subsiteTopology B S hS p τ P).over x) AddCommGrpCat.{max v w} :=
-  haveI := Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
+  haveI := CategoryTheory.Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
     (associatedTopology B S hS p τ) P.ι x
   (Over.post (X := x) P.ι).sheafPushforwardContinuous AddCommGrpCat.{max v w}
     ((subsiteTopology B S hS p τ P).over x)
@@ -214,7 +216,7 @@ def subsiteCohomologyOverObjectIso (x : P.FullSubcategory)
         AddCommGrpCat.{max v w}, Injective I → ∀ (n : ℕ)
       (a : Sheaf.H ((subsiteSliceRestriction B S hS p τ P x).obj I) (n + 1)), a = 0)
     (q : ℕ) :
-    haveI := Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
+    haveI := CategoryTheory.Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
       (associatedTopology B S hS p τ) P.ι x
     P.ι.sheafPushforwardContinuous AddCommGrpCat.{max v w}
           (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ) ⋙
@@ -222,7 +224,7 @@ def subsiteCohomologyOverObjectIso (x : P.FullSubcategory)
           Sheaf.functorH ((subsiteTopology B S hS p τ P).over x) q ≅
       (associatedTopology B S hS p τ).overPullback AddCommGrpCat.{max v w} (P.ι.obj x) ⋙
         Sheaf.functorH ((associatedTopology B S hS p τ).over (P.ι.obj x)) q :=
-  haveI := Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
+  haveI := CategoryTheory.Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
     (associatedTopology B S hS p τ) P.ι x
   haveI := (Functor.sheafAdjunctionCocontinuous (Over.post (X := x) P.ι)
     AddCommGrpCat.{max v w} ((subsiteTopology B S hS p τ P).over x)
@@ -251,7 +253,7 @@ of sheaves of modules below elaborates. -/
 local instance isContinuous_overPost_subsite :
     (Over.post (X := x) P.ι).IsContinuous ((subsiteTopology B S hS p τ P).over x)
       ((associatedTopology B S hS p τ).over (P.ι.obj x)) :=
-  Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
+  CategoryTheory.Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
     (associatedTopology B S hS p τ) P.ι x
 
 variable (O : Sheaf ((associatedTopology B S hS p τ).over (P.ι.obj x)) RingCat.{max v w t})
@@ -325,7 +327,7 @@ def subsiteModuleCohomologyOverObjectIso
       haveI := Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{max v w, w, t}
         (J := (subsiteTopology B S hS p τ P).over x)
       ∀ I : SheafOfModules.{max v w t} O, Injective I → ∀ (n : ℕ)
-      (a : Ext (SheafOfModules.unit (subsiteSliceRing.{u, v, w, t} B S hS p τ P x O))
+      (a : Abelian.Ext (SheafOfModules.unit (subsiteSliceRing.{u, v, w, t} B S hS p τ P x O))
         ((subsiteSliceModuleRestriction.{u, v, w, t} B S hS p τ P x O).obj I) (n + 1)), a = 0)
     (q : ℕ) :
     haveI := isRightAdjoint_subsiteSliceModuleRestriction.{u, v, w, t} B S hS p τ P x O
@@ -369,7 +371,7 @@ def cohomologyOverObjectIso
           (objectProperty B S hS 𝒴) x).obj I) (n + 1)), a = 0)
     (q : ℕ) :
     haveI := isContinuous_inclusion B S hS 𝒴 flatClosure
-    haveI := Functor.isContinuous_overPost (inclusionTopology B S hS 𝒴)
+    haveI := CategoryTheory.Functor.isContinuous_overPost (inclusionTopology B S hS 𝒴)
       (fppfTopology B S hS 𝒴) (objectProperty B S hS 𝒴).ι x
     (objectProperty B S hS 𝒴).ι.sheafPushforwardContinuous AddCommGrpCat.{u + 1}
           (inclusionTopology B S hS 𝒴) (fppfTopology B S hS 𝒴) ⋙
@@ -429,7 +431,7 @@ noncomputable def moduleCohomologyOverObjectIso
         (J := (subsiteTopology B S hS 𝒴.val.val.p B.topology (objectProperty B S hS 𝒴)).over x)
       ∀ I : SheafOfModules.{max (u + 1) t} (sliceStructureRing.{u, w, t} B S hS 𝒴 x),
           Injective I → ∀ (n : ℕ)
-        (a : Ext (SheafOfModules.unit (subsiteSliceRing.{u, u + 1, u, t} B S hS 𝒴.val.val.p
+        (a : Abelian.Ext (SheafOfModules.unit (subsiteSliceRing.{u, u + 1, u, t} B S hS 𝒴.val.val.p
               B.topology (objectProperty B S hS 𝒴) x
               (sliceStructureRing.{u, w, t} B S hS 𝒴 x)))
             ((subsiteSliceModuleRestriction.{u, u + 1, u, t} B S hS 𝒴.val.val.p B.topology
@@ -488,7 +490,7 @@ def cohomologyOverObjectIso
           (smoothObject.{u, w} B S hS 𝒴) x).obj I) (n + 1)), a = 0)
     (q : ℕ) :
     haveI := isContinuous_inclusion B S hS 𝒴 (closedUnderSmoothMorphisms B S hS 𝒴)
-    haveI := Functor.isContinuous_overPost (inclusionTopology.{u, w} B S hS 𝒴)
+    haveI := CategoryTheory.Functor.isContinuous_overPost (inclusionTopology.{u, w} B S hS 𝒴)
       (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))
       (smoothObject.{u, w} B S hS 𝒴).ι x
     (smoothObject.{u, w} B S hS 𝒴).ι.sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -551,7 +553,7 @@ noncomputable def moduleCohomologyOverObjectIso
           (smoothObject.{u, w} B S hS 𝒴)).over x)
       ∀ I : SheafOfModules.{max (u + 1) t} (sliceStructureRing.{u, w, t} B S hS 𝒴 x),
           Injective I → ∀ (n : ℕ)
-        (a : Ext (SheafOfModules.unit (subsiteSliceRing.{u, u + 1, u, t} B S hS 𝒴.val.val.p
+        (a : Abelian.Ext (SheafOfModules.unit (subsiteSliceRing.{u, u + 1, u, t} B S hS 𝒴.val.val.p
               (etaleTopology B) (smoothObject.{u, w} B S hS 𝒴) x
               (sliceStructureRing.{u, w, t} B S hS 𝒴 x)))
             ((subsiteSliceModuleRestriction.{u, u + 1, u, t} B S hS 𝒴.val.val.p (etaleTopology B)
@@ -586,3 +588,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

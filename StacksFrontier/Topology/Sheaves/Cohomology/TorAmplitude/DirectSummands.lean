@@ -82,7 +82,7 @@ The exactness instances for restriction to an open are `local instance`s where
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.TorAmplitude
 

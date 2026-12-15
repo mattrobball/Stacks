@@ -27,6 +27,7 @@ are determined by `M`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -57,9 +58,10 @@ cofiltered in the sense of Mathlib's `CategoryTheory.IsCofiltered`. Since
 directions are a repackaging of the same data. -/
 @[stacks 04AZ]
 theorem Functor.isCofiltered_id_iff (I : Type u₁) [Category.{v₁} I] :
-    (𝟭 I).IsCofiltered ↔ _root_.CategoryTheory.IsCofiltered I :=
+    (IsCofiltered (𝟭 I)) ↔ _root_.CategoryTheory.IsCofiltered I :=
   ⟨fun h =>
       @_root_.CategoryTheory.IsCofiltered.mk _ _ ⟨h.cone_objs, h.cone_maps⟩ h.nonempty,
     fun h => ⟨h.nonempty, h.cone_objs, h.cone_maps⟩⟩
 
 end CategoryTheory
+end Stacks

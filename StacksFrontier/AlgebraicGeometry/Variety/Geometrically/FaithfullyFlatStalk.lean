@@ -39,32 +39,35 @@ together with stability of flatness under base change. The hypothesis that `y` l
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every ring homomorphism out of a field is flat, so the morphism of spectra induced by a
 field extension `K / k` is a flat morphism of schemes. -/
 public lemma flat_spec_map_algebraMap (k K : Type u) [Field k] [Field K] [Algebra k K] :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-  Flat.SpecMap_iff.2 (RingHom.Flat.of_isField (Field.toIsField k) _)
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+  AlgebraicGeometry.Flat.SpecMap_iff.2 (RingHom.Flat.of_isField (Field.toIsField k) _)
 
 /-- For an extension of fields `K / k`, the map on local rings from a point of a `k`-scheme
 to a point above it after base change to `K` is faithfully flat. -/
 @[stacks 0C4Y "faithfully_flat_local"]
 public theorem faithfullyFlat_stalkMap_fieldExtension
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (x : X)
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
-    (hy : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y = x) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
+    (hy : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y = x) :
     ((eqToHom (congrArg X.presheaf.stalk hy.symm)) ≫
       (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom.FaithfullyFlat := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom.FaithfullyFlat := by
   subst hy
   have := flat_spec_map_algebraMap k K
   simpa using Flat.faithfullyFlat_stalkMap
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y
 
 end AlgebraicGeometry
+end Stacks

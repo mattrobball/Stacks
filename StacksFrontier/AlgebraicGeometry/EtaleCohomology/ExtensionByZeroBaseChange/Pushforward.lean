@@ -67,10 +67,11 @@ at `instances`. Bridging the two spellings would mean unfolding
 * [Stacks Project, Tag 0F4K](https://stacks.math.columbia.edu/tag/0F4K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w x
 
@@ -105,17 +106,17 @@ public noncomputable def smallEtaleGraphExtension
   let j := smallEtaleGraphComplementInto B X hX U W
   let : Mono i := smallEtaleGraph_mono B X hX U W
   let : Mono j := smallEtaleGraphComplementInto_mono B X hX U W
-  have hcompat := Presheaf.glueSectionByZero_compat F.obj i j
+  have hcompat := CategoryTheory.Presheaf.glueSectionByZero_compat F.obj i j
       (𝟙 (F.obj.obj (Opposite.op W))) (by
     intro S f g hfg
     by_cases hne : Nonempty S.obj.left.obj
     · exact False.elim (smallEtaleGraphComplement_disjoint B X hX U W S hne f g hfg)
     · have hEmpty : IsEmpty S.obj.left.obj := not_nonempty_iff.mp hne
       simpa only [Category.id_comp] using
-        (Presheaf.eq_zero_of_isEmptyCover J F.property
+        (CategoryTheory.Presheaf.eq_zero_of_isEmptyCover J F.property
           (emptyCover_mem_smallEtaleTopology.{u, u + 1} B X hX U S hEmpty)
           (F.obj.map (Opposite.op f))))
-  exact Presheaf.glueSectionByZero J F.obj F.property i j hcover
+  exact CategoryTheory.Presheaf.glueSectionByZero J F.obj F.property i j hcover
     (𝟙 (F.obj.obj (Opposite.op W))) hcompat
 
 /-- The extension by zero of a section restricts along the graph to the section itself. -/
@@ -134,7 +135,7 @@ public theorem smallEtaleGraphExtension_graph
         𝟙 (F.obj.obj (Opposite.op W)) := by
   have := smallEtaleGraph_mono B X hX U W
   have := smallEtaleGraphComplementInto_mono B X hX U W
-  exact Presheaf.glueSectionByZero_graph _ _ F.property _ _ hcover _ _
+  exact CategoryTheory.Presheaf.glueSectionByZero_graph _ _ F.property _ _ hcover _ _
 
 /-- The extension by zero of a section restricts to zero on the complement of the graph. -/
 public theorem smallEtaleGraphExtension_compl
@@ -151,7 +152,7 @@ public theorem smallEtaleGraphExtension_compl
       F.obj.map (smallEtaleGraphComplementInto B X hX U W).op = 0 := by
   have := smallEtaleGraph_mono B X hX U W
   have := smallEtaleGraphComplementInto_mono B X hX U W
-  exact Presheaf.glueSectionByZero_compl _ _ F.property _ _ hcover _ _
+  exact CategoryTheory.Presheaf.glueSectionByZero_compl _ _ F.property _ _ hcover _ _
 
 omit [IsSeparated (B.inclusion.map U.obj.hom)] in
 /-- The graph is natural in the étale object over `U`. -/
@@ -232,7 +233,7 @@ public theorem smallEtaleGraphExtension_disjoint
       intro hn
       exact hg t.Y hn a t.f ha.symm
     have hz : F.obj.map t.f.op = 0 :=
-      Presheaf.eq_zero_of_isEmptyCover J F.property
+      CategoryTheory.Presheaf.eq_zero_of_isEmptyCover J F.property
         (emptyCover_mem_smallEtaleTopology.{u, u + 1} B X hX U t.Y hempty) _
     simp [hz]
   | right =>
@@ -255,7 +256,7 @@ public theorem smallEtaleGraphExtension_map
       (graphComplementCover_mem_smallEtaleTopology B X hX U W') ≫
       F.obj.map ((smallEtaleBaseChange B U.obj.hom).map
         ((smallEtalePostcompose B X hX U).map f)).op := by
-  apply Presheaf.glueSectionByZero_unique
+  apply CategoryTheory.Presheaf.glueSectionByZero_unique
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property) F.obj F.property
     (smallEtaleGraph B X hX U W) (smallEtaleGraphComplementInto B X hX U W)
     (graphComplementCover_mem_smallEtaleTopology B X hX U W)
@@ -286,7 +287,7 @@ public theorem smallEtaleGraphExtension_naturality
         φ.hom.app (Opposite.op
           ((smallEtaleBaseChange B U.obj.hom).obj
             ((smallEtalePostcompose B X hX U).obj W))) := by
-  apply Presheaf.glueSectionByZero_unique
+  apply CategoryTheory.Presheaf.glueSectionByZero_unique
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property) G.obj G.property
     (smallEtaleGraph B X hX U W) (smallEtaleGraphComplementInto B X hX U W)
     (graphComplementCover_mem_smallEtaleTopology B X hX U W)
@@ -721,7 +722,7 @@ public theorem image_lan_is_sum
   let c := (Functor.LeftExtension.mk P α).coconeAt (Opposite.op V)
   have hc : IsColimit (T.mapCocone c) := isColimitOfPreserves T
     (G.op.isPointwiseLeftKanExtensionLeftKanExtensionUnit F.obj (Opposite.op V))
-  obtain ⟨l, hl⟩ := exists_list_sum_of_isColimit _ _ hc s
+  obtain ⟨l, hl⟩ := CategoryTheory.Limits.exists_list_sum_of_isColimit _ _ hc s
   let l' := l.map fun a =>
     let W := a.1.left.unop
     let f := a.1.hom.unop
@@ -895,7 +896,7 @@ public noncomputable def abelianExtensionByZeroToPushforward :
   let := smallEtaleBaseChange_isContinuous B U.obj.hom
   by_cases h : IsSeparated (B.inclusion.map U.obj.hom)
   · letI := h
-    exact Adjunction.transposeNatTrans
+    exact CategoryTheory.Adjunction.transposeNatTrans
       (abelianExtensionByZeroAdjunction B X hX U) _
       (smallEtaleGraphExtensionUnit B X hX U AddCommGrpCat.{u + 1})
   · exact 0
@@ -911,7 +912,7 @@ public theorem abelianExtensionByZeroToPushforward_unit
         (Opposite.op ((smallEtalePostcompose B X hX U).obj W)) =
     smallEtaleGraphExtension B X hX U F W
       (graphComplementCover_mem_smallEtaleTopology B X hX U W) := by
-  have h := Adjunction.unit_comp_map_transposeNatTrans
+  have h := CategoryTheory.Adjunction.unit_comp_map_transposeNatTrans
     (abelianExtensionByZeroAdjunction B X hX U) _
     (smallEtaleGraphExtensionUnit B X hX U AddCommGrpCat.{u + 1}) F
   unfold abelianExtensionByZeroToPushforward
@@ -936,7 +937,7 @@ public theorem abelianExtensionByZeroToPushforward_mono
     infer_instance
   have hm : Mono τ := mono_of_graph_unit B X hX U (𝟭 AddCommGrpCat.{u + 1}) F H η τ
     (abelianExtensionByZeroToPushforward_unit B X hX U F) δ
-    ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous_unit_app_hom
+    ((CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous_unit_app_hom
       G _ J F).symm)
   exact Sheaf.Hom.mono_of_presheaf_mono J AddCommGrpCat.{u + 1} _
 
@@ -1002,7 +1003,7 @@ public noncomputable def moduleExtensionByZeroToPushforward
   let := smallEtaleBaseChange_isContinuous B U.obj.hom
   by_cases h : IsSeparated (B.inclusion.map U.obj.hom)
   · letI := h
-    exact Adjunction.transposeNatTrans
+    exact CategoryTheory.Adjunction.transposeNatTrans
       (moduleExtensionByZeroAdjunction B X hX U Λ) _
       (smallEtaleGraphExtensionUnit B X hX U (ModuleCat.{max (u + 1) v} Λ))
   · exact 0
@@ -1019,7 +1020,7 @@ public theorem moduleExtensionByZeroToPushforward_unit
         (Opposite.op ((smallEtalePostcompose B X hX U).obj W)) =
     smallEtaleGraphExtension B X hX U F W
       (graphComplementCover_mem_smallEtaleTopology B X hX U W) := by
-  have h := Adjunction.unit_comp_map_transposeNatTrans
+  have h := CategoryTheory.Adjunction.unit_comp_map_transposeNatTrans
     (moduleExtensionByZeroAdjunction B X hX U Λ) _
     (smallEtaleGraphExtensionUnit B X hX U (ModuleCat.{max (u + 1) v} Λ)) F
   unfold moduleExtensionByZeroToPushforward
@@ -1054,7 +1055,7 @@ public theorem moduleExtensionByZeroToPushforward_mono
     exact Presheaf.imageSieve_mem (J := J) (f := δ) (s := s)
   have hm : Mono τ := mono_of_graph_unit B X hX U T F H η τ
     (moduleExtensionByZeroToPushforward_unit B X hX U Λ F) δ
-    ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous_unit_app_hom
+    ((CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous_unit_app_hom
       G _ J F).symm)
   exact Sheaf.Hom.mono_of_presheaf_mono J (ModuleCat.{max (u + 1) v} Λ) _
 
@@ -1109,3 +1110,4 @@ public theorem moduleExtensionByZeroToPushforward_graph_compl
 end AlgebraicGeometry
 
 end
+end Stacks

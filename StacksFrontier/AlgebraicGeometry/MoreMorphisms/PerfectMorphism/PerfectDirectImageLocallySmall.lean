@@ -27,8 +27,8 @@ No `@[stacks]` attribute: the tag is registered at the standard model.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ theorem isPerfect_Q_transfer {X : RingedSpace.{u, u}}
     (h : @IsPerfect X inst₁ ((@DerivedCategory.Q _ _ _ inst₁).obj K)) :
     @IsPerfect X inst₂ ((@DerivedCategory.Q _ _ _ inst₂).obj K) := by
   obtain ⟨L, hL, ⟨e⟩⟩ := h
-  exact ⟨L, hL, ⟨DerivedCategory.transferQObjIso inst₁ inst₂ L K e⟩⟩
+  exact ⟨L, hL, ⟨CategoryTheory.DerivedCategory.transferQObjIso inst₁ inst₂ L K e⟩⟩
 
 end Stacks.Cohomology.PerfectComplexes
 
@@ -61,7 +61,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 `f : X ⟶ S` with `S` Noetherian, `Rf_*` carries a perfect object of the locally small `D(𝒪_X)`
 to a perfect object of `D(𝒪_S)`. -/
 @[sga "6 IV 3.3.2" "3.3.2.3, special case"]
-theorem isPerfect_derivedPushforward_of_isPerfect_locallySmall [IsNoetherian S] [Perfect f]
+theorem isPerfect_derivedPushforward_of_isPerfect_locallySmall [AlgebraicGeometry.IsNoetherian S] [Perfect f]
     [IsProper f] (E : DerivedCategory X.Modules)
     (hE : IsPerfect (X := X.toRingedSpace) E) :
     IsPerfect (X := S.toRingedSpace) ((Stacks.Duality.derivedPushforward f).obj E) := by

@@ -72,11 +72,13 @@ have the same underlying morphism of schemes over `S`.
 * [Stacks Project, Tag 03ZF](https://stacks.math.columbia.edu/tag/03ZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -118,23 +120,23 @@ private theorem comp_iso_of_respectsIso.{a, b} {C : Type a} [Category.{b} C]
 
 /-- A morphism of algebraic spaces over `S` fits in a commuting square of étale scheme charts
 whose chart of the source is surjective and whose chart of the target is surjective as well. -/
-private theorem exists_surjective_etale_chart_square (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_surjective_etale_chart_square (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     ∃ (U V : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (a : U ⟶ V),
       p ≫ f = yoneda.map a ≫ q ∧
-      (MorphismProperty.inverseImage (@Surjective.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
-      (MorphismProperty.inverseImage (@Etale.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
-      (MorphismProperty.inverseImage (@Surjective.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      (MorphismProperty.inverseImage (@Etale.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q := by
-  have hbcSurj : (MorphismProperty.inverseImage (@Surjective.{u})
+  have hbcSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have hbcEtale : (MorphismProperty.inverseImage (@Etale.{u})
+  have hbcEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   obtain ⟨V, q, hqs, hqe⟩ := hY.exists_atlas
@@ -154,7 +156,7 @@ The chart presents its target as the coequalizer of its kernel pair, an étale e
 the inverse image preserves that coequalizer, and on the larger site the quotient map of the image
 relation is surjective and étale by Stacks 02WV. -/
 private theorem map_surjective_etale_atlas (B B' : BigFppfSite.{u})
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [(overTopology .fppf B S hS).Subcanonical]
     [(overTopology .fppf B' S (largerContains h hS)).Subcanonical]
     (L : Sheaf (overTopology .fppf B S hS) (Type u) ⥤
@@ -164,16 +166,16 @@ private theorem map_surjective_etale_atlas (B B' : BigFppfSite.{u})
       inclusionOver h S hS ⋙ (overTopology .fppf B' S (largerContains h hS)).yoneda)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F)
-    (hqs : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hqs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqe : (MorphismProperty.inverseImage (@Etale.{u})
+    (hqe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     let q' := (e.app U).inv.hom ≫
       (L.map (show (overTopology .fppf B S hS).yoneda.obj U ⟶
         (⟨F, hF.isSheaf⟩ : Sheaf _ (Type u)) from ⟨q⟩)).hom
-    (MorphismProperty.inverseImage (@Surjective.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B' S (largerContains h hS))).presheaf q' ∧
-    (MorphismProperty.inverseImage (@Etale.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B' S (largerContains h hS))).presheaf q' := by
   let sheafifyLarge : HasSheafify (BigFppfOver.topology B' S (largerContains h hS)) (Type u) :=
     BigFppfOver.hasSheafify_type B' S (largerContains h hS)
@@ -185,9 +187,9 @@ private theorem map_surjective_etale_atlas (B B' : BigFppfSite.{u})
   let ti : (inclusionOver h S hS).obj R ⟶ (inclusionOver h S hS).obj U :=
     (inclusionOver h S hS).map t
   have hR : IsPullback (yoneda.map s) (yoneda.map t) q q := hqe.rep.isPullback' q
-  have hs : Etale ((Over.post B.inclusion).map s).left :=
+  have hs : AlgebraicGeometry.Etale ((Over.post B.inclusion).map s).left :=
     hqe.property q (yoneda.map t) s hR.flip
-  have ht : Etale ((Over.post B.inclusion).map t).left :=
+  have ht : AlgebraicGeometry.Etale ((Over.post B.inclusion).map t).left :=
     hqe.property q (yoneda.map s) t hR
   have hrel : Stacks.Groupoids.IsEtaleEquivalenceRelation (Space.relation B S hS t s) :=
     { isEquivalenceRelation := by
@@ -237,7 +239,7 @@ private theorem map_surjective_etale_atlas (B B' : BigFppfSite.{u})
     rw [← he']
     simp
   have he := congrArg (fun k => k.hom) he0
-  have key : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+  have key : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
       (g : yoneda.obj ((inclusionOver h S hS).obj U) ⟶
         (L.obj (⟨F, hF.isSheaf⟩ : Sheaf (overTopology .fppf B S hS) (Type u))).obj),
       g = q' ≫ e'.inv.hom →
@@ -258,24 +260,24 @@ source is surjective, over a morphism `a` of the site, whose inverse image is a 
 étale charts of the inverse image of `f`, over the image of `a`, again with surjective chart of the
 source. The two squares have the same morphism of schemes between their charts. -/
 private theorem exists_changeBigSite_etaleChartSquare (B B' : BigFppfSite.{u})
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     ∃ (U V : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X.obj) (q : yoneda.obj V ⟶ Y.obj)
       (a : U ⟶ V),
-      (MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf p ∧
-      (MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      (MorphismProperty.inverseImage (@Surjective.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf p ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf q ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
       yoneda.map a ≫ q = p ≫ f.hom ∧
       ∃ (p' : yoneda.obj ((inclusionOver h S hS).obj U) ⟶
           ((changeBigSite B B' h S hS).obj X).obj)
         (q' : yoneda.obj ((inclusionOver h S hS).obj V) ⟶
           ((changeBigSite B B' h S hS).obj Y).obj),
-        (MorphismProperty.inverseImage (@Etale.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
           (BigFppfOver.toScheme B' S (largerContains h hS))).presheaf p' ∧
-        (MorphismProperty.inverseImage (@Etale.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
           (BigFppfOver.toScheme B' S (largerContains h hS))).presheaf q' ∧
-        (MorphismProperty.inverseImage (@Surjective.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
           (BigFppfOver.toScheme B' S (largerContains h hS))).presheaf p' ∧
         yoneda.map ((inclusionOver h S hS).map a) ≫ q' =
           p' ≫ ((changeBigSite B B' h S hS).map f).hom := by
@@ -302,7 +304,7 @@ private theorem exists_changeBigSite_etaleChartSquare (B B' : BigFppfSite.{u})
   have hcolim : PreservesColimits L :=
     ((inclusionOver h S hS).sheafAdjunctionContinuous (Type u) (overTopology .fppf B S hS)
       (overTopology .fppf B' S (largerContains h hS))).leftAdjoint_preservesColimits
-  let e := pullbackYonedaIso (inclusionOver h S hS) (overTopology .fppf B S hS)
+  let e := CategoryTheory.pullbackYonedaIso (inclusionOver h S hS) (overTopology .fppf B S hS)
     (overTopology .fppf B' S (largerContains h hS))
   obtain ⟨U, V, p, q, a, hw, hps, hpe, hqs, hqe⟩ :=
     exists_surjective_etale_chart_square B S hS X.property Y.property f.hom
@@ -334,8 +336,8 @@ spaces holds on a surjective étale chart of its inverse image.** The inverse im
 square of étale charts of `f` form a commuting square of étale charts of the inverse image of `f`,
 with the same morphism of schemes between the charts; the chart of the source stays surjective. -/
 theorem changeBigSite_holdsOnSurjectiveEtaleChart (B B' : BigFppfSite.{u})
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (P : MorphismProperty Scheme.{u})
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hf : Space.HoldsOnEveryEtaleChart B S hS P f.hom) :
     Space.HoldsOnSurjectiveEtaleChart B' S (largerContains h hS) P
       ((changeBigSite B B' h S hS).map f).hom := by
@@ -349,8 +351,8 @@ inverse image of a commuting square of étale charts of `f`, with surjective cha
 is a commuting square of étale charts of the inverse image of `f`, with the same morphism of
 schemes between the charts. -/
 theorem holdsOnSurjectiveEtaleChart_of_changeBigSite (B B' : BigFppfSite.{u})
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (P : MorphismProperty Scheme.{u})
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hf : Space.HoldsOnEveryEtaleChart B' S (largerContains h hS) P
       ((changeBigSite B B' h S hS).map f).hom) :
     Space.HoldsOnSurjectiveEtaleChart B S hS P f.hom := by
@@ -361,7 +363,7 @@ theorem holdsOnSurjectiveEtaleChart_of_changeBigSite (B B' : BigFppfSite.{u})
 /-- **Smoothness of a morphism of algebraic spaces over `S` persists under enlarging the big fppf
 site.** -/
 theorem changeBigSite_isSmooth (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B')
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : Space.IsSmooth B S hS f.hom) :
     Space.IsSmooth B' S (largerContains h hS) ((changeBigSite B B' h S hS).map f).hom :=
   ((Space.isSmooth_tfae B' S (largerContains h hS)
@@ -376,7 +378,7 @@ charts of `f`, with surjective chart of the source, is a square of étale charts
 image with the same morphism of schemes between the charts, and smoothness of the inverse image
 holds on every such square. -/
 theorem isSmooth_of_changeBigSite_isSmooth (B B' : BigFppfSite.{u})
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : Space.IsSmooth B' S (largerContains h hS) ((changeBigSite B B' h S hS).map f).hom) :
     Space.IsSmooth B S hS f.hom :=
@@ -390,7 +392,7 @@ theorem isSmooth_of_changeBigSite_isSmooth (B B' : BigFppfSite.{u})
 /-- **Étaleness of a morphism of algebraic spaces over `S` persists under enlarging the big fppf
 site.** -/
 theorem changeBigSite_isEtale (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B')
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : Space.IsEtale B S hS f.hom) :
     Space.IsEtale B' S (largerContains h hS) ((changeBigSite B B' h S hS).map f).hom := by
   obtain ⟨U, V, p, q, a, hp, hq, hps, hw, ha⟩ :=
@@ -405,7 +407,7 @@ theorem changeBigSite_isEtale (B B' : BigFppfSite.{u}) (h : IsContained (τ := .
 /-- **The inverse image of a smooth groupoid in algebraic spaces is smooth.** The source and target
 maps of the inverse-image groupoid are the inverse images of those of the given one. -/
 theorem changeBigSiteGroupoid_isSmooth (B B' : BigFppfSite.{u})
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Bs : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS Bs)
     (hG : GroupoidInAlgebraicSpaces.IsSmooth B S hS G) :
     GroupoidInAlgebraicSpaces.IsSmooth B' S (largerContains h hS)
@@ -417,7 +419,7 @@ theorem changeBigSiteGroupoid_isSmooth (B B' : BigFppfSite.{u})
 target maps of the inverse-image groupoid are the inverse images of those of the given one, and
 smoothness descends from the enlarged site. -/
 theorem isSmooth_of_changeBigSiteGroupoid_isSmooth (B B' : BigFppfSite.{u})
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Bs : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS Bs)
     (hG : GroupoidInAlgebraicSpaces.IsSmooth B' S (largerContains h hS)
       (changeBigSiteGroupoid B B' h S hS G)) :
@@ -428,3 +430,4 @@ theorem isSmooth_of_changeBigSiteGroupoid_isSmooth (B B' : BigFppfSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

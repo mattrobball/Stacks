@@ -26,6 +26,7 @@ complete orthogonal family of idempotents with local factors, and primitive idem
 closed fibre lift to isolating idempotents.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -425,3 +426,4 @@ lemma reduction_of_isolating_idem
     exact hir
 
 end
+end Stacks

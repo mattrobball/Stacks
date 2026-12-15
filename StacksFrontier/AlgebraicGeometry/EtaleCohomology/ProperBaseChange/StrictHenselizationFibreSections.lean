@@ -260,63 +260,63 @@ end Pullback
 
 section StrictHenselization
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
 
-variable (s : GeometricPoint S) in
+variable (s : AlgebraicGeometry.GeometricPoint S) in
 /-- The residue field of the étale local ring at a geometric point embeds in the residue field
 of the geometric point, through the evaluation of étale germs. -/
 abbrev strictHenselizationResidueAlgebra :
-    Algebra (IsLocalRing.ResidueField ↥(etaleLocalRing B S hS s)) s.residueField :=
-  haveI := structureSheafStalkToGeometricField_isLocalHom B S hS s
-  (IsLocalRing.ResidueField.lift (structureSheafStalkToGeometricField B S hS s)).toAlgebra
+    Algebra (IsLocalRing.ResidueField ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) s.residueField :=
+  haveI := AlgebraicGeometry.structureSheafStalkToGeometricField_isLocalHom B S hS s
+  (IsLocalRing.ResidueField.lift (AlgebraicGeometry.structureSheafStalkToGeometricField B S hS s)).toAlgebra
 
 attribute [local instance] strictHenselizationResidueAlgebra
 
-variable (s : GeometricPoint S) in
+variable (s : AlgebraicGeometry.GeometricPoint S) in
 /-- The canonical point of the strict henselization is the residue field extension followed by
 the closed point. -/
 theorem specMap_algebraMap_comp_residueFieldPoint :
-    Spec.map (CommRingCat.ofHom (algebraMap (IsLocalRing.ResidueField ↥(etaleLocalRing B S hS s))
-        s.residueField)) ≫ residueFieldPoint ↥(etaleLocalRing B S hS s) =
-      geometricPointToStrictHenselization B S hS s := by
-  have := structureSheafStalkToGeometricField_isLocalHom B S hS s
+    Spec.map (CommRingCat.ofHom (algebraMap (IsLocalRing.ResidueField ↥(AlgebraicGeometry.etaleLocalRing B S hS s))
+        s.residueField)) ≫ residueFieldPoint ↥(AlgebraicGeometry.etaleLocalRing B S hS s) =
+      AlgebraicGeometry.geometricPointToStrictHenselization B S hS s := by
+  have := AlgebraicGeometry.structureSheafStalkToGeometricField_isLocalHom B S hS s
   change Spec.map (CommRingCat.ofHom (algebraMap _ s.residueField)) ≫
-      Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥(etaleLocalRing B S hS s))) = _
+      Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥(AlgebraicGeometry.etaleLocalRing B S hS s))) = _
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   exact congrArg (fun φ => Spec.map (CommRingCat.ofHom φ))
     (IsLocalRing.ResidueField.lift_comp_residue _)
 
-variable (s : GeometricPoint S) in
+variable (s : AlgebraicGeometry.GeometricPoint S) in
 /-- **The geometric fibre is a base change of the closed fibre of `X^{sh}`.** The morphism
 `X_s ⟶ X^{sh}` is, up to an isomorphism of schemes over `X^{sh}`, the projection from the base
 change of the closed fibre along `Spec κ(s) ⟶ Spec κ(R)` followed by the closed fibre
 inclusion. -/
 theorem exists_iso_geometricFibreToStrictHenselizationBaseChange :
-    ∃ e : geometricFibre f s ≅ pullback (closedFibreProjection ↥(etaleLocalRing B S hS s)
-        (strictHenselizationBaseChangeToStrictHenselization B hS f s))
+    ∃ e : AlgebraicGeometry.geometricFibre f s ≅ Limits.pullback (closedFibreProjection ↥(AlgebraicGeometry.etaleLocalRing B S hS s)
+        (AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s))
         (Spec.map (CommRingCat.ofHom (algebraMap
-          (IsLocalRing.ResidueField ↥(etaleLocalRing B S hS s)) s.residueField))),
-      geometricFibreToStrictHenselizationBaseChange B hS f s =
+          (IsLocalRing.ResidueField ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) s.residueField))),
+      AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s =
         e.hom ≫ pullback.fst _ _ ≫ closedFibreInclusion _ _ := by
   have hc := specMap_algebraMap_comp_residueFieldPoint B hS s
-  have h₁ : IsPullback (geometricFibreToStrictHenselizationBaseChange B hS f s)
-      (geometricFibreToPoint f s) (strictHenselizationBaseChangeToStrictHenselization B hS f s)
+  have h₁ : IsPullback (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)
+      (AlgebraicGeometry.geometricFibreToPoint f s) (AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s)
       (Spec.map (CommRingCat.ofHom (algebraMap
-        (IsLocalRing.ResidueField ↥(etaleLocalRing B S hS s)) s.residueField)) ≫
-        residueFieldPoint ↥(etaleLocalRing B S hS s)) := by
+        (IsLocalRing.ResidueField ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) s.residueField)) ≫
+        residueFieldPoint ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) := by
     refine IsPullback.of_right ?_ ?_
-      (IsPullback.of_hasPullback f (strictHenselizationToBase B S hS s))
-    · rw [geometricFibreToStrictHenselizationBaseChange_comp_toSource, hc,
-        geometricPointToStrictHenselization_comp]
+      (IsPullback.of_hasPullback f (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+    · rw [AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource, hc,
+        AlgebraicGeometry.geometricPointToStrictHenselization_comp]
       exact IsPullback.of_hasPullback f s.hom
     · rw [hc]
       exact pullback.lift_snd _ _ _
-  have h₂ := (IsPullback.of_hasPullback (closedFibreProjection ↥(etaleLocalRing B S hS s)
-      (strictHenselizationBaseChangeToStrictHenselization B hS f s))
+  have h₂ := (IsPullback.of_hasPullback (closedFibreProjection ↥(AlgebraicGeometry.etaleLocalRing B S hS s)
+      (AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s))
       (Spec.map (CommRingCat.ofHom (algebraMap
-        (IsLocalRing.ResidueField ↥(etaleLocalRing B S hS s)) s.residueField)))).paste_horiz
-    (IsPullback.of_hasPullback (strictHenselizationBaseChangeToStrictHenselization B hS f s)
-      (residueFieldPoint ↥(etaleLocalRing B S hS s)))
+        (IsLocalRing.ResidueField ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) s.residueField)))).paste_horiz
+    (IsPullback.of_hasPullback (AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s)
+      (residueFieldPoint ↥(AlgebraicGeometry.etaleLocalRing B S hS s)))
   exact ⟨h₁.isoIsPullback _ _ h₂, (h₁.isoIsPullback_hom_fst _ _ h₂).symm⟩
 
 /-- **Sections over the geometric fibre extend to the base change to the strict
@@ -330,17 +330,17 @@ the closed fibre is bijective by Stacks 0A3S, the base change of the separably c
 field `κ(R)` is bijective on sections by Stacks 0A3I, and an isomorphism of schemes is bijective
 on sections. -/
 public theorem surjective_relativeGlobalSectionsMap_geometricFibre_of_isProper
-    [IsProper f] (s : GeometricPoint S)
+    [IsProper f] (s : AlgebraicGeometry.GeometricPoint S)
     (H : Sheaf (Scheme.smallEtaleTopology X) (Type (max (u + 1) v))) :
     Function.Surjective (relativeGlobalSectionsMap.{u, v}
-      (strictHenselizationBaseChangeToSource B hS f s)
-      (geometricFibreToStrictHenselizationBaseChange B hS f s)
-      (geometricFibreToSource f s)
-      (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s).symm H) := by
+      (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)
+      (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)
+      (AlgebraicGeometry.geometricFibreToSource f s)
+      (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s).symm H) := by
   obtain ⟨e, he⟩ := exists_iso_geometricFibreToStrictHenselizationBaseChange B hS f s
-  let A := ↥(etaleLocalRing B S hS s)
-  let h := strictHenselizationBaseChangeToStrictHenselization B hS f s
-  let G := (smallEtaleInverseImage.{u, v} (strictHenselizationBaseChangeToSource B hS f s)).obj H
+  let A := ↥(AlgebraicGeometry.etaleLocalRing B S hS s)
+  let h := AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s
+  let G := (smallEtaleInverseImage.{u, v} (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj H
   let a := pullback.fst (closedFibreProjection A h)
     (Spec.map (CommRingCat.ofHom (algebraMap (IsLocalRing.ResidueField A) s.residueField)))
   have hb : Function.Surjective (etaleGlobalPullback.{u, v} (closedFibreInclusion A h) G) :=

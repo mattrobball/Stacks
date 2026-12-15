@@ -32,6 +32,7 @@ the argument.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -67,7 +68,7 @@ theorem Set.Infinite.exists_isIrreducible_infinite_inter_closedPoints [Noetheria
     exact hinf (hSU ▸ h𝒮fin.sUnion fun C hC ↦ h C hC)
   obtain ⟨C, hC𝒮, hCinf⟩ := hex
   exact ⟨C, hSU ▸ Set.subset_sUnion_of_mem hC𝒮, h𝒮closed C hC𝒮, h𝒮irr C hC𝒮,
-    hCinf.infinite_inter_closedPoints (h𝒮closed C hC𝒮)⟩
+    (infinite_inter_closedPoints (hinf := hCinf) (h𝒮closed C hC𝒮))⟩
 
 /-- **Two distinct closed points of one irreducible closed piece of an infinite closed subset
 of a Noetherian Jacobson space.**  This is the shape in which the extraction step of
@@ -77,8 +78,9 @@ theorem Set.Infinite.exists_pair_ne_mem_closedPoints_of_isClosed [NoetherianSpac
     ∃ (C : Set α) (x y : α), C ⊆ S ∧ IsClosed C ∧ IsIrreducible C ∧
       x ∈ C ∧ y ∈ C ∧ IsClosed {x} ∧ IsClosed {y} ∧ x ≠ y := by
   obtain ⟨C, hCS, hCclosed, hCirr, hCinf⟩ :=
-    hinf.exists_isIrreducible_infinite_inter_closedPoints hS
+    (exists_isIrreducible_infinite_inter_closedPoints (hinf := hinf) hS)
   obtain ⟨x, hx, y, hy, hxy⟩ := hCinf.nontrivial
   exact ⟨C, x, y, hCS, hCclosed, hCirr, hx.1, hy.1, hx.2, hy.2, hxy⟩
 
 end
+end Stacks

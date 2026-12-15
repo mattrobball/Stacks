@@ -36,6 +36,7 @@ public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 variable {R : Type u} [CommRing R]
@@ -463,3 +464,4 @@ theorem proj_isLocalizedModule (D : ModuleGluingData ι f) (i : ι) :
     exact ⟨s, sub_eq_zero.mp (by simpa [Submonoid.smul_def, smul_sub] using hs)⟩
 
 end ModuleGluingData
+end Stacks

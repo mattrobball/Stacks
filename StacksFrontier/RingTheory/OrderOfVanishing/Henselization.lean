@@ -26,16 +26,18 @@ sends nonzerodivisors to nonzerodivisors and `length_R(R/xR) = length_{Rh}(Rh/x 
 * [Stacks Project, Tag 02MD](https://stacks.math.columbia.edu/tag/02MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct nonZeroDivisors
 
 namespace IsLocalRing.IsHenselization
+open scoped _root_.IsLocalRing
 
 /-- The structure map of a henselization is flat, so multiplication by a nonzerodivisor of the
 base stays injective after the base change: `R⁰` lands in `Rh⁰`. -/
 theorem algebraMap_mem_nonZeroDivisors {R : Type*} [CommRing R] [IsLocalRing R]
-    (L : Type*) [Field L] [Algebra (ResidueField R) L]
+    (L : Type*) [Field L] [Algebra (IsLocalRing.ResidueField R) L]
     {Rh : Type*} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [IsHenselization R L Rh]
     {x : R} (hx : x ∈ R⁰) : algebraMap R Rh x ∈ Rh⁰ := by
   have : Module.Flat R Rh := flat (L := L)
@@ -47,7 +49,7 @@ theorem algebraMap_mem_nonZeroDivisors {R : Type*} [CommRing R] [IsLocalRing R]
 local ring `R`, the quotient `Rh / x Rh` is the base change of `R / xR`, and the base change
 along the structure map preserves lengths, so `ord_{Rh}(x) = ord_R(x)`. -/
 theorem ord_algebraMap {R : Type*} [CommRing R] [IsLocalRing R]
-    (L : Type*) [Field L] [Algebra (ResidueField R) L]
+    (L : Type*) [Field L] [Algebra (IsLocalRing.ResidueField R) L]
     {Rh : Type*} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [IsHenselization R L Rh]
     (x : R) : Ring.ord Rh (algebraMap R Rh x) = Ring.ord R x := by
   have hspan : Ideal.span {algebraMap R Rh x} = Ideal.map (algebraMap R Rh) (Ideal.span {x}) := by
@@ -63,3 +65,4 @@ theorem ord_algebraMap {R : Type*} [CommRing R] [IsLocalRing R]
 end IsLocalRing.IsHenselization
 
 end
+end Stacks

@@ -20,11 +20,13 @@ into a `B`-module which exhibits `N` as `B ⊗_A M`. Then the images of the gene
   relations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 variable {A B M N : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [Module B N] [IsScalarTower A B N]
@@ -94,3 +96,4 @@ theorem exists_coeffs_of_bijective_liftBaseChange (b : Fin n → B)
 end Module
 
 end
+end Stacks

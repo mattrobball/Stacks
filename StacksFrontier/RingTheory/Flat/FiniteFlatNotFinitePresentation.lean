@@ -63,6 +63,7 @@ that hypothesis is meant to be supplied by.
 * [Stacks Project, Tag 05IL](https://stacks.math.columbia.edu/tag/05IL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -126,6 +127,7 @@ theorem Ideal.not_fg_finiteSupport (α : Type u) (R : Type v) [CommRing R] [Infi
 /-! ### A finite flat module need not be finitely presented -/
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A quotient of a ring by an ideal which is not finitely generated is not a finitely presented
 module.** Finite presentation of `R ⧸ I` would force the kernel of `R → R ⧸ I`, which is `I`, to
@@ -215,3 +217,4 @@ theorem not_forall_finitePresentation_mvPolynomial_of_finite_of_flat :
 end Module
 
 end
+end Stacks

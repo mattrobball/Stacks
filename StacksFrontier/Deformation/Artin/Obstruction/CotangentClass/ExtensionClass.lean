@@ -25,10 +25,11 @@ pushout algebra, and the extension class of a thickening computed from an arbitr
 presentation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -123,7 +124,7 @@ public theorem infinitesimalLift_comp_infinitesimalBaseMap (P : Algebra.Generato
       (algebraMap Λ P.Ring r) = f r := fun r => by simp
   exact RingHom.ext fun r => h r
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- **The morphism `(x, A' → A) → (x, P/J² → A)` of square-zero thickenings** attached to a
@@ -228,9 +229,9 @@ end DerivedTensorTriangle
 section ObstructionVanishing
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A] {ι : Type u}
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 
 /-- A square-zero thickening over the affine open of the base whose surjection admits a
@@ -510,7 +511,7 @@ public theorem derivedNaiveCotangentComplexIso_hom_comp_cotangentExtensionClass
       · exact (HomologicalComplex.isZero_double_X _ upIntRelNegOneZero i hi
           hi0).eq_of_src _ _
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- `Algebra.Extension.toKaehler` is natural in the presentation: composing the induced map
 on cotangent spaces along a morphism of presentations with the target's `toKaehler` recovers
 the source's `toKaehler`. This is what makes the comparison with an arbitrary presentation
@@ -590,3 +591,4 @@ end ExtensionClassPresentation
 end Deformation.Artin
 
 end
+end Stacks

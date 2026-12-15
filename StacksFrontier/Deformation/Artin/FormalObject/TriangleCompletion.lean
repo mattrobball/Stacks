@@ -46,9 +46,10 @@ pairwise, so an idempotent vanishing on one of them vanishes on all, hence is ni
 * [Stacks Project, Tag 07NV](https://stacks.math.columbia.edu/tag/07NV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.MvPolynomial
 
 universe u
 
@@ -145,7 +146,7 @@ variable (K : Type u) [Field K]
 
 /-- An element of a principal ideal vanishes at every point where the generator does. -/
 theorem eval_eq_zero_of_mem_span_singleton {p g : MvPolynomial (Fin 2) K} (v : Fin 2 → K)
-    (hp : eval v p = 0) (hg : g ∈ Ideal.span {p}) : eval v g = 0 := by
+    (hp : _root_.MvPolynomial.eval v p = 0) (hg : g ∈ Ideal.span {p}) : _root_.MvPolynomial.eval v g = 0 := by
   obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 hg
   simp [hp]
 
@@ -308,3 +309,4 @@ end Triangle
 end Deformation.Artin
 
 end
+end Stacks

@@ -58,7 +58,7 @@ formalized in this file.
 
 universe w
 
-open AssociatedGraded
+open _root_.Stacks.AssociatedGraded
 
 namespace Stacks.ConormalApproximation
 

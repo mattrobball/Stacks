@@ -126,7 +126,7 @@ noncomputable section
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 /-! ### Restriction of scalars along an identity -/
 
@@ -241,7 +241,7 @@ complex of `𝒪_X` over `(g ∘ f)⁻¹𝒪_Z` is the naive cotangent complex o
 inverse image `f⁻¹g⁻¹𝒪_Z`: the comparison of base rings is an isomorphism compatible with the
 two structure maps, so Stacks 08TX for a square of isomorphisms applies. -/
 noncomputable def naiveCotangentComplexCompIso :
-    RingedSpace.naiveCotangentComplex (f ≫ g) ≅
+    AlgebraicGeometry.RingedSpace.naiveCotangentComplex (f ≫ g) ≅
       naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology X.carrier)
         (inverseImageBaseRing f g) X.sheaf
         (inverseImageFirstRingMap f g ≫ ringedSpaceStructureMap f) :=
@@ -258,11 +258,11 @@ presented as the composite of `F` and `G`.  Taking the composite as an argument 
 equation is what lets the identification be used on the naive cotangent complex of a morphism of
 schemes without unfolding the composition of schemes at every occurrence. -/
 noncomputable def naiveCotangentComplexCompIsoOfEq (h : X ⟶ Z) (hh : h = f ≫ g) :
-    RingedSpace.naiveCotangentComplex h ≅
+    AlgebraicGeometry.RingedSpace.naiveCotangentComplex h ≅
       naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology X.carrier)
         (inverseImageBaseRing f g) X.sheaf
         (inverseImageFirstRingMap f g ≫ ringedSpaceStructureMap f) :=
-  eqToIso (congrArg RingedSpace.naiveCotangentComplex hh) ≪≫ naiveCotangentComplexCompIso f g
+  eqToIso (congrArg AlgebraicGeometry.RingedSpace.naiveCotangentComplex hh) ≪≫ naiveCotangentComplexCompIso f g
 
 end RingedSpace
 
@@ -329,7 +329,7 @@ noncomputable abbrev iteratedRelativeMap :=
 morphisms of schemes: `Stacks.SheafOfModules.naiveCotangentComplexCompIso` of the underlying
 morphisms of ringed spaces, read on the naive cotangent complex of `f ≫ g`. -/
 noncomputable def totalCompIso :
-    Scheme.naiveCotangentComplex (f ≫ g) ≅
+    AlgebraicGeometry.Scheme.naiveCotangentComplex (f ≫ g) ≅
       naiveCotangentComplex.{u, u, u, u}
         (Opens.grothendieckTopology X.toRingedSpace.carrier)
         (inverseImageBaseRing (ringedSpaceHom f) (ringedSpaceHom g)) X.toRingedSpace.sheaf
@@ -344,7 +344,7 @@ ringed spaces, read on `NL_{X/Z} = NL_{f ≫ g}` through `totalCompIso`. -/
 @[stacks 0E44 "the canonical map f^*NL_{Y/Z} -> NL_{X/Z}, the chain map inducing the first \
 and fourth arrows of the six term sequence"]
 noncomputable def pullbackToTotalMap :
-    pullbackNaiveCotangentComplex f g ⟶ Scheme.naiveCotangentComplex (f ≫ g) :=
+    pullbackNaiveCotangentComplex f g ⟶ AlgebraicGeometry.Scheme.naiveCotangentComplex (f ≫ g) :=
   iteratedPullbackMap f g ≫ (totalCompIso f g).inv
 
 /-- **Stacks 0E44, the third arrow.**  The canonical map `NL_{X/Z} ⟶ NL_{X/Y}` of a pair of
@@ -352,7 +352,7 @@ composable morphisms of schemes. -/
 @[stacks 0E44 "the canonical map NL_{X/Z} -> NL_{X/Y}, the chain map inducing the second \
 and fifth arrows of the six term sequence"]
 noncomputable def totalToRelativeMap :
-    Scheme.naiveCotangentComplex (f ≫ g) ⟶ Scheme.naiveCotangentComplex f :=
+    AlgebraicGeometry.Scheme.naiveCotangentComplex (f ≫ g) ⟶ AlgebraicGeometry.Scheme.naiveCotangentComplex f :=
   (totalCompIso f g).hom ≫ iteratedRelativeMap f g
 
 /-- The identification of the cohomology sheaves of `NL_{X/Z}` with those of its iterated
@@ -442,7 +442,7 @@ Stacks 0E1Z of the underlying morphisms of ringed spaces. -/
 @[stacks 0E44 "the connecting map H^{-1}(NL_{X/Y}) -> H^0(f^*NL_{Y/Z}), the third arrow of \
 the six term sequence"]
 noncomputable def jacobiZariskiConnecting :
-    (Scheme.naiveCotangentComplex f).homology (-1) ⟶
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1) ⟶
       (pullbackNaiveCotangentComplex f g).homology 0 :=
   ringedSpaceJacobiZariskiConnecting (ringedSpaceHom f) (ringedSpaceHom g)
 
@@ -526,9 +526,9 @@ noncomputable def pullbackComplexIso :
     pullbackNaiveCotangentComplex f g ≅ modulePullbackNaiveCotangentComplex f g :=
   HomologicalComplex.Hom.isoOfComponents
     (fun i => ((RingedSpaceModuleAdjunction.modulePullbackIsoTwoStep (ringedSpaceHom f)).app
-      ((Scheme.naiveCotangentComplex g).X i)).symm)
+      ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).X i)).symm)
     (fun i j _ => ((RingedSpaceModuleAdjunction.modulePullbackIsoTwoStep
-      (ringedSpaceHom f)).inv.naturality ((Scheme.naiveCotangentComplex g).d i j)).symm)
+      (ringedSpaceHom f)).inv.naturality ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d i j)).symm)
 
 /-- **Stacks 0E44, the fourth term.**  The degree `0` cohomology sheaf of `f^*NL_{Y/Z}` is
 `f^*Ω_{Y/Z}`.
@@ -545,7 +545,7 @@ inverse-image-then-extend-scalars model of the pullback, the model the first fou
 written over"]
 noncomputable def pullbackHomologyZeroIso :
     (pullbackNaiveCotangentComplex f g).homology 0 ≅
-      (Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials g) :=
+      (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) :=
   homologyIsoOfComplexIso (pullbackComplexIso f g) 0 ≪≫
     modulePullbackNaiveCotangentComplexHomologyZeroIso f g
 
@@ -554,8 +554,8 @@ map of the six term sequence, read through the identification of its target `H^0
 with `f^*Ω_{Y/Z}`. -/
 @[stacks 0E44 "the connecting map with its target written as f^*Omega_{Y/Z}"]
 noncomputable def connectingDifferentials :
-    (Scheme.naiveCotangentComplex f).homology (-1) ⟶
-      (Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials g) :=
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1) ⟶
+      (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) :=
   jacobiZariskiConnecting f g ≫ (pullbackHomologyZeroIso f g).hom
 
 /-- **Stacks 0E44, exactness at `H^0(f^*NL_{Y/Z})`.**  For morphisms of schemes `f : X ⟶ Y` and

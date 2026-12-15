@@ -63,6 +63,7 @@ through one stage of the system, which is the hypothesis of the criterion
 * [Stacks Project, Tag 05LX](https://stacks.math.columbia.edu/tag/05LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -70,22 +71,23 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks 05LX.** A functor on schemes over `S` is *limit preserving* when for every
 cofiltered inverse system `{T_i}` of affine schemes over `S` with limit `T` the canonical map
 `colim_i F(T_i) → F(T)` is bijective. -/
 @[stacks 05LX "limit preserving functors", sga "3 XI 3.2" "definition of (*)"]
-def IsLimitPreserving (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v) : Prop :=
+def IsLimitPreserving (S : AlgebraicGeometry.Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v) : Prop :=
   ∀ (I : Type u) [Category.{u} I] [IsCofiltered I] (D : I ⥤ Over S),
-    (∀ i, IsAffine (D.obj i).left) → PreservesColimit D.op F
+    (∀ i, AlgebraicGeometry.IsAffine (D.obj i).left) → PreservesColimit D.op F
 
 /-- The functor of points of a scheme locally of finite presentation over `S` is limit
 preserving. -/
-theorem isLimitPreserving_yoneda_of_locallyOfFinitePresentation {S : Scheme.{u}} (X : Over S)
-    [LocallyOfFinitePresentation X.hom] : IsLimitPreserving S (yoneda.obj X) := by
+theorem isLimitPreserving_yoneda_of_locallyOfFinitePresentation {S : AlgebraicGeometry.Scheme.{u}} (X : Over S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation X.hom] : IsLimitPreserving S (yoneda.obj X) := by
   intro I _ _ D hD
-  have : ∀ i, IsAffine (D.obj i).left := hD
-  have : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f).left := fun _ => inferInstance
+  have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i).left := hD
+  have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f).left := fun _ => inferInstance
   have : ∀ i : I, CompactSpace (D.obj i).left := fun _ => inferInstance
   have : ∀ i : I, QuasiSeparatedSpace (D.obj i).left := fun _ => inferInstance
   infer_instance
@@ -93,9 +95,9 @@ theorem isLimitPreserving_yoneda_of_locallyOfFinitePresentation {S : Scheme.{u}}
 /-- A morphism to `X` out of the limit of a cofiltered inverse system of affine schemes over `S`
 factors through some member of the system, as soon as the functor of points of `X` is limit
 preserving: a filtered colimit of sets is the union of the images of its legs. -/
-theorem exists_comp_eq_of_isLimitPreserving {S : Scheme.{u}} {X : Over S}
+theorem exists_comp_eq_of_isLimitPreserving {S : AlgebraicGeometry.Scheme.{u}} {X : Over S}
     (H : IsLimitPreserving S (yoneda.obj X)) {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Over S) (c : Cone D) (hc : IsLimit c) (hD : ∀ i, IsAffine (D.obj i).left)
+    (D : I ⥤ Over S) (c : Cone D) (hc : IsLimit c) (hD : ∀ i, AlgebraicGeometry.IsAffine (D.obj i).left)
     (g : c.pt ⟶ X) : ∃ (i : I) (gᵢ : D.obj i ⟶ X), c.π.app i ≫ gᵢ = g := by
   obtain ⟨hcol⟩ := (H I D hD).preserves hc.op
   obtain ⟨j, y, hy⟩ := Types.jointly_surjective_of_isColimit hcol g
@@ -106,11 +108,11 @@ locally of finite presentation over `S` if and only if its functor of points
 `h_X = Mor_S(-, X)` is limit preserving. -/
 @[stacks 05LX "locally of finite presentation iff the functor of points is limit preserving",
   sga "3 XI 3.2" "representable case"]
-theorem locallyOfFinitePresentation_iff_isLimitPreserving_yoneda {X S : Scheme.{u}} (f : X ⟶ S) :
-    LocallyOfFinitePresentation f ↔ IsLimitPreserving S (yoneda.obj (Over.mk f)) := by
+theorem locallyOfFinitePresentation_iff_isLimitPreserving_yoneda {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.LocallyOfFinitePresentation f ↔ IsLimitPreserving S (yoneda.obj (Over.mk f)) := by
   refine ⟨fun hf => ?_, fun H => locallyOfFinitePresentation_of_affineLimit_surjective f
     fun _ _ _ D c hc hD g => exists_comp_eq_of_isLimitPreserving H D c hc hD g⟩
-  have : LocallyOfFinitePresentation (Over.mk f).hom := hf
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Over.mk f).hom := hf
   exact isLimitPreserving_yoneda_of_locallyOfFinitePresentation (Over.mk f)
 
 add_to_stacks 01ZC "parts (1) and (2), with the inverse systems indexed by cofiltered categories
@@ -121,9 +123,9 @@ rather than by directed sets"
 cofiltered inverse system `{T_i}` of quasi-compact and quasi-separated schemes over `S` whose
 transition morphisms are affine, with limit `T`, the canonical map `colim_i F(T_i) → F(T)` is
 bijective. -/
-def IsLimitPreservingOnAffineTransitions (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v) : Prop :=
+def IsLimitPreservingOnAffineTransitions (S : AlgebraicGeometry.Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v) : Prop :=
   ∀ (I : Type u) [Category.{u} I] [IsCofiltered I] (D : I ⥤ Over S),
-    (∀ (i j : I) (g : i ⟶ j), IsAffineHom (D.map g).left) →
+    (∀ (i j : I) (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g).left) →
     (∀ i, CompactSpace (D.obj i).left) →
     (∀ i, QuasiSeparatedSpace (D.obj i).left) →
       PreservesColimit D.op F
@@ -137,20 +139,20 @@ The same characterization with the inverse systems restricted to affine schemes 
 @[stacks 01ZC "parts (1) and (3), with the inverse systems indexed by cofiltered categories
 rather than by directed sets", ega "IV 8.14.2" "a ⇔ b"]
 theorem locallyOfFinitePresentation_iff_isLimitPreservingOnAffineTransitions
-    {X S : Scheme.{u}} (f : X ⟶ S) :
-    LocallyOfFinitePresentation f ↔
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.LocallyOfFinitePresentation f ↔
       IsLimitPreservingOnAffineTransitions S (yoneda.obj (Over.mk f)) := by
   constructor
   · intro hf I _ _ D hAff hQC hQS
-    have : LocallyOfFinitePresentation (Over.mk f).hom := hf
-    have : ∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g).left := fun g => hAff _ _ g
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (Over.mk f).hom := hf
+    have : ∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g).left := fun g => hAff _ _ g
     have : ∀ i : I, CompactSpace (D.obj i).left := hQC
     have : ∀ i : I, QuasiSeparatedSpace (D.obj i).left := hQS
     infer_instance
   · intro H
     refine (locallyOfFinitePresentation_iff_isLimitPreserving_yoneda f).2 ?_
     intro I _ _ D hD
-    have : ∀ i, IsAffine (D.obj i).left := hD
+    have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i).left := hD
     exact H I D (fun _ _ _ => inferInstance) (fun _ => inferInstance) (fun _ => inferInstance)
 
 /-- **Stacks 01ZC.** For a morphism of schemes `f : X ⟶ S` the following are equivalent:
@@ -174,13 +176,13 @@ the directed forms by specializing them along `Λᵒᵖ`, and the directed form 
 implies condition (1) by the directed criterion
 `AlgebraicGeometry.locallyOfFinitePresentation_of_directedAffineLimit_surjective`. -/
 @[stacks 01ZC, ega "IV 17.3.2" "more general", sga "3 XI 3.2" "partial"]
-theorem locallyOfFinitePresentation_tfae_directed {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem locallyOfFinitePresentation_tfae_directed {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     List.TFAE
-      [ LocallyOfFinitePresentation f,
+      [ AlgebraicGeometry.LocallyOfFinitePresentation f,
         ∀ (Λ : Type u) [Preorder Λ] [Nonempty Λ] [IsDirectedOrder Λ] (D : Λᵒᵖ ⥤ Over S),
-          (∀ i, IsAffine (D.obj i).left) → PreservesColimit D.op (yoneda.obj (Over.mk f)),
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i).left) → PreservesColimit D.op (yoneda.obj (Over.mk f)),
         ∀ (Λ : Type u) [Preorder Λ] [Nonempty Λ] [IsDirectedOrder Λ] (D : Λᵒᵖ ⥤ Over S),
-          (∀ (i j : Λᵒᵖ) (g : i ⟶ j), IsAffineHom (D.map g).left) →
+          (∀ (i j : Λᵒᵖ) (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g).left) →
           (∀ i, CompactSpace (D.obj i).left) →
           (∀ i, QuasiSeparatedSpace (D.obj i).left) →
             PreservesColimit D.op (yoneda.obj (Over.mk f)) ] := by
@@ -189,7 +191,7 @@ theorem locallyOfFinitePresentation_tfae_directed {X S : Scheme.{u}} (f : X ⟶ 
       hAff hQC hQS
   tfae_have 3 → 2 := by
     intro H Λ _ _ _ D hD
-    have : ∀ i, IsAffine (D.obj i).left := hD
+    have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i).left := hD
     exact H Λ D (fun _ _ _ => inferInstance) (fun _ => inferInstance) (fun _ => inferInstance)
   tfae_have 2 → 1 := fun H =>
     locallyOfFinitePresentation_of_directedAffineLimit_surjective f fun Λ _ _ _ D c hc hD g => by
@@ -201,3 +203,4 @@ theorem locallyOfFinitePresentation_tfae_directed {X S : Scheme.{u}} (f : X ⟶ 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -113,7 +113,7 @@ of `K_0(Vect(X))` into commutative groups.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -520,7 +520,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Scheme.{u}} (sX : X 
   (hcentral : ∀ E : Y.Modules, IsCentralSeries C G (g ≫ sX) hiso (D.ch E))
   (DZ : GradedTotalChernClassSeries C G (pullback.fst g g ≫ (g ≫ sX))
     (chowCohomologyGradedProductRule hiso) (chowCohomologySeriesOne hiso))
-  (hcentralZ : ∀ E : (pullback g g).Modules,
+  (hcentralZ : ∀ E : (Limits.pullback g g).Modules,
     IsCentralSeries C G (pullback.fst g g ≫ (g ≫ sX)) hiso (DZ.ch E))
   (pbChfst : ∀ E : Y.Modules,
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
@@ -533,16 +533,16 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Scheme.{u}} (sX : X 
             (selfPullbackSnd_comp_structureMorphism_eq C sX g).symm DZ).ch
           ((Scheme.Modules.pullback (pullback.snd g g)).obj E) i)
   (pKfst pKsnd : AlgebraicGeometry.VectorBundleKZero Y →+*
-    AlgebraicGeometry.VectorBundleKZero (pullback g g))
+    AlgebraicGeometry.VectorBundleKZero (Limits.pullback g g))
   (pKClassOffst : ∀ E : Y.Modules,
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
       pKfst (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-        = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+        = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
           ((Scheme.Modules.pullback (pullback.fst g g)).obj E))
   (pKClassOfsnd : ∀ E : Y.Modules,
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
       pKsnd (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-        = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+        = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
           ((Scheme.Modules.pullback (pullback.snd g g)).obj E))
 
 include pbChfst pbChsnd pKClassOffst pKClassOfsnd in
@@ -569,7 +569,7 @@ theorem chowCohomologyRestriction_centralTotalChernClassComplex_eq
             (ComplexShape.up ℤ)).obj P) a k).val p) :
     chowCohomologyRestriction C G (g ≫ sX) (pullback.fst g g) (p : ℤ) hgys
         ((centralTotalChernClassComplex C G (g ≫ sX) hiso D hcentral P a k).val p)
-      = bivariantClassCongrBase C G (𝟙 (pullback g g))
+      = bivariantClassCongrBase C G (𝟙 (Limits.pullback g g))
         (selfPullbackSnd_comp_structureMorphism_eq C sX g)
         (selfPullbackSnd_comp_structureMorphism_eq C sX g) (hv := Category.id_comp _)
         (hv' := Category.id_comp _) (p : ℤ)
@@ -589,7 +589,7 @@ theorem chowCohomologyRestriction_centralTotalChernClassComplex_eq
   exact hPP
 
 variable (hgysP : G.IsNaturalUnderProperPushforward)
-  (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : IsEnvelope g)
+  (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : AlgebraicGeometry.IsEnvelope g)
 
 include hgysP hgysC hgE pbChfst pbChsnd pKClassOffst pKClassOfsnd in
 /-- **Stacks 0GUD, existence for the total Chern class, with no commutativity hypothesis.** Let

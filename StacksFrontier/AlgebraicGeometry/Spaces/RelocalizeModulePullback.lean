@@ -28,44 +28,46 @@ correspond under the equivalences `Mod(𝒪_Y) ≌ Mod(𝒪_{Λ Y})` and `Mod(�
   correspond, `φ^* ⋙ E_Y ≅ E_Z ⋙ (Λ φ)^*`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- The lower-shriek extension of an algebraic space over `T` to `S`. -/
 noncomputable abbrev relocalizeSpace (Y : AlgebraicSpaces B T hT) : AlgebraicSpaces B S hS :=
-  ⟨(OverShriek.relocalizePresheafFunctor g).obj Y.obj,
+  ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y.obj,
       isAlgebraicSpace_relocalize' B hT hS g Y.obj Y.property⟩
 
 /-- The lower-shriek extension of a morphism of algebraic spaces over `T` to `S`. -/
 noncomputable abbrev relocalizeHom {Y Z : AlgebraicSpaces B T hT} (φ : Y ⟶ Z) :
     relocalizeSpace B hT hS g Y ⟶ relocalizeSpace B hT hS g Z :=
-  ObjectProperty.homMk ((OverShriek.relocalizePresheafFunctor g).map φ.hom)
+  ObjectProperty.homMk ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map φ.hom)
 
 /-- The lower-shriek extension of a representable morphism is representable. -/
 theorem relativelyRepresentable_relocalizeHom {Y Z : AlgebraicSpaces B T hT} (φ : Y ⟶ Z)
     (hφ : yoneda.relativelyRepresentable φ.hom) :
     yoneda.relativelyRepresentable (relocalizeHom B hT hS g φ).hom :=
-  (OverShriek.presheaf_map_relocalize g (P₁ := ⊤) (P₂ := ⊤) (fun _ _ => trivial)
+  (CategoryTheory.OverShriek.presheaf_map_relocalize g (P₁ := ⊤) (P₂ := ⊤) (fun _ _ => trivial)
     ⟨hφ, fun _ _ _ _ _ _ => trivial⟩).rep
 
 /-- The chart of `Λ X` attached to a chart of `X` is `Λ` of the chart read through
 `h_{j U} ≅ Λ h_U`. -/
 theorem relocalizeChart_hom_eq (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
     (A : CostructuredArrow yoneda X) :
-    yonedaEquiv.symm (OverShriek.relocalizeChartSection g X A) =
-      (OverShriek.relocalizeYonedaIso g).inv.app A.left ≫
-        (OverShriek.relocalizePresheafFunctor g).map A.hom := by
-  rw [OverShriek.relocalizeChart_hom, ← OverShriek.relocalizeYonedaFactorIso_hom]
+    yonedaEquiv.symm (CategoryTheory.OverShriek.relocalizeChartSection g X A) =
+      (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app A.left ≫
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map A.hom := by
+  rw [CategoryTheory.OverShriek.relocalizeChart_hom, ← CategoryTheory.OverShriek.relocalizeYonedaFactorIso_hom]
   congr 1
 
 variable {Y Z : AlgebraicSpaces B T hT} (φ : Y ⟶ Z) (hφ : yoneda.relativelyRepresentable φ.hom)
@@ -74,17 +76,17 @@ variable {Y Z : AlgebraicSpaces B T hT} (φ : Y ⟶ Z) (hφ : yoneda.relativelyR
 corners: a base change of `Λ φ` along the chart of `Λ Z` attached to `V`. -/
 theorem isPullback_relocalize_baseChange (V : SmallEtale B T hT Z.obj) :
     IsPullback
-      ((OverShriek.relocalizeYonedaIso g).inv.app (hφ.pullback V.obj.hom) ≫
-        (OverShriek.relocalizePresheafFunctor g).map (hφ.fst V.obj.hom))
+      ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app (hφ.pullback V.obj.hom) ≫
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (hφ.fst V.obj.hom))
       (yoneda.map ((Over.map g).map (hφ.snd V.obj.hom)))
       (relocalizeHom B hT hS g φ).hom
-      ((OverShriek.relocalizeYonedaIso g).inv.app V.obj.left ≫
-        (OverShriek.relocalizePresheafFunctor g).map V.obj.hom) := by
-  refine ((hφ.isPullback V.obj.hom).map (OverShriek.relocalizePresheafFunctor g)).of_iso
-    ((OverShriek.relocalizeYonedaIso g).app _) (Iso.refl _)
-    ((OverShriek.relocalizeYonedaIso g).app _) (Iso.refl _) ?_ ?_ ?_ ?_
+      ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app V.obj.left ≫
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map V.obj.hom) := by
+  refine ((hφ.isPullback V.obj.hom).map (CategoryTheory.OverShriek.relocalizePresheafFunctor g)).of_iso
+    ((CategoryTheory.OverShriek.relocalizeYonedaIso g).app _) (Iso.refl _)
+    ((CategoryTheory.OverShriek.relocalizeYonedaIso g).app _) (Iso.refl _) ?_ ?_ ?_ ?_
   · simp
-  · exact (OverShriek.relocalizeYonedaIso g).hom.naturality (hφ.snd V.obj.hom)
+  · exact (CategoryTheory.OverShriek.relocalizeYonedaIso g).hom.naturality (hφ.snd V.obj.hom)
   · simp
   · simp
 
@@ -227,8 +229,8 @@ noncomputable def relocalizePushforwardIso :
     SheafOfModules.pushforwardCongr₂ _ (relocalizeBaseChangeIso B hT hS g φ hφ).symm (by
     refine ObjectProperty.hom_ext _ (NatTrans.ext (funext fun U => ?_))
     exact ((forget₂ CommRingCat RingCat).map_comp _ _).symm.trans
-      (congrArg (forget₂ CommRingCat RingCat).map ((Scheme.Γ.map_comp _ _).symm.trans
-        (congrArg Scheme.Γ.map (congrArg Quiver.Hom.op
+      (congrArg (forget₂ CommRingCat RingCat).map ((AlgebraicGeometry.Scheme.Γ.map_comp _ _).symm.trans
+        (congrArg AlgebraicGeometry.Scheme.Γ.map (congrArg Quiver.Hom.op
           (((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
             (congrArg (BigFppfOver.toScheme B S hS).map
               (relocalizeBaseChangeOverIso_inv_snd B hT hS g φ hφ U.unop)))))))) ≪≫
@@ -254,3 +256,4 @@ noncomputable def relocalizeModulePullbackIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

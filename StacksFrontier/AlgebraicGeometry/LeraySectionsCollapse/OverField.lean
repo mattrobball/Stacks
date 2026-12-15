@@ -57,7 +57,7 @@ morphism of schemes `f : X ⟶ S` and an `𝒪_X`-module `F` right acyclic for `
 This is `Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward` with the acyclicity of `F`
 given rather than deduced from the affineness of `f`. -/
 public def cohomologyIsoPushforwardOfRightAcyclic (F : X.Modules)
-    (hF : (AlgebraicGeometry.Scheme.Modules.pushforward f).rightAcyclic F) (n : ℕ) :
+    (hF : (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.Scheme.Modules.pushforward f) F)) (n : ℕ) :
     (ModuleCat.restrictScalars f.appTop.hom).obj
         (((moduleGlobalSections X).rightDerived n).obj F) ≅
       ((moduleGlobalSections S).rightDerived n).obj
@@ -75,11 +75,11 @@ variable (k : Type u) [Field k] {Y Z : Scheme.{u}} (π : Y ⟶ Z)
 /-- **[Stacks, Tag 01F4] (1) over a field.** Let `π : Y ⟶ Z` be a morphism of schemes, `g : Z ⟶
 Spec k` a scheme over a field, and `M` an `𝒪_Y`-module with `R^q π_* M = 0` for every `q > 0`.
 Then `Hⁿ(Y, M) ≅ Hⁿ(Z, π_* M)` as `k`-vector spaces, in every degree. -/
-def cohomologyOverFieldPushforwardIsoOfIsZero (g : Z ⟶ Spec (.of k)) (M : Y.Modules)
+def _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsZero (g : Z ⟶ Spec (.of k)) (M : Y.Modules)
     (hM : ∀ q : ℕ, 0 < q →
-      IsZero (((Scheme.Modules.pushforward π).rightDerivedPlus (q : ℤ)).obj M)) (n : ℕ) :
-    cohomologyOverField k (π ≫ g) M n ≅
-      cohomologyOverField k g ((Scheme.Modules.pushforward π).obj M) n :=
+      IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward π) (q : ℤ))).obj M)) (n : ℕ) :
+    Stacks.AlgebraicGeometry.cohomologyOverField k (π ≫ g) M n ≅
+      Stacks.AlgebraicGeometry.cohomologyOverField k g ((Scheme.Modules.pushforward π).obj M) n :=
   ModuleCat.restrictScalarsComp'App
       ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom
       (π.app (⊤ : Z.Opens)).hom
@@ -87,7 +87,7 @@ def cohomologyOverFieldPushforwardIsoOfIsZero (g : Z ⟶ Spec (.of k)) (M : Y.Mo
       (by
         rw [← CommRingCat.hom_comp]
         refine congrArg CommRingCat.Hom.hom ?_
-        rw [Category.assoc, Scheme.Hom.appLE_comp_top π g (by simp) (by simp)]
+        rw [Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.appLE_comp_top π g (by simp) (by simp)]
         rfl) _ ≪≫
     (ModuleCat.restrictScalars
       ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom).mapIso
@@ -98,13 +98,13 @@ def cohomologyOverFieldPushforwardIsoOfIsZero (g : Z ⟶ Spec (.of k)) (M : Y.Mo
 
 /-- Finite dimensionality of cohomology transports along a direct image whose higher direct
 images vanish. -/
-theorem finiteDimensional_cohomologyOverField_of_pushforward_of_isZero (g : Z ⟶ Spec (.of k))
+theorem _root_.Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_pushforward_of_isZero (g : Z ⟶ Spec (.of k))
     (M : Y.Modules)
     (hM : ∀ q : ℕ, 0 < q →
-      IsZero (((Scheme.Modules.pushforward π).rightDerivedPlus (q : ℤ)).obj M)) (n : ℕ)
-    (h : FiniteDimensional k (cohomologyOverField k (π ≫ g) M n)) :
-    FiniteDimensional k (cohomologyOverField k g ((Scheme.Modules.pushforward π).obj M) n) :=
-  Module.Finite.equiv (cohomologyOverFieldPushforwardIsoOfIsZero k π g M hM n).toLinearEquiv
+      IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward π) (q : ℤ))).obj M)) (n : ℕ)
+    (h : FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k (π ≫ g) M n)) :
+    FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k g ((Scheme.Modules.pushforward π).obj M) n) :=
+  Module.Finite.equiv (Stacks.AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsZero k π g M hM n).toLinearEquiv
 
 end AlgebraicGeometry
 

@@ -23,17 +23,19 @@ spaces `W_k`.
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -51,8 +53,9 @@ theorem hasAdicAlgebraizationOfFormalObjects_of_isLocallyNoetherian {W : FppfShe
 end AlgebraicGeometry.FormalSpace
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
 
 /-- **Stacks 0GI8 reduced to its second step.** In the situation of Stacks 0GH8, compatibility
@@ -70,3 +73,4 @@ theorem hasEffectiveFormalObjects_of_hasCompatibility
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

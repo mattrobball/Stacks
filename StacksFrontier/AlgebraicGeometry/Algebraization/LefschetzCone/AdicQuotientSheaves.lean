@@ -79,43 +79,43 @@ abbrev sectionElt : sectionRing L := DirectSum.of (powSections L) 1 (degreeOneSe
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- The element `sectionElt L s` is homogeneous of degree one. -/
-theorem sectionElt_mem : sectionElt L s ∈ grading L 1 :=
+theorem sectionElt_mem : sectionElt L s ∈ AmpleFiniteAvoidance.grading L 1 :=
   Stacks.ExternalGrading.of_mem_summand _ _
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- The ideal `(f)` of the section ring is homogeneous. -/
 public theorem isHomogeneous_span_sectionElt :
-    (Ideal.span {sectionElt L s}).IsHomogeneous (grading L) :=
+    (Ideal.span {sectionElt L s}).IsHomogeneous (AmpleFiniteAvoidance.grading L) :=
   Ideal.homogeneous_span _ _ (by
     rintro x rfl
     exact ⟨1, sectionElt_mem L s⟩)
 
 /-- The submodule `fᵏ N` of a graded module is homogeneous. -/
-public theorem isHomogeneous_span_pow_smul_top (N : GradedModuleCat.{u, u, u} (grading L))
+public theorem isHomogeneous_span_pow_smul_top (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
     (k : ℕ) :
     (Ideal.span {sectionElt L s} ^ k • (⊤ : Submodule (sectionRing L) N.carrier)).IsHomogeneous
       N.grade :=
-  Submodule.isHomogeneous_smul_top (grading L) N.grade
-    (fun _ _ _ _ ha hx => GradedModuleCat.smul_mem_grade (grading L) N ha hx)
-    ((isHomogeneous_span_sectionElt L s).pow (grading L) _)
+  Submodule.isHomogeneous_smul_top (AmpleFiniteAvoidance.grading L) N.grade
+    (fun _ _ _ _ ha hx => GradedModuleCat.smul_mem_grade (AmpleFiniteAvoidance.grading L) N ha hx)
+    ((Ideal.IsHomogeneous.pow (hJ := (isHomogeneous_span_sectionElt L s)) (AmpleFiniteAvoidance.grading L) _))
 
 /-- The projection `N ⟶ N / fᵏ N` of graded modules. -/
-abbrev powQuotientπ (N : GradedModuleCat.{u, u, u} (grading L)) (k : ℕ) :
-    N ⟶ GradedModuleCat.quotient (grading L) N
+abbrev powQuotientπ (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (k : ℕ) :
+    N ⟶ GradedModuleCat.quotient (AmpleFiniteAvoidance.grading L) N
       (Ideal.span {sectionElt L s} ^ k • (⊤ : Submodule (sectionRing L) N.carrier))
       (isHomogeneous_span_pow_smul_top L s N k) :=
-  GradedModuleCat.quotientπ (grading L) N _ _
+  GradedModuleCat.quotientπ (AmpleFiniteAvoidance.grading L) N _ _
 
 /-- The quotient `N / fᵏ N`, as a graded module. -/
-abbrev powQuotient (N : GradedModuleCat.{u, u, u} (grading L)) (k : ℕ) :
-    GradedModuleCat.{u, u, u} (grading L) :=
-  GradedModuleCat.quotient (grading L) N
+abbrev powQuotient (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (k : ℕ) :
+    GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L) :=
+  GradedModuleCat.quotient (AmpleFiniteAvoidance.grading L) N
     (Ideal.span {sectionElt L s} ^ k • (⊤ : Submodule (sectionRing L) N.carrier))
     (isHomogeneous_span_pow_smul_top L s N k)
 
 /-- **On a chart, `Ñ|_X ⟶ (N / fᵏN)~|_X` kills a section exactly when it is `eᵏ` times a section**,
 `e` the local equation of the zero scheme of `s`. -/
-public theorem map_powQuotientπ_app_eq_zero_iff (N : GradedModuleCat.{u, u, u} (grading L))
+public theorem map_powQuotientπ_app_eq_zero_iff (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
     (k : ℕ) (ch : ConsecutiveChart L) (x : Γ(restrictedTilde L hL N, ch.nv)) :
     ((restrictedTildeFunctor L hL).map (powQuotientπ L s N k)).app ch.nv x = 0 ↔
       ∃ y : Γ(restrictedTilde L hL N, ch.nv), Stacks.SectionRingChartMap.chartRingMap L ch.prod
@@ -150,21 +150,21 @@ public theorem map_powQuotientπ_app_eq_zero_iff (N : GradedModuleCat.{u, u, u} 
 
 /-- **The kernel of `Ñ|_X ⟶ (N / fᵏN)~|_X` is `𝓘ᵏ Ñ|_X`**, `𝓘` the ideal sheaf of the zero scheme
 of `s`. -/
-public theorem ker_eq_idealPowerMultiple (N : GradedModuleCat.{u, u, u} (grading L)) (k : ℕ) :
+public theorem ker_eq_idealPowerMultiple (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (k : ℕ) :
     SheafOfModules.Submodule.ker ((restrictedTildeFunctor L hL).map (powQuotientπ L s N k)) =
-      Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k (restrictedTilde L hL N) := by
+      Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k (restrictedTilde L hL N) := by
   have := isQuasicoherent_restrictedTilde L hL N
   refine submodule_eq_of_isBasis (isBasis_consecutiveChart L hL) fun ch => ?_
-  have hR : (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
+  have hR : (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k
       (restrictedTilde L hL N)).obj (op ch.nv) =
       Ideal.span
         {Stacks.SectionRingChartMap.chartRingMap L ch.prod le_rfl
             ((Stacks.DegreeOneUnitAway.chartRatio ch.cR_mem ch.bR_mem ch.cR_mul_bR
               (sectionElt_mem L s)) ^ k)} •
         (⊤ : Submodule Γ(X, ch.nv) Γ(restrictedTilde L hL N, ch.nv)) := by
-    rw [show (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
+    rw [show (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k
         (restrictedTilde L hL N)).obj (op ch.nv) =
-        (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
+        (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k
           (restrictedTilde L hL N)).toSubmodule.obj (op (ch.affineOpen hL).val) from rfl,
       Stacks.Algebraization.idealPowerMultiple_toSubmodule_obj_affine,
       zeroScheme_ideal_consecutiveChart L hL s ch, Ideal.span_singleton_pow, map_pow]
@@ -174,44 +174,44 @@ public theorem ker_eq_idealPowerMultiple (N : GradedModuleCat.{u, u, u} (grading
     (mem_span_singleton_smul_top_iff _ x).symm
 
 /-- The map `Ñ|_X ⟶ (N / fᵏN)~|_X` is an epimorphism. -/
-public instance epi_map_powQuotientπ (N : GradedModuleCat.{u, u, u} (grading L)) (k : ℕ) :
+public instance epi_map_powQuotientπ (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (k : ℕ) :
     Epi ((restrictedTildeFunctor L hL).map (powQuotientπ L s N k)) := by
   have : Epi ((Stacks.SectionRingProjQuasicoherent.associatedSchemeFunctor L).map
       (powQuotientπ L s N k)) :=
-    epi_map_associatedModuleSheafFunctor (grading L) _ (Submodule.mkQ_surjective _)
+    epi_map_associatedModuleSheafFunctor (AmpleFiniteAvoidance.grading L) _ (Submodule.mkQ_surjective _)
   exact (inferInstance : (Scheme.Modules.restrictFunctor
     (projHomOfIsAmple L hL)).PreservesEpimorphisms).preserves _
 
 /-- **`(N / fᵏN)~|_X ≅ Ñ|_X / 𝓘ᵏ Ñ|_X`**, compatibly with the projections from `Ñ|_X`. -/
-public def powQuotientIso (N : GradedModuleCat.{u, u, u} (grading L)) (k : ℕ) :
+public def powQuotientIso (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (k : ℕ) :
     restrictedTilde L hL (powQuotient L s N k) ≅
-      Stacks.Algebraization.idealPowerQuotient (zeroScheme X L s) k (restrictedTilde L hL N) :=
+      Stacks.Algebraization.idealPowerQuotient (AlgebraicGeometry.zeroScheme X L s) k (restrictedTilde L hL N) :=
   (cokernelIsoOfEqKer _ _ (ker_eq_idealPowerMultiple L hL s N k).symm).symm
 
 /-- The projection `Ñ|_X ⟶ (N / fᵏN)~|_X` followed by `powQuotientIso` is the cokernel projection
 `Ñ|_X ⟶ Ñ|_X / 𝓘ᵏ Ñ|_X`. -/
 @[reassoc]
-public theorem map_powQuotientπ_powQuotientIso_hom (N : GradedModuleCat.{u, u, u} (grading L))
+public theorem map_powQuotientπ_powQuotientIso_hom (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
     (k : ℕ) :
     (restrictedTildeFunctor L hL).map (powQuotientπ L s N k) ≫ (powQuotientIso L hL s N k).hom =
-      cokernel.π (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
+      cokernel.π (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k
         (restrictedTilde L hL N)).ι :=
   (Iso.comp_inv_eq _).2 (cokernelIsoOfEqKer_hom _ _ _).symm
 
 /-- The inverse system `(N / fⁿ⁺¹N)~|_X` of `𝒪_X`-modules. -/
-abbrev adicQuotientSheaves (N : GradedModuleCat.{u, u, u} (grading L)) : ℕᵒᵖ ⥤ X.Modules :=
-  GradedModuleCat.adicQuotients (grading L) N (Ideal.span {sectionElt L s})
+abbrev adicQuotientSheaves (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) : ℕᵒᵖ ⥤ X.Modules :=
+  GradedModuleCat.adicQuotients (AmpleFiniteAvoidance.grading L) N (Ideal.span {sectionElt L s})
     (isHomogeneous_span_sectionElt L s) ⋙ restrictedTildeFunctor L hL
 
 /-- The projections `Ñ|_X ⟶ (N / fⁿ⁺¹N)~|_X`. -/
-abbrev adicQuotientSheavesπ (N : GradedModuleCat.{u, u, u} (grading L)) (n : ℕ) :
+abbrev adicQuotientSheavesπ (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (n : ℕ) :
     restrictedTilde L hL N ⟶ (adicQuotientSheaves L hL s N).obj (op n) :=
-  (restrictedTildeFunctor L hL).map (GradedModuleCat.adicQuotientsπ (grading L) N
+  (restrictedTildeFunctor L hL).map (GradedModuleCat.adicQuotientsπ (AmpleFiniteAvoidance.grading L) N
     (Ideal.span {sectionElt L s}) (isHomogeneous_span_sectionElt L s) n)
 
 /-- The projections `Ñ|_X ⟶ (N / fⁿ⁺¹N)~|_X` commute with the transition maps of the inverse
 system `(N / fⁿ⁺¹N)~|_X`. -/
-theorem adicQuotientSheavesπ_map (N : GradedModuleCat.{u, u, u} (grading L)) {m n : ℕᵒᵖ}
+theorem adicQuotientSheavesπ_map (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) {m n : ℕᵒᵖ}
     (f : m ⟶ n) :
     adicQuotientSheavesπ L hL s N m.unop ≫ (adicQuotientSheaves L hL s N).map f =
       adicQuotientSheavesπ L hL s N n.unop :=
@@ -233,26 +233,26 @@ theorem completionProjection_comp_eqToHom [IsLocallyNoetherian X] (J : X.IdealSh
 /-- **The adic quotients `(N / fⁿ⁺¹N)~|_X` are the completion of `Ñ|_X` along `𝓘`**, as inverse
 systems of `𝒪_X`-modules, for `Ñ|_X` coherent. -/
 public def adicQuotientSheavesIsoCompletion [IsLocallyNoetherian X]
-    (N : GradedModuleCat.{u, u, u} (grading L)) (hN : (restrictedTilde L hL N).IsCoherent) :
-    ((Stacks.Algebraization.completionFunctor X (zeroScheme X L s)).obj
+    (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (hN : (Root.SheafOfModules.IsCoherent (restrictedTilde L hL N))) :
+    ((Stacks.Algebraization.completionFunctor X (AlgebraicGeometry.zeroScheme X L s)).obj
         ⟨restrictedTilde L hL N, hN⟩).obj ≅ adicQuotientSheaves L hL s N :=
-  Stacks.Algebraization.completionIsoOfProjections X (zeroScheme X L s)
+  Stacks.Algebraization.completionIsoOfProjections X (AlgebraicGeometry.zeroScheme X L s)
     ⟨restrictedTilde L hL N, hN⟩ (adicQuotientSheaves L hL s N)
     (fun n => adicQuotientSheavesπ L hL s N n) (fun f => adicQuotientSheavesπ_map L hL s N f)
-    (fun n => eqToIso (Stacks.Algebraization.completionFunctor_obj X (zeroScheme X L s)
+    (fun n => eqToIso (Stacks.Algebraization.completionFunctor_obj X (AlgebraicGeometry.zeroScheme X L s)
       ⟨restrictedTilde L hL N, hN⟩ n) ≪≫ (powQuotientIso L hL s N (n + 1)).symm)
     (fun n => (Category.assoc _ _ _).symm.trans
       ((congrArg (fun t => t ≫ (powQuotientIso L hL s N (n + 1)).inv)
-        (completionProjection_comp_eqToHom (zeroScheme X L s) ⟨restrictedTilde L hL N, hN⟩ n)).trans
+        (completionProjection_comp_eqToHom (AlgebraicGeometry.zeroScheme X L s) ⟨restrictedTilde L hL N, hN⟩ n)).trans
         ((Iso.comp_inv_eq _).2 (map_powQuotientπ_powQuotientIso_hom L hL s N (n + 1)).symm)))
 
 /-- **`(N / fⁿ⁺¹N)~|_X` is the completion of `Ñ|_X` along `𝓘`**, in the form of the graded
 algebraization through `Φ = (-)~|_X`. -/
 public def adicQuotientsIsoCompletion [IsLocallyNoetherian X]
-    (N : GradedModuleCat.{u, u, u} (grading L)) (hN : (restrictedTilde L hL N).IsCoherent) :
-    (GradedModuleCat.adicQuotients (grading L) N (Ideal.span {sectionElt L s})
+    (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (hN : (Root.SheafOfModules.IsCoherent (restrictedTilde L hL N))) :
+    (GradedModuleCat.adicQuotients (AmpleFiniteAvoidance.grading L) N (Ideal.span {sectionElt L s})
         (isHomogeneous_span_sectionElt L s) ⋙ sheafFunctor L hL) ⋙ ObjectProperty.ι _ ≅
-      ((Stacks.Algebraization.completionFunctor X (zeroScheme X L s)).obj
+      ((Stacks.Algebraization.completionFunctor X (AlgebraicGeometry.zeroScheme X L s)).obj
         ⟨restrictedTilde L hL N, hN⟩).obj :=
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (ObjectProperty.liftCompιIso _ _ _) ≪≫
     (adicQuotientSheavesIsoCompletion L hL s N hN).symm

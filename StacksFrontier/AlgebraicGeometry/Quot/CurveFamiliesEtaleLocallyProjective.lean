@@ -73,13 +73,15 @@ affine, which bounds their size.
 * [Stacks Project, Tag 0B5N](https://stacks.math.columbia.edu/tag/0B5N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -92,8 +94,8 @@ H-projective.** Over an affine base relative ampleness is ampleness
 `ℙⁿ` over the base, which is closed by properness (Stacks 01W6,
 `Stacks.ProperRelativeAmpleProjective.isProjectiveMorphism_of_isProper_of_hasImmersionTwistOver`).
 -/
-theorem _root_.AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isRelativelyAmple_of_isAffine
-    {Z U : Scheme.{u}} [IsAffine U] (q : Z ⟶ U) [IsProper q] (L : Z.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isRelativelyAmple_of_isAffine
+    {Z U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] (q : Z ⟶ U) [AlgebraicGeometry.IsProper q] (L : Z.Modules)
     [IsInvertibleModule Z L] (hL : Stacks.RelativeAmple.IsRelativelyAmple q L) :
     IsProjectiveMorphism q := by
   obtain ⟨d₀, -, hd⟩ := Stacks.Tag01VT.eventually_hasImmersionTwistOver_of_isAmple
@@ -108,7 +110,7 @@ theorem _root_.AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isRelativel
 abbrev siteHom {U V : BigFppfOver B integerBase hZ}
     (f : (BigFppfOver.toScheme B integerBase hZ).obj U ⟶
       (BigFppfOver.toScheme B integerBase hZ).obj V) : U ⟶ V :=
-  BigFppfOver.homOfCompEq B integerBase hZ f (specULiftZIsTerminal.hom_ext _ _)
+  BigFppfOver.homOfCompEq B integerBase hZ f (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 /-- The morphism of schemes underlying `siteHom f` is `f`. -/
 @[simp]
@@ -119,18 +121,18 @@ theorem toScheme_map_siteHom {U V : BigFppfOver B integerBase hZ}
   BigFppfOver.toScheme_map_homOfCompEq B integerBase hZ _ _
 
 /-- A scheme contained in the site, as an object of the big fppf site over `Spec ℤ`. -/
-abbrev siteObj {Y : Scheme.{u}} (hY : B.Contains Y) : BigFppfOver B integerBase hZ :=
-  BigFppfOver.mk B integerBase hZ hY (specULiftZIsTerminal.from Y)
+abbrev siteObj {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) : BigFppfOver B integerBase hZ :=
+  BigFppfOver.mk B integerBase hZ hY (AlgebraicGeometry.specULiftZIsTerminal.from Y)
 
 /-- A morphism of schemes out of a scheme contained in the site, as a morphism of the site out
 of the corresponding object. -/
-abbrev siteHomOfContains {Y : Scheme.{u}} (hY : B.Contains Y) {V : BigFppfOver B integerBase hZ}
+abbrev siteHomOfContains {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) {V : BigFppfOver B integerBase hZ}
     (f : Y ⟶ (BigFppfOver.toScheme B integerBase hZ).obj V) : siteObj (hZ := hZ) hY ⟶ V :=
   siteHom f
 
 /-- The morphism of schemes underlying `siteHomOfContains hY f` is `f`. -/
 @[simp]
-theorem toScheme_map_siteHomOfContains {Y : Scheme.{u}} (hY : B.Contains Y)
+theorem toScheme_map_siteHomOfContains {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y)
     {V : BigFppfOver B integerBase hZ} (f : Y ⟶ (BigFppfOver.toScheme B integerBase hZ).obj V) :
     (BigFppfOver.toScheme B integerBase hZ).map (siteHomOfContains (hZ := hZ) hY f) = f :=
   toScheme_map_siteHom _
@@ -146,6 +148,7 @@ theorem isPullback_schemeSpaceMap_fst_snd {Z U T' : BigFppfOver B integerBase hZ
 end AlgebraicGeometry.CurveFamily
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 
@@ -167,20 +170,20 @@ theorem exists_isPullback_isProjectiveMorphism_of_polarizedChart (X : CurveFamil
     (L : ((BigFppfOver.toScheme B integerBase hZ).obj Z).Modules)
     [IsInvertibleModule _ L]
     (hL : Stacks.RelativeAmple.IsRelativelyAmple ((BigFppfOver.toScheme B integerBase hZ).map q) L)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] (g : U ⟶ T') :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] (g : U ⟶ T') :
     ∃ (Z' : BigFppfOver B integerBase hZ) (p' : schemeSpace Z' ⟶ X.total) (q' : Z' ⟶ U),
       IsPullback p' (schemeSpaceMap q') X.toBase (schemeSpaceMap (g ≫ π)) ∧
       IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q') := by
-  refine ⟨pullback q g, schemeSpaceMap (pullback.fst q g) ≫ p, pullback.snd q g, ?_, ?_⟩
+  refine ⟨Limits.pullback q g, schemeSpaceMap (pullback.fst q g) ≫ p, pullback.snd q g, ?_, ?_⟩
   · rw [schemeSpaceMap_comp]
     exact (isPullback_schemeSpaceMap_fst_snd q g).paste_horiz hsq
-  · have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) :=
+  · have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) :=
       Space.isProper_toScheme_map_of_isProper_yoneda_map B integerBase hZ q
         (Space.isProper_of_isPullback B integerBase hZ (schemeSpace Z).property X.total.property
           (schemeSpace T').property (schemeSpace X.base).property
           (AlgebraicSpaces.isPullback_hom B integerBase hZ hsq) X.proper)
     have hsqS := (IsPullback.of_hasPullback q g).map (BigFppfOver.toScheme B integerBase hZ)
-    have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map (pullback.snd q g)) :=
+    have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map (pullback.snd q g)) :=
       MorphismProperty.of_isPullback hsqS this
     exact isProjectiveMorphism_of_isProper_of_isRelativelyAmple_of_isAffine _ _
       (Stacks.AmpleBridge.isRelativelyAmple_pullbackModule_of_isPullback hsqS L hL)
@@ -199,31 +202,31 @@ the scheme of bounded size, so inside the site. -/
 theorem exists_affine_etale_sections_of_smooth {ι : Type*} [Finite ι]
     {S : BigFppfOver B integerBase hZ} (s : (BigFppfOver.toScheme B integerBase hZ).obj S)
     (T' : ι → BigFppfOver B integerBase hZ) (π : ∀ i, T' i ⟶ S)
-    (hπ : ∀ i, Smooth ((BigFppfOver.toScheme B integerBase hZ).map (π i)))
+    (hπ : ∀ i, AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map (π i)))
     (hs : ∀ i, s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map (π i)).base) :
     ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ S)
       (u : (BigFppfOver.toScheme B integerBase hZ).obj U),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
       (BigFppfOver.toScheme B integerBase hZ).map φ u = s ∧
       ∀ i, ∃ g : U ⟶ T' i, g ≫ π i = φ := by
   classical
   have := Fintype.ofFinite ι
   have key : ∀ F : Finset ι, ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ S)
       (u : (BigFppfOver.toScheme B integerBase hZ).obj U),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
       (BigFppfOver.toScheme B integerBase hZ).map φ u = s ∧
       ∀ i ∈ F, ∃ g : U ⟶ T' i, g ≫ π i = φ := by
     intro F
     induction F using Finset.induction_on with
     | empty =>
-      obtain ⟨V, hV, hsV, -⟩ := exists_isAffineOpen_mem_and_subset
+      obtain ⟨V, hV, hsV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
         (X := (BigFppfOver.toScheme B integerBase hZ).obj S) (x := s) (U := ⊤) trivial
-      have hcont : B.Contains (V : Scheme.{u}) :=
+      have hcont : B.Contains (V : AlgebraicGeometry.Scheme.{u}) :=
         BigFppfOver.contains_opens B S.left.property V
       refine ⟨siteObj hcont, siteHomOfContains hcont V.ι, ⟨s, hsV⟩, ?_, hV, ?_, by simp⟩
-      · have : Etale V.ι := inferInstance
+      · have : AlgebraicGeometry.Etale V.ι := inferInstance
         rw [toScheme_map_siteHomOfContains]
         exact this
       · rw [toScheme_map_siteHomOfContains]
@@ -232,21 +235,21 @@ theorem exists_affine_etale_sections_of_smooth {ι : Type*} [Finite ι]
       obtain ⟨U, φ, u, hφ, hU, hu, hg⟩ := ih
       obtain ⟨t, ht⟩ := hs a
       have := hπ a
-      obtain ⟨z, hz1, -⟩ := Scheme.Pullback.exists_preimage_pullback u t (hu.trans ht.symm)
+      obtain ⟨z, hz1, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback u t (hu.trans ht.symm)
       obtain ⟨W, g₀, hg₀⟩ := exists_etaleNeighborhood_lift_of_smooth
         (pullback.fst ((BigFppfOver.toScheme B integerBase hZ).map φ)
           ((BigFppfOver.toScheme B integerBase hZ).map (π a))) u ⟨z, hz1⟩
-      obtain ⟨W₀, hW₀, hpt, -⟩ := exists_isAffineOpen_mem_and_subset
+      obtain ⟨W₀, hW₀, hpt, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
         (X := W.scheme) (x := W.point) (U := ⊤) trivial
-      have : IsAffine (W₀ : Scheme.{u}) := hW₀
-      let ν : (W₀ : Scheme.{u}) ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U :=
+      have : AlgebraicGeometry.IsAffine (W₀ : AlgebraicGeometry.Scheme.{u}) := hW₀
+      let ν : (W₀ : AlgebraicGeometry.Scheme.{u}) ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U :=
         W₀.ι ≫ W.toBase
-      have : QuasiCompact ν := inferInstance
-      have hcont : B.Contains (W₀ : Scheme.{u}) :=
+      have : AlgebraicGeometry.QuasiCompact ν := inferInstance
+      have hcont : B.Contains (W₀ : AlgebraicGeometry.Scheme.{u}) :=
         Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact ν U.left.property
       refine ⟨siteObj hcont, siteHomOfContains hcont ν ≫ φ, ⟨W.point, hpt⟩, ?_, hW₀, ?_, ?_⟩
       · have := hφ
-        have : Etale (ν ≫ (BigFppfOver.toScheme B integerBase hZ).map φ) := inferInstance
+        have : AlgebraicGeometry.Etale (ν ≫ (BigFppfOver.toScheme B integerBase hZ).map φ) := inferInstance
         rw [Functor.map_comp, toScheme_map_siteHomOfContains]; exact this
       · rw [Functor.map_comp, toScheme_map_siteHomOfContains]
         change (BigFppfOver.toScheme B integerBase hZ).map φ (W.toBase W.point) = s
@@ -282,7 +285,7 @@ is smooth and surjective over `S`, and a smooth chart of it through a point is a
 def IsSmoothLocallyPolarized (X : CurveFamily B hZ) : Prop :=
   ∀ t : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
     ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-      Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
       t ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
       ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ X.total) (q : Z ⟶ T'),
         IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap π) ∧
@@ -297,7 +300,7 @@ theorem IsSmoothLocallyPolarized.of_base_eq {X : CurveFamily B hZ}
     {S : BigFppfOver B integerBase hZ} (h : X.base = S) (hX : X.IsSmoothLocallyPolarized)
     (s : (BigFppfOver.toScheme B integerBase hZ).obj S) :
     ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ S),
-      Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
       s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
       ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ X.total) (q : Z ⟶ T'),
         IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap (π ≫ eqToHom h.symm)) ∧
@@ -326,7 +329,7 @@ theorem exists_etale_isPullback_isProjectiveMorphism_of_isSmoothLocallyPolarized
     (s : (BigFppfOver.toScheme B integerBase hZ).obj S) :
     ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ S)
       (u : (BigFppfOver.toScheme B integerBase hZ).obj U),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
       (BigFppfOver.toScheme B integerBase hZ).map φ u = s ∧
       ∀ i, ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ (X i).total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) (X i).toBase
@@ -352,7 +355,7 @@ theorem exists_etaleCovering_isPullback_isProjectiveMorphism_of_isSmoothLocallyP
     {ι : Type*} [Finite ι] {S : BigFppfOver B integerBase hZ} (X : ι → CurveFamily B hZ)
     (hX : ∀ i, (X i).base = S) (hpol : ∀ i, (X i).IsSmoothLocallyPolarized) :
     ∃ (J : Type u) (U : J → BigFppfOver B integerBase hZ) (φ : ∀ j, U j ⟶ S),
-      (∀ j, Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ j))) ∧
+      (∀ j, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ j))) ∧
       (∀ s : (BigFppfOver.toScheme B integerBase hZ).obj S,
         ∃ j, s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map (φ j))) ∧
       ∀ j i, ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ (X i).total)
@@ -370,7 +373,7 @@ each `X ×_S S_j` is a scheme, H-projective over `S_j`. -/
 theorem exists_etaleCovering_isPullback_isProjectiveMorphism_of_isSmoothLocallyPolarized_one
     (X : CurveFamily B hZ) (hpol : X.IsSmoothLocallyPolarized) :
     ∃ (J : Type u) (U : J → BigFppfOver B integerBase hZ) (φ : ∀ j, U j ⟶ X.base),
-      (∀ j, Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ j))) ∧
+      (∀ j, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ j))) ∧
       (∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
         ∃ j, s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map (φ j))) ∧
       ∀ j, ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ X.total) (q : Z ⟶ U j),
@@ -386,3 +389,4 @@ theorem exists_etaleCovering_isPullback_isProjectiveMorphism_of_isSmoothLocallyP
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

@@ -94,11 +94,12 @@ respectively to parts (1), (2), and (3) of the source definition.
 
 @[expose] public section
 
+namespace Stacks
 namespace Dualizing
 
 section Definition
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w
 
@@ -189,7 +190,7 @@ end Definition
 
 section Localization
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1180,3 +1181,4 @@ theorem isDualizingComplex_localization {A : Type u} {B : Type w} [CommRing A] [
 end Localization
 
 end Dualizing
+end Stacks

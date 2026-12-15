@@ -40,6 +40,7 @@ neighbourhoods over which Stacks 0G2J and 0G2S express the absence of a local re
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,23 +48,24 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism smooth at the image of a point of `U` under a section over a first-order
 thickening `ι : U ⟶ U'` has a section over an open neighbourhood `j : W ⟶ U'` of `ι u₀`
 extending the given one: `s ≫ p = j`, and `a ≫ i = b ≫ s` for all `a : P ⟶ U`, `b : P ⟶ W`
 with `a ≫ ι = b ≫ j`. -/
-theorem exists_openImmersion_section_of_smoothAt {Z U U' : Scheme.{u}} (p : Z ⟶ U')
+theorem exists_openImmersion_section_of_smoothAt {Z U U' : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ U')
     {ι : U ⟶ U'} (hι : Stacks.Thickenings.IsFirstOrderThickening ι) (i : U ⟶ Z)
     (hi : i ≫ p = ι) (u₀ : U) (hsmooth : InfinitesimalLifting.SmoothAt p (i.base u₀)) :
-    ∃ (W : Scheme.{u}) (j : W ⟶ U') (_ : IsOpenImmersion j) (w : W), j.base w = ι.base u₀ ∧
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (j : W ⟶ U') (_ : AlgebraicGeometry.IsOpenImmersion j) (w : W), j.base w = ι.base u₀ ∧
       ∃ s : W ⟶ Z, s ≫ p = j ∧
-        ∀ (P : Scheme.{u}) (a : P ⟶ U) (b : P ⟶ W), a ≫ ι = b ≫ j → a ≫ i = b ≫ s := by
+        ∀ (P : AlgebraicGeometry.Scheme.{u}) (a : P ⟶ U) (b : P ⟶ W), a ≫ ι = b ≫ j → a ≫ i = b ≫ s := by
   obtain ⟨O, hO, hsm⟩ := hsmooth
   have he : O ≤ p ⁻¹ᵁ ⊤ := fun _ _ => trivial
-  have : Smooth (O.ι ≫ p) := by
-    rw [← Scheme.Hom.resLE_comp_ι p he]
+  have : AlgebraicGeometry.Smooth (O.ι ≫ p) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι p he]
     infer_instance
-  have : IsClosedImmersion ι := hι.1
+  have : AlgebraicGeometry.IsClosedImmersion ι := hι.1
   have homeo : IsHomeomorph ι.base :=
     isHomeomorph_iff_isEmbedding_surjective.mpr
       ⟨ι.isClosedEmbedding.isEmbedding, hι.isThickening.2⟩
@@ -72,18 +74,18 @@ theorem exists_openImmersion_section_of_smoothAt {Z U U' : Scheme.{u}} (p : Z �
     intro x hx
     obtain ⟨y, hy, hxy⟩ := hx
     exact homeo.injective hxy ▸ hy
-  let a : (ι ⁻¹ᵁ Ω : Scheme.{u}) ⟶ O := i.resLE O (ι ⁻¹ᵁ Ω) hpre
-  have ha : a ≫ O.ι = (ι ⁻¹ᵁ Ω).ι ≫ i := Scheme.Hom.resLE_comp_ι i hpre
+  let a : (ι ⁻¹ᵁ Ω : AlgebraicGeometry.Scheme.{u}) ⟶ O := i.resLE O (ι ⁻¹ᵁ Ω) hpre
+  have ha : a ≫ O.ι = (ι ⁻¹ᵁ Ω).ι ≫ i := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι i hpre
   have hcomm : a ≫ (O.ι ≫ p) = (ι ∣_ Ω) ≫ Ω.ι := by
-    rw [← Category.assoc, ha, Category.assoc, hi, morphismRestrict_ι]
+    rw [← Category.assoc, ha, Category.assoc, hi, AlgebraicGeometry.morphismRestrict_ι]
   have hu₀ : ι.base u₀ ∈ Ω := ⟨u₀, hO, rfl⟩
   obtain ⟨V', -, hV', b, hb₁, hb₂⟩ := Stacks.Smooth.exists_isAffineOpen_lift (O.ι ≫ p)
     (Stacks.Smooth.isFirstOrderThickening_morphismRestrict hι Ω) a Ω.ι hcomm ⟨_, hu₀⟩
   refine ⟨V', V'.ι ≫ Ω.ι, inferInstance, ⟨_, hV'⟩, rfl, b ≫ O.ι, by rw [Category.assoc, hb₁], ?_⟩
   have hcan : IsPullback (((ι ∣_ Ω) ⁻¹ᵁ V').ι ≫ (ι ⁻¹ᵁ Ω).ι) ((ι ∣_ Ω) ∣_ V') ι
       (V'.ι ≫ Ω.ι) :=
-    (IsPullback.paste_horiz (isPullback_morphismRestrict (ι ∣_ Ω) V').flip
-      (isPullback_morphismRestrict ι Ω).flip)
+    (IsPullback.paste_horiz (AlgebraicGeometry.isPullback_morphismRestrict (ι ∣_ Ω) V').flip
+      (AlgebraicGeometry.isPullback_morphismRestrict ι Ω).flip)
   have hcaneq : (((ι ∣_ Ω) ⁻¹ᵁ V').ι ≫ (ι ⁻¹ᵁ Ω).ι) ≫ i = ((ι ∣_ Ω) ∣_ V') ≫ b ≫ O.ι := by
     rw [reassoc_of% hb₂, ha, Category.assoc]
   intro P a' b' hP
@@ -92,3 +94,4 @@ theorem exists_openImmersion_section_of_smoothAt {Z U U' : Scheme.{u}} (p : Z �
 end AlgebraicGeometry
 
 end
+end Stacks

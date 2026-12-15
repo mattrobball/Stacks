@@ -63,32 +63,34 @@ closed in its `U ⟶ Y`-fibre, whose residue field is finite over `κ(y)` by Sta
 * [Stacks Project, Tag 0E1C](https://stacks.math.columbia.edu/tag/0E1C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Topological and ring-theoretic preliminaries -/
 
 /-- **Stacks 00GT**, geometrically. The fibre of an integral morphism of schemes over a point
 is a T1 space: it is affine and its ring of global sections is integral over the residue field
 of the point, so all of its primes are maximal. -/
-private theorem t1Space_fiber_of_integral {Y Z : Scheme.{u}} (g : Z ⟶ Y) [IsIntegralHom g]
+private theorem t1Space_fiber_of_integral {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y) [AlgebraicGeometry.IsIntegralHom g]
     (y : Y) : T1Space (g.fiber y) := by
-  have : IsIntegralHom (g.fiberToSpecResidueField y) :=
-    inferInstanceAs (IsIntegralHom (Limits.pullback.snd g (Y.fromSpecResidueField y)))
-  have : IsAffine (g.fiber y) := inferInstance
-  have : AlgebraicGeometry.IsIntegral (Spec (Y.residueField y)) :=
-    (affine_isIntegral_iff _).mpr inferInstance
-  have hR : IsField Γ(Spec (Y.residueField y), ⊤) :=
-    isField_of_isIntegral_of_subsingleton _
-  have hint := (g.fiberToSpecResidueField y).isIntegral_app ⊤ (isAffineOpen_top _)
+  have : AlgebraicGeometry.IsIntegralHom (g.fiberToSpecResidueField y) :=
+    inferInstanceAs (AlgebraicGeometry.IsIntegralHom (Limits.pullback.snd g (Y.fromSpecResidueField y)))
+  have : AlgebraicGeometry.IsAffine (g.fiber y) := inferInstance
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (Y.residueField y)) :=
+    (AlgebraicGeometry.affine_isIntegral_iff _).mpr inferInstance
+  have hR : IsField Γ(AlgebraicGeometry.Spec (Y.residueField y), ⊤) :=
+    AlgebraicGeometry.isField_of_isIntegral_of_subsingleton _
+  have hint := (g.fiberToSpecResidueField y).isIntegral_app ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   have : Ring.KrullDimLE 0 Γ(g.fiber y, ⊤) :=
     Stacks.SteinFactorization.krullDimLE_zero_of_isIntegral _ hint hR
-  have : T1Space (Spec Γ(g.fiber y, ⊤)) :=
+  have : T1Space (AlgebraicGeometry.Spec Γ(g.fiber y, ⊤)) :=
     ⟨fun p ↦ (PrimeSpectrum.isClosed_singleton_iff_isMaximal p).2 p.isPrime.isMaximal'⟩
   exact (g.fiber y).isoSpec.inv.homeomorph.t1Space
 
@@ -96,18 +98,18 @@ private theorem t1Space_fiber_of_integral {Y Z : Scheme.{u}} (g : Z ⟶ Y) [IsIn
 
 section SchemeCore
 
-variable {U W V : Scheme.{u}} (g : U ⟶ W) (π : W ⟶ V)
+variable {U W V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ W) (π : W ⟶ V)
 
 /-- A point of the source mapping to `v` comes from the fibre over `v`. -/
-private theorem exists_fiberι_eq {X Y : Scheme.{u}} (f : X ⟶ Y) {v : Y} {x : X} (h : f x = v) :
+private theorem exists_fiberι_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {v : Y} {x : X} (h : f x = v) :
     ∃ z : f.fiber v, f.fiberι v z = x := by
   have : x ∈ Set.range (f.fiberι v) := by rw [f.range_fiberι v]; exact h
   exact this
 
 private theorem mem_preimage_apply_fiberι (v : V) (u : (g ≫ π).fiber v) :
     g ((g ≫ π).fiberι v u) ∈ π ⁻¹' {v} := by
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, ← Scheme.Hom.comp_apply]
-  exact (g ≫ π).apply_fiberι v u
+  simp only [Set.mem_preimage, Set.mem_singleton_iff, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
+  exact (AlgebraicGeometry.Scheme.Hom.apply_fiberι (g ≫ π) v u)
 
 /-- The map from the fibre of `g ≫ π` over `v` to the fibre of `π` over `v` induced by `g`. -/
 private noncomputable def compFiberMap (v : V) (u : (g ≫ π).fiber v) : π.fiber v :=
@@ -127,20 +129,20 @@ private theorem surjective_compFiberMap (hg : Function.Surjective g) (v : V) :
   intro x
   obtain ⟨u₀, hu₀⟩ := hg (π.fiberι v x)
   have hcomp : (g ≫ π) u₀ = v := by
-    rw [Scheme.Hom.comp_apply, hu₀]
-    exact π.apply_fiberι v x
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hu₀]
+    exact (AlgebraicGeometry.Scheme.Hom.apply_fiberι π v x)
   obtain ⟨u, hu⟩ := exists_fiberι_eq (g ≫ π) hcomp
   refine ⟨u, ?_⟩
   apply (π.fiberHomeo v).injective
   exact Subtype.ext (by simp [compFiberMap, hu, hu₀])
 
-private theorem noetherianSpace_fiber_comp [CompactSpace U] [LocallyOfFiniteType (g ≫ π)]
+private theorem noetherianSpace_fiber_comp [CompactSpace U] [AlgebraicGeometry.LocallyOfFiniteType (g ≫ π)]
     (v : V) : NoetherianSpace ((g ≫ π).fiber v) := by
-  have : IsLocallyNoetherian ((g ≫ π).fiber v) :=
-    inferInstanceAs (IsLocallyNoetherian (Limits.pullback (g ≫ π) (V.fromSpecResidueField v)))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((g ≫ π).fiber v) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback (g ≫ π) (V.fromSpecResidueField v)))
   have : CompactSpace ((g ≫ π).fiber v) :=
     inferInstanceAs (CompactSpace ↑(Limits.pullback (g ≫ π) (V.fromSpecResidueField v)))
-  have : IsNoetherian ((g ≫ π).fiber v) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian ((g ≫ π).fiber v) := ⟨⟩
   infer_instance
 
 /-- An integral morphism of schemes `π : W ⟶ V` which is surjectively dominated by a compact
@@ -149,7 +151,7 @@ scheme locally of finite type over `V` has finite fibres.
 This is the scheme-level core of **Stacks 0E1C**: the fibre of `g ≫ π` over `v` is a Noetherian
 topological space and maps onto `π ⁻¹' {v}`, which is sober and, `π` being integral, T1. -/
 theorem finite_preimage_singleton_of_surjective_of_locallyOfFiniteType [CompactSpace U]
-    [IsIntegralHom π] [LocallyOfFiniteType (g ≫ π)]
+    [AlgebraicGeometry.IsIntegralHom π] [AlgebraicGeometry.LocallyOfFiniteType (g ≫ π)]
     (hg : Function.Surjective g) (v : V) : (π ⁻¹' {v}).Finite := by
   have : NoetherianSpace ((g ≫ π).fiber v) := noetherianSpace_fiber_comp g π v
   have : NoetherianSpace (π.fiber v) :=
@@ -162,8 +164,8 @@ theorem finite_preimage_singleton_of_surjective_of_locallyOfFiniteType [CompactS
 
 /-- Every point of `W` is the image under `g` of a point of `U` which is closed in its
 `g ≫ π`-fibre. -/
-private theorem exists_isClosed_inter_eq_singleton [IsIntegralHom π]
-    [LocallyOfFiniteType (g ≫ π)] (hg : Function.Surjective g) (w : W) :
+private theorem exists_isClosed_inter_eq_singleton [AlgebraicGeometry.IsIntegralHom π]
+    [AlgebraicGeometry.LocallyOfFiniteType (g ≫ π)] (hg : Function.Surjective g) (w : W) :
     ∃ u : U, g u = w ∧ ∃ D : Set U, IsClosed D ∧ D ∩ (g ≫ π) ⁻¹' {(g ≫ π) u} = {u} := by
   set v := π w with hv
   obtain ⟨x, hx⟩ := exists_fiberι_eq π hv.symm
@@ -177,7 +179,7 @@ private theorem exists_isClosed_inter_eq_singleton [IsIntegralHom π]
   have hu'x : compFiberMap g π v u' = x := hu'Z
   refine ⟨(g ≫ π).fiberι v u', ?_, ?_⟩
   · rw [← hx, ← hu'x, fiberι_compFiberMap]
-  · have hfx : (g ≫ π) ((g ≫ π).fiberι v u') = v := (g ≫ π).apply_fiberι v u'
+  · have hfx : (g ≫ π) ((g ≫ π).fiberι v u') = v := (AlgebraicGeometry.Scheme.Hom.apply_fiberι (g ≫ π) v u')
     set e := (g ≫ π).fiberHomeo v with he
     have himg : IsClosed ({e u'} : Set ↥((g ≫ π) ⁻¹' {v})) := by
       have h := e.isClosedMap {u'} hu'cl
@@ -204,13 +206,13 @@ This is the scheme-level core of **Stacks 0E1C**: a point `w` of `W` is the imag
 `u` of `U` closed in its `g ≫ π`-fibre, so `κ(u)` is finite over `κ(π w)` by Stacks 01TA, and
 `κ(w)` embeds into `κ(u)` over `κ(π w)`. -/
 @[ega "I 6.4.2" "special case"]
-theorem finite_residueFieldMap_of_surjective_of_locallyOfFiniteType [IsIntegralHom π]
-    [LocallyOfFiniteType (g ≫ π)] (hg : Function.Surjective g) (w : W) :
+theorem finite_residueFieldMap_of_surjective_of_locallyOfFiniteType [AlgebraicGeometry.IsIntegralHom π]
+    [AlgebraicGeometry.LocallyOfFiniteType (g ≫ π)] (hg : Function.Surjective g) (w : W) :
     (π.residueFieldMap w).hom.Finite := by
   obtain ⟨u, hu, D, hD, hDu⟩ := exists_isClosed_inter_eq_singleton g π hg w
   have key : ((g ≫ π).residueFieldMap u).hom.Finite :=
     Stacks.SteinFactorization.finite_residueFieldMap_of_isClosed_inter (g ≫ π) u hD hDu
-  rw [Scheme.residueFieldMap_comp] at key
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at key
   rw [← hu]
   exact Stacks.SteinFactorization.hom_finite_of_comp _ _ (g.residueFieldMap u).hom.injective key
 
@@ -219,8 +221,9 @@ end SchemeCore
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reduction of the Stein projection to a morphism of schemes -/
 
@@ -233,7 +236,7 @@ private theorem exists_compact_chart_scheme_data
     {X G Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hG : IsAlgebraicSpace B S hS G)
     {π : Z ⟶ G} {f' : X ⟶ Z} {φ : X ⟶ G} (hfac : f' ≫ π = φ)
     {T T' : BigFppfOver B S hS} (b : yoneda.obj T ⟶ G) [IsIso b]
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (e : yoneda.obj T' ⟶ Z) [IsIso e] (p : T' ⟶ T)
     (hsq : yoneda.map p ≫ b = e ≫ π)
     (hsurj : IsSurjective B S hS f')
@@ -242,7 +245,7 @@ private theorem exists_compact_chart_scheme_data
     ∃ (U : BigFppfOver B S hS) (g : U ⟶ T'),
       CompactSpace ((BigFppfOver.toScheme B S hS).obj U) ∧
       Function.Surjective ((BigFppfOver.toScheme B S hS).map g) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
         (BigFppfOver.toScheme B S hS).map p) := by
   have hGqc : IsQuasiCompactSpace B S hS G :=
     isQuasiCompactSpace_of_iso B S hS (asIso b)
@@ -261,25 +264,25 @@ private theorem exists_compact_chart_scheme_data
         ((surjective_yonedaMap_iff_surjective_pointsMap B S hS _).mpr hpts)
     exact (AlgebraicGeometry.surjective_iff _).mp hsurj'
   · have h0 : MorphismProperty.ContainsIdentities
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toContainsIdentities
     have h0' : MorphismProperty.RespectsIso
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have h1 : MorphismProperty.ContainsIdentities
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
     have h2 : MorphismProperty.RespectsIso
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
     have hbet : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b :=
-      MorphismProperty.presheaf_of_isIso _ b
+      CategoryTheory.MorphismProperty.presheaf_of_isIso _ b
     have hsq2 : yoneda.map (g ≫ p) ≫ b = a ≫ φ := by
       rw [CategoryTheory.Functor.map_comp, Category.assoc, hsq, hgmap, ← hfac]
       simp [Category.assoc]
@@ -296,3 +299,4 @@ variable (E : AffineAlgebraAntiEquivalence B S hS) (C : BaseChangeCompatibility 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

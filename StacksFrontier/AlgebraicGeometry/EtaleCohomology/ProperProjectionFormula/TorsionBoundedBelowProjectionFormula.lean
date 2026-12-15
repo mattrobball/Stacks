@@ -18,8 +18,8 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.Transpo
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -62,7 +62,7 @@ theorem isIso_projectionFormulaMap_etaleRingedToposHom_of_isGE_of_tensor
   have : QuasiSeparated (pullback.snd f y.hom) :=
     @AlgebraicGeometry.IsSeparated.instQuasiSeparated _ _ _ hP.toIsSeparated
   have sq := IsPullback.of_hasPullback f y.hom
-  let := HasDerivedCategory.standard (EtaleRingedModules.{u, 0} ℤ (pullback f y.hom))
+  let := HasDerivedCategory.standard (EtaleRingedModules.{u, 0} ℤ (Limits.pullback f y.hom))
   let := HasDerivedCategory.standard (EtaleRingedModules.{u, 0} ℤ (Spec (.of y.residueField)))
   let eT : (etaleDerivedEquivalence.{u, 0} ℤ X).functor.obj
       (((etaleDerivedTensor.{u, 0} ℤ X).obj E).obj
@@ -88,7 +88,7 @@ theorem isIso_projectionFormulaMap_etaleRingedToposHom_of_isGE_of_tensor
     (isGE_etaleModuleDerivedInverseImage_obj ℤ y.hom K b hK)
   have h3₁ := (isIso_etalePushforwardProjectionMap_iff ℤ (pullback.snd f y.hom) _ _).1 h3₀
   have h3 := (isIso_projectionFormulaMap_iff_of_iso.{u + 1}
-    (X := (etaleRingedSite.{u, 0} ℤ (pullback f y.hom)).ringedTopos)
+    (X := (etaleRingedSite.{u, 0} ℤ (Limits.pullback f y.hom)).ringedTopos)
     (Y := (etaleRingedSite.{u, 0} ℤ (Spec (.of y.residueField))).ringedTopos)
     (f := etaleRingedToposHom.{u, 0} ℤ (pullback.snd f y.hom))
     ((etaleRingedDerivedPullbackIso.{u, 0} ℤ (pullback.fst f y.hom)).app E)

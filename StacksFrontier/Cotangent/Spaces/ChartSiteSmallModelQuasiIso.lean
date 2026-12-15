@@ -46,18 +46,20 @@ it is `AlgebraicGeometry.Space.PolynomialChart.hasSheafify_smallChartTopology`.
 * [Stacks Project, Tag 08VK](https://stacks.math.columbia.edu/tag/08VK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 attribute [local instance] hasSheafify_addCommGrpCat_topology wEqualsLocallyBijective_topology
 
@@ -83,7 +85,7 @@ theorem quasiIso_smallChartModulesEquiv_iff
         (((smallChartModulesEquiv Λ B hS X hX R).functor.mapHomotopyCategory
           c).map f) ↔
       HomotopyCategory.quasiIso (_root_.SheafOfModules.{u + 1} R) c f :=
-  Functor.quasiIso_mapHomotopyCategory_map_iff c
+  CategoryTheory.Functor.quasiIso_mapHomotopyCategory_map_iff c
     (smallChartModulesEquiv Λ B hS X hX R).functor f
 
 /-- **The quasi-isomorphisms of the chart site are the inverse image of those of the small
@@ -94,7 +96,7 @@ theorem inverseImage_quasiIso_smallChartModulesEquiv :
           ((restrictRingCatToSmallChart Λ B hS X hX).obj R)) c).inverseImage
         ((smallChartModulesEquiv Λ B hS X hX R).functor.mapHomotopyCategory c) =
       HomotopyCategory.quasiIso (_root_.SheafOfModules.{u + 1} R) c :=
-  Functor.inverseImage_quasiIso_mapHomotopyCategory c
+  CategoryTheory.Functor.inverseImage_quasiIso_mapHomotopyCategory c
     (smallChartModulesEquiv Λ B hS X hX R).functor
 
 /-! ### The two module categories of the diagram of Tag 08VK -/
@@ -171,3 +173,4 @@ theorem inverseImage_quasiIso_smallChartStructureModulesEquiv :
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

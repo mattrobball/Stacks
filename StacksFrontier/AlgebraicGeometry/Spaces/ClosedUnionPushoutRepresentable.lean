@@ -68,15 +68,17 @@ by `rfl`.
 * [Stacks Project, Tag 0EDP](https://stacks.math.columbia.edu/tag/0EDP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Isomorphisms of the site -/
 
@@ -156,7 +158,7 @@ noncomputable def closedImmersionSpanSituation {R₁ R₂ R₃ : BigFppfOver B S
           (a := (BigFppfOver.toScheme B S hS).map a₁ z) (by trivial) isOpen_univ
       refine ⟨U, hU, fun z' hz' => ?_⟩
       simpa [((BigFppfOver.toScheme B S hS).map a₂).isClosedEmbedding.injective hz'] using hzi
-    · exact ⟨⊥, isAffineOpen_bot _, fun z hz => absurd ⟨z, hz⟩ hy⟩
+    · exact ⟨⊥, AlgebraicGeometry.isAffineOpen_bot _, fun z hz => absurd ⟨z, hz⟩ hy⟩
 
 section Situation
 
@@ -211,7 +213,7 @@ end Situation
 /-- **The apex of the scheme pushout of [Stacks Project, Tag 0E25] is isomorphic to the apex of
 any other pushout of the same span, compatibly with the two legs.** -/
 theorem exists_iso_pushoutScheme (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    {P : Scheme.{u}} (inl : s.X ⟶ P) (inr : s.Y ⟶ P) (h : IsPushout s.i s.j inl inr) :
+    {P : AlgebraicGeometry.Scheme.{u}} (inl : s.X ⟶ P) (inr : s.Y ⟶ P) (h : IsPushout s.i s.j inl inr) :
     ∃ σ : pushoutScheme s ≅ P, pushoutInl s ≫ σ.hom = inl ∧ pushoutInr s ≫ σ.hom = inr := by
   have hc := (pushoutAlongClosedImmersionAndIntegral s).isPushout.isColimit
   exact ⟨hc.coconePointUniqueUpToIso h.isColimit,
@@ -298,3 +300,4 @@ theorem isPushout_yoneda_of_ker_eq_inf {V R₁ R₂ R₃ R₄ : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

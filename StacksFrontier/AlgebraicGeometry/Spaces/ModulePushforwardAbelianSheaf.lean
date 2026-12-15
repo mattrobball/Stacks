@@ -94,8 +94,8 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The abelian sheaf underlying the direct image of an `𝒪_X`-module is the direct image of
 the abelian sheaf underlying it.**  For a relatively representable morphism `f : X ⟶ Y` of
@@ -105,29 +105,29 @@ followed by the direct image of abelian sheaves.
 
 This is the compatibility of Stacks 03D1 with the forgetful functor to abelian sheaves. -/
 @[sga "4 IV 13.2.3" "special case"]
-def modulePushforwardCompToSheafIso (f : X ⟶ Y)
+def _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardCompToSheafIso (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    modulePushforward B S hS f ⋙ SheafOfModules.toSheaf.{u} (structureRingSheaf B S hS Y) ≅
-      SheafOfModules.toSheaf.{u} (structureRingSheaf B S hS X) ⋙
-        smallEtaleAbelianPushforward.{u} B S hS f hf :=
-  letI := (smallBaseChange_isMorphismOfSites B S hS f hf).toIsContinuous
+    Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f ⋙ SheafOfModules.toSheaf.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) ≅
+      SheafOfModules.toSheaf.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleAbelianPushforward.{u} B S hS f hf :=
+  letI := (Stacks.AlgebraicGeometry.Space.smallBaseChange_isMorphismOfSites B S hS f hf).toIsContinuous
   Stacks.Sheaves.ToposPullback.pullbackModuleCompToSheafIso
-    (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)
-    (smallBaseChange B S hS f hf) (structureRingSheaf B S hS X)
-    (smallEtaleDirectImage B S hS f) (smallEtaleDirectImageIsoSheafPushforward B S hS f hf)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageIsoSheafPushforward B S hS f hf)
 
 /-- **The abelian sheaf underlying the pullback of an `𝒪_Y`-module along an étale morphism is
 the restriction of the abelian sheaf underlying it.**  For an étale morphism `f : X ⟶ Y` of
 algebraic spaces over `S`, the pullback of `𝒪_Y`-modules of Stacks 03LU followed by the
 forgetful functor to abelian sheaves on the small étale site of `X` is the forgetful functor
 followed by restriction of abelian sheaves along postcomposition of étale charts with `f`. -/
-def modulePullbackCompToSheafIso (f : X ⟶ Y) (hf : IsEtale B S hS f.hom) :
-    modulePullback B S hS f ⋙ SheafOfModules.toSheaf.{u} (structureRingSheaf B S hS X) ≅
-      SheafOfModules.toSheaf.{u} (structureRingSheaf B S hS Y) ⋙
-        (smallEtalePostcomp B S hS f hf).sheafPushforwardContinuous AddCommGrpCat.{u}
-          (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Y.obj) :=
-  Functor.isoWhiskerRight (modulePullbackIsoEtaleModulePullback B S hS f hf)
-    (SheafOfModules.toSheaf.{u} (structureRingSheaf B S hS X))
+def _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompToSheafIso (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) :
+    Stacks.AlgebraicGeometry.Space.modulePullback B S hS f ⋙ SheafOfModules.toSheaf.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) ≅
+      SheafOfModules.toSheaf.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).sheafPushforwardContinuous AddCommGrpCat.{u}
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) :=
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf)
+    (SheafOfModules.toSheaf.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
 
 end AlgebraicGeometry.Space
 

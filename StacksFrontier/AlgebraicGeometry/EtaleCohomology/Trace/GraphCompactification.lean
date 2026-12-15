@@ -21,10 +21,11 @@ When `ψ` is itself a compactification this is `AlgebraicGeometry.Compactificati
 * `AlgebraicGeometry.CompactificationOf.isPullback_graphFst`: `X = q₁⁻¹(X)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -35,7 +36,7 @@ variable {S X P : Scheme.{u}} {φ : X ⟶ S} [QuasiCompact φ] (c : Compactifica
 
 include hψ in
 /-- The morphism `(c, ψ) : X ⟶ X̄ ×_S P`. -/
-def graphImmersion : X ⟶ pullback c.toBase πP :=
+def graphImmersion : X ⟶ Limits.pullback c.toBase πP :=
   pullback.lift c.immersion ψ (by rw [CompactificationOf.immersion_toBase, hψ])
 
 omit [QuasiCompact φ] [IsProper πP] in
@@ -177,3 +178,4 @@ theorem denseRange_graph_immersion : DenseRange (graph c πP ψ hψ).immersion.b
 end AlgebraicGeometry.CompactificationOf
 
 end
+end Stacks

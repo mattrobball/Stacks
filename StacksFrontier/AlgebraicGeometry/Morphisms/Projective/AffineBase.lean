@@ -34,49 +34,51 @@ done here is to take the affine open to be `⊤` and transport the conclusion al
 * [Stacks Project, Tag 01VY](https://stacks.math.columbia.edu/tag/01VY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The restriction of `f` over the whole base is `f` itself, read as a commuting square whose
 vertical maps are the canonical isomorphisms of `⊤` with the ambient scheme. -/
 theorem topIso_hom_comp_eq_morphismRestrict_top :
     X.topIso.hom ≫ f = f ∣_ ⊤ ≫ S.topIso.hom :=
-  (morphismRestrict_ι f ⊤).symm
+  (AlgebraicGeometry.morphismRestrict_ι f ⊤).symm
 
 /-- A projective morphism `f : X ⟶ S` with `S` affine is H-projective. -/
-theorem isProjectiveMorphism_of_isProjective_of_isAffine [IsAffine S] (hf : IsProjective f) :
+theorem isProjectiveMorphism_of_isProjective_of_isAffine [AlgebraicGeometry.IsAffine S] (hf : IsProjective f) :
     IsProjectiveMorphism f :=
   (Stacks.LocallyProjectiveHProjective.isProjectiveMorphism_morphismRestrict_of_isProjective hf
-    (isAffineOpen_top S)).of_iso X.topIso S.topIso
+    (AlgebraicGeometry.isAffineOpen_top S)).of_iso X.topIso S.topIso
     (topIso_hom_comp_eq_morphismRestrict_top f)
 
 /-- **Stacks Project, Tag 01WB over an affine base.** A morphism to an affine scheme is
 projective if and only if it is H-projective, that is, if and only if its source is a closed
 subscheme of `ℙⁿ` over the base for some `n`. -/
-theorem isProjective_iff_isProjectiveMorphism_of_isAffine [IsAffine S] :
+theorem isProjective_iff_isProjectiveMorphism_of_isAffine [AlgebraicGeometry.IsAffine S] :
     IsProjective f ↔ IsProjectiveMorphism f :=
   ⟨isProjectiveMorphism_of_isProjective_of_isAffine f,
     fun hf => hf.isProjective⟩
 
 /-- A quasi-projective morphism `f : X ⟶ S` with `S` affine is H-quasi-projective. -/
-theorem isHQuasiProjective_of_isQuasiProjective_of_isAffineBase [IsAffine S]
+theorem isHQuasiProjective_of_isQuasiProjective_of_isAffineBase [AlgebraicGeometry.IsAffine S]
     (hf : IsQuasiProjective f) : IsHQuasiProjective f :=
   Stacks.HProjective.isHQuasiProjective_of_iso X.topIso S.topIso
     (topIso_hom_comp_eq_morphismRestrict_top f)
     (Stacks.HProjective.isHQuasiProjective_morphismRestrict_of_isQuasiProjective f hf ⊤
-      (isAffineOpen_top S))
+      (AlgebraicGeometry.isAffineOpen_top S))
 
 /-- **Stacks Project, Tag 01VZ over an affine base.** A morphism to an affine scheme is
 quasi-projective if and only if it is H-quasi-projective, that is, if and only if its source is
 a locally closed subscheme of `ℙⁿ` over the base for some `n` — a quasi-compact immersion. -/
-theorem isQuasiProjective_iff_isHQuasiProjective_of_isAffine [IsAffine S] :
+theorem isQuasiProjective_iff_isHQuasiProjective_of_isAffine [AlgebraicGeometry.IsAffine S] :
     IsQuasiProjective f ↔ IsHQuasiProjective f :=
   ⟨isHQuasiProjective_of_isQuasiProjective_of_isAffineBase f,
     Stacks.HProjective.isQuasiProjective_of_isHQuasiProjective f⟩
@@ -84,3 +86,4 @@ theorem isQuasiProjective_iff_isHQuasiProjective_of_isAffine [IsAffine S] :
 end AlgebraicGeometry
 
 end
+end Stacks

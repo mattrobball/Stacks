@@ -145,7 +145,7 @@ formed.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.RingTheory.QuasiRegular
 open Stacks.RingTheory.RegularIdealSheaf

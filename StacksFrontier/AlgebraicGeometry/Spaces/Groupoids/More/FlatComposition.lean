@@ -57,23 +57,25 @@ isomorphisms of presheaves.
 * [Stacks Project, Tag 06E0](https://stacks.math.columbia.edu/tag/06E0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness of a morphism of presheaves is unchanged by composing with isomorphisms on either
 side. -/
-private theorem isFlat_conjugate {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+private theorem isFlat_conjugate {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {F F' G G' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (e : F' ≅ F) (i : G ≅ G') (f : F ⟶ G)
     (hf : Space.IsFlat C S hS f) :
     Space.IsFlat C S hS (e.hom ≫ f ≫ i.hom) := by
   intro U V a b h ha hb hh
   let Q : MorphismProperty (BigFppfOver C S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)
   have ha' : Q.presheaf (a ≫ e.hom) := (Q.presheaf.cancel_right_of_respectsIso a e.hom).2 ha
   have hb' : Q.presheaf (b ≫ i.inv) := (Q.presheaf.cancel_right_of_respectsIso b i.inv).2 hb
@@ -83,7 +85,7 @@ private theorem isFlat_conjugate {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.
       _ = (a ≫ e.hom) ≫ f := by simp [Category.assoc]
   exact hf U V (a ≫ e.hom) (b ≫ i.inv) h ha' hb' hh'
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -115,8 +117,8 @@ theorem universallyOpen_comp_of_universallyOpen_target (G : GroupoidInAlgebraicS
 /-- The target morphism of a groupoid in algebraic spaces whose object space is the spectrum
 of a field is flat. -/
 private theorem isFlat_target_of_objects_eq_spec_field {k : Type u} [Field k]
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-    (structureMap : Spec (.of k) ⟶ S) (hk : C.Contains (Spec (.of k)))
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
     (B : AlgebraicSpaces C S hS) (G : GroupoidInAlgebraicSpaces C S hS B)
     (objects_eq : G.objects =
       schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))) :
@@ -131,7 +133,7 @@ private theorem isFlat_target_of_objects_eq_spec_field {k : Type u} [Field k]
   let _ : PreservesLimitsOfShape WalkingCospan T := by
     change PreservesLimitsOfShape WalkingCospan ((Over.forget (C.obj hS)) ⋙ C.inclusion)
     exact comp_preservesLimitsOfShape _ _
-  have hq : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange],
+  have hq : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange],
       P (T.map (𝟙 V)) → (MorphismProperty.inverseImage P T).presheaf q := by
     intro P _ h
     have : (MorphismProperty.inverseImage P T).IsStableUnderBaseChange :=
@@ -139,21 +141,21 @@ private theorem isFlat_target_of_objects_eq_spec_field {k : Type u} [Field k]
     simpa [q, T] using
       (MorphismProperty.relative_map_iff (F := yoneda)
         (P := MorphismProperty.inverseImage P T)).2 h
-  have hq_surj := hq (@Surjective.{u}) (by infer_instance)
-  have hq_etale := hq (@Etale.{u}) (by infer_instance)
+  have hq_surj := hq (@AlgebraicGeometry.Surjective.{u}) (by infer_instance)
+  have hq_etale := hq (@AlgebraicGeometry.Etale.{u}) (by infer_instance)
   obtain ⟨U, p, α, hcomm, hp_surj, hp_etale⟩ :=
     Space.exists_surjective_etale_presentation_lift C S hS G.arrows.property
       (isAlgebraicSpace_yoneda C S hS V) f V q hq_surj hq_etale
   have hf : Space.IsFlat C S hS f := by
     apply (Space.holdsOnEveryEtaleChart_iff_surjectiveChart C S hS
-      (@Flat : MorphismProperty Scheme.{u}) Flat.isEtaleLocalOnSourceAndTarget
+      (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) Flat.isEtaleLocalOnSourceAndTarget
       G.arrows.property (isAlgebraicSpace_yoneda C S hS V) f).2
     refine ⟨U, V, p, q, α, hp_etale, hq_etale, hp_surj, hcomm.symm, ?_⟩
     have : Subsingleton ((BigFppfOver.toScheme C S hS).obj V) := by
-      change Subsingleton (Spec (.of k))
+      change Subsingleton (AlgebraicGeometry.Spec (.of k))
       infer_instance
-    have : IsIntegral ((BigFppfOver.toScheme C S hS).obj V) := by
-      change IsIntegral (Spec (.of k))
+    have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme C S hS).obj V) := by
+      change AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of k))
       infer_instance
     infer_instance
   have htarget := isFlat_conjugate (Iso.refl G.arrows.obj) ei.symm f hf
@@ -163,8 +165,8 @@ private theorem isFlat_target_of_objects_eq_spec_field {k : Type u} [Field k]
 of a field is universally open: every morphism of algebraic spaces to the spectrum of a field
 is (Stacks 06DN). -/
 private theorem universallyOpen_target_of_objects_eq_spec_field {k : Type u} [Field k]
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-    (structureMap : Spec (.of k) ⟶ S) (hk : C.Contains (Spec (.of k)))
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
     (B : AlgebraicSpaces C S hS) (G : GroupoidInAlgebraicSpaces C S hS B)
     (objects_eq : G.objects =
       schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))) :
@@ -180,8 +182,8 @@ private theorem universallyOpen_target_of_objects_eq_spec_field {k : Type u} [Fi
 object space is the spectrum of a field is flat and universally open. -/
 @[stacks 06E0 "first assertion: the composition of a groupoid over a field"]
 theorem isFlat_comp_of_objects_eq_spec_field {k : Type u} [Field k]
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-    (structureMap : Spec (.of k) ⟶ S) (hk : C.Contains (Spec (.of k)))
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
     (B : AlgebraicSpaces C S hS) (G : GroupoidInAlgebraicSpaces C S hS B)
     (objects_eq : G.objects =
       schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))) :
@@ -194,3 +196,4 @@ theorem isFlat_comp_of_objects_eq_spec_field {k : Type u} [Field k]
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

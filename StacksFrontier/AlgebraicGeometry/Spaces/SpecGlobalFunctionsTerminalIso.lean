@@ -72,15 +72,17 @@ injecting into the sections of an object of `Sch_κ` — bounds the size of the 
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two functors of points over a terminal base -/
 
@@ -103,33 +105,33 @@ theorem isIso_schemePointsUnit (hterminal : IsTerminal S) (Z : BigFppfOver B S h
   exact NatIso.isIso_of_isIso_app _
 
 /-- The object of the big fppf site over a terminal base attached to a contained scheme. -/
-def terminalSiteObject (hterminal : IsTerminal S) {T : Scheme.{u}} (hT : B.Contains T) :
+def terminalSiteObject (hterminal : IsTerminal S) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) :
     BigFppfOver B S hS :=
   Over.mk (B.inclusion.preimage (hterminal.from T) : B.obj hT ⟶ B.obj hS)
 
 /-- The underlying scheme of `terminalSiteObject B S hS hterminal hT` is `T`. -/
-theorem toScheme_terminalSiteObject (hterminal : IsTerminal S) {T : Scheme.{u}}
+theorem toScheme_terminalSiteObject (hterminal : IsTerminal S) {T : AlgebraicGeometry.Scheme.{u}}
     (hT : B.Contains T) :
     (BigFppfOver.toScheme B S hS).obj (terminalSiteObject B S hS hterminal hT) = T := rfl
 
 /-- Over a terminal base the functor of points of a contained scheme is representable. -/
-def schemePointsIso (hterminal : IsTerminal S) {T : Scheme.{u}} (hT : B.Contains T) :
+def schemePointsIso (hterminal : IsTerminal S) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) :
     yoneda.obj (terminalSiteObject B S hS hterminal hT) ≅ schemePoints B S hS T := by
   have hiso := isIso_schemePointsUnit B S hS hterminal (terminalSiteObject B S hS hterminal hT)
   exact @asIso _ _ _ _ _ hiso
 
 /-- Over a terminal base the functor of points of a contained affine scheme is an affine
 algebraic space. -/
-theorem isAffineSpace_schemePoints (hterminal : IsTerminal S) {T : Scheme.{u}}
-    (hT : B.Contains T) [IsAffine T] : IsAffineSpace B S hS (schemePoints B S hS T) :=
+theorem isAffineSpace_schemePoints (hterminal : IsTerminal S) {T : AlgebraicGeometry.Scheme.{u}}
+    (hT : B.Contains T) [AlgebraicGeometry.IsAffine T] : IsAffineSpace B S hS (schemePoints B S hS T) :=
   (isAffineSpace_yoneda B S hS (terminalSiteObject B S hS hterminal hT)
-    (inferInstanceAs (IsAffine T))).of_iso
+    (inferInstanceAs (AlgebraicGeometry.IsAffine T))).of_iso
       (schemePointsIso B S hS hterminal hT)
 
 /-- The spectrum of the canonical `u`-model of the global functions of an algebraic space is an
 object of the site. -/
 theorem contains_spec_globalFunctionsModel (X : AlgebraicSpaces B S hS) :
-    B.Contains (Spec (CommRingCat.of (globalFunctionsModel B S hS X))) := by
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (globalFunctionsModel B S hS X))) := by
   obtain ⟨U, φ, hsurj, hetale⟩ := X.property.exists_atlas
   let V : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk φ, hetale⟩
   have hinj : Function.Injective
@@ -163,7 +165,7 @@ theorem isIso_toSpecGlobalFunctions (hterminal : IsTerminal S) (X : AlgebraicSpa
     IsIso (toSpecGlobalFunctions B S hS X M hterminal) := by
   have hΓbij : Function.Bijective (specGlobalFunctionsGamma B S hS X M hterminal) :=
     M.equiv.bijective.comp
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso M.ring).hom)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom)
   have hpb := pullbackToGlobalFunctions_eq B S hS X (specGlobalFunctions B S hS X M hterminal)
     (toSpecGlobalFunctions B S hS X M hterminal)
   rw [pullbackToGlobalFunctions_toSpecGlobalFunctions B S hS X M hterminal] at hpb
@@ -187,7 +189,7 @@ theorem isIso_toSpecGlobalFunctions (hterminal : IsTerminal S) (X : AlgebraicSpa
 of its ring of global regular functions.** -/
 def affineSpaceIsoSchemePoints (hterminal : IsTerminal S) (X : AlgebraicSpaces B S hS)
     (M : GlobalFunctionsModel B S hS X.obj) (hX : IsAffineSpace B S hS X.obj) :
-    X.obj ≅ schemePoints B S hS (Spec M.ring) := by
+    X.obj ≅ schemePoints B S hS (AlgebraicGeometry.Spec M.ring) := by
   have h1 := isIso_toSpecGlobalFunctions B S hS hterminal X M hX
   have h2 := isIso_schemePointsUnit B S hS hterminal (specGlobalFunctions B S hS X M hterminal)
   exact (ObjectProperty.ι _).mapIso (@asIso _ _ _ _ _ h1) ≪≫ (@asIso _ _ _ _ _ h2)
@@ -195,3 +197,4 @@ def affineSpaceIsoSchemePoints (hterminal : IsTerminal S) (X : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

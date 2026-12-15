@@ -100,7 +100,7 @@ separated. -/
 @[sga "3 V 7.4" "special case"]
 theorem isSeparated_of_isAffine_surjective_universallyClosed [IsAffine X] [Surjective f]
     [UniversallyClosed f] : S.IsSeparated :=
-  Scheme.isSeparated_of_surjective_universallyClosed f
+  AlgebraicGeometry.Scheme.isSeparated_of_surjective_universallyClosed f
 
 /-- A scheme receiving a surjective morphism from an affine scheme is quasi-compact. -/
 theorem compactSpace_of_isAffine_surjective [IsAffine X] [Surjective f] : CompactSpace S := by
@@ -163,7 +163,7 @@ finite presentation to `S`.  Then `S` is affine.
 Some stage of the presentation is affine by [Stacks, Tag 01Z6], and `f` factors through it, so
 that stage is a finite surjective cover of `S` by an affine scheme; [Stacks, Tag 01ZT] applies
 to it.  Finite presentation of the stages is not used. -/
-theorem isAffine_of_integralLimitPresentation (P : IntegralLimitPresentation f) [IsAffine X]
+theorem isAffine_of_integralLimitPresentation (P : AlgebraicGeometry.IntegralLimitPresentation f) [IsAffine X]
     [Surjective f] [CompactSpace S] [QuasiSeparatedSpace S] :
     IsAffine S := by
   let inst := P.indexPreorder
@@ -196,7 +196,7 @@ Tag 05YU; the unconditional content is the reduction of `f` to an integral morph
 separated, quasi-compact and quasi-separated base, and the passage from such a limit
 presentation to affineness of `S`. -/
 theorem isAffine_of_surjective_universallyClosed_of_h09YZ [IsAffine X] [Surjective f]
-    [UniversallyClosed f] (h09YZ : IntegralHasFinitePresentationLimit.{u}) :
+    [UniversallyClosed f] (h09YZ : AlgebraicGeometry.IntegralHasFinitePresentationLimit.{u}) :
     IsAffine S := by
   have : S.IsSeparated := isSeparated_of_isAffine_surjective_universallyClosed f
   have : CompactSpace S := compactSpace_of_isAffine_surjective f

@@ -43,9 +43,10 @@ over `T`.
 * [Stacks Project, Tag 06KY](https://stacks.math.columbia.edu/tag/06KY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w u₁ uU
 
@@ -53,8 +54,8 @@ namespace Deformation
 
 variable {C : Type u} [Category.{v} C]
 variable {F : Type u₁} [Category.{w} F]
-variable (p : Functor F C) (U : Functor C (Type uU))
-variable (f : Functor U.Elements F)
+variable (p : CategoryTheory.Functor F C) (U : CategoryTheory.Functor C (Type uU))
+variable (f : CategoryTheory.Functor U.Elements F)
 variable (over : f ⋙ p = Functor.Elements.π U)
 
 /-- Lifting the values of a functor does not change its category of elements
@@ -133,7 +134,7 @@ private lemma presentationArrow_ext {T : C}
 
 private lemma stronglyCocartesian_of_opIsFiberedInGroupoids
     {F : Type u₁} [Category.{w} F] {C : Type u} [Category.{v} C]
-    {p : Functor F C} (hp : IsCofiberedInGroupoids p)
+    {p : CategoryTheory.Functor F C} (hp : IsCofiberedInGroupoids p)
     {A B : C} {x y : F} (g : A ⟶ B) (φ : x ⟶ y)
     (hφ : p.IsHomLift g φ) : p.IsStronglyCocartesian g φ := by
   cases hφ
@@ -154,17 +155,17 @@ private lemma stronglyCocartesian_of_opIsFiberedInGroupoids
     exact congrArg Quiver.Hom.unop (huniq θ.op ⟨heq, congrArg Quiver.Hom.op hθfac⟩)
 
 private def elementArrow {C : Type u} [Category.{v} C]
-    (U : Functor C (Type uU)) {T T' : C} (g : T ⟶ T') (x : U.obj T) :
+    (U : CategoryTheory.Functor C (Type uU)) {T T' : C} (g : T ⟶ T') (x : U.obj T) :
     (Functor.elementsMk U T x : U.Elements) ⟶ Functor.elementsMk U T' (U.map g x) :=
   Functor.Elements.homMk g rfl
 
 private def elementImageArrow {C : Type u} [Category.{v} C]
-    (U : Functor C (Type uU)) (f : U.Elements ⥤ F) {T T' : C} (g : T ⟶ T')
+    (U : CategoryTheory.Functor C (Type uU)) (f : U.Elements ⥤ F) {T T' : C} (g : T ⟶ T')
     (x : U.obj T) : f.obj (U.elementsMk T x) ⟶ f.obj (U.elementsMk T' (U.map g x)) :=
   f.map (elementArrow U g x)
 
 private lemma elementImageArrow_id {C : Type u} [Category.{v} C]
-    (U : Functor C (Type uU)) (f : U.Elements ⥤ F) {T : C}
+    (U : CategoryTheory.Functor C (Type uU)) (f : U.Elements ⥤ F) {T : C}
     (x : U.obj T) :
     elementImageArrow U f (𝟙 T) x =
       eqToHom (congrArg f.obj (Functor.Elements.ext
@@ -181,7 +182,7 @@ private lemma elementImageArrow_id {C : Type u} [Category.{v} C]
   exact eqToHom_map f e
 
 private lemma elementImageArrow_comp {C : Type u} [Category.{v} C]
-    (U : Functor C (Type uU)) (f : U.Elements ⥤ F) {T T' T'' : C}
+    (U : CategoryTheory.Functor C (Type uU)) (f : U.Elements ⥤ F) {T T' T'' : C}
     (g : T ⟶ T') (h : T' ⟶ T'') (x : U.obj T)
     (e : (U.elementsMk T'' (U.map (g ≫ h) x) : U.Elements) =
       U.elementsMk T'' (U.map h (U.map g x))) :
@@ -207,7 +208,7 @@ private lemma elementImageArrow_comp {C : Type u} [Category.{v} C]
   simpa only [hmapcast, Functor.map_comp] using congrArg f.map he
 
 private lemma elementImageArrow_map {C : Type u} [Category.{v} C]
-    (U : Functor C (Type uU)) (p : F ⥤ C) (f : U.Elements ⥤ F)
+    (U : CategoryTheory.Functor C (Type uU)) (p : F ⥤ C) (f : U.Elements ⥤ F)
     (over : f ⋙ p = Functor.Elements.π U)
     {T T' : C} (g : T ⟶ T') (x : U.obj T) :
     p.map (elementImageArrow U f g x) =
@@ -324,7 +325,7 @@ private lemma mapPresentationArrow_unique
 
 @[implicit_reducible]
 private noncomputable def presentationArrowFunctor
-    (hp : IsCofiberedInGroupoids p) : Functor C (Type (max w uU)) where
+    (hp : IsCofiberedInGroupoids p) : CategoryTheory.Functor C (Type (max w uU)) where
   obj T := PresentationArrow p U f over T
   map {T T'} g := ConcreteCategory.ofHom (TypeCat.Fun.mk fun a =>
     mapPresentationArrow p U f over hp g a)
@@ -392,7 +393,7 @@ private noncomputable def presentationArrowFunctor
             eqToHom (congrArg (fun x ↦ f.obj (U.elementsMk _ x)) hs) =
           elementImageArrow U f (g ≫ h) a.source := by
         rw [hsource'.symm]
-        exact comp_eqToHom_comp_eqToHom_symm _ _
+        exact CategoryTheory.comp_eqToHom_comp_eqToHom_symm _ _
       calc
         elementImageArrow U f (g ≫ h) a.target ≫
             eqToHom (congrArg (fun x ↦ f.obj (U.elementsMk _ x)) ht).symm ≫ hb.iso.hom ≫
@@ -460,7 +461,7 @@ private lemma presentationArrow_vertical_lift {T : C}
 @[implicit_reducible]
 private def presentationTwoFibreObject {T : C}
     (a : PresentationArrow p U f over T) :
-    TwoFibreProductOver (Functor.Elements.π U)
+    CategoryTheory.TwoFibreProductOver (Functor.Elements.π U)
       (Functor.Elements.π U) p f f := {
   base := T
   x := U.elementsMk T a.target
@@ -529,7 +530,7 @@ attribute [local simp] presentationToTwoFibreHom_hbase
 private noncomputable def presentationToTwoFibreFunctor
     (hp : IsCofiberedInGroupoids p) :
     (presentationArrowFunctor p U f over hp).Elements ⥤
-      TwoFibreProductOver (Functor.Elements.π U)
+      CategoryTheory.TwoFibreProductOver (Functor.Elements.π U)
         (Functor.Elements.π U) p f f where
   obj q := presentationTwoFibreObject p U f over q.val
   map {P Q} e := presentationToTwoFibreHom p U f over hp P.val Q.val e.hom (by
@@ -538,19 +539,19 @@ private noncomputable def presentationToTwoFibreFunctor
     exact h)
   map_id P := by
     cases P
-    apply TwoFibreProductOver.Hom.ext
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext
     · exact Functor.Elements.id_hom _
     · apply Functor.Elements.hom_ext; exact Functor.Elements.id_hom _
     · apply Functor.Elements.hom_ext; exact Functor.Elements.id_hom _
   map_comp {X Y Z} e₁ e₂ := by
     cases X; cases Y; cases Z
-    apply TwoFibreProductOver.Hom.ext
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext
     · exact Functor.Elements.comp_hom _ _
     · apply Functor.Elements.hom_ext; exact Functor.Elements.comp_hom _ _
     · apply Functor.Elements.hom_ext; exact Functor.Elements.comp_hom _ _
 
 private noncomputable def presentationArrowOfTwoFibreProduct
-    (Q : TwoFibreProductOver (Functor.Elements.π U)
+    (Q : CategoryTheory.TwoFibreProductOver (Functor.Elements.π U)
       (Functor.Elements.π U) p f f) : PresentationArrow p U f over Q.base := by
   let target := U.map (eqToHom Q.hx) Q.x.val
   let source := U.map (eqToHom Q.hy) Q.y.val
@@ -583,7 +584,7 @@ private noncomputable def presentationArrowOfTwoFibreProduct
   simp
 
 private abbrev PresentationFibreProduct :=
-  TwoFibreProductOver (Functor.Elements.π U)
+  CategoryTheory.TwoFibreProductOver (Functor.Elements.π U)
     (Functor.Elements.π U) p f f
 
 private def presentationFibreTarget (Q : PresentationFibreProduct p U f) : U.obj Q.base :=
@@ -733,7 +734,7 @@ private lemma presentationTwoFibreObject_fromObject
 private lemma presentationFibreHom_ext
     {Q Q' : PresentationFibreProduct p U f} {g h : Q ⟶ Q'}
     (he : g.hbase = h.hbase) : g = h := by
-  apply TwoFibreProductOver.Hom.ext he
+  apply CategoryTheory.TwoFibreProductOver.Hom.ext he
   · apply Functor.Elements.hom_ext
     rw [presentationFibreHom_a_val, presentationFibreHom_a_val, he]
   · apply Functor.Elements.hom_ext
@@ -741,8 +742,8 @@ private lemma presentationFibreHom_ext
 
 private lemma fibreProduct_eqToHom_hbase {Q Q' : PresentationFibreProduct p U f}
     (h : Q = Q') : (eqToHom h).hbase =
-      eqToHom (congrArg TwoFibreProductOver.base h) :=
-  eqToHom_map (TwoFibreProductOver.structureFunctor _ _ p f f) h
+      eqToHom (congrArg CategoryTheory.TwoFibreProductOver.base h) :=
+  eqToHom_map (CategoryTheory.TwoFibreProductOver.structureFunctor _ _ p f f) h
 
 private lemma presentationUnitObjectEq
     (hp : IsCofiberedInGroupoids p)
@@ -787,7 +788,7 @@ private noncomputable def presentationFibreEquivalence
       apply presentationFibreHom_ext p U f
       simp only [Functor.id_map, Functor.comp_map, eqToIso.hom,
         presentationFromTwoFibreFunctor, presentationToTwoFibreFunctor]
-      simp only [TwoFibreProductOver.comp_hbase, presentationToTwoFibreHom_hbase,
+      simp only [CategoryTheory.TwoFibreProductOver.comp_hbase, presentationToTwoFibreHom_hbase,
         fibreProduct_eqToHom_hbase, Functor.Elements.homMk]
       change g.hbase ≫ 𝟙 _ = 𝟙 _ ≫ g.hbase
       simp)
@@ -796,7 +797,7 @@ private noncomputable def presentationFibreEquivalence
     have h2 := presentationTwoFibreObject_fromObject_base p U f over
       (presentationTwoFibreObject p U f over x.val)
     apply presentationFibreHom_ext p U f
-    simp only [TwoFibreProductOver.comp_hbase, TwoFibreProductOver.id_hbase,
+    simp only [CategoryTheory.TwoFibreProductOver.comp_hbase, CategoryTheory.TwoFibreProductOver.id_hbase,
       presentationToTwoFibreFunctor, NatIso.ofComponents_hom_app,
       presentationToTwoFibreHom_hbase, h1, h2]
     exact Category.id_comp _
@@ -1015,7 +1016,7 @@ arrow functor is the two-fibre product, and whose source, target, and compositio
 prescribed projections. -/
 structure PresentationGroupoid where
   /-- The functor `R = U ×_F U`. -/
-  arrows : Functor C (Type (max w uU))
+  arrows : CategoryTheory.Functor C (Type (max w uU))
   /-- The second projection `s : R ⟶ U`. -/
   source : NatTrans arrows (U ⋙ uliftFunctor.{w, uU})
   /-- The first projection `t : R ⟶ U`. -/
@@ -1029,16 +1030,16 @@ structure PresentationGroupoid where
       (source.app T) (target.app T) (fun q ↦ comp.app T q))
   /-- The category of elements of `R` is the two-fibre product category. -/
   fibreProductEquivalence : arrows.Elements ≌
-    TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f
+    CategoryTheory.TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f
   /-- The equivalence respects the structure functors to the base category. -/
   fibreProductOverBase :
     fibreProductEquivalence.functor ⋙
-        TwoFibreProductOver.structureFunctor (Functor.Elements.π U)
+        CategoryTheory.TwoFibreProductOver.structureFunctor (Functor.Elements.π U)
           (Functor.Elements.π U) p f f = Functor.Elements.π arrows
   /-- Under the preceding equivalence, the first projection is `t`. -/
   targetProjectionIso :
     fibreProductEquivalence.functor ⋙
-        TwoFibreProductOver.fst (Functor.Elements.π U)
+        CategoryTheory.TwoFibreProductOver.fst (Functor.Elements.π U)
           (Functor.Elements.π U) p f f ≅
       NatTrans.mapElements target ⋙ (uliftElementsEquivalence U).inverse
   /-- The first projection comparison lifts the identity in the base. -/
@@ -1049,7 +1050,7 @@ structure PresentationGroupoid where
   /-- Under the preceding equivalence, the second projection is `s`. -/
   sourceProjectionIso :
     fibreProductEquivalence.functor ⋙
-        TwoFibreProductOver.snd (Functor.Elements.π U)
+        CategoryTheory.TwoFibreProductOver.snd (Functor.Elements.π U)
           (Functor.Elements.π U) p f f ≅
       NatTrans.mapElements source ⋙ (uliftElementsEquivalence U).inverse
   /-- The second projection comparison lifts the identity in the base. -/
@@ -1135,3 +1136,4 @@ noncomputable def presentationGroupoid
 end Deformation
 
 end
+end Stacks

@@ -76,15 +76,17 @@ has a representative small at the module universe.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
@@ -349,17 +351,17 @@ private lemma moduleSheafOverConstantCoefficientsFunctor_preservesFiniteColimits
 /-- The objects of the small étale site of `X` whose underlying scheme is no larger than `X`
 itself. -/
 private def boundedByBase : ObjectProperty (SmallEtale B X.obj X.property) :=
-  fun T => ((SmallEtale.toScheme B X.obj X.property).obj T).size ≤ X.obj.size
+  fun T => (Scheme.size ((SmallEtale.toScheme B X.obj X.property).obj T)) ≤ (Scheme.size X.obj)
 
 /-- The subsite of objects no larger than the base is essentially small at any universe at
 which the size of the base has a small representative. -/
-private lemma boundedByBase_essentiallySmall [Small.{w} X.obj.size.out] :
+private lemma boundedByBase_essentiallySmall [Small.{w} (Scheme.size X.obj).out] :
     EssentiallySmall.{w} (boundedByBase B X).FullSubcategory := by
   classical
-  let bound := Cardinal.mk (Set X.obj.size.out)
-  let _ : Small.{w} bound.out := small_out_cardinalMk (Set X.obj.size.out)
-  have size_lt : X.obj.size < bound := by
-    simpa only [bound, Cardinal.mk_set, Cardinal.mk_out] using Cardinal.cantor X.obj.size
+  let bound := Cardinal.mk (Set (Scheme.size X.obj).out)
+  let _ : Small.{w} bound.out := small_out_cardinalMk (Set (Scheme.size X.obj).out)
+  have size_lt : (Scheme.size X.obj) < bound := by
+    simpa only [bound, Cardinal.mk_set, Cardinal.mk_out] using Cardinal.cantor (Scheme.size X.obj)
   let base : SchemeBelow bound := ⟨X.obj, size_lt⟩
   let _ : EssentiallySmall.{w} (SchemeBelow bound) :=
     essentiallySmall_schemeBelow_of_small_out bound
@@ -401,8 +403,8 @@ private def affineCoverObj (T : SmallEtale B X.obj X.property)
     (boundedByBase B X).FullSubcategory :=
   let S := (SmallEtale.toScheme B X.obj X.property).obj T
   let structureMap := S.affineCover.f i ≫ B.inclusion.map T.obj.hom
-  have _ : Etale (B.inclusion.map T.obj.hom) := Stacks.EtaleCohomology.etale_hom B X.property T
-  have bound : (S.affineCover.X i).size ≤ X.obj.size :=
+  have _ : AlgebraicGeometry.Etale (B.inclusion.map T.obj.hom) := Stacks.EtaleCohomology.etale_hom B X.property T
+  have bound : (Scheme.size (S.affineCover.X i)) ≤ (Scheme.size X.obj) :=
     Scheme.size_le_of_locallyOfFiniteType structureMap
   ⟨Stacks.EtaleCohomology.mkObj B X.property (S.affineCover.X i) structureMap
     (bound.trans_lt X.property) inferInstance, bound⟩
@@ -445,8 +447,8 @@ private lemma boundedByBase_oneHypercoverDense
   apply Functor.IsOneHypercoverDense.of_hasPullbacks
   intro T
   let S := (SmallEtale.toScheme B X.obj X.property).obj T
-  let _ : Small.{w} S.size.out := hsmall S.size T.obj.left.property
-  let _ : Small.{w} S := S.small_of_size_le S.size le_rfl
+  let _ : Small.{w} (Scheme.size S).out := hsmall (Scheme.size S) T.obj.left.property
+  let _ : Small.{w} S := (Scheme.small_of_size_le S (Scheme.size S) le_rfl)
   let _ : Small.{w} S.affineCover.I₀ := inferInstanceAs (Small.{w} S)
   let e := equivShrink.{w} S.affineCover.I₀
   refine ⟨Shrink.{w} S.affineCover.I₀, fun i => affineCoverObj B X T (e.symm i),
@@ -474,7 +476,7 @@ private lemma moduleSheafOverConstantCoefficientsFunctor_preservesFiniteColimits
     PreservesFiniteColimits (moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ) := by
   let inclusion := (boundedByBase B X).ι
   let topology := inclusion.inducedTopology (SmallEtale.topology B X.obj X.property)
-  let _ : Small.{w} X.obj.size.out := hsmall X.obj.size X.property
+  let _ : Small.{w} (Scheme.size X.obj).out := hsmall (Scheme.size X.obj) X.property
   have := boundedByBase_essentiallySmall B X
   have := boundedByBase_coverDense B X
   let _ : inclusion.IsOneHypercoverDense.{w} topology
@@ -521,23 +523,23 @@ private lemma moduleSheaf_isZero_obj_of_isEmpty
 site as soon as `κ` is below the cutoff. -/
 private def coproductObj (κ : Cardinal.{u}) (hκ : κ < B.cutoff)
     (T : SmallEtale B X.obj X.property) : SmallEtale B X.obj X.property :=
-  have hS : Etale (B.inclusion.map T.obj.hom) := Stacks.EtaleCohomology.etale_hom B X.property T
-  have _ : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-  have bound : (∐ fun _ : κ.out =>
-      (SmallEtale.toScheme B X.obj X.property).obj T).size < B.cutoff := by
+  have hS : AlgebraicGeometry.Etale (B.inclusion.map T.obj.hom) := Stacks.EtaleCohomology.etale_hom B X.property T
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have bound : (Scheme.size (∐ fun _ : κ.out =>
+      (SmallEtale.toScheme B X.obj X.property).obj T)) < B.cutoff := by
     refine (schemeSize_coproduct_le _
-      (max κ ((SmallEtale.toScheme B X.obj X.property).obj T).size)
-      (((SmallEtale.toScheme B X.obj X.property).obj T).aleph0_le_size.trans
+      (max κ (Scheme.size ((SmallEtale.toScheme B X.obj X.property).obj T)))
+      ((Scheme.aleph0_le_size ((SmallEtale.toScheme B X.obj X.property).obj T)).trans
         (le_max_right _ _))
       (by simpa only [Cardinal.mk_out] using
-        le_max_left κ ((SmallEtale.toScheme B X.obj X.property).obj T).size)
+        le_max_left κ (Scheme.size ((SmallEtale.toScheme B X.obj X.property).obj T)))
       (fun _ => le_max_right _ _)).trans_lt ?_
     exact max_lt hκ T.obj.left.property
   Stacks.EtaleCohomology.mkObj B X.property
     (∐ fun _ : κ.out => (SmallEtale.toScheme B X.obj X.property).obj T)
-    (Sigma.desc fun _ => B.inclusion.map T.obj.hom) bound
-    (IsZariskiLocalAtSource.sigmaDesc (P := @Etale) fun _ => hS)
+    (Limits.Sigma.desc fun _ => B.inclusion.map T.obj.hom) bound
+    (AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale) fun _ => hS)
 
 /-- The `κ` tautological inclusions of an object into its `κ`-fold disjoint union. -/
 private def coproductHom (κ : Cardinal.{u}) (hκ : κ < B.cutoff)
@@ -552,7 +554,7 @@ private lemma coproduct_mem_topology (κ : Cardinal.{u}) (hκ : κ < B.cutoff)
     Sieve.ofArrows _ (coproductHom B X κ hκ T) ∈
       SmallEtale.topology B X.obj X.property (coproductObj B X κ hκ T) :=
   Stacks.EtaleCohomology.ofArrows_mem_topology B X.property _ _ fun x =>
-    (sigmaOpenCover
+    (AlgebraicGeometry.sigmaOpenCover
       (fun _ : κ.out => (SmallEtale.toScheme B X.obj X.property).obj T)).exists_eq x
 
 /-- Any family of sections indexed by the tautological covering of the disjoint union is
@@ -575,7 +577,7 @@ private lemma coproductHom_compatible (κ : Cardinal.{u}) (hκ : κ < B.cutoff)
       exact congrArg (SmallEtale.toScheme B X.obj X.property).map hab
     rw [Stacks.EtaleCohomology.hom_ext B X.property hunderlying]
   · let _ : IsEmpty ((SmallEtale.toScheme B X.obj X.property).obj Z) :=
-      isEmpty_of_commSq_sigmaι_of_ne
+      AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne
         (g := fun _ : κ.out => (SmallEtale.toScheme B X.obj X.property).obj T)
         ⟨congrArg (SmallEtale.toScheme B X.obj X.property).map hab⟩ hij
     exact (moduleSheaf_isZero_obj_of_isEmpty B X Λ F Z).eq_of_tgt _ _
@@ -647,3 +649,4 @@ instance moduleSheafOverConstantCoefficientsFunctor_preservesFiniteColimits :
 end AlgebraicGeometry
 
 end
+end Stacks

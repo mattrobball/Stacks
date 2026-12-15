@@ -54,7 +54,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- **The canonical arrow of [Stacks, Tag 0709]**, `Pext^n_A(M, N) ⟶ Ext^n_{Mod(𝒪)}(M^a, N^a)`,
 for every `n`: the class of a cocycle `f : M → Iⁿ` of a pure injective resolution `N ⟶ Iᐧ` goes to
@@ -72,7 +72,7 @@ public def pureExtToExt (M N : ModuleCat.{u} A) (n : ℕ) :
     letI : HasExt.{u + 1} (SheafOfModules.{u} B.structureSheaf) :=
       hasExt_of_hasDerivedCategory _
     Module.pureExt (A := A) M N n →+
-      Ext ((associatedTilde B).obj M) ((associatedTilde B).obj N) n :=
+      Abelian.Ext ((associatedTilde B).obj M) ((associatedTilde B).obj N) n :=
   letI := adequate_isClosedUnderKernels.{u, u} B
   letI := adequate_isClosedUnderCokernels.{u, u} B
   letI := adequate_isClosedUnderFiniteProducts.{u, u} B

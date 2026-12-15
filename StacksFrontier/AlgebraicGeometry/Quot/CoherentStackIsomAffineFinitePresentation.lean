@@ -40,15 +40,17 @@ scheme `U` lying over one and the same point `U ⟶ B`. Then the isomorphism she
 * [Stacks Project, Tag 0DLY](https://stacks.math.columbia.edu/tag/0DLY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The points of `H` over `U` along a composite `H ⟶ E ⟶ U`.** For `p : H ⟶ E` and
 `ι : E ⟶ U`, the points of `H` over `U` along `p ≫ ι`, read on `(Sch/U)_fppf`, are the sections
@@ -59,7 +61,7 @@ def overSchemePointsCompIsoPointPresheaf {U : BigFppfOver B S hS}
     (p : H ⟶ (schemeSpaceFunctor B S hS).obj E) :
     overSchemePoints (p ≫ (schemeSpaceFunctor B S hS).map ι) ≅
       (Over.iteratedSliceBackward U).op ⋙
-        OverShriek.fiber (𝟙 (yoneda.obj U)) (p.hom ≫ yoneda.map ι) :=
+        CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) (p.hom ≫ yoneda.map ι) :=
   NatIso.ofComponents
     (fun a => Equiv.toIso (Equiv.subtypeEquivRight fun s =>
       Iff.of_eq (congrArg (fun t => (p.hom ≫ yoneda.map ι).app _ s = t)
@@ -136,7 +138,7 @@ theorem coherentIsomPresheaf_affineFinitePresentation :
       ∃ (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
         Nonempty (G ⋙ uliftFunctor.{u + 1, u} ≅
-          ((Over.iteratedSliceBackward U).op ⋙ (coherentCFG D).val.p.isomPresheaf x x') ⋙
+          ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf (coherentCFG D).val.p x x')) ⋙
             uliftFunctor.{u, u + 1}) ∧
         affineFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -167,7 +169,7 @@ theorem coherentIsomPresheaf_affineFinitePresentation :
             ι tA rfl tA'
           p θ rfl hfac ≪≫
         Functor.isoWhiskerRight
-          ((Functor.morPresheafIsoHomOver (coherentSiteProjection D.categoryData) x y).symm ≪≫
+          ((CategoryTheory.Functor.morPresheafIsoHomOver (coherentSiteProjection D.categoryData) x y).symm ≪≫
             (@Stack.isomPresheafIsoMorPresheaf _ _ _ _ (coherentSiteProjection D.categoryData)
               (cohIsFibered D) D.isFiberedInGroupoids_siteProjection _ x y).symm)
           uliftFunctor.{u, u + 1})
@@ -180,3 +182,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -24,6 +24,7 @@ argument for the higher `Ext` groups of Tag 06ZG runs.
   `(C, V) → (C[ε], V ⊕ V)` given by `v ↦ (v, 0)` and `v ↦ (0, v)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor
@@ -388,3 +389,4 @@ end Coordinates
 end AdequateFunctor
 
 end
+end Stacks

@@ -33,8 +33,8 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 theorem deRhamPullbackSquare_smul (m : ℤ)
     (a : (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
       ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)).obj.obj (op ⊤))
-    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m) :
+    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m) :
     deRhamPullbackSquare g' f' f g w m (a • z) =
       (show (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
           ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf)).obj.obj (op ⊤) from

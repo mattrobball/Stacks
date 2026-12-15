@@ -30,9 +30,11 @@ automorphisms of `L`, and `L^H` is `IntermediateField.fixedField H`.
 
 @[expose] public section
 
+namespace Stacks
 open IntermediateField
 
 namespace IsGalois
+open scoped _root_.IsGalois
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
@@ -53,17 +55,18 @@ theorem fixedField_bijective_and_isGalois_iff_normal [FiniteDimensional K L] [Is
   have hleft : ∀ H : Subgroup Gal(L/K), (fixedField H).fixingSubgroup = H :=
     fun H ↦ fixingSubgroup_fixedField H
   have hright : ∀ M : IntermediateField K L, fixedField M.fixingSubgroup = M :=
-    fun M ↦ fixedField_fixingSubgroup M
+    fun M ↦ _root_.IsGalois.fixedField_fixingSubgroup M
   have hnormal : ∀ H : Subgroup Gal(L/K), H.Normal ↔ IsGalois K (fixedField H) := by
     intro H
     refine ⟨fun _ ↦ inferInstance, fun _ ↦ ?_⟩
     rw [← hleft H]
-    exact fixingSubgroup_normal_of_isGalois (fixedField H)
-  refine ⟨fixedField_top, ⟨fun H₁ H₂ h ↦ ?_, fun M ↦ ⟨M.fixingSubgroup, hright M⟩⟩, hleft, hright,
+    exact _root_.IsGalois.fixingSubgroup_normal_of_isGalois (fixedField H)
+  refine ⟨_root_.IsGalois.fixedField_top, ⟨fun H₁ H₂ h ↦ ?_, fun M ↦ ⟨M.fixingSubgroup, hright M⟩⟩, hleft, hright,
     hnormal, fun M ↦ ?_⟩
   · rw [← hleft H₁, ← hleft H₂, h]
-  · refine ⟨fun h ↦ ?_, fun _ ↦ fixingSubgroup_normal_of_isGalois M⟩
+  · refine ⟨fun h ↦ ?_, fun _ ↦ _root_.IsGalois.fixingSubgroup_normal_of_isGalois M⟩
     have := (hnormal M.fixingSubgroup).1 h
     rwa [hright M] at this
 
 end IsGalois
+end Stacks

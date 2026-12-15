@@ -86,24 +86,26 @@ what the Nagata compactification theorem Stacks 0F4D feeds it.
 * [Stacks Project, Tag 06NH](https://stacks.math.columbia.edu/tag/06NH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_Enlargement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   CategoryTheory.Limits.functorCategoryHasLimitsOfShape
 
 /-- The pullback of two morphisms of presheaves on the big fppf site over `S`. -/
 local instance (priority := high) hasPullback_presheaf_Enlargement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -133,7 +135,7 @@ private theorem exists_layer_not_le_then_le
 the image of an open immersion of schemes is the image of a field-valued point of the
 smaller representable. -/
 private theorem fieldPoint_factors_through_open
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (j : V ⟶ U)
     [AlgebraicGeometry.IsOpenImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)]
@@ -154,10 +156,10 @@ private theorem fieldPoint_factors_through_open
       (inferInstance : Subsingleton (PrimeSpectrum p.carrier)).elim _ _
     subst z
     simpa [AlgebraicGeometry.Space.schemePoint, G] using hp
-  let ψ : Spec (.of p.carrier) ⟶ G.obj V :=
-    IsOpenImmersion.lift (G.map j) (G.map p.value) hrange
+  let ψ : AlgebraicGeometry.Spec (.of p.carrier) ⟶ G.obj V :=
+    AlgebraicGeometry.IsOpenImmersion.lift (G.map j) (G.map p.value) hrange
   have hψ : ψ ≫ G.map j = G.map p.value :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let k : A.left ⟶ V.left :=
     B.inclusion.preimage
       (show B.inclusion.obj A.left ⟶ B.inclusion.obj V.left from ψ)
@@ -197,7 +199,7 @@ private theorem fieldPoint_factors_through_open
 /-- Open subspaces whose point sets are included one in the other are included one in the
 other. -/
 private theorem le_of_range_pointsMap_subset
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X) {V U : Subfunctor X}
     (hV : AlgebraicGeometry.Space.IsOpenSubspace B S hS V)
@@ -218,7 +220,7 @@ private theorem le_of_range_pointsMap_subset
 open subspace `W` of `X`: its point set is the union of the point set of `U` and the image
 of the étale morphism, and the étale morphism factors through it. -/
 private theorem exists_openSubspace_union_range
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     (hY : AlgebraicGeometry.IsAlgebraicSpace B S hS Y)
@@ -259,7 +261,7 @@ private theorem exists_openSubspace_union_range
 /-- The first projection of a pullback has dense image as soon as some morphism with dense
 image into the first factor lifts to the pullback. -/
 private theorem denseRange_pullback_fst_of_lift
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A D V X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hA : AlgebraicGeometry.IsAlgebraicSpace B S hS A)
     (i : A ⟶ X) (f : V ⟶ X) (d : D ⟶ A) (g : D ⟶ V)
@@ -267,7 +269,7 @@ private theorem denseRange_pullback_fst_of_lift
     (hd : letI := AlgebraicGeometry.Space.pointTopology B S hS A
       DenseRange (AlgebraicGeometry.Space.pointsMap B S hS D d)) :
     letI := AlgebraicGeometry.Space.pointTopology B S hS A
-    DenseRange (AlgebraicGeometry.Space.pointsMap B S hS (pullback i f) (pullback.fst i f)) := by
+    DenseRange (AlgebraicGeometry.Space.pointsMap B S hS (Limits.pullback i f) (pullback.fst i f)) := by
   let := AlgebraicGeometry.Space.pointTopology B S hS A
   apply hd.mono
   rintro _ ⟨x, rfl⟩
@@ -277,12 +279,12 @@ private theorem denseRange_pullback_fst_of_lift
 /-- Two affine objects of the big fppf site have a coproduct in the site which is again
 affine and realizes the coproduct of the underlying schemes. -/
 private theorem exists_affine_coproduct
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A D : AlgebraicGeometry.BigFppfOver B S hS)
-    (hA : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A))
-    (hD : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D)) :
+    (hA : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A))
+    (hD : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D)) :
     ∃ (E : AlgebraicGeometry.BigFppfOver B S hS) (i : A ⟶ E) (j : D ⟶ E),
-      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj E) ∧
+      AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj E) ∧
       ∃ e : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A ⨿
           (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D) ≅
           (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj E,
@@ -290,7 +292,7 @@ private theorem exists_affine_coproduct
         coprod.inr ≫ e.hom = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j := by
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have hsum : B.Contains (T.obj A ⨿ T.obj D) := by
-    change (T.obj A ⨿ T.obj D).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (T.obj A ⨿ T.obj D)) < B.cutoff
     rw [Scheme.size_congr (AlgebraicGeometry.coprodIsoSigma (T.obj A) (T.obj D))]
     apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
     · simp
@@ -316,9 +318,9 @@ private theorem exists_affine_coproduct
     B.inclusion.map_preimage _
   have hj : T.map j = (coprod.inr : T.obj D ⟶ T.obj A ⨿ T.obj D) :=
     B.inclusion.map_preimage _
-  let : IsAffine (T.obj A) := hA
-  let : IsAffine (T.obj D) := hD
-  refine ⟨E, i, j, (inferInstance : IsAffine (T.obj A ⨿ T.obj D)),
+  let : AlgebraicGeometry.IsAffine (T.obj A) := hA
+  let : AlgebraicGeometry.IsAffine (T.obj D) := hD
+  refine ⟨E, i, j, (inferInstance : AlgebraicGeometry.IsAffine (T.obj A ⨿ T.obj D)),
     Iso.refl _, ?_, ?_⟩
   · change (coprod.inl : T.obj A ⟶ T.obj A ⨿ T.obj D) ≫ 𝟙 _ = T.map i
     exact (Category.comp_id _).trans hi.symm
@@ -363,7 +365,7 @@ factors as an open immersion `i` followed by `g`, the preimage of the closed sub
 `g` lands in the image of `i` on points, and `f` is an isomorphism over the closed subspace,
 then so is `g`. -/
 private theorem isIso_fromPreimage_of_factorsThrough_open
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A E X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hE : AlgebraicGeometry.IsAlgebraicSpace B S hS E)
     (Z : Subfunctor X) (hZ : AlgebraicGeometry.Space.IsClosedSubspace B S hS Z)
@@ -421,13 +423,13 @@ affine open; this is the case `U = X` of
 `AlgebraicGeometry.Space.exists_dense_affine_openImmersion`, transported along the
 isomorphism between the top open subspace and the space itself. -/
 theorem exists_dense_affine_openImmersion_self
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     (hN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X) :
     ∃ (D : AlgebraicGeometry.BigFppfOver B S hS) (u : yoneda.obj D ⟶ X),
-      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D) ∧
+      AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D) ∧
       AlgebraicGeometry.Space.IsOpenImmersion B S hS u ∧
       DenseRange (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj D) u) := by
   classical
@@ -446,7 +448,7 @@ theorem exists_dense_affine_openImmersion_self
 /-- If an open subspace `V` of an algebraic space is not contained in an open subspace `U`,
 then some point of `V` is not a point of `U`. -/
 theorem exists_point_of_not_le
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X) {V U : Subfunctor X}
     (hV : AlgebraicGeometry.Space.IsOpenSubspace B S hS V)
@@ -463,8 +465,8 @@ contains `U`, the pair `(U ⊆ W, V ⟶ W)` is an elementary distinguished squar
 `U ×_X V ⟶ U` has dense image. -/
 @[stacks 0F4C]
 theorem exists_affine_etale_isElementaryDistinguishedSquare
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     (hXnoeth : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X)
@@ -478,7 +480,7 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
       (hW : AlgebraicGeometry.Space.IsOpenSubspace B S hS W)
       (hUW : U < W)
       (f : yoneda.obj V ⟶ W.toFunctor),
-      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) ∧
       AlgebraicGeometry.Space.IsEtale B S hS (f ≫ W.ι) ∧
       (Set.range (AlgebraicGeometry.Space.pointsMap B S hS W.toFunctor W.ι) =
         Set.range (AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι) ∪
@@ -487,7 +489,7 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
         (Subfunctor.range (Subfunctor.homOfLe hUW.le)) f ∧
       (letI : TopologicalSpace (AlgebraicGeometry.Space.points B S hS U.toFunctor) :=
         AlgebraicGeometry.Space.pointTopology B S hS U.toFunctor
-       DenseRange (AlgebraicGeometry.Space.pointsMap B S hS (pullback U.ι (f ≫ W.ι))
+       DenseRange (AlgebraicGeometry.Space.pointsMap B S hS (Limits.pullback U.ι (f ≫ W.ι))
          (pullback.fst U.ι (f ≫ W.ι)))) := by
   classical
   obtain ⟨n, Useq, hn, hUzero, hUend, hUopen, hUdesc, hstrata⟩ :=
@@ -529,7 +531,7 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
       (AlgebraicGeometry.Space.pointsMap B S hS (T q).toFunctor ((T q).ι ≫ (Useq p).ι)) :=
     hstratum ⟨hxUp, hxnotU⟩
   obtain ⟨t, ht⟩ := Set.mem_range.mp hxT
-  let P := pullback (T q).ι (fp q)
+  let P := Limits.pullback (T q).ι (fp q)
   let fst := pullback.fst (T q).ι (fp q)
   let lift : (T q).toFunctor ⟶ P := inv fst
   have hlift : lift ≫ fst = 𝟙 _ := by
@@ -572,12 +574,12 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
     ObjectProperty.homMk (AlgebraicGeometry.Scheme.Opens.ι Vop)
   let V : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (jleft ≫ (Vp q).hom)
   let j : V ⟶ Vp q := Over.homMk jleft
-  have hVaff : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) := by
-    change IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme Vop)
+  have hVaff : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme Vop)
     exact hVop.1
   have hjOpen : AlgebraicGeometry.IsOpenImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) := by
-    change AlgebraicGeometry.IsOpenImmersion (Scheme.Opens.ι Vop)
+    change AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι Vop)
     infer_instance
   have hjEtale : AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map j) :=
     isEtale_of_isOpenImmersion_aux (isOpenImmersion_yoneda_map_aux B S hS j hjOpen)
@@ -589,7 +591,7 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
     isEtale_comp_aux fUp (Useq p).ι hfUp (isEtale_of_isOpenImmersion_aux hUp.2)
   let := hjOpen
   have hyrange : y ∈ Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) := by
-    change y ∈ Set.range (Scheme.Opens.ι Vop)
+    change y ∈ Set.range (AlgebraicGeometry.Scheme.Opens.ι Vop)
     simpa using hyVop
   obtain ⟨rv, hrv⟩ := fieldPoint_factors_through_open B S hS j r hyrange
   have hxV : x ∈ Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj V) fX) := by
@@ -650,19 +652,19 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
     apply isEtale_of_scheme_openCover B S hS hW.1 fE K k hkOpen
     · intro z
       obtain ⟨z, rfl⟩ := eE.hom.homeomorph.surjective z
-      obtain ⟨z, rfl⟩ := (coprodMk (G.obj V) (G.obj D)).surjective z
+      obtain ⟨z, rfl⟩ := (AlgebraicGeometry.coprodMk (G.obj V) (G.obj D)).surjective z
       cases z with
       | inl v =>
         refine ⟨true, v, ?_⟩
         change G.map iE v = _
         rw [← hiE]
-        simp only [coprodMk_inl, Scheme.Hom.comp_apply]
+        simp only [AlgebraicGeometry.coprodMk_inl, AlgebraicGeometry.Scheme.Hom.comp_apply]
         rfl
       | inr d =>
         refine ⟨false, d, ?_⟩
         change G.map jE d = _
         rw [← hjE]
-        simp only [coprodMk_inr, Scheme.Hom.comp_apply]
+        simp only [AlgebraicGeometry.coprodMk_inr, AlgebraicGeometry.Scheme.Hom.comp_apply]
         rfl
     · intro b
       cases b
@@ -742,3 +744,4 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

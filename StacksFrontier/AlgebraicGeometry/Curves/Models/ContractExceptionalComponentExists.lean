@@ -39,10 +39,10 @@ there is a contraction `f : X ⟶ X'` of `C_n`. -/
 @[stacks 0C6C "the contraction f : X -> X' of the exceptional component C_n exists"]
 theorem exists_isContractionOfExceptionalCurve_specialFiberComponentIdeal
     (N : irreducibleComponents S.specialFiber) {κ : Type u} [Field κ]
-    {e : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
-    (hN : (S.specialFiberComponentIdeal N).IsExceptionalCurveOfFirstKind κ e) :
+    {e : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
+    (hN : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal N) κ e)) :
     ∃ (X' : Scheme.{u}) (f : S.X ⟶ X'),
-      IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f := by
+      AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f := by
   have hmod : IsModel S.C_to_K S.X_to_R S.genericFiberIso :=
     ⟨S.flat, S.locallyOfFiniteType, S.quasiCompact, S.genericFiberIso_over_K⟩
   obtain ⟨X', b, -, -, hb, -⟩ := exists_isContractionOfExceptionalCurve_isModel S.C_to_K S.X_to_R

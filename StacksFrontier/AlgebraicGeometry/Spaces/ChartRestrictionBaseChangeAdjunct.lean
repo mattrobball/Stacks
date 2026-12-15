@@ -268,9 +268,10 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -281,7 +282,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (V : SmallEtale B S hS Z.obj) (W : SmallEtale B S hS X.obj)
     (g : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Z.obj).obj V)
     (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.hom)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
 
 /-! ### The composite after the pullback-image factor -/
 
@@ -384,3 +385,4 @@ theorem homEquiv_restrictToChartBaseChangeIso_hom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

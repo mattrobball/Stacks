@@ -71,15 +71,16 @@ equivalence exhibiting the representing presheaf, using
 * [Stacks Project, Tag 0CM6](https://stacks.math.columbia.edu/tag/0CM6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] Cat.category StrictBicategory.category
   Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
   Pseudofunctor.CoGrothendieck.forget BasedCategory.ofFunctor
-  PresheafOfCategories.objEquiv Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.ChoiceOfPullbacks.sliceFunctor TwoFibreProductOver.fst
+  CategoryTheory.PresheafOfCategories.objEquiv Functor.Fiber Functor.Fiber.fiberInclusion
+  CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor CategoryTheory.TwoFibreProductOver.fst
 
 namespace AlgebraicGeometry.Stack
 
@@ -89,9 +90,9 @@ private def pointOfObj {C : Type u} [Category.{w, u} C]
     {P : Type v} [Category.{w', v} P] (F : Cᵒᵖ ⥤ Type z)
     (p : P ⥤ C)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : C} (x : p.Fiber U) : F.obj (Opposite.op U) := by
-  let z := (PresheafOfCategories.objEquiv (F ⋙ typeToCat)) (e.hom.functor.obj x.val)
+  let z := (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)) (e.hom.functor.obj x.val)
   have hz : z.1 = U := by
     dsimp [z]
     exact (congrArg (fun (G : P ⥤ C) => G.obj x.val) e.hom.w).trans x.property
@@ -101,16 +102,16 @@ private def objectOfPoint {C : Type u} [Category.{w, u} C]
     {P : Type v} [Category.{w', v} P] (F : Cᵒᵖ ⥤ Type z)
     (p : P ⥤ C)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : C} (a : F.obj (Opposite.op U)) : p.Fiber U := by
-  let qObj : (presheafOfCategories (F ⋙ typeToCat)).obj :=
-    (PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm ⟨U, Discrete.mk a⟩
+  let qObj : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj :=
+    (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm ⟨U, Discrete.mk a⟩
   refine ⟨e.inv.functor.obj qObj, ?_⟩
   have hb : p.obj (e.inv.functor.obj qObj) =
-      (presheafOfCategories (F ⋙ typeToCat)).p.obj qObj := by
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.obj qObj := by
     simpa only [Functor.comp_obj] using congrArg (fun G : _ ⥤ C => G.obj qObj) e.inv.w
-  have hq : (presheafOfCategories (F ⋙ typeToCat)).p.obj qObj = U := by
-    change ((PresheafOfCategories.objEquiv (F ⋙ typeToCat)) qObj).1 = U
+  have hq : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.obj qObj = U := by
+    change ((CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)) qObj).1 = U
     rfl
   exact hb.trans hq
 
@@ -141,19 +142,19 @@ private theorem pointOfObj_objectOfPoint {C : Type u} [Category.{w, u} C]
     {P : Type v} [Category.{w', v} P] (F : Cᵒᵖ ⥤ Type z)
     (p : P ⥤ C)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : C} (a : F.obj (Opposite.op U)) :
     pointOfObj (F := F) (p := p) (e := e)
         (objectOfPoint (F := F) (p := p) e a) = a := by
-  let qObj : (presheafOfCategories (F ⋙ typeToCat)).obj :=
-    (PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm ⟨U, Discrete.mk a⟩
+  let qObj : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj :=
+    (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm ⟨U, Discrete.mk a⟩
   let c := e.counitIso.hom.app qObj
-  let q := (presheafOfCategories (F ⋙ typeToCat)).p
+  let q := (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
   have hc : q.IsHomLift (𝟙 U) c := e.isHomLift_counitIso_hom_app qObj
-  let z := (PresheafOfCategories.objEquiv (F ⋙ typeToCat))
+  let z := (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat))
     (e.hom.functor.obj (e.inv.functor.obj qObj))
   have hbaseEq : (e.hom.functor.obj (e.inv.functor.obj qObj)).base = U := by
-    simpa only [q, presheafOfCategories, BasedCategory.ofFunctor,
+    simpa only [q, CategoryTheory.presheafOfCategories, BasedCategory.ofFunctor,
       Pseudofunctor.CoGrothendieck.forget_obj, Functor.comp_obj] using
       (@IsHomLift.domain_eq C _ _ _ q U U
         ((e.inv.functor ⋙ e.hom.functor).obj qObj) qObj (𝟙 U) c hc)
@@ -162,19 +163,19 @@ private theorem pointOfObj_objectOfPoint {C : Type u} [Category.{w, u} C]
     change (e.hom.functor.obj (e.inv.functor.obj qObj)).base = U
     exact hbaseEq
   have hfac : c.base = eqToHom hbaseEq ≫ eqToHom hcodEq.symm := by
-    simpa only [q, presheafOfCategories, BasedCategory.ofFunctor,
+    simpa only [q, CategoryTheory.presheafOfCategories, BasedCategory.ofFunctor,
       Pseudofunctor.CoGrothendieck.forget_obj,
       Pseudofunctor.CoGrothendieck.forget_map, Functor.comp_obj,
       Category.id_comp, Category.comp_id] using
       @IsHomLift.fac' C _ _ _ q U U ((e.inv.functor ⋙ e.hom.functor).obj qObj) qObj (𝟙 U) c hc
-  have hfib := (PresheafOfCategories.homEquiv (F ⋙ typeToCat)
+  have hfib := (CategoryTheory.PresheafOfCategories.homEquiv (F ⋙ typeToCat)
     (e.hom.functor.obj (e.inv.functor.obj qObj)) qObj c).2
   let aTarget : F.obj (Opposite.op (q.obj qObj)) := qObj.fiber.as
   have hpts₀ :
-      (PresheafOfCategories.objEquiv (F ⋙ typeToCat)
+      (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)
         (e.hom.functor.obj (e.inv.functor.obj qObj))).2.as =
       F.map (c.base).op aTarget := by
-    dsimp [PresheafOfCategories.homEquiv] at hfib
+    dsimp [CategoryTheory.PresheafOfCategories.homEquiv] at hfib
     exact Discrete.eq_of_hom hfib
   have hcodMap : F.map (eqToHom hcodEq.symm).op aTarget = a := by
     have hcodEq' : hcodEq = rfl := Subsingleton.elim _ _
@@ -183,7 +184,7 @@ private theorem pointOfObj_objectOfPoint {C : Type u} [Category.{w, u} C]
     simp
   have hbaseEq_dom : hdom = hbaseEq := Subsingleton.elim _ _
   have hpts :
-      (PresheafOfCategories.objEquiv (F ⋙ typeToCat)
+      (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)
         (e.hom.functor.obj (e.inv.functor.obj qObj))).2.as =
       F.map (eqToHom hbaseEq).op a := by
     rw [hpts₀, hfac, op_comp, Functor.map_comp]
@@ -193,7 +194,7 @@ private theorem pointOfObj_objectOfPoint {C : Type u} [Category.{w, u} C]
   calc
     pointOfObj (F := F) (p := p) (e := e)
         (objectOfPoint (F := F) (p := p) e a) = hdom ▸
-          (PresheafOfCategories.objEquiv (F ⋙ typeToCat)
+          (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)
             (e.hom.functor.obj (e.inv.functor.obj qObj))).2.as := by
       simp [pointOfObj, objectOfPoint, qObj, z]
     _ = hdom ▸ (F.map (eqToHom hbaseEq).op a) := congrArg (fun x => hdom ▸ x) hpts
@@ -205,23 +206,23 @@ private theorem objectOfPoint_pointOfObj_iso {C : Type u} [Category.{w, u} C]
     {P : Type v} [Category.{w', v} P] (F : Cᵒᵖ ⥤ Type z)
     (p : P ⥤ C)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : C} (x : p.Fiber U) :
     Nonempty (objectOfPoint (F := F) (p := p) e
         (pointOfObj (F := F) (p := p) (e := e) x) ≅ x) := by
   rcases x with ⟨x₀, hx₀⟩
   cases hx₀
-  let qObj : (presheafOfCategories (F ⋙ typeToCat)).obj :=
-    (PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm
+  let qObj : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj :=
+    (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm
       ⟨p.obj x₀, Discrete.mk (pointOfObj (F := F) (p := p) (e := e)
         (⟨x₀, rfl⟩ : p.Fiber (p.obj x₀)))⟩
-  let z := (PresheafOfCategories.objEquiv (F ⋙ typeToCat))
+  let z := (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat))
     (e.hom.functor.obj x₀)
   have hz : z.1 = p.obj x₀ := by
     dsimp [z]
     exact congrArg (fun (G : P ⥤ C) => G.obj x₀) e.hom.w
   have hq : qObj = e.hom.functor.obj x₀ := by
-    apply (PresheafOfCategories.objEquiv (F ⋙ typeToCat)).injective
+    apply (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)).injective
     apply Sigma.ext
     · exact hz.symm
     · change HEq (Discrete.mk (hz ▸ z.2.as)) z.2
@@ -252,13 +253,13 @@ private theorem objectOfPoint_pointOfObj_iso {C : Type u} [Category.{w, u} C]
       dsimp [f]
       rw [Functor.map_comp, eqToHom_map, hfac]
       simp [eqToHom_trans]
-    exact Functor.fiberIsoOfLift p f hfl⟩
+    exact CategoryTheory.Functor.fiberIsoOfLift p f hfl⟩
 
 private theorem fiberIso_of_point_eq {C : Type u} [Category.{w, u} C]
     {P : Type v} [Category.{w', v} P] (F : Cᵒᵖ ⥤ Type z)
     (p : P ⥤ C)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : C} (x y : p.Fiber U)
     (h : pointOfObj (F := F) (p := p) (e := e) x =
       pointOfObj (F := F) (p := p) (e := e) y) : Nonempty (x ≅ y) := by
@@ -270,14 +271,14 @@ private theorem pointOfObj_map_of_lift {C : Type u} [Category.{w, u} C]
     {P : Type v} [Category.{w', v} P] (F : Cᵒᵖ ⥤ Type z)
     (p : P ⥤ C)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {V W : C} {x : p.Fiber V} {y : p.Fiber W}
     (f : V ⟶ W) (g : x.val ⟶ y.val) (hg : p.IsHomLift f g) :
     pointOfObj (F := F) (p := p) (e := e) x =
       F.map f.op (pointOfObj (F := F) (p := p) (e := e) y) := by
-  let zx := (PresheafOfCategories.objEquiv (F ⋙ typeToCat))
+  let zx := (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat))
     (e.hom.functor.obj x.val)
-  let zy := (PresheafOfCategories.objEquiv (F ⋙ typeToCat))
+  let zy := (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat))
     (e.hom.functor.obj y.val)
   have hx : zx.1 = V := by
     dsimp [zx]
@@ -285,22 +286,22 @@ private theorem pointOfObj_map_of_lift {C : Type u} [Category.{w, u} C]
   have hy : zy.1 = W := by
     dsimp [zy]
     exact (congrArg (fun H : P ⥤ C => H.obj y.val) e.hom.w).trans y.property
-  have hq : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift f
+  have hq : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift f
       (e.hom.functor.map g) :=
-    Functor.isHomLift_map_of_comp_eq e.hom.w f g
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.hom.w f g
   have hmap : (e.hom.functor.map g).base =
       eqToHom hx ≫ f ≫ eqToHom hy.symm := by
-    have h₁ := IsHomLift.domain_eq (presheafOfCategories (F ⋙ typeToCat)).p
+    have h₁ := IsHomLift.domain_eq (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
       f (e.hom.functor.map g)
-    have h₂ := IsHomLift.codomain_eq (presheafOfCategories (F ⋙ typeToCat)).p
+    have h₂ := IsHomLift.codomain_eq (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
       f (e.hom.functor.map g)
-    have h := IsHomLift.fac' (presheafOfCategories (F ⋙ typeToCat)).p f
+    have h := IsHomLift.fac' (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p f
       (e.hom.functor.map g)
     change (e.hom.functor.map g).base = _ at h
     simpa [h₁, h₂, Category.assoc] using h
-  have hval := (PresheafOfCategories.homEquiv (F ⋙ typeToCat)
+  have hval := (CategoryTheory.PresheafOfCategories.homEquiv (F ⋙ typeToCat)
     (e.hom.functor.obj x.val) (e.hom.functor.obj y.val) (e.hom.functor.map g)).2
-  dsimp [PresheafOfCategories.homEquiv] at hval
+  dsimp [CategoryTheory.PresheafOfCategories.homEquiv] at hval
   have hval'' : zx.2.as = F.map (eqToHom hx ≫ f ≫ eqToHom hy.symm).op zy.2.as := by
     rw [← hmap]
     exact Discrete.eq_of_hom hval
@@ -329,12 +330,12 @@ private theorem exists_homLift_of_point_eq {C : Type u} [Category.{w, u} C]
     {P : Type v} [Category.{w', v} P] (F : Cᵒᵖ ⥤ Type z)
     (p : P ⥤ C)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {V W : C} (x : p.Fiber V) (y : p.Fiber W) (f : V ⟶ W)
     (h : pointOfObj F p e x = F.map f.op (pointOfObj F p e y)) :
     ∃ g : x.val ⟶ y.val, p.IsHomLift f g := by
-  have hq : (presheafOfCategories (F ⋙ typeToCat)).p.IsFiberedInGroupoids := by
-    apply Functor.IsFiberedInGroupoids.mk'
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) := by
+    apply CategoryTheory.Functor.IsFiberedInGroupoids.mk'
     intro U
     have : IsGroupoid ((F ⋙ typeToCat).toPseudofunctor'.obj ⟨Opposite.op U⟩) :=
       inferInstanceAs (IsGroupoid (Discrete (F.obj (Opposite.op U))))
@@ -342,7 +343,7 @@ private theorem exists_homLift_of_point_eq {C : Type u} [Category.{w, u} C]
       (Functor.Fiber.inducedFunctor
         (Pseudofunctor.CoGrothendieck.comp_const
           (F ⋙ typeToCat).toPseudofunctor' U)).asEquivalence.inverse
-  have hp : p.IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) :=
     StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e hq
   obtain ⟨x', g, hg⟩ := hp.exists_lift f y.val y.property
   let xf : p.Fiber V := ⟨x', IsHomLift.domain_eq p f g⟩
@@ -497,7 +498,7 @@ private theorem exists_iso_isHomLift_id_comp_eq {C : Type u} [Category.{w} C]
 
 section
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
@@ -507,36 +508,36 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 object of the two-fibre product. -/
 private theorem exists_twoFibreProduct_morphism
     (q : D ⥤ C) (pX : X ⥤ C) (pY : Y ⥤ C) (G : D ⥤ Y) (H : X ⥤ Y)
-    (hG : G ⋙ pY = q) (hH : H ⋙ pY = pX) (hY : pY.IsFiberedInGroupoids)
-    (z : TwoFibreProductOver q pX pY G H)
+    (hG : G ⋙ pY = q) (hH : H ⋙ pY = pX) (hY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
+    (z : CategoryTheory.TwoFibreProductOver q pX pY G H)
     {W T : D} (f : z.x ⟶ W) (j : W ⟶ T)
     (x' : pX.Fiber (q.obj W)) (b : z.y ⟶ x'.val)
     (hb : pX.IsHomLift (q.map f) b)
     (γ : H.obj x'.val ⟶ G.obj T) (hγ : pY.IsHomLift (q.map j) γ)
     (hsq : H.map b ≫ γ = z.iso.inv ≫ G.map (f ≫ j)) :
-    ∃ (z' : TwoFibreProductOver q pX pY G H) (a : z ⟶ z'),
+    ∃ (z' : CategoryTheory.TwoFibreProductOver q pX pY G H) (a : z ⟶ z'),
       ∃ hx : z'.x = W, z'.y = x'.val ∧ a.a = f ≫ eqToHom hx.symm := by
   have hg : pY.IsHomLift (q.map j) (G.map j) :=
-    Functor.isHomLift_map_of_comp_eq hG (q.map j) j
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG (q.map j) j
   have : pY.IsStronglyCartesian (q.map j) γ :=
     hY.isStronglyCartesian_homLift (q.map j) γ
   have : pY.IsStronglyCartesian (q.map j) (G.map j) :=
     hY.isStronglyCartesian_homLift (q.map j) (G.map j)
   obtain ⟨η, hη, hηfac⟩ := exists_iso_isHomLift_id_comp_eq pY (f := q.map j) γ (G.map j)
-  let z' : TwoFibreProductOver q pX pY G H :=
+  let z' : CategoryTheory.TwoFibreProductOver q pX pY G H :=
     ⟨q.obj W, W, x'.val, rfl, x'.property, η, hη⟩
   have hbase : z.base = q.obj z.x := z.hx.symm
   have hHb : pY.IsHomLift (q.map f) (H.map b) :=
-    Functor.isHomLift_map_of_comp_eq hH (q.map f) b
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hH (q.map f) b
   have hz : pY.IsHomLift (𝟙 (q.obj z.x)) z.iso.hom := by
     rw [← hbase]
     exact z.vertical
   have hGf : pY.IsHomLift (q.map f) (G.map f) :=
-    Functor.isHomLift_map_of_comp_eq hG (q.map f) f
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG (q.map f) f
   have hw : G.map f ≫ η.hom = z.iso.hom ≫ H.map b := by
     apply IsStronglyCartesian.ext pY (q.map j) γ (q.map f)
     simp only [Category.assoc, hηfac, hsq, Iso.hom_inv_id_assoc, Functor.map_comp]
-  let a : z ⟶ z' := TwoFibreProductOver.Hom.mk' f b (by
+  let a : z ⟶ z' := CategoryTheory.TwoFibreProductOver.Hom.mk' f b (by
     rw [IsHomLift.fac' pX (q.map f) b]
     simp [z']) hw
   exact ⟨z', a, rfl, rfl, by simp [a]⟩
@@ -561,7 +562,7 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   (U : AlgebraicGeometry.BigFppfOver B S hS)
   (F : (AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
   (X : AlgebraicGeometry.SpacesOverSmallerBase B U.left.obj S U.left.property hS U.hom)
-  (ι : X.obj.left ≅ (OverShriek.relocalizePresheafFunctor U.hom).obj F)
+  (ι : X.obj.left ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F)
   (hι : ∀ W t, X.obj.hom.app W (ι.inv.app W t) = Over.homMk t.val.1 t.property)
 
 private def sectionPoint {V : AlgebraicGeometry.BigFppfOver B S hS} (a : V ⟶ U)
@@ -585,7 +586,7 @@ private lemma sectionPoint_surjective {V : AlgebraicGeometry.BigFppfOver B S hS}
   have heq : r.val.1 = a.left := congrArg Over.Hom.left (hr.symm.trans hs)
   have herr : ∃ t : F.obj (op (Over.mk a.left)),
       r = (⟨⟨a.left, t⟩, a.w⟩ :
-        ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op V)) := by
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op V)) := by
     rcases r with ⟨⟨b,t⟩,hb⟩
     dsimp at heq
     subst b
@@ -624,7 +625,7 @@ private noncomputable def sectionFiberIso (V : AlgebraicGeometry.BigFppfOver B S
           ⟨⟨(W.unop.hom ≫ a).left, t⟩, (W.unop.hom ≫ a).w⟩)
       have h := NatTrans.naturality_apply ι.inv f.unop.left.op
         (⟨⟨(W.unop.hom ≫ a).left, t⟩, (W.unop.hom ≫ a).w⟩ :
-          ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op W.unop.left))
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op W.unop.left))
       rw [← h]
       congr 1
       apply Subtype.ext
@@ -699,7 +700,7 @@ end
 
 private theorem exists_stage_of_limitPreservingOnObjects
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids (AlgebraicGeometry.BigFppfOver B S hS))
     (p : 𝒳 ⟶ 𝒴)
     (hlim : AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, max u v w, max u w}
       B S hS 𝒳 𝒴 p)
@@ -708,9 +709,9 @@ private theorem exists_stage_of_limitPreservingOnObjects
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (F : (AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor p))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {I : Type (max u v w)} [Category.{max u w} I] [IsCofiltered I]
     (D₀ : I ⥤ Over U.left) (c₀ : Cone D₀)
     (hc₀ : IsLimit ((Over.forget U.left ⋙ B.inclusion).mapCone c₀))
@@ -724,13 +725,13 @@ private theorem exists_stage_of_limitPreservingOnObjects
   have hcaff := nestedSliceAffineDiagram_mapCone B S hS U D₀ c₀
     hAffine₀ hc₀ hAffinePt₀
   let z₀ := objectOfPoint (F := F) (p :=
-    TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor p)) e t
+    CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)) e t
   let i₀ : I := Classical.choice (IsCofiltered.nonempty : Nonempty I)
   let T := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
   have hzbase : z₀.val.base = (Over.map U.hom).obj z₀.val.x := z₀.val.hx.symm
   have hxobj : z₀.val.x = c₀.pt := by
-    simpa [TwoFibreProductOver.fst] using z₀.property
+    simpa [CategoryTheory.TwoFibreProductOver.fst] using z₀.property
   have hbase : z₀.val.base = T.obj caff.pt := by
     rw [hzbase, hxobj]
     rfl
@@ -745,11 +746,11 @@ private theorem exists_stage_of_limitPreservingOnObjects
     ⟨y.obj (D₀.obj i₀), hyᵢ⟩
   let leg := c₀.π.app i₀
   let leg' := eqToHom hxobj ≫ leg
-  let gamma : (CatFiberedInGroupoids.homFunctor p).obj x₀.val ⟶ yᵢ.val :=
+  let gamma : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x₀.val ⟶ yᵢ.val :=
     z₀.val.iso.inv ≫ y.map leg'
   let gbase := T.map (caff.π.app i₀)
   have hyMap : 𝒴.val.p.IsHomLift ((Over.map U.hom).map leg') (y.map leg') :=
-    Functor.isHomLift_map_of_comp_eq hy ((Over.map U.hom).map leg') leg'
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hy ((Over.map U.hom).map leg') leg'
   have : 𝒴.val.p.IsHomLift (𝟙 z₀.val.base) z₀.val.iso.hom := z₀.val.vertical
   have hIsoInv : 𝒴.val.p.IsHomLift (𝟙 z₀.val.base) z₀.val.iso.inv :=
     IsHomLift.lift_id_inv 𝒴.val.p z₀.val.base z₀.val.iso
@@ -795,7 +796,7 @@ private theorem exists_stage_of_limitPreservingOnObjects
       (congrArg (Over.map U.hom).obj hxobj)).2 hb'
   have hg : 𝒴.val.p.IsHomLift ((Over.map U.hom).map (D₀.map j)) γ' :=
     hγ'.toIsHomLift
-  have hsquare : (CatFiberedInGroupoids.homFunctor p).map b ≫ γ' =
+  have hsquare : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map b ≫ γ' =
       z₀.val.iso.inv ≫ y.map (f₀ ≫ D₀.map j) := by
     dsimp [b]
     rw [Functor.map_comp, Category.assoc, hsq]
@@ -804,14 +805,14 @@ private theorem exists_stage_of_limitPreservingOnObjects
     rw [Category.assoc, c₀.w j]
     simp
   obtain ⟨z', a', hz', _, ha'⟩ := exists_twoFibreProduct_morphism
-    (Over.map U.hom) 𝒳.val.p 𝒴.val.p y (CatFiberedInGroupoids.homFunctor p)
+    (Over.map U.hom) 𝒳.val.p 𝒴.val.p y (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
     hy p.hom.w 𝒴.isFiberedInGroupoids z₀.val f₀ (D₀.map j)
     x' b hb γ' hg hsquare
-  let zf : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor p)).Fiber (D₀.obj i') := ⟨z', hz'⟩
+  let zf : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)).Fiber (D₀.obj i') := ⟨z', hz'⟩
   refine ⟨i', pointOfObj F _ e zf, ?_⟩
-  have ha : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor p)).IsHomLift (c₀.π.app i') a' := by
+  have ha : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)).IsHomLift (c₀.π.app i') a' := by
     apply IsHomLift.of_fac' _ _ _ hxobj hz'
     simpa [f₀, Category.assoc] using ha'
   rw [← pointOfObj_map_of_lift F _ e (c₀.π.app i') a' ha]
@@ -882,7 +883,7 @@ structural morphism. -/
 @[stacks 06CX "index categories in the universe of the schemes"]
 theorem isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids (AlgebraicGeometry.BigFppfOver B S hS))
     (p : 𝒳 ⟶ 𝒴)
     (hp : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS p.hom) :
     AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 𝒴 p ↔
@@ -892,9 +893,9 @@ theorem isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
         (F : (AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : AlgebraicGeometry.IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor p))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS
           (AlgebraicGeometry.algebraicSpaceMap B S hS U
             ((AlgebraicGeometry.spacesOverSmallerBaseFunctor
@@ -925,12 +926,12 @@ theorem isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
     let cs := T.mapCone c
     let U := Ds.obj i
     let q := Over.map U.hom
-    let cy := 𝒴.val.p.chosenPullbacks
+    let cy := (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p)
     let E := nestedOverToOver U
     let y := E ⋙ cy.sliceFunctor yi
     have hy : y ⋙ 𝒴.val.p = q := by
       change E ⋙ cy.sliceFunctor yi ⋙ 𝒴.val.p = q
-      rw [Functor.ChoiceOfPullbacks.sliceFunctor_comp]
+      rw [CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp]
       rfl
     obtain ⟨F, hF, ⟨e⟩⟩ := hp U y hy
     let X := (AlgebraicGeometry.spacesOverSmallerBaseFunctor
@@ -964,9 +965,9 @@ theorem isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
     have hγcart : 𝒴.val.p.IsStronglyCartesian k₀ γ :=
       𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift k₀ γ
     obtain ⟨η, hη, hηfac⟩ := exists_iso_isHomLift_id_comp_eq 𝒴.val.p (f := k₀) γ (cy.map k₀ yi)
-    let z : TwoFibreProductOver q 𝒳.val.p 𝒴.val.p y (CatFiberedInGroupoids.homFunctor p) :=
+    let z : CategoryTheory.TwoFibreProductOver q 𝒳.val.p 𝒴.val.p y (CategoryTheory.CatFiberedInGroupoids.homFunctor p) :=
       ⟨q.obj c₀.pt, c₀.pt, x.val, rfl, x.property.trans hbase₀.symm, η, hη⟩
-    let P := TwoFibreProductOver.fst q 𝒳.val.p 𝒴.val.p y (CatFiberedInGroupoids.homFunctor p)
+    let P := CategoryTheory.TwoFibreProductOver.fst q 𝒳.val.p 𝒴.val.p y (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
     let zf : P.Fiber c₀.pt := ⟨z, rfl⟩
     obtain ⟨j, t', ht'⟩ := exists_stage_of_relativelyLimitPreserving.{u, u, u}
       B S hS U F X ((AlgebraicGeometry.spacesOverSmallerBaseFunctorForgetIso
@@ -1023,15 +1024,15 @@ theorem isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
         simp only [eqToHom_map, ← Category.assoc, eqToHom_trans]
       rw [← hb] at hh
       simpa [Ds, U] using hh
-    have hsq : (CatFiberedInGroupoids.homFunctor p).map a.b ≫ γ' = γ := by
-      have hw : (CatFiberedInGroupoids.homFunctor p).map a.b ≫ zf'.val.iso.inv =
+    have hsq : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map a.b ≫ γ' = γ := by
+      have hw : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map a.b ≫ zf'.val.iso.inv =
           z.iso.inv ≫ y.map a.a := by
         rw [← cancel_mono zf'.val.iso.hom]
         simpa [Category.assoc] using congrArg (z.iso.inv ≫ ·) a.w.symm
       dsimp [γ']
       rw [← Category.assoc, hw, Category.assoc]
       have hfac : y.map a.a ≫ cy.map k' yi = cy.map k₀ yi :=
-        Functor.ChoiceOfPullbacks.sliceFunctor_map_fac cy yi (E.map a.a)
+        CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_fac cy yi (E.map a.a)
       rw [hfac, ← hηfac]
       simp [z]
     refine ⟨j.left, j.hom, x', x, a.b, 𝟙 x.val, γ', ?_, ?_, inferInstance, ?_, ?_⟩
@@ -1043,3 +1044,4 @@ theorem isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -29,16 +29,18 @@ argument; nothing in it uses that `T` is `X`.
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W T : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-- Two members of a family of morphisms at equal indices agree after transport. -/
@@ -226,3 +228,4 @@ theorem inverseImage_structureSharpRingInverseImage_comp_restrictedSharpThroughT
 end AlgebraicGeometry.Space
 
 end
+end Stacks

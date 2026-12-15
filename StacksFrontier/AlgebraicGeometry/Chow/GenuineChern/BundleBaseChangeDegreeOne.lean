@@ -38,9 +38,9 @@ variable {X X' : Scheme.{u}} (g : X' ⟶ X) (E : X.Modules) [E.IsQuasicoherent]
 `g^*ℰ ≅ ℰ'` followed by the degree-one generator of `Sym(ℰ')`: the pulled-back generator of
 `Sym(ℰ)` composed with it is `hE.inv ≫ gen`. -/
 theorem pullback_map_schemeSymGen_comp_symmetricSituationPullbackHom_one :
-    (Scheme.Modules.pullback g).map (Scheme.Modules.symmetricAlgebraGen X E) ≫
+    (Scheme.Modules.pullback g).map (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) ≫
         (Stacks.RelativeProj.symmetricSituationPullbackHom g E E' hE).app 1 =
-      hE.inv ≫ Scheme.Modules.symmetricAlgebraGen X' E' :=
+      hE.inv ≫ AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E' :=
   Stacks.SymmetricAlgebra.pullbackSheafifiedPieceIsoOfIso_generator g E E' hE
 
 /-- **The base-change identification of symmetric algebras on a pulled-back degree-one
@@ -50,24 +50,24 @@ attached to the pullback of `x`, transported along `ℰ' ≅ g^*ℰ` and restric
 theorem symmetricSituationPullbackHom_one_pullbackSection (W : X.Opens) (W' : X'.Opens)
     (h : W' ≤ g ⁻¹ᵁ W) (x : Γ(E, W)) :
     ((Stacks.RelativeProj.symmetricSituationPullbackHom g E E' hE).app 1).val.app (op W')
-        (Scheme.Modules.pullbackSection g ((Stacks.SymGraded.symSituation E).algebra.piece 1) W
-          W' h ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) x)) =
-      (Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W')
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g ((Stacks.SymGraded.symSituation E).algebra.piece 1) W
+          W' h ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) x)) =
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W')
         (E'.val.map (homOfLE h).op
           (hE.inv.val.app (op (g ⁻¹ᵁ W))
             (Stacks.AlgebraicGeometry.RelativeProjDegreeOne.unitSection g E W x))) := by
   set Φ := (Stacks.RelativeProj.symmetricSituationPullbackHom g E E' hE).app 1
-  have hunit := (Scheme.Modules.unit_app_val_app_naturality g
-    (Scheme.Modules.symmetricAlgebraGen X E) W x).symm
+  have hunit := (AlgebraicGeometry.Scheme.Modules.unit_app_val_app_naturality g
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) W x).symm
   have hgen := congrArg (fun φ => φ.val.app (op (g ⁻¹ᵁ W))
       (Stacks.AlgebraicGeometry.RelativeProjDegreeOne.unitSection g E W x))
     (pullback_map_schemeSymGen_comp_symmetricSituationPullbackHom_one g E E' hE)
   simp only at hgen
-  have hsec : Scheme.Modules.pullbackSection g ((Stacks.SymGraded.symSituation E).algebra.piece 1)
-      W W' h ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) x) =
+  have hsec : AlgebraicGeometry.Scheme.Modules.pullbackSection g ((Stacks.SymGraded.symSituation E).algebra.piece 1)
+      W W' h ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) x) =
       ((Scheme.Modules.pullback g).obj
           ((Stacks.SymGraded.symSituation E).algebra.piece 1)).val.map (homOfLE h).op
-        (((Scheme.Modules.pullback g).map (Scheme.Modules.symmetricAlgebraGen X E)).val.app
+        (((Scheme.Modules.pullback g).map (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E)).val.app
           (op (g ⁻¹ᵁ W))
           (Stacks.AlgebraicGeometry.RelativeProjDegreeOne.unitSection g E W x)) :=
     congrArg (fun y => ((Scheme.Modules.pullback g).obj
@@ -75,7 +75,7 @@ theorem symmetricSituationPullbackHom_one_pullbackSection (W : X.Opens) (W' : X'
   rw [hsec]
   refine (PresheafOfModules.naturality_apply Φ.val (homOfLE h).op _).trans ?_
   refine (congrArg _ hgen).trans ?_
-  exact (PresheafOfModules.naturality_apply (Scheme.Modules.symmetricAlgebraGen X' E').val
+  exact (PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E').val
     (homOfLE h).op _).symm
 
 omit [E.IsQuasicoherent] [E'.IsQuasicoherent] in
@@ -100,10 +100,10 @@ theorem baseChangeGradedHom_of_one (W : X.AffineZariskiSite) (W' : X'.AffineZari
     (h : W'.toOpens ≤ g ⁻¹ᵁ W.toOpens) (x : Γ(E, W.toOpens)) :
     baseChangeGradedHom g E hqc E' hqc' hE W W' h
         (DirectSum.of ((Stacks.SymGraded.situationSheafGradedAlgebra E hqc).sectionPieces
-          W.toOpens) 1 ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op W.toOpens) x)) =
+          W.toOpens) 1 ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op W.toOpens) x)) =
       DirectSum.of ((Stacks.SymGraded.situationSheafGradedAlgebra E' hqc').sectionPieces
           W'.toOpens) 1
-        ((Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W'.toOpens)
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W'.toOpens)
           (E'.val.map (homOfLE h).op
             (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _ hE.inv).val.app
               (op W.toOpens) x))) :=
@@ -111,7 +111,7 @@ theorem baseChangeGradedHom_of_one (W : X.AffineZariskiSite) (W' : X'.AffineZari
     (congrArg (DirectSum.of ((Stacks.SymGraded.situationSheafGradedAlgebra E' hqc').sectionPieces
       W'.toOpens) 1)
       ((symmetricSituationPullbackHom_one_pullbackSection g E E' hE W.toOpens W'.toOpens h x).trans
-        (congrArg (fun y => (Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W'.toOpens)
+        (congrArg (fun y => (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W'.toOpens)
           (E'.val.map (homOfLE h).op y)) (homEquiv_val_app g E E' hE.inv W.toOpens x).symm)))
 
 end Stacks.ProjectiveBundle

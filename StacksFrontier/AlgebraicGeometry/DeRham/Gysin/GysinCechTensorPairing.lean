@@ -155,8 +155,8 @@ theorem cechTensorTerm_comp_dif (n : ℕ) :
         cechTensorTerm f μ (n + 1) := by
   refine PresheafOfModules.tensorSheaf_hom_ext (F := M) (G := term f N n)
     (Q := term f P (n + 1)) fun V x y => ?_
-  refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ V _) ?_
-  refine Eq.trans ?_ (SheafOfModules.comp_val_app_apply _ _ V _).symm
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ V _).symm
   refine Eq.trans
     (congrArg ((dif f P n).val.app V) (cechTensorTerm_tensorSheafUnit f μ n V x y)) ?_
   refine Eq.trans ?_ (congrArg ((cechTensorTerm f μ (n + 1)).val.app V)
@@ -272,7 +272,7 @@ theorem cechTensorCplx_comp_augmentationComplex :
     cechTensorCplx f μ ≫ Augmentation.augmentationComplex f P =
       ((tensorLeft M).mapHomologicalComplex (ComplexShape.up ℕ)).map
           (Augmentation.augmentationComplex f N) ≫
-        (Functor.mapHomologicalComplexSingleIso (tensorLeft M) 0 N).hom ≫
+        (CategoryTheory.Functor.mapHomologicalComplexSingleIso (tensorLeft M) 0 N).hom ≫
         (CochainComplex.single₀ X.Modules).map (cechTensorTerm f μ 0) := by
   have h0 : ∀ F : X.Modules, (Augmentation.augmentationComplex f F).f 0 =
       (extendedAlternatingCech f F).zeroIso.hom ≫
@@ -286,7 +286,7 @@ theorem cechTensorCplx_comp_augmentationComplex :
         (Augmentation.augmentationComplex f P) 0) ?_
       simp only [h0, hz, Iso.refl_hom, HomologicalComplex.comp_f,
         Functor.mapHomologicalComplex_map_f,
-        Functor.mapHomologicalComplexSingleIso_hom_f_self, cechTensorCplx_f_zero]
+        CategoryTheory.Functor.mapHomologicalComplexSingleIso_hom_f_self, cechTensorCplx_f_zero]
       exact comp_id_comp_eq_of_map (tensorLeft M)
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0 N).inv
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0 N).hom

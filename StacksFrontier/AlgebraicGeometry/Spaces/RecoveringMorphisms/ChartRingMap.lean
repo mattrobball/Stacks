@@ -44,19 +44,21 @@ charts).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
 /-- The underlying scheme of an étale chart. -/
-abbrev chartSch {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : SmallEtale B S hS F) : Scheme.{u} :=
+abbrev chartSch {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : SmallEtale B S hS F) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj U.obj.left
 
 /-- The sheaf of rings underlying the structure sheaf of the small étale site of an algebraic
@@ -78,8 +80,8 @@ section of `g_*E` over `V` is a map `h_V ⟶ g_*E`, its adjoint is a map `g⁻¹
 map is evaluated at `s`. -/
 def inverseImageSectionTransport (V : SmallEtale B S hS Y.obj) (U : SmallEtale B S hS X.obj)
     (s : (invRep g V).obj.obj (op U)) :
-    g.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V) ⟶
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U) where
+    g.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U) where
   app E := ↾fun x ↦ ((g.toToposHom.adj.homEquiv _ _).symm
     ((SmallEtale.topology B S hS Y.obj).yonedaEquiv.symm x)).hom.app (op U) s
   naturality E E' m := by
@@ -101,19 +103,19 @@ def inverseImageSectionRingHom' (V : SmallEtale B S hS Y.obj) (U : SmallEtale B 
         (smallEtaleRingedTopos B S hS X).O).obj.obj (op V)) →+*
       ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj (op U)) where
   toFun x := (inverseImageSectionTransport g V U s).app
-    (Sheaf.ringSheaf (ringO X)) x
+    (CategoryTheory.Sheaf.ringSheaf (ringO X)) x
   map_one' :=
-    (Sheaf.ringOneObj_naturality (ringO X) (inverseImageSectionTransport g V U s)).trans
-      (Sheaf.sectionsFunctor_map_ringOneHom (ringO X) (op U) default)
+    (CategoryTheory.Sheaf.ringOneObj_naturality (ringO X) (inverseImageSectionTransport g V U s)).trans
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (ringO X) (op U) default)
   map_mul' x y :=
-    (Sheaf.ringMulObj_naturality (ringO X) (inverseImageSectionTransport g V U s) x y).trans
-      (Sheaf.sectionsFunctor_map_ringMulHom (ringO X) (op U) _ _)
+    (CategoryTheory.Sheaf.ringMulObj_naturality (ringO X) (inverseImageSectionTransport g V U s) x y).trans
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (ringO X) (op U) _ _)
   map_zero' :=
-    (Sheaf.ringZeroObj_naturality (ringO X) (inverseImageSectionTransport g V U s)).trans
-      (Sheaf.sectionsFunctor_map_ringZeroHom (ringO X) (op U) default)
+    (CategoryTheory.Sheaf.ringZeroObj_naturality (ringO X) (inverseImageSectionTransport g V U s)).trans
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (ringO X) (op U) default)
   map_add' x y :=
-    (Sheaf.ringAddObj_naturality (ringO X) (inverseImageSectionTransport g V U s) x y).trans
-      (Sheaf.sectionsFunctor_map_ringAddHom (ringO X) (op U) _ _)
+    (CategoryTheory.Sheaf.ringAddObj_naturality (ringO X) (inverseImageSectionTransport g V U s) x y).trans
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (ringO X) (op U) _ _)
 
 /-- The transformation of `AlgebraicGeometry.Space.inverseImageSectionTransport` on the structure
 sheaf, as a ring map `Γ(V, g_*𝒪_X) ⟶ Γ(U, 𝒪_X)` for the transported ring structure on the
@@ -169,11 +171,11 @@ theorem chartRingHom_apply (V : SmallEtale B S hS Y.obj) (U : SmallEtale B S hS 
 theorem chartRingHom_restrict (V : SmallEtale B S hS Y.obj) {U U' : SmallEtale B S hS X.obj}
     (i : U' ⟶ U) (s : (invRep g V).obj.obj (op U)) :
     chartRingHom g V U' ((invRep g V).obj.map i.op s) =
-      chartRingHom g V U s ≫ Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map i.hom.left).op := by
+      chartRingHom g V U s ≫ AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map i.hom.left).op := by
   ext b
   exact (chartRingHom_apply g V U' _ b).trans
     ((ConcreteCategory.congr_hom ((invCoord g V b).hom.naturality i.op) s).trans
-      (congrArg (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map i.hom.left).op).hom
+      (congrArg (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map i.hom.left).op).hom
         (chartRingHom_apply g V U s b).symm))
 
 /-- **Naturality of the ring map in the chart of the target.** For a morphism `c : V' ⟶ V` of
@@ -184,7 +186,7 @@ theorem chartRingHom_map (U : SmallEtale B S hS X.obj) {V V' : SmallEtale B S hS
     (c : V' ⟶ V) (s' : (invRep g V').obj.obj (op U)) :
     chartRingHom g V U ((g.toToposHom.inverseImage.map
         ((SmallEtale.topology B S hS Y.obj).yoneda.map c)).hom.app (op U) s') =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c.hom.left).op ≫
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c.hom.left).op ≫
         chartRingHom g V' U s' := by
   ext b
   refine (chartRingHom_apply g V U _ b).trans (Eq.trans ?_ (chartRingHom_apply g V' U s' _).symm)
@@ -201,37 +203,38 @@ theorem chartRingHom_map (U : SmallEtale B S hS X.obj) {V V' : SmallEtale B S hS
 /-- **The morphism of schemes `f_s : U ⟶ V`** attached to a section `s` over `U` of `g⁻¹h_V`,
 for an affine étale chart `V` of `Y`: the morphism inducing `chartRingHom g V U s` on global
 functions. -/
-def chartSchemeHom (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+def chartSchemeHom (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (U : SmallEtale B S hS X.obj) (s : (invRep g V).obj.obj (op U)) : chartSch U ⟶ chartSch V :=
   Stacks.EtaleCohomology.schemeHomOfAppTop _ _ (chartRingHom g V U s)
 
 /-- `f_s` induces `chartRingHom g V U s` on global functions. -/
 @[simp]
-theorem chartSchemeHom_appTop (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartSchemeHom_appTop (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (U : SmallEtale B S hS X.obj) (s : (invRep g V).obj.obj (op U)) :
     (chartSchemeHom g V U s).appTop = chartRingHom g V U s :=
   Stacks.EtaleCohomology.appTop_schemeHomOfAppTop _ _ _
 
 /-- `f_s` is natural in the chart of the source. -/
-theorem chartSchemeHom_restrict (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartSchemeHom_restrict (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     {U U' : SmallEtale B S hS X.obj} (i : U' ⟶ U) (s : (invRep g V).obj.obj (op U)) :
     chartSchemeHom g V U' ((invRep g V).obj.map i.op s) =
       (BigFppfOver.toScheme B S hS).map i.hom.left ≫ chartSchemeHom g V U s := by
-  apply ext_of_isAffine
-  rw [chartSchemeHom_appTop, Scheme.Hom.comp_appTop, chartSchemeHom_appTop,
+  apply AlgebraicGeometry.ext_of_isAffine
+  rw [chartSchemeHom_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, chartSchemeHom_appTop,
     chartRingHom_restrict]
   rfl
 
 /-- `f_s` is natural in the chart of the target. -/
 theorem chartSchemeHom_map (U : SmallEtale B S hS X.obj) {V V' : SmallEtale B S hS Y.obj}
-    [IsAffine (chartSch V)] [IsAffine (chartSch V')]
+    [AlgebraicGeometry.IsAffine (chartSch V)] [AlgebraicGeometry.IsAffine (chartSch V')]
     (c : V' ⟶ V) (s' : (invRep g V').obj.obj (op U)) :
     chartSchemeHom g V U ((g.toToposHom.inverseImage.map
         ((SmallEtale.topology B S hS Y.obj).yoneda.map c)).hom.app (op U) s') =
       chartSchemeHom g V' U s' ≫ (BigFppfOver.toScheme B S hS).map c.hom.left := by
-  apply ext_of_isAffine
-  rw [chartSchemeHom_appTop, Scheme.Hom.comp_appTop, chartSchemeHom_appTop,
+  apply AlgebraicGeometry.ext_of_isAffine
+  rw [chartSchemeHom_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, chartSchemeHom_appTop,
     chartRingHom_map]
   rfl
 
 end AlgebraicGeometry.Space
+end Stacks

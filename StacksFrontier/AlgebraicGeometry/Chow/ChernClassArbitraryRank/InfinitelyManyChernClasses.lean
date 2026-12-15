@@ -44,8 +44,8 @@ of the projective bundle formula, Stacks 02TX, is injective and `[Spec k] ≠ 0`
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -276,7 +276,7 @@ theorem eq_zero_of_zero_heq (C : ChowSituation.{u}) {T : Scheme.{u}} {q q' : T �
 variable (C : ChowSituation.{u})
 
 /-- The free module `𝒪^{n+2}` on the base. -/
-abbrev baseFree (n : ℕ) : C.S.Modules := Scheme.Modules.free C.S (ULift.{u} (Fin (n + 2)))
+abbrev baseFree (n : ℕ) : C.S.Modules := AlgebraicGeometry.Scheme.Modules.free C.S (ULift.{u} (Fin (n + 2)))
 
 /-- The free module `𝒪^{n+2}` is finite locally free of rank `n + 2`. -/
 instance isFiniteLocallyFreeOfRank_baseFree (n : ℕ) :
@@ -320,7 +320,7 @@ instance isFiniteLocallyFreeOfRank_baseTwistSum (n : ULift.{u} ℕ) :
 /-- The morphism `∐_{n ≥ 0} 𝐏^{n+1}_S ⟶ S` induced by the structure morphisms is locally of finite
 type. -/
 instance locallyOfFiniteType_sigmaDesc_baseProjectiveSpaceStructure :
-    LocallyOfFiniteType (Sigma.desc (baseProjectiveSpaceStructure C)) :=
+    LocallyOfFiniteType (Limits.Sigma.desc (baseProjectiveSpaceStructure C)) :=
   letI : IsZariskiLocalAtSource @LocallyOfFiniteType.{u} :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
   IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFiniteType) inferInstance
@@ -334,7 +334,7 @@ theorem exists_infinite_chernClassOfLocallyFree_ne_zero_of_subsingleton
     ∃ (X : Scheme.{u}) (sX : X ⟶ C.S) (_ : LocallyOfFiniteType sX)
       (E : X.Modules) (_ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E),
       {p : ℕ | SectionZeroScheme.chernClassOfLocallyFree E C sX p ≠ 0}.Infinite := by
-  obtain ⟨E, he⟩ := exists_restrict_iso_of_summandModules (baseProjectiveSpace C) (baseTwistSum C)
+  obtain ⟨E, he⟩ := AlgebraicGeometry.exists_restrict_iso_of_summandModules (baseProjectiveSpace C) (baseTwistSum C)
   have hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E := by
     refine (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators E).1
       (Stacks.Modules.isFiniteLocallyFree_of_openCover E
@@ -346,20 +346,20 @@ theorem exists_infinite_chernClassOfLocallyFree_ne_zero_of_subsingleton
       ((Stacks.Modules.isFiniteLocallyFree_iff_localGenerators _).2
         (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
           (baseTwistSum C n) (n.down + 1)))
-  refine ⟨_, Sigma.desc (baseProjectiveSpaceStructure C), inferInstance, E, hE,
+  refine ⟨_, Limits.Sigma.desc (baseProjectiveSpaceStructure C), inferInstance, E, hE,
     Set.infinite_of_injective_forall_mem Nat.succ_injective fun n ↦ ?_⟩
   change SectionZeroScheme.chernClassOfLocallyFree E C
-    (Sigma.desc (baseProjectiveSpaceStructure C)) (n + 1) ≠ 0
+    (Limits.Sigma.desc (baseProjectiveSpaceStructure C)) (n + 1) ≠ 0
   intro h0
   have hι : Sigma.ι (baseProjectiveSpace C) (ULift.up n) ≫
-      Sigma.desc (baseProjectiveSpaceStructure C) = baseProjectiveSpaceStructure C (ULift.up n) :=
+      Limits.Sigma.desc (baseProjectiveSpaceStructure C) = baseProjectiveSpaceStructure C (ULift.up n) :=
     Sigma.ι_comp_desc _ _
   have : LocallyOfFiniteType (Sigma.ι (baseProjectiveSpace C) (ULift.up n)) := by
     have : LocallyOfFiniteType (Sigma.ι (baseProjectiveSpace C) (ULift.up n) ≫
-        Sigma.desc (baseProjectiveSpaceStructure C)) := by
+        Limits.Sigma.desc (baseProjectiveSpaceStructure C)) := by
       rw [hι]
       infer_instance
-    exact locallyOfFiniteType_of_comp _ (Sigma.desc (baseProjectiveSpaceStructure C))
+    exact locallyOfFiniteType_of_comp _ (Limits.Sigma.desc (baseProjectiveSpaceStructure C))
   have hEι : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (Sigma.ι (baseProjectiveSpace C) (ULift.up n))).obj E) (n + 1) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
@@ -368,7 +368,7 @@ theorem exists_infinite_chernClassOfLocallyFree_ne_zero_of_subsingleton
       (baseTwistSum C (ULift.up n)) (n + 1) := isFiniteLocallyFreeOfRank_baseTwistSum C (ULift.up n)
   obtain ⟨a, α, hα⟩ := exists_capPow_bundleTwistCap_ne_zero C hδ (baseFree C n) n s
   have h1 := SectionZeroScheme.idRule_chernClassOfLocallyFree_of_rank C
-    (Sigma.desc (baseProjectiveSpaceStructure C)) E (n + 1) (n + 1)
+    (Limits.Sigma.desc (baseProjectiveSpaceStructure C)) E (n + 1) (n + 1)
     (Sigma.ι (baseProjectiveSpace C) (ULift.up n)) a (chowGroupCongr C hι.symm a α)
   rw [h0, BivariantClass.idRule_zero, dite_eq_left le_rfl,
     GenuineChern.chernCap_congr C _ (n + 1) (he (ULift.up n)).some] at h1

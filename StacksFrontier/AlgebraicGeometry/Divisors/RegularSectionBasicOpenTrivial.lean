@@ -66,15 +66,17 @@ nontrivial ring.
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Trivializing an invertible module over an open -/
 
@@ -82,15 +84,15 @@ variable {X : Scheme.{u}}
 `AlgebraicGeometry.Scheme.Modules.overEquiv` identifies modules on the slice site of `U` with
 modules on the open subscheme `U`, and carries `L.over U` to `L|_U`. -/
 theorem nonempty_overIso_of_nonempty_pullbackIso (U : X.Opens) (L : X.Modules)
-    (h : Nonempty ((Scheme.Modules.pullback U.ι).obj L ≅
+    (h : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj L ≅
       SheafOfModules.unit U.toScheme.ringCatSheaf)) :
     Nonempty (L.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U)) := by
   obtain ⟨e⟩ := h
-  refine ⟨(Scheme.Modules.overEquiv U).fullyFaithfulFunctor.preimageIso ?_⟩
-  exact (Scheme.Modules.overFunctorEquiv U).app L ≪≫
-    (Scheme.Modules.restrictFunctorIsoPullback U.ι).app L ≪≫ e ≪≫
-    (Scheme.Modules.restrictUnitIso U.ι).symm ≪≫
-    ((Scheme.Modules.overFunctorEquiv U).app (SheafOfModules.unit X.ringCatSheaf)).symm
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.overEquiv U).fullyFaithfulFunctor.preimageIso ?_⟩
+  exact (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app L ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app L ≪≫ e ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι).symm ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app (SheafOfModules.unit X.ringCatSheaf)).symm
 
 /-- **The coordinate of a section against a trivialization over an open.** For an open `V`
 contained in the trivializing open `U`, evaluating the trivialization at `V` identifies the
@@ -98,7 +100,7 @@ sections of `L` over `V` with the functions on `V`. -/
 def overCoordinate {L : X.Modules} {U : X.Opens}
     (e : L.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U))
     {V : X.Opens} (hVU : V ≤ U) : Γ(L, V) ≃ₗ[Γ(X, V)] Γ(X, V) :=
-  ((SheafOfModules.evaluation (X.ringCatSheaf.over U)
+  ((_root_.SheafOfModules.evaluation (X.ringCatSheaf.over U)
     (op (Over.mk (homOfLE hVU)))).mapIso e).toLinearEquiv
 
 /-- The coordinate against a trivialization commutes with restriction to a smaller open. -/
@@ -144,7 +146,7 @@ theorem notMem_zeroScheme_support_of_isUnit_overCoordinate
     rw [overCoordinate_eval e s hVU]
     exact hs.map (X.presheaf.map (homOfLE hVU).op).hom
   intro hzero
-  have hz := (Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := ⟨V, hV⟩) hxV).mp hzero
+  have hz := (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := ⟨V, hV⟩) hxV).mp hzero
   have hideal : (zeroScheme X L (s.eval (op ⊤))).ideal ⟨V, hV⟩ =
       Ideal.span {overCoordinate e hVU (s.eval (op V))} := by
     refine zeroScheme_ideal_of_trivialization X L (s.eval (op ⊤)) ⟨V, hV⟩
@@ -154,9 +156,9 @@ theorem notMem_zeroScheme_support_of_isUnit_overCoordinate
     rw [hideal, Ideal.span_singleton_eq_top]
     exact he
   rw [hitop] at hz
-  have hn := (Scheme.mem_zeroLocus_iff X (U := V) ((⊤ : Ideal Γ(X, V)) : Set Γ(X, V)) x).mp hz
+  have hn := (AlgebraicGeometry.Scheme.mem_zeroLocus_iff X (U := V) ((⊤ : Ideal Γ(X, V)) : Set Γ(X, V)) x).mp hz
     1 (by simp)
-  exact hn (by rw [Scheme.basicOpen_one]; exact hxV)
+  exact hn (by rw [AlgebraicGeometry.Scheme.basicOpen_one]; exact hxV)
 
 /-! ### The main construction -/
 
@@ -190,7 +192,7 @@ trivialization gives a generator over `D(f)`; a power of `f` times it extends to
 section, which is still a unit in the trivialization because `f` is invertible on `D(f)`, and a
 nonzero global section of an invertible module on an integral scheme is a nonzerodivisor. -/
 theorem exists_isRegularSection_zeroScheme_disjoint_basicOpen
-    [IsIntegral X] [CompactSpace X] [QuasiSeparatedSpace X]
+    [AlgebraicGeometry.IsIntegral X] [CompactSpace X] [QuasiSeparatedSpace X]
     (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (f : Γ(X, (⊤ : X.Opens))) (hU : (X.basicOpen f : Set X).Nonempty)
     (e : L.over (X.basicOpen f) ≅ SheafOfModules.unit (X.ringCatSheaf.over (X.basicOpen f))) :
@@ -211,7 +213,7 @@ theorem exists_isRegularSection_zeroScheme_disjoint_basicOpen
     exact (X.toRingedSpace.isUnit_res_basicOpen f).pow n
   obtain ⟨x₀, hx₀⟩ := hU
   have : Nonempty (X.basicOpen f) := ⟨⟨x₀, hx₀⟩⟩
-  have : Nontrivial Γ(X, X.basicOpen f) := Scheme.component_nontrivial X (X.basicOpen f)
+  have : Nontrivial Γ(X, X.basicOpen f) := AlgebraicGeometry.Scheme.component_nontrivial X (X.basicOpen f)
   have hne : s.eval (op (⊤ : X.Opens)) ≠ 0 := by
     intro h0
     have hzero : s.eval (op (X.basicOpen f)) = 0 := by
@@ -228,3 +230,4 @@ theorem exists_isRegularSection_zeroScheme_disjoint_basicOpen
 end AlgebraicGeometry
 
 end
+end Stacks

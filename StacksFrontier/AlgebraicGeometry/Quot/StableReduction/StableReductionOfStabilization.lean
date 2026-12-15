@@ -37,40 +37,40 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 `X` over `Spec R` with generic fibre `C` (smooth, proper, `H⁰ = K`, genus `≥ 2`) and a morphism
 `c : X ⟶ Y` over `Spec R` to a stable family whose fibres over field-valued points are contractions
 to stable curves (Stacks 0E7Q), `C` is the generic fibre of the stable family `Y`. -/
-theorem exists_isStableCurveFamily_of_stabilization (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] [IsProper c]
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ genus c)
-    {X : CurveFamily B hZ} (ψ : X.base ≅ integerSiteObject B hZ hR)
-    (φ : @curveFamilyOfScheme K _ (Over.mk c) ‹IsProper c› B hZ
+theorem exists_isStableCurveFamily_of_stabilization (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] [IsProper c]
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ AlgebraicGeometry.genus c)
+    {X : AlgebraicGeometry.CurveFamily B hZ} (ψ : X.base ≅ AlgebraicGeometry.integerSiteObject B hZ hR)
+    (φ : @AlgebraicGeometry.curveFamilyOfScheme K _ (Over.mk c) ‹IsProper c› B hZ
       (contains_spec_of_isFractionRing hR)
-      (IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ X)
-    (hφ : φ.baseMap ≫ ψ.hom = integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ X)
+    (hφ : φ.baseMap ≫ ψ.hom = AlgebraicGeometry.integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
       (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    {Y : CurveFamily B hZ} (hb : Y.base = X.base) (c' : X.total ⟶ Y.total)
-    (hc' : c' ≫ Y.toBase ≫ eqToHom (congrArg schemeSpace hb) = X.toBase)
-    (hY : IsStableCurveFamily B hZ Y)
-    (h2 : ∀ (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-      (VX VY : BigFppfOver B integerBase hZ) (vX : VX ⟶ p.siteObject) (vY : VY ⟶ p.siteObject)
+    {Y : AlgebraicGeometry.CurveFamily B hZ} (hb : Y.base = X.base) (c' : X.total ⟶ Y.total)
+    (hc' : c' ≫ Y.toBase ≫ eqToHom (congrArg AlgebraicGeometry.schemeSpace hb) = X.toBase)
+    (hY : AlgebraicGeometry.IsStableCurveFamily B hZ Y)
+    (h2 : ∀ (p : AlgebraicGeometry.Space.FieldValuedPoint B AlgebraicGeometry.integerBase hZ (AlgebraicGeometry.schemeSpace X.base).obj)
+      (VX VY : AlgebraicGeometry.BigFppfOver B AlgebraicGeometry.integerBase hZ) (vX : VX ⟶ p.siteObject) (vY : VY ⟶ p.siteObject)
       (qX : yoneda.obj VX ⟶ X.total.obj) (qY : yoneda.obj VY ⟶ Y.total.obj) (a : VX ⟶ VY),
       IsPullback qX (yoneda.map vX) X.toBase.hom (yonedaEquiv.symm p.value) →
-      IsPullback qY (yoneda.map vY) (Y.toBase ≫ eqToHom (congrArg schemeSpace hb)).hom
+      IsPullback qY (yoneda.map vY) (Y.toBase ≫ eqToHom (congrArg AlgebraicGeometry.schemeSpace hb)).hom
         (yonedaEquiv.symm p.value) →
       a ≫ vY = vX → qX ≫ c'.hom = yoneda.map a ≫ qY →
       Stacks.Curves.StableModel.IsStableContraction
-        ((BigFppfOver.toScheme B integerBase hZ).map vX)
-        ((BigFppfOver.toScheme B integerBase hZ).map vY)
-        ((BigFppfOver.toScheme B integerBase hZ).map a)) :
-    ∃ (F : CurveFamily B hZ) (ψ' : F.base ≅ integerSiteObject B hZ hR)
-      (φ' : @curveFamilyOfScheme K _ (Over.mk c) ‹IsProper c› B hZ
+        ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map vX)
+        ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map vY)
+        ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map a)) :
+    ∃ (F : AlgebraicGeometry.CurveFamily B hZ) (ψ' : F.base ≅ AlgebraicGeometry.integerSiteObject B hZ hR)
+      (φ' : @AlgebraicGeometry.curveFamilyOfScheme K _ (Over.mk c) ‹IsProper c› B hZ
         (contains_spec_of_isFractionRing hR)
-        (IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F),
-      IsStableCurveFamily B hZ F ∧
-        φ'.baseMap ≫ ψ'.hom = integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F),
+      AlgebraicGeometry.IsStableCurveFamily B hZ F ∧
+        φ'.baseMap ≫ ψ'.hom = AlgebraicGeometry.integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
           (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
-  obtain ⟨φ', hφ'⟩ := CurveFamily.exists_hom_of_stableContractionFibres
+  obtain ⟨φ', hφ'⟩ := AlgebraicGeometry.CurveFamily.exists_hom_of_stableContractionFibres
     (contains_spec_of_isFractionRing hR) c
-    (IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)) hg hb c' hc' hY h2 φ
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)) hg hb c' hc' hY h2 φ
   refine ⟨Y, eqToIso hb ≪≫ ψ, φ', hY, ?_⟩
   rw [hφ', Iso.trans_hom, eqToIso.hom, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
     Category.id_comp, hφ]

@@ -37,9 +37,10 @@ needs anything of the other two objects: `K` and `L` are arbitrary.
 * [Stacks Project, Lemma 20.49.5 (Tag 08JH)](https://stacks.math.columbia.edu/tag/08JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite TopologicalSpace
 
 universe u
 
@@ -88,3 +89,4 @@ theorem isIso_derivedTensorHomDiagonal_of_isFiniteFreeSummand
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

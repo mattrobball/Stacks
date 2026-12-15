@@ -2,6 +2,7 @@ module
 
 public import Mathlib.CategoryTheory.CofilteredSystem
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -79,3 +80,4 @@ end InverseSequence
 end
 
 end
+end Stacks

@@ -45,15 +45,17 @@ not the right notion.
 * [Stacks Project, Tag 0CYS](https://stacks.math.columbia.edu/tag/0CYS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
   (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- The support of a quasi-coherent module of finite type is proper over the base if and only if
@@ -61,7 +63,7 @@ its scheme-theoretic support is proper over the base. -/
 @[stacks 0CYS "conditions (1) and (2)"]
 public theorem isProperOver_supp_iff_isProper_schemeTheoreticSupport :
     IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩ ↔
-      IsProper ((schemeTheoreticSupport F).subschemeι ≫ f) := by
+      AlgebraicGeometry.IsProper ((schemeTheoreticSupport F).subschemeι ≫ f) := by
   have hsupp : (schemeTheoreticSupport F).support =
       (⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩ : Closeds X) :=
     Closeds.ext (supp_eq_support_schemeTheoreticSupport F).symm
@@ -74,19 +76,19 @@ base if and only if there is a closed subscheme of `X` proper over the base carr
 quasi-coherent module of finite type whose direct image is `F`. -/
 @[stacks 0CYS "conditions (2) and (3)"]
 public theorem isProper_schemeTheoreticSupport_iff_exists_pushforward :
-    IsProper ((schemeTheoreticSupport F).subschemeι ≫ f) ↔
+    AlgebraicGeometry.IsProper ((schemeTheoreticSupport F).subschemeι ≫ f) ↔
       ∃ (J : X.IdealSheafData) (G : J.subscheme.Modules),
-        G.IsFiniteType ∧ G.IsQuasicoherent ∧ IsProper (J.subschemeι ≫ f) ∧
-          Nonempty ((Scheme.Modules.pushforward J.subschemeι).obj G ≅ F) := by
+        G.IsFiniteType ∧ G.IsQuasicoherent ∧ AlgebraicGeometry.IsProper (J.subschemeι ≫ f) ∧
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward J.subschemeι).obj G ≅ F) := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · obtain ⟨G, hGqc, hGft, hGiso⟩ := exists_module_on_schemeTheoreticSupport F
     exact ⟨schemeTheoreticSupport F, G, hGft, hGqc, h, hGiso⟩
   · rintro ⟨J, G, -, -, hJ, ⟨e⟩⟩
     have hle : (schemeTheoreticSupport F).support ≤ J.support :=
-      Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.2 <| by
-        rw [Scheme.IdealSheafData.vanishingIdeal_support]
+      AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.2 <| by
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support]
         exact (schemeTheoreticSupport_isSmallest F J G e).trans
-          (Scheme.IdealSheafData.le_radical _)
+          (AlgebraicGeometry.Scheme.IdealSheafData.le_radical _)
     have hp : IsProperOver f (schemeTheoreticSupport F).support :=
       isProperOver_of_le f hle ((isProperOver_iff_exists_isProper f J.support).2 ⟨J, rfl, hJ⟩)
     exact (exists_isProper_iff_forall_isProper f _).1
@@ -95,3 +97,4 @@ public theorem isProper_schemeTheoreticSupport_iff_exists_pushforward :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

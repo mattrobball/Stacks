@@ -23,12 +23,14 @@ comparison of Tag 079U is compatible, and through `tensorBridge`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackTensor Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedInternalHomPullback
@@ -58,7 +60,7 @@ private theorem uncurry_map_right {C D E : Type*} [Category C] [Category D] [Cat
     (Functor.uncurry.obj F).map (𝟙 A ×ₘ ψ) = (F.obj A).map ψ := by
   simp [Functor.uncurry]
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Stacks 0DJA (1), with the fixed factor on the right.**  For a cartesian square of schemes,
 if the map of Stacks 0DJ7 at `(K, K', φ)` is an isomorphism at every point of `X'` and in every
@@ -76,7 +78,7 @@ theorem isIso_baseChangeCohomologyMap_pullbackTensorIso_of_isPullback
       ((pullbackTensorIso g'.toLRSHom.toShHom).hom.app (K, D) ≫
         (internalHomTensorUncurried X'.toRingedSpace).map
           (φ ×ₘ 𝟙 ((derivedPullback g'.toLRSHom.toShHom).obj D))) x' n) := by
-  have hβ : ∀ (Z : RingedSpace.{u, u}) (A B : DerivedCategory
+  have hβ : ∀ (Z : AlgebraicGeometry.RingedSpace.{u, u}) (A B : DerivedCategory
       (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)),
       IsIso ((tensorBridge Z).inv.app (A, B) ≫
         Stacks.SheafOfModules.DerivedMonoidal.canonicalBraidingHom Z.sheaf A B) := by
@@ -119,3 +121,4 @@ theorem isIso_baseChangeCohomologyMap_pullbackTensorIso_of_isPullback
   exact isIso_baseChangeCohomologyMap_of_eq hpb.w _ _ _ _ heq.symm x' n hsrc
 
 end AlgebraicGeometry
+end Stacks

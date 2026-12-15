@@ -49,17 +49,19 @@ open on `T`.
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotPushforwardSituation
 
@@ -76,7 +78,7 @@ presentation over an algebraic space `B`, together with a quasi-coherent `𝒪_X
 standing data of Stacks 0DP1: an affine open immersion is quasi-finite. -/
 def ofAffineOpenImmersion (base X Y : AlgebraicSpaces B S hS) (π : X ⟶ Y)
     (structureX : X ⟶ base) (structureY : Y ⟶ base) (comp : π ≫ structureY = structureX)
-    (F : Modules.{u, u} B S hS X.obj X.property) (quasicoherent : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F))
     (openImmersion : IsOpenImmersion B S hS π.hom) (affine : IsAffineHom B S hS π.hom)
     (separatedX : IsSeparated B S hS structureX.hom)
     (separatedY : IsSeparated B S hS structureY.hom)
@@ -166,7 +168,7 @@ spaces is defined (Stacks 02YU). -/
 theorem isOpenImmersion_pushforwardQuotModelMap (base X Y : AlgebraicSpaces B S hS)
     (π : X ⟶ Y) (structureX : X ⟶ base) (structureY : Y ⟶ base)
     (comp : π ≫ structureY = structureX) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hπ : IsOpenImmersion B S hS π.hom)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hπ : IsOpenImmersion B S hS π.hom)
     (haff : IsAffineHom B S hS π.hom) (hsepX : IsSeparated B S hS structureX.hom)
     (hsepY : IsSeparated B S hS structureY.hom)
     (hfpX : IsFinitePresentation B S hS structureX.hom)
@@ -180,3 +182,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

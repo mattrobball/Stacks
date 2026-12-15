@@ -38,23 +38,25 @@ morphism `W ×_{U₀} U_{k'} ⟶ U_{k'}` being faithfully flat. So `L` is all of
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_AllChartLimitBridges
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_AllChartLimitBridges
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_AllChartLimitBridges B S hS).has_limit _
@@ -62,11 +64,11 @@ local instance (priority := high) hasPullback_presheaf_AllChartLimitBridges
 /-- A function on a member of a cofiltered system of affine schemes which vanishes on the limit
 already vanishes on a later member. -/
 theorem exists_map_appTop_eq_zero_of_isLimit {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (F : J ⥤ Scheme.{u}) [∀ j, IsAffine (F.obj j)] {c : Cone F} (hc : IsLimit c) (k : J)
+    (F : J ⥤ AlgebraicGeometry.Scheme.{u}) [∀ j, AlgebraicGeometry.IsAffine (F.obj j)] {c : Cone F} (hc : IsLimit c) (k : J)
     (t : Γ(F.obj k, ⊤)) (ht : (c.π.app k).appTop t = 0) :
     ∃ (k' : J) (g : k' ⟶ k), (F.map g).appTop t = 0 := by
-  have haff : ∀ b : Jᵒᵖ, IsAffine ((F.op.obj b).unop) := fun b => ‹∀ j, IsAffine (F.obj j)› b.unop
-  have hcol := isColimitOfPreserves Scheme.Γ hc.op
+  have haff : ∀ b : Jᵒᵖ, AlgebraicGeometry.IsAffine ((F.op.obj b).unop) := fun b => ‹∀ j, AlgebraicGeometry.IsAffine (F.obj j)› b.unop
+  have hcol := isColimitOfPreserves AlgebraicGeometry.Scheme.Γ hc.op
   have hcolT := isColimitOfPreserves (forget CommRingCat.{u}) hcol
   obtain ⟨j, f, hf⟩ := (Types.FilteredColimit.isColimit_eq_iff' hcolT
     (i := op k) t 0).mp (by
@@ -78,12 +80,12 @@ theorem exists_map_appTop_eq_zero_of_isLimit {J : Type u} [Category.{u} J] [IsCo
 
 /-- An étale surjective morphism of affine schemes is injective on global functions, being
 faithfully flat. -/
-theorem injective_appTop_of_etale_of_surjective {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (f : X ⟶ Y) [Etale f] [Surjective f] : Function.Injective f.appTop :=
-  ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp
+theorem injective_appTop_of_etale_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Surjective f] : Function.Injective f.appTop :=
+  ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp
     ⟨inferInstance, inferInstance⟩).injective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Every chart system of a stage of `D` along an affine scheme-valued point of that stage has a
 limit bridge: a limit in the site which is also the limit of the underlying affine schemes. -/
@@ -125,19 +127,19 @@ theorem nonempty_limitBridge_of_forall_appTop_eq_zero (C : AffineChartSystem B S
     Nonempty C.LimitBridge := by
   obtain ⟨L, e, he, ι, hι, hπ⟩ :=
     C.exists_chartLimit_isClosedImmersion_of_isAlgebraicSpace B S hS hlim hD₀
-  have _ : ∀ k, IsAffine (C.schemeDiagram.obj k) := C.isAffine_obj
-  have _ : IsAffine e.pt := Scheme.isAffine_of_isLimit _ he
+  have _ : ∀ k, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj k) := C.isAffine_obj
+  have _ : AlgebraicGeometry.IsAffine e.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit _ he
   have hinj : Function.Injective ι.appTop := by
     rw [injective_iff_map_eq_zero]
     intro s hs
-    obtain ⟨k, t, rfl⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit C.schemeDiagram _ he s
+    obtain ⟨k, t, rfl⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit C.schemeDiagram _ he s
     have ht : ((BigFppfOver.toScheme B S hS).map (L.cone.π.app k)).appTop t = 0 := by
-      rw [hπ, Scheme.Hom.comp_appTop]; exact hs
+      rw [hπ, AlgebraicGeometry.Scheme.Hom.comp_appTop]; exact hs
     obtain ⟨k', g, hg⟩ := h L k t ht
-    rw [← e.w g, Scheme.Hom.comp_appTop]
+    rw [← e.w g, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     change (e.π.app k').appTop ((C.schemeDiagram.map g).appTop t) = 0
     rw [hg, map_zero]
-  have : IsIso ι := IsClosedImmersion.isIso_of_injective_of_isAffine (f := ι) hinj
+  have : IsIso ι := AlgebraicGeometry.IsClosedImmersion.isIso_of_injective_of_isAffine (f := ι) hinj
   exact ⟨{ L with
     schemeIsLimit := he.ofIsoLimit (Cone.ext (asIso ι).symm fun j => by
       rw [Iso.symm_hom, asIso_inv, Functor.mapCone_π_app, hπ, IsIso.inv_hom_id_assoc]) }⟩
@@ -154,7 +156,7 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I] {i₀ : I}
 cofiltered inverse system of algebraic spaces with affine transition morphisms whose limit is an
 algebraic space, and whose stage `i₀` is quasi-compact and quasi-separated. If every chart system
 of `D` along an étale affine point has a limit bridge, so does every chart system at `i₀`. -/
-theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     (C : AffineChartSystem B S hS i₀ D U₀ f₀)
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a))
@@ -195,7 +197,7 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
   have hbVn : ∀ {j k : Over i₀} (g : j ⟶ k), CV.siteDiagram.map g ≫ bV k = bV j := fun g =>
     yoneda.map_injective <| by rw [Functor.map_comp, hbV, hbV]; exact CV.baseMap_naturality g
   let Wd : Over i₀ ⥤ BigFppfOver B S hS :=
-    { obj j := pullback v' (bV j)
+    { obj j := Limits.pullback v' (bV j)
       map {j k} g := pullback.map v' (bV j) v' (bV k) (𝟙 _) (CV.siteDiagram.map g) (𝟙 _)
         (by simp) (by rw [Category.comp_id, hbVn g])
       map_id j := by apply pullback.hom_ext <;> simp
@@ -229,7 +231,7 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
     rw [hrst, hwv]
     exact (hWsq j).paste_horiz (CV.isPullback j)
   -- a property stable under base change and composition passes from `p`, `a` to all `r j`
-  have hPr : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+  have hPr : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
       [P.IsStableUnderComposition], (P.inverseImage Q).presheaf p → (P.inverseImage Q).presheaf a →
       ∀ j, P (Q.map (r j)) := by
     intro P _ _ hp ha
@@ -246,9 +248,9 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
     exact fun j => (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS P (r j)).mp
       ((P.inverseImage Q).presheaf.of_isPullback (hrsq j).flip
         ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS P w').mpr hw))
-  have hrE := hPr (@Etale.{u}) hpE haE
+  have hrE := hPr (@AlgebraicGeometry.Etale.{u}) hpE haE
   have _ := AlgebraicGeometry.surjective_isStableUnderComposition.{u}
-  have hrS := hPr (@Surjective.{u}) hpS haS
+  have hrS := hPr (@AlgebraicGeometry.Surjective.{u}) hpS haS
   have hrn : ∀ {j k : Over i₀} (g : j ⟶ k), Wd.map g ≫ r k = r j ≫ C.siteDiagram.map g := by
     intro j k g
     apply yoneda.map_injective
@@ -273,7 +275,7 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
   have hbL : ∀ j, LV.cone.π.app j ≫ bV j = bL := fun j =>
     yoneda.map_injective <| by
       rw [Functor.map_comp, hbV, Functor.map_preimage]; exact LV.baseMap_comp j
-  let tW : ∀ j, pullback v' bL ⟶ Wd.obj j := fun j =>
+  let tW : ∀ j, Limits.pullback v' bL ⟶ Wd.obj j := fun j =>
     pullback.map v' bL v' (bV j) (𝟙 _) (LV.cone.π.app j) (𝟙 _) (by simp)
       (by rw [Category.comp_id, hbL])
   have htWfst : ∀ j, tW j ≫ pullback.fst v' (bV j) = pullback.fst v' bL := fun j => by
@@ -281,7 +283,7 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
   have htWsnd : ∀ j, tW j ≫ pullback.snd v' (bV j) = pullback.snd v' bL ≫ LV.cone.π.app j :=
     fun j => by simp [tW]
   let cT : Cone Wd :=
-    { pt := pullback v' bL
+    { pt := Limits.pullback v' bL
       π := { app := tW
              naturality := fun j k g => by
                apply pullback.hom_ext
@@ -293,11 +295,11 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
   have hQpb : ∀ {X Y Z : BigFppfOver B S hS} (f : X ⟶ Z) (g : Y ⟶ Z),
       IsPullback (Q.map (pullback.fst f g)) (Q.map (pullback.snd f g)) (Q.map f) (Q.map g) :=
     fun f g => (IsPullback.of_hasPullback f g).map Q
-  have hWaff' : ∀ j, IsAffine (Q.obj (Wd.obj j)) := fun j => by
-    have _ : IsAffine (Q.obj W') := hWaff
-    have _ : IsAffine (Q.obj V₀') := hV₀aff
-    have _ : IsAffine (Q.obj (CV.siteDiagram.obj j)) := CV.isAffine_obj j
-    exact IsAffine.of_isIso (hQpb v' (bV j)).isoPullback.hom
+  have hWaff' : ∀ j, AlgebraicGeometry.IsAffine (Q.obj (Wd.obj j)) := fun j => by
+    have _ : AlgebraicGeometry.IsAffine (Q.obj W') := hWaff
+    have _ : AlgebraicGeometry.IsAffine (Q.obj V₀') := hV₀aff
+    have _ : AlgebraicGeometry.IsAffine (Q.obj (CV.siteDiagram.obj j)) := CV.isAffine_obj j
+    exact AlgebraicGeometry.IsAffine.of_isIso (hQpb v' (bV j)).isoPullback.hom
   -- the scheme `T` is the limit of the schemes `W_j`
   obtain ⟨j₀⟩ := IsCofiltered.nonempty (C := Over i₀)
   have hconst : ∀ (s : Cone (Wd ⋙ Q)) (j : Over i₀),
@@ -354,7 +356,7 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
     rw [Category.assoc, LV.isPullback.w, ← Category.assoc, ← hbL', ← Functor.map_comp,
       ← pullback.condition, Functor.map_comp, Category.assoc, ← hwv, ← Category.assoc,
       ← Functor.map_comp]
-  let xs : pullback v' bL ⟶ L.cone.pt := yoneda.preimage (L.isPullback.lift _ _ hxc)
+  let xs : Limits.pullback v' bL ⟶ L.cone.pt := yoneda.preimage (L.isPullback.lift _ _ hxc)
   have hxsy : yoneda.map xs = L.isPullback.lift _ _ hxc := Functor.map_preimage _ _
   have hxs : xs ≫ L.cone.π.app k = tW k ≫ r k := by
     apply yoneda.map_injective
@@ -377,29 +379,29 @@ theorem nonempty_limitBridge_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Sche
   have hτ : (Q.map (tW k)).appTop ((Q.map (r k)).appTop t) = 0 := by
     have e1 : (Q.map (tW k)).appTop ((Q.map (r k)).appTop t) =
         (Q.map (tW k ≫ r k)).appTop t := by
-      rw [Q.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
-    rw [e1, ← hxs, Q.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, ht, map_zero]
-  have : ∀ j, IsAffine ((Wd ⋙ Q).obj j) := hWaff'
+      rw [Q.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+    rw [e1, ← hxs, Q.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, ht, map_zero]
+  have : ∀ j, AlgebraicGeometry.IsAffine ((Wd ⋙ Q).obj j) := hWaff'
   obtain ⟨k', g, hg⟩ := exists_map_appTop_eq_zero_of_isLimit (Wd ⋙ Q) hTlim k _ hτ
   refine ⟨k', g, ?_⟩
   have := hrE k'
   have := hrS k'
-  have : IsAffine (Q.obj (Wd.obj k')) := hWaff' k'
-  have : IsAffine (Q.obj (C.siteDiagram.obj k')) := C.isAffine_obj k'
+  have : AlgebraicGeometry.IsAffine (Q.obj (Wd.obj k')) := hWaff' k'
+  have : AlgebraicGeometry.IsAffine (Q.obj (C.siteDiagram.obj k')) := C.isAffine_obj k'
   apply injective_appTop_of_etale_of_surjective (Q.map (r k'))
   rw [map_zero]
   have e2 : (Q.map (r k')).appTop ((C.schemeDiagram.map g).appTop t) =
       (Q.map (Wd.map g ≫ r k)).appTop t := by
-    rw [hrn g, Q.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+    rw [hrn g, Q.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
     rfl
-  rwa [e2, Q.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+  rwa [e2, Q.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
 
 end AffineChartSystem
 
 /-- **Limit bridges along étale points give limit bridges along all points**, for a cofiltered
 inverse system of quasi-compact and quasi-separated algebraic spaces with affine transition
 morphisms whose limit is an algebraic space. -/
-theorem hasAllChartLimitBridges_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem hasAllChartLimitBridges_of_hasChartLimitBridges {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a))
@@ -414,7 +416,7 @@ theorem hasAllChartLimitBridges_of_hasChartLimitBridges {hZ : B.Contains (⊤_ S
 condition on the size of the index category, for a cofiltered inverse system of quasi-compact and
 quasi-separated algebraic spaces with affine transition morphisms whose limit is an algebraic
 space. -/
-theorem hasAllChartLimitBridges_of_dominant {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem hasAllChartLimitBridges_of_dominant {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a))
@@ -429,3 +431,4 @@ theorem hasAllChartLimitBridges_of_dominant {hZ : B.Contains (⊤_ Scheme.{u})}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

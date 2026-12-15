@@ -32,6 +32,7 @@ does not apply, since it needs `CategoryTheory.HasSheafify`.
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -68,3 +69,4 @@ instance isGrothendieckAbelian_presheafCategory :
 end CategoryTheory
 
 end
+end Stacks

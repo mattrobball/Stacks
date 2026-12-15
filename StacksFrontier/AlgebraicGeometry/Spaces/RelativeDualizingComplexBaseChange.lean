@@ -26,6 +26,7 @@ Stacks 08IR (Stacks 0E6C).
 * `AlgebraicGeometry.Space.RelativeDualizingComplex.baseChange_spec`: **Stacks 0E6C**.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -39,16 +40,17 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
   AlgebraicGeometry.Space.sheafTensor_obj_additive_inverseImageRingedSite_over
   AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_inverseImageRingedSite_over
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -171,7 +173,7 @@ include sq in
 /-- **Base change of a pair to a further affine `Y''`**: if the base change of `(ω, τ)` along the
 composite square to an affine `Y''` is `(a''(𝒪_{Y''}), Tr)`, then so is the base change of
 `(L(g')^* ω, Lg^* τ)` along the second square, by transitivity of fibre products. -/
-theorem isAffineBaseChangePair_baseChange (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAffineBaseChangePair_baseChange (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     ⦃X'' Y'' : AlgebraicSpaces B S hS⦄ (f'' : X'' ⟶ Y'')
     (h : Y'' ⟶ Y') (g'' : X'' ⟶ X') (sq₂ : IsPullback g'' f'' f' h)
     (hY'' : IsAffineSpace B S hS Y''.obj)
@@ -280,3 +282,4 @@ end RelativeDualizingComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

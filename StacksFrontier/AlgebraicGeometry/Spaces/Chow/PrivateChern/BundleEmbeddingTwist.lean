@@ -37,9 +37,10 @@ two pullbacks of `𝒢` enters as a named isomorphism with its defining equation
 is never re-associated inside the concrete projective bundles.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -441,3 +442,4 @@ theorem exists_iso_pullback_map_comp_eq_of_heq {P P' Y P₀ P₀' Y₀ : Scheme.
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

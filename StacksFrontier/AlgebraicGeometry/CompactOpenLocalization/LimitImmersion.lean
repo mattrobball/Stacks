@@ -55,6 +55,7 @@ covering family is pulled back along the transition morphism, and the hypothesis
 * [Stacks Project, Tag 01Z9](https://stacks.math.columbia.edu/tag/01Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -62,6 +63,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`W_k ⟶ Spec(R_k) ⟶ Spec(B_k)` is an open immersion for every sufficiently large `k`.**
 
@@ -75,18 +77,18 @@ product `Γ(X, A) ×_{Γ(d.pt, ⊤)} Γ(G.obj k, ⊤)` is an open immersion.
 The hypothesis `hWA` is `ψ.opensRange ≤ A` in the spelling the fibre products need; the two are
 exchanged by `AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange`. -/
 theorem exists_stage_isOpenImmersion_toSpecΓ_specMap_snd {K : Type u} [Category.{u} K]
-    [IsCofiltered K] (G : K ⥤ Scheme.{u})
-    [∀ {i j : K} (f : i ⟶ j), IsAffineHom (G.map f)]
+    [IsCofiltered K] (G : K ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : K} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (G.map f)]
     [∀ i, CompactSpace (G.obj i)] [∀ i, QuasiSeparatedSpace (G.obj i)]
     (hqa : ∀ i, (G.obj i).IsQuasiAffine)
     (d : Cone G) (hd : IsLimit d) [CompactSpace d.pt]
-    {X : Scheme.{u}} {A : X.Opens} (hA : IsAffineOpen A)
-    (ψ : d.pt ⟶ X) [IsOpenImmersion ψ] (hWA : ψ ''ᵁ ⊤ ≤ A) :
+    {X : AlgebraicGeometry.Scheme.{u}} {A : X.Opens} (hA : AlgebraicGeometry.IsAffineOpen A)
+    (ψ : d.pt ⟶ X) [AlgebraicGeometry.IsOpenImmersion ψ] (hWA : ψ ''ᵁ ⊤ ≤ A) :
     ∃ j : K, ∀ (k : K) (_ : k ⟶ j),
-      IsOpenImmersion ((G.obj k).toSpecΓ ≫ Spec.map
-        ((RingFibreProduct.fibreProductSystemSnd (Scheme.Γ.mapCocone d.op)
+      AlgebraicGeometry.IsOpenImmersion ((G.obj k).toSpecΓ ≫ AlgebraicGeometry.Spec.map
+        ((RingFibreProduct.fibreProductSystemSnd (AlgebraicGeometry.Scheme.Γ.mapCocone d.op)
           (X.presheaf.map (homOfLE hWA).op ≫ (ψ.appIso ⊤).hom)).app (op k))) := by
-  obtain ⟨hcR⟩ := nonempty_isColimit_Γ_mapCocone G d hd
+  obtain ⟨hcR⟩ := AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone G d hd
   have hWc : IsCompact ((ψ ''ᵁ ⊤ : X.Opens) : Set X) :=
     (isCompact_univ (X := d.pt)).image ψ.base.hom.continuous
   have he : Function.Bijective ((ψ.appIso ⊤).inv).hom := ConcreteCategory.bijective_of_isIso _
@@ -95,22 +97,22 @@ theorem exists_stage_isOpenImmersion_toSpecΓ_specMap_snd {K : Type u} [Category
     rw [Category.assoc, Iso.hom_inv_id, Category.comp_id]
   obtain ⟨n, g, j, f, -, hgcov, -, hf, hloc, -⟩ :=
     RingFibreProduct.exists_stage_isOpenImmersion_iSup_basicOpen (X := X) (A := A)
-      (W := ψ ''ᵁ ⊤) hA hWc hWA (F := G.op ⋙ Scheme.Γ) (Scheme.Γ.mapCocone d.op) hcR
+      (W := ψ ''ᵁ ⊤) hA hWc hWA (F := G.op ⋙ AlgebraicGeometry.Scheme.Γ) (AlgebraicGeometry.Scheme.Γ.mapCocone d.op) hcR
       (X.presheaf.map (homOfLE hWA).op ≫ (ψ.appIso ⊤).hom) (ψ.appIso ⊤).inv he hse
   -- The sections `f l` of the stage `j` are the restrictions of the `g l` along `ψ`, so their
   -- basic opens cover the vertex of the limiting cone.
   have hAtop : ⊤ ≤ ψ ⁻¹ᵁ A := by
     refine le_trans ?_ ((Opens.map ψ.base).map (homOfLE hWA)).le
-    rw [Scheme.Hom.preimage_image_eq]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_image_eq]
   have ht : ∀ l, (d.π.app (unop j)).appTop (f l) = ψ.appLE A ⊤ hAtop (g l) := by
     intro l
     have h0 : (d.π.app (unop j)).appTop (f l)
         = (X.presheaf.map (homOfLE hWA).op ≫ (ψ.appIso ⊤).hom) (g l) := hf l
-    rw [h0, CommRingCat.comp_apply, Scheme.Hom.appIso_hom', ← CommRingCat.comp_apply,
-      Scheme.Hom.map_appLE]
+    rw [h0, CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appIso_hom', ← CommRingCat.comp_apply,
+      AlgebraicGeometry.Scheme.Hom.map_appLE]
   have hcov : ⨆ l, d.pt.basicOpen ((d.π.app (unop j)).appTop (f l)) = ⊤ := by
-    simp only [ht, Scheme.basicOpen_appLE, top_inf_eq]
-    rw [← Scheme.Hom.preimage_iSup, ← hgcov, Scheme.Hom.preimage_image_eq]
+    simp only [ht, AlgebraicGeometry.Scheme.basicOpen_appLE, top_inf_eq]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, ← hgcov, AlgebraicGeometry.Scheme.Hom.preimage_image_eq]
   -- Hence they cover some stage, and then every stage below it.
   obtain ⟨j', fji, hj'⟩ := exists_stage_iSup_basicOpen_eq_top G d hd f hcov
   refine ⟨j', fun k φ => ?_⟩
@@ -119,21 +121,22 @@ theorem exists_stage_isOpenImmersion_toSpecΓ_specMap_snd {K : Type u} [Category
     have h1 : ∀ l, (G.obj k).basicOpen ((G.map (φ ≫ fji)).appTop (f l))
         = G.map φ ⁻¹ᵁ (G.obj j').basicOpen ((G.map fji).appTop (f l)) := by
       intro l
-      rw [Scheme.preimage_basicOpen_top, G.map_comp, Scheme.Hom.comp_appTop]
+      rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, G.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
       rfl
     simp only [h1]
-    rw [← Scheme.Hom.preimage_iSup, hj']
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hj']
     simp
   refine isOpenImmersion_toSpecΓ_comp' (fun l => (G.map (φ ≫ fji)).appTop (f l)) hcovk _ ?_
   refine RingFibreProduct.isOpenImmersion_iSup_basicOpen_comp_specMap_snd
-    (Scheme.Γ.mapCocone d.op) _ (op k) (fun l => (G.map (φ ≫ fji)).appTop (f l)) g
+    (AlgebraicGeometry.Scheme.Γ.mapCocone d.op) _ (op k) (fun l => (G.map (φ ≫ fji)).appTop (f l)) g
     (fun l => ?_) hloc
-  have hw := (Scheme.Γ.mapCocone d.op).w (φ ≫ fji).op
-  have h2 : (Scheme.Γ.mapCocone d.op).ι.app (op k) ((G.op ⋙ Scheme.Γ).map (φ ≫ fji).op (f l))
-      = (Scheme.Γ.mapCocone d.op).ι.app j (f l) := by
+  have hw := (AlgebraicGeometry.Scheme.Γ.mapCocone d.op).w (φ ≫ fji).op
+  have h2 : (AlgebraicGeometry.Scheme.Γ.mapCocone d.op).ι.app (op k) ((G.op ⋙ AlgebraicGeometry.Scheme.Γ).map (φ ≫ fji).op (f l))
+      = (AlgebraicGeometry.Scheme.Γ.mapCocone d.op).ι.app j (f l) := by
     rw [← CommRingCat.comp_apply, hw]
   exact h2.trans (hf l)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,8 +46,8 @@ attribute [local implicit_reducible] PresheafOfModules.presheaf
   SheafOfModules.toSheaf ModuleCat.restrictScalars
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {Xn : ℕ → Scheme.{u}}
-  (q : ∀ n, Xn n ⟶ adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
   [hci : ∀ k, IsClosedImmersion (incl t k)] [hct : ∀ k, IsClosedImmersion (t k)]
   {ι : Type u} (a : ι → A) (ha : ∀ i, a i ∈ I)
 
@@ -114,7 +114,7 @@ omit [∀ k, IsClosedImmersion (incl t k)] [∀ k, IsClosedImmersion (t k)] in
 lemma genElt_eq_baseAppLEAt (k : ℕ) (V : (Xn k).affineOpens) (x : A) :
     genElt q k V.val x = (baseAppLEAt q k V).hom
       ((Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I ^ (k + 1)))).inv.hom (Ideal.Quotient.mk _ x)) := by
-  rw [genElt, towerHom, adicThickeningι, baseSectionHom_comp_specMap]
+  rw [genElt, towerHom, AlgebraicGeometry.adicThickeningι, baseSectionHom_comp_specMap]
   rfl
 
 include hcart in
@@ -343,13 +343,13 @@ theorem exists_isZero_Hgroup_towerModule [IsNoetherianRing A] [IsProper (q 0)] [
         (tensorModules (Xn 0) ((towerModule q t hcart a ha).piece n)
           (tensorPowModule (Xn 0) L d))) := by
   have : ∀ k, IsLocallyNoetherian (Xn k) := isLocallyNoetherian_tower q t hcart
-  have : IsProper (q 0 ≫ adicThickeningι A I 0) := by
-    have : IsClosedImmersion (adicThickeningι A I 0) := by
-      rw [adicThickeningι]
+  have : IsProper (q 0 ≫ AlgebraicGeometry.adicThickeningι A I 0) := by
+    have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι A I 0) := by
+      rw [AlgebraicGeometry.adicThickeningι]
       exact IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
   exact Stacks.Coherent.exists_isZero_Hgroup_piece_tensorPowModule_polyAlgebra A
-    (q 0 ≫ adicThickeningι A I 0) L hL ι (towerModule q t hcart a ha)
+    (q 0 ≫ AlgebraicGeometry.adicThickeningι A I 0) L hL ι (towerModule q t hcart a ha)
     (isQuasicoherent_towerModule q t hcart a ha)
     (isFiniteTypeOnAffine_towerModule q t hcart a ha hspan)
 

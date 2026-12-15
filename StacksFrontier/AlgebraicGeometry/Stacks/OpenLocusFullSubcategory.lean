@@ -69,13 +69,15 @@ typically part of what the consumer is proving.
 * [Stacks Project, Tag 06FJ](https://stacks.math.columbia.edu/tag/06FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The open locus -/
 
@@ -83,7 +85,7 @@ section OpenLocus
 
 universe v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒴 : BasedCategory.{v, w} (BigFppfOver B S hS)} (Q : ObjectProperty 𝒴.obj)
 
 /-- An object `T` of the big fppf site of `U` is in the image of the first projection of the
@@ -93,7 +95,7 @@ theorem image_twoFibreProductFst_of_isClosedUnderIsomorphisms [Q.IsClosedUnderIs
     (j : BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p) ⥤ᵇ 𝒴) (hj : j.toFunctor = Q.ι)
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj)
     (hy : y ⋙ 𝒴.p = Over.map U.hom) (T : BigFppfOver B U.left.obj U.left.property) :
-    (∃ a, (TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
+    (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
         𝒴.p y j.toFunctor).obj a = T) ↔
       Q (y.obj T) := by
   obtain ⟨J, hJ⟩ := j
@@ -118,9 +120,9 @@ private theorem full_faithful_twoFibreProductFst_of_eq_ι
     (j : BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p) ⥤ᵇ 𝒴) (hj : j.toFunctor = Q.ι)
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj)
     (hy : y ⋙ 𝒴.p = Over.map U.hom) :
-    (TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
       𝒴.p y j.toFunctor).Full ∧
-    (TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
       𝒴.p y j.toFunctor).Faithful := by
   have : j.toFunctor.Full := by
     rw [hj]
@@ -141,15 +143,15 @@ theorem exists_isOpenImmersion_equivalenceOver_of_openLocus [Q.IsClosedUnderIsom
     (j : BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p) ⥤ᵇ 𝒴) (hj : j.toFunctor = Q.ι)
     (hopen : ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj),
       y ⋙ 𝒴.p = Over.map U.hom →
-        ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+        ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
           ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔ Q (y.obj T))
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj)
     (hy : y ⋙ 𝒴.p = Over.map U.hom) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
             𝒴.p y j.toFunctor)
-        (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
   obtain ⟨V, hV, hVlocus⟩ := hopen U y hy
   obtain ⟨_, _⟩ := full_faithful_twoFibreProductFst_of_eq_ι B S hS Q j hj U y hy
   have _ := full_elementsProjection (yoneda.obj V)
@@ -167,7 +169,7 @@ theorem isRepresentableByAlgebraicSpaces_of_openLocus [Q.IsClosedUnderIsomorphis
     (j : BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p) ⥤ᵇ 𝒴) (hj : j.toFunctor = Q.ι)
     (hopen : ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj),
       y ⋙ 𝒴.p = Over.map U.hom →
-        ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+        ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
           ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔ Q (y.obj T)) :
     IsRepresentableByAlgebraicSpaces B S hS j := by
   intro U
@@ -184,16 +186,16 @@ theorem exists_iso_yoneda_of_equivalenceOver_of_openLocus [Q.IsClosedUnderIsomor
     (j : BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p) ⥤ᵇ 𝒴) (hj : j.toFunctor = Q.ι)
     (hopen : ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj),
       y ⋙ 𝒴.p = Over.map U.hom →
-        ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+        ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
           ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔ Q (y.obj T))
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj)
     (hy : y ⋙ 𝒴.p = Over.map U.hom)
     (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
           𝒴.p y j.toFunctor)
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       Nonempty (P ≅ yoneda.obj V) := by
   obtain ⟨V, hV, hVlocus⟩ := hopen U y hy
   obtain ⟨_, _⟩ := full_faithful_twoFibreProductFst_of_eq_ι B S hS Q j hj U y hy
@@ -213,16 +215,16 @@ theorem isOpenImmersion_of_openLocus [Q.IsClosedUnderIsomorphisms]
     (j : BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p) ⥤ᵇ 𝒴) (hj : j.toFunctor = Q.ι)
     (hopen : ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj),
       y ⋙ 𝒴.p = Over.map U.hom →
-        ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+        ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
           ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔ Q (y.obj T)) :
     ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj),
       y ⋙ 𝒴.p = Over.map U.hom →
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (BasedCategory.ofFunctor (Q.ι ⋙ 𝒴.p)).p
               𝒴.p y j.toFunctor)
-          (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsOpenImmersion B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom := by
@@ -236,3 +238,4 @@ end OpenLocus
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

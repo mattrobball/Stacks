@@ -118,9 +118,10 @@ continuous one is the restriction itself.
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₁ u₁ u
 
@@ -129,6 +130,7 @@ namespace CategoryTheory
 /-! ### Disjoint unions of categories -/
 
 namespace Sigma
+open scoped _root_.CategoryTheory.Sigma
 
 variable {I : Type u} {D : I → Type u} [∀ i, SmallCategory (D i)]
 
@@ -393,6 +395,7 @@ end SemiRepresentable
 /-! ### Functors out of a Grothendieck construction built from equal fibrewise data -/
 
 namespace Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {A : Type u₁} [Category.{v₁} A] {F : A ⥤ Cat.{u, u}} {E : Type u} [SmallCategory E]
 
@@ -801,3 +804,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

@@ -25,9 +25,10 @@ instantiated without comparing two spellings of a morphism.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -56,8 +57,9 @@ theorem CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom_comp_eqToHom_comp_congr
   rw [eqToHom_trans_assoc, eqToHom_trans_assoc, eqToHom_trans_assoc]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section TwoSpaceCocycle
 
@@ -166,3 +168,4 @@ end TwoSpaceCocycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

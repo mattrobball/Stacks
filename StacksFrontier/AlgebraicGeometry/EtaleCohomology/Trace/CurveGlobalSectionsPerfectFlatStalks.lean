@@ -31,10 +31,10 @@ universe u r
 
 namespace Stacks.SheafTwist
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (Y : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : B.Scheme) (Λ : Type r) [Ring Λ]
 
 /-- Finiteness and projectivity of a module transport along an isomorphism of modules. -/
 private theorem finite_and_projective_of_iso {Λ : Type r} [Ring Λ]
@@ -52,20 +52,20 @@ theorem finite_projective_sheafFiber_of_isConstructibleFlat
         (A := ModuleCat.{max (u + 1) r} Λ)).obj (C.X i)) ∧
       Module.Projective Λ (((geometricSitePoint.{u, r} Y.obj y).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj (C.X i)) := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, r, r} B Y Λ
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B Y Λ
   let s := Stacks.Etale.ofPoint y
   let ρ := Stacks.EtaleCohomology.etaleModulesToSmallEtale B Y Λ
   let e : ((geometricSitePoint.{u, r} Y.obj y).sheafFiber
       (A := ModuleCat.{max (u + 1) r} Λ)).obj (C.X i) ≅
-      (etaleModuleStalkFunctor.{u, max (u + 1) r, r} B Y Λ s).obj (ρ.obj (C.X i)) :=
-    ((Scheme.pointSmallEtale s.hom).uliftPresheafFiberIso.{max (u + 1) r}
-      (A := ModuleCat.{max (u + 1) r} Λ)).app (C.X i).obj ≪≫
+      (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B Y Λ s).obj (ρ.obj (C.X i)) :=
+    ((CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso.{max (u + 1) r} (Scheme.pointSmallEtale s.hom)
+      (A := ModuleCat.{max (u + 1) r} Λ))).app (C.X i).obj ≪≫
       (Stacks.EtaleCohomology.etaleModuleStalkIsoTransport.{u, r} B Y Λ s).app (C.X i)
-  have : Module.Finite Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B Y Λ s).obj
-      (ρ.obj (C.X i))) := stalk_finite B Y Λ ((ρ.mapHomologicalComplex (ComplexShape.up ℤ)).obj C)
-    (fun j => isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf B Y Λ (hC j))
+  have : Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B Y Λ s).obj
+      (ρ.obj (C.X i))) := AlgebraicGeometry.stalk_finite B Y Λ ((ρ.mapHomologicalComplex (ComplexShape.up ℤ)).obj C)
+    (fun j => AlgebraicGeometry.isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf B Y Λ (hC j))
     s i
-  have := etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B Y Λ
+  have := AlgebraicGeometry.etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B Y Λ
     (ρ.obj (C.X i)) (hC i) s
   exact finite_and_projective_of_iso e.symm
 

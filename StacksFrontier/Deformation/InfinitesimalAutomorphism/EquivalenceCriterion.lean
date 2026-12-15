@@ -53,16 +53,17 @@ residue field and hence over a surjection.
 * [Stacks Project, Tag 06K0](https://stacks.math.columbia.edu/tag/06K0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### Automorphisms of a fibre from vertical endomorphisms -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v u₁ v₁
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u} [Category.{v} C] {p : F ⥤ C}
@@ -107,7 +108,7 @@ end
 /-! ### Faithfulness, fullness and essential surjectivity -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v u₁ v₁
 
 variable {C : Type u} [Category.{v} C]
@@ -168,7 +169,7 @@ end
 /-! ### The localization at a point of the special fibre -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -194,7 +195,7 @@ end
 /-! ### The equivalence criterion -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -274,3 +275,4 @@ end
 end Deformation
 
 end
+end Stacks

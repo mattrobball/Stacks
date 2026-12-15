@@ -66,17 +66,19 @@ degrees `n` gives six relations in `K_0(Coh_Z(X))`. After reindexing the kernels
 * [Stacks Project, Tag 08CS](https://stacks.math.columbia.edu/tag/08CS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category.{v} C] [Abelian C]
 
@@ -98,12 +100,13 @@ theorem shortExact_kernelKernelSequence (S : ShortComplex C) (hS : S.Exact) :
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.SupportedPerfectCohomology
+open scoped _root_.AlgebraicGeometry
 
 open StrictlyPerfect
 
 universe d
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The coproduct of a `ℤ`-indexed family of `𝒪_X`-modules is that of the family indexed by
 `ULift ℤ`. -/
@@ -113,10 +116,10 @@ private def sigmaUliftIso (F : ℤ → OXMod.{u, u} X.toRingedSpace) :
 
 /-- A direct sum of coherent `𝒪_X`-modules indexed by `ℤ` whose supports form a locally finite
 family is coherent. -/
-theorem isCoherent_sigma_int_of_locallyFinite [IsLocallyNoetherian X]
-    (F : ℤ → OXMod.{u, u} X.toRingedSpace) (hF : ∀ n, (F n).IsCoherent)
+theorem isCoherent_sigma_int_of_locallyFinite [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : ℤ → OXMod.{u, u} X.toRingedSpace) (hF : ∀ n, (Root.SheafOfModules.IsCoherent (F n)))
     (hl : LocallyFinite fun n => SheafOfModules.supp (F n)) :
-    (∐ F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (∐ F)) :=
   Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_of_iso (sigmaUliftIso F)
     (Stacks.Chow.isCoherent_coproduct_of_locallyFinite _ (fun n => hF n.down)
       (hl.comp_injective ULift.down_injective))
@@ -130,12 +133,12 @@ theorem supp_sigma_int_subset (F : ℤ → OXMod.{u, u} X.toRingedSpace) (S : Se
 
 section Supported
 
-variable {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+variable {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- A `ℤ`-indexed family of coherent `𝒪_X`-modules supported on `Z` whose supports form a locally
 finite family. -/
 def IsLocallyFiniteSupportedFamily (F : ℤ → OXMod.{u, u} X.toRingedSpace) : Prop :=
-  (∀ n, (F n).IsCoherent) ∧ (∀ n, SheafOfModules.supp (F n) ⊆ Set.range i.base) ∧
+  (∀ n, (Root.SheafOfModules.IsCoherent (F n))) ∧ (∀ n, SheafOfModules.supp (F n) ⊆ Set.range i.base) ∧
     LocallyFinite fun n => SheafOfModules.supp (F n)
 
 /-- The direct sum of a locally finite family of coherent `𝒪_X`-modules supported on `Z`, as an
@@ -177,17 +180,17 @@ theorem mk_sigmaSupportedCoherent_congr (F G : ℤ → OXMod.{u, u} X.toRingedSp
     KZero.mk _ (sigmaSupportedCoherent i F hF) = KZero.mk _ (sigmaSupportedCoherent i G hG) :=
   KZero.mk_eq_of_iso (ObjectProperty.isoMk _ (ObjectProperty.isoMk _ (Sigma.whiskerEquiv e w)))
 
-omit [IsClosedImmersion i] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The kernels of a family of maps out of a locally finite family into coherent modules form a
 locally finite family. -/
 theorem isLocallyFiniteSupportedFamily_kernel (G W : ℤ → OXMod.{u, u} X.toRingedSpace)
-    (hG : IsLocallyFiniteSupportedFamily i G) (hW : ∀ n, (W n).IsCoherent)
+    (hG : IsLocallyFiniteSupportedFamily i G) (hW : ∀ n, (Root.SheafOfModules.IsCoherent (W n)))
     (φ : ∀ n, G n ⟶ W n) : IsLocallyFiniteSupportedFamily i fun n => kernel (φ n) := by
   have hsupp : ∀ n, SheafOfModules.supp (kernel (φ n)) ⊆ SheafOfModules.supp (G n) := fun n => by
     have hm : Mono (C := OXMod.{u, u} X.toRingedSpace) (kernel.ι (φ n)) := inferInstance
     exact Stacks.AlgebraicGeometry.Tag01YHTopIdeals.supp_subset_of_mono (X := X)
       (kernel.ι (φ n)) ⟨fun g h hgh => hm.right_cancellation g h hgh⟩
-  exact ⟨fun n => ObjectProperty.prop_kernel (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+  exact ⟨fun n => ObjectProperty.prop_kernel (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
     (φ n) (hG.1 n) (hW n), fun n => (hsupp n).trans (hG.2.1 n), hG.2.2.subset hsupp⟩
 
 /-- For an exact sequence `A → B → C` in each degree, of locally finite families, the class of
@@ -196,21 +199,21 @@ theorem mk_sigmaSupportedCoherent_eq_of_exact
     (S : ℤ → ShortComplex (OXMod.{u, u} X.toRingedSpace)) (hS : ∀ n, (S n).Exact)
     (h₁ : IsLocallyFiniteSupportedFamily i fun n => (S n).X₁)
     (h₂ : IsLocallyFiniteSupportedFamily i fun n => (S n).X₂)
-    (h₃ : ∀ n, ((S n).X₃).IsCoherent) :
+    (h₃ : ∀ n, (Root.SheafOfModules.IsCoherent ((S n).X₃))) :
     KZero.mk _ (sigmaSupportedCoherent i _ h₁) =
       KZero.mk _ (sigmaSupportedCoherent i (fun n => kernel (S n).f)
         (isLocallyFiniteSupportedFamily_kernel i _ _ h₁ h₂.1 _)) +
       KZero.mk _ (sigmaSupportedCoherent i (fun n => kernel (S n).g)
         (isLocallyFiniteSupportedFamily_kernel i _ _ h₂ h₃ _)) :=
   mk_sigmaSupportedCoherent_of_shortExact i
-    (fun n => ShortComplex.kernelKernelSequence (S n))
-    (fun n => ShortComplex.shortExact_kernelKernelSequence _ (hS n)) _ h₁ _
+    (fun n => CategoryTheory.ShortComplex.kernelKernelSequence (S n))
+    (fun n => CategoryTheory.ShortComplex.shortExact_kernelKernelSequence _ (hS n)) _ h₁ _
 
 end Supported
 
 section Main
 
-open CategoryTheory.Pretriangulated DerivedCategory.HomologySequence
+open _root_.CategoryTheory.Pretriangulated DerivedCategory.HomologySequence
 
 variable [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
 
@@ -224,7 +227,7 @@ theorem locallyFinite_supp_homology (K : DerivedCategory (OXMod.{u, u} X.toRinge
     Stacks.AlgebraicGeometry.PerfectCohomology.locally_finite_homology X K hK x
   exact ⟨U, U.isOpen.mem_nhds hxU, hfin.subset fun n ⟨y, hy, hyU⟩ => ⟨y, hyU, hy⟩⟩
 
-variable {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+variable {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- For `E` perfect and supported on `Z` and `p : ℤ → ℤ` injective, the cohomology sheaves
 `H^{p n}(E)` form a locally finite family of coherent modules supported on `Z`. -/
@@ -413,12 +416,13 @@ end Main
 end AlgebraicGeometry.SupportedPerfectCohomology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Pretriangulated SupportedPerfectCohomology
+open _root_.CategoryTheory.Pretriangulated SupportedPerfectCohomology
 
 universe d
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
   [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)]
 
 /-- **The homomorphism `K_0(D_{Z, perf}(𝒪_X)) → K_0(Coh_Z(X))` of [Stacks, Tag 0FEP].**
@@ -429,7 +433,7 @@ Let `X` be a locally Noetherian scheme and `Z ⊂ X` a closed subscheme. The rul
 @[stacks 0FEP "the homomorphism K_0(D_{Z, perf}(O_X)) → K_0(Coh_Z(X)) for X locally Noetherian \
 and Z ⊂ X a closed subscheme; its defining property is `supportedPerfectCohomologyHom_cls`"]
 def supportedPerfectCohomologyHom :
-    Pretriangulated.K0 (supportedPerfectDerivedCategory.{u, d} i) →+
+    CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory.{u, d} i) →+
       KZero (SupportedCoherentModules i) :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift (supportedPerfectParityClass i)) fun x hx => by
     refine (AddSubgroup.closure_le
@@ -447,7 +451,7 @@ of `𝒪_X`-modules (`evenHomologySupported_obj_obj`, `oddHomologySupported_obj_
 @[stacks 0FEP "the defining property: [E] ↦ [⊕_{i ∈ ℤ} H^{2i}(E)] - [⊕_{i ∈ ℤ} H^{2i+1}(E)], the \
 direct sums taken in Mod(O_X)"]
 theorem supportedPerfectCohomologyHom_cls (E : supportedPerfectDerivedCategory.{u, d} i) :
-    supportedPerfectCohomologyHom i (Pretriangulated.K0.cls E) =
+    supportedPerfectCohomologyHom i (CategoryTheory.Pretriangulated.K0.cls E) =
       KZero.mk _ (evenHomologySupported i E) - KZero.mk _ (oddHomologySupported i E) :=
   FreeAddCommGroup.lift_apply_of _ _
 
@@ -456,7 +460,7 @@ the identification `K_0(Coh(𝒪_Z)) ≅ K_0(Coh_Z(X))` of [Stacks, Tag 0FDT]. -
 @[stacks 0FEP "the same homomorphism with target K'_0(Z) = K_0(Coh(Z)), through the identification \
 K_0(Coh_Z(X)) = K'_0(Z) of Stacks 0FDT"]
 def supportedPerfectCohomologyHomToCoherent :
-    Pretriangulated.K0 (supportedPerfectDerivedCategory.{u, d} i) →+
+    CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory.{u, d} i) →+
       KZero (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :=
   (coherentToSupportedCoherentKZeroEquiv i).symm.toAddMonoidHom.comp
     (supportedPerfectCohomologyHom i)
@@ -464,7 +468,7 @@ def supportedPerfectCohomologyHomToCoherent :
 /-- Composed with the isomorphism `K'_0(Z) ≅ K_0(Coh_Z(X))` of [Stacks, Tag 0FDT], the
 homomorphism into `K'_0(Z)` is the homomorphism into `K_0(Coh_Z(X))`. -/
 theorem coherentToSupportedCoherentKZeroEquiv_supportedPerfectCohomologyHomToCoherent
-    (x : Pretriangulated.K0 (supportedPerfectDerivedCategory.{u, d} i)) :
+    (x : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory.{u, d} i)) :
     coherentToSupportedCoherentKZeroEquiv i (supportedPerfectCohomologyHomToCoherent i x) =
       supportedPerfectCohomologyHom i x :=
   (coherentToSupportedCoherentKZeroEquiv i).apply_symm_apply _
@@ -473,7 +477,7 @@ theorem coherentToSupportedCoherentKZeroEquiv_supportedPerfectCohomologyHomToCoh
 
 section Saturated
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
   [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)]
 
 /-- **`D_{Z, perf}(𝒪_X)` is stable under retracts.** A retract `M` of a perfect complex `K` is
@@ -512,11 +516,13 @@ theorem supportedPerfect_isStrictlyFull_isTriangulated_isSaturated :
           ((DerivedCategory.homologyFunctor (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)
             n).obj K) ⊆ Set.range i.base
     P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧ P.IsStableUnderRetracts ∧
-      P.IsSaturated :=
+      (CategoryTheory.ObjectProperty.IsSaturated P) :=
   ⟨isClosedUnderIsomorphisms_supportedPerfect i, isTriangulated_supportedPerfect i,
     isStableUnderRetracts_supportedPerfect i,
-    ObjectProperty.IsSaturated.of_isStableUnderRetracts _⟩
+    CategoryTheory.ObjectProperty.IsSaturated.of_isStableUnderRetracts _⟩
 
 end Saturated
 
 end AlgebraicGeometry
+end
+end Stacks

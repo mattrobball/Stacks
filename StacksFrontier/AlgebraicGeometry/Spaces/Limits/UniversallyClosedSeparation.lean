@@ -89,15 +89,17 @@ instance. The first results pass them explicitly with `@`; the section
 * [Stacks Project, Tag 0CM8](https://stacks.math.columbia.edu/tag/0CM8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Descent of a separating closed subset along the base morphism of a cartesian square of
 presheaves
@@ -172,7 +174,7 @@ private theorem exists_comparison_snd (f : X ⟶ Y) (b : Z' ⟶ Y) (a : V ⟶ Z'
 étale represented base changes and is surjective on points. -/
 theorem exists_etale_atlas_surjective_on_points (hX : IsAlgebraicSpace B S hS X) :
     ∃ (U : BigFppfOver B S hS) (c : yoneda.obj U ⟶ X),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c ∧
         Function.Surjective (pointsMap B S hS (yoneda.obj U) c) := by
   obtain ⟨U, c, hcSurj, hcEt⟩ := hX.exists_atlas
@@ -202,7 +204,7 @@ of X whose represented base changes are etale and which is surjective on points;
 reduction to the case of affine schemes and the appeal to Tag 05BD are not included"]
 theorem exists_isClosed_separation_of_etale_cover
     (f : X ⟶ Y) (b : Z' ⟶ Y) (a : V ⟶ Z') (c : W ⟶ X)
-    (hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (hcsurj : Function.Surjective (pointsMap B S hS W c)) :
     ∃ (γ : pullback (c ≫ f) (a ≫ b) ⟶ pullback f (a ≫ b))
@@ -239,10 +241,10 @@ theorem exists_isClosed_separation_of_etale_cover
     refine (IsPullback.of_right ?_ hcomm sqκ.flip).flip
     rw [hα₁₁, hα₂₁]
     exact sqγ.flip
-  have hstable : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hstable : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have hκet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hκet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf κ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sqκ.flip hc
   exact ⟨γ, α₁, α₂, κ, hγ₁, hγ₂, hα₁₁, hα₁₂, hα₂₁, hα₂₂, hκ₁, hκ₂,
@@ -275,7 +277,7 @@ private theorem pullbackPointsHomeomorph_naturality
       (PreservesPullback.iso (BigFppfOver.toScheme B S hS) φ ψ).inv
         ((PreservesPullback.iso (BigFppfOver.toScheme B S hS) φ ψ).hom y) = y := by
     intro y
-    rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
   rw [pullbackPointsHomeomorph_apply, pullbackPointsHomeomorph_apply, ← pointsMap_comp_apply,
     Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id, pointsMap_comp_apply,
@@ -322,7 +324,7 @@ private theorem pullbackPointsHomeomorph_comparison
     (hM₂ : M ≫ pullback.snd (yoneda.map φ') (yoneda.map ψ') =
       pullback.snd (yoneda.map φ) (yoneda.map ψ) ≫ yoneda.map n₂)
     (N : (pullback ((BigFppfOver.toScheme B S hS).map φ)
-        ((BigFppfOver.toScheme B S hS).map ψ) : Scheme.{u}) ⟶
+        ((BigFppfOver.toScheme B S hS).map ψ) : AlgebraicGeometry.Scheme.{u}) ⟶
       pullback ((BigFppfOver.toScheme B S hS).map φ') ((BigFppfOver.toScheme B S hS).map ψ'))
     (hN₁ : N ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map φ')
         ((BigFppfOver.toScheme B S hS).map ψ') =
@@ -338,7 +340,7 @@ private theorem pullbackPointsHomeomorph_comparison
   have hMeq := eq_preservesPullback_iso_comp yoneda φ ψ φ' ψ' n₁ n₂ m hm₁ hm₂ M hM₁ hM₂
   have hNeq := eq_preservesPullback_iso_comp (BigFppfOver.toScheme B S hS) φ ψ φ' ψ' n₁ n₂ m
     hm₁ hm₂ N hN₁ hN₂
-  rw [hMeq, hNeq, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
+  rw [hMeq, hNeq, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact pullbackPointsHomeomorph_naturality B S hS φ ψ φ' ψ' m x
 
 /-- The inclusion of an open of a representing scheme, as a morphism of the site, is an open
@@ -366,9 +368,9 @@ finite presentation over `U`: there is a closed subset `C'` of `|W ×_U Z'|` who
 Moreover `jV : Vs ⟶ V₀` is an étale open immersion. -/
 private theorem exists_separation_representable_isOpenImmersion
     {U W V₀ : BigFppfOver B S hS}
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
-    (hV₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hV₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (w : W ⟶ U) (α₀ : V₀ ⟶ U) (v₀ : points B S hS (yoneda.obj V₀))
     (C : Set (points B S hS (pullback (yoneda.map w) (yoneda.map α₀))))
     (hC : IsClosed C)
@@ -376,11 +378,11 @@ private theorem exists_separation_representable_isOpenImmersion
     ∃ (Vs Z' : BigFppfOver B S hS) (jV : Vs ⟶ V₀) (β : Z' ⟶ U) (α' : Vs ⟶ Z')
       (v : points B S hS (yoneda.obj Vs))
       (C' : Set (points B S hS (pullback (yoneda.map w) (yoneda.map β)))),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Vs) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vs) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jV) ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jV) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map β) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map β) ∧
       pointsMap B S hS _ (yoneda.map jV) v = v₀ ∧
       jV ≫ α₀ = α' ≫ β ∧
       IsClosed C' ∧
@@ -416,10 +418,10 @@ private theorem exists_separation_representable_isOpenImmersion
   set jV : Vs ⟶ V₀ := openSiteObjectHom B S hS V₀ V'.val with hjVdef
   have hjV : (BigFppfOver.toScheme B S hS).map jV = V'.val.ι :=
     map_openSiteObjectHom B S hS V₀ V'.val
-  have hVsaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Vs) := V'.property
-  have hZsaff' : IsAffine Zs := hZsaff
-  have hbs' : LocallyOfFinitePresentation bs := hbs
-  have hZssize : Zs.size < B.cutoff :=
+  have hVsaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vs) := V'.property
+  have hZsaff' : AlgebraicGeometry.IsAffine Zs := hZsaff
+  have hbs' : AlgebraicGeometry.LocallyOfFinitePresentation bs := hbs
+  have hZssize : (AlgebraicGeometry.Scheme.size Zs) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact bs U.left.property
   set Z' : BigFppfOver B S hS :=
     Over.mk (B.inclusion.preimage (X := B.obj hZssize) (Y := U.left) bs ≫ U.hom) with hZ'def
@@ -452,11 +454,11 @@ private theorem exists_separation_representable_isOpenImmersion
     rw [CategoryTheory.Functor.map_comp, hα', hβ]
     exact habs.symm
   set qcHom : (pullback ((BigFppfOver.toScheme B S hS).map w)
-      ((BigFppfOver.toScheme B S hS).map β) : Scheme.{u}) ⟶
+      ((BigFppfOver.toScheme B S hS).map β) : AlgebraicGeometry.Scheme.{u}) ⟶
       pullback ((BigFppfOver.toScheme B S hS).map w) bs :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _)
       (by rw [← hβ]; exact pullback.condition) with hqcHomdef
-  set qcInv : (pullback ((BigFppfOver.toScheme B S hS).map w) bs : Scheme.{u}) ⟶
+  set qcInv : (pullback ((BigFppfOver.toScheme B S hS).map w) bs : AlgebraicGeometry.Scheme.{u}) ⟶
       pullback ((BigFppfOver.toScheme B S hS).map w) ((BigFppfOver.toScheme B S hS).map β) :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _)
       (by rw [hβ]; exact pullback.condition) with hqcInvdef
@@ -531,7 +533,7 @@ private theorem exists_separation_representable_isOpenImmersion
         (qcHom (pullbackPointsHomeomorph B S hS w β y)) =
         pullback.snd ((BigFppfOver.toScheme B S hS).map w)
           ((BigFppfOver.toScheme B S hS).map β) (pullbackPointsHomeomorph B S hS w β y) := by
-      rw [← Scheme.Hom.comp_apply, hqcHomdef, pullback.lift_snd]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hqcHomdef, pullback.lift_snd]
     rw [h1, ← pointsToScheme_pointsMap_pullback_snd, hyv, pointsToScheme_pointsMap_yoneda, hα']
     congr 1
     exact Subtype.ext hvpt
@@ -540,12 +542,12 @@ private theorem exists_separation_representable_isOpenImmersion
     rw [hcompZ μZ h3 h4 x]
     have hid : qcHom ((χ ≫ qc ≫ qcInv) (pullbackPointsHomeomorph B S hS w (α' ≫ β) x)) =
         (χ ≫ qc) (pullbackPointsHomeomorph B S hS w (α' ≫ β) x) := by
-      rw [← Scheme.Hom.comp_apply, Category.assoc, Category.assoc, hqcInvHom, Category.comp_id]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, Category.assoc, hqcInvHom, Category.comp_id]
     rw [hid]
     refine hq6 ?_
     change pc (χ (pullbackPointsHomeomorph B S hS w (α' ≫ β) x)) ∈
       pullbackPointsHomeomorph B S hS w α₀ '' C
-    rw [← Scheme.Hom.comp_apply, ← hcompV μ h1 h2 x]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hcompV μ h1 h2 x]
     exact ⟨_, hx, rfl⟩
 
 /-- **Stacks 05BD on the point spaces of representable presheaves**, without recording that
@@ -553,9 +555,9 @@ the shrinking `jV` is an open immersion: the form of
 `exists_separation_representable_isOpenImmersion` with that conjunct forgotten. -/
 private theorem exists_separation_representable
     {U W V₀ : BigFppfOver B S hS}
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
-    (hV₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hV₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (w : W ⟶ U) (α₀ : V₀ ⟶ U) (v₀ : points B S hS (yoneda.obj V₀))
     (C : Set (points B S hS (pullback (yoneda.map w) (yoneda.map α₀))))
     (hC : IsClosed C)
@@ -563,10 +565,10 @@ private theorem exists_separation_representable
     ∃ (Vs Z' : BigFppfOver B S hS) (jV : Vs ⟶ V₀) (β : Z' ⟶ U) (α' : Vs ⟶ Z')
       (v : points B S hS (yoneda.obj Vs))
       (C' : Set (points B S hS (pullback (yoneda.map w) (yoneda.map β)))),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Vs) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vs) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jV) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map β) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map β) ∧
       pointsMap B S hS _ (yoneda.map jV) v = v₀ ∧
       jV ≫ α₀ = α' ≫ β ∧
       IsClosed C' ∧
@@ -622,9 +624,9 @@ theorem exists_separation_of_affine_lfp_chart
     (z : points B S hS Z) (T : Set (points B S hS (pullback f g))) (hT : IsClosed T)
     (hz : z ∉ pointsMap B S hS (pullback f g) (pullback.snd f g) '' T)
     {U V₀ : BigFppfOver B S hS} (ι : yoneda.obj U ⟶ Y)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hιlfp : IsLocallyOfFinitePresentation B S hS ι)
-    (hV₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hV₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (p₀ : yoneda.obj V₀ ⟶ Z) (α₀ : V₀ ⟶ U) (hfac₀ : p₀ ≫ g = yoneda.map α₀ ≫ ι)
     (v₀ : points B S hS (yoneda.obj V₀))
     (hp₀v : pointsMap B S hS (yoneda.obj V₀) p₀ v₀ = z) :
@@ -633,8 +635,8 @@ theorem exists_separation_of_affine_lfp_chart
       (b : yoneda.obj Z' ⟶ Y) (T' : Set (points B S hS (pullback f b)))
       (r : pullback f ((yoneda.map jV ≫ p₀) ≫ g) ⟶ pullback f g)
       (q : pullback f ((yoneda.map jV ≫ p₀) ≫ g) ⟶ pullback f b),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jV) ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jV) ∧
       pointsMap B S hS (yoneda.obj V) (yoneda.map jV) v = v₀ ∧
@@ -837,8 +839,8 @@ theorem exists_affine_etale_isLocallyOfFinitePresentation_separation
       (v : points B S hS (yoneda.obj V)) (a : yoneda.obj V ⟶ yoneda.obj Z')
       (b : yoneda.obj Z' ⟶ Y) (T' : Set (points B S hS (pullback f b)))
       (r : pullback f (p ≫ g) ⟶ pullback f g) (q : pullback f (p ≫ g) ⟶ pullback f b),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       IsEtale B S hS p ∧
       pointsMap B S hS (yoneda.obj V) p v = z ∧
       p ≫ g = a ≫ b ∧
@@ -858,7 +860,7 @@ theorem exists_affine_etale_isLocallyOfFinitePresentation_separation
     exists_affine_etale_chart_of_point B S hS Y hY (pointsMap B S hS Z g z)
   have hyU := isAlgebraicSpace_yoneda B S hS U
   have hbcEt : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hmulEt := isMultiplicative_presheaf_etale B S hS
@@ -875,11 +877,11 @@ theorem exists_affine_etale_isLocallyOfFinitePresentation_separation
   have hp₀v : pointsMap B S hS _ p₀ v₀ = z := by
     rw [hp₀def, pointsMap_comp, Function.comp_apply, hκv, hζ₁]
   have hfstEt : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst g ι) :=
     hbcEt.of_isPullback (IsPullback.of_hasPullback g ι).flip hιet
   have hp₀et : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p₀ :=
     MorphismProperty.comp_mem _ κ (pullback.fst g ι) hκet hfstEt
   obtain ⟨V, Z', jV, v, a, b, T', r, q, hVaff, hZ'aff, hjVetale, -, -, hpv, hpg, hblfp,
@@ -1024,9 +1026,9 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_factorizat
     (T : Set (points B S hS (pullback f g))) (hT : IsClosed T)
     (hz : z ∉ pointsMap B S hS (pullback f g) (pullback.snd f g) '' T)
     {U V₀ : BigFppfOver B S hS} (ι : yoneda.obj U ⟶ Y)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hιlfp : IsLocallyOfFinitePresentation B S hS ι)
-    (hV₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hV₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (pV₀ : V₀ ⟶ Z₀)
     (hpV₀open : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV₀))
     (v₀ : points B S hS (yoneda.obj V₀))
@@ -1040,8 +1042,8 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_factorizat
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV) ∧
       (BigFppfOver.toScheme B S hS).map pV (pointsToScheme B S hS V v) =
         pointsToScheme B S hS Z₀ z ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       IsEtale B S hS p ∧
       pointsMap B S hS (yoneda.obj V) p v = z ∧
       p ≫ g = a ≫ b ∧
@@ -1059,7 +1061,7 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_factorizat
   classical
   have hmulEt := isMultiplicative_presheaf_etale B S hS
   have hpV₀et : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map pV₀) :=
     (presheaf_yoneda_map_etale_iff B S hS pV₀).2 inferInstance
   obtain ⟨V, Z', jV, v, a, b, T', r, q, hVaff, hZ'aff, hjVetale, hjVopen, -, hpv, hpg, hblfp,
@@ -1112,8 +1114,8 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_lfp_morphi
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV) ∧
       (BigFppfOver.toScheme B S hS).map pV (pointsToScheme B S hS V v) =
         pointsToScheme B S hS Z₀ z ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       IsEtale B S hS p ∧
       pointsMap B S hS (yoneda.obj V) p v = z ∧
       p ≫ g = a ≫ b ∧
@@ -1129,14 +1131,14 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_lfp_morphi
       pointsMap B S hS (pullback f (p ≫ g)) q ''
         (pointsMap B S hS (pullback f (p ≫ g)) r ⁻¹' T) ⊆ T' := by
   classical
-  obtain ⟨VO, hVO, hzVO, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨VO, hVO, hzVO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := ⊤) (x := pointsToScheme B S hS Z₀ z) trivial
   obtain ⟨v₀, hv₀, hjZopen⟩ := exists_point_openSiteObject B S hS VO z hzVO
   set jZ : openSiteObject B S hS Z₀ VO ⟶ Z₀ := openSiteObjectHom B S hS Z₀ VO with hjZdef
-  have hVaff : IsAffine
+  have hVaff : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS Z₀ VO)) := hVO
   have hjZet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map jZ) :=
     (presheaf_yoneda_map_etale_iff B S hS jZ).2 inferInstance
   have hιlfp : IsLocallyOfFinitePresentation B S hS (yoneda.map jZ ≫ g) :=
@@ -1171,12 +1173,12 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_chart
     (T : Set (points B S hS (pullback f g))) (hT : IsClosed T)
     (hz : z ∉ pointsMap B S hS (pullback f g) (pullback.snd f g) '' T)
     {U : BigFppfOver B S hS} (ι : yoneda.obj U ⟶ yoneda.obj Y₀)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hιet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ι)
     (VO : ((BigFppfOver.toScheme B S hS).obj Z₀).Opens)
-    (hVOaff : IsAffine VO.toScheme) (hzVO : pointsToScheme B S hS Z₀ z ∈ VO)
+    (hVOaff : AlgebraicGeometry.IsAffine VO.toScheme) (hzVO : pointsToScheme B S hS Z₀ z ∈ VO)
     (α₀ : openSiteObject B S hS Z₀ VO ⟶ U)
     (hfac : yoneda.map (openSiteObjectHom B S hS Z₀ VO) ≫ g = yoneda.map α₀ ≫ ι) :
     ∃ (V Z' : BigFppfOver B S hS) (p : yoneda.obj V ⟶ yoneda.obj Z₀) (pV : V ⟶ Z₀)
@@ -1187,8 +1189,8 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_chart
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV) ∧
       (BigFppfOver.toScheme B S hS).map pV (pointsToScheme B S hS V v) =
         pointsToScheme B S hS Z₀ z ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       IsEtale B S hS p ∧
       pointsMap B S hS (yoneda.obj V) p v = z ∧
       p ≫ g = a ≫ b ∧
@@ -1205,7 +1207,7 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation_of_chart
         (pointsMap B S hS (pullback f (p ≫ g)) r ⁻¹' T) ⊆ T' := by
   classical
   obtain ⟨v₀, hv₀, hjZopen⟩ := exists_point_openSiteObject B S hS VO z hzVO
-  have hV₀aff : IsAffine
+  have hV₀aff : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS Z₀ VO)) := hVOaff
   exact exists_affineOpen_isLocallyOfFinitePresentation_separation_of_factorization B S hS hX
     (isAlgebraicSpace_yoneda B S hS Y₀) f g hf z T hT hz ι hUaff
@@ -1267,8 +1269,8 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV) ∧
       (BigFppfOver.toScheme B S hS).map pV (pointsToScheme B S hS V v) =
         pointsToScheme B S hS Z₀ z ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       IsEtale B S hS p ∧
       pointsMap B S hS (yoneda.obj V) p v = z ∧
       p ≫ g = a ≫ b ∧
@@ -1286,9 +1288,9 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation
   classical
   obtain ⟨g', hg'⟩ : ∃ g' : Z₀ ⟶ Y₀, yoneda.map g' = g :=
     ⟨yoneda.preimage g, yoneda.map_preimage _⟩
-  obtain ⟨UO, hUOaff, hyUO, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨UO, hUOaff, hyUO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := ⊤) (x := (BigFppfOver.toScheme B S hS).map g' (pointsToScheme B S hS Z₀ z)) trivial
-  obtain ⟨VO, hVO, hzV, hle⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨VO, hVO, hzV, hle⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := (BigFppfOver.toScheme B S hS).map g' ⁻¹ᵁ UO) (x := pointsToScheme B S hS Z₀ z) hyUO
   set uH : openSiteObject B S hS Y₀ UO ⟶ Y₀ := openSiteObjectHom B S hS Y₀ UO with huHdef
   have huH : (BigFppfOver.toScheme B S hS).map uH = UO.ι :=
@@ -1310,7 +1312,7 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation
         (BigFppfOver.toScheme B S hS).map uH =
       (BigFppfOver.toScheme B S hS).map jZ ≫ (BigFppfOver.toScheme B S hS).map g'
     rw [huH, hjZ]
-    exact Scheme.Hom.resLE_comp_ι _ _
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   set α₀ : openSiteObject B S hS Z₀ VO ⟶ openSiteObject B S hS Y₀ UO :=
     Over.homMk aL (by
       rw [← Over.w uH, ← Category.assoc, hkey, Category.assoc, Over.w g', Over.w jZ])
@@ -1320,7 +1322,7 @@ theorem exists_affineOpen_isLocallyOfFinitePresentation_separation
     exact congrArg yoneda.map (Over.OverMorphism.ext hkey.symm)
   exact exists_affineOpen_isLocallyOfFinitePresentation_separation_of_chart B S hS hX f g hf z
     T hT hz (yoneda.map uH)
-    (show IsAffine ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS Y₀ UO)) from
+    (show AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS Y₀ UO)) from
       hUOaff)
     ((presheaf_yoneda_map_etale_iff B S hS uH).2
       (by rw [huH]; exact (inferInstance : AlgebraicGeometry.Etale UO.ι)))
@@ -1349,16 +1351,16 @@ theorem exists_affine_isLocallyOfFinitePresentation_factorization_of_separation
       ∃ (V Z' : BigFppfOver B S hS) (pV : V ⟶ Z₀) (v : points B S hS (yoneda.obj V))
         (a : yoneda.obj V ⟶ yoneda.obj Z') (b : yoneda.obj Z' ⟶ Y),
         AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
         pointsMap B S hS (yoneda.obj V) (yoneda.map pV) v = z ∧
         IsLocallyOfFinitePresentation B S hS b ∧
         yoneda.map pV ≫ g = a ≫ b) :
     ∃ (U V : BigFppfOver B S hS) (ι : yoneda.obj U ⟶ Y) (pV : V ⟶ Z₀)
       (v : points B S hS (yoneda.obj V)) (α₀ : V ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       IsLocallyOfFinitePresentation B S hS ι ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV) ∧
       pointsMap B S hS (yoneda.obj V) (yoneda.map pV) v = z ∧
       yoneda.map pV ≫ g = yoneda.map α₀ ≫ ι := by
@@ -1384,9 +1386,9 @@ theorem exists_affine_isLocallyOfFinitePresentation_factorization_of_limitPresen
     (hDlfp : ∀ i : Iᵒᵖ, IsLocallyOfFinitePresentation B S hS (t.app i))
     (hcompat : ∀ i : Iᵒᵖ, eV.hom ≫ cV.π.app i ≫ t.app i = yoneda.map pV₀ ≫ g)
     (hstage : ∃ (i : Iᵒᵖ) (U : BigFppfOver B S hS) (_ : yoneda.obj U ≅ Dsys.obj i),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     ∃ (U : BigFppfOver B S hS) (ι : yoneda.obj U ⟶ Y) (α : V₀ ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       IsLocallyOfFinitePresentation B S hS ι ∧
       yoneda.map pV₀ ≫ g = yoneda.map α ≫ ι := by
   obtain ⟨i, U, e, hUaff⟩ := hstage
@@ -1403,3 +1405,4 @@ end FinitePresentationSeparation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

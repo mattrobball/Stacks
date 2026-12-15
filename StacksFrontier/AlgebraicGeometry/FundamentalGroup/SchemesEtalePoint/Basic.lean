@@ -38,7 +38,8 @@ the orbits, of the spectra of the fixed fields of the stabilisers.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Limits
+namespace Stacks
+open CategoryTheory _root_.AlgebraicGeometry Limits
 
 universe u v
 
@@ -1444,3 +1445,4 @@ end ContinuousGSet
 add_to_stacks 04JJ "the category G-Sets" AlgebraicGeometry.ContinuousGSet
 
 end AlgebraicGeometry
+end Stacks

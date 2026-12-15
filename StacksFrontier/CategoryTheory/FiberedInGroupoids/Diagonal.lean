@@ -41,13 +41,15 @@ applied to `(x, x₀, α)` writes `α` as `G β`, and then `u = G (β ≫ ψ)`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮]
-variable {𝒮' : Type u₃} [Category.{v₃} 𝒮']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
+variable {𝒮' : Type u₃} [CategoryTheory.Category.{v₃} 𝒮']
 variable {p𝒮 : 𝒮 ⥤ 𝒞} {p𝒮' : 𝒮' ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'}
 
 /-- The diagonal 1-morphism `Δ_G : 𝒮 ⥤ 𝒮 ×_{G, 𝒮', G} 𝒮` of a functor `G : 𝒮 ⥤ 𝒮'` strictly over
@@ -60,8 +62,8 @@ def diagonal (hG : G ⋙ p𝒮' = p𝒮) : 𝒮 ⥤ TwoFibreProductOver p𝒮 p�
       y := x
       hx := rfl
       hy := rfl
-      iso := Iso.refl (G.obj x)
-      vertical := IsHomLift.id (Functor.congr_obj hG x) }
+      iso := CategoryTheory.Iso.refl (G.obj x)
+      vertical := CategoryTheory.IsHomLift.id (CategoryTheory.Functor.congr_obj hG x) }
   map f :=
     { hbase := p𝒮.map f
       a := f
@@ -82,7 +84,7 @@ attribute [local instance_reducible] diagonal
 @[simp] lemma diagonal_obj_y (hG : G ⋙ p𝒮' = p𝒮) (x : 𝒮) : ((diagonal hG).obj x).y = x := rfl
 
 @[simp] lemma diagonal_obj_iso (hG : G ⋙ p𝒮' = p𝒮) (x : 𝒮) :
-    ((diagonal hG).obj x).iso = Iso.refl (G.obj x) := rfl
+    ((diagonal hG).obj x).iso = CategoryTheory.Iso.refl (G.obj x) := rfl
 
 @[simp] lemma diagonal_map_a (hG : G ⋙ p𝒮' = p𝒮) {x y : 𝒮} (f : x ⟶ y) :
     ((diagonal hG).map f).a = f := rfl
@@ -100,34 +102,34 @@ lemma map_eq_of_hom_diagonal (hG : G ⋙ p𝒮' = p𝒮) {x y : 𝒮}
 object `P` of the 2-fibre product lies over the canonical `eqToHom` identifying the two base
 identifications of `P`. -/
 lemma isHomLift_of_map_eq_iso (hG : G ⋙ p𝒮' = p𝒮) (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G)
-    (β : P.x ⟶ P.y) (hβ : G.map β = P.iso.hom) : p𝒮.IsHomLift (eqToHom P.hx) β := by
+    (β : P.x ⟶ P.y) (hβ : G.map β = P.iso.hom) : p𝒮.IsHomLift (CategoryTheory.eqToHom P.hx) β := by
   have hvert : p𝒮'.IsHomLift (𝟙 P.base) (G.map β) := by rw [hβ]; exact P.vertical
-  have hmap : p𝒮'.IsHomLift (eqToHom P.hx) (G.map β) := by
-    refine IsHomLift.of_fac' p𝒮' (eqToHom P.hx) (G.map β) (Functor.congr_obj hG P.x)
-      (IsHomLift.codomain_eq p𝒮' (𝟙 P.base) (G.map β)) ?_
-    rw [IsHomLift.fac' p𝒮' (𝟙 P.base) (G.map β)]
+  have hmap : p𝒮'.IsHomLift (CategoryTheory.eqToHom P.hx) (G.map β) := by
+    refine CategoryTheory.IsHomLift.of_fac' p𝒮' (CategoryTheory.eqToHom P.hx) (G.map β) (CategoryTheory.Functor.congr_obj hG P.x)
+      (CategoryTheory.IsHomLift.codomain_eq p𝒮' (𝟙 P.base) (G.map β)) ?_
+    rw [CategoryTheory.IsHomLift.fac' p𝒮' (𝟙 P.base) (G.map β)]
     simp
   subst hG
-  exact IsHomLift.of_fac' _ (eqToHom P.hx) β
-    (IsHomLift.domain_eq p𝒮' (eqToHom P.hx) (G.map β))
-    (IsHomLift.codomain_eq p𝒮' (eqToHom P.hx) (G.map β))
-    (IsHomLift.fac' p𝒮' (eqToHom P.hx) (G.map β))
+  exact CategoryTheory.IsHomLift.of_fac' _ (CategoryTheory.eqToHom P.hx) β
+    (CategoryTheory.IsHomLift.domain_eq p𝒮' (CategoryTheory.eqToHom P.hx) (G.map β))
+    (CategoryTheory.IsHomLift.codomain_eq p𝒮' (CategoryTheory.eqToHom P.hx) (G.map β))
+    (CategoryTheory.IsHomLift.fac' p𝒮' (CategoryTheory.eqToHom P.hx) (G.map β))
 
 /-- The comparison morphism `Δ_G P.x ⟶ P` determined by a morphism `β : P.x ⟶ P.y` whose image
 under `G` is the comparison isomorphism of `P`. Its first component is an identity and its second
 is `β`. -/
 def homDiagonal (hG : G ⋙ p𝒮' = p𝒮) (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G) (β : P.x ⟶ P.y)
     (hβ : G.map β = P.iso.hom) : (diagonal hG).obj P.x ⟶ P where
-  hbase := eqToHom P.hx
+  hbase := CategoryTheory.eqToHom P.hx
   a := 𝟙 P.x
   b := β
-  ha := IsHomLift.of_fac' p𝒮 (eqToHom P.hx) (𝟙 P.x) rfl P.hx (by simp)
+  ha := CategoryTheory.IsHomLift.of_fac' p𝒮 (CategoryTheory.eqToHom P.hx) (𝟙 P.x) rfl P.hx (by simp)
   hb := isHomLift_of_map_eq_iso hG P β hβ
   w := by simpa using hβ.symm
 
 @[simp] lemma homDiagonal_hbase (hG : G ⋙ p𝒮' = p𝒮) (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G)
     (β : P.x ⟶ P.y) (hβ : G.map β = P.iso.hom) :
-    (homDiagonal hG P β hβ).hbase = eqToHom P.hx := rfl
+    (homDiagonal hG P β hβ).hbase = CategoryTheory.eqToHom P.hx := rfl
 
 @[simp] lemma homDiagonal_a (hG : G ⋙ p𝒮' = p𝒮) (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G)
     (β : P.x ⟶ P.y) (hβ : G.map β = P.iso.hom) : (homDiagonal hG P β hβ).a = 𝟙 P.x := rfl
@@ -139,12 +141,12 @@ def homDiagonal (hG : G ⋙ p𝒮' = p𝒮) (P : TwoFibreProductOver p𝒮 p𝒮
 is in the essential image of the diagonal: `homDiagonal` has invertible data, hence is invertible
 by `isIso_of_components`. -/
 lemma essImage_diagonal (hG : G ⋙ p𝒮' = p𝒮) (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G)
-    (β : P.x ⟶ P.y) [IsIso β] (hβ : G.map β = P.iso.hom) : (diagonal hG).essImage P := by
-  have : IsIso (homDiagonal hG P β hβ).hbase := by rw [homDiagonal_hbase]; infer_instance
-  have : IsIso (homDiagonal hG P β hβ).a := by rw [homDiagonal_a]; infer_instance
-  have : IsIso (homDiagonal hG P β hβ).b := by rw [homDiagonal_b]; infer_instance
+    (β : P.x ⟶ P.y) [CategoryTheory.IsIso β] (hβ : G.map β = P.iso.hom) : (diagonal hG).essImage P := by
+  have : CategoryTheory.IsIso (homDiagonal hG P β hβ).hbase := by rw [homDiagonal_hbase]; infer_instance
+  have : CategoryTheory.IsIso (homDiagonal hG P β hβ).a := by rw [homDiagonal_a]; infer_instance
+  have : CategoryTheory.IsIso (homDiagonal hG P β hβ).b := by rw [homDiagonal_b]; infer_instance
   have := isIso_of_components (homDiagonal hG P β hβ)
-  exact ⟨P.x, ⟨asIso (homDiagonal hG P β hβ)⟩⟩
+  exact ⟨P.x, ⟨CategoryTheory.asIso (homDiagonal hG P β hβ)⟩⟩
 
 /-- Conversely, an isomorphism `Δ_G z ≅ P` writes the comparison isomorphism of `P` as the image
 under `G` of a morphism `P.x ⟶ P.y`, namely `inv a ≫ b` for the two components `a`, `b` of the
@@ -152,12 +154,12 @@ isomorphism. -/
 lemma exists_map_eq_iso_of_iso_diagonal (hG : G ⋙ p𝒮' = p𝒮)
     {P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G} {z : 𝒮} (ι : (diagonal hG).obj z ≅ P) :
     ∃ β : P.x ⟶ P.y, G.map β = P.iso.hom := by
-  have : IsIso ι.hom.a := by
-    have : IsIso ((fst p𝒮 p𝒮 p𝒮' G G).map ι.hom) := inferInstance
+  have : CategoryTheory.IsIso ι.hom.a := by
+    have : CategoryTheory.IsIso ((fst p𝒮 p𝒮 p𝒮' G G).map ι.hom) := inferInstance
     exact this
   have hw : G.map ι.hom.a ≫ P.iso.hom = G.map ι.hom.b := by simpa using ι.hom.w
-  exact ⟨inv ι.hom.a ≫ ι.hom.b, by
-    rw [G.map_comp, G.map_inv, ← hw, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]⟩
+  exact ⟨CategoryTheory.inv ι.hom.a ≫ ι.hom.b, by
+    rw [G.map_comp, G.map_inv, ← hw, ← CategoryTheory.Category.assoc, CategoryTheory.IsIso.inv_hom_id, CategoryTheory.Category.id_comp]⟩
 
 /-- The diagonal is faithful, with no hypothesis: it is already injective on the first component.
 -/
@@ -176,16 +178,16 @@ both `f` and `g`. -/
 theorem faithful_of_full_diagonal (hG : G ⋙ p𝒮' = p𝒮) (h : (diagonal hG).Full) : G.Faithful where
   map_injective {x y} f g hfg := by
     have hbase : p𝒮.map g = p𝒮.map f := by
-      have h₁ := Functor.congr_hom hG f
-      have h₂ := Functor.congr_hom hG g
-      simp only [Functor.comp_map, hfg] at h₁ h₂
+      have h₁ := CategoryTheory.Functor.congr_hom hG f
+      have h₂ := CategoryTheory.Functor.congr_hom hG g
+      simp only [CategoryTheory.Functor.comp_map, hfg] at h₁ h₂
       have h₃ := h₁.symm.trans h₂
-      simp only [cancel_epi, cancel_mono] at h₃
+      simp only [CategoryTheory.cancel_epi, CategoryTheory.cancel_mono] at h₃
       exact h₃.symm
     have hb : p𝒮.IsHomLift (p𝒮.map f) g := by
-      rw [← hbase]; exact IsHomLift.map (p := p𝒮) g
+      rw [← hbase]; exact CategoryTheory.IsHomLift.map (p := p𝒮) g
     obtain ⟨h₀, hh₀⟩ := h.map_surjective
-      ({ hbase := p𝒮.map f, a := f, b := g, ha := IsHomLift.map (p := p𝒮) f, hb := hb,
+      ({ hbase := p𝒮.map f, a := f, b := g, ha := CategoryTheory.IsHomLift.map (p := p𝒮) f, hb := hb,
           w := by simpa using hfg } : (diagonal hG).obj x ⟶ (diagonal hG).obj y)
     have hfa : h₀ = f := by simpa using congrArg Hom.a hh₀
     have hgb : h₀ = g := by simpa using congrArg Hom.b hh₀
@@ -197,9 +199,9 @@ invertible, and `essImage_diagonal` concludes. -/
 theorem essSurj_diagonal (hG : G ⋙ p𝒮' = p𝒮) [G.Full] [G.Faithful] :
     (diagonal hG).EssSurj where
   mem_essImage P := by
-    obtain ⟨β, hβ⟩ := Functor.Full.map_surjective (F := G) P.iso.hom
-    have : IsIso (G.map β) := by rw [hβ]; infer_instance
-    have : IsIso β := isIso_of_fully_faithful G β
+    obtain ⟨β, hβ⟩ := CategoryTheory.Functor.Full.map_surjective (F := G) P.iso.hom
+    have : CategoryTheory.IsIso (G.map β) := by rw [hβ]; infer_instance
+    have : CategoryTheory.IsIso β := CategoryTheory.isIso_of_fully_faithful G β
     exact essImage_diagonal hG P β hβ
 
 /-- Essential surjectivity of the diagonal writes every *vertical* isomorphism `G x ≅ G y` between
@@ -219,38 +221,38 @@ An arbitrary `u : G x ⟶ G x'` need not be vertical. Lift its base morphism alo
 `ψ : x₀ ⟶ x'`; in a category fibred in groupoids both `u` and `G ψ` are strongly cartesian over
 that base morphism, so they differ by a vertical isomorphism `α : G x ≅ G x₀` with `α ≫ G ψ = u`.
 Essential surjectivity writes `α` as `G β`, and then `u = G (β ≫ ψ)`. -/
-theorem full_of_essSurj_diagonal (h𝒮 : p𝒮.IsFiberedInGroupoids)
-    (h𝒮' : p𝒮'.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮) (hΔ : (diagonal hG).EssSurj) :
+theorem full_of_essSurj_diagonal (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮))
+    (h𝒮' : (Functor.IsFiberedInGroupoids p𝒮')) (hG : G ⋙ p𝒮' = p𝒮) (hΔ : (diagonal hG).EssSurj) :
     G.Full where
   map_surjective {x x'} u := by
-    have hx : p𝒮'.obj (G.obj x) = p𝒮.obj x := Functor.congr_obj hG x
-    have hx' : p𝒮'.obj (G.obj x') = p𝒮.obj x' := Functor.congr_obj hG x'
-    set f : p𝒮.obj x ⟶ p𝒮.obj x' := eqToHom hx.symm ≫ p𝒮'.map u ≫ eqToHom hx' with hf
-    have hu : p𝒮'.IsHomLift f u := IsHomLift.of_fac' p𝒮' f u hx hx' (by simp [hf])
+    have hx : p𝒮'.obj (G.obj x) = p𝒮.obj x := CategoryTheory.Functor.congr_obj hG x
+    have hx' : p𝒮'.obj (G.obj x') = p𝒮.obj x' := CategoryTheory.Functor.congr_obj hG x'
+    set f : p𝒮.obj x ⟶ p𝒮.obj x' := CategoryTheory.eqToHom hx.symm ≫ p𝒮'.map u ≫ CategoryTheory.eqToHom hx' with hf
+    have hu : p𝒮'.IsHomLift f u := CategoryTheory.IsHomLift.of_fac' p𝒮' f u hx hx' (by simp [hf])
     obtain ⟨x₀, ψ, hψ⟩ := h𝒮.exists_lift f x' rfl
     have := hψ
     have := Functor.isHomLift_map_of_comp_eq hG f ψ
     have := h𝒮'.isStronglyCartesian_homLift f (G.map ψ)
     have := h𝒮'.isStronglyCartesian_homLift f u
-    have hrefl : f = (Iso.refl (p𝒮.obj x)).hom ≫ f := by simp
+    have hrefl : f = (CategoryTheory.Iso.refl (p𝒮.obj x)).hom ≫ f := by simp
     set α : G.obj x ≅ G.obj x₀ :=
-      Functor.IsStronglyCartesian.domainIsoOfBaseIso p𝒮' hrefl (G.map ψ) u with hα
+      CategoryTheory.Functor.IsStronglyCartesian.domainIsoOfBaseIso p𝒮' hrefl (G.map ψ) u with hα
     have hαfac : α.hom ≫ G.map ψ = u := by
-      rw [hα, Functor.IsStronglyCartesian.domainIsoOfBaseIso_hom]
-      exact Functor.IsStronglyCartesian.fac p𝒮' f (G.map ψ) hrefl u
+      rw [hα, CategoryTheory.Functor.IsStronglyCartesian.domainIsoOfBaseIso_hom]
+      exact CategoryTheory.Functor.IsStronglyCartesian.fac p𝒮' f (G.map ψ) hrefl u
     have hαvert : p𝒮'.IsHomLift (𝟙 (p𝒮.obj x)) α.hom := by
-      have := Functor.IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p𝒮' hrefl (G.map ψ) u
+      have := CategoryTheory.Functor.IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p𝒮' hrefl (G.map ψ) u
       simpa [hα] using this
     obtain ⟨β, hβ⟩ := exists_map_eq_of_essSurj_diagonal hG hΔ (rfl : p𝒮.obj x = p𝒮.obj x)
-      (IsHomLift.domain_eq p𝒮 f ψ) α hαvert
+      (CategoryTheory.IsHomLift.domain_eq p𝒮 f ψ) α hαvert
     exact ⟨β ≫ ψ, by rw [G.map_comp, hβ, hαfac]⟩
 
 /-- **Stacks 04Z7.** Let `p𝒮 : 𝒮 ⥤ 𝒞` and `p𝒮' : 𝒮' ⥤ 𝒞` be categories fibred in groupoids and
 let `G : 𝒮 ⥤ 𝒮'` be a 1-morphism over `𝒞`. Then `G` is fully faithful if and only if the diagonal
 `Δ_G : 𝒮 ⥤ 𝒮 ×_{G, 𝒮', G} 𝒮` is an equivalence. -/
 @[stacks 04Z7]
-theorem full_and_faithful_iff_isEquivalence_diagonal (h𝒮 : p𝒮.IsFiberedInGroupoids)
-    (h𝒮' : p𝒮'.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮) :
+theorem full_and_faithful_iff_isEquivalence_diagonal (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮))
+    (h𝒮' : (Functor.IsFiberedInGroupoids p𝒮')) (hG : G ⋙ p𝒮' = p𝒮) :
     (G.Full ∧ G.Faithful) ↔ (diagonal hG).IsEquivalence := by
   constructor
   · rintro ⟨hfull, hfaithful⟩
@@ -262,3 +264,4 @@ theorem full_and_faithful_iff_isEquivalence_diagonal (h𝒮 : p𝒮.IsFiberedInG
     exact ⟨full_of_essSurj_diagonal h𝒮 h𝒮' hG hΔ.essSurj, hfaithful⟩
 
 end CategoryTheory.TwoFibreProductOver
+end Stacks

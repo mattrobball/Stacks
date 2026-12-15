@@ -77,8 +77,8 @@ exist only there.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -98,7 +98,7 @@ abbrev dualizingComplexObjOverField : DerivedCategory X.Modules :=
 
 /-- `H⁰(X, -) = H⁰ ∘ RΓ(X, -)` over `k`, at the locally small models. -/
 abbrev globalSectionsZero : DerivedCategory X.Modules ⥤ ModuleCat.{u} k :=
-  derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0
+  AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0
 
 section Standard
 
@@ -128,7 +128,7 @@ def sectionsComparison :
           ModuleCat.restrictScalars.{u} (globalRingHom f) ≅
       (StacksDraft.DerivedModel.schemeModulesComparison X).functor ⋙ globalSectionsZero f :=
   cohomologyBridge f 0 ≪≫
-    Functor.isoWhiskerRight (Scheme.Modules.schemeModulesComparisonFunctorIso X).symm
+    Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.schemeModulesComparisonFunctorIso X).symm
       (globalSectionsZero f)
 
 /-- **The trace `t : H⁰(X, ω_X^•) ⟶ k` of [Stacks, Tag 0FVW]**, read on the `Γ(X, 𝒪_X)`-linear
@@ -146,7 +146,7 @@ models. -/
 theorem derivedCategoryB_schemeModulesComparison_obj
     (Y : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hY : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj Y).IsQuasicoherent) :
-    @DerivedCategoryB.derivedCategoryB X.Modules _ _ (Scheme.Modules.hasDerivedCategory X)
+    @DerivedCategoryB.derivedCategoryB X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       ((StacksDraft.DerivedModel.schemeModulesComparison X).functor.obj Y) := by
   have h := (StacksDraft.DerivedModel.derivedCategoryB_modelEquiv_functor_obj_iff
@@ -154,7 +154,7 @@ theorem derivedCategoryB_schemeModulesComparison_obj
     (Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian.{u} X.Modules) Y).2 hY
   intro n
   exact ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent X.ringCatSheaf)
-    ((@DerivedCategory.homologyFunctor X.Modules _ _ (Scheme.Modules.hasDerivedCategory X) n).mapIso
+    ((@DerivedCategory.homologyFunctor X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) n).mapIso
       ((StacksDraft.DerivedModel.grothendieckModelEquivFunctorIso X.Modules).app Y).symm) (h n)
 
 /-- **Duality of [Stacks, Tag 0FVV] in degree zero, at the standard model.** For `Y` in `D(𝒪_X)`
@@ -167,7 +167,7 @@ theorem bijective_traceStd_comp
       (ModuleCat.restrictScalars.{u} (globalRingHom f)).map
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) 0).map
             ((baseSections X.toRingedSpace).map β)) ≫ traceStd f) := by
-  let L : @quasiCoherentDerivedCategory X (Scheme.Modules.hasDerivedCategory X) :=
+  let L : @quasiCoherentDerivedCategory X (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) :=
     ⟨(StacksDraft.DerivedModel.schemeModulesComparison X).functor.obj Y,
       derivedCategoryB_schemeModulesComparison_obj Y hY⟩
   have h₃ : Function.Bijective (fun γ : (globalSectionsZero f).obj L.obj ⟶ ModuleCat.of k k ↦
@@ -288,13 +288,13 @@ theorem finiteDimensional_cohomologyModule_of_isPerfect
       ((ModuleCat.restrictScalars.{u} (globalRingHom f)).obj (cohomologyModule E (-i))) := by
   let Y := cupTestObject X.toRingedSpace E i
   have : IsProper (Over.mk f).hom := ‹IsProper f›
-  have : IsNoetherian X := isNoetherian_of_isProper_over_field (Over.mk f)
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_field (Over.mk f)
   have hb := Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X Y
     (isPerfect_cupTestObject X.toRingedSpace E hE i)
   have hfin := moduleFinite_homologyZero_derivedGlobalSections_of_proper (Over.mk f) Y
     ⟨hb.1.1, hb.2⟩
   have e : (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).obj
-        ((derivedGlobalSectionsOver (Over.mk f).hom).obj Y) ≅
+        ((AlgebraicGeometry.derivedGlobalSectionsOver (Over.mk f).hom).obj Y) ≅
       (ModuleCat.restrictScalars.{u} (globalRingHom f)).obj
         (cohomologyModule (cupTestObject X.toRingedSpace E i) 0) :=
     (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).mapIso

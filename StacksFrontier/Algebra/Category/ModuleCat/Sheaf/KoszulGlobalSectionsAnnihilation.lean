@@ -68,8 +68,8 @@ module action lives.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.AlternatingCech
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.CategoryTheory.AlternatingCech
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe v u w
 
@@ -212,7 +212,7 @@ cardinality `p`, with the alternating differential whose `(S, T)`-entry for `S =
 multiplication by `f_k`. -/
 abbrev koszulComplex (f : Fin r → GlobalSection O) :
     CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) ℤ :=
-  AlternatingCech.complex (koszulFunctor O f)
+  complex (koszulFunctor O f)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}] in
@@ -292,7 +292,7 @@ section Homotopy
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
 variable {r : ℕ} (f : Fin r → GlobalSection O) (j : Fin r)
 
-open AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
 /-- **The contracting homotopy of the Koszul complex at the index `j`.** Its component at a
 subset `A` of cardinality `q` is the projection onto the factor indexed by `A ∪ {j}`, with the

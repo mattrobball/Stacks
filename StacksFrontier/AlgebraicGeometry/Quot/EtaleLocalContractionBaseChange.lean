@@ -32,15 +32,15 @@ universe u
 
 namespace AlgebraicGeometry.EtaleLocalContraction
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains Stacks.AlgebraicGeometry.integerBase}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ
 
-attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
 /-- Given a pullback square `R` and an outer pullback square whose bottom map factors as
 `u ≫ e`, the induced map from the top-left corner makes the left square a pullback. -/
-private theorem exists_isPullback_lift {C : Type*} [Category C] {P X Y Z A B : C} {p : P ⟶ X}
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_isPullback_lift {C : Type*} [Category C] {P X Y Z A B : C} {p : P ⟶ X}
     {s : P ⟶ Y} {f : X ⟶ Z} {e : Y ⟶ Z} (R : IsPullback p s f e) {i : A ⟶ X} {t : A ⟶ B}
     {u : B ⟶ Y} {k : B ⟶ Z} (outer : IsPullback i t f k) (hk : u ≫ e = k) :
     ∃ l : A ⟶ P, l ≫ p = i ∧ l ≫ s = t ≫ u ∧ IsPullback l t s u := by
@@ -54,11 +54,11 @@ private theorem exists_isPullback_lift {C : Type*} [Category C] {P X Y Z A B : C
 change `f' : X' ⟶ T'` of `f` along `τ : T' ⟶ T` at a point `k' : K' ⟶ T'` lying over `k` through
 `m : K' ⟶ K`, with a presentation `F'` of the fibre of `X'` mapping to `F` over `m`, and
 `h₀' : F' ⟶ Y₀'` the base change of `h₀`: `Y₀' = Y₀ ×_K K'` and `h₀'` is compatible with `h₀`. -/
-theorem HasEtaleLocalExtension.baseChange {T K F : BigFppfOver B integerBase hZ}
-    {X : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ yoneda.obj T} {k : K ⟶ T}
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.HasEtaleLocalExtension.baseChange {T K F : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ yoneda.obj T} {k : K ⟶ T}
     {tX : F ⟶ K} {iX : yoneda.obj F ⟶ X} {Y₀ : Scheme.{u}} {pY₀ : Y₀ ⟶ (𝒯).obj K}
-    {h₀ : (𝒯).obj F ⟶ Y₀} (H : HasEtaleLocalExtension f k tX iX pY₀ h₀)
-    {T' K' F' : BigFppfOver B integerBase hZ} {X' : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u}
+    {h₀ : (𝒯).obj F ⟶ Y₀} (H : Stacks.AlgebraicGeometry.EtaleLocalContraction.HasEtaleLocalExtension f k tX iX pY₀ h₀)
+    {T' K' F' : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} {X' : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u}
     (f' : X' ⟶ yoneda.obj T') (q : X' ⟶ X) (τ : T' ⟶ T) (sq : IsPullback q f' f (yoneda.map τ))
     (k' : K' ⟶ T') (m : K' ⟶ K) (hkm : k' ≫ τ = m ≫ k)
     (tX' : F' ⟶ K') (iX' : yoneda.obj F' ⟶ X')
@@ -67,7 +67,7 @@ theorem HasEtaleLocalExtension.baseChange {T K F : BigFppfOver B integerBase hZ}
     {Y₀' : Scheme.{u}} (pY₀' : Y₀' ⟶ (𝒯).obj K') (bY : Y₀' ⟶ Y₀)
     (hbY : IsPullback bY pY₀' pY₀ ((𝒯).map m)) (h₀' : (𝒯).obj F' ⟶ Y₀')
     (hh₀' : h₀' ≫ pY₀' = (𝒯).map tX') (hh₀b : h₀' ≫ bY = (𝒯).map aF ≫ h₀) :
-    HasEtaleLocalExtension f' k' tX' iX' pY₀' h₀' := by
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.HasEtaleLocalExtension f' k' tX' iX' pY₀' h₀' := by
   obtain ⟨U, e, ū, he, hū, Y, XU, g, pXU, fXU, h, hY, hXU, hflg, hprg, hfpg, hdg, sqXU, hhg,
     iXU, G, tG, iG, φ, a, hiXU, hiXUp, hiG, hφ, hat, hcomp, ha⟩ := H
   -- the étale neighbourhood
@@ -79,17 +79,17 @@ theorem HasEtaleLocalExtension.baseChange {T K F : BigFppfOver B integerBase hZ}
   let ū' : K' ⟶ pullback e τ := pullback.lift (m ≫ ū) k' (by rw [Category.assoc, hū, hkm])
   have hū' : ū' ≫ e' = k' := pullback.lift_snd _ _ _
   have hū'f : ū' ≫ fstU = m ≫ ū := pullback.lift_fst _ _ _
-  have hUa := isAlgebraicSpace_yoneda B integerBase hZ U
-  have hU'a := isAlgebraicSpace_yoneda B integerBase hZ (pullback e τ)
+  have hUa := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ U
+  have hU'a := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ (pullback e τ)
   -- the family of curves
-  have hY' := isAlgebraicSpace_pullback B integerBase hZ g (yoneda.map fstU) hY hU'a hUa
-  obtain ⟨hfl', hpr', hfp', hd'⟩ := Space.curveFamilyConditions_of_isPullback B integerBase hZ
+  have hY' := Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B Stacks.AlgebraicGeometry.integerBase hZ g (yoneda.map fstU) hY hU'a hUa
+  obtain ⟨hfl', hpr', hfp', hd'⟩ := Stacks.AlgebraicGeometry.Space.curveFamilyConditions_of_isPullback B Stacks.AlgebraicGeometry.integerBase hZ
     (IsPullback.of_hasPullback g (yoneda.map fstU)) hY hY' hflg hprg hfpg hdg
   -- the base change of `X`
-  have hXU' := isAlgebraicSpace_pullback B integerBase hZ fXU (yoneda.map fstU) hXU hU'a hUa
+  have hXU' := Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B Stacks.AlgebraicGeometry.integerBase hZ fXU (yoneda.map fstU) hXU hU'a hUa
   have hwU : yoneda.map fstU ≫ yoneda.map e = yoneda.map e' ≫ yoneda.map τ := by
     rw [← Functor.map_comp, ← Functor.map_comp, pullback.condition]
-  obtain ⟨pXU', hpXU'q, hpXU'f, sqXU'⟩ := exists_isPullback_lift sq
+  obtain ⟨pXU', hpXU'q, hpXU'f, sqXU'⟩ := Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_isPullback_lift sq
     ((IsPullback.of_hasPullback fXU (yoneda.map fstU)).paste_horiz sqXU) hwU.symm
   let h' : pullback fXU (yoneda.map fstU) ⟶ pullback g (yoneda.map fstU) :=
     pullback.map _ _ _ _ h (𝟙 _) (𝟙 _) (by simp [hhg]) (by simp)
@@ -97,11 +97,11 @@ theorem HasEtaleLocalExtension.baseChange {T K F : BigFppfOver B integerBase hZ}
     simp [h']
   -- the fibre of the base change of `X` over `ū'`
   have hūk : yoneda.map ū' ≫ yoneda.map e' = yoneda.map k' := by rw [← Functor.map_comp, hū']
-  obtain ⟨iXU', hiXU'p, hiXU's, hiXU'⟩ := exists_isPullback_lift sqXU' hiX' hūk
+  obtain ⟨iXU', hiXU'p, hiXU's, hiXU'⟩ := Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_isPullback_lift sqXU' hiX' hūk
   -- the fibre of the family over `ū'`
   let fstG := pullback.fst tG m
   let tG' := pullback.snd tG m
-  obtain ⟨iG', hf, hs, hiG'⟩ := exists_isPullback_lift
+  obtain ⟨iG', hf, hs, hiG'⟩ := Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_isPullback_lift
     (IsPullback.of_hasPullback g (yoneda.map fstU))
     (((IsPullback.of_hasPullback tG m).map yoneda).paste_horiz hiG)
     (by rw [← Functor.map_comp, hū'f, Functor.map_comp])

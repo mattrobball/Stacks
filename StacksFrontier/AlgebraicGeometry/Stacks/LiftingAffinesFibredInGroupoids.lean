@@ -134,9 +134,10 @@ object carrying `U` carries `f : U ⟶ V`, and the projection sends it to `f`.
 * [Stacks Project, Tag 0CJT](https://stacks.math.columbia.edu/tag/0CJT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory
 
@@ -216,10 +217,11 @@ end Bicategory
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {U V : SpacesEtale B S hS X}
 
 /-- **The underlying morphism of algebraic spaces of an invertible morphism of the spaces-étale
@@ -245,10 +247,11 @@ theorem inv_hom_left_comp (f : U ⟶ V) [IsIso f] : (inv f).hom.left ≫ f.hom.l
 end AlgebraicGeometry.Space.SpacesEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -336,14 +339,14 @@ theorem inv_coherence (m : ξ ⟶ η) [IsIso (Hom.base m)] [IsIso (Hom.ambient m
           (fun tt =>
             (algebraicSpaceStackFunctor B S hS).map (inv (Hom.base m)).hom.left ◁ tt)
           (Hom.coherence m)).trans
-        (Bicategory.whiskerLeft_eqToHom_comp_eqToHom _ (left_leg ξ η (Hom.base m)) _
+        (CategoryTheory.Bicategory.whiskerLeft_eqToHom_comp_eqToHom _ (left_leg ξ η (Hom.base m)) _
           (right_leg ξ η (Hom.base m) (Hom.ambient m) (Hom.inclusion_comp m))))
-  have r2 := Bicategory.eqToHom_whiskerLeft_naturality
+  have r2 := CategoryTheory.Bicategory.eqToHom_whiskerLeft_naturality
     (lift_leg η ξ (inv (Hom.base m)) (inv (Hom.ambient m)) (inv_inclusion_comp m)) (Hom.comm m)
-  have r3 := Bicategory.eqToHom_whiskerLeft_naturality (map_inv_hom_left_comp m) η.comm.hom
+  have r3 := CategoryTheory.Bicategory.eqToHom_whiskerLeft_naturality (map_inv_hom_left_comp m) η.comm.hom
   rw [invComm, Bicategory.whiskerLeft_comp, Bicategory.whiskerLeft_eqToHom,
-    Bicategory.whiskerLeft_inv, Bicategory.whiskerLeft_inv]
-  exact comp_comp_inv_eq _ _ (comp_eqToHom_cancel r1 r2 r3)
+    CategoryTheory.Bicategory.whiskerLeft_inv, CategoryTheory.Bicategory.whiskerLeft_inv]
+  exact CategoryTheory.comp_comp_inv_eq _ _ (CategoryTheory.comp_eqToHom_cancel r1 r2 r3)
 
 /-- **The inverse of a morphism of smooth lifts whose two space components are invertible.** Its
 space components are the inverses of theirs and its comparison 2-morphism is
@@ -364,10 +367,10 @@ theorem comp_invComm (m : ξ ⟶ η) [IsIso (Hom.ambient m)] :
           (fun k => (algebraicSpaceStackFunctor B S hS).map k ≫ ξ.ambientMap)
           (IsIso.hom_inv_id (Hom.ambient m))) =
       eqToHom (ambientMap_eq_map_id_comp ξ) := by
-  have r := (Bicategory.eqToHom_whiskerLeft_naturality (map_ambient_inv_comp m)
+  have r := (CategoryTheory.Bicategory.eqToHom_whiskerLeft_naturality (map_ambient_inv_comp m)
     (inv (Hom.comm m))).symm
   rw [invComm, Bicategory.whiskerLeft_comp, Bicategory.whiskerLeft_eqToHom]
-  exact comp_eqToHom_comp_inv r
+  exact CategoryTheory.comp_eqToHom_comp_inv r
 
 /-- **A morphism of smooth lifts composed with its inverse is the identity.** The three
 components agree with those of the identity morphism, so
@@ -375,7 +378,7 @@ components agree with those of the identity morphism, so
 theorem comp_invHom (m : ξ ⟶ η) [IsIso (Hom.base m)] [IsIso (Hom.ambient m)] :
     m ≫ invHom m = 𝟙 ξ :=
   hom_congr _ _ (IsIso.hom_inv_id (Hom.base m)) (IsIso.hom_inv_id (Hom.ambient m))
-    (heq_of_comp_eqToHom _ _ _ (comp_invComm m))
+    (CategoryTheory.heq_of_comp_eqToHom _ _ _ (comp_invComm m))
 
 /-- **A morphism of smooth lifts whose two space components are isomorphisms is an
 isomorphism.** This is the step the source states as "and hence `(f, f', γ')` is an isomorphism".
@@ -385,7 +388,7 @@ theorem isIso_of_isIso_components (m : ξ ⟶ η) [IsIso (Hom.base m)] [IsIso (H
     IsIso m := by
   have h1 : IsIso (Hom.base (invHom m)) := inferInstanceAs (IsIso (inv (Hom.base m)))
   have h2 : IsIso (Hom.ambient (invHom m)) := inferInstanceAs (IsIso (inv (Hom.ambient m)))
-  exact isIso_of_comp_id_of_comp_id m (invHom m) (invHom (invHom m)) (comp_invHom m)
+  exact CategoryTheory.isIso_of_comp_id_of_comp_id m (invHom m) (invHom (invHom m)) (comp_invHom m)
     (comp_invHom (invHom m))
 
 /-- **A morphism of smooth lifts lying over an identity of the spaces-étale site has an
@@ -463,13 +466,14 @@ Stacks 0CJT itself, with neither hypothesis, is
 theorem isFiberedInGroupoids
     (hiso : ∀ (ζ ζ' : EtaleSmoothLift B S hS ι hι W x hx) (n : ζ ⟶ ζ'),
       IsIso (Hom.base n) → IsIso (Hom.ambient n))
-    (hfib : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsFibredCategory) :
-    (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsFiberedInGroupoids :=
-  letI := (Functor.isFibredCategory_iff_isFibered _).mp hfib
-  Functor.IsFiberedInGroupoids.mk' (fiber_isGroupoid hiso)
+    (hfib : (CategoryTheory.Functor.IsFibredCategory (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _))) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)) :=
+  letI := (CategoryTheory.Functor.isFibredCategory_iff_isFibered _).mp hfib
+  CategoryTheory.Functor.IsFiberedInGroupoids.mk' (fiber_isGroupoid hiso)
 
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

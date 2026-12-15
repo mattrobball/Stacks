@@ -48,17 +48,19 @@ the ratios `s / e_ℒ` and `t / e_𝒩` are the meromorphic functions
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The ratio of a regular meromorphic section against a free generator over an affine chart
 is a unit of the total ring of fractions.** Let `X` satisfy hypotheses (a) and (b) of
@@ -73,7 +75,7 @@ theorem isUnit_chartRatio_of_isRegularMeromorphicSection
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (L : Modules.{u, u} B S hS X.obj X.property) (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
     (hcompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -120,7 +122,7 @@ is free; a covering sieve has an affine member through every point
 the member it factors through restricts to it. -/
 theorem exists_affine_chart_free_of_chart (L : Modules.{u, u} B S hS X.obj X.property)
     (hL : IsInvertibleModule X L) (C : SmallEtale B S hS X.obj) (x : chartScheme C) :
-    ∃ (W : SmallEtale B S hS X.obj) (κ : W ⟶ C) (_ : IsAffine (chartScheme W))
+    ∃ (W : SmallEtale B S hS X.obj) (κ : W ⟶ C) (_ : AlgebraicGeometry.IsAffine (chartScheme W))
       (w : chartScheme W)
       (e : (W' : SmallEtale B S hS X.obj) → (W' ⟶ W) → L.val.obj (op W'))
       (_ : ∀ (W₁ W₂ : SmallEtale B S hS X.obj) (k : W₁ ⟶ W) (g : W₂ ⟶ W₁),
@@ -147,7 +149,7 @@ first module restricts along the second refinement. -/
 theorem exists_affine_chart_free_free_of_chart (L N : Modules.{u, u} B S hS X.obj X.property)
     (hL : IsInvertibleModule X L) (hN : IsInvertibleModule X N)
     (C : SmallEtale B S hS X.obj) (x : chartScheme C) :
-    ∃ (W : SmallEtale B S hS X.obj) (κ : W ⟶ C) (_ : IsAffine (chartScheme W))
+    ∃ (W : SmallEtale B S hS X.obj) (κ : W ⟶ C) (_ : AlgebraicGeometry.IsAffine (chartScheme W))
       (w : chartScheme W)
       (eL : (W' : SmallEtale B S hS X.obj) → (W' ⟶ W) → L.val.obj (op W'))
       (_ : ∀ (W₁ W₂ : SmallEtale B S hS X.obj) (k : W₁ ⟶ W) (g : W₂ ⟶ W₁),
@@ -165,7 +167,7 @@ theorem exists_affine_chart_free_free_of_chart (L N : Modules.{u, u} B S hS X.ob
   refine ⟨Q, κ₂ ≫ κ₁, hQ, w, fun W' k ↦ eL W' (k ≫ κ₂),
     restrict_generator_family_compat B S hS X L κ₂ eL hcL, fun W₁ k ↦ hfL W₁ (k ≫ κ₂),
     eN, hcN, hfN, ?_⟩
-  rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw]
+  rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw]
   exact hx₁
 
 /-- **The chart of the third step of Stacks 0EQV.** Let `X` satisfy hypotheses (a) and (b) of
@@ -184,7 +186,7 @@ theorem exists_affine_chart_isUnit_chartRatio
     (t : MeromorphicSection.{u, u} B S hS X.obj X.property N)
     (ht : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property N t)
     (ζ : points B S hS X.obj) :
-    ∃ (W : SmallEtale B S hS X.obj) (_ : IsAffine (chartScheme W)) (w : chartScheme W)
+    ∃ (W : SmallEtale B S hS X.obj) (_ : AlgebraicGeometry.IsAffine (chartScheme W)) (w : chartScheme W)
       (eL : (W' : SmallEtale B S hS X.obj) → (W' ⟶ W) → L.val.obj (op W'))
       (hcL : ∀ (W₁ W₂ : SmallEtale B S hS X.obj) (k : W₁ ⟶ W) (g : W₂ ⟶ W₁),
         (L.val.map g.op).hom (eL W₁ k) = eL W₂ (g ≫ k))
@@ -209,3 +211,4 @@ theorem exists_affine_chart_isUnit_chartRatio
 end AlgebraicGeometry.Space
 
 end
+end Stacks

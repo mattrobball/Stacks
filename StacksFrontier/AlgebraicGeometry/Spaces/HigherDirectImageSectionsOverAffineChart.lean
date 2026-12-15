@@ -52,13 +52,14 @@ negative degrees are zero on both sides.
 * [Stacks Project, Tag 03KL](https://stacks.math.columbia.edu/tag/03KL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -66,8 +67,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The algebraic space represented by an affine étale chart is affine.** -/
@@ -92,7 +94,7 @@ nothing: in the right-derived-functor convention both sides vanish in negative d
 the sole registration of 08EX"]
 def cohomologyAffineChartIsoSectionsHigherDirectImage (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (V : SmallEtale B S hS Y.obj) (hV : IsAffineChart B S hS Y.obj V) (q : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := hasInjectiveResolutions_modules B S hS (chartBaseChangeSpace B S hS f V).obj
@@ -112,7 +114,7 @@ def cohomologyAffineChartIsoSectionsHigherDirectImage (f : X ⟶ Y)
         ((etaleModulePullback B S hS (chartToSpace B S hS Y V)
             (isEtale_chartToSpace B S hS Y V)).obj
           (((modulePushforward B S hS f).rightDerived q).obj F)) :=
-  haveI : ((chartBaseChangeModulePullback B S hS f V).obj F).IsQuasicoherentOnSite :=
+  haveI : (SheafOfModules.IsQuasicoherentOnSite ((chartBaseChangeModulePullback B S hS f V).obj F)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS (chartBaseChangeInclusion B S hS f V)
       (isEtale_chartBaseChangeInclusion B S hS f V) F hF
   cohomologyChartIsoSectionsHigherDirectImage B S hS f F V q
@@ -133,3 +135,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

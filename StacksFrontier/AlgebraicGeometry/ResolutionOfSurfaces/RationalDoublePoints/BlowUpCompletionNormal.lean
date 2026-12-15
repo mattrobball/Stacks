@@ -52,13 +52,15 @@ singularity is not used in the proof.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The statement of Tag 0B4Z -/
 
@@ -92,10 +94,10 @@ public theorem isNormal_blowUp_maximalIdeal_adicCompletion_of_isIntegrallyClosed
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hcompletion : IsNormalDomain (AdicCompletion (maximalIdeal A) A))
     (hcharts : ∀ a ∈ Ideal.map
-        (Scheme.ΓSpecIso (.of (AdicCompletion (maximalIdeal A) A))).inv.hom
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion (maximalIdeal A) A))).inv.hom
           (maximalIdeal (AdicCompletion (maximalIdeal A) A)),
       IsIntegrallyClosed (affineBlowupAlgebra
-        (Ideal.map (Scheme.ΓSpecIso (.of (AdicCompletion (maximalIdeal A) A))).inv.hom
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion (maximalIdeal A) A))).inv.hom
           (maximalIdeal (AdicCompletion (maximalIdeal A) A))) a (Localization.Away a))) :
     IsNormal (blowUp (maximalIdealSheaf (AdicCompletion (maximalIdeal A) A))) := by
   have : IsNormalDomain (AdicCompletion (maximalIdeal A) A) := hcompletion
@@ -126,3 +128,4 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_maximalIdeal_of_ration
 end AlgebraicGeometry
 
 end
+end Stacks

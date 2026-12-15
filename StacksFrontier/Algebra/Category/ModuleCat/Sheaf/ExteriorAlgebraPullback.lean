@@ -105,11 +105,13 @@ sections alone, unless one knows that pulled-back sections generate locally.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe t a v₁ v₂ u₁ u₂
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 section Defs
 
@@ -585,3 +587,4 @@ theorem isIso_pullbackComparison_of_isZero (n : ℤ) (hAn : IsZero (A.piece n))
 end RingedSpace
 
 end SheafOfModules.GradedAlgebra
+end Stacks

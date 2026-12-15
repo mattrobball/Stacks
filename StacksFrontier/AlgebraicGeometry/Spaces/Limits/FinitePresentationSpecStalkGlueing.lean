@@ -57,15 +57,17 @@ receives at most one morphism from any object of the site
 * [Stacks Project, Tag 0BPA](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : S)
   (W₀ : AffineOpenNhds S s) (U : S.Opens)
 
 /-! ### The compatibilities of the two cones with the legs of the squares -/
@@ -111,28 +113,28 @@ point.**  The tag writes its `V` as `Spec 𝒪_{S, s} ∖ {s}`, identifying the 
 `V = U ×_S Spec 𝒪_{S, s}` uses.  The two agree because `Spec 𝒪_{S, s} ⟶ S` is a preimmersion,
 hence injective, and takes the closed point to `s`. -/
 theorem coe_opensSpecStalkApexOpen_eq_compl_closedPoint (hUc : (U : Set S) = {s}ᶜ) :
-    (opensSpecStalkApexOpen S s W₀ U : Set (Spec (S.presheaf.stalk s))) =
+    (opensSpecStalkApexOpen S s W₀ U : Set (AlgebraicGeometry.Spec (S.presheaf.stalk s))) =
       {IsLocalRing.closedPoint (S.presheaf.stalk s)}ᶜ := by
-  have h : (opensSpecStalkApexOpen S s W₀ U : Set (Spec (S.presheaf.stalk s))) =
+  have h : (opensSpecStalkApexOpen S s W₀ U : Set (AlgebraicGeometry.Spec (S.presheaf.stalk s))) =
       ⇑(S.fromSpecStalk s) ⁻¹' (U : Set S) :=
-    congrArg (fun V : (Spec (S.presheaf.stalk s)).Opens =>
-      (V : Set (Spec (S.presheaf.stalk s)))) (specStalkCone_π_preimage S s W₀ U)
+    congrArg (fun V : (AlgebraicGeometry.Spec (S.presheaf.stalk s)).Opens =>
+      (V : Set (AlgebraicGeometry.Spec (S.presheaf.stalk s)))) (specStalkCone_π_preimage S s W₀ U)
   rw [h, hUc]
   ext p
   simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
-  exact not_congr ((IsPreimmersion.isEmbedding (S.fromSpecStalk s)).injective.eq_iff'
-    Scheme.fromSpecStalk_closedPoint)
+  exact not_congr ((AlgebraicGeometry.IsPreimmersion.isEmbedding (S.fromSpecStalk s)).injective.eq_iff'
+    AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
 
 /-- **The vertex of the glueing is the `V` of Stacks 0E90.**  When `U` is the complement of `s`,
 the underlying scheme of the vertex `N` is any open of `Spec 𝒪_{S, s}` whose underlying set is the
 complement of the closed point — that is, `V = Spec 𝒪_{S, s} ∖ {s}`. -/
 theorem toScheme_obj_opensSpecStalkSiteObj_eq_compl_closedPoint (hUc : (U : Set S) = {s}ᶜ)
-    (V : (Spec (S.presheaf.stalk s)).Opens)
-    (hV : (V : Set (Spec (S.presheaf.stalk s))) =
+    (V : (AlgebraicGeometry.Spec (S.presheaf.stalk s)).Opens)
+    (hV : (V : Set (AlgebraicGeometry.Spec (S.presheaf.stalk s))) =
       {IsLocalRing.closedPoint (S.presheaf.stalk s)}ᶜ) :
     (BigFppfOver.toScheme B S hS).obj (opensSpecStalkSiteObj B S hS s W₀ U) = V.toScheme := by
   rw [toScheme_obj_opensSpecStalkSiteObj]
-  exact congrArg Scheme.Opens.toScheme (TopologicalSpace.Opens.ext
+  exact congrArg AlgebraicGeometry.Scheme.Opens.toScheme (TopologicalSpace.Opens.ext
     ((coe_opensSpecStalkApexOpen_eq_compl_closedPoint S s W₀ U hUc).trans hV.symm))
 
 namespace FinitePresentationSpacesOver
@@ -194,7 +196,7 @@ complement of the closed point, which the vertex of the system of overlaps is by
 proof are derived from Stacks 07SK and the limit descriptions of `Spec O_{S,s}` and of its \
 puncture over the affine open neighbourhoods of `s`"]
 theorem isEquivalence_glueingFunctor_specStalk (hUc : (U : Set S) = {s}ᶜ)
-    (hqc : QuasiCompact U.ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact U.ι) :
     (glueingFunctor B S hS (isPullback_opensSpecStalkApex B S hS s W₀ U).w).IsEquivalence :=
   isEquivalence_glueingFunctor_of_colimit B S hS
     (isPullback_opensSpecStalkApex B S hS s W₀ U)
@@ -217,7 +219,7 @@ the open complement `S ∖ {s}`, whose inclusion is assumed quasi-compact.  This
 `U`; the equation `(U : Set S) = {s}ᶜ` holds by definition there, so nothing is assumed that the
 tag does not grant. -/
 theorem isEquivalence_glueingFunctor_closedPoints (hs : s ∈ closedPoints S)
-    (hqc : QuasiCompact (Scheme.Opens.ι (X := S)
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι (X := S)
       ⟨{s}ᶜ, isOpen_compl_singleton_of_mem_closedPoints hs⟩)) :
     (glueingFunctor B S hS (isPullback_opensSpecStalkApex B S hS s W₀
       ⟨{s}ᶜ, isOpen_compl_singleton_of_mem_closedPoints hs⟩).w).IsEquivalence :=
@@ -228,3 +230,4 @@ end FinitePresentationSpacesOver
 end AlgebraicGeometry
 
 end
+end Stacks

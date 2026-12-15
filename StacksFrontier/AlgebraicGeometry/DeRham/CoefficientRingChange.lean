@@ -178,15 +178,15 @@ theorem coefficientRestriction_map_val {M N : Modules (inverseImageBase f)} (φ 
 
 /-- Restriction of scalars along `(f ∘ g)^{-1}𝒪_S ⟶ f^{-1}𝒪_Y` is additive. -/
 instance additive_coefficientRestriction : (coefficientRestriction f g).Additive :=
-  RingedSpace.additive_restrictScalars (inverseImageBase f) (coefficientRingCatHom f g)
+  AlgebraicGeometry.RingedSpace.additive_restrictScalars (inverseImageBase f) (coefficientRingCatHom f g)
 
 /-- **Restriction of scalars along `(f ∘ g)^{-1}𝒪_S ⟶ f^{-1}𝒪_Y` is exact**: it does not change
 the underlying sheaf of abelian groups. -/
 theorem exactFunctor_coefficientRestriction :
     PreservesFiniteLimits (coefficientRestriction f g) ∧
       PreservesFiniteColimits (coefficientRestriction f g) :=
-  RingedSpace.exactFunctor_restrictScalars (inverseImageBase f) (coefficientRingCatHom f g)
-    (RingedSpace.preservesFiniteColimits_toSheaf (inverseImageBase (f ≫ g)))
+  AlgebraicGeometry.RingedSpace.exactFunctor_restrictScalars (inverseImageBase f) (coefficientRingCatHom f g)
+    (AlgebraicGeometry.RingedSpace.preservesFiniteColimits_toSheaf (inverseImageBase (f ≫ g)))
 
 /-- Restriction of scalars along `(f ∘ g)^{-1}𝒪_S ⟶ f^{-1}𝒪_Y` is left exact. -/
 instance preservesFiniteLimits_coefficientRestriction :

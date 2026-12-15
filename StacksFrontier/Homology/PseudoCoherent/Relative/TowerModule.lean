@@ -39,7 +39,8 @@ The extension of scalars of `M` is written `TensorProduct A B M`; it is identifi
 * [The Stacks Project, Lemma 15.82.12 (067E)](https://stacks.math.columbia.edu/tag/067E)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ZeroObject
 open CochainComplex.DerivedExtensionScalars
 
@@ -205,3 +206,4 @@ public theorem moduleRelativelyPseudoCoherentFrom_of_span_eq_top
       (A := Localization.Away (a i)) inferInstance inferInstance
   exact relativelyPseudoCoherentFrom_of_iso (localizationAwaySingleIso (a i)).symm (h i)
 end PseudoCoherence
+end Stacks

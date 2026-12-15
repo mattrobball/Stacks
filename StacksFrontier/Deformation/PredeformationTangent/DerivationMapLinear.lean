@@ -35,10 +35,11 @@ the corresponding scalar endomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w u₁ v₁ uR uC vC uM
 
@@ -234,3 +235,4 @@ theorem derivationMap_linear
 end
 
 end Deformation
+end Stacks

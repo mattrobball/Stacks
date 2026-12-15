@@ -31,13 +31,15 @@ it functorial in a commutative square of bases `R → R'`, `D → D'`: a map of 
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] {D : CommAlgCat.{u} R} {D' : CommAlgCat.{u} R'}
   (sq : AlgebraSquare.{u, u, u} R R' D D')
@@ -242,3 +244,4 @@ end Standard
 end CommAlgCat
 
 end
+end Stacks

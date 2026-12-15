@@ -21,7 +21,7 @@ when `ℬ_k → Γ(Proj ℬ, 𝒪(k))` is, and the global sections of the twists
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading degreeSection)
 open Stacks.AlgebraicGeometry.ProjTwistSections
 
 universe u

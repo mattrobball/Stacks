@@ -112,7 +112,7 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
 /-- The underlying sheaf of abelian groups of a sheaf of modules depends right exactly on the
 module: sheafification of presheaves of modules is a left adjoint, and it commutes with
 passing to the underlying abelian sheaf. -/
-instance preservesFiniteColimits_toSheaf (R : Sheaf J RingCat.{v}) :
+instance _root_.Stacks.SheafOfModules.preservesFiniteColimits_toSheaf (R : Sheaf J RingCat.{v}) :
     PreservesFiniteColimits (toSheaf.{v} R) := by
   have hcomp : PreservesFiniteColimits
       (PresheafOfModules.sheafification.{v} (𝟙 R.obj) ⋙ toSheaf.{v} R) :=
@@ -145,26 +145,26 @@ omit [HasSheafify J AddCommGrpCat.{v}] [J.WEqualsLocallyBijective AddCommGrpCat.
 /-- Restriction of scalars leaves the underlying sheaf of abelian groups untouched: an
 `R'`-module and the `R`-module it restricts to have the same sections and the same restriction
 maps. -/
-theorem restrictScalarsCompToSheaf :
+theorem _root_.Stacks.SheafOfModules.restrictScalarsCompToSheaf :
     restrictScalars.{v} α ⋙ toSheaf.{v} R = toSheaf.{v} R' :=
   rfl
 
 /-- Restriction of scalars between categories of sheaves of modules is left exact: it does not
 change the underlying sheaf of abelian groups, and a finite limit of sheaves of modules is
 detected on the underlying abelian sheaves. -/
-instance preservesFiniteLimits_restrictScalars :
+instance _root_.Stacks.SheafOfModules.preservesFiniteLimits_restrictScalars :
     PreservesFiniteLimits (restrictScalars.{v} α) := by
   have : PreservesFiniteLimits (restrictScalars.{v} α ⋙ toSheaf.{v} R) :=
-    preservesFiniteLimits_of_natIso (eqToIso (restrictScalarsCompToSheaf.{v} α)).symm
+    preservesFiniteLimits_of_natIso (eqToIso (Stacks.SheafOfModules.restrictScalarsCompToSheaf.{v} α)).symm
   have : ReflectsFiniteLimits (toSheaf.{v} R) := { reflects := fun _ _ _ => inferInstance }
   exact preservesFiniteLimits_of_reflects_of_preserves _ (toSheaf.{v} R)
 
 /-- Restriction of scalars between categories of sheaves of modules is right exact, by the same
 argument as its left exactness. -/
-instance preservesFiniteColimits_restrictScalars :
+instance _root_.Stacks.SheafOfModules.preservesFiniteColimits_restrictScalars :
     PreservesFiniteColimits (restrictScalars.{v} α) := by
   have : PreservesFiniteColimits (restrictScalars.{v} α ⋙ toSheaf.{v} R) :=
-    preservesFiniteColimits_of_natIso (eqToIso (restrictScalarsCompToSheaf.{v} α)).symm
+    preservesFiniteColimits_of_natIso (eqToIso (Stacks.SheafOfModules.restrictScalarsCompToSheaf.{v} α)).symm
   have : ReflectsFiniteColimits (toSheaf.{v} R) := { reflects := fun _ _ _ => inferInstance }
   exact preservesFiniteColimits_of_reflects_of_preserves _ (toSheaf.{v} R)
 
@@ -242,7 +242,7 @@ criterion asks only for the existence of K-injective resolutions of complexes of
 instance pushforwardOverRing_hasPointwiseRightDerivedFunctor :
     (pushforwardOverRingToDerivedCategory.{w} f).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, w, w, u + 1, u + 1, u + 1}
       (pushforwardOverRingToDerivedCategory.{w} f)
       (AlgebraicGeometry.exists_quasiIso_isKInjective_ringCatSheaf X)).1
@@ -277,7 +277,7 @@ theorem isIso_derivedPushforwardOverRingUnit_app_of_isKInjective
     IsIso ((derivedPushforwardOverRingUnit.{w} f).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} X.ringCatSheaf)
         (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, w, w, u + 1, u + 1, u + 1}
       (pushforwardOverRingToDerivedCategory.{w} f)
       (AlgebraicGeometry.exists_quasiIso_isKInjective_ringCatSheaf X)).2
@@ -381,7 +381,7 @@ theorem isQuasicoherent_homologyFunctor_derivedPushforwardOverRing_of_isAffineHo
   refine (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
     ((DerivedCategory.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf) i).mapIso
         ((derivedPushforwardOverRingCompRestrictScalarsIso.{w} f).app E) ≪≫
-      ((scalarRestriction f).mapDerivedCategoryCompHomologyFunctorIso i).app
+      ((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (scalarRestriction f) i)).app
         ((derivedPushforwardOverRing.{w} f).obj E))
     (AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom
       f E hcoh i)

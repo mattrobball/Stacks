@@ -20,6 +20,7 @@ public import StacksFrontier.Homology.PseudoCoherent.Relative.Defs
 public import StacksFrontier.Homology.PseudoCoherent.Triangle
 public import StacksFrontier.Homology.Tor.DerivedExtensionScalars
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -108,7 +109,7 @@ are kept independent.
 * [Stacks Project, Tag 068W](https://stacks.math.columbia.edu/tag/068W)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ChangeOfRings
 
 universe u v w
@@ -357,7 +358,7 @@ private theorem finite_homology_of_isPseudoCoherentFrom_of_vanishing
     (hvanish : ∀ i : ℤ, n < i →
       Limits.IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{w} R) i).obj K)) :
     Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{w} R) n).obj K) :=
-  _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom K n
+  PseudoCoherence.finite_homology_of_isPseudoCoherentFrom K n
     (isPseudoCoherentFrom_mono hmn hK) hvanish
 
 private theorem isPseudoCoherentFrom_boundedAboveHomology
@@ -533,15 +534,15 @@ private theorem exists_cone_descent_step
     StacksDraft.PseudoCoherence.preservesFiniteColimits_extendScalars f
   let D := F.mapDerivedCategory
   have hDE : PseudoCoherence.IsPseudoCoherentFrom (D.obj (DerivedCategory.Q.obj E)) (m + 1) :=
-    _root_.PseudoCoherence.isPseudoCoherentFrom_of_iso
+    PseudoCoherence.isPseudoCoherentFrom_of_iso
       (isPseudoCoherentFrom_of_boundedFiniteFree _ (boundedFiniteFree_extendScalars f E hE) _)
       (F.mapDerivedCategoryFactors.app E).symm
   have hDK : PseudoCoherence.IsPseudoCoherentFrom (D.obj (DerivedCategory.Q.obj K)) m :=
-    _root_.PseudoCoherence.isPseudoCoherentFrom_of_iso hK (F.mapDerivedCategoryFactors.app K).symm
+    PseudoCoherence.isPseudoCoherentFrom_of_iso hK (F.mapDerivedCategoryFactors.app K).symm
   have hDL : PseudoCoherence.IsPseudoCoherentFrom (D.obj (DerivedCategory.Q.obj L)) m :=
-    _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_one m (D.mapTriangle.obj T)
+    PseudoCoherence.isPseudoCoherent_of_distinguished_one m (D.mapTriangle.obj T)
       (D.map_distinguished T hT) hDE hDK
-  refine ⟨L, _root_.PseudoCoherence.isPseudoCoherentFrom_of_iso hDL
+  refine ⟨L, PseudoCoherence.isPseudoCoherentFrom_of_iso hDL
     (F.mapDerivedCategoryFactors.app L), ?_, ?_⟩
   · intro i hi
     apply StacksDraft.PseudoCoherence.isZero_derivedHomology_baseChange f hf.flat
@@ -549,7 +550,7 @@ private theorem exists_cone_descent_step
       (fun j hj => StacksDraft.PseudoCoherence.isZero_derivedHomology_of_isZero_baseChange
         f hf K j (hvanish j hj)) i hi
   · intro hL
-    exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
+    exact PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
       (isPseudoCoherentFrom_of_boundedFiniteFree E hE m) hL
 
 private theorem isPseudoCoherentFrom_of_baseChange_of_bound
@@ -1293,3 +1294,4 @@ end Stalks
 end StacksDraft.Perfect
 
 end
+end Stacks

@@ -94,8 +94,8 @@ functor `a` comes out of the right derived functor by
 `CategoryTheory.Functor.rightDerivedCompIso`. -/
 def rightDerivedPresheafPartIso (p : ℕ) :
     P.rightDerived p ≅ (presheafPart (J := J) A P).rightDerived p ⋙ presheafToSheaf J A :=
-  (Functor.rightDerivedIsoOfNatIso (presheafPartCompSheafification A P) p).symm ≪≫
-    Functor.rightDerivedCompIso (presheafPart (J := J) A P) (presheafToSheaf J A) p
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (presheafPartCompSheafification A P) p).symm ≪≫
+    CategoryTheory.Functor.rightDerivedCompIso (presheafPart (J := J) A P) (presheafToSheaf J A) p
 
 /-- **The value of `R^p P^pre` at an object `V` of `𝒟` is `R^p` of `F ↦ (P F)(V)`**, evaluation
 at `V` being exact. -/
@@ -104,7 +104,7 @@ def presheafPartEvaluationIso (p : ℕ) (V : D) :
       (presheafPart (J := J) A P).rightDerived p ⋙ (evaluation Dᵒᵖ A).obj (op V) :=
   letI : ((evaluation Dᵒᵖ A).obj (op V)).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  Functor.rightDerivedCompIso (presheafPart (J := J) A P) ((evaluation Dᵒᵖ A).obj (op V)) p
+  CategoryTheory.Functor.rightDerivedCompIso (presheafPart (J := J) A P) ((evaluation Dᵒᵖ A).obj (op V)) p
 
 /-- **`R^p P F = 0` as soon as `R^p P^pre F` sheafifies to zero.**  This is the vanishing criterion
 `R^p P ≅ (R^p P^pre) ⋙ a` gives. -/

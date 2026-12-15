@@ -39,7 +39,7 @@ namespace Stacks.EtaleCohomology.SmoothBaseChange
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- Sections of the constant sheaf with value `ℤ/nℤ` are annihilated by `n`. -/
 theorem zsmul_constantSheaf_zmod_eq_zero (T : Scheme.{u}) (n : ℕ) (U : T.Etale)
@@ -68,22 +68,22 @@ variable {B}
 /-- Restriction of derived sections from `Spec 𝒪^{sh}_{S,f(x)}` to `Spec 𝒪^{sh}_{X,x}` is
 invertible. -/
 private theorem isIso_smallEtaleDerivedGlobalSectionsRestriction_strictHenselizationSquareMap_app
-    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : GeometricPoint X)
-    (N : smallEtaleDerivedCategory (strictHenselization B S hS (x.map f))) :
+    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X)
+    (N : smallEtaleDerivedCategory (AlgebraicGeometry.strictHenselization B S hS (x.map f))) :
     IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-      (strictHenselizationSquareMap B hX hS f x)).app N) := by
-  let x₀ := geometricPointToStrictHenselization B X hX x
-  let σ := strictHenselizationSquareMap B hX hS f x
+      (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)).app N) := by
+  let x₀ := AlgebraicGeometry.geometricPointToStrictHenselization B X hX x
+  let σ := AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x
   change IsIso ((smallEtaleDerivedGlobalSectionsRestriction σ).app N)
-  have hcomp : x₀ ≫ σ = geometricPointToStrictHenselization B S hS (x.map f) :=
-    geometricPointToStrictHenselization_strictHenselizationSquareMap B hX hS f x
+  have hcomp : x₀ ≫ σ = AlgebraicGeometry.geometricPointToStrictHenselization B S hS (x.map f) :=
+    AlgebraicGeometry.geometricPointToStrictHenselization_strictHenselizationSquareMap B hX hS f x
   have hs₀ : (x₀ ≫ σ) (default : x.source) =
-      IsLocalRing.closedPoint ↥(etaleLocalRing B S hS (x.map f)) := by
+      IsLocalRing.closedPoint ↥(AlgebraicGeometry.etaleLocalRing B S hS (x.map f)) := by
     rw [hcomp]
-    exact geometricPointToStrictHenselization_base_default B S hS (x.map f)
+    exact AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS (x.map f)
   have := isIso_smallEtaleDerivedGlobalSectionsRestriction_of_strictlyHenselian (x₀ ≫ σ) hs₀ N
   have := isIso_smallEtaleDerivedGlobalSectionsRestriction_of_strictlyHenselian x₀
-    (geometricPointToStrictHenselization_base_default B X hX x)
+    (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B X hX x)
     ((smallEtaleDerivedPullbackAb σ).obj N)
   exact isIso_smallEtaleDerivedGlobalSectionsRestriction_app_of_comp x₀ σ N
 
@@ -103,19 +103,19 @@ along `Spec 𝒪^{sh}_{X,x} ×_S Spec Ω ⟶ Spec Ω` is invertible when the bas
 along `g : Spec Ω ⟶ S` are. -/
 private theorem
     isIso_smallEtaleDerivedGlobalSectionsRestriction_pullback_snd_of_isIso_higherBaseChangeMapAb
-    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : GeometricPoint X)
-    [IsIso (strictHenselizationToBase B S hS (x.map f))] {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
+    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X)
+    [IsIso (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))] {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
     (g : Spec (.of Ω) ⟶ S) [QuasiCompact g] [QuasiSeparated g] (A : Ab.{u + 1}) [Finite A]
     (hbc : ∀ q : ℕ, IsIso ((higherBaseChangeMapAb f g (pullback.fst f g) (pullback.snd f g)
       pullback.condition q).app ((constantSheaf (smallEtaleTopology (Spec (.of Ω))) Ab.{u + 1}).obj
         A))) :
     IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-      (pullback.snd (strictHenselizationToBase B X hX x ≫ f) g)).app
+      (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) g)).app
         (smallEtaleConstantComplexAb (Spec (.of Ω)) A)) := by
-  let π := strictHenselizationToBase B S hS (x.map f)
-  let p := strictHenselizationToBase B X hX x
-  let P := pullback π g
-  let Q := pullback (p ≫ f) g
+  let π := AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)
+  let p := AlgebraicGeometry.strictHenselizationToBase B X hX x
+  let P := Limits.pullback π g
+  let Q := Limits.pullback (p ≫ f) g
   let m : Q ⟶ P := strictHenselizationBaseChangeMap B hX hS f g x
   change IsIso ((smallEtaleDerivedGlobalSectionsRestriction (pullback.snd (p ≫ f) g)).app
     (smallEtaleConstantComplexAb (Spec (.of Ω)) A))
@@ -128,7 +128,7 @@ private theorem
     intro q
     rcases lt_or_ge q 0 with hq | hq
     · have : ((smallEtaleDerivedPullbackAb m).obj (smallEtaleConstantComplexAb P A)).IsGE 0 :=
-        (smallEtalePullbackAb m).isGE_obj_mapDerivedCategory _ 0 inferInstance
+        (CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb m) _ 0 inferInstance)
       exact ⟨⟨(isZero_homology_smallEtaleDerivedGlobalSections_of_neg _ hq).to_ _,
         (isZero_homology_smallEtaleDerivedGlobalSections_of_neg _ hq).eq_of_src _ _,
         (isZero_homology_smallEtaleDerivedGlobalSections_of_neg _ hq).eq_of_src _ _⟩⟩
@@ -152,34 +152,34 @@ private theorem
 to the variety of vanishing cycles is invertible when restriction from `t` to
 `Spec 𝒪^{sh}_{X,x} ×_S t` is. -/
 private theorem isIso_smallEtaleDerivedGlobalSectionsRestriction_vanishingCyclesFibre_fst
-    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : GeometricPoint X)
-    [IsIso (strictHenselizationToBase B S hS (x.map f))]
-    (t : GeometricPoint (strictHenselization B S hS (x.map f))) (A : Ab.{u + 1})
+    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X)
+    [IsIso (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))]
+    (t : AlgebraicGeometry.GeometricPoint (AlgebraicGeometry.strictHenselization B S hS (x.map f))) (A : Ab.{u + 1})
     (hQ : IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-      (pullback.snd (strictHenselizationToBase B X hX x ≫ f)
-        (t.hom ≫ strictHenselizationToBase B S hS (x.map f)))).app
+      (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f)
+        (t.hom ≫ AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)))).app
       (smallEtaleConstantComplexAb t.source A))) :
     IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-      (pullback.fst t.hom (strictHenselizationSquareMap B hX hS f x))).app
+      (pullback.fst t.hom (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))).app
       (smallEtaleConstantComplexAb t.source A)) := by
-  let π := strictHenselizationToBase B S hS (x.map f)
-  let σ := strictHenselizationSquareMap B hX hS f x
-  let p := strictHenselizationToBase B X hX x
+  let π := AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)
+  let σ := AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x
+  let p := AlgebraicGeometry.strictHenselizationToBase B X hX x
   let g : t.source ⟶ S := t.hom ≫ π
-  let V := vanishingCyclesFibre B hX hS f x t
-  let Q := pullback (p ≫ f) g
-  let qV : V ⟶ strictHenselization B X hX x := pullback.snd t.hom σ
+  let V := AlgebraicGeometry.vanishingCyclesFibre B hX hS f x t
+  let Q := Limits.pullback (p ≫ f) g
+  let qV : V ⟶ AlgebraicGeometry.strictHenselization B X hX x := pullback.snd t.hom σ
   let eV : V ⟶ t.source := pullback.fst t.hom σ
   change IsIso ((smallEtaleDerivedGlobalSectionsRestriction eV).app
     (smallEtaleConstantComplexAb t.source A))
   have : IsIso ((smallEtaleDerivedGlobalSectionsRestriction (pullback.snd (p ≫ f) g)).app
       (smallEtaleConstantComplexAb t.source A)) := hQ
   have hw : qV ≫ p ≫ f = eV ≫ g := by
-    refine (congrArg (qV ≫ ·) (strictHenselizationSquareMap_comp B hX hS f x).symm).trans ?_
+    refine (congrArg (qV ≫ ·) (AlgebraicGeometry.strictHenselizationSquareMap_comp B hX hS f x).symm).trans ?_
     change pullback.snd t.hom σ ≫ σ ≫ π = pullback.fst t.hom σ ≫ t.hom ≫ π
     rw [← Category.assoc, ← pullback.condition, Category.assoc]
   have hw' : pullback.snd (p ≫ f) g ≫ t.hom = pullback.fst (p ≫ f) g ≫ σ := by
-    rw [← cancel_mono π, Category.assoc, Category.assoc, strictHenselizationSquareMap_comp]
+    rw [← cancel_mono π, Category.assoc, Category.assoc, AlgebraicGeometry.strictHenselizationSquareMap_comp]
     exact pullback.condition.symm
   let φ : V ⟶ Q := pullback.lift qV eV hw
   let ψ : Q ⟶ V := pullback.lift _ _ hw'
@@ -203,27 +203,27 @@ private theorem isIso_smallEtaleDerivedGlobalSectionsRestriction_vanishingCycles
 cycles at a geometric point `t` of `Spec 𝒪^{sh}_{S,f(x)}` is invertible when restriction from `t`
 to the variety of vanishing cycles is. -/
 private theorem isIso_smallEtaleDerivedGlobalSectionsRestriction_vanishingCyclesFibre_snd
-    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : GeometricPoint X)
-    (t : GeometricPoint (strictHenselization B S hS (x.map f))) (A : Ab.{u + 1})
+    {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X)
+    (t : AlgebraicGeometry.GeometricPoint (AlgebraicGeometry.strictHenselization B S hS (x.map f))) (A : Ab.{u + 1})
     (heV : IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-      (pullback.fst t.hom (strictHenselizationSquareMap B hX hS f x))).app
+      (pullback.fst t.hom (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))).app
       (smallEtaleConstantComplexAb t.source A))) :
     IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-      (pullback.snd t.hom (strictHenselizationSquareMap B hX hS f x))).app
-      (smallEtaleConstantComplexAb (strictHenselization B X hX x) A)) := by
+      (pullback.snd t.hom (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))).app
+      (smallEtaleConstantComplexAb (AlgebraicGeometry.strictHenselization B X hX x) A)) := by
   let s := x.map f
-  let σ := strictHenselizationSquareMap B hX hS f x
+  let σ := AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x
   let qV := pullback.snd t.hom σ
   let eV := pullback.fst t.hom σ
   change IsIso ((smallEtaleDerivedGlobalSectionsRestriction qV).app
-    (smallEtaleConstantComplexAb (strictHenselization B X hX x) A))
+    (smallEtaleConstantComplexAb (AlgebraicGeometry.strictHenselization B X hX x) A))
   have ht : IsIso ((smallEtaleDerivedGlobalSectionsRestriction t.hom).app
-      (smallEtaleConstantComplexAb (strictHenselization B S hS s) A)) :=
+      (smallEtaleConstantComplexAb (AlgebraicGeometry.strictHenselization B S hS s) A)) :=
     isIso_smallEtaleDerivedGlobalSectionsRestriction_app_constantComplex_of_strictlyHenselian
-      (geometricPointToStrictHenselization B S hS s)
-      (geometricPointToStrictHenselization_base_default B S hS s) t.hom A
+      (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)
+      (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS s) t.hom A
   have hσA : IsIso ((smallEtaleDerivedGlobalSectionsRestriction σ).app
-      (smallEtaleConstantComplexAb (strictHenselization B S hS s) A)) :=
+      (smallEtaleConstantComplexAb (AlgebraicGeometry.strictHenselization B S hS s) A)) :=
     isIso_smallEtaleDerivedGlobalSectionsRestriction_strictHenselizationSquareMap_app hX hS f x _
   have hcond : eV ≫ t.hom = qV ≫ σ := pullback.condition
   rw [← isIso_smallEtaleDerivedGlobalSectionsRestriction_comp_app_constantComplex_iff qV σ,
@@ -244,17 +244,17 @@ theorem isLocallyAcyclicAt_of_smooth_of_isIso_strictHenselizationToBase
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (pullback.fst S.g S.U.ι)
         S.pulledBackCover)
     {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) [Smooth f]
-    (x : GeometricPoint X) [IsIso (strictHenselizationToBase B S hS (x.map f))]
+    (x : AlgebraicGeometry.GeometricPoint X) [IsIso (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))]
     (n : ℕ) (hn0 : 0 < n) (hn : IsUnit (((n : ℤ) : Γ(S, ⊤)))) :
-    IsLocallyAcyclicAt B hX hS f (smallEtaleConstantZModComplex X n) x := by
+    AlgebraicGeometry.IsLocallyAcyclicAt B hX hS f (smallEtaleConstantZModComplex X n) x := by
   intro t
   let A : Ab.{u + 1} := AddCommGrpCat.of (ULift.{u + 1} (ZMod n))
   let s := x.map f
-  let π := strictHenselizationToBase B S hS s
-  let σ := strictHenselizationSquareMap B hX hS f x
-  let p := strictHenselizationToBase B X hX x
-  let V := vanishingCyclesFibre B hX hS f x t
-  let qV : V ⟶ strictHenselization B X hX x := pullback.snd t.hom σ
+  let π := AlgebraicGeometry.strictHenselizationToBase B S hS s
+  let σ := AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x
+  let p := AlgebraicGeometry.strictHenselizationToBase B X hX x
+  let V := AlgebraicGeometry.vanishingCyclesFibre B hX hS f x t
+  let qV : V ⟶ AlgebraicGeometry.strictHenselization B X hX x := pullback.snd t.hom σ
   let g : t.source ⟶ S := t.hom ≫ π
   let Fc := (constantSheaf (smallEtaleTopology t.source) Ab.{u + 1}).obj A
   have : IsAffineHom g := inferInstanceAs (IsAffineHom (t.hom ≫ π))
@@ -271,11 +271,11 @@ theorem isLocallyAcyclicAt_of_smooth_of_isIso_strictHenselizationToBase
     isIso_smallEtaleDerivedGlobalSectionsRestriction_pullback_snd_of_isIso_higherBaseChangeMapAb
       hX hS f x g A hbc
   have hqV : IsIso ((smallEtaleDerivedGlobalSectionsRestriction qV).app
-      (smallEtaleConstantComplexAb (strictHenselization B X hX x) A)) :=
+      (smallEtaleConstantComplexAb (AlgebraicGeometry.strictHenselization B X hX x) A)) :=
     isIso_smallEtaleDerivedGlobalSectionsRestriction_vanishingCyclesFibre_snd hX hS f x t A
       (isIso_smallEtaleDerivedGlobalSectionsRestriction_vanishingCyclesFibre_fst hX hS f x t A hQ)
-  rw [vanishingCyclesFibreMap_eq]
-  exact (isIso_vanishingCyclesMap_app_iff B X hX x qV _).2 ((NatTrans.isIso_app_iff_of_iso _
+  rw [AlgebraicGeometry.vanishingCyclesFibreMap_eq]
+  exact (AlgebraicGeometry.isIso_vanishingCyclesMap_app_iff B X hX x qV _).2 ((NatTrans.isIso_app_iff_of_iso _
     (smallEtaleDerivedPullbackAbConstantComplexIso (𝟙 _ ≫ p) A)).2 hqV)
 
 end Stacks.EtaleCohomology.SmoothBaseChange

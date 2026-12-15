@@ -68,7 +68,7 @@ header would hide it.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -103,14 +103,14 @@ bridges phrased through it — in particular with
 theorem isDualizingComplex_standard_iff_locallySmall
     (K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)) :
     @IsDualizingComplex X _ (HasDerivedCategory.standard _) K ↔
-      IsDualizingComplex ((Scheme.Modules.derivedModelEquiv X).functor.obj K) :=
+      IsDualizingComplex ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K) :=
   (isDualizingComplex_modelEquiv_iff _ _ K).symm
 
 /-- The locally small reading implies the standard one, the direction a caller needs when a
 result proved by bare instance resolution has to be fed to a statement at the standard model. -/
 theorem IsDualizingComplex.standard_of_locallySmall
     {K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)}
-    (h : IsDualizingComplex ((Scheme.Modules.derivedModelEquiv X).functor.obj K)) :
+    (h : IsDualizingComplex ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K)) :
     @IsDualizingComplex X _ (HasDerivedCategory.standard _) K :=
   (isDualizingComplex_standard_iff_locallySmall K).2 h
 
@@ -118,7 +118,7 @@ theorem IsDualizingComplex.standard_of_locallySmall
 theorem IsDualizingComplex.locallySmall_of_standard
     {K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)}
     (h : @IsDualizingComplex X _ (HasDerivedCategory.standard _) K) :
-    IsDualizingComplex ((Scheme.Modules.derivedModelEquiv X).functor.obj K) :=
+    IsDualizingComplex ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K) :=
   (isDualizingComplex_standard_iff_locallySmall K).1 h
 
 end Stacks.Duality

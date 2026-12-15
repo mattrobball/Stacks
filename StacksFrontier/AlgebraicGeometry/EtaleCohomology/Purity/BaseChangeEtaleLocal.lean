@@ -130,21 +130,21 @@ theorem isIso_of_forall_exists_isIso_smallEtalePullbackAb {X : Scheme.{u}}
       IsIso ((smallEtalePullbackAb e).map φ)) : IsIso φ := by
   choose V e hp hφ using h
   choose v hv using hp
-  refine isIso_of_geometricStalkAb_family (fun p => (V p).algClosedPointHom (v p) ≫ e p) ?_ φ ?_
+  refine isIso_of_geometricStalkAb_family (fun p => (AlgebraicGeometry.Scheme.algClosedPointHom (V p) (v p)) ≫ e p) ?_ φ ?_
   · refine Set.eq_univ_of_forall fun p => Set.mem_iUnion.2 ⟨p, default, ?_⟩
-    rw [Scheme.Hom.comp_apply, Scheme.algClosedPointHom_apply, hv]
+    rw [Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.algClosedPointHom_apply, hv]
   · intro p
     have := hφ p
     have hnat :=
-      (smallEtalePullbackStalkAbIso (e p) ((V p).algClosedPointHom (v p))).hom.naturality φ
+      (smallEtalePullbackStalkAbIso (e p) ((AlgebraicGeometry.Scheme.algClosedPointHom (V p) (v p)))).hom.naturality φ
     have : IsIso ((smallEtalePullbackAb (e p) ⋙
-        smallEtaleStalkAb ((V p).algClosedPointHom (v p))).map φ ≫
-        (smallEtalePullbackStalkAbIso (e p) ((V p).algClosedPointHom (v p))).hom.app G) := by
+        smallEtaleStalkAb ((AlgebraicGeometry.Scheme.algClosedPointHom (V p) (v p)))).map φ ≫
+        (smallEtalePullbackStalkAbIso (e p) ((AlgebraicGeometry.Scheme.algClosedPointHom (V p) (v p)))).hom.app G) := by
       dsimp only [Functor.comp_map]
       infer_instance
     rw [hnat] at this
     exact IsIso.of_isIso_comp_left
-      ((smallEtalePullbackStalkAbIso (e p) ((V p).algClosedPointHom (v p))).hom.app F) _
+      ((smallEtalePullbackStalkAbIso (e p) ((AlgebraicGeometry.Scheme.algClosedPointHom (V p) (v p)))).hom.app F) _
 
 end Stacks.EtaleCohomology
 

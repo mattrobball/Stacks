@@ -83,8 +83,8 @@ the concrete statements are instances whose arguments match on the nose; the ten
 * [Stacks Project, Tag 0771](https://stacks.math.columbia.edu/tag/0771)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -96,7 +96,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] [MonoidalCategory D]
 
 /-- A family of isomorphisms `A(X ⊗ Y) ≅ A(X) ⊗ A(Y)`, for a bifunctor `T` on `C` and a functor
 `A` into a monoidal category, natural in both variables, as an isomorphism of bifunctors. -/
-def tensorBifunctorIsoMk (T : C ⥤ C ⥤ C) (A : C ⥤ D)
+def _root_.Stacks.CategoryTheory.MonoidalCategory.tensorBifunctorIsoMk (T : C ⥤ C ⥤ C) (A : C ⥤ D)
     (e : ∀ X Y, A.obj ((T.obj X).obj Y) ≅ A.obj X ⊗ A.obj Y)
     (he : ∀ {X X' Y Y'} (φ : X ⟶ X') (ψ : Y ⟶ Y'),
       A.map ((T.map φ).app Y ≫ (T.obj X').map ψ) ≫ (e X' Y').hom =
@@ -123,21 +123,21 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] [MonoidalCategory D]
 
 /-- A bifunctor on `C` which preserves a property `P` of objects, as a bifunctor on the full
 subcategory of `P`. -/
-def liftBifunctor : P.FullSubcategory ⥤ P.FullSubcategory ⥤ P.FullSubcategory :=
+def _root_.Stacks.CategoryTheory.MonoidalCategory.liftBifunctor : P.FullSubcategory ⥤ P.FullSubcategory ⥤ P.FullSubcategory :=
   Functor.curry.obj (ObjectProperty.lift P ((P.ι.prod P.ι) ⋙ Functor.uncurry.obj T)
     fun XY => hT _ _ XY.1.property XY.2.property)
 
 /-- The bifunctor `CategoryTheory.MonoidalCategory.liftBifunctor` is `T` on underlying objects. -/
-theorem liftBifunctor_obj_obj_obj (X Y : P.FullSubcategory) :
-    (((liftBifunctor P T hT).obj X).obj Y).obj = (T.obj X.obj).obj Y.obj :=
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.liftBifunctor_obj_obj_obj (X Y : P.FullSubcategory) :
+    (((Stacks.CategoryTheory.MonoidalCategory.liftBifunctor P T hT).obj X).obj Y).obj = (T.obj X.obj).obj Y.obj :=
   rfl
 
 /-- The bifunctor `CategoryTheory.MonoidalCategory.liftBifunctor` is `T` on underlying
 morphisms. -/
-theorem liftBifunctor_map_hom {X X' Y Y' : P.FullSubcategory} (φ : X ⟶ X') (ψ : Y ⟶ Y') :
-    (((liftBifunctor P T hT).map φ).app Y ≫ ((liftBifunctor P T hT).obj X').map ψ).hom =
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.liftBifunctor_map_hom {X X' Y Y' : P.FullSubcategory} (φ : X ⟶ X') (ψ : Y ⟶ Y') :
+    (((Stacks.CategoryTheory.MonoidalCategory.liftBifunctor P T hT).map φ).app Y ≫ ((Stacks.CategoryTheory.MonoidalCategory.liftBifunctor P T hT).obj X').map ψ).hom =
       (T.map φ.hom).app Y.obj ≫ (T.obj X'.obj).map ψ.hom := by
-  simp [liftBifunctor]
+  simp [Stacks.CategoryTheory.MonoidalCategory.liftBifunctor]
 
 variable (A : C ⥤ D) (hA : ∀ X, P X → Q (A.obj X))
   (e : ∀ X Y, A.obj ((T.obj X).obj Y) ≅ A.obj X ⊗ A.obj Y)
@@ -147,16 +147,16 @@ variable (A : C ⥤ D) (hA : ∀ X, P X → Q (A.obj X))
 
 /-- An isomorphism of bifunctors `A(X ⊗ Y) ≅ A(X) ⊗ A(Y)` restricts to full subcategories:
 `P` stable under the bifunctor, `Q` a monoidal property, `A` carrying `P` into `Q`. -/
-def liftTensorBifunctorIso :
-    liftBifunctor P T hT ⋙ (Functor.whiskeringRight _ _ _).obj
+def _root_.Stacks.CategoryTheory.MonoidalCategory.liftTensorBifunctorIso :
+    Stacks.CategoryTheory.MonoidalCategory.liftBifunctor P T hT ⋙ (Functor.whiskeringRight _ _ _).obj
         (ObjectProperty.lift Q (P.ι ⋙ A) fun X => hA _ X.property) ≅
       ObjectProperty.lift Q (P.ι ⋙ A) (fun X => hA _ X.property) ⋙
         curriedTensor Q.FullSubcategory ⋙ (Functor.whiskeringLeft _ _ _).obj
           (ObjectProperty.lift Q (P.ι ⋙ A) fun X => hA _ X.property) :=
-  tensorBifunctorIsoMk _ _ (fun X Y => Q.fullyFaithfulι.preimageIso (e X.obj Y.obj))
+  Stacks.CategoryTheory.MonoidalCategory.tensorBifunctorIsoMk _ _ (fun X Y => Q.fullyFaithfulι.preimageIso (e X.obj Y.obj))
     fun {_ X' _ Y'} φ ψ => Q.fullyFaithfulι.map_injective
       ((congrArg (fun k => A.map k ≫ (e X'.obj Y'.obj).hom)
-        (liftBifunctor_map_hom P T hT φ ψ)).trans (he φ.hom ψ.hom))
+        (Stacks.CategoryTheory.MonoidalCategory.liftBifunctor_map_hom P T hT φ ψ)).trans (he φ.hom ψ.hom))
 
 variable {E : Type*} [Category E] [MonoidalCategory E] (K : E ⥤ C) (hK : ∀ X, P (K.obj X))
   (s : ∀ X Y, K.obj (X ⊗ Y) ≅ (T.obj (K.obj X)).obj (K.obj Y))
@@ -167,7 +167,7 @@ variable {E : Type*} [Category E] [MonoidalCategory E] (K : E ⥤ C) (hK : ∀ X
 /-- The composite of a functor `K` out of a monoidal category, landing in `P` and carrying its
 tensor product to the bifunctor `T` up to natural isomorphism, with the restriction of `A` to
 `P`, commutes with tensor products. -/
-def liftCompTensorBifunctorIso :
+def _root_.Stacks.CategoryTheory.MonoidalCategory.liftCompTensorBifunctorIso :
     curriedTensor E ⋙ (Functor.whiskeringRight _ _ _).obj
         (ObjectProperty.lift P K hK ⋙
           ObjectProperty.lift Q (P.ι ⋙ A) fun X => hA _ X.property) ≅
@@ -176,7 +176,7 @@ def liftCompTensorBifunctorIso :
         curriedTensor Q.FullSubcategory ⋙ (Functor.whiskeringLeft _ _ _).obj
           (ObjectProperty.lift P K hK ⋙
             ObjectProperty.lift Q (P.ι ⋙ A) fun X => hA _ X.property) :=
-  tensorBifunctorIsoMk _ _
+  Stacks.CategoryTheory.MonoidalCategory.tensorBifunctorIsoMk _ _
     (fun X Y => Q.fullyFaithfulι.preimageIso (A.mapIso (s X Y) ≪≫ e (K.obj X) (K.obj Y)))
     fun {X X' Y Y'} φ ψ => Q.fullyFaithfulι.map_injective (by
       change A.map (K.map (φ ▷ Y ≫ X' ◁ ψ)) ≫ (A.map (s X' Y').hom ≫ (e _ _).hom) =
@@ -516,16 +516,16 @@ namespace AlgebraicGeometry.Space
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒳 : Type v'} [Category.{w'} 𝒳]
-  (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-  (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+  (p : 𝒰 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (r : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (eU : Stacks.StacksRepresentableCFG.EquivalenceOver p
+    (Stacks.CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (f : 𝒰 ⥤ 𝒳) (hf : (Stacks.CategoryTheory.Functor.IsFibredOneMorphism p r f))
 
-attribute [local instance] modulesMonoidalCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesMonoidalCategory
 
 /-- **Stacks 0GQS (9) for `a`, on objects.** The restriction `a(ℱ) = f^*ℱ|_{U_étale}` of the
 tensor product, formed in `Mod(𝒳_étale, 𝒪_𝒳)`, of two `𝒪_𝒳`-modules is the tensor product in
@@ -537,62 +537,62 @@ The functor `a` is restriction along the continuous and cocontinuous functor
 `Stacks.SheafOfModules.pushforwardSheafTensorIso`, followed by the identification
 `AlgebraicGeometry.Space.modulesTensorObjIso` of the tensor product sheaf with the monoidal
 product. -/
-def etaleRestrictedModuleInverseImageTensorIso
-    (F G : inheritedEtaleModules.{u} B S hS r hr) :
-    @Iso (Modules.{u, u} B S hS U.obj U.property) _
-      ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj
-        (((FibredSite.sheafTensor B S hS r hr .etale).obj F).obj G))
-      ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj F ⊗
-        (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj G) :=
-  letI := etaleChartToFibred_isContinuous B S hS p r hp eU f hf
-  letI := isCocontinuous_etaleChartToFibred B S hS p r hp eU f hf
-  letI := Stack.hasSheafify_associatedTopology_siteKind B S hS r hr .etale
+def _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso
+    (F G : Stacks.AlgebraicGeometry.Space.inheritedEtaleModules.{u} B S hS r hr) :
+    @Iso (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS U.obj U.property) _
+      ((Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj
+        (((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS r hr .etale).obj F).obj G))
+      ((Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj F ⊗
+        (Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj G) :=
+  letI := Stacks.AlgebraicGeometry.Space.etaleChartToFibred_isContinuous B S hS p r hp eU f hf
+  letI := Stacks.AlgebraicGeometry.Space.isCocontinuous_etaleChartToFibred B S hS p r hp eU f hf
+  letI := Stacks.AlgebraicGeometry.Stack.hasSheafify_associatedTopology_siteKind B S hS r hr .etale
   letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) :=
-      FibredSite.essentiallySmall_over B S hS r hr
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
-      (BigFppfOver.associatedTopology B S hS r .etale))
-  Stacks.SheafOfModules.pushforwardSheafTensorIso (SmallEtale.topology B S hS U.obj)
-      (BigFppfOver.associatedTopology B S hS r .etale) (etaleChartToFibred B S hS p eU f)
-      (smallEtaleRingedSite B S hS U.obj U.property).O (FibredSite.structureSheaf B S hS r
+      Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_over B S hS r hr
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r .etale))
+  Stacks.SheafOfModules.pushforwardSheafTensorIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r .etale) (Stacks.AlgebraicGeometry.Space.etaleChartToFibred B S hS p eU f)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS r
           hr .etale)
-      (etaleChartStructureHom B S hS p r hp hr eU f hf)
-      (isIso_etaleChartStructureHom_app B S hS p r hp hr eU f hf) F G ≪≫
-    (modulesTensorObjIso B S hS U.obj U.property
-      ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj F)
-      ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj G)).symm
+      (Stacks.AlgebraicGeometry.Space.etaleChartStructureHom B S hS p r hp hr eU f hf)
+      (Stacks.AlgebraicGeometry.Space.isIso_etaleChartStructureHom_app B S hS p r hp hr eU f hf) F G ≪≫
+    (Stacks.AlgebraicGeometry.Space.modulesTensorObjIso B S hS U.obj U.property
+      ((Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj F)
+      ((Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj G)).symm
 
 /-- **Stacks 0GQS (9) for `a`, naturality.** The isomorphism
 `AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso` is natural in both factors:
 it carries the restriction of the tensor product of two morphisms to the monoidal product of
 their restrictions. -/
-theorem etaleRestrictedModuleInverseImageTensorIso_hom_naturality
-    {F F' G G' : inheritedEtaleModules.{u} B S hS r hr} (φ : F ⟶ F') (ψ : G ⟶ G') :
-    (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map
-        (((FibredSite.sheafTensor B S hS r hr .etale).map φ).app G ≫
-          ((FibredSite.sheafTensor B S hS r hr .etale).obj F').map ψ) ≫
-      (etaleRestrictedModuleInverseImageTensorIso B S hS p r hp hr eU f hf F' G').hom =
-    (etaleRestrictedModuleInverseImageTensorIso B S hS p r hp hr eU f hf F G).hom ≫
-      ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map φ ⊗ₘ
-        (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map ψ) :=
-  letI := etaleChartToFibred_isContinuous B S hS p r hp eU f hf
-  letI := isCocontinuous_etaleChartToFibred B S hS p r hp eU f hf
-  letI := Stack.hasSheafify_associatedTopology_siteKind B S hS r hr .etale
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso_hom_naturality
+    {F F' G G' : Stacks.AlgebraicGeometry.Space.inheritedEtaleModules.{u} B S hS r hr} (φ : F ⟶ F') (ψ : G ⟶ G') :
+    (Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map
+        (((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS r hr .etale).map φ).app G ≫
+          ((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS r hr .etale).obj F').map ψ) ≫
+      (Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso B S hS p r hp hr eU f hf F' G').hom =
+    (Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso B S hS p r hp hr eU f hf F G).hom ≫
+      ((Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map φ ⊗ₘ
+        (Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map ψ) :=
+  letI := Stacks.AlgebraicGeometry.Space.etaleChartToFibred_isContinuous B S hS p r hp eU f hf
+  letI := Stacks.AlgebraicGeometry.Space.isCocontinuous_etaleChartToFibred B S hS p r hp eU f hf
+  letI := Stacks.AlgebraicGeometry.Stack.hasSheafify_associatedTopology_siteKind B S hS r hr .etale
   letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) :=
-      FibredSite.essentiallySmall_over B S hS r hr
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
-      (BigFppfOver.associatedTopology B S hS r .etale))
+      Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_over B S hS r hr
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r .etale))
   (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _) (Stacks.SheafOfModules.pushforwardSheafTensorIso_hom_naturality
-      (SmallEtale.topology B S hS U.obj) (BigFppfOver.associatedTopology B S hS r .etale)
-      (etaleChartToFibred B S hS p eU f) (smallEtaleRingedSite B S hS U.obj U.property).O
-      (FibredSite.structureSheaf B S hS r hr .etale)
-      (etaleChartStructureHom B S hS p r hp hr eU f hf)
-      (isIso_etaleChartStructureHom_app B S hS p r hp hr eU f hf) φ ψ)).trans
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r .etale)
+      (Stacks.AlgebraicGeometry.Space.etaleChartToFibred B S hS p eU f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O
+      (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS r hr .etale)
+      (Stacks.AlgebraicGeometry.Space.etaleChartStructureHom B S hS p r hp hr eU f hf)
+      (Stacks.AlgebraicGeometry.Space.isIso_etaleChartStructureHom_app B S hS p r hp hr eU f hf) φ ψ)).trans
       ((Category.assoc _ _ _).trans
         ((congrArg (_ ≫ ·) (Stacks.SheafOfModules.sheafTensor_map_comp_tensorObjIso_inv
-          (smallEtaleRingedSite B S hS U.obj U.property).O
-          ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map φ)
-          ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map ψ))).trans
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O
+          ((Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map φ)
+          ((Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map ψ))).trans
           (Category.assoc _ _ _).symm)))
 
 end AlgebraicGeometry.Space
@@ -602,34 +602,34 @@ namespace AlgebraicGeometry.Stack
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The comparison map of sheaves of Stacks 06WC at an étale sheaf of modules is the comparison
 map of Stacks 0761: both are the sheafification-adjunct of the comparison map of presheaves. -/
-theorem sheafRestrictComparison_app_eq_restrictSheafPullbackComparison {x y : 𝒳} (φ : x ⟶ y)
-    (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B))) :
-    (sheafRestrictComparison B E h S hS p hp φ).app F =
-      restrictSheafPullbackComparison B E h S hS p hp φ F :=
-  (sheafRestrictComparison_app B E h S hS p hp φ F).trans
-    (restrictSheafPullbackComparison_eq B E h S hS p hp φ F).symm
+theorem _root_.Stacks.AlgebraicGeometry.Stack.sheafRestrictComparison_app_eq_restrictSheafPullbackComparison {x y : 𝒳} (φ : x ⟶ y)
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))) :
+    (Stacks.AlgebraicGeometry.Stack.sheafRestrictComparison B E h S hS p hp φ).app F =
+      Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ F :=
+  (Stacks.AlgebraicGeometry.Stack.sheafRestrictComparison_app B E h S hS p hp φ F).trans
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison_eq B E h S hS p hp φ F).symm
 
 /-- For an étale sheaf of `𝒪_𝒳`-modules, the flat base change property of Stacks 0762 in the
 reading of `LQCoh^fbc(𝒪_𝒳)` (the comparison map of presheaves is a local isomorphism) is the
 reading through the comparison map of sheaves (it is an isomorphism). -/
-theorem hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE
-    (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B))) :
-    HasSheafFlatBaseChangeProperty B E h S hS p hp (etaleTopology B)
-        (etaleTopology_le_topology B) F.val ↔
-      HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp F :=
-  (hasSheafFlatBaseChangeProperty_iff_isIso_sheafRestrictComparison B E h S hS p hp F).trans
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))) :
+    Stacks.AlgebraicGeometry.Stack.HasSheafFlatBaseChangeProperty B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F.val ↔
+      Stacks.AlgebraicGeometry.Stack.HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp F :=
+  (Stacks.AlgebraicGeometry.Stack.hasSheafFlatBaseChangeProperty_iff_isIso_sheafRestrictComparison B E h S hS p hp F).trans
     ⟨fun H _ _ φ hφ =>
-      sheafRestrictComparison_app_eq_restrictSheafPullbackComparison B E h S hS p hp φ F ▸ H φ hφ,
+      Stacks.AlgebraicGeometry.Stack.sheafRestrictComparison_app_eq_restrictSheafPullbackComparison B E h S hS p hp φ F ▸ H φ hφ,
      fun H _ _ φ hφ =>
-      (sheafRestrictComparison_app_eq_restrictSheafPullbackComparison B E h S hS p hp φ F).symm ▸
+      (Stacks.AlgebraicGeometry.Stack.sheafRestrictComparison_app_eq_restrictSheafPullbackComparison B E h S hS p hp φ F).symm ▸
         H φ hφ⟩
 
 end AlgebraicGeometry.Stack
@@ -638,37 +638,37 @@ namespace AlgebraicGeometry.FibredSite
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The agreement of the tensor products of Stacks 06WN (2) is natural.** The isomorphism
 `AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement`, between the fppf tensor product read for
 a coarser topology and the tensor product for that topology, commutes with the tensor products of
 two morphisms of quasi-coherent modules. -/
-theorem sheafTensorSiteAgreement_inv_naturality (τ : SiteKind)
-    {F F' G G' : quasicoherentModules.{u, v, w, u} B S hS p hp} (φ : F ⟶ F') (ψ : G ⟶ G') :
-    (((sheafTensor B S hS p hp τ).map ((toSiteModules B S hS p hp τ).map φ)).app
-          ((toSiteModules B S hS p hp τ).obj G) ≫
-        ((sheafTensor B S hS p hp τ).obj ((toSiteModules B S hS p hp τ).obj F')).map
-          ((toSiteModules B S hS p hp τ).map ψ)) ≫
-      (sheafTensorSiteAgreement B S hS p hp τ F' G').inv =
-    (sheafTensorSiteAgreement B S hS p hp τ F G).inv ≫
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement_inv_naturality (τ : Stacks.AlgebraicGeometry.SiteKind)
+    {F F' G G' : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, v, w, u} B S hS p hp} (φ : F ⟶ F') (ψ : G ⟶ G') :
+    (((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS p hp τ).map ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).map φ)).app
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj G) ≫
+        ((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS p hp τ).obj ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj F')).map
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).map ψ)) ≫
+      (Stacks.AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement B S hS p hp τ F' G').inv =
+    (Stacks.AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement B S hS p hp τ F G).inv ≫
       (Stacks.SheafOfModules.comparisonPushforward.{v, w, u, u}
-        (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
-        (ringStructureSheafCore B S hS p hp .fppf)).map
-        (((sheafTensor B S hS p hp .fppf).map φ.hom).app G.obj ≫
-          ((sheafTensor B S hS p hp .fppf).obj F'.obj).map ψ.hom) :=
-  letI := Stack.hasSheafify_associatedTopology_siteKind B S hS p hp τ
-  letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := essentiallySmall_over B S hS p hp
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
-      (BigFppfOver.associatedTopology B S hS p τ))
-  letI := Stack.hasSheafify_associatedTopology_siteKind B S hS p hp .fppf
-  letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := essentiallySmall_over B S hS p hp
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
-      (BigFppfOver.associatedTopology B S hS p .fppf))
+        (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS p τ)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)).map
+        (((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS p hp .fppf).map φ.hom).app G.obj ≫
+          ((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS p hp .fppf).obj F'.obj).map ψ.hom) :=
+  letI := Stacks.AlgebraicGeometry.Stack.hasSheafify_associatedTopology_siteKind B S hS p hp τ
+  letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_over B S hS p hp
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ))
+  letI := Stacks.AlgebraicGeometry.Stack.hasSheafify_associatedTopology_siteKind B S hS p hp .fppf
+  letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_over B S hS p hp
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf))
   Stacks.SheafOfModules.tensorLeftAgreement_inv_naturality
-    (BigFppfOver.associatedTopology_le_fppf B S hS p τ) (structureSheaf B S hS p hp .fppf)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS p τ) (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf)
     φ.hom ψ.hom _ _
 
 end AlgebraicGeometry.FibredSite
@@ -677,261 +677,261 @@ namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : AlgebraicStacks.{u, w} B S hS)
-  (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+  (U : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS U)
+  (f : Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
 
-attribute [local instance] Space.modulesMonoidalCategory
-  Space.quasicoherentSheavesMonoidalCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesMonoidalCategory
+  Stacks.AlgebraicGeometry.Space.quasicoherentSheavesMonoidalCategory
 
 /-- The tensor product of `Mod(𝒳_étale, 𝒪_𝒳)`: the sheafification of the objectwise tensor
 product, `AlgebraicGeometry.FibredSite.sheafTensor` for the étale topology. -/
-def etaleModulesTensor :
-    Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids ⥤
-      Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids ⥤
-        Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids :=
-  FibredSite.sheafTensor B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor :
+    Stacks.AlgebraicGeometry.Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids ⥤
+      Stacks.AlgebraicGeometry.Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids ⥤
+        Stacks.AlgebraicGeometry.Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids :=
+  Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale
 
 /-- The isomorphism `a(ℱ ⊗ 𝒢) ≅ a(ℱ) ⊗ a(𝒢)` of
 `AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso` for the functor `a` of
 Stacks 0GQS. -/
-abbrev spaceRestrictionTensorObjIso
-    (F G : Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) :
-    (spaceRestriction B S hS 𝒳 U hU f).obj (((etaleModulesTensor B S hS 𝒳).obj F).obj G) ≅
-      (spaceRestriction B S hS 𝒳 U hU f).obj F ⊗ (spaceRestriction B S hS 𝒳 U hU f).obj G :=
-  Space.etaleRestrictedModuleInverseImageTensorIso (U := ⟨U, hU⟩) B S hS
-    (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
-    (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso
+    (F G : Stacks.AlgebraicGeometry.Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) :
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f).obj (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).obj F).obj G) ≅
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f).obj F ⊗ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f).obj G :=
+  Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso (U := ⟨U, hU⟩) B S hS
+    (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
+    (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
-    (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F G
+    (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F G
 
 /-- The isomorphism `a(ℱ ⊗ 𝒢) ≅ a(ℱ) ⊗ a(𝒢)` is natural in both factors. -/
-theorem spaceRestrictionTensorObjIso_hom_naturality
-    {F F' G G' : Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso_hom_naturality
+    {F F' G G' : Stacks.AlgebraicGeometry.Space.inheritedEtaleModules.{u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids}
     (φ : F ⟶ F') (ψ : G ⟶ G') :
-    (spaceRestriction B S hS 𝒳 U hU f).map
-        (((etaleModulesTensor B S hS 𝒳).map φ).app G ≫
-          ((etaleModulesTensor B S hS 𝒳).obj F').map ψ) ≫
-      (spaceRestrictionTensorObjIso B S hS 𝒳 U hU f F' G').hom =
-    (spaceRestrictionTensorObjIso B S hS 𝒳 U hU f F G).hom ≫
-      ((spaceRestriction B S hS 𝒳 U hU f).map φ ⊗ₘ (spaceRestriction B S hS 𝒳 U hU f).map ψ) :=
-  Space.etaleRestrictedModuleInverseImageTensorIso_hom_naturality (U := ⟨U, hU⟩) B S hS
-    (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
-    (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f).map
+        (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).map φ).app G ≫
+          ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).obj F').map ψ) ≫
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso B S hS 𝒳 U hU f F' G').hom =
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso B S hS 𝒳 U hU f F G).hom ≫
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f).map φ ⊗ₘ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f).map ψ) :=
+  Stacks.AlgebraicGeometry.Space.etaleRestrictedModuleInverseImageTensorIso_hom_naturality (U := ⟨U, hU⟩) B S hS
+    (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
+    (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
-    (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) φ ψ
+    (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) φ ψ
 
 /-- **Stacks 0GQS (9) for `a`.** The functor `a : Mod(𝒳_étale, 𝒪_𝒳) ⥤ Mod(U_étale, 𝒪_U)`
 commutes with tensor products: as bifunctors, `a(ℱ ⊗ 𝒢) ≅ a(ℱ) ⊗ a(𝒢)`, the tensor product on
 the left being that of `Mod(𝒳_étale, 𝒪_𝒳)` and on the right that of `Mod(U_étale, 𝒪_U)`. -/
-def spaceRestrictionTensorIso :
-    etaleModulesTensor B S hS 𝒳 ⋙
-        (Functor.whiskeringRight _ _ _).obj (spaceRestriction B S hS 𝒳 U hU f) ≅
-      spaceRestriction B S hS 𝒳 U hU f ⋙ curriedTensor (Space.Modules.{u, u} B S hS U hU) ⋙
-        (Functor.whiskeringLeft _ _ _).obj (spaceRestriction B S hS 𝒳 U hU f) :=
-  MonoidalCategory.tensorBifunctorIsoMk _ _ (spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
-    (spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorIso :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳 ⋙
+        (Functor.whiskeringRight _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f) ≅
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f ⋙ curriedTensor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS U hU) ⋙
+        (Functor.whiskeringLeft _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f) :=
+  Stacks.CategoryTheory.MonoidalCategory.tensorBifunctorIsoMk _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
 
-theorem isLocallyQuasicoherent_etaleModulesTensor (F G : lqcohModules B S hS 𝒳) :
-    Stack.isLocallyQuasicoherent B (associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids (((etaleModulesTensor B S hS 𝒳).obj F.obj).obj G.obj) :=
-  Stack.isLocallyQuasicoherent_tensorSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-    (associatedBigEtaleSite B) rfl F.obj G.obj F.property G.property
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyQuasicoherent_etaleModulesTensor (F G : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohModules B S hS 𝒳) :
+    Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p
+      𝒳.val.isFiberedInGroupoids (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).obj F.obj).obj G.obj) :=
+  Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_tensorSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl F.obj G.obj F.property G.property
 
 /-- The tensor product of `LQCoh(𝒪_𝒳)`: the tensor product of `Mod(𝒳_étale, 𝒪_𝒳)`, which
 keeps local quasi-coherence by Stacks 06WM (4)
 (`AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyQuasicoherent_etaleModulesTensor`). -/
-def lqcohTensor : lqcohModules B S hS 𝒳 ⥤ lqcohModules B S hS 𝒳 ⥤ lqcohModules B S hS 𝒳 :=
-  MonoidalCategory.liftBifunctor _ (etaleModulesTensor B S hS 𝒳)
-    fun F G hF hG => isLocallyQuasicoherent_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohTensor : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohModules B S hS 𝒳 ⥤ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohModules B S hS 𝒳 ⥤ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohModules B S hS 𝒳 :=
+  Stacks.CategoryTheory.MonoidalCategory.liftBifunctor _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳)
+    fun F G hF hG => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyQuasicoherent_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩
 
 /-- **Stacks 0GQS (9) for `b`.** The functor `b : LQCoh(𝒪_𝒳) ⥤ QCoh(U_étale, 𝒪_U)` commutes
 with tensor products: as bifunctors, `b(ℱ ⊗ 𝒢) ≅ b(ℱ) ⊗ b(𝒢)`, the tensor product on the left
 being that of `LQCoh(𝒪_𝒳)` (`AlgebraicGeometry.Stack.AlgebraicStacks.lqcohTensor`) and on the
 right that of `QCoh(U_étale, 𝒪_U)`. -/
-def lqcohSpaceRestrictionTensorIso :
-    lqcohTensor B S hS 𝒳 ⋙
-        (Functor.whiskeringRight _ _ _).obj (lqcohSpaceRestriction B S hS 𝒳 U hU f) ≅
-      lqcohSpaceRestriction B S hS 𝒳 U hU f ⋙
-        curriedTensor (Space.QuasicoherentSheaves.{u, u} B S hS U hU) ⋙
-        (Functor.whiskeringLeft _ _ _).obj (lqcohSpaceRestriction B S hS 𝒳 U hU f) :=
-  MonoidalCategory.liftTensorBifunctorIso _ _ (etaleModulesTensor B S hS 𝒳)
-    (fun F G hF hG => isLocallyQuasicoherent_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩)
-    (spaceRestriction B S hS 𝒳 U hU f)
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSpaceRestrictionTensorIso :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohTensor B S hS 𝒳 ⋙
+        (Functor.whiskeringRight _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSpaceRestriction B S hS 𝒳 U hU f) ≅
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSpaceRestriction B S hS 𝒳 U hU f ⋙
+        curriedTensor (Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, u} B S hS U hU) ⋙
+        (Functor.whiskeringLeft _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSpaceRestriction B S hS 𝒳 U hU f) :=
+  Stacks.CategoryTheory.MonoidalCategory.liftTensorBifunctorIso _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳)
+    (fun F G hF hG => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyQuasicoherent_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f)
     (fun F hF =>
-      Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
-        B (associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
-        (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
-        (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
+      Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
+        B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
+        (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
+        (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
         𝒳.val.isFiberedInGroupoids
-        (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F hF)
-    (spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
-    (spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
+        (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (Stacks.AlgebraicGeometry.BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F hF)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
 
 /-! ### The functor `c` -/
 
 /-- **`LQCoh^fbc(𝒪_𝒳)` is closed under the tensor product of `Mod(𝒳_étale, 𝒪_𝒳)`** (Stacks 0771):
 local quasi-coherence is kept by Stacks 06WM (4), and the flat base change property by
 Stacks 0764 (5) (`AlgebraicGeometry.Stack.hasFlatBaseChangePropertySheaf_tensor`). -/
-theorem lqcohSheafFbcEtaleModules_etaleModulesTensor (F G : lqcohFbcModules B S hS 𝒳) :
-    lqcohSheafFbcEtaleModules.{u, w, u} B (associatedBigEtaleSite B) rfl S hS 𝒳
-      (((etaleModulesTensor B S hS 𝒳).obj F.obj).obj G.obj) :=
-  ⟨isLocallyQuasicoherent_etaleModulesTensor B S hS 𝒳 ⟨F.obj, F.property.1⟩ ⟨G.obj, G.property.1⟩,
-    (Stack.hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE B
-      (associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _).2
-      (Stack.hasFlatBaseChangePropertySheaf_tensor B (associatedBigEtaleSite B) rfl S hS
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSheafFbcEtaleModules_etaleModulesTensor (F G : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcModules B S hS 𝒳) :
+    Stacks.AlgebraicGeometry.Stack.lqcohSheafFbcEtaleModules.{u, w, u} B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS 𝒳
+      (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).obj F.obj).obj G.obj) :=
+  ⟨Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyQuasicoherent_etaleModulesTensor B S hS 𝒳 ⟨F.obj, F.property.1⟩ ⟨G.obj, G.property.1⟩,
+    (Stacks.AlgebraicGeometry.Stack.hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE B
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _).2
+      (Stacks.AlgebraicGeometry.Stack.hasFlatBaseChangePropertySheaf_tensor B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS
         𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F.obj G.obj
-        ((Stack.hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE B
-          (associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+        ((Stacks.AlgebraicGeometry.Stack.hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE B
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           F.obj).1 F.property.2)
-        ((Stack.hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE B
-          (associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+        ((Stacks.AlgebraicGeometry.Stack.hasSheafFlatBaseChangeProperty_iff_hasFlatBaseChangePropertySheafUnivLE B
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           G.obj).1 G.property.2))⟩
 
 /-- The tensor product of `LQCoh^fbc(𝒪_𝒳)`: the tensor product of `Mod(𝒳_étale, 𝒪_𝒳)`, which
 keeps `LQCoh^fbc(𝒪_𝒳)`
 (`AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSheafFbcEtaleModules_etaleModulesTensor`). -/
-def lqcohFbcTensor :
-    lqcohFbcModules B S hS 𝒳 ⥤ lqcohFbcModules B S hS 𝒳 ⥤ lqcohFbcModules B S hS 𝒳 :=
-  MonoidalCategory.liftBifunctor _ (etaleModulesTensor B S hS 𝒳)
-    fun F G hF hG => lqcohSheafFbcEtaleModules_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcTensor :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcModules B S hS 𝒳 ⥤ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcModules B S hS 𝒳 ⥤ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcModules B S hS 𝒳 :=
+  Stacks.CategoryTheory.MonoidalCategory.liftBifunctor _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳)
+    fun F G hF hG => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSheafFbcEtaleModules_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩
 
 /-- **Stacks 0GQS (9) for `c`.** The functor `c : LQCoh^fbc(𝒪_𝒳) ⥤ QCoh(U_étale, 𝒪_U)`
 commutes with tensor products: as bifunctors, `c(ℱ ⊗ 𝒢) ≅ c(ℱ) ⊗ c(𝒢)`, the tensor product on
 the left being that of `LQCoh^fbc(𝒪_𝒳)`
 (`AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcTensor`) and on the right that of
 `QCoh(U_étale, 𝒪_U)`. -/
-def lqcohFbcSpaceRestrictionTensorIso :
-    lqcohFbcTensor B S hS 𝒳 ⋙
-        (Functor.whiskeringRight _ _ _).obj (lqcohFbcSpaceRestriction B S hS 𝒳 U hU f) ≅
-      lqcohFbcSpaceRestriction B S hS 𝒳 U hU f ⋙
-        curriedTensor (Space.QuasicoherentSheaves.{u, u} B S hS U hU) ⋙
-        (Functor.whiskeringLeft _ _ _).obj (lqcohFbcSpaceRestriction B S hS 𝒳 U hU f) :=
-  MonoidalCategory.liftTensorBifunctorIso _ _ (etaleModulesTensor B S hS 𝒳)
-    (fun F G hF hG => lqcohSheafFbcEtaleModules_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩)
-    (spaceRestriction B S hS 𝒳 U hU f)
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcSpaceRestrictionTensorIso :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcTensor B S hS 𝒳 ⋙
+        (Functor.whiskeringRight _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcSpaceRestriction B S hS 𝒳 U hU f) ≅
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcSpaceRestriction B S hS 𝒳 U hU f ⋙
+        curriedTensor (Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, u} B S hS U hU) ⋙
+        (Functor.whiskeringLeft _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohFbcSpaceRestriction B S hS 𝒳 U hU f) :=
+  Stacks.CategoryTheory.MonoidalCategory.liftTensorBifunctorIso _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳)
+    (fun F G hF hG => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohSheafFbcEtaleModules_etaleModulesTensor B S hS 𝒳 ⟨F, hF⟩ ⟨G, hG⟩)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f)
     (fun F hF =>
-      Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
-        B (associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
-        (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
-        (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
+      Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
+        B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
+        (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
+        (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
         𝒳.val.isFiberedInGroupoids
-        (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F hF.1)
-    (spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
-    (spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
+        (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (Stacks.AlgebraicGeometry.BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F hF.1)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
 
 /-! ### The functor `d` -/
 
 section QCoh
 
-attribute [local instance] hasSheafCompose_forget_ringCat
-  hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
-  FlatFppf.hasSheafify_addCommGrpCat FlatFppf.wEqualsLocallyBijective_addCommGrpCat
-  FlatFppf.hasSheafify_fppf_addCommGrpCat FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
-  FlatFppf.hasSheafify_associatedTopology_ab
-  FlatFppf.wEqualsLocallyBijective_fppfTopology_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasSheafCompose_forget_ringCat
+  Stacks.AlgebraicGeometry.hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_addCommGrpCat Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_addCommGrpCat
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_fppf_addCommGrpCat Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_associatedTopology_ab
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 
-attribute [local instance] quasicoherentModulesMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModulesMonoidal
 
 /-- The tensor product in `QCoh(𝒪_𝒳)` of two morphisms is the tensor product sheaf of the two
 morphisms, `AlgebraicGeometry.FibredSite.sheafTensor` for the fppf topology. -/
-theorem quasicoherentModules_tensorHom_hom {F F' G G' : quasicoherentModules B S hS 𝒳}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules_tensorHom_hom {F F' G G' : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳}
     (φ : F ⟶ F') (ψ : G ⟶ G') :
     (φ ⊗ₘ ψ).hom =
-      ((FibredSite.sheafTensor B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).map
+      ((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).map
           φ.hom).app G.obj ≫
-        ((FibredSite.sheafTensor B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj
+        ((Stacks.AlgebraicGeometry.FibredSite.sheafTensor B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj
           F'.obj).map ψ.hom :=
   Stacks.SheafOfModules.Strict.tensorHom_eq_tensorSheafBifunctor_map
-    (FlatFppf.fppfRingedTopos B S hS 𝒳).O φ.hom ψ.hom
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfRingedTopos B S hS 𝒳).O φ.hom ψ.hom
 
 /-- The reading on the étale site of the tensor product of `QCoh(𝒪_𝒳)` is the tensor product of
 `Mod(𝒳_étale, 𝒪_𝒳)` of the readings: Stacks 06WN (2),
 `AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement`. -/
-def qcohToSiteTensorIso (X Y : quasicoherentModules B S hS 𝒳) :
-    (FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso (X Y : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳) :
+    (Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj
         (X ⊗ Y) ≅
-      ((etaleModulesTensor B S hS 𝒳).obj
-        ((FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj X)).obj
-        ((FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj Y) :=
-  FibredSite.sheafTensorSiteAgreement B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale X Y
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).obj
+        ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj X)).obj
+        ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj Y) :=
+  Stacks.AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale X Y
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso` is natural in both factors. -/
-theorem qcohToSiteTensorIso_inv_naturality {F F' G G' : quasicoherentModules B S hS 𝒳}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso_inv_naturality {F F' G G' : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳}
     (φ : F ⟶ F') (ψ : G ⟶ G') :
-    (((etaleModulesTensor B S hS 𝒳).map
-          ((FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).map
+    (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).map
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).map
             φ)).app
-          ((FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj
             G) ≫
-        ((etaleModulesTensor B S hS 𝒳).obj
-          ((FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj
+        ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳).obj
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).obj
             F')).map
-          ((FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).map
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).map
             ψ)) ≫
-      (qcohToSiteTensorIso B S hS 𝒳 F' G').inv =
-    (qcohToSiteTensorIso B S hS 𝒳 F G).inv ≫
-      (FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).map
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso B S hS 𝒳 F' G').inv =
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso B S hS 𝒳 F G).inv ≫
+      (Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale).map
         (φ ⊗ₘ ψ) :=
-  (FibredSite.sheafTensorSiteAgreement_inv_naturality B S hS 𝒳.val.val.p
+  (Stacks.AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement_inv_naturality B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .etale φ ψ).trans
-    (congrArg (fun k => (qcohToSiteTensorIso B S hS 𝒳 F G).inv ≫
+    (congrArg (fun k => (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso B S hS 𝒳 F G).inv ≫
       (Stacks.SheafOfModules.comparisonPushforward.{u + 1, u, u, u}
-        (BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale)
-        (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-          .fppf)).map k) (quasicoherentModules_tensorHom_hom B S hS 𝒳 φ ψ).symm)
+        (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+          .fppf)).map k) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules_tensorHom_hom B S hS 𝒳 φ ψ).symm)
 
 /-- The isomorphism of bifunctors of
 `AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestrictionTensorIso`, for the functor `d`
 spelled as in `AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction_eq_lift`. -/
-def qcohSpaceRestrictionLiftTensorIso :=
-  MonoidalCategory.liftCompTensorBifunctorIso _ _ (etaleModulesTensor B S hS 𝒳)
-    (spaceRestriction B S hS 𝒳 U hU f)
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestrictionLiftTensorIso :=
+  Stacks.CategoryTheory.MonoidalCategory.liftCompTensorBifunctorIso _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.etaleModulesTensor B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f)
     (fun F hF =>
-      Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
-        B (associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
-        (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
-        (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
+      Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
+        B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
+        (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
+        (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
         𝒳.val.isFiberedInGroupoids
-        (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F hF)
-    (spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
-    (spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
-    (FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale)
-    (fun X => Stack.isLocallyQuasicoherent_toSiteModules_etale B (associatedBigEtaleSite B) rfl
+        (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (Stacks.AlgebraicGeometry.BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F hF)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso B S hS 𝒳 U hU f)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestrictionTensorObjIso_hom_naturality B S hS 𝒳 U hU f)
+    (Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale)
+    (fun X => Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_toSiteModules_etale B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl
       S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids X)
-    (qcohToSiteTensorIso B S hS 𝒳) (qcohToSiteTensorIso_inv_naturality B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohToSiteTensorIso_inv_naturality B S hS 𝒳)
 
 /-- The functor `d` is the restriction of `a` along the reading on the étale site, with both
 inclusions into full subcategories spelled as lifts. -/
-theorem qcohSpaceRestriction_eq_lift :
-    qcohSpaceRestriction B S hS 𝒳 U hU f =
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction_eq_lift :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction B S hS 𝒳 U hU f =
       (ObjectProperty.lift _
-        (FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale)
-        (fun X => Stack.isLocallyQuasicoherent_toSiteModules_etale B (associatedBigEtaleSite B)
+        (Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale)
+        (fun X => Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_toSiteModules_etale B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
           rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids X) :
-        quasicoherentModules B S hS 𝒳 ⥤ lqcohModules B S hS 𝒳) ⋙
-      (ObjectProperty.lift _ (lqcohInclusion B S hS 𝒳 ⋙ spaceRestriction B S hS 𝒳 U hU f)
+        Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳 ⥤ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohModules B S hS 𝒳) ⋙
+      (ObjectProperty.lift _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohInclusion B S hS 𝒳 ⋙ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.spaceRestriction B S hS 𝒳 U hU f)
         (fun F =>
-          Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
-          B (associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
-          (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
-          (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
+          Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_isLocallyQuasicoherent
+          B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS (U := ⟨U, hU⟩)
+          (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
+          (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
           𝒳.val.isFiberedInGroupoids
-          (StacksRepresentableCFG.EquivalenceOver.refl _)
-          (CatFiberedInGroupoids.homFunctor f.hom)
-          (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F.obj F.property) :
-        lqcohModules B S hS 𝒳 ⥤ Space.QuasicoherentSheaves.{u, u} B S hS U hU) :=
+          (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (Stacks.AlgebraicGeometry.BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F.obj F.property) :
+        Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.lqcohModules B S hS 𝒳 ⥤ Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, u} B S hS U hU) :=
   rfl
 
 /-- **Stacks 0GQS (9) for `d`.** The functor `d : QCoh(𝒪_𝒳) ⥤ QCoh(U_étale, 𝒪_U)` commutes with
@@ -943,14 +943,14 @@ The tensor product of `QCoh(𝒪_𝒳)` is formed on the fppf site, and its read
 is the tensor product of `Mod(𝒳_étale, 𝒪_𝒳)` of the readings, naturally, by Stacks 06WN (2)
 (`AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement` and
 `AlgebraicGeometry.FibredSite.sheafTensorSiteAgreement_inv_naturality`); then `d` is `a`. -/
-def qcohSpaceRestrictionTensorIso :
-    curriedTensor (quasicoherentModules B S hS 𝒳) ⋙
-        (Functor.whiskeringRight _ _ _).obj (qcohSpaceRestriction B S hS 𝒳 U hU f) ≅
-      qcohSpaceRestriction B S hS 𝒳 U hU f ⋙
-        curriedTensor (Space.QuasicoherentSheaves.{u, u} B S hS U hU) ⋙
-        (Functor.whiskeringLeft _ _ _).obj (qcohSpaceRestriction B S hS 𝒳 U hU f) := by
-  rw [qcohSpaceRestriction_eq_lift]
-  exact qcohSpaceRestrictionLiftTensorIso B S hS 𝒳 U hU f
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestrictionTensorIso :
+    curriedTensor (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳) ⋙
+        (Functor.whiskeringRight _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction B S hS 𝒳 U hU f) ≅
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction B S hS 𝒳 U hU f ⋙
+        curriedTensor (Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, u} B S hS U hU) ⋙
+        (Functor.whiskeringLeft _ _ _).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction B S hS 𝒳 U hU f) := by
+  rw [Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction_eq_lift]
+  exact Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestrictionLiftTensorIso B S hS 𝒳 U hU f
 
 end QCoh
 

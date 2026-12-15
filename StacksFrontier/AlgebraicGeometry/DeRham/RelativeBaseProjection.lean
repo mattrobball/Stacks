@@ -51,9 +51,9 @@ namespace AlgebraicGeometry.RingedSpace
 `j : W ⟶ S` into (the space of) a ringed space `(S, 𝒪_S)`, the morphism
 `(Z, (i ∘ j)^{-1}𝒪_S) ⟶ (W, j^{-1}𝒪_S)` of `inverseImageMap` is the one of
 `inverseImageCompProjection`. -/
-theorem inverseImageMap_eq_inverseImageCompProjection (S : RingedSpace.{u, u}) {Z W : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap_eq_inverseImageCompProjection (S : RingedSpace.{u, u}) {Z W : TopCat.{u}}
     (i : Z ⟶ W) (j : W ⟶ S.carrier) :
-    inverseImageMap S i j = inverseImageCompProjection S j i :=
+    Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap S i j = Stacks.AlgebraicGeometry.RingedSpace.inverseImageCompProjection S j i :=
   rfl
 
 end AlgebraicGeometry.RingedSpace
@@ -75,13 +75,13 @@ theorem relativeBase_eq_relativeInverseImageProjection :
 /-- The inverse image of modules along `relativeBase` is the one along
 `relativeInverseImageProjection`, i.e. `relativeInverseImage`. -/
 theorem pullback_relativeBase_eq :
-    _root_.pullback (relativeBase f g) = relativeInverseImage f g :=
+    pullback (relativeBase f g) = relativeInverseImage f g :=
   rfl
 
 /-- The direct image of modules along `relativeBase` is the one along
 `relativeInverseImageProjection`, i.e. `relativeInverseImagePushforward`. -/
 theorem pushforward_relativeBase_eq :
-    _root_.pushforward (relativeBase f g) = relativeInverseImagePushforward f g :=
+    pushforward (relativeBase f g) = relativeInverseImagePushforward f g :=
   rfl
 
 /-- **The triangle over `S`** for `relativeBase`: pushing forward to `(Y, g^{-1}𝒪_S)` and then

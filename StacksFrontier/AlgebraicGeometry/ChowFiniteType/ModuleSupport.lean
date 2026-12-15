@@ -80,34 +80,36 @@ object `i` together with a morphism `i ⟶ i₀`, as in the rest of this family.
 * [Stacks Project, Tag 081G](https://stacks.math.columbia.edu/tag/081G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Any two closed subscheme structures on the same closed subset of `X` are simultaneously
 proper over the base. -/
 @[ega "II 5.4.10" "more general"]
-private theorem isProper_subschemeι_of_support_eq {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (I J : X.IdealSheafData) (h : I.support = J.support)
-    (hI : IsProper (I.subschemeι ≫ f)) : IsProper (J.subschemeι ≫ f) :=
+private theorem isProper_subschemeι_of_support_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (I J : X.IdealSheafData) (h : I.support = J.support)
+    (hI : AlgebraicGeometry.IsProper (I.subschemeι ≫ f)) : AlgebraicGeometry.IsProper (J.subschemeι ≫ f) :=
   (exists_isProper_iff_forall_isProper f I.support).1 ⟨I, rfl, hI⟩ J h.symm
 
 section Support
 
-variable {X Y : Scheme.{u}} (p : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- The scheme-theoretic support of a pullback and the inverse image of the scheme-theoretic
 support are two closed subscheme structures on the same closed subset. -/
 private theorem support_schemeTheoreticSupport_pullback :
-    (Scheme.Modules.schemeTheoreticSupport ((Scheme.Modules.pullback p).obj F)).support =
+    (Scheme.Modules.schemeTheoreticSupport ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F)).support =
       ((Scheme.Modules.schemeTheoreticSupport F).comap p).support := by
   refine Closeds.ext ?_
   rw [← Scheme.Modules.supp_eq_support_schemeTheoreticSupport,
-    SheafOfModules.supp_pullback, Scheme.IdealSheafData.support_comap,
+    SheafOfModules.supp_pullback, AlgebraicGeometry.Scheme.IdealSheafData.support_comap,
     Scheme.Modules.supp_eq_support_schemeTheoreticSupport]
   rfl
 
@@ -115,7 +117,7 @@ end Support
 
 section Bridge
 
-variable {S T : Scheme.{u}} (p : T ⟶ S) {X₀ Y₀ : Over S} (f₀ : X₀ ⟶ Y₀)
+variable {S T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ S) {X₀ Y₀ : Over S} (f₀ : X₀ ⟶ Y₀)
   (I : X₀.left.IdealSheafData)
 
 /-- A closed subscheme of `X₀`, viewed as a scheme over `S`. -/
@@ -145,12 +147,12 @@ private theorem comapPullbackIso_hom_comp :
         (I.comap (pullback.fst X₀.hom p)).subschemeι ≫ pullback.fst X₀.hom p := by
     rw [comapPullbackIso, Iso.trans_hom, Iso.trans_hom, Category.assoc, Category.assoc,
       pullbackRightPullbackFstIso_hom_fst_assoc, pullbackSymmetry_hom_comp_fst_assoc,
-      ← pullback.condition, Scheme.IdealSheafData.comapIso_hom_fst_assoc]
+      ← pullback.condition, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst_assoc]
   have hsnd : (comapPullbackIso p I).hom ≫ pullback.snd (I.subschemeι ≫ X₀.hom) p =
       (I.comap (pullback.fst X₀.hom p)).subschemeι ≫ pullback.snd X₀.hom p := by
     rw [comapPullbackIso, Iso.trans_hom, Iso.trans_hom, Category.assoc, Category.assoc,
       pullbackRightPullbackFstIso_hom_snd, pullbackSymmetry_hom_comp_snd_assoc,
-      Scheme.IdealSheafData.comapIso_hom_fst_assoc]
+      AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst_assoc]
   apply pullback.hom_ext
   · rw [Category.assoc, overPullback_map_left_fst, Category.assoc, overPullback_map_left_fst]
     change (comapPullbackIso p I).hom ≫
@@ -165,16 +167,16 @@ of `F₀` is properness of the scheme-theoretic support of the base change of `F
 closed subscheme structures on the same closed subset. -/
 private theorem isProper_overPullback_closedHom_iff
     (F₀ : X₀.left.Modules) [F₀.IsQuasicoherent] [F₀.IsFiniteType]
-    [LocallyOfFiniteType f₀.left] :
-    IsProper ((Over.pullback p).map
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] :
+    AlgebraicGeometry.IsProper ((Over.pullback p).map
         (closedHom f₀ (Scheme.Modules.schemeTheoreticSupport F₀))).left ↔
-      IsProper ((Scheme.Modules.schemeTheoreticSupport
-          ((Scheme.Modules.pullback (pullback.fst X₀.hom p)).obj F₀)).subschemeι ≫
+      AlgebraicGeometry.IsProper ((Scheme.Modules.schemeTheoreticSupport
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X₀.hom p)).obj F₀)).subschemeι ≫
           ((Over.pullback p).map f₀).left) := by
-  have : LocallyOfFiniteType ((Over.pullback p).map f₀).left :=
-    MorphismProperty.overPullbackMap (P := @LocallyOfFiniteType) p f₀ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType ((Over.pullback p).map f₀).left :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFiniteType) p f₀ inferInstance
   have hsupp := support_schemeTheoreticSupport_pullback (pullback.fst X₀.hom p) F₀
-  rw [← MorphismProperty.cancel_left_of_respectsIso (P := @IsProper)
+  rw [← MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsProper)
     (comapPullbackIso p (Scheme.Modules.schemeTheoreticSupport F₀)).hom _,
     comapPullbackIso_hom_comp]
   exact ⟨isProper_subschemeι_of_support_eq _ _ _ hsupp.symm,
@@ -185,7 +187,7 @@ end Bridge
 section Descent
 
 variable {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
   (c : Cone D) (i₀ : I)
 
 /-- **Stacks 081F.** Assumptions and notation as in Situation 081D: `D` is a cofiltered inverse
@@ -204,37 +206,37 @@ theorem exists_isProper_baseChange_of_isLimit
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left]
-    [IsProper ((Over.pullback (c.π.app i₀)).map f₀).left] :
-    ∃ (i : I) (hi : i ⟶ i₀), IsProper ((Over.pullback (D.map hi)).map f₀).left := by
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left]
+    [AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).map f₀).left] :
+    ∃ (i : I) (hi : i ⟶ i₀), AlgebraicGeometry.IsProper ((Over.pullback (D.map hi)).map f₀).left := by
   obtain ⟨i₁, h₁, hsep₁⟩ := exists_isSeparated_baseChange_of_isLimit D c i₀ X₀ Y₀ f₀ hc
   let X₁ := (Over.pullback (D.map h₁)).obj X₀
   let Y₁ := (Over.pullback (D.map h₁)).obj Y₀
   let f₁ : X₁ ⟶ Y₁ := (Over.pullback (D.map h₁)).map f₀
-  have : IsSeparated f₁.left := hsep₁
+  have : AlgebraicGeometry.IsSeparated f₁.left := hsep₁
   have : CompactSpace (D.obj i₁) :=
-    QuasiCompact.compactSpace_of_compactSpace (D.map h₁)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (D.map h₁)
   have : QuasiSeparatedSpace (D.obj i₁) :=
-    quasiSeparatedSpace_of_quasiSeparated (D.map h₁)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (D.map h₁)
   have : CompactSpace X₁.left :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst X₀.hom (D.map h₁))
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst X₀.hom (D.map h₁))
   have : QuasiSeparatedSpace X₁.left :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst X₀.hom (D.map h₁))
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst X₀.hom (D.map h₁))
   have : CompactSpace Y₁.left :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst Y₀.hom (D.map h₁))
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst Y₀.hom (D.map h₁))
   have : QuasiSeparatedSpace Y₁.left :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst Y₀.hom (D.map h₁))
-  have : LocallyOfFiniteType f₁.left :=
-    MorphismProperty.overPullbackMap (P := @LocallyOfFiniteType) (D.map h₁) f₀ inferInstance
-  have : IsProper ((Over.pullback (c.π.app i₁)).map f₁).left := by
-    apply (overPullback_map_comp_iff (@IsProper) (D.map h₁) (c.π.app i₁) f₀).mp
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst Y₀.hom (D.map h₁))
+  have : AlgebraicGeometry.LocallyOfFiniteType f₁.left :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFiniteType) (D.map h₁) f₀ inferInstance
+  have : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₁)).map f₁).left := by
+    apply (overPullback_map_comp_iff (@AlgebraicGeometry.IsProper) (D.map h₁) (c.π.app i₁) f₀).mp
     rw [c.w h₁]
     infer_instance
   obtain ⟨i, h, hp⟩ := exists_isProper_baseChange_of_isLimit_of_isOneAffineOpenStep
     Scheme.FiniteTypeApproximation.isOneAffineOpenStep D c hc i₁ X₁ Y₁ f₁
   refine ⟨i, h ≫ h₁, ?_⟩
   rw [D.map_comp]
-  exact (overPullback_map_comp_iff (@IsProper) (D.map h₁) (D.map h) f₀).mpr hp
+  exact (overPullback_map_comp_iff (@AlgebraicGeometry.IsProper) (D.map h₁) (D.map h) f₀).mpr hp
 
 /-- **Stacks 081G.** Assumptions and notation as in Situation 081D, and let `F₀` be a
 quasi-coherent `O_{X₀}`-module, with `F` and `F_i` its pullbacks to the base changes `X` and
@@ -252,25 +254,25 @@ theorem exists_isProper_schemeTheoreticSupport_baseChange_of_isLimit
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left] [F₀.IsQuasicoherent] [F₀.IsFiniteType]
-    (hlim : IsProper ((Scheme.Modules.schemeTheoreticSupport
-        ((Scheme.Modules.pullback (pullback.fst X₀.hom (c.π.app i₀))).obj F₀)).subschemeι ≫
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] [F₀.IsQuasicoherent] [F₀.IsFiniteType]
+    (hlim : AlgebraicGeometry.IsProper ((Scheme.Modules.schemeTheoreticSupport
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X₀.hom (c.π.app i₀))).obj F₀)).subschemeι ≫
         ((Over.pullback (c.π.app i₀)).map f₀).left)) :
-    ∃ (i : I) (hi : i ⟶ i₀), IsProper ((Scheme.Modules.schemeTheoreticSupport
-        ((Scheme.Modules.pullback (pullback.fst X₀.hom (D.map hi))).obj F₀)).subschemeι ≫
+    ∃ (i : I) (hi : i ⟶ i₀), AlgebraicGeometry.IsProper ((Scheme.Modules.schemeTheoreticSupport
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X₀.hom (D.map hi))).obj F₀)).subschemeι ≫
         ((Over.pullback (D.map hi)).map f₀).left) := by
   have : CompactSpace (closedOver (Scheme.Modules.schemeTheoreticSupport F₀)).left :=
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (Scheme.Modules.schemeTheoreticSupport F₀).subschemeι
   have : QuasiSeparatedSpace (closedOver (Scheme.Modules.schemeTheoreticSupport F₀)).left :=
-    quasiSeparatedSpace_of_quasiSeparated
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       (Scheme.Modules.schemeTheoreticSupport F₀).subschemeι
-  have : LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType
       (closedHom f₀ (Scheme.Modules.schemeTheoreticSupport F₀)).left := by
-    change LocallyOfFiniteType
+    change AlgebraicGeometry.LocallyOfFiniteType
       ((Scheme.Modules.schemeTheoreticSupport F₀).subschemeι ≫ f₀.left)
     infer_instance
-  have : IsProper ((Over.pullback (c.π.app i₀)).map
+  have : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).map
       (closedHom f₀ (Scheme.Modules.schemeTheoreticSupport F₀))).left :=
     (isProper_overPullback_closedHom_iff (c.π.app i₀) f₀ F₀).mpr hlim
   obtain ⟨i, hi, hp⟩ := exists_isProper_baseChange_of_isLimit D c i₀ hc
@@ -283,3 +285,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

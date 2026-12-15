@@ -486,7 +486,7 @@ end Composition
 section ExtensionByZero
 
 variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
-  (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The map `Rj_! ⟶ Rj_*` commutes with base change along a cartesian square of open
 immersions**, with the underived base change map as a variable `β` and the isomorphism
@@ -543,15 +543,15 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImageUnbounded_baseChange :
     (etaleModuleDerivedExtensionByZeroUnboundedBaseChangeIso.{u, r} Λ sq j).inv ≫
         Functor.whiskerLeft (etaleModuleInverseImage.{u, r} Λ g').mapDerivedCategory
           (etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ
-            (CompactificationOf.baseChangeImmersion sq j)) =
+            (AlgebraicGeometry.CompactificationOf.baseChangeImmersion sq j)) =
       Functor.whiskerRight
           (etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ j.immersion)
           (etaleModuleDerivedInverseImage.{u, r} Λ (pullback.fst j.toBase g)) ≫
         etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ j.immersion (pullback.fst j.toBase g) g'
-          (CompactificationOf.baseChangeImmersion sq j)
-          (CompactificationOf.baseChangeImmersion_fst sq j).symm :=
+          (AlgebraicGeometry.CompactificationOf.baseChangeImmersion sq j)
+          (AlgebraicGeometry.CompactificationOf.baseChangeImmersion_fst sq j).symm :=
   etaleModuleDerivedExtensionByZeroToDirectImageUnbounded_baseChange_of_isPullback Λ
-    (CompactificationOf.isPullback_baseChangeImmersion sq j) _ rfl _ rfl
+    (AlgebraicGeometry.CompactificationOf.isPullback_baseChangeImmersion sq j) _ rfl _ rfl
 
 end ExtensionByZero
 
@@ -573,7 +573,7 @@ as transformations of functors on `D(X_étale, Λ)`, `Rf'_!` being computed with
 `j`. -/
 @[stacks 0H6X "(2), on D(X_étale, Λ), Λ torsion"]
 theorem derivedLowerShriekUnboundedBaseChange_comp_toDirectImage (sq : IsPullback g' f' f g)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq j ≫
         Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
           (derivedLowerShriekUnboundedToDirectImage.{u, r} Λ f' (j.baseChange sq)) =
@@ -583,26 +583,26 @@ theorem derivedLowerShriekUnboundedBaseChange_comp_toDirectImage (sq : IsPullbac
   DerivedComparisonPaste.lowerShriekBaseChange_comp_toDirectImage_paste
     (etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ j.immersion)
     (etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ
-      (CompactificationOf.baseChangeImmersion sq j))
+      (AlgebraicGeometry.CompactificationOf.baseChangeImmersion sq j))
     (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ j.immersion j.toBase f
-      (CompactificationOf.immersion_toBase j).symm)
+      (AlgebraicGeometry.CompactificationOf.immersion_toBase j).symm)
     (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ
-      (CompactificationOf.baseChangeImmersion sq j) (pullback.snd j.toBase g) f'
-      (CompactificationOf.baseChangeImmersion_snd sq j).symm)
+      (AlgebraicGeometry.CompactificationOf.baseChangeImmersion sq j) (pullback.snd j.toBase g) f'
+      (AlgebraicGeometry.CompactificationOf.baseChangeImmersion_snd sq j).symm)
     (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ j.toBase g (pullback.fst j.toBase g)
       (pullback.snd j.toBase g) pullback.condition)
     (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ j.immersion (pullback.fst j.toBase g) g'
-      (CompactificationOf.baseChangeImmersion sq j)
-      (CompactificationOf.baseChangeImmersion_fst sq j).symm)
+      (AlgebraicGeometry.CompactificationOf.baseChangeImmersion sq j)
+      (AlgebraicGeometry.CompactificationOf.baseChangeImmersion_fst sq j).symm)
     (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ f g g' f' sq.w)
     (etaleModuleDerivedExtensionByZeroUnboundedBaseChangeIso.{u, r} Λ sq j)
     (derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq j) rfl
     (derivedLowerShriekUnboundedToDirectImage.{u, r} Λ f j) rfl
     (derivedLowerShriekUnboundedToDirectImage.{u, r} Λ f' (j.baseChange sq)) rfl
     (etaleModuleDerivedBaseChangeUnbounded_comp Λ j.immersion j.toBase f
-      (CompactificationOf.immersion_toBase j).symm (CompactificationOf.baseChangeImmersion sq j)
-      (pullback.snd j.toBase g) f' (CompactificationOf.baseChangeImmersion_snd sq j).symm g'
-      (pullback.fst j.toBase g) g (CompactificationOf.baseChangeImmersion_fst sq j).symm
+      (AlgebraicGeometry.CompactificationOf.immersion_toBase j).symm (AlgebraicGeometry.CompactificationOf.baseChangeImmersion sq j)
+      (pullback.snd j.toBase g) f' (AlgebraicGeometry.CompactificationOf.baseChangeImmersion_snd sq j).symm g'
+      (pullback.fst j.toBase g) g (AlgebraicGeometry.CompactificationOf.baseChangeImmersion_fst sq j).symm
       pullback.condition sq.w)
     (etaleModuleDerivedExtensionByZeroToDirectImageUnbounded_baseChange Λ sq j)
 

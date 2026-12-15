@@ -125,11 +125,13 @@ derived categories past placing a module in degree zero.
 * [The Stacks Project, Lemma 29.4.5 (01I9)](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u w
 
@@ -148,42 +150,45 @@ public def mapDerivedCategoryId (C : Type u) [Category.{v} C] [Abelian C]
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u d
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Restricting along an isomorphism `k` of schemes and then along its inverse is the identity on
 sheaves of modules. This is all that is needed of the fact that restriction along an isomorphism
 is an equivalence, and unlike the equivalence it carries no coherence obligation. -/
-public def restrictFunctorCompInvIso {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k] :
-    restrictFunctor k ⋙ restrictFunctor (inv k) ≅ 𝟭 Z.Modules :=
-  (restrictFunctorComp (inv k) k).symm ≪≫ restrictFunctorCongr (IsIso.inv_hom_id k) ≪≫
-    restrictFunctorId
+public def restrictFunctorCompInvIso {Y Z : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z) [IsIso k] :
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor k ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor (inv k) ≅ 𝟭 Z.Modules :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (inv k) k).symm ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (IsIso.inv_hom_id k) ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorId
 
 /-- **Pushforward along an isomorphism of schemes carries the structure sheaf to the structure
 sheaf.** Restriction along `k` sends `𝒪_Z` to `𝒪_Y` by
 `AlgebraicGeometry.Scheme.Modules.restrictUnitIso` and sends `k_*𝒪_Y` to `𝒪_Y` by
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso`, so the two agree after restricting
 along `k`; restricting further along `inv k` returns both to `Z`. -/
-public def pushforwardUnitIso {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k] :
-    (pushforward k).obj (SheafOfModules.unit Y.ringCatSheaf) ≅
+public def pushforwardUnitIso {Y Z : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z) [IsIso k] :
+    (AlgebraicGeometry.Scheme.Modules.pushforward k).obj (SheafOfModules.unit Y.ringCatSheaf) ≅
       SheafOfModules.unit Z.ringCatSheaf :=
   (restrictFunctorCompInvIso k).symm.app _ ≪≫
-    (restrictFunctor (inv k)).mapIso
-      ((restrictFunctorAdjCounitIso k).app _ ≪≫ (restrictUnitIso k).symm) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (inv k)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso k).app _ ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictUnitIso k).symm) ≪≫
     (restrictFunctorCompInvIso k).app _
 
 end Scheme.Modules
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **The structure sheaf of a scheme is a pseudo-coherent sheaf of modules.** Placed in degree
 zero it is a strictly perfect complex, being a retract of `𝒪_Z^{⊕1}` in the one degree where it
 is nonzero. -/
-public theorem isPseudoCoherent_singleFunctor_unit (Z : Scheme.{u}) :
+public theorem isPseudoCoherent_singleFunctor_unit (Z : AlgebraicGeometry.Scheme.{u}) :
     IsPseudoCoherent (X := Z.toRingedSpace)
       ((DerivedCategory.singleFunctor Z.Modules 0).obj (SheafOfModules.unit Z.ringCatSheaf)) :=
   ⟨(CochainComplex.singleFunctor Z.Modules 0).obj (structureModule Z.toRingedSpace),
@@ -196,7 +201,7 @@ public theorem isPseudoCoherent_singleFunctor_unit (Z : Scheme.{u}) :
 `m`-pseudo-coherence in each degree supplies a different representative in each; but Stacks 08CC
 part (2) makes *every* representative `m`-pseudo-coherent, so the canonical representative
 `DerivedCategory.Q.objPreimage E` serves for all degrees at once. -/
-public theorem isPseudoCoherent_iff_forall {X : RingedSpace.{u, u}}
+public theorem isPseudoCoherent_iff_forall {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} X)] (E : DerivedCategory (OXMod.{u, u} X)) :
     IsPseudoCoherent E ↔ ∀ m : ℤ, IsPseudoCoherentFrom E m := by
   refine ⟨fun ⟨K, hK, he⟩ m => ⟨K, hK m, he⟩, fun h =>
@@ -206,11 +211,11 @@ public theorem isPseudoCoherent_iff_forall {X : RingedSpace.{u, u}}
 
 /-- The side condition of Stacks 09VA at an isomorphism of schemes: the pushforward of the
 structure sheaf along an isomorphism is the structure sheaf, which is pseudo-coherent. -/
-public theorem isPseudoCoherent_singleFunctor_pushforward_unit {Y Z : Scheme.{u}} (k : Y ⟶ Z)
+public theorem isPseudoCoherent_singleFunctor_pushforward_unit {Y Z : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z)
     [IsIso k] :
     IsPseudoCoherent (X := Z.toRingedSpace)
       ((DerivedCategory.singleFunctor Z.Modules 0).obj
-        ((Scheme.Modules.pushforward k).obj (SheafOfModules.unit Y.ringCatSheaf))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).obj (SheafOfModules.unit Y.ringCatSheaf))) :=
   (isPseudoCoherent_singleFunctor_unit Z).of_iso
     ((DerivedCategory.singleFunctor Z.Modules 0).mapIso
       (Scheme.Modules.pushforwardUnitIso k)).symm
@@ -218,16 +223,17 @@ public theorem isPseudoCoherent_singleFunctor_pushforward_unit {Y Z : Scheme.{u}
 end RingedSpace
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Pushing forward along an isomorphism `k` of schemes and then along its inverse is the identity
 on derived categories. -/
-public def mapDerivedCategoryPushforwardInv {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k] :
-    (pushforward k).mapDerivedCategory ⋙ (pushforward (inv k)).mapDerivedCategory ≅
+public def mapDerivedCategoryPushforwardInv {Y Z : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z) [IsIso k] :
+    (AlgebraicGeometry.Scheme.Modules.pushforward k).mapDerivedCategory ⋙ (AlgebraicGeometry.Scheme.Modules.pushforward (inv k)).mapDerivedCategory ≅
       𝟭 (DerivedCategory Y.Modules) :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso
-      (pushforwardComp k (inv k) ≪≫ pushforwardCongr (IsIso.hom_inv_id k) ≪≫
-        pushforwardId Y) ≪≫
-    Functor.mapDerivedCategoryId Y.Modules
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp k (inv k) ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardCongr (IsIso.hom_inv_id k) ≪≫
+        AlgebraicGeometry.Scheme.Modules.pushforwardId Y) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryId Y.Modules
 
 /-- **Sheaf-level `m`-pseudo-coherence is unchanged by an isomorphism of schemes.** For `k` an
 isomorphism, an object of `D(𝒪_Y)` is `m`-pseudo-coherent if and only if `k_*` of it is.
@@ -236,10 +242,10 @@ Both directions are the *forward* half of Stacks 09VA
 (`AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFrom_pushforward_mapDerivedCategory`), applied
 to `k` and to its inverse; its side condition holds at an isomorphism by
 `AlgebraicGeometry.RingedSpace.isPseudoCoherent_singleFunctor_pushforward_unit`. -/
-public theorem isPseudoCoherentFrom_pushforward_isIso_iff {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k]
+public theorem isPseudoCoherentFrom_pushforward_isIso_iff {Y Z : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z) [IsIso k]
     (A : DerivedCategory Y.Modules) (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := Z.toRingedSpace)
-        ((pushforward k).mapDerivedCategory.obj A) m ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).mapDerivedCategory.obj A) m ↔
       RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace) A m := by
   refine ⟨fun h => ?_, fun h =>
     isPseudoCoherentFrom_pushforward_mapDerivedCategory k
@@ -249,7 +255,7 @@ public theorem isPseudoCoherentFrom_pushforward_isIso_iff {Y Z : Scheme.{u}} (k 
       ((mapDerivedCategoryPushforwardInv k).app A)
 
 /-- Sheaf-level `m`-pseudo-coherence is invariant under isomorphism, as an `Iff`. -/
-private theorem sheaf_isPseudoCoherentFrom_iff_of_iso {Z : Scheme.{u}}
+private theorem sheaf_isPseudoCoherentFrom_iff_of_iso {Z : AlgebraicGeometry.Scheme.{u}}
     {A B : DerivedCategory Z.Modules} (e : A ≅ B) (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := Z.toRingedSpace) A m ↔
       RingedSpace.IsPseudoCoherentFrom (X := Z.toRingedSpace) B m :=
@@ -260,13 +266,13 @@ through the instance that elaborated it. The equality cannot be used by `rw`, be
 condition's elaboration depends on the `IsClosedImmersion` instance and the rewrite motive is not
 type correct; it is used through
 `AlgebraicGeometry.Scheme.Modules.pushforwardCongr` instead. -/
-public theorem isPseudoCoherentFromAfterPushforward_congr {X Y : Scheme.{u}} {i i' : X ⟶ Y}
-    [IsClosedImmersion i] [IsClosedImmersion i'] (h : i = i') (E : DerivedCategory X.Modules)
+public theorem isPseudoCoherentFromAfterPushforward_congr {X Y : AlgebraicGeometry.Scheme.{u}} {i i' : X ⟶ Y}
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion i'] (h : i = i') (E : DerivedCategory X.Modules)
     (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward i E m ↔ IsPseudoCoherentFromAfterPushforward i' E m := by
   rw [isPseudoCoherentFromAfterPushforward_iff, isPseudoCoherentFromAfterPushforward_iff]
   exact sheaf_isPseudoCoherentFrom_iff_of_iso
-    ((Functor.mapDerivedCategoryCongr (pushforwardCongr h)).app E) m
+    ((CategoryTheory.Functor.mapDerivedCategoryCongr (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h)).app E) m
 
 /-- The local condition of Stacks 09UI only depends on the isomorphism class of the object, as an
 `Iff`.
@@ -277,7 +283,7 @@ name: that declaration's name has to be spelled in full, because
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` is an `abbrev` and
 resolving `h.of_iso` against a hypothesis of that type sends the elaborator through the unfolded
 existential, which exhausts the heartbeat budget. -/
-public theorem isPseudoCoherentFromAfterPushforward_iff_of_iso {X Y : Scheme.{u}} (i : X ⟶ Y)
+public theorem isPseudoCoherentFromAfterPushforward_iff_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
     {E E' : DerivedCategory X.Modules} (e : E ≅ E') (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward i E m ↔ IsPseudoCoherentFromAfterPushforward i E' m :=
   ⟨fun h => IsPseudoCoherentFromAfterPushforward.of_iso i h e,
@@ -285,8 +291,8 @@ public theorem isPseudoCoherentFromAfterPushforward_iff_of_iso {X Y : Scheme.{u}
 
 /-- Composing a closed immersion with an isomorphism of its target does not change the local
 condition of Stacks 09UI. -/
-public theorem isPseudoCoherentFromAfterPushforward_postcomp_isIso_iff {X Y Y' : Scheme.{u}}
-    (i : X ⟶ Y) [IsClosedImmersion i] (b : Y ⟶ Y') [IsIso b] (E : DerivedCategory X.Modules)
+public theorem isPseudoCoherentFromAfterPushforward_postcomp_isIso_iff {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (b : Y ⟶ Y') [IsIso b] (E : DerivedCategory X.Modules)
     (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward (i ≫ b) E m ↔
       IsPseudoCoherentFromAfterPushforward i E m := by
@@ -295,16 +301,17 @@ public theorem isPseudoCoherentFromAfterPushforward_postcomp_isIso_iff {X Y Y' :
 
 /-- Composing a closed immersion with an isomorphism of its source does not change the local
 condition of Stacks 09UI, once the object is carried across the isomorphism. -/
-public theorem isPseudoCoherentFromAfterPushforward_precomp_isIso_iff {X' X Y : Scheme.{u}}
-    (a : X' ⟶ X) [IsIso a] (i : X ⟶ Y) [IsClosedImmersion i] (E : DerivedCategory X'.Modules)
+public theorem isPseudoCoherentFromAfterPushforward_precomp_isIso_iff {X' X Y : AlgebraicGeometry.Scheme.{u}}
+    (a : X' ⟶ X) [IsIso a] (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (E : DerivedCategory X'.Modules)
     (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward (a ≫ i) E m ↔
-      IsPseudoCoherentFromAfterPushforward i ((pushforward a).mapDerivedCategory.obj E) m := by
+      IsPseudoCoherentFromAfterPushforward i ((AlgebraicGeometry.Scheme.Modules.pushforward a).mapDerivedCategory.obj E) m := by
   rw [isPseudoCoherentFromAfterPushforward_comp_iff, isPseudoCoherentFromAfterPushforward_iff]
 
 end Scheme.Modules
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **Stacks 08E7 for a module.** An `R`-module is `m`-pseudo-coherent exactly when the
 `𝒪_{Spec R}`-module it determines, placed in degree zero, is `m`-pseudo-coherent in the sheaf-level
@@ -315,8 +322,8 @@ zero, with `HomologicalComplex.singleMapHomologicalComplex` commuting `M ↦ M^~
 placement. -/
 public theorem isPseudoCoherentFrom_singleFunctor_tilde_iff {R : CommRingCat.{u}}
     (N : ModuleCat.{u} R) (m : ℤ) :
-    IsPseudoCoherentFrom (X := (Spec R).toRingedSpace)
-        ((DerivedCategory.singleFunctor (Spec R).Modules 0).obj ((tilde.functor R).obj N)) m ↔
+    IsPseudoCoherentFrom (X := (AlgebraicGeometry.Spec R).toRingedSpace)
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj ((AlgebraicGeometry.tilde.functor R).obj N)) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N) m := by
   have e₁ : DerivedCategory.Q.obj ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj N) ≅
@@ -324,11 +331,11 @@ public theorem isPseudoCoherentFrom_singleFunctor_tilde_iff {R : CommRingCat.{u}
     ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) 0).app N).symm
   have e₂ : DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex
         ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj N)) ≅
-      (DerivedCategory.singleFunctor (Spec R).Modules 0).obj ((tilde.functor R).obj N) :=
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj ((AlgebraicGeometry.tilde.functor R).obj N) :=
     DerivedCategory.Q.mapIso
-        ((HomologicalComplex.singleMapHomologicalComplex (tilde.functor R)
+        ((HomologicalComplex.singleMapHomologicalComplex (AlgebraicGeometry.tilde.functor R)
           (ComplexShape.up ℤ) 0).app N) ≪≫
-      ((DerivedCategory.singleFunctorIsoCompQ (Spec R).Modules 0).app _).symm
+      ((DerivedCategory.singleFunctorIsoCompQ (AlgebraicGeometry.Spec R).Modules 0).app _).symm
   exact ⟨fun h =>
       (Stacks.AffineTilde.isPseudoCoherentFrom_of_isPseudoCoherentFrom_tildeComplex _ m
         (h.of_iso e₂.symm)).ofIso e₁,
@@ -338,6 +345,7 @@ public theorem isPseudoCoherentFrom_singleFunctor_tilde_iff {R : CommRingCat.{u}
 end RingedSpace
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The crossing between the sheaf-level and the module-level local condition.** Let
 `φ : R ⟶ S` be a morphism of commutative rings whose spectrum is a closed immersion, and let `N`
@@ -349,18 +357,18 @@ Pushing `N^~` forward along `Spec φ` is the sheaf associated to the restriction
 `AlgebraicGeometry.pushforwardTildeIso` (Stacks 01I9); Stacks 08E7 then reads off the module-level
 condition. -/
 public theorem isPseudoCoherentFromAfterPushforward_specMap_tilde_iff {R S : CommRingCat.{u}}
-    (φ : R ⟶ S) [IsClosedImmersion (Spec.map φ)] (N : ModuleCat.{u} S) (m : ℤ) :
-    IsPseudoCoherentFromAfterPushforward (Spec.map φ)
-        ((DerivedCategory.singleFunctor (Spec S).Modules 0).obj ((tilde.functor S).obj N)) m ↔
+    (φ : R ⟶ S) [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)] (N : ModuleCat.{u} S) (m : ℤ) :
+    IsPseudoCoherentFromAfterPushforward (AlgebraicGeometry.Spec.map φ)
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec S).Modules 0).obj ((AlgebraicGeometry.tilde.functor S).obj N)) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           ((ModuleCat.restrictScalars φ.hom).obj N)) m := by
-  have e : (pushforward (Spec.map φ)).mapDerivedCategory.obj
-        ((DerivedCategory.singleFunctor (Spec S).Modules 0).obj ((tilde.functor S).obj N)) ≅
-      (DerivedCategory.singleFunctor (Spec R).Modules 0).obj
-        ((tilde.functor R).obj ((ModuleCat.restrictScalars φ.hom).obj N)) :=
-    ((pushforward (Spec.map φ)).mapDerivedCategorySingleFunctor 0).app _ ≪≫
-      (DerivedCategory.singleFunctor (Spec R).Modules 0).mapIso
+  have e : (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).mapDerivedCategory.obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec S).Modules 0).obj ((AlgebraicGeometry.tilde.functor S).obj N)) ≅
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj
+        ((AlgebraicGeometry.tilde.functor R).obj ((ModuleCat.restrictScalars φ.hom).obj N)) :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).mapDerivedCategorySingleFunctor 0).app _ ≪≫
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).mapIso
         ((pushforwardTildeIso R S φ).app N)
   rw [isPseudoCoherentFromAfterPushforward_iff,
     ← RingedSpace.isPseudoCoherentFrom_singleFunctor_tilde_iff]
@@ -377,10 +385,10 @@ definitionally equal and the application is checked at default transparency. Rew
 previous result instead exhausts the heartbeat budget, matching the written-out statement rather
 than constructing the term. -/
 public theorem isPseudoCoherentFromAfterPushforward_specMap_unit_iff {R S : CommRingCat.{u}}
-    (φ : R ⟶ S) [IsClosedImmersion (Spec.map φ)] (m : ℤ) :
-    IsPseudoCoherentFromAfterPushforward (Spec.map φ)
-        ((DerivedCategory.singleFunctor (Spec S).Modules 0).obj
-          (SheafOfModules.unit (Spec S).ringCatSheaf)) m ↔
+    (φ : R ⟶ S) [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)] (m : ℤ) :
+    IsPseudoCoherentFromAfterPushforward (AlgebraicGeometry.Spec.map φ)
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec S).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.Spec S).ringCatSheaf)) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S))) m :=
@@ -390,8 +398,8 @@ public theorem isPseudoCoherentFromAfterPushforward_specMap_unit_iff {R S : Comm
 Composing a closed immersion `i : X ⟶ Y` with an isomorphism `a : X' ⟶ X` of its source and an
 isomorphism `b : Y ⟶ Y'` of its target gives the same condition at the structure sheaf, because
 `a_*𝒪_{X'}` is `𝒪_X`. -/
-public theorem isPseudoCoherentFromAfterPushforward_conj_unit_iff {X' X Y Y' : Scheme.{u}}
-    (a : X' ⟶ X) [IsIso a] (i : X ⟶ Y) [IsClosedImmersion i] (b : Y ⟶ Y') [IsIso b] (m : ℤ) :
+public theorem isPseudoCoherentFromAfterPushforward_conj_unit_iff {X' X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (a : X' ⟶ X) [IsIso a] (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (b : Y ⟶ Y') [IsIso b] (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward (a ≫ i ≫ b)
         ((DerivedCategory.singleFunctor X'.Modules 0).obj
           (SheafOfModules.unit X'.ringCatSheaf)) m ↔
@@ -401,7 +409,7 @@ public theorem isPseudoCoherentFromAfterPushforward_conj_unit_iff {X' X Y Y' : S
   (isPseudoCoherentFromAfterPushforward_precomp_isIso_iff a (i ≫ b) _ m).trans
     ((isPseudoCoherentFromAfterPushforward_postcomp_isIso_iff i b _ m).trans
       (isPseudoCoherentFromAfterPushforward_iff_of_iso i
-        (((pushforward a).mapDerivedCategorySingleFunctor 0).app _ ≪≫
+        (((AlgebraicGeometry.Scheme.Modules.pushforward a).mapDerivedCategorySingleFunctor 0).app _ ≪≫
           (DerivedCategory.singleFunctor X.Modules 0).mapIso (pushforwardUnitIso a)) m))
 
 /-- **The local condition of Stacks 09UI at the structure sheaf of an affine scheme is
@@ -418,16 +426,16 @@ The proof conjugates `i` by `AlgebraicGeometry.Scheme.isoSpec` on both sides, wh
 `AlgebraicGeometry.Scheme.isoSpec_hom_naturality` turns it into `Spec` of its map on global
 sections, and applies
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFromAfterPushforward_specMap_unit_iff`. -/
-public theorem isPseudoCoherentFromAfterPushforward_unit_iff_of_isAffine {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (i : X ⟶ Y) [IsClosedImmersion i] (m : ℤ) :
+public theorem isPseudoCoherentFromAfterPushforward_unit_iff_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward i
         ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(Y, ⊤)) 0).obj
           ((ModuleCat.restrictScalars i.appTop.hom).obj (ModuleCat.of Γ(X, ⊤) Γ(X, ⊤)))) m := by
-  have hfac : X.isoSpec.inv ≫ i ≫ Y.isoSpec.hom = Spec.map i.appTop := by
-    rw [← Scheme.isoSpec_hom_naturality i, Iso.inv_hom_id_assoc]
-  have hci : IsClosedImmersion (X.isoSpec.inv ≫ i ≫ Y.isoSpec.hom) := inferInstance
+  have hfac : X.isoSpec.inv ≫ i ≫ Y.isoSpec.hom = AlgebraicGeometry.Spec.map i.appTop := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality i, Iso.inv_hom_id_assoc]
+  have hci : AlgebraicGeometry.IsClosedImmersion (X.isoSpec.inv ≫ i ≫ Y.isoSpec.hom) := inferInstance
   rw [hfac] at hci
   have := hci
   exact (isPseudoCoherentFromAfterPushforward_conj_unit_iff X.isoSpec.inv i
@@ -447,22 +455,23 @@ This is the shape in which the side condition of Stacks 09VA is consumed by
 `CategoryTheory.Functor.mapDerivedCategorySingleFunctor` identifies `Ri_*𝒪_X` with `i_*𝒪_X` in
 degree zero — and `AlgebraicGeometry.RingedSpace.isPseudoCoherent_iff_forall` assembles the
 degrees. -/
-public theorem isPseudoCoherent_singleFunctor_pushforward_unit_of_isAffine {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (i : X ⟶ Y) [IsClosedImmersion i]
+public theorem isPseudoCoherent_singleFunctor_pushforward_unit_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i]
     (h : ∀ m : ℤ, StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
       ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(Y, ⊤)) 0).obj
         ((ModuleCat.restrictScalars i.appTop.hom).obj (ModuleCat.of Γ(X, ⊤) Γ(X, ⊤)))) m) :
     RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
       ((DerivedCategory.singleFunctor Y.Modules 0).obj
-        ((pushforward i).obj (SheafOfModules.unit X.ringCatSheaf))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf))) :=
   (RingedSpace.isPseudoCoherent_iff_forall (X := Y.toRingedSpace) _).2 fun m =>
     RingedSpace.IsPseudoCoherentFrom.of_iso (X := Y.toRingedSpace)
       ((isPseudoCoherentFromAfterPushforward_iff i _ m).1
         ((isPseudoCoherentFromAfterPushforward_unit_iff_of_isAffine i m).2 (h m)))
-      (((pushforward i).mapDerivedCategorySingleFunctor 0).app _)
+      (((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategorySingleFunctor 0).app _)
 
 end Scheme.Modules
 
 end AlgebraicGeometry
 
 end
+end Stacks

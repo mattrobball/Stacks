@@ -123,7 +123,7 @@ variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {r : Ideal R} [r.IsPrime]
 
 /-- If `P` acts on `M` through an `R`-algebra `Q` acting on `M`, then `R` and `P` act compatibly. -/
-private theorem isScalarTower_of_smul_eq_algebraMap_smul {R P M : Type*} (Q : Type*)
+private theorem _root_.Stacks.Module.CompleteDevissage.isScalarTower_of_smul_eq_algebraMap_smul {R P M : Type*} (Q : Type*)
     [CommSemiring R] [CommSemiring P] [CommSemiring Q] [Algebra R P] [Algebra P Q] [Algebra R Q]
     [IsScalarTower R P Q] [AddCommMonoid M] [Module Q M] [Module R M] [IsScalarTower R Q M]
     [Module P M] (h : ∀ (x : P) (m : M), x • m = algebraMap P Q x • m) :
@@ -142,15 +142,15 @@ by `Module.CompleteDevissage.localizeAtPrime`, where `Module.CompleteDevissage.f
 gives global flatness of the stage modules over `R_r`, hence over `R`, and
 `Stacks.Flatness.flat_localizedModule_of_le` passes from the localization at the image of
 `R ∖ r` to the larger localization at the complement of `rBᵢ`. -/
-public theorem flat_localizedModule_fibrePrime (D : CompleteDevissage R S N r)
+public theorem _root_.Stacks.Module.CompleteDevissage.flat_localizedModule_fibrePrime (D : Stacks.Module.CompleteDevissage R S N r)
     (i : Fin (D.stepCount + 1)) :
     letI : Module R (D.M i) := Module.compHom (D.M i) (algebraMap R (D.A i))
     letI : IsScalarTower R (D.B i) (D.M i) :=
-      Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
+      Stacks.Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
     Module.Flat R (LocalizedModule (Ideal.map (algebraMap R (D.B i)) r).primeCompl (D.M i)) := by
   let _ : Module R (D.M i) := Module.compHom (D.M i) (algebraMap R (D.A i))
   let _ : IsScalarTower R (D.B i) (D.M i) :=
-    Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
+    Stacks.Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
   let _ : IsScalarTower R (D.A i) (D.M i) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   -- the dévissage over the local ring at `r`
   let _ : Module (Localization r.primeCompl)
@@ -163,7 +163,7 @@ public theorem flat_localizedModule_fibrePrime (D : CompleteDevissage R S N r)
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have _ : IsScalarTower R (Localization r.primeCompl)
       (LocalizedModule (Algebra.algebraMapSubmonoid S r.primeCompl) N) :=
-    isScalarTower_of_smul_eq_algebraMap_smul (Localization (Algebra.algebraMapSubmonoid S
+    Stacks.Module.CompleteDevissage.isScalarTower_of_smul_eq_algebraMap_smul (Localization (Algebra.algebraMapSubmonoid S
       r.primeCompl)) fun _ _ => rfl
   have _ : IsLocalizedModule r.primeCompl
       ((LocalizedModule.mkLinearMap
@@ -182,7 +182,7 @@ public theorem flat_localizedModule_fibrePrime (D : CompleteDevissage R S N r)
   have hstage : Module.Flat (Localization r.primeCompl) (D.locM i) :=
     D.localizeAtPrime.flat_stageModule hmax i
   have _ : IsScalarTower R (Localization r.primeCompl) (D.locM i) :=
-    isScalarTower_of_smul_eq_algebraMap_smul (D.locA i) fun _ _ => rfl
+    Stacks.Module.CompleteDevissage.isScalarTower_of_smul_eq_algebraMap_smul (D.locA i) fun _ _ => rfl
   have hflatR : Module.Flat R (D.locM i) :=
     Module.Flat.trans R (Localization r.primeCompl) (D.locM i)
   -- the complement of the fibre prime is a larger multiplicative set
@@ -214,7 +214,7 @@ This is `Module.CompleteDevissage.exists_away_injective_alpha_of_flat_localizedM
 fibre primes `rBᵢ`, which lie over `r` by `Module.CompleteDevissage.comap_map_eq` and at which the
 stage modules are flat over `R` by
 `Module.CompleteDevissage.flat_localizedModule_fibrePrime`. -/
-public theorem exists_away_injective_alpha (D : CompleteDevissage R S N r) :
+public theorem _root_.Stacks.Module.CompleteDevissage.exists_away_injective_alpha (D : Stacks.Module.CompleteDevissage R S N r) :
     ∃ a ∈ r.primeCompl, ∀ i, Function.Injective (D.locAwayAlpha a i) :=
   D.exists_away_injective_alpha_of_flat_localizedModule
     (fun i => Ideal.map (algebraMap R (D.B i)) r) (fun i => D.map_isPrime i)
@@ -236,7 +236,7 @@ being projective over the new base by Stacks 05FT
 (`Module.CompleteDevissage.projective_lowerAlgebra`). The smoothness and the fibres are the fields
 of the away-localized dévissage. -/
 @[stacks 05IB "the decomposition and projectivity, over a general base"]
-public theorem exists_away_decomposition_projective (D : CompleteDevissage R S N r) :
+public theorem _root_.Stacks.Module.CompleteDevissage.exists_away_decomposition_projective (D : Stacks.Module.CompleteDevissage R S N r) :
     ∃ a ∈ r.primeCompl,
       (∀ i, Algebra.Smooth (Localization.Away a) (D.locAwayB a i)) ∧
       (∀ i, GeometricallyIrreducible
@@ -245,7 +245,7 @@ public theorem exists_away_decomposition_projective (D : CompleteDevissage R S N
         ⨁ i : Fin (D.stepCount + 1), (Fin (D.multiplicity i) →₀ D.locAwayB a i)) ∧
       Module.Projective (Localization.Away a) (LocalizedModule (Submonoid.powers a) N) := by
   obtain ⟨a, ha, hinj⟩ := D.exists_away_injective_alpha
-  have _ := Module.CompleteDevissage.isPrime_map_algebraMap_powers (r := r) (a := a) ha
+  have _ := Stacks.Module.CompleteDevissage.isPrime_map_algebraMap_powers (r := r) (a := a) ha
   let _ : Module (Localization.Away a)
       (LocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) N) :=
     Module.compHom _ (algebraMap (Localization.Away a)
@@ -256,7 +256,7 @@ public theorem exists_away_decomposition_projective (D : CompleteDevissage R S N
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have _ : IsScalarTower R (Localization.Away a)
       (LocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) N) :=
-    isScalarTower_of_smul_eq_algebraMap_smul
+    Stacks.Module.CompleteDevissage.isScalarTower_of_smul_eq_algebraMap_smul
       (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a))) fun _ _ => rfl
   have _ : IsLocalizedModule (Submonoid.powers a)
       ((LocalizedModule.mkLinearMap

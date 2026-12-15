@@ -30,12 +30,13 @@ of Stacks 08W8.
 * `AlgebraicGeometry.Space.CoherentSituation.finiteDimensional_tangentModuleAt_cohDef`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 universe w' u
 
@@ -48,17 +49,18 @@ local instance {k : Type u} [Field k] (V : FGModuleCat.{u} k) : IsCentralScalar 
   Module.isCentralScalar_oppositeOfCommSemiring k V
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory predefCategory
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CoherentObject D)
-  (hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
   [HasExt.{w'} (Modules.{u, u} B S hS (D.space x₀.T).obj (D.space x₀.T).property)]
 
 /-! ### The extension class of a deformation with a trivial base -/
@@ -316,3 +318,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

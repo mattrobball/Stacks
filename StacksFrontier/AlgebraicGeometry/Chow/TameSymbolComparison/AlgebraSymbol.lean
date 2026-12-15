@@ -40,7 +40,7 @@ under new names, with the same proofs: `Stacks.Chow.finiteAlgebraSymbol` is the 
 
 open CategoryTheory
 
-open Module.FiniteLength AlgebraicGeometry
+open _root_.Stacks.Module.FiniteLength AlgebraicGeometry
 
 namespace Stacks.Chow
 
@@ -55,8 +55,8 @@ noncomputable def endoPeriodicSymbol
     (α β : E →ₗ[A] E) (hα : Function.Injective α) (hβ : Function.Injective β)
     (hR : LinearMap.range (α ∘ₗ β) = LinearMap.range (β ∘ₗ α))
     (hdim : Module.supportDim A E = 1) : (IsLocalRing.ResidueField A)ˣ :=
-  periodicDeterminant (periodicQuotientPhi α β hR) (periodicQuotientPsi α β hR)
-    (exact_periodicQuotient_phi_psi α β hβ hR) (exact_periodicQuotient_psi_phi α β hα hR)
+  AlgebraicGeometry.periodicDeterminant (AlgebraicGeometry.periodicQuotientPhi α β hR) (AlgebraicGeometry.periodicQuotientPsi α β hR)
+    (AlgebraicGeometry.exact_periodicQuotient_phi_psi α β hβ hR) (AlgebraicGeometry.exact_periodicQuotient_psi_phi α β hα hR)
     (Module.isFiniteLength_quotient_range_of_injective (α.comp β) (hα.comp hβ) hdim)
 
 /-- For multiplications by two ring elements the symbol of the endomorphisms is the module
@@ -71,7 +71,7 @@ theorem endoPeriodicSymbol_smul
           ext m
           simp only [LinearMap.comp_apply, LinearMap.lsmul_apply]
           exact smul_comm a b m)) hdim =
-      moduleSymbol a b ha hb hdim := by
+      AlgebraicGeometry.moduleSymbol a b ha hb hdim := by
   rfl
 
 /-- Interchanging the two endomorphisms inverts the symbol. -/
@@ -82,10 +82,10 @@ theorem endoPeriodicSymbol_swap
     (hR : LinearMap.range (α ∘ₗ β) = LinearMap.range (β ∘ₗ α))
     (hdim : Module.supportDim A E = 1) :
     endoPeriodicSymbol α β hα hβ hR hdim * endoPeriodicSymbol β α hβ hα hR.symm hdim = 1 := by
-  let φ := periodicQuotientPhi α β hR
-  let ψ := periodicQuotientPsi α β hR
-  let φ' := periodicQuotientPhi β α hR.symm
-  let ψ' := periodicQuotientPsi β α hR.symm
+  let φ := AlgebraicGeometry.periodicQuotientPhi α β hR
+  let ψ := AlgebraicGeometry.periodicQuotientPsi α β hR
+  let φ' := AlgebraicGeometry.periodicQuotientPhi β α hR.symm
+  let ψ' := AlgebraicGeometry.periodicQuotientPsi β α hR.symm
   let e := Submodule.quotEquivOfEq _ _ hR
   have hαβ := Module.isFiniteLength_quotient_range_of_injective (α.comp β) (hα.comp hβ) hdim
   have hβα := Module.isFiniteLength_quotient_range_of_injective (β.comp α) (hβ.comp hα) hdim
@@ -95,26 +95,26 @@ theorem endoPeriodicSymbol_swap
     · apply LinearMap.ext
       intro x
       induction x using Submodule.Quotient.induction_on with
-      | _ x => simp [e, φ, ψ, φ', ψ', periodicQuotientPhi, periodicQuotientPsi,
+      | _ x => simp [e, φ, ψ, φ', ψ', AlgebraicGeometry.periodicQuotientPhi, AlgebraicGeometry.periodicQuotientPsi,
           Submodule.quotEquivOfEq_mk]
-  have htrans := periodicDeterminant_eq_of_linearEquiv ψ φ
-    (exact_periodicQuotient_psi_phi α β hα hR)
-    (exact_periodicQuotient_phi_psi α β hβ hR)
+  have htrans := AlgebraicGeometry.periodicDeterminant_eq_of_linearEquiv ψ φ
+    (AlgebraicGeometry.exact_periodicQuotient_psi_phi α β hα hR)
+    (AlgebraicGeometry.exact_periodicQuotient_phi_psi α β hβ hR)
     φ' ψ'
-    (exact_periodicQuotient_phi_psi β α hα hR.symm)
-    (exact_periodicQuotient_psi_phi β α hβ hR.symm)
+    (AlgebraicGeometry.exact_periodicQuotient_phi_psi β α hα hR.symm)
+    (AlgebraicGeometry.exact_periodicQuotient_psi_phi β α hβ hR.symm)
     e hcomm.2 hcomm.1 hαβ hβα
-  have hswap := periodicDeterminant_mul_swap φ ψ
-    (exact_periodicQuotient_phi_psi α β hβ hR)
-    (exact_periodicQuotient_psi_phi α β hα hR) hαβ
+  have hswap := AlgebraicGeometry.periodicDeterminant_mul_swap φ ψ
+    (AlgebraicGeometry.exact_periodicQuotient_phi_psi α β hβ hR)
+    (AlgebraicGeometry.exact_periodicQuotient_psi_phi α β hα hR) hαβ
   calc
     endoPeriodicSymbol α β hα hβ hR hdim * endoPeriodicSymbol β α hβ hα hR.symm hdim =
-        periodicDeterminant φ ψ
-          (exact_periodicQuotient_phi_psi α β hβ hR)
-          (exact_periodicQuotient_psi_phi α β hα hR) hαβ *
-        periodicDeterminant φ' ψ'
-          (exact_periodicQuotient_phi_psi β α hα hR.symm)
-          (exact_periodicQuotient_psi_phi β α hβ hR.symm) hβα := by
+        AlgebraicGeometry.periodicDeterminant φ ψ
+          (AlgebraicGeometry.exact_periodicQuotient_phi_psi α β hβ hR)
+          (AlgebraicGeometry.exact_periodicQuotient_psi_phi α β hα hR) hαβ *
+        AlgebraicGeometry.periodicDeterminant φ' ψ'
+          (AlgebraicGeometry.exact_periodicQuotient_phi_psi β α hα hR.symm)
+          (AlgebraicGeometry.exact_periodicQuotient_psi_phi β α hβ hR.symm) hβα := by
               simp [endoPeriodicSymbol, φ, ψ, φ', ψ']
     _ = 1 := by rwa [← htrans]
 
@@ -131,10 +131,10 @@ theorem periodicDeterminant_prodMap
     (hE₁ : IsFiniteLength R E₁) (hE₂ : IsFiniteLength R E₂)
     (h : Function.Exact (φ₁.prodMap φ₂) (ψ₁.prodMap ψ₂))
     (h' : Function.Exact (ψ₁.prodMap ψ₂) (φ₁.prodMap φ₂)) (hE : IsFiniteLength R (E₁ × E₂)) :
-    periodicDeterminant (φ₁.prodMap φ₂) (ψ₁.prodMap ψ₂) h h' hE =
-      periodicDeterminant φ₁ ψ₁ hφ₁ψ₁ hψ₁φ₁ hE₁ *
-        periodicDeterminant φ₂ ψ₂ hφ₂ψ₂ hψ₂φ₂ hE₂ := by
-  apply periodicDeterminant_short_exact
+    AlgebraicGeometry.periodicDeterminant (φ₁.prodMap φ₂) (ψ₁.prodMap ψ₂) h h' hE =
+      AlgebraicGeometry.periodicDeterminant φ₁ ψ₁ hφ₁ψ₁ hψ₁φ₁ hE₁ *
+        AlgebraicGeometry.periodicDeterminant φ₂ ψ₂ hφ₂ψ₂ hψ₂φ₂ hE₂ := by
+  apply AlgebraicGeometry.periodicDeterminant_short_exact
     φ₁ ψ₁ (φ₁.prodMap φ₂) (ψ₁.prodMap ψ₂) φ₂ ψ₂
     (LinearMap.inl R E₁ E₂) (LinearMap.snd R E₁ E₂)
   · exact fun x y h => congrArg Prod.fst h
@@ -186,7 +186,7 @@ noncomputable def finiteAlgebraSymbol [IsLocalRing R]
     (a b : S) (ha : IsRegular a) (hb : IsRegular b)
     (hL : IsFiniteLength R (singletonQuotient S (a * b))) :
     (IsLocalRing.ResidueField R)ˣ :=
-  periodicDeterminant (singletonQuotientMul R (a * b) a) (singletonQuotientMul R (a * b) b)
+  AlgebraicGeometry.periodicDeterminant (singletonQuotientMul R (a * b) a) (singletonQuotientMul R (a * b) b)
     (exact_singletonQuotientMul a b hb)
     (by
       have h := exact_singletonQuotientMul (R := R) b a ha
@@ -233,7 +233,7 @@ theorem endoPeriodicSymbol_mulLeft [IsNoetherianRing R] [IsLocalRing R]
         (congrArg LinearMap.range (by ext x; simp [mul_left_comm])) hdim =
       finiteAlgebraSymbol a b ha hb
         (isFiniteLength_singletonQuotient hdim (a * b) (ha.mul hb)) := by
-  apply periodicDeterminant_eq_of_linearEquiv _ _ _ _ _ _ _ _
+  apply AlgebraicGeometry.periodicDeterminant_eq_of_linearEquiv _ _ _ _ _ _ _ _
     (singletonQuotientRangeMulEquiv (R := R) a b)
   all_goals
     apply LinearMap.ext
@@ -284,8 +284,8 @@ theorem finiteAlgebraSymbol_of_isCoprime [IsLocalRing R]
     (hLa : IsFiniteLength R (singletonQuotient S a))
     (hLb : IsFiniteLength R (singletonQuotient S b)) :
     finiteAlgebraSymbol a b ha hb hL =
-      (determinantAutomorphism (singletonQuotientMulEquiv (R := R) a b h) hLa)⁻¹ *
-        determinantAutomorphism (singletonQuotientMulEquiv (R := R) b a h.symm) hLb := by
+      (AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := R) a b h) hLa)⁻¹ *
+        AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := R) b a h.symm) hLb := by
   let ea := singletonQuotientMulEquiv (R := R) a b h
   let eb := singletonQuotientMulEquiv (R := R) b a h.symm
   let e := (singletonQuotientEquivProd (R := R) a b h).toLinearEquiv
@@ -341,13 +341,13 @@ theorem finiteAlgebraSymbol_of_isCoprime [IsLocalRing R]
     obtain ⟨hN₁, hA₁⟩ := isFiniteLength_iff_isNoetherian_isArtinian.mp hLa
     obtain ⟨hN₂, hA₂⟩ := isFiniteLength_iff_isNoetherian_isArtinian.mp hLb
     exact isFiniteLength_iff_isNoetherian_isArtinian.mpr ⟨inferInstance, inferInstance⟩
-  refine (periodicDeterminant_eq_of_linearEquiv _ _ _ _
+  refine (AlgebraicGeometry.periodicDeterminant_eq_of_linearEquiv _ _ _ _
     ((0 : Module.End R (singletonQuotient S a)).prodMap eb.toLinearMap)
     (ea.toLinearMap.prodMap (0 : Module.End R (singletonQuotient S b)))
     hex₁ hex₂ e hφ hψ hL hLab).trans ?_
   rw [periodicDeterminant_prodMap 0 ea.toLinearMap h0ea hea0
-    eb.toLinearMap 0 heb0 h0eb hLa hLb, periodicDeterminant_zero_equiv,
-    periodicDeterminant_equiv_zero]
+    eb.toLinearMap 0 heb0 h0eb hLa hLb, AlgebraicGeometry.periodicDeterminant_zero_equiv,
+    AlgebraicGeometry.periodicDeterminant_equiv_zero]
 
 /-- Multiplication by `b` from the quotient by `a` to the quotient by `ab`. -/
 def singletonQuotientMulMap (a b : S) :
@@ -473,7 +473,7 @@ theorem exact_quotientMul_of_mul_eq (d a b : S) (hab : a * b = d)
 product. -/
 theorem singletonQuotientMul_complementary (a b c : S)
     (ha : IsRegular a) (hb : IsRegular b) (hc : IsRegular c) :
-    ComplementaryImagesKernels
+    AlgebraicGeometry.ComplementaryImagesKernels
       (singletonQuotientMul R (a * (b * c)) a)
       (singletonQuotientMul R (a * (b * c)) b)
       (singletonQuotientMul R (a * (b * c)) c) := by
@@ -595,23 +595,23 @@ theorem finiteAlgebraSymbol_mul_right [IsLocalRing R]
   let β := singletonQuotientMul R d b
   let γ := singletonQuotientMul R d c
   let h := singletonQuotientMul_complementary (R := R) a b c ha hb hc
-  have hmul := periodicDeterminant_mul α β γ hL h
+  have hmul := AlgebraicGeometry.periodicDeterminant_mul α β γ hL h
   have habc : (a * b) * c = d := mul_assoc a b c
   have hacb : (a * c) * b = d := (mul_right_comm a c b).trans (mul_assoc a b c)
-  have ht₁ := periodicDeterminant_eq_of_linearEquiv
+  have ht₁ := AlgebraicGeometry.periodicDeterminant_eq_of_linearEquiv
     (singletonQuotientMul R (a * b) a) (singletonQuotientMul R (a * b) b)
     (exact_singletonQuotientMul a b hb) (exact_quotientMul_of_mul_eq _ b a (mul_comm b a) ha)
-    (alphaOnGammaRange α β γ h) (betaOnGammaRange α β γ h)
-    (exact_alpha_beta_onGammaRange α β γ h)
-    (exact_beta_alpha_onGammaRange α β γ h)
+    (AlgebraicGeometry.alphaOnGammaRange α β γ h) (AlgebraicGeometry.betaOnGammaRange α β γ h)
+    (AlgebraicGeometry.exact_alpha_beta_onGammaRange α β γ h)
+    (AlgebraicGeometry.exact_beta_alpha_onGammaRange α β γ h)
     (singletonQuotientMulRangeEquivOfEq d (a * b) c habc hc)
     (singletonQuotientMulRangeEquivOfEq_intertwine d (a * b) c a habc hc _ (fun _ => rfl))
     (singletonQuotientMulRangeEquivOfEq_intertwine d (a * b) c b habc hc _ (fun _ => rfl))
     hLab (hL.of_injective γ.range.subtype_injective)
-  have ht₂ := periodicDeterminant_eq_of_linearEquiv
-    (alphaOnKerBetaQuotient α β γ h) (gammaOnKerBetaQuotient α β γ h)
-    (exact_alpha_gamma_onKerBetaQuotient α β γ h)
-    (exact_gamma_alpha_onKerBetaQuotient α β γ h)
+  have ht₂ := AlgebraicGeometry.periodicDeterminant_eq_of_linearEquiv
+    (AlgebraicGeometry.alphaOnKerBetaQuotient α β γ h) (AlgebraicGeometry.gammaOnKerBetaQuotient α β γ h)
+    (AlgebraicGeometry.exact_alpha_gamma_onKerBetaQuotient α β γ h)
+    (AlgebraicGeometry.exact_gamma_alpha_onKerBetaQuotient α β γ h)
     (singletonQuotientMul R (a * c) a) (singletonQuotientMul R (a * c) c)
     (exact_singletonQuotientMul a c hc) (exact_quotientMul_of_mul_eq _ c a (mul_comm c a) ha)
     (singletonQuotientKerMulEquivOfEq d (a * c) b hacb hb)
@@ -627,9 +627,9 @@ theorem finiteAlgebraSymbol_self [IsLocalRing R]
     (hL : IsFiniteLength R (singletonQuotient S (a * a))) :
     finiteAlgebraSymbol a a ha ha hL =
       (-1 : (IsLocalRing.ResidueField R)ˣ) ^ moduleLength R (singletonQuotient S a) := by
-  change periodicDeterminant (singletonQuotientMul R (a * a) a)
+  change AlgebraicGeometry.periodicDeterminant (singletonQuotientMul R (a * a) a)
     (singletonQuotientMul R (a * a) a) _ _ hL = _
-  rw [periodicDeterminant_self_eq_negOne_pow_range_length]
+  rw [AlgebraicGeometry.periodicDeterminant_self_eq_negOne_pow_range_length]
   congr 1
   exact congrArg ENat.toNat (singletonQuotientMulRangeEquiv (R := R) a a ha).length_eq.symm
 
@@ -650,7 +650,7 @@ theorem moduleSymbol_eq_finiteAlgebraSymbol [IsLocalRing R] [IsNoetherianRing R]
     [Module.Finite R S] (hdim : Module.supportDim R S = 1)
     (a b : R) (ha : IsSMulRegular S a) (hb : IsSMulRegular S b)
     (ha' : IsRegular (algebraMap R S a)) (hb' : IsRegular (algebraMap R S b)) :
-    moduleSymbol a b ha hb hdim =
+    AlgebraicGeometry.moduleSymbol a b ha hb hdim =
       finiteAlgebraSymbol (algebraMap R S a) (algebraMap R S b) ha' hb'
         (isFiniteLength_singletonQuotient hdim _ (ha'.mul hb')) := by
   rw [← endoPeriodicSymbol_smul]

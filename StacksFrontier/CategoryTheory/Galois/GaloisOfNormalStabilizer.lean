@@ -16,60 +16,62 @@ then `Z` is Galois.
 * `CategoryTheory.PreGaloisCategory.isGalois_of_stabilizer_conj_mem`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace CategoryTheory.PreGaloisCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreGaloisCategory
 
-variable {C : Type*} [Category* C] [GaloisCategory C] (F : C ⥤ FintypeCat.{u}) [FiberFunctor F]
+variable {C : Type*} [Category* C] [CategoryTheory.GaloisCategory C] (F : C ⥤ FintypeCat.{u}) [CategoryTheory.PreGaloisCategory.FiberFunctor F]
 
 /-- **A connected object with a normal stabilizer is Galois.** If `Aut F` acts transitively on
 `F(Z)` and the stabilizer of a point `z` is stable under conjugation, then `Z` is Galois. -/
-theorem isGalois_of_stabilizer_conj_mem (Z : C) [IsConnected Z] (z : F.obj Z)
-    (htrans : ∀ y : F.obj Z, ∃ σ : Aut F, σ • z = y)
-    (hnorm : ∀ g h : Aut F, g • z = z → (h⁻¹ * g * h) • z = z) : IsGalois Z := by
+theorem isGalois_of_stabilizer_conj_mem (Z : C) [CategoryTheory.PreGaloisCategory.IsConnected Z] (z : F.obj Z)
+    (htrans : ∀ y : F.obj Z, ∃ σ : CategoryTheory.Aut F, σ • z = y)
+    (hnorm : ∀ g h : CategoryTheory.Aut F, g • z = z → (h⁻¹ * g * h) • z = z) : CategoryTheory.PreGaloisCategory.IsGalois Z := by
   classical
   choose s hs using htrans
-  have hstab : ∀ a b : Aut F, a • z = b • z → ∀ h : Aut F, (a * h) • z = (b * h) • z := by
+  have hstab : ∀ a b : CategoryTheory.Aut F, a • z = b • z → ∀ h : CategoryTheory.Aut F, (a * h) • z = (b * h) • z := by
     intro a b hab h
     have h1 : (b⁻¹ * a) • z = z := by rw [mul_smul, hab, ← mul_smul, inv_mul_cancel, one_smul]
     calc (a * h) • z = (b * h) • ((h⁻¹ * (b⁻¹ * a) * h) • z) := by
           rw [← mul_smul]; congr 1; group
       _ = (b * h) • z := by rw [hnorm _ h h1]
-  let φ : Aut F → (F.obj Z → F.obj Z) := fun h y => (s y * h) • z
-  have hφeq : ∀ (h g : Aut F) (y : F.obj Z), φ h (g • y) = g • φ h y := by
+  let φ : CategoryTheory.Aut F → (F.obj Z → F.obj Z) := fun h y => (s y * h) • z
+  have hφeq : ∀ (h g : CategoryTheory.Aut F) (y : F.obj Z), φ h (g • y) = g • φ h y := by
     intro h g y
     change (s (g • y) * h) • z = g • ((s y * h) • z)
     rw [← mul_smul, ← mul_assoc]
     refine hstab _ _ ?_ h
     rw [hs, mul_smul, hs]
-  have hφz : ∀ h : Aut F, φ h z = h • z := by
+  have hφz : ∀ h : CategoryTheory.Aut F, φ h z = h • z := by
     intro h
     change (s z * h) • z = h • z
     simpa only [one_mul] using hstab (s z) 1 (by rw [hs, one_smul]) h
-  have hφinj : ∀ h : Aut F, Function.Injective (φ h) := by
+  have hφinj : ∀ h : CategoryTheory.Aut F, Function.Injective (φ h) := by
     intro h y y' hyy
     have h1 := hstab _ _ hyy h⁻¹
     simp only [mul_inv_cancel_right] at h1
     rw [← hs y, ← hs y', h1]
-  have hlift : ∀ h : Aut F, ∃ σ : Aut Z, ∀ y : F.obj Z, F.map σ.asIso.hom y = φ h y := by
+  have hlift : ∀ h : CategoryTheory.Aut F, ∃ σ : CategoryTheory.Aut Z, ∀ y : F.obj Z, F.map σ.asIso.hom y = φ h y := by
     intro h
-    let m : (functorToAction F).obj Z ⟶ (functorToAction F).obj Z :=
+    let m : (CategoryTheory.PreGaloisCategory.functorToAction F).obj Z ⟶ (CategoryTheory.PreGaloisCategory.functorToAction F).obj Z :=
       { hom := FintypeCat.homMk (φ h)
         comm := fun g => by
           ext y
           exact hφeq h g y }
-    obtain ⟨f, hf⟩ := (functorToAction F).map_surjective m
+    obtain ⟨f, hf⟩ := (CategoryTheory.PreGaloisCategory.functorToAction F).map_surjective m
     have hfy (y) : F.map f y = φ h y := congrArg (fun t => t.hom y) hf
-    have : IsIso (F.map f) := (ConcreteCategory.isIso_iff_bijective _).2
+    have : CategoryTheory.IsIso (F.map f) := (CategoryTheory.ConcreteCategory.isIso_iff_bijective _).2
       (Finite.injective_iff_bijective.1 fun a b hab => hφinj h (by rwa [hfy, hfy] at hab))
-    have : IsIso f := isIso_of_reflects_iso f F
-    exact ⟨.of (asIso f), hfy⟩
+    have : CategoryTheory.IsIso f := CategoryTheory.isIso_of_reflects_iso f F
+    exact ⟨.of (CategoryTheory.asIso f), hfy⟩
   choose σ hσ using hlift
-  rw [isGalois_iff_pretransitive F Z]
+  rw [CategoryTheory.PreGaloisCategory.isGalois_iff_pretransitive F Z]
   refine ⟨fun a b => ?_⟩
-  set τ : Aut Z := σ ((s a)⁻¹ * s b)
+  set τ : CategoryTheory.Aut Z := σ ((s a)⁻¹ * s b)
   refine ⟨τ, ?_⟩
   change F.map τ.asIso.hom a = b
   calc F.map τ.asIso.hom a = F.map τ.asIso.hom (s a • z) := by rw [hs]
@@ -80,3 +82,4 @@ theorem isGalois_of_stabilizer_conj_mem (Z : C) [IsConnected Z] (z : F.obj Z)
 end CategoryTheory.PreGaloisCategory
 
 end
+end Stacks

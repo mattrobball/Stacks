@@ -48,6 +48,7 @@ any inhabitation hypotheses.
 * [Stacks Project, Section 29.49, Lemma 0BX8](https://stacks.math.columbia.edu/tag/0BX8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -55,6 +56,7 @@ universe u
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GenericPointMapContext
 
@@ -309,7 +311,7 @@ private lemma pullbackComponentPartialMap_over
       (pullbackComponentPartialMap C i g hD).domain.ι ≫ (componentOpenAux C i).ι ≫
         (disjointComponentLocus C).ι ≫ C.toBaseSource := by
   dsimp only [pullbackComponentPartialMap]
-  rw [Category.assoc, hg, ← Category.assoc, Scheme.Hom.resLE_comp_ι]
+  rw [Category.assoc, hg, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   rfl
 
 private noncomputable def restrictRationalMapToComponent (i : Fin C.numberOfComponents)
@@ -320,9 +322,9 @@ private noncomputable def restrictRationalMapToComponent (i : Fin C.numberOfComp
   let p := pullbackComponentPartialMap C i rep (componentOpenAux_preimage_dense C i rep.domain
     (genericPoint_mem_dense_open C rep.domain rep.dense_domain i))
   have : p.IsOver ((componentOpenAux C i).ι ≫ (disjointComponentLocus C).ι ≫ C.toBaseSource)
-      C.toBaseTarget := Scheme.PartialMap.isOver_iff.mpr
+      C.toBaseTarget := AlgebraicGeometry.Scheme.PartialMap.isOver_iff.mpr
     (pullbackComponentPartialMap_over C i rep _ (representativeOver_base C f))
-  exact ⟨p.toRationalMap, Scheme.RationalMap.isOver_iff.mp inferInstance⟩
+  exact ⟨p.toRationalMap, AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mp inferInstance⟩
 
 private lemma pullbackComponentPartialMap_equiv
     (i : Fin C.numberOfComponents) (g h : C.X.PartialMap C.Y)
@@ -357,14 +359,14 @@ private lemma pullbackComponentPartialMap_equiv
           e.resLE g.domain (e ⁻¹ᵁ g.domain) le_rfl =
         e.resLE W W' le_rfl ≫ C.X.homOfLE hWg := by
     apply (cancel_mono g.domain.ι).mp
-    simp [Scheme.Hom.resLE, Category.assoc]
+    simp [AlgebraicGeometry.Scheme.Hom.resLE, Category.assoc]
     rfl
   have hfactorH :
       (componentOpenAux C i).toScheme.homOfLE hW'h ≫
           e.resLE h.domain (e ⁻¹ᵁ h.domain) le_rfl =
         e.resLE W W' le_rfl ≫ C.X.homOfLE hWh := by
     apply (cancel_mono h.domain.ι).mp
-    simp [Scheme.Hom.resLE, Category.assoc]
+    simp [AlgebraicGeometry.Scheme.Hom.resLE, Category.assoc]
     rfl
   rw [← Category.assoc, hfactorG, ← Category.assoc, hfactorH]
   exact congrArg (fun k => e.resLE W W' le_rfl ≫ k) hmap
@@ -386,9 +388,9 @@ private lemma componentImage_pairwise_disjoint
       (((V i).ι ≫ U.ι) ''ᵁ W i)
       (((V j).ι ≫ U.ι) ''ᵁ W j) := by
   have h : Disjoint (((V i).ι ≫ U.ι) ''ᵁ ⊤) (((V j).ι ≫ U.ι) ''ᵁ ⊤) := by
-    rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_comp,
-      Scheme.Opens.opensRange_ι, Scheme.Hom.image_top_eq_opensRange,
-      Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι,
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_comp,
+      AlgebraicGeometry.Scheme.Opens.opensRange_ι, AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange,
+      AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
       ← TopologicalSpace.Opens.coe_disjoint, Set.disjoint_left]
     rintro x ⟨xi, hxi, rfl⟩ ⟨xj, hxj, hxj_eq⟩
     have hV : xi = xj := U.ι.isOpenEmbedding.injective hxj_eq.symm
@@ -471,7 +473,7 @@ private lemma componentOpenAux_irreducibleSpace (i : Fin C.numberOfComponents) :
   (irreducibleSpace_def _).2
     (componentOpenAux_genericPoint_isGeneric C i).isIrreducible
 
-private lemma stalkMap_eqToHom_naturality {X Y : Scheme} (f : X ⟶ Y)
+private lemma stalkMap_eqToHom_naturality {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
     {x x' : X} (h : x = x') :
     f.stalkMap x ≫ eqToHom (congrArg (fun z => X.presheaf.stalk z) h) =
       eqToHom (congrArg (fun z => Y.presheaf.stalk z) (congrArg f h)) ≫
@@ -537,7 +539,7 @@ private noncomputable def componentGenericPointMapAux
     rfl
   have hmaps : C.toBaseTarget data.point = C.toBaseSource (C.genericPoint i) :=
     data.mapsTo.trans (congrArg C.toBaseSource hζ)
-  let : IsOpenImmersion e := by
+  let : AlgebraicGeometry.IsOpenImmersion e := by
     dsimp [e]
     infer_instance
   let eStalkIso := asIso (e.stalkMap ζ)
@@ -561,7 +563,7 @@ private noncomputable def componentGenericPointMapAux
     calc
       _ = (C.toBaseSource.stalkMap (e ζ) ≫ e.stalkMap ζ) ≫
           eStalkIso.inv ≫ stalkTransport := by
-            rw [Scheme.Hom.stalkMap_comp (f := e) (g := C.toBaseSource)]
+            rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp (f := e) (g := C.toBaseSource)]
             rfl
       _ = C.toBaseSource.stalkMap (e ζ) ≫ stalkTransport := by
             simp only [Category.assoc, hcancel3]
@@ -680,7 +682,7 @@ private lemma componentGenericPointMapAux_stalk
   have hζ : e ζ = C.genericPoint i := by
     dsimp [ζ, Ci]
     rfl
-  let : IsOpenImmersion e := by
+  let : AlgebraicGeometry.IsOpenImmersion e := by
     dsimp [e]
     infer_instance
   let eStalkIso := asIso (e.stalkMap ζ)
@@ -708,9 +710,9 @@ private lemma componentGenericPointMapAux_stalk
     calc
       eStalkIso.inv ≫ e.stalkMap ζ = 𝟙 _ := eStalkIso.inv_hom_id
       _ = (V.stalkIso ζ).hom ≫ (U.stalkIso ζ.val).hom ≫ e.stalkMap ζ := by
-        rw [Scheme.Hom.stalkMap_comp]
-        rw [← Scheme.Opens.stalkIso_inv U (V.ι ζ)]
-        rw [← Scheme.Opens.stalkIso_inv V ζ]
+        rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
+        rw [← AlgebraicGeometry.Scheme.Opens.stalkIso_inv U (V.ι ζ)]
+        rw [← AlgebraicGeometry.Scheme.Opens.stalkIso_inv V ζ]
         have hUpt : ζ.val = V.ι ζ := rfl
         have hUhom : HEq (U.stalkIso ζ.val).hom
             (U.stalkIso (V.ι ζ)).hom :=
@@ -767,14 +769,14 @@ private lemma componentGenericPointMapAux_stalk
 
 /-- On the cover of `⨆ i, T i` by pairwise disjoint opens `T i`, any family of morphisms out of
 the members agrees on the overlaps. -/
-private lemma iSupOpenCover_compat_of_disjoint {X Y : Scheme.{u}} {ι : Type*}
+private lemma iSupOpenCover_compat_of_disjoint {X Y : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
     (T : ι → X.Opens) (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
-    (φ : ∀ i, (Scheme.Opens.iSupOpenCover T).X i ⟶ Y) (i j : ι) :
-    Limits.pullback.fst ((Scheme.Opens.iSupOpenCover T).f i)
-        ((Scheme.Opens.iSupOpenCover T).f j) ≫ φ i =
-      Limits.pullback.snd ((Scheme.Opens.iSupOpenCover T).f i)
-        ((Scheme.Opens.iSupOpenCover T).f j) ≫ φ j := by
-  let cover : (⨆ i, T i).toScheme.OpenCover := Scheme.Opens.iSupOpenCover T
+    (φ : ∀ i, (AlgebraicGeometry.Scheme.Opens.iSupOpenCover T).X i ⟶ Y) (i j : ι) :
+    Limits.pullback.fst ((AlgebraicGeometry.Scheme.Opens.iSupOpenCover T).f i)
+        ((AlgebraicGeometry.Scheme.Opens.iSupOpenCover T).f j) ≫ φ i =
+      Limits.pullback.snd ((AlgebraicGeometry.Scheme.Opens.iSupOpenCover T).f i)
+        ((AlgebraicGeometry.Scheme.Opens.iSupOpenCover T).f j) ≫ φ j := by
+  let cover : (⨆ i, T i).toScheme.OpenCover := AlgebraicGeometry.Scheme.Opens.iSupOpenCover T
   by_cases hij : i = j
   · subst j
     have : Mono (cover.f i) := by
@@ -785,7 +787,7 @@ private lemma iSupOpenCover_compat_of_disjoint {X Y : Scheme.{u}} {ι : Type*}
       (cancel_mono (cover.f i)).mp Limits.pullback.condition
     rw [hfst]
   · have hempty : IsEmpty ↑(Limits.pullback (cover.f i) (cover.f j)) := by
-      apply Scheme.isEmpty_pullback
+      apply AlgebraicGeometry.Scheme.isEmpty_pullback
       rw [Set.disjoint_iff_forall_ne]
       intro x hx y hy hxy
       obtain ⟨a, rfl⟩ := hx
@@ -794,14 +796,14 @@ private lemma iSupOpenCover_compat_of_disjoint {X Y : Scheme.{u}} {ι : Type*}
         calc
           a.val = (cover.f i a).val := by
             change a.val = (X.homOfLE (le_iSup T i) a).val
-            exact (Scheme.homOfLE_apply _ _).symm
+            exact (AlgebraicGeometry.Scheme.homOfLE_apply _ _).symm
           _ = (cover.f j b).val := congrArg Subtype.val (hxy.trans hb.symm)
           _ = b.val := by
             change (X.homOfLE (le_iSup T j) b).val = b.val
-            exact Scheme.homOfLE_apply _ _
+            exact AlgebraicGeometry.Scheme.homOfLE_apply _ _
       exact (Set.disjoint_left.mp (TopologicalSpace.Opens.coe_disjoint.mpr
         (hdisj i j hij))) a.property (hab ▸ b.property)
-    exact IsInitial.hom_ext (isInitialOfIsEmpty (X := Limits.pullback _ _)) _ _
+    exact IsInitial.hom_ext (AlgebraicGeometry.isInitialOfIsEmpty (X := Limits.pullback _ _)) _ _
 
 private noncomputable def assembleComponentPartialMaps
     (U : C.X.Opens) (hU : Dense (U : Set C.X))
@@ -815,7 +817,7 @@ private noncomputable def assembleComponentPartialMaps
   let T (i : Fin C.numberOfComponents) : C.X.Opens := ((V i).ι ≫ U.ι) ''ᵁ (g i).domain
   exact ⟨⨆ i, T i,
     dense_of_generic_points_mem_open C _ (componentRepresentative_generic_mem C U hU V hVcarrier g),
-    (Scheme.Opens.iSupOpenCover T).glueMorphisms
+    (AlgebraicGeometry.Scheme.Opens.iSupOpenCover T).glueMorphisms
       (fun i ↦ (((V i).ι ≫ U.ι).isoImage (g i).domain).inv ≫ (g i).hom)
       (iSupOpenCover_compat_of_disjoint T
         (componentImage_pairwise_disjoint C U V hVdisj (fun i ↦ (g i).domain)) _)⟩
@@ -828,12 +830,12 @@ private lemma iSupOpenCover_f_assembleComponentPartialMaps
       {x : U.toScheme | x.val ∈ (C.components i : Set C.X)})
     (hVdisj : ∀ i j, i ≠ j → Disjoint (V i) (V j))
     (g : ∀ i, (V i).toScheme.PartialMap C.Y) (i : Fin C.numberOfComponents) :
-    (Scheme.Opens.iSupOpenCover fun j ↦ ((V j).ι ≫ U.ι) ''ᵁ (g j).domain).f i ≫
+    (AlgebraicGeometry.Scheme.Opens.iSupOpenCover fun j ↦ ((V j).ι ≫ U.ι) ''ᵁ (g j).domain).f i ≫
         (assembleComponentPartialMaps C U hU V hVcarrier hVdisj g).hom =
       (((V i).ι ≫ U.ι).isoImage (g i).domain).inv ≫ (g i).hom := by
   unfold assembleComponentPartialMaps
   dsimp only
-  exact (Scheme.Opens.iSupOpenCover fun j ↦ ((V j).ι ≫ U.ι) ''ᵁ (g j).domain).ι_glueMorphisms
+  exact (AlgebraicGeometry.Scheme.Opens.iSupOpenCover fun j ↦ ((V j).ι ≫ U.ι) ''ᵁ (g j).domain).ι_glueMorphisms
     (fun i ↦ (((V i).ι ≫ U.ι).isoImage (g i).domain).inv ≫ (g i).hom)
     (iSupOpenCover_compat_of_disjoint _
       (componentImage_pairwise_disjoint C U V hVdisj fun j ↦ (g j).domain) _) i
@@ -863,7 +865,7 @@ private lemma assembleComponentPartialMaps_local_equiv
     (fun j ↦ componentOpenAux_carrier C j)
     (fun j k hjk ↦ pairwise_disjoint_componentOpenAux C j k hjk) g
   let D : C.X.Opens := p.domain
-  let cover : D.toScheme.OpenCover := Scheme.Opens.iSupOpenCover T
+  let cover : D.toScheme.OpenCover := AlgebraicGeometry.Scheme.Opens.iSupOpenCover T
   let q := pullbackComponentPartialMap C i p (componentOpenAux_preimage_dense C i p.domain hη)
   have hle : (g i).domain ≤ q.domain := fun x hx ↦ (le_iSup T i : T i ≤ D) ⟨x, hx, rfl⟩
   refine ⟨(g i).domain, (g i).dense_domain, hle, le_rfl, ?_⟩
@@ -887,10 +889,10 @@ private lemma assembleComponentPartialMaps_local_equiv
     calc
       _ = (g i).domain.ι ≫ e i := by
         dsimp [a]
-        exact Scheme.Hom.resLE_comp_ι (e i) hdomain
+        exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (e i) hdomain
       _ = ((e i).isoImage (g i).domain).hom ≫ (T i).ι := by
         symm
-        exact Scheme.Hom.isoImage_hom_ι (e i) (g i).domain
+        exact AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι (e i) (g i).domain
       _ = ((e i).isoImage (g i).domain).hom ≫ cover.f i ≫ D.ι := by
         rw [← hcover]
         rfl
@@ -899,7 +901,7 @@ private lemma assembleComponentPartialMaps_local_equiv
           (e i).resLE D q.domain hqD = a := by
     apply (cancel_mono D.ι).mp
     dsimp [a]
-    simp only [Category.assoc, Scheme.Hom.resLE_comp_ι]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
     change ((V i).toScheme.homOfLE hle ≫ q.domain.ι) ≫ e i =
       (g i).domain.ι ≫ e i
     exact congrArg (fun f ↦ f ≫ e i) ((V i).toScheme.homOfLE_ι hle)
@@ -917,7 +919,7 @@ private lemma assembleComponentPartialMaps_local_equiv
       congrArg _ hglue
     _ = (V i).toScheme.homOfLE le_rfl ≫ (g i).hom := by
       rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
-      simp only [Scheme.homOfLE_rfl, Category.id_comp]
+      simp only [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp]
 
 private noncomputable def chooseComponentRepresentative
     (U : C.X.Opens) (V : Fin C.numberOfComponents → U.toScheme.Opens)
@@ -928,7 +930,7 @@ private noncomputable def chooseComponentRepresentative
         g.domain.ι ≫ (V i).ι ≫ U.ι ≫ C.toBaseSource ∧
       g.toRationalMap = f.val} := by
   have : f.val.IsOver ((V i).ι ≫ U.ι ≫ C.toBaseSource) C.toBaseTarget :=
-    Scheme.RationalMap.isOver_iff.mpr f.property
+    AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mpr f.property
   let hrep : ∃ g : (V i).toScheme.PartialMap C.Y,
       g.IsOver ((V i).ι ≫ U.ι ≫ C.toBaseSource) C.toBaseTarget ∧ g.toRationalMap = f.val :=
     f.val.exists_partialMap_over _ _
@@ -952,7 +954,7 @@ private noncomputable def assembleComponentRationalMaps
     (V i).ι ≫ U.ι
   let T (i : Fin C.numberOfComponents) : C.X.Opens := e i ''ᵁ (g i).domain
   let D : C.X.Opens := p.domain
-  let cover : D.toScheme.OpenCover := Scheme.Opens.iSupOpenCover T
+  let cover : D.toScheme.OpenCover := AlgebraicGeometry.Scheme.Opens.iSupOpenCover T
   have hp : p.hom ≫ C.toBaseTarget = p.domain.ι ≫ C.toBaseSource := by
     apply cover.hom_ext
     intro i₀
@@ -986,8 +988,8 @@ private noncomputable def assembleComponentRationalMaps
       rw [hcover]
       exact Category.assoc _ _ _
     exact h₁.trans h₂
-  have : p.IsOver C.toBaseSource C.toBaseTarget := Scheme.PartialMap.isOver_iff.mpr hp
-  exact ⟨p.toRationalMap, Scheme.RationalMap.isOver_iff.mp inferInstance⟩
+  have : p.IsOver C.toBaseSource C.toBaseTarget := AlgebraicGeometry.Scheme.PartialMap.isOver_iff.mpr hp
+  exact ⟨p.toRationalMap, AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mp inferInstance⟩
 
 private lemma assembleComponentPullbacks_equiv
     (g : C.X.PartialMap C.Y)
@@ -1009,7 +1011,7 @@ private lemma assembleComponentPullbacks_equiv
     (dense_disjointComponentLocus C) V (fun j ↦ componentOpenAux_carrier C j)
     (fun i j hij ↦ pairwise_disjoint_componentOpenAux C i j hij) q
   let D : C.X.Opens := p.domain
-  let cover : D.toScheme.OpenCover := Scheme.Opens.iSupOpenCover T
+  let cover : D.toScheme.OpenCover := AlgebraicGeometry.Scheme.Opens.iSupOpenCover T
   change p.equiv g
   have hTg (i : Fin C.numberOfComponents) : T i ≤ g.domain := by
     intro x hx
@@ -1040,13 +1042,13 @@ private lemma assembleComponentPullbacks_equiv
     apply (cancel_mono g.domain.ι).mp
     calc
       _ = (T i).ι := by
-        simp [Scheme.homOfLE_ι]
+        simp [AlgebraicGeometry.Scheme.homOfLE_ι]
       _ = ((e i).isoImage (q i).domain).inv ≫ (q i).domain.ι ≫ e i := by
-        rw [← Scheme.Hom.isoImage_inv_ι]
+        rw [← AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι]
       _ = ((e i).isoImage (q i).domain).inv ≫
           (e i).resLE g.domain (q i).domain (hqdom i) ≫
             g.domain.ι := by
-        rw [← Scheme.Hom.resLE_comp_ι (e i) (hqdom i)]
+        rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (e i) (hqdom i)]
   have hqhom (i : Fin C.numberOfComponents) :
       (q i).hom = (e i).resLE g.domain (q i).domain (hqdom i) ≫ g.hom := by
     rfl
@@ -1057,7 +1059,7 @@ private lemma assembleComponentPullbacks_equiv
     rw [← Category.assoc, ← hTfactor i]
     exact Category.assoc _ _ _
   change C.X.homOfLE le_rfl ≫ p.hom = C.X.homOfLE hDg ≫ g.hom
-  simp only [Scheme.homOfLE_rfl, Category.id_comp]
+  simp only [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp]
   apply cover.hom_ext
   intro i
   exact hloc i
@@ -1145,13 +1147,13 @@ private lemma partialMaps_equiv_of_component_pullbacks_equiv
           α.inv ≫ (V i).toScheme.homOfLE hW ≫ (e i).resLE P.domain Q hQ := by
       apply (cancel_mono P.domain.ι).mp
       calc
-        _ = (T i).ι := Scheme.homOfLE_ι _ _
-        _ = α.inv ≫ (Wi i).ι ≫ e i := (Scheme.Hom.isoImage_inv_ι (e i) (Wi i)).symm
+        _ = (T i).ι := AlgebraicGeometry.Scheme.homOfLE_ι _ _
+        _ = α.inv ≫ (Wi i).ι ≫ e i := (AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι (e i) (Wi i)).symm
         _ = α.inv ≫ (V i).toScheme.homOfLE hW ≫ Q.ι ≫ e i :=
           (congrArg (fun k ↦ α.inv ≫ k ≫ e i) ((V i).toScheme.homOfLE_ι hW)).symm
         _ = α.inv ≫ (V i).toScheme.homOfLE hW ≫ (e i).resLE P.domain Q hQ ≫ P.domain.ι :=
           congrArg (fun k ↦ α.inv ≫ (V i).toScheme.homOfLE hW ≫ k)
-            (Scheme.Hom.resLE_comp_ι (e i) hQ).symm
+            (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (e i) hQ).symm
     have hfactorF := hfactor f qf.domain hqfPre (hWif i) (hTf i)
     have hfactorG := hfactor g qg.domain hqgPre (hWig i) (hTg i)
     calc
@@ -1165,14 +1167,14 @@ private lemma partialMaps_equiv_of_component_pullbacks_equiv
         rw [hqgHom]
         simpa only [Category.assoc] using
           (congrArg (fun k ↦ k ≫ g.hom) (hfactorG)).symm
-  let cover : D.toScheme.OpenCover := Scheme.Opens.iSupOpenCover T
+  let cover : D.toScheme.OpenCover := AlgebraicGeometry.Scheme.Opens.iSupOpenCover T
   have hrestrict :
       (f.restrict D hD hDf).hom = (g.restrict D hD hDg).hom := by
     apply cover.hom_ext
     intro i
     change cover.f i ≫ C.X.homOfLE hDf ≫ f.hom =
       cover.f i ≫ C.X.homOfLE hDg ≫ g.hom
-    simpa [cover, Scheme.Opens.iSupOpenCover] using hlocal i
+    simpa [cover, AlgebraicGeometry.Scheme.Opens.iSupOpenCover] using hlocal i
   exact ⟨D, hD, hDf, hDg, hrestrict⟩
 
 private theorem genericPointLocalMap_ext
@@ -1247,12 +1249,12 @@ private theorem irreducibleComponentReduction_package :
         have hrep : (reps i).toRationalMap = q.toRationalMap :=
           ((chooseComponentRepresentative C U V i (fc i)).property.2).trans hrestrict
         exact hlocal.trans
-          ((Scheme.PartialMap.toRationalMap_eq_iff).mp hrep)
+          ((AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff).mp hrep)
       have hpeq : p.equiv r :=
         partialMaps_equiv_of_component_pullbacks_equiv C p r hpη hrη hcomponent
       change assembled.val = f.val
       rw [hassembled]
-      exact (Scheme.PartialMap.toRationalMap_eq_iff).mpr hpeq |>.trans
+      exact (AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff).mpr hpeq |>.trans
         (representativeOver_toRationalMap C f)
     · intro f
       funext i
@@ -1265,7 +1267,7 @@ private theorem irreducibleComponentReduction_package :
       have hglobal : global.val = p.toRationalMap := rfl
       let r := representativeOver C global
       have hr : r.equiv p := by
-        apply (Scheme.PartialMap.toRationalMap_eq_iff).mp
+        apply (AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff).mp
         rw [representativeOver_toRationalMap, hglobal]
       have hrη : C.genericPoint i ∈ r.domain :=
         genericPoint_mem_dense_open C r.domain r.dense_domain i
@@ -1283,7 +1285,7 @@ private theorem irreducibleComponentReduction_package :
           (restrictRationalMapToComponent C i global).val = q.toRationalMap := rfl
       change (restrictRationalMapToComponent C i global).val = (f i).val
       rw [hrestrict]
-      exact (Scheme.PartialMap.toRationalMap_eq_iff).mpr hcomp |>.trans
+      exact (AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff).mpr hcomp |>.trans
         (chooseComponentRepresentative C U V i (f i)).property.2
   · exact componentGenericPointMapAux_point C
   · exact componentGenericPointMapAux_stalk C
@@ -1340,7 +1342,7 @@ private theorem irreducibleComponentReduction_package :
         (congrArg C.X.presheaf.stalk (congrArg U.ι hUpt)) HEq.rfl hUhom)
     have hresPoint : x0.val = e xq.val := by
       change (res xq).val = e xq.val
-      rw [Scheme.Hom.coe_resLE_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.coe_resLE_apply]
     let κ := C.X.presheaf.stalkCongr (.of_eq hresPoint)
     have hBpoint : B.point = r.hom x0' :=
       (C.genericPointMapForRationalMaps).map_point f r
@@ -1351,7 +1353,7 @@ private theorem irreducibleComponentReduction_package :
     have hidx : x0 = x0' := by
       apply Subtype.ext
       change (res xq).val = C.genericPoint i
-      rw [Scheme.Hom.coe_resLE_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.coe_resLE_apply]
       change (U.ι (V.ι ηV)) = _
       rfl
     have hpoint : A.point = B.point :=
@@ -1381,16 +1383,16 @@ private theorem irreducibleComponentReduction_package :
     have hresSquare :
       (r.domain.stalkIso x0).hom ≫ κ.hom ≫ e.stalkMap xq.val =
           res.stalkMap xq ≫ (q.domain.stalkIso xq).hom := by
-      simpa [κ, Scheme.Hom.resLEStalkMap,
+      simpa [κ, AlgebraicGeometry.Scheme.Hom.resLEStalkMap,
         TopCat.Presheaf.stalkCongr_hom] using
-          (Scheme.Hom.resLEStalkMap e hpre xq).hom.w
+          (AlgebraicGeometry.Scheme.Hom.resLEStalkMap e hpre xq).hom.w
     have heCancel :
         e.stalkMap xq.val ≫ (V.stalkIso xq.val).hom ≫
           (U.stalkIso (V.ι xq.val)).hom = 𝟙 _ := by
       dsimp [e]
-      rw [Scheme.Hom.stalkMap_comp]
-      rw [← Scheme.Opens.stalkIso_inv U (V.ι xq.val)]
-      rw [← Scheme.Opens.stalkIso_inv V xq.val]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
+      rw [← AlgebraicGeometry.Scheme.Opens.stalkIso_inv U (V.ι xq.val)]
+      rw [← AlgebraicGeometry.Scheme.Opens.stalkIso_inv V xq.val]
       let I := V.stalkIso xq.val ≪≫ U.stalkIso (V.ι xq.val)
       calc
         _ = ((U.stalkIso (V.ι xq.val)).inv ≫ (V.stalkIso xq.val).inv) ≫
@@ -1416,7 +1418,7 @@ private theorem irreducibleComponentReduction_package :
     have hqStalk : q.hom.stalkMap xq =
         r.hom.stalkMap x0 ≫ res.stalkMap xq := by
       change (res ≫ r.hom).stalkMap xq = _
-      simpa only [hqpoint] using Scheme.Hom.stalkMap_comp res r.hom xq
+      simpa only [hqpoint] using AlgebraicGeometry.Scheme.Hom.stalkMap_comp res r.hom xq
     cases hqpoint
     have hbridge0 : HEq
         (q.hom.stalkMap xq ≫ (q.domain.stalkIso xq).hom ≫
@@ -1503,3 +1505,4 @@ end GenericPointMapContext
 end AlgebraicGeometry
 
 end
+end Stacks

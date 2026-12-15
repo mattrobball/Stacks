@@ -113,17 +113,19 @@ the right adjoints of `u₁` and `u₂`, which needs no acyclicity hypothesis an
 * [Stacks Project, Tag 08Q7](https://stacks.math.columbia.edu/tag/08Q7)
 -/
 
+namespace Stacks
 attribute [local instance] CommAlgCat.polynomialTowerFirst_isContinuous
 attribute [local instance] CommAlgCat.polynomialTowerSecond_isContinuous
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
   (C : Type u) [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
@@ -1024,3 +1026,4 @@ end LowerShriek
 end CommAlgCat
 
 end
+end Stacks

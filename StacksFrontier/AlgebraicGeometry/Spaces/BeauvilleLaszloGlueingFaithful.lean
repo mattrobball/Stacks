@@ -60,9 +60,10 @@ monomorphism it is therefore an isomorphism, which is exactly the required equal
 * [Stacks Project, Tag 0F9S](https://stacks.math.columbia.edu/tag/0F9S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -71,7 +72,7 @@ namespace BeauvilleLaszlo.Space
 private theorem primeSpectrum_cover_of_glueingPair
     {R R' : Type u} [CommRing R] [CommRing R']
     (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) :
+    (hglue : IsGlueingPair g f) :
     Function.Surjective
       (Sum.elim (PrimeSpectrum.comap g)
         (PrimeSpectrum.comap (algebraMap R (Localization.Away f)))) := by
@@ -451,9 +452,9 @@ private theorem isoSpec_inv_comp_eq_specMap
 private theorem equalizer_lift_of_baseChange_map_eq
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S X : Scheme.{u})
     (hS : B.Contains S) (hX : B.Contains X) (g : B.obj hS ⟶ B.obj hX)
-    {Y Z : _root_.AlgebraicGeometry.AlgebraicSpaces B X hX} (φ ψ : Y ⟶ Z)
-    (h : (_root_.BeauvilleLaszlo.Space.baseChange B S X hS hX g).map φ =
-      (_root_.BeauvilleLaszlo.Space.baseChange B S X hS hX g).map ψ)
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX} (φ ψ : Y ⟶ Z)
+    (h : (baseChange B S X hS hX g).map φ =
+      (baseChange B S X hS hX g).map ψ)
     {T E : AlgebraicGeometry.BigFppfOver B X hX} (i : E ⟶ T)
     (p : yoneda.obj T ⟶ Y.obj) (e : yoneda.obj E ⟶ Z.obj)
     (hpb : IsPullback e (yoneda.map i) (diag Z.obj)
@@ -484,10 +485,10 @@ private theorem tensorProduct_equalizer_lift_of_baseChange_map_eq
     [Algebra R S] [Algebra R A]
     (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of S))) (hX : B.Contains (Spec (.of R)))
-    {Y Z : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (φ ψ : Y ⟶ Z)
-    (h : (_root_.BeauvilleLaszlo.Space.baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (φ ψ : Y ⟶ Z)
+    (h : (baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
         ⟨Spec.map (CommRingCat.ofHom (algebraMap R S))⟩).map φ =
-      (_root_.BeauvilleLaszlo.Space.baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
+      (baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
         ⟨Spec.map (CommRingCat.ofHom (algebraMap R S))⟩).map ψ)
     {T E : AlgebraicGeometry.BigFppfOver B (Spec (.of R)) hX} (i : E ⟶ T)
     (p : yoneda.obj T ⟶ Y.obj) (e : yoneda.obj E ⟶ Z.obj)
@@ -501,13 +502,13 @@ private theorem tensorProduct_equalizer_lift_of_baseChange_map_eq
       l ≫ (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map i ≫ eT.hom =
         Spec.map (CommRingCat.ofHom (algebraMap A (TensorProduct R A S))) := by
   have hA : B.Contains (Spec (.of A)) := by
-    change (Spec (.of A)).size < B.cutoff
-    rw [← Scheme.size_congr eT]
+    change (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff
+    rw [← AlgebraicGeometry.Scheme.size_congr eT]
     exact T.left.property
   have hAS : B.Contains (Spec (.of (TensorProduct R A S))) := by
-    change (Spec (.of (TensorProduct R A S))).size < B.cutoff
-    rw [← Scheme.size_congr (pullbackSpecIso R A S)]
-    exact Scheme.size_pullback_lt _ _ hA hS
+    change (AlgebraicGeometry.Scheme.size (Spec (.of (TensorProduct R A S)))) < B.cutoff
+    rw [← AlgebraicGeometry.Scheme.size_congr (pullbackSpecIso R A S)]
+    exact AlgebraicGeometry.Scheme.size_pullback_lt _ _ hA hS
   let a := Spec.map (CommRingCat.ofHom (algebraMap A (TensorProduct R A S)))
   let k := Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight : S →ₐ[R] TensorProduct R A S).toRingHom)
@@ -527,25 +528,25 @@ private theorem tensorProduct_equalizer_lift_of_baseChange_map_eq
 
 private theorem hom_comp_eq_of_baseChanges_eq_of_affine_isGlueable
     (R S : Type u) [CommRing R] [CommRing S] (g : R →+* S) (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+    (hglue : IsGlueingPair g f)
     (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hS : B.Contains (Spec (.of S))) (hX : B.Contains (Spec (.of R)))
-    {Y Z : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (φ ψ : Y ⟶ Z)
-    (h₁ : (_root_.BeauvilleLaszlo.Space.baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (φ ψ : Y ⟶ Z)
+    (h₁ : (baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
         ⟨Spec.map (CommRingCat.ofHom g)⟩).map φ =
-      (_root_.BeauvilleLaszlo.Space.baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
+      (baseChange B (Spec (.of S)) (Spec (.of R)) hS hX
         ⟨Spec.map (CommRingCat.ofHom g)⟩).map ψ)
-    (h₂ : (_root_.BeauvilleLaszlo.Space.baseChange B (Spec (.of (Localization.Away f)))
+    (h₂ : (baseChange B (Spec (.of (Localization.Away f)))
         (Spec (.of R)) hU hX
         ⟨Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away f)))⟩).map φ =
-      (_root_.BeauvilleLaszlo.Space.baseChange B (Spec (.of (Localization.Away f)))
+      (baseChange B (Spec (.of (Localization.Away f)))
         (Spec (.of R)) hU hX
         ⟨Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away f)))⟩).map ψ)
     (T : AlgebraicGeometry.BigFppfOver B (Spec (.of R)) hX)
     (p : yoneda.obj T ⟶ Y.obj)
     (hT : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).obj T))
-    (hA : _root_.AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX T) :
+    (hA : AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX T) :
     p ≫ φ.hom = p ≫ ψ.hom := by
   let G := AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX
   let : HasPullbacks B.Schemes := inferInstance
@@ -639,7 +640,7 @@ private theorem natTrans_eq_of_affine_etale_tests
       AlgebraicGeometry.Space.IsEtale B S hS p → p ≫ φ = p ≫ ψ) : φ = ψ := by
   obtain ⟨I, X, hcover, hatlas⟩ :=
     AlgebraicGeometry.Space.exists_zariski_cover_affine_etale_atlas B S hS F hF
-  apply natTrans_eq_of_locallySurjective _ (Sigma.desc fun i => (X i).ι) hcover.2 hZ
+  apply natTrans_eq_of_locallySurjective _ (Limits.Sigma.desc fun i => (X i).ι) hcover.2 hZ
   apply Sigma.hom_ext
   intro i
   simp only [Sigma.ι_comp_desc_assoc]
@@ -668,7 +669,7 @@ private theorem natTrans_eq_of_affine_etale_tests
 theorem beauvilleLaszloGlueingSpaces_map_injective_of_isGlueable
     (R R' : Type u) [CommRing R] [CommRing R']
     (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+    (hglue : IsGlueingPair g f)
     (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
@@ -687,9 +688,9 @@ theorem beauvilleLaszloGlueingSpaces_map_injective_of_isGlueable
     let jX' : B.obj hX' ⟶ B.obj hX :=
       ⟨Spec.map (CommRingCat.ofHom g)⟩
     ∀ (hcomm : gU ≫ jU = gX' ≫ jX')
-      (Y Z : _root_.AlgebraicGeometry.AlgebraicSpaces B X hX),
-      _root_.AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y →
-      _root_.AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Z →
+      (Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX),
+      AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y →
+      AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Z →
       Function.Injective (fun (φ : Y ⟶ Z) ↦
         (BeauvilleLaszlo.Space.beauvilleLaszloGlueingSpaces
           B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).functor.map φ) := by
@@ -697,12 +698,12 @@ theorem beauvilleLaszloGlueingSpaces_map_injective_of_isGlueable
   let L := BeauvilleLaszlo.Space.beauvilleLaszloGlueingSpaces
     B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm
   have hUeq :
-      (_root_.BeauvilleLaszlo.Space.baseChange B U X hU hX jU).map φ =
-        (_root_.BeauvilleLaszlo.Space.baseChange B U X hU hX jU).map ψ :=
+      (baseChange B U X hU hX jU).map φ =
+        (baseChange B U X hU hX jU).map ψ :=
     map_eq_of_comp_iso_map_eq _ _ _ L.overUIso φ ψ hmap
   have hX'eq :
-      (_root_.BeauvilleLaszlo.Space.baseChange B X' X hX' hX jX').map φ =
-        (_root_.BeauvilleLaszlo.Space.baseChange B X' X hX' hX jX').map ψ :=
+      (baseChange B X' X hX' hX jX').map φ =
+        (baseChange B X' X hX' hX jX').map ψ :=
     map_eq_of_comp_iso_map_eq _ _ _ L.overX'Iso φ ψ hmap
   apply ObjectProperty.hom_ext
   apply natTrans_eq_of_affine_etale_tests B X hX Y.property Z.property.isSheaf φ.hom ψ.hom
@@ -713,3 +714,4 @@ theorem beauvilleLaszloGlueingSpaces_map_injective_of_isGlueable
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

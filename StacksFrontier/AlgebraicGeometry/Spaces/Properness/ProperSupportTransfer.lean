@@ -80,17 +80,19 @@ isomorphism by `AlgebraicGeometry.Space.isProper_of_isIso` and composition.
 * [Stacks Project, Tag 083M](https://stacks.math.columbia.edu/tag/083M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A closed subspace inside the proper support of a sheaf is proper over the base.** Let
@@ -133,3 +135,4 @@ theorem isProper_comp_of_hasProperSupport_of_range_subset
 end AlgebraicGeometry.Space
 
 end
+end Stacks

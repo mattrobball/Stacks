@@ -52,13 +52,15 @@ and Stacks 0EWH.
 * [Stacks Project, Tag 0EWH](https://stacks.math.columbia.edu/tag/0EWH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -92,13 +94,13 @@ def sheafPushforwardSmallEtaleGlobalSectionsIso :
 the small étale site. -/
 theorem rightAcyclic_smallEtaleGlobalSections_sheafPushforward
     (I : Sheaf J AddCommGrpCat.{u + 1}) (hI : Injective I) :
-    ((sheafSections (SmallEtale.topology E X.obj X.property) AddCommGrpCat.{u + 1}).obj
-        (op (SmallEtale.final E X.obj X.property))).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections (SmallEtale.topology E X.obj X.property) AddCommGrpCat.{u + 1}).obj
+        (op (SmallEtale.final E X.obj X.property))))
       (((SmallEtale.inclusion E X.obj X.property).sheafPushforwardContinuous
         AddCommGrpCat.{u + 1} (SmallEtale.topology E X.obj X.property) J).obj I) :=
   have := ((SmallEtale.inclusion E X.obj X.property).sheafAdjunctionContinuous
     AddCommGrpCat.{u + 1} (SmallEtale.topology E X.obj X.property) J).map_injective I hI
-  Functor.rightAcyclic_of_injective _ _
+  CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 variable {E X}
 
@@ -110,8 +112,8 @@ sections of `π_X⁻¹K` on the big étale site over `X` are those of `K` on the
 `RΓ((Sch/X)_étale, π_X⁻¹K) = RΓ(X_étale, K)`, naturally in `K`. -/
 def derivedGlobalSectionsSmallEtaleIso
     (hJ : BigEtaleOver.topology E X.obj X.property = J) :
-    ((SmallEtale.inclusion E X.obj X.property).sheafPullback AddCommGrpCat.{u + 1}
-        (SmallEtale.topology E X.obj X.property) J).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback AddCommGrpCat.{u + 1}
+        (SmallEtale.topology E X.obj X.property) J)) ⋙
       ((sheafSections J AddCommGrpCat.{u + 1}).obj
         (op (Over.mk (𝟙 (E.obj X.obj X.property))))).rightDerivedFunctorPlus ≅
     ((sheafSections (SmallEtale.topology E X.obj X.property) AddCommGrpCat.{u + 1}).obj
@@ -125,18 +127,18 @@ def derivedGlobalSectionsSmallEtaleIso
   obtain ⟨hR₁, hR₂⟩ := smallEtaleInclusion_sheafPushforward_exact E X hJ
   haveI := isIso_smallEtaleInclusion_sheafAdjunction_unit E X hJ
   haveI : R.Additive := Functor.additive_of_preserves_binary_products _
-  exact Functor.isoWhiskerLeft L.mapDerivedCategoryPlus
-      ((Functor.rightDerivedFunctorPlusNatIso
+  exact Functor.isoWhiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus L)
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
           (sheafPushforwardSmallEtaleGlobalSectionsIso E X (J := J))).symm ≪≫
-        Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic R _
+        CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic R _
           (rightAcyclic_smallEtaleGlobalSections_sheafPushforward E X) ≪≫
-        Functor.isoWhiskerRight (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus R)
+        Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus R)
           _) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (Stacks.DerivedFunctor.mapDerivedCategoryPlusCompIso L R ≪≫
-        (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (L ⋙ R)).symm ≪≫
-        Functor.rightDerivedFunctorPlusIdIsoOf (L ⋙ R) (asIso adj.unit).symm)
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (L ⋙ R)).symm ≪≫
+        CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (L ⋙ R) (asIso adj.unit).symm)
       _ ≪≫
     Functor.leftUnitor _
 
@@ -156,7 +158,7 @@ variable (E : BigEtaleSite.{u}) (K : Precoverage E.Scheme)
   (hrefine : ∀ (U : E.Scheme) (R : Presieve U), R ∈ K U →
     ∃ S : Presieve U, S ∈ E.precoverage U ∧
       ∀ ⦃V : E.Scheme⦄ (v : V ⟶ U), S v →
-        ∃ (W : E.Scheme) (f : W ⟶ V), IsProper (E.inclusion.map f) ∧
+        ∃ (W : E.Scheme) (f : W ⟶ V), AlgebraicGeometry.IsProper (E.inclusion.map f) ∧
           Presieve.singleton f ∈ K V ∧
           ∃ T : Presieve W, T ∈ E.precoverage W ∧ T.FactorsThruAlong R (f ≫ v))
   (X : E.Scheme)
@@ -188,25 +190,25 @@ def derivedGlobalSectionsFineComparisonIso
         (op (SmallEtale.final E X.obj X.property))).rightDerivedFunctorPlus.obj M ≅
       (Stacks.globalSectionsOver (properEtaleCohomologyComparison E K hle hsheaf hR
           hrefine).fineCoverage.toGrothendieck X).rightDerivedFunctorPlus.obj
-        ((abelianComparisonPullback (properEtaleCohomologyComparison E K hle hsheaf hR
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback (properEtaleCohomologyComparison E K hle hsheaf hR
             hrefine).fineCoverage (properEtaleCohomologyComparison E K hle hsheaf hR
-            hrefine).coarseCoverage X).mapDerivedCategoryPlus.obj
-          (((SmallEtale.inclusion E X.obj X.property).sheafPullback AddCommGrpCat.{u + 1}
+            hrefine).coarseCoverage X)).obj
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback AddCommGrpCat.{u + 1}
             (SmallEtale.topology E X.obj X.property)
-            (E.topology.over X)).mapDerivedCategoryPlus.obj M)) := by
+            (E.topology.over X))).obj M)) := by
   let L := (SmallEtale.inclusion E X.obj X.property).sheafPullback AddCommGrpCat.{u + 1}
     (SmallEtale.topology E X.obj X.property) (E.topology.over X)
   have hK : ∀ i : ℤ, (properEtaleCohomologyComparison E K hle hsheaf hR hrefine).weakSerre X
       ((DerivedCategory.Plus.homologyFunctor (Sheaf (E.topology.over X) AddCommGrpCat.{u + 1})
-        i).obj (L.mapDerivedCategoryPlus.obj M)) :=
+        i).obj ((CategoryTheory.Functor.mapDerivedCategoryPlus L).obj M)) :=
     fun i => ⟨_, hM i, ⟨((Stacks.DerivedFunctor.derivedHomologyIso L i).app
       (DerivedCategory.Plus.ι.obj M)).symm⟩⟩
   have h0EZH := isIso_derivedCohomologyComparison_app_of_weakSerre
     (properEtaleCohomologyComparison E K hle hsheaf hR hrefine) X
-    (L.mapDerivedCategoryPlus.obj M) hK
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus L).obj M) hK
   exact ((derivedGlobalSectionsSmallEtaleIso (bigEtaleOver_topology_eq_of_obj E X)).app M).symm ≪≫
     @asIso _ _ _ _ ((derivedCohomologyComparison (properEtaleCohomologyComparison E K hle hsheaf
-      hR hrefine) X).app (L.mapDerivedCategoryPlus.obj M)) h0EZH
+      hR hrefine) X).app ((CategoryTheory.Functor.mapDerivedCategoryPlus L).obj M)) h0EZH
 
 /-- The cohomology sheaves of a torsion abelian sheaf placed in degree zero are torsion. -/
 theorem torsionSheafProperty_homology_singleFunctor
@@ -256,9 +258,9 @@ def cohomologyFineComparisonIso
           (torsionSheafProperty_homology_singleFunctor E X F hF) ≪≫
         (Stacks.globalSectionsOver (properEtaleCohomologyComparison E K hle hsheaf hR
           hrefine).fineCoverage.toGrothendieck X).rightDerivedFunctorPlus.mapIso
-          ((abelianComparisonPullback (properEtaleCohomologyComparison E K hle hsheaf hR
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback (properEtaleCohomologyComparison E K hle hsheaf hR
               hrefine).fineCoverage (properEtaleCohomologyComparison E K hle hsheaf hR
-              hrefine).coarseCoverage X).mapDerivedCategoryPlus.mapIso
+              hrefine).coarseCoverage X)).mapIso
               ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle _ 0).app F) ≪≫
             (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle _ 0).app _)) ≪≫
     ((Stacks.DerivedIndexing.rightDerivedIso _ q).app _).symm
@@ -315,3 +317,4 @@ end FineTopology
 end AlgebraicGeometry
 
 end
+end Stacks

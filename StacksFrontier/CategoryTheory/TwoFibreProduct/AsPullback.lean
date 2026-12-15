@@ -46,39 +46,41 @@ of categories. On objects it sends `(a, b, f)` to `((a, b, H f), F a, (𝟙, f�
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.CategoricalPullback
 
-variable {A : Type*} [Category A] {B : Type*} [Category B]
-variable {C : Type*} [Category C] {D : Type*} [Category D]
+variable {A : Type*} [CategoryTheory.Category A] {B : Type*} [CategoryTheory.Category B]
+variable {C : Type*} [CategoryTheory.Category C] {D : Type*} [CategoryTheory.Category D]
 variable (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D)
 
 /-- The top map `Θ : A ×_C B ⥤ A ×_D B` of the square, sending `(a, b, f)` to `(a, b, H f)` and a
 morphism `(x, y)` to `(x, y)`. -/
 @[simps]
-def mapBase : CategoricalPullback F G ⥤ CategoricalPullback (F ⋙ H) (G ⋙ H) where
+def mapBase : CategoryTheory.Limits.CategoricalPullback F G ⥤ CategoryTheory.Limits.CategoricalPullback (F ⋙ H) (G ⋙ H) where
   obj M := { fst := M.fst, snd := M.snd, iso := H.mapIso M.iso }
   map {M N} φ :=
     { fst := φ.fst
       snd := φ.snd
-      w := by simp [← Functor.map_comp] }
+      w := by simp [← CategoryTheory.Functor.map_comp] }
 
 /-- The left map `π : A ×_C B ⥤ C` of the square, namely `π₁ ⋙ F`, sending `(a, b, f)` to
 `F a`. -/
-def toBase : CategoricalPullback F G ⥤ C := π₁ F G ⋙ F
+def toBase : CategoryTheory.Limits.CategoricalPullback F G ⥤ C := CategoryTheory.Limits.CategoricalPullback.π₁ F G ⋙ F
 
 /-- The functor `toBase F G` sends `M` to `F.obj M.fst`. -/
-@[simp] lemma toBase_obj (M : CategoricalPullback F G) : (toBase F G).obj M = F.obj M.fst := rfl
+@[simp] lemma toBase_obj (M : CategoryTheory.Limits.CategoricalPullback F G) : (toBase F G).obj M = F.obj M.fst := rfl
 
 /-- The functor `toBase F G` sends a morphism `φ` to `F.map φ.fst`. -/
-@[simp] lemma toBase_map {M N : CategoricalPullback F G} (φ : M ⟶ N) :
+@[simp] lemma toBase_map {M N : CategoryTheory.Limits.CategoricalPullback F G} (φ : M ⟶ N) :
     (toBase F G).map φ = F.map φ.fst := rfl
 
 /-- The right map `ρ : A ×_D B ⥤ C ×_D C` of the square, sending `(a, b, g)` to `(F a, G b, g)`
 and a morphism `(x, y)` to `(F x, G y)`. -/
 @[simps]
 def toRelativeDiagonalTarget :
-    CategoricalPullback (F ⋙ H) (G ⋙ H) ⥤ CategoricalPullback H H where
+    CategoryTheory.Limits.CategoricalPullback (F ⋙ H) (G ⋙ H) ⥤ CategoryTheory.Limits.CategoricalPullback H H where
   obj M := { fst := F.obj M.fst, snd := G.obj M.snd, iso := M.iso }
   map {M N} φ := { fst := F.map φ.fst, snd := G.map φ.snd, w := φ.w }
 
@@ -87,17 +89,17 @@ square 2-commutes; its component at `(a, b, f)` is `(𝟙_{F a}, f⁻¹)`. -/
 @[stacks 04Z1, simps!]
 def relativeDiagonalSquareIso :
     (mapBase F G H ⋙ toRelativeDiagonalTarget F G H) ≅ (toBase F G ⋙ relativeDiagonal H) :=
-  NatIso.ofComponents
-    (fun M => mkIso (F := H) (G := H) (Iso.refl (F.obj M.fst)) M.iso.symm (by
-      simp [mapBase, toRelativeDiagonalTarget, toBase, ← Functor.map_comp]))
+  CategoryTheory.NatIso.ofComponents
+    (fun M => CategoryTheory.Limits.CategoricalPullback.mkIso (F := H) (G := H) (CategoryTheory.Iso.refl (F.obj M.fst)) M.iso.symm (by
+      simp [mapBase, toRelativeDiagonalTarget, toBase, ← CategoryTheory.Functor.map_comp]))
     (by
       intro M N φ
-      refine hom_ext ?_ ?_
+      refine CategoryTheory.Limits.CategoricalPullback.hom_ext ?_ ?_
       · simp [mapBase, toRelativeDiagonalTarget, toBase]
-      · simp only [Functor.comp_map, comp_snd, mkIso_hom_snd, Iso.symm_hom, mapBase_map_snd,
+      · simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Limits.CategoricalPullback.comp_snd, CategoryTheory.Limits.CategoricalPullback.mkIso_hom_snd, CategoryTheory.Iso.symm_hom, mapBase_map_snd,
           toRelativeDiagonalTarget_map_snd, relativeDiagonal_map_snd, toBase_map]
-        rw [Iso.comp_inv_eq, Category.assoc, φ.w, ← Category.assoc, Iso.inv_hom_id,
-          Category.id_comp])
+        rw [CategoryTheory.Iso.comp_inv_eq, CategoryTheory.Category.assoc, φ.w, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id,
+          CategoryTheory.Category.id_comp])
 
 /-- **Stacks 04Z1.** The functor `A ×_C B ⥤ (A ×_D B) ×_{C ×_D C} C` induced by
 `(Θ, π, σ)` into the explicit 2-fibre product of the cospan
@@ -105,8 +107,8 @@ def relativeDiagonalSquareIso :
 `((a, b, H f), F a, (𝟙_{F a}, f⁻¹))`, and a morphism `(x, y)` to `((x, y), F x)`. -/
 @[stacks 04Z1, simps]
 def toRelativeDiagonalPullback :
-    CategoricalPullback F G ⥤
-      CategoricalPullback (toRelativeDiagonalTarget F G H) (relativeDiagonal H) where
+    CategoryTheory.Limits.CategoricalPullback F G ⥤
+      CategoryTheory.Limits.CategoricalPullback (toRelativeDiagonalTarget F G H) (relativeDiagonal H) where
   obj M :=
     { fst := (mapBase F G H).obj M
       snd := (toBase F G).obj M
@@ -120,56 +122,56 @@ def toRelativeDiagonalPullback :
 instance faithful_toRelativeDiagonalPullback :
     (toRelativeDiagonalPullback F G H).Faithful where
   map_injective h :=
-    hom_ext (congrArg (fun k => k.fst.fst) h) (congrArg (fun k => k.fst.snd) h)
+    CategoryTheory.Limits.CategoricalPullback.hom_ext (congrArg (fun k => k.fst.fst) h) (congrArg (fun k => k.fst.snd) h)
 
 /-- The functor `toRelativeDiagonalPullback` is full. -/
 instance full_toRelativeDiagonalPullback : (toRelativeDiagonalPullback F G H).Full := by
   constructor
   intro M N g
   have hl0 : F.map (X := M.fst) (Y := N.fst) g.fst.fst ≫ 𝟙 (F.obj N.fst)
-      = 𝟙 (F.obj M.fst) ≫ g.snd := congrArg Hom.fst g.w
+      = 𝟙 (F.obj M.fst) ≫ g.snd := congrArg CategoryTheory.Limits.CategoricalPullback.Hom.fst g.w
   have hr : G.map (X := M.snd) (Y := N.snd) g.fst.snd ≫ N.iso.inv = M.iso.inv ≫ g.snd :=
-    congrArg Hom.snd g.w
+    congrArg CategoryTheory.Limits.CategoricalPullback.Hom.snd g.w
   have hl : F.map (X := M.fst) (Y := N.fst) g.fst.fst = g.snd := by simpa using hl0
   refine ⟨{ fst := g.fst.fst, snd := g.fst.snd, w := ?_ }, ?_⟩
-  · rw [← hl, Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp] at hr
+  · rw [← hl, CategoryTheory.Iso.comp_inv_eq, CategoryTheory.Category.assoc, CategoryTheory.Iso.eq_inv_comp] at hr
     exact hr.symm
-  · exact hom_ext (hom_ext rfl rfl) hl
+  · exact CategoryTheory.Limits.CategoricalPullback.hom_ext (CategoryTheory.Limits.CategoricalPullback.hom_ext rfl rfl) hl
 
 /-- The functor `toRelativeDiagonalPullback` is essentially surjective: an object
 `((a, b, g), c, (h₁, h₂))` of the target is isomorphic to the image of `(a, b, h₁ ≪≫ h₂.symm)`. -/
 instance essSurj_toRelativeDiagonalPullback : (toRelativeDiagonalPullback F G H).EssSurj := by
   constructor
   intro Y
-  rw [Functor.essImage]
-  set e1 : F.obj Y.fst.fst ≅ Y.snd := (π₁ H H).mapIso Y.iso with he1
-  set e2 : G.obj Y.fst.snd ≅ Y.snd := (π₂ H H).mapIso Y.iso with he2
+  rw [CategoryTheory.Functor.essImage]
+  set e1 : F.obj Y.fst.fst ≅ Y.snd := (CategoryTheory.Limits.CategoricalPullback.π₁ H H).mapIso Y.iso with he1
+  set e2 : G.obj Y.fst.snd ≅ Y.snd := (CategoryTheory.Limits.CategoricalPullback.π₂ H H).mapIso Y.iso with he2
   refine ⟨{ fst := Y.fst.fst, snd := Y.fst.snd, iso := e1 ≪≫ e2.symm }, ⟨?_⟩⟩
   have hw := Y.iso.hom.w
   simp only [toRelativeDiagonalTarget, relativeDiagonal_obj_iso, relativeDiagonal_obj_fst,
-    relativeDiagonal_obj_snd, Iso.refl_hom, Category.comp_id] at hw
+    relativeDiagonal_obj_snd, CategoryTheory.Iso.refl_hom, CategoryTheory.Category.comp_id] at hw
   have hg : Y.fst.iso.hom = H.map e1.hom ≫ H.map e2.inv := by
-    rw [show e1.hom = Y.iso.hom.fst from rfl, hw, Category.assoc, ← Functor.map_comp,
+    rw [show e1.hom = Y.iso.hom.fst from rfl, hw, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp,
       show (Y.iso.hom.snd : _) = e2.hom from rfl, e2.hom_inv_id]
     simp
-  refine mkIso (mkIso (Iso.refl _) (Iso.refl _) ?_) e1 ?_
-  · simp only [Functor.comp_obj, Iso.refl_hom, Functor.comp_map, Functor.map_id, hg,
-      Category.id_comp, Category.comp_id]
+  refine CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) ?_) e1 ?_
+  · simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Iso.refl_hom, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_id, hg,
+      CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
     exact (H.map_comp e1.hom e2.inv).symm
-  · apply hom_ext
+  · apply CategoryTheory.Limits.CategoricalPullback.hom_ext
     · simp only [he1]
-      simp only [relativeDiagonal_obj_fst, comp_fst, toRelativeDiagonalTarget_map_fst,
-        mkIso_hom_fst, Iso.refl_hom, Functor.map_id, toRelativeDiagonalPullback_obj_iso,
-        Iso.app_hom, Functor.mapIso_hom, π₁_map, relativeDiagonal_map,
+      simp only [relativeDiagonal_obj_fst, CategoryTheory.Limits.CategoricalPullback.comp_fst, toRelativeDiagonalTarget_map_fst,
+        CategoryTheory.Limits.CategoricalPullback.mkIso_hom_fst, CategoryTheory.Iso.refl_hom, CategoryTheory.Functor.map_id, toRelativeDiagonalPullback_obj_iso,
+        CategoryTheory.Iso.app_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.Limits.CategoricalPullback.π₁_map, relativeDiagonal_map,
         relativeDiagonalSquareIso_hom_app_fst]
       rfl
     · simp only [toRelativeDiagonalTarget, toRelativeDiagonalPullback, mapBase, toBase,
-        Functor.comp_obj, relativeDiagonalSquareIso, Functor.comp_map, π₁_map,
-        mkIso_hom_fst, Iso.refl_hom, Functor.map_id, mkIso_hom_snd, comp_snd, Category.id_comp,
-        NatIso.ofComponents.app, he1, he2, Iso.trans_symm, Iso.symm_symm_eq, Functor.mapIso_hom,
-        Iso.trans_hom, π₂_map, Iso.symm_hom, Functor.mapIso_inv, Category.assoc,
+        CategoryTheory.Functor.comp_obj, relativeDiagonalSquareIso, CategoryTheory.Functor.comp_map, CategoryTheory.Limits.CategoricalPullback.π₁_map,
+        CategoryTheory.Limits.CategoricalPullback.mkIso_hom_fst, CategoryTheory.Iso.refl_hom, CategoryTheory.Functor.map_id, CategoryTheory.Limits.CategoricalPullback.mkIso_hom_snd, CategoryTheory.Limits.CategoricalPullback.comp_snd, CategoryTheory.Category.id_comp,
+        CategoryTheory.NatIso.ofComponents.app, he1, he2, CategoryTheory.Iso.trans_symm, CategoryTheory.Iso.symm_symm_eq, CategoryTheory.Functor.mapIso_hom,
+        CategoryTheory.Iso.trans_hom, CategoryTheory.Limits.CategoricalPullback.π₂_map, CategoryTheory.Iso.symm_hom, CategoryTheory.Functor.mapIso_inv, CategoryTheory.Category.assoc,
         relativeDiagonal_map_snd]
-      rw [show Y.iso.inv.fst ≫ Y.iso.hom.fst = 𝟙 _ from congrArg Hom.fst Y.iso.inv_hom_id]
+      rw [show Y.iso.inv.fst ≫ Y.iso.hom.fst = 𝟙 _ from congrArg CategoryTheory.Limits.CategoricalPullback.Hom.fst Y.iso.inv_hom_id]
       simp
 
 /-- **Stacks 04Z1.** The square above is a 2-fibre product diagram: the induced functor
@@ -182,3 +184,4 @@ theorem isEquivalence_toRelativeDiagonalPullback :
     essSurj := essSurj_toRelativeDiagonalPullback F G H }
 
 end CategoryTheory.Limits.CategoricalPullback
+end Stacks

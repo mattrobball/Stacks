@@ -41,15 +41,17 @@ those prime divisors, so `z` generates `𝔭`.
 * [Stacks Project, Tag 0BE6](https://stacks.math.columbia.edu/tag/0BE6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 open scoped Classical in
 /-- The Weil divisor of a single prime divisor, with coefficient `1` at it and `0` elsewhere. -/
@@ -62,7 +64,7 @@ def primeWeilDivisor (Z : PrimeDivisor X) : WeilDivisor X :=
     have hne' : W ≠ Z := by simpa using hne
     simp [hne'] at hW⟩
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 open scoped Classical in
 /-- The coefficient of `primeWeilDivisor Z` at `W` is `1` if `W = Z` and `0` otherwise. -/
 @[simp]
@@ -110,7 +112,7 @@ theorem exists_forall_ord_eq_of_surjective_picardToWeilDivisorClassGroup
   by_cases ha0 : a = 0
   · exact ⟨U, hxU, b, hb, fun W hW => by simpa [ha0] using hsum W hW⟩
   · refine ⟨U, hxU, a * b, mul_ne_zero ha0 hb, fun W hW => ?_⟩
-    rw [Scheme.ord_mul ha0 hb]
+    rw [AlgebraicGeometry.Scheme.ord_mul ha0 hb]
     exact hsum W hW
 
 /-- The order of a nonzero rational function in the local ring at a prime divisor `Z`, computed in
@@ -124,7 +126,7 @@ private theorem ordFrac_eq_exp_of_ord_eq {A : Type*} [CommRing A] [IsDomain A] [
     Ring.ordFrac A z = WithZero.exp n := by
   have hcoh : coheight Z.genericPoint = 1 := PrimeDivisor.coheight_genericPoint Z
   have : Ring.KrullDimLE 1 (X.presheaf.stalk Z.genericPoint) :=
-    krullDimLE_of_coheight_le hcoh.le
+    AlgebraicGeometry.krullDimLE_of_coheight_le hcoh.le
   have ht := Stacks.RingTheory.HeightOneOrders.ordFrac_ringEquiv e he z
   change X.ordHom Z.genericPoint hcoh z = _ at ht
   rw [← ht, (X.ord_eq_iff hcoh hz).mp hn]
@@ -170,3 +172,4 @@ theorem uniqueFactorizationMonoid_stalk_of_surjective_picardToWeilDivisorClassGr
 end AlgebraicGeometry
 
 end
+end Stacks

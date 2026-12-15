@@ -110,24 +110,24 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (h : X ⟶ Spec (.of A))
 every open `W`, the image of `a ∈ A` in `Γ(X, W)` is the image, under the structure map
 `h^{-1}𝒪_{Spec A} ⟶ 𝒪_X`, of a section of `h^{-1}𝒪_{Spec A}` over `W`. This is the triangle
 identity of `h^{-1} ⊣ h_*` at the structure map. -/
-theorem exists_inverseImageStructureMap_app_eq_baseRingHom (W : X.Opens) (a : A) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_inverseImageStructureMap_app_eq_baseRingHom (W : X.Opens) (a : A) :
     ∃ c : ((TopCat.Sheaf.pullback CommRingCat h.base).obj (Spec (.of A)).sheaf).obj.obj (op W),
-      ((inverseImageStructureMap h).hom.app (op W)).hom c =
+      ((Stacks.AlgebraicGeometry.inverseImageStructureMap h).hom.app (op W)).hom c =
         (Stacks.Cech.baseRingHom h W).hom a := by
   let baseAdjunction := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat h.base
   let baseUnit := baseAdjunction.unit.app (Spec (.of A)).sheaf
   let structureMap : (Spec (.of A)).sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat h.base).obj X.sheaf := ⟨h.c⟩
   have htriangle : baseUnit ≫ (TopCat.Sheaf.pushforward CommRingCat h.base).map
-      (inverseImageStructureMap h) = structureMap := by
-    change baseAdjunction.homEquiv (Spec (.of A)).sheaf X.sheaf (inverseImageStructureMap h) =
+      (Stacks.AlgebraicGeometry.inverseImageStructureMap h) = structureMap := by
+    change baseAdjunction.homEquiv (Spec (.of A)).sheaf X.sheaf (Stacks.AlgebraicGeometry.inverseImageStructureMap h) =
       structureMap
     exact (baseAdjunction.homEquiv (Spec (.of A)).sheaf X.sheaf).apply_symm_apply structureMap
   let a₀ : Γ(Spec (.of A), ⊤) := (_root_.AlgebraicGeometry.toSpecΓ (CommRingCat.of A)).hom a
   refine ⟨((TopCat.Sheaf.pullback CommRingCat h.base).obj (Spec (.of A)).sheaf).obj.map
     (homOfLE le_top).op ((baseUnit.hom.app (op ⊤)).hom a₀), ?_⟩
   have hnat := ConcreteCategory.congr_hom
-    ((inverseImageStructureMap h).hom.naturality (homOfLE (le_top : W ≤ ⊤)).op)
+    ((Stacks.AlgebraicGeometry.inverseImageStructureMap h).hom.naturality (homOfLE (le_top : W ≤ ⊤)).op)
     ((baseUnit.hom.app (op ⊤)).hom a₀)
   have htop := ConcreteCategory.congr_hom
     (congrArg (fun φ => φ.hom.app (op (⊤ : Opens (Spec (.of A))))) htriangle) a₀
@@ -136,19 +136,19 @@ theorem exists_inverseImageStructureMap_app_eq_baseRingHom (W : X.Opens) (a : A)
 
 /-- The de Rham differential `Ω^p_{X/S} ⟶ Ω^{p+1}_{X/S}`, as a morphism of the underlying
 presheaves of abelian groups. -/
-def deRhamPresheafD (p : ℕ) :
-    (relativeDifferentialForms h (p : ℤ)).presheaf ⟶
-      (relativeDifferentialForms h ((p + 1 : ℕ) : ℤ)).presheaf :=
-  ((SheafOfModules.toSheaf _).map (h.deRhamComplex.d p (p + 1))).hom
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD (p : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h (p : ℤ)).presheaf ⟶
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h ((p + 1 : ℕ) : ℤ)).presheaf :=
+  ((SheafOfModules.toSheaf _).map ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex h).d p (p + 1))).hom
 
 /-- **The de Rham differential of a scheme over `Spec A` is `A`-linear on sections**, for the
 action of `A` through the structural map. -/
-theorem deRhamPresheafD_app_smul (p : ℕ) (W : X.Opens) (a : A)
-    (x : Γ(relativeDifferentialForms h (p : ℤ), W)) :
-    (deRhamPresheafD h p).app (op W) ((Stacks.Cech.baseRingHom h W).hom a • x) =
-      (Stacks.Cech.baseRingHom h W).hom a • (deRhamPresheafD h p).app (op W) x := by
-  obtain ⟨c, hc⟩ := exists_inverseImageStructureMap_app_eq_baseRingHom h W a
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD_app_smul (p : ℕ) (W : X.Opens) (a : A)
+    (x : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h (p : ℤ), W)) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD h p).app (op W) ((Stacks.Cech.baseRingHom h W).hom a • x) =
+      (Stacks.Cech.baseRingHom h W).hom a • (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD h p).app (op W) x := by
+  obtain ⟨c, hc⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.exists_inverseImageStructureMap_app_eq_baseRingHom h W a
   rw [← hc]
-  exact ((h.deRhamComplex.d p (p + 1)).val.app (op W)).hom.map_smul c x
+  exact (((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex h).d p (p + 1)).val.app (op W)).hom.map_smul c x
 
 end AlgebraicGeometry.Scheme.Hom

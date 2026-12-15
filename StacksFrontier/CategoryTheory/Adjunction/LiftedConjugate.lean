@@ -24,9 +24,11 @@ the composite right adjoints is computed on underlying objects by the ambient co
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C₁ C₂ C₃ C₄ : Type*} [Category C₁] [Category C₂] [Category C₃] [Category C₄]
   {P₁ : ObjectProperty C₁} {P₂ : ObjectProperty C₂} {P₃ : ObjectProperty C₃}
@@ -42,7 +44,7 @@ theorem restrictFullyFaithful_lift_counit_app_hom {L : C₁ ⥤ C₂} {R : C₂ 
       adj.counit.app Y.obj := by
   have h := Adjunction.map_restrictFullyFaithful_counit_app adj P₁.fullyFaithfulι
     P₂.fullyFaithfulι (P₂.liftCompιIso _ hL).symm (P₁.liftCompιIso _ hR).symm Y
-  exact h.trans (by simp [liftCompιIso])
+  exact h.trans (by simp [CategoryTheory.ObjectProperty.liftCompιIso])
 
 variable {Lf : C₁ ⥤ C₂} {Rf : C₂ ⥤ C₁} {Lf' : C₃ ⥤ C₄} {Rf' : C₄ ⥤ C₃}
   {Lg : C₁ ⥤ C₃} {Rg : C₃ ⥤ C₁} {Lg' : C₂ ⥤ C₄} {Rg' : C₄ ⥤ C₂}
@@ -82,7 +84,7 @@ theorem eq_conjugateEquiv_restrict_comp
   rw [← hτ] at h
   simp only [Adjunction.comp_counit_app, Functor.comp_map, Functor.comp_obj] at h
   simp only [Adjunction.comp_counit_app, Functor.comp_map, Functor.comp_obj,
-    FullSubcategory.comp_hom, hβ]
+    CategoryTheory.ObjectProperty.FullSubcategory.comp_hom, hβ]
   change Lf'.map (Lg.map (τ.app d).hom) ≫ Lf'.map ((ag.restrictFullyFaithful P₁.fullyFaithfulι
       P₃.fullyFaithfulι (P₃.liftCompιIso _ hLg).symm (P₁.liftCompιIso _ hRg).symm).counit.app
         ((P₃.lift (P₄.ι ⋙ Rf') hRf').obj d)).hom ≫
@@ -122,12 +124,13 @@ theorem map_restrictFullyFaithful_hom {Lc : C₁ ⥤ C₄} (eg : Lg ⋙ Lf' ≅ 
   rw [Adjunction.homEquiv_counit] at h'
   rw [Stacks.CategoryTheory.BaseChange.map_eq af af' eg ef K.obj, ← Equiv.symm_apply_eq,
     Adjunction.homEquiv_counit]
-  simp only [FullSubcategory.comp_hom, restrictFullyFaithful_lift_counit_app_hom] at h'
+  simp only [CategoryTheory.ObjectProperty.FullSubcategory.comp_hom, restrictFullyFaithful_lift_counit_app_hom] at h'
   have h₂ : ((eg'.hom ≫ ef'.inv).app ((P₁.lift (P₂.ι ⋙ Rf) hRf).obj K)).hom =
       (eg.hom ≫ ef.inv).app (Rf.obj K.obj) := h _
   rw [← Category.assoc, ← NatTrans.comp_app, ← h₂]
-  simp only [NatTrans.comp_app, FullSubcategory.comp_hom, Category.assoc]
+  simp only [NatTrans.comp_app, CategoryTheory.ObjectProperty.FullSubcategory.comp_hom, Category.assoc]
   exact h'.trans (congrArg (fun t => _ ≫ _ ≫ t)
     (congrArg Lg'.map (restrictFullyFaithful_lift_counit_app_hom af hLf hRf K)))
 
 end CategoryTheory.ObjectProperty
+end Stacks

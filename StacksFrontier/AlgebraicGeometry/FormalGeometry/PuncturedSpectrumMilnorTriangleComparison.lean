@@ -64,7 +64,7 @@ and Tag 0DXI itself, with the derived completion `RΓ(U, ℱ)^∧` on the left, 
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsOverBase
 
 universe u v
@@ -104,7 +104,7 @@ theorem epi_milnorDifference_moduleCat_of_isMittagLefflerCategorical {A : Type u
       Pi.π (fun n : ℕ ↦ U.obj (X n)) (n + 1) ≫ U.map (F.map (homOfLE (Nat.le_succ n)).op)
   have hAb : Epi d' := by
     have hdelta := epi_delta_of_isMittagLeffler_invSystemAb (F ⋙ U)
-      (_root_.isMittagLeffler_forget_of_isMittagLefflerCategorical F hF)
+      (Stacks.isMittagLeffler_forget_of_isMittagLefflerCategorical F hF)
     rwa [Rlim.delta_eq_lift] at hdelta
   have hd : U.map d ≫ piComparison U X = piComparison U X ≫ d' := by
     refine Pi.hom_ext _ _ fun n ↦ ?_
@@ -136,9 +136,9 @@ theorem exists_isDerivedLimit_single_puncturedSpectrum
     (S : ℕᵒᵖ ⥤ SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) :
     ∃ L : DerivedCategory
         (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))),
-      IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+      CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
         (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L :=
-  Pretriangulated.exists_isDerivedLimit _
+  CategoryTheory.Pretriangulated.exists_isDerivedLimit _
 
 /-- **The comparison map of [Stacks, Tag 0DXI] for a tower satisfying the Mittag-Leffler
 condition.** Let `(A, 𝔪)` be a Noetherian local ring, let `U = Spec A ∖ {𝔪}` be its punctured
@@ -188,7 +188,7 @@ theorem exists_milnorTriangle_isIso_toLimit_homology_puncturedSpectrumSections
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ)
     (hML : IsMittagLefflerCategorical (puncturedSpectrumCohomologySystem A S (i - 1))) :
@@ -270,7 +270,7 @@ theorem exists_homologyIso_limit_puncturedSpectrumSections
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ)
     (hML : IsMittagLefflerCategorical (puncturedSpectrumCohomologySystem A S (i - 1))) :

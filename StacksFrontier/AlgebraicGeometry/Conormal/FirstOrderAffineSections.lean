@@ -43,7 +43,7 @@ result in its own right.
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry
 
 universe u
@@ -73,7 +73,7 @@ theorem nonempty_conormalSectionsEquivCotangentKer {Z X : Scheme.{u}} (i : Z ⟶
       ≃ₗ[Γ(X, U.val)] (i.ker.ideal U).Cotangent) := by
   obtain ⟨I, e, he⟩ := exists_affineModel i U.val U.property
   have hI : i.ker.ideal U = I := by
-    rw [i.ker_apply U, ← Scheme.Hom.appLE_preimage_self i U.val]
+    rw [i.ker_apply U, ← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i U.val]
     exact ker_appLE_eq_of_affineModel i U.val U.property I e he
   rw [hI]
   exact ⟨(affineConormalIsoCotangent i U.val U.property I e he).toLinearEquiv⟩

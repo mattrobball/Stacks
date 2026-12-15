@@ -60,7 +60,8 @@ finite projective `B'`-modules (Stacks Tag 0D2J), tested against `B'` itself.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ModuleGlueing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ModuleGlueing
 open scoped ChangeOfRings
 
 universe w w' w'' u
@@ -406,13 +407,13 @@ theorem compatibleSndMap_f_apply (n : ℤ) (p : P.X n) :
 
 /-- The map of complexes `L ⟶ E` of `B'`-modules adjoint to `L ⊗_{B'} B ≅ E`. -/
 def patchedComplexToFst : patchedComplex I s E P φ hE hP ⟶ restrictedFst I s E :=
-  ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (fibreProductFst I s)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _ (patchedComplexExtendScalarsFstIso I s E P φ hE hP).hom
+  ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (fibreProductFst I s))
+    (ComplexShape.up ℤ))).homEquiv _ _ (patchedComplexExtendScalarsFstIso I s E P φ hE hP).hom
 
 /-- The map of complexes `L ⟶ P` of `B'`-modules adjoint to `L ⊗_{B'} A' ≅ P`. -/
 def patchedComplexToSnd : patchedComplex I s E P φ hE hP ⟶ restrictedSnd I s P :=
-  ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (fibreProductSnd I s)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _ (patchedComplexExtendScalarsSndIso I s E P φ hE hP).hom
+  ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (fibreProductSnd I s))
+    (ComplexShape.up ℤ))).homEquiv _ _ (patchedComplexExtendScalarsSndIso I s E P φ hE hP).hom
 
 /-- `patchedComplexToFst` sends `l` to the image of `1 ⊗ l` in `E`. -/
 theorem patchedComplexToFst_f_apply (n : ℤ) (l : (patchedComplex I s E P φ hE hP).X n) :
@@ -528,8 +529,8 @@ theorem derivedExtensionScalarsAdjunction_homEquiv_symm_Q_map
     ((CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
       f F α).homEquiv _ _).symm
         (DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).homEquiv _ _ ψ.hom) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).homEquiv _ _ ψ.hom) ≫
           (ModuleCat.restrictScalars.{u} f).mapDerivedCategoryFactors.inv.app X) =
       α.app K ≫ DerivedCategory.Q.map ψ.hom := by
   let : (ModuleCat.extendScalars.{u, u, u} f).Additive :=
@@ -539,10 +540,10 @@ theorem derivedExtensionScalarsAdjunction_homEquiv_symm_Q_map
       f F α X, ← Category.assoc, ← Functor.comp_map, α.naturality, Category.assoc,
     Functor.comp_map, ← Functor.map_comp]
   have hc : ((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).homEquiv K X ψ.hom) ≫
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).counit.app X = ψ.hom :=
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).homEquiv K X ψ.hom) ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).counit.app X = ψ.hom :=
     (Adjunction.homEquiv_counit _ _ _ _).symm.trans (Equiv.symm_apply_apply _ _)
   rw [hc]
 
@@ -556,8 +557,8 @@ theorem isIso_derivedExtensionScalarsAdjunction_homEquiv_symm
     IsIso (((CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
       f F α).homEquiv _ _).symm
         (DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).homEquiv _ _ ψ.hom) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).homEquiv _ _ ψ.hom) ≫
           (ModuleCat.restrictScalars.{u} f).mapDerivedCategoryFactors.inv.app X)) := by
   let : (ModuleCat.extendScalars.{u, u, u} f).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).left_adjoint_additive
@@ -577,8 +578,8 @@ private theorem isIso_homEquiv_symm_of_eq_comp
     (m : M' ⟶ DerivedCategory.Q.obj (((ModuleCat.restrictScalars.{u} f).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj X))
     (h : m = e₁.hom ≫ DerivedCategory.Q.map
-      (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv _ _ ψ.hom)) :
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).homEquiv _ _ ψ.hom)) :
     IsIso (((CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
       f F α).homEquiv _ _).symm
         (m ≫ (ModuleCat.restrictScalars.{u} f).mapDerivedCategoryFactors.inv.app X)) := by
@@ -748,3 +749,4 @@ end DerivedTensor
 end Derived
 
 end MilnorPatching
+end Stacks

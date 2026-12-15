@@ -26,9 +26,10 @@ functor is the affine scheme `Spec H` over `V`.
 * [Stacks Project, Tag 0D42](https://stacks.math.columbia.edu/tag/0D42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -69,3 +70,4 @@ def IsIsoOverBaseCorepresented (a b : PolarizedFamily B) (hab : a.base = b.base)
 end AlgebraicGeometry.PolarizedFamily
 
 end
+end Stacks

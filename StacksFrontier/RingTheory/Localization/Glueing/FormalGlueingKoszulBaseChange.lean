@@ -37,6 +37,7 @@ extensions.
 
 /-! ### Flat base change for Koszul and extended alternating Čech complexes -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -192,9 +193,9 @@ private lemma koszul_homology_support
 
 private lemma cech_homology_support
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R) (n : ℕ) :
-    Module.support R ((Cech.cechComplex f R).homology n) ⊆
+    Module.support R ((Root.Cech.cechComplex f R).homology n) ⊆
       PrimeSpectrum.zeroLocus (Ideal.span (Set.range f) : Set R) := by
-  let e := (Cech.cechComplex f R).extendHomologyIso
+  let e := (Root.Cech.cechComplex f R).extendHomologyIso
     ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)
   rw [← e.toLinearEquiv.support_eq]
   exact (Cech.cechComplex_homology_torsion_support_vanishes f R (n : ℤ)).2.2.1
@@ -311,7 +312,7 @@ private lemma localizedModuleCongr_cechι
 private noncomputable def cechTermCongr
     {A : Type*} [CommRing A] {r : ℕ} (f : Fin r → A)
     {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
-    (e : M ≃ₗ[A] N) (p : ℕ) : Cech.cechTerm f M p ≃ₗ[A] Cech.cechTerm f N p :=
+    (e : M ≃ₗ[A] N) (p : ℕ) : Root.Cech.cechTerm f M p ≃ₗ[A] Root.Cech.cechTerm f N p :=
   DirectSum.congrLinearEquiv fun s => localizedModuleCongr (Cech.cechSub f s.val) e
 
 private lemma cechTermCongr_lof
@@ -326,7 +327,7 @@ private lemma cechTermCongr_lof
 private lemma cechTermCongr_comm_d
     {A : Type*} [CommRing A] {r : ℕ} (f : Fin r → A)
     {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
-    (e : M ≃ₗ[A] N) (p : ℕ) (x : Cech.cechTerm f M p) :
+    (e : M ≃ₗ[A] N) (p : ℕ) (x : Root.Cech.cechTerm f M p) :
     cechTermCongr f e (p + 1) (Cech.cechD f M p x) =
       Cech.cechD f N p (cechTermCongr f e p x) := by
   apply LinearMap.congr_fun (show
@@ -346,12 +347,12 @@ private lemma cech_baseChange_iso
     (R : Type uR) (S : Type uS) [CommRing R] [CommRing S] [Algebra R S]
     {r : ℕ} (f : Fin r → R) :
     let C := ((ModuleCat.uliftFunctor.{uS} R).mapHomologicalComplex
-      (ComplexShape.up ℕ)).obj (Cech.cechComplex f R)
+      (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex f R)
     let D := ((ModuleCat.uliftFunctor.{uR} S).mapHomologicalComplex
-      (ComplexShape.up ℕ)).obj (Cech.cechComplex (fun i => algebraMap R S (f i)) S)
+      (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex (fun i => algebraMap R S (f i)) S)
     ∃ e : ((ModuleCat.extendScalars (algebraMap R S)).mapHomologicalComplex
       (ComplexShape.up ℕ)).obj C ≅ D,
-      ∀ p (x : Cech.cechTerm f R p),
+      ∀ p (x : Root.Cech.cechTerm f R p),
         e.hom.f p ((1 : S) ⊗ₜ[R, algebraMap R S] ULift.up x) =
           ULift.up (cechTermCongr (fun i => algebraMap R S (f i))
             (AlgebraTensorModule.rid R S S) p
@@ -360,17 +361,17 @@ private lemma cech_baseChange_iso
   let γ (p : ℕ) := cechTermCongr (fun i => algebraMap R S (f i))
     (AlgebraTensorModule.rid R S S) p
   let E (p : ℕ) :=
-    (scalarExtensionEquiv R S (ULift.{uS} (Cech.cechTerm f R p))).trans
+    (scalarExtensionEquiv R S (ULift.{uS} (Root.Cech.cechTerm f R p))).trans
       ((AlgebraTensorModule.congr (LinearEquiv.refl S S) ULift.moduleEquiv).trans
         ((Stacks.CechBaseChange.termBaseChangeEquiv f R S p).trans
           ((γ p).trans ULift.moduleEquiv.symm)))
-  have hE (p : ℕ) (s : S) (x : Cech.cechTerm f R p) :
+  have hE (p : ℕ) (s : S) (x : Root.Cech.cechTerm f R p) :
       E p (s ⊗ₜ[R, algebraMap R S] ULift.up x) =
         ULift.up (γ p (Stacks.CechBaseChange.termBaseChangeS f R S p (s ⊗ₜ[R] x))) := rfl
   refine ⟨HomologicalComplex.Hom.isoOfComponents (fun p => (E p).toModuleIso) ?_, ?_⟩
   · intro i j hij
     obtain rfl : i + 1 = j := hij
-    simp only [Functor.mapHomologicalComplex_obj_d, Cech.cechComplex, CochainComplex.of_d]
+    simp only [Functor.mapHomologicalComplex_obj_d, Root.Cech.cechComplex, CochainComplex.of_d]
     apply ModuleCat.ExtendScalars.hom_ext
     rintro ⟨x⟩
     change ULift.up (Cech.cechD _ S i
@@ -436,9 +437,9 @@ public theorem quasiIso_koszulSeq_and_cechComplex_baseChange
     let koszulS := (liftS.mapHomologicalComplex (ComplexShape.down ℕ)).obj
       (Koszul.seqComplex (fun i => algebraMap R S (f i)))
     let cechR := (liftR.mapHomologicalComplex (ComplexShape.up ℕ)).obj
-      (Cech.cechComplex f R)
+      (Root.Cech.cechComplex f R)
     let cechS := (liftS.mapHomologicalComplex (ComplexShape.up ℕ)).obj
-      (Cech.cechComplex (fun i => algebraMap R S (f i)) S)
+      (Root.Cech.cechComplex (fun i => algebraMap R S (f i)) S)
     ∃ k : koszulR ⟶
           ((ModuleCat.restrictScalars.{max uR uS} (algebraMap R S)).mapHomologicalComplex
             (ComplexShape.down ℕ)).obj koszulS,
@@ -467,7 +468,7 @@ public theorem quasiIso_koszulSeq_and_cechComplex_baseChange
   let liftS := ModuleCat.uliftFunctor.{uR, uS} S
   let G := ModuleCat.restrictScalars.{max uR uS} (algebraMap R S)
   let K := (liftR.mapHomologicalComplex (ComplexShape.down ℕ)).obj (Koszul.seqComplex f)
-  let C := (liftR.mapHomologicalComplex (ComplexShape.up ℕ)).obj (Cech.cechComplex f R)
+  let C := (liftR.mapHomologicalComplex (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex f R)
   let ηK := (NatTrans.mapHomologicalComplex
     (ModuleCat.extendRestrictScalarsAdj.{uR, uR, uS} (algebraMap R S)).unit
       (ComplexShape.down ℕ)).app K
@@ -502,3 +503,4 @@ end FormalGlueing
 end
 
 end
+end Stacks

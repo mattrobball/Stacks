@@ -74,6 +74,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -86,8 +87,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
@@ -116,13 +117,13 @@ def Vanishing07MR (S : GlobalCrystallineSituation.{u}) : Prop :=
     Nonempty ↥(DividedPowerScheme.closedFiber S.S) →
       LocallyOfFinitePresentation S.toClosedFiber → QuasiCompact S.toClosedFiber →
         QuasiSeparated S.toClosedFiber →
-          ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+          ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
               (∀ d e : ℕ, topologicalKrullDim ↥S.X = (d : WithBot ℕ∞) →
-                  S.toClosedFiber.HasEmbeddingDimensionLE e →
+                  (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE S.toClosedFiber e) →
                     ∀ i : ℕ, d + e < i → IsZero (moduleULiftCohomology S F i)) ∧
                 ∀ q e : ℕ, Scheme.IsSeparated S.X →
                   (∃ U : Fin q → S.X.Opens, (∀ k, IsAffineOpen (U k)) ∧ (⨆ k, U k) = ⊤) →
-                    S.toClosedFiber.HasEmbeddingDimensionLE e →
+                    (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE S.toClosedFiber e) →
                       ∀ i : ℕ, q + e < i → IsZero (moduleULiftCohomology S F i)
 
 /-! ### The abelian form of [Stacks, Tag 07MR], and the comparison it needs -/
@@ -153,13 +154,13 @@ def AbelianVanishing07MR (S : GlobalCrystallineSituation.{u}) : Prop :=
     Nonempty ↥(DividedPowerScheme.closedFiber S.S) →
       LocallyOfFinitePresentation S.toClosedFiber → QuasiCompact S.toClosedFiber →
         QuasiSeparated S.toClosedFiber →
-          ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+          ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
               (∀ d e : ℕ, topologicalKrullDim ↥S.X = (d : WithBot ℕ∞) →
-                  S.toClosedFiber.HasEmbeddingDimensionLE e →
+                  (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE S.toClosedFiber e) →
                     ∀ i : ℕ, d + e < i → Subsingleton (cohomology S (abelianSheaf F) i)) ∧
                 ∀ q e : ℕ, Scheme.IsSeparated S.X →
                   (∃ U : Fin q → S.X.Opens, (∀ k, IsAffineOpen (U k)) ∧ (⨆ k, U k) = ⊤) →
-                    S.toClosedFiber.HasEmbeddingDimensionLE e →
+                    (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE S.toClosedFiber e) →
                       ∀ i : ℕ, q + e < i → Subsingleton (cohomology S (abelianSheaf F) i)
 
 /-- [Stacks, Tag 07MR] follows from its abelian form `AbelianVanishing07MR` together with the
@@ -223,3 +224,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

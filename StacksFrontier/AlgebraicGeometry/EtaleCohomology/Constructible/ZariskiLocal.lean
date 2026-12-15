@@ -65,13 +65,15 @@ along the open immersion of that open subscheme.
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory Topology
 
 universe u w v t r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -116,7 +118,7 @@ stratification rather than its complementary one. -/
 public theorem exists_constructibleStratification_top_of_locally
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (((smallEtaleBaseChange B g).sheafPullback D
           (SmallEtale.topology B T.obj T.property)
@@ -177,7 +179,7 @@ immersion being one. -/
 public theorem isStratifiedSheaf_of_constructibleStratification_top
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (((smallEtaleBaseChange B g).sheafPullback D
           (SmallEtale.topology B T.obj T.property)
@@ -197,10 +199,10 @@ public theorem isStratifiedSheaf_of_constructibleStratification_top
       (s.piece i).property⟩
   let o (i : Fin s.n) : Y i ⟶ s.piece i := B.inclusion.preimage (O i).ι
   have homap (i : Fin s.n) : B.inclusion.map (o i) = (O i).ι := B.inclusion.map_preimage _
-  have hoopen (i : Fin s.n) : IsOpenImmersion (B.inclusion.map (o i)) := by
+  have hoopen (i : Fin s.n) : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (o i)) := by
     rw [homap]
     infer_instance
-  have hoimm (i : Fin s.n) : IsImmersion (B.inclusion.map (o i)) := by
+  have hoimm (i : Fin s.n) : AlgebraicGeometry.IsImmersion (B.inclusion.map (o i)) := by
     have := hoopen i
     infer_instance
   have hrange (i : Fin s.n) :
@@ -216,9 +218,9 @@ public theorem isStratifiedSheaf_of_constructibleStratification_top
             inclusion := fun i => o i ≫ s.inclusion i
             isImmersion := fun i => by
               have h₁ := hoopen i
-              have h₂ : IsImmersion (B.inclusion.map (s.inclusion i)) := s.isImmersion i
+              have h₂ : AlgebraicGeometry.IsImmersion (B.inclusion.map (s.inclusion i)) := s.isImmersion i
               simpa only [Functor.map_comp] using
-                (inferInstance : IsImmersion
+                (inferInstance : AlgebraicGeometry.IsImmersion
                   (B.inclusion.map (o i) ≫ B.inclusion.map (s.inclusion i)))
             contained := fun i => by rw [hrange]; exact Set.inter_subset_right
             constructible := fun i => by
@@ -252,7 +254,7 @@ public theorem exists_openCover_isStratifiedSheaf
     (Z : B.Scheme) (F : Sheaf (SmallEtale.topology B Z.obj Z.property) D)
     (hF : IsStratifiedSheaf B Z P F) :
     ∃ (I : Type (u + 1)) (U : I → B.Scheme) (f : ∀ i, U i ⟶ Z),
-      (∀ i, IsOpenImmersion (B.inclusion.map (f i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (f i))) ∧
       ((Set.univ : Set Z.obj) = ⋃ i, Set.range (B.inclusion.map (f i)).base) ∧
       ∀ i, IsStratifiedSheaf B (U i) P (smallEtalePullObj B (f i) F) := by
   refine ⟨PUnit.{u + 2}, fun _ => Z, fun _ => 𝟙 Z, fun _ => ?_, ?_, fun _ => ?_⟩
@@ -285,12 +287,12 @@ public theorem isStratifiedSheaf_of_openCover_of_quasiSeparated
     (Z : B.Scheme) [QuasiSeparatedSpace Z.obj]
     (F : Sheaf (SmallEtale.topology B Z.obj Z.property) D)
     {I : Type*} (U : I → B.Scheme) (jm : ∀ k, U k ⟶ Z)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (jm k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (jm k)))
     (hcover : (Set.univ : Set Z.obj) = ⋃ k, Set.range (B.inclusion.map (jm k)).base)
     (hlocal : ∀ k, IsStratifiedSheaf B (U k) P (smallEtalePullObj B (jm k) F)) :
     IsStratifiedSheaf B Z P F := by
   classical
-  have hjinst : ∀ k, IsOpenImmersion (B.inclusion.map (jm k)) := hj
+  have hjinst : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (jm k)) := hj
   intro V
   let J := Σ k : I, {W : (U k).obj.affineOpens //
     ⇑(B.inclusion.map (jm k)).base '' ((W.val : (U k).obj.Opens) : Set (U k).obj) ⊆
@@ -356,7 +358,7 @@ supplied on the image of an affine open of a member of the cover, carried over b
 public theorem isStratifiedSheaf_tfae
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (((smallEtaleBaseChange B g).sheafPullback D
           (SmallEtale.topology B T.obj T.property)
@@ -366,7 +368,7 @@ public theorem isStratifiedSheaf_tfae
     List.TFAE
       [ IsStratifiedSheaf B Z P G,
         ∃ (J : Type (u + 1)) (Y : J → B.Scheme) (g : ∀ j, Y j ⟶ Z),
-          (∀ j, IsOpenImmersion (B.inclusion.map (g j))) ∧
+          (∀ j, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g j))) ∧
           (Set.univ = ⋃ j, Set.range (B.inclusion.map (g j)).base) ∧
           ∀ j, IsStratifiedSheaf B (Y j) P
             (((smallEtaleBaseChange B (g j)).sheafPullback D
@@ -384,12 +386,12 @@ public theorem isStratifiedSheaf_tfae
       fun z => ?_
     -- the point lies on a member of the cover; take an affine open of it around a preimage
     obtain ⟨j, w, hw⟩ := Set.mem_iUnion.mp (hcover ▸ Set.mem_univ z)
-    have hgj : IsOpenImmersion (B.inclusion.map (g j)) := hg j
+    have hgj : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g j)) := hg j
     obtain ⟨S, hS, hwS, -⟩ := (Y j).obj.isBasis_affineOpens.exists_subset_of_mem_open
       (a := w) (Set.mem_univ w) isOpen_univ
     obtain ⟨W', hW', rfl⟩ := hS
     obtain ⟨s', hs'⟩ := hloc j ⟨W', hW'⟩
-    have hWaff : IsAffineOpen (B.inclusion.map (g j) ''ᵁ W') :=
+    have hWaff : AlgebraicGeometry.IsAffineOpen (B.inclusion.map (g j) ''ᵁ W') :=
       hW'.image_of_isOpenImmersion (B.inclusion.map (g j))
     exact ⟨B.inclusion.map (g j) ''ᵁ W', ⟨w, hwS, hw⟩, hWaff.isCompact,
       ConstructibleStratification.pushOpenImmersion (g j) hgj s' _ rfl hWaff.isCompact,
@@ -434,7 +436,7 @@ public theorem isConstructibleFiniteSheaf_tfae (Z : B.Scheme)
     List.TFAE
       [ IsConstructibleFiniteSheaf B Z G,
         ∃ (J : Type (u + 1)) (Y : J → B.Scheme) (g : ∀ j, Y j ⟶ Z),
-          (∀ j, IsOpenImmersion (B.inclusion.map (g j))) ∧
+          (∀ j, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g j))) ∧
           (Set.univ = ⋃ j, Set.range (B.inclusion.map (g j)).base) ∧
           ∀ j, IsConstructibleFiniteSheaf B (Y j)
             (((smallEtaleBaseChange B (g j)).sheafPullback A
@@ -486,7 +488,7 @@ public theorem isConstructibleModuleSheaf_tfae (Z : B.Scheme)
     List.TFAE
       [ IsConstructibleModuleSheaf B Z R G,
         ∃ (J : Type (u + 1)) (Y : J → B.Scheme) (g : ∀ j, Y j ⟶ Z),
-          (∀ j, IsOpenImmersion (B.inclusion.map (g j))) ∧
+          (∀ j, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g j))) ∧
           (Set.univ = ⋃ j, Set.range (B.inclusion.map (g j)).base) ∧
           ∀ j, IsConstructibleModuleSheaf B (Y j) R
             (((smallEtaleBaseChange B (g j)).sheafPullback (ModuleCat.{w} R)
@@ -512,3 +514,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

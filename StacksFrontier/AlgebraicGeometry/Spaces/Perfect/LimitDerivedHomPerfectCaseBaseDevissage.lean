@@ -70,6 +70,7 @@ clauses of Stacks 09RI are proved at the tag's own hypotheses.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.ComplexesSituation.smallEtaleDerivedPullbackData_pull_commShift
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -86,9 +87,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -99,7 +101,7 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
   CategoryTheory.Limits.comp_preservesFiniteColimits etaleModuleLowerShriek_additive
   preservesFiniteLimits_etaleModuleLowerShriek preservesFiniteColimits_etaleModuleLowerShriek
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {V : AlgebraicSpaces B S hS} {J : Type v} [Preorder J] [IsDirected J (· ≤ ·)] [Nonempty J]
 
 /-- **The dévissage of the affine leaf of Stacks 09RI.**  Let `Sys` be a directed system of
@@ -116,27 +118,27 @@ This is the dévissage of Stacks 08FL for the predicate
 the structure sheaf placed in a degree `i`, and `ShiftedIsColim` is quantified over the shifts,
 so the hypothesis at degree `0` gives it at every degree. -/
 theorem shiftedIsColim_Q_obj_of_isStrictlyPerfect
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) V J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) V J)
     (K : derivedModules B S hS V)
-    (hunit : PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
+    (hunit : CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
         (SheafOfModules.unit _)) K)
     (Pcx : CochainComplex (Modules.{u, u} B S hS V.obj V.property) ℤ)
     (hPcx : IsStrictlyPerfect.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS V.obj V.property).O) Pcx) :
-    PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
       (DerivedCategory.Q.obj Pcx) K := by
   have hcoh := smallEtaleDerivedPullbackData_isCoherent B S hS
   exact Stacks.Cohomology.StrictlyPerfectDevissage.property_of_isStrictlyPerfect
     (smallEtaleRingedSite B S hS V.obj V.property).O
-    (fun E => PullbackData.LimitSystem.ShiftedIsColim Sys
+    (fun E => CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys
       (smallEtaleDerivedPullbackData B S hS) E K)
     (fun _ _ e h => h.of_iso hcoh e)
-    (fun _ hA => PullbackData.LimitSystem.ShiftedIsColim.of_isZero hA)
+    (fun _ hA => CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.of_isZero hA)
     (fun _ _ i r hr h => h.of_retract hcoh ⟨i, r, hr⟩)
-    (fun f _ h => PullbackData.LimitSystem.ShiftedIsColim.biproduct hcoh f K h)
-    (fun tri hT h₁ h₃ => PullbackData.LimitSystem.ShiftedIsColim.obj₂ hcoh tri hT K h₁ h₃)
-    Pcx hPcx fun i _ => PullbackData.LimitSystem.ShiftedIsColim.of_shift hcoh i
+    (fun f _ h => CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.biproduct hcoh f K h)
+    (fun tri hT h₁ h₃ => CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.obj₂ hcoh tri hT K h₁ h₃)
+    Pcx hPcx fun i _ => CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.of_shift hcoh i
       (hunit.of_iso hcoh (((DerivedCategory.singleFunctors
         (Modules.{u, u} B S hS V.obj V.property)).shiftIso i 0 i (add_zero i)).app
           (SheafOfModules.unit _)).symm)
@@ -145,16 +147,16 @@ theorem shiftedIsColim_Q_obj_of_isStrictlyPerfect
 perfect model.**  The colimit statement at every shift holds for any object of `D(𝒪_V)`
 isomorphic to a strictly perfect complex, as soon as it holds for the structure sheaf. -/
 theorem shiftedIsColim_of_isStrictlyPerfect_iso
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) V J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) V J)
     (K E : derivedModules B S hS V)
-    (hunit : PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
+    (hunit : CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
         (SheafOfModules.unit _)) K)
     (hE : ∃ Pcx : CochainComplex (Modules.{u, u} B S hS V.obj V.property) ℤ,
       IsStrictlyPerfect.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS V.obj V.property).O) Pcx ∧
       Nonempty (E ≅ DerivedCategory.Q.obj Pcx)) :
-    PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS) E K := by
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS) E K := by
   obtain ⟨Pcx, hPcx, ⟨e⟩⟩ := hE
   exact (shiftedIsColim_Q_obj_of_isStrictlyPerfect Sys K hunit Pcx hPcx).of_iso
     (smallEtaleDerivedPullbackData_isCoherent B S hS) e.symm
@@ -178,7 +180,7 @@ theorem exists_isStrictlyPerfect_iso_of_isPerfect_of_isAffineSpace
         (smallEtaleRingedSite B S hS V.obj V.property).O) Pcx ∧
       Nonempty (E ≅ DerivedCategory.Q.obj Pcx) := by
   obtain ⟨T, hT, ⟨eT⟩⟩ := hV
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   let W : AlgebraicSpaces B S hS := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
   let g : V ≅ W := ObjectProperty.isoMk _ eT
   let gh : V ⟶ W := g.hom
@@ -209,19 +211,19 @@ affine algebraic space `V` the colimit statement at every shift holds for every 
 `D(𝒪_V)` as soon as it holds for the structure sheaf: a perfect object on an affine algebraic
 space has a global strictly perfect model. -/
 theorem shiftedIsColim_of_isPerfect
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) V J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) V J)
     (K E : derivedModules B S hS V) (hV : IsAffineSpace B S hS V.obj)
     (hE : (smallEtaleRingedSite B S hS V.obj V.property).IsPerfect E)
-    (hunit : PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
+    (hunit : CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS)
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
         (SheafOfModules.unit _)) K) :
-    PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS) E K :=
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS) E K :=
   shiftedIsColim_of_isStrictlyPerfect_iso Sys K E hunit
     (exists_isStrictlyPerfect_iso_of_isPerfect_of_isAffineSpace hV E hE)
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Stacks 09RI, clause (1), reduced to the colimit statement at the structure sheaf.**  In
@@ -247,7 +249,7 @@ theorem isColim_of_structureSheafAffineBaseChange
         (D.stage D.base).property).IsPerfect E₀)
     (hunit : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
       (_hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj →
-        PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+        CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
           (smallEtaleDerivedPullbackData B S hS)
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
             (SheafOfModules.unit _))
@@ -265,3 +267,4 @@ end Transport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

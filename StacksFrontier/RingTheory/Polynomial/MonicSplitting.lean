@@ -26,6 +26,7 @@ satisfies a polynomial that splits into linear factors.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 section
@@ -220,3 +221,4 @@ theorem exists_finite_free_extension_quotient_split_polynomials
         exact ⟨Ideal.Quotient.mk _ q, rfl⟩
 
 end
+end Stacks

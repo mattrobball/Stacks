@@ -14,9 +14,11 @@ is bijective on morphisms out of `L(N)`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] {L : D ⥤ C} {R : C ⥤ D}
 
@@ -42,3 +44,4 @@ theorem bijective_map_leftAdjoint_obj_of_isIso_unit_app (adj : L ⊣ R) (N : D)
     (adj.homEquiv N K).bijective
 
 end CategoryTheory.Adjunction
+end Stacks

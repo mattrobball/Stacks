@@ -43,7 +43,7 @@ restriction of scalars along the canonical isomorphism `A ≅ 𝒪_X(X)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SectionsWithSupport
 open Stacks.Cohomology.LocalToGlobalSupport
 open Stacks.Perfect.SupportedQuasicoherent
@@ -146,7 +146,7 @@ private theorem isIso_whiskerRight_unit_app_quotient
       (globalToBase A).mapDerivedCategory).app ((HomotopyCategory.quotient _ _).obj I)) :=
   have : IsIso ((canonicalDerivedGlobalSectionsUnit (Spec A).toRingedSpace).app
       ((HomotopyCategory.quotient _ _).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective _
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective _
       (Stacks.Cohomology.sheaf_exists_kInjective_resolution (Spec A).toRingedSpace)).2
       DerivedCategory.Qh (canonicalDerivedGlobalSections _) (canonicalDerivedGlobalSectionsUnit _)
       I hI
@@ -169,7 +169,7 @@ theorem isRightDerivedFunctor_canonicalDerivedGlobalSections_comp_globalToBase :
 /-- The unit of `RΓ(X, -)` followed by restriction of scalars, read as a comparison out of
 `A`-linear global sections at the spelling `(Spec A).Modules` of the source category. -/
 def canonicalDerivedGlobalSectionsToBaseUnit :
-    homotopyGlobalSectionsOver (𝟙 (Spec A)) ⟶
+    AlgebraicGeometry.homotopyGlobalSectionsOver (𝟙 (Spec A)) ⟶
       (DerivedCategory.Qh : HomotopyCategory (Spec A).Modules (ComplexShape.up ℤ) ⥤ _) ⋙
         (canonicalDerivedGlobalSections (Spec A).toRingedSpace ⋙
           (globalToBase A).mapDerivedCategory :
@@ -188,7 +188,7 @@ theorem isRightDerivedFunctor_canonicalDerivedGlobalSectionsToBase :
       (canonicalDerivedGlobalSectionsToBaseUnit A)
       (HomotopyCategory.quasiIso (Spec A).Modules (ComplexShape.up ℤ)) := by
   refine Stacks.Cohomology.isRightDerivedFunctor_of_isIso_on_kInjectives
-    (Scheme.Modules.exists_quasiIso_isKInjective (Spec A)) _ _ _ (fun I hI => ?_)
+    (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective (Spec A)) _ _ _ (fun I hI => ?_)
   have hI' := isIso_whiskerRight_unit_app_quotient A hI
   exact IsIso.comp_isIso'
     (inferInstanceAs (IsIso ((homotopyGlobalSectionsToBaseIso A).inv.app
@@ -200,10 +200,10 @@ def derivedGlobalSectionsToBaseIso :
     (canonicalDerivedGlobalSections (Spec A).toRingedSpace ⋙
         (globalToBase A).mapDerivedCategory :
         DerivedCategory (Spec A).Modules ⥤ DerivedCategory (ModuleCat.{u} A)) ≅
-      derivedGlobalSectionsOver (𝟙 (Spec A)) :=
+      AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec A)) :=
   haveI := isRightDerivedFunctor_canonicalDerivedGlobalSectionsToBase A
   Functor.rightDerivedUnique _ _ (canonicalDerivedGlobalSectionsToBaseUnit A)
-    (derivedGlobalSectionsOverUnit (𝟙 (Spec A)))
+    (AlgebraicGeometry.derivedGlobalSectionsOverUnit (𝟙 (Spec A)))
     (HomotopyCategory.quasiIso (Spec A).Modules (ComplexShape.up ℤ))
 
 end Spec
@@ -221,15 +221,15 @@ def derivedSupportedTildeIso :
       (tildeSheafFunctor A).mapDerivedCategory ⋙
         derivedSupportedPushforward (Spec A).toRingedSpace (vanishingSet A I)
           (isClosed_vanishingSet A I) ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec A)) :=
-  (Functor.associator (derivedTilde A) (derivedQCoh A).ι
+        AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec A)) :=
+  (Functor.associator (AlgebraicGeometry.derivedTilde A) (derivedQCoh A).ι
       (derivedSupportedPushforward (Spec A).toRingedSpace (vanishingSet A I)
           (isClosed_vanishingSet A I) ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec A)))).symm ≪≫
-    Functor.isoWhiskerRight (derivedTildeCompι A)
+        AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec A)))).symm ≪≫
+    Functor.isoWhiskerRight (AlgebraicGeometry.derivedTildeCompι A)
       (derivedSupportedPushforward (Spec A).toRingedSpace (vanishingSet A I)
           (isClosed_vanishingSet A I) ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec A)))
+        AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec A)))
 
 /-- Let `A` be a ring, let `I ⊆ A` be a finitely generated ideal and set `Z = V(I) ⊆ X = Spec A`.
 For `K ∈ D(A)`, corresponding to `K̃ ∈ D_QCoh(𝒪_X)` by [Stacks, Tag 06Z0], there is an

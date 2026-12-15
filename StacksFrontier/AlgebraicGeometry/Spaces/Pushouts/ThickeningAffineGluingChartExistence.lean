@@ -60,17 +60,19 @@ along which it is the base change of the chosen chart `V₁ ⟶ Y₁ ×_Y V`.
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Charts lift across thickenings.**  Every surjective étale scheme chart `p : U ⟶ X` of an
 algebraic space lifts across every thickening `i : X ⟶ X'` of algebraic spaces over `S` to a
@@ -81,17 +83,17 @@ abbrev HasEtaleChartLifts : Prop :=
   ∀ {X X' : AlgebraicSpaces B S hS} (i : X ⟶ X'), IsThickeningHom B S hS i →
     ∀ {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p →
       ∃ (U' : BigFppfOver B S hS) (p' : yoneda.obj U' ⟶ X'.obj) (k : U ⟶ U'),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) p' ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) p' ∧
         IsPullback (yoneda.map k) p p' i.hom ∧
         Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k)
@@ -129,20 +131,20 @@ theorem exists_thickeningAffineGluingChart_of_chartLift (hlift : HasEtaleChartLi
       (by simp) (by simp) (by simp) (by simpa using hz)
   let Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ⊓
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
   have hbc : Q.IsStableUnderBaseChange := by
-    have h : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange],
+    have h : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange],
         (MorphismProperty.presheaf (MorphismProperty.inverseImage P
           (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       fun P _ => MorphismProperty.relative_isStableUnderBaseChange _
     exact @MorphismProperty.IsStableUnderBaseChange.inf _ _ _ _ (h _) (h _)
   have hisoS : ∀ {P Q : AlgebraicSpaces B S hS} (e : P ≅ Q),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.hom.hom := by
     intro P Q e
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda
@@ -154,7 +156,7 @@ theorem exists_thickeningAffineGluingChart_of_chartLift (hlift : HasEtaleChartLi
     infer_instance
   have hisoE : ∀ {P Q : AlgebraicSpaces B S hS} (e : P ≅ Q),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.hom.hom := fun e =>
     presheaf_etale_of_iso B S hS ((ObjectProperty.ι _).mapIso e)
   -- the cube 81.6.5.1: the atlas of the span and the chart of `E`
@@ -194,7 +196,7 @@ theorem exists_thickeningAffineGluingChart_of_chartLift (hlift : HasEtaleChartLi
       (yoneda.map (pullback.snd vY A.g) ≫ A.p) ≫ f.hom := by
     rw [Category.assoc, Category.assoc, ← hvYq, A.isPullback_affine.w, ← Category.assoc,
       ← Category.assoc, hU₁y.w]
-  obtain ⟨p₁, hp₁σ, hp₁X⟩ : ∃ p₁ : yoneda.obj (pullback vY A.g) ⟶ U.obj,
+  obtain ⟨p₁, hp₁σ, hp₁X⟩ : ∃ p₁ : yoneda.obj (Limits.pullback vY A.g) ⟶ U.obj,
       p₁ ≫ σ.hom = yoneda.map (pullback.fst vY A.g) ≫ q₁ ∧
         p₁ ≫ pU.hom = yoneda.map (pullback.snd vY A.g) ≫ A.p :=
     ⟨hσ.lift _ _ hcomm₁, hσ.lift_fst _ _ _, hσ.lift_snd _ _ _⟩
@@ -204,7 +206,7 @@ theorem exists_thickeningAffineGluingChart_of_chartLift (hlift : HasEtaleChartLi
     exact hU₁y.flip.paste_horiz A.isPullback_affine
   have hp₁Q : Q p₁ := hbc.of_isPullback hp₁.flip hq₁
   -- the thickening `Z ⟶ Z'`, with `Z' = U' ×_{X'} A.U'` and `Z = U ×_{U'} Z'`
-  let Z' : AlgebraicSpaces B S hS := ⟨pullback u'.hom A.p', isAlgebraicSpace_pullback B S hS
+  let Z' : AlgebraicSpaces B S hS := ⟨Limits.pullback u'.hom A.p', isAlgebraicSpace_pullback B S hS
     u'.hom A.p' U'.property (isAlgebraicSpace_yoneda B S hS A.U') X'.property⟩
   let pr : Z' ⟶ U' := ObjectProperty.homMk (pullback.fst u'.hom A.p')
   let zt : AlgebraicSpaces.fiberProduct B S hS jU pr ⟶ Z' :=
@@ -214,13 +216,13 @@ theorem exists_thickeningAffineGluingChart_of_chartLift (hlift : HasEtaleChartLi
     (AlgebraicSpaces.isPullback_fiberProduct B S hS jU pr) hjU
   have S1 := IsPullback.of_hasPullback u'.hom A.p'
   have S2 := IsPullback.of_hasPullback jU.hom (pullback.fst u'.hom A.p')
-  obtain ⟨zA, hZ1, hZA⟩ := exists_isPullback_pullback_of_isPullback hU'h A.isPullback_thickening
+  obtain ⟨zA, hZ1, hZA⟩ := CategoryTheory.Limits.exists_isPullback_pullback_of_isPullback hU'h A.isPullback_thickening
   -- `Z = (A.V ×_Y V) ×_V U`, and the chart `χ : U₁ ⟶ Z`
   have hζw : (zA ≫ yoneda.map A.g) ≫ A.q =
       (pullback.fst jU.hom (pullback.fst u'.hom A.p') ≫ σ.hom) ≫ v.hom := by
     rw [Category.assoc, ← A.isPullback_affine.w, ← Category.assoc, hZA.w, Category.assoc,
       Category.assoc, hσ.w]
-  obtain ⟨ζ, hζ₁, hζ₂⟩ : ∃ ζ : pullback jU.hom (pullback.fst u'.hom A.p') ⟶ pullback A.q v.hom,
+  obtain ⟨ζ, hζ₁, hζ₂⟩ : ∃ ζ : Limits.pullback jU.hom (pullback.fst u'.hom A.p') ⟶ Limits.pullback A.q v.hom,
       ζ ≫ pullback.fst A.q v.hom = zA ≫ yoneda.map A.g ∧
         ζ ≫ pullback.snd A.q v.hom = pullback.fst jU.hom (pullback.fst u'.hom A.p') ≫ σ.hom :=
     ⟨pullback.lift _ _ hζw, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -231,8 +233,8 @@ theorem exists_thickeningAffineGluingChart_of_chartLift (hlift : HasEtaleChartLi
     exact hZA.paste_horiz A.isPullback_affine.flip
   have hχw : (yoneda.map (pullback.fst vY A.g) ≫ c) ≫ pullback.snd A.q v.hom = p₁ ≫ σ.hom := by
     rw [Category.assoc, hp₁σ, hq₁def]
-  obtain ⟨χ, hχζ, hχfst⟩ : ∃ χ : yoneda.obj (pullback vY A.g) ⟶
-      pullback jU.hom (pullback.fst u'.hom A.p'),
+  obtain ⟨χ, hχζ, hχfst⟩ : ∃ χ : yoneda.obj (Limits.pullback vY A.g) ⟶
+      Limits.pullback jU.hom (pullback.fst u'.hom A.p'),
       χ ≫ ζ = yoneda.map (pullback.fst vY A.g) ≫ c ∧
         χ ≫ pullback.fst jU.hom (pullback.fst u'.hom A.p') = p₁ :=
     ⟨hZ3.lift _ _ hχw, hZ3.lift_fst _ _ _, hZ3.lift_snd _ _ _⟩
@@ -315,7 +317,7 @@ theorem exists_thickeningAffineGluingChart_of_chartLift (hlift : HasEtaleChartLi
           etale_chartTgt := A.etale_p'
           comm := hX'c }
       chartX := A.U
-      chartU := pullback vY A.g
+      chartU := Limits.pullback vY A.g
       i := A.k
       f := A.g
       inX' := A.a
@@ -447,3 +449,4 @@ end gluing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

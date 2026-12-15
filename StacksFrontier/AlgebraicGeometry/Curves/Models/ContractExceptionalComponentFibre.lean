@@ -52,7 +52,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- The closure of the image of an irreducible component under an open embedding is an
 irreducible component. -/
-public theorem closure_image_mem_irreducibleComponents_of_isOpenEmbedding {f : X → Y}
+public theorem _root_.Stacks.closure_image_mem_irreducibleComponents_of_isOpenEmbedding {f : X → Y}
     (hf : Topology.IsOpenEmbedding f) {Z : Set X} (hZ : Z ∈ irreducibleComponents X) :
     closure (f '' Z) ∈ irreducibleComponents Y := by
   obtain ⟨W, hW, hZW⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
@@ -68,7 +68,7 @@ public theorem closure_image_mem_irreducibleComponents_of_isOpenEmbedding {f : X
 
 /-- A point is a generic point of an irreducible component exactly when its image under an open
 embedding is. -/
-public theorem mem_genericPoints_iff_of_isOpenEmbedding {f : X → Y}
+public theorem _root_.Stacks.mem_genericPoints_iff_of_isOpenEmbedding {f : X → Y}
     (hf : Topology.IsOpenEmbedding f) (x : X) :
     f x ∈ genericPoints Y ↔ x ∈ genericPoints X := by
   refine ⟨fun hx => ?_, fun hx => ?_⟩
@@ -76,14 +76,14 @@ public theorem mem_genericPoints_iff_of_isOpenEmbedding {f : X → Y}
     rw [hf.isEmbedding.closure_eq_preimage_closure_image]
     simpa only [Set.image_singleton] using preimage_mem_irreducibleComponents hx hf
       ⟨f x, subset_closure (by simp), ⟨x, rfl⟩⟩
-  · have hp := closure_image_mem_irreducibleComponents_of_isOpenEmbedding hf hx
+  · have hp := Stacks.closure_image_mem_irreducibleComponents_of_isOpenEmbedding hf hx
     have hg := (isGenericPoint_closure (x := x)).image hf.continuous
     change closure ({f x} : Set Y) ∈ irreducibleComponents Y
     rwa [hg.def]
 
 /-- The generic point of an irreducible component lies outside another irreducible component
 exactly when the two components differ. -/
-public theorem genericPoints.ofComponent_mem_compl_iff [QuasiSober X]
+public theorem _root_.Stacks.genericPoints.ofComponent_mem_compl_iff [QuasiSober X]
     (Z W : irreducibleComponents X) :
     (genericPoints.ofComponent Z).val ∈ (W.val : Set X)ᶜ ↔ Z ≠ W := by
   rw [Set.mem_compl_iff, (genericPoints.isGenericPoint_ofComponent Z).mem_closed_set_iff
@@ -95,13 +95,13 @@ end Topology
 
 /-- If `b` restricts to an isomorphism over an open `U`, so does any base change of `b`, over the
 preimage of `U`. -/
-public theorem isIso_morphismRestrict_of_isPullback {X Y A Z : Scheme.{u}} {b : X ⟶ Y}
+public theorem _root_.Stacks.isIso_morphismRestrict_of_isPullback {X Y A Z : Scheme.{u}} {b : X ⟶ Y}
     {q : Z ⟶ Y} {p : A ⟶ X} {g : A ⟶ Z} (H : IsPullback p g b q) (U : Y.Opens)
     [IsIso (b ∣_ U)] : IsIso (g ∣_ (q ⁻¹ᵁ U)) := by
   let V := q ⁻¹ᵁ U
   have hpb := ((isPullback_morphismRestrict g V).paste_vert H.flip).flip
   have : IsIso (pullback.snd b (V.ι ≫ q)) :=
-    isIso_pullback_snd_of_isIso_morphismRestrict b _ U inferInstance fun z => z.property
+    Stacks.AlgebraicGeometry.isIso_pullback_snd_of_isIso_morphismRestrict b _ U inferInstance fun z => z.property
   rw [← hpb.isoPullback_hom_snd]
   infer_instance
 
@@ -109,14 +109,14 @@ public theorem isIso_morphismRestrict_of_isPullback {X Y A Z : Scheme.{u}} {b : 
 isomorphism.** If `φ : X ⟶ Y` induces an isomorphism of local rings at `x`, the local ring of `X`
 at `x` modulo the inverse image of `I` has the length of the local ring of `Y` at `φ x` modulo
 `I`. -/
-public theorem length_quotient_stalk_comap_of_isIso_stalkMap {X Y : Scheme.{u}} (φ : X ⟶ Y)
+public theorem _root_.Stacks.length_quotient_stalk_comap_of_isIso_stalkMap {X Y : Scheme.{u}} (φ : X ⟶ Y)
     (I : Y.IdealSheafData) (x : X) [IsIso (φ.stalkMap x)] :
     Module.length (X.presheaf.stalk x)
-        (X.presheaf.stalk x ⧸ IdealSheafData.stalk (I.comap φ) x) =
+        (X.presheaf.stalk x ⧸ Stacks.AlgebraicGeometry.IdealSheafData.stalk (I.comap φ) x) =
       Module.length (Y.presheaf.stalk (φ x))
-        (Y.presheaf.stalk (φ x) ⧸ IdealSheafData.stalk I (φ x)) := by
-  rw [stalk_comap]
-  exact (Module.quotient_length_eq_of_ringEquiv
+        (Y.presheaf.stalk (φ x) ⧸ Stacks.AlgebraicGeometry.IdealSheafData.stalk I (φ x)) := by
+  rw [Stacks.AlgebraicGeometry.stalk_comap]
+  exact (Stacks.Module.quotient_length_eq_of_ringEquiv
     (asIso (φ.stalkMap x)).commRingCatIsoToRingEquiv _).symm
 
 namespace Stacks.Models
@@ -143,7 +143,7 @@ variable (S : RegularProperModelSituation.{u}) {N : irreducibleComponents S.spec
 
 /-- The special fibre of the contracted model has finitely many irreducible components. -/
 public instance fintypeIrreducibleComponentsContractedSpecialFiber
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     Fintype (irreducibleComponents (S.contractedSituation hf).specialFiber) :=
   (S.contractedSituation hf).toRegularModelSituation.fintypeIrreducibleComponentsSpecialFiber
 
@@ -151,7 +151,7 @@ public instance fintypeIrreducibleComponentsContractedSpecialFiber
 
 /-- **The morphism of special fibres induced by the contraction**, `X_k ⟶ X'_k`. -/
 public def contractionSpecialFiberMap
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     S.specialFiber ⟶ (S.contractedSituation hf).specialFiber :=
   pullback.map S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))
     (S.contractionToBase hf) (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) f (𝟙 _) (𝟙 _)
@@ -160,14 +160,14 @@ public def contractionSpecialFiberMap
 /-- The morphism of special fibres is compatible with the contraction. -/
 @[reassoc]
 public theorem contractionSpecialFiberMap_specialFiberι
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     S.contractionSpecialFiberMap hf ≫ (S.contractedSituation hf).specialFiberι =
       S.specialFiberι ≫ f :=
   pullback.lift_fst _ _ _
 
 /-- The morphism of special fibres is compatible with the contraction, pointwise. -/
 public theorem specialFiberι_contractionSpecialFiberMap_apply
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (x : S.specialFiber) :
     (S.contractedSituation hf).specialFiberι (S.contractionSpecialFiberMap hf x) =
       f (S.specialFiberι x) :=
@@ -175,7 +175,7 @@ public theorem specialFiberι_contractionSpecialFiberMap_apply
 
 /-- The special fibre of `X` is the base change of that of `X'` along the contraction. -/
 public theorem isPullback_contractionSpecialFiberMap
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     IsPullback S.specialFiberι (S.contractionSpecialFiberMap hf) f
       (S.contractedSituation hf).specialFiberι := by
   let k := Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))
@@ -202,7 +202,7 @@ private theorem apply_specialFiberι_eq_iff_mem {z : X'}
 `V ⊆ X'_k` containing every generic point of `X'_k`, whose preimage in `X_k` is the complement of
 `C_n`, over which the morphism of special fibres is an isomorphism. -/
 public theorem exists_isIso_contractionSpecialFiberMap_restrict
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     ∃ V : (S.contractedSituation hf).specialFiber.Opens,
       IsIso (S.contractionSpecialFiberMap hf ∣_ V) ∧
       (∀ x : S.specialFiber, S.contractionSpecialFiberMap hf x ∈ V ↔ x ∉ (N.val : Set _)) ∧
@@ -232,7 +232,7 @@ public theorem exists_isIso_contractionSpecialFiberMap_restrict
 /-- The morphism of special fibres carries the generic point of a component `C_i ≠ C_n` to a
 generic point of `X'_k`, and is an isomorphism of local rings there. -/
 public theorem contractionSpecialFiberMap_ofComponent_mem_genericPoints
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     S.contractionSpecialFiberMap hf (genericPoints.ofComponent Z.val).val ∈
         genericPoints (S.contractedSituation hf).specialFiber ∧
@@ -241,7 +241,7 @@ public theorem contractionSpecialFiberMap_ofComponent_mem_genericPoints
   let g := S.contractionSpecialFiberMap hf
   have hx : g (genericPoints.ofComponent Z.val).val ∈ V :=
     (hmem _).2 ((genericPoints.ofComponent_mem_compl_iff Z.val N).2 Z.property)
-  refine ⟨?_, isIso_stalkMap_of_isIso_morphismRestrict g hV hx⟩
+  refine ⟨?_, AlgebraicGeometry.isIso_stalkMap_of_isIso_morphismRestrict g hV hx⟩
   let xU : (g ⁻¹ᵁ V).toScheme := ⟨_, hx⟩
   have h1 : xU ∈ genericPoints (g ⁻¹ᵁ V).toScheme :=
     (mem_genericPoints_iff_of_isOpenEmbedding (g ⁻¹ᵁ V).ι.isOpenEmbedding xU).1
@@ -254,7 +254,7 @@ public theorem contractionSpecialFiberMap_ofComponent_mem_genericPoints
 /-- Distinct components `C_i ≠ C_n` of `X_k` give distinct components of `X'_k`, through the
 images of their generic points. -/
 private theorem injective_contractedComponent
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     Function.Injective fun Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N} =>
       genericPoints.component
         ⟨_, (S.contractionSpecialFiberMap_ofComponent_mem_genericPoints hf Z).1⟩ := by
@@ -280,7 +280,7 @@ private theorem injective_contractedComponent
 /-- Every component of `X'_k` comes from a component `C_i ≠ C_n` of `X_k`, through the image of
 its generic point. -/
 private theorem surjective_contractedComponent
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     Function.Surjective fun Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N} =>
       genericPoints.component
         ⟨_, (S.contractionSpecialFiberMap_ofComponent_mem_genericPoints hf Z).1⟩ := by
@@ -320,7 +320,7 @@ private theorem surjective_contractedComponent
 /-- The components of `X_k` other than `C_n` correspond bijectively to the components of `X'_k`,
 through the images of their generic points. -/
 public theorem bijective_contractedComponent
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     Function.Bijective fun Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N} =>
       genericPoints.component
         ⟨_, (S.contractionSpecialFiberMap_ofComponent_mem_genericPoints hf Z).1⟩ :=
@@ -331,14 +331,14 @@ corresponding to a component `C_i ≠ C_n` of `X_k`: the closure of the image of
 of `C_i`. By `Stacks.Models.RegularProperModelSituation.image_contractedComponentEquiv` it is
 `f(C_i)`. -/
 public def contractedComponentEquiv
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     {Z : irreducibleComponents S.specialFiber // Z ≠ N} ≃
       irreducibleComponents (S.contractedSituation hf).specialFiber :=
   Equiv.ofBijective _ (S.bijective_contractedComponent hf)
 
 /-- The morphism of special fibres carries the generic point of `C_i` to that of `C'_i`. -/
 public theorem contractionSpecialFiberMap_ofComponent
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     S.contractionSpecialFiberMap hf (genericPoints.ofComponent Z.val).val =
       (genericPoints.ofComponent (S.contractedComponentEquiv hf Z)).val :=
@@ -348,7 +348,7 @@ public theorem contractionSpecialFiberMap_ofComponent
 /-- The contraction carries the generic point of `C_i` in `X` to the generic point of `C'_i` in
 `X'`. -/
 public theorem contraction_genericPoint_specialFiberComponentPrimeDivisor
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     f (S.specialFiberComponentPrimeDivisor Z.val).genericPoint =
       ((S.contractedSituation hf).specialFiberComponentPrimeDivisor
@@ -360,7 +360,7 @@ public theorem contraction_genericPoint_specialFiberComponentPrimeDivisor
 /-- **`C'_i = f(C_i)`.** The component of `X'_k` corresponding to `C_i` is the image of `C_i`
 under the contraction, as subsets of `X'`. -/
 public theorem image_contractedComponentEquiv
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     (S.contractedSituation hf).specialFiberι.base ''
         ((S.contractedComponentEquiv hf Z).val : Set (S.contractedSituation hf).specialFiber) =
@@ -378,7 +378,7 @@ public theorem image_contractedComponentEquiv
 /-- The special fibre of `X` is the inverse image of the special fibre of `X'` under the
 contraction. -/
 public theorem specialFiberIdeal_eq_comap_contraction
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     S.specialFiberIdeal = (S.contractedSituation hf).specialFiberIdeal.comap f := by
   let jk := Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))
   have : IsClosedImmersion jk :=
@@ -391,7 +391,7 @@ public theorem specialFiberIdeal_eq_comap_contraction
 /-- The contraction is an isomorphism of local rings at the generic point of every component
 `C_i ≠ C_n`. -/
 public theorem isIso_stalkMap_genericPoint_specialFiberComponentPrimeDivisor
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     IsIso (f.stalkMap (S.specialFiberComponentPrimeDivisor Z.val).genericPoint) :=
   hf.isIso_stalkMap fun hmem =>
@@ -400,11 +400,11 @@ public theorem isIso_stalkMap_genericPoint_specialFiberComponentPrimeDivisor
 /-- **`m'_i = m_i`.** The multiplicity of `C'_i` in `X'_k` is the multiplicity of `C_i` in
 `X_k`. -/
 public theorem specialFiberMultiplicity_contractedComponentEquiv
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     (S.contractedSituation hf).specialFiberMultiplicity (S.contractedComponentEquiv hf Z) =
       S.specialFiberMultiplicity Z.val := by
-  simp only [RegularModelSituation.specialFiberMultiplicity, effectiveCartierMultiplicity]
+  simp only [RegularModelSituation.specialFiberMultiplicity, AlgebraicGeometry.effectiveCartierMultiplicity]
   have := S.isIso_stalkMap_genericPoint_specialFiberComponentPrimeDivisor hf Z
   rw [S.specialFiberIdeal_eq_comap_contraction hf, length_quotient_stalk_comap_of_isIso_stalkMap,
     S.contraction_genericPoint_specialFiberComponentPrimeDivisor hf Z]
@@ -418,7 +418,7 @@ components `C_i ≠ C_n` are exactly the `n - 1` irreducible components of `X'_k
 multiplicities `m'_i = m_i`. -/
 @[stacks 0C6C "the components C'_i = f(C_i), i < n, of X'_k and their multiplicities m'_i = m_i"]
 public theorem exists_contractedComponentEquiv
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     f ≫ (S.contractedSituation hf).X_to_R = S.X_to_R ∧
       (S.contractedSituation hf).genericFiberIso.hom ≫
           pullback.fst (S.contractedSituation hf).X_to_R
@@ -459,7 +459,7 @@ private theorem ker_specialFiberComponentIdeal_subschemeι_comp_eq_vanishingIdea
 
 /-- The reduced ideal sheaf of `C'_i` is the kernel of `C_i ⟶ X ⟶ X'`. -/
 public theorem ker_specialFiberComponentIdeal_subschemeι_comp_contraction
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     ((S.specialFiberComponentIdeal Z.val).subschemeι ≫ f).ker =
       (S.contractedSituation hf).specialFiberComponentIdeal (S.contractedComponentEquiv hf Z) := by
@@ -473,7 +473,7 @@ public theorem ker_specialFiberComponentIdeal_subschemeι_comp_contraction
 
 /-- **The morphism `C_i ⟶ C'_i`** induced by the contraction. -/
 public def contractedComponentMap
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     (S.specialFiberComponentIdeal Z.val).subscheme ⟶
       ((S.contractedSituation hf).specialFiberComponentIdeal
@@ -487,7 +487,7 @@ public def contractedComponentMap
 /-- The morphism `C_i ⟶ C'_i` is compatible with the contraction. -/
 @[reassoc (attr := simp)]
 public theorem contractedComponentMap_subschemeι
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     S.contractedComponentMap hf Z ≫ ((S.contractedSituation hf).specialFiberComponentIdeal
         (S.contractedComponentEquiv hf Z)).subschemeι =
@@ -500,7 +500,7 @@ and their maps of global sections are ring maps `κ_i ← κ'_i → κ_n`, where
 are the rings of global functions on `C_i`, `C'_i`, `C_n`. -/
 @[stacks 0C6C "part (2): maps κ_i ← κ'_i → κ_n when C_i meets C_n"]
 public theorem exists_contractedComponentMap
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N})
     (hmeet : ((Z.val.val : Set S.specialFiber) ∩ N.val).Nonempty) :
     ∃ (φ : Γ(((S.contractedSituation hf).specialFiberComponentIdeal

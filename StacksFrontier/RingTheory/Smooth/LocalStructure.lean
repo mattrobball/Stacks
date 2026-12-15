@@ -182,7 +182,7 @@ what the proof uses (it lifts the relations along `R[x] → R'[x]`); the source'
 `R' ⊗[R] S`, identified with that quotient over `R ⧸ I` by
 `Algebra.TensorProduct.quotIdealMapEquivQuotTensor`. The parenthetical `(standard)` is taken as
 the assertion. See the module docstring."]
-public theorem Algebra.Smooth.exists_span_eq_top_isStandardSmooth_algEquiv_tensorProduct
+public theorem _root_.Stacks.Algebra.Smooth.exists_span_eq_top_isStandardSmooth_algEquiv_tensorProduct
     (R : Type u) [CommRing R] (R' : Type v) [CommRing R'] [Algebra R R']
     (hsurj : Function.Surjective (algebraMap R R'))
     (S' : Type w) [CommRing S'] [Algebra R' S'] [Algebra.Smooth R' S'] :

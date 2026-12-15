@@ -27,11 +27,13 @@ taken over the inverse system produced by the former.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
   Scheme.FiniteTypeApproximation.indexNonempty Scheme.FiniteTypeApproximation.indexDirected
@@ -47,8 +49,9 @@ lemma initial_dual_functor_of_cofinal {I J : Type u} [Preorder I] [Preorder J]
   · exact ⟨c, 𝟙 c, by rw [Subsingleton.elim s s']⟩
 
 namespace Scheme.FiniteTypeApproximation
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {I : Type u} [Preorder I] {D : Iᵒᵈ ⥤ Scheme.{u}}
+variable {I : Type u} [Preorder I] {D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}}
 
 /-- **Composition of finite-type approximations.**  Let `A₁` approximate `S₁` relative to an
 open `U₁ ⊆ S₁` over the system `D`, and let `A₂` approximate `S` relative to an open
@@ -57,16 +60,16 @@ with the limiting cone of `A₁`, that `U ≤ V` is an open of `S` identified by
 `ε` with `U₁`, and that the index map of `A₂` has cofinal image.  Then `S` is approximated
 relative to `U` over `D`. -/
 noncomputable def comp
-    {S₁ : Scheme.{u}} {U₁ : S₁.Opens} {p₁ : (Functor.const Iᵒᵈ).obj (U₁ : Scheme.{u}) ⟶ D}
+    {S₁ : AlgebraicGeometry.Scheme.{u}} {U₁ : S₁.Opens} {p₁ : (Functor.const Iᵒᵈ).obj (U₁ : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (A₁ : FiniteTypeApproximation D S₁ U₁ p₁)
-    {S : Scheme.{u}} {V : S.Opens}
-    {p₂ : (Functor.const A₁.indexTypeᵒᵈ).obj (V : Scheme.{u}) ⟶ A₁.ambient}
+    {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens}
+    {p₂ : (Functor.const A₁.indexTypeᵒᵈ).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ A₁.ambient}
     (A₂ : FiniteTypeApproximation A₁.ambient S V p₂)
-    (e : (V : Scheme.{u}) ⟶ S₁) (he : ∀ j, e ≫ A₁.ambientCone.app j = p₂.app j)
-    {U : S.Opens} (hUV : U ≤ V) (ε : (U : Scheme.{u}) ≅ (U₁ : Scheme.{u}))
+    (e : (V : AlgebraicGeometry.Scheme.{u}) ⟶ S₁) (he : ∀ j, e ≫ A₁.ambientCone.app j = p₂.app j)
+    {U : S.Opens} (hUV : U ≤ V) (ε : (U : AlgebraicGeometry.Scheme.{u}) ≅ (U₁ : AlgebraicGeometry.Scheme.{u}))
     (hε : ε.hom ≫ U₁.ι = S.homOfLE hUV ≫ e)
     (hcofinal : ∀ i : A₁.indexType, ∃ j : A₂.indexType, i ≤ A₂.index j)
-    {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D}
+    {p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (hp : ∀ i, p.app i = ε.hom ≫ p₁.app i) :
     FiniteTypeApproximation D S U p where
   indexType := A₂.indexType
@@ -87,10 +90,10 @@ noncomputable def comp
   quasiCompact := A₂.quasiCompact
   inclusion_isOpenImmersion := fun j ↦ by
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app]
-    have h₁ : IsOpenImmersion (A₁.inclusion.app (A₂.index.monotone.dual.functor.obj j)) :=
+    have h₁ : AlgebraicGeometry.IsOpenImmersion (A₁.inclusion.app (A₂.index.monotone.dual.functor.obj j)) :=
       A₁.inclusion_isOpenImmersion _
-    have h₂ : IsOpenImmersion (A₂.comparison.inv.app j) := IsOpenImmersion.of_isIso _
-    have h₃ : IsOpenImmersion (A₂.inclusion.app j) := A₂.inclusion_isOpenImmersion _
+    have h₂ : AlgebraicGeometry.IsOpenImmersion (A₂.comparison.inv.app j) := AlgebraicGeometry.IsOpenImmersion.of_isIso _
+    have h₃ : AlgebraicGeometry.IsOpenImmersion (A₂.inclusion.app j) := A₂.inclusion_isOpenImmersion _
     exact MorphismProperty.comp_mem _ _ _ h₁ (MorphismProperty.comp_mem _ _ _ h₂ h₃)
   transition_isPullback := fun {j j'} f ↦ by
     have h₂ : IsPullback (A₁.ambient.map (A₂.index.monotone.dual.functor.map f))
@@ -106,7 +109,7 @@ noncomputable def comp
   openCone_isLimit := by
     have hinit : (A₂.index.monotone.dual.functor).Initial :=
       initial_dual_functor_of_cofinal A₂.index hcofinal
-    have hc : IsLimit ((Cone.mk (U₁ : Scheme.{u}) A₁.openCone).whisker
+    have hc : IsLimit ((Cone.mk (U₁ : AlgebraicGeometry.Scheme.{u}) A₁.openCone).whisker
         A₂.index.monotone.dual.functor) :=
       (Functor.Initial.isLimitWhiskerEquiv A₂.index.monotone.dual.functor _).symm
         A₁.openCone_isLimit
@@ -119,7 +122,7 @@ noncomputable def comp
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Category.assoc]
     rw [← reassoc_of% (A₁.inclusion_compatibility (A₂.index.monotone.dual.functor.obj j)),
       reassoc_of% hε, reassoc_of% hoc, ← A₂.inclusion_compatibility j,
-      Scheme.homOfLE_ι_assoc]
+      AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
   comparison_compatibility := fun j ↦ by
     simp only [Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app]
     exact (Category.assoc _ _ _).trans
@@ -128,3 +131,4 @@ noncomputable def comp
 end Scheme.FiniteTypeApproximation
 
 end AlgebraicGeometry
+end Stacks

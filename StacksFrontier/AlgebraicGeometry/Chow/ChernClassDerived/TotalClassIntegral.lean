@@ -38,8 +38,8 @@ cohomology classes of `Y` are equal if every integral scheme `T` locally of fini
 admits a proper birational morphism `π : T' ⟶ T` such that the two classes operate identically
 on the fundamental class `[T']`. -/
 theorem eq_of_op_fundamentalChowClass_eq {c d : TotalChowClass C sY}
-    (h : ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [IsIntegral T],
-      ∃ (T' : Scheme.{u}) (π : T' ⟶ T) (_ : IsProper π), IsBirational π ∧
+    (h : ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T],
+      ∃ (T' : Scheme.{u}) (π : T' ⟶ T) (_ : IsProper π), AlgebraicGeometry.IsBirational π ∧
         ∀ (k : ℤ) (p : ℕ), c.op (π ≫ g) k p (fundamentalChowClass C ((π ≫ g) ≫ sY) k) =
           d.op (π ≫ g) k p (fundamentalChowClass C ((π ≫ g) ≫ sY) k)) :
     c = d := by

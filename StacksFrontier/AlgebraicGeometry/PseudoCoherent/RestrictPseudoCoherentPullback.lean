@@ -69,24 +69,26 @@ derived pullback and its coherences are built.
 * [Stacks Project, Lemma 35.9.1 (Tag 0DI7)](https://stacks.math.columbia.edu/tag/0DI7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe d u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### The two vocabularies of derived restriction to an open subspace -/
 
 /-- **Derived restriction to an open subspace is the derived pullback along its inclusion.**
 `(·)|_W ≅ Lj_W^*` as functors `D(𝒪_X) ⥤ D(𝒪_{X|W})`, for `W` an open of a ringed space `X`. -/
-public def derivedRestrictModulesIsoDerivedPullback (X : RingedSpace.{u, u})
+public def derivedRestrictModulesIsoDerivedPullback (X : AlgebraicGeometry.RingedSpace.{u, u})
     (W : Opens X.carrier) :
     derivedRestrictModules X W ≅ derivedPullback (X.ofRestrict W.isOpenEmbedding) :=
   (Stacks.Cohomology.DerivedOpenImmersion.derivedPullbackModuleRestrictionIso X W).symm
@@ -95,7 +97,7 @@ public def derivedRestrictModulesIsoDerivedPullback (X : RingedSpace.{u, u})
 
 /-- **The derived pullback of an `m`-pseudo-coherent object along the inclusion of an open
 subspace is `m`-pseudo-coherent.** -/
-public theorem isPseudoCoherentFrom_derivedPullback (X : RingedSpace.{u, u})
+public theorem isPseudoCoherentFrom_derivedPullback (X : AlgebraicGeometry.RingedSpace.{u, u})
     (W : Opens X.carrier) (E : DerivedCategory (OXMod.{u, u} X)) (m : ℤ)
     (hE : IsPseudoCoherentFrom (X := X) E m) :
     IsPseudoCoherentFrom (X := X.restrict W.isOpenEmbedding)
@@ -107,7 +109,7 @@ public theorem isPseudoCoherentFrom_derivedPullback (X : RingedSpace.{u, u})
 /-- **The derived pullback of a pseudo-coherent object along the inclusion of an open subspace is
 pseudo-coherent.** The restriction of a complex representing the object is `m`-pseudo-coherent
 for every `m` at once, which is what the unbounded predicate asks for. -/
-public theorem isPseudoCoherent_derivedPullback (X : RingedSpace.{u, u}) (W : Opens X.carrier)
+public theorem isPseudoCoherent_derivedPullback (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier)
     (E : DerivedCategory (OXMod.{u, u} X)) (hE : IsPseudoCoherent (X := X) E) :
     IsPseudoCoherent (X := X.restrict W.isOpenEmbedding)
       ((derivedPullback (X.ofRestrict W.isOpenEmbedding)).obj E) := by
@@ -123,19 +125,20 @@ public theorem isPseudoCoherent_derivedPullback (X : RingedSpace.{u, u}) (W : Op
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The same at an open subscheme -/
 
 /-- **Derived restriction to an open subscheme is the derived pullback along `W.ι`.**
 `(·)|_W ≅ L(W.ι)^*` as functors `D(𝒪_X) ⥤ D(𝒪_W)`, for `W` an open of a scheme `X`. -/
-public def derivedRestrictModulesIsoDerivedPullback (X : Scheme.{u}) (W : X.Opens) :
+public def derivedRestrictModulesIsoDerivedPullback (X : AlgebraicGeometry.Scheme.{u}) (W : X.Opens) :
     RingedSpace.derivedRestrictModules X.toRingedSpace W ≅
       derivedPullback W.ι.toLRSHom.toShHom :=
   RingedSpace.derivedRestrictModulesIsoDerivedPullback X.toRingedSpace W
 
 /-- **The derived pullback of an `m`-pseudo-coherent object along the inclusion of an open
 subscheme is `m`-pseudo-coherent.** -/
-public theorem isPseudoCoherentFrom_derivedPullback (X : Scheme.{u}) (W : X.Opens)
+public theorem isPseudoCoherentFrom_derivedPullback (X : AlgebraicGeometry.Scheme.{u}) (W : X.Opens)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (m : ℤ)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m) :
     RingedSpace.IsPseudoCoherentFrom (X := W.toScheme.toRingedSpace)
@@ -144,7 +147,7 @@ public theorem isPseudoCoherentFrom_derivedPullback (X : Scheme.{u}) (W : X.Open
 
 /-- **The derived pullback of a pseudo-coherent object along the inclusion of an open subscheme
 is pseudo-coherent.** -/
-public theorem isPseudoCoherent_derivedPullback (X : Scheme.{u}) (W : X.Opens)
+public theorem isPseudoCoherent_derivedPullback (X : AlgebraicGeometry.Scheme.{u}) (W : X.Opens)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     RingedSpace.IsPseudoCoherent (X := W.toScheme.toRingedSpace)
@@ -154,3 +157,4 @@ public theorem isPseudoCoherent_derivedPullback (X : Scheme.{u}) (W : X.Opens)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -68,33 +68,33 @@ theorem isQuasicoherent_divisorSheaf {Y : Scheme.{u}} (D : Y.IdealSheafData)
   AlgebraicGeometry.isQuasicoherent_of_isInvertible (divisorSheaf D)
 
 /-- A geometrically irreducible smooth scheme over a field is geometrically integral. -/
-theorem geometricallyIntegral_of_smooth [GeometricallyIrreducible f] [Smooth f] :
-    GeometricallyIntegral f :=
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
+theorem geometricallyIntegral_of_smooth [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] :
+    AlgebraicGeometry.GeometricallyIntegral f :=
+  have : AlgebraicGeometry.GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_smooth f
   GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
 
 section FieldPoint
 
-variable [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+variable [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
   {K : Type u} [Field K] [Algebra k K] {Z : Scheme.{u}} (gZ : Z ⟶ X)
   (fZ : Z ⟶ Spec (.of K))
   (hZ : IsPullback gZ fZ f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
 
 include hZ
 
-omit [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] in
+omit [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] in
 /-- The base change of the curve to a field is proper. -/
 theorem isProper_of_isPullback : IsProper fZ :=
   MorphismProperty.of_isPullback hZ inferInstance
 
-omit [IsCurve k f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [IsProper f] in
 /-- The base change of the curve to a field is integral. -/
-theorem isIntegral_of_isPullback : IsIntegral Z :=
-  have : GeometricallyIntegral f := geometricallyIntegral_of_smooth f
-  have : GeometricallyIntegral fZ := MorphismProperty.of_isPullback hZ inferInstance
+theorem isIntegral_of_isPullback : AlgebraicGeometry.IsIntegral Z :=
+  have : AlgebraicGeometry.GeometricallyIntegral f := geometricallyIntegral_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral fZ := MorphismProperty.of_isPullback hZ inferInstance
   GeometricallyIntegral.isIntegral_of_subsingleton fZ
 
-omit [GeometricallyIrreducible f] [IsProper f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [IsProper f] in
 /-- The base change of the curve to a field is smooth of relative dimension one. -/
 theorem smoothOfRelativeDimension_one_of_isPullback : SmoothOfRelativeDimension 1 fZ :=
   have : SmoothOfRelativeDimension 1 f :=
@@ -108,22 +108,22 @@ theorem topologicalKrullDim_eq_one_of_isPullback : topologicalKrullDim Z = 1 := 
   have := isIntegral_of_isPullback f gZ fZ hZ
   simpa using AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension fZ 1
 
-omit [IsCurve k f] in
+omit [AlgebraicGeometry.IsCurve k f] in
 /-- The base change of the curve to a field has only the constants as global functions. -/
 theorem isIso_globalSections_of_isPullback : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fZ.appTop) :=
-  have : GeometricallyIntegral f := geometricallyIntegral_of_smooth f
-  have : GeometricallyIntegral fZ := MorphismProperty.of_isPullback hZ inferInstance
+  have : AlgebraicGeometry.GeometricallyIntegral f := geometricallyIntegral_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral fZ := MorphismProperty.of_isPullback hZ inferInstance
   have := isProper_of_isPullback f gZ fZ hZ
-  isIso_globalSections_of_geometricallyIntegral K fZ
+  AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral K fZ
 
 /-- **Riemann-Roch for a divisor on the base change of the curve to a field.** If `D` is an
 effective Cartier divisor on `X_K` finite locally free of rank `d` over `K`, then
 `χ(X_K, 𝒪(D)) = d + 1 - g`, where `g` is the genus of `X` over `k`. -/
 theorem euler_divisorSheaf_of_isPullback (D : Z.IdealSheafData) [hDc : IsEffectiveCartierDivisor D]
     {d : ℕ} (hD : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ fZ) d) :
-    (Module.finrank K (cohomologyOverField K fZ (divisorSheaf D) 0) : ℤ) -
-        Module.finrank K (cohomologyOverField K fZ (divisorSheaf D) 1) =
-      d + 1 - genus f := by
+    (Module.finrank K (AlgebraicGeometry.cohomologyOverField K fZ (divisorSheaf D) 0) : ℤ) -
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K fZ (divisorSheaf D) 1) =
+      d + 1 - AlgebraicGeometry.genus f := by
   have := isProper_of_isPullback f gZ fZ hZ
   have := isIntegral_of_isPullback f gZ fZ hZ
   have := isIso_globalSections_of_isPullback f gZ fZ hZ
@@ -132,8 +132,8 @@ theorem euler_divisorSheaf_of_isPullback (D : Z.IdealSheafData) [hDc : IsEffecti
   have hrank : Module.finrank K Γ(D.subscheme, ⊤) = d :=
     ((Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_finrank_sections_eq (D.subschemeι ≫ fZ)
       d).mp hD).2.2
-  rw [euler_divisorSheaf_eq K fZ (topologicalKrullDim_eq_one_of_isPullback f gZ fZ hZ).le D,
-    hrank, genus_baseChange k K gZ fZ f hZ]
+  rw [AlgebraicGeometry.euler_divisorSheaf_eq K fZ (topologicalKrullDim_eq_one_of_isPullback f gZ fZ hZ).le D,
+    hrank, AlgebraicGeometry.genus_baseChange k K gZ fZ f hZ]
 
 end FieldPoint
 
@@ -141,7 +141,7 @@ end FieldPoint
 
 section Family
 
-variable [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+variable [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
 
 /-- The `k`-algebra structure on the residue field of a point of a `k`-scheme. -/
 abbrev residueFieldAlgebra {T : Over (Spec (.of k))} (t : T.left) :
@@ -173,7 +173,7 @@ theorem fibreEuler_divisorSheaf {T : Over (Spec (.of k))} {d : ℕ}
         : ℤ) -
       Module.finrank (T.left.residueField t)
         (fibreCohomology ((Over.pullback T.hom).obj (Over.mk f)).hom (divisorSheaf D.ideal) t 1) =
-      d + 1 - genus f := by
+      d + 1 - AlgebraicGeometry.genus f := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
     AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   have := D.isEffectiveCartierDivisor_ideal

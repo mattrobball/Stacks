@@ -72,43 +72,46 @@ abelian sheaf placed in degree zero.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The two composite functors of sites `Y_étale ⥤ X_proétale` agree: viewing an étale
 `Y`-scheme as a pro-étale one and base changing it to `X` is base changing it to `X` and viewing
 it as a pro-étale `X`-scheme. Consequently `ε_* f_{proétale,*} ≅ f_{étale,*} ε_*` on sheaves
 with values in any category. -/
 def etaleToProetaleDirectImageIso (A : Type w) [Category A] :
-    (Scheme.proetaleBaseChange f).sheafPushforwardContinuous A (Scheme.ProEt.topology Y)
-        (Scheme.ProEt.topology X) ⋙
-      Y.etaleToProetale.sheafPushforwardContinuous A Y.smallEtaleTopology
-        (Scheme.ProEt.topology Y) ≅
-    X.etaleToProetale.sheafPushforwardContinuous A X.smallEtaleTopology
-        (Scheme.ProEt.topology X) ⋙
+    (Scheme.proetaleBaseChange f).sheafPushforwardContinuous A (AlgebraicGeometry.Scheme.ProEt.topology Y)
+        (AlgebraicGeometry.Scheme.ProEt.topology X) ⋙
+      (etaleToProetale Y).sheafPushforwardContinuous A Y.smallEtaleTopology
+        (AlgebraicGeometry.Scheme.ProEt.topology Y) ≅
+    (etaleToProetale X).sheafPushforwardContinuous A X.smallEtaleTopology
+        (AlgebraicGeometry.Scheme.ProEt.topology X) ⋙
       (Stacks.EtaleCohomology.smallEtaleBaseChange f).sheafPushforwardContinuous A
         Y.smallEtaleTopology X.smallEtaleTopology :=
-  have : (Y.etaleToProetale ⋙ Scheme.proetaleBaseChange f).IsContinuous
-      Y.smallEtaleTopology (Scheme.ProEt.topology X) :=
-    Functor.isContinuous_comp _ _ _ (Scheme.ProEt.topology Y) _
-  have : (Stacks.EtaleCohomology.smallEtaleBaseChange f ⋙ X.etaleToProetale).IsContinuous
-      Y.smallEtaleTopology (Scheme.ProEt.topology X) :=
+  have : ((etaleToProetale Y) ⋙ Scheme.proetaleBaseChange f).IsContinuous
+      Y.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X) :=
+    Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.ProEt.topology Y) _
+  have : (Stacks.EtaleCohomology.smallEtaleBaseChange f ⋙ (etaleToProetale X)).IsContinuous
+      Y.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X) :=
     Functor.isContinuous_comp _ _ _ X.smallEtaleTopology _
   Functor.sheafPushforwardContinuousComp' (eFG := Iso.refl _) (A := A)
-      (J := Y.smallEtaleTopology) (K := Scheme.ProEt.topology Y) (L := Scheme.ProEt.topology X) ≪≫
+      (J := Y.smallEtaleTopology) (K := AlgebraicGeometry.Scheme.ProEt.topology Y) (L := AlgebraicGeometry.Scheme.ProEt.topology X) ≪≫
     Functor.sheafPushforwardContinuousIso (etaleToProetaleCompProetaleBaseChangeIso Y f) _ _ _ ≪≫
     (Functor.sheafPushforwardContinuousComp' (eFG := Iso.refl _) (A := A)
       (J := Y.smallEtaleTopology) (K := X.smallEtaleTopology)
-      (L := Scheme.ProEt.topology X)).symm
+      (L := AlgebraicGeometry.Scheme.ProEt.topology X)).symm
 
 /-- **The comparison isomorphism of a pro-étale direct image with an étale one.** Let
 `L_X ⊣ ε_*` and `L_Y ⊣ ε_*` be adjunctions between sheaves on the small étale and the small
@@ -117,23 +120,23 @@ pro-étale sites of `X` and `Y`, whose units are isomorphisms, and suppose that 
 `L_Y f_{étale,*} ≅ f_{proétale,*} L_X`: the composite
 `L_Y f_{étale,*} ≅ L_Y f_{étale,*} ε_* L_X ≅ L_Y ε_* f_{proétale,*} L_X ≅ f_{proétale,*} L_X`. -/
 def proetaleDirectImageCompIsoOfIsIsoCounit {A : Type w} [Category A]
-    {LX : Sheaf X.smallEtaleTopology A ⥤ Sheaf (Scheme.ProEt.topology X) A}
-    {LY : Sheaf Y.smallEtaleTopology A ⥤ Sheaf (Scheme.ProEt.topology Y) A}
-    (adjX : LX ⊣ X.etaleToProetale.sheafPushforwardContinuous A X.smallEtaleTopology
-      (Scheme.ProEt.topology X))
-    (adjY : LY ⊣ Y.etaleToProetale.sheafPushforwardContinuous A Y.smallEtaleTopology
-      (Scheme.ProEt.topology Y)) [IsIso adjX.unit]
+    {LX : Sheaf X.smallEtaleTopology A ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) A}
+    {LY : Sheaf Y.smallEtaleTopology A ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) A}
+    (adjX : LX ⊣ (etaleToProetale X).sheafPushforwardContinuous A X.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.ProEt.topology X))
+    (adjY : LY ⊣ (etaleToProetale Y).sheafPushforwardContinuous A Y.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.ProEt.topology Y)) [IsIso adjX.unit]
     (hY : ∀ F, IsIso (adjY.counit.app (((Scheme.proetaleBaseChange f).sheafPushforwardContinuous A
-      (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).obj (LX.obj F)))) :
+      (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj (LX.obj F)))) :
     (Stacks.EtaleCohomology.smallEtaleBaseChange f).sheafPushforwardContinuous A
         Y.smallEtaleTopology X.smallEtaleTopology ⋙ LY ≅
-      LX ⋙ (Scheme.proetaleBaseChange f).sheafPushforwardContinuous A (Scheme.ProEt.topology Y)
-        (Scheme.ProEt.topology X) :=
+      LX ⋙ (Scheme.proetaleBaseChange f).sheafPushforwardContinuous A (AlgebraicGeometry.Scheme.ProEt.topology Y)
+        (AlgebraicGeometry.Scheme.ProEt.topology X) :=
   have : IsIso (Functor.whiskerLeft (LX ⋙ (Scheme.proetaleBaseChange f).sheafPushforwardContinuous
-      A (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)) adjY.counit) :=
+      A (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)) adjY.counit) :=
     have : ∀ F, IsIso ((Functor.whiskerLeft (LX ⋙
-        (Scheme.proetaleBaseChange f).sheafPushforwardContinuous A (Scheme.ProEt.topology Y)
-          (Scheme.ProEt.topology X)) adjY.counit).app F) := hY
+        (Scheme.proetaleBaseChange f).sheafPushforwardContinuous A (AlgebraicGeometry.Scheme.ProEt.topology Y)
+          (AlgebraicGeometry.Scheme.ProEt.topology X)) adjY.counit).app F) := hY
     NatIso.isIso_of_isIso_app _
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight (asIso adjX.unit) _ ≪≫
@@ -144,10 +147,10 @@ def proetaleDirectImageCompIsoOfIsIsoCounit {A : Type w} [Category A]
     Functor.isoWhiskerLeft LX (Functor.associator _ _ _) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     asIso (Functor.whiskerLeft (LX ⋙ (Scheme.proetaleBaseChange f).sheafPushforwardContinuous
-      A (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)) adjY.counit) ≪≫
+      A (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)) adjY.counit) ≪≫
     Functor.rightUnitor _
 
-variable [QuasiCompact f] [QuasiSeparated f]
+variable [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-- The pro-étale direct image of the inverse image `ε⁻¹ℱ` of a sheaf of sets on `X_étale`
 lies in the essential image of `ε⁻¹`. -/
@@ -155,7 +158,7 @@ theorem etaleTypeInverseImage_essImage_proetaleDirectImage
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v))) :
     (etaleTypeInverseImage.{v} Y).essImage
       (((Scheme.proetaleBaseChange f).sheafPushforwardContinuous (Type (max (u + 1) v))
-        (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).obj
+        (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj
           ((etaleTypeInverseImage.{v} X).obj F)) :=
   etaleTypeInverseImage_essImage_pushforward Y f _
     ((etaleTypeInverseImage.{v} X).obj_mem_essImage F)
@@ -169,17 +172,17 @@ def proetaleDirectImageEtaleInverseImageIso :
         etaleTypeInverseImage.{v} Y ≅
       etaleTypeInverseImage.{v} X ⋙
         (Scheme.proetaleBaseChange f).sheafPushforwardContinuous (Type (max (u + 1) v))
-          (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X) :=
+          (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X) :=
   have := Scheme.isIso_proetaleInverseImageAdjunction_unit.{u, v} X
   have := Scheme.isIso_proetaleInverseImageAdjunction_unit.{u, v} Y
-  let adjY := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous Y.etaleToProetale
-    (Type (max (u + 1) v)) Y.smallEtaleTopology (Scheme.ProEt.topology Y)
+  let adjY := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale Y)
+    (Type (max (u + 1) v)) Y.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology Y)
   have hff := adjY.fullyFaithfulLOfIsIsoUnit
   have : (etaleTypeInverseImage.{v} Y).Full := hff.full
   have : (etaleTypeInverseImage.{v} Y).Faithful := hff.faithful
   proetaleDirectImageCompIsoOfIsIsoCounit f
-    (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)) adjY
+    (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) adjY
     (fun F ↦ (adjY.isIso_counit_app_iff_mem_essImage).2
       (etaleTypeInverseImage_essImage_proetaleDirectImage f F))
 
@@ -187,7 +190,7 @@ end Scheme
 
 namespace ProEtale
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-- The pro-étale direct image of `ε⁻¹ℱ` for an abelian sheaf `ℱ` on `X_étale` lies in the
 essential image of `ε⁻¹`: its underlying sheaf of sets is the pro-étale direct image of the
@@ -196,12 +199,12 @@ theorem epsilonInverseImage_essImage_proetaleDirectImage
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
     (epsilonInverseImage.{u, v} Y).essImage
       (((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-        (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).obj
+        (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj
           ((epsilonInverseImage.{u, v} X).obj F)) := by
   rw [epsilonInverseImage_essImage_iff_forget]
   exact (Scheme.etaleTypeInverseImage.{v} Y).essImage.prop_of_iso
     (((Scheme.proetaleBaseChange f).sheafPushforwardContinuous (Type (max (u + 1) v))
-      (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).mapIso
+      (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).mapIso
         (Scheme.proetaleUnderlyingSetIso.{u, v} X (epsilonAdjunction.{u, v} X) F)).symm
     (Scheme.etaleTypeInverseImage_essImage_proetaleDirectImage f _)
 
@@ -214,7 +217,7 @@ def proetaleDirectImageEpsilonInverseImageIso :
         epsilonInverseImage.{u, v} Y ≅
       epsilonInverseImage.{u, v} X ⋙
         (Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-          (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X) :=
+          (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X) :=
   have hff := (epsilonAdjunction.{u, v} Y).fullyFaithfulLOfIsIsoUnit
   have : (epsilonInverseImage.{u, v} Y).Full := hff.full
   have : (epsilonInverseImage.{u, v} Y).Faithful := hff.faithful
@@ -231,25 +234,25 @@ attribute [local instance] HasDerivedCategory.standard isGrothendieckAbelian_she
   enoughInjectives_sheaf_proetale
 
 /-- Abelian sheaves on the small étale site of `Z` admit sheafification. -/
-local instance (Z : Scheme.{u}) : HasSheafify Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
+local instance (Z : AlgebraicGeometry.Scheme.{u}) : HasSheafify Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
   Scheme.hasSheafify_smallEtaleTopology Z
 
 /-- The category of abelian sheaves on the small étale site of `Z` is abelian. -/
-local instance (Z : Scheme.{u}) :
+local instance (Z : AlgebraicGeometry.Scheme.{u}) :
     Abelian (Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) := sheafIsAbelian
 
 /-- The category of abelian sheaves on the small étale site of `Z` has enough injectives. -/
-local instance (Z : Scheme.{u}) :
+local instance (Z : AlgebraicGeometry.Scheme.{u}) :
     EnoughInjectives (Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
   Stacks.EtaleCohomology.enoughInjectives_sheaf_smallEtale.{u, v} Z
 
 /-- The pro-étale direct image functor on abelian sheaves along `f` is additive. -/
 instance : ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-    (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).Additive :=
+    (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).Additive :=
   haveI := hasSheafify_proetale.{u, v} X
   haveI := hasSheafify_proetale.{u, v} Y
   ((Scheme.proetaleBaseChange f).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-    (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).right_adjoint_additive
+    (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).right_adjoint_additive
 
 /-- The pro-étale direct image of abelian sheaves along `f` has a right derived functor on
 bounded below complexes, with unit `Functor.rightDerivedFunctorPlusUnith`. -/
@@ -257,18 +260,18 @@ local instance :
     haveI := hasSheafify_proetale.{u, v} X
     haveI := hasSheafify_proetale.{u, v} Y
     (((Scheme.proetaleBaseChange f).sheafPushforwardContinuous
-    AddCommGrpCat.{max (u + 1) v} (Scheme.ProEt.topology Y)
-      (Scheme.ProEt.topology X)).mapHomotopyCategoryPlus ⋙
+    AddCommGrpCat.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology Y)
+      (AlgebraicGeometry.Scheme.ProEt.topology X)).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh).HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf (Scheme.ProEt.topology X)
+      (HomotopyCategory.Plus.quasiIso (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
         AddCommGrpCat.{max (u + 1) v})) :=
   haveI := hasSheafify_proetale.{u, v} X
   haveI := hasSheafify_proetale.{u, v} Y
   Functor.HasRightDerivedFunctor.mk'
     (RF := ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).rightDerivedFunctorPlus)
+      (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).rightDerivedFunctorPlus)
     (α := ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).rightDerivedFunctorPlusUnith)
+      (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).rightDerivedFunctorPlusUnith)
 
 /-- **The derived comparison from acyclicity.** If `ε⁻¹ℐ` is acyclic for the pro-étale direct
 image along `f` for every injective abelian sheaf `ℐ` on `X_étale`, then
@@ -281,25 +284,25 @@ def proetaleDirectImageRightDerivedIsoOfRightAcyclic
     (h : haveI := hasSheafify_proetale.{u, v} X
       haveI := hasSheafify_proetale.{u, v} Y
       ∀ I : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}, Injective I →
-      ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-        (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).rightAcyclic
-          ((epsilonInverseImage.{u, v} X).obj I)) :
+      (CategoryTheory.Functor.rightAcyclic ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+        (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X))
+          ((epsilonInverseImage.{u, v} X).obj I))) :
     haveI := hasSheafify_proetale.{u, v} X
     haveI := hasSheafify_proetale.{u, v} Y
     (epsilonInverseImage.{u, v} X).rightDerivedFunctorPlus ⋙
         ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-          (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).rightDerivedFunctorPlus ≅
+          (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).rightDerivedFunctorPlus ≅
       ((Stacks.EtaleCohomology.smallEtaleBaseChange f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v} Y.smallEtaleTopology
             X.smallEtaleTopology).rightDerivedFunctorPlus ⋙
         (epsilonInverseImage.{u, v} Y).rightDerivedFunctorPlus :=
   haveI := hasSheafify_proetale.{u, v} X
   haveI := hasSheafify_proetale.{u, v} Y
-  (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _ h).symm ≪≫
-    Functor.rightDerivedFunctorPlusNatIso (proetaleDirectImageEpsilonInverseImageIso f).symm ≪≫
-    (Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _)).symm
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _ h).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (proetaleDirectImageEpsilonInverseImageIso f).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _)).symm
 
-omit [QuasiCompact f] [QuasiSeparated f] in
+omit [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] in
 /-- **Acyclicity of `ε⁻¹ℐ` for the pro-étale direct image, from the vanishing of cohomology over
 `X ×_Y V`.** If for every injective abelian sheaf `ℐ` on `X_étale`, every object `V` of
 `Y_proétale` ind-étale over an affine object of `Y_étale` and every `q > 0` the cohomology
@@ -310,22 +313,22 @@ theorem rightAcyclic_epsilonInverseImage_of_isZero
     (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (h : haveI := hasSheafify_proetale.{u, v} X
       ∀ (V : Y.ProEt), IsAffineIndEtaleOverEtale Y V → ∀ q : ℕ, 0 < q →
-      IsZero ((((sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
+      IsZero ((((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
         (op ((Scheme.proetaleBaseChange f).obj V))).rightDerived q).obj
           ((epsilonInverseImage.{u, v} X).obj I))) :
     haveI := hasSheafify_proetale.{u, v} X
     haveI := hasSheafify_proetale.{u, v} Y
-    ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).rightAcyclic
-        ((epsilonInverseImage.{u, v} X).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+      (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X))
+        ((epsilonInverseImage.{u, v} X).obj I)) :=
   haveI := hasSheafify_proetale.{u, v} X
   haveI := hasSheafify_proetale.{u, v} Y
   by
   have := ((Scheme.proetaleBaseChange f).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-    (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).isRightAdjoint
-  rw [(((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-    (Scheme.ProEt.topology Y)
-      (Scheme.ProEt.topology X)).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _).2
+    (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).isRightAdjoint
+  rw [((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+    (AlgebraicGeometry.Scheme.ProEt.topology Y)
+      (AlgebraicGeometry.Scheme.ProEt.topology X)) _)).2
         inferInstance]
   intro i hi
   obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hi.le
@@ -345,39 +348,39 @@ theorem isZero_rightDerived_sheafSections_proetaleBaseChange_epsilonInverseImage
     (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) [Injective I] (V : Y.ProEt)
     (hV : IsAffineIndEtaleOverEtale Y V) (q : ℕ) (hq : 0 < q) :
     haveI := hasSheafify_proetale.{u, v} X
-    IsZero ((((sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
+    IsZero ((((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
       (op ((Scheme.proetaleBaseChange f).obj V))).rightDerived q).obj
         ((epsilonInverseImage.{u, v} X).obj I)) :=
   haveI := hasSheafify_proetale.{u, v} X
   by
-  let : Category.{u} (MorphismProperty.Over (@Etale : MorphismProperty Scheme.{u}) ⊤ X) :=
+  let : Category.{u} (MorphismProperty.Over (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ X) :=
     inferInstanceAs (Category X.Etale)
   obtain ⟨A, _, _, Vb, πV, hVa, ⟨hVlim⟩⟩ := hV.exists_isLimit
-  let D : A ⥤ X.ProEt := (Vb ⋙ Y.etaleToProetale) ⋙ Scheme.proetaleBaseChange f
-  have hDe (a : A) : Etale (D.obj a).hom :=
+  let D : A ⥤ X.ProEt := (Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)) ⋙ Scheme.proetaleBaseChange f
+  have hDe (a : A) : AlgebraicGeometry.Etale (D.obj a).hom :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback ((Vb ⋙ Y.etaleToProetale).obj a).hom f) (Vb.obj a).prop
+      (IsPullback.of_hasPullback ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)).obj a).hom f) (Vb.obj a).prop
   let Ub : A ⥤ X.Etale := MorphismProperty.Comma.lift
     (D ⋙ MorphismProperty.Comma.forget _ _ _ _ _) hDe (fun _ ↦ trivial) (fun _ ↦ trivial)
-  have : ∀ {a b : A} (g : a ⟶ b), IsAffineHom (Ub.map g).left := fun {a b} g ↦
+  have : ∀ {a b : A} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (Ub.map g).left := fun {a b} g ↦
     have := hVa a
     have := hVa b
-    have : IsAffineHom (Vb.map g).left := isAffineHom_of_isAffine _
-    MorphismProperty.of_isPullback (P := @IsAffineHom)
-      (overPullback_isPullback f _ _ ((Vb ⋙ Y.etaleToProetale ⋙ Scheme.ProEt.forget Y).map g))
+    have : AlgebraicGeometry.IsAffineHom (Vb.map g).left := AlgebraicGeometry.isAffineHom_of_isAffine _
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsAffineHom)
+      (overPullback_isPullback f _ _ ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y) ⋙ AlgebraicGeometry.Scheme.ProEt.forget Y).map g))
       this
   have : ∀ a, CompactSpace (Ub.obj a).left := fun a ↦
-    have : IsAffine ((𝟭 Scheme.{u}).obj ((Vb ⋙ Y.etaleToProetale).obj a).left) := hVa a
-    have hq : QuasiCompact (pullback.fst ((Vb ⋙ Y.etaleToProetale).obj a).hom f) :=
-      MorphismProperty.of_isPullback (P := @QuasiCompact)
-        (IsPullback.of_hasPullback ((Vb ⋙ Y.etaleToProetale).obj a).hom f).flip ‹_›
-    @QuasiCompact.compactSpace_of_compactSpace _ _ _ hq _
+    have : AlgebraicGeometry.IsAffine ((𝟭 AlgebraicGeometry.Scheme.{u}).obj ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)).obj a).left) := hVa a
+    have hq : AlgebraicGeometry.QuasiCompact (pullback.fst ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)).obj a).hom f) :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
+        (IsPullback.of_hasPullback ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)).obj a).hom f).flip ‹_›
+    @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ _ hq _
   have : ∀ a, QuasiSeparatedSpace (Ub.obj a).left := fun a ↦
-    have : IsAffine ((𝟭 Scheme.{u}).obj ((Vb ⋙ Y.etaleToProetale).obj a).left) := hVa a
-    have hq : QuasiSeparated (pullback.fst ((Vb ⋙ Y.etaleToProetale).obj a).hom f) :=
-      MorphismProperty.of_isPullback (P := @QuasiSeparated)
-        (IsPullback.of_hasPullback ((Vb ⋙ Y.etaleToProetale).obj a).hom f).flip ‹_›
-    @quasiSeparatedSpace_of_quasiSeparated _ _ _ _ hq
+    have : AlgebraicGeometry.IsAffine ((𝟭 AlgebraicGeometry.Scheme.{u}).obj ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)).obj a).left) := hVa a
+    have hq : AlgebraicGeometry.QuasiSeparated (pullback.fst ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)).obj a).hom f) :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiSeparated)
+        (IsPullback.of_hasPullback ((Vb ⋙ (AlgebraicGeometry.Scheme.etaleToProetale Y)).obj a).hom f).flip ‹_›
+    @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ _ _ hq
   exact isZero_rightDerived_sheafSections_epsilonInverseImage_of_isLimit I Ub
     ((Scheme.proetaleBaseChange f).mapCone (Cone.mk V πV)).π
     (Scheme.isLimitMapConeProetaleBaseChange Y f hVlim) q hq
@@ -399,7 +402,7 @@ def proetaleDirectImageRightDerivedEpsilonInverseImageIso :
     haveI := hasSheafify_proetale.{u, v} Y
     (epsilonInverseImage.{u, v} X).rightDerivedFunctorPlus ⋙
         ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-          (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)).rightDerivedFunctorPlus ≅
+          (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)).rightDerivedFunctorPlus ≅
       ((Stacks.EtaleCohomology.smallEtaleBaseChange f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v} Y.smallEtaleTopology
             X.smallEtaleTopology).rightDerivedFunctorPlus ⋙
@@ -417,3 +420,4 @@ end ProEtale
 end AlgebraicGeometry
 
 end
+end Stacks

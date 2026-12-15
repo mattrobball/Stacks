@@ -60,23 +60,25 @@ inhabitant rests on the same Stacks 06YS resolutions, so none applies there.
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 08F4 for an étale morphism of algebraic spaces.**  If `E` is an object of `D(𝒪_X)`
@@ -133,3 +135,4 @@ noncomputable def quasicoherentDerivedEtalePullbackCompιIso (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

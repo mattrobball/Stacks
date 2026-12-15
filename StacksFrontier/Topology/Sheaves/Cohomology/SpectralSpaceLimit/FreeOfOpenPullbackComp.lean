@@ -62,13 +62,13 @@ their cocycle law — the only place the opens enter — is `Subsingleton.elim` 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite TopologicalSpace
-open ModuleSheafCohomology
+open _root_.Stacks.ModuleSheafCohomology
 open Stacks.Cohomology.AbelianColimit
 open Stacks.Cohomology.ModuleComparison
 

@@ -92,16 +92,18 @@ there.
 * [Stacks Project, Lemma 20.28.2 (Tag 0D5S)](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
-  StrictlyPerfect AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
+  StrictlyPerfect _root_.AlgebraicGeometry
 open Stacks.Cohomology.TorAmplitude Stacks.SheafOfModules.Tensor
 open Stacks.DerivedTensor.RingedSite
 
 universe d u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Shift compatibility and exactness at the canonical certificate -/
 
@@ -151,13 +153,13 @@ This is `AlgebraicGeometry.PresheafedSpace.resLE` carried along the fully faithf
 forgets the sheaf condition. -/
 def resLE (X : RingedSpace.{u, u}) {U V : Opens X.carrier} (h : U ≤ V) :
     X.restrict U.isOpenEmbedding ⟶ X.restrict V.isOpenEmbedding :=
-  SheafedSpace.fullyFaithfulForgetToPresheafedSpace.preimage (X.toPresheafedSpace.resLE h)
+  SheafedSpace.fullyFaithfulForgetToPresheafedSpace.preimage ((PresheafedSpace.resLE X.toPresheafedSpace h))
 
 /-- **The inclusion of `U` factors through the inclusion of `V`**, for `U ≤ V`. -/
 theorem resLE_comp_ofRestrict (X : RingedSpace.{u, u}) {U V : Opens X.carrier} (h : U ≤ V) :
     resLE X h ≫ X.ofRestrict V.isOpenEmbedding = X.ofRestrict U.isOpenEmbedding :=
   SheafedSpace.forgetToPresheafedSpace.map_injective
-    (X.toPresheafedSpace.resLE_comp_ofRestrict h)
+    ((PresheafedSpace.resLE_comp_ofRestrict X.toPresheafedSpace h))
 
 /-! ### Locality of finite Tor dimension at the canonical certificate family -/
 
@@ -209,6 +211,7 @@ end AlgebraicGeometry.RingedSpace
 /-! ### Stacks 0DI3 at the derived tensor product of Stacks 06YU -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 section Canonical
 
@@ -237,9 +240,9 @@ This is `AlgebraicGeometry.Scheme.Hom.isSaturated_isPerfectRelativeTo`, which ho
 arbitrary certificate family, read at the canonical one. -/
 @[stacks 0DI3 "the saturation clause, at the genuine derived tensor product"]
 public theorem isSaturated_isPerfectRelativeTo_canonical :
-    (isPerfectRelativeTo f
+    (CategoryTheory.ObjectProperty.IsSaturated (isPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base))).IsSaturated :=
+        (RingedSpace.inverseImage S.toRingedSpace f.base)))) :=
   isSaturated_isPerfectRelativeTo f _
 
 /-- **Stacks 0DI3.** For a flat, locally finitely presented morphism `f : X ⟶ S` of schemes, the
@@ -280,9 +283,9 @@ public theorem isSaturated_and_isTriangulated_isPerfectRelativeTo_canonical :
     (isPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
           (RingedSpace.inverseImage S.toRingedSpace f.base))).IsClosedUnderIsomorphisms ∧
-      (isPerfectRelativeTo f
+      (CategoryTheory.ObjectProperty.IsSaturated (isPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base))).IsSaturated ∧
+          (RingedSpace.inverseImage S.toRingedSpace f.base)))) ∧
       (isPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
           (RingedSpace.inverseImage S.toRingedSpace f.base))).IsTriangulated :=
@@ -294,3 +297,4 @@ end Canonical
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

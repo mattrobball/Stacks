@@ -30,6 +30,7 @@ Weil II ([Tag 03VH](https://stacks.math.columbia.edu/tag/03VH)).
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace Polynomial
@@ -96,3 +97,4 @@ theorem exists_isPrime_le_aeval_mem_of_finite (hfin : (aeval t : k[X] →ₐ[k] 
     exact (hQ'm ▸ hhm (Ideal.mem_span_singleton_self h) : h ∈ Q'.under k[X])
 
 end Polynomial
+end Stacks

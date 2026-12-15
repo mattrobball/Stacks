@@ -27,13 +27,15 @@ and records that it is additive.
 * [Stacks Project, Tag 04BH](https://stacks.math.columbia.edu/tag/04BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S) (Λ : Type r) [Ring Λ]
 
@@ -101,3 +103,4 @@ public theorem additive_smallEtaleSheafPullback_moduleCat :
 end AlgebraicGeometry
 
 end
+end Stacks

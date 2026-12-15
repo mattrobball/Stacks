@@ -58,15 +58,15 @@ structure IsDualizingModuleOf {X : Scheme.{u}} [IsLocallyNoetherian X]
 
 /-- A dualizing module on a connected Noetherian scheme is a coherent `𝒪_X`-module: it is a
 cohomology sheaf of a dualizing complex, and those are coherent. -/
-theorem IsDualizingModuleOf.isCoherent {X : Scheme.{u}} [IsNoetherian X] [ConnectedSpace X]
+theorem IsDualizingModuleOf.isCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [ConnectedSpace X]
     [HasDerivedCategory.{w} X.Modules] {ω : X.Modules} {K : DerivedCategory X.Modules} {n : ℤ}
-    (h : IsDualizingModuleOf ω K n) : _root_.SheafOfModules.IsCoherent ω := by
+    (h : IsDualizingModuleOf ω K n) : Root.SheafOfModules.IsCoherent ω := by
   rw [h.eq_homology]
   exact isCoherent_homology_of_isDualizingComplex h.isDualizingComplex n
 
 /-- A dualizing module on a connected Noetherian scheme is coherent in the sense of
 `Stacks.SheafOfModules.IsCoherent`. -/
-theorem IsDualizingModuleOf.stacksIsCoherent {X : Scheme.{u}} [IsNoetherian X] [ConnectedSpace X]
+theorem IsDualizingModuleOf.stacksIsCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [ConnectedSpace X]
     [HasDerivedCategory.{w} X.Modules] {ω : X.Modules} {K : DerivedCategory X.Modules} {n : ℤ}
     (h : IsDualizingModuleOf ω K n) : _root_.Stacks.SheafOfModules.IsCoherent ω := by
   rw [h.eq_homology]

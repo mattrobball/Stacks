@@ -55,9 +55,9 @@ and the transport of K-flatness and of total complexes is
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
 
 @[expose] public noncomputable section
 
@@ -136,7 +136,7 @@ namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -149,59 +149,59 @@ variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
 
 /-- The inclusion of the small model, read as the functor of the equivalence
 `(equivSmallModel C).symm`, is continuous. -/
-local instance continuous_equivSmallModel_symm_functor :
-    (equivSmallModel.{u} X.C).symm.functor.IsContinuous (smallTopology X) X.J :=
-  inferInstanceAs ((smallFunctor X).IsContinuous (smallTopology X) X.J)
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.continuous_equivSmallModel_symm_functor :
+    (equivSmallModel.{u} X.C).symm.functor.IsContinuous (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) X.J :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.RingedSite.smallFunctor X).IsContinuous (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) X.J)
 
 /-- The inclusion of the small model, read as the functor of the equivalence
 `(equivSmallModel C).symm`, is cocontinuous. -/
-local instance cocontinuous_equivSmallModel_symm_functor :
-    (equivSmallModel.{u} X.C).symm.functor.IsCocontinuous (smallTopology X) X.J :=
-  inferInstanceAs ((smallFunctor X).IsCocontinuous (smallTopology X) X.J)
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.cocontinuous_equivSmallModel_symm_functor :
+    (equivSmallModel.{u} X.C).symm.functor.IsCocontinuous (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) X.J :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.RingedSite.smallFunctor X).IsCocontinuous (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) X.J)
 
 /-- The quasi-inverse of the inclusion of the small model, read as the inverse of the
 equivalence `(equivSmallModel C).symm`, is continuous. -/
-local instance continuous_equivSmallModel_symm_inverse :
-    (equivSmallModel.{u} X.C).symm.inverse.IsContinuous X.J (smallTopology X) :=
-  inferInstanceAs ((equivSmallModel.{u} X.C).functor.IsContinuous X.J (smallTopology X))
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.continuous_equivSmallModel_symm_inverse :
+    (equivSmallModel.{u} X.C).symm.inverse.IsContinuous X.J (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) :=
+  inferInstanceAs ((equivSmallModel.{u} X.C).functor.IsContinuous X.J (Stacks.AlgebraicGeometry.RingedSite.smallTopology X))
 
 /-- The tensor product of sheaves of modules on the small model is additive. -/
-local instance smallModelSheafTensorAdditive :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelSheafTensorAdditive :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (Stacks.SheafOfModules.reindexCommRingGeneral (smallTopology X)
+      (Stacks.SheafOfModules.reindexCommRingGeneral (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
         (equivSmallModel.{u} X.C).symm X.O)).Additive :=
   Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u, u, u, u, u} _
 
 /-- The tensor product of sheaves of modules on the small model is additive in its second
 variable. -/
-local instance smallModelSheafTensorObjAdditive (M : SheafOfModules.{u}
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelSheafTensorObjAdditive (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.SheafOfModules.reindexCommRingGeneral
-        (smallTopology X) (equivSmallModel.{u} X.C).symm X.O))) :
+        (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) (equivSmallModel.{u} X.C).symm X.O))) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (Stacks.SheafOfModules.reindexCommRingGeneral (smallTopology X)
+      (Stacks.SheafOfModules.reindexCommRingGeneral (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
         (equivSmallModel.{u} X.C).symm X.O)).obj M).Additive :=
   Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} _ M
 
 /-- Total tensor complexes of complexes of sheaves of modules on the small model exist. -/
-local instance smallModelHasMapBifunctor (K₁ K₂ : CochainComplex (SheafOfModules.{u}
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelHasMapBifunctor (K₁ K₂ : CochainComplex (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.SheafOfModules.reindexCommRingGeneral
-        (smallTopology X) (equivSmallModel.{u} X.C).symm X.O))) ℤ) :
+        (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) (equivSmallModel.{u} X.C).symm X.O))) ℤ) :
     HomologicalComplex.HasMapBifunctor K₁ K₂
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (Stacks.SheafOfModules.reindexCommRingGeneral (smallTopology X)
+      (Stacks.SheafOfModules.reindexCommRingGeneral (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
         (equivSmallModel.{u} X.C).symm X.O)) (ComplexShape.up ℤ) :=
   Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor _ K₁ K₂
 
 /-- The tensor product of sheaves of modules on the ringed site of the small model is
 additive. -/
-local instance smallModelRingedSiteSheafTensorAdditive :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelRingedSiteSheafTensorAdditive :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O).Additive :=
   Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u, u, u, u, u} _
 
 /-- The tensor product of sheaves of modules on the ringed site of the small model is additive
 in its second variable. -/
-local instance smallModelRingedSiteSheafTensorObjAdditive (M : SheafOfModules.{u}
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelRingedSiteSheafTensorObjAdditive (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -209,7 +209,7 @@ local instance smallModelRingedSiteSheafTensorObjAdditive (M : SheafOfModules.{u
   Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} _ M
 
 /-- Total tensor complexes on the ringed site of the small model exist. -/
-local instance smallModelRingedSiteHasMapBifunctor (K₁ K₂ : CochainComplex (SheafOfModules.{u}
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelRingedSiteHasMapBifunctor (K₁ K₂ : CochainComplex (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O)) ℤ) :
     HomologicalComplex.HasMapBifunctor K₁ K₂
@@ -218,7 +218,7 @@ local instance smallModelRingedSiteHasMapBifunctor (K₁ K₂ : CochainComplex (
   Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor _ K₁ K₂
 
 /-- The tensor product of sheaves of modules on a slice of the small model is additive. -/
-local instance smallModelOverSheafTensorAdditive
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelOverSheafTensorAdditive
     (V : (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).C) :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O.over V)).Additive :=
@@ -226,7 +226,7 @@ local instance smallModelOverSheafTensorAdditive
 
 /-- The tensor product of sheaves of modules on a slice of the small model is additive in its
 second variable. -/
-local instance smallModelOverSheafTensorObjAdditive
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelOverSheafTensorObjAdditive
     (V : (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).C)
     (M : Stacks.DerivedTensor.RingedSite.Modules
       ((Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O.over V)) :
@@ -235,7 +235,7 @@ local instance smallModelOverSheafTensorObjAdditive
   Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} _ M
 
 /-- Total tensor complexes on a slice of the small model exist. -/
-local instance smallModelOverHasMapBifunctor
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelOverHasMapBifunctor
     (V : (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).C)
     (K₁ K₂ : CochainComplex (Stacks.DerivedTensor.RingedSite.Modules
       ((Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O.over V)) ℤ) :
@@ -247,32 +247,32 @@ local instance smallModelOverHasMapBifunctor
 
 /-- Every perfect object of `D(O)` is represented by a K-flat complex whose restriction to the
 small model is again K-flat and represents a perfect object. -/
-private theorem exists_kFlat_restrict_perfect (M : DerivedCategory
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_kFlat_restrict_perfect (M : DerivedCategory
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (hM : X.IsPerfect M) :
     ∃ (A : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
       (_ : DerivedCategory.Q.obj A ≅ M),
-      CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor X.O) A ∧
-      CochainComplex.KFlatBifunctor.KFlat
+      Stacks.CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor X.O) A ∧
+      Stacks.CochainComplex.KFlatBifunctor.KFlat
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          (Stacks.SheafOfModules.reindexCommRingGeneral (smallTopology X)
+          (Stacks.SheafOfModules.reindexCommRingGeneral (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
             (equivSmallModel.{u} X.C).symm X.O))
-        (((Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (smallTopology X)
+        (((Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
           (equivSmallModel.{u} X.C).symm X.O).functor.mapHomologicalComplex
             (ComplexShape.up ℤ)).obj A) ∧
       (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).IsPerfect
         (DerivedCategory.Q.obj
-          (((Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (smallTopology X)
+          (((Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
             (equivSmallModel.{u} X.C).symm X.O).functor.mapHomologicalComplex
               (ComplexShape.up ℤ)).obj A)) := by
   obtain ⟨A, p, hA, hp⟩ :=
     Stacks.SheafOfModules.exists_kFlat_quasiIso X (DerivedCategory.Q.objPreimage M)
   let eA : DerivedCategory.Q.obj A ≅ M :=
-    CochainComplex.derivedIsoOfQuasiIso p hp ≪≫ DerivedCategory.Q.objObjPreimageIso M
+    Stacks.CochainComplex.derivedIsoOfQuasiIso p hp ≪≫ DerivedCategory.Q.objObjPreimageIso M
   refine ⟨A, eA, hA, Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.kFlat_reindexMod_map
-    (smallTopology X) (equivSmallModel.{u} X.C).symm X.O A hA, ?_⟩
-  let R := Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (smallTopology X)
+    (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) (equivSmallModel.{u} X.C).symm X.O A hA, ?_⟩
+  let R := Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
     (equivSmallModel.{u} X.C).symm X.O
-  exact IsPerfect.of_iso _ (isPerfect_smallModelDerivedEquivalence_functor_obj X M hM)
+  exact Stacks.AlgebraicGeometry.RingedSite.IsPerfect.of_iso _ (Stacks.AlgebraicGeometry.RingedSite.isPerfect_smallModelDerivedEquivalence_functor_obj X M hM)
     ((R.functor.mapDerivedCategory.mapIso eA).symm ≪≫ R.functor.mapDerivedCategoryFactors.app A)
 
 /-- **Stacks 09JB on an essentially small ringed site.** Let `(C, O)` be a ringed site whose
@@ -281,25 +281,25 @@ are perfect objects of `D(O)`, then so is `K ⊗^{𝐋}_O L`.
 
 Stated for an arbitrary derived tensor product of Stacks 06YU: only its comparison with the total
 tensor complex on K-flat complexes is used. -/
-theorem isPerfect_derivedTensorProduct_of_essentiallySmall
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfect_derivedTensorProduct_of_essentiallySmall
     (T : Stacks.SheafOfModules.DerivedTensorProduct X)
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hK : X.IsPerfect K) (hL : X.IsPerfect L) :
     X.IsPerfect ((T.tensor.obj K).obj L) := by
   classical
-  let R := Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (smallTopology X)
+  let R := Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
     (equivSmallModel.{u} X.C).symm X.O
-  obtain ⟨A, eA, hA, hA', hK'⟩ := exists_kFlat_restrict_perfect X K hK
-  obtain ⟨B, eB, hB, hB', hL'⟩ := exists_kFlat_restrict_perfect X L hL
-  refine IsPerfect.of_iso _ ?_ ((T.comparison A B hA hB).symm ≪≫
+  obtain ⟨A, eA, hA, hA', hK'⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_kFlat_restrict_perfect X K hK
+  obtain ⟨B, eB, hB, hB', hL'⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_kFlat_restrict_perfect X L hL
+  refine Stacks.AlgebraicGeometry.RingedSite.IsPerfect.of_iso _ ?_ ((T.comparison A B hA hB).symm ≪≫
     (T.tensor.mapIso eA).app _ ≪≫ (T.tensor.obj K).mapIso eB)
-  rw [← isPerfect_smallModelDerivedEquivalence_functor_obj_iff]
-  exact IsPerfect.of_iso _ (isPerfect_canonicalDerivedTensorProduct_of_isPerfect _ _ _ hK' hL')
+  rw [← Stacks.AlgebraicGeometry.RingedSite.isPerfect_smallModelDerivedEquivalence_functor_obj_iff]
+  exact Stacks.AlgebraicGeometry.RingedSite.IsPerfect.of_iso _ (Stacks.AlgebraicGeometry.RingedSite.isPerfect_canonicalDerivedTensorProduct_of_isPerfect _ _ _ hK' hL')
     ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
         (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O).comparison _ _ hA' hB' ≪≫
       (DerivedCategory.Q.mapIso
         (Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexModTensorComplexIso
-          (smallTopology X) (equivSmallModel.{u} X.C).symm X.O A B)).symm ≪≫
+          (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) (equivSmallModel.{u} X.C).symm X.O A B)).symm ≪≫
       (R.functor.mapDerivedCategoryFactors.app
         (HomologicalComplex.mapBifunctor A B (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
           (ComplexShape.up ℤ))).symm)

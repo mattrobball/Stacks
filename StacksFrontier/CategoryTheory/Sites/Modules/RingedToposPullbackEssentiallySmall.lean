@@ -74,13 +74,15 @@ exists only for `RingedSite.{w, w, w}`, so it does not cover these independent u
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u v' u' w
 
 namespace AlgebraicGeometry.RingedToposSiteHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -148,6 +150,7 @@ def pullbackToposGeneralIso (f : RingedToposSiteHom X Y) :
 end AlgebraicGeometry.RingedToposSiteHom
 
 namespace AlgebraicGeometry.RingedToposSiteHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : RingedSite.{w, w, w}}
   [EssentiallySmall.{w} Y.C] [LocallySmall.{w} X.C]
@@ -165,3 +168,4 @@ theorem pullbackToposGeneral_eq_pullbackTopos (f : RingedToposSiteHom X Y) :
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

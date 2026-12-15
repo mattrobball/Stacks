@@ -78,9 +78,10 @@ order-one identification rather than proved again by gluing.
 * [Stacks Project, Tag 08RM](https://stacks.math.columbia.edu/tag/08RM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
@@ -218,8 +219,9 @@ end Unit
 end DiffOp
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} (φ : A ⟶ X.sheaf)
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} (φ : A ⟶ X.sheaf)
   (D : DiffOp.GlobalOp (SheafOfModules.unit (underlyingRingSheaf X.sheaf))
     (SheafOfModules.unit (underlyingRingSheaf X.sheaf)))
 
@@ -316,3 +318,4 @@ theorem existsUnique_sheafDerivation_of_cover {ι : Type*} (U : ι → Opens X.c
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

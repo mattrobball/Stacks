@@ -71,9 +71,10 @@ instances are unambiguous.
 * [Stacks Project, Tag 0AJR](https://stacks.math.columbia.edu/tag/0AJR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Algebra.Extension
+open _root_.CategoryTheory _root_.Algebra.Extension
 open scoped TensorProduct
 open RestrictedPowerSeries
 
@@ -381,7 +382,7 @@ the image of `o(ψ)` under the identification of `Ext¹` with
 `Coker (Hom_B(⨁ B dxᵢ, -) → Hom_B(J/J², -))` of Stacks 0ALN part (1). -/
 @[stacks 0GAP "the obstruction class o(ψₘ) in Ext¹_B(NL^∧_{B/A}, IᵐC/I²ᵐC)"]
 public def extClass :
-    DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj
         (ModuleCat.of B.carrier D.target)) 1 :=
   TwoTermComplexExt.extClassShifted K.cochainComplex (ModuleCat.of B.carrier D.target)
@@ -537,3 +538,4 @@ end ExtClass
 end Rig
 
 end
+end Stacks

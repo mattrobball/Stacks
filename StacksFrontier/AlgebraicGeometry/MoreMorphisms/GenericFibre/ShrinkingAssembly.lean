@@ -32,56 +32,58 @@ one making `U'_y` dense in `X'_y` — are intersected, which is nonempty because
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of the sources of two morphisms with the same target identifies their fibres
 over any point of the target, hence transports geometric irreducibility of a fibre. -/
-public theorem geometricallyIrreducible_fiber_iso_iff {U U' Y : Scheme.{u}} {g : U ⟶ Y}
+public theorem geometricallyIrreducible_fiber_iso_iff {U U' Y : AlgebraicGeometry.Scheme.{u}} {g : U ⟶ Y}
     {g' : U' ⟶ Y} (e : U ≅ U') (he : e.hom ≫ g' = g) (y : Y) :
-    GeometricallyIrreducible (g.fiberToSpecResidueField y) ↔
-      GeometricallyIrreducible (g'.fiberToSpecResidueField y) := by
+    AlgebraicGeometry.GeometricallyIrreducible (g.fiberToSpecResidueField y) ↔
+      AlgebraicGeometry.GeometricallyIrreducible (g'.fiberToSpecResidueField y) := by
   subst he
   have hiso : IsPullback e.inv g' (e.hom ≫ g') (𝟙 Y) := IsPullback.of_horiz_isIso ⟨by simp⟩
   have hsq : IsPullback (g'.fiberι y ≫ e.inv) (g'.fiberToSpecResidueField y) (e.hom ≫ g')
       (Y.fromSpecResidueField y) := by
     simpa using (isPullback_fiberι_fiberToSpecResidueField g' y).paste_horiz hiso
-  have : MorphismProperty.RespectsIso @GeometricallyIrreducible.{u} :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have key := MorphismProperty.cancel_left_of_respectsIso (P := @GeometricallyIrreducible)
+  have key := MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.GeometricallyIrreducible)
     hsq.isoPullback.hom (pullback.snd (e.hom ≫ g') (Y.fromSpecResidueField y))
   rw [hsq.isoPullback_hom_snd] at key
   exact key.symm
 
 /-- A morphism restricted over an open subscheme of its target is geometrically irreducible as
 soon as all its fibres over points of that open are. -/
-public theorem geometricallyIrreducible_morphismRestrict_of_forall {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem geometricallyIrreducible_morphismRestrict_of_forall {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (V : Y.Opens)
-    (h : ∀ v : V, GeometricallyIrreducible (f.fiberToSpecResidueField (V.ι v))) :
-    GeometricallyIrreducible (f ∣_ V) :=
-  (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber _).mpr fun v ↦
+    (h : ∀ v : V, AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (V.ι v))) :
+    AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V) :=
+  (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber _).mpr fun v ↦
     MorphismProperty.of_isPullback
-      (isPullback_fiberToSpecResidueField_of_isPullback
-        (isPullback_morphismRestrict f V).flip v) (h v)
+      (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
+        (AlgebraicGeometry.isPullback_morphismRestrict f V).flip v) (h v)
 
 /-- **Steps E and F of Stacks Tag 0559.** Let `f : X ⟶ Y` and `f' : X' ⟶ Y` be finite type
 morphisms onto an irreducible base with generic point `η`, with `f'` geometrically irreducible.
 Let `U ⊆ X` and `U' ⊆ X'` be opens which are isomorphic over `Y` and whose traces on the fibres
 over `η` are dense. Then `f` has geometrically irreducible fibres over a nonempty open subscheme
 of `Y`. -/
-public theorem exists_open_geometricallyIrreducible_of_denseOpenIso {X X' Y : Scheme.{u}}
-    (f : X ⟶ Y) (f' : X' ⟶ Y) [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f]
-    [LocallyOfFiniteType f'] [QuasiCompact f'] [GeometricallyIrreducible f']
+public theorem exists_open_geometricallyIrreducible_of_denseOpenIso {X X' Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (f' : X' ⟶ Y) [IrreducibleSpace Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.LocallyOfFiniteType f'] [AlgebraicGeometry.QuasiCompact f'] [AlgebraicGeometry.GeometricallyIrreducible f']
     (U : X.Opens) (U' : X'.Opens) (e : U.toScheme ≅ U'.toScheme)
     (he : e.hom ≫ (U'.ι ≫ f') = U.ι ≫ f) (η : Y) (hη : IsGenericPoint η Set.univ)
     (hU : Dense ((f.fiberι η ⁻¹ᵁ U : (f.fiber η).Opens) : Set ↥(f.fiber η)))
     (hU' : Dense ((f'.fiberι η ⁻¹ᵁ U' : (f'.fiber η).Opens) : Set ↥(f'.fiber η))) :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyIrreducible (f ∣_ V) := by
+    ∃ V : Y.Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V) := by
   obtain ⟨V₁, hV₁o, hV₁ne, hV₁⟩ := exists_open_dense_fiber_preimage f U η hη hU
   obtain ⟨V₂, hV₂o, hV₂ne, hV₂⟩ := exists_open_dense_fiber_preimage f' U' η hη hU'
   have hinter : (V₁ ∩ V₂).Nonempty := by
@@ -91,7 +93,7 @@ public theorem exists_open_geometricallyIrreducible_of_denseOpenIso {X X' Y : Sc
   refine ⟨⟨V₁, hV₁o⟩ ⊓ ⟨V₂, hV₂o⟩, Set.nonempty_coe_sort.mpr hinter, ?_⟩
   refine geometricallyIrreducible_morphismRestrict_of_forall f _ fun v ↦ ?_
   obtain ⟨hv₁, hv₂⟩ : (v : Y) ∈ V₁ ∧ (v : Y) ∈ V₂ := v.property
-  rw [Scheme.Opens.ι_apply]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_apply]
   refine geometricallyIrreducible_fiberToSpecResidueField_of_dense_opens_comp f _ U
     (hV₁ _ hv₁) ?_
   rw [geometricallyIrreducible_fiber_iso_iff e he, ← geometricallyIrreducible_opens_fiber_iff,
@@ -101,3 +103,4 @@ public theorem exists_open_geometricallyIrreducible_of_denseOpenIso {X X' Y : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -62,8 +62,8 @@ tensor–internal-Hom bijection are those of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -81,31 +81,31 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The sheaf `Ω^a_{X/S}` of relative differential `a`-forms placed in degree zero, as an object of
 the derived category of `𝒪_X`-modules. -/
-abbrev formsInDegreeZero (a : ℤ) : DerivedCategory X.Modules :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero (a : ℤ) : DerivedCategory X.Modules :=
   DerivedCategory.Q.obj ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).obj
-    (relativeDifferentialForms f a))
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a))
 
 /-- **The wedge product `Ω^a_{X/S} ⊗^L Ω^b_{X/S} ⟶ Ω^{a+b}_{X/S}`** in `D(𝒪_X)`: the canonical map
 from the derived tensor product to the total tensor complex of the two single complexes, which is
 `Ω^a ⊗ Ω^b` in degree zero, followed by multiplication in the algebra of differential forms. -/
-def formsDerivedWedge (a b : ℤ) :
-    ((derivedTensorProductFunctor X.sheaf).obj (formsInDegreeZero f a)).obj
-        (formsInDegreeZero f b) ⟶ formsInDegreeZero f (a + b) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsDerivedWedge (a b : ℤ) :
+    ((derivedTensorProductFunctor X.sheaf).obj (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f a)).obj
+        (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f b) ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f (a + b) :=
   (canonicalDerivedTensorProduct X.sheaf).toTensor _ _ ≫
-    DerivedCategory.Q.map ((HomologicalComplex.mapBifunctorSingleSingleIso _ _ _ 0 0).hom ≫
+    DerivedCategory.Q.map ((Stacks.HomologicalComplex.mapBifunctorSingleSingleIso _ _ _ 0 0).hom ≫
       (HomologicalComplex.single X.Modules (ComplexShape.up ℤ) (0 + 0)).map
-        ((relativeDifferentialFormsAlgebra f).mulSheaf a b))
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mulSheaf a b))
 
 /-- **The shifted wedge product `Ω^a_{X/S} ⊗^L Ω^b_{X/S}[n] ⟶ Ω^c_{X/S}[n]`** for `a + b = c`:
 the commutation of the derived tensor product with the shift in its second variable
 ([Stacks, Tag 06YU]) followed by the shift of `formsDerivedWedge`. -/
-def formsDerivedWedgeShift (n a b c : ℤ) (h : a + b = c) :
-    ((derivedTensorProductFunctor X.sheaf).obj (formsInDegreeZero f a)).obj
-        ((formsInDegreeZero f b)⟦n⟧) ⟶ (formsInDegreeZero f c)⟦n⟧ :=
-  letI := (canonicalDerivedTensorProduct X.sheaf).commShift_right (formsInDegreeZero f a)
-  (((derivedTensorProductFunctor X.sheaf).obj (formsInDegreeZero f a)).commShiftIso n).hom.app
-      (formsInDegreeZero f b) ≫
-    (formsDerivedWedge f a b ≫ eqToHom (by rw [h]))⟦n⟧'
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsDerivedWedgeShift (n a b c : ℤ) (h : a + b = c) :
+    ((derivedTensorProductFunctor X.sheaf).obj (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f a)).obj
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f b)⟦n⟧) ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f c)⟦n⟧ :=
+  letI := (canonicalDerivedTensorProduct X.sheaf).commShift_right (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f a)
+  (((derivedTensorProductFunctor X.sheaf).obj (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f a)).commShiftIso n).hom.app
+      (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f b) ≫
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formsDerivedWedge f a b ≫ eqToHom (by rw [h]))⟦n⟧'
 
 /-- **The relative cup product pairing on Hodge cohomology determined by `t`**: for `p + q = n`
 and `t : Rf_*Ω^n_{X/S}[n] ⟶ 𝒪_S`, the composite
@@ -114,26 +114,26 @@ and `t : Rf_*Ω^n_{X/S}[n] ⟶ 𝒪_S`, the composite
 `  ⟶ Rf_*Ω^n_{X/S}[n] ⟶ 𝒪_S`
 
 of the relative cup product of [Stacks, Tag 0B68], `Rf_*` of the wedge product and `t`. -/
-def relativeHodgePairing (n p q : ℤ) (h : p + q = n)
-    (t : (Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f n)⟦n⟧) ⟶
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeHodgePairing (n p q : ℤ) (h : p + q = n)
+    (t : (Stacks.Duality.derivedPushforward f).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f n)⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj) :
     ((derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O).obj
-        ((Stacks.Duality.derivedPushforward f).obj (formsInDegreeZero f p))).obj
-        ((Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f q)⟦n⟧)) ⟶
+        ((Stacks.Duality.derivedPushforward f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f p))).obj
+        ((Stacks.Duality.derivedPushforward f).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f q)⟦n⟧)) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj :=
   Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct f.toLRSHom.toShHom
-      (formsInDegreeZero f p) ((formsInDegreeZero f q)⟦n⟧) ≫
-    (Stacks.Duality.derivedPushforward f).map (formsDerivedWedgeShift f n p q n h) ≫ t
+      (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f p) ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f q)⟦n⟧) ≫
+    (Stacks.Duality.derivedPushforward f).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsDerivedWedgeShift f n p q n h) ≫ t
 
 /-- **Multiplication by a global function `g ∈ Γ(X, 𝒪_X)` on `Rf_*Ω^n_{X/S}[n]`**: `Rf_*` of the
 shift of `g` acting on `Ω^n_{X/S}`. -/
-def formsShiftSMul (n : ℤ) (g : Γ(X, ⊤)) :
-    (Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f n)⟦n⟧) ⟶
-      (Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f n)⟦n⟧) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsShiftSMul (n : ℤ) (g : Γ(X, ⊤)) :
+    (Stacks.Duality.derivedPushforward f).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f n)⟦n⟧) ⟶
+      (Stacks.Duality.derivedPushforward f).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f n)⟦n⟧) :=
   (Stacks.Duality.derivedPushforward f).map
     ((DerivedCategory.Q.map ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).map
       (Stacks.Cohomology.InvertibleDerived.smulHom (X := X.toRingedSpace) g
-        (relativeDifferentialForms f n))))⟦n⟧')
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n))))⟦n⟧')
 
 end Scheme.Hom
 
@@ -158,7 +158,7 @@ namespace AlgebraicGeometry
 
 /-- The type of tensor–internal-Hom adjunctions `− ⊗^L_{𝒪_S} L ⊣ R𝓗om_{𝒪_S}(L, −)` on `D(𝒪_S)`
 for the derived tensor product of [Stacks, Tag 06YU]. -/
-abbrev DerivedTensorHomAdjunction (S : Scheme.{u}) :=
+abbrev _root_.Stacks.AlgebraicGeometry.DerivedTensorHomAdjunction (S : Scheme.{u}) :=
   Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi.TensorHomAdjunction
     (derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O)
     (Stacks.SheafOfModules.ringedSite S.sheaf).derivedSheafHomBifunctor
@@ -166,7 +166,7 @@ abbrev DerivedTensorHomAdjunction (S : Scheme.{u}) :=
 /-- **A perfect pairing of perfect complexes on `S`** with respect to a tensor–internal-Hom
 adjunction `DY`: a morphism `φ : K ⊗^L_{𝒪_S} L ⟶ 𝒪_S` with `K` and `L` perfect such that the map
 `K ⟶ R𝓗om_{𝒪_S}(L, 𝒪_S)` it determines under `DY` is an isomorphism. -/
-def IsPerfectDerivedPairing {S : Scheme.{u}} (DY : DerivedTensorHomAdjunction S)
+def _root_.Stacks.AlgebraicGeometry.IsPerfectDerivedPairing {S : Scheme.{u}} (DY : Stacks.AlgebraicGeometry.DerivedTensorHomAdjunction S)
     {K L : DerivedCategory S.Modules}
     (φ : ((derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O).obj K).obj L ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj) : Prop :=
@@ -176,18 +176,18 @@ def IsPerfectDerivedPairing {S : Scheme.{u}} (DY : DerivedTensorHomAdjunction S)
 
 namespace RelativeDualitySituation
 
-variable (D : RelativeDualitySituation.{u})
+variable (D : Stacks.AlgebraicGeometry.RelativeDualitySituation.{u})
 
 /-- **The property of `t : Rf_*Ω^n_{X/S}[n] ⟶ 𝒪_S` in [Stacks, Tag 0G8I]**: for every `p` the
 pairing `Rf_*Ω^p_{X/S} ⊗^L Rf_*Ω^{n-p}_{X/S}[n] ⟶ 𝒪_S` given by the relative cup product composed
 with `t` is a perfect pairing of perfect complexes on `S`. -/
-def IsRelativePoincareTrace
-    (t : (Stacks.Duality.derivedPushforward D.f).obj ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧) ⟶
+def _root_.Stacks.AlgebraicGeometry.RelativeDualitySituation.IsRelativePoincareTrace
+    (t : (Stacks.Duality.derivedPushforward D.f).obj (((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj) : Prop :=
-  ∀ p : ℤ, IsPerfectDerivedPairing
+  ∀ p : ℤ, Stacks.AlgebraicGeometry.IsPerfectDerivedPairing
     (Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi.derivedTensorHomAdjunction
       (Stacks.SheafOfModules.ringedSite D.S.sheaf))
-    (D.f.relativeHodgePairing D.n p (D.n - p) (by ring) t)
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeHodgePairing D.f D.n p (D.n - p) (by ring) t))
 
 end RelativeDualitySituation
 

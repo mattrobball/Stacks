@@ -64,43 +64,43 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **Stacks 0098 for `Scheme.Modules.pullback`.** The stalk at `x` of the pullback `f^* G` of
 an `𝒪_Y`-module `G` along a morphism of schemes `f : X ⟶ Y` is the base change of the stalk of
 `G` at `f x` along the induced map of local rings, as `𝒪_{X, x}`-modules. -/
-noncomputable def pullbackStalkEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules) (x : X) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules) (x : X) :
     letI : Algebra (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     TopCat.Presheaf.stalk (C := Ab.{u}) ((pullback f).obj G).val.presheaf x
         ≃ₗ[X.presheaf.stalk x]
       TensorProduct (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base x)) :=
-  (RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
+  (Stacks.RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
     f.toLRSHom.toShHom G x).choose
 
 /-- **The characterisation of `pullbackStalkEquiv`.** The germ at `x` of the image of a section
 `s` of `G` over `V` under the unit of the pullback–pushforward adjunction goes to the pure
 tensor `1 ⊗ germ s`. -/
-theorem pullbackStalkEquiv_germ {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules) (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv_germ {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules) (x : X)
     (V : Y.Opens) (hx : f.base x ∈ V) (s : Γ(G, V)) :
     letI : Algebra (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
-    pullbackStalkEquiv f G x
+    Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv f G x
         (TopCat.Presheaf.germ (C := Ab.{u}) ((pullback f).obj G).val.presheaf (f ⁻¹ᵁ V) x hx
           (((pullbackPushforwardAdjunction f).unit.app G).val.app (op V) s)) =
       (1 : X.presheaf.stalk x) ⊗ₜ[Y.presheaf.stalk (f.base x)]
         TopCat.Presheaf.germ (C := Ab.{u}) G.val.presheaf V (f.base x) hx s :=
-  (RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
+  (Stacks.RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
     f.toLRSHom.toShHom G x).choose_spec V hx s
 
 /-- The inverse form of `pullbackStalkEquiv_germ`: the pure tensor `1 ⊗ germ s` comes from the
 germ of the adjunction-unit image of `s`. -/
-theorem pullbackStalkEquiv_symm_one_tmul {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules) (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv_symm_one_tmul {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules) (x : X)
     (V : Y.Opens) (hx : f.base x ∈ V) (s : Γ(G, V)) :
     letI : Algebra (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
-    (pullbackStalkEquiv f G x).symm
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv f G x).symm
         ((1 : X.presheaf.stalk x) ⊗ₜ[Y.presheaf.stalk (f.base x)]
           TopCat.Presheaf.germ (C := Ab.{u}) G.val.presheaf V (f.base x) hx s) =
       TopCat.Presheaf.germ (C := Ab.{u}) ((pullback f).obj G).val.presheaf (f ⁻¹ᵁ V) x hx
         (((pullbackPushforwardAdjunction f).unit.app G).val.app (op V) s) :=
-  (LinearEquiv.symm_apply_eq _).2 (pullbackStalkEquiv_germ f G x V hx s).symm
+  (LinearEquiv.symm_apply_eq _).2 (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv_germ f G x V hx s).symm
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -213,7 +213,7 @@ theorem isAssociatedPoint_pullback_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.M
         (TensorProduct (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base x)))
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :=
-  isAssociatedPrimeStacks_of_linearEquiv_iff (Scheme.Modules.pullbackStalkEquiv f G x) _
+  isAssociatedPrimeStacks_of_linearEquiv_iff (AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv f G x) _
 
 /-- **The associated points of a pullback along an isomorphism.** For an isomorphism of schemes
 `ψ : X ≅ Y` and an `𝒪_Y`-module `G`, the associated points of `ψ^* G` are the preimage of the
@@ -321,7 +321,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 of the point.** For `f : X ⟶ S` and an `𝒪_X`-module `F`, the stalk of the restriction of `F` to
 the fibre of `f` over `f x` at the canonical point `f.asFiber x` is `F_z / 𝔪_{S, f z} F_z`, for
 any point `z` of `X` presenting `f.asFiber x`. -/
-noncomputable def fiberRestrictionStalkQuotEquiv' {X S : Scheme.{u}} (f : X ⟶ S)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fiberRestrictionStalkQuotEquiv' {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (x : X) {z : X} (hz : f.fiberι (f x) (f.asFiber x) = z) :
     letI : Algebra (X.presheaf.stalk z)
         ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
@@ -351,7 +351,7 @@ noncomputable def fiberRestrictionStalkQuotEquiv' {X S : Scheme.{u}} (f : X ⟶ 
       (TopCat.Presheaf.stalk (C := Ab.{u})
         ((pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
     IsScalarTower.of_compHom _ _ _
-  refine ((pullbackStalkEquiv (f.fiberι (f x)) F (f.asFiber x)).restrictScalars
+  refine ((Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv (f.fiberι (f x)) F (f.asFiber x)).restrictScalars
       (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))).trans
     ((Stacks.Divisors.baseChangeQuotEquiv
       ((f.fiberι (f x)).stalkMap_surjective (f.asFiber x)) _).trans
@@ -361,7 +361,7 @@ noncomputable def fiberRestrictionStalkQuotEquiv' {X S : Scheme.{u}} (f : X ⟶ 
 /-- **The stalk of a module restricted to a scheme-theoretic fibre.** For `f : X ⟶ S` and an
 `𝒪_X`-module `F`, the stalk of the restriction of `F` to the fibre of `f` over `f x` at the
 canonical point `f.asFiber x` is `F_x / 𝔪_{S, f x} F_x`. -/
-noncomputable def fiberRestrictionStalkQuotEquiv {X S : Scheme.{u}} (f : X ⟶ S)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fiberRestrictionStalkQuotEquiv {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (x : X) :
     letI : Algebra (X.presheaf.stalk x)
         ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
@@ -377,7 +377,7 @@ noncomputable def fiberRestrictionStalkQuotEquiv {X S : Scheme.{u}} (f : X ⟶ S
         (Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))) •
           (⊤ : Submodule (X.presheaf.stalk x)
             (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x))) :=
-  fiberRestrictionStalkQuotEquiv' f F x (f.fiberι_asFiber x)
+  Stacks.AlgebraicGeometry.Scheme.Modules.fiberRestrictionStalkQuotEquiv' f F x (f.fiberι_asFiber x)
 
 end AlgebraicGeometry.Scheme.Modules
 

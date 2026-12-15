@@ -69,12 +69,12 @@ all their modules live in `max uR uA uM` together.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.ExtendScalars
+open CategoryTheory CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.ExtendScalars
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] Dualizing.extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 universe uR uA uM
 
@@ -113,8 +113,8 @@ theorem Q_map_homComplexChangeOfRingsMap_scalarLift_evaluation
     let Z := CochainComplex.HomComplexR (ULift.{max uR uA uM} A) EK J
     let P := (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
       f').obj Z
-    let W := (𝟙 P ⊗ₘ ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app K₀) ≫
+    let W := (𝟙 P ⊗ₘ ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+          (ComplexShape.up ℤ))).unit.app K₀) ≫
       restrictScalarsLaxTensor f' Z EK ≫
         (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').map
             (DerivedInternalHom.Model.evaluationMor EK J) ≫ q

@@ -61,13 +61,15 @@ inside the proof.
 * [Stacks Project, Definition 20.46.4 (Tag 08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u} [Category.{v} D] [Abelian D]
 
@@ -175,8 +177,9 @@ public theorem exists_epi_comp_homologyπ_of_iso (F : C ⥤ D) [F.Additive]
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **A local epimorphism onto `H^p(𝒦)` lifts to the cycles.** Let `𝒦` be a complex of
 `𝒪_X`-modules whose `p`-th cohomology sheaf is of finite type. Then every point of `X` has an open
@@ -249,3 +252,4 @@ public theorem isPseudoCoherentComplexFrom_of_isFiniteType_homology
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -27,18 +27,20 @@ Tag 0B0G).
 * [Stacks Project, Tag 0B08](https://stacks.math.columbia.edu/tag/0B08)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.TorFormula
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The bilinear extension of a symmetric product of closed subvarieties is commutative. -/
 theorem cycleIntersectionProduct_comm_of_symm [CompactSpace X]
-    (prod : X → X → AlgebraicCycle X ℤ) (hprod : ∀ x y, prod x y = prod y x)
-    (α β : AlgebraicCycle X ℤ) :
+    (prod : X → X → AlgebraicGeometry.AlgebraicCycle X ℤ) (hprod : ∀ x y, prod x y = prod y x)
+    (α β : AlgebraicGeometry.AlgebraicCycle X ℤ) :
     cycleIntersectionProduct prod α β = cycleIntersectionProduct prod β α := by
   have hα := finite_support_of_compactSpace α
   have hβ := finite_support_of_compactSpace β
@@ -47,8 +49,8 @@ theorem cycleIntersectionProduct_comm_of_symm [CompactSpace X]
   refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun x _ => ?_
   rw [mul_comm, hprod]
 
-variable (C : Stacks.Chow.ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  [IsLocallyNoetherian X] (hX : IsRegular X)
+variable (C : Stacks.Chow.ChowSituation.{u}) (f : X ⟶ C.S) [AlgebraicGeometry.LocallyOfFiniteType f]
+  [AlgebraicGeometry.IsLocallyNoetherian X] (hX : IsRegular X)
 
 /-- The delta-dimension bound for the `Tor` sheaves of two points is symmetric in the points: the
 two `Tor` sheaves have the same reduced support. -/
@@ -84,7 +86,7 @@ theorem torFormulaSubvarietyProductTotal_comm (k : ℤ) (x y : X) :
 scheme — in particular on a variety — every cycle has finitely many components, which is what
 the bilinear expansion uses. -/
 theorem torFormulaCycleIntersectionProduct_comm [CompactSpace X] (k : ℤ)
-    (α β : AlgebraicCycle X ℤ) :
+    (α β : AlgebraicGeometry.AlgebraicCycle X ℤ) :
     torFormulaCycleIntersectionProduct C f hX k α β =
       torFormulaCycleIntersectionProduct C f hX k β α :=
   cycleIntersectionProduct_comm_of_symm _ (torFormulaSubvarietyProductTotal_comm C f hX k) α β
@@ -92,3 +94,4 @@ theorem torFormulaCycleIntersectionProduct_comm [CompactSpace X] (k : ℤ)
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

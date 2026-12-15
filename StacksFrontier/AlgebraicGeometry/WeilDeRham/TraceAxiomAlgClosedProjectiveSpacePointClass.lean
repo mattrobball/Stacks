@@ -48,7 +48,7 @@ variable {X : (SmoothProjectiveScheme k).FullSubcategory}
 
 variable [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom)
 
@@ -61,7 +61,7 @@ section Point
 /-- For `X` pure of dimension `d` and a rational point `y`, the class in `CH_*(X) ⊗ 𝐐` of
 `[y] ∈ CH^d(X)` is `1 ⊗ y_*[Spec k]`, in dimension `0`. -/
 theorem codimensionToRationalChow_pointChowClass {X : (SmoothProjectiveScheme k).FullSubcategory}
-    {d : ℕ} (hX : RelativeDimension X.obj.hom d) (y : Spec (.of k) ⟶ (toScheme k).obj X)
+    {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (y : Spec (.of k) ⟶ (toScheme k).obj X)
     (hy : y ≫ X.obj.hom = 𝟙 _) :
     haveI : IsSeparated X.obj.hom := (SmoothProjectiveScheme.isProjective X).isSeparated
     haveI : IsProper y := isProper_of_comp_eq_id hy
@@ -89,7 +89,7 @@ where `γ` is the cycle class map of the cohomological Chern character `ch^H = c
 theorem codimensionCycleClass_pointChowClass_projectiveSpace [CharZero F]
     {𝔇 : FirstChernClassData k F}
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (d : ℕ)
     (y : Spec (.of k) ⟶ (toScheme k).obj (projectiveSpace k d))

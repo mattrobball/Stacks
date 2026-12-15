@@ -82,18 +82,20 @@ shadows of `Flat f` and `LocallyOfFinitePresentation f`, are instance hypotheses
 * [Stacks Project, Lemma 36.10.1 (Tag 08E5)](https://stacks.math.columbia.edu/tag/08E5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite StrictlyPerfect
+open scoped _root_.TensorProduct
 
 universe d' u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 namespace DiagonalOpen
 
@@ -169,7 +171,7 @@ Stacks 06YU, is `isRelativeDualizingComplex_derivedSections` in the namespace
 Tor-dimension clause of Tag 0DI2 at every object and an affine diagonal comparison datum; the tag \
 is AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.\
 isRelativeDualizingComplex_derivedSections"]
-theorem isRelativeDualizingComplex_derivedSections [Flat f] [LocallyOfFinitePresentation f]
+theorem isRelativeDualizingComplex_derivedSections [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (Dten : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -177,7 +179,7 @@ theorem isRelativeDualizingComplex_derivedSections [Flat f] [LocallyOfFinitePres
     (D : DiagonalOpen f) (K : DerivedCategory X.Modules)
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
     (hK : IsRelativeDualizingComplex f Dten D K ξ)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V)
     [Algebra ↑Γ(S, V) ↑Γ(X, U)] [Module.Flat ↑Γ(S, V) ↑Γ(X, U)]
     [Algebra.FinitePresentation ↑Γ(S, V) ↑Γ(X, U)]
@@ -207,3 +209,4 @@ theorem isRelativeDualizingComplex_derivedSections [Flat f] [LocallyOfFinitePres
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

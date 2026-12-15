@@ -61,6 +61,7 @@ The isomorphism itself, `K0prime.lengthHom_isIso` (Stacks 00JI), and the diagram
 @[expose] public section
 
 
+namespace Stacks
 open IsLocalRing Module
 
 variable (R : Type*) [CommRing R] [IsLocalRing R]
@@ -147,3 +148,5 @@ theorem length_eq_finrank_mul_length_self
   have : Module.Flat R P := Module.Flat.of_projective
   have : Module.Free R P := Module.free_of_flat_of_isLocalRing
   exact Module.length_of_free_of_finite R P
+end
+end Stacks

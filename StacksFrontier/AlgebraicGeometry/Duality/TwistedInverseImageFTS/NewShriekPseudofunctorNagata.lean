@@ -35,7 +35,7 @@ The arrows are the inverses of the comparisons `Stacks.Duality.fNewShriekCompHom
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ namespace Stacks.Duality
 
 open Stacks.Duality.TwistedInverseImageDuality (Std pull plusCoh IsDualizing stdMonoidal
   stdSymmetric stdMonoidalClosed)
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
 
@@ -198,7 +198,7 @@ variable {X Y Z : Scheme.{u}}
 
 /-- The unit comparison `id ⟶ g_new^!` for an endomorphism `g` equal to the identity. -/
 def fNewShriekUnitHomOfEq {g : Y ⟶ Y} (hg : g = 𝟙 Y) (ωY : Std Y) :
-    𝟭 (Std Y) ⟶ dualConj (dualInto ωY) (dualInto ωY) (pull g) := by
+    𝟭 (Std Y) ⟶ CategoryTheory.dualConj (dualInto ωY) (dualInto ωY) (pull g) := by
   subst hg
   exact fNewShriekUnitHom ωY
 
@@ -206,8 +206,8 @@ def fNewShriekUnitHomOfEq {g : Y ⟶ Y} (hg : g = 𝟙 Y) (ωY : Std Y) :
 coherent cohomology sheaves, when `ω_Y^•` is dualizing. -/
 theorem isIso_fNewShriekUnitHomOfEq_app [IsLocallyNoetherian Y] {g : Y ⟶ Y} (hg : g = 𝟙 Y)
     {ωY : Std Y} (hωY : IsDualizing ωY) (M : Std Y)
-    (hM : ∀ i : ℤ, ((@DerivedCategory.homologyFunctor Y.Modules _ _
-      (HasDerivedCategory.standard Y.Modules) i).obj M).IsCoherent) :
+    (hM : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((@DerivedCategory.homologyFunctor Y.Modules _ _
+      (HasDerivedCategory.standard Y.Modules) i).obj M))) :
     IsIso ((fNewShriekUnitHomOfEq hg ωY).app M) := by
   subst hg
   exact isIso_fNewShriekUnitHom_app hωY M hM
@@ -215,9 +215,9 @@ theorem isIso_fNewShriekUnitHomOfEq_app [IsLocallyNoetherian Y] {g : Y ⟶ Y} (h
 /-- The right unit law, for `g = 𝟙` and a spelling `k = f` of `f ≫ g`. -/
 theorem map_fNewShriekUnitHomOfEq_comp_fNewShriekCompHom {f : X ⟶ Y} {g : Y ⟶ Y} {k : X ⟶ Y}
     (hg : g = 𝟙 Y) (e : f ≫ g = k) (hk : f = k) (ωX : Std X) (ωY : Std Y) (M : Std Y)
-    (p : (dualConj (dualInto ωX) (dualInto ωY) (pull f)).obj M =
-      (dualConj (dualInto ωX) (dualInto ωY) (pull k)).obj M) :
-    (dualConj (dualInto ωX) (dualInto ωY) (pull f)).map ((fNewShriekUnitHomOfEq hg ωY).app M) ≫
+    (p : (CategoryTheory.dualConj (dualInto ωX) (dualInto ωY) (pull f)).obj M =
+      (CategoryTheory.dualConj (dualInto ωX) (dualInto ωY) (pull k)).obj M) :
+    (CategoryTheory.dualConj (dualInto ωX) (dualInto ωY) (pull f)).map ((fNewShriekUnitHomOfEq hg ωY).app M) ≫
       (fNewShriekCompHom e ωX ωY ωY).app M = eqToHom p := by
   subst hg hk
   rw [eqToHom_refl]
@@ -226,9 +226,9 @@ theorem map_fNewShriekUnitHomOfEq_comp_fNewShriekCompHom {f : X ⟶ Y} {g : Y �
 /-- The left unit law, for `f = 𝟙` and a spelling `k = g` of `f ≫ g`. -/
 theorem fNewShriekUnitHomOfEq_comp_fNewShriekCompHom {f : Y ⟶ Y} {g : Y ⟶ Z} {k : Y ⟶ Z}
     (hf : f = 𝟙 Y) (e : f ≫ g = k) (hk : g = k) (ωY : Std Y) (ωZ : Std Z) (M : Std Z)
-    (p : (dualConj (dualInto ωY) (dualInto ωZ) (pull g)).obj M =
-      (dualConj (dualInto ωY) (dualInto ωZ) (pull k)).obj M) :
-    (fNewShriekUnitHomOfEq hf ωY).app ((dualConj (dualInto ωY) (dualInto ωZ) (pull g)).obj M) ≫
+    (p : (CategoryTheory.dualConj (dualInto ωY) (dualInto ωZ) (pull g)).obj M =
+      (CategoryTheory.dualConj (dualInto ωY) (dualInto ωZ) (pull k)).obj M) :
+    (fNewShriekUnitHomOfEq hf ωY).app ((CategoryTheory.dualConj (dualInto ωY) (dualInto ωZ) (pull g)).obj M) ≫
       (fNewShriekCompHom e ωY ωY ωZ).app M = eqToHom p := by
   subst hf hk
   rw [eqToHom_refl]
@@ -240,11 +240,11 @@ theorem fNewShriekCompHom_assoc_eqToHom {T : Scheme.{u}} {f : X ⟶ Y} {g : Y �
     {k₁ : X ⟶ Z} {k₂ : Y ⟶ T} {k k' : X ⟶ T} (e₁ : f ≫ g = k₁) (e₂ : g ≫ h = k₂)
     (e₃ : k₁ ≫ h = k') (e₄ : f ≫ k₂ = k) (hk : k = k') (ωX : Std X) (ωY : Std Y) (ωZ : Std Z)
     (ωT : Std T) (M : Std T)
-    (p : (dualConj (dualInto ωX) (dualInto ωT) (pull k)).obj M =
-      (dualConj (dualInto ωX) (dualInto ωT) (pull k')).obj M) :
-    (dualConj (dualInto ωX) (dualInto ωY) (pull f)).map ((fNewShriekCompHom e₂ ωY ωZ ωT).app M) ≫
+    (p : (CategoryTheory.dualConj (dualInto ωX) (dualInto ωT) (pull k)).obj M =
+      (CategoryTheory.dualConj (dualInto ωX) (dualInto ωT) (pull k')).obj M) :
+    (CategoryTheory.dualConj (dualInto ωX) (dualInto ωY) (pull f)).map ((fNewShriekCompHom e₂ ωY ωZ ωT).app M) ≫
         (fNewShriekCompHom e₄ ωX ωY ωT).app M ≫ eqToHom p =
-      (fNewShriekCompHom e₁ ωX ωY ωZ).app ((dualConj (dualInto ωZ) (dualInto ωT) (pull h)).obj M) ≫
+      (fNewShriekCompHom e₁ ωX ωY ωZ).app ((CategoryTheory.dualConj (dualInto ωZ) (dualInto ωT) (pull h)).obj M) ≫
         (fNewShriekCompHom e₃ ωX ωZ ωT).app M := by
   subst hk
   rw [eqToHom_refl, Category.comp_id]
@@ -256,16 +256,16 @@ end Comparisons
 
 namespace NewShriekPseudofunctor
 
-variable {S : Scheme.{u}} [IsNoetherian S] (ωS : quasiCoherentDerivedCategoryPlusOfModel S)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (ωS : quasiCoherentDerivedCategoryPlusOfModel S)
   (hωS : IsDualizingComplex ωS.obj.obj)
 
 /-- An object of `SchemesOfFiniteTypeOver S` is of finite type over the Noetherian `S`. -/
 theorem isFiniteTypeOverNoetherian (A : SchemesOfFiniteTypeOver S) :
     IsFiniteTypeOverNoetherian A.hom :=
-  ⟨inferInstanceAs (IsNoetherian S), A.prop.1, A.prop.2⟩
+  ⟨inferInstanceAs (AlgebraicGeometry.IsNoetherian S), A.prop.1, A.prop.2⟩
 
 /-- A scheme of finite type over the Noetherian `S` is Noetherian. -/
-instance (A : SchemesOfFiniteTypeOver S) : IsNoetherian A.left :=
+instance (A : SchemesOfFiniteTypeOver S) : AlgebraicGeometry.IsNoetherian A.left :=
   (isFiniteTypeOverNoetherian A).source_noetherian
 
 /-- The dualizing complex `ω_A^•` normalized relative to `ω_S^•`. -/
@@ -362,7 +362,7 @@ schemes of finite type over `S` to the 2-category of categories: `X ↦ D^+_Coh(
 (`Stacks.Duality.NewShriekPseudofunctor.comp`, `Stacks.Duality.NewShriekPseudofunctor.unit`,
 `Stacks.Duality.newShriekPseudofunctor_map_obj_obj`). -/
 @[stacks 0AUE "part (1)"]
-def newShriekPseudofunctor {S : Scheme.{u}} [IsNoetherian S]
+def newShriekPseudofunctor {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (ωS : quasiCoherentDerivedCategoryPlusOfModel S) (hωS : IsDualizingComplex ωS.obj.obj) :
     Pseudofunctor (LocallyDiscrete (SchemesOfFiniteTypeOver S)ᵒᵖ) Cat :=
   PseudofunctorOfComparisons.pseudofunctor (T := fun b => Std b.unop.left)
@@ -388,7 +388,7 @@ def newShriekPseudofunctor {S : Scheme.{u}} [IsNoetherian S]
 open NewShriekPseudofunctor in
 /-- The pseudofunctor of [Stacks, Tag 0AUE] part (1) sends `f : A ⟶ B` to `f_new^!`:
 `f_new^! M = D_A(Lf^* D_B(M))`. -/
-theorem newShriekPseudofunctor_map_obj_obj {S : Scheme.{u}} [IsNoetherian S]
+theorem newShriekPseudofunctor_map_obj_obj {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (ωS : quasiCoherentDerivedCategoryPlusOfModel S) (hωS : IsDualizingComplex ωS.obj.obj)
     {A B : SchemesOfFiniteTypeOver S} (f : A ⟶ B) (M : (plusCoh B.left).FullSubcategory) :
     (((newShriekPseudofunctor ωS hωS).map f.op.toLoc).toFunctor.obj M).obj =

@@ -55,6 +55,7 @@ compare a versal object with a lift along a square-zero extension.
 
 @[expose] public section
 
+namespace Stacks
 variable {R : Type*} [CommRing R]
 
 /-- The image of `I.radical` in `R ⧸ I` is the nilradical of `R ⧸ I`: the quotient map is
@@ -214,3 +215,4 @@ public theorem IsLocalRing.exists_isLocalHom_comp_mk_pow [IsLocalRing S] (f : R 
   rwa [IsLocalRing.maximalIdeal_quotient_pow p n, Ideal.map_map, hF]
 
 end Factor
+end Stacks

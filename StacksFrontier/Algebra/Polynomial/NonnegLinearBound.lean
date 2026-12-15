@@ -66,7 +66,7 @@ apply.
 
 namespace Stacks.Polynomial
 
-open Filter _root_.Polynomial
+open Filter _root_.Polynomial _root_.Stacks.Polynomial
 
 /-- A polynomial of positive degree whose values at all the natural numbers are nonnegative has
 positive leading coefficient: were the leading coefficient nonpositive, the polynomial would

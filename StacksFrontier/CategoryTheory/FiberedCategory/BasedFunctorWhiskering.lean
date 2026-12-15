@@ -26,81 +26,85 @@ with a model of it in other universes — a universe lift, or a model with shrun
   forward functor of an equivalence over `𝒮` is an equivalence of categories of based functors.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : BasedCategory.{v₂, u₂} 𝒮}
-  {𝒴 : BasedCategory.{v₃, u₃} 𝒮} {𝒵 : BasedCategory.{v₄, u₄} 𝒮}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮}
+  {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮} {𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮}
 
 namespace BasedFunctor
+open scoped _root_.CategoryTheory.BasedFunctor
 
 /-- Precomposition with a based functor, as a functor of categories of based functors. -/
 @[simps, sga "4 Vbis 1.2.10"]
-def precompFunctor (F : 𝒳 ⥤ᵇ 𝒴) (𝒵 : BasedCategory.{v₄, u₄} 𝒮) : (𝒴 ⥤ᵇ 𝒵) ⥤ (𝒳 ⥤ᵇ 𝒵) where
+def precompFunctor (F : 𝒳 ⥤ᵇ 𝒴) (𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮) : (𝒴 ⥤ᵇ 𝒵) ⥤ (𝒳 ⥤ᵇ 𝒵) where
   obj g := F ⋙ g
-  map θ := BasedCategory.whiskerLeft F θ
+  map θ := CategoryTheory.BasedCategory.whiskerLeft F θ
 
 /-- Postcomposition with a based functor, as a functor of categories of based functors. -/
 @[simps]
-def postcompFunctor (𝒳 : BasedCategory.{v₂, u₂} 𝒮) (F : 𝒴 ⥤ᵇ 𝒵) : (𝒳 ⥤ᵇ 𝒴) ⥤ (𝒳 ⥤ᵇ 𝒵) where
+def postcompFunctor (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) (F : 𝒴 ⥤ᵇ 𝒵) : (𝒳 ⥤ᵇ 𝒴) ⥤ (𝒳 ⥤ᵇ 𝒵) where
   obj g := g ⋙ F
-  map θ := BasedCategory.whiskerRight θ F
+  map θ := CategoryTheory.BasedCategory.whiskerRight θ F
 
 end BasedFunctor
 
 namespace BasedCategory.Equivalence
+open scoped _root_.CategoryTheory.BasedCategory
 
 variable (E : BasedCategory.Equivalence 𝒳 𝒴)
 
 /-- Precomposition with an equivalence over `𝒮` is an equivalence of categories, with
 precomposition with the inverse as quasi-inverse. -/
 @[sga "1 VI 4.5"]
-noncomputable def precompEquivalence (𝒵 : BasedCategory.{v₄, u₄} 𝒮) : (𝒴 ⥤ᵇ 𝒵) ≌ (𝒳 ⥤ᵇ 𝒵) :=
+noncomputable def precompEquivalence (𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮) : (𝒴 ⥤ᵇ 𝒵) ≌ (𝒳 ⥤ᵇ 𝒵) :=
   CategoryTheory.Equivalence.mk (BasedFunctor.precompFunctor E.functor 𝒵)
     (BasedFunctor.precompFunctor E.inverse 𝒵)
-    (NatIso.ofComponents (fun g => BasedNatIso.mkNatIso
-      (Functor.isoWhiskerRight (BasedFunctor.toFunctorIso E.inverse E.functor E.counitIso).symm
+    (CategoryTheory.NatIso.ofComponents (fun g => CategoryTheory.BasedNatIso.mkNatIso
+      (CategoryTheory.Functor.isoWhiskerRight (BasedFunctor.toFunctorIso E.inverse E.functor E.counitIso).symm
         g.toFunctor)
       (fun a => by
         have := E.counitIso.inv.isHomLift (a := a) rfl
-        exact BasedFunctor.preserves_isHomLift g _ (E.counitIso.inv.toNatTrans.app a)))
+        exact CategoryTheory.BasedFunctor.preserves_isHomLift g _ (E.counitIso.inv.toNatTrans.app a)))
       fun {g g'} θ => by
         ext a
-        dsimp [BasedNatIso.mkNatIso]
+        dsimp [CategoryTheory.BasedNatIso.mkNatIso]
         exact (θ.toNatTrans.naturality (E.counitIso.inv.toNatTrans.app a)).symm)
-    (NatIso.ofComponents (fun g => BasedNatIso.mkNatIso
-      (Functor.isoWhiskerRight (BasedFunctor.toFunctorIso E.functor E.inverse E.unitIso)
+    (CategoryTheory.NatIso.ofComponents (fun g => CategoryTheory.BasedNatIso.mkNatIso
+      (CategoryTheory.Functor.isoWhiskerRight (BasedFunctor.toFunctorIso E.functor E.inverse E.unitIso)
         g.toFunctor)
       (fun a => by
         have := E.unitIso.hom.isHomLift (a := a) rfl
-        exact BasedFunctor.preserves_isHomLift g _ (E.unitIso.hom.toNatTrans.app _)))
+        exact CategoryTheory.BasedFunctor.preserves_isHomLift g _ (E.unitIso.hom.toNatTrans.app _)))
       fun {g g'} θ => by
         ext a
-        dsimp [BasedNatIso.mkNatIso]
+        dsimp [CategoryTheory.BasedNatIso.mkNatIso]
         exact (θ.toNatTrans.naturality (E.unitIso.hom.toNatTrans.app _)).symm)
 
 /-- The forward functor of `precompEquivalence` is precomposition with `E.functor`. -/
 @[simp]
-lemma precompEquivalence_functor (𝒵 : BasedCategory.{v₄, u₄} 𝒮) :
+lemma precompEquivalence_functor (𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮) :
     (E.precompEquivalence 𝒵).functor = BasedFunctor.precompFunctor E.functor 𝒵 := rfl
 
 /-- Precomposition with the forward functor of an equivalence over `𝒮` is an equivalence of
 categories. -/
-instance isEquivalence_precompFunctor (𝒵 : BasedCategory.{v₄, u₄} 𝒮) :
+instance isEquivalence_precompFunctor (𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮) :
     (BasedFunctor.precompFunctor E.functor 𝒵).IsEquivalence :=
   (E.precompEquivalence 𝒵).isEquivalence_functor
 
 /-- Postcomposition with an equivalence over `𝒮` is an equivalence of categories, with
 postcomposition with the inverse as quasi-inverse. -/
 @[sga "1 VI 4.5"]
-noncomputable def postcompEquivalence (𝒵 : BasedCategory.{v₄, u₄} 𝒮) : (𝒵 ⥤ᵇ 𝒳) ≌ (𝒵 ⥤ᵇ 𝒴) :=
+noncomputable def postcompEquivalence (𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮) : (𝒵 ⥤ᵇ 𝒳) ≌ (𝒵 ⥤ᵇ 𝒴) :=
   CategoryTheory.Equivalence.mk (BasedFunctor.postcompFunctor 𝒵 E.functor)
     (BasedFunctor.postcompFunctor 𝒵 E.inverse)
-    (NatIso.ofComponents (fun g => BasedNatIso.mkNatIso
-      (Functor.isoWhiskerLeft g.toFunctor
+    (CategoryTheory.NatIso.ofComponents (fun g => CategoryTheory.BasedNatIso.mkNatIso
+      (CategoryTheory.Functor.isoWhiskerLeft g.toFunctor
         (BasedFunctor.toFunctorIso E.functor E.inverse E.unitIso).symm)
       (fun a => E.unitIso.inv.isHomLift (g.w_obj a))) fun {g g'} θ => by
         ext a
@@ -108,8 +112,8 @@ noncomputable def postcompEquivalence (𝒵 : BasedCategory.{v₄, u₄} 𝒮) :
           (θ.toNatTrans.app a)
         dsimp at hn
         exact hn)
-    (NatIso.ofComponents (fun g => BasedNatIso.mkNatIso
-      (Functor.isoWhiskerLeft g.toFunctor
+    (CategoryTheory.NatIso.ofComponents (fun g => CategoryTheory.BasedNatIso.mkNatIso
+      (CategoryTheory.Functor.isoWhiskerLeft g.toFunctor
         (BasedFunctor.toFunctorIso E.inverse E.functor E.counitIso))
       (fun a => E.counitIso.hom.isHomLift (g.w_obj a))) fun {g g'} θ => by
         ext a
@@ -120,12 +124,12 @@ noncomputable def postcompEquivalence (𝒵 : BasedCategory.{v₄, u₄} 𝒮) :
 
 /-- The forward functor of `postcompEquivalence` is postcomposition with `E.functor`. -/
 @[simp]
-lemma postcompEquivalence_functor (𝒵 : BasedCategory.{v₄, u₄} 𝒮) :
+lemma postcompEquivalence_functor (𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮) :
     (E.postcompEquivalence 𝒵).functor = BasedFunctor.postcompFunctor 𝒵 E.functor := rfl
 
 /-- Postcomposition with the forward functor of an equivalence over `𝒮` is an equivalence of
 categories. -/
-instance isEquivalence_postcompFunctor (𝒵 : BasedCategory.{v₄, u₄} 𝒮) :
+instance isEquivalence_postcompFunctor (𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮) :
     (BasedFunctor.postcompFunctor 𝒵 E.functor).IsEquivalence :=
   (E.postcompEquivalence 𝒵).isEquivalence_functor
 
@@ -134,3 +138,4 @@ end BasedCategory.Equivalence
 end CategoryTheory
 
 end
+end Stacks

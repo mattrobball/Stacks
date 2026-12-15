@@ -34,14 +34,16 @@ condition passes from `W` to `W'`.
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect
 open Stacks.Duality.TwistedInverseImageDuality
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -49,7 +51,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
   (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
 
 /-- The derived multiplication of `Δ_*𝒪_X`, `Δ_*𝒪_X ⊗ᴸ Δ_*𝒪_X ⟶ Δ_*𝒪_X`. -/
@@ -80,19 +82,19 @@ theorem curry_diagonalAction (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
   congr 1
 
 /-- The tensor–internal-Hom bijection is natural in the target. -/
-theorem curry_naturality_right {Y : Scheme.{u}} {A B Z Z' : Std Y}
-    (θ : A ⟶ ((sheafHom Y).obj (op B)).obj Z) (w : Z ⟶ Z') :
-    curry Y A B Z' (θ ≫ ((sheafHom Y).obj (op B)).map w) = curry Y A B Z θ ≫ w :=
+theorem curry_naturality_right {Y : AlgebraicGeometry.Scheme.{u}} {A B Z Z' : Std Y}
+    (θ : A ⟶ ((Duality.TwistedInverseImageDuality.sheafHom Y).obj (op B)).obj Z) (w : Z ⟶ Z') :
+    curry Y A B Z' (θ ≫ ((Duality.TwistedInverseImageDuality.sheafHom Y).obj (op B)).map w) = curry Y A B Z θ ≫ w :=
   (tensorHomAdjunction Y B).homEquiv_naturality_right_symm θ w
 
 section Transport
 
-variable {A B : Scheme.{u}} (g : A ⟶ B) [IsOpenImmersion g]
+variable {A B : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion g]
   {Δ L : Std B} (μ : ((tensor B).obj Δ).obj Δ ⟶ Δ) (ξ : Δ ⟶ L)
   {Δ' L' : Std A} (μ' : ((tensor A).obj Δ').obj Δ' ⟶ Δ')
   (eΔ : (pull g).obj Δ ≅ Δ') (eP : (pull g).obj L ≅ L')
 
-omit [IsOpenImmersion g] in
+omit [AlgebraicGeometry.IsOpenImmersion g] in
 /-- **Transposes along an open immersion.** Let `μ : Δ ⊗ᴸ Δ ⟶ Δ` on `B`, `μ'` on `A`, and
 `eΔ : Lg^*Δ ≅ Δ'` carrying `Lg^*μ` to `μ'`. For `ξ : Δ ⟶ L` and `eP : Lg^*L ≅ L'`, the inverse
 transpose of `μ' ≫ eΔ⁻¹ ≫ Lg^*ξ ≫ eP` is `Lg^*` of the inverse transpose of `μ ≫ ξ`, read through
@@ -102,8 +104,8 @@ theorem curry_symm_transport
       ((tensor A).obj ((pull g).obj Δ)).map eΔ.inv ≫ (pullTensorIso g Δ Δ).inv ≫ (pull g).map μ) :
     (curry A _ _ _).symm (μ' ≫ eΔ.inv ≫ (pull g).map ξ ≫ eP.hom) =
       eΔ.inv ≫ ((((pull g).map ((curry B _ _ _).symm (μ ≫ ξ)) ≫ pullSheafHomMap g Δ L) ≫
-          ((sheafHom A).map eΔ.inv.op).app ((pull g).obj L)) ≫
-            ((sheafHom A).obj (op Δ')).map eP.hom) := by
+          ((Duality.TwistedInverseImageDuality.sheafHom A).map eΔ.inv.op).app ((pull g).obj L)) ≫
+            ((Duality.TwistedInverseImageDuality.sheafHom A).obj (op Δ')).map eP.hom) := by
   rw [Equiv.symm_apply_eq, curry_naturality_left, curry_naturality_right, curry_naturality_middle,
     curry_pull_map_comp_pullSheafHomMap, Equiv.apply_symm_apply, Functor.map_comp]
   simp only [Category.assoc, reassoc_of% hmul]
@@ -114,8 +116,8 @@ any `θ'` whose transpose is `μ' ≫ eΔ⁻¹ ≫ Lg^*ξ ≫ eP`. -/
 theorem isIso_of_curry_transport
     (hmul : μ' ≫ eΔ.inv = ((tensor A).map eΔ.inv).app Δ' ≫
       ((tensor A).obj ((pull g).obj Δ)).map eΔ.inv ≫ (pullTensorIso g Δ Δ).inv ≫ (pull g).map μ)
-    (θ : Δ ⟶ ((sheafHom B).obj (op Δ)).obj L) (hθ : curry B _ _ _ θ = μ ≫ ξ)
-    (θ' : Δ' ⟶ ((sheafHom A).obj (op Δ')).obj L')
+    (θ : Δ ⟶ ((Duality.TwistedInverseImageDuality.sheafHom B).obj (op Δ)).obj L) (hθ : curry B _ _ _ θ = μ ≫ ξ)
+    (θ' : Δ' ⟶ ((Duality.TwistedInverseImageDuality.sheafHom A).obj (op Δ')).obj L')
     (hθ' : curry A _ _ _ θ' = μ' ≫ eΔ.inv ≫ (pull g).map ξ ≫ eP.hom) (h : IsIso θ) :
     IsIso θ' := by
   rw [← (curry A _ _ _).symm_apply_apply θ', hθ', curry_symm_transport g μ ξ μ' eΔ eP hmul,
@@ -128,8 +130,8 @@ theorem isIso_of_curry_transport
 theorem isIso_pull_of_curry_transport
     (hmul : μ' ≫ eΔ.inv = ((tensor A).map eΔ.inv).app Δ' ≫
       ((tensor A).obj ((pull g).obj Δ)).map eΔ.inv ≫ (pullTensorIso g Δ Δ).inv ≫ (pull g).map μ)
-    (θ : Δ ⟶ ((sheafHom B).obj (op Δ)).obj L) (hθ : curry B _ _ _ θ = μ ≫ ξ)
-    (θ' : Δ' ⟶ ((sheafHom A).obj (op Δ')).obj L')
+    (θ : Δ ⟶ ((Duality.TwistedInverseImageDuality.sheafHom B).obj (op Δ)).obj L) (hθ : curry B _ _ _ θ = μ ≫ ξ)
+    (θ' : Δ' ⟶ ((Duality.TwistedInverseImageDuality.sheafHom A).obj (op Δ')).obj L')
     (hθ' : curry A _ _ _ θ' = μ' ≫ eΔ.inv ≫ (pull g).map ξ ≫ eP.hom) (h : IsIso θ') :
     IsIso ((pull g).map θ) := by
   rw [← (curry A _ _ _).symm_apply_apply θ', hθ', curry_symm_transport g μ ξ μ' eΔ eP hmul,
@@ -137,21 +139,21 @@ theorem isIso_pull_of_curry_transport
   have := isIso_pullSheafHomMap g Δ L
   have := h
   have : IsIso ((((pull g).map θ ≫ pullSheafHomMap g Δ L) ≫
-      ((sheafHom A).map eΔ.inv.op).app ((pull g).obj L)) ≫
-        ((sheafHom A).obj (op Δ')).map eP.hom) :=
+      ((Duality.TwistedInverseImageDuality.sheafHom A).map eΔ.inv.op).app ((pull g).obj L)) ≫
+        ((Duality.TwistedInverseImageDuality.sheafHom A).obj (op Δ')).map eP.hom) :=
     IsIso.of_isIso_comp_left eΔ.inv _
   have : IsIso (((pull g).map θ ≫ pullSheafHomMap g Δ L) ≫
-      ((sheafHom A).map eΔ.inv.op).app ((pull g).obj L)) :=
-    IsIso.of_isIso_comp_right _ (((sheafHom A).obj (op Δ')).map eP.hom)
+      ((Duality.TwistedInverseImageDuality.sheafHom A).map eΔ.inv.op).app ((pull g).obj L)) :=
+    IsIso.of_isIso_comp_right _ (((Duality.TwistedInverseImageDuality.sheafHom A).obj (op Δ')).map eP.hom)
   have : IsIso ((pull g).map θ ≫ pullSheafHomMap g Δ L) :=
-    IsIso.of_isIso_comp_right _ (((sheafHom A).map eΔ.inv.op).app ((pull g).obj L))
+    IsIso.of_isIso_comp_right _ (((Duality.TwistedInverseImageDuality.sheafHom A).map eΔ.inv.op).app ((pull g).obj L))
   exact IsIso.of_isIso_comp_right _ (pullSheafHomMap g Δ L)
 
 end Transport
 
-variable {X' S' : Scheme.{u}} {f' : X' ⟶ S'} (D' : DiagonalOpen f')
+variable {X' S' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'} (D' : DiagonalOpen f')
   (K' : DerivedCategory (OXMod.{u, u} X'.toRingedSpace))
-  (g : D'.W ⟶ D.W) [IsOpenImmersion g]
+  (g : D'.W ⟶ D.W) [AlgebraicGeometry.IsOpenImmersion g]
 
 /-- **The second condition of Stacks 0E2T passes along an open immersion of diagonal opens.**
 Let `eΔ : Lg^*(Δ_*𝒪_X) ≅ Δ'_*𝒪_{X'}` carry the derived multiplication of `Δ_*𝒪_X` to that of
@@ -193,3 +195,4 @@ theorem isIso_pull_diagonalAction_of_transport (ξ : D.diagonalObject ⟶ D.deri
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

@@ -63,10 +63,11 @@ Artinian `N` when `A` is not complete — already for `N = E`, where `Hom_A(E, E
 * [Stacks Project, Tag 0BNK](https://stacks.math.columbia.edu/tag/0BNK), torsion and completion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -74,6 +75,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- Precomposing an injective hull with an isomorphism of its source gives an injective hull.
 Essentiality depends only on the subobject cut out by the monomorphism, and an isomorphism of
@@ -284,3 +286,4 @@ theorem nonempty_localCohomology_linearEquiv_matlisDual_ext
 end Dualizing.LocalDuality
 
 end
+end Stacks

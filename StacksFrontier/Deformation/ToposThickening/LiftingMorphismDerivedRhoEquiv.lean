@@ -42,12 +42,14 @@ bijective, and it carries the images of `ξ` and `ζ` to the classes of the exte
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe u v' u' w'
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **A morphism into a right adjoint whose transpose is an isomorphism is universal.** For an
 adjunction `L ⊣ R` and `u : c ⟶ R d` whose adjunct `L c ⟶ d` is invertible, composing with `R`
@@ -74,16 +76,16 @@ def IsUniversal {C D : Type*} [Category C] [Category D] {L : C ⥤ D} {R : D ⥤
 variable {C D : Type*} [Category C] [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
 
 /-- Precomposing a universal morphism with an isomorphism keeps it universal. -/
-theorem IsUniversal.iso_comp {c c' : C} {d : D} {u : c ⟶ R.obj d} (hu : adj.IsUniversal u)
-    (i : c' ≅ c) : adj.IsUniversal (i.hom ≫ u) := by
+theorem IsUniversal.iso_comp {c c' : C} {d : D} {u : c ⟶ R.obj d} (hu : (Adjunction.IsUniversal adj u))
+    (i : c' ≅ c) : (Adjunction.IsUniversal adj (i.hom ≫ u)) := by
   have : IsIso (L.map u ≫ adj.counit.app d) := hu
   change IsIso (L.map (i.hom ≫ u) ≫ adj.counit.app d)
   rw [L.map_comp, Category.assoc]
   infer_instance
 
 /-- Postcomposing a universal morphism with `R` of an isomorphism keeps it universal. -/
-theorem IsUniversal.comp_map_iso {c : C} {d d' : D} {u : c ⟶ R.obj d} (hu : adj.IsUniversal u)
-    (j : d ≅ d') : adj.IsUniversal (u ≫ R.map j.hom) := by
+theorem IsUniversal.comp_map_iso {c : C} {d d' : D} {u : c ⟶ R.obj d} (hu : (Adjunction.IsUniversal adj u))
+    (j : d ≅ d') : (Adjunction.IsUniversal adj (u ≫ R.map j.hom)) := by
   have : IsIso (L.map u ≫ adj.counit.app d) := hu
   change IsIso (L.map (u ≫ R.map j.hom) ≫ adj.counit.app d')
   rw [L.map_comp, Category.assoc,
@@ -94,33 +96,33 @@ theorem IsUniversal.comp_map_iso {c : C} {d d' : D} {u : c ⟶ R.obj d} (hu : ad
 
 /-- A morphism is universal as soon as its postcomposite with `R` of an isomorphism is. -/
 theorem IsUniversal.of_comp_map_iso {c : C} {d d' : D} {u : c ⟶ R.obj d}
-    (j : d ≅ d') (hu : adj.IsUniversal (u ≫ R.map j.hom)) : adj.IsUniversal u := by
+    (j : d ≅ d') (hu : (Adjunction.IsUniversal adj (u ≫ R.map j.hom))) : (Adjunction.IsUniversal adj u) := by
   have h := hu.comp_map_iso adj j.symm
   rwa [Category.assoc, Iso.symm_hom, ← R.map_comp, Iso.hom_inv_id, R.map_id,
     Category.comp_id] at h
 
 /-- A morphism is universal as soon as its precomposite with an isomorphism is. -/
 theorem IsUniversal.of_iso_comp {c c' : C} {d : D} {u : c ⟶ R.obj d} (i : c' ≅ c)
-    (hu : adj.IsUniversal (i.hom ≫ u)) : adj.IsUniversal u := by
+    (hu : (Adjunction.IsUniversal adj (i.hom ≫ u))) : (Adjunction.IsUniversal adj u) := by
   have h := hu.iso_comp adj i.symm
   rwa [Iso.symm_hom, Iso.inv_hom_id_assoc] at h
 
 /-- A morphism is universal as soon as it is carried to a universal one by a commuting square
 whose horizontal sides are isomorphisms. -/
 private theorem IsUniversal.of_comp_map_eq_iso_comp {c c' : C} {d d' : D} {u : c ⟶ R.obj d}
-    {u' : c' ⟶ R.obj d'} (hu : adj.IsUniversal u) (i : c' ≅ c) (j : d' ≅ d)
-    (h : u' ≫ R.map j.hom = i.hom ≫ u) : adj.IsUniversal u' :=
-  of_comp_map_iso adj j ((congrArg adj.IsUniversal h).mpr (hu.iso_comp adj i))
+    {u' : c' ⟶ R.obj d'} (hu : (Adjunction.IsUniversal adj u)) (i : c' ≅ c) (j : d' ≅ d)
+    (h : u' ≫ R.map j.hom = i.hom ≫ u) : (Adjunction.IsUniversal adj u') :=
+  of_comp_map_iso adj j ((congrArg (Adjunction.IsUniversal adj) h).mpr (hu.iso_comp adj i))
 
 /-- A universal morphism `u : c ⟶ R d` makes `e ↦ u ≫ R e` a bijection. -/
-theorem IsUniversal.bijective {c : C} {d : D} {u : c ⟶ R.obj d} (hu : adj.IsUniversal u)
+theorem IsUniversal.bijective {c : C} {d : D} {u : c ⟶ R.obj d} (hu : (Adjunction.IsUniversal adj u))
     (N : D) : Function.Bijective (fun e : d ⟶ N => u ≫ R.map e) :=
   have : IsIso (L.map u ≫ adj.counit.app d) := hu
-  adj.bijective_comp_map_of_isIso u N
+  (Adjunction.bijective_comp_map_of_isIso adj) u N
 
 /-- A universal morphism `u : c ⟶ R d` makes `e ↦ u ≫ R e ≫ b` a bijection for every
 isomorphism `b`. -/
-theorem IsUniversal.bijective_comp_iso {c : C} {d : D} {u : c ⟶ R.obj d} (hu : adj.IsUniversal u)
+theorem IsUniversal.bijective_comp_iso {c : C} {d : D} {u : c ⟶ R.obj d} (hu : (Adjunction.IsUniversal adj u))
     {N : D} {N' : C} (b : R.obj N ≅ N') :
     Function.Bijective (fun e : d ⟶ N => u ≫ R.map e ≫ b.hom) := by
   have h : (fun e : d ⟶ N ↦ u ≫ R.map e ≫ b.hom) =
@@ -143,9 +145,9 @@ read through the comparison `Qh ∘ quotient ≅ Q`. -/
 theorem quotientCompQhIso_hom_comp_Q_map_unit (N : CochainComplex A ℤ) :
     (DerivedCategory.quotientCompQhIso A).hom.app N ≫
         DerivedCategory.Q.map
-            ((adj.mapHomologicalComplexAdjunction (ComplexShape.up ℤ)).unit.app N) ≫
+            (((mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ))).unit.app N) ≫
         R.mapDerivedCategoryFactors.inv.app ((L.mapHomologicalComplex (ComplexShape.up ℤ)).obj N) =
-      DerivedCategory.Qh.map ((adj.mapHomotopyCategoryAdjunction (ComplexShape.up ℤ)).unit.app
+      DerivedCategory.Qh.map (((mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ))).unit.app
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj N)) ≫
         R.mapDerivedCategoryFactorsh.inv.app ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj
           ((L.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)) ≫
@@ -172,14 +174,14 @@ theorem quotientCompQhIso_hom_comp_Q_map_unit (N : CochainComplex A ℤ) :
     exact DerivedCategory.Qh.map_id _
   refine Eq.trans ?_ (congrArg (DerivedCategory.Qh.map
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
-      ((adj.mapHomologicalComplexAdjunction (ComplexShape.up ℤ)).unit.app N)) ≫ ·) h2).symm
+      (((mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ))).unit.app N)) ≫ ·) h2).symm
   refine Eq.trans ?_ (congrArg (fun t ↦ DerivedCategory.Qh.map
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
-      ((adj.mapHomologicalComplexAdjunction (ComplexShape.up ℤ)).unit.app N)) ≫ t ≫ _) h3).symm
+      (((mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ))).unit.app N)) ≫ t ≫ _) h3).symm
   refine Eq.trans ?_ (congrArg (_ ≫ ·) (Category.id_comp _)).symm
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _)
     (DerivedCategory.quotientCompQhIso_hom_naturality
-      ((adj.mapHomologicalComplexAdjunction (ComplexShape.up ℤ)).unit.app N)).symm).trans
+      (((mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ))).unit.app N)).symm).trans
     (Category.assoc _ _ _))
 
 end DerivedUnitComparison
@@ -192,7 +194,7 @@ open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor inverseImageRi
 open Stacks.Sheaves.RingedToposModules (inverseImageModules extendScalarsFSharp)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat hasResolutions_isKFlat)
-open Deformation.ToposThickening.InverseImageExtension (invImage inverseImageRingedTopos
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage inverseImageRingedTopos
   toInverseImage)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -281,7 +283,7 @@ instance hasPointwiseLeftDerivedFunctor_extendScalarsFSharp :
     ((extendAlong g).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh).HasPointwiseLeftDerivedFunctor
         (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _
     (IsKFlat (Y := inverseImageRingedTopos g))
     (hasResolutions_isKFlat (Y := inverseImageRingedTopos g))
     _ (fun s hs hK hM ↦ extendScalarsFSharp_inverts_quasiIso_isKFlat g s hs hK hM)
@@ -296,10 +298,10 @@ abbrev derivedExtend :=
 /-- **The derived extension of scalars is left adjoint to restriction of scalars on derived
 categories.** -/
 def derivedExtendAdjunction : derivedExtend g ⊣ restrictDerived g :=
-  (extendRestrictAdjunction g).derivedMapDerivedCategoryOfResolutions
+  (CategoryTheory.Adjunction.derivedMapDerivedCategoryOfResolutions (extendRestrictAdjunction g)
     (IsKFlat (Y := inverseImageRingedTopos g))
     (hasResolutions_isKFlat (Y := inverseImageRingedTopos g))
-    (fun s hs hK hM ↦ extendScalarsFSharp_inverts_quasiIso_isKFlat g s hs hK hM)
+    (fun s hs hK hM ↦ extendScalarsFSharp_inverts_quasiIso_isKFlat g s hs hK hM))
 
 section KFlatInverseImage
 
@@ -390,8 +392,8 @@ abbrev localizedUnit
       (inverseImageRingSheaf g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
       (ComplexShape.up ℤ)) :=
   DerivedCategory.Qh.map
-      (((extendRestrictAdjunction g).mapHomotopyCategoryAdjunction
-        (ComplexShape.up ℤ)).unit.app Z) ≫
+      (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (extendRestrictAdjunction g)
+        (ComplexShape.up ℤ))).unit.app Z) ≫
     (restrictAlong g).mapDerivedCategoryFactorsh.inv.app
       (((extendAlong g).mapHomotopyCategory (ComplexShape.up ℤ)).obj Z)
 
@@ -405,8 +407,8 @@ theorem map_localizedUnit_comp_counit
       (ComplexShape.up ℤ)) :
     (derivedExtend g).map (localizedUnit g Z) ≫ (derivedExtendAdjunction g).counit.app _ =
       (derivedExtendCounit g).app Z := by
-  have := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact (restrictAlong g)
-  have := Functor.isRightDerivedFunctor_mapDerivedCategory_comp_of_exact (restrictAlong g)
+  have := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact (restrictAlong g)
+  have := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_comp_of_exact (restrictAlong g)
     (derivedExtend g)
   have hfac : (derivedExtend g).map ((restrictAlong g).mapDerivedCategoryFactorsh.inv.app
         (((extendAlong g).mapHomotopyCategory
@@ -418,17 +420,17 @@ theorem map_localizedUnit_comp_counit
         (((extendAlong g).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj Z)) ≫
         DerivedCategory.Qh.map
-          (((extendRestrictAdjunction g).mapHomotopyCategoryAdjunction
-            (ComplexShape.up ℤ)).counit.app
+          (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (extendRestrictAdjunction g)
+            (ComplexShape.up ℤ))).counit.app
             (((extendAlong g).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj Z)) :=
     Adjunction.derivedε_fac_app (W₂ := HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.Sheaves.RingedToposModules.commRingSheaf Y.J Y.O.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property)) (ComplexShape.up ℤ)) _ _ _ _
   have hnat := (derivedExtendCounit g).naturality
-    (((extendRestrictAdjunction g).mapHomotopyCategoryAdjunction (ComplexShape.up ℤ)).unit.app Z)
-  have htri := ((extendRestrictAdjunction g).mapHomotopyCategoryAdjunction
-    (ComplexShape.up ℤ)).left_triangle_components Z
+    (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (extendRestrictAdjunction g) (ComplexShape.up ℤ))).unit.app Z)
+  have htri := ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (extendRestrictAdjunction g)
+    (ComplexShape.up ℤ))).left_triangle_components Z
   rw [localizedUnit, Functor.map_comp, Category.assoc, hfac]
   refine ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hnat)).trans ?_
   rw [Category.assoc, Functor.comp_map, ← DerivedCategory.Qh.map_comp, htri]
@@ -442,10 +444,10 @@ theorem isUniversal_localizedUnit
       (inverseImageRingSheaf g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
       (ComplexShape.up ℤ))
     (hZ : IsKFlat (Y := inverseImageRingedTopos g) Z) :
-    (derivedExtendAdjunction g).IsUniversal (localizedUnit g Z) := by
+    (CategoryTheory.Adjunction.IsUniversal (derivedExtendAdjunction g) (localizedUnit g Z)) := by
   change IsIso (_ ≫ _)
   rw [map_localizedUnit_comp_counit]
-  exact LeftDerivedByResolutions.isIso_app_of_resolutions
+  exact CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u}
       (Stacks.Sheaves.RingedToposModules.commRingSheaf Y.J
         (Stacks.Sheaves.RingedToposModules.inverseImageStructureCommRing g.toRingedToposModulesHom)
@@ -481,7 +483,7 @@ theorem quotientCompQhIso_hom_comp_localizedUnitComplex
         ((g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K₀)) := by
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
-  exact Adjunction.quotientCompQhIso_hom_comp_Q_map_unit (extendRestrictAdjunction g)
+  exact CategoryTheory.Adjunction.quotientCompQhIso_hom_comp_Q_map_unit (extendRestrictAdjunction g)
     (((inverseImageModules g.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K₀)
@@ -492,7 +494,7 @@ variable [Y.J.HasSheafCompose (forget CommRingCat.{u})]
 theorem isUniversal_localizedUnitComplex
     (K₀ : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (hK : IsKFlat (Y := X) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K₀)) :
-    (derivedExtendAdjunction g).IsUniversal (localizedUnitComplex g K₀) := by
+    (CategoryTheory.Adjunction.IsUniversal (derivedExtendAdjunction g) (localizedUnitComplex g K₀)) := by
   have hZ := isKFlat_inverseImage g _ hK
   have h1 := (isUniversal_localizedUnit g ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
     (((inverseImageModules g.toToposHom
@@ -511,7 +513,7 @@ theorem isUniversal_localizedUnitComplex
 theorem isUniversal_derivedUnit_app_Q
     (K₀ : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (hK : IsKFlat (Y := X) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K₀)) :
-    (derivedExtendAdjunction g).IsUniversal ((derivedUnit g).app (DerivedCategory.Q.obj K₀)) := by
+    (CategoryTheory.Adjunction.IsUniversal (derivedExtendAdjunction g) ((derivedUnit g).app (DerivedCategory.Q.obj K₀))) := by
   have : IsIso (derivedPullbackComparisonComplex g K₀) := by
     rw [derivedPullbackComparisonComplex_eq]
     open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom in
@@ -531,7 +533,7 @@ theorem isUniversal_derivedUnit_app_Q
 `L(𝒪_𝒟 ⊗_{g⁻¹𝒪_𝒞} -)(g⁻¹M) ⟶ Lg^*M` is an isomorphism for every `M` in `D(𝒪_𝒞)`. -/
 theorem isUniversal_derivedUnit_app
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    (derivedExtendAdjunction g).IsUniversal ((derivedUnit g).app M) := by
+    (CategoryTheory.Adjunction.IsUniversal (derivedExtendAdjunction g) ((derivedUnit g).app M)) := by
   obtain ⟨P, hP, s, hs⟩ := hasResolutions_isKFlat (Y := X)
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj (DerivedCategory.Q.objPreimage M))
   obtain ⟨K₀, rfl⟩ := HomotopyCategory.quotient_obj_surjective P
@@ -549,8 +551,8 @@ end Universal
 
 section RhoEquiv
 
-open Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
-open Deformation.ToposThickening.InverseImageExtension (baseIso restrictedIdeal pushoutSolution
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (baseIso restrictedIdeal pushoutSolution
   pullbackSolution)
 
 variable {B : RingedSite.{u', v', w'}} [B.J.HasSheafCompose (forget RingCat.{w'})]
@@ -596,22 +598,22 @@ right-hand side read as `(f ∘ g)⁻¹𝒪_ℬ ≅ g⁻¹f⁻¹𝒪_ℬ`: the b
 `g^♯`) and `e` read over `g⁻¹𝒪_𝒞`. -/
 @[stacks 0GQ8]
 def rhoEquiv :
-    DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
           ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1 ≃
-    DerivedCategory.Ext (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} Y.J
         ((inverseImageCommRingFunctor (f.comp (toInverseImage g)).toToposHom).obj B.O)
-        ((invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage))
+        ((InverseImageExtension.invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage))
       ((DerivedCategory.singleFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf ((invImage g).obj X.O))) 0).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((InverseImageExtension.invImage g).obj X.O))) 0).obj
           (restrictedIdeal g G)) 1 :=
   Equiv.ofBijective (rhoClass g) (rhoClass_bijective g)
 
 /-- The identification of Stacks 0GQ8 is `rhoClass`. -/
 theorem rhoEquiv_apply
-    (e : DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
+    (e : CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
           ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1) :
@@ -655,3 +657,4 @@ theorem rhoEquiv_extClass_eq :
 end RhoEquiv
 
 end Deformation.ToposThickening.LiftingMorphismDerived
+end Stacks

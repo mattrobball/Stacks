@@ -68,7 +68,7 @@ namespace AlgebraicGeometry
 
 /-- A flat morphism locally of finite presentation with nonempty source and Jacobson target is
 Cohen-Macaulay at a point closed in its source. -/
-private theorem exists_isClosed_isCohenMacaulayAt_aux {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
+private theorem _root_.Stacks.AlgebraicGeometry.exists_isClosed_isCohenMacaulayAt_aux {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
     [LocallyOfFinitePresentation f] [JacobsonSpace S] (hne : Nonempty X) :
     ∃ x : X, IsClosed ({x} : Set X) ∧
       Scheme.Hom.IsCohenMacaulayAt f
@@ -87,7 +87,7 @@ private theorem exists_isClosed_isCohenMacaulayAt_aux {X S : Scheme.{u}} (f : X 
 
 /-- If the fibre of `i ≫ f` over a point is a single point `z` and the target of `f` is
 a single point, then the source of `i` is a subsingleton. -/
-private theorem subsingleton_of_preimage_singleton {Z X S : Scheme.{u}} [Subsingleton S]
+private theorem _root_.Stacks.AlgebraicGeometry.subsingleton_of_preimage_singleton {Z X S : Scheme.{u}} [Subsingleton S]
     (i : Z ⟶ X) (f : X ⟶ S) (z : Z) (x : X) (hfib : (i ≫ f) ⁻¹' {f x} = {z}) :
     Subsingleton Z := by
   refine ⟨fun z₁ z₂ ↦ ?_⟩
@@ -98,7 +98,7 @@ private theorem subsingleton_of_preimage_singleton {Z X S : Scheme.{u}} [Subsing
 /-- **A regularly immersed finite point of a scheme over a field.** A nonempty scheme which is
 flat and locally of finite presentation over a field `k` admits a regular immersion `Z ⟶ W`
 with `Z` finite locally free of some positive degree over `k`. -/
-theorem exists_regularImmersion_isFiniteLocallyFreeOfRank_of_field {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_regularImmersion_isFiniteLocallyFreeOfRank_of_field {k : Type u} [Field k]
     {W : Scheme.{u}} (g : W ⟶ Spec (.of k)) [Flat g] [LocallyOfFinitePresentation g]
     [Nonempty W] :
     ∃ (Z : Scheme.{u}) (i : Z ⟶ W) (_ : IsImmersion i), IsRegularImmersion i ∧

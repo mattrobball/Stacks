@@ -27,6 +27,7 @@ statement.
 * [Stacks Project, Tag 0EAE](https://stacks.math.columbia.edu/tag/0EAE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -42,3 +43,4 @@ theorem ringHomGluingAtMaximalIdeals : RingHomGluingAtMaximalIdeals.{u} := by
 end AlgebraicGeometry
 
 end
+end Stacks

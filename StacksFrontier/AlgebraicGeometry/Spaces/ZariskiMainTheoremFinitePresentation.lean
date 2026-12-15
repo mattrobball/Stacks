@@ -80,13 +80,15 @@ because that inclusion of index categories is initial.
 * [Stacks Project, Tag 0828](https://stacks.math.columbia.edu/tag/0828)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -120,7 +122,7 @@ theorem exists_isOpen_isCompact_preimage_eq_of_isClosedEmbedding {P Q : Type*}
     exact Set.preimage_mono (Set.iUnion₂_subset fun q hq ↦ hKO q (htA q hq))
   · exact Set.image_subset_iff.mp htcover
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Monomorphisms and closed immersions -/
 
@@ -250,7 +252,7 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
       IsAlgebraicSpace B S hS T' ∧ IsOpenImmersion B S hS j' ∧ IsQuasiCompact B S hS j' ∧
         IsFinite B S hS π' ∧ IsFinitePresentation B S hS π' ∧ j' ≫ π' = f := by
   classical
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   -- Stacks 07VR: `T = lim T_i` along closed immersions.
   obtain ⟨P, hcl⟩ := h07VR π hT hY hπ hYqc hYqs
   let := P.indexPreorder
@@ -463,3 +465,4 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_isQuasiFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

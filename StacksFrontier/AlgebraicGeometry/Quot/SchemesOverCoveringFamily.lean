@@ -42,15 +42,17 @@ family of test schemes whose underlying morphisms of algebraic spaces form an fp
 * [Stacks Project, Tag 0DFQ](https://stacks.math.columbia.edu/tag/0DFQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.SchemesOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : AlgebraicSpaces B S hS}
 
 /-- The projection of the test schemes over `Y` to the big fppf site of `S`. -/
@@ -179,3 +181,4 @@ theorem exists_isFpqcCovering_ofArrows_mem_of_mem_restrictedTopology {T : Scheme
 end AlgebraicGeometry.Space.SchemesOver
 
 end
+end Stacks

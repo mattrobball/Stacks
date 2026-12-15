@@ -73,16 +73,18 @@ one-member family `{X ⟶ U}` serves directly and no étale chart of `X` is need
 * [Stacks Project, Tag 041W](https://stacks.math.columbia.edu/tag/041W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Weakening the trivializing covering property -/
@@ -390,7 +392,7 @@ theorem toPrincipal_obj_ofPrincipal (T : PrincipalHomogeneousSpaces hB G) :
 in the image of the canonical functor from `G-Torsors` on the nose, so the vertical isomorphism
 witnessing essential surjectivity on fibres is an identity. -/
 theorem hasVerticalPreimages_toPrincipal :
-    Functor.HasVerticalPreimages (projection hB G)
+    CategoryTheory.Functor.HasVerticalPreimages (projection hB G)
       (PrincipalHomogeneousSpaces.projection hB G) (toPrincipal hB G) := by
   intro T
   have hobj := toPrincipal_obj_ofPrincipal hB G hflat hlfp T
@@ -405,9 +407,9 @@ then the canonical functor `G-Torsors ⥤ G-Principal` is an equivalence over th
 of `S`: it is fully faithful because it changes nothing but a proof field, and essentially
 surjective because a principal homogeneous space under such a `G` is already an fppf torsor. -/
 def isEquivalenceOverPrincipal :
-    Functor.IsEquivalenceOver (projection hB G) (PrincipalHomogeneousSpaces.projection hB G)
+    CategoryTheory.Functor.IsEquivalenceOver (projection hB G) (PrincipalHomogeneousSpaces.projection hB G)
       (toPrincipal hB G) :=
-  Functor.isEquivalenceOver_of_exists_vertical_iso (toPrincipal_comp_projection hB G)
+  CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso (toPrincipal_comp_projection hB G)
     (hasVerticalPreimages_toPrincipal hB G hflat hlfp)
 
 end FlatFinitePresentation
@@ -417,3 +419,4 @@ end FppfTorsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

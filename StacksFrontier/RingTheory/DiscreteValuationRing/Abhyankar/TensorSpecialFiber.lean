@@ -17,13 +17,15 @@ product is computed at its localizations at primes over the maximal ideal, which
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe uA uB uK uL uK₁ uL₁ uA₁ uB₁
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -57,7 +59,7 @@ private theorem reduced_residue_tensor_of_separable
   have hgeom : Algebra.IsGeometricallyReduced k F :=
     ((Algebra.isTranscendentalSeparable_tfae k F (ringExpChar k)).out 1 4).mp hsep
   let : IsReduced (E ⊗[k] F) :=
-    hgeom.isReduced_tensorProduct k E F
+    (letI := hgeom; Stacks.Algebra.IsGeometricallyReduced.isReduced_tensorProduct k E F)
   exact isReduced_of_injective
     (Algebra.TensorProduct.comm k F E).toRingHom
     (Algebra.TensorProduct.comm k F E).injective
@@ -826,3 +828,4 @@ end
 end
 
 end IsDiscreteValuationRing
+end Stacks

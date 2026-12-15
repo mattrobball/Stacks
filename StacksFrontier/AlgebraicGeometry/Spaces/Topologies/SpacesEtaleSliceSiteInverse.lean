@@ -33,15 +33,17 @@ pushes it forward along the identity, hence returns it unchanged.  That is why n
 isomorphism of sieves appears.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (Q : SpacesEtale B S hS X)
 
 /-- `smallToSlice` is an equivalence of categories: it is the inverse half of
@@ -97,3 +99,4 @@ instance isDenseSubsite_sliceEquivSmall_symm_inverse :
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

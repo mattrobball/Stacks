@@ -66,13 +66,15 @@ hypothesis discharged.
 * [Stacks Project, Tag 0BUP](https://stacks.math.columbia.edu/tag/0BUP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Connectedness of a proper family over a local ring -/
 
@@ -188,7 +190,7 @@ private theorem exists_algHom_isLocalHom_of_isStrictHenselization
 
 /-! ### The morphism of geometric fibres determined by a commutative square -/
 
-variable {Y X T S : Scheme.{u}}
+variable {Y X T S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism of geometric fibres determined by a commutative square: for a commutative
 square with `a : Y ⟶ X` on top, `g : Y ⟶ T` and `f : X ⟶ S` vertical and `b : T ⟶ S` on the
@@ -207,7 +209,7 @@ def fiberOverGeometricPointSquareMap (a : Y ⟶ X) (g : Y ⟶ T) (f : X ⟶ S) (
 
 /-- The identification of the two geometric fibre functors attached to the two ways around a
 commutative square. -/
-private def fiberFunctorSquareIso {A B : Scheme.{u}} (α : Y ⟶ A) (k : Y ⟶ X) (l : A ⟶ B)
+private def fiberFunctorSquareIso {A B : AlgebraicGeometry.Scheme.{u}} (α : Y ⟶ A) (k : Y ⟶ X) (l : A ⟶ B)
     (β : X ⟶ B) (e : α ≫ l = k ≫ β) (y : GeometricPoint Y) :
     finiteEtaleFiberFunctor ((y.map α).map l) ≅ finiteEtaleFiberFunctor ((y.map k).map β) :=
   (fiberFunctorMapCompIso α l y).symm ≪≫
@@ -228,7 +230,7 @@ private theorem etaleFundamentalGroupMulEquiv_eqToIso_congr [ConnectedSpace X]
 
 /-- Going around a commutative square either way induces the same map on fundamental groups,
 compared through `AlgebraicGeometry.fiberFunctorSquareIso`. -/
-private theorem etaleFundamentalGroupMulEquiv_squareIso {A B : Scheme.{u}} [ConnectedSpace Y]
+private theorem etaleFundamentalGroupMulEquiv_squareIso {A B : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y]
     [ConnectedSpace X] [ConnectedSpace A] [ConnectedSpace B] (α : Y ⟶ A) (k : Y ⟶ X)
     (l : A ⟶ B) (β : X ⟶ B) (e : α ≫ l = k ≫ β) (y : GeometricPoint Y)
     (σ : EtaleFundamentalGroup Y y) :
@@ -245,7 +247,7 @@ private theorem etaleFundamentalGroupMulEquiv_squareIso {A B : Scheme.{u}} [Conn
 defining equation of a specialization map on the upper row of a commutative square of base
 changes, there is a continuous homomorphism on the lower row satisfying the corresponding
 defining equation and making the square of induced maps commute. -/
-private theorem exists_fiberFunctorIso_square {Y₀ Y₁ X₀ X₁ A B : Scheme.{u}}
+private theorem exists_fiberFunctorIso_square {Y₀ Y₁ X₀ X₁ A B : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace Y₀] [ConnectedSpace Y₁] [ConnectedSpace X₀] [ConnectedSpace X₁]
     [ConnectedSpace A] [ConnectedSpace B]
     (α₀ : Y₀ ⟶ A) (α₁ : Y₁ ⟶ A) (β₀ : X₀ ⟶ B) (β₁ : X₁ ⟶ B)
@@ -305,16 +307,16 @@ geometric fibres commute. The hypothesis is proved by
 unconditional statement, Stacks 0C0K, is `AlgebraicGeometry.exists_isSpecializationMap_comm_square`.
 -/
 theorem exists_isSpecializationMap_of_square (a : Y ⟶ X) (g : Y ⟶ T) (f : X ⟶ S) (b : T ⟶ S)
-    (hab : a ≫ f = g ≫ b) [IsProper f] [GeometricallyConnected f] [IsProper g]
-    [GeometricallyConnected g] (t' t : GeometricPoint T)
+    (hab : a ≫ f = g ≫ b) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.GeometricallyConnected g] (t' t : GeometricPoint T)
     (y' : GeometricPoint (fiberOverGeometricPoint g t'))
     (y : GeometricPoint (fiberOverGeometricPoint g t))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint g t') y' →ₜ*
       EtaleFundamentalGroup (fiberOverGeometricPoint g t) y)
     (hsp : IsSpecializationMap g t' t y' y sp)
     (hclosedFibre : ∀ (C : Type u) (_ : CommRing C) (_ : HenselianLocalRing C),
-      ∀ (_ : IsSepClosed (ResidueField C)) (r : Spec (.of C) ⟶ S)
-        (p : (t.map b).source ⟶ Spec (.of C)) (hp : p ≫ r = (t.map b).hom),
+      ∀ (_ : IsSepClosed (ResidueField C)) (r : AlgebraicGeometry.Spec (.of C) ⟶ S)
+        (p : (t.map b).source ⟶ AlgebraicGeometry.Spec (.of C)) (hp : p ≫ r = (t.map b).hom),
       p (closedPoint (t.map b).residueField) = closedPoint C →
       (finiteEtaleBaseChange
         (fiberOverGeometricPointMap f (t.map b) r p hp)).IsEquivalence) :
@@ -358,37 +360,37 @@ theorem exists_isSpecializationMap_of_square (a : Y ⟶ X) (g : Y ⟶ T) (f : X 
   obtain ⟨α, hαloc⟩ := exists_algHom_isLocalHom_of_isStrictHenselization φ rfl hAsh hBsh
   let _ : IsLocalHom α := hαloc
   let _ : IsLocalHom α.toRingHom := isLocalHom_toRingHom α
-  let gA : Spec (.of A) ⟶ S :=
-    Spec.map (CommRingCat.ofHom (algebraMap RS A)) ≫ S.fromSpecStalk (b zT)
-  let gB : Spec (.of B) ⟶ T :=
-    Spec.map (CommRingCat.ofHom (algebraMap RT B)) ≫ T.fromSpecStalk zT
-  let c : Spec (.of B) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom α.toRingHom)
-  have hstalk : Spec.map (CommRingCat.ofHom φ) ≫ S.fromSpecStalk (b zT)
-      = T.fromSpecStalk zT ≫ b := Scheme.SpecMap_stalkMap_fromSpecStalk b (x := zT)
+  let gA : AlgebraicGeometry.Spec (.of A) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap RS A)) ≫ S.fromSpecStalk (b zT)
+  let gB : AlgebraicGeometry.Spec (.of B) ⟶ T :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap RT B)) ≫ T.fromSpecStalk zT
+  let c : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom)
+  have hstalk : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ S.fromSpecStalk (b zT)
+      = T.fromSpecStalk zT ≫ b := AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk b (x := zT)
   have hbaseA : α.toRingHom.comp (algebraMap RS A) = algebraMap RS B := by
     ext r; exact α.commutes r
   have hbaseB : (algebraMap RT B).comp φ = algebraMap RS B := by
     ext r; simp [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
   have htriangle : c ≫ gA = gB ≫ b := by
-    have h₁ : Spec.map (CommRingCat.ofHom α.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap RS A))
-          = Spec.map (CommRingCat.ofHom (α.toRingHom.comp (algebraMap RS A))) := by
-      rw [← Spec.map_comp]
-      exact congrArg Spec.map (CommRingCat.hom_ext (by ext r; rfl))
-    have h₂ : Spec.map (CommRingCat.ofHom ((algebraMap RT B).comp φ))
-        = Spec.map (CommRingCat.ofHom (algebraMap RT B)) ≫ Spec.map (CommRingCat.ofHom φ) := by
-      rw [← Spec.map_comp]
-      exact congrArg Spec.map (CommRingCat.hom_ext (by ext r; rfl))
+    have h₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap RS A))
+          = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (α.toRingHom.comp (algebraMap RS A))) := by
+      rw [← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (by ext r; rfl))
+    have h₂ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((algebraMap RT B).comp φ))
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap RT B)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+      rw [← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (by ext r; rfl))
     calc c ≫ gA
-        = Spec.map (CommRingCat.ofHom (α.toRingHom.comp (algebraMap RS A))) ≫
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (α.toRingHom.comp (algebraMap RS A))) ≫
             S.fromSpecStalk (b zT) := by rw [← Category.assoc, h₁]
-      _ = Spec.map (CommRingCat.ofHom ((algebraMap RT B).comp φ)) ≫
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((algebraMap RT B).comp φ)) ≫
             S.fromSpecStalk (b zT) := by rw [hbaseA, hbaseB]
-      _ = Spec.map (CommRingCat.ofHom (algebraMap RT B)) ≫
-            Spec.map (CommRingCat.ofHom φ) ≫ S.fromSpecStalk (b zT) := by
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap RT B)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ S.fromSpecStalk (b zT) := by
             rw [h₂, Category.assoc]
       _ = gB ≫ b := by rw [hstalk, ← Category.assoc]
-  have hpt (u : GeometricPoint T) (w : u.source ⟶ Spec (.of B)) (hw : w ≫ gB = u.hom) :
+  have hpt (u : GeometricPoint T) (w : u.source ⟶ AlgebraicGeometry.Spec (.of B)) (hw : w ≫ gB = u.hom) :
       (w ≫ c) ≫ gA = (u.map b).hom := by
     rw [Category.assoc, htriangle, ← Category.assoc, hw]; rfl
   have hp' := hpt t' q' hq'
@@ -397,10 +399,10 @@ theorem exists_isSpecializationMap_of_square (a : Y ⟶ X) (g : Y ⟶ T) (f : X 
     change c (q (closedPoint t.residueField)) = closedPoint A
     rw [hqclosed]
     exact IsLocalRing.comap_closedPoint α.toRingHom
-  have hXAconn : ConnectedSpace (pullback f gA : Scheme.{u}) :=
+  have hXAconn : ConnectedSpace (pullback f gA : AlgebraicGeometry.Scheme.{u}) :=
     connectedSpace_pullback_spec_of_isProper f A gA
-  let _ : ConnectedSpace (pullback g gB : Scheme.{u}) := hYBconn
-  let _ : ConnectedSpace (pullback f gA : Scheme.{u}) := hXAconn
+  let _ : ConnectedSpace (pullback g gB : AlgebraicGeometry.Scheme.{u}) := hYBconn
+  let _ : ConnectedSpace (pullback f gA : AlgebraicGeometry.Scheme.{u}) := hXAconn
   let _ : HenselianLocalRing A := hAsh.henselian
   let _ : IsSepClosed (maximalIdeal A).ResidueField := hAsh.sepClosed
   let _ : IsSepClosed (ResidueField A) := isSepClosed_residueField_of_maximalIdeal A
@@ -413,7 +415,7 @@ theorem exists_isSpecializationMap_of_square (a : Y ⟶ X) (g : Y ⟶ T) (f : X 
   let _ := hβ₁
   let _ := hYBequiv
   -- the morphism of base changes induced by the square
-  let l : (pullback g gB : Scheme.{u}) ⟶ (pullback f gA : Scheme.{u}) :=
+  let l : (pullback g gB : AlgebraicGeometry.Scheme.{u}) ⟶ (pullback f gA : AlgebraicGeometry.Scheme.{u}) :=
     pullback.lift (pullback.fst g gB ≫ a) (pullback.snd g gB ≫ c) (by
       calc (pullback.fst g gB ≫ a) ≫ f
           = (pullback.fst g gB ≫ g) ≫ b := by rw [Category.assoc, hab, ← Category.assoc]
@@ -422,7 +424,7 @@ theorem exists_isSpecializationMap_of_square (a : Y ⟶ X) (g : Y ⟶ T) (f : X 
         _ = pullback.snd g gB ≫ c ≫ gA :=
             congrArg (pullback.snd g gB ≫ ·) htriangle.symm
         _ = (pullback.snd g gB ≫ c) ≫ gA := (Category.assoc _ _ _).symm)
-  have het (u : GeometricPoint T) (w : u.source ⟶ Spec (.of B)) (hw : w ≫ gB = u.hom) :
+  have het (u : GeometricPoint T) (w : u.source ⟶ AlgebraicGeometry.Spec (.of B)) (hw : w ≫ gB = u.hom) :
       fiberOverGeometricPointMap g u gB w hw ≫ l
         = fiberOverGeometricPointSquareMap a g f b hab u ≫
           fiberOverGeometricPointMap f (u.map b) gA (w ≫ c) (hpt u w hw) := by
@@ -439,3 +441,4 @@ theorem exists_isSpecializationMap_of_square (a : Y ⟶ X) (g : Y ⟶ T) (f : X 
 end AlgebraicGeometry
 
 end
+end Stacks

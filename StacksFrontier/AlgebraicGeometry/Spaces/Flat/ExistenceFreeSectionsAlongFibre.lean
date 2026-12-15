@@ -101,10 +101,11 @@ the some-chart flat locus of Stacks 0DLR testable on the square of charts at han
 * [Stacks Project, Tag 0DLR](https://stacks.math.columbia.edu/tag/0DLR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -122,20 +123,20 @@ the fibre of `Z'` over the closed point, and `Γ(Z', c^*G)` is a free `𝒪_{T',
 For `π` the identity and `Fib` the fibre `g^{-1}({t})` this is literally the conclusion of
 Stacks 05L1; a general `π` lets the covering clause be stated on a space that `Z` is a chart
 of. -/
-def HasFreeSectionsAlongFibreOver {Z T : Scheme.{u}} (g : Z ⟶ T) (G : Z.Modules) (t : T)
+def HasFreeSectionsAlongFibreOver {Z T : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ T) (G : Z.Modules) (t : T)
     {P : Type v} (π : Z → P) (Fib : Set P) : Prop :=
-  ∃ (T' : EtaleNeighborhood T t) (_ : T'.IsElementary) (Z' : Scheme.{u})
-    (q : Z' ⟶ Spec (.of (T'.scheme.presheaf.stalk T'.point))) (c : Z' ⟶ Z)
+  ∃ (T' : EtaleNeighborhood T t) (_ : T'.IsElementary) (Z' : AlgebraicGeometry.Scheme.{u})
+    (q : Z' ⟶ AlgebraicGeometry.Spec (.of (T'.scheme.presheaf.stalk T'.point))) (c : Z' ⟶ Z)
     (hcomm : c ≫ g = q ≫ T'.scheme.fromSpecStalk T'.point ≫ T'.toBase)
-    (_ : Etale (pullback.lift c q hcomm))
+    (_ : AlgebraicGeometry.Etale (pullback.lift c q hcomm))
     (_ : Fib = π '' (c '' (q ⁻¹' {IsLocalRing.closedPoint _})))
-    (_ : IsAffine Z'),
+    (_ : AlgebraicGeometry.IsAffine Z'),
     letI : Module (T'.scheme.presheaf.stalk T'.point)
-        Γ((Scheme.Modules.pullback c).obj G, ⊤) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback c).obj G, ⊤) :=
       Module.compHom _
-        ((Scheme.ΓSpecIso (.of (T'.scheme.presheaf.stalk T'.point))).inv ≫ q.appTop).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (T'.scheme.presheaf.stalk T'.point))).inv ≫ q.appTop).hom
     Module.Free (T'.scheme.presheaf.stalk T'.point)
-      Γ((Scheme.Modules.pullback c).obj G, ⊤)
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback c).obj G, ⊤)
 
 /-- **Stacks Project, Tag 05L1**, in the packaging of
 `AlgebraicGeometry.HasFreeSectionsAlongFibreOver`.
@@ -143,8 +144,8 @@ def HasFreeSectionsAlongFibreOver {Z T : Scheme.{u}} (g : Z ⟶ T) (G : Z.Module
 The flatness hypothesis is stated on the points of `Z` lying over `t` rather than on the
 scheme-theoretic fibre, which is the same condition by
 `AlgebraicGeometry.Scheme.Hom.range_fiberι`. -/
-theorem hasFreeSectionsAlongFibreOver {Z T : Scheme.{u}} (g : Z ⟶ T) [LocallyOfFiniteType g]
-    [QuasiCompact g] (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] (t : T)
+theorem hasFreeSectionsAlongFibreOver {Z T : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.QuasiCompact g] (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] (t : T)
     {P : Type v} (π : Z → P) (Fib : Set P) (hFib : Fib = π '' (g ⁻¹' {t}))
     (hflat : ∀ z : Z, g z = t → IsFlatOverAt g.toLRSHom.toShHom G z) :
     HasFreeSectionsAlongFibreOver g G t π Fib := by
@@ -166,7 +167,7 @@ namespace AlgebraicGeometry.Space
 
 /-! ### Stacks 0CVW at an affine étale chart -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without it). -/
 local instance (priority := high) hasPullback_presheaf_ExistenceFreeSectionsAlongFibre
@@ -204,21 +205,21 @@ quasi-coherence follows from `SheafOfModules.IsQuasicoherentOnSite` by
 delivered; reduced to the affine etale chart of the target"]
 theorem exists_affineChart_hasFreeSectionsAlongFibre {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (hFt : SheafOfModules.IsFiniteTypeOnSite F)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (hFt : SheafOfModules.IsFiniteTypeOnSite F)
     (y : points B S hS Y.obj)
     (hflat : ∀ x : points B S hS X.obj, pointsMap B S hS X.obj f.hom x = y →
       x ∈ flatLocus B S hS X.property f.hom F) :
     ∃ (Y₁ : BigFppfOver B S hS) (q : yoneda.obj Y₁ ⟶ Y.obj) (U : SmallEtale B S hS X.obj)
       (ĝ : U.obj.left ⟶ Y₁) (hsq : yoneda.map ĝ ≫ q = U.obj.hom ≫ f.hom)
       (w : points B S hS (yoneda.obj Y₁)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) ∧
-      IsAffine (etaleChartScheme B S hS U) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) ∧
+      AlgebraicGeometry.IsAffine (etaleChartScheme B S hS U) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
       pointsMap B S hS (yoneda.obj Y₁) q w = y ∧
       IsSurjective B S hS (pullback.lift (yoneda.map ĝ) U.obj.hom hsq) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) ∧
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map ĝ) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) ∧
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ĝ) ∧
       HasFreeSectionsAlongFibreOver ((BigFppfOver.toScheme B S hS).map ĝ)
         (chartModule B S hS X.property F U) (pointsToScheme B S hS Y₁ w)
         (pointOfEtaleChart B S hS U) (pointsMap B S hS X.obj f.hom ⁻¹' {y}) := by
@@ -229,40 +230,40 @@ theorem exists_affineChart_hasFreeSectionsAlongFibre {X Y : AlgebraicSpaces B S 
   have hY₁alg : IsAlgebraicSpace B S hS (yoneda.obj Y₁) := isAlgebraicSpace_yoneda B S hS Y₁
   -- `X ×_Y Y₁` is an algebraic space, and it is quasi-compact because `f` is quasi-compact
   -- and the affine `Y₁` is a quasi-compact algebraic space.
-  have hPalg : IsAlgebraicSpace B S hS (pullback q f.hom) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback q f.hom) :=
     isAlgebraicSpace_pullback B S hS q f.hom hY₁alg X.property Y.property
-  have hPqc : IsQuasiCompactSpace B S hS (pullback q f.hom) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback q f.hom) :=
     hf.2 (yoneda.obj Y₁) hY₁alg
       (isQuasiCompactSpace_yoneda_of_isAffine B S hS Y₁ hY₁aff) q
   -- Stacks 03H6: an affine surjective étale cover of that quasi-compact algebraic space.
   obtain ⟨X', c, hX'aff, hcsurj, hcet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
-      (pullback q f.hom) hPalg).mp hPqc
+      (Limits.pullback q f.hom) hPalg).mp hPqc
   -- `c` itself is étale after every represented base change.
   have hPiso : ∀ ⦃A C : BigFppfOver B S hS⦄ (m : A ⟶ C), IsIso m →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) m := by
     intro A C m hm
     have := hm
-    change Etale ((BigFppfOver.toScheme B S hS).map m)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m)
     infer_instance
-  have hcP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hcP : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c := by
     have h₁ := hcet X' (𝟙 (yoneda.obj X')) (presheaf_id_of_iso B S hS _ hPiso X')
     rwa [Category.id_comp] at h₁
   -- so is the projection `X ×_Y Y₁ ⟶ X`, being a base change of `q`, and hence so is their
   -- composite, which is therefore an étale chart of `X`.
-  have hsndP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hsndP : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd q f.hom) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (IsPullback.of_hasPullback q f.hom) hqet
-  have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
-  have hcomp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hcomp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
-  have hφP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hφP : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (c ≫ pullback.snd q f.hom) :=
     hcomp.comp_mem _ _ hcP hsndP
   set U : SmallEtale B S hS X.obj :=
@@ -297,10 +298,10 @@ theorem exists_affineChart_hasFreeSectionsAlongFibre {X Y : AlgebraicSpaces B S 
     rw [← pointsMap_comp_apply, ← hsq, pointsMap_comp_apply,
       pointsMap_yoneda_map_symm B S hS ĝ u]
     rfl
-  have hlocft : LocallyOfFiniteType τ := hf.1 U.obj.left Y₁ U.obj.hom q ĝ hφP hqet hsq
-  have hY₁affI : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
-  have hUaffI : IsAffine (etaleChartScheme B S hS U) := hX'aff
-  have hqcτ : QuasiCompact τ := inferInstance
+  have hlocft : AlgebraicGeometry.LocallyOfFiniteType τ := hf.1 U.obj.left Y₁ U.obj.hom q ĝ hφP hqet hsq
+  have hY₁affI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
+  have hUaffI : AlgebraicGeometry.IsAffine (etaleChartScheme B S hS U) := hX'aff
+  have hqcτ : AlgebraicGeometry.QuasiCompact τ := inferInstance
   refine ⟨Y₁, q, U, ĝ, hsq, w, hY₁aff, hX'aff, hqet, hw, ?_, hlocft, hqcτ, ?_⟩
   · -- The induced morphism into the fibre product is `c`, which is surjective on points.
     have hlift : pullback.lift (yoneda.map ĝ) U.obj.hom hsq = c := by
@@ -323,7 +324,7 @@ theorem exists_affineChart_hasFreeSectionsAlongFibre {X Y : AlgebraicSpaces B S 
         obtain ⟨z, hz₁, hz₂⟩ := exists_points_of_isPullback B S hS
           (IsPullback.of_hasPullback q f.hom) w x (hw.trans hxy.symm)
         obtain ⟨uu, huu⟩ := (surjective_iff_surjective_pointsMap B S hS
-          (pullback q f.hom) hPalg X' c).mp hcsurj z
+          (Limits.pullback q f.hom) hPalg X' c).mp hcsurj z
         refine ⟨pointsEquivScheme B S hS X' uu, ?_, ?_⟩
         · -- the point of the chart lies over `w₀`
           change τ (pointsEquivScheme B S hS X' uu) ∈ ({w₀} : Set _)
@@ -359,3 +360,4 @@ theorem exists_affineChart_hasFreeSectionsAlongFibre {X Y : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

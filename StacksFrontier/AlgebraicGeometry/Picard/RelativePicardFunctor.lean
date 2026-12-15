@@ -47,15 +47,15 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-- The scheme obtained by base changing `X ⟶ S` to an object of the big fppf site over `S`. -/
-abbrev baseChange (T : BigFppfOver B S hS) : Scheme.{u} :=
+abbrev baseChange (T : AlgebraicGeometry.BigFppfOver B S hS) : Scheme.{u} :=
   pullback (B.inclusion.map f) (B.inclusion.map T.hom)
 
 /-- The map of base changes induced by a morphism of `S`-schemes. -/
-def baseChangeMap {T U : BigFppfOver B S hS} (g : T ⟶ U) :
+def baseChangeMap {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) :
     baseChange B hX hS f T ⟶ baseChange B hX hS f U :=
   pullback.map (B.inclusion.map f) (B.inclusion.map T.hom)
     (B.inclusion.map f) (B.inclusion.map U.hom)
@@ -67,8 +67,8 @@ def baseChangeMap {T U : BigFppfOver B S hS} (g : T ⟶ U) :
 
 /-- The section of `X ×_S T ⟶ T` induced by a section of `X ⟶ S`. -/
 def baseChangeSection (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
-    (T : BigFppfOver B S hS) :
-    (BigFppfOver.toScheme B S hS).obj T ⟶ baseChange B hX hS f T :=
+    (T : AlgebraicGeometry.BigFppfOver B S hS) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T ⟶ baseChange B hX hS f T :=
   pullback.lift (B.inclusion.map T.hom ≫ σ) (𝟙 _)
     (by
       change (T.hom.hom ≫ σ) ≫ f.hom = T.hom.hom
@@ -78,7 +78,7 @@ def baseChangeSection (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
 /-- The section induced on a base change really is a section of the base-change projection. -/
 @[simp]
 theorem baseChangeSection_comp_snd (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
-    (T : BigFppfOver B S hS) :
+    (T : AlgebraicGeometry.BigFppfOver B S hS) :
     baseChangeSection B hX hS f σ hσ T ≫
         pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom) =
       𝟙 _ :=

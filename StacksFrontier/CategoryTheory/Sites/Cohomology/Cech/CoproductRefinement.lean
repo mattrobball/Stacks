@@ -52,14 +52,14 @@ universe w v v' u u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 /-- The component inclusions of a coproduct exhibit a family of morphisms with fixed target as
 a refinement of the singleton family given by the induced morphism from the coproduct. -/
 @[stacks 03FI "part (2)"]
 noncomputable def coproductRefinement {C : Type u} [Category.{v} C]
     {T : C} (E : PreZeroHypercover.{w} T) [HasCoproduct E.X] :
-    E.HomOver (PreZeroHypercover.singleton (Sigma.desc E.f)) (𝟙 T) where
+    (CategoryTheory.PreZeroHypercover.HomOver E (PreZeroHypercover.singleton (Sigma.desc E.f)) (𝟙 T)) where
   s₀ _ := PUnit.unit
   h₀ i := Sigma.ι E.X i
   w₀ i := by
@@ -278,7 +278,7 @@ end Stacks.CechSite
 
 @[expose] public section
 namespace Stacks.CechSite
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 section
 variable {C : Type u} [Category.{v} C] [HasFiniteLimits C]
 attribute [local implicit_reducible] Fin.cases Fin.induction Fin.induction.go in
@@ -431,7 +431,7 @@ end
 
 @[expose] public section
 namespace Stacks.CechSite
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 section
 variable {C : Type u} [Category.{v} C] [HasFiniteLimits C]
 attribute [local implicit_reducible] coproductOverCofan

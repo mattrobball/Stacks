@@ -39,15 +39,17 @@ in the proof of Stacks 0AGG: the source applies Stacks 0GHL to the diagram `R â‡
 * [Stacks Project, Tag 0AGG](https://stacks.math.columbia.edu/tag/0AGG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inclusion of algebraic spaces into presheaves preserves finite limits -/
 
@@ -250,3 +252,4 @@ def isColimitCofork_of_isColimit_cechCoconeSpace (h : IsColimit (cechCoconeSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

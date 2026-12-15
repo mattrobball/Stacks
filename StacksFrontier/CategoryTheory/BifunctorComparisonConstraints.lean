@@ -60,28 +60,30 @@ target side by `hg`, which in the application is the associativity coherence of 
 [Stacks, Tag 01CD] on complexes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {P : C ⥤ D}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {P : C ⥤ D}
   (A : C × C ⥤ C) (B : D × D ⥤ D) (α : A ⋙ P ⟶ P.prod P ⋙ B)
 
 /-! ### Re-reading a model identification against a further model -/
 
 /-- A composition in the first factor of a bifunctor splits off, with the second factor kept. -/
-private theorem bifunctor_map_comp_left_id_right {C₁ C₂ D₁ : Type*} [Category C₁] [Category C₂]
-    [Category D₁] (B : C₁ × C₂ ⥤ D₁) {P P' P'' : C₁} {Q Q' : C₂} (x : P ⟶ P') (y : P' ⟶ P'')
+private theorem bifunctor_map_comp_left_id_right {C₁ C₂ D₁ : Type*} [CategoryTheory.Category C₁] [CategoryTheory.Category C₂]
+    [CategoryTheory.Category D₁] (B : C₁ × C₂ ⥤ D₁) {P P' P'' : C₁} {Q Q' : C₂} (x : P ⟶ P') (y : P' ⟶ P'')
     (z : Q ⟶ Q') : B.map ((x ≫ y) ×ₘ z) = B.map (x ×ₘ z) ≫ B.map (y ×ₘ 𝟙 Q') := by
   simpa using bifunctor_map_comp_both B x y z (𝟙 Q')
 
 /-- A composition in the second factor of a bifunctor splits off, with the first factor kept. -/
-private theorem bifunctor_map_comp_right_id_left {C₁ C₂ D₁ : Type*} [Category C₁] [Category C₂]
-    [Category D₁] (B : C₁ × C₂ ⥤ D₁) {P P' : C₁} {Q Q' Q'' : C₂} (x : P ⟶ P') (y : Q ⟶ Q')
+private theorem bifunctor_map_comp_right_id_left {C₁ C₂ D₁ : Type*} [CategoryTheory.Category C₁] [CategoryTheory.Category C₂]
+    [CategoryTheory.Category D₁] (B : C₁ × C₂ ⥤ D₁) {P P' : C₁} {Q Q' Q'' : C₂} (x : P ⟶ P') (y : Q ⟶ Q')
     (z : Q' ⟶ Q'') : B.map (x ×ₘ (y ≫ z)) = B.map (x ×ₘ y) ≫ B.map (𝟙 P' ×ₘ z) := by
   simpa using bifunctor_map_comp_both B x (𝟙 P') y z
 
@@ -98,7 +100,7 @@ lemma bifunctor_comparison_model_comp_left {X Y : C} {X' Y' X'' XY XY₂ : D} {X
     (hnat : B.map (t ×ₘ 𝟙 Y') ≫ c₂ = c ≫ s) :
     α.app (X, Y) ≫ B.map ((nX ≫ t) ×ₘ nY) ≫ c₂ = P.map cA ≫ nXY ≫ s := by
   rw [bifunctor_map_comp_left_id_right]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [hnat, reassoc_of% hα]
 
 /-- **A model identification of `α`, composed with a naturality square in the second variable**;
@@ -111,7 +113,7 @@ lemma bifunctor_comparison_model_comp_right {X Y : C} {X' Y' Y'' XY XY₂ : D} {
     (hnat : B.map (𝟙 X' ×ₘ t) ≫ c₂ = c ≫ s) :
     α.app (X, Y) ≫ B.map (nX ×ₘ (nY ≫ t)) ≫ c₂ = P.map cA ≫ nXY ≫ s := by
   rw [bifunctor_map_comp_right_id_left]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [hnat, reassoc_of% hα]
 
 /-! ### The commutativity compatibility -/
@@ -135,7 +137,7 @@ lemma bifunctor_comparison_braiding_of_models {X Y : C} {XY' YX' : C} {X' Y' XY 
     {cA : A.obj (X, Y) ⟶ XY'} {cA' : A.obj (Y, X) ⟶ YX'} {gA : XY' ⟶ YX'}
     {cXY : B.obj (X', Y') ⟶ XY} {cYX : B.obj (Y', X') ⟶ YX} {gB : XY ⟶ YX}
     {nXY : P.obj XY' ⟶ XY} {nYX : P.obj YX' ⟶ YX}
-    (hmono : Mono (B.map (nY ×ₘ nX) ≫ cYX))
+    (hmono : CategoryTheory.Mono (B.map (nY ×ₘ nX) ≫ cYX))
     (hA : sA ≫ cA' = cA ≫ gA)
     (hB : sB ≫ cYX = cXY ≫ gB)
     (hs : B.map (nX ×ₘ nY) ≫ sB = sBP ≫ B.map (nY ×ₘ nX))
@@ -143,9 +145,9 @@ lemma bifunctor_comparison_braiding_of_models {X Y : C} {XY' YX' : C} {X' Y' XY 
     (hY : α.app (Y, X) ≫ B.map (nY ×ₘ nX) ≫ cYX = P.map cA' ≫ nYX)
     (hg : nXY ≫ gB = P.map gA ≫ nYX) :
     P.map sA ≫ α.app (Y, X) = α.app (X, Y) ≫ sBP := by
-  apply (cancel_mono (B.map (nY ×ₘ nX) ≫ cYX)).1
-  simp only [Category.assoc]
-  rw [hY, ← P.map_comp_assoc, hA, P.map_comp, Category.assoc, ← hg, ← reassoc_of% hs, hB,
+  apply (CategoryTheory.cancel_mono (B.map (nY ×ₘ nX) ≫ cYX)).1
+  simp only [CategoryTheory.Category.assoc]
+  rw [hY, ← P.map_comp_assoc, hA, P.map_comp, CategoryTheory.Category.assoc, ← hg, ← reassoc_of% hs, hB,
     reassoc_of% hX]
 
 /-! ### The associativity compatibility -/
@@ -174,7 +176,7 @@ lemma bifunctor_comparison_assoc_of_models {X Y Z : C} {XY' YZ' XYZ' X_YZ' : C}
     {cXYZ : B.obj (XY, Z') ⟶ XYZ} {cX_YZ : B.obj (X', YZ) ⟶ X_YZ} {gB : XYZ ⟶ X_YZ}
     {nXY : P.obj XY' ⟶ XY} {nYZ : P.obj YZ' ⟶ YZ}
     {nXYZ : P.obj XYZ' ⟶ XYZ} {nX_YZ : P.obj X_YZ' ⟶ X_YZ}
-    (hmono : Mono (B.map (nX ×ₘ (B.map (nY ×ₘ nZ) ≫ cYZ)) ≫ cX_YZ))
+    (hmono : CategoryTheory.Mono (B.map (nX ×ₘ (B.map (nY ×ₘ nZ) ≫ cYZ)) ≫ cX_YZ))
     (hA : A.map (cA ×ₘ 𝟙 Z) ≫ cA'' ≫ gA = aA ≫ A.map (𝟙 X ×ₘ cA') ≫ cA''')
     (hB : B.map (cXY ×ₘ 𝟙 Z') ≫ cXYZ ≫ gB = aB ≫ B.map (𝟙 X' ×ₘ cYZ) ≫ cX_YZ)
     (ha : B.map (B.map (nX ×ₘ nY) ×ₘ nZ) ≫ aB =
@@ -198,25 +200,26 @@ lemma bifunctor_comparison_assoc_of_models {X Y Z : C} {XY' YZ' XYZ' X_YZ' : C}
     exact (bifunctor_comparison_naturality A B α cA (𝟙 Z)).symm
   -- The three ways the bifunctor applied to a pair of composites splits, each stated at the
   -- spelling the goal presents.
-  apply (cancel_mono (B.map (nX ×ₘ (B.map (nY ×ₘ nZ) ≫ cYZ)) ≫ cX_YZ)).1
-  simp only [Category.assoc]
+  apply (CategoryTheory.cancel_mono (B.map (nX ×ₘ (B.map (nY ×ₘ nZ) ≫ cYZ)) ≫ cX_YZ)).1
+  simp only [CategoryTheory.Category.assoc]
   -- The right-hand side, down to `P.map aA ≫ P.map (A.map (𝟙 X ×ₘ cA')) ≫ P.map cA''' ≫ nX_YZ`.
   rw [← reassoc_of% (bifunctor_map_comp_right B nX (α.app (Y, Z))
         (B.map (nY ×ₘ nZ) ≫ cYZ)), hYZ, bifunctor_map_comp_right B nX (P.map cA') nYZ]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [reassoc_of% hnatX, hX_YZ]
   -- The left-hand side, down to the same thing.
   rw [bifunctor_map_comp_right_id_left]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [← reassoc_of% ha, ← hB, ← reassoc_of% (bifunctor_map_comp_left_id_right B _ cXY nZ),
     ← reassoc_of% (bifunctor_map_comp_left B (α.app (X, Y)) _ nZ), hXY,
     bifunctor_map_comp_left B (P.map cA) nXY nZ]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [reassoc_of% hnatZ, reassoc_of% hXYZ, hg, ← P.map_comp_assoc, ← P.map_comp_assoc,
     ← P.map_comp_assoc, ← P.map_comp_assoc]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [hA]
 
 end CategoryTheory
 
 end
+end Stacks

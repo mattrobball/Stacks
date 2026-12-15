@@ -102,26 +102,26 @@ universe u v w d
 namespace AlgebraicGeometry.RingedSite
 
 /-- The unbounded derived category of sheaves of modules on a ringed site. -/
-abbrev DerivedModules (X : RingedSite.{u, v, w})
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.DerivedModules (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
     [HasSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    [HasDerivedCategory.{d} (Modules.{u, v, w} X)] :=
-  DerivedCategory (Modules.{u, v, w} X)
+    [HasDerivedCategory.{d} (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)] :=
+  DerivedCategory (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
 
 end AlgebraicGeometry.RingedSite
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.RingedSite
+open _root_.AlgebraicGeometry.RingedSite
 
 variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (Modules.{u, v, w} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -141,16 +141,16 @@ compatibly with the canonical natural map to the total tensor product for
 arbitrary representatives, and each partial functor is exact. -/
 structure DerivedTensorProduct where
   /-- The derived tensor bifunctor. -/
-  tensor : DerivedModules.{u, v, w, d} X ⥤ DerivedModules.{u, v, w, d} X ⥤
-    DerivedModules.{u, v, w, d} X
+  tensor : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X ⥤ AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X ⥤
+    AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X
   /-- K-flat representatives compute the derived tensor product. -/
-  comparison (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+  comparison (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
       (hK : IsKFlat X.O K) (hL : IsKFlat X.O L) :
     (tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj K |>.obj L)
   /-- The K-flat comparison is natural in both complexes. -/
   comparison_naturality
-      {K K' L L' : CochainComplex (Modules.{u, v, w} X) ℤ}
+      {K K' L L' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
       (f : K ⟶ K') (g : L ⟶ L')
       (hK : IsKFlat X.O K) (hK' : IsKFlat X.O K')
       (hL : IsKFlat X.O L) (hL' : IsKFlat X.O L') :
@@ -162,13 +162,13 @@ structure DerivedTensorProduct where
           (HomologicalComplex.mapBifunctorMap f g
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))
   /-- A K-flat right factor computes the tensor product with any left complex. -/
-  comparisonRight (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+  comparisonRight (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
       (hL : IsKFlat X.O L) :
     (tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj K |>.obj L)
   /-- The right K-flat comparison is natural without flatness on the left. -/
   comparisonRight_naturality
-      {K K' L L' : CochainComplex (Modules.{u, v, w} X) ℤ}
+      {K K' L L' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
       (f : K ⟶ K') (g : L ⟶ L')
       (hL : IsKFlat X.O L) (hL' : IsKFlat X.O L') :
     (tensor.map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj L) ≫
@@ -180,17 +180,17 @@ structure DerivedTensorProduct where
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))
   /-- On two K-flat complexes the right comparison is the existing comparison. -/
   comparisonRight_eq_comparison
-      (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+      (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
       (hK : IsKFlat X.O K) (hL : IsKFlat X.O L) :
     comparisonRight K L hL = comparison K L hK hL
   /-- A K-flat left factor computes the tensor product with any right complex. -/
-  comparisonLeft (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+  comparisonLeft (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
       (hK : IsKFlat X.O K) :
     (tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj K |>.obj L)
   /-- The left K-flat comparison is natural without flatness on the right. -/
   comparisonLeft_naturality
-      {K K' L L' : CochainComplex (Modules.{u, v, w} X) ℤ}
+      {K K' L L' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
       (f : K ⟶ K') (g : L ⟶ L')
       (hK : IsKFlat X.O K) (hK' : IsKFlat X.O K') :
     (tensor.map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj L) ≫
@@ -202,18 +202,18 @@ structure DerivedTensorProduct where
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))
   /-- On two K-flat complexes the left comparison is the existing comparison. -/
   comparisonLeft_eq_comparison
-      (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+      (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
       (hK : IsKFlat X.O K) (hL : IsKFlat X.O L) :
     comparisonLeft K L hK = comparison K L hK hL
   /-- The canonical map from derived tensor to ordinary total tensor, for
   arbitrary complexes. It is induced by K-flat resolution augmentations. -/
-  toTensor (K L : CochainComplex (Modules.{u, v, w} X) ℤ) :
+  toTensor (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) :
     (tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ⟶
       DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj K |>.obj L)
   /-- The derived-to-ordinary comparison is natural in both complexes,
   without a K-flatness hypothesis. -/
   toTensor_naturality
-      {K K' L L' : CochainComplex (Modules.{u, v, w} X) ℤ}
+      {K K' L L' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
       (f : K ⟶ K') (g : L ⟶ L') :
     (tensor.map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj L) ≫
         (tensor.obj (DerivedCategory.Q.obj K')).map (DerivedCategory.Q.map g) ≫
@@ -225,13 +225,13 @@ structure DerivedTensorProduct where
   /-- If the right factor is K-flat, the canonical map is the right K-flat
   comparison isomorphism. -/
   toTensor_eq_comparisonRight
-      (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+      (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
       (hL : IsKFlat X.O L) :
     toTensor K L = (comparisonRight K L hL).hom
   /-- If the left factor is K-flat, the canonical map is the left K-flat
   comparison isomorphism. -/
   toTensor_eq_comparisonLeft
-      (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+      (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
       (hK : IsKFlat X.O K) :
     toTensor K L = (comparisonLeft K L hK).hom
   /-- **The derived tensor product commutes with the shifts in both variables**, with Mathlib's
@@ -266,13 +266,13 @@ the projection is then definitionally transparent, which is what lets the `exact
 above — whose type is now spelled through `commShift₂` — continue to be used at this spelling.
 It is not registered as an instance: Mathlib's `CategoryTheory.Functor.CommShift₂.commShiftFlipObj`
 instance already produces it from `commShift₂`. -/
-abbrev commShift_left (L : DerivedModules.{u, v, w, d} X) :
+abbrev commShift_left (L : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) :
     (T.tensor.flip.obj L).CommShift ℤ :=
   T.commShift₂.commShiftFlipObj L
 
 /-- **Fixing the left argument gives a shift-compatible functor.** This is the `commShiftObj`
 half of the two-variable coherence `commShift₂`, and the mirror of `commShift_left`. -/
-abbrev commShift_right (K : DerivedModules.{u, v, w, d} X) :
+abbrev commShift_right (K : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) :
     (T.tensor.obj K).CommShift ℤ :=
   T.commShift₂.commShiftObj K
 
@@ -287,7 +287,7 @@ variable {X} (T : DerivedTensorProduct.{u, v, w, d} X)
 
 /-- On two K-flat complexes the canonical map is the two-sided comparison. -/
 theorem toTensor_eq_comparison
-    (K L : CochainComplex (Modules.{u, v, w} X) ℤ)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
     (hK : IsKFlat X.O K) (hL : IsKFlat X.O L) :
     T.toTensor K L = (T.comparison K L hK hL).hom := by
   rw [T.toTensor_eq_comparisonRight K L hL,
@@ -296,7 +296,7 @@ theorem toTensor_eq_comparison
 /-- The canonical comparison intertwines augmentations with the ordinary
 total tensor of those augmentations. -/
 theorem toTensor_comp_augmentations
-    {P Q K L : CochainComplex (Modules.{u, v, w} X) ℤ}
+    {P Q K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
     (p : P ⟶ K) (q : Q ⟶ L)
     (hP : IsKFlat X.O P) (hQ : IsKFlat X.O Q) :
     (T.tensor.map (DerivedCategory.Q.map p)).app (DerivedCategory.Q.obj Q) ≫
@@ -311,7 +311,7 @@ theorem toTensor_comp_augmentations
 /-- Any pair of K-flat resolutions computes the canonical derived-to-ordinary
 map. Thus naturality and the K-flat normalization determine its value. -/
 theorem toTensor_eq_of_resolutions
-    {P Q K L : CochainComplex (Modules.{u, v, w} X) ℤ}
+    {P Q K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
     (p : P ⟶ K) (q : Q ⟶ L) [QuasiIso p] [QuasiIso q]
     (hP : IsKFlat X.O P) (hQ : IsKFlat X.O Q) :
     T.toTensor K L =
@@ -327,7 +327,7 @@ theorem toTensor_eq_of_resolutions
 an augmentation of the arbitrary left complex. In particular this applies
 to every K-flat resolution of that complex. -/
 theorem comparisonRight_comp_augmentation
-    {P K L : CochainComplex (Modules.{u, v, w} X) ℤ}
+    {P K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
     (p : P ⟶ K) (hP : IsKFlat X.O P) (hL : IsKFlat X.O L) :
     (T.tensor.map (DerivedCategory.Q.map p)).app (DerivedCategory.Q.obj L) ≫
         (T.comparisonRight K L hL).hom =
@@ -335,7 +335,7 @@ theorem comparisonRight_comp_augmentation
         DerivedCategory.Q.map
           (HomologicalComplex.mapBifunctorMap p (𝟙 L)
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) := by
-  simpa only [(DerivedCategory.Q (C := Modules.{u, v, w} X)).map_id L,
+  simpa only [(DerivedCategory.Q (C := AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)).map_id L,
     (T.tensor.obj (DerivedCategory.Q.obj K)).map_id (DerivedCategory.Q.obj L),
     Category.id_comp,
     T.comparisonRight_eq_comparison P L hP hL] using
@@ -344,7 +344,7 @@ theorem comparisonRight_comp_augmentation
 /-- The left K-flat comparison agrees with the two-sided comparison along
 an augmentation of the arbitrary right complex. -/
 theorem comparisonLeft_comp_augmentation
-    {K P L : CochainComplex (Modules.{u, v, w} X) ℤ}
+    {K P L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
     (p : P ⟶ L) (hK : IsKFlat X.O K) (hP : IsKFlat X.O P) :
     (T.tensor.obj (DerivedCategory.Q.obj K)).map (DerivedCategory.Q.map p) ≫
         (T.comparisonLeft K L hK).hom =
@@ -352,7 +352,7 @@ theorem comparisonLeft_comp_augmentation
         DerivedCategory.Q.map
           (HomologicalComplex.mapBifunctorMap (𝟙 K) p
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) := by
-  simpa only [(DerivedCategory.Q (C := Modules.{u, v, w} X)).map_id K,
+  simpa only [(DerivedCategory.Q (C := AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)).map_id K,
     T.tensor.map_id (DerivedCategory.Q.obj K), NatTrans.id_app, Category.id_comp,
     T.comparisonLeft_eq_comparison K P hK hP] using
     T.comparisonLeft_naturality (𝟙 K) p hK hK
@@ -360,7 +360,7 @@ theorem comparisonLeft_comp_augmentation
 /-- A K-flat resolution of the left factor determines the right K-flat
 comparison, including its normalization, from the two-sided comparison. -/
 theorem comparisonRight_eq_of_resolution
-    {P K L : CochainComplex (Modules.{u, v, w} X) ℤ}
+    {P K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
     (p : P ⟶ K) [QuasiIso p]
     (hP : IsKFlat X.O P) (hL : IsKFlat X.O L) :
     (T.comparisonRight K L hL).hom =
@@ -374,7 +374,7 @@ theorem comparisonRight_eq_of_resolution
 /-- A K-flat resolution of the right factor determines the left K-flat
 comparison from the two-sided comparison and the augmentation. -/
 theorem comparisonLeft_eq_of_resolution
-    {K P L : CochainComplex (Modules.{u, v, w} X) ℤ}
+    {K P L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ}
     (p : P ⟶ L) [QuasiIso p]
     (hK : IsKFlat X.O K) (hP : IsKFlat X.O P) :
     (T.comparisonLeft K L hK).hom =
@@ -390,10 +390,10 @@ section Unit
 variable {Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (Modules.{u, v, w} Y)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules.{u, v, w} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
@@ -406,11 +406,11 @@ comparison `comparisonRight`, which asks flatness of the right factor only, then
 `Q K ⊗^L_O O[0]` as `Q Tot(K ⊗_O O[0])`; and that is `Q K` by the ordinary unit law
 `Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections`. -/
 def unitIso (T : DerivedTensorProduct.{u, v, w, d} Y)
-    (E : DerivedModules.{u, v, w, d} Y) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Y) :
     (T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (Modules.{u, v, w} Y) 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) 0).obj
           (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) ≅ E :=
-  let U := (HomologicalComplex.single (Modules.{u, v, w} Y) (ComplexShape.up ℤ) 0).obj
+  let U := (HomologicalComplex.single (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) (ComplexShape.up ℤ) 0).obj
     (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
   let K := DerivedCategory.Q.objPreimage E
   let eK : DerivedCategory.Q.obj K ≅ E := DerivedCategory.Q.objObjPreimageIso E

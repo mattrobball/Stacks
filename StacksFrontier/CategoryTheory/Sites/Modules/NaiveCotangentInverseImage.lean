@@ -303,7 +303,7 @@ private theorem homEquiv_variableSheaf_comp_pushforward_of_comp
   refine Eq.trans (congrArg (f.adj.homEquiv _ _) hv) ?_
   refine ((Adjunction.homEquiv_unit f.adj _ _ _).trans (f.adj.unit.naturality _).symm).trans ?_
   exact (Category.assoc _ _ _).trans (congrArg (variableSheaf K A B ≫ ·)
-    ((congrArg (_ ≫ ·) (f.ringAdjunction_unit_forget Y).symm).trans
+    ((congrArg (_ ≫ ·) ((CategoryTheory.MorphismOfTopoi.ringAdjunction_unit_forget f Y)).symm).trans
       ((sheafCompose K (forget CommRingCat.{w'})).map_comp _ _).symm))
 
 /-- A morphism `g` out of `(f⁻¹A)[f⁻¹B]` which is compatible with the coefficients and the
@@ -425,7 +425,7 @@ section NaiveCotangentZero
 
 universe uu vv ww
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
 open Stacks.Sites.Conormal (tensorDifferentialsIso)
 
 variable {C : Type uu} [Category.{vv} C] (J : GrothendieckTopology C)
@@ -522,7 +522,7 @@ section InverseImageNaiveCotangentZero
 
 universe u v w u' v' w'
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.ToposPushforward
 

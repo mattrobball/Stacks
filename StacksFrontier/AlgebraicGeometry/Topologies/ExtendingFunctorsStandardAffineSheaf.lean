@@ -53,21 +53,23 @@ and the same underlying morphisms; only the categories the arrows live in differ
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The underlying cone of schemes of a limit cone in `Sch/S` -/
 
 /-- The underlying cone of schemes of a limit cone in `Sch/S` of connected shape is a limit
 cone. -/
-noncomputable def isLimitMapConeForget {J : Type*} [Category J] [IsConnected J]
+noncomputable def isLimitMapConeForget {J : Type*} [Category J] [CategoryTheory.IsConnected J]
     {D : J ⥤ Over S} {c : Cone D} (hc : IsLimit c) :
     IsLimit ((Over.forget S).mapCone c) :=
   isLimitOfPreserves (Over.forget S) hc
@@ -181,3 +183,4 @@ theorem isSheafFor_extension_of_isSheafFor (hP1 : HasAffineOpens P)
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

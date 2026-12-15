@@ -67,9 +67,10 @@ sides of the equivalence, and the scalar equivalence of Stacks 0E1W pins the `UL
 * [Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Prod Opposite
+open _root_.CategoryTheory CategoryTheory.Prod Opposite
 
 universe u v w
 
@@ -313,3 +314,4 @@ theorem isIso_derivedTensorHomDiagonalOverRing
 end Dualizing
 
 end
+end Stacks

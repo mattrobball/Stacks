@@ -32,7 +32,8 @@ ideal whose image under a local homomorphism is the unit ideal is the unit ideal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -114,3 +115,4 @@ theorem fittingIdeal_stalk_eq_top_of_mem_smoothLocus (X : Over (Spec (.of k)))
   exact eq_top_of_map_eq_top_of_isLocalHom (P.specialMap.stalkMap x).hom hF5
 
 end Deformation.Examples.Smoothing
+end Stacks

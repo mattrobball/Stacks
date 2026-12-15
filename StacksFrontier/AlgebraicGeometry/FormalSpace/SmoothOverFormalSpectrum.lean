@@ -37,13 +37,15 @@ on the target; a chart of `T` itself is étale over `T`, so the chart morphism i
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Smooth
 
@@ -57,8 +59,8 @@ abbrev HasSmoothStagePullbacks (D : QuotientSystem B S hS A) {X : FppfSheaf B S 
   ∀ J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I },
     ∃ (J' : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) (_ : J'.val ≤ J.val)
       (Y : BigFppfOver B S hS) (q : Y ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage J'))
-      (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Y ⟶ X),
-      IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) g
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Y ⟶ X),
+      IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) g
         (formalSpectrumInclusion D (OrderDual.toDual J')) ∧
       AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map q)
 
@@ -69,21 +71,21 @@ private theorem exists_isPullback_smooth_of_factorsThroughStage
     (hg : HasSmoothStagePullbacks B S hS D g)
     (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (U : BigFppfOver B S hS) (t : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
-    (ha : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t ≫
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
+    (ha : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t ≫
       formalSpectrumInclusion D (OrderDual.toDual I) = a) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X),
-      IsPullback q ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) g a ∧
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X),
+      IsPullback q ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) g a ∧
       AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map p) := by
   subst ha
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let _ : PreservesLimitsOfShape WalkingCospan F :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   obtain ⟨J', hJ', Y, qY, pY, hpb, hsm⟩ := hg I
   have hw := colimit.w (formalSpectrumDiagram D) (homOfLE hJ' : OrderDual.toDual I ⟶ _)
   let t' := t ≫ (BigAffineFppf.inclusion B S hS).map (D.transition hJ')
-  refine ⟨pullback qY t', pullback.snd _ _, F.map (pullback.fst qY t') ≫ pY, ?_, ?_⟩
+  refine ⟨Limits.pullback qY t', pullback.snd _ _, F.map (pullback.fst qY t') ≫ pY, ?_, ?_⟩
   · have H := ((IsPullback.of_hasPullback qY t').map F).paste_horiz hpb
     have e := (congrArg (fun z => F.map t ≫ z) hw).symm.trans
       ((Category.assoc _ _ _).symm.trans (congrArg (fun z => z ≫ _) (F.map_comp _ _).symm))
@@ -103,7 +105,7 @@ private theorem exists_isPullback_smooth_of_compactSpace
       IsPullback q ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map p) g ξ ∧
       AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map p) := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let ε := Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
+  let ε := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨I, t, ht⟩ :=
     exists_factorsThroughStage_of_compactSpace hA.1 D U hU (ε.inv.app U ≫ ξ)
   obtain ⟨V, p, c, hpb, hp⟩ :=
@@ -117,9 +119,9 @@ private theorem exists_isPullback_smooth_of_compactSpace
 theorem smooth_map_pullback_snd_of_isPullback
     {P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {T U' Ti V : BigFppfOver B S hS}
     {ξ : uliftYoneda.{u + 1}.obj T ⟶ P} {a : Q ⟶ P}
-    (φ : uliftYoneda.{u + 1}.obj U' ⟶ pullback ξ a)
+    (φ : uliftYoneda.{u + 1}.obj U' ⟶ Limits.pullback ξ a)
     (hφ : MorphismProperty.relative uliftYoneda.{u + 1}
-      (MorphismProperty.inverseImage (@Etale) (BigFppfOver.toScheme B S hS)) φ)
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale) (BigFppfOver.toScheme B S hS)) φ)
     (h₀ : U' ⟶ T) (hh₀ : uliftYoneda.{u + 1}.map h₀ = φ ≫ pullback.fst ξ a) (ai : Ti ⟶ T)
     (p : V ⟶ Ti) (c' : uliftYoneda.{u + 1}.obj V ⟶ Q)
     (hpbP : IsPullback c' (uliftYoneda.{u + 1}.map p) a (uliftYoneda.{u + 1}.map ai ≫ ξ))
@@ -127,7 +129,7 @@ theorem smooth_map_pullback_snd_of_isPullback
     AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (pullback.snd h₀ ai)) := by
   let Y := uliftYoneda.{u + 1} (C := BigFppfOver B S hS)
   let Sch := BigFppfOver.toScheme B S hS
-  obtain ⟨gm, hgm₁, hgm₂⟩ : ∃ gm : Y.obj V ⟶ pullback ξ a,
+  obtain ⟨gm, hgm₁, hgm₂⟩ : ∃ gm : Y.obj V ⟶ Limits.pullback ξ a,
       gm ≫ pullback.fst ξ a = Y.map p ≫ Y.map ai ∧ gm ≫ pullback.snd ξ a = c' :=
     ⟨pullback.lift (Y.map p ≫ Y.map ai) c' ((Category.assoc _ _ _).trans hpbP.w.symm),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -137,7 +139,7 @@ theorem smooth_map_pullback_snd_of_isPullback
       Y.map (pullback.snd h₀ ai) ≫ Y.map ai ≫ ξ := by
     rw [Category.assoc, Category.assoc, ← pullback.condition, ← Category.assoc φ, ← hh₀,
       ← Category.assoc, ← Category.assoc, ← Y.map_comp, ← Y.map_comp, pullback.condition]
-  obtain ⟨q, hq⟩ : ∃ q : pullback h₀ ai ⟶ V, Y.map q = hpbP.lift _ _ hcond :=
+  obtain ⟨q, hq⟩ : ∃ q : Limits.pullback h₀ ai ⟶ V, Y.map q = hpbP.lift _ _ hcond :=
     ⟨Y.preimage _, Y.map_preimage _⟩
   have hqp : Y.map q ≫ Y.map p = Y.map (pullback.snd h₀ ai) :=
     hq ▸ hpbP.lift_snd _ _ hcond
@@ -150,7 +152,7 @@ theorem smooth_map_pullback_snd_of_isPullback
     · rw [Category.assoc, hgm₁, ← Category.assoc, hqp, Category.assoc, ← hh₀,
         ← Y.map_comp, ← Y.map_comp, pullback.condition]
     · rw [Category.assoc, hgm₂, hq, Category.assoc, hpbP.lift_fst]
-  have hqe : Etale (Sch.map q) :=
+  have hqe : AlgebraicGeometry.Etale (Sch.map q) :=
     hφ.property gm (Y.map (pullback.fst h₀ ai)) q (IsPullback.of_right hs hcomm ht).flip
   have hqp' : q ≫ p = pullback.snd h₀ ai := Y.map_injective (by rw [Y.map_comp, hqp])
   rw [← hqp', Sch.map_comp]
@@ -162,9 +164,9 @@ theorem smooth_pullback_snd_affineCover_of_hasSmoothStagePullbacks
     {X : FppfSheaf B S hS} (g : X ⟶ formalSpectrum D)
     (hg : HasSmoothStagePullbacks B S hS D g) (T : BigFppfOver B S hS)
     (ξ : uliftYoneda.{u + 1}.obj T ⟶ (formalSpectrum D).obj) {U' : BigFppfOver B S hS}
-    (φ : uliftYoneda.{u + 1}.obj U' ⟶ pullback ξ g.hom)
+    (φ : uliftYoneda.{u + 1}.obj U' ⟶ Limits.pullback ξ g.hom)
     (hφ : MorphismProperty.relative uliftYoneda.{u + 1}
-      (MorphismProperty.inverseImage (@Etale) (BigFppfOver.toScheme B S hS)) φ)
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale) (BigFppfOver.toScheme B S hS)) φ)
     (h₀ : U' ⟶ T) (hh₀ : uliftYoneda.{u + 1}.map h₀ = φ ≫ pullback.fst ξ g.hom)
     (i : ((BigFppfOver.toScheme B S hS).obj T).affineCover.I₀) :
     AlgebraicGeometry.Smooth (pullback.snd ((BigFppfOver.toScheme B S hS).map h₀)
@@ -225,10 +227,10 @@ theorem hasPropertyULift_isSmoothULift_of_stage_pullbacks
     ⟨Y.preimage _, Y.map_preimage _⟩
   obtain ⟨b₀, rfl⟩ : ∃ b₀ : V' ⟶ T, Y.map b₀ = b := ⟨Y.preimage b, Y.map_preimage b⟩
   have hsm₀ : AlgebraicGeometry.Smooth (Sch.map h₀) := by
-    have : IsZariskiLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth.{u})
+    have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth.{u})
         (Q := RingHom.Smooth)
-    exact IsZariskiLocalAtTarget.of_openCover (P := @AlgebraicGeometry.Smooth.{u})
+    exact AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := @AlgebraicGeometry.Smooth.{u})
       (Sch.obj T).affineCover fun i ↦
         smooth_pullback_snd_affineCover_of_hasSmoothStagePullbacks B S hS hA D g hg T ξ φ hφ h₀
           hh₀ i
@@ -241,3 +243,4 @@ theorem hasPropertyULift_isSmoothULift_of_stage_pullbacks
 end Smooth
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

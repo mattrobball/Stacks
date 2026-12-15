@@ -50,9 +50,10 @@ component formula are folded into one `B.map` by functoriality, and the transpos
 `B.map θ ≫ adjB.counit.app Z` is `θ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
 
@@ -75,6 +76,7 @@ theorem map_comp_eq_comp_of_chain {A' B' : Type*} [Category* A'] [Category* B'] 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₁' C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₁'] [Category* C₂]
   {Ef : C₀ ⥤ C₁'} {Ei : C₁' ⥤ C₀} {B : C₁' ⥤ C₂} {V : C₂ ⥤ C₁'}
@@ -275,3 +277,4 @@ theorem eq_comp_of_transpose_chain
 end CategoryTheory.Adjunction
 
 end
+end Stacks

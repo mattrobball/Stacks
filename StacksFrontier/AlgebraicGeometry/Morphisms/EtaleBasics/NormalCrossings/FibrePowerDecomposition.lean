@@ -50,9 +50,10 @@ of the lift already agree as morphisms, so the factorisation through the diagona
 * [Stacks Project, Tag 0C4I](https://stacks.math.columbia.edu/tag/0C4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -101,18 +102,18 @@ product of `f : P ⟶ S` and `g : Q ⟶ S` is a fibre product of `U` and `V` ove
 with the first projections. -/
 public theorem exists_iso_pullback_preimage_inf (f : P ⟶ S) (g : Q ⟶ S) (U : P.Opens)
     (V : Q.Opens) :
-    ∃ e : (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V : (pullback f g).Opens).toScheme ≅
-        pullback (U.ι ≫ f) (V.ι ≫ g),
+    ∃ e : (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V : (Limits.pullback f g).Opens).toScheme ≅
+        Limits.pullback (U.ι ≫ f) (V.ι ≫ g),
       e.hom ≫ pullback.fst (U.ι ≫ f) (V.ι ≫ g) ≫ U.ι =
-        (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V : (pullback f g).Opens).ι ≫
+        (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V : (Limits.pullback f g).Opens).ι ≫
           pullback.fst f g := by
-  obtain ⟨m, hm⟩ : ∃ m : pullback (U.ι ≫ f) (V.ι ≫ g) ⟶ pullback f g,
+  obtain ⟨m, hm⟩ : ∃ m : Limits.pullback (U.ι ≫ f) (V.ι ≫ g) ⟶ Limits.pullback f g,
       m = pullback.map (U.ι ≫ f) (V.ι ≫ g) f g U.ι V.ι (𝟙 S) (by simp) (by simp) := ⟨_, rfl⟩
   have : IsOpenImmersion m := hm ▸ inferInstance
   have hmfst : m ≫ pullback.fst f g = pullback.fst (U.ι ≫ f) (V.ι ≫ g) ≫ U.ι := by
     rw [hm]; exact pullback.lift_fst _ _ _
   have hrange : Set.range m =
-      Set.range (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V : (pullback f g).Opens).ι := by
+      Set.range (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V : (Limits.pullback f g).Opens).ι := by
     rw [hm, Scheme.Pullback.range_map, Scheme.Opens.range_ι]
     simp [Scheme.Opens.range_ι]
   refine ⟨(IsOpenImmersion.isoOfRangeEq m _ hrange).symm, ?_⟩
@@ -125,7 +126,7 @@ public theorem exists_iso_pullback_of_iso_subscheme {Z₁ Z₂ : Scheme.{u}} {a 
     {b : Z₂ ⟶ S} {I J : S.IdealSheafData} (eI : Z₁ ≅ I.subscheme)
     (hI : eI.hom ≫ I.subschemeι = a) (eJ : Z₂ ≅ J.subscheme)
     (hJ : eJ.hom ≫ J.subschemeι = b) :
-    ∃ e : pullback a b ≅ (I ⊔ J).subscheme,
+    ∃ e : Limits.pullback a b ≅ (I ⊔ J).subscheme,
       e.hom ≫ (I ⊔ J).subschemeι = pullback.fst a b ≫ a := by
   have hpb : IsPullback (Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J) ≫ eI.inv)
       (Scheme.IdealSheafData.inclusion (le_sup_right : J ≤ I ⊔ J) ≫ eJ.inv) a b :=
@@ -139,7 +140,7 @@ public theorem exists_iso_pullback_of_iso_subscheme {Z₁ Z₂ : Scheme.{u}} {a 
 /-- The fibre product over `S` of the closed subschemes cut out by `I` and `J` is the closed
 subscheme cut out by `I ⊔ J`. -/
 public theorem exists_iso_pullback_subschemeι_sup (I J : S.IdealSheafData) :
-    ∃ e : pullback I.subschemeι J.subschemeι ≅ (I ⊔ J).subscheme,
+    ∃ e : Limits.pullback I.subschemeι J.subschemeι ≅ (I ⊔ J).subscheme,
       e.hom ≫ (I ⊔ J).subschemeι = pullback.fst _ _ ≫ I.subschemeι :=
   exists_iso_pullback_of_iso_subscheme (Iso.refl _) (by simp) (Iso.refl _) (by simp)
 
@@ -250,7 +251,7 @@ public theorem fibrePowerTupleOpens_subset_distinctLocus
     ↑(fibrePowerTupleOpens ν ε n t) ⊆ fibrePowerDistinctLocus ν n := by
   intro z hz k l hne hmem
   obtain ⟨w, hw⟩ := hmem
-  have key : ∀ (p : pullback ν ν ⟶ Y) (m : Fin n), fibrePowerPair ν n k l ≫ p =
+  have key : ∀ (p : Limits.pullback ν ν ⟶ Y) (m : Fin n), fibrePowerPair ν n k l ≫ p =
       fibrePowerLeg ν n m → pullback.diagonal ν ≫ p = 𝟙 Y → (fibrePowerLeg ν n m).base z = w := by
     intro p m h₁ h₂
     have e : (fibrePowerPair ν n k l ≫ p) z = (pullback.diagonal ν ≫ p) w := by
@@ -305,3 +306,4 @@ end FibrePower
 end AlgebraicGeometry
 
 end
+end Stacks

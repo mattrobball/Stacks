@@ -60,16 +60,18 @@ square formed by the two Yoneda representations, which is a square of étale cha
 * [Stacks Project, Tag 04R1](https://stacks.math.columbia.edu/tag/04R1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The equivalence of conditions (1) and (2) -/
@@ -90,17 +92,17 @@ theorem holdsOnEveryEtaleChart_of_surjectiveChart
   intro U' V' a' b' h' ha' hb' hab'
   have hw : yoneda.map (ha'.rep.fst' a) ≫ a' = yoneda.map (ha'.rep.snd a) ≫ a :=
     (ha'.rep.isPullback' a).w
-  have hu₀ : Etale (T.map (ha'.rep.snd a)) :=
+  have hu₀ : AlgebraicGeometry.Etale (T.map (ha'.rep.snd a)) :=
     ha'.property a (yoneda.map (ha'.rep.fst' a)) (ha'.rep.snd a) (ha'.rep.isPullback' a)
-  have hu : Etale (T.map (ha'.rep.fst' a)) :=
+  have hu : AlgebraicGeometry.Etale (T.map (ha'.rep.fst' a)) :=
     ha.property a' (yoneda.map (ha'.rep.snd a)) (ha'.rep.fst' a)
       (ha'.rep.isPullback' a).flip
-  have huSurj : Surjective (T.map (ha'.rep.fst' a)) :=
+  have huSurj : AlgebraicGeometry.Surjective (T.map (ha'.rep.fst' a)) :=
     haSurj.property a' (yoneda.map (ha'.rep.snd a)) (ha'.rep.fst' a)
       (ha'.rep.isPullback' a).flip
-  have hv₀ : Etale (T.map (hb.rep.snd b')) :=
+  have hv₀ : AlgebraicGeometry.Etale (T.map (hb.rep.snd b')) :=
     hb.property b' (yoneda.map (hb.rep.fst' b')) (hb.rep.snd b') (hb.rep.isPullback' b')
-  have hv : Etale (T.map (hb.rep.fst' b')) :=
+  have hv : AlgebraicGeometry.Etale (T.map (hb.rep.fst' b')) :=
     hb'.property b (yoneda.map (hb.rep.snd b')) (hb.rep.fst' b')
       (hb.rep.isPullback' b').flip
   have hcompat : yoneda.map (ha'.rep.snd a ≫ h) ≫ b =
@@ -140,3 +142,4 @@ theorem map_of_holdsOnEveryEtaleChart_of_representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -226,8 +226,8 @@ def homologyDerivedPullbackOverRingIso (i : ℤ)
           (SheafOfModules.{u} (pushforwardRing f.base X.ringCatSheaf)) i).obj M) :=
   (DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).mapIso
       ((derivedPullbackOverRingIsoMapDerivedCategory.{w} f).app M).symm ≪≫
-    ((RingedSpaceModuleAdjunction.modulePullback
-      (toPushforwardStructureSpace f)).mapDerivedCategoryCompHomologyFunctorIso i).app M
+    ((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (RingedSpaceModuleAdjunction.modulePullback
+      (toPushforwardStructureSpace f)) i)).app M
 
 /-- **`Lg^*` carries `D_QCoh(f_* 𝒪_X)` into `D_QCoh(𝒪_X)`.**  Let `f` be affine and let `M` have
 quasi-coherent cohomology sheaves over `f_* 𝒪_X`.  Then the cohomology sheaves of `Lg^* M` are

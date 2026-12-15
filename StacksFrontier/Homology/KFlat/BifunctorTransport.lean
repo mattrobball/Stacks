@@ -72,11 +72,13 @@ caller has the isomorphism degreewise.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 universe v v' u u'
 
@@ -114,7 +116,7 @@ abbrev transportComplexIso (K : CochainComplex A ℤ) (L : CochainComplex B ℤ)
       HomologicalComplex.mapBifunctor
         ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
         ((G₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) F' (ComplexShape.up ℤ) :=
-  Functor.mapBifunctorTotalIso F F' G₁ G₂ G₃ ε (ComplexShape.up ℤ) (ComplexShape.up ℤ)
+  CategoryTheory.Functor.mapBifunctorTotalIso F F' G₁ G₂ G₃ ε (ComplexShape.up ℤ) (ComplexShape.up ℤ)
     (ComplexShape.up ℤ) hε₁ hε₂ K L
 
 /-- Naturality of `transportComplexIso` in the second complex. -/
@@ -127,7 +129,7 @@ lemma transportComplexIso_naturality_right (K : CochainComplex A ℤ)
         HomologicalComplex.mapBifunctorMap
           (𝟙 ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
           ((G₂.mapHomologicalComplex (ComplexShape.up ℤ)).map g) F' (ComplexShape.up ℤ) := by
-  have h := Functor.mapBifunctorTotalIso_hom_naturality F F' G₁ G₂ G₃ ε
+  have h := CategoryTheory.Functor.mapBifunctorTotalIso_hom_naturality F F' G₁ G₂ G₃ ε
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (c := ComplexShape.up ℤ) hε₁ hε₂
     K K L L' (𝟙 K) g
   simpa only [CategoryTheory.Functor.map_id] using h
@@ -143,7 +145,7 @@ lemma transportComplexIso_naturality_left {K K' : CochainComplex A ℤ} (f : K �
           ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).map f)
           (𝟙 ((G₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) F'
           (ComplexShape.up ℤ) := by
-  have h := Functor.mapBifunctorTotalIso_hom_naturality F F' G₁ G₂ G₃ ε
+  have h := CategoryTheory.Functor.mapBifunctorTotalIso_hom_naturality F F' G₁ G₂ G₃ ε
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (c := ComplexShape.up ℤ) hε₁ hε₂
     K K' L L f (𝟙 L)
   simpa only [CategoryTheory.Functor.map_id] using h
@@ -395,3 +397,4 @@ end Derived
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

@@ -47,7 +47,7 @@ theorem quasiIso_deRhamComplexMap_of_isPushout [Algebra ℚ A'] (hpush : IsPusho
     letI : Algebra A' T := j₂.hom.toAlgebra
     haveI : IsScalarTower A' R T := IsScalarTower.of_algebraMap_eq fun x =>
       (congrArg (fun φ : A' ⟶ T => φ x) hj₂).symm
-    QuasiIso (deRhamComplexMap A' R T) := by
+    QuasiIso (KaehlerDifferential.deRhamComplexMap A' R T) := by
   subst hj hj₂
   let := a.hom.toAlgebra
   let : Algebra R T := (c ≫ ρ).hom.toAlgebra
@@ -112,9 +112,9 @@ theorem quasiIso_deRhamComplexMap_of_isPushout [Algebra ℚ A'] (hpush : IsPusho
       rw [IsScalarTower.algebraMap_apply A' R (GradedDeRham.GraphNeighbourhood π π' N),
         IsScalarTower.algebraMap_apply A' R T]
       exact (eT.symm.commutes _).symm
-  have hcomp := deRhamComplexMap_comp A' R (GradedDeRham.GraphNeighbourhood π π' N) T
-  have : IsIso (deRhamComplexMap A' (GradedDeRham.GraphNeighbourhood π π' N) T) :=
-    isIso_deRhamComplexMap_of_algEquiv A' (eT.symm.restrictScalars A') rfl
+  have hcomp := KaehlerDifferential.deRhamComplexMap_comp A' R (GradedDeRham.GraphNeighbourhood π π' N) T
+  have : IsIso (KaehlerDifferential.deRhamComplexMap A' (GradedDeRham.GraphNeighbourhood π π' N) T) :=
+    KaehlerDifferential.isIso_deRhamComplexMap_of_algEquiv A' (eT.symm.restrictScalars A') rfl
   rw [← hcomp]
   infer_instance
 

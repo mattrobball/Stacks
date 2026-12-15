@@ -83,13 +83,15 @@ Tag 0AYT (5); and the generic rank of a coherent module with its additivity, Tag
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 /-! The structure sheaf of a scheme is finite locally free of rank one for the library class
 `AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank`; that is
@@ -102,8 +104,8 @@ attribute [instance] isFiniteLocallyFreeOfRank_unit
 structure morphism of a curve is locally of finite type, hence `X` is locally Noetherian, and
 Tag 01XZ applies. -/
 theorem isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] (E : X.Modules)
-    (n : ℕ) [IsFiniteLocallyFreeOfRank.{u, u, u} E n] : _root_.SheafOfModules.IsCoherent E :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsCurve k f] (E : X.Modules)
+    (n : ℕ) [IsFiniteLocallyFreeOfRank.{u, u, u} E n] : Root.SheafOfModules.IsCoherent E :=
   @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree X
     (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) E
     (IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} E n)
@@ -111,18 +113,19 @@ theorem isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve (k : Type u) [Field k
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **On a curve over a field, the tensor product of a finite locally free module of constant
 rank with a coherent module is coherent.** This is the coherence witness that the conclusion of
 Tag 0AYV carries as an existential. -/
 theorem isCoherent_tensorSheaf_of_isCurve [IsCurve k f] (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] (F : X.Modules)
-    [hF : SheafOfModules.IsCoherent F] :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    [hF : Root.SheafOfModules.IsCoherent F] :
+    (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj
-        (F))).IsCoherent :=
+        (F)))) :=
   @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace E F
     (SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f E n) hF
 
@@ -130,8 +133,8 @@ theorem isCoherent_tensorSheaf_of_isCurve [IsCurve k f] (E : X.Modules) (n : ℕ
 the bridge between the two argument orders in which the tag chain states the tensor product:
 Tag 0AYV writes `ℰ ⊗ ℱ` with the locally free factor first, Tag 0AYT (5) writes it with the
 coherent factor first. -/
-theorem eulerCharacteristic_tensorSheaf_comm [IsProper f] (F G : X.Modules)
-    [hF : SheafOfModules.IsCoherent F] [hG : SheafOfModules.IsCoherent G] :
+theorem eulerCharacteristic_tensorSheaf_comm [AlgebraicGeometry.IsProper f] (F G : X.Modules)
+    [hF : Root.SheafOfModules.IsCoherent F] [hG : Root.SheafOfModules.IsCoherent G] :
     @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (G)))
         (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F G hF hG) =
@@ -145,8 +148,8 @@ theorem eulerCharacteristic_tensorSheaf_comm [IsProper f] (F G : X.Modules)
 
 /-- **The degree of the structure sheaf is zero.** Immediate from the definition of the degree as
 `χ(X, ℰ) - rank · χ(X, 𝒪_X)`. -/
-theorem curveDegree_unit_eq_zero [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
-    [hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
+theorem curveDegree_unit_eq_zero [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+    [hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)] :
     @curveDegree k _ X f _ hdim (SheafOfModules.unit X.ringCatSheaf) 1
         (SheafOfModules.isFiniteLocallyFreeOfRank_unit X) = 0 := by
   rw [@curveDegree_eq_eulerCharacteristic_sub k _ X f _ hdim _ 1
@@ -158,8 +161,8 @@ Since `deg(𝒪_X) = 0` this holds for *every* integer `r`, in particular for th
 generic point, which is what the tag puts there. Together with
 `AlgebraicGeometry.eulerCharacteristic_tensor_unit_eq_curveDegree_add` this gives both boundary
 instances of the tag's formula. -/
-theorem eulerCharacteristic_unit_tensor_eq_curveDegree_add [IsCurve k f] [IsProper f]
-    (hdim : topologicalKrullDim X ≤ 1) (F : X.Modules) [hF : SheafOfModules.IsCoherent F]
+theorem eulerCharacteristic_unit_tensor_eq_curveDegree_add [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    (hdim : topologicalKrullDim X ≤ 1) (F : X.Modules) [hF : Root.SheafOfModules.IsCoherent F]
     (r : ℤ) :
     @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -169,7 +172,7 @@ theorem eulerCharacteristic_unit_tensor_eq_curveDegree_add [IsCurve k f] [IsProp
       r * @curveDegree k _ X f _ hdim (SheafOfModules.unit X.ringCatSheaf) 1
             (SheafOfModules.isFiniteLocallyFreeOfRank_unit X) +
         (1 : ℤ) * eulerCharacteristic k f F := by
-  have hunit : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+  have hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f _ 1
   have hiso : @eulerCharacteristic k _ X f _
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -185,11 +188,11 @@ theorem eulerCharacteristic_unit_tensor_eq_curveDegree_add [IsCurve k f] [IsProp
 
 /-- The formula of Tag 0AYV at `ℰ = 𝒪_X`, in the existential shape of that tag, which also
 supplies coherence of the tensor product. -/
-theorem exists_eulerCharacteristic_unit_tensor_eq_curveDegree_add [IsCurve k f] [IsProper f]
-    (hdim : topologicalKrullDim X ≤ 1) (F : X.Modules) [SheafOfModules.IsCoherent F] (r : ℤ) :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor
+theorem exists_eulerCharacteristic_unit_tensor_eq_curveDegree_add [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    (hdim : topologicalKrullDim X ≤ 1) (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (r : ℤ) :
+    ∃ h : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
-        ((SheafOfModules.unit X.ringCatSheaf))).obj (F))).IsCoherent,
+        ((SheafOfModules.unit X.ringCatSheaf))).obj (F)))),
       @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -202,3 +205,4 @@ theorem exists_eulerCharacteristic_unit_tensor_eq_curveDegree_add [IsCurve k f] 
 end AlgebraicGeometry
 
 end
+end Stacks

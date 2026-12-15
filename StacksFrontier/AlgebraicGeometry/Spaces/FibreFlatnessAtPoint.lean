@@ -93,15 +93,17 @@ point sets is `AlgebraicGeometry.Space.pointsMap`.
 * [Stacks Project, Tag 05WX](https://stacks.math.columbia.edu/tag/05WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The terminology of Stacks 05WZ -/
 
@@ -134,7 +136,7 @@ at a geometric point depends only on its image in `|X|`
 geometric point above `x` is holding at all of them. -/
 theorem isFlatOnFibreAt_iff_isFibreFlatOverAtGeometricPoint_of_liesOver
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (h : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     {x : points B S hS X.obj} (xbar : GeometricPoint B S hS X.obj) (hxbar : xbar.LiesOver x) :
     IsFlatOnFibreAt B S hS f h F x ↔ IsFibreFlatOverAtGeometricPoint B S hS f h F xbar :=
   ⟨fun hall => hall xbar hxbar, fun hone ybar hybar =>
@@ -179,3 +181,4 @@ def IsFlatFibre {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (h : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,7 +40,7 @@ that this trace vanishes.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -245,7 +245,7 @@ theorem perfectDerivedTrace_openDeck_eq_twistedFrobenius
             ((etaleModuleInverseImage.{u, 0} Λ
                 (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
               (extensionByZeroConstantComplex Λ Z jV N))))))) :
-    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -276,7 +276,7 @@ theorem perfectDerivedTrace_openDeck_eq_twistedFrobenius
                 (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map
               ((etaleModuleExtensionByZero.{u, 0} Λ jU).mapCochainComplexPlus.map
                 (openDeck Λ σ jV f a ha sqσ N)))))) =
-      perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Z σ kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Z.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -294,7 +294,7 @@ theorem perfectDerivedTrace_openDeck_eq_twistedFrobenius
             ((etaleModuleInverseImage.{u, 0} Λ
                 (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
               (extensionByZeroConstantComplex Λ Z jV N)))
-          (Functor.twistedBaseChangeTwistHC
+          (CategoryTheory.Functor.twistedBaseChangeTwistHC
             (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Z σ kbar p q hcard))
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar))
             (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Z kbar p q hcard))
@@ -317,14 +317,14 @@ end StepEight
 section CoverStepEight
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U V : Scheme.{u}}
-  {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU] (Y : Over (Spec (.of k))) [IsProper Y.hom]
+  {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU] (Y : Over (Spec (.of k))) [IsProper Y.hom]
   {jU : U ⟶ Y.left} [IsOpenImmersion jU] (hjU : jU ≫ Y.hom = pU) {f : V ⟶ U} [IsFinite f]
-  [Etale f] [ConnectedSpace V] (C : CoverCompactification k Y.hom jU f) (a : V ≅ V)
+  [Etale f] [ConnectedSpace V] (C : AlgebraicGeometry.CoverCompactification k Y.hom jU f) (a : V ≅ V)
   (ha : a.hom ≫ f = f) (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q) (Λ : Type) [CommRing Λ]
   (N : CochainComplex.Plus (ModuleCat.{u + 1} Λ))
 
-omit [IsCurve k pU] [Smooth pU] [IsFinite f] [Etale f] in
+omit [AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsFinite f] [Etale f] in
 include hjU in
 /-- **Steps 8 and 9 of [Stacks, Tag 03UG] for a Galois cover.**  Let `f : V ⟶ U` be a connected
 finite étale cover of an open `U` of a proper curve `Y` over the finite field `k`, smooth with
@@ -369,7 +369,7 @@ theorem perfectDerivedTrace_openDeck_coverCompactification_eq_zero
       Nat.card (fixedSections (pullback.snd C.toOver.hom (specAlgebraMap k kbar))
         (twistedGeometricFrobenius C.toOver (C.extendOver hjU a ha) kbar p q hcard)) •
           perfectDerivedTrace Λ ⟨_, hΓ⟩ (𝟙 _)) :
-    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))

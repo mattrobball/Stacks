@@ -38,6 +38,7 @@ closed condition, for every function `P : ℤ → ℤ`.
 * [Stacks Project, Tag 0DNF](https://stacks.math.columbia.edu/tag/0DNF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
@@ -49,13 +50,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 namespace CoherentObject
 
@@ -87,7 +89,7 @@ theorem isLocallyTrivialOnSite_familyTwist (A : CoherentObject D) (n : ℤ) :
 include hL in
 /-- The twisted module `𝓕 ⊗ L_T^{⊗ n}` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_familyTwistedModule (A : CoherentObject D) (n : ℤ) :
-    (familyTwistedModule L A n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (familyTwistedModule L A n)) :=
   open Stacks.SheafOfModules.TensorLocalProperties in
   (isQuasicoherentOnSite_tensor_iff_of_isLocallyTrivialOnSite
     (structureSheaf B S hS (D.space A.T).obj (D.space A.T).property) A.F _
@@ -131,7 +133,7 @@ affine test scheme `T = Spec R` and `n ∈ ℤ`, the derived sections of `𝓕 �
 finite projective model: a bounded complex `M^•` of finite projective `R`-modules with
 `RΓ(X_{T'}, (𝓕 ⊗ L_T^{⊗ n})_{T'}) ≅ M^• ⊗^𝐋_R R'` for every affine `T' = Spec R'` over `T`. -/
 theorem hasFiniteProjectiveDerivedSectionsModel_familyTwistedModule (A : CoherentObject D)
-    [IsAffine A.testScheme] (n : ℤ) :
+    [AlgebraicGeometry.IsAffine A.testScheme] (n : ℤ) :
     HasFiniteProjectiveDerivedSectionsModel A (familyTwistedModule L A n) := by
   obtain ⟨M, a, b, h₁, h₂, h₃, h₄, -, φ, -⟩ :=
     exists_finiteProjective_model_derivedSections (D.projection A.T)
@@ -174,3 +176,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

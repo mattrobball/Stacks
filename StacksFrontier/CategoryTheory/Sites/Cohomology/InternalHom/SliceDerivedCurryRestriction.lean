@@ -70,7 +70,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.preservesColimit_tensorRight_sheafTensor
   CochainComplex.symmetricCategory
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -134,7 +134,7 @@ theorem derivedSheafHomRestrictionDatum_eq
           (ComplexShape.up ℤ))) ((restrictD X U).obj L)
           ((restrictD X U).obj M) := by
   have h := derivedSheafHomRestrictionDatum_eq_sliceCurryEquiv_transpose X U L M
-  rw [sliceCurryEquiv_eq, RingedSite.derivedCurryHomEquiv_apply] at h
+  rw [sliceCurryEquiv_eq, AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply] at h
   exact h
 
 /-- **Restriction to the slice site of the restricted evaluation morphism**, read through the
@@ -145,21 +145,21 @@ alias map_derivedSheafHomCounit := map_derivedSheafHomCounit_eq
 and by the definition of the transpose datum. -/
 private theorem map_derivedCurryHomEquiv_aux_left
     (K L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (ψ : K ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
-    (restrictD X U).map (RingedSite.derivedCurryHomEquiv X K L M ψ) =
+    (ψ : K ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
+    (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X K L M ψ) =
       (restrictD X U).map
           (((Stacks.SheafOfModules.derivedTensorProductFunctor X).map ψ).app L) ≫
         ((sliceTensorRestrictionObjIso X U
-            (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
           derivedSheafHomRestrictionDatum X U L M) := by
-  rw [RingedSite.derivedCurryHomEquiv_apply X K L M ψ, (restrictD X U).map_comp,
+  rw [AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply X K L M ψ, (restrictD X U).map_comp,
     map_derivedSheafHomCounit X U L M]
 
 /-- The transpose datum precomposed with `ψ|_U ⊗ 1` is the transpose, over `C/U`, of `ψ|_U`
 followed by the mate. -/
 private theorem map_derivedCurryHomEquiv_aux_right
     (K L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (ψ : K ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
+    (ψ : K ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
     ((@Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
@@ -181,7 +181,7 @@ private theorem map_derivedCurryHomEquiv_aux_right
           (ComplexShape.up ℤ))) ((restrictD X U).obj K)
         ((restrictD X U).obj L) ((restrictD X U).obj M)
         ((restrictD X U).map ψ ≫ derivedSheafHomRestrictionTranspose X U L M) := by
-  rw [RingedSite.derivedCurryHomEquiv_apply, Functor.map_comp, NatTrans.comp_app,
+  rw [AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply, Functor.map_comp, NatTrans.comp_app,
     derivedSheafHomRestrictionDatum_eq X U L M, Category.assoc]
 
 /-- **The bijection of [Stacks, Tag 08J8] commutes with restriction to a slice site.** For
@@ -191,8 +191,8 @@ the transpose, formed over `C/U`, of `ψ|_U` followed by the mate
 `Stacks.Cohomology.SliceDerivedSheafHom.derivedSheafHomRestrictionTranspose`. -/
 theorem map_derivedCurryHomEquiv
     (K L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (ψ : K ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
-    (restrictD X U).map (RingedSite.derivedCurryHomEquiv X K L M ψ) =
+    (ψ : K ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
+    (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X K L M ψ) =
       (sliceTensorRestrictionObjIso X U K L).hom ≫
         (@AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
@@ -228,9 +228,9 @@ theorem map_derivedCurryHomEquiv
 comparison moved to the left-hand side. -/
 theorem inv_comp_map_derivedCurryHomEquiv
     (K L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (ψ : K ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
+    (ψ : K ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) :
     (sliceTensorRestrictionObjIso X U K L).inv ≫
-        (restrictD X U).map (RingedSite.derivedCurryHomEquiv X K L M ψ) =
+        (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X K L M ψ) =
       (@AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})

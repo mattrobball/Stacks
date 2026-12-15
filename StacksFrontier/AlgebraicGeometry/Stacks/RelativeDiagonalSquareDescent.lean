@@ -78,15 +78,17 @@ than at a type error.
 * [Stacks Project, Tag 06MB](https://stacks.math.columbia.edu/tag/06MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A relative property of the projection to a product is one of the diagonal.** Let `P` be a
 property of morphisms of algebraic spaces over `S` which is stable under base change and local on
@@ -103,25 +105,25 @@ theorem hasRelativeProperty_diagonal_of_twoFibreProductProjection
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, max u t} B S hS)]
-    (𝒯₁ 𝒯₂ 𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒯₁ 𝒯₂ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳)
     (hΔ : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳))
     (hxy : ∀ (U : BigFppfOver B S hS)
-      (q : (CatFiberedInGroupoids.product 𝒳 𝒳).val.p.Fiber U),
+      (q : (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : (CatFiberedInGroupoids.product 𝒯₁ 𝒯₂).val.obj,
-            ∃ φ : (CatFiberedInGroupoids.homFunctor
-              (CatFiberedInGroupoids.productMap x y)).obj z ⟶ q.val,
-              (CatFiberedInGroupoids.product 𝒳 𝒳).val.p.IsHomLift k φ)
+          ∃ z : (CategoryTheory.CatFiberedInGroupoids.product 𝒯₁ 𝒯₂).val.obj,
+            ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
+              (CategoryTheory.CatFiberedInGroupoids.productMap x y)).obj z ⟶ q.val,
+              (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p.IsHomLift k φ)
     (hP : HasRelativeProperty B S hS P (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y).fst
       (isRepresentableByAlgebraicSpaces_twoFibreProductProjection.{u, v, w}
         B S hS 𝒯₁ 𝒯₂ 𝒳 x y hΔ)) :
     HasRelativeProperty B S hS P (diagonal B S hS 𝒳) hΔ :=
   hasRelativeProperty_of_baseChange.{u, v, w, t} B S hS 𝒳
-    (CatFiberedInGroupoids.product 𝒳 𝒳) (CatFiberedInGroupoids.product 𝒯₁ 𝒯₂) P
-    (diagonal B S hS 𝒳) (CatFiberedInGroupoids.productMap x y)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) (CategoryTheory.CatFiberedInGroupoids.product 𝒯₁ 𝒯₂) P
+    (diagonal B S hS 𝒳) (CategoryTheory.CatFiberedInGroupoids.productMap x y)
     (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y)
     (isTwoFibreProduct_relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y) hΔ hxy hP
 
@@ -134,19 +136,19 @@ theorem hasRelativeProperty_diagonal_of_localEssSurj
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, max u t} B S hS)]
-    (𝒯₁ 𝒯₂ 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒯₁ 𝒯₂ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳)
     (hΔ : IsRepresentableByAlgebraicSpaces B S hS
       (diagonalBasedFunctor.{u, u, u + 1} B S hS 𝒳))
     (hx : ∀ (U : BigFppfOver B S hS) (q : 𝒳.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒯₁.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor x).obj z ⟶ q.val,
+          ∃ z : 𝒯₁.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor x).obj z ⟶ q.val,
             𝒳.val.p.IsHomLift k φ)
     (hy : ∀ (U : BigFppfOver B S hS) (q : 𝒳.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒯₂.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor y).obj z ⟶ q.val,
+          ∃ z : 𝒯₂.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor y).obj z ⟶ q.val,
             𝒳.val.p.IsHomLift k φ)
     (hP : HasRelativeProperty B S hS P
       (relativeDiagonalSquare.{u, u, u} B S hS 𝒯₁ 𝒯₂ 𝒳 x y).fst
@@ -159,3 +161,4 @@ theorem hasRelativeProperty_diagonal_of_localEssSurj
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

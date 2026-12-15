@@ -96,23 +96,23 @@ attribute [local instance] pushforwardLaxMonoidal
 /-- The unit local section of the unit object of Tag 01CA: the section `1` of the structure
 sheaf over `V`. -/
 noncomputable def oneSec (V : Cᵒᵖ) :
-    (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp))).val.obj V :=
-  (1 : (toRingCat J Osharp).obj.obj V)
+    (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp))).val.obj V :=
+  (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V)
 
 /-- **The sections formula for the tensorator of the direct image of sheaves of modules**: on
 the image of a pure tensor of two local sections over `V` it is the image of the pure tensor of
 the same two sections, read over `F V`. -/
 def IsPushforwardMuSections : Prop :=
-  ∀ (X Y : SheafOfModules.{u} (toRingCat K Psharp)) (V : Cᵒᵖ)
+  ∀ (X Y : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)) (V : Cᵒᵖ)
     (x : ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj X).val.obj V)
     (y : ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj Y).val.obj V),
     (Functor.LaxMonoidal.μ (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))
           X Y).val.app V
-        ((tensorSheafUnit
+        ((PresheafOfModules.tensorSheafUnit
             ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj X)
             ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj Y)).app V
           (x ⊗ₜ y)) =
-      (tensorSheafUnit X Y).app (F.op.obj V) (x ⊗ₜ y)
+      (PresheafOfModules.tensorSheafUnit X Y).app (F.op.obj V) (x ⊗ₜ y)
 
 /-- **The sections formula for the unit morphism of the lax monoidal direct image of sheaves of
 modules**: it carries the unit section of the structure sheaf over `V` to the unit section over
@@ -121,15 +121,15 @@ def IsPushforwardEpsilonSections : Prop :=
   ∀ V : Cᵒᵖ,
     (Functor.LaxMonoidal.ε
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))).val.app V (oneSec V) =
-      (1 : (toRingCat K Psharp).obj.obj (F.op.obj V))
+      (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V))
 
-variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
-  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)}
+variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **The multiplication of `f_*A` on two local sections over `V` is the multiplication of `A`
 read over `F V`**, granted the sections formula for the tensorator of the direct image. -/
 theorem pushforwardAlgebra_mul_app (hmu : IsPushforwardMuSections α hO hP)
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) (i j : ℤ)
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) (i j : ℤ)
     (V : Cᵒᵖ) (x : ((pushforwardAlgebra α hO hP A).complex.X i).val.obj V)
     (y : ((pushforwardAlgebra α hO hP A).complex.X j).val.obj V) :
     ((pushforwardAlgebra α hO hP A).mul i j).app V x y = (A.mul i j).app (F.op.obj V) x y := by
@@ -154,7 +154,7 @@ theorem pushforwardAlgebra_mul_app (hmu : IsPushforwardMuSections α hO hP)
 /-- **The unit of `f_*A` over `V` is the unit of `A` read over `F V`**, granted the sections
 formula for the unit morphism of the direct image. -/
 theorem pushforwardAlgebra_one_eval (hone : IsPushforwardEpsilonSections α hO hP)
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) (V : Cᵒᵖ) :
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) (V : Cᵒᵖ) :
     (pushforwardAlgebra α hO hP A).one.eval V = A.one.eval (F.op.obj V) := by
   have hcomp : SheafOfModules.GradedAlgebra.transportedOne
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)) A.toGradedAlgebra =
@@ -198,7 +198,7 @@ noncomputable def semilinearHomOfPushforwardHom (hmu : IsPushforwardMuSections �
     (hψ : ψ.IsUnital) :
     SheafOfModules.DifferentialGradedAlgebra.SemilinearHom F
       (Stacks.PullbackColimit.toRingCatPullback α) A' A where
-  app i V := SheafOfModules.homSections (ψ.toHomologicalComplex.f i) V
+  app i V := Root.SheafOfModules.homSections (ψ.toHomologicalComplex.f i) V
   map_smul i V s x :=
     ((ψ.toHomologicalComplex.f i).val.app V).hom.map_smul s x
   naturality i {_V _W} k x :=

@@ -38,8 +38,9 @@ discrete valuation ring `A₁` is étale, and étaleness of the integral closure
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x y z t
 
@@ -231,6 +232,7 @@ private theorem nonempty_algEquiv_quotient_residueField
       rw [← IsScalarTower.algebraMap_apply A B R]⟩
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- The localization of `C` at a prime `n` above the maximal ideal of a discrete valuation ring
 `A ⊆ C`, when it is a discrete valuation ring, is an extension of `A`. -/
@@ -669,3 +671,4 @@ theorem isUnramifiedWithRespectTo_integralClosure_of_tensorProduct_quotient
     Algebra.Etale.of_formallyUnramified_of_flat
 
 end IsDiscreteValuationRing
+end Stacks

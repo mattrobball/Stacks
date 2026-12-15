@@ -74,9 +74,10 @@ fibre bound of Tag 0B1R is taken over the *closed* points of the base, with
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -202,3 +203,4 @@ public theorem pointSubmodule_inf_le_pointSubmodule_of_collinear {t : prodThree 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

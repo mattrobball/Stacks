@@ -49,11 +49,13 @@ identifies that chart with the symmetric algebra of `K`:
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 universe u v
 
@@ -62,7 +64,7 @@ variable {A : Type u} [CommRing A] {M : Type v} [AddCommGroup M] [Module A M]
 /-! ### Degree bookkeeping -/
 
 /-- Every element of `M` is homogeneous of degree one in `Sym_A(M)`. -/
-theorem ι_mem_grading_one (m : M) : ι A M m ∈ grading A M 1 :=
+theorem ι_mem_grading_one (m : M) : _root_.SymmetricAlgebra.ι A M m ∈ grading A M 1 :=
   (mem_grading_one_iff A M).mpr (LinearMap.mem_range_self _ m)
 
 /-- An element homogeneous of degree `n` is homogeneous of degree `n • 1`. -/
@@ -70,7 +72,7 @@ theorem mem_grading_nsmul {n : ℕ} {x : SymmetricAlgebra A M} (hx : x ∈ gradi
     x ∈ grading A M (n • 1) := by simpa using hx
 
 /-- Every element of `M` is homogeneous of degree `1 • 1`. -/
-theorem ι_mem_grading_smul (m : M) : ι A M m ∈ grading A M (1 • 1) :=
+theorem ι_mem_grading_smul (m : M) : _root_.SymmetricAlgebra.ι A M m ∈ grading A M (1 • 1) :=
   mem_grading_nsmul (ι_mem_grading_one m)
 
 /-- A scalar is homogeneous of degree `0 • 1`. -/
@@ -113,23 +115,23 @@ theorem mk_mul_mk (m n : ℕ) (x y : SymmetricAlgebra A M) (hx : x ∈ grading A
   rw [HomogeneousLocalization.ext_iff_val, HomogeneousLocalization.val_mul, Away.val_mk,
     Away.val_mk, Away.val_mk, Localization.mk_mul]
   congr 1
-  exact Subtype.ext (pow_add (ι A M s) m n).symm
+  exact Subtype.ext (pow_add (_root_.SymmetricAlgebra.ι A M s) m n).symm
 
 /-- A scalar is the fraction with that numerator and denominator `(ι s)^0`. -/
 theorem algebraMap_eq_mk (r : A) :
-    algebraMap A (Away (grading A M) (ι A M s)) r =
+    algebraMap A (Away (grading A M) (_root_.SymmetricAlgebra.ι A M s)) r =
       Away.mk (grading A M) (ι_mem_grading_one s) 0
         (algebraMap A (SymmetricAlgebra A M) r) (algebraMap_mem_grading_smul r) := by
   rw [HomogeneousLocalization.ext_iff_val, HomogeneousLocalization.val_algebraMap, Away.val_mk,
     IsScalarTower.algebraMap_apply A (SymmetricAlgebra A M)
-      (Localization (Submonoid.powers (ι A M s))), ← Localization.mk_one_eq_algebraMap]
+      (Localization (Submonoid.powers (_root_.SymmetricAlgebra.ι A M s))), ← Localization.mk_one_eq_algebraMap]
   congr 1
-  exact Subtype.ext (pow_zero (ι A M s)).symm
+  exact Subtype.ext (pow_zero (_root_.SymmetricAlgebra.ι A M s)).symm
 
 /-- A scalar is a degree-one ratio: `r = ι (r · s) / ι s`. -/
 theorem algebraMap_eq_mk_ι_smul (r : A) :
-    algebraMap A (Away (grading A M) (ι A M s)) r =
-      Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M (r • s))
+    algebraMap A (Away (grading A M) (_root_.SymmetricAlgebra.ι A M s)) r =
+      Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M (r • s))
         (ι_mem_grading_smul _) := by
   rw [algebraMap_eq_mk, HomogeneousLocalization.ext_iff_val, Away.val_mk, Away.val_mk,
     Localization.mk_eq_mk_iff, Localization.r_iff_exists]
@@ -157,7 +159,7 @@ def splitProj (hps : p s = 1) : M →ₗ[A] LinearMap.ker p :=
 
 /-- The linear map underlying "write `m = k + p m · s`, then set `s = 1`". -/
 def setOneLin (hps : p s = 1) : M →ₗ[A] SymmetricAlgebra A (LinearMap.ker p) :=
-  (ι A (LinearMap.ker p)).comp (splitProj p s hps) +
+  (_root_.SymmetricAlgebra.ι A (LinearMap.ker p)).comp (splitProj p s hps) +
     (Algebra.linearMap A (SymmetricAlgebra A (LinearMap.ker p))).comp p
 
 /-- **Setting the split generator to one**: the retraction `Sym_A(M) →ₐ[A] Sym_A(K)` sending
@@ -168,19 +170,19 @@ def setOne (hps : p s = 1) :
 
 /-- `setOne` sends `ι m` to `ι (m - p m • s) + p m`. -/
 @[simp] theorem setOne_ι (hps : p s = 1) (m : M) :
-    setOne p s hps (ι A M m) =
-      ι A (LinearMap.ker p) (splitProj p s hps m) +
+    setOne p s hps (_root_.SymmetricAlgebra.ι A M m) =
+      _root_.SymmetricAlgebra.ι A (LinearMap.ker p) (splitProj p s hps m) +
         algebraMap A (SymmetricAlgebra A (LinearMap.ker p)) (p m) :=
   SymmetricAlgebra.lift_ι_apply (setOneLin p s hps) m
 
 /-- `setOne` sends the split generator `ι s` to `1`. -/
-@[simp] theorem setOne_ι_self (hps : p s = 1) : setOne p s hps (ι A M s) = 1 := by
+@[simp] theorem setOne_ι_self (hps : p s = 1) : setOne p s hps (_root_.SymmetricAlgebra.ι A M s) = 1 := by
   have h0 : splitProj p s hps s = 0 := Subtype.ext (by simp [hps])
   rw [setOne_ι, h0, map_zero, hps, map_one, zero_add]
 
 /-- `setOne` sends `ι k` to `ι k` for `k ∈ ker p`. -/
 @[simp] theorem setOne_ι_coe (hps : p s = 1) (k : LinearMap.ker p) :
-    setOne p s hps (ι A M (k : M)) = ι A (LinearMap.ker p) k := by
+    setOne p s hps (_root_.SymmetricAlgebra.ι A M (k : M)) = _root_.SymmetricAlgebra.ι A (LinearMap.ker p) k := by
   have hk : p (k : M) = 0 := k.property
   have h0 : splitProj p s hps (k : M) = k := Subtype.ext (by simp [hk])
   rw [setOne_ι, h0, hk, map_zero, add_zero]
@@ -194,19 +196,19 @@ section Comparison
 variable (p : M →ₗ[A] A) (s : M)
 
 /-- The affine coordinate of the chart: the fraction `ι k / ι s`, for `k ∈ K = ker p`. -/
-def chartCoord : LinearMap.ker p →ₗ[A] Away (grading A M) (ι A M s) where
+def chartCoord : LinearMap.ker p →ₗ[A] Away (grading A M) (_root_.SymmetricAlgebra.ι A M s) where
   toFun k :=
-    Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M (k : M)) (ι_mem_grading_smul _)
+    Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M (k : M)) (ι_mem_grading_smul _)
   map_add' k₁ k₂ := by
     rw [HomogeneousLocalization.ext_iff_val, HomogeneousLocalization.val_add, Away.val_mk,
       Away.val_mk, Away.val_mk, Localization.add_mk_self]
     congr 1
-    exact (ι A M).map_add (k₁ : M) (k₂ : M)
+    exact (_root_.SymmetricAlgebra.ι A M).map_add (k₁ : M) (k₂ : M)
   map_smul' a k := by
     rw [RingHom.id_apply, Algebra.smul_def, HomogeneousLocalization.ext_iff_val,
       HomogeneousLocalization.val_mul, HomogeneousLocalization.val_algebraMap, Away.val_mk,
       Away.val_mk, IsScalarTower.algebraMap_apply A (SymmetricAlgebra A M)
-        (Localization (Submonoid.powers (ι A M s))), ← Localization.mk_one_eq_algebraMap,
+        (Localization (Submonoid.powers (_root_.SymmetricAlgebra.ι A M s))), ← Localization.mk_one_eq_algebraMap,
       Localization.mk_mul, one_mul]
     congr 1
     rw [show ((a • k : LinearMap.ker p) : M) = a • (k : M) from rfl, map_smul, Algebra.smul_def]
@@ -214,33 +216,33 @@ def chartCoord : LinearMap.ker p →ₗ[A] Away (grading A M) (ι A M s) where
 /-- `chartCoord p s k` is the fraction `ι k / ι s`. -/
 @[simp] theorem chartCoord_apply (k : LinearMap.ker p) :
     chartCoord p s k =
-      Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M (k : M)) (ι_mem_grading_smul _) :=
+      Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M (k : M)) (ι_mem_grading_smul _) :=
   rfl
 
 /-- The comparison `Sym_A(K) →ₐ[A] (Sym_A M)_{(ι s)}` sending `k` to `ι k / ι s`. -/
-def chartToAway : SymmetricAlgebra A (LinearMap.ker p) →ₐ[A] Away (grading A M) (ι A M s) :=
+def chartToAway : SymmetricAlgebra A (LinearMap.ker p) →ₐ[A] Away (grading A M) (_root_.SymmetricAlgebra.ι A M s) :=
   SymmetricAlgebra.lift (chartCoord p s)
 
 /-- `chartToAway` sends `ι k` to the fraction `ι k / ι s`. -/
 @[simp] theorem chartToAway_ι (k : LinearMap.ker p) :
-    chartToAway p s (ι A (LinearMap.ker p) k) =
-      Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M (k : M)) (ι_mem_grading_smul _) :=
+    chartToAway p s (_root_.SymmetricAlgebra.ι A (LinearMap.ker p) k) =
+      Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M (k : M)) (ι_mem_grading_smul _) :=
   SymmetricAlgebra.lift_ι_apply (chartCoord p s) k
 
 /-- `setOne` sends `ι s` to a unit. -/
 theorem isUnit_setOne_ι_self (hps : p s = 1) :
-    IsUnit ((setOne p s hps).toRingHom (ι A M s)) := by
-  have h : (setOne p s hps).toRingHom (ι A M s) = 1 := setOne_ι_self p s hps
+    IsUnit ((setOne p s hps).toRingHom (_root_.SymmetricAlgebra.ι A M s)) := by
+  have h : (setOne p s hps).toRingHom (_root_.SymmetricAlgebra.ι A M s) = 1 := setOne_ι_self p s hps
   exact h ▸ isUnit_one
 
 /-- The comparison `(Sym_A M)_{(ι s)} →+* Sym_A(K)`: the extension of `setOne` over the
 localization at the powers of `ι s`, restricted along the embedding of the degree-zero
 homogeneous localization. -/
 def awayToChart (hps : p s = 1) :
-    Away (grading A M) (ι A M s) →+* SymmetricAlgebra A (LinearMap.ker p) :=
-  (Localization.awayLift (setOne p s hps).toRingHom (ι A M s)
+    Away (grading A M) (_root_.SymmetricAlgebra.ι A M s) →+* SymmetricAlgebra A (LinearMap.ker p) :=
+  (Localization.awayLift (setOne p s hps).toRingHom (_root_.SymmetricAlgebra.ι A M s)
       (isUnit_iff_exists_inv.mpr ⟨1, by rw [mul_one]; exact setOne_ι_self p s hps⟩)).comp
-    (algebraMap (Away (grading A M) (ι A M s)) (Localization (Submonoid.powers (ι A M s))))
+    (algebraMap (Away (grading A M) (_root_.SymmetricAlgebra.ι A M s)) (Localization (Submonoid.powers (_root_.SymmetricAlgebra.ι A M s))))
 
 /-- `awayToChart` sends the class of `a / (ι s)^n` to `setOne a`. -/
 theorem awayToChart_mk (hps : p s = 1) (n : ℕ) (a : SymmetricAlgebra A M)
@@ -250,7 +252,7 @@ theorem awayToChart_mk (hps : p s = 1) (n : ℕ) (a : SymmetricAlgebra A M)
   rw [awayToChart, RingHom.comp_apply]
   change Localization.awayLift _ _ _
     (Away.mk (grading A M) (ι_mem_grading_one s) n a ha).val = _
-  rw [Away.val_mk, Localization.awayLift_mk (setOne p s hps).toRingHom (ι A M s) a 1
+  rw [Away.val_mk, Localization.awayLift_mk (setOne p s hps).toRingHom (_root_.SymmetricAlgebra.ι A M s) a 1
       (by rw [mul_one]; exact setOne_ι_self p s hps) n, one_pow, mul_one]
   rfl
 
@@ -274,8 +276,8 @@ theorem awayToChart_chartToAway (hps : p s = 1) (x : SymmetricAlgebra A (LinearM
 /-- The splitting `m = (m - p m · s) + p m · s`, read on the chart: `ι m / ι s` is
 `ι (m - p m · s) / ι s` plus the scalar `p m`. -/
 theorem mk_ι_split (m : M) :
-    Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M m) (ι_mem_grading_smul m) =
-      Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M (m - p m • s))
+    Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M m) (ι_mem_grading_smul m) =
+      Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M (m - p m • s))
           (ι_mem_grading_smul _) +
         Away.mk (grading A M) (ι_mem_grading_one s) 0
           (algebraMap A (SymmetricAlgebra A M) (p m)) (algebraMap_mem_grading_smul _) := by
@@ -285,15 +287,15 @@ theorem mk_ι_split (m : M) :
 
 /-- The class of `ι m / ι s` is `chartToAway (setOne (ι m))`. -/
 theorem mk_ι_eq_chartToAway (hps : p s = 1) (m : M) :
-    Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M m) (ι_mem_grading_smul m) =
-      chartToAway p s (setOne p s hps (ι A M m)) := by
+    Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M m) (ι_mem_grading_smul m) =
+      chartToAway p s (setOne p s hps (_root_.SymmetricAlgebra.ι A M m)) := by
   rw [setOne_ι, map_add, chartToAway_ι, AlgHom.commutes, algebraMap_eq_mk]
   exact mk_ι_split p s m
 
 /-- For `a` in the `n`-th power of the degree-one part of `Sym_A(M)`, the class of
 `a / (ι s)^n` is `chartToAway (setOne a)`. -/
 theorem mk_eq_chartToAway_setOne' (hps : p s = 1) (n : ℕ) (a : SymmetricAlgebra A M)
-    (ha : a ∈ LinearMap.range (ι A M) ^ n) :
+    (ha : a ∈ LinearMap.range (_root_.SymmetricAlgebra.ι A M) ^ n) :
     Away.mk (grading A M) (ι_mem_grading_one s) n a (mem_grading_nsmul ha) =
       chartToAway p s (setOne p s hps a) := by
   induction ha using Submodule.pow_induction_on_right' with
@@ -327,10 +329,10 @@ theorem chartToAway_injective (hps : p s = 1) :
 homomorphisms out of `(Sym_A M)_{(ι s)}` agreeing at every fraction `ι m / ι s`, `m : M`, are
 equal. -/
 theorem ringHom_ext_mk_ι {B : Type*} [CommRing B] (hps : p s = 1)
-    {f g : Away (grading A M) (ι A M s) →+* B}
+    {f g : Away (grading A M) (_root_.SymmetricAlgebra.ι A M s) →+* B}
     (h : ∀ m : M,
-      f (Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M m) (ι_mem_grading_smul m)) =
-        g (Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M m) (ι_mem_grading_smul m))) :
+      f (Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M m) (ι_mem_grading_smul m)) =
+        g (Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M m) (ι_mem_grading_smul m))) :
     f = g := by
   have key : ∀ x : SymmetricAlgebra A (LinearMap.ker p),
       f (chartToAway p s x) = g (chartToAway p s x) := by
@@ -359,7 +361,7 @@ from `Sym_A(K)`, `K = ker p`, onto the degree-zero homogeneous localization of `
 degree-one element `ι s`. -/
 @[sga "6 IX 3.3" "special case"]
 def chartEquiv (hps : p s = 1) :
-    SymmetricAlgebra A (LinearMap.ker p) ≃ₐ[A] Away (grading A M) (ι A M s) :=
+    SymmetricAlgebra A (LinearMap.ker p) ≃ₐ[A] Away (grading A M) (_root_.SymmetricAlgebra.ι A M s) :=
   AlgEquiv.ofBijective (chartToAway p s)
     ⟨chartToAway_injective p s hps, chartToAway_surjective p s hps⟩
 
@@ -373,7 +375,7 @@ degree-zero homogeneous localization of `Sym_A(M)` away from `ι s` is the symme
 (`SymmetricAlgebra.splitAwayEquiv_mk_ι`). -/
 @[sga "6 IX 3.3" "special case"]
 def splitAwayEquiv (hps : p s = 1) :
-    Away (grading A M) (ι A M s) ≃ₐ[A] SymmetricAlgebra A (LinearMap.ker p) :=
+    Away (grading A M) (_root_.SymmetricAlgebra.ι A M s) ≃ₐ[A] SymmetricAlgebra A (LinearMap.ker p) :=
   (chartEquiv p s hps).symm
 
 /-- **The chart identification on a fraction**: the class of `a / (ι s)^n`, for `a` homogeneous
@@ -389,13 +391,13 @@ of degree `n`, goes to `setOne a`. -/
 Together with `SymmetricAlgebra.splitAwayEquiv` being an `A`-algebra map this determines it. -/
 @[simp] theorem splitAwayEquiv_mk_ι (hps : p s = 1) (k : LinearMap.ker p) :
     splitAwayEquiv p s hps
-        (Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M (k : M))
+        (Away.mk (grading A M) (ι_mem_grading_one s) 1 (_root_.SymmetricAlgebra.ι A M (k : M))
           (ι_mem_grading_smul _)) =
-      ι A (LinearMap.ker p) k := by
+      _root_.SymmetricAlgebra.ι A (LinearMap.ker p) k := by
   rw [splitAwayEquiv_mk, setOne_ι_coe]
 
 /-- The chart identification is `SymmetricAlgebra.awayToChart`. -/
-theorem splitAwayEquiv_apply (hps : p s = 1) (z : Away (grading A M) (ι A M s)) :
+theorem splitAwayEquiv_apply (hps : p s = 1) (z : Away (grading A M) (_root_.SymmetricAlgebra.ι A M s)) :
     splitAwayEquiv p s hps z = awayToChart p s hps z := by
   obtain ⟨n, a, ha, rfl⟩ := Away.mk_surjective (grading A M) (ι_mem_grading_one s) z
   rw [splitAwayEquiv_mk, awayToChart_mk]
@@ -412,11 +414,11 @@ variable (p : M →ₗ[A] A) (s : M)
 `Sym_A(M) → Sym_A(K) → A` of the retraction `setOne` with `SymmetricAlgebra.algebraMapInv` is
 the `A`-algebra map induced by the linear form `p` itself. -/
 theorem algebraMapInv_comp_setOne (hps : p s = 1) :
-    (algebraMapInv (R := A) (M := LinearMap.ker p)).comp (setOne p s hps) =
+    (_root_.SymmetricAlgebra.algebraMapInv (R := A) (M := LinearMap.ker p)).comp (setOne p s hps) =
       SymmetricAlgebra.lift p := by
   refine SymmetricAlgebra.algHom_ext (LinearMap.ext fun m => ?_)
-  change algebraMapInv (setOne p s hps (ι A M m)) = SymmetricAlgebra.lift p (ι A M m)
-  rw [setOne_ι, map_add, algebraMapInv_ι, AlgHom.commutes]
+  change _root_.SymmetricAlgebra.algebraMapInv (setOne p s hps (_root_.SymmetricAlgebra.ι A M m)) = SymmetricAlgebra.lift p (_root_.SymmetricAlgebra.ι A M m)
+  rw [setOne_ι, map_add, _root_.SymmetricAlgebra.algebraMapInv_ι, AlgHom.commutes]
   simp [SymmetricAlgebra.lift_ι_apply]
 
 /-- **The chart identification followed by the origin of `Sym_A(K)` is evaluation at `p`.** The
@@ -425,7 +427,7 @@ composite `(Sym_A M)_{(ι s)} → Sym_A(K) → A` sends the class of `a / (ι s)
 `ι k / ι s` vanishes. -/
 theorem algebraMapInv_comp_splitAwayEquiv (hps : p s = 1) (n : ℕ) (a : SymmetricAlgebra A M)
     (ha : a ∈ grading A M (n • 1)) :
-    algebraMapInv (splitAwayEquiv p s hps
+    _root_.SymmetricAlgebra.algebraMapInv (splitAwayEquiv p s hps
         (Away.mk (grading A M) (ι_mem_grading_one s) n a ha)) =
       SymmetricAlgebra.lift p a := by
   rw [splitAwayEquiv_mk, ← AlgHom.comp_apply, algebraMapInv_comp_setOne]
@@ -435,3 +437,4 @@ end Origin
 end SymmetricAlgebra
 
 end
+end Stacks

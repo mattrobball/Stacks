@@ -39,9 +39,11 @@ makes the comparison of depths possible.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- Multiplying every term of a regular sequence by a unit of the ring leaves it regular. -/
 theorem isRegular_map_mul_unit
@@ -154,3 +156,4 @@ theorem length_le_depth_of_regular
   · exact le_iSup₂_of_le xs ⟨hmem, hreg⟩ le_rfl
 
 end Module
+end Stacks

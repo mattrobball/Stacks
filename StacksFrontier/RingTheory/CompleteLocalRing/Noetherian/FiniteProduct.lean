@@ -29,6 +29,7 @@ product of Noetherian complete local rings (`finite_isProduct_isNoetherianComple
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- A *Noetherian complete local ring* is a commutative ring `R` that is
@@ -639,3 +640,4 @@ theorem finite_isProduct_isNoetherianCompleteLocalRing
       (∀ i, IsNoetherianCompleteLocalRing (T i)) ∧
       Nonempty (S ≃+* (Π i, T i)) := by
   exact decompose_complete_finite_into_product hR (finite_isAdicComplete_of_complete hR)
+end Stacks

@@ -73,15 +73,15 @@ In the namespace `Stacks.Examples.DerivedExistenceNotFlat`:
 * [Stacks Project, Tag 067F](https://stacks.math.columbia.edu/tag/067F)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_representedAffineSections
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Space
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
 
 universe u
 
@@ -100,20 +100,20 @@ abbrev quotientSpecMap : Spec (quotientRing F f) ⟶ limitBase F :=
   Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _))
 
 /-- `Spec B ⟶ Spec A` is a closed immersion. -/
-instance : IsClosedImmersion (quotientSpecMap F f) :=
+instance : AlgebraicGeometry.IsClosedImmersion (quotientSpecMap F f) :=
   IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 /-- A big fppf site containing `Spec A`. -/
-abbrev site : BigFppfSite.{u} := (BigFppfSite.exists_contains (limitBase F)).choose
+abbrev site : AlgebraicGeometry.BigFppfSite.{u} := (AlgebraicGeometry.BigFppfSite.exists_contains (limitBase F)).choose
 
 /-- The chosen site contains `Spec A`. -/
 theorem site_contains : (site F).Contains (limitBase F) :=
-  (BigFppfSite.exists_contains (limitBase F)).choose_spec
+  (AlgebraicGeometry.BigFppfSite.exists_contains (limitBase F)).choose_spec
 
 include hFs in
 /-- The chosen site contains every `Spec Aₙ`, a closed subscheme of `Spec A`. -/
 theorem site_contains_baseAt (n : ℕ) : (site F).Contains (baseAt F n) :=
-  have := GrothendieckExistence.isClosedImmersion_baseProjection F hFs n
+  have := AlgebraicGeometry.GrothendieckExistence.isClosedImmersion_baseProjection F hFs n
   (site F).contains_of_mono (baseProjection F n) (site_contains F)
 
 /-- The chosen site contains `Spec B`, a closed subscheme of `Spec A`. -/
@@ -121,8 +121,8 @@ theorem site_contains_quotient : (site F).Contains (Spec (quotientRing F f)) :=
   (site F).contains_of_mono (quotientSpecMap F f) (site_contains F)
 
 /-- `Spec B`, as an object of the big fppf site over `Spec A`. -/
-abbrev quotientObject : BigFppfOver (site F) (limitBase F) (site_contains F) :=
-  siteObject (site F) (limitBase F) (site_contains F) (site_contains_quotient F f)
+abbrev quotientObject : AlgebraicGeometry.BigFppfOver (site F) (limitBase F) (site_contains F) :=
+  AlgebraicGeometry.siteObject (site F) (limitBase F) (site_contains F) (site_contains_quotient F f)
     (quotientSpecMap F f)
 
 /-- The structure morphism `Spec B ⟶ Spec A` in the big fppf site over `Spec A`. -/
@@ -131,21 +131,21 @@ abbrev quotientObjectToBase :
   Over.homMk (quotientObject F f).hom (by simp)
 
 /-- `X = Spec B` as an algebraic space over `Spec A`. -/
-abbrev space : Over (schemeSpace (limitBaseObject F (site F) (site_contains F))) :=
-  Over.mk ((schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
+abbrev space : Over (AlgebraicGeometry.schemeSpace (limitBaseObject F (site F) (site_contains F))) :=
+  Over.mk ((AlgebraicGeometry.schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
     (quotientObjectToBase F f))
 
 /-- `X ⟶ Spec A` is a closed immersion. -/
 theorem isClosedImmersion_space_hom :
-    IsClosedImmersion (site F) (limitBase F) (site_contains F) (space F f).hom.hom :=
+    AlgebraicGeometry.Space.IsClosedImmersion (site F) (limitBase F) (site_contains F) (space F f).hom.hom :=
   (presheaf_yoneda_map_iff (site F) (limitBase F) (site_contains F)
       AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange
       (quotientObjectToBase F f)).2
-    (inferInstanceAs (IsClosedImmersion (quotientSpecMap F f)))
+    (inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (quotientSpecMap F f)))
 
 /-- `X ⟶ Spec A` is separated. -/
 theorem isSeparated_space_hom :
-    IsSeparated (site F) (limitBase F) (site_contains F) (space F f).hom.hom :=
+    AlgebraicGeometry.Space.IsSeparated (site F) (limitBase F) (site_contains F) (space F f).hom.hom :=
   isSeparated_of_isClosedImmersion _ _ _ _ (isClosedImmersion_space_hom F f)
 
 /-- `X ⟶ Spec A` is of finite presentation: `B = A/(f)` is cut out by one element. -/
@@ -218,15 +218,15 @@ abbrev structureObjectTransition (n : ℕ) :
 
 /-- `X ⟶ Spec A` is proper, being a closed immersion. -/
 theorem isProper_space_hom :
-    IsProper (site F) (limitBase F) (site_contains F) (space F f).hom.hom :=
-  isProper_of_isClosedImmersion _ _ _ (space F f).left.property (schemeSpace _).property _
+    AlgebraicGeometry.Space.IsProper (site F) (limitBase F) (site_contains F) (space F f).hom.hom :=
+  isProper_of_isClosedImmersion _ _ _ (space F f).left.property (AlgebraicGeometry.schemeSpace _).property _
     (isClosedImmersion_space_hom F f)
 
 /-- All of `|Xₙ|` is proper over `Spec Aₙ`: `Xₙ ⟶ Spec Aₙ` is a closed immersion. -/
 theorem isProperOver_univ (n : ℕ) :
     IsProperOver (site F) (limitBase F) (site_contains F)
       (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).property
-      (schemeSpace
+      (AlgebraicGeometry.schemeSpace
           (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) n)).property
       (spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs)
         (space F f) n).hom
@@ -236,7 +236,7 @@ theorem isProperOver_univ (n : ℕ) :
           (site_contains F) (isFinitePresentation_space_hom F f).1) n)
       Set.univ isClosed_univ :=
   isProper_comp' _ _ _ _ _ (spaceAt F (site F) (site_contains F)
-      (site_contains_baseAt F hFs) (space F f) n).property (schemeSpace _).property
+      (site_contains_baseAt F hFs) (space F f) n).property (AlgebraicGeometry.schemeSpace _).property
     (isProper_of_isClosedImmersion _ _ _
       (isClosedSubspace_reducedClosedSubspace _ _ _ _ _ _ _).1
       (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).property _
@@ -255,27 +255,27 @@ attribute [local instance] enoughInjectives_modules_ringUniverse
   isGrothendieckAbelian_modules_ringUniverse
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- Every affine étale chart of a scheme `T` that is locally Noetherian has Noetherian ring of
 functions. -/
-theorem isNoetherianRing_structurePresheaf (T : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+theorem isNoetherianRing_structurePresheaf (T : AlgebraicGeometry.BigFppfOver B S hS)
+    [IsLocallyNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)]
     (V : SmallEtale B S hS (yoneda.obj T)) (hV : IsAffine (chartScheme V)) :
     IsNoetherianRing ((structurePresheaf B S hS (yoneda.obj T)).obj (op V)) := by
   have hT : HasEtaleLocalProperty B S hS (yoneda.obj T)
       (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
-    ⟨T, 𝟙 _, presheaf_id_of_iso B S hS _ (fun _ _ f hf => by
+    ⟨T, 𝟙 _, AlgebraicGeometry.presheaf_id_of_iso B S hS _ (fun _ _ f hf => by
         have : IsIso f := hf
-        change Surjective ((BigFppfOver.toScheme B S hS).map f)
+        change Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
         infer_instance) T,
-      presheaf_id_of_iso B S hS _ (fun _ _ f hf => by
+      AlgebraicGeometry.presheaf_id_of_iso B S hS _ (fun _ _ f hf => by
         have : IsIso f := hf
-        change Etale ((BigFppfOver.toScheme B S hS).map f)
+        change Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
         infer_instance) T, inferInstance⟩
   have hVN : IsLocallyNoetherian (chartScheme V) :=
     (exists_atlas_iff_forall_etale B S hS (yoneda.obj T) _
-      (isAlgebraicSpace_yoneda B S hS T)).1 hT V.obj.left V.obj.hom V.property
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T)).1 hT V.obj.left V.obj.hom V.property
   change IsNoetherianRing Γ(chartScheme V, ⊤)
   exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
 
@@ -283,24 +283,24 @@ theorem isNoetherianRing_structurePresheaf (T : BigFppfOver B S hS)
 of finite type with `T` representable and locally Noetherian, `𝒪_X[0]` is pseudo-coherent
 relative to `T`. On a square of affine étale charts `U ⟶ V`, `RΓ(U, 𝒪_X)` has cohomology `𝒪_X(U)`
 in degree `0` only, a finite `𝒪_X(U)`-module, and `𝒪_T(V)` is Noetherian (Stacks 067F). -/
-theorem isRelativelyPseudoCoherent_structureObject (X : AlgebraicSpaces B S hS)
-    (T : BigFppfOver B S hS) [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
-    (g : X ⟶ schemeSpace T) (hg : IsLocallyOfFiniteType B S hS g.hom)
+theorem isRelativelyPseudoCoherent_structureObject (X : AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (T : AlgebraicGeometry.BigFppfOver B S hS) [IsLocallyNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)]
+    (g : X ⟶ AlgebraicGeometry.schemeSpace T) (hg : IsLocallyOfFiniteType B S hS g.hom)
     (hE : QcohDerived B S hS X ((DerivedCategory.singleFunctor _ 0).obj (SheafOfModules.unit _))) :
     IsRelativelyPseudoCoherent B S hS X.obj X.property g.hom hg ⟨_, hE⟩ := by
   intro m U V φ hc hU hV
   let := hU
   let := hV
-  let : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) :=
+  let : LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ) :=
     hg _ _ U.obj.hom V.obj.hom φ U.property V.property hc
-  let : Algebra ((structurePresheaf B S hS (schemeSpace T).obj).obj (op V))
+  let : Algebra ((structurePresheaf B S hS (AlgebraicGeometry.schemeSpace T).obj).obj (op V))
       ((structurePresheaf B S hS X.obj).obj (op U)) :=
-    (((BigFppfOver.toScheme B S hS).map φ).appTop.hom).toAlgebra
-  let : Algebra.FiniteType ((structurePresheaf B S hS (schemeSpace T).obj).obj (op V))
+    (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ).appTop.hom).toAlgebra
+  let : Algebra.FiniteType ((structurePresheaf B S hS (AlgebraicGeometry.schemeSpace T).obj).obj (op V))
       ((structurePresheaf B S hS X.obj).obj (op U)) :=
-    HasRingHomProperty.appTop (@LocallyOfFiniteType) ((BigFppfOver.toScheme B S hS).map φ)
+    HasRingHomProperty.appTop (@LocallyOfFiniteType) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ)
       inferInstance
-  have : IsNoetherianRing ((structurePresheaf B S hS (schemeSpace T).obj).obj (op V)) :=
+  have : IsNoetherianRing ((structurePresheaf B S hS (AlgebraicGeometry.schemeSpace T).obj).obj (op V)) :=
     isNoetherianRing_structurePresheaf T V hV
   have hUa : IsAffineChart B S hS X.obj U := hU
   let ev := _root_.SheafOfModules.evaluation
@@ -349,7 +349,7 @@ variable (hf : limit.π F (op 0) f = 0)
 
 /-- `Spec A₀ ⟶ X = Spec B`, as a morphism of algebraic spaces. -/
 def stageZeroSpaceMap :
-    schemeSpace (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) 0) ⟶
+    AlgebraicGeometry.schemeSpace (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) 0) ⟶
       (space F f).left :=
   ObjectProperty.homMk (yoneda.map (stageZeroToQuotient F hFs f hf))
 
@@ -383,7 +383,7 @@ theorem isPullback_stageZeroSpaceMap :
 
 /-- `Spec A₀ ≅ X₀`. -/
 abbrev stageZeroIso :
-    schemeSpace (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) 0) ≅
+    AlgebraicGeometry.schemeSpace (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) 0) ≅
       spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) 0 :=
   (isPullback_stageZeroSpaceMap F hFs f hf).isoIsPullback _ _
     (isPullback_spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) 0)
@@ -404,13 +404,13 @@ section TheSystem
 attribute [local instance] pointTopology
 
 variable (hFl : ∀ n : ℕ,
-    (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent)
+    (Ideal.LocallyNilpotent (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom)))
   (hFn : ∀ n : ℕ, IsNoetherianRing (F.obj (op n)))
 
 include hFn in
 /-- `Spec Aₙ` is locally Noetherian. -/
 theorem isLocallyNoetherian_baseObjectAt (n : ℕ) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+    IsLocallyNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
       (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) n)) := by
   have := hFn n
   change IsLocallyNoetherian (Spec (F.obj (op n)))
@@ -454,13 +454,13 @@ variable (hf : limit.π F (op 0) f = 0)
 
 /-- `Spec B` is affine. -/
 instance isAffine_quotientObject :
-    IsAffine ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
       (quotientObject F f)) :=
   inferInstanceAs (IsAffine (Spec _))
 
 /-- `Spec A` is affine. -/
 instance isAffine_limitBaseObject :
-    IsAffine ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
       (limitBaseObject F (site F) (site_contains F))) :=
   inferInstanceAs (IsAffine (Spec _))
 
@@ -482,7 +482,7 @@ theorem surjective_representedAffineCommRingCatHom_stageZeroToQuotient :
   refine (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.symm.surjective.comp
     (Function.Surjective.comp ?_ (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.surjective)
   exact Ideal.Quotient.lift_surjective_of_surjective _ _
-    (GrothendieckExistence.surjective_limit_π F hFs 0)
+    (AlgebraicGeometry.GrothendieckExistence.surjective_limit_π F hFs 0)
 
 /-- The kernel of `Γ(Spec B) ⟶ Γ(Spec A₀)` is nilpotent when that of `A ⟶ A₀` is. -/
 theorem isNilpotent_ker_representedAffineCommRingCatHom_stageZeroToQuotient
@@ -519,19 +519,19 @@ theorem isNilpotent_ker_representedAffineCommRingCatHom_stageZeroToQuotient
     hx
 
 /-- `RΓ(U, 𝒪[0]) ≅ Γ(U, 𝒪)[0]` on an affine representable algebraic space. -/
-theorem nonempty_representedAffineDerivedSections_unit_iso {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] :
+theorem nonempty_representedAffineDerivedSections_unit_iso {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
+    {hS : B.Contains S} (U : AlgebraicGeometry.BigFppfOver B S hS) [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] :
     Nonempty ((representedAffineDerivedSections B S hS U).obj
         ((DerivedCategory.singleFunctor _ 0).obj (SheafOfModules.unit _)) ≅
       (DerivedCategory.singleFunctor _ 0).obj
-        (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) := by
+        (ModuleCat.of Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) := by
   let E : DerivedCategory (AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
-      (isAlgebraicSpace_yoneda B S hS U)) :=
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :=
     (DerivedCategory.singleFunctor _ 0).obj (SheafOfModules.unit _)
-  have hE : QcohDerived B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ E :=
+  have hE : QcohDerived B S hS ⟨yoneda.obj U, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ E :=
     qcohDerived_singleFunctor_structureModule (X := yoneda.obj U)
-      (hX := isAlgebraicSpace_yoneda B S hS U)
+      (hX := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
   have : (representedAffineSections B S hS U).IsRightAdjoint :=
     (representedAffineAssociatedAdjunction B S hS U).isRightAdjoint
   have hz (j : ℤ) (hj : j ≠ 0) : IsZero ((DerivedCategory.homologyFunctor _ j).obj
@@ -541,8 +541,8 @@ theorem nonempty_representedAffineDerivedSections_unit_iso {B : BigFppfSite.{u}}
     rcases lt_or_gt_of_ne hj with hj | hj
     · exact DerivedCategory.isZero_of_isGE E 0 j hj
     · exact DerivedCategory.isZero_of_isLE E 0 j hj
-  obtain ⟨e⟩ := ((representedAffineDerivedSections B S hS U).obj
-    E).nonempty_iso_singleFunctor_homologyFunctor_of_isZero 0 hz
+  obtain ⟨e⟩ := (DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero ((representedAffineDerivedSections B S hS U).obj
+    E) 0 hz)
   exact ⟨e ≪≫ (DerivedCategory.singleFunctor _ 0).mapIso
     (representedAffineDerivedSectionsHomologyIso B S hS U E hE 0 ≪≫
       (representedAffineSections B S hS U).mapIso
@@ -563,9 +563,9 @@ theorem nonempty_representedAffineDerivedExtension_iso
           ((representedAffineDerivedSections (site F) (limitBase F) (site_contains F)
             (quotientObject F f)).obj K) ≅
       (DerivedCategory.singleFunctor _ 0).obj
-        (ModuleCat.of Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+        (ModuleCat.of Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
             (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) 0), ⊤)
-          Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+          Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
             (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) 0), ⊤))) := by
   have := isIso_representedAffineDerivedSectionsBaseChangeMap (site F) (limitBase F)
     (site_contains F) (stageZeroToQuotient F hFs f hf) K hK
@@ -634,7 +634,7 @@ theorem not_exists_isRelativelyPseudoCoherent_stageZero_iso
             (space F f) 0)).obj K ≅ structureObjectAt F hFs f 0) := by
   rintro ⟨K, hK, hpc, ⟨ψ⟩⟩
   let T := quotientObject F f
-  let RT := Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj T, ⊤)
+  let RT := Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj T, ⊤)
   obtain ⟨e₁⟩ := nonempty_representedAffineDerivedExtension_iso F hFs f hf K hK ψ
   obtain ⟨eM⟩ :=
     StacksDraft.Perfect.nonempty_iso_singleFunctor_self_of_totalDerivedExtensionScalars_iso
@@ -665,7 +665,7 @@ theorem not_exists_isRelativelyPseudoCoherent_stageZero_iso
       · exact DerivedCategory.isZero_of_isGE _ 0 i hi
       · exact DerivedCategory.isZero_of_isLE _ 0 i hi
     exact hz'.of_iso (e i)
-  obtain ⟨eN⟩ := N.nonempty_iso_singleFunctor_homologyFunctor_of_isZero 0 hz
+  obtain ⟨eN⟩ := (DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero N 0 hz)
   let e₀ : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) 0).obj N ≅ ModuleCat.of R R :=
     e 0 ≪≫ (DerivedCategory.singleFunctorCompHomologyFunctorIso (ModuleCat.{u} RT) 0).app
       (ModuleCat.of RT RT)
@@ -677,7 +677,7 @@ theorem not_exists_isRelativelyPseudoCoherent_stageZero_iso
   have hU : IsAffine (chartScheme U) := isAffine_quotientObject F f
   have hV : IsAffine (chartScheme V) := isAffine_limitBaseObject F
   let RA := (structurePresheaf (site F) (limitBase F) (site_contains F)
-    (schemeSpace (limitBaseObject F (site F) (site_contains F))).obj).obj (op V)
+    (AlgebraicGeometry.schemeSpace (limitBaseObject F (site F) (site_contains F))).obj).obj (op V)
   let : Algebra RA R := (quotientSpecMap F f).appTop.hom.toAlgebra
   let α : MvPolynomial (Fin 0) RA →ₐ[RA] R :=
     (Algebra.ofId RA R).comp (MvPolynomial.isEmptyAlgEquiv RA (Fin 0)).toAlgHom

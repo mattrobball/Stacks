@@ -168,13 +168,13 @@ restrictions, `Stacks.EtaleCohomology.etaleRestriction` and
 `Stacks.EtaleCohomology.etaleRestrictionSets`, are its instantiations. -/
 abbrev etaleRestrictionAt :
     Sheaf X.smallEtaleTopology A ⥤ Sheaf U.smallEtaleTopology A :=
-  (smallEtaleCompose j).sheafPushforwardContinuous A U.smallEtaleTopology X.smallEtaleTopology
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous A U.smallEtaleTopology X.smallEtaleTopology
 
 /-- The sections of `G|_U` over an object `V` of the small étale site of `U` are the sections of
 `G` over `V` regarded as a scheme étale over `X`. -/
 theorem etaleRestrictionAt_obj_val_obj (G : Sheaf X.smallEtaleTopology A) (V : U.Etale) :
     ((etaleRestrictionAt j A).obj G).obj.obj (op V) =
-      G.obj.obj (op ((smallEtaleCompose j).obj V)) :=
+      G.obj.obj (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V)) :=
   rfl
 
 /-- An object of the small étale site of `X` equipped with a morphism to `smallEtaleObj j`,
@@ -188,7 +188,7 @@ abbrev descendOver {Z : X.Etale} (g : Z ⟶ smallEtaleObj j) : U.Etale :=
 morphism of schemes is the identity; only the structure morphism to `X` has been rewritten,
 using that `g` is a morphism over `X`. -/
 def descendOverIso {Z : X.Etale} (g : Z ⟶ smallEtaleObj j) :
-    (smallEtaleCompose j).obj (descendOver j g) ≅ Z :=
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (descendOver j g) ≅ Z :=
   MorphismProperty.Over.isoMk (Iso.refl _)
     ((Category.id_comp _).trans (MorphismProperty.Over.w g).symm)
 
@@ -209,7 +209,7 @@ transported along that isomorphism. -/
 theorem isIso_app_of_isIso_etaleRestrictionAt (i : ι)
     (h : IsIso ((etaleRestrictionAt (u i) A).map φ)) {Z : X.Etale}
     (g : Z ⟶ smallEtaleObj (u i)) : IsIso (φ.hom.app (op Z)) := by
-  have hV : IsIso (φ.hom.app (op ((smallEtaleCompose (u i)).obj (descendOver (u i) g)))) :=
+  have hV : IsIso (φ.hom.app (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (u i)).obj (descendOver (u i) g)))) :=
     (NatTrans.isIso_iff_isIso_app _).mp
       ((ObjectProperty.isIso_hom_iff _).mpr h) (op (descendOver (u i) g))
   have : IsIso (φ.hom.app (op Z) ≫ G.obj.map (descendOverIso (u i) g).hom.op) := by
@@ -256,10 +256,10 @@ for an étale morphism, and the inverse image is the form in which base-change m
 étale sites are stated. -/
 theorem isIso_of_isIso_etaleAbelianInverseImage_of_coversTop
     (hcov : X.smallEtaleTopology.CoversTop fun i ↦ smallEtaleObj (u i))
-    (h : ∀ i, haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} (U i)
+    (h : ∀ i, haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} (U i)
       IsIso ((etaleAbelianInverseImage.{u, t} (u i)).map φ)) : IsIso φ :=
   isIso_of_isIso_etaleRestrictionAt φ u hcov fun i ↦
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} (U i)
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} (U i)
     (NatIso.isIso_map_iff (etaleAbelianInverseImageRestrictionIso.{u, t} (u i)) φ).mp (h i)
 
 end LocalityAbelian
@@ -337,7 +337,7 @@ section
 variable {X Y U YU : Scheme.{u}} {h : Y ⟶ X} {j : U ⟶ X} [Etale j] {hU : YU ⟶ U} {pY : YU ⟶ Y}
 
 /-- The projection of a cartesian square to the side opposite an étale morphism is étale. -/
-theorem etale_of_isPullback_snd (upper : IsPullback hU pY j h) : Etale pY :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (upper : IsPullback hU pY j h) : Etale pY :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback upper inferInstance
 
 /-- For an arbitrary cartesian square of schemes
@@ -355,20 +355,20 @@ the canonical isomorphism of the two cartesian squares.
 
 `AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIso` is the case where the square is
 the chosen pullback square. -/
-def smallEtaleComposeBaseChangeIsoOfIsPullback (upper : IsPullback hU pY j h) :
-    haveI := etale_of_isPullback_snd upper
-    smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange h ≅
-      Stacks.EtaleCohomology.smallEtaleBaseChange hU ⋙ smallEtaleCompose pY := by
-  haveI := etale_of_isPullback_snd upper
+def _root_.Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback (upper : IsPullback hU pY j h) :
+    haveI := Stacks.AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
+    Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange h ≅
+      Stacks.EtaleCohomology.smallEtaleBaseChange hU ⋙ Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose pY := by
+  haveI := Stacks.AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
   apply Functor.fullyFaithfulCancelRight (Scheme.Etale.forget Y)
-  calc (smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange h) ⋙
+  calc (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange h) ⋙
         Scheme.Etale.forget Y
       = Scheme.Etale.forget U ⋙ (CategoryTheory.Over.map j ⋙ CategoryTheory.Over.pullback h) :=
         rfl
     _ ≅ Scheme.Etale.forget U ⋙
           (CategoryTheory.Over.pullback hU ⋙ CategoryTheory.Over.map pY) :=
-        Functor.isoWhiskerLeft _ (overPullbackBaseChangeIso pY hU h j upper.flip)
-    _ = (Stacks.EtaleCohomology.smallEtaleBaseChange hU ⋙ smallEtaleCompose pY) ⋙
+        Functor.isoWhiskerLeft _ (Stacks.CategoryTheory.overPullbackBaseChangeIso pY hU h j upper.flip)
+    _ = (Stacks.EtaleCohomology.smallEtaleBaseChange hU ⋙ Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose pY) ⋙
           Scheme.Etale.forget Y := rfl
 
 end
@@ -405,20 +405,20 @@ composites are identified by `smallEtaleComposeBaseChangeIsoOfIsPullback`.
 `Stacks.EtaleCohomology.smallEtaleRestrictionPushforwardBaseChangeIso` is the case where the
 square is the chosen pullback square. -/
 def etaleRestrictionPushforwardIsoOfIsPullback (upper : IsPullback hU pY j h) :
-    haveI := etale_of_isPullback_snd upper
+    haveI := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
     etaleRestrictionAt pY A ⋙
         (smallEtaleBaseChange hU).sheafPushforwardContinuous A
           U.smallEtaleTopology YU.smallEtaleTopology ≅
       (smallEtaleBaseChange h).sheafPushforwardContinuous A
           X.smallEtaleTopology Y.smallEtaleTopology ⋙
         etaleRestrictionAt j A := by
-  haveI := etale_of_isPullback_snd upper
-  have := Functor.isContinuous_comp (smallEtaleCompose j) (smallEtaleBaseChange h)
+  haveI := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
+  have := Functor.isContinuous_comp (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) (smallEtaleBaseChange h)
     U.smallEtaleTopology X.smallEtaleTopology Y.smallEtaleTopology
   exact Functor.sheafPushforwardContinuousComp'
-      (smallEtaleComposeBaseChangeIsoOfIsPullback upper).symm A
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback upper).symm A
       U.smallEtaleTopology YU.smallEtaleTopology Y.smallEtaleTopology ≪≫
-    (Functor.sheafPushforwardContinuousComp (smallEtaleCompose j) (smallEtaleBaseChange h) A
+    (Functor.sheafPushforwardContinuousComp (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) (smallEtaleBaseChange h) A
       U.smallEtaleTopology X.smallEtaleTopology Y.smallEtaleTopology).symm
 
 /-- **The identification `(h_* G)|_U = h_{U,*}(G|_{YU})` for abelian sheaves**, in the names the
@@ -426,10 +426,10 @@ abelian étale development uses: it is `etaleRestrictionPushforwardIsoOfIsPullba
 coefficients `AddCommGrpCat.{max (u + 1) t}`, both sides being definitionally the same
 functors. -/
 def etaleAbelianRestrictionPushforwardIsoOfIsPullback (upper : IsPullback hU pY j h) :
-    haveI := etale_of_isPullback_snd upper
+    haveI := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
     etaleRestriction.{u, t} pY ⋙ etaleAbelianDirectImage.{u, t} hU ≅
       etaleAbelianDirectImage.{u, t} h ⋙ etaleRestriction.{u, t} j :=
-  haveI := etale_of_isPullback_snd upper
+  haveI := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
   etaleRestrictionPushforwardIsoOfIsPullback AddCommGrpCat.{max (u + 1) t} upper
 
 end RestrictionPushforward
@@ -454,14 +454,14 @@ source's own argument for it: both sides are the inverse image along the common 
 composite is the composite of the inverse images
 (`Stacks.EtaleCohomology.etaleAbelianInverseImageCompIso`). -/
 def etaleAbelianInverseImageRestrictionFactorizationIso (hfac : fU ≫ v = j ≫ f) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} U
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} U
     etaleAbelianInverseImage.{u, t} f ⋙ etaleRestriction.{u, t} j ≅
       etaleRestriction.{u, t} v ⋙ etaleAbelianInverseImage.{u, t} fU :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} S
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} U
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} V
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} S
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} U
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) t} V
   Functor.isoWhiskerLeft (etaleAbelianInverseImage.{u, t} f)
       (etaleAbelianInverseImageRestrictionIso.{u, t} j).symm ≪≫
     (etaleAbelianInverseImageCompIso.{u, t} j f).symm ≪≫

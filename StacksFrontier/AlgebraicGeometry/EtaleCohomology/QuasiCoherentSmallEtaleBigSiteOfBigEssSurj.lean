@@ -42,13 +42,15 @@ together with the cartesianness of quasi-coherent modules between affine objects
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The equivalence between the quasi-coherent modules on the small étale site of `S` and those
 on the big site `(Sch/S)_τ`, at an arbitrary `τ`, **over the big-site essential surjectivity
@@ -57,7 +59,7 @@ alone**.
 This is `AlgebraicGeometry.smallEtaleBigSiteQuasicoherentEquivalence` with its small étale
 hypothesis discharged by `AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'`. -/
 public noncomputable def smallEtaleBigSiteQuasicoherentEquivalenceOfBigEssSurj
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S) (τ : SiteKind)
     (hbig : BigFppfOver.BaseQuasicoherentIsEssImageAssociatedModule BF S hF τ) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -70,7 +72,7 @@ public noncomputable def smallEtaleBigSiteQuasicoherentEquivalenceOfBigEssSurj
 /-- `AlgebraicGeometry.smallEtaleBigSiteQuasicoherentEquivalenceOfBigEssSurj` at `τ = étale`:
 `QCoh(S_étale, 𝒪) ≌ QCoh((Sch/S)_étale, 𝒪)`, over the big étale essential surjectivity alone. -/
 public noncomputable def smallEtaleBigEtaleQuasicoherentEquivalenceOfBigEssSurj
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S)
     (hbig : BigFppfOver.BaseQuasicoherentIsEssImageAssociatedModule BF S hF .etale) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -82,7 +84,7 @@ public noncomputable def smallEtaleBigEtaleQuasicoherentEquivalenceOfBigEssSurj
 /-- `AlgebraicGeometry.smallEtaleBigSiteQuasicoherentEquivalenceOfBigEssSurj` at `τ = fppf`:
 `QCoh(S_étale, 𝒪) ≌ QCoh((Sch/S)_fppf, 𝒪)`, over the big fppf essential surjectivity alone. -/
 public noncomputable def smallEtaleBigFppfQuasicoherentEquivalenceOfBigEssSurj
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S)
     (hbig : BigFppfOver.BaseQuasicoherentIsEssImageAssociatedModule BF S hF .fppf) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -94,3 +96,4 @@ public noncomputable def smallEtaleBigFppfQuasicoherentEquivalenceOfBigEssSurj
 end AlgebraicGeometry
 
 end
+end Stacks

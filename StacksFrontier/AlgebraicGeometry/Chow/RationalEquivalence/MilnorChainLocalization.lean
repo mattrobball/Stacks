@@ -108,7 +108,7 @@ namespace AlgebraicGeometry
 /-- **A compact subset of a scheme is contained in a quasi-compact open.** The affine opens
 cover the scheme and are quasi-compact, so finitely many of them already cover the subset and
 their union is a quasi-compact open. -/
-theorem exists_isCompact_opens_superset {X : Scheme.{u}} {K : Set X} (hK : IsCompact K) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isCompact_opens_superset {X : Scheme.{u}} {K : Set X} (hK : IsCompact K) :
     ∃ V : X.Opens, IsCompact (V : Set X) ∧ K ⊆ (V : Set X) := by
   have hcover : K ⊆ ⋃ U : X.affineOpens, ((U : X.Opens) : Set X) := by
     intro x _
@@ -126,21 +126,21 @@ theorem exists_isCompact_opens_superset {X : Scheme.{u}} {K : Set X} (hK : IsCom
 quasi-compact open `V` is homeomorphic to `V` intersected with the image, which is quasi-compact
 by `AlgebraicGeometry.isCompact_inter_of_isLocallyNoetherian`. -/
 @[sga "3 VIB 1.4.2" "Open immersions"]
-theorem quasiCompact_of_isOpenImmersion {X U : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.quasiCompact_of_isOpenImmersion {X U : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X)
     [IsOpenImmersion j] : QuasiCompact j := by
   refine ⟨fun V hVopen hV ↦ ?_⟩
   refine j.isOpenEmbedding.isInducing.isCompact_iff.mpr ?_
   rw [Set.image_preimage_eq_inter_range]
-  exact isCompact_inter_of_isLocallyNoetherian ⟨V, hVopen⟩ hV (Set.range j.base)
+  exact Stacks.AlgebraicGeometry.isCompact_inter_of_isLocallyNoetherian ⟨V, hVopen⟩ hV (Set.range j.base)
 
 /-- **An open immersion into a scheme locally of finite type over a locally Noetherian base is
 quasi-compact**, because such a scheme is itself locally Noetherian. -/
 @[sga "3 VIB 1.4.2" "Open immersions"]
-theorem quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType {X U S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType {X U S : Scheme.{u}}
     [IsLocallyNoetherian S] (q : X ⟶ S) [LocallyOfFiniteType q] (j : U ⟶ X)
     [IsOpenImmersion j] : QuasiCompact j :=
   let := LocallyOfFiniteType.isLocallyNoetherian q
-  quasiCompact_of_isOpenImmersion j
+  Stacks.AlgebraicGeometry.quasiCompact_of_isOpenImmersion j
 
 end AlgebraicGeometry
 
@@ -154,7 +154,7 @@ source of the divisor differential of Stacks 0GU3, and for `n = 2` the source of
 differential of Stacks 0GU9. -/
 abbrev MilnorChainGroup (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) (m : ℤ)
     (n : ℕ) : Type u :=
-  ↥(locallyFiniteDirectSum X (pointsOfDimension C p m)
+  ↥(AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C p m)
     fun x ↦ MilnorKTheory (X.residueField x.val) n)
 
 /-! ### The two transports of degree-one Milnor K-theory agree -/
@@ -264,10 +264,10 @@ quasi-compact open of `Z` lies in a quasi-compact open of `X`, and distinct poin
 distinct images. -/
 theorem milnorChainComapPi_mem (m : ℤ) (n : ℕ) (a : MilnorChainGroup C p m n) :
     milnorChainComapPi C p f hbij m n a.val ∈
-      locallyFiniteDirectSum Z (pointsOfDimension C (f ≫ p) m)
+      AlgebraicGeometry.locallyFiniteDirectSum Z (pointsOfDimension C (f ≫ p) m)
         fun z ↦ MilnorKTheory (Z.residueField z.val) n := by
   intro W hW
-  obtain ⟨V, hV, hKV⟩ := exists_isCompact_opens_superset (hW.image f.continuous)
+  obtain ⟨V, hV, hKV⟩ := AlgebraicGeometry.exists_isCompact_opens_superset (hW.image f.continuous)
   refine Set.Finite.of_finite_image (f := immersionPoint C p f hbij m)
     ((a.property V hV).subset ?_)
     (Set.injOn_of_injective (immersionPoint_injective C p f hinj hbij m))
@@ -281,7 +281,7 @@ def milnorChainComap (m : ℤ) (n : ℕ) :
     MilnorChainGroup C p m n →+ MilnorChainGroup C (f ≫ p) m n :=
   AddMonoidHom.codRestrict
     ((milnorChainComapPi C p f hbij m n).comp
-      (locallyFiniteDirectSum X (pointsOfDimension C p m)
+      (AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C p m)
         fun x ↦ MilnorKTheory (X.residueField x.val) n).subtype) _
     (milnorChainComapPi_mem C p f hinj hbij m n)
 
@@ -413,7 +413,7 @@ a quasi-compact open of `Z`. -/
 theorem milnorChainExtendPi_mem (hqc : QuasiCompact f) (m : ℤ) (n : ℕ)
     (a : MilnorChainGroup C (f ≫ p) m n) :
     milnorChainExtendPi C p f hbij m n a.val ∈
-      locallyFiniteDirectSum X (pointsOfDimension C p m)
+      AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C p m)
         fun x ↦ MilnorKTheory (X.residueField x.val) n := by
   intro V hV
   have hVc : IsCompact ((f ⁻¹ᵁ V : Z.Opens) : Set Z) :=
@@ -439,7 +439,7 @@ def milnorChainExtend (hqc : QuasiCompact f) (m : ℤ) (n : ℕ) :
     MilnorChainGroup C (f ≫ p) m n →+ MilnorChainGroup C p m n :=
   AddMonoidHom.codRestrict
     ((milnorChainExtendPi C p f hbij m n).comp
-      (locallyFiniteDirectSum Z (pointsOfDimension C (f ≫ p) m)
+      (AlgebraicGeometry.locallyFiniteDirectSum Z (pointsOfDimension C (f ≫ p) m)
         fun z ↦ MilnorKTheory (Z.residueField z.val) n).subtype) _
     (milnorChainExtendPi_mem C p f hinj hbij hqc m n)
 
@@ -533,7 +533,7 @@ theorem milnorChainExtend_milnorChainComap_add
           (bijective_residueFieldMap_closedImmersion i) m n a) +
       milnorChainExtend C p j (injective_base_of_isOpenImmersion j)
         (bijective_residueFieldMap_openImmersion j)
-        (quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p j) m n
+        (AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p j) m n
         (milnorChainComap C p j (injective_base_of_isOpenImmersion j)
           (bijective_residueFieldMap_openImmersion j) m n a) = a := by
   refine Subtype.ext (funext fun x ↦ ?_)
@@ -605,14 +605,14 @@ def milnorChainLocalizationSplitting (hcomp : Set.range i.base = (Set.range j.ba
   s := AddCommGrpCat.ofHom
     (milnorChainExtend C p j (injective_base_of_isOpenImmersion j)
       (bijective_residueFieldMap_openImmersion j)
-      (quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p j) m n)
+      (AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p j) m n)
   f_r := AddCommGrpCat.hom_ext
     (milnorChainComap_milnorChainExtend C p i (injective_base_of_isClosedImmersion i)
       (bijective_residueFieldMap_closedImmersion i) inferInstance m n)
   s_g := AddCommGrpCat.hom_ext
     (milnorChainComap_milnorChainExtend C p j (injective_base_of_isOpenImmersion j)
       (bijective_residueFieldMap_openImmersion j)
-      (quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p j) m n)
+      (AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p j) m n)
   id := AddCommGrpCat.hom_ext (AddMonoidHom.ext fun a ↦
     milnorChainExtend_milnorChainComap_add C p i j hcomp m n a)
 

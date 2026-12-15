@@ -35,15 +35,17 @@ over the affine components of `U`, which are quotients of the sections of `ℳ` 
 * [Stacks Project, Section 000H](https://stacks.math.columbia.edu/tag/000H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The sections of the pullback of a quasi-coherent module over the Zariski opens of an étale
 chart of the source are uniformly bounded below the cutoff.**  Let `a : Y ⟶ X` be a morphism of
@@ -52,7 +54,7 @@ algebraic spaces and `ℳ` a quasi-coherent `𝒪_X`-module whose sections over 
 `B.cutoff` bounds the sections of `a^*ℳ` over the étale charts cut out by all the Zariski opens
 of the scheme of `W`. -/
 theorem exists_mk_modulePullback_openChart_sections_le {X Y : AlgebraicSpaces B S hS}
-    (a : Y ⟶ X) (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (a : Y ⟶ X) (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hbound : ∀ U : (SmallEtale B S hS X.obj)ᵒᵖ, HasCardinalLT (M.val.obj U) B.cutoff)
     (Wc : SmallEtale B S hS Y.obj) :
     ∃ c < B.cutoff, ∀ Ω : (chartScheme Wc).Opens,
@@ -66,7 +68,7 @@ theorem exists_mk_modulePullback_openChart_sections_le {X Y : AlgebraicSpaces B 
   let P' := hf.pullback f
   let snd : P' ⟶ T := hf.snd f
   let fst' : P' ⟶ U := hf.fst' f
-  have hsndSurj : Surjective ((BigFppfOver.toScheme B S hS).map snd) := hsurj.property_snd f
+  have hsndSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) := hsurj.property_snd f
   let V0 : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk u, het⟩
   let W0 : SmallEtale B S hS Y.obj := ⟨CostructuredArrow.mk (yoneda.map snd ≫ Wc.obj.hom),
     etale_comp_of_scheme B S hS snd Wc.obj.hom (het.property_snd f) Wc.property⟩
@@ -81,7 +83,7 @@ theorem exists_mk_modulePullback_openChart_sections_le {X Y : AlgebraicSpaces B 
       ((BigFppfOver.toScheme B S hS).map (j i)) := hjimm
   let O : I → (chartScheme V0).Opens := fun i =>
     ((BigFppfOver.toScheme B S hS).map (j i)).opensRange
-  have hOaff : ∀ i, IsAffineOpen (O i) := fun i => have := hWaff i; isAffineOpen_opensRange _
+  have hOaff : ∀ i, AlgebraicGeometry.IsAffineOpen (O i) := fun i => have := hWaff i; AlgebraicGeometry.isAffineOpen_opensRange _
   have hcov : ⨆ i, O i = ⊤ :=
     iSup_opensRange_eq_top_of_sigma_iso (fun i => (BigFppfOver.toScheme B S hS).map (j i)) e hje
   have hcO : ∀ i, #Γ(P0, O i) ≤ c := by
@@ -104,15 +106,15 @@ theorem exists_mk_modulePullback_openChart_sections_le {X Y : AlgebraicSpaces B 
     rw [hc, mk_restrictToChart_sections]
     exact (hasCardinalLT_iff_cardinal_mk_lt _ _).1 (hbound _)
   set Yp := (BigFppfOver.toScheme B S hS).obj P'
-  have hY : Yp.size < B.cutoff := P'.left.property
-  refine ⟨max Yp.size c ^ Yp.size, power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff
+  have hY : (AlgebraicGeometry.Scheme.size Yp) < B.cutoff := P'.left.property
+  refine ⟨max (AlgebraicGeometry.Scheme.size Yp) c ^ (AlgebraicGeometry.Scheme.size Yp), Cardinal.power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit (max_lt hY hclt) hY, fun Ω => ?_⟩
   let M' := (modulePullback B S hS a).obj M
   let g : W0 ⟶ Wc := ObjectProperty.homMk (CostructuredArrow.homMk snd rfl)
   let cΩ := openChartRestrict B S hS Y.obj g Ω
-  have hcΩ : Surjective ((BigFppfOver.toScheme B S hS).map
+  have hcΩ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS Y.obj).map cΩ)) :=
-    IsZariskiLocalAtTarget.restrict hsndSurj Ω
+    AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hsndSurj Ω
   have hinj : Function.Injective (M'.val.map cΩ.op) := by
     intro s t hst
     have hsep := Stacks.SheafOfModules.isSeparated_presheaf M' _
@@ -125,13 +127,14 @@ theorem exists_mk_modulePullback_openChart_sections_le {X Y : AlgebraicSpaces B 
           (chartSchemeMap g ⁻¹ᵁ Ω)))) := Cardinal.mk_le_of_injective hinj
     _ = #Γ(restrictToChart B S hS Y.property M' W0, chartSchemeMap g ⁻¹ᵁ Ω) :=
         (mk_restrictToChart_sections Y M' W0 _).symm
-    _ = #Γ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map fst')).obj P0,
+    _ = #Γ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map fst')).obj P0,
           chartSchemeMap g ⁻¹ᵁ Ω) :=
-        (Cardinal.mk_congr ((SheafOfModules.evaluation _ (op (chartSchemeMap g ⁻¹ᵁ Ω)) ⋙
+        (Cardinal.mk_congr ((_root_.SheafOfModules.evaluation _ (op (chartSchemeMap g ⁻¹ᵁ Ω)) ⋙
           forget₂ _ AddCommGrpCat).mapIso ebc).addCommGroupIsoToAddEquiv.toEquiv).symm
-    _ ≤ max Yp.size c ^ Yp.size :=
+    _ ≤ max (AlgebraicGeometry.Scheme.size Yp) c ^ (AlgebraicGeometry.Scheme.size Yp) :=
         Scheme.Modules.mk_sections_pullback_le _ P0 O hOaff hcov hcO _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

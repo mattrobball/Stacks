@@ -42,13 +42,13 @@ open ExtensionTorsor
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 variable (ℓ : ℕ) [Fact ℓ.Prime] {k : Type u} [Field k] {W : Scheme.{u}}
-  (f : W ⟶ Spec (.of k)) (jc : CompactificationOf (Over.mk f))
+  (f : W ⟶ Spec (.of k)) (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`Ext^q_W(Λ_W, Λ_W) ≅ Ext^q_X̄(j_! Λ_W, j_! Λ_W)`** for a compactification `j`: the class
 `x` goes to the adjoint of `x` followed by the unit `Λ_W → j⁻¹ j_! Λ_W` of `j_! ⊣ j⁻¹`, which is
 invertible. -/
 theorem bijective_ext_extensionByZero_of_compactification (q : ℕ) :
-    Function.Bijective (fun x : Ext (unitSheaf (X := W) ℓ) (unitSheaf (X := W) ℓ) q =>
+    Function.Bijective (fun x : Abelian.Ext (unitSheaf (X := W) ℓ) (unitSheaf (X := W) ℓ) q =>
       Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) jc.immersion)
         (unitSheaf (X := W) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ)) q
@@ -69,51 +69,51 @@ zero over `k` separably closed, a compactification `j : W → X̄` and an inject
 `H⁰_c(W)`, duality holds at `j_! Λ` of the constant sheaf on the dense open `W`, and
 `Ext^q_X̄(j_! Λ_W, j_! Λ_W) = 0` for `q > 0`. -/
 theorem exists_dense_isDualityPerfect_of_smoothOfRelativeDimension_zero
-    (t : Ext (unitSheaf (X := jc.space) ℓ)
+    (t : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * 0) →+ ZMod ℓ) (ht : Function.Injective t) :
     ∃ W₀ : W.Opens, Dense (W₀ : Set W) ∧
-      Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * 0) t ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj
             (unitSheaf (X := W) ℓ))) ∧
-      ∀ q, 2 * 0 < q → Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
+      ∀ q, 2 * 0 < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
         jc.immersion).obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj
           (unitSheaf (X := W) ℓ)))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           (unitSheaf (X := W) ℓ)) q) := by
   have hp : ℓ.Prime := Fact.out
   have : NeZero ℓ := ⟨hp.ne_zero⟩
-  have := isProper_of_smoothOfRelativeDimension_zero f jc
+  have := AlgebraicGeometry.isProper_of_smoothOfRelativeDimension_zero f jc
   obtain ⟨w⟩ := IrreducibleSpace.toNonempty (X := W)
   have : Nonempty W := ⟨w⟩
   have hdim : topologicalKrullDim W ≤ (0 : ℕ) :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 0 f).le
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 0 f).le
   let D := (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ)
   have hb := bijective_ext_extensionByZero_of_compactification ℓ f jc
   -- `Ext^q(D, D) = H^q(W, Λ)` vanishes for `q > 0` and has `ℓ` elements for `q = 0`
-  have hvan : ∀ q, 0 < q → Subsingleton (Ext D D q) := fun q hq =>
+  have hvan : ∀ q, 0 < q → Subsingleton (Abelian.Ext D D q) := fun q hq =>
     have := subsingleton_ext_constantModuleSheaf_zmod_of_proper f 0 hdim ℓ
       (unitSheaf (X := W) ℓ) q (by omega)
     (hb q).2.subsingleton
-  have hcard0 : Nat.card (Ext D D 0) = ℓ :=
+  have hcard0 : Nat.card (Abelian.Ext D D 0) = ℓ :=
     (Nat.card_eq_of_bijective _ (hb 0)).symm.trans (LevelChange.natCard_ext_zero_unitSheaf ℓ)
-  have : Finite (Ext D D 0) := Nat.finite_of_card_ne_zero (by rw [hcard0]; exact hp.ne_zero)
+  have : Finite (Abelian.Ext D D 0) := Nat.finite_of_card_ne_zero (by rw [hcard0]; exact hp.ne_zero)
   obtain ⟨eH⟩ := nonempty_ext_zero_addEquiv_zmod_of_smoothOfRelativeDimension_zero ℓ f jc
-  have hPD : Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ) D (2 * 0) t D := by
+  have hPD : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ) D (2 * 0) t D := by
     intro i j h
     obtain ⟨rfl, rfl⟩ : i = 0 ∧ j = 0 := by omega
-    have hinj : Function.Injective (Ext.dualityPairing (unitSheaf (X := jc.space) ℓ) D (2 * 0) t
+    have hinj : Function.Injective (CategoryTheory.Abelian.Ext.dualityPairing (unitSheaf (X := jc.space) ℓ) D (2 * 0) t
         D h) := by
       intro x y hxy
       have e := congrArg (fun φ => φ (Ext.mk₀ (𝟙 D))) hxy
-      simp only [Ext.dualityPairing_apply] at e
+      simp only [CategoryTheory.Abelian.Ext.dualityPairing_apply] at e
       rw [Ext.comp_mk₀_id, Ext.comp_mk₀_id] at e
       exact ht e
-    have hcardH : Nat.card (Ext D D 0 →+ ZMod ℓ) = ℓ := by
+    have hcardH : Nat.card (Abelian.Ext D D 0 →+ ZMod ℓ) = ℓ := by
       rw [natCard_addMonoidHom_zmod, hcard0]
-    have : Finite (Ext D D 0 →+ ZMod ℓ) :=
+    have : Finite (Abelian.Ext D D 0 →+ ZMod ℓ) :=
       Nat.finite_of_card_ne_zero (by rw [hcardH]; exact hp.ne_zero)
     refine hinj.bijective_of_nat_card_le ?_
     rw [hcardH, Nat.card_congr eH.toEquiv, Nat.card_zmod]
@@ -123,7 +123,7 @@ theorem exists_dense_isDualityPerfect_of_smoothOfRelativeDimension_zero
     (asIso ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) (⊤ : W.Opens).ι).counit.app
       (unitSheaf (X := W) ℓ)))
   refine ⟨⊤, by rw [TopologicalSpace.Opens.coe_top]; exact dense_univ,
-    Ext.isDualityPerfect_of_iso e.symm hPD, fun q hq => ?_⟩
+    CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e.symm hPD, fun q hq => ?_⟩
   exact @Function.Surjective.subsingleton _ _ _ (hvan q (by omega))
     (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso (Z := D) e.hom q).2
 

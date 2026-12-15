@@ -131,7 +131,7 @@ theorem isQuasicoherent_familySubobject (i : D.I) :
 result of Stacks 077N. -/
 theorem isCardinalGenerated_familySubobject {κ : Cardinal.{u}}
     (hTb : ∀ p : D.AffineIdx, Cardinal.mk (T p) ≤ κ) (i : D.I) :
-    IsCardinalGenerated (R := (D.X i).ringCatSheaf)
+    SheafOfModules.IsCardinalGenerated (R := (D.X i).ringCatSheaf)
       ((M.familySubobject T hc i : (D.X i).Modules)) κ :=
   have : (M.F i).IsQuasicoherent := M.isQuasicoherent i
   isCardinalGenerated_of_iso κ (M.familySubobjectIso T hc i)

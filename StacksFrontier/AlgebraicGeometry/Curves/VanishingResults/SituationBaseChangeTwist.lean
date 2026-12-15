@@ -94,13 +94,15 @@ guess the morphism; it is passed explicitly, which is also how
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -109,14 +111,14 @@ variable (S : CohenMacaulayCurveSituation.{u}) (K : Type u) [Field K] [Algebra S
 /-- **The projection `X_K ⟶ X` of the base-changed situation**, along which the modules of `S`
 are pulled back. -/
 abbrev baseChangeProj : (S.baseChange K).X ⟶ S.X :=
-  pullback.fst S.f (Spec.map (CommRingCat.ofHom (algebraMap S.k K)))
+  pullback.fst S.f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K)))
 
 /-- **[Stacks, Tag 0B8L] on the base-changed situation**: the inverse image of an invertible
 `𝒪_X`-module along `X_K ⟶ X` is an invertible `𝒪_{X_K}`-module. -/
 theorem isInvertible_pullback_baseChangeProj (L : S.X.Modules)
     [hL : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] :
     SheafOfModules.IsInvertible (S.baseChange K).X.presheaf (S.baseChange K).X.ringCatSheaf.property
-      ((Scheme.Modules.pullback (S.baseChangeProj K)).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj L) :=
   Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry
     (S.baseChangeProj K).toLRSHom.toShHom L hL
 
@@ -128,12 +130,12 @@ The two bases are spectra of fields, hence affine, and `S.f` is proper, hence of
 theorem isRelativelyVeryAmple_baseChange (L : S.X.Modules)
     [hL : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hva : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L) :
-    @Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple (Spec (.of K)) (S.baseChange K).X
-      (S.baseChange K).f ((Scheme.Modules.pullback (S.baseChangeProj K)).obj L)
+    @Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple (AlgebraicGeometry.Spec (.of K)) (S.baseChange K).X
+      (S.baseChange K).f ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj L)
       (S.isInvertible_pullback_baseChangeProj K L) :=
   AlgebraicGeometry.isRelativelyVeryAmple_baseChange
     (IsPullback.of_hasPullback S.f
-      (Spec.map (CommRingCat.ofHom (algebraMap S.k K)))) L hva
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K)))) L hva
 
 /-- **[Stacks, Tag 0B59] on the base-changed situation**: the degree of an invertible
 `𝒪_X`-module is unchanged by the extension of the ground field. -/
@@ -141,7 +143,7 @@ theorem invertibleCurveDegree_baseChange (L : S.X.Modules)
     [hL : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] :
     @invertibleCurveDegree K _ (S.baseChange K).X (S.baseChange K).f
         (S.baseChange K).proper (le_of_eq (S.baseChange K).dimension_one)
-        ((Scheme.Modules.pullback (S.baseChangeProj K)).obj L)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj L)
         (S.isInvertible_pullback_baseChangeProj K L) =
       invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L :=
   invertibleCurveDegree_baseChange_field_pullback S.k K S.f (le_of_eq S.dimension_one) L
@@ -157,10 +159,10 @@ closed base field, and it is
 theorem nonempty_generatingSections_pullback_baseChangeProj_iff (F : S.X.Modules)
     [F.IsQuasicoherent] :
     Nonempty F.GeneratingSections ↔
-      Nonempty (((Scheme.Modules.pullback (S.baseChangeProj K)).obj F).GeneratingSections) := by
-  let : IsProper S.f := S.proper
-  let : QuasiCompact S.f := inferInstance
-  let : QuasiSeparated S.f := inferInstance
+      Nonempty (((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F).GeneratingSections) := by
+  let : AlgebraicGeometry.IsProper S.f := S.proper
+  let : AlgebraicGeometry.QuasiCompact S.f := inferInstance
+  let : AlgebraicGeometry.QuasiSeparated S.f := inferInstance
   exact Stacks.AlgebraicGeometry.FlatBaseChange.nonempty_generatingSections_pullback_iff_specMap
     (CommRingCat.ofHom (algebraMap S.k K))
     (RingHom.faithfullyFlat_algebraMap_iff.2 inferInstance) S.f F
@@ -170,3 +172,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

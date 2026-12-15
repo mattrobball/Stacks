@@ -44,15 +44,17 @@ of Stacks 0AYI.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v' v u' u
 
 namespace CategoryTheory
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -61,10 +63,10 @@ variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C}
 objects with `Q`: the composite family, indexed by pairs, generates a covering sieve by the
 transitivity axiom. -/
 theorem HasEnoughObjects.of_forall_exists_covering {P Q : ObjectProperty C}
-    (hP : J.HasEnoughObjects P)
+    (hP : (HasEnoughObjects J P))
     (hPQ : ∀ U : C, P U → ∃ (I : Type v) (Ui : I → C) (f : ∀ i, Ui i ⟶ U),
       Sieve.ofArrows Ui f ∈ J U ∧ ∀ i, Q (Ui i)) :
-    J.HasEnoughObjects Q := by
+    (HasEnoughObjects J Q) := by
   intro U
   obtain ⟨I, Ui, f, hf, hPi⟩ := hP U
   choose Ii Uij fij hij hQ using fun i => hPQ (Ui i) (hPi i)
@@ -86,6 +88,7 @@ theorem HasEnoughObjects.of_forall_exists_covering {P Q : ObjectProperty C}
 end GrothendieckTopology
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C}
   {A : Type*} [Category A] {FA : A → A → Type*} {CA : A → Type*}
@@ -98,7 +101,7 @@ every object of a family covering every object is locally injective and locally 
 hence invertible. -/
 theorem isIso_of_hasEnoughObjects_bijective [(forget A).ReflectsIsomorphisms]
     [J.HasSheafCompose (forget A)] {F G : Sheaf J A} (φ : F ⟶ G) {P : ObjectProperty C}
-    (hP : J.HasEnoughObjects P)
+    (hP : (GrothendieckTopology.HasEnoughObjects J P))
     (hbij : ∀ ⦃U : C⦄, P U → Function.Bijective (φ.hom.app (op U))) :
     IsIso φ :=
   (Sheaf.isLocallyBijective_iff_isIso φ).1
@@ -112,8 +115,9 @@ end Sheaf
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Normal integral affine charts -/
 
@@ -121,9 +125,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 affine, normal and integral. -/
 abbrev IsNormalIntegralAffineChart (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     ObjectProperty (SmallEtale B S hS F) :=
-  fun V ↦ IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)) ∧
+  fun V ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)) ∧
     IsNormal ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)) ∧
-    IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))
+    AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))
 
 /-- **On a normal integral algebraic space the normal integral affine étale charts have enough
 objects.**  Every étale chart is covered by affine ones
@@ -133,11 +137,11 @@ shrinking step of Stacks 0AYH
 (`AlgebraicGeometry.Space.exists_isAffineOpen_isNormal_isIntegral_of_isAffine_etaleChart`);
 those opens, read as charts, cover the chart pointwise. -/
 theorem hasEnoughObjects_isNormalIntegralAffineChart (Y : AlgebraicSpaces B S hS)
-    (hnormal : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsNormal T))
+    (hnormal : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ IsNormal T))
     (hintegral : IsIntegralSpace B S hS Y.obj) :
-    (SmallEtale.topology B S hS Y.obj).HasEnoughObjects
-      (IsNormalIntegralAffineChart B S hS Y.obj) := by
-  refine GrothendieckTopology.HasEnoughObjects.of_forall_exists_covering
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B S hS Y.obj)
+      (IsNormalIntegralAffineChart B S hS Y.obj)) := by
+  refine CategoryTheory.GrothendieckTopology.HasEnoughObjects.of_forall_exists_covering
     (hasEnoughObjects_isAffineChart B S hS Y.obj) fun V hV => ?_
   let T : B.Schemes := (SmallEtale.toSchemes B S hS Y.obj).obj V
   choose W haW hWaff hWn hWi using fun a =>
@@ -178,7 +182,7 @@ bijective, and the structure map is bijective on sections over `V`; bijectivity 
 with enough objects is invertibility. -/
 theorem isIso_fSharp_of_forall_bijective_globalFunctions (f : X ⟶ Y)
     {P : ObjectProperty (SmallEtale B S hS Y.obj)}
-    (hP : (SmallEtale.topology B S hS Y.obj).HasEnoughObjects P)
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B S hS Y.obj) P))
     (h : ∀ V, P V → ∀ ψ : Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS Y.obj).obj V), ⊤) →+*
           globalFunctions B S hS (chartBaseChangeSpace B S hS f V).obj,
@@ -188,7 +192,7 @@ theorem isIso_fSharp_of_forall_bijective_globalFunctions (f : X ⟶ Y)
             (chartBaseChangeProjection B S hS f V).hom c)).appTop.hom) →
       Function.Bijective ψ) :
     IsIso (smallEtaleRingedToposHom B S hS f).fSharp := by
-  refine Sheaf.isIso_of_hasEnoughObjects_bijective _ hP fun V hV => ?_
+  refine CategoryTheory.Sheaf.isIso_of_hasEnoughObjects_bijective _ hP fun V hV => ?_
   let σ := ((smallEtaleRingedToposHom B S hS f).fSharp.hom.app (op V)).hom
   let ψ := (directImageSectionsToGlobalFunctions B S hS f V).comp σ
   have hψ : Function.Bijective ψ := h V hV ψ fun c => by
@@ -203,3 +207,4 @@ theorem isIso_fSharp_of_forall_bijective_globalFunctions (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -6,6 +6,7 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Homology.Injectives.Spaltenstein.RightDerivedFunctor
 
+namespace Stacks
 open Stacks.Injectives.KInjectiveResolution
 
 /-!
@@ -47,11 +48,12 @@ load-bearing, not cosmetic.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   (A : Type*) [Category* A] [Preadditive A] [Limits.HasZeroMorphisms A]
@@ -64,6 +66,7 @@ instance additive_sheafSections_obj (X : Cᵒᵖ) :
 end CategoryTheory.Sheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   (R : Sheaf J RingCat.{u}) (U : C)
@@ -121,3 +124,5 @@ theorem isRightDerivedFunctor_sectionsComplex_iff :
             (sectionsToAddCommGrp R U) f hK hL hf)))
 
 end SheafOfModules
+end
+end Stacks

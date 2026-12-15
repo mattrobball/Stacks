@@ -34,19 +34,21 @@ residue field has only one point.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `p ≫ q` factors through `Spec κ(x) → X`, then `q (p z) = x` for every point `z`. -/
-private theorem apply_eq_of_comp_eq_fromSpecResidueField {X Y W : Scheme.{u}} (x : X)
-    (π : W ⟶ Spec (X.residueField x)) (p : W ⟶ Y) (q : Y ⟶ X)
+private theorem apply_eq_of_comp_eq_fromSpecResidueField {X Y W : AlgebraicGeometry.Scheme.{u}} (x : X)
+    (π : W ⟶ AlgebraicGeometry.Spec (X.residueField x)) (p : W ⟶ Y) (q : Y ⟶ X)
     (h : p ≫ q = π ≫ X.fromSpecResidueField x) (z : W) : q (p z) = x := by
-  rw [← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h, AlgebraicGeometry.Scheme.Hom.comp_apply,
     Subsingleton.elim (π z) (IsLocalRing.closedPoint (X.residueField x))]
-  exact Scheme.fromSpecResidueField_apply x _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
 
 /-- A universal effective epimorphic family of schemes is jointly surjective
 on the underlying spaces. -/
@@ -54,13 +56,13 @@ on the underlying spaces. -/
   sga "3 IV 6.7.2" "univ. eff. epi ⇒ surj",
   sga "3 IV 1.3" "special case"]
 theorem jointlySurjective_of_isUniversalEffectiveEpiFamily
-    {I : Type w} {X : Scheme.{u}} (U : I → Scheme.{u})
+    {I : Type w} {X : AlgebraicGeometry.Scheme.{u}} (U : I → AlgebraicGeometry.Scheme.{u})
     (f : ∀ i, U i ⟶ X)
     (h : StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f) :
     ∀ x : X, ∃ i, x ∈ Set.range (f i) := by
   intro x
   let g := X.fromSpecResidueField x
-  let U' : I → Scheme := fun i => pullback g (f i)
+  let U' : I → AlgebraicGeometry.Scheme := fun i => pullback g (f i)
   let π' := fun i => pullback.fst g (f i)
   obtain ⟨i, ⟨z⟩⟩ :=
     exists_nonempty_scheme_of_isEffectiveEpiFamily U' π'
@@ -72,15 +74,15 @@ theorem jointlySurjective_of_isUniversalEffectiveEpiFamily
 /-- A universal effective epimorphic family of affine schemes is jointly surjective. -/
 @[stacks 0EUB "affine_schemes_surjective", sga "3 IV 6.7.2" "affine case"]
 theorem exists_preimage_of_isUniversalEffectiveEpiFamily
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X)
     (h : StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f) :
     ∀ x : X.obj, ∃ (i : I) (y : (U i).obj),
-      (AffineScheme.forgetToScheme.map (f i)) y = x := by
+      (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i)) y = x := by
   intro x
-  let V : AffineScheme := AffineScheme.of (Spec (CommRingCat.of (X.obj.residueField x)))
-  let hx : V ⟶ X := AffineScheme.ofHom (X.obj.fromSpecResidueField x)
-  let P : I → AffineScheme := fun i => pullback hx (f i)
+  let V : AlgebraicGeometry.AffineScheme := AlgebraicGeometry.AffineScheme.of (AlgebraicGeometry.Spec (CommRingCat.of (X.obj.residueField x)))
+  let hx : V ⟶ X := AlgebraicGeometry.AffineScheme.ofHom (X.obj.fromSpecResidueField x)
+  let P : I → AlgebraicGeometry.AffineScheme := fun i => pullback hx (f i)
   let π : ∀ i, P i ⟶ V := fun i => pullback.fst hx (f i)
   let p : ∀ i, P i ⟶ U i := fun i => pullback.snd hx (f i)
   obtain ⟨i, ⟨z⟩⟩ :=
@@ -90,3 +92,4 @@ theorem exists_preimage_of_isUniversalEffectiveEpiFamily
     (congrArg (·.hom) (IsPullback.of_hasPullback hx (f i)).w.symm) z⟩
 
 end AlgebraicGeometry
+end Stacks

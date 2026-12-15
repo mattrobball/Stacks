@@ -50,15 +50,17 @@ Stacks 0GV1 are written.  The two direct images are identified by
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} {π : Y ⟶ X} {g : X' ⟶ X} {π' : Y' ⟶ X'} {g' : Y' ⟶ Y}
 
 /-- **The base change map `g^*(π_*F) ⟶ π'_*((g')^*F)` for the base-change direct image** of a
@@ -95,7 +97,7 @@ is the base change map `AlgebraicGeometry.Space.smallBaseChangeModuleBaseChangeM
 def smallBaseChangeModuleAffineBaseChangeIso (sq : IsPullback g' π' π g)
     (hπa : IsAffineHom B S hS π.hom) (hπ : yoneda.relativelyRepresentable π.hom)
     (hπ' : yoneda.relativelyRepresentable π'.hom) (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (modulePullback B S hS g).obj ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj F) ≅
       (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
         ((modulePullback B S hS g').obj F) :=
@@ -108,7 +110,7 @@ base change map `AlgebraicGeometry.Space.smallBaseChangeModuleBaseChangeMap`. -/
 theorem smallBaseChangeModuleAffineBaseChangeIso_hom (sq : IsPullback g' π' π g)
     (hπa : IsAffineHom B S hS π.hom) (hπ : yoneda.relativelyRepresentable π.hom)
     (hπ' : yoneda.relativelyRepresentable π'.hom) (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ' F hF).hom =
       (smallBaseChangeModuleBaseChangeMap sq.w hπ hπ').app F := by
   refine Eq.trans ?_ (smallBaseChangeModuleBaseChangeMap_app sq.w hπ hπ' F).symm
@@ -122,7 +124,7 @@ every quasi-coherent `𝒪_Y`-module `F`.  The bottom morphism `g` is arbitrary.
 theorem isIso_smallBaseChangeModuleBaseChangeMap_app_of_isAffineHom (sq : IsPullback g' π' π g)
     (hπa : IsAffineHom B S hS π.hom) (hπ : yoneda.relativelyRepresentable π.hom)
     (hπ' : yoneda.relativelyRepresentable π'.hom) (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((smallBaseChangeModuleBaseChangeMap sq.w hπ hπ').app F) :=
   smallBaseChangeModuleAffineBaseChangeIso_hom sq hπa hπ hπ' F hF ▸
     Iso.isIso_hom (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ' F hF)
@@ -132,7 +134,7 @@ of quasi-coherent `𝒪_Y`-modules, `g^*(π_*φ)` and `π'_*((g')^*φ)` correspo
 theorem smallBaseChangeModuleAffineBaseChangeIso_hom_naturality (sq : IsPullback g' π' π g)
     (hπa : IsAffineHom B S hS π.hom) (hπ : yoneda.relativelyRepresentable π.hom)
     (hπ' : yoneda.relativelyRepresentable π'.hom) {F G : Modules.{u, u} B S hS Y.obj Y.property}
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) (φ : F ⟶ G) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ : F ⟶ G) :
     (modulePullback B S hS g).map ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).map φ) ≫
         (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ' G hG).hom =
       (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ' F hF).hom ≫
@@ -153,7 +155,7 @@ def modulePullbackSmallBaseChangeModulePushforwardUnitIso (sq : IsPullback g' π
       (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
         (SheafOfModules.unit (structureRingSheaf B S hS Y')) :=
   smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ' _
-      (SheafOfModules.isQuasicoherentOnSite_unit _) ≪≫
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _) ≪≫
     (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').mapIso
       (modulePullbackUnitIso B S hS g')
 
@@ -168,7 +170,7 @@ theorem modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom (sq : IsPullba
     (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom =
       (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ'
           (SheafOfModules.unit (structureRingSheaf B S hS Y))
-          (SheafOfModules.isQuasicoherentOnSite_unit _)).hom ≫
+          (Root.SheafOfModules.isQuasicoherentOnSite_unit _)).hom ≫
         (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').map
           (modulePullbackUnitIso B S hS g').hom :=
   Iso.trans_hom _ _
@@ -176,3 +178,4 @@ theorem modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom (sq : IsPullba
 end AlgebraicGeometry.Space
 
 end
+end Stacks

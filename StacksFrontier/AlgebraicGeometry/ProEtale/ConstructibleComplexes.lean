@@ -124,26 +124,28 @@ over such data existentially states the source's condition on `K|_{U_i}`.
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- The small pro-étale site of `X`, ringed by the constant sheaf of the coefficient ring `Λ`
 lifted into the universe of the module sections. -/
 abbrev constantCoefficientRingedSite : RingedSite.{u + 1, u, max (u + 1) r w} where
   C := X.ProEt
-  J := Scheme.ProEt.topology X
-  O := (constantSheaf (Scheme.ProEt.topology X) CommRingCat.{max (u + 1) r w}).obj
+  J := AlgebraicGeometry.Scheme.ProEt.topology X
+  O := (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) CommRingCat.{max (u + 1) r w}).obj
     (CommRingCat.of (ULift.{max (u + 1) w} Λ))
 
 /-- The unbounded derived category `D(X_proét, Λ)` of pro-étale sheaves of modules over the
@@ -162,7 +164,7 @@ def toCoefficientSections :
     Λ →+* ((Stacks.SheafOfModules.Tensor.ringSheaf
       (constantCoefficientRingedSite.{u, r, w} X Λ).O)).obj.obj
       (op (⊤_ X.ProEt)) :=
-  (((toSheafify (Scheme.ProEt.topology X) ((Functor.const X.ProEtᵒᵖ).obj
+  (((toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) ((Functor.const X.ProEtᵒᵖ).obj
       (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app (op (⊤_ X.ProEt))).hom).comp
     (ULift.ringEquiv.{r, max (u + 1) w} (R := Λ)).symm.toRingHom
 
@@ -172,21 +174,21 @@ def toCoefficientSections :
 def toCoefficientModuleSheaf :
     RingedSite.Modules.{u + 1, u, max (u + 1) r w}
         (constantCoefficientRingedSite.{u, r, w} X Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) := by
-  haveI : (Scheme.ProEt.topology X).HasSheafCompose
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) := by
+  haveI : (AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose
       (ModuleCat.restrictScalars.{max (u + 1) r w, r, max (u + 1) r w}
         (toCoefficientSections.{u, r, w} X Λ)) := by
     refine ⟨fun P hP ↦ ?_⟩
-    apply Presheaf.isSheaf_of_isSheaf_comp (Scheme.ProEt.topology X)
+    apply Presheaf.isSheaf_of_isSheaf_comp (AlgebraicGeometry.Scheme.ProEt.topology X)
       (P ⋙ ModuleCat.restrictScalars (toCoefficientSections.{u, r, w} X Λ))
       (forget₂ (ModuleCat.{max (u + 1) r w} Λ) AddCommGrpCat.{max (u + 1) r w})
-    change Presheaf.IsSheaf (Scheme.ProEt.topology X)
+    change Presheaf.IsSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (P ⋙ forget₂ (ModuleCat.{max (u + 1) r w} _) AddCommGrpCat.{max (u + 1) r w})
     exact GrothendieckTopology.HasSheafCompose.isSheaf P hP
   exact SheafOfModules.forgetToSheafModuleCat
       ((Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} X Λ).O))
       (op (⊤_ X.ProEt)) (terminalIsTerminal (C := X.ProEt)).op ⋙
-    sheafCompose (Scheme.ProEt.topology X)
+    sheafCompose (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.restrictScalars (toCoefficientSections.{u, r, w} X Λ))
 
 variable (I : Ideal Λ)
@@ -195,7 +197,7 @@ variable (I : Ideal Λ)
 abbrev constantCoefficientReduction :
     (constantCoefficientRingedSite.{u, r, w} X Λ).O ⟶
       (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).O :=
-  (constantSheaf (Scheme.ProEt.topology X) CommRingCat.{max (u + 1) r w}).map
+  (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) CommRingCat.{max (u + 1) r w}).map
     (CommRingCat.ofHom
       ((ULift.ringEquiv.{r, max (u + 1) w} (R := Λ ⧸ I)).symm.toRingHom.comp
         ((Ideal.Quotient.mk I).comp (ULift.ringEquiv.{r, max (u + 1) w} (R := Λ)).toRingHom)))
@@ -206,14 +208,14 @@ abbrev constantCoefficientRingReduction :
     (Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} X Λ).O) ⟶
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).O) :=
-  (sheafCompose (Scheme.ProEt.topology X)
+  (sheafCompose (AlgebraicGeometry.Scheme.ProEt.topology X)
     (forget₂ CommRingCat.{max (u + 1) r w} RingCat.{max (u + 1) r w})).map
       (constantCoefficientReduction.{u, r, w} X Λ I)
 
 /-- The ideal sheaf `I·O` cut out by `I` in the constant coefficient ring sheaf: the
 sectionwise kernel of reduction modulo `I`. -/
 abbrev constantCoefficientIdealSheaf :=
-  _root_.SheafOfModules.kerIdeal (constantCoefficientRingReduction.{u, r, w} X Λ I)
+  SheafOfModules.kerIdeal (constantCoefficientRingReduction.{u, r, w} X Λ I)
 
 /-- A derived base change `- ⊗_Λ^L Λ/I` along reduction modulo `I`, in the sense of
 Stacks 0DIZ: a left derived functor of degreewise extension of scalars along
@@ -341,7 +343,7 @@ end Constructibility
 section AdicLisse
 
 attribute [local instance] SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-- The comparison from the constant presheaf of coefficient rings on the small pro-étale site
@@ -350,12 +352,12 @@ abbrev constantCoefficientRingMap :
     (Functor.const X.ProEtᵒᵖ).obj (RingCat.of (ULift.{max (u + 1) w} Λ)) ⟶
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, r, w} X Λ).O)).obj :=
-  Functor.whiskerRight (toSheafify (Scheme.ProEt.topology X)
+  Functor.whiskerRight (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
     ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ))))
       (forget₂ CommRingCat.{max (u + 1) r w} RingCat.{max (u + 1) r w})
 
 theorem constantCoefficientRingMap_isLocallyInjective :
-    Presheaf.IsLocallyInjective (Scheme.ProEt.topology X)
+    Presheaf.IsLocallyInjective (AlgebraicGeometry.Scheme.ProEt.topology X)
       (constantCoefficientRingMap.{u, r, w} X Λ) := by
   apply (Presheaf.isLocallyInjective_forget_iff _ _).mp
   change Presheaf.IsLocallyInjective _ (Functor.whiskerRight (toSheafify _
@@ -366,7 +368,7 @@ theorem constantCoefficientRingMap_isLocallyInjective :
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 instance constantCoefficientRingMap_isLocallySurjective :
-    Presheaf.IsLocallySurjective (Scheme.ProEt.topology X)
+    Presheaf.IsLocallySurjective (AlgebraicGeometry.Scheme.ProEt.topology X)
       (constantCoefficientRingMap.{u, r, w} X Λ) := by
   apply (Presheaf.isLocallySurjective_iff_whisker_forget _ _).mpr
   change Presheaf.IsLocallySurjective _ (Functor.whiskerRight (toSheafify _
@@ -377,7 +379,7 @@ instance constantCoefficientRingMap_isLocallySurjective :
 /-- A sheaf of `Λ`-modules on the small pro-étale site, read as a presheaf of modules over the
 constant presheaf of coefficient rings: the scalars are restricted along `ULift.ringEquiv`. -/
 def modulePresheafOverConstantCoefficientsFunctor :
-    Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ⥤
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ⥤
       PresheafOfModules.{max (u + 1) r w}
         ((Functor.const X.ProEtᵒᵖ).obj (RingCat.of (ULift.{max (u + 1) w} Λ))) where
   obj F :=
@@ -402,7 +404,7 @@ instance modulePresheafOverConstantCoefficientsFunctor_additive :
 constant coefficient ring sheaf. Sheafification extends the action of the constant sections to
 the locally constant ones. -/
 def moduleSheafOverConstantCoefficientsFunctor :
-    Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ⥤
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ⥤
       RingedSite.Modules.{u + 1, u, max (u + 1) r w}
         (constantCoefficientRingedSite.{u, r, w} X Λ) :=
   modulePresheafOverConstantCoefficientsFunctor.{u, r, w} X Λ ⋙
@@ -458,8 +460,8 @@ def completedConstantCoefficientSheafFunctor :
         (constantCoefficientRingedSite.{u, r, w} X Λ) :=
   adicQuotientModuleFunctor.{max (u + 1) r w, r} Λ I ⋙
     (Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) r w} Λ)
-        (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ))).obj
-      (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) ⋙
+        (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ))).obj
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) ⋙
     lim ⋙ moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ
 
 /-- The completed constant sheaf of coefficient modules is the completed constant sheaf of
@@ -472,7 +474,7 @@ theorem completedConstantCoefficientSheafFunctor_obj (M : ModuleCat.{max (u + 1)
 
 instance lim_additive :
     (lim (J := ℕᵒᵖ)
-      (C := Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ))).Additive :=
+      (C := Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ))).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 theorem completedConstantCoefficientSheafFunctor_additive :
@@ -499,7 +501,7 @@ abbrev completedConstantCoefficientComplex :
     completedConstantCoefficientSheafFunctor.{u, r, w} X Λ I).mapHomologicalComplex
       (ComplexShape.up ℤ)
 
-variable [∀ (Y : Scheme.{u}) (V : Y.ProEt),
+variable [∀ (Y : AlgebraicGeometry.Scheme.{u}) (V : Y.ProEt),
   PreservesFiniteColimits (SheafOfModules.overFunctor.{max (u + 1) r w}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} Y Λ).O)) V)]
 
@@ -513,7 +515,7 @@ abbrev overRestrictionDerived (V : X.ProEt) :
   letI : PreservesFiniteLimits (SheafOfModules.overFunctor.{max (u + 1) r w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, r, w} X Λ).O)) V) :=
-    SheafOfModules.preservesFiniteLimits_pushforward _
+    Root.SheafOfModules.preservesFiniteLimits_pushforward _
   (SheafOfModules.overFunctor.{max (u + 1) r w}
     ((Stacks.SheafOfModules.Tensor.ringSheaf
       (constantCoefficientRingedSite.{u, r, w} X Λ).O)) V).mapDerivedCategory
@@ -529,7 +531,7 @@ abbrev IsAdicLisseDerivedSheaf (K : DerivedSheaves.{u, r, w} X Λ) : Prop :=
     (∀ k : ℤ, Module.Finite (AdicCompletion I Λ) (M.X k) ∧
       Module.Projective (AdicCompletion I Λ) (M.X k)) ∧
     ∀ U : X.ProEt, ∃ (ι : Type (u + 1)) (V : ι → X.ProEt) (g : ∀ j, V j ⟶ U),
-      Sieve.ofArrows V g ∈ Scheme.ProEt.topology X U ∧
+      Sieve.ofArrows V g ∈ AlgebraicGeometry.Scheme.ProEt.topology X U ∧
       ∀ j, Nonempty ((overRestrictionDerived.{u, r, w} X Λ (V j)).obj K ≅
         (overRestrictionDerived.{u, r, w} X Λ (V j)).obj
           (DerivedCategory.Q.obj
@@ -537,7 +539,7 @@ abbrev IsAdicLisseDerivedSheaf (K : DerivedSheaves.{u, r, w} X Λ) : Prop :=
 
 section Restriction
 
-variable {Z : Scheme.{u}} {X}
+variable {Z : AlgebraicGeometry.Scheme.{u}} {X}
 
 /-- The canonical comparison `\underline{Λ} ⟶ i_* \underline{Λ}` of constant coefficient ring
 sheaves along a morphism of schemes, adjoint to the sheafification map of the constant presheaf
@@ -545,13 +547,13 @@ of coefficient rings on the source. -/
 def constantCoefficientRingComparison (i : Z ⟶ X) :
     (constantCoefficientRingedSite.{u, r, w} X Λ).O ⟶
       ((Scheme.proetaleBaseChange i).sheafPushforwardContinuous
-          CommRingCat.{max (u + 1) r w} (Scheme.ProEt.topology X)
-          (Scheme.ProEt.topology Z)).obj
+          CommRingCat.{max (u + 1) r w} (AlgebraicGeometry.Scheme.ProEt.topology X)
+          (AlgebraicGeometry.Scheme.ProEt.topology Z)).obj
         (constantCoefficientRingedSite.{u, r, w} Z Λ).O :=
-  ((sheafificationAdjunction (Scheme.ProEt.topology X)
+  ((sheafificationAdjunction (AlgebraicGeometry.Scheme.ProEt.topology X)
       CommRingCat.{max (u + 1) r w}).homEquiv _ _).symm
     (Functor.whiskerLeft (Scheme.proetaleBaseChange i).op
-      (toSheafify (Scheme.ProEt.topology Z)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology Z)
         ((Functor.const Z.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))))
 
 /-- The comparison of constant coefficient ring sheaves along a morphism of schemes, as a
@@ -559,11 +561,11 @@ morphism of sheaves of rings. -/
 def coefficientRingComparison (i : Z ⟶ X) :
     (Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} X Λ).O) ⟶
       ((Scheme.proetaleBaseChange i).sheafPushforwardContinuous
-          RingCat.{max (u + 1) r w} (Scheme.ProEt.topology X)
-          (Scheme.ProEt.topology Z)).obj
+          RingCat.{max (u + 1) r w} (AlgebraicGeometry.Scheme.ProEt.topology X)
+          (AlgebraicGeometry.Scheme.ProEt.topology Z)).obj
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (constantCoefficientRingedSite.{u, r, w} Z Λ).O)) :=
-  (sheafCompose (Scheme.ProEt.topology X)
+  (sheafCompose (AlgebraicGeometry.Scheme.ProEt.topology X)
     (forget₂ CommRingCat.{max (u + 1) r w} RingCat.{max (u + 1) r w})).map
       (constantCoefficientRingComparison.{u, r, w} Λ i)
 
@@ -615,3 +617,4 @@ end AdicLisse
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

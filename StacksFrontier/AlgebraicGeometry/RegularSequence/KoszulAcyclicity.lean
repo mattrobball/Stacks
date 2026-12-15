@@ -85,7 +85,7 @@ This is `AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact` rea
 complex cut out in that degree. -/
 theorem exactAt_iff_forall_stalkAbFunctor_exactAt {ι : Type*} {c : ComplexShape ι}
     (K : HomologicalComplex
-      (SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) c) (i : ι) :
+      (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) c) (i : ι) :
     K.ExactAt i ↔ ∀ x : ↥X,
       (((stalkAbFunctor Osharp x).mapHomologicalComplex c).obj K).ExactAt i := by
   rw [HomologicalComplex.exactAt_iff,
@@ -96,14 +96,14 @@ variable {r : ℕ}
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Osharp r)}
   {φ : koszulFreeSheaf Osharp r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 namespace KoszulChainData
 
 variable (K : KoszulChainData.{u, u, u} A φ)
   (f : Fin r → ↑(Osharp.obj.obj (op (⊤ : Opens ↥X))))
   (hφ : ∀ k : Fin r,
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
       (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
 
 include hφ in
@@ -166,10 +166,10 @@ end KoszulChainData
 when the germs of the sequence are everywhere Koszul-regular.** -/
 theorem quasiIso_koszulAugmentation_of_forall_germ_isKoszulRegular
     (φ : koszulFreeSheaf Osharp r ⟶
-      SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+      SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (f : Fin r → ↑(Osharp.obj.obj (op (⊤ : Opens ↥X))))
     (hφ : ∀ k : Fin r,
-      ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
+      ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
         (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
     (h : ∀ x : ↥X, Koszul.IsKoszulRegular fun k =>
       TopCat.Presheaf.germ Osharp.obj (⊤ : Opens ↥X) x (Opens.mem_top x) (f k)) :

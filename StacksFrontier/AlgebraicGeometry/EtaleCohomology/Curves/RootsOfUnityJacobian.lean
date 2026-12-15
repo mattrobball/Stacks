@@ -144,14 +144,16 @@ site at coefficient universe `AddCommGrpCat.{max (u + 1) v}`.
 * [Stacks Project, Tag 047L](https://stacks.math.columbia.edu/tag/047L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
@@ -164,10 +166,10 @@ multiplication by `n` is étale, hence flat, whenever `n` is invertible in `k`, 
 `Stacks.Groupoids.flat_zpow_id_left_of_isUnit`. This is the hypothesis `hflat` of
 `AlgebraicGeometry.exists_nsmul_eq_curvePicardDegreeZero_of_jacobian`. -/
 theorem flat_zpow_carrier_of_isUnit {k : Type u} [Field k] [IsAlgClosed k]
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left) (n : ℕ) (hn : IsUnit (n : k)) :
-    Flat ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (n : ℤ)).left :=
+    AlgebraicGeometry.Flat ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (n : ℤ)).left :=
   have : IsAbelianVariety k H.carrier.X := H.isAbelianVariety_carrier hproper hsmooth hconn
   Stacks.Groupoids.flat_zpow_id_left_of_isUnit H.carrier.X n hn
 
@@ -224,10 +226,10 @@ this library as `Stacks.Smooth.smooth_of_comp_surjective_smooth`.
 
 This is a partial step towards [Stacks, Tag 0BA0], which is registered on its full statement. -/
 theorem smooth_carrier_of_smooth_surjective {k : Type u} [Field k]
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G) {A : Scheme.{u}}
-    (sA : A ⟶ Spec (.of k)) (abel : A ⟶ H.carrier.X.left)
-    (hcomm : abel ≫ H.carrier.X.hom = sA) (hsurj : Surjective abel) (habel : Smooth abel)
-    (hsmoothA : Smooth sA) : Smooth H.carrier.X.hom := by
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G) {A : AlgebraicGeometry.Scheme.{u}}
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) (abel : A ⟶ H.carrier.X.left)
+    (hcomm : abel ≫ H.carrier.X.hom = sA) (hsurj : AlgebraicGeometry.Surjective abel) (habel : AlgebraicGeometry.Smooth abel)
+    (hsmoothA : AlgebraicGeometry.Smooth sA) : AlgebraicGeometry.Smooth H.carrier.X.hom := by
   subst hcomm
   have := hsurj
   have := habel
@@ -249,15 +251,15 @@ morphism being locally of finite presentation.
 
 This is a partial step towards [Stacks, Tag 0BA0], which is registered on its full statement. -/
 theorem isProper_carrier_of_isProper_surjective {k : Type u} [Field k]
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G) {A : Scheme.{u}}
-    (sA : A ⟶ Spec (.of k)) (abel : A ⟶ H.carrier.X.left)
-    (hcomm : abel ≫ H.carrier.X.hom = sA) (hsurj : Surjective abel) (habel : Smooth abel)
-    (hproperA : IsProper sA) (hsmoothA : Smooth sA) : IsProper H.carrier.X.hom := by
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G) {A : AlgebraicGeometry.Scheme.{u}}
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) (abel : A ⟶ H.carrier.X.left)
+    (hcomm : abel ≫ H.carrier.X.hom = sA) (hsurj : AlgebraicGeometry.Surjective abel) (habel : AlgebraicGeometry.Smooth abel)
+    (hproperA : AlgebraicGeometry.IsProper sA) (hsmoothA : AlgebraicGeometry.Smooth sA) : AlgebraicGeometry.IsProper H.carrier.X.hom := by
   have := hsurj
   have := hproperA
-  have : Smooth H.carrier.X.hom :=
+  have : AlgebraicGeometry.Smooth H.carrier.X.hom :=
     H.smooth_carrier_of_smooth_surjective sA abel hcomm hsurj habel hsmoothA
-  have : IsSeparated H.carrier.X.hom := isSeparated_hom_of_groupScheme_over_field H.carrier
+  have : AlgebraicGeometry.IsSeparated H.carrier.X.hom := isSeparated_hom_of_groupScheme_over_field H.carrier
   exact isProper_of_isProper_of_surjective abel H.carrier.X.hom sA hcomm
 
 /-- **Stacks Project, Tag 0BA0, clause (1): connectedness of a degree component of the Picard
@@ -271,8 +273,8 @@ topology, so no connectedness statement about it would say anything.
 
 This is a partial step towards [Stacks, Tag 0BA0], which is registered on its full statement. -/
 theorem connectedSpace_carrier_of_connectedSpace_surjective {k : Type u} [Field k]
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G) {A : Scheme.{u}}
-    (abel : A ⟶ H.carrier.X.left) (hsurj : Surjective abel) (hconnA : ConnectedSpace A) :
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G) {A : AlgebraicGeometry.Scheme.{u}}
+    (abel : A ⟶ H.carrier.X.left) (hsurj : AlgebraicGeometry.Surjective abel) (hconnA : ConnectedSpace A) :
     ConnectedSpace H.carrier.X.left :=
   have := hsurj
   have := hconnA
@@ -295,10 +297,10 @@ The dimension `g` plays no part here either.
 
 This is a partial step towards [Stacks, Tag 0BA0], which is registered on its full statement. -/
 theorem isAbelianVariety_carrier_of_smooth_surjective {k : Type u} [Field k]
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G) {A : Scheme.{u}}
-    (sA : A ⟶ Spec (.of k)) (abel : A ⟶ H.carrier.X.left)
-    (hcomm : abel ≫ H.carrier.X.hom = sA) (hsurj : Surjective abel) (habel : Smooth abel)
-    (hproperA : IsProper sA) (hsmoothA : Smooth sA) (hconnA : ConnectedSpace A) :
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G) {A : AlgebraicGeometry.Scheme.{u}}
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) (abel : A ⟶ H.carrier.X.left)
+    (hcomm : abel ≫ H.carrier.X.hom = sA) (hsurj : AlgebraicGeometry.Surjective abel) (habel : AlgebraicGeometry.Smooth abel)
+    (hproperA : AlgebraicGeometry.IsProper sA) (hsmoothA : AlgebraicGeometry.Smooth sA) (hconnA : ConnectedSpace A) :
     IsAbelianVariety k H.carrier.X :=
   H.isAbelianVariety_carrier
     (H.isProper_carrier_of_isProper_surjective sA abel hcomm hsurj habel hproperA hsmoothA)
@@ -309,7 +311,7 @@ end OpenSubgroupScheme
 
 section ProjectiveCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   [IsCurve k f] [IsProjectiveVariety k f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
 
 include f in
@@ -329,11 +331,11 @@ divisibility use; it does lie there, being `φ` of a rational point.
 
 This is a partial form of [Stacks, Tag 03RP](https://stacks.math.columbia.edu/tag/03RP). -/
 theorem exists_nsmul_eq_curvePicardDegreeZero_of_jacobian
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (hflat : Flat ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (n : ℤ)).left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
+    (hflat : AlgebraicGeometry.Flat ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (n : ℤ)).left)
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hsurj : Function.Surjective φ)
     (x : schemePicard X) (hx : x ∈ curvePicardDegreeZero k X f) :
     ∃ y, n • y = x := by
@@ -366,16 +368,16 @@ and `hgenus` is derived from the Jacobian on
 
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
-theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_jacobian [Smooth f]
+theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_jacobian [AlgebraicGeometry.Smooth f]
     (hn : IsUnit (n : k))
     (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ q))
     (hdeg : Function.Surjective (curvePicardDegree k X f))
     (hgenus : Nonempty (↥(curvePicardDegreeZeroTorsion k X f n) ≃+
       (Fin (2 * genus f) → ZMod n)))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hsurj : Function.Surjective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Function.Bijective
@@ -412,14 +414,14 @@ says has no elementary proof — together with the geometric input that replaced
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
 theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_jacobian_of_closedPoint
-    [Smooth f] (hn : IsUnit (n : k))
+    [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k))
     (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ q))
     (hgenus : Nonempty (↥(curvePicardDegreeZeroTorsion k X f n) ≃+
       (Fin (2 * genus f) → ZMod n)))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hsurj : Function.Surjective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Function.Bijective
@@ -440,8 +442,8 @@ end ProjectiveCurve
 
 section AffineCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
 
 /-- **`Pic(X)` of a smooth affine curve is `n`-divisible**, which is clause (4) of
 [Stacks, Tag 03RP] applied to the Jacobian of the compactification.
@@ -460,11 +462,11 @@ consumer uses `AlgebraicGeometry.exists_nsmul_eq_curvePicardDegreeZero_of_jacobi
 
 This is a partial form of [Stacks, Tag 03RP](https://stacks.math.columbia.edu/tag/03RP). -/
 theorem exists_nsmul_eq_schemePicard_of_jacobian
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (hflat : Flat ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (n : ℤ)).left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
+    (hflat : AlgebraicGeometry.Flat ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (n : ℤ)).left)
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hsurj : Function.Surjective φ)
     (x : schemePicard X) :
     ∃ y, x = n • y :=
@@ -474,7 +476,7 @@ theorem exists_nsmul_eq_schemePicard_of_jacobian
 variable [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
 include f in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **Clauses (2) and (3) of [Stacks, Tag 03RR] with the divisibility of `Pic(X)` discharged.**
 This is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve` with its `hdvd`
 replaced by the geometric input it stands for: an abelian variety — the degree-zero Picard scheme
@@ -493,17 +495,17 @@ This is a partial form of [Stacks, Tag 03RR](https://stacks.math.columbia.edu/ta
 statement is
 `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification`. -/
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_jacobian (hn : IsUnit (n : k))
-    {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j]
+    {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j]
     (r : ℕ) {a b : ℕ}
     (hunits : Nonempty (↥(etaleH1RootsOfUnityToPicard X B hX n).ker ≃+ (Fin a → ZMod n)))
     (htors : Nonempty (↥(picardNTorsion X n) ≃+ (Fin b → ZMod n)))
     (hrank : a + b = 2 * genus fbar + r - 1)
     (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ q))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
     (hmul : ∀ a' b', φ (a' * b') = φ a' + φ b') (hsurj : Function.Surjective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Nonempty (Sheaf.H (kummerSmallEtale B X hX n).X₁ 1 ≃+
@@ -518,3 +520,4 @@ end AffineCurve
 end AlgebraicGeometry
 
 end
+end Stacks

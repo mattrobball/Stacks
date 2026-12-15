@@ -67,7 +67,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] _root_.AlgebraicGeometry.hasExt_smallEtaleSheaf_objectUniverse
+attribute [local instance] AlgebraicGeometry.hasExt_smallEtaleSheaf_objectUniverse
 
 /-- **The statement of [Stacks, Tag 0A5C]**, on Mathlib's small étale site with coefficients in
 `AddCommGrpCat.{u + 1}`. Let `k` be an algebraically closed field and `X` a separated scheme of

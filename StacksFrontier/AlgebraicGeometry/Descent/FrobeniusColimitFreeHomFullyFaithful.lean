@@ -85,21 +85,23 @@ both index types anyway.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius Stacks.AlmostBlowUp TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius Stacks.AlmostBlowUp _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 /-- **The free identification along a two-step route.** Extension of scalars along the transition
 of `g` carries the free module to a free module, and extension of scalars along the transition of
 `f` carries that one to a free module again; this is the composite identification. -/
-noncomputable def frobeniusColimitFreeIsoComp {V W Y : Scheme.{u}} (f : V ⟶ W) (g : W ⟶ Y)
+noncomputable def frobeniusColimitFreeIsoComp {V W Y : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ W) (g : W ⟶ Y)
     (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p)
     (hY : IsInCharacteristic Y p) (I : Type u) :
     (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p f hV hW)).obj
@@ -115,7 +117,7 @@ noncomputable def frobeniusColimitFreeIsoComp {V W Y : Scheme.{u}} (f : V ⟶ W)
 
 /-- The transition map on Hom-sets of free modules, written out: extension of scalars conjugated
 by the free identifications at the two index types. -/
-theorem frobeniusColimitFreeHomRestrict_apply {V W : Scheme.{u}} (f : V ⟶ W)
+theorem frobeniusColimitFreeHomRestrict_apply {V W : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ W)
     (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p) (I L : Type u)
     (m : _root_.SheafOfModules.free (R := frobeniusColimitRingSheaf W p hW) I ⟶
       _root_.SheafOfModules.free (R := frobeniusColimitRingSheaf W p hW) L) :
@@ -130,7 +132,7 @@ theorem frobeniusColimitFreeHomRestrict_apply {V W : Scheme.{u}} (f : V ⟶ W)
 /-- The transition map on Hom-sets of free modules, applied to a morphism of extensions of
 scalars conjugated by the free identifications of the first step, is extension of scalars
 conjugated by the free identifications of the two-step route. -/
-theorem frobeniusColimitFreeHomRestrict_conj {V W Y : Scheme.{u}} (f : V ⟶ W) (g : W ⟶ Y)
+theorem frobeniusColimitFreeHomRestrict_conj {V W Y : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ W) (g : W ⟶ Y)
     (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p)
     (hY : IsInCharacteristic Y p) (I L : Type u)
     (n : (_root_.SheafOfModules.pullback.{u}
@@ -153,7 +155,7 @@ theorem frobeniusColimitFreeHomRestrict_conj {V W Y : Scheme.{u}} (f : V ⟶ W) 
 
 /-- A morphism of free modules whose transition image is the conjugate of `n` by the free
 identifications has extension of scalars equal to `n`. -/
-private theorem pullback_map_eq_of_freeHomRestrict_eq {V W : Scheme.{u}} (f : V ⟶ W)
+private theorem pullback_map_eq_of_freeHomRestrict_eq {V W : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ W)
     (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p) (I L : Type u)
     (m : _root_.SheafOfModules.free (R := frobeniusColimitRingSheaf W p hW) I ⟶
       _root_.SheafOfModules.free (R := frobeniusColimitRingSheaf W p hW) L)
@@ -179,7 +181,7 @@ private theorem pullback_map_eq_of_freeHomRestrict_eq {V W : Scheme.{u}} (f : V 
 /-- The transition map on Hom-sets of free modules, applied to the underlying morphism of a
 morphism of free objects of the category of finite locally free modules, is the underlying
 morphism of its image under the transition functor, conjugated by the free identifications. -/
-theorem frobeniusColimitFreeHomRestrict_hom {V Y : Scheme.{u}} (f : V ⟶ Y)
+theorem frobeniusColimitFreeHomRestrict_hom {V Y : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ Y)
     (hV : IsInCharacteristic V p) (hY : IsInCharacteristic Y p) (I L : Type u)
     (hI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (_root_.SheafOfModules.free (R := frobeniusColimitRingSheaf Y p hY) I))
@@ -196,7 +198,7 @@ theorem frobeniusColimitFreeHomRestrict_hom {V Y : Scheme.{u}} (f : V ⟶ Y)
 
 /-- **A free module on a type with `r` elements is finite locally free**, so that it is an object
 of the category of finite locally free modules over the Frobenius colimit. -/
-theorem isFiniteLocallyFree_free_ulift (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+theorem isFiniteLocallyFree_free_ulift (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (r : ℕ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (_root_.SheafOfModules.free (R := frobeniusColimitRingSheaf X p hX)
@@ -209,13 +211,13 @@ theorem isFiniteLocallyFree_free_ulift (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
 Frobenius colimit of the structure sheaf. Naming it keeps a concrete instantiation small: the
 anonymous pair of a free module and its finite local freeness forces the kernel to unfold the
 Frobenius colimit at every occurrence, which a constant does not. -/
-noncomputable def frobeniusColimitFreeVect (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+noncomputable def frobeniusColimitFreeVect (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (r : ℕ) : frobeniusColimitVectorBundles X p hX :=
   ⟨_root_.SheafOfModules.free (ULift.{u} (Fin r)), isFiniteLocallyFree_free_ulift X p hX r⟩
 
 section Square
 
-variable {X X' Z E : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
 
@@ -455,23 +457,23 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator (hp : p.Prime)
     (A : Type u) [CommRing A] (f₁ f₂ : A) (hpA : (p : A) = 0) (r s : ℕ) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
     IsPullback
-      (↾fun f : frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA) r ⟶
-          frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA) s =>
+      (↾fun f : frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) r ⟶
+          frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) s =>
         (frobeniusColimitVectorBundlesPullback p (centerToBase A f₁ f₂)
           (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA) (isInCharacteristic_spec A p
             hpA)).map f)
-      (↾fun f : frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA) r ⟶
-          frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA) s =>
+      (↾fun f : frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) r ⟶
+          frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) s =>
         (frobeniusColimitVectorBundlesPullback p (modificationToBase A f₁ f₂)
           (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA) (isInCharacteristic_spec A p
             hpA)).map f)
       (↾fun gg : (frobeniusColimitVectorBundlesPullback p (centerToBase A f₁ f₂)
           (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA) (isInCharacteristic_spec A p
             hpA)).obj
-            (frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA) r) ⟶
+            (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) r) ⟶
           (frobeniusColimitVectorBundlesPullback p (centerToBase A f₁ f₂)
           (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA) (isInCharacteristic_spec A p
-            hpA)).obj (frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA)
+            hpA)).obj (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA)
               s) =>
         (frobeniusColimitVectorBundlesPullback p (exceptionalToCenter A f₁ f₂)
           (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
@@ -482,15 +484,15 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator (hp : p.Prime)
           (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
           (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
           (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
-          (twoGenerator_isPullback A f₁ f₂).w).hom.app (frobeniusColimitFreeVect (Spec (.of A)) p
+          (twoGenerator_isPullback A f₁ f₂).w).hom.app (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p
             (isInCharacteristic_spec A p hpA) s))
       (↾fun kk : (frobeniusColimitVectorBundlesPullback p (modificationToBase A f₁ f₂)
           (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA) (isInCharacteristic_spec A p
             hpA)).obj
-            (frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA) r) ⟶
+            (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) r) ⟶
           (frobeniusColimitVectorBundlesPullback p (modificationToBase A f₁ f₂)
           (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA) (isInCharacteristic_spec A p
-            hpA)).obj (frobeniusColimitFreeVect (Spec (.of A)) p (isInCharacteristic_spec A p hpA)
+            hpA)).obj (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA)
               s) =>
         (frobeniusColimitVectorBundlesSquareIso p (modificationToBase A f₁ f₂)
           (centerToBase A f₁ f₂) (exceptionalToModification A f₁ f₂)
@@ -498,7 +500,7 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator (hp : p.Prime)
           (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
           (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
           (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
-          (twoGenerator_isPullback A f₁ f₂).w).hom.app (frobeniusColimitFreeVect (Spec (.of A)) p
+          (twoGenerator_isPullback A f₁ f₂).w).hom.app (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of A)) p
             (isInCharacteristic_spec A p hpA) r) ≫
           (frobeniusColimitVectorBundlesPullback p (exceptionalToModification A f₁ f₂)
           (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
@@ -518,16 +520,16 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator_zmodTwo :
     letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     letI := (twoGeneratorSquare (ZMod 2) 0 0).modificationGraded
     IsPullback
-      (↾fun f : frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2)
+      (↾fun f : frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2)
         2 (ZMod.natCast_self 2)) 1 ⟶
-          frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
+          frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
             (ZMod.natCast_self 2)) 1 =>
         (frobeniusColimitVectorBundlesPullback 2 (centerToBase (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
             (isInCharacteristic_spec (ZMod 2) 2 (ZMod.natCast_self 2))).map f)
-      (↾fun f : frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2)
+      (↾fun f : frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2)
         2 (ZMod.natCast_self 2)) 1 ⟶
-          frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
+          frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
             (ZMod.natCast_self 2)) 1 =>
         (frobeniusColimitVectorBundlesPullback 2 (modificationToBase (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
@@ -535,12 +537,12 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator_zmodTwo :
       (↾fun gg : (frobeniusColimitVectorBundlesPullback 2 (centerToBase (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
             (isInCharacteristic_spec (ZMod 2) 2 (ZMod.natCast_self 2))).obj
-            (frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
+            (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
               (ZMod.natCast_self 2)) 1) ⟶
           (frobeniusColimitVectorBundlesPullback 2 (centerToBase (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
             (isInCharacteristic_spec (ZMod 2) 2 (ZMod.natCast_self 2))).obj
-              (frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
+              (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
                 (ZMod.natCast_self 2)) 1) =>
         (frobeniusColimitVectorBundlesPullback 2 (exceptionalToCenter (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
@@ -552,17 +554,17 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator_zmodTwo :
           (isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
           (isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
           (isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
-          (twoGenerator_isPullback (ZMod 2) 0 0).w).hom.app (frobeniusColimitFreeVect (Spec (.of
+          (twoGenerator_isPullback (ZMod 2) 0 0).w).hom.app (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of
             (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2 (ZMod.natCast_self 2)) 1))
       (↾fun kk : (frobeniusColimitVectorBundlesPullback 2 (modificationToBase (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
             (isInCharacteristic_spec (ZMod 2) 2 (ZMod.natCast_self 2))).obj
-            (frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
+            (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
               (ZMod.natCast_self 2)) 1) ⟶
           (frobeniusColimitVectorBundlesPullback 2 (modificationToBase (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
             (isInCharacteristic_spec (ZMod 2) 2 (ZMod.natCast_self 2))).obj
-              (frobeniusColimitFreeVect (Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
+              (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2
                 (ZMod.natCast_self 2)) 1) =>
         (frobeniusColimitVectorBundlesSquareIso 2 (modificationToBase (ZMod 2) 0 0)
           (centerToBase (ZMod 2) 0 0) (exceptionalToModification (ZMod 2) 0 0)
@@ -571,7 +573,7 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator_zmodTwo :
           (isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
           (isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
           (isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
-          (twoGenerator_isPullback (ZMod 2) 0 0).w).hom.app (frobeniusColimitFreeVect (Spec (.of
+          (twoGenerator_isPullback (ZMod 2) 0 0).w).hom.app (frobeniusColimitFreeVect (AlgebraicGeometry.Spec (.of
             (ZMod 2))) 2 (isInCharacteristic_spec (ZMod 2) 2 (ZMod.natCast_self 2)) 1) ≫
           (frobeniusColimitVectorBundlesPullback 2 (exceptionalToModification (ZMod 2) 0 0)
           (isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (ZMod.natCast_self 2))
@@ -585,3 +587,4 @@ theorem isPullback_squareComparison_homSquare_free_twoGenerator_zmodTwo :
 end AlgebraicGeometry
 
 end
+end Stacks

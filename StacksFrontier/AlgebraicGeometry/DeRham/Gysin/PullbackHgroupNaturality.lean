@@ -28,7 +28,7 @@ along `G` is computed termwise ([Stacks, Tag 0B55]).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
 
@@ -36,7 +36,7 @@ namespace Stacks.DeRham.GysinCohomologyBaseChange
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
   Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat

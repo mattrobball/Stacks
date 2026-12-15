@@ -67,7 +67,8 @@ The lemma asserts:
 -- normalized (zero-constant-coefficient) parts. The assertion is again that this map is
 -- bijective. Both statements also record that the map sends `X i` to `y i`.
 
-open IsLocalRing MvPowerSeries Stacks.MvPowerSeries.RegularParameters
+namespace Stacks
+open _root_.IsLocalRing _root_.MvPowerSeries Stacks.MvPowerSeries.RegularParameters
 
 /-
 ================================================================================
@@ -810,3 +811,4 @@ theorem main_theorem_four (Λ : Type*) [CommRing Λ] [IsDomain Λ] [IsDiscreteVa
   obtain ⟨w, hrsp⟩ := extend_partial_rsop_cohen hΛ p z hz hr
   exact nonempty_quotient_algEquiv_of_algEquiv_X hr z w
     (exists_algEquiv_of_isRegularSystemOfParameters_cohen Λ hΛ n pr hunif p hp _ hrsp)
+end Stacks

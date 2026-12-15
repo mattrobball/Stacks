@@ -428,7 +428,7 @@ coefficients: the adjunction induced on sheaves by the site-level adjunction
 `Stacks.EtaleCohomology.smallEtaleSetsRestrictionAdjunction`. -/
 def smallEtaleRestrictionAdjunctionAt {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     etaleRestrictionAt j A ⊣ smallEtalePushforwardAt j A :=
-  (smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := A)
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := A)
     (smallEtaleTopology U) (smallEtaleTopology X)
 
 /-- **The inverse-image/direct-image adjunction for sheaves of sets, with the direct image named
@@ -512,8 +512,8 @@ private lemma isIso_etaleRestrictionAt_map_mate
           (smallEtaleSquarePushforwardIsoAt D.e D.h D.g D.f D.cartesian.w.symm
             (Type (max (u + 1) v))).hom).app D.F)) :=
   have : Etale (D.v i) := D.etale_v i
-  have : Etale (D.toY_i i) := Etale.etale_of_isPullback_snd (D.upper_cartesian i)
-  have : Etale (D.toT_i i) := Etale.etale_of_isPullback_snd (D.lower_cartesian i)
+  have : Etale (D.toY_i i) := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (D.upper_cartesian i)
+  have : Etale (D.toT_i i) := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (D.lower_cartesian i)
   isIso_map_mate_of_cube_app
     (smallEtaleSquarePushforwardIsoAt D.e D.h D.g D.f D.cartesian.w.symm
       (Type (max (u + 1) v))).hom

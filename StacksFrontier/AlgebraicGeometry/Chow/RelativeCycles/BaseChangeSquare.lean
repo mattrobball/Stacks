@@ -83,7 +83,7 @@ def baseChangeFamilyOfIsPullback (α : FamilyOfCycles f r) : FamilyOfCycles p r 
 
 /-- Any isomorphism `P ≅ X ×_S T` compatible with the two projections computes the base change
 through the square. -/
-theorem baseChangeFamilyOfIsPullback_eq (φ : P ⟶ pullback f g) [IsIso φ]
+theorem baseChangeFamilyOfIsPullback_eq (φ : P ⟶ Limits.pullback f g) [IsIso φ]
     (hφ₁ : φ ≫ pullback.fst f g = a) (hφ₂ : φ ≫ pullback.snd f g = p) (α : FamilyOfCycles f r) :
     baseChangeFamilyOfIsPullback f sq r α =
       fun t => fiberCycleRestrict (pullback.snd f g) p φ hφ₂ t r (baseChangeFamily f g r α t) := by

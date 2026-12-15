@@ -40,7 +40,9 @@ because the valuation of the sum is that of the dominant term.
 
 @[expose] public section
 
+namespace Stacks
 namespace WithZero
+open scoped _root_.WithZero
 
 /-- In a multiplicatively archimedean linearly ordered group with zero adjoined, the powers of
 an element greater than one are cofinal. -/
@@ -57,6 +59,7 @@ public lemma exists_lt_pow {Γ : Type*} [CommGroup Γ] [LinearOrder Γ]
 end WithZero
 
 namespace Valuation
+open scoped _root_.Valuation
 
 /-- Given a finite family of valuations at each of which some element of a subring has value
 greater than one, a single nonzero element of the subring has value greater than one at all of
@@ -121,6 +124,7 @@ public lemma exists_one_lt_of_tensorProduct_surjective {K : Type*} [CommRing K]
 end Valuation
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- An element of the fraction field of a Dedekind domain whose valuation is less than one at
 every height one prime lies in the Jacobson radical of the domain. -/
@@ -159,3 +163,4 @@ public lemma exists_pos_pow_mem_jacobson
     exact (Ring.jacobson C).mul_mem_left _ hxj
 
 end Ring
+end Stacks

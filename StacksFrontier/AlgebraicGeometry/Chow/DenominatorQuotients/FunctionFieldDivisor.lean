@@ -90,8 +90,8 @@ variable (X : Scheme.{u})
 
 /-- **The structure sheaf is invertible as a module over itself.** This is the monoidal unit
 being invertible, transported to the `AlgebraicGeometry` spelling of invertibility. -/
-instance isInvertible_unitModule :
-    AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
+instance _root_.Stacks.AlgebraicGeometry.isInvertible_unitModule :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (unitModule X) :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ (unitModule X)).mp
     (Stacks.SheafOfModules.isInvertible_unit _ _)
@@ -101,7 +101,7 @@ variable [IsIntegral X]
 omit [IsIntegral X] in
 /-- The identification of the stalk of `𝒪_X` with the local ring carries the germ of `1`
 to `1`. -/
-theorem unitStalkEquiv_unitModuleGerm (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.unitStalkEquiv_unitModuleGerm (x : X) :
     unitStalkEquiv X x (Stacks.UnitStalk.one X x) = 1 :=
   (Stacks.Ample.unitStalkFun_germ X x ⊤ trivial
       (show Γ(unitModule X, ⊤) from (1 : Γ(X, ⊤)))).trans
@@ -110,25 +110,25 @@ theorem unitStalkEquiv_unitModuleGerm (x : X) :
 omit [IsIntegral X] in
 /-- Multiplication by the germ of `1` is the inverse of the identification of the stalk of
 `𝒪_X` with the local ring. -/
-theorem smul_unitModuleGerm (x : X) (r : X.presheaf.stalk x) :
+theorem _root_.Stacks.AlgebraicGeometry.smul_unitModuleGerm (x : X) (r : X.presheaf.stalk x) :
     r • Stacks.UnitStalk.one X x = (unitStalkEquiv X x).symm r :=
   (unitStalkEquiv X x).injective <| by
-    rw [LinearEquiv.apply_symm_apply, map_smul, unitStalkEquiv_unitModuleGerm, smul_eq_mul,
+    rw [LinearEquiv.apply_symm_apply, map_smul, Stacks.AlgebraicGeometry.unitStalkEquiv_unitModuleGerm, smul_eq_mul,
       mul_one]
 
 omit [IsIntegral X] in
 /-- **The germ of `1` is a basis of the stalk of `𝒪_X` at every point**: multiplication by it is
 the inverse of the identification with the local ring, hence bijective. -/
-theorem isStalkBasis_unitModuleGerm (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.isStalkBasis_unitModuleGerm (x : X) :
     IsStalkBasis (unitModule X) x (Stacks.UnitStalk.one X x) := by
   have h : (fun r : X.presheaf.stalk x => r • Stacks.UnitStalk.one X x) =
-      fun r => (unitStalkEquiv X x).symm r := funext (smul_unitModuleGerm X x)
+      fun r => (unitStalkEquiv X x).symm r := funext (Stacks.AlgebraicGeometry.smul_unitModuleGerm X x)
   rw [IsStalkBasis, h]
   exact (unitStalkEquiv X x).symm.bijective
 
 /-- Specialization to the generic point carries the germ of `1` at `x` to the germ of `1` at the
 generic point: both are germs of the same global section. -/
-theorem toGenericStalk_unitModuleGerm (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.toGenericStalk_unitModuleGerm (x : X) :
     toGenericStalk (unitModule X) x (Stacks.UnitStalk.one X x) =
       Stacks.UnitStalk.one X (genericPoint X) :=
   Stacks.Divisors.toGenericStalk_germ (L := unitModule X) (W := ⊤) trivial trivial _
@@ -136,10 +136,10 @@ theorem toGenericStalk_unitModuleGerm (x : X) :
 /-- **A rational function is its own coordinate.** The element of the generic stalk of `𝒪_X`
 corresponding to `g` has `g` as a coordinate at every point of `X`, the germ of `1` being a
 basis of the stalk there. -/
-theorem isCoordinateAt_unitModule (x : X) (g : X.functionField) :
+theorem _root_.Stacks.AlgebraicGeometry.isCoordinateAt_unitModule (x : X) (g : X.functionField) :
     IsCoordinateAt (unitModule X) x ((unitStalkEquiv X (genericPoint X)).symm g) g :=
-  ⟨Stacks.UnitStalk.one X x, isStalkBasis_unitModuleGerm X x, by
-    rw [toGenericStalk_unitModuleGerm, smul_unitModuleGerm]⟩
+  ⟨Stacks.UnitStalk.one X x, Stacks.AlgebraicGeometry.isStalkBasis_unitModuleGerm X x, by
+    rw [Stacks.AlgebraicGeometry.toGenericStalk_unitModuleGerm, Stacks.AlgebraicGeometry.smul_unitModuleGerm]⟩
 
 variable [IsLocallyNoetherian X]
 
@@ -147,15 +147,15 @@ variable [IsLocallyNoetherian X]
 meromorphic section of `𝒪_X` whose generic value corresponds to the rational function `g` has
 order of vanishing `ord_ξ(g)` along every prime divisor `Z`, where `ξ` is the generic point
 of `Z`. -/
-theorem orderOfVanishingMeromorphic_unitModule_eq_ord (g : X.functionField)
-    (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s)
+theorem _root_.Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic_unitModule_eq_ord (g : X.functionField)
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s)
     (hgv : genericValue (unitModule X) s = (unitStalkEquiv X (genericPoint X)).symm g)
-    (Z : AlgebraicGeometry.PrimeDivisor X) :
+    (Z : Stacks.AlgebraicGeometry.PrimeDivisor X) :
     Stacks.Divisors.orderOfVanishingMeromorphic X (unitModule X) s hs Z =
       X.ord g Z.genericPoint :=
   Stacks.Divisors.orderOfVanishingMeromorphic_eq X (unitModule X) s hs
-    (by rw [hgv]; exact isCoordinateAt_unitModule X Z.genericPoint g)
+    (by rw [hgv]; exact Stacks.AlgebraicGeometry.isCoordinateAt_unitModule X Z.genericPoint g)
 
 /-- **The coefficient of the claim in the proof of Stacks 0FDS at one prime divisor.** At the
 generic point of a prime divisor `Z`, the multiplicity of `𝒪_X/gI` minus the multiplicity of
@@ -163,19 +163,19 @@ generic point of a prime divisor `Z`, the multiplicity of `𝒪_X/gI` minus the 
 the meromorphic section of `𝒪_X` attached to `g`.
 
 The hypothesis is that that section has generic value `g`. -/
-theorem sheafMultiplicity_denominator_sub_eq_orderOfVanishingMeromorphic
+theorem _root_.Stacks.AlgebraicGeometry.sheafMultiplicity_denominator_sub_eq_orderOfVanishingMeromorphic
     (g : X.functionFieldˣ)
-    (hgv : genericValue (unitModule X) (meromorphicSectionOfFunctionField X g) =
+    (hgv : genericValue (unitModule X) (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g) =
       (unitStalkEquiv X (genericPoint X)).symm (g : X.functionField))
-    (Z : AlgebraicGeometry.PrimeDivisor X) :
-    Stacks.Chow.sheafMultiplicity (cokernel (denominatorIdealMul X (unitModule X)
-          (meromorphicSectionOfFunctionField X g))) Z.genericPoint -
-        Stacks.Chow.sheafMultiplicity (cokernel (denominatorIdealι X (unitModule X)
-          (meromorphicSectionOfFunctionField X g))) Z.genericPoint =
+    (Z : Stacks.AlgebraicGeometry.PrimeDivisor X) :
+    Stacks.Chow.sheafMultiplicity (cokernel (Stacks.AlgebraicGeometry.denominatorIdealMul X (unitModule X)
+          (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g))) Z.genericPoint -
+        Stacks.Chow.sheafMultiplicity (cokernel (Stacks.AlgebraicGeometry.denominatorIdealι X (unitModule X)
+          (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g))) Z.genericPoint =
       Stacks.Divisors.orderOfVanishingMeromorphic X (unitModule X)
-        (meromorphicSectionOfFunctionField X g)
-        (isRegularMeromorphicSection_meromorphicSectionOfFunctionField X g) Z :=
-  (sheafMultiplicity_denominator_sub_eq_ord g Z.coheight_genericPoint).trans
-    (orderOfVanishingMeromorphic_unitModule_eq_ord X (g : X.functionField) _ _ hgv Z).symm
+        (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g)
+        (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_meromorphicSectionOfFunctionField X g) Z :=
+  (Stacks.AlgebraicGeometry.sheafMultiplicity_denominator_sub_eq_ord g Z.coheight_genericPoint).trans
+    (Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic_unitModule_eq_ord X (g : X.functionField) _ _ hgv Z).symm
 
 end AlgebraicGeometry

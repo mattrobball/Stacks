@@ -32,7 +32,7 @@ namespace Stacks.EtaleCohomology.TransitionBaseChange
 
 universe v u
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
   InverseSystemOfFiniteSites
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -102,7 +102,7 @@ def transitionFlat (𝓜 : Sheaf (smallEtaleTopology d.pt) Ab.{max u v + 1}) {i 
     (smallEtalePullbackAb (stageProj E d j)).obj 𝓜 ⟶
       (smallEtalePushforwardAb (stageMor E a)).obj
         ((smallEtalePullbackAb (stageProj E d i)).obj 𝓜) :=
-  PushforwardCocone.transitionPushforward
+  CategoryTheory.PushforwardCocone.transitionPushforward
     (P := fun {i j : E.system.I} (a : i ⟶ j) => smallEtalePushforwardAb (stageMor E a))
     (fun i => smallEtaleAdjunctionAb (stageProj E d i)) (fun a => projPushComp E d a) 𝓜 a
 
@@ -147,7 +147,7 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 theorem transitionFlat_id (𝓜 : Sheaf (smallEtaleTopology d.pt) Ab.{max u v + 1})
     (i : E.system.I) :
     transitionFlat E d 𝓜 (𝟙 i) = (stagePushId E i).hom.app _ :=
-  PushforwardCocone.transitionPushforward_id
+  CategoryTheory.PushforwardCocone.transitionPushforward_id
     (P := fun {i j : E.system.I} (a : i ⟶ j) => smallEtalePushforwardAb (stageMor E a))
     (fun i => smallEtaleAdjunctionAb (stageProj E d i)) (fun i => stagePushId E i)
     (fun a => projPushComp E d a) (projPushComp_id_inv_app E d) 𝓜 i
@@ -160,7 +160,7 @@ theorem transitionFlat_comp (𝓜 : Sheaf (smallEtaleTopology d.pt) Ab.{max u v 
     transitionFlat E d 𝓜 (a ≫ b) =
       transitionFlat E d 𝓜 b ≫ (smallEtalePushforwardAb (stageMor E b)).map
         (transitionFlat E d 𝓜 a) ≫ (stagePushComp E a b).hom.app _ :=
-  PushforwardCocone.transitionPushforward_comp
+  CategoryTheory.PushforwardCocone.transitionPushforward_comp
     (P := fun {i j : E.system.I} (a : i ⟶ j) => smallEtalePushforwardAb (stageMor E a))
     (fun i => smallEtaleAdjunctionAb (stageProj E d i)) (fun a b => stagePushComp E a b)
     (fun a => projPushComp E d a) (fun a b Z => projPushComp_comp_inv_app E d a b Z) 𝓜 a b

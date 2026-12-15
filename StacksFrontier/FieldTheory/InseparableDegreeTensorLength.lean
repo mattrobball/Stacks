@@ -54,6 +54,7 @@ to.
 * [Stacks Project, Lemma 0H5P](https://stacks.math.columbia.edu/tag/0H5P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -78,6 +79,7 @@ private lemma isLocalRing_of_existsUnique_isPrime {R : Type u} [CommRing R]
     ⟨m, hm, fun n hn => ((huniq m hm.isPrime).trans (huniq n hn.isPrime).symm).symm⟩
 
 namespace Field
+open scoped _root_.Field
 
 /-- Let `L/k` be finite and let `K/k` be algebraically closed. Then every prime of `K ⊗_k L` is
 the kernel of a `K`-algebra map `K ⊗_k L → K`. -/
@@ -255,3 +257,4 @@ theorem length_atPrime_tensorAlgClosed_eq_finInsepDegree
 end Field
 
 end
+end Stacks

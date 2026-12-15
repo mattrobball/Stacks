@@ -78,7 +78,8 @@ the ring, so the cohomology of `K` is lifted there first and then lifted back.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated Triangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated _root_.CategoryTheory.Triangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -100,7 +101,7 @@ private noncomputable def homFromUliftRing {A : Type u} [CommRing A]
 module: the free rank-one module is projective, so it corepresents cohomology. -/
 private noncomputable def extFromUliftRing {A : Type u} [CommRing A]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (ULift.{v} A))) K i ≃ₗ[A]
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) i).obj K) :=
@@ -269,10 +270,10 @@ private lemma uliftMkQ_comp_uliftLiftQ {A : Type u} [CommRing A] (I : Ideal A) (
 private lemma smul_extFromUliftRing_eq_zero {A : Type u} [CommRing A]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (I : Ideal A) (s : A)
     (hs : ∀ x ∈ I, s * x = 0) (i : ℤ)
-    (hsub : Subsingleton (DerivedCategory.Ext
+    (hsub : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (ULift.{v} (A ⧸ I)))) K i))
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (ULift.{v} A))) K i) :
     s • x = 0 := by
@@ -313,7 +314,7 @@ private lemma notMem_support_homology_of_lt {A : Type u} [CommRing A] [IsNoether
     Module.Finite.equiv (ULift.moduleEquiv (R := A) (M := A ⧸ p.asIdeal ^ n)).symm
   have hBdim : Module.supportDim A (ULift.{v} (A ⧸ p.asIdeal ^ n)) = (e : WithBot ℕ∞) :=
     supportDim_ulift_quotient_pow p e n hn hdim
-  have hsub : Subsingleton (DerivedCategory.Ext
+  have hsub : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (ULift.{v} (A ⧸ p.asIdeal ^ n)))) K i) := by
     rw [← not_nontrivial_iff_subsingleton]
@@ -615,3 +616,4 @@ theorem existsUnique_nontrivial_localized_homology
   omega
 
 end Dualizing
+end Stacks

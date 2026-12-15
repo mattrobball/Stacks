@@ -110,6 +110,7 @@ the source's own system.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -119,8 +120,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -430,3 +431,5 @@ def LevelReduction07JG.toPreReduction07JG {L : LevelScalars07JG S D}
   rfl
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

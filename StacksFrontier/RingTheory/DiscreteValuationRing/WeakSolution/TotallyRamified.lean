@@ -24,11 +24,13 @@ discrete valuation rings (Tag 09ER).
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise TensorProduct
 
 universe uk uA uB uK uL uK₁ uL₁ uA₁ uB₁ v u
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-! ### Totally ramified base change of a weakly unramified extension -/
 
@@ -386,3 +388,4 @@ theorem isField_tensorProduct_and_isDVR_baseChange_of_totallyRamified
     exact IsLocalRing.map_maximalIdeal_of_surjective e.toRingHom e.surjective
 
 end IsDiscreteValuationRing
+end Stacks

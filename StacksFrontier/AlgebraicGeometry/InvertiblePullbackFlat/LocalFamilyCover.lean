@@ -69,7 +69,7 @@ namespace Stacks.InvertiblePullback
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
   [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
-  [IsNormal Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
+  [AlgebraicGeometry.IsNormal Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
   (L : X.Modules) [L.IsQuasicoherent]
   (hL : IsInvertible X.presheaf (structureSheafRing X.toRingedSpace).property L)
   (hgen : AlgebraicGeometry.SheafOfModules.IsTrivial
@@ -89,28 +89,28 @@ theorem exists_mem_generatingLocus_pullbackMeromorphicMul_genericStalkGenerator
     (hx₀ : (f.fiberι (genericPoint Y)).base x₀ = genericPoint X) (x : X) :
     ∃ (A : Y.Opens) (V : X.Opens) (hVA : (V : Opens X.toRingedSpace.carrier) ≤
         ((f ⁻¹ᵁ A : X.Opens) : Opens X.toRingedSpace.carrier))
-      (q : (totalQuotientSheafAsModule Y).val.obj (op A)) (t : L.val.obj (op V)),
+      (q : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op A)) (t : L.val.obj (op V)),
       x ∈ V ∧ x ∈ generatingLocus L t ∧
-        (meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE hVA).op
-            ((pullbackMeromorphicMul f L (meromorphicSectionOfGenericStalk X L
-              (genericStalkGenerator f L hgen x₀ hx₀))).val.app (op A) q)
-          = (toMeromorphicSectionSheafAsModule X L).val.app (op V) t := by
+        (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE hVA).op
+            ((pullbackMeromorphicMul f L (AlgebraicGeometry.meromorphicSectionOfGenericStalk X L
+              (AlgebraicGeometry.genericStalkGenerator f L hgen x₀ hx₀))).val.app (op A) q)
+          = (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V) t := by
   classical
-  obtain ⟨V, U, hV, hU, e, hxU, ⟨genU⟩⟩ := exists_affine_chart_generator_mem f L hL x
+  obtain ⟨V, U, hV, hU, e, hxU, ⟨genU⟩⟩ := AlgebraicGeometry.exists_affine_chart_generator_mem f L hL x
   have hξU : genericPoint X ∈ U :=
     ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr ⟨x, trivial, hxU⟩
   have hgenU : x ∈ generatingLocus L genU.val :=
     mem_generatingLocus L hxU (notMem_maximalIdeal_smul_top_of_generator L genU x hxU)
-  have hm := eq_smul_germ_genericStalkGenerator f hV hU e hxU L hgen hL genU x₀ hx₀ hξU
+  have hm := AlgebraicGeometry.eq_smul_germ_genericStalkGenerator f hV hU e hxU L hgen hL genU x₀ hx₀ hξU
   obtain ⟨g, r, u, hg, _, hu, heq⟩ :=
-    exists_isUnit_mul_eq_germ_generatorRatio f hV hU e hxU L hgen hL genU hfib x₀ hx₀
+    AlgebraicGeometry.exists_isUnit_mul_eq_germ_generatorRatio f hV hU e hxU L hgen hL genU hfib x₀ hx₀
   have hgru : algebraMap (X.presheaf.stalk x) X.functionField ((f.stalkMap x).hom r)
-        * (genericFiberStalkIsoFunctionField f x₀ hx₀).inv
-            ((f.fiber (genericPoint Y)).presheaf.germ (genericFiberChartOpens f hV hU e hxU) x₀
-              (mem_genericFiberChartOpens_of_base_eq_genericPoint f hV hU e hxU x₀ hx₀)
-              (generatorRatio _ (genericFiberChartOpens f hV hU e hxU)
-                (genericFiberChartGenerator f hV hU e hxU L hL genU)
-                (genericFiberTrivGenerator f L hgen (genericFiberChartOpens f hV hU e hxU))))
+        * (AlgebraicGeometry.genericFiberStalkIsoFunctionField f x₀ hx₀).inv
+            ((f.fiber (genericPoint Y)).presheaf.germ (AlgebraicGeometry.genericFiberChartOpens f hV hU e hxU) x₀
+              (AlgebraicGeometry.mem_genericFiberChartOpens_of_base_eq_genericPoint f hV hU e hxU x₀ hx₀)
+              (generatorRatio _ (AlgebraicGeometry.genericFiberChartOpens f hV hU e hxU)
+                (AlgebraicGeometry.genericFiberChartGenerator f hV hU e hxU L hL genU)
+                (AlgebraicGeometry.genericFiberTrivGenerator f L hgen (AlgebraicGeometry.genericFiberChartOpens f hV hU e hxU))))
       = algebraMap (X.presheaf.stalk x) X.functionField ((f.stalkMap x).hom g) *
         algebraMap (X.presheaf.stalk x) X.functionField u := heq
   exact exists_mem_generatingLocus_restrictₛₗ_pullbackMeromorphicMul_eq f L hxU hξU genU.val
@@ -131,22 +131,22 @@ theorem exists_span_eq_top_isPullMeromorphicFamilyOn (hsurj : Function.Surjectiv
     ∃ (m : grpStalk X.toRingedSpace L.val (genericPoint X)) (A : X → Y.Opens)
       (V : X → Opens X.toRingedSpace.carrier)
       (hVA : ∀ z : X, (V z : X.Opens) ≤ (f ⁻¹ᵁ A z : X.Opens))
-      (q : ∀ z, (totalQuotientSheafAsModule Y).val.obj (op (A z)))
+      (q : ∀ z, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A z)))
       (t : ∀ z, L.val.obj (op (V z))),
       Submodule.span (ringStalk X.toRingedSpace (genericPoint X)) {m} = ⊤ ∧
-        IsPullMeromorphicFamilyOn f L (meromorphicSectionOfGenericStalk X L m) hVA q t ∧
-          IsMaximalPullMeromorphicFamilyOn f L (meromorphicSectionOfGenericStalk X L m) q t ∧
+        IsPullMeromorphicFamilyOn f L (AlgebraicGeometry.meromorphicSectionOfGenericStalk X L m) hVA q t ∧
+          IsMaximalPullMeromorphicFamilyOn f L (AlgebraicGeometry.meromorphicSectionOfGenericStalk X L m) q t ∧
             ∀ z : X.toRingedSpace.carrier, z ∈ generatingLocus L (t z) := by
   classical
-  obtain ⟨x₀, hx₀⟩ := exists_fiberι_base_eq_genericPoint f hsurj
+  obtain ⟨x₀, hx₀⟩ := AlgebraicGeometry.exists_fiberι_base_eq_genericPoint f hsurj
   choose A V₀ hV₀A q t₀ _ hgL₀ hfam₀ using
     exists_mem_generatingLocus_pullbackMeromorphicMul_genericStalkGenerator f L hL hgen hfib x₀ hx₀
   choose V hVA t hfam hmax using fun z : X =>
     Stacks.SheafOfModules.exists_le_forall_le_map_eq_app
-      (toMeromorphicSectionSheafAsModule X L) (mono_toMeromorphicSectionSheafAsModule X L hL)
+      (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L) (AlgebraicGeometry.mono_toMeromorphicSectionSheafAsModule X L hL)
       ((f ⁻¹ᵁ A z : X.Opens) : Opens X.toRingedSpace.carrier)
-      ((pullbackMeromorphicMul f L (meromorphicSectionOfGenericStalk X L
-        (genericStalkGenerator f L hgen x₀ hx₀))).val.app (op (A z)) (q z))
+      ((pullbackMeromorphicMul f L (AlgebraicGeometry.meromorphicSectionOfGenericStalk X L
+        (AlgebraicGeometry.genericStalkGenerator f L hgen x₀ hx₀))).val.app (op (A z)) (q z))
   have hgL : ∀ z : X, z ∈ generatingLocus L (t z) := by
     intro z
     obtain ⟨hV₀V, hres⟩ := hmax z (V₀ z) (hV₀A z) (t₀ z) (hfam₀ z)
@@ -156,8 +156,8 @@ theorem exists_span_eq_top_isPullMeromorphicFamilyOn (hsurj : Function.Surjectiv
       rw [← hres]
       exact generatingLocus_restrictₛₗ L hV₀V (t z)
     exact (hgl.subset (hgL₀ z)).1
-  exact ⟨genericStalkGenerator f L hgen x₀ hx₀, A, V, hVA, q, t,
-    span_eq_top_genericStalkGenerator f L hgen x₀ hx₀, hfam, hmax, hgL⟩
+  exact ⟨AlgebraicGeometry.genericStalkGenerator f L hgen x₀ hx₀, A, V, hVA, q, t,
+    AlgebraicGeometry.span_eq_top_genericStalkGenerator f L hgen x₀ hx₀, hfam, hmax, hgL⟩
 
 end Stacks.InvertiblePullback
 

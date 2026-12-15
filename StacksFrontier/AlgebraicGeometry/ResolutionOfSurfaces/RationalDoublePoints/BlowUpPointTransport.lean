@@ -38,13 +38,15 @@ homomorphism from `A` to a local ring of its blowup, through the global sections
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical homomorphism from a local ring `A` to the local ring at a point `q` of the
 blowup of `Spec A` in the maximal ideal: the germ at the image of `q` of a global section of
@@ -52,22 +54,22 @@ blowup of `Spec A` in the maximal ideal: the germ at the image of `q` of a globa
 def maximalIdealBlowUpStalkHom (A : Type u) [CommRing A] [IsLocalRing A]
     (q : blowUp (maximalIdealSheaf A)) :
     A →+* (blowUp (maximalIdealSheaf A)).presheaf.stalk q :=
-  ((Scheme.ΓSpecIso (.of A)).inv ≫
-    (Spec (.of A)).presheaf.germ ⊤ (blowUpToBase (maximalIdealSheaf A) q) trivial ≫
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+    (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (blowUpToBase (maximalIdealSheaf A) q) trivial ≫
       (blowUpToBase (maximalIdealSheaf A)).stalkMap q).hom
 
 /-- `AlgebraicGeometry.maximalIdealBlowUpStalkHom` through the global sections of the blowup. -/
 theorem maximalIdealBlowUpStalkHom_eq (A : Type u) [CommRing A] [IsLocalRing A]
     (q : blowUp (maximalIdealSheaf A)) :
     maximalIdealBlowUpStalkHom A q =
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ (blowUpToBase (maximalIdealSheaf A)).appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ (blowUpToBase (maximalIdealSheaf A)).appTop ≫
         (blowUp (maximalIdealSheaf A)).presheaf.germ ⊤ q trivial).hom :=
-  congrArg (fun k => ((Scheme.ΓSpecIso (.of A)).inv ≫ k).hom)
-    (Scheme.Hom.germ_stalkMap (blowUpToBase (maximalIdealSheaf A)) ⊤ q trivial)
+  congrArg (fun k => ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ k).hom)
+    (AlgebraicGeometry.Scheme.Hom.germ_stalkMap (blowUpToBase (maximalIdealSheaf A)) ⊤ q trivial)
 
 /-- Transport of an element of a local ring along an equality of points is the isomorphism of
 local rings the equality induces. -/
-theorem eqRec_stalk_eq_stalkCongr {X : Scheme.{u}} {x x' : X} (h : x = x')
+theorem eqRec_stalk_eq_stalkCongr {X : AlgebraicGeometry.Scheme.{u}} {x x' : X} (h : x = x')
     (y : X.presheaf.stalk x) :
     (h ▸ y : X.presheaf.stalk x') = (X.presheaf.stalkCongr (.of_eq h)).hom y := by
   subst h
@@ -75,15 +77,15 @@ theorem eqRec_stalk_eq_stalkCongr {X : Scheme.{u}} {x x' : X} (h : x = x')
 
 /-- The germ of a section, transported along an equality of points and pushed through a stalk
 map, is the germ of the pulled back section. -/
-private theorem germ_stalkCongr_stalkMap {Z X : Scheme.{u}} (k : Z ⟶ X) (z : Z) {x : X}
+private theorem germ_stalkCongr_stalkMap {Z X : AlgebraicGeometry.Scheme.{u}} (k : Z ⟶ X) (z : Z) {x : X}
     (hx : k z = x) (U : X.Opens) (hU : x ∈ U) :
     X.presheaf.germ U x hU ≫ (X.presheaf.stalkCongr (.of_eq hx.symm)).hom ≫ k.stalkMap z =
-      k.app U ≫ Z.presheaf.germ (k ⁻¹ᵁ U) z (by rw [Scheme.Hom.mem_preimage, hx]; exact hU) := by
+      k.app U ≫ Z.presheaf.germ (k ⁻¹ᵁ U) z (by rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, hx]; exact hU) := by
   subst hx
-  simp [Scheme.Hom.germ_stalkMap]
+  simp [AlgebraicGeometry.Scheme.Hom.germ_stalkMap]
 
 /-- Equal morphisms pull back germs in the same way. -/
-private theorem app_germ_congr {Z X : Scheme.{u}} {k₁ k₂ : Z ⟶ X} (hk : k₁ = k₂) (z : Z)
+private theorem app_germ_congr {Z X : AlgebraicGeometry.Scheme.{u}} {k₁ k₂ : Z ⟶ X} (hk : k₁ = k₂) (z : Z)
     (U : X.Opens) (h₁ : z ∈ k₁ ⁻¹ᵁ U) (h₂ : z ∈ k₂ ⁻¹ᵁ U) :
     k₁.app U ≫ Z.presheaf.germ (k₁ ⁻¹ᵁ U) z h₁ = k₂.app U ≫ Z.presheaf.germ (k₂ ⁻¹ᵁ U) z h₂ := by
   subst hk
@@ -91,12 +93,12 @@ private theorem app_germ_congr {Z X : Scheme.{u}} {k₁ k₂ : Z ⟶ X} (hk : k�
 
 section Transport
 
-variable (A : Type u) [CommRing A] [IsLocalRing A] {X : Scheme.{u}} (p : X)
+variable (A : Type u) [CommRing A] [IsLocalRing A] {X : AlgebraicGeometry.Scheme.{u}} (p : X)
   (hp : IsClosed ({p} : Set X)) (e : A ≃+* X.presheaf.stalk p)
 
 /-- The morphism `Spec A ≅ Spec 𝒪_{X, p} ⟶ X` attached to an isomorphism `A ≃+* 𝒪_{X, p}`. -/
-abbrev specToOfRingEquivStalk : Spec (.of A) ⟶ X :=
-  Spec.map (CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A)) ≫ X.fromSpecStalk p
+abbrev specToOfRingEquivStalk : AlgebraicGeometry.Spec (.of A) ⟶ X :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A)) ≫ X.fromSpecStalk p
 
 /-- The inverse of `e` is a local homomorphism, being surjective. -/
 private instance : IsLocalHom (CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A)).hom :=
@@ -104,15 +106,15 @@ private instance : IsLocalHom (CommRingCat.ofHom (e.symm : X.presheaf.stalk p �
 
 /-- `Spec A ⟶ X` is flat: it is an isomorphism onto `Spec 𝒪_{X, p}` followed by the flat
 morphism `Spec 𝒪_{X, p} ⟶ X`. -/
-instance : Flat (specToOfRingEquivStalk A p e) := by
-  have : Flat (X.fromSpecStalk p) := flat_fromSpecStalk X p
+instance : AlgebraicGeometry.Flat (specToOfRingEquivStalk A p e) := by
+  have : AlgebraicGeometry.Flat (X.fromSpecStalk p) := flat_fromSpecStalk X p
   have : IsIso (CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A)) :=
     e.symm.toCommRingCatIso.isIso_hom
   infer_instance
 
 /-- `Spec A ⟶ X` is a preimmersion: it is an isomorphism onto `Spec 𝒪_{X, p}` followed by the
 preimmersion `Spec 𝒪_{X, p} ⟶ X`. -/
-instance : IsPreimmersion (specToOfRingEquivStalk A p e) := by
+instance : AlgebraicGeometry.IsPreimmersion (specToOfRingEquivStalk A p e) := by
   have : IsIso (CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A)) :=
     e.symm.toCommRingCatIso.isIso_hom
   infer_instance
@@ -120,21 +122,21 @@ instance : IsPreimmersion (specToOfRingEquivStalk A p e) := by
 /-- The closed point of `Spec A` goes to `p`. -/
 theorem specToOfRingEquivStalk_closedPoint :
     specToOfRingEquivStalk A p e (closedPoint A) = p := by
-  exact (Scheme.Hom.comp_apply _ _ _).trans
+  exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans
     ((congrArg (fun t => (X.fromSpecStalk p).base t)
-      AlgebraicGeometry.Spec_closedPoint).trans Scheme.fromSpecStalk_closedPoint)
+      AlgebraicGeometry.Spec_closedPoint).trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
 
 /-- A point of `Spec A` going to `p` is the closed point. -/
-theorem eq_closedPoint_of_specToOfRingEquivStalk_eq {y : Spec (.of A)}
+theorem eq_closedPoint_of_specToOfRingEquivStalk_eq {y : AlgebraicGeometry.Spec (.of A)}
     (hy : specToOfRingEquivStalk A p e y = p) : y = closedPoint A :=
   (specToOfRingEquivStalk A p e).isEmbedding.injective
     (hy.trans (specToOfRingEquivStalk_closedPoint A p e).symm)
 
 /-- The inverse image of the centre `p` along `Spec A ⟶ X` is the maximal ideal sheaf. -/
 theorem comap_specToOfRingEquivStalk_vanishingIdeal :
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)).comap
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)).comap
       (specToOfRingEquivStalk A p e) = maximalIdealSheaf A := by
-  rw [Scheme.IdealSheafData.comap_comp, comap_fromSpecStalk_vanishingIdeal_singleton X p hp,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, comap_fromSpecStalk_vanishingIdeal_singleton X p hp,
     comap_maximalIdealSheaf_specMap_ringEquiv]
 
 /-- **The blowup of `Spec A` in the maximal ideal is the base change of the blowup of `X` in a
@@ -142,12 +144,12 @@ closed point `p`** along `Spec A ≅ Spec 𝒪_{X, p} ⟶ X` ([Stacks, Tag 0805]
 the blowups is a flat preimmersion. -/
 theorem exists_isPullback_blowUp_maximalIdealSheaf :
     ∃ h : blowUp (maximalIdealSheaf A) ⟶
-        blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)),
+        blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)),
       IsPullback (blowUpToBase (maximalIdealSheaf A)) h (specToOfRingEquivStalk A p e)
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))) ∧
-      Flat h ∧ IsPreimmersion h := by
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))) ∧
+      AlgebraicGeometry.Flat h ∧ AlgebraicGeometry.IsPreimmersion h := by
   have key := exists_isPullback_blowUpToBase_comap (specToOfRingEquivStalk A p e)
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))
   rw [comap_specToOfRingEquivStalk_vanishingIdeal A p hp e] at key
   obtain ⟨h, hsq⟩ := key
   exact ⟨h, hsq, MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance,
@@ -158,7 +160,7 @@ variable {A p e} in
 commutative square from the blowup of `Spec A` to the blowup of `X` over `Spec A ⟶ X`, the
 image of `e a` under the stalk maps of the blowup of `X` and of `h` is the image of `a` under
 `AlgebraicGeometry.maximalIdealBlowUpStalkHom`. -/
-theorem stalkMap_stalkMap_eqRec_eq_maximalIdealBlowUpStalkHom {Y : Scheme.{u}}
+theorem stalkMap_stalkMap_eqRec_eq_maximalIdealBlowUpStalkHom {Y : AlgebraicGeometry.Scheme.{u}}
     {b : Y ⟶ X} {h : blowUp (maximalIdealSheaf A) ⟶ Y}
     (w : blowUpToBase (maximalIdealSheaf A) ≫ specToOfRingEquivStalk A p e = h ≫ b)
     (z : blowUp (maximalIdealSheaf A)) (hq : b (h z) = p) (a : A) :
@@ -175,18 +177,18 @@ theorem stalkMap_stalkMap_eqRec_eq_maximalIdealBlowUpStalkHom {Y : Scheme.{u}}
   have hL : X.presheaf.germ U p hU ≫ (X.presheaf.stalkCongr (.of_eq hq.symm)).hom ≫
       b.stalkMap (h z) ≫ h.stalkMap z =
       (h ≫ b).app U ≫ (blowUp (maximalIdealSheaf A)).presheaf.germ ((h ≫ b) ⁻¹ᵁ U) z
-        (by rw [Scheme.Hom.mem_preimage, Scheme.Hom.comp_apply, hq]; exact hU) := by
-    rw [reassoc_of% (germ_stalkCongr_stalkMap b (h z) hq U hU), Scheme.Hom.germ_stalkMap]
+        (by rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, AlgebraicGeometry.Scheme.Hom.comp_apply, hq]; exact hU) := by
+    rw [reassoc_of% (germ_stalkCongr_stalkMap b (h z) hq U hU), AlgebraicGeometry.Scheme.Hom.germ_stalkMap]
     rfl
   have hR : X.presheaf.germ U p hU ≫ CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A) =
-      g.app U ≫ ((Spec (.of A)).presheaf.mapIso (eqToIso
-        (Scheme.preimage_eq_top_of_closedPoint_mem g hgU).symm).op ≪≫
-          Scheme.ΓSpecIso (.of A)).hom := by
-    rw [← Scheme.germ_stalkClosedPointTo g U hgU]
-    exact (Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk
+      g.app U ≫ ((AlgebraicGeometry.Spec (.of A)).presheaf.mapIso (eqToIso
+        (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem g hgU).symm).op ≪≫
+          AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom := by
+    rw [← AlgebraicGeometry.Scheme.germ_stalkClosedPointTo g U hgU]
+    exact (AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk
       (CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A)) U hgU).symm
   have hz' : z ∈ (blowUpToBase (maximalIdealSheaf A) ≫ g) ⁻¹ᵁ U := by
-    rwa [w, Scheme.Hom.mem_preimage, Scheme.Hom.comp_apply, hq]
+    rwa [w, AlgebraicGeometry.Scheme.Hom.mem_preimage, AlgebraicGeometry.Scheme.Hom.comp_apply, hq]
   have hfin : (blowUpToBase (maximalIdealSheaf A) ≫ g).app U ≫
       (blowUp (maximalIdealSheaf A)).presheaf.germ _ z hz' =
       (X.presheaf.germ U p hU ≫ CommRingCat.ofHom (e.symm : X.presheaf.stalk p →+* A)) ≫
@@ -194,12 +196,12 @@ theorem stalkMap_stalkMap_eqRec_eq_maximalIdealBlowUpStalkHom {Y : Scheme.{u}}
     rw [hR]
     simp only [maximalIdealBlowUpStalkHom, CommRingCat.ofHom_hom, Iso.trans_hom,
       Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, Category.assoc, Iso.hom_inv_id_assoc,
-      Scheme.Hom.comp_app]
+      AlgebraicGeometry.Scheme.Hom.comp_app]
     refine (Category.assoc _ _ _).trans (congrArg (fun t => g.app U ≫ t) ?_)
-    exact ((Scheme.Hom.germ_stalkMap (blowUpToBase (maximalIdealSheaf A)) (g ⁻¹ᵁ U) z
+    exact ((AlgebraicGeometry.Scheme.Hom.germ_stalkMap (blowUpToBase (maximalIdealSheaf A)) (g ⁻¹ᵁ U) z
       hz').symm.trans (congrArg (· ≫ (blowUpToBase (maximalIdealSheaf A)).stalkMap z)
-        (TopCat.Presheaf.germ_res (Spec (CommRingCat.of A)).presheaf
-          (eqToHom (Scheme.preimage_eq_top_of_closedPoint_mem g hgU).symm) _ trivial).symm)).trans
+        (TopCat.Presheaf.germ_res (AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf
+          (eqToHom (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem g hgU).symm) _ trivial).symm)).trans
       (Category.assoc _ _ _)
   rw [hL]
   exact (app_germ_congr w.symm z U _ hz').trans (hfin.trans (Category.assoc _ _ _))
@@ -211,19 +213,19 @@ the image of `a` under `AlgebraicGeometry.maximalIdealBlowUpStalkHom`. If the gi
 closed, so is the point of the blowup of `X`. -/
 theorem exists_blowUp_point_of_maximalIdealSheaf (z : blowUp (maximalIdealSheaf A))
     (hz : blowUpToBase (maximalIdealSheaf A) z = closedPoint A) :
-    ∃ (q : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)))
-      (hq : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)) q = p)
-      (ε : (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))).presheaf.stalk q
+    ∃ (q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)))
+      (hq : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)) q = p)
+      (ε : (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))).presheaf.stalk q
         ≃+* (blowUp (maximalIdealSheaf A)).presheaf.stalk z),
-      (∀ a : A, ε (((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      (∀ a : A, ε (((blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{p}, hp⟩ : Closeds X))).stalkMap q).hom (hq.symm ▸ e a)) =
           maximalIdealBlowUpStalkHom A z a) ∧
       (IsClosed ({z} : Set (blowUp (maximalIdealSheaf A))) →
-        IsClosed ({q} : Set (blowUp (Scheme.IdealSheafData.vanishingIdeal
+        IsClosed ({q} : Set (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{p}, hp⟩ : Closeds X))))) := by
   obtain ⟨h, hsq, _, _⟩ := exists_isPullback_blowUp_maximalIdealSheaf A p hp e
   have : IsIso (h.stalkMap z) := isIso_stalkMap_of_flat_isPreimmersion h z
-  have hq : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)) (h z) =
+  have hq : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)) (h z) =
       p := by
     calc blowUpToBase _ (h z) = (h ≫ blowUpToBase _) z := rfl
       _ = (blowUpToBase (maximalIdealSheaf A) ≫ specToOfRingEquivStalk A p e) z := by
@@ -233,14 +235,14 @@ theorem exists_blowUp_point_of_maximalIdealSheaf (z : blowUp (maximalIdealSheaf 
   refine ⟨h z, hq, (asIso (h.stalkMap z)).commRingCatIsoToRingEquiv, fun a => ?_, fun hzc => ?_⟩
   · exact stalkMap_stalkMap_eqRec_eq_maximalIdealBlowUpStalkHom hsq.w z hq a
   · obtain ⟨C, hC, hCz⟩ := (h.isEmbedding.isClosed_iff).mp hzc
-    have hfib : IsClosed ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-        (⟨{p}, hp⟩ : Closeds X))).base ⁻¹' {p}) := hp.preimage (Scheme.Hom.continuous _)
+    have hfib : IsClosed ((blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+        (⟨{p}, hp⟩ : Closeds X))).base ⁻¹' {p}) := hp.preimage (AlgebraicGeometry.Scheme.Hom.continuous _)
     convert hfib.inter hC using 1
     ext q'
     simp only [Set.mem_singleton_iff, Set.mem_inter_iff, Set.mem_preimage]
     refine ⟨fun hq' => hq' ▸ ⟨hq, ?_⟩, fun ⟨hq', hq'C⟩ => ?_⟩
     · exact (hCz ▸ Set.mem_singleton z : z ∈ h.base ⁻¹' C)
-    · obtain ⟨z', hz'1, hz'2⟩ := Scheme.exists_preimage_of_isPullback hsq (closedPoint A) q'
+    · obtain ⟨z', hz'1, hz'2⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq (closedPoint A) q'
         (by rw [hq']; exact specToOfRingEquivStalk_closedPoint A p e)
       have : z' ∈ h.base ⁻¹' C := by rwa [Set.mem_preimage, hz'2]
       rw [hCz] at this
@@ -250,17 +252,17 @@ theorem exists_blowUp_point_of_maximalIdealSheaf (z : blowUp (maximalIdealSheaf 
 the closed point**, with isomorphic local rings, compatibly with the maps from the local ring at
 the centre. -/
 theorem exists_maximalIdealSheaf_point_of_blowUp
-    (q : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)))
-    (hq : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)) q = p) :
+    (q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)))
+    (hq : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X)) q = p) :
     ∃ (z : blowUp (maximalIdealSheaf A))
       (_ : blowUpToBase (maximalIdealSheaf A) z = closedPoint A)
-      (ε : (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))).presheaf.stalk q
+      (ε : (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : Closeds X))).presheaf.stalk q
         ≃+* (blowUp (maximalIdealSheaf A)).presheaf.stalk z),
-      ∀ a : A, ε (((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      ∀ a : A, ε (((blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{p}, hp⟩ : Closeds X))).stalkMap q).hom (hq.symm ▸ e a)) =
           maximalIdealBlowUpStalkHom A z a := by
   obtain ⟨h, hsq, _, _⟩ := exists_isPullback_blowUp_maximalIdealSheaf A p hp e
-  obtain ⟨z, hz1, hz2⟩ := Scheme.exists_preimage_of_isPullback hsq (closedPoint A) q
+  obtain ⟨z, hz1, hz2⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq (closedPoint A) q
     (by rw [hq]; exact specToOfRingEquivStalk_closedPoint A p e)
   subst hz2
   have : IsIso (h.stalkMap z) := isIso_stalkMap_of_flat_isPreimmersion h z
@@ -272,3 +274,4 @@ end Transport
 end AlgebraicGeometry
 
 end
+end Stacks

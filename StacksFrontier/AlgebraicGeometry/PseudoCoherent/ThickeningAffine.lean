@@ -125,8 +125,8 @@ module theory, and the induction is on the power of `I` killing the module, not 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
-open CochainComplex.DerivedExtensionScalars
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u

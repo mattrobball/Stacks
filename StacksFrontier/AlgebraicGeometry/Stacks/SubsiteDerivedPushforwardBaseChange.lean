@@ -163,11 +163,13 @@ and lisse-étale sites it is seated here, as the local instances
 * [Stacks Project, Tag 0GR3](https://stacks.math.columbia.edu/tag/0GR3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -190,11 +192,11 @@ def rightDerivedCollapseIsoOfExact (E : A ⥤ A') [E.Additive] [PreservesFiniteL
     (E ⋙ T).rightDerived n ≅ E ⋙ T.rightDerived n :=
   NatIso.ofComponents
     (fun X => _root_.Stacks.RightDerivedComp.objIso E (injectiveResolution X)
-      (fun m hm => E.isZero_rightDerived_of_exact X m hm) T n)
+      (fun m hm => (isZero_rightDerived_of_exact E X m hm)) T n)
     (fun {X Y} g => by
       exact _root_.Stacks.RightDerivedComp.objIso_hom_naturality E T n
-        (fun m hm => E.isZero_rightDerived_of_exact X m hm)
-        (fun m hm => E.isZero_rightDerived_of_exact Y m hm) g)
+        (fun m hm => (isZero_rightDerived_of_exact E X m hm))
+        (fun m hm => (isZero_rightDerived_of_exact E Y m hm)) g)
 
 /-- **The derived comparison of a commuting square of additive functors.** Let `T : A ⥤ D` and
 `T' : A' ⥤ D'` be additive, let `G : D ⥤ D'` be additive and exact and let `E : A ⥤ A'` be
@@ -211,16 +213,17 @@ def rightDerivedSquareIsoOfExact (T : A ⥤ D) [T.Additive] (G : D ⥤ D') [G.Ad
     [PreservesFiniteColimits E] [E.PreservesInjectiveObjects] (T' : A' ⥤ D') [T'.Additive]
     (e : T ⋙ G ≅ E ⋙ T') (n : ℕ) :
     T.rightDerived n ⋙ G ≅ E ⋙ T'.rightDerived n :=
-  (T.rightDerivedCompIso G n).symm ≪≫ rightDerivedIsoOfNatIso e n ≪≫
+  ((rightDerivedCompIso T G n)).symm ≪≫ rightDerivedIsoOfNatIso e n ≪≫
     rightDerivedCollapseIsoOfExact E T' n
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace LisseEtale
 
@@ -282,7 +285,7 @@ variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 topology of the source's own definition. This is **Stacks 07AT** (1) transported along
 `AlgebraicGeometry.Stack.LisseEtale.inclusionTopology_eq_topology`. -/
 theorem isContinuous_subsiteFunctor :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).IsContinuous
       (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴) := by
   have h := siteFunctor_isContinuous.{u, w} B S hS f hf
@@ -296,7 +299,7 @@ theorem isContinuous_subsiteFunctor :
 topology of the source's own definition. This is **Stacks 07AT** (1) transported along
 `AlgebraicGeometry.Stack.LisseEtale.inclusionTopology_eq_topology`. -/
 theorem isCocontinuous_subsiteFunctor :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).IsCocontinuous
       (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴) := by
   have h := siteFunctor_isCocontinuous.{u, w} B S hS f hf
@@ -317,12 +320,12 @@ abelian sheaves to injective ones, and that the degree-zero identification
 
 in every degree `p`, which is the conclusion of **Stacks 0GR3**. -/
 theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).IsContinuous
           (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴) :=
       isContinuous_subsiteFunctor.{u, w} B S hS f hf
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).IsCocontinuous
           (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴) :=
@@ -340,13 +343,13 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
     letI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
         (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-    letI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    letI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
           (smoothObject.{u, w} B S hS 𝒳)
           (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
         (inclusionTopology.{u, w} B S hS 𝒴)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
     ∀ (_ : (subsiteRestriction B S hS 𝒳.val.val.p (etaleTopology B)
           (smoothObject.{u, w} B S hS 𝒳)).PreservesInjectiveObjects)
       (_ : f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
@@ -356,7 +359,7 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
             (smoothObject.{u, w} B S hS 𝒴) ≅
         subsiteRestriction B S hS 𝒳.val.val.p (etaleTopology B)
             (smoothObject.{u, w} B S hS 𝒳) ⋙
-          (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+          (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
               (smoothObject.{u, w} B S hS 𝒳)
               (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
             AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
@@ -369,7 +372,7 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
               (smoothObject.{u, w} B S hS 𝒴) ≅
           subsiteRestriction B S hS 𝒳.val.val.p (etaleTopology B)
               (smoothObject.{u, w} B S hS 𝒳) ⋙
-            ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+            ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                   (smoothObject.{u, w} B S hS 𝒳)
                   (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
                 AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
@@ -379,7 +382,7 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
   have := isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
     (etaleTopology B)
   obtain ⟨_, _⟩ := this
-  exact fun _ hzero => ⟨Functor.rightDerivedSquareIsoOfExact _ _ _ _ hzero p⟩
+  exact fun _ hzero => ⟨CategoryTheory.Functor.rightDerivedSquareIsoOfExact _ _ _ _ hzero p⟩
 
 section Unbounded
 
@@ -442,12 +445,12 @@ This is not the statement of Stacks 07AV, and it is not registered under that ta
 The unconditional statement is
 `AlgebraicGeometry.Stack.LisseEtale.derivedRestrictionBaseChangeIso`. -/
 theorem derivedPushforwardRestrictionIso :
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).IsContinuous
           (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴) :=
       isContinuous_subsiteFunctor.{u, w} B S hS f hf
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).IsCocontinuous
           (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴) :=
@@ -465,13 +468,13 @@ theorem derivedPushforwardRestrictionIso :
     letI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
         (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-    letI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    letI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
           (smoothObject.{u, w} B S hS 𝒳)
           (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
         (inclusionTopology.{u, w} B S hS 𝒴)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
     ∀ (_hKinj : ∀ I : CochainComplex (Sheaf
             (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
             AddCommGrpCat.{u + 1}) ℤ, I.IsKInjective →
@@ -486,7 +489,7 @@ theorem derivedPushforwardRestrictionIso :
               (smoothObject.{u, w} B S hS 𝒴) ≅
           subsiteRestriction B S hS 𝒳.val.val.p (etaleTopology B)
               (smoothObject.{u, w} B S hS 𝒳) ⋙
-            (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+            (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                 (smoothObject.{u, w} B S hS 𝒳)
                 (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
               AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
@@ -503,7 +506,7 @@ theorem derivedPushforwardRestrictionIso :
               (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
               (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
-      (αf' : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      (αf' : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                 (smoothObject.{u, w} B S hS 𝒳)
                 (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
               AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
@@ -648,7 +651,7 @@ variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 topology of the source's own definition. This is **Stacks 07AT** (2) transported along
 `AlgebraicGeometry.Stack.FlatFppf.inclusionTopology_eq_topology`. -/
 theorem isContinuous_subsiteFunctor :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).IsContinuous
       (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴) := by
   have h := siteFunctor_isContinuous B S hS f hf
@@ -659,7 +662,7 @@ theorem isContinuous_subsiteFunctor :
 topology of the source's own definition. This is **Stacks 07AT** (2) transported along
 `AlgebraicGeometry.Stack.FlatFppf.inclusionTopology_eq_topology`. -/
 theorem isCocontinuous_subsiteFunctor :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).IsCocontinuous
       (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴) := by
   have h := siteFunctor_isCocontinuous B S hS f hf
@@ -677,12 +680,12 @@ abelian sheaves to injective ones, and that the degree-zero identification
 
 in every degree `p`, which is the conclusion of **Stacks 0GR3**. -/
 theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).IsContinuous
           (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴) :=
       isContinuous_subsiteFunctor B S hS f hf
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).IsCocontinuous
           (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴) :=
@@ -698,13 +701,13 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
     letI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p B.topology)
         (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-    letI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    letI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
           (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
     ∀ (_ : (subsiteRestriction B S hS 𝒳.val.val.p B.topology
           (flatObject B S hS 𝒳.val)).PreservesInjectiveObjects)
       (_ : f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
@@ -714,7 +717,7 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
             (flatObject B S hS 𝒴.val) ≅
         subsiteRestriction B S hS 𝒳.val.val.p B.topology
             (flatObject B S hS 𝒳.val) ⋙
-          (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+          (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
               (flatObject B S hS 𝒳.val)
               (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
             AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
@@ -727,7 +730,7 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
               (flatObject B S hS 𝒴.val) ≅
           subsiteRestriction B S hS 𝒳.val.val.p B.topology
               (flatObject B S hS 𝒳.val) ⋙
-            ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+            ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                   (flatObject B S hS 𝒳.val)
                   (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
                 AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
@@ -736,7 +739,7 @@ theorem rightDerivedPushforwardRestrictionIso (p : ℕ) :
   have := isCocontinuous_subsiteFunctor B S hS f hf
   have := isContinuous_and_isCocontinuous_homFunctor B S hS f
   obtain ⟨_, _⟩ := this
-  exact fun _ hzero => ⟨Functor.rightDerivedSquareIsoOfExact _ _ _ _ hzero p⟩
+  exact fun _ hzero => ⟨CategoryTheory.Functor.rightDerivedSquareIsoOfExact _ _ _ _ hzero p⟩
 
 section Unbounded
 
@@ -763,12 +766,12 @@ This is not the statement of Stacks 07AV, and it is not registered under that ta
 The unconditional statement is
 `AlgebraicGeometry.Stack.FlatFppf.derivedRestrictionBaseChangeIso`. -/
 theorem derivedPushforwardRestrictionIso :
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).IsContinuous
           (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴) :=
       isContinuous_subsiteFunctor B S hS f hf
-    letI : (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    letI : (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).IsCocontinuous
           (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴) :=
@@ -784,13 +787,13 @@ theorem derivedPushforwardRestrictionIso :
     letI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p B.topology)
         (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-    letI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    letI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
           (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
     ∀ (_hKinj : ∀ I : CochainComplex (Sheaf
             (associatedTopology B S hS 𝒳.val.val.p B.topology)
             AddCommGrpCat.{u + 1}) ℤ, I.IsKInjective →
@@ -805,7 +808,7 @@ theorem derivedPushforwardRestrictionIso :
               (flatObject B S hS 𝒴.val) ≅
           subsiteRestriction B S hS 𝒳.val.val.p B.topology
               (flatObject B S hS 𝒳.val) ⋙
-            (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+            (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                 (flatObject B S hS 𝒳.val)
                 (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
               AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
@@ -822,7 +825,7 @@ theorem derivedPushforwardRestrictionIso :
               (associatedTopology B S hS 𝒳.val.val.p B.topology)
               (associatedTopology B S hS 𝒴.val.val.p B.topology)).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
-      (αf' : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      (αf' : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                 (flatObject B S hS 𝒳.val)
                 (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
               AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
@@ -909,3 +912,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

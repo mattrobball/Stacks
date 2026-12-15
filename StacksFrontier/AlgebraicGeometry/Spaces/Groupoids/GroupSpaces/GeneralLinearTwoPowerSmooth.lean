@@ -87,13 +87,15 @@ scheme to the point space of the represented algebraic space along the homeomorp
 * [Stacks Project, Tag 0CDW](https://stacks.math.columbia.edu/tag/0CDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CommRingCat
+open _root_.CategoryTheory _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Base
 
@@ -114,7 +116,7 @@ affine space is smooth over the base. No assumption on `k` is involved: in parti
 field there is no assumption on the characteristic and no perfection assumption. -/
 @[sga "3 XX 5.1" "special case"]
 theorem smooth_Spec_map_generalLinearTwoPowerStructureMap :
-    Smooth (Spec.map (generalLinearTwoPowerStructureMap k m)) :=
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) :=
   smooth_Spec_map_algebraMap_of_isLocalization_away_mvPolynomial k
     (∏ i : Fin m, genericTwoPowerDeterminant k m i) (generalLinearTwoPowerCoordinateRing k m)
 
@@ -151,14 +153,14 @@ theorem isDomain_generalLinearTwoPowerCoordinateRing :
 /-- **Over a field `(GL₂)^m` is irreducible.** Its coordinate ring is a domain, so the zero
 ideal is prime and is contained in every prime. -/
 theorem irreducibleSpace_generalLinearTwoPowerScheme :
-    IrreducibleSpace (Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) :=
+    IrreducibleSpace (AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) :=
   letI := isDomain_generalLinearTwoPowerCoordinateRing k m
   inferInstanceAs
     (IrreducibleSpace (PrimeSpectrum (generalLinearTwoPowerCoordinateRing k m)))
 
 /-- **Over a field `(GL₂)^m` is an integral scheme.** Its coordinate ring is a domain. -/
 theorem isIntegral_generalLinearTwoPowerScheme :
-    IsIntegral (Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) :=
+    AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) :=
   letI := isDomain_generalLinearTwoPowerCoordinateRing k m
   inferInstance
 
@@ -167,7 +169,7 @@ morphism of affine schemes which is smooth, hence separated, quasi-compact and l
 type. -/
 @[sga "3 XX 5.1" "special case"]
 theorem isVariety_generalLinearTwoPowerStructureMap :
-    IsVariety k (Spec.map (generalLinearTwoPowerStructureMap k m)) :=
+    IsVariety k (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) :=
   letI := isDomain_generalLinearTwoPowerCoordinateRing k m
   letI := smooth_generalLinearTwoPowerCoordinateRing k m
   isVariety_Spec_map_algebraMap k (generalLinearTwoPowerCoordinateRing k m)
@@ -175,7 +177,7 @@ theorem isVariety_generalLinearTwoPowerStructureMap :
 /-- **Over a field `(GL₂)^m` is geometrically integral.** It is a smooth variety with the
 `m`-tuple of identity matrices as a rational point, so Tag 0CDW applies. -/
 theorem geometricallyIntegral_generalLinearTwoPowerStructureMap :
-    GeometricallyIntegral (Spec.map (generalLinearTwoPowerStructureMap k m)) :=
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) :=
   letI := isDomain_generalLinearTwoPowerCoordinateRing k m
   letI := smooth_generalLinearTwoPowerCoordinateRing k m
   geometricallyIntegral_Spec_map_algebraMap_of_rationalPoint k
@@ -186,10 +188,10 @@ point is a section of the structure morphism; such sections are exactly the `m`-
 invertible matrices over `k`, and they are dense because a nonzero polynomial on affine
 `4m`-space over an infinite field has a nonvanishing point. -/
 theorem dense_rationalPoints_generalLinearTwoPowerScheme [Infinite k] :
-    Dense {x : Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)) |
-      ∃ s : Spec (CommRingCat.of k) ⟶
-          Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)),
-        s ≫ Spec.map (generalLinearTwoPowerStructureMap k m) = 𝟙 _ ∧ x ∈ Set.range s.base} :=
+    Dense {x : AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)) |
+      ∃ s : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶
+          AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)),
+        s ≫ AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m) = 𝟙 _ ∧ x ∈ Set.range s.base} :=
   dense_rationalPoints_Spec_of_isLocalization_away_mvPolynomial k
     (prod_genericTwoPowerDeterminant_ne_zero k m)
     (generalLinearTwoPowerCoordinateRing k m)
@@ -203,13 +205,13 @@ namespace Space
 attribute [local instance] pointTopology
 
 variable (k : Type u) [CommRing k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
 
 /-- The structure morphism of the site object `(GL₂)^m` to the terminal object of the big fppf
 category over `Spec k`. -/
 abbrev generalLinearTwoPowerSiteStructure :
     generalLinearTwoPowerSiteObject k B hk m ⟶
-      (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+      (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
   Over.homMk (generalLinearTwoPowerSiteObject k B hk m).hom (by simp)
 
 /-- **The structure morphism of the site object `(GL₂)^m` is a smooth morphism of algebraic
@@ -219,9 +221,9 @@ every-chart condition of Tag 03MJ; and the morphism of schemes underlying the st
 of the site object is `Spec` of the structure map of the coordinate ring. -/
 @[sga "3 XX 5.1" "special case"]
 theorem isSmooth_generalLinearTwoPowerSiteObject :
-    IsSmooth B (Spec (CommRingCat.of k)) hk
+    IsSmooth B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.map (generalLinearTwoPowerSiteStructure k B hk m)) :=
-  holdsOnEveryEtaleChart_yoneda_map B (Spec (CommRingCat.of k)) hk
+  holdsOnEveryEtaleChart_yoneda_map B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     Smooth.isEtaleLocalOnSourceAndTarget (generalLinearTwoPowerSiteStructure k B hk m)
     (smooth_Spec_map_generalLinearTwoPowerStructureMap k m)
 
@@ -230,15 +232,15 @@ of the algebraic space it represents.** The points of a represented presheaf are
 the points of the representing scheme by clause (1) of Tag 03BX, so this is the scheme-level
 density statement read through that homeomorphism. -/
 theorem dense_rationalPoints_points_generalLinearTwoPower {k : Type u} [Field k] [Infinite k]
-    (B : BigFppfSite.{u}) (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ) :
-    Dense (schemePointsHomeomorph B (Spec (CommRingCat.of k)) hk
+    (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ) :
+    Dense (schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         (generalLinearTwoPowerSiteObject k B hk m) ⁻¹'
-      {x : Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)) |
-        ∃ s : Spec (CommRingCat.of k) ⟶
-            Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)),
-          s ≫ Spec.map (generalLinearTwoPowerStructureMap k m) = 𝟙 _ ∧
+      {x : AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)) |
+        ∃ s : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶
+            AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)),
+          s ≫ AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m) = 𝟙 _ ∧
             x ∈ Set.range s.base}) := by
-  rw [(schemePointsHomeomorph B (Spec (CommRingCat.of k)) hk
+  rw [(schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (generalLinearTwoPowerSiteObject k B hk m)).isOpenQuotientMap.dense_preimage_iff]
   exact dense_rationalPoints_generalLinearTwoPowerScheme k m
 
@@ -247,19 +249,19 @@ are dense**: Tag 07W4 for the smooth algebraic space `(GL₂)^m`. Over an infini
 `AlgebraicGeometry.Space.dense_rationalPoints_points_generalLinearTwoPower` is stronger, but over
 a finite field the `k`-rational points are a finite set and this is the statement that holds. -/
 theorem dense_setOf_class_finiteSeparable_generalLinearTwoPower {k : Type u} [Field k]
-    (B : BigFppfSite.{u}) (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ) :
-    Dense {x : points B (Spec (CommRingCat.of k)) hk
+    (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ) :
+    Dense {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         (yoneda.obj (generalLinearTwoPowerSiteObject k B hk m)) |
-      ∃ p : FieldValuedPoint B (Spec (CommRingCat.of k)) hk
+      ∃ p : FieldValuedPoint B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (yoneda.obj (generalLinearTwoPowerSiteObject k B hk m)),
-        p.class B (Spec (CommRingCat.of k)) hk
+        p.class B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
             (yoneda.obj (generalLinearTwoPowerSiteObject k B hk m)) = x ∧
           ∃ alg : Algebra k p.carrier,
             letI := alg
             Module.Finite k p.carrier ∧ Algebra.IsSeparable k p.carrier ∧
-              p.toBase = Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))} :=
+              p.toBase = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))} :=
   dense_setOf_class_finiteSeparable_of_isSmooth k B hk
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (generalLinearTwoPowerSiteObject k B hk m))
     (yoneda.map (generalLinearTwoPowerSiteStructure k B hk m))
     (isSmooth_generalLinearTwoPowerSiteObject k B hk m)
@@ -269,3 +271,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

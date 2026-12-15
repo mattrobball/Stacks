@@ -116,15 +116,17 @@ free.
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe z r m t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -154,13 +156,13 @@ rather than choosing it. -/
 theorem isAffine_of_isPullback_over {V : (smallEtaleRingedSite B S hS F hF).C}
     {W Y Z Pb : Over V} {fst : Pb ⟶ Y} {snd : Pb ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W}
     (h : IsPullback fst snd f g)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left)))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Y.left)))
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Z.left))) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Pb.left)) :=
   isAffine_of_isPullback B S hS F h hW hY hZ
 
@@ -174,13 +176,13 @@ cokernel at a non-affine object, because the pairwise fibre products of a coveri
 objects with affine underlying scheme are again of that kind. -/
 theorem isAffine_pullback {V : (smallEtaleRingedSite B S hS F hF).C} [HasPullbacks (Over V)]
     {W Y Z : Over V} (f : Y ⟶ W) (g : Z ⟶ W)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left)))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Y.left)))
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Z.left))) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (CategoryTheory.Limits.pullback f g).left)) :=
   isAffine_of_isPullback B S hS F (IsPullback.of_hasPullback f g) hW hY hZ
 
@@ -240,14 +242,14 @@ No coproduct is formed inside the site and no cohomology occurs: the single fait
 algebra of the descent is the finite product of the rings of global functions on the members, and
 the double self-products of the covering are the fibre products of pairs of members. -/
 theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_fppf {ιi : Type*} [Finite ιi] (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
       (Y : ιi → Over V) (g : ∀ i, Y i ⟶ W)
-    (hY : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
       i).left)))
     (hfppf : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S
       hS F).obj (Y i).left))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map (g i).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
         W.left))) :
     Presieve.IsSheafFor (N.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max t u})
       (Presieve.ofArrows Y g) := by
@@ -257,7 +259,7 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_fppf {ιi : Type*} [Finite 
     ⟨fun i j ↦ pullback (g i) (g j), fun i j ↦ pullback.fst (g i) (g j),
       fun i j ↦ pullback.snd (g i) (g j), fun i j ↦ IsPullback.of_hasPullback (g i) (g j)⟩
   have hq : ∀ i j, q₁ i j ≫ g i = q₂ i j ≫ g j := fun i j ↦ (hpb i j).w
-  have hPaff : ∀ i j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hPaff : ∀ i j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (Pb i j).left)) := fun i j ↦
     isAffine_of_isPullback_over B S hS F hF (hpb i j) hW (hY i) (hY j)
   let algY : ∀ i, Algebra Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
@@ -282,7 +284,7 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_fppf {ιi : Type*} [Finite 
         (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z))
       (M.obj (op Z)))
   have hbc : ∀ (Z : Over V) (h : Z ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj Z.left)) →
       let : Algebra Γ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj W.left), ⊤)
@@ -443,14 +445,14 @@ The preceding statement is for a morphism with that property rather than for the
 cokernel because its proof introduces module structures on the sections, which a statement about a
 `noncomputable` construction cannot carry inside a theorem. -/
 theorem isSheafFor_ofArrows_cokernel_of_fppf {ιi : Type*} [Finite ιi] (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
       (Y : ιi → Over V) (g : ∀ i, Y i ⟶ W)
-    (hY : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
       i).left)))
     (hfppf : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S
       hS F).obj (Y i).left))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map (g i).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
         W.left))) :
     Presieve.IsSheafFor
       ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max t u})
@@ -473,9 +475,9 @@ flat in schemes, and the amalgamation produced over that refinement is identifie
 asked for by separatedness at the members.  The flat case is
 `AlgebraicGeometry.Space.SmallEtale.isSheafFor_ofArrows_cokernel_of_fppf`. -/
 theorem isSheafFor_cokernel_of_isAffineOver (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left))) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left))) :
     ∀ (k : ℕ) (Y : Fin k → Over V) (g : ∀ i, Y i ⟶ W),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
         i).left))) →
       Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) W →
         Presieve.IsSheafFor
@@ -515,10 +517,10 @@ This is the one hypothesis of
 `SheafOfModules.surjective_val_app_of_forall_exists_isSheafFor_arrows` which asks nothing of the
 presheaf cokernel beyond its construction, and it is discharged here outright. -/
 theorem exists_finite_affine_ofArrows_lift_cokernelDesc (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
       (n : N.val.obj (op W)) :
     ∃ (k : ℕ) (Y : Fin k → Over V) (g : ∀ i, Y i ⟶ W),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
         i).left))) ∧
         Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) W ∧
           ∀ i, ∃ s : (cokernel a.val).obj (op (Y i)),
@@ -549,7 +551,7 @@ members do, and the fibre product of two of them over the object they cover does
 at an object whose underlying scheme is not affine, and nothing is asked of it at the object
 itself beyond the sheaf condition for that one family. -/
 theorem surjective_val_app_of_isSheafFor_affine (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
     (hloc : ∀ (Z : Over V) (s t : (cokernel a.val).obj (op Z)),
       (cokernel.desc a.val b.val hab').app (op Z) s
           = (cokernel.desc a.val b.val hab').app (op Z) t →
@@ -557,13 +559,13 @@ theorem surjective_val_app_of_isSheafFor_affine (W : Over V)
           ∀ ⦃V : Over V⦄ (f : V ⟶ Z), T f →
             (cokernel a.val).map f.op s = (cokernel a.val).map f.op t)
     (hsheaf : ∀ (k : ℕ) (Y : Fin k → Over V) (g : ∀ i, Y i ⟶ W),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
         i).left))) →
       Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) W →
         Presieve.IsSheafFor
           ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
           (Presieve.ofArrows Y g))
-    (hsep : ∀ Z : Over V, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS
+    (hsep : ∀ Z : Over V, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS
       F).obj Z.left)) →
       ∀ T : Sieve Z, T ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) Z →
         Presieve.IsSeparatedFor
@@ -591,7 +593,7 @@ no sieve, and `hsheaf` mentions one covering family.  Both are what a base-chang
 the presheaf cokernel along a covering morphism supplies, through
 `SheafOfModules.exists_baseChangeEquiv_of_isPresheafCokernel`. -/
 theorem surjective_val_app_of_isSheafFor_affine_of_injective_map (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
     (hloc : ∀ (Z : Over V) (s t : (cokernel a.val).obj (op Z)),
       (cokernel.desc a.val b.val hab').app (op Z) s
           = (cokernel.desc a.val b.val hab').app (op Z) t →
@@ -599,16 +601,16 @@ theorem surjective_val_app_of_isSheafFor_affine_of_injective_map (W : Over V)
           ∀ ⦃V : Over V⦄ (f : V ⟶ Z), T f →
             (cokernel a.val).map f.op s = (cokernel a.val).map f.op t)
     (hsheaf : ∀ (k : ℕ) (Y : Fin k → Over V) (g : ∀ i, Y i ⟶ W),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
         i).left))) →
       Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) W →
         Presieve.IsSheafFor
           ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
           (Presieve.ofArrows Y g))
-    (hinj : ∀ Z : Over V, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS
+    (hinj : ∀ Z : Over V, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS
       F).obj Z.left)) →
       ∀ (k : ℕ) (Y : Fin k → Over V) (g : ∀ i, Y i ⟶ Z),
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
           i).left))) →
         Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) Z →
           Function.Injective fun s : (cokernel a.val).obj (op Z) =>
@@ -634,18 +636,18 @@ the whole of what the cokernel step of a global presentation asks for, and both 
 about the sections of the presheaf cokernel over objects with affine underlying scheme. -/
 theorem surjective_val_app_of_isSheafFor_affine_of_isColimit (hab : a ≫ b = 0)
     (hN : IsColimit (CokernelCofork.ofπ b hab)) (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
     (hsheaf : ∀ (k : ℕ) (Y : Fin k → Over V) (g : ∀ i, Y i ⟶ W),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
         i).left))) →
       Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) W →
         Presieve.IsSheafFor
           ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
           (Presieve.ofArrows Y g))
-    (hinj : ∀ Z : Over V, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS
+    (hinj : ∀ Z : Over V, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS
       F).obj Z.left)) →
       ∀ (k : ℕ) (Y : Fin k → Over V) (g : ∀ i, Y i ⟶ Z),
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y
           i).left))) →
         Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) Z →
           Function.Injective fun s : (cokernel a.val).obj (op Z) =>
@@ -703,7 +705,7 @@ they are coproducts, because the base-change comparison for the presheaf cokerne
 generators of the relations as well as the generators of the module. -/
 theorem surjective_val_app_of_isColimit_of_isAffineOver (hab : a ≫ b = 0)
     (hM : IsColimit (CokernelCofork.ofπ b hab)) (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left))) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left))) :
     Function.Surjective (b.val.app (op W)) :=
   surjective_val_app_of_isSheafFor_affine_of_isColimit B S hS F hF a b hab' hab hM W hW
     (isSheafFor_cokernel_of_isAffineOver B S hS F hF κ ι hQ hP a W hW)
@@ -716,3 +718,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,9 +23,10 @@ graded algebras is in particular a map of those complexes.
   stated through the underlying algebra homomorphism, because that is what determines a
   homomorphism of differential graded algebras.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u
 
@@ -64,3 +65,4 @@ theorem Hom.toCochainMap_comp_eq {A B C : DifferentialGradedAlgebra.{u, u} R}
 end DifferentialGradedAlgebra
 
 end
+end Stacks

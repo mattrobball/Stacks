@@ -32,15 +32,17 @@ proper over the base. The reduction to the four Hom functors is
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
 
 /-- **Stacks 08K9 at the source's hypotheses, from Stacks 08K6.** In Situation 08JT let `f` be of
 finite presentation and let `F` and `G` be finitely presented, flat over the base and with support
@@ -53,7 +55,7 @@ target modules `F`, `G`, `F`, `G` are finitely presented, flat over the base and
 proper over the base. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOver_isomFunctor_of_finitePresentation
     (hfp : IsFinitePresentation B S hS s.f.hom)
-    (hF : s.F.IsFinitePresentationOnSite) (hG : s.G.IsFinitePresentationOnSite)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite s.F)) (hG : (SheafOfModules.IsFinitePresentationOnSite s.G))
     (hFflat : IsFlatOver B S hS s.X.property s.f.hom s.F)
     (hGflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hFsupp : HasProperSupport B S hS s.X.property s.base.property s.f.hom
@@ -63,7 +65,7 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_isomFunctor_of_finitePresen
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp.1)
       ((SheafOfModules.toSheaf _).obj s.G))
     (h08K6 : ∀ (s' : HomSituation B S hS) (hfp' : IsFinitePresentation B S hS s'.f.hom),
-      s'.F.IsFinitePresentationOnSite → s'.G.IsFinitePresentationOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite s'.F) → (SheafOfModules.IsFinitePresentationOnSite s'.G) →
       IsFlatOver B S hS s'.X.property s'.f.hom s'.G →
       HasProperSupport B S hS s'.X.property s'.base.property s'.f.hom
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp'.1)
@@ -77,3 +79,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_isomFunctor_of_finitePresen
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

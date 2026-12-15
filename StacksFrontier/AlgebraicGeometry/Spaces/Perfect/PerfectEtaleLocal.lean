@@ -46,6 +46,7 @@ structure map in both directions — the two structure sheaves agree on the nose
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -56,11 +57,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u' v' w
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- **Refining a covering family coming from several sites.**  Let `uᵢ : Cᵢ ⥤ D` be continuous
 functors whose images together cover the final object of `D`, and let `pᵢ` be a property of the
@@ -85,6 +87,7 @@ theorem coversTop_sigma_subtype {ι : Type w} {C : ι → Type u} [∀ i, Catego
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section ModelRestriction
 
@@ -124,7 +127,7 @@ theorem exists_strictlyPerfect_model_of_hom
   refine ⟨(M.mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
     Stacks.SheafOfModules.isStrictlyPerfect_restrictComplexAlong_general R k hP, ⟨?_⟩⟩
   exact (M.mapDerivedCategoryFactors.app P).symm ≪≫ M.mapDerivedCategory.mapIso α ≪≫
-    ((Functor.mapDerivedCategoryComp (SheafOfModules.overFunctor.{w} R U) M).app E).symm ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryComp (SheafOfModules.overFunctor.{w} R U) M).app E).symm ≪≫
       (asIso (NatTrans.mapDerivedCategory (SheafOfModules.overFunctorMap.{w} R k).hom)).app E
 
 end ModelRestriction
@@ -132,13 +135,14 @@ end ModelRestriction
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
 attribute [local instance] RingedSite.ovFunctorLimits RingedSite.ovFunctorColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 section Transfer
@@ -288,8 +292,8 @@ theorem exists_strictlyPerfect_model_postcomp
   refine ⟨(G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
     SheafOfModules.isStrictlyPerfect_map G (postcompSliceUnitIso B S hS f hf V) hP, ⟨?_⟩⟩
   exact (G.mapDerivedCategoryFactors.app P).symm ≪≫
-    G.mapDerivedCategory.mapIso (α ≪≫ ((Functor.mapDerivedCategoryComp pull oY).app E).symm) ≪≫
-      ((Functor.mapDerivedCategoryComp (pull ⋙ oY) G).app E).symm ≪≫
+    G.mapDerivedCategory.mapIso (α ≪≫ ((CategoryTheory.Functor.mapDerivedCategoryComp pull oY).app E).symm) ≪≫
+      ((CategoryTheory.Functor.mapDerivedCategoryComp (pull ⋙ oY) G).app E).symm ≪≫
         (asIso (NatTrans.mapDerivedCategory κ.inv)).app E
 
 end Transfer
@@ -340,9 +344,9 @@ theorem exists_strictlyPerfect_model_of_postcomp
   refine ⟨(F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
     SheafOfModules.isStrictlyPerfect_map F (postcompSliceUnitIsoFunctor B S hS f hf V) hP, ⟨?_⟩⟩
   exact (F.mapDerivedCategoryFactors.app P).symm ≪≫ F.mapDerivedCategory.mapIso α ≪≫
-    ((Functor.mapDerivedCategoryComp oX F).app E).symm ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryComp oX F).app E).symm ≪≫
       (asIso (NatTrans.mapDerivedCategory (overEtaleModulePullbackIso B S hS f hf V).hom)).app E ≪≫
-        (Functor.mapDerivedCategoryComp pull oY).app E
+        (CategoryTheory.Functor.mapDerivedCategoryComp pull oY).app E
 
 attribute [local instance] smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective RingedSite.overMapLimits RingedSite.overMapColimits
@@ -502,7 +506,7 @@ theorem isPerfect_of_forall_isPerfect_etaleModulePullback {ι : Type*}
         (smallEtaleRingedSitePostcomp B S hS (f x.val.1) (hf x.val.1)).obj x.val.2)
             U).arrows, ?_, ?_⟩)
   · rw [Sieve.generate_sieve]
-    exact GrothendieckTopology.coversTop_sigma_subtype
+    exact CategoryTheory.GrothendieckTopology.coversTop_sigma_subtype
       (fun i => smallEtaleRingedSitePostcomp B S hS (f i) (hf i))
       (fun i => (smallEtaleRingedSite B S hS (Y i).obj (Y i).property).J)
       (smallEtaleRingedSite B S hS X.obj X.property).J hcov p hp U
@@ -515,3 +519,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

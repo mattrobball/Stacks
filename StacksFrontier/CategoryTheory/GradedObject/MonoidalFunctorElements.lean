@@ -29,9 +29,11 @@ elements: naturality, associativity and unitality.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category Limits MonoidalCategory GradedObject GradedObject.Monoidal
+open CategoryTheory _root_.CategoryTheory Category Limits MonoidalCategory _root_.CategoryTheory.GradedObject _root_.CategoryTheory.GradedObject.Monoidal
 open scoped TensorProduct
 
 universe w
@@ -43,18 +45,18 @@ variable {D : Type*} [Category D] [MonoidalCategory D] {F : Type w} [Field F]
 graded vector spaces: the restriction of the tensorator to the summand `G(X)ⁱ ⊗ G(Y)ʲ`. -/
 noncomputable def gradedMul (X Y : D) (i j k : ℤ) (h : i + j = k) :
     G.obj X i →ₗ[F] G.obj Y j →ₗ[F] G.obj (X ⊗ Y) k :=
-  TensorProduct.curry (ιTensorObj (G.obj X) (G.obj Y) i j k h ≫ LaxMonoidal.μ G X Y k).hom
+  TensorProduct.curry (ιTensorObj (G.obj X) (G.obj Y) i j k h ≫ Functor.LaxMonoidal.μ G X Y k).hom
 
 /-- `gradedMul G X Y i j k h x y` is the image of `x ⊗ y` under the summand inclusion followed by
 the tensorator. -/
 lemma gradedMul_apply (X Y : D) (i j k : ℤ) (h : i + j = k) (x : G.obj X i) (y : G.obj Y j) :
     gradedMul G X Y i j k h x y =
-      (ιTensorObj (G.obj X) (G.obj Y) i j k h ≫ LaxMonoidal.μ G X Y k) (x ⊗ₜ y) :=
+      (ιTensorObj (G.obj X) (G.obj Y) i j k h ≫ Functor.LaxMonoidal.μ G X Y k) (x ⊗ₜ y) :=
   rfl
 
 /-- The unit `1 ∈ G(𝟙)⁰` of a lax monoidal functor into graded vector spaces. -/
 noncomputable def gradedOne : G.obj (𝟙_ D) 0 :=
-  (LaxMonoidal.ε G 0) ((tensorUnit₀ (I := ℤ) (C := ModuleCat.{w} F)).inv (1 : F))
+  (Functor.LaxMonoidal.ε G 0) ((tensorUnit₀ (I := ℤ) (C := ModuleCat.{w} F)).inv (1 : F))
 
 variable {G}
 
@@ -64,7 +66,7 @@ private lemma map_tensorHom_gradedMul {X X' Y Y' : D} (f : X ⟶ X') (g : Y ⟶ 
     G.map (f ⊗ₘ g) k (gradedMul G X Y i j k h x y) =
       gradedMul G X' Y' i j k h (G.map f i x) (G.map g j y) := by
   have H := ConcreteCategory.congr_hom
-    (ιTensorObj (G.obj X) (G.obj Y) i j k h ≫= congr($(LaxMonoidal.μ_natural G f g) k))
+    (ιTensorObj (G.obj X) (G.obj Y) i j k h ≫= congr($(Functor.LaxMonoidal.μ_natural G f g) k))
     (x ⊗ₜ y)
   simp only [categoryOfGradedObjects_comp] at H
   erw [ι_tensorHom_assoc] at H
@@ -85,19 +87,19 @@ lemma map_whiskerLeft_gradedMul (X : D) {Y Y' : D} (f : Y ⟶ Y') (i j k : ℤ) 
 
 /-- Associativity of a lax monoidal functor, on the summand `G(X)ⁱ ⊗ G(Y)ʲ ⊗ G(Z)ˡ`. -/
 lemma map_associator_gradedMul_hom (X Y Z : D) (i j l k : ℤ) (h : i + j + l = k) :
-    (ιTensorObj (G.obj X) (G.obj Y) i j (i + j) rfl ≫ LaxMonoidal.μ G X Y (i + j)) ▷
+    (ιTensorObj (G.obj X) (G.obj Y) i j (i + j) rfl ≫ Functor.LaxMonoidal.μ G X Y (i + j)) ▷
           G.obj Z l ≫
-        ιTensorObj (G.obj (X ⊗ Y)) (G.obj Z) (i + j) l k h ≫ LaxMonoidal.μ G (X ⊗ Y) Z k ≫
+        ιTensorObj (G.obj (X ⊗ Y)) (G.obj Z) (i + j) l k h ≫ Functor.LaxMonoidal.μ G (X ⊗ Y) Z k ≫
           G.map (α_ X Y Z).hom k =
       (α_ (G.obj X i) (G.obj Y j) (G.obj Z l)).hom ≫
         G.obj X i ◁ (ιTensorObj (G.obj Y) (G.obj Z) j l (j + l) rfl ≫
-          LaxMonoidal.μ G Y Z (j + l)) ≫
+          Functor.LaxMonoidal.μ G Y Z (j + l)) ≫
         ιTensorObj (G.obj X) (G.obj (Y ⊗ Z)) i (j + l) k (by rw [← h, add_assoc]) ≫
-          LaxMonoidal.μ G X (Y ⊗ Z) k := by
+          Functor.LaxMonoidal.μ G X (Y ⊗ Z) k := by
   have H := ιTensorObj₃' (G.obj X) (G.obj Y) (G.obj Z) i j l k h ≫=
-    congr($(LaxMonoidal.associativity G X Y Z) k)
-  simp only [categoryOfGradedObjects_comp, Monoidal.whiskerRight_apply,
-    Monoidal.whiskerLeft_apply, Monoidal.associator_hom_apply] at H
+    congr($(Functor.LaxMonoidal.associativity G X Y Z) k)
+  simp only [categoryOfGradedObjects_comp, GradedObject.Monoidal.whiskerRight_apply,
+    GradedObject.Monoidal.whiskerLeft_apply, GradedObject.Monoidal.associator_hom_apply] at H
   rw [ιTensorObj₃'_associator_hom_assoc, ιTensorObj₃'_eq _ _ _ i j l k h (i + j) rfl,
     ιTensorObj₃_eq _ _ _ i j l k h (j + l) rfl] at H
   simpa using H
@@ -116,26 +118,26 @@ lemma map_associator_gradedMul (X Y Z : D) (i j l k : ℤ) (h : i + j + l = k) (
 
 /-- Left unitality of a lax monoidal functor, on the summand `G(𝟙)⁰ ⊗ G(X)ⁱ`. -/
 lemma map_leftUnitor_gradedMul_hom (X : D) (i : ℤ) :
-    LaxMonoidal.ε G 0 ▷ G.obj X i ≫ ιTensorObj (G.obj (𝟙_ D)) (G.obj X) 0 i i (zero_add i) ≫
-        LaxMonoidal.μ G (𝟙_ D) X i ≫ G.map (λ_ X).hom i =
+    Functor.LaxMonoidal.ε G 0 ▷ G.obj X i ≫ ιTensorObj (G.obj (𝟙_ D)) (G.obj X) 0 i i (zero_add i) ≫
+        Functor.LaxMonoidal.μ G (𝟙_ D) X i ≫ G.map (λ_ X).hom i =
       (tensorUnit₀ (I := ℤ) (C := ModuleCat.{w} F)).hom ▷ G.obj X i ≫
         (λ_ (G.obj X i)).hom := by
   have H := ιTensorObj (𝟙_ _) (G.obj X) 0 i i (zero_add i) ≫=
-    congr($(LaxMonoidal.left_unitality G X) i)
-  simp only [categoryOfGradedObjects_comp, Monoidal.whiskerRight_apply,
-    Monoidal.leftUnitor_hom_apply, ιTensorObj_leftUnitor_hom] at H
+    congr($(Functor.LaxMonoidal.left_unitality G X) i)
+  simp only [categoryOfGradedObjects_comp, GradedObject.Monoidal.whiskerRight_apply,
+    GradedObject.Monoidal.leftUnitor_hom_apply, GradedObject.Monoidal.ιTensorObj_leftUnitor_hom] at H
   simpa using H.symm
 
 /-- Right unitality of a lax monoidal functor, on the summand `G(X)ⁱ ⊗ G(𝟙)⁰`. -/
 lemma map_rightUnitor_gradedMul_hom (X : D) (i : ℤ) :
-    G.obj X i ◁ LaxMonoidal.ε G 0 ≫ ιTensorObj (G.obj X) (G.obj (𝟙_ D)) i 0 i (add_zero i) ≫
-        LaxMonoidal.μ G X (𝟙_ D) i ≫ G.map (ρ_ X).hom i =
+    G.obj X i ◁ Functor.LaxMonoidal.ε G 0 ≫ ιTensorObj (G.obj X) (G.obj (𝟙_ D)) i 0 i (add_zero i) ≫
+        Functor.LaxMonoidal.μ G X (𝟙_ D) i ≫ G.map (ρ_ X).hom i =
       G.obj X i ◁ (tensorUnit₀ (I := ℤ) (C := ModuleCat.{w} F)).hom ≫
         (ρ_ (G.obj X i)).hom := by
   have H := ιTensorObj (G.obj X) (𝟙_ _) i 0 i (add_zero i) ≫=
-    congr($(LaxMonoidal.right_unitality G X) i)
-  simp only [categoryOfGradedObjects_comp, Monoidal.whiskerLeft_apply,
-    Monoidal.rightUnitor_hom_apply, ιTensorObj_rightUnitor_hom] at H
+    congr($(Functor.LaxMonoidal.right_unitality G X) i)
+  simp only [categoryOfGradedObjects_comp, GradedObject.Monoidal.whiskerLeft_apply,
+    GradedObject.Monoidal.rightUnitor_hom_apply, GradedObject.Monoidal.ιTensorObj_rightUnitor_hom] at H
   simpa using H.symm
 
 /-- Left unitality of the product of a lax monoidal functor. -/
@@ -157,3 +159,4 @@ lemma map_rightUnitor_gradedMul (X : D) (i : ℤ) (x : G.obj X i) :
   exact H
 
 end CategoryTheory.Functor
+end Stacks

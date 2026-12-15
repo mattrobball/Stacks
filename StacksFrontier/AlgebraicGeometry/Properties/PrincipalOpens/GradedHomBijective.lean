@@ -50,7 +50,8 @@ does not terminate inside its budget at these types.
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory _root_.AlgebraicGeometry Opposite Limits
+open _root_.Stacks.CategoryTheory _root_.CategoryTheory _root_.AlgebraicGeometry
+  Opposite _root_.CategoryTheory.Limits
 
 universe u
 
@@ -75,7 +76,7 @@ source is of finite presentation and the target is quasi-coherent. This is
 theorem sheafHomSpace_isQuasicoherent [F.IsFinitePresentation] [G.IsQuasicoherent] :
     _root_.SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf)
       (sheafHomSpace X.toRingedSpace F G) :=
-  sheafHom_isQuasicoherent (X := X) F G
+  AlgebraicGeometry.sheafHom_isQuasicoherent (X := X) F G
 
 /-- **Surjectivity of the Tag 0B5M comparison map, granted the twisted extension property for
 the internal Hom sheaf.** If every section of `ℋom(ℱ, 𝒢)` over `X_s` becomes, after tensoring

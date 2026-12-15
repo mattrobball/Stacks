@@ -35,16 +35,18 @@ is no comparison map in the conclusion to be canonical about.
 * [Stacks Project, Tag 0H9L](https://stacks.math.columbia.edu/tag/0H9L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- **Being a derived limit transfers across a pro-isomorphism of towers.** If the inverse
 systems `F, G : ℕᵒᵖ ⥤ D` are isomorphic as pro-objects and `K` is a derived limit of `F`, then
@@ -60,9 +62,10 @@ theorem IsDerivedLimit.of_proIso {F G : ℕᵒᵖ ⥤ D}
     IsDerivedLimit G K := by
   obtain ⟨K', hK'⟩ := exists_isDerivedLimit G
   obtain ⟨e⟩ :=
-    _root_.Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism F G K K' hK hK' a
+    Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism F G K K' hK hK' a
   exact IsDerivedLimit.of_isoObj e.symm hK'
 
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

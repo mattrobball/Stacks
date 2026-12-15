@@ -48,7 +48,7 @@ together with the description of the sections of a pullback over affine opens,
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite TensorProduct
 open Stacks.RingedSpace Stacks.SheafOfModules.TensorPower Stacks.TensorPowerPullback
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped ChangeOfRings
 
 universe u
@@ -80,11 +80,11 @@ theorem isFinitePresentation_laurentPowers_piece :
 
 /-- The tensor powers of an invertible module are finite locally free (of rank one). -/
 theorem isFiniteLocallyFree_laurentPowers_piece :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf)
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf)
       ((Stacks.RelativeAmple.laurentPowers M).piece n) :=
   have := Stacks.ModuleDescent.isFiniteLocallyFreeOfRank_one_of_isInvertible Y _
     (isInvertibleModule_laurentPowers_piece M n)
-  _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
+  SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (R := Y.ringCatSheaf) _ 1
 
 /-- The tensor powers of an invertible module are quasi-coherent. -/
@@ -166,20 +166,20 @@ cartesian square with `g` proper, flat and of finite presentation, if the higher
 `ℳ^{⊗ n}` along `g` vanish then the base-change morphism `h^* g_* ℳ^{⊗ n} ⟶ g'_* (ℳ')^{⊗ n}` is an
 isomorphism. -/
 theorem isIso_baseChangePowHom (hpb : IsPullback q g' g h) [IsProper g] [Flat g]
-    (hfp : _root_.AlgebraicGeometry.FinitePresentation g) (n : ℤ)
+    (hfp : FinitePresentation g) (n : ℤ)
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj
         ((Stacks.RelativeAmple.laurentPowers M).piece n))) :
     IsIso (baseChangePowHom q g g' h M M' ε hpb.w n) := by
   have := isFinitePresentation_laurentPowers_piece M n
   have := isQuasicoherent_laurentPowers_piece M n
   have := isFiniteLocallyFree_laurentPowers_piece M n
   have hflat :=
-    _root_.AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree
+    VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree
       g ((Stacks.RelativeAmple.laurentPowers M).piece n)
   have hsupp : let : LocallyOfFinitePresentation g := hfp.locallyOfFinitePresentation
       ∃ Z : Closeds Y, IsProperOver g Z ∧
-        _root_.SheafOfModules.supp ((Stacks.RelativeAmple.laurentPowers M).piece n) ⊆
+        SheafOfModules.supp ((Stacks.RelativeAmple.laurentPowers M).piece n) ⊆
           (Z : Set Y) := by
     let _ : LocallyOfFinitePresentation g := hfp.locallyOfFinitePresentation
     refine ⟨⊤, ?_, fun x _ => trivial⟩
@@ -204,9 +204,9 @@ images of `ℳ^{⊗ n}` along `g` vanish then pulling back sections is the base 
 `Γ(T', 𝒪) ⊗_{Γ(T, 𝒪)} Γ(Y, ℳ^{⊗ n}) ≅ Γ(Y', (ℳ')^{⊗ n})`. -/
 theorem exists_bijective_squarePieceMap_tmul [IsAffine T] [IsAffine T']
     (hpb : IsPullback q g' g h) [IsProper g] [Flat g]
-    (hfp : _root_.AlgebraicGeometry.FinitePresentation g) (n : ℤ)
+    (hfp : FinitePresentation g) (n : ℤ)
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj
         ((Stacks.RelativeAmple.laurentPowers M).piece n))) :
     ∃ G : (ModuleCat.extendScalars (h.appLE ⊤ ⊤ le_top).hom).obj (ModuleCat.of Γ(T, ⊤)
         Γ((Scheme.Modules.pushforward g).obj ((Stacks.RelativeAmple.laurentPowers M).piece n), ⊤))

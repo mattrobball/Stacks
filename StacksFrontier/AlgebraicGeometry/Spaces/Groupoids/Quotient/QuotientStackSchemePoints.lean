@@ -53,11 +53,13 @@ groupoids, so an isomorphism of the two fibre objects is an isomorphism of the t
 * [Stacks Project, Tag 04SS](https://stacks.math.columbia.edu/tag/04SS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /- The category of a based category is reached through a projection, so the universe of the
 morphisms of a 2-fibre product over one is not computed at implicit transparency; naming the
@@ -77,15 +79,15 @@ noncomputable def schemePointFiber
 pullback along it of the object named at the identity of `W`. -/
 noncomputable def schemePointPullbackIso
     {D : Type u₀} [Category.{v₀} D] {X : BasedCategory.{v₁, w₁} D}
-    [X.p.IsFibered] (hX : X.p.IsFiberedInGroupoids) {W : D}
+    [X.p.IsFibered] (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p)) {W : D}
     (f : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ X) (V : Over W) :
-    Functor.pullbackFiber X.p (schemePointFiber f (Over.mk (𝟙 W))) V.hom ≅
+    CategoryTheory.Functor.pullbackFiber X.p (schemePointFiber f (Over.mk (𝟙 W))) V.hom ≅
       schemePointFiber f V := by
   let f' : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ BasedCategory.ofFunctor X.p :=
     ⟨f.toFunctor, f.w⟩
   haveI hc : X.p.IsStronglyCartesian V.hom (f.map (Over.mkIdTerminal.from V)) :=
-    Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal X.p hX W f' V
-  exact Functor.fiberIsoOfCartesian V.hom
+    CategoryTheory.Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal X.p hX W f' V
+  exact CategoryTheory.Functor.fiberIsoOfCartesian V.hom
     (Functor.IsPreFibered.pullbackMap (schemePointFiber f (Over.mk (𝟙 W))).property V.hom)
     (f.map (Over.mkIdTerminal.from V)) inferInstance
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian X.p V.hom
@@ -95,30 +97,30 @@ noncomputable def schemePointPullbackIso
 are 2-isomorphic, the 2-Yoneda evaluation being an equivalence. -/
 noncomputable def schemePointIsoOfFiberIso
     {D : Type u₀} [Category.{v₀} D] {X : BasedCategory.{v₁, w₁} D}
-    (hX : X.p.IsFiberedInGroupoids) {W : D}
+    (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p)) {W : D}
     (f g : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ X)
     (e : schemePointFiber f (Over.mk (𝟙 W)) ≅
       schemePointFiber g (Over.mk (𝟙 W))) : f ≅ g := by
-  letI := Functor.twoYonedaEvaluation_isEquivalence X.p hX W
-  exact (Functor.twoYonedaEvaluation X.p W).preimageIso e
+  letI := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence X.p hX W
+  exact (CategoryTheory.Functor.twoYonedaEvaluation X.p W).preimageIso e
 
 /-- A point of the object space presenting the pullback of an object of `[U/R]` along `b` presents,
 after restriction along `k`, the pullback of that object along `k ≫ b`. -/
 theorem presented_refinement_pullback_iso
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {W V : BigFppfOver C S hS}
     (x : (quotientStack G).p.Fiber W) (b : V ⟶ W)
     (a : G.objects.obj.obj (op V))
     (ha : (pointwiseToQuotientStackFiber G V).obj a ≅
-      Functor.pullbackFiber (quotientStack G).p x b)
+      CategoryTheory.Functor.pullbackFiber (quotientStack G).p x b)
     {T : BigFppfOver C S hS} (k : T ⟶ V) :
     Nonempty ((pointwiseToQuotientStackFiber G T).obj
         ((yonedaEquiv.symm a).app (op T) k) ≅
-      Functor.pullbackFiber (quotientStack G).p x (k ≫ b)) :=
+      CategoryTheory.Functor.pullbackFiber (quotientStack G).p x (k ≫ b)) :=
   ⟨(presentedPullbackIso G V a _ rfl (Over.mk k)).symm ≪≫
-    Functor.pullbackFiberIso ha k ≪≫ Functor.pullbackFiberCompIso x b k⟩
+    CategoryTheory.Functor.pullbackFiberIso ha k ≪≫ CategoryTheory.Functor.pullbackFiberCompIso x b k⟩
 
 /-- A point of the 2-fibre product of two scheme-valued points of `𝒳` is a morphism to the second
 scheme together with an isomorphism of the two objects it names. -/
@@ -127,7 +129,7 @@ private theorem point_of_fiber_product
     {X : BasedCategory.{v₁, w₁} D} {W T : D}
     (f : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ X)
     (y : BasedCategory.ofFunctor (Over.forget T) ⥤ᵇ X)
-    (r : TwoFibreProductOver (Over.forget T) (Over.forget W) X.p
+    (r : CategoryTheory.TwoFibreProductOver (Over.forget T) (Over.forget W) X.p
       y.toFunctor f.toFunctor) :
     ∃ k : r.x.left ⟶ W, Nonempty
       (schemePointFiber f (Over.mk k) ≅ schemePointFiber y r.x) := by
@@ -143,23 +145,23 @@ private theorem point_of_fiber_product
 /-- A section of an algebraic space representing the 2-fibre product of two scheme-valued points
 of `𝒳` gives such a morphism and isomorphism. -/
 private theorem exists_point_of_represented_fiber
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {X : BasedCategory.{v₁, w₁} (BigFppfOver C S hS)}
     {W T : BigFppfOver C S hS}
     (f : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ X)
     (y : BasedCategory.ofFunctor (Over.forget T) ⥤ᵇ X)
     (F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom) (Over.forget W) X.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) (Over.forget W) X.p
         ((Over.iteratedSliceBackward T) ⋙ y.toFunctor) f.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (A : BigFppfOver C T.left.obj T.left.property) (a : F.obj (op A)) :
     ∃ k : (Over.map T.hom).obj A ⟶ W,
       Nonempty (schemePointFiber f (Over.mk k) ≅
         schemePointFiber y ((Over.iteratedSliceBackward T).obj A)) := by
   let r := e.inv.functor.obj ⟨A, Discrete.mk a⟩
   have hr : r.x = A := Functor.congr_obj e.inv.w ⟨A, Discrete.mk a⟩
-  let r' : TwoFibreProductOver (Over.forget T) (Over.forget W) X.p
+  let r' : CategoryTheory.TwoFibreProductOver (Over.forget T) (Over.forget W) X.p
       y.toFunctor f.toFunctor :=
     ⟨r.base, (Over.iteratedSliceBackward T).obj r.x, r.y, r.hx, r.hy, r.iso,
       r.vertical⟩
@@ -173,7 +175,7 @@ private theorem exists_point_of_represented_fiber
 scheme-valued points of `𝒳` is a surjection of fppf sheaves, then the object named by the first
 point is, locally on its test object, named by a point of the second scheme. -/
 theorem exists_local_point_of_locallySurjective_fiber
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {X : BasedCategory.{v₁, w₁} (BigFppfOver C S hS)}
     {W T : BigFppfOver C S hS}
     (f : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ X)
@@ -181,9 +183,9 @@ theorem exists_local_point_of_locallySurjective_fiber
     (F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace C T.left.obj T.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom) (Over.forget W) X.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) (Over.forget W) X.p
         ((Over.iteratedSliceBackward T) ⋙ y.toFunctor) f.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (h : Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
       (algebraicSpaceMap C S hS T
         ((spacesOverSmallerBaseFunctor C T.left.obj S T.left.property hS T.hom).obj
@@ -207,7 +209,7 @@ theorem exists_local_point_of_locallySurjective_fiber
   change L ⟶ C.obj hS at v
   change ψ ≫ T.hom = v at hψ
   subst v
-  let s : ((OverShriek.relocalizePresheafFunctor T.hom).obj F).obj
+  let s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor T.hom).obj F).obj
       (op (Over.mk (ψ ≫ T.hom))) := ⟨⟨ψ, a⟩, rfl⟩
   obtain rfl : (Over.homMk ψ : Over.mk (ψ ≫ T.hom) ⟶ T) = b :=
     (spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app
@@ -218,12 +220,12 @@ theorem exists_local_point_of_locallySurjective_fiber
 `T ⟶ V` of the object it names at `V ⟶ W`. -/
 noncomputable def schemePointPullbackCompIso
     {D : Type u₀} [Category.{v₀} D] {X : BasedCategory.{v₁, w₁} D}
-    [X.p.IsFibered] (hX : X.p.IsFiberedInGroupoids) {W V T : D}
+    [X.p.IsFibered] (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p)) {W V T : D}
     (f : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ X) (k : V ⟶ W) (b : T ⟶ V) :
-    Functor.pullbackFiber X.p (schemePointFiber f (Over.mk k)) b ≅
+    CategoryTheory.Functor.pullbackFiber X.p (schemePointFiber f (Over.mk k)) b ≅
       schemePointFiber f (Over.mk (b ≫ k)) :=
-  Functor.pullbackFiberIso (schemePointPullbackIso hX f (Over.mk k)).symm b ≪≫
-    Functor.pullbackFiberCompIso (schemePointFiber f (Over.mk (𝟙 W))) k b ≪≫
+  CategoryTheory.Functor.pullbackFiberIso (schemePointPullbackIso hX f (Over.mk k)).symm b ≪≫
+    CategoryTheory.Functor.pullbackFiberCompIso (schemePointFiber f (Over.mk (𝟙 W))) k b ≪≫
     schemePointPullbackIso hX f (Over.mk (b ≫ k))
 
 /-- The 1-morphism from the category of the slice over `V` to the category of a presheaf induced
@@ -233,7 +235,7 @@ def presheafSectionFunctor
     {D : Type u₀} [Category.{v₀} D] {V : D} {F : Dᵒᵖ ⥤ Type v₀}
     (a : yoneda.obj V ⟶ F) :
     BasedCategory.ofFunctor (Over.forget V) ⥤ᵇ
-      presheafOfCategories (F ⋙ typeToCat) where
+      CategoryTheory.presheafOfCategories (F ⋙ typeToCat) where
   toFunctor := {
     obj T := ⟨T.left, Discrete.mk (a.app (op T.left) T.hom)⟩
     map k := {
@@ -260,7 +262,7 @@ def presheafSectionFunctor
 `V` with the category of the slice over `V`. -/
 private def presheafYonedaInverse
     {D : Type u₀} [Category.{v₀} D] (V : D) :
-    presheafOfCategories (yoneda.obj V ⋙ typeToCat) ⥤ᵇ
+    CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat) ⥤ᵇ
       BasedCategory.ofFunctor (Over.forget V) where
   toFunctor := {
     obj x := Over.mk (Discrete.as x.fiber)
@@ -278,7 +280,7 @@ represented by `V`, by an equivalence over the site. -/
 private def presheafYonedaEquivalence
     {D : Type u₀} [Category.{v₀} D] (V : D) :
     StacksRepresentableCFG.EquivalenceOver (Over.forget V)
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p where
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p where
   hom := ⟨(presheafSectionFunctor (𝟙 (yoneda.obj V))).toFunctor, rfl⟩
   inv := ⟨(presheafYonedaInverse V).toFunctor, rfl⟩
   unitIso := NatIso.ofComponents (fun _ => Iso.refl _)
@@ -295,7 +297,7 @@ private def presheafYonedaEquivalence
     simp
   counit_over := by
     ext x
-    exact (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p.map_id x
+    exact (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p.map_id x
 
 /-- The 1-morphism induced by the identity section of a representable presheaf is an
 equivalence. -/
@@ -307,7 +309,7 @@ private theorem presheafSectionFunctor_id_isEquivalence
 /-- **Stacks 044R.** The 1-morphism `𝒮_V ⟶ [U/R]` presented by a point of the object space over
 `V`: the point, followed by the canonical projection of the quotient stack. -/
 noncomputable def presentedSchemeMap
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {V : BigFppfOver C S hS} (a : yoneda.obj V ⟶ G.objects.obj) :
@@ -317,7 +319,7 @@ noncomputable def presentedSchemeMap
 /-- The object of `[U/R]` that the 1-morphism presented by a point of the object space names at a
 point of the slice is the object presented by the restricted point. -/
 noncomputable def presentedSchemeMapFiberIso
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {V : BigFppfOver C S hS} (a : yoneda.obj V ⟶ G.objects.obj)
@@ -331,14 +333,14 @@ noncomputable def presentedSchemeMapFiberIso
 named by a 1-morphism `𝒮_W ⟶ [U/R]` presents the 1-morphism `𝒮_V ⟶ [U/R]` that `b` induces from
 it. -/
 noncomputable def presentedSchemeMapIso
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {V W : BigFppfOver C S hS}
     (f : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ quotientStack G)
     (b : V ⟶ W) (a : G.objects.obj.obj (op V))
     (e : (pointwiseToQuotientStackFiber G V).obj a ≅
-      Functor.pullbackFiber (quotientStack G).p
+      CategoryTheory.Functor.pullbackFiber (quotientStack G).p
         (schemePointFiber f (Over.mk (𝟙 W))) b) :
     presentedSchemeMap G (yonedaEquiv.symm a) ≅
       BasedFunctor.comp ⟨Over.map b, rfl⟩ f := by
@@ -356,7 +358,7 @@ noncomputable def presentedSchemeMapIso
 isomorphic to the object named by a point of `W` through a 1-morphism `𝒮_W ⟶ [U/R]` whose base
 changes to algebraic spaces are surjective, flat and locally of finite presentation. -/
 theorem exists_local_schemePoint_of_atlas
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     (W : BigFppfOver C S hS)
     (f : (schemeFibredCategory C S hS W).val ⥤ᵇ quotientStack G)
@@ -367,9 +369,9 @@ theorem exists_local_schemePoint_of_atlas
       (F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace C T.left.obj T.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map T.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
           (schemeFibredCategory C S hS W).val.p (quotientStack G).p y f.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
         (algebraicSpaceMap C S hS T
           ((spacesOverSmallerBaseFunctor C T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩)).hom)
@@ -377,10 +379,10 @@ theorem exists_local_schemePoint_of_atlas
     ∃ R ∈ BigFppfOver.topology C S hS T,
       ∀ ⦃A⦄ (d : A ⟶ T), R d → ∃ k : A ⟶ W,
         Nonempty (schemePointFiber f (Over.mk k) ≅
-          Functor.pullbackFiber (quotientStack G).p z d) := by
+          CategoryTheory.Functor.pullbackFiber (quotientStack G).p z d) := by
   have hFibered := isFiberedInGroupoids_quotientStack G
   let p := (quotientStack G).p
-  let y₀ := Functor.TwoYoneda.liftBased p hFibered T z
+  let y₀ := CategoryTheory.Functor.TwoYoneda.liftBased p hFibered T z
   let y : BasedCategory.ofFunctor (Over.forget T) ⥤ᵇ quotientStack G := ⟨y₀.toFunctor, y₀.w⟩
   let y' := Over.iteratedSliceBackward T ⋙ y.toFunctor
   have hy' : y' ⋙ p = Over.map T.hom := by
@@ -389,15 +391,16 @@ theorem exists_local_schemePoint_of_atlas
   obtain ⟨F, hF, ⟨e⟩⟩ := hf T y' hy'
   obtain ⟨R, hR, hlocal⟩ := exists_local_point_of_locallySurjective_fiber C S hS f y F hF e
     (hatlas T y' hy' F hF ⟨e⟩)
-  let c := Functor.TwoYoneda.chosenLift p hFibered T z (Over.mk (𝟙 T))
+  let c := CategoryTheory.Functor.TwoYoneda.chosenLift p hFibered T z (Over.mk (𝟙 T))
   have hlift : p.IsHomLift (𝟙 T) c.φ := c.isStronglyCartesian.toIsHomLift
   let m : schemePointFiber y (Over.mk (𝟙 T)) ⟶ z := Functor.Fiber.homMk p T c.φ
   have : IsIso m := (hFibered.fiber_isGroupoid T).all_isIso m
   refine ⟨R, hR, fun A d hd => ?_⟩
   obtain ⟨k, ⟨ek⟩⟩ := hlocal d hd
   exact ⟨k, ⟨ek ≪≫ (schemePointPullbackIso hFibered y (Over.mk d)).symm ≪≫
-    Functor.pullbackFiberIso (asIso m) d⟩⟩
+    CategoryTheory.Functor.pullbackFiberIso (asIso m) d⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

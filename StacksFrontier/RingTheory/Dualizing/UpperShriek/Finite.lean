@@ -56,9 +56,10 @@ on all of `D(R)` rather than only on `D⁺(R)`.
 * [Stacks Project, Tag 0E4B](https://stacks.math.columbia.edu/tag/0E4B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial Polynomial RingTheory.Sequence
+open _root_.CategoryTheory _root_.MvPolynomial _root_.Polynomial _root_.RingTheory.Sequence
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -185,3 +186,4 @@ theorem upperShriekFunctor_iso_derivedHom_of_finite (φ : R →+* A) (hφ : φ.F
 end Dualizing
 
 end
+end Stacks

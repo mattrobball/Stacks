@@ -58,7 +58,7 @@ points: the quotient's stalk vanishes at every regular point, and the singular l
 and discrete. -/
 @[stacks 0C1R "quotient_sheaf"]
 public theorem normalizationQuotient_iso_coproduct_skyscraperModule (X : Scheme.{u})
-    [IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) :
+    [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) :
     Nonempty
       (normalizationQuotient X (finite_irreducibleComponents_of_isNagataScheme X hX) ≅
         ∐ fun z : singularLocus X =>

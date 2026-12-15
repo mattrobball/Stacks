@@ -121,17 +121,19 @@ No declaration here carries a `stacks` tag.
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Terminal charts of an affine algebraic space -/
 
@@ -174,11 +176,11 @@ The chart is isomorphic, in the small étale site, to the chart of the isomorphi
 representable presheaf, whose scheme is the affine scheme that representable comes with. -/
 theorem isAffine_chartScheme_of_isTerminal {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {V : SmallEtale B S hS F} (hV : IsTerminal V) (hF : IsAffineSpace B S hS F) :
-    IsAffine (chartScheme V) := by
+    AlgebraicGeometry.IsAffine (chartScheme V) := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hF
-  have : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
     (etaleChartOfIso B S hS e)) := hT
-  exact IsAffine.of_isIso
+  exact AlgebraicGeometry.IsAffine.of_isIso
     ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).mapIso
       (isoEtaleChartOfIsTerminal B S hS e hV)).inv
 
@@ -335,10 +337,10 @@ theorem isPullback_chartScheme_baseChangeChart :
 
 /-- **The scheme of the base-changed chart of an affine chart is affine**, being the fibre product
 of two affine schemes over an affine one. -/
-theorem isAffine_chartScheme_baseChangeChart [IsAffine (chartScheme V₀)]
-    [IsAffine (chartScheme V₀')] [IsAffine (chartScheme U)] :
-    IsAffine (chartScheme (D.baseChangeChart hg' U)) := by
-  exact IsAffine.of_isIso
+theorem isAffine_chartScheme_baseChangeChart [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    [AlgebraicGeometry.IsAffine (chartScheme V₀')] [AlgebraicGeometry.IsAffine (chartScheme U)] :
+    AlgebraicGeometry.IsAffine (chartScheme (D.baseChangeChart hg' U)) := by
+  exact AlgebraicGeometry.IsAffine.of_isIso
     (D.isPullback_chartScheme_baseChangeChart hg' V₀ V₀' U).isoPullback.hom
 
 /-- The algebra structure on the functions of the base-changed chart over the coordinate ring of
@@ -373,7 +375,7 @@ theorem appTop_baseChangeChart_projection (a : baseChartRing B S hS D.Y V₀) :
       ((BigFppfOver.toScheme B S hS).map
         (D.baseChangeChartProjection hg' U ≫
           baseChartHom B S hS D.f V₀ U)).appTop.hom a := by
-  rw [(BigFppfOver.toScheme B S hS).map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+  rw [(BigFppfOver.toScheme B S hS).map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
 
 /-- Pulling a function on the terminal chart of `Y` back to the terminal chart of `Y'` and then to
 the base-changed chart agrees with pulling it back through `U`: the two ways round the fibre
@@ -387,7 +389,7 @@ theorem appTop_baseChangeChart_base (a : baseChartRing B S hS D.Y V₀) :
         (D.baseChangeChartProjection hg' U ≫
           baseChartHom B S hS D.f V₀ U)).appTop.hom a := by
   rw [(D.isPullback_site_baseChangeChart hg' V₀ V₀' U).w,
-    (BigFppfOver.toScheme B S hS).map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+    (BigFppfOver.toScheme B S hS).map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
 
 /-- **The ring of functions of the base-changed chart of an affine chart is the tensor product
 `𝒪_X(U) ⊗_A Bᵣ`** of the functions of the chart and the coordinate ring of `Y'` over the
@@ -395,8 +397,8 @@ coordinate ring of `Y`, as an algebra over the coordinate ring of `Y`.
 
 This is `AlgebraicGeometry.algEquivTensorAppTopOfIsPullback` at the fibre product square
 `AlgebraicGeometry.Space.BaseChangeDiagram.isPullback_chartScheme_baseChangeChart`. -/
-def chartRingTensorAlgEquiv [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
-    [IsAffine (chartScheme U)] :
+def chartRingTensorAlgEquiv [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
+    [AlgebraicGeometry.IsAffine (chartScheme U)] :
     letI := baseChartAlgebra B S hS D.f V₀ U
     letI := baseChartAlgebra B S hS D.g V₀ V₀'
     letI := D.baseChangeChartAlgebra hg' V₀ U
@@ -406,12 +408,12 @@ def chartRingTensorAlgEquiv [IsAffine (chartScheme V₀)] [IsAffine (chartScheme
   letI := baseChartAlgebra B S hS D.f V₀ U
   letI := baseChartAlgebra B S hS D.g V₀ V₀'
   letI := D.baseChangeChartAlgebra hg' V₀ U
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((SmallEtale.toOver B S hS D.Y.obj).obj V₀)) := ‹IsAffine (chartScheme V₀)›
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((SmallEtale.toOver B S hS D.Y'.obj).obj V₀')) := ‹IsAffine (chartScheme V₀')›
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((SmallEtale.toOver B S hS D.X.obj).obj U)) := ‹IsAffine (chartScheme U)›
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
+    ((SmallEtale.toOver B S hS D.Y.obj).obj V₀)) := ‹AlgebraicGeometry.IsAffine (chartScheme V₀)›
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
+    ((SmallEtale.toOver B S hS D.Y'.obj).obj V₀')) := ‹AlgebraicGeometry.IsAffine (chartScheme V₀')›
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
+    ((SmallEtale.toOver B S hS D.X.obj).obj U)) := ‹AlgebraicGeometry.IsAffine (chartScheme U)›
   exact AlgebraicGeometry.algEquivTensorAppTopOfIsPullback
     (D.isPullback_chartScheme_baseChangeChart hg' V₀ V₀' U) rfl rfl
     (D.appTop_baseChangeChart_projection hg' V₀ U)
@@ -419,8 +421,8 @@ def chartRingTensorAlgEquiv [IsAffine (chartScheme V₀)] [IsAffine (chartScheme
 
 /-- The value of the identification on a pure tensor: the product of the two pullbacks, along the
 cartesian projection to `U` and along the structure morphism to the terminal chart of `Y'`. -/
-theorem chartRingTensorAlgEquiv_tmul [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
-    [IsAffine (chartScheme U)] (b : Γ(chartScheme U, ⊤))
+theorem chartRingTensorAlgEquiv_tmul [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
+    [AlgebraicGeometry.IsAffine (chartScheme U)] (b : Γ(chartScheme U, ⊤))
     (c : baseChartRing B S hS D.Y' V₀') :
     letI := baseChartAlgebra B S hS D.f V₀ U
     letI := baseChartAlgebra B S hS D.g V₀ V₀'
@@ -440,8 +442,8 @@ theorem chartRingTensorAlgEquiv_tmul [IsAffine (chartScheme V₀)] [IsAffine (ch
 
 /-- **The first commuting triangle**: the identification carries `b ⊗ 1` to the pullback of `b`
 along the cartesian projection to `U`. -/
-theorem chartRingTensorAlgEquiv_tmul_one [IsAffine (chartScheme V₀)]
-    [IsAffine (chartScheme V₀')] [IsAffine (chartScheme U)] (b : Γ(chartScheme U, ⊤)) :
+theorem chartRingTensorAlgEquiv_tmul_one [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    [AlgebraicGeometry.IsAffine (chartScheme V₀')] [AlgebraicGeometry.IsAffine (chartScheme U)] (b : Γ(chartScheme U, ⊤)) :
     letI := baseChartAlgebra B S hS D.f V₀ U
     letI := baseChartAlgebra B S hS D.g V₀ V₀'
     letI := D.baseChangeChartAlgebra hg' V₀ U
@@ -455,8 +457,8 @@ theorem chartRingTensorAlgEquiv_tmul_one [IsAffine (chartScheme V₀)]
 
 /-- **The second commuting triangle**: the identification carries `1 ⊗ c` to the pullback of `c`
 along the structure morphism of the base-changed chart over the terminal chart of `Y'`. -/
-theorem chartRingTensorAlgEquiv_one_tmul [IsAffine (chartScheme V₀)]
-    [IsAffine (chartScheme V₀')] [IsAffine (chartScheme U)]
+theorem chartRingTensorAlgEquiv_one_tmul [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    [AlgebraicGeometry.IsAffine (chartScheme V₀')] [AlgebraicGeometry.IsAffine (chartScheme U)]
     (c : baseChartRing B S hS D.Y' V₀') :
     letI := baseChartAlgebra B S hS D.f V₀ U
     letI := baseChartAlgebra B S hS D.g V₀ V₀'
@@ -474,8 +476,8 @@ on the functions of the base-changed chart given by the cartesian projection to 
 
 The compatibility is the first commuting triangle,
 `AlgebraicGeometry.Space.BaseChangeDiagram.chartRingTensorAlgEquiv_tmul_one`. -/
-def chartRingTensorAlgEquivChart [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
-    [IsAffine (chartScheme U)] :
+def chartRingTensorAlgEquivChart [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
+    [AlgebraicGeometry.IsAffine (chartScheme U)] :
     letI := baseChartAlgebra B S hS D.f V₀ U
     letI := baseChartAlgebra B S hS D.g V₀ V₀'
     letI := D.baseChangeChartChartAlgebra hg' U
@@ -497,3 +499,4 @@ end BaseChangeDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

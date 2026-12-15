@@ -97,9 +97,10 @@ on the big fppf site; this file imports it rather than repeating it.
 * [Stacks Project, Tag 06RV](https://stacks.math.columbia.edu/tag/06RV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -202,8 +203,9 @@ end Site
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Monomorphisms in the category of algebraic spaces -/
 
@@ -243,7 +245,7 @@ theorem mono_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       Mono f,
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y), Mono (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) → Mono (pullback.snd f g)),
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) → Mono (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧ Mono (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor Y),
@@ -252,7 +254,7 @@ theorem mono_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   tfae_have 2 → 3 := fun h Z g _ ↦ h Z g
   tfae_have 4 → 1 := by
     rintro ⟨V, g, hsurj, hetale, hmono⟩
-    refine mono_of_isLocallySurjective_sigmaDesc (BigFppfOver.topology B S hS) f
+    refine CategoryTheory.mono_of_isLocallySurjective_sigmaDesc (BigFppfOver.topology B S hS) f
       (fun _ : PUnit.{u + 1} ↦ yoneda.obj V) (fun _ ↦ g) hX.isSheaf ?_ fun _ ↦ hmono
     have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) g :=
       isLocallySurjective_of_presheafSurjective_etale g
@@ -267,7 +269,7 @@ theorem mono_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     infer_instance
   tfae_have 5 → 1 := by
     rintro ⟨I, U, hcover, hmono⟩
-    exact mono_of_isLocallySurjective_sigmaDesc (BigFppfOver.topology B S hS) f
+    exact CategoryTheory.mono_of_isLocallySurjective_sigmaDesc (BigFppfOver.topology B S hS) f
       (fun i ↦ (U i).toFunctor) (fun i ↦ (U i).ι) hX.isSheaf hcover.2 hmono
   tfae_have 3 → 4 := by
     intro h3
@@ -277,19 +279,19 @@ theorem mono_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     have hVcover : Sieve.ofArrows W u ∈ BigFppfOver.topology B S hS V := by
       refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS u hu fun x ↦ ?_
       have hx : x ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj V).Opens) := trivial
-      rw [← iSup_affineOpens_eq_top] at hx
+      rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hx
       obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
       exact ⟨U, by rwa [hurange U]⟩
     have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
         (Sigma.desc fun U ↦ yoneda.map (u U)) :=
-      isLocallySurjective_sigmaDesc_yoneda_map _ W u hVcover
+      CategoryTheory.isLocallySurjective_sigmaDesc_yoneda_map _ W u hVcover
     have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) g :=
       isLocallySurjective_of_presheafSurjective_etale g hsurj hetale
     have hfac : (Sigma.desc fun U ↦ yoneda.map (u U)) ≫ g =
         Sigma.desc fun U ↦ yoneda.map (u U) ≫ g :=
       Sigma.hom_ext _ _ fun _ ↦ by simp
     have : Mono f := by
-      refine mono_of_isLocallySurjective_sigmaDesc (BigFppfOver.topology B S hS) f
+      refine CategoryTheory.mono_of_isLocallySurjective_sigmaDesc (BigFppfOver.topology B S hS) f
         (fun U ↦ yoneda.obj (W U)) (fun U ↦ yoneda.map (u U) ≫ g) hX.isSheaf ?_
         fun U ↦ h3 (W U) _ (hWaff U)
       rw [← hfac]
@@ -307,7 +309,7 @@ changes are monomorphisms is a monomorphism. -/
 theorem mono_of_isImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : IsImmersion B S hS f) : Mono f := by
   have hP : MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤ MorphismProperty.monomorphisms _ := by
     intro U V m hm
     have : _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map m) := hm
@@ -324,18 +326,19 @@ theorem isSeparated_of_isImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hf : IsImmersion B S hS f) : IsSeparated B S hS f := by
   have : Mono f := mono_of_isImmersion B S hS hf
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).ContainsIdentities := by
     refine ⟨fun T ↦ ?_⟩
     change _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (𝟙 T))
     rw [CategoryTheory.Functor.map_id]
     infer_instance
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  exact MorphismProperty.presheaf_of_isIso _ (pullback.diagonal f)
+  exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ (pullback.diagonal f)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

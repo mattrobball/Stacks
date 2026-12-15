@@ -146,15 +146,15 @@ homomorphism `φ : R →+* S`.
 This is deliberately not an instance: it depends on `φ`, and for `R = S` it would be a second
 `Algebra R (SymmetricAlgebra R N)` structure competing with the canonical one. -/
 @[instance_reducible]
-noncomputable def algebraOfRingHom (φ : R →+* S) : Algebra R (SymmetricAlgebra S N) :=
+noncomputable def _root_.Stacks.SymmetricAlgebra.algebraOfRingHom (φ : R →+* S) : Algebra R (SymmetricAlgebra S N) :=
   ((algebraMap S (SymmetricAlgebra S N)).comp φ).toAlgebra
 
 /-- The degree-one generator of `SymmetricAlgebra S N`, read along a semilinear map
 `u : M →ₛₗ[φ] N` as an `R`-linear map on `M`, where `R` acts through `φ`. -/
-noncomputable def ιCompₛₗ (φ : R →+* S) (u : M →ₛₗ[φ] N) :
-    letI := algebraOfRingHom (N := N) φ
+noncomputable def _root_.Stacks.SymmetricAlgebra.ιCompₛₗ (φ : R →+* S) (u : M →ₛₗ[φ] N) :
+    letI := Stacks.SymmetricAlgebra.algebraOfRingHom (N := N) φ
     M →ₗ[R] SymmetricAlgebra S N :=
-  letI := algebraOfRingHom (N := N) φ
+  letI := Stacks.SymmetricAlgebra.algebraOfRingHom (N := N) φ
   { toFun := fun m => SymmetricAlgebra.ι S N (u m)
     map_add' := fun m m' => by rw [map_add, map_add]
     map_smul' := fun r m => by
@@ -166,29 +166,29 @@ noncomputable def ιCompₛₗ (φ : R →+* S) (u : M →ₛₗ[φ] N) :
 `φ`-semilinear map `u : M →ₛₗ[φ] N` induces a ring homomorphism
 `SymmetricAlgebra R M →+* SymmetricAlgebra S N` carrying `ι R M m` to `ι S N (u m)`. -/
 @[ega "II 1.7.1" "partial", ega "II 1.7.2", ega "II 4.1.2" "special case"]
-noncomputable def mapₛₗ (φ : R →+* S) (u : M →ₛₗ[φ] N) :
+noncomputable def _root_.Stacks.SymmetricAlgebra.mapₛₗ (φ : R →+* S) (u : M →ₛₗ[φ] N) :
     SymmetricAlgebra R M →+* SymmetricAlgebra S N :=
-  letI := algebraOfRingHom (N := N) φ
-  (SymmetricAlgebra.lift (ιCompₛₗ φ u)).toRingHom
+  letI := Stacks.SymmetricAlgebra.algebraOfRingHom (N := N) φ
+  (SymmetricAlgebra.lift (Stacks.SymmetricAlgebra.ιCompₛₗ φ u)).toRingHom
 
 /-- `mapₛₗ φ u` sends the generator `ι R M m` to `ι S N (u m)`. -/
 @[simp]
-theorem mapₛₗ_ι (φ : R →+* S) (u : M →ₛₗ[φ] N) (m : M) :
-    mapₛₗ φ u (SymmetricAlgebra.ι R M m) = SymmetricAlgebra.ι S N (u m) :=
-  let := algebraOfRingHom (N := N) φ
-  SymmetricAlgebra.lift_ι_apply (ιCompₛₗ φ u) m
+theorem _root_.Stacks.SymmetricAlgebra.mapₛₗ_ι (φ : R →+* S) (u : M →ₛₗ[φ] N) (m : M) :
+    Stacks.SymmetricAlgebra.mapₛₗ φ u (SymmetricAlgebra.ι R M m) = SymmetricAlgebra.ι S N (u m) :=
+  let := Stacks.SymmetricAlgebra.algebraOfRingHom (N := N) φ
+  SymmetricAlgebra.lift_ι_apply (Stacks.SymmetricAlgebra.ιCompₛₗ φ u) m
 
 /-- `mapₛₗ φ u` restricts to `φ` on the image of the base ring. -/
 @[simp]
-theorem mapₛₗ_algebraMap (φ : R →+* S) (u : M →ₛₗ[φ] N) (r : R) :
-    mapₛₗ φ u (algebraMap R (SymmetricAlgebra R M) r) =
+theorem _root_.Stacks.SymmetricAlgebra.mapₛₗ_algebraMap (φ : R →+* S) (u : M →ₛₗ[φ] N) (r : R) :
+    Stacks.SymmetricAlgebra.mapₛₗ φ u (algebraMap R (SymmetricAlgebra R M) r) =
       algebraMap S (SymmetricAlgebra S N) (φ r) :=
-  let := algebraOfRingHom (N := N) φ
-  (SymmetricAlgebra.lift (ιCompₛₗ φ u)).commutes r
+  let := Stacks.SymmetricAlgebra.algebraOfRingHom (N := N) φ
+  (SymmetricAlgebra.lift (Stacks.SymmetricAlgebra.ιCompₛₗ φ u)).commutes r
 
 /-- Two ring homomorphisms out of a symmetric algebra agree as soon as they agree on the image
 of the base ring and on the degree-one generators. -/
-theorem ringHom_ext {T : Type*} [Semiring T] {f g : SymmetricAlgebra R M →+* T}
+theorem _root_.Stacks.SymmetricAlgebra.ringHom_ext {T : Type*} [Semiring T] {f g : SymmetricAlgebra R M →+* T}
     (h₁ : ∀ r : R, f (algebraMap R (SymmetricAlgebra R M) r) =
       g (algebraMap R (SymmetricAlgebra R M) r))
     (h₂ : ∀ m : M, f (SymmetricAlgebra.ι R M m) = g (SymmetricAlgebra.ι R M m)) : f = g := by
@@ -200,51 +200,51 @@ theorem ringHom_ext {T : Type*} [Semiring T] {f g : SymmetricAlgebra R M →+* T
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 /-- `mapₛₗ φ u` is `φ`-semilinear: `mapₛₗ φ u (r • x) = φ r • mapₛₗ φ u x`. -/
-theorem mapₛₗ_smul (φ : R →+* S) (u : M →ₛₗ[φ] N) (r : R) (x : SymmetricAlgebra R M) :
-    mapₛₗ φ u (r • x) = φ r • mapₛₗ φ u x := by
-  rw [Algebra.smul_def, map_mul, mapₛₗ_algebraMap, Algebra.smul_def]
+theorem _root_.Stacks.SymmetricAlgebra.mapₛₗ_smul (φ : R →+* S) (u : M →ₛₗ[φ] N) (r : R) (x : SymmetricAlgebra R M) :
+    Stacks.SymmetricAlgebra.mapₛₗ φ u (r • x) = φ r • Stacks.SymmetricAlgebra.mapₛₗ φ u x := by
+  rw [Algebra.smul_def, map_mul, Stacks.SymmetricAlgebra.mapₛₗ_algebraMap, Algebra.smul_def]
 
 /-- Base change along a composite: if `χ = ψ ∘ φ` and `v = w ∘ u` pointwise, then
 `mapₛₗ χ v = mapₛₗ ψ w ∘ mapₛₗ φ u`. -/
 @[ega "II 1.7.1" "partial"]
-theorem mapₛₗ_eq_comp {T : Type*} [CommRing T] {P : Type*} [AddCommGroup P] [Module T P]
+theorem _root_.Stacks.SymmetricAlgebra.mapₛₗ_eq_comp {T : Type*} [CommRing T] {P : Type*} [AddCommGroup P] [Module T P]
     {φ : R →+* S} {ψ : S →+* T} {χ : R →+* T} (u : M →ₛₗ[φ] N) (w : N →ₛₗ[ψ] P)
     (v : M →ₛₗ[χ] P) (hχ : ∀ r, χ r = ψ (φ r)) (hv : ∀ m, v m = w (u m))
-    (x : SymmetricAlgebra R M) : mapₛₗ χ v x = mapₛₗ ψ w (mapₛₗ φ u x) :=
+    (x : SymmetricAlgebra R M) : Stacks.SymmetricAlgebra.mapₛₗ χ v x = Stacks.SymmetricAlgebra.mapₛₗ ψ w (Stacks.SymmetricAlgebra.mapₛₗ φ u x) :=
   congrFun (congrArg (fun g : SymmetricAlgebra R M →+* SymmetricAlgebra T P => g.toFun)
-    (ringHom_ext (f := mapₛₗ χ v) (g := (mapₛₗ ψ w).comp (mapₛₗ φ u))
-      (fun r => by rw [mapₛₗ_algebraMap, RingHom.comp_apply, mapₛₗ_algebraMap, mapₛₗ_algebraMap,
+    (Stacks.SymmetricAlgebra.ringHom_ext (f := Stacks.SymmetricAlgebra.mapₛₗ χ v) (g := (Stacks.SymmetricAlgebra.mapₛₗ ψ w).comp (Stacks.SymmetricAlgebra.mapₛₗ φ u))
+      (fun r => by rw [Stacks.SymmetricAlgebra.mapₛₗ_algebraMap, RingHom.comp_apply, Stacks.SymmetricAlgebra.mapₛₗ_algebraMap, Stacks.SymmetricAlgebra.mapₛₗ_algebraMap,
         hχ])
-      fun m => by rw [mapₛₗ_ι, RingHom.comp_apply, mapₛₗ_ι, mapₛₗ_ι, hv])) x
+      fun m => by rw [Stacks.SymmetricAlgebra.mapₛₗ_ι, RingHom.comp_apply, Stacks.SymmetricAlgebra.mapₛₗ_ι, Stacks.SymmetricAlgebra.mapₛₗ_ι, hv])) x
 
 /-- Base change along the identity, in the propositional form the functoriality law of a
 presheaf of modules provides. -/
-theorem mapₛₗ_eq_self {φ : R →+* R} (u : M →ₛₗ[φ] M) (hφ : ∀ r, φ r = r) (hu : ∀ m, u m = m)
-    (x : SymmetricAlgebra R M) : mapₛₗ φ u x = x :=
+theorem _root_.Stacks.SymmetricAlgebra.mapₛₗ_eq_self {φ : R →+* R} (u : M →ₛₗ[φ] M) (hφ : ∀ r, φ r = r) (hu : ∀ m, u m = m)
+    (x : SymmetricAlgebra R M) : Stacks.SymmetricAlgebra.mapₛₗ φ u x = x :=
   congrFun (congrArg (fun g : SymmetricAlgebra R M →+* SymmetricAlgebra R M => g.toFun)
-    (ringHom_ext (f := mapₛₗ φ u) (g := RingHom.id (SymmetricAlgebra R M))
-      (fun r => by rw [mapₛₗ_algebraMap, hφ]; rfl) fun m => by rw [mapₛₗ_ι, hu]; rfl)) x
+    (Stacks.SymmetricAlgebra.ringHom_ext (f := Stacks.SymmetricAlgebra.mapₛₗ φ u) (g := RingHom.id (SymmetricAlgebra R M))
+      (fun r => by rw [Stacks.SymmetricAlgebra.mapₛₗ_algebraMap, hφ]; rfl) fun m => by rw [Stacks.SymmetricAlgebra.mapₛₗ_ι, hu]; rfl)) x
 
 /-- Base change carries a product of degree-one generators to the product of their images. -/
-private theorem mapₛₗ_prod_ι (φ : R →+* S) (u : M →ₛₗ[φ] N) {n : ℕ} (s : Fin n → M) :
-    mapₛₗ φ u (∏ i : Fin n, SymmetricAlgebra.ι R M (s i)) =
+private theorem _root_.Stacks.SymmetricAlgebra.mapₛₗ_prod_ι (φ : R →+* S) (u : M →ₛₗ[φ] N) {n : ℕ} (s : Fin n → M) :
+    Stacks.SymmetricAlgebra.mapₛₗ φ u (∏ i : Fin n, SymmetricAlgebra.ι R M (s i)) =
       ∏ i : Fin n, SymmetricAlgebra.ι S N (u (s i)) := by
   rw [map_prod]
-  exact Finset.prod_congr rfl fun i _ => mapₛₗ_ι φ u (s i)
+  exact Finset.prod_congr rfl fun i _ => Stacks.SymmetricAlgebra.mapₛₗ_ι φ u (s i)
 
 /-- Base change carries the `n`-th symmetric power into the `n`-th symmetric power. -/
-theorem mapₛₗ_mem_symmetricPower (φ : R →+* S) (u : M →ₛₗ[φ] N) (n : ℕ)
-    {x : SymmetricAlgebra R M} (hx : x ∈ SymPow.symmetricPower n R M) :
-    mapₛₗ φ u x ∈ SymPow.symmetricPower n S N := by
-  rw [symmetricPower_eq_span_prod_ι] at hx
+theorem _root_.Stacks.SymmetricAlgebra.mapₛₗ_mem_symmetricPower (φ : R →+* S) (u : M →ₛₗ[φ] N) (n : ℕ)
+    {x : SymmetricAlgebra R M} (hx : x ∈ Stacks.SymPow.symmetricPower n R M) :
+    Stacks.SymmetricAlgebra.mapₛₗ φ u x ∈ Stacks.SymPow.symmetricPower n S N := by
+  rw [Stacks.SymmetricAlgebra.symmetricPower_eq_span_prod_ι] at hx
   induction hx using Submodule.span_induction with
   | mem y hy =>
       obtain ⟨s, rfl⟩ := hy
-      rw [mapₛₗ_prod_ι]
-      exact prod_ι_mem S _
+      rw [Stacks.SymmetricAlgebra.mapₛₗ_prod_ι]
+      exact Stacks.SymmetricAlgebra.prod_ι_mem S _
   | zero => simpa only [map_zero] using Submodule.zero_mem _
   | add y z _ _ hy hz => simpa only [map_add] using Submodule.add_mem _ hy hz
-  | smul r y _ hy => simpa only [mapₛₗ_smul] using Submodule.smul_mem _ (φ r) hy
+  | smul r y _ hy => simpa only [Stacks.SymmetricAlgebra.mapₛₗ_smul] using Submodule.smul_mem _ (φ r) hy
 
 
 /-! ### Lifting into a ring with commuting image -/
@@ -272,7 +272,7 @@ the symmetric algebra of its degree-one part.
 The statement is existential so that the `Algebra R T` structure `r • 1`, which is not an
 instance and is not canonical, stays inside the proof; `liftComm` below names the map. -/
 @[ega "II 1.7.14" "partial"]
-theorem exists_liftComm
+theorem _root_.Stacks.SymmetricAlgebra.exists_liftComm
     (h₁ : ∀ (r : R) (x y : T), r • x * y = r • (x * y))
     (h₂ : ∀ (r : R) (x y : T), x * r • y = r • (x * y))
     (γ : M →ₗ[R] T) (hγ : ∀ m m' : M, γ m * γ m' = γ m' * γ m) :
@@ -302,22 +302,22 @@ theorem exists_liftComm
 
 /-- The ring homomorphism `SymmetricAlgebra R M →+* T` extending a linear map with pairwise
 commuting image; see `SymmetricAlgebra.exists_liftComm`. -/
-noncomputable def liftComm
+noncomputable def _root_.Stacks.SymmetricAlgebra.liftComm
     (h₁ : ∀ (r : R) (x y : T), r • x * y = r • (x * y))
     (h₂ : ∀ (r : R) (x y : T), x * r • y = r • (x * y))
     (γ : M →ₗ[R] T) (hγ : ∀ m m' : M, γ m * γ m' = γ m' * γ m) :
     SymmetricAlgebra R M →+* T :=
-  (exists_liftComm h₁ h₂ γ hγ).choose
+  (Stacks.SymmetricAlgebra.exists_liftComm h₁ h₂ γ hγ).choose
 
 /-- `liftComm` sends the generator `ι R M m` to `γ m`. -/
 @[simp]
-theorem liftComm_ι (m : M) : liftComm h₁ h₂ γ hγ (SymmetricAlgebra.ι R M m) = γ m :=
-  (exists_liftComm h₁ h₂ γ hγ).choose_spec.1 m
+theorem _root_.Stacks.SymmetricAlgebra.liftComm_ι (m : M) : Stacks.SymmetricAlgebra.liftComm h₁ h₂ γ hγ (SymmetricAlgebra.ι R M m) = γ m :=
+  (Stacks.SymmetricAlgebra.exists_liftComm h₁ h₂ γ hγ).choose_spec.1 m
 
 /-- `liftComm` commutes with scalar multiplication by `R`. -/
-theorem liftComm_smul (r : R) (x : SymmetricAlgebra R M) :
-    liftComm h₁ h₂ γ hγ (r • x) = r • liftComm h₁ h₂ γ hγ x :=
-  (exists_liftComm h₁ h₂ γ hγ).choose_spec.2 r x
+theorem _root_.Stacks.SymmetricAlgebra.liftComm_smul (r : R) (x : SymmetricAlgebra R M) :
+    Stacks.SymmetricAlgebra.liftComm h₁ h₂ γ hγ (r • x) = r • Stacks.SymmetricAlgebra.liftComm h₁ h₂ γ hγ x :=
+  (Stacks.SymmetricAlgebra.exists_liftComm h₁ h₂ γ hγ).choose_spec.2 r x
 
 /-- The value of `liftComm` on a product of degree-one generators is the corresponding ordered
 product in the target. With `SymmetricAlgebra.symmetricPower_eq_span_prod_ι` this determines
@@ -325,11 +325,11 @@ product in the target. With `SymmetricAlgebra.symmetricPower_eq_span_prod_ι` th
 
 The product in the target is the ordered `List.prod`, not a `Finset.prod`: `T` is not assumed
 commutative, only the image of `γ` is. -/
-theorem liftComm_prod_ι {n : ℕ} (s : Fin n → M) :
-    liftComm h₁ h₂ γ hγ (∏ i : Fin n, SymmetricAlgebra.ι R M (s i)) =
+theorem _root_.Stacks.SymmetricAlgebra.liftComm_prod_ι {n : ℕ} (s : Fin n → M) :
+    Stacks.SymmetricAlgebra.liftComm h₁ h₂ γ hγ (∏ i : Fin n, SymmetricAlgebra.ι R M (s i)) =
       (List.ofFn fun i => γ (s i)).prod := by
   rw [← List.prod_ofFn, map_list_prod, List.map_ofFn]
-  simp only [Function.comp_def, liftComm_ι]
+  simp only [Function.comp_def, Stacks.SymmetricAlgebra.liftComm_ι]
 
 end LiftComm
 
@@ -342,22 +342,22 @@ namespace SymPow
 /-- **Base change of the `n`-th symmetric power.** The restriction of
 `SymmetricAlgebra.mapₛₗ φ u` to the degree-`n` pieces, as a `φ`-semilinear map
 `Sym^n_R(M) →ₛₗ[φ] Sym^n_S(N)`. -/
-noncomputable def symMapₛₗ {R S : Type*} [CommRing R] [CommRing S]
+noncomputable def _root_.Stacks.SymPow.symMapₛₗ {R S : Type*} [CommRing R] [CommRing S]
     {M : Type*} [AddCommGroup M] [Module R M] {N : Type*} [AddCommGroup N] [Module S N]
     (n : ℕ) (φ : R →+* S) (u : M →ₛₗ[φ] N) :
-    SymPow.symmetricPower n R M →ₛₗ[φ] SymPow.symmetricPower n S N where
-  toFun x := ⟨SymmetricAlgebra.mapₛₗ φ u x,
-    SymmetricAlgebra.mapₛₗ_mem_symmetricPower φ u n x.property⟩
-  map_add' x y := Subtype.ext (map_add (SymmetricAlgebra.mapₛₗ φ u) x.val y.val)
-  map_smul' r x := Subtype.ext (SymmetricAlgebra.mapₛₗ_smul φ u r x)
+    Stacks.SymPow.symmetricPower n R M →ₛₗ[φ] Stacks.SymPow.symmetricPower n S N where
+  toFun x := ⟨Stacks.SymmetricAlgebra.mapₛₗ φ u x,
+    Stacks.SymmetricAlgebra.mapₛₗ_mem_symmetricPower φ u n x.property⟩
+  map_add' x y := Subtype.ext (map_add (Stacks.SymmetricAlgebra.mapₛₗ φ u) x.val y.val)
+  map_smul' r x := Subtype.ext (Stacks.SymmetricAlgebra.mapₛₗ_smul φ u r x)
 
 /-- The underlying element of `symMapₛₗ n φ u x` in the symmetric algebra is
 `SymmetricAlgebra.mapₛₗ φ u x`. -/
 @[simp]
-theorem symMapₛₗ_coe {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.SymPow.symMapₛₗ_coe {R S : Type*} [CommRing R] [CommRing S]
     {M : Type*} [AddCommGroup M] [Module R M] {N : Type*} [AddCommGroup N] [Module S N]
-    (n : ℕ) (φ : R →+* S) (u : M →ₛₗ[φ] N) (x : SymPow.symmetricPower n R M) :
-    (symMapₛₗ n φ u x : SymmetricAlgebra S N) = SymmetricAlgebra.mapₛₗ φ u x := rfl
+    (n : ℕ) (φ : R →+* S) (u : M →ₛₗ[φ] N) (x : Stacks.SymPow.symmetricPower n R M) :
+    (Stacks.SymPow.symMapₛₗ n φ u x : SymmetricAlgebra S N) = Stacks.SymmetricAlgebra.mapₛₗ φ u x := rfl
 
 end SymPow
 
@@ -371,37 +371,37 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- The restriction map of the presheaf of sectionwise symmetric powers, as an additive map
 whose target type is written as a symmetric power rather than as a restriction of scalars. -/
-noncomputable def symPowRestrict (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
+noncomputable def _root_.Stacks.PresheafOfModules.symPowRestrict (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
     {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) →+
-      SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y) :=
-  (SymPow.symMapₛₗ n ((O ⋙ forget₂ _ RingCat).map f).hom (F.restrictₛₗ f)).toAddMonoidHom
+    Stacks.SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) →+
+      Stacks.SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y) :=
+  (Stacks.SymPow.symMapₛₗ n ((O ⋙ forget₂ _ RingCat).map f).hom (F.restrictₛₗ f)).toAddMonoidHom
 
 /-- The underlying element of `symPowRestrict n F f x` in the symmetric algebra is the image
 of `x` under `SymmetricAlgebra.mapₛₗ` along the restriction map of `F`. -/
 @[simp]
-theorem symPowRestrict_coe (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
+theorem _root_.Stacks.PresheafOfModules.symPowRestrict_coe (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
     {X Y : Cᵒᵖ} (f : X ⟶ Y)
-    (x : SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X)) :
-    (symPowRestrict n F f x : SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y)) =
-      SymmetricAlgebra.mapₛₗ ((O ⋙ forget₂ _ RingCat).map f).hom (F.restrictₛₗ f) x := rfl
+    (x : Stacks.SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X)) :
+    (Stacks.PresheafOfModules.symPowRestrict n F f x : SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y)) =
+      Stacks.SymmetricAlgebra.mapₛₗ ((O ⋙ forget₂ _ RingCat).map f).hom (F.restrictₛₗ f) x := rfl
 
 /-- The presheaf of abelian groups underlying the presheaf of sectionwise symmetric powers. -/
-noncomputable def symPowAb (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)) :
+noncomputable def _root_.Stacks.PresheafOfModules.symPowAb (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)) :
     Cᵒᵖ ⥤ Ab.{max w a} where
   obj X := AddCommGrpCat.of
-    (SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X))
-  map f := AddCommGrpCat.ofHom (symPowRestrict n F f)
+    (Stacks.SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X))
+  map f := AddCommGrpCat.ofHom (Stacks.PresheafOfModules.symPowRestrict n F f)
   map_id X := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => Subtype.ext ?_)
-    exact SymmetricAlgebra.mapₛₗ_eq_self (F.restrictₛₗ (𝟙 X))
+    exact Stacks.SymmetricAlgebra.mapₛₗ_eq_self (F.restrictₛₗ (𝟙 X))
       (fun r => congrArg (fun φ : (O ⋙ forget₂ _ RingCat).obj X ⟶
         (O ⋙ forget₂ _ RingCat).obj X => (ConcreteCategory.hom φ) r)
         ((O ⋙ forget₂ _ RingCat).map_id X))
-      (fun m => F.map_id_apply_ungraded X m) x
+      (fun m => (Stacks.PresheafOfModules.map_id_apply_ungraded F X m)) x
   map_comp {X _ Z} f g := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => Subtype.ext ?_)
-    exact SymmetricAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
+    exact Stacks.SymmetricAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
       (fun r => congrArg (fun φ : (O ⋙ forget₂ _ RingCat).obj X ⟶
         (O ⋙ forget₂ _ RingCat).obj Z => (ConcreteCategory.hom φ) r)
         ((O ⋙ forget₂ _ RingCat).map_comp f g))
@@ -409,56 +409,56 @@ noncomputable def symPowAb (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ for
 
 /-- The sections of `symPowAb n F` over `X` form a module over `O(X)`, namely the module
 `Sym^n_{O(X)}(F(X))`. -/
-noncomputable instance symPowAbModule (n : ℕ)
+noncomputable instance _root_.Stacks.PresheafOfModules.symPowAbModule (n : ℕ)
     (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)) (X : Cᵒᵖ) :
-    Module ((O ⋙ forget₂ _ RingCat).obj X) ((symPowAb n F).obj X) :=
+    Module ((O ⋙ forget₂ _ RingCat).obj X) ((Stacks.PresheafOfModules.symPowAb n F).obj X) :=
   inferInstanceAs
     (Module ((O ⋙ forget₂ _ RingCat).obj X)
-      (SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X)))
+      (Stacks.SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X)))
 
 /-- **The presheaf of sectionwise symmetric powers.** Its sections over `X` are
 `Sym^n_{O(X)}(F(X))`, the degree-`n` submodule of the symmetric algebra of `F(X)` over `O(X)`,
 and its restriction maps are the symmetric powers of the restriction maps of `F`, in the
 semilinear sense of `SymPow.symMapₛₗ`. -/
-noncomputable def symPow (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)) :
+noncomputable def _root_.Stacks.PresheafOfModules.symPow (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)) :
     PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat) :=
-  PresheafOfModules.ofPresheaf (symPowAb n F) fun {_ _} _ r _ => Subtype.ext
-    (SymmetricAlgebra.mapₛₗ_smul _ _ r _)
+  PresheafOfModules.ofPresheaf (Stacks.PresheafOfModules.symPowAb n F) fun {_ _} _ r _ => Subtype.ext
+    (Stacks.SymmetricAlgebra.mapₛₗ_smul _ _ r _)
 
 /-- **The sectionwise identification.** The sections of `symPow n F` over `X` are the `n`-th
 symmetric power of the sections of `F` over `X`. The equivalence is the identity: the presheaf
 is defined sectionwise, and this records the identification in the form a consumer needs. -/
-noncomputable def symPowSections (n : ℕ)
+noncomputable def _root_.Stacks.PresheafOfModules.symPowSections (n : ℕ)
     (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)) (X : Cᵒᵖ) :
-    (symPow n F).obj X ≃ₗ[(O ⋙ forget₂ _ RingCat).obj X]
-      SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) :=
+    (Stacks.PresheafOfModules.symPow n F).obj X ≃ₗ[(O ⋙ forget₂ _ RingCat).obj X]
+      Stacks.SymPow.symmetricPower n ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) :=
   LinearEquiv.refl _ _
 
 /-- The restriction maps of `symPow n F` are the symmetric powers of the restriction maps of
 `F`, read through the sectionwise identification. -/
-theorem symPowSections_map (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
-    {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : (symPow n F).obj X) :
-    (symPowSections n F Y ((symPow n F).map f x) :
+theorem _root_.Stacks.PresheafOfModules.symPowSections_map (n : ℕ) (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
+    {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : (Stacks.PresheafOfModules.symPow n F).obj X) :
+    (Stacks.PresheafOfModules.symPowSections n F Y ((Stacks.PresheafOfModules.symPow n F).map f x) :
         SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y)) =
-      SymmetricAlgebra.mapₛₗ ((O ⋙ forget₂ _ RingCat).map f).hom (F.restrictₛₗ f)
-        (symPowSections n F X x) := rfl
+      Stacks.SymmetricAlgebra.mapₛₗ ((O ⋙ forget₂ _ RingCat).map f).hom (F.restrictₛₗ f)
+        (Stacks.PresheafOfModules.symPowSections n F X x) := rfl
 
 /-- **The restriction maps of `symPow n F` on products of degree-one generators.** If a section
 of `symPow n F` over `X` is the product of the generators `s i`, its restriction to `Y` is the
 product of the generators `F.map f (s i)`. Since those products span (`SymPow.ext_of_prod_ι`),
 this determines the restriction maps. -/
-theorem symPowSections_map_prod_ι (n : ℕ)
+theorem _root_.Stacks.PresheafOfModules.symPowSections_map_prod_ι (n : ℕ)
     (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)) {X Y : Cᵒᵖ} (f : X ⟶ Y)
-    (s : Fin n → F.obj X) (x : (symPow n F).obj X)
-    (hx : (symPowSections n F X x :
+    (s : Fin n → F.obj X) (x : (Stacks.PresheafOfModules.symPow n F).obj X)
+    (hx : (Stacks.PresheafOfModules.symPowSections n F X x :
         SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X)) =
       ∏ i : Fin n, SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) (s i)) :
-    (symPowSections n F Y ((symPow n F).map f x) :
+    (Stacks.PresheafOfModules.symPowSections n F Y ((Stacks.PresheafOfModules.symPow n F).map f x) :
         SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y)) =
       ∏ i : Fin n, SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y)
         (F.map f (s i)) := by
-  rw [symPowSections_map, hx]
-  exact SymmetricAlgebra.mapₛₗ_prod_ι _ _ s
+  rw [Stacks.PresheafOfModules.symPowSections_map, hx]
+  exact Stacks.SymmetricAlgebra.mapₛₗ_prod_ι _ _ s
 
 end SymPowPresheaf
 
@@ -469,28 +469,28 @@ namespace SymPow
 /-- Two semilinear maps out of the `n`-th symmetric power which agree on the products of `n`
 degree-one generators are equal: those products span the symmetric power, by
 `SymmetricAlgebra.symmetricPower_eq_span_prod_ι`. -/
-theorem ext_of_prod_ι {R S : Type*} [CommRing R] [CommRing S] {M : Type*} [AddCommGroup M]
+theorem _root_.Stacks.SymPow.ext_of_prod_ι {R S : Type*} [CommRing R] [CommRing S] {M : Type*} [AddCommGroup M]
     [Module R M] {N : Type*} [AddCommGroup N] [Module S N] {φ : R →+* S} {n : ℕ}
-    {f g : SymPow.symmetricPower n R M →ₛₗ[φ] N}
+    {f g : Stacks.SymPow.symmetricPower n R M →ₛₗ[φ] N}
     (h : ∀ s : Fin n → M,
-      f ⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), SymmetricAlgebra.prod_ι_mem R s⟩ =
-        g ⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), SymmetricAlgebra.prod_ι_mem R s⟩) :
+      f ⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), Stacks.SymmetricAlgebra.prod_ι_mem R s⟩ =
+        g ⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), Stacks.SymmetricAlgebra.prod_ι_mem R s⟩) :
     f = g := by
   refine LinearMap.ext_on_range (v := fun s : Fin n → M =>
-    (⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), SymmetricAlgebra.prod_ι_mem R s⟩ :
-      SymPow.symmetricPower n R M)) ?_ h
+    (⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), Stacks.SymmetricAlgebra.prod_ι_mem R s⟩ :
+      Stacks.SymPow.symmetricPower n R M)) ?_ h
   refine eq_top_iff.2 fun x _ => ?_
   have himg : (x : SymmetricAlgebra R M) ∈
-      Submodule.map (SymPow.symmetricPower n R M).subtype
+      Submodule.map (Stacks.SymPow.symmetricPower n R M).subtype
         (Submodule.span R (Set.range fun s : Fin n → M =>
-          (⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), SymmetricAlgebra.prod_ι_mem R s⟩ :
-            SymPow.symmetricPower n R M))) := by
+          (⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), Stacks.SymmetricAlgebra.prod_ι_mem R s⟩ :
+            Stacks.SymPow.symmetricPower n R M))) := by
     rw [Submodule.map_span, ← Set.range_comp,
-      show ((SymPow.symmetricPower n R M).subtype ∘ fun s : Fin n → M =>
-          (⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), SymmetricAlgebra.prod_ι_mem R s⟩ :
-            SymPow.symmetricPower n R M)) =
+      show ((Stacks.SymPow.symmetricPower n R M).subtype ∘ fun s : Fin n → M =>
+          (⟨∏ i : Fin n, SymmetricAlgebra.ι R M (s i), Stacks.SymmetricAlgebra.prod_ι_mem R s⟩ :
+            Stacks.SymPow.symmetricPower n R M)) =
           fun s : Fin n → M => ∏ i : Fin n, SymmetricAlgebra.ι R M (s i) from rfl,
-      ← SymmetricAlgebra.symmetricPower_eq_span_prod_ι]
+      ← Stacks.SymmetricAlgebra.symmetricPower_eq_span_prod_ι]
     exact x.property
   obtain ⟨z, hz, hzx⟩ := himg
   exact Subtype.ext hzx ▸ hz
@@ -676,7 +676,7 @@ section Sheaf
 Writing the base this way, rather than as `sheafCompose J (forget₂ CommRingCat RingCat)`, keeps
 the underlying presheaf of rings *syntactically* `O ⋙ forget₂ CommRingCat RingCat`, which is
 what the sectionwise symmetric powers are built over. -/
-abbrev ringSheafOfIsSheaf {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+abbrev _root_.Stacks.SheafOfModules.GradedAlgebra.ringSheafOfIsSheaf {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {O : Cᵒᵖ ⥤ CommRingCat.{w}}
     (hO : Presheaf.IsSheaf J (O ⋙ forget₂ CommRingCat RingCat)) : Sheaf J RingCat.{w} :=
   ⟨O ⋙ forget₂ CommRingCat RingCat, hO⟩
@@ -690,16 +690,16 @@ particular `structureSheafRing X` is
 together with `J.HasSheafCompose (forget₂ CommRingCat RingCat)`, whereas everything here needs
 only that the underlying presheaf of rings is a sheaf. Substituting it would strengthen the
 hypotheses of every statement in this section. -/
-theorem ringSheafOfIsSheaf_eq_toRingCat {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ringSheafOfIsSheaf_eq_toRingCat {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     (Osharp : Sheaf J CommRingCat.{w}) :
-    ringSheafOfIsSheaf (O := Osharp.obj) (CategoryTheory.Sheaf.toRingCat J Osharp).property =
-      CategoryTheory.Sheaf.toRingCat J Osharp := rfl
+    Stacks.SheafOfModules.GradedAlgebra.ringSheafOfIsSheaf (O := Osharp.obj) (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).property =
+      Stacks.CategoryTheory.Sheaf.toRingCat J Osharp := rfl
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {hO : Presheaf.IsSheaf J (O ⋙ forget₂ CommRingCat RingCat)}
-  {M : SheafOfModules.{max w a} (ringSheafOfIsSheaf hO)}
-  (A : SheafOfModules.GradedAlgebra.{w, max w a} (ringSheafOfIsSheaf hO)) (gen : M ⟶ A.piece 1)
+  {M : SheafOfModules.{max w a} (Stacks.SheafOfModules.GradedAlgebra.ringSheafOfIsSheaf hO)}
+  (A : Stacks.SheafOfModules.GradedAlgebra.{w, max w a} (Stacks.SheafOfModules.GradedAlgebra.ringSheafOfIsSheaf hO)) (gen : M ⟶ A.piece 1)
 
 /-- **The comparison morphism for a sheaf of graded algebras.** The presheaf of sectionwise
 `n`-th symmetric powers of `M` maps to the degree-`n` piece of a sheaf of graded algebras
@@ -709,22 +709,22 @@ This is `Stacks.GradedAlgebra.cmp` read through
 `SheafOfModules.GradedAlgebra.toPresheafGradedAlgebra`: a sheaf of graded algebras is in
 particular a graded algebra of presheaves of modules, and the comparison does not see the sheaf
 conditions. -/
-noncomputable def symPowCmp (hgen : SheafOfModules.GradedAlgebra.PairwiseCommutes gen) (n : ℕ) :
-    PresheafOfModules.symPow n M.val ⟶ (A.piece (n : ℤ)).val :=
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.symPowCmp (hgen : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes gen) (n : ℕ) :
+    Stacks.PresheafOfModules.symPow n M.val ⟶ (A.piece (n : ℤ)).val :=
   A.toPresheafGradedAlgebra.cmp gen.val (fun X x y => hgen X x y) n
 
 /-- The comparison morphism of `symPowCmp` sends the product of `n` degree-one generators to
 their ordered product in the graded algebra, read in the ungraded realization. By
 `SymPow.ext_of_prod_ι` this determines the morphism. -/
-theorem incl_symPowCmp_prod_ι (hgen : SheafOfModules.GradedAlgebra.PairwiseCommutes gen) (n : ℕ)
-    (X : Cᵒᵖ) (s : Fin n → M.val.obj X) (x : (PresheafOfModules.symPow n M.val).obj X)
-    (hx : (PresheafOfModules.symPowSections n M.val X x :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.incl_symPowCmp_prod_ι (hgen : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes gen) (n : ℕ)
+    (X : Cᵒᵖ) (s : Fin n → M.val.obj X) (x : (Stacks.PresheafOfModules.symPow n M.val).obj X)
+    (hx : (Stacks.PresheafOfModules.symPowSections n M.val X x :
         SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj X) (M.val.obj X)) =
       ∏ i : Fin n, SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj X) (M.val.obj X) (s i)) :
     A.toPresheafGradedAlgebra.incl (n : ℤ) ((A.symPowCmp gen hgen n).app X x) =
       (List.ofFn fun i => A.toPresheafGradedAlgebra.incl 1 (gen.val.app X (s i))).prod := by
   have hxeq : x = ⟨∏ i : Fin n, SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj X)
-      (M.val.obj X) (s i), SymmetricAlgebra.prod_ι_mem _ s⟩ := Subtype.ext hx
+      (M.val.obj X) (s i), Stacks.SymmetricAlgebra.prod_ι_mem _ s⟩ := Subtype.ext hx
   rw [hxeq]
   refine Eq.trans (congrArg (A.toPresheafGradedAlgebra.incl (n : ℤ))
     (Stacks.GradedAlgebra.cmpSections_prod_ι A.toPresheafGradedAlgebra gen.val

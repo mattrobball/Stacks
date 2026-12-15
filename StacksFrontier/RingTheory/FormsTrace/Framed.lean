@@ -44,7 +44,7 @@ of `B`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 open scoped TensorProduct nonZeroDivisors
 
 universe u
@@ -107,7 +107,7 @@ theorem eval_comp_classify :
   rw [eval_algebraMap, chartMap, ← RingHom.comp_apply, chartOfBasis_comp]
 
 /-- The base change along the evaluation of the table of the chart is the table of the basis. -/
-theorem map_table : FiniteFreeAlgebra.map f.eval (tableOfHom (universalChartClassify A f.g)) =
+theorem map_table : map f.eval (tableOfHom (universalChartClassify A f.g)) =
     ofBasis f.basis f.basis_zero := by
   rw [map_tableOfHom, eval_comp_classify, tableOfHom_classify]
 
@@ -161,7 +161,7 @@ theorem isPushout :
   let := f.algebraChartTarget
   have := f.isScalarTower_chart
   have := f.isScalarTower_carrier
-  exact isPushout_of_bases_one (Carrier.basis _) f.basis fun x => carrierLift_apply _ _ _ _ _ x
+  exact AlgebraicGeometry.isPushout_of_bases_one (Carrier.basis _) f.basis fun x => carrierLift_apply _ _ _ _ _ x
 
 /-- The discriminant of the chart is a nice element for `B_R/R`. -/
 theorem nice : IsNiceElement f.Chart f.ChartAlgebra

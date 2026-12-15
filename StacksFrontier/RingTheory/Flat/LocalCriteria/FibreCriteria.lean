@@ -204,7 +204,7 @@ to the class of `u x`; see the module docstring. -/
 `u`. The cokernel `M/u(N)` is `M ⧸ LinearMap.range u`, and the two conclusions are conjoined; see
 the module docstring. The non-Noetherian generalization is 046Y.", ega "III 4.6.7.1"]
 theorem
-    Module.Flat.injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_isNoetherianRing
+    _root_.Stacks.Module.Flat.injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_isNoetherianRing
     {R S N M : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [IsNoetherianRing S]
     [AddCommGroup M] [Module R M] [Module.Flat R M]
@@ -291,7 +291,7 @@ namespace Module.Flat
 /-- The map of `R`-fibres `N/IN → M/IM` induced by an `S`-linear map `u : N → M` over an
 `R`-algebra `S` is injective as soon as `u a ∈ (IS) • ⊤` forces `a ∈ (IS) • ⊤`, a condition on the
 `S`-side: the `R`- and `S`-side fibres are quotients by submodules with the same elements. -/
-public lemma injective_mapQ_restrictScalars_of_forall_mem {R S M N : Type*} [CommRing R]
+public lemma _root_.Stacks.Module.Flat.injective_mapQ_restrictScalars_of_forall_mem {R S M N : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (I : Ideal R) (u : N →ₗ[S] M)
     (h : ∀ a : N, u a ∈ Ideal.map (algebraMap R S) I • (⊤ : Submodule S M) →
@@ -300,8 +300,8 @@ public lemma injective_mapQ_restrictScalars_of_forall_mem {R S M N : Type*} [Com
       (u.restrictScalars R) (Submodule.smul_top_le_comap_smul_top _ _)) := by
   refine (Stacks.Flatness.FibreNonZeroDivisor.mapQ_injective_iff _).2 fun a ha => ?_
   rw [Submodule.mem_comap, LinearMap.restrictScalars_apply,
-    ← mem_map_smul_top_iff (S := S)] at ha
-  exact (mem_map_smul_top_iff (S := S) I a).1 (h a ha)
+    ← Stacks.Module.Flat.mem_map_smul_top_iff (S := S)] at ha
+  exact (Stacks.Module.Flat.mem_map_smul_top_iff (S := S) I a).1 (h a ha)
 
 end Module.Flat
 
@@ -325,7 +325,7 @@ and 046Z rather than the source's. `IsNoetherianRing R` is redundant (faithful f
 the ascending chain condition) but is part of the tag's hypotheses; see the module docstring.",
   sga "3 V 7.2"]
 theorem
-    mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
+    _root_.Stacks.Module.Flat.mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
     {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
     {f : S}
@@ -345,7 +345,7 @@ section
 namespace Module.Flat
 
 /-- Flatness over a base `R` passes to a quotient by a submodule that vanishes. -/
-public lemma quotient_of_eq_bot {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
+public lemma _root_.Stacks.Module.Flat.quotient_of_eq_bot {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] [Module.Flat R M]
     {p : Submodule S M} (hp : p = ⊥) : Module.Flat R (M ⧸ p) :=
   .of_linearEquiv ((Submodule.quotEquivOfEqBot p hp).restrictScalars R)
@@ -366,7 +366,7 @@ open scoped Pointwise
 
 /-- Regularity of a sequence in a commutative ring is invariant under ring isomorphism. -/
 public lemma isRegular_ringEquiv_congr {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B)
-    (as : List A) : IsRegular A as ↔ IsRegular B (as.map e) :=
+    (as : List A) : RingTheory.Sequence.IsRegular A as ↔ RingTheory.Sequence.IsRegular B (as.map e) :=
   AddEquiv.isRegular_congr (e := e.toAddEquiv) (List.forall₂_map_right_iff.mpr
     (List.forall₂_same.mpr fun r _ x => by simp))
 
@@ -376,8 +376,8 @@ reading of `RingTheory.Sequence.isRegular_cons_iff'`, whose two halves are phras
 `A` and its quotient by the submodule `a • ⊤`. -/
 private lemma isRegular_cons_iff_mem_nonZeroDivisors {A : Type*} [CommRing A] (a : A)
     (as : List A) :
-    IsRegular A (a :: as) ↔ a ∈ nonZeroDivisors A ∧
-      IsRegular (A ⧸ Ideal.span {a}) (as.map (Ideal.Quotient.mk (Ideal.span {a}))) := by
+    RingTheory.Sequence.IsRegular A (a :: as) ↔ a ∈ nonZeroDivisors A ∧
+      RingTheory.Sequence.IsRegular (A ⧸ Ideal.span {a}) (as.map (Ideal.Quotient.mk (Ideal.span {a}))) := by
   rw [isRegular_cons_iff']
   refine and_congr ?_ ?_
   · rw [← isLeftRegular_iff, isLeftRegular_iff_isRegular, isRegular_iff_mem_nonZeroDivisors]
@@ -393,7 +393,7 @@ private lemma isRegular_cons_iff_mem_nonZeroDivisors {A : Type*} [CommRing A] (a
 /-- A commutative ring carrying a regular sequence in one of its quotients is nonzero: `IsRegular`
 demands that the last quotient of the sequence be nonzero. -/
 private lemma nontrivial_of_isRegular_quotient {A : Type*} [CommRing A] {I : Ideal A}
-    {as : List (A ⧸ I)} (h : IsRegular (A ⧸ I) as) : Nontrivial A :=
+    {as : List (A ⧸ I)} (h : RingTheory.Sequence.IsRegular (A ⧸ I) as) : Nontrivial A :=
   have := h.nontrivial
   (Ideal.Quotient.mk_surjective : Function.Surjective (Ideal.Quotient.mk I)).nontrivial
 
@@ -428,11 +428,11 @@ is regular modulo the image of `f` if and only if its image in the fibre of `R �
 regular. This is the identification of the two fibres, `fibreQuotEquiv`, read on sequences. -/
 private lemma isRegular_fibre_quotient_span_singleton_iff {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] (𝔪 : Ideal R) (f : S) (l : List S) :
-    IsRegular ((S ⧸ Ideal.map (algebraMap R S) 𝔪) ⧸
+    RingTheory.Sequence.IsRegular ((S ⧸ Ideal.map (algebraMap R S) 𝔪) ⧸
         Ideal.span {Ideal.Quotient.mk (Ideal.map (algebraMap R S) 𝔪) f})
       ((l.map (Ideal.Quotient.mk (Ideal.map (algebraMap R S) 𝔪))).map (Ideal.Quotient.mk
         (Ideal.span {Ideal.Quotient.mk (Ideal.map (algebraMap R S) 𝔪) f}))) ↔
-      IsRegular ((S ⧸ Ideal.span {f}) ⧸ Ideal.map (algebraMap R (S ⧸ Ideal.span {f})) 𝔪)
+      RingTheory.Sequence.IsRegular ((S ⧸ Ideal.span {f}) ⧸ Ideal.map (algebraMap R (S ⧸ Ideal.span {f})) 𝔪)
         ((l.map (Ideal.Quotient.mk (Ideal.span {f}))).map (Ideal.Quotient.mk
           (Ideal.map (algebraMap R (S ⧸ Ideal.span {f})) 𝔪))) := by
   rw [isRegular_ringEquiv_congr (fibreQuotEquiv 𝔪 f)]
@@ -459,16 +459,16 @@ private lemma flat_quotient_ofList_take_cons {R S : Type*} [CommRing R] [CommRin
     rw [List.take_succ_cons, Ideal.ofList_cons]
     exact .of_linearEquiv e
 
-open Module.Flat in
+open _root_.Module.Flat in
 /-- The induction behind Stacks 00MG, on the length `n` of the sequence: the base ring `R` is
 fixed, the ring `S` is replaced by `S ⧸ (f₁)` at each step, and the inductive step is 00MF. -/
 private theorem key (n : ℕ) :
     ∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
       [Algebra R S] [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S]
       [Module.Flat R S] (fs : List S), fs.length = n →
-      IsRegular (S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))
+      RingTheory.Sequence.IsRegular (S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))
         (fs.map (Ideal.Quotient.mk (Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)))) →
-      IsRegular S fs ∧ ∀ i, Module.Flat R (S ⧸ Ideal.ofList (fs.take i)) := by
+      RingTheory.Sequence.IsRegular S fs ∧ ∀ i, Module.Flat R (S ⧸ Ideal.ofList (fs.take i)) := by
   induction n with
   | zero =>
     intro R S _ _ _ _ _ _ _ _ _ fs hlen _
@@ -480,7 +480,7 @@ private theorem key (n : ℕ) :
     rw [List.map_cons, isRegular_cons_iff_mem_nonZeroDivisors] at hfs
     -- Stacks 00MF: `f` is a nonzerodivisor in `S` and `S ⧸ (f)` is flat over `R`.
     obtain ⟨hfnzd, hflat⟩ :=
-      mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
+      Stacks.Module.Flat.mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
         (S := S) hfs.1
     -- The fibre of `R → S ⧸ (f)` is the fibre of `R → S` modulo the image of `f`.
     have hfib := (isRegular_fibre_quotient_span_singleton_iff
@@ -529,7 +529,7 @@ verbatim, nonvanishing clause included, and the sequence is a `List S`. The fibr
 tag's hypotheses; see the module docstring.",
   ega "0 15.1.16" "c) => a), M = B",
   ega "IV 11.3.8" "(c) ⇒ (a), special case"]
-theorem Module.Flat.isRegular_and_flat_quotient_ofList_take_of_isRegular_maximalIdeal
+theorem _root_.Stacks.Module.Flat.isRegular_and_flat_quotient_ofList_take_of_isRegular_maximalIdeal
     {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
     {fs : List S}
@@ -549,7 +549,7 @@ section
 
 namespace Stacks.Flatness.FreeFromFreeFibre
 
-open IsLocalRing Module.Flat
+open IsLocalRing _root_.Module.Flat
 
 /-- A tuple over a finite index type all of whose entries lie in `I` lies in `I • ⊤`. -/
 private theorem mem_smul_top_of_forall_mem {S ι : Type*} [CommRing S] [Finite ι] {I : Ideal S}
@@ -618,9 +618,9 @@ private theorem injective_linearCombination_of_linearIndependent_mkQ {R S M ι :
     (hx : LinearIndependent (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))
       fun i => (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S M)).mkQ (x i)) :
     Function.Injective (Fintype.linearCombination S x) :=
-  (injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_isNoetherianRing
+  (Stacks.Module.Flat.injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_isNoetherianRing
     (S := S) (N := ι → S) ((Fintype.linearCombination S x).restrictScalars R)
-    (injective_mapQ_restrictScalars_of_forall_mem _ _ fun _ ha =>
+    (Stacks.Module.Flat.injective_mapQ_restrictScalars_of_forall_mem _ _ fun _ ha =>
       mem_smul_top_of_forall_mem fun i => mem_of_linearCombination_mem_smul_top hx ha i)).1
 
 /-- A nonzero module over an `R`-algebra `S` that is `S`-linearly isomorphic to a product of copies
@@ -684,7 +684,7 @@ see the module docstring. -/
 `Module.instQuotientIdealSubmoduleHSMulTop`. The two conclusions are conjoined, in the source's
 order: `M` is free over `S`, `S` is flat over `R`. `IsNoetherianRing R` is unused but is part of
 the tag's hypotheses; see the module docstring.", ega "0 10.1.3" "special case"]
-theorem free_and_flat_of_free_maximalIdeal
+theorem _root_.Stacks.Module.Flat.free_and_flat_of_free_maximalIdeal
     {R S M : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] [Module.Finite S M]
@@ -705,7 +705,7 @@ section
 
 namespace Stacks.Flatness.LocalExactnessCriterion
 
-open CategoryTheory Limits IsLocalRing TensorProduct
+open CategoryTheory Limits IsLocalRing _root_.TensorProduct
 
 /-! ### Reduction modulo an ideal -/
 
@@ -735,7 +735,7 @@ This is 00ME applied to the map `u : N/g(P) → M` induced by `f`, whose reducti
 injective by the hypothesis; `LinearMap.ker_eq_bot_range_liftQ_iff` turns the injectivity of `u`
 into `Ker f = Im g`, and `Submodule.range_liftQ` identifies the two cokernels. -/
 @[ega "0 10.2.4" "b ⇒ a", ega "IV 11.3.7" "(b) ⇒ (a), special case"]
-theorem _root_.Module.Flat.ker_eq_range_and_flat_quotient_range_of_mem_sup_smul_top
+theorem _root_.Stacks.Module.Flat.ker_eq_range_and_flat_quotient_range_of_mem_sup_smul_top
     {R S P N M : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [IsNoetherianRing S]
     [AddCommGroup P] [Module S P]
@@ -840,7 +840,7 @@ which above `e` is automatic. `F_i/𝔪F_i` is the base change
 `(S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R)) ⊗[S] F_i` of `ModuleCat.extendScalars`, applied
 to `C` as a complex, and `Coker(F_1 → F_0)` is `cokernel (C.d 1 0)`. `IsNoetherianRing R` is
 unused but is part of the tag's hypotheses; see the module docstring."]
-theorem Module.Flat.exactAt_and_flat_cokernel_of_exactAt_maximalIdeal
+theorem _root_.Stacks.Module.Flat.exactAt_and_flat_cokernel_of_exactAt_maximalIdeal
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S]
     (C : ChainComplex (ModuleCat.{max w v} S) ℕ) [∀ i, Module.Finite S (C.X i)] (e : ℕ)

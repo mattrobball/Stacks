@@ -33,6 +33,7 @@ The declarations below lie in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -44,22 +45,23 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A section over the terminal chart lies in a quasi-coherent submodule of finite type**: the
 image of the morphism `𝒪_V ⟶ ℋ` it determines, on an algebraic space `V` isomorphic to a
 representable presheaf. -/
 theorem exists_submodule_mem_invIsoChart {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hV : IsAlgebraicSpace B S hS V) {T₀ : BigFppfOver B S hS} (e : V ≅ yoneda.obj T₀)
-    (H : Modules.{u, u} B S hS V hV) [H.IsQuasicoherentOnSite]
+    (H : Modules.{u, u} B S hS V hV) [(IsQuasicoherentOnSite H)]
     (n : H.val.obj (op (invIsoChart B S hS e))) :
-    ∃ N : H.Submodule, N.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ N : H.Submodule, (IsQuasicoherentOnSite N.toSheafOfModules) ∧
       N.toSheafOfModules.IsFiniteType ∧ n ∈ N.obj (op (invIsoChart B S hS e)) := by
   let v := isoChartSectionHom B S hS hV e H n
   have hI := imageSubobject_unit_mem B S hS hV H v
@@ -84,10 +86,10 @@ section of which over an affine chart lies in a quasi-coherent submodule of fini
 colimit of the canonical diagram of its quasi-coherent submodules of finite type. -/
 theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_forall_isAffine
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (H : Modules.{u, u} B S hS X hX) [hH : H.IsQuasicoherentOnSite]
+    (H : Modules.{u, u} B S hS X hX) [hH : (IsQuasicoherentOnSite H)]
     (h : ∀ (W : SmallEtale B S hS X),
-      IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
-      ∀ s : H.val.obj (op W), ∃ K : H.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      ∀ s : H.val.obj (op W), ∃ K : H.Submodule, (IsQuasicoherentOnSite K.toSheafOfModules) ∧
         K.toSheafOfModules.IsFiniteType ∧ s ∈ K.obj (op W)) :
     Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X hX H)) := by
   classical
@@ -104,7 +106,7 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_forall_isAf
   let T : Subobject H := ⨆ G : FiniteTypeQuasicoherentSubobject B S hS X hX H, G.obj
   -- every section over an affine chart lies in the supremum
   have hgen : ∀ (W : SmallEtale B S hS X),
-      IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
       ∀ s : H.val.obj (op W), s ∈ LinearMap.range (T.arrow.val.app (op W)).hom := by
     intro W hW s
     obtain ⟨K, hKq, hKf, hs⟩ := h W hW s
@@ -139,3 +141,4 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_forall_isAf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

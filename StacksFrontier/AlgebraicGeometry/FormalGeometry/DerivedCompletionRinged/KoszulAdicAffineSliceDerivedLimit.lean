@@ -71,7 +71,7 @@ namespace Stacks.KoszulProZero
 section AffineSlice
 
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] {r : ℕ}
-  (ℱ : Y.Modules) [ℱ.IsCoherent] (U : Y.affineOpens) (g : Fin r → Γ(Y, U.val))
+  (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] (U : Y.affineOpens) (g : Fin r → Γ(Y, U.val))
 
 omit [IsLocallyNoetherian Y] in
 /-- The value over a basic open of the slice-global section attached to a section over the
@@ -79,12 +79,12 @@ affine open is the restriction of that section. -/
 theorem basicOpenRestrict_eq_globalSectionVal_globalSectionOfSection
     (h : Γ(Y, U.val)) (a : Γ(Y, U.val)) :
     basicOpenRestrict Y U.val h a =
-      _root_.AlgebraicGeometry.RingedSite.globalSectionVal
-        (_root_.AlgebraicGeometry.RingedSite.globalSectionOfSection
+      AlgebraicGeometry.RingedSite.globalSectionVal
+        (AlgebraicGeometry.RingedSite.globalSectionOfSection
           (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) U.val a)
         (op (Over.mk (homOfLE (Y.basicOpen_le h)))) := by
   refine Eq.trans ?_
-    (_root_.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSection
+    (AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSection
       (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) U.val a
       (op (Over.mk (homOfLE (Y.basicOpen_le h))))).symm
   rfl
@@ -117,9 +117,9 @@ Artin–Rees level `≥ n + i`. -/
 theorem exists_koszulDualSystemOn_over_homologyMap_eq_zero_of_section (n : ℕ) (p : ℤ)
     (hp : p < r) :
     ∃ (m : ℕ) (hnm : n ≤ m), HomologicalComplex.homologyMap
-      ((_root_.AlgebraicGeometry.RingedSite.koszulDualSystemOn
+      ((AlgebraicGeometry.RingedSite.koszulDualSystemOn
           ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over U.val)
-          (fun i => _root_.AlgebraicGeometry.RingedSite.globalSectionOfSection
+          (fun i => AlgebraicGeometry.RingedSite.globalSectionOfSection
             (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) U.val (g i))
           ((SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
               (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O)) U.val).obj
@@ -169,15 +169,15 @@ of the structure sheaf; on the slice they are global, which is the whole point o
 it. -/
 theorem exists_eq_generatedIdealSheaf_overIdeal_affine :
     ∃ (r : ℕ) (g : Fin r → Γ(Y, U.val)),
-      _root_.AlgebraicGeometry.RingedSite.overIdeal
+      overIdeal
           (_root_.Stacks.Algebraization.idealSheafSiteSubmodule ideal) U.val =
-        _root_.AlgebraicGeometry.RingedSite.generatedIdealSheaf
-          (fun i => _root_.AlgebraicGeometry.RingedSite.globalSectionOfSection
+        generatedIdealSheaf
+          (fun i => globalSectionOfSection
             (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) U.val (g i)) := by
   obtain ⟨r, g, _, _, hgen⟩ :=
     _root_.Stacks.Algebraization.exists_eq_idealOfGlobalSections_overIdeal_affine ideal U
   exact ⟨r, g, hgen.trans
-    (_root_.AlgebraicGeometry.RingedSite.generatedIdealSheaf_eq_idealOfGlobalSections _).symm⟩
+    (generatedIdealSheaf_eq_idealOfGlobalSections _).symm⟩
 
 end AffineSliceIdeal
 
@@ -215,21 +215,21 @@ theorem isDerivedLimit_adicReductionTower_completion_over_of_section
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over U).O)))) :
     CategoryTheory.Pretriangulated.IsDerivedLimit
-      (_root_.AlgebraicGeometry.RingedSite.adicReductionTower
+      (AlgebraicGeometry.RingedSite.adicReductionTower
         ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over U)
-        (_root_.AlgebraicGeometry.RingedSite.generatedIdealSheaf
-          (fun i => _root_.AlgebraicGeometry.RingedSite.globalSectionOfSection
+        (AlgebraicGeometry.RingedSite.generatedIdealSheaf
+          (fun i => AlgebraicGeometry.RingedSite.globalSectionOfSection
             (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) U (g i))) K)
-      ((_root_.AlgebraicGeometry.RingedSite.completionFunctor
+      ((AlgebraicGeometry.RingedSite.completionFunctor
         ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over U)
-        (fun i => _root_.AlgebraicGeometry.RingedSite.globalSectionOfSection
+        (fun i => AlgebraicGeometry.RingedSite.globalSectionOfSection
           (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) U (g i))).obj K) := by
-  have hco : _root_.SheafOfModules.IsCoherent
+  have hco : Root.SheafOfModules.IsCoherent
       (show Y.Modules from _root_.SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O))) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit Y
-  exact _root_.AlgebraicGeometry.RingedSite.isDerivedLimit_adicReductionTower_completion
+  exact AlgebraicGeometry.RingedSite.isDerivedLimit_adicReductionTower_completion
     _ _ K fun n p hp =>
       exists_koszulDualSystemOn_over_homologyMap_eq_zero_of_section Y
         (show Y.Modules from _root_.SheafOfModules.unit
@@ -250,22 +250,22 @@ stated at the restricted ideal itself. -/
 theorem exists_isDerivedLimit_adicReductionTower_completion_overIdeal_affine
     (ideal : Y.IdealSheafData) (V : Y.affineOpens) :
     ∃ (r : ℕ) (g : Fin r → Γ(Y, V.val)),
-      _root_.AlgebraicGeometry.RingedSite.overIdeal
+      AlgebraicGeometry.RingedSite.overIdeal
           (_root_.Stacks.Algebraization.idealSheafSiteSubmodule ideal) V.val =
-        _root_.AlgebraicGeometry.RingedSite.generatedIdealSheaf
-          (fun i => _root_.AlgebraicGeometry.RingedSite.globalSectionOfSection
+        AlgebraicGeometry.RingedSite.generatedIdealSheaf
+          (fun i => AlgebraicGeometry.RingedSite.globalSectionOfSection
             (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) V.val (g i)) ∧
       ∀ K : DerivedCategory (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over V.val).O))),
         CategoryTheory.Pretriangulated.IsDerivedLimit
-          (_root_.AlgebraicGeometry.RingedSite.adicReductionTower
+          (AlgebraicGeometry.RingedSite.adicReductionTower
             ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over V.val)
-            (_root_.AlgebraicGeometry.RingedSite.overIdeal
+            (AlgebraicGeometry.RingedSite.overIdeal
               (_root_.Stacks.Algebraization.idealSheafSiteSubmodule ideal) V.val) K)
-          ((_root_.AlgebraicGeometry.RingedSite.completionFunctor
+          ((AlgebraicGeometry.RingedSite.completionFunctor
             ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over V.val)
-            (fun i => _root_.AlgebraicGeometry.RingedSite.globalSectionOfSection
+            (fun i => AlgebraicGeometry.RingedSite.globalSectionOfSection
               (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) V.val (g i))).obj K) := by
   obtain ⟨r, g, hgen⟩ := exists_eq_generatedIdealSheaf_overIdeal_affine Y ideal V
   refine ⟨r, g, hgen, fun K => ?_⟩

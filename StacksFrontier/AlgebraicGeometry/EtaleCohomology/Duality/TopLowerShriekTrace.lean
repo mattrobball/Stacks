@@ -71,13 +71,13 @@ section Construction
 variable {k : Type u} [Field k] (N : ℕ) [NeZero N] (hN : IsUnit (N : k))
   {U S Xbar Z : Scheme.{u}} (q : S ⟶ Spec (.of k)) (f : U ⟶ S) (j : U ⟶ Xbar)
   [IsOpenImmersion j] (fbar : Xbar ⟶ S) (hjf : j ≫ fbar = f) [IsProper fbar]
-  [SmoothOfRelativeDimension 1 fbar] [GeometricallyIrreducible fbar] (i : Z ⟶ Xbar)
+  [SmoothOfRelativeDimension 1 fbar] [AlgebraicGeometry.GeometricallyIrreducible fbar] (i : Z ⟶ Xbar)
   [IsClosedImmersion i] (hij : Set.range j.base = (Set.range i.base)ᶜ) [IsIntegralHom (i ≫ fbar)]
   [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
-  [QuasiCompact f] (jf : CompactificationOf (Over.mk f)) {ζ : k} (hζ : IsPrimitiveRoot ζ N)
+  [QuasiCompact f] (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) {ζ : k} (hζ : IsPrimitiveRoot ζ N)
 
 /-- The compactification `j : U ⟶ X̄` of `f` over `f̄`. -/
-def compactificationOfFactorization : CompactificationOf (Over.mk f) :=
+def compactificationOfFactorization : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   ⟨StructuredArrow.mk (Y := Over.mk fbar) (Over.homMk (U := Over.mk f) j hjf),
     ⟨inferInstanceAs (IsOpenImmersion j), inferInstanceAs (IsProper fbar)⟩⟩
 
@@ -194,7 +194,7 @@ def topLowerShriekTraceOfCompactification :
       𝟭 (EtaleModules.{u, 0} (ZMod N) S) :=
   letI := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
   have hX : IsUnit ((N : ℕ) : Γ(Xbar, ⊤)) := isUnit_natCast_sections k (fbar ≫ q) hN
-  have hY : IsUnit ((N : ℕ) : Γ(pullback fbar fbar, ⊤)) :=
+  have hY : IsUnit ((N : ℕ) : Γ(Limits.pullback fbar fbar, ⊤)) :=
     isUnit_natCast_sections k (pullback.fst fbar fbar ≫ fbar ≫ q) hN
   ((Stacks.ArtinSchreier.etaleModuleForgetZModFullyFaithful S N).whiskeringRight _).preimageIso
     (Functor.isoWhiskerRight
@@ -218,7 +218,7 @@ include k in
 /-- **`R² f_!(f⁻¹ G) ≅ G` for an elementary fibration**, naturally in the sheaf `G`. -/
 theorem nonempty_topLowerShriekTrace (hN : IsUnit (N : k)) {U S : Scheme.{u}}
     (q : S ⟶ Spec (.of k)) (f : U ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
-    [QuasiCompact f] (hf : IsElementaryFibration f) (jf : CompactificationOf (Over.mk f)) :
+    [QuasiCompact f] (hf : AlgebraicGeometry.IsElementaryFibration f) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     Nonempty (etaleModuleInverseImage.{u, 0} (ZMod N) f ⋙ lowerShriekHomology (ZMod N) f jf 2 ≅
       𝟭 (EtaleModules.{u, 0} (ZMod N) S)) := by
   obtain ⟨Xbar, Z, j, fbar, i, hj, hjf, hsm, hproj, hgi, hi, -, hrange, hfin, -, -⟩ :=
@@ -228,7 +228,7 @@ theorem nonempty_topLowerShriekTrace (hN : IsUnit (N : k)) {U S : Scheme.{u}}
   have := hgi
   have := hi
   have := hfin
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
   have : IsSeparated f := by rw [← hjf]; infer_instance
   have : LocallyOfFiniteType f := by
     have : LocallyOfFiniteType j := inferInstance
@@ -245,7 +245,7 @@ quasi-separated `k`-scheme, `k` algebraically closed and `N` invertible in `k`:
 compactification of `f`. -/
 def topLowerShriekTrace (hN : IsUnit (N : k)) {U S : Scheme.{u}} (q : S ⟶ Spec (.of k))
     (f : U ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [QuasiCompact f]
-    (hf : IsElementaryFibration f) (jf : CompactificationOf (Over.mk f)) :
+    (hf : AlgebraicGeometry.IsElementaryFibration f) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     etaleModuleInverseImage.{u, 0} (ZMod N) f ⋙ lowerShriekHomology (ZMod N) f jf 2 ≅
       𝟭 (EtaleModules.{u, 0} (ZMod N) S) :=
   (nonempty_topLowerShriekTrace N hN q f hf jf).some
@@ -262,7 +262,7 @@ fibration `f : U → S` over `S` affine and smooth over `k`, for every compactif
 def RelativeTraceOfElementaryFibration (k : Type u) [Field k] (N : ℕ) [NeZero N] : Prop :=
   IsUnit (N : k) → ∀ (U S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U ⟶ S) (e : ℕ)
     [SmoothOfRelativeDimension e q] [IsAffine S],
-    IsElementaryFibration f → ∀ jf : CompactificationOf (Over.mk f),
+    AlgebraicGeometry.IsElementaryFibration f → ∀ jf : AlgebraicGeometry.CompactificationOf (Over.mk f),
     Nonempty (etaleModuleInverseImage.{u, 0} (ZMod N) f ⋙ DerivedCategory.Plus.singleFunctor _ 0 ⋙
       derivedLowerShriek.{u, 0} f jf (ZMod N) ⋙ DerivedCategory.Plus.homologyFunctor _ 2 ≅
         𝟭 (EtaleModules.{u, 0} (ZMod N) S))
@@ -274,17 +274,17 @@ theorem relativeTraceOfElementaryFibration [IsAlgClosed k] :
   intro hN U S q f e _ _ hf jf
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
   have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : IsNoetherian S := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
   have : QuasiCompact f := by
     obtain ⟨Xbar, Z, j, fbar, i, hj, hjf, hsm, hproj, -, -, -, -, -, -, -⟩ :=
       hf.exists_compactification
     have := hj
     have := hsm
-    have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
+    have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
     have : CompactSpace Xbar := ⟨by
       simpa using QuasiCompact.isCompact_preimage (f := fbar) Set.univ isOpen_univ isCompact_univ⟩
     have : IsLocallyNoetherian Xbar := LocallyOfFiniteType.isLocallyNoetherian fbar
-    have : IsNoetherian Xbar := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian Xbar := ⟨⟩
     have : TopologicalSpace.NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
     rw [← hjf]
     infer_instance

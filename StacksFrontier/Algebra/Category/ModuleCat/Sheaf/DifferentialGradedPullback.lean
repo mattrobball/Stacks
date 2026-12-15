@@ -132,6 +132,7 @@ nothing below needs a heterogeneous equality or a transport along an equality of
 * [Stacks Project, Tag 0FRF](https://stacks.math.columbia.edu/tag/0FRF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -139,6 +140,7 @@ open CategoryTheory
 universe t a m v u a' m' v' u' a'' m'' v'' u''
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -328,33 +330,33 @@ the target. -/
 def postcomp {M : DifferentialGradedModule.{t, a', m'} A'}
     {N N' : DifferentialGradedModule.{t, a, m} A} (θ : SemilinearHom φ M N) (h : N ⟶ N') :
     SemilinearHom φ M N' where
-  app i V := (homSections (h.toHomologicalComplex.f i) (u.op.obj V)).comp (θ.app i V)
+  app i V := (Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) (u.op.obj V)).comp (θ.app i V)
   map_smul i V s x := by
-    change homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V (s • x)) =
+    change Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V (s • x)) =
       (σ.app V).hom s •
-        homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x)
+        Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x)
     rw [θ.map_smul]
     exact homSections_smul _ _ _ _
   naturality i {V W} k x := by
-    change homSections (h.toHomologicalComplex.f i) (u.op.obj W)
+    change Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) (u.op.obj W)
         (θ.app i W ((M.complex.X i).val.map k x)) =
       (N'.complex.X i).val.map (u.op.map k)
-        (homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x))
+        (Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x))
     rw [θ.naturality]
     exact (homSections_naturality (h.toHomologicalComplex.f i) (u.op.map k)
       (θ.app i V x)).symm
   comm_d i V x := by
-    change homSections (h.toHomologicalComplex.f (i + 1)) (u.op.obj V)
+    change Root.SheafOfModules.homSections (h.toHomologicalComplex.f (i + 1)) (u.op.obj V)
         (θ.app (i + 1) V ((M.complex.d i (i + 1)).val.app V x)) =
       (N'.complex.d i (i + 1)).val.app (u.op.obj V)
-        (homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x))
+        (Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x))
     rw [θ.comm_d]
     exact hom_comm_d_app h i (u.op.obj V) (θ.app i V x)
   map_mul n i V x b := by
-    change homSections (h.toHomologicalComplex.f (n + i)) (u.op.obj V)
+    change Root.SheafOfModules.homSections (h.toHomologicalComplex.f (n + i)) (u.op.obj V)
         (θ.app (n + i) V ((M.mul n i).app V x b)) =
       (N'.mul n i).app (u.op.obj V)
-        (homSections (h.toHomologicalComplex.f n) (u.op.obj V) (θ.app n V x)) (φ.app i V b)
+        (Root.SheafOfModules.homSections (h.toHomologicalComplex.f n) (u.op.obj V) (θ.app n V x)) (φ.app i V b)
     rw [θ.map_mul]
     exact h.map_mul n i (u.op.obj V) (θ.app n V x) (φ.app i V b)
 
@@ -364,7 +366,7 @@ theorem postcomp_app {M : DifferentialGradedModule.{t, a', m'} A'}
     {N N' : DifferentialGradedModule.{t, a, m} A} (θ : SemilinearHom φ M N) (h : N ⟶ N')
     (i : ℤ) (V : C'ᵒᵖ) (x : (M.complex.X i).val.obj V) :
     (θ.postcomp h).app i V x =
-      homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x) :=
+      Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) (u.op.obj V) (θ.app i V x) :=
   rfl
 
 /-- Precomposition of a semilinear map with a morphism of right differential graded modules on
@@ -372,7 +374,7 @@ the source. -/
 def precomp {M M' : DifferentialGradedModule.{t, a', m'} A'}
     {N : DifferentialGradedModule.{t, a, m} A} (θ : SemilinearHom φ M' N) (g : M ⟶ M') :
     SemilinearHom φ M N where
-  app i V := (θ.app i V).comp (homSections (g.toHomologicalComplex.f i) V)
+  app i V := (θ.app i V).comp (Root.SheafOfModules.homSections (g.toHomologicalComplex.f i) V)
   map_smul i V s x := by
     have e : (g.toHomologicalComplex.f i).val.app V (s • x) =
         s • (g.toHomologicalComplex.f i).val.app V x := homSections_smul _ _ _ _
@@ -405,7 +407,7 @@ def precomp {M M' : DifferentialGradedModule.{t, a', m'} A'}
 theorem precomp_app {M M' : DifferentialGradedModule.{t, a', m'} A'}
     {N : DifferentialGradedModule.{t, a, m} A} (θ : SemilinearHom φ M' N) (g : M ⟶ M') (i : ℤ)
     (V : C'ᵒᵖ) (x : (M.complex.X i).val.obj V) :
-    (θ.precomp g).app i V x = θ.app i V (homSections (g.toHomologicalComplex.f i) V x) :=
+    (θ.precomp g).app i V x = θ.app i V (Root.SheafOfModules.homSections (g.toHomologicalComplex.f i) V x) :=
   rfl
 
 /-- The composition of a semilinear map along one morphism of ringed sites with a semilinear map
@@ -847,3 +849,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

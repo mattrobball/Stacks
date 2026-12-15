@@ -36,9 +36,10 @@ comparison on presheaves is Yoneda's lemma
 * [Stacks Project, Tag 00YA](https://stacks.math.columbia.edu/tag/00YA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -76,9 +77,10 @@ theorem sheafFiberIsoInverseImage_hom_app_toPresheafFiber_sheafHom (F : Sheaf J 
       p.inverseImage.map
         ((presheafToSheaf J (Type w)).map (shrinkYonedaEquiv.symm z) ≫
           (sheafificationAdjunction J (Type w)).counit.app F) x := by
-  rw [p.sheafFiberIsoInverseImage_hom_app_toPresheafFiber F X x z, p.inverseImage.map_comp]
+  rw [(_root_.Stacks.CategoryTheory.PointOfTopos.sheafFiberIsoInverseImage_hom_app_toPresheafFiber p) F X x z, p.inverseImage.map_comp]
   rfl
 
 end CategoryTheory.PointOfTopos
 
 end
+end Stacks

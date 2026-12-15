@@ -32,7 +32,8 @@ and each statement holds for such modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
 
@@ -91,9 +92,9 @@ def rightDerivedEvaluationIsoOfLqcohSheafFbc (F : fppfModules B S hS 𝒳)
     (hF : lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 F) (x : 𝒳.val.val.obj) (n : ℕ) :
     letI := enoughInjectives_fppfModules B S hS 𝒳
     letI := enoughInjectives_etaleSiteModules B S hS 𝒳
-    ((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids)
+    ((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids)
         (op x)).rightDerived n).obj F ≅
-      ((SheafOfModules.evaluation (etaleSiteRingSheaf B S hS 𝒳.val.val.p
+      ((_root_.SheafOfModules.evaluation (etaleSiteRingSheaf B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids) (op x)).rightDerived n).obj
         ((etaleComparisonPushforward B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids).obj F) :=
   rightDerivedEvaluationIsoOfIsCartesianAlongFlatAffines B S hS 𝒳 F
@@ -132,3 +133,4 @@ theorem nonempty_rightDerived_stackModuleDirectImage_iso_of_lqcohSheafFbc
 end LqcohSheafFbc
 
 end AlgebraicGeometry.Stack
+end Stacks

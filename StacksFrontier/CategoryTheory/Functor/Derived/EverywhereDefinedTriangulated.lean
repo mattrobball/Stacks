@@ -68,12 +68,14 @@ subcategory where `RF` is defined.
   of values and [Tag 05SV](https://stacks.math.columbia.edu/tag/05SV) for everywhere-definedness.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
   CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -94,7 +96,7 @@ restricted along the comparison functor `X/W ⥤ CostructuredArrow L (L(X))` of
 `CategoryTheory.MorphismProperty.underToCostructuredArrow`. -/
 noncomputable def derivedUnitCocone (X : C) :
     Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) :=
-  ((LeftExtension.mk F' α).coconeAt (L.obj X)).whisker (W.underToCostructuredArrow L X)
+  ((Functor.LeftExtension.mk F' α).coconeAt (L.obj X)).whisker ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X))
 
 /-- The vertex of `CategoryTheory.Functor.derivedUnitCocone` at `X` is `F'(L(X))`. -/
 @[simp]
@@ -107,7 +109,7 @@ lemma derivedUnitCocone_pt (X : C) :
 @[simp]
 lemma derivedUnitCocone_ι_app (X : C) (s : W.Under ⊤ X) :
     (derivedUnitCocone F W L F' α X).ι.app s
-      = α.app s.right ≫ F'.map (W.underIso L X s).inv :=
+      = α.app s.right ≫ F'.map ((CategoryTheory.MorphismProperty.underIso W L X s)).inv :=
   rfl
 
 /-- **The comparison cocone is a colimit cocone**, as soon as the right derived functor is
@@ -116,9 +118,9 @@ Deligne's index category to the Kan-extension index category is final. -/
 noncomputable def isColimitDerivedUnitCocone [W.HasLeftCalculusOfFractions]
     [F.HasPointwiseRightDerivedFunctor W] [F'.IsRightDerivedFunctor α W] (X : C) :
     IsColimit (derivedUnitCocone F W L F' α X) :=
-  letI := W.final_underToCostructuredArrow L X
-  (Functor.Final.isColimitWhiskerEquiv (W.underToCostructuredArrow L X)
-      ((LeftExtension.mk F' α).coconeAt (L.obj X))).symm
+  letI := (CategoryTheory.MorphismProperty.final_underToCostructuredArrow W L X)
+  (Functor.Final.isColimitWhiskerEquiv ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X))
+      ((Functor.LeftExtension.mk F' α).coconeAt (L.obj X))).symm
     (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor F' α W (L.obj X))
 
 /-- A colimit cocone on the ind-object of Tag 05S9 is a value of the right derived functor as
@@ -126,18 +128,18 @@ soon as that ind-object is essentially constant: any two colimit cocones are can
 isomorphic, and the essential-constancy data transports. -/
 theorem isRightDerivedValueAt_of_isColimit (X : C)
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (h : ∃ c', F.IsRightDerivedValueAt W X c') (hc : IsColimit c) :
-    F.IsRightDerivedValueAt W X c := by
+    (h : ∃ c', (IsRightDerivedValueAt F W X c')) (hc : IsColimit c) :
+    (IsRightDerivedValueAt F W X c) := by
   rw [Functor.isRightDerivedValueAt_iff]
   exact EssentiallyConstantInd.IsEssentiallyConstantInd.exists_retraction_of_isColimit
-    ((F.exists_isRightDerivedValueAt_iff W X).1 h) hc
+    (((exists_isRightDerivedValueAt_iff F W X)).1 h) hc
 
 /-- **The comparison cocone is a value of the right derived functor** at `X` in the sense of
 Tag 05S9, as soon as the right derived functor is everywhere defined. -/
 theorem isRightDerivedValueAt_derivedUnitCocone [W.HasLeftCalculusOfFractions]
-    [F'.IsRightDerivedFunctor α W] (h : F.IsRightDerivable W) (X : C) :
-    F.IsRightDerivedValueAt W X (derivedUnitCocone F W L F' α X) :=
-  have := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable W h
+    [F'.IsRightDerivedFunctor α W] (h : (IsRightDerivable F W)) (X : C) :
+    (IsRightDerivedValueAt F W X (derivedUnitCocone F W L F' α X)) :=
+  have := (hasPointwiseRightDerivedFunctor_of_isRightDerivable F W h)
   isRightDerivedValueAt_of_isColimit F W X (h X) (isColimitDerivedUnitCocone F W L F' α X)
 
 /-- The two halves of the isomorphism attached to a morphism of `W` cancel after `F'`: this is
@@ -243,7 +245,7 @@ omit [HasZeroObject C] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additi
 condition MS2 completes `φ` and `a` to a square over a morphism of `W` out of `X⟦1⟧`, and
 stability of `W` under the shift turns that into a morphism of `W` out of `X`. -/
 lemma exists_shifted_sq (W : MorphismProperty C) [W.IsCompatibleWithShift ℤ]
-    (hW : W.IsSaturated) {Z X R : C} (φ : Z ⟶ X⟦(1 : ℤ)⟧) (a : Z ⟶ R) (ha : W a) :
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) {Z X R : C} (φ : Z ⟶ X⟦(1 : ℤ)⟧) (a : Z ⟶ R) (ha : W a) :
     ∃ (S : C) (b : X ⟶ S) (_ : W b) (h' : R ⟶ S⟦(1 : ℤ)⟧), φ ≫ b⟦(1 : ℤ)⟧' = a ≫ h' := by
   have := hW.hasLeftCalculusOfFractions
   have := hW.isMultiplicative
@@ -278,15 +280,15 @@ theorem isTriangulated_comp_of_isRightDerivable
     (W : MorphismProperty C) [W.IsCompatibleWithTriangulation]
     (L : C ⥤ D) [L.IsLocalization W] [L.CommShift ℤ] [L.IsTriangulated]
     (F' : D ⥤ H) [F'.CommShift ℤ] (α : F ⟶ L ⋙ F') [NatTrans.CommShift α ℤ]
-    [F'.IsRightDerivedFunctor α W] (hW : W.IsSaturated)
-    (h : F.IsRightDerivable W) : (L ⋙ F').IsTriangulated := by
+    [F'.IsRightDerivedFunctor α W] (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (h : (IsRightDerivable F W)) : (L ⋙ F').IsTriangulated := by
   have := hW.hasLeftCalculusOfFractions
-  have := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable W h
+  have := (hasPointwiseRightDerivedFunctor_of_isRightDerivable F W h)
   constructor
   intro T hT
   obtain ⟨u, v, w, hdist, hu, hv, hw⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished W hW
-        T hT).1.2.2.2
+    ((exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F W hW
+        T hT)).1.2.2.2
       (derivedUnitCocone F W L F' α T.obj₁)
       (isRightDerivedValueAt_derivedUnitCocone F W L F' α h T.obj₁)
       (derivedUnitCocone F W L F' α T.obj₂)
@@ -323,7 +325,7 @@ theorem isTriangulated_of_isRightDerivable
     (W : MorphismProperty C) [W.IsCompatibleWithTriangulation]
     (L : C ⥤ D) [L.IsLocalization W] [L.CommShift ℤ] [L.IsTriangulated]
     (F' : D ⥤ H) [F'.CommShift ℤ] (α : F ⟶ L ⋙ F') [NatTrans.CommShift α ℤ]
-    [F'.IsRightDerivedFunctor α W] (hW : W.IsSaturated) (h : F.IsRightDerivable W) :
+    [F'.IsRightDerivedFunctor α W] (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (h : (IsRightDerivable F W)) :
     F'.IsTriangulated :=
   have := hW.hasLeftCalculusOfFractions
   have := Localization.essSurj_mapArrow L W
@@ -335,3 +337,4 @@ end Exact
 end CategoryTheory.Functor
 
 end
+end Stacks

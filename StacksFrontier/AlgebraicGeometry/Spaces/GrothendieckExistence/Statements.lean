@@ -37,34 +37,36 @@ pullback of functions `A ⟶ Γ(X, 𝒪_X)`, and the infinitesimal neighbourhood
   `AlgebraicGeometry.Space.HasProperTowerAlgebraization`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Situation
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- An algebraic space locally of finite type over a locally Noetherian object of the site is
 étale-locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_schemeSpace
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V)
     (hf : IsLocallyOfFiniteType B S hS f.hom) :
     HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
   hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property
     (isAlgebraicSpace_yoneda B S hS V) f.hom hf
     (hasEtaleLocalProperty_isLocallyNoetherian_yoneda inferInstance)
@@ -76,7 +78,7 @@ abbrev completionFunctorOver {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace
     CoherentModules.{u, u} B S hS X.obj X.property ⥤
       CoherentAdicSystems B S hS X.obj X.property (idealKernel (pullbackRingHom B V f) I) :=
   haveI : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_schemeSpace V f hf⟩
   completionFunctor B S hS X.obj X.property (idealKernel (pullbackRingHom B V f) I)
     (isQuasicoherentOnSite_idealKernel (pullbackRingHom B V f) I)
@@ -89,7 +91,7 @@ abbrev completionFunctorProperOverBase {X : AlgebraicSpaces B S hS} (f : X ⟶ s
       CoherentAdicSystemsProperOver B S hS X.property (schemeSpace V).property f.hom hf
         (idealKernel (pullbackRingHom B V f) I) :=
   haveI : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_schemeSpace V f hf⟩
   completionFunctorProperOver B S hS X.obj (schemeSpace V).obj X.property (schemeSpace
       V).property f.hom hf
@@ -137,7 +139,7 @@ def CompletionEssImageOfAnnihilated {X : AlgebraicSpaces B S hS} (f : X ⟶ sche
     ∀ (𝓚 : (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule),
-      𝓚.toSheafOfModules.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite 𝓚.toSheafOfModules) →
     ∀ E : CoherentAdicSystemsProperOver B S hS X.property (schemeSpace V).property f.hom hft.1
         (idealKernel (pullbackRingHom B V f) I),
       (∀ e : ℕ, 0 < e →
@@ -189,7 +191,7 @@ end Situation
 
 section Noetherian
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 08BB, existence.** Let `X` be a Noetherian algebraic space, `𝓘 ⊆ 𝒪_X` a
 quasi-coherent sheaf of ideals, `G` a coherent `𝒪_X`-module, `E` an object of `Coh(X, 𝓘)` and
@@ -202,9 +204,9 @@ def CompletionAlgebraizationExists (X : AlgebraicSpaces B S hS) : Prop :=
     ∀ (𝓘 : (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule)
-      (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+      (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
       [Fact (HasEtaleLocalProperty B S hS X.obj
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
       (G : CoherentModules.{u, u} B S hS X.obj X.property) (E : CoherentAdicSystems B S hS X.obj
           X.property 𝓘)
       (α : E ⟶ (completionFunctor B S hS X.obj X.property 𝓘 hI).obj G),
@@ -229,18 +231,18 @@ def CompletionDirectImageComparisonExists {X Y : AlgebraicSpaces B S hS} (f : X 
     ∀ (𝓙 𝓚 : (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
-      (hJ : 𝓙.toSheafOfModules.IsQuasicoherentOnSite)
-      (_hK : 𝓚.toSheafOfModules.IsQuasicoherentOnSite),
+      (hJ : (SheafOfModules.IsQuasicoherentOnSite 𝓙.toSheafOfModules))
+      (_hK : (SheafOfModules.IsQuasicoherentOnSite 𝓚.toSheafOfModules)),
       IsIso (pullback.snd f.hom (idealComplementι B S hS Y 𝓚).hom) →
     ∀ (𝓘 : (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule)
-      (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite),
+      (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)),
       IdealPowerMultipleCompatible B S hS (modulePullback B S hS f) 𝓙 𝓘 →
     ∀ [Fact (HasEtaleLocalProperty B S hS X.obj
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
       [Fact (HasEtaleLocalProperty B S hS Y.obj
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
       (G : CoherentAdicSystems B S hS Y.obj Y.property 𝓙) (F : CoherentModules.{u, u} B S hS X.obj
           X.property),
       (G.obj ⋙ modulePullback B S hS f ≅
@@ -257,3 +259,4 @@ end Noetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,6 +61,7 @@ The coefficient field is `ULift ℚ`, so that the witness is produced in any req
 * [Stacks Project, Tag 07QW](https://stacks.math.columbia.edu/tag/07QW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -74,6 +75,7 @@ theorem Polynomial.liesOver_comap_evalRingHom {A : Type*} [CommRing A] (a : A) (
   simp [Ideal.mem_comap, Polynomial.algebraMap_eq]
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R] (p q : Ideal R) [p.IsPrime] [q.IsPrime]
 
@@ -90,6 +92,7 @@ theorem disjoint_inf_primeCompl_right :
 end Ideal
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -106,7 +109,7 @@ theorem under_le_or_under_le_of_inf_primeCompl (p q : Ideal R) [p.IsPrime] [q.Is
     simpa only [Submonoid.mem_inf, Ideal.mem_primeCompl_iff, Set.mem_union,
       SetLike.mem_coe, not_or] using h
   exact Set.disjoint_left.mp
-    ((isPrime_iff_isPrime_disjoint
+    ((_root_.IsLocalization.isPrime_iff_isPrime_disjoint
       (p.primeCompl ⊓ q.primeCompl) S J).mp inferInstance).2 hxS hx
 
 /-- In a semilocalization at two incomparable primes, each of the two becomes maximal. -/
@@ -115,7 +118,7 @@ theorem isMaximal_map_of_inf_primeCompl (p q : Ideal R) [p.IsPrime] [q.IsPrime]
     (p.map (algebraMap R S)).IsMaximal := by
   have hdis := Ideal.disjoint_inf_primeCompl_left p q
   have hpS : (p.map (algebraMap R S)).IsPrime :=
-    isPrime_of_isPrime_disjoint (p.primeCompl ⊓ q.primeCompl) S p inferInstance hdis
+    _root_.IsLocalization.isPrime_of_isPrime_disjoint (p.primeCompl ⊓ q.primeCompl) S p inferInstance hdis
   obtain ⟨m, hm, hpm⟩ := Ideal.exists_le_maximal _ hpS.ne_top
   have := hm
   have hpunder : p ≤ m.under R := Ideal.map_le_iff_le_comap.mp hpm
@@ -123,7 +126,7 @@ theorem isMaximal_map_of_inf_primeCompl (p q : Ideal R) [p.IsPrime] [q.IsPrime]
     (under_le_or_under_le_of_inf_primeCompl p q m).resolve_right
       fun h => hpq (hpunder.trans h)
   have heq : p.map (algebraMap R S) = m := by
-    rw [← map_under (p.primeCompl ⊓ q.primeCompl) S m]
+    rw [← _root_.IsLocalization.map_under (p.primeCompl ⊓ q.primeCompl) S m]
     exact congrArg (Ideal.map (algebraMap R S)) (le_antisymm hpunder hmunder)
   exact heq.symm ▸ hm
 
@@ -139,10 +142,10 @@ theorem map_mem_jacobson_bot_of_inf_primeCompl (p q : Ideal R) [p.IsPrime] [q.Is
   have hmem (r : Ideal R) [r.IsPrime]
       (hrdis : Disjoint ((p.primeCompl ⊓ q.primeCompl : Submonoid R) : Set R) (r : Set R))
       (hr : m.under R ≤ r) (hfr : f ∈ r) : algebraMap R S f ∈ m := by
-    have hprime := isPrime_of_isPrime_disjoint
+    have hprime := _root_.IsLocalization.isPrime_of_isPrime_disjoint
       (p.primeCompl ⊓ q.primeCompl) S r inferInstance hrdis
     have heq := hm.eq_of_le hprime.ne_top (by
-      rw [← map_under (p.primeCompl ⊓ q.primeCompl) S m]
+      rw [← _root_.IsLocalization.map_under (p.primeCompl ⊓ q.primeCompl) S m]
       exact Ideal.map_mono hr)
     rw [heq]
     exact Ideal.mem_map_of_mem _ hfr
@@ -164,9 +167,9 @@ theorem exists_maximalSpectrum_height_eq_of_away_of_inf_primeCompl
   let rA := r.map (algebraMap R A)
   have hrdis : Disjoint (M : Set R) (r : Set R) :=
     Set.disjoint_left.mpr fun _ hx hr => hx.1 (hrp hr)
-  have : rA.IsPrime := isPrime_of_isPrime_disjoint M A r inferInstance hrdis
+  have : rA.IsPrime := _root_.IsLocalization.isPrime_of_isPrime_disjoint M A r inferInstance hrdis
   have hrunder : rA.under R = r :=
-    under_map_of_isPrime_disjoint M A inferInstance hrdis
+    _root_.IsLocalization.under_map_of_isPrime_disjoint M A inferInstance hrdis
   have hfA : algebraMap R A f ∉ rA := by
     change f ∉ rA.under R
     rwa [hrunder]
@@ -176,7 +179,7 @@ theorem exists_maximalSpectrum_height_eq_of_away_of_inf_primeCompl
     exact hfA ((inferInstance : rA.IsPrime).mem_of_pow_mem n hn)
   let rB := rA.map (algebraMap A B)
   have : rB.IsPrime :=
-    isPrime_of_isPrime_disjoint (.powers (algebraMap R A f)) B rA inferInstance hrAdis
+    _root_.IsLocalization.isPrime_of_isPrime_disjoint (.powers (algebraMap R A f)) B rA inferInstance hrAdis
   obtain ⟨m, hm, hrm⟩ := Ideal.exists_le_maximal rB (Ideal.IsPrime.ne_top inferInstance)
   have := hm
   let J := (m.under A).under R
@@ -186,7 +189,7 @@ theorem exists_maximalSpectrum_height_eq_of_away_of_inf_primeCompl
   have hJp : J ≤ p := (under_le_or_under_le_of_inf_primeCompl p q (m.under A)).resolve_right
     fun h => hrq (hrJ.trans h)
   have hfJ : f ∉ J := fun h => Set.disjoint_left.mp
-    ((isPrime_iff_isPrime_disjoint (.powers (algebraMap R A f)) B m).mp inferInstance).2
+    ((_root_.IsLocalization.isPrime_iff_isPrime_disjoint (.powers (algebraMap R A f)) B m).mp inferInstance).2
     (Submonoid.mem_powers (algebraMap R A f)) h
   have hJlt : J < p := hJp.lt_of_ne fun h => hfJ (h ▸ hfp)
   have hrJeq : r = J := by
@@ -197,16 +200,16 @@ theorem exists_maximalSpectrum_height_eq_of_away_of_inf_primeCompl
     rw [hheight] at h₂
     exact (not_lt_of_ge h₁) h₂
   have hrAm : rA = m.under A := by
-    rw [← map_under M A (m.under A)]
+    rw [← _root_.IsLocalization.map_under M A (m.under A)]
     change r.map (algebraMap R A) = J.map (algebraMap R A)
     rw [hrJeq]
   have hrBm : rB = m := by
     change rA.map (algebraMap A B) = m
-    rw [hrAm, map_under (.powers (algebraMap R A f)) B]
+    rw [hrAm, _root_.IsLocalization.map_under (.powers (algebraMap R A f)) B]
   refine ⟨⟨m, hm⟩, ?_⟩
   change m.height = r.height
-  rw [← hrBm, height_map_of_disjoint (.powers (algebraMap R A f)) rA hrAdis,
-    height_map_of_disjoint M r hrdis]
+  rw [← hrBm, _root_.IsLocalization.height_map_of_disjoint (.powers (algebraMap R A f)) rA hrAdis,
+    _root_.IsLocalization.height_map_of_disjoint M r hrdis]
 
 end IsLocalization
 
@@ -354,3 +357,4 @@ theorem exists_isJacobsonRing_isUniversallyCatenary_localization_ringKrullDim_on
     by rw [IsLocalization.AtPrime.ringKrullDim_eq_height m₂.asIdeal, hm₂, hqA]; rfl⟩
 
 end
+end Stacks

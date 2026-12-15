@@ -30,13 +30,15 @@ homotopy category and about localizers, and they are the common input of every c
 derived tensor product, whichever model of `D(R)` that construction goes on to use.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory Functor
+open _root_.CategoryTheory Limits MonoidalCategory Functor
 
 universe u v w
 
 namespace CochainComplex.KFlatHomotopyTensor
+open scoped _root_.CochainComplex
 
 /-- Cochain complexes of `R`-modules indexed by `ℤ`. -/
 public abbrev C (R : Type u) [CommRing R] := CochainComplex (ModuleCat.{u} R) ℤ
@@ -137,7 +139,7 @@ public lemma kFlatLocalizer_isLocalizedEquivalence {R : Type u} [CommRing R] :
   let W := HomotopyCategory.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)
   let : P.IsTriangulated := kFlatObjects_isTriangulated
   let H := HomotopyCategory.homologyFunctor (ModuleCat.{u} R) (ComplexShape.up ℤ) 0
-  have hW : W.IsSaturated ∧ W.IsCompatibleWithTriangulation := by
+  have hW : (CategoryTheory.MorphismProperty.IsSaturated W) ∧ W.IsCompatibleWithTriangulation := by
     have hS : ∀ ⦃X Y : KC R⦄ (f : X ⟶ Y),
         W f ↔ ∀ i : ℤ, IsIso (H.map (f⟦i⟧')) := by
       intro X Y f
@@ -148,8 +150,8 @@ public lemma kFlatLocalizer_isLocalizedEquivalence {R : Type u} [CommRing R] :
     exact CategoryTheory.Functor.isSaturated_and_isCompatibleWithTriangulation H W hS
   let : W.IsCompatibleWithTriangulation := hW.2
   have h :=
-    P.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence W
-      hW.1
+    (CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence P W
+      hW.1)
   have hres : ({ functor := P.ι, map := le_rfl } :
       CategoryTheory.LocalizerMorphism (W.inverseImage P.ι) W).HasLeftResolutions :=
     kFlatLocalizer_hasLeftResolutions
@@ -314,3 +316,4 @@ public lemma homotopyTensorBraiding_app {R : Type u} [CommRing R]
 end CochainComplex.KFlatHomotopyTensor
 
 end
+end Stacks

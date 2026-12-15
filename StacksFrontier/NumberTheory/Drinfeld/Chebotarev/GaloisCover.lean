@@ -31,17 +31,19 @@ subfield of `Γ(Y, 𝒪_Y)` of roots of `a ^ #K = a`, so the second factors thro
 * `AlgebraicGeometry.exists_algHom_eq_iterateFrobenius`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.PreGaloisCategory Limits
+open _root_.CategoryTheory _root_.CategoryTheory.PreGaloisCategory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Cover
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {base : GeometricPoint X}
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {base : GeometricPoint X}
 
 /-- **The Galois cover of an open normal subgroup of `π₁`.** For an open normal subgroup `U` of
 `π₁(X, base)` there is a connected Galois finite étale cover `Z` of `X` and a point `z₀` of its
@@ -108,7 +110,7 @@ theorem exists_galoisCover_stabilizer_eq (U : Subgroup (EtaleFundamentalGroup X 
     exact ⟨σ, hinj (by rw [hequiv, hz, hσ])⟩
   have hgal : PreGaloisCategory.IsGalois Z := by
     have := hconn
-    refine PreGaloisCategory.isGalois_of_stabilizer_conj_mem F Z z htransZ fun g h hg => ?_
+    refine CategoryTheory.PreGaloisCategory.isGalois_of_stabilizer_conj_mem F Z z htransZ fun g h hg => ?_
     rw [hstabZ] at hg ⊢
     rw [map_mul, map_mul, map_inv]
     simpa [mul_assoc] using hUn.conj_mem _ hg (e h)⁻¹
@@ -127,28 +129,28 @@ Spec K` make a connected reduced scheme `Y` proper over a finite extension `K` o
 Then every endomorphism `σ` of `Y` over `k` satisfies `σ ≫ r = r ≫ Spec θ` for a `k`-algebra
 endomorphism `θ` of `K`. -/
 theorem exists_algHom_comp_specMap {k K : Type u} [Field k] [Field K] [Finite K] [Algebra k K]
-    {Y : Scheme.{u}} [ConnectedSpace Y] [IsReduced Y] (r : Y ⟶ Spec (.of K))
-    [IsProper (r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)))] (σ : Y ⟶ Y)
-    (hσ : σ ≫ r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) =
-      r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-    ∃ θ : K →ₐ[k] K, σ ≫ r = r ≫ Spec.map (CommRingCat.ofHom θ.toRingHom) := by
+    {Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y] [AlgebraicGeometry.IsReduced Y] (r : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.IsProper (r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))] (σ : Y ⟶ Y)
+    (hσ : σ ≫ r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) =
+      r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    ∃ θ : K →ₐ[k] K, σ ≫ r = r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ.toRingHom) := by
   let := Fintype.ofFinite K
-  set q := r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K))
+  set q := r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let : Field Γ(Y, ⊤) :=
     open Stacks.AlgebraicGeometry.ProperSectionsGeom in
     (isField_globalSections_of_connectedSpace_of_isReduced k q).toField
-  have hfac : ∀ t : Y ⟶ Spec (.of K),
-      Y.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of K)).inv ≫ t.appTop) = t := fun t => by
-    rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-      toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
-  set P := (Scheme.ΓSpecIso (.of K)).inv ≫ r.appTop
-  set P' := (Scheme.ΓSpecIso (.of K)).inv ≫ (σ ≫ r).appTop
-  have halg : ∀ t : Y ⟶ Spec (.of K), CommRingCat.ofHom (algebraMap k K) ≫
-      (Scheme.ΓSpecIso (.of K)).inv ≫ t.appTop =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ (t ≫ Spec.map (CommRingCat.ofHom (algebraMap k K))).appTop :=
+  have hfac : ∀ t : Y ⟶ AlgebraicGeometry.Spec (.of K),
+      Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ t.appTop) = t := fun t => by
+    rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+      AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  set P := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ r.appTop
+  set P' := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (σ ≫ r).appTop
+  have halg : ∀ t : Y ⟶ AlgebraicGeometry.Spec (.of K), CommRingCat.ofHom (algebraMap k K) ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ t.appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (t ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))).appTop :=
     fun t => by
-      rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-        Scheme.Hom.comp_appTop]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+        AlgebraicGeometry.Scheme.Hom.comp_appTop]
   have hPP :
       CommRingCat.ofHom (algebraMap k K) ≫ P' = CommRingCat.ofHom (algebraMap k K) ≫ P := by
     rw [halg, halg, Category.assoc, hσ]
@@ -167,8 +169,8 @@ theorem exists_algHom_comp_specMap {k K : Type u} [Field k] [Field K] [Finite K]
     ext b
     exact (hθ₀ b).symm
   conv_lhs => rw [← hfac (σ ≫ r)]
-  change Y.toSpecΓ ≫ Spec.map P' = _
-  rw [hP', Spec.map_comp, ← Category.assoc, hfac r]
+  change Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map P' = _
+  rw [hP', AlgebraicGeometry.Spec.map_comp, ← Category.assoc, hfac r]
 
 /-- **A `k`-endomorphism of a finite extension of a finite field is a power of the Frobenius**
 `a ↦ a ^ q ^ c` with `c ≥ 1`, `q = #k = p ^ e`. -/
@@ -197,3 +199,4 @@ end ConstantField
 end AlgebraicGeometry
 
 end
+end Stacks

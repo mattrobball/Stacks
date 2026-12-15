@@ -72,7 +72,7 @@ instance fieldChowSituation_jacobsonSpace (k : Type u) [Field k] :
 For an integral scheme `X` locally of finite type over a field `k` of topological Krull dimension
 `n`, the relative dimension of the structure morphism at the generic point of `X` is `n`. -/
 theorem relativeDimension_fieldChowSituation_genericPoint {X : Scheme.{u}}
-    (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [IsIntegral X] {n : ℕ}
+    (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℕ}
     (hdim : topologicalKrullDim X = (n : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint X) = (n : ℤ) := by
   have hgen : IsGenericPoint (genericPoint X) (Set.univ : Set X) :=
@@ -93,7 +93,7 @@ theorem relativeDimension_fieldChowSituation_genericPoint {X : Scheme.{u}}
 an integral scheme `X` locally of finite type over a field `k` with `dim(X) = n`, the
 delta-dimension of `X` over `Stacks.Chow.fieldChowSituation k` is `n`. -/
 theorem schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq {X : Scheme.{u}}
-    (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [IsIntegral X] {n : ℕ}
+    (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℕ}
     (hdim : topologicalKrullDim X = (n : WithBot ℕ∞)) :
     schemeDeltaDimension (fieldChowSituation k) p = ((n : ℤ) : EInt) := by
   rw [schemeDeltaDimension_eq_genericPoint,
@@ -104,27 +104,27 @@ theorem schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq {X 
 /-- The structure morphism of the projective line, presented as a morphism to the base scheme of
 `Stacks.Chow.fieldChowSituation k`. -/
 def projectiveLineOverField (k : Type u) [Field k] :
-    projectiveLine k ⟶ (fieldChowSituation k).S :=
-  projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)
+    AlgebraicGeometry.projectiveLine k ⟶ (fieldChowSituation k).S :=
+  AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)
 
 /-- The projective line over a field `k` is locally of finite type over the base scheme of
 `Stacks.Chow.fieldChowSituation k`. -/
 instance projectiveLineOverField_locallyOfFiniteType (k : Type u) [Field k] :
     LocallyOfFiniteType (projectiveLineOverField k) :=
-  projectiveLine_locallyOfFiniteType_inst k
+  AlgebraicGeometry.projectiveLine_locallyOfFiniteType_inst k
 
 /-- The projective line over a field `k` is proper over the base scheme of
 `Stacks.Chow.fieldChowSituation k`. -/
 instance projectiveLineOverField_isProper (k : Type u) [Field k] :
     IsProper (projectiveLineOverField k) :=
-  projectiveLine_isProper_inst k
+  AlgebraicGeometry.projectiveLine_isProper_inst k
 
 /-- The residue degrees of the structure morphism of the projective line do not depend on which
 of the two spellings of its target is used. -/
 @[simp]
-theorem projectiveLineOverField_residueDegree (k : Type u) [Field k] (x : projectiveLine k) :
+theorem projectiveLineOverField_residueDegree (k : Type u) [Field k] (x : AlgebraicGeometry.projectiveLine k) :
     (projectiveLineOverField k).residueDegree x =
-      (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)).residueDegree x :=
+      (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)).residueDegree x :=
   rfl
 
 /-- **The projective line has delta-dimension one.** The projective line over a field `k` has
@@ -132,7 +132,7 @@ delta-dimension `1` over `Stacks.Chow.fieldChowSituation k`. -/
 theorem schemeDeltaDimension_projectiveLine (k : Type u) [Field k] :
     schemeDeltaDimension (fieldChowSituation k) (projectiveLineOverField k) = ((1 : ℤ) : EInt) :=
   schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq (n := 1)
-    (projectiveLineOverField k) (by rw [topologicalKrullDim_projectiveLine]; rfl)
+    (projectiveLineOverField k) (by rw [AlgebraicGeometry.topologicalKrullDim_projectiveLine]; rfl)
 
 end Stacks.Chow
 

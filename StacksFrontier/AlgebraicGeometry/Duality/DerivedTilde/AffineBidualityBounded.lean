@@ -207,9 +207,9 @@ theorem bijective_derivedSheafHom_map_derivedTilde (ω L W : DerivedCategory (Mo
         (tilde.functor R).mapDerivedCategory.obj L =>
       ((derivedSheafHom (Spec R).sheaf).map g.op).app
         ((tilde.functor R).mapDerivedCategory.obj ω)) := by
-  let hff := StandardModel.mapDerivedCategoryFullyFaithful R
-  let θL := affinePseudoCoherentDerivedSheafHomIso R L ω hL hω
-  let θW := affinePseudoCoherentDerivedSheafHomIso R W ω hW hω
+  let hff := AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful R
+  let θL := AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso R L ω hL hω
+  let θW := AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso R W ω hW hω
   rw [← Function.Bijective.of_comp_iff _ (hff.map_bijective W L)]
   have hfun : ((fun g : (tilde.functor R).mapDerivedCategory.obj W ⟶
         (tilde.functor R).mapDerivedCategory.obj L =>
@@ -221,7 +221,7 @@ theorem bijective_derivedSheafHom_map_derivedTilde (ω L W : DerivedCategory (Mo
           (StacksDraft.DerivedHom.derivedHomAdjunction (R := (R : Type u))).hom.map
             (show (op L, ω) ⟶ (op W, ω) from (g.op, 𝟙 ω))) :=
     funext fun g =>
-      (Iso.eq_comp_inv _).2 (affinePseudoCoherentDerivedSheafHomIso_natural_left R hL hW hω g)
+      (Iso.eq_comp_inv _).2 (AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso_natural_left R hL hW hω g)
   rw [hfun]
   refine Function.Bijective.comp ?_ ((hff.map_bijective _ _).comp hbij)
   exact (bijective_comp_hom θW.symm).comp (bijective_hom_comp θL)
@@ -237,7 +237,7 @@ theorem isIso_derivedBiduality_derivedTilde_of_bounded
       ((tilde.functor R).mapDerivedCategory.obj L)) := by
   let d₀ := StacksDraft.DerivedHom.derivedHomAdjunction (R := (R : Type u))
   let tl := (tilde.functor R).mapDerivedCategory
-  let hff := StandardModel.mapDerivedCategoryFullyFaithful R
+  let hff := AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful R
   obtain ⟨a, b, hamp⟩ := hω.finiteInjectiveDimension
   have hωge : ω.IsGE a := by
     obtain ⟨I, _, -, -, ⟨e⟩⟩ := hamp
@@ -250,7 +250,7 @@ theorem isIso_derivedBiduality_derivedTilde_of_bounded
       Y 0 (R : Type u)).2.1).2 ⟨⟨n, fun i hi => DerivedCategory.isZero_of_isLE Y n i hi⟩, hYf⟩
   let θ := fun (Y : DerivedCategory (ModuleCat.{u} R))
       (hY : StacksDraft.PseudoCoherence.IsPseudoCoherent Y) =>
-    affinePseudoCoherentDerivedSheafHomIso R Y ω hY hωplus
+    AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso R Y ω hY hωplus
   let P₁ := d₀.hom.obj (op L, ω)
   have hP₁le : P₁.IsLE (b - m) :=
     StacksDraft.DerivedHom.derivedHom_isLE_of_isGE_of_injectiveAmplitude d₀ L ω m a b hLge hamp

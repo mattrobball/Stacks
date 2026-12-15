@@ -118,13 +118,15 @@ about `Spec R`.
 * [Stacks Project, Tag 0A1W](https://stacks.math.columbia.edu/tag/0A1W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Faithfulness, and the reduction to essential surjectivity -/
 
@@ -135,12 +137,12 @@ variable {k k' : Type u} [Field k] [Field k'] [Algebra k k']
 /-- Every point of `X` lies in the image of the projection `X ×_{Spec k} Spec k' ⟶ X`, hence
 specializes into it: the image of that projection is the preimage under `X ⟶ Spec k` of the image
 of `Spec k' ⟶ Spec k`, and `Spec k` has exactly one point. -/
-theorem specializes_mem_range_pullback_fst_specMap_algebraMap {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+theorem specializes_mem_range_pullback_fst_specMap_algebraMap {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     ∃ x' ∈ Set.range (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k')))).base, x ⤳ x' := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))).base, x ⤳ x' := by
   refine ⟨x, ?_, specializes_rfl⟩
-  rw [Scheme.Pullback.range_fst]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
   exact ⟨default, Subsingleton.elim _ _⟩
 
 /-- **The faithfulness half of Tag 0A49.** For an arbitrary extension of fields `k'/k` and an
@@ -148,10 +150,10 @@ arbitrary scheme `X` over `k`, base change to `X_{k'}` is faithful on finite ét
 
 This is `faithful_finiteEtaleBaseChange_of_forall_exists_specializes` applied to the projection
 `X_{k'} ⟶ X`, which is surjective. -/
-theorem faithful_finiteEtaleBaseChange_specMap_algebraMap {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+theorem faithful_finiteEtaleBaseChange_specMap_algebraMap {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).Faithful :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).Faithful :=
   faithful_finiteEtaleBaseChange_of_forall_exists_specializes _
     (specializes_mem_range_pullback_fst_specMap_algebraMap f)
 
@@ -162,18 +164,18 @@ then base change along `X_{k'} ⟶ X` is an equivalence on finite étale covers.
 This is the reduction of Tag 0GS2, `isEquivalence_finiteEtaleBaseChange_of_essSurjOver`, applied to
 the projection `X_{k'} ⟶ X`: the specialization hypothesis it needs holds because that projection
 is surjective, so no properness of `f` is required here. -/
-theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_essSurj {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k))
+theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_essSurj {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hes : ∀ P : FiniteEtaleOver X,
       (finiteEtaleBaseChange (pullback.fst (P.hom ≫ f)
-        (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).EssSurj) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).EssSurj) :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence := by
   refine isEquivalence_finiteEtaleBaseChange_of_essSurjOver _
     (specializes_mem_range_pullback_fst_specMap_algebraMap f) fun P => ?_
   refine finiteEtaleBaseChangeEssSurjOver_of_essSurj _ P ?_
   rw [← pullbackRightPullbackFstIso_hom_fst f
-    (Spec.map (CommRingCat.ofHom (algebraMap k k'))) P.hom]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) P.hom]
   exact essSurj_finiteEtaleBaseChange_comp_of_isIso _ _ (hes P)
 
 end Field
@@ -186,7 +188,7 @@ section `ι` along which base change is an equivalence.
 Indeed `finiteEtaleBaseChange g ⋙ finiteEtaleBaseChange ι` is isomorphic to the identity by
 `finiteEtaleBaseChangeComp` and `finiteEtaleBaseChangeId`, hence is an equivalence, and a functor
 whose composition with an equivalence is an equivalence is itself one. -/
-theorem isEquivalence_finiteEtaleBaseChange_of_comp_eq_id {X Y : Scheme.{u}} (ι : X ⟶ Y)
+theorem isEquivalence_finiteEtaleBaseChange_of_comp_eq_id {X Y : AlgebraicGeometry.Scheme.{u}} (ι : X ⟶ Y)
     (g : Y ⟶ X) (h : ι ≫ g = 𝟙 X) (hι : (finiteEtaleBaseChange ι).IsEquivalence) :
     (finiteEtaleBaseChange g).IsEquivalence :=
   have : (finiteEtaleBaseChange g ⋙ finiteEtaleBaseChange ι).IsEquivalence :=
@@ -202,12 +204,12 @@ The point is that `pullbackLeftPullbackSndIso` identifies `(X ×_S Z) ×_Z W` wi
 projection to `X` is an isomorphism because `a ≫ b` is; so the projection
 `(X ×_S Z) ×_Z W ⟶ X ×_S Z` is an isomorphism followed by a section of `X ×_S Z ⟶ X`, and
 `isEquivalence_finiteEtaleBaseChange_of_comp_eq_id` applies. -/
-theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_of_isIso_comp {X S Z W : Scheme.{u}}
+theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_of_isIso_comp {X S Z W : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (b : Z ⟶ S) (a : W ⟶ Z) [IsIso (a ≫ b)]
     (h : (finiteEtaleBaseChange (pullback.fst (pullback.snd f b) a)).IsEquivalence) :
     (finiteEtaleBaseChange (pullback.fst f b)).IsEquivalence := by
   have hfstiso : IsIso (pullback.fst f (a ≫ b)) :=
-    (MorphismProperty.isomorphisms Scheme).pullback_fst _ _ ‹IsIso (a ≫ b)›
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).pullback_fst _ _ ‹IsIso (a ≫ b)›
   have hθ : IsIso ((pullbackLeftPullbackSndIso f b a).hom ≫ pullback.fst f (a ≫ b)) :=
     inferInstance
   have hfac : pullback.fst (pullback.snd f b) a ≫ pullback.fst f b
@@ -253,23 +255,23 @@ section HenselianPoint
 variable {k k' : Type u} [Field k] [Field k'] [Algebra k k']
 
 /-- The morphism `X_{k'} ⟶ X_R` induced by the map `R → k'` of a henselian point. -/
-noncomputable def HenselianPoint.baseChangeMap (T : HenselianPoint k k') {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
-    pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) ⟶
-      pullback f (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) :=
+noncomputable def HenselianPoint.baseChangeMap (T : HenselianPoint k k') {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) ⟶
+      pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) :=
   pullback.lift (pullback.fst _ _)
-    (pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')))
+    (pullback.snd _ _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')))
     (by
-      rw [pullback.condition, Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      rw [pullback.condition, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         ← IsScalarTower.algebraMap_eq])
 
 /-- The morphism `X_{k'} ⟶ X_R` lies over `X`. -/
 @[simp]
-theorem HenselianPoint.baseChangeMap_comp_fst (T : HenselianPoint k k') {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+theorem HenselianPoint.baseChangeMap_comp_fst (T : HenselianPoint k k') {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     T.baseChangeMap f ≫ pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))
-      = pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))
+      = pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) :=
   pullback.lift_fst _ _ _
 
 /-- **Base change from `X` to `X_R` is an equivalence on finite étale covers, granted Tag 0A48 for
@@ -280,21 +282,21 @@ isomorphism; so the closed-fibre projection is, up to an isomorphism of its sour
 `X_R ⟶ X`, and `isEquivalence_finiteEtaleBaseChange_pullback_fst_of_isIso_comp` turns the
 hypothesis into the conclusion. -/
 theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPoint
-    (T : HenselianPoint k k') {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    (T : HenselianPoint k k') {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (h0A48 : (finiteEtaleBaseChange (pullback.fst
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))
-      (Spec.map (CommRingCat.ofHom
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (IsLocalRing.maximalIdeal T.carrier)))))).IsEquivalence) :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).IsEquivalence := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).IsEquivalence := by
   have hres : IsIso (CommRingCat.ofHom
       ((Ideal.Quotient.mk (IsLocalRing.maximalIdeal T.carrier)).comp
         (algebraMap k T.carrier))) :=
     (ConcreteCategory.isIso_iff_bijective _).2 T.residue_bijective
-  have hcomp : IsIso (Spec.map (CommRingCat.ofHom
+  have hcomp : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (IsLocalRing.maximalIdeal T.carrier))) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     infer_instance
   exact isEquivalence_finiteEtaleBaseChange_pullback_fst_of_isIso_comp f _ _ h0A48
 
@@ -308,13 +310,13 @@ of a finite `k`-algebra, so it is zero-dimensional — and this is not Tag 0A49 
 `isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_isAlgClosed`). Its purpose is to witness
 that the geometric step above fires on an input this library proves. -/
 theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPoint_of_isFinite
-    (T : HenselianPoint k k') {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsFinite f] :
+    (T : HenselianPoint k k') {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite f] :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).IsEquivalence :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPoint T f
     (isEquivalence_finiteEtaleBaseChange_of_isFinite_of_henselianPair T.carrier
       (IsLocalRing.maximalIdeal T.carrier) (henselianPair_maximalIdeal T.carrier)
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))))
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))))
 
 end HenselianPoint
 
@@ -327,9 +329,9 @@ every henselian local ring `R` and every proper `p : Y ⟶ Spec R`, base change 
 This library proves it as `properHenselianFiniteEtaleEquivalence` (Tag 0A48, in
 `StacksFrontier.AlgebraicGeometry.FundamentalGroup.FiniteEtaleProperHenselianLimit`). -/
 def ProperHenselianFiniteEtaleEquivalence : Prop :=
-  ∀ (R : Type u) [CommRing R] [HenselianLocalRing R] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of R)),
-    IsProper p →
-      (finiteEtaleBaseChange (pullback.fst p (Spec.map (CommRingCat.ofHom
+  ∀ (R : Type u) [CommRing R] [HenselianLocalRing R] {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of R)),
+    AlgebraicGeometry.IsProper p →
+      (finiteEtaleBaseChange (pullback.fst p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (IsLocalRing.maximalIdeal R)))))).IsEquivalence
 
 section Descent
@@ -342,11 +344,11 @@ base change of a scheme finite étale over `X_R`, for some henselian point `R` o
 For `k ⊆ k'` algebraically closed this is supplied by the source's filtered-colimit argument; see
 `finiteEtaleDescendsToHenselianPoint_of_isAlgClosed`. -/
 def FiniteEtaleDescendsToHenselianPoint (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) : Prop :=
-  ∀ Q : FiniteEtaleOver (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k')))),
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
+  ∀ Q : FiniteEtaleOver (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))),
     ∃ (T : HenselianPoint k k')
       (P : FiniteEtaleOver (pullback f
-        (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))),
       Nonempty ((finiteEtaleBaseChange (T.baseChangeMap f)).obj P ≅ Q)
 
 /-- **Essential surjectivity of base change to `X_{k'}`**, for `X` proper over `k`, granted the
@@ -357,24 +359,24 @@ from `X` to `X_R` is an equivalence by
 `isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPoint`, applied to the proper
 morphism `X_R ⟶ Spec R`, so `P` is the base change of a cover `U` of `X`; and `X_{k'} ⟶ X` factors
 through `X_R`, so `Q` is the base change of `U`. -/
-theorem essSurj_finiteEtaleBaseChange_specMap_algebraMap_of_descends {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f]
+theorem essSurj_finiteEtaleBaseChange_specMap_algebraMap_of_descends {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u})
     (hdesc : FiniteEtaleDescendsToHenselianPoint k k' f) :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).EssSurj := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).EssSurj := by
   constructor
   intro Q
   obtain ⟨T, P, ⟨ε⟩⟩ := hdesc Q
   have hR : (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).IsEquivalence :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).IsEquivalence :=
     isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPoint T f
       (h0A48 T.carrier (pullback.snd f _) inferInstance)
   have hess := hR.essSurj
   refine ⟨(finiteEtaleBaseChange (pullback.fst f
-    (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).objPreimage P, ⟨?_⟩⟩
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))))).objPreimage P, ⟨?_⟩⟩
   refine (finiteEtaleBaseChangeComp (T.baseChangeMap f) (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))) _
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))) _
       (T.baseChangeMap_comp_fst f).symm).app _ ≪≫ ?_
   exact (finiteEtaleBaseChange (T.baseChangeMap f)).mapIso
     (Functor.objObjPreimageIso _ P) ≪≫ ε
@@ -392,14 +394,14 @@ algebraically closed, which is the case in which its filtered-colimit argument s
 spreading-out hypothesis; the deduction below does not use algebraic closedness. Tag 0A49
 itself is `isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_isAlgClosed`, which supplies
 both arguments. -/
-theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_properHenselian {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f]
+theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_properHenselian {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u})
     (hdesc : ∀ P : FiniteEtaleOver X, FiniteEtaleDescendsToHenselianPoint k k' (P.hom ≫ f)) :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_essSurj f fun P =>
-    have : IsProper (P.hom ≫ f) := isProper_comp_of_finiteEtaleOver f P
+    have : AlgebraicGeometry.IsProper (P.hom ≫ f) := isProper_comp_of_finiteEtaleOver f P
     essSurj_finiteEtaleBaseChange_specMap_algebraMap_of_descends (P.hom ≫ f) h0A48 (hdesc P)
 
 end Descent
@@ -407,3 +409,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

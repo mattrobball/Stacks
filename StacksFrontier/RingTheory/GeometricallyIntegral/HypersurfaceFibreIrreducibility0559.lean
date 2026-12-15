@@ -76,14 +76,16 @@ reducible rather than merely non-reduced.
 * [Stacks Project, Tag 0557](https://stacks.math.columbia.edu/tag/0557)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum
-open scoped TensorProduct
+open _root_.PrimeSpectrum
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **The fibre of a hypersurface is a hypersurface.** For a polynomial `P` over a commutative
 ring `D` in a family of variables `ι` and a `D`-algebra `k`, base change along `D → k` carries
@@ -121,6 +123,7 @@ theorem isDomain_quotient_span_of_irreducible (k : Type*) [Field k] (ι : Type*)
 end MvPolynomial
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A field-valued point of `Spec D` lying in the basic open `D(f)` factors through the
 localization of `D` away from `f`. -/
@@ -296,6 +299,7 @@ Both extremes of `Algebra.geometricallyIrreducibleFibreLocus`, realised by hyper
 consequence that the absolute-irreducibility hypothesis of the main result cannot be dropped. -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- In `k[x₀, x₁]/(x₀x₁)` the class of a variable is not nilpotent: the `k`-algebra map sending
 that variable to the indeterminate of `k[t]` and the other one to zero kills `x₀x₁`, and so
@@ -371,3 +375,4 @@ theorem not_exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus (
 end Algebra
 
 end
+end Stacks

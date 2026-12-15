@@ -50,9 +50,10 @@ a tag. The tags they rest on are registered where they are proved, Tag 02FZ on
 * [Stacks Project, Tag 01TB](https://stacks.math.columbia.edu/tag/01TB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -72,11 +73,12 @@ theorem Set.subset_of_isClosed_of_closedPoints_subset {T : Type*} [TopologicalSp
   refine closure_minimal (fun w hw ↦ h w hw.1 hw.2) hL
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The dimension of a scheme-theoretic fibre is the dimension of the set-theoretic fibre.**
 The scheme-theoretic fibre of `p` over `x` is homeomorphic to the subspace `p ⁻¹' {x}` of the
 source, so a set containing that subspace bounds the dimension of the fibre. -/
-theorem topologicalKrullDim_fiber_le_of_preimage_subset {S X : Scheme.{u}} (p : S ⟶ X) (x : X)
+theorem topologicalKrullDim_fiber_le_of_preimage_subset {S X : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ X) (x : X)
     {d : WithBot ℕ∞} (Z : Set S) (hZ : p.base ⁻¹' {x} ⊆ Z)
     (hdim : topologicalKrullDim Z ≤ d) : topologicalKrullDim (p.fiber x) ≤ d :=
   le_trans (le_of_eq (IsHomeomorph.topologicalKrullDim_eq _ (p.fiberHomeo x).isHomeomorph))
@@ -90,8 +92,8 @@ Let `p : S ⟶ X` be locally of finite type with `S` a Jacobson space. If for ev
 The locus where the bound fails is closed, by upper semicontinuity of the local fibre dimension
 ([Stacks, Tag 02FZ]); were it nonempty it would contain a closed point of `S`, where the bound is
 assumed. -/
-theorem fiberDimensionAt_le_of_isClosed_singleton {S X : Scheme.{u}} (p : S ⟶ X)
-    [LocallyOfFiniteType p] [JacobsonSpace S] {m : ℕ}
+theorem fiberDimensionAt_le_of_isClosed_singleton {S X : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType p] [JacobsonSpace S] {m : ℕ}
     (h : ∀ z : S, IsClosed {z} →
       topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) ≤ (m : WithBot ℕ∞))
     (z : S) : topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) ≤ (m : WithBot ℕ∞) := by
@@ -113,8 +115,8 @@ a closed point of `S` maps to a closed point of `X` ([Stacks, Tag 01TB]) and tha
 dimension of a space at a point is bounded by its dimension. It is the shape in which a fibre
 computation at closed points — where the fibre is identified with an explicit scheme over the
 residue field — produces the hypothesis of a dimension count over the whole source. -/
-theorem fiberDimensionAt_le_of_isClosed_singleton_target {S X : Scheme.{u}} (p : S ⟶ X)
-    [LocallyOfFiniteType p] [JacobsonSpace S] [JacobsonSpace X] {m : ℕ}
+theorem fiberDimensionAt_le_of_isClosed_singleton_target {S X : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType p] [JacobsonSpace S] [JacobsonSpace X] {m : ℕ}
     (h : ∀ x : X, IsClosed {x} → topologicalKrullDim (p.fiber x) ≤ (m : WithBot ℕ∞))
     (z : S) : topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) ≤ (m : WithBot ℕ∞) := by
   refine fiberDimensionAt_le_of_isClosed_singleton p (fun w hw ↦ ?_) z
@@ -126,3 +128,4 @@ theorem fiberDimensionAt_le_of_isClosed_singleton_target {S X : Scheme.{u}} (p :
 end AlgebraicGeometry
 
 end
+end Stacks

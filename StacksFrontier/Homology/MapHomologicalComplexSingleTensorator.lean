@@ -37,14 +37,16 @@ have to be identified, which is possible only in a module where both are section
 `CategoryTheory.Functor.mu_mapHomologicalComplex`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits MonoidalCategory
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D] [Preadditive C] [Preadditive D]
@@ -141,3 +143,4 @@ lemma mu_mapHomologicalComplex_single (X Y : C) :
 end CategoryTheory.Functor
 
 end
+end Stacks

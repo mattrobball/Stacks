@@ -41,13 +41,15 @@ coarser topology.
 * [Stacks Project, Tag 0EZ3](https://stacks.math.columbia.edu/tag/0EZ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigPHSite
 
@@ -75,7 +77,7 @@ public theorem exists_phEtaleCohomologyComparison (B : BigPHSite.{u}) :
     ∃ S : Stacks.ComparingTopologies.CohomologyComparison (phAssociatedBigEtaleSite B).Scheme,
       S.fineCoverage = B.precoverage ∧
       S.coarseCoverage = (phAssociatedBigEtaleSite B).precoverage ∧
-      S.morphismProperty = (fun _ _ f => IsProper ((phAssociatedBigEtaleSite B).inclusion.map f)) ∧
+      S.morphismProperty = (fun _ _ f => AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f)) ∧
       ∀ X : (phAssociatedBigEtaleSite B).Scheme,
         HEq (S.weakSerre X)
           (smallEtaleTorsionPullbackClass (phAssociatedBigEtaleSite B) X
@@ -87,3 +89,4 @@ end BigPHSite
 end AlgebraicGeometry
 
 end
+end Stacks

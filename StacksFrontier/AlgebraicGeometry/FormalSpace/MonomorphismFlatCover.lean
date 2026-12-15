@@ -95,15 +95,17 @@ being flat and locally of finite presentation.
 * [Stacks Project, Tag 0GHV](https://stacks.math.columbia.edu/tag/0GHV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Local finite presentation in a larger value universe -/
 
@@ -115,7 +117,7 @@ finite presentation in place of local finite type. -/
 abbrev IsLocallyOfFinitePresentationULift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (f : F ⟶ G) : Prop :=
   HoldsOnEveryEtaleChartULift.{w} B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- The universe lift of a morphism of presheaves of `Type u` is locally of finite presentation
 in the larger value universe exactly when the morphism is locally of finite presentation. -/
@@ -124,7 +126,7 @@ theorem isLocallyOfFinitePresentationULift_whiskerRight_iff
     IsLocallyOfFinitePresentationULift.{w} B S hS
         (Functor.whiskerRight f uliftFunctor.{w}) ↔
       HoldsOnEveryEtaleChart B S hS
-        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) f :=
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
   holdsOnEveryEtaleChartULift_whiskerRight_iff B S hS _ f
 
 /-! ### A single flat cover generates a covering sieve -/
@@ -136,28 +138,28 @@ generates a covering sieve: a one-member fppf covering. This is
 `AlgebraicGeometry.Space.singleton_mem_bigFppf_topology` with flatness and local finite
 presentation in place of étaleness. -/
 theorem singleton_mem_bigFppf_topology_of_flat
-    {X Y : B.Schemes} (g : Y ⟶ X) (hs : Surjective (B.inclusion.map g))
-    (hflat : Flat (B.inclusion.map g))
-    (hfp : LocallyOfFinitePresentation (B.inclusion.map g)) :
+    {X Y : B.Schemes} (g : Y ⟶ X) (hs : AlgebraicGeometry.Surjective (B.inclusion.map g))
+    (hflat : AlgebraicGeometry.Flat (B.inclusion.map g))
+    (hfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map g)) :
     Sieve.generate (Presieve.singleton g) ∈ B.topology X := by
   let E : Covering B.Schemes := ⟨X, PreZeroHypercover.singleton g⟩
-  have hE : _root_.AlgebraicGeometry.IsFppfCovering E := by
+  have hE : AlgebraicGeometry.IsFppfCovering E := by
     change (PreZeroHypercover.singleton g).presieve₀.map B.inclusion ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj X)
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj X)
     rw [PreZeroHypercover.presieve₀_singleton, Presieve.map_singleton,
-      Scheme.fppfPrecoverage_eq_inf]
-    let : Surjective (B.inclusion.map g) := hs
-    exact ⟨(Scheme.singleton_mem_precoverage_iff
-        (@Flat.{u} : MorphismProperty Scheme.{u}) (B.inclusion.map g)).2
-        ⟨Scheme.Hom.surjective _, hflat⟩,
-      (Scheme.singleton_mem_precoverage_iff
-        (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-        (B.inclusion.map g)).2 ⟨Scheme.Hom.surjective _, hfp⟩⟩
+      AlgebraicGeometry.Scheme.fppfPrecoverage_eq_inf]
+    let : AlgebraicGeometry.Surjective (B.inclusion.map g) := hs
+    exact ⟨(AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (B.inclusion.map g)).2
+        ⟨AlgebraicGeometry.Scheme.Hom.surjective _, hflat⟩,
+      (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (B.inclusion.map g)).2 ⟨AlgebraicGeometry.Scheme.Hom.surjective _, hfp⟩⟩
   obtain ⟨E', hE', hEquiv⟩ := B.fppf_has_representative E hE
   have hpre : E.2.presieve₀ ∈ B.precoverage X := by
     obtain ⟨hX, hComb⟩ := hEquiv
     cases hX
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E'.2, rfl, hE'⟩
   simpa [E, PreZeroHypercover.presieve₀_singleton] using
     Precoverage.generate_mem_toGrothendieck hpre
@@ -203,17 +205,18 @@ theorem surjective_of_isSurjective_yoneda_map {U V : BigFppfOver B S hS} (k : U 
   have : HasPullbacks (BigFppfOver B S hS) := inferInstance
   exact (MorphismProperty.relative_map_iff (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).mp
     ((surjective_yonedaMap_iff_surjective_pointsMap B S hS k).mpr hk)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A representable surjective flat cover is a surjection of sheaves -/
 
@@ -240,7 +243,7 @@ theorem isLocallySurjective_of_surjective_flat
   constructor
   intro T y
   set ξ : (uliftYoneda.{u + 1}).obj T ⟶ G := uliftYonedaEquiv.symm y with hξ
-  have hW : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ c) := hrep T ξ
+  have hW : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ c) := hrep T ξ
   obtain ⟨F, ⟨e⟩⟩ := Space.exists_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hW
   have hF : IsAlgebraicSpace B S hS F :=
     (Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS F).mp
@@ -258,7 +261,7 @@ theorem isLocallySurjective_of_surjective_flat
       exact (hsurj T ξ).comp (Space.surjective_pointsMapULift_of_isIso B S hS e.hom)
     rw [ha]
     exact h
-  have hchart : ∀ P : MorphismProperty Scheme.{u},
+  have hchart : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u},
       Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P (pullback.fst ξ c) →
         Space.HoldsOnEveryEtaleChart B S hS P a := fun P h ↦ by
     refine (Space.holdsOnEveryEtaleChartULift_whiskerRight_iff B S hS _ a).mp ?_
@@ -271,13 +274,13 @@ theorem isLocallySurjective_of_surjective_flat
   set k : U ⟶ T := yoneda.preimage (α ≫ a) with hkdef
   have hk : yoneda.map k = α ≫ a := yoneda.map_preimage _
   have hid : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T)) := by
     simpa using (Space.presheaf_yoneda_map_etale_iff B S hS (𝟙 T)).2 inferInstance
   have hsq : yoneda.map k ≫ 𝟙 (yoneda.obj T) = α ≫ a := by rw [Category.comp_id, hk]
-  have hkflat : Flat ((BigFppfOver.toScheme B S hS).map k) :=
+  have hkflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k) :=
     haflat U T α (𝟙 (yoneda.obj T)) k hαe hid hsq
-  have hkfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k) :=
+  have hkfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k) :=
     hafp U T α (𝟙 (yoneda.obj T)) k hαe hid hsq
   have hksurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k) := by
     refine Space.surjective_of_isSurjective_yoneda_map B S hS k ?_
@@ -307,7 +310,7 @@ theorem isLocallySurjective_of_surjective_flat
       Functor.whiskerRight a uliftFunctor.{u + 1} = (uliftYoneda.{u + 1}).map k :=
     hcomp.symm.trans
       (congrArg (fun m ↦ Functor.whiskerRight m uliftFunctor.{u + 1}) hk.symm)
-  obtain ⟨β, hβ⟩ : ∃ β : (uliftYoneda.{u + 1}).obj U ⟶ pullback ξ c,
+  obtain ⟨β, hβ⟩ : ∃ β : (uliftYoneda.{u + 1}).obj U ⟶ Limits.pullback ξ c,
       β ≫ pullback.fst ξ c = (uliftYoneda.{u + 1}).map k :=
     ⟨Functor.whiskerRight α uliftFunctor.{u + 1} ≫ e.hom,
       (Category.assoc _ _ _).trans
@@ -325,8 +328,8 @@ theorem isLocallySurjective_of_surjective_flat
 
 /-- An isomorphism onto a representable presheaf satisfies an étale-local property of scheme
 morphisms which holds on identities on every étale chart. -/
-private theorem holdsOnEveryEtaleChartULift_of_isIso {P : MorphismProperty Scheme.{u}}
-    (hP : IsEtaleLocalOnSourceAndTarget P) (hid : ∀ X : Scheme.{u}, P (𝟙 X))
+private theorem holdsOnEveryEtaleChartULift_of_isIso {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : IsEtaleLocalOnSourceAndTarget P) (hid : ∀ X : AlgebraicGeometry.Scheme.{u}, P (𝟙 X))
     {U : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (e : F ⟶ (uliftYoneda.{u + 1}).obj U) [IsIso e] :
     Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P e := by
@@ -366,7 +369,7 @@ theorem hasMonoLocallySurjectiveFamily_of_hasMonoFlatCover {X Y : FppfSheaf B S 
     isLocallySurjective_of_surjective_flat B S hS c.hom hc hsurj hflat hfp
   refine ⟨PUnit.{u + 2}, fun _ ↦ Z, fun _ ↦ c, ?_, fun _ ↦ hmono⟩
   have hfac : (Sigma.ι (fun _ : PUnit.{u + 2} ↦ Z) PUnit.unit).hom ≫
-      (Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)).hom = c.hom := by
+      (Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)).hom = c.hom := by
     rw [← ObjectProperty.FullSubcategory.comp_hom, Sigma.ι_comp_desc]
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac _ hfac
 
@@ -445,3 +448,4 @@ theorem mono_tfae_flatCover {X Y : FppfSheaf B S hS} (hY : IsFormalAlgebraicSpac
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

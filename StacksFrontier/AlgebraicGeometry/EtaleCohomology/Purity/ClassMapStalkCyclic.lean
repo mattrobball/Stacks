@@ -50,7 +50,7 @@ attribute [local instance] AlgebraicGeometry.preservesFilteredColimitsOfSize_for
 variable {X U : Scheme.{u}} (g : X ⟶ U) (q : ℕ) (N : ℕ) [NeZero N]
   (s : ToType ((((smallEtalePushforwardAb g).rightDerived q).obj
     ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N)
-      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((opensToEtale U).obj ⊤))))
+      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))))
   (Φ : Point.{u} U.smallEtaleTopology) {V : U.Etale} (v : Φ.fiber.obj V) {K : Type u} [Field K]
   (κ : K →+* Γ(V.left, ⊤)) {ζ : K} (hζ : IsPrimitiveRoot ζ N)
   (ℓ n : ℕ) (hn : ℓ * n = N) [NeZero n]
@@ -66,11 +66,11 @@ abbrev restrictRootsOfUnityModule : Sheaf U.smallEtaleTopology (ModuleCat.{u + 1
 def powClass :
     ToType ((((smallEtalePushforwardAb g).rightDerived q).obj
       ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N)
-        (restrictRootsOfUnityModule U N ℓ n hn)))).obj.obj (op ((opensToEtale U).obj ⊤))) :=
+        (restrictRootsOfUnityModule U N ℓ n hn)))).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))) :=
   (((smallEtalePushforwardAb g).rightDerived q).map ((smallEtalePullbackAb g).map
     ((sheafCompose U.smallEtaleTopology (forget₂ (ModuleCat.{u + 1} (ZMod N))
       AddCommGrpCat.{u + 1})).map (rootsOfUnityModulePowMap.{u, 0} U ℓ n N hn)))).hom.app
-    (op ((opensToEtale U).obj ⊤)) s
+    (op ((AlgebraicGeometry.opensToEtale U).obj ⊤)) s
 
 variable {ℓ n} in
 /-- The primitive root `ζ^ℓ` as a section of `μ_n` over `V`. -/
@@ -148,7 +148,7 @@ theorem classMapLocalHom_powRootSection {W : U.Etale} (a : W ⟶ V) :
           a.op (powRootSection N κ hn hζ')) =
       (((smallEtalePushforwardAb g).rightDerived q).obj ((smallEtalePullbackAb g).obj
         (smallEtaleModuleSheafForgetAb (ZMod N) (restrictRootsOfUnityModule U N ℓ n hn)))).obj.map
-          ((isTerminal_opensToEtale_top U).from W).op (powClass g q N s ℓ n hn) := by
+          ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from W).op (powClass g q N s ℓ n hn) := by
   rw [classMapLocalHom_apply]
   have key : (rootEvalEquiv N κ hζ (restrictRootsOfUnityModule U N ℓ n hn) a).symm
       ((smallEtaleModuleSheafForgetAb (ZMod N) (restrictRootsOfUnityModule U N ℓ n hn)).obj.map
@@ -169,12 +169,12 @@ theorem classMapLocalHom_powRootSection {W : U.Etale} (a : W ⟶ V) :
   have e3 := ConcreteCategory.congr_hom e2
     ((((smallEtalePushforwardAb g).rightDerived q).obj ((smallEtalePullbackAb g).obj
       (smallEtaleModuleSheafForgetAb (ZMod N) (rootsOfUnityModule.{u, 0} U N)))).obj.map
-        ((isTerminal_opensToEtale_top U).from W).op s)
+        ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from W).op s)
   exact e3.trans (NatTrans.naturality_apply (((smallEtalePushforwardAb g).rightDerived q).map
     ((smallEtalePullbackAb g).map ((sheafCompose U.smallEtaleTopology (forget₂
       (ModuleCat.{u + 1} (ZMod N)) AddCommGrpCat.{u + 1})).map
         (rootsOfUnityModulePowMap.{u, 0} U ℓ n N hn)))).hom
-    ((isTerminal_opensToEtale_top U).from W).op s)
+    ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from W).op s)
 
 omit [NeZero N] in
 /-- `n` kills the sections of `R^q g_*(g⁻¹ μ_n)`. -/
@@ -209,8 +209,8 @@ include hζ' in
 /-- **The class map on stalks with coefficients `μ_n` is bijective** as soon as the power class
 generates the stalk of `R^q g_*(g⁻¹ μ_n)` freely over `ℤ/n`. -/
 theorem bijective_classMapGermMap_restrictRootsOfUnityModule
-    (y : Φ.fiber.obj ((opensToEtale U).obj ⊤))
-    (hgen : Function.Bijective (fun a : ZMod n => a.val • Φ.toPresheafFiber ((opensToEtale U).obj ⊤)
+    (y : Φ.fiber.obj ((AlgebraicGeometry.opensToEtale U).obj ⊤))
+    (hgen : Function.Bijective (fun a : ZMod n => a.val • Φ.toPresheafFiber ((AlgebraicGeometry.opensToEtale U).obj ⊤)
       y (((smallEtalePushforwardAb g).rightDerived q).obj ((smallEtalePullbackAb g).obj
         (smallEtaleModuleSheafForgetAb (ZMod N) (restrictRootsOfUnityModule U N ℓ n hn)))).obj
           (powClass g q N s ℓ n hn))) :
@@ -220,14 +220,14 @@ theorem bijective_classMapGermMap_restrictRootsOfUnityModule
     (smallEtaleModuleSheafForgetAb (ZMod N) (restrictRootsOfUnityModule U N ℓ n hn)))).obj
   set P := (smallEtaleModuleSheafForgetAb (ZMod N) (restrictRootsOfUnityModule U N ℓ n hn)).obj
   set e := Φ.toPresheafFiber V v P (powRootSection N κ hn hζ') with he
-  set Gm := Φ.toPresheafFiber ((opensToEtale U).obj ⊤) y B (powClass g q N s ℓ n hn) with hGm
+  set Gm := Φ.toPresheafFiber ((AlgebraicGeometry.opensToEtale U).obj ⊤) y B (powClass g q N s ℓ n hn) with hGm
   have hval : classMapGermMap g q N s Φ v κ hζ (restrictRootsOfUnityModule U N ℓ n hn) e = Gm := by
     have h1 := classMapLocalHom_powRootSection g q N s κ hζ hn hζ' (𝟙 V)
     rw [op_id, CategoryTheory.Functor.map_id, CategoryTheory.id_apply] at h1
     rw [he, classMapGermMap_germ g q N s Φ v κ hζ _ v (𝟙 V) (by simp), h1,
       Φ.toPresheafFiber_w_apply, hGm]
-    have hy : Φ.fiber.map ((isTerminal_opensToEtale_top U).from V) v = y := by
-      have := Φ.uniqueFiberObj _ (isTerminal_opensToEtale_top U)
+    have hy : Φ.fiber.map ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from V) v = y := by
+      have := Φ.uniqueFiberObj _ (AlgebraicGeometry.isTerminal_opensToEtale_top U)
       exact Subsingleton.elim _ _
     rw [hy]
   have hvaln : ∀ i : ℕ, classMapGermMap g q N s Φ v κ hζ

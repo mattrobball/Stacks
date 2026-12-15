@@ -34,14 +34,16 @@ isomorphism.
 * [Stacks Project, Lemma 20.26.6 (Tag 06YU)](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
@@ -165,3 +167,4 @@ end Perfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

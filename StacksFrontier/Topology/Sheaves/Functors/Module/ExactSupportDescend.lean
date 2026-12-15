@@ -49,6 +49,7 @@ that check to a neighbourhood of each point.
 * [Stacks Project, Tag 0A75](https://stacks.math.columbia.edu/tag/0A75)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
@@ -444,3 +445,4 @@ end ClosedQuotientMorphismOfRingedSpaces
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

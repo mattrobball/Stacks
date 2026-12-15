@@ -90,10 +90,11 @@ Everything is stated at `HasDerivedCategory.standard`, at priority `10000`, the 
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-open Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
+open Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedAdjunction derivedPushforwardCompIso)
@@ -205,7 +206,7 @@ end Triangles
 
 section Cone
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
@@ -270,7 +271,7 @@ private theorem isGE_derivedSectionsOverOpen_obj (X : RingedSpace.{u, u}) (U : O
   Stacks.SmallDerivedCategory.isGE_obj_of_isGE (sectionsOverOpen X U)
     (derivedSectionsOverOpen X U) (derivedSectionsOverOpenUnit X U)
     (fun I hI =>
-      (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+      (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
         (homotopySectionsOverOpen X U)
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective X)).2
           DerivedCategory.Qh _ _ I hI) E a hE
@@ -420,7 +421,7 @@ private def kunnethUnitIso
         ((derivedPushforward a.toLRSHom.toShHom).obj (unitObj X.toRingedSpace))).obj
       ((derivedPushforward b.toLRSHom.toShHom).obj (unitObj Y.toRingedSpace)) ≅
     (derivedPushforward (pullback.fst a b ≫ a).toLRSHom.toShHom).obj
-      (unitObj (pullback a b).toRingedSpace) := by
+      (unitObj (Limits.pullback a b).toRingedSpace) := by
   haveI := Stacks.Cohomology.DerivedKunneth.isIso_kunnethMapScheme a b hab
     (unitObj X.toRingedSpace) (unitObj Y.toRingedSpace) (isDQCoh_unitObj X) (isDQCoh_unitObj Y)
   exact asIso (Stacks.Cohomology.DerivedKunneth.kunnethMap a.toLRSHom.toShHom b.toLRSHom.toShHom
@@ -428,14 +429,14 @@ private def kunnethUnitIso
       (pullback.fst a b ≫ a).toLRSHom.toShHom rfl
       (Stacks.Cohomology.GlobalKunneth.toShHom_pullback_condition a b) _ _) ≪≫
     (derivedPushforward (pullback.fst a b ≫ a).toLRSHom.toShHom).mapIso
-      (((derivedTensorProductFunctor (pullback a b).sheaf).mapIso
+      (((derivedTensorProductFunctor (Limits.pullback a b).sheaf).mapIso
           (derivedPullbackUnitIso (pullback.fst a b).toLRSHom.toShHom)).app
             ((derivedPullback (pullback.snd a b).toLRSHom.toShHom).obj (unitObj Y.toRingedSpace)) ≪≫
-        ((derivedTensorProductFunctor (pullback a b).sheaf).obj
-          (unitObj (pullback a b).toRingedSpace)).mapIso
+        ((derivedTensorProductFunctor (Limits.pullback a b).sheaf).obj
+          (unitObj (Limits.pullback a b).toRingedSpace)).mapIso
             (derivedPullbackUnitIso (pullback.snd a b).toLRSHom.toShHom) ≪≫
-        Stacks.RingedSpace.derivedTensorLeftUnitIso (pullback a b).toRingedSpace
-          (unitObj (pullback a b).toRingedSpace))
+        Stacks.RingedSpace.derivedTensorLeftUnitIso (Limits.pullback a b).toRingedSpace
+          (unitObj (Limits.pullback a b).toRingedSpace))
 
 open Stacks.Cohomology.DerivedSectionsLeray
 
@@ -482,8 +483,8 @@ private theorem finrank_le_kunneth (k : Type u) [Field k]
   let A := (derivedPushforward a.toLRSHom.toShHom).obj (unitObj X₀.toRingedSpace)
   let B := (derivedPushforward b.toLRSHom.toShHom).obj (unitObj X₁.toRingedSpace)
   let t := derivedTensorProductFunctor (Spec (CommRingCat.of k)).sheaf
-  obtain ⟨A', gA, hA, hTA⟩ := distinguished_cocone_triangle (structureUnit a.toLRSHom.toShHom)
-  obtain ⟨B', gB, hB, hTB⟩ := distinguished_cocone_triangle (structureUnit b.toLRSHom.toShHom)
+  obtain ⟨A', gA, hA, hTA⟩ := Pretriangulated.distinguished_cocone_triangle (structureUnit a.toLRSHom.toShHom)
+  obtain ⟨B', gB, hB, hTB⟩ := Pretriangulated.distinguished_cocone_triangle (structureUnit b.toLRSHom.toShHom)
   have hunit : ∀ j : ℤ, j ≠ 0 → IsZero ((DerivedCategory.homologyFunctor _ j).obj (unitObj K)) := by
     intro j hj
     rcases lt_or_gt_of_ne hj with h | h
@@ -576,7 +577,7 @@ private theorem finite_H_derivedPushforward_unit (k : Type u) [Field k] {Y : Sch
     (SheafOfModules.unit Y.ringCatSheaf) n
   have : IsLocallyNoetherian Y :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isLocallyNoetherian_of_isProper_over_field k q
-  have : (SheafOfModules.unit Y.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit Y
   have hfin := finiteDimensional_cohomologyOverField_of_isProper k q
     (SheafOfModules.unit Y.ringCatSheaf) n
@@ -829,9 +830,9 @@ section Cube
 
 variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
   (τ : S ⟶ Y) (hτ : τ ≫ g = 𝟙 S) {K : Scheme.{u}} (κ : K ⟶ S)
-  (i₀ : X ⟶ pullback f g) (h₀₁ : i₀ ≫ pullback.fst f g = 𝟙 X)
+  (i₀ : X ⟶ Limits.pullback f g) (h₀₁ : i₀ ≫ pullback.fst f g = 𝟙 X)
   (h₀₂ : i₀ ≫ pullback.snd f g = f ≫ τ)
-  (i₁ : Y ⟶ pullback f g) (h₁₁ : i₁ ≫ pullback.fst f g = g ≫ σ)
+  (i₁ : Y ⟶ Limits.pullback f g) (h₁₁ : i₁ ≫ pullback.fst f g = g ≫ σ)
   (h₁₂ : i₁ ≫ pullback.snd f g = 𝟙 Y)
 
 include h₀₁ in
@@ -844,13 +845,13 @@ private theorem i₁_p : i₁ ≫ (pullback.fst f g ≫ f) = g :=
     ((Category.assoc _ _ _).trans ((congrArg (g ≫ ·) hσ).trans (Category.comp_id g))))
 
 /-- The projection `P_s ⟶ X_{0,s}`. -/
-private abbrev π₀ : pullback (pullback.fst f g ≫ f) κ ⟶ pullback (i₀ ≫ (pullback.fst f g ≫ f)) κ :=
+private abbrev π₀ : Limits.pullback (pullback.fst f g ≫ f) κ ⟶ Limits.pullback (i₀ ≫ (pullback.fst f g ≫ f)) κ :=
   pullback.lift (pullback.fst _ κ ≫ pullback.fst f g) (pullback.snd _ κ)
     ((congrArg (_ ≫ ·) (i₀_p f g i₀ h₀₁)).trans
       ((Category.assoc _ _ _).trans pullback.condition))
 
 /-- The projection `P_s ⟶ X_{1,s}`. -/
-private abbrev π₁ : pullback (pullback.fst f g ≫ f) κ ⟶ pullback (i₁ ≫ (pullback.fst f g ≫ f)) κ :=
+private abbrev π₁ : Limits.pullback (pullback.fst f g ≫ f) κ ⟶ Limits.pullback (i₁ ≫ (pullback.fst f g ≫ f)) κ :=
   pullback.lift (pullback.fst _ κ ≫ pullback.snd f g) (pullback.snd _ κ)
     ((congrArg (_ ≫ ·) (i₁_p f g σ hσ i₁ h₁₁)).trans
       ((Category.assoc _ _ _).trans
@@ -858,23 +859,23 @@ private abbrev π₁ : pullback (pullback.fst f g ≫ f) κ ⟶ pullback (i₁ �
           pullback.condition)))
 
 /-- The section `Spec κ(s) ⟶ X_{0,s}` induced by `σ`. -/
-private abbrev e₀ : K ⟶ pullback (i₀ ≫ (pullback.fst f g ≫ f)) κ :=
+private abbrev e₀ : K ⟶ Limits.pullback (i₀ ≫ (pullback.fst f g ≫ f)) κ :=
   pullback.lift (κ ≫ σ) (𝟙 K) ((congrArg (_ ≫ ·) (i₀_p f g i₀ h₀₁)).trans
     ((Category.assoc _ _ _).trans ((congrArg (κ ≫ ·) hσ).trans
       ((Category.comp_id κ).trans (Category.id_comp κ).symm))))
 
 /-- The section `Spec κ(s) ⟶ X_{1,s}` induced by `τ`. -/
-private abbrev e₁ : K ⟶ pullback (i₁ ≫ (pullback.fst f g ≫ f)) κ :=
+private abbrev e₁ : K ⟶ Limits.pullback (i₁ ≫ (pullback.fst f g ≫ f)) κ :=
   pullback.lift (κ ≫ τ) (𝟙 K) ((congrArg (_ ≫ ·) (i₁_p f g σ hσ i₁ h₁₁)).trans
     ((Category.assoc _ _ _).trans ((congrArg (κ ≫ ·) hτ).trans
       ((Category.comp_id κ).trans (Category.id_comp κ).symm))))
 
 /-- The face `X_{0,s} ⟶ P_s`. -/
-private abbrev j₀ : pullback (i₀ ≫ (pullback.fst f g ≫ f)) κ ⟶ pullback (pullback.fst f g ≫ f) κ :=
+private abbrev j₀ : Limits.pullback (i₀ ≫ (pullback.fst f g ≫ f)) κ ⟶ Limits.pullback (pullback.fst f g ≫ f) κ :=
   pullback.map _ κ _ κ i₀ (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 /-- The face `X_{1,s} ⟶ P_s`. -/
-private abbrev j₁ : pullback (i₁ ≫ (pullback.fst f g ≫ f)) κ ⟶ pullback (pullback.fst f g ≫ f) κ :=
+private abbrev j₁ : Limits.pullback (i₁ ≫ (pullback.fst f g ≫ f)) κ ⟶ Limits.pullback (pullback.fst f g ≫ f) κ :=
   pullback.map _ κ _ κ i₁ (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 private theorem j₀_fst : j₀ f g κ i₀ ≫ pullback.fst _ κ = pullback.fst _ κ ≫ i₀ :=
@@ -973,8 +974,8 @@ private theorem j₀_π₁ : j₀ f g κ i₀ ≫ π₁ f g σ hσ κ i₁ h₁�
 
 /-- `P_s ⟶ X_{0,s} ×_{κ(s)} X_{1,s}`. -/
 private abbrev toProd :
-    pullback (pullback.fst f g ≫ f) κ ⟶
-      pullback (pullback.snd (i₀ ≫ (pullback.fst f g ≫ f)) κ)
+    Limits.pullback (pullback.fst f g ≫ f) κ ⟶
+      Limits.pullback (pullback.snd (i₀ ≫ (pullback.fst f g ≫ f)) κ)
         (pullback.snd (i₁ ≫ (pullback.fst f g ≫ f)) κ) :=
   pullback.lift (π₀ f g κ i₀ h₀₁) (π₁ f g σ hσ κ i₁ h₁₁)
     ((pullback.lift_snd _ _ _).trans (pullback.lift_snd _ _ _).symm)
@@ -996,9 +997,9 @@ private theorem prod_cond :
 
 /-- The inverse `X_{0,s} ×_{κ(s)} X_{1,s} ⟶ P_s`. -/
 private abbrev fromProd :
-    pullback (pullback.snd (i₀ ≫ (pullback.fst f g ≫ f)) κ)
+    Limits.pullback (pullback.snd (i₀ ≫ (pullback.fst f g ≫ f)) κ)
         (pullback.snd (i₁ ≫ (pullback.fst f g ≫ f)) κ) ⟶
-      pullback (pullback.fst f g ≫ f) κ :=
+      Limits.pullback (pullback.fst f g ≫ f) κ :=
   pullback.lift (pullback.lift _ _ (prod_cond f g σ hσ κ i₀ h₀₁ i₁ h₁₁))
     (pullback.fst _ _ ≫ pullback.snd (i₀ ≫ (pullback.fst f g ≫ f)) κ)
     ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ f) (pullback.lift_fst _ _ _)).trans
@@ -1143,7 +1144,7 @@ private theorem isIso_toShHom_comp_of_comp_eq_id {X Y : Scheme.{u}} (a : X ⟶ Y
 along an isomorphism `ψ : P ≅ X₀ ×_k X₁`. -/
 private theorem finite_and_finrank_le_of_isIso (k : Type u) [Field k] {P X₀ X₁ : Scheme.{u}}
     (a : X₀ ⟶ Spec (CommRingCat.of k)) (b : X₁ ⟶ Spec (CommRingCat.of k)) [IsProper a]
-    [IsProper b] (ψ : P ⟶ pullback a b) [IsIso ψ] (c : P ⟶ Spec (CommRingCat.of k))
+    [IsProper b] (ψ : P ⟶ Limits.pullback a b) [IsIso ψ] (c : P ⟶ Spec (CommRingCat.of k))
     (hψ : ψ ≫ pullback.fst a b ≫ a = c)
     (ha : IsIso (_root_.SheafOfModules.unitToPushforwardObjUnit
       (structureSheafHom a.toLRSHom.toShHom)))
@@ -1169,12 +1170,12 @@ private theorem finite_and_finrank_le_of_isIso (k : Type u) [Field k] {P X₀ X�
       (ModuleCat.{u} (baseRing (Spec (CommRingCat.of k)).toRingedSpace)) 1
   have : IsIso (pullUnit _ _ _ hψ') := by
     have := isIso_pm (pullback.fst a b ≫ a).toLRSHom.toShHom ψ.toLRSHom.toShHom
-      (unitObj (pullback a b).toRingedSpace)
+      (unitObj (Limits.pullback a b).toRingedSpace)
     infer_instance
   let εV := (asIso (F.map (pullUnit _ _ _ hψ'))).toLinearEquiv
   have : Module.Finite (baseRing (Spec (CommRingCat.of k)).toRingedSpace)
       (F.obj ((derivedPushforward (pullback.fst a b ≫ a).toLRSHom.toShHom).obj
-        (unitObj (pullback a b).toRingedSpace))) := hfinE
+        (unitObj (Limits.pullback a b).toRingedSpace))) := hfinE
   exact ⟨Module.Finite.equiv εV, εV.finrank_eq.symm.trans_le hleE⟩
 
 /-! ### The injectivity over a field -/
@@ -1189,22 +1190,22 @@ private theorem eq_zero_of_faces_aux
       IsIso (structureSheafHom (pullback.snd g a).toLRSHom.toShHom))
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) (τ : S ⟶ Y) (hτ : τ ≫ g = 𝟙 S)
     (κ : Spec (CommRingCat.of k) ⟶ S)
-    (i₀ : X ⟶ pullback f g) (h₀₁ : i₀ ≫ pullback.fst f g = 𝟙 X)
+    (i₀ : X ⟶ Limits.pullback f g) (h₀₁ : i₀ ≫ pullback.fst f g = 𝟙 X)
     (h₀₂ : i₀ ≫ pullback.snd f g = f ≫ τ)
-    (i₁ : Y ⟶ pullback f g) (h₁₁ : i₁ ≫ pullback.fst f g = g ≫ σ)
+    (i₁ : Y ⟶ Limits.pullback f g) (h₁₁ : i₁ ≫ pullback.fst f g = g ≫ σ)
     (h₁₂ : i₁ ≫ pullback.snd f g = 𝟙 Y)
     (x : (DerivedCategory.homologyFunctor
       (ModuleCat.{u} (baseRing (Spec (CommRingCat.of k)).toRingedSpace)) 1).obj
         ((sectionsOverBase (pullback.snd (pullback.fst f g ≫ f) κ).toLRSHom.toShHom).obj
-          (unitObj (pullback (pullback.fst f g ≫ f) κ).toRingedSpace)))
+          (unitObj (Limits.pullback (pullback.fst f g ≫ f) κ).toRingedSpace)))
     (hx₀ : ((DerivedCategory.homologyFunctor _ 1).map
       (sectionsPullbackMap (pullback.snd (pullback.fst f g ≫ f) κ).toLRSHom.toShHom
         (j₀ f g κ i₀).toLRSHom.toShHom
-        (unitObj (pullback (pullback.fst f g ≫ f) κ).toRingedSpace))).hom x = 0)
+        (unitObj (Limits.pullback (pullback.fst f g ≫ f) κ).toRingedSpace))).hom x = 0)
     (hx₁ : ((DerivedCategory.homologyFunctor _ 1).map
       (sectionsPullbackMap (pullback.snd (pullback.fst f g ≫ f) κ).toLRSHom.toShHom
         (j₁ f g κ i₁).toLRSHom.toShHom
-        (unitObj (pullback (pullback.fst f g ≫ f) κ).toRingedSpace))).hom x = 0) :
+        (unitObj (Limits.pullback (pullback.fst f g ≫ f) κ).toRingedSpace))).hom x = 0) :
     x = 0 := by
   let p := pullback.fst f g ≫ f
   let c := (pullback.snd p κ).toLRSHom.toShHom
@@ -1235,7 +1236,7 @@ private theorem eq_zero_of_faces_aux
   have face : ∀ {Z : Scheme.{u}} (q : Z ⟶ S) [IsProper q], UniversallyStructural q →
       Module.Finite (baseRing (Spec (CommRingCat.of k)).toRingedSpace)
         (H k 1 ((derivedPushforward (pullback.snd q κ).toLRSHom.toShHom).obj
-          (unitObj (pullback q κ).toRingedSpace))) ∧
+          (unitObj (Limits.pullback q κ).toRingedSpace))) ∧
       IsIso (_root_.SheafOfModules.unitToPushforwardObjUnit
         (structureSheafHom (pullback.snd q κ).toLRSHom.toShHom)) := by
     intro Z q _ hO
@@ -1256,7 +1257,7 @@ private theorem eq_zero_of_faces_aux
     ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ pullback.snd (i₀ ≫ p) κ)
       (pullback.lift_fst _ _ _)).trans (pullback.lift_snd _ _ _))) ha hb
   have : Module.Finite (baseRing (Spec (CommRingCat.of k)).toRingedSpace)
-      (H k 1 ((derivedPushforward c).obj (unitObj (pullback p κ).toRingedSpace))) := hfin
+      (H k 1 ((derivedPushforward c).obj (unitObj (Limits.pullback p κ).toRingedSpace))) := hfin
   have hy := eq_zero_of_pm k c c₀ c₁ _ _ hπ₀ hπ₁ _ _ _ _ he₀ he₁ h₁₀ h₀₁' hdim _
     (homology_map_pm_apply_eq_zero c _ _ x hx₀) (homology_map_pm_apply_eq_zero c _ _ x hx₁)
   exact eq_zero_of_homology_lerayIso_inv_apply_eq_zero c _ x hy
@@ -1285,7 +1286,7 @@ theorem eq_zero_of_sectionsPullbackMap_faces
           (S.fromSpecResidueField s)).toLRSHom.toShHom).obj
           (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
             (_root_.SheafOfModules.unit (structureSheafRing
-              (pullback (pullback.fst f g ≫ f) (S.fromSpecResidueField s)).toRingedSpace))))))
+              (Limits.pullback (pullback.fst f g ≫ f) (S.fromSpecResidueField s)).toRingedSpace))))))
     (hx₀ : ((DerivedCategory.homologyFunctor _ 1).map
       (sectionsPullbackMap (pullback.snd (pullback.fst f g ≫ f)
           (S.fromSpecResidueField s)).toLRSHom.toShHom
@@ -1300,7 +1301,7 @@ theorem eq_zero_of_sectionsPullbackMap_faces
           ((Category.comp_id _).trans (Category.id_comp _).symm)).toLRSHom.toShHom
         (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
           (_root_.SheafOfModules.unit (structureSheafRing
-            (pullback (pullback.fst f g ≫ f) (S.fromSpecResidueField s)).toRingedSpace)))))).hom
+            (Limits.pullback (pullback.fst f g ≫ f) (S.fromSpecResidueField s)).toRingedSpace)))))).hom
         x = 0)
     (hx₁ : ((DerivedCategory.homologyFunctor _ 1).map
       (sectionsPullbackMap (pullback.snd (pullback.fst f g ≫ f)
@@ -1316,7 +1317,7 @@ theorem eq_zero_of_sectionsPullbackMap_faces
           ((Category.comp_id _).trans (Category.id_comp _).symm)).toLRSHom.toShHom
         (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
           (_root_.SheafOfModules.unit (structureSheafRing
-            (pullback (pullback.fst f g ≫ f) (S.fromSpecResidueField s)).toRingedSpace)))))).hom
+            (Limits.pullback (pullback.fst f g ≫ f) (S.fromSpecResidueField s)).toRingedSpace)))))).hom
         x = 0) :
     x = 0 :=
   eq_zero_of_faces_aux (S.residueField s) f g hfO hgO σ hσ τ hτ
@@ -1339,3 +1340,4 @@ theorem isIso_structureSheafHom_pullback_snd_fst_comp {S X Y : Scheme.{u}} (f : 
 end AlgebraicGeometry.KunnethFirstCohomology
 
 end
+end Stacks

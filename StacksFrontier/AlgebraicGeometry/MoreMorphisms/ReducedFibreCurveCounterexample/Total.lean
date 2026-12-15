@@ -31,11 +31,13 @@ origin its fibre contains the line `x = 0` with multiplicity `n + 1`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.ReducedFibreCurveCounterexample
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -158,25 +160,25 @@ def chartAlg (m : ℕ) : planeRing k →ₐ[k] torusRing k :=
   twist_torusT k m
 
 /-- The affine plane `Spec k[x, y]`. -/
-abbrev plane : Scheme.{u} := Spec (.of (planeRing k))
+abbrev plane : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (planeRing k))
 
 /-- The torus `Spec k[x, t, (xt)⁻¹]`. -/
-abbrev torus : Scheme.{u} := Spec (.of (torusRing k))
+abbrev torus : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (torusRing k))
 
 /-- The `m`-th inclusion of the torus into the plane. -/
 def torusι (m : ℕ) : torus k ⟶ plane k :=
-  Spec.map (CommRingCat.ofHom (chartAlg k m).toRingHom)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartAlg k m).toRingHom)
 
 /-- The `m`-th inclusion of the torus into the plane is the `m`-th twist of the torus followed by
 the localization map `Spec k[x, t, (xt)⁻¹] ⟶ Spec k[x, t]`. -/
 theorem torusι_eq (m : ℕ) : torusι k m =
-    Spec.map (twist k m).toRingEquiv.toCommRingCatIso.hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap (planeRing k) (torusRing k))) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (twist k m).toRingEquiv.toCommRingCatIso.hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (planeRing k) (torusRing k))) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- **The `m`-th chart of the torus is the open subscheme `xy ≠ 0` of the plane.** -/
-instance (m : ℕ) : IsOpenImmersion (torusι k m) := by
+instance (m : ℕ) : AlgebraicGeometry.IsOpenImmersion (torusι k m) := by
   rw [torusι_eq]
   infer_instance
 
@@ -213,23 +215,23 @@ theorem chartAlg_comp_planeMap (m : ℕ) :
 /-- The `m`-th inclusion of the torus into the plane, followed by the `m`-th map to the line, is
 the map from the torus to the punctured line followed by its inclusion into the line. -/
 theorem torusι_specMap_planeMap (m : ℕ) :
-    torusι k m ≫ Spec.map (CommRingCat.ofHom (planeMap k m).toRingHom) =
-      Spec.map (CommRingCat.ofHom (torusMap k).toRingHom) ≫ puncturedLineι k := by
-  rw [torusι, puncturedLineι, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    torusι k m ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (planeMap k m).toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (torusMap k).toRingHom) ≫ puncturedLineι k := by
+  rw [torusι, puncturedLineι, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     ← CommRingCat.ofHom_comp]
   congr 2
   exact congrArg AlgHom.toRingHom (chartAlg_comp_planeMap k m)
 
 /-- **The total space of the counterexample**: copies of the plane, one for each natural number,
 glued along the torus, the `n`-th copy along `y = t / x ^ (n + 1)`. -/
-def total : Scheme.{u} := StarGlue.glued (fun _ : ℕ ↦ plane k) (fun n ↦ torusι k (n + 1))
+def total : AlgebraicGeometry.Scheme.{u} := StarGlue.glued (fun _ : ℕ ↦ plane k) (fun n ↦ torusι k (n + 1))
 
 /-- The `n`-th chart of the total space. -/
 def totalι (n : ℕ) : plane k ⟶ total k :=
   StarGlue.ι (fun _ : ℕ ↦ plane k) (fun n ↦ torusι k (n + 1)) n
 
 /-- Each chart of the total space is an open immersion. -/
-instance (n : ℕ) : IsOpenImmersion (totalι k n) :=
+instance (n : ℕ) : AlgebraicGeometry.IsOpenImmersion (totalι k n) :=
   StarGlue.isOpenImmersion_ι (fun _ : ℕ ↦ plane k) (fun n ↦ torusι k (n + 1)) n
 
 /-- Every point of the total space lies in some chart. -/
@@ -244,13 +246,13 @@ theorem torusι_totalι (m n : ℕ) :
 
 /-- The restriction of the structure morphism to the `n`-th chart. -/
 def chartMap (n : ℕ) : plane k ⟶ base k :=
-  Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom) ≫ baseι k n
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom) ≫ baseι k n
 
 /-- On the torus, the restriction of the structure morphism to the `n`-th chart is the map to the
 punctured line followed by its inclusion into the `0`-th chart of the base. -/
 theorem torusι_chartMap (n : ℕ) :
     torusι k (n + 1) ≫ chartMap k n =
-      Spec.map (CommRingCat.ofHom (torusMap k).toRingHom) ≫ puncturedLineι k ≫ baseι k 0 := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (torusMap k).toRingHom) ≫ puncturedLineι k ≫ baseι k 0 := by
   rw [chartMap, ← Category.assoc, torusι_specMap_planeMap, Category.assoc,
     puncturedLineι_baseι k n 0]
 
@@ -287,35 +289,35 @@ theorem finiteType_planeMap (m : ℕ) : (planeMap k m).toRingHom.FiniteType := b
   infer_instance
 
 /-- The restriction of the structure morphism to each chart is flat. -/
-instance (n : ℕ) : Flat (chartMap k n) := by
-  have : Flat (Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom)) := by
-    rw [Flat.SpecMap_iff, CommRingCat.hom_ofHom]
+instance (n : ℕ) : AlgebraicGeometry.Flat (chartMap k n) := by
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom)) := by
+    rw [AlgebraicGeometry.Flat.SpecMap_iff, CommRingCat.hom_ofHom]
     exact flat_planeMap k (n + 1)
   unfold chartMap
   infer_instance
 
 /-- The restriction of the structure morphism to each chart is locally of finite type. -/
-instance (n : ℕ) : LocallyOfFiniteType (chartMap k n) := by
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom)) := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType), CommRingCat.hom_ofHom]
+instance (n : ℕ) : AlgebraicGeometry.LocallyOfFiniteType (chartMap k n) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom)) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType), CommRingCat.hom_ofHom]
     exact finiteType_planeMap k (n + 1)
   unfold chartMap
   infer_instance
 
 /-- **The counterexample is flat.** -/
-instance : Flat (totalMap k) := by
-  have : IsZariskiLocalAtSource @Flat :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-  refine StarGlue.desc_mem _ _ _ _ _ @Flat (fun n ↦ inferInstanceAs (Flat (chartMap k n))) ?_
+instance : AlgebraicGeometry.Flat (totalMap k) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Flat :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  refine StarGlue.desc_mem _ _ _ _ _ @AlgebraicGeometry.Flat (fun n ↦ inferInstanceAs (AlgebraicGeometry.Flat (chartMap k n))) ?_
   rw [← torusι_chartMap k 0]
   infer_instance
 
 /-- **The counterexample is locally of finite type.** -/
-instance : LocallyOfFiniteType (totalMap k) := by
-  have : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  refine StarGlue.desc_mem _ _ _ _ _ @LocallyOfFiniteType
-    (fun n ↦ inferInstanceAs (LocallyOfFiniteType (chartMap k n))) ?_
+instance : AlgebraicGeometry.LocallyOfFiniteType (totalMap k) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  refine StarGlue.desc_mem _ _ _ _ _ @AlgebraicGeometry.LocallyOfFiniteType
+    (fun n ↦ inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (chartMap k n))) ?_
   rw [← torusι_chartMap k 0]
   infer_instance
 
@@ -323,10 +325,10 @@ instance : LocallyOfFiniteType (totalMap k) := by
 theorem opensRange_torusι (m : ℕ) :
     (torusι k m).opensRange =
       PrimeSpectrum.basicOpen (MvPolynomial.X 0 * MvPolynomial.X 1 : planeRing k) := by
-  have h1 := Scheme.Hom.opensRange_comp_of_isIso
-    (Spec.map (twist k m).toRingEquiv.toCommRingCatIso.hom)
-    (Spec.map (CommRingCat.ofHom (algebraMap (planeRing k) (torusRing k))))
-  have h2 := Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of (planeRing k))
+  have h1 := AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso
+    (AlgebraicGeometry.Spec.map (twist k m).toRingEquiv.toCommRingCatIso.hom)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (planeRing k) (torusRing k))))
+  have h2 := AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of (planeRing k))
     (MvPolynomial.X 0 * MvPolynomial.X 1 : planeRing k)
   ext x
   change x ∈ Set.range (torusι k m) ↔ _
@@ -337,8 +339,8 @@ theorem opensRange_torusι (m : ℕ) :
 abbrev totalChart (n : ℕ) : (total k).Opens := (totalι k n) ''ᵁ ⊤
 
 /-- Each chart of the total space is an affine open. -/
-theorem isAffineOpen_totalChart (n : ℕ) : IsAffineOpen (totalChart k n) :=
-  (isAffineOpen_top (plane k)).image_of_isOpenImmersion (totalι k n)
+theorem isAffineOpen_totalChart (n : ℕ) : AlgebraicGeometry.IsAffineOpen (totalChart k n) :=
+  (AlgebraicGeometry.isAffineOpen_top (plane k)).image_of_isOpenImmersion (totalι k n)
 
 /-- The image of a point of the plane under the `n`-th chart lies in the `n`-th chart. -/
 theorem mem_totalChart (n : ℕ) (y : plane k) : totalι k n y ∈ totalChart k n :=
@@ -352,10 +354,10 @@ theorem preimage_baseChart (n : ℕ) : totalMap k ⁻¹ᵁ baseChart k n = total
     by_cases hjn : j = n
     · subst hjn
       exact mem_totalChart k j w
-    have hx : baseι k j (Spec.map (CommRingCat.ofHom (planeMap k (j + 1)).toRingHom) w) =
+    have hx : baseι k j (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (planeMap k (j + 1)).toRingHom) w) =
         baseι k n y := by
       have h1 : chartMap k j w = totalMap k (totalι k j w) := by
-        rw [← totalι_totalMap k j, Scheme.Hom.comp_apply]
+        rw [← totalι_totalMap k j, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact h1.trans hy.symm
     obtain ⟨v, hv, -⟩ := StarGlue.exists_eq_of_ι_eq_ι (fun _ : ℕ ↦ line k)
       (fun _ ↦ puncturedLineι k) hjn hx
@@ -375,15 +377,16 @@ theorem preimage_baseChart (n : ℕ) : totalMap k ⁻¹ᵁ baseChart k n = total
       congrArg (fun φ : torus k ⟶ total k ↦ φ v') (torusι_totalι k n j)⟩
   · rintro x ⟨y, -, rfl⟩
     change totalMap k (totalι k n y) ∈ baseChart k n
-    rw [← Scheme.Hom.comp_apply, totalι_totalMap, chartMap, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, totalι_totalMap, chartMap, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact mem_baseChart k n _
 
 /-- **The counterexample is affine**, hence quasi-compact. -/
-instance : IsAffineHom (totalMap k) := by
-  refine isAffineHom_of_forall_exists_isAffineOpen (totalMap k) fun x ↦ ?_
+instance : AlgebraicGeometry.IsAffineHom (totalMap k) := by
+  refine AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen (totalMap k) fun x ↦ ?_
   obtain ⟨n, y, rfl⟩ := baseι_jointly_surjective k x
   refine ⟨baseChart k n, mem_baseChart k n y, isAffineOpen_baseChart k n, ?_⟩
   rw [preimage_baseChart]
   exact isAffineOpen_totalChart k n
 
 end AlgebraicGeometry.ReducedFibreCurveCounterexample
+end Stacks

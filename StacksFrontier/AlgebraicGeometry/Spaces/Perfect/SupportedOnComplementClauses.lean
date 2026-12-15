@@ -88,6 +88,7 @@ carried.
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -95,11 +96,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
@@ -131,6 +133,7 @@ theorem isIso_map_unit_app_of_isIso_counit_app {L : D ⥤ C} {R : C ⥤ D} (adj 
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.ShiftedHom
+open scoped _root_.CategoryTheory.ShiftedHom
 
 /-- A functor commuting with shifts is bijective on morphisms `X ⟶ Y` as soon as it is
 bijective on the shifted morphisms of degree `0`. -/
@@ -157,8 +160,9 @@ theorem bijective_map_of_bijective_map_zero {C : Type u₁} [Category.{v₁} C] 
 end CategoryTheory.ShiftedHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -202,7 +206,7 @@ theorem bijective_shiftedHomMap_edsEtale_of_forall_eq_zero
       (isEtale_edsEtaleHom B S hS hsq))
     (etaleModuleLowerShriekAdjunction B S hS (edsInterHom B S hS hsq)
       (isEtale_edsInterHom B S hS hsq)) G
-  have hL := fun k : ℤ => mayerVietoris_shiftedHom_longExactSequence_restrictions
+  have hL := fun k : ℤ => CategoryTheory.mayerVietoris_shiftedHom_longExactSequence_restrictions
     (etaleModuleLowerShriekAdjunction B S hS (edsOpenHom B S hS hsq)
       (isEtale_edsOpenHom B S hS hsq))
     (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
@@ -238,7 +242,7 @@ theorem bijective_map_edsEtale_of_isZero_target
     Function.Bijective (fun g : G ⟶ E =>
       (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
         (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.map g) :=
-  ShiftedHom.bijective_map_of_bijective_map_zero _
+  CategoryTheory.ShiftedHom.bijective_map_of_bijective_map_zero _
     (bijective_shiftedHomMap_edsEtale_of_forall_eq_zero B S hS hsq G E
       (fun m _ => ((shiftFunctor _ m).map_isZero hU).eq_of_tgt _ _)
       (fun m _ => ((shiftFunctor _ m).map_isZero hP).eq_of_tgt _ _) 0)
@@ -255,7 +259,7 @@ theorem bijective_map_edsEtale_of_isZero_source
     Function.Bijective (fun g : E ⟶ G =>
       (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
         (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.map g) :=
-  ShiftedHom.bijective_map_of_bijective_map_zero _
+  CategoryTheory.ShiftedHom.bijective_map_of_bijective_map_zero _
     (bijective_shiftedHomMap_edsEtale_of_forall_eq_zero B S hS hsq E G
       (fun _ _ => hU.eq_of_src _ _) (fun _ _ => hP.eq_of_src _ _) 0)
 
@@ -293,7 +297,7 @@ theorem isIso_unit_derivedRestrict_of_cohomologySupportedOn
     (hE : CohomologySupportedOn B S hS W.obj W.property (edsComplementPoints B S hS Uo) E) :
     IsIso (adjPush.unit.app E) :=
   have h := isZero_edsOpen_and_edsInter_of_cohomologySupportedOn B S hS hsq E hE
-  Adjunction.isIso_unit_app_of_bijective_map adjPush E fun G =>
+  CategoryTheory.Adjunction.isIso_unit_app_of_bijective_map adjPush E fun G =>
     bijective_map_edsEtale_of_isZero_target B S hS hsq G E h.1 h.2
 
 /-- Let `(U ⊆ X, j : V ⟶ X)` be an elementary distinguished square of algebraic spaces over a
@@ -313,7 +317,7 @@ theorem isIso_counit_derivedRestrict_of_cohomologySupportedOn
     (hE : CohomologySupportedOn B S hS W.obj W.property (edsComplementPoints B S hS Uo) E) :
     IsIso (adjShriek.counit.app E) :=
   have h := isZero_edsOpen_and_edsInter_of_cohomologySupportedOn B S hS hsq E hE
-  Adjunction.isIso_counit_app_of_bijective_map adjShriek E fun G =>
+  CategoryTheory.Adjunction.isIso_counit_app_of_bijective_map adjShriek E fun G =>
     bijective_map_edsEtale_of_isZero_source B S hS hsq E G h.1 h.2
 
 /-- **The image of the points of the intersection of an elementary distinguished square lies
@@ -381,15 +385,15 @@ theorem isIso_unit_mapDerivedCategory_lowerShriek_of_cohomologySupportedOn
       (edsEtale B S hS hsq).property))
     (hF : CohomologySupportedOn B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property
       (edsEtalePreimageComplementPoints B S hS hsq) F) :
-    IsIso ((etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.unit.app F) := by
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))).unit.app F) := by
   have hcounit := isIso_counit_derivedRestrict_of_cohomologySupportedOn B S hS hsq
-    (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory _
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))) _
     (cohomologySupportedOn_lowerShriek_of_cohomologySupportedOn B S hS hsq F hF)
-  have hmap := Adjunction.isIso_map_unit_app_of_isIso_counit_app
-    (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory F
+  have hmap := CategoryTheory.Adjunction.isIso_map_unit_app_of_isIso_counit_app
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))) F
   exact isIso_of_isIso_mapDerivedCategory_map_leftAdjoint_etaleModulePullback B S hS
     (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)
     (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
@@ -436,8 +440,8 @@ theorem isIso_unit_derivedRestrict_shriek_of_cohomologySupportedOn
     IsIso (adjPush.unit.app (shriekD.obj F)) := by
   rw [NatTrans.isIso_app_iff_of_iso adjPush.unit
     ((Adjunction.leftAdjointUniq adjShriek
-      (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-        (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory).app F)]
+      (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+        (isEtale_edsEtaleHom B S hS hsq)))).app F)]
   exact isIso_unit_derivedRestrict_of_cohomologySupportedOn B S hS hsq adjPush _
     (cohomologySupportedOn_lowerShriek_of_cohomologySupportedOn B S hS hsq F hF)
 
@@ -460,17 +464,17 @@ theorem isIso_counit_derivedPushforward_of_cohomologySupportedOn
     (hF : CohomologySupportedOn B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property
       (edsEtalePreimageComplementPoints B S hS hsq) F) :
     IsIso (adjPush.counit.app F) := by
-  have hunit : IsIso ((etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.unit.app F) :=
+  have hunit : IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))).unit.app F) :=
     isIso_unit_mapDerivedCategory_lowerShriek_of_cohomologySupportedOn B S hS hsq F hF
   have hη := isIso_unit_derivedRestrict_of_cohomologySupportedOn B S hS hsq adjPush _
     (cohomologySupportedOn_lowerShriek_of_cohomologySupportedOn B S hS hsq F hF)
-  have hε := Adjunction.isIso_counit_app_obj_of_isIso_unit_app adjPush
+  have hε := CategoryTheory.Adjunction.isIso_counit_app_obj_of_isIso_unit_app adjPush
     ((etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
       (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.obj F) hη
   exact (NatTrans.isIso_app_iff_of_iso adjPush.counit
-    (asIso ((etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.unit.app F))).2 hε
+    (asIso ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))).unit.app F))).2 hε
 
 /-- Let `(U ⊆ X, j : V ⟶ X)` be an elementary distinguished square of algebraic spaces over a
 scheme `S` and set `T = |X| \ |U|`.  Let `j_!` and `Rj_*` be a left and a right adjoint of
@@ -547,3 +551,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

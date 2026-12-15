@@ -103,24 +103,26 @@ point, and not the whole tag.
 * [Stacks Project, Tag 06UC](https://stacks.math.columbia.edu/tag/06UC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point at which every section of a list vanishes lies on the zero scheme of the list.**
 The germs generate an ideal contained in the maximal ideal of the local ring, so no section of
 the list is invertible at the point, which is membership of the zero locus. -/
-theorem mem_support_ofIdealTop_of_germ_mem_maximalIdeal {X : Scheme.{u}} (x : X)
+theorem mem_support_ofIdealTop_of_germ_mem_maximalIdeal {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (l : List Γ(X, ⊤))
     (h : ∀ f ∈ l, X.presheaf.germ ⊤ x trivial f ∈
       IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :
-    x ∈ (Scheme.IdealSheafData.ofIdealTop (Ideal.ofList l)).support := by
-  rw [← SetLike.mem_coe, Scheme.IdealSheafData.coe_support_ofIdealTop,
-    Scheme.mem_zeroLocus_iff]
+    x ∈ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList l)).support := by
+  rw [← SetLike.mem_coe, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_ofIdealTop,
+    AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
   intro s hs hx
   have hle : Ideal.map (X.presheaf.germ ⊤ x trivial).hom (Ideal.ofList l) ≤
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
@@ -149,17 +151,17 @@ theorem isPullback_of_mono_restrict {C : Type*} [Category C] {P X Y Y' Z : C}
 
 /-- Restricting a morphism to an open containing its whole image and composing back with the open
 immersion recovers the morphism. -/
-theorem topIso_inv_resLE_comp_ι {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
+theorem topIso_inv_resLE_comp_ι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
     (h : (⊤ : X.Opens) ≤ f ⁻¹ᵁ V) : (X.topIso.inv ≫ f.resLE V ⊤ h) ≫ V.ι = f := by
-  rw [Category.assoc, Scheme.Hom.resLE_comp_ι, ← Category.assoc, Scheme.toIso_inv_ι,
+  rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι,
     Category.id_comp]
 
 /-- On an affine scheme, the pullback of the zero scheme of finitely many global sections is the
 zero scheme of their pullbacks. -/
-theorem comap_ofIdealTop_ofList_ofFn {X Y : Scheme.{u}} [IsAffine Y] (g : X ⟶ Y) {d : ℕ}
+theorem comap_ofIdealTop_ofList_ofFn {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (g : X ⟶ Y) {d : ℕ}
     (s : Fin d → Γ(Y, ⊤)) (c : Fin d → Γ(X, ⊤)) (h : ∀ i, g.appTop.hom (s i) = c i) :
-    (Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn s))).comap g =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn c)) := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn s))).comap g =
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn c)) := by
   rw [Stacks.AlgebraicGeometry.comap_ofIdealTop g (Ideal.ofList (List.ofFn s))]
   congr 1
   rw [show (Ideal.ofList (List.ofFn s)) = Ideal.span {x | x ∈ List.ofFn s} from rfl,
@@ -174,13 +176,13 @@ theorem comap_ofIdealTop_ofList_ofFn {X Y : Scheme.{u}} [IsAffine Y] (g : X ⟶ 
 
 /-- If `f x` lies outside the basic open of a section `s`, then the germ at `x` of the pullback
 of `s` lies in the maximal ideal. -/
-theorem germ_appLE_mem_maximalIdeal {X Y : Scheme.{u}} (f : X ⟶ Y) {V : Y.Opens}
+theorem germ_appLE_mem_maximalIdeal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {V : Y.Opens}
     (e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ V) (s : Γ(Y, V)) (x : X) (hx : f x ∉ Y.basicOpen s) :
     X.presheaf.germ ⊤ x trivial ((f.appLE V ⊤ e).hom s) ∈
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   refine (IsLocalRing.mem_maximalIdeal _).2 fun hu => hx ?_
   have hw : x ∈ X.basicOpen ((f.appLE V ⊤ e).hom s) := (X.mem_basicOpen_top _ x).2 hu
-  rw [Scheme.basicOpen_appLE f ⊤ V e s] at hw
+  rw [AlgebraicGeometry.Scheme.basicOpen_appLE f ⊤ V e s] at hw
   exact hw.2
 
 /-- **The slicing step of Stacks 06MF, with the slice taken downstairs.** Let `a, b : R ⟶ U` be
@@ -214,27 +216,27 @@ chart of the target needs that square and not only the commuting triangle: the c
 `Ts` with the base change of the chart `Zs ⟶ 𝒴₀` along the smooth chart `U ⟶ 𝒴₀` is the base
 change of the open immersion `W ⟶ R` followed by the base change of the chart
 `R ⟶ U ×_{𝒴₀} U`, and both of those are read off that square. -/
-theorem exists_mono_flat_surjective_slice_of_smooth {R U : Scheme.{u}}
-    (a b : R ⟶ U) [Smooth a] [Smooth b] (r₀ : R)
+theorem exists_mono_flat_surjective_slice_of_smooth {R U : AlgebraicGeometry.Scheme.{u}}
+    (a b : R ⟶ U) [AlgebraicGeometry.Smooth a] [AlgebraicGeometry.Smooth b] (r₀ : R)
     (hiso : IsIsolatedPoint ((b.fiberι (b r₀) ≫ a).asFiber (b.asFiber r₀))) :
-    ∃ (Zs Ts : Scheme.{u}) (ιZ : Zs ⟶ U) (j : Ts ⟶ R) (kk : Ts ⟶ Zs) (t₀ : Ts),
+    ∃ (Zs Ts : AlgebraicGeometry.Scheme.{u}) (ιZ : Zs ⟶ U) (j : Ts ⟶ R) (kk : Ts ⟶ Zs) (t₀ : Ts),
       Mono ιZ ∧ Mono j ∧ kk ≫ ιZ = j ≫ a ∧
-        Flat kk ∧ LocallyOfFinitePresentation kk ∧ Function.Surjective kk.base ∧
-        Flat (j ≫ b) ∧ LocallyOfFinitePresentation (j ≫ b) ∧ j t₀ = r₀ ∧
+        AlgebraicGeometry.Flat kk ∧ AlgebraicGeometry.LocallyOfFinitePresentation kk ∧ Function.Surjective kk.base ∧
+        AlgebraicGeometry.Flat (j ≫ b) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (j ≫ b) ∧ j t₀ = r₀ ∧
         (IsClosed ({b.asFiber r₀} : Set (b.fiber (b r₀))) → quasiFiniteAt (j ≫ b) t₀) ∧
-        ∃ (W : Scheme.{u}) (jW : W ⟶ R) (jT : Ts ⟶ W), IsOpenImmersion jW ∧ jT ≫ jW = j ∧
+        ∃ (W : AlgebraicGeometry.Scheme.{u}) (jW : W ⟶ R) (jT : Ts ⟶ W), AlgebraicGeometry.IsOpenImmersion jW ∧ jT ≫ jW = j ∧
           IsPullback jT kk (jW ≫ a) ιZ := by
   classical
   obtain ⟨d, V, hrV, s, hVaff, hmem, W, jW, hjW, w, hWV, cf, hWaff, hjw, hcf, hflat, hlfp,
       hqf⟩ :=
     exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth a b r₀ hiso
   have := hjW
-  have : IsAffine V.toScheme := hVaff
+  have : AlgebraicGeometry.IsAffine V.toScheme := hVaff
   have hVtop : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun x _ => x.property
   -- factor `jW ≫ a` through the affine open `V`
   set gV : W ⟶ V.toScheme := W.topIso.inv ≫ (jW ≫ a).resLE V ⊤ hWV with hgVdef
   have hgV : gV ≫ V.ι = jW ≫ a := topIso_inv_resLE_comp_ι _ _ _
-  have hgVsmooth : Smooth gV := by
+  have hgVsmooth : AlgebraicGeometry.Smooth gV := by
     rw [hgVdef]
     infer_instance
   -- the functions cutting the slice, read on the affine open `V`
@@ -246,15 +248,15 @@ theorem exists_mono_flat_surjective_slice_of_smooth {R U : Scheme.{u}}
   have hWV2 : (⊤ : W.Opens) ≤ (gV ≫ V.ι) ⁻¹ᵁ V := by rwa [hgV]
   have hgVapp : ∀ i, gV.appTop.hom (sV i) = cf i := by
     intro i
-    rw [hcf i, key (s i) hgV.symm hWV hWV2, hsVdef, Scheme.Hom.appTop,
-      Scheme.Hom.app_eq_appLE]
+    rw [hcf i, key (s i) hgV.symm hWV hWV2, hsVdef, AlgebraicGeometry.Scheme.Hom.appTop,
+      AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom
-      (Scheme.Hom.appLE_comp_appLE gV V.ι V ⊤ (gV ⁻¹ᵁ ⊤) hVtop le_rfl)) (s i)
+      (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE gV V.ι V ⊤ (gV ⁻¹ᵁ ⊤) hVtop le_rfl)) (s i)
   -- the zero scheme downstairs and its pullback upstairs
   set D : V.toScheme.IdealSheafData :=
-    Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn sV)) with hDdef
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn sV)) with hDdef
   have hcomap : D.comap gV =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cf)) :=
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cf)) :=
     comap_ofIdealTop_ofList_ofFn gV sV cf hgVapp
   rw [← hcomap] at hflat hlfp hqf
   -- the point of the slice upstairs over `r₀`
@@ -268,18 +270,18 @@ theorem exists_mono_flat_surjective_slice_of_smooth {R U : Scheme.{u}}
     rw [hjw, U.mem_basicOpen (s i) (a r₀) hrV]
     exact (IsLocalRing.mem_maximalIdeal _).1 (hmem i)
   obtain ⟨t₀, ht₀⟩ : w ∈ Set.range (D.comap gV).subschemeι := by
-    rw [Scheme.IdealSheafData.range_subschemeι, hcomap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hcomap]
     exact mem_support_ofIdealTop_of_germ_mem_maximalIdeal w (List.ofFn cf) hgerm
   -- the covering morphism from the slice upstairs to the slice downstairs
   set kkfull : (D.comap gV).subscheme ⟶ D.subscheme :=
     (D.comapIso gV).hom ≫ pullback.snd gV D.subschemeι with hkkfulldef
   have hkkι : kkfull ≫ D.subschemeι = (D.comap gV).subschemeι ≫ gV := by
     rw [hkkfulldef, Category.assoc, ← pullback.condition, ← Category.assoc,
-      Scheme.IdealSheafData.comapIso_hom_fst]
-  have hkkflat : Flat kkfull := by
+      AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
+  have hkkflat : AlgebraicGeometry.Flat kkfull := by
     rw [hkkfulldef]
     infer_instance
-  have hkklfp : LocallyOfFinitePresentation kkfull := by
+  have hkklfp : AlgebraicGeometry.LocallyOfFinitePresentation kkfull := by
     rw [hkkfulldef]
     infer_instance
   have hkkιpt : ∀ t, gV ((D.comap gV).subschemeι t) = D.subschemeι (kkfull t) := fun t =>
@@ -290,7 +292,7 @@ theorem exists_mono_flat_surjective_slice_of_smooth {R U : Scheme.{u}}
       rw [Iso.inv_hom_id]
       rfl⟩
   have hrangekk : Set.range kkfull.base = D.subschemeι.base ⁻¹' Set.range gV.base := by
-    rw [← Scheme.Pullback.range_snd (f := gV) (g := D.subschemeι)]
+    rw [← AlgebraicGeometry.Scheme.Pullback.range_snd (f := gV) (g := D.subschemeι)]
     refine Set.Subset.antisymm (fun x hx => ?_) (fun x hx => ?_)
     · obtain ⟨t, rfl⟩ := hx
       exact ⟨(D.comapIso gV).hom t, by rw [hkkfulldef]; rfl⟩
@@ -329,7 +331,7 @@ theorem exists_mono_flat_surjective_slice_of_smooth {R U : Scheme.{u}}
   · -- the slice upstairs is the base change of the slice downstairs along `W ⟶ U`
     refine ⟨W, jW, (D.comap gV).subschemeι, hjW, rfl, ?_⟩
     have hs : IsPullback (D.comap gV).subschemeι kkfull gV D.subschemeι :=
-      isPullback_of_isClosedImmersion _ _ _ _ hkkι.symm (by simp)
+      AlgebraicGeometry.isPullback_of_isClosedImmersion _ _ _ _ hkkι.symm (by simp)
     have hsOz : IsPullback (D.comap gV).subschemeι kk gV (Oz.ι ≫ D.subschemeι) :=
       isPullback_of_mono_restrict hs hkkfac
     have hfin := isPullback_comp_mono hsOz V.ι
@@ -339,7 +341,7 @@ namespace Stack
 
 attribute [local instance] AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart construction of Stacks 06MF at a point.** Let `𝒴₀` be an algebraic stack over `S`
 which is locally quasi-finite over a field-valued point `Spec(k) ⟶ S` of the base, and let `y` be
@@ -376,7 +378,7 @@ the point of it — the **fibre product square** which identifies `T` with `W ×
 morphisms: it is what makes the comparison of `T` with the base change `U ×_{𝒴₀} Z` étale, which
 is `AlgebraicGeometry.Stack.exists_presheafEtale_comparison_of_isPullback_relationSlice`. -/
 theorem exists_flat_isLocallyOfFinitePresentation_chart_at_point
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (𝒴₀ : Stack.AlgebraicStacks.{u, w} B S hS)
     (q : 𝒴₀ ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (hq : AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyQuasiFinite B S hS q)
@@ -395,22 +397,22 @@ theorem exists_flat_isLocallyOfFinitePresentation_chart_at_point
         AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS pc ∧
         Nonempty (Stack.schemeStackMap.{u, w} B S hS kT ≫ c ≅
           Stack.schemeStackMap.{u, w} B S hS bT ≫ pc) ∧
-        Flat ((BigFppfOver.toScheme B S hS).map kT) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map kT) ∧
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map kT) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map kT) ∧
         Function.Surjective ((BigFppfOver.toScheme B S hS).map kT).base ∧
         (BigFppfOver.toScheme B S hS).map kT t = z₀ ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map bT) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map bT) ∧
         quasiFiniteAt ((BigFppfOver.toScheme B S hS).map bT) t ∧
         ∃ (Fc : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
           (eFc : StacksRepresentableCFG.EquivalenceOver
             (Stack.twoFibreProductSquareAlgebraicStacks B S hS pc pc).pt.val.val.p
-            (presheafOfCategories (Fc ⋙ typeToCat)).p)
+            (CategoryTheory.presheafOfCategories (Fc ⋙ typeToCat)).p)
           (Rc Wc : BigFppfOver B S hS) (cRc : yoneda.obj Rc ⟶ Fc)
           (ιc : Z ⟶ Uc) (jWc : Wc ⟶ Rc) (jTc : T ⟶ Wc),
           (MorphismProperty.inverseImage
-            (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf cRc ∧
-          Etale ((BigFppfOver.toScheme B S hS).map jWc) ∧
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jWc) ∧
           c = Stack.schemeStackMap.{u, w} B S hS ιc ≫ pc ∧
           bT = jTc ≫ jWc ≫ Stack.chartLeg B S hS Uc pc
             (Stack.twoFibreProductSquareAlgebraicStacks B S hS pc pc) Fc eFc Rc cRc
@@ -425,7 +427,7 @@ theorem exists_flat_isLocallyOfFinitePresentation_chart_at_point
   obtain ⟨U, p, z, hpsmooth, hclosed, hpz⟩ :=
     exists_isClosed_smoothChart_of_discreteTopology.{u, w} B S hS 𝒴₀ hdisc y
   -- the charted self-intersection of the chart
-  have hPfp : Bicategory.IsTwoFibreProduct
+  have hPfp : CategoryTheory.Bicategory.IsTwoFibreProduct
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p) :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS p p
   have hprep : IsRepresentableByAlgebraicSpaces B S hS p.hom.hom :=
@@ -441,10 +443,10 @@ theorem exists_flat_isLocallyOfFinitePresentation_chart_at_point
   obtain ⟨R, cR, hcRsurj, hcRetale⟩ := hF.exists_atlas
   have hab := smooth_chartLeg B S hS U p (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p)
     F eF R cR hF hcRetale hpsmooth hPfp
-  have : Smooth ((BigFppfOver.toScheme B S hS).map (Stack.chartLeg B S hS U p
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (Stack.chartLeg B S hS U p
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p).fst)) := hab.1
-  have : Smooth ((BigFppfOver.toScheme B S hS).map (Stack.chartLeg B S hS U p
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (Stack.chartLeg B S hS U p
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p).snd)) := hab.2
   obtain ⟨r₀, har, hbr⟩ := exists_point_chartLeg_eq B S hS U p
@@ -530,7 +532,7 @@ theorem exists_flat_isLocallyOfFinitePresentation_chart_at_point
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p).snd, t₀, hpsmooth, ?_,
       hkflat, hklfp, (fun x => hksurj x), rfl, ?_, ?_, F, eF, R, Wsite, cR, ιsite, jWsite,
-      jTsite, hcRetale, inferInstanceAs (Etale jWs), rfl, ?_, ?_⟩
+      jTsite, hcRetale, inferInstanceAs (AlgebraicGeometry.Etale jWs), rfl, ?_, ?_⟩
     · obtain ⟨e⟩ := nonempty_twoIso_comp_chartLeg_restrict B S hS U p
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS p p) F eF R cR Tsite jsite
       exact ⟨(Bicategory.associator _ _ p).symm ≪≫
@@ -551,3 +553,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

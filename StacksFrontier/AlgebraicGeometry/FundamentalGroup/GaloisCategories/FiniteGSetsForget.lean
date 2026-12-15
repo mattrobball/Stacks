@@ -55,9 +55,10 @@ case is the repository's own `ContAction`.
 * [Stacks Project, Tag 04JJ](https://stacks.math.columbia.edu/tag/04JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open scoped FintypeCatDiscrete
 
 namespace CategoryTheory
@@ -88,3 +89,4 @@ theorem equiv_finiteContinuousGSet (G : Type u) [Group G] [TopologicalSpace G] :
 end CategoryTheory
 
 end
+end Stacks

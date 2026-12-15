@@ -121,7 +121,7 @@ variable (f : X ⟶ S) [LocallyOfFiniteType f] (g : S' ⟶ S) (h : S'' ⟶ S') (
 `(X ×_S S') ×_{S'} S''` over `u` to the fibre of `X ×_S S'` over `h u`. -/
 abbrev secondFiberMap :
     (pullback.snd (pullback.snd f g) h).fiber u ⟶ (pullback.snd f g).fiber (h u) :=
-  restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h)
+  AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h)
     (pullback.fst (pullback.snd f g) h) h pullback.condition u
 
 /-- The canonical morphism of fibres from the fibre of the twofold base change
@@ -129,7 +129,7 @@ abbrev secondFiberMap :
 abbrev compFiberMapOfBaseChange :
     (pullback.snd (pullback.snd f g) h).fiber u ⟶ f.fiber (g (h u)) :=
   secondFiberMap f g h u ≫
-    restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h u)
+    AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h u)
 
 /-- `Spec` turns the factorization of the residue field map of a composite into a composite of
 base-change morphisms, in the order the two base changes are taken. -/
@@ -155,7 +155,7 @@ omit [LocallyOfFiniteType f] in
 fibre of `f` over `g (h u)`, with the residue field extension written as the composite of the
 two extensions. -/
 theorem isPullback_restrictedFiberMap_comp :
-    IsPullback (restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+    IsPullback (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
         pullback.condition u)
       ((pullback.snd f (h ≫ g)).fiberToSpecResidueField u)
       (f.fiberToSpecResidueField (g (h u)))
@@ -176,8 +176,8 @@ def compBaseChangeFiberIso :
   (asIso (pullback.map (pullback.snd (pullback.snd f g) h) (S''.fromSpecResidueField u)
       (pullback.snd f (h ≫ g)) (S''.fromSpecResidueField u)
       (pullbackLeftPullbackSndIso f g h).hom (𝟙 _) (𝟙 _) hbase hfib) :
-    pullback (pullback.snd (pullback.snd f g) h) (S''.fromSpecResidueField u) ≅
-      pullback (pullback.snd f (h ≫ g)) (S''.fromSpecResidueField u))
+    Limits.pullback (pullback.snd (pullback.snd f g) h) (S''.fromSpecResidueField u) ≅
+      Limits.pullback (pullback.snd f (h ≫ g)) (S''.fromSpecResidueField u))
 
 omit [LocallyOfFiniteType f] in
 /-- `Stacks.Chow.compBaseChangeFiberIso` is induced by the pasting isomorphism of the total
@@ -203,38 +203,38 @@ omit [LocallyOfFiniteType f] in
 `f` over `g (h u)`. -/
 @[reassoc] theorem compBaseChangeFiberIso_hom_fst :
     (compBaseChangeFiberIso f g h u).hom ≫
-        restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
           pullback.condition u =
       compFiberMapOfBaseChange f g h u := by
   have hfib : IsPullback (f.fiberι (g (h u))) (f.fiberToSpecResidueField (g (h u))) f
       (S.fromSpecResidueField (g (h u))) := IsPullback.of_hasPullback _ _
   have hL : ((compBaseChangeFiberIso f g h u).hom ≫
-        restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
           pullback.condition u) ≫ f.fiberι ((h ≫ g) u) =
       (pullback.snd (pullback.snd f g) h).fiberι u ≫
         pullback.fst (pullback.snd f g) h ≫ pullback.fst f g := by
-    simp only [Category.assoc, restrictedFiberMap_fiberι,
+    simp only [Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι,
       compBaseChangeFiberIso_hom_fiberι_assoc, pullbackLeftPullbackSndIso_hom_fst]
   have hR : compFiberMapOfBaseChange f g h u ≫ f.fiberι (g (h u)) =
       (pullback.snd (pullback.snd f g) h).fiberι u ≫
         pullback.fst (pullback.snd f g) h ≫ pullback.fst f g := by
     unfold compFiberMapOfBaseChange secondFiberMap
-    rw [Category.assoc, restrictedFiberMap_fiberι, ← Category.assoc,
-      restrictedFiberMap_fiberι, Category.assoc]
+    rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι, ← Category.assoc,
+      AlgebraicGeometry.restrictedFiberMap_fiberι, Category.assoc]
   have hL' : ((compBaseChangeFiberIso f g h u).hom ≫
-        restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
           pullback.condition u) ≫ f.fiberToSpecResidueField ((h ≫ g) u) =
       (pullback.snd (pullback.snd f g) h).fiberToSpecResidueField u ≫
         Spec.map (h.residueFieldMap u) ≫ Spec.map (g.residueFieldMap (h u)) := by
-    rw [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
+    rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
       compBaseChangeFiberIso_hom_snd, specMap_residueFieldMap_comp]
     simp
   have hR' : compFiberMapOfBaseChange f g h u ≫ f.fiberToSpecResidueField (g (h u)) =
       (pullback.snd (pullback.snd f g) h).fiberToSpecResidueField u ≫
         Spec.map (h.residueFieldMap u) ≫ Spec.map (g.residueFieldMap (h u)) := by
     unfold compFiberMapOfBaseChange secondFiberMap
-    rw [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
-      restrictedFiberMap_comp_fiberToSpecResidueField]
+    rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
+      AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField]
     simp
   exact hfib.hom_ext (hL.trans hR.symm) (hL'.trans hR'.symm)
 
@@ -275,7 +275,7 @@ theorem baseChangeFamily_apply_comp_mul (α : FamilyOfCycles f r)
             (compFiberMapOfBaseChange f g h u x) *
           flatPullbackWeight (fieldChowSituation ↥(S'.residueField (h u)))
             ((pullback.snd f g).fiberToSpecResidueField (h u))
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
               (h u)) (r : ℤ) (secondFiberMap f g h u x) *
         flatPullbackWeight (fieldChowSituation ↥(S''.residueField u))
           ((pullback.snd (pullback.snd f g) h).fiberToSpecResidueField u)
@@ -292,7 +292,7 @@ theorem flatPullbackWeight_mul_comp (x : (pullback.snd (pullback.snd f g) h).fib
       (f.fiberToSpecResidueField (g (h u))) (compFiberMapOfBaseChange f g h u x) = (r : ℤ)) :
     flatPullbackWeight (fieldChowSituation ↥(S'.residueField (h u)))
           ((pullback.snd f g).fiberToSpecResidueField (h u))
-          (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h u))
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h u))
           (r : ℤ) (secondFiberMap f g h u x) *
         flatPullbackWeight (fieldChowSituation ↥(S''.residueField u))
           ((pullback.snd (pullback.snd f g) h).fiberToSpecResidueField u)
@@ -331,7 +331,7 @@ theorem baseChangeFamily_apply_compBaseChangeFiberIso (α : FamilyOfCycles f r)
       (baseChangeFamily f (h ≫ g) r α u :
           AlgebraicCycle ((pullback.snd f (h ≫ g)).fiber u) ℤ)
         ((compBaseChangeFiberIso f g h u).hom x) := by
-  have hpt : restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+  have hpt : AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
         pullback.condition u ((compBaseChangeFiberIso f g h u).hom x) =
       compFiberMapOfBaseChange f g h u x :=
     (Scheme.Hom.comp_apply (compBaseChangeFiberIso f g h u).hom _ x).symm.trans
@@ -342,7 +342,7 @@ theorem baseChangeFamily_apply_compBaseChangeFiberIso (α : FamilyOfCycles f r)
     ((pullback.snd f (h ≫ g)).fiberToSpecResidueField u)
     (𝟙 (f.fiber (g (h u)))) (compBaseChangeFiberIso f g h u).hom
     (compBaseChangeFiberIso_hom_snd f g h u) (compFiberMapOfBaseChange f g h u)
-    (restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
       pullback.condition u)
     ((Category.comp_id _).trans (compBaseChangeFiberIso_hom_fst f g h u).symm) (r : ℤ) x
   calc (baseChangeFamily (pullback.snd f g) h r (baseChangeFamily f g r α) u :
@@ -354,11 +354,11 @@ theorem baseChangeFamily_apply_compBaseChangeFiberIso (α : FamilyOfCycles f r)
             (compFiberMapOfBaseChange f g h u) (r : ℤ) x :=
         baseChangeFamily_apply_comp f g h r u α x
     _ = (α (g (h u)) : AlgebraicCycle (f.fiber (g (h u))) ℤ)
-            (restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
               pullback.condition u ((compBaseChangeFiberIso f g h u).hom x)) *
           flatPullbackWeight (fieldChowSituation ↥(S''.residueField u))
             ((pullback.snd f (h ≫ g)).fiberToSpecResidueField u)
-            (restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h ≫ g)) (pullback.fst f (h ≫ g)) (h ≫ g)
               pullback.condition u) (r : ℤ) ((compBaseChangeFiberIso f g h u).hom x) := by
         rw [hw, hpt]
         rfl
@@ -385,8 +385,8 @@ def baseChangeFiberCongr {k₁ k₂ : S'' ⟶ S} (e : k₁ = k₂) (u : S'') :
   (asIso (pullback.map (pullback.snd f k₁) (S''.fromSpecResidueField u)
       (pullback.snd f k₂) (S''.fromSpecResidueField u)
       (pullback.congrHom (show f = f from rfl) e).hom (𝟙 _) (𝟙 _) hbase hfib) :
-    pullback (pullback.snd f k₁) (S''.fromSpecResidueField u) ≅
-      pullback (pullback.snd f k₂) (S''.fromSpecResidueField u))
+    Limits.pullback (pullback.snd f k₁) (S''.fromSpecResidueField u) ≅
+      Limits.pullback (pullback.snd f k₂) (S''.fromSpecResidueField u))
 
 omit [LocallyOfFiniteType f] in
 /-- `Stacks.Chow.baseChangeFiberCongr` is induced by the identification of the total spaces. -/
@@ -427,8 +427,8 @@ variable (f : X ⟶ S) (g : S' ⟶ S)
 space `(S' ×_S S') ×_S X` of the source; the isomorphism is the composite of the two pasting
 isomorphisms with the identification coming from `pr₁ ≫ g = pr₂ ≫ g`. -/
 def overlapComparison :
-    pullback (pullback.snd f g) (pullback.fst g g) ≅
-      pullback (pullback.snd f g) (pullback.snd g g) :=
+    Limits.pullback (pullback.snd f g) (pullback.fst g g) ≅
+      Limits.pullback (pullback.snd f g) (pullback.snd g g) :=
   pullbackLeftPullbackSndIso f g (pullback.fst g g) ≪≫
     pullback.congrHom rfl pullback.condition ≪≫
       (pullbackLeftPullbackSndIso f g (pullback.snd g g)).symm
@@ -456,27 +456,27 @@ over a point `t` of `S'' = S' ×_S S'`. It identifies the cycles on the fibre of
 `(X ×_S S') ×_{S', pr₁} S''` over `t` with the cycles on the fibre of
 `(X ×_S S') ×_{S', pr₂} S''` over `t`, and so lets the two pullbacks `pr₁^*α'` and `pr₂^*α'` be
 compared. -/
-def overlapFiberComparison (t : (pullback g g : Scheme.{u})) :
+def overlapFiberComparison (t : (Limits.pullback g g : Scheme.{u})) :
     (pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t ≅
       (pullback.snd (pullback.snd f g) (pullback.snd g g)).fiber t :=
-  have hbase : pullback.snd (pullback.snd f g) (pullback.fst g g) ≫ 𝟙 (pullback g g) =
+  have hbase : pullback.snd (pullback.snd f g) (pullback.fst g g) ≫ 𝟙 (Limits.pullback g g) =
       (overlapComparison f g).hom ≫ pullback.snd (pullback.snd f g) (pullback.snd g g) := by
     simp
-  have hfib : (pullback g g).fromSpecResidueField t ≫ 𝟙 (pullback g g) =
-      𝟙 (Spec ((pullback g g).residueField t)) ≫ (pullback g g).fromSpecResidueField t := by
+  have hfib : (Limits.pullback g g).fromSpecResidueField t ≫ 𝟙 (Limits.pullback g g) =
+      𝟙 (Spec ((Limits.pullback g g).residueField t)) ≫ (Limits.pullback g g).fromSpecResidueField t := by
     simp
   (asIso (pullback.map (pullback.snd (pullback.snd f g) (pullback.fst g g))
-      ((pullback g g).fromSpecResidueField t)
+      ((Limits.pullback g g).fromSpecResidueField t)
       (pullback.snd (pullback.snd f g) (pullback.snd g g))
-      ((pullback g g).fromSpecResidueField t)
+      ((Limits.pullback g g).fromSpecResidueField t)
       (overlapComparison f g).hom (𝟙 _) (𝟙 _) hbase hfib) :
-    pullback (pullback.snd (pullback.snd f g) (pullback.fst g g))
-        ((pullback g g).fromSpecResidueField t) ≅
-      pullback (pullback.snd (pullback.snd f g) (pullback.snd g g))
-        ((pullback g g).fromSpecResidueField t))
+    Limits.pullback (pullback.snd (pullback.snd f g) (pullback.fst g g))
+        ((Limits.pullback g g).fromSpecResidueField t) ≅
+      Limits.pullback (pullback.snd (pullback.snd f g) (pullback.snd g g))
+        ((Limits.pullback g g).fromSpecResidueField t))
 
 /-- `Stacks.Chow.overlapFiberComparison` is induced by `Stacks.Chow.overlapComparison`. -/
-@[reassoc] theorem overlapFiberComparison_hom_fiberι (t : (pullback g g : Scheme.{u})) :
+@[reassoc] theorem overlapFiberComparison_hom_fiberι (t : (Limits.pullback g g : Scheme.{u})) :
     (overlapFiberComparison f g t).hom ≫
         (pullback.snd (pullback.snd f g) (pullback.snd g g)).fiberι t =
       (pullback.snd (pullback.snd f g) (pullback.fst g g)).fiberι t ≫
@@ -485,7 +485,7 @@ def overlapFiberComparison (t : (pullback g g : Scheme.{u})) :
     pullback.map, pullback.lift_fst]
 
 /-- `Stacks.Chow.overlapFiberComparison` is an isomorphism over `Spec κ(t)`. -/
-@[reassoc] theorem overlapFiberComparison_hom_snd (t : (pullback g g : Scheme.{u})) :
+@[reassoc] theorem overlapFiberComparison_hom_snd (t : (Limits.pullback g g : Scheme.{u})) :
     (overlapFiberComparison f g t).hom ≫
         (pullback.snd (pullback.snd f g) (pullback.snd g g)).fiberToSpecResidueField t =
       (pullback.snd (pullback.snd f g) (pullback.fst g g)).fiberToSpecResidueField t := by
@@ -521,7 +521,7 @@ theorem overlap_isPullback_fst :
 
 /-- `Stacks.Chow.overlapComparison` preserves the residue transcendence degree over `X`. -/
 theorem residueTrdeg_overlap
-    (z : (pullback (pullback.snd f g) (pullback.fst g g) : Scheme.{u})) :
+    (z : (Limits.pullback (pullback.snd f g) (pullback.fst g g) : Scheme.{u})) :
     residueTrdeg (pullback.snd (pullback.snd f g) (pullback.snd g g))
         ((overlapComparison f g).hom z) =
       residueTrdeg (pullback.snd (pullback.snd f g) (pullback.fst g g)) z := by
@@ -534,7 +534,7 @@ theorem residueTrdeg_overlap
 /-- The composite of the two canonical comparisons with the identification coming from
 `pr₁ ≫ g = pr₂ ≫ g` is `Stacks.Chow.overlapFiberComparison`. -/
 theorem overlapFiberComparison_hom_compBaseChangeFiberIso [LocallyOfFiniteType f]
-    (t : (pullback g g : Scheme.{u})) :
+    (t : (Limits.pullback g g : Scheme.{u})) :
     (compBaseChangeFiberIso f g (pullback.fst g g) t).hom ≫
         (baseChangeFiberCongr f (pullback.condition (f := g) (g := g)) t).hom =
       (overlapFiberComparison f g t).hom ≫
@@ -542,7 +542,7 @@ theorem overlapFiberComparison_hom_compBaseChangeFiberIso [LocallyOfFiniteType f
   have hfib : IsPullback ((pullback.snd f (pullback.snd g g ≫ g)).fiberι t)
       ((pullback.snd f (pullback.snd g g ≫ g)).fiberToSpecResidueField t)
       (pullback.snd f (pullback.snd g g ≫ g))
-      ((pullback g g).fromSpecResidueField t) := IsPullback.of_hasPullback _ _
+      ((Limits.pullback g g).fromSpecResidueField t) := IsPullback.of_hasPullback _ _
   refine hfib.hom_ext ?_ ?_
   · rw [Category.assoc, baseChangeFiberCongr_hom_fiberι, ← Category.assoc,
       compBaseChangeFiberIso_hom_fiberι, Category.assoc, Category.assoc,
@@ -559,7 +559,7 @@ through the canonical isomorphism `Stacks.Chow.overlapFiberComparison` of the fi
 the associativity of base change, which the source invokes to see that the family it descends
 satisfies the hypothesis of part (2). -/
 theorem baseChangeFamily_apply_overlapFiberComparison [LocallyOfFiniteType f] (r : ℕ)
-    (t : (pullback g g : Scheme.{u})) (α : FamilyOfCycles f r)
+    (t : (Limits.pullback g g : Scheme.{u})) (α : FamilyOfCycles f r)
     (x : (pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t) :
     (baseChangeFamily (pullback.snd f g) (pullback.fst g g) r (baseChangeFamily f g r α) t :
         AlgebraicCycle ((pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t) ℤ) x =

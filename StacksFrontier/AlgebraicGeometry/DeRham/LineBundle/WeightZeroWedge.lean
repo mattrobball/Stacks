@@ -41,7 +41,7 @@ algebra for it, in natural-number degrees.
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 open AlgebraicGeometry.SheafOfModules
 
-attribute [local instance] gradedFormsGOne gradedFormsGMul gradedFormsGRing
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGOne Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGMul Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGRing
 
 universe u
 
@@ -53,10 +53,10 @@ variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [
   [Algebra A B] [IsScalarTower R A B]
 
 /-- **The grading of `B` transported from the weight grading of `A[T;T⁻¹]` is multiplicative.** -/
-instance transportGrading_gradedMonoid (e : A[T;T⁻¹] ≃ₐ[A] B) :
-    SetLike.GradedMonoid (transportGrading (R := R) e) where
-  one_mem := by simpa using algebraMap_mem_transportGrading (R := R) e (1 : A)
-  mul_mem _ _ _ _ ha hb := mul_mem_transportGrading e ha hb
+instance _root_.Stacks.LaurentDeRham.transportGrading_gradedMonoid (e : A[T;T⁻¹] ≃ₐ[A] B) :
+    SetLike.GradedMonoid (Stacks.LaurentDeRham.transportGrading (R := R) e) where
+  one_mem := by simpa using Stacks.LaurentDeRham.algebraMap_mem_transportGrading (R := R) e (1 : A)
+  mul_mem _ _ _ _ ha hb := Stacks.LaurentDeRham.mul_mem_transportGrading e ha hb
 
 end LaurentDeRham
 
@@ -70,36 +70,36 @@ variable (D : Situation.{u})
 product of forms of `L^⋆` over `π⁻¹U`. -/
 def Situation.ambientWedge (p q : ℕ) (U : D.X.Opens) (η : Γ(D.gradedAmbient p, U))
     (ξ : Γ(D.gradedAmbient q, U)) : Γ(D.gradedAmbient (p + q), U) :=
-  Scheme.Hom.formWedge D.laurentToBase p q (D.laurentSpectrumToBase ⁻¹ᵁ U) η ξ
+  AlgebraicGeometry.Scheme.Hom.formWedge D.laurentToBase p q (D.laurentSpectrumToBase ⁻¹ᵁ U) η ξ
 
 /-- A section of `π_*Ω^p_{L^⋆/S}`, read in the ring of all local forms of `L^⋆` over `π⁻¹U`. -/
 abbrev Situation.ambientTot (p : ℕ) (U : D.X.Opens) :
     Γ(D.gradedAmbient p, U) →+
-      totalForms (differentialAlgebras (inverseImageStructureMap D.laurentToBase))
+      AlgebraicGeometry.SheafOfModules.totalForms (AlgebraicGeometry.SheafOfModules.differentialAlgebras (AlgebraicGeometry.inverseImageStructureMap D.laurentToBase))
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) :=
-  Scheme.Hom.totForm D.laurentToBase p (D.laurentSpectrumToBase ⁻¹ᵁ U)
+  AlgebraicGeometry.Scheme.Hom.totForm D.laurentToBase p (D.laurentSpectrumToBase ⁻¹ᵁ U)
 
 /-- Reading a section of `π_*Ω^p_{L^⋆/S}` in the ring of all local forms is injective. -/
 theorem Situation.ambientTot_injective (p : ℕ) (U : D.X.Opens) :
     Function.Injective (D.ambientTot p U) :=
-  Scheme.Hom.totForm_injective p _
+  AlgebraicGeometry.Scheme.Hom.totForm_injective p _
 
 /-- In the ring of all local forms, the wedge product `η ∧ ξ` is the product of `η` and `ξ`. -/
 theorem Situation.ambientTot_ambientWedge (p q : ℕ) (U : D.X.Opens)
     (η : Γ(D.gradedAmbient p, U)) (ξ : Γ(D.gradedAmbient q, U)) :
     D.ambientTot (p + q) U (D.ambientWedge p q U η ξ) = D.ambientTot p U η * D.ambientTot q U ξ :=
-  Scheme.Hom.totForm_formWedge p q _ η ξ
+  AlgebraicGeometry.Scheme.Hom.totForm_formWedge p q _ η ξ
 
 /-- A section of `π_*Ω^m_{L^⋆/S}` read in another, equal, degree. -/
 abbrev Situation.ambientCast {m n : ℕ} (h : m = n) {U : D.X.Opens}
     (η : Γ(D.gradedAmbient m, U)) : Γ(D.gradedAmbient n, U) :=
-  Scheme.Hom.formCast (f := D.laurentToBase) h η
+  AlgebraicGeometry.Scheme.Hom.formCast (f := D.laurentToBase) h η
 
 /-- Reading a form in an equal degree does not change it in the ring of all local forms. -/
 theorem Situation.ambientTot_ambientCast {m n : ℕ} (h : m = n) {U : D.X.Opens}
     (η : Γ(D.gradedAmbient m, U)) :
     D.ambientTot n U (D.ambientCast h η) = D.ambientTot m U η :=
-  Scheme.Hom.totForm_formCast h η
+  AlgebraicGeometry.Scheme.Hom.totForm_formCast h η
 
 /-- The constant form `1` is the unit of the ring of all local forms. -/
 theorem Situation.ambientTot_gradedOne (U : D.X.Opens) :
@@ -142,32 +142,32 @@ theorem Situation.gradedDiff_ambientWedge (p q : ℕ) (U : D.X.Opens) (η : Γ(D
     show D.ambientTot (p + q + 1) U (D.ambientWedge p (q + 1) U η (D.gradedDiff q U ξ)) =
       D.ambientTot p U η * D.ambientTot (q + 1) U (D.gradedDiff q U ξ) from
       D.ambientTot_ambientWedge p (q + 1) U η _]
-  exact Scheme.Hom.totForm_deRhamD_formWedge p q _ η ξ
+  exact AlgebraicGeometry.Scheme.Hom.totForm_deRhamD_formWedge p q _ η ξ
 
 /-- The wedge product is additive in its first argument. -/
 theorem Situation.ambientWedge_add_left (p q : ℕ) (U : D.X.Opens)
     (η η' : Γ(D.gradedAmbient p, U)) (ξ : Γ(D.gradedAmbient q, U)) :
     D.ambientWedge p q U (η + η') ξ = D.ambientWedge p q U η ξ + D.ambientWedge p q U η' ξ :=
-  Scheme.Hom.formWedge_add_left p q _ η η' ξ
+  AlgebraicGeometry.Scheme.Hom.formWedge_add_left p q _ η η' ξ
 
 /-- The wedge product is additive in its second argument. -/
 theorem Situation.ambientWedge_add_right (p q : ℕ) (U : D.X.Opens)
     (η : Γ(D.gradedAmbient p, U)) (ξ ξ' : Γ(D.gradedAmbient q, U)) :
     D.ambientWedge p q U η (ξ + ξ') = D.ambientWedge p q U η ξ + D.ambientWedge p q U η ξ' :=
-  Scheme.Hom.formWedge_add_right p q _ η ξ ξ'
+  AlgebraicGeometry.Scheme.Hom.formWedge_add_right p q _ η ξ ξ'
 
 /-- The wedge product is `𝒪_X`-linear in its first argument. -/
 theorem Situation.ambientWedge_smul_left (p q : ℕ) (U : D.X.Opens) (r : Γ(D.X, U))
     (η : Γ(D.gradedAmbient p, U)) (ξ : Γ(D.gradedAmbient q, U)) :
     D.ambientWedge p q U (r • η) ξ = r • D.ambientWedge p q U η ξ :=
-  ((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).map_smul_left
+  ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).map_smul_left
     (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) (D.laurentPullbackFunction U r) η ξ
 
 /-- The wedge product is `𝒪_X`-linear in its second argument. -/
 theorem Situation.ambientWedge_smul_right (p q : ℕ) (U : D.X.Opens) (r : Γ(D.X, U))
     (η : Γ(D.gradedAmbient p, U)) (ξ : Γ(D.gradedAmbient q, U)) :
     D.ambientWedge p q U η (r • ξ) = r • D.ambientWedge p q U η ξ :=
-  ((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).map_smul_right
+  ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).map_smul_right
     (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) (D.laurentPullbackFunction U r) η ξ
 
 /-- **The wedge product commutes with restriction** to a smaller open of `X`. -/
@@ -176,7 +176,7 @@ theorem Situation.ambientWedge_map (p q : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
     (D.gradedAmbient (p + q)).presheaf.map (homOfLE hWU).op (D.ambientWedge p q U η ξ) =
       D.ambientWedge p q W ((D.gradedAmbient p).presheaf.map (homOfLE hWU).op η)
         ((D.gradedAmbient q).presheaf.map (homOfLE hWU).op ξ) :=
-  ((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).naturality
+  ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).naturality
     (D.laurentPreimageHom hWU).op η ξ
 
 
@@ -188,12 +188,12 @@ attribute [local instance] Situation.AffineChart.algebraRA Situation.BaseChart.a
 /-- **Over a base chart the identification of the forms of `L^⋆` with Kähler forms is
 multiplicative.** -/
 theorem Situation.BaseChart.formsL_mul {D : Situation.{u}} (c : D.BaseChart) (p q : ℕ)
-    (x : Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
+    (x : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
       D.laurentSpectrumToBase ⁻¹ᵁ c.U.val))
-    (y : Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (q : ℤ),
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (q : ℤ),
       D.laurentSpectrumToBase ⁻¹ᵁ c.U.val)) :
     (c.formsL (p + q)).hom
-        (((Scheme.Modules.exteriorAlgebra (Scheme.Hom.relativeDifferentials
+        (((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
           (D.laurentSpectrumToBase ≫ D.f))).mul (p : ℤ) q).app
           (op (D.laurentSpectrumToBase ⁻¹ᵁ c.U.val)) x y) =
       exteriorPower.wedgeMul p q ((c.formsL p).hom x) ((c.formsL q).hom y) := by
@@ -208,7 +208,7 @@ theorem Situation.BaseChart.formsLF_ambientWedge {D : Situation.{u}} (c : D.Base
       exteriorPower.wedgeMul p q (c.formsLF p η) (c.formsLF q ξ) := by
   have h := c.formsL_mul p q (D.secG p c.U.val η) (D.secG q c.U.val ξ)
   have h3 : D.secG (p + q) c.U.val (D.ambientWedge p q c.U.val η ξ) =
-      ((Scheme.Modules.exteriorAlgebra (Scheme.Hom.relativeDifferentials
+      ((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
           (D.laurentSpectrumToBase ≫ D.f))).mul (p : ℤ) q).app
           (op (D.laurentSpectrumToBase ⁻¹ᵁ c.U.val)) (D.secG p c.U.val η) (D.secG q c.U.val
               ξ) := rfl
@@ -249,7 +249,7 @@ theorem Situation.gradedOne_mem (U : D.X.Opens) :
 `𝒪_X`-bilinear map of sheaves: the wedge product of forms of `L^⋆`, which preserves weight
 zero (`Stacks.LineBundle.Situation.ambientWedge_mem`). -/
 def Situation.weightZeroWedge (p q : ℕ) :
-    _root_.SheafOfModules.BilinearMap (D.weightZero p) (D.weightZero q) (D.weightZero (p + q)) where
+    SheafOfModules.BilinearMap (D.weightZero p) (D.weightZero q) (D.weightZero (p + q)) where
   app U := AddMonoidHom.mk' (fun x => AddMonoidHom.mk' (fun y =>
       D.weightZeroMk (p + q) (D.ambientWedge p q U.unop (D.weightZeroVal p x) (D.weightZeroVal q y))
         (D.ambientWedge_mem p q x y))
@@ -261,7 +261,7 @@ def Situation.weightZeroWedge (p q : ℕ) :
   map_smul_right U r _ _ :=
     D.weightZeroVal_injective (p + q) (D.ambientWedge_smul_right p q U.unop r _ _)
   naturality f _ _ := D.weightZeroVal_injective (p + q)
-    (((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).naturality
+    (((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.mul (p : ℤ) (q : ℤ)).naturality
       ((Opens.map D.laurentSpectrumToBase.base).map f.unop).op _ _)
 
 /-- The underlying form of the weight-zero wedge product `x ∧ y` is the wedge product of the
@@ -295,7 +295,7 @@ theorem Situation.weightZeroVal_zsmul (p : ℕ) {U : D.X.Opens} (n : ℤ) (x : �
 /-- A section of `Ω^m_{L^⋆/S,0}` read in another, equal, degree. -/
 def Situation.weightZeroCast {m n : ℕ} (h : m = n) {U : D.X.Opens} (x : Γ(D.weightZero m, U)) :
     Γ(D.weightZero n, U) :=
-  _root_.SheafOfModules.gradedCast (fun k : ℕ => Γ(D.weightZero k, U)) h x
+  SheafOfModules.gradedCast (fun k : ℕ => Γ(D.weightZero k, U)) h x
 
 /-- A weight-zero form read in an equal degree is heterogeneously equal to itself. -/
 theorem Situation.weightZeroCast_heq {m n : ℕ} (h : m = n) {U : D.X.Opens}
@@ -361,31 +361,31 @@ theorem Situation.weightZeroD_weightZeroWedge (p q : ℕ) (U : D.X.Opens)
 /-- **The pullback of forms along `π` is multiplicative**: `π^*(α ∧ β) = π^*α ∧ π^*β`. This is the
 multiplicativity of the canonical homomorphism of Tag 07HX. -/
 theorem Situation.pullbackG_formWedge (p q : ℕ) (U : D.X.Opens)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
-    (β : Γ(Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
-    D.pullbackG (p + q) U (Scheme.Hom.formWedge D.f p q U α β) =
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
+    (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
+    D.pullbackG (p + q) U (AlgebraicGeometry.Scheme.Hom.formWedge D.f p q U α β) =
       D.ambientWedge p q U (D.pullbackG p U α) (D.pullbackG q U β) :=
-  (Scheme.Hom.deRhamFormsPushforwardHom D.laurentSpectrumToBase D.f
+  (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom D.laurentSpectrumToBase D.f
     (D.laurentSpectrumToBase ≫ D.f) (𝟙 D.S) ((Category.comp_id _).symm)).map_mul
     (p : ℤ) (q : ℤ) (op U) α β
 
 /-- **The pullback of forms along `π` is unital.** -/
 theorem Situation.pullbackG_one (U : D.X.Opens) :
-    D.pullbackG 0 U ((Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op U)) = D.gradedOne U :=
-  (Scheme.Hom.deRhamFormsPushforwardHom D.laurentSpectrumToBase D.f
+    D.pullbackG 0 U ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op U)) = D.gradedOne U :=
+  (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom D.laurentSpectrumToBase D.f
     (D.laurentSpectrumToBase ≫ D.f) (𝟙 D.S) ((Category.comp_id _).symm)).map_one (op U)
 
 /-- **The inclusion `Ω^p_{X/S} ⟶ Ω^p_{L^⋆/S,0}` is the pullback of forms along `π` over every
 open of `X`**, not only over the base charts where it is glued from. -/
 theorem Situation.weightZeroVal_pullbackHom (p : ℕ) (U : D.X.Opens)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.weightZeroVal p ((D.pullbackHom p).app U α) = D.pullbackG p U α := by
   refine Stacks.Coherent.modulesSections_eq_of_locally_eq (D.gradedAmbient p) U _ _
     fun z hz => ?_
   obtain ⟨c, hzc, hcU⟩ := D.exists_baseChart hz
   refine ⟨c.U.val, hcU, hzc, ?_⟩
   have h1 : (D.pullbackHom p).app c.U.val
-      ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hcU).op α) =
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hcU).op α) =
         (D.weightZero p).presheaf.map (homOfLE hcU).op ((D.pullbackHom p).app U α) :=
     PresheafOfModules.naturality_apply (D.pullbackHom p).val (homOfLE hcU).op α
   refine Eq.trans ?_ (D.pullbackG_map p hcU α).symm
@@ -395,9 +395,9 @@ theorem Situation.weightZeroVal_pullbackHom (p : ℕ) (U : D.X.Opens)
 
 /-- **The inclusion `Ω^•_{X/S} ⟶ Ω^•_{L^⋆/S,0}` is multiplicative.** -/
 theorem Situation.pullbackHom_formWedge (p q : ℕ) (U : D.X.Opens)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
-    (β : Γ(Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
-    (D.pullbackHom (p + q)).app U (Scheme.Hom.formWedge D.f p q U α β) =
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
+    (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
+    (D.pullbackHom (p + q)).app U (AlgebraicGeometry.Scheme.Hom.formWedge D.f p q U α β) =
       (D.weightZeroWedge p q).app (op U) ((D.pullbackHom p).app U α)
         ((D.pullbackHom q).app U β) := by
   refine D.weightZeroVal_injective (p + q) ?_
@@ -408,7 +408,7 @@ theorem Situation.pullbackHom_formWedge (p q : ℕ) (U : D.X.Opens)
 
 /-- **The inclusion `Ω^•_{X/S} ⟶ Ω^•_{L^⋆/S,0}` is unital.** -/
 theorem Situation.pullbackHom_one (U : D.X.Opens) :
-    (D.pullbackHom 0).app U ((Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op U)) =
+    (D.pullbackHom 0).app U ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op U)) =
       D.weightZeroOne.eval (op U) :=
   D.weightZeroVal_injective 0 ((D.weightZeroVal_pullbackHom 0 U _).trans (D.pullbackG_one U))
 

@@ -80,19 +80,21 @@ a single surjective étale chart, so part (5) uses the charts directly rather th
 * [Stacks Project, Tag 04G9](https://stacks.math.columbia.edu/tag/04G9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A cartesian morphism of thickenings of algebraic spaces over `S` whose source thickening is
 of finite order: the situation of Stacks 09ZZ. -/
 structure CartesianSourceFiniteOrderMorphismOfThickenings
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The ambient source algebraic space `X'`. -/
   X' : AlgebraicSpaces B S hS
   /-- The ambient target algebraic space `Y'`. -/
@@ -113,7 +115,7 @@ structure CartesianSourceFiniteOrderMorphismOfThickenings
 /-- A cartesian morphism of thickenings whose target thickening is of finite order has a source
 thickening of finite order, by Stacks 09ZX. -/
 def CartesianFiniteOrderMorphismOfThickenings.toCartesianSourceFiniteOrderMorphismOfThickenings
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (M : CartesianFiniteOrderMorphismOfThickenings B S hS) :
     CartesianSourceFiniteOrderMorphismOfThickenings B S hS where
   X' := M.X'
@@ -127,7 +129,7 @@ def CartesianFiniteOrderMorphismOfThickenings.toCartesianSourceFiniteOrderMorphi
 
 namespace CartesianSourceFiniteOrderMorphismOfThickenings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The map `f : X ⟶ Y` between the smaller algebraic spaces. -/
 abbrev f (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) :
@@ -174,22 +176,22 @@ theorem exists_cartesian_surjectiveEtaleCharts
     ∃ (U V U' V' : BigFppfOver B S hS) (u : yoneda.obj U ⟶ M.X.toFunctor)
       (v : yoneda.obj V ⟶ M.Y.toFunctor) (u' : yoneda.obj U' ⟶ M.X'.obj)
       (v' : yoneda.obj V' ⟶ M.Y'.obj) (g : U ⟶ V) (g' : U' ⟶ V') (iU : U ⟶ U') (iV : V ⟶ V'),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v ∧
       yoneda.map g ≫ v = u ≫ M.f ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u' ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v' ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u' ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v' ∧
       yoneda.map g' ≫ v' = u' ≫ M.f' ∧
       Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map iU) ∧
@@ -198,8 +200,8 @@ theorem exists_cartesian_surjectiveEtaleCharts
         ((BigFppfOver.toScheme B S hS).map g') ((BigFppfOver.toScheme B S hS).map iV) := by
   let F := BigFppfOver.toScheme B S hS
   let Psurjective :=
-    MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) F
-  let Petale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) F
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
+  let Petale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
   have : Psurjective.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS surjective_isStableUnderComposition.{u}
   have : Petale.IsStableUnderComposition :=
@@ -207,7 +209,7 @@ theorem exists_cartesian_surjectiveEtaleCharts
   have : Psurjective.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have : Petale.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : Psurjective.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition Psurjective
   have : Petale.presheaf.IsStableUnderComposition :=
@@ -284,7 +286,7 @@ theorem exists_cartesian_surjectiveEtaleCharts
 
 end CartesianSourceFiniteOrderMorphismOfThickenings
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 09ZZ, the étale-local cases.** A property of morphisms of schemes which is étale
 local on the source and target holds on every étale chart of the morphism of smaller spaces of a
@@ -293,9 +295,9 @@ when it holds on every étale chart of the ambient morphism, as soon as it is in
 every cartesian square of schemes whose source vertical map is a finite-order thickening and
 whose target vertical map is a closed immersion. -/
 theorem holdsOnEveryEtaleChart_iff_of_cartesianSourceFiniteOrderMorphismOfThickenings
-    (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) (P : MorphismProperty Scheme.{u})
+    (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hSchemes : ∀ {U U' V V' : Scheme.{u}} (iU : U ⟶ U') (iV : V ⟶ V')
+    (hSchemes : ∀ {U U' V V' : AlgebraicGeometry.Scheme.{u}} (iU : U ⟶ U') (iV : V ⟶ V')
       (g : U ⟶ V) (g' : U' ⟶ V'), Stacks.Thickenings.IsFiniteOrderThickening iU →
       _root_.AlgebraicGeometry.IsClosedImmersion iV → IsPullback iU g g' iV → (P g ↔ P g')) :
     HoldsOnEveryEtaleChart B S hS P M.f ↔ HoldsOnEveryEtaleChart B S hS P M.f' := by
@@ -324,7 +326,7 @@ type exactly when the map between the ambient spaces is. -/
 theorem isLocallyOfFiniteType_iff (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) :
     IsLocallyOfFiniteType B S hS M.f ↔ IsLocallyOfFiniteType B S hS M.f' :=
   holdsOnEveryEtaleChart_iff_of_cartesianSourceFiniteOrderMorphismOfThickenings B S hS M
-    (@LocallyOfFiniteType.{u}) LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u}) LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     fun iU iV g g' hiU hiV hcart =>
       locallyOfFiniteType_iff_of_isFiniteOrderThickening_source iU iV g g' hiU hiV hcart
 
@@ -423,3 +425,4 @@ end CartesianSourceFiniteOrderMorphismOfThickenings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

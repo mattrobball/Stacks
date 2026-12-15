@@ -76,17 +76,17 @@ divisible: for every `n ≥ 1`, every rational point is an `n`-th power. -/
 theorem exists_pow_eq [IsAlgClosed k] (n : ℕ) (hn : n ≠ 0)
     (x : 𝟙_ (Over (Spec (.of k))) ⟶ A) : ∃ y : 𝟙_ (Over (Spec (.of k))) ⟶ A, y ^ n = x := by
   have := surjective_zpow_id k A n (mod_cast hn)
-  obtain ⟨y, hy⟩ := exists_zpow_eq_of_surjective A (n : ℤ) x
+  obtain ⟨y, hy⟩ := AlgebraicGeometry.exists_zpow_eq_of_surjective A (n : ℤ) x
   exact ⟨y, by rwa [zpow_natCast] at hy⟩
 
 /-- For a nonzero integer `n`, the `n`-torsion group scheme `A[n] = Ker([n] : A → A)` of an
 abelian variety `A` of dimension `g` is finite locally free of degree `|n| ^ 2g` over `k`. -/
 @[stacks 03RP "part (5), for every nonzero n"]
 theorem isFiniteLocallyFreeOfRank_torsion (n : ℤ) (hn : n ≠ 0) :
-    Stacks.Morphisms.IsFiniteLocallyFreeOfRank (GrpObj.torsion A n).X.hom
+    Stacks.Morphisms.IsFiniteLocallyFreeOfRank (CategoryTheory.GrpObj.torsion A n).X.hom
       (n.natAbs ^ (2 * abelianVarietyDimension A)) :=
   have := isFiniteLocallyFreeOfRank_zpow_id k A n hn
-  isFiniteLocallyFreeOfRank_torsion_hom A n _
+  AlgebraicGeometry.isFiniteLocallyFreeOfRank_torsion_hom A n _
 
 /-- Let `A` be an abelian variety of dimension `g` over an algebraically closed field `k`, and `n`
 a natural number invertible in `k`. Then the `n`-torsion `A(k)[n]` of the group of rational points
@@ -98,7 +98,7 @@ theorem nonempty_torsionBy_addEquiv_of_isUnit [IsAlgClosed k] (n : ℕ) (hn : Is
   have hn0 : n ≠ 0 := by rintro rfl; simp at hn
   have hunit : ∀ ℓ : ℕ, ℓ ∣ n → IsUnit (ℓ : k) := fun ℓ ⟨m, hm⟩ =>
     isUnit_of_mul_isUnit_left (by rw [← Nat.cast_mul, ← hm]; exact hn)
-  refine nonempty_torsionBy_addEquiv_of_etale A n hn0 _ (fun ℓ hℓ _ x => ?_)
+  refine AlgebraicGeometry.nonempty_torsionBy_addEquiv_of_etale A n hn0 _ (fun ℓ hℓ _ x => ?_)
     (fun ℓ hℓ hd => ⟨(etale_torsion_iff k A ℓ).mpr (Or.inr (mod_cast hunit ℓ hd)), ?_⟩)
   · simpa only [zpow_natCast] using exists_pow_eq k A ℓ hℓ.ne_zero x
   · have := isFiniteLocallyFreeOfRank_torsion k A ℓ (mod_cast hℓ.ne_zero)
@@ -114,18 +114,18 @@ theorem exists_torsionBy_char_pow_addEquiv [IsAlgClosed k] (p : ℕ) [CharP k p]
         (Fin f → ZMod (p ^ m))) := by
   have hpp : p.Prime := (CharP.char_is_prime_or_zero k p).resolve_right (Nat.ne_of_gt hp)
   have := locallyOfFinitePresentation_zpow_id_left A (p : ℤ)
-  have : LocallyOfFiniteType (GrpObj.torsion A p).X.hom :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_torsion_left A p)
+  have : LocallyOfFiniteType (CategoryTheory.GrpObj.torsion A p).X.hom :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (AlgebraicGeometry.isPullback_torsion_left A p)
       inferInstance
   let T := AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (p : ℤ)
   have hle : Cardinal.mk T ≤ ((p ^ abelianVarietyDimension A : ℕ) : Cardinal) := by
-    rw [Nat.cast_pow, Cardinal.mk_congr (torsionByEquivSections A p)]
-    refine (cardinalMk_sections_le_of_isAlgClosed _).trans
+    rw [Nat.cast_pow, Cardinal.mk_congr (AlgebraicGeometry.torsionByEquivSections A p)]
+    refine (AlgebraicGeometry.cardinalMk_sections_le_of_isAlgClosed _).trans
       (le_trans ?_ (cardinalMk_fiber_multiplication_by_char_le A p hp))
-    exact (Cardinal.mk_congr (Scheme.homeoOfIso ((isPullback_torsion_left A p).isoPullback ≪≫
+    exact (Cardinal.mk_congr (Scheme.homeoOfIso ((AlgebraicGeometry.isPullback_torsion_left A p).isoPullback ≪≫
       pullbackSymmetry _ _)).toEquiv).le
   have : Finite T := Cardinal.mk_lt_aleph0_iff.mp (hle.trans_lt (Cardinal.natCast_lt_aleph0))
-  refine exists_torsionBy_prime_pow_addEquiv A p hpp _ (fun x => ?_) ?_
+  refine AlgebraicGeometry.exists_torsionBy_prime_pow_addEquiv A p hpp _ (fun x => ?_) ?_
   · simpa only [zpow_natCast] using exists_pow_eq k A p hp.ne' x
   · rw [← Nat.cast_card (α := T)] at hle
     exact_mod_cast hle

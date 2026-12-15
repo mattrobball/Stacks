@@ -66,11 +66,13 @@ scheme of dimension at most one over a field.
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -117,8 +119,8 @@ and only if `X` is Gorenstein. -/
 @[stacks 0E1M "part (2)"]
 theorem factorsThrough_curvesSubstack_gorenstein_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤ (curvesFiberedCategory B hZ).val.obj)
     (hz : z ⋙ (curvesFiberedCategory B hZ).val.p = Over.map W.hom)
@@ -180,8 +182,8 @@ over `k` with `dim(X) ≤ 1` factors through the open substack of Gorenstein cur
 `X` is Gorenstein. -/
 theorem factorsThrough_curvesGorensteinOpenSubstack_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj)
     (hz : z ⋙ 𝒳.val.val.p = Over.map W.hom)
@@ -203,3 +205,4 @@ theorem factorsThrough_curvesGorensteinOpenSubstack_over_field_iff
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -60,11 +60,13 @@ two spellings is reported as *not type-correct under the implicit transparency l
 Unfolding the functor first puts the goal in a single spelling, with no transparency option.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v u
 
@@ -76,33 +78,33 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 `0 ⟶ X₀ ⟶ X₁`: the differential out of `i₀` is `f`, and the differential into `i₀` is zero
 because `i₀` is the source, not the target, of the only nonzero differential. -/
 public noncomputable def doubleScIso₀ :
-    (double f hi₀₁).sc i₀ ≅
-      ShortComplex.mk (0 : (double f hi₀₁).X (c.prev i₀) ⟶ X₀) f zero_comp :=
-  (double f hi₀₁).isoSc' (c.prev i₀) i₀ i₁ rfl (c.next_eq' hi₀₁) ≪≫
-    ShortComplex.isoMk (Iso.refl _) (doubleXIso₀ f hi₀₁) (doubleXIso₁ f hi₀₁ h)
-      (by dsimp only [sc', shortComplexFunctor']
-          simp [double_d_eq_zero₁ f hi₀₁ (c.prev i₀) i₀ h])
-      (by dsimp only [sc', shortComplexFunctor']
-          simp [double_d f hi₀₁ h])
+    (HomologicalComplex.double f hi₀₁).sc i₀ ≅
+      ShortComplex.mk (0 : (HomologicalComplex.double f hi₀₁).X (c.prev i₀) ⟶ X₀) f zero_comp :=
+  (HomologicalComplex.double f hi₀₁).isoSc' (c.prev i₀) i₀ i₁ rfl (c.next_eq' hi₀₁) ≪≫
+    ShortComplex.isoMk (Iso.refl _) (HomologicalComplex.doubleXIso₀ f hi₀₁) (HomologicalComplex.doubleXIso₁ f hi₀₁ h)
+      (by dsimp only [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor']
+          simp [HomologicalComplex.double_d_eq_zero₁ f hi₀₁ (c.prev i₀) i₀ h])
+      (by dsimp only [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor']
+          simp [HomologicalComplex.double_d f hi₀₁ h])
 
 /-- The short complex computing the homology of `double f hi₀₁` in degree `i₁` is
 `X₀ ⟶ X₁ ⟶ 0`: the differential into `i₁` is `f`, and the differential out of `i₁` is zero
 because `i₁` is the target, not the source, of the only nonzero differential. -/
 public noncomputable def doubleScIso₁ :
-    (double f hi₀₁).sc i₁ ≅
-      ShortComplex.mk f (0 : X₁ ⟶ (double f hi₀₁).X (c.next i₁)) comp_zero :=
-  (double f hi₀₁).isoSc' i₀ i₁ (c.next i₁) (c.prev_eq' hi₀₁) rfl ≪≫
-    ShortComplex.isoMk (doubleXIso₀ f hi₀₁) (doubleXIso₁ f hi₀₁ h) (Iso.refl _)
-      (by dsimp only [sc', shortComplexFunctor']
-          simp [double_d f hi₀₁ h])
-      (by dsimp only [sc', shortComplexFunctor']
-          simp [double_d_eq_zero₀ f hi₀₁ i₁ (c.next i₁) h.symm])
+    (HomologicalComplex.double f hi₀₁).sc i₁ ≅
+      ShortComplex.mk f (0 : X₁ ⟶ (HomologicalComplex.double f hi₀₁).X (c.next i₁)) comp_zero :=
+  (HomologicalComplex.double f hi₀₁).isoSc' i₀ i₁ (c.next i₁) (c.prev_eq' hi₀₁) rfl ≪≫
+    ShortComplex.isoMk (HomologicalComplex.doubleXIso₀ f hi₀₁) (HomologicalComplex.doubleXIso₁ f hi₀₁ h) (Iso.refl _)
+      (by dsimp only [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor']
+          simp [HomologicalComplex.double_d f hi₀₁ h])
+      (by dsimp only [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor']
+          simp [HomologicalComplex.double_d_eq_zero₀ f hi₀₁ i₁ (c.next i₁) h.symm])
 
 /-- **The homology of `double f hi₀₁` in degree `i₀` is the kernel of `f`.**  Degree `i₀`
 carries the source of the only nonzero differential, so nothing maps into it and the cycles
 are already the homology. -/
 public noncomputable def doubleHomologyIsoKernel [CategoryWithHomology C] [HasKernel f] :
-    (double f hi₀₁).homology i₀ ≅ kernel f :=
+    (HomologicalComplex.double f hi₀₁).homology i₀ ≅ kernel f :=
   ShortComplex.homologyMapIso (doubleScIso₀ f hi₀₁ h) ≪≫
     (ShortComplex.asIsoHomologyπ _ rfl).symm ≪≫ ShortComplex.cyclesIsoKernel _
 
@@ -110,7 +112,7 @@ public noncomputable def doubleHomologyIsoKernel [CategoryWithHomology C] [HasKe
 carries the target of the only nonzero differential, so nothing maps out of it and the
 opcycles are already the homology. -/
 public noncomputable def doubleHomologyIsoCokernel [CategoryWithHomology C] [HasCokernel f] :
-    (double f hi₀₁).homology i₁ ≅ cokernel f :=
+    (HomologicalComplex.double f hi₀₁).homology i₁ ≅ cokernel f :=
   ShortComplex.homologyMapIso (doubleScIso₁ f hi₀₁ h) ≪≫
     ShortComplex.asIsoHomologyι _ rfl ≪≫ ShortComplex.opcyclesIsoCokernel _
 
@@ -120,7 +122,7 @@ end HomologicalComplex
 
 section ModuleCat
 
-open HomologicalComplex
+open HomologicalComplex _root_.HomologicalComplex
 
 universe w
 
@@ -145,3 +147,4 @@ public noncomputable def doubleHomologyLinearEquivQuotient :
 end ModuleCat
 
 end
+end Stacks

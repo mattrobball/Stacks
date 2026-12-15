@@ -12,23 +12,25 @@ distinguished square, the enlargement of an open subspace along such a square, a
 transport of a square inside an open subspace to the ambient algebraic space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
@@ -41,7 +43,7 @@ subspaces containing `W` with affine étale member holds for `X`.
 -/
 
 /-- The identity is an open immersion. -/
-theorem isOpenImmersion_id (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isOpenImmersion_id (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     IsOpenImmersion B S hS (𝟙 F) := by
   refine ⟨Functor.relativelyRepresentable.of_isIso yoneda (𝟙 F), ?_⟩
@@ -56,7 +58,7 @@ theorem isOpenImmersion_id (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- Every open set of points of an algebraic space is the point set of an open subspace. -/
 private theorem exists_openSubspace_of_isOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (T : Set (points B S hS F)) (hT : @IsOpen _ (pointTopology B S hS F) T) :
     ∃ (G : Subfunctor F) (_hG : IsOpenSubspace B S hS G),
@@ -71,7 +73,7 @@ private theorem exists_openSubspace_of_isOpen
 /-- The point set of the range of a monomorphism, followed by a further morphism, is the
 point set of that composite. -/
 private theorem range_pointsMap_range_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) [Mono k] (h : G ⟶ H) :
     Set.range (pointsMap B S hS (Subfunctor.range k).toFunctor
         ((Subfunctor.range k).ι ≫ h)) =
@@ -87,7 +89,7 @@ alias range_pointsMap_range := range_pointsMap_ι_subfunctorRange
 
 /-- A monomorphism whose range is an open subspace is étale. -/
 private theorem isEtale_of_isOpenSubspace_range
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) [Mono k]
     (hR : IsOpenSubspace B S hS (Subfunctor.range k)) :
     IsEtale B S hS k := by
@@ -100,7 +102,7 @@ private theorem isEtale_of_isOpenSubspace_range
 /-- The point set of a subspace pulled back along an isomorphism of the ambient presheaf,
 measured in a further target, is the point set of the subspace itself. -/
 private theorem range_pointsMap_preimage_isoHom
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) (C : Subfunctor G)
     (h : G ⟶ H) :
     Set.range (pointsMap B S hS (C.preimage e.hom).toFunctor
@@ -116,7 +118,7 @@ private theorem range_pointsMap_preimage_isoHom
   rw [hfac, pointsMap_comp, Set.range_comp, hsurj, Set.image_univ]
 
 private theorem open_le_of_points
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (U V : Subfunctor X)
@@ -133,7 +135,7 @@ private theorem open_le_of_points
   exact e.le_iff_le.mp hle
 
 private theorem isOpenSubspace_range_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Y : Subfunctor X) (hY : IsOpenSubspace B S hS Y)
     (A : Subfunctor Y.toFunctor) (hA : IsOpenSubspace B S hS A) :
@@ -141,7 +143,7 @@ private theorem isOpenSubspace_range_comp
       (Subfunctor.range (A.ι ≫ Y.ι)) := by
   have : Mono (A.ι ≫ Y.ι) := inferInstance
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : P.IsMultiplicative := inferInstance
   let : (yoneda (C := BigFppfOver B S hS)).Full := inferInstance
@@ -153,7 +155,7 @@ private theorem isOpenSubspace_range_comp
       A.ι Y.ι hA.2 hY.2)
 
 private theorem points_cover_of_elementaryDistinguishedSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W)
     (U : Subfunctor W) (f : V ⟶ W)
@@ -182,7 +184,7 @@ private theorem points_cover_of_elementaryDistinguishedSquare
 /-- A point whose image under a monomorphism `k` is the image of a point `a` under `u ≫ k` is
 the image of `a` under `u`. -/
 private theorem eq_pointsMap_of_pointsMap_comp_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {E F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (u : E ⟶ F) (k : F ⟶ G) [Mono k]
     (p : points B S hS F) (a : points B S hS E)
     (h : pointsMap B S hS F k p = pointsMap B S hS E (u ≫ k) a) :
@@ -198,7 +200,7 @@ private theorem isIso_of_comp_eq_of_mono {C : Type*} [Category C] {A B D : C} (a
     (cancel_mono j).1 (by rw [Category.assoc, ha, hb, Category.id_comp])⟩⟩
 
 private theorem isElementaryDistinguishedSquare_openEnlargement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (W : Subfunctor X)
     (Y : Subfunctor X) (hY : IsOpenSubspace B S hS Y)
@@ -267,7 +269,7 @@ private theorem isElementaryDistinguishedSquare_openEnlargement
   have hCDclosed : IsClosedSubspace B S hS CD :=
     isClosedSubspace_reducedClosedSubspace B S hS D.toFunctor hD.1 _ hclosed
   have hCDred : HasEtaleLocalProperty B S hS CD.toFunctor
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS D.toFunctor hD.1 _ hclosed
   have hCZrange : Set.range (pointsMap B S hS CD.toFunctor CD.ι) =
       (Set.range (pointsMap B S hS Left.toFunctor Left.ι))ᶜ :=
@@ -285,7 +287,7 @@ private theorem isElementaryDistinguishedSquare_openEnlargement
     isClosedSubspace_reducedClosedSubspace B S hS Y.toFunctor hY.1 _
       hsq.isClosedComplement
   have hCYred : HasEtaleLocalProperty B S hS CY.toFunctor
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS Y.toFunctor hY.1 _
       hsq.isClosedComplement
   have hCYrange : Set.range (pointsMap B S hS CY.toFunctor CY.ι) =
@@ -422,7 +424,7 @@ private theorem isElementaryDistinguishedSquare_openEnlargement
 subspace `Y` of `X`, transported to the ambient `Y` and with its open member enlarged by the
 part of `W` lying in `Y`. -/
 theorem exists_transported_square
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Wp V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hWpalg : IsAlgebraicSpace B S hS Wp)
     (W : Subfunctor X) (hWopen : IsOpenSubspace B S hS W)
@@ -485,7 +487,7 @@ theorem exists_transported_square
       IsIso.inv_hom_id, Category.id_comp, ← hEY, ← Category.assoc,
       Iso.inv_hom_id, Category.id_comp]
   refine ⟨(Subfunctor.range (Subfunctor.homOfLe hUpW₃)).preimage e₂.hom,
-    pullback f₃ e₂.hom, pullback.snd f₃ e₂.hom,
+    Limits.pullback f₃ e₂.hom, pullback.snd f₃ e₂.hom,
     isElementaryDistinguishedSquare_preimage B S hS hW₃open.1 hYopen.1
       (Subfunctor.range (Subfunctor.homOfLe hUpW₃)) f₃ hsq₃ e₂.hom, ?_, ?_⟩
   · have hfstIso : IsIso (pullback.fst f₃ e₂.hom) :=
@@ -504,7 +506,7 @@ theorem exists_transported_square
 containing `W` across an elementary distinguished square whose ambient space is an open
 subspace `Y` of `X`, after adjoining `W`. -/
 theorem enlargement_step
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Wp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (W : Subfunctor X) (hWopen : IsOpenSubspace B S hS W)
     (hWqc : IsQuasiCompactSpace B S hS W.toFunctor)
@@ -602,3 +604,4 @@ theorem enlargement_step
 end AlgebraicGeometry.Space
 
 end
+end Stacks

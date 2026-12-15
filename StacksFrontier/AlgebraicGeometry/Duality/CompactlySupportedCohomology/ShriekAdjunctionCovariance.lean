@@ -28,9 +28,10 @@ the restrictions on the large categories are compatible with those on the small 
 * [Stacks Project, Tag 0G51](https://stacks.math.columbia.edu/tag/0G51)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -150,3 +151,4 @@ public lemma shriekHomEquiv_covariance
 end CategoryTheory
 
 end
+end Stacks

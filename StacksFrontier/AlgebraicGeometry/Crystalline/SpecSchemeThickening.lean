@@ -69,7 +69,7 @@ image of `I`, then `g` is a divided power morphism from `(J, δ)` to `(I, γ)`.
 
 Stated with a two-sided inverse rather than a `RingEquiv` so that it applies directly to the two
 halves of an isomorphism in `CommRingCat`. -/
-theorem isDPMorphism_of_inverse {A B : Type*} [CommSemiring A] [CommSemiring B]
+theorem _root_.Stacks.DividedPowers.isDPMorphism_of_inverse {A B : Type*} [CommSemiring A] [CommSemiring B]
     {I : Ideal A} {J : Ideal B} {hI : DividedPowers I} {hJ : DividedPowers J}
     (f : A →+* B) (g : B →+* A) (hgf : ∀ a, g (f a) = a) (hfg : ∀ b, f (g b) = b)
     (hJle : J ≤ Ideal.map f I) (hdp : DividedPowers.IsDPMorphism hI hJ f) :
@@ -106,42 +106,42 @@ end Stacks.Thickenings
 
 namespace Crystalline.DividedPowerScheme
 
-variable (A : DividedPowerRing.{u})
+variable (A : Stacks.DividedPowerRing.{u})
 
 /-- The ring isomorphism `A ≅ Γ(Spec A, ⊤)`. -/
-noncomputable abbrev specSectionsRingEquiv : A ≃+* Γ(Spec (CommRingCat.of A), ⊤) :=
+noncomputable abbrev _root_.Stacks.Crystalline.DividedPowerScheme.specSectionsRingEquiv : A ≃+* Γ(Spec (CommRingCat.of A), ⊤) :=
   (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
 
 /-- On `⊤` the structure map of `Spec A` is the canonical isomorphism `A ≅ Γ(Spec A, ⊤)`. -/
-theorem specSectionHom_top :
-    specSectionHom A ⊤ = (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by
-  dsimp only [specSectionHom]
+theorem _root_.Stacks.Crystalline.DividedPowerScheme.specSectionHom_top :
+    Stacks.Crystalline.DividedPowerScheme.specSectionHom A ⊤ = (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by
+  dsimp only [Stacks.Crystalline.DividedPowerScheme.specSectionHom]
   rw [show homOfLE (show (⊤ : (Spec (CommRingCat.of A)).Opens) ≤ ⊤ from le_top) =
     𝟙 _ from Subsingleton.elim _ _, op_id, CategoryTheory.Functor.map_id]
   rfl
 
 /-- The divided power ideal of `Spec (A, I, γ)` on global sections is the image of `I`. -/
-theorem specDividedPowerIdeal_top :
-    A.ideal.map (specSectionsRingEquiv A : A →+* Γ(Spec (CommRingCat.of A), ⊤)) =
-      Crystalline.sectionIdeal (Spec (CommRingCat.of A)).sheaf
-        (specDividedPowerIdeal A) (op ⊤) := by
-  have h := specDividedPowerIdeal_affine A ⟨⊤, isAffineOpen_top _⟩
-  rwa [specSectionHom_top] at h
+theorem _root_.Stacks.Crystalline.DividedPowerScheme.specDividedPowerIdeal_top :
+    A.ideal.map (Stacks.Crystalline.DividedPowerScheme.specSectionsRingEquiv A : A →+* Γ(Spec (CommRingCat.of A), ⊤)) =
+      Stacks.Crystalline.sectionIdeal (Spec (CommRingCat.of A)).sheaf
+        (Stacks.Crystalline.DividedPowerScheme.specDividedPowerIdeal A) (op ⊤) := by
+  have h := Stacks.Crystalline.DividedPowerScheme.specDividedPowerIdeal_affine A ⟨⊤, isAffineOpen_top _⟩
+  rwa [Stacks.Crystalline.DividedPowerScheme.specSectionHom_top] at h
 
 /-- **The divided power ring of global sections of `Spec (A, I, γ)` is `(A, I, γ)`.**  The
 underlying ring isomorphism is `Scheme.ΓSpecIso`; it is a divided power morphism because the
 divided powers chosen on `Spec (A, I, γ)` restrict to `γ` on `⊤`
 (`specDividedPowerSchemeUnit`), and its inverse is one by
 `DividedPowers.isDPMorphism_of_inverse`. -/
-noncomputable def specSectionsRingIso :
-    A ≅ (specDividedPowerScheme A).dividedPowers.toDividedPowerRing (op ⊤) where
-  hom := specDividedPowerSchemeUnit A
+noncomputable def _root_.Stacks.Crystalline.DividedPowerScheme.specSectionsRingIso :
+    A ≅ (Stacks.Crystalline.DividedPowerScheme.specDividedPowerScheme A).dividedPowers.toDividedPowerRing (op ⊤) where
+  hom := Stacks.Crystalline.DividedPowerScheme.specDividedPowerSchemeUnit A
   inv := DividedPowers.DPMorphism.mk'
     (f := (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom)
-    (DividedPowers.isDPMorphism_of_inverse _ _
+    (Stacks.DividedPowers.isDPMorphism_of_inverse _ _
       (Scheme.ΓSpecIso (CommRingCat.of A)).inv_hom_id_apply
       (Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id_apply
-      (specDividedPowerIdeal_top A).ge (specDividedPowerSchemeUnit A).isDPMorphism)
+      (Stacks.Crystalline.DividedPowerScheme.specDividedPowerIdeal_top A).ge (Stacks.Crystalline.DividedPowerScheme.specDividedPowerSchemeUnit A).isDPMorphism)
   hom_inv_id := by
     apply DividedPowers.DPMorphism.ext
     funext a
@@ -152,13 +152,13 @@ noncomputable def specSectionsRingIso :
     exact (Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id_apply b
 
 /-- The closed immersion `Spec (A/I) ⟶ Spec (A, I, γ)` cut out by the divided power ideal. -/
-noncomputable abbrev specQuotientImmersion :
+noncomputable abbrev _root_.Stacks.Crystalline.DividedPowerScheme.specQuotientImmersion :
     Spec (CommRingCat.of (↥A ⧸ A.ideal)) ⟶ Spec (CommRingCat.of A) :=
   Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk A.ideal))
 
 /-- On global sections, the kernel of the immersion `Spec (A/I) ⟶ Spec A` is the image of `I`. -/
-theorem ker_specQuotientImmersion_appTop :
-    RingHom.ker (specQuotientImmersion A).appTop.hom =
+theorem _root_.Stacks.Crystalline.DividedPowerScheme.ker_specQuotientImmersion_appTop :
+    RingHom.ker (Stacks.Crystalline.DividedPowerScheme.specQuotientImmersion A).appTop.hom =
       A.ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by
   have hgf : Function.LeftInverse (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
       (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
@@ -174,22 +174,22 @@ theorem ker_specQuotientImmersion_appTop :
       (Ideal.comap_le_map_of_inverse (f := (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom) _
         A.ideal hfg)
   have key : (Scheme.ΓSpecIso (CommRingCat.of (↥A ⧸ A.ideal))).hom.hom.comp
-      (specQuotientImmersion A).appTop.hom =
+      (Stacks.Crystalline.DividedPowerScheme.specQuotientImmersion A).appTop.hom =
       (Ideal.Quotient.mk A.ideal).comp (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom :=
     congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_naturality _)
   have hinj : Function.Injective
       (Scheme.ΓSpecIso (CommRingCat.of (↥A ⧸ A.ideal))).hom.hom :=
     (ConcreteCategory.bijective_of_isIso _).injective
-  rw [hinv, ← RingHom.ker_comp_of_injective (specQuotientImmersion A).appTop.hom hinj, key,
+  rw [hinv, ← RingHom.ker_comp_of_injective (Stacks.Crystalline.DividedPowerScheme.specQuotientImmersion A).appTop.hom hinj, key,
     ← RingHom.comap_ker, Ideal.mk_ker]
 
 /-- **The kernel ideal sheaf of `Spec (A/I) ⟶ Spec A` is the quasi-coherent ideal generated by
 `I`** — that is, the divided power ideal of `Spec (A, I, γ)`. -/
-theorem ker_specQuotientImmersion :
-    (specQuotientImmersion A).ker =
+theorem _root_.Stacks.Crystalline.DividedPowerScheme.ker_specQuotientImmersion :
+    (Stacks.Crystalline.DividedPowerScheme.specQuotientImmersion A).ker =
       Scheme.IdealSheafData.ofIdealTop
         (A.ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) := by
-  rw [Scheme.ker_of_isAffine, ker_specQuotientImmersion_appTop]
+  rw [Scheme.ker_of_isAffine, Stacks.Crystalline.DividedPowerScheme.ker_specQuotientImmersion_appTop]
 
 /-- **The divided power thickening of schemes `Spec (A/I) ↪ Spec (A, I, γ)`** attached to a
 divided power ring whose ideal is locally nilpotent.  The immersion is a thickening because its
@@ -198,28 +198,28 @@ the divided power ideal of `Spec (A, I, γ)` there, by `ker_specQuotientImmersio
 
 By [Stacks, Tag 07GR] the hypothesis `hnil` holds for any divided power ideal in a ring in which
 `p` is nilpotent; see `DividedPowers.locallyNilpotent_iff_isNilpotent_natCast`. -/
-noncomputable def specSchemeThickening (hnil : A.ideal.LocallyNilpotent) :
-    Crystalline.SchemeThickening.{u} where
+noncomputable def _root_.Stacks.Crystalline.DividedPowerScheme.specSchemeThickening (hnil : (Stacks.Ideal.LocallyNilpotent A.ideal)) :
+    Stacks.Crystalline.SchemeThickening.{u} where
   source := Spec (CommRingCat.of (↥A ⧸ A.ideal))
-  target := specDividedPowerScheme A
-  immersion := specQuotientImmersion A
+  target := Stacks.Crystalline.DividedPowerScheme.specDividedPowerScheme A
+  immersion := Stacks.Crystalline.DividedPowerScheme.specQuotientImmersion A
   isThickening := Stacks.Thickenings.specMap_isThickening_of_nilKernel _
     Ideal.Quotient.mk_surjective fun x hx ↦ hnil x (by rwa [Ideal.mk_ker] at hx)
   ideal_eq_ker V :=
-    (idealSheafAsSubmodule_obj_affine _ V).trans
+    (Stacks.Crystalline.DividedPowerScheme.idealSheafAsSubmodule_obj_affine _ V).trans
       (congrArg (fun d : (Spec (CommRingCat.of A)).IdealSheafData ↦ d.ideal V)
-        (ker_specQuotientImmersion A).symm)
+        (Stacks.Crystalline.DividedPowerScheme.ker_specQuotientImmersion A).symm)
 
 /-- The target of `specSchemeThickening A hnil` is `specDividedPowerScheme A`. -/
 @[simp]
-theorem specSchemeThickening_target (hnil : A.ideal.LocallyNilpotent) :
-    (specSchemeThickening A hnil).target = specDividedPowerScheme A := rfl
+theorem _root_.Stacks.Crystalline.DividedPowerScheme.specSchemeThickening_target (hnil : (Stacks.Ideal.LocallyNilpotent A.ideal)) :
+    (Stacks.Crystalline.DividedPowerScheme.specSchemeThickening A hnil).target = Stacks.Crystalline.DividedPowerScheme.specDividedPowerScheme A := rfl
 
 /-- The immersion of `specSchemeThickening A hnil` is the closed immersion
 `specQuotientImmersion A : Spec (A/I) ⟶ Spec A`. -/
 @[simp]
-theorem specSchemeThickening_immersion (hnil : A.ideal.LocallyNilpotent) :
-    (specSchemeThickening A hnil).immersion = specQuotientImmersion A := rfl
+theorem _root_.Stacks.Crystalline.DividedPowerScheme.specSchemeThickening_immersion (hnil : (Stacks.Ideal.LocallyNilpotent A.ideal)) :
+    (Stacks.Crystalline.DividedPowerScheme.specSchemeThickening A hnil).immersion = Stacks.Crystalline.DividedPowerScheme.specQuotientImmersion A := rfl
 
 end Crystalline.DividedPowerScheme
 

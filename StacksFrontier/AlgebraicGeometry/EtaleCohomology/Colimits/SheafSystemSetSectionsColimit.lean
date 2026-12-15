@@ -75,8 +75,8 @@ variable {X : Scheme.{u}}
 object of the site** (Stacks 090H): every covering of it is refined by a finite covering by
 objects with affine underlying scheme. -/
 theorem isQuasiCompactObject_of_compactSpace (V : X.Etale) [CompactSpace V.left] :
-    (smallEtaleTopology X).IsQuasiCompactObject V := by
-  refine GrothendieckTopology.isQuasiCompactObject_of_exists_finite_refinement fun 𝒰 h𝒰 => ?_
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (smallEtaleTopology X) V) := by
+  refine CategoryTheory.GrothendieckTopology.isQuasiCompactObject_of_exists_finite_refinement fun 𝒰 h𝒰 => ?_
   obtain ⟨E, hfin, -, hE, hle⟩ := exists_finite_isAffine_covering_le V 𝒰.sieve₀ h𝒰
   choose j a ha using fun i : E.I₀ => (Sieve.mem_ofArrows_iff 𝒰.X 𝒰.f (E.f i)).1
     (hle _ (E.sieve₀_f i))
@@ -94,7 +94,7 @@ theorem exists_finite_quasiCompact_covering_le (U : X.Etale) (hU : U ∈ qcqsEta
     (S : Sieve U) (hS : S ∈ smallEtaleTopology X U) :
     ∃ 𝒱 : PreZeroHypercover.{max (u + 1) u} U, Finite 𝒱.I₀ ∧ 𝒱.sieve₀ ∈ smallEtaleTopology X U ∧
       𝒱.sieve₀ ≤ S ∧ ∀ j j' : 𝒱.I₀, ∃ (W : X.Etale) (p : W ⟶ 𝒱.X j) (q : W ⟶ 𝒱.X j'),
-        IsPullback p q (𝒱.f j) (𝒱.f j') ∧ (smallEtaleTopology X).IsQuasiCompactObject W := by
+        IsPullback p q (𝒱.f j) (𝒱.f j') ∧ (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (smallEtaleTopology X) W) := by
   obtain ⟨E, ⟨hfin, -, hEX, hE⟩, -, hle⟩ := exists_qcqsCovering_le U hU S hS
   let E' := E.restrictIndex (Equiv.ulift.{max (u + 1) u} : ULift E.I₀ ≃ E.I₀)
   have hsieve : E'.sieve₀ = E.sieve₀ :=
@@ -115,7 +115,7 @@ variable {X : Scheme.{u}} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [
   {G : Iᵒᵖ → Sheaf X.smallEtaleTopology (Type (u + 1))} {T : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (G j ⟶ G i)}
   (hT : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T (a ≫ b) = T b ≫ T a)
   {𝓕 : Sheaf X.smallEtaleTopology (Type (u + 1))} {ι : ∀ i, G i ⟶ 𝓕}
-  (hι : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ι i = ι j) (h : IsSystemColimit G T 𝓕 ι)
+  (hι : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ι i = ι j) (h : CategoryTheory.Limits.IsSystemColimit G T 𝓕 ι)
 
 include h in
 /-- **Sections of a colimit of a system of sheaves of sets over a quasi-compact quasi-separated
@@ -124,12 +124,12 @@ cocone of the functor attached to the system to a colimit cocone. -/
 theorem isColimit_mapCocone_sheafSections_of_isSystemColimit (V : X.Etale)
     (hV : V ∈ qcqsEtaleObjects X) :
     Nonempty (IsColimit (((sheafSections X.smallEtaleTopology (Type (u + 1))).obj (op V)).mapCocone
-      (SystemLift.cocone hT ι hι))) := by
-  obtain ⟨hc⟩ := (SystemLift.isSystemColimit_iff hT ι hι).mp h
-  let F := SystemLift.functor G (fun a => T a) hT
+      (CategoryTheory.Limits.SystemLift.cocone hT ι hι))) := by
+  obtain ⟨hc⟩ := (CategoryTheory.Limits.SystemLift.isSystemColimit_iff hT ι hι).mp h
+  let F := CategoryTheory.Limits.SystemLift.functor G (fun a => T a) hT
   let S := (sheafSections X.smallEtaleTopology (Type (u + 1))).obj (op V)
   have : IsIso (colimit.post F S) := (isIso_iff_bijective _).mpr <|
-    (Sheaf.injective_and_bijective_colimit_post_sheafSections X.smallEtaleTopology F V).2.2.2
+    (CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections X.smallEtaleTopology F V).2.2.2
       (exists_finite_quasiCompact_covering_le V hV)
   have := preservesColimit_of_isIso_post S F
   exact ⟨isColimitOfPreserves S hc⟩
@@ -153,16 +153,16 @@ theorem exists_transition_eq_of_isSystemColimit (V : X.Etale) (hV : V ∈ qcqsEt
     ∃ (j : Iᵒᵖ) (a : j ⟶ i), (T a).hom.app (op V) x = (T a).hom.app (op V) x' := by
   obtain ⟨hc⟩ := isColimit_mapCocone_sheafSections_of_isSystemColimit hT hι h V hV
   obtain ⟨k, f, g, hfg⟩ := (Types.FilteredColimit.isColimit_eq_iff _ hc
-    (i := SystemLift.mk i.unop 0) (j := SystemLift.mk i.unop 0) (xi := x) (xj := x')).mp hx
+    (i := CategoryTheory.Limits.SystemLift.mk i.unop 0) (j := CategoryTheory.Limits.SystemLift.mk i.unop 0) (xi := x) (xj := x')).mp hx
   obtain rfl : f = g := Subsingleton.elim _ _
-  have hk : SystemLift.mk i.unop 0 ≤ k := leOfHom f
-  refine ⟨Opposite.op k.idx, (homOfLE (SystemLift.idx_le_idx hk)).op, ?_⟩
-  change (SystemLift.map G (fun a => T a) hk).hom.app (op V) x =
-    (SystemLift.map G (fun a => T a) hk).hom.app (op V) x' at hfg
-  by_cases hlt : (SystemLift.mk i.unop 0).lvl < k.lvl
-  · rwa [SystemLift.map_of_lt G (fun a => T a) hk hlt] at hfg
-  · obtain rfl := SystemLift.eq_of_le_of_not_lt hk hlt
-    rw [SystemLift.map_self] at hfg
+  have hk : CategoryTheory.Limits.SystemLift.mk i.unop 0 ≤ k := leOfHom f
+  refine ⟨Opposite.op k.idx, (homOfLE (CategoryTheory.Limits.SystemLift.idx_le_idx hk)).op, ?_⟩
+  change (CategoryTheory.Limits.SystemLift.map G (fun a => T a) hk).hom.app (op V) x =
+    (CategoryTheory.Limits.SystemLift.map G (fun a => T a) hk).hom.app (op V) x' at hfg
+  by_cases hlt : (CategoryTheory.Limits.SystemLift.mk i.unop 0).lvl < k.lvl
+  · rwa [CategoryTheory.Limits.SystemLift.map_of_lt G (fun a => T a) hk hlt] at hfg
+  · obtain rfl := CategoryTheory.Limits.SystemLift.eq_of_le_of_not_lt hk hlt
+    rw [CategoryTheory.Limits.SystemLift.map_self] at hfg
     exact congrArg _ hfg
 
 end SystemSections

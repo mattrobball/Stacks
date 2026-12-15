@@ -46,11 +46,12 @@ ground field.
 * [Stacks Project, Tag 07BV](https://stacks.math.columbia.edu/tag/07BV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -225,3 +226,4 @@ theorem isLocalCompleteIntersectionRing_tensorProduct_of_essFiniteType
 end LocalCompleteIntersection
 
 end
+end Stacks

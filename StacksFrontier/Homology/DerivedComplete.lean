@@ -63,7 +63,8 @@ Derived completeness itself needs neither triangles nor `D(A)`, so it is stated 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -314,14 +315,14 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D 
 map `(kₙ) ↦ (kₙ - fₙ₊₁(kₙ₊₁))` is an isomorphism. -/
 theorem exists_isDerivedLimit_isZero_iff_isIso (F : ℕᵒᵖ ⥤ D)
     [HasProduct fun n : ℕ => F.obj ⟨n⟩] :
-    (∃ L : D, IsDerivedLimit F L ∧ IsZero L) ↔
+    (∃ L : D, CategoryTheory.Pretriangulated.IsDerivedLimit F L ∧ IsZero L) ↔
       IsIso (Pi.lift fun n : ℕ => Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
         Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op) := by
   constructor
   · rintro ⟨L, ⟨p, δ, hT⟩, hL⟩
     exact (Triangle.isZero₁_iff_isIso₂ _ hT).1 hL
   · intro h
-    obtain ⟨L, p, δ, hT⟩ := exists_isDerivedLimit F
+    obtain ⟨L, p, δ, hT⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit F
     exact ⟨L, ⟨p, δ, hT⟩, (Triangle.isZero₁_iff_isIso₂ _ hT).2 h⟩
 
 end
@@ -336,10 +337,10 @@ transition map multiplication by `f` has a derived limit which is a zero object 
 derived completeness of `K` at `f`. -/
 theorem isDerivedCompleteAt_iff_exists_isDerivedLimit_isZero (K : D) (f : A) :
     IsDerivedCompleteAt K f ↔
-      ∃ L : D, IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L ∧
+      ∃ L : D, CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L ∧
         IsZero L := by
   have key : ∀ L : D,
-      IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L →
       (IsZero L ↔ IsIso (oneSubSmulShift K f)) := by
     rintro L ⟨p, δ, hT⟩
     have h := Triangle.isZero₁_iff_isIso₂ _ hT
@@ -349,7 +350,7 @@ theorem isDerivedCompleteAt_iff_exists_isDerivedLimit_isZero (K : D) (f : A) :
   constructor
   · intro h
     obtain ⟨L, hL⟩ :=
-      exists_isDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K))
+      CategoryTheory.Pretriangulated.exists_isDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K))
     exact ⟨L, hL, (key L hL).mpr h⟩
   · rintro ⟨L, hL, hzero⟩
     exact (key L hL).mp hzero
@@ -359,7 +360,7 @@ theorem isDerivedCompleteAt_iff_exists_isDerivedLimit_isZero (K : D) (f : A) :
 theorem isDerivedComplete_iff_forall_exists_isDerivedLimit_isZero (I : Ideal A) (K : D) :
     IsDerivedComplete I K ↔
       ∀ f ∈ I, ∃ L : D,
-        IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L ∧
+        CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L ∧
           IsZero L :=
   forall₂_congr fun f _ => isDerivedCompleteAt_iff_exists_isDerivedLimit_isZero K f
 
@@ -463,3 +464,4 @@ theorem
 end Triangulated
 
 end
+end Stacks

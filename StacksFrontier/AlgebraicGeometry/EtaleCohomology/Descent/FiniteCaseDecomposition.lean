@@ -66,7 +66,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-open TensorProduct
+open _root_.TensorProduct
 
 section PiCover
 

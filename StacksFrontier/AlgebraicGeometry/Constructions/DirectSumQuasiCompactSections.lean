@@ -122,7 +122,7 @@ on the sections over every object.** The identity is a locally bijective compari
 sheaf and is bijective on sections, so
 `Stacks.PresheafOfModules.bijective_sheafifyUnit_app_iff` applies. -/
 theorem bijective_sheafifyUnit_val_app (i : ι) (W : Cᵒᵖ) :
-    Function.Bijective (Hom.app (sheafifyUnit (𝟙 R.obj) (N i).val) W) :=
+    Function.Bijective (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 R.obj) (N i).val) W) :=
   (Stacks.PresheafOfModules.bijective_sheafifyUnit_app_iff (𝟙 R.obj) (N i)
       (𝟙 ((N i).val)) (Presheaf.isLocallyInjective_of_injective J _ fun _ => fun _ _ h => h)
       (Presheaf.isLocallySurjective_of_surjective J _ fun _ => fun y => ⟨y, rfl⟩) W).2
@@ -151,7 +151,7 @@ def unitEquiv (i : ι) (W : Cᵒᵖ) : ((N i).val.obj W : Type w) ≃
 omit [DecidableEq ι] in
 /-- `Stacks.DirectSumSections.unitEquiv` is the sheafification unit on sections. -/
 theorem unitEquiv_apply (i : ι) (W : Cᵒᵖ) (x : (N i).val.obj W) :
-    unitEquiv N i W x = Hom.app (sheafifyUnit (𝟙 R.obj) (N i).val) W x := rfl
+    unitEquiv N i W x = Hom.app (PresheafOfModules.sheafifyUnit (𝟙 R.obj) (N i).val) W x := rfl
 
 omit [DecidableEq ι] in
 /-- The inverse of `Stacks.DirectSumSections.unitEquiv` is additive. -/
@@ -163,7 +163,7 @@ theorem unitEquiv_symm_add (i : ι) (W : Cᵒᵖ)
     (((unitEquiv N i W).apply_symm_apply (a + b)).trans
       ((congrArg₂ (· + ·) ((unitEquiv N i W).apply_symm_apply a).symm
           ((unitEquiv N i W).apply_symm_apply b).symm).trans
-        (map_add ((sheafifyUnit (𝟙 R.obj) (N i).val).app W).hom _ _).symm))
+        (map_add ((PresheafOfModules.sheafifyUnit (𝟙 R.obj) (N i).val).app W).hom _ _).symm))
 
 /-- The direct sum of the sheafification units of the summands, on the sections over an object. -/
 def unitDirectSum (W : Cᵒᵖ) :
@@ -172,15 +172,15 @@ def unitDirectSum (W : Cᵒᵖ) :
         (fun i => ((PresheafOfModules.sheafification (𝟙 R.obj)).obj (N i).val).val) W :=
   DirectSum.toAddMonoid fun i =>
     (DirectSum.of _ i).comp
-      (AddMonoidHom.mk' (fun x => ((sheafifyUnit (𝟙 R.obj) (N i).val).app W).hom x)
-        fun x y => map_add ((sheafifyUnit (𝟙 R.obj) (N i).val).app W).hom x y)
+      (AddMonoidHom.mk' (fun x => ((PresheafOfModules.sheafifyUnit (𝟙 R.obj) (N i).val).app W).hom x)
+        fun x y => map_add ((PresheafOfModules.sheafifyUnit (𝟙 R.obj) (N i).val).app W).hom x y)
 
 /-- `Stacks.DirectSumSections.unitDirectSum` sends `DirectSum.of _ i x` to `DirectSum.of _ i` of
 the sheafification unit applied to `x`. -/
 @[simp]
 theorem unitDirectSum_of (W : Cᵒᵖ) (i : ι) (x : (N i).val.obj W) :
     unitDirectSum N W (DirectSum.of _ i x) =
-      DirectSum.of _ i (Hom.app (sheafifyUnit (𝟙 R.obj) (N i).val) W x) :=
+      DirectSum.of _ i (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 R.obj) (N i).val) W x) :=
   DirectSum.toAddMonoid_of _ _ _
 
 /-- The inverse of `Stacks.DirectSumSections.unitDirectSum`, summand by summand. -/
@@ -222,29 +222,29 @@ sheafification unit of the objectwise direct sum.** -/
 theorem coproductSectionsMap_unitDirectSum (W : C)
     (z : DirectSumType (fun i => (N i).val) (op W)) :
     Stacks.Sites.coproductSectionsMap (sheafifiedCofan N) (op W) (unitDirectSum N (op W) z) =
-      Hom.app (sheafifyUnit (𝟙 R.obj) (directSum fun i => (N i).val)) (op W) z := by
+      Hom.app (PresheafOfModules.sheafifyUnit (𝟙 R.obj) (directSum fun i => (N i).val)) (op W) z := by
   induction z using DirectSum.induction_on with
   | zero =>
       rw [map_zero, map_zero]
-      exact (map_zero ((sheafifyUnit (𝟙 R.obj)
+      exact (map_zero ((PresheafOfModules.sheafifyUnit (𝟙 R.obj)
         (directSum fun i => (N i).val)).app (op W)).hom).symm
   | of i x =>
       rw [unitDirectSum_of]
       refine Eq.trans ?_ (PresheafOfModules.unit_naturality_apply
         (inclHom (fun k => (N k).val) i) (op W) x)
       exact Stacks.Sites.coproductSectionsMap_lof (sheafifiedCofan N) (op W) i
-        (Hom.app (sheafifyUnit (𝟙 R.obj) (N i).val) (op W) x)
+        (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 R.obj) (N i).val) (op W) x)
   | add z z' hz hz' =>
       rw [map_add, map_add, hz, hz']
-      exact (map_add ((sheafifyUnit (𝟙 R.obj)
+      exact (map_add ((PresheafOfModules.sheafifyUnit (𝟙 R.obj)
         (directSum fun i => (N i).val)).app (op W)).hom _ _).symm
 
 /-- **The sheafification unit of the objectwise direct sum of a family of sheaves of modules is
 bijective on the sections over a quasi-compact object of the site**: over such an object the
 sections of the coproduct are the direct sum of the sections of the summands. -/
-theorem bijective_sheafifyUnit_directSum_app (W : C) (hW : J.IsQuasiCompactObject W) :
+theorem bijective_sheafifyUnit_directSum_app (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     Function.Bijective (Hom.app
-      (sheafifyUnit (𝟙 R.obj) (directSum fun i => (N i).val)) (op W)) := by
+      (PresheafOfModules.sheafifyUnit (𝟙 R.obj) (directSum fun i => (N i).val)) (op W)) := by
   have hcop := Stacks.Sites.bijective_coproductSectionsMap (sheafifiedCofan N)
     (isColimitSheafifiedCofan N) W hW
   have hcomp : Function.Bijective
@@ -257,7 +257,7 @@ end Stacks.DirectSumSections
 
 namespace Stacks.RelativeSpec
 
-open _root_.AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u'
 

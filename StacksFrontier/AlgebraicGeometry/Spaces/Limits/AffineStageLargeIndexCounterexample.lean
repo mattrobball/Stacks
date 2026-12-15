@@ -52,28 +52,30 @@ is the presheaf represented by the empty scheme, which is affine.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal Stacks.Refute09ZM
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal Stacks.Refute09ZM
 
 universe u
 
 namespace AlgebraicGeometry.Space.Refute07SQ
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The punctured plane as a functor of the base ring -/
 
 /-- The punctured plane `D(x) ∪ D(y) ⊆ Spec A[x, y]` over a commutative ring `A`, contravariant
 in `A`. The morphism attached to `A' ⟶ A` restricts the morphism of affine planes it induces. -/
-def puncturedFunctor : CommRingCat.{u}ᵒᵖ ⥤ Scheme.{u} where
+def puncturedFunctor : CommRingCat.{u}ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} where
   obj A := punctured A.unop
   map {A A'} φ := (specPlaneMap φ.unop.hom).resLE (puncturedOpen A'.unop) (puncturedOpen A.unop)
     (le_of_eq (preimage_puncturedOpen φ.unop.hom).symm)
   map_id A := by
-    rw [← cancel_mono (puncturedOpen A.unop).ι, Scheme.Hom.resLE_comp_ι, Category.id_comp,
+    rw [← cancel_mono (puncturedOpen A.unop).ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.id_comp,
       unop_id, CommRingCat.hom_id, specPlaneMap_id, Category.comp_id]
   map_comp {A₁ A₂ A₃} f g := by
-    rw [← cancel_mono (puncturedOpen A₃.unop).ι, Scheme.Hom.resLE_comp_ι, Category.assoc,
-      Scheme.Hom.resLE_comp_ι, Scheme.Hom.resLE_comp_ι_assoc, unop_comp, CommRingCat.hom_comp,
+    rw [← cancel_mono (puncturedOpen A₃.unop).ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc,
+      AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, unop_comp, CommRingCat.hom_comp,
       specPlaneMap_comp]
 
 /-- Every morphism of punctured planes induced by a ring homomorphism is affine. -/
@@ -83,18 +85,18 @@ instance isAffineHom_puncturedFunctor_map {A A' : CommRingCat.{u}ᵒᵖ} (φ : A
 
 /-- The structure morphism of the punctured plane over its base ring: the open immersion into
 the affine plane followed by the projection of the plane. -/
-def toSpec : puncturedFunctor.{u} ⟶ Scheme.Spec where
+def toSpec : puncturedFunctor.{u} ⟶ AlgebraicGeometry.Scheme.Spec where
   app A := (puncturedOpen A.unop).ι ≫ specPlaneBase A.unop
   naturality {A A'} φ := by
     change (specPlaneMap φ.unop.hom).resLE _ _ _ ≫ (puncturedOpen A'.unop).ι ≫
         specPlaneBase A'.unop = ((puncturedOpen A.unop).ι ≫ specPlaneBase A.unop) ≫
-        Spec.map φ.unop
-    rw [Scheme.Hom.resLE_comp_ι_assoc, specPlaneMap_comp_specPlaneBase, Category.assoc,
+        AlgebraicGeometry.Spec.map φ.unop
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, specPlaneMap_comp_specPlaneBase, Category.assoc,
       CommRingCat.ofHom_hom]
 
 /-- The punctured plane over a countable ring has size `ℵ₀`, at most. -/
 theorem size_punctured_le (A : Type u) [CommRing A] [Countable A] :
-    (punctured A).size ≤ ℵ₀ := by
+    (AlgebraicGeometry.Scheme.size (punctured A)) ≤ ℵ₀ := by
   have hc : Countable (MvPolynomial (Fin 2) A) :=
     Function.Injective.countable (f := AddMonoidAlgebra.coeff)
       fun a b h => by cases a; cases b; simp_all
@@ -172,31 +174,31 @@ theorem mk_le_of_compatible {A : Type u} [CommRing A] [Nontrivial A]
 spectra of the rings `ℤ[T]`, and `κ ≤ #F`, then the vertex of any cone over it of size below `κ`
 is empty. -/
 theorem isEmpty_of_cone {κ : Cardinal.{u}} (hF : κ ≤ #F)
-    {G : (Finset F)ᵒᵖ ⥤ Scheme.{u}} (α : G ⟶ (stageFunctor F).op ⋙ Scheme.Spec)
-    (s : Cone G) (hs : s.pt.size < κ) : IsEmpty s.pt := by
+    {G : (Finset F)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}} (α : G ⟶ (stageFunctor F).op ⋙ AlgebraicGeometry.Scheme.Spec)
+    (s : Cone G) (hs : (AlgebraicGeometry.Scheme.size s.pt) < κ) : IsEmpty s.pt := by
   by_contra hne
   obtain ⟨z⟩ := not_isEmpty_iff.mp hne
-  let l : ∀ T : Finset F, s.pt ⟶ Spec ((stageFunctor F).obj T) :=
+  let l : ∀ T : Finset F, s.pt ⟶ AlgebraicGeometry.Spec ((stageFunctor F).obj T) :=
     fun T => s.π.app (op T) ≫ α.app (op T)
   have hl : ∀ {T T' : Finset F} (h : T ≤ T'),
-      l T' ≫ Spec.map ((stageFunctor F).map (homOfLE h)) = l T := by
+      l T' ≫ AlgebraicGeometry.Spec.map ((stageFunctor F).map (homOfLE h)) = l T := by
     intro T T' h
     have hα := α.naturality (homOfLE h).op
     change G.map (homOfLE h).op ≫ α.app (op T) =
-      α.app (op T') ≫ Spec.map ((stageFunctor F).map (homOfLE h)) at hα
+      α.app (op T') ≫ AlgebraicGeometry.Spec.map ((stageFunctor F).map (homOfLE h)) at hα
     simp only [l, Category.assoc, ← hα]
     rw [← Category.assoc, s.w]
   let ψ : ∀ T : Finset F, (stageFunctor F).obj T →+* s.pt.presheaf.stalk z :=
     fun T => (s.pt.presheaf.germ ⊤ z trivial).hom.comp
-      ((Scheme.ΓSpecIso ((stageFunctor F).obj T)).inv ≫ (l T).appTop).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso ((stageFunctor F).obj T)).inv ≫ (l T).appTop).hom
   have hψ : ∀ {T T' : Finset F} (h : T ≤ T'),
       (ψ T').comp ((stageFunctor F).map (homOfLE h)).hom = ψ T := by
     intro T T' h
-    have key : (Scheme.ΓSpecIso ((stageFunctor F).obj T)).inv ≫ (l T).appTop =
+    have key : (AlgebraicGeometry.Scheme.ΓSpecIso ((stageFunctor F).obj T)).inv ≫ (l T).appTop =
         (stageFunctor F).map (homOfLE h) ≫
-          (Scheme.ΓSpecIso ((stageFunctor F).obj T')).inv ≫ (l T').appTop := by
-      rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-        ← Scheme.Hom.comp_appTop, hl h]
+          (AlgebraicGeometry.Scheme.ΓSpecIso ((stageFunctor F).obj T')).inv ≫ (l T').appTop := by
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+        ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl h]
     simp only [ψ]
     rw [key]
     simp only [CommRingCat.hom_comp, RingHom.comp_assoc]
@@ -216,11 +218,11 @@ theorem contains_stage (T : Finset F) :
 alias contains_empty := AlgebraicGeometry.BigFppfSite.contains_empty
 
 /-- The stage at `T`, as an object of the big fppf site of the terminal scheme. -/
-def siteObj (T : Finset F) : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
+def siteObj (T : Finset F) : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
   BigFppfOver.mk B _ _ (contains_stage F B T) (terminal.from _)
 
 /-- The system of punctured planes, in the big fppf site of the terminal scheme. -/
-def siteDiagram : (Finset F)ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal where
+def siteDiagram : (Finset F)ᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal where
   obj T := siteObj F B T.unop
   map {_T T'} f := BigFppfOver.homMk B _ _ (contains_stage F B T'.unop) (terminal.from _)
     (((stageFunctor F).op ⋙ puncturedFunctor).map f) (terminal.hom_ext _ _)
@@ -230,22 +232,22 @@ def siteDiagram : (Finset F)ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) B.contain
     (((stageFunctor F).op ⋙ puncturedFunctor).map_comp f g)
 
 /-- The empty scheme, as an object of the big fppf site of the terminal scheme. -/
-def emptyObj : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
+def emptyObj : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
   BigFppfOver.mk B _ _ (contains_empty B) (terminal.from _)
 
 /-- Two morphisms out of an object of the site with empty underlying scheme agree. -/
-theorem hom_ext_of_isEmpty {T T' : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal}
+theorem hom_ext_of_isEmpty {T T' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal}
     (h : IsEmpty ((BigFppfOver.toScheme B _ _).obj T)) (a b : T ⟶ T') : a = b :=
-  BigFppfOver.map_toScheme_injective B _ _ ((isInitialOfIsEmpty (X := _)).hom_ext _ _)
+  BigFppfOver.map_toScheme_injective B _ _ ((AlgebraicGeometry.isInitialOfIsEmpty (X := _)).hom_ext _ _)
 
 /-- The cone over the system with the empty scheme as vertex. -/
 def emptySiteCone : Cone (siteDiagram F B) where
   pt := emptyObj B
   π :=
     { app := fun T => BigFppfOver.homMk B _ _ (contains_stage F B T.unop) (terminal.from _)
-        (emptyIsInitial.to _) (terminal.hom_ext _ _)
+        (AlgebraicGeometry.emptyIsInitial.to _) (terminal.hom_ext _ _)
       naturality := fun _ _ _ => hom_ext_of_isEmpty B
-        (inferInstanceAs (IsEmpty (∅ : Scheme.{u}))) _ _ }
+        (inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u}))) _ _ }
 
 /-- The vertex of a cone over the system in the site is empty, as soon as `κ ≤ #F`. -/
 theorem isEmpty_toScheme_cone_pt (hF : B.cutoff ≤ #F) (s : Cone (siteDiagram F B)) :
@@ -257,7 +259,7 @@ theorem isEmpty_toScheme_cone_pt (hF : B.cutoff ≤ #F) (s : Cone (siteDiagram F
 /-- **The limit of the system in the site is the empty scheme**, as soon as `κ ≤ #F`. -/
 def isLimitEmptySiteCone (hF : B.cutoff ≤ #F) : IsLimit (emptySiteCone F B) where
   lift s := BigFppfOver.homMk B _ _ (contains_empty B) (terminal.from _)
-    (@IsInitial.to _ _ _ (@isInitialOfIsEmpty _ (isEmpty_toScheme_cone_pt F B hF s)) _)
+    (@IsInitial.to _ _ _ (@AlgebraicGeometry.isInitialOfIsEmpty _ (isEmpty_toScheme_cone_pt F B hF s)) _)
     (terminal.hom_ext _ _)
   fac s _ := hom_ext_of_isEmpty B (isEmpty_toScheme_cone_pt F B hF s) _ _
   uniq s _ _ := hom_ext_of_isEmpty B (isEmpty_toScheme_cone_pt F B hF s) _ _
@@ -266,7 +268,7 @@ def isLimitEmptySiteCone (hF : B.cutoff ≤ #F) : IsLimit (emptySiteCone F B) wh
 the punctured planes over the rings `ℤ[T]`, and the chosen limit is the functor of points of the
 empty scheme. -/
 def descentSituation [DecidableEq F] (hF : B.cutoff ≤ #F) :
-    DescentSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal (Finset F) where
+    DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal (Finset F) where
   system := siteDiagram F B ⋙ yoneda
   algebraicSpace _ := isAlgebraicSpace_yoneda B _ _ _
   transition_affine _f := isAffineHom_of_presheaf
@@ -285,15 +287,15 @@ def descentSituation [DecidableEq F] (hF : B.cutoff ≤ #F) :
 /-- The limit of the counterexample is an affine algebraic space. -/
 theorem isAffineSpace_limitCone_pt [DecidableEq F] (hF : B.cutoff ≤ #F) :
     IsAffineSpace B _ _ (descentSituation F B hF).limitCone.pt :=
-  isAffineSpace_yoneda B _ _ (emptyObj B) (inferInstanceAs (IsAffine (∅ : Scheme.{u})))
+  isAffineSpace_yoneda B _ _ (emptyObj B) (inferInstanceAs (AlgebraicGeometry.IsAffine (∅ : AlgebraicGeometry.Scheme.{u})))
 
 /-- **No stage of the counterexample is affine.** -/
 theorem not_isAffineSpace_system_obj [DecidableEq F] (hF : B.cutoff ≤ #F) (T : Finset F) :
     ¬ IsAffineSpace B _ _ ((descentSituation F B hF).system.obj (op T)) := by
   rintro ⟨T', hT', ⟨e⟩⟩
   let e' : siteObj F B T ≅ T' := Yoneda.fullyFaithful.preimageIso e
-  have : IsAffine ((BigFppfOver.toScheme B _ _).obj (siteObj F B T)) :=
-    IsAffine.of_isIso ((BigFppfOver.toScheme B _ _).mapIso e').hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ _).obj (siteObj F B T)) :=
+    AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B _ _).mapIso e').hom
   exact not_isAffine_punctured ((stageFunctor F).obj T) this
 
 /-- A field in `Type u` of cardinality at least the cutoff of a big fppf site: rational
@@ -313,10 +315,10 @@ base, it is false that every `AlgebraicGeometry.Space.DescentSituation` (with no
 index) whose limit is affine has an affine stage at or above its base. -/
 theorem not_forall_exists_isAffineSpace_system_obj :
     ¬ ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal I),
-      IsAffineSpace B (⊤_ Scheme.{u}) B.contains_terminal D.limitCone.pt →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal I),
+      IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal D.limitCone.pt →
       ∃ i : I, D.base ≤ i ∧
-        IsAffineSpace B (⊤_ Scheme.{u}) B.contains_terminal (D.system.obj (Opposite.op i)) := by
+        IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal (D.system.obj (Opposite.op i)) := by
   classical
   intro h
   obtain ⟨T, -, hT⟩ := h (descentSituation (bigField B) B (cutoff_le_mk_bigField B))
@@ -326,3 +328,4 @@ theorem not_forall_exists_isAffineSpace_system_obj :
 end AlgebraicGeometry.Space.Refute07SQ
 
 end
+end Stacks

@@ -43,17 +43,17 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The category the topology on the `A`-algebras of the site lives on: the opposite of the
 category of `A`-algebras whose spectrum belongs to the site. -/
 public abbrev algebraSite : Type (u + 1) :=
-  (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ
+  (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ
 
 /-- The tautological presheaf of commutative rings on the `A`-algebras of the site: an algebra
 goes to its own underlying commutative ring. -/
 public abbrev algebraSiteRings : (algebraSite B)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff)).op.op ⋙
+  (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)).op.op ⋙
     unopUnop (CommAlgCat.{u} A) ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u}
 
 /-- The scalar diagram the module-valued functors of the site are presheaves of modules over is
@@ -62,7 +62,7 @@ unfolding. -/
 public theorem algebraSiteRings_comp_forget₂ :
     algebraSiteRings B ⋙ forget₂ CommRingCat RingCat =
       AdequateFunctor.algebraRingDiagramOn
-        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff)) := rfl
+        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) := rfl
 
 /-- The spectrum functor on the `A`-algebras of the site, read in `Scheme`: the affine-spectrum
 functor of the site at the identity structure morphism, followed by the two forgetful steps. -/
@@ -73,7 +73,7 @@ public noncomputable abbrev algebraSiteScheme : algebraSite B ⥤ Scheme.{u} :=
 public theorem algebraSiteScheme_obj (X : algebraSite B) :
     (algebraSiteScheme B).obj X =
       Spec (CommRingCat.of ((AdequateFunctor.siteAlgebraInclusion (A : Type u)
-        (schemeSizeBelow B.cutoff)).obj X.unop)) := rfl
+        (AlgebraicGeometry.schemeSizeBelow B.cutoff)).obj X.unop)) := rfl
 
 /-- The values of the spectrum functor of the site are affine. -/
 public instance isAffine_algebraSiteScheme_obj (X : algebraSite B) :

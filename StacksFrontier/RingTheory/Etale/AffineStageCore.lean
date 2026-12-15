@@ -434,13 +434,13 @@ include he₁ hσ hτ in
 map `D ⊗_{A'} B → F` it induces is bijective. -/
 theorem bijective_quotientMap_iff_bijective_tensorLift :
     Function.Bijective (Ideal.quotientMap (J.map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap J)) ↔ Function.Bijective (tensorLift σ τ hστ) := by
+      ((AlgHom.map_algebraMap_le_comap φ J))) ↔ Function.Bijective (tensorLift σ τ hστ) := by
   let e₁' : (R ⧸ J) ≃ₐ[A'] D := .ofCommutes e₁ he₁
   let ε : (R ⊗[A'] B) ⧸ J.map (algebraMap R (R ⊗[A'] B)) ≃+* D ⊗[A'] B :=
     ((Algebra.TensorProduct.quotientTensorEquiv (R := A') R B R J).symm.toRingEquiv).trans
       (Algebra.TensorProduct.congr e₁' AlgEquiv.refl).toRingEquiv
   have key : (Ideal.quotientMap (J.map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap J)) =
+      ((AlgHom.map_algebraMap_le_comap φ J))) =
       (e₂.symm.toRingHom.comp (tensorLift σ τ hστ)).comp ε.toRingHom := by
     apply Ideal.Quotient.ringHom_ext
     apply Algebra.TensorProduct.ringHom_ext
@@ -684,7 +684,7 @@ theorem exists_stage_data (hfp : @Algebra.FinitePresentation C E _ _ s.toAlgebra
         ((Ideal.Quotient.factor hJ).comp
           (algebraMap (eqStage s t (K m) (hinv m)) (C ⧸ K k₀))).toAlgebra
       ∃ hc, (Function.Bijective (Ideal.quotientMap (Jb.map (algebraMap _ _)) φ.toRingHom
-        (φ.map_algebraMap_le_comap Jb)) ↔
+        ((AlgHom.map_algebraMap_le_comap φ Jb))) ↔
         Function.Bijective (tensorLift (A := eqStage s t (K m) (hinv m)) (sBar s J')
           ((tBar s t J' hJinv).comp ((Ideal.Quotient.factor hJ).comp h₀)) hc)) := by
     intro J' hJ hJinv Jb hJb
@@ -743,7 +743,7 @@ theorem exists_stage_data (hfp : @Algebra.FinitePresentation C E _ _ s.toAlgebra
   obtain ⟨hcInf, hiffInf⟩ :=
     key (⨆ i, K i) (le_iSup K k₀) (map_iSup_inv s t K hinv) (⨆ k, I k) hsupI
   have hbijInf : Function.Bijective (Ideal.quotientMap ((⨆ k, I k).map (algebraMap _ _))
-      φ.toRingHom (φ.map_algebraMap_le_comap _)) := by
+      φ.toRingHom ((AlgHom.map_algebraMap_le_comap φ _))) := by
     refine hiffInf.2 ?_
     let : Algebra (eqStage s t (K m) (hinv m)) (C ⧸ ⨆ i, K i) :=
       ((Ideal.Quotient.factor (le_iSup K k₀)).comp

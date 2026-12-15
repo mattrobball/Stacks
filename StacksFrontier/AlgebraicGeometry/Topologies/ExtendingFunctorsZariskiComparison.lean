@@ -47,15 +47,17 @@ isomorphisms induces an isomorphism of the colimits.
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 section Comparison
 
@@ -155,3 +157,4 @@ end Comparison
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

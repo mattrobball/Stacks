@@ -73,6 +73,7 @@ in both directions gives the equality of orders.
 * [Stacks Project, Tag 02MD](https://stacks.math.columbia.edu/tag/02MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -80,6 +81,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Specialization of stalks of a presheaf of modules -/
 
@@ -182,7 +184,7 @@ theorem ordFrac_eq_of_coordinates
 over every smaller open set, then the germ of `s` generates the stalk of `L` at every point of
 `U`. -/
 theorem span_germ_eq_top_of_surjective_smul
-    (X : Scheme.{u}) (L : X.Modules) (U : X.Opens) (s : L.val.obj (op U))
+    (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules) (U : X.Opens) (s : L.val.obj (op U))
     (hsurj : ∀ (W : X.Opens) (hWU : W ≤ U), Function.Surjective
       (fun r : X.ringCatSheaf.obj.obj (op W) => r • (L.val.map (homOfLE hWU).op).hom s))
     (x : X) (hx : x ∈ U) :
@@ -230,7 +232,7 @@ theorem span_germ_eq_top_of_surjective_smul
 structure sheaf over every smaller open set, then the germ of `s` at every point of `U` is
 nonzero. -/
 theorem germ_ne_zero_of_injective_smul
-    (X : Scheme.{u}) [IsIntegral X] (L : X.Modules) (U : X.Opens) (s : L.val.obj (op U))
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (L : X.Modules) (U : X.Opens) (s : L.val.obj (op U))
     (hinj : ∀ (W : X.Opens) (hWU : W ≤ U), Function.Injective
       (fun r : X.ringCatSheaf.obj.obj (op W) => r • (L.val.map (homOfLE hWU).op).hom s))
     (x : X) (hx : x ∈ U) :
@@ -244,7 +246,7 @@ theorem germ_ne_zero_of_injective_smul
     TopCat.Presheaf.germ_eq L.val.presheaf x hx hx s 0 hzero'
   rw [Subsingleton.elim iWU' iWU, map_zero] at heq
   have : Nonempty W := ⟨x, hxW⟩
-  have hdom : IsDomain Γ(X, W) := IsIntegral.component_integral W
+  have hdom : IsDomain Γ(X, W) := AlgebraicGeometry.IsIntegral.component_integral W
   have hone : (1 : X.ringCatSheaf.obj.obj (op W)) = 0 := by
     refine hinj W iWU.le ?_
     change (1 : X.ringCatSheaf.obj.obj (op W)) •
@@ -264,7 +266,7 @@ meromorphic section `t` of `L` — a global section of the constant generic-stal
 has a coordinate with respect to every generator of `L_ξ`, and the order of that coordinate in
 `𝒪_{X, ξ}` is one and the same integer whatever generator is used. -/
 theorem nonempty_orderOfVanishingData
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     (ξ : X) (hξ : Order.coheight ξ = 1)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) :
     letI : Module (X.presheaf.stalk ξ) (L.presheaf.stalk ξ) :=
@@ -458,7 +460,7 @@ an open set `U` containing `ξ` is bijective onto the sections of `L` over every
 set — as it is for an invertible sheaf, by Tag 0B8M — then the order of vanishing along `ξ` is
 defined. -/
 theorem nonempty_orderOfVanishingData_of_bijective_smul
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     (ξ : X) (hξ : Order.coheight ξ = 1)
     (U : X.Opens) (hξU : ξ ∈ U) (s : L.val.obj (op U))
     (hbij : ∀ (W : X.Opens) (hWU : W ≤ U), Function.Bijective
@@ -517,7 +519,7 @@ together with its characterization by the order of a coordinate with respect to 
 of the stalk. A choice of the data provided by
 `AlgebraicGeometry.nonempty_orderOfVanishingData`. -/
 def orderOfVanishingData
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     (ξ : X) (hξ : Order.coheight ξ = 1)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) :
     letI : Module (X.presheaf.stalk ξ) (L.presheaf.stalk ξ) :=
@@ -556,7 +558,7 @@ given a generator of the stalk `L_ξ` whose image at the generic point is a nonz
 of `L_η`. It is characterized by `AlgebraicGeometry.orderOfVanishingData`: it is the order of
 the coordinate of `t` with respect to any generator of `L_ξ`. -/
 def orderOfVanishing
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     (ξ : X) (hξ : Order.coheight ξ = 1)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) :
     letI : Module (X.presheaf.stalk ξ) (L.presheaf.stalk ξ) :=
@@ -579,3 +581,4 @@ def orderOfVanishing
 end AlgebraicGeometry
 
 end
+end Stacks

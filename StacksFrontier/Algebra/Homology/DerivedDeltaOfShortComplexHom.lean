@@ -51,16 +51,18 @@ complexes which `α`, `β`, `γ` induce on `P.cocomplex`. The identification of
 inside `CategoryTheory.InjectiveResolution.rightDerivedDelta`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
-variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
-  [Abelian A] [Abelian B] {F G H F' G' H' : A ⥤ B}
+variable {A : Type u₁} [CategoryTheory.Category.{v₁} A] {B : Type u₂} [CategoryTheory.Category.{v₂} B]
+  [CategoryTheory.Abelian A] [CategoryTheory.Abelian B] {F G H F' G' H' : A ⥤ B}
 
 section Hom
 
@@ -77,39 +79,39 @@ def NatTrans.mapHomologicalComplexShortComplexHom {ι : Type*} (c : ComplexShape
     (K : HomologicalComplex A c) :
     NatTrans.mapHomologicalComplexShortComplex i q hiq c K ⟶
       NatTrans.mapHomologicalComplexShortComplex i' q' hiq' c K where
-  τ₁ := (NatTrans.mapHomologicalComplex α c).app K
-  τ₂ := (NatTrans.mapHomologicalComplex β c).app K
-  τ₃ := (NatTrans.mapHomologicalComplex γ c).app K
+  τ₁ := (CategoryTheory.NatTrans.mapHomologicalComplex α c).app K
+  τ₂ := (CategoryTheory.NatTrans.mapHomologicalComplex β c).app K
+  τ₃ := (CategoryTheory.NatTrans.mapHomologicalComplex γ c).app K
   comm₁₂ := by
-    rw [← NatTrans.comp_app, ← NatTrans.comp_app, ← NatTrans.mapHomologicalComplex_comp,
-      ← NatTrans.mapHomologicalComplex_comp, h₁]
+    rw [← CategoryTheory.NatTrans.comp_app, ← CategoryTheory.NatTrans.comp_app, ← CategoryTheory.NatTrans.mapHomologicalComplex_comp,
+      ← CategoryTheory.NatTrans.mapHomologicalComplex_comp, h₁]
   comm₂₃ := by
-    rw [← NatTrans.comp_app, ← NatTrans.comp_app, ← NatTrans.mapHomologicalComplex_comp,
-      ← NatTrans.mapHomologicalComplex_comp, h₂]
+    rw [← CategoryTheory.NatTrans.comp_app, ← CategoryTheory.NatTrans.comp_app, ← CategoryTheory.NatTrans.mapHomologicalComplex_comp,
+      ← CategoryTheory.NatTrans.mapHomologicalComplex_comp, h₂]
 
 end Hom
 
 section Derived
 
-variable [HasInjectiveResolutions A]
+variable [CategoryTheory.HasInjectiveResolutions A]
   [F.Additive] [G.Additive] [H.Additive] [F'.Additive] [G'.Additive] [H'.Additive]
   (i : F ⟶ G) (q : G ⟶ H) (hiq : i ≫ q = 0)
-  (hinj : ∀ X : A, Injective X → (NatTrans.appShortComplex i q hiq X).ShortExact)
+  (hinj : ∀ X : A, CategoryTheory.Injective X → (NatTrans.appShortComplex i q hiq X).ShortExact)
   (i' : F' ⟶ G') (q' : G' ⟶ H') (hiq' : i' ≫ q' = 0)
-  (hinj' : ∀ X : A, Injective X → (NatTrans.appShortComplex i' q' hiq' X).ShortExact)
+  (hinj' : ∀ X : A, CategoryTheory.Injective X → (NatTrans.appShortComplex i' q' hiq' X).ShortExact)
   (α : F ⟶ F') (β : G ⟶ G') (γ : H ⟶ H')
   (h₁ : i ≫ β = α ≫ i') (h₂ : q ≫ γ = β ≫ q')
 
 /-- The derived map of a natural transformation, read through the homology of a resolved
 complex.  This is `CategoryTheory.homologyMap_comp_isoRightDerivedObj'_inv` solved for the
 derived map. -/
-theorem rightDerived_app_eq_conj (a : F ⟶ F') {X : A} (P : InjectiveResolution X) (n : ℕ) :
-    (NatTrans.rightDerived a n).app X =
-      (P.isoRightDerivedObj' F n).hom ≫
+theorem rightDerived_app_eq_conj (a : F ⟶ F') {X : A} (P : CategoryTheory.InjectiveResolution X) (n : ℕ) :
+    (CategoryTheory.NatTrans.rightDerived a n).app X =
+      ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' P F n)).hom ≫
         HomologicalComplex.homologyMap
-            ((NatTrans.mapHomologicalComplex a (ComplexShape.up ℕ)).app P.cocomplex) n ≫
-          (P.isoRightDerivedObj' F' n).inv := by
-  rw [homologyMap_comp_isoRightDerivedObj'_inv a P n, Iso.hom_inv_id_assoc]
+            ((CategoryTheory.NatTrans.mapHomologicalComplex a (ComplexShape.up ℕ)).app P.cocomplex) n ≫
+          ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' P F' n)).inv := by
+  rw [homologyMap_comp_isoRightDerivedObj'_inv a P n, CategoryTheory.Iso.hom_inv_id_assoc]
 
 include hinj hinj' h₁ h₂
 
@@ -117,12 +119,12 @@ include hinj hinj' h₁ h₂
 injective resolution.  Both are computed from the same resolution, so this is the naturality of
 the snake-lemma connecting morphism for the induced morphism of short exact sequences of
 complexes. -/
-theorem InjectiveResolution.rightDerivedDelta_comp_of_hom {X : A} (P : InjectiveResolution X)
+theorem InjectiveResolution.rightDerivedDelta_comp_of_hom {X : A} (P : CategoryTheory.InjectiveResolution X)
     (n : ℕ) :
-    (NatTrans.rightDerived γ n).app X ≫
+    (CategoryTheory.NatTrans.rightDerived γ n).app X ≫
         InjectiveResolution.rightDerivedDelta i' q' hiq' hinj' P n =
       InjectiveResolution.rightDerivedDelta i q hiq hinj P n ≫
-        (NatTrans.rightDerived α (n + 1)).app X := by
+        (CategoryTheory.NatTrans.rightDerived α (n + 1)).app X := by
   have hnat := HomologicalComplex.HomologySequence.δ_naturality
     (NatTrans.mapHomologicalComplexShortComplexHom i q hiq i' q' hiq' α β γ h₁ h₂
       (ComplexShape.up ℕ) P.cocomplex)
@@ -132,7 +134,7 @@ theorem InjectiveResolution.rightDerivedDelta_comp_of_hom {X : A} (P : Injective
   dsimp only [NatTrans.mapHomologicalComplexShortComplexHom] at hnat
   dsimp only [InjectiveResolution.rightDerivedDelta]
   rw [rightDerived_app_eq_conj γ P n, rightDerived_app_eq_conj α P (n + 1)]
-  simp only [Category.assoc, Iso.inv_hom_id_assoc]
+  simp only [assoc, CategoryTheory.Iso.inv_hom_id_assoc]
   rw [reassoc_of% hnat]
 
 /-- **The two connecting morphisms of a morphism of short complexes of functors agree.**  A
@@ -142,14 +144,15 @@ morphism `(α, β, γ)` from `F ⟶ G ⟶ H` to `F' ⟶ G' ⟶ H'` makes the squ
 
 of connecting morphisms commute. -/
 theorem rightDerivedDelta_comp_of_hom (n : ℕ) :
-    NatTrans.rightDerived γ n ≫ rightDerivedDelta i' q' hiq' hinj' n =
-      rightDerivedDelta i q hiq hinj n ≫ NatTrans.rightDerived α (n + 1) := by
+    CategoryTheory.NatTrans.rightDerived γ n ≫ rightDerivedDelta i' q' hiq' hinj' n =
+      rightDerivedDelta i q hiq hinj n ≫ CategoryTheory.NatTrans.rightDerived α (n + 1) := by
   ext X
   exact InjectiveResolution.rightDerivedDelta_comp_of_hom i q hiq hinj i' q' hiq' hinj' α β γ
-    h₁ h₂ (injectiveResolution X) n
+    h₁ h₂ (CategoryTheory.injectiveResolution X) n
 
 end Derived
 
 end CategoryTheory
 
 end
+end Stacks

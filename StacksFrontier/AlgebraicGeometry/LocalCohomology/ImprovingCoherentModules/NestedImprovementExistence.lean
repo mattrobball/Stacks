@@ -60,13 +60,15 @@ have proved it at the source's hypotheses.
 * [Stacks Project, Tag 0DX3](https://stacks.math.columbia.edu/tag/0DX3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EI4, existence, at the hypotheses of the source.** Let `X` be a
 Noetherian scheme which locally has a dualizing complex and let `T' ⊆ T ⊆ X` be stable under
@@ -86,14 +88,14 @@ every point has an affine open neighbourhood whose ring of sections admits a dua
 That is the source's phrase "locally has a dualizing complex", and it is **weaker** than
 `AlgebraicGeometry.LocallyHasDualizingComplex`, which asks this of *every* affine open. -/
 public theorem exists_isNestedImprovement_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
     (T T' : Set X) (hTT' : T' ⊆ T)
     (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
-    (F : X.Modules) [F.IsCoherent] :
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsNestedImprovement T T' φ := by
   have hq := depthOneQuotient_spec X T hT F
-  let : (depthOneQuotient X T hT F).IsCoherent := hq.1
+  let : (Root.SheafOfModules.IsCoherent (depthOneQuotient X T hT F)) := hq.1
   obtain ⟨H, ψ, hψ⟩ := exists_isDepthTwoExtension_of_hasDualizingComplex X hdual
     T' hT' (depthOneQuotient X T hT F)
     (fun x x' himmx hx' _ => hq.2.2.2 x (himm x x' himmx hx'))
@@ -111,11 +113,11 @@ This is the source's sentence "there exists a unique map" in one statement.  Exi
 `AlgebraicGeometry.nestedImprovement_unique`, which needs neither the dualizing complex, nor the
 condition on immediate specializations, nor `T' ⊆ T`. -/
 public theorem existsUnique_isNestedImprovement_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
     (T T' : Set X) (hTT' : T' ⊆ T)
     (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
-    (F : X.Modules) [F.IsCoherent] :
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsNestedImprovement T T' φ ∧
       ∀ (H : X.Modules) (ψ : F ⟶ H), IsNestedImprovement T T' ψ →
         ∃! e : G ≅ H, φ ≫ e.hom = ψ := by
@@ -126,3 +128,4 @@ public theorem existsUnique_isNestedImprovement_of_hasDualizingComplex
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,7 +33,7 @@ Rham class on `X`, read in `D(f^{-1}𝒪_Y)`, becomes the morphism `𝒪_Y[-m] �
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.LerayCupPairing
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces Stacks.Cohomology.GlobalKunneth

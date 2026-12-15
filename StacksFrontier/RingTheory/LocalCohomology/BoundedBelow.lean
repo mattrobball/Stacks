@@ -64,7 +64,7 @@ theorem isGE_derivedSectionsWithSupportIn_single (A : Type u) [CommRing A]
   have hY : Y.IsGE 0 := by dsimp [Y]; infer_instance
   have hplus : ((derivedSectionsWithSupportInPlus.{u, v} A T).obj Y).IsGE 0 := by
     change (F.rightDerivedFunctorPlus.obj Y).IsGE 0
-    exact isGE_rightDerivedFunctorPlus_obj F Y 0
+    exact CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj F Y 0
   have hinc : ((derivedSectionsWithSupportInPlus.{u, v} A T ⋙
       DerivedCategory.Plus.ι).obj Y).IsGE 0 :=
     (DerivedCategory.Plus.isGE_ι_obj_iff _ 0).2 hplus

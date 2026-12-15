@@ -96,13 +96,15 @@ is Tag 0B4Q together with Tag 0BG0 in its local-ring form,
 * [Stacks Project, Tag 032W](https://stacks.math.columbia.edu/tag/032W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Normality of the completion -/
 
@@ -112,7 +114,7 @@ with normal completion by [Stacks, Tag 0BGI], and `A ⊆ B` is a pair of finite 
 `A` normal, so [Stacks, Tag 0BGH] makes the completion of `A` normal. -/
 theorem isNormalRing_adicCompletion_of_regular_alteration
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
     IsNormalRing (AdicCompletion (maximalIdeal A) A) := by
   have hinj : Function.Injective (algebraMap A ↥(integralClosure A (FractionRing A))) :=
     fun a b hab => IsFractionRing.injective A (FractionRing A) (congrArg Subtype.val hab)
@@ -127,7 +129,7 @@ theorem isNormalRing_adicCompletion_of_regular_alteration
 singularities is a normal ring: a resolution of singularities is an alteration. -/
 theorem isNormalRing_adicCompletion_of_isResolution
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f) :
     IsNormalRing (AdicCompletion (maximalIdeal A) A) :=
   isNormalRing_adicCompletion_of_regular_alteration A f (isAlteration_of_isResolution hf) hf.2
 
@@ -135,24 +137,24 @@ theorem isNormalRing_adicCompletion_of_isResolution
 
 /-- Base change takes a morphism which is an isomorphism over an open of the target to one which
 is an isomorphism over the preimage of that open. -/
-private theorem isIso_morphismRestrict_pullback_snd_preimage {X S T : Scheme.{u}}
+private theorem isIso_morphismRestrict_pullback_snd_preimage {X S T : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (k : T ⟶ S) (U : S.Opens) (hU : IsIso (f ∣_ U)) :
     IsIso (pullback.snd f k ∣_ (k ⁻¹ᵁ U)) := by
-  have h := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f k)
+  have h := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f k)
     (US := U) (UT := k ⁻¹ᵁ U) (UX := f ⁻¹ᵁ U) le_rfl le_rfl
     (UY := pullback.snd f k ⁻¹ᵁ (k ⁻¹ᵁ U)) (by
-      rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, pullback.condition,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition,
         inf_idem])
   have hU' : IsIso (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     infer_instance
-  simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using
-    (MorphismProperty.isomorphisms Scheme).of_isPullback h hU'
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).of_isPullback h hU'
 
 /-- The preimage of an open containing the generic point of an integral scheme under a
 generalizing map is dense: every point of the source has a generalization lying over the generic
 point, and that generalization lies in the preimage. -/
-private theorem dense_preimage_of_generalizingMap {X Y : Scheme.{u}} [IsIntegral Y]
+private theorem dense_preimage_of_generalizingMap {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ Y) (hf : GeneralizingMap f) (U : Y.Opens)
     (hη : genericPoint Y ∈ U) : Dense (f ⁻¹' (U : Set Y)) := by
   intro x
@@ -162,13 +164,13 @@ private theorem dense_preimage_of_generalizingMap {X Y : Scheme.{u}} [IsIntegral
     (specializes_iff_mem_closure.mp hzx)
 
 /-- The generic point of an integral scheme lies in every nonempty open. -/
-private theorem genericPoint_mem_of_nonempty_toScheme {X : Scheme.{u}} [IsIntegral X]
+private theorem genericPoint_mem_of_nonempty_toScheme {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (U : X.Opens) (hU : Nonempty U.toScheme) : genericPoint X ∈ U := by
   obtain ⟨v⟩ := hU
   exact ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr ⟨v.val, trivial, v.property⟩
 
 /-- The preimage under a surjective morphism of an open containing a point is nonempty. -/
-private theorem nonempty_preimage_of_surjective {S T : Scheme.{u}} (k : T ⟶ S) [Surjective k]
+private theorem nonempty_preimage_of_surjective {S T : AlgebraicGeometry.Scheme.{u}} (k : T ⟶ S) [AlgebraicGeometry.Surjective k]
     (U : S.Opens) {s : S} (hs : s ∈ U) : Nonempty (k ⁻¹ᵁ U).toScheme := by
   obtain ⟨t, rfl⟩ := k.surjective s
   exact ⟨⟨t, hs⟩⟩
@@ -178,69 +180,69 @@ morphism is integral. The open over which the base change is an isomorphism is i
 base change of the flat morphism being generalizing, dense; so the whole space is
 irreducible. -/
 private theorem isIntegral_pullback_of_flat_of_isIso_morphismRestrict
-    {X S T : Scheme.{u}} [IsIntegral X] [IsIntegral S] [IsIntegral T]
-    (f : X ⟶ S) (k : T ⟶ S) [Flat k] [Surjective k]
-    [IsReduced (pullback f k)] (U : S.Opens) (hη : genericPoint S ∈ U)
-    (hU : IsIso (f ∣_ U)) : IsIntegral (pullback f k) := by
+    {X S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsIntegral T]
+    (f : X ⟶ S) (k : T ⟶ S) [AlgebraicGeometry.Flat k] [AlgebraicGeometry.Surjective k]
+    [AlgebraicGeometry.IsReduced (Limits.pullback f k)] (U : S.Opens) (hη : genericPoint S ∈ U)
+    (hU : IsIso (f ∣_ U)) : AlgebraicGeometry.IsIntegral (Limits.pullback f k) := by
   let V := f ⁻¹ᵁ U
   let W := k ⁻¹ᵁ U
   have : Nonempty W.toScheme := nonempty_preimage_of_surjective k U hη
-  let : IsIntegral W.toScheme := isIntegral_of_isOpenImmersion W.ι
+  let : AlgebraicGeometry.IsIntegral W.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion W.ι
   let : IsIso (pullback.snd f k ∣_ W) := isIso_morphismRestrict_pullback_snd_preimage f k U hU
   let O := pullback.snd f k ⁻¹ᵁ W
-  let : IsIntegral O.toScheme := IsIntegral.of_isIso (inv (pullback.snd f k ∣_ W))
+  let : AlgebraicGeometry.IsIntegral O.toScheme := AlgebraicGeometry.IsIntegral.of_isIso (inv (pullback.snd f k ∣_ W))
   have hηV : genericPoint X ∈ V :=
     genericPoint_mem_of_nonempty_toScheme V ⟨inv (f ∣_ U) ⟨genericPoint S, hη⟩⟩
-  have hdense : Dense (O : Set ↑(pullback f k)) := by
+  have hdense : Dense (O : Set ↑(Limits.pullback f k)) := by
     have heq : O = pullback.fst f k ⁻¹ᵁ V := by
       change pullback.snd f k ⁻¹ᵁ (k ⁻¹ᵁ U) = pullback.fst f k ⁻¹ᵁ (f ⁻¹ᵁ U)
-      rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, pullback.condition]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition]
     rw [heq]
     exact dense_preimage_of_generalizingMap (pullback.fst f k)
-      (Flat.generalizingMap _) V hηV
-  have hirr : IsIrreducible (O : Set ↑(pullback f k)) :=
+      (AlgebraicGeometry.Flat.generalizingMap _) V hηV
+  have hirr : IsIrreducible (O : Set ↑(Limits.pullback f k)) :=
     isIrreducible_iff_irreducibleSpace.mpr (inferInstanceAs (IrreducibleSpace O.toScheme))
-  let : IrreducibleSpace ↑(pullback f k) := (irreducibleSpace_def _).mpr (by
+  let : IrreducibleSpace ↑(Limits.pullback f k) := (irreducibleSpace_def _).mpr (by
     simpa only [hdense.closure_eq, Set.top_eq_univ] using hirr.closure)
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- A resolution of singularities of the spectrum of a Noetherian local domain base-changes to a
 resolution of singularities of the spectrum of its completion. -/
 theorem isResolution_pullback_specMapAdicCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsDomain A]
     [IsDomain (AdicCompletion (maximalIdeal A) A)]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f) :
     IsResolution (pullback.snd f (specMapAdicCompletion A)) := by
   let k := specMapAdicCompletion A
-  let : IsProper f := hf.1.2.1
-  let : IsIntegral X := hf.1.2.2
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  let : IsNoetherian X := ⟨⟩
-  let : Finite (irreducibleComponents X) := finite_irreducibleComponents_of_isNoetherian
-  let : Finite (irreducibleComponents (Spec (.of A))) :=
-    finite_irreducibleComponents_of_isNoetherian
-  have hreg : IsRegular (pullback f k) :=
+  let : AlgebraicGeometry.IsProper f := hf.1.2.1
+  let : AlgebraicGeometry.IsIntegral X := hf.1.2.2
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  let : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+  let : Finite (irreducibleComponents X) := AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
+  let : Finite (irreducibleComponents (AlgebraicGeometry.Spec (.of A))) :=
+    AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
+  have hreg : IsRegular (Limits.pullback f k) :=
     (isRegular_pullback_completion_iff A X f).mp hf.2
-  have : IsReduced (pullback f k) := by
-    have hstalk := ((isRegular_tfae (pullback f k)).out 1 2).mp hreg
-    have (x : (pullback f k : Scheme)) : _root_.IsReduced ((pullback f k).presheaf.stalk x) := by
-      let : IsRegularLocalRing ((pullback f k).presheaf.stalk x) := hstalk.2 x
-      let : IsDomain ((pullback f k).presheaf.stalk x) :=
-        IsRegularLocalRing.isDomain ((pullback f k).presheaf.stalk x)
+  have : AlgebraicGeometry.IsReduced (Limits.pullback f k) := by
+    have hstalk := ((isRegular_tfae (Limits.pullback f k)).out 1 2).mp hreg
+    have (x : (Limits.pullback f k : AlgebraicGeometry.Scheme)) : _root_.IsReduced ((Limits.pullback f k).presheaf.stalk x) := by
+      let : IsRegularLocalRing ((Limits.pullback f k).presheaf.stalk x) := hstalk.2 x
+      let : IsDomain ((Limits.pullback f k).presheaf.stalk x) :=
+        IsRegularLocalRing.isDomain ((Limits.pullback f k).presheaf.stalk x)
       infer_instance
-    exact isReduced_of_isReduced_stalk _
-  obtain ⟨_, _⟩ : Flat k ∧ Surjective k := (flat_and_surjective_SpecMap_iff _).mpr (by
+    exact AlgebraicGeometry.isReduced_of_isReduced_stalk _
+  obtain ⟨_, _⟩ : AlgebraicGeometry.Flat k ∧ AlgebraicGeometry.Surjective k := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mpr (by
     rw [CommRingCat.hom_ofHom, RingHom.faithfullyFlat_algebraMap_iff]
     exact Module.FaithfullyFlat.of_flat_of_isLocalHom)
   obtain ⟨U, hdense, hiso⟩ := exists_dense_open_isIso_morphismRestrict_of_isBirational
     f hf.1.1 (Or.inr inferInstance) (Or.inl ⟨inferInstance, inferInstance⟩)
-  have hη : genericPoint (Spec (.of A)) ∈ U :=
-    ((genericPoint_spec (Spec (.of A))).mem_open_set_iff U.isOpen).mpr
+  have hη : genericPoint (AlgebraicGeometry.Spec (.of A)) ∈ U :=
+    ((genericPoint_spec (AlgebraicGeometry.Spec (.of A))).mem_open_set_iff U.isOpen).mpr
       (by simpa using hdense.nonempty)
-  let : IsIntegral (pullback f k) :=
+  let : AlgebraicGeometry.IsIntegral (Limits.pullback f k) :=
     isIntegral_pullback_of_flat_of_isIso_morphismRestrict f k U hη hiso
-  let W : (Spec (.of (AdicCompletion (maximalIdeal A) A))).Opens := k ⁻¹ᵁ U
+  let W : (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))).Opens := k ⁻¹ᵁ U
   have hW : Nonempty W.toScheme := nonempty_preimage_of_surjective k U hη
   have hisoW : IsIso (pullback.snd f k ∣_ W) :=
     isIso_morphismRestrict_pullback_snd_preimage f k U hiso
@@ -263,10 +265,10 @@ along the completion are supplied by the resolution: `A^` is normal by [Stacks, 
 Nagata by [Stacks, Tag 032W]. -/
 theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_adicCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f)
     (hres : HasResolutionByNormalizedBlowUps
-      (Spec (.of (AdicCompletion (maximalIdeal A) A)))) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+      (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_adicCompletion A
     (isNormalRing_adicCompletion_of_isResolution A f hf)
     IsNagataRing.of_isPrecomplete_maximalIdeal hres
@@ -281,20 +283,21 @@ normalized blowups of `Spec A^` descends to `Spec A`. -/
 theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_complete
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f)
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f)
     (hcomplete : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B], ringKrullDim B = 2 →
-      (∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of B)), IsResolution g) →
-      HasResolutionByNormalizedBlowUps (Spec (.of B))) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) := by
+      (∃ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec (.of B)), IsResolution g) →
+      HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of B))) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) := by
   obtain ⟨X, f, hf⟩ := hres
   obtain ⟨hdomB, hicB⟩ :=
     (isNormalRing_adicCompletion_of_isResolution A f hf).of_isLocalRing
   let : IsNormalDomain (AdicCompletion (maximalIdeal A) A) := ⟨hdomB, hicB⟩
   exact hasResolutionByNormalizedBlowUps_of_isResolution_of_adicCompletion A f hf
-    (hcomplete _ (by rwa [← _root_.ringKrullDim_adicCompletion_maximalIdeal])
+    (hcomplete _ (by rwa [← ringKrullDim_adicCompletion_maximalIdeal])
       ⟨_, _, isResolution_pullback_specMapAdicCompletion A f hf⟩)
 
 end AlgebraicGeometry
 
 end
+end Stacks

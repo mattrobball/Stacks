@@ -65,106 +65,110 @@ universe, while the base's is free, which is the configuration
 * [Stacks Project, Tag 04WQ](https://stacks.math.columbia.edu/tag/04WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v u
 
-variable {𝒟 : Type u} [Category.{v} 𝒟] {P Q T : 𝒟ᵒᵖ ⥤ Type w}
+variable {𝒟 : Type u} [CategoryTheory.Category.{v} 𝒟] {P Q T : 𝒟ᵒᵖ ⥤ Type w}
 
 /-- **Two locally bijective maps out of one presheaf into sheaves identify those sheaves.** The
 map through which one factors the other — unique by
 `CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective` — is an isomorphism, its inverse
 being the map factoring the other way. -/
-theorem isIso_of_isLocallyBijective_fac (K : GrothendieckTopology 𝒟) (φ : P ⟶ Q) (ψ : P ⟶ T)
-    [IsLocallyInjective K φ] [IsLocallySurjective K φ]
-    [IsLocallyInjective K ψ] [IsLocallySurjective K ψ]
-    (hQ : IsSheaf K Q) (hT : IsSheaf K T) {χ : Q ⟶ T} (hχ : φ ≫ χ = ψ) :
-    IsIso χ := by
+theorem isIso_of_isLocallyBijective_fac (K : CategoryTheory.GrothendieckTopology 𝒟) (φ : P ⟶ Q) (ψ : P ⟶ T)
+    [CategoryTheory.Presheaf.IsLocallyInjective K φ] [CategoryTheory.Presheaf.IsLocallySurjective K φ]
+    [CategoryTheory.Presheaf.IsLocallyInjective K ψ] [CategoryTheory.Presheaf.IsLocallySurjective K ψ]
+    (hQ : CategoryTheory.Presheaf.IsSheaf K Q) (hT : CategoryTheory.Presheaf.IsSheaf K T) {χ : Q ⟶ T} (hχ : φ ≫ χ = ψ) :
+    CategoryTheory.IsIso χ := by
   obtain ⟨χ', hχ', -⟩ := existsUnique_hom_of_isLocallyBijective K ψ φ hQ
   obtain ⟨_, -, huniqQ⟩ := existsUnique_hom_of_isLocallyBijective K φ φ hQ
   obtain ⟨_, -, huniqT⟩ := existsUnique_hom_of_isLocallyBijective K ψ ψ hT
   refine ⟨χ', ?_, ?_⟩
-  · rw [huniqQ (χ ≫ χ') (show φ ≫ χ ≫ χ' = φ by rw [← Category.assoc, hχ, hχ']),
-      huniqQ (𝟙 Q) (Category.comp_id φ)]
-  · rw [huniqT (χ' ≫ χ) (show ψ ≫ χ' ≫ χ = ψ by rw [← Category.assoc, hχ', hχ]),
-      huniqT (𝟙 T) (Category.comp_id ψ)]
+  · rw [huniqQ (χ ≫ χ') (show φ ≫ χ ≫ χ' = φ by rw [← CategoryTheory.Category.assoc, hχ, hχ']),
+      huniqQ (𝟙 Q) (CategoryTheory.Category.comp_id φ)]
+  · rw [huniqT (χ' ≫ χ) (show ψ ≫ χ' ≫ χ = ψ by rw [← CategoryTheory.Category.assoc, hχ', hχ]),
+      huniqT (𝟙 T) (CategoryTheory.Category.comp_id ψ)]
 
 /-- **A locally bijective map of sheaves of types is an isomorphism.** This is
 `CategoryTheory.Presheaf.isIso_of_isLocallyBijective_fac` with the identity of the source as the
 second locally bijective map; it needs no universe hypothesis, because no sheafification functor
 is formed. -/
-theorem isIso_of_isLocallyBijective (K : GrothendieckTopology 𝒟) (φ : Q ⟶ T)
-    [IsLocallyInjective K φ] [IsLocallySurjective K φ] (hQ : IsSheaf K Q) (hT : IsSheaf K T) :
-    IsIso φ :=
-  isIso_of_isLocallyBijective_fac K (𝟙 Q) φ hQ hT (Category.id_comp φ)
+theorem isIso_of_isLocallyBijective (K : CategoryTheory.GrothendieckTopology 𝒟) (φ : Q ⟶ T)
+    [CategoryTheory.Presheaf.IsLocallyInjective K φ] [CategoryTheory.Presheaf.IsLocallySurjective K φ] (hQ : CategoryTheory.Presheaf.IsSheaf K Q) (hT : CategoryTheory.Presheaf.IsSheaf K T) :
+    CategoryTheory.IsIso φ :=
+  isIso_of_isLocallyBijective_fac K (𝟙 Q) φ hQ hT (CategoryTheory.Category.id_comp φ)
 
 end Presheaf
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u₂ u₃
 
 /-- **Bijectivity of a functor's action on a hom-set transports along isomorphisms** of the source
 and of the target. -/
-theorem bijective_map_of_isos {A : Type u₂} [Category.{v} A] {Bb : Type u₃} [Category.{v} Bb]
+theorem bijective_map_of_isos {A : Type u₂} [CategoryTheory.Category.{v} A] {Bb : Type u₃} [CategoryTheory.Category.{v} Bb]
     (K : A ⥤ Bb) {a b x y : A} (ι : a ≅ x) (κ : b ≅ y)
     (h : Function.Bijective (fun m : a ⟶ b => K.map m)) :
     Function.Bijective (fun n : x ⟶ y => K.map n) := by
   have key : (fun n : x ⟶ y => K.map n) =
-      (Iso.homCongr (K.mapIso ι) (K.mapIso κ)) ∘ (fun m : a ⟶ b => K.map m) ∘
-        (Iso.homCongr ι κ).symm := by
+      (CategoryTheory.Iso.homCongr (K.mapIso ι) (K.mapIso κ)) ∘ (fun m : a ⟶ b => K.map m) ∘
+        (CategoryTheory.Iso.homCongr ι κ).symm := by
     funext n
-    simp [Iso.homCongr, Functor.map_comp]
+    simp [CategoryTheory.Iso.homCongr, CategoryTheory.Functor.map_comp]
   rw [key]
-  exact (Iso.homCongr (K.mapIso ι) (K.mapIso κ)).bijective.comp
-    (h.comp (Iso.homCongr ι κ).symm.bijective)
+  exact (CategoryTheory.Iso.homCongr (K.mapIso ι) (K.mapIso κ)).bijective.comp
+    (h.comp (CategoryTheory.Iso.homCongr ι κ).symm.bijective)
 
 namespace Stackification
 
 universe vb u₁ u₄
 
-variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒜 : Type u₂} [Category.{v} 𝒜]
-  {ℬ : Type u₃} [Category.{v} ℬ] {𝒳 : Type u₄} [Category.{v} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb} 𝒞] {𝒜 : Type u₂} [CategoryTheory.Category.{v} 𝒜]
+  {ℬ : Type u₃} [CategoryTheory.Category.{v} ℬ] {𝒳 : Type u₄} [CategoryTheory.Category.{v} 𝒳]
   {p : 𝒜 ⥤ 𝒞} {p' : ℬ ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} [p.IsFibered] [p'.IsFibered] [q.IsFibered]
   {G : 𝒜 ⥤ ℬ} {H : ℬ ⥤ 𝒳}
-  (hG : p.IsFibredOneMorphism p' G) (hH : p'.IsFibredOneMorphism q H)
-  (J : GrothendieckTopology 𝒞)
+  (hG : (IsFibredOneMorphism p p' G)) (hH : (IsFibredOneMorphism p' q H))
+  (J : CategoryTheory.GrothendieckTopology 𝒞)
 
 /-- Over every object `g` of the slice there is a covering sieve all of whose members lie over
 both of two covering sieves of the base. -/
-private theorem exists_mem_over_arrows_inf {U : 𝒞} {Rx Ry : Sieve U} (hRx : Rx ∈ J U)
-    (hRy : Ry ∈ J U) (g : Over U) :
-    ∃ S ∈ (J.over U) g, ∀ ⦃g₂ : Over U⦄ (k : g₂ ⟶ g), S.arrows k →
+private theorem exists_mem_over_arrows_inf {U : 𝒞} {Rx Ry : CategoryTheory.Sieve U} (hRx : Rx ∈ J U)
+    (hRy : Ry ∈ J U) (g : CategoryTheory.Over U) :
+    ∃ S ∈ (J.over U) g, ∀ ⦃g₂ : CategoryTheory.Over U⦄ (k : g₂ ⟶ g), S.arrows k →
       Rx.arrows g₂.hom ∧ Ry.arrows g₂.hom := by
   refine ⟨_, J.overEquiv_symm_mem_over g ((Rx ⊓ Ry).pullback g.hom)
     (J.pullback_stable _ (J.intersection_covering hRx hRy)), fun g₂ k hk => ?_⟩
-  have h1 : (Rx ⊓ Ry).arrows (k.left ≫ g.hom) := (Sieve.overEquiv_symm_iff _ k).1 hk
-  rwa [Over.w k] at h1
+  have h1 : (Rx ⊓ Ry).arrows (k.left ≫ g.hom) := (CategoryTheory.Sieve.overEquiv_symm_iff _ k).1 hk
+  rwa [CategoryTheory.Over.w k] at h1
 
 /-- If `H` induces an isomorphism of morphism presheaves, it is bijective on hom-sets of the
 fibre. -/
 private theorem bijective_fiberFunctor_map_of_isIso {U : 𝒞} (x y : p'.Fiber U)
-    [IsIso (hH.morPresheafMap x y)] :
+    [CategoryTheory.IsIso (hH.morPresheafMap x y)] :
     Function.Bijective (fun m : x ⟶ y => (fiberFunctorOfCompEq hH.comp_eq U).map m) := by
   refine Comma.bijective_fiberFunctor_map_of_bijective_app hH _ _ ?_
-  rw [← isIso_iff_bijective]
+  rw [← CategoryTheory.isIso_iff_bijective]
   infer_instance
 
 section
 
 variable
   (hGmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
   (hFmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b))
   (hp' : ∀ (U : 𝒞) (x y : p'.Fiber U), IsMorSheaf p' J U x y)
   (hq : ∀ (U : 𝒞) (x y : q.Fiber U), IsMorSheaf q J U x y)
 
@@ -174,7 +178,7 @@ include hGmor hFmor hp' hq
 isomorphism.** The map induced by `G ⋙ H` factors through the one induced by `G`, by the
 composition law; both are locally bijective by hypothesis and both targets are sheaves. -/
 theorem isIso_morPresheafMap_of_image (U : 𝒞) (a b : p.Fiber U) :
-    IsIso (hH.morPresheafMap ((fiberFunctorOfCompEq hG.comp_eq U).obj a)
+    CategoryTheory.IsIso (hH.morPresheafMap ((fiberFunctorOfCompEq hG.comp_eq U).obj a)
       ((fiberFunctorOfCompEq hG.comp_eq U).obj b)) := by
   obtain ⟨_, _⟩ := hGmor U a b
   obtain ⟨_, _⟩ := hFmor U a b
@@ -215,7 +219,7 @@ of any fibre of `p'`: over the sieve of the slice induced by a covering sieve on
 are presented, two sections with the same image restrict to morphisms of a fibre between presented
 objects, whose images agree by naturality. -/
 theorem isLocallyInjective_morPresheafMap_of_essImage (U : 𝒞) (x y : p'.Fiber U) :
-    Presheaf.IsLocallyInjective (J.over U) (hH.morPresheafMap x y) := by
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hH.morPresheafMap x y) := by
   constructor
   intro X s t hst
   obtain ⟨Rx, hRx, hRx'⟩ := hGobj U x
@@ -226,10 +230,10 @@ theorem isLocallyInjective_morPresheafMap_of_essImage (U : 𝒞) (x y : p'.Fiber
   change (morPresheaf p' x y).map k.op s = (morPresheaf p' x y).map k.op t
   have hs : (hH.morPresheafMap x y).app (op g₂) ((morPresheaf p' x y).map k.op s)
       = (hH.morPresheafMap x y).app (op g₂) ((morPresheaf p' x y).map k.op t) := by
-    rw [NatTrans.naturality_apply (hH.morPresheafMap x y) k.op s,
-      NatTrans.naturality_apply (hH.morPresheafMap x y) k.op t, hst]
+    rw [CategoryTheory.NatTrans.naturality_apply (hH.morPresheafMap x y) k.op s,
+      CategoryTheory.NatTrans.naturality_apply (hH.morPresheafMap x y) k.op t, hst]
   rw [IsFibredOneMorphism.morPresheafMap_app, IsFibredOneMorphism.morPresheafMap_app] at hs
-  exact (hbij (hRx' (hS' k hk).1) (hRy' (hS' k hk).2)).1 ((cancel_mono _).1 ((cancel_epi _).1 hs))
+  exact (hbij (hRx' (hS' k hk).1) (hRy' (hS' k hk).2)).1 ((CategoryTheory.cancel_mono _).1 ((CategoryTheory.cancel_epi _).1 hs))
 
 omit [p.IsFibered] in
 /-- **The map of morphism presheaves induced by `H` is locally surjective**, between any two
@@ -237,7 +241,7 @@ objects of any fibre of `p'`: over the same sieve, the restriction of a section 
 after conjugating by the comparison isomorphisms, a morphism of a fibre between presented objects,
 and so is in the image. No compatibility between the local preimages is needed. -/
 theorem isLocallySurjective_morPresheafMap_of_essImage (U : 𝒞) (x y : p'.Fiber U) :
-    Presheaf.IsLocallySurjective (J.over U) (hH.morPresheafMap x y) := by
+    CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hH.morPresheafMap x y) := by
   constructor
   intro g n
   obtain ⟨Rx, hRx, hRx'⟩ := hGobj U x
@@ -261,14 +265,14 @@ section
 
 variable
   (hGmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
   (hGobj : ∀ (U : 𝒞) (x : p'.Fiber U), ∃ R ∈ J U,
     ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber p' x f))
   (hFmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b))
   (hp' : ∀ (U : 𝒞) (x y : p'.Fiber U), IsMorSheaf p' J U x y)
   (hq : ∀ (U : 𝒞) (x y : q.Fiber U), IsMorSheaf q J U x y)
 
@@ -278,7 +282,7 @@ include hGmor hGobj hFmor hp' hq
 any fibre of `p'` — not only between presented ones. This is condition (2) of **Stacks 04WQ** for
 the extension. -/
 theorem isIso_morPresheafMap_of_extension (U : 𝒞) (x y : p'.Fiber U) :
-    IsIso (hH.morPresheafMap x y) := by
+    CategoryTheory.IsIso (hH.morPresheafMap x y) := by
   have hbij := fun {V : 𝒞} {z w : p'.Fiber V} hz hw =>
     bijective_fiberFunctor_map_of_essImage hG hH J hGmor hFmor hp' hq (z := z) (y := w) hz hw
   have h1 := isLocallyInjective_morPresheafMap_of_essImage hG hH J hbij hGobj U x y
@@ -308,16 +312,16 @@ omit [p'.IsFibered] in
 2-isomorphism**, which is the shape in which the universal property of stackification
 (Stacks 0436) produces the comparison. -/
 theorem isLocallyBijective_morPresheafMap_of_natIso {F : 𝒜 ⥤ 𝒳}
-    (hF : p.IsFibredOneMorphism q F) (α : G ⋙ H ≅ F)
+    (hF : (IsFibredOneMorphism p q F)) (α : G ⋙ H ≅ F)
     (hα : ∀ a : 𝒜, q.IsHomLift (𝟙 (p.obj a)) (α.hom.app a))
     (hmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
-        Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
     (U : 𝒞) (a b : p.Fiber U) :
-    Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b) := by
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b) := by
   obtain ⟨_, _⟩ := hmor U a b
-  rw [(Iso.eq_comp_inv (morPresheafFiberIso q
+  rw [(CategoryTheory.Iso.eq_comp_inv (morPresheafFiberIso q
     (IsFibredOneMorphism.natIsoFiber (hG.comp hH) hF α hα a)
     (IsFibredOneMorphism.natIsoFiber (hG.comp hH) hF α hα b))).2
     (IsFibredOneMorphism.morPresheafMap_natIso (hG.comp hH) hF α hα a b)]
@@ -330,3 +334,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

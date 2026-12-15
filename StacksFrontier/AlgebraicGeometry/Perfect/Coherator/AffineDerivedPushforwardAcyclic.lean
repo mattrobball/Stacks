@@ -37,13 +37,15 @@ import closure, and at equal priority instance search no longer resolves
 * [Stacks Project, Tag 01XC](https://stacks.math.columbia.edu/tag/01XC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -52,9 +54,9 @@ isomorphism on complexes of quasi-coherent modules.** The higher direct images o
 quasi-coherent module along an affine morphism vanish, so every term of the complex is acyclic
 for pushforward and [Stacks, Tag 0G9N] applies. -/
 public theorem affineRightDerivedPushforward_unit_isIso
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
     (RF : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
-    (α : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
@@ -67,3 +69,4 @@ public theorem affineRightDerivedPushforward_unit_isIso
 end AlgebraicGeometry
 
 end
+end Stacks

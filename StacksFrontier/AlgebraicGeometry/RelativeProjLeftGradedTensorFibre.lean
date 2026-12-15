@@ -151,8 +151,8 @@ theorem fibreMap_tensorLocalization (φ : 𝒜 →+*ᵍ ℬ) (hφ : ℬ₊ ≤ �
     (fT : M ⊗[A] N →ₛₗ[φ.toRingHom] M' ⊗[B] N')
     (hfT : ∀ (m : M) (n : N), fT (m ⊗ₜ[A] n) = fM m ⊗ₜ[B] fN n)
     (y : ProjectiveSpectrum ℬ)
-    (zM : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y))
-    (zN : ModuleFiber (M := N) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (zM : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y))
+    (zN : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := N) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ fT y
         (tensorLocalizationEquivOverLocalization (S := A) (M := M) (N := N)
           (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal.primeCompl
@@ -180,8 +180,8 @@ theorem fibreMap_tensorLocalizationEquiv (φ : 𝒜 →+*ᵍ ℬ) (hφ : ℬ₊ 
     (u : M ⊗[A] N →ₗ[A] Q) (v : M' ⊗[B] N' →ₗ[B] Q')
     (huv : ∀ (m : M) (n : N), fQ (u (m ⊗ₜ[A] n)) = v (fM m ⊗ₜ[B] fN n))
     (y : ProjectiveSpectrum ℬ)
-    (zM : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y))
-    (zN : ModuleFiber (M := N) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (zM : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y))
+    (zN : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := N) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ fQ y
         (LocalizedModule.map
           (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal.primeCompl u
@@ -213,9 +213,9 @@ variable {s : Situation.{u}} (ℳ 𝒩 : SheafOfModules.LeftGradedModule.{u, u, 
 the image of a pure tensor of honest sections.** -/
 theorem moduleChartTensorMap_toTensorSheafSection_tmul_apply (W : s.base.affineOpens)
     (V : Opens (ProjectiveSpectrum.top (s.sectionRingGrading W.val)))
-    (a : ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W.val)
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W.val)
       (sectionModuleGrading ℳ W.val) V)
-    (b : ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W.val)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W.val)
       (sectionModuleGrading 𝒩 W.val) V) (x : V) :
     letI := Stacks.AlgebraicGeometry.ProjSheafFunctoriality.tensorGrading_decomposition
       (S := s.sectionRing W.val) (s.sectionRingGrading W.val)
@@ -273,10 +273,10 @@ commuting square on pure tensors is
 `Stacks.RelativeProj.Situation.restrictTensorₛₗ_tmul`. -/
 theorem fibreMap_restrictTensorₛₗ {W W' : s.base.affineOpens} (h : W ≤ W')
     (y : ProjectiveSpectrum (s.sectionRingGrading W.val))
-    (zM : ModuleFiber (M := sectionModule ℳ W'.val) (s.sectionRingGrading W'.val)
+    (zM : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := sectionModule ℳ W'.val) (s.sectionRingGrading W'.val)
       (ProjectiveSpectrum.comapFun (gradedSectionRestriction s W.val W'.val h)
         (irrelevant_le_map_gradedSectionRestriction s W.val W'.val h W.property W'.property) y))
-    (zN : ModuleFiber (M := sectionModule 𝒩 W'.val) (s.sectionRingGrading W'.val)
+    (zN : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := sectionModule 𝒩 W'.val) (s.sectionRingGrading W'.val)
       (ProjectiveSpectrum.comapFun (gradedSectionRestriction s W.val W'.val h)
         (irrelevant_le_map_gradedSectionRestriction s W.val W'.val h W.property W'.property) y)) :
     fibreMap (gradedSectionRestriction s W.val W'.val h)
@@ -304,7 +304,7 @@ on an arbitrary element of the fibre of the tensor product. This is
 commuting square is `Stacks.RelativeProj.Situation.sectionModuleRestrict_sectionTensorMap`. -/
 theorem fibreMap_localizedModuleMap_sectionTensorMap {W W' : s.base.affineOpens} (h : W ≤ W')
     (y : ProjectiveSpectrum (s.sectionRingGrading W.val))
-    (z : ModuleFiber
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber
       (M := sectionModule ℳ W'.val ⊗[s.sectionRing W'.val] sectionModule 𝒩 W'.val)
       (s.sectionRingGrading W'.val)
       (ProjectiveSpectrum.comapFun (gradedSectionRestriction s W.val W'.val h)
@@ -327,10 +327,10 @@ theorem fibreMap_localizedModuleMap_sectionTensorMap {W W' : s.base.affineOpens}
 comparison of the charts over an inclusion `W ≤ W'` of affine opens of the base.** -/
 theorem fibreMap_sectionTensorMap {W W' : s.base.affineOpens} (h : W ≤ W')
     (y : ProjectiveSpectrum (s.sectionRingGrading W.val))
-    (zM : ModuleFiber (M := sectionModule ℳ W'.val) (s.sectionRingGrading W'.val)
+    (zM : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := sectionModule ℳ W'.val) (s.sectionRingGrading W'.val)
       (ProjectiveSpectrum.comapFun (gradedSectionRestriction s W.val W'.val h)
         (irrelevant_le_map_gradedSectionRestriction s W.val W'.val h W.property W'.property) y))
-    (zN : ModuleFiber (M := sectionModule 𝒩 W'.val) (s.sectionRingGrading W'.val)
+    (zN : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := sectionModule 𝒩 W'.val) (s.sectionRingGrading W'.val)
       (ProjectiveSpectrum.comapFun (gradedSectionRestriction s W.val W'.val h)
         (irrelevant_le_map_gradedSectionRestriction s W.val W'.val h W.property W'.property) y)) :
     fibreMap (gradedSectionRestriction s W.val W'.val h)

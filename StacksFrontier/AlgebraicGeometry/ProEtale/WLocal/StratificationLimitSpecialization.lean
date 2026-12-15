@@ -44,9 +44,11 @@ points agree at every finite stage, hence in the limit.
 * [Stacks Project, Tag 0975](https://stacks.math.columbia.edu/tag/0975)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -58,7 +60,7 @@ variable {A : Type u} [CommRing A]
 
 /-- Every point of a finite stage `X_E` specializes to a point of its closed stratum `Z_E`. -/
 private theorem exists_specializes_closedStrataMap (E : Finset A)
-    (x : Spec (.of (stratificationRing E))) :
+    (x : AlgebraicGeometry.Spec (.of (stratificationRing E))) :
     ∃ z : closedStrata E, x ⤳ (closedStrataMap E).base z := by
   obtain ⟨q, hqx, hq⟩ :=
     isClosed_closure.exists_closed_singleton ⟨x, subset_closure (Set.mem_singleton x)⟩
@@ -67,18 +69,18 @@ private theorem exists_specializes_closedStrataMap (E : Finset A)
 
 /-- Two points of the limit of a diagram of schemes with a limit-preserving forgetful functor
 agree when all their projections agree. -/
-private theorem eq_of_forall_base_eq {J : Type*} [Category J] {F : J ⥤ Scheme.{u}}
-    [PreservesLimit F Scheme.forget] (c : Cone F) (hc : IsLimit c) {a b : c.pt}
+private theorem eq_of_forall_base_eq {J : Type*} [Category J] {F : J ⥤ AlgebraicGeometry.Scheme.{u}}
+    [PreservesLimit F AlgebraicGeometry.Scheme.forget] (c : Cone F) (hc : IsLimit c) {a b : c.pt}
     (h : ∀ i, (c.π.app i).base a = (c.π.app i).base b) : a = b := by
-  have hlim : IsLimit (Scheme.forget.mapCone c) := isLimitOfPreserves Scheme.forget hc
+  have hlim : IsLimit (AlgebraicGeometry.Scheme.forget.mapCone c) := isLimitOfPreserves AlgebraicGeometry.Scheme.forget hc
   let T := ULift.{u, 0} Unit
-  let fa : T ⟶ Scheme.forget.obj c.pt := TypeCat.ofHom fun _ => a
-  let fb : T ⟶ Scheme.forget.obj c.pt := TypeCat.ofHom fun _ => b
+  let fa : T ⟶ AlgebraicGeometry.Scheme.forget.obj c.pt := TypeCat.ofHom fun _ => a
+  let fb : T ⟶ AlgebraicGeometry.Scheme.forget.obj c.pt := TypeCat.ofHom fun _ => b
   have hab : fa = fb := hlim.hom_ext fun i => by
     ext
     exact h i
   simpa [fa, fb] using congrArg
-    (fun g : T ⟶ Scheme.forget.obj c.pt => TypeCat.Hom.hom g (ULift.up ())) hab
+    (fun g : T ⟶ AlgebraicGeometry.Scheme.forget.obj c.pt => TypeCat.Hom.hom g (ULift.up ())) hab
 
 /-- Every point of `X_w` specializes to a point of the limiting closed subscheme `Z`. -/
 theorem exists_specializes_to_closedScheme (L : StratificationLimit A)
@@ -86,13 +88,13 @@ theorem exists_specializes_to_closedScheme (L : StratificationLimit A)
     ∃ z : L.closedScheme, y ⤳ L.inclusion.base z := by
   classical
   let I := (Finset A)ᵒᵖ
-  let D : I ⥤ Scheme := L.closedDiagram
+  let D : I ⥤ AlgebraicGeometry.Scheme := L.closedDiagram
   let c : Cone D := Cone.mk L.closedScheme L.closedProjection
   have hc : IsLimit c := L.closedIsLimit
-  let ambientPoint (i : I) : Spec (.of (stratificationRing (Opposite.unop i))) :=
+  let ambientPoint (i : I) : AlgebraicGeometry.Spec (.of (stratificationRing (Opposite.unop i))) :=
     (L.schemeProjection.app i ≫ (L.schemeStage (Opposite.unop i)).hom).base y
   let closedPointMap (i : I) :
-      D.obj i ⟶ Spec (.of (stratificationRing (Opposite.unop i))) := by
+      D.obj i ⟶ AlgebraicGeometry.Spec (.of (stratificationRing (Opposite.unop i))) := by
     simpa only [Opposite.op_unop] using
       ((L.closedStage (Opposite.unop i)).hom ≫ closedStrataMap (Opposite.unop i))
   let Z (i : I) : Set (D.obj i) :=
@@ -115,8 +117,8 @@ theorem exists_specializes_to_closedScheme (L : StratificationLimit A)
     rw [hmap]
     exact specializes_iff_mem_closure.mp hz
   have hcompact (i : I) : IsCompact (Z i) := by
-    have : IsAffine (closedStrata (Opposite.unop i)) := closedStrata_isAffine _
-    have : IsAffine (D.obj i) := IsAffine.of_isIso (L.closedStage (Opposite.unop i)).hom
+    have : AlgebraicGeometry.IsAffine (closedStrata (Opposite.unop i)) := closedStrata_isAffine _
+    have : AlgebraicGeometry.IsAffine (D.obj i) := AlgebraicGeometry.IsAffine.of_isIso (L.closedStage (Opposite.unop i)).hom
     exact (hclosed i).isCompact
   have hmapsTo : ∀ {i j : I} (f : i ⟶ j), Set.MapsTo (D.map f).base (Z i) (Z j) := by
     intro i j f z hz
@@ -141,28 +143,28 @@ theorem exists_specializes_to_closedScheme (L : StratificationLimit A)
       rw [hproj, Category.assoc, hschemeTransition]
     have hpoint : (closedPointMap j).base ((D.map f).base z) =
         p.base ((closedPointMap i).base z) := by
-      simpa [closedPointMap, Scheme.Hom.comp_base, Function.comp_apply] using
+      simpa [closedPointMap, AlgebraicGeometry.Scheme.Hom.comp_base, Function.comp_apply] using
         congrArg (fun g => g z) hβ
     have hambient : ambientPoint j = p.base (ambientPoint i) := by
-      simpa [ambientPoint, Scheme.Hom.comp_base, Function.comp_apply] using
+      simpa [ambientPoint, AlgebraicGeometry.Scheme.Hom.comp_base, Function.comp_apply] using
         congrArg (fun g => g y) hα
     have hspec : ambientPoint i ⤳ (closedPointMap i).base z := specializes_iff_mem_closure.mpr hz
     change (closedPointMap j).base ((D.map f).base z) ∈ closure ({ambientPoint j} : Set _)
     rw [hambient, hpoint]
     exact specializes_iff_mem_closure.mp (hspec.map p.continuous)
-  let : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f) := by
+  let : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) := by
     intro i j f
-    have : IsAffine (closedStrata (Opposite.unop i)) := closedStrata_isAffine _
-    have : IsAffine (closedStrata (Opposite.unop j)) := closedStrata_isAffine _
-    have : IsAffine (D.obj i) := IsAffine.of_isIso (L.closedStage (Opposite.unop i)).hom
-    have : IsAffine (D.obj j) := IsAffine.of_isIso (L.closedStage (Opposite.unop j)).hom
+    have : AlgebraicGeometry.IsAffine (closedStrata (Opposite.unop i)) := closedStrata_isAffine _
+    have : AlgebraicGeometry.IsAffine (closedStrata (Opposite.unop j)) := closedStrata_isAffine _
+    have : AlgebraicGeometry.IsAffine (D.obj i) := AlgebraicGeometry.IsAffine.of_isIso (L.closedStage (Opposite.unop i)).hom
+    have : AlgebraicGeometry.IsAffine (D.obj j) := AlgebraicGeometry.IsAffine.of_isIso (L.closedStage (Opposite.unop j)).hom
     infer_instance
   let : ∀ i : I, CompactSpace (D.obj i) := by
     intro i
-    have : IsAffine (closedStrata (Opposite.unop i)) := closedStrata_isAffine _
-    have : IsAffine (D.obj i) := IsAffine.of_isIso (L.closedStage (Opposite.unop i)).hom
+    have : AlgebraicGeometry.IsAffine (closedStrata (Opposite.unop i)) := closedStrata_isAffine _
+    have : AlgebraicGeometry.IsAffine (D.obj i) := AlgebraicGeometry.IsAffine.of_isIso (L.closedStage (Opposite.unop i)).hom
     infer_instance
-  obtain ⟨z, hz⟩ := exists_mem_of_isClosed_of_nonempty D c hc Z hclosed hnonempty hcompact hmapsTo
+  obtain ⟨z, hz⟩ := AlgebraicGeometry.exists_mem_of_isClosed_of_nonempty D c hc Z hclosed hnonempty hcompact hmapsTo
   let x (i : I) : L.schemeDiagram.obj i := (L.schemeProjection.app i).base (L.inclusion.base z)
   have hcompat : ∀ ⦃i j : I⦄ (f : i ⟶ j), (L.schemeDiagram.map f).base (x i) = x j := by
     intro i j f
@@ -186,7 +188,7 @@ theorem exists_specializes_to_closedScheme (L : StratificationLimit A)
         ((closedPointMap i).base ((L.closedProjection.app i).base z)) = x i := by
       have hinc' : (L.schemeStage E).hom.base (x i) =
           (closedPointMap i).base ((L.closedProjection.app i).base z) := by
-        simpa [x, closedPointMap, Scheme.Hom.comp_base, Function.comp_apply,
+        simpa [x, closedPointMap, AlgebraicGeometry.Scheme.Hom.comp_base, Function.comp_apply,
           Category.assoc] using hinc
       rw [← hinc']
       change ((L.schemeStage E).hom ≫ (L.schemeStage E).inv).base (x i) = _
@@ -195,14 +197,14 @@ theorem exists_specializes_to_closedScheme (L : StratificationLimit A)
     have hs' := hs.map (L.schemeStage E).inv.continuous
     rw [hleft, hright] at hs'
     exact specializes_iff_mem_closure.mp hs'
-  let : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (L.schemeDiagram.map f) := by
+  let : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (L.schemeDiagram.map f) := by
     intro i j f
-    have : IsAffine (L.schemeDiagram.obj i) :=
-      IsAffine.of_isIso (L.schemeStage (Opposite.unop i)).hom
-    have : IsAffine (L.schemeDiagram.obj j) :=
-      IsAffine.of_isIso (L.schemeStage (Opposite.unop j)).hom
+    have : AlgebraicGeometry.IsAffine (L.schemeDiagram.obj i) :=
+      AlgebraicGeometry.IsAffine.of_isIso (L.schemeStage (Opposite.unop i)).hom
+    have : AlgebraicGeometry.IsAffine (L.schemeDiagram.obj j) :=
+      AlgebraicGeometry.IsAffine.of_isIso (L.schemeStage (Opposite.unop j)).hom
     infer_instance
-  let : PreservesLimit L.schemeDiagram Scheme.forget :=
+  let : PreservesLimit L.schemeDiagram AlgebraicGeometry.Scheme.forget :=
     preservesLimit_forget_of_isCofiltered_of_isAffineHom L.schemeDiagram
   let cScheme : Cone L.schemeDiagram :=
     Cone.mk (stratificationLimitScheme (A := A)) L.schemeProjection
@@ -238,7 +240,7 @@ corresponding coordinate ring, compatibly with its images in `Spec A` and in `X_
 private theorem closedPoint_stageData (L : StratificationLimit A) (z : L.closedScheme)
     (E : Finset A) :
     ∃ (i : {E' : Finset A // E' ⊆ E}) (q : PrimeSpectrum (stratumCoordinateRing E i)),
-      (L.inclusion ≫ Spec.map (CommRingCat.ofHom
+      (L.inclusion ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (stratificationColimitAlgebraMap (A := A)))).base z =
         specPointEquiv A (PrimeSpectrum.comap
           (locallyClosedCoordinateMap (stratumIdeal E i) (stratumOpenElement i.val)) q) ∧
@@ -254,11 +256,11 @@ private theorem closedPoint_stageData (L : StratificationLimit A) (z : L.closedS
   obtain ⟨i, q, hw⟩ := exists_closedStrataPoint_eq E w
   refine ⟨i, q, ?_, ?_, hw⟩
   · have h := congrArg (fun g => g z) (inclusion_stage_factor L E)
-    have h' : (L.inclusion ≫ Spec.map (CommRingCat.ofHom
+    have h' : (L.inclusion ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (stratificationColimitAlgebraMap (A := A)))).base z =
         (closedStrataMap E ≫
-          Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))).base w := by
-      simpa [w, Scheme.Hom.comp_base, Function.comp_apply] using h
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))).base w := by
+      simpa [w, AlgebraicGeometry.Scheme.Hom.comp_base, Function.comp_apply] using h
     rw [← hw] at h'
     exact h'.trans (closedStrataMap_point_formula E i q)
   · have h := congrArg (fun g => g z) (L.inclusion_spec E)
@@ -278,7 +280,7 @@ theorem eq_of_specializes_to_closedScheme (L : StratificationLimit A)
   have hyz₀ : y ⤳ L.inclusion.base zc := by simpa [hzc] using hyz
   have hyz'₀ : y ⤳ L.inclusion.base zc' := by simpa [hzc'] using hyz'
   let baseMap := L.inclusion ≫
-    Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))
   let x := baseMap.base zc
   let x' := baseMap.base zc'
   have hbase : x = x' := by
@@ -354,9 +356,9 @@ theorem eq_of_specializes_to_closedScheme (L : StratificationLimit A)
       (stratumOpenElement i.val) hqbase
     exact schemeIso_base_injective (L.closedStage E) (hrep.symm.trans hrep')
   let D := L.closedDiagram
-  let : ∀ {i j : (Finset A)ᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f) :=
+  let : ∀ {i j : (Finset A)ᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) :=
     closedDiagram_hasAffineTransitions L
-  let : PreservesLimit D Scheme.forget :=
+  let : PreservesLimit D AlgebraicGeometry.Scheme.forget :=
     preservesLimit_forget_of_isCofiltered_of_isAffineHom D
   have hzcEq : zc = zc' :=
     eq_of_forall_base_eq (Cone.mk L.closedScheme L.closedProjection) L.closedIsLimit
@@ -366,3 +368,4 @@ theorem eq_of_specializes_to_closedScheme (L : StratificationLimit A)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

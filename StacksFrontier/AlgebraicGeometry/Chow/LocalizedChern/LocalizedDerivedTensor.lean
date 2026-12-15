@@ -74,7 +74,7 @@ classes" is not a precise assertion and is not formalized.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Finset
 
@@ -160,8 +160,8 @@ theorem localizedPowerSum_derivedTensor (p : ℕ) :
           (ofIsZero C a i₁ F₁ hF₁ h₁ hfin₁ 0).hasDefinedChernClasses_E
           (ofIsZero C a i₂ F₂ hF₂ h₂ hfin₂ 0).hasDefinedChernClasses_E)
         (isZero_derivedTensor_compl_pullback i₁ i₂ hF₁ hF₂ h₁ h₂) p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C a i₁ i₂ (IsPullback.of_hasPullback i₁ i₂) _ rfl
             ((ofIsZero C a i₁ F₁ hF₁ h₁ hfin₁ 0).localizedPowerSum h₁ q.val.1)
             ((ofIsZero C a i₂ F₂ hF₂ h₂ hfin₂ 0).localizedPowerSum h₂ q.val.2)) := by
@@ -331,9 +331,9 @@ theorem localizedChernChar_derivedTensor (p : ℕ) :
           (ofIsZero C a i₁ F₁ hF₁ h₁ hfin₁ 0).hasDefinedChernClasses_E
           (ofIsZero C a i₂ F₂ hF₂ h₂ hfin₂ 0).hasDefinedChernClasses_E)
         (isZero_derivedTensor_compl_pullback i₁ i₂ hF₁ hF₂ h₁ h₂) p =
-      ∑ q ∈ (antidiagonal p).attach,
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach,
         rationalBivariantClassDegreeCongr C _ _ _ _ rfl
-          (by have := mem_antidiagonal.1 q.property; omega)
+          (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (rationalSupportedIntersectionMul C a i₁ i₂ (IsPullback.of_hasPullback i₁ i₂) _ rfl
             ((ofIsZero C a i₁ F₁ hF₁ h₁ hfin₁ 0).localizedChernChar h₁ q.val.1)
             ((ofIsZero C a i₂ F₂ hF₂ h₂ hfin₂ 0).localizedChernChar h₂ q.val.2)) :=

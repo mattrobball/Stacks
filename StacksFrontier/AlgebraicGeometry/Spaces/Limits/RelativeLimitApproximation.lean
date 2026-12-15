@@ -45,13 +45,15 @@ at most as many objects as the preorder, and all of its morphism types are subsi
 * [Stacks Project, Tag 0CP4](https://stacks.math.columbia.edu/tag/0CP4)
 * [Stacks Project, Tag 04AK](https://stacks.math.columbia.edu/tag/04AK)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The slice of the opposite of a preorder -/
 
@@ -86,8 +88,8 @@ namespace Space
 
 /-! ### Descending a morphism out of the limit -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- If the comparison square of `φ` is cartesian, a morphism out of the limit whose composite with
 `φ` is defined over a stage is defined over a stage. -/
@@ -335,3 +337,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

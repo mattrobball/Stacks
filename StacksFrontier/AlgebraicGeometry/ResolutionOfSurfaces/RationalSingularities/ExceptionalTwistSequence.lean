@@ -62,9 +62,10 @@ restriction of `𝒪_X(n)` being `𝒪_E(n)` by
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple RingedSpaceModuleAdjunction
 open Stacks.Divisors (idealInclusion idealSheafOfModules idealTensorInclusion idealUnitIso
   idealTensorMulIso idealTensorMul_comp_idealInclusion isEffectiveCartierDivisor_pow
@@ -73,6 +74,7 @@ open Stacks.Divisors (idealInclusion idealSheafOfModules idealTensorInclusion id
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -132,20 +134,21 @@ theorem exceptionalTwistedSequence_f_comp_idealInclusion (n : ℕ) :
 /-- **`i^*ℐⁿ ≅ 𝒪_E(n)`**: part (3) of [Stacks, Tag 02OS] in degree `n`, restricted to the
 exceptional curve. -/
 def pullbackExceptionalIdealPowIso (n : ℕ) :
-    (Scheme.Modules.pullback (exceptionalImmersion A)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj
         (idealSheafOfModules (exceptionalIdeal (centre A) ^ n)) ≅
       curveTwistSheaf A (n : ℤ) :=
-  (Scheme.Modules.pullback (exceptionalImmersion A)).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).mapIso
       (exceptionalIdealPowIsoTwistSheaf A n) ≪≫
     pullbackTwistSheafIso A (n : ℤ)
 
 /-- **The third term of the sequence is `i_*𝒪_E(n)`.** -/
 def exceptionalTwistedSequenceIsoThree (n : ℕ) :
     (exceptionalTwistedSequence A n).X₃ ≅
-      (Scheme.Modules.pushforward (exceptionalImmersion A)).obj (curveTwistSheaf A (n : ℤ)) :=
-  (Scheme.Modules.pushforward (exceptionalImmersion A)).mapIso
+      (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj (curveTwistSheaf A (n : ℤ)) :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).mapIso
     (pullbackExceptionalIdealPowIso A n)
 
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

@@ -72,17 +72,19 @@ notes of `StacksFrontier/AlgebraicGeometry/Spaces/StrictTransform.lean` record.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A X A' U V V' : AlgebraicSpaces B S hS}
 
 /-- **The supported set of the second situation is the inverse image of the supported set of the
@@ -177,3 +179,4 @@ def strictTransformSheafEtaleRestrictionIso (f : X ⟶ A) (b : A' ⟶ A) (E : Su
 end AlgebraicGeometry.Space
 
 end
+end Stacks

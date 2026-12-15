@@ -47,10 +47,11 @@ the open ideals contained in the respective topological nilradicals, so that the
 * [Stacks Project, Tag 0GC3](https://stacks.math.columbia.edu/tag/0GC3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Filter
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct _root_.Topology
 
 namespace Rig
 
@@ -332,3 +333,4 @@ end
 end Rig
 
 end
+end Stacks

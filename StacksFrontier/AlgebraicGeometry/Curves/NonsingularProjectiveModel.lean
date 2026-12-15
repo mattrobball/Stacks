@@ -42,21 +42,23 @@ a bare ring equivalence, which is what makes it fix the embedded copy of `k`.
 * [Stacks Project, Tag 0BY2](https://stacks.math.columbia.edu/tag/0BY2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `k`-algebra structure on the function field of a curve over `k` induced by its structure
 morphism. -/
 @[instance_reducible]
-noncomputable def functionFieldAlgebra (k : Type u) [Field k] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] : Algebra k X.functionField := by
+noncomputable def functionFieldAlgebra (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] : Algebra k X.functionField := by
   letI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
-  exact ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫
+  exact ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫
     X.germToFunctionField ⊤).hom.toAlgebra
 
 /-- A nonsingular projective model of a curve `X` over a field `k` is a regular projective curve
@@ -64,11 +66,11 @@ over `k` together with a `k`-algebra isomorphism from the function field of `X` 
 field. -/
 @[stacks 0BY2]
 structure NonsingularProjectiveModel (k : Type u) [Field k]
-    (X : Scheme.{u}) (sX : X ⟶ Spec (.of k)) [IsCurve k sX] where
+    (X : AlgebraicGeometry.Scheme.{u}) (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] where
   /-- The scheme underlying the model. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of the model to the spectrum of the base field. -/
-  structureMap : Y ⟶ Spec (.of k)
+  structureMap : Y ⟶ AlgebraicGeometry.Spec (.of k)
   /-- The model is a curve over the base field. -/
   isCurve : IsCurve k structureMap
   /-- The model is a projective variety over the base field. -/
@@ -84,7 +86,7 @@ structure NonsingularProjectiveModel (k : Type u) [Field k]
 
 /-- The comparison of function fields furnished by a nonsingular projective model is bijective. -/
 theorem NonsingularProjectiveModel.functionFieldEquiv_bijective
-    {k : Type u} [Field k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)}
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {sX : X ⟶ AlgebraicGeometry.Spec (.of k)}
     [IsCurve k sX] (M : NonsingularProjectiveModel k X sX) :
     Function.Bijective M.functionFieldEquiv := by
   let _ := M.isCurve
@@ -96,7 +98,7 @@ theorem NonsingularProjectiveModel.functionFieldEquiv_bijective
 field. -/
 @[simp]
 theorem NonsingularProjectiveModel.functionFieldEquiv_algebraMap
-    {k : Type u} [Field k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)}
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {sX : X ⟶ AlgebraicGeometry.Spec (.of k)}
     [IsCurve k sX] (M : NonsingularProjectiveModel k X sX) (a : k) :
     letI : IsCurve k M.structureMap := M.isCurve
     letI : Algebra k X.functionField := functionFieldAlgebra k sX
@@ -111,3 +113,4 @@ theorem NonsingularProjectiveModel.functionFieldEquiv_algebraMap
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,10 +89,10 @@ deleted.  `structureSheafHom_id` is the identity counterpart of
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StrictlyPerfect
 open CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CategoryTheory.Pretriangulated ZeroObject ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open CategoryTheory.Pretriangulated ZeroObject _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.SupportedComplexes (exactFunctorHomologyIso exactFunctorDerivedHomologyIso)
 
 
@@ -213,9 +213,9 @@ noncomputable def modulePullbackFiniteFreeIso {X Y : RingedSpace.{u, u}} (f : X 
   letI : (SheafOfModules.pushforward (structureSheafHom f)).IsRightAdjoint :=
     modulePushforward_isRightAdjoint f
   letI : (opensMap f).Final := CategoryTheory.final_of_representablyFlat _
-  (modulePullback f).mapIso (RingedSpace.finiteFreeIsoFree Y n) ≪≫
+  (modulePullback f).mapIso (AlgebraicGeometry.RingedSpace.finiteFreeIsoFree Y n) ≪≫
     SheafOfModules.pullbackObjFreeIso (structureSheafHom f) (ULift.{u} (Fin n)) ≪≫
-    (RingedSpace.finiteFreeIsoFree X n).symm
+    (AlgebraicGeometry.RingedSpace.finiteFreeIsoFree X n).symm
 
 /-- Pullback of sheaves of modules preserves "is a direct summand of a finite free module":
 the given retract of `𝒪_Y^{⊕n}` maps to a retract of its pullback, which is `𝒪_X^{⊕n}`. -/
@@ -365,7 +365,7 @@ noncomputable def modulePushforwardIso_pullbackInverse {X Y : RingedSpace.{u, u}
 development's `restrictModules` and the higher-direct-image development's
 `moduleRestriction` are the same pushforward. -/
 theorem restrictModules_eq_moduleRestriction (X : RingedSpace.{u, u}) (U : Opens X) :
-    RingedSpace.restrictModules X U = HigherDirectImage.moduleRestriction X U := rfl
+    AlgebraicGeometry.RingedSpace.restrictModules X U = HigherDirectImage.moduleRestriction X U := rfl
 
 /-- Restriction of `𝒪_X`-modules to an open subspace, named at the `structureSheafRing` spelling
 of the structure sheaf that this file uses throughout.
@@ -384,14 +384,14 @@ once. -/
 noncomputable def restrictModulesRing (X : RingedSpace.{u, u}) (U : Opens X) :
     SheafOfModules.{u} (structureSheafRing X) ⥤
       SheafOfModules.{u} (structureSheafRing (X.restrict U.isOpenEmbedding)) :=
-  RingedSpace.restrictModules X U
+  AlgebraicGeometry.RingedSpace.restrictModules X U
 
 /-- Restriction to an open subspace does not change the sections of a morphism, so it preserves
 zero morphisms. This is `RingedSpace.restrictModules_preservesZeroMorphisms` restated at this
 file's spelling of the structure sheaf. -/
 noncomputable instance restrictModulesRing_preservesZeroMorphisms (X : RingedSpace.{u, u})
     (U : Opens X) : (restrictModulesRing X U).PreservesZeroMorphisms :=
-  inferInstanceAs (Functor.PreservesZeroMorphisms (RingedSpace.restrictModules X U))
+  inferInstanceAs (Functor.PreservesZeroMorphisms (AlgebraicGeometry.RingedSpace.restrictModules X U))
 
 /-- Pullback along the inclusion of an open subspace is the restriction functor of the
 pseudo-coherence development. -/
@@ -407,7 +407,7 @@ noncomputable def derivedRestrictionComplexIso (X : RingedSpace.{u, u}) (U : Ope
         ((DerivedCategory.Q (C := SheafOfModules.{u} (structureSheafRing X))).obj F) ≅
       (DerivedCategory.Q (C := SheafOfModules.{u}
         (structureSheafRing (X.restrict U.isOpenEmbedding)))).obj
-        (RingedSpace.restrictComplex F U) :=
+        (AlgebraicGeometry.RingedSpace.restrictComplex F U) :=
   (modulePullback (X.ofRestrict U.isOpenEmbedding)).mapDerivedCategoryFactors.app F ≪≫
     DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
       (pullbackOpenRestrictModulesIso X U) (ComplexShape.up ℤ)).app F)
@@ -467,7 +467,7 @@ theorem isIso_extensionByZeroToDerivedPushforward_app_of_supported'
     (hRj : Rj.IsRightDerivedFunctor αj
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (resRing U O)) (ComplexShape.up ℤ)))
     (F : DerivedCategory (SheafOfModules.{u} (resRing U O)))
-    (hF : CohomologySupportedOn (resRing U O) ((fun x : Usp U ↦ x.val) ⁻¹' T) F) :
+    (hF : AlgebraicGeometry.CohomologySupportedOn (resRing U O) ((fun x : Usp U ↦ x.val) ⁻¹' T) F) :
     IsIso ((extensionByZeroToDerivedPushforward O U Rj αj).app F) :=
   have := hRj
   isIso_extensionByZeroToDerivedPushforward_app_of_supported O U T hT hTU Rj αj F hF
@@ -492,8 +492,8 @@ private theorem cohomologySupportedOn_derivedPushforward_obj_of_supported'
     (hRj : Rj.IsRightDerivedFunctor αj
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (resRing U O)) (ComplexShape.up ℤ)))
     (F : DerivedCategory (SheafOfModules.{u} (resRing U O)))
-    (hF : CohomologySupportedOn (resRing U O) ((fun x : Usp U ↦ x.val) ⁻¹' T) F) :
-    CohomologySupportedOn O T (Rj.obj F) :=
+    (hF : AlgebraicGeometry.CohomologySupportedOn (resRing U O) ((fun x : Usp U ↦ x.val) ⁻¹' T) F) :
+    AlgebraicGeometry.CohomologySupportedOn O T (Rj.obj F) :=
   have : IsIso ((extensionByZeroToDerivedPushforward O U Rj αj).app F) :=
     isIso_extensionByZeroToDerivedPushforward_app_of_supported' O U T hT hTU Rj αj hRj F hF
   cohomologySupportedOn_of_iso O T
@@ -527,13 +527,13 @@ them, whereas here they have their own. -/
 private theorem exists_strictlyPerfect_model_of_isZero_restrict (X : RingedSpace.{u, u})
     (S : Set X) (hS : IsClosed S) (V : Opens X) (hV : V = ⟨Sᶜ, hS.isOpen_compl⟩)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hK : CohomologySupportedOn (structureSheafRing X) S K)
+    (hK : AlgebraicGeometry.CohomologySupportedOn (structureSheafRing X) S K)
     (G : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ)
     (eG : DerivedCategory.Q.obj G ≅ K) :
     ∃ P : CochainComplex (SheafOfModules.{u} (structureSheafRing (X.restrict V.isOpenEmbedding))) ℤ,
       IsStrictlyPerfect P ∧
         Nonempty (DerivedCategory.Q.obj P ≅
-          DerivedCategory.Q.obj (RingedSpace.restrictComplex G V)) := by
+          DerivedCategory.Q.obj (AlgebraicGeometry.RingedSpace.restrictComplex G V)) := by
   have hzV : IsZero ((jStar V (structureSheafRing X)).mapDerivedCategory.obj K) := by
     rw [hV]
     exact isZero_derived_restrict_compl_of_supported (structureSheafRing X) S hS K hK
@@ -548,7 +548,7 @@ private theorem exists_strictlyPerfect_model_of_isZero_restrict (X : RingedSpace
   let QV := DerivedCategory.Q (C := SheafOfModules.{u}
     (structureSheafRing (X.restrict V.isOpenEmbedding)))
   have eQ : (jStar V (structureSheafRing X)).mapDerivedCategory.obj (QX.obj G) ≅
-      QV.obj (RingedSpace.restrictComplex G V) := by
+      QV.obj (AlgebraicGeometry.RingedSpace.restrictComplex G V) := by
     change (jStar V (structureSheafRing X)).mapDerivedCategory.obj (QX.obj G) ≅
         QV.obj ((((jStar V (structureSheafRing X)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj G))
@@ -575,12 +575,12 @@ private theorem exists_strictlyPerfect_model_on_nestedOpen (X : RingedSpace.{u, 
     (eG : DerivedCategory.Q.obj G ≅ Rj.obj E)
     (P : CochainComplex (SheafOfModules.{u} (structureSheafRing
       ((X.restrict U.isOpenEmbedding).restrict W.isOpenEmbedding))) ℤ)
-    (hP : IsStrictlyPerfect P) (eP : P ⟶ RingedSpace.restrictComplex F W) (heP : QuasiIso eP) :
+    (hP : IsStrictlyPerfect P) (eP : P ⟶ AlgebraicGeometry.RingedSpace.restrictComplex F W) (heP : QuasiIso eP) :
     ∃ P' : CochainComplex (SheafOfModules.{u} (structureSheafRing (X.restrict
         ((SheafedSpace.IsOpenImmersion.opensFunctor
           (nestedOpenInclusion U W)).obj ⊤).isOpenEmbedding))) ℤ,
       IsStrictlyPerfect P' ∧ Nonempty (DerivedCategory.Q.obj P' ≅
-        DerivedCategory.Q.obj (RingedSpace.restrictComplex G
+        DerivedCategory.Q.obj (AlgebraicGeometry.RingedSpace.restrictComplex G
           ((SheafedSpace.IsOpenImmersion.opensFunctor (nestedOpenInclusion U W)).obj ⊤))) := by
   let B : Opens X := (SheafedSpace.IsOpenImmersion.opensFunctor (nestedOpenInclusion U W)).obj ⊤
   -- Stated with the let-bound `B`, not the expanded image of `W` that `nestedOpenToAmbientIso`
@@ -649,12 +649,12 @@ theorem isPerfect_derivedPushforward_of_closedSupport
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))]
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing
       (X.restrict U.isOpenEmbedding))))
-    (hE : RingedSpace.IsPerfect (X := X.restrict U.isOpenEmbedding) E)
-    (hET : CohomologySupportedOn
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.restrict U.isOpenEmbedding) E)
+    (hET : AlgebraicGeometry.CohomologySupportedOn
       (structureSheafRing (X.restrict U.isOpenEmbedding)) T E) :
-    RingedSpace.IsPerfect (X := X) (Rj.obj E) := by
-  obtain ⟨F, hF, ⟨eFE⟩⟩ := (RingedSpace.isPerfect_iff E).1 hE
-  obtain ⟨I, W, hW, hmodels⟩ := (RingedSpace.isPerfectComplex_iff F).1 hF
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := X) (Rj.obj E) := by
+  obtain ⟨F, hF, ⟨eFE⟩⟩ := (AlgebraicGeometry.RingedSpace.isPerfect_iff E).1 hE
+  obtain ⟨I, W, hW, hmodels⟩ := (AlgebraicGeometry.RingedSpace.isPerfectComplex_iff F).1 hF
   let G : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ :=
     (DerivedCategory.Q (C := SheafOfModules.{u} (structureSheafRing X))).objPreimage (Rj.obj E)
   let eG : DerivedCategory.Q.obj G ≅ Rj.obj E :=
@@ -670,7 +670,7 @@ theorem isPerfect_derivedPushforward_of_closedSupport
     exact y.property
   have hcover : (⨆ j, Cov j) = ⊤ :=
     iSup_sumElim_compl_eq_top U B (nestedOpenImage_iSup U W hW) hT hSU
-  apply RingedSpace.isPerfect_of_strictlyPerfect_local_models X (Rj.obj E)
+  apply AlgebraicGeometry.RingedSpace.isPerfect_of_strictlyPerfect_local_models X (Rj.obj E)
   refine ⟨G, ⟨eG⟩, I ⊕ Unit, Cov, hcover, ?_⟩
   rintro (i | -)
   · obtain ⟨P, hP, ⟨eP, heP⟩⟩ := hmodels i
@@ -681,7 +681,7 @@ theorem isPerfect_derivedPushforward_of_closedSupport
       · rintro ⟨y, hy, hxy⟩
         simpa [Subtype.ext hxy] using hy
       · exact fun hx => ⟨x, hx, rfl⟩
-    have hsource : CohomologySupportedOn
+    have hsource : AlgebraicGeometry.CohomologySupportedOn
         (structureSheafRing (X.restrict U.isOpenEmbedding))
         ((fun x : (X.restrict U.isOpenEmbedding).carrier => x.val) ⁻¹' S) E := by
       rwa [hpre]

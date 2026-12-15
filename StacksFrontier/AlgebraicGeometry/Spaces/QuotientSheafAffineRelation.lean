@@ -50,17 +50,19 @@ hypothesis, not a reformulation. The general statement still rests on Stacks 024
 * [Stacks Project, Tag 02WS](https://stacks.math.columbia.edu/tag/02WS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : BigFppfOver B S hS)
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   {R : Over S}
@@ -85,20 +87,20 @@ theorem relativelyRepresentable_diag_quotientSheaf_of_isAffineHom
       (diag (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j).obj) := by
   have _hbc₁ : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := .inf
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) := .inf
   have hbc : MorphismProperty.IsStableUnderBaseChange
-      (_root_.AlgebraicGeometry.affineMonoLocallyOfFiniteType.{u}) := .inf
+      (affineMonoLocallyOfFiniteType.{u}) := .inf
   have hri : MorphismProperty.RespectsIso
-      ((_root_.AlgebraicGeometry.affineMonoLocallyOfFiniteType.{u}).inverseImage
+      ((affineMonoLocallyOfFiniteType.{u}).inverseImage
         (BigFppfOver.toScheme B S hS)) := MorphismProperty.RespectsIso.inverseImage _ _
   have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
     isLocallySurjective_quotientChart _ _ _ _
-  suffices key : ((_root_.AlgebraicGeometry.affineMonoLocallyOfFiniteType.{u}).inverseImage
+  suffices key : ((affineMonoLocallyOfFiniteType.{u}).inverseImage
       (BigFppfOver.toScheme B S hS)).presheaf
       (diag (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j).obj) from key.rep
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a h => ?_
+  refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a h => ?_
   refine isEffectiveDescentAlongCoveringSieve_affineMonoLocallyOfFiniteType B S hS _
     (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).property
     (isSheaf_prod (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j)
@@ -152,7 +154,7 @@ extra hypothesis. -/
 theorem surjective_toQuotientSheaf_of_isAffineHom
     (haff : _root_.AlgebraicGeometry.IsAffineHom j.left) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -167,7 +169,7 @@ hypothesis. -/
 theorem etale_toQuotientSheaf_of_isAffineHom
     (haff : _root_.AlgebraicGeometry.IsAffineHom j.left) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -179,3 +181,4 @@ theorem etale_toQuotientSheaf_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

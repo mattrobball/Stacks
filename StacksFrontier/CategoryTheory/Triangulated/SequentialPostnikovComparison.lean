@@ -32,9 +32,11 @@ subcategory, such as a functor on perfect complexes, be applied to it.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated
 
 namespace CategoryTheory.Triangulated
+open scoped _root_.CategoryTheory.Triangulated
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -95,3 +97,4 @@ noncomputable def SequentialPostnikovSystem.lift (S : ObjectProperty C₁) [S.Is
     exact P.p_comp_π n
 
 end CategoryTheory.Triangulated
+end Stacks

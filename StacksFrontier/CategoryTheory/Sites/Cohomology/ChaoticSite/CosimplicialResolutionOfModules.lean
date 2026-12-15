@@ -143,10 +143,10 @@ of `T(∗)` placed in degree zero**, for every functor `T : Type u ⥤ AddCommGr
 def mooreComplexHomologyIsoOfHomotopyEquiv (T : Type u ⥤ AddCommGrpCat.{u})
     {X : SimplicialObject (Type u)}
     {f : X ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1}}
-    (hf : SimplicialObject.homotopyEquivalences (Type u) f) (n : ℕ) :
+    (hf : CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f) (n : ℕ) :
     ((alternatingFaceMapComplex AddCommGrpCat.{u}).obj (X ⋙ T)).homology n ≅
       (ChainComplex.alternatingConst.obj (T.obj PUnit.{u + 1})).homology n := by
-  have hg := SimplicialObject.homotopyEquivalences_whiskering_map T hf
+  have hg := CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map T hf
   have hq : QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map
       (((SimplicialObject.whiskering (Type u) AddCommGrpCat.{u}).obj T).map f)) :=
     homotopyEquivalences_le_quasiIso AddCommGrpCat.{u} (ComplexShape.down ℕ) _
@@ -578,7 +578,7 @@ def moduleCosimplicialHomologyZeroNatIsoColim (hU : IsPointResolution U) :
 δ-functor. -/
 abbrev moduleDerivedColimitDeltaFunctor :
     HomologicalDeltaFunctor (Cᵒᵖ ⥤ ModuleCat.{u} B) (ModuleCat.{u} B) :=
-  (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _).leftDerivedHomologicalDeltaFunctor
+  (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _))
 
 /-- **The left derived functors of `colim` on diagrams of `B`-modules form a universal homological
 δ-functor.** -/
@@ -620,7 +620,7 @@ variable (C) (B)
 /-- Sheaves of `B`-modules for the chaotic topology have enough projectives. -/
 instance moduleTrivialSheafEnoughProjectives :
     EnoughProjectives (Sheaf (GrothendieckTopology.trivial C) (ModuleCat.{u} B)) :=
-  Equivalence.enoughProjectives
+  CategoryTheory.Equivalence.enoughProjectives
     (sheafToPresheaf (GrothendieckTopology.trivial C) (ModuleCat.{u} B)).asEquivalence.symm
 
 /-- `π_!` on sheaves of `B`-modules for the chaotic topology on a small category, with the module
@@ -655,11 +655,11 @@ def moduleLeftDerivedPointLowerShriekNatIso (U : CosimplicialObject C) (hU : IsP
       sheafToPresheaf (GrothendieckTopology.trivial C) (ModuleCat.{u} B) ⋙
         moduleCosimplicialMooreComplex U ⋙
           HomologicalComplex.homologyFunctor (ModuleCat.{u} B) (ComplexShape.down ℕ) n :=
-  (Functor.leftDerivedCompIso (modulePointLowerShriek C B)
+  (CategoryTheory.Functor.leftDerivedCompIso (modulePointLowerShriek C B)
         (pointSections.{u, u + 1, u} (ModuleCat.{u} B)) n).symm ≪≫
-    Functor.leftDerivedIsoOfNatIso
+    CategoryTheory.Functor.leftDerivedIsoOfNatIso
       (lowerShriek_pointSections_colimitIso (ModuleCat.{u} B) C) n ≪≫
-    Functor.compLeftDerivedIso
+    CategoryTheory.Functor.compLeftDerivedIso
       (sheafToPresheaf (GrothendieckTopology.trivial C) (ModuleCat.{u} B)) colim n ≪≫
     Functor.isoWhiskerLeft
       (sheafToPresheaf (GrothendieckTopology.trivial C) (ModuleCat.{u} B))

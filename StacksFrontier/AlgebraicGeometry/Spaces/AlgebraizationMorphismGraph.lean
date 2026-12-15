@@ -33,19 +33,21 @@ proves that the algebraization is unique when `t` is separated, and constructs t
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
 section Uniqueness
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
   [IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
@@ -60,7 +62,7 @@ theorem eq_of_forall_fibreInclusion_comp_eq (hX : IsProper B S hS fX.hom)
     (h h' : X ⟶ T) (hh : h ≫ t = h' ≫ t)
     (heq : ∀ n, fibreInclusion V I fX n ≫ h = fibreInclusion V I fX n ≫ h') : h = h' := by
   have hh' : h.hom ≫ t.hom = h'.hom ≫ t.hom := congrArg (fun k => k.hom) hh
-  let L : X.obj ⟶ pullback t.hom t.hom := pullback.lift h.hom h'.hom hh'
+  let L : X.obj ⟶ Limits.pullback t.hom t.hom := pullback.lift h.hom h'.hom hh'
   let E : ClosedSubspaces B S hS X.obj :=
     ⟨(Subfunctor.range (pullback.diagonal t.hom)).preimage L,
       isClosedSubspace_preimage B S hS L _
@@ -98,7 +100,7 @@ end Uniqueness
 
 section Graph
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
   {X : AlgebraicSpaces B S hS} (fX : X ⟶ schemeSpace V)
   {Q T : AlgebraicSpaces B S hS} (q : X ⟶ Q) (t : T ⟶ Q)
@@ -176,17 +178,17 @@ theorem range_pointsMap_fibreThickening_ι_subset (n : ℕ) :
     rw [range_pointsMap_ι_range, range_pointsMap_ι_range, range_pointsMap_yoneda_eq_preimage,
       range_pointsMap_yoneda_eq_preimage]
     refine Set.preimage_mono ?_
-    rw [range_eq_zeroLocus_ker_appTop _ (isAffineOpen_top _),
-      range_eq_zeroLocus_ker_appTop _ (isAffineOpen_top _),
+    rw [range_eq_zeroLocus_ker_appTop _ (AlgebraicGeometry.isAffineOpen_top _),
+      range_eq_zeroLocus_ker_appTop _ (AlgebraicGeometry.isAffineOpen_top _),
       ker_appTop_adicCompletionQuotientObjHom, ker_appTop_adicCompletionQuotientObjHom, pow_one,
-      ← Scheme.zeroLocus_radical _ (I ^ n), Ideal.radical_pow I hn.ne', Scheme.zeroLocus_radical]
+      ← AlgebraicGeometry.Scheme.zeroLocus_radical _ (I ^ n), Ideal.radical_pow I hn.ne', AlgebraicGeometry.Scheme.zeroLocus_radical]
 
 variable {V I fX q t g}
 
 /-- **The graph of `gₙ`**, the morphism `Xₙ ⟶ X ×_Q T` with components the inclusion of the
 infinitesimal fibre and `gₙ`. -/
 def fibreGraph (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q) (n : ℕ) :
-    (fibreSpace V I fX n).obj ⟶ pullback q.hom t.hom :=
+    (fibreSpace V I fX n).obj ⟶ Limits.pullback q.hom t.hom :=
   pullback.lift (fibreInclusion V I fX n).hom (g n).hom
     (congrArg (fun k => k.hom) (hg n)).symm
 
@@ -228,7 +230,7 @@ theorem isClosedImmersion_fibreGraph (ht : IsSeparated B S hS t.hom) (n : ℕ) :
 /-- **Every graph lies in an open subspace containing the points of the first.** -/
 theorem range_fibreGraph_le_openSubspaceOfPoints
     (hc : ∀ n, fibreTransition V I fX (Nat.le_succ n) ≫ g (n + 1) = g n)
-    {O : Set (points B S hS (pullback q.hom t.hom))}
+    {O : Set (points B S hS (Limits.pullback q.hom t.hom))}
     (hO : Set.range (pointsMap B S hS _ (fibreGraph hg 1)) ⊆ O) (n : ℕ) :
     Subfunctor.range (fibreGraph hg n) ≤ openSubspaceOfPoints B S hS _ O := by
   rintro U _ ⟨x, rfl⟩
@@ -250,3 +252,4 @@ theorem range_fibreGraph_le_openSubspaceOfPoints
 end Graph
 
 end AlgebraicGeometry.Space
+end Stacks

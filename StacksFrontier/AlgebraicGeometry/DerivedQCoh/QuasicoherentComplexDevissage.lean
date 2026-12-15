@@ -134,15 +134,15 @@ variable {X : Scheme.{u}}
 
 /-- The unit `𝓕 ⟶ j_*j^*𝓕` of restriction of quasi-coherent modules to an open `U`. -/
 def quasicoherentRestrictUnit (U : X.Opens) [QuasiCompact U.ι] [QuasiSeparated U.ι] :
-    𝟭 (Scheme.QuasicoherentModules X) ⟶
-      quasicoherentRestrict U ⋙ quasicoherentPushforward U.ι where
+    𝟭 (AlgebraicGeometry.Scheme.QuasicoherentModules X) ⟶
+      quasicoherentRestrict U ⋙ AlgebraicGeometry.quasicoherentPushforward U.ι where
   app M := ObjectProperty.homMk ((Scheme.Modules.restrictAdjunction U.ι).unit.app M.obj)
   naturality M N g := by
     apply (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map_injective
     exact (Scheme.Modules.restrictAdjunction U.ι).unit.naturality g.hom
 
 /-- A quasi-coherent module restricts to zero on `U` exactly when the underlying module does. -/
-theorem isZero_quasicoherentRestrict_obj_iff (U : X.Opens) (M : Scheme.QuasicoherentModules X) :
+theorem isZero_quasicoherentRestrict_obj_iff (U : X.Opens) (M : AlgebraicGeometry.Scheme.QuasicoherentModules X) :
     IsZero ((quasicoherentRestrict U).obj M) ↔ IsZero (Scheme.Modules.restrict M.obj U.ι) := by
   let J := (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).ι
   exact ⟨fun h => J.map_isZero h, fun h => IsZero.of_full_of_faithful_of_isZero J _ h⟩
@@ -161,7 +161,7 @@ theorem isZero_cochainComplex_iff {A : Type*} [Category* A] [HasZeroMorphisms A]
 /-- A complex of quasi-coherent modules restricts to zero on `U` exactly when each of its terms
 does. -/
 theorem isZero_quasicoherentRestrict_complex_iff (U : X.Opens)
-    (K : CochainComplex (Scheme.QuasicoherentModules X) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules X) ℤ) :
     IsZero (((quasicoherentRestrict U).mapHomologicalComplex (.up ℤ)).obj K) ↔
       ∀ n, IsZero (Scheme.Modules.restrict (K.X n).obj U.ι) := by
   rw [isZero_cochainComplex_iff]
@@ -169,7 +169,7 @@ theorem isZero_quasicoherentRestrict_complex_iff (U : X.Opens)
 
 /-- A complex of quasi-coherent modules vanishing on every open of a cover vanishes. -/
 private theorem isZero_of_isZero_quasicoherentRestrict_complex {ι : Type*} (U : ι → X.Opens)
-    (hU : iSup U = ⊤) (K : CochainComplex (Scheme.QuasicoherentModules X) ℤ)
+    (hU : iSup U = ⊤) (K : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules X) ℤ)
     (h : ∀ i, IsZero (((quasicoherentRestrict (U i)).mapHomologicalComplex (.up ℤ)).obj K)) :
     IsZero K := by
   refine (isZero_cochainComplex_iff K).2 fun n => ?_
@@ -180,11 +180,11 @@ private theorem isZero_of_isZero_quasicoherentRestrict_complex {ι : Type*} (U :
 /-- If a complex vanishes on `V`, so does `j_*j^*` of it, for `j` the inclusion of any open. -/
 theorem isZero_quasicoherentRestrict_complex_pushforward (U V : X.Opens)
     [QuasiCompact U.ι] [QuasiSeparated U.ι]
-    (K : CochainComplex (Scheme.QuasicoherentModules X) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules X) ℤ)
     (h : IsZero (((quasicoherentRestrict V).mapHomologicalComplex (.up ℤ)).obj K)) :
     IsZero (((quasicoherentRestrict V).mapHomologicalComplex (.up ℤ)).obj
       (((quasicoherentRestrict U ⋙
-        quasicoherentPushforward U.ι).mapHomologicalComplex (.up ℤ)).obj K)) := by
+        AlgebraicGeometry.quasicoherentPushforward U.ι).mapHomologicalComplex (.up ℤ)).obj K)) := by
   rw [isZero_quasicoherentRestrict_complex_iff] at h ⊢
   intro n
   exact isZero_restrict_pushforward_restrict (K.X n).obj U V (h n)
@@ -192,7 +192,7 @@ theorem isZero_quasicoherentRestrict_complex_pushforward (U V : X.Opens)
 /-- The unit `𝓕^• ⟶ j_*j^*𝓕^•` becomes invertible after restriction to `U`. -/
 theorem isIso_quasicoherentRestrict_map_unit (U : X.Opens)
     [QuasiCompact U.ι] [QuasiSeparated U.ι]
-    (K : CochainComplex (Scheme.QuasicoherentModules X) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules X) ℤ) :
     IsIso (((quasicoherentRestrict U).mapHomologicalComplex (.up ℤ)).map
       ((NatTrans.mapHomologicalComplex (quasicoherentRestrictUnit U) (.up ℤ)).app K)) := by
   let g := ((quasicoherentRestrict U).mapHomologicalComplex (.up ℤ)).map
@@ -372,24 +372,24 @@ which is what makes `j_*` defined on quasi-coherent modules. -/
 theorem isIso_natTrans_of_isIso_app_quasicoherentPushforward
     {X : Scheme.{u}} [CompactSpace X] [IsAffineHom (pullback.diagonal (terminal.from X))]
     {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
-    {F G : DerivedCategory (Scheme.QuasicoherentModules X) ⥤ DerivedCategory B}
+    {F G : DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules X) ⥤ DerivedCategory B}
     [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
     (α : F ⟶ G)
     (hα : ∀ (U : X.Opens) (hU : IsAffineOpen U),
       haveI := Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen X U hU
-      ∀ K : CochainComplex (Scheme.QuasicoherentModules U.toScheme) ℤ,
+      ∀ K : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules U.toScheme) ℤ,
         IsIso (α.app (DerivedCategory.Q.obj
-          (((quasicoherentPushforward U.ι).mapHomologicalComplex (.up ℤ)).obj K)))) :
+          (((AlgebraicGeometry.quasicoherentPushforward U.ι).mapHomologicalComplex (.up ℤ)).obj K)))) :
     IsIso α := by
   obtain ⟨ι, _, U, hU, hcover⟩ := exists_finite_affine_open_cover X
   have (i : ι) : IsAffineHom (U i).ι :=
     Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen X (U i) (hU i)
-  let A := Scheme.QuasicoherentModules X
+  let A := AlgebraicGeometry.Scheme.QuasicoherentModules X
   let Q := DerivedCategory.Q (C := A)
   let P (K : CochainComplex A ℤ) := ∀ n : ℤ, IsIso (α.app ((Q.obj K)⟦n⟧))
   let R (i : ι) := (quasicoherentRestrict (U i)).mapHomologicalComplex (.up ℤ)
   let L (i : ι) :=
-    (quasicoherentRestrict (U i) ⋙ quasicoherentPushforward (U i).ι).mapHomologicalComplex (.up ℤ)
+    (quasicoherentRestrict (U i) ⋙ AlgebraicGeometry.quasicoherentPushforward (U i).ι).mapHomologicalComplex (.up ℤ)
   let c (i : ι) : 𝟭 (CochainComplex A ℤ) ⟶ L i :=
     NatTrans.mapHomologicalComplex (quasicoherentRestrictUnit (U i)) (.up ℤ)
   have hP (K : CochainComplex A ℤ) : P K := by
@@ -406,7 +406,7 @@ theorem isIso_natTrans_of_isIso_app_quasicoherentPushforward
       exact isZero_map_kernel_cokernel_of_isIso (R j) ((c i).app M)
     · intro i M n
       let K := (R i).obj M
-      let H := (quasicoherentPushforward (U i).ι).mapHomologicalComplex (.up ℤ) ⋙ Q
+      let H := (AlgebraicGeometry.quasicoherentPushforward (U i).ι).mapHomologicalComplex (.up ℤ) ⋙ Q
       exact (α.isIso_app_iff_of_iso ((H.commShiftIso n).app K)).1 (hα (U i) (hU i) (K⟦n⟧))
     · intro M N g
       exact isIso_app_shift_of_kernel_cokernel α g

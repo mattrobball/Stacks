@@ -111,7 +111,7 @@ universe u
 /-- Two morphisms into the underlying object of a binary product of a slice category agree as
 soon as they agree after both projections.  The lift they are compared through is formed in the
 slice category over the structure morphism of the first of them. -/
-private theorem over_prod_left_hom_ext {C : Type*} [Category C] {B : C}
+private theorem _root_.Stacks.over_prod_left_hom_ext {C : Type*} [Category C] {B : C}
     [HasBinaryProducts (Over B)] {X Y : Over B} {Z : C}
     {a b : Z ⟶ (X ⨯ Y : Over B).left}
     (h₁ : a ≫ (prod.fst : (X ⨯ Y : Over B) ⟶ X).left =
@@ -127,14 +127,14 @@ private theorem over_prod_left_hom_ext {C : Type*} [Category C] {B : C}
 
 /-- The two projections of a binary product in a slice category underlie a pullback square in
 the ambient category: `X ⨯ Y` in `Over B` is the fibre product of `X` and `Y` over `B`. -/
-private theorem isPullback_over_prod {C : Type*} [Category C] {B : C}
+private theorem _root_.Stacks.isPullback_over_prod {C : Type*} [Category C] {B : C}
     [HasBinaryProducts (Over B)] (X Y : Over B) :
     IsPullback (prod.fst : (X ⨯ Y : Over B) ⟶ X).left
       (prod.snd : (X ⨯ Y : Over B) ⟶ Y).left X.hom Y.hom := by
   refine IsPullback.mk' ?_ ?_ ?_
   · rw [Over.w, Over.w]
   · intro T a b h₁ h₂
-    exact over_prod_left_hom_ext h₁ h₂
+    exact Stacks.over_prod_left_hom_ext h₁ h₂
   · intro T a b h
     exact ⟨(prod.lift (Over.homMk a : Over.mk (a ≫ X.hom) ⟶ X)
       (Over.homMk b h.symm : Over.mk (a ≫ X.hom) ⟶ Y)).left,
@@ -190,11 +190,11 @@ The hypotheses on `U` and on `j` are the ones a groupoid `R = X ×_F X` arising 
 a sheaf comes with — `j` is a monomorphism exactly when `(t, s)` is an equivalence relation,
 by `AlgebraicGeometry.isEquivalenceRelation_of_mono_groupoidPreRelation` — so this is the form
 in which the étale-localization chain is applied downstream. -/
-def quasiSplittingSituation {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
+def _root_.Stacks.AlgebraicGeometry.Space.quasiSplittingSituation {S : Scheme.{u}} (G : GroupoidScheme S)
+    [IsAffine G.objects.left] [Mono (Stacks.AlgebraicGeometry.groupoidPreRelation G)]
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
     [LocallyQuasiFinite G.source.left] (u : G.objects.left) :
-    QuasiSplittingSituation.{u} :=
+    Stacks.AlgebraicGeometry.Space.QuasiSplittingSituation.{u} :=
   have := Stacks.Groupoids.GroupoidScheme.isSeparated_arrows_of_isAffine_objects (G := G)
   { S := S
     groupoid := G
@@ -202,38 +202,38 @@ def quasiSplittingSituation {S : Scheme.{u}} (G : GroupoidScheme S)
     sourceSeparated := inferInstance
     targetSeparated := inferInstance
     sourceQuasiFiniteAtIdentity :=
-      (forall_quasiFiniteAt_iff G.source.left).mpr ⟨inferInstance, inferInstance⟩
+      (Stacks.AlgebraicGeometry.forall_quasiFiniteAt_iff G.source.left).mpr ⟨inferInstance, inferInstance⟩
         (G.identity.left.base u) }
 
 /-- The base scheme of `quasiSplittingSituation G u` is `S`. -/
 @[simp]
-theorem quasiSplittingSituation_S {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasiSplittingSituation_S {S : Scheme.{u}} (G : GroupoidScheme S)
+    [IsAffine G.objects.left] [Mono (Stacks.AlgebraicGeometry.groupoidPreRelation G)]
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
     [LocallyQuasiFinite G.source.left] (u : G.objects.left) :
-    (quasiSplittingSituation G u).S = S := rfl
+    (Stacks.AlgebraicGeometry.Space.quasiSplittingSituation G u).S = S := rfl
 
 /-- The groupoid scheme of `quasiSplittingSituation G u` is `G`. -/
 @[simp]
-theorem quasiSplittingSituation_groupoid {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasiSplittingSituation_groupoid {S : Scheme.{u}} (G : GroupoidScheme S)
+    [IsAffine G.objects.left] [Mono (Stacks.AlgebraicGeometry.groupoidPreRelation G)]
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
     [LocallyQuasiFinite G.source.left] (u : G.objects.left) :
-    (quasiSplittingSituation G u).groupoid = G := rfl
+    (Stacks.AlgebraicGeometry.Space.quasiSplittingSituation G u).groupoid = G := rfl
 
 /-- The point of `quasiSplittingSituation G u` is `u`. -/
 @[simp]
-theorem quasiSplittingSituation_u {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasiSplittingSituation_u {S : Scheme.{u}} (G : GroupoidScheme S)
+    [IsAffine G.objects.left] [Mono (Stacks.AlgebraicGeometry.groupoidPreRelation G)]
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
     [LocallyQuasiFinite G.source.left] (u : G.objects.left) :
-    (quasiSplittingSituation G u).u = u := rfl
+    (Stacks.AlgebraicGeometry.Space.quasiSplittingSituation G u).u = u := rfl
 
 end AlgebraicGeometry.Space
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-open AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry.Space
 
 /-- **Stacks 04S0 for an affine groupoid scheme**, with the quasi-splitting situation of
 Stacks 04RV discharged rather than assumed.
@@ -253,7 +253,7 @@ theorem exists_isAffine_isQuasiSplitAt_of_isAffine_objects {S : Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left)
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left)
     (hK : C.Contains (Spec (G.objects.left.residueField u)))
     [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
     [Flat G.source.left] [LocallyOfFinitePresentation G.source.left]
@@ -271,18 +271,18 @@ theorem exists_isAffine_isQuasiSplitAt_of_isAffine_objects {S : Scheme.{u}}
         IsQuasiSplitAt R''.groupoid ((eqToHom R''.objects_eq.symm).left.base u'')) ∧
       ∀ R''' : AlgebraicGeometry.GroupoidScheme.Restriction G (j ≫ R'.hom.mapObjects),
         IsQuasiSplitAt R'''.groupoid ((eqToHom R'''.objects_eq.symm).left.base u'') := by
-  have : IsAffine (quasiSplittingSituation G u).groupoid.objects.left :=
+  have : IsAffine (AlgebraicGeometry.Space.quasiSplittingSituation G u).groupoid.objects.left :=
     inferInstanceAs (IsAffine G.objects.left)
-  have : Flat (quasiSplittingSituation G u).groupoid.source.left :=
+  have : Flat (AlgebraicGeometry.Space.quasiSplittingSituation G u).groupoid.source.left :=
     inferInstanceAs (Flat G.source.left)
-  have : LocallyOfFinitePresentation (quasiSplittingSituation G u).groupoid.source.left :=
+  have : LocallyOfFinitePresentation (AlgebraicGeometry.Space.quasiSplittingSituation G u).groupoid.source.left :=
     inferInstanceAs (LocallyOfFinitePresentation G.source.left)
-  have : Flat (quasiSplittingSituation G u).groupoid.target.left :=
+  have : Flat (AlgebraicGeometry.Space.quasiSplittingSituation G u).groupoid.target.left :=
     inferInstanceAs (Flat G.target.left)
-  have : LocallyOfFinitePresentation (quasiSplittingSituation G u).groupoid.target.left :=
+  have : LocallyOfFinitePresentation (AlgebraicGeometry.Space.quasiSplittingSituation G u).groupoid.target.left :=
     inferInstanceAs (LocallyOfFinitePresentation G.target.left)
   exact exists_isAffine_isQuasiSplitAt_of_quasiSplittingSituation
-    (quasiSplittingSituation G u) C hS hU hR hP hK
+    (AlgebraicGeometry.Space.quasiSplittingSituation G u) C hS hU hR hP hK
 
 /-- The source and target maps of a groupoid scheme realizing a restriction have every property of
 morphisms of schemes which is stable under base change and composition and holds for the source
@@ -319,7 +319,7 @@ theorem exists_isAffine_isFinite_flat_subgroupoid_of_isAffine_objects {S : Schem
     (G : GroupoidScheme S) (u : G.objects.left)
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left)
     (hK : C.Contains (Spec (G.objects.left.residueField u)))
     [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
     [Flat G.source.left] [LocallyOfFinitePresentation G.source.left]
@@ -391,7 +391,7 @@ theorem exists_isAffine_finiteFlatQuotient_of_isAffine_objects {S : Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left)
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left)
     (hK : C.Contains (Spec (G.objects.left.residueField u)))
     [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
     [Flat G.source.left] [LocallyOfFinitePresentation G.source.left]

@@ -37,6 +37,7 @@ This is the product step of the proof of Stacks 0CTM by Noetherian approximation
 * [Stacks Project, Tag 07KC](https://stacks.math.columbia.edu/tag/07KC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
@@ -52,12 +53,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
@@ -84,7 +86,7 @@ theorem preservesLimitsOfShape_singleFunctor_point_discrete {R : Type u} [CommRi
         DerivedCategory.Q) := comp_preservesLimitsOfShape _ _
   exact preservesLimitsOfShape_of_natIso (DerivedCategory.singleFunctorIsoCompQ _ 0).symm
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X₀ : AlgebraicSpaces B S hS} {T T₀ : BigFppfOver B S hS}
 
 attribute [local instance] hasCoproducts_derivedCategory_point
@@ -95,11 +97,11 @@ Let `f : X ⟶ T` and `f₀ : X₀ ⟶ T₀` be flat over affines, `X₀` quasi-
 quasi-separated, `α : Γ(T₀) ⟶ Γ(T)`, `g : X ⟶ X₀`, `P ≅ Lg^*P₀` with `P₀` perfect, and suppose
 `Rg_* Lf^*(M[0][i]) ≅ Lf₀^*((M as a Γ(T₀)-module)[0][i])` naturally in `M` and `RΓ(X₀, P₀^∨)` is
 perfect on the point. Then `M ↦ Hom(P, Lf^*(M[0][i]))` preserves every product. -/
-theorem preservesLimit_coyoneda_derivedPullback_of_baseChange (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesLimit_coyoneda_derivedPullback_of_baseChange (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f₀ : X₀ ⟶ schemeSpace T₀) (hflat₀ : IsFlat B S hS f₀.hom)
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (hX₀qc : IsQuasiCompactSpace B S hS X₀.obj)
     (hX₀qs : IsAbsolutelyQuasiSeparated B S hS hZ X₀.obj)
     (g : X ⟶ X₀) (α : baseRing B S hS T₀ →+* baseRing B S hS T) (i : ℤ)
@@ -177,9 +179,9 @@ commuting with shifts (Stacks 06YY, and `Rg_*` as a right adjoint) give
 `Rg_* Lf^*(M[0][i]) ≅ Lf₀^*((M as a Γ(T₀)-module)[0][i])`. -/
 def derivedPushforwardPullbackSingleShiftIso
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f₀ : X₀ ⟶ schemeSpace T₀) (hflat₀ : IsFlat B S hS f₀.hom)
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (g : X ⟶ X₀) (α : baseRing B S hS T₀ →+* baseRing B S hS T)
     (hbc : letI := hasLeftDerivedFunctor_pullbackOnHomotopy_toBaseRing f hflat hT
       letI := hasLeftDerivedFunctor_pullbackOnHomotopy_toBaseRing f₀ hflat₀ hT₀
@@ -232,7 +234,7 @@ def derivedPushforwardPullbackSingleShiftIso
 `f : X ⟶ T` over an affine `T`: the derived pullback along `X ⟶ (pt, Γ(T))` is computed
 degreewise (`Stacks.Cohomology.CohomologicalDescent.derivedPullbackNatIso`). -/
 def singleDerivedPullbackToBaseRingIso (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     letI := hasLeftDerivedFunctor_pullbackOnHomotopy_toBaseRing f hflat hT
     (baseRingPointModulesEquiv (R := baseRing B S hS T)).inverse ⋙
         DerivedCategory.singleFunctor _ 0 ⋙
@@ -256,9 +258,9 @@ def singleDerivedPullbackToBaseRingIso (f : X ⟶ schemeSpace T) (hflat : IsFlat
 cartesian square), then `Rg_* Lf^*(M[0]) ≅ Lf₀^*((M as a Γ(T₀)-module)[0])` naturally in `M`. -/
 def derivedPushforwardPullbackSingleIso
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f₀ : X₀ ⟶ schemeSpace T₀) (hflat₀ : IsFlat B S hS f₀.hom)
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (g : X ⟶ X₀) (α : baseRing B S hS T₀ →+* baseRing B S hS T)
     (hacyc : ((baseRingPointModulesEquiv (R := baseRing B S hS T)).inverse ⋙
         (spacesEtaleModelToBaseRing B S hS X (baseRingHomOfMap f)).pullbackTopos) ⋙
@@ -307,14 +309,14 @@ and suppose that for every perfect `P` on the spaces-étale model of `X` there a
 naturally in `M`. Then the image of `Rf_*E` in `D(Γ(T))` is pseudo-coherent for every perfect
 `E`: apply the product criterion to `P = E^∨`, using `E ≅ E^∨^∨` (Stacks 08JJ). -/
 theorem isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_baseChangeModels
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hmodel : ∀ P : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules,
       (spacesEtaleModelRingedTopos B S hS X).IsPerfect P →
       ∃ (X₀ : AlgebraicSpaces B S hS) (T₀ : BigFppfOver B S hS) (f₀ : X₀ ⟶ schemeSpace T₀)
-        (hflat₀ : IsFlat B S hS f₀.hom) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+        (hflat₀ : IsFlat B S hS f₀.hom) (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
         (_ : IsQuasiCompactSpace B S hS X₀.obj)
         (_ : IsAbsolutelyQuasiSeparated B S hS hZ X₀.obj)
         (g : X ⟶ X₀) (α : baseRing B S hS T₀ →+* baseRing B S hS T)
@@ -361,3 +363,4 @@ theorem isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_baseChangeModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

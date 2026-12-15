@@ -246,33 +246,33 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The objects of the slice `𝒳/x` lying over an affine scheme. -/
-abbrev sliceIsAffine (x : 𝒳) : ObjectProperty (Over x) :=
-  fun W => IsAffineOver B S hS (p.obj W.left)
+abbrev _root_.Stacks.AlgebraicGeometry.FibredSite.sliceIsAffine (x : 𝒳) : ObjectProperty (Over x) :=
+  fun W => Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left)
 
 include hp in
 /-- **The objects of a slice of the associated fppf site lying over affine schemes are
 cover-dense.** -/
-theorem isCoverDense_sliceIsAffine_ι (x : 𝒳) :
-    (sliceIsAffine B S hS p x).ι.IsCoverDense
-      ((BigFppfOver.associatedTopology B S hS p .fppf).over x) where
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isCoverDense_sliceIsAffine_ι (x : 𝒳) :
+    (Stacks.AlgebraicGeometry.FibredSite.sliceIsAffine B S hS p x).ι.IsCoverDense
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) where
   is_cover W := by
-    obtain ⟨I, Y, a, haff, hcov⟩ := exists_affine_ofArrows_over B S hS p hp x W
+    obtain ⟨I, Y, a, haff, hcov⟩ := Stacks.AlgebraicGeometry.FibredSite.exists_affine_ofArrows_over B S hS p hp x W
     refine GrothendieckTopology.superset_covering _ (fun V g hg => ?_) hcov
     obtain ⟨j, h, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg
     exact (Sieve.coverByImage _ W).downward_closed
-      (Presieve.in_coverByImage (sliceIsAffine B S hS p x).ι
-        (Y := (⟨Y j, haff j⟩ : (sliceIsAffine B S hS p x).FullSubcategory)) (a j)) h
+      (Presieve.in_coverByImage (Stacks.AlgebraicGeometry.FibredSite.sliceIsAffine B S hS p x).ι
+        (Y := (⟨Y j, haff j⟩ : (Stacks.AlgebraicGeometry.FibredSite.sliceIsAffine B S hS p x).FullSubcategory)) (a j)) h
 
 /-- The restriction of a sheaf of modules on the fppf site of `𝒳` to the slice `𝒳/x` is a sheaf. -/
-theorem isSheaf_over_forget_op_comp
-    (G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
-    Presheaf.IsSheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isSheaf_over_forget_op_comp
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
+    Presheaf.IsSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x)
       ((Over.forget x).op ⋙ G.val.presheaf) :=
-  (((BigFppfOver.associatedTopology B S hS p .fppf).overPullback AddCommGrpCat.{u} x).obj
+  (((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).overPullback AddCommGrpCat.{u} x).obj
     ⟨G.val.presheaf, G.isSheaf⟩).property
 
 include hp in
@@ -284,37 +284,37 @@ scheme, evaluation at `Over.mk (𝟙 x)` is a bijection from the morphisms `F|_{
 objects of `𝒳/x` over affine schemes are cover-dense, and a quasi-coherent module is cartesian
 between affine objects
 (`Stacks.PresheafOfModules.bijective_app_of_isTerminal_of_isCoverDense`). -/
-theorem bijective_app_restrFun_of_isQuasicoherentOnSite
-    (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : F.IsQuasicoherentOnSite) {x : 𝒳}
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
-    Function.Bijective (fun α : (restrFun (structureSheaf B S hS p hp .fppf).obj x).obj F.val ⟶
-        (restrFun (structureSheaf B S hS p hp .fppf).obj x).obj G.val =>
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.bijective_app_restrFun_of_isQuasicoherentOnSite
+    (F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {x : 𝒳}
+    (hx : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+    Function.Bijective (fun α : (Stacks.restrFun (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj x).obj F.val ⟶
+        (Stacks.restrFun (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj x).obj G.val =>
       α.app (op (Over.mk (𝟙 x)))) := by
-  have := isCoverDense_sliceIsAffine_ι B S hS p hp x
+  have := Stacks.AlgebraicGeometry.FibredSite.isCoverDense_sliceIsAffine_ι B S hS p hp x
   exact Stacks.PresheafOfModules.bijective_app_of_isTerminal_of_isCoverDense
-    ((BigFppfOver.associatedTopology B S hS p .fppf).over x) (Over.forget x)
-    (Rc := (structureSheaf B S hS p hp .fppf).obj) F.val G.val (sliceIsAffine B S hS p x)
-    (isSheaf_over_forget_op_comp B S hS p hp G x)
-    Over.mkIdTerminal hx (fun V hV => isIso_restrictionBaseChange_of_isQuasicoherentOnSite F hF
+    ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) (Over.forget x)
+    (Rc := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj) F.val G.val (Stacks.AlgebraicGeometry.FibredSite.sliceIsAffine B S hS p x)
+    (Stacks.AlgebraicGeometry.FibredSite.isSheaf_over_forget_op_comp B S hS p hp G x)
+    Over.mkIdTerminal hx (fun V hV => Stacks.AlgebraicGeometry.FibredSite.isIso_restrictionBaseChange_of_isQuasicoherentOnSite F hF
       (Over.mkIdTerminal.from V).left hV hx)
 
 include hp in
 /-- **The sections over `x` of the internal Hom out of a quasi-coherent module are the linear maps
 of sections over `x`**, for `x` lying over an affine scheme: evaluation at the final object of the
 slice, `Stacks.PresheafOfModules.InternalHomSections.evalLinear`, is bijective. -/
-theorem bijective_evalLinear_of_isQuasicoherentOnSite
-    (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : F.IsQuasicoherentOnSite) {x : 𝒳}
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.bijective_evalLinear_of_isQuasicoherentOnSite
+    (F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {x : 𝒳}
+    (hx : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))) :
     Function.Bijective (Stacks.PresheafOfModules.InternalHomSections.evalLinear
-      (structureSheaf B S hS p hp .fppf).obj F.val G.val x) := by
-  have h := bijective_app_restrFun_of_isQuasicoherentOnSite B S hS p hp F G hF hx
+      (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj F.val G.val x) := by
+  have h := Stacks.AlgebraicGeometry.FibredSite.bijective_app_restrFun_of_isQuasicoherentOnSite B S hS p hp F G hF hx
   refine ⟨fun α β hαβ => h.1 ?_, fun ψ => ?_⟩
   · ext m
     exact LinearMap.congr_fun hαβ m
   · obtain ⟨α, hα⟩ := h.2 (ModuleCat.ofHom
-      (R := (structureSheaf B S hS p hp .fppf).obj.obj (op x))
+      (R := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj.obj (op x))
       { toFun := fun m => ψ m
         map_add' := ψ.map_add
         map_smul' := fun c m => ψ.map_smul c m })
@@ -334,29 +334,29 @@ quasi-coherent), likewise over `z`, and under these identifications the restrict
 Finite presentation of `F` cannot be dropped: for `F = G = 𝒪[p]`, the `p`-torsion of the
 structure sheaf on `(Sch/ℤ)_{fppf}`, `G` is cartesian along flat maps but `F(Spec ℤ) = 0` while
 `id ∈ Hom(F, F)`, so the sections of `𝓗om(F, G)` over an affine are not `Hom(F(x), G(x))`. -/
-theorem isIso_restrictionBaseChange_internalHomSheaf
-    (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    [F.IsFinitePresentationOnSite]
-    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isIso_restrictionBaseChange_internalHomSheaf
+    (F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+    [(Stacks.SheafOfModules.IsFinitePresentationOnSite F)]
+    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-        (R := (structureSheaf B S hS p hp .fppf).obj) G.val φ.op))
-    {z x : 𝒳} (φ : z ⟶ x) (hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)))
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
-    (hφ : Flat ((BigFppfOver.toScheme B S hS).map (p.map φ))) :
+        (R := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj) G.val φ.op))
+    {z x : 𝒳} (φ : z ⟶ x) (hz : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj z)))
+    (hx : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    (hφ : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map φ))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (structureSheaf B S hS p hp .fppf).obj)
-      (RingedSite.internalHomSheaf (ringedSite B S hS p hp .fppf) F G).val φ.op) := by
-  have hFq : F.IsQuasicoherentOnSite := inferInstance
-  have := isIso_restrictionBaseChange_of_isQuasicoherentOnSite F hFq φ hz hx
+      (R := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj)
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf (Stacks.AlgebraicGeometry.FibredSite.ringedSite B S hS p hp .fppf) F G).val φ.op) := by
+  have hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F) := inferInstance
+  have := Stacks.AlgebraicGeometry.FibredSite.isIso_restrictionBaseChange_of_isQuasicoherentOnSite F hFq φ hz hx
   have := hG φ hz hx hφ
   exact Stacks.PresheafOfModules.InternalHomSections.isIso_restrictionBaseChange_internalHom
-    (structureSheaf B S hS p hp .fppf).obj F.val G.val φ
-    (bijective_evalLinear_of_isQuasicoherentOnSite B S hS p hp F G hFq hx)
-    (bijective_evalLinear_of_isQuasicoherentOnSite B S hS p hp F G hFq hz)
-    (finitePresentation_obj_of_isFinitePresentationOnSite B S hS p hp F x hx)
-    ((BigFppfOver.toScheme B S hS).map (p.map φ)).flat_appTop
+    (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj F.val G.val φ
+    (Stacks.AlgebraicGeometry.FibredSite.bijective_evalLinear_of_isQuasicoherentOnSite B S hS p hp F G hFq hx)
+    (Stacks.AlgebraicGeometry.FibredSite.bijective_evalLinear_of_isQuasicoherentOnSite B S hS p hp F G hFq hz)
+    (Stacks.AlgebraicGeometry.FibredSite.finitePresentation_obj_of_isFinitePresentationOnSite B S hS p hp F x hx)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map φ)).flat_appTop
 
 include hp in
 /-- **The internal Hom `SheafHom_{𝒪}(F, G)` of `Mod(𝒪_𝒳)` at module universe `u`
@@ -364,25 +364,25 @@ include hp in
 into a module cartesian along flat morphisms of affines is cartesian along flat morphisms of
 affines.**  This is `AlgebraicGeometry.FibredSite.isIso_restrictionBaseChange_internalHomSheaf`
 read on the shrunken sections. -/
-theorem isIso_restrictionBaseChange_internalHomSheafSmall
-    [EssentiallySmall.{u} (ringedSite B S hS p hp .fppf).C]
-    (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    [F.IsFinitePresentationOnSite]
-    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isIso_restrictionBaseChange_internalHomSheafSmall
+    [EssentiallySmall.{u} (Stacks.AlgebraicGeometry.FibredSite.ringedSite B S hS p hp .fppf).C]
+    (F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+    [(Stacks.SheafOfModules.IsFinitePresentationOnSite F)]
+    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-        (R := (structureSheaf B S hS p hp .fppf).obj) G.val φ.op))
-    {z x : 𝒳} (φ : z ⟶ x) (hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)))
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
-    (hφ : Flat ((BigFppfOver.toScheme B S hS).map (p.map φ))) :
+        (R := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj) G.val φ.op))
+    {z x : 𝒳} (φ : z ⟶ x) (hz : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj z)))
+    (hx : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    (hφ : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map φ))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (structureSheaf B S hS p hp .fppf).obj)
-      (RingedSite.internalHomSheafSmall.{u} (ringedSite B S hS p hp .fppf) F G).val φ.op) :=
+      (R := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj)
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmall.{u} (Stacks.AlgebraicGeometry.FibredSite.ringedSite B S hS p hp .fppf) F G).val φ.op) :=
   @Stacks.SheafOfModules.isIso_restrictionBaseChange_presheafShrink.{v, u, v, u} _ _
-    (structureSheaf B S hS p hp .fppf).obj
-    (RingedSite.internalHomSheaf (ringedSite B S hS p hp .fppf) F G).val
-    (fun X => RingedSite.small_internalHomSheaf_obj (ringedSite B S hS p hp .fppf) F G X) _ _ φ.op
-    (isIso_restrictionBaseChange_internalHomSheaf B S hS p hp F G hG φ hz hx hφ)
+    (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf (Stacks.AlgebraicGeometry.FibredSite.ringedSite B S hS p hp .fppf) F G).val
+    (fun X => Stacks.AlgebraicGeometry.RingedSite.small_internalHomSheaf_obj (Stacks.AlgebraicGeometry.FibredSite.ringedSite B S hS p hp .fppf) F G X) _ _ φ.op
+    (Stacks.AlgebraicGeometry.FibredSite.isIso_restrictionBaseChange_internalHomSheaf B S hS p hp F G hG φ hz hx hφ)
 
 end AlgebraicGeometry.FibredSite

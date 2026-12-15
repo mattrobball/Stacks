@@ -22,6 +22,7 @@ maps along refinements, is the family of components of a unique morphism of shea
   maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -29,8 +30,9 @@ universe u
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.Scheme.AffineChartIndex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {Y : Scheme.{u}} (I : Y.AffineChartIndex) (K : I.ι → Prop)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (I : (AffineChartIndex Y)) (K : I.ι → Prop)
   (hK : ∀ (c : I.ι) {y : Y}, y ∈ (I.V c).val → ∃ c', I.Refines c' c ∧ K c' ∧ y ∈ (I.V c').val)
   (W : {c : I.ι // K c} → Y.Opens) (hW : ∀ c, W c = (I.V c.val).val) {F G : Y.Modules}
   (φ : ∀ c : {c : I.ι // K c}, Γ(F, W c) →ₗ[Γ(Y, W c)] Γ(G, W c))
@@ -95,3 +97,4 @@ theorem homOfCompatible_app (c : {c : I.ι // K c}) (s : Γ(F, W c)) :
 end AlgebraicGeometry.Scheme.AffineChartIndex
 
 end
+end Stacks

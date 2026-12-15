@@ -60,20 +60,20 @@ variable (C : ChowSituation.{u})
 /-- The free module `𝒪_Y^{⊕ I}` is finite locally free of rank `r` when `I` has `r` elements. -/
 theorem isFiniteLocallyFreeOfRank_free {Y : Scheme.{u}} (I : Type u) (r : ℕ) (e : I ≃ Fin r) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.free Y I) r :=
-  SheafOfModules.isFiniteLocallyFreeOfRank_free_of_equiv I r e
+      (AlgebraicGeometry.Scheme.Modules.free Y I) r :=
+  AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free_of_equiv I r e
 
 /-- **The total Chern class of `𝒪_Y` is `1`** (Stacks 02SP): on every test scheme the pullback of
 `𝒪_Y` is `𝒪_T`, whose Chern class cap products are trivial. -/
 theorem totalChern_free_punit {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] :
-    haveI := isFiniteLocallyFreeOfRank_free (Y := Y) PUnit.{u + 1} 1 punitEquivFinOne
-    totalChern C sY (Scheme.Modules.free Y PUnit.{u + 1}) 1 = 1 := by
-  have := isFiniteLocallyFreeOfRank_free (Y := Y) PUnit.{u + 1} 1 punitEquivFinOne
+    haveI := isFiniteLocallyFreeOfRank_free (Y := Y) PUnit.{u + 1} 1 AlgebraicGeometry.punitEquivFinOne
+    totalChern C sY (AlgebraicGeometry.Scheme.Modules.free Y PUnit.{u + 1}) 1 = 1 := by
+  have := isFiniteLocallyFreeOfRank_free (Y := Y) PUnit.{u + 1} 1 AlgebraicGeometry.punitEquivFinOne
   refine TotalChowClass.ext_op fun g _ ↦ ?_
   rw [op_totalChern, TotalChowClass.op_one]
   let := pullbackPreservesRank_of_isFiniteLocallyFreeOfRank
-    (Scheme.Modules.free Y PUnit.{u + 1}) 1 g
-  have e₀ : Scheme.Modules.free Y PUnit.{u + 1} ≅ SheafOfModules.unit Y.ringCatSheaf :=
+    (AlgebraicGeometry.Scheme.Modules.free Y PUnit.{u + 1}) 1 g
+  have e₀ : AlgebraicGeometry.Scheme.Modules.free Y PUnit.{u + 1} ≅ SheafOfModules.unit Y.ringCatSheaf :=
     coproductUniqueIso (fun _ : PUnit.{u + 1} ↦ SheafOfModules.unit Y.ringCatSheaf)
   exact GenuineChern.chernFamily_eq_one_of_iso_unit C (g ≫ sY) _
     ((Scheme.Modules.pullback g).mapIso e₀ ≪≫ asIso (Stacks.Divisors.unitComparison g))
@@ -86,13 +86,13 @@ def uliftFinSuccEquiv (r : ℕ) : ULift.{u} (Fin (r + 1)) ≃ ULift.{u} (Fin r) 
 /-- **The free module of rank `r + 1` is the direct sum of the free module of rank `r` and
 `𝒪_Y`.** -/
 def freeSuccIsoBiprod (Y : Scheme.{u}) (r : ℕ) :
-    Scheme.Modules.free Y (ULift.{u} (Fin (r + 1))) ≅
-      Scheme.Modules.free Y (ULift.{u} (Fin r)) ⊞ Scheme.Modules.free Y PUnit.{u + 1} :=
-  have e₁ : Scheme.Modules.free Y (ULift.{u} (Fin (r + 1))) ≅
-      Scheme.Modules.free Y (ULift.{u} (Fin r) ⊕ PUnit.{u + 1}) :=
+    AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin (r + 1))) ≅
+      AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin r)) ⊞ AlgebraicGeometry.Scheme.Modules.free Y PUnit.{u + 1} :=
+  have e₁ : AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin (r + 1))) ≅
+      AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin r) ⊕ PUnit.{u + 1}) :=
     SheafOfModules.freeFunctor.mapIso (uliftFinSuccEquiv r).toIso
-  have e₂ : Scheme.Modules.free Y (ULift.{u} (Fin r) ⊕ PUnit.{u + 1}) ≅
-      Scheme.Modules.free Y (ULift.{u} (Fin r)) ⨿ Scheme.Modules.free Y PUnit.{u + 1} :=
+  have e₂ : AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin r) ⊕ PUnit.{u + 1}) ≅
+      AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin r)) ⨿ AlgebraicGeometry.Scheme.Modules.free Y PUnit.{u + 1} :=
     (SheafOfModules.freeSumIso _ _).symm
   e₁ ≪≫ e₂ ≪≫ (biprod.isoCoprod _ _).symm
 
@@ -101,16 +101,16 @@ Stacks 02UI it is the product of `r` copies of the total Chern class of `𝒪_Y`
 theorem totalChern_eq_one_of_iso_free (r : ℕ) :
     ∀ {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (M : Y.Modules)
       [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r]
-      (_ : M ≅ Scheme.Modules.free Y (ULift.{u} (Fin r))), totalChern C sY M r = 1 := by
+      (_ : M ≅ AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin r))), totalChern C sY M r = 1 := by
   induction r with
   | zero => exact fun sY _ M _ _ ↦ totalChern_of_rank_zero C sY M
   | succ r ih =>
     intro Y sY _ M _ e
     have hF := isFiniteLocallyFreeOfRank_free (Y := Y) (ULift.{u} (Fin r)) r Equiv.ulift
-    have hO := isFiniteLocallyFreeOfRank_free (Y := Y) PUnit.{u + 1} 1 punitEquivFinOne
+    have hO := isFiniteLocallyFreeOfRank_free (Y := Y) PUnit.{u + 1} 1 AlgebraicGeometry.punitEquivFinOne
     have := GenuineChern.isFiniteLocallyFreeOfRank_of_shortExact
-      (ShortComplex.mk (biprod.inl : Scheme.Modules.free Y (ULift.{u} (Fin r)) ⟶ _)
-        (biprod.snd : _ ⟶ Scheme.Modules.free Y PUnit.{u + 1}) (by simp))
+      (ShortComplex.mk (biprod.inl : AlgebraicGeometry.Scheme.Modules.free Y (ULift.{u} (Fin r)) ⟶ _)
+        (biprod.snd : _ ⟶ AlgebraicGeometry.Scheme.Modules.free Y PUnit.{u + 1}) (by simp))
       (ShortComplex.Splitting.ofHasBinaryBiproduct _ _).shortExact r 1 ‹_› ‹_›
     rw [totalChern_congr C sY (e ≪≫ freeSuccIsoBiprod Y r) rfl, totalChern_biprod C sY _ _ r 1,
       ih sY _ (Iso.refl _), totalChern_free_punit, one_mul]
@@ -171,7 +171,7 @@ variable (C : ChowSituation.{u}) (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (E : 
 
 /-- The total Chern class of `ℰ` restricts to `1` on any open on which `ℰ` is free. -/
 theorem res_totalChern_eq_one_of_restrict_iso (V : Y.Opens)
-    (e : E.restrict V.ι ≅ Scheme.Modules.free V (ULift.{u} (Fin r))) :
+    (e : E.restrict V.ι ≅ AlgebraicGeometry.Scheme.Modules.free V (ULift.{u} (Fin r))) :
     TotalChowClass.res V.ι rfl (totalChern C sY E r) = 1 := by
   have := pullbackPreservesRank_of_isFiniteLocallyFreeOfRank E r V.ι
   rw [TotalChowClass.res_totalChern]
@@ -188,7 +188,7 @@ theorem exists_opens_res_totalChern_eq_one :
   classical
   -- a neighbourhood of each generic point on which `ℰ` is free
   have hV : ∀ η : genericPoints Y, ∃ V : Y.Opens, η.val ∈ V ∧
-      Nonempty (E.restrict V.ι ≅ Scheme.Modules.free V (ULift.{u} (Fin r))) := fun η ↦ by
+      Nonempty (E.restrict V.ι ≅ AlgebraicGeometry.Scheme.Modules.free V (ULift.{u} (Fin r))) := fun η ↦ by
     obtain ⟨V, -, hx, -, he⟩ :=
       Stacks.Chow.SectionZeroScheme.exists_frame E r (W := ⊤) (x := η.val) trivial
     exact ⟨V, hx, he⟩

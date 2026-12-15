@@ -49,9 +49,11 @@ Tag 0CE7), so it vanishes in case (A) and has dimension at most one in case (B).
 
 @[expose] public section
 
+namespace Stacks
 open Finset
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Counting edges -/
 
@@ -657,3 +659,4 @@ theorem torsionBy_picardGroup_eq_bot (T : NumericalType) (ℓ : ℕ) [Fact ℓ.P
   simpa using congrArg Subtype.val ((Module.finrank_zero_iff.mp h0).elim ⟨x, hx⟩ 0)
 
 end AlgebraicGeometry.NumericalType
+end Stacks

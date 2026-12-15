@@ -21,9 +21,10 @@ of Stacks 08KV. The coherence is proved abstractly for squares of adjunctions
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -89,8 +90,9 @@ theorem square_homEquiv_compat {CP CV CU' CU : Type*} [Category* CP] [Category* 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The transpose along a composite of morphisms of algebraic spaces, transported along an equality
 of two composites. -/
@@ -217,3 +219,4 @@ end ThickeningPushoutSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

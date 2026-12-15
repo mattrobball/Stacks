@@ -26,15 +26,17 @@ consequence of the cocycle identity of Stacks 044T for the 2-morphism of Stacks 
 * [Stacks Project, Tag 044T](https://stacks.math.columbia.edu/tag/044T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open _root_.CategoryTheory Opposite AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- Two composites of 1-morphisms attached to maps of presheaves (Stacks 0458) agree when the
 composites of the maps agree. -/
@@ -56,21 +58,21 @@ theorem fibredCategory_eqToHom_comp_eq {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type 
   fibredCategory_hom_ext _ _ ((congrArg (· ≫ m.base) (fibredCategory_eqToHom_base h)).trans hb)
 
 /-- A 2-morphism of based functors through a transport, componentwise. -/
-theorem _root_.CategoryTheory.BasedNatTrans.eqToHom_toNatTrans_app {𝒮 : Type*} [Category 𝒮]
+theorem _root_.Stacks.CategoryTheory.BasedNatTrans.eqToHom_toNatTrans_app {𝒮 : Type*} [Category 𝒮]
     {𝒳 𝒴 : BasedCategory 𝒮} {F₁ F₂ : 𝒳 ⥤ᵇ 𝒴} (h : F₁ = F₂) (X : 𝒳.obj) :
     (eqToHom h).toNatTrans.app X = eqToHom (congrArg (fun K : 𝒳 ⥤ᵇ 𝒴 => K.toFunctor.obj X) h) := by
   cases h
   rfl
 
 /-- A composite of 2-morphisms of based functors, componentwise. -/
-theorem _root_.CategoryTheory.BasedNatTrans.comp_toNatTrans_app {𝒮 : Type*} [Category 𝒮]
+theorem _root_.Stacks.CategoryTheory.BasedNatTrans.comp_toNatTrans_app {𝒮 : Type*} [Category 𝒮]
     {𝒳 𝒴 : BasedCategory 𝒮} {F₁ F₂ F₃ : 𝒳 ⥤ᵇ 𝒴} (η : F₁ ⟶ F₂) (θ : F₂ ⟶ F₃) (X : 𝒳.obj) :
     (η ≫ θ).toNatTrans.app X = η.toNatTrans.app X ≫ θ.toNatTrans.app X :=
   rfl
 
 /-- A transport between images under a functor, followed by the image of a morphism, is the image
 of a transport followed by that morphism. -/
-theorem _root_.CategoryTheory.Functor.eqToHom_comp_map_eq {𝒜 ℬ : Type*} [Category 𝒜] [Category ℬ]
+theorem _root_.Stacks.CategoryTheory.Functor.eqToHom_comp_map_eq {𝒜 ℬ : Type*} [Category 𝒜] [Category ℬ]
     (Φ : 𝒜 ⥤ ℬ) {a a' b : 𝒜} (e : Φ.obj a = Φ.obj a') (h : a = a') (m : a' ⟶ b) :
     eqToHom e ≫ Φ.map m = Φ.map (eqToHom h ≫ m) := by
   subst h
@@ -78,7 +80,7 @@ theorem _root_.CategoryTheory.Functor.eqToHom_comp_map_eq {𝒜 ℬ : Type*} [Ca
 
 /-- In any category, if `X = T₁ ≫ (g₁ ≫ T₀ ≫ g₂) ≫ T₂`, `T₂ ≫ D = S₂`, `g₂ ≫ S₂ = T₂'`,
 `T₀ ≫ T₂' = S₁` and `g₁ ≫ S₁ = T₁'`, then `X ≫ D = T₁ ≫ T₁'`. -/
-theorem _root_.CategoryTheory.comp_eq_of_five_factors {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_eq_of_five_factors {𝒞 : Type*} [Category 𝒞]
     {X₁ X₂ X₃ X₄ X₅ X₆ H : 𝒞} {X : X₁ ⟶ X₆} {T₁ : X₁ ⟶ X₂} {g₁ : X₂ ⟶ X₃} {T₀ : X₃ ⟶ X₄}
     {g₂ : X₄ ⟶ X₅} {T₂ : X₅ ⟶ X₆} {D : X₆ ⟶ H} {S₂ : X₅ ⟶ H} {T₂' : X₄ ⟶ H} {S₁ : X₃ ⟶ H}
     {T₁' : X₂ ⟶ H} (hX : X = T₁ ≫ (g₁ ≫ T₀ ≫ g₂) ≫ T₂) (hA : T₂ ≫ D = S₂)
@@ -90,7 +92,7 @@ theorem _root_.CategoryTheory.comp_eq_of_five_factors {𝒞 : Type*} [Category �
 
 /-- Two composites of the shape of Stacks 044T agree when their last factors do, after the last
 transport. -/
-theorem _root_.CategoryTheory.eqToHom_comp_comp_comp_comp_eq {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.eqToHom_comp_comp_comp_comp_eq {𝒞 : Type*} [Category 𝒞]
     {A A' Y Y' D D' E : 𝒞} (σ₂ : A' ⟶ Y) (σ₁ : Y' ⟶ D) (m : D' ⟶ E) (m' : D ⟶ E)
     (e₁ e₁' : A = A') (e₂ e₂' : Y = Y') (e₃ : D = D') (hm : eqToHom e₃ ≫ m = m') :
     (eqToHom e₁ ≫ σ₂ ≫ eqToHom e₂ ≫ σ₁ ≫ eqToHom e₃) ≫ m =
@@ -169,7 +171,7 @@ theorem isHomLift_cocycleFirstIso
         quotientStackProj G).obj X))
     ((quotientStackProj G).map ((eqToIso (cocycleLegEq₁ G)).inv.app X))
 
-variable (F : QuotientStackModules G) (hF : F.IsQuasicoherentOnSite)
+variable (F : QuotientStackModules G) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The comparison map `(c ≫ s)^*𝒢 ⟶ (x ∘ s ∘ c)^*ℱ`. -/
 noncomputable abbrev cocycleCompSource :=
@@ -258,14 +260,14 @@ theorem quotientStackTwoArrowNat_app_comp
   refine ⟨congrArg (fun K => K.toFunctor.obj X) (quotientStackTwoArrow_source_comp_eq G),
     congrArg (fun K => K.toFunctor.obj X) (quotientStackTwoArrow_middle_comp_eq G),
     congrArg (fun K => K.toFunctor.obj X) (quotientStackTwoArrow_target_comp_eq G), h.trans ?_⟩
-  refine (BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
-  refine congrArg₂ (· ≫ ·) (BasedNatTrans.eqToHom_toNatTrans_app _ X) ?_
-  refine (BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
+  refine (CategoryTheory.BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
+  refine congrArg₂ (· ≫ ·) (CategoryTheory.BasedNatTrans.eqToHom_toNatTrans_app _ X) ?_
+  refine (CategoryTheory.BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
   refine congrArg₂ (· ≫ ·) rfl ?_
-  refine (BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
-  refine congrArg₂ (· ≫ ·) (BasedNatTrans.eqToHom_toNatTrans_app _ X) ?_
-  refine (BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
-  exact congrArg₂ (· ≫ ·) rfl (BasedNatTrans.eqToHom_toNatTrans_app _ X)
+  refine (CategoryTheory.BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
+  refine congrArg₂ (· ≫ ·) (CategoryTheory.BasedNatTrans.eqToHom_toNatTrans_app _ X) ?_
+  refine (CategoryTheory.BasedNatTrans.comp_toNatTrans_app _ _ X).trans ?_
+  exact congrArg₂ (· ≫ ·) rfl (CategoryTheory.BasedNatTrans.eqToHom_toNatTrans_app _ X)
 
 /-- The transport along `c ≫ t = p₁ ≫ t` followed by the comparison through `t ∘ p₁` is the
 comparison through `t ∘ c`. -/
@@ -287,8 +289,8 @@ theorem pullbackTransport_comp_cocycleFirstTarget :
         Functor.isoWhiskerLeft_inv, Functor.whiskerLeft_app, quotientStackTwoArrowIso,
         Iso.symm_inv, asIso_hom, eqToHom_map]
       rw [hE]
-      refine eqToHom_comp_comp_comp_comp_eq _ _ _ _ _ _ _ _ _ ?_
-      refine ((quotientStackProj G).eqToHom_comp_map_eq _ ?_ _).trans ?_
+      refine CategoryTheory.eqToHom_comp_comp_comp_comp_eq _ _ _ _ _ _ _ _ _ ?_
+      refine ((CategoryTheory.Functor.eqToHom_comp_map_eq (quotientStackProj G) _) ?_ _).trans ?_
       · exact Functor.congr_obj (cocycleLegEq₀ G).symm _
       refine congrArg (quotientStackProj G).map (fibredCategory_eqToHom_comp_eq _ _ _ ?_)
       exact (congrArg (· ≫ _) (eqToHom_refl _ _)).trans ((Category.id_comp _).trans rfl)) _
@@ -298,7 +300,7 @@ include hF in
 quasi-coherent module on `[U/R]`. -/
 theorem isIso_twistedSourceComparison {P : AlgebraicSpaces C S hS} (a : P ⟶ G.arrows)
     (π : (fibredCategory C S hS P.obj).val.obj ⥤ (quotientStack G).obj)
-    (hπ : (fibredCategory C S hS P.obj).val.p.IsFibredOneMorphism (quotientStack G).p π)
+    (hπ : (CategoryTheory.Functor.IsFibredOneMorphism (fibredCategory C S hS P.obj).val.p (quotientStack G).p π))
     (ψ : reindexLeg G a ⋙ (quotientStackSourceLeg G ⋙ quotientStackProj G) ≅ π)
     (hψ : ∀ X, (quotientStack G).p.IsHomLift (𝟙 ((quotientStack G).p.obj (π.obj X)))
       (ψ.inv.app X)) :
@@ -321,7 +323,7 @@ theorem groupoidTransitionComposite_comp_cocycleCompSource :
   have e2 := groupoidPullbackTransition_quotientStackTransition_twisted G (secondArrow G)
     (cocycleTarget G) (isFibredOneMorphism_reindexSourceProj G G.comp) (cocycleSecondIso G)
     (isHomLift_cocycleSecondIso G) F hF
-  refine comp_eq_of_five_factors ?_ (pullbackTransport_comp_cocycleCompSource G F) e2
+  refine CategoryTheory.comp_eq_of_five_factors ?_ (pullbackTransport_comp_cocycleCompSource G F) e2
     (pullbackTransport_comp_cocycleSecondTarget G F) e1
   rw [Space.groupoidTransitionComposite_eq, Space.transitionComposite_eq_comp,
     ← Space.transitionReindex_eq_modulePullbackReindex,
@@ -356,3 +358,4 @@ theorem groupoidPullbackTransition_quotientStackTransition_comp :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

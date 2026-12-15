@@ -41,6 +41,7 @@ the maps from `A` (`CechEnvelope.baseChangeSectionsIso_sourceToBase`).
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,7 +54,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -437,3 +438,5 @@ def SmoothLift.baseChange : SmoothLift S (g ⁻¹ᵁ U').ι :=
 end BaseChange
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

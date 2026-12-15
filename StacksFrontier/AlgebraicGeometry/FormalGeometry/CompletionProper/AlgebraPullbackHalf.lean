@@ -66,10 +66,11 @@ RingCat`), so `rw`, `change` and `simp` cannot build a motive on them, while `Eq
 * [Stacks Project, Tag 0899](https://stacks.math.columbia.edu/tag/0899)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.AffineAlgebraEquivalence
 open Stacks.FundamentalGroup (algebraPullbackModuleComparison)
@@ -411,7 +412,7 @@ theorem adicFiniteAlgebraAlgebraization_of_isIso_comparison (A : Type u) [CommRi
       (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
       (hBtrans : ∀ n, Nonempty
         ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-      (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+      (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
       (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
         (AlgebraSheaf.underlyingModule (B 0)))
       (P : Stacks.Algebraization.CoherentModulesProperOver f),
@@ -429,3 +430,4 @@ end Chain
 end AlgebraicGeometry
 
 end
+end Stacks

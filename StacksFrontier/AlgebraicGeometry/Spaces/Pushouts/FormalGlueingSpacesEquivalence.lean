@@ -136,25 +136,27 @@ functor of Stacks 0AF3, which is faithful by
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_formalGlueingSpacesEquivalence
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- A pullback of presheaves on the big fppf site, found directly from `HasPullbacks`. -/
 local instance (priority := high) hasPullback_presheaf_formalGlueingSpacesEquivalence
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -208,7 +210,7 @@ theorem isClosedImmersion_presheaf_of_isPullback
     (hf : IsClosedImmersion B S hS f) : IsClosedImmersion B S hS q :=
   (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback h hf
 
 /-! ### The functor of Stacks 0AF3 lands in the three subcategories -/
@@ -372,12 +374,12 @@ theorem full_finiteGlueingFunctor (D : FormalGlueingSituation B S hS)
 /-- Being a closed immersion, as a property of morphisms of presheaves on the big fppf site of
 `S`. The legs of a glueing triple are morphisms of presheaves, so this is the shape in which
 the condition of clause (2) of **Stacks 0AF4** has to be transported along an isomorphism. -/
-abbrev closedImmersionPresheaf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+abbrev closedImmersionPresheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   fun _ _ f ↦ IsClosedImmersion B S hS f
 
 /-- Being finite, as a property of morphisms of presheaves on the big fppf site of `S`. -/
-abbrev isFinitePresheaf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+abbrev isFinitePresheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   fun _ _ f ↦ IsFinite B S hS f
 
@@ -527,3 +529,4 @@ theorem isEquivalence_finiteGlueingFunctor (D : FormalGlueingSituation B S hS)
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

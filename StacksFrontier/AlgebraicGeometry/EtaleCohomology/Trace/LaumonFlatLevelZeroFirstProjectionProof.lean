@@ -47,13 +47,13 @@ vanishes (`Stacks.EtaleCohomology.isZero_homology_one_derivedLowerShriek_levelMo
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.LAdicTower AlgebraicGeometry
-  AlgebraicGeometry.SmallEtale Polynomial Stacks.ArtinSchreier Stacks.ConstantSheaf
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.LAdicTower AlgebraicGeometry
+  _root_.Stacks.AlgebraicGeometry.SmallEtale Polynomial Stacks.ArtinSchreier Stacks.ConstantSheaf
   Stacks.GroupCohomology
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
   Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 
 namespace Stacks.EtaleCohomology
@@ -61,14 +61,14 @@ namespace Stacks.EtaleCohomology
 /-- **The affine line over the residue field of a geometric point of a scheme of a big étale site
 is in the site**: the residue field is algebraic over a residue field of the scheme, which is no
 larger than the scheme. -/
-theorem schemeSizeBelow_spec_polynomial_residueField_ofPoint (B : BigEtaleSite.{u})
-    {S : Scheme.{u}} (hS : schemeSizeBelow B.cutoff S) (s : S) :
-    schemeSizeBelow B.cutoff
-      (Spec (.of (Polynomial (GeometricPoint.ofPoint S s).residueField))) :=
-  (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 (Polynomial.cardinalMk_le_max.trans_lt
+theorem schemeSizeBelow_spec_polynomial_residueField_ofPoint (B : AlgebraicGeometry.BigEtaleSite.{u})
+    {S : Scheme.{u}} (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff S) (s : S) :
+    AlgebraicGeometry.schemeSizeBelow B.cutoff
+      (Spec (.of (Polynomial (AlgebraicGeometry.GeometricPoint.ofPoint S s).residueField))) :=
+  (AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 (Polynomial.cardinalMk_le_max.trans_lt
     (max_lt ((Cardinal.mk_le_max_of_isAlgebraic (S.residueField s)
       (AlgebraicClosure (S.residueField s))).trans_lt
-        (max_lt ((Scheme.mk_residueField_le_size S s).trans_lt hS) B.aleph0_lt_cutoff))
+        (max_lt ((AlgebraicGeometry.Scheme.mk_residueField_le_size S s).trans_lt hS) B.aleph0_lt_cutoff))
       B.aleph0_lt_cutoff))
 
 /-- **`#k'` is invertible in `ℤ/ℓ` for `ℓ ≠ char k'`.** -/
@@ -88,14 +88,14 @@ section Fibrewise
 attribute [local instance] HasDerivedCategory.standard
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))) {ℓ : ℕ} [Fact ℓ.Prime]
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
 
 /-- **`R¹pr₁! ℱ_{ρ₀ mod ℓ} = 0`** on `𝔸² = Spec k'[x][t]`, `ℓ ∤ #k'`, for a continuous
 `ρ₀ : π₁(𝔸², z̄) → GL_r(ℤ_ℓ)` whose rational matrices on the kernel of `pr₁_*` are `N(χ)`, `χ` the
@@ -106,17 +106,17 @@ acts through `N` of the Artin–Schreier character of `h(x̄) t`, and `H¹_c` of
 base change (Tag 0F7L) concludes. -/
 theorem isZero_homology_one_derivedLowerShriek_lisseEtaleSheaf_laumonFamilyPr₁
     (hℓ : IsUnit (Fintype.card k' : ZMod (ℓ ^ (0 + 1)))) (h : Polynomial k')
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (p₀ : (finiteEtaleFiberFunctor z).obj
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (cover k' (Polynomial (Polynomial k')) (C h * Polynomial.X))) {r : ℕ}
-    (ρ₀ : EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →* GL (Fin r) ℤ_[ℓ])
+    (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →* GL (Fin r) ℤ_[ℓ])
     (hρ₀ : Continuous ρ₀) (N : k' → Matrix (Fin r) (Fin r) ℚ_[ℓ]) (hN0 : N 0 = 1)
     (hN : ∑ c : k', N c = 0)
-    (hρ₀N : ∀ δ, etaleFundamentalGroupMap (laumonFamilyPr₁ k') z δ = 1 →
+    (hρ₀N : ∀ δ, AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z δ = 1 →
       (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (ρ₀ δ).val =
         N (Multiplicative.toAdd ((torsorCover k' (Polynomial (Polynomial k'))
           (C h * Polynomial.X)).character z p₀ δ)))
-    (jg₁ : CompactificationOf
+    (jg₁ : AlgebraicGeometry.CompactificationOf
       (Over.mk (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)))) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ 1).obj
       ((derivedLowerShriek.{u, 0} (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)) jg₁
@@ -125,8 +125,8 @@ theorem isZero_homology_one_derivedLowerShriek_lisseEtaleSheaf_laumonFamilyPr₁
             (ZMod (ℓ ^ (0 + 1)))).obj (levelModule.{u + 1, u + 1} ρ₀ hρ₀ (0 + 1)))))) := by
   have : NeZero (ℓ ^ (0 + 1)) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
   let X := specObject (Polynomial (Polynomial k')) B hS
-  have : IsNoetherian X.obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian X.obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   let G :=
     (lisseEtaleSheaf B X z (ZMod (ℓ ^ (0 + 1)))).obj (levelModule.{u + 1, u + 1} ρ₀ hρ₀ (0 + 1))
   let K :=
@@ -136,7 +136,7 @@ theorem isZero_homology_one_derivedLowerShriek_lisseEtaleSheaf_laumonFamilyPr₁
       Functor.map_zero]
   refine isZero_homology_derivedLowerShriek_of_isPullback_geometricFibres (ZMod (ℓ ^ (0 + 1))) _
     jg₁ K (Nat.card (ZMod (ℓ ^ (0 + 1)))) Nat.card_pos hK 1 fun y => ?_
-  let s := GeometricPoint.ofPoint (Spec (.of (Polynomial k'))) y
+  let s := AlgebraicGeometry.GeometricPoint.ofPoint (Spec (.of (Polynomial k'))) y
   let φ : Polynomial k' →+* s.residueField := (Spec.preimage s.hom).hom
   have hs : Spec.map (CommRingCat.ofHom φ) = s.hom := by
     rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -149,24 +149,24 @@ theorem isZero_homology_one_derivedLowerShriek_lisseEtaleSheaf_laumonFamilyPr₁
   let P := specObject (Polynomial s.residueField) B hP
   let u := Spec.map (CommRingCat.ofHom (mapRingHom φ))
   let uB : P ⟶ X := ObjectProperty.homMk u
-  let y' : GeometricPoint (Spec (.of (Polynomial s.residueField))) :=
-    GeometricPoint.ofPoint _ (Classical.arbitrary _)
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (x := z) (x' := y'.map u)
+  let y' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial s.residueField))) :=
+    AlgebraicGeometry.GeometricPoint.ofPoint _ (Classical.arbitrary _)
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso (x := z) (x' := y'.map u)
   let eB := representationLAdicSheafBasePointIso B X t hρ₀
-  let e₁ := (SmallEtale.sheafEquiv B X.obj X.property
+  let e₁ := (sheafEquiv B X.obj X.property
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (0 + 1))))).functor.mapIso
     { hom := eB.hom.app 0
       inv := eB.inv.app 0
       hom_inv_id := congrArg (fun φ => LAdicSheaf.Hom.app φ 0) eB.hom_inv_id
       inv_hom_id := congrArg (fun φ => LAdicSheaf.Hom.app φ 0) eB.inv_hom_id }
-  let ρt := ρ₀.comp (etaleFundamentalGroupBasePointHom t).toMonoidHom
-  have hρt : Continuous ρt := hρ₀.comp (etaleFundamentalGroupBasePointHom t).continuous
+  let ρt := ρ₀.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom
+  have hρt : Continuous ρt := hρ₀.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).continuous
   obtain ⟨e₂⟩ := nonempty_etaleModuleInverseImage_lisseEtaleSheaf_iso B uB y' (ZMod (ℓ ^ (0 + 1)))
     (levelModule.{u + 1, u + 1} ρt hρt (0 + 1))
-  let τ := ρt.comp (etaleFundamentalGroupMap u y').toMonoidHom
-  have hτ : Continuous τ := hρt.comp (etaleFundamentalGroupMap u y').continuous
+  let τ := ρt.comp (AlgebraicGeometry.etaleFundamentalGroupMap u y').toMonoidHom
+  have hτ : Continuous τ := hρt.comp (AlgebraicGeometry.etaleFundamentalGroupMap u y').continuous
   let e₃ : (finiteTypeContinuousModuleRes (ZMod (ℓ ^ (0 + 1)))
-      (etaleFundamentalGroupMap uB.hom y')).obj (levelModule.{u + 1, u + 1} ρt hρt (0 + 1)) ≅
+      (AlgebraicGeometry.etaleFundamentalGroupMap uB.hom y')).obj (levelModule.{u + 1, u + 1} ρt hρt (0 + 1)) ≅
       levelModule.{u + 1, u + 1} τ hτ (0 + 1) :=
     finiteTypeContinuousModuleIsoOfLinearEquiv (ZMod (ℓ ^ (0 + 1))) (LinearEquiv.refl _ _)
       fun σ v => rfl
@@ -187,8 +187,8 @@ theorem isZero_homology_one_derivedLowerShriek_lisseEtaleSheaf_laumonFamilyPr₁
       ((DerivedCategory.Plus.homologyFunctor _ 1).mapIso
         ((derivedLowerShriek.{u, 0} _ (jg₁.baseChange sq) (ZMod (ℓ ^ (0 + 1)))).mapIso eK))
   have h1 := etaleFundamentalGroupMap_laumonFamilyPr₁_fibre_eq_one k' φ y' t γ
-  change (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (ρ₀ (etaleFundamentalGroupBasePointHom t
-    (etaleFundamentalGroupMap u y' γ))).val = _
+  change (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (ρ₀ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t
+    (AlgebraicGeometry.etaleFundamentalGroupMap u y' γ))).val = _
   rw [hρ₀N _ h1, torsorCover_character_laumonFamily_fibre φ hφ (C h * Polynomial.X)
     (C (φ h) * Polynomial.X) hg y' t p₀ q γ]
 
@@ -213,10 +213,10 @@ restriction of scalars to `ℤ_ℓ`, and on the kernel of `pr₁_*` the rational
 public theorem laumonFamilyFirstProjectionVanishingInput' :
     LaumonFamilyFirstProjectionVanishingInput'.{u} := by
   intro B ℓ _ _ _ _ k' _ _ hℓ hS hL E _ _ _ d b ψ' hψ' n₀ c hh z p₀ m σ₁ hσ₁ jg₁
-  have : IsNoetherian (specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   let X := specObject (Polynomial (Polynomial k')) B hS
-  have := compactSpace_etaleFundamentalGroup X.obj z
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj z
   let ρ := restrictScalarsRep b (laumonFamilyRep k' ψ' n₀ c z p₀ σ₁)
   have hρ : Continuous ρ := continuous_restrictScalarsRep_laumonFamilyRep k' b ψ' n₀ c z p₀ σ₁ hσ₁
   let ρ₀ := integralModel ρ hρ
@@ -235,17 +235,17 @@ public theorem laumonFamilyFirstProjectionVanishingInput' :
     rw [← Finset.sum_mul, ← Finset.mul_sum, ← map_sum,
       show ∑ a : k', ψ' (-a) = 0 from (Fintype.sum_equiv (Equiv.neg k') _ ψ' fun _ => rfl).trans
         (AddChar.sum_eq_zero_of_ne_one hψ'), map_zero, Matrix.mul_zero, Matrix.zero_mul]
-  have hρ₀N : ∀ δ, etaleFundamentalGroupMap (laumonFamilyPr₁ k') z δ = 1 →
+  have hρ₀N : ∀ δ, AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z δ = 1 →
       (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (ρ₀ δ).val =
         N (Multiplicative.toAdd ((torsorCover k' (Polynomial (Polynomial k'))
           (laumonKernel k' n₀ c)).character z p₀ δ)) := by
     intro δ hδ
-    have hσ : (σ₁.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom) δ = 1 :=
+    have hσ : (σ₁.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom) δ = 1 :=
       (congrArg σ₁ hδ).trans (map_one σ₁)
     refine (congrArg Units.val (map_integralModel ρ hρ δ)).trans ?_
     rw [Units.val_mul, Units.val_mul, restrictScalarsRep_val]
     change (P⁻¹ : GL (Fin (m * d)) ℚ_[ℓ]).val * restrictScalarsMatrix b
-      ((characterTwist (σ₁.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
+      ((characterTwist (σ₁.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
         (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
           (laumonKernel k' n₀ c) ψ' z p₀) δ).val) * P.val = _
     rw [characterTwist_val, hσ, Units.val_one, Matrix.smul_one_eq_diagonal, ← Matrix.scalar_apply,

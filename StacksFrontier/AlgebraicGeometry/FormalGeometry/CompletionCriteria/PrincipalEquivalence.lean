@@ -222,7 +222,7 @@ theorem finite_openCohomology_of_hasFiniteFreeStalks
     Module.Finite S.A ((openCohomologyFunctor S p).obj (systemObj S F 0)) := by
   classical
   have hfI : f ∈ S.I := by rw [hI]; exact Ideal.mem_span_singleton_self f
-  have hcoh : _root_.SheafOfModules.IsCoherent
+  have hcoh : Root.SheafOfModules.IsCoherent
       (R := (Stacks.LocalCohomology.complementZeroLocus S.A S.a : Scheme).ringCatSheaf)
       (systemObj S F 0) := F.property.1 0
   -- a finite model of `F₁`, by clause (1) of Stacks 0BK0

@@ -306,7 +306,7 @@ the two module structures on a stalk that the route note calls missing is not on
 public theorem supportDim_le_zero_of_isSerreOneOffVanishing {A : Type u} [CommRing A]
     [IsNoetherianRing A] (I a : Ideal A) (hle : I ≤ a)
     {M : Type u} [AddCommGroup M] [Module A M] [Module.Finite A M]
-    {F : (complementZeroLocus A a : Scheme).Modules} (hFc : F.IsCoherent)
+    {F : (complementZeroLocus A a : Scheme).Modules} (hFc : (Root.SheafOfModules.IsCoherent F))
     (e : F ≅ (complementTilde A a (ModuleCat.of A M) :
       (complementZeroLocus A a : Scheme).Modules))
     (hS : IsSerreOneOffVanishing A I a F)
@@ -318,7 +318,7 @@ public theorem supportDim_le_zero_of_isSerreOneOffVanishing {A : Type u} [CommRi
     AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (complementZeroLocus A a).ι
   have _ : IsLocallyNoetherian (opensOffVanishing A I a).toScheme :=
     AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (opensOffVanishing A I a).ι
-  have _ : ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj F).IsCoherent :=
+  have _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj F)) :=
     isCoherent_restrict_of_isOpenImmersion (opensOffVanishing A I a).ι F
   have hNo := (AlgebraicGeometry.hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one
     (opensOffVanishing A I a).toScheme _).2 hS
@@ -369,7 +369,7 @@ argument: `V(𝔞) ∩ V(I)` is empty for `𝔞 = A`, and `IsGreatest` of the em
 public theorem exists_ideal_isIso_homology_zero_completionUnit_of_serreOne
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I a : Ideal A)
     {M : Type u} [AddCommGroup M] [Module A M] [Module.Finite A M]
-    {F : (complementZeroLocus A a : Scheme).Modules} (hFc : F.IsCoherent)
+    {F : (complementZeroLocus A a : Scheme).Modules} (hFc : (Root.SheafOfModules.IsCoherent F))
     (e : F ≅ (complementTilde A a (ModuleCat.of A M) :
       (complementZeroLocus A a : Scheme).Modules))
     (hIa : I ≤ a) (hFSH : FormalSectionsHypotheses A I a F)

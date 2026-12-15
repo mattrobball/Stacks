@@ -67,8 +67,8 @@ category is the degreewise action of the composite.** It is the unbounded compar
 `Stacks.DerivedFunctor.mapDerivedCategoryCompIso`, pulled back along the fully faithful
 inclusion of the bounded below subcategory. -/
 def mapDerivedCategoryPlusCompIso :
-    F.mapDerivedCategoryPlus ⋙ G.mapDerivedCategoryPlus ≅
-      (F ⋙ G).mapDerivedCategoryPlus :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus F) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus G) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (F ⋙ G)) :=
   (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
     (Functor.isoWhiskerLeft DerivedCategory.Plus.ι (mapDerivedCategoryCompIso F G))
 
@@ -88,7 +88,7 @@ theorem ι_map_mapDerivedCategoryPlusCompIso_hom_app (K : DerivedCategory.Plus A
 below derived category.** -/
 theorem derivedHomologyIso_comp_hom_app_plus (n : ℤ) (K : DerivedCategory.Plus A) :
     (derivedHomologyIso G n).hom.app
-          (DerivedCategory.Plus.ι.obj (F.mapDerivedCategoryPlus.obj K)) ≫
+          (DerivedCategory.Plus.ι.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus F).obj K)) ≫
         G.map ((derivedHomologyIso F n).hom.app (DerivedCategory.Plus.ι.obj K)) =
       (DerivedCategory.Plus.homologyFunctor C n).map
           ((mapDerivedCategoryPlusCompIso F G).hom.app K) ≫

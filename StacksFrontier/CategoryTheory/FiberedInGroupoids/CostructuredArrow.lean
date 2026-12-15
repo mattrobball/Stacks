@@ -25,13 +25,15 @@ is how the source phrases the corresponding statement for a presheaf.
   costructured arrows of `F` over `T` to `C` is fibred in groupoids.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- The projection `CostructuredArrow F T ⥤ C` is fibred in groupoids.
 
@@ -41,20 +43,21 @@ A morphism `f : V ⟶ x.left` of `C` lifts to the costructured arrow `Costructur
 and it is the unique fill-in because a morphism of costructured arrows is determined by its
 component in `C`. -/
 theorem Functor.IsFiberedInGroupoids.costructuredArrow_proj (F : C ⥤ D) (T : D) :
-    (CostructuredArrow.proj F T).IsFiberedInGroupoids := by
+    (IsFiberedInGroupoids (CategoryTheory.CostructuredArrow.proj F T)) := by
   constructor
   · intro V W f x hx
-    exact ⟨CostructuredArrow.mk (F.map (f ≫ eqToHom hx.symm) ≫ x.hom),
-      CostructuredArrow.homMk' x (f ≫ eqToHom hx.symm),
-      IsHomLift.of_fac' (CostructuredArrow.proj F T) f _ rfl hx (by simp)⟩
+    exact ⟨CategoryTheory.CostructuredArrow.mk (F.map (f ≫ CategoryTheory.eqToHom hx.symm) ≫ x.hom),
+      CategoryTheory.CostructuredArrow.homMk' x (f ≫ CategoryTheory.eqToHom hx.symm),
+      CategoryTheory.IsHomLift.of_fac' (CategoryTheory.CostructuredArrow.proj F T) f _ rfl hx (by simp)⟩
   · intro x y z φ ψ g hg
-    simp only [CostructuredArrow.proj_map] at hg
+    simp only [CategoryTheory.CostructuredArrow.proj_map] at hg
     have hw : F.map g ≫ y.hom = z.hom := by
-      rw [← CostructuredArrow.w φ, ← Category.assoc, ← F.map_comp, hg, CostructuredArrow.w ψ]
-    refine ⟨CostructuredArrow.homMk g hw, ⟨by simp, CostructuredArrow.hom_ext _ _ (by simpa)⟩,
-      fun χ hχ ↦ CostructuredArrow.hom_ext _ _ ?_⟩
+      rw [← CategoryTheory.CostructuredArrow.w φ, ← CategoryTheory.Category.assoc, ← F.map_comp, hg, CategoryTheory.CostructuredArrow.w ψ]
+    refine ⟨CategoryTheory.CostructuredArrow.homMk g hw, ⟨by simp, CategoryTheory.CostructuredArrow.hom_ext _ _ (by simpa)⟩,
+      fun χ hχ ↦ CategoryTheory.CostructuredArrow.hom_ext _ _ ?_⟩
     simpa using hχ.1
 
 end CategoryTheory
 
 end
+end Stacks

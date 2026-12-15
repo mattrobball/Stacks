@@ -37,9 +37,10 @@ All names are in the namespace `CategoryTheory.SimplicialSemiRepresentable`.
 * [Stacks Project, Tag 0D9D](https://stacks.math.columbia.edu/tag/0D9D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -104,3 +105,4 @@ theorem faithful_situationTotalInverseImage :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

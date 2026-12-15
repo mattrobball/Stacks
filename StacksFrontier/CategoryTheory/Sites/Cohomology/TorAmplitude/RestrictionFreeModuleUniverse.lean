@@ -93,26 +93,26 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct.FreeModuleUniverse
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, v, max v w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, max v w}}
   [HasSheafify X.J AddCommGrpCat.{max v w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max v w}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{max v w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{max v w}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max v w} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max v w} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max u v, v, max v w} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max u v, v, max v w} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max v w, max v w, max v w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max v w, max v w, max v w}
       X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, max v w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max v w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [∀ U : X.C,
@@ -121,7 +121,7 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max v w, max v w, max
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max u v, v, max v w, max v w, max v w}
       (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max u v, v, max v w} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max u v, v, max v w} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -145,11 +145,11 @@ the two tags it is assembled from, 08G1 and 0E8J, are registered where they are 
 theorem hasTorAmplitude_derivedRestriction
     (T : DerivedTensorProduct.{u, v, max v w, d} X) (U : X.C)
     (T' : DerivedTensorProduct.{max u v, v, max v w, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, v, max v w, d} X) (a b : ℤ) (hab : a ≤ b)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max v w, d} X) (a b : ℤ) (hab : a ≤ b)
     (hamp : HasTorAmplitude T E a b) :
-    HasTorAmplitude T' ((RingedSite.derivedRestriction.{u, v, max v w, d} X U).obj E) a b := by
+    HasTorAmplitude T' ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, v, max v w, d} X U).obj E) a b := by
   obtain ⟨K, hflat, hzero, ⟨e⟩⟩ := exists_flatRepresentative_of_hasTorAmplitude T E a b hab hamp
-  let KU : CochainComplex (RingedSite.Modules.{max u v, v, max v w} (X.over U)) ℤ :=
+  let KU : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max u v, v, max v w} (X.over U)) ℤ :=
     X.restrictComplex K U
   let F := SheafOfModules.overFunctor.{max v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
   refine hasTorAmplitude_of_flatRepresentative T' _ a b KU (fun i => ?_) (fun i hi => ?_) ?_
@@ -164,9 +164,9 @@ be taken nonempty by `hasFiniteTorDimension_iff`. -/
 theorem hasFiniteTorDimension_derivedRestriction
     (T : DerivedTensorProduct.{u, v, max v w, d} X) (U : X.C)
     (T' : DerivedTensorProduct.{max u v, v, max v w, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, v, max v w, d} X) (h : HasFiniteTorDimension T E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max v w, d} X) (h : HasFiniteTorDimension T E) :
     HasFiniteTorDimension T'
-      ((RingedSite.derivedRestriction.{u, v, max v w, d} X U).obj E) := by
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, v, max v w, d} X U).obj E) := by
   obtain ⟨a, b, hab, hamp⟩ := (hasFiniteTorDimension_iff T E).1 h
   exact ⟨a, b, hasTorAmplitude_derivedRestriction T U T' E a b hab hamp⟩
 
@@ -180,7 +180,7 @@ site of Stacks 03TR, a `RingedSite.{u + 1, u, max (u + 1) w r}`. -/
 theorem locallyHasFiniteTorDimension_of_hasFiniteTorDimension
     (T : DerivedTensorProduct.{u, v, max v w, d} X)
     (T' : ∀ U : X.C, DerivedTensorProduct.{max u v, v, max v w, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, v, max v w, d} X) (h : HasFiniteTorDimension T E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max v w, d} X) (h : HasFiniteTorDimension T E) :
     LocallyHasFiniteTorDimension T' E :=
   locallyHasFiniteTorDimension_of_forall T' E fun V =>
     hasFiniteTorDimension_derivedRestriction T V (T' V) E h
@@ -200,20 +200,20 @@ modules to lie in the universe of the morphisms, can be instantiated there. This
 establish `LocallyHasFiniteTorDimension` on that site. The universes have to be named: the
 module universe `max (u + 1) w r` has to be presented as a `max` over the morphism universe `u`,
 and unification will not guess the decomposition. -/
-example (Y : RingedSite.{u + 1, u, max (u + 1) w r})
+example (Y : AlgebraicGeometry.RingedSite.{u + 1, u, max (u + 1) w r})
     [HasSheafify Y.J AddCommGrpCat.{max (u + 1) w r}]
     [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) w r}]
     [∀ U : Y.C, HasSheafify (Y.J.over U) AddCommGrpCat.{max (u + 1) w r}]
     [∀ U : Y.C, (Y.J.over U).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) w r}]
-    [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) w r} Y)]
+    [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) w r} Y)]
     [∀ U : Y.C,
-      HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) w r} (Y.over U))]
+      HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) w r} (Y.over U))]
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) w r, max (u + 1) w r,
         max (u + 1) w r} Y.O).Additive]
     [∀ M,
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) w r, max (u + 1) w r,
         max (u + 1) w r} Y.O).obj M).Additive]
-    [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) w r} Y) ℤ),
+    [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) w r} Y) ℤ),
       HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
         (ComplexShape.up ℤ)]
     [∀ U : Y.C,
@@ -223,12 +223,12 @@ example (Y : RingedSite.{u + 1, u, max (u + 1) w r})
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) w r, max (u + 1) w r,
         max (u + 1) w r} (Y.over U).O).obj M).Additive]
     [∀ (U : Y.C) (K L : CochainComplex
-        (RingedSite.Modules.{u + 1, u, max (u + 1) w r} (Y.over U)) ℤ),
+        (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) w r} (Y.over U)) ℤ),
       HomologicalComplex.HasMapBifunctor K L
         (Stacks.SheafOfModules.Tensor.sheafTensor (Y.over U).O) (ComplexShape.up ℤ)]
     (T : DerivedTensorProduct.{u + 1, u, max (u + 1) w r, d} Y)
     (T' : ∀ U : Y.C, DerivedTensorProduct.{u + 1, u, max (u + 1) w r, d} (Y.over U))
-    (E : RingedSite.DerivedModules.{u + 1, u, max (u + 1) w r, d} Y)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, max (u + 1) w r, d} Y)
     (h : HasFiniteTorDimension T E) :
     LocallyHasFiniteTorDimension T' E :=
   locallyHasFiniteTorDimension_of_hasFiniteTorDimension.{u + 1, u, max (u + 1) w r, d} T T' E h

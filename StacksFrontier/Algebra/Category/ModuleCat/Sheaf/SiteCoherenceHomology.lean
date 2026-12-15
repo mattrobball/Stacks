@@ -42,8 +42,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 coherent, then `M` is the cokernel of the endomorphism `𝟙 N - r ≫ i` of `N`, the cokernel of a
 morphism of coherent sheaves of modules being coherent. -/
 theorem isCoherentOnSite_of_comp_eq_id {M N : _root_.SheafOfModules.{w} R} (i : M ⟶ N) (r : N ⟶ M)
-    (hir : i ≫ r = 𝟙 M) (hN : _root_.SheafOfModules.IsCoherentOnSite N) :
-    _root_.SheafOfModules.IsCoherentOnSite M := by
+    (hir : i ≫ r = 𝟙 M) (hN : IsCoherentOnSite N) :
+    IsCoherentOnSite M := by
   let φ : N ⟶ N := 𝟙 N - r ≫ i
   have hφ : φ ≫ r = 0 := by simp [φ, hir]
   let e : cokernel φ ≅ M :=
@@ -61,7 +61,7 @@ theorem isCoherentOnSite_of_comp_eq_id {M N : _root_.SheafOfModules.{w} R} (i : 
 /-- Coherence is a property of objects closed under isomorphisms. -/
 instance isClosedUnderIsomorphisms_isCoherentOnSite :
     ObjectProperty.IsClosedUnderIsomorphisms
-      (fun M : _root_.SheafOfModules.{w} R => _root_.SheafOfModules.IsCoherentOnSite M) where
+      (fun M : _root_.SheafOfModules.{w} R => IsCoherentOnSite M) where
   of_iso e h := isCoherentOnSite_of_iso e h
 
 variable [HasWeakSheafify J AddCommGrpCat.{w}]
@@ -69,7 +69,7 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 /-- **Coherence is closed under finite coproducts.** -/
 instance isClosedUnderFiniteCoproducts_isCoherentOnSite :
     ObjectProperty.IsClosedUnderFiniteCoproducts
-      (fun M : _root_.SheafOfModules.{w} R => _root_.SheafOfModules.IsCoherentOnSite M) where
+      (fun M : _root_.SheafOfModules.{w} R => IsCoherentOnSite M) where
   isClosedUnderColimitsOfShape I _ := by
     refine ⟨fun X ⟨h⟩ => ?_⟩
     have : HasColimitsOfShape (Discrete I) (PresheafOfModules.{w} R.obj) :=

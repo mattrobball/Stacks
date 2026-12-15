@@ -80,17 +80,19 @@ exactly for the openness of `g'`.
 * [Stacks Project, Tag 06M4](https://stacks.math.columbia.edu/tag/06M4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Hypothesis (4) of Stacks 06M3 at `P =` flat and `R =` flat and locally of finite
 presentation.** For a cartesian square of algebraic spaces over `S` whose base morphism `g` is
@@ -137,7 +139,7 @@ theorem maximalFlatOpen_eq_preimage_of_isPullback {X' X Y' Y : (BigFppfOver B S 
     rw [← Set.image_univ, ← Set.image_univ (f := pointsMap B S hS
         (maximalFlatOpen B S hS f).toFunctor (maximalFlatOpen B S hS f).ι),
       preimage_image_pointsMap_of_isPullback B S hS
-        (Subfunctor.isPullback_preimage g' (maximalFlatOpen B S hS f)) Set.univ,
+        (CategoryTheory.Subfunctor.isPullback_preimage g' (maximalFlatOpen B S hS f)) Set.univ,
       Set.preimage_univ, Set.image_univ]
   have key : (⟨maximalFlatOpen B S hS f', isOpenSubspace_maximalFlatOpen B S hS hX' hY' f'⟩ :
       {V : Subfunctor X' // IsOpenSubspace B S hS V}) =
@@ -160,10 +162,11 @@ theorem isGreatest_maximalFlatOpen {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06M4.** Lemma 06M3 applies to `P =` flat, `Q =` empty and `R =` flat and locally
 of finite presentation, but the largest open subspace on which a morphism of algebraic spaces
@@ -208,7 +211,7 @@ theorem localSourceLemmaHypotheses_flat_and_maximalFlatOpen_ne_flatLocus :
       Set.range (Space.pointsMap B S hS (Space.maximalFlatOpen B S hS f).toFunctor
           (Space.maximalFlatOpen B S hS f).ι) =
         interior {x : Space.points B S hS X | Space.IsFlatAt B S hS f x}) ∧
-    ∃ (B' : BigFppfSite.{u}) (S' : Scheme.{u}) (hS' : B'.Contains S')
+    ∃ (B' : BigFppfSite.{u}) (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B'.Contains S')
       (X Y : (BigFppfOver B' S' hS')ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B' S' hS' X)
       (_ : IsAlgebraicSpace B' S' hS' Y) (f : X ⟶ Y),
       Set.range (Space.pointsMap B' S' hS' (Space.maximalFlatOpen B' S' hS' f).toFunctor
@@ -246,3 +249,4 @@ theorem localSourceLemmaHypotheses_flat_and_maximalFlatOpen_ne_flatLocus :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

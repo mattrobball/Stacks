@@ -57,7 +57,9 @@ elements of `A⟨T⟩` has square zero, so its higher divided powers vanish.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v
 
@@ -736,3 +738,4 @@ public theorem evenVariableDividedPowerStructure_unique
 end Structure
 
 end DividedPowers.TateResolution
+end Stacks

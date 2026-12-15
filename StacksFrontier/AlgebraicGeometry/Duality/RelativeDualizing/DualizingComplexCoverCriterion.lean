@@ -65,7 +65,7 @@ an instance hypothesis rather than a derived side condition, matching
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.CoherentTFAE
-open StacksDraft.PseudoCoherence (localizationAwayFunctorAux)
+open _root_.Stacks.StacksDraft.PseudoCoherence (localizationAwayFunctorAux)
 
 universe u w
 
@@ -77,7 +77,7 @@ variable {X : Scheme.{u}}
 
 /-- The inclusion of an affine open `V` into an affine open `U` containing it is, read on
 spectra, the spectrum of the restriction map on sections. -/
-theorem homOfLE_isoSpec_hom {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+theorem _root_.Stacks.AlgebraicGeometry.IsAffineOpen.homOfLE_isoSpec_hom {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (hle : V ≤ U) :
     X.homOfLE hle ≫ hU.isoSpec.hom =
       hV.isoSpec.hom ≫ Spec.map (X.presheaf.map (homOfLE hle).op) := by
@@ -90,7 +90,7 @@ theorem homOfLE_isoSpec_hom {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffine
   rw [← Iso.eq_comp_inv, Category.assoc, h2, Iso.hom_inv_id_assoc]
 
 /-- Restricting along `U ≅ Spec Γ(X, U)` and then along its inverse is the identity. -/
-def restrictIsoSpecCompIso {U : X.Opens} (hU : IsAffineOpen U) :
+def _root_.Stacks.AlgebraicGeometry.IsAffineOpen.restrictIsoSpecCompIso {U : X.Opens} (hU : IsAffineOpen U) :
     Scheme.Modules.restrictFunctor hU.isoSpec.hom ⋙
         Scheme.Modules.restrictFunctor hU.isoSpec.inv ≅
       𝟭 (Spec Γ(X, U)).Modules :=
@@ -99,7 +99,7 @@ def restrictIsoSpecCompIso {U : X.Opens} (hU : IsAffineOpen U) :
     Scheme.Modules.restrictFunctorId
 
 /-- Restricting along the inverse of `U ≅ Spec Γ(X, U)` and then along it is the identity. -/
-def restrictIsoSpecInvCompIso {U : X.Opens} (hU : IsAffineOpen U) :
+def _root_.Stacks.AlgebraicGeometry.IsAffineOpen.restrictIsoSpecInvCompIso {U : X.Opens} (hU : IsAffineOpen U) :
     Scheme.Modules.restrictFunctor hU.isoSpec.inv ⋙
         Scheme.Modules.restrictFunctor hU.isoSpec.hom ≅
       𝟭 U.toScheme.Modules :=
@@ -125,7 +125,7 @@ def tildeIsoSpecRestrictIso {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffine
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
       ((Scheme.Modules.restrictFunctorComp (X.homOfLE hle) hU.isoSpec.hom).symm ≪≫
-        Scheme.Modules.restrictFunctorCongr (hU.homOfLE_isoSpec_hom hV hle) ≪≫
+        Scheme.Modules.restrictFunctorCongr ((AlgebraicGeometry.IsAffineOpen.homOfLE_isoSpec_hom hU hV hle)) ≪≫
         Scheme.Modules.restrictFunctorComp hV.isoSpec.hom
           (Spec.map (X.presheaf.map (homOfLE hle).op))) ≪≫
     (Functor.associator _ _ _).symm ≪≫
@@ -144,9 +144,9 @@ def tildeIsoSpecRestrictDerivedIso {U V : X.Opens} (hU : IsAffineOpen U) (hV : I
           (X.presheaf.map (homOfLE hle).op).hom).mapDerivedCategory ⋙
         (tilde.functor Γ(X, V) ⋙
           Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-    Functor.mapDerivedCategoryCongr (tildeIsoSpecRestrictIso hU hV hle) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCongr (tildeIsoSpecRestrictIso hU hV hle) ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
 
 /-- One further restriction along the inverse of `U ≅ Spec Γ(X, U)` cancels the transport in the
 functor presenting a dualizing model, leaving derived sheafification. -/
@@ -155,9 +155,9 @@ def tildeIsoSpecCancelIso {U : X.Opens} (hU : IsAffineOpen U) :
           Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory ⋙
         (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ≅
       (tilde.functor Γ(X, U)).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-    Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ hU.restrictIsoSpecCompIso ≪≫ Functor.rightUnitor _)
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
+      Functor.isoWhiskerLeft _ (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecCompIso hU) ≪≫ Functor.rightUnitor _)
 
 end Stacks.AffineTilde
 
@@ -245,7 +245,7 @@ theorem nonempty_iso_extendScalars_basicOpen {K : DerivedCategory X.Modules} (V 
   let eres : (Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory ⋙
       (Scheme.Modules.restrictFunctor (X.homOfLE (X.basicOpen_le f))).mapDerivedCategory ≅
       (Scheme.Modules.restrictFunctor (X.basicOpen f).ι).mapDerivedCategory :=
-    Functor.mapDerivedCategoryCompIsoOfCompIso
+    CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       ((Scheme.Modules.restrictFunctorComp (X.homOfLE (X.basicOpen_le f)) V.val.ι).symm ≪≫
         Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι (X.basicOpen_le f)))
   exact ⟨(eres.app K).symm ≪≫
@@ -332,11 +332,11 @@ theorem exists_nonempty_iso_tilde_of_isQuasicoherent {K : DerivedCategory X.Modu
   let ecancel : (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ⋙
       (Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory ≅
       𝟭 (DerivedCategory U.toScheme.Modules) :=
-    Functor.mapDerivedCategoryCompIsoOfCompIso hU.restrictIsoSpecInvCompIso ≪≫
-      Functor.mapDerivedCategoryId _
+    CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecInvCompIso hU) ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryId _
   exact ⟨ω, ⟨(ecancel.app _).symm ≪≫
     (Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.mapIso e.symm ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app ω⟩⟩
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app ω⟩⟩
 
 omit [IsLocallyNoetherian X] [HasDerivedCategory.{w} X.Modules] in
 /-- **Two presenting objects over the same affine open are isomorphic.** Derived sheafification

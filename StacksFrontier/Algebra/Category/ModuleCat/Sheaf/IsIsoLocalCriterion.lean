@@ -71,6 +71,7 @@ the stalk of a presheaf of modules is stated only at that combination, so
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Topology TopologicalSpace
@@ -78,6 +79,7 @@ open CategoryTheory CategoryTheory.Limits Opposite Topology TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {Y : TopCat.{u}}
   {O : CategoryTheory.Sheaf (Opens.grothendieckTopology Y) RingCat.{u}}
@@ -207,3 +209,4 @@ theorem isIso_of_bijective_app_of_iSup_eq_top {ι : Type*} (U : ι → Opens Y)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

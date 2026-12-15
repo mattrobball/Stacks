@@ -47,15 +47,17 @@ source.  Stacks 03WF is the definition of affineness being used, which
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space affine over a scheme is a scheme.**  If `F` is an algebraic space over
 `S` and `π : F ⟶ T` is an affine morphism to a representable presheaf, then `F` is isomorphic to
@@ -88,3 +90,4 @@ theorem isAffineHom_representing_over_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

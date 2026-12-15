@@ -293,13 +293,13 @@ theorem subsingleton_of_isEmpty (hBa : W.KunnethIsomorphism) (hCa : W.CycleClass
   set e : W.H Q := idempotentLeft (W := W) hcQ
   have he1 := pull_idempotentLeft_left hBa hCa hCc hCd hcQ
   have he2 := pull_idempotentLeft_right hCa hcQ
-  have : IsEmpty (prod E Q).obj.left :=
+  have : IsEmpty (WeilCohomology.SmoothProjectiveScheme.prod E Q).obj.left :=
     Function.isEmpty (fst E Q).hom.left.base
   -- the projection `E × Q ⟶ E` is an isomorphism
-  have hφ : homOfIsEmpty E (prod E Q) ≫ fst E Q = 𝟙 E := hom_ext_of_isEmpty _ _
-  have hφ' : fst E Q ≫ homOfIsEmpty E (prod E Q) = 𝟙 (prod E Q) := hom_ext_of_isEmpty _ _
+  have hφ : homOfIsEmpty E (WeilCohomology.SmoothProjectiveScheme.prod E Q) ≫ fst E Q = 𝟙 E := hom_ext_of_isEmpty _ _
+  have hφ' : fst E Q ≫ homOfIsEmpty E (WeilCohomology.SmoothProjectiveScheme.prod E Q) = 𝟙 (WeilCohomology.SmoothProjectiveScheme.prod E Q) := hom_ext_of_isEmpty _ _
   have hsurj : Function.Surjective (W.pull (fst E Q)) := fun y ↦
-    ⟨W.pull (homOfIsEmpty E (prod E Q)) y, by
+    ⟨W.pull (homOfIsEmpty E (WeilCohomology.SmoothProjectiveScheme.prod E Q)) y, by
       rw [← AlgHom.comp_apply, ← W.pull_comp, hφ', W.pull_id, AlgHom.id_apply]⟩
   obtain ⟨a, ha⟩ := hsurj (W.pull (snd E Q) e)
   have htensor : a ⊗ₜ[F] (1 : W.H Q) = (1 : W.H E) ⊗ₜ[F] e := by

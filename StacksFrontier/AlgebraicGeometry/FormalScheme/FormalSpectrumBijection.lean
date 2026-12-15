@@ -83,12 +83,14 @@ global sections is not even a function of the morphism alone.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -213,7 +215,7 @@ omit [TopologicalSpace A] [IsTopologicalRing A] [IsWeakIdealSystem A P] in
 /-- The component of the canonical map at a member `I` of the family, followed by the
 identification of `Γ(Spec (A/I), 𝒪)` with `A/I`, is the quotient map `A → A/I`. -/
 theorem spfGammaComponentHomOn_comp_ΓSpecIso_hom (I : SpfIndex A P) :
-    spfGammaComponentHomOn A I ≫ (Scheme.ΓSpecIso (spfQuotientOn A I)).hom
+    spfGammaComponentHomOn A I ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom
       = CommRingCat.ofHom (Ideal.Quotient.mk I.val) := by
   rw [spfGammaComponentHomOn, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
@@ -223,7 +225,7 @@ identification of `Γ(Spec (A/I), 𝒪)` with `A/I`, is the quotient map `A → 
 
 The ideals-of-definition case of `spfGammaComponentHomOn_comp_ΓSpecIso_hom`. -/
 theorem spfGammaComponentHom_comp_ΓSpecIso_hom (I : IdealsOfDefinition A) :
-    spfGammaComponentHom A I ≫ (Scheme.ΓSpecIso (spfQuotient A I)).hom
+    spfGammaComponentHom A I ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotient A I)).hom
       = CommRingCat.ofHom (Ideal.Quotient.mk I.val) :=
   spfGammaComponentHomOn_comp_ΓSpecIso_hom (A := A) (P := IsIdealOfDefinition) (I := I)
 
@@ -242,7 +244,7 @@ theorem injective_spfGammaHomOn [T2Space A] (h : IsFundamentalIdealSystem A P) :
   intro a b hab
   refine sub_eq_zero.mp (h.eq_zero_of_forall_mem fun I hI => ?_)
   refine (Ideal.Quotient.mk_eq_mk_iff_sub_mem a b).mp ?_
-  have key : ∀ c : A, (Scheme.ΓSpecIso (spfQuotientOn A ⟨I, hI⟩)).hom.hom
+  have key : ∀ c : A, (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A ⟨I, hI⟩)).hom.hom
       (((spfProjectionOn A ⟨I, hI⟩).app (op ⊤)).val ((spfGammaHomOn A P).val c))
       = Ideal.Quotient.mk I c := by
     intro c
@@ -290,13 +292,13 @@ is `A → B → B/J`. -/
 theorem spfGammaComponentHom_comp_appTop (J : IdealsOfDefinition B) (I : IdealsOfDefinition A)
     (hI : I.val ≤ Ideal.comap φ J.val) :
     spfGammaComponentHom A I
-        ≫ Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI)))
+        ≫ AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI)))
       = CommRingCat.ofHom φ ≫ spfGammaComponentHom B J := by
-  have key : (Scheme.ΓSpecIso (spfQuotientOn A I)).inv
-        ≫ Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI)))
+  have key : (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).inv
+        ≫ AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI)))
       = CommRingCat.ofHom (Ideal.quotientMap J.val φ hI)
-        ≫ (Scheme.ΓSpecIso (spfQuotientOn B J)).inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc,
+        ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn B J)).inv := by
+    rw [Iso.inv_comp_eq, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
   have hmk : CommRingCat.ofHom (Ideal.Quotient.mk I.val)
         ≫ CommRingCat.ofHom (Ideal.quotientMap J.val φ hI)
@@ -426,19 +428,19 @@ theorem isUnit_germ_spfGammaComponentHomOn_iff (I : SpfIndex A P) (x : spfSpace 
       ↔ a ∉ x.val.asIdeal := by
   obtain ⟨q, rfl⟩ := surjective_spfOfQuotientOn A I x
   set s : (spfComponentOn A I).obj (op ⊤) := (spfGammaComponentHomOn A I).hom a
-  have hpush : IsLocalHom ((Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
+  have hpush : IsLocalHom ((AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
       (spfOfQuotientOn A I) q).hom := inferInstance
-  have hgerm : ((Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
+  have hgerm : ((AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
         (spfOfQuotientOn A I) q)
         ((spfComponentOn A I).germ ⊤ (spfOfQuotientOn A I q) trivial s)
-      = (Spec (spfQuotientOn A I)).presheaf.germ ⊤ q trivial s :=
+      = (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.germ ⊤ q trivial s :=
     congrArg
-      (fun k : (spfComponentOn A I).obj (op ⊤) ⟶ (Spec (spfQuotientOn A I)).presheaf.stalk q => k s)
+      (fun k : (spfComponentOn A I).obj (op ⊤) ⟶ (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.stalk q => k s)
       (TopCat.Presheaf.stalkPushforward_germ CommRingCat.{u} (spfOfQuotientOn A I)
-        (Spec (spfQuotientOn A I)).presheaf ⊤ q trivial)
+        (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf ⊤ q trivial)
   refine (isUnit_iff_of_map_eq _ hgerm).trans ?_
-  rw [← Scheme.mem_basicOpen_top, basicOpen_eq_of_affine']
-  have hΓ : (Scheme.ΓSpecIso (spfQuotientOn A I)).hom s = Ideal.Quotient.mk I.val a :=
+  rw [← AlgebraicGeometry.Scheme.mem_basicOpen_top, AlgebraicGeometry.basicOpen_eq_of_affine']
+  have hΓ : (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).hom s = Ideal.Quotient.mk I.val a :=
     congrArg (fun k : CommRingCat.of A ⟶ spfQuotientOn A I => k.hom a)
       (spfGammaComponentHomOn_comp_ΓSpecIso_hom A I)
   rw [hΓ]
@@ -523,7 +525,7 @@ theorem notMem_base_asIdeal_iff_isUnit_germ_spfLTRSOn {X : LTRS.{u}} (g : X ⟶ 
   have hgerm : g.toHom.stalkMap y
         ((spfPresheafOn A P).germ ⊤ (g.toHom.base y) trivial ((spfGammaHomOn A P).val a))
       = X.presheaf.germ ⊤ y trivial ((ltrsGlobalSectionsMap g).val ((spfGammaHomOn A P).val a)) :=
-    PresheafedSpace.stalkMap_germ_apply g.toHom ⊤ y trivial ((spfGammaHomOn A P).val a)
+    AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply g.toHom ⊤ y trivial ((spfGammaHomOn A P).val a)
   rw [← isUnit_germ_spfGammaHomOn_iff A I₀ (g.toHom.base y) a]
   exact isUnit_iff_of_map_eq (g.toHom.stalkMap y).val hgerm
 
@@ -572,3 +574,4 @@ theorem base_eq_of_ltrsGlobalSectionsMap_eq {X : LTRS.{u}} {g h : X ⟶ spfLTRS 
 end
 
 end AlgebraicGeometry
+end Stacks

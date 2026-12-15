@@ -54,13 +54,13 @@ monomorphism. -/
 theorem mono_of_isThickening_of_unramified {R R' W W' : Scheme.{u}}
     {i : R ⟶ R'} {k : W ⟶ W'} {j : R ⟶ W} {j' : R' ⟶ W'}
     (hi : IsThickening i) (hk : IsThickening k) (hsq : j ≫ k = i ≫ j')
-    (hmono : Mono j) (hunr : Unramified j') : Mono j' := by
+    (hmono : Mono j) (hunr : AlgebraicGeometry.Unramified j') : Mono j' := by
   have := hmono
   have hui : UniversallyInjective j := inferInstance
   have hui' : UniversallyInjective j' :=
     (universallyInjective_left_iff_right hi hk (Arrow.homMk (u := j) (v := j') hsq)).mp hui
-  have htfae : (Unramified j' ∧ UniversallyInjective j') ↔ (Unramified j' ∧ Mono j') :=
-    (universallyInjective_unramified_tfae j').out 2 1
+  have htfae : (AlgebraicGeometry.Unramified j' ∧ UniversallyInjective j') ↔ (AlgebraicGeometry.Unramified j' ∧ Mono j') :=
+    (AlgebraicGeometry.universallyInjective_unramified_tfae j').out 2 1
   exact (htfae.mp ⟨hunr, hui'⟩).2
 
 /-- For a thickening `iU : U ⟶ U'` and a morphism `g : U' ⟶ T`, the induced morphism
@@ -84,12 +84,12 @@ theorem mono_pullbackLift_of_isThickening
     {p q : R ⟶ U} {p' q' : R' ⟶ U'}
     (hp : iR ≫ p' = p ≫ iU) (hq : iR ≫ q' = q ≫ iU)
     (h : p ≫ iU ≫ g = q ≫ iU ≫ g) (h' : p' ≫ g = q' ≫ g)
-    (hmono : Mono (pullback.lift p q h)) (hunr : Unramified p') :
+    (hmono : Mono (pullback.lift p q h)) (hunr : AlgebraicGeometry.Unramified p') :
     Mono (pullback.lift p' q' h') := by
   have hfst : pullback.lift p' q' h' ≫ pullback.fst g g = p' := pullback.lift_fst _ _ _
-  have : Unramified (pullback.lift p' q' h' ≫ pullback.fst g g) := by rwa [hfst]
+  have : AlgebraicGeometry.Unramified (pullback.lift p' q' h' ≫ pullback.fst g g) := by rwa [hfst]
   refine mono_of_isThickening_of_unramified hiR (isThickening_pullbackMapSelf hiU g) ?_ hmono
-    (unramified_of_comp _ (pullback.fst g g))
+    (AlgebraicGeometry.unramified_of_comp _ (pullback.fst g g))
   refine pullback.hom_ext ?_ ?_ <;>
     simp only [pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_snd, hp, hq,
       pullback.lift_fst_assoc, pullback.lift_snd_assoc]

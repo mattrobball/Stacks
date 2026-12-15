@@ -22,23 +22,26 @@ defining property of the lift; that it is a retraction needs
 because both sides then become the cartesian square's own commutation.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- If a monomorphism `m` is a factor of `f`, the second projection of the pullback of `m` along
 `f` is an isomorphism. -/
-theorem isIso_pullback_snd_of_factors_through_mono {C : Type*} [Category C] {A B D : C}
-    (m : A ⟶ D) (f : B ⟶ D) [Mono m] [HasPullback m f] (g : B ⟶ A) (hg : g ≫ m = f) :
-    IsIso (pullback.snd m f) := by
-  have hcond : g ≫ m = 𝟙 B ≫ f := by rw [hg, Category.id_comp]
-  refine ⟨pullback.lift g (𝟙 B) hcond, ?_, ?_⟩
-  · refine pullback.hom_ext ?_ ?_
-    · rw [Category.assoc, pullback.lift_fst, Category.id_comp, ← cancel_mono m,
-        Category.assoc, hg, pullback.condition]
-    · rw [Category.assoc, pullback.lift_snd, Category.comp_id, Category.id_comp]
-  · rw [pullback.lift_snd]
+theorem isIso_pullback_snd_of_factors_through_mono {C : Type*} [CategoryTheory.Category C] {A B D : C}
+    (m : A ⟶ D) (f : B ⟶ D) [CategoryTheory.Mono m] [CategoryTheory.Limits.HasPullback m f] (g : B ⟶ A) (hg : g ≫ m = f) :
+    CategoryTheory.IsIso (CategoryTheory.Limits.pullback.snd m f) := by
+  have hcond : g ≫ m = 𝟙 B ≫ f := by rw [hg, CategoryTheory.Category.id_comp]
+  refine ⟨CategoryTheory.Limits.pullback.lift g (𝟙 B) hcond, ?_, ?_⟩
+  · refine CategoryTheory.Limits.pullback.hom_ext ?_ ?_
+    · rw [CategoryTheory.Category.assoc, CategoryTheory.Limits.pullback.lift_fst, CategoryTheory.Category.id_comp, ← CategoryTheory.cancel_mono m,
+        CategoryTheory.Category.assoc, hg, CategoryTheory.Limits.pullback.condition]
+    · rw [CategoryTheory.Category.assoc, CategoryTheory.Limits.pullback.lift_snd, CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp]
+  · rw [CategoryTheory.Limits.pullback.lift_snd]
 
 end CategoryTheory.Limits
 
 end
+end Stacks

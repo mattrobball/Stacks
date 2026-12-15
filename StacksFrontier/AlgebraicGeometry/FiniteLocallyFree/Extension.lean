@@ -57,7 +57,7 @@ variable {X : Scheme.{u}}
 /-- **Restriction of a short complex of `𝒪_X`-modules to a smaller open**, as a short complex
 isomorphic to the one obtained by restricting twice.  The inclusion of the smaller open factors
 through the larger one, and restriction along a composite is the composite of the restrictions. -/
-def mapRestrictFunctorIsoOfLE (S : ShortComplex X.Modules) {U V : X.Opens} (hle : U ≤ V) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mapRestrictFunctorIsoOfLE (S : ShortComplex X.Modules) {U V : X.Opens} (hle : U ≤ V) :
     S.map (restrictFunctor U.ι) ≅
       (S.map (restrictFunctor V.ι)).map (restrictFunctor (X.homOfLE hle)) :=
   S.mapNatIso ((restrictFunctorCongr (X.homOfLE_ι hle)).symm ≪≫
@@ -66,10 +66,10 @@ def mapRestrictFunctorIsoOfLE (S : ShortComplex X.Modules) {U V : X.Opens} (hle 
 /-- **A splitting of a short complex of `𝒪_X`-modules restricted to an open restricts to a
 smaller open.**  Restriction along the inclusion of the smaller open into the larger is a left
 adjoint, hence additive, so it carries the splitting across. -/
-def splittingRestrictOfLE {S : ShortComplex X.Modules} {U V : X.Opens} (hle : U ≤ V)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.splittingRestrictOfLE {S : ShortComplex X.Modules} {U V : X.Opens} (hle : U ≤ V)
     (sp : (S.map (restrictFunctor V.ι)).Splitting) :
     (S.map (restrictFunctor U.ι)).Splitting :=
-  (sp.map (restrictFunctor (X.homOfLE hle))).ofIso (mapRestrictFunctorIsoOfLE S hle).symm
+  (sp.map (restrictFunctor (X.homOfLE hle))).ofIso (Stacks.AlgebraicGeometry.Scheme.Modules.mapRestrictFunctorIsoOfLE S hle).symm
 
 /-- **A biproduct of two sheaves of modules on a scheme identified with free ones is free on the
 sum of the two index types**, with the biproduct ascribed to
@@ -79,7 +79,7 @@ sum of the two index types**, with the biproduct ascribed to
 biproduct taken in `SheafOfModules Y.ringCatSheaf`. The two biproducts agree definitionally, but
 instance search finds `HasBinaryBiproduct` only at the spelling `Y.Modules`, whose abelian
 structure is an instance of Mathlib's rather than one deduced from conditions on the site. -/
-def biprodFreeIsoFreeSum {Y : Scheme.{u}} (I K : Type u) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.biprodFreeIsoFreeSum {Y : Scheme.{u}} (I K : Type u) :
     ((SheafOfModules.free (R := Y.ringCatSheaf) I : Y.Modules) ⊞
         (SheafOfModules.free (R := Y.ringCatSheaf) K : Y.Modules)) ≅
       (SheafOfModules.free (R := Y.ringCatSheaf) (I ⊕ K) : Y.Modules) :=
@@ -89,7 +89,7 @@ def biprodFreeIsoFreeSum {Y : Scheme.{u}} (I K : Type u) :
 biproduct of their sources.**  The objects of the target biproduct are variables here, so that
 instance search sees the category as `AlgebraicGeometry.Scheme.Modules` rather than reading it
 off the type of a free module. -/
-def biprodIsoOfIsos {Y : Scheme.{u}} {A B A' B' T : Y.Modules}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.biprodIsoOfIsos {Y : Scheme.{u}} {A B A' B' T : Y.Modules}
     (eA : A ≅ A') (eB : B ≅ B') (e : (A' ⊞ B') ≅ T) : (A ⊞ B) ≅ T :=
   biprod.mapIso eA eB ≪≫ e
 
@@ -100,11 +100,11 @@ term.
 Over a neighbourhood of a point the sequence splits, because the quotient is finite locally free;
 shrinking that neighbourhood so that both ends are free there presents the middle term as a
 biproduct of two free modules of finite rank, hence as free on the sum of the two index types. -/
-theorem isFiniteLocallyFree_of_shortExact (S : ShortComplex X.Modules) (hS : S.ShortExact)
-    (h₁ : IsFiniteLocallyFree S.X₁) (h₃ : IsFiniteLocallyFree S.X₃) :
-    IsFiniteLocallyFree S.X₂ := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_shortExact (S : ShortComplex X.Modules) (hS : S.ShortExact)
+    (h₁ : Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree S.X₁) (h₃ : Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree S.X₃) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree S.X₂ := by
   intro x
-  obtain ⟨U, hxU, ⟨sp⟩⟩ := exists_nonempty_splitting_restrict S hS h₃ x
+  obtain ⟨U, hxU, ⟨sp⟩⟩ := Stacks.AlgebraicGeometry.Scheme.Modules.exists_nonempty_splitting_restrict S hS h₃ x
   obtain ⟨V, hxV, I, hI, ⟨e₁⟩⟩ := h₁ x
   obtain ⟨W, hxW, K, hK, ⟨e₃⟩⟩ := h₃ x
   have := hI
@@ -112,13 +112,13 @@ theorem isFiniteLocallyFree_of_shortExact (S : ShortComplex X.Modules) (hS : S.S
   set Z : X.Opens := U ⊓ V ⊓ W with hZ
   have eI : S.X₁.restrict Z.ι ≅
       (SheafOfModules.free (R := (Z : Scheme.{u}).ringCatSheaf) I : (Z : Scheme.{u}).Modules) :=
-    restrictFreeOfLE (inf_le_left.trans inf_le_right) S.X₁ I e₁
+    Stacks.AlgebraicGeometry.Scheme.Modules.restrictFreeOfLE (inf_le_left.trans inf_le_right) S.X₁ I e₁
   have eK : S.X₃.restrict Z.ι ≅
       (SheafOfModules.free (R := (Z : Scheme.{u}).ringCatSheaf) K : (Z : Scheme.{u}).Modules) :=
-    restrictFreeOfLE inf_le_right S.X₃ K e₃
+    Stacks.AlgebraicGeometry.Scheme.Modules.restrictFreeOfLE inf_le_right S.X₃ K e₃
   exact ⟨Z, ⟨⟨hxU, hxV⟩, hxW⟩, I ⊕ K, inferInstance,
-    ⟨(splittingRestrictOfLE (S := S) (inf_le_left.trans inf_le_left) sp).isoBinaryBiproduct
-      ≪≫ biprodIsoOfIsos eI eK (biprodFreeIsoFreeSum I K)⟩⟩
+    ⟨(Stacks.AlgebraicGeometry.Scheme.Modules.splittingRestrictOfLE (S := S) (inf_le_left.trans inf_le_left) sp).isoBinaryBiproduct
+      ≪≫ Stacks.AlgebraicGeometry.Scheme.Modules.biprodIsoOfIsos eI eK (Stacks.AlgebraicGeometry.Scheme.Modules.biprodFreeIsoFreeSum I K)⟩⟩
 
 end AlgebraicGeometry.Scheme.Modules
 

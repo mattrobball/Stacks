@@ -56,7 +56,8 @@ and `AlgebraicGeometry.RingedSite.toRingedTopos` is the identity.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe v u w v' u' w'
@@ -193,3 +194,4 @@ end RingedSite
 
 
 end AlgebraicGeometry
+end Stacks

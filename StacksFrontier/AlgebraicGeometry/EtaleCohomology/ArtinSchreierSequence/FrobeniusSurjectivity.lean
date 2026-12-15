@@ -33,6 +33,7 @@ produced by the induced bijection.
 @[expose] public section
 
 
+namespace Stacks
 /-- Let `V` be a finite-dimensional vector space over an algebraically closed field `k` of
 positive characteristic `p`. If the additive endomorphism `F` is Frobenius-semilinear, then
 `F - 1` is surjective. -/
@@ -72,3 +73,4 @@ public theorem frobeniusSemilinear_sub_id_surjective
   change F (x + (n : V)) - (x + (n : V)) = y
   rw [F.map_add, add_sub_add_comm, hcorr]
   abel
+end Stacks

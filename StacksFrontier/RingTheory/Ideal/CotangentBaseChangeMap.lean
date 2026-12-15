@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.Ideal.CotangentBaseChange
 public import Mathlib.RingTheory.TensorProduct.Quotient
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -42,6 +43,7 @@ because the `A ⧸ I`-action is the one restricted along `A ⧸ I → B ⧸ I B`
 open scoped TensorProduct
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- An isomorphism `e : A ≃ₐ[R] B` of `R`-algebras carrying an ideal `I` of `A` onto an ideal
 `J` of `B` induces an isomorphism `I/I² ≃ J/J²` of conormal modules, given by
@@ -164,3 +166,4 @@ noncomputable def quotientTensorCotangentEquivMap
 end Ideal
 
 end
+end Stacks

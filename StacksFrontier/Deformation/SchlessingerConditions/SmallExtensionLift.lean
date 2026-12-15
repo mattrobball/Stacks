@@ -72,12 +72,13 @@ Artinian structure its coordinates provide.
 * [Stacks Project, Tag 06IT](https://stacks.math.columbia.edu/tag/06IT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -1146,3 +1147,4 @@ end
 end Deformation
 
 end
+end Stacks

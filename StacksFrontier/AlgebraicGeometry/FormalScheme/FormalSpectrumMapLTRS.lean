@@ -50,12 +50,14 @@ stalks themselves.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -83,9 +85,9 @@ terms is the morphism of schemes `Spec (B/J) → Spec (A/I)` followed by the ide
 theorem spfComponentHom_comp_spfComponentSpaceMap (J : IdealsOfDefinition B)
     (I : IdealsOfDefinition A) (hI : I.val ≤ Ideal.comap φ J.val) :
     spfComponentHom B J ≫ spfComponentSpaceMap A B hφ J I hI
-      = (Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI))).toLRSHom.toHom
+      = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI))).toLRSHom.toHom
           ≫ spfComponentHom A I :=
-  PresheafedSpace.ext _ _ rfl (NatTrans.ext (funext fun _ => rfl))
+  AlgebraicGeometry.PresheafedSpace.ext _ _ rfl (NatTrans.ext (funext fun _ => rfl))
 
 /-- The induced morphism of the terms of the two inverse systems is a local homomorphism on
 stalks: it comes from the morphism of schemes `Spec (B/J) → Spec (A/I)`, whose stalk maps are
@@ -97,12 +99,12 @@ theorem isLocalHom_stalkMap_spfComponentSpaceMap (J : IdealsOfDefinition B)
   obtain ⟨q, rfl⟩ := surjective_spfOfQuotientOn B J y
   have hcomp : IsLocalHom
       ((spfComponentHomOn B J ≫ spfComponentSpaceMap A B hφ J I hI).stalkMap q).hom := by
-    rw [spfComponentHom_comp_spfComponentSpaceMap, PresheafedSpace.stalkMap.comp]
+    rw [spfComponentHom_comp_spfComponentSpaceMap, AlgebraicGeometry.PresheafedSpace.stalkMap.comp]
     exact @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _
-      (LocallyRingedSpace.isLocalHomStalkMap
-        (Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI))).toLRSHom q)
+      (AlgebraicGeometry.LocallyRingedSpace.isLocalHomStalkMap
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI))).toLRSHom q)
       (isLocalHom_stalkMap_spfComponentHomOn A I _)
-  rw [PresheafedSpace.stalkMap.comp] at hcomp
+  rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at hcomp
   exact @isLocalHom_of_comp _ _ _ _ _ _
     ((spfComponentSpaceMap A B hφ J I hI).stalkMap (spfOfQuotientOn B J q)).hom
     ((spfComponentHomOn B J).stalkMap q).hom hcomp
@@ -125,7 +127,7 @@ theorem forgetPseudoDiscreteHom_spfComponentSpaceMapPseudoDiscrete (J : IdealsOf
     (I : IdealsOfDefinition A) (hI : I.val ≤ Ideal.comap φ J.val) :
     forgetPseudoDiscreteHom (spfComponentSpaceMapPseudoDiscrete A B hφ hA J I hI)
       = spfComponentSpaceMap A B hφ J I hI :=
-  PresheafedSpace.ext _ _ rfl (NatTrans.ext (funext fun _ => rfl))
+  AlgebraicGeometry.PresheafedSpace.ext _ _ rfl (NatTrans.ext (funext fun _ => rfl))
 
 /-- The pseudo-discretised induced morphism of terms is a local homomorphism on stalks, the
 pseudo-discrete topologies leaving the stalks of the underlying presheaves of rings
@@ -203,7 +205,7 @@ theorem spfProjection_stalk_stalkMap_spfMap (J : IdealsOfDefinition B) (y : spfS
         ((spfPresheaf A).germ V ((spfMapBase A B hφ) y) hxV s)
       = (spfPresheaf B).germ ((Opens.map (spfMapBase A B hφ)).obj V) y hxV
           (((spfMapC A B hφ I₀ hA).app (op V)).val s) :=
-    PresheafedSpace.stalkMap_germ_apply (spfMap A B hφ I₀ hA) V y hxV s
+    AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply (spfMap A B hφ I₀ hA) V y hxV s
   have h2 : ((TopCat.Presheaf.stalkFunctor TopCommRingCat.{u} y).map (spfProjectionOn B J)).val
         ((spfPresheaf B).germ ((Opens.map (spfMapBase A B hφ)).obj V) y hxV
           (((spfMapC A B hφ I₀ hA).app (op V)).val s))
@@ -231,7 +233,7 @@ theorem spfProjection_stalk_stalkMap_spfMap (J : IdealsOfDefinition B) (y : spfS
           ((((spfComponentSpaceMapPseudoDiscrete A B hφ hA J (spfPullbackIdeal A B hφ I₀ J)
               (spfPullbackIdeal_le A B hφ I₀ J)).c).app (op V)).val
             (((spfProjectionOn A (spfPullbackIdeal A B hφ I₀ J)).app (op V)).val s)) :=
-    PresheafedSpace.stalkMap_germ_apply (spfComponentSpaceMapPseudoDiscrete A B hφ hA J
+    AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply (spfComponentSpaceMapPseudoDiscrete A B hφ hA J
       (spfPullbackIdeal A B hφ I₀ J) (spfPullbackIdeal_le A B hφ I₀ J)) V y hxV _
   rw [h3, h4, h1, h2, spfMapC_app_spfProjectionOn_apply A B hφ hA I₀ J V s]
 
@@ -276,3 +278,4 @@ theorem spfMapLTRS_eq (I₀' : IdealsOfDefinition A) :
 end
 
 end AlgebraicGeometry
+end Stacks

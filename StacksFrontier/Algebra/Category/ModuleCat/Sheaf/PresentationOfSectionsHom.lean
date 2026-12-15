@@ -239,7 +239,7 @@ namespace CategoryTheory.Presieve
 
 /-- **A morphism of sheaves of types which is bijective over a covering class of objects is
 bijective everywhere.** -/
-theorem bijective_app_of_bijective_cover {C : Type*} [Category C] {J : GrothendieckTopology C}
+theorem _root_.Stacks.CategoryTheory.Presieve.bijective_app_of_bijective_cover {C : Type*} [Category C] {J : GrothendieckTopology C}
     {P Q : Cᵒᵖ ⥤ Type _} (hP : Presieve.IsSheaf J P) (hQ : Presieve.IsSheaf J Q) (c : P ⟶ Q)
     (good : C → Prop)
     (hcov : ∀ V : C, ∃ T : Presieve V, Sieve.generate T ∈ J V ∧

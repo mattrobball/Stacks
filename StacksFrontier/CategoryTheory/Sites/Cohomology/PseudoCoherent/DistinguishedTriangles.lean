@@ -75,9 +75,10 @@ The form without the suffix is its instance at `RingedSite.{u, u, 0}`.
 * [Stacks Project, Tag 08FV](https://stacks.math.columbia.edu/tag/08FV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w d
 
@@ -315,13 +316,13 @@ private theorem isStrictlyPerfect_stupidTruncGE
     by_cases hai : a ≤ i
     · exact fun hz => hi ((K.stupidTruncXIso (ComplexShape.embeddingUpIntGE a)
         (embeddingUpIntGE_f_toNat a i hai)).isZero_iff.mpr hz)
-    · exact absurd (K.isZero_X_stupidTrunc_embeddingUpIntGE a i (by omega)) hi
+    · exact absurd ((HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K a i (by omega))) hi
   · by_cases hai : a ≤ i
     · exact IsDirectSummandOfFiniteFree.of_iso R
         (K.stupidTruncXIso (ComplexShape.embeddingUpIntGE a)
           (embeddingUpIntGE_f_toNat a i hai)) (hK.termDirectSummand i)
     · exact (isDirectSummandOfFiniteFree_iff_free R _).mpr
-        ⟨0, 0, 0, (K.isZero_X_stupidTrunc_embeddingUpIntGE a i (by omega)).eq_of_src _ _⟩
+        ⟨0, 0, 0, ((HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K a i (by omega))).eq_of_src _ _⟩
 
 end StrictlyPerfect
 
@@ -456,14 +457,14 @@ private theorem localApproximation_truncate
   refine ⟨P.stupidTrunc (ComplexShape.embeddingUpIntGE m),
     isStrictlyPerfect_stupidTruncGE ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) P m hP,
     P.ιStupidTrunc (ComplexShape.embeddingUpIntGE m) ≫ α, ?_, ?_,
-    fun j hj => P.isZero_X_stupidTrunc_embeddingUpIntGE m j hj⟩
+    fun j hj => (HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE P m j hj)⟩
   · intro j hj
     rw [HomologicalComplex.homologyMap_comp]
     have := hαi j hj
-    have := P.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE m j hj
+    have := (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE P m j hj)
     infer_instance
   · rw [HomologicalComplex.homologyMap_comp]
-    have := P.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE m
+    have := (HomologicalComplex.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE P m)
     infer_instance
 
 /-- The key step of part (1): over an object carrying an `(m + 1)`-approximation of `K` and an
@@ -737,3 +738,4 @@ end Site
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

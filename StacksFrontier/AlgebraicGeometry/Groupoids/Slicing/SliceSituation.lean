@@ -48,19 +48,21 @@ products definitionally.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing data for the slice situation: a groupoid scheme, a morphism
 to its object scheme, and points lying over one another. -/
 @[stacks 04MY "the slice situation"]
 public structure SliceSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The groupoid scheme `(U, R, s, t, c)` over `S`. -/
   groupoid : GroupoidScheme S
   /-- The scheme `U'`, regarded over `S`. -/
@@ -108,31 +110,31 @@ noncomputable def restrictedSource (D : SliceSituation) :
   (restrictionSource D.groupoid D.g).left
 
 /-- The scheme-theoretic source fibre `F_u`. -/
-noncomputable def sourceFiber (D : SliceSituation) : Scheme :=
+noncomputable def sourceFiber (D : SliceSituation) : AlgebraicGeometry.Scheme :=
   D.groupoid.source.left.fiber D.u
 
 /-- The scheme-theoretic stabilizer fibre `G_u`. -/
-noncomputable def stabilizerFiber (D : SliceSituation) : Scheme :=
+noncomputable def stabilizerFiber (D : SliceSituation) : AlgebraicGeometry.Scheme :=
   (stabilizer D.groupoid).hom.fiber D.u
 
 /-- The stabilizer fibre of the restricted groupoid at `u'`. -/
-noncomputable def restrictedStabilizerFiber (D : SliceSituation) : Scheme :=
+noncomputable def restrictedStabilizerFiber (D : SliceSituation) : AlgebraicGeometry.Scheme :=
   (stabilizer D.restrictedGroupoid).hom.fiber D.restrictedObjectPoint
 
 /-- The scheme-theoretic source fibre `F'_{u'}` of the restriction. -/
-noncomputable def restrictedSourceFiber (D : SliceSituation) : Scheme :=
+noncomputable def restrictedSourceFiber (D : SliceSituation) : AlgebraicGeometry.Scheme :=
   D.restrictedSource.fiber D.u'
 
 /-- The residue-field morphism `Spec(κ(u')) ⟶ Spec(κ(u))` induced by `g`
 and the equality `g(u') = u`. -/
 noncomputable def residueSpectrumMap (D : SliceSituation) :
-    Spec (D.U'.left.residueField D.u') ⟶
-      Spec (D.groupoid.objects.left.residueField D.u) :=
-  Spec.map ((D.groupoid.objects.left.residueFieldCongr D.mapsTo).inv ≫
+    AlgebraicGeometry.Spec (D.U'.left.residueField D.u') ⟶
+      AlgebraicGeometry.Spec (D.groupoid.objects.left.residueField D.u) :=
+  AlgebraicGeometry.Spec.map ((D.groupoid.objects.left.residueFieldCongr D.mapsTo).inv ≫
     D.g.left.residueFieldMap D.u')
 
 /-- The base change of `h⁻¹(u)` from `κ(u)` to `κ(u')`. -/
-noncomputable def baseChangedSourceFiber (D : SliceSituation) : Scheme :=
+noncomputable def baseChangedSourceFiber (D : SliceSituation) : AlgebraicGeometry.Scheme :=
   pullback (D.sourceMap.left.fiberToSpecResidueField D.u) D.residueSpectrumMap
 
 /-- The canonical comparison expressing
@@ -163,29 +165,29 @@ structure SliceFiberComparison (D : SliceSituation) where
 
 /-- The map of scheme-theoretic fibres induced by a commuting square, at a point of the target of
 the right-hand vertical map. -/
-private noncomputable def mapFibers {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
+private noncomputable def mapFibers {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (f' : X' ⟶ Y') (m : X' ⟶ X) (g : Y' ⟶ Y)
     (comm : f' ≫ g = m ≫ f) (x' : Y') (y : Y) (hy : g x' = y) :
     f'.fiber x' ⟶ f.fiber y :=
   pullback.map _ _ _ _ m
-    (Spec.map ((Y.residueFieldCongr hy).inv ≫ g.residueFieldMap x')) g comm (by
+    (AlgebraicGeometry.Spec.map ((Y.residueFieldCongr hy).inv ≫ g.residueFieldMap x')) g comm (by
       calc
-        _ = Spec.map (g.residueFieldMap x') ≫ Y.fromSpecResidueField (g x') :=
-          (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (f := g) x').symm
-        _ = Spec.map (g.residueFieldMap x') ≫
-              Spec.map ((Y.residueFieldCongr hy).inv) ≫ Y.fromSpecResidueField y := by
-          rw [← Category.assoc, ← Scheme.residueFieldCongr_fromSpecResidueField hy.symm]
-          rw [Scheme.residueFieldCongr_inv hy]
+        _ = AlgebraicGeometry.Spec.map (g.residueFieldMap x') ≫ Y.fromSpecResidueField (g x') :=
+          (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (f := g) x').symm
+        _ = AlgebraicGeometry.Spec.map (g.residueFieldMap x') ≫
+              AlgebraicGeometry.Spec.map ((Y.residueFieldCongr hy).inv) ≫ Y.fromSpecResidueField y := by
+          rw [← Category.assoc, ← AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hy.symm]
+          rw [AlgebraicGeometry.Scheme.residueFieldCongr_inv hy]
           exact (Category.assoc _ _ _).symm
-        _ = Spec.map ((Y.residueFieldCongr hy).inv ≫ g.residueFieldMap x') ≫
+        _ = AlgebraicGeometry.Spec.map ((Y.residueFieldCongr hy).inv ≫ g.residueFieldMap x') ≫
               Y.fromSpecResidueField y := by
-          rw [Spec.map_comp]
+          rw [AlgebraicGeometry.Spec.map_comp]
           symm
           exact Category.assoc _ _ _)
 
 /-- The source of the restricted arrow scheme, the canonical map to the original arrow scheme and
 the restricting morphism form a pullback square on underlying schemes. -/
-private lemma restrictionSourceSquare {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma restrictionSourceSquare {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects) :
     IsPullback
       (pullback.fst (pullback.snd g G.target) (pullback.fst G.source g)).left
@@ -214,9 +216,9 @@ private noncomputable def sliceFiberComparisonData (D : SliceSituation) :
     cases mapsTo
     let D : SliceSituation := ⟨S, G, U', g, g.left u', u', rfl⟩
     change SliceFiberComparison D
-    have hp := isPullback_fiberToSpecResidueField_of_isPullback
+    have hp := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (restrictionSourceSquare G g) u'
-    have hres : D.residueSpectrumMap = Spec.map (g.left.residueFieldMap u') := by
+    have hres : D.residueSpectrumMap = AlgebraicGeometry.Spec.map (g.left.residueFieldMap u') := by
       simp [D, residueSpectrumMap]
     -- Naming the fibre types here is what keeps `hp'` and the comparison isomorphism below
     -- stated at the scheme-theoretic fibres rather than at the fibre products defining them.
@@ -224,9 +226,9 @@ private noncomputable def sliceFiberComparisonData (D : SliceSituation) :
       pullback.map D.restrictedSource (U'.left.fromSpecResidueField u')
       D.sourceMap.left (G.objects.left.fromSpecResidueField (g.left u'))
       (pullback.fst (pullback.snd g G.target) (pullback.fst G.source g)).left
-      (Spec.map (g.left.residueFieldMap u')) g.left
+      (AlgebraicGeometry.Spec.map (g.left.residueFieldMap u')) g.left
       (restrictionSourceSquare G g).w.symm
-      (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (f := g.left) u').symm
+      (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (f := g.left) u').symm
     have hp' : IsPullback m (D.restrictedSource.fiberToSpecResidueField D.u')
         (D.sourceMap.left.fiberToSpecResidueField D.u) D.residueSpectrumMap := by
       rw [hres]
@@ -237,7 +239,7 @@ private noncomputable def sliceFiberComparisonData (D : SliceSituation) :
           (pullback.snd D.g D.groupoid.target).left =
         D.restrictedSource.fiberι D.u' ≫
           (restrictionArrowsToArrows D.groupoid D.g).left := by
-      simp only [m, D, Scheme.Hom.fiberι, pullback.map, restrictionArrowsToArrows]
+      simp only [m, D, AlgebraicGeometry.Scheme.Hom.fiberι, pullback.map, restrictionArrowsToArrows]
       refine (Category.assoc _ _ _).symm.trans
         ((congrArg (fun q => q ≫ (pullback.snd g G.target).left)
           (pullback.lift_fst _ _ _)).trans ?_)
@@ -328,13 +330,13 @@ structure SliceIdentityPoints (D : SliceSituation) where
         D.restriction.hom.mapArrows.left
 
 /-- The generalized point `Spec κ(u) ⟶ U` at the point `u`, regarded over the base. -/
-private noncomputable def residueFieldPoint {S : Scheme.{u}} (G : GroupoidScheme S)
+private noncomputable def residueFieldPoint {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) :
     Over.mk (G.objects.left.fromSpecResidueField u ≫ G.objects.hom) ⟶ G.objects :=
   Over.homMk (G.objects.left.fromSpecResidueField u) rfl
 
 /-- The generalized point of the stabilizer given by the identity arrow at `u`. -/
-private noncomputable def stabilizerIdentityLift {S : Scheme.{u}} (G : GroupoidScheme S)
+private noncomputable def stabilizerIdentityLift {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) :
     Over.mk (G.objects.left.fromSpecResidueField u ≫ G.objects.hom) ⟶ stabilizerOverBase G :=
   pullback.lift (residueFieldPoint G u ≫ G.identity) (residueFieldPoint G u) (by
@@ -343,39 +345,39 @@ private noncomputable def stabilizerIdentityLift {S : Scheme.{u}} (G : GroupoidS
     · simp only [Category.assoc, sourceTarget, diagonal, lift_snd, G.source_identity])
 
 /-- The identity arrow at a point, as a point of the stabilizer. -/
-private noncomputable def stabilizerIdentityPoint {S : Scheme.{u}} (G : GroupoidScheme S)
+private noncomputable def stabilizerIdentityPoint {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) : (stabilizer G).left :=
   (stabilizerIdentityLift G u).left (IsLocalRing.closedPoint _)
 
 /-- The identity point of the stabilizer, projected to the arrows. -/
-private lemma stabilizerIdentityLift_fst {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma stabilizerIdentityLift_fst {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) :
     stabilizerIdentityLift G u ≫ pullback.fst (sourceTarget G) (diagonal G) =
       residueFieldPoint G u ≫ G.identity :=
   pullback.lift_fst _ _ _
 
 /-- The identity point of the stabilizer, projected to the objects. -/
-private lemma stabilizerIdentityLift_snd {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma stabilizerIdentityLift_snd {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) :
     stabilizerIdentityLift G u ≫ pullback.snd (sourceTarget G) (diagonal G) =
       residueFieldPoint G u :=
   pullback.lift_snd _ _ _
 
 /-- The identity point of the stabilizer has the identity arrow as its underlying arrow. -/
-private lemma stabilizerIdentityPoint_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma stabilizerIdentityPoint_arrow {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) :
     stabilizerArrow G (stabilizerIdentityPoint G u) = G.identity.left u := by
   have h := congrArg (fun f : _ ⟶ G.arrows => f.left (IsLocalRing.closedPoint _))
     (stabilizerIdentityLift_fst G u)
-  exact h.trans (congrArg G.identity.left (Scheme.fromSpecResidueField_apply u _))
+  exact h.trans (congrArg G.identity.left (AlgebraicGeometry.Scheme.fromSpecResidueField_apply u _))
 
 /-- The identity point of the stabilizer lies over the chosen point of the object scheme. -/
-private lemma stabilizerIdentityPoint_base {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma stabilizerIdentityPoint_base {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) :
     (stabilizer G).hom (stabilizerIdentityPoint G u) = u := by
   have h := congrArg (fun f : _ ⟶ G.objects => f.left (IsLocalRing.closedPoint _))
     (stabilizerIdentityLift_snd G u)
-  exact h.trans (Scheme.fromSpecResidueField_apply u _)
+  exact h.trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply u _)
 
 /-- The identity arrow of the restricted groupoid, carried into the chosen iterated fibre product
 presenting the restricted arrow scheme. -/
@@ -388,7 +390,7 @@ private noncomputable def restrictedIdentityPoint (D : SliceSituation) :
 private lemma objects_eqToHom_apply_symm (D : SliceSituation) (x : D.U'.left) :
     (eqToHom D.restriction.objects_eq).left
       ((eqToHom D.restriction.objects_eq.symm).left x) = x := by
-  rw [← Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
   simp
 
 /-- A morphism out of the restricted arrow scheme which, after identifying with the arrows of the
@@ -403,10 +405,10 @@ private lemma restrictedIdentityPoint_apply (D : SliceSituation)
   have h : a (D.restriction.groupoid.identity.left
       ((eqToHom D.restriction.objects_eq.symm).left D.u')) =
       (eqToHom D.restriction.objects_eq.symm).left D.u' := by
-    rw [← Scheme.Hom.comp_apply, hid]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hid]
     rfl
   subst ha
-  simp only [Scheme.Hom.comp_apply] at h
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
   have h' := congrArg (eqToHom D.restriction.objects_eq).left h
   simp only [objects_eqToHom_apply_symm] at h'
   exact h'
@@ -427,7 +429,7 @@ private lemma restrictedIdentityPoint_target (D : SliceSituation) :
 private lemma restriction_mapObjects_apply (D : SliceSituation) :
     D.restriction.hom.mapObjects.left ((eqToHom D.restriction.objects_eq.symm).left D.u') =
       D.u := by
-  rw [congrArg Over.Hom.left D.restriction.mapObjects_eq, Over.comp_left, Scheme.Hom.comp_apply,
+  rw [congrArg Over.Hom.left D.restriction.mapObjects_eq, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply,
     objects_eqToHom_apply_symm, D.mapsTo]
 
 /-- The map of arrow schemes of the restriction sends the identity arrow at the point corresponding
@@ -438,7 +440,7 @@ private lemma restriction_mapArrows_identity_apply (D : SliceSituation) :
   have hmi : D.restriction.hom.mapObjects.left ≫ D.groupoid.identity.left =
       D.restriction.groupoid.identity.left ≫ D.restriction.hom.mapArrows.left :=
     congrArg Over.Hom.left D.restriction.hom.map_identity
-  rw [← restriction_mapObjects_apply D, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← hmi]
+  rw [← restriction_mapObjects_apply D, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hmi]
   rfl
 
 /-- The restricted identity point maps to the identity arrow of the original groupoid. -/
@@ -446,22 +448,22 @@ private lemma restrictedIdentityPoint_arrow (D : SliceSituation) :
     (restrictionArrowsToArrows D.groupoid D.g).left (restrictedIdentityPoint D) =
       D.groupoid.identity.left D.u := by
   rw [← restriction_mapArrows_identity_apply D, congrArg Over.Hom.left D.restriction.mapArrows_eq,
-    Over.comp_left, Scheme.Hom.comp_apply]
+    Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply]
   rfl
 
 /-- A point of the source of a morphism lying over a given point of the target, as a point of the
 scheme-theoretic fibre there. -/
-private noncomputable def pointInFiber {X Y : Scheme.{u}} (f : X ⟶ Y)
+private noncomputable def pointInFiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (y : Y) (x : X) (h : f x = y) : f.fiber y :=
   (f.fiberHomeo y).symm ⟨x, by simpa using h⟩
 
 /-- `pointInFiber` is a lift of the given point along the inclusion of the fibre. -/
-private lemma pointInFiber_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma pointInFiber_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (y : Y) (x : X) (h : f x = y) : f.fiberι y (pointInFiber f y x h) = x :=
   f.fiberι_fiberHomeo_symm y ⟨x, by simpa using h⟩
 
 /-- `mapFibers` is compatible with the inclusions of the two fibres. -/
-private lemma mapFibers_fiberι {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
+private lemma mapFibers_fiberι {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (f' : X' ⟶ Y') (m : X' ⟶ X) (g : Y' ⟶ Y)
     (comm : f' ≫ g = m ≫ f) (x' : Y') (y : Y) (hy : g x' = y) :
     mapFibers f f' m g comm x' y hy ≫ f.fiberι y = f'.fiberι x' ≫ m := by
@@ -470,7 +472,7 @@ private lemma mapFibers_fiberι {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
 
 /-- `mapFibers` carries the point of a fibre determined by a point of the source to the
 corresponding point of the target fibre. -/
-private lemma mapFibers_pointInFiber {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
+private lemma mapFibers_pointInFiber {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (f' : X' ⟶ Y') (m : X' ⟶ X) (g : Y' ⟶ Y)
     (comm : f' ≫ g = m ≫ f) (x' : Y') (y : Y) (hy : g x' = y)
     (z : X') (hz : f' z = x') :
@@ -478,7 +480,7 @@ private lemma mapFibers_pointInFiber {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
       pointInFiber f y (m z) (by
         have hc := congrArg (fun q : X' ⟶ Y => q z) comm
         have hc' : g (f' z) = f (m z) := by
-          simpa only [Scheme.Hom.comp_apply] using hc
+          simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hc
         exact hc'.symm.trans ((congrArg g hz).trans hy)) := by
   apply (f.fiberHomeo y).injective
   apply Subtype.ext
@@ -487,7 +489,7 @@ private lemma mapFibers_pointInFiber {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
     f.fiberι y (pointInFiber f y (m z) _)
   calc
     _ = (mapFibers f f' m g comm x' y hy ≫ f.fiberι y)
-        (pointInFiber f' x' z hz) := by rw [Scheme.Hom.comp_apply]
+        (pointInFiber f' x' z hz) := by rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     _ = (f'.fiberι x' ≫ m) (pointInFiber f' x' z hz) := by
       rw [mapFibers_fiberι]
     _ = m z := by simp [pointInFiber_fiberι]
@@ -511,7 +513,7 @@ private noncomputable def sliceIdentityPointsData (D : SliceSituation) :
         have hs : D.groupoid.identity.left ≫ D.groupoid.source.left = 𝟙 _ :=
           congrArg Over.Hom.left D.groupoid.source_identity
         change D.groupoid.source.left (D.groupoid.identity.left D.u) = D.u
-        rw [← Scheme.Hom.comp_apply, hs]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hs]
         rfl)
   let restrictedIdentity : (restrictionArrows D.groupoid D.g).left :=
     restrictedIdentityPoint D
@@ -530,7 +532,7 @@ private noncomputable def sliceIdentityPointsData (D : SliceSituation) :
     calc
       _ = D.restriction.hom.mapObjects.left
           ((stabilizer D.restriction.groupoid).hom restrictedStabilizerIdentity) := by
-        rw [← Scheme.Hom.comp_apply, stabilizerMap_left_comp_hom]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, stabilizerMap_left_comp_hom]
         rfl
       _ = D.restriction.hom.mapObjects.left op := by
         rw [stabilizerIdentityPoint_base]
@@ -543,8 +545,8 @@ private noncomputable def sliceIdentityPointsData (D : SliceSituation) :
     dsimp [SliceSituation.restrictedGroupoid]
     have hst := stabilizerMap_left_comp_stabilizerArrow D.restriction.hom
     have hstPoint := congrArg
-      (fun f : Scheme.Hom _ _ => f.base restrictedStabilizerIdentity) hst
-    rw [Scheme.Hom.comp_base, ConcreteCategory.comp_apply] at hstPoint
+      (fun f : AlgebraicGeometry.Scheme.Hom _ _ => f.base restrictedStabilizerIdentity) hst
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, ConcreteCategory.comp_apply] at hstPoint
     have hrid : (stabilizerArrow D.restriction.groupoid).base restrictedStabilizerIdentity =
         (D.restriction.groupoid.identity.left).base op := by
       simpa using stabilizerIdentityPoint_arrow D.restriction.groupoid op
@@ -634,11 +636,11 @@ end SliceSituation
 /-- **Stacks Project, Tag 04MY.** The stabilizer of a groupoid scheme is a
 locally closed subscheme of its arrow scheme. -/
 @[stacks 04MY "the stabilizer is locally closed"]
-public theorem stabilizerArrow_isImmersion {S : Scheme.{u}} (G : GroupoidScheme S) :
-    IsImmersion (stabilizerArrow G) := by
-  change IsImmersion ((pullback.fst (sourceTarget G) (diagonal G)).left)
-  have hd : IsImmersion (diagonal G).left := by
-    change IsImmersion (pullback.diagonal G.objects.hom)
+public theorem stabilizerArrow_isImmersion {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
+    AlgebraicGeometry.IsImmersion (stabilizerArrow G) := by
+  change AlgebraicGeometry.IsImmersion ((pullback.fst (sourceTarget G) (diagonal G)).left)
+  have hd : AlgebraicGeometry.IsImmersion (diagonal G).left := by
+    change AlgebraicGeometry.IsImmersion (pullback.diagonal G.objects.hom)
     infer_instance
   have hp : IsPullback (pullback.fst (sourceTarget G) (diagonal G))
       (pullback.snd (sourceTarget G) (diagonal G)) (sourceTarget G) (diagonal G) :=
@@ -647,6 +649,7 @@ public theorem stabilizerArrow_isImmersion {S : Scheme.{u}} (G : GroupoidScheme 
       ((pullback.snd (sourceTarget G) (diagonal G)).left)
       (sourceTarget G).left (diagonal G).left :=
     (hp.preservesLimit_cospan_iff (F := Over.forget S)).mp inferInstance
-  exact IsImmersion.isStableUnderBaseChange.of_isPullback hp'.flip hd
+  exact AlgebraicGeometry.IsImmersion.isStableUnderBaseChange.of_isPullback hp'.flip hd
 
 end AlgebraicGeometry
+end Stacks

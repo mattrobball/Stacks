@@ -54,9 +54,10 @@ morphisms in the colimit's universe.
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -79,17 +80,17 @@ def NatTrans.arrowFunctor {F G : C ⥤ D} (σ : F ⟶ G) : C ⥤ Arrow D where
 transformation there. -/
 @[simp]
 lemma NatTrans.arrowFunctor_obj {F G : C ⥤ D} (σ : F ⟶ G) (x : C) :
-    σ.arrowFunctor.obj x = Arrow.mk (σ.app x) :=
+    (NatTrans.arrowFunctor σ).obj x = Arrow.mk (σ.app x) :=
   rfl
 
 /-- The source of `CategoryTheory.NatTrans.arrowFunctor` is the source of the transformation. -/
 lemma NatTrans.arrowFunctor_comp_leftFunc {F G : C ⥤ D} (σ : F ⟶ G) :
-    σ.arrowFunctor ⋙ Arrow.leftFunc = F :=
+    (NatTrans.arrowFunctor σ) ⋙ Arrow.leftFunc = F :=
   rfl
 
 /-- The target of `CategoryTheory.NatTrans.arrowFunctor` is the target of the transformation. -/
 lemma NatTrans.arrowFunctor_comp_rightFunc {F G : C ⥤ D} (σ : F ⟶ G) :
-    σ.arrowFunctor ⋙ Arrow.rightFunc = G :=
+    (NatTrans.arrowFunctor σ) ⋙ Arrow.rightFunc = G :=
   rfl
 
 /-- **`CategoryTheory.NatTrans.arrowFunctor` turns a compatibility of components into an equality
@@ -100,7 +101,7 @@ lemma NatTrans.arrowFunctor_comp (P : C' ⥤ C) {F G : C ⥤ D} (σ : F ⟶ G)
     {F' G' : C' ⥤ D} (σ' : F' ⟶ G') (hF : P ⋙ F = F') (hG : P ⋙ G = G')
     (h : ∀ a : C', σ'.app a = eqToHom (Functor.congr_obj hF a).symm ≫ σ.app (P.obj a) ≫
       eqToHom (Functor.congr_obj hG a)) :
-    P ⋙ σ.arrowFunctor = σ'.arrowFunctor := by
+    P ⋙ (NatTrans.arrowFunctor σ) = (NatTrans.arrowFunctor σ') := by
   subst hF hG
   obtain rfl : Functor.whiskerLeft P σ = σ' :=
     NatTrans.ext (funext fun a => by simpa using (h a).symm)
@@ -132,7 +133,7 @@ def Functor.natTransOfArrow (H : C ⥤ Arrow D) {F G : C ⥤ D}
 /-- The components of `CategoryTheory.Functor.natTransOfArrow` are the arrows `H.obj x`. -/
 lemma Functor.natTransOfArrow_app (H : C ⥤ Arrow D) {F G : C ⥤ D}
     (hF : H ⋙ Arrow.leftFunc = F) (hG : H ⋙ Arrow.rightFunc = G) (x : C) :
-    (H.natTransOfArrow hF hG).app x =
+    ((natTransOfArrow H hF hG)).app x =
       eqToHom (Functor.congr_obj hF.symm x) ≫ (H.obj x).hom ≫
         eqToHom (Functor.congr_obj hG x) := by
   rw [Functor.natTransOfArrow]
@@ -143,8 +144,8 @@ transformation whose arrow functor `H` restricts to.** The stagewise datum is st
 composite functors `P ⋙ F` and `P ⋙ G`, so that no transport appears. -/
 lemma Functor.natTransOfArrow_app_of_comp (P : C' ⥤ C) (H : C ⥤ Arrow D) {F G : C ⥤ D}
     (hF : H ⋙ Arrow.leftFunc = F) (hG : H ⋙ Arrow.rightFunc = G)
-    (σ' : (P ⋙ F) ⟶ (P ⋙ G)) (hc : P ⋙ H = σ'.arrowFunctor) (a : C') :
-    (H.natTransOfArrow hF hG).app (P.obj a) = σ'.app a := by
+    (σ' : (P ⋙ F) ⟶ (P ⋙ G)) (hc : P ⋙ H = (NatTrans.arrowFunctor σ')) (a : C') :
+    ((natTransOfArrow H hF hG)).app (P.obj a) = σ'.app a := by
   have h : H.obj (P.obj a) = Arrow.mk (σ'.app a) := Functor.congr_obj hc a
   rw [Functor.natTransOfArrow_app, Arrow.hom_eq_of_eq h]
   exact eqToHom_loop _ _ _ _ _
@@ -152,6 +153,7 @@ lemma Functor.natTransOfArrow_app_of_comp (P : C' ⥤ C) (H : C ⥤ Arrow D) {F 
 end Arrow
 
 namespace Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe t u v w
 
@@ -210,14 +212,14 @@ omit [HasColimit (X ⋙ CategoryTheory.nerveFunctor.{max u v w, max u v w})] in
 transformation. -/
 lemma ι_comp_desc_stagesArrowCocone (j : J) :
     (colimit.ι X j).toFunctor ⋙ (colimit.desc X (stagesArrowCocone.{u, v, w} X σ hσ)).toFunctor =
-      (σ j).arrowFunctor :=
+      (NatTrans.arrowFunctor (σ j)) :=
   congrArg Cat.Hom.toFunctor (colimit.ι_desc (stagesArrowCocone.{u, v, w} X σ hσ) j)
 
 omit [HasColimit (X ⋙ CategoryTheory.nerveFunctor.{max u v w, max u v w})] in
 /-- Postcomposing the functor `CategoryTheory.Cat.stagesArrowCocone` descends to with `P` gives `K`
 as soon as this holds at every stage. -/
 private lemma desc_stagesArrowCocone_comp_eq (P : Arrow D ⥤ D) (K : ↑(colimit X) ⥤ D)
-    (h : ∀ j, (σ j).arrowFunctor ⋙ P = (colimit.ι X j).toFunctor ⋙ K) :
+    (h : ∀ j, (NatTrans.arrowFunctor (σ j)) ⋙ P = (colimit.ι X j).toFunctor ⋙ K) :
     (colimit.desc X (stagesArrowCocone.{u, v, w} X σ hσ)).toFunctor ⋙ P = K :=
   congrArg Cat.Hom.toFunctor <| show _ ≫ P.toCatHom = K.toCatHom from
     colimit.hom_ext fun j => Cat.Hom.ext <|
@@ -323,3 +325,4 @@ end Cat
 end CategoryTheory
 
 end
+end Stacks

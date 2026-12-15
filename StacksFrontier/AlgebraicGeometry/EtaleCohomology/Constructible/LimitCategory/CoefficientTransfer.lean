@@ -31,11 +31,13 @@ of sections, and the legs on the two coefficient categories correspond by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v t' v' u iu
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {A : Type t} [Category.{v} A] {A' : Type t'} [Category.{v'} A']
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -62,7 +64,7 @@ abbrev coefficientPullbackIso {S T : B.Scheme} (f : T ⟶ S)
     (H : Sheaf (SmallEtale.topology B S.obj S.property) A) :
     (smallEtaleSheafPullback B A' f).obj ((coefficientChange B e S).obj H) ≅
       (coefficientChange B e T).obj ((smallEtaleSheafPullback B A f).obj H) :=
-  ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
+  ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
     (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property) e).app H).symm
 
 /-- **The unit equation of the comparison of inverse images with the change of coefficients.** -/
@@ -71,8 +73,8 @@ theorem unit_comp_map_coefficientPullbackIso {S T : B.Scheme} (f : T ⟶ S)
     (smallEtaleSheafAdjunction B A' f).unit.app ((coefficientChange B e S).obj H) ≫
         (smallEtaleSheafPushforward B A' f).map (coefficientPullbackIso B e f H).hom =
       (coefficientChange B e S).map ((smallEtaleSheafAdjunction B A f).unit.app H) ≫ 𝟙 _ := by
-  let EJ := Sheaf.coefficientEquivalence (SmallEtale.topology B S.obj S.property) e
-  let EK := Sheaf.coefficientEquivalence (SmallEtale.topology B T.obj T.property) e
+  let EJ := CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B S.obj S.property) e
+  let EK := CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B T.obj T.property) e
   let adj1 := (smallEtaleSheafAdjunction B A f).comp EK.toAdjunction
   let adj2 : EJ.functor ⋙ smallEtaleSheafPullback B A' f ⊣
       EK.inverse ⋙ smallEtaleSheafPushforward B A f :=
@@ -154,7 +156,7 @@ theorem smallEtaleStageLeg_coefficient {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y �
         (coefficientPushforwardHom B e f).app ((smallEtaleSheafPullback B A h).obj G) =
       smallEtaleStageLeg B A' f g h e' ((coefficientChange B e Z).obj G) ≫
         (smallEtaleSheafPushforward B A' f).map (coefficientPullbackIso B e h G).hom :=
-  Adjunction.unitCharacterized_transport (smallEtaleSheafAdjunction B A' g)
+  CategoryTheory.Adjunction.unitCharacterized_transport (smallEtaleSheafAdjunction B A' g)
     (smallEtaleSheafAdjunction B A' h) (smallEtalePushforwardCompHom B A' f g h e')
     (smallEtaleSheafAdjunction B A g) (smallEtaleSheafAdjunction B A h)
     (smallEtalePushforwardCompHom B A f g h e')
@@ -175,7 +177,7 @@ theorem coefficientPullbackIso_hom_naturality {S T : B.Scheme} (f : T ⟶ S)
         (coefficientPullbackIso B e f H').hom =
       (coefficientPullbackIso B e f H).hom ≫
         (coefficientChange B e T).map ((smallEtaleSheafPullback B A f).map x) :=
-  ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
+  ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
     (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
       e).inv.naturality x)
 
@@ -191,7 +193,7 @@ omit [∀ (S T : B.Scheme) (f : T ⟶ S),
 theorem coefficientChange_map_injective (S : B.Scheme)
     {H H' : Sheaf (SmallEtale.topology B S.obj S.property) A} {x y : H ⟶ H'}
     (h : (coefficientChange B e S).map x = (coefficientChange B e S).map y) : x = y :=
-  (Sheaf.coefficientEquivalence (SmallEtale.topology B S.obj S.property) e).functor.map_injective h
+  (CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B S.obj S.property) e).functor.map_injective h
 
 omit [∀ (S T : B.Scheme) (f : T ⟶ S),
       ((smallEtaleBaseChange B f).sheafPushforwardContinuous A
@@ -285,11 +287,11 @@ theorem smallEtaleStagesFull_of_coefficientEquivalence {P : SmallEtaleSheafPrope
   let g := systemStageHom B Dg hij
   let pj := coneStageHom B Dg c hX j
   let ee := coneStageHom_comp B Dg c hX hij
-  let b := (Sheaf.coefficientEquivalence _ e).fullyFaithfulFunctor.preimage
+  let b := (CategoryTheory.Sheaf.coefficientEquivalence _ e).fullyFaithfulFunctor.preimage
     ((coefficientPullbackIso B e g F).inv ≫ b' ≫ (coefficientPullbackIso B e g G).hom)
   have hb : (coefficientChange B e _).map b =
       (coefficientPullbackIso B e g F).inv ≫ b' ≫ (coefficientPullbackIso B e g G).hom :=
-    (Sheaf.coefficientEquivalence _ e).fullyFaithfulFunctor.map_preimage _
+    (CategoryTheory.Sheaf.coefficientEquivalence _ e).fullyFaithfulFunctor.map_preimage _
   refine ⟨j, hij, b, ?_⟩
   rw [smallEtaleStageComparison_eq, smallEtaleStageComparison_eq] at hb' ⊢
   have hb'' := unit_comp_map_smallEtaleStageRealization B A' pj g pi ee b'
@@ -354,3 +356,4 @@ theorem smallEtaleStagesFull_of_coefficientEquivalence {P : SmallEtaleSheafPrope
   exact (Category.assoc _ _ _).trans (k3.trans (Category.assoc _ _ _).symm)
 
 end AlgebraicGeometry
+end Stacks

@@ -90,9 +90,9 @@ end Comparison
 
 /-- The defining evaluation identity with its right side exposed before specializing `h`. -/
 theorem tensorEvaluation_modulesPullbackInternalHomMap_explicit
-    {X Y : RingedSite.{u, u, u}}
+    {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
     (h : Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+      (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
     (F G : SheafOfModules.{u} (Tensor.ringSheaf Y.O)) :
     Eq (tensorEvaluation X.O ((modulesPullback h).obj F) ((modulesPullback h).obj G)
         (modulesPullbackInternalHomMap h F G))
@@ -103,9 +103,9 @@ theorem tensorEvaluation_modulesPullbackInternalHomMap_explicit
 /-- Apply the abstract comparison criterion while the morphism of ringed topoi is a variable.
 The compatibility hypotheses retain the raw pullback spelling of the tensor comparison. -/
 theorem isIso_modulesPullbackInternalHomMap_of_comparison
-    {X Y : RingedSite.{u, u, u}}
+    {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
     (h : Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+      (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
     (R : SheafOfModules.{u} (Tensor.ringSheaf Y.O) ⥤
       SheafOfModules.{u} (Tensor.ringSheaf X.O)) (e : h.pullbackModules ≅ R)
     (H F G : SheafOfModules.{u} (Tensor.ringSheaf Y.O))
@@ -138,7 +138,7 @@ theorem isIso_modulesPullbackInternalHomMap_of_comparison
 
 section Localization
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [(X.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [(X.J.over U).HasSheafCompose (forget RingCat.{u})]

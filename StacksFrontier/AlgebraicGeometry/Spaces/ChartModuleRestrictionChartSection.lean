@@ -58,9 +58,10 @@ Stacks 07SI rather than an assertion of any tag.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -100,3 +101,4 @@ theorem chartModuleRestrictionIsoChartSmallEtaleRestriction_hom_val_app_modulePu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

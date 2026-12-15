@@ -30,8 +30,8 @@ ambient `Lf^*` (`Stacks.Duality.commShift_quasiCoherentDerivedPullback_eq`).
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -53,8 +53,8 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
     (M : quasiCoherentDerivedCategory Y)
     (σ : (derivedTensor Y).flip.obj M.obj ⋙ derivedPullback f ⟶
       derivedPullback f ⋙ (derivedTensor X).flip.obj ((derivedPullback f).obj M.obj))
-    (hσapp : ∀ K, σ.app K = @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)
-      _ _ (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+    (hσapp : ∀ K, σ.app K = @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)
+      _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
       (derivedPullbackCanonicalMonoidal f).toOplaxMonoidal K M.obj)
     (hσ :
       letI : (derivedPullback f).CommShift ℤ :=
@@ -69,7 +69,7 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
     letI := commShift_quasiCoherentDerivedPullback f
       (isQuasicoherent_homology_derivedPullback' f) hpush
     NatTrans.CommShift
-      (MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) ℤ := by
+      (CategoryTheory.MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) ℤ := by
   have key := commShift_quasiCoherentDerivedPullback_eq f
     (isQuasicoherent_homology_derivedPullback' f) hpush
   rw [key]
@@ -121,7 +121,7 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
   refine Stacks.Triangulated.natTransCommShift_of_whiskerRight_eq ℤ
     (DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι
-    (MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) _ _
+    (CategoryTheory.MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) _ _
     (Functor.whiskerLeft _ σ) hu₁ hu₂ hσ₀ ?_
   ext K
   have h1 : (DerivedCategoryB.derivedCategoryB (A := X.Modules)
@@ -130,14 +130,14 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
       (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι.map
           ((quasiCoherentDerivedPullback' f).map (𝟙 _)) ≫
-        @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)
-          _ _ (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+        @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)
+          _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (derivedPullbackCanonicalMonoidal f).toOplaxMonoidal K.obj M.obj ≫ 𝟙 _ := by
-    let := Scheme.Modules.canonicalDerivedMonoidal X
-    let := Scheme.Modules.canonicalDerivedMonoidal Y
+    let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+    let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
     let := quasiCoherent_isMonoidal X
     let := quasiCoherent_isMonoidal Y
-    have h := @Functor.monoidalReseat_δ _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _ _ _
+    have h := @CategoryTheory.MonoidalCategory.Functor.monoidalReseat_δ _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _ _ _
       (ObjectProperty.fullMonoidalSubcategory _) _ _ (quasiCoherentDerivedPullback' f)
       (quasiCoherentDerivedPullbackSubcategoryMonoidal f) (quasiCoherentCurriedTensorIso Y)
       (Iso.refl _) (quasiCoherentCurriedTensorIso X) (Iso.refl _) K M
@@ -146,8 +146,8 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
           (@Functor.LaxMonoidal.μ _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _
             (ObjectProperty.fullMonoidalSubcategory _) (quasiCoherentDerivedPullback' f)
             (quasiCoherentDerivedPullbackSubcategoryMonoidal f).toLaxMonoidal K M) =
-        @Functor.LaxMonoidal.μ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)
-          _ _ (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+        @Functor.LaxMonoidal.μ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)
+          _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (derivedPullbackCanonicalMonoidal f).toLaxMonoidal K.obj M.obj ≫
           (derivedPullback f).map (𝟙 _) := rfl
     have hδ : (DerivedCategoryB.derivedCategoryB (A := X.Modules)
@@ -155,8 +155,8 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
           (@Functor.OplaxMonoidal.δ _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _
             (ObjectProperty.fullMonoidalSubcategory _) (quasiCoherentDerivedPullback' f)
             (quasiCoherentDerivedPullbackSubcategoryMonoidal f).toOplaxMonoidal K M) =
-        @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)
-          _ _ (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+        @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)
+          _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (derivedPullbackCanonicalMonoidal f).toOplaxMonoidal K.obj M.obj := by
       have e := congrArg (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι.map
@@ -165,11 +165,11 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
             (quasiCoherentDerivedPullbackSubcategoryMonoidal f) K M)
       rw [Functor.map_comp, hμ, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
         Category.comp_id] at e
-      rw [← cancel_epi (@Functor.LaxMonoidal.μ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)
-          _ _ (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+      rw [← cancel_epi (@Functor.LaxMonoidal.μ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)
+          _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (derivedPullbackCanonicalMonoidal f).toLaxMonoidal K.obj M.obj), e,
-        @Functor.Monoidal.μ_δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)
-          _ _ (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+        @Functor.Monoidal.μ_δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)
+          _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (derivedPullbackCanonicalMonoidal f)]
       rfl
     refine (congrArg (DerivedCategoryB.derivedCategoryB (A := X.Modules)
@@ -180,7 +180,7 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of
     Iso.trans_hom, Iso.trans_inv, Iso.symm_inv, Iso.symm_hom, Functor.isoWhiskerLeft_hom,
     Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_hom, Functor.isoWhiskerRight_inv,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp, Category.comp_id,
-    MonoidalProjectionFormula.oplaxNatTransLeft_app, hσapp]
+    CategoryTheory.MonoidalProjectionFormula.oplaxNatTransLeft_app, hσapp]
   have ha : (quasiCoherentDerivedPullbackCompιIso f
       (isQuasicoherent_homology_derivedPullback' f)).hom.app
         (((quasiCoherentDerivedTensor Y).flip.obj M).obj K) = 𝟙 _ := rfl

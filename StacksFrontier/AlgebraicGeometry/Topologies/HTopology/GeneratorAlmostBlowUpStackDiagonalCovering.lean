@@ -38,17 +38,19 @@ Both are transported from the geometry of schemes:
 * [Stacks Project, Tag 0EVD](https://stacks.math.columbia.edu/tag/0EVD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The centre of an almost blowup square is a monomorphism of the site.**  Its underlying
 morphism of schemes is a closed immersion by
@@ -59,7 +61,7 @@ public theorem mono_center_of_almostBlowUpSquare {X Z : BigHOver B S hS} (z : Z 
     (hZ : Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι)) :
     Mono z := by
   refine (BigHOver.toScheme B S hS).mono_of_mono_map (f := z) ?_
-  have : IsClosedImmersion ((BigHOver.toScheme B S hS).map z) :=
+  have : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map z) :=
     isClosedImmersion_center_of_almostBlowUpSquare I _ hZ
   infer_instance
 
@@ -128,3 +130,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

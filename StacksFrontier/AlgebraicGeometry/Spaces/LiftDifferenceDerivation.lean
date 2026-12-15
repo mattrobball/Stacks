@@ -50,14 +50,16 @@ Then the sectionwise difference `f - g` takes values in `𝓘` and is a derivati
 * [Stacks Project, Tag 0619](https://stacks.math.columbia.edu/tag/0619)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- If the product of the two differences `a - c` and `b - d` vanishes, then
 `a * b - c * d = a * (b - d) + b * (a - c)`. -/
@@ -65,7 +67,7 @@ private theorem mul_sub_mul_eq_of_mul_sub_eq_zero {A : Type*} [CommRing A] {a b 
     (h : (a - c) * (b - d) = 0) : a * b - c * d = a * (b - d) + b * (a - c) := by
   linear_combination -h
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The defining ideal of a first-order thickening is square zero on sections -/
@@ -222,3 +224,4 @@ theorem firstOrderConormalModuleι_liftDifference (hZ : IsFirstOrderThickening B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

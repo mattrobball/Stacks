@@ -54,15 +54,17 @@ schemes.
 * [Stacks Project, Tag 0ABY](https://stacks.math.columbia.edu/tag/0ABY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -91,7 +93,7 @@ field-valued base change of `f` is represented by a scheme finite locally free o
 most `n` over the field. -/
 private abbrev HasFieldBound (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X) (n : ℤ) : Prop :=
   ∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-    ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+    ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ∃ (V : BigFppfOver B S hS) (p : V ⟶ T) (i : yoneda.obj V ⟶ yoneda.obj U) (r : ℕ),
           (r : ℤ) ≤ n ∧
@@ -166,7 +168,7 @@ private theorem hasFieldBound_comp {V U : BigFppfOver B S hS} (f : V ⟶ U)
     boundsFiberDegrees_comp _ _ _ _ (le_max_right n 0) hbase
       (boundsFiberDegrees_of_isFiniteLocallyFreeOfRank _ r₀)
   obtain ⟨r, hr, hrank⟩ := exists_rank_le_of_boundsFiberDegrees_of_specTarget _ hcomp
-  refine ⟨pullback f pU, pullback.snd f pU ≫ pA, yoneda.map (pullback.fst f pU), r,
+  refine ⟨Limits.pullback f pU, pullback.snd f pU ≫ pA, yoneda.map (pullback.fst f pU), r,
     hr.trans (mul_le_mul_of_nonneg_left (hr₀.trans (le_max_left m 0)) (le_max_right n 0)),
     ?_, ?_⟩
   · rw [Functor.map_comp]
@@ -184,7 +186,7 @@ chart of the fibre product is base changed to that fibre, and the degrees of the
 schemes multiply. -/
 private theorem hasUniversallyBoundedFibers_comp_pullback_snd {V U : BigFppfOver B S hS}
     (hY : IsAlgebraicSpace B S hS Y) (φ : yoneda.obj V ⟶ Y) (f : X ⟶ Y)
-    (hA : IsAlgebraicSpace B S hS (pullback φ f)) (ψ : yoneda.obj U ⟶ pullback φ f)
+    (hA : IsAlgebraicSpace B S hS (Limits.pullback φ f)) (ψ : yoneda.obj U ⟶ Limits.pullback φ f)
     (hφ : HasUniversallyBoundedFibers B S hS V φ)
     (hψ : HasUniversallyBoundedFibers B S hS U ψ) :
     HasUniversallyBoundedFibers B S hS U (ψ ≫ pullback.snd φ f) := by
@@ -204,7 +206,7 @@ private theorem hasUniversallyBoundedFibers_comp_pullback_snd {V U : BigFppfOver
   have hApb := IsPullback.of_hasPullback φ f
   have hcompat : iW ≫ φ = (yoneda.map q ≫ ξ) ≫ f := by
     rw [hpbW'.w, Category.assoc]
-  let w : yoneda.obj W ⟶ pullback φ f := hApb.lift iW (yoneda.map q ≫ ξ) hcompat
+  let w : yoneda.obj W ⟶ Limits.pullback φ f := hApb.lift iW (yoneda.map q ≫ ξ) hcompat
   have hwfst : w ≫ pullback.fst φ f = iW := hApb.lift_fst iW (yoneda.map q ≫ ξ) hcompat
   have hwsnd : w ≫ pullback.snd φ f = yoneda.map q ≫ ξ :=
     hApb.lift_snd iW (yoneda.map q ≫ ξ) hcompat
@@ -213,7 +215,7 @@ private theorem hasUniversallyBoundedFibers_comp_pullback_snd {V U : BigFppfOver
   have hpbWA : IsPullback w (yoneda.map q) (pullback.snd φ f) ξ :=
     (hApb.paste_horiz_iff hwsnd).1 hbig
   have hwrep : yoneda.relativelyRepresentable w :=
-    (Functor.relativelyRepresentable.diag_iff (F := yoneda) (X := pullback φ f)).mp
+    (Functor.relativelyRepresentable.diag_iff (F := yoneda) (X := Limits.pullback φ f)).mp
       hA.diagonal_representable w
   obtain ⟨Z, inc, pZ, hpbZ, hboundZ⟩ := hasFieldBound_baseChange B S hS w hwrep U ψ m hm
   obtain ⟨qZ, hqZ⟩ := yoneda.map_surjective pZ
@@ -255,7 +257,7 @@ theorem isReasonableSpace_of_isReasonable (hX : IsAlgebraicSpace B S hS X)
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   obtain ⟨I, V, φ, hcoverY, hpropsY⟩ :=
     (isReasonableSpace_iff_exists_boundedEtaleCover B S hS Y hY).1 hYr
-  let A (i : I) := pullback (φ i) f
+  let A (i : I) := Limits.pullback (φ i) f
   have hA (i : I) : IsAlgebraicSpace B S hS (A i) :=
     isAlgebraicSpace_pullback B S hS (φ i) f (isAlgebraicSpace_yoneda B S hS (V i)) hX hY
   have hcoverA (i : I) :=
@@ -264,16 +266,16 @@ theorem isReasonableSpace_of_isReasonable (hX : IsAlgebraicSpace B S hS X)
   let I' := Σ i, K i
   let U' (z : I') := U z.1 z.2
   let p' (z : I') : yoneda.obj (U' z) ⟶ X := ψ z.1 z.2 ≫ pullback.snd (φ z.1) f
-  have hcoverX : Presheaf.IsLocallySurjective J (Sigma.desc p') := by
+  have hcoverX : Presheaf.IsLocallySurjective J (Limits.Sigma.desc p') := by
     refine ⟨?_⟩
     intro Q x
     apply J.transitive (hcoverY.imageSieve_mem (f.app (op Q) x))
     intro Q₁ g₁ hg₁
     obtain ⟨s, hs⟩ := hg₁
-    obtain ⟨i, v, hσ⟩ := Presheaf.exists_sigmaι_app_eq (fun i ↦ yoneda.obj (V i)) (op Q₁) s
+    obtain ⟨i, v, hσ⟩ := CategoryTheory.Presheaf.exists_sigmaι_app_eq (fun i ↦ yoneda.obj (V i)) (op Q₁) s
     have hv : (φ i).app (op Q₁) v = Y.map g₁.op (f.app (op Q) x) := by
       rw [← hσ] at hs
-      change ((Sigma.ι (fun i ↦ yoneda.obj (V i)) i ≫ Sigma.desc φ).app (op Q₁)) v = _ at hs
+      change ((Sigma.ι (fun i ↦ yoneda.obj (V i)) i ≫ Limits.Sigma.desc φ).app (op Q₁)) v = _ at hs
       simpa only [Sigma.ι_comp_desc, NatTrans.comp_app] using hs
     have hpbV := IsPullback.of_hasPullback (φ i) f
     have hcomm : yonedaEquiv.symm v ≫ φ i = yonedaEquiv.symm (X.map g₁.op x) ≫ f := by
@@ -283,16 +285,16 @@ theorem isReasonableSpace_of_isReasonable (hX : IsAlgebraicSpace B S hS X)
     have hqX : q ≫ pullback.snd (φ i) f = yonedaEquiv.symm (X.map g₁.op x) :=
       hpbV.lift_snd (yonedaEquiv.symm v) (yonedaEquiv.symm (X.map g₁.op x)) hcomm
     let a : (A i).obj (op Q₁) := yonedaEquiv q
-    have _ : Presheaf.IsLocallySurjective J (Sigma.desc (ψ i)) := hcA i
-    have hcoverAt : Presheaf.imageSieve (Sigma.desc (ψ i)) a ∈ J Q₁ :=
-      Presheaf.imageSieve_mem J (Sigma.desc (ψ i)) a
+    have _ : Presheaf.IsLocallySurjective J (Limits.Sigma.desc (ψ i)) := hcA i
+    have hcoverAt : Presheaf.imageSieve (Limits.Sigma.desc (ψ i)) a ∈ J Q₁ :=
+      Presheaf.imageSieve_mem J (Limits.Sigma.desc (ψ i)) a
     apply J.superset_covering ?_ hcoverAt
     intro Q₂ g₂ hg₂
     obtain ⟨s₂, hs₂⟩ := hg₂
-    obtain ⟨j, w, hσ₂⟩ := Presheaf.exists_sigmaι_app_eq (fun j ↦ yoneda.obj (U i j)) (op Q₂) s₂
+    obtain ⟨j, w, hσ₂⟩ := CategoryTheory.Presheaf.exists_sigmaι_app_eq (fun j ↦ yoneda.obj (U i j)) (op Q₂) s₂
     have hw : (ψ i j).app (op Q₂) w = (A i).map g₂.op a := by
       rw [← hσ₂] at hs₂
-      change ((Sigma.ι (fun j ↦ yoneda.obj (U i j)) j ≫ Sigma.desc (ψ i)).app (op Q₂)) w = _
+      change ((Sigma.ι (fun j ↦ yoneda.obj (U i j)) j ≫ Limits.Sigma.desc (ψ i)).app (op Q₂)) w = _
         at hs₂
       simpa only [Sigma.ι_comp_desc, NatTrans.comp_app] using hs₂
     have hwX : (p' ⟨i, j⟩).app (op Q₂) w = X.map g₂.op (X.map g₁.op x) := by
@@ -306,17 +308,17 @@ theorem isReasonableSpace_of_isReasonable (hX : IsAlgebraicSpace B S hS X)
           NatTrans.naturality_apply (pullback.snd (φ i) f) g₂.op a
         _ = _ := by rw [hqpoint]
     refine ⟨(Sigma.ι (fun z : I' ↦ yoneda.obj (U' z)) ⟨i, j⟩).app (op Q₂) w, ?_⟩
-    change ((Sigma.ι (fun z : I' ↦ yoneda.obj (U' z)) ⟨i, j⟩ ≫ Sigma.desc p').app (op Q₂)) w = _
+    change ((Sigma.ι (fun z : I' ↦ yoneda.obj (U' z)) ⟨i, j⟩ ≫ Limits.Sigma.desc p').app (op Q₂)) w = _
     rw [Sigma.ι_comp_desc]
     simpa [Functor.map_comp] using hwX
   refine (isReasonableSpace_iff_exists_boundedEtaleCover B S hS X hX).2
     ⟨I', U', p', hcoverX, fun z ↦ ⟨?_, ?_⟩⟩
   · let Pe := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
     have _ : MorphismProperty.IsStableUnderComposition
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       (inferInstance : MorphismProperty.IsMultiplicative
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})).toIsStableUnderComposition
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
     have _ : Pe.IsStableUnderComposition :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
     have _ : Pe.presheaf.IsStableUnderComposition :=
@@ -349,7 +351,7 @@ theorem isReasonable_comp (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpac
     (hf : IsReasonable B S hS f) (hg : IsReasonable B S hS g) :
     IsReasonable B S hS (f ≫ g) := by
   intro T k
-  have hP : IsAlgebraicSpace B S hS (pullback k g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback k g) :=
     isAlgebraicSpace_pullback B S hS k g (isAlgebraicSpace_yoneda B S hS T) hY hZ
   exact isReasonableSpace_of_iso B S hS (pullbackLeftPullbackSndIso k g f)
     (isReasonableSpace_of_isReasonable B S hS
@@ -362,3 +364,4 @@ end Composition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

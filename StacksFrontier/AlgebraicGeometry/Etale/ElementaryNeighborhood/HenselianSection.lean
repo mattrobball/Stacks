@@ -28,19 +28,21 @@ section `S → Spec 𝒪_{U, u}` of the composite `Spec 𝒪_{U, u} → U → S`
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If the local ring of `S` at `s` is henselian, every elementary étale neighbourhood
 `(U, u) → (S, s)` admits a local homomorphism `𝒪_{U, u} → 𝒪_{S, s}` retracting the stalk map:
 on spectra, composing it with `Spec 𝒪_{U, u} → U → S` gives the canonical `Spec 𝒪_{S, s} → S`. -/
-theorem EtaleNeighborhood.exists_stalk_retraction_of_henselian {S : Scheme.{u}} {s : S}
+theorem EtaleNeighborhood.exists_stalk_retraction_of_henselian {S : AlgebraicGeometry.Scheme.{u}} {s : S}
     [HenselianLocalRing (S.presheaf.stalk s)] (N : EtaleNeighborhood S s) (hN : N.IsElementary) :
     ∃ g : N.scheme.presheaf.stalk N.point ⟶ S.presheaf.stalk s, IsLocalHom g.hom ∧
-      Spec.map g ≫ N.scheme.fromSpecStalk N.point ≫ N.toBase = S.fromSpecStalk s := by
+      AlgebraicGeometry.Spec.map g ≫ N.scheme.fromSpecStalk N.point ≫ N.toBase = S.fromSpecStalk s := by
   obtain ⟨X, x, f, _, rfl⟩ := N
   let := isHenselization_self (S.presheaf.stalk (f x))
   obtain ⟨ι, -, hover, -, -⟩ := isColimit_globalSections S (f x) (S.presheaf.stalk (f x))
@@ -55,27 +57,28 @@ theorem EtaleNeighborhood.exists_stalk_retraction_of_henselian {S : Scheme.{u}} 
     simp only [RingHom.algebraMap_toAlgebra, RingHom.id_apply, TopCat.Presheaf.stalkCongr_hom,
       TopCat.Presheaf.stalkSpecializes_refl, CommRingCat.hom_id] at this
     exact this
-  rw [← Scheme.SpecMap_stalkMap_fromSpecStalk, ← Spec.map_comp_assoc, h1, Spec.map_id,
+  rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk, ← AlgebraicGeometry.Spec.map_comp_assoc, h1, AlgebraicGeometry.Spec.map_id,
     Category.id_comp]
 
 /-- If the local ring of `S` at `s` is henselian and `S` is the spectrum of that local ring, every
 elementary étale neighbourhood `(U, u) → (S, s)` admits a section `S → Spec 𝒪_{U, u}` of the
 composite `Spec 𝒪_{U, u} → U → S`, sending `s` to the closed point. -/
-theorem EtaleNeighborhood.exists_section_of_henselian {S : Scheme.{u}} {s : S}
+theorem EtaleNeighborhood.exists_section_of_henselian {S : AlgebraicGeometry.Scheme.{u}} {s : S}
     [HenselianLocalRing (S.presheaf.stalk s)] [IsIso (S.fromSpecStalk s)]
     (N : EtaleNeighborhood S s) (hN : N.IsElementary) :
-    ∃ ρ : S ⟶ Spec (N.scheme.presheaf.stalk N.point),
+    ∃ ρ : S ⟶ AlgebraicGeometry.Spec (N.scheme.presheaf.stalk N.point),
       ρ ≫ N.scheme.fromSpecStalk N.point ≫ N.toBase = 𝟙 S ∧
         ρ s = IsLocalRing.closedPoint (N.scheme.presheaf.stalk N.point) := by
   obtain ⟨g, hg, hcomp⟩ := N.exists_stalk_retraction_of_henselian hN
-  refine ⟨inv (S.fromSpecStalk s) ≫ Spec.map g, ?_, ?_⟩
+  refine ⟨inv (S.fromSpecStalk s) ≫ AlgebraicGeometry.Spec.map g, ?_, ?_⟩
   · rw [Category.assoc, hcomp, IsIso.inv_hom_id]
   · have hs : inv (S.fromSpecStalk s) s = IsLocalRing.closedPoint (S.presheaf.stalk s) := by
       have h : inv (S.fromSpecStalk s) s = inv (S.fromSpecStalk s)
           (S.fromSpecStalk s (IsLocalRing.closedPoint (S.presheaf.stalk s))) := by
-        rw [Scheme.fromSpecStalk_closedPoint]
+        rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
       rw [h]
-      exact Scheme.hom_inv_apply (asIso (S.fromSpecStalk s)) _
-    rw [Scheme.Hom.comp_apply, hs, Spec_closedPoint]
+      exact AlgebraicGeometry.Scheme.hom_inv_apply (asIso (S.fromSpecStalk s)) _
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hs, AlgebraicGeometry.Spec_closedPoint]
 
 end AlgebraicGeometry
+end Stacks

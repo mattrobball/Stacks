@@ -50,9 +50,10 @@ cohomology module, characterizes the perfect objects of `D(Λ)` in the sense of
 * [Stacks Project, Tag 03TO](https://stacks.math.columbia.edu/tag/03TO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u v
 
@@ -862,3 +863,4 @@ end Independence
 end StacksDraft.Perfect
 
 end
+end Stacks

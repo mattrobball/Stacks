@@ -35,13 +35,15 @@ principle for morphisms of the derived category: when `R𝓗om(K, L)` lies in `D
   class in `H^0(Γ(C, M))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory A] [EnoughInjectives A]
 
@@ -55,12 +57,12 @@ theorem exists_homotopyEquiv_isStrictlyGE_of_isKInjective (M : CochainComplex A 
   obtain ⟨K, e, hK⟩ := hM
   obtain ⟨R, -, hR⟩ := exists_injectiveResolution_isStrictlyGE n K
   have : R.cocomplex.IsStrictlyGE n := hR
-  have : R.cocomplex.IsKInjective := isKInjective_of_injective R.cocomplex n
+  have : R.cocomplex.IsKInjective := _root_.CochainComplex.isKInjective_of_injective R.cocomplex n
   have : QuasiIso R.ι := R.quasiIso
   let e' : DerivedCategory.Q.obj M ≅ DerivedCategory.Q.obj R.cocomplex :=
     e ≪≫ asIso (DerivedCategory.Q.map R.ι)
   obtain ⟨φ, hφ, -⟩ := exists_quasiIso_of_isKInjective_of_iso M R.cocomplex e'
-  obtain ⟨h, -⟩ := (IsKInjective.quasiIso_iff φ).1 hφ
+  obtain ⟨h, -⟩ := (_root_.CochainComplex.IsKInjective.quasiIso_iff φ).1 hφ
   exact ⟨R.cocomplex, hR, ⟨h⟩⟩
 
 end CochainComplex
@@ -384,3 +386,4 @@ end GlobalGluing
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

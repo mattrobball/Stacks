@@ -24,9 +24,10 @@ itself an isomorphism.
 * [Stacks Project, Tag 04IL](https://stacks.math.columbia.edu/tag/04IL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u
 
@@ -79,3 +80,4 @@ theorem isIso_of_isIso_map_relocalizePresheafFunctor {G H : (Over V)ᵒᵖ ⥤ T
 end CategoryTheory.OverShriek
 
 end
+end Stacks

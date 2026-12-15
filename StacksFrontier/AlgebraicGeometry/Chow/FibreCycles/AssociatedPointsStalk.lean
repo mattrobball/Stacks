@@ -138,11 +138,11 @@ theorem notMem_associatedPrimes_idealStalk_of_notMem_schemeAssociatedPoints {X :
           AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι y)) := by
   intro h
   have hker : RingHom.ker (I.subschemeι.stalkMap y).hom =
-      IdealSheafData.stalk I (I.subschemeι y) := by
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι y) := by
     rw [ker_stalkMap_eq_idealStalk_ker, Scheme.IdealSheafData.ker_subschemeι]
   rw [← hker] at h
   exact hy (isAssociatedPrimeStacks_of_linearEquiv
-    (structureSheafStalkLinearEquiv I.subscheme y).symm
+    (AlgebraicGeometry.structureSheafStalkLinearEquiv I.subscheme y).symm
     (isAssociatedPrimeStacks_of_isAssociatedPrime_quotient_ker
       (I.subschemeι.stalkMap y).hom (SurjectiveOnStalks.stalkMap_surjective I.subschemeι y) h))
 

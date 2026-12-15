@@ -27,13 +27,15 @@ Stacks 0CKG (2). This file discharges the gerbe inputs: `𝒞` is a stack (Stack
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace EtaleSmoothLift
 
@@ -55,7 +57,7 @@ theorem exists_lift_of_band_isQuasicoherent (hW : Space.IsAffineSpace B S hS W.o
         (θ : ∀ (U : Space.SpacesEtale B S hS W)
           (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
           (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-            (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf y y ⋙
+            (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y y) ⋙
               uliftFunctor.{u + 1, u + 1}),
         (∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -66,21 +68,21 @@ theorem exists_lift_of_band_isQuasicoherent (hW : Space.IsAffineSpace B S hS W.o
               (y z : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (φ : y ⟶ z)
               (g : Over U) (a : 𝒢.obj.obj (op g.left)),
             ((θ U z).hom.app (op g) a).down =
-              Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-                ((θ U y).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom) ∧
+              CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+                ((θ U y).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom) ∧
           (∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
             (a : 𝒢.obj.obj (op g.left)),
             ((θ U y).hom.app (op g) a).down =
-              (Functor.pullbackFiberIdIso
-                  ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y g.hom)).inv ≫
-                ((θ g.left ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                    g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-                  (Functor.pullbackFiberIdIso
-                    ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                      g.hom)).hom) ∧
+              (CategoryTheory.Functor.pullbackFiberIdIso
+                  ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y g.hom))).inv ≫
+                ((θ g.left ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                    g.hom))).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
+                  (CategoryTheory.Functor.pullbackFiberIdIso
+                    ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                      g.hom))).hom) ∧
           ∃ M : SheafOfModules.{u + 1} (Space.structureRingSheaf B S hS W),
-            M.IsQuasicoherentOnSite ∧
+            (SheafOfModules.IsQuasicoherentOnSite M) ∧
               Nonempty ((Space.spacesEtaleAbelianRestriction B S hS W).obj
                 ((sheafCompose _ commGroupAddCommGroupEquivalence.{u + 1}.functor).obj 𝒢) ≅
                 (SheafOfModules.toSheaf _).obj M)) :
@@ -88,9 +90,9 @@ theorem exists_lift_of_band_isQuasicoherent (hW : Space.IsAffineSpace B S hS W.o
       (x' : (algebraicSpaceStackFunctor B S hS).obj W' ⟶ 𝒳')
       (α : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'),
       AlgebraicStacks.IsSmooth B S hS x' ∧
-        Nonempty (IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x')) ∧
+            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x')) ∧
         Space.IsAffineSpace B S hS W'.obj :=
   exists_lift_of_isGerbe_of_isQuasicoherent hW isStack_proj locallyNonempty_proj
     locallyConnected_proj hband
@@ -98,3 +100,4 @@ theorem exists_lift_of_band_isQuasicoherent (hW : Space.IsAffineSpace B S hS W.o
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

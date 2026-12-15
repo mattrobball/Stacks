@@ -33,22 +33,22 @@ namespace AlgebraicGeometry.WideSpanGlue
 /-- If a map `q` out of a wide-span glueing restricts to `r i` on each chart, `r j` lands in `U`,
 and every other chart meets `q ⁻¹' U` only in the image of the common subscheme, then
 `q ⁻¹' U` is exactly the image of the `j`-th chart. -/
-private theorem preimage_eq_range_ι {J : Type u} [Nonempty J] {W T : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.WideSpanGlue.preimage_eq_range_ι {J : Type u} [Nonempty J] {W T : Scheme.{u}}
     (X : J → Scheme.{u})
-    (g : ∀ i, W ⟶ X i) [∀ i, IsOpenImmersion (g i)] {r : ∀ i, X i ⟶ T} {q : glued X g ⟶ T}
-    (hq : ∀ i, ι X g i ≫ q = r i)
+    (g : ∀ i, W ⟶ X i) [∀ i, IsOpenImmersion (g i)] {r : ∀ i, X i ⟶ T} {q : Stacks.AlgebraicGeometry.WideSpanGlue.glued X g ⟶ T}
+    (hq : ∀ i, Stacks.AlgebraicGeometry.WideSpanGlue.ι X g i ≫ q = r i)
     {j : J} {U : Set T} (hj : ∀ x, r j x ∈ U)
     (h : ∀ i ≠ j, ∀ x, r i x ∈ U → x ∈ Set.range (g i)) :
-    q ⁻¹' U = Set.range (ι X g j) := by
+    q ⁻¹' U = Set.range (Stacks.AlgebraicGeometry.WideSpanGlue.ι X g j) := by
   ext y
   constructor
   · intro hy
-    obtain ⟨i, x, rfl⟩ := ι_jointly_surjective X g y
+    obtain ⟨i, x, rfl⟩ := Stacks.AlgebraicGeometry.WideSpanGlue.ι_jointly_surjective X g y
     rw [Set.mem_preimage, ← Scheme.Hom.comp_apply, hq] at hy
     rcases eq_or_ne i j with rfl | hij
     · exact ⟨x, rfl⟩
     · obtain ⟨w, rfl⟩ := h i hij x hy
-      exact ⟨g j w, by rw [← Scheme.Hom.comp_apply, glue_condition X g j i, Scheme.Hom.comp_apply]⟩
+      exact ⟨g j w, by rw [← Scheme.Hom.comp_apply, Stacks.AlgebraicGeometry.WideSpanGlue.glue_condition X g j i, Scheme.Hom.comp_apply]⟩
   · rintro ⟨x, rfl⟩
     rw [Set.mem_preimage, ← Scheme.Hom.comp_apply, hq]
     exact hj x
@@ -69,13 +69,13 @@ theorem exists_family_of_forall_isLocalization_atPrime (A L : Type u) [CommRing 
       ∃ (A' : Type u) (_ : CommRing A') (_ : Algebra A A') (_ : Algebra A' L)
         (_ : IsScalarTower A A' L) (_ : IsLocalization.AtPrime A' m)
         (X : Scheme.{u}) (p : X ⟶ Spec (.of A'))
-        (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap A' L)))),
+        (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap A' L)))),
         e.hom ≫ pullback.snd _ _ = c ∧ IsProper p ∧ Flat p ∧ LocallyOfFinitePresentation p ∧
-          IsAtWorstNodalOfRelativeDimensionOne p ∧ ∀ s, IsStableFibreOfGenus g p s) :
+          AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p ∧ ∀ s, AlgebraicGeometry.IsStableFibreOfGenus g p s) :
     ∃ (Y : Scheme.{u}) (p : Y ⟶ Spec (.of A))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap A L)))),
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap A L)))),
       e.hom ≫ pullback.snd _ _ = c ∧ IsProper p ∧ Flat p ∧ LocallyOfFinitePresentation p ∧
-        IsAtWorstNodalOfRelativeDimensionOne p ∧ ∀ s, IsStableFibreOfGenus g p s := by
+        AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p ∧ ∀ s, AlgebraicGeometry.IsStableFibreOfGenus g p s := by
   classical
   choose A' iR iAA' iA'L iT iL X p e he hP hF hLFP hN hS using
     fun m : {m : Ideal A // m.IsMaximal} => @h m.val m.property
@@ -106,10 +106,10 @@ theorem exists_family_of_forall_isLocalization_atPrime (A L : Type u) [CommRing 
   have hgq : ∀ m, gm m ≫ (p m ≫ jm m) = c ≫ jL := fun m => by
     simp only [gm, Category.assoc]
     rw [pullback.condition_assoc, htj, ← Category.assoc, he m]
-  let Y := WideSpanGlue.glued X gm
-  let q : Y ⟶ Spec (.of A) := WideSpanGlue.desc X gm (fun m => p m ≫ jm m) (c ≫ jL) hgq
-  have hιq : ∀ m, WideSpanGlue.ι X gm m ≫ q = p m ≫ jm m :=
-    WideSpanGlue.ι_desc X gm (fun m => p m ≫ jm m) (c ≫ jL) hgq
+  let Y := AlgebraicGeometry.WideSpanGlue.glued X gm
+  let q : Y ⟶ Spec (.of A) := AlgebraicGeometry.WideSpanGlue.desc X gm (fun m => p m ≫ jm m) (c ≫ jL) hgq
+  have hιq : ∀ m, AlgebraicGeometry.WideSpanGlue.ι X gm m ≫ q = p m ≫ jm m :=
+    AlgebraicGeometry.WideSpanGlue.ι_desc X gm (fun m => p m ≫ jm m) (c ≫ jL) hgq
   have hne : Nonempty {m : Ideal A // m.IsMaximal} := by
     obtain ⟨M, hM⟩ := Ideal.exists_maximal A
     exact ⟨⟨M, hM⟩⟩
@@ -118,8 +118,8 @@ theorem exists_family_of_forall_isLocalization_atPrime (A L : Type u) [CommRing 
     obtain ⟨M, hM, hle⟩ := Ideal.exists_le_maximal x.asIdeal x.isPrime.ne_top
     obtain ⟨y, hy⟩ := (hrange ⟨M, hM⟩ x).mpr hle
     exact ⟨⟨M, hM⟩, y, hy⟩
-  have hpre : ∀ m, q ⁻¹ᵁ (jm m).opensRange = (WideSpanGlue.ι X gm m).opensRange := fun m => by
-    refine TopologicalSpace.Opens.ext <| WideSpanGlue.preimage_eq_range_ι X gm hιq
+  have hpre : ∀ m, q ⁻¹ᵁ (jm m).opensRange = (AlgebraicGeometry.WideSpanGlue.ι X gm m).opensRange := fun m => by
+    refine TopologicalSpace.Opens.ext <| AlgebraicGeometry.WideSpanGlue.preimage_eq_range_ι X gm hιq
       (U := Set.range (jm m)) (fun x => ⟨p m x, (Scheme.Hom.comp_apply _ _ _).symm⟩) ?_
     intro i hi x hx
     rw [Scheme.Hom.comp_apply] at hx
@@ -135,8 +135,8 @@ theorem exists_family_of_forall_isLocalization_atPrime (A L : Type u) [CommRing 
       rw [Scheme.Pullback.range_fst]
       exact ⟨w, hw'⟩
     exact ⟨(e i).inv v, by simp only [gm, ← Scheme.Hom.comp_apply, Iso.inv_hom_id_assoc]⟩
-  have hpb : ∀ m, IsPullback (WideSpanGlue.ι X gm m) (p m) q (jm m) := fun m =>
-    (IsOpenImmersion.isPullback (p m) (WideSpanGlue.ι X gm m) (jm m) q (hιq m) (hpre m)).flip
+  have hpb : ∀ m, IsPullback (AlgebraicGeometry.WideSpanGlue.ι X gm m) (p m) q (jm m) := fun m =>
+    (IsOpenImmersion.isPullback (p m) (AlgebraicGeometry.WideSpanGlue.ι X gm m) (jm m) q (hιq m) (hpre m)).flip
   let 𝒰 : (Spec (.of A)).OpenCover :=
     Scheme.Cover.mkOfCovers {m : Ideal A // m.IsMaximal} (fun m => Spec (.of (A' m))) jm hcov
   have hloc : ∀ (Q : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget Q],
@@ -153,7 +153,7 @@ theorem exists_family_of_forall_isLocalization_atPrime (A L : Type u) [CommRing 
     IsPullback.of_iso_pullback ⟨by
       simp only [gm, Category.assoc]
       rw [pullback.condition, ← Category.assoc, he m₀]⟩ (e m₀) rfl (he m₀)
-  have hgen : IsPullback (gm m₀ ≫ WideSpanGlue.ι X gm m₀) c q jL := by
+  have hgen : IsPullback (gm m₀ ≫ AlgebraicGeometry.WideSpanGlue.ι X gm m₀) c q jL := by
     have := hpbC.paste_horiz (hpb m₀)
     rwa [htj] at this
   have : IsZariskiLocalAtTarget (@Flat.{u}) :=
@@ -162,10 +162,10 @@ theorem exists_family_of_forall_isLocalization_atPrime (A L : Type u) [CommRing 
     HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFinitePresentation.{u})
   refine ⟨Y, q, hgen.isoPullback, hgen.isoPullback_hom_snd, hloc @IsProper hP, hloc @Flat hF,
     hloc @LocallyOfFinitePresentation hLFP,
-    hloc (@IsAtWorstNodalOfRelativeDimensionOne) hN, ?_⟩
+    hloc (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne) hN, ?_⟩
   intro s
   obtain ⟨m, s', rfl⟩ := hcov s
-  exact IsStableFibreOfGenus.of_isPullback (hpb m) s' (hS m s')
+  exact AlgebraicGeometry.IsStableFibreOfGenus.of_isPullback (hpb m) s' (hS m s')
 
 end Stacks.Models
 

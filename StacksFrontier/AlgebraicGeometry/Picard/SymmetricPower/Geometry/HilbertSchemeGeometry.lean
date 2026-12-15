@@ -68,22 +68,22 @@ private theorem irreducibleSpace_of_isIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) [IsIs
 private theorem isIntegral_and_krullDim_of_smooth_irreducible {K : Type u} [Field K]
     (d : ℕ) (H : Over (Spec (.of K)))
     [hsm : SmoothOfRelativeDimension d H.hom] [IrreducibleSpace H.left] :
-    IsIntegral H.left ∧ topologicalKrullDim H.left = d := by
+    AlgebraicGeometry.IsIntegral H.left ∧ topologicalKrullDim H.left = d := by
   have : Nonempty H.left := inferInstance
   have : Smooth H.hom := hsm.smooth
-  have : IsReduced H.left := isReduced_of_smooth H.hom
+  have : AlgebraicGeometry.IsReduced H.left := AlgebraicGeometry.isReduced_of_smooth H.hom
   exact ⟨isIntegral_of_irreducibleSpace_of_isReduced _,
-    topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d H.hom⟩
+    AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d H.hom⟩
 
 /-- **The Hilbert schemes of points of a smooth proper curve are proper and irreducible.** Let
 `H d` represent `Hilb^d_{X/k}` for every `d`. Then `H d` is proper over `k` with irreducible
 underlying space. -/
-theorem isProper_hom_and_irreducibleSpace_of_represents [IsCurve k f] [Smooth f] [IsProper f]
+theorem isProper_hom_and_irreducibleSpace_of_represents [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     (H : ℕ → Over (Spec (.of k)))
     (hH : ∀ d : ℕ, RepresentsHilbertFunctorOfRank (Over.mk f) (H d) d) (d : ℕ) :
     IsProper (H d).hom ∧ IrreducibleSpace (H d).left := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve _ f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve _ f
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   induction d with
   | zero =>
@@ -106,7 +106,7 @@ theorem isProper_hom_and_irreducibleSpace_of_represents [IsCurve k f] [Smooth f]
       exact Nat.succ_le_succ (Nat.zero_le d)
     have hsrc : IsProper (H d ⨯ Over.mk f).hom := isProper_prod_hom f (H d)
     have : IrreducibleSpace (H d ⨯ Over.mk f).left :=
-      irreducibleSpace_prod_left k (H d) (Over.mk f)
+      AlgebraicGeometry.irreducibleSpace_prod_left k (H d) (Over.mk f)
     have hpq : p ≫ (H (d + 1)).hom = (H d ⨯ Over.mk f).hom := Over.w a
     have : UniversallyClosed (p ≫ (H (d + 1)).hom) := by
       rw [hpq]
@@ -115,7 +115,7 @@ theorem isProper_hom_and_irreducibleSpace_of_represents [IsCurve k f] [Smooth f]
       UniversallyClosed.of_comp_surjective p (H (d + 1)).hom
     have : UniversallyClosed a.left := inferInstanceAs (UniversallyClosed p)
     have : Surjective a.left := hsurj
-    have hsep : IsSeparated (H (d + 1)).hom := isSeparated_of_surjective_universallyClosed a
+    have hsep : IsSeparated (H (d + 1)).hom := AlgebraicGeometry.isSeparated_of_surjective_universallyClosed a
     have : Smooth (H (d + 1)).hom :=
       (smoothOfRelativeDimension_of_represents H hH (d + 1)).smooth
     have : LocallyOfFiniteType (H (d + 1)).hom := inferInstance
@@ -126,13 +126,13 @@ theorem isProper_hom_and_irreducibleSpace_of_represents [IsCurve k f] [Smooth f]
 algebraically closed field, let `X` be a smooth proper curve over `k`, and let `H d` represent
 the Hilbert functor `Hilb^d_{X/k}` for every `d`. Then `H d` is a proper variety over `k`, smooth
 of relative dimension `d`, irreducible (hence connected) and of dimension `d`. -/
-theorem hilbertScheme_isProper_smooth_irreducible_dim [IsCurve k f] [Smooth f] [IsProper f]
+theorem hilbertScheme_isProper_smooth_irreducible_dim [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     (H : ℕ → Over (Spec (.of k)))
     (hH : ∀ d : ℕ, RepresentsHilbertFunctorOfRank (Over.mk f) (H d) d) (d : ℕ) :
     IsProper (H d).hom ∧ SmoothOfRelativeDimension d (H d).hom ∧ IrreducibleSpace (H d).left ∧
-      IsIntegral (H d).left ∧ topologicalKrullDim (H d).left = d := by
+      AlgebraicGeometry.IsIntegral (H d).left ∧ topologicalKrullDim (H d).left = d := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve _ f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve _ f
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   obtain ⟨hprop, hirr⟩ := isProper_hom_and_irreducibleSpace_of_represents f H hH d
   have : SmoothOfRelativeDimension d (H d).hom := smoothOfRelativeDimension_of_represents H hH d
@@ -143,12 +143,12 @@ theorem hilbertScheme_isProper_smooth_irreducible_dim [IsCurve k f] [Smooth f] [
 closed field and `X` a smooth proper curve over `k` such that every Hilbert functor
 `Hilb^e_{X/k}` is representable. Then any scheme `H` representing `Hilb^d_{X/k}` is a proper
 variety over `k`, smooth of relative dimension `d`, irreducible and of dimension `d`. -/
-theorem isProper_smooth_irreducible_dim_of_represents [IsCurve k f] [Smooth f] [IsProper f]
+theorem isProper_smooth_irreducible_dim_of_represents [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     (hall : ∀ e : ℕ, ∃ H : Over (Spec (.of k)),
       Nonempty (RepresentsHilbertFunctorOfRank (Over.mk f) H e))
     {d : ℕ} {H : Over (Spec (.of k))} (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
     IsProper H.hom ∧ SmoothOfRelativeDimension d H.hom ∧ IrreducibleSpace H.left ∧
-      IsIntegral H.left ∧ topologicalKrullDim H.left = d := by
+      AlgebraicGeometry.IsIntegral H.left ∧ topologicalKrullDim H.left = d := by
   choose Hs hHs using hall
   let hHs' : ∀ e, RepresentsHilbertFunctorOfRank (Over.mk f) (Hs e) e := fun e => (hHs e).some
   obtain ⟨_, _, _, -, -⟩ := hilbertScheme_isProper_smooth_irreducible_dim f Hs hHs' d

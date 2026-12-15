@@ -54,9 +54,11 @@ complete intersection except the two bases.
 * [Stacks Project, Section 15.124 (Tag 0FJI)](https://stacks.math.columbia.edu/tag/0FJI)
 -/
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v
 
@@ -66,27 +68,27 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
 /-- The cotangent space of a finite family of generators is a finite module, being free on the
 differentials of the generators. -/
-instance Generators.finite_cotangentSpace {ι : Type*} [Finite ι] (P : Generators A B ι) :
+instance Generators.finite_cotangentSpace {ι : Type*} [Finite ι] (P : Algebra.Generators A B ι) :
     Module.Finite B P.toExtension.CotangentSpace :=
   Module.Finite.of_basis P.cotangentSpaceBasis
 
 /-- The conormal module of a relative global complete intersection is free, on the classes of the
 relations. -/
 instance Presentation.free_cotangent {ι : Type*} [Finite ι] {c : ℕ}
-    (P : Presentation A B ι (Fin c)) [P.IsRelativeGlobalCompleteIntersection] :
+    (P : Algebra.Presentation A B ι (Fin c)) [(IsRelativeGlobalCompleteIntersection P)] :
     Module.Free B P.toExtension.Cotangent := by
-  obtain ⟨b, -⟩ := P.exists_basis_cotangent_relation
+  obtain ⟨b, -⟩ := (exists_basis_cotangent_relation P)
   exact Module.Free.of_basis b
 
 /-- The conormal module of a relative global complete intersection is a finite module, being free
 on the classes of the relations. -/
 instance Presentation.finite_cotangent {ι : Type*} [Finite ι] {c : ℕ}
-    (P : Presentation A B ι (Fin c)) [P.IsRelativeGlobalCompleteIntersection] :
+    (P : Algebra.Presentation A B ι (Fin c)) [(IsRelativeGlobalCompleteIntersection P)] :
     Module.Finite B P.toExtension.Cotangent := by
-  obtain ⟨b, -⟩ := P.exists_basis_cotangent_relation
+  obtain ⟨b, -⟩ := (exists_basis_cotangent_relation P)
   exact Module.Finite.of_basis b
 
-variable {n : ℕ} (P : Presentation A B (Fin n) (Fin n))
+variable {n : ℕ} (P : Algebra.Presentation A B (Fin n) (Fin n))
 
 /-- The Jacobian matrix of a presentation with as many relations as variables: its `(i, j)` entry
 is the partial derivative of the `j`-th relation by the `i`-th variable, read in the presented
@@ -97,7 +99,7 @@ noncomputable def Presentation.relationJacobiMatrix : Matrix (Fin n) (Fin n) B :
 /-- The `(i, j)` entry of the Jacobian matrix is the partial derivative of the `j`-th relation by
 the `i`-th variable. -/
 theorem Presentation.relationJacobiMatrix_apply (i j : Fin n) :
-    P.relationJacobiMatrix i j = aeval P.val (pderiv i (P.relation j)) :=
+    (relationJacobiMatrix P i j) = aeval P.val (pderiv i (P.relation j)) :=
   rfl
 
 /-- In a basis of the conormal module given by the classes of the relations and the basis `dxᵢ`
@@ -106,22 +108,22 @@ of the cotangent space, the differential of the naive cotangent complex is the J
 in the basis of the relation classes and the basis dx_i, is the matrix df_j/dx_i"]
 theorem Presentation.toMatrix_cotangentComplex_eq_relationJacobiMatrix
     (b : Module.Basis (Fin n) B P.toExtension.Cotangent)
-    (hb : ∀ i, b i = Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) :
+    (hb : ∀ i, b i = Algebra.Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) :
     LinearMap.toMatrix b P.cotangentSpaceBasis P.toExtension.cotangentComplex =
-      P.relationJacobiMatrix := by
+      (relationJacobiMatrix P) := by
   ext i j
-  rw [LinearMap.toMatrix_apply, hb j, Extension.cotangentComplex_mk,
-    Generators.cotangentSpaceBasis_repr_one_tmul]
+  rw [LinearMap.toMatrix_apply, hb j, Algebra.Extension.cotangentComplex_mk,
+    Algebra.Generators.cotangentSpaceBasis_repr_one_tmul]
   rfl
 
-variable [P.IsRelativeGlobalCompleteIntersection]
+variable [(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
 
 /-- The naive cotangent complex of a relative global complete intersection with as many relations
 as variables has rank zero: both of its terms are free of rank the number of variables. -/
 @[stacks 0FKC "the two terms of NL_{B/A} have equal rank, so delta(NL_{B/A}) is defined"]
 theorem Presentation.isRankZero_cotangentComplex :
     TwoTermComplex.IsRankZero P.toExtension.cotangentComplex := by
-  obtain ⟨b, -⟩ := P.exists_basis_cotangent_relation
+  obtain ⟨b, -⟩ := (exists_basis_cotangent_relation P)
   exact fun p ↦ ProjectiveDeterminant.rankAtStalk_eq_of_bases b P.cotangentSpaceBasis p
 
 /-- The determinant line of the naive cotangent complex of a relative global complete
@@ -140,12 +142,12 @@ classes of the relations to the wedge of the `dxᵢ`. -/
 wedge of the dx_i"]
 theorem Presentation.coe_cotangentDeterminantBasis_apply
     (b : Module.Basis (Fin n) B P.toExtension.Cotangent)
-    (hb : ∀ i, b i = Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) (k : Fin 1)
+    (hb : ∀ i, b i = Algebra.Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) (k : Fin 1)
     (x : ProjectiveDeterminant.module (R := B) (M := P.toExtension.Cotangent))
     (hx : (x : ExteriorAlgebra B P.toExtension.Cotangent) =
       ExteriorAlgebra.ιMulti B n
-        fun j ↦ Extension.Cotangent.mk ⟨P.relation j, P.relation_mem_ker j⟩) :
-    ((P.cotangentDeterminantBasis b k x :
+        fun j ↦ Algebra.Extension.Cotangent.mk ⟨P.relation j, P.relation_mem_ker j⟩) :
+    (((cotangentDeterminantBasis P b k x) :
         ProjectiveDeterminant.module (R := B) (M := P.toExtension.CotangentSpace)) :
           ExteriorAlgebra B P.toExtension.CotangentSpace) =
       ExteriorAlgebra.ιMulti B n P.cotangentSpaceBasis := by
@@ -165,13 +167,13 @@ pre-existing general construction `ProjectiveDeterminant.map`, defined with no r
 any Jacobian or basis, and this computes it in the two ordered bases"]
 theorem Presentation.delta_cotangentComplex_eq
     (b : Module.Basis (Fin n) B P.toExtension.Cotangent)
-    (hb : ∀ i, b i = Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) (k : Fin 1) :
-    TwoTermComplex.delta P.toExtension.cotangentComplex P.isRankZero_cotangentComplex =
-      P.relationJacobiMatrix.det • P.cotangentDeterminantBasis b k := by
+    (hb : ∀ i, b i = Algebra.Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) (k : Fin 1) :
+    TwoTermComplex.delta P.toExtension.cotangentComplex (isRankZero_cotangentComplex P) =
+      (relationJacobiMatrix P).det • (cotangentDeterminantBasis P) b k := by
   rw [Presentation.cotangentDeterminantBasis, ProjectiveDeterminant.basisHom_apply]
   change ProjectiveDeterminant.map _ P.toExtension.cotangentComplex = _
   rw [ProjectiveDeterminant.map_eq_det_toMatrix_smul_basisEquiv b P.cotangentSpaceBasis,
-    P.toMatrix_cotangentComplex_eq_relationJacobiMatrix b hb]
+    (toMatrix_cotangentComplex_eq_relationJacobiMatrix P b hb)]
 
 /-- The local Jacobian picture of the determinant of the naive cotangent complex: the conormal
 module has a basis of relation classes in which the differential of the naive cotangent complex
@@ -179,20 +181,20 @@ is the Jacobian matrix and the canonical section of the determinant line is the 
 determinant times the corresponding generator. -/
 def Presentation.HasJacobianDelta : Prop :=
   ∃ b : Module.Basis (Fin n) B P.toExtension.Cotangent,
-    (∀ i, b i = Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) ∧
+    (∀ i, b i = Algebra.Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩) ∧
     (LinearMap.toMatrix b P.cotangentSpaceBasis P.toExtension.cotangentComplex =
-      P.relationJacobiMatrix) ∧
-    (TwoTermComplex.delta P.toExtension.cotangentComplex P.isRankZero_cotangentComplex =
-      P.relationJacobiMatrix.det • P.cotangentDeterminantBasis b 0)
+      (relationJacobiMatrix P)) ∧
+    (TwoTermComplex.delta P.toExtension.cotangentComplex (isRankZero_cotangentComplex P) =
+      (relationJacobiMatrix P).det • (cotangentDeterminantBasis P) b 0)
 
 /-- A relative global complete intersection presentation with as many relations as variables has
 the local Jacobian picture of the determinant of its naive cotangent complex. -/
 @[stacks 0FKC "the four assertions bundled for one square relative global complete
 intersection presentation"]
-theorem Presentation.hasJacobianDelta : P.HasJacobianDelta := by
-  obtain ⟨b, hb⟩ := P.exists_basis_cotangent_relation
-  exact ⟨b, hb, P.toMatrix_cotangentComplex_eq_relationJacobiMatrix b hb,
-    P.delta_cotangentComplex_eq b hb 0⟩
+theorem Presentation.hasJacobianDelta : (HasJacobianDelta P) := by
+  obtain ⟨b, hb⟩ := (exists_basis_cotangent_relation P)
+  exact ⟨b, hb, (toMatrix_cotangentComplex_eq_relationJacobiMatrix P b hb),
+    (delta_cotangentComplex_eq P b hb 0)⟩
 
 /-! ### The conormal basis -/
 
@@ -203,3 +205,4 @@ classes f-bar_i" Algebra.Presentation.exists_basis_cotangent_relation
 end
 
 end Algebra
+end Stacks

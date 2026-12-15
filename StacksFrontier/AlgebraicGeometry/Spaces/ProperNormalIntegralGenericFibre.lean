@@ -34,24 +34,26 @@ all of `T`, the vanishing locus being closed under generization in the complemen
 * [Stacks Project, Tag 0ABV](https://stacks.math.columbia.edu/tag/0ABV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- On a reduced scheme a global function vanishing at every generic point of an irreducible
 component is zero: its basic open is closed under generization and contains no generic point,
 so it is empty. -/
-theorem eq_zero_of_forall_genericPoints_not_mem_basicOpen {T : Scheme.{u}} [IsReduced T]
+theorem eq_zero_of_forall_genericPoints_not_mem_basicOpen {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced T]
     (s : Γ(T, ⊤)) (h : ∀ u ∈ genericPoints T, u ∉ T.basicOpen s) : s = 0 := by
-  apply eq_zero_of_basicOpen_eq_bot
+  apply AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot
   ext v
   simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
   intro hv
@@ -81,7 +83,7 @@ theorem map_eq_genericPoint_of_mem_genericPoints {X Y : AlgebraicSpaces B S hS} 
     (hξ : localRingDimension B S hS ξ = 0)
     (hgen : ∀ x ∈ genericPoints (points B S hS X.obj), pointsMap B S hS X.obj f.hom x = ξ)
     (W : SmallEtale B S hS Y.obj)
-    [IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W))]
+    [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W))]
     {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ (chartBaseChangeSpace B S hS f W).obj)
     (ha : IsEtale B S hS a) (m : T ⟶ (SmallEtale.toOver B S hS Y.obj).obj W)
     (hm : yoneda.map m = a ≫ (chartBaseChangeProjection B S hS f W).hom)
@@ -137,12 +139,12 @@ point `ξ` of `Y` of codimension `0`, let `W` be an integral étale chart of `Y`
 `(X ×_Y W) ×_W K ⟶ X ×_Y W` is injective. -/
 theorem injective_globalFunctionsMap_pullback_fst_of_genericPoint {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y)
-    (hXred : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hXdec : IsDecentSpace B S hS X.obj) {ξ : points B S hS Y.obj}
     (hξ : localRingDimension B S hS ξ = 0)
     (hgen : ∀ x ∈ genericPoints (points B S hS X.obj), pointsMap B S hS X.obj f.hom x = ξ)
     (W : SmallEtale B S hS Y.obj)
-    [IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W))]
+    [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W))]
     {K : BigFppfOver B S hS} (ι : K ⟶ (SmallEtale.toOver B S hS Y.obj).obj W)
     (hι : ∀ z, (BigFppfOver.toScheme B S hS).map ι z =
       genericPoint ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W)))
@@ -168,7 +170,7 @@ theorem injective_globalFunctionsMap_pullback_fst_of_genericPoint {X Y : Algebra
   have hincl : IsEtale B S hS incl.hom := (chartBaseChange B S hS f W).property
   have haX : IsEtale B S hS (a ≫ incl.hom) :=
     isEtale_comp B S hS (isEtale_of_presheaf_etale B S hS hetale) hincl
-  have hTred : IsReduced ((BigFppfOver.toScheme B S hS).obj T) :=
+  have hTred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) :=
     (exists_atlas_iff_forall_etale B S hS X.obj _ X.property).mp hXred T (a ≫ incl.hom)
       (presheaf_etale_of_isEtale B S hS haX)
   let m : T ⟶ Wo := smallEtaleChartMapToBase B S hS proj.hom c₀
@@ -189,7 +191,7 @@ theorem injective_globalFunctionsMap_pullback_fst_of_genericPoint {X Y : Algebra
   have hlift : (yoneda.map fstE ≫ a) ≫ proj.hom = yoneda.map sndE ≫ yoneda.map ι := by
     rw [Category.assoc]
     exact (congrArg (yoneda.map fstE ≫ ·) hm.symm).trans hEsq.w
-  let e : yoneda.obj E ⟶ (pullback proj (schemeSpaceMap ι)).obj :=
+  let e : yoneda.obj E ⟶ (Limits.pullback proj (schemeSpaceMap ι)).obj :=
     sqK.lift (yoneda.map fstE ≫ a) (yoneda.map sndE) hlift
   have he₁ : e ≫ τ.hom = yoneda.map fstE ≫ a := sqK.lift_fst _ _ _
   have he₂ : e ≫ hK.hom = yoneda.map sndE := sqK.lift_snd _ _ _
@@ -198,13 +200,13 @@ theorem injective_globalFunctionsMap_pullback_fst_of_genericPoint {X Y : Algebra
     rw [he₂]
     exact hm ▸ hEsq.flip
   have hetE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e :=
     (MorphismProperty.relative_isStableUnderBaseChange _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange).of_isPullback hEe.flip
         hetale
-  let cE : SmallEtale B S hS (pullback proj (schemeSpaceMap ι)).obj :=
+  let cE : SmallEtale B S hS (Limits.pullback proj (schemeSpaceMap ι)).obj :=
     ⟨CostructuredArrow.mk e, hetE⟩
   have hval : (globalFunctionsMap B S hS τ s).val (op cE) =
       ((BigFppfOver.toScheme B S hS).map fstE).appTop.hom (s.val (op c₀)) :=
@@ -240,7 +242,7 @@ theorem injective_globalFunctionsMap_pullback_fst_of_genericPoint {X Y : Algebra
     change (BigFppfOver.toScheme B S hS).map fstE (pointsToScheme B S hS E w) ∈
       ((BigFppfOver.toScheme B S hS).obj T).basicOpen σ
     rwa [hu']
-  rwa [Scheme.preimage_basicOpen, hzero', Scheme.basicOpen_zero] at hmem
+  rwa [AlgebraicGeometry.Scheme.preimage_basicOpen, hzero', AlgebraicGeometry.Scheme.basicOpen_zero] at hmem
 
 /-- **Constant global functions on the fibre over a point pass to the fibre over a chart.**  Let
 `f : X ⟶ Y` be proper, let `ρ : Kξ ⟶ Y` be a morphism from the spectrum of a field, and suppose
@@ -255,7 +257,7 @@ base change along `g`, which is flat since `Kξ` is the spectrum of a field, so 
 theorem bijective_globalFunctionsMap_pullback_snd_of_factor {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom) {Kξ : BigFppfOver B S hS}
     (ρ : schemeSpace Kξ ⟶ Y) {k : Type u} [Field k]
-    (eκ : (BigFppfOver.toScheme B S hS).obj Kξ ≅ Spec (CommRingCat.of k))
+    (eκ : (BigFppfOver.toScheme B S hS).obj Kξ ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (h6 : Function.Bijective (globalFunctionsMap B S hS (pullback.snd f ρ)))
     (W : SmallEtale B S hS Y.obj) {K : BigFppfOver B S hS}
     (ι : K ⟶ (SmallEtale.toOver B S hS Y.obj).obj W) (g : K ⟶ Kξ)
@@ -268,7 +270,7 @@ theorem bijective_globalFunctionsMap_pullback_snd_of_factor {X Y : AlgebraicSpac
   have sqXW : IsPullback proj incl V.obj.hom f := (spacesBaseChange B S hS f).isPullback V
   have hξP : IsProper B S hS (pullback.snd f ρ).hom :=
     (isProper_isStableUnderBaseChange B S hS).of_isPullback (IsPullback.of_hasPullback f ρ) hf
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Kξ) := IsAffine.of_isIso eκ.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Kξ) := AlgebraicGeometry.IsAffine.of_isIso eκ.hom
   have : IsIso (smallEtaleRingedToposHom B S hS (pullback.snd f ρ)).fSharp :=
     isIso_fSharp_of_bijective_globalFunctionsMap _ hξP
       (isAffineSpace_yoneda B S hS Kξ inferInstance) h6
@@ -278,7 +280,7 @@ theorem bijective_globalFunctionsMap_pullback_snd_of_factor {X Y : AlgebraicSpac
   have hw : (τ ≫ incl) ≫ f = (hK ≫ schemeSpaceMap g) ≫ ρ := by
     rw [Category.assoc, ← sqXW.w, reassoc_of% hcond, Category.assoc, hg]
     exact Category.assoc _ _ _
-  let θ : pullback proj (schemeSpaceMap ι) ⟶ pullback f ρ := pullback.lift _ _ hw
+  let θ : Limits.pullback proj (schemeSpaceMap ι) ⟶ Limits.pullback f ρ := pullback.lift _ _ hw
   have hθ : θ ≫ pullback.fst f ρ = τ ≫ incl := pullback.lift_fst _ _ _
   have hout : IsPullback (θ ≫ pullback.fst f ρ) hK f (schemeSpaceMap g ≫ ρ) := by
     rw [hθ, hg]
@@ -294,3 +296,4 @@ theorem bijective_globalFunctionsMap_pullback_snd_of_factor {X Y : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

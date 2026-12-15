@@ -45,8 +45,8 @@ part of Case I of Stacks 0A5B that is read off the Kummer sequence
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -180,7 +180,7 @@ theorem finite_sheafH_zero_constantSheaf (X : Scheme.{u}) [PreconnectedSpace X]
   let e₁ := Sheaf.H.equiv₀
     ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj E)
     (isTerminalEtaleMkId X)
-  let e₂ := (smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v} X (ToType E) T)
+  let e₂ := (AlgebraicGeometry.smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v} X (ToType E) T)
   have hfin : Finite (LocallyConstant X (ToType E)) := by
     by_cases hX : Nonempty X
     · obtain ⟨x₀⟩ := hX
@@ -241,7 +241,7 @@ private theorem nonempty_constantSheaf_iso_rootsOfUnitySheaf_of_isUnit (g : X �
   Stacks.Kummer.nonempty_constantSheaf_iso_rootsOfUnitySheaf.{u, v} k g ℓ
     (Nat.pos_of_ne_zero (ne_zero_of_isUnit_natCast hℓk)) hℓk E hE
 
-variable [IsCurve k g] [Smooth g]
+variable [AlgebraicGeometry.IsCurve k g] [Smooth g]
 
 include g
 
@@ -303,7 +303,7 @@ theorem isDegreeTwoOpenRestrictionSurjective_constantSheaf_of_multiplicative
         (etaleAbelianInverseImageMultiplicativeSheafIso.{u, v} U.ι) 2).2
         (subsingleton_sheafH_multiplicativeSheaf_opens_of_smoothCurve g U 2 le_rfl)) (hpic U)
 
-omit g [IsAlgClosed k] [IsCurve k g] [Smooth g] in
+omit g [IsAlgClosed k] [AlgebraicGeometry.IsCurve k g] [Smooth g] in
 /-- **Statement (3) of Situation 0A52 for `𝐙/ℓ𝐙`, `ℓ` invertible in `k`.** For a constant sheaf
 `F` on the small étale site of a `k`-scheme whose value is cyclic of order `ℓ` with `ℓ`
 invertible in `k`, if `F` is `p`-power torsion for `p = char(k) > 0` then `F = 0`, `p` and `ℓ`
@@ -346,7 +346,7 @@ theorem subsingleton_sheafH_two_rootsOfUnitySheaf_of_divisible
     (show 1 + 1 = 2 from rfl)
   obtain ⟨d, rfl⟩ := hdiv x
   let S := Stacks.Kummer.kummerSequence.{u, v} X ℓ
-  let d' : Ext ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
+  let d' : Abelian.Ext ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
     (AddCommGrpCat.of (ULift ℤ))) S.X₂ 1 := d
   have hn : ∀ n : ℕ, d'.comp (Ext.mk₀ (n • 𝟙 S.X₂)) (add_zero 1) = n • d' := by
     intro n

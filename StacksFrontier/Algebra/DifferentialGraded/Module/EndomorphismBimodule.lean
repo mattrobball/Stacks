@@ -73,9 +73,10 @@ throughout this chapter.
   [Tag 09SA](https://stacks.math.columbia.edu/tag/09SA) for the use made of this bimodule.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u v w
 
@@ -383,3 +384,4 @@ theorem bijective_cohomologyEndomorphismComparison_endomorphism
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

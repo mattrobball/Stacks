@@ -24,16 +24,18 @@ extension. Given a charted presentation of `f`, the ambient space `X'` comes wit
   `X ⟶ X' ⟶ Y` is `f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w v' u' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical comparison `f⁻¹𝒪_Y ≅ i⁻¹g⁻¹𝒪_Y` of inverse images for `i ≫ g = f`: the
 composition law of [Stacks Project, Tag 03G8] in inverse-image form, the mate of the cartesian
@@ -105,7 +107,7 @@ theorem leftAdjointUniq_comp_homEquiv_symm {Cy Cx' Cx : Type*} [Category Cy] [Ca
     (((adjP.comp adjI).ofNatIsoRight ν).leftAdjointUniq adjF).hom.app O ≫
         (adjF.homEquiv O A).symm (p' ≫ RP.map ψ ≫ ν.hom.app A) =
       LI.map ((adjP.homEquiv O O').symm p') ≫ (adjI.homEquiv O' A).symm ψ := by
-  rw [Adjunction.leftAdjointUniq_ofNatIsoRight_hom_app_comp_homEquiv_symm, Category.assoc,
+  rw [CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_hom_app_comp_homEquiv_symm, Category.assoc,
     Category.assoc, Iso.hom_inv_id_app]
   rw [show RP.map ψ ≫ 𝟙 ((RI ⋙ RP).obj A) = RP.map ψ from Category.comp_id _]
   rw [Adjunction.comp_homEquiv,
@@ -216,3 +218,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

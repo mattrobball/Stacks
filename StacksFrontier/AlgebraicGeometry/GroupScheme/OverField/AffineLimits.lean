@@ -38,11 +38,13 @@ copies of `k` is represented as the function algebra `Fin n → k`.
 * [Stacks Project, Tag 0B7T](https://stacks.math.columbia.edu/tag/0B7T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,7 +52,7 @@ universe u
 def IsFilteredColimitOfFiniteProducts
     (k A : Type u) [CommRing k] [CommRing A] [Algebra k A] : Prop :=
   ∃ (I : Type u) (_ : SmallCategory I) (_ : IsFiltered I)
-    (F : Functor I (CommAlgCat.{u} k)) (c : Cocone F),
+    (F : CategoryTheory.Functor I (CommAlgCat.{u} k)) (c : Cocone F),
     Nonempty (IsColimit c) ∧ Nonempty (c.pt ≅ CommAlgCat.of k A) ∧
       ∀ i, ∃ n : ℕ, Nonempty (F.obj i ≅ CommAlgCat.of k (Fin n → k))
 
@@ -58,26 +60,26 @@ def IsFilteredColimitOfFiniteProducts
 disjoint union of copies of `X`. -/
 private noncomputable def finiteProdPullbackIso (k : CommRingCat.{u}) {J : Type u} [Finite J]
     [Small.{u} J]
-    (X : Scheme.{u}) (f : X ⟶ Spec k) :
-    (pullback (Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))) f) ≅
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec k) :
+    (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))) f) ≅
       (∐ fun _ : J => X) := by
-  let S : Scheme.{u} := Spec k
-  let α : J → Scheme.{u} := fun _ => S
-  let β : J → Scheme.{u} := fun _ => X
+  let S : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec k
+  let α : J → AlgebraicGeometry.Scheme.{u} := fun _ => S
+  let β : J → AlgebraicGeometry.Scheme.{u} := fun _ => X
   let a : Cofan α := Cofan.mk (∐ α) (Sigma.ι α)
   let ha : IsColimit a := coproductIsCoproduct α
-  let e : (∐ fun _ : J => S) ≅ Spec (CommRingCat.of (J → (k : Type u))) :=
-    asIso (sigmaSpec (fun _ : J => k))
-  let v : Spec (CommRingCat.of (J → (k : Type u))) ⟶ S :=
-    Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))
+  let e : (∐ fun _ : J => S) ≅ AlgebraicGeometry.Spec (CommRingCat.of (J → (k : Type u))) :=
+    asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => k))
+  let v : AlgebraicGeometry.Spec (CommRingCat.of (J → (k : Type u))) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))
   let w : S ⟶ S := 𝟙 S
   let u0 : a.pt ⟶ S := Sigma.desc (fun _ => w)
   have heu : e.hom ≫ v = u0 := by
     apply Sigma.hom_ext
     intro i
-    change Sigma.ι α i ≫ sigmaSpec (fun _ : J => k) ≫ v =
+    change Sigma.ι α i ≫ AlgebraicGeometry.sigmaSpec (fun _ : J => k) ≫ v =
       Sigma.ι α i ≫ Sigma.desc (fun _ : J => w)
-    rw [← Category.assoc, ι_sigmaSpec, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [← Category.assoc, AlgebraicGeometry.ι_sigmaSpec, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     have hr : (Pi.evalRingHom (fun _ : J => (k : Type u)) i).comp
         (algebraMap k (J → (k : Type u))) = RingHom.id k := by
       ext x
@@ -103,8 +105,8 @@ private noncomputable def finiteProdPullbackIso (k : CommRingCat.{u}) {J : Type 
 
 /-- The projection to `X` of the finite-stage fibre product is the fold of the identity. -/
 private theorem finiteProdPullbackIso_snd (k : CommRingCat.{u}) {J : Type u} [Finite J]
-    (X : Scheme.{u}) (f : X ⟶ Spec k) :
-    pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))) f =
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec k) :
+    pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))) f =
       (finiteProdPullbackIso k (J := J) X f).hom ≫
         Cofan.IsColimit.desc (coproductIsCoproduct (fun _ : J => X)) (fun _ => 𝟙 X) := by
   simp [finiteProdPullbackIso]
@@ -112,12 +114,12 @@ private theorem finiteProdPullbackIso_snd (k : CommRingCat.{u}) {J : Type u} [Fi
 /-- The projection to the finite-product spectrum sends the `i`-th copy of `X` to the `i`-th
 summand. -/
 private theorem finiteProdPullbackIso_fst (k : CommRingCat.{u}) {J : Type u} [Finite J]
-    (X : Scheme.{u}) (f : X ⟶ Spec k) :
-    pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))) f =
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec k) :
+    pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → (k : Type u))))) f =
       (finiteProdPullbackIso k (J := J) X f).hom ≫
         (Cofan.IsColimit.desc (coproductIsCoproduct (fun _ : J => X))
-          (fun i => f ≫ Sigma.ι (fun _ : J => Spec k) i)) ≫
-            (asIso (sigmaSpec (fun _ : J => k))).hom := by
+          (fun i => f ≫ Sigma.ι (fun _ : J => AlgebraicGeometry.Spec k) i)) ≫
+            (asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => k))).hom := by
   simp [finiteProdPullbackIso]
 
 /-- A disjoint union of copies of a space indexed by a finite discrete space is the product
@@ -142,19 +144,19 @@ space. -/
 private noncomputable def baseFiniteHomeo (k : Type u) [Field k] {J : Type u} [Finite J]
     [Small.{u} J] [TopologicalSpace J] [DiscreteTopology J] :
     J ≃ₜ PrimeSpectrum (J → k) := by
-  let α : J → Scheme.{u} := fun _ => Spec (.of k)
-  let e : J ≃ Σ i : J, Spec (.of k) := {
+  let α : J → AlgebraicGeometry.Scheme.{u} := fun _ => AlgebraicGeometry.Spec (.of k)
+  let e : J ≃ Σ i : J, AlgebraicGeometry.Spec (.of k) := {
     toFun := fun i => ⟨i, default⟩
     invFun := fun x => x.1
     left_inv := fun _ => rfl
     right_inv := fun x => by
       rcases x with ⟨i, x⟩
-      have hs : Subsingleton (Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
+      have hs : Subsingleton (AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
       exact congrArg (Sigma.mk i) (hs.elim _ _) }
   let h₁ := AlgebraicGeometry.sigmaMk α
-  let eSpec : (∐ α) ≅ Spec (.of (J → k)) := asIso (sigmaSpec (fun _ : J => CommRingCat.of k))
-  let h₂ : (∐ α : Scheme) ≃ₜ Spec (.of (J → k)) :=
-    TopCat.homeoOfIso (Scheme.forgetToTop.mapIso eSpec)
+  let eSpec : (∐ α) ≅ AlgebraicGeometry.Spec (.of (J → k)) := asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k))
+  let h₂ : (∐ α : AlgebraicGeometry.Scheme) ≃ₜ AlgebraicGeometry.Spec (.of (J → k)) :=
+    TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso eSpec)
   exact (Homeomorph.mk e continuous_of_discreteTopology
     (continuous_sigma fun _ => continuous_const)).trans (h₁.trans h₂)
 
@@ -163,40 +165,40 @@ image of the `j`-th summand. -/
 private theorem baseFiniteHomeo_apply (k : Type u) [Field k] {J : Type u} [Finite J]
     [Small.{u} J] [TopologicalSpace J] [DiscreteTopology J] (j : J) :
     baseFiniteHomeo k j =
-      (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
-        (asIso (sigmaSpec (fun _ : J => CommRingCat.of k)))))
-        ((Sigma.ι (fun _ : J => Spec (.of k)) j) default) := by
-  change (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
-      (asIso (sigmaSpec (fun _ : J => CommRingCat.of k)))))
-      (AlgebraicGeometry.sigmaMk (fun _ : J => Spec (.of k)) ⟨j, default⟩) = _
-  exact congrArg _ (AlgebraicGeometry.sigmaMk_mk (fun _ : J => Spec (.of k)) j default)
+      (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso
+        (asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k)))))
+        ((Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) j) default) := by
+  change (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso
+      (asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k)))))
+      (AlgebraicGeometry.sigmaMk (fun _ : J => AlgebraicGeometry.Spec (.of k)) ⟨j, default⟩) = _
+  exact congrArg _ (AlgebraicGeometry.sigmaMk_mk (fun _ : J => AlgebraicGeometry.Spec (.of k)) j default)
 
 /-- At a finite stage the canonical map from the fibre product to the product of underlying
 spaces is a homeomorphism. -/
 private theorem finiteProductPullback_isHomeomorph
     (k : Type u) [Field k] {J : Type u} [Finite J] [Small.{u} J]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsHomeomorph (fun x :
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f : Scheme.{u}) =>
-      ((pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x,
-       (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x)) := by
-  let β : J → Scheme.{u} := fun _ => X
-  let h₀ : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f : Scheme.{u}) ≃ₜ
-      (∐ β : Scheme) :=
-    TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f : AlgebraicGeometry.Scheme.{u}) =>
+      ((pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x,
+       (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x)) := by
+  let β : J → AlgebraicGeometry.Scheme.{u} := fun _ => X
+  let h₀ : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f : AlgebraicGeometry.Scheme.{u}) ≃ₜ
+      (∐ β : AlgebraicGeometry.Scheme) :=
+    TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso
       (finiteProdPullbackIso (CommRingCat.of k) (J := J) X f))
-  let h₁ : (∐ β : Scheme) ≃ₜ Sigma (fun _ : J => (X : Type u)) :=
+  let h₁ : (∐ β : AlgebraicGeometry.Scheme) ≃ₜ Sigma (fun _ : J => (X : Type u)) :=
     (AlgebraicGeometry.sigmaMk β).symm
   let : TopologicalSpace J := ⊥
   let : DiscreteTopology J := ⟨rfl⟩
   let h₂ : Sigma (fun _ : J => (X : Type u)) ≃ₜ J × X := sigmaProdHomeo J (X : Type u)
   let h₃ : J × X ≃ₜ PrimeSpectrum (J → k) × X :=
     (baseFiniteHomeo k).prodCongr (Homeomorph.refl X)
-  let h : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f : Scheme.{u}) ≃ₜ
+  let h : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f : AlgebraicGeometry.Scheme.{u}) ≃ₜ
       PrimeSpectrum (J → k) × X := h₀.trans (h₁.trans (h₂.trans h₃))
   have hEq : h.toFun = fun x =>
-      ((pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x,
-       (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x) := by
+      ((pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x,
+       (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x) := by
     funext x
     let z := h₁ (h₀ x)
     have hx : h₀ x = Sigma.ι β z.1 z.2 := by
@@ -208,52 +210,52 @@ private theorem finiteProductPullback_isHomeomorph
         Sigma.ι β z.1 z.2 := hx
     apply Prod.ext
     · change baseFiniteHomeo k (h₁ (h₀ x)).1 =
-        (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x
+        (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x
       rw [baseFiniteHomeo_apply]
-      have hSpec : f.base z.2 = (default : Spec (.of k)) := Subsingleton.elim _ _
+      have hSpec : f.base z.2 = (default : AlgebraicGeometry.Spec (.of k)) := Subsingleton.elim _ _
       have hι :
           Sigma.ι β z.1 ≫
             Cofan.IsColimit.desc (coproductIsCoproduct (fun _ : J => X))
-            (fun i => f ≫ Sigma.ι (fun _ : J => Spec (.of k)) i) ≫
-              (asIso (sigmaSpec (fun _ : J => CommRingCat.of k))).hom =
-          (f ≫ Sigma.ι (fun _ : J => Spec (.of k)) z.1 ≫
-            (asIso (sigmaSpec (fun _ : J => CommRingCat.of k))).hom) := by
+            (fun i => f ≫ Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) i) ≫
+              (asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k))).hom =
+          (f ≫ Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) z.1 ≫
+            (asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k))).hom) := by
         have hfac := Cofan.IsColimit.fac
           (hc := coproductIsCoproduct (fun _ : J => X))
-          (f := fun i => f ≫ Sigma.ι (fun _ : J => Spec (.of k)) i) z.1
+          (f := fun i => f ≫ Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) i) z.1
         have hfac' : Sigma.ι β z.1 ≫
             Cofan.IsColimit.desc (coproductIsCoproduct (fun _ : J => X))
-              (fun i => f ≫ Sigma.ι (fun _ : J => Spec (.of k)) i) =
-            f ≫ Sigma.ι (fun _ : J => Spec (.of k)) z.1 := by
+              (fun i => f ≫ Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) i) =
+            f ≫ Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) z.1 := by
           simpa only [Cofan.inj, Cofan.mk, Discrete.natTrans_app,
             Discrete.functor_obj] using hfac
         exact congrArg
-          (fun q => q ≫ (asIso (sigmaSpec (fun _ : J => CommRingCat.of k))).hom) hfac'
-      have hp := congrArg (fun g : Scheme.Hom _ _ => g.base x)
+          (fun q => q ≫ (asIso (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k))).hom) hfac'
+      have hp := congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ _ => g.base x)
         (finiteProdPullbackIso_fst (CommRingCat.of k) X f)
-      simp only [Scheme.Hom.comp_base, CategoryTheory.comp_apply] at hp
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base, CategoryTheory.comp_apply] at hp
       rw [hx'] at hp
-      have hcomp := congrArg (fun g : Scheme.Hom _ _ => g.base z.2) hι
-      simp only [Scheme.Hom.comp_base, CategoryTheory.comp_apply] at hcomp
-      change (sigmaSpec (fun _ : J => CommRingCat.of k)).base
-          (Sigma.ι (fun _ : J => Spec (.of k)) z.1 default) = _
-      have hpoint := congrArg (fun p : Spec (.of k) =>
-        (sigmaSpec (fun _ : J => CommRingCat.of k)).base
-          (Sigma.ι (fun _ : J => Spec (.of k)) z.1 p)) hSpec
+      have hcomp := congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ _ => g.base z.2) hι
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base, CategoryTheory.comp_apply] at hcomp
+      change (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k)).base
+          (Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) z.1 default) = _
+      have hpoint := congrArg (fun p : AlgebraicGeometry.Spec (.of k) =>
+        (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k)).base
+          (Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) z.1 p)) hSpec
       calc
-        _ = (sigmaSpec (fun _ : J => CommRingCat.of k)).base
-              (Sigma.ι (fun _ : J => Spec (.of k)) z.1 (f.base z.2)) := hpoint.symm
-        _ = (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x :=
+        _ = (AlgebraicGeometry.sigmaSpec (fun _ : J => CommRingCat.of k)).base
+              (Sigma.ι (fun _ : J => AlgebraicGeometry.Spec (.of k)) z.1 (f.base z.2)) := hpoint.symm
+        _ = (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x :=
           hcomp.symm.trans hp.symm
     · change (h₁ (h₀ x)).2 =
-        (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x
+        (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (J → k)))) f).base x
       have hz : h₁ (Sigma.ι β z.1 z.2) = z := by
         dsimp [h₁]
         rw [← AlgebraicGeometry.sigmaMk_mk β z.1 z.2]
         exact (AlgebraicGeometry.sigmaMk β).symm_apply_apply z
-      have hp := congrArg (fun g : Scheme.Hom _ _ => g.base x)
+      have hp := congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ _ => g.base x)
         (finiteProdPullbackIso_snd (CommRingCat.of k) X f)
-      rw [Scheme.Hom.comp_base] at hp
+      rw [AlgebraicGeometry.Scheme.Hom.comp_base] at hp
       rw [hx, hz]
       have hdesc :
           (Cofan.IsColimit.desc (coproductIsCoproduct (fun _ : J => X))
@@ -287,37 +289,37 @@ fibre product is the product of `X` with the underlying space of the stage. -/
 private noncomputable def finiteStagePullbackHomeo
     (k : Type u) [Field k] {B : CommAlgCat.{u} k} {J : Type u} [Finite J]
     [Small.{u} J] (e : B ≅ CommAlgCat.of k (J → k))
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
-    ((Scheme.forgetToTop.obj
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f : Scheme.{u})) : Type u) ≃ₜ
-      X × (((Over.forget (Spec (.of k))).obj
-        ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : Scheme.{u}) : Type u) := by
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    ((AlgebraicGeometry.Scheme.forgetToTop.obj
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f : AlgebraicGeometry.Scheme.{u})) : Type u) ≃ₜ
+      X × (((Over.forget (AlgebraicGeometry.Spec (.of k))).obj
+        ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : AlgebraicGeometry.Scheme.{u}) : Type u) := by
   let eSpec := (AlgebraicGeometry.algSpec (.of k)).mapIso e.op
   let ePull := (Over.pullback f).mapIso eSpec
   let hPull :
       (((Over.forget X).obj ((Over.pullback f).obj
         ((AlgebraicGeometry.algSpec (.of k)).obj
-          (Opposite.op (CommAlgCat.of k (J → k))))) : Scheme.{u}) : Type u) ≃ₜ
+          (Opposite.op (CommAlgCat.of k (J → k))))) : AlgebraicGeometry.Scheme.{u}) : Type u) ≃ₜ
         (((Over.forget X).obj ((Over.pullback f).obj
-          ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B))) : Scheme.{u}) : Type u) :=
-    TopCat.homeoOfIso (Scheme.forgetToTop.mapIso ((Over.forget X).mapIso ePull))
+          ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B))) : AlgebraicGeometry.Scheme.{u}) : Type u) :=
+    TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso ((Over.forget X).mapIso ePull))
   let hFinite :
-      (pullback (Spec.map (CommRingCat.ofHom
-        (algebraMap k (J → k)))) f : Scheme.{u}) ≃ₜ
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap k (J → k)))) f : AlgebraicGeometry.Scheme.{u}) ≃ₜ
         PrimeSpectrum (J → k) × X :=
     IsHomeomorph.homeomorph
-      (fun x => ((pullback.fst (Spec.map (CommRingCat.ofHom
+      (fun x => ((pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k (J → k)))) f).base x,
-        (pullback.snd (Spec.map (CommRingCat.ofHom
+        (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap k (J → k)))) f).base x))
       (finiteProductPullback_isHomeomorph k X f)
   let hSpec : PrimeSpectrum (J → k) ≃ₜ
-      (((Over.forget (Spec (.of k))).obj
-        ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : Scheme.{u}) : Type u) :=
-    TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
-      ((Over.forget (Spec (.of k))).mapIso eSpec))
-  let basePts := (((Over.forget (Spec (.of k))).obj
-    ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : Scheme.{u}) : Type u)
+      (((Over.forget (AlgebraicGeometry.Spec (.of k))).obj
+        ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : AlgebraicGeometry.Scheme.{u}) : Type u) :=
+    TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso
+      ((Over.forget (AlgebraicGeometry.Spec (.of k))).mapIso eSpec))
+  let basePts := (((Over.forget (AlgebraicGeometry.Spec (.of k))).obj
+    ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : AlgebraicGeometry.Scheme.{u}) : Type u)
   let hSpecX : PrimeSpectrum (J → k) × X ≃ₜ basePts × X :=
     hSpec.prodCongr (Homeomorph.refl X)
   let hSwap : basePts × X ≃ₜ X × basePts := Homeomorph.prodComm basePts X
@@ -327,12 +329,12 @@ private noncomputable def finiteStagePullbackHomeo
 private theorem finiteStagePullbackHomeo_apply
     (k : Type u) [Field k] {B : CommAlgCat.{u} k} {J : Type u} [Finite J]
     [Small.{u} J] (e : B ≅ CommAlgCat.of k (J → k))
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (x : ((Scheme.forgetToTop.obj
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f : Scheme.{u})) : Type u)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (x : ((AlgebraicGeometry.Scheme.forgetToTop.obj
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f : AlgebraicGeometry.Scheme.{u})) : Type u)) :
     finiteStagePullbackHomeo k e X f x =
-      ((pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f).base x,
-        (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f).base x) := by
+      ((pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f).base x,
+        (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (↑B)))) f).base x) := by
   let Bsch := (AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)
   let Jsch := (AlgebraicGeometry.algSpec (.of k)).obj
     (Opposite.op (CommAlgCat.of k (J → k)))
@@ -359,33 +361,33 @@ private theorem finiteStagePullbackHomeo_apply
   have hsndInv : ePullSch.inv ≫ pullback.snd Jsch.hom f =
       pullback.snd Bsch.hom f := by
     rw [← hsnd, Iso.inv_hom_id_assoc]
-  let hPull := TopCat.homeoOfIso (Scheme.forgetToTop.mapIso ePullSch)
-  let hFinite : (pullback (Spec.map (CommRingCat.ofHom
-      (algebraMap k (J → k)))) f : Scheme.{u}) ≃ₜ
+  let hPull := TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso ePullSch)
+  let hFinite : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (algebraMap k (J → k)))) f : AlgebraicGeometry.Scheme.{u}) ≃ₜ
       PrimeSpectrum (J → k) × X :=
     IsHomeomorph.homeomorph
-      (fun y => ((pullback.fst (Spec.map (CommRingCat.ofHom
+      (fun y => ((pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k (J → k)))) f).base y,
-        (pullback.snd (Spec.map (CommRingCat.ofHom
+        (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap k (J → k)))) f).base y))
       (finiteProductPullback_isHomeomorph k X f)
-  let basePts := (((Over.forget (Spec (.of k))).obj
-    ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : Scheme.{u}) : Type u)
+  let basePts := (((Over.forget (AlgebraicGeometry.Spec (.of k))).obj
+    ((AlgebraicGeometry.algSpec (.of k)).obj (Opposite.op B)) : AlgebraicGeometry.Scheme.{u}) : Type u)
   let hSpec : PrimeSpectrum (J → k) ≃ₜ basePts := TopCat.homeoOfIso
-    (Scheme.forgetToTop.mapIso ((Over.forget (Spec (.of k))).mapIso eSpec))
+    (AlgebraicGeometry.Scheme.forgetToTop.mapIso ((Over.forget (AlgebraicGeometry.Spec (.of k))).mapIso eSpec))
   let hSpecX : PrimeSpectrum (J → k) × X ≃ₜ basePts × X :=
     hSpec.prodCongr (Homeomorph.refl X)
   let hSwap := Homeomorph.prodComm basePts X
   change hSwap (hSpecX (hFinite (hPull.symm x))) = _
   change Equiv.prodComm basePts X
-    (hSpec ((pullback.fst (Spec.map (CommRingCat.ofHom
+    (hSpec ((pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (J → k)))) f).base (ePullSch.inv x)),
-      (pullback.snd (Spec.map (CommRingCat.ofHom
+      (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k (J → k)))) f).base (ePullSch.inv x)) = _
   rw [Equiv.prodComm_apply]
   simp only [Prod.swap_prod_mk]
   apply Prod.ext
-  · change (TopCat.Hom.hom (pullback.snd (Spec.map (CommRingCat.ofHom
+  · change (TopCat.Hom.hom (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (J → k)))) f).base)
       ((TopCat.Hom.hom ePullSch.inv.base) x) =
         (TopCat.Hom.hom (pullback.snd Bsch.hom f).base) x
@@ -442,18 +444,18 @@ homeomorphism. -/
 theorem isHomeomorph_pullback_to_product
     (k A : Type u) [Field k] [CommRing A] [Algebra k A]
     (hA : IsFilteredColimitOfFiniteProducts k A)
-    (X : Scheme.{u}) (f : X ⟶ Spec (of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (of k)) :
     IsHomeomorph (fun x :
-      (pullback (Spec.map (ofHom (algebraMap k A))) f : Scheme.{u}) ↦
-        ((pullback.fst (Spec.map (ofHom (algebraMap k A))) f).base x,
-          (pullback.snd (Spec.map (ofHom (algebraMap k A))) f).base x)) := by
+      (pullback (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) f : AlgebraicGeometry.Scheme.{u}) ↦
+        ((pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) f).base x,
+          (pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) f).base x)) := by
   classical
   rcases hA with ⟨I, hSmall, hFiltered, F, c, hc, hcPt, hStages⟩
   let : SmallCategory I := hSmall
   let : IsFiltered I := hFiltered
   let hc : IsColimit c := Classical.choice hc
   let e : c.pt ≅ CommAlgCat.of k A := Classical.choice hcPt
-  let D0 : Iᵒᵖ ⥤ Over (Spec (.of k)) :=
+  let D0 : Iᵒᵖ ⥤ Over (AlgebraicGeometry.Spec (.of k)) :=
     F.op ⋙ AlgebraicGeometry.algSpec (.of k)
   let C0 : Cone D0 := (AlgebraicGeometry.algSpec (.of k)).mapCone c.op
   let eSpec := (AlgebraicGeometry.algSpec (.of k)).mapIso e.op
@@ -462,15 +464,15 @@ theorem isHomeomorph_pullback_to_product
   let C1 : Cone D1 := (Over.pullback f).mapCone C0
   let ePull := (Over.pullback f).mapIso eSpec
   let C1A : Cone D1 := C1.extend ePull.hom
-  let DpullSch : Iᵒᵖ ⥤ Scheme := D1 ⋙ Over.forget X
+  let DpullSch : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme := D1 ⋙ Over.forget X
   let CpullSch : Cone DpullSch := (Over.forget X).mapCone C1A
-  let DbaseSch : Iᵒᵖ ⥤ Scheme := D0 ⋙ Over.forget (Spec (.of k))
-  let CbaseSch : Cone DbaseSch := (Over.forget (Spec (.of k))).mapCone C0A
-  let DpullTop : Iᵒᵖ ⥤ TopCat := DpullSch ⋙ Scheme.forgetToTop
-  let CpullTop : Cone DpullTop := Scheme.forgetToTop.mapCone CpullSch
-  let DbaseTop : Iᵒᵖ ⥤ TopCat := DbaseSch ⋙ Scheme.forgetToTop
-  let CbaseTop : Cone DbaseTop := Scheme.forgetToTop.mapCone CbaseSch
-  let : IsConnected (Iᵒᵖ) := IsCofiltered.isConnected (Iᵒᵖ)
+  let DbaseSch : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme := D0 ⋙ Over.forget (AlgebraicGeometry.Spec (.of k))
+  let CbaseSch : Cone DbaseSch := (Over.forget (AlgebraicGeometry.Spec (.of k))).mapCone C0A
+  let DpullTop : Iᵒᵖ ⥤ TopCat := DpullSch ⋙ AlgebraicGeometry.Scheme.forgetToTop
+  let CpullTop : Cone DpullTop := AlgebraicGeometry.Scheme.forgetToTop.mapCone CpullSch
+  let DbaseTop : Iᵒᵖ ⥤ TopCat := DbaseSch ⋙ AlgebraicGeometry.Scheme.forgetToTop
+  let CbaseTop : Cone DbaseTop := AlgebraicGeometry.Scheme.forgetToTop.mapCone CbaseSch
+  let : CategoryTheory.IsConnected (Iᵒᵖ) := IsCofiltered.isConnected (Iᵒᵖ)
   let : PreservesLimitsOfSize.{u, u} (AlgebraicGeometry.algSpec (.of k)) :=
     AlgebraicGeometry.preservesLimitsOfSize_algSpec
   let hC0 : IsLimit C0 :=
@@ -486,24 +488,24 @@ theorem isHomeomorph_pullback_to_product
     exact hC1.ofIsoLimit hIso.symm
   let hCpullSch : IsLimit CpullSch :=
     (PreservesLimit.preserves (K := D1) (F := Over.forget X) hC1A).some
-  let : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom (DbaseSch.map g) := by
+  let : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (DbaseSch.map g) := by
     intro i j g
-    change IsAffineHom (Spec.map ((commAlgCatEquivUnder (.of k)).functor.map
+    change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map ((commAlgCatEquivUnder (.of k)).functor.map
       (F.map g.unop)).right)
-    let : IsAffine (Spec (CommRingCat.of (F.obj j.unop))) := isAffine_Spec _
-    let : IsAffine (Spec (CommRingCat.of (F.obj i.unop))) := isAffine_Spec _
-    exact isAffineHom_of_isAffine _
-  let : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom (DpullSch.map g) := fun {i j} g =>
-    MorphismProperty.overPullbackMap f (D0.map g) (inferInstanceAs (IsAffineHom (DbaseSch.map g)))
+    let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (F.obj j.unop))) := AlgebraicGeometry.isAffine_Spec _
+    let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (F.obj i.unop))) := AlgebraicGeometry.isAffine_Spec _
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
+  let : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (DpullSch.map g) := fun {i j} g =>
+    MorphismProperty.overPullbackMap f (D0.map g) (inferInstanceAs (AlgebraicGeometry.IsAffineHom (DbaseSch.map g)))
   let hCpullTop : IsLimit CpullTop :=
     ((preservesLimit_forgetToTop_of_isCofiltered_of_isAffineHom DpullSch).preserves
       hCpullSch).some
   let hCbaseSch : IsLimit CbaseSch :=
-    (PreservesLimit.preserves (K := D0) (F := Over.forget (Spec (.of k))) hC0A).some
+    (PreservesLimit.preserves (K := D0) (F := Over.forget (AlgebraicGeometry.Spec (.of k))) hC0A).some
   let hCbaseTop : IsLimit CbaseTop :=
     ((preservesLimit_forgetToTop_of_isCofiltered_of_isAffineHom DbaseSch).preserves
       hCbaseSch).some
-  let Xtop := Scheme.forgetToTop.obj X
+  let Xtop := AlgebraicGeometry.Scheme.forgetToTop.obj X
   let prodF := prod.functor.obj Xtop
   let Dprod : Iᵒᵖ ⥤ TopCat := DbaseTop ⋙ prodF
   let Cprod : Cone Dprod := prodF.mapCone CbaseTop
@@ -521,8 +523,8 @@ theorem isHomeomorph_pullback_to_product
         DbaseTop, DbaseSch, Xtop]
       exact TopCat.isoOfHomeo
         ((finiteStagePullbackHomeo k (eLift i.unop) X f).trans
-          (TopCat.homeoOfIso (TopCat.prodIsoProd (Scheme.forgetToTop.obj X)
-            (Scheme.forgetToTop.obj ((Over.forget (Spec (.of k))).obj
+          (TopCat.homeoOfIso (TopCat.prodIsoProd (AlgebraicGeometry.Scheme.forgetToTop.obj X)
+            (AlgebraicGeometry.Scheme.forgetToTop.obj ((Over.forget (AlgebraicGeometry.Spec (.of k))).obj
               ((AlgebraicGeometry.algSpec (.of k)).obj
                 (Opposite.op (F.obj i.unop)))))).symm)))
     (by
@@ -534,13 +536,13 @@ theorem isHomeomorph_pullback_to_product
       have hj := finiteStagePullbackHomeo_apply k (eLift j.unop) X f
         ((DpullSch.map g).base x)
       have hs : DpullSch.map g ≫
-          pullback.snd (Spec.map (ofHom (algebraMap k (F.obj j.unop)))) f =
-          pullback.snd (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f := by
+          pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj j.unop)))) f =
+          pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f := by
         simp only [DpullSch, D1, D0, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
         exact pullback.lift_snd _ _ _
       have hf : DpullSch.map g ≫
-          pullback.fst (Spec.map (ofHom (algebraMap k (F.obj j.unop)))) f =
-          pullback.fst (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f ≫
+          pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj j.unop)))) f =
+          pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f ≫
             DbaseSch.map g := by
         simp only [DpullSch, D1, D0, DbaseSch, Functor.comp_map, Over.forget_map,
           Over.pullback_map_left]
@@ -556,13 +558,13 @@ theorem isHomeomorph_pullback_to_product
         (fun z => (TopCat.homeoOfIso (TopCat.prodIsoProd Xtop (DbaseTop.obj j))).symm z) ?_
       refine Prod.ext ?_ ?_
       · exact congrArg (fun h : TopCat.Hom _ _ => h.hom x)
-          (congrArg (fun h : Scheme.Hom _ _ => h.base) hs)
+          (congrArg (fun h : AlgebraicGeometry.Scheme.Hom _ _ => h.base) hs)
       · exact congrArg (fun h : TopCat.Hom _ _ => h.hom x)
-          (congrArg (fun h : Scheme.Hom _ _ => h.base) hf))
+          (congrArg (fun h : AlgebraicGeometry.Scheme.Hom _ _ => h.base) hf))
   let hLim := hCpullTop.conePointsIsoOfNatIso hCprod α
   have hαfst (i : Iᵒᵖ) :
       α.hom.app i ≫ (prod.fst : Dprod.obj i ⟶ Xtop) =
-        (pullback.snd (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base := by
+        (pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base := by
     apply TopCat.hom_ext
     apply ContinuousMap.ext
     intro x
@@ -577,7 +579,7 @@ theorem isHomeomorph_pullback_to_product
     exact prodIsoProd_symm_fst Xtop (DbaseTop.obj i) _ _
   have hαsnd (i : Iᵒᵖ) :
       α.hom.app i ≫ (prod.snd : Dprod.obj i ⟶ DbaseTop.obj i) =
-        (pullback.fst (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base := by
+        (pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base := by
     apply TopCat.hom_ext
     apply ContinuousMap.ext
     intro x
@@ -591,32 +593,32 @@ theorem isHomeomorph_pullback_to_product
     rw [finiteStagePullbackHomeo_apply k (eLift i.unop) X f x]
     exact prodIsoProd_symm_snd Xtop (DbaseTop.obj i) _ _
   let pX : CpullTop.pt ⟶ Xtop :=
-    (pullback.snd (Spec.map (ofHom (algebraMap k A))) f).base
+    (pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) f).base
   let pB : CpullTop.pt ⟶ CbaseTop.pt :=
-    (pullback.fst (Spec.map (ofHom (algebraMap k A))) f).base
+    (pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) f).base
   let canon : CpullTop.pt ⟶ Cprod.pt := prod.lift pX pB
   have hConeMap (i : Iᵒᵖ) : C1A.π.app i = (Over.pullback f).map (C0A.π.app i) :=
     ((Over.pullback f).map_comp eSpec.hom (C0.π.app i)).symm
   have hPullSnd (i : Iᵒᵖ) :
       CpullTop.π.app i ≫
-        (pullback.snd (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base = pX := by
+        (pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base = pX := by
     have hsquare : CpullSch.π.app i ≫
-        pullback.snd (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f =
-          pullback.snd (Spec.map (ofHom (algebraMap k A))) f :=
+        pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f =
+          pullback.snd (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) f :=
       Over.w (C1A.π.app i)
-    exact congrArg (fun m : Scheme.Hom _ _ => m.base) hsquare
+    exact congrArg (fun m : AlgebraicGeometry.Scheme.Hom _ _ => m.base) hsquare
   have hPullFst (i : Iᵒᵖ) :
       CpullTop.π.app i ≫
-        (pullback.fst (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base =
+        (pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f).base =
           pB ≫ CbaseTop.π.app i := by
     have hsquare : CpullSch.π.app i ≫
-        pullback.fst (Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f =
-          pullback.fst (Spec.map (ofHom (algebraMap k A))) f ≫ CbaseSch.π.app i := by
+        pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (F.obj i.unop)))) f =
+          pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) f ≫ CbaseSch.π.app i := by
       have h0 : CpullSch.π.app i = ((Over.pullback f).map (C0A.π.app i)).left :=
         congrArg Over.Hom.left (hConeMap i)
       rw [h0]
       exact pullback.lift_fst _ _ _
-    exact congrArg (fun m : Scheme.Hom _ _ => m.base) hsquare
+    exact congrArg (fun m : AlgebraicGeometry.Scheme.Hom _ _ => m.base) hsquare
   have hcanon : hLim.hom = canon := by
     apply hCprod.hom_ext
     intro i
@@ -680,3 +682,4 @@ theorem isHomeomorph_pullback_to_product
 end AlgebraicGeometry
 
 end
+end Stacks

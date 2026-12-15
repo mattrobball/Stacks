@@ -92,13 +92,15 @@ are elaborated.  The two forms are interchangeable by `isCompact_iff_compactSpac
 * [Stacks Project, Lemma 56.6.4 (Tag 0GPH)](https://stacks.math.columbia.edu/tag/0GPH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism with an invertible right factor in a factorization of the identity is itself
 invertible.  Stated with the factorization as a hypothesis rather than as an instance so that no
@@ -112,7 +114,7 @@ theorem isIso_of_comp_eq_id {C : Type*} [Category C] {A B : C} (f : A ⟶ B) (g 
 
 section Underlying
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The underlying `𝒪_Y`-module of a quasi-coherent module**, in the
 `AlgebraicGeometry.Scheme.Modules` spelling.  Sections and the action on sections are stated for
@@ -136,7 +138,7 @@ end Underlying
 
 section Restriction
 
-variable {V Y : Scheme.{u}} (j : V ⟶ Y) [IsOpenImmersion j]
+variable {V Y : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
 
 /-- **Restriction of quasi-coherent modules along an open immersion is left exact.**  The
 inclusion of the quasi-coherent modules is exact and reflects isomorphisms, so left exactness is
@@ -146,10 +148,10 @@ instance quasicoherentRestriction_preservesFiniteLimits :
   have : PreservesFiniteLimits
       (quasicoherentRestriction j ⋙ (SheafOfModules.isQuasicoherent V.ringCatSheaf).ι) := by
     change PreservesFiniteLimits ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙
-      Scheme.Modules.restrictFunctor j)
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor j)
     exact @comp_preservesFiniteLimits _ _ _ _ _ _
-      (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι (Scheme.Modules.restrictFunctor j)
-      (ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _)
+      (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)
+      (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _)
       (Scheme.Modules.restrictFunctor_preservesFiniteLimits j)
   exact preservesFiniteLimits_of_reflects_of_preserves (quasicoherentRestriction j)
     (SheafOfModules.isQuasicoherent V.ringCatSheaf).ι
@@ -160,11 +162,11 @@ instance quasicoherentRestriction_preservesFiniteColimits :
   have : PreservesFiniteColimits
       (quasicoherentRestriction j ⋙ (SheafOfModules.isQuasicoherent V.ringCatSheaf).ι) := by
     change PreservesFiniteColimits ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙
-      Scheme.Modules.restrictFunctor j)
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor j)
     exact @comp_preservesFiniteColimits _ _ _ _ _ _
-      (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι (Scheme.Modules.restrictFunctor j)
-      (ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _)
-      (inferInstanceAs (PreservesFiniteColimits (Scheme.Modules.restrictFunctor j)))
+      (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)
+      (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _)
+      (inferInstanceAs (PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)))
   exact preservesFiniteColimits_of_reflects_of_preserves (quasicoherentRestriction j)
     (SheafOfModules.isQuasicoherent V.ringCatSheaf).ι
 
@@ -174,9 +176,9 @@ instance quasicoherentRestriction_additive : (quasicoherentRestriction j).Additi
   constructor
   intro A B g h
   apply (SheafOfModules.isQuasicoherent V.ringCatSheaf).ι.map_injective
-  change (Scheme.Modules.restrictFunctor j).map (g.hom + h.hom) =
-    (Scheme.Modules.restrictFunctor j).map g.hom + (Scheme.Modules.restrictFunctor j).map h.hom
-  exact CategoryTheory.Functor.map_add (Scheme.Modules.restrictFunctor j)
+  change (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map (g.hom + h.hom) =
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map g.hom + (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map h.hom
+  exact CategoryTheory.Functor.map_add (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)
 
 /-- **The sections of a restricted quasi-coherent module.**  Restriction of quasi-coherent
 modules is `AlgebraicGeometry.Scheme.Modules.restrictFunctor`, so its sections over an open `W`
@@ -200,7 +202,7 @@ end Restriction
 
 section Pushforward
 
-variable {V Y : Scheme.{u}} (j : V ⟶ Y) [QuasiCompact j] [QuasiSeparated j]
+variable {V Y : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ Y) [AlgebraicGeometry.QuasiCompact j] [AlgebraicGeometry.QuasiSeparated j]
 
 /-- **The sections of the pushforward of a quasi-coherent module.** -/
 theorem quasicoherentPushforward_sections
@@ -223,7 +225,7 @@ end Pushforward
 
 section Unit
 
-variable {V Y : Scheme.{u}} (j : V ⟶ Y) [IsOpenImmersion j] [QuasiCompact j] [QuasiSeparated j]
+variable {V Y : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] [AlgebraicGeometry.QuasiSeparated j]
 
 /-- **The unit of the extension of quasi-coherent modules along an open immersion.**  For `M` a
 quasi-coherent `𝒪_Y`-module, this is the canonical map `M ⟶ j_* (M|_V)`, given on sections over
@@ -234,11 +236,11 @@ subcategory of quasi-coherent modules, where morphisms are morphisms of all modu
 def quasicoherentRestrictionUnit :
     𝟭 (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory ⟶
       quasicoherentRestriction j ⋙ quasicoherentPushforward j where
-  app M := ObjectProperty.homMk ((Scheme.Modules.restrictAdjunction j).unit.app
+  app M := ObjectProperty.homMk ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction j).unit.app
     (qcohUnderlying M))
   naturality _ _ f := by
     apply ObjectProperty.hom_ext
-    exact (Scheme.Modules.restrictAdjunction j).unit.naturality (qcohUnderlyingHom f)
+    exact (AlgebraicGeometry.Scheme.Modules.restrictAdjunction j).unit.naturality (qcohUnderlyingHom f)
 
 /-- **The unit of the extension, on sections**: it is the restriction map of the module from `W`
 to the open `j (j⁻¹ W)` contained in it. -/
@@ -254,10 +256,10 @@ invertibility of its counit. -/
 instance isIso_map_quasicoherentRestrictionUnit
     (M : (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) :
     IsIso ((quasicoherentRestriction j).map ((quasicoherentRestrictionUnit j).app M)) := by
-  have h : IsIso ((Scheme.Modules.restrictFunctor j).map
-      ((Scheme.Modules.restrictAdjunction j).unit.app (qcohUnderlying M))) :=
+  have h : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map
+      ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction j).unit.app (qcohUnderlying M))) :=
     isIso_of_comp_eq_id _ _
-      ((Scheme.Modules.restrictAdjunction j).left_triangle_components (qcohUnderlying M))
+      ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction j).left_triangle_components (qcohUnderlying M))
   exact (ObjectProperty.isIso_hom_iff _).1 h
 
 end Unit
@@ -266,7 +268,7 @@ end Unit
 
 section Localization
 
-variable {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
 
 /-- Recognizing membership in the class of isomorphisms modulo the Serre class of modules
 supported on `Z` as invertibility after restriction to the complementary quasi-compact open.
@@ -296,7 +298,7 @@ end Localization
 
 section SquareFunctor
 
-variable {X Y : Scheme.{u}} [QuasiSeparatedSpace X]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
   (U : X.Opens) [CompactSpace U.toScheme] (V : Y.Opens)
@@ -359,7 +361,7 @@ end SquareFunctor
 
 section Matched
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -384,7 +386,7 @@ theorem isIso_map_unit_of_supportedCorrespondence
       ((quasicoherentRestrictionUnit U.ι).app M) :=
     isoModSerre_of_isIso_map_quasicoherentRestriction Z U hUZ
       (isCompact_iff_compactSpace.mpr ‹CompactSpace U.toScheme›) _ inferInstance
-  rw [ObjectProperty.isoModSerre_eq_inverseImage_of_iff e.functor hcorr] at h1
+  rw [CategoryTheory.ObjectProperty.isoModSerre_eq_inverseImage_of_iff e.functor hcorr] at h1
   exact Localization.inverts (quasicoherentRestriction V.ι)
     (quasicoherentSupportedOn Y T).isoModSerre _ h1
 
@@ -422,7 +424,7 @@ theorem isIso_app_map_unit_of_le
       (e.functor.map ((quasicoherentRestrictionUnit U.ι).app M))).app (V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :=
     isIso_app_map_unit_of_supportedCorrespondence e U V Z T hcorr hUZ hVT hV M (V.ι ⁻¹ᵁ W)
   have hWeq : V.ι ''ᵁ V.ι ⁻¹ᵁ W = W := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
       inf_eq_right.mpr hW]
   exact hWeq ▸ h
 
@@ -465,7 +467,7 @@ def restrictionSquareFunctorIsoLocalizedFunctor
     [(quasicoherentRestriction U.ι).IsLocalization (quasicoherentSupportedOn X Z).isoModSerre]
     [(quasicoherentRestriction V.ι).IsLocalization (quasicoherentSupportedOn Y T).isoModSerre] :
     restrictionSquareFunctor e U V ≅
-      (ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
+      (CategoryTheory.ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
         (Q := quasicoherentSupportedOn Y T) e.functor hcorr).localizedFunctor
         (quasicoherentRestriction U.ι) (quasicoherentRestriction V.ι) :=
   haveI : Localization.Lifting (quasicoherentRestriction U.ι)
@@ -474,10 +476,10 @@ def restrictionSquareFunctorIsoLocalizedFunctor
     ⟨(restrictionSquareIso e U V Z T hcorr hUZ hVT hV).symm⟩
   haveI : Localization.Lifting (quasicoherentRestriction U.ι)
       (quasicoherentSupportedOn X Z).isoModSerre (e.functor ⋙ quasicoherentRestriction V.ι)
-      ((ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
+      ((CategoryTheory.ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
         (Q := quasicoherentSupportedOn Y T) e.functor hcorr).localizedFunctor
         (quasicoherentRestriction U.ι) (quasicoherentRestriction V.ι)) :=
-    ⟨(CatCommSq.iso (ObjectProperty.localizerMorphismOfIff
+    ⟨(CatCommSq.iso (CategoryTheory.ObjectProperty.localizerMorphismOfIff
       (P := quasicoherentSupportedOn X Z) (Q := quasicoherentSupportedOn Y T)
       e.functor hcorr).functor (quasicoherentRestriction U.ι)
       (quasicoherentRestriction V.ι) _).symm⟩
@@ -492,9 +494,9 @@ theorem restrictionSquareFunctor_isEquivalence :
   have hloc₁ := quasicoherentRestriction_isLocalization X Z U hUZ
     (isCompact_iff_compactSpace.mpr ‹CompactSpace U.toScheme›)
   have hloc₂ := quasicoherentRestriction_isLocalization Y T V hVT hV
-  have hΦeq : (ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
+  have hΦeq : (CategoryTheory.ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
       (Q := quasicoherentSupportedOn Y T) e.functor hcorr).IsLocalizedEquivalence :=
-    ObjectProperty.isLocalizedEquivalence_localizerMorphismOfIff e.functor hcorr
+    CategoryTheory.ObjectProperty.isLocalizedEquivalence_localizerMorphismOfIff e.functor hcorr
   exact CategoryTheory.Functor.isEquivalence_of_iso
     (restrictionSquareFunctorIsoLocalizedFunctor e U V Z T hcorr hUZ hVT hV).symm
 
@@ -513,3 +515,4 @@ end Matched
 end AlgebraicGeometry
 
 end
+end Stacks

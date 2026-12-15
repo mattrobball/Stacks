@@ -56,36 +56,36 @@ universe u v w d u' v' w' d'
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [hDX : HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+  [hDX : HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
-  {X' : RingedSite.{u', v', w'}}
+  {X' : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [HasSheafify X'.J AddCommGrpCat.{w'}]
   [X'.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
-  [hDX' : HasDerivedCategory.{d'} (RingedSite.Modules.{u', v', w'} X')]
+  [hDX' : HasDerivedCategory.{d'} (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} X')]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', w', w', w'} X'.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', w', w', w'} X'.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u', v', w'} X') ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} X') ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X'.O)
       (ComplexShape.up ℤ)]
-  (e : RingedSite.Modules.{u, v, w} X ≌ RingedSite.Modules.{u', v', w'} X') [e.functor.Additive]
-  (ε : ∀ a b : RingedSite.Modules.{u, v, w} X,
+  (e : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X ≌ AlgebraicGeometry.RingedSite.Modules.{u', v', w'} X') [e.functor.Additive]
+  (ε : ∀ a b : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X,
     e.functor.obj (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj a).obj b) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).obj (e.functor.obj a)).obj
         (e.functor.obj b))
-  (hε₁ : ∀ {a a' : RingedSite.Modules.{u, v, w} X} (f : a ⟶ a') (b : RingedSite.Modules X),
+  (hε₁ : ∀ {a a' : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X} (f : a ⟶ a') (b : AlgebraicGeometry.RingedSite.Modules X),
     e.functor.map (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).map f).app b) ≫
         (ε a' b).hom =
       (ε a b).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).map (e.functor.map f)).app
           (e.functor.obj b))
-  (hε₂ : ∀ (a : RingedSite.Modules.{u, v, w} X) {b b' : RingedSite.Modules X} (g : b ⟶ b'),
+  (hε₂ : ∀ (a : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) {b b' : AlgebraicGeometry.RingedSite.Modules X} (g : b ⟶ b'),
     e.functor.map (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj a).map g) ≫
         (ε a b').hom =
       (ε a b).hom ≫
@@ -96,14 +96,14 @@ variable {X : RingedSite.{u, v, w}}
 `Tot(K ⊗ L)`, for a K-flat `K` representing `E` and `L` representing `M[0]`. -/
 private theorem isZero_homology_tensor_single_iff_isZero_homology_mapBifunctor
     (T : DerivedTensorProduct.{u, v, w, d} X)
-    (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (hK : IsKFlat X.O K)
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) (eK : DerivedCategory.Q.obj K ≅ E)
-    (M : RingedSite.Modules.{u, v, w} X)
-    (iM : (DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, w} X) 0).obj M ≅
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (hK : IsKFlat X.O K)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (eK : DerivedCategory.Q.obj K ≅ E)
+    (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
+    (iM : (DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M ≅
       DerivedCategory.Q.obj L) (n : ℤ) :
-    IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) n).obj
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
         ((T.tensor.obj E).obj
-          ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, w} X) 0).obj M))) ↔
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M))) ↔
       IsZero ((HomologicalComplex.mapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
         (ComplexShape.up ℤ)).homology n) :=
   (((DerivedCategory.homologyFunctor _ n).mapIso
@@ -122,21 +122,21 @@ Both sides are the `n`-th cohomology of a total complex — `Tot(K ⊗ M[0])` an
 complex is `e` of the first. -/
 theorem isZero_homology_tensor_single_iff_of_equivalence
     (T : DerivedTensorProduct.{u, v, w, d} X) (T' : DerivedTensorProduct.{u', v', w', d'} X')
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (hK : IsKFlat X.O K)
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) (eK : DerivedCategory.Q.obj K ≅ E)
-    (M : RingedSite.Modules.{u, v, w} X) (n : ℤ) :
-    IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) n).obj
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (hK : IsKFlat X.O K)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (eK : DerivedCategory.Q.obj K ≅ E)
+    (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) (n : ℤ) :
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
         ((T.tensor.obj E).obj
-          ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, w} X) 0).obj M))) ↔
-      IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u', v', w'} X') n).obj
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M))) ↔
+      IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} X') n).obj
         ((T'.tensor.obj (e.functor.mapDerivedCategory.obj E)).obj
-          ((DerivedCategory.singleFunctor (RingedSite.Modules.{u', v', w'} X') 0).obj
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} X') 0).obj
             (e.functor.obj M)))) := by
   have : e.inverse.Additive := e.inverse.additive_of_preserves_binary_products
   let := fun K L => CochainComplex.KFlatBifunctor.hasTotal_mapBicomplex_of_equivalence
     (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
     (Stacks.SheafOfModules.Tensor.sheafTensor X'.O) e ε hε₁ hε₂ K L
-  set L := (HomologicalComplex.single (RingedSite.Modules.{u, v, w} X) (ComplexShape.up ℤ) 0).obj M
+  set L := (HomologicalComplex.single (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) (ComplexShape.up ℤ) 0).obj M
   set eC := e.functor.mapHomologicalComplex (ComplexShape.up ℤ)
   have hK' : IsKFlat X'.O (eC.obj K) :=
     CochainComplex.KFlatBifunctor.kFlat_map_of_equivalence
@@ -176,8 +176,8 @@ quantifiers range over the same tests by
 `Stacks.SheafOfModules.DerivedTensorProduct.isZero_homology_tensor_single_iff_of_equivalence`. -/
 theorem hasTorAmplitude_iff_of_equivalence
     (T : DerivedTensorProduct.{u, v, w, d} X) (T' : DerivedTensorProduct.{u', v', w', d'} X')
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (hK : IsKFlat X.O K)
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) (eK : DerivedCategory.Q.obj K ≅ E)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (hK : IsKFlat X.O K)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (eK : DerivedCategory.Q.obj K ≅ E)
     (a b : ℤ) :
     HasTorAmplitude T E a b ↔ HasTorAmplitude T' (e.functor.mapDerivedCategory.obj E) a b := by
   constructor
@@ -194,10 +194,10 @@ theorem hasTorAmplitude_iff_of_equivalence
 /-- The cohomology sheaves of `e E` are `e` of the cohomology sheaves of `E`: an equivalence is
 exact.  Stated with the two derived categories named, so that it applies when the two module
 categories are one and the same category carrying two derived categories. -/
-def homologyMapDerivedCategoryIso (E : RingedSite.DerivedModules.{u, v, w, d} X) (n : ℤ) :
-    (DerivedCategory.homologyFunctor (RingedSite.Modules.{u', v', w'} X') n).obj
+def homologyMapDerivedCategoryIso (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (n : ℤ) :
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} X') n).obj
         (e.functor.mapDerivedCategory.obj E) ≅
-      e.functor.obj ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) n).obj E) :=
+      e.functor.obj ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj E) :=
   (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso e.functor n).app E
 
 end Stacks.SheafOfModules.DerivedTensorProduct

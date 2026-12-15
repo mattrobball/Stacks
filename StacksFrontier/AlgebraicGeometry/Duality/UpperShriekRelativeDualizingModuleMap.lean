@@ -22,7 +22,7 @@ This is a step of the independence of the factorization in [Stacks, Tag 0BUL].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -77,7 +77,7 @@ def restrictPushforwardIsoOfIsPullback :
 
 end RestrictPushforward
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} {f : X ⟶ Y} [LocallyQuasiFinite f.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} {f : X ⟶ Y} [LocallyQuasiFinite f.left]
 
 /-- The factorization `f = i ≫ (h ≫ π₁)` through a scheme `T` finite over `T₁`. -/
 abbrev OpenFiniteFactorization.ofMap (F₁ : OpenFiniteFactorization f) {T : Scheme.{u}}
@@ -129,11 +129,11 @@ theorem OpenFiniteFactorization.traceApp_finiteTrace_ofMap (F₁ : OpenFiniteFac
   exact this
 
 /-- `𝒪_Y` as an object of `D⁺_QCoh(𝒪_Y)`. -/
-abbrev structurePlus (Y : FTS S) : quasiCoherentDerivedCategoryPlusOfModel Y.left :=
+abbrev structurePlus (Y : AlgebraicGeometry.FTS S) : quasiCoherentDerivedCategoryPlusOfModel Y.left :=
   ⟨derivedStructureSheaf Y.left, KoszulRegular.isBoundedBelow_singleFunctor_obj _⟩
 
 /-- `H⁰(f^!_j 𝒪_Y) ≅ H⁰(f^!_c 𝒪_Y)`, from the isomorphism of [Stacks, Tag 0AA0]. -/
-def upperShriekStructureSheafZerothCompactificationIso (j c : CompactificationOf (Over.mk f.left)) :
+def upperShriekStructureSheafZerothCompactificationIso (j c : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekStructureSheafZeroth f j ≅ upperShriekStructureSheafZeroth f c :=
   (homologyFunctor X.left.Modules 0).mapIso ((ObjectProperty.ι _).mapIso
     ((ObjectProperty.ι _).mapIso
@@ -143,7 +143,7 @@ omit [LocallyQuasiFinite f.left] in
 /-- The identification `H⁰(f^!𝒪_Y) ≅ H⁰(a 𝒪_Y)|_X` at `j` is the one at `c` after the
 isomorphism of [Stacks, Tag 0AA0] from `j` to `c`. -/
 theorem upperShriekStructureSheafZerothIso_eq_trans (F : OpenFiniteFactorization f)
-    (j c : CompactificationOf (Over.mk f.left)) :
+    (j c : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekStructureSheafZerothIso F j =
       upperShriekStructureSheafZerothCompactificationIso j c ≪≫
         upperShriekStructureSheafZerothIso F c := by
@@ -168,7 +168,7 @@ omit [LocallyQuasiFinite f.left] in
 /-- The restriction of sections through the identification at `j` is the one at `c`, followed by
 the isomorphism of [Stacks, Tag 0AA0] from `c` back to `j`. -/
 theorem chartRestrict_upperShriekStructureSheafZerothIso (F : OpenFiniteFactorization f)
-    (j c : CompactificationOf (Over.mk f.left)) {W : F.space.Opens} {V : X.left.Opens}
+    (j c : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) {W : F.space.Opens} {V : X.left.Opens}
     (hV : V ≤ F.immersion ⁻¹ᵁ W) (m : Γ(finiteZeroTwisted F, W)) :
     chartRestrict (finiteZeroTwisted F) (upperShriekStructureSheafZerothIso F j) hV m =
       (upperShriekStructureSheafZerothCompactificationIso j c).inv.app V
@@ -181,7 +181,7 @@ identifications `H⁰(f^!𝒪_Y) ≅ H⁰(a 𝒪_Y)|_X` are compatible on `X` wi
 theorem OpenFiniteFactorization.localEquiv_relativeDualizingModuleData_ofMap_of_chartRestrict
     (F₁ : OpenFiniteFactorization f) {T : Scheme.{u}} [CompactSpace T] [QuasiSeparatedSpace T]
     (i : X.left ⟶ T) [IsOpenImmersion i] (h : T ⟶ F₁.space) [IsFinite h]
-    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : CompactificationOf (Over.mk f.left))
+    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (hres : ∀ (W : F₁.space.Opens) (V : X.left.Opens) (hV : V ≤ F₁.immersion ⁻¹ᵁ W)
       (s : Γ(finiteZeroTwisted (F₁.ofMap i h (sq.w.trans (Category.id_comp _))), h ⁻¹ᵁ W)),
       chartRestrict (finiteZeroTwisted F₁) (upperShriekStructureSheafZerothIso F₁ j) hV

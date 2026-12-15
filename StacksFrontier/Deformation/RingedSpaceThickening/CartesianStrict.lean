@@ -58,7 +58,7 @@ map of sheaves of modules is a local — indeed stalkwise — condition.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopCat
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open StalkSkyscraperPresheafAdjunctionAuxs
 
 universe u
@@ -126,40 +126,40 @@ end Stacks.AssociatedSheaf
 
 namespace AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings
 
-attribute [local implicit_reducible] RingedSpaceModuleAdjunction.modulePushforward
-  RingedSpaceModuleAdjunction.modulePullback
+attribute [local implicit_reducible] modulePushforward
+  modulePullback
 
-variable (D : MorphismOfThickenings.{u})
+variable (D : Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.{u})
 
 /-! ### The germs of the range of the ambient ideal map -/
 
 /-- The pulled back ideal `(f')^* J`, the source of the ambient ideal map of **Stacks 08KZ**. -/
-abbrev pulledIdeal : SheafOfModules.{u} (structureSheafRing D.X') :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.pulledIdeal : SheafOfModules.{u} (Stacks.structureSheafRing D.X') :=
   (modulePullback D.f').obj D.idealJ
 
 /-- The kernel ideal inclusion `I ⟶ 𝒪_{X'}`. -/
-abbrev idealιI : D.idealI ⟶ SheafOfModules.unit (structureSheafRing D.X') :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.idealιI : D.idealI ⟶ SheafOfModules.unit (Stacks.structureSheafRing D.X') :=
   kernel.ι (SheafOfModules.unitToPushforwardObjUnit (structureSheafHom D.i))
 
 /-- The kernel ideal inclusion `J ⟶ 𝒪_{S'}`. -/
-abbrev idealιJ : D.idealJ ⟶ SheafOfModules.unit (structureSheafRing D.S') :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.idealιJ : D.idealJ ⟶ SheafOfModules.unit (Stacks.structureSheafRing D.S') :=
   kernel.ι (SheafOfModules.unitToPushforwardObjUnit (structureSheafHom D.t))
 
 /-- The ambient ideal map commutes with restriction. -/
-theorem ambientIdealMap_restrict {V W : Opens D.X'.carrier} (i : W ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.ambientIdealMap_restrict {V W : Opens D.X'.carrier} (i : W ⟶ V)
     (p : D.pulledIdeal.val.obj (op V)) :
     D.X'.presheaf.map i.op (D.ambientIdealMap.val.app (op V) p) =
       D.ambientIdealMap.val.app (op W) (D.pulledIdeal.val.map i.op p) :=
   (ConcreteCategory.congr_hom (D.ambientIdealMap.val.naturality i.op) p).symm
 
 /-- The germs at `x` of the sections of `𝒪_{X'}` lying in the range of the ambient ideal map. -/
-def germRange (x : D.X'.carrier) : Set (D.X'.presheaf.stalk x) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.germRange (x : D.X'.carrier) : Set (D.X'.presheaf.stalk x) :=
   {g | ∃ (V : Opens D.X'.carrier) (hx : x ∈ V) (p : D.pulledIdeal.val.obj (op V)),
     D.X'.presheaf.germ V x hx (D.ambientIdealMap.val.app (op V) p) = g}
 
 /-- The germs at `x` of sections in the range of the ambient ideal map form an ideal of the stalk:
 the range is a submodule on each open, and restriction to an intersection compares germs. -/
-def germIdeal (x : D.X'.carrier) : Ideal (D.X'.presheaf.stalk x) where
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.germIdeal (x : D.X'.carrier) : Ideal (D.X'.presheaf.stalk x) where
   carrier := D.germRange x
   zero_mem' := ⟨⊤, Opens.mem_top x, 0,
     (congrArg (D.X'.presheaf.germ ⊤ x (Opens.mem_top x)) (map_zero _)).trans (map_zero _)⟩
@@ -189,7 +189,7 @@ def germIdeal (x : D.X'.carrier) : Ideal (D.X'.presheaf.stalk x) where
     rintro c g ⟨V, hV, p, rfl⟩
     obtain ⟨V', hV', b, rfl⟩ := D.X'.presheaf.exists_germ_eq c
     have hx : x ∈ V ⊓ V' := ⟨hV, hV'⟩
-    let bW : (structureSheafRing D.X').obj.obj (op (V ⊓ V')) :=
+    let bW : (Stacks.structureSheafRing D.X').obj.obj (op (V ⊓ V')) :=
       D.X'.presheaf.map (homOfLE inf_le_right).op b
     let aV : D.X'.presheaf.obj (op V) := D.ambientIdealMap.val.app (op V) p
     let pW : D.pulledIdeal.val.obj (op (V ⊓ V')) :=
@@ -207,16 +207,16 @@ def germIdeal (x : D.X'.carrier) : Ideal (D.X'.presheaf.stalk x) where
 
 /-- The quotient of the stalk of `𝒪_{X'}` at `x` by the germs of the range of the ambient ideal
 map. This is the ring of coefficients of the test object. -/
-def stalkQuotient (x : D.X'.carrier) : CommRingCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.stalkQuotient (x : D.X'.carrier) : CommRingCat.{u} :=
   CommRingCat.of (D.X'.presheaf.stalk x ⧸ D.germIdeal x)
 
 /-- The quotient map onto `stalkQuotient`. -/
-def stalkQuotientMk (x : D.X'.carrier) : D.X'.presheaf.stalk x ⟶ D.stalkQuotient x :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.stalkQuotientMk (x : D.X'.carrier) : D.X'.presheaf.stalk x ⟶ D.stalkQuotient x :=
   CommRingCat.ofHom (Ideal.Quotient.mk (D.germIdeal x))
 
 /-- A germ is killed by the quotient map exactly when it is the germ of a section in the range of
 the ambient ideal map. -/
-theorem stalkQuotientMk_eq_zero_iff (x : D.X'.carrier) (g : D.X'.presheaf.stalk x) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.stalkQuotientMk_eq_zero_iff (x : D.X'.carrier) (g : D.X'.presheaf.stalk x) :
     D.stalkQuotientMk x g = 0 ↔ g ∈ D.germRange x := by
   change (Ideal.Quotient.mk (D.germIdeal x)) g = 0 ↔ _
   exact Ideal.Quotient.eq_zero_iff_mem
@@ -226,7 +226,7 @@ theorem stalkQuotientMk_eq_zero_iff (x : D.X'.carrier) (g : D.X'.presheaf.stalk 
 /-- A section of `J` over `V` is carried by `(f')^♯` into the range of the ambient ideal map over
 `(f')^{-1} V`. This is the specification of the ambient ideal map of **Stacks 08KZ**, transposed
 across `(f')^* ⊣ (f')_*` and read on sections. -/
-theorem exists_ambientIdealMap_eq_comorphism (V : Opens D.S'.carrier)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.exists_ambientIdealMap_eq_comorphism (V : Opens D.S'.carrier)
     (c : D.idealJ.val.obj (op V)) :
     ∃ p : D.pulledIdeal.val.obj (op ((Opens.map D.f'.hom.base).obj V)),
       D.ambientIdealMap.val.app (op ((Opens.map D.f'.hom.base).obj V)) p =
@@ -240,13 +240,13 @@ theorem exists_ambientIdealMap_eq_comorphism (V : Opens D.S'.carrier)
 
 /-- The test object at a point `x` of `X'`: the one-point ringed space with coefficients
 `𝒪_{X',x}/𝔞_x`, mapping to `X'` by the germ map followed by the quotient map. -/
-def testPoint (x : D.X'.carrier) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.testPoint (x : D.X'.carrier) :
     Stacks.AssociatedSheaf.coefficientPoint (D.stalkQuotient x) ⟶ D.X' :=
   Stacks.AssociatedSheaf.fromCoefficientPointOfHom D.X' x (D.stalkQuotientMk x)
 
 /-- A section over an open neighbourhood of `x` is killed by the comorphism of the test object
 exactly when its germ at `x` is the germ of a section in the range of the ambient ideal map. -/
-theorem testPoint_c_app_eq_zero_iff (x : D.X'.carrier) {U : Opens D.X'.carrier} (hx : x ∈ U)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.testPoint_c_app_eq_zero_iff (x : D.X'.carrier) {U : Opens D.X'.carrier} (hx : x ∈ U)
     (a : D.X'.presheaf.obj (op U)) :
     (D.testPoint x).hom.c.app (op U) a = 0 ↔
       D.X'.presheaf.germ U x hx a ∈ D.germRange x :=
@@ -256,7 +256,7 @@ theorem testPoint_c_app_eq_zero_iff (x : D.X'.carrier) {U : Opens D.X'.carrier} 
 /-- The comorphism of `testPoint x` followed by `f'` kills the ideal `J`: a section of `J` is
 carried by `(f')^♯` into the range of the ambient ideal map, hence its germ at `x` is killed by
 the quotient map. -/
-theorem idealιJ_comp_comorphism_testPoint_eq_zero (x : D.X'.carrier) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.idealιJ_comp_comorphism_testPoint_eq_zero (x : D.X'.carrier) :
     D.idealιJ ≫ SheafOfModules.unitToPushforwardObjUnit
         (structureSheafHom (D.testPoint x ≫ D.f')) = 0 := by
   ext V c
@@ -281,19 +281,19 @@ the lift forces the comorphism of `testPoint x` to kill `I`. So the germ at `x` 
 `I` is a germ of a section in the range of the ambient ideal map, and `(f')^* J ⟶ I` is locally
 surjective. -/
 @[stacks 08L2 "a cartesian square is strict"]
-theorem isStrict_of_isPullback (hc : IsPullback D.i D.f D.f' D.t) : D.IsStrict := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.isStrict_of_isPullback (hc : IsPullback D.i D.f D.f' D.t) : D.IsStrict := by
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective D.idealMap.val ?_
   constructor
   intro U s x hx
   -- the test object at `x`, and the lift supplied by the cartesian square
-  obtain ⟨h, hh⟩ := exists_factorization_of_comp_idealι_eq_zero D.t
+  obtain ⟨h, hh⟩ := Stacks.AlgebraicGeometry.RingedSpaceThickening.exists_factorization_of_comp_idealι_eq_zero D.t
     (D.testPoint x ≫ D.f') D.t_isThickening (D.idealιJ_comp_comorphism_testPoint_eq_zero x)
   let l := hc.lift (D.testPoint x) h hh.symm
   have hl : l ≫ D.i = D.testPoint x := hc.lift_fst _ _ _
   -- the comorphism of the test object kills `I`
   have hker : D.i.hom.c.app (op U) (D.idealιI.val.app (op U) s) = 0 :=
     congrArg (fun k : D.idealI ⟶ (modulePushforward D.i).obj
-      (SheafOfModules.unit (structureSheafRing D.X)) => k.val.app (op U) s)
+      (SheafOfModules.unit (Stacks.structureSheafRing D.X)) => k.val.app (op U) s)
       (kernel.condition (SheafOfModules.unitToPushforwardObjUnit (structureSheafHom D.i)))
   have h1 : (l ≫ D.i).hom.c.app (op U) (D.idealιI.val.app (op U) s) = 0 := by
     change (l.hom.c.app (op ((Opens.map D.i.hom.base).obj U)))
@@ -311,13 +311,13 @@ theorem isStrict_of_isPullback (hc : IsPullback D.i D.f D.f' D.t) : D.IsStrict :
   -- the two sections of `I` over `W` agree, because they agree inside `𝒪_{X'}`
   have hinj : Function.Injective (D.idealιI.val.app (op W)) := by
     apply (ModuleCat.mono_iff_injective _).mp
-    change Mono ((SheafOfModules.evaluation (R := structureSheafRing D.X') (op W)).map D.idealιI)
+    change Mono ((SheafOfModules.evaluation (R := Stacks.structureSheafRing D.X') (op W)).map D.idealιI)
     infer_instance
   apply hinj
   have hspec : (D.idealMap.val ≫ D.idealιI).val.app (op W) (D.pulledIdeal.val.map iV.op p) =
       D.ambientIdealMap.val.app (op W) (D.pulledIdeal.val.map iV.op p) :=
     ConcreteCategory.congr_hom (congrArg (fun k : D.pulledIdeal ⟶
-      SheafOfModules.unit (structureSheafRing D.X') => k.val.app (op W)) D.idealMap.property) _
+      SheafOfModules.unit (Stacks.structureSheafRing D.X') => k.val.app (op W)) D.idealMap.property) _
   refine hspec.trans ?_
   rw [← D.ambientIdealMap_restrict iV p, hW]
   exact (ConcreteCategory.congr_hom (D.idealιI.val.naturality iU.op) s).symm
@@ -326,7 +326,7 @@ theorem isStrict_of_isPullback (hc : IsPullback D.i D.f D.f' D.t) : D.IsStrict :
 only if its square is cartesian in the category of ringed spaces. The forward implication is
 `isPullback_of_isStrict`; the converse is `isStrict_of_isPullback`. -/
 @[stacks 08L2 "strict iff cartesian"]
-theorem isStrict_iff_isPullback : D.IsStrict ↔ IsPullback D.i D.f D.f' D.t :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.isStrict_iff_isPullback : D.IsStrict ↔ IsPullback D.i D.f D.f' D.t :=
   ⟨D.isPullback_of_isStrict, D.isStrict_of_isPullback⟩
 
 end AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings

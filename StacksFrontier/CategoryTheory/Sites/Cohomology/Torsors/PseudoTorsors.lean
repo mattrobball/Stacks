@@ -47,8 +47,8 @@ the source's definition of a morphism of torsors asks for.
 
 @[expose] public section
 
-add_to_stacks 03AH "pseudo-torsor" PseudoTorsor
-add_to_stacks 03AH "morphism of pseudo-torsors" PseudoTorsor.Hom
-add_to_stacks 03AH "torsor" PseudoTorsor.IsTorsor
-add_to_stacks 03AH "trivial torsor" trivialTorsor
-add_to_stacks 03AH "the trivial torsor is a torsor" trivialTorsor_isTorsor
+add_to_stacks 03AH "pseudo-torsor" Stacks.PseudoTorsor
+add_to_stacks 03AH "morphism of pseudo-torsors" Stacks.PseudoTorsor.Hom
+add_to_stacks 03AH "torsor" Stacks.PseudoTorsor.IsTorsor
+add_to_stacks 03AH "trivial torsor" Stacks.trivialTorsor
+add_to_stacks 03AH "the trivial torsor is a torsor" Stacks.trivialTorsor_isTorsor

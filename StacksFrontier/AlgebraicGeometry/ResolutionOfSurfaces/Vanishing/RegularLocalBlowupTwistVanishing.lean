@@ -23,10 +23,11 @@ parts (2) and (3), the latter for a globally generated module, of [Stacks, Tag 0
 * [Stacks Project, Tag 0AGS](https://stacks.math.columbia.edu/tag/0AGS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped Pointwise DirectSum
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open scoped Pointwise _root_.DirectSum
 
 namespace AlgebraicGeometry
 
@@ -39,7 +40,7 @@ universe u v w
 public theorem isZero_cohomology_one_twistingSheaf_of_neg_one_le
     (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2)
     (n : ℤ) (hn : -1 ≤ n) :
-    IsZero (_root_.Hgroup
+    IsZero (Hgroup
       (Stacks.Blowup.blowUpSpec (IsLocalRing.maximalIdeal A)).ringCatSheaf ⊤ 1
       (ProjectiveSpectrum.Proj.twistingSheaf
         (Stacks.Blowup.reesGrading (IsLocalRing.maximalIdeal A)) n)) :=
@@ -54,7 +55,7 @@ public theorem isZero_cohomology_one_of_generatingSections
     (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2)
     (F : (Stacks.Blowup.blowUpSpec (IsLocalRing.maximalIdeal A)).Modules)
     (hF : F.IsQuasicoherent) (σ : F.GeneratingSections) :
-    IsZero (_root_.Hgroup
+    IsZero (Hgroup
       (Stacks.Blowup.blowUpSpec (IsLocalRing.maximalIdeal A)).ringCatSheaf ⊤ 1 F) :=
   Stacks.Blowup.isZero_Hgroup_one_of_generatingSections
     (Stacks.Blowup.exists_range_eq_maximalIdeal A hdim) F hF σ
@@ -62,3 +63,4 @@ public theorem isZero_cohomology_one_of_generatingSections
 end AlgebraicGeometry
 
 end
+end Stacks

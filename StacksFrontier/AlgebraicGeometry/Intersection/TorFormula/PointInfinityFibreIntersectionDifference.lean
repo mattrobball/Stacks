@@ -43,7 +43,7 @@ analogous to `t ≠ t'`: the point at infinity is never a point of the affine ch
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -61,7 +61,7 @@ section PartThreeInfinity
 variable (Kf : Type u) [Field Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-  (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (t : Γ(C.S, ⊤))
+  (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (t : Γ(C.S, ⊤))
 
 /-- **The shape of Tag 0B07 part (3) at the pair `(t, ∞)`.** A `k`-cycle `β` on `X` is of the
 form `pr_{X,*}(α · X × t - α · X × ∞)` for a `(k + 1)`-cycle `α` on `X ×_S ℙ¹_S` no component of

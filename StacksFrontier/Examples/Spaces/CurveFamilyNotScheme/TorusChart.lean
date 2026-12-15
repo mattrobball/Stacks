@@ -65,7 +65,7 @@ variable {R : Type u} [CommRing R] (I : HomogeneousIdeal (homogeneousSubmodule (
 
 /-- The class of the monomial `T₀ T₁ T₂` in the graded quotient `R[T₀, T₁, T₂] ⧸ I`. -/
 abbrev torusMonomial : MvPolynomial (Fin 3) R ⧸ I.toIdeal :=
-  Ideal.Quotient.mk I.toIdeal (X 0 * X 1 * X 2)
+  Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2)
 
 /-- The class of a homogeneous polynomial of degree `n` has degree `n` in the quotient. -/
 theorem mk_mem_quotientGrading_of_isHomogeneous {P : MvPolynomial (Fin 3) R} {n : ℕ}
@@ -90,17 +90,17 @@ theorem mk_mem_one_smul_three {P : MvPolynomial (Fin 3) R} (hP : P.IsHomogeneous
 
 /-- The affine coordinate `x = T₁ / T₀`, written `T₁² T₂ / (T₀ T₁ T₂)`. -/
 def torusChartX : TorusChartAway I :=
-  Away.mk _ (torusMonomial_mem I) 1 (Ideal.Quotient.mk I.toIdeal (X 1 ^ 2 * X 2))
+  Away.mk _ (torusMonomial_mem I) 1 (Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X 1 ^ 2 * _root_.MvPolynomial.X 2))
     (mk_mem_one_smul_three I ((isHomogeneous_X_pow _ 2).mul (isHomogeneous_X _ _)))
 
 /-- The affine coordinate `y = T₂ / T₀`, written `T₁ T₂² / (T₀ T₁ T₂)`. -/
 def torusChartY : TorusChartAway I :=
-  Away.mk _ (torusMonomial_mem I) 1 (Ideal.Quotient.mk I.toIdeal (X 1 * X 2 ^ 2))
+  Away.mk _ (torusMonomial_mem I) 1 (Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 ^ 2))
     (mk_mem_one_smul_three I ((isHomogeneous_X _ _).mul (isHomogeneous_X_pow _ 2)))
 
 /-- The inverse `T₀² / (T₁ T₂)` of `x y`, written `T₀³ / (T₀ T₁ T₂)`. -/
 def torusChartW : TorusChartAway I :=
-  Away.mk _ (torusMonomial_mem I) 1 (Ideal.Quotient.mk I.toIdeal (X 0 ^ 3))
+  Away.mk _ (torusMonomial_mem I) 1 (Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X 0 ^ 3))
     (mk_mem_one_smul_three I (isHomogeneous_X_pow _ 3))
 
 /-- The constants `R → (R[T₀, T₁, T₂] ⧸ I)₀ → (R[T₀, T₁, T₂] ⧸ I)_{(T₀T₁T₂)}`. -/
@@ -145,7 +145,7 @@ theorem torusChartConst_eq (r : R) :
 
 /-- The image of the class of the variable `Tⱼ` in the localization. -/
 abbrev torusVar (j : Fin 3) : Localization.Away (torusMonomial I) :=
-  algebraMap _ _ (Ideal.Quotient.mk I.toIdeal (X j))
+  algebraMap _ _ (Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X j))
 
 /-- In the localization, `T₀ T₁ T₂` times its inverse is one. -/
 theorem torusVar_mul_invSelf :
@@ -218,7 +218,7 @@ theorem eval₂_torusChart {P : MvPolynomial (Fin 3) R} {n : ℕ} (hP : P.IsHomo
     conv_lhs => rw [← MvPolynomial.eval₂_eta P]
     rw [MvPolynomial.eval₂_comp_left]
     rfl
-  rw [hv, hP.eval₂_const_mul, hc, ← hmk, HomogeneousLocalization.algebraMap_apply,
+  rw [hv, (Stacks.MvPolynomial.IsHomogeneous.eval₂_const_mul hP), hc, ← hmk, HomogeneousLocalization.algebraMap_apply,
     val_torusChartW]
   calc _ = algebraMap _ (Localization.Away (torusMonomial I)) (Ideal.Quotient.mk I.toIdeal P) *
         ((u * torusVar I 0) ^ 3 * IsLocalization.Away.invSelf (torusMonomial I)) ^ n := by
@@ -252,10 +252,10 @@ theorem torusChartLift_const (r : R) :
 `κ T₀ = 1` under which `T₀ T₁ T₂` has the inverse `v`, and `σ` a ring homomorphism into the chart
 sending `κ T₁`, `κ T₂` and `v` to `x`, `y` and `w`, and constants to constants. If `σ` is a
 section of `torusChartLift`, then `torusChartLift` is bijective. -/
-theorem torusChartLift_bijective (h0 : κ (Ideal.Quotient.mk I.toIdeal (X 0)) = 1)
+theorem torusChartLift_bijective (h0 : κ (Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X 0)) = 1)
     (σ : B →+* TorusChartAway I)
-    (h1 : σ (κ (Ideal.Quotient.mk I.toIdeal (X 1))) = torusChartX I)
-    (h2 : σ (κ (Ideal.Quotient.mk I.toIdeal (X 2))) = torusChartY I)
+    (h1 : σ (κ (Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X 1))) = torusChartX I)
+    (h2 : σ (κ (Ideal.Quotient.mk I.toIdeal (_root_.MvPolynomial.X 2))) = torusChartY I)
     (hC : ∀ r, σ (κ (Ideal.Quotient.mk I.toIdeal (C r))) = torusChartConst I r)
     (hσv : σ v = torusChartW I) (hsec : ∀ b, torusChartLift I κ v hv (σ b) = b) :
     Function.Bijective (torusChartLift I κ v hv) := by
@@ -287,7 +287,7 @@ variable {k : Type u} [Field k] {T : Type v} [CommRing T] (c : k →+* T) (x y w
 /-- The ring homomorphism `k[x, y][1 / (x y)] → T` sending the coordinates to `x` and `y`, for
 `x y` a unit of `T` with inverse `w`. -/
 def torusSection : torusRing k →+* T :=
-  IsLocalization.Away.lift (X 0 * X 1 : MvPolynomial (Fin 2) k)
+  IsLocalization.Away.lift (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k)
     (g := eval₂Hom c ![x, y]) (isUnit_iff_exists_inv'.mpr ⟨w, by simpa [mul_assoc] using hw⟩)
 
 /-- `torusSection` extends evaluation at `(x, y)`. -/
@@ -297,15 +297,15 @@ theorem torusSection_algebraMap (p : MvPolynomial (Fin 2) k) :
 
 /-- `torusSection` sends the inverse of `x y` to `w`. -/
 theorem torusSection_invSelf :
-    torusSection c x y w hw (IsLocalization.Away.invSelf (X 0 * X 1 : MvPolynomial (Fin 2) k)) =
+    torusSection c x y w hw (IsLocalization.Away.invSelf (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k)) =
       w := by
   have h := congrArg (torusSection c x y w hw)
-    (IsLocalization.Away.mul_invSelf (S := torusRing k) (X 0 * X 1 : MvPolynomial (Fin 2) k))
+    (IsLocalization.Away.mul_invSelf (S := torusRing k) (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k))
   rw [map_mul, torusSection_algebraMap, map_one] at h
   simp only [coe_eval₂Hom, eval₂_mul, eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one] at h
   calc _ = (w * x * y) * torusSection c x y w hw
-        (IsLocalization.Away.invSelf (X 0 * X 1 : MvPolynomial (Fin 2) k)) := by
+        (IsLocalization.Away.invSelf (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k)) := by
         rw [hw, one_mul]
     _ = w := by rw [mul_assoc, mul_assoc, ← mul_assoc x, h, mul_one]
 
@@ -316,18 +316,18 @@ theorem torusRing_ringHom_ext {k : Type u} [Field k] {T : Type v} [CommRing T]
     {g g' : torusRing k →+* T}
     (hC : ∀ a, g (algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (C a)) =
       g' (algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (C a)))
-    (hX : ∀ i, g (algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X i)) =
-      g' (algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X i))) : g = g' :=
-  IsLocalization.ringHom_ext (Submonoid.powers (X 0 * X 1 : MvPolynomial (Fin 2) k))
+    (hX : ∀ i, g (algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X i)) =
+      g' (algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X i))) : g = g' :=
+  IsLocalization.ringHom_ext (Submonoid.powers (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k))
     (MvPolynomial.ringHom_ext hC hX)
 
 variable (k : Type u) [Field k]
 
 /-- In the torus ring, `x y` times its inverse is one. -/
 theorem torus_mul_invSelf :
-    algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 0) *
-      algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 1) *
-      IsLocalization.Away.invSelf (X 0 * X 1 : MvPolynomial (Fin 2) k) = 1 := by
+    algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 0) *
+      algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 1) *
+      IsLocalization.Away.invSelf (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) = 1 := by
   rw [← map_mul]
   exact IsLocalization.Away.mul_invSelf _
 
@@ -336,14 +336,14 @@ theorem torus_mul_invSelf :
 /-- The torus chart `D₊(T₀ T₁ T₂)` of the cubic surface. -/
 def surfaceTorusOpen : (cubicSurface k).Opens :=
   Proj.basicOpen (quotientGrading (polyGrading (Polynomial k) 2) (cubicIdeal k))
-    (Ideal.Quotient.mk (cubicIdeal k).toIdeal (X 0 * X 1 * X 2))
+    (Ideal.Quotient.mk (cubicIdeal k).toIdeal (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2))
 
 /-- The torus point `(1 : x : y)` with `t = (1 + x ^ 3 + y ^ 3) / (x y)`, as a homomorphism out of
 `k[t][T₀, T₁, T₂]`. -/
 def surfaceTorusEval : MvPolynomial (Fin 3) (Polynomial k) →+* torusRing k :=
   eval₂Hom (Polynomial.eval₂RingHom (algebraMap k (torusRing k)) (torusParameter k))
-    ![1, algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 0),
-      algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 1)]
+    ![1, algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 0),
+      algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 1)]
 
 /-- The cubic vanishes at the torus point. -/
 theorem surfaceTorusEval_cubicEquation : surfaceTorusEval k (cubicEquation k) = 0 := by
@@ -352,8 +352,8 @@ theorem surfaceTorusEval_cubicEquation : surfaceTorusEval k (cubicEquation k) = 
     eval₂_pow, eval₂_X, eval₂_C, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
     Matrix.tail_cons, torusParameter, torusFermat, map_add, map_one, map_pow]
-  linear_combination -(1 + algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 0) ^ 3 +
-    algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 1) ^ 3) * h
+  linear_combination -(1 + algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 0) ^ 3 +
+    algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 1) ^ 3) * h
 
 /-- The torus point as a homomorphism out of the homogeneous coordinate ring of the surface. -/
 def surfaceTorusκ : MvPolynomial (Fin 3) (Polynomial k) ⧸ (cubicIdeal k).toIdeal →+* torusRing k :=
@@ -364,7 +364,7 @@ def surfaceTorusκ : MvPolynomial (Fin 3) (Polynomial k) ⧸ (cubicIdeal k).toId
 /-- `T₀ T₁ T₂` goes to `x y`, which has the inverse `1 / (x y)`. -/
 theorem surfaceTorusκ_mul_invSelf :
     surfaceTorusκ k (torusMonomial (cubicIdeal k)) *
-      IsLocalization.Away.invSelf (X 0 * X 1 : MvPolynomial (Fin 2) k) = 1 := by
+      IsLocalization.Away.invSelf (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) = 1 := by
   simp only [surfaceTorusκ, torusMonomial, Ideal.Quotient.lift_mk, surfaceTorusEval,
     coe_eval₂Hom, eval₂_mul, eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, one_mul]
@@ -446,7 +446,7 @@ theorem surfaceTorusLift_bijective : Function.Bijective (surfaceTorusLift k) := 
         simp only [surfaceTorusκ, surfaceTorusEval, Ideal.Quotient.lift_mk, coe_eval₂Hom,
           eval₂_mul, eval₂_pow, eval₂_X, Matrix.cons_val_one, Matrix.cons_val_two,
           Matrix.head_cons, Matrix.tail_cons, pow_one, Matrix.cons_val_zero]
-        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 0) *
+        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 0) *
           torus_mul_invSelf k
       · simp only [RingHom.comp_apply, RingHom.id_apply]
         rw [surfaceTorusSection, torusSection_algebraMap]
@@ -456,7 +456,7 @@ theorem surfaceTorusLift_bijective : Function.Bijective (surfaceTorusLift k) := 
         simp only [surfaceTorusκ, surfaceTorusEval, Ideal.Quotient.lift_mk, coe_eval₂Hom,
           eval₂_mul, eval₂_pow, eval₂_X, Matrix.cons_val_one, Matrix.cons_val_two,
           Matrix.head_cons, Matrix.tail_cons, pow_one, Matrix.cons_val_zero]
-        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 1) *
+        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 1) *
           torus_mul_invSelf k
   refine torusChartLift_bijective (cubicIdeal k) (surfaceTorusκ k) _
     (surfaceTorusκ_mul_invSelf k) ?_ (surfaceTorusSection k) ?_ ?_ (fun r => ?_) ?_
@@ -512,20 +512,20 @@ theorem exists_iso_surfaceTorusOpen :
 /-- The torus chart `D₊(T₀ T₁ T₂)` of the Fermat cubic curve. -/
 def fermatTorusOpen : (fermatCurve k).Opens :=
   Proj.basicOpen (quotientGrading (MvPolynomial.homogeneousSubmodule (Fin 3) k) (fermatIdeal k))
-    (Ideal.Quotient.mk (fermatIdeal k).toIdeal (X 0 * X 1 * X 2))
+    (Ideal.Quotient.mk (fermatIdeal k).toIdeal (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2))
 
 /-- The point `(1 : x : y)` of the curve `1 + x ^ 3 + y ^ 3 = 0` of the torus, as a homomorphism
 out of `k[T₀, T₁, T₂]`. -/
 def fermatTorusEval : MvPolynomial (Fin 3) k →+* torusRing k ⧸ Ideal.span {torusFermat k} :=
   (Ideal.Quotient.mk _).comp (eval₂Hom (algebraMap k (torusRing k))
-    ![1, algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 0),
-      algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 1)])
+    ![1, algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 0),
+      algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 1)])
 
 /-- The Fermat cubic vanishes at that point. -/
 theorem fermatTorusEval_fermatCubic : fermatTorusEval k (fermatCubic k) = 0 := by
   have h : eval₂Hom (algebraMap k (torusRing k))
-      ![1, algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 0),
-        algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 1)] (fermatCubic k) =
+      ![1, algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 0),
+        algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 1)] (fermatCubic k) =
       torusFermat k := by
     simp [fermatCubic, torusFermat]
   rw [fermatTorusEval, RingHom.comp_apply, h, Ideal.Quotient.eq_zero_iff_mem]
@@ -541,7 +541,7 @@ def fermatTorusκ :
 /-- `T₀ T₁ T₂` goes to `x y`, which has the inverse `1 / (x y)`. -/
 theorem fermatTorusκ_mul_invSelf :
     fermatTorusκ k (torusMonomial (fermatIdeal k)) *
-      Ideal.Quotient.mk _ (IsLocalization.Away.invSelf (X 0 * X 1 : MvPolynomial (Fin 2) k)) =
+      Ideal.Quotient.mk _ (IsLocalization.Away.invSelf (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k)) =
         1 := by
   simp only [fermatTorusκ, torusMonomial, Ideal.Quotient.lift_mk, fermatTorusEval,
     RingHom.comp_apply, coe_eval₂Hom, eval₂_mul, eval₂_X, Matrix.cons_val_zero,
@@ -612,7 +612,7 @@ theorem fermatTorusLift_bijective : Function.Bijective (fermatTorusLift k) := by
           Matrix.head_cons, Matrix.tail_cons, pow_one, ← map_pow, ← map_mul, Matrix.cons_val_zero]
         congr 1
         simp only [map_mul, map_pow]
-        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 0) *
+        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 0) *
           torus_mul_invSelf k
       · simp only [RingHom.comp_apply, fermatTorusSection, Ideal.Quotient.lift_mk,
           fermatTorusSection₀, torusSection_algebraMap, coe_eval₂Hom, eval₂_X, Fin.mk_one,
@@ -623,7 +623,7 @@ theorem fermatTorusLift_bijective : Function.Bijective (fermatTorusLift k) := by
           Matrix.head_cons, Matrix.tail_cons, pow_one, ← map_pow, ← map_mul, Matrix.cons_val_zero]
         congr 1
         simp only [map_mul, map_pow]
-        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (X 1) *
+        linear_combination algebraMap (MvPolynomial (Fin 2) k) (torusRing k) (_root_.MvPolynomial.X 1) *
           torus_mul_invSelf k
   have hsec' : (fermatTorusLift k).comp (fermatTorusSection k) = RingHom.id _ :=
     Ideal.Quotient.ringHom_ext hsec

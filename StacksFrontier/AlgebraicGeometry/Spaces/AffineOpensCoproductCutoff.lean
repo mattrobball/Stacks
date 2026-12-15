@@ -36,21 +36,23 @@ each affine open of `X`, and a bound on the former bounds all of the latter toge
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The coproduct of all the affine opens of a scheme has size at most that of the
 scheme.** Both inputs of the open-cover bound are `X.size` itself: the affine opens are at
 most `X.size` in number, and each is an open subscheme of `X`. -/
-theorem schemeSize_sigma_affineOpens_le (X : Scheme.{u}) :
-    Scheme.size (∐ fun V : X.affineOpens => (V.val : Scheme.{u})) ≤ X.size :=
-  schemeSize_coproduct_le _ X.size X.aleph0_le_size X.mk_affineOpens_le_size
-    fun V => X.size_coe_opens_le V.val
+theorem schemeSize_sigma_affineOpens_le (X : AlgebraicGeometry.Scheme.{u}) :
+    Scheme.size (∐ fun V : X.affineOpens => (V.val : AlgebraicGeometry.Scheme.{u})) ≤ (AlgebraicGeometry.Scheme.size X) :=
+  schemeSize_coproduct_le _ (AlgebraicGeometry.Scheme.size X) (AlgebraicGeometry.Scheme.aleph0_le_size X) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)
+    fun V => (AlgebraicGeometry.Scheme.size_coe_opens_le X V.val)
 
 namespace BigFppfSite
 
@@ -58,9 +60,9 @@ namespace BigFppfSite
 contains.** Unlike `AlgebraicGeometry.BigFppfSite.contains_sigma_of_lt_cof` this needs no
 hypothesis relating the index type to the cofinality of the cutoff, the sizes of the members
 being bounded by the size of `X` itself. -/
-theorem contains_sigma_affineOpens (B : BigFppfSite.{u}) {X : Scheme.{u}}
+theorem contains_sigma_affineOpens (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) :
-    B.Contains (∐ fun V : X.affineOpens => (V.val : Scheme.{u})) :=
+    B.Contains (∐ fun V : X.affineOpens => (V.val : AlgebraicGeometry.Scheme.{u})) :=
   (schemeSize_sigma_affineOpens_le X).trans_lt hX
 
 end BigFppfSite
@@ -68,3 +70,4 @@ end BigFppfSite
 end AlgebraicGeometry
 
 end
+end Stacks

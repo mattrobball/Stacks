@@ -86,7 +86,7 @@ namespace AddCommGrpCat
 
 /-- Universe lifting commutes with the free abelian group functor: the universe lift of the
 free abelian group on a type is the free abelian group on the lifted type. -/
-noncomputable def freeCompUliftFunctorIso :
+noncomputable def _root_.Stacks.AddCommGrpCat.freeCompUliftFunctorIso :
     AddCommGrpCat.free.{m} ⋙ AddCommGrpCat.uliftFunctor.{w, m} ≅
       CategoryTheory.uliftFunctor.{w, m} ⋙ AddCommGrpCat.free.{max w m} :=
   NatIso.ofComponents
@@ -113,7 +113,7 @@ variable {C : Type*} [Category* C] {A : Type*} [Category* A] {B : Type*} [Catego
 omit [∀ J : Type w, PreservesColimitsOfShape (Discrete J) G] in
 /-- The coproduct comparison maps for a functor `G` are compatible with the reindexing maps
 between the coproducts attached to formal coproducts. -/
-lemma desc_comp_sigmaComparison {U U' : FormalCoproduct.{w} C} (k : U ⟶ U')
+lemma _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.desc_comp_sigmaComparison {U U' : FormalCoproduct.{w} C} (k : U ⟶ U')
     [∀ J : Type w, PreservesColimitsOfShape (Discrete J) G] :
     (Sigma.desc fun i : U.I ↦ G.map (F.map (k.φ i)) ≫
           Sigma.ι (fun j : U'.I ↦ G.obj (F.obj (U'.obj j))) (k.f i)) ≫
@@ -127,12 +127,12 @@ lemma desc_comp_sigmaComparison {U U' : FormalCoproduct.{w} C} (k : U ⟶ U')
 
 /-- A functor preserving `w`-indexed coproducts commutes with the extension of a functor to
 the category of formal coproducts. -/
-noncomputable def evalCompIso :
+noncomputable def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.evalCompIso :
     (FormalCoproduct.eval C B).obj (F ⋙ G) ≅ (FormalCoproduct.eval C A).obj F ⋙ G :=
   NatIso.ofComponents
     (fun U : FormalCoproduct.{w} C ↦
       (PreservesCoproduct.iso G (fun i : U.I ↦ F.obj (U.obj i))).symm)
-    (fun {_ _} k ↦ desc_comp_sigmaComparison F G k)
+    (fun {_ _} k ↦ Stacks.CategoryTheory.Limits.FormalCoproduct.desc_comp_sigmaComparison F G k)
 
 end Limits.FormalCoproduct
 
@@ -181,7 +181,7 @@ noncomputable def uliftFreeChainIso :
 abelian presheaf on the further lifted representable presheaf. -/
 noncomputable def freeAbelianYonedaCompUliftPresheafIso :
     Stacks.CechSite.freeAbelianYoneda.{v, u, a} (C := C) ⋙ uliftPresheaf.{w, v, u, a} ≅
-      uliftYoneda.{max w a} ⋙ Presheaf.freeAbelian.{max w v a} :=
+      uliftYoneda.{max w a} ⋙ CategoryTheory.Presheaf.freeAbelian.{max w v a} :=
   Functor.isoWhiskerLeft yoneda
     ((Functor.whiskeringRight Cᵒᵖ (Type v) AddCommGrpCat.{max w v a}).mapIso
       uliftFreeChainIso.{w, v, a})
@@ -258,15 +258,15 @@ over `X` gives the free abelian presheaf on its realization as a presheaf of set
 noncomputable def integralCechRealizationCompUliftPresheafIso :
     Stacks.CechSite.integralCechRealization.{w, v, u, a} (X := X) ⋙
         uliftPresheaf.{w, v, u, a} ≅
-      typeRealization.{w, v, u, a} (X := X) ⋙ Presheaf.freeAbelian.{max w v a} :=
-  (FormalCoproduct.evalCompIso (Over.forget X ⋙ Stacks.CechSite.freeAbelianYoneda.{v, u, a})
+      typeRealization.{w, v, u, a} (X := X) ⋙ CategoryTheory.Presheaf.freeAbelian.{max w v a} :=
+  (CategoryTheory.Limits.FormalCoproduct.evalCompIso (Over.forget X ⋙ Stacks.CechSite.freeAbelianYoneda.{v, u, a})
       uliftPresheaf.{w, v, u, a}).symm ≪≫
     (FormalCoproduct.eval (Over X) (Cᵒᵖ ⥤ AddCommGrpCat.{max w v a})).mapIso
       (Functor.isoWhiskerLeft (Over.forget X)
         freeAbelianYonedaCompUliftPresheafIso.{w, v, u, a}) ≪≫
-    FormalCoproduct.evalCompIso (Over.forget X ⋙ uliftYoneda.{max w a})
-      Presheaf.freeAbelian.{max w v a} ≪≫
-    Functor.isoWhiskerRight typeRealizationIso.{w, v, u, a} Presheaf.freeAbelian.{max w v a}
+    CategoryTheory.Limits.FormalCoproduct.evalCompIso (Over.forget X ⋙ uliftYoneda.{max w a})
+      CategoryTheory.Presheaf.freeAbelian.{max w v a} ≪≫
+    Functor.isoWhiskerRight typeRealizationIso.{w, v, u, a} CategoryTheory.Presheaf.freeAbelian.{max w v a}
 
 variable [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun p ↦ Over.mk (E.f (i p)))]
 
@@ -277,7 +277,7 @@ noncomputable def uliftIntegralCechComplexIso :
         (Stacks.CechSite.integralCechComplex.{w, v, u, a} E) ≅
       (AlgebraicTopology.alternatingFaceMapComplex (Cᵒᵖ ⥤ AddCommGrpCat.{max w v a})).obj
         ((Arrow.mk (cechArrow.{w, v, u, a} E)).cechNerve ⋙
-          Presheaf.freeAbelian.{max w v a}) :=
+          CategoryTheory.Presheaf.freeAbelian.{max w v a}) :=
   (AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso
       uliftPresheaf.{w, v, u, a}).app
         (Stacks.CechSite.integralCechSimplicialObject.{w, v, u, a} E) ≪≫
@@ -285,6 +285,6 @@ noncomputable def uliftIntegralCechComplexIso :
       (Functor.isoWhiskerLeft (Stacks.CechSite.cechSimplicialObject E)
           integralCechRealizationCompUliftPresheafIso.{w, v, u, a} ≪≫
         Functor.isoWhiskerRight (cechSimplicialIso.{w, v, u, a} E)
-          Presheaf.freeAbelian.{max w v a})
+          CategoryTheory.Presheaf.freeAbelian.{max w v a})
 
 end Stacks.IntegralCech

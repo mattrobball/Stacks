@@ -51,32 +51,34 @@ action of `A'` determines the action of `O'`.
 * [Stacks Project, Tag 0FSI](https://stacks.math.columbia.edu/tag/0FSI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t a m a₁ a₂ a₃ v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
-  {R R' : Sheaf J CommRingCat.{t}} (α : toRingCat J R ⟶ toRingCat J R')
+  {R R' : Sheaf J CommRingCat.{t}} (α : CategoryTheory.Sheaf.toRingCat J R ⟶ CategoryTheory.Sheaf.toRingCat J R')
 
 /-- The morphism of sheaves of rings `α`, under the name the restriction of scalars along it is
 written with. -/
-abbrev toRingCatHom : toRingCat J R ⟶ toRingCat J R' := α
+abbrev toRingCatHom : CategoryTheory.Sheaf.toRingCat J R ⟶ CategoryTheory.Sheaf.toRingCat J R' := α
 
 /-- Restriction of scalars of sheaves of modules along a morphism of sheaves of commutative
 rings. -/
 noncomputable abbrev restrictCoeffSheaf :
-    SheafOfModules.{a} (toRingCat J R') ⥤ SheafOfModules.{a} (toRingCat J R) :=
-  restrictScalars (toRingCatHom α)
+    SheafOfModules.{a} (CategoryTheory.Sheaf.toRingCat J R') ⥤ SheafOfModules.{a} (CategoryTheory.Sheaf.toRingCat J R) :=
+  _root_.SheafOfModules.restrictScalars (toRingCatHom α)
 
 /-- A bilinear map of sheaves of `R'`-modules is bilinear over `R` for the restricted
 structures. -/
-def restrictBilinear {M : SheafOfModules.{a₁} (toRingCat J R')}
-    {N : SheafOfModules.{a₂} (toRingCat J R')} {P : SheafOfModules.{a₃} (toRingCat J R')}
+def restrictBilinear {M : SheafOfModules.{a₁} (CategoryTheory.Sheaf.toRingCat J R')}
+    {N : SheafOfModules.{a₂} (CategoryTheory.Sheaf.toRingCat J R')} {P : SheafOfModules.{a₃} (CategoryTheory.Sheaf.toRingCat J R')}
     (β : BilinearMap M N P) :
     BilinearMap ((restrictCoeffSheaf α).obj M)
       ((restrictCoeffSheaf α).obj N) ((restrictCoeffSheaf α).obj P) where
@@ -87,8 +89,8 @@ def restrictBilinear {M : SheafOfModules.{a₁} (toRingCat J R')}
 
 /-- The restricted bilinear map has the same components as `β`. -/
 @[simp]
-theorem restrictBilinear_app {M : SheafOfModules.{a₁} (toRingCat J R')}
-    {N : SheafOfModules.{a₂} (toRingCat J R')} {P : SheafOfModules.{a₃} (toRingCat J R')}
+theorem restrictBilinear_app {M : SheafOfModules.{a₁} (CategoryTheory.Sheaf.toRingCat J R')}
+    {N : SheafOfModules.{a₂} (CategoryTheory.Sheaf.toRingCat J R')} {P : SheafOfModules.{a₃} (CategoryTheory.Sheaf.toRingCat J R')}
     (β : BilinearMap M N P) (U : Cᵒᵖ) (x : M.val.obj U) (y : N.val.obj U) :
     (restrictBilinear α β).app U x y = β.app U x y :=
   rfl
@@ -97,8 +99,8 @@ namespace DifferentialGradedAlgebra
 
 /-- **The restriction of scalars `B♭` of a sheaf of differential graded `R'`-algebras along
 `α : R ⟶ R'`**: the same cochain complex with scalars restricted, and the same multiplication. -/
-noncomputable def restrictCoeff (B : DifferentialGradedAlgebra.{t, a} (toRingCat J R')) :
-    DifferentialGradedAlgebra.{t, a} (toRingCat J R) where
+noncomputable def restrictCoeff (B : DifferentialGradedAlgebra.{t, a} (CategoryTheory.Sheaf.toRingCat J R')) :
+    DifferentialGradedAlgebra.{t, a} (CategoryTheory.Sheaf.toRingCat J R) where
   complex := ((restrictCoeffSheaf α).mapHomologicalComplex _).obj B.complex
   mul n i := restrictBilinear α (B.mul n i)
   one := B.one
@@ -111,7 +113,7 @@ end DifferentialGradedAlgebra
 
 namespace DifferentialGradedModule
 
-variable {α} {B : DifferentialGradedAlgebra.{t, a} (toRingCat J R')}
+variable {α} {B : DifferentialGradedAlgebra.{t, a} (CategoryTheory.Sheaf.toRingCat J R')}
 
 /-- **The restriction of scalars of a right differential graded `B`-module**, a right
 differential graded `B♭`-module with the same complex and the same action. -/
@@ -154,7 +156,7 @@ theorem mul_heq_of_heq {n n' i i' : ℤ} (hn : n = n') (hi : i = i') (U : Cᵒ�
 omit [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- Two products in `B` at heterogeneously equal arguments of equal degrees are heterogeneously
 equal. -/
-theorem _root_.SheafOfModules.DifferentialGradedAlgebra.mul_heq_of_heq
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.mul_heq_of_heq
     {R₀ : Sheaf J RingCat.{t}} (B₀ : DifferentialGradedAlgebra.{t, a} R₀) {n n' i i' : ℤ}
     (hn : n = n') (hi : i = i') (U : Cᵒᵖ)
     {x : (B₀.complex.X n).val.obj U} {x' : (B₀.complex.X n').val.obj U} (hx : x ≍ x')
@@ -169,11 +171,11 @@ theorem _root_.SheafOfModules.DifferentialGradedAlgebra.mul_heq_of_heq
 a graded family of modules. -/
 theorem heq_smul_of_heq {ι : Type*} (T : ι → Type*) {S : Type*} [∀ k, SMul S (T k)] {k k' : ι}
     (hk : k = k') (s : S) {x : T k} {y : T k'} (hxy : x ≍ y) : s • x ≍ s • y :=
-  _root_.SheafOfModules.heq_dependent_apply (fun k (z : T k) ↦ s • z) hk hxy
+  heq_dependent_apply (fun k (z : T k) ↦ s • z) hk hxy
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- In a sheaf of differential graded algebras, `(s · 1) · y = s • y`. -/
-theorem _root_.SheafOfModules.DifferentialGradedAlgebra.smul_one_mul_heq
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.smul_one_mul_heq
     {R₀ : Sheaf J RingCat.{t}} (B₀ : DifferentialGradedAlgebra.{t, a} R₀) (i : ℤ) (U : Cᵒᵖ)
     (s : R₀.obj.obj U) (y : (B₀.complex.X i).val.obj U) :
     (B₀.mul 0 i).app U (s • B₀.one.eval U) y ≍ s • y := by
@@ -182,7 +184,7 @@ theorem _root_.SheafOfModules.DifferentialGradedAlgebra.smul_one_mul_heq
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- In a sheaf of differential graded algebras, `y · (s · 1) = s • y`. -/
-theorem _root_.SheafOfModules.DifferentialGradedAlgebra.mul_smul_one_heq
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.mul_smul_one_heq
     {R₀ : Sheaf J RingCat.{t}} (B₀ : DifferentialGradedAlgebra.{t, a} R₀) (i : ℤ) (U : Cᵒᵖ)
     (s : R₀.obj.obj U) (y : (B₀.complex.X i).val.obj U) :
     (B₀.mul i 0).app U y (s • B₀.one.eval U) ≍ s • y := by
@@ -202,14 +204,14 @@ theorem eq_add_of_heq {ι : Type*} (T : ι → Type*) [∀ k, Add (T k)] {k k' :
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- The differential of a sheaf of differential graded algebras kills the unit. -/
-theorem _root_.SheafOfModules.DifferentialGradedAlgebra.d_one_eval
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.d_one_eval
     {R₀ : Sheaf J RingCat.{t}} (B₀ : DifferentialGradedAlgebra.{t, a} R₀) (U : Cᵒᵖ) :
     (B₀.complex.d 0 (0 + 1)).val.app U (B₀.one.eval U) = 0 := by
   set e := (B₀.complex.d 0 (0 + 1)).val.app U (B₀.one.eval U) with he
   have h := B₀.leibniz 0 0 U (B₀.one.eval U) (B₀.one.eval U)
   have hl : (B₀.complex.d (0 + 0) (0 + 0 + 1)).val.app U
       ((B₀.mul 0 0).app U (B₀.one.eval U) (B₀.one.eval U)) ≍ e :=
-    _root_.SheafOfModules.heq_dependent_apply
+    heq_dependent_apply
       (fun k (z : (B₀.complex.X k).val.obj U) ↦ (B₀.complex.d k (k + 1)).val.app U z)
       (add_zero 0) (B₀.one_mul 0 U (B₀.one.eval U))
   have h1 : gradedCast (fun q ↦ (B₀.complex.X q).val.obj U) (add_right_comm (0 : ℤ) 1 0)
@@ -225,13 +227,13 @@ theorem _root_.SheafOfModules.DifferentialGradedAlgebra.d_one_eval
 
 variable (B) in
 /-- The section `s · 1` of `B♭` in degree zero, for a section `s` of `R'`. -/
-noncomputable def coeffOne (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U) :
+noncomputable def coeffOne (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U) :
     ((B.restrictCoeff α).complex.X 0).val.obj U :=
   (show (B.complex.X 0).val.obj U from s • B.one.eval U)
 
 variable (B) in
 /-- `(s + s') · 1 = s · 1 + s' · 1`. -/
-theorem coeffOne_add (U : Cᵒᵖ) (s s' : (toRingCat J R').obj.obj U) :
+theorem coeffOne_add (U : Cᵒᵖ) (s s' : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U) :
     coeffOne (α := α) B U (s + s') = coeffOne (α := α) B U s + coeffOne (α := α) B U s' :=
   add_smul s s' (B.one.eval U)
 
@@ -246,13 +248,13 @@ theorem coeffOne_one (U : Cᵒᵖ) : coeffOne (α := α) B U 1 = (B.restrictCoef
   one_smul _ (B.one.eval U)
 
 /-- **The action of a section `s` of `R'` on `L`**: right multiplication by `s · 1`. -/
-noncomputable def liftSMul (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+noncomputable def liftSMul (n : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.complex.X n).val.obj U) : (L.complex.X n).val.obj U :=
   gradedCast (fun q ↦ (L.complex.X q).val.obj U) (add_zero n)
     ((L.mul n 0).app U x (coeffOne B U s))
 
 /-- The action of `s` on `x` is heterogeneously equal to the product `x · (s · 1)`. -/
-theorem liftSMul_heq (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+theorem liftSMul_heq (n : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.complex.X n).val.obj U) :
     L.liftSMul n U s x ≍ (L.mul n 0).app U x (coeffOne B U s) := by
   unfold liftSMul
@@ -262,7 +264,7 @@ variable {L}
 
 /-- The action of `s` on `x` equals `y` if and only if `x · (s · 1)` is heterogeneously equal
 to `y`. -/
-theorem liftSMul_eq_iff (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+theorem liftSMul_eq_iff (n : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x y : (L.complex.X n).val.obj U) :
     L.liftSMul n U s x = y ↔ (L.mul n 0).app U x (coeffOne B U s) ≍ y :=
   ⟨fun h => h ▸ (L.liftSMul_heq n U s x).symm,
@@ -275,7 +277,7 @@ theorem one_liftSMul (n : ℤ) (U : Cᵒᵖ) (x : (L.complex.X n).val.obj U) :
   exact L.mul_one n U x
 
 /-- A section of `R'` sends `0` to `0`. -/
-theorem liftSMul_zero (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U) :
+theorem liftSMul_zero (n : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U) :
     L.liftSMul n U s 0 = 0 := by
   unfold liftSMul
   rw [map_zero, AddMonoidHom.zero_apply, gradedCast_zero]
@@ -287,21 +289,21 @@ theorem zero_liftSMul (n : ℤ) (U : Cᵒᵖ) (x : (L.complex.X n).val.obj U) :
   rw [coeffOne_zero, map_zero, gradedCast_zero]
 
 /-- The action of a section of `R'` on `L` is additive. -/
-theorem liftSMul_add (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+theorem liftSMul_add (n : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x y : (L.complex.X n).val.obj U) :
     L.liftSMul n U s (x + y) = L.liftSMul n U s x + L.liftSMul n U s y := by
   unfold liftSMul
   rw [map_add, AddMonoidHom.add_apply, gradedCast_add]
 
 /-- The action of `s + s'` on `L` is the sum of the actions of `s` and `s'`. -/
-theorem add_liftSMul (n : ℤ) (U : Cᵒᵖ) (s s' : (toRingCat J R').obj.obj U)
+theorem add_liftSMul (n : ℤ) (U : Cᵒᵖ) (s s' : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.complex.X n).val.obj U) :
     L.liftSMul n U (s + s') x = L.liftSMul n U s x + L.liftSMul n U s' x := by
   unfold liftSMul
   rw [coeffOne_add, map_add, gradedCast_add]
 
 /-- Right multiplication by `s · 1` on `L` is the scalar action of `s` on `B`, moved across. -/
-theorem mul_liftSMul_heq (n i : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+theorem mul_liftSMul_heq (n i : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.complex.X n).val.obj U) (y : (B.complex.X i).val.obj U) :
     (L.mul n i).app U (L.liftSMul n U s x) y ≍ (L.mul n i).app U x (s • y) := by
   refine (mul_heq_of_heq L (add_zero n).symm rfl U (L.liftSMul_heq n U s x) HEq.rfl).trans ?_
@@ -309,7 +311,7 @@ theorem mul_liftSMul_heq (n i : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj
   exact mul_heq_of_heq L rfl (zero_add i) U HEq.rfl (B.smul_one_mul_heq i U s y)
 
 /-- The scalar action of `s` on a product is right multiplication by `s · 1`. -/
-theorem liftSMul_mul_heq (n i : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+theorem liftSMul_mul_heq (n i : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.complex.X n).val.obj U) (y : (B.complex.X i).val.obj U) :
     L.liftSMul (n + i) U s ((L.mul n i).app U x y) ≍ (L.mul n i).app U x (s • y) := by
   refine (L.liftSMul_heq (n + i) U s _).trans ?_
@@ -317,7 +319,7 @@ theorem liftSMul_mul_heq (n i : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj
   exact mul_heq_of_heq L rfl (add_zero i) U HEq.rfl (B.mul_smul_one_heq i U s y)
 
 /-- The action of `s * s'` on `L` is the action of `s'` followed by that of `s`. -/
-theorem mul_liftSMul (n : ℤ) (U : Cᵒᵖ) (s s' : (toRingCat J R').obj.obj U)
+theorem mul_liftSMul (n : ℤ) (U : Cᵒᵖ) (s s' : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.complex.X n).val.obj U) :
     L.liftSMul n U (s * s') x = L.liftSMul n U s (L.liftSMul n U s' x) := by
   have hc : s' * s = s * s' := @mul_comm (R'.obj.obj U) _ s' s
@@ -333,32 +335,32 @@ variable (L)
 
 variable (B) in
 /-- The section `s · 1` is natural in the object of the site. -/
-theorem coeffOne_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : (toRingCat J R').obj.obj X) :
+theorem coeffOne_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj X) :
     ((B.restrictCoeff α).complex.X 0).val.map f (coeffOne (α := α) B X s) =
-      coeffOne (α := α) B Y ((toRingCat J R').obj.map f s) := by
+      coeffOne (α := α) B Y ((CategoryTheory.Sheaf.toRingCat J R').obj.map f s) := by
   change (B.complex.X 0).val.map f (s • B.one.eval X) =
-    ((toRingCat J R').obj.map f s) • B.one.eval Y
+    ((CategoryTheory.Sheaf.toRingCat J R').obj.map f s) • B.one.eval Y
   rw [PresheafOfModules.map_smul]
   congr 1
   exact PresheafOfModules.sections_property B.one f
 
 /-- The action of `R'` on `L` commutes with the restriction maps. -/
-theorem liftSMul_naturality (n : ℤ) {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : (toRingCat J R').obj.obj X)
+theorem liftSMul_naturality (n : ℤ) {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj X)
     (x : (L.complex.X n).val.obj X) :
     (L.complex.X n).val.map f (L.liftSMul n X s x) =
-      L.liftSMul n Y ((toRingCat J R').obj.map f s) ((L.complex.X n).val.map f x) := by
+      L.liftSMul n Y ((CategoryTheory.Sheaf.toRingCat J R').obj.map f s) ((L.complex.X n).val.map f x) := by
   unfold liftSMul
   rw [← castHom_apply, ← castHom_apply, castHom_naturality, (L.mul n 0).naturality,
     coeffOne_naturality]
 
 /-- The differential of `B♭` kills `s · 1`. -/
-theorem d_coeffOne (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U) :
+theorem d_coeffOne (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U) :
     ((B.restrictCoeff α).complex.d 0 (0 + 1)).val.app U (coeffOne (α := α) B U s) = 0 := by
   change (B.complex.d 0 (0 + 1)).val.app U (s • B.one.eval U) = 0
   rw [map_smul, B.d_one_eval, smul_zero]
 
 /-- The differentials of `L` commute with the action of `R'`. -/
-theorem d_liftSMul (i j : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+theorem d_liftSMul (i j : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.complex.X i).val.obj U) :
     (L.complex.d i j).val.app U (L.liftSMul i U s x) =
       L.liftSMul j U s ((L.complex.d i j).val.app U x) := by
@@ -378,7 +380,7 @@ theorem d_liftSMul (i j : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
 multiplication by `s · 1`. -/
 @[instance_reducible]
 noncomputable def liftModule (n : ℤ) (U : Cᵒᵖ) :
-    Module ((toRingCat J R').obj.obj U) ((L.complex.X n).val.presheaf.obj U) where
+    Module ((CategoryTheory.Sheaf.toRingCat J R').obj.obj U) ((L.complex.X n).val.presheaf.obj U) where
   smul s x := L.liftSMul n U s x
   one_smul := L.one_liftSMul n U
   mul_smul s s' x := L.mul_liftSMul n U s s' x
@@ -389,13 +391,13 @@ noncomputable def liftModule (n : ℤ) (U : Cᵒᵖ) :
 
 /-- **The degree-`n` piece of the lift `L♯`**: the sheaf of abelian groups of `L` in degree `n`
 with the action of `R'`. -/
-noncomputable def liftPiece (n : ℤ) : SheafOfModules.{m} (toRingCat J R') where
-  val := @PresheafOfModules.ofPresheaf C _ (toRingCat J R').obj (L.complex.X n).val.presheaf
+noncomputable def liftPiece (n : ℤ) : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J R') where
+  val := @PresheafOfModules.ofPresheaf C _ (CategoryTheory.Sheaf.toRingCat J R').obj (L.complex.X n).val.presheaf
     (fun U => L.liftModule n U) (fun _ _ f s x => L.liftSMul_naturality n f s x)
   isSheaf := (L.complex.X n).isSheaf
 
 /-- A section `s` of `R'` acts on the degree-`n` piece of `L♯` as `liftSMul`. -/
-theorem liftPiece_smul (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
+theorem liftPiece_smul (n : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U)
     (x : (L.liftPiece n).val.obj U) :
     s • x = L.liftSMul n U s x :=
   rfl
@@ -403,7 +405,7 @@ theorem liftPiece_smul (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R').obj.obj U)
 /-- The differential of `L♯`: the differential of `L`, which is `R'`-linear. -/
 noncomputable def liftD (i j : ℤ) : L.liftPiece i ⟶ L.liftPiece j :=
   ⟨PresheafOfModules.homMk (M₁ := (L.liftPiece i).val) (M₂ := (L.liftPiece j).val)
-    ((PresheafOfModules.toPresheaf (toRingCat J R).obj).map (L.complex.d i j).val)
+    ((PresheafOfModules.toPresheaf (CategoryTheory.Sheaf.toRingCat J R).obj).map (L.complex.d i j).val)
     (fun U s x => L.d_liftSMul i j U s x)⟩
 
 /-- The differential of `L♯` is, on sections, the differential of `L`. -/
@@ -412,7 +414,7 @@ theorem liftD_val_app (i j : ℤ) (U : Cᵒᵖ) (x : (L.liftPiece i).val.obj U) 
   rfl
 
 /-- **The complex of `L♯`.** -/
-noncomputable def liftComplex : CochainComplex (SheafOfModules.{m} (toRingCat J R')) ℤ where
+noncomputable def liftComplex : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J R')) ℤ where
   X n := L.liftPiece n
   d i j := L.liftD i j
   shape i j hij := SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
@@ -443,8 +445,8 @@ noncomputable def liftCoeff : DifferentialGradedModule.{t, a, m} B where
 /-- In a right differential graded module, right multiplication by `s · 1` is the action of `s`,
 up to the cast along `n + 0 = n`. -/
 private theorem gradedCast_mul_smul_one {R₀ : Sheaf J CommRingCat.{t}}
-    {B₀ : DifferentialGradedAlgebra.{t, a} (toRingCat J R₀)}
-    (Q : DifferentialGradedModule.{t, a, m} B₀) (n : ℤ) (U : Cᵒᵖ) (s : (toRingCat J R₀).obj.obj U)
+    {B₀ : DifferentialGradedAlgebra.{t, a} (CategoryTheory.Sheaf.toRingCat J R₀)}
+    (Q : DifferentialGradedModule.{t, a, m} B₀) (n : ℤ) (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.toRingCat J R₀).obj.obj U)
     (y : (Q.complex.X n).val.obj U) :
     gradedCast (fun q ↦ (Q.complex.X q).val.obj U) (add_zero n)
       ((Q.mul n 0).app U y (s • B₀.one.eval U)) = s • y := by
@@ -452,7 +454,7 @@ private theorem gradedCast_mul_smul_one {R₀ : Sheaf J CommRingCat.{t}}
   exact congrArg (fun z => s • z) (eq_of_heq ((gradedCast_heq _ _ _).trans (Q.mul_one n U y)))
 
 /-- The action of a section of `R` on `L` through `α` is its original action. -/
-theorem liftSMul_algebraMap (n : ℤ) (U : Cᵒᵖ) (r : (toRingCat J R).obj.obj U)
+theorem liftSMul_algebraMap (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J R).obj.obj U)
     (x : (L.complex.X n).val.obj U) :
     L.liftSMul n U ((toRingCatHom α).hom.app U r) x = r • x := by
   unfold liftSMul
@@ -491,7 +493,7 @@ noncomputable def liftCoeffHomToFun (g : L.liftCoeff ⟶ Q) : L ⟶ Q.restrictCo
     (HomologicalComplex.Hom.mk (A := L.complex) (B := Q.restrictCoeff.complex)
       (fun n => ⟨PresheafOfModules.homMk (M₁ := (L.complex.X n).val)
           (M₂ := (Q.restrictCoeff.complex.X n).val)
-            ((PresheafOfModules.toPresheaf (toRingCat J R').obj).map
+            ((PresheafOfModules.toPresheaf (CategoryTheory.Sheaf.toRingCat J R').obj).map
               (g.toHomologicalComplex.f n).val)
         (fun U r x => by
           change (g.toHomologicalComplex.f n).val.app U (r • x) =
@@ -507,14 +509,14 @@ noncomputable def liftCoeffHomToFun (g : L.liftCoeff ⟶ Q) : L ⟶ Q.restrictCo
 /-- In a right differential graded `B`-module, right multiplication by `s · 1` is the action
 of `s`. -/
 theorem mul_smul_one_eq (Q : DifferentialGradedModule.{t, a, m} B) (n : ℤ) (U : Cᵒᵖ)
-    (s : (toRingCat J R').obj.obj U) (y : (Q.complex.X n).val.obj U) :
+    (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U) (y : (Q.complex.X n).val.obj U) :
     gradedCast (fun q ↦ (Q.complex.X q).val.obj U) (add_zero n)
       ((Q.mul n 0).app U y (s • B.one.eval U)) = s • y :=
   gradedCast_mul_smul_one Q n U s y
 
 /-- A morphism into a restriction commutes with the action of `R'`. -/
 theorem hom_liftSMul (h : L ⟶ Q.restrictCoeff) (n : ℤ) (U : Cᵒᵖ)
-    (s : (toRingCat J R').obj.obj U) (x : (L.complex.X n).val.obj U) :
+    (s : (CategoryTheory.Sheaf.toRingCat J R').obj.obj U) (x : (L.complex.X n).val.obj U) :
     (h.toHomologicalComplex.f n).val.app U (L.liftSMul n U s x) =
       s • @id ((Q.complex.X n).val.obj U) ((h.toHomologicalComplex.f n).val.app U x) := by
   unfold liftSMul
@@ -526,7 +528,7 @@ noncomputable def liftCoeffHomInvFun (h : L ⟶ Q.restrictCoeff) : L.liftCoeff �
   Hom.mk (M := L.liftCoeff) (N := Q)
     (HomologicalComplex.Hom.mk (A := L.liftCoeff.complex) (B := Q.complex)
       (fun n => ⟨PresheafOfModules.homMk (M₁ := (L.liftPiece n).val) (M₂ := (Q.complex.X n).val)
-            ((PresheafOfModules.toPresheaf (toRingCat J R).obj).map
+            ((PresheafOfModules.toPresheaf (CategoryTheory.Sheaf.toRingCat J R).obj).map
               (h.toHomologicalComplex.f n).val)
         (fun U s x => hom_liftSMul L Q h n U s x)⟩)
       (fun i j hij => SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
@@ -571,13 +573,13 @@ section Acyclic
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [HasSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}]
-  {R R' : Sheaf J CommRingCat.{t}} {α : toRingCat J R ⟶ toRingCat J R'}
-  {B : DifferentialGradedAlgebra.{t, a} (toRingCat J R')}
+  {R R' : Sheaf J CommRingCat.{t}} {α : CategoryTheory.Sheaf.toRingCat J R ⟶ CategoryTheory.Sheaf.toRingCat J R'}
+  {B : DifferentialGradedAlgebra.{t, a} (CategoryTheory.Sheaf.toRingCat J R')}
 
 /-- **A complex of sheaves of `R'`-modules is acyclic as soon as its restriction of scalars
 is**: restriction of scalars is exact and faithful. -/
-theorem _root_.SheafOfModules.acyclic_of_acyclic_coeffRestrict
-    (K : CochainComplex (SheafOfModules.{t} (toRingCat J R')) ℤ)
+theorem _root_.Stacks.SheafOfModules.acyclic_of_acyclic_coeffRestrict
+    (K : CochainComplex (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J R')) ℤ)
     (h : (((restrictCoeffSheaf α).mapHomologicalComplex _).obj K).Acyclic) : K.Acyclic := by
   obtain ⟨_, _⟩ := Stacks.SheafOfModules.ChangeOfRings.exactFunctor_restrictScalars
     (toRingCatHom α)
@@ -594,7 +596,7 @@ theorem acyclic_of_corepresentableBy_restrictCoeff
     T.complex.Acyclic := by
   let iso : L.liftCoeff ≅ T := (liftCoeffCorepresentableBy L eL).uniqueUpToIso eT
   have hlift : L.liftCoeff.complex.Acyclic :=
-    _root_.SheafOfModules.acyclic_of_acyclic_coeffRestrict (α := α) _
+    acyclic_of_acyclic_coeffRestrict (α := α) _
       fun i => (hL i).of_iso L.restrictLiftComplexIso.symm
   have e' : L.liftCoeff.complex ≅ T.complex :=
     { hom := iso.hom.toHomologicalComplex
@@ -610,3 +612,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

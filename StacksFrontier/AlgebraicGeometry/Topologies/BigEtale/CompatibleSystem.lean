@@ -40,15 +40,17 @@ restriction on the schemes or the sheaves.
 * [Stacks Project, Tag 021K](https://stacks.math.columbia.edu/tag/021K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A compatible system of sheaves on the small étale sites of the schemes over `S`: a sheaf on
 the small étale site of every `T / S`, a comparison map from the inverse image of the sheaf at `T`
@@ -70,7 +72,7 @@ public structure BigEtaleSheafData where
         (Type (max (u + 1) v))).hom.app (sheaf T) ≫ pullback (g ≫ f)
   /-- Étale morphisms give isomorphisms on small étale sheaves. -/
   isIso_pullback {T T' : BigEtaleOver B S hS} (f : T' ⟶ T)
-      [Etale (B.inclusion.map f.left)] : IsIso (pullback f)
+      [AlgebraicGeometry.Etale (B.inclusion.map f.left)] : IsIso (pullback f)
 
 /-- A morphism of compatible systems: a morphism of sheaves on every small étale site,
 commuting with all the comparison maps. -/
@@ -140,3 +142,4 @@ public def bigEtaleBaseChangeProjection {T T' : BigEtaleOver B S hS} (f : T' ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -62,7 +62,7 @@ namespace Stacks.DeRham
 namespace CotangentDiagram
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {n : ℕ}
-  (P : Algebra.Presentation A B (Fin n) (Fin n)) [P.IsRelativeGlobalCompleteIntersection]
+  (P : Algebra.Presentation A B (Fin n) (Fin n)) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
 
 /-- The inclusion `B ⊗[A] Ω[A⁄ℤ] → B ⊗[A[x]] Ω[A[x]⁄ℤ]` of the diagram of Remark 0FL9 on a pure
 tensor. -/
@@ -419,8 +419,8 @@ section Maps
 variable {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
   [Algebra A B] [Algebra A' B'] [Algebra A A'] [Algebra B B'] [Algebra A B']
   [IsScalarTower A A' B'] [IsScalarTower A B B'] {n n' : ℕ}
-  (P : Algebra.Presentation A B (Fin n) (Fin n)) [P.IsRelativeGlobalCompleteIntersection]
-  (P' : Algebra.Presentation A' B' (Fin n') (Fin n')) [P'.IsRelativeGlobalCompleteIntersection]
+  (P : Algebra.Presentation A B (Fin n) (Fin n)) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
+  (P' : Algebra.Presentation A' B' (Fin n') (Fin n')) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P')]
   (Φ : P.toExtension.Hom P'.toExtension)
 
 
@@ -501,7 +501,7 @@ noncomputable def polynomialFormsMapₛₗ :
     map_smul' := fun b x => (LinearMap.map_smul _ b x).trans (algebraMap_smul B' b _).symm }
 
 omit [Algebra A B'] [IsScalarTower A A' B'] [IsScalarTower A B B']
-    [P.IsRelativeGlobalCompleteIntersection] [P'.IsRelativeGlobalCompleteIntersection] in
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P')] in
 /-- `polynomialFormsMapₛₗ` sends `b ⊗ d q` to `algebraMap B B' b ⊗ d (Φ q)`. -/
 theorem polynomialFormsMapₛₗ_tmul_D (b : B) (q : P.toExtension.Ring) :
     polynomialFormsMapₛₗ P P' Φ (b ⊗ₜ KaehlerDifferential.D ℤ P.toExtension.Ring q) =
@@ -644,8 +644,8 @@ section Square
 variable {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
   [Algebra A B] [Algebra A' B'] [Algebra A A'] [Algebra B B'] [Algebra A B']
   [IsScalarTower A A' B'] [IsScalarTower A B B'] {n : ℕ}
-  (P : Algebra.Presentation A B (Fin n) (Fin n)) [P.IsRelativeGlobalCompleteIntersection]
-  (P' : Algebra.Presentation A' B' (Fin n) (Fin n)) [P'.IsRelativeGlobalCompleteIntersection]
+  (P : Algebra.Presentation A B (Fin n) (Fin n)) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
+  (P' : Algebra.Presentation A' B' (Fin n) (Fin n)) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P')]
   (Φ : P.toExtension.Hom P'.toExtension)
 
 /-- The basis of the conormal module of a square relative global complete intersection
@@ -697,7 +697,7 @@ noncomputable def cotangentBasisImage
     Module.Basis (Fin n) B' P'.toExtension.Cotangent :=
   (Algebra.TensorProduct.basis B' (cotangentBasis P)).map (LinearEquiv.ofBijective _ hneg)
 
-omit [IsScalarTower A B B'] [P'.IsRelativeGlobalCompleteIntersection] in
+omit [IsScalarTower A B B'] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P')] in
 /-- `cotangentMapₛₗ` sends the `i`-th element of `cotangentBasis P` to the `i`-th element of
 `cotangentBasisImage Φ hneg`. -/
 theorem cotangentMapₛₗ_cotangentBasis_eq_image

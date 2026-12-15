@@ -79,17 +79,19 @@ tag is registered.
 * [Stacks, Tag 03S8](https://stacks.math.columbia.edu/tag/03S8)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (u + 1)) [CommRing Λ]
   [IsNoetherianRing Λ] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
@@ -248,3 +250,4 @@ end Small
 end AlgebraicGeometry
 
 end
+end Stacks

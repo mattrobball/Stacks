@@ -90,7 +90,7 @@ universe u v w z
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A finitely presented module which is free at every point of the spectrum and has rank one
 there is invertible. -/
@@ -535,7 +535,7 @@ def affineResidueFieldIso {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
       Γ(Spec (X.residueField (hU.fromSpec p)), ⊤) :=
   haveI : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   haveI : IsIso (hU.fromSpec.residueFieldMap p) :=
-    isIso_residueFieldMap_of_isPreimmersion hU.fromSpec p
+    AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion hU.fromSpec p
   (Scheme.Spec.residueFieldIso Γ(X, U) p).symm ≪≫
     (asIso (hU.fromSpec.residueFieldMap p)).symm ≪≫
       (Scheme.ΓSpecIso (X.residueField (hU.fromSpec p))).symm
@@ -551,7 +551,7 @@ theorem affineResidueFieldIso_comp {X : Scheme.{u}} {U : X.Opens}
       (X.fromSpecResidueField (hU.fromSpec p)).appLE U ⊤ hp := by
   have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   have : IsIso (hU.fromSpec.residueFieldMap p) :=
-    isIso_residueFieldMap_of_isPreimmersion hU.fromSpec p
+    AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion hU.fromSpec p
   apply Spec.map_injective
   apply (cancel_mono hU.fromSpec).mp
   rw [IsAffineOpen.SpecMap_appLE_fromSpec _ hU (isAffineOpen_top _) hp]
@@ -570,7 +570,7 @@ theorem affineResidueFieldIso_comp {X : Scheme.{u}} {U : X.Opens}
 section Fibres
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
-  [IsNoetherian X] [IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
   [LocallyOfFiniteType f] [QuasiCompact f] [LocallyQuasiFinite f] [Flat f]
 
 /-- The whole spectrum of a residue field maps into any open containing the point. -/
@@ -588,7 +588,7 @@ theorem isAffineOpen_fiber_preimage
     (x : X) (hx : x ∈ U.val) : IsAffineOpen (f.fiberι x ⁻¹ᵁ V.val) := by
   have hWeq : f.fiberι x ⁻¹ᵁ V.val = f.fiberι x ⁻¹ᵁ V.val ⊓
       f.fiberToSpecResidueField x ⁻¹ᵁ (⊤ : (Spec (X.residueField x)).Opens) := by simp
-  exact IsAffineOpen.inf_preimage_of_isPullback
+  exact AlgebraicGeometry.IsAffineOpen.inf_preimage_of_isPullback
     (IsPullback.of_hasPullback f (X.fromSpecResidueField x)) U.property V.property hVU
     (isAffineOpen_top _) (top_le_preimage_fromSpecResidueField hx) hWeq
 
@@ -628,7 +628,7 @@ private theorem fiber_isInvertible_of_isInvertible
   let d := (f.fiberToSpecResidueField x).appLE K W hWK
   have hWeq : W.val = f.fiberι x ⁻¹ᵁ V ⊓ f.fiberToSpecResidueField x ⁻¹ᵁ K.val := by
     simp [W, K]
-  have hpush : IsPushout a b c d := isPushout_appLE_of_isPullback
+  have hpush : IsPushout a b c d := AlgebraicGeometry.isPushout_appLE_of_isPullback
     (IsPullback.of_hasPullback f (X.fromSpecResidueField x)) hU hV hVU
     (isAffineOpen_top _) hKU hWeq
   let : Algebra Γ(X, U) Γ(Y, V) := a.hom.toAlgebra
@@ -685,7 +685,7 @@ noncomputable def algEquivFiberSections (U : X.affineOpens) (V : Y.affineOpens)
   let d := (f.fiberToSpecResidueField x).appLE K.val W.val hWK
   have hWeq : W.val = f.fiberι x ⁻¹ᵁ V.val ⊓ f.fiberToSpecResidueField x ⁻¹ᵁ K.val := by
     simp [W, K]
-  have hpush : IsPushout a b c d := isPushout_appLE_of_isPullback
+  have hpush : IsPushout a b c d := AlgebraicGeometry.isPushout_appLE_of_isPullback
     (IsPullback.of_hasPullback f (X.fromSpecResidueField x)) U.property V.property hVU
     (isAffineOpen_top _) hKU hWeq
   let : Algebra Γ(X, U.val) Γ(Spec (X.residueField x), K.val) := b.hom.toAlgebra
@@ -760,7 +760,7 @@ private theorem isInvertible_of_fiber_isInvertible
   let d := (f.fiberToSpecResidueField x).appLE K W hWK
   have hWeq : W.val = f.fiberι x ⁻¹ᵁ V ⊓ f.fiberToSpecResidueField x ⁻¹ᵁ K.val := by
     simp [W, K]
-  have hpush : IsPushout a b c d := isPushout_appLE_of_isPullback
+  have hpush : IsPushout a b c d := AlgebraicGeometry.isPushout_appLE_of_isPullback
     (IsPullback.of_hasPullback f (X.fromSpecResidueField x)) hU hV hVU
     (isAffineOpen_top _) hKU hWeq
   let : Algebra Γ(X, U) Γ(Spec (X.residueField x), K.val) := b.hom.toAlgebra

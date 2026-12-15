@@ -15,6 +15,7 @@ Results about the objects of `StacksFrontier.RingTheory.DiscreteValuationRing.Pu
 that need imports beyond those of that module.
 -/
 
+namespace Stacks
 open Stacks.DiscreteValuationRing.AdjoinPthRoot
 
 @[expose] public section
@@ -24,6 +25,7 @@ open scoped TensorProduct
 universe u v w t
 
 namespace Stacks.DiscreteValuationRing.AdjoinPthRoot
+open scoped _root_.Stacks.DiscreteValuationRing
 
 section RootExtension
 
@@ -71,8 +73,9 @@ theorem Algebra.span_range_pow_eq_top_of_adjoin_singleton_eq_top {A B : Type*} [
   exact M.sum_mem fun i _ => M.smul_mem _ (hmod i)
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open Polynomial
+open _root_.Polynomial
 
 /-! ### The presentation of a purely inseparable extension of prime degree of a DVR -/
 
@@ -771,3 +774,5 @@ theorem exists_algEquiv_adjoinRoot_and_mem_adjoin_of_isPurelyInseparable (A K L 
   exact ⟨x, a, e, hxp, hle, he⟩
 
 end IsDiscreteValuationRing
+end
+end Stacks

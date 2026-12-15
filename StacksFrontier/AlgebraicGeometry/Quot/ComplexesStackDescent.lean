@@ -50,6 +50,7 @@ the glued complex with the gluing isomorphisms is the structure
 is consumed with.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -58,11 +59,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -75,10 +77,10 @@ theorem fibreComp_comp_inv_fibreComp {Lw : C₁ ⥤ C₀} {La : C₂ ⥤ C₁} {
     {Lwa : C₂ ⥤ C₀} {Lwb : C₃ ⥤ C₀} (τ : Lwa ≅ La ⋙ Lw) (τ' : Lwb ≅ Lb ⋙ Lw) {M₀ : C₀}
     {M₁ : C₁} {M₂ : C₂} {M₃ : C₃} (wf : Lw.obj M₁ ⟶ M₀) [IsIso wf] (uf : La.obj M₂ ⟶ M₁)
     (vf : Lb.obj M₃ ⟶ M₁) [IsIso vf] :
-    Functor.fibreComp τ wf uf ≫ inv (Functor.fibreComp τ' wf vf) =
+    CategoryTheory.Functor.fibreComp τ wf uf ≫ inv (CategoryTheory.Functor.fibreComp τ' wf vf) =
       τ.hom.app M₂ ≫ Lw.map (uf ≫ inv vf) ≫ τ'.inv.app M₃ := by
   rw [IsIso.comp_inv_eq]
-  simp only [Functor.fibreComp, Category.assoc, Iso.inv_hom_id_app_assoc]
+  simp only [CategoryTheory.Functor.fibreComp, Category.assoc, Iso.inv_hom_id_app_assoc]
   rw [← Functor.map_comp_assoc, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
 
 /-- An `IsPullback` square stays one after conjugating its sides by `eqToHom`s. -/
@@ -108,8 +110,8 @@ theorem comp_fibreComp_eq_fibreComp {C₁' : Type*} [Category* C₁'] {Lp : C₁
     (ψ₁ : La.obj M ⟶ K₁) (ψ₂ : La'.obj M ⟶ K₂) (nf : Lp.obj K₁ ⟶ Q) (mf : Lq.obj K₂ ⟶ Q)
     [IsIso mf] (x : Lpa.obj M ⟶ Lqa.obj M)
     (h : τ.hom.app M ≫ Lp.map ψ₁ ≫ (nf ≫ inv mf) = x ≫ τ'.hom.app M ≫ Lq.map ψ₂) :
-    x ≫ Functor.fibreComp τ' mf ψ₂ = Functor.fibreComp τ nf ψ₁ := by
-  simp only [Functor.fibreComp]
+    x ≫ CategoryTheory.Functor.fibreComp τ' mf ψ₂ = CategoryTheory.Functor.fibreComp τ nf ψ₁ := by
+  simp only [CategoryTheory.Functor.fibreComp]
   have h' := congrArg (· ≫ mf) h
   simp only [Category.assoc, IsIso.inv_hom_id, Category.comp_id] at h'
   exact h'.symm
@@ -135,7 +137,7 @@ theorem eq_id_of_tripleOverlap {Vi Vj Vk U Vij Vjk Vik W : C₀} {fi : Vi ⟶ U}
     · rw [Category.assoc, e₃]
   exact hW.hom_ext (by rw [hγ, Category.id_comp]) (by rw [e₂, Category.id_comp])
 
-open Functor in
+open _root_.Functor _root_.CategoryTheory.Functor in
 /-- **A descent datum is effective as soon as its objects map compatibly to one object.** In a
 category fibred over `𝒞`, let `𝔇` be a descent datum relative to a covering `{f i : V i ⟶ U}`,
 and let `ζ i : 𝔇.x i ⟶ x` be strongly cartesian morphisms over `f i` into an object `x` over `U`
@@ -151,42 +153,42 @@ theorem descentDatum_isEffective_of_compatible {𝒞 : Type*} {𝒮 : Type*} [Ca
     {q₃ : ∀ i j k, Vijk i j k ⟶ V k} {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
     {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
     {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-    (𝔇 : DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
+    (𝔇 : CategoryTheory.Functor.DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
     (x : 𝒮) (hx : p.obj x = U) (ζ : ∀ i, 𝔇.x i ⟶ x)
     (hζ : ∀ i, p.IsStronglyCartesian (f i) (ζ i))
     (hc : ∀ i j, (𝔇.xrij i j).hom ≫ ζ i = (𝔇.φ i j ≫ (𝔇.xrji i j).hom) ≫ ζ j) :
     𝔇.IsEffective := by
-  refine ⟨x, hx, fun i => Restriction.ofCartesian (𝔇.hx i) hx _ (hζ i), fun i => 𝟙 (𝔇.x i),
-    fun i => FibreHom.id p _ (𝔇.hx i), fun i => IsIso.id (𝔇.x i), fun i j => ?_⟩
-  have hid : ∀ {W V' : 𝒞} {g : W ⟶ V'} {y : 𝒮} (hy : p.obj y = V') (r : Restriction p g y hy),
-      r.hom = Restriction.compTo p g (𝟙 V') (by simp) (Restriction.id p y hy) r :=
-    fun {_ _ g _} hy r => Restriction.eq_compTo g (𝟙 _) (by simp) (Restriction.id p _ hy) r
+  refine ⟨x, hx, fun i => CategoryTheory.Functor.Restriction.ofCartesian (𝔇.hx i) hx _ (hζ i), fun i => 𝟙 (𝔇.x i),
+    fun i => CategoryTheory.Functor.FibreHom.id p _ (𝔇.hx i), fun i => IsIso.id (𝔇.x i), fun i j => ?_⟩
+  have hid : ∀ {W V' : 𝒞} {g : W ⟶ V'} {y : 𝒮} (hy : p.obj y = V') (r : CategoryTheory.Functor.Restriction p g y hy),
+      r.hom = CategoryTheory.Functor.Restriction.compTo p g (𝟙 V') (by simp) (CategoryTheory.Functor.Restriction.id p y hy) r :=
+    fun {_ _ g _} hy r => CategoryTheory.Functor.Restriction.eq_compTo g (𝟙 _) (by simp) (CategoryTheory.Functor.Restriction.id p _ hy) r
       r.hom r.isHomLift_hom (Category.comp_id _)
   have hcart : p.IsStronglyCartesian (pr₁ i j ≫ f i) ((𝔇.xrij i j).hom ≫ ζ i) := by
     have h1 := (𝔇.xrij i j).isStronglyCartesian_hom
     have h2 := hζ i
     exact inferInstance
-  refine ⟨Restriction.ofCartesian (𝔇.xrij i j).hpt hx _ hcart, 𝟙 (𝔇.xrij i j).pt, 𝔇.φ i j,
-    FibreHom.id p _ (𝔇.xrij i j).hpt, 𝔇.φ_fibreHom i j, IsIso.id (𝔇.xrij i j).pt,
+  refine ⟨CategoryTheory.Functor.Restriction.ofCartesian (𝔇.xrij i j).hpt hx _ hcart, 𝟙 (𝔇.xrij i j).pt, 𝔇.φ i j,
+    CategoryTheory.Functor.FibreHom.id p _ (𝔇.xrij i j).hpt, 𝔇.φ_fibreHom i j, IsIso.id (𝔇.xrij i j).pt,
     𝔇.φ_iso i j, ?_, ?_, Category.id_comp _⟩
-  · unfold IsRestrictionOf
+  · unfold CategoryTheory.Functor.IsRestrictionOf
     rw [← hid (𝔇.hx i) (𝔇.xrij i j),
-      ← Restriction.eq_compTo (pr₁ i j) (f i) rfl _ _ (𝔇.xrij i j).hom
+      ← CategoryTheory.Functor.Restriction.eq_compTo (pr₁ i j) (f i) rfl _ _ (𝔇.xrij i j).hom
         (𝔇.xrij i j).isHomLift_hom rfl]
     exact (Category.id_comp _).trans (Category.comp_id _).symm
   · have hφlift : p.IsHomLift (pr₂ i j) (𝔇.φ i j ≫ (𝔇.xrji i j).hom) := by
-      have h1 : p.IsHomLift (𝟙 (Vij i j)) (𝔇.φ i j) := (fibreHomMk (𝔇.φ_fibreHom i j)).property
+      have h1 : p.IsHomLift (𝟙 (Vij i j)) (𝔇.φ i j) := (CategoryTheory.Functor.fibreHomMk (𝔇.φ_fibreHom i j)).property
       have h2 : p.IsHomLift (pr₂ i j) ((𝔇.xrji i j).hom) := (𝔇.xrji i j).isHomLift_hom
-      exact isHomLift_of_eq (n := 𝟙 (Vij i j) ≫ pr₂ i j) inferInstance (by simp)
-    unfold IsRestrictionOf
+      exact CategoryTheory.Functor.isHomLift_of_eq (n := 𝟙 (Vij i j) ≫ pr₂ i j) inferInstance (by simp)
+    unfold CategoryTheory.Functor.IsRestrictionOf
     rw [← hid (𝔇.hx j) (𝔇.xrji i j),
-      ← Restriction.eq_compTo (pr₂ i j) (f j) (hVij i j).w _ _ (𝔇.φ i j ≫ (𝔇.xrji i j).hom)
+      ← CategoryTheory.Functor.Restriction.eq_compTo (pr₂ i j) (f j) (hVij i j).w _ _ (𝔇.φ i j ≫ (𝔇.xrji i j).hom)
         hφlift (hc i j).symm]
     exact (Category.comp_id _).symm
 
 end Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 04P2 for an algebraic space.** Morphisms `y i : W i ⟶ Y` from the members of an fppf
 covering `{b i : W i ⟶ U}` into an algebraic space `Y`, which agree on every `Z` mapping to two
@@ -242,9 +244,9 @@ attribute [local instance] inverseImageRingedSite_hasDerivedCategory
 /-- A complex on `X_T` has quasi-coherent cohomology sheaves: it lies in `D_QCoh(O_{X_T})`. -/
 def HasQuasicoherentCohomology (T : SchemesOver D.Y) (E : derivedModules B S hS (D.space T)) :
     Prop :=
-  ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+  ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    n).obj E).IsQuasicoherentOnSite
+    n).obj E))
 
 /-- **Stacks 0DLD(b) at `V = T`.** Every object `(T, E)` of `Complexes_{X/B}` has no negative
 self-extensions: `Ext^n(E, E) = 0` for `n < 0`. -/
@@ -350,8 +352,8 @@ theorem relativeMapComparison_comp_fibreComp_of_eq {Q X X' A : ComplexesObject D
     (v' : ComplexesHom X' A) (e : w.comp v = w'.comp v')
     (hb : w.base ≫ v.base = w'.base ≫ v'.base) :
     (D.relativeMapComparison hb).hom.app A.E ≫
-        Functor.fibreComp (D.compComparison w'.base v'.base) w'.fibre v'.fibre =
-      Functor.fibreComp (D.compComparison w.base v.base) w.fibre v.fibre :=
+        CategoryTheory.Functor.fibreComp (D.compComparison w'.base v'.base) w'.fibre v'.fibre =
+      CategoryTheory.Functor.fibreComp (D.compComparison w.base v.base) w.fibre v.fibre :=
   relativeMapComparison_comp_fibre_of_mk_eq e hb
 
 /-- The cocycle identity for comparisons `F₁ ≫ inv F₂` of fibres, with the bases moved along
@@ -597,7 +599,7 @@ theorem CechCover.exists_glued (h0DLA : D.CechDescent) (h0DLDb : D.HasNoNegative
   exact comp_mk_eq_comp_mk (X := ⟨T, E, hp, hf⟩) (C.n i j) (C.m i j) (ψ i).hom (ψ j).hom _ _
     (C.w i j) (hcomp i j)
 
-open Functor in
+open _root_.Functor _root_.CategoryTheory.Functor in
 /-- **Effectivity of descent data in `Complexes_{X/B}`, given its inputs as hypotheses.** Every
 descent datum of `Complexes_{X/B}` relative to an fppf covering `{f i : V i ⟶ U}` is effective.
 
@@ -622,7 +624,7 @@ theorem descentDatum_isEffective (h0DLA : D.CechDescent) (h0DLDb : D.HasNoNegati
     (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
     (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
     (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-    (𝔇 : DescentDatum (complexesFunctor D) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
+    (𝔇 : CategoryTheory.Functor.DescentDatum (complexesFunctor D) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
       q₁ q₂ q₃ hq₁ hq₂ hq₃) :
     𝔇.IsEffective := by
   have hp := complexesFunctor_isFiberedInGroupoids D
@@ -695,36 +697,36 @@ theorem descentDatum_isEffective (h0DLA : D.CechDescent) (h0DLDb : D.HasNoNegati
   -- the base map of a canonical comparison of restrictions
   have hcompTo : ∀ {W' V' U' : BigFppfOver B S hS} (g' : W' ⟶ V') (f' : V' ⟶ U') {m' : W' ⟶ U'}
       (hm' : m' = g' ≫ f') {x : ComplexesObject D} {hx : x.T.left = U'}
-      (xr : Restriction (complexesFunctor D) f' x hx)
-      (xrW : Restriction (complexesFunctor D) m' x hx),
-      ((Restriction.compTo (complexesFunctor D) g' f' hm' xr xrW : _ ⟶ _) :
+      (xr : CategoryTheory.Functor.Restriction (complexesFunctor D) f' x hx)
+      (xrW : CategoryTheory.Functor.Restriction (complexesFunctor D) m' x hx),
+      ((CategoryTheory.Functor.Restriction.compTo (complexesFunctor D) g' f' hm' xr xrW : _ ⟶ _) :
         ComplexesHom _ _).base.left =
         eqToHom (show xrW.pt.T.left = W' from xrW.hpt) ≫ g' ≫
           eqToHom (show xr.pt.T.left = V' from xr.hpt).symm :=
     fun {_ _ _} g' f' {_} hm' {_ _} xr xrW =>
-      hfac _ _ xrW.hpt xr.hpt (Restriction.isHomLift_compTo g' f' hm' xr xrW)
+      hfac _ _ xrW.hpt xr.hpt (CategoryTheory.Functor.Restriction.isHomLift_compTo g' f' hm' xr xrW)
   -- the comparisons out of a triple overlap
   let c₁ : ∀ i j k, (𝔇.wi i j k).pt ⟶ (𝔇.xrij i j).pt := fun i j k =>
-    Restriction.compTo (complexesFunctor D) (s₁₂ i j k) (pr₁ i j) (hq₁ i j k) (𝔇.xrij i j)
+    CategoryTheory.Functor.Restriction.compTo (complexesFunctor D) (s₁₂ i j k) (pr₁ i j) (hq₁ i j k) (𝔇.xrij i j)
       (𝔇.wi i j k)
   let c₃ : ∀ i j k, (𝔇.wi i j k).pt ⟶ (𝔇.xrij i k).pt := fun i j k =>
-    Restriction.compTo (complexesFunctor D) (𝔇.s₁₃ i j k) (pr₁ i k) (𝔇.hs₁₃₁ i j k).symm
+    CategoryTheory.Functor.Restriction.compTo (complexesFunctor D) (𝔇.s₁₃ i j k) (pr₁ i k) (𝔇.hs₁₃₁ i j k).symm
       (𝔇.xrij i k) (𝔇.wi i j k)
   let cj : ∀ i j k, (𝔇.wj i j k).pt ⟶ (𝔇.xrij j k).pt := fun i j k =>
-    Restriction.compTo (complexesFunctor D) (s₂₃ i j k) (pr₁ j k)
+    CategoryTheory.Functor.Restriction.compTo (complexesFunctor D) (s₂₃ i j k) (pr₁ j k)
       ((hq₂ i j k).trans (hVijk i j k).w) (𝔇.xrij j k) (𝔇.wj i j k)
   let d : ∀ i j k, (𝔇.wi i j k).pt ⟶ (𝔇.xrij j k).pt := fun i j k => 𝔇.αij i j k ≫ cj i j k
   have e₁ : ∀ i j k, c₁ i j k ≫ (𝔇.xrij i j).hom = c₃ i j k ≫ (𝔇.xrij i k).hom :=
-    fun i j k => (Restriction.compTo_hom _ _ _ _ _ _).trans
-      (Restriction.compTo_hom _ _ _ _ _ _).symm
+    fun i j k => (CategoryTheory.Functor.Restriction.compTo_hom _ _ _ _ _ _).trans
+      (CategoryTheory.Functor.Restriction.compTo_hom _ _ _ _ _ _).symm
   have e₂ : ∀ i j k, c₁ i j k ≫ (𝔇.φ i j ≫ (𝔇.xrji i j).hom) = d i j k ≫ (𝔇.xrij j k).hom := by
     intro i j k
     calc c₁ i j k ≫ (𝔇.φ i j ≫ (𝔇.xrji i j).hom)
         = (c₁ i j k ≫ 𝔇.φ i j) ≫ (𝔇.xrji i j).hom := (Category.assoc _ _ _).symm
       _ = 𝔇.αij i j k ≫ (𝔇.wj i j k).hom := by
-          rw [← 𝔇.αij_restr i j k, Category.assoc, Restriction.compTo_hom]
+          rw [← 𝔇.αij_restr i j k, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
       _ = d i j k ≫ (𝔇.xrij j k).hom := by
-          simp only [d, cj, Category.assoc, Restriction.compTo_hom]
+          simp only [d, cj, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
   have e₃ : ∀ i j k, d i j k ≫ (𝔇.φ j k ≫ (𝔇.xrji j k).hom) =
       c₃ i j k ≫ (𝔇.φ i k ≫ (𝔇.xrji i k).hom) := by
     intro i j k
@@ -732,9 +734,9 @@ theorem descentDatum_isEffective (h0DLA : D.CechDescent) (h0DLDb : D.HasNoNegati
         = 𝔇.αij i j k ≫ (cj i j k ≫ 𝔇.φ j k) ≫ (𝔇.xrji j k).hom := by
           simp only [d, Category.assoc]
       _ = (𝔇.αij i j k ≫ 𝔇.αjk i j k) ≫ (𝔇.wk i j k).hom := by
-          rw [← 𝔇.αjk_restr i j k, Category.assoc, Restriction.compTo_hom, Category.assoc]
+          rw [← 𝔇.αjk_restr i j k, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom, Category.assoc]
       _ = (c₃ i j k ≫ 𝔇.φ i k) ≫ (𝔇.xrji i k).hom := by
-          rw [← 𝔇.αik_restr i j k, ← 𝔇.cocycle, Category.assoc, Restriction.compTo_hom]
+          rw [← 𝔇.αik_restr i j k, ← 𝔇.cocycle, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
       _ = c₃ i j k ≫ (𝔇.φ i k ≫ (𝔇.xrji i k).hom) := Category.assoc _ _ _
   -- the gluing isomorphisms over a triple overlap lie over its identity
   have hcl : ∀ {X Y Z : ComplexesObject D} (m : X ⟶ Y) (n : Y ⟶ Z),
@@ -827,19 +829,19 @@ The hypotheses are these results, each at its Stacks content:
 * `hfib`: Stacks 0DLC(1). -/
 theorem complexesFunctor_isStackInGroupoids_of_pending
     (h0DLG : Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
         (complexesFunctor_isFiberedInGroupoids D)))
     (h0DLA : D.CechDescent) (h0DLDb : D.HasNoNegativeSelfExt)
     (hperf : D.RelativelyPerfectDescends) (hfib : D.NoNegativeFibreExtDescends) :
-    (complexesFunctor D).IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (complexesFunctor D) (BigFppfOver.topology B S hS)) := by
   refine Stack.isStackInGroupoids_of_hasRepresentableDiagonal B S hS _ h0DLG ?_
   intro U R hR 𝔇
-  have : (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+  have : (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
       (complexesFunctor_isFiberedInGroupoids D)).val.p.IsFibered :=
     (complexesFunctor_isFiberedInGroupoids D).isFibered
   exact 𝔇.isEffective_of_toFamilyDatum <| descentDatum_isEffective h0DLA h0DLDb hperf hfib
-    (Functor.SieveDescentDatum.arrowSrc R)
-    (Functor.SieveDescentDatum.arrowHom R) (by rwa [Sieve.ofArrows_category])
+    (CategoryTheory.Functor.SieveDescentDatum.arrowSrc R)
+    (CategoryTheory.Functor.SieveDescentDatum.arrowHom R) (by rwa [Sieve.ofArrows_category])
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 end ComplexesSituation
@@ -847,3 +849,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

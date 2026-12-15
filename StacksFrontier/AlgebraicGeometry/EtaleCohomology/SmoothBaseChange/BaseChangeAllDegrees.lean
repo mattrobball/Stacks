@@ -126,7 +126,7 @@ theorem BaseChangeAllDegrees.comp (h0EZS : HigherBaseChangePaste.{u}) {W X S : S
   refine BaseChangeAllDegrees.of_isIso fun {S' W' T Y} s p f' hp g h e sq _ _ F hF q => ?_
   have hp₁ : IsPullback (pullback.fst f₁ s) (pullback.snd f₁ s) f₁ s :=
     IsPullback.of_hasPullback f₁ s
-  let f₂' : W' ⟶ pullback f₁ s := pullback.lift (p ≫ f₂) f' (by
+  let f₂' : W' ⟶ Limits.pullback f₁ s := pullback.lift (p ≫ f₂) f' (by
     rw [Category.assoc, hp.w])
   have hf₂'₂ : f₂' ≫ pullback.snd f₁ s = f' := pullback.lift_snd _ _ _
   have hp₂ : IsPullback p f₂' f₂ (pullback.fst f₁ s) :=
@@ -134,7 +134,7 @@ theorem BaseChangeAllDegrees.comp (h0EZS : HigherBaseChangePaste.{u}) {W X S : S
   have sq₁ : IsPullback (pullback.fst (pullback.snd f₁ s) g)
       (pullback.snd (pullback.snd f₁ s) g) (pullback.snd f₁ s) g :=
     IsPullback.of_hasPullback _ _
-  let k : Y ⟶ pullback (pullback.snd f₁ s) g := pullback.lift (h ≫ f₂') e (by
+  let k : Y ⟶ Limits.pullback (pullback.snd f₁ s) g := pullback.lift (h ≫ f₂') e (by
     rw [Category.assoc, hf₂'₂, sq.w])
   have hk₂ : k ≫ pullback.snd (pullback.snd f₁ s) g = e := pullback.lift_snd _ _ _
   have sq₂ : IsPullback h k f₂' (pullback.fst (pullback.snd f₁ s) g) :=
@@ -171,7 +171,7 @@ theorem isIso_higherBaseChangeMapAb_of_etale (h0EZR : EtaleLocalHigherBaseChange
   let D : EtaleLocalBaseChangeData.{u, u} Ab.{u + 1} :=
     { X := X, Y := Y, S := S, T := T, f := f, h := h, e := e, g := g, cartesian := sq
       I := PUnit, U := fun _ => X, u := fun _ => 𝟙 X
-      cover := ofArrows_mem_etalePrecoverage_iff.2
+      cover := AlgebraicGeometry.ofArrows_mem_etalePrecoverage_iff.2
           ⟨fun x => ⟨PUnit.unit, x, rfl⟩, fun _ => inferInstance⟩
       V := fun _ => X, v := fun _ => f, etale_v := fun _ => inferInstance
       f_i := fun _ => 𝟙 X, factorization := fun _ => rfl
@@ -204,7 +204,7 @@ variable {X S X' S' Y T : Scheme.{u}} {f : X ⟶ S} {ι : Type u} {U V : ι → 
 include hfac hp in
 /-- The base change `Uᵢ ×_X X' ⟶ Vᵢ ×_S S'` of a factorization `uᵢ ≫ f = fᵢ ≫ vᵢ` along a base
 change `X' = X ×_S S'`. -/
-def baseChangedFactorization (i : ι) : pullback (u i) p ⟶ pullback (v i) s :=
+def baseChangedFactorization (i : ι) : Limits.pullback (u i) p ⟶ Limits.pullback (v i) s :=
   pullback.lift (pullback.fst (u i) p ≫ fᵢ i) (pullback.snd (u i) p ≫ f') (by
     rw [Category.assoc, hfac, ← Category.assoc, pullback.condition, Category.assoc, hp.w,
       Category.assoc])
@@ -235,7 +235,7 @@ theorem isPullback_baseChangedFactorization (i : ι) :
 
 /-- The diagonal `Uᵢ ×_X Y ⟶ (Vᵢ ×_S S') ×_{S'} T` of the `i`-th local square of Stacks 0EZR. -/
 def localSquareDiagonal (i : ι) :
-    pullback (pullback.snd (u i) p) h ⟶ pullback (pullback.snd (v i) s) g :=
+    Limits.pullback (pullback.snd (u i) p) h ⟶ Limits.pullback (pullback.snd (v i) s) g :=
   pullback.lift (pullback.fst (pullback.snd (u i) p) h ≫ baseChangedFactorization fᵢ hfac hp i)
     (pullback.snd (pullback.snd (u i) p) h ≫ e) (by
       rw [Category.assoc, baseChangedFactorization_snd, ← Category.assoc, pullback.condition,
@@ -264,25 +264,25 @@ theorem BaseChangeAllDegrees.of_etaleCover (h0EZR : EtaleLocalHigherBaseChange.{
     (hfac : ∀ i, fᵢ i ≫ v i = u i ≫ f) (H : ∀ i, BaseChangeAllDegrees (fᵢ i) n) :
     BaseChangeAllDegrees f n := by
   refine BaseChangeAllDegrees.of_isIso fun {S' X' T Y} s p f' hp g h e sq _ _ F hF q => ?_
-  have hcov' : Presieve.ofArrows (fun i => pullback (u i) p) (fun i => pullback.snd (u i) p) ∈
+  have hcov' : Presieve.ofArrows (fun i => Limits.pullback (u i) p) (fun i => pullback.snd (u i) p) ∈
       Scheme.etalePrecoverage X' := by
-    refine ofArrows_mem_etalePrecoverage_iff.2 ⟨fun x => ?_, fun _ => inferInstance⟩
+    refine AlgebraicGeometry.ofArrows_mem_etalePrecoverage_iff.2 ⟨fun x => ?_, fun _ => inferInstance⟩
     obtain ⟨i, y, hy⟩ := hcov (p x)
     obtain ⟨z, -, hz⟩ := Scheme.Pullback.exists_preimage_pullback y x hy
     exact ⟨i, z, hz⟩
   let D : EtaleLocalBaseChangeData.{u, u} Ab.{u + 1} :=
     { X := X', Y := Y, S := S', T := T, f := f', h := h, e := e, g := g, cartesian := sq
-      I := ι, U := fun i => pullback (u i) p, u := fun i => pullback.snd (u i) p
+      I := ι, U := fun i => Limits.pullback (u i) p, u := fun i => pullback.snd (u i) p
       cover := hcov'
-      V := fun i => pullback (v i) s, v := fun i => pullback.snd (v i) s
+      V := fun i => Limits.pullback (v i) s, v := fun i => pullback.snd (v i) s
       etale_v := fun _ => inferInstance
       f_i := baseChangedFactorization fᵢ hfac hp
       factorization := baseChangedFactorization_snd fᵢ hfac hp
-      Y_i := fun i => pullback (pullback.snd (u i) p) h
+      Y_i := fun i => Limits.pullback (pullback.snd (u i) p) h
       h_i := fun i => pullback.fst (pullback.snd (u i) p) h
       toY_i := fun i => pullback.snd (pullback.snd (u i) p) h
       upper_cartesian := fun i => IsPullback.of_hasPullback _ _
-      T_i := fun i => pullback (pullback.snd (v i) s) g
+      T_i := fun i => Limits.pullback (pullback.snd (v i) s) g
       g_i := fun i => pullback.fst (pullback.snd (v i) s) g
       toT_i := fun i => pullback.snd (pullback.snd (v i) s) g
       lower_cartesian := fun i => IsPullback.of_hasPullback _ _

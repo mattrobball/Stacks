@@ -37,7 +37,7 @@ relative differentials.
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.FiberCotangentIdentification
 open Stacks.RelativeDifferentialStalk Stacks.RelativeDifferentialStalkMap
 open Stacks.SmoothAtJacobian
@@ -179,7 +179,7 @@ public noncomputable abbrev sourceCongr
     letI := algebraResidue x
     (ToType (X.residueField x) ⊗[ToType (X.sheaf.presheaf.stalk x)]
         ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials f).val.presheaf x))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x))
       ≃ₗ[ToType (X.residueField x)]
       (ToType (X.residueField x) ⊗[ToType (X.sheaf.presheaf.stalk x)]
         KaehlerDifferential (ToType (S.presheaf.stalk (f x)))
@@ -204,7 +204,7 @@ public noncomputable abbrev fiberCongr
       (ToType (X.residueField x) ⊗[ToType ((f.fiber (f x)).sheaf.presheaf.stalk
           (fiberPoint f x))]
         ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
             (f.fiberToSpecResidueField (f x))).val.presheaf (fiberPoint f x))) :=
   letI := algebraStalkMap f x
   letI := algebraResidueFiber f x
@@ -262,12 +262,12 @@ public noncomputable abbrev fiberCotangentLinearEquiv
     letI := algebraFiberResidue f x
     (ToType (X.residueField x) ⊗[ToType (X.sheaf.presheaf.stalk x)]
         ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials f).val.presheaf x))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x))
       ≃ₗ[ToType (X.residueField x)]
       (ToType (X.residueField x) ⊗[ToType ((f.fiber (f x)).sheaf.presheaf.stalk
           (fiberPoint f x))]
         ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
             (f.fiberToSpecResidueField (f x))).val.presheaf (fiberPoint f x))) :=
   letI := algebraStalkMap f x
   letI := algebraResidue x
@@ -391,15 +391,15 @@ public theorem fiberCotangentLinearEquiv_tmul_germ_d
     fiberCotangentLinearEquiv f x
         ((1 : ToType (X.residueField x)) ⊗ₜ[ToType (X.sheaf.presheaf.stalk x)]
           ((TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-            (Scheme.Hom.relativeDifferentials f).val.presheaf U x hxU).hom
-            ((Scheme.Hom.universalRelativeDerivation f).d a))) =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf U x hxU).hom
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a))) =
       (1 : ToType (X.residueField x))
         ⊗ₜ[ToType ((f.fiber (f x)).sheaf.presheaf.stalk (fiberPoint f x))]
         ((TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
             (f.fiberToSpecResidueField (f x))).val.presheaf
             ((f.fiberι (f x)) ⁻¹ᵁ U) (fiberPoint f x) hxf).hom
-          ((Scheme.Hom.universalRelativeDerivation
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation
             (f.fiberToSpecResidueField (f x))).d (((f.fiberι (f x)).app U).hom a))) := by
   let := algebraStalkMap f x
   let := algebraResidue x
@@ -411,8 +411,8 @@ public theorem fiberCotangentLinearEquiv_tmul_germ_d
   let := algebraSpecResidueStalk f x
   have hA : (relativeDifferentialsStalkKaehlerEquiv f x)
       ((TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials f).val.presheaf U x hxU).hom
-        ((Scheme.Hom.universalRelativeDerivation f).d a)) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf U x hxU).hom
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a)) =
       KaehlerDifferential.D (ToType (S.presheaf.stalk (f x)))
         (ToType (X.sheaf.presheaf.stalk x)) ((X.presheaf.germ U x hxU).hom a) :=
     relativeDifferentialsStalkKaehlerEquiv_germ_d f x
@@ -420,10 +420,10 @@ public theorem fiberCotangentLinearEquiv_tmul_germ_d
   have hC : (relativeDifferentialsStalkKaehlerEquiv (f.fiberToSpecResidueField (f x))
         (fiberPoint f x))
       ((TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
           (f.fiberToSpecResidueField (f x))).val.presheaf
           ((f.fiberι (f x)) ⁻¹ᵁ U) (fiberPoint f x) hxf).hom
-        ((Scheme.Hom.universalRelativeDerivation
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation
           (f.fiberToSpecResidueField (f x))).d (((f.fiberι (f x)).app U).hom a))) =
       KaehlerDifferential.D
         (ToType ((Spec (S.residueField (f x))).presheaf.stalk

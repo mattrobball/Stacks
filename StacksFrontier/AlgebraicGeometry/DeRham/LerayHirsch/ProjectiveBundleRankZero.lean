@@ -36,8 +36,8 @@ namespace Stacks.ProjectiveBundleDeRham
 sections of a sheaf of rings on the empty space, which form the zero ring. -/
 theorem subsingleton_deRhamCohomology_of_isEmpty {P S : Scheme.{u}} (f : P ⟶ S) [IsEmpty P]
     (k : ℤ) :
-    Subsingleton (SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) k) := by
+    Subsingleton (AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) k) := by
   have htop : (⊤ : P.Opens) = ⊥ := by
     ext x
     exact isEmptyElim x
@@ -61,20 +61,20 @@ theorem isEmpty_projectiveBundle_of_rank_zero {X : Scheme.{u}} (E : X.Modules) [
 theorem bijective_sum_cup_of_rank_zero {X S : Scheme.{u}} (g : X ⟶ S) (E : X.Modules)
     [E.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E 0]
     (k : ℤ) :
-    Function.Bijective (fun a : ∀ i : Fin 0, SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g))
+    Function.Bijective (fun a : ∀ i : Fin 0, AlgebraicGeometry.SheafOfModules.deRhamCohomology
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g))
         (k - ((2 * (i : ℕ) : ℕ) : ℤ)) =>
-      ∑ i : Fin 0, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (projectiveBundleToBase X E ≫ g))
-          (SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (projectiveBundleToBase X E ≫ g))))
+      ∑ i : Fin 0, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projectiveBundleToBase X E ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projectiveBundleToBase X E ≫ g))))
           (add_sub_cancel ((2 * (i : ℕ) : ℕ) : ℤ) k))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
           (k - ((2 * (i : ℕ) : ℕ) : ℤ))
-          (DeRhamLerayHirsch.classPow (projectiveBundleToBase X E ≫ g) 2
-            (DeRhamLerayHirsch.projectiveBundleChernClass g E) i)
-          (DeRhamKatzOdaCech.deRhamPullbackModule (projectiveBundleToBase X E) g
+          (AlgebraicGeometry.DeRhamLerayHirsch.classPow (projectiveBundleToBase X E ≫ g) 2
+            (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) i)
+          (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule (projectiveBundleToBase X E) g
             (k - ((2 * (i : ℕ) : ℕ) : ℤ)) (a i)))) := by
   have := isEmpty_projectiveBundle_of_rank_zero E
   have := subsingleton_deRhamCohomology_of_isEmpty (projectiveBundleToBase X E ≫ g) k

@@ -160,15 +160,15 @@ exactly when the descent of `τ₁` is invertible at `U_T(M)`: by
 `Stacks.Cohomology.BaseChange.derived_exactTransport_app` the two differ by the commutation
 isomorphisms of the right derived functors with the `U`'s. -/
 theorem isIso_derived_app_iff_of_natTransCompat
-    (hF : ∀ I : T, Injective I → F₁.rightAcyclic (UT.obj I))
-    (hF' : ∀ I : Y, Injective I → F₁'.rightAcyclic (UY.obj I))
-    (hG : ∀ I : S, Injective I → G₁.rightAcyclic (US.obj I))
-    (hG' : ∀ I : T, Injective I → G₁'.rightAcyclic (UT.obj I))
-    (hτ : NatTransCompat aF aF' aG aG' τ τ₁) [UX.mapDerivedCategoryPlus.ReflectsIsomorphisms]
+    (hF : ∀ I : T, Injective I → (CategoryTheory.Functor.rightAcyclic F₁ (UT.obj I)))
+    (hF' : ∀ I : Y, Injective I → (CategoryTheory.Functor.rightAcyclic F₁' (UY.obj I)))
+    (hG : ∀ I : S, Injective I → (CategoryTheory.Functor.rightAcyclic G₁ (US.obj I)))
+    (hG' : ∀ I : T, Injective I → (CategoryTheory.Functor.rightAcyclic G₁' (UT.obj I)))
+    (hτ : NatTransCompat aF aF' aG aG' τ τ₁) [(CategoryTheory.Functor.mapDerivedCategoryPlus UX).ReflectsIsomorphisms]
     (M : DerivedCategory.Plus T) :
     IsIso ((derived F F' G G' τ (asIso G.rightDerivedFunctorPlusUnith)).app M) ↔
       IsIso ((derived F₁ F₁' G₁ G₁' τ₁ (asIso G₁.rightDerivedFunctorPlusUnith)).app
-        (UT.mapDerivedCategoryPlus.obj M)) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus UT).obj M)) := by
   simpa only [isIso_comp_left_iff, isIso_comp_right_iff, isIso_iff_of_reflects_iso] using
     (congrArg IsIso (derived_exactTransport_app hF hF' hG hG' hτ M)).to_iff
 

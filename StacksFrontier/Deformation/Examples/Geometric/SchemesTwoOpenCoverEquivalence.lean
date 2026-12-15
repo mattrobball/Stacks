@@ -91,9 +91,10 @@ the one the source's proof establishes first, and it uses no affineness.
 * [Stacks Project, Tag 0DYZ](https://stacks.math.columbia.edu/tag/0DYZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -216,7 +217,7 @@ theorem existsUnique_glueTwoOpenMap :
         (Q.scheme.isoOfEq (inf_comm (restrictedOpen Q U₂) (restrictedOpen Q U₁))).hom ≫ m)
       hab'.symm
     simpa only [Scheme.isoOfEq_hom, ← Category.assoc, Scheme.homOfLE_homOfLE] using h
-  obtain ⟨f, hf, huniq⟩ := Scheme.existsUnique_hom_of_opens_cover
+  obtain ⟨f, hf, huniq⟩ := AlgebraicGeometry.Scheme.existsUnique_hom_of_opens_cover
     (fun c : Bool => restrictedOpen Q (bif c then U₂ else U₁))
     (exists_mem_restrictedOpen Q hcover)
     (fun c => match c with
@@ -450,11 +451,11 @@ space. -/
 theorem faithful_twoOpenComparisonFunctor :
     (twoOpenComparisonFunctor (Λ := Λ) (k := k) X U₁ U₂).Faithful where
   map_injective {P Q} {f g} h := by
-    have hbase : f.base = g.base := congrArg TwoFibreProductOver.Hom.hbase h
+    have hbase : f.base = g.base := congrArg CategoryTheory.TwoFibreProductOver.Hom.hbase h
     have ha : restrictDeformationHom U₁ f = restrictDeformationHom U₁ g :=
-      congrArg TwoFibreProductOver.Hom.a h
+      congrArg CategoryTheory.TwoFibreProductOver.Hom.a h
     have hb : restrictDeformationHom U₂ f = restrictDeformationHom U₂ g :=
-      congrArg TwoFibreProductOver.Hom.b h
+      congrArg CategoryTheory.TwoFibreProductOver.Hom.b h
     refine SchemeDeformationCategory.Hom.ext hbase ?_
     refine hom_ext_of_restrictedOpen_cover Q hcover ?_ ?_
     · change restrictDeformationι U₁ Q ≫ f.map = restrictDeformationι U₁ Q ≫ g.map
@@ -489,7 +490,7 @@ theorem full_twoOpenComparisonFunctor :
       rw [restrictDeformationHom_map_comp_restrictDeformationι]
       exact ι_glueTwoOpenMap_right φ.a φ.b hab hcover
     exact ⟨glueTwoOpenHom φ.a φ.b hab hcover hAB.symm,
-      TwoFibreProductOver.Hom.ext' ea eb⟩
+      CategoryTheory.TwoFibreProductOver.Hom.ext' ea eb⟩
 
 end FullyFaithful
 
@@ -641,10 +642,10 @@ def glueDeformationComparisonIso :
         rw [eqToHom_trans, eqToHom_refl]
         rfl
       w := glueDeformation_comparison_square_inv X U₁ U₂ Q hcover }
-  hom_inv_id := TwoFibreProductOver.Hom.ext'
+  hom_inv_id := CategoryTheory.TwoFibreProductOver.Hom.ext'
     (restrictGlueDeformationLeft X U₁ U₂ Q hcover).hom_inv_id
     (restrictGlueDeformationRight X U₁ U₂ Q hcover).hom_inv_id
-  inv_hom_id := TwoFibreProductOver.Hom.ext'
+  inv_hom_id := CategoryTheory.TwoFibreProductOver.Hom.ext'
     (restrictGlueDeformationLeft X U₁ U₂ Q hcover).inv_hom_id
     (restrictGlueDeformationRight X U₁ U₂ Q hcover).inv_hom_id
 
@@ -706,3 +707,4 @@ def GluingSituation.deformationEquivalence (S : GluingSituation Λ k) :
 end Deformation.Examples
 
 end
+end Stacks

@@ -23,6 +23,7 @@ This is the universal coefficient sequence `0 → Hⁱ(K)/n → Hⁱ(K ⊗ᴸ �
 complex of torsion-free modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -30,6 +31,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [Ring R] (P : CochainComplex (ModuleCat.{v} R) ℤ) (n : ℕ)
 
@@ -106,3 +108,4 @@ theorem exists_homologyMap_cokernelπ_eq_nsmul
 end CochainComplex
 
 end
+end Stacks

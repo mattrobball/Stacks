@@ -76,12 +76,12 @@ of every `g` for which `ω = g · dt` with `t` of order one at `Z`.
 On a nonsingular projective curve over a field, taking `ω` to be the distinguished differential
 of an irreducible plane curve makes this the canonical divisor `K_C`. -/
 @[stacks 09U0 "the divisor of zeros and poles of ω"]
-def IsDivisorOfRationalDifferential (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
-    (e : K ≃+* X.functionField) (ω : Ω[K⁄k]) (D : WeilDivisor X) : Prop :=
-  ∀ (Z : PrimeDivisor X) (t g : K), X.ord (e t) Z.genericPoint = 1 →
+def IsDivisorOfRationalDifferential (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (e : K ≃+* X.functionField) (ω : Ω[K⁄k]) (D : AlgebraicGeometry.WeilDivisor X) : Prop :=
+  ∀ (Z : AlgebraicGeometry.PrimeDivisor X) (t g : K), X.ord (e t) Z.genericPoint = 1 →
     ω = g • KaehlerDifferential.D k K t → D.val Z = X.ord (e g) Z.genericPoint
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
 
 /-- **Stacks 09U0.** The divisor of zeros and poles of a rational differential exists as soon as
 the differential is realized in an invertible module.
@@ -97,7 +97,7 @@ theorem isDivisorOfRationalDifferential_weilDivisorOfMeromorphicSection
     (hL : ∀ x : X, IsTrivializedNear L x) (e : K ≃+* X.functionField)
     (E : Ω[K⁄k] →+ L.presheaf.stalk (genericPoint X))
     (hE : ∀ (g : K) (ν : Ω[K⁄k]), E (g • ν) = e g • E ν) (ω : Ω[K⁄k])
-    (hbasis : ∀ (Z : PrimeDivisor X) (t : K), X.ord (e t) Z.genericPoint = 1 →
+    (hbasis : ∀ (Z : AlgebraicGeometry.PrimeDivisor X) (t : K), X.ord (e t) Z.genericPoint = 1 →
       ∃ m : L.presheaf.stalk Z.genericPoint, IsStalkBasis L Z.genericPoint m ∧
         toGenericStalk L Z.genericPoint m = E (KaehlerDifferential.D k K t)) :
     IsDivisorOfRationalDifferential X e ω (weilDivisorOfMeromorphicSection hL (E ω)) := by
@@ -114,10 +114,10 @@ theorem exists_isDivisorOfRationalDifferential
     (hL : ∀ x : X, IsTrivializedNear L x) (e : K ≃+* X.functionField)
     (E : Ω[K⁄k] →+ L.presheaf.stalk (genericPoint X))
     (hE : ∀ (g : K) (ν : Ω[K⁄k]), E (g • ν) = e g • E ν) (ω : Ω[K⁄k])
-    (hbasis : ∀ (Z : PrimeDivisor X) (t : K), X.ord (e t) Z.genericPoint = 1 →
+    (hbasis : ∀ (Z : AlgebraicGeometry.PrimeDivisor X) (t : K), X.ord (e t) Z.genericPoint = 1 →
       ∃ m : L.presheaf.stalk Z.genericPoint, IsStalkBasis L Z.genericPoint m ∧
         toGenericStalk L Z.genericPoint m = E (KaehlerDifferential.D k K t)) :
-    ∃ D : WeilDivisor X, IsDivisorOfRationalDifferential X e ω D :=
+    ∃ D : AlgebraicGeometry.WeilDivisor X, IsDivisorOfRationalDifferential X e ω D :=
   ⟨_, isDivisorOfRationalDifferential_weilDivisorOfMeromorphicSection hL e E hE ω hbasis⟩
 
 end Stacks.Divisors

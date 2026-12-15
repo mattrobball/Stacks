@@ -24,7 +24,8 @@ smooth over `R`. The basic opens `D(g) ≅ Spec A_g` form a basis of neighbourho
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -75,3 +76,4 @@ theorem smoothAt_specMap_iff (q : PrimeSpectrum A) :
       ((smooth_basicOpen_ι_comp_iff g).mpr hg)⟩
 
 end InfinitesimalLifting
+end Stacks

@@ -137,15 +137,17 @@ algebraic spaces to be smooth local on the source and target, supplied by
 * [Stacks Project, Tag 075U](https://stacks.math.columbia.edu/tag/075U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Smooth locality of a property of germs, read on schemes and on algebraic spaces -/
 
@@ -159,7 +161,7 @@ private theorem isEtaleLocal_of_isSmoothLocal (P : GermOfScheme.{u} → Prop)
 source with the property at the image of that point. The morphism itself, restricted to the whole
 of its source, represents the morphism of germs. -/
 private theorem germ_iff_of_smooth (P : GermOfScheme.{u} → Prop)
-    (hP : GermOfScheme.IsSmoothLocal P) {W U : Scheme.{u}} (g : W ⟶ U) (hg : Smooth g) (w : W) :
+    (hP : GermOfScheme.IsSmoothLocal P) {W U : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ U) (hg : AlgebraicGeometry.Smooth g) (w : W) :
     P ⟨U, g w⟩ ↔ P ⟨W, w⟩ := by
   let X : GermOfScheme.{u} := ⟨W, w⟩
   let r : MorphismOfGerms.Representative X ⟨U, g w⟩ :=
@@ -188,7 +190,7 @@ private theorem germ_iff_of_smooth_space_map (P : GermOfScheme.{u} → Prop)
     P ⟨(BigFppfOver.toScheme B S hS).obj U, Space.schemePoint B S hS U p⟩ ↔
       P ⟨(BigFppfOver.toScheme B S hS).obj W, Space.schemePoint B S hS W w⟩ := by
   have hgmap : yoneda.map (yoneda.preimage (c ≫ r)) = c ≫ r := yoneda.map_preimage _
-  have hgsm : Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (c ≫ r))) := by
+  have hgsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (c ≫ r))) := by
     refine Space.smooth_of_isSmooth_yonedaMap B S hS _ ?_
     rw [hgmap]
     exact Space.isSmooth_comp B S hS (isAlgebraicSpace_yoneda B S hS W) hR
@@ -323,7 +325,7 @@ private theorem exists_smooth_common_point_of_square
     (a : algebraicSpaceStack.{u, w} B S hS F hF ⟶ 𝒳)
     (b : algebraicSpaceStack.{u, w} B S hS G hG ⟶ 𝒳)
     (ha : AlgebraicStacks.IsSmooth B S hS a) (hb : AlgebraicStacks.IsSmooth B S hS b)
-    (Q : Bicategory.TwoCommSq a b) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq a b) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hrep : Stack.IsRepresentableByAlgebraicSpace B S hS Q.pt.val)
     (x : Space.points B S hS F) (y : Space.points B S hS G)
     (hxy : spacePointMap B S hS F 𝒳.val a.hom.hom x =
@@ -340,7 +342,7 @@ private theorem exists_smooth_common_point_of_square
   have hr₂ := isSmooth_representingMap_of_isSmooth B S hS hsm R G hR hG eR
     (StacksRepresentableCFG.EquivalenceOver.refl _) Q.snd
     (AlgebraicStacks.isSmooth_baseChange B S hS a b Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) ha)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) ha)
   have e1 := congrFun (spacePointMap_eq_pointsMap_comp B S hS F 𝒳.val a.hom.hom) x
   have e2 := congrFun (spacePointMap_eq_pointsMap_comp B S hS G 𝒳.val b.hom.hom) y
   simp only [Function.comp_apply] at e1 e2
@@ -604,3 +606,4 @@ theorem hasPropertyAtPoint_iff_germPropertyAtEverySpaceChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

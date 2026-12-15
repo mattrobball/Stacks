@@ -42,11 +42,13 @@ which every object is already applied.
 No Stacks tag is claimed: this is bicategorical bookkeeping with no counterpart in the source.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor
 
-open Bicategory
+open _root_.CategoryTheory.Bicategory
 
 universe v u
 
@@ -59,18 +61,18 @@ pseudofunctor's `mapId` and `mapComp` are `CategoryTheory.Cat.Hom.isoMk`s; the o
 `Category` instance path, not the statement.  Keyed on the applied component instead it does
 fire, and a caller's goal becomes an equation between morphisms of the categories themselves. -/
 @[simp]
-lemma _root_.CategoryTheory.Cat.Hom.isoMk_hom_toNatTrans_app {C D : Type u} [Category.{v} C]
-    [Category.{v} D] {F G : C ⥤ D} (e : F ≅ G) (X : C) :
-    (Cat.Hom.isoMk e).hom.toNatTrans.app X = e.hom.app X :=
+lemma _root_.Stacks.CategoryTheory.Cat.Hom.isoMk_hom_toNatTrans_app {C D : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.Category.{v} D] {F G : C ⥤ D} (e : F ≅ G) (X : C) :
+    (CategoryTheory.Cat.Hom.isoMk e).hom.toNatTrans.app X = e.hom.app X :=
   rfl
 
-variable {B : Type*} [Bicategory B] [IsLocallyDiscrete B] {C : Type*} [Bicategory C]
+variable {B : Type*} [CategoryTheory.Bicategory B] [IsLocallyDiscrete B] {C : Type*} [CategoryTheory.Bicategory C]
 
 /-- **A strong transformation out of a locally discrete bicategory.** Since every `2`-morphism of
 the source is an identity, the axiom
 `CategoryTheory.Pseudofunctor.StrongTrans.naturality_naturality` is automatic, and only the unity
 and functoriality coherences have to be given. -/
-def strongTransOfIsLocallyDiscrete (F G : Pseudofunctor B C)
+def strongTransOfIsLocallyDiscrete (F G : CategoryTheory.Pseudofunctor B C)
     (app : ∀ a, F.obj a ⟶ G.obj a)
     (naturality : ∀ {a b : B} (f : a ⟶ b), F.map f ≫ app b ≅ app a ≫ G.map f)
     (naturality_id : ∀ a : B,
@@ -85,7 +87,7 @@ def strongTransOfIsLocallyDiscrete (F G : Pseudofunctor B C)
   naturality := naturality
   naturality_naturality := by
     intro a b f g η
-    obtain rfl := obj_ext_of_isDiscrete η
+    obtain rfl := CategoryTheory.obj_ext_of_isDiscrete η
     obtain rfl : η = 𝟙 f := Subsingleton.elim _ _
     simp
   naturality_id := naturality_id
@@ -96,7 +98,7 @@ bicategory, from its two coherences stated componentwise.** The component of the
 at an object is a functor, the strong naturality constraint is an isomorphism of functors, and the
 two coherences are the equations those satisfy at every object — `Cat` being strict, its
 associators and unitors contribute nothing to them. -/
-def catStrongTransOfIsLocallyDiscrete (F G : Pseudofunctor B Cat.{v, u})
+def catStrongTransOfIsLocallyDiscrete (F G : CategoryTheory.Pseudofunctor B CategoryTheory.Cat.{v, u})
     (app : ∀ a : B, (F.obj a : Type u) ⥤ G.obj a)
     (nat : ∀ {a b : B} (f : a ⟶ b),
       (F.map f).toFunctor ⋙ app b ≅ app a ⋙ (G.map f).toFunctor)
@@ -109,19 +111,20 @@ def catStrongTransOfIsLocallyDiscrete (F G : Pseudofunctor B Cat.{v, u})
           (nat g).hom.app ((F.map f).toFunctor.obj X) ≫
             (G.map g).toFunctor.map ((nat f).hom.app X)) :
     F.StrongTrans G :=
-  strongTransOfIsLocallyDiscrete F G (fun a => Cat.Hom.ofFunctor (app a))
-    (fun {_ _} f => Cat.Hom.isoMk (nat f))
+  strongTransOfIsLocallyDiscrete F G (fun a => CategoryTheory.Cat.Hom.ofFunctor (app a))
+    (fun {_ _} f => CategoryTheory.Cat.Hom.isoMk (nat f))
     (by
       intro a
       ext X
-      simpa [Cat.whiskerLeft_app, Cat.whiskerRight_app, Cat.leftUnitor_hom_app,
-        Cat.rightUnitor_inv_app] using nat_id a X)
+      simpa [CategoryTheory.Cat.whiskerLeft_app, CategoryTheory.Cat.whiskerRight_app, CategoryTheory.Cat.leftUnitor_hom_app,
+        CategoryTheory.Cat.rightUnitor_inv_app] using nat_id a X)
     (by
       intro a b c f g
       ext X
-      simpa [Cat.whiskerLeft_app, Cat.whiskerRight_app, Cat.associator_hom_app,
-        Cat.associator_inv_app] using nat_comp f g X)
+      simpa [CategoryTheory.Cat.whiskerLeft_app, CategoryTheory.Cat.whiskerRight_app, CategoryTheory.Cat.associator_hom_app,
+        CategoryTheory.Cat.associator_inv_app] using nat_comp f g X)
 
 end CategoryTheory.Pseudofunctor
 
 end
+end Stacks

@@ -73,15 +73,17 @@ modules into the universe of `R`; `R`, `A`, `B` and `C` therefore all live in on
 * [Stacks Project, Tag 08UN](https://stacks.math.columbia.edu/tag/08UN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 open scoped TensorProduct
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -127,7 +129,7 @@ public def homologyDerivedBaseChangeIsoOfFlat {D : Type u} [CommRing D] (C : Typ
   let := ModuleCat.extendScalars_preservesFiniteColimits.{u, u, u} (algebraMap D C)
   (DerivedCategory.homologyFunctor (ModuleCat.{u} C) i).mapIso
       ((flatTotalDerivedExtensionIso (algebraMap D C) hC).app K) ≪≫
-    ((ModuleCat.extendScalars.{u, u, u} (algebraMap D C)).mapDerivedCategoryHomologyIso i).app K
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.extendScalars.{u, u, u} (algebraMap D C)) i)).app K
 
 /-- For every ring `R`, every pair of `R`-algebras `A` and `B` in the universe of `R` and every
 instance of the nine diagram, the object `E` in its upper right corner has no cohomology in
@@ -176,3 +178,4 @@ variable {R : Type u} [CommRing R] {A B : Type u} [CommRing A] [CommRing B] [Alg
 end CommAlgCat
 
 end
+end Stacks

@@ -375,22 +375,22 @@ budget.  The same discipline is recorded in the implementation notes of
 theorem derivedCurryHomEquiv_naturality_source_uncurried
     (A A' B C : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     (φ : A ⟶ A')
-    (ψ : A' ⟶ ((RingedSite.derivedSheafHomBifunctor
+    (ψ : A' ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
       (Stacks.SheafOfModules.ringedSite Z.sheaf)).obj (op B)).obj C) :
-    (RingedSite.derivedCurryHomEquiv
+    (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv (φ ≫ ψ) =
       (internalHomTensorUncurried Z).map (φ ×ₘ 𝟙 B) ≫
-        (RingedSite.derivedCurryHomEquiv
+        (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A' B C).toEquiv ψ :=
-  (congrFun (AddEquiv.coe_toEquiv (RingedSite.derivedCurryHomEquiv
+  (congrFun (AddEquiv.coe_toEquiv (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C)) (φ ≫ ψ)).trans
-    ((RingedSite.derivedCurryHomEquiv_naturality_source
+    ((AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source
           (Stacks.SheafOfModules.ringedSite Z.sheaf) φ ψ).trans
-      ((congrArg (· ≫ RingedSite.derivedCurryHomEquiv
+      ((congrArg (· ≫ AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
               (Stacks.SheafOfModules.ringedSite Z.sheaf) A' B C ψ)
           (CategoryTheory.uncurry_map_mkHom_id (internalHomTensorProduct Z).tensor φ B).symm).trans
         (congrArg ((internalHomTensorUncurried Z).map (φ ×ₘ 𝟙 B) ≫ ·)
-          (congrFun (AddEquiv.coe_toEquiv (RingedSite.derivedCurryHomEquiv
+          (congrFun (AddEquiv.coe_toEquiv (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
             (Stacks.SheafOfModules.ringedSite Z.sheaf) A' B C)) ψ).symm)))
 
 /-- **The bijection of Tag 08DI on a ringed space is natural in its source variable.**  This is
@@ -445,9 +445,9 @@ does not make it apply. -/
 theorem tensorHomEquivNaturalLeft_ringedSpace :
     Transpose.TensorHomEquivNaturalLeft
       (D := DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
-      (RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite Z.sheaf))
+      (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite Z.sheaf))
       (internalHomTensorUncurried Z)
-      (fun A B C => (RingedSite.derivedCurryHomEquiv
+      (fun A B C => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv) := by
   intro A A' B C φ ψ
   refine Eq.trans ?_ (derivedCurryHomEquiv_naturality_source_uncurried Z A A' B C φ ψ)
@@ -507,9 +507,9 @@ theorem isIso_derivedPullbackSheafHomMap_of_tensorUnit
     (Stacks.SheafOfModules.derivedSheafHom Y.sheaf)
     (Stacks.SheafOfModules.derivedSheafHom X.sheaf) (internalHomTensorUncurried Y)
     (internalHomTensorUncurried X)
-    (fun A B C => (RingedSite.derivedCurryHomEquiv
+    (fun A B C => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
       (Stacks.SheafOfModules.ringedSite Y.sheaf) A B C).toEquiv)
-    (fun A B C => (RingedSite.derivedCurryHomEquiv
+    (fun A B C => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
       (Stacks.SheafOfModules.ringedSite X.sheaf) A B C).toEquiv)
     (pullbackTensorIso h) (tensorHomEquivNaturalLeft_ringedSpace Y)
     (tensorHomEquivNaturalLeft_ringedSpace X) K uY uX huY huX hcoh M

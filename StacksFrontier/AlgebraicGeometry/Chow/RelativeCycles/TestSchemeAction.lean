@@ -94,7 +94,7 @@ theorem relativeCycleCap_val {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType
 
 /-- The coefficients of `g^*α ∩ β`. -/
 theorem relativeCycleCap_apply {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ)
-    (β : CycleGroup C (g ≫ sY) k) (x : ↥(pullback p g)) :
+    (β : CycleGroup C (g ≫ sY) k) (x : ↥(Limits.pullback p g)) :
     (relativeCycleCap C sY p r α g k β).val x =
       capCoeff (pullback.snd p g) (baseChangeFamily p g r α) β.val x :=
   rfl
@@ -120,7 +120,7 @@ action of the base change over `T` of `g^*α`, read through the pasting isomorph
 `pullback p (h ≫ g) ≅ pullback (pullback.snd p g) h`. -/
 theorem relativeCycleCap_comp_apply {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g]
     (h : T' ⟶ T) [LocallyOfFiniteType h] (k : ℤ) (β : CycleGroup C ((h ≫ g) ≫ sY) k)
-    (x : ↥(pullback p (h ≫ g))) :
+    (x : ↥(Limits.pullback p (h ≫ g))) :
     (relativeCycleCap C sY p r α (h ≫ g) k β).val x =
       capCoeff (pullback.snd (pullback.snd p g) h)
         (baseChangeFamily (pullback.snd p g) h r (baseChangeFamily p g r α)) β.val
@@ -132,7 +132,7 @@ omit [LocallyOfFiniteType p] in
 /-- The comparison morphism `pullback p (h ≫ g) ⟶ pullback p g` of a cartesian square of test
 schemes is the pasting isomorphism followed by the first projection. -/
 theorem pullbackLeftPullbackSndIso_inv_fst_eq {T T' : Scheme.{u}} (g : T ⟶ Y) (h : T' ⟶ T)
-    (h' : pullback p (h ≫ g) ⟶ pullback p g)
+    (h' : Limits.pullback p (h ≫ g) ⟶ Limits.pullback p g)
     (sq : IsPullback (pullback.snd p (h ≫ g)) h' h (pullback.snd p g))
     (hfst : h' ≫ pullback.fst p g = pullback.fst p (h ≫ g)) :
     (pullbackLeftPullbackSndIso p g h).inv ≫ pullback.fst (pullback.snd p g) h = h' := by
@@ -146,7 +146,7 @@ theorem pullbackLeftPullbackSndIso_inv_fst_eq {T T' : Scheme.{u}} (g : T ⟶ Y) 
 test schemes over `g : T ⟶ Y` and let `h' : T' ×_Y X ⟶ T ×_Y X` be the base change of `h`. Then
 `h'_*((h ≫ g)^*α ∩ β) = g^*α ∩ h_*β` for every cycle `β` on `T'`. -/
 theorem properPushforward_relativeCycleCap {T T' : Scheme.{u}} (g : T ⟶ Y)
-    [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h] (h' : pullback p (h ≫ g) ⟶ pullback p g)
+    [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h] (h' : Limits.pullback p (h ≫ g) ⟶ Limits.pullback p g)
     [IsProper h'] (sq : IsPullback (pullback.snd p (h ≫ g)) h' h (pullback.snd p g))
     (hfst : h' ≫ pullback.fst p g = pullback.fst p (h ≫ g)) (k : ℤ)
     (β : CycleGroup C ((h ≫ g) ≫ sY) k) :
@@ -200,11 +200,11 @@ schemes over `g : T ⟶ Y`, of relative dimension `d`, and let `h' : T' ×_Y X �
 change. Then `(h ≫ g)^*α ∩ h^*β = h'^*(g^*α ∩ β)` for every cycle `β` on `T`, coefficientwise. -/
 theorem relativeCycleCap_flatPullback_apply {T T' : Scheme.{u}} (g : T ⟶ Y)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (d : ℕ)
-    (hd : AlgebraicGeometry.RelativeDimension h d) (h' : pullback p (h ≫ g) ⟶ pullback p g)
+    (hd : AlgebraicGeometry.RelativeDimension h d) (h' : Limits.pullback p (h ≫ g) ⟶ Limits.pullback p g)
     [LocallyOfFiniteType h'] [Flat h'] (hd' : AlgebraicGeometry.RelativeDimension h' d)
     (sq : IsPullback (pullback.snd p (h ≫ g)) h' h (pullback.snd p g))
     (hfst : h' ≫ pullback.fst p g = pullback.fst p (h ≫ g)) (k : ℤ)
-    (β : CycleGroup C (g ≫ sY) k) (x : ↥(pullback p (h ≫ g))) :
+    (β : CycleGroup C (g ≫ sY) k) (x : ↥(Limits.pullback p (h ≫ g))) :
     (relativeCycleCap C sY p r α (h ≫ g) (k + (d : ℤ))
         (flatPullback C ((h ≫ g) ≫ sY) (g ≫ sY) h (by simp [Category.assoc]) d hd k β)).val x =
       (flatPullback C (pullback.fst p (h ≫ g) ≫ p ≫ sY) (pullback.fst p g ≫ p ≫ sY) h'
@@ -214,7 +214,7 @@ theorem relativeCycleCap_flatPullback_apply {T T' : Scheme.{u}} (g : T ⟶ Y)
   set i := (pullbackLeftPullbackSndIso p g h).inv with hi
   have hhi : i ≫ pullback.fst (pullback.snd p g) h = h' :=
     pullbackLeftPullbackSndIso_inv_fst_eq p g h h' sq hfst
-  have h68 := congrArg (fun z : AlgebraicCycle (pullback (pullback.snd p g) h : Scheme.{u}) ℤ ↦
+  have h68 := congrArg (fun z : AlgebraicCycle (Limits.pullback (pullback.snd p g) h : Scheme.{u}) ℤ ↦
       z (i x))
     (cap_flatPullback C (g ≫ sY) (pullback.snd p g) h d hd r k (baseChangeFamily p g r α) β)
   simp only at h68

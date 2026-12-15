@@ -256,14 +256,14 @@ public theorem isRegularRing_quotient_span_singleton_of_forall_notMem_sq
 
 /-- `Spec` of a regular ring is a regular scheme. -/
 public theorem isRegular_spec_of_isRegularRing (A : Type u) [CommRing A] [IsRegularRing A] :
-    IsRegular (Spec (CommRingCat.of A)) := fun _ ↦
+    AlgebraicGeometry.IsRegular (Spec (CommRingCat.of A)) := fun _ ↦
   ⟨⟨⊤, isAffineOpen_top _⟩, trivial,
     IsRegularRing.of_ringEquiv
       (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.symm⟩
 
 /-- On a regular affine scheme every localization of the ring is a regular local ring. -/
 public theorem isRegularLocalRing_localization_of_isRegular_spec {A : Type u} [CommRing A]
-    (p : Ideal A) [p.IsPrime] (h : IsRegular (Spec (CommRingCat.of A))) :
+    (p : Ideal A) [p.IsPrime] (h : AlgebraicGeometry.IsRegular (Spec (CommRingCat.of A))) :
     IsRegularLocalRing (Localization.AtPrime p) := by
   let x : PrimeSpectrum (CommRingCat.of A) := ⟨p, inferInstance⟩
   let _ : IsRegularLocalRing
@@ -281,7 +281,7 @@ public theorem not_isRegular_spec_quotient_span_singleton_of_mem_sq
       ∈ nonZeroDivisors (Localization.AtPrime p))
     (hsq : algebraMap R (Localization.AtPrime p) f
       ∈ maximalIdeal (Localization.AtPrime p) ^ 2) :
-    ¬ IsRegular (Spec (CommRingCat.of (R ⧸ Ideal.span {f}))) := by
+    ¬ AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (R ⧸ Ideal.span {f}))) := by
   intro hX
   have hf : f ∈ p := by
     by_contra hfp
@@ -318,7 +318,7 @@ public def nodalEvalZero (R : Type u) [CommRing R] : MvPolynomial (Fin 2) R →+
 @[simp] public theorem nodalEvalZero_C (r : R) : nodalEvalZero R (C r) = r := by
   simp [nodalEvalZero]
 
-@[simp] public theorem nodalEvalZero_X (i : Fin 2) : nodalEvalZero R (X i) = 0 := by
+@[simp] public theorem nodalEvalZero_X (i : Fin 2) : nodalEvalZero R (_root_.MvPolynomial.X i) = 0 := by
   simp [nodalEvalZero]
 
 public theorem surjective_nodalEvalZero : Function.Surjective (nodalEvalZero R) :=
@@ -326,7 +326,7 @@ public theorem surjective_nodalEvalZero : Function.Surjective (nodalEvalZero R) 
 
 private theorem sub_C_nodalEvalZero_mem (g : MvPolynomial (Fin 2) R) :
     g - C (nodalEvalZero R g) ∈
-      Ideal.span ({X 0, X 1} : Set (MvPolynomial (Fin 2) R)) := by
+      Ideal.span ({_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1} : Set (MvPolynomial (Fin 2) R)) := by
   induction g using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq =>
@@ -337,7 +337,7 @@ private theorem sub_C_nodalEvalZero_mem (g : MvPolynomial (Fin 2) R) :
       rw [hpq]
       exact add_mem hp hq
   | mul_X p i hp =>
-      have h0 : nodalEvalZero R (p * X i) = 0 := by simp [map_mul]
+      have h0 : nodalEvalZero R (p * _root_.MvPolynomial.X i) = 0 := by simp [map_mul]
       rw [h0, map_zero, sub_zero]
       refine Ideal.mul_mem_left _ _ (Ideal.subset_span ?_)
       fin_cases i
@@ -347,12 +347,12 @@ private theorem sub_C_nodalEvalZero_mem (g : MvPolynomial (Fin 2) R) :
 /-- The ideal `(π, x, y)` of the origin of the standard nodal model. -/
 public def nodalOriginIdeal (R : Type u) [CommRing R] (π : R) :
     Ideal (MvPolynomial (Fin 2) R) :=
-  Ideal.span ({C π, X 0, X 1} : Set (MvPolynomial (Fin 2) R))
+  Ideal.span ({C π, _root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1} : Set (MvPolynomial (Fin 2) R))
 
 public theorem C_mem_nodalOriginIdeal (π : R) : C π ∈ nodalOriginIdeal R π :=
   Ideal.subset_span (Or.inl rfl)
 
-public theorem X_mem_nodalOriginIdeal (π : R) (i : Fin 2) : X i ∈ nodalOriginIdeal R π := by
+public theorem X_mem_nodalOriginIdeal (π : R) (i : Fin 2) : _root_.MvPolynomial.X i ∈ nodalOriginIdeal R π := by
   refine Ideal.subset_span ?_
   fin_cases i
   · exact Or.inr (Or.inl rfl)
@@ -360,7 +360,7 @@ public theorem X_mem_nodalOriginIdeal (π : R) (i : Fin 2) : X i ∈ nodalOrigin
 
 /-- The product of the two coordinates lies in the square of the origin ideal. -/
 private theorem X_mul_X_mem_sq_nodalOriginIdeal (π : R) :
-    (X 0 * X 1 : MvPolynomial (Fin 2) R) ∈ nodalOriginIdeal R π ^ 2 := by
+    (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) R) ∈ nodalOriginIdeal R π ^ 2 := by
   rw [pow_two]
   exact Ideal.mul_mem_mul (X_mem_nodalOriginIdeal π 0) (X_mem_nodalOriginIdeal π 1)
 
@@ -439,13 +439,13 @@ public theorem nodalEquation_notMem_sq_localization_nodalOriginIdeal [IsDomain R
   intro hsq
   refine C_notMem_sq_localization_nodalOriginIdeal hπ0 ?_
   have hXX : algebraMap (MvPolynomial (Fin 2) R)
-      (Localization.AtPrime (nodalOriginIdeal R π)) (X 0 * X 1)
+      (Localization.AtPrime (nodalOriginIdeal R π)) (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1)
       ∈ maximalIdeal (Localization.AtPrime (nodalOriginIdeal R π)) ^ 2 := by
     exact algebraMap_mem_sq_maximalIdeal (X_mul_X_mem_sq_nodalOriginIdeal π)
   have hCeq : algebraMap (MvPolynomial (Fin 2) R)
       (Localization.AtPrime (nodalOriginIdeal R π)) (C π)
       = algebraMap (MvPolynomial (Fin 2) R)
-          (Localization.AtPrime (nodalOriginIdeal R π)) (X 0 * X 1)
+          (Localization.AtPrime (nodalOriginIdeal R π)) (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1)
         - algebraMap (MvPolynomial (Fin 2) R)
           (Localization.AtPrime (nodalOriginIdeal R π)) (nodalEquation R π) := by
     rw [nodalEquation_def, map_sub]
@@ -459,9 +459,9 @@ public theorem nodalEquation_notMem_sq_localization_nodalOriginIdeal [IsDomain R
 public theorem nodalOriginIdeal_le_of_mem {π : R} {n : ℕ}
     {p : Ideal (MvPolynomial (Fin 2) R)} [hp : p.IsPrime]
     (hf : nodalEquation R (π ^ n) ∈ p)
-    (hx0 : X 0 ∈ p) (hx1 : X 1 ∈ p) : nodalOriginIdeal R π ≤ p := by
+    (hx0 : _root_.MvPolynomial.X 0 ∈ p) (hx1 : _root_.MvPolynomial.X 1 ∈ p) : nodalOriginIdeal R π ≤ p := by
   have hCpow : C (π ^ n) ∈ p := by
-    have : (X 0 * X 1 : MvPolynomial (Fin 2) R) - nodalEquation R (π ^ n) = C (π ^ n) := by
+    have : (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) R) - nodalEquation R (π ^ n) = C (π ^ n) := by
       rw [nodalEquation_def]
       ring
     rw [← this]
@@ -495,8 +495,8 @@ public theorem isRegularRing_nodalChartRing {π : R} (hπ : Irreducible π) :
   have hmax := PrincipalIdealRing.isMaximal_of_irreducible hπ
   refine isRegularRing_quotient_span_singleton_of_forall_notMem_sq _ ?_
   intro p hp hfp
-  by_cases hx0 : X 0 ∈ p
-  · by_cases hx1 : X 1 ∈ p
+  by_cases hx0 : _root_.MvPolynomial.X 0 ∈ p
+  · by_cases hx1 : _root_.MvPolynomial.X 1 ∈ p
     · have hle : nodalOriginIdeal R π ≤ p := by
         refine nodalOriginIdeal_le_of_mem (n := 1) ?_ hx0 hx1
         rwa [pow_one]
@@ -516,7 +516,7 @@ public theorem isRegularRing_nodalChartRing {π : R} (hπ : Irreducible π) :
 /-- A scheme whose ring is isomorphic to the exponent one nodal model is regular. -/
 private theorem isRegular_spec_of_ringEquiv_nodalChartRing {π : R} (hπ : Irreducible π)
     {T : Type u} [CommRing T] (e : T ≃+* nodalChartRing R π) :
-    IsRegular (Spec (CommRingCat.of T)) := by
+    AlgebraicGeometry.IsRegular (Spec (CommRingCat.of T)) := by
   have _ := isRegularRing_nodalChartRing hπ
   have _ : IsRegularRing T := IsRegularRing.of_ringEquiv e.symm
   exact isRegular_spec_of_isRegularRing _
@@ -524,7 +524,7 @@ private theorem isRegular_spec_of_ringEquiv_nodalChartRing {π : R} (hπ : Irred
 /-- **The standard nodal model with exponent one is a regular scheme**: `Spec R[x, y]/(xy - π¹)`
 is regular. This is the case `n = 1` of the standard model `Spec R[x, y]/(xy - πⁿ)`. -/
 public theorem isRegular_spec_nodalChartRing_pow_one {π : R} (hπ : Irreducible π) :
-    IsRegular (Spec (CommRingCat.of (nodalChartRing R (π ^ 1)))) := by
+    AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (nodalChartRing R (π ^ 1)))) := by
   rw [pow_one]
   exact isRegular_spec_of_ringEquiv_nodalChartRing hπ (RingEquiv.refl _)
 
@@ -532,7 +532,7 @@ public theorem isRegular_spec_nodalChartRing_pow_one {π : R} (hπ : Irreducible
 the origin. -/
 public theorem not_isRegular_spec_nodalChartRing_pow_of_one_lt {π : R} (hπ : Irreducible π)
     {n : ℕ} (hn : 1 < n) :
-    ¬ IsRegular (Spec (CommRingCat.of (nodalChartRing R (π ^ n)))) := by
+    ¬ AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (nodalChartRing R (π ^ n)))) := by
   have hmax := PrincipalIdealRing.isMaximal_of_irreducible hπ
   let _ : (nodalOriginIdeal R π).IsPrime := (isMaximal_nodalOriginIdeal hmax).isPrime
   have hπn : π ^ n ≠ 0 := pow_ne_zero n hπ.ne_zero
@@ -556,7 +556,7 @@ public theorem isRegular_spec_nodalXChart {π : R} (hπ : Irreducible π) {n : �
     (S : Type u) [CommRing S] [Algebra (nodalChartRing R (π ^ n)) S]
     [IsLocalization.Away (nodalGen R (π ^ n) 0) S] [Algebra R S]
     [IsScalarTower R (nodalChartRing R (π ^ n)) S] :
-    IsRegular (Spec (CommRingCat.of ↥(nodalXChart π n S))) := by
+    AlgebraicGeometry.IsRegular (Spec (CommRingCat.of ↥(nodalXChart π n S))) := by
   obtain ⟨e, -, -, -⟩ := nodalXChart_equiv π n S hπ.ne_zero hn
   exact isRegular_spec_of_ringEquiv_nodalChartRing hπ e
 
@@ -566,7 +566,7 @@ public theorem isRegular_spec_nodalYChart {π : R} (hπ : Irreducible π) {n : �
     (S : Type u) [CommRing S] [Algebra (nodalChartRing R (π ^ n)) S]
     [IsLocalization.Away (nodalGen R (π ^ n) 1) S] [Algebra R S]
     [IsScalarTower R (nodalChartRing R (π ^ n)) S] :
-    IsRegular (Spec (CommRingCat.of ↥(nodalYChart π n S))) := by
+    AlgebraicGeometry.IsRegular (Spec (CommRingCat.of ↥(nodalYChart π n S))) := by
   obtain ⟨e, -, -, -⟩ := nodalYChart_equiv π n S hπ.ne_zero hn
   exact isRegular_spec_of_ringEquiv_nodalChartRing hπ e
 
@@ -579,14 +579,14 @@ threshold is a property of the models, not an artifact of the hypotheses. -/
 
 /-- The standard nodal model `xy = 2` over the `2`-adic integers is a regular scheme. -/
 public theorem isRegular_spec_nodalChartRing_padic_one :
-    IsRegular (Spec (CommRingCat.of (nodalChartRing ℤ_[2] ((2 : ℤ_[2]) ^ 1)))) :=
+    AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (nodalChartRing ℤ_[2] ((2 : ℤ_[2]) ^ 1)))) :=
   isRegular_spec_nodalChartRing_pow_one PadicInt.irreducible_p
 
 /-- The predicted failure: the standard nodal model `xy = 4` over the `2`-adic integers is *not*
 a regular scheme. Together with `Stacks.isRegular_spec_nodalChartRing_padic_one` this pins the
 exponent threshold. -/
 public theorem not_isRegular_spec_nodalChartRing_padic_two :
-    ¬ IsRegular (Spec (CommRingCat.of (nodalChartRing ℤ_[2] ((2 : ℤ_[2]) ^ 2)))) :=
+    ¬ AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (nodalChartRing ℤ_[2] ((2 : ℤ_[2]) ^ 2)))) :=
   not_isRegular_spec_nodalChartRing_pow_of_one_lt PadicInt.irreducible_p one_lt_two
 
 end Stacks

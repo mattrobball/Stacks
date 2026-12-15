@@ -121,8 +121,8 @@ lemma pairing_coyoneda_extPlus (F : 𝒜) {i j : ℕ} (h : i + j = N) (x : Ext.{
     pairing (preadditiveCoyoneda.obj (op ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj O)))
         ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj D) (N : ℤ) τ
         ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj F) (i : ℤ) (j : ℤ) (by omega)
-        (extPlus x) (extPlus y) = Ext.dualityPairing O D N t F h x y := by
-  simp only [Ext.dualityPairing_apply]
+        (extPlus x) (extPlus y) = CategoryTheory.Abelian.Ext.dualityPairing O D N t F h x y := by
+  simp only [CategoryTheory.Abelian.Ext.dualityPairing_apply]
   rw [← hτ, extPlus_comp x y h]
   rfl
 
@@ -132,7 +132,7 @@ theorem isDualityPerfect_of_isPerfect_coyoneda (F : 𝒜)
     (hF : IsPerfect (preadditiveCoyoneda.obj (op ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj O)))
       ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj D) (N : ℤ) τ
       ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj F)) :
-    Ext.IsDualityPerfect O D N t F := by
+    CategoryTheory.Abelian.Ext.IsDualityPerfect O D N t F := by
   intro i j h
   exact (bijective_iff_of_comp _ _ extPlus (extPlus_bijective O F i) (extPlusHom F D j)
     (extPlus_bijective F D j) (fun x y => pairing_coyoneda_extPlus O D N t τ hτ F h x y)).2
@@ -141,7 +141,7 @@ theorem isDualityPerfect_of_isPerfect_coyoneda (F : 𝒜)
 include hτ in
 /-- **Yoneda duality at `F` gives duality for `Hom_{D⁺}(O[0], -)` at `F[0]`**, when
 `Ext^q(O, F) = 0` and `Ext^q(F, D) = 0` for `q > N`. -/
-theorem isPerfect_coyoneda_of_isDualityPerfect (F : 𝒜) (hF : Ext.IsDualityPerfect O D N t F)
+theorem isPerfect_coyoneda_of_isDualityPerfect (F : 𝒜) (hF : CategoryTheory.Abelian.Ext.IsDualityPerfect O D N t F)
     (hO : ∀ q : ℕ, N < q → Subsingleton (Ext.{w} O F q))
     (hD : ∀ q : ℕ, N < q → Subsingleton (Ext.{w} F D q)) :
     IsPerfect (preadditiveCoyoneda.obj (op ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj O)))

@@ -429,8 +429,8 @@ theorem bijective_kaehlerMapOfSquare_liftBaseChange_of_ind_etale
   let := (fA.comp (algebraMap R A)).toAlgebra
   have : IsScalarTower R R' A' := IsScalarTower.of_algebraMap_eq fun r => h r
   have : IsScalarTower R A A' := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : FormallyEtale R R' := FormallyEtale.of_ind_etale R R' hR
-  have : FormallyEtale A A' := FormallyEtale.of_ind_etale A A' hA
+  have : FormallyEtale R R' := Stacks.Algebra.FormallyEtale.of_ind_etale R R' hR
+  have : FormallyEtale A A' := Stacks.Algebra.FormallyEtale.of_ind_etale A A' hA
   have hmap : ∀ ω : Ω[A⁄R],
       kaehlerMapOfSquare fR fA h ω = KaehlerDifferential.map R R' A A' ω := fun _ => rfl
   have heq : ⇑(kaehlerBaseChangeOfSquare fR fA h) =

@@ -32,7 +32,8 @@ stated through the canonical composition isomorphism for inverse images.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry TopologicalSpace Opposite
 
 universe u v
 
@@ -104,3 +105,4 @@ public def BigZariskiSheafData.eval
   map_comp _ _ := rfl
 
 end AlgebraicGeometry
+end Stacks

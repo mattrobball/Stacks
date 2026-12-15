@@ -88,7 +88,7 @@ as a local instance at high priority, as in the imported files.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u

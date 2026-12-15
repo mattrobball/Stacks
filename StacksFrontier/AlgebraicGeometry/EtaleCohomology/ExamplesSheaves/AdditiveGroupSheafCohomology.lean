@@ -44,11 +44,12 @@ module, combined with the identification `Gₐ ≅ (𝒪_S)ᵃ`.
 * [Stacks Project, Tag 03P6](https://stacks.math.columbia.edu/tag/03P6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Adequate
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,33 +69,33 @@ alias sectionsTopFunctor := globalSectionsGroup
 /-- The presheaf of global functions on the schemes over `S`, read additively:
 `T ↦ Γ(T, 𝒪_T)`. -/
 @[sga "3 I 4.3.1"]
-public abbrev globalFunctionsAddPresheaf (S : Scheme.{u}) : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  (Over.forget S).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat RingCat ⋙
+public abbrev globalFunctionsAddPresheaf (S : AlgebraicGeometry.Scheme.{u}) : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
+  (Over.forget S).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat ⋙
     forget₂ RingCat AddCommGrpCat.{u}
 
 /-! ### Naturality of `Γ(T, T^* 𝒪_S) ≅ Γ(T, 𝒪_T)` -/
 
 /-- The canonical morphism `𝒪_Y ⟶ f_* 𝒪_X`, read on global sections and restricted along any
 `i : ⊤ ⟶ f ⁻¹ᵁ ⊤`, is the ring map `f.appTop` on global functions. -/
-public theorem unitToPushforwardUnit_app_top_restrict {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem unitToPushforwardUnit_app_top_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (i : (⊤ : X.Opens) ⟶ f ⁻¹ᵁ ⊤) (x : Γ(Y, ⊤)) :
     (Scheme.unitModule X).presheaf.map i.op
-        ((Scheme.Modules.unitToPushforwardUnit f).app ⊤ x) = Scheme.Hom.appTop f x := by
+        ((Scheme.Modules.unitToPushforwardUnit f).app ⊤ x) = AlgebraicGeometry.Scheme.Hom.appTop f x := by
   rw [Subsingleton.elim i (eqToHom (show (⊤ : X.Opens) = f ⁻¹ᵁ ⊤ by simp)),
     show (Scheme.Modules.unitToPushforwardUnit f).app ⊤ x =
-      (Scheme.Hom.toRingCatSheafHom f).hom.app (op ⊤) x from
-    SheafOfModules.unitToPushforwardObjUnit_val_app_apply (Scheme.Hom.toRingCatSheafHom f) x]
-  simp [Scheme.Hom.appTop, Scheme.Hom.app]
+      (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom f).hom.app (op ⊤) x from
+    SheafOfModules.unitToPushforwardObjUnit_val_app_apply (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom f) x]
+  simp [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app]
   rfl
 
 /-- The comparison of iterated pullbacks carries `pullbackUnitIso` to `pullbackUnitIso`: for
 `g : X ⟶ Y` over `S`, the identification `X^* 𝒪_S ≅ 𝒪_X` through `g^* Y^* 𝒪_S` is the pullback
 along `g` of `Y^* 𝒪_S ≅ 𝒪_Y` followed by `g^* 𝒪_Y ≅ 𝒪_X`. -/
-public theorem pullbackUnitIso_comp_app {S : Scheme.{u}} {X Y : Over S} (g : X ⟶ Y) :
-    ((Scheme.Modules.pullbackComp g.left Y.hom).hom.app (Scheme.unitModule S) ≫
-        (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S)) ≫
+public theorem pullbackUnitIso_comp_app {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (g : X ⟶ Y) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left Y.hom).hom.app (Scheme.unitModule S) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S)) ≫
         (Scheme.Modules.pullbackUnitIso X.hom).hom =
-      (Scheme.Modules.pullback g.left).map (Scheme.Modules.pullbackUnitIso Y.hom).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback g.left).map (Scheme.Modules.pullbackUnitIso Y.hom).hom ≫
         (Scheme.Modules.pullbackUnitIso g.left).hom := by
   rw [← Scheme.Modules.pullbackUnitIso_comp_eq g.left Y.hom X.hom (Over.w g)]
   simp
@@ -103,14 +104,14 @@ public theorem pullbackUnitIso_comp_app {S : Scheme.{u}} {X Y : Over S} (g : X �
 [Stacks, Tag 03DS] at `𝒪_S`, followed by the pushforward of
 `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso`, is
 `AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit` preceded by `pullbackUnitIso`. -/
-public theorem sectionMorphism_unit_comp_pullbackUnitIso {S : Scheme.{u}} {T U : Over S}
+public theorem sectionMorphism_unit_comp_pullbackUnitIso {S : AlgebraicGeometry.Scheme.{u}} {T U : Over S}
     (h : U ⟶ T) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction h.left).unit.app
-          ((Scheme.Modules.pullback T.hom).obj (Scheme.unitModule S)) ≫
-        (Scheme.Modules.pushforward h.left).map
-          ((Scheme.Modules.pullbackComp h.left T.hom).hom.app (Scheme.unitModule S) ≫
-            (Scheme.Modules.pullbackCongr (Over.w h)).hom.app (Scheme.unitModule S))) ≫
-      (Scheme.Modules.pushforward h.left).map
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h.left).unit.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj (Scheme.unitModule S)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward h.left).map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp h.left T.hom).hom.app (Scheme.unitModule S) ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w h)).hom.app (Scheme.unitModule S))) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward h.left).map
         (Scheme.Modules.pullbackUnitIso U.hom).hom =
     (Scheme.Modules.pullbackUnitIso T.hom).hom ≫
       Scheme.Modules.unitToPushforwardUnit h.left := by
@@ -121,26 +122,26 @@ public theorem sectionMorphism_unit_comp_pullbackUnitIso {S : Scheme.{u}} {T U :
 /-- `AlgebraicGeometry.pullbackSectionsMap` written out: the unit of the pullback--pushforward
 adjunction followed by the pushforward of the comparison of iterated pullbacks, read on `⊤` and
 restricted. -/
-public theorem pullbackSectionsMap_eq_app_top {S : Scheme.{u}} (F : S.Modules) {X Y : Over S}
+public theorem pullbackSectionsMap_eq_app_top {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) {X Y : Over S}
     (g : X ⟶ Y) (i : (⊤ : X.left.Opens) ⟶ g.left ⁻¹ᵁ ⊤) :
     pullbackSectionsMap F g =
-      ((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
-            ((Scheme.Modules.pullback Y.hom).obj F) ≫
-          (Scheme.Modules.pushforward g.left).map
-            ((Scheme.Modules.pullbackComp g.left Y.hom).hom.app F ≫
-              (Scheme.Modules.pullbackCongr (Over.w g)).hom.app F)).app ⊤ ≫
-        ((Scheme.Modules.pullback X.hom).obj F).presheaf.map i.op := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
+            ((AlgebraicGeometry.Scheme.Modules.pullback Y.hom).obj F) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward g.left).map
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left Y.hom).hom.app F ≫
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app F)).app ⊤ ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback X.hom).obj F).presheaf.map i.op := by
   rw [Subsingleton.elim i (eqToHom (show (⊤ : X.left.Opens) = g.left ⁻¹ᵁ ⊤ by simp))]
   rfl
 
 /-- Pulling a global section of `T^* 𝒪_S` back
 along a morphism `h` of schemes over `S` and then identifying it with a global function is the
 same as identifying first and then applying the ring map on global functions. -/
-public theorem sectionsTop_pullbackUnitIso_naturality {S : Scheme.{u}} {T U : Over S} (h : U ⟶ T)
-    (x : Γ((Scheme.Modules.pullback T.hom).obj (Scheme.unitModule S), ⊤)) :
+public theorem sectionsTop_pullbackUnitIso_naturality {S : AlgebraicGeometry.Scheme.{u}} {T U : Over S} (h : U ⟶ T)
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj (Scheme.unitModule S), ⊤)) :
     (Scheme.Modules.pullbackUnitIso U.hom).hom.app ⊤
         (pullbackSectionsMap (Scheme.unitModule S) h x) =
-      Scheme.Hom.appTop h.left ((Scheme.Modules.pullbackUnitIso T.hom).hom.app ⊤ x) := by
+      AlgebraicGeometry.Scheme.Hom.appTop h.left ((Scheme.Modules.pullbackUnitIso T.hom).hom.app ⊤ x) := by
   have hle : (⊤ : U.left.Opens) ≤ h.left ⁻¹ᵁ ⊤ := by simp
   rw [pullbackSectionsMap_eq_app_top (Scheme.unitModule S) h (homOfLE hle)]
   refine Eq.trans (Scheme.Modules.Hom.app_presheaf_map
@@ -148,14 +149,14 @@ public theorem sectionsTop_pullbackUnitIso_naturality {S : Scheme.{u}} {T U : Ov
   refine Eq.trans (congrArg ((Scheme.unitModule U.left).presheaf.map (homOfLE hle).op) ?_)
     (unitToPushforwardUnit_app_top_restrict h.left (homOfLE hle)
       ((Scheme.Modules.pullbackUnitIso T.hom).hom.app ⊤ x))
-  exact congrArg (fun φ ↦ Scheme.Modules.Hom.app φ ⊤ x)
+  exact congrArg (fun φ ↦ AlgebraicGeometry.Scheme.Modules.Hom.app φ ⊤ x)
     (sectionMorphism_unit_comp_pullbackUnitIso h)
 
 /-! ### `Gₐ = (𝒪_S)ᵃ` -/
 
 /-- The presheaf of [Stacks, Tag 03DS] at the structure sheaf, `(f : T → S) ↦ Γ(T, f^* 𝒪_S)`, is
 the presheaf of global functions `T ↦ Γ(T, 𝒪_T)` read additively. -/
-public def quasiCoherentPresheafUnitIso (S : Scheme.{u}) :
+public def quasiCoherentPresheafUnitIso (S : AlgebraicGeometry.Scheme.{u}) :
     quasiCoherentPresheafFunctor S (Scheme.unitModule S) ≅ globalFunctionsAddPresheaf S :=
   NatIso.ofComponents
     (fun T ↦ (globalSectionsGroup (unop T).left).mapIso
@@ -167,7 +168,7 @@ public def quasiCoherentPresheafUnitIso (S : Scheme.{u}) :
 /-- On any site of schemes over `S`, the abelian presheaf of [Stacks, Tag 03DU] attached to the
 structure sheaf is the additive group presheaf of global functions, the presheaf underlying
 `Gₐ`. -/
-public def associatedPresheafUnitIso (S : Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
+public def associatedPresheafUnitIso (S : AlgebraicGeometry.Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
     (toOver : C ⥤ Over S) :
     Stacks.Sites.associatedPresheaf S (Scheme.unitModule S) toOver ≅
       Stacks.Sites.additiveGroupPresheaf S toOver :=
@@ -175,8 +176,8 @@ public def associatedPresheafUnitIso (S : Scheme.{u}) {C : Type (u + 1)} [Catego
 
 /-! ### `Gₐ` on a localized big `τ`-site -/
 
-variable (S : Scheme.{u}) (τ : CoveringTopology) (B : BigSite.{u} τ)
-  (hS : S.size < cutoff τ B)
+variable (S : AlgebraicGeometry.Scheme.{u}) (τ : CoveringTopology) (B : BigSite.{u} τ)
+  (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 /-- Global functions are a sheaf of types on the localized big `τ`-site. -/
 public theorem isSheaf_overGlobalSections :
@@ -275,3 +276,4 @@ public def additiveGroupSheafCohomologyFppfZariskiIso (p : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

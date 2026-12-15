@@ -62,9 +62,10 @@ along the identification of the two constructions of the total augmentation,
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor Opposite
 
 universe u
 
@@ -112,7 +113,7 @@ the augmentation of that degree of the source followed by the direct image along
 between the augmentation sites. -/
 def componentAugmentationPushforwardSquareIso (h : SimplicialSite.Morphism C C')
     (a : C.ContinuousAugmentation D K) (a' : C'.ContinuousAugmentation D' K') (v : D' ⥤ D)
-    (hv' : v.IsMorphismOfSites K' K)
+    (hv' : (Functor.IsMorphismOfSites v K' K))
     (hv : v ⋙ a.functor = a'.functor ⋙ (h.hom.app (SimplexCategory.mk 0)).toFunctor)
     (n : SimplexCategory) :
     h.totalMorphism.pushforward ⋙ (cosimplicialPushforward C'.situation D' K' a').obj n ≅
@@ -132,7 +133,7 @@ compatible with the cosimplicial structure of the direct images along the augmen
 degrees. -/
 theorem componentAugmentationPushforwardSquareIso_naturality (h : SimplicialSite.Morphism C C')
     (a : C.ContinuousAugmentation D K) (a' : C'.ContinuousAugmentation D' K') (v : D' ⥤ D)
-    (hv' : v.IsMorphismOfSites K' K)
+    (hv' : (Functor.IsMorphismOfSites v K' K))
     (hv : v ⋙ a.functor = a'.functor ⋙ (h.hom.app (SimplexCategory.mk 0)).toFunctor)
     {m n : SimplexCategory} (φ : m ⟶ n) (F : Sheaf C.totalTopology (Type u)) :
     ((cosimplicialPushforward C'.situation D' K' a').map φ).app
@@ -168,7 +169,7 @@ theorem componentAugmentationPushforwardSquareIso_naturality (h : SimplicialSite
       (CoGrothendieck.ι C.totalPseudofunctor (op n)).map (eqToHom (h.app_obj_map φ Q')) ≫
         (SimplicialSiteSituation.continuousInclusionTransition C φ).app
           ((h.hom.app m).toFunctor.obj Q') := by
-    refine Eq.trans ?_ (CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op
+    refine Eq.trans ?_ (Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op
       (eqToHom (h.app_obj_map φ Q'))).symm
     refine CoGrothendieck.Hom.ext _ _ rfl ?_
     refine (congrArg (· ≫ eqToHom _) ((h.hom.app n).toFunctor.map_id _)).trans ?_
@@ -210,7 +211,7 @@ topoi given by a morphism of sites compatible with the two augmentations in degr
 as witnessed by a natural isomorphism of direct-image functors. -/
 def totalAugmentationPushforwardIso (h : SimplicialSite.Morphism C C')
     (a : C.ContinuousAugmentation D K) (a' : C'.ContinuousAugmentation D' K') (v : D' ⥤ D)
-    (hv' : v.IsMorphismOfSites K' K)
+    (hv' : (Functor.IsMorphismOfSites v K' K))
     (hv : v ⋙ a.functor = a'.functor ⋙ (h.hom.app (SimplexCategory.mk 0)).toFunctor) :
     h.totalMorphism.pushforward ⋙ (totalMorphismOfTopoi C'.situation D' K' a').pushforward ≅
       (totalMorphismOfTopoi C.situation D K a).pushforward ⋙ hv'.morphismOfTopoi.pushforward :=
@@ -255,7 +256,7 @@ def totalAugmentationPushforwardIso {S S' : SimplicialSiteSituation.{u}}
         g.pushforward := by
   cases h with
   | @ofMorphismOfSites C C' hm =>
-      change ∃ (v : D' ⥤ D) (hv : v.IsMorphismOfSites K' K),
+      change ∃ (v : D' ⥤ D) (hv : (Functor.IsMorphismOfSites v K' K)),
         (g = hv.morphismOfTopoi) ∧
           (v ⋙ a.functor = a'.functor ⋙ (hm.hom.app (SimplexCategory.mk 0)).toFunctor) at hg
       let v := Classical.choose hg
@@ -275,3 +276,4 @@ end SimplicialSiteMorphism
 end CategoryTheory
 
 end
+end Stacks

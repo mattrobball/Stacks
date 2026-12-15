@@ -57,6 +57,7 @@ line spanned by a nonzero vector.
 * [Stacks Project, Tag 01L3](https://stacks.math.columbia.edu/tag/01L3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TensorProduct
@@ -64,6 +65,7 @@ open CategoryTheory TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Epimorphic field extensions -/
 
@@ -116,10 +118,10 @@ theorem surjective_algebraMap_of_isEpi {K L : Type u} [Field K] [Field L] [Algeb
 
 /-- A ring map whose spectrum is a monomorphism of schemes is an epimorphism of rings:
 `Spec` is faithful, so it reflects monomorphisms. -/
-theorem epi_of_mono_specMap {A C : CommRingCat.{u}} (g : A ⟶ C) (h : Mono (Spec.map g)) :
+theorem epi_of_mono_specMap {A C : CommRingCat.{u}} (g : A ⟶ C) (h : Mono (AlgebraicGeometry.Spec.map g)) :
     Epi g := by
-  have h' : Mono (Scheme.Spec.map g.op) := h
-  have := Scheme.Spec.mono_of_mono_map h'
+  have h' : Mono (AlgebraicGeometry.Scheme.Spec.map g.op) := h
+  have := AlgebraicGeometry.Scheme.Spec.mono_of_mono_map h'
   exact unop_epi_of_mono g.op
 
 /-- **A monomorphism from the spectrum of a field is a preimmersion.** Consequently its
@@ -129,14 +131,14 @@ changes.
 The morphism factors through the residue-field point of its image, which is a preimmersion;
 the remaining factor is a monomorphism after `Spec`, hence an epimorphism of rings, hence an
 isomorphism because an epimorphic field extension is an equality. -/
-theorem isPreimmersion_of_mono_of_field (K : Type u) [Field K] {X : Scheme.{u}}
-    (f : Spec (CommRingCat.of K) ⟶ X) [Mono f] : IsPreimmersion f := by
-  have hfac := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X f
-  set φ := Scheme.descResidueField (Scheme.stalkClosedPointTo f) with hφ
-  have hmono : Mono (Spec.map φ) := by
-    have h2 : Mono (Spec.map φ ≫ X.fromSpecResidueField (f (IsLocalRing.closedPoint K))) := by
+theorem isPreimmersion_of_mono_of_field (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ X) [Mono f] : AlgebraicGeometry.IsPreimmersion f := by
+  have hfac := AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X f
+  set φ := AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo f) with hφ
+  have hmono : Mono (AlgebraicGeometry.Spec.map φ) := by
+    have h2 : Mono (AlgebraicGeometry.Spec.map φ ≫ X.fromSpecResidueField (f (IsLocalRing.closedPoint K))) := by
       rw [hfac]; infer_instance
-    exact mono_of_mono (Spec.map φ) (X.fromSpecResidueField (f (IsLocalRing.closedPoint K)))
+    exact mono_of_mono (AlgebraicGeometry.Spec.map φ) (X.fromSpecResidueField (f (IsLocalRing.closedPoint K)))
   have hepi : Epi φ := epi_of_mono_specMap φ hmono
   have hbij : Function.Bijective φ.hom := by
     algebraize [φ.hom]
@@ -150,3 +152,4 @@ theorem isPreimmersion_of_mono_of_field (K : Type u) [Field K] {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

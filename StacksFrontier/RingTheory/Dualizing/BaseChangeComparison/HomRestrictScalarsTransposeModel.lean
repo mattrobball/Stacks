@@ -54,7 +54,7 @@ comparison identity `h`, whose frontier is
 
 @[expose] public section
 
-open CategoryTheory StacksDraft.DerivedHom
+open CategoryTheory _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 

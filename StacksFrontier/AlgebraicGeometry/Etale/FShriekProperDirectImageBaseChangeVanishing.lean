@@ -49,13 +49,15 @@ hence finite, so `(k_W)_! = (k_W)_*` ([Stacks, Tag 0F51]) and
 * [Stacks Project, Tag 095T](https://stacks.math.columbia.edu/tag/095T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
@@ -81,8 +83,8 @@ abbrev finsetι (F : Finset (ULift.{u + 1} T.obj)) : finsetObj B F ⟶ T :=
 
 /-- The inclusion of the open subscheme on a finite set of points is an open immersion. -/
 private instance isOpenImmersion_inclusion_map_finsetι (F : Finset (ULift.{u + 1} T.obj)) :
-    IsOpenImmersion (B.inclusion.map (finsetι B F)) :=
-  inferInstanceAs (IsOpenImmersion (finsetOpens B F).ι)
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (finsetι B F)) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (finsetOpens B F).ι)
 
 /-- The open subscheme on a finite set of points is monotone in the finite set. -/
 lemma finsetOpens_mono {F G : Finset (ULift.{u + 1} T.obj)} (h : F ≤ G) :
@@ -98,15 +100,15 @@ abbrev finsetHomOfLE {F G : Finset (ULift.{u + 1} T.obj)} (h : F ≤ G) :
 @[reassoc (attr := simp)]
 lemma finsetHomOfLE_ι {F G : Finset (ULift.{u + 1} T.obj)} (h : F ≤ G) :
     finsetHomOfLE B h ≫ finsetι B G = finsetι B F :=
-  ObjectProperty.hom_ext _ (Scheme.homOfLE_ι T.obj (finsetOpens_mono B h))
+  ObjectProperty.hom_ext _ (AlgebraicGeometry.Scheme.homOfLE_ι T.obj (finsetOpens_mono B h))
 
 /-- The open subschemes on the finite sets of points, as a functor to objects over `T`. -/
 def finsetOverFunctor : Finset (ULift.{u + 1} T.obj) ⥤ Over T where
   obj F := Over.mk (finsetι B F)
   map h := Over.homMk (finsetHomOfLE B h.le) (finsetHomOfLE_ι B h.le)
-  map_id _ := Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Scheme.homOfLE_rfl T.obj _))
+  map_id _ := Over.OverMorphism.ext (ObjectProperty.hom_ext _ (AlgebraicGeometry.Scheme.homOfLE_rfl T.obj _))
   map_comp h₁ h₂ := Over.OverMorphism.ext (ObjectProperty.hom_ext _
-    (Scheme.homOfLE_homOfLE T.obj (finsetOpens_mono B h₁.le) (finsetOpens_mono B h₂.le)).symm)
+    (AlgebraicGeometry.Scheme.homOfLE_homOfLE T.obj (finsetOpens_mono B h₁.le) (finsetOpens_mono B h₂.le)).symm)
 
 end Discrete
 
@@ -119,15 +121,15 @@ lemma isZero_pt_of_isColimit {C J : Type*} [Category* C] [Category* J] [HasZeroM
     {D : J ⥤ C} {c : Cocone D} (hc : IsColimit c) (h : ∀ j, IsZero (D.obj j)) : IsZero c.pt :=
   (IsZero.iff_id_eq_zero _).2 (hc.hom_ext fun j => (h j).eq_of_src _ _)
 
-variable {R : CommRingCat.{u}} (hR : IsField R) (hK : B.Contains (Spec R))
+variable {R : CommRingCat.{u}} (hR : IsField R) (hK : B.Contains (AlgebraicGeometry.Spec R))
 
 include hR hK in
 /-- An object locally quasi-finite over the spectrum of a field is discrete. -/
 theorem discreteTopology_of_locallyQuasiFinite_field {T : B.Scheme} (l : T ⟶ B.obj _ hK)
-    [LocallyQuasiFinite (B.inclusion.map l)] : DiscreteTopology T.obj := by
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)] : DiscreteTopology T.obj := by
   let := hR.toField
   have : Subsingleton (B.inclusion.obj (B.obj _ hK)) :=
-    inferInstanceAs (Subsingleton (Spec (.of R)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of R)))
   rcases isEmpty_or_nonempty T.obj with hT | ⟨⟨t⟩⟩
   · exact ⟨Subsingleton.elim _ _⟩
   · have hpre : (B.inclusion.map l).base ⁻¹' {(B.inclusion.map l).base t} = Set.univ :=
@@ -142,27 +144,27 @@ include hR in
 /-- The inclusion of a finite set of points of `T`, followed by a locally quasi-finite
 `l : T ⟶ Spec R` over a field `R`, is finite. -/
 private theorem isFinite_finsetι_comp_of_field [DiscreteTopology T.obj]
-    [LocallyQuasiFinite (B.inclusion.map l)] (F : Finset (ULift.{u + 1} T.obj)) :
-    IsFinite (B.inclusion.map (finsetι B F ≫ l)) := by
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)] (F : Finset (ULift.{u + 1} T.obj)) :
+    AlgebraicGeometry.IsFinite (B.inclusion.map (finsetι B F ≫ l)) := by
   let := hR.toField
   have : Finite (B.inclusion.obj (finsetObj B F)) :=
     ((F.finite_toSet.preimage ULift.up_injective.injOn).to_subtype :)
   have : CompactSpace (B.inclusion.obj (finsetObj B F)) := Finite.compactSpace
   have : QuasiSeparatedSpace (B.inclusion.obj (B.obj _ hK)) :=
-    inferInstanceAs (QuasiSeparatedSpace (Spec R))
-  have : QuasiCompact (B.inclusion.map (finsetι B F ≫ l)) := quasiCompact_of_compactSpace _
-  have : LocallyQuasiFinite (B.inclusion.map (finsetι B F ≫ l)) := by
+    inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec R))
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map (finsetι B F ≫ l)) := AlgebraicGeometry.quasiCompact_of_compactSpace _
+  have : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (finsetι B F ≫ l)) := by
     rw [Functor.map_comp]
     infer_instance
-  have : IsLocallyArtinian (B.inclusion.obj (B.obj _ hK)) :=
-    inferInstanceAs (IsLocallyArtinian (Spec R))
-  exact IsFinite.of_locallyQuasiFinite _
+  have : AlgebraicGeometry.IsLocallyArtinian (B.inclusion.obj (B.obj _ hK)) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyArtinian (AlgebraicGeometry.Spec R))
+  exact AlgebraicGeometry.IsFinite.of_locallyQuasiFinite _
 
 /-- Proper base change: if `R^q f'_* J = 0` for a proper `f'` and a torsion sheaf `J`, then
 `R^q f₁_* (a⁻¹ J) = 0` for the base change `f₁` of `f'` along `b`. -/
 private theorem isZero_rightDerived_etalePushforward_abPullback_obj {X Y X₁ Y₁ : B.Scheme}
     (a : X₁ ⟶ X) (f₁ : X₁ ⟶ Y₁) (f : X ⟶ Y) (b : Y₁ ⟶ Y) (sq : IsPullback a f₁ f b)
-    [IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)]
     (J : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hJ : Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B X.obj X.property) J)
     (q : ℕ) (h : IsZero (((etalePushforward.{u, u + 1} B f).rightDerived q).obj J)) :
@@ -179,31 +181,31 @@ include w in
 `a : X'_W = W ×_T X' ⟶ X'`, the morphism `a ≫ k` is finite and
 `R^q f_*((a ≫ k)_! (a⁻¹ J)) = R^q f_*((a ≫ k)_* (a⁻¹ J)) = (b ≫ l)_* R^q f'_{W,*}(a⁻¹ J) = 0`. -/
 theorem isZero_rightDerived_etalePushforward_properSupportFunctor_stage
-    [IsProper (B.inclusion.map f)] [IsProper (B.inclusion.map f')]
-    [LocallyQuasiFinite (B.inclusion.map k)] [LocallyOfFiniteType (B.inclusion.map k)]
-    {W P : B.Scheme} (b : W ⟶ T) [IsOpenImmersion (B.inclusion.map b)]
-    [IsFinite (B.inclusion.map (b ≫ l))] (a : P ⟶ X') (f₁ : P ⟶ W)
-    (sq : IsPullback a f₁ f' b) [LocallyOfFiniteType (B.inclusion.map (a ≫ k))]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    {W P : B.Scheme} (b : W ⟶ T) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map b)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map (b ≫ l))] (a : P ⟶ X') (f₁ : P ⟶ W)
+    (sq : IsPullback a f₁ f' b) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (a ≫ k))]
     (J : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{u + 1})
     (hJ : Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B X'.obj X'.property) J)
     (hJ' : ∀ q : ℕ, 0 < q → IsZero (((etalePushforward.{u, u + 1} B f').rightDerived q).obj J))
     (q : ℕ) (hq : 0 < q) :
     IsZero (((etalePushforward.{u, u + 1} B f).rightDerived q).obj
       ((properSupportFunctor.{u, u + 1} B (a ≫ k)).obj ((abPullback.{u, 0} B a).obj J))) := by
-  have : IsOpenImmersion (B.inclusion.map a) :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) (sq.flip.map B.inclusion) inferInstance
-  have : LocallyQuasiFinite (B.inclusion.map (a ≫ k)) := by
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map a) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) (sq.flip.map B.inclusion) inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (a ≫ k)) := by
     rw [Functor.map_comp]
     infer_instance
   have h1 : (a ≫ k) ≫ f = f₁ ≫ (b ≫ l) := by
     rw [Category.assoc, w, ← Category.assoc, sq.w, Category.assoc]
-  have : IsProper (B.inclusion.map f₁) := isProper_of_isPullback B a f₁ f' b sq
-  have : IsProper (B.inclusion.map (a ≫ k)) := by
-    have : IsProper (B.inclusion.map (a ≫ k) ≫ B.inclusion.map f) := by
+  have : AlgebraicGeometry.IsProper (B.inclusion.map f₁) := isProper_of_isPullback B a f₁ f' b sq
+  have : AlgebraicGeometry.IsProper (B.inclusion.map (a ≫ k)) := by
+    have : AlgebraicGeometry.IsProper (B.inclusion.map (a ≫ k) ≫ B.inclusion.map f) := by
       rw [← Functor.map_comp, h1, Functor.map_comp]
       infer_instance
-    exact IsProper.of_comp _ (B.inclusion.map f)
-  have : IsFinite (B.inclusion.map (a ≫ k)) := IsFinite.of_isProper_of_locallyQuasiFinite _
+    exact AlgebraicGeometry.IsProper.of_comp _ (B.inclusion.map f)
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map (a ≫ k)) := AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite _
   let M := (abPullback.{u, 0} B a).obj J
   have hM : IsZero (((etalePushforward.{u, u + 1} B f₁).rightDerived q).obj M) :=
     isZero_rightDerived_etalePushforward_abPullback_obj B a f₁ f' b sq J hJ q (hJ' q hq)
@@ -225,10 +227,10 @@ preimages `X'_W` of the finite subsets `W` of `T`, over which `k` is finite; so 
 filtered colimit of the `(k_W)_* (J|_{X'_W})` ([Stacks, Tag 0F54], [Stacks, Tag 0F51]), and
 `R^q f_*((k_W)_* J_W) = (l_W)_* R^q f'_{W,*} J_W` vanishes by proper base change. -/
 theorem isZero_rightDerived_etalePushforward_fShriekFunctor_of_field
-    [IsProper (B.inclusion.map f)] [IsProper (B.inclusion.map f')]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
     (J : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{u + 1})
     (hJ : Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B X'.obj X'.property) J)
     (hJ' : ∀ q : ℕ, 0 < q → IsZero (((etalePushforward.{u, u + 1} B f').rightDerived q).obj J))
@@ -241,30 +243,30 @@ theorem isZero_rightDerived_etalePushforward_fShriekFunctor_of_field
   let j : U ⟶ (Functor.const ι).obj X' :=
     Functor.whiskerLeft (finsetOverFunctor B ⋙ Over.pullback f') (Over.forgetCocone X').ι
   have hj : ∀ F, j.app F = pullback.snd (finsetι B F) f' := fun _ => rfl
-  have hopen : ∀ F, IsOpenImmersion (B.inclusion.map (j.app F)) := fun F => by
+  have hopen : ∀ F, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j.app F)) := fun F => by
     rw [hj]
     have sq := (IsPullback.of_hasPullback (finsetι B F) f').map B.inclusion
-    exact MorphismProperty.of_isPullback (P := @IsOpenImmersion) sq inferInstance
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) sq inferInstance
   have hcover : ∀ x : X'.obj, ∃ F, x ∈ Set.range (B.inclusion.map (j.app F)).base := by
     intro x
     refine ⟨{ULift.up ((B.inclusion.map f').base x)}, ?_⟩
     rw [hj]
     let y : (finsetOpens B ({ULift.up ((B.inclusion.map f').base x)} : ι)).toScheme :=
       ⟨(B.inclusion.map f').base x, Finset.mem_singleton_self _⟩
-    obtain ⟨z, -, hz⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨z, -, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := B.inclusion.map (finsetι B _)) (g := B.inclusion.map f') y x rfl
     refine ⟨(PreservesPullback.iso B.inclusion (finsetι B _) f').inv.base z, ?_⟩
     have e := congrArg (fun g => g z) (PreservesPullback.iso_inv_snd B.inclusion (finsetι B _) f')
-    simp only [Scheme.Hom.comp_apply] at e
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at e
     exact e.trans hz
   obtain ⟨D, c, hpt, hD, ⟨hc⟩⟩ :=
     properSupportFunctor_isColimit_openCover.{u, u + 1} B k U j hopen hcover
   let RD := (etalePushforward.{u, u + 1} B f).rightDerived q
   have : IsFiltered ι := inferInstance
-  have : UniversallyClosed (B.inclusion.map f) := IsProper.toUniversallyClosed
-  have : QuasiCompact (B.inclusion.map f) := instQuasiCompactOfUniversallyClosed _
-  have : IsSeparated (B.inclusion.map f) := IsProper.toIsSeparated
-  have : QuasiSeparated (B.inclusion.map f) := IsSeparated.instQuasiSeparated _
+  have : AlgebraicGeometry.UniversallyClosed (B.inclusion.map f) := AlgebraicGeometry.IsProper.toUniversallyClosed
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map f) := AlgebraicGeometry.instQuasiCompactOfUniversallyClosed _
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map f) := AlgebraicGeometry.IsProper.toIsSeparated
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map f) := AlgebraicGeometry.IsSeparated.instQuasiSeparated _
   have := preservesColimitsOfShape_rightDerived_etalePushforward B f q ι
   have hz : ∀ F : ι, IsZero ((D ⋙ ((evaluation _ _).obj J) ⋙ RD).obj F) := by
     intro F
@@ -304,11 +306,11 @@ change of `k_!` ([Stacks, Tag 0F55]) identify the inverse image of `R^q f_* (k_!
 `AlgebraicGeometry.SmallEtale.isZero_rightDerived_etalePushforward_fShriekFunctor_of_field`; its
 hypothesis `R^q f'_{y,*} J_y = 0` is again proper base change. -/
 theorem isZero_rightDerived_etalePushforward_fShriekFunctor_of_square
-    [IsProper (B.inclusion.map f)] [IsProper (B.inclusion.map f')]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     (J : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{u + 1})
     (hJ : Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B X'.obj X'.property) J)
     (hJ' : ∀ q : ℕ, 0 < q → IsZero (((etalePushforward.{u, u + 1} B f').rightDerived q).obj J))
@@ -328,14 +330,14 @@ theorem isZero_rightDerived_etalePushforward_fShriekFunctor_of_square
   have sqY : IsPullback (pullback.fst l b) ly l b := IsPullback.of_hasPullback l b
   have hc : (p ≫ f') ≫ l = (ky ≫ fy) ≫ b := by
     rw [Category.assoc, ← w, ← Category.assoc, sqK.w, Category.assoc, sqX.w, Category.assoc]
-  let f'y : pullback k a ⟶ pullback l b := pullback.lift (p ≫ f') (ky ≫ fy) hc
+  let f'y : Limits.pullback k a ⟶ Limits.pullback l b := pullback.lift (p ≫ f') (ky ≫ fy) hc
   have wy : ky ≫ fy = f'y ≫ ly := (pullback.lift_snd _ _ _).symm
   have sqF : IsPullback p f'y f' (pullback.fst l b) := by
     have H := sqK.paste_vert sqX
     rw [w, wy] at H
     exact IsPullback.of_bot H (pullback.lift_fst _ _ _).symm sqY
-  have : IsProper (B.inclusion.map fy) := isProper_of_isPullback B a fy f b sqX
-  have : IsProper (B.inclusion.map f'y) := isProper_of_isPullback B p f'y f' _ sqF
+  have : AlgebraicGeometry.IsProper (B.inclusion.map fy) := isProper_of_isPullback B a fy f b sqX
+  have : AlgebraicGeometry.IsProper (B.inclusion.map f'y) := isProper_of_isPullback B p f'y f' _ sqF
   have := isSeparated_of_isPullback B p ky k a sqK
   have := locallyQuasiFinite_of_isPullback B p ky k a sqK
   have := locallyOfFiniteType_of_isPullback B p ky k a sqK
@@ -358,3 +360,4 @@ end Square
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

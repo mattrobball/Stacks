@@ -237,27 +237,27 @@ existence for finite sheaves of algebras. -/
 public lemma adicFiniteSystemAlgebraization_of_adicFiniteAlgebraAlgebraization
     [IsNoetherianRing A] [IsAdicComplete I A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (halg : AdicFiniteAlgebraAlgebraization A I f) :
-    AdicFiniteSystemAlgebraization A I f := by
+    (halg : AlgebraicGeometry.AdicFiniteAlgebraAlgebraization A I f) :
+    AlgebraicGeometry.AdicFiniteSystemAlgebraization A I f := by
   intro Z j t hcart hfin hproper
   obtain ⟨W, g, hgfin, hgproper, k, hkcart, hkg⟩ :=
-    exists_finite_algebraization_of_adicFiniteSystem A I f halg Z j t hcart hfin hproper
+    AlgebraicGeometry.exists_finite_algebraization_of_adicFiniteSystem A I f halg Z j t hcart hfin hproper
   exact ⟨W, g, k, hgfin, hgproper, hkcart, hkg⟩
 
 /-- **The rigidity clause of [Stacks, Tag 0A42] in the shape [Stacks, Tag 0899] consumes it.**
 `AlgebraicGeometry.AdicMorphismRigidity` is `AlgebraicGeometry.hom_ext_of_adicBaseChangeMap`,
 which this library proves from the one Prop it names for adic rigidity over a proper base; the
 finite-type and quasi-compactness clauses of `AdicMorphismRigidity` are not even needed. -/
-public lemma adicMorphismRigidity_of_adicRigidity (hrig : AdicRigidity A I) :
-    AdicMorphismRigidity A I := by
+public lemma adicMorphismRigidity_of_adicRigidity (hrig : AlgebraicGeometry.AdicRigidity A I) :
+    AlgebraicGeometry.AdicMorphismRigidity A I := by
   intro P W fP fW hP hW _ _ a ha b hb h
   have := hP
   have := hW
-  exact hom_ext_of_adicBaseChangeMap A I hrig fP fW a b ha hb h
+  exact AlgebraicGeometry.hom_ext_of_adicBaseChangeMap A I hrig fP fW a b ha hb h
 
 /-! ### The three inputs to the sheaf half that this library does not carry -/
 
-variable {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+variable {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
   (i : ∀ n, Xn n ⟶ Xn (n + 1))
 
 /-- **The unwinding of Grothendieck existence along the tower, [Stacks, Tag 088F].** For every
@@ -276,11 +276,11 @@ and H-projectivity gives projectivity by `AlgebraicGeometry.IsProjectiveMorphism
 category that equivalence is stated against with the systems along the tower; see the module
 documentation. -/
 public def AdicTowerModuleAlgebraization [IsNoetherianRing A] : Prop :=
-  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)) (_hfX : IsProjectiveMorphism fX)
+  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)) (_hfX : AlgebraicGeometry.IsProjectiveMorphism fX)
     (k : ∀ n, Xn n ⟶ X)
     (hk : ∀ n, i n ≫ k (n + 1) = k n)
-    (hkcart : ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n)),
-    haveI := isProper_of_isProjectiveMorphism fX _hfX
+    (hkcart : ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n)),
+    haveI := AlgebraicGeometry.isProper_of_isProjectiveMorphism fX _hfX
     letI : ∀ n, IsLocallyNoetherian (Xn n) := fun n =>
       Stacks.AmpleFormalSystemLineBundle.isLocallyNoetherian_of_isPullback A I fX q k hkcart n
     (restriction i k hk).IsEquivalence
@@ -296,16 +296,16 @@ tower the theorem is given, only about the canonical one, and
 `AdicTowerModuleAlgebraization` from it. -/
 public def AdicCanonicalTowerModuleAlgebraization (A : Type u) [CommRing A] [IsNoetherianRing A]
     (I : Ideal A) : Prop :=
-  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)) (hfX : IsProjectiveMorphism fX),
-    haveI := isProper_of_isProjectiveMorphism fX hfX
-    letI : ∀ n : ℕ, IsLocallyNoetherian (adicBaseChange A I fX n) := fun n =>
+  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)) (hfX : AlgebraicGeometry.IsProjectiveMorphism fX),
+    haveI := AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX
+    letI : ∀ n : ℕ, IsLocallyNoetherian (AlgebraicGeometry.adicBaseChange A I fX n) := fun n =>
       Stacks.AmpleFormalSystemLineBundle.isLocallyNoetherian_of_isPullback A I fX
-        (fun m => pullback.snd fX (adicThickeningι A I m))
-        (fun m => pullback.fst fX (adicThickeningι A I m))
-        (fun m => IsPullback.of_hasPullback fX (adicThickeningι A I m)) n
-    (restriction (adicBaseChangeSucc A I fX)
-      (fun n => pullback.fst fX (adicThickeningι A I n))
-      (adicBaseChangeSucc_fst A I fX)).IsEquivalence
+        (fun m => pullback.snd fX (AlgebraicGeometry.adicThickeningι A I m))
+        (fun m => pullback.fst fX (AlgebraicGeometry.adicThickeningι A I m))
+        (fun m => IsPullback.of_hasPullback fX (AlgebraicGeometry.adicThickeningι A I m)) n
+    (restriction (AlgebraicGeometry.adicBaseChangeSucc A I fX)
+      (fun n => pullback.fst fX (AlgebraicGeometry.adicThickeningι A I n))
+      (AlgebraicGeometry.adicBaseChangeSucc_fst A I fX)).IsEquivalence
 
 /-- **`hequiv` reduces to the canonical tower.** The tower of [Stacks, Tag 089A] is cartesian
 over the thickenings, so the universal property of the fibre product gives isomorphisms
@@ -313,39 +313,39 @@ over the thickenings, so the universal property of the fibre product gives isomo
 `Stacks.AmpleFormalSystemTowerComparison.isEquivalence_restriction` then transports the
 equivalence from the canonical tower to the given one. -/
 public lemma adicTowerModuleAlgebraization_of_canonicalTower [IsNoetherianRing A]
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (hcanon : AdicCanonicalTowerModuleAlgebraization A I) :
     AdicTowerModuleAlgebraization A I q i := by
   intro X fX hfX k hk hkcart
-  have := isProper_of_isProjectiveMorphism fX hfX
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX
   let : ∀ n : ℕ, IsLocallyNoetherian (Xn n) := fun n =>
     Stacks.AmpleFormalSystemLineBundle.isLocallyNoetherian_of_isPullback A I fX q k hkcart n
-  let : ∀ n : ℕ, IsLocallyNoetherian (adicBaseChange A I fX n) := fun n =>
+  let : ∀ n : ℕ, IsLocallyNoetherian (AlgebraicGeometry.adicBaseChange A I fX n) := fun n =>
     Stacks.AmpleFormalSystemLineBundle.isLocallyNoetherian_of_isPullback A I fX
-      (fun m => pullback.snd fX (adicThickeningι A I m))
-      (fun m => pullback.fst fX (adicThickeningι A I m))
-      (fun m => IsPullback.of_hasPullback fX (adicThickeningι A I m)) n
+      (fun m => pullback.snd fX (AlgebraicGeometry.adicThickeningι A I m))
+      (fun m => pullback.fst fX (AlgebraicGeometry.adicThickeningι A I m))
+      (fun m => IsPullback.of_hasPullback fX (AlgebraicGeometry.adicThickeningι A I m)) n
   have hc : ∀ n : ℕ, i n ≫ (hkcart (n + 1)).isoPullback.hom =
-      (hkcart n).isoPullback.hom ≫ adicBaseChangeSucc A I fX n := fun n => by
+      (hkcart n).isoPullback.hom ≫ AlgebraicGeometry.adicBaseChangeSucc A I fX n := fun n => by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, (hkcart (n + 1)).isoPullback_hom_fst, Category.assoc,
-        adicBaseChangeSucc_fst, (hkcart n).isoPullback_hom_fst, hk n]
+        AlgebraicGeometry.adicBaseChangeSucc_fst, (hkcart n).isoPullback_hom_fst, hk n]
     · rw [Category.assoc, (hkcart (n + 1)).isoPullback_hom_snd, Category.assoc,
-        (isPullback_adicBaseChangeSucc A I fX n).w, ← Category.assoc,
+        (AlgebraicGeometry.isPullback_adicBaseChangeSucc A I fX n).w, ← Category.assoc,
         (hkcart n).isoPullback_hom_snd, (hcart n).w]
   exact Stacks.AmpleFormalSystemTowerComparison.isEquivalence_restriction i
-    (adicBaseChangeSucc A I fX) (fun n => (hkcart n).isoPullback.hom) k
-    (fun n => pullback.fst fX (adicThickeningι A I n)) hc hk
-    (adicBaseChangeSucc_fst A I fX) (fun n => (hkcart n).isoPullback_hom_fst)
+    (AlgebraicGeometry.adicBaseChangeSucc A I fX) (fun n => (hkcart n).isoPullback.hom) k
+    (fun n => pullback.fst fX (AlgebraicGeometry.adicThickeningι A I n)) hc hk
+    (AlgebraicGeometry.adicBaseChangeSucc_fst A I fX) (fun n => (hkcart n).isoPullback_hom_fst)
     (fun n => inferInstance) (hcanon fX hfX)
 
 /-- **A coherent module on an algebraization of the tower whose restrictions are all invertible
 is invertible.** This is a statement about an H-projective `fX : X ⟶ Spec A` carrying a cartesian
 family `kₙ` and nothing else; the system `(ℒₙ, φₙ)` does not enter it. -/
 public def AdicTowerInvertibility : Prop :=
-  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)), IsProjectiveMorphism fX → ∀ k : ∀ n, Xn n ⟶ X,
-    (∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n)) →
-    ∀ M : X.Modules, _root_.SheafOfModules.IsCoherent.{u} M →
+  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjectiveMorphism fX → ∀ k : ∀ n, Xn n ⟶ X,
+    (∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n)) →
+    ∀ M : X.Modules, Root.SheafOfModules.IsCoherent.{u} M →
       (∀ n, IsInvertibleModule (Xn n) ((Scheme.Modules.pullback (k n)).obj M)) →
       IsInvertibleModule X M
 
@@ -355,8 +355,8 @@ member is ample is ample.** Again a statement about `fX` and the family `kₙ` a
 ampleness of a positive tensor power, which is the form the source's projective embedding
 delivers. `fX` is H-projective here, again because that is what the geometric half delivers. -/
 public def AdicTowerAmpleness : Prop :=
-  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)), IsProjectiveMorphism fX → ∀ k : ∀ n, Xn n ⟶ X,
-    (∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n)) →
+  ∀ {X : Scheme.{u}} (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjectiveMorphism fX → ∀ k : ∀ n, Xn n ⟶ X,
+    (∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n)) →
     ∀ (M : X.Modules) (hM : IsInvertibleModule X M),
       @IsAmple (Xn 0) ((Scheme.Modules.pullback (k 0)).obj M)
         (Stacks.AmpleFormalSystemLineBundle.isInvertibleModule_pullback (k 0) M hM) →
@@ -394,7 +394,7 @@ immersions `Sₙ ⟶ Sₙ₊₁` (`Stacks.AdicTower.isClosedImmersion_transition
 transition map of the tower is that restriction map followed by the bijection induced by
 `powTransitionIso`. -/
 public lemma surjective_transitionSections_of_isZero_h1
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n)) (d n : ℕ)
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n)) (d n : ℕ)
     (hvan : IsZero (((AlgebraicGeometry.moduleGlobalSections (Xn (n + 1))).rightDerived 1).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((Xn (n + 1)).toRingedSpace).presheaf, ((Xn (n + 1)).toRingedSpace).IsSheaf⟩).obj
@@ -463,8 +463,8 @@ Where each of the five stands:
 The module documentation gives the file:line of every result named here. -/
 public theorem exists_isProper_isAmple_of_isAmple [IsNoetherianRing A]
     (hcomplete : IsAdicComplete I A)
-    (halg : ∀ {P : Scheme.{u}} (fP : P ⟶ Spec (.of A)), AdicFiniteAlgebraAlgebraization A I fP)
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (halg : ∀ {P : Scheme.{u}} (fP : P ⟶ Spec (.of A)), AlgebraicGeometry.AdicFiniteAlgebraAlgebraization A I fP)
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (hproper : IsProper (q 0))
     (hample : letI := hL 0; IsAmple (Xn 0) (L 0))
     (hvan : ∀ d₁ : ℕ, ∃ d : ℕ, d₁ ≤ d ∧ ∀ n : ℕ,
@@ -479,7 +479,7 @@ public theorem exists_isProper_isAmple_of_isAmple [IsNoetherianRing A]
     ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProper fX ∧
       ∃ (M : X.Modules) (hM : IsInvertibleModule X M), @IsAmple X M hM ∧
         ∃ (k : ∀ n, Xn n ⟶ X) (hk : ∀ n, i n ≫ k (n + 1) = k n),
-          (∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n)) ∧
+          (∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n)) ∧
           ∃ e : ∀ n, L n ≅ (Scheme.Modules.pullback (k n)).obj M,
             ∀ n, (φ n).hom ≫ (e n).hom =
               (Scheme.Modules.pullback (i n)).map (e (n + 1)).hom ≫
@@ -497,12 +497,12 @@ public theorem exists_isProper_isAmple_of_isAmple [IsNoetherianRing A]
         obtain ⟨d, hdd, hv⟩ := hvan d₁
         exact ⟨d, hdd, powTransitionIso i L hL φ d, fun n =>
           surjective_transitionSections_of_isZero_h1 A I q i L hL φ hcart d n (hv n)⟩)
-  have := isProper_of_isProjectiveMorphism fX hfX
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX
   obtain ⟨M, hM, hMample, e, hcomp⟩ :=
     Stacks.AmpleFormalSystemLineBundle.exists_isAmple_of_restriction_isEquivalence A I fX q i k hk
       hkcart L hL φ (hequiv fX hfX k hk hkcart) (hinvertible fX hfX k hkcart)
       (hampleX fX hfX k hkcart) hample
-  exact ⟨X, fX, isProper_of_isProjectiveMorphism fX hfX, M, hM, hMample, k, hk, hkcart, e,
+  exact ⟨X, fX, AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX, M, hM, hMample, k, hk, hkcart, e,
     hcomp⟩
 
 end Stacks.AmpleFormalSystemTheorem

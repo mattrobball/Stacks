@@ -73,9 +73,10 @@ globalization of the local step is the appeal to the effectivity of descent, Sta
 * [Stacks Project, Tag 0935](https://stacks.math.columbia.edu/tag/0935)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -94,6 +95,7 @@ private theorem CategoryTheory.Limits.isIso_of_isColimit_cofan {A : Type u₁} [
         IsIso.inv_hom_id_assoc]
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section SectionsAt
 
@@ -103,12 +105,12 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 This is the functor Stacks 0935 is about. -/
 private noncomputable abbrev sectionsAt (R : Sheaf J RingCat.{u}) (T : C) :
     SheafOfModules.{u} R ⥤ AddCommGrpCat.{u} :=
-  toSheaf.{u} R ⋙ (sheafSections J AddCommGrpCat.{u}).obj (op T)
+  _root_.SheafOfModules.toSheaf.{u} R ⋙ (sheafSections J AddCommGrpCat.{u}).obj (op T)
 
 /-- Global sections at a terminal object are natural in the sheaf of modules. -/
 private theorem sectionsEquivOfTerminal_sectionsMap {R : Sheaf J RingCat.{u}}
     {M N : SheafOfModules.{u} R} {T : C} (hT : IsTerminal T) (f : M ⟶ N) (s : M.sections) :
-    Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal N hT (sectionsMap f s)
+    Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal N hT (_root_.SheafOfModules.sectionsMap f s)
       = (sectionsAt R T).map f
         (Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal M hT s) := rfl
 
@@ -117,15 +119,15 @@ on sections at a terminal object. -/
 private theorem bijective_sectionsMap_of_bijective_map {R : Sheaf J RingCat.{u}}
     {M N : SheafOfModules.{u} R} {T : C} (hT : IsTerminal T) (f : M ⟶ N)
     (hf : Function.Bijective ((sectionsAt R T).map f)) :
-    Function.Bijective (sectionsMap f) := by
+    Function.Bijective (_root_.SheafOfModules.sectionsMap f) := by
   have h : ⇑(Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal N hT) ∘
-        (sectionsMap f)
+        (_root_.SheafOfModules.sectionsMap f)
       = ⇑((sectionsAt R T).map f) ∘
         ⇑(Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal M hT) :=
     funext fun s => sectionsEquivOfTerminal_sectionsMap hT f s
   have h2 : Function.Bijective
       (⇑(Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal N hT) ∘
-        (sectionsMap f)) := by
+        (_root_.SheafOfModules.sectionsMap f)) := by
     rw [h]
     exact hf.comp
       (Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal M hT).bijective
@@ -137,16 +139,16 @@ private noncomputable def isColimitCofanMapFree {R : Sheaf J RingCat.{u}}
     (E : SheafOfModules.{u} R ⥤ AddCommGrpCat.{u}) (I : Type u)
     [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [PreservesColimitsOfShape (Discrete I) E] :
-    IsColimit (Cofan.mk (E.obj (free (R := R) I)) fun i => E.map (ιFree i)) :=
-  (Cofan.isColimitMapCoconeEquiv E _ (freeCofan I)) (isColimitOfPreserves E (isColimitFreeCofan I))
+    IsColimit (Cofan.mk (E.obj (_root_.SheafOfModules.free (R := R) I)) fun i => E.map (_root_.SheafOfModules.ιFree i)) :=
+  (Cofan.isColimitMapCoconeEquiv E _ (_root_.SheafOfModules.freeCofan I)) (isColimitOfPreserves E (_root_.SheafOfModules.isColimitFreeCofan I))
 
 /-- An isomorphism of sheaves of modules is bijective on global sections. -/
 private theorem bijective_sectionsMap_of_isIso {R : Sheaf J RingCat.{u}}
     {M N : SheafOfModules.{u} R} (u : M ⟶ N) (hu : IsIso u) :
-    Function.Bijective (sectionsMap u) :=
+    Function.Bijective (_root_.SheafOfModules.sectionsMap u) :=
   let := hu
-  ⟨Function.LeftInverse.injective (g := sectionsMap (inv u)) fun s => by
-      rw [← sectionsMap_comp, IsIso.hom_inv_id, sectionsMap_id],
+  ⟨Function.LeftInverse.injective (g := _root_.SheafOfModules.sectionsMap (inv u)) fun s => by
+      rw [← _root_.SheafOfModules.sectionsMap_comp, IsIso.hom_inv_id, _root_.SheafOfModules.sectionsMap_id],
     surjective_sectionsMap_of_isIso u hu⟩
 
 end SectionsAt
@@ -169,16 +171,16 @@ pullback of `free I` with `free I` gives a morphism `free I ⟶ (pushforward φ)
 which carries the `i`-th inclusion of `free I` to the comparison of structure sheaves followed
 by the pushforward of the `i`-th inclusion. -/
 public theorem ιFree_comp_unit_app_free_comp (I : Type u) (i : I) :
-    ιFree i ≫ (pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I) ≫
-        (pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom
-      = unitToPushforwardObjUnit φ ≫ (pushforward.{u} φ).map (ιFree i) := by
-  have hnat := (pullbackPushforwardAdjunction.{u} φ).unit.naturality
-    (ιFree (R := S) (I := I) i)
+    _root_.SheafOfModules.ιFree i ≫ (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I) ≫
+        (_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom
+      = _root_.SheafOfModules.unitToPushforwardObjUnit φ ≫ (_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.ιFree i) := by
+  have hnat := (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.naturality
+    (_root_.SheafOfModules.ιFree (R := S) (I := I) i)
   simp only [Functor.id_map, Functor.comp_map] at hnat
   rw [← Category.assoc, hnat, Category.assoc, ← Functor.map_comp,
-    pullback_map_ιFree_comp_pullbackObjFreeIso_hom φ i, Functor.map_comp, ← Category.assoc]
+    _root_.SheafOfModules.pullback_map_ιFree_comp_pullbackObjFreeIso_hom φ i, Functor.map_comp, ← Category.assoc]
   congr 1
-  rw [← pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit φ,
+  rw [← _root_.SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit φ,
     Adjunction.homEquiv_unit]
 
 /-- **Stacks 0935, applied to the unit at a free module.**  At a terminal object `T` of the
@@ -191,30 +193,30 @@ Both sides are cofans of `I` copies of the sections of the structure sheaf at `T
 Stacks 0935, and the morphism between them is a morphism of cofans by
 `SheafOfModules.ιFree_comp_unit_app_free_comp`. -/
 private theorem isIso_sectionsAt_map_unit_app_free_comp (T : C)
-    (hTqc : J.IsQuasiCompactObject T) (hFT : K.IsQuasiCompactObject (F.obj T))
+    (hTqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J T)) (hFT : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject K (F.obj T)))
     (hφ : IsIso (φ.hom.app (op T))) (I : Type u) :
     IsIso ((sectionsAt S T).map
-      ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I) ≫
-        (pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom)) := by
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I) ≫
+        (_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom)) := by
   have hE : PreservesColimitsOfShape (Discrete I) (sectionsAt S T) :=
     Stacks.Sites.sheafOfModules_sections_preserves_coproducts J S T hTqc I
-  have hG : PreservesColimitsOfShape (Discrete I) (pushforward.{u} φ ⋙ sectionsAt S T) :=
+  have hG : PreservesColimitsOfShape (Discrete I) (_root_.SheafOfModules.pushforward.{u} φ ⋙ sectionsAt S T) :=
     Stacks.Sites.sheafOfModules_sections_preserves_coproducts K R (F.obj T) hFT I
-  have hiso : IsIso ((sectionsAt S T).map (unitToPushforwardObjUnit φ)) := by
+  have hiso : IsIso ((sectionsAt S T).map (_root_.SheafOfModules.unitToPushforwardObjUnit φ)) := by
     rw [ConcreteCategory.isIso_iff_bijective]
     exact ConcreteCategory.bijective_of_isIso (φ.hom.app (op T))
-  have key : ∀ i : I, (sectionsAt S T).map (ιFree (R := S) (I := I) i) ≫
+  have key : ∀ i : I, (sectionsAt S T).map (_root_.SheafOfModules.ιFree (R := S) (I := I) i) ≫
       (sectionsAt S T).map
-        ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I) ≫
-          (pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom)
-      = (sectionsAt S T).map (unitToPushforwardObjUnit φ) ≫
-        (pushforward.{u} φ ⋙ sectionsAt S T).map (ιFree (R := R) (I := I) i) := by
+        ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I) ≫
+          (_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom)
+      = (sectionsAt S T).map (_root_.SheafOfModules.unitToPushforwardObjUnit φ) ≫
+        (_root_.SheafOfModules.pushforward.{u} φ ⋙ sectionsAt S T).map (_root_.SheafOfModules.ιFree (R := R) (I := I) i) := by
     intro i
     rw [← Functor.map_comp, ιFree_comp_unit_app_free_comp φ I i]
     exact (sectionsAt S T).map_comp _ _
-  exact isIso_of_isColimit_cofan (isColimitCofanMapFree (sectionsAt S T) I)
-    (isColimitCofanMapFree (pushforward.{u} φ ⋙ sectionsAt S T) I)
-    ((sectionsAt S T).map (unitToPushforwardObjUnit φ)) _ key
+  exact CategoryTheory.Limits.isIso_of_isColimit_cofan (isColimitCofanMapFree (sectionsAt S T) I)
+    (isColimitCofanMapFree (_root_.SheafOfModules.pushforward.{u} φ ⋙ sectionsAt S T) I)
+    ((sectionsAt S T).map (_root_.SheafOfModules.unitToPushforwardObjUnit φ)) _ key
 
 /-- **The unit of the pullback–pushforward adjunction is an isomorphism on sections at a
 quasi-compact object, at a free module.**  No terminal object is involved: `T` is an arbitrary
@@ -225,39 +227,39 @@ This is the form in which the argument applies at every member of a basis of ope
 which is what makes the conclusion local on the base rather than a statement about global
 sections only. -/
 public theorem isIso_toSheaf_map_unit_app_free_app (T : C)
-    (hTqc : J.IsQuasiCompactObject T) (hFT : K.IsQuasiCompactObject (F.obj T))
+    (hTqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J T)) (hFT : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject K (F.obj T)))
     (hφ : IsIso (φ.hom.app (op T))) (I : Type u) :
-    IsIso ((((toSheaf.{u} S).map
-      ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I))).hom.app (op T))) := by
+    IsIso ((((_root_.SheafOfModules.toSheaf.{u} S).map
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I))).hom.app (op T))) := by
   have hb : IsIso ((sectionsAt S T).map
-      ((pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom)) :=
+      ((_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom)) :=
     Functor.map_isIso _ _
-  have hcomp : IsIso ((((toSheaf.{u} S).map
-      ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I))).hom.app (op T)) ≫
-      (sectionsAt S T).map ((pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom)) := by
+  have hcomp : IsIso ((((_root_.SheafOfModules.toSheaf.{u} S).map
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I))).hom.app (op T)) ≫
+      (sectionsAt S T).map ((_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom)) := by
     have h := isIso_sectionsAt_map_unit_app_free_comp φ T hTqc hFT hφ I
     rw [Functor.map_comp] at h
     exact h
   exact IsIso.of_isIso_comp_right _ ((sectionsAt S T).map
-    ((pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom))
+    ((_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom))
 
 /-- **The unit of the pullback–pushforward adjunction is bijective on global sections at a free
 module.**  The source site is assumed to have a terminal object which is a quasi-compact object
 there and whose image is a quasi-compact object downstairs, and the comparison of structure
 sheaves is assumed to be an isomorphism at that object. -/
 public theorem bijective_sectionsMap_unit_free (T : C) (hT : IsTerminal T)
-    (hTqc : J.IsQuasiCompactObject T) (hFT : K.IsQuasiCompactObject (F.obj T))
+    (hTqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J T)) (hFT : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject K (F.obj T)))
     (hφ : IsIso (φ.hom.app (op T))) (I : Type u) :
-    Function.Bijective (sectionsMap
-      ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I))) := by
-  have h : Function.Bijective (sectionsMap
-      ((pullbackPushforwardAdjunction.{u} φ).unit.app (free (R := S) I) ≫
-        (pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom)) := by
+    Function.Bijective (_root_.SheafOfModules.sectionsMap
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I))) := by
+  have h : Function.Bijective (_root_.SheafOfModules.sectionsMap
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app (_root_.SheafOfModules.free (R := S) I) ≫
+        (_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom)) := by
     have := isIso_sectionsAt_map_unit_app_free_comp φ T hTqc hFT hφ I
     exact bijective_sectionsMap_of_bijective_map hT _
       (ConcreteCategory.bijective_of_isIso _)
-  have hmap : Function.Bijective (sectionsMap
-      ((pushforward.{u} φ).map (pullbackObjFreeIso φ I).hom)) :=
+  have hmap : Function.Bijective (_root_.SheafOfModules.sectionsMap
+      ((_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.pullbackObjFreeIso φ I).hom)) :=
     bijective_sectionsMap_of_isIso _ (Functor.map_isIso _ _)
   exact (hmap.of_comp_iff' _).mp h
 
@@ -266,8 +268,9 @@ end Unit
 end SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of structure sheaves along the inclusion of the small Zariski site of `S` is
 an isomorphism at every open of `S`: over `U` it is the identification of the sections of `𝒪_S`
@@ -280,16 +283,16 @@ public theorem isIso_structureMap_hom_app (U : (S.Opens)ᵒᵖ) :
 /-- The top open of a quasi-compact `S`, as an object of the big fppf site of `S`, is a
 quasi-compact object of that site. -/
 public theorem isQuasiCompactObject_opensToBig_top (hcomp : CompactSpace S) :
-    (topology B S hS).IsQuasiCompactObject ((opensToBig B S hS).obj ⊤) := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (topology B S hS) ((opensToBig B S hS).obj ⊤)) := by
   have := hcomp
   exact isQuasiCompactObject_of_compactSpace B S hS _
     (isCompact_iff_compactSpace.mp (by simpa using isCompact_univ (X := ↥S)))
 
 /-- The top open of a quasi-compact scheme is a quasi-compact object of its small Zariski
 site. -/
-public theorem _root_.AlgebraicGeometry.Scheme.isQuasiCompactObject_top (X : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.isQuasiCompactObject_top (X : AlgebraicGeometry.Scheme.{u})
     (hcomp : CompactSpace X) :
-    (Opens.grothendieckTopology ↥X).IsQuasiCompactObject (⊤ : X.Opens) := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology ↥X) (⊤ : X.Opens)) := by
   have := hcomp
   exact Stacks.SheafOfModules.isQuasiCompactObject_of_isCompact (X := TopCat.of ↥X) ⊤
     (by simpa using isCompact_univ (X := ↥X))
@@ -336,3 +339,4 @@ public theorem exists_isQuasicoherent_iso_associatedModule_of_cokernelFree_of_co
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

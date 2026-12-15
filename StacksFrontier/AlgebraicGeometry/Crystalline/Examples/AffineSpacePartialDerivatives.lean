@@ -46,6 +46,7 @@ type as the quotient by the `P`-submodule `p^n P` appearing in `AdicCompletion`.
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Crystalline
@@ -190,3 +191,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

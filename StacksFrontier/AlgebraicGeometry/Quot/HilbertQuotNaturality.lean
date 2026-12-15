@@ -75,18 +75,20 @@ unfolds the heavy definitions.
 * [Stacks Project, Tag 0D00](https://stacks.math.columbia.edu/tag/0D00)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The morphism of test schemes -/
 
@@ -252,7 +254,7 @@ theorem quotientPullback_subobject_definingIdealSheaf :
   have := preservesFiniteColimits_spaceModulePullback (baseChangeMap f h)
   have := mono_definingIdealArrow f hf T Zd
   let e := Subobject.underlyingIso (definingIdealArrow f hf T Zd)
-  refine Functor.conjSubobject_eq_mk_of_epi
+  refine CategoryTheory.Functor.conjSubobject_eq_mk_of_epi
     (modulePullbackTriangle B S hS (baseChangeMap_comp_projection f h))
     (M := SheafOfModules.unit (structureRingSheaf B S hS X))
     (definingIdealSubobject f hf T Zd)
@@ -300,3 +302,4 @@ theorem quotientPullback_hilbertFamilySubobject {T T' : SchemesOverPresheaf B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

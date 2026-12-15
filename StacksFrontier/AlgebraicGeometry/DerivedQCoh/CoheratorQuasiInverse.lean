@@ -98,7 +98,7 @@ cochain-complex level, matching [Stacks, Tag 08D8] in
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -134,18 +134,18 @@ instance modulesPushforward_additive {X Y : Scheme.{u}} (f : X ⟶ Y) :
 def modulesCoherator (X : Scheme.{u}) :
     SheafOfModules.{u} X.ringCatSheaf ⥤
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
-  coherator X
+  AlgebraicGeometry.coherator X
 
 /-- `Stacks.DerivedQCoh.modulesCoherator` is additive, being a right adjoint of an additive
 functor. -/
 instance modulesCoherator_additive (X : Scheme.{u}) : (modulesCoherator X).Additive :=
-  inferInstanceAs ((coherator X).Additive)
+  inferInstanceAs ((AlgebraicGeometry.coherator X).Additive)
 
 /-- **The coherator adjunction** of [Stacks, Tag 077P] in the `SheafOfModules` spelling: the
 inclusion of the quasi-coherent modules is left adjoint to the coherator. -/
 def modulesCoheratorAdjunction (X : Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⊣ modulesCoherator X :=
-  coheratorAdjunction X
+  AlgebraicGeometry.coheratorAdjunction X
 
 /-! ### The induced functor of chosen derived categories at the standard localization -/
 
@@ -257,7 +257,7 @@ def AffineOpenPushforwardCompatible (X : Scheme.{u})
         (Φ : DerivedCategory
             (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).FullSubcategory ⥤
           DerivedCategory (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
-        (ηΦ : (quasicoherentPushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (ηΦ : (AlgebraicGeometry.quasicoherentPushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q
               (C := (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) ⟶
           DerivedCategory.Q

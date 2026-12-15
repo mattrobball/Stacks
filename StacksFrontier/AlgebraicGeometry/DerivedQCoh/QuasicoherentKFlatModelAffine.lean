@@ -72,27 +72,30 @@ Stacks project does not state as a result of its own.
 * [Stacks Project, Tag 08I9](https://stacks.math.columbia.edu/tag/08I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction along an isomorphism of schemes and its inverse -/
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **Restricting along the inverse of an isomorphism of schemes and then along the isomorphism
 is the identity.**  The three steps are the compatibility of restriction with composition, with
 equal morphisms and with the identity; no coherence obligation of an equivalence is needed, and
 only this one composite is used below. -/
-def restrictFunctorIsoSpecCancel {X Y : Scheme.{u}} (e : X ≅ Y) :
-    restrictFunctor e.inv ⋙ restrictFunctor e.hom ≅ 𝟭 X.Modules :=
-  (restrictFunctorComp e.hom e.inv).symm ≪≫ restrictFunctorCongr e.hom_inv_id ≪≫
-    restrictFunctorId
+def restrictFunctorIsoSpecCancel {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom ≅ 𝟭 X.Modules :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.hom e.inv).symm ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr e.hom_inv_id ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorId
 
 end Scheme.Modules
 
@@ -111,7 +114,7 @@ all of whose terms are quasi-coherent.
 
 This is `AlgebraicGeometry.StandardModel.exists_kFlat_isQuasicoherent_model`, which is available
 over a spectrum only, transported along `AlgebraicGeometry.Scheme.isoSpec`. -/
-theorem exists_kFlat_isQuasicoherent_model_of_isAffine (U : Scheme.{u}) [IsAffine U]
+theorem exists_kFlat_isQuasicoherent_model_of_isAffine (U : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine U]
     (K : DerivedCategory U.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor U.Modules n).obj K).IsQuasicoherent) :
     ∃ C : CochainComplex U.Modules ℤ,
@@ -120,7 +123,7 @@ theorem exists_kFlat_isQuasicoherent_model_of_isAffine (U : Scheme.{u}) [IsAffin
       Nonempty (DerivedCategory.Q.obj C ≅ K) := by
   obtain ⟨C, hCq, -, hCk, ⟨eC⟩⟩ :=
     AlgebraicGeometry.StandardModel.exists_kFlat_isQuasicoherent_model Γ(U, ⊤)
-      ((Scheme.Modules.restrictFunctor U.isoSpec.inv).mapDerivedCategory.obj K)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.isoSpec.inv).mapDerivedCategory.obj K)
       (fun n => isQuasicoherent_homology_restrictFunctor_mapDerivedCategory U.isoSpec.inv hK n)
   refine ⟨((modulePullback U.isoSpec.hom.toLRSHom.toShHom).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj C, fun n => ?_, ?_, ⟨?_⟩⟩
@@ -130,16 +133,17 @@ theorem exists_kFlat_isQuasicoherent_model_of_isAffine (U : Scheme.{u}) [IsAffin
   · exact Stacks.SheafOfModules.KFlatPullback.kFlat_pullback_unconditional
       U.isoSpec.hom.toLRSHom.toShHom C hCk
   · refine DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
-        (Scheme.Modules.restrictFunctorIsoPullback U.isoSpec.hom)
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.isoSpec.hom)
         (ComplexShape.up ℤ)).app C).symm ≪≫
-      ((Scheme.Modules.restrictFunctor U.isoSpec.hom).mapDerivedCategoryFactors.app C).symm ≪≫
-      (Scheme.Modules.restrictFunctor U.isoSpec.hom).mapDerivedCategory.mapIso eC ≪≫ ?_
-    exact (Functor.mapDerivedCategoryCompIsoOfCompIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.isoSpec.hom).mapDerivedCategoryFactors.app C).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.isoSpec.hom).mapDerivedCategory.mapIso eC ≪≫ ?_
+    exact (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Scheme.Modules.restrictFunctorIsoSpecCancel U.isoSpec) ≪≫
-      Functor.mapDerivedCategoryId U.Modules).app K
+      CategoryTheory.Functor.mapDerivedCategoryId U.Modules).app K
 
 end
 
 end AlgebraicGeometry
 
 end
+end Stacks

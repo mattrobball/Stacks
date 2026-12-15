@@ -46,17 +46,19 @@ closure, as for the extension by zero of `ùí™_U` along the inclusion of an open
 * [Stacks Project, Tag 04KA](https://stacks.math.columbia.edu/tag/04KA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U X : AlgebraicSpaces B S hS}
 
 /-- **The counit along an open immersion is invertible.**  For an open immersion
@@ -185,3 +187,4 @@ theorem supportOfSheaf_modulePushforward_subset_range_of_isClosed_image (j : U ‚
 end AlgebraicGeometry.Space
 
 end
+end Stacks

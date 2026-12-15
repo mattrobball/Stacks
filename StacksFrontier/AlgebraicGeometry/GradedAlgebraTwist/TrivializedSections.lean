@@ -123,7 +123,7 @@ No affineness of `W` and no quasi-coherence of the pieces is used. The compariso
 trivialization `e`. -/
 public def twistPieceSectionsEquiv (W : S.Opens)
     (e : L.over W ≅ SheafOfModules.unit
-      ((structureSheaf S.sheaf.obj S.ringCatSheaf.property).over W))
+      ((TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property).over W))
     (d : ℤ) :
     Γ(𝒜.piece d, W) ≃ₗ[Γ(S, W)] Γ((twist 𝒜 L).piece d, W) :=
   Stacks.SheafOfModules.TensorGenerator.tensorSectionsEquiv
@@ -137,7 +137,7 @@ local section of `𝒜_d ⊗ ℒ^{⊗ d}` determined by it and by the generator 
 trivialization of `ℒ` induces. -/
 public theorem twistPieceSectionsEquiv_apply (W : S.Opens)
     (e : L.over W ≅ SheafOfModules.unit
-      ((structureSheaf S.sheaf.obj S.ringCatSheaf.property).over W))
+      ((TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property).over W))
     (d : ℤ) (x : Γ(𝒜.piece d, W)) :
     twistPieceSectionsEquiv 𝒜 L W e d x =
       tensorSectionsAt S.sheaf.obj S.ringCatSheaf.property (Opposite.op W) (𝒜.piece d)

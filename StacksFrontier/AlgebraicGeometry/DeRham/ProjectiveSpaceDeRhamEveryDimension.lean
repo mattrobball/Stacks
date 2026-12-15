@@ -115,8 +115,8 @@ vanish, so its de Rham complex is `𝒪` in degree zero. -/
 def projectiveDeRhamCohomologyZeroEquiv :
     ↥(projectiveDeRhamCohomology A 0 ((0 : ℕ) : ℤ)) ≃ₗ[A]
       ↥((ModuleCat.restrictScalars.{u} (coeffScalar A 0)).obj
-        (hypercohomology (projectiveSpace A 0).sheaf
-          (singlePlus (projectiveSpace A 0).sheaf (projectiveForms A 0 0) 0) ((0 : ℕ) : ℤ))) where
+        (hypercohomology (ProjectiveSpaceHodge.projectiveSpace A 0).sheaf
+          (singlePlus (ProjectiveSpaceHodge.projectiveSpace A 0).sheaf (projectiveForms A 0 0) 0) ((0 : ℕ) : ℤ))) where
   __ := Scheme.Hom.deRhamCohomologyEquivFormsZero (projToSpecCoeff A 0)
     (isZero_relativeDifferentialForms_projectiveZero A) 0
   map_smul' a x := by

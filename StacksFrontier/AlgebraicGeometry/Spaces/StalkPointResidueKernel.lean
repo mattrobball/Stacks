@@ -22,16 +22,18 @@ local ring, is contained in the Jacobson radical.
 * [Stacks Project, Tag 0D39](https://stacks.math.columbia.edu/tag/0D39)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (Y : BigFppfOver B S hS)
   [_root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
   (y : (BigFppfOver.toScheme B S hS).obj Y)
@@ -52,24 +54,24 @@ theorem ker_globalSectionsRingHomSite_residueToStalkPointHom_le_jacobson :
     (representedAlgebraicSpace B S hS T) (isTerminalIdEtaleChart B S hS T)
   let eT := RingEquiv.ofBijective _ hbT
   let O := ((BigFppfOver.toScheme B S hS).obj Y).presheaf.stalk y
-  let e : _ ≃+* O := eT.trans (Scheme.ΓSpecIso O).commRingCatIsoToRingEquiv
+  let e : _ ≃+* O := eT.trans (AlgebraicGeometry.Scheme.ΓSpecIso O).commRingCatIsoToRingEquiv
   intro x hx
   have key := globalSectionsChartEval_globalSectionsRingHomSite B S hS
     (representedSpaceMap B S hS (residueToStalkPointHom Y y))
     (residueToStalkPointChartDiagram Y y) x
   rw [RingHom.mem_ker.1 hx] at key
-  have key' : (Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y)).appTop (eT x) = 0 :=
+  have key' : (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y)).appTop (eT x) = 0 :=
     key.symm.trans (map_zero _)
   have hres : ((BigFppfOver.toScheme B S hS).obj Y).residue y (e x) = 0 := by
-    have h₂ := congrArg (fun φ ↦ φ.hom ((Scheme.ΓSpecIso O).hom (eT x)))
-      (Scheme.ΓSpecIso_inv_naturality (((BigFppfOver.toScheme B S hS).obj Y).residue y))
-    have hz : (Scheme.ΓSpecIso O).inv ((Scheme.ΓSpecIso O).hom (eT x)) = eT x :=
+    have h₂ := congrArg (fun φ ↦ φ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso O).hom (eT x)))
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (((BigFppfOver.toScheme B S hS).obj Y).residue y))
+    have hz : (AlgebraicGeometry.Scheme.ΓSpecIso O).inv ((AlgebraicGeometry.Scheme.ΓSpecIso O).hom (eT x)) = eT x :=
       Iso.hom_inv_id_apply _ _
     simp only [CommRingCat.comp_apply] at h₂
-    have h₃ : (Scheme.ΓSpecIso (((BigFppfOver.toScheme B S hS).obj Y).residueField y)).inv
+    have h₃ : (AlgebraicGeometry.Scheme.ΓSpecIso (((BigFppfOver.toScheme B S hS).obj Y).residueField y)).inv
         (((BigFppfOver.toScheme B S hS).obj Y).residue y (e x)) = 0 :=
       h₂.trans ((congrArg _ hz).trans key')
-    simpa using congrArg (Scheme.ΓSpecIso
+    simpa using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso
       (((BigFppfOver.toScheme B S hS).obj Y).residueField y)).hom h₃
   have hm : ∀ z, IsUnit (e x * z + 1) := Ring.mem_jacobson_iff.mp
     ((IsLocalRing.ringJacobson_eq_maximalIdeal O).ge ((IsLocalRing.residue_eq_zero_iff _).1 hres))
@@ -84,3 +86,4 @@ theorem ker_globalSectionsRingHomSite_residueToStalkPointHom_le_jacobson :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

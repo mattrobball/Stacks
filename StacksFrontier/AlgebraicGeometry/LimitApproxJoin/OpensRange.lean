@@ -114,11 +114,13 @@ in this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of a restriction to a basic open covers the standard open.**  For a
 quasi-compact quasi-separated scheme `X` and `r : Γ(X, ⊤)`, the image of
@@ -126,11 +128,11 @@ quasi-compact quasi-separated scheme `X` and `r : Γ(X, ⊤)`, the image of
 
 This is Mathlib's `PrimeSpectrum.localization_away_comap_range` applied to the qcqs lemma,
 Tag 01P7. -/
-lemma Scheme.range_SpecMap_res_basicOpen (X : Scheme.{u}) [CompactSpace X]
+lemma Scheme.range_SpecMap_res_basicOpen (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (r : Γ(X, ⊤)) :
-    Set.range (Spec.map (X.presheaf.map (homOfLE (X.basicOpen_le r)).op)).base =
+    Set.range (AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE (X.basicOpen_le r)).op)).base =
       (PrimeSpectrum.basicOpen r : Set (PrimeSpectrum Γ(X, ⊤))) :=
-  have := isLocalization_basicOpen_of_qcqs (X := X) isCompact_univ isQuasiSeparated_univ r
+  have := AlgebraicGeometry.isLocalization_basicOpen_of_qcqs (X := X) isCompact_univ isQuasiSeparated_univ r
   PrimeSpectrum.localization_away_comap_range (Γ(X, X.basicOpen r)) r
 
 /-- **A standard open with affine basic open lies in the image of a quasi-affine scheme.**  Let
@@ -139,35 +141,35 @@ standard open `D(r)` of `Spec Γ(X, ⊤)` is contained in the image of `X`.
 
 The affineness of `X.basicOpen r` is what makes this true: the map `X ⟶ Spec Γ(X, ⊤)` factors
 the map out of `Spec Γ(X, X.basicOpen r)`, whose image is all of `D(r)`. -/
-lemma Scheme.basicOpen_le_opensRange_toSpecΓ (X : Scheme.{u}) [X.IsQuasiAffine] (r : Γ(X, ⊤))
-    (hr : IsAffineOpen (X.basicOpen r)) :
+lemma Scheme.basicOpen_le_opensRange_toSpecΓ (X : AlgebraicGeometry.Scheme.{u}) [X.IsQuasiAffine] (r : Γ(X, ⊤))
+    (hr : AlgebraicGeometry.IsAffineOpen (X.basicOpen r)) :
     PrimeSpectrum.basicOpen r ≤ X.toSpecΓ.opensRange := by
   intro x hx
-  have hx' : x ∈ Set.range (Spec.map (X.presheaf.map (homOfLE (X.basicOpen_le r)).op)).base := by
-    rw [X.range_SpecMap_res_basicOpen r]; exact hx
+  have hx' : x ∈ Set.range (AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE (X.basicOpen_le r)).op)).base := by
+    rw [(range_SpecMap_res_basicOpen X r)]; exact hx
   obtain ⟨y, rfl⟩ := hx'
   refine ⟨hr.fromSpec.base y, ?_⟩
-  exact congrFun (congrArg (fun g : Spec Γ(X, X.basicOpen r) ⟶ Spec Γ(X, ⊤) ↦
+  exact congrFun (congrArg (fun g : AlgebraicGeometry.Spec Γ(X, X.basicOpen r) ⟶ AlgebraicGeometry.Spec Γ(X, ⊤) ↦
     (g.base : _ → _)) hr.fromSpec_toSpecΓ) y
 
 /-- **A basic open whose standard open lies in the image is affine.**  The converse of
 `AlgebraicGeometry.Scheme.basicOpen_le_opensRange_toSpecΓ`: the map to the spectrum of the global
 sections carries `X.basicOpen r` onto `D(r)`, which is affine. -/
-lemma Scheme.isAffineOpen_basicOpen_of_basicOpen_le_opensRange (X : Scheme.{u})
+lemma Scheme.isAffineOpen_basicOpen_of_basicOpen_le_opensRange (X : AlgebraicGeometry.Scheme.{u})
     [X.IsQuasiAffine] (r : Γ(X, ⊤)) (hr : PrimeSpectrum.basicOpen r ≤ X.toSpecΓ.opensRange) :
-    IsAffineOpen (X.basicOpen r) := by
-  rw [← Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion X.toSpecΓ]
+    AlgebraicGeometry.IsAffineOpen (X.basicOpen r) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion X.toSpecΓ]
   have himg : X.toSpecΓ ''ᵁ X.basicOpen r = PrimeSpectrum.basicOpen r := by
     rw [← X.toSpecΓ_preimage_basicOpen r]
     exact Opens.ext (Set.image_preimage_eq_of_subset fun x hx ↦ hr hx)
   rw [himg]
-  exact IsAffineOpen.Spec_basicOpen r
+  exact AlgebraicGeometry.IsAffineOpen.Spec_basicOpen r
 
 /-- **A quasi-compact scheme covered by affine basic opens of global sections is quasi-affine.**
 This is Mathlib's `AlgebraicGeometry.Scheme.IsQuasiAffine.of_forall_exists_mem_basicOpen` in the
 form of an indexed covering family. -/
-lemma Scheme.isQuasiAffine_of_iSup_basicOpen_eq_top (X : Scheme.{u}) [CompactSpace X]
-    {ι : Type v} (f : ι → Γ(X, ⊤)) (haff : ∀ l, IsAffineOpen (X.basicOpen (f l)))
+lemma Scheme.isQuasiAffine_of_iSup_basicOpen_eq_top (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    {ι : Type v} (f : ι → Γ(X, ⊤)) (haff : ∀ l, AlgebraicGeometry.IsAffineOpen (X.basicOpen (f l)))
     (hcov : ⨆ l, X.basicOpen (f l) = ⊤) : X.IsQuasiAffine :=
   .of_forall_exists_mem_basicOpen X fun x ↦ by
     obtain ⟨l, hl⟩ := Opens.mem_iSup.mp (hcov.ge (show x ∈ (⊤ : X.Opens) from trivial))
@@ -179,11 +181,11 @@ the standard opens of a covering family of affine basic opens.**
 This is the equality of opens that identifies the model of the overlap at a finite stage with
 the union of standard opens appearing in Tag 01Z9, in step (ii) of the one-affine-open step of
 Tag 07RN. -/
-lemma Scheme.opensRange_toSpecΓ_eq_iSup_basicOpen (X : Scheme.{u}) [X.IsQuasiAffine]
-    {ι : Type v} (f : ι → Γ(X, ⊤)) (haff : ∀ l, IsAffineOpen (X.basicOpen (f l)))
+lemma Scheme.opensRange_toSpecΓ_eq_iSup_basicOpen (X : AlgebraicGeometry.Scheme.{u}) [X.IsQuasiAffine]
+    {ι : Type v} (f : ι → Γ(X, ⊤)) (haff : ∀ l, AlgebraicGeometry.IsAffineOpen (X.basicOpen (f l)))
     (hcov : ⨆ l, X.basicOpen (f l) = ⊤) :
     X.toSpecΓ.opensRange = ⨆ l, PrimeSpectrum.basicOpen (f l) := by
-  refine le_antisymm ?_ (iSup_le fun l ↦ X.basicOpen_le_opensRange_toSpecΓ (f l) (haff l))
+  refine le_antisymm ?_ (iSup_le fun l ↦ (basicOpen_le_opensRange_toSpecΓ X (f l) (haff l)))
   rintro x ⟨y, rfl⟩
   obtain ⟨l, hl⟩ := Opens.mem_iSup.mp (hcov.ge (show y ∈ (⊤ : X.Opens) from trivial))
   exact Opens.mem_iSup.mpr ⟨l, (X.toSpecΓ_preimage_basicOpen (f l)).ge hl⟩
@@ -195,28 +197,29 @@ after composing with `h`, then `X ⟶ Spec Γ(X, ⊤) ⟶ _` is an open immersio
 In step (ii) of Tag 07RN the morphism `h` is the spectrum of the second projection of the fibre
 product ring and the hypothesis is
 `AlgebraicGeometry.isOpenImmersion_spec_fibreProduct_of_app_eq`. -/
-lemma isOpenImmersion_toSpecΓ_comp_of_opensRange_eq {X : Scheme.{u}} [X.IsQuasiAffine]
+lemma isOpenImmersion_toSpecΓ_comp_of_opensRange_eq {X : AlgebraicGeometry.Scheme.{u}} [X.IsQuasiAffine]
     {ι : Type v} (f : ι → Γ(X, ⊤))
     (heq : X.toSpecΓ.opensRange = ⨆ l, PrimeSpectrum.basicOpen (f l))
-    {Z : Scheme.{u}} (h : Spec Γ(X, ⊤) ⟶ Z)
-    (hoi : IsOpenImmersion
-      ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec Γ(X, ⊤)).Opens).ι ≫ h)) :
-    IsOpenImmersion (X.toSpecΓ ≫ h) := by
-  rw [← Scheme.Hom.isoOpensRange_hom_ι X.toSpecΓ, Category.assoc]
-  have : IsOpenImmersion (X.toSpecΓ.opensRange.ι ≫ h) := heq ▸ hoi
+    {Z : AlgebraicGeometry.Scheme.{u}} (h : AlgebraicGeometry.Spec Γ(X, ⊤) ⟶ Z)
+    (hoi : AlgebraicGeometry.IsOpenImmersion
+      ((⨆ l, PrimeSpectrum.basicOpen (f l) : (AlgebraicGeometry.Spec Γ(X, ⊤)).Opens).ι ≫ h)) :
+    AlgebraicGeometry.IsOpenImmersion (X.toSpecΓ ≫ h) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι X.toSpecΓ, Category.assoc]
+  have : AlgebraicGeometry.IsOpenImmersion (X.toSpecΓ.opensRange.ι ≫ h) := heq ▸ hoi
   infer_instance
 
 /-- **An open immersion of the union of standard opens is an open immersion of the scheme.**  If
 the affine basic opens `X.basicOpen (f l)` cover the quasi-affine scheme `X`, and the inclusion
 of `⨆ l, D(f l)` into `Spec Γ(X, ⊤)` becomes an open immersion after composing with `h`, then
 `X ⟶ Spec Γ(X, ⊤) ⟶ _` is an open immersion. -/
-lemma isOpenImmersion_toSpecΓ_comp {X : Scheme.{u}} [X.IsQuasiAffine] {ι : Type v}
-    (f : ι → Γ(X, ⊤)) (haff : ∀ l, IsAffineOpen (X.basicOpen (f l)))
-    (hcov : ⨆ l, X.basicOpen (f l) = ⊤) {Z : Scheme.{u}} (h : Spec Γ(X, ⊤) ⟶ Z)
-    (hoi : IsOpenImmersion
-      ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec Γ(X, ⊤)).Opens).ι ≫ h)) :
-    IsOpenImmersion (X.toSpecΓ ≫ h) :=
+lemma isOpenImmersion_toSpecΓ_comp {X : AlgebraicGeometry.Scheme.{u}} [X.IsQuasiAffine] {ι : Type v}
+    (f : ι → Γ(X, ⊤)) (haff : ∀ l, AlgebraicGeometry.IsAffineOpen (X.basicOpen (f l)))
+    (hcov : ⨆ l, X.basicOpen (f l) = ⊤) {Z : AlgebraicGeometry.Scheme.{u}} (h : AlgebraicGeometry.Spec Γ(X, ⊤) ⟶ Z)
+    (hoi : AlgebraicGeometry.IsOpenImmersion
+      ((⨆ l, PrimeSpectrum.basicOpen (f l) : (AlgebraicGeometry.Spec Γ(X, ⊤)).Opens).ι ≫ h)) :
+    AlgebraicGeometry.IsOpenImmersion (X.toSpecΓ ≫ h) :=
   isOpenImmersion_toSpecΓ_comp_of_opensRange_eq f
-    (X.opensRange_toSpecΓ_eq_iSup_basicOpen f haff hcov) h hoi
+    ((AlgebraicGeometry.Scheme.opensRange_toSpecΓ_eq_iSup_basicOpen X f haff hcov)) h hoi
 
 end AlgebraicGeometry
+end Stacks

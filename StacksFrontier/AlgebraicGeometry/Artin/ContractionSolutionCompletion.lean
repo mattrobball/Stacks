@@ -61,17 +61,19 @@ the sections of `X` with point-set image in `T` to `W`.
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -85,7 +87,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -233,7 +235,7 @@ end FormalSpace
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 attribute [local instance] Space.pointTopology
@@ -357,10 +359,10 @@ theorem completionSectionToW_eq_completionSheafUnivHomEquiv
 `T ⊆ |X|` of the solution to `W`, as functors on the locally Noetherian schemes over `S`. -/
 noncomputable def completionToW :
     (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙
         (Space.completionSubfunctor B S hS X (contractedLocus c α)).toFunctor ⟶
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.W.obj where
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.W.obj where
   app V := ↾fun s => completionSectionToW c α V.unop s.val.down s.property
   naturality V₁ V₂ φ := by
     ext s
@@ -372,3 +374,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

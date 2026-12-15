@@ -48,7 +48,7 @@ points `x, x'`. For `n` large enough the class of the zero cycle
 theorem isOfFinAddOrder_smashPointDifference_of_abelMorphismIsLocallyProjectiveSpace
     (hbun : Stacks.RigidifiedPicard.AbelMorphismIsLocallyProjectiveSpace.{u})
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ (fieldChowSituation k).S)
-    [GeometricallyIrreducible f] [Smooth f] (hproj : IsProjectiveMorphism f)
+    [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     [LocallyOfFiniteType f] (x x' : (fieldChowSituation k).S ⟶ X)
     (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ N : ℕ, ∀ n ≥ N, IsOfFinAddOrder (smashPointDifference k f x x' hx hx' n).cycle :=

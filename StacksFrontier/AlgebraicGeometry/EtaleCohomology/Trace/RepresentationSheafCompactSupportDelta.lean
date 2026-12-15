@@ -31,18 +31,20 @@ This file makes the right hand side, as a function of the representation, a δ-f
   and its naturality in `ρ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+  [AlgebraicGeometry.GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar]
 
 /-- **`ρ ↦ j_{C!}(ℱ_ρ|_{X_k̄})`**, the sheaf on the smooth projective model `C` of `X_k̄` whose
@@ -75,7 +77,7 @@ instance additive_compactSupportRepresentationSheaf :
 of global sections on the smooth projective model `C` of `X_k̄`, precomposed with the exact functor
 `ρ ↦ j_{C!}(ℱ_ρ|_{X_k̄})`. -/
 def compactSupportRepresentationCohomology :
-    DeltaFunctor (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
+    CategoryTheory.DeltaFunctor (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
       (ModuleCat.{u + 1} Λ) :=
   let := etaleModules_enoughInjectives.{u, 0} Λ (geometricSmoothModel f j kbar).Vb
   let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
@@ -145,3 +147,4 @@ def compactSupportRepresentationHomologyIso (i : ℕ) (hi : i ≤ 2)
 end AlgebraicGeometry
 
 end
+end Stacks

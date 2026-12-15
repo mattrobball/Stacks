@@ -125,7 +125,7 @@ public theorem pushNested_eq_pushforwardTwistMap :
             (Stacks.ProjTwistComparison.pushforwardTwistMap (A.res h)
               (irrelevant_le_map_res A T.val U.val h T.property U.property) n)
         ≫ (Scheme.Modules.pushforwardCongr (projMap_res_comp_chart A T U h)).hom.app
-            (twistingSheaf (A.grading (T.val : S.Opens)) n) := by
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n) := by
   refine Eq.trans (ChartTransRelativeProj.pushNested_eq A (T.val : S.Opens) (U.val : S.Opens) h
     T.property U.property n) ?_
   refine Eq.trans (eq_whisker (congrArg
@@ -138,7 +138,7 @@ public theorem pushNested_eq_pushforwardTwistMap :
     (projMap_res_eq_projInclusionMap A T.val U.val h T.property U.property)
     ((relativeProj A).chart (U.val : S.Opens) U.property)
     ((relativeProj A).chart_transition (T.val : S.Opens) (U.val : S.Opens) h T.property U.property)
-    (projMap_res_comp_chart A T U h) (twistingSheaf (A.grading (T.val : S.Opens)) n))
+    (projMap_res_comp_chart A T U h) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n))
 
 /-- **Tag 01NR's two-chart compatibility of the chart identifications, with
 `Stacks.ProjTwistComparison.pushforwardTwistMap` as the comparison of the chart twists.** -/
@@ -148,7 +148,7 @@ public theorem chartTheta_comp_pushforwardTwistMap :
             (Stacks.ProjTwistComparison.pushforwardTwistMap (A.res h)
               (irrelevant_le_map_res A T.val U.val h T.property U.property) n)
         ≫ (Scheme.Modules.pushforwardCongr (projMap_res_comp_chart A T U h)).hom.app
-            (twistingSheaf (A.grading (T.val : S.Opens)) n)
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n)
       = chartTheta A n T :=
   Eq.trans (whisker_eq _ (pushNested_eq_pushforwardTwistMap A n T U h).symm)
     (chartTheta_comp_pushNested A n T U h)
@@ -160,7 +160,7 @@ twist datum carries it in. `Stacks.AlgebraicGeometry.Tag07ZGTwist.chartTwistIso`
 by the identification of restriction with inverse image. -/
 public abbrev chartRestrictTwistIso :
     (relativeTwist A n).restrict ((relativeProj A).chart (U.val : S.Opens) U.property) ≅
-      twistingSheaf (A.grading (U.val : S.Opens)) n :=
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading (U.val : S.Opens)) n :=
   (GluedTwistAlgebra.twistDataOfGradedAlgebra A).chartData.chartIso (U.val : S.Opens) U.property n
 
 /-- **The chart-refinement law of the glueing of Tag 01NR's relative twists**, with the comparison
@@ -202,8 +202,8 @@ public theorem pullbackIsoOfRestrictIso_comp_twistMap_relativeTwist :
         (irrelevant_le_map_res A T.val U.val h T.property U.property))
     ((relativeProj A).chart (U.val : S.Opens) U.property)
     ((relativeProj A).chart (T.val : S.Opens) T.property) (projMap_res_comp_chart A T U h)
-    (relativeTwist A n) (twistingSheaf (A.grading (U.val : S.Opens)) n)
-    (twistingSheaf (A.grading (T.val : S.Opens)) n)
+    (relativeTwist A n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (U.val : S.Opens)) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n)
     (((Scheme.Modules.restrictFunctorIsoPullback
         ((relativeProj A).chart (U.val : S.Opens) U.property)).app (relativeTwist A n)).symm
       ≪≫ chartRestrictTwistIso A n U).hom

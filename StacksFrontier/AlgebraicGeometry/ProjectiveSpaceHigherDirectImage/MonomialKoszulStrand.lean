@@ -587,7 +587,7 @@ def isLimit_dualDiff (he : 1 ≤ e) (h1 : 1 + t₁ = e) (h2 : 1 + t₂ = t₁)
     (hj0 : (0 : ℤ) + 1 = 1) (hj1 : (1 : ℤ) + 1 = 2)
     (w : dualDiff m S 0 1 hj0 h1 ≫ dualDiff m S 1 2 hj1 h2 = 0) :
     IsLimit (KernelFork.ofι (dualDiff m S 0 1 hj0 h1) w) :=
-  isLimit_kernelFork_of_split _ _ w (dualRetraction m S he h1) (dualHomotopy m S he h1 h2)
+  CategoryTheory.isLimit_kernelFork_of_split _ _ w (dualRetraction m S he h1) (dualHomotopy m S he h1 h2)
     (dualDiff_comp_dualRetraction m S he h1 hj0) (dualRetraction_comp_add m S he h1 h2 hj0 hj1)
 
 end Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage

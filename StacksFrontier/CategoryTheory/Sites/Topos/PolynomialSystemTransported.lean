@@ -85,7 +85,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.sheafCommRingObj
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 /-! ### The transported commutative ring structure -/
 
@@ -101,9 +101,9 @@ commutativity comes from commutativity of the sections of `𝒪` through
 `CategoryTheory.Sheaf.ringMulObj_comm`. -/
 @[instance_reducible]
 def objCommRing : CommRing (Q.obj (Stacks.underlyingRingSheaf J O)) :=
-  letI := ringObjRing (Stacks.SheafOfModules.Tensor.ringSheaf O) Q
-  { __ := ringObjRing (Stacks.SheafOfModules.Tensor.ringSheaf O) Q
-    mul_comm := ringMulObj_comm (R := Stacks.SheafOfModules.Tensor.ringSheaf O)
+  letI := CategoryTheory.Sheaf.ringObjRing (Stacks.SheafOfModules.Tensor.ringSheaf O) Q
+  { __ := CategoryTheory.Sheaf.ringObjRing (Stacks.SheafOfModules.Tensor.ringSheaf O) Q
+    mul_comm := CategoryTheory.Sheaf.ringMulObj_comm (R := Stacks.SheafOfModules.Tensor.ringSheaf O)
       (fun X x y => mul_comm (G := ToType (O.obj.obj X)) x y) Q }
 
 variable {O} {Z : Sheaf J (Type w)}
@@ -124,8 +124,8 @@ theorem obj_map_add (a b : Z ⟶ Stacks.underlyingRingSheaf J O) (z : Q.obj Z) :
     Q.map (a + b) z = Q.map a z + Q.map b z :=
   (congrArg (fun m => Q.map m z)
       ((hom_add_eq a b).trans
-        (Sheaf.hom_add_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
-    (Sheaf.map_hom_add (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q a b z)
+        (CategoryTheory.Sheaf.hom_add_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
+    (CategoryTheory.Sheaf.map_hom_add (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q a b z)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Along `Q`, the product of two generalized elements `Z ⟶ 𝒪` evaluates to the product of their
@@ -135,8 +135,8 @@ theorem obj_map_mul (a b : Z ⟶ Stacks.underlyingRingSheaf J O) (z : Q.obj Z) :
     Q.map (a * b) z = Q.map a z * Q.map b z :=
   (congrArg (fun m => Q.map m z)
       ((hom_mul_eq a b).trans
-        (Sheaf.hom_mul_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
-    (Sheaf.map_hom_mul (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q a b z)
+        (CategoryTheory.Sheaf.hom_mul_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
+    (CategoryTheory.Sheaf.map_hom_mul (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q a b z)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Along `Q`, the zero generalized element `Z ⟶ 𝒪` evaluates to zero in the transported ring
@@ -146,9 +146,9 @@ theorem obj_map_zero (z : Q.obj Z) :
     Q.map (0 : Z ⟶ Stacks.underlyingRingSheaf J O) z = 0 :=
   (congrArg (fun m => Q.map m z)
       ((hom_zero_eq (O := O) (Z := Z)).trans
-        (Sheaf.hom_ringZero_eq
+        (CategoryTheory.Sheaf.hom_ringZero_eq
           (R := Stacks.SheafOfModules.Tensor.ringSheaf O) (Z := Z)).symm)).trans
-    (Sheaf.map_hom_ringZero (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q z)
+    (CategoryTheory.Sheaf.map_hom_ringZero (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q z)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Along `Q`, the unit generalized element `Z ⟶ 𝒪` evaluates to one in the transported ring
@@ -158,8 +158,8 @@ theorem obj_map_one (z : Q.obj Z) :
     Q.map (1 : Z ⟶ Stacks.underlyingRingSheaf J O) z = 1 :=
   (congrArg (fun m => Q.map m z)
       ((hom_one_eq (O := O) (Z := Z)).trans
-        (Sheaf.hom_one_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) (Z := Z)).symm)).trans
-    (Sheaf.map_hom_one (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q z)
+        (CategoryTheory.Sheaf.hom_one_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) (Z := Z)).symm)).trans
+    (CategoryTheory.Sheaf.map_hom_one (R := Stacks.SheafOfModules.Tensor.ringSheaf O) Q z)
 
 variable (O Z)
 
@@ -231,17 +231,17 @@ theorem objEvalRingHom_evalRingHom {κ : Type*}
     (x : κ → (Z ⟶ Stacks.underlyingRingSheaf J O))
     (z : Q.obj Z) (Qq : MvPolynomial κ Γ) :
     letI := objCommRing O Q
-    objEvalRingHom O Q Z z (CommRingObj.evalRingHom _ c x Qq) =
+    objEvalRingHom O Q Z z (CategoryTheory.CommRingObj.evalRingHom _ c x Qq) =
       MvPolynomial.eval₂Hom ((objGlobalRingHom O Q).comp c)
         (fun i => objEvalRingHom O Q Z z (x i)) Qq := by
   let := objCommRing O Q
-  have key : (objEvalRingHom O Q Z z).comp (CommRingObj.evalRingHom _ c x) =
+  have key : (objEvalRingHom O Q Z z).comp (CategoryTheory.CommRingObj.evalRingHom _ c x) =
       MvPolynomial.eval₂Hom ((objGlobalRingHom O Q).comp c)
         (fun i => objEvalRingHom O Q Z z (x i)) := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
-    · rw [RingHom.comp_apply, CommRingObj.evalRingHom_C, MvPolynomial.eval₂Hom_C,
+    · rw [RingHom.comp_apply, CategoryTheory.CommRingObj.evalRingHom_C, MvPolynomial.eval₂Hom_C,
         RingHom.comp_apply, objEvalRingHom_comp_toUnit]
-    · rw [RingHom.comp_apply, CommRingObj.evalRingHom_X, MvPolynomial.eval₂Hom_X']
+    · rw [RingHom.comp_apply, CategoryTheory.CommRingObj.evalRingHom_X, MvPolynomial.eval₂Hom_X']
   exact RingHom.congr_fun key Qq
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -252,7 +252,7 @@ theorem obj_map_evalPowRingHom (κ : Type*)
     [HasProduct fun _ : κ => Stacks.underlyingRingSheaf J O]
     (l : Q.obj (∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O)) (Qq : MvPolynomial κ Γ) :
     letI := objCommRing O Q
-    Q.map (CommRingObj.evalPowRingHom _ c κ Qq) l =
+    Q.map (CategoryTheory.CommRingObj.evalPowRingHom _ c κ Qq) l =
       MvPolynomial.eval₂Hom ((objGlobalRingHom O Q).comp c)
         (fun i => Q.map (Pi.π _ i) l) Qq :=
   objEvalRingHom_evalRingHom O Q c (Pi.π (fun _ : κ => Stacks.underlyingRingSheaf J O)) l Qq
@@ -265,22 +265,22 @@ theorem obj_evalSystemHom_eq_zeroSystemHom_iff (κ : Type) [Finite κ] (ν : Typ
     (P : ν → MvPolynomial κ Γ)
     (l : Q.obj (∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O)) :
     letI := objCommRing O Q
-    Q.map (CommRingObj.evalSystemHom _ c κ P) l =
-        Q.map (CommRingObj.zeroSystemHom _ κ ν) l ↔
+    Q.map (CategoryTheory.CommRingObj.evalSystemHom _ c κ P) l =
+        Q.map (CategoryTheory.CommRingObj.zeroSystemHom _ κ ν) l ↔
       ∀ j, MvPolynomial.eval₂Hom ((objGlobalRingHom O Q).comp c)
         (fun i => Q.map (Pi.π _ i) l) (P j) = 0 := by
   let := objCommRing O Q
   have hcomp : ∀ j : ν,
       Q.map (Pi.π (fun _ : ν => Stacks.underlyingRingSheaf J O) j)
-          (Q.map (CommRingObj.evalSystemHom _ c κ P) l) =
+          (Q.map (CategoryTheory.CommRingObj.evalSystemHom _ c κ P) l) =
         MvPolynomial.eval₂Hom ((objGlobalRingHom O Q).comp c)
           (fun i => Q.map (Pi.π _ i) l) (P j) := fun j => by
-    rw [← Functor.map_comp_apply, CommRingObj.evalSystemHom_comp_π, obj_map_evalPowRingHom]
+    rw [← Functor.map_comp_apply, CategoryTheory.CommRingObj.evalSystemHom_comp_π, obj_map_evalPowRingHom]
   have hzero : ∀ j : ν,
       Q.map (Pi.π (fun _ : ν => Stacks.underlyingRingSheaf J O) j)
-          (Q.map (CommRingObj.zeroSystemHom _ κ ν) l) = 0 := fun j => by
-    rw [← Functor.map_comp_apply, CommRingObj.zeroSystemHom_comp_π, obj_map_zero]
-  refine ⟨fun h j => ?_, fun h => Functor.piObjMk_ext (fun j => ?_)⟩
+          (Q.map (CategoryTheory.CommRingObj.zeroSystemHom _ κ ν) l) = 0 := fun j => by
+    rw [← Functor.map_comp_apply, CategoryTheory.CommRingObj.zeroSystemHom_comp_π, obj_map_zero]
+  refine ⟨fun h j => ?_, fun h => CategoryTheory.Functor.piObjMk_ext (fun j => ?_)⟩
   · rw [← hcomp j, h, hzero j]
   · rw [hcomp j, hzero j, h j]
 
@@ -290,8 +290,8 @@ that [Stacks Project, Tag 04GX] uses for its two solution sets. -/
 theorem obj_row_eq_iff_isSolution {n : ℕ} (P : Fin n → MvPolynomial (Fin n) Γ)
     (l : Q.obj (∏ᶜ fun _ : Fin n => Stacks.underlyingRingSheaf J O)) :
     letI := objCommRing O Q
-    Q.map (CommRingObj.evalSystemHom _ c (Fin n) P) l =
-        Q.map (CommRingObj.zeroSystemHom _ (Fin n) (Fin n)) l ↔
+    Q.map (CategoryTheory.CommRingObj.evalSystemHom _ c (Fin n) P) l =
+        Q.map (CategoryTheory.CommRingObj.zeroSystemHom _ (Fin n) (Fin n)) l ↔
       MvPolynomial.IsSolution P ((objGlobalRingHom O Q).comp c)
         (fun i => Q.map (Pi.π _ i) l) := by
   let := objCommRing O Q
@@ -345,12 +345,12 @@ assertion. -/
 theorem bijective_map_of_bijOn_solutions
     {H₁ H₂ : Sheaf J (Type w)}
     {ι₁ : H₁ ⟶ ∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O₁}
-    (h₁ : ι₁ ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O₁) c₁ κ P =
-      ι₁ ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O₁) κ ν)
+    (h₁ : ι₁ ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O₁) c₁ κ P =
+      ι₁ ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O₁) κ ν)
     (hl₁ : IsLimit (Fork.ofι ι₁ h₁))
     {ι₂ : H₂ ⟶ ∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O₂}
-    (h₂ : ι₂ ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O₂) c₂ κ P =
-      ι₂ ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O₂) κ ν)
+    (h₂ : ι₂ ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O₂) c₂ κ P =
+      ι₂ ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O₂) κ ν)
     (hl₂ : IsLimit (Fork.ofι ι₂ h₂))
     (m : H₁ ⟶ H₂)
     (hm : m ≫ ι₂ = ι₁ ≫ Limits.Pi.map (fun _ : κ => underlyingMap α))
@@ -362,12 +362,12 @@ theorem bijective_map_of_bijOn_solutions
   have key : ∀ {O : Sheaf J CommRingCat.{w}}
       {c : Γ →+* (𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O)}
       {H : Sheaf J (Type w)} {ι : H ⟶ ∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O}
-      (h : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O) c κ P =
-        ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O) κ ν)
+      (h : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O) c κ P =
+        ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O) κ ν)
       (hl : IsLimit (Fork.ofι ι h)),
       (∀ y : Q.obj (∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O),
-        Q.map (CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O) c κ P) y =
-          Q.map (CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O) κ ν) y →
+        Q.map (CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O) c κ P) y =
+          Q.map (CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O) κ ν) y →
         ∃! x, Q.map ι x = y) ∧
       (∀ x : Q.obj H,
         (fun i => Q.map (Pi.π _ i) (Q.map ι x)) ∈ objSolutions Q κ P O c) ∧
@@ -394,14 +394,14 @@ theorem bijective_map_of_bijOn_solutions
   · have hco : (fun i => Q.map (underlyingMap α) (Q.map (Pi.π _ i) (Q.map ι₁ x))) =
       fun i => Q.map (underlyingMap α) (Q.map (Pi.π _ i) (Q.map ι₁ x')) :=
       funext fun i => by rw [← hsq x i, ← hsq x' i, hxx]
-    exact hinj₁ (Functor.piObjMk_ext fun i =>
+    exact hinj₁ (CategoryTheory.Functor.piObjMk_ext fun i =>
       congrFun (hbij.2.1 (hsol₁ x) (hsol₁ x') hco) i)
   · obtain ⟨a, ha, hae⟩ := hbij.2.2 (hsol₂ z)
-    obtain ⟨x, hx, -⟩ := hu₁ (Functor.piObjMk (P := Q) a)
+    obtain ⟨x, hx, -⟩ := hu₁ (CategoryTheory.Functor.piObjMk (P := Q) a)
       ((obj_evalSystemHom_eq_zeroSystemHom_iff O₁ Q c₁ κ ν P _).2
-        (fun j => by simpa only [Functor.map_piπ_piObjMk] using ha j))
-    refine ⟨x, hinj₂ (Functor.piObjMk_ext fun i => ?_)⟩
-    rw [hsq x i, hx, Functor.map_piπ_piObjMk]
+        (fun j => by simpa only [CategoryTheory.Functor.map_piπ_piObjMk] using ha j))
+    refine ⟨x, hinj₂ (CategoryTheory.Functor.piObjMk_ext fun i => ?_)⟩
+    rw [hsq x i, hx, CategoryTheory.Functor.map_piπ_piObjMk]
     exact congrFun hae i
 
 end Comparison

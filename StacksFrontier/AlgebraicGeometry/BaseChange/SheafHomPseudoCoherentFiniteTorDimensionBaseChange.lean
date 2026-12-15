@@ -68,13 +68,14 @@ identified with the pulled-back comparison by
 * [Stacks Project, Tag 09U9](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeSheafHomComparison)
@@ -87,14 +88,15 @@ open Stacks.Cohomology.BaseChangeCover (pullDatum squareComparison)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- An object bounded below is locally bounded below. -/
-private theorem isLocallyBoundedBelow_of_isGE {Y : Scheme.{u}} (M : DerivedCategory Y.Modules)
+private theorem isLocallyBoundedBelow_of_isGE {Y : AlgebraicGeometry.Scheme.{u}} (M : DerivedCategory Y.Modules)
     (a : ℤ) (hM : M.IsGE a) : RingedSpace.IsLocallyBoundedBelow Y.toRingedSpace M :=
   fun _ => ⟨⊤, trivial, a, fun i hi => Functor.map_isZero _ (M.isZero_of_isGE a i hi)⟩
 
@@ -112,21 +114,21 @@ theorem isIso_baseChangeCohomologyMap_restrictedSheafHomComparison
     (K' : DerivedCategory X'.Modules) (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (h : ∀ (x' : X') (n : ℤ), IsIso (baseChangeCohomologyMap f g f' g' hsq.w K K' φ x' n))
     (a : ℤ) (hK : K.IsGE a) (hK' : K'.IsGE a) (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (n : ℤ) :
-    IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d)
-      (Spec.map ch.c) (isPullback_specMap ch.isPushout).w
-      (((derivedSheafHom (Spec ch.A).sheaf).obj
+    (y : AlgebraicGeometry.Spec ch.A') (n : ℤ) :
+    IsIso (baseChangeCohomologyMap (AlgebraicGeometry.Spec.map ch.a) (AlgebraicGeometry.Spec.map ch.b) (AlgebraicGeometry.Spec.map ch.d)
+      (AlgebraicGeometry.Spec.map ch.c) (isPullback_specMap ch.isPushout).w
+      (((derivedSheafHom (AlgebraicGeometry.Spec ch.A).sheaf).obj
         (op ((derivedPullback ch.incU.toLRSHom.toShHom).obj E))).obj
           ((derivedPullback ch.incU.toLRSHom.toShHom).obj K))
-      (((derivedSheafHom (Spec ch.A').sheaf).obj
-        (op ((derivedPullback (Spec.map ch.c).toLRSHom.toShHom).obj
+      (((derivedSheafHom (AlgebraicGeometry.Spec ch.A').sheaf).obj
+        (op ((derivedPullback (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom).obj
           ((derivedPullback ch.incU.toLRSHom.toShHom).obj E)))).obj
           ((derivedPullback ch.incU'.toLRSHom.toShHom).obj K'))
-      (baseChangeSheafHomComparison (Spec.map ch.c).toLRSHom.toShHom
+      (baseChangeSheafHomComparison (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom
         ((derivedPullback ch.incU.toLRSHom.toShHom).obj E)
         ((derivedPullback ch.incU.toLRSHom.toShHom).obj K)
         ((derivedPullback ch.incU'.toLRSHom.toShHom).obj K')
-        (pullDatum (Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom
+        (pullDatum (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom
           ch.incU.toLRSHom.toShHom g'.toLRSHom.toShHom (comp_toShHom_of_comm ch.wU'U.symm)
           K K' φ)) y n) := by
   have := ch.isOpenImmersion_incU
@@ -134,17 +136,17 @@ theorem isIso_baseChangeCohomologyMap_restrictedSheafHomComparison
   have := ch.isOpenImmersion_incV'
   have := ch.isOpenImmersion_incU' hsq
   have hpb := isPullback_specMap ch.isPushout
-  have hj : AlgebraicGeometry.IsFlat ch.incU.toLRSHom.toShHom := fun x => Flat.stalkMap ch.incU x
+  have hj : AlgebraicGeometry.IsFlat ch.incU.toLRSHom.toShHom := fun x => AlgebraicGeometry.Flat.stalkMap ch.incU x
   have hj' : AlgebraicGeometry.IsFlat ch.incU'.toLRSHom.toShHom :=
-    fun x => Flat.stalkMap ch.incU' x
+    fun x => AlgebraicGeometry.Flat.stalkMap ch.incU' x
   have hKU : ((derivedPullback ch.incU.toLRSHom.toShHom).obj K).IsGE a :=
     Stacks.Cohomology.DerivedInternalHomPullback.isGE_derivedPullback_obj_of_isFlat _ hj K a hK
   have hK'U : ((derivedPullback ch.incU'.toLRSHom.toShHom).obj K').IsGE a :=
     Stacks.Cohomology.DerivedInternalHomPullback.isGE_derivedPullback_obj_of_isFlat _ hj' K' a hK'
   have hφU := fun y n => isIso_baseChangeCohomologyMap_pullDatum hsq hpb ch.incU ch.incU' ch.incV
     ch.incV' ch.wU'U.symm ch.wU.symm ch.wU'V'.symm ch.wV'.symm K K' φ y n (h _ n)
-  obtain ⟨e₁, e₂, hT⟩ := exists_hasTorAmplitudeCanonical_baseStalkMap (Spec.map ch.a)
-    (Spec.map ch.b) (Spec.map ch.d) (Spec.map ch.c) hpb.w g ch.incV ch.incV' ch.wV'.symm y
+  obtain ⟨e₁, e₂, hT⟩ := exists_hasTorAmplitudeCanonical_baseStalkMap (AlgebraicGeometry.Spec.map ch.a)
+    (AlgebraicGeometry.Spec.map ch.b) (AlgebraicGeometry.Spec.map ch.d) (AlgebraicGeometry.Spec.map ch.c) hpb.w g ch.incV ch.incV' ch.wV'.symm y
     (hg _)
   have hT' := hT
   rw [← neg_neg e₁] at hT'
@@ -152,9 +154,9 @@ theorem isIso_baseChangeCohomologyMap_restrictedSheafHomComparison
     ⟨a - n - 3 - |e₁|, by have := neg_abs_le e₁; omega, by have := abs_nonneg e₁; omega⟩
   have hEU := Scheme.Hom.isPseudoCoherent_derivedPullback ch.incU E hE
   obtain ⟨r, hr⟩ := PerfectApproximation.hasApproximationByPerfectComplexes_of_isAffine
-    (Spec ch.A) Set.univ isClosed_univ (by simp)
+    (AlgebraicGeometry.Spec ch.A) Set.univ isClosed_univ (by simp)
   obtain ⟨P, hP, -, α, hiso, hepi⟩ := hr ((derivedPullback ch.incU.toLRSHom.toShHom).obj E) m
-    (fun i => isQuasicoherentDerived_of_isPseudoCoherent (Spec ch.A) _ hEU i)
+    (fun i => isQuasicoherentDerived_of_isPseudoCoherent (AlgebraicGeometry.Spec ch.A) _ hEU i)
     (by obtain ⟨K₀, hK₀, e⟩ := hEU; exact ⟨K₀, hK₀ (m - r), e⟩)
     (fun _ _ _ hx => absurd (Set.mem_univ _) hx)
   exact isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_approximation hpb _ _ _ _
@@ -174,22 +176,22 @@ theorem isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison
     (K' : DerivedCategory X'.Modules) (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (h : ∀ (x' : X') (n : ℤ), IsIso (baseChangeCohomologyMap f g f' g' hsq.w K K' φ x' n))
     (a : ℤ) (hK : K.IsGE a) (hK' : K'.IsGE a) (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (n : ℤ) :
-    IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d)
-      (Spec.map ch.c) (isPullback_specMap ch.isPushout).w
+    (y : AlgebraicGeometry.Spec ch.A') (n : ℤ) :
+    IsIso (baseChangeCohomologyMap (AlgebraicGeometry.Spec.map ch.a) (AlgebraicGeometry.Spec.map ch.b) (AlgebraicGeometry.Spec.map ch.d)
+      (AlgebraicGeometry.Spec.map ch.c) (isPullback_specMap ch.isPushout).w
       ((derivedPullback ch.incU.toLRSHom.toShHom).obj
         (((derivedSheafHom X.sheaf).obj (op E)).obj K))
       ((derivedPullback ch.incU'.toLRSHom.toShHom).obj
         (((derivedSheafHom X'.sheaf).obj
           (op ((derivedPullback g'.toLRSHom.toShHom).obj E))).obj K'))
-      (pullDatum (Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom
+      (pullDatum (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom
         ch.incU.toLRSHom.toShHom g'.toLRSHom.toShHom (comp_toShHom_of_comm ch.wU'U.symm)
         _ _ (baseChangeSheafHomComparison g'.toLRSHom.toShHom E K K' φ)) y n) := by
   have := ch.isOpenImmersion_incU
   have := ch.isOpenImmersion_incU' hsq
-  have hj : AlgebraicGeometry.IsFlat ch.incU.toLRSHom.toShHom := fun x => Flat.stalkMap ch.incU x
+  have hj : AlgebraicGeometry.IsFlat ch.incU.toLRSHom.toShHom := fun x => AlgebraicGeometry.Flat.stalkMap ch.incU x
   have hj' : AlgebraicGeometry.IsFlat ch.incU'.toLRSHom.toShHom :=
-    fun x => Flat.stalkMap ch.incU' x
+    fun x => AlgebraicGeometry.Flat.stalkMap ch.incU' x
   have hE' := (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent' E).2 hE
   have hLE' := (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent' _).2
     (Scheme.Hom.isPseudoCoherent_derivedPullback g' E hE)
@@ -197,16 +199,16 @@ theorem isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison
   have hψ := IsIso.comp_isIso'
     (isIso_derivedPullbackSheafHomMap_of_isPseudoCoherent
       ch.incU'.toLRSHom.toShHom hj' _ hLE' K' (isLocallyBoundedBelow_of_isGE K' a hK'))
-    (((derivedSheafHom (Spec ch.A').sheaf).mapIso
-      (squareComparison (Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom
+    (((derivedSheafHom (AlgebraicGeometry.Spec ch.A').sheaf).mapIso
+      (squareComparison (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom
         ch.incU.toLRSHom.toShHom g'.toLRSHom.toShHom
         (comp_toShHom_of_comm ch.wU'U.symm) E).op).app
           ((derivedPullback ch.incU'.toLRSHom.toShHom).obj K')).isIso_hom
   refine (isIso_baseChangeCohomologyMap_iff_of_isIso_target _ _ _ _ _ _ _ _ _ _ hψ y n).1 ?_
-  refine (congrArg (fun t => IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b)
-    (Spec.map ch.d) (Spec.map ch.c) (isPullback_specMap ch.isPushout).w _ _ t y n))
+  refine (congrArg (fun t => IsIso (baseChangeCohomologyMap (AlgebraicGeometry.Spec.map ch.a) (AlgebraicGeometry.Spec.map ch.b)
+    (AlgebraicGeometry.Spec.map ch.d) (AlgebraicGeometry.Spec.map ch.c) (isPullback_specMap ch.isPushout).w _ _ t y n))
     (Stacks.Cohomology.BaseChangeCover.pullDatum_baseChangeSheafHomComparison
-      (Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom ch.incU.toLRSHom.toShHom
+      (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom ch.incU.toLRSHom.toShHom
       g'.toLRSHom.toShHom (comp_toShHom_of_comm ch.wU'U.symm) E K K' φ)).mpr ?_
   -- the source: transport along the canonical map of Tag 08I3 along `j`
   refine (isIso_baseChangeCohomologyMap_iff_of_isIso_source _ _ _ _ _ _ _ _ _
@@ -248,8 +250,8 @@ of finite Tor dimension, read at the stalks (each 𝒪_{S', s'} of finite Tor di
 with the ORDINARY pullback (g')^*𝒢^• on the right, is an isomorphism. Without the condition on g \
 case (2) is false (the counterexample over ℤ/4 of the erratum)"]
 public theorem isIso_sheafHomFlatBaseChangeMap_of_isPseudoCoherent_of_hasFiniteTorDimension
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hqc : AlgebraicGeometry.QuasiCompact f) (hqs : AlgebraicGeometry.QuasiSeparated f)
     (hg : ∀ s' : S', HasFiniteTorDimensionRingHom (g.stalkMap s').hom)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -297,9 +299,9 @@ dimension over 𝒪_S(V); f quasi-compact and quasi-separated, E pseudo-coherent
 terms quasi-coherent and flat over S; the canonical map, with the ORDINARY pullback (g')^*𝒢^•, is \
 an isomorphism"]
 public theorem isIso_sheafHomFlatBaseChangeMap_of_isPseudoCoherent_of_hasFiniteTorDimension_appLE
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
-    (hg : ∀ (V : S.Opens) (V' : S'.Opens), IsAffineOpen V → IsAffineOpen V' →
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hqc : AlgebraicGeometry.QuasiCompact f) (hqs : AlgebraicGeometry.QuasiSeparated f)
+    (hg : ∀ (V : S.Opens) (V' : S'.Opens), AlgebraicGeometry.IsAffineOpen V → AlgebraicGeometry.IsAffineOpen V' →
       ∀ hle : V' ≤ g ⁻¹ᵁ V, HasFiniteTorDimensionRingHom (g.appLE V V' hle).hom)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -317,3 +319,4 @@ public theorem isIso_sheafHomFlatBaseChangeMap_of_isPseudoCoherent_of_hasFiniteT
 end AlgebraicGeometry
 
 end
+end Stacks

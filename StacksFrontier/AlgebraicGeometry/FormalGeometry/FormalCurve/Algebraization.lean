@@ -71,8 +71,8 @@ namespace Stacks.FormalCurve
 section Tower
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {Xn : ℕ → Scheme.{u}}
-  (q : ∀ n, Xn n ⟶ adicThickening A I n) (i : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (i : ∀ n, Xn n ⟶ Xn (n + 1))
+  (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
 include hcart
 
 /-- The transition maps of a cartesian tower over the adic thickenings are closed immersions:
@@ -128,13 +128,13 @@ H-projective `fX : X ⟶ Spec A` and morphisms `kₙ : Xₙ ⟶ X` with `iₙ �
 `Xₙ ⟶ X` over `Sₙ ⟶ Spec A` being cartesian. -/
 theorem exists_isProjectiveMorphism_of_topologicalKrullDim_le_one (A : Type u) [CommRing A]
     [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (hq : IsProper (q 0)) (hdim : topologicalKrullDim (Xn 0 : Type u) ≤ 1) :
-    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProjectiveMorphism fX ∧
+    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjectiveMorphism fX ∧
       ∃ k : ∀ n, Xn n ⟶ X, (∀ n, i n ≫ k (n + 1) = k n) ∧
-        ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n) := by
+        ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n) := by
   have : IsLocallyNoetherian (Xn 0) := LocallyOfFiniteType.isLocallyNoetherian (q 0)
   have : CompactSpace (Xn 0) := QuasiCompact.compactSpace_of_compactSpace (q 0)
   have : AlgebraicGeometry.IsNoetherian (Xn 0) := ⟨⟩
@@ -151,7 +151,7 @@ theorem exists_isProjectiveMorphism_of_topologicalKrullDim_le_one (A : Type u) [
   obtain ⟨d₀, -, hemb⟩ :=
     Stacks.AmpleFormalSystemEmbeddedTuple.exists_generatingTuple_isClosedImmersion_of_isAmple
     (q 0) (L 0) hample
-  have : _root_.SheafOfModules.IsCoherent (unitModule (Xn 0)) :=
+  have : Root.SheafOfModules.IsCoherent (unitModule (Xn 0)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   obtain ⟨d₁, hd₁⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist (q 0)
@@ -176,8 +176,8 @@ theorem exists_isProjectiveMorphism_of_topologicalKrullDim_le_one (A : Type u) [
       (tupleHom (t 0))) :=
     isClosedImmersion_adicLift 0 (q 0) _ (by rwa [tupleHom_congr ht0])
   obtain ⟨W, g, k, hg, hk, -, hkt⟩ :=
-    exists_closedImmersion_algebraization_of_isProjective A I (ambientHom A N)
-    (IsProjectiveMorphism.isProjective (isProjectiveMorphism_ambientHom A N)) Xn
+    AlgebraicGeometry.exists_closedImmersion_algebraization_of_isProjective A I (ambientHom A N)
+    (AlgebraicGeometry.IsProjectiveMorphism.isProjective (isProjectiveMorphism_ambientHom A N)) Xn
     (fun n => adicLift (q n) (tupleHom (t n))) i
     (isPullback_adicLift_tupleHom N A I q i hcart t ht) hclosed0
   refine ⟨W, g ≫ ambientHom A N, ⟨N, g, hg, rfl⟩, k, hkt, fun n => ?_⟩

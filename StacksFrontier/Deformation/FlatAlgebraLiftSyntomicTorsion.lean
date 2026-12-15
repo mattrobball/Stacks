@@ -40,9 +40,10 @@ power of `g`.
 * [Stacks Project, Tag 051C](https://stacks.math.columbia.edu/tag/051C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -657,3 +658,4 @@ theorem obstructionTorsion_of_syntomic (A' A B P' : Type u) [CommRing A'] [CommR
 end Deformation
 
 end
+end Stacks

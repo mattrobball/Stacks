@@ -47,7 +47,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [Fintype k] in
@@ -108,7 +108,7 @@ def compactSupportGradedToTrunc (n i : ℤ) :
 
 /-- `Hⁱ_c(X_k̄, -)` inverts quasi-isomorphisms of bounded below complexes. -/
 private theorem isIso_homology_map_compactSupportFrobeniusFunctor_map_of_quasiIso
-    {l : Type u} [Field l] (g : X ⟶ Spec (.of l)) (c : CompactificationOf (Over.mk g))
+    {l : Type u} [Field l] (g : X ⟶ Spec (.of l)) (c : AlgebraicGeometry.CompactificationOf (Over.mk g))
     (lbar : Type u) [Field lbar] [Algebra l lbar] (i : ℤ)
     {K L : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)} (φ : K ⟶ L) [QuasiIso φ.hom] :
     IsIso ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).map

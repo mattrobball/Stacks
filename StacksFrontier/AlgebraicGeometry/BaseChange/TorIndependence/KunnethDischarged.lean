@@ -54,7 +54,7 @@ a cycle.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -87,9 +87,9 @@ relative Künneth map (0FLP) at X ×_S Y is an isomorphism for K ∈ D_QCoh(𝒪
 M ∈ D_QCoh(𝒪_Y)"]
 theorem isIso_kunnethMapScheme
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (kunnethMap a.toLRSHom.toShHom b.toLRSHom.toShHom
       (pullback.fst a b).toLRSHom.toShHom (pullback.snd a b).toLRSHom.toShHom
       (pullback.fst a b ≫ a).toLRSHom.toShHom rfl
@@ -126,9 +126,9 @@ conjugated by the symmetries of the derived tensor product. -/
 theorem isIso_kunnethMapScheme_of_isPullback {W : Scheme.{u}} (p : W ⟶ X) (q : W ⟶ Y)
     (hW : IsPullback p q a b)
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (kunnethMap a.toLRSHom.toShHom b.toLRSHom.toShHom
       p.toLRSHom.toShHom q.toLRSHom.toShHom (p ≫ a).toLRSHom.toShHom rfl
       (congrArg (fun g : W ⟶ S => g.toLRSHom.toShHom) hW.w.symm) K M) := by
@@ -166,7 +166,7 @@ theorem isIso_kunnethMapScheme_of_isPullback {W : Scheme.{u}} (p : W ⟶ X) (q :
       (AlgebraicGeometry.projectionFormulaIsIsoOnQuasicoherent p inferInstance inferInstance
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           q.toLRSHom.toShHom).obj M) K
-        (isQCohAll_dpull q hM) hK))
+        (AlgebraicGeometry.isQCohAll_dpull q hM) hK))
 
 end IsPullback
 

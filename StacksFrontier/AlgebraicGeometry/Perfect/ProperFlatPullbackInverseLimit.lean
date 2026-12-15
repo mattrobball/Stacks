@@ -66,8 +66,8 @@ at the standard model; bijectivity is carried between models by
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -102,7 +102,7 @@ lemma isQuasicoherent_homology_of_isPerfectComplex (P : CochainComplex X.Modules
     (P.homology q).IsQuasicoherent := by
   let := HasDerivedCategory.standard X.Modules
   exact (isQuasicoherent_homologyFunctor_obj_Q_iff P q).1
-    (ProperFlatBaseChange.isQuasicoherent_homology_of_isPerfect (DerivedCategory.Q.obj P)
+    (AlgebraicGeometry.ProperFlatBaseChange.isQuasicoherent_homology_of_isPerfect (DerivedCategory.Q.obj P)
       (isPerfect_Q_obj_of_isPerfectComplex (X.toRingedSpace)
         (h := HasDerivedCategory.standard X.Modules) P hP) q)
 
@@ -120,7 +120,7 @@ theorem bijective_comp_Q_map_single_map_limitPost_of_isPerfectComplex [IsProper 
         (limit.post M (tilde.functor R ⋙ Scheme.Modules.pullback f)))) := by
   rw [StacksDraft.DerivedModel.bijective_comp_Q_map_iff h (HasDerivedCategory.standard X.Modules)]
   let := HasDerivedCategory.standard X.Modules
-  exact (bijective_comp_iff_of_iso (Iso.refl _) _ _
+  exact (CategoryTheory.Pretriangulated.bijective_comp_iff_of_iso (Iso.refl _) _ _
     ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app _)
     ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app _)
     ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).hom.naturality _)).1
@@ -194,10 +194,10 @@ theorem bijective_comp_Q_map_single_map_limitPost_of_isQuasicoherent [IsProper f
     obtain ⟨P, hP, ⟨e⟩⟩ := hE
     let P' : CochainComplex X.Modules ℤ := P
     let e' : DerivedCategory.Q.obj P' ≅ E := e
-    exact (bijective_comp_iff_of_iso e' g g (Iso.refl _) (Iso.refl _) (by simp)).1
+    exact (CategoryTheory.Pretriangulated.bijective_comp_iff_of_iso e' g g (Iso.refl _) (Iso.refl _) (by simp)).1
       (bijective_comp_Q_map_single_map_limitPost_of_isPerfectComplex f M hsurj _ P' hP)
   have hzero : ∀ E, Pf E → ∀ w' : E ⟶ Cn, w' = 0 :=
-    eq_zero_of_bijective_comp_mor₁ (Triangle.mk g v w) hT Pf hPf hbij
+    CategoryTheory.Pretriangulated.eq_zero_of_bijective_comp_mor₁ (Triangle.mk g v w) hT Pf hPf hbij
   have hQK : ∀ q : ℤ, ((DerivedCategory.homologyFunctor X.Modules q).obj
       (DerivedCategory.Q.obj K)).IsQuasicoherent :=
     fun q => (isQuasicoherent_homologyFunctor_obj_Q_iff K q).2 (hK q)
@@ -206,7 +206,7 @@ theorem bijective_comp_Q_map_single_map_limitPost_of_isQuasicoherent [IsProper f
     fun q => (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       (((DerivedCategory.homologyFunctor X.Modules 0).shiftIso 1 q (1 + q) rfl).app _).symm
       (hQK (1 + q))
-  exact bijective_comp_mor₁_of_eq_zero (Triangle.mk g v w) hT (DerivedCategory.Q.obj K)
+  exact CategoryTheory.Pretriangulated.bijective_comp_mor₁_of_eq_zero (Triangle.mk g v w) hT (DerivedCategory.Q.obj K)
     (eq_zero_of_forall_isPerfect_eq_zero hzero ⟨DerivedCategory.Q.obj K, hQK⟩)
     (eq_zero_of_forall_isPerfect_eq_zero hzero ⟨(DerivedCategory.Q.obj K)⟦(1 : ℤ)⟧, hQK₁⟩)
 
@@ -240,8 +240,8 @@ theorem bijective_comp_singleFunctor_map_limitPost (R : CommRingCat.{u}) {X : Sc
         ((DerivedCategory.homologyFunctor X.Modules q).mapIso e.symm) (hE q))
   have hL := bijective_comp_Q_map_single_map_limitPost_of_isQuasicoherent f M hsurj K hK
   have hh := (StacksDraft.DerivedModel.bijective_comp_Q_map_iff
-    (Scheme.Modules.hasDerivedCategory X) ‹_› K _).1 hL
-  exact (bijective_comp_iff_of_iso e _ _
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) ‹_› K _).1 hL
+  exact (CategoryTheory.Pretriangulated.bijective_comp_iff_of_iso e _ _
     ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app _).symm
     ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app _).symm
     ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).inv.naturality _)).1 hh

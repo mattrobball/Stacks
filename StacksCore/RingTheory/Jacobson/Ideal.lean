@@ -22,9 +22,11 @@ The Jacobson radical is spelled `Ring.jacobson R`, as in the lemmas cited above
 
 @[expose] public section
 
+namespace Stacks
 variable {R : Type*} [CommRing R]
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- **Stacks 0AME**, (1) ⇔ (2): an ideal is contained in the Jacobson radical if and only if
 every element of `1 + I` is a unit.
@@ -53,3 +55,4 @@ theorem isUnit_of_isUnit_quotient_mk (I : Ideal R) (h : I ≤ Ring.jacobson R) (
   exact isUnit_of_mul_isUnit_left <| Ideal.isUnit_of_sub_one_mem_jacobson _ <| h hy
 
 end Ideal
+end Stacks

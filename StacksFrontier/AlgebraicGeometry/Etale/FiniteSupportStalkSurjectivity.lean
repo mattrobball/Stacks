@@ -85,14 +85,16 @@ type-correctness check.
 * [Stacks Project, Tag 04DH](https://stacks.math.columbia.edu/tag/04DH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section OpenSupport
 
@@ -101,15 +103,15 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (s : GeometricPoi
 /-- An open of `X_V` whose structure morphism to `V` is finite is an eligible support. -/
 public theorem isFiniteSupport_of_isFinite_opens (V : SmallEtale B Y.obj Y.property)
     (O : ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)).Opens)
-    (hfin : IsFinite (O.ι ≫ B.inclusion.map (pullback.fst V.obj.hom f))) :
+    (hfin : AlgebraicGeometry.IsFinite (O.ι ≫ B.inclusion.map (pullback.fst V.obj.hom f))) :
     IsFiniteSupport B f V (O : Set ((SmallEtale.toScheme B X.obj X.property).obj
       (baseChange B f V))) :=
   ⟨O.toScheme, O.ι, inferInstance, hfin, O.range_ι⟩
 
 /-- If a morphism factors through an open `O` via `m`, each of its points lies in `O`. -/
-private theorem base_mem_opens_of_comp_eq {X T : Scheme.{u}} (O : X.Opens) (m : T ⟶ O.toScheme)
+private theorem base_mem_opens_of_comp_eq {X T : AlgebraicGeometry.Scheme.{u}} (O : X.Opens) (m : T ⟶ O.toScheme)
     (e : T ⟶ X) (hp : m ≫ O.ι = e) (t : T) : e.base t ∈ (O : Set X) := by
-  rw [← hp, ← Scheme.Opens.range_ι O]
+  rw [← hp, ← AlgebraicGeometry.Scheme.Opens.range_ι O]
   exact ⟨m.base t, rfl⟩
 
 /-- A point of the geometric fibre whose lift meets an open of `X_V` has its whole image in it. -/
@@ -120,7 +122,7 @@ public theorem fiberPointLift_range_subset_opens (V : SmallEtale B Y.obj Y.prope
       (O : Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)))) :
     Set.range (fiberPointLift B f s V u x).base ⊆ Set.range O.ι.base := by
   rintro _ ⟨z, rfl⟩
-  rw [Subsingleton.elim z default, Scheme.Opens.range_ι]
+  rw [Subsingleton.elim z default, AlgebraicGeometry.Scheme.Opens.range_ι]
   exact hx
 
 /-- **Uniqueness of the point of the geometric fibre lifting into a singleton-fibre open.** -/
@@ -146,9 +148,9 @@ public theorem eq_of_fiberPointLift_mem_of_preimage_singleton (V : SmallEtale B 
       ∃ l : s.source ⟶ O.toScheme, l ≫ O.ι = fiberPointLift B f s V u y ∧
         l ≫ g = u.val ∧ l.base (IsLocalRing.closedPoint s.residueField) = z := by
     intro y hy
-    set l := IsOpenImmersion.lift O.ι (fiberPointLift B f s V u y)
+    set l := AlgebraicGeometry.IsOpenImmersion.lift O.ι (fiberPointLift B f s V u y)
       (fiberPointLift_range_subset_opens B f s V u y O hy) with hl
-    have hlO : l ≫ O.ι = fiberPointLift B f s V u y := IsOpenImmersion.lift_fac _ _ _
+    have hlO : l ≫ O.ι = fiberPointLift B f s V u y := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have hlg : l ≫ g = u.val := by
       rw [hg, ← Category.assoc, hlO]
       exact fiberPointLift_comp_fst B f s V u y
@@ -223,7 +225,7 @@ public theorem fiberStalkComponent_openSupport (V : SmallEtale B Y.obj Y.propert
     change (p.val ≫ (SmallEtale.toScheme B X.obj X.property).map
       (openObjectHomOfLE B X.obj X.property (baseChange B f V) hle)) ≫
       (finiteSupportOpen B f V E).ι = fiberPointLift B f s V u x
-    rw [openObjectHomOfLE_map, Category.assoc, Scheme.homOfLE_ι]
+    rw [openObjectHomOfLE_map, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact hp
   have hrestr : F.obj.map (openObjectHomOfLE B X.obj X.property (baseChange B f V) hle).op a.val =
       F.obj.map τ.op a₀ := by
@@ -239,7 +241,7 @@ public theorem fiberStalkComponent_openSupport (V : SmallEtale B Y.obj Y.propert
       (openObject B X.obj X.property (baseChange B f V) O) p) hrestr).trans
     (etaleGerm_map B X.obj X.property (x.toGeometricPoint B f s) F.obj τ q p hτ a₀))
 
-variable [LocallyOfFiniteType (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
 
 open Classical in
 /-- If exactly one point of the geometric fibre lifts into the support, the germ decomposition of
@@ -263,7 +265,7 @@ public theorem fiberStalkSum_eq_of_unique (V : SmallEtale B Y.obj Y.property)
     exact fiberStalkComponent_eq_zero_of_notMem B f s F V u E a y
       (fun hmem => hy (huniq y hmem))
 
-variable [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 open Classical in
 /-- **The surjectivity input of Stacks 0F6P, discharged.** The preimage of a single-summand germ
@@ -282,7 +284,7 @@ public theorem exists_preimage_of_openFiniteSupport
     (τ : openObject B X.obj X.property (baseChange B f U.obj) O ⟶ W)
     (p : (geometricPointFiber B X.obj X.property (x.toGeometricPoint B f s)).obj
       (openObject B X.obj X.property (baseChange B f U.obj) O))
-    (hfin : IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)))
+    (hfin : AlgebraicGeometry.IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)))
     (hfib : (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)).base ⁻¹'
       {(O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)).base z} = {z})
     (hz : (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)).base z = U.val.val.base default)
@@ -346,7 +348,7 @@ public theorem surjective_finiteSupportStalkToFiberStalks_of_exists_openSupport
         (τ : openObject B X.obj X.property (baseChange B f U.obj) O ⟶ W)
         (p : (geometricPointFiber B X.obj X.property (x.toGeometricPoint B f s)).obj
           (openObject B X.obj X.property (baseChange B f U.obj) O)),
-        IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)) ∧
+        AlgebraicGeometry.IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)) ∧
         (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)).base ⁻¹'
             {(O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)).base z} = {z} ∧
         (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)).base z = U.val.val.base default ∧
@@ -411,3 +413,4 @@ end OpenSupport
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

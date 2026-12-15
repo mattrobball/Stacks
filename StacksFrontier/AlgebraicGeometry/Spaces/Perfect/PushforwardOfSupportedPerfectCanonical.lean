@@ -30,6 +30,7 @@ zero on `U` and to `E` on `V`, and perfectness is local on `X_étale`.
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isRightDerivedFunctor
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -44,15 +45,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -171,3 +173,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

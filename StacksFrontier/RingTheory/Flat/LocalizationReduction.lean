@@ -50,7 +50,7 @@ device `StacksDraft.TorAmplitude.cokernel_flat_of_torAmplitude` uses internally.
 * [Stacks Project, Tag 0H85](https://stacks.math.columbia.edu/tag/0H85)
 -/
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.TorAmplitude
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StacksDraft.TorAmplitude
 
 namespace Stacks.Flatness.LocalizationReduction
 

@@ -144,8 +144,8 @@ composite `f ≫ g` is `g`, read on sections there, applied to the section attac
 sides are the value at `1` of a composite of morphisms of presheaves of modules, so this is
 `rfl`. -/
 theorem tensorUnitHomAddEquiv_comp {T : C} (hT : IsTerminal T)
-    {F G : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
-    (f : 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) ⟶ F) (g : F ⟶ G) :
+    {F G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
+    (f : 𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) ⟶ F) (g : F ⟶ G) :
     tensorUnitHomAddEquiv 𝒪 h𝒪 hT G (f ≫ g)
       = ConcreteCategory.hom (g.val.app (op T)) (tensorUnitHomAddEquiv 𝒪 h𝒪 hT F f) :=
   rfl
@@ -153,8 +153,8 @@ theorem tensorUnitHomAddEquiv_comp {T : C} (hT : IsTerminal T)
 /-- **The function of an invertible endomorphism of the monoidal unit is invertible.** The scalar
 of a composite is the product of the scalars and the scalar of the identity is `1`, so the scalar
 of the inverse inverts it. -/
-theorem isUnit_unitScalar (T : C) (b : 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) ⟶
-      𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) [IsIso b] :
+theorem isUnit_unitScalar (T : C) (b : 𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) ⟶
+      𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) [IsIso b] :
     IsUnit (unitScalarOnSite 𝒪 h𝒪 T b) :=
   ⟨⟨unitScalarOnSite 𝒪 h𝒪 T b, unitScalarOnSite 𝒪 h𝒪 T (inv b),
       (unitScalarOnSite_comp 𝒪 h𝒪 T b (inv b)).symm.trans
@@ -222,10 +222,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 `PresheafOfModules.sheafifyUnit` at the monoidal unit, and naming it is what keeps the element
 `1` at a spelling the rewrites of this section can see — the same device as
 `Stacks.TwistedSections.unitOneOpen` on a scheme. -/
-abbrev unitUnderlying : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj :=
-  (SheafOfModules.forget (structureSheaf 𝒪 h𝒪) ⋙
-    PresheafOfModules.restrictScalars (𝟙 (structureSheaf 𝒪 h𝒪).obj)).obj
-      (SheafOfModules.unit (structureSheaf 𝒪 h𝒪))
+abbrev unitUnderlying : PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj :=
+  (SheafOfModules.forget (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪) ⋙
+    PresheafOfModules.restrictScalars (𝟙 (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)).obj
+      (SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 /-- **The section `1` of the free rank-one sheaf over an object of the site**, at the spelling
 `PresheafOfModules.sheafifyUnit` consumes. -/
@@ -243,15 +243,15 @@ theorem map_overUnitOne {A B : C} (f : B ⟶ A) :
 `AlgebraicGeometry.SheafOfModules.unitIso`, which is the sheafification counit, so its inverse
 *is* the sheafification unit on sections. -/
 theorem tensorUnitHomAddEquiv_id_eq {T : C} (hT : IsTerminal T) :
-    tensorUnitHomAddEquiv 𝒪 h𝒪 hT (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) (𝟙 _)
+    tensorUnitHomAddEquiv 𝒪 h𝒪 hT (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) (𝟙 _)
       = PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-        (𝟙 (structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪)) (op T) (overUnitOne 𝒪 h𝒪 T) :=
-  (rfl : tensorUnitHomAddEquiv 𝒪 h𝒪 hT (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) (𝟙 _)
+        (𝟙 (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪)) (op T) (overUnitOne 𝒪 h𝒪 T) :=
+  (rfl : tensorUnitHomAddEquiv 𝒪 h𝒪 hT (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) (𝟙 _)
       = PresheafOfModules.Hom.app
         (AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).inv.val (op T)
         (overUnitOne 𝒪 h𝒪 T)).trans
-    (PresheafOfModules.sheafifyCounitIso_inv_apply (𝟙 (structureSheaf 𝒪 h𝒪).obj)
-      (SheafOfModules.unit (structureSheaf 𝒪 h𝒪)) (op T) (overUnitOne 𝒪 h𝒪 T))
+    (PresheafOfModules.sheafifyCounitIso_inv_apply (𝟙 (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)
+      (SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) (op T) (overUnitOne 𝒪 h𝒪 T))
 
 variable (U : C) [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
@@ -312,8 +312,8 @@ theorem sliceComparison_app_sheafifyUnit_apply
 slice site over `U`.** The lax unit is a morphism `𝟙_ ⟶ 𝟙_|_U` out of the monoidal unit of the
 modules on the slice site, so the bridge
 `Stacks.SheafInternalHom.SliceRestriction.overTensorUnitHomAddEquiv` reads it as a section. -/
-def overUnitSection : (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))).val.obj (op U) :=
-  overTensorUnitHomAddEquiv 𝒪 h𝒪 U (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)))
+def overUnitSection : (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))).val.obj (op U) :=
+  overTensorUnitHomAddEquiv 𝒪 h𝒪 U (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)))
     (Functor.LaxMonoidal.ε (overFunctor 𝒪 h𝒪 U))
 
 /-- **The slice-unit section is the unit image of the function `1`.** Reading the lax unit as a
@@ -325,7 +325,7 @@ that unit image to the unit image of `1` on the site. -/
 theorem overUnitSection_eq_sheafifyUnit_one :
     overUnitSection 𝒪 h𝒪 U =
       PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-        (𝟙 (structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪)) (op U) (overUnitOne 𝒪 h𝒪 U) :=
+        (𝟙 (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪)) (op U) (overUnitOne 𝒪 h𝒪 U) :=
   (rfl : overUnitSection 𝒪 h𝒪 U =
       PresheafOfModules.Hom.app
         ((AlgebraicGeometry.SheafOfModules.unitIso (sliceRingPresheaf 𝒪 U)
@@ -339,7 +339,7 @@ theorem overUnitSection_eq_sheafifyUnit_one :
           (SheafOfModules.unit (sliceStructureSheaf 𝒪 h𝒪 U)) (op (Over.mk (𝟙 U)))
           (overUnitOne 𝒪 h𝒪 U))).trans
       (congrArg (fun φ : (𝟙_ (SheafOfModules.{w} (sliceStructureSheaf 𝒪 h𝒪 U))) ⟶
-          (overFunctor 𝒪 h𝒪 U).obj (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) =>
+          (overFunctor 𝒪 h𝒪 U).obj (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) =>
         PresheafOfModules.Hom.app φ.val (op (Over.mk (𝟙 U)))
           (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
             (𝟙 (sliceStructureSheaf 𝒪 h𝒪 U).obj)
@@ -359,19 +359,19 @@ for the lax unit `ε` of
 `Stacks.SheafInternalHom.SliceRestriction.overFunctorMonoidal`. -/
 theorem overUnitSection_eq {T : C} (hT : IsTerminal T) :
     overUnitSection 𝒪 h𝒪 U
-      = (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))).val.map (hT.from U).op
+      = (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))).val.map (hT.from U).op
           (tensorUnitHomAddEquiv 𝒪 h𝒪 hT
-            (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) (𝟙 _)) :=
+            (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) (𝟙 _)) :=
   (overUnitSection_eq_sheafifyUnit_one 𝒪 h𝒪 U).trans
     (((congrArg (fun z : (unitUnderlying 𝒪 h𝒪).obj (op U) =>
           PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-            (𝟙 (structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪)) (op U) z)
+            (𝟙 (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪)) (op U) z)
         (map_overUnitOne (𝒪 := 𝒪) (h𝒪 := h𝒪) (f := hT.from U)).symm).trans
       (PresheafOfModules.naturality_apply
-        (PresheafOfModules.sheafifyUnit (𝟙 (structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪))
+        (PresheafOfModules.sheafifyUnit (𝟙 (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj) (unitUnderlying 𝒪 h𝒪))
         (hT.from U).op (overUnitOne 𝒪 h𝒪 T))).trans
       (congrArg (fun z =>
-          (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))).val.map (hT.from U).op z)
+          (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))).val.map (hT.from U).op z)
         (tensorUnitHomAddEquiv_id_eq 𝒪 h𝒪 hT).symm))
 
 /-- **The slice-unit bridge computes the restriction of the global section.** For `u` a morphism
@@ -386,8 +386,8 @@ the *slice* site over an open `V` it is the same statement for a further open `V
 what reading Stacks Tag 0B5L's comparison map over the smaller open as a section of `ℱ` over `V'`
 needs. -/
 theorem overTensorUnitHomAddEquiv_eps_comp {T : C} (hT : IsTerminal T)
-    (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
-    (u : 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) ⟶ F) :
+    (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
+    (u : 𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) ⟶ F) :
     overTensorUnitHomAddEquiv 𝒪 h𝒪 U F
         (Functor.LaxMonoidal.ε (overFunctor 𝒪 h𝒪 U) ≫ (overFunctor 𝒪 h𝒪 U).map u)
       = F.val.map (hT.from U).op (tensorUnitHomAddEquiv 𝒪 h𝒪 hT F u) :=
@@ -398,10 +398,10 @@ theorem overTensorUnitHomAddEquiv_eps_comp {T : C} (hT : IsTerminal T)
         (overUnitSection_eq 𝒪 h𝒪 U hT)).trans
       (PresheafOfModules.naturality_apply u.val (hT.from U).op
         (tensorUnitHomAddEquiv 𝒪 h𝒪 hT
-          (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) (𝟙 _)))).trans
+          (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) (𝟙 _)))).trans
       (congrArg (fun z => F.val.map (hT.from U).op z)
         ((Stacks.SectionRingGeometric.tensorUnitHomAddEquiv_comp 𝒪 h𝒪 hT
-            (𝟙 (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)))) u).symm.trans
+            (𝟙 (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)))) u).symm.trans
           (congrArg (fun z => tensorUnitHomAddEquiv 𝒪 h𝒪 hT F z) (Category.id_comp u)))))
 
 end Site

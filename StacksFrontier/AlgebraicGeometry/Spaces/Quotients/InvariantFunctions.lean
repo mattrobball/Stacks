@@ -67,16 +67,18 @@ equation needed to build that map is not an assumption: it is
 * [Stacks Project, Tag 04AA](https://stacks.math.columbia.edu/tag/04AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+variable (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
 
 /-! ### Pulling functions back along a morphism -/
 
@@ -217,3 +219,4 @@ noncomputable abbrev HasInvariantFunctions {R U : Over B} {X : AlgebraicSpaces s
 end AlgebraicGeometry.Space
 
 end
+end Stacks

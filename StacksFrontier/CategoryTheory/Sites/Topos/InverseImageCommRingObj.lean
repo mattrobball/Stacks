@@ -122,7 +122,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{ww} RingCat.{ww})]
 from a sheaf of commutative rings `𝒪` to the sheaf of sets `Φ(𝒪)` is the structure that the
 inverse-image sheaf of commutative rings puts on its own underlying sheaf of sets. -/
 theorem commRingObjObj_eq_sheafCommRingObj :
-    Φ.commRingObjObj (Stacks.underlyingRingSheaf K O) =
+    (CategoryTheory.Functor.commRingObjObj Φ (Stacks.underlyingRingSheaf K O)) =
       Stacks.sheafCommRingObj J (pullbackCommRingSheaf J Φ O) := by
   have key {A : Sheaf K (Type ww')} (f : A ⊗ A ⟶ A) (g : Φ.obj A ⊗ Φ.obj A ⟶ Φ.obj A)
       (h : Φ.map f = Limits.prodComparison Φ A A ≫ g) :

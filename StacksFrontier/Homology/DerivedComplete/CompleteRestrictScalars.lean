@@ -28,9 +28,10 @@ the derived-complete objects of `D(A)` for `I`. Equivalently, the inverse image 
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -70,7 +71,7 @@ additive functor and the image of its homology. -/
 private noncomputable def mapHomologicalComplexCompHomologyFunctorIso
     {C : Type u} [Category C] [Abelian C] [HasDerivedCategory C]
     {D : Type v} [Category D] [Abelian D] [HasDerivedCategory D]
-    (F : Functor C D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
+    (F : CategoryTheory.Functor C D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (n : ℤ) :
     F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) n ≅
@@ -83,7 +84,7 @@ private noncomputable def mapHomologicalComplexCompHomologyFunctorIso
 private noncomputable def mapDerivedCategoryCompHomologyFunctorIso
     {C : Type u} [Category C] [Abelian C] [HasDerivedCategory C]
     {D : Type v} [Category D] [Abelian D] [HasDerivedCategory D]
-    (F : Functor C D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
+    (F : CategoryTheory.Functor C D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (n : ℤ) :
     F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor D n ≅
       DerivedCategory.homologyFunctor C n ⋙ F :=
@@ -154,3 +155,4 @@ public theorem isDerivedComplete_restrictScalars_iff
 end
 
 end
+end Stacks

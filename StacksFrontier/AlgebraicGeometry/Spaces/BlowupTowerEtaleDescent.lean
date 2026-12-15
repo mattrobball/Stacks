@@ -97,17 +97,19 @@ pullbacks are then canonically isomorphic over the cospan.
 * [Stacks Project, Tag 041Y](https://stacks.math.columbia.edu/tag/041Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -160,11 +162,11 @@ canonically isomorphic. -/
 theorem isIso_pullback_snd_of_isIso_pullback_snd_hom {X Y Z : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (c : Z ⟶ X) (h : IsIso (pullback.snd f.hom c.hom)) :
     IsIso (pullback.snd f c) := by
-  have hP : IsAlgebraicSpace B S hS (pullback f.hom c.hom) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f.hom c.hom) :=
     isAlgebraicSpace_pullback B S hS f.hom c.hom Y.property Z.property X.property
   have h' : IsPullback
       (ObjectProperty.homMk (pullback.fst f.hom c.hom) :
-        (⟨pullback f.hom c.hom, hP⟩ : AlgebraicSpaces B S hS) ⟶ Y)
+        (⟨Limits.pullback f.hom c.hom, hP⟩ : AlgebraicSpaces B S hS) ⟶ Y)
       (ObjectProperty.homMk (pullback.snd f.hom c.hom)) f c :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS T))
@@ -172,7 +174,7 @@ theorem isIso_pullback_snd_of_isIso_pullback_snd_hom {X Y Z : AlgebraicSpaces B 
   have hsq : IsPullback (pullback.fst f c) (pullback.snd f c) f c :=
     IsPullback.of_hasPullback f c
   have hhom : IsIso (ObjectProperty.homMk (pullback.snd f.hom c.hom) :
-      (⟨pullback f.hom c.hom, hP⟩ : AlgebraicSpaces B S hS) ⟶ Z) :=
+      (⟨Limits.pullback f.hom c.hom, hP⟩ : AlgebraicSpaces B S hS) ⟶ Z) :=
     (ObjectProperty.isIso_hom_iff _).mp h
   rw [← hsq.isoIsPullback_hom_snd _ _ h']
   exact inferInstanceAs (IsIso ((hsq.isoIsPullback _ _ h').hom ≫ _))
@@ -301,3 +303,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

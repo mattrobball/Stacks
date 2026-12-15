@@ -80,7 +80,7 @@ theorem mem_span_eval_of_generatingSections (M : Y.Modules) [M.IsQuasicoherent]
   classical
   obtain ⟨z, hz⟩ := @Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen Y
     (SheafOfModules.free σ.I) M σ.π inferInstance inferInstance σ.epi O hO y
-  have hqc : (Opens.grothendieckTopology (Y : TopCat.{u})).IsQuasiCompactObject O :=
+  have hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology (Y : TopCat.{u})) O) :=
     Stacks.SheafOfModules.isQuasiCompactObject_of_isCompact O hO.isCompact
   obtain ⟨c, rfl⟩ := (Stacks.Sites.bijective_freeSectionsMap (R := Y.ringCatSheaf) σ.I O hqc).2 z
   have hdec := AlgebraicGeometry.Space.AffineExtension.freeHomEquiv_symm_app_freeSectionsMap

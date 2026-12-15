@@ -44,12 +44,12 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X : Scheme.{u}} (sX : X �
 so on `γ`: both classes on `X ×_S ∐ Zᵢ` are determined by their restrictions to the open and
 closed pieces `X ×_S Zᵢ`, and there they are `eᵢ` times the two sides of the hypothesis. -/
 theorem cap_mk_sigma_eq_chowGroupDegreeEquiv
-    (hint : ∀ {T : Scheme.{u}} (t : T ⟶ C.S) [LocallyOfFiniteType t] [IsIntegral T] (k : ℤ),
+    (hint : ∀ {T : Scheme.{u}} (t : T ⟶ C.S) [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T] (k : ℤ),
       c.cap t k (chowGroupCongr C (Category.comp_id t).symm k
           (QuotientAddGroup.mk' (rationalEquivalences C t k) (fundamentalCycle C t k))) ≍
         QuotientAddGroup.mk' (rationalEquivalences C (pullback.fst sX t ≫ sX) (n + k - 1))
           (exteriorProductDedekindCycles C sX t n k a (fundamentalCycle C t k)))
-    {I : Type u} (Z : I → Scheme.{u}) [∀ i, IsIntegral (Z i)] (h : (∐ Z : Scheme.{u}) ⟶ C.S)
+    {I : Type u} (Z : I → Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (Z i)] (h : (∐ Z : Scheme.{u}) ⟶ C.S)
     [LocallyOfFiniteType h] [∀ i, LocallyOfFiniteType (Sigma.ι Z i ≫ h)] (k : ℤ) (e : I → ℤ)
     (γ : CycleGroup C h k)
     (hγ : ∀ i z, γ.val (Sigma.ι Z i z) = (e i • fundamentalCycle C (Sigma.ι Z i ≫ h) k).val z)
@@ -102,17 +102,17 @@ let `γ` be the cycle on `∐ Zᵢ` which is `b(ptᵢ)` at the generic point of 
 elsewhere. Then `(1 × ∐ vᵢ)_*(a × γ) = a × b`. -/
 theorem properPushforward_exteriorProductDedekindCycles_sigmaDesc {U : Scheme.{u}} (u : U ⟶ C.S)
     [LocallyOfFiniteType u] (k : ℤ) (b : CycleGroup C u k) {I : Type u} (Z : I → Scheme.{u})
-    [∀ i, IsIntegral (Z i)] (v : ∀ i, Z i ⟶ U) [∀ i, IsClosedImmersion (v i)]
-    [IsProper (Sigma.desc v)] (pt : I → U) (hpt : Function.Injective pt)
+    [∀ i, AlgebraicGeometry.IsIntegral (Z i)] (v : ∀ i, Z i ⟶ U) [∀ i, IsClosedImmersion (v i)]
+    [IsProper (Limits.Sigma.desc v)] (pt : I → U) (hpt : Function.Injective pt)
     (hb : Function.support (b.val : U → ℤ) ⊆ Set.range pt)
     (hvgen : ∀ i, (v i).base (genericPoint (Z i)) = pt i)
-    (γ : CycleGroup C (Sigma.desc v ≫ u) k)
+    (γ : CycleGroup C (Limits.Sigma.desc v ≫ u) k)
     (hγ : ∀ i z, γ.val (Sigma.ι Z i z) = open Classical in
       if z = genericPoint (Z i) then b.val (pt i) else 0) :
-    properPushforward C (pullback.fst sX (Sigma.desc v ≫ u) ≫ sX)
-        (pullback.fst sX u ≫ sX) (testBaseChangeMapOfEq sX u (Sigma.desc v) (Sigma.desc v ≫ u) rfl)
+    properPushforward C (pullback.fst sX (Limits.Sigma.desc v ≫ u) ≫ sX)
+        (pullback.fst sX u ≫ sX) (testBaseChangeMapOfEq sX u (Limits.Sigma.desc v) (Limits.Sigma.desc v ≫ u) rfl)
         (by rw [testBaseChangeMapOfEq_fst_assoc]) (n + k - 1)
-        (exteriorProductDedekindCycles C sX (Sigma.desc v ≫ u) n k a γ) =
+        (exteriorProductDedekindCycles C sX (Limits.Sigma.desc v ≫ u) n k a γ) =
       exteriorProductDedekindCycles C sX u n k a b := by
   classical
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ ?_)
@@ -142,7 +142,7 @@ which is `b(i)[Zᵢ]` on the summand `Zᵢ`. Capping commutes with `π_*`, and s
 product, by `Stacks.Chow.properPushforward_exteriorProductDedekindCycles_sigmaDesc`. On
 `X ×_S ∐ Zᵢ` the two classes agree by `Stacks.Chow.cap_mk_sigma_eq_chowGroupDegreeEquiv`. -/
 theorem cap_heq_exteriorProductDedekindCycles_of_forall_isIntegral (hnp : n = 1 - p)
-    (hint : ∀ {T : Scheme.{u}} (t : T ⟶ C.S) [LocallyOfFiniteType t] [IsIntegral T] (k : ℤ),
+    (hint : ∀ {T : Scheme.{u}} (t : T ⟶ C.S) [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T] (k : ℤ),
       c.cap t k (chowGroupCongr C (Category.comp_id t).symm k
           (QuotientAddGroup.mk' (rationalEquivalences C t k) (fundamentalCycle C t k))) ≍
         QuotientAddGroup.mk' (rationalEquivalences C (pullback.fst sX t ≫ sX) (n + k - 1))
@@ -158,34 +158,34 @@ theorem cap_heq_exteriorProductDedekindCycles_of_forall_isIntegral (hnp : n = 1 
   let Z : ↥(Function.support (b.val : U → ℤ)) → Scheme.{u} := fun i ↦
     (integralComponentAt (i : U)).subscheme
   let v : ∀ i, Z i ⟶ U := fun i ↦ (integralComponentAt (i : U)).subschemeι
-  have _ : ∀ i, IsIntegral (Z i) := fun i ↦ isIntegral_integralComponentAt _
-  have _ : IsProper (Sigma.desc v) :=
+  have _ : ∀ i, AlgebraicGeometry.IsIntegral (Z i) := fun i ↦ isIntegral_integralComponentAt _
+  have _ : IsProper (Limits.Sigma.desc v) :=
     isProper_sigmaDesc_of_locallyFinite Z v (locallyFinite_range_subschemeι_support C u k b)
   have hvgen : ∀ i, (v i).base (genericPoint (Z i)) = (i : U) := fun i ↦
     subschemeι_genericPoint_integralComponentAt (i : U)
-  have hdim : ∀ i, relativeDimension C.dimensionFunction (Sigma.ι Z i ≫ Sigma.desc v ≫ u)
+  have hdim : ∀ i, relativeDimension C.dimensionFunction (Sigma.ι Z i ≫ Limits.Sigma.desc v ≫ u)
       (genericPoint (Z i)) = k := fun i ↦ by
     rw [← Category.assoc, Sigma.ι_comp_desc, relativeDimension_comp_closedImmersion, hvgen]
     exact (mem_cyclesOfDimension_iff_forall_point C u k b.val).1 b.property _ i.property
-  obtain ⟨γ, hγ⟩ := exists_cycleGroup_of_sigma C Z (Sigma.desc v ≫ u)
-    (fun i ↦ Sigma.ι Z i ≫ Sigma.desc v ≫ u) (fun i ↦ rfl) k
-    (fun i ↦ b.val (i : U) • fundamentalCycle C (Sigma.ι Z i ≫ Sigma.desc v ≫ u) k)
+  obtain ⟨γ, hγ⟩ := exists_cycleGroup_of_sigma C Z (Limits.Sigma.desc v ≫ u)
+    (fun i ↦ Sigma.ι Z i ≫ Limits.Sigma.desc v ≫ u) (fun i ↦ rfl) k
+    (fun i ↦ b.val (i : U) • fundamentalCycle C (Sigma.ι Z i ≫ Limits.Sigma.desc v ≫ u) k)
   have hγval : ∀ i (z : Z i), γ.val (Sigma.ι Z i z) =
       if z = genericPoint (Z i) then b.val (i : U) else 0 := fun i z ↦ by
     rw [hγ i z]
-    change b.val (i : U) * (fundamentalCycle C (Sigma.ι Z i ≫ Sigma.desc v ≫ u) k).val z = _
+    change b.val (i : U) * (fundamentalCycle C (Sigma.ι Z i ≫ Limits.Sigma.desc v ≫ u) k).val z = _
     rw [fundamentalCycle_eq_single C _ genericPoints_eq_singleton (hdim i) (Field.toIsField _)]
     by_cases hz : z = genericPoint (Z i) <;>
       simp [Function.locallyFinsuppWithin.single_apply, hz]
   -- `π_*γ = b`
   have hres : ∀ x : (∐ Z : Scheme.{u}),
-      Function.Bijective (((Sigma.desc v).residueFieldMap x).hom) := by
+      Function.Bijective (((Limits.Sigma.desc v).residueFieldMap x).hom) := by
     have _ : ∀ i, SurjectiveOnStalks (v i) := fun i ↦ inferInstance
-    have _ : SurjectiveOnStalks (Sigma.desc v) := surjectiveOnStalks_sigmaDesc Z v
+    have _ : SurjectiveOnStalks (Limits.Sigma.desc v) := surjectiveOnStalks_sigmaDesc Z v
     exact fun x ↦ bijective_residueFieldMap_of_surjective_stalkMap _ x
-      ((Sigma.desc v).stalkMap_surjective x)
-  have hpush : properPushforward C (Sigma.desc v ≫ u) u (Sigma.desc v) rfl k γ = b := by
-    refine properPushforward_eq_of_support_section C u (Sigma.desc v ≫ u) (Sigma.desc v) rfl k
+      ((Limits.Sigma.desc v).stalkMap_surjective x)
+  have hpush : properPushforward C (Limits.Sigma.desc v ≫ u) u (Limits.Sigma.desc v) rfl k γ = b := by
+    refine properPushforward_eq_of_support_section C u (Limits.Sigma.desc v ≫ u) (Limits.Sigma.desc v) rfl k
       hres b γ (fun i ↦ Sigma.ι Z i (genericPoint (Z i))) (fun i ↦ ?_) (fun i ↦ ?_)
       (fun x hx ↦ ?_)
     · rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
@@ -199,18 +199,18 @@ theorem cap_heq_exteriorProductDedekindCycles_of_forall_isIntegral (hnp : n = 1 
   -- the cap side through the pushforward
   obtain ⟨b', hb', hbmk⟩ := exists_chowGroupCongr_mk C (Category.comp_id u).symm k b
   obtain ⟨γ', hγ', -⟩ :=
-    exists_chowGroupCongr_mk C (Category.comp_id (Sigma.desc v ≫ u)).symm k γ
-  have hpush' : properPushforward C ((Sigma.desc v ≫ u) ≫ 𝟙 C.S) (u ≫ 𝟙 C.S) (Sigma.desc v)
+    exists_chowGroupCongr_mk C (Category.comp_id (Limits.Sigma.desc v ≫ u)).symm k γ
+  have hpush' : properPushforward C ((Limits.Sigma.desc v ≫ u) ≫ 𝟙 C.S) (u ≫ 𝟙 C.S) (Limits.Sigma.desc v)
       (by simp) k γ' = b' := by
     refine Subtype.ext ?_
     rw [properPushforward_val_congr C (Category.comp_id _) (Category.comp_id u) _ _ rfl γ' γ
       hγ', hpush, hb']
   have hpp : ProperPushforwardDescends C := properPushforwardDescends C
-  rw [hbmk, ← hpush', ← properChowPushforward_mk C _ _ (Sigma.desc v) _ k (hpp _ _ _ _ _),
-    c.cap_properChowPushforward hpp u (Sigma.desc v) (Sigma.desc v ≫ u) rfl
-      (testBaseChangeMapOfEq sX u (Sigma.desc v) (Sigma.desc v ≫ u) rfl)
+  rw [hbmk, ← hpush', ← properChowPushforward_mk C _ _ (Limits.Sigma.desc v) _ k (hpp _ _ _ _ _),
+    c.cap_properChowPushforward hpp u (Limits.Sigma.desc v) (Limits.Sigma.desc v ≫ u) rfl
+      (testBaseChangeMapOfEq sX u (Limits.Sigma.desc v) (Limits.Sigma.desc v ≫ u) rfl)
       (testBaseChangeMapOfEq_fst _ _ _ _ _) (testBaseChangeMapOfEq_snd _ _ _ _ _) k,
-    cap_mk_sigma_eq_chowGroupDegreeEquiv C G sX n p c a hint Z (Sigma.desc v ≫ u) k
+    cap_mk_sigma_eq_chowGroupDegreeEquiv C G sX n p c a hint Z (Limits.Sigma.desc v ≫ u) k
       (fun i ↦ b.val (i : U)) γ hγ γ' hγ' hdeg,
     properChowPushforward_chowGroupDegreeEquiv C _ _ _ _ hdeg (hpp _ _ _ _ _),
     properChowPushforward_mk,
@@ -225,7 +225,7 @@ end Reduction
 section Fundamental
 
 variable (C : ChowSituation.{u}) {X T : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  [IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t] (n : ℤ)
+  [AlgebraicGeometry.IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t] (n : ℤ)
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType t] in
 /-- The product `closure {x} ×_S T` with the whole of an integral scheme `T` is the inverse image
@@ -245,7 +245,7 @@ the inverse image of `closure {x}` under `pr_X : X ×_S T ⟶ X`, the terms bein
 defining rule of Stacks section 42.63. -/
 theorem exteriorProductDedekindCycles_fundamentalCycle_apply (m : ℤ)
     (hm : relativeDimension C.dimensionFunction t (genericPoint T) = m) (a : CycleGroup C sX n)
-    (z : (pullback sX t : Scheme.{u})) :
+    (z : (Limits.pullback sX t : Scheme.{u})) :
     (exteriorProductDedekindCycles C sX t n m a (fundamentalCycle C t m)).val z =
       ∑ᶠ x : X, open Classical in
         if DominatesBaseComponent C sX x ∨ DominatesBaseComponent C t (genericPoint T) then
@@ -285,7 +285,7 @@ component of the base is flat pullback along the first projection**, coefficient
 theorem exteriorProductDedekindCycles_fundamentalCycle_apply_of_dominates
     [Flat (pullback.fst sX t)] (hdom : DominatesBaseComponent C t (genericPoint T)) (m : ℤ)
     (hm : relativeDimension C.dimensionFunction t (genericPoint T) = m) (a : CycleGroup C sX n)
-    (z : (pullback sX t : Scheme.{u})) :
+    (z : (Limits.pullback sX t : Scheme.{u})) :
     (exteriorProductDedekindCycles C sX t n m a (fundamentalCycle C t m)).val z =
       a.val ((pullback.fst sX t).base z) * flatPullbackWeight C (pullback.fst sX t ≫ sX)
         (pullback.fst sX t) (n + m - 1) z := by
@@ -319,7 +319,7 @@ theorem mk_heq_mk_of_val_eq {T : Scheme.{u}} (q : T ⟶ C.S) [LocallyOfFiniteTyp
 point `η` of the base with `δ(η) = 1` is flat over the base of relative dimension `r`, where its
 generic point has relative dimension `1 + r`. -/
 theorem IsDedekindChowBase.exists_relativeDimension_of_mem_genericPoints_of_dimensionFunction_eq_one
-    (hS : IsDedekindChowBase C) {T : Scheme.{u}} [IsIntegral T] (t : T ⟶ C.S)
+    (hS : IsDedekindChowBase C) {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (t : T ⟶ C.S)
     [LocallyOfFiniteType t] (hgen : t.base (genericPoint T) ∈ genericPoints C.S)
     (hδ : C.dimensionFunction (t.base (genericPoint T)) = 1) :
     ∃ (_ : Flat t) (r : ℕ), AlgebraicGeometry.RelativeDimension t r ∧
@@ -354,7 +354,7 @@ theorem cap_fundamentalCycle_heq_of_mem_genericPoints_of_dimensionFunction_eq_on
     (c : BivariantClass C G sX (𝟙 C.S) sX (Category.comp_id sX) p) (a : CycleGroup C sX (1 - p))
     (ha : bivariantCapBaseFundamentalClass C G sX p c =
       QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) a)
-    {T : Scheme.{u}} [IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
     (hgen : t.base (genericPoint T) ∈ genericPoints C.S)
     (hδ : C.dimensionFunction (t.base (genericPoint T)) = 1) (k : ℤ) :
     c.cap t k (chowGroupCongr C (Category.comp_id t).symm k
@@ -431,7 +431,7 @@ generic point lies over a generic point of the base, is flat over the base of re
 `r`, where its generic point has relative dimension `1 + r`. -/
 theorem IsDedekindChowBase.exists_relativeDimension_of_mem_genericPoints
     (hS : IsDedekindChowBase C) (hS1 : HasNoZeroDimensionalComponent C) {T : Scheme.{u}}
-    [IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
+    [AlgebraicGeometry.IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
     (hgen : t.base (genericPoint T) ∈ genericPoints C.S) :
     ∃ (_ : Flat t) (r : ℕ), AlgebraicGeometry.RelativeDimension t r ∧
       relativeDimension C.dimensionFunction t (genericPoint T) = 1 + r :=
@@ -451,7 +451,7 @@ theorem cap_fundamentalCycle_heq_of_mem_genericPoints (hS : IsDedekindChowBase C
     (c : BivariantClass C G sX (𝟙 C.S) sX (Category.comp_id sX) p) (a : CycleGroup C sX (1 - p))
     (ha : bivariantCapBaseFundamentalClass C G sX p c =
       QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) a)
-    {T : Scheme.{u}} [IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
     (hgen : t.base (genericPoint T) ∈ genericPoints C.S) (k : ℤ) :
     c.cap t k (chowGroupCongr C (Category.comp_id t).symm k
         (QuotientAddGroup.mk' (rationalEquivalences C t k) (fundamentalCycle C t k))) ≍

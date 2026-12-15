@@ -80,18 +80,18 @@ instance : Fintype (Components X) :=
 
 /-- The connected component `X_c`, as an open subscheme of `X`. -/
 abbrev compOpens (c : Components X) : X.obj.left.Opens :=
-  X.obj.left.connectedComponentOpens c
+  (AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left c)
 
 /-- The connected component `X_c` is closed in `X`. -/
 theorem isClosed_compOpens (c : Components X) : IsClosed (compOpens X c : Set X.obj.left) :=
-  X.obj.left.isClosed_connectedComponentOpens c
+  (AlgebraicGeometry.Scheme.isClosed_connectedComponentOpens X.obj.left c)
 
 /-- The connected component `X_c` is connected. -/
 instance connectedSpace_compOpens (c : Components X) : ConnectedSpace (compOpens X c) := by
   obtain ⟨x, rfl⟩ := _root_.ConnectedComponents.surjective_coe c
   have h : (compOpens X (_root_.ConnectedComponents.mk x) : Set X.obj.left) =
       connectedComponent x := by
-    rw [Scheme.coe_connectedComponentOpens, connectedComponents_preimage_singleton]
+    rw [AlgebraicGeometry.Scheme.coe_connectedComponentOpens, connectedComponents_preimage_singleton]
   exact Subtype.connectedSpace (h ▸ isConnected_connectedComponent)
 
 /-- The inclusion of the connected component `X_c` into `X` is a closed immersion. -/
@@ -108,14 +108,14 @@ theorem smoothProjective_comp (c : Components X) :
     SmoothProjective k (Over.mk ((compOpens X c).ι ≫ X.obj.hom)) := by
   set U := compOpens X c
   have : Smooth ((compOpens X c).ι ≫ X.obj.hom) := inferInstance
-  have : IsReduced U.toScheme := isReduced_of_smooth (U.ι ≫ X.obj.hom)
+  have : AlgebraicGeometry.IsReduced U.toScheme := AlgebraicGeometry.isReduced_of_smooth (U.ι ≫ X.obj.hom)
   have : CompactSpace U := isCompact_iff_compactSpace.1 (isClosed_compOpens X c).isCompact
   have : IrreducibleSpace U.toScheme :=
-    irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace (U.ι ≫ X.obj.hom)
-  have : IsIntegral U.toScheme := isIntegral_of_irreducibleSpace_of_isReduced _
-  have : IsVariety k (U.ι ≫ X.obj.hom) := by constructor
-  refine ⟨(isSmoothVariety_iff k (U.ι ≫ X.obj.hom)).2 ⟨‹_›, ‹_›⟩, ?_⟩
-  exact (isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+    AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace (U.ι ≫ X.obj.hom)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsVariety k (U.ι ≫ X.obj.hom) := by constructor
+  refine ⟨(AlgebraicGeometry.isSmoothVariety_iff k (U.ι ≫ X.obj.hom)).2 ⟨‹_›, ‹_›⟩, ?_⟩
+  exact (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
     (Stacks.QuasiProjectiveCompactification.isProjective_comp_of_isClosedImmersion _ _
       inferInstance X.property.2)
 
@@ -189,15 +189,15 @@ theorem compMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (c : Components X) :
 /-- **The restriction `X_c ⟶ Y_{f(c)}` of a morphism `f : X ⟶ Y`** to a connected component of
 its source and the component of its target it maps into. -/
 def resComp (f : X ⟶ Y) (c : Components X) : comp X c ⟶ comp Y (compMap f c) :=
-  ObjectProperty.homMk (Over.homMk (f.hom.left.resConnectedComponent c)
-    (Scheme.Hom.resConnectedComponent_comp_ι_comp _ (Over.w f.hom) c))
+  ObjectProperty.homMk (Over.homMk ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f.hom.left c))
+    (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp _ (Over.w f.hom) c))
 
 /-- The restriction `X_c ⟶ Y_{f(c)}`, followed by the inclusion of `Y_{f(c)}`, is the inclusion
 of `X_c` followed by `f`. -/
 @[reassoc (attr := simp)]
 theorem resComp_left_ι (f : X ⟶ Y) (c : Components X) :
     (resComp f c).hom.left ≫ (compOpens Y (compMap f c)).ι = (compOpens X c).ι ≫ f.hom.left :=
-  Scheme.Hom.resConnectedComponent_comp_ι _ c
+  AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι _ c
 
 /-- `resComp f c` is a restriction of `f`. -/
 @[reassoc]

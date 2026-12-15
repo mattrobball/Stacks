@@ -45,13 +45,15 @@ proof irrelevance, so `AlgebraicGeometry.isIso_comparisonSheafHom` applies direc
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -61,7 +63,7 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (hf : (B.inclusion.map f).appTop =
     g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
       (SmallEtale.finalIsTerminal B Y.obj Y.property))
-  [IsAffine Y.obj]
+  [AlgebraicGeometry.IsAffine Y.obj]
 
 include hf in
 /-- **The comparison of step (3) of [Stacks Project, Tag 04I6] is an isomorphism at every object of
@@ -88,3 +90,4 @@ def affineRepresentableComparison (hg : g.IsLocallyRinged) :
 end AlgebraicGeometry
 
 end
+end Stacks

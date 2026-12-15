@@ -154,8 +154,10 @@ public theorem not_isFiniteType_pushforward_unit :
     ¬ ((Scheme.Modules.pushforward (puncturedLineToNode k)).obj
         (SheafOfModules.unit (Spec (puncturedLineCat k)).ringCatSheaf)).IsFiniteType := by
   intro h
-  have h2 := h.of_iso (Scheme.Modules.pushforwardUnitTildeIso (nodeToPuncturedLine k))
-  have h3 := (tilde_isFiniteType_iff _).1 h2
+  have h2 := Stacks.SheafOfModules.IsFiniteType.of_iso
+    (R := (Spec (nodeRingCat k)).ringCatSheaf) h
+    (AlgebraicGeometry.Scheme.Modules.pushforwardUnitTildeIso (nodeToPuncturedLine k))
+  have h3 := (AlgebraicGeometry.tilde_isFiniteType_iff _).1 h2
   exact not_moduleFinite_localizationAway k (RingHom.finite_algebraMap.1 h3)
 
 /-! ### The two sides of the statement recorded under Stacks 09VG -/
@@ -164,8 +166,8 @@ public theorem not_isFiniteType_pushforward_unit :
 `f = i`. The structure sheaf is of finite type, which by the degree-zero clause of Stacks 09UM is
 relative `0`-pseudo-coherence. -/
 public theorem isPseudoCoherentFrom_structureSheaf :
-    Scheme.Hom.IsPseudoCoherentFrom (puncturedLineToNode k) (structureSheafObject k) 0 :=
-  Scheme.Hom.isModulePseudoCoherentFrom_unit_zero (puncturedLineToNode k)
+    AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (puncturedLineToNode k) (structureSheafObject k) 0 :=
+  AlgebraicGeometry.Scheme.Hom.isModulePseudoCoherentFrom_unit_zero (puncturedLineToNode k)
 
 /-- **The right-hand side fails:** `Ri_*𝒪_X` is not `0`-pseudo-coherent relative to
 `S = Spec A` for `g = 𝟙`.
@@ -175,7 +177,7 @@ degree zero; the degree-zero clause of Stacks 09UM then turns relative `0`-pseud
 the identity of `Spec A` into finiteness of type of `i_*𝒪_X`, which fails by
 `Stacks.NodalCurve.not_isFiniteType_pushforward_unit`. -/
 public theorem not_isPseudoCoherentFrom_derivedPushforward_structureSheaf :
-    ¬ Scheme.Hom.IsPseudoCoherentFrom (𝟙 (Spec (nodeRingCat k)))
+    ¬ AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (𝟙 (Spec (nodeRingCat k)))
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         (puncturedLineToNode k).toLRSHom.toShHom).obj (structureSheafObject k)) 0 := by
   intro hR
@@ -186,15 +188,15 @@ public theorem not_isPseudoCoherentFrom_derivedPushforward_structureSheaf :
       (isClosedEmbedding_base_puncturedLineToNode k)
   have hcol' : PreservesFiniteColimits (Scheme.Modules.pushforward (puncturedLineToNode k)) :=
     hcol
-  have hR2 := Scheme.Hom.IsPseudoCoherentFrom.of_iso (𝟙 (Spec (nodeRingCat k))) hR
+  have hR2 := AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom.of_iso (𝟙 (Spec (nodeRingCat k))) hR
     ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory
       (puncturedLineToNode k).toLRSHom.toShHom).app (structureSheafObject k))
-  have hR3 := Scheme.Hom.IsPseudoCoherentFrom.of_iso (𝟙 (Spec (nodeRingCat k))) hR2
+  have hR3 := AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom.of_iso (𝟙 (Spec (nodeRingCat k))) hR2
     ((Functor.mapDerivedCategorySingleFunctor
       (Scheme.Modules.pushforward (puncturedLineToNode k)) 0).app
       (SheafOfModules.unit (Spec (puncturedLineCat k)).ringCatSheaf))
   exact not_isFiniteType_pushforward_unit k
-    ((Scheme.Hom.isModulePseudoCoherentFrom_zero_iff_isFiniteType
+    ((AlgebraicGeometry.Scheme.Hom.isModulePseudoCoherentFrom_zero_iff_isFiniteType
       (𝟙 (Spec (nodeRingCat k))) _).1 hR3)
 
 end Stacks.NodalCurve
@@ -233,14 +235,14 @@ The tag is not registered on this declaration. It is registered on the corrected
 `AlgebraicGeometry.Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_reductionImmersion`,
 which replaces the topological hypothesis with surjectivity of `A/rad(A) → B/rad(B)` — the
 hypothesis the source's proof actually uses. See the module documentation. -/
-public theorem Scheme.Hom.not_forall_isPseudoCoherentFrom_iff_derivedPushforward
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.not_forall_isPseudoCoherentFrom_iff_derivedPushforward
     (k : Type u) [Field k] :
     ¬ ∀ (X Y S : Scheme.{u}) (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType f]
         [LocallyOfFiniteType g] (i : X ⟶ Y), i ≫ g = f →
         Topology.IsClosedEmbedding i.base →
         ∀ (E : DerivedCategory X.Modules) (m : ℤ),
-          Scheme.Hom.IsPseudoCoherentFrom f E m ↔
-            Scheme.Hom.IsPseudoCoherentFrom g
+          Stacks.AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom f E m ↔
+            Stacks.AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom g
               ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
                 i.toLRSHom.toShHom).obj E) m := fun hpin =>
   Stacks.NodalCurve.not_isPseudoCoherentFrom_derivedPushforward_structureSheaf k

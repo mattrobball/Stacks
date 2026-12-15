@@ -82,50 +82,52 @@ the third inequality separately lets the lemmas be applied at whatever proof the
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.AffineOpensGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The peeling isomorphisms -/
 
 /-- **The restriction to an open subscheme of a pushforward from it is the original module.**
 This is the counit of `AlgebraicGeometry.Scheme.Modules.restrictAdjunction`, which is an
 isomorphism. -/
-def restrictPushforwardIso {Y : Scheme.{u}} {U : Y.Opens} (N : (U : Scheme.{u}).Modules) :
-    Scheme.Modules.restrict ((Scheme.Modules.pushforward U.ι).obj N) U.ι ≅ N :=
-  (asIso (Scheme.Modules.restrictAdjunction U.ι).counit).app N
+def restrictPushforwardIso {Y : AlgebraicGeometry.Scheme.{u}} {U : Y.Opens} (N : (U : AlgebraicGeometry.Scheme.{u}).Modules) :
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj N) U.ι ≅ N :=
+  (asIso (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).counit).app N
 
 /-- The forward map of `AlgebraicGeometry.AffineOpensGlue.restrictPushforwardIso` is the
 component of the counit. -/
 @[simp]
-theorem restrictPushforwardIso_hom {Y : Scheme.{u}} {U : Y.Opens}
-    (N : (U : Scheme.{u}).Modules) :
-    (restrictPushforwardIso N).hom = (Scheme.Modules.restrictAdjunction U.ι).counit.app N :=
+theorem restrictPushforwardIso_hom {Y : AlgebraicGeometry.Scheme.{u}} {U : Y.Opens}
+    (N : (U : AlgebraicGeometry.Scheme.{u}).Modules) :
+    (restrictPushforwardIso N).hom = (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).counit.app N :=
   rfl
 
 /-- **The first peeling isomorphism is natural in the module**, being a component of the counit
 of `AlgebraicGeometry.Scheme.Modules.restrictAdjunction`. -/
-theorem restrictPushforwardIso_hom_naturality {Y : Scheme.{u}} {U : Y.Opens}
-    {N N' : (U : Scheme.{u}).Modules} (α : N ⟶ N') :
+theorem restrictPushforwardIso_hom_naturality {Y : AlgebraicGeometry.Scheme.{u}} {U : Y.Opens}
+    {N N' : (U : AlgebraicGeometry.Scheme.{u}).Modules} (α : N ⟶ N') :
     (restrictPushforwardIso N).hom ≫ α =
-      (Scheme.Modules.restrictFunctor U.ι).map ((Scheme.Modules.pushforward U.ι).map α) ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map α) ≫
         (restrictPushforwardIso N').hom :=
-  ((Scheme.Modules.restrictAdjunction U.ι).counit.naturality α).symm
+  ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).counit.naturality α).symm
 
 /-- **The restriction along an inclusion of opens, split in two.** For opens `V ≤ W` of `X`, the
 restriction functor along `V ⟶ X` is the restriction along `W ⟶ X` followed by the restriction
 along the inclusion `V ⟶ W`, because `V ⟶ W ⟶ X` is `V ⟶ X`. -/
 def restrictCompNatIso {V W : X.Opens} (h : V ≤ W) :
-    Scheme.Modules.restrictFunctor V.ι ≅
-      Scheme.Modules.restrictFunctor W.ι ⋙ Scheme.Modules.restrictFunctor (X.homOfLE h) :=
-  (Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h)).symm ≪≫
-    Scheme.Modules.restrictFunctorComp (X.homOfLE h) W.ι
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h) :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h)).symm ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE h) W.ι
 
 /-- **The restriction to a smaller open of a pushforward from a larger one.** For opens `V ≤ W`
 of `X` and a module `M` on `W`, the restriction to `V` of the pushforward of `M` to `X` is the
@@ -134,20 +136,20 @@ restriction of `M` along the inclusion `V ⟶ W`.
 The restriction along `V ⟶ X` is split in two by
 `AlgebraicGeometry.AffineOpensGlue.restrictCompNatIso`, and the inner one is
 `AlgebraicGeometry.AffineOpensGlue.restrictPushforwardIso`. -/
-def restrictPushforwardLeIso {V W : X.Opens} (h : V ≤ W) (M : (W : Scheme.{u}).Modules) :
-    Scheme.Modules.restrict ((Scheme.Modules.pushforward W.ι).obj M) V.ι ≅
-      Scheme.Modules.restrict M (X.homOfLE h) :=
-  (Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h)).symm.app _ ≪≫
-    (Scheme.Modules.restrictFunctorComp (X.homOfLE h) W.ι).app _ ≪≫
-    (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapIso (restrictPushforwardIso M)
+def restrictPushforwardLeIso {V W : X.Opens} (h : V ≤ W) (M : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj M) V.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrict M (X.homOfLE h) :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h)).symm.app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE h) W.ι).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapIso (restrictPushforwardIso M)
 
 /-- The forward map of the second peeling isomorphism, read through
 `AlgebraicGeometry.AffineOpensGlue.restrictCompNatIso`. -/
 theorem restrictPushforwardLeIso_hom {V W : X.Opens} (h : V ≤ W)
-    (M : (W : Scheme.{u}).Modules) :
+    (M : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
     (restrictPushforwardLeIso h M).hom =
-      (restrictCompNatIso h).hom.app ((Scheme.Modules.pushforward W.ι).obj M) ≫
-        (Scheme.Modules.restrictFunctor (X.homOfLE h)).map (restrictPushforwardIso M).hom := by
+      (restrictCompNatIso h).hom.app ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map (restrictPushforwardIso M).hom := by
   dsimp only [restrictPushforwardLeIso, restrictCompNatIso]
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, NatTrans.comp_app, Functor.mapIso_hom,
     Category.assoc]
@@ -155,12 +157,12 @@ theorem restrictPushforwardLeIso_hom {V W : X.Opens} (h : V ≤ W)
 /-- **The second peeling isomorphism is natural in the module**, by the naturality of
 `AlgebraicGeometry.AffineOpensGlue.restrictCompNatIso` and of the first one. -/
 theorem restrictPushforwardLeIso_hom_naturality {V W : X.Opens} (h : V ≤ W)
-    {M M' : (W : Scheme.{u}).Modules} (α : M ⟶ M') :
+    {M M' : (W : AlgebraicGeometry.Scheme.{u}).Modules} (α : M ⟶ M') :
     (restrictPushforwardLeIso h M).hom ≫
-        (Scheme.Modules.restrictFunctor (X.homOfLE h)).map α =
-      (Scheme.Modules.restrictFunctor V.ι).map ((Scheme.Modules.pushforward W.ι).map α) ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map α =
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).map α) ≫
         (restrictPushforwardLeIso h M').hom := by
-  have hΞ := (restrictCompNatIso h).hom.naturality ((Scheme.Modules.pushforward W.ι).map α)
+  have hΞ := (restrictCompNatIso h).hom.naturality ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).map α)
   dsimp only [Functor.comp_map] at hΞ
   rw [restrictPushforwardLeIso_hom, restrictPushforwardLeIso_hom, Category.assoc,
     ← Functor.map_comp, restrictPushforwardIso_hom_naturality α, Functor.map_comp,
@@ -172,11 +174,11 @@ theorem restrictPushforwardLeIso_hom_naturality {V W : X.Opens} (h : V ≤ W)
 `V ≤ V' ≤ W` of `X`, the restriction along `V' ⟶ W` followed by the restriction along `V ⟶ V'`
 is the restriction along `V ⟶ W`. -/
 def restrictFunctorTransIso {V V' W : X.Opens} (h : V ≤ V') (h' : V' ≤ W) (hVW : V ≤ W) :
-    Scheme.Modules.restrictFunctor (X.homOfLE h') ⋙
-        Scheme.Modules.restrictFunctor (X.homOfLE h) ≅
-      Scheme.Modules.restrictFunctor (X.homOfLE hVW) :=
-  (Scheme.Modules.restrictFunctorComp (X.homOfLE h) (X.homOfLE h')).symm ≪≫
-    Scheme.Modules.restrictFunctorCongr
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h') ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h) ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hVW) :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE h) (X.homOfLE h')).symm ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr
       (show X.homOfLE h ≫ X.homOfLE h' = X.homOfLE hVW from X.homOfLE_homOfLE h h')
 
 /-- **The pentagon for `AlgebraicGeometry.Scheme.Modules.restrictFunctorComp`.** For opens
@@ -190,18 +192,18 @@ theorem restrictCompNatIso_hom_app_trans {V V' W : X.Opens} (h : V ≤ V') (h' :
     (hVW : V ≤ W) (N : X.Modules) :
     (restrictCompNatIso hVW).hom.app N =
       (restrictCompNatIso h).hom.app N ≫
-        (Scheme.Modules.restrictFunctor (X.homOfLE h)).map
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map
           ((restrictCompNatIso h').hom.app N) ≫
-        (restrictFunctorTransIso h h' hVW).hom.app (Scheme.Modules.restrict N W.ι) := by
-  refine Scheme.Modules.hom_ext _ _ fun U => ?_
+        (restrictFunctorTransIso h h' hVW).hom.app (AlgebraicGeometry.Scheme.Modules.restrict N W.ι) := by
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun U => ?_
   dsimp only [restrictCompNatIso, restrictFunctorTransIso]
-  simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Scheme.Modules.Hom.comp_app,
-    restrictFunctor_map_app, Scheme.Modules.restrictFunctorCongr_inv_app_app,
-    Scheme.Modules.restrictFunctorCongr_hom_app_app,
-    Scheme.Modules.restrictFunctorComp_hom_app_app,
-    Scheme.Modules.restrictFunctorComp_inv_app_app, Scheme.Modules.restrict_map,
+  simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, AlgebraicGeometry.Scheme.Modules.Hom.comp_app,
+    restrictFunctor_map_app, AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr_inv_app_app,
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr_hom_app_app,
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorComp_hom_app_app,
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorComp_inv_app_app, AlgebraicGeometry.Scheme.Modules.restrict_map,
     Category.assoc]
-  dsimp only [Scheme.Modules.restrict_obj, Functor.comp_obj]
+  dsimp only [AlgebraicGeometry.Scheme.Modules.restrict_obj, Functor.comp_obj]
   simp only [Category.assoc, ← Functor.map_comp]
   exact presheaf_map_eq N _ _
 
@@ -212,16 +214,16 @@ restricting to `V`. This is the pentagon
 `M`, together with the naturality of
 `AlgebraicGeometry.AffineOpensGlue.restrictFunctorTransIso`. -/
 theorem restrictPushforwardLeIso_hom_trans {V V' W : X.Opens} (h : V ≤ V') (h' : V' ≤ W)
-    (hVW : V ≤ W) (M : (W : Scheme.{u}).Modules) :
+    (hVW : V ≤ W) (M : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
     (restrictPushforwardLeIso hVW M).hom =
-      (restrictCompNatIso h).hom.app ((Scheme.Modules.pushforward W.ι).obj M) ≫
-        (Scheme.Modules.restrictFunctor (X.homOfLE h)).map
+      (restrictCompNatIso h).hom.app ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map
           (restrictPushforwardLeIso h' M).hom ≫
         (restrictFunctorTransIso h h' hVW).hom.app M := by
   have hnat := (restrictFunctorTransIso h h' hVW).hom.naturality (restrictPushforwardIso M).hom
   dsimp only [Functor.comp_map] at hnat
   rw [restrictPushforwardLeIso_hom hVW M,
-    restrictCompNatIso_hom_app_trans h h' hVW ((Scheme.Modules.pushforward W.ι).obj M),
+    restrictCompNatIso_hom_app_trans h h' hVW ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj M),
     restrictPushforwardLeIso_hom h' M, Functor.map_comp]
   simp only [Category.assoc]
   rw [← hnat]
@@ -234,10 +236,10 @@ conjugated by `AlgebraicGeometry.AffineOpensGlue.restrictCompNatIso`. This holds
 associativity: `AlgebraicGeometry.restrictLocal` is literally the four-fold composite that
 `restrictCompNatIso` repackages as two. -/
 theorem restrictLocal_eq {A B : X.Modules} {V W : X.Opens}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι) (hV : V ≤ W) :
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι) (hV : V ≤ W) :
     restrictLocal φ hV =
       (restrictCompNatIso hV).hom.app A ≫
-        (Scheme.Modules.restrictFunctor (X.homOfLE hV)).map φ ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hV)).map φ ≫
         (restrictCompNatIso hV).inv.app B := by
   dsimp only [restrictLocal, restrictCompNatIso]
   simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, NatTrans.comp_app,
@@ -248,10 +250,10 @@ theorem restrictLocal_eq {A B : X.Modules} {V W : X.Opens}
 /-- The backward map of the second peeling isomorphism, read through
 `AlgebraicGeometry.AffineOpensGlue.restrictCompNatIso`. -/
 theorem restrictPushforwardLeIso_inv {V W : X.Opens} (h : V ≤ W)
-    (M : (W : Scheme.{u}).Modules) :
+    (M : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
     (restrictPushforwardLeIso h M).inv =
-      (Scheme.Modules.restrictFunctor (X.homOfLE h)).map (restrictPushforwardIso M).inv ≫
-        (restrictCompNatIso h).inv.app ((Scheme.Modules.pushforward W.ι).obj M) := by
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map (restrictPushforwardIso M).inv ≫
+        (restrictCompNatIso h).inv.app ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj M) := by
   dsimp only [restrictPushforwardLeIso, restrictCompNatIso]
   simp only [Iso.trans_inv, Iso.symm_inv, Iso.app_inv, NatTrans.comp_app, Functor.mapIso_inv,
     Category.assoc]
@@ -261,10 +263,10 @@ other, leaving the restriction along `V ⟶ W` of the inverse of the first peeli
 isomorphism. -/
 @[reassoc]
 theorem restrictPushforwardLeIso_inv_comp {V W : X.Opens} (h : V ≤ W)
-    (M : (W : Scheme.{u}).Modules) :
+    (M : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
     (restrictPushforwardLeIso h M).inv ≫
-        (restrictCompNatIso h).hom.app ((Scheme.Modules.pushforward W.ι).obj M) =
-      (Scheme.Modules.restrictFunctor (X.homOfLE h)).map (restrictPushforwardIso M).inv := by
+        (restrictCompNatIso h).hom.app ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj M) =
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map (restrictPushforwardIso M).inv := by
   rw [restrictPushforwardLeIso_inv, Category.assoc]
   simp
 
@@ -273,11 +275,11 @@ the composition of the restrictions absorbs the peeling over `V'` followed by th
 the restriction along `V ⟶ X`. -/
 @[reassoc]
 theorem restrictFunctorTransIso_hom_app_comp_inv {V V' W : X.Opens} (h : V ≤ V') (h' : V' ≤ W)
-    (hVW : V ≤ W) (M : (W : Scheme.{u}).Modules) :
+    (hVW : V ≤ W) (M : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
     (restrictFunctorTransIso h h' hVW).hom.app M ≫ (restrictPushforwardLeIso hVW M).inv =
-      (Scheme.Modules.restrictFunctor (X.homOfLE h)).map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map
           (restrictPushforwardLeIso h' M).inv ≫
-        (restrictCompNatIso h).inv.app ((Scheme.Modules.pushforward W.ι).obj M) := by
+        (restrictCompNatIso h).inv.app ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj M) := by
   rw [Iso.comp_inv_eq, restrictPushforwardLeIso_hom_trans h h' hVW M]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id,
     CategoryTheory.Functor.map_id, Category.id_comp]
@@ -288,7 +290,7 @@ theorem restrictFunctorTransIso_hom_app_comp_inv {V V' W : X.Opens} (h : V ≤ V
 are definitionally the same; the named form pins the spelling the declarations below use. -/
 theorem coe_le_coe {V W : X.affineOpens} (h : V ≤ W) : (V.val : X.Opens) ≤ (W.val : X.Opens) := h
 
-variable (mod : ∀ V : X.affineOpens, ((V.val : X.Opens) : Scheme.{u}).Modules)
+variable (mod : ∀ V : X.affineOpens, ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules)
 
 /-- **The comparison of a glueing datum, built by peeling the pushforwards off.** Given a module
 on each affine open and, for each inclusion `V ≤ W`, an isomorphism of the module on `V` with the
@@ -298,11 +300,11 @@ of the pushforwards to `X` that
 with the given one in the middle. -/
 def compOfRestrictIso
     (θ : ∀ (V W : X.affineOpens) (h : V ≤ W),
-      mod V ≅ Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
+      mod V ≅ AlgebraicGeometry.Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
     (V W : X.affineOpens) (h : V ≤ W) :
-    Scheme.Modules.restrict ((Scheme.Modules.pushforward (chart X V)).obj (mod V))
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (mod V))
         (V.val : X.Opens).ι ≅
-      Scheme.Modules.restrict ((Scheme.Modules.pushforward (chart X W)).obj (mod W))
+      AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj (mod W))
         (V.val : X.Opens).ι :=
   restrictPushforwardIso (mod V) ≪≫ θ V W h ≪≫
     (restrictPushforwardLeIso (coe_le_coe h) (mod W)).symm
@@ -321,10 +323,10 @@ restricting from `W` to `V` agree by
 `AlgebraicGeometry.AffineOpensGlue.restrictFunctorTransIso_hom_app_comp_inv`. -/
 theorem comp_trans_of_restrictIso
     (θ : ∀ (V W : X.affineOpens) (h : V ≤ W),
-      mod V ≅ Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
+      mod V ≅ AlgebraicGeometry.Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
     (hθ : ∀ (V V' W : X.affineOpens) (h : V ≤ V') (h' : V' ≤ W),
       (θ V V' h).hom ≫
-          (Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
           (restrictFunctorTransIso (coe_le_coe h) (coe_le_coe h')
             (coe_le_coe (h.trans h'))).hom.app (mod W) =
         (θ V W (h.trans h')).hom)
@@ -348,10 +350,10 @@ into an `AlgebraicGeometry.AffineOpensGlue.ChartComparison`, by
 `AlgebraicGeometry.AffineOpensGlue.comp_trans_of_restrictIso`. -/
 def ofRestrictIso
     (θ : ∀ (V W : X.affineOpens) (h : V ≤ W),
-      mod V ≅ Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
+      mod V ≅ AlgebraicGeometry.Scheme.Modules.restrict (mod W) (X.homOfLE (coe_le_coe h)))
     (hθ : ∀ (V V' W : X.affineOpens) (h : V ≤ V') (h' : V' ≤ W),
       (θ V V' h).hom ≫
-          (Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (coe_le_coe h))).map (θ V' W h').hom ≫
           (restrictFunctorTransIso (coe_le_coe h) (coe_le_coe h')
             (coe_le_coe (h.trans h'))).hom.app (mod W) =
         (θ V W (h.trans h')).hom) :
@@ -363,3 +365,4 @@ def ofRestrictIso
 end AlgebraicGeometry.AffineOpensGlue
 
 end
+end Stacks

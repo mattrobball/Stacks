@@ -71,9 +71,10 @@ syzygy, free resolution, flat module, flat locus, polynomial ring, fibre, regula
 global dimension, dimension shifting
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u
 
@@ -122,6 +123,7 @@ theorem LinearMap.injective_baseChange_quotient_iff {R A : Type*} [CommRing R] [
       (Ideal.mem_map_smul_top_iff_mem_smul_top I _)
 
 namespace Ideal
+open scoped _root_.Ideal
 open Stacks.RegularSequence.FibrewiseLocus
 
 /-! ### The fibre ring `S_𝔮/𝔭S_𝔮` is the local ring of the fibre `κ(𝔭) ⊗_R S` -/
@@ -161,8 +163,8 @@ theorem isRegularLocalRing_fiberRing_mvPolynomial {R : Type*} [CommRing R] {n : 
     (q : Ideal (MvPolynomial (Fin n) R)) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q ⧸
       (q.under R).map (algebraMap R (Localization.AtPrime q))) :=
-  have := (q.under R).isRegularLocalRing_localization_fiber_mvPolynomial (Fin n)
-    (fiberPoint R q).asIdeal
+  have := (isRegularLocalRing_localization_fiber_mvPolynomial (q.under R) (Fin n)
+    (fiberPoint R q).asIdeal)
   IsRegularLocalRing.of_ringEquiv (localizationFiberPointRingEquiv R q)
 
 /-- The fibre ring of `R → R[x_1, …, x_n]` at a prime has Krull dimension at most `n`. -/
@@ -171,7 +173,7 @@ theorem ringKrullDim_fiberRing_mvPolynomial_le {R : Type*} [CommRing R] {n : ℕ
     ringKrullDim (Localization.AtPrime q ⧸
         (q.under R).map (algebraMap R (Localization.AtPrime q))) ≤ (n : WithBot ℕ∞) := by
   rw [← ringKrullDim_eq_of_ringEquiv (localizationFiberPointRingEquiv R q)]
-  exact (q.under R).ringKrullDim_localization_fiber_mvPolynomial_le (fiberPoint R q).asIdeal
+  exact (ringKrullDim_localization_fiber_mvPolynomial_le (q.under R) (fiberPoint R q).asIdeal)
 
 end Ideal
 
@@ -344,7 +346,7 @@ theorem Module.Flat.of_forall_shortExact {R : Type*} [CommRing R] {K F : ℕ →
     have := ih
     exact flat_of_flat_of_flat_quotient (f i) (g i) (hf i) (hfg i) (hg i)
 
-open CategoryTheory in
+open _root_.CategoryTheory in
 /-- **The `n`-th syzygy over a regular local ring of dimension at most `n` is free.** Let `A` be a
 regular local ring with `dim A ≤ n` and let `K` and `F` be families of `A`-modules fitting into
 short exact sequences `0 → K (i+1) → F i → K i → 0` with every `F i` projective. If `K n` is a
@@ -549,3 +551,4 @@ theorem Module.exists_away_free_syzygy_of_flat_atPrime_mvPolynomial
 end Syzygy
 
 end
+end Stacks

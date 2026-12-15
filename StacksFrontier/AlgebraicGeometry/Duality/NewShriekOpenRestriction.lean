@@ -35,7 +35,7 @@ namespace Stacks.Duality
 
 open Stacks.Duality.TwistedInverseImageDuality (Std pull sheafHom stdMonoidal stdSymmetric
   stdMonoidalClosed)
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed

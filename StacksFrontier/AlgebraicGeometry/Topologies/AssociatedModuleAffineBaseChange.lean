@@ -127,7 +127,7 @@ noncomputable def pullbackSectionsComparison :
 Tag 03DS is the unit of `g.left⁺ ⊣ (g.left)_*` on global sections, followed by
 `Stacks.Sites.pullbackSectionsComparison` on global sections. -/
 theorem pullbackSectionsMap_eq_comp :
-    pullbackSectionsMap F g =
+    AlgebraicGeometry.pullbackSectionsMap F g =
       (((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
           ((Scheme.Modules.pullback Y.hom).obj F)).app ⊤) ≫
         (pullbackSectionsComparison F g).hom.app ⊤ := by
@@ -141,13 +141,13 @@ a global section along `g.left` gives the restriction map of the associated pres
 theorem pullbackSectionsComparison_pullbackSection
     (h : (⊤ : X.left.Opens) ≤ g.left ⁻¹ᵁ (⊤ : Y.left.Opens))
     (m : Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤)) :
-    sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤
-        (Scheme.Modules.pullbackSection g.left
+    AlgebraicGeometry.sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g.left
           ((Scheme.Modules.pullback Y.hom).obj F) ⊤ ⊤ h m) =
-      pullbackSectionsMap F g m :=
+      AlgebraicGeometry.pullbackSectionsMap F g m :=
   have hk := congrArg (fun φ => (ConcreteCategory.hom φ) m) (pullbackSectionsMap_eq_comp F g)
   (congrArg (ConcreteCategory.hom ((pullbackSectionsComparison F g).hom.app ⊤))
-    (Scheme.Modules.pullbackSection_top g.left ((Scheme.Modules.pullback Y.hom).obj F) h m)).trans
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection_top g.left ((Scheme.Modules.pullback Y.hom).obj F) h m)).trans
     hk.symm
 
 /-! ### The base change isomorphism between affine objects -/
@@ -169,18 +169,18 @@ noncomputable def affineAssociatedBaseChangeIso
     (ModuleCat.extendScalars (g.left.appLE ⊤ ⊤ h).hom).obj
         (ModuleCat.of Γ(Y.left, ⊤) Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤)) ≅
       ModuleCat.of Γ(X.left, ⊤) Γ((Scheme.Modules.pullback X.hom).obj F, ⊤) :=
-  affinePullbackSectionsBaseChangeIso g.left ((Scheme.Modules.pullback Y.hom).obj F)
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.left ((Scheme.Modules.pullback Y.hom).obj F)
       (isAffineOpen_top Y.left) (isAffineOpen_top X.left) h ≪≫
-    (sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤).toModuleIso
+    (AlgebraicGeometry.sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤).toModuleIso
 
 /-- `Stacks.Sites.affineAssociatedBaseChangeIso` is the affine base change isomorphism of
 Tag 02KH in degree zero followed by `Stacks.Sites.pullbackSectionsComparison` on sections. -/
 theorem affineAssociatedBaseChangeIso_hom
     (h : (⊤ : X.left.Opens) ≤ g.left ⁻¹ᵁ (⊤ : Y.left.Opens)) :
     (affineAssociatedBaseChangeIso F g h).hom =
-      (affinePullbackSectionsBaseChangeIso g.left ((Scheme.Modules.pullback Y.hom).obj F)
+      (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.left ((Scheme.Modules.pullback Y.hom).obj F)
           (isAffineOpen_top Y.left) (isAffineOpen_top X.left) h).hom ≫
-        (sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤).toModuleIso.hom := rfl
+        (AlgebraicGeometry.sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤).toModuleIso.hom := rfl
 
 /-- **The normalisation.**  `Stacks.Sites.affineAssociatedBaseChangeIso` sends `1 ⊗ m` to the
 restriction map of the associated presheaf of Tag 03DU applied to `m`. -/
@@ -189,10 +189,10 @@ theorem affineAssociatedBaseChangeIso_hom_one_tmul
     (m : Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤)) :
     (affineAssociatedBaseChangeIso F g h).hom
         ((1 : Γ(X.left, ⊤)) ⊗ₜ[Γ(Y.left, ⊤), (g.left.appLE ⊤ ⊤ h).hom] m) =
-      pullbackSectionsMap F g m := by
+      AlgebraicGeometry.pullbackSectionsMap F g m := by
   rw [affineAssociatedBaseChangeIso_hom]
   refine (CategoryTheory.comp_apply _ _ _).trans ?_
-  rw [affinePullbackSectionsBaseChangeIso_one_tmul]
+  rw [AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul]
   exact pullbackSectionsComparison_pullbackSection F g h m
 
 /-- **The comparison is bijective on sections.**  Every section of `Fᵃ` over an affine object

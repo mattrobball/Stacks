@@ -145,7 +145,7 @@ section BaseChange
 variable (A : Type u) [CommRing A] (S : Type u) [CommRing S] [Algebra A S]
 
 /-- **Base change of commutative algebras** along `A → S`, as a functor: `P ↦ S ⊗_A P`. -/
-def baseChangeFunctor : CommAlgCat.{u} A ⥤ CommAlgCat.{u} S where
+def _root_.Stacks.CommAlgCat.baseChangeFunctor : CommAlgCat.{u} A ⥤ CommAlgCat.{u} S where
   obj P := CommAlgCat.of S (S ⊗[A] (P : Type u))
   map f := CommAlgCat.ofHom (Algebra.TensorProduct.map (AlgHom.id S S) f.hom)
   map_id P := by
@@ -156,8 +156,8 @@ def baseChangeFunctor : CommAlgCat.{u} A ⥤ CommAlgCat.{u} S where
     rw [Algebra.TensorProduct.map_id_comp, ofHom_comp]
 
 /-- Base change of a map `f : P → Q` sends `s ⊗ p` to `s ⊗ f p`. -/
-lemma baseChangeFunctor_map_tmul {P Q : CommAlgCat.{u} A} (f : P ⟶ Q) (s : S) (p : P) :
-    ((baseChangeFunctor A S).map f).hom (s ⊗ₜ[A] p) = s ⊗ₜ[A] f.hom p :=
+lemma _root_.Stacks.CommAlgCat.baseChangeFunctor_map_tmul {P Q : CommAlgCat.{u} A} (f : P ⟶ Q) (s : S) (p : P) :
+    ((Stacks.CommAlgCat.baseChangeFunctor A S).map f).hom (s ⊗ₜ[A] p) = s ⊗ₜ[A] f.hom p :=
   rfl
 
 end BaseChange
@@ -171,90 +171,90 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 /-- **The presheaf `Ō = 𝒪 ⊗_A B̲`** of commutative `B`-algebras on the small model of the
 polynomial site: the base change along `A → B` of the tautological presheaf `𝒪`. For a
 surjective `A → B` with kernel `I` this is the `𝒪/I𝒪` of the proof of [Stacks, Tag 08RF]. -/
-def smallPolynomialQuotientAlgebra :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommAlgCat.{u} (B : Type u) :=
-  smallSiteToOver A B κ ⋙ Over.forget B ⋙ baseChangeFunctor A (B : Type u)
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientAlgebra :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommAlgCat.{u} (B : Type u) :=
+  Stacks.CommAlgCat.smallSiteToOver A B κ ⋙ Over.forget B ⋙ Stacks.CommAlgCat.baseChangeFunctor A (B : Type u)
 
 /-- The augmentation of the object of the site over which sections are taken, as an
 `A`-algebra map. -/
-abbrev smallSiteAug (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    (((smallSiteToOver A B κ).obj X).left : Type u) →ₐ[A] (B : Type u) :=
-  (((smallSiteToOver A B κ).obj X).hom).hom
+abbrev _root_.Stacks.CommAlgCat.smallSiteAug (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) →ₐ[A] (B : Type u) :=
+  (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).hom).hom
 
 /-- The augmentations of the objects of the site are compatible with the transition maps. -/
-lemma smallSiteAug_naturality {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallSiteAug A B κ Y (((smallSiteToOver A B κ).map f).left.hom p) =
-      smallSiteAug A B κ X p :=
-  congrArg (fun g : ((smallSiteToOver A B κ).obj X).left ⟶ B => g.hom p)
-    (Over.w ((smallSiteToOver A B κ).map f))
+lemma _root_.Stacks.CommAlgCat.smallSiteAug_naturality {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallSiteAug A B κ Y (((Stacks.CommAlgCat.smallSiteToOver A B κ).map f).left.hom p) =
+      Stacks.CommAlgCat.smallSiteAug A B κ X p :=
+  congrArg (fun g : ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left ⟶ B => g.hom p)
+    (Over.w ((Stacks.CommAlgCat.smallSiteToOver A B κ).map f))
 
 /-- **The augmentation `Ō → B`** over an object of the site: the `B`-algebra map `B ⊗_A P → B`
 determined by the augmentation `α : P → B` of that object. -/
-def smallPolynomialQuotientAug (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u) →ₐ[(B : Type u)] (B : Type u) :=
-  AlgHom.liftEquiv A (B : Type u) (((smallSiteToOver A B κ).obj X).left : Type u) (B : Type u)
-    (smallSiteAug A B κ X)
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientAug (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u) →ₐ[(B : Type u)] (B : Type u) :=
+  AlgHom.liftEquiv A (B : Type u) (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) (B : Type u)
+    (Stacks.CommAlgCat.smallSiteAug A B κ X)
 
 /-- The augmentation `Ō → B` sends `b ⊗ p` to `b • α p`, for `α` the augmentation of the object. -/
-lemma smallPolynomialQuotientAug_tmul (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (b : (B : Type u)) (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialQuotientAug A B κ X (b ⊗ₜ[A] p) = b • smallSiteAug A B κ X p :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientAug_tmul (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (b : (B : Type u)) (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X (b ⊗ₜ[A] p) = b • Stacks.CommAlgCat.smallSiteAug A B κ X p :=
   rfl
 
 /-- The augmentation is natural: `Ō → B̲` is a map of presheaves. -/
-lemma smallPolynomialQuotientAug_comp {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
-    (smallPolynomialQuotientAug A B κ Y).comp
-        ((smallPolynomialQuotientAlgebra A B κ).map f).hom =
-      smallPolynomialQuotientAug A B κ X := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientAug_comp {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+    (Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ Y).comp
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom =
+      Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X := by
   refine Algebra.TensorProduct.ext_ring (AlgHom.ext fun p => ?_)
-  exact congrArg ((1 : (B : Type u)) • ·) (smallSiteAug_naturality A B κ f p)
+  exact congrArg ((1 : (B : Type u)) • ·) (Stacks.CommAlgCat.smallSiteAug_naturality A B κ f p)
 
 /-- The augmentation is natural, read on a section. -/
-lemma smallPolynomialQuotientAug_map {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
-    smallPolynomialQuotientAug A B κ Y
-        (((smallPolynomialQuotientAlgebra A B κ).map f).hom x) =
-      smallPolynomialQuotientAug A B κ X x :=
-  DFunLike.congr_fun (smallPolynomialQuotientAug_comp A B κ f) x
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientAug_map {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ Y
+        (((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom x) =
+      Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X x :=
+  DFunLike.congr_fun (Stacks.CommAlgCat.smallPolynomialQuotientAug_comp A B κ f) x
 
 /-- **The augmentation ideal `𝒦 = ker(Ō → B̲)`** over an object of the site. -/
-def smallPolynomialAugmentationIdeal (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Ideal ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
-  RingHom.ker (smallPolynomialQuotientAug A B κ X : _ →+* (B : Type u))
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdeal (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Ideal ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
+  RingHom.ker (Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X : _ →+* (B : Type u))
 
 /-- A section of `Ō` lies in the augmentation ideal exactly when its augmentation vanishes. -/
-lemma mem_smallPolynomialAugmentationIdeal {X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)}
-    (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
-    x ∈ smallPolynomialAugmentationIdeal A B κ X ↔
-      smallPolynomialQuotientAug A B κ X x = 0 :=
+lemma _root_.Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdeal {X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)}
+    (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
+    x ∈ Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ↔
+      Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X x = 0 :=
   RingHom.mem_ker
 
 /-- The transition maps of `Ō` carry the augmentation ideal into the augmentation ideal. -/
-lemma smallPolynomialAugmentationIdeal_map_le
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
-    Ideal.map (((smallPolynomialQuotientAlgebra A B κ).map f).hom : _ →+* _)
-        (smallPolynomialAugmentationIdeal A B κ X) ≤
-      smallPolynomialAugmentationIdeal A B κ Y := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdeal_map_le
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+    Ideal.map (((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom : _ →+* _)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X) ≤
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ Y := by
   rw [Ideal.map_le_iff_le_comap]
   intro x hx
-  rw [Ideal.mem_comap, mem_smallPolynomialAugmentationIdeal]
-  exact (smallPolynomialQuotientAug_map A B κ f x).trans
-    ((mem_smallPolynomialAugmentationIdeal A B κ x).1 hx)
+  rw [Ideal.mem_comap, Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdeal]
+  exact (Stacks.CommAlgCat.smallPolynomialQuotientAug_map A B κ f x).trans
+    ((Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdeal A B κ x).1 hx)
 
 /-- The transition maps of `Ō` carry the `n`-th power of the augmentation ideal into the `n`-th
 power of the augmentation ideal. -/
-lemma smallPolynomialAugmentationIdealPow_map_mem (n : ℕ)
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u))
-    (hx : x ∈ smallPolynomialAugmentationIdeal A B κ X ^ n) :
-    ((smallPolynomialQuotientAlgebra A B κ).map f).hom x ∈
-      smallPolynomialAugmentationIdeal A B κ Y ^ n := by
-  have h : Ideal.map (((smallPolynomialQuotientAlgebra A B κ).map f).hom : _ →+* _)
-      (smallPolynomialAugmentationIdeal A B κ X ^ n) ≤
-      smallPolynomialAugmentationIdeal A B κ Y ^ n := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem (n : ℕ)
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u))
+    (hx : x ∈ Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ n) :
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom x ∈
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ Y ^ n := by
+  have h : Ideal.map (((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom : _ →+* _)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ n) ≤
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ Y ^ n := by
     rw [Ideal.map_pow]
-    exact Ideal.pow_right_mono (smallPolynomialAugmentationIdeal_map_le A B κ f) n
+    exact Ideal.pow_right_mono (Stacks.CommAlgCat.smallPolynomialAugmentationIdeal_map_le A B κ f) n
   exact h (Ideal.mem_map_of_mem _ hx)
 
 /-- **`Ō` read as a presheaf of `B`-modules.**
@@ -262,60 +262,60 @@ lemma smallPolynomialAugmentationIdealPow_map_mem (n : ℕ)
 This is `@[reducible]` on purpose: its sections are definitionally those of
 `CommAlgCat.smallPolynomialQuotientAlgebra`, and the ideals of that ring are what the filtration
 below is built from, so instance search has to see through it. -/
-abbrev smallPolynomialQuotientModule :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u) :=
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialQuotientModule :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u) :=
   { obj := fun X =>
-      ModuleCat.of (B : Type u) ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)
+      ModuleCat.of (B : Type u) ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)
     map := fun f =>
-      ModuleCat.ofHom (((smallPolynomialQuotientAlgebra A B κ).map f).hom.toLinearMap)
+      ModuleCat.ofHom (((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom.toLinearMap)
     map_id := fun X => ModuleCat.hom_ext (LinearMap.ext fun x => by
-      change ((smallPolynomialQuotientAlgebra A B κ).map (𝟙 X)).hom x = x
-      rw [(smallPolynomialQuotientAlgebra A B κ).map_id]
+      change ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map (𝟙 X)).hom x = x
+      rw [(Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map_id]
       rfl)
     map_comp := fun {X _ _} f g => ModuleCat.hom_ext (LinearMap.ext fun x => by
-      change ((smallPolynomialQuotientAlgebra A B κ).map (f ≫ g)).hom x = _
-      rw [(smallPolynomialQuotientAlgebra A B κ).map_comp]
+      change ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map (f ≫ g)).hom x = _
+      rw [(Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map_comp]
       rfl) }
 
 /-- The `n`-th power of the augmentation ideal, as a `B`-submodule of the sections of `Ō`. -/
-def smallPolynomialAugmentationIdealPowSubmodule (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Submodule (B : Type u) ↥((smallPolynomialQuotientModule A B κ).obj X) :=
-  Submodule.restrictScalars (B : Type u) (smallPolynomialAugmentationIdeal A B κ X ^ n)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Submodule (B : Type u) ↥((Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ).obj X) :=
+  Submodule.restrictScalars (B : Type u) (Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ n)
 
 /-- The filtration by powers of the augmentation ideal is decreasing. -/
-lemma smallPolynomialAugmentationIdealPowSubmodule_antitone {m n : ℕ} (h : m ≤ n)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    smallPolynomialAugmentationIdealPowSubmodule A B κ n X ≤
-      smallPolynomialAugmentationIdealPowSubmodule A B κ m X :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone {m n : ℕ} (h : m ≤ n)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X ≤
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ m X :=
   fun _ hx => Ideal.pow_le_pow_right h hx
 
 /-- **The filtration `𝒦ⁿ` of `Ō`**: the `n`-th power of the augmentation ideal, as a presheaf of
 `B`-modules on the small model of the polynomial site. -/
-def smallPolynomialAugmentationIdealPow (n : ℕ) :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u) :=
-  Stacks.submoduleFunctor (smallPolynomialQuotientModule A B κ)
-    (smallPolynomialAugmentationIdealPowSubmodule A B κ n)
-    (fun f x hx => smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow (n : ℕ) :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u) :=
+  Stacks.submoduleFunctor (Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n)
+    (fun f x hx => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
 
 /-- The inclusion `𝒦ⁿ⁺¹ ⊆ 𝒦ⁿ`. -/
-def smallPolynomialAugmentationIdealPowIncl (n : ℕ) :
-    smallPolynomialAugmentationIdealPow A B κ (n + 1) ⟶
-      smallPolynomialAugmentationIdealPow A B κ n :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ (n + 1) ⟶
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n :=
   Stacks.submoduleFunctorIncl _ _ _ _ _
-    (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n))
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n))
 
 /-- The inclusion `𝒦ⁿ ⊆ Ō`. -/
-def smallPolynomialAugmentationIdealPowι (n : ℕ) :
-    smallPolynomialAugmentationIdealPow A B κ n ⟶ smallPolynomialQuotientModule A B κ :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⟶ Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ :=
   Stacks.submoduleFunctorι _ _ _
 
 /-- The zeroth step of the filtration is the whole of `Ō`. -/
-lemma smallPolynomialAugmentationIdealPowSubmodule_zero
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    smallPolynomialAugmentationIdealPowSubmodule A B κ 0 X = ⊤ := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_zero
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 0 X = ⊤ := by
   refine eq_top_iff.2 fun x _ => ?_
-  change x ∈ smallPolynomialAugmentationIdeal A B κ X ^ 0
+  change x ∈ Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ 0
   rw [pow_zero, Ideal.one_eq_top]
   exact Submodule.mem_top
 
@@ -323,14 +323,14 @@ lemma smallPolynomialAugmentationIdealPowSubmodule_zero
 
 /-- **The sections of `Ō` over an object of the small model are a polynomial ring over `B`** on
 the same set of variables: `B ⊗_A A[S] = B[S]`. -/
-def smallPolynomialQuotientAlgEquiv (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u) ≃ₐ[(B : Type u)]
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u) ≃ₐ[(B : Type u)]
       MvPolynomial ↥(X.unop.unop.1) (B : Type u) :=
   MvPolynomial.algebraTensorAlgEquiv A (B : Type u)
 
 /-- Evaluation over `B` of a polynomial with coefficients pushed forward from `A` is evaluation
 over `A`. -/
-lemma aeval_map_algebraMap_eq {σ : Type u} (g : σ → (B : Type u)) (q : MvPolynomial σ A) :
+lemma _root_.Stacks.CommAlgCat.aeval_map_algebraMap_eq {σ : Type u} (g : σ → (B : Type u)) (q : MvPolynomial σ A) :
     MvPolynomial.aeval (R := (B : Type u)) g
         (MvPolynomial.map (algebraMap A (B : Type u)) q) =
       MvPolynomial.aeval (R := A) g q := by
@@ -338,33 +338,33 @@ lemma aeval_map_algebraMap_eq {σ : Type u} (g : σ → (B : Type u)) (q : MvPol
   congr 1
 
 /-- Evaluating the identification `B ⊗_A A[σ] = B[σ]` is evaluation over `A`, scaled. -/
-lemma aeval_algebraTensorAlgEquiv {σ : Type u} (g : σ → (B : Type u)) (b : (B : Type u))
+lemma _root_.Stacks.CommAlgCat.aeval_algebraTensorAlgEquiv {σ : Type u} (g : σ → (B : Type u)) (b : (B : Type u))
     (q : MvPolynomial σ A) :
     MvPolynomial.aeval (R := (B : Type u)) g
         (MvPolynomial.algebraTensorAlgEquiv A (B : Type u) (b ⊗ₜ[A] q)) =
       b • MvPolynomial.aeval (R := A) g q := by
-  rw [MvPolynomial.algebraTensorAlgEquiv_tmul, map_smul, aeval_map_algebraMap_eq]
+  rw [MvPolynomial.algebraTensorAlgEquiv_tmul, map_smul, Stacks.CommAlgCat.aeval_map_algebraMap_eq]
 
 /-- Under the identification of the sections of `Ō` with a polynomial ring over `B`, the
 augmentation is evaluation at the point `g : S → B` naming the object. -/
-lemma smallPolynomialQuotientAug_eq (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    smallPolynomialQuotientAug A B κ X =
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientAug_eq (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X =
       (MvPolynomial.aeval (R := (B : Type u))
           (fun s : ↥(X.unop.unop.1) => (X.unop.unop.2 s : (B : Type u)))).comp
-        (smallPolynomialQuotientAlgEquiv A B κ X).toAlgHom := by
+        (Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X).toAlgHom := by
   refine Algebra.TensorProduct.ext_ring (AlgHom.ext fun p => ?_)
-  exact (aeval_algebraTensorAlgEquiv A B
+  exact (Stacks.CommAlgCat.aeval_algebraTensorAlgEquiv A B
     (fun s : ↥(X.unop.unop.1) => (X.unop.unop.2 s : (B : Type u))) 1 p).symm
 
 /-- Under the identification of the sections of `Ō` with a polynomial ring over `B`, the
 augmentation of a section is its evaluation at the point naming the object. -/
-lemma smallPolynomialQuotientAug_apply (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
-    smallPolynomialQuotientAug A B κ X x =
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientAug_apply (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X x =
       MvPolynomial.aeval (R := (B : Type u))
         (fun s : ↥(X.unop.unop.1) => (X.unop.unop.2 s : (B : Type u)))
-        (smallPolynomialQuotientAlgEquiv A B κ X x) :=
-  DFunLike.congr_fun (smallPolynomialQuotientAug_eq A B κ X) x
+        (Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X x) :=
+  DFunLike.congr_fun (Stacks.CommAlgCat.smallPolynomialQuotientAug_eq A B κ X) x
 
 end Filtration
 

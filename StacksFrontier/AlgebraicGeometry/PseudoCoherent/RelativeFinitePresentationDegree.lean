@@ -61,15 +61,18 @@ same declaration.
 * [The Stacks Project, Lemma 36.57.6 (09T9)](https://stacks.math.columbia.edu/tag/09T9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -87,27 +90,27 @@ In contrast to the degree-zero statement
 the right-hand side is not a property of `ℱ|_U`: finite presentation is not transferred along
 `i_*` the way finite type is by Stacks 01C4. -/
 public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_neg_one_iff
-    {X Y : Scheme.{u}} (U : X.Opens) (i : (U : Scheme.{u}) ⟶ Y) [IsClosedImmersion i]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (i : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i]
     (F : X.Modules) :
     IsPseudoCoherentFromAfterPushforward i
-        ((restrictFunctor U.ι).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F)) (-1) ↔
-      ((pushforward i).obj ((restrictFunctor U.ι).obj F)).IsFinitePresentation := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)).IsFinitePresentation := by
   rw [isPseudoCoherentFromAfterPushforward_iff]
   refine Iff.trans ?_
     (RingedSpace.isPseudoCoherentFrom_singleFunctor_zero_neg_one_iff_isFinitePresentation.{u,
       u + 1} _)
-  let e := (pushforward i).mapDerivedCategory.mapIso
-      ((Functor.mapDerivedCategorySingleFunctor (restrictFunctor U.ι) 0).app F) ≪≫
-    (Functor.mapDerivedCategorySingleFunctor (pushforward i) 0).app
-      ((restrictFunctor U.ι).obj F)
+  let e := (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapIso
+      ((Functor.mapDerivedCategorySingleFunctor (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) 0).app F) ≪≫
+    (Functor.mapDerivedCategorySingleFunctor (AlgebraicGeometry.Scheme.Modules.pushforward i) 0).app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)
   exact ⟨fun h => h.of_iso e, fun h => h.of_iso e.symm⟩
 
 end Scheme.Modules
 
 /-- The structure morphism of the affine space `𝔸ⁿ_V` is locally of finite presentation. -/
-private theorem locallyOfFinitePresentation_affineSpace_over (n : ℕ) (V : Scheme.{u}) :
-    LocallyOfFinitePresentation (AffineSpace.over (ULift.{u} (Fin n)) V).hom := by
+private theorem locallyOfFinitePresentation_affineSpace_over (n : ℕ) (V : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) V).hom := by
   rw [AffineSpace.over_hom_eq]; infer_instance
 
 /-- Relative finite presentation only depends on the ring map that defines the algebra structure
@@ -121,7 +124,7 @@ private theorem finitePresentationRel_congr_algebraMap {R A M : Type u} [CommRin
 
 /-- Relative finite presentation of the sections of a module over a pair of opens depends only on
 the opens, and not on the containment witnessing that the source open lies over the target one. -/
-private theorem finitePresentationRel_congr_opens {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+private theorem finitePresentationRel_congr_opens {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     {U U' : X.Opens} {V V' : S.Opens} (eU : U = U') (eV : V = V') (h : U ≤ f ⁻¹ᵁ V)
     (h' : U' ≤ f ⁻¹ᵁ V') :
     (letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U h).hom.toAlgebra;
@@ -133,6 +136,7 @@ private theorem finitePresentationRel_congr_opens {X S : Scheme.{u}} (f : X ⟶ 
   rfl
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -150,7 +154,7 @@ by Stacks 09T8 and 09T9, which is the affine-pair criterion of Stacks 09T7. Conv
 into finite presentation of `i_*(ℱ|_U)` at a closed immersion of our own choosing. -/
 @[stacks 09UM "degree_minus_one", sga "6 III 1.2.1"]
 public theorem isModulePseudoCoherentFrom_neg_one_iff_isFinitelyPresentedRelative
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) :
     IsModulePseudoCoherentFrom f F (-1) ↔
       (F.IsQuasicoherent ∧ IsFinitelyPresentedRelative f F) := by
   constructor
@@ -161,9 +165,9 @@ public theorem isModulePseudoCoherentFrom_neg_one_iff_isFinitelyPresentedRelativ
         (fun p => (p.val.1 : X.Opens)) ?_ ?_
       · refine top_unique fun x _ => ?_
         obtain ⟨V, hV, hfxV, -⟩ :=
-          exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f.base x) (by simp)
+          AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f.base x) (by simp)
         obtain ⟨U, hU, hxU, hUV⟩ :=
-          exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
+          AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
         exact Opens.mem_iSup.mpr ⟨⟨(⟨U, hU⟩, ⟨V, hV⟩), hUV⟩, hxU⟩
       · intro p
         obtain ⟨n, i, hi, hio, hpc⟩ :=
@@ -174,38 +178,38 @@ public theorem isModulePseudoCoherentFrom_neg_one_iff_isFinitelyPresentedRelativ
             _ i F).1 hpc)
     have := hqc
     refine ⟨hqc, (isFinitelyPresentedRelative_iff_affine f F).2 fun U hU V hV hUV => ?_⟩
-    have hUa : IsAffine (U : Scheme.{u}) := hU
-    have hVa : IsAffine (V : Scheme.{u}) := hV
+    have hUa : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
+    have hVa : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
     obtain ⟨n, i, hi, hio, hpc⟩ :=
       isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom f hF ⟨U, hU⟩ ⟨V, hV⟩ hUV
     have := hi
     have hfin :=
       (Scheme.Modules.isPseudoCoherentFromAfterPushforward_singleFunctor_neg_one_iff U i F).1 hpc
     have := hfin
-    have hover := locallyOfFinitePresentation_affineSpace_over n (V : Scheme.{u})
+    have hover := locallyOfFinitePresentation_affineSpace_over n (V : AlgebraicGeometry.Scheme.{u})
     have := locallyOfFiniteType_resLE f V U hUV
     have hrelU : IsFinitelyPresentedRelative (f.resLE V U hUV) (F.restrict U.ι) :=
       (isFinitelyPresentedRelative_pushforward_iff i (f.resLE V U hUV) _ hio _).1
         ((isFinitelyPresentedRelative_iff_isFinitePresentation _ _).2 hfin)
-    have hWT : (⊤ : (U : Scheme.{u}).Opens) ≤ f.resLE V U hUV ⁻¹ᵁ ⊤ := by simp
+    have hWT : (⊤ : (U : AlgebraicGeometry.Scheme.{u}).Opens) ≤ f.resLE V U hUV ⁻¹ᵁ ⊤ := by simp
     have hsec := (isFinitelyPresentedRelative_iff_affine (f.resLE V U hUV)
-      (F.restrict U.ι)).1 hrelU ⊤ (isAffineOpen_top _) ⊤ (isAffineOpen_top _) hWT
+      (F.restrict U.ι)).1 hrelU ⊤ (AlgebraicGeometry.isAffineOpen_top _) ⊤ (AlgebraicGeometry.isAffineOpen_top _) hWT
     have hUV' : U.ι ''ᵁ ⊤ ≤ f ⁻¹ᵁ V.ι ''ᵁ ⊤ := (f.le_resLE_preimage_iff hUV ⊤ ⊤).mp hWT
     have hsec' := finitePresentationRel_congr_algebraMap
-      (congrArg CommRingCat.Hom.hom (Scheme.Hom.resLE_appLE f hUV ⊤ ⊤ hWT)) hsec
-    let : Algebra Γ((V : Scheme.{u}), ⊤) Γ((U : Scheme.{u}), ⊤) :=
+      (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.resLE_appLE f hUV ⊤ ⊤ hWT)) hsec
+    let : Algebra Γ((V : AlgebraicGeometry.Scheme.{u}), ⊤) Γ((U : AlgebraicGeometry.Scheme.{u}), ⊤) :=
       (f.appLE (V.ι ''ᵁ ⊤) (U.ι ''ᵁ ⊤) hUV').hom.toAlgebra
-    let : Module Γ((U : Scheme.{u}), ⊤) Γ(F, U.ι ''ᵁ ⊤) := by
+    let : Module Γ((U : AlgebraicGeometry.Scheme.{u}), ⊤) Γ(F, U.ι ''ᵁ ⊤) := by
       change Module Γ(X, U.ι ''ᵁ ⊤) Γ(F, U.ι ''ᵁ ⊤)
       infer_instance
-    let e : Γ(F.restrict U.ι, ⊤) ≃ₗ[Γ((U : Scheme.{u}), ⊤)] Γ(F, U.ι ''ᵁ ⊤) :=
+    let e : Γ(F.restrict U.ι, ⊤) ≃ₗ[Γ((U : AlgebraicGeometry.Scheme.{u}), ⊤)] Γ(F, U.ι ''ᵁ ⊤) :=
       { (F.restrictAppIso U.ι ⊤).addCommGroupIsoToAddEquiv with
         map_smul' := fun r m => by
           change (F.restrictAppIso U.ι ⊤).hom (r • m) = r • (F.restrictAppIso U.ι ⊤).hom m
           have hr : (U.ι.appIso ⊤).inv r = r := by
-            rw [Scheme.Opens.ι_appIso]
+            rw [AlgebraicGeometry.Scheme.Opens.ι_appIso]
             exact CategoryTheory.id_apply r
-          have h0 := Scheme.Modules.smul_restrictAppIso_hom_apply U.ι F ⊤ r m
+          have h0 := AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply U.ι F ⊤ r m
           rw [hr] at h0
           exact h0 }
     have ht := Module.FinitePresentationRel.of_linearEquiv e hsec'
@@ -215,13 +219,13 @@ public theorem isModulePseudoCoherentFrom_neg_one_iff_isFinitelyPresentedRelativ
     refine isPseudoCoherentFrom_of_forall_affinePair f _ (-1) fun U V hUV => ?_
     obtain ⟨n, i, hi, hio⟩ := exists_isClosedImmersion_affineSpace_resLE f V U hUV
     have := hi
-    have hUa : IsAffine (U.val : Scheme.{u}) := U.property
-    have hVa : IsAffine (V.val : Scheme.{u}) := V.property
-    have hover := locallyOfFinitePresentation_affineSpace_over n (V.val : Scheme.{u})
+    have hUa : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+    have hVa : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+    have hover := locallyOfFinitePresentation_affineSpace_over n (V.val : AlgebraicGeometry.Scheme.{u})
     have := locallyOfFiniteType_resLE f V.val U.val hUV
     have hfin := (isFinitelyPresentedRelative_iff_isFinitePresentation
-      (AffineSpace.over (ULift.{u} (Fin n)) (V.val : Scheme.{u})).hom
-      ((Scheme.Modules.pushforward i).obj (F.restrict U.val.ι))).1
+      (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) (V.val : AlgebraicGeometry.Scheme.{u})).hom
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (F.restrict U.val.ι))).1
         ((isFinitelyPresentedRelative_pushforward_iff i (f.resLE V.val U.val hUV) _ hio _).2
           (isFinitelyPresentedRelative_resLE F hrel U.val V.val hUV))
     exact ⟨n, i, hi, hio,
@@ -233,3 +237,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

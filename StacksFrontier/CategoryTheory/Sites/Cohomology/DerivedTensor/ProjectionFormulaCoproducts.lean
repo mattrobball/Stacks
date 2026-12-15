@@ -70,7 +70,7 @@ theorem isIso_app_sigma_of_isIso_sigmaComparison {𝒞 𝒟 : Type*} [Category* 
 
 section Site
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -82,13 +82,13 @@ variable (X : RingedSite.{u, u, u})
 /-- `- ⊗^L B` commutes with colimits: it is left adjoint to `RSheafHom(B, -)`. -/
 theorem preservesColimitsOfSize_tensor_flip_obj (B : DerivedModules X.O) :
     PreservesColimitsOfSize.{u, u} ((derivedTensorProductFunctor X.O).flip.obj B) := by
-  have : PreservesColimitsOfSize.{u, u} (RingedSite.derivedTensorRight X B) :=
-    (RingedSite.derivedTensorHomAdjunction X B).leftAdjoint_preservesColimits
+  have : PreservesColimitsOfSize.{u, u} (AlgebraicGeometry.RingedSite.derivedTensorRight X B) :=
+    (AlgebraicGeometry.RingedSite.derivedTensorHomAdjunction X B).leftAdjoint_preservesColimits
   exact preservesColimits_of_natIso
-    (show RingedSite.derivedTensorRight X B ≅ (derivedTensorProductFunctor X.O).flip.obj B from
-    NatIso.ofComponents (fun A => ((RingedSite.derivedTensorFunctorIso X).app A).app B)
+    (show AlgebraicGeometry.RingedSite.derivedTensorRight X B ≅ (derivedTensorProductFunctor X.O).flip.obj B from
+    NatIso.ofComponents (fun A => ((AlgebraicGeometry.RingedSite.derivedTensorFunctorIso X).app A).app B)
       (fun g =>
-        NatTrans.congr_app ((RingedSite.derivedTensorFunctorIso X).hom.naturality g) B))
+        NatTrans.congr_app ((AlgebraicGeometry.RingedSite.derivedTensorFunctorIso X).hom.naturality g) B))
 
 /-- `A ⊗^L -` commutes with colimits, by the commutativity constraint. -/
 theorem preservesColimitsOfSize_tensor_obj (A : DerivedModules X.O) :
@@ -99,7 +99,7 @@ theorem preservesColimitsOfSize_tensor_obj (A : DerivedModules X.O) :
 
 end Site
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -114,11 +114,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj M).Additive]

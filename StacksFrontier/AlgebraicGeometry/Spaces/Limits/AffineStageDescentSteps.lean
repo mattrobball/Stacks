@@ -71,15 +71,17 @@ the limit chart.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without this
 shortcut). -/
@@ -101,13 +103,13 @@ vertical is locally of finite type, so Stacks 05WT applies. -/
 theorem isLocallyOfFinitePresentation_left_of_presentationBaseChange
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {Ai : Type u} [CommRing Ai] {n : ℕ} (gi : Fin n → MvPolynomial (Fin n) Ai)
-    (p : X ⟶ schemePoints B S hS (Spec (CommRingCat.of Ai)))
+    (p : X ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of Ai)))
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ X} (ha : IsEtale B S hS a)
     (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom gi)))))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom gi)))))) :
     IsLocallyOfFinitePresentation B S hS f₀.left := by
   have hw : f₀.left ≫ pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom gi)))) = a := Over.w f₀
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom gi)))) = a := Over.w f₀
   refine isLocallyOfFinitePresentation_of_comp B S hS
     (isAlgebraicSpace_yoneda B S hS U)
     (isAlgebraicSpace_pullback_schemePointsMap_Spec_map B S hS
@@ -115,7 +117,7 @@ theorem isLocallyOfFinitePresentation_left_of_presentationBaseChange
       (RingHom.FiniteType.of_finitePresentation
         (finitePresentation_presentationStructureHom gi)) hX p)
     hX f₀.left (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))) ?_ ?_
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))) ?_ ?_
   · rw [hw]
     exact isLocallyOfFinitePresentation_atlas B S hS hX ha
   · exact isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS
@@ -127,7 +129,7 @@ theorem isLocallyOfFinitePresentation_left_of_presentationBaseChange
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)]
 
 /-- The same descent situation with the categorical limit of its inverse system for its chosen
@@ -161,7 +163,7 @@ end DescentSituation
 
 namespace MorphismDescentSystemOfChartsBounded
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)]
 
 /-- **In Situation 084W with affine source, the base change of the source to a later stage is
@@ -180,7 +182,7 @@ end MorphismDescentSystemOfChartsBounded
 
 namespace LimitSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (A : LimitSituation B S hS hZ X)
   {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
@@ -241,3 +243,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

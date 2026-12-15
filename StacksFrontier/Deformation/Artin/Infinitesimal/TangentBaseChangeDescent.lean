@@ -35,10 +35,11 @@ those of `x` commute with `A → C`.
 * `Deformation.Artin.isTangentBaseChangeIso_of_equalizer`: the diagram chase.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 namespace Deformation.Artin
 
@@ -113,10 +114,10 @@ public theorem bijective_liftBaseChange_of_exact_surjective {A A' : Type*} [Comm
 section Congr
 
 variable {A C : Type u} [CommRing A] [CommRing C]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {toSC : Spec (.of C) ⟶ S}
   {hA : B.Contains (Spec (.of A))} {hC : B.Contains (Spec (.of C))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x y : X} {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC}
   (F : TangentFunctorData A B S hS toS hA p x hx)
@@ -257,7 +258,7 @@ public theorem spec_ofHom_comp_eq {S : Scheme.{u}} {A C E : Type u} [CommRing A]
 
 /-- A composite of arrows lying over the morphisms of two ring maps lies over the morphism of
 the composite ring map. -/
-public theorem isHomLift_algebraOverMapOfRingHom_comp {B : BigFppfSite.{u}} {S : Scheme.{u}}
+public theorem isHomLift_algebraOverMapOfRingHom_comp {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
     {hS : B.Contains S} {A C E : Type u} [CommRing A] [CommRing C] [CommRing E]
     {f₁ : A →+* C} {f₂ : C →+* E} {toS : Spec (.of A) ⟶ S}
     {toSC : Spec (.of C) ⟶ S} {toSE : Spec (.of E) ⟶ S} {hA : B.Contains (Spec (.of A))}
@@ -265,7 +266,7 @@ public theorem isHomLift_algebraOverMapOfRingHom_comp {B : BigFppfSite.{u}} {S :
     (hf₁ : Spec.map (CommRingCat.ofHom f₁) ≫ toS = toSC)
     (hf₂ : Spec.map (CommRingCat.ofHom f₂) ≫ toSC = toSE)
     (hf₁₂ : Spec.map (CommRingCat.ofHom (f₂.comp f₁)) ≫ toS = toSE)
-    {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x y z : X}
+    {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x y z : X}
     {φ₁ : y ⟶ x} (hφ₁ : p.IsHomLift (algebraOverMapOfRingHom f₁ B S hS toS toSC hA hC hf₁) φ₁)
     {φ₂ : z ⟶ y} (hφ₂ : p.IsHomLift (algebraOverMapOfRingHom f₂ B S hS toSC toSE hC hE hf₂) φ₂) :
     p.IsHomLift (algebraOverMapOfRingHom (f₂.comp f₁) B S hS toS toSE hA hE hf₁₂) (φ₂ ≫ φ₁) := by
@@ -275,11 +276,11 @@ public theorem isHomLift_algebraOverMapOfRingHom_comp {B : BigFppfSite.{u}} {S :
 section Naturality
 
 variable {A C D E : Type u} [CommRing A] [CommRing C] [CommRing D] [CommRing E]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {toSC : Spec (.of C) ⟶ S} {toSD : Spec (.of D) ⟶ S}
   {toSE : Spec (.of E) ⟶ S} {hA : B.Contains (Spec (.of A))} {hC : B.Contains (Spec (.of C))}
   {hD : B.Contains (Spec (.of D))} {hE : B.Contains (Spec (.of E))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x y w z : X} {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC} {hw : p.obj w = algebraOver D B S hS toSD hD}
   {hz : p.obj z = algebraOver E B S hS toSE hE}
@@ -321,8 +322,8 @@ end Naturality
 
 section Descent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The tangent modules of `x` commute with the base change `A → C` at `M → N`**: the map of
 Stacks 07YA induces a `C`-linear isomorphism `C ⊗_A T_x(M) ≅ T_y(N)`, sending `1 ⊗ t` to the
@@ -537,13 +538,13 @@ section OneMorphism
 universe v₁ w₁ v₂ w₂
 
 variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {toSC : Spec (.of C) ⟶ S}
   {hA : B.Contains (Spec (.of A))} {hC : B.Contains (Spec (.of C))}
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toSC)
   {X : Type v₁} [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y]
-  {p : X ⥤ BigFppfOver B S hS} {q : Y ⥤ BigFppfOver B S hS}
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (Φ : X ⥤ Y) (hΦ : Φ ⋙ q = p)
   {x y : X} (hx : p.obj x = algebraOver A B S hS toS hA)
   (hy : p.obj y = algebraOver C B S hS toSC hC)
@@ -583,7 +584,7 @@ public theorem liftClassOfOneMorphism_liftClassPullback {M : SiteModule A B}
           (underFiber_right_obj p hy _ (underFiberPullback p hp (tangentPullbackBase f hf ψ)
             (tangentPullbackBase_square f hf ψ) φ hφ (hy := hy) u).val)
           (underFiber_right_obj p hx _ u) ρ hρ'
-      exact @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ q hq _ _ _ _ _ _ h₁
+      exact @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ q hq _ _ _ _ _ _ h₁
     · change Φ.map _ ≫ Φ.map ρ = Φ.map φ ≫ Φ.map u.val.hom
       rw [← Φ.map_comp, ← Φ.map_comp, hw]
 
@@ -689,14 +690,14 @@ section FormallySmooth
 
 universe w'
 
-variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable (A : Type u) [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- The square-zero immersion `Spec A ⟶ Spec A[M]` is a first-order thickening of affine
 schemes. -/
 public theorem isFirstOrderThickening_squareZeroArrow (M : SiteModule A B) :
     Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map (squareZeroArrow A B S hS toS hA M)) := by
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroArrow A B S hS toS hA M)) := by
   refine Stacks.Smooth.isFirstOrderThickening_specMap
     (CommRingCat.ofHom (TrivSqZeroExt.fstHom A A M.obj).toRingHom)
     (fun a => ⟨TrivSqZeroExt.inl a, rfl⟩) ?_
@@ -715,25 +716,25 @@ factors as `Φ` of the arrow `x ⟶ x'` followed by `γ'`. -/
 public theorem fiberSquare_fac {𝒮 : Type*} [Category 𝒮] {X : Type*} [Category X] {Y : Type*}
     [Category Y] {p : X ⥤ 𝒮} {q : Y ⥤ 𝒮} [p.IsFibered] [q.IsFibered] (Φ : X ⥤ Y)
     (hΦ : Φ ⋙ q = p) {U U' : 𝒮} (i : U ⟶ U') {x : p.Fiber U} {y' : q.Fiber U'}
-    {γ : (Functor.Fiber.mapOfComp p q Φ hΦ U).obj x ≅ Functor.pullbackFiber q y' i}
-    {x' : p.Fiber U'} {β : Functor.pullbackFiber p x' i ≅ x}
-    {γ' : (Functor.Fiber.mapOfComp p q Φ hΦ U').obj x' ≅ y'}
-    {cmp : Functor.pullbackFiber q ((Functor.Fiber.mapOfComp p q Φ hΦ U').obj x') i ≅
-      (Functor.Fiber.mapOfComp p q Φ hΦ U).obj (Functor.pullbackFiber p x' i)}
+    {γ : (CategoryTheory.Functor.Fiber.mapOfComp p q Φ hΦ U).obj x ≅ CategoryTheory.Functor.pullbackFiber q y' i}
+    {x' : p.Fiber U'} {β : CategoryTheory.Functor.pullbackFiber p x' i ≅ x}
+    {γ' : (CategoryTheory.Functor.Fiber.mapOfComp p q Φ hΦ U').obj x' ≅ y'}
+    {cmp : CategoryTheory.Functor.pullbackFiber q ((CategoryTheory.Functor.Fiber.mapOfComp p q Φ hΦ U').obj x') i ≅
+      (CategoryTheory.Functor.Fiber.mapOfComp p q Φ hΦ U).obj (CategoryTheory.Functor.pullbackFiber p x' i)}
     (hcmp : Functor.Fiber.fiberInclusion.map cmp.hom ≫
         Φ.map (Functor.IsPreFibered.pullbackMap x'.property i) =
-      Functor.IsPreFibered.pullbackMap ((Functor.Fiber.mapOfComp p q Φ hΦ U').obj x').property i)
-    (hsq : (cmp.hom ≫ (Functor.Fiber.mapOfComp p q Φ hΦ U).map β.hom) ≫ γ.hom =
-      Functor.pullbackFiberHom (p := q) γ'.hom i) :
+      Functor.IsPreFibered.pullbackMap ((CategoryTheory.Functor.Fiber.mapOfComp p q Φ hΦ U').obj x').property i)
+    (hsq : (cmp.hom ≫ (CategoryTheory.Functor.Fiber.mapOfComp p q Φ hΦ U).map β.hom) ≫ γ.hom =
+      CategoryTheory.Functor.pullbackFiberHom (p := q) γ'.hom i) :
     Functor.Fiber.fiberInclusion.map γ.hom ≫ Functor.IsPreFibered.pullbackMap y'.property i =
       Φ.map (Functor.Fiber.fiberInclusion.map β.inv ≫
           Functor.IsPreFibered.pullbackMap x'.property i) ≫
         Functor.Fiber.fiberInclusion.map γ'.hom := by
   have hsqMap := congrArg Functor.Fiber.fiberInclusion.map hsq
   rw [Functor.Fiber.fiberInclusion.map_comp, Functor.Fiber.fiberInclusion.map_comp,
-    Functor.Fiber.fiberInclusion_map_mapOfComp_map p q Φ hΦ U β.hom] at hsqMap
+    CategoryTheory.Functor.Fiber.fiberInclusion_map_mapOfComp_map p q Φ hΦ U β.hom] at hsqMap
   have h := congrArg (fun t => t ≫ Functor.IsPreFibered.pullbackMap y'.property i) hsqMap
-  have e₂ := Functor.pullbackFiberHom_fac γ'.hom i
+  have e₂ := CategoryTheory.Functor.pullbackFiberHom_fac γ'.hom i
   have k₁ : Functor.Fiber.fiberInclusion.map cmp.hom ≫
       (Φ.map (Functor.Fiber.fiberInclusion.map β.hom) ≫
         (Functor.Fiber.fiberInclusion.map γ.hom ≫ Functor.IsPreFibered.pullbackMap y'.property i)) =
@@ -752,46 +753,46 @@ public theorem fiberSquare_fac {𝒮 : Type*} [Category 𝒮] {X : Type*} [Categ
     (((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) hcancel)).trans
       ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) (Φ.map_comp _ _).symm)))
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w'} (BigFppfOver B S hS)} (P : 𝒳 ⟶ 𝒴)
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w'} (AlgebraicGeometry.BigFppfOver B S hS)} (P : 𝒳 ⟶ 𝒴)
 
 /-- **A 1-morphism formally smooth on objects is surjective on lift classes.** If `P : 𝒳 ⟶ 𝒴`
 is formally smooth on objects (Stacks 06D0), then every lift of `P x` to `Spec A[M]` is, up to
 isomorphism, the image of a lift of `x`: the map `T_x(M) ⟶ T_{P x}(M)` on lift classes is
 surjective. This is the surjectivity in the second paragraph of the proof of Stacks 0DNT. -/
 public theorem surjective_liftClassOfOneMorphism_of_isFormallySmoothOnObjects
-    (hP : Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 P) (x : 𝒳.val.obj)
+    (hP : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 P) (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x = algebraOver A B S hS toS hA) (M : SiteModule A B) :
     Function.Surjective (liftClassOfOneMorphism A B S hS toS hA 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor P) (CatFiberedInGroupoids.homFunctor_comp_p P) x hx M) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor P) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P) x hx M) := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  set Φ := CatFiberedInGroupoids.homFunctor P
+  set Φ := CategoryTheory.CatFiberedInGroupoids.homFunctor P
   set i := squareZeroArrow A B S hS toS hA M
   rintro ⟨t⟩
   have hFx : 𝒴.val.p.obj (Φ.obj x) = algebraOver A B S hS toS hA :=
     oneMorphism_obj_eq A B S hS toS hA 𝒳.val.p 𝒴.val.p Φ
-      (CatFiberedInGroupoids.homFunctor_comp_p P) x hx
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P) x hx
   have : 𝒴.val.p.IsHomLift i t.val.hom := underFiber_isHomLift 𝒴.val.p hFx i t
   let x₀ : 𝒳.val.p.Fiber (algebraOver A B S hS toS hA) := ⟨x, hx⟩
   let y' : 𝒴.val.p.Fiber (squareZeroOver A B S hS toS M) :=
     ⟨t.val.right, underFiber_right_obj 𝒴.val.p hFx i t⟩
-  let pU := Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p Φ
-    (CatFiberedInGroupoids.homFunctor_comp_p P) (algebraOver A B S hS toS hA)
+  let pU := CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p Φ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P) (algebraOver A B S hS toS hA)
   have htc : 𝒴.val.p.IsCartesian i t.val.hom :=
     @Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ _ _ _ _ _ _ _ _ _ _
       (𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift i t.val.hom)
-  let γ : pU.obj x₀ ≅ Functor.pullbackFiber 𝒴.val.p y' i :=
-    Functor.fiberIsoOfCartesian (z := pU.obj x₀) i t.val.hom
+  let γ : pU.obj x₀ ≅ CategoryTheory.Functor.pullbackFiber 𝒴.val.p y' i :=
+    CategoryTheory.Functor.fiberIsoOfCartesian (z := pU.obj x₀) i t.val.hom
       (Functor.IsPreFibered.pullbackMap y'.property i) htc
       (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
   have hγ :
       Functor.Fiber.fiberInclusion.map γ.hom ≫ Functor.IsPreFibered.pullbackMap y'.property i =
-      t.val.hom := Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
+      t.val.hom := CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   obtain ⟨x', β, γ', hsq⟩ := hP _ _ i (show IsAffine (Spec (.of A)) from inferInstance)
     (show IsAffine (Spec (squareZeroRing A M.obj)) from inferInstance)
     (isFirstOrderThickening_squareZeroArrow A toS hA M) x₀ y' γ
-  have hfac := fiberSquare_fac Φ (CatFiberedInGroupoids.homFunctor_comp_p P) i
-    (Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _) hsq
+  have hfac := fiberSquare_fac Φ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P) i
+    (CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _) hsq
   rw [hγ] at hfac
   -- The lift of `x` produced by formal smoothness.
   let ℓ : x ⟶ x'.val :=
@@ -804,12 +805,12 @@ public theorem surjective_liftClassOfOneMorphism_of_isFormallySmoothOnObjects
   let l := underFiberObjMk 𝒳.val.p hx i ℓ hℓ
   refine ⟨Quotient.mk _ l, ?_⟩
   change Quotient.mk _ ((squareZeroLiftPost A B S hS toS hA 𝒳.val.p 𝒴.val.p Φ
-    (CatFiberedInGroupoids.homFunctor_comp_p P) x hx M).obj l) = Quotient.mk _ t
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P) x hx M).obj l) = Quotient.mk _ t
   exact underFiberClass_eq_of_cartesian 𝒴.val.p (𝟙 _) (𝟙 (Φ.obj x)) (u₁ := t) (u₂ := t) rfl
     (Functor.Fiber.fiberInclusion.map γ'.hom) (𝟙 t.val.right)
-    (@Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ 𝒴.val.p
+    (@CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ 𝒴.val.p
       𝒴.isFiberedInGroupoids _ _ _ _ _ _ γ'.hom.property)
-    (@Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ 𝒴.val.p
+    (@CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ 𝒴.val.p
       𝒴.isFiberedInGroupoids _ _ _ _ _ _ (IsHomLift.id (underFiber_right_obj 𝒴.val.p hFx i t)))
     (by rw [Category.id_comp]; exact hfac.symm) (by rw [Category.id_comp, Category.comp_id])
 
@@ -818,3 +819,4 @@ end FormallySmooth
 end Deformation.Artin
 
 end
+end Stacks

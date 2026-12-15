@@ -181,7 +181,7 @@ private theorem flat_of_ofList_eq_maximalIdeal_of_isWeaklyRegular {R : Type u} (
       simp only [List.map_map]; exact List.map_congr_left fun a _ ↦ halg a]
     exact hreg.2
 
-open IsLocalRing RingTheory.Sequence in
+open _root_.IsLocalRing RingTheory.Sequence in
 /-- Let `R` be a regular local ring, let `xs` be a regular system of parameters of `R`, let
 `R → S` be a local homomorphism into a Noetherian local ring and let `M` be a finite `S`-module.
 If the image of `xs` in `S` is weakly `M`-regular, then `M` is flat over `R`. -/
@@ -211,7 +211,7 @@ being the case `M = S`; a regular system of parameters is a list generating the 
 whose length is its minimal number of generators; and the source's regular sequence is weakened
 to `RingTheory.Sequence.IsWeaklyRegular`, its nonvanishing clause being replaced by
 `IsLocalHom`. See the module docstring."]
-public theorem Module.Flat.of_ofList_eq_maximalIdeal_of_isWeaklyRegular_map
+public theorem _root_.Stacks.Module.Flat.of_ofList_eq_maximalIdeal_of_isWeaklyRegular_map
     {R : Type*} (S : Type*) (M : Type*) [CommRing R] [IsRegularLocalRing R] [CommRing S]
     [IsLocalRing S] [IsNoetherianRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] [Module.Finite S M]

@@ -90,11 +90,12 @@ hypotheses.
 * [Stacks, Tag 013S](https://stacks.math.columbia.edu/tag/013S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v v' u u'
 
-open CategoryTheory Category Limits ZeroObject HomologicalComplex
+open _root_.CategoryTheory Category Limits ZeroObject _root_.HomologicalComplex
 
 section Infrastructure
 
@@ -116,7 +117,7 @@ def restrictionExtendIso (K : HomologicalComplex C c) (e : c.Embedding c') [e.Is
 
 /-- The components of `HomologicalComplex.restrictionExtendIso`. -/
 lemma restrictionExtendIso_hom_f (K : HomologicalComplex C c) (e : c.Embedding c') [e.IsRelIff]
-    (i : ι) : (K.restrictionExtendIso e).hom.f i =
+    (i : ι) : ((Stacks.HomologicalComplex.restrictionExtendIso K e)).hom.f i =
       ((K.extend e).restrictionXIso e (rfl : e.f i = e.f i)).hom ≫
         (K.extendXIso e (rfl : e.f i = e.f i)).hom := by
   rw [restrictionExtendIso, asIso_hom, e.homRestrict_f _ (rfl : e.f i = e.f i), id_f, id_comp]
@@ -124,6 +125,7 @@ lemma restrictionExtendIso_hom_f (K : HomologicalComplex C c) (e : c.Embedding c
 end HomologicalComplex
 
 namespace ComplexShape.Embedding
+open scoped _root_.ComplexShape _root_.ComplexShape.Embedding
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
@@ -147,6 +149,7 @@ lemma isIso_liftExtend {K : HomologicalComplex C c'} {L : HomologicalComplex C c
 end ComplexShape.Embedding
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
@@ -165,7 +168,7 @@ def toExtendRestrictionUpNat (K : CochainComplex C ℤ) [K.IsStrictlyGE 0] :
 
 /-- For a cochain complex vanishing in the negative degrees, the canonical morphism to the
 extension of its restriction along `ComplexShape.embeddingUpNat` is an isomorphism. -/
-instance (K : CochainComplex C ℤ) [K.IsStrictlyGE 0] : IsIso K.toExtendRestrictionUpNat :=
+instance (K : CochainComplex C ℤ) [K.IsStrictlyGE 0] : IsIso (Stacks.CochainComplex.toExtendRestrictionUpNat K) :=
   ComplexShape.Embedding.isIso_liftExtend _ _ _ (fun i' hi' =>
     K.isZero_of_isStrictlyGE 0 i' (by
       by_contra h
@@ -178,11 +181,12 @@ starts in the shape `up ℤ`; the one which starts in `up ℕ` is
 `HomologicalComplex.restrictionExtendIso`. -/
 def extendRestrictionUpNatIso (K : CochainComplex C ℤ) [K.IsStrictlyGE 0] :
     K ≅ (K.restriction ComplexShape.embeddingUpNat).extend ComplexShape.embeddingUpNat :=
-  asIso K.toExtendRestrictionUpNat
+  asIso (Stacks.CochainComplex.toExtendRestrictionUpNat K)
 
 end CochainComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
@@ -198,7 +202,7 @@ def mapExtendIso (K : HomologicalComplex C c) (e : c.Embedding c') [e.IsRelIff] 
 /-- The components of `CategoryTheory.Functor.mapExtendIso`. -/
 @[simp]
 lemma mapExtendIso_hom_f (K : HomologicalComplex C c) (e : c.Embedding c') [e.IsRelIff]
-    (i' : ι') : (F.mapExtendIso K e).hom.f i' =
+    (i' : ι') : ((Functor.mapExtendIso F K e)).hom.f i' =
       (Stacks.DerivedIndexing.mapExtendXIsoSymm F K (e.r i')).hom := rfl
 
 /-- `CategoryTheory.Functor.mapExtendIso` is natural in the complex. -/
@@ -206,8 +210,8 @@ lemma mapExtendIso_hom_f (K : HomologicalComplex C c) (e : c.Embedding c') [e.Is
 lemma mapExtendIso_hom_naturality {K L : HomologicalComplex C c} (φ : K ⟶ L)
     (e : c.Embedding c') [e.IsRelIff] :
     (F.mapHomologicalComplex c').map (HomologicalComplex.extendMap φ e) ≫
-        (F.mapExtendIso L e).hom =
-      (F.mapExtendIso K e).hom ≫
+        ((Functor.mapExtendIso F L e)).hom =
+      ((Functor.mapExtendIso F K e)).hom ≫
         HomologicalComplex.extendMap ((F.mapHomologicalComplex c).map φ) e :=
   Stacks.DerivedIndexing.mapExtendIsoSymm_naturality F e φ
 
@@ -217,12 +221,12 @@ naturally in the complex: the natural-isomorphism form of
 def mapExtendNatIso (e : c.Embedding c') [e.IsRelIff] :
     e.extendFunctor C ⋙ F.mapHomologicalComplex c' ≅
       F.mapHomologicalComplex c ⋙ e.extendFunctor D :=
-  NatIso.ofComponents (fun K => F.mapExtendIso K e)
-    (fun φ => F.mapExtendIso_hom_naturality φ e)
+  NatIso.ofComponents (fun K => (Functor.mapExtendIso F K e))
+    (fun φ => (Functor.mapExtendIso_hom_naturality F φ e))
 
 /-- `HomologicalComplex.extendMap`, read through the comparison isomorphisms at a degree in the
 range of the embedding. -/
-lemma _root_.HomologicalComplex.extendMap_f_comp_extendXIso
+lemma _root_.Stacks.HomologicalComplex.extendMap_f_comp_extendXIso
     {K L : HomologicalComplex C c} (ψ : K ⟶ L) (e : c.Embedding c')
     {i : ι} {i' : ι'} (h : e.f i = i') :
     (HomologicalComplex.extendMap ψ e).f i' ≫ (L.extendXIso e h).hom =
@@ -235,7 +239,7 @@ in the range of the embedding. -/
 lemma mapExtendIso_hom_f_comp_extendXIso
     (K : HomologicalComplex C c) (e : c.Embedding c') [e.IsRelIff]
     {i : ι} {i' : ι'} (h : e.f i = i') :
-    (F.mapExtendIso K e).hom.f i' ≫
+    ((Functor.mapExtendIso F K e)).hom.f i' ≫
         (((F.mapHomologicalComplex c).obj K).extendXIso e h).hom =
       F.map (K.extendXIso e h).hom := by
   rw [Functor.mapExtendIso_hom_f,
@@ -249,7 +253,7 @@ zero along an embedding of complex shapes — in opposite directions, so that th
 for either are available for the other. The natural-transformation and homotopy-category forms
 live on `Stacks.DerivedIndexing.mapExtendIso`, the degreewise forms on both. -/
 lemma mapExtendIso_eq_symm (K : HomologicalComplex C c) (e : c.Embedding c') [e.IsRelIff] :
-    F.mapExtendIso K e = (Stacks.DerivedIndexing.mapExtendIso F e K).symm := by
+    (Functor.mapExtendIso F K e) = (Stacks.DerivedIndexing.mapExtendIso F e K).symm := by
   refine Iso.ext ?_
   ext i'
   rcases hr : e.r i' with _ | i
@@ -265,7 +269,7 @@ lemma mapExtendIso_hom_comp_extendFunctor_map_f
     (K : HomologicalComplex C c) (e : c.Embedding c') [e.IsRelIff]
     {M : HomologicalComplex D c} (β : (F.mapHomologicalComplex c).obj K ⟶ M)
     {i : ι} {i' : ι'} (h : e.f i = i') :
-    ((F.mapExtendIso K e).hom ≫ HomologicalComplex.extendMap β e).f i' ≫
+    (((Functor.mapExtendIso F K e)).hom ≫ HomologicalComplex.extendMap β e).f i' ≫
         (M.extendXIso e h).hom =
       F.map (K.extendXIso e h).hom ≫ β.f i := by
   rw [HomologicalComplex.comp_f, Category.assoc,
@@ -279,6 +283,7 @@ end Infrastructure
 section Bridge
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X : C}
 
@@ -295,22 +300,23 @@ def toCochainComplexResolution (R : InjectiveResolution X) :
 /-- The resolving complex of `R.toCochainComplexResolution` is `R.cochainComplex`. -/
 @[simp]
 lemma toCochainComplexResolution_cocomplex (R : InjectiveResolution X) :
-    R.toCochainComplexResolution.cocomplex = R.cochainComplex := rfl
+    (CategoryTheory.InjectiveResolution.toCochainComplexResolution R).cocomplex = R.cochainComplex := rfl
 
 /-- The resolution map of `R.toCochainComplexResolution` is `R.ι'`. -/
 @[simp]
 lemma toCochainComplexResolution_ι (R : InjectiveResolution X) :
-    R.toCochainComplexResolution.ι = R.ι' := rfl
+    (CategoryTheory.InjectiveResolution.toCochainComplexResolution R).ι = R.ι' := rfl
 
 /-- The resolving complex of `R.toCochainComplexResolution` vanishes in the negative degrees. -/
 instance (R : InjectiveResolution X) :
-    R.toCochainComplexResolution.cocomplex.IsStrictlyGE 0 := by
+    (CategoryTheory.InjectiveResolution.toCochainComplexResolution R).cocomplex.IsStrictlyGE 0 := by
   rw [toCochainComplexResolution_cocomplex]
   infer_instance
 
 end CategoryTheory.InjectiveResolution
 
 namespace CochainComplex.InjectiveResolution
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X : C}
 
@@ -329,15 +335,15 @@ def toNatResolution
   injective n := R.injective _
   ι := (ComplexShape.embeddingUpNat.fullyFaithfulExtendFunctor C).preimage
     ((HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat X 0 0 (by simp)).hom ≫
-      R.ι ≫ R.cocomplex.extendRestrictionUpNatIso.hom)
+      R.ι ≫ (Stacks.CochainComplex.extendRestrictionUpNatIso R.cocomplex).hom)
   quasiIso := by
     rw [← HomologicalComplex.quasiIso_extendMap_iff _ ComplexShape.embeddingUpNat]
     have h : HomologicalComplex.extendMap
         ((ComplexShape.embeddingUpNat.fullyFaithfulExtendFunctor C).preimage
           ((HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat X 0 0 (by simp)).hom ≫
-            R.ι ≫ R.cocomplex.extendRestrictionUpNatIso.hom)) ComplexShape.embeddingUpNat =
+            R.ι ≫ (Stacks.CochainComplex.extendRestrictionUpNatIso R.cocomplex).hom)) ComplexShape.embeddingUpNat =
         (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat X 0 0 (by simp)).hom ≫
-          R.ι ≫ R.cocomplex.extendRestrictionUpNatIso.hom :=
+          R.ι ≫ (Stacks.CochainComplex.extendRestrictionUpNatIso R.cocomplex).hom :=
       (ComplexShape.embeddingUpNat.fullyFaithfulExtendFunctor C).map_preimage _
     rw [h, quasiIso_iff_comp_left, quasiIso_iff_comp_right]
     infer_instance
@@ -358,7 +364,7 @@ lemma extendMap_toNatResolution_ι
     [R.cocomplex.IsStrictlyGE 0] :
     HomologicalComplex.extendMap (toNatResolution R).ι ComplexShape.embeddingUpNat =
       (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat X 0 0 (by simp)).hom ≫
-        R.ι ≫ R.cocomplex.extendRestrictionUpNatIso.hom :=
+        R.ι ≫ (Stacks.CochainComplex.extendRestrictionUpNatIso R.cocomplex).hom :=
   (ComplexShape.embeddingUpNat.fullyFaithfulExtendFunctor C).map_preimage _
 
 /-- **The round trip `ℤ → ℕ → ℤ`.** Passing a `ℤ`-indexed injective resolution of `X[0]` which
@@ -368,12 +374,13 @@ resolution maps is `CochainComplex.InjectiveResolution.extendMap_toNatResolution
 def toNatResolutionCochainComplexIso
     (R : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor C 0).obj X))
     [R.cocomplex.IsStrictlyGE 0] :
-    R.cocomplex ≅ (toNatResolution R).toCochainComplexResolution.cocomplex :=
-  R.cocomplex.extendRestrictionUpNatIso
+    R.cocomplex ≅ (CategoryTheory.InjectiveResolution.toCochainComplexResolution (toNatResolution R)).cocomplex :=
+  (Stacks.CochainComplex.extendRestrictionUpNatIso R.cocomplex)
 
 end CochainComplex.InjectiveResolution
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X : C}
 
@@ -381,8 +388,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {X : C}
 `ℤ`-indexed world and back recovers it, up to the canonical isomorphism
 `HomologicalComplex.restrictionExtendIso`. -/
 def toCochainComplexResolutionNatIso (R : InjectiveResolution X) :
-    R.toCochainComplexResolution.toNatResolution.cocomplex ≅ R.cocomplex :=
-  R.cocomplex.restrictionExtendIso ComplexShape.embeddingUpNat
+    (CategoryTheory.InjectiveResolution.toCochainComplexResolution R).toNatResolution.cocomplex ≅ R.cocomplex :=
+  (Stacks.HomologicalComplex.restrictionExtendIso R.cocomplex ComplexShape.embeddingUpNat)
 
 end CategoryTheory.InjectiveResolution
 
@@ -391,6 +398,7 @@ end Bridge
 section Descent
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -398,14 +406,14 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 indexed by `ℕ` is a monomorphism in every degree. For an injective resolution this is Mathlib's
 instance on `CategoryTheory.InjectiveResolution.ι`; injectivity of the terms is not used. -/
 instance mono_f_of_quasiIso_single₀ {Z : C} {K : CochainComplex C ℕ}
-    (ε : (single₀ C).obj Z ⟶ K) [QuasiIso ε] (n : ℕ) : Mono (ε.f n) := by
+    (ε : (_root_.CochainComplex.single₀ C).obj Z ⟶ K) [QuasiIso ε] (n : ℕ) : Mono (ε.f n) := by
   match n with
   | 0 =>
     have h : IsIso (HomologicalComplex.homologyMap ε 0) := by
       have h' : QuasiIsoAt ε 0 := inferInstance
       rwa [quasiIsoAt_iff_isIso_homologyMap] at h'
     have h' : IsIso (HomologicalComplex.cyclesMap ε 0) := by
-      have e : ((single₀ C).obj Z).isoHomologyπ₀.hom ≫
+      have e : ((_root_.CochainComplex.single₀ C).obj Z).isoHomologyπ₀.hom ≫
           HomologicalComplex.homologyMap ε 0 ≫ K.isoHomologyπ₀.inv =
             HomologicalComplex.cyclesMap ε 0 := by
         rw [CochainComplex.isoHomologyπ₀_inv_naturality ε, Iso.hom_inv_id_assoc]
@@ -435,8 +443,8 @@ where both are the resolving complexes of injective resolutions. -/
 @[stacks 013P "part (2), for `ℕ`-indexed complexes, with the source required only to be \
   quasi-isomorphic to a complex concentrated in degree zero and the target only to have \
   injective terms", ega "0 12.1.4" "partial"]
-theorem exists_desc_of_quasiIso [∀ n, Injective (L.X n)] (ε : (single₀ C).obj Z ⟶ K) [QuasiIso ε]
-    (γ : (single₀ C).obj Z ⟶ L) : ∃ β : K ⟶ L, ε ≫ β = γ := by
+theorem exists_desc_of_quasiIso [∀ n, Injective (L.X n)] (ε : (_root_.CochainComplex.single₀ C).obj Z ⟶ K) [QuasiIso ε]
+    (γ : (_root_.CochainComplex.single₀ C).obj Z ⟶ L) : ∃ β : K ⟶ L, ε ≫ β = γ := by
   have hmono (n : ℤ) :
       Mono ((HomologicalComplex.extendMap ε ComplexShape.embeddingUpNat).f n) := by
     cases n with
@@ -466,7 +474,7 @@ Mathlib's `CategoryTheory.InjectiveResolution.descHomotopy` is the special case 
   to a complex concentrated in degree zero and the target only to have injective terms",
   ega "0 12.1.4" "partial", sga "2 VIII 1.4" "special case"]
 theorem nonempty_homotopy_of_precomp_quasiIso [∀ n, Injective (L.X n)]
-    (ε : (single₀ C).obj Z ⟶ K) [QuasiIso ε] {β₁ β₂ : K ⟶ L}
+    (ε : (_root_.CochainComplex.single₀ C).obj Z ⟶ K) [QuasiIso ε] {β₁ β₂ : K ⟶ L}
     (h : Homotopy (ε ≫ β₁) (ε ≫ β₂)) : Nonempty (Homotopy β₁ β₂) := by
   obtain ⟨h'⟩ := CochainComplex.IsKInjective.nonempty_homotopy_of_precomp_quasiIso
     (I := L.extend ComplexShape.embeddingUpNat)
@@ -480,6 +488,7 @@ theorem nonempty_homotopy_of_precomp_quasiIso [∀ n, Injective (L.X n)]
 end CochainComplex
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {Y Z : C}
 
@@ -512,6 +521,7 @@ end Descent
 section Acyclic
 
 namespace CategoryTheory.Functor.RightAcyclicCriterion
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D] [Abelian C] [Abelian D]
 
@@ -525,8 +535,8 @@ lemma prop_of_iso (F : C ⥤ D) [F.Additive] (I : ObjectProperty C)
     {A B : C} (u : A ≅ B) (hA : I A) : I B := by
   have hI₀ : ∀ {Z : C}, IsZero Z → I Z := zero_mem F I hI₁ hI₂
   refine (hI₂ (ShortComplex.mk (0 : (0 : C) ⟶ A) u.hom (by simp)) ?_
-    (hI₀ (isZero_zero C)) hA).1
-  exact { mono_f := (isZero_zero C).mono _
+    (hI₀ (Limits.isZero_zero C)) hA).1
+  exact { mono_f := (Limits.isZero_zero C).mono _
           epi_g := inferInstance
           exact := (ShortComplex.exact_iff_mono _ rfl).2 inferInstance }
 
@@ -560,17 +570,18 @@ lemma map_quasiIso_nat (F : C ⥤ D) [F.Additive] (I : ObjectProperty C)
   rw [← HomologicalComplex.quasiIso_extendMap_iff _ ComplexShape.embeddingUpNat]
   have key : HomologicalComplex.extendMap
       ((F.mapHomologicalComplex (ComplexShape.up ℕ)).map f) ComplexShape.embeddingUpNat =
-        (F.mapExtendIso K ComplexShape.embeddingUpNat).inv ≫
+        ((Functor.mapExtendIso F K ComplexShape.embeddingUpNat)).inv ≫
           (F.mapHomologicalComplex (ComplexShape.up ℤ)).map
             (HomologicalComplex.extendMap f ComplexShape.embeddingUpNat) ≫
-          (F.mapExtendIso L ComplexShape.embeddingUpNat).hom :=
-    (Iso.eq_inv_comp _).2 (F.mapExtendIso_hom_naturality f ComplexShape.embeddingUpNat).symm
+          ((Functor.mapExtendIso F L ComplexShape.embeddingUpNat)).hom :=
+    (Iso.eq_inv_comp _).2 ((Functor.mapExtendIso_hom_naturality F f ComplexShape.embeddingUpNat)).symm
   rw [key]
   infer_instance
 
 end CategoryTheory.Functor.RightAcyclicCriterion
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D] [Abelian C] [Abelian D]
   [HasInjectiveResolutions C] {X : C}
@@ -631,6 +642,7 @@ end Acyclic
 section AcyclicExactness
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 /-- **The image of an injective resolution of a right-acyclic object is exact away from degree
 zero.** In negative degrees the resolution vanishes; in positive degree `n` the homology is the
@@ -647,7 +659,7 @@ lemma exactAt_mapHomologicalComplex_cochainComplex {A B : Type*} [Category* A] [
   · obtain ⟨m, rfl⟩ : ∃ m : ℕ, (m : ℤ) = q := ⟨q.toNat, by omega⟩
     have hm : 0 < m := by omega
     refine HomologicalComplex.ExactAt.of_iso ?_
-      (G.mapExtendIso J.cocomplex ComplexShape.embeddingUpNat).symm
+      ((Functor.mapExtendIso G J.cocomplex ComplexShape.embeddingUpNat)).symm
     refine (HomologicalComplex.extend_exactAt_iff
       ((G.mapHomologicalComplex (ComplexShape.up ℕ)).obj J.cocomplex)
       ComplexShape.embeddingUpNat (ComplexShape.embeddingUpNat_f m)).2 ?_
@@ -659,3 +671,4 @@ end CategoryTheory.InjectiveResolution
 end AcyclicExactness
 
 end
+end Stacks

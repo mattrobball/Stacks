@@ -25,7 +25,8 @@ One polynomial presentation at a time, reducing to tag 066B over the polynomial 
 * [The Stacks Project, Lemma 15.82.10 (0678)](https://stacks.math.columbia.edu/tag/0678)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -69,7 +70,7 @@ private noncomputable def restrictedHomologyIso
         ((ModuleCat.restrictScalars g).mapDerivedCategory.obj K) ≅
       (ModuleCat.restrictScalars g).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj K) :=
-  (_root_.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+  (mapDerivedCategoryCompHomologyFunctorIso
       (ModuleCat.restrictScalars g) i).app K
 
 private noncomputable def restrictedSingleHomologyIso
@@ -111,3 +112,4 @@ public theorem relativelyPseudoCoherent_of_boundedAbove_cohomology
   exact ⟨key m, fun h m ↦ key m fun i ↦ h i (m - i)⟩
 
 end PseudoCoherence
+end Stacks

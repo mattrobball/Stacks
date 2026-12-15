@@ -32,14 +32,16 @@ categories, Stacks 003R) is used.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-variable {𝒴 : Type u₃} [Category.{v₃} 𝒴]
-variable {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+variable {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
+variable {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
 
 namespace TwoFibreProductOver
 
@@ -66,12 +68,12 @@ lemma w_of_isStronglyCartesian
   have hPiso : p𝒮.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
   have hP'iso : p𝒮.IsHomLift (𝟙 P'.base) P'.iso.hom := P'.vertical
   have hlhs : p𝒮.IsHomLift g (F.map χa ≫ P.iso.hom) := by
-    simpa using IsHomLift.comp p𝒮 g (𝟙 P.base) (F.map χa) P.iso.hom
+    simpa using CategoryTheory.IsHomLift.comp p𝒮 g (𝟙 P.base) (F.map χa) P.iso.hom
   have hrhs : p𝒮.IsHomLift g (P'.iso.hom ≫ G.map χb) :=
-    IsHomLift.comp_lift_id_left' p𝒮 P'.base P'.iso.hom g (G.map χb)
-  apply Functor.IsStronglyCartesian.ext p𝒮 f (G.map Φ.b) g
-  rw [Category.assoc, Category.assoc, ← Φ.w, ← Category.assoc, ← Functor.map_comp, hχa_fac,
-    ← Functor.map_comp, hχb_fac]
+    CategoryTheory.IsHomLift.comp_lift_id_left' p𝒮 P'.base P'.iso.hom g (G.map χb)
+  apply CategoryTheory.Functor.IsStronglyCartesian.ext p𝒮 f (G.map Φ.b) g
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, ← Φ.w, ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, hχa_fac,
+    ← CategoryTheory.Functor.map_comp, hχb_fac]
   exact Φ'.w
 
 /-- A morphism into the domain of a morphism `Φ : P ⟶ Q` with strongly cartesian components
@@ -87,8 +89,8 @@ lemma hom_ext_of_isStronglyCartesian_components
   have h₂ : p𝒳.IsHomLift g χ'.a := hχ' ▸ χ'.ha
   have h₃ : p𝒴.IsHomLift g χ.b := hχ ▸ χ.hb
   have h₄ : p𝒴.IsHomLift g χ'.b := hχ' ▸ χ'.hb
-  exact Hom.ext' (Functor.IsStronglyCartesian.ext p𝒳 f Φ.a g (by rw [← comp_a, ← comp_a, h]))
-    (Functor.IsStronglyCartesian.ext p𝒴 f Φ.b g (by rw [← comp_b, ← comp_b, h]))
+  exact Hom.ext' (CategoryTheory.Functor.IsStronglyCartesian.ext p𝒳 f Φ.a g (by rw [← comp_a, ← comp_a, h]))
+    (CategoryTheory.Functor.IsStronglyCartesian.ext p𝒴 f Φ.b g (by rw [← comp_b, ← comp_b, h]))
 
 /-- **The analytic core.** Assume `F` and `G` are 1-morphisms of fibred categories. If a
 morphism `Φ : P ⟶ Q` of the 2-fibre product lies over `f : R ⟶ T` for the structure
@@ -101,34 +103,34 @@ lemma isStronglyCartesian_of_components
     (ha : p𝒳.IsStronglyCartesian f Φ.a) (hb : p𝒴.IsStronglyCartesian f Φ.b) :
     (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsStronglyCartesian f Φ := by
   -- The base objects of `P`, `Q` coincide with `R`, `T`.
-  obtain rfl : R = P.base := (IsHomLift.domain_eq (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ).symm
-  obtain rfl : T = Q.base := (IsHomLift.codomain_eq (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ).symm
+  obtain rfl : R = P.base := (CategoryTheory.IsHomLift.domain_eq (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ).symm
+  obtain rfl : T = Q.base := (CategoryTheory.IsHomLift.codomain_eq (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ).symm
   refine ⟨?_⟩
   intro P' g Φ' hΦ'
   -- `Φ'.hbase` *is* the image of `Φ'` under the structure functor, so the equality is
   -- `IsHomLift.eq_of_isHomLift`; the instance is supplied by hand because the two spellings
   -- `(structureFunctor _ _ _ _ _).obj Q` and `Q.base` no longer unify at instance transparency.
   have hbase_eq : Φ'.hbase = g ≫ f :=
-    (@IsHomLift.eq_of_isHomLift _ _ _ _ (structureFunctor p𝒳 p𝒴 p𝒮 F G) P' Q (g ≫ f) Φ'
+    (@CategoryTheory.IsHomLift.eq_of_isHomLift _ _ _ _ (structureFunctor p𝒳 p𝒴 p𝒮 F G) P' Q (g ≫ f) Φ'
       hΦ').symm
   have haΦ' : p𝒳.IsHomLift (g ≫ f) Φ'.a := hbase_eq ▸ Φ'.ha
   have hbΦ' : p𝒴.IsHomLift (g ≫ f) Φ'.b := hbase_eq ▸ Φ'.hb
   -- The induced lifts of the two components through the strongly cartesian `Φ.a`, `Φ.b`.
-  set χa : P'.x ⟶ P.x := Functor.IsStronglyCartesian.map p𝒳 f Φ.a (g := g) rfl Φ'.a
-  set χb : P'.y ⟶ P.y := Functor.IsStronglyCartesian.map p𝒴 f Φ.b (g := g) rfl Φ'.b
-  have hχa_fac : χa ≫ Φ.a = Φ'.a := Functor.IsStronglyCartesian.fac p𝒳 f Φ.a (g := g) rfl Φ'.a
-  have hχb_fac : χb ≫ Φ.b = Φ'.b := Functor.IsStronglyCartesian.fac p𝒴 f Φ.b (g := g) rfl Φ'.b
+  set χa : P'.x ⟶ P.x := CategoryTheory.Functor.IsStronglyCartesian.map p𝒳 f Φ.a (g := g) rfl Φ'.a
+  set χb : P'.y ⟶ P.y := CategoryTheory.Functor.IsStronglyCartesian.map p𝒴 f Φ.b (g := g) rfl Φ'.b
+  have hχa_fac : χa ≫ Φ.a = Φ'.a := CategoryTheory.Functor.IsStronglyCartesian.fac p𝒳 f Φ.a (g := g) rfl Φ'.a
+  have hχb_fac : χb ≫ Φ.b = Φ'.b := CategoryTheory.Functor.IsStronglyCartesian.fac p𝒴 f Φ.b (g := g) rfl Φ'.b
   have hχa_lift : p𝒳.IsHomLift g χa :=
-    Functor.IsStronglyCartesian.map_isHomLift p𝒳 f Φ.a (g := g) rfl Φ'.a
+    CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift p𝒳 f Φ.a (g := g) rfl Φ'.a
   have hχb_lift : p𝒴.IsHomLift g χb :=
-    Functor.IsStronglyCartesian.map_isHomLift p𝒴 f Φ.b (g := g) rfl Φ'.b
+    CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift p𝒴 f Φ.b (g := g) rfl Φ'.b
   set χ : P' ⟶ P := ⟨g, χa, χb, hχa_lift, hχb_lift,
     w_of_isStronglyCartesian hF hG f Φ hb hχa_lift hχb_lift Φ' hχa_fac hχb_fac⟩ with hχ_def
   have hχ_fac : χ ≫ Φ = Φ' := Hom.ext' hχa_fac hχb_fac
-  refine ⟨χ, ⟨IsHomLift.map (structureFunctor p𝒳 p𝒴 p𝒮 F G) χ, hχ_fac⟩, ?_⟩
+  refine ⟨χ, ⟨CategoryTheory.IsHomLift.map (structureFunctor p𝒳 p𝒴 p𝒮 F G) χ, hχ_fac⟩, ?_⟩
   rintro χ' ⟨hχ'_lift, hχ'_fac⟩
   exact hom_ext_of_isStronglyCartesian_components f Φ ha hb g χ' χ
-    (@IsHomLift.eq_of_isHomLift _ _ _ _ (structureFunctor p𝒳 p𝒴 p𝒮 F G) P' P g χ' hχ'_lift).symm
+    (@CategoryTheory.IsHomLift.eq_of_isHomLift _ _ _ _ (structureFunctor p𝒳 p𝒴 p𝒮 F G) P' P g χ' hχ'_lift).symm
     (by rw [hχ_def]) (hχ'_fac.trans hχ_fac.symm)
 
 /-- **The canonical strongly cartesian lift.** For any object `Q` of the 2-fibre product
@@ -148,10 +150,10 @@ lemma exists_isStronglyCartesian
         p𝒳.IsStronglyCartesian f Φ.a ∧ p𝒴.IsStronglyCartesian f Φ.b := by
   -- The canonical strongly cartesian lifts of `f` for `p𝒳` (ending at `Q.x`) and for
   -- `p𝒴` (ending at `Q.y`).
-  set fx : 𝒳 := Functor.IsPreFibered.pullbackObj Q.hx f
-  set a : fx ⟶ Q.x := Functor.IsPreFibered.pullbackMap Q.hx f
-  set fy : 𝒴 := Functor.IsPreFibered.pullbackObj Q.hy f
-  set b : fy ⟶ Q.y := Functor.IsPreFibered.pullbackMap Q.hy f
+  set fx : 𝒳 := CategoryTheory.Functor.IsPreFibered.pullbackObj Q.hx f
+  set a : fx ⟶ Q.x := CategoryTheory.Functor.IsPreFibered.pullbackMap Q.hx f
+  set fy : 𝒴 := CategoryTheory.Functor.IsPreFibered.pullbackObj Q.hy f
+  set b : fy ⟶ Q.y := CategoryTheory.Functor.IsPreFibered.pullbackMap Q.hy f
   have hSCa : p𝒳.IsStronglyCartesian f a := inferInstance
   have hSCb : p𝒴.IsStronglyCartesian f b := inferInstance
   have hSCFa : p𝒮.IsStronglyCartesian f (F.map a) := hF.map_isStronglyCartesian f a hSCa
@@ -160,37 +162,37 @@ lemma exists_isStronglyCartesian
   -- `F.map a ≫ Q.iso.hom` is strongly cartesian over `f`.
   have hQisoHomLift : p𝒮.IsHomLift (𝟙 Q.base) Q.iso.hom := Q.vertical
   have hSCQiso : p𝒮.IsStronglyCartesian (𝟙 Q.base) Q.iso.hom :=
-    Functor.IsStronglyCartesian.of_iso p𝒮 (𝟙 Q.base) Q.iso
+    CategoryTheory.Functor.IsStronglyCartesian.of_iso p𝒮 (𝟙 Q.base) Q.iso
   have hSCcomp : p𝒮.IsStronglyCartesian f (F.map a ≫ Q.iso.hom) := by
-    simpa using Functor.IsStronglyCartesian.comp p𝒮 (f := f) (g := 𝟙 Q.base)
+    simpa using CategoryTheory.Functor.IsStronglyCartesian.comp p𝒮 (f := f) (g := 𝟙 Q.base)
       (φ := F.map a) (ψ := Q.iso.hom)
   -- The vertical comparison isomorphism `F fx ≅ G fy` over `V`, from the universal property
   -- of the strongly cartesian `G.map b`.
-  have hbase : f = (Iso.refl V).hom ≫ f := by simp
+  have hbase : f = (CategoryTheory.Iso.refl V).hom ≫ f := by simp
   set fφ : F.obj fx ≅ G.obj fy :=
-    Functor.IsStronglyCartesian.domainIsoOfBaseIso p𝒮 hbase (G.map b) (F.map a ≫ Q.iso.hom)
+    CategoryTheory.Functor.IsStronglyCartesian.domainIsoOfBaseIso p𝒮 hbase (G.map b) (F.map a ≫ Q.iso.hom)
   have hfφhom : fφ.hom =
-      Functor.IsStronglyCartesian.map p𝒮 f (G.map b) hbase (F.map a ≫ Q.iso.hom) :=
-    Functor.IsStronglyCartesian.domainIsoOfBaseIso_hom p𝒮 hbase (G.map b) (F.map a ≫ Q.iso.hom)
+      CategoryTheory.Functor.IsStronglyCartesian.map p𝒮 f (G.map b) hbase (F.map a ≫ Q.iso.hom) :=
+    CategoryTheory.Functor.IsStronglyCartesian.domainIsoOfBaseIso_hom p𝒮 hbase (G.map b) (F.map a ≫ Q.iso.hom)
   have hfφvert : p𝒮.IsHomLift (𝟙 V) fφ.hom := by
     rw [hfφhom]
     simpa using
-      Functor.IsStronglyCartesian.map_isHomLift p𝒮 f (G.map b) hbase (F.map a ≫ Q.iso.hom)
+      CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift p𝒮 f (G.map b) hbase (F.map a ≫ Q.iso.hom)
   have hsquare : F.map a ≫ Q.iso.hom = fφ.hom ≫ G.map b := by
     rw [hfφhom]
-    exact (Functor.IsStronglyCartesian.fac p𝒮 f (G.map b) hbase (F.map a ≫ Q.iso.hom)).symm
+    exact (CategoryTheory.Functor.IsStronglyCartesian.fac p𝒮 f (G.map b) hbase (F.map a ≫ Q.iso.hom)).symm
   set P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G :=
     { base := V, x := fx, y := fy, iso := fφ, vertical := hfφvert
-      hx := Functor.IsPreFibered.pullbackObj_proj Q.hx f
-      hy := Functor.IsPreFibered.pullbackObj_proj Q.hy f }
+      hx := CategoryTheory.Functor.IsPreFibered.pullbackObj_proj Q.hx f
+      hy := CategoryTheory.Functor.IsPreFibered.pullbackObj_proj Q.hy f }
   set Φ : P ⟶ Q :=
     { hbase := f, a := a, b := b, w := hsquare
       ha := inferInstance, hb := inferInstance } with hΦ_def
   refine ⟨P, Φ, isStronglyCartesian_of_components hF hG f Φ ?_ hSCa hSCb, hSCa, hSCb⟩
-  refine IsHomLift.of_fac' (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ (a := P) (b := Q) rfl rfl ?_
+  refine CategoryTheory.IsHomLift.of_fac' (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ (a := P) (b := Q) rfl rfl ?_
   -- `change` re-elaborates the two `eqToHom`s at the reflexivity `V = V`, which is what lets
   -- `simp` discharge them; at the ambient reducibility they do not match `eqToHom_refl`.
-  change Φ.hbase = eqToHom rfl ≫ f ≫ eqToHom rfl
+  change Φ.hbase = CategoryTheory.eqToHom rfl ≫ f ≫ CategoryTheory.eqToHom rfl
   simp [hΦ_def]
 
 /-- **The converse of the analytic core.** If `Φ : P ⟶ Q` is strongly cartesian for the
@@ -210,7 +212,7 @@ lemma map_isStronglyCartesian_of_isStronglyCartesian
     (hΦ : (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsStronglyCartesian f Φ) :
     p𝒳.IsStronglyCartesian f Φ.a ∧ p𝒴.IsStronglyCartesian f Φ.b := by
   have := hΦ.toIsHomLift
-  obtain rfl : T = Q.base := (IsHomLift.codomain_eq (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ).symm
+  obtain rfl : T = Q.base := (CategoryTheory.IsHomLift.codomain_eq (structureFunctor p𝒳 p𝒴 p𝒮 F G) f Φ).symm
   obtain ⟨P₀, Φ₀, hΦ₀, hΦ₀a, hΦ₀b⟩ := exists_isStronglyCartesian hF hG Q f
   exact ⟨Functor.isStronglyCartesian_map_of_isStronglyCartesian_map (fst p𝒳 p𝒴 p𝒮 F G) p𝒳
       fst_comp_eq f Φ Φ₀ hΦ hΦ₀ hΦ₀a,
@@ -229,7 +231,7 @@ theorem TwoFibreProductOver.isFibered_structureFunctor
     (hF : Functor.IsFibredOneMorphism p𝒳 p𝒮 F)
     (hG : Functor.IsFibredOneMorphism p𝒴 p𝒮 G) :
     (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒮 F G).IsFibered := by
-  refine Functor.IsFibered.of_exists_isStronglyCartesian fun Q _ f => ?_
+  refine CategoryTheory.Functor.IsFibered.of_exists_isStronglyCartesian fun Q _ f => ?_
   obtain ⟨P, Φ, hΦ, -, -⟩ := TwoFibreProductOver.exists_isStronglyCartesian hF hG Q f
   exact ⟨P, Φ, hΦ⟩
 
@@ -267,3 +269,4 @@ theorem TwoFibreProductOver.snd_isFibredOneMorphism
     exact (TwoFibreProductOver.map_isStronglyCartesian_of_isStronglyCartesian hF hG f Φ hΦ).2
 
 end CategoryTheory
+end Stacks

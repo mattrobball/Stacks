@@ -120,7 +120,7 @@ of the structure sheaf. -/
 public noncomputable def artinSchreierComparison
     (cmp : TopDegreeFrobeniusComparison p k f AS.Ga AS.φ q) :
     Sheaf.H.{w, u + 1} (etaleConstantZMod X p) q →+
-      cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q :=
+      AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q :=
   cmp.equiv.toAddMonoidHom.comp (Sheaf.H.map AS.ι q)
 
 /-- The values of the Artin–Schreier comparison are fixed by the Frobenius: the composite of the
@@ -148,7 +148,7 @@ In degree `0` this is the injectivity of the left-hand map of a short exact sequ
 public theorem injective_artinSchreierComparison (hp : 0 < p) [IsAlgClosed k] [CharP k p]
     (cmp : ∀ i : ℕ, TopDegreeFrobeniusComparison p k f AS.Ga AS.φ i)
     (hfin : ∀ i : ℕ, FiniteDimensional k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i)) :
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i)) :
     Function.Injective (artinSchreierComparison k f AS q (cmp q)) := by
   have hι : Function.Injective (Sheaf.H.map AS.ι q) := by
     rw [injective_iff_map_eq_zero]
@@ -171,7 +171,7 @@ the long exact sequence at `H ^ q (𝐆_a)`: a class on which the Artin–Schrei
 vanishes comes from `H ^ q (X_étale, 𝐙/p𝐙)`. -/
 public theorem exists_preimage_artinSchreierComparison
     (cmp : TopDegreeFrobeniusComparison p k f AS.Ga AS.φ q)
-    (v : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q)
+    (v : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q)
     (hv : cmp.frobenius v = v) :
     ∃ x, artinSchreierComparison k f AS q cmp x = v := by
   have hz : Sheaf.H.map AS.φ q (cmp.equiv.symm v) = 0 := by
@@ -186,9 +186,9 @@ public theorem exists_preimage_artinSchreierComparison
 /-- The cohomology of the structure sheaf of a scheme proper over a field is finite-dimensional. -/
 private theorem finiteDimensional_cohomologyOverField_unit {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (i : ℕ) :
-    FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i) := by
+    FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  exact finiteDimensional_cohomologyOverField_of_isProper k f (SheafOfModules.unit X.ringCatSheaf) i
+  exact AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f (SheafOfModules.unit X.ringCatSheaf) i
 
 /-- **Finiteness from an Artin–Schreier sequence.** Let `X` be a scheme proper over an
 algebraically closed field `k` of characteristic `p > 0`, with an Artin–Schreier sequence and a
@@ -204,16 +204,16 @@ public theorem finite_etaleH_constantZMod_of_isProper (hp : 0 < p) [IsAlgClosed 
   have : NeZero p := ⟨Nat.ne_of_gt hp⟩
   have : Fact p.Prime := CharP.char_is_prime_of_pos k p
   have hfin := finiteDimensional_cohomologyOverField_unit f
-  let : Module (ZMod p) (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :=
+  let : Module (ZMod p) (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :=
     Module.compHom _ (ZMod.castHom (dvd_refl p) k)
   have hker : FiniteDimensional (ZMod p)
       (AddMonoidHom.ker ((cmp q).frobenius - AddMonoidHom.id _)) := by
     have := hfin q
     exact fixedPoints_finiteDimensional_of_frobenius_semilinear p k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) (cmp q).frobenius
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) (cmp q).frobenius
       (cmp q).frobenius_smul
   have : Finite (AddMonoidHom.ker ((cmp q).frobenius - AddMonoidHom.id
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q))) :=
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q))) :=
     Module.finite_of_finite (ZMod p)
   have hmem : ∀ x, artinSchreierComparison k f AS q (cmp q) x ∈
       AddMonoidHom.ker ((cmp q).frobenius - AddMonoidHom.id _) := by
@@ -399,7 +399,7 @@ private lemma natCard_fixedPoints_eq {p : ℕ} [CharP k p] (hp : 0 < p) [IsAlgCl
     exact ⟨⟨v, hv⟩, Subtype.ext hvw⟩
   have hGinj : Function.Injective G :=
     injective_of_surjective_frobeniusSemilinear hp G hG hGsurj
-  have hcard := natCard_fiber_sub_id_eq p hp G hG hGinj 0
+  have hcard := AlgebraicGeometry.natCard_fiber_sub_id_eq p hp G hG hGinj 0
   have hiff : ∀ x : U, G x - x = 0 ↔ F x.val = x.val := by
     intro x
     rw [sub_eq_zero, Subtype.ext_iff]
@@ -555,9 +555,9 @@ sheaf, finite-dimensional because `X` and `X'` are proper, and
 public theorem bijective_of_frobenius_base_change (hp : 0 < p)
     (cmp : ∀ i : ℕ, TopDegreeFrobeniusComparison p k f AS.Ga AS.φ i)
     (cmp' : ∀ i : ℕ, TopDegreeFrobeniusComparison p k' f' AS'.Ga AS'.φ i)
-    (β : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q →+
-      cohomologyOverField k' f' (SheafOfModules.unit X'.ringCatSheaf) q)
-    (hβ : ∀ (c : k) (v : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q),
+    (β : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q →+
+      AlgebraicGeometry.cohomologyOverField k' f' (SheafOfModules.unit X'.ringCatSheaf) q)
+    (hβ : ∀ (c : k) (v : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q),
       β (c • v) = φ c • β v)
     (hβinj : Function.Injective β) (hβspan : Submodule.span k' (Set.range β) = ⊤)
     (hβfrob : ∀ v, β ((cmp q).frobenius v) = (cmp' q).frobenius (β v))

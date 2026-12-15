@@ -115,7 +115,7 @@ universe u
 namespace Stacks.PullbackTensor
 
 open _root_.PresheafOfModules Stacks.PullbackModel Stacks.RingedSpace Stacks.PullbackColimit
-open RingedSpaceModuleAdjunction CategoryTheory.Sheaf
+open RingedSpaceModuleAdjunction _root_.CategoryTheory.Sheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
@@ -168,10 +168,10 @@ lemma sheafificationTensorObjIso_hom_shUnit_tmul
     (P Q : PresheafOfModules.{u} (X.presheaf ⋙ forget₂ CommRingCat RingCat))
     (V : (Opens X.carrier)ᵒᵖ) (p : P.obj V) (q : Q.obj V) :
     Hom.app (sheafificationTensorObjIso X P Q).hom.val V
-        (shUnit X (tensorObj P Q) V (p ⊗ₜ q)) =
+        (shUnit X (Stacks.PresheafOfModules.tensorObj P Q) V (p ⊗ₜ q)) =
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
           ⟨X.presheaf, X.IsSheaf⟩).unit.app
-        (_root_.PresheafOfModules.tensorObj
+        (Stacks.PresheafOfModules.tensorObj
           ((PresheafOfModules.sheafification (𝟙 (structureRingSheaf X).obj)).obj P).val
           ((PresheafOfModules.sheafification (𝟙 (structureRingSheaf X).obj)).obj Q).val)) V
         (shUnit X P V p ⊗ₜ shUnit X Q V q) :=
@@ -192,9 +192,9 @@ private lemma sheafTensorObjIso_hom_unit_tmul (A B : SheafOfModules.{u} (structu
     (V : (Opens X.carrier)ᵒᵖ) (x : A.val.obj V) (y : B.val.obj V) :
     Hom.app (Stacks.SheafOfModules.Tensor.sheafTensorObjIso ⟨X.presheaf, X.IsSheaf⟩ A B).hom.val V
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-          ⟨X.presheaf, X.IsSheaf⟩).unit.app (tensorObj A.val B.val)) V (x ⊗ₜ y)) =
-      shUnit X (tensorObj A.val B.val) V (x ⊗ₜ y) :=
-  sheafificationIso_inv_app_unit_apply ⟨X.presheaf, X.IsSheaf⟩ (tensorObj A.val B.val) V (x ⊗ₜ y)
+          ⟨X.presheaf, X.IsSheaf⟩).unit.app (Stacks.PresheafOfModules.tensorObj A.val B.val)) V (x ⊗ₜ y)) =
+      shUnit X (Stacks.PresheafOfModules.tensorObj A.val B.val) V (x ⊗ₜ y) :=
+  sheafificationIso_inv_app_unit_apply ⟨X.presheaf, X.IsSheaf⟩ (Stacks.PresheafOfModules.tensorObj A.val B.val) V (x ⊗ₜ y)
 
 end Sheafify
 
@@ -247,13 +247,13 @@ lemma pullbackTensorIso_hom_preUnit_tmul
     (M N : PresheafOfModules.{u} (Y.presheaf ⋙ forget₂ CommRingCat RingCat))
     (U : (Opens Y.carrier)ᵒᵖ) (x : M.obj U) (y : N.obj U) :
     Hom.app ((pullbackTensorIso f.hom.c).hom.app (M, N)) ((opensMap f).op.obj U)
-        (preUnit f (tensorObj M N) U (x ⊗ₜ y)) =
+        (preUnit f (Stacks.PresheafOfModules.tensorObj M N) U (x ⊗ₜ y)) =
       (preUnit f M U x ⊗ₜ preUnit f N U y :
-        (tensorObj ((PresheafOfModules.pullback.{u} (structureSheafHom f).hom).obj M)
+        (Stacks.PresheafOfModules.tensorObj ((PresheafOfModules.pullback.{u} (structureSheafHom f).hom).obj M)
           ((PresheafOfModules.pullback.{u} (structureSheafHom f).hom).obj N)).obj
             ((opensMap f).op.obj U)) := by
   change Hom.app
-    ((Functor.uncurry.obj (_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u}
+    ((Functor.uncurry.obj (Stacks.PresheafOfModules.tensorBifunctor.{u, u, u, u, u}
       X.presheaf)).map
         (X := ((colimitPullback (opensMap f) X.presheaf).obj ((extendScalars f.hom.c).obj M),
           (colimitPullback (opensMap f) X.presheaf).obj ((extendScalars f.hom.c).obj N)))
@@ -265,18 +265,18 @@ lemma pullbackTensorIso_hom_preUnit_tmul
           ((extendScalars f.hom.c).obj N)).hom ((opensMap f).op.obj U)
         (Hom.app ((colimitPullback (opensMap f) X.presheaf).map
             (extendScalarsTensorObjIso f.hom.c M N).hom) ((opensMap f).op.obj U)
-          (Hom.app ((PullbackColimit.pullbackIso f.hom.c).hom.app (tensorObj M N))
-            ((opensMap f).op.obj U) (preUnit f (tensorObj M N) U (x ⊗ₜ y))))) = _
-  refine (_root_.PresheafOfModules.hom_congr_apply'
-    (_root_.PresheafOfModules.tensorBifunctor_uncurry_map (O := X.presheaf)
+          (Hom.app ((PullbackColimit.pullbackIso f.hom.c).hom.app (Stacks.PresheafOfModules.tensorObj M N))
+            ((opensMap f).op.obj U) (preUnit f (Stacks.PresheafOfModules.tensorObj M N) U (x ⊗ₜ y))))) = _
+  refine (Stacks.PresheafOfModules.hom_congr_apply'
+    (Stacks.PresheafOfModules.tensorBifunctor_uncurry_map (O := X.presheaf)
       ((PullbackColimit.pullbackIso f.hom.c).inv.app M)
       ((PullbackColimit.pullbackIso f.hom.c).inv.app N)) ((opensMap f).op.obj U) _).trans ?_
-  rw [pullbackIso_hom_preUnit f (tensorObj M N) U (x ⊗ₜ y)]
+  rw [pullbackIso_hom_preUnit f (Stacks.PresheafOfModules.tensorObj M N) U (x ⊗ₜ y)]
   rw [colimitPullback_map_germ_one (opensMap f) X.presheaf
       (extendScalarsTensorObjIso f.hom.c M N).hom (unitArrow f U)
       (tmul (f.hom.c.app U).hom 1 (x ⊗ₜ y) :
-        ((extendScalars f.hom.c).obj (tensorObj M N)).obj U)]
-  change Hom.app (tensorHom ((PullbackColimit.pullbackIso f.hom.c).inv.app M)
+        ((extendScalars f.hom.c).obj (Stacks.PresheafOfModules.tensorObj M N)).obj U)]
+  change Hom.app (Stacks.PresheafOfModules.tensorHom ((PullbackColimit.pullbackIso f.hom.c).inv.app M)
         ((PullbackColimit.pullbackIso f.hom.c).inv.app N)) ((opensMap f).op.obj U)
       (Hom.app (objTensorIso (opensMap f) X.presheaf ((extendScalars f.hom.c).obj M)
           ((extendScalars f.hom.c).obj N)).hom ((opensMap f).op.obj U)
@@ -286,13 +286,13 @@ lemma pullbackTensorIso_hom_preUnit_tmul
   rw [objTensorIso_hom_germTmul (opensMap f) X.presheaf ((extendScalars f.hom.c).obj M)
       ((extendScalars f.hom.c).obj N) ((opensMap f).op.obj U) (unitArrow f U) 1
       (tmul (f.hom.c.app U).hom 1 x) (tmul (f.hom.c.app U).hom 1 y)]
-  change Hom.app (tensorHom ((PullbackColimit.pullbackIso f.hom.c).inv.app M)
+  change Hom.app (Stacks.PresheafOfModules.tensorHom ((PullbackColimit.pullbackIso f.hom.c).inv.app M)
         ((PullbackColimit.pullbackIso f.hom.c).inv.app N)) ((opensMap f).op.obj U)
       (germ (opensMap f) X.presheaf ((extendScalars f.hom.c).obj M) (unitArrow f U) 1
           (tmul (f.hom.c.app U).hom 1 x) ⊗ₜ
         germ (opensMap f) X.presheaf ((extendScalars f.hom.c).obj N) (unitArrow f U) 1
           (tmul (f.hom.c.app U).hom 1 y)) = _
-  rw [tensorHom_tmul ((PullbackColimit.pullbackIso f.hom.c).inv.app M)
+  rw [Stacks.PresheafOfModules.tensorHom_tmul ((PullbackColimit.pullbackIso f.hom.c).inv.app M)
       ((PullbackColimit.pullbackIso f.hom.c).inv.app N) ((opensMap f).op.obj U)
       (germ (opensMap f) X.presheaf ((extendScalars f.hom.c).obj M) (unitArrow f U) 1
         (tmul (f.hom.c.app U).hom 1 x))
@@ -330,23 +330,23 @@ lemma sheafificationCompPullback_hom_pullbackUnit_tmul
     (A B : SheafOfModules.{u} (structureRingSheaf Y))
     (U : (Opens Y.carrier)ᵒᵖ) (x : A.val.obj U) (y : B.val.obj U) :
     Hom.app ((SheafOfModules.sheafificationCompPullback.{u}
-          (structureSheafHom f)).hom.app (tensorObj A.val B.val)).val ((opensMap f).op.obj U)
+          (structureSheafHom f)).hom.app (Stacks.PresheafOfModules.tensorObj A.val B.val)).val ((opensMap f).op.obj U)
         (Hom.app ((pullbackFunctor f).map (Stacks.SheafOfModules.Tensor.sheafTensorObjIso
             ⟨Y.presheaf, Y.IsSheaf⟩ A B).hom).val ((opensMap f).op.obj U)
           (pullbackUnit f (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨Y.presheaf, Y.IsSheaf⟩).obj A).obj B) U
             (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
               ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
-                (_root_.PresheafOfModules.tensorObj A.val B.val)) U (x ⊗ₜ y)))) =
+                (Stacks.PresheafOfModules.tensorObj A.val B.val)) U (x ⊗ₜ y)))) =
       shUnit X ((PresheafOfModules.pullback.{u} (structureSheafHom f).hom).obj
-          (tensorObj A.val B.val)) ((opensMap f).op.obj U)
-        (preUnit f (tensorObj A.val B.val) U (x ⊗ₜ y)) :=
+          (Stacks.PresheafOfModules.tensorObj A.val B.val)) ((opensMap f).op.obj U)
+        (preUnit f (Stacks.PresheafOfModules.tensorObj A.val B.val) U (x ⊗ₜ y)) :=
   (congrArg (Hom.app ((SheafOfModules.sheafificationCompPullback.{u}
-      (structureSheafHom f)).hom.app (tensorObj A.val B.val)).val ((opensMap f).op.obj U))
+      (structureSheafHom f)).hom.app (Stacks.PresheafOfModules.tensorObj A.val B.val)).val ((opensMap f).op.obj U))
     ((pullbackUnit_naturality f
       (Stacks.SheafOfModules.Tensor.sheafTensorObjIso ⟨Y.presheaf, Y.IsSheaf⟩ A B).hom U _).trans
         (congrArg (pullbackUnit f _ U) (sheafTensorObjIso_hom_unit_tmul Y A B U x y)))).trans
-    (sheafificationCompPullback_hom_pullbackUnit f (tensorObj A.val B.val) U (x ⊗ₜ y))
+    (sheafificationCompPullback_hom_pullbackUnit f (Stacks.PresheafOfModules.tensorObj A.val B.val) U (x ⊗ₜ y))
 
 /-- The inverse of `SheafOfModules.pullbackIso` carries the sheafification-unit image of the
 presheaf pullback-unit image of a section `m` to its sheaf pullback-unit image. -/
@@ -385,7 +385,7 @@ lemma pullbackTensorSheafObjIso_hom_apply (V : (Opens X.carrier)ᵒᵖ)
                 (𝟙 (structureRingSheaf X).obj)).map
               ((pullbackTensorIso f.hom.c).hom.app (A.val, B.val))).val V
             (Hom.app ((SheafOfModules.sheafificationCompPullback.{u}
-                (structureSheafHom f)).hom.app (tensorObj A.val B.val)).val V
+                (structureSheafHom f)).hom.app (Stacks.PresheafOfModules.tensorObj A.val B.val)).val V
               (Hom.app ((pullbackFunctor f).map (Stacks.SheafOfModules.Tensor.sheafTensorObjIso
                 ⟨Y.presheaf, Y.IsSheaf⟩ A B).hom).val V z)))) := rfl
 
@@ -401,20 +401,20 @@ theorem pullbackTensorSheafObjIso_hom_eq_comparison :
       (pullbackTensorSheafObjIso f A B).hom U
       (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
         ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
-          (_root_.PresheafOfModules.tensorObj A.val B.val)) U (x ⊗ₜ y))).trans ?_
+          (Stacks.PresheafOfModules.tensorObj A.val B.val)) U (x ⊗ₜ y))).trans ?_
   rw [pullbackTensorSheafObjIso_hom_apply f A B ((opensMap f).op.obj U)
       (pullbackUnit f (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨Y.presheaf, Y.IsSheaf⟩).obj A).obj B) U
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
           ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
-            (_root_.PresheafOfModules.tensorObj A.val B.val)) U (x ⊗ₜ y))),
+            (Stacks.PresheafOfModules.tensorObj A.val B.val)) U (x ⊗ₜ y))),
     sheafificationCompPullback_hom_pullbackUnit_tmul f A B U x y]
   refine Eq.trans (congrArg (Hom.app ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.presheaf, X.IsSheaf⟩)).map _).val _)
       ((congrArg (Hom.app (sheafificationTensorObjIso X _ _).hom.val _)
         ((sheafification_map_shUnit X ((pullbackTensorIso f.hom.c).hom.app (A.val, B.val))
-          ((opensMap f).op.obj U) (preUnit f (tensorObj A.val B.val) U (x ⊗ₜ y))).trans
+          ((opensMap f).op.obj U) (preUnit f (Stacks.PresheafOfModules.tensorObj A.val B.val) U (x ⊗ₜ y))).trans
           (congrArg (shUnit X _ _)
             (pullbackTensorIso_hom_preUnit_tmul f A.val B.val U x y)))).trans
       (sheafificationTensorObjIso_hom_shUnit_tmul X
@@ -431,7 +431,7 @@ theorem pullbackTensorSheafObjIso_hom_eq_comparison :
         ((opensMap f).op.obj U) (preUnit f B.val U y))) ?_
   refine congrArg (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
       ⟨X.presheaf, X.IsSheaf⟩).unit.app
-        (_root_.PresheafOfModules.tensorObj ((pullbackFunctor f).obj A).val
+        (Stacks.PresheafOfModules.tensorObj ((pullbackFunctor f).obj A).val
           ((pullbackFunctor f).obj B).val)) ((opensMap f).op.obj U)) ?_
   exact congrArg₂ _ (sheafPullbackIso_inv_shUnit f A U x)
     (sheafPullbackIso_inv_shUnit f B U y)

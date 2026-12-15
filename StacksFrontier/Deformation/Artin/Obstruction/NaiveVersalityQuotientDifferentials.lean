@@ -77,6 +77,7 @@ already requires it.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace Deformation.Artin
@@ -240,3 +241,4 @@ public theorem differentialsBaseChangeMap_bijective_powQuotient
 end PowQuotient
 
 end Deformation.Artin
+end Stacks

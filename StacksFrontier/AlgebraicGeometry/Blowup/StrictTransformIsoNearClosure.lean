@@ -76,13 +76,15 @@ input here.
 * [Stacks Project, Tag 07ZU](https://stacks.math.columbia.edu/tag/07ZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two disjoint closed subsets of a quasi-compact, quasi-separated prespectral space are
 contained in disjoint constructible closed subsets.** Take a quasi-compact open `K` with
@@ -111,21 +113,21 @@ theorem exists_disjoint_isConstructible_isClosed_superset {Z : Type u} [Topologi
 immersion: both sides have the same ideal over every affine open, by
 `AlgebraicGeometry.Scheme.ker_ideal_of_isPullback_of_isOpenImmersion` applied to the cartesian
 square of the restriction. -/
-theorem ker_comap_opens_ι {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (U : Y.Opens)
-    [QuasiCompact U.ι] : U.ι.ker.comap f = (f ⁻¹ᵁ U).ι.ker := by
+theorem ker_comap_opens_ι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] (U : Y.Opens)
+    [AlgebraicGeometry.QuasiCompact U.ι] : U.ι.ker.comap f = (f ⁻¹ᵁ U).ι.ker := by
   ext W
-  rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
-    Scheme.ker_ideal_of_isPullback_of_isOpenImmersion U.ι (f ⁻¹ᵁ U).ι (f ∣_ U) f
-      (isPullback_morphismRestrict f U).flip]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
+    AlgebraicGeometry.Scheme.ker_ideal_of_isPullback_of_isOpenImmersion U.ι (f ⁻¹ᵁ U).ι (f ∣_ U) f
+      (AlgebraicGeometry.isPullback_morphismRestrict f U).flip]
 
 /-- **A section of `p` identifies the scheme-theoretic closure of the inverse image of a
 scheme-theoretically dense open with the closed subscheme cut out by the section.** Over such an
 open `U` the morphism `p` is an isomorphism, so the inverse image of `U` factors as `U` followed
 by the section; the kernel of that composite is the kernel of the section. -/
-theorem ker_preimage_eq_ker_of_section {X Y : Scheme.{u}} (p : X ⟶ Y) (j : Y ⟶ X)
+theorem ker_preimage_eq_ker_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) (j : Y ⟶ X)
     (hj : j ≫ p = 𝟙 Y) (U : Y.Opens) [IsIso (p ∣_ U)] (hU : U.ι.ker = ⊥) :
     (p ⁻¹ᵁ U).ι.ker = j.ker := by
-  have H := isPullback_morphismRestrict p U
+  have H := AlgebraicGeometry.isPullback_morphismRestrict p U
   have hw : (𝟙 U.toScheme) ≫ U.ι = (U.ι ≫ j) ≫ p := by
     rw [Category.assoc, hj, Category.comp_id, Category.id_comp]
   have hq₁ : H.lift (𝟙 U.toScheme) (U.ι ≫ j) hw ≫ (p ∣_ U) = 𝟙 U.toScheme := H.lift_fst _ _ _
@@ -134,72 +136,72 @@ theorem ker_preimage_eq_ker_of_section {X Y : Scheme.{u}} (p : X ⟶ Y) (j : Y �
     rw [← cancel_mono (p ∣_ U), Category.assoc, hq₁, Category.id_comp, Category.comp_id]
   have heq : (p ∣_ U) ≫ U.ι ≫ j = (p ⁻¹ᵁ U).ι := by
     rw [← hq₂, ← Category.assoc, hq, Category.id_comp]
-  rw [← heq, Scheme.Hom.ker_comp_of_isIso, Scheme.Hom.ker_comp, hU,
-    Scheme.IdealSheafData.map_bot]
+  rw [← heq, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.Hom.ker_comp, hU,
+    AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
 
 /-- **The closed subscheme cut out by the inverse image of a scheme-theoretically dense open maps
 isomorphically to the base when `p` has a section there.** Its ideal is the kernel of the
 section, which is a closed immersion, so the two closed subschemes agree. -/
-theorem isIso_subschemeι_comp_of_section {X Y : Scheme.{u}} (p : X ⟶ Y) (j : Y ⟶ X)
-    [IsClosedImmersion j] (hj : j ≫ p = 𝟙 Y) (U : Y.Opens) [IsIso (p ∣_ U)]
+theorem isIso_subschemeι_comp_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) (j : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion j] (hj : j ≫ p = 𝟙 Y) (U : Y.Opens) [IsIso (p ∣_ U)]
     (hU : U.ι.ker = ⊥) : IsIso ((p ⁻¹ᵁ U).ι.ker.subschemeι ≫ p) := by
   have hJ : (p ⁻¹ᵁ U).ι.ker = j.ker := ker_preimage_eq_ker_of_section p j hj U hU
   have hker : (p ⁻¹ᵁ U).ι.ker.subschemeι.ker = j.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, hJ]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, hJ]
   have hle : j.ker ≤ (p ⁻¹ᵁ U).ι.ker.subschemeι.ker := hker.ge
-  have hfac : IsClosedImmersion.lift j (p ⁻¹ᵁ U).ι.ker.subschemeι hle ≫ j =
-      (p ⁻¹ᵁ U).ι.ker.subschemeι := IsClosedImmersion.lift_fac _ _ _
-  have _ : IsIso (IsClosedImmersion.lift j (p ⁻¹ᵁ U).ι.ker.subschemeι hle) :=
-    IsClosedImmersion.isIso_of_ker_eq _ j _ hfac hker
+  have hfac : AlgebraicGeometry.IsClosedImmersion.lift j (p ⁻¹ᵁ U).ι.ker.subschemeι hle ≫ j =
+      (p ⁻¹ᵁ U).ι.ker.subschemeι := AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
+  have _ : IsIso (AlgebraicGeometry.IsClosedImmersion.lift j (p ⁻¹ᵁ U).ι.ker.subschemeι hle) :=
+    AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq _ j _ hfac hker
   rw [← hfac, Category.assoc, hj, Category.comp_id]
   infer_instance
 
 /-- A morphism which has an isomorphism as a base change along an open immersion is an
 isomorphism over that open. -/
-theorem isIso_morphismRestrict_of_isPullback {X Y Z : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
+theorem isIso_morphismRestrict_of_isPullback {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
     (g : Z ⟶ V.toScheme) (j : Z ⟶ X) (H : IsPullback g j V.ι f) [IsIso g] : IsIso (f ∣_ V) := by
   have h : IsIso (pullback.snd f V.ι) := by
     refine (isIso_comp_left_iff H.flip.isoPullback.hom _).mp ?_
     simpa only [IsPullback.isoPullback_hom_snd] using (inferInstance : IsIso g)
-  refine (isIso_comp_left_iff (pullbackRestrictIsoRestrict f V).hom _).mp ?_
-  rwa [pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  refine (isIso_comp_left_iff (AlgebraicGeometry.pullbackRestrictIsoRestrict f V).hom _).mp ?_
+  rwa [AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
 
 /-- **The closed subscheme cut out by the inverse image of an open `U` is an isomorphism over an
 open `V` that `p` is dominated over.** A morphism `g : V ⟶ X` with `g ≫ p = V.ι` is a section of
 `p ∣_ V`, hence a closed immersion because `p` is separated; the previous lemma applies over `V`,
 and the two closed subschemes form a cartesian square over the one downstairs. -/
-theorem isIso_subschemeι_comp_morphismRestrict_of_section {X Y : Scheme.{u}} (p : X ⟶ Y)
-    [IsSeparated p] (U V : Y.Opens) [QuasiCompact (p ⁻¹ᵁ U).ι] (g : V.toScheme ⟶ X)
+theorem isIso_subschemeι_comp_morphismRestrict_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y)
+    [AlgebraicGeometry.IsSeparated p] (U V : Y.Opens) [AlgebraicGeometry.QuasiCompact (p ⁻¹ᵁ U).ι] (g : V.toScheme ⟶ X)
     (hg : g ≫ p = V.ι) [IsIso ((p ∣_ V) ∣_ (V.ι ⁻¹ᵁ U))] (hU : (V.ι ⁻¹ᵁ U).ι.ker = ⊥) :
     IsIso (((p ⁻¹ᵁ U).ι.ker.subschemeι ≫ p) ∣_ V) := by
-  have H := isPullback_morphismRestrict p V
+  have H := AlgebraicGeometry.isPullback_morphismRestrict p V
   obtain ⟨s, hj⟩ : ∃ s : V.toScheme ⟶ (p ⁻¹ᵁ V).toScheme, s ≫ (p ∣_ V) = 𝟙 _ :=
     ⟨H.lift (𝟙 V.toScheme) g (by rw [Category.id_comp, hg]), H.lift_fst _ _ _⟩
-  have _ : IsClosedImmersion (s ≫ (p ∣_ V)) := by
+  have _ : AlgebraicGeometry.IsClosedImmersion (s ≫ (p ∣_ V)) := by
     rw [hj]
     infer_instance
-  have _ : IsClosedImmersion s := IsClosedImmersion.of_comp s (p ∣_ V)
+  have _ : AlgebraicGeometry.IsClosedImmersion s := AlgebraicGeometry.IsClosedImmersion.of_comp s (p ∣_ V)
   -- the two kernels, downstairs on `X` and upstairs on the inverse image of `V`
   have hpre : (p ∣_ V) ⁻¹ᵁ (V.ι ⁻¹ᵁ U) = (p ⁻¹ᵁ V).ι ⁻¹ᵁ (p ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, morphismRestrict_ι, Scheme.Hom.comp_preimage]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   have hJ : (p ⁻¹ᵁ U).ι.ker.comap (p ⁻¹ᵁ V).ι = ((p ∣_ V) ⁻¹ᵁ (V.ι ⁻¹ᵁ U)).ι.ker := by
     rw [ker_comap_opens_ι, hpre]
   have hle : (p ⁻¹ᵁ U).ι.ker ≤ ((p ∣_ V) ⁻¹ᵁ (V.ι ⁻¹ᵁ U)).ι.ker.map (p ⁻¹ᵁ V).ι :=
-    Scheme.IdealSheafData.le_map_iff_comap_le.mpr hJ.le
+    AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le.mpr hJ.le
   have H' : IsPullback ((p ∣_ V) ⁻¹ᵁ (V.ι ⁻¹ᵁ U)).ι.ker.subschemeι
-      (Scheme.IdealSheafData.subschemeMap _ _ (p ⁻¹ᵁ V).ι hle) (p ⁻¹ᵁ V).ι
+      (AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap _ _ (p ⁻¹ᵁ V).ι hle) (p ⁻¹ᵁ V).ι
       (p ⁻¹ᵁ U).ι.ker.subschemeι :=
-    isPullback_of_isClosedImmersion _ _ _ _
-      (Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ hle).symm
-      (by simpa only [Scheme.IdealSheafData.ker_subschemeι] using hJ)
+    AlgebraicGeometry.isPullback_of_isClosedImmersion _ _ _ _
+      (AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ hle).symm
+      (by simpa only [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] using hJ)
   have _ : IsIso (((p ∣_ V) ⁻¹ᵁ (V.ι ⁻¹ᵁ U)).ι.ker.subschemeι ≫ (p ∣_ V)) :=
     isIso_subschemeι_comp_of_section (p ∣_ V) s hj (V.ι ⁻¹ᵁ U) hU
   exact isIso_morphismRestrict_of_isPullback _ V _ _ (H'.paste_horiz H)
 
 /-- The complement of the exceptional divisor of a blowup is scheme-theoretically dense, so the
 kernel of its inclusion is zero: the blowup is the scheme-theoretic closure of that open. -/
-theorem ker_ι_compl_support_exceptionalIdeal_eq_bot {S : Scheme.{u}} (I : S.IdealSheafData) :
-    (Scheme.Opens.ι (exceptionalIdeal I).support.compl).ker = ⊥ :=
+theorem ker_ι_compl_support_exceptionalIdeal_eq_bot {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData) :
+    (AlgebraicGeometry.Scheme.Opens.ι (exceptionalIdeal I).support.compl).ker = ⊥ :=
   ((Scheme.Opens.isSchemeTheoreticallyDense_iff_isSchemeTheoreticallyDominant
       (exceptionalIdeal I).support.compl).mp
     (Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor
@@ -212,18 +214,18 @@ the strict transform of `f` is an isomorphism over `W`.
 
 This is what turns the conclusion of [Stacks, Tag 081T] — a blowup dominating `f` — into the
 conclusion of [Stacks, Tag 0F3W], an isomorphic strict transform. -/
-theorem isIso_strictTransformToBlowUp_morphismRestrict_of_section {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsSeparated f] (I : S.IdealSheafData) (W : (blowUp I).Opens) (g : W.toScheme ⟶ X)
+theorem isIso_strictTransformToBlowUp_morphismRestrict_of_section {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsSeparated f] (I : S.IdealSheafData) (W : (blowUp I).Opens) (g : W.toScheme ⟶ X)
     (hg : g ≫ f = W.ι ≫ blowUpToBase I)
     [IsIso ((pullback.snd f (blowUpToBase I) ∣_ W) ∣_
       (W.ι ⁻¹ᵁ (exceptionalIdeal I).support.compl))] :
     IsIso (strictTransformToBlowUp f I ∣_ W) := by
   have hker : (W.ι ⁻¹ᵁ (exceptionalIdeal I).support.compl).ι.ker = ⊥ := by
     rw [← ker_comap_opens_ι W.ι (exceptionalIdeal I).support.compl,
-      ker_ι_compl_support_exceptionalIdeal_eq_bot, Scheme.IdealSheafData.comap_bot]
+      ker_ι_compl_support_exceptionalIdeal_eq_bot, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
   have hw : pullback.lift g W.ι hg ≫ pullback.snd f (blowUpToBase I) = W.ι :=
     pullback.lift_snd _ _ _
-  have _ : IsSeparated (pullback.snd f (blowUpToBase I)) := inferInstance
+  have _ : AlgebraicGeometry.IsSeparated (pullback.snd f (blowUpToBase I)) := inferInstance
   change IsIso (((Stacks.StrictTransform.ideal f (blowUpToBase I)
     (exceptionalIdeal I)).subschemeι ≫ pullback.snd f (blowUpToBase I)) ∣_ W)
   rw [Stacks.StrictTransform.ideal_eq_ker_ι f (blowUpToBase I) (exceptionalIdeal I)]
@@ -240,7 +242,7 @@ complement of `V`.** Multiply the centre `J` exhibiting the given blowup by a fi
 The conclusion of [Stacks, Tag 0F3W] asks for a centre, and the proof needs its support to be
 exactly `Vᶜ` so that the inverse image of `V` is precisely the complement of the exceptional
 divisor. -/
-theorem exists_centre_support_eq_compl_dominating {X Y : Scheme.{u}} [CompactSpace X]
+theorem exists_centre_support_eq_compl_dominating {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (V : X.Opens) (hV : IsCompact (V : Set X)) (b : Y ⟶ X)
     (hb : Stacks.Blowup.IsAdmissibleBlowup V b) :
     ∃ I : X.IdealSheafData, FinitePresentation I.subschemeι ∧
@@ -249,7 +251,7 @@ theorem exists_centre_support_eq_compl_dominating {X Y : Scheme.{u}} [CompactSpa
   obtain ⟨J, hJ, hJV, e, he⟩ := (Stacks.Blowup.isAdmissibleBlowup_iff V b).mp hb
   obtain ⟨K, hK, hKV⟩ := exists_isFiniteType_support_eq_compl X V hV
   refine ⟨J * K, finitePresentation_mul_subschemeι J K hJ hK, ?_, ?_⟩
-  · rw [Scheme.IdealSheafData.support_mul, TopologicalSpace.Closeds.coe_sup, hKV]
+  · rw [AlgebraicGeometry.Scheme.IdealSheafData.support_mul, TopologicalSpace.Closeds.coe_sup, hKV]
     exact Set.union_eq_right.mpr fun x hx hVx ↦ Set.disjoint_left.mp hJV hVx hx
   · have he' : e.inv ≫ b = blowUpToBase J := by rw [← he, Iso.inv_hom_id_assoc]
     have hw : (blowUpMulIso J K).inv.left ≫
@@ -264,10 +266,10 @@ theorem exists_centre_support_eq_compl_dominating {X Y : Scheme.{u}} [CompactSpa
 /-- Restricting to `V` and then to the part of `V` lying over `U` is an isomorphism as soon as
 the morphism is one over an open containing `V ⊓ U`: the double restriction is isomorphic, as an
 arrow, to the single restriction to `V ⊓ U`. -/
-theorem isIso_morphismRestrict_morphismRestrict_of_inf_le {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isIso_morphismRestrict_morphismRestrict_of_inf_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (U V W : Y.Opens) (h : V ⊓ U ≤ W) (hW : IsIso (f ∣_ W)) :
     IsIso ((f ∣_ V) ∣_ (V.ι ⁻¹ᵁ U)) := by
-  refine (Arrow.isIso_iff_isIso_of_isIso (morphismRestrictRestrict f V (V.ι ⁻¹ᵁ U)).hom).mpr ?_
+  refine (Arrow.isIso_iff_isIso_of_isIso (AlgebraicGeometry.morphismRestrictRestrict f V (V.ι ⁻¹ᵁ U)).hom).mpr ?_
   refine isIso_morphismRestrict_of_le f (V := W) ?_ hW
   rintro y ⟨x, hx, rfl⟩
   exact h ⟨x.property, hx⟩
@@ -282,16 +284,16 @@ quasi-compact open, and let `T ⊆ V` be closed in `V` with `f` an isomorphism o
 neighbourhood of `T` inside `V`. Then there is a `V`-admissible centre `I` on `Y` such that the
 strict transform of `f` along the blowup of `Y` in `I` is an isomorphism over an open
 neighbourhood of the closure of the inverse image of `T`. -/
-theorem exists_centre_isIso_strictTransform_near_closure_of_dominating {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsProper f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+theorem exists_centre_isIso_strictTransform_near_closure_of_dominating {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (V : Y.Opens) (hV : IsCompact (V : Set Y)) (T : Set Y)
     (hTV : T ⊆ (V : Set Y)) (hT : IsClosed (V.ι.base ⁻¹' T))
     (hiso : ∃ W : Y.Opens, W ≤ V ∧ T ⊆ (W : Set Y) ∧ IsIso (f ∣_ W))
-    (h081T : ∀ (A B : Scheme.{u}) (q : A ⟶ B) (U : B.Opens), IsProper q → CompactSpace B →
+    (h081T : ∀ (A B : AlgebraicGeometry.Scheme.{u}) (q : A ⟶ B) (U : B.Opens), AlgebraicGeometry.IsProper q → CompactSpace B →
       QuasiSeparatedSpace B → IsCompact (U : Set B) → IsIso (q ∣_ U) →
-      ∃ (B' : Scheme.{u}) (c : B' ⟶ B), Stacks.Blowup.IsAdmissibleBlowup U c ∧
+      ∃ (B' : AlgebraicGeometry.Scheme.{u}) (c : B' ⟶ B), Stacks.Blowup.IsAdmissibleBlowup U c ∧
         ∃ g : B' ⟶ A, g ≫ q = c)
-    (h080L : ∀ (Z Z' Z'' : Scheme.{u}) (U : Z.Opens) (c : Z' ⟶ Z) (c' : Z'' ⟶ Z'),
+    (h080L : ∀ (Z Z' Z'' : AlgebraicGeometry.Scheme.{u}) (U : Z.Opens) (c : Z' ⟶ Z) (c' : Z'' ⟶ Z'),
       CompactSpace Z → QuasiSeparatedSpace Z → Stacks.Blowup.IsAdmissibleBlowup U c →
       Stacks.Blowup.IsAdmissibleBlowup (c ⁻¹ᵁ U) c' →
         Stacks.Blowup.IsAdmissibleBlowup U (c' ≫ c)) :
@@ -314,9 +316,9 @@ theorem exists_centre_isIso_strictTransform_near_closure_of_dominating {X Y : Sc
     exists_isAdmissibleBlowup_disjoint_closures V hV A' B' hA'closed hB'closed hA'c hB'c hdisj'
   have _ : IsIso (b₁ ∣_ V) :=
     Stacks.BlowupAmpleFamily.isIso_morphismRestrict_of_isAdmissibleBlowup hb₁
-  have _ : IsProper b₁ := isProper_of_isAdmissibleBlowup V b₁ hb₁
-  have _ : CompactSpace Y₁ := QuasiCompact.compactSpace_of_compactSpace b₁
-  have _ : QuasiSeparatedSpace Y₁ := quasiSeparatedSpace_of_quasiSeparated b₁
+  have _ : AlgebraicGeometry.IsProper b₁ := isProper_of_isAdmissibleBlowup V b₁ hb₁
+  have _ : CompactSpace Y₁ := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace b₁
+  have _ : QuasiSeparatedSpace Y₁ := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated b₁
   have hV₁ : IsCompact ((b₁ ⁻¹ᵁ V : Y₁.Opens) : Set Y₁) := b₁.isCompact_preimage hV
   -- the open `Y₀` of `Y₁` away from the closure of the enlarged complement
   have hTY₀ : closure (b₁.base ⁻¹' T) ⊆ (closure (b₁.base ⁻¹' (V.ι.base '' B')))ᶜ := by
@@ -340,7 +342,7 @@ theorem exists_centre_isIso_strictTransform_near_closure_of_dominating {X Y : Sc
   have hV₀ : IsCompact ((K.ι ⁻¹ᵁ (b₁ ⁻¹ᵁ V) : K.toScheme.Opens) : Set K.toScheme) :=
     K.ι.isCompact_preimage hV₁
   -- step 4: [Stacks, Tag 081T] dominates the base change of `f` to `K` by a blowup of `K`
-  have _ : IsProper (pullback.snd f (K.ι ≫ b₁)) := inferInstance
+  have _ : AlgebraicGeometry.IsProper (pullback.snd f (K.ι ≫ b₁)) := inferInstance
   have hf₀ : IsIso (pullback.snd f (K.ι ≫ b₁) ∣_ (K.ι ⁻¹ᵁ (b₁ ⁻¹ᵁ V))) := by
     refine isIso_morphismRestrict_of_le _ (V := (K.ι ≫ b₁) ⁻¹ᵁ W) ?_
       (isIso_morphismRestrict_pullback_snd_preimage f (K.ι ≫ b₁) W)
@@ -362,12 +364,12 @@ theorem exists_centre_isIso_strictTransform_near_closure_of_dominating {X Y : Sc
   set W' : (blowUp I).Opens := (a ≫ b₂) ⁻¹ᵁ K with hW'
   -- the lift of `W'` into `X`
   have hw : ((a ≫ b₂) ∣_ K) ≫ K.ι = (W'.ι ≫ a) ≫ b₂ := by
-    rw [morphismRestrict_ι, Category.assoc]
+    rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   have hq : H.lift ((a ≫ b₂) ∣_ K) (W'.ι ≫ a) hw ≫ c₀ = (a ≫ b₂) ∣_ K := H.lift_fst _ _ _
   have hg : (H.lift ((a ≫ b₂) ∣_ K) (W'.ι ≫ a) hw ≫ g₀ ≫ pullback.fst f (K.ι ≫ b₁)) ≫ f =
       W'.ι ≫ blowUpToBase I := by
     rw [Category.assoc, Category.assoc, pullback.condition, ← Category.assoc g₀, hg₀,
-      ← Category.assoc _ c₀, hq, ← Category.assoc, morphismRestrict_ι, Category.assoc,
+      ← Category.assoc _ c₀, hq, ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc,
       Category.assoc, ha]
   refine ⟨I, hI, hdisj, W', ?_, ?_⟩
   · have hpre : (blowUpToBase I).base ⁻¹' T = (a ≫ b₂).base ⁻¹' (b₁.base ⁻¹' T) := by
@@ -413,13 +415,13 @@ only producer `AffineChartFlatteningCentre.of_isFlatOver` assumes the module alr
 over the base. A tag counts only on a declaration proved under the source's own hypotheses, so
 the attribute waits on that one.
 -/
-theorem exists_centre_isIso_strictTransform_near_closure_of_affineCharts {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsProper f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+theorem exists_centre_isIso_strictTransform_near_closure_of_affineCharts {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (V : Y.Opens) (hV : IsCompact (V : Set Y)) (T : Set Y)
     (hTV : T ⊆ (V : Set Y)) (hT : IsClosed (V.ι.base ⁻¹' T))
     (hiso : ∃ W : Y.Opens, W ≤ V ∧ T ⊆ (W : Set Y) ∧ IsIso (f ∣_ W))
-    (H : ∀ (A B : Scheme.{u}) (q : A ⟶ B) (U : B.Opens),
-      AffineChartFlatteningCentre q A.unitModule U) :
+    (H : ∀ (A B : AlgebraicGeometry.Scheme.{u}) (q : A ⟶ B) (U : B.Opens),
+      AffineChartFlatteningCentre q (AlgebraicGeometry.Scheme.unitModule A) U) :
     ∃ I : Y.IdealSheafData, FinitePresentation I.subschemeι ∧
       Disjoint (V : Set Y) (I.support : Set Y) ∧
         ∃ W : (blowUp I).Opens,
@@ -433,3 +435,4 @@ theorem exists_centre_isIso_strictTransform_near_closure_of_affineCharts {X Y : 
 end AlgebraicGeometry
 
 end
+end Stacks

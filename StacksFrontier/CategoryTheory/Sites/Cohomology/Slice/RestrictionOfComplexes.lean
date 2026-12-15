@@ -44,7 +44,7 @@ namespace SheafOfModules
 
 /-- Restriction of sheaves of modules to a slice of the site is additive: it reindexes the
 components of a morphism along `Over.forget U`, so sums of morphisms are preserved. -/
-instance overFunctor_additive {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+instance _root_.Stacks.Root.SheafOfModules.overFunctor_additive {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (R : Sheaf J RingCat.{w}) (U : C) : (overFunctor.{m} R U).Additive where
   map_add := by intros; rfl
 
@@ -54,7 +54,7 @@ namespace AlgebraicGeometry.RingedSite
 
 /-- The restriction `K|_U` of a cochain complex of `O`-modules to the site over `U`, formed
 degreewise. -/
-noncomputable abbrev restrictComplex (X : RingedSite.{u, v, w})
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.restrictComplex (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
     (K : CochainComplex (SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (U : X.C) :
     CochainComplex (SheafOfModules.{m} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) ℤ :=

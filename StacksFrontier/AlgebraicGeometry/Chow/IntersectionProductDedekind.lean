@@ -219,7 +219,7 @@ product with its value `c ∩ [X]_{e+1}` on `[S]_1`
 (`Stacks.Chow.chowCohomologyCapFundamentalClass_eq_bivariantCapBaseFundamentalClass` and
 `hrep`), so `c ∩ β = D ∩ ((c ∩ [X]_{e+1}) × β)`, which is the intersection product. -/
 theorem cap_id_eq_intersectionProduct
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass C (gysinSystemOfInvertible C)
         (f₂ ≫ (pullback.fst sX sX ≫ sX)) (pullback.fst sX sX ≫ sX) f₂ rfl p₂),
       BivariantCommute C (gysinSystemOfInvertible C)
@@ -303,7 +303,7 @@ the intersection product of section 42.64 being formed with `Δ^! = D` and read 
 the collapse of `X ×_X X`, and the degrees `((e + 1) - p) + n - 1 - e` and `n - p` being
 matched. -/
 theorem chowCohomologyCap_eq_intersectionProduct
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass C (gysinSystemOfInvertible C)
         (f₂ ≫ (pullback.fst sX sX ≫ sX)) (pullback.fst sX sX ≫ sX) f₂ rfl p₂),
       BivariantCommute C (gysinSystemOfInvertible C)
@@ -353,7 +353,7 @@ Indeed `Θ(a · b) = a ∩ (b ∩ [X]_{e+1}) = a ∩ Θ(b)`, which is `Θ(a) · 
 `Stacks.Chow.IsDedekindChowBase.chowCohomologyCap_eq_intersectionProduct`. Only the degree `p`
 of `a` enters `hrep`. -/
 theorem chowCohomologyCapFundamentalClass_mulId
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass C (gysinSystemOfInvertible C)
         (f₂ ≫ (pullback.fst sX sX ≫ sX)) (pullback.fst sX sX ≫ sX) f₂ rfl p₂),
       BivariantCommute C (gysinSystemOfInvertible C)

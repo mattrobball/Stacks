@@ -88,7 +88,7 @@ theorem isField_localization_atPrime_tensorProduct (k L K : Type u) [Field k] [F
   have : IsArtinianRing (K ⊗[k] L) := isArtinian_of_tower K inferInstance
   have : IsArtinianRing (L ⊗[k] K) :=
     (Algebra.TensorProduct.comm k K L).toRingEquiv.isArtinianRing
-  have : IsReduced (L ⊗[k] K) :=
+  have : _root_.IsReduced (L ⊗[k] K) :=
     isReduced_of_ringEquiv (Algebra.TensorProduct.comm k L K).toRingEquiv inferInstance
   rw [IsLocalRing.isField_iff_maximalIdeal_eq, ← Ring.KrullDimLE.nilradical_eq_maximalIdeal]
   simp
@@ -128,23 +128,23 @@ By Tag 0C4Y the closed fibre of `𝒪_{X,x} ⟶ 𝒪_{X_K,y}` is a localization 
 reduced and Artinian here, so that localization is a field. -/
 theorem map_maximalIdeal_stalk_baseChange_of_isSeparable (k K : Type u) [Field k] [Field K]
     [Algebra k K] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    (y : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
     (hx : IsClosed ({(pullback.fst f
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y} : Set X))
     (hsep :
       letI : Algebra k (X.residueField ((pullback.fst f
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)) :=
-        (fieldToResidue f ((pullback.fst f
+        (AlgebraicGeometry.fieldToResidue f ((pullback.fst f
           (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)).hom.toAlgebra
       Algebra.IsSeparable k (X.residueField ((pullback.fst f
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))) :
     Ideal.map ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
         (maximalIdeal (X.presheaf.stalk ((pullback.fst f
           (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))) =
-      maximalIdeal ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+      maximalIdeal ((Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
         : Scheme.{u}).presheaf.stalk y) := by
   let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let F : Y ⟶ X := pullback.fst f g
   let x := F.base y
   -- the two `k`-algebra structures on `κ(x)` agree
@@ -155,8 +155,8 @@ theorem map_maximalIdeal_stalk_baseChange_of_isSeparable (k K : Type u) [Field k
       f.residueFieldMap x).hom.toAlgebra
   have heqmap : ((CommRingCat.ofHom (algebraMap k (f.base x).asIdeal.ResidueField)) ≫
       (Scheme.Spec.residueFieldIso (.of k) (f.base x)).inv ≫ f.residueFieldMap x) =
-      fieldToResidue f x := (fieldToResidue_eq k X f x).symm
-  have hinst : algResidue = (fieldToResidue f x).hom.toAlgebra := by
+      AlgebraicGeometry.fieldToResidue f x := (fieldToResidue_eq k X f x).symm
+  have hinst : algResidue = (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra := by
     rw [show algResidue = ((CommRingCat.ofHom
         (algebraMap k (f.base x).asIdeal.ResidueField)) ≫
       (Scheme.Spec.residueFieldIso (.of k) (f.base x)).inv ≫
@@ -166,7 +166,7 @@ theorem map_maximalIdeal_stalk_baseChange_of_isSeparable (k K : Type u) [Field k
   have hfin : @Module.Finite k (X.residueField x) _ _ algResidue.toModule := by
     rw [hinst]; exact module_finite_fieldToResidue f x hx
   -- the closed fibre is a localization of `κ(x) ⊗[k] K`, hence a field
-  obtain ⟨e⟩ := nonempty_pullbackPointTensorRingEquiv k K X f y
+  obtain ⟨e⟩ := AlgebraicGeometry.nonempty_pullbackPointTensorRingEquiv k K X f y
   have hpprime : (RingHom.ker (Scheme.Pullback.ofPointTensor y).hom).IsPrime :=
     RingHom.ker_isPrime _
   have hPprime : (Ideal.comap e.symm.toRingHom
@@ -180,7 +180,7 @@ theorem map_maximalIdeal_stalk_baseChange_of_isSeparable (k K : Type u) [Field k
     isField_localization_atPrime_tensorProduct k (X.residueField x) K _
   have hfieldFibre : IsField (Y.presheaf.stalk y ⧸
       Ideal.map (F.stalkMap y).hom (maximalIdeal (X.presheaf.stalk x))) :=
-    (specialFibreRingEquiv k K f y).isField (hPloc.symm.isField hfieldP)
+    (AlgebraicGeometry.specialFibreRingEquiv k K f y).isField (hPloc.symm.isField hfieldP)
   -- a maximal ideal inside the maximal ideal is it
   have hmax : (Ideal.map (F.stalkMap y).hom (maximalIdeal (X.presheaf.stalk x))).IsMaximal :=
     (Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mpr hfieldFibre
@@ -206,27 +206,27 @@ theorem isNode_of_depth_eq_one_and_stalk_fittingIdeal_eq_maximalIdeal
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1) (x : X) (hx : IsClosed ({x} : Set X)) :
     letI : Algebra k (X.residueField x) :=
-      (fieldToResidue (X ↘ Spec (.of k)) x).hom.toAlgebra
+      (AlgebraicGeometry.fieldToResidue (X ↘ Spec (.of k)) x).hom.toAlgebra
     Algebra.IsSeparable k (X.residueField x) →
       Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
           (X.presheaf.stalk x) = 1 →
-        IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials
+        AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
             (X ↘ Spec (.of k))) (1 : ℤ)) x =
             maximalIdeal (X.presheaf.stalk x) →
           IsNode k X x := by
-  let : Algebra k (X.residueField x) := (fieldToResidue (X ↘ Spec (.of k)) x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue (X ↘ Spec (.of k)) x).hom.toAlgebra
   intro hsep hdepth hfit
   set f : X ⟶ Spec (.of k) := X ↘ Spec (.of k) with hf
   let K := AlgebraicClosure k
   let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let F : Y ⟶ X := pullback.fst f g
   let q : Y ⟶ Spec (.of K) := pullback.snd f g
   let instY : Y.Over (Spec (.of K)) := ⟨q⟩
   have hlft : LocallyOfFiniteType (Y ↘ Spec (.of K)) :=
     inferInstanceAs (LocallyOfFiniteType (pullback.snd f g))
   -- a point of the base change above `x`
-  obtain ⟨xbar, hxbar⟩ : ∃ y, F.base y = x := surjective_baseChange_fst k K f x
+  obtain ⟨xbar, hxbar⟩ : ∃ y, F.base y = x := AlgebraicGeometry.surjective_baseChange_fst k K f x
   subst hxbar
   have hxbarcl : IsClosed ({xbar} : Set Y) :=
     isClosed_singleton_baseChange_of_isClosed k K X f xbar hx
@@ -238,9 +238,9 @@ theorem isNode_of_depth_eq_one_and_stalk_fittingIdeal_eq_maximalIdeal
   -- the Fitting-ideal clause rises
   have hsq : IsPullback F q f g := IsPullback.of_hasPullback f g
   have hq : (Y ↘ Spec (.of K)) = q := rfl
-  have hbc := stalk_fittingIdeal_relativeDifferentials_of_isPullback F q f g hsq 1 xbar
+  have hbc := AlgebraicGeometry.stalk_fittingIdeal_relativeDifferentials_of_isPullback F q f g hsq 1 xbar
   rw [← hq] at hbc
-  have hfitbar : IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials
+  have hfitbar : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
       (Y ↘ Spec (.of K))) (1 : ℤ)) xbar = maximalIdeal (Y.presheaf.stalk xbar) := by
     rw [hbc, hfit]
     exact hmapm
@@ -250,7 +250,7 @@ theorem isNode_of_depth_eq_one_and_stalk_fittingIdeal_eq_maximalIdeal
   have hFflat : Flat F := inferInstanceAs (Flat (pullback.fst f g))
   have hlocal : IsLocalHom (F.stalkMap xbar).hom := F.toLRSHom.prop xbar
   have hnoethY : IsNoetherianRing (Y.presheaf.stalk xbar) :=
-    (isNagataRing_stalk_of_locallyOfFiniteType K (Y ↘ Spec (.of K)) xbar).isNoetherianRing
+    (AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType K (Y ↘ Spec (.of K)) xbar).isNoetherianRing
   have hdepthbar : Module.depth (Y.presheaf.stalk xbar) (maximalIdeal (Y.presheaf.stalk xbar))
       (Y.presheaf.stalk xbar) = 1 := by
     algebraize [(F.stalkMap xbar).hom]

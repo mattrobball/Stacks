@@ -32,15 +32,17 @@ induced by the derived tensor product of Tag 09LX formed over `R` is bijective f
 * [Stacks Project, Tag 09M5](https://stacks.math.columbia.edu/tag/09M5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s o
 
@@ -214,12 +216,12 @@ theorem repEval_idOver :
 theorem isIso_tensorWithComplexDG_adjunction_unit_app_repOver :
     IsIso ((tensorWithComplexDG.{u, v, w, t, s, o} X R K).adjunction.unit.app
       ((Rep.{u, v, w, t, s, o} X R K).functor.obj (liftComplex.{u, v, w, t, s} X K))) :=
-  (tensorWithComplexDG.{u, v, w, t, s, o} X R K).adjunction.isIso_unit_app_of_injective_natural
+  (CategoryTheory.Adjunction.isIso_unit_app_of_injective_natural (tensorWithComplexDG.{u, v, w, t, s, o} X R K).adjunction
     (B := liftComplex.{u, v, w, t, s} X K)
     (repEvalOver.{u, v, w, t, s, o} X R K)
     (fun f g => repEval_compOver.{u, v, w, t, s, o} X R K f g)
     (repEval_injectiveOver.{u, v, w, t, s, o} X R K _) (Iso.refl _)
-    (repEval_idOver.{u, v, w, t, s, o} X R K)
+    (repEval_idOver.{u, v, w, t, s, o} X R K))
 
 /-! ### Complexes and homotopy categories -/
 
@@ -257,13 +259,13 @@ theorem isIso_derivedHomWithComplexUnit_app_of_isKInjectiveOver
     (L : CochainComplex (TensorModO.{u, v, w, t, s} X) ℤ) [L.IsKInjective] :
     IsIso ((derivedHomWithComplexUnitOver.{u, v, w, t, s, o} X R K).app
       ((HomotopyCategory.quotient _ _).obj L)) := by
-  have := Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
+  have := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
     (L := DerivedCategory.Qh)
     (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ))
     (homWithComplexToDerivedCategoryOver.{u, v, w, t, s, o} X R K)
     (exists_coresolution_map_bijective_sheaf.{u, v, w, t, s} X)
-  exact (Functor.LeftExtension.mk _ (derivedHomWithComplexUnitOver.{u, v, w, t, s, o} X R K)
-    ).isIso_hom_app_of_bijective
+  exact (CategoryTheory.Functor.LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk _ (derivedHomWithComplexUnitOver.{u, v, w, t, s, o} X R K)
+    ))
     (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor
       (derivedHomWithComplexOver.{u, v, w, t, s, o} X R K)
       (derivedHomWithComplexUnitOver.{u, v, w, t, s, o} X R K)
@@ -285,7 +287,7 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_repRegularDerivedOver
         DGCategory.representableSelfIsoRegular)
   suffices h : IsIso ((tensorWithComplexDerived_adj_derivedHomWithComplexOver.{u, v, w, t, s, o}
       X R K).unit.app ((quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q.obj P)) from
-    NatTrans.isIso_app_of_iso_of_isIso _ eReg.symm
+    CategoryTheory.NatTrans.isIso_app_of_iso_of_isIso _ eReg.symm
   have hα : (tensorWithComplexDerived.{u, v, w, t, s, o} X R K).IsLeftDerivedFunctor
       (show (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q ⋙
             tensorWithComplexDerived.{u, v, w, t, s, o} X R K ⟶
@@ -300,7 +302,7 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_repRegularDerivedOver
         derivedHomWithComplexUnitOver.{u, v, w, t, s, o} X R K)
       (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ)) :=
     derivedHomWithComplex_isRightDerivedFunctorOver.{u, v, w, t, s, o} X R K
-  have hleft := Functor.isLeftDerivedFunctor_comp_of_resolutions
+  have hleft := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions
     (L := (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q)
     (W := quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
     (show (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q ⋙
@@ -330,7 +332,7 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_repRegularDerivedOver
       ((tensorWithComplexHomotopy.{u, v, w, t, s, o} X R K).obj P)) := by
     have := isIso_derivedHomWithComplexUnit_app_of_isKInjectiveOver.{u, v, w, t, s, o} X R K
       (liftComplex.{u, v, w, t, s} X K)
-    exact NatTrans.isIso_app_of_iso_of_isIso _
+    exact CategoryTheory.NatTrans.isIso_app_of_iso_of_isIso _
       (tensorWithComplexHomotopyRegularIsoOver.{u, v, w, t, s, o} X R K)
   have hfac' : (tensorWithComplexDerived_adj_derivedHomWithComplexOver.{u, v, w, t, s, o}
       X R K).unit.app ((quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q.obj P) ≫
@@ -376,8 +378,9 @@ theorem tensorWithComplexDerived_map_bijective_of_isKInjectiveOver
       ((((tensorWithComplexDerived.{u, v, w, t, s, o} X R K) ⋙
           derivedHomWithComplexOver.{u, v, w, t, s, o} X R K).commShiftIso n).hom.app
             (repRegularDerivedOver.{u, v, w, t, s, o} X R K))
-  exact adj.map_bijective_of_isIso_unit_app _
+  exact (CategoryTheory.Adjunction.map_bijective_of_isIso_unit_app adj _)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

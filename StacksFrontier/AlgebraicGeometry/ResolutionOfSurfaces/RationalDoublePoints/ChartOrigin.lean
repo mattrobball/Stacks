@@ -23,13 +23,15 @@ singular ("`ā₁₁₁ = 0` because `p` is singular").
 * `AlgebraicGeometry.exists_relation_at_chart_origin`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {y : Fin 3 → A}
   (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away (y 0) S]
@@ -387,3 +389,4 @@ theorem exists_relation_at_chart_origin' [IsNoetherianRing A] {y : Fin 3 → A} 
 end AlgebraicGeometry
 
 end
+end Stacks

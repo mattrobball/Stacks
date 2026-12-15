@@ -56,18 +56,20 @@ ones.  The slice instances for the small étale site are
 * [Stacks Project, Tag 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
 
 /-- **A module of rank `r` on the small étale site of an algebraic space (Stacks 0409) has rank
@@ -133,3 +135,4 @@ theorem isFiniteLocallyFreeOnSite_iff_sheafOfModules :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

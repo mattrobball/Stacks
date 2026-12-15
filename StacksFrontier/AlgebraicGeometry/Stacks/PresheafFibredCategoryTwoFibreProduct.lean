@@ -36,22 +36,24 @@ the site.
 * [Stacks Project, Tag 0458](https://stacks.math.columbia.edu/tag/0458)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The universal property of the category attached to a presheaf -/
 
 section Sections
 
 variable {B S hS}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The 1-morphism into the category attached to a presheaf `T` named by a compatible family `s`
@@ -72,7 +74,7 @@ def basedFunctorOfSections
         refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ ?_ ?_
         · exact 𝒳.val.p.map_comp u v
         · apply Discrete.hom_eq }
-  exact (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨f, rfl⟩
+  exact (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨f, rfl⟩
 
 /-- The 1-morphism named by a compatible family of elements sends `x` to the pair of its base and
 the element named there. -/
@@ -173,7 +175,7 @@ variable {F G H T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 category attached to the apex presheaf, its two legs are the 1-morphisms attached to the two
 projections, and its filler is an `eqToIso`. -/
 def fibredCategorySquare (hcomm : p ≫ a = q ≫ b) :
-    Bicategory.TwoCommSq (associatedMap B S hS a).val (associatedMap B S hS b).val where
+    CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a).val (associatedMap B S hS b).val where
   pt := fibredCategory B S hS T
   fst := (associatedMap B S hS p).val
   snd := (associatedMap B S hS q).val
@@ -182,9 +184,9 @@ def fibredCategorySquare (hcomm : p ≫ a = q ≫ b) :
 /-- The square attached to a pullback square of presheaves is a 2-fibre product, that is, a
 terminal object of the category of 2-commutative squares over the attached cospan. -/
 noncomputable def isTwoFibreProduct_fibredCategorySquare (h : IsPullback p q a b) :
-    Bicategory.IsTwoFibreProduct (fibredCategorySquare h.w) := by
-  have mk : ∀ P : Bicategory.TwoCommSq (associatedMap B S hS a).val (associatedMap B S hS b).val,
-      Bicategory.TwoCommSq.PreHom P (fibredCategorySquare h.w) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (fibredCategorySquare h.w) := by
+  have mk : ∀ P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a).val (associatedMap B S hS b).val,
+      CategoryTheory.Bicategory.TwoCommSq.PreHom P (fibredCategorySquare h.w) := by
     intro P
     have hP : P.fst ≫ (associatedMap B S hS a).val = P.snd ≫ (associatedMap B S hS b).val :=
       hom_eq_of_hom₂ B S hS P.iso.hom
@@ -266,3 +268,4 @@ end Square
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

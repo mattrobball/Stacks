@@ -154,7 +154,7 @@ tower, then `RF` carries every object of `D^{≤ c}` whose cohomology objects sa
 `D^{≤ c}`. -/
 theorem isLE_rightDerived_obj_of_isLE_of_isDerivedLimit
     (hlim : ∀ E : DerivedCategory 𝒜, (∀ q : ℤ, P ((DerivedCategory.homologyFunctor 𝒜 q).obj E)) →
-      IsDerivedLimit (truncGETower 𝒜 E) E)
+      CategoryTheory.Pretriangulated.IsDerivedLimit (truncGETower 𝒜 E) E)
     (E : DerivedCategory 𝒜) (hqc : ∀ q : ℤ, P ((DerivedCategory.homologyFunctor 𝒜 q).obj E))
     (c : ℤ) (hLE : E.IsLE c) : (RF.obj E).IsLE c := by
   have := hLE
@@ -162,7 +162,7 @@ theorem isLE_rightDerived_obj_of_isLE_of_isDerivedLimit
   obtain ⟨hp', δ, hδ⟩ := Stacks.Injectives.isDerivedLimit_map_rightDerivedFunctor F RF α
     (truncGETower 𝒜 E) E p ⟨δ₀, hT₀⟩
   let := hp'
-  have hlim' : IsDerivedLimit (truncGETower 𝒜 E ⋙ RF) (RF.obj E) := ⟨_, δ, hδ⟩
+  have hlim' : CategoryTheory.Pretriangulated.IsDerivedLimit (truncGETower 𝒜 E ⋙ RF) (RF.obj E) := ⟨_, δ, hδ⟩
   have hbound : ∀ n : ℕ, ((truncGETower 𝒜 E ⋙ RF).obj ⟨n⟩).IsLE c := by
     intro n
     have hGE : ((truncGETower 𝒜 E).obj ⟨n⟩).IsGE (-(n : ℤ)) := by

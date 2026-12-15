@@ -40,15 +40,17 @@ is a flat, locally finitely presented morphism of algebraic spaces.
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces over `S` is flat exactly when the 1-morphism of algebraic
 stacks it induces is. -/
@@ -80,8 +82,8 @@ theorem presentationStabilizerProjectionAlgebraicStacks_eq :
 
 /-- The swapped inertia–presentation square is a 2-fibre product of algebraic stacks. -/
 private noncomputable def isTwoFibreProduct_swap_inertiaPresentationSquare :
-    Bicategory.IsTwoFibreProduct (inertiaPresentationSquareAlgebraicStacks B S hS P).swap :=
-  Bicategory.isTwoFibreProduct_swap
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaPresentationSquareAlgebraicStacks B S hS P).swap :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_swap
     (isTwoFibreProduct_inertiaPresentationSquareAlgebraicStacks B S hS P)
 
 /-- If the inertia projection `ℐ_𝒳 ⟶ 𝒳` of an algebraic stack `𝒳` over `S` is flat, then for
@@ -118,3 +120,4 @@ theorem isLocallyOfFinitePresentation_presentationStabilizer
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

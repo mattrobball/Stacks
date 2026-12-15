@@ -158,7 +158,7 @@ end LimitPassage
 
 section DirectImage
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
   (J : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 

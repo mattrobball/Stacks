@@ -31,17 +31,19 @@ category fibred in sets of `F` with its category fibred in groupoids, which is i
 * [Stacks Project, Tag 07Y1](https://stacks.math.columbia.edu/tag/07Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
-open Deformation Deformation.Artin ExtendingFunctors CategoryTheory.Presheaf
+open Deformation Deformation.Artin ExtendingFunctors _root_.CategoryTheory.Presheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GE7, existence, for a functor with `u`-small values in `Type (u + 1)`.** Let `S` be
 a locally Noetherian scheme and let `F` be a functor on the locally Noetherian étale site
@@ -50,7 +52,7 @@ is representable, `F` satisfies Artin's axioms `[-1]`–`[5]` in the form of Sec
 local rings of `S` at its finite type points are G-rings, then there is a limit preserving
 algebraic space `X` of `Type u` on the big fppf site `(Sch/S)_fppf` whose restriction to
 `(Noetherian/S)_étale`, lifted to `Type (u + 1)`, is `F`. -/
-theorem exists_isAlgebraicSpace_restriction_iso_of_small [IsLocallyNoetherian S]
+theorem exists_isAlgebraicSpace_restriction_iso_of_small [AlgebraicGeometry.IsLocallyNoetherian S]
     (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (u + 1)) (hsmall : ∀ V, Small.{u} (F.obj V))
     (hdiag : (uliftYoneda.{u + 1} (C := LocallyNoetherianOver B S hS)).relativelyRepresentable
       (diag F))
@@ -78,7 +80,7 @@ theorem exists_isAlgebraicSpace_restriction_iso_of_small [IsLocallyNoetherian S]
   have hdF' : (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).relativelyRepresentable
       (diag F') :=
     relativelyRepresentable_diag_of_restriction.{0} (B := B) (hS := hS) (hFs := hs') (hFl := hl')
-      (hdiag := uliftYoneda_relativelyRepresentable_diag_of_iso e'.symm hdiag)
+      (hdiag := CategoryTheory.Presheaf.uliftYoneda_relativelyRepresentable_diag_of_iso e'.symm hdiag)
   -- its values are `u`-small, so it is the lift of a `Type u`-valued functor `G`
   have hsmall' : FunctorToTypes.Small.{u} F' := fun T =>
     small_obj_of_small_restriction.{0} B hS hs' hl' (fun V =>
@@ -91,18 +93,18 @@ theorem exists_isAlgebraicSpace_restriction_iso_of_small [IsLocallyNoetherian S]
     Functor.isoWhiskerLeft (LocallyNoetherianOver.toBigFppfOver B S hS).op eG ≪≫ e'
   -- the hypotheses of Stacks 07Y1 for `G`
   have hdiagG : Space.IsRepresentableByAlgebraicSpaces B S hS (diag G) :=
-    .of_relativelyRepresentable <| yoneda_relativelyRepresentable_diag_iff.2 fun T a b => by
-      obtain ⟨X, snd, h⟩ := uliftYoneda_relativelyRepresentable_diag_iff.1
-        (uliftYoneda_relativelyRepresentable_diag_of_iso eG.symm hdF') T ⟨a⟩ ⟨b⟩
-      exact ⟨X, snd, (representsEqualizer_comp_uliftFunctor_iff snd a b).1 h⟩
+    .of_relativelyRepresentable <| CategoryTheory.Presheaf.yoneda_relativelyRepresentable_diag_iff.2 fun T a b => by
+      obtain ⟨X, snd, h⟩ := CategoryTheory.Presheaf.uliftYoneda_relativelyRepresentable_diag_iff.1
+        (CategoryTheory.Presheaf.uliftYoneda_relativelyRepresentable_diag_of_iso eG.symm hdF') T ⟨a⟩ ⟨b⟩
+      exact ⟨X, snd, (CategoryTheory.Presheaf.representsEqualizer_comp_uliftFunctor_iff snd a b).1 h⟩
   have hsize : ∃ T₀ : BigFppfOver B S hS, ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-      Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of k)) →
-      LocallyOfFiniteType (B.inclusion.map U.hom) →
-      Cardinal.mk (G.obj (op U)) ≤ ((BigFppfOver.toScheme B S hS).obj T₀).size := by
+      Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of k)) →
+      AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) →
+      Cardinal.mk (G.obj (op U)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) := by
     obtain ⟨T₀, hT₀⟩ := hax.sizeBounded
     refine ⟨T₀, fun U k _ ⟨φ⟩ hlft => ?_⟩
-    have hN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-      isLocallyNoetherian_of_isOpenImmersion φ.hom
+    have hN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion φ.hom
     let U₀ : LocallyNoetherianOver B S hS := ⟨U, hN⟩
     have h := hT₀ U₀ k ⟨φ⟩ hlft
     have h₂ : Cardinal.mk (F.obj (op U₀)) = Cardinal.lift.{u + 1} (Cardinal.mk (G.obj (op U))) :=
@@ -114,12 +116,12 @@ theorem exists_isAlgebraicSpace_restriction_iso_of_small [IsLocallyNoetherian S]
   have hlim : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G :=
     limitPreserving_of_comp_uliftFunctor (limitPreserving_of_iso eG.symm hl')
   have htangent := fun {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-      (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
+      (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) [AlgebraicGeometry.IsOpenImmersion iΛ]
       (x₀ : (Stack.fibredCategory B S hS G).val.obj)
       (hx₀ : ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj x₀ =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-      (_ : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-      (_ : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) =>
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      (_ : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      (_ : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) =>
     finiteDimensional_tangentSpaceArtinian_fibredCategory e
       hax.finiteDimensionalTangentSpaces iΛ x₀ hx₀
   refine ⟨G, Deformation.Artin.isAlgebraicSpace_of_artinAxioms hdiagG hsize hF hlim
@@ -132,3 +134,4 @@ theorem exists_isAlgebraicSpace_restriction_iso_of_small [IsLocallyNoetherian S]
 end AlgebraicGeometry.LocallyNoetherianOver
 
 end
+end Stacks

@@ -45,14 +45,16 @@ scheme on that stratum by the vanishing ideal of the preimage of the support.
 * [Stacks Project, Tag 0F2Y](https://stacks.math.columbia.edu/tag/0F2Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Affineness of a scheme with a surjective immersion from an affine scheme -/
 
@@ -61,31 +63,31 @@ affine: a surjective immersion has closed image, hence is a surjective closed im
 a thickening, and a thickening of an affine scheme is affine. -/
 theorem isAffineOfSurjectiveImmersion : IsAffineOfSurjectiveImmersion.{u} := by
   intro Y Z g hg hrange hZ
-  have : IsImmersion g := hg
-  have : IsAffine Z := hZ
+  have : AlgebraicGeometry.IsImmersion g := hg
+  have : AlgebraicGeometry.IsAffine Z := hZ
   have hclosed : IsClosed (Set.range g.base) := hrange ▸ isClosed_univ
   exact Stacks.Thickenings.isAffine_of_isThickening
-    ⟨IsClosedImmersion.of_isPreimmersion g hclosed, Set.range_eq_univ.mp hrange⟩
+    ⟨AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion g hclosed, Set.range_eq_univ.mp hrange⟩
 
 /-! ### Restricting a stratification to a closed subscheme missing the top stratum -/
 
 /-- A closed subset `D` of an affine scheme `W` is the image of an affine scheme mapping to `Z`
 by an affine immersion, whenever `W` does so. -/
-private theorem exists_affine_immersion_range_eq_image {W Z : Scheme.{u}} [IsAffine W]
-    (p : W ⟶ Z) [IsImmersion p] [IsAffineHom p] (D : Closeds W) :
-    ∃ (A : Scheme.{u}) (_ : IsAffine A) (_ : IsReduced A) (q : A ⟶ Z),
-      IsImmersion q ∧ IsAffineHom q ∧ Set.range q = p '' (D : Set W) := by
-  have := isAffine_of_isAffineHom (Scheme.IdealSheafData.vanishingIdeal D).subschemeι
-  refine ⟨_, this, inferInstance, (Scheme.IdealSheafData.vanishingIdeal D).subschemeι ≫ p,
+private theorem exists_affine_immersion_range_eq_image {W Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
+    (p : W ⟶ Z) [AlgebraicGeometry.IsImmersion p] [AlgebraicGeometry.IsAffineHom p] (D : Closeds W) :
+    ∃ (A : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine A) (_ : AlgebraicGeometry.IsReduced A) (q : A ⟶ Z),
+      AlgebraicGeometry.IsImmersion q ∧ AlgebraicGeometry.IsAffineHom q ∧ Set.range q = p '' (D : Set W) := by
+  have := AlgebraicGeometry.isAffine_of_isAffineHom (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal D).subschemeι
+  refine ⟨_, this, inferInstance, (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal D).subschemeι ≫ p,
     inferInstance, inferInstance, ?_⟩
-  change Set.range (p.base ∘ (Scheme.IdealSheafData.vanishingIdeal D).subschemeι.base) = _
+  change Set.range (p.base ∘ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal D).subschemeι.base) = _
   rw [Set.range_comp, Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
 
 /-- **Peeling off the top stratum, for an arbitrary closed subscheme.** Let `s` be an affine
 stratification of `X` indexed by `Fin (m + 2)` and let `I` be an ideal sheaf whose support misses
 the top stratum of `s`. Then the preimages of the strata below the top one form an affine
 stratification, indexed by `Fin (m + 1)`, of the closed subscheme cut out by `I`. -/
-theorem AffineStratification.nonempty_subscheme {X : Scheme.{u}} {m : ℕ}
+theorem AffineStratification.nonempty_subscheme {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ}
     (s : AffineStratification X (Fin (m + 2))) (I : X.IdealSheafData)
     (hI : (I.support : Set X) ⊆ (s.strata (Fin.last (m + 1)))ᶜ) :
     Nonempty (AffineStratification I.subscheme (Fin (m + 1))) := by
@@ -131,13 +133,13 @@ theorem AffineStratification.nonempty_subscheme {X : Scheme.{u}} {m : ℕ}
         rw [Fin.castSucc_castPred]
         exact hgj
   have hAff : ∀ i : Fin (m + 1),
-      IsAffine (reducedInducedScheme (T i) (hlf.isStratification.isPartition.locallyClosed i)) ∧
-        IsAffineHom
+      AlgebraicGeometry.IsAffine (reducedInducedScheme (T i) (hlf.isStratification.isPartition.locallyClosed i)) ∧
+        AlgebraicGeometry.IsAffineHom
           (reducedInducedInclusion (T i) (hlf.isStratification.isPartition.locallyClosed i)) := by
     intro i
     have hTX := hpart.locallyClosed i.castSucc
-    have : IsAffine (reducedInducedScheme (s.strata i.castSucc) hTX) := s.isAffine i.castSucc
-    have : IsAffineHom (reducedInducedInclusion (s.strata i.castSucc) hTX) :=
+    have : AlgebraicGeometry.IsAffine (reducedInducedScheme (s.strata i.castSucc) hTX) := s.isAffine i.castSucc
+    have : AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (s.strata i.castSucc) hTX) :=
       s.isAffineHom i.castSucc
     obtain ⟨J, hJ, hJr, f, hfi, hfa, hfr⟩ := exists_affine_immersion_range_eq_image
       (reducedInducedInclusion (s.strata i.castSucc) hTX) ⊤
@@ -154,16 +156,16 @@ theorem AffineStratification.nonempty_subscheme {X : Scheme.{u}} {m : ℕ}
       (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support I f').2
         (by rw [hf'range]; exact Set.inter_subset_left)
     have hcomp : ∀ z, g (h z) = f' z := fun z => by
-      simpa only [← Scheme.Hom.comp_apply] using congrArg (fun k => k z) hh
-    have : IsImmersion (h ≫ g) := by rw [hgdef, hh]; infer_instance
-    have : IsImmersion h := IsImmersion.of_comp h g
-    have : IsAffineHom h := by
-      refine isAffineHom_of_forall_exists_isAffineOpen h fun y => ?_
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k => k z) hh
+    have : AlgebraicGeometry.IsImmersion (h ≫ g) := by rw [hgdef, hh]; infer_instance
+    have : AlgebraicGeometry.IsImmersion h := AlgebraicGeometry.IsImmersion.of_comp h g
+    have : AlgebraicGeometry.IsAffineHom h := by
+      refine AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen h fun y => ?_
       obtain ⟨-, ⟨V, hV, rfl⟩, hyV, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
         (Set.mem_univ (g y)) isOpen_univ
       refine ⟨g ⁻¹ᵁ (V : X.Opens), hyV, hV.preimage g, ?_⟩
       have hpre : h ⁻¹ᵁ (g ⁻¹ᵁ (V : X.Opens)) = f' ⁻¹ᵁ (V : X.Opens) := by
-        rw [← Scheme.Hom.comp_preimage, hgdef, hh]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hgdef, hh]
       rw [hpre]
       exact hV.preimage f'
     have hhrange : Set.range h = T i := by
@@ -188,9 +190,9 @@ theorem AffineStratification.nonempty_subscheme {X : Scheme.{u}} {m : ℕ}
 affine morphism, and let `j : V ⟶ Y` be a closed immersion with image the complement of `U`. An
 affine stratification of `V` indexed by `Fin (m + 1)` extends, by adjoining `U` as the top
 stratum, to an affine stratification of `Y` indexed by `Fin (m + 2)`. -/
-theorem AffineStratification.nonempty_of_isAffineOpen_compl {Y : Scheme.{u}} {m : ℕ}
-    (U : Y.Opens) (hU : IsAffineOpen U) [IsAffineHom U.ι] {V : Scheme.{u}} (j : V ⟶ Y)
-    [IsClosedImmersion j] (hj : Set.range j = (U : Set Y)ᶜ)
+theorem AffineStratification.nonempty_of_isAffineOpen_compl {Y : AlgebraicGeometry.Scheme.{u}} {m : ℕ}
+    (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [AlgebraicGeometry.IsAffineHom U.ι] {V : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion j] (hj : Set.range j = (U : Set Y)ᶜ)
     (t : AffineStratification V (Fin (m + 1))) :
     Nonempty (AffineStratification Y (Fin (m + 2))) := by
   classical
@@ -199,15 +201,15 @@ theorem AffineStratification.nonempty_of_isAffineOpen_compl {Y : Scheme.{u}} {m 
   have hlcV : ∀ i, IsLocallyClosed (t.strata i) := hpart.locallyClosed
   set f : ∀ i : Fin (m + 1), reducedInducedScheme (t.strata i) (hlcV i) ⟶ Y :=
     fun i => reducedInducedInclusion (t.strata i) (hlcV i) ≫ j with hfdef
-  have hfincl : ∀ i, IsImmersion (reducedInducedInclusion (t.strata i) (hlcV i)) := by
+  have hfincl : ∀ i, AlgebraicGeometry.IsImmersion (reducedInducedInclusion (t.strata i) (hlcV i)) := by
     intro i
     unfold reducedInducedInclusion
     infer_instance
-  have hfimm : ∀ i, IsImmersion (f i) := by
+  have hfimm : ∀ i, AlgebraicGeometry.IsImmersion (f i) := by
     intro i
     have := hfincl i
     exact inferInstance
-  have hfaff : ∀ i, IsAffineHom (f i) := by
+  have hfaff : ∀ i, AlgebraicGeometry.IsAffineHom (f i) := by
     intro i
     have := t.isAffineHom i
     exact inferInstance
@@ -270,9 +272,9 @@ theorem AffineStratification.nonempty_of_isAffineOpen_compl {Y : Scheme.{u}} {m 
   have hlf : IsLocallyFiniteStratification strata :=
     ⟨⟨⟨hlc, hdisj, hcover⟩, hclosure⟩, locallyFinite_of_finite _⟩
   have hAff : ∀ i : Fin (m + 2),
-      IsAffine (reducedInducedScheme (strata i)
+      AlgebraicGeometry.IsAffine (reducedInducedScheme (strata i)
           (hlf.isStratification.isPartition.locallyClosed i)) ∧
-        IsAffineHom (reducedInducedInclusion (strata i)
+        AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (strata i)
           (hlf.isStratification.isPartition.locallyClosed i)) := by
     intro i
     rcases Fin.eq_castSucc_or_eq_last i with ⟨k, rfl⟩ | rfl
@@ -280,7 +282,7 @@ theorem AffineStratification.nonempty_of_isAffineOpen_compl {Y : Scheme.{u}} {m 
       have := hfimm k
       have := hfaff k
       exact isAffine_reducedInduced_of_range_eq _ _ (f k) (by rw [hcast k]; exact hfrange k)
-    · have : IsAffine U.toScheme := hU
+    · have : AlgebraicGeometry.IsAffine U.toScheme := hU
       obtain ⟨A, hA, hAr, q, hqi, hqa, hqr⟩ := exists_affine_immersion_range_eq_image U.ι ⊤
       exact isAffine_reducedInduced_of_range_eq _ _ q (by rw [hqr, hlast]; simp)
   exact ⟨{ strata := strata
@@ -291,3 +293,4 @@ theorem AffineStratification.nonempty_of_isAffineOpen_compl {Y : Scheme.{u}} {m 
 end AlgebraicGeometry
 
 end
+end Stacks

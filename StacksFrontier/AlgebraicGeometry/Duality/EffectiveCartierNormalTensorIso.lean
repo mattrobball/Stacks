@@ -64,7 +64,7 @@ isomorphism assertion of [Stacks, Tag 0B4B],
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -89,7 +89,7 @@ theorem isPerfect_pushforwardDerivedStructureSheaf :
       (((modulePushforward (closedQuotient D).i).mapCochainComplexSingleFunctor 0).app
         (SheafOfModules.unit (structureSheafRing D.subscheme.toRingedSpace))).symm ≪≫
     ((modulePushforward (closedQuotient D).i).mapDerivedCategoryFactors.app
-      (RingedSite.structureSheafComplex
+      (AlgebraicGeometry.RingedSite.structureSheafComplex
         (Stacks.SheafOfModules.ringedSite (closedQuotient D).Z.sheaf))).symm⟩⟩
 
 /-- **The map of [Stacks, Tag 0B4C] along an effective Cartier divisor is an isomorphism**, for

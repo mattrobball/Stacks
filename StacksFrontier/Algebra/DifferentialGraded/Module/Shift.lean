@@ -40,6 +40,7 @@ action of units, matching the chapter's convention for `(-1)^k` with `k : ℤ`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -147,3 +148,4 @@ noncomputable def shiftFunctor (A : DifferentialGradedAlgebra R) (k : ℤ) :
     ((shiftFunctor A k).map f).toFun = f.toFun := rfl
 
 end DifferentialGradedModule
+end Stacks

@@ -39,6 +39,7 @@ conclusions and the concluding weakly étale case of the source lemma.
 * [Ferrand-epi]
 -/
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v
@@ -75,3 +76,4 @@ theorem unramified_of_finiteType_and_etale_of_finitePresentation
     exact ⟨fun hfinite => ⟨this, hfinite⟩, fun _ _ => .of_formallyUnramified_of_flat⟩
   · have := formallyUnramified_of_flat_lmul A B (Algebra.WeaklyEtale.flat_lmul' A B)
     exact .of_formallyUnramified_of_flat
+end Stacks

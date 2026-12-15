@@ -16,11 +16,12 @@ glueing complex of `P = S ⊗[R] N` for the flat map `S → S^∧`, which is a c
 * `Rig.SquareZeroLift.GlueDatum.prS_surjective`: the projection `T → S` is surjective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift.GlueDatum
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -199,3 +200,4 @@ theorem prS_surjective [IsNoetherianRing S]
 end Rig.SquareZeroLift.GlueDatum
 
 end
+end Stacks

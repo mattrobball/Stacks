@@ -49,10 +49,11 @@ zero as unit.
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 
@@ -83,7 +84,7 @@ private theorem isInvertible_of_derivedTensor_iso_single (R : Type u) [CommRing 
     (h₂ : Nonempty (((canonicalDerivedTensorProductFunctor R).obj Linv).obj L ≅
       (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-    MonoidalCategory.IsInvertible L := by
+    CategoryTheory.MonoidalCategory.IsInvertible L := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
   let e := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
     R).choose_spec.choose_spec.choose
@@ -126,7 +127,7 @@ public theorem isDualizingComplex_tensor_of_isInvertible
     {A : Type u} [CommRing A] [IsNoetherianRing A]
     {X L : DerivedCategory (ModuleCat.{u} A)} (hX : IsDualizingComplex X)
     (hL : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-      MonoidalCategory.IsInvertible L) :
+      CategoryTheory.MonoidalCategory.IsInvertible L) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
     IsDualizingComplex (X ⊗ L) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
@@ -192,3 +193,4 @@ public theorem isDualizingComplex_derivedExtensionScalars_congr
 end Dualizing
 
 end
+end Stacks

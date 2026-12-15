@@ -77,23 +77,23 @@ namespace Stacks.Groupoids
 universe u v w
 
 private theorem dual_joint_ext {K : Type u} [Field K] {X : Scheme.{u}}
-    (f g : Spec (.of (DoubleDualNumber K)) ⟶ X)
-    (h₁ : firstDualNumberInclusion K ≫ f = firstDualNumberInclusion K ≫ g)
-    (h₂ : secondDualNumberInclusion K ≫ f = secondDualNumberInclusion K ≫ g) : f = g := by
-  let R := CommRingCat.of (DoubleDualNumber K)
+    (f g : Spec (.of (AlgebraicGeometry.DoubleDualNumber K)) ⟶ X)
+    (h₁ : AlgebraicGeometry.firstDualNumberInclusion K ≫ f = AlgebraicGeometry.firstDualNumberInclusion K ≫ g)
+    (h₂ : AlgebraicGeometry.secondDualNumberInclusion K ≫ f = AlgebraicGeometry.secondDualNumberInclusion K ≫ g) : f = g := by
+  let R := CommRingCat.of (AlgebraicGeometry.DoubleDualNumber K)
   let S := CommRingCat.of (DualNumber K)
-  let q₁ : R ⟶ S := CommRingCat.ofHom (firstDualNumberProjection K).toRingHom
-  let q₂ : R ⟶ S := CommRingCat.ofHom (secondDualNumberProjection K).toRingHom
-  let : IsLocalRing (DoubleDualNumber K) := {
+  let q₁ : R ⟶ S := CommRingCat.ofHom (AlgebraicGeometry.firstDualNumberProjection K).toRingHom
+  let q₂ : R ⟶ S := CommRingCat.ofHom (AlgebraicGeometry.secondDualNumberProjection K).toRingHom
+  let : IsLocalRing (AlgebraicGeometry.DoubleDualNumber K) := {
     isUnit_or_isUnit_of_add_one := by
       intro a b h
       rw [add_comm, ← eq_sub_iff_add_eq] at h
       rcases eq_or_ne (TrivSqZeroExt.fst a) 0 with ha | ha <;>
         simp [TrivSqZeroExt.isUnit_iff_isUnit_fst, h, ha] }
   have : IsLocalHom q₁.hom := IsLocalHom.of_surjective _ (fun z => by
-    refine ⟨(TrivSqZeroExt.inl z.fst + TrivSqZeroExt.inr (z.snd, 0) : DoubleDualNumber K), ?_⟩
-    change firstDualNumberProjection K _ = z
-    ext <;> simp [firstDualNumberProjection])
+    refine ⟨(TrivSqZeroExt.inl z.fst + TrivSqZeroExt.inr (z.snd, 0) : AlgebraicGeometry.DoubleDualNumber K), ?_⟩
+    change AlgebraicGeometry.firstDualNumberProjection K _ = z
+    ext <;> simp [AlgebraicGeometry.firstDualNumberProjection])
   have hx : f (IsLocalRing.closedPoint R) = g (IsLocalRing.closedPoint R) := by
     have h := congrArg (fun a : Spec S ⟶ X => a (IsLocalRing.closedPoint S)) h₁
     change f (Spec.map q₁ _) = g (Spec.map q₁ _) at h
@@ -118,15 +118,15 @@ private theorem dual_joint_ext {K : Type u} [Field K] {X : Scheme.{u}}
     apply CommRingCat.hom_ext
     apply RingHom.ext
     intro t
-    have hfirst : firstDualNumberProjection K (a t) = firstDualNumberProjection K (b t) :=
+    have hfirst : AlgebraicGeometry.firstDualNumberProjection K (a t) = AlgebraicGeometry.firstDualNumberProjection K (b t) :=
       congrArg (fun h => h.hom t) hq₁
-    have hsecond : secondDualNumberProjection K (a t) = secondDualNumberProjection K (b t) :=
+    have hsecond : AlgebraicGeometry.secondDualNumberProjection K (a t) = AlgebraicGeometry.secondDualNumberProjection K (b t) :=
       congrArg (fun h => h.hom t) hq₂
     apply TrivSqZeroExt.ext
-    · simpa [firstDualNumberProjection] using congrArg TrivSqZeroExt.fst hfirst
+    · simpa [AlgebraicGeometry.firstDualNumberProjection] using congrArg TrivSqZeroExt.fst hfirst
     · apply Prod.ext
-      · simpa [firstDualNumberProjection] using congrArg TrivSqZeroExt.snd hfirst
-      · simpa [secondDualNumberProjection] using congrArg TrivSqZeroExt.snd hsecond
+      · simpa [AlgebraicGeometry.firstDualNumberProjection] using congrArg TrivSqZeroExt.snd hfirst
+      · simpa [AlgebraicGeometry.secondDualNumberProjection] using congrArg TrivSqZeroExt.snd hsecond
   rw [← ha, ← hb, hab]
 
 private noncomputable def specPoint {K : Type u} [CommRing K] {S : Scheme.{u}}
@@ -157,65 +157,65 @@ private theorem specPointMap_id {K : Type u} [CommRing K] {S : Scheme.{u}}
   exact Spec.map_id _
 
 private theorem scale_zero {K : Type u} [CommRing K] :
-    scaleDualNumber K 0 = (TrivSqZeroExt.inlAlgHom K K K).comp
+    AlgebraicGeometry.scaleDualNumber K 0 = (TrivSqZeroExt.inlAlgHom K K K).comp
       (TrivSqZeroExt.fstHom K K K) := by
-  ext <;> simp [scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
+  ext <;> simp [AlgebraicGeometry.scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
 
 private theorem scale_one {K : Type u} [CommRing K] :
-    scaleDualNumber K 1 = AlgHom.id K (DualNumber K) := by
-  simp [scaleDualNumber, TrivSqZeroExt.map_id]
+    AlgebraicGeometry.scaleDualNumber K 1 = AlgHom.id K (DualNumber K) := by
+  simp [AlgebraicGeometry.scaleDualNumber, TrivSqZeroExt.map_id]
 
 private theorem dual_kernel_scale_add {K : Type u} [Field K] {S : Scheme.{u}}
     (s : Spec (.of K) ⟶ S) (G : Over S) [GrpObj G]
     (a : specPoint s (DualNumber K) ⟶ G)
     (ha : specPointMap s (TrivSqZeroExt.fstHom K K K) ≫ a = 1) (r t : K) :
-    specPointMap s (scaleDualNumber K (r + t)) ≫ a =
-      (specPointMap s (scaleDualNumber K r) ≫ a) *
-      (specPointMap s (scaleDualNumber K t) ≫ a) := by
+    specPointMap s (AlgebraicGeometry.scaleDualNumber K (r + t)) ≫ a =
+      (specPointMap s (AlgebraicGeometry.scaleDualNumber K r) ≫ a) *
+      (specPointMap s (AlgebraicGeometry.scaleDualNumber K t) ≫ a) := by
   let i₁ := TrivSqZeroExt.map (LinearMap.inl K K K)
   let i₂ := TrivSqZeroExt.map (LinearMap.inr K K K)
   let d := TrivSqZeroExt.map ((LinearMap.inl K K K) + (LinearMap.inr K K K))
-  have h₁₁ : (firstDualNumberProjection K).comp i₁ = AlgHom.id K _ := by
-    ext <;> simp [i₁, firstDualNumberProjection, TrivSqZeroExt.fst_map,
+  have h₁₁ : (AlgebraicGeometry.firstDualNumberProjection K).comp i₁ = AlgHom.id K _ := by
+    ext <;> simp [i₁, AlgebraicGeometry.firstDualNumberProjection, TrivSqZeroExt.fst_map,
         TrivSqZeroExt.snd_map]
-  have h₁₂ : (firstDualNumberProjection K).comp i₂ = scaleDualNumber K 0 := by
-    ext <;> simp [i₂, firstDualNumberProjection, scaleDualNumber, TrivSqZeroExt.fst_map,
+  have h₁₂ : (AlgebraicGeometry.firstDualNumberProjection K).comp i₂ = AlgebraicGeometry.scaleDualNumber K 0 := by
+    ext <;> simp [i₂, AlgebraicGeometry.firstDualNumberProjection, AlgebraicGeometry.scaleDualNumber, TrivSqZeroExt.fst_map,
         TrivSqZeroExt.snd_map]
-  have h₂₁ : (secondDualNumberProjection K).comp i₁ = scaleDualNumber K 0 := by
-    ext <;> simp [i₁, secondDualNumberProjection, scaleDualNumber, TrivSqZeroExt.fst_map,
+  have h₂₁ : (AlgebraicGeometry.secondDualNumberProjection K).comp i₁ = AlgebraicGeometry.scaleDualNumber K 0 := by
+    ext <;> simp [i₁, AlgebraicGeometry.secondDualNumberProjection, AlgebraicGeometry.scaleDualNumber, TrivSqZeroExt.fst_map,
         TrivSqZeroExt.snd_map]
-  have h₂₂ : (secondDualNumberProjection K).comp i₂ = AlgHom.id K _ := by
-    ext <;> simp [i₂, secondDualNumberProjection, TrivSqZeroExt.fst_map,
+  have h₂₂ : (AlgebraicGeometry.secondDualNumberProjection K).comp i₂ = AlgHom.id K _ := by
+    ext <;> simp [i₂, AlgebraicGeometry.secondDualNumberProjection, TrivSqZeroExt.fst_map,
         TrivSqZeroExt.snd_map]
-  have h₁d : (firstDualNumberProjection K).comp d = AlgHom.id K _ := by
-    ext <;> simp [d, firstDualNumberProjection, TrivSqZeroExt.fst_map,
+  have h₁d : (AlgebraicGeometry.firstDualNumberProjection K).comp d = AlgHom.id K _ := by
+    ext <;> simp [d, AlgebraicGeometry.firstDualNumberProjection, TrivSqZeroExt.fst_map,
         TrivSqZeroExt.snd_map]
-  have h₂d : (secondDualNumberProjection K).comp d = AlgHom.id K _ := by
-    ext <;> simp [d, secondDualNumberProjection, TrivSqZeroExt.fst_map,
+  have h₂d : (AlgebraicGeometry.secondDualNumberProjection K).comp d = AlgHom.id K _ := by
+    ext <;> simp [d, AlgebraicGeometry.secondDualNumberProjection, TrivSqZeroExt.fst_map,
         TrivSqZeroExt.snd_map]
-  have hz : specPointMap s (scaleDualNumber K 0) ≫ a = 1 := by
+  have hz : specPointMap s (AlgebraicGeometry.scaleDualNumber K 0) ≫ a = 1 := by
     rw [scale_zero, ← specPointMap_comp, Category.assoc, ha, MonObj.comp_one]
   have hd : specPointMap s d ≫ a =
       (specPointMap s i₁ ≫ a) * (specPointMap s i₂ ≫ a) := by
     apply Over.OverMorphism.ext
     apply dual_joint_ext
-    · change (specPointMap s (firstDualNumberProjection K) ≫ _).left =
-        (specPointMap s (firstDualNumberProjection K) ≫ _).left
+    · change (specPointMap s (AlgebraicGeometry.firstDualNumberProjection K) ≫ _).left =
+        (specPointMap s (AlgebraicGeometry.firstDualNumberProjection K) ≫ _).left
       congr 1
       simp only [MonObj.comp_mul, ← Category.assoc, specPointMap_comp,
         h₁d, h₁₁, h₁₂, specPointMap_id, Category.id_comp, hz, mul_one]
-    · change (specPointMap s (secondDualNumberProjection K) ≫ _).left =
-        (specPointMap s (secondDualNumberProjection K) ≫ _).left
+    · change (specPointMap s (AlgebraicGeometry.secondDualNumberProjection K) ≫ _).left =
+        (specPointMap s (AlgebraicGeometry.secondDualNumberProjection K) ≫ _).left
       congr 1
       simp only [MonObj.comp_mul, ← Category.assoc, specPointMap_comp,
         h₂d, h₂₁, h₂₂, specPointMap_id, Category.id_comp, hz, one_mul]
   let q := TrivSqZeroExt.map (r • LinearMap.fst K K K + t • LinearMap.snd K K K)
-  have hqd : q.comp d = scaleDualNumber K (r + t) := by
-    ext <;> simp [q, d, scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
-  have hq₁ : q.comp i₁ = scaleDualNumber K r := by
-    ext <;> simp [q, i₁, scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
-  have hq₂ : q.comp i₂ = scaleDualNumber K t := by
-    ext <;> simp [q, i₂, scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
+  have hqd : q.comp d = AlgebraicGeometry.scaleDualNumber K (r + t) := by
+    ext <;> simp [q, d, AlgebraicGeometry.scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
+  have hq₁ : q.comp i₁ = AlgebraicGeometry.scaleDualNumber K r := by
+    ext <;> simp [q, i₁, AlgebraicGeometry.scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
+  have hq₂ : q.comp i₂ = AlgebraicGeometry.scaleDualNumber K t := by
+    ext <;> simp [q, i₂, AlgebraicGeometry.scaleDualNumber, TrivSqZeroExt.fst_map, TrivSqZeroExt.snd_map]
   have h := congrArg (fun b => specPointMap s q ≫ b) hd
   simpa only [MonObj.comp_mul, ← Category.assoc, specPointMap_comp, hqd, hq₁, hq₂] using h
 
@@ -223,7 +223,7 @@ private theorem dual_kernel_pow {K : Type u} [Field K] {S : Scheme.{u}}
     (s : Spec (.of K) ⟶ S) (G : Over S) [GrpObj G]
     (a : specPoint s (DualNumber K) ⟶ G)
     (ha : specPointMap s (TrivSqZeroExt.fstHom K K K) ≫ a = 1) (n : ℕ) :
-    a ^ n = specPointMap s (scaleDualNumber K (n : K)) ≫ a := by
+    a ^ n = specPointMap s (AlgebraicGeometry.scaleDualNumber K (n : K)) ≫ a := by
   induction n with
   | zero =>
     rw [Nat.cast_zero, scale_zero, ← specPointMap_comp, Category.assoc, ha,
@@ -243,8 +243,8 @@ private theorem dual_kernel_pow_char {K : Type u} [Field K] {S : Scheme.{u}}
 private theorem dual_pow_char {K : Type u} [Field K] {S : Scheme.{u}}
     (s : Spec (.of K) ⟶ S) (G : Over S) [GrpObj G] [IsCommMonObj G]
     (a : specPoint s (DualNumber K) ⟶ G) (p : ℕ) [CharP K p] :
-    a ^ p = specPointMap s (scaleDualNumber K 0) ≫ a ^ p := by
-  let z := specPointMap s (scaleDualNumber K 0)
+    a ^ p = specPointMap s (AlgebraicGeometry.scaleDualNumber K 0) ≫ a ^ p := by
+  let z := specPointMap s (AlgebraicGeometry.scaleDualNumber K 0)
   let b := z ≫ a
   have hb : specPointMap s (TrivSqZeroExt.fstHom K K K) ≫ b =
       specPointMap s (TrivSqZeroExt.fstHom K K K) ≫ a := by
@@ -252,7 +252,7 @@ private theorem dual_pow_char {K : Type u} [Field K] {S : Scheme.{u}}
     rw [← Category.assoc, specPointMap_comp]
     congr 2
     ext
-    simp [scaleDualNumber]
+    simp [AlgebraicGeometry.scaleDualNumber]
   have h : specPointMap s (TrivSqZeroExt.fstHom K K K) ≫ (a / b) = 1 := by
     simp [div_eq_mul_inv, MonObj.comp_mul, GrpObj.comp_inv, hb]
   have hp := dual_kernel_pow_char s G (a / b) h p
@@ -297,7 +297,7 @@ private def translationIso (G : C) [GrpObj G] (a : 𝟙_ C ⟶ G) : G ≅ G wher
 private noncomputable def fiberTranslationIso (G H : C) [GrpObj G] [GrpObj H]
     (f : G ⟶ H) [IsMonHom f] (a : 𝟙_ C ⟶ G)
     [HasPullback η[H] f] [HasPullback (a ≫ f) f] :
-    pullback η[H] f ≅ pullback (a ≫ f) f where
+    Limits.pullback η[H] f ≅ Limits.pullback (a ≫ f) f where
   hom := pullback.lift (pullback.fst _ _)
     (pullback.snd _ _ ≫ (translationIso G a).hom) (by
       simp only [translationIso, MonObj.comp_mul, Category.assoc, MonObj.mul_comp,
@@ -329,7 +329,7 @@ open MonoidalCategory in
 private noncomputable def schemeFiberTranslationIso {S : Scheme.{u}}
     (G H : Over S) [GrpObj G] [GrpObj H]
     (f : G ⟶ H) [IsMonHom f] (a : 𝟙_ (Over S) ⟶ G) :
-    pullback (η[H]).left f.left ≅ pullback (a ≫ f).left f.left :=
+    Limits.pullback (η[H]).left f.left ≅ Limits.pullback (a ≫ f).left f.left :=
   (PreservesPullback.iso (Over.forget S) η[H] f).symm ≪≫
     (Over.forget S).mapIso (fiberTranslationIso G H f a) ≪≫
       PreservesPullback.iso (Over.forget S) (a ≫ f) f
@@ -338,16 +338,16 @@ open MonoidalCategory in
 private theorem cardinalMk_fiber_translation {S : Scheme.{u}}
     (G H : Over S) [GrpObj G] [GrpObj H]
     (f : G ⟶ H) [IsMonHom f] (a : 𝟙_ (Over S) ⟶ G) :
-    Cardinal.mk (pullback (η[H]).left f.left : Scheme.{u}) =
-      Cardinal.mk (pullback (a ≫ f).left f.left : Scheme.{u}) :=
+    Cardinal.mk (Limits.pullback (η[H]).left f.left : Scheme.{u}) =
+      Cardinal.mk (Limits.pullback (a ≫ f).left f.left : Scheme.{u}) :=
   Cardinal.mk_congr (Scheme.homeoOfIso (schemeFiberTranslationIso G H f a)).toEquiv
 
 open MonoidalCategory in
 private theorem cardinalMk_fiber_zpow_id_translation
     {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
     [AlgebraicGeometry.IsAbelianVariety k A] (d : ℤ) (a : 𝟙_ (Over (Spec (.of k))) ⟶ A) :
-    Cardinal.mk (pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ d).left) : Scheme.{u}) =
-      Cardinal.mk (pullback (a ^ d).left (((𝟙 A : A ⟶ A) ^ d).left) : Scheme.{u}) := by
+    Cardinal.mk (Limits.pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ d).left) : Scheme.{u}) =
+      Cardinal.mk (Limits.pullback (a ^ d).left (((𝟙 A : A ⟶ A) ^ d).left) : Scheme.{u}) := by
   have : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
   have : IsMonHom ((𝟙 A : A ⟶ A) ^ d) := by
     simpa only [Grp.Hom.hom_hom_zpow, Grp.id_hom_hom] using
@@ -363,7 +363,7 @@ open MonoidalCategory CartesianMonoidalCategory
 private noncomputable def homPullbackUnitEquiv
     {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
     (U G H : C) [MonObj H] (f : G ⟶ H) [HasPullback η[H] f] :
-    (U ⟶ pullback η[H] f) ≃ {a : U ⟶ G // a ≫ f = 1} where
+    (U ⟶ Limits.pullback η[H] f) ≃ {a : U ⟶ G // a ≫ f = 1} where
   toFun b := ⟨b ≫ pullback.snd _ _, by
     rw [Category.assoc, ← pullback.condition, ← Category.assoc]
     simp [MonObj.one_eq_one]⟩
@@ -397,9 +397,9 @@ private noncomputable def pointEquivOfIsFinite
 private theorem cardinalMk_fiber_unit_eq_cardinalMk_kernel
     {k : Type u} [Field k] [IsAlgClosed k] (A : Over (Spec (.of k))) [MonObj A]
     (f : A ⟶ A) [IsFinite f.left] :
-    Cardinal.mk (pullback (η[A]).left f.left : Scheme.{u}) =
+    Cardinal.mk (Limits.pullback (η[A]).left f.left : Scheme.{u}) =
       Cardinal.mk {a : 𝟙_ (Over (Spec (.of k))) ⟶ A // a ≫ f = 1} := by
-  let B := pullback η[A] f
+  let B := Limits.pullback η[A] f
   let e := PreservesPullback.iso (Over.forget (Spec (.of k))) η[A] f
   have hB : B.hom = e.hom ≫ pullback.fst (η[A]).left f.left := by
     calc
@@ -408,7 +408,7 @@ private theorem cardinalMk_fiber_unit_eq_cardinalMk_kernel
       _ = _ := (PreservesPullback.iso_hom_fst (Over.forget (Spec (.of k))) η[A] f).symm
   have : IsFinite B.hom := by rw [hB]; infer_instance
   calc
-    Cardinal.mk (pullback (η[A]).left f.left : Scheme.{u}) = Cardinal.mk B.left :=
+    Cardinal.mk (Limits.pullback (η[A]).left f.left : Scheme.{u}) = Cardinal.mk B.left :=
       Cardinal.mk_congr (Scheme.homeoOfIso e).symm.toEquiv
     _ = Cardinal.mk (𝟙_ (Over (Spec (.of k))) ⟶ B) :=
       Cardinal.mk_congr (pointEquivOfIsFinite B).symm
@@ -427,7 +427,7 @@ private theorem cardinalMk_fiber_zpow_id_eq_cardinalMk_pow_eq_one
     (A : Over (Spec (.of k))) [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A]
     (hcube : HasTheoremOfTheCube A)
     (d : ℤ) (hd : d ≠ 0) :
-    Cardinal.mk (pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ d).left) : Scheme.{u}) =
+    Cardinal.mk (Limits.pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ d).left) : Scheme.{u}) =
       Cardinal.mk {a : 𝟙_ (Over (Spec (.of k))) ⟶ A // a ^ d = 1} := by
   have := isFiniteLocallyFreeOfRank_zpow_id_left_of_hasTheoremOfTheCube A hcube d hd
   have := (isFinite_flat_of_isFiniteLocallyFreeOfRank
@@ -463,7 +463,7 @@ private theorem Γevaluation_residueFieldCongr (X : Scheme.{u}) {x y : X} (h : x
 private theorem Γevaluation_genericPoint_residueFieldMap (X : Scheme.{u}) [IrreducibleSpace X]
     (f : X ⟶ X) [IsDominant f] :
     X.Γevaluation (genericPoint X) ≫
-        (X.residueFieldCongr (map_genericPoint_of_isDominant f).symm).hom ≫
+        (X.residueFieldCongr (AlgebraicGeometry.map_genericPoint_of_isDominant f).symm).hom ≫
           f.residueFieldMap (genericPoint X) =
       f.appTop ≫ X.Γevaluation (genericPoint X) := by
   rw [← Category.assoc, Γevaluation_residueFieldCongr, Scheme.Γevaluation_naturality]
@@ -481,7 +481,7 @@ private noncomputable def genericResidueFieldEnd
       A.left.Γevaluation (genericPoint A.left)).hom.toAlgebra
   let r : A.left.residueField (genericPoint A.left) ⟶
       A.left.residueField (genericPoint A.left) :=
-    (A.left.residueFieldCongr (map_genericPoint_of_isDominant f.left).symm).hom ≫
+    (A.left.residueFieldCongr (AlgebraicGeometry.map_genericPoint_of_isDominant f.left).symm).hom ≫
       f.left.residueFieldMap (genericPoint A.left)
   have hr : A.left.Γevaluation (genericPoint A.left) ≫ r =
       f.left.appTop ≫ A.left.Γevaluation (genericPoint A.left) := by
@@ -555,7 +555,7 @@ private theorem genericResidueFieldEnd_zpow_derivation_eq_zero
     simp [f, zpow_natCast, MonObj.comp_pow]
   rw [hpow] at h
   change (Spec.map (CommRingCat.ofHom d.toRingHom) ≫ c) ≫ f.left =
-    Spec.map (CommRingCat.ofHom (scaleDualNumber K 0).toRingHom) ≫
+    Spec.map (CommRingCat.ofHom (AlgebraicGeometry.scaleDualNumber K 0).toRingHom) ≫
       ((Spec.map (CommRingCat.ofHom d.toRingHom) ≫ c) ≫ f.left) at h
   have hc : c ≫ f.left =
       Spec.map (CommRingCat.ofHom (genericResidueFieldEnd A f).toRingHom) ≫ c :=
@@ -566,8 +566,8 @@ private theorem genericResidueFieldEnd_zpow_derivation_eq_zero
   simp only [← Spec.map_comp] at hh
   have he := congrArg (fun g => (g.hom y).snd) (Spec.map_inj.mp hh)
   change D (genericResidueFieldEnd A f y) =
-    (scaleDualNumber K 0 (d (genericResidueFieldEnd A f y))).snd at he
-  simpa [scaleDualNumber, f, zpow_natCast] using he
+    (AlgebraicGeometry.scaleDualNumber K 0 (d (genericResidueFieldEnd A f y))).snd at he
+  simpa [AlgebraicGeometry.scaleDualNumber, f, zpow_natCast] using he
 
 private theorem genericResidueFieldEnd_zpow_differential_eq_zero
     {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
@@ -678,7 +678,7 @@ private theorem mem_compositumFrobenius_of_D_eq_zero
   have he : PIndependent k (Subtype.val : (∅ : Set K) → K) p :=
     (pIndependent_iff_linearIndependent_differentials _ p).mpr (linearIndependent_empty_type)
   have hn : y ∉ Submodule.span (compositumFrobenius k K p)
-      (Set.range (monomialFamily (Subtype.val : (∅ : Set K) → K) p)) := by
+      (Set.range (Root.monomialFamily (Subtype.val : (∅ : Set K) → K) p)) := by
     intro h
     apply hnot
     clear hy hnot
@@ -686,7 +686,7 @@ private theorem mem_compositumFrobenius_of_D_eq_zero
     | mem z hz =>
       obtain ⟨E, rfl⟩ := hz
       have hE : E.val = 0 := Subsingleton.elim _ _
-      simp [monomialFamily, hE, monomialPow]
+      simp [Root.monomialFamily, hE, monomialPow]
     | zero => exact Subfield.zero_mem _
     | add z w _ _ hz hw => exact Subfield.add_mem _ hz hw
     | smul r z _ hz => exact Subfield.mul_mem _ r.property hz
@@ -835,7 +835,7 @@ private theorem residueField_essFiniteType
   exact RingHom.essFiniteType_algebraMap.mp hc
 
 private theorem genericResidueField_formallySmooth
-    {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X]
+    {k : Type u} [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (f : X ⟶ Spec (.of k)) [Smooth f] :
     letI : Algebra k (X.residueField (genericPoint X)) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
@@ -883,10 +883,10 @@ private theorem abelianVarietyDimension_eq_finrank_differentials
     residueField_essFiniteType A.hom (genericPoint A.left)
   have : Smooth A.hom := by
     have hft : LocallyOfFiniteType A.hom := inferInstance
-    have hred : GeometricallyReduced A.hom := inferInstance
+    have hred : AlgebraicGeometry.GeometricallyReduced A.hom := inferInstance
     obtain ⟨X, f, rfl⟩ := Over.mk_surjective A
     have : LocallyOfFiniteType f := by simpa only [Over.mk_hom] using hft
-    have : GeometricallyReduced f := by simpa only [Over.mk_hom] using hred
+    have : AlgebraicGeometry.GeometricallyReduced f := by simpa only [Over.mk_hom] using hred
     exact smooth_of_grpObj f
   have : Algebra.FormallySmooth k (A.left.residueField (genericPoint A.left)) :=
     genericResidueField_formallySmooth A.hom
@@ -939,7 +939,7 @@ private theorem finSepDegree_genericResidueFieldEnd_le_of_zero_differential
   exact functionField_separableDegree_le_of_pBasis p (abelianVarietyDimension A)
     (Nat.Prime.pos Fact.out) x hx (genericResidueFieldEnd A f) hzero hdegree
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 private theorem rank_stalk_of_isFiniteLocallyFreeOfRank (X : Scheme.{u}) (F : X.Modules) (r : ℕ)
     [hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (x : X) :
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
@@ -980,7 +980,7 @@ private theorem rank_stalk_of_isFiniteLocallyFreeOfRank (X : Scheme.{u}) (F : X.
   rw [he]
   simp
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 private theorem preimage_genericPoint_of_locallyQuasiFinite
     {X Y : Scheme.{u}} [IrreducibleSpace X]
     (f : X ⟶ Y) [LocallyQuasiFinite f] :
@@ -996,7 +996,7 @@ private theorem preimage_genericPoint_of_locallyQuasiFinite
   · rintro rfl
     rfl
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 private noncomputable def unitStalkLinearEquiv {X : TopCat.{u}}
     (R : TopCat.Presheaf CommRingCat.{u} X) (x : X) :
     (ToType (TopCat.Presheaf.stalk (PresheafOfModules.unit
@@ -1123,14 +1123,14 @@ private theorem residueDegree_eq_of_isFiniteLocallyFreeOfRank
       congrArg Cardinal.toNat (rank_stalkMap_of_isFiniteLocallyFreeOfRank f r x hfiber))
 
 private theorem residueDegree_genericPoint_eq_of_isFiniteLocallyFreeOfRank
-    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ Y) [IsDominant f] [IsFinite f] (r : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f r] :
     f.residueDegree (genericPoint X) = r := by
   apply residueDegree_eq_of_isFiniteLocallyFreeOfRank f r (genericPoint X)
     (preimage_genericPoint_of_locallyQuasiFinite f)
   · exact Field.toIsField _
-  · rw [map_genericPoint_of_isDominant f]
+  · rw [AlgebraicGeometry.map_genericPoint_of_isDominant f]
     exact Field.toIsField _
 
 
@@ -1147,11 +1147,11 @@ private theorem genericResidueFieldEnd_residueFieldCongr
       ((Scheme.ΓSpecIso (.of k)).inv ≫ A.hom.appTop ≫
         A.left.Γevaluation (genericPoint A.left)).hom.toAlgebra
     genericResidueFieldEnd A f
-        ((A.left.residueFieldCongr (map_genericPoint_of_isDominant f.left)).hom a) =
+        ((A.left.residueFieldCongr (AlgebraicGeometry.map_genericPoint_of_isDominant f.left)).hom a) =
       f.left.residueFieldMap (genericPoint A.left) a := by
   change f.left.residueFieldMap (genericPoint A.left)
-    ((A.left.residueFieldCongr (map_genericPoint_of_isDominant f.left).symm).hom
-      ((A.left.residueFieldCongr (map_genericPoint_of_isDominant f.left)).hom a)) = _
+    ((A.left.residueFieldCongr (AlgebraicGeometry.map_genericPoint_of_isDominant f.left).symm).hom
+      ((A.left.residueFieldCongr (AlgebraicGeometry.map_genericPoint_of_isDominant f.left)).hom a)) = _
   rw [residueFieldCongr_symm_hom_apply]
 
 private theorem finrank_genericResidueFieldEnd_eq_residueDegree
@@ -1167,7 +1167,7 @@ private theorem finrank_genericResidueFieldEnd_eq_residueDegree
     ((Scheme.ΓSpecIso (.of k)).inv ≫ A.hom.appTop ≫
       A.left.Γevaluation (genericPoint A.left)).hom.toAlgebra
   let φ := genericResidueFieldEnd A f
-  let h := map_genericPoint_of_isDominant f.left
+  let h := AlgebraicGeometry.map_genericPoint_of_isDominant f.left
   let e₀ := A.left.residueFieldCongr h
   let e₁ : A.left.residueField (f.left (genericPoint A.left)) ≃+*
       A.left.residueField (genericPoint A.left) :=
@@ -1235,7 +1235,7 @@ private theorem enatCard_le_of_surjective {α β : Type u} {f : α → β}
 private theorem enatCard_connectedComponents_eq (X : Type u) [TopologicalSpace X]
     [TotallyDisconnectedSpace X] : ENat.card (_root_.ConnectedComponents X) = ENat.card X := by
   apply ENat.card_congr
-  exact (Equiv.ofBijective (ConnectedComponents.mk : X → ConnectedComponents X)
+  exact (Equiv.ofBijective (ConnectedComponents.mk : X → _root_.ConnectedComponents X)
     ⟨fun x y h => by simpa using ConnectedComponents.coe_eq_coe'.mp h,
       ConnectedComponents.surjective_coe⟩).symm
 
@@ -1248,14 +1248,14 @@ private theorem enatCard_fiber_le_numGeometricConnectedComponents
   have : Surjective g := ⟨fun y => ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
   have : IsFinite (f.fiberToSpecResidueField y) := by
     exact inferInstanceAs (IsFinite (pullback.snd f (Y.fromSpecResidueField y)))
-  have : IsLocallyArtinian (pullback (f.fiberToSpecResidueField y) g) :=
+  have : IsLocallyArtinian (Limits.pullback (f.fiberToSpecResidueField y) g) :=
     IsLocallyArtinian.of_locallyQuasiFinite (pullback.snd (f.fiberToSpecResidueField y) g)
   change ENat.card (f.fiber y) ≤
-    ENat.card (_root_.ConnectedComponents (pullback (f.fiberToSpecResidueField y) g : Scheme.{u}))
+    ENat.card (_root_.ConnectedComponents (Limits.pullback (f.fiberToSpecResidueField y) g : Scheme.{u}))
   rw [enatCard_connectedComponents_eq]
   exact enatCard_le_of_surjective (pullback.fst (f.fiberToSpecResidueField y) g).surjective
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 private theorem lowerSemicontinuous_le_genericPoint
     {X : Type u} [TopologicalSpace X] [IrreducibleSpace X] [QuasiSober X]
     {β : Type v} [LinearOrder β] {f : X → β}
@@ -1280,17 +1280,17 @@ private theorem enatCard_pullback_le_numGeometricConnectedComponents_genericPoin
     {X Y : Scheme.{u}} [IrreducibleSpace Y]
     (f : X ⟶ Y) [IsFinite f] [Flat f] [LocallyOfFinitePresentation f]
     {k : Type u} [Field k] (g : Spec (.of k) ⟶ Y) :
-    ENat.card (pullback f g : Scheme.{u}) ≤
+    ENat.card (Limits.pullback f g : Scheme.{u}) ≤
       AlgebraicGeometry.numGeometricConnectedComponents f (genericPoint Y) := by
   let r := pullback.snd f g
   let y := IsLocalRing.closedPoint k
-  let e : {x : (pullback f g : Scheme.{u}) // r x = y} ≃
-      (pullback f g : Scheme.{u}) := {
+  let e : {x : (Limits.pullback f g : Scheme.{u}) // r x = y} ≃
+      (Limits.pullback f g : Scheme.{u}) := {
     toFun := Subtype.val
     invFun := fun x => ⟨x, Subsingleton.elim _ _⟩
     left_inv := fun _ => rfl
     right_inv := fun _ => rfl }
-  have he : ENat.card (pullback f g : Scheme.{u}) = ENat.card (r.fiber y) :=
+  have he : ENat.card (Limits.pullback f g : Scheme.{u}) = ENat.card (r.fiber y) :=
     ENat.card_congr ((r.fiberHomeo y).toEquiv.trans e).symm
   have hbase := congrFun
     (AlgebraicGeometry.numGeometricConnectedComponents_eq_of_isPullback
@@ -1303,7 +1303,7 @@ private theorem enatCard_pullback_le_numGeometricConnectedComponents_genericPoin
 
 private noncomputable def pullbackPointEquiv
     {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) :
-    {a : Y ⟶ pullback f g // a ≫ pullback.snd f g = 𝟙 Y} ≃
+    {a : Y ⟶ Limits.pullback f g // a ≫ pullback.snd f g = 𝟙 Y} ≃
       {a : Y ⟶ X // a ≫ f = g} where
   toFun a := ⟨a.val ≫ pullback.fst f g, by
     rw [Category.assoc, pullback.condition, ← Category.assoc, a.property, Category.id_comp]⟩
@@ -1342,7 +1342,7 @@ private noncomputable def specPointEquivAlgHom
 private theorem enatCard_pullback_spec_eq_finSepDegree
     (K L M : Type u) [Field K] [Field L] [Field M] [Algebra K L] [Algebra K M]
     [Module.Finite K L] [IsAlgClosed M] :
-    ENat.card (pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))
+    ENat.card (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))
       (Spec.map (CommRingCat.ofHom (algebraMap K M))) : Scheme.{u}) =
         (Field.finSepDegree K L : ℕ∞) := by
   let f := Spec.map (CommRingCat.ofHom (algebraMap K L))
@@ -1353,7 +1353,7 @@ private theorem enatCard_pullback_spec_eq_finSepDegree
   let B := Over.mk (pullback.snd f g)
   have : IsFinite B.hom := inferInstanceAs (IsFinite (pullback.snd f g))
   let e₀ : (MonoidalCategory.tensorUnit (Over (Spec (.of M))) ⟶ B) ≃
-      {a : Spec (.of M) ⟶ pullback f g // a ≫ pullback.snd f g = 𝟙 _} := {
+      {a : Spec (.of M) ⟶ Limits.pullback f g // a ≫ pullback.snd f g = 𝟙 _} := {
     toFun a := ⟨a.left, a.w⟩
     invFun a := Over.homMk a.val a.property
     left_inv a := by ext; rfl
@@ -1406,10 +1406,10 @@ private theorem numGeometricConnectedComponents_le_finSepDegree
     (P := @AlgebraicGeometry.Surjective.{u}) ‹Surjective (f.asFiberHom x)›
     (inferInstance : Surjective (𝟙 _))
     (f.asFiberHom_fiberToSpecResidueField x).symm (by simp)
-  have : IsLocallyArtinian (pullback r g) :=
+  have : IsLocallyArtinian (Limits.pullback r g) :=
     IsLocallyArtinian.of_locallyQuasiFinite (pullback.snd r g)
   rw [← AlgebraicGeometry.enatCard_connectedComponents_fiberBaseChange f (f x) M]
-  change ENat.card (_root_.ConnectedComponents (pullback r g : Scheme.{u})) ≤ _
+  change ENat.card (_root_.ConnectedComponents (Limits.pullback r g : Scheme.{u})) ≤ _
   rw [enatCard_connectedComponents_eq]
   exact (enatCard_le_of_surjective t.surjective).trans_eq
     (enatCard_pullback_spec_eq_finSepDegree K L M)
@@ -1464,7 +1464,7 @@ private theorem finSepDegree_genericResidueFieldEnd_eq
     ((Scheme.ΓSpecIso (.of k)).inv ≫ A.hom.appTop ≫
       A.left.Γevaluation (genericPoint A.left)).hom.toAlgebra
   let φ := genericResidueFieldEnd A f
-  let h := map_genericPoint_of_isDominant f.left
+  let h := AlgebraicGeometry.map_genericPoint_of_isDominant f.left
   let e₀ := A.left.residueFieldCongr h
   let e₁ : A.left.residueField (f.left (genericPoint A.left)) ≃+*
       A.left.residueField (genericPoint A.left) :=
@@ -1485,7 +1485,7 @@ private theorem finSepDegree_genericResidueFieldEnd_eq
   exact (finSepDegree_eq_of_baseRingEquiv e he).symm
 
 private theorem numGeometricConnectedComponents_genericPoint_le_finSepDegree
-    {k : Type u} [Field k] (A : Over (Spec (.of k))) [IsIntegral A.left]
+    {k : Type u} [Field k] (A : Over (Spec (.of k))) [AlgebraicGeometry.IsIntegral A.left]
     (f : A ⟶ A) [IsDominant f.left] [IsFinite f.left]
     (r : ℕ) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f.left r] (hr : 0 < r) :
     letI : Algebra k (A.left.residueField (genericPoint A.left)) :=
@@ -1508,7 +1508,7 @@ private theorem numGeometricConnectedComponents_genericPoint_le_finSepDegree
   let := (f.left.residueFieldMap (genericPoint A.left)).hom.toAlgebra
   dsimp only at hb
   rw [← finSepDegree_genericResidueFieldEnd_eq A f hfin] at hb
-  simpa only [map_genericPoint_of_isDominant] using hb
+  simpa only [AlgebraicGeometry.map_genericPoint_of_isDominant] using hb
 
 private theorem numGeometricConnectedComponents_multiplication_by_char_le_of_zero_differential
     {k : Type u} [Field k]
@@ -1549,7 +1549,7 @@ theorem cardinalMk_fiber_multiplication_by_char_le_of_hasTheoremOfTheCube
     [AlgebraicGeometry.IsAbelianVariety k A]
     (hcube : HasTheoremOfTheCube A) (p : ℕ) [CharP k p] (hp : 0 < p) :
     Cardinal.mk
-      (pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ (p : ℤ)).left) : Scheme.{u}) ≤
+      (Limits.pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ (p : ℤ)).left) : Scheme.{u}) ≤
       p ^ abelianVarietyDimension A := by
   have := multiplication_by_characteristic_isFiniteLocallyFreeOfRank A hcube p hp
   obtain ⟨hfin, hflat, hfp⟩ := isFinite_flat_of_isFiniteLocallyFreeOfRank
@@ -1577,7 +1577,7 @@ theorem cardinalMk_fiber_multiplication_by_char_le {k : Type u} [Field k]
     (A : Over (Spec (.of k))) [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] (p : ℕ)
     [CharP k p] (hp : 0 < p) :
     Cardinal.mk
-      (pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ (p : ℤ)).left) : Scheme.{u}) ≤
+      (Limits.pullback (η[A]).left (((𝟙 A : A ⟶ A) ^ (p : ℤ)).left) : Scheme.{u}) ≤
       p ^ abelianVarietyDimension A :=
   cardinalMk_fiber_multiplication_by_char_le_of_hasTheoremOfTheCube A (hasTheoremOfTheCube k A)
     p hp

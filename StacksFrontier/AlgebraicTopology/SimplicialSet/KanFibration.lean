@@ -60,9 +60,10 @@ problem to the case `Y = 0`, where it is the statement that a simplicial group i
 * [Stacks, Tag 08P0](https://stacks.math.columbia.edu/tag/08P0)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory HomotopicalAlgebra Limits MorphismProperty SSet
+open _root_.CategoryTheory HomotopicalAlgebra Limits MorphismProperty _root_.SSet
   SSet.modelCategoryQuillen Simplicial
 
 universe w u
@@ -112,6 +113,7 @@ public instance isStableUnderProductsOfShape_fibrations (J : Type w) :
 end SSet.modelCategoryQuillen
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-! ### The Yoneda correspondence, with values in the simplicial object -/
 
@@ -500,9 +502,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory Limits HomotopicalAlgebra SSet.modelCategoryQuillen
+open CategoryTheory _root_.CategoryTheory Limits HomotopicalAlgebra SSet.modelCategoryQuillen _root_.SSet.modelCategoryQuillen
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- **Stacks 08NX**.
 Let `F : ℕᵒᵖ ⥤ SSet` be a tower `⋯ → U² → U¹ → U⁰` of simplicial sets each of whose transition
@@ -513,10 +516,11 @@ morphisms `Uᵗ⁺¹ ⟶ Uᵗ` is a Kan fibration. Then the canonical projection
 theorem fibration_limit_π_zero (F : ℕᵒᵖ ⥤ SSet)
     (hF : ∀ t : ℕ, Fibration (F.map (homOfLE (Nat.le_succ t)).op)) :
     Fibration (limit.π F (Opposite.op 0)) :=
-  (fibration_iff _).2 (J.rlp_limit_π_zero F fun t ↦ (fibration_iff _).1 (hF t))
+  (_root_.SSet.modelCategoryQuillen.fibration_iff _).2 ((MorphismProperty.rlp_limit_π_zero J F) fun t ↦ (_root_.SSet.modelCategoryQuillen.fibration_iff _).1 (hF t))
 
 end SSet
 
 end
 
 end
+end Stacks

@@ -34,7 +34,7 @@ namespace Stacks.SheafOfModules.InternalHom
 
 /-- The structure map `ψ` of the equivalence, localized at `W`: the whiskering of `ψ` along the
 slice projection, for `X` a `RingedSite.{u, v, w}` and `Y` a `RingedSite.{u', v', w}`. -/
-def siteEquivPsiOverHet {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+def siteEquivPsiOverHet {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
     (eqv : Y.C ≌ X.C) [eqv.functor.IsContinuous Y.J X.J] [eqv.inverse.IsContinuous X.J Y.J]
     (ψ : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
       (eqv.inverse.sheafPushforwardContinuous RingCat.{w} X.J Y.J).obj
@@ -46,7 +46,7 @@ def siteEquivPsiOverHet {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
           ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O).over W) :=
   ⟨Functor.whiskerLeft (Over.forget (eqv.functor.obj W)).op ψ.hom⟩
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}} (eqv : Y.C ≌ X.C)
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}} (eqv : Y.C ≌ X.C)
   [eqv.functor.IsContinuous Y.J X.J] [eqv.inverse.IsContinuous X.J Y.J]
   (φ : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
     (eqv.functor.sheafPushforwardContinuous RingCat.{w} Y.J X.J).obj
@@ -86,7 +86,7 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.SheafOfModules.InternalHom
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}} (eqv : Y.C ≌ X.C)
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}} (eqv : Y.C ≌ X.C)
   [eqv.functor.IsContinuous Y.J X.J] [eqv.inverse.IsContinuous X.J Y.J]
   (φ : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
     (eqv.functor.sheafPushforwardContinuous RingCat.{w} Y.J X.J).obj

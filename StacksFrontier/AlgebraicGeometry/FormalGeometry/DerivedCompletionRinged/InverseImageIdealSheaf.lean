@@ -98,10 +98,11 @@ proved here.
 * [Stacks Project, Tag 0A0I](https://stacks.math.columbia.edu/tag/0A0I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -237,9 +238,9 @@ theorem inverseImageIdealSheaf_le (hQ : PushforwardIdealCompatible f I Q) :
     fun W x => hQ W.unop x.val x.property
   let φ : I.toSheafOfModules ⟶ (SheafOfModules.pushforward.{u}
       f.toRingedToposSiteHom.fSharpRing).obj Q.toSheafOfModules :=
-    ⟨(pushforwardPresheafSubmodule f Q).factorThru g.val hmem⟩
+    ⟨(PresheafOfModules.Submodule.factorThru (pushforwardPresheafSubmodule f Q) g.val hmem)⟩
   have hfac : φ ≫ (SheafOfModules.pushforward.{u} f.toRingedToposSiteHom.fSharpRing).map Q.ι = g :=
-    SheafOfModules.hom_ext ((pushforwardPresheafSubmodule f Q).factorThru_ι _ hmem)
+    SheafOfModules.hom_ext ((PresheafOfModules.Submodule.factorThru_ι (pushforwardPresheafSubmodule f Q) _ hmem))
   refine (Stacks.SheafOfModules.ImageSubsheaf.exists_factorThru_iff_imageSubmodule_le
     (inverseImageIdealMap f I)).mp ⟨((SheafOfModules.pullbackPushforwardAdjunction.{u}
       f.toRingedToposSiteHom.fSharpRing).homEquiv _ _).symm φ, ?_⟩
@@ -309,3 +310,4 @@ end FiniteType
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -21,9 +21,10 @@ On an integral locally Noetherian scheme, if `𝒢` is a reflexive coherent modu
 * [Stacks Project, Tag 0AY4](https://stacks.math.columbia.edu/tag/0AY4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.InternalHom
@@ -32,27 +33,28 @@ open Stacks.SheafOfModules.SheafHomStalk
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an integral locally Noetherian scheme, the internal Hom `SheafHom(ℱ, 𝒢)` of coherent modules
 is reflexive as soon as `𝒢` is. -/
 @[stacks 0AY4]
-theorem sheafHom_isReflexive (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
-    (F G : X.Modules) [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+theorem sheafHom_isReflexive (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F G : X.Modules) [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (hG : IsReflexive G) :
     IsReflexive (sheafInternalHom (spaceRingedSite X.sheaf) F G) := by
   let H : X.Modules := sheafInternalHom (spaceRingedSite X.sheaf) F G
-  let finitePresentation : F.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent F
-  let : G.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent G
-  let : _root_.SheafOfModules.IsCoherent (dualSheaf G) := isCoherent_dualSheaf G
-  let : (dualSheaf G).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
-  let : _root_.SheafOfModules.IsCoherent H :=
+  let finitePresentation : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
+  let : G.IsFinitePresentation := isFinitePresentation_of_isCoherent G
+  let : Root.SheafOfModules.IsCoherent (dualSheaf G) := isCoherent_dualSheaf G
+  let : (dualSheaf G).IsFinitePresentation := isFinitePresentation_of_isCoherent _
+  let : Root.SheafOfModules.IsCoherent H :=
     @isCoherent_sheafInternalHom'.{u} X inferInstance X.sheaf F G finitePresentation
-      (inferInstance : _root_.SheafOfModules.IsCoherent G)
-  let : H.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent H
-  let : _root_.SheafOfModules.IsCoherent (dualSheaf H) := isCoherent_dualSheaf H
-  let : (dualSheaf H).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
-  let : F.IsFiniteType := _root_.IsCoherent.toIsFiniteType F
-  let : G.IsFiniteType := _root_.IsCoherent.toIsFiniteType G
+      (inferInstance : Root.SheafOfModules.IsCoherent G)
+  let : H.IsFinitePresentation := isFinitePresentation_of_isCoherent H
+  let : Root.SheafOfModules.IsCoherent (dualSheaf H) := isCoherent_dualSheaf H
+  let : (dualSheaf H).IsFinitePresentation := isFinitePresentation_of_isCoherent _
+  let : F.IsFiniteType := IsCoherent.toIsFiniteType F
+  let : G.IsFiniteType := IsCoherent.toIsFiniteType G
   refine isReflexive_of_forall_isReflexive_stalk H fun x => ?_
   let : Module.Finite ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x) :=
     Stacks.StalkFiniteType.finite_stalk F x
@@ -72,3 +74,4 @@ theorem sheafHom_isReflexive (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetheria
 end AlgebraicGeometry
 
 end
+end Stacks

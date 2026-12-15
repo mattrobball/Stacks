@@ -87,11 +87,11 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
-open AlgebraicGeometry.FormalSpace.DependentProduct
+open _root_.Stacks.AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cartesian squares, read on sections -/
 
@@ -99,7 +99,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section BaseChange
 
-variable {B S hS} {X X' I I' W W' : FppfSheaf B S hS}
+variable {B S hS} {X X' I I' W W' : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS}
   {i : I ⟶ X} {i' : I' ⟶ X'} {f : X' ⟶ X} {g : I' ⟶ I}
   {p : W ⟶ I} {p' : W' ⟶ I'} (q : W' ⟶ W)
 
@@ -113,7 +113,7 @@ variable (hIex : IsSectionwisePullback B S hS i' g f i)
 
 section Point
 
-variable {Wt : FppfSheaf B S hS} {pt : Wt ⟶ I} {σ : X' ⟶ liftAlong B S hS i pt}
+variable {Wt : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} {pt : Wt ⟶ I} {σ : X' ⟶ liftAlong B S hS i pt}
   (hσ : σ ≫ liftAlongBase B S hS i pt = f) (hcomm : i' ≫ f = g ≫ i)
 
 end Point
@@ -122,19 +122,19 @@ end Point
 
 section Cone
 
-variable {Wt : FppfSheaf B S hS} {pt : Wt ⟶ I} {k : W ⟶ Wt} (hk : k ≫ pt = p)
+variable {Wt : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} {pt : Wt ⟶ I} {k : W ⟶ Wt} (hk : k ≫ pt = p)
   {σ : X' ⟶ liftAlong B S hS i pt} (hσ : σ ≫ liftAlongBase B S hS i pt = f)
   (hcomm : i' ≫ f = g ≫ i)
   (hWex : IsSectionwisePullback B S hS q p' k (bcPointSection hσ hcomm))
   (hcommW : q ≫ k = p' ≫ bcPointSection hσ hcomm)
-  {Z : FppfSheaf B S hS} (α : Z ⟶ liftAlong B S hS i p) (β : Z ⟶ X')
+  {Z : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} (α : Z ⟶ liftAlong B S hS i p) (β : Z ⟶ X')
   (hαβ : α ≫ liftAlongMap B S hS i k hk = β ≫ σ)
 
 end Cone
 
 section Square
 
-variable {Wt : FppfSheaf B S hS} {pt : Wt ⟶ I} {k : W ⟶ Wt} (hk : k ≫ pt = p)
+variable {Wt : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} {pt : Wt ⟶ I} {k : W ⟶ Wt} (hk : k ≫ pt = p)
   {σ : X' ⟶ liftAlong B S hS i pt} (hσ : σ ≫ liftAlongBase B S hS i pt = f)
   (hcomm : i' ≫ f = g ≫ i)
   (hWex : IsSectionwisePullback B S hS q p' k (bcPointSection hσ hcomm))

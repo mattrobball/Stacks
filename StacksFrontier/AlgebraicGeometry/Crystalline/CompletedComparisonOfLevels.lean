@@ -70,6 +70,7 @@ changes is the price of passing from the levels to the limit.
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -382,3 +383,4 @@ end Crystalline
 end
 
 end
+end Stacks

@@ -69,9 +69,10 @@ not obtained from one.
 * [Stacks Project, Tag 05V4](https://stacks.math.columbia.edu/tag/05V4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.UnboundedLeftDerivedFunctor
 open Stacks.SheafOfModules.ComplexLifting (IsExtensionOfScalars extensionOfScalarsUnit
   extensionOfScalarsUnit_isExtension)
@@ -428,3 +429,4 @@ end Canonical
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -158,8 +158,8 @@ variable {C : Type u} [Category.{v} C] {J J' : GrothendieckTopology C}
 /-- `ε_*`: a sheaf of modules for the finer topology, read as a sheaf of modules for the coarser
 one.  Neither the underlying presheaf of modules nor the morphisms change. -/
 abbrev pushforward :
-    _root_.SheafOfModules.{m} R ⥤ _root_.SheafOfModules.{m} (R.ofLE h) :=
-  _root_.SheafOfModules.ofLE.{u, v, r, m} h R
+    _root_.SheafOfModules.{m} R ⥤ _root_.SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)) :=
+  SheafOfModules.ofLE.{u, v, r, m} h R
 
 /-- `ε_*` is additive, since it changes neither the presheaves nor the morphisms. -/
 instance additive_pushforward : (pushforward.{u, v, r, m} h R).Additive where
@@ -171,26 +171,26 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrp
 
 /-- `ε^*`: sheafification for the finer topology, the left adjoint of `ε_*`. -/
 noncomputable abbrev pullback :
-    _root_.SheafOfModules.{m} (R.ofLE h) ⥤ _root_.SheafOfModules.{m} R :=
-  _root_.SheafOfModules.sheafifyOfLE.{u, v, r, m} h R
+    _root_.SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)) ⥤ _root_.SheafOfModules.{m} R :=
+  SheafOfModules.sheafifyOfLE.{u, v, r, m} h R
 
 /-- The adjunction `ε^* ⊣ ε_*`. -/
 noncomputable abbrev adjunction :
     pullback.{u, v, r, m} h R ⊣ pushforward.{u, v, r, m} h R :=
-  _root_.SheafOfModules.sheafifyOfLEAdjunction.{u, v, r, m} h R
+  SheafOfModules.sheafifyOfLEAdjunction.{u, v, r, m} h R
 
 /-- Reading a sheaf of modules for the coarser topology as a presheaf of modules preserves
 finite limits, because limits of sheaves of modules are computed on the underlying presheaves
 of modules. -/
 instance preservesFiniteLimits_forgetOfLE :
-    PreservesFiniteLimits (_root_.SheafOfModules.forgetOfLE.{u, v, r, m} h R) :=
-  inferInstanceAs (PreservesFiniteLimits (_root_.SheafOfModules.forget.{m} (R.ofLE h)))
+    PreservesFiniteLimits (SheafOfModules.forgetOfLE.{u, v, r, m} h R) :=
+  inferInstanceAs (PreservesFiniteLimits (_root_.SheafOfModules.forget.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h))))
 
 /-- `ε^*` preserves finite limits, being forgetting to presheaves of modules followed by
 sheafification for the finer topology. -/
 instance preservesFiniteLimits_pullback :
     PreservesFiniteLimits (pullback.{u, v, r, m} h R) :=
-  comp_preservesFiniteLimits (_root_.SheafOfModules.forgetOfLE.{u, v, r, m} h R)
+  comp_preservesFiniteLimits (SheafOfModules.forgetOfLE.{u, v, r, m} h R)
     (PresheafOfModules.sheafification.{m} (𝟙 R.obj))
 
 /-- `ε^*` preserves finite colimits, being a left adjoint. -/
@@ -210,7 +210,7 @@ variable (A : ObjectProperty (_root_.SheafOfModules.{m} R))
 
 /-- The class `A'` of the source: the image of a class `A` of sheaves of modules for the finer
 topology under `ε_*`, as a class of sheaves of modules for the coarser topology. -/
-def imageOfLE : ObjectProperty (_root_.SheafOfModules.{m} (R.ofLE h)) :=
+def imageOfLE : ObjectProperty (_root_.SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h))) :=
   fun N => ∃ M : _root_.SheafOfModules.{m} R, A M ∧
     Nonempty ((pushforward.{u, v, r, m} h R).obj M ≅ N)
 
@@ -233,16 +233,16 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrp
 /-- `ε^*` carries `A'` into `A`: an object of `A'` is isomorphic to `ε_*M` for some `M` of `A`,
 and `ε^*ε_*M` is `M`. -/
 theorem prop_pullback_obj (hA : A.IsClosedUnderIsomorphisms)
-    {N : _root_.SheafOfModules.{m} (R.ofLE h)} (hN : imageOfLE.{u, v, r, m} h R A N) :
+    {N : _root_.SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h))} (hN : imageOfLE.{u, v, r, m} h R A N) :
     A ((pullback.{u, v, r, m} h R).obj N) := by
   obtain ⟨M, hM, ⟨e⟩⟩ := hN
-  exact hA.of_iso ((_root_.SheafOfModules.sheafifyOfLEObjOfLEIso.{u, v, r, m} h R M).symm ≪≫
+  exact hA.of_iso ((SheafOfModules.sheafifyOfLEObjOfLEIso.{u, v, r, m} h R M).symm ≪≫
     (pullback.{u, v, r, m} h R).mapIso e) hM
 
 /-- The comparison `N ⟶ ε_*ε^*N` is invertible for `N` in `A'`, since `N` lies in the essential
 image of the fully faithful functor `ε_*`. -/
 theorem isIso_unit_app_of_imageOfLE
-    {N : _root_.SheafOfModules.{m} (R.ofLE h)} (hN : imageOfLE.{u, v, r, m} h R A N) :
+    {N : _root_.SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h))} (hN : imageOfLE.{u, v, r, m} h R A N) :
     IsIso ((adjunction.{u, v, r, m} h R).unit.app N) := by
   obtain ⟨M, -, ⟨e⟩⟩ := hN
   exact (Adjunction.isIso_unit_app_iff_mem_essImage _).mpr ⟨M, ⟨e⟩⟩
@@ -382,9 +382,9 @@ theorem isWeakSerreClass_imageOfLE [HasSheafify J' AddCommGrpCat.{m}]
         IsZero (Stacks.Cohomology.moduleCohomology R U p F)) →
       ∀ S : ShortComplex (_root_.SheafOfModules.{m} R), S.Exact →
         A S.X₁ → A S.X₂ → A S.X₃ → (S.map (pushforward.{u, v, r, m} h R)).Exact) :
-    (imageOfLE.{u, v, r, m} h R A).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (imageOfLE.{u, v, r, m} h R A)) := by
   have hA' := isWeakSerre_imageOfLE h R A hA B hB hvan hdev
-  refine (ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2 ⟨hA'.nonempty, ?_⟩
+  refine (CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2 ⟨hA'.nonempty, ?_⟩
   intro S hS h₀ h₁ h₃ h₄
   exact hA'.mem_of_exact5
     { obj₀ := S.obj' 0, obj₁ := S.obj' 1, obj₂ := S.obj' 2, obj₃ := S.obj' 3, obj₄ := S.obj' 4

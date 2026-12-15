@@ -133,9 +133,9 @@ def rightDerivedPushforwardPullbackIso {X₁ X₂ Y : Scheme.{u}} (α : X₁ ≅
 comparison of the two indexings. -/
 def rightDerivedPlusPushforwardPullbackIso {X₁ X₂ Y : Scheme.{u}} (α : X₁ ≅ X₂) (f₂ : X₂ ⟶ Y)
     (n : ℕ) (M : X₂.Modules) :
-    ((Scheme.Modules.pushforward (α.hom ≫ f₂)).rightDerivedPlus (n : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (α.hom ≫ f₂)) (n : ℤ))).obj
         ((Scheme.Modules.pullback α.hom).obj M) ≅
-      ((Scheme.Modules.pushforward f₂).rightDerivedPlus (n : ℤ)).obj M :=
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f₂) (n : ℤ))).obj M :=
   ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward (α.hom ≫ f₂)) n).app
       ((Scheme.Modules.pullback α.hom).obj M)).symm ≪≫
     rightDerivedPushforwardPullbackIso α f₂ n M ≪≫
@@ -207,15 +207,15 @@ affine. -/
 def restrictRightDerivedPlusTopIsoDualBaseDegreeSheaf (m : ℕ) (S : Scheme.{u}) (d : ℤ)
     {V : S.Opens} (hV : IsAffineOpen V) :
     (Scheme.Modules.restrictFunctor V.ι).obj
-        (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-          ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) S d)) ≅
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+          ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) S d)) ≅
       dualSheaf (baseDegreeSheaf (m + 1) V.toScheme (-((m + 1 : ℕ) : ℤ) - 1 - d)) := by
   have : IsAffine V.toScheme := hV
   refine (rightDerivedPlusRestrictObjIso (projectiveSpaceOver (m + 1) S ↘ S) V (m + 1)
       (twistOver (m + 1) S d)).symm ≪≫ ?_
-  refine ((Scheme.Modules.pushforward
-      ((projectiveSpaceOver (m + 1) S ↘ S) ∣_ V)).rightDerivedPlus
-      ((m + 1 : ℕ) : ℤ)).mapIso (restrictTwistIsoPullback (m + 1) V d) ≪≫ ?_
+  refine ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+      ((projectiveSpaceOver (m + 1) S ↘ S) ∣_ V))
+      ((m + 1 : ℕ) : ℤ))).mapIso (restrictTwistIsoPullback (m + 1) V d) ≪≫ ?_
   refine ?_ ≪≫ rightDerivedPlusTopIsoDualBaseDegreeSheaf_of_isAffine m V.toScheme d
   rw [← preimageProjectiveSpaceIso_hom_comp_structureMorphism (m + 1) V]
   exact rightDerivedPlusPushforwardPullbackIso (preimageProjectiveSpaceIso (m + 1) V)

@@ -59,7 +59,7 @@ theorem isZero_rightDerived_unit_of_isAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y)
     IsZero (((Scheme.Modules.pushforward f).rightDerived n).obj
       (SheafOfModules.unit X.ringCatSheaf)) :=
   have : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
-    inferInstanceAs (Scheme.unitModule X).IsQuasicoherent
+    inferInstanceAs (AlgebraicGeometry.Scheme.unitModule X).IsQuasicoherent
   Stacks.AffineHigherDirectImage.isZero_rightDerived_pushforward f _ n hn
 
 /-- **Higher direct images vanish above the fibre dimension**, in Mathlib's `ℕ`-indexing: for `f`
@@ -70,7 +70,7 @@ theorem isZero_rightDerived_unit_of_fiber_dim_le_one {X Y : Scheme.{u}} (f : X �
     IsZero (((Scheme.Modules.pushforward f).rightDerived n).obj
       (SheafOfModules.unit X.ringCatSheaf)) := by
   have : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
-    inferInstanceAs (Scheme.unitModule X).IsQuasicoherent
+    inferInstanceAs (AlgebraicGeometry.Scheme.unitModule X).IsQuasicoherent
   let := HasDerivedCategory.standard X.Modules
   let := HasDerivedCategory.standard Y.Modules
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n _).2
@@ -158,7 +158,7 @@ theorem isZero_firstCohomologyStructureSheaf_fiber
     (hc₀ : Stacks.Curves.StableModel.IsStableContraction S.specialFiberToSpec g₀ c₀)
     {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of S.R)) (c : S.X ⟶ Y)
     (hc : c ≫ pY = S.X_to_R) [IsProper c]
-    (h : Y₀ ⟶ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
+    (h : Y₀ ⟶ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
     (hh : c₀ ≫ h = S.specialFiberMap pY c hc)
     (hgen : IsIso (S.genericFiberMap pY c hc)) (y : Y) :
     IsZero (firstCohomologyStructureSheaf (c.fiber y)) := by

@@ -18,9 +18,10 @@ base change `N ⊗^𝐋_R R₀`; in particular the two have the same vanishing c
 * `StacksDraft.isZero_homology_extendScalars_restrictScalars_ringEquiv`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -35,7 +36,7 @@ theorem isZero_homology_of_isZero_homology_restrictScalars {R S : Type u} [CommR
       ((ModuleCat.restrictScalars f).mapDerivedCategory.obj N))) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj N) := by
   have h' := IsZero.of_iso h
-    (((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso i).app N).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) i)).app N).symm
   rw [IsZero.iff_id_eq_zero] at h' ⊢
   exact (ModuleCat.restrictScalars f).map_injective
     (((ModuleCat.restrictScalars f).map_id _).trans
@@ -48,7 +49,7 @@ theorem isZero_homology_restrictScalars {R S : Type u} [CommRing R] [CommRing S]
     IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((ModuleCat.restrictScalars f).mapDerivedCategory.obj N)) :=
   IsZero.of_iso (Functor.map_isZero (ModuleCat.restrictScalars f) h)
-    (((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso i).app N)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) i)).app N)
 
 /-- **Vanishing cohomology of a derived base change, along ring isomorphisms.** For
 `g ∘ e = e₀ ∘ π` with `e`, `e₀` isomorphisms, if `Hⁱ(N ⊗^𝐋_R R₀) = 0` then
@@ -91,3 +92,4 @@ theorem isZero_homology_extendScalars_restrictScalars_ringEquiv {A A₀ R R₀ :
 end StacksDraft
 
 end
+end Stacks

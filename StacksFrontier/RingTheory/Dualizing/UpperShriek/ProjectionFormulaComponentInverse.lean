@@ -41,11 +41,13 @@ No `@[stacks]` attribute is placed here: this is a computation of a morphism bel
 * [Stacks Project, Tag 0E9L](https://stacks.math.columbia.edu/tag/0E9L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe w w'
 
@@ -56,7 +58,7 @@ theorem inv_eq_of_hom_eq_comp_eight {C : Type w} [Category.{w'} C]
     (k : X₆ ≅ X₇) (m : X₇ ≅ X₈) (n : X₈ ≅ X₉)
     (h : e.hom = a.hom ≫ b.hom ≫ (c.hom ≫ d.hom ≫ g.hom ≫ k.hom ≫ m.hom) ≫ n.hom) :
     e.inv = n.inv ≫ m.inv ≫ k.inv ≫ g.inv ≫ d.inv ≫ c.inv ≫ b.inv ≫ a.inv :=
-  inv_ext (by simp [h])
+  CategoryTheory.Iso.inv_ext (by simp [h])
 
 end CategoryTheory.Iso
 
@@ -64,7 +66,7 @@ universe u v
 
 namespace Dualizing.ProjectionFormula
 
-open CochainComplex CochainComplex.DerivedTensor CochainComplex.KFlat.ScalarBaseChange
+open _root_.CochainComplex CochainComplex.DerivedTensor CochainComplex.KFlat.ScalarBaseChange
 open StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -91,17 +93,17 @@ theorem derivedProjNatIso_inv_app_Q (φ : A →+* B)
         (tensorRightDerived.{u, v} A (DerivedCategory.Q.obj P)).map
             ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app L) ≫
           (derivedTensor_comparison.{u, v} A
-              ((restrictScalarsLarge.{v, u, u} φ).obj L) P hP).hom ≫
+              ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L) P hP).hom ≫
             DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, v} φ P L).inv ≫
               (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.inv.app
-                  ((tensorRightLarge.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
+                  ((Stacks.CochainComplex.tensorRightLarge.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
                 (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
                     (derivedTensor_comparison.{u, v} B L
-                      ((extendScalarsLarge.{v, u, u} φ).obj P)
+                      ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)
                       (isKFlat_extendScalarsLarge.{u, v} φ P hP)).inv ≫
                   (leftAdjointIsoRestrictScalarsDerived.{u, v} φ iStar adj).inv.app
                       ((tensorRightDerived.{u, v} B
-                        (DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P))).obj
+                        (DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P))).obj
                         (DerivedCategory.Q.obj L)) ≫
                     iStar.map
                       (((Functor.curry.obj
@@ -111,7 +113,7 @@ theorem derivedProjNatIso_inv_app_Q (φ : A →+* B)
                           (E.comparison_isIso_of_kFlat P
                             ((isKFlat_iff_kFlat.{u, v} P).mp hP)))).inv.app
                         (DerivedCategory.Q.obj L)) :=
-  Iso.inv_eq_of_hom_eq_comp_eight
+  CategoryTheory.Iso.inv_eq_of_hom_eq_comp_eight
     ((derivedProjNatIso.{u, v} φ E iStar adj (DerivedCategory.Q.obj P)).app
       (DerivedCategory.Q.obj L))
     (iStar.mapIso
@@ -122,15 +124,15 @@ theorem derivedProjNatIso_inv_app_Q (φ : A →+* B)
         (DerivedCategory.Q.obj L)))
     ((leftAdjointIsoRestrictScalarsDerived.{u, v} φ iStar adj).app
       ((tensorRightDerived.{u, v} B
-        (DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P))).obj
+        (DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P))).obj
         (DerivedCategory.Q.obj L)))
     ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.mapIso
-      (derivedTensor_comparison.{u, v} B L ((extendScalarsLarge.{v, u, u} φ).obj P)
+      (derivedTensor_comparison.{u, v} B L ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)
         (isKFlat_extendScalarsLarge.{u, v} φ P hP)))
     ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.app
-      ((tensorRightLarge.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P)).obj L))
+      ((Stacks.CochainComplex.tensorRightLarge.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)).obj L))
     (DerivedCategory.Q.mapIso (baseChange_tensor_iso.{u, u, v} φ P L))
-    (derivedTensor_comparison.{u, v} A ((restrictScalarsLarge.{v, u, u} φ).obj L) P hP).symm
+    (derivedTensor_comparison.{u, v} A ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L) P hP).symm
     ((tensorRightDerived.{u, v} A (DerivedCategory.Q.obj P)).mapIso
       ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.app L).symm)
     ((tensorRightDerived.{u, v} A (DerivedCategory.Q.obj P)).mapIso
@@ -141,3 +143,4 @@ theorem derivedProjNatIso_inv_app_Q (φ : A →+* B)
 end Dualizing.ProjectionFormula
 
 end
+end Stacks

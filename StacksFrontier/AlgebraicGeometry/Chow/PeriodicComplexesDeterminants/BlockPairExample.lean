@@ -38,9 +38,11 @@ witnesses are constructed rather than assumed, and the formula is stated in the 
 
 noncomputable section
 
+namespace Stacks
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -188,3 +190,4 @@ theorem periodicDeterminant_crossPair {k : Type u} [Field k] (u₁ u₂ v₁ v�
   simp [div_neg]
 
 end AlgebraicGeometry
+end Stacks

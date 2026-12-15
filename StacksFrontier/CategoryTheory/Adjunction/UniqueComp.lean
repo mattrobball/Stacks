@@ -68,11 +68,13 @@ coherence of the comparisons of *right* adjoints, which is where such a coherenc
 available, since right adjoints are the ones given by an explicit construction.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₂ C₃ : Type*} [Category* C₀] [Category* C₁] [Category* C₂] [Category* C₃]
 
@@ -89,11 +91,11 @@ adjoint to `G₂₀`; so the two are compared both by uniqueness of a left adjoi
 `CategoryTheory.Adjunction.leftAdjointCompIso`.  The two comparisons agree. -/
 theorem leftAdjointUniq_ofNatIsoRight_comp (adj₀₁ : F₀₁ ⊣ G₁₀) (adj₁₂ : F₁₂ ⊣ G₂₁)
     (adj₀₂ : F₀₂ ⊣ G₂₀) (e : G₂₁ ⋙ G₁₀ ≅ G₂₀) :
-    leftAdjointUniq ((adj₀₁.comp adj₁₂).ofNatIsoRight e) adj₀₂ =
-      leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e := by
+    Adjunction.leftAdjointUniq ((adj₀₁.comp adj₁₂).ofNatIsoRight e) adj₀₂ =
+      Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e := by
   refine Iso.ext ((conjugateEquiv adj₀₂ (adj₀₁.comp adj₁₂)).injective ?_)
   rw [Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom]
-  simp [leftAdjointCompIso]
+  simp [Adjunction.leftAdjointCompIso]
 
 end
 
@@ -119,14 +121,14 @@ theorem leftAdjointUniq_ofNatIsoRight_comp_assoc
     (h : isoWhiskerLeft G₃₂ e₀₁₂ ≪≫ e₀₂₃ =
       (associator _ _ _).symm ≪≫ isoWhiskerRight e₁₂₃ _ ≪≫ e₀₁₃) :
     isoWhiskerLeft F₀₁
-          (leftAdjointUniq ((adj₁₂.comp adj₂₃).ofNatIsoRight e₁₂₃) adj₁₃) ≪≫
-        leftAdjointUniq ((adj₀₁.comp adj₁₃).ofNatIsoRight e₀₁₃) adj₀₃ =
+          (Adjunction.leftAdjointUniq ((adj₁₂.comp adj₂₃).ofNatIsoRight e₁₂₃) adj₁₃) ≪≫
+        Adjunction.leftAdjointUniq ((adj₀₁.comp adj₁₃).ofNatIsoRight e₀₁₃) adj₀₃ =
       (associator _ _ _).symm ≪≫
         isoWhiskerRight
-            (leftAdjointUniq ((adj₀₁.comp adj₁₂).ofNatIsoRight e₀₁₂) adj₀₂) F₂₃ ≪≫
-          leftAdjointUniq ((adj₀₂.comp adj₂₃).ofNatIsoRight e₀₂₃) adj₀₃ := by
+            (Adjunction.leftAdjointUniq ((adj₀₁.comp adj₁₂).ofNatIsoRight e₀₁₂) adj₀₂) F₂₃ ≪≫
+          Adjunction.leftAdjointUniq ((adj₀₂.comp adj₂₃).ofNatIsoRight e₀₂₃) adj₀₃ := by
   simp only [leftAdjointUniq_ofNatIsoRight_comp]
-  exact leftAdjointCompIso_assoc adj₀₁ adj₁₂ adj₂₃ adj₀₂ adj₁₃ adj₀₃ e₀₁₂ e₁₂₃ e₀₁₃ e₀₂₃ h
+  exact Adjunction.leftAdjointCompIso_assoc adj₀₁ adj₁₂ adj₂₃ adj₀₂ adj₁₃ adj₀₃ e₀₁₂ e₁₂₃ e₀₁₃ e₀₂₃ h
 
 end
 
@@ -138,10 +140,10 @@ theorem leftAdjointUniq_ofNatIsoRight_comp_id
     (adj₀₁ : F₀₁ ⊣ G₁₀) (adj₁₁' : F₁₁' ⊣ G₁'₁)
     (e₀₁₁' : G₁'₁ ⋙ G₁₀ ≅ G₁₀) (e₁'₁ : G₁'₁ ≅ 𝟭 _)
     (h : e₀₁₁' = isoWhiskerRight e₁'₁ G₁₀ ≪≫ leftUnitor G₁₀) :
-    leftAdjointUniq ((adj₀₁.comp adj₁₁').ofNatIsoRight e₀₁₁') adj₀₁ =
-      isoWhiskerLeft _ (leftAdjointIdIso adj₁₁' e₁'₁) ≪≫ rightUnitor F₀₁ := by
+    Adjunction.leftAdjointUniq ((adj₀₁.comp adj₁₁').ofNatIsoRight e₀₁₁') adj₀₁ =
+      isoWhiskerLeft _ (Adjunction.leftAdjointIdIso adj₁₁' e₁'₁) ≪≫ rightUnitor F₀₁ := by
   rw [leftAdjointUniq_ofNatIsoRight_comp]
-  exact leftAdjointCompIso_comp_id adj₀₁ adj₁₁' e₀₁₁' e₁'₁ h
+  exact Adjunction.leftAdjointCompIso_comp_id adj₀₁ adj₁₁' e₀₁₁' e₁'₁ h
 
 /-- **The left unit law of the comparison of left adjoints given by uniqueness.** -/
 theorem leftAdjointUniq_ofNatIsoRight_id_comp
@@ -149,10 +151,10 @@ theorem leftAdjointUniq_ofNatIsoRight_id_comp
     (adj₀₀' : F₀₀' ⊣ G₀'₀) (adj₀'₁ : F₀'₁ ⊣ G₁₀')
     (e₀₀'₁ : G₁₀' ⋙ G₀'₀ ≅ G₁₀') (e₀'₀ : G₀'₀ ≅ 𝟭 _)
     (h : e₀₀'₁ = isoWhiskerLeft G₁₀' e₀'₀ ≪≫ rightUnitor G₁₀') :
-    leftAdjointUniq ((adj₀₀'.comp adj₀'₁).ofNatIsoRight e₀₀'₁) adj₀'₁ =
-      isoWhiskerRight (leftAdjointIdIso adj₀₀' e₀'₀) F₀'₁ ≪≫ leftUnitor F₀'₁ := by
+    Adjunction.leftAdjointUniq ((adj₀₀'.comp adj₀'₁).ofNatIsoRight e₀₀'₁) adj₀'₁ =
+      isoWhiskerRight (Adjunction.leftAdjointIdIso adj₀₀' e₀'₀) F₀'₁ ≪≫ leftUnitor F₀'₁ := by
   rw [leftAdjointUniq_ofNatIsoRight_comp]
-  exact leftAdjointCompIso_id_comp adj₀₀' adj₀'₁ e₀₀'₁ e₀'₀ h
+  exact Adjunction.leftAdjointCompIso_id_comp adj₀₀' adj₀'₁ e₀₀'₁ e₀'₀ h
 
 /-- **The comparison of two left adjoints of a composite is the composite of the two
 comparisons.** If `F₀₁` and `F₀₁'` are both left adjoint to `G₁₀`, and `F₁₂` and `F₁₂'` are
@@ -161,18 +163,18 @@ by uniqueness is the whiskered composite of the two comparisons. -/
 theorem leftAdjointUniq_comp {F₀₁ F₀₁' : C₀ ⥤ C₁} {G₁₀ : C₁ ⥤ C₀}
     {F₁₂ F₁₂' : C₁ ⥤ C₂} {G₂₁ : C₂ ⥤ C₁}
     (adjA₁ : F₀₁ ⊣ G₁₀) (adjB₁ : F₀₁' ⊣ G₁₀) (adjA₂ : F₁₂ ⊣ G₂₁) (adjB₂ : F₁₂' ⊣ G₂₁) :
-    (leftAdjointUniq (adjA₁.comp adjA₂) (adjB₁.comp adjB₂)).hom =
-      Functor.whiskerRight (leftAdjointUniq adjA₁ adjB₁).hom F₁₂ ≫
-        Functor.whiskerLeft F₀₁' (leftAdjointUniq adjA₂ adjB₂).hom := by
+    (Adjunction.leftAdjointUniq (adjA₁.comp adjA₂) (adjB₁.comp adjB₂)).hom =
+      Functor.whiskerRight (Adjunction.leftAdjointUniq adjA₁ adjB₁).hom F₁₂ ≫
+        Functor.whiskerLeft F₀₁' (Adjunction.leftAdjointUniq adjA₂ adjB₂).hom := by
   ext x
   apply ((adjA₁.comp adjA₂).homEquiv x _).injective
-  rw [homEquiv_leftAdjointUniq_hom_app]
-  simp only [homEquiv_unit, comp_unit_app, NatTrans.comp_app, Functor.whiskerRight_app,
+  rw [Adjunction.homEquiv_leftAdjointUniq_hom_app]
+  simp only [Adjunction.homEquiv_unit, Adjunction.comp_unit_app, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app, Functor.comp_map, Functor.comp_obj, Functor.map_comp,
     Category.assoc]
   rw [← Functor.map_comp G₁₀, ← Functor.map_comp G₁₀, ← Category.assoc,
-    adjA₂.unit_naturality, Category.assoc, unit_leftAdjointUniq_hom_app adjA₂ adjB₂,
-    Functor.map_comp, ← Category.assoc, unit_leftAdjointUniq_hom_app adjA₁ adjB₁]
+    adjA₂.unit_naturality, Category.assoc, Adjunction.unit_leftAdjointUniq_hom_app adjA₂ adjB₂,
+    Functor.map_comp, ← Category.assoc, Adjunction.unit_leftAdjointUniq_hom_app adjA₁ adjB₁]
 
 /-- **Transporting the right adjoints of two adjunctions along one and the same isomorphism
 does not change the comparison of their left adjoints.**
@@ -182,13 +184,13 @@ and transporting along `e` multiplies both sides of that equation by the isomorp
 `e.hom`. -/
 theorem leftAdjointUniq_ofNatIsoRight_congr {F F' : C₀ ⥤ C₁} {G G' : C₁ ⥤ C₀}
     (adj₁ : F ⊣ G) (adj₂ : F' ⊣ G) (e : G ≅ G') :
-    leftAdjointUniq (adj₁.ofNatIsoRight e) (adj₂.ofNatIsoRight e) =
-      leftAdjointUniq adj₁ adj₂ := by
+    Adjunction.leftAdjointUniq (adj₁.ofNatIsoRight e) (adj₂.ofNatIsoRight e) =
+      Adjunction.leftAdjointUniq adj₁ adj₂ := by
   refine Iso.ext (NatTrans.ext (funext fun x => ?_))
   refine (adj₁.homEquiv x (F'.obj x)).injective ?_
-  rw [homEquiv_unit, homEquiv_unit, unit_leftAdjointUniq_hom_app adj₁ adj₂]
-  have h := unit_leftAdjointUniq_hom_app (adj₁.ofNatIsoRight e) (adj₂.ofNatIsoRight e) x
-  simp only [ofNatIsoRight_unit, NatTrans.comp_app, Functor.whiskerLeft_app,
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Adjunction.unit_leftAdjointUniq_hom_app adj₁ adj₂]
+  have h := Adjunction.unit_leftAdjointUniq_hom_app (adj₁.ofNatIsoRight e) (adj₂.ofNatIsoRight e) x
+  simp only [Adjunction.ofNatIsoRight_unit, NatTrans.comp_app, Functor.whiskerLeft_app,
     Category.assoc] at h
   rw [← e.hom.naturality, ← Category.assoc] at h
   exact (cancel_mono (e.hom.app (F'.obj x))).mp h
@@ -229,14 +231,14 @@ theorem leftAdjointUniq_hom_comp_whisker {F₀₁ F₀₁' : C₀ ⥤ C₁} {G�
     (adjA₁ : F₀₁ ⊣ G₁₀) (adjB₁ : F₀₁' ⊣ G₁₀) (adjA₂ : F₁₂ ⊣ G₂₁) (adjB₂ : F₁₂' ⊣ G₂₁)
     (adjA : F₀₂ ⊣ G₂₀) (adjB : F₀₁' ⋙ F₁₂' ⊣ G₂₀) (e : G₂₁ ⋙ G₁₀ ≅ G₂₀)
     (hcomp : adjB = (adjB₁.comp adjB₂).ofNatIsoRight e) :
-    (leftAdjointUniq adjA ((adjA₁.comp adjA₂).ofNatIsoRight e)).hom ≫
-        Functor.whiskerRight (leftAdjointUniq adjA₁ adjB₁).hom F₁₂ ≫
-          Functor.whiskerLeft F₀₁' (leftAdjointUniq adjA₂ adjB₂).hom =
-      (leftAdjointUniq adjA adjB).hom := by
+    (Adjunction.leftAdjointUniq adjA ((adjA₁.comp adjA₂).ofNatIsoRight e)).hom ≫
+        Functor.whiskerRight (Adjunction.leftAdjointUniq adjA₁ adjB₁).hom F₁₂ ≫
+          Functor.whiskerLeft F₀₁' (Adjunction.leftAdjointUniq adjA₂ adjB₂).hom =
+      (Adjunction.leftAdjointUniq adjA adjB).hom := by
   subst hcomp
   rw [← leftAdjointUniq_comp adjA₁ adjB₁ adjA₂ adjB₂,
     ← leftAdjointUniq_ofNatIsoRight_congr (adjA₁.comp adjA₂) (adjB₁.comp adjB₂) e,
-    leftAdjointUniq_trans]
+    Adjunction.leftAdjointUniq_trans]
 
 /-- Reading an adjunction through the identity isomorphism of its right adjoint returns the
 adjunction. -/
@@ -251,13 +253,13 @@ its left adjoint, the comparison of the two left adjoints acquires that isomorph
 factor. -/
 theorem leftAdjointUniq_ofNatIsoLeft {F F' F'' : C₀ ⥤ C₁} {G : C₁ ⥤ C₀}
     (adj₁ : F ⊣ G) (adj₂ : F' ⊣ G) (ι : F' ≅ F'') :
-    leftAdjointUniq adj₁ (adj₂.ofNatIsoLeft ι) = leftAdjointUniq adj₁ adj₂ ≪≫ ι := by
+    Adjunction.leftAdjointUniq adj₁ (adj₂.ofNatIsoLeft ι) = Adjunction.leftAdjointUniq adj₁ adj₂ ≪≫ ι := by
   refine Iso.ext (NatTrans.ext (funext fun x => ?_))
   refine (adj₁.homEquiv x _).injective ?_
-  rw [homEquiv_leftAdjointUniq_hom_app]
-  simp only [Iso.trans_hom, NatTrans.comp_app, homEquiv_unit, Functor.map_comp,
-    ofNatIsoLeft_unit, Functor.whiskerRight_app, ← Category.assoc]
-  rw [unit_leftAdjointUniq_hom_app adj₁ adj₂]
+  rw [Adjunction.homEquiv_leftAdjointUniq_hom_app]
+  simp only [Iso.trans_hom, NatTrans.comp_app, Adjunction.homEquiv_unit, Functor.map_comp,
+    Adjunction.ofNatIsoLeft_unit, Functor.whiskerRight_app, ← Category.assoc]
+  rw [Adjunction.unit_leftAdjointUniq_hom_app adj₁ adj₂]
 
 /-- **Retyping the left adjoint of the first adjunction pre-composes the comparison with the
 inverse of that retyping.**  The companion of
@@ -267,12 +269,12 @@ the comparison of `F'` with `F''` given by uniqueness of a left adjoint is `e` i
 followed by the comparison of `F` with `F''`. -/
 theorem leftAdjointUniq_ofNatIsoLeft_left {F F' F'' : C₀ ⥤ C₁} {G : C₁ ⥤ C₀}
     (adj : F ⊣ G) (e : F ≅ F') (adj' : F'' ⊣ G) :
-    leftAdjointUniq (adj.ofNatIsoLeft e) adj' = e.symm ≪≫ leftAdjointUniq adj adj' := by
+    Adjunction.leftAdjointUniq (adj.ofNatIsoLeft e) adj' = e.symm ≪≫ Adjunction.leftAdjointUniq adj adj' := by
   ext x
   apply ((adj.ofNatIsoLeft e).homEquiv _ _).injective
-  rw [homEquiv_leftAdjointUniq_hom_app, Iso.trans_hom, NatTrans.comp_app, Iso.symm_hom,
-    homEquiv_ofNatIsoLeft_apply, ← Category.assoc, Iso.hom_inv_id_app, Category.id_comp,
-    homEquiv_leftAdjointUniq_hom_app]
+  rw [Adjunction.homEquiv_leftAdjointUniq_hom_app, Iso.trans_hom, NatTrans.comp_app, Iso.symm_hom,
+    Adjunction.homEquiv_ofNatIsoLeft_apply, ← Category.assoc, Iso.hom_inv_id_app, Category.id_comp,
+    Adjunction.homEquiv_leftAdjointUniq_hom_app]
 
 end CategoryTheory.Adjunction
 
@@ -305,3 +307,4 @@ theorem leftAdjointUniq_transport (eX : CX ≌ DX) (eY : CY ≌ DY)
 end CategoryTheory
 
 end
+end Stacks

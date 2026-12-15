@@ -65,15 +65,17 @@ stalks of `F` and `G` correspond.
 * [Stacks Project, Tag 07U0](https://stacks.math.columbia.edu/tag/07U0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- In a local ring of Krull dimension zero, every non-unit is nilpotent. -/
@@ -150,7 +152,7 @@ geometric point above it is nonzero, and the first assertion's argument applies 
 @[stacks 0CUL "the second assertion, for a codimension-zero point of the scheme theoretic \
 support of a quasi-coherent module of finite type"]
 theorem isWeaklyAssociatedPoint_of_localRingDimension_schemeTheoreticSupport_eq_zero
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     [SheafOfModules.IsFiniteTypeOnSite F]
     (x : points B S hS (schemeTheoreticSupport B S hS X F).toFunctor)
     (codim : localRingDimension B S hS x = 0) :
@@ -164,8 +166,8 @@ theorem isWeaklyAssociatedPoint_of_localRingDimension_schemeTheoreticSupport_eq_
   let i := closedSubspaceInclusion B S hS X ⟨schemeTheoreticSupport B S hS X F, hZ⟩
   let e' : chartDirectImage B S hS i hZ.2 G ≅ F :=
     (modulePushforwardIsoChartDirectImage B S hS i hZ.2 G).symm ≪≫ e
-  have : G.IsQuasicoherentOnSite := hGqc
-  have : (chartDirectImage B S hS i hZ.2 G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite G) := hGqc
+  have : (SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hZ.2 G)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso e'.symm inferInstance
   obtain ⟨zbar, rfl⟩ := exists_geometricRepresentative B S hS _ x
   have hx : (geometricPointMap i.hom zbar).image ∈ supportOfSheaf B S hS X.obj
@@ -181,3 +183,4 @@ theorem isWeaklyAssociatedPoint_of_localRingDimension_schemeTheoreticSupport_eq_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,9 +56,10 @@ fewer than of `CRIS(X/S)`.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 universe u
 
@@ -120,3 +121,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

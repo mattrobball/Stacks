@@ -44,9 +44,10 @@ category fibred in groupoids and an arbitrary homomorphism of `S`-algebras.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -54,12 +55,12 @@ namespace Deformation.Artin
 
 section LiftPullback
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X] (p : X ⥤ C)
-  (hp : p.IsFiberedInGroupoids) {U U' V V' : C} {aa : U ⟶ U'} {cc : V ⟶ V'} (D : V' ⟶ U')
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U U' V V' : C} {aa : U ⟶ U'} {cc : V ⟶ V'} (D : V' ⟶ U')
   {x y : X} {hx : p.obj x = U} {hy : p.obj y = V} (φ : y ⟶ x)
 
 /-- Composing a lift of `D` with the underlying arrow of a morphism of fibres is again a lift
@@ -137,7 +138,7 @@ public theorem underFiberClass_eq_of_cartesian
   have hunder : v₁.val.hom ≫ ι = v₂.val.hom := by
     refine IsStronglyCartesian.ext p D ρ₂ cc ?_
     rw [Category.assoc, hιfac, ← Category.assoc, hw₁, Category.assoc, Under.w α.hom.val, hw₂]
-  refine Quotient.sound ⟨Functor.Fiber.isoMk (Under.isoMk ⟨ι, ι', hιι', hι'ι⟩ hunder) ?_⟩
+  refine Quotient.sound ⟨CategoryTheory.Functor.Fiber.isoMk (Under.isoMk ⟨ι, ι', hιι', hι'ι⟩ hunder) ?_⟩
   refine IsHomLift.of_fac' (Under.post p) (𝟙 _) _ v₁.property v₂.property ?_
   apply Under.UnderMorphism.ext
   simp only [Under.comp_right, Under.eqToHom_right v₁.property.symm,
@@ -152,7 +153,7 @@ section BaseSquare
 
 universe u
 
-variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C) (B : BigFppfSite.{u})
+variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C) (B : AlgebraicGeometry.BigFppfSite.{u})
   (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (toSC : Spec (.of C) ⟶ S)
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toSC)
 
@@ -209,9 +210,9 @@ section TangentBaseChange
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
-  (hp : p.IsFiberedInGroupoids) {P Q : ChartedObject B S hS p c}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {P Q : ChartedObject B S hS p c}
   (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring) (halg : f = h.alg.ringMap)
   (F : TangentFunctorData P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p P.point
     P.obj.obj.property)
@@ -262,7 +263,7 @@ section ProdCoefficients
 
 universe u
 
-variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C) {B : BigFppfSite.{u}}
+variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C) {B : AlgebraicGeometry.BigFppfSite.{u}}
   (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C)))
 
 /-- The map of coefficients on the two diagonal product modules determined by a map of
@@ -297,15 +298,15 @@ section Action
 
 universe u v w
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
   {hS : B.Contains S} {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
   {hx : p.obj x = algebraOver A B S hS toS hA}
   {T : TangentFunctorData A B S hS toS hA p x hx}
   {A' : Type u} [CommRing A'] {hA' : B.Contains (Spec (.of A'))}
   {toS' : B.obj hA' ⟶ B.obj hS} {q : A' →+* A} {hq : Function.Surjective q}
   {hsq : (RingHom.ker q) ^ 2 = ⊥}
-  {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS)}
+  {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)}
 
 /-- **The action of Stacks 07Y9 (2)(b) is recovered from its difference function.** Acting by
 the difference of two lift classes carries the second to the first: the orbit map at a lift is
@@ -340,10 +341,10 @@ section PullAction
 
 universe u v w
 
-variable {A C : Type u} [CommRing A] [CommRing C] {B : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {A C : Type u} [CommRing A] [CommRing C] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
   {hS : B.Contains S} {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {toSC : Spec (.of C) ⟶ S} {hC : B.Contains (Spec (.of C))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x y : X}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x y : X}
   {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC}
   {T : TangentFunctorData A B S hS toS hA p x hx}
@@ -353,8 +354,8 @@ variable {A C : Type u} [CommRing A] [CommRing C] {B : BigFppfSite.{u}} {S : Sch
   {hC' : B.Contains (Spec (.of C'))} {toSC' : B.obj hC' ⟶ B.obj hS}
   {qA : A' →+* A} {hqA : Function.Surjective qA} {hsqA : (RingHom.ker qA) ^ 2 = ⊥}
   {qC : C' →+* C} {hqC : Function.Surjective qC} {hsqC : (RingHom.ker qC) ^ 2 = ⊥}
-  {gA : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS)}
-  {gC : algebraOver C B S hS toSC hC ⟶ (Over.mk toSC' : BigFppfOver B S hS)}
+  {gA : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)}
+  {gC : algebraOver C B S hS toSC hC ⟶ (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS)}
 
 /-- **The second commuting square of Stacks 07YA, reduced to the difference.** Let `α` be the
 action of `T_x(I)` on the lifts of `x` over `A'` and `β` the action of `T_y(J)` on the lifts of
@@ -394,3 +395,4 @@ end ActionOnLiftsData
 end Deformation.Artin
 
 end
+end Stacks

@@ -21,9 +21,11 @@ isomorphic to images of objects of `DerivedCategory.Plus C` yields a distinguish
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
@@ -31,14 +33,14 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 three objects `A`, `B`, `D` of `DerivedCategory.Plus C` yields, for suitable morphisms, a
 distinguished triangle `A ⟶ B ⟶ D ⟶ A⟦1⟧` of `DerivedCategory.Plus C`. -/
 theorem exists_distinguished_of_ι_objIso (T : Triangle (DerivedCategory C))
-    (hT : T ∈ distTriang (DerivedCategory C)) (A B D : Plus C) (a : Plus.ι.obj A ≅ T.obj₁)
-    (b : Plus.ι.obj B ≅ T.obj₂) (c : Plus.ι.obj D ≅ T.obj₃) :
+    (hT : T ∈ distTriang (DerivedCategory C)) (A B D : _root_.DerivedCategory.Plus C) (a : _root_.DerivedCategory.Plus.ι.obj A ≅ T.obj₁)
+    (b : _root_.DerivedCategory.Plus.ι.obj B ≅ T.obj₂) (c : _root_.DerivedCategory.Plus.ι.obj D ≅ T.obj₃) :
     ∃ (f : A ⟶ B) (g : B ⟶ D) (h : D ⟶ A⟦(1 : ℤ)⟧),
-      Triangle.mk f g h ∈ distTriang (Plus C) := by
-  obtain ⟨f, g, h, hfgh⟩ := exists_distinguished_of_objIso T hT _ _ _ a b c
-  refine ⟨Plus.ι.preimage f, Plus.ι.preimage g,
-    Plus.ι.preimage (h ≫ (Plus.ι.commShiftIso (1 : ℤ)).inv.app A), ?_⟩
-  change Plus.ι.mapTriangle.obj _ ∈ distTriang (DerivedCategory C)
+      Triangle.mk f g h ∈ distTriang (_root_.DerivedCategory.Plus C) := by
+  obtain ⟨f, g, h, hfgh⟩ := CategoryTheory.Pretriangulated.exists_distinguished_of_objIso T hT _ _ _ a b c
+  refine ⟨_root_.DerivedCategory.Plus.ι.preimage f, _root_.DerivedCategory.Plus.ι.preimage g,
+    _root_.DerivedCategory.Plus.ι.preimage (h ≫ (_root_.DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).inv.app A), ?_⟩
+  change _root_.DerivedCategory.Plus.ι.mapTriangle.obj _ ∈ distTriang (DerivedCategory C)
   rw [Functor.mapTriangle_obj]
   dsimp only [Triangle.mk_mor₁, Triangle.mk_mor₂, Triangle.mk_mor₃, Triangle.mk_obj₁]
   rw [Functor.map_preimage, Functor.map_preimage, Functor.map_preimage, Category.assoc,
@@ -46,3 +48,4 @@ theorem exists_distinguished_of_ι_objIso (T : Triangle (DerivedCategory C))
   exact (Category.comp_id h).symm ▸ hfgh
 
 end DerivedCategory.Plus
+end Stacks

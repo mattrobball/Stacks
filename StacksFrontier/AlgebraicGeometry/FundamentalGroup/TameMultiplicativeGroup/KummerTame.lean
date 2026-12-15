@@ -18,13 +18,15 @@ by an `n`-th root `X` (respectively `X⁻¹`) of the uniformizer and by the cons
 * `AlgebraicGeometry.TameMultiplicativeGroup.isTameCover_kummerCover`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial IntermediateField
+open _root_.CategoryTheory _root_.Polynomial _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 /-- The generators of an intermediate field, viewed inside it, generate it. -/
 theorem adjoin_preimage_val_eq_top {K L : Type*} [Field K] [Field L] [Algebra K L] (S : Set L) :
@@ -107,7 +109,7 @@ variable {k F n} in
 generated over `K` by the image of `ψ : F[X]_X → L`, where `θ = ψ(X)^{±1}` is an `n`-th root of the
 uniformizer and `ψ` maps the Kummer structure into `K`, is tamely ramified. -/
 theorem isTamelyRamifiedWithRespectTo_of_kummer (hn : IsUnit (n : k)) (hn0 : 0 < n)
-    (q : Spec (CommRingCat.of k[X])) (hq : (X : k[X]) ∈ q.asIdeal)
+    (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) (hq : (X : k[X]) ∈ q.asIdeal)
     [IsDomain (stalkAt k q)] [IsDiscreteValuationRing (stalkAt k q)]
     (K L : Type u) [Field K] [Field L] [Algebra (stalkAt k q) K]
     [IsFractionRing (stalkAt k q) K] [Algebra K L] [FiniteDimensional K L]
@@ -198,7 +200,7 @@ variable {k F n} in
 localization `k[x] → stalkAt k q` and the structure map `stalkAt k q → L`, where `L / K` is an
 extension over `stalkAt k q`, then every value of `g` lies in `⊥ : IntermediateField K L`. -/
 theorem mem_bot_of_hψ {K L : Type u} [Field K] [Field L] [Algebra K L]
-    (q : Spec (CommRingCat.of k[X])) [Algebra (stalkAt k q) K] [Algebra (stalkAt k q) L]
+    (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) [Algebra (stalkAt k q) K] [Algebra (stalkAt k q) L]
     [IsScalarTower (stalkAt k q) K L] (g : Ring k →+* L)
     (hg : ∀ r : k[X], g (algebraMap k[X] (Ring k) r) =
       algebraMap (stalkAt k q) L (algebraMap k[X] (stalkAt k q) r)) (z : Ring k) :
@@ -219,7 +221,7 @@ theorem isTameCover_kummerCover (hn : IsUnit (n : k)) (hn0 : 0 < n) :
     rw [← map_pow, ← kummerMap_coord k F n]
     exact hψ X
   · change Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartInfty k)
-      (Spec.map (CommRingCat.ofHom (kummerMap k F n)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (kummerMap k F n)))
     rw [isTamelyRamifiedInCodimensionOne_chartInfty_iff]
     refine isTamelyRamifiedInCodimensionOne_chartZero_of (Ring F)
       ((kummerMap k F n).comp (inversionHom k)) ?_
@@ -245,3 +247,4 @@ end Kummer
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

@@ -30,12 +30,13 @@ zero, provided the transitions of `O` are flat (so that `Lf_𝟙^*` is the ident
   the extension of a degree-zero map whose two transports to degree one agree.
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open scoped Simplicial
 
@@ -141,3 +142,4 @@ theorem exists_hom_app_zero_eq
 end CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem
 
 end
+end Stacks

@@ -49,37 +49,39 @@ bijective on `Hom(E ⊗ ω, ω)` and `Hom(𝟙 ⊗ ω, ω)`, postcomposition wit
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.InternalHomTrace
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory Opposite PullbackInternalHom
+open _root_.CategoryTheory.MonoidalCategory Opposite PullbackInternalHom
 
 section Comp
 
-variable {C : Type*} [Category C]
+variable {C : Type*} [CategoryTheory.Category C]
 
 /-- Precomposition with an isomorphism is a bijection on hom-sets. -/
-theorem bijective_comp_left_of_isIso {X Y Z : C} (f : X ⟶ Y) [IsIso f] :
+theorem bijective_comp_left_of_isIso {X Y Z : C} (f : X ⟶ Y) [CategoryTheory.IsIso f] :
     Function.Bijective fun g : Y ⟶ Z => f ≫ g :=
-  ⟨fun x y h => by simpa using congrArg (fun t => inv f ≫ t) h, fun y => ⟨inv f ≫ y, by simp⟩⟩
+  ⟨fun x y h => by simpa using congrArg (fun t => CategoryTheory.inv f ≫ t) h, fun y => ⟨CategoryTheory.inv f ≫ y, by simp⟩⟩
 
 /-- Postcomposition with an isomorphism is a bijection on hom-sets. -/
-theorem bijective_comp_right_of_isIso {X Y Z : C} (f : Y ⟶ Z) [IsIso f] :
+theorem bijective_comp_right_of_isIso {X Y Z : C} (f : Y ⟶ Z) [CategoryTheory.IsIso f] :
     Function.Bijective fun g : X ⟶ Y => g ≫ f :=
-  ⟨fun x y h => by simpa using congrArg (fun t => t ≫ inv f) h, fun y => ⟨y ≫ inv f, by simp⟩⟩
+  ⟨fun x y h => by simpa using congrArg (fun t => t ≫ CategoryTheory.inv f) h, fun y => ⟨y ≫ CategoryTheory.inv f, by simp⟩⟩
 
 end Comp
 
 section Dual
 
-variable {C : Type*} [Category C] [MonoidalCategory C] (HC : Cᵒᵖ ⥤ C ⥤ C)
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C] (HC : Cᵒᵖ ⥤ C ⥤ C)
   (adjC : ∀ P : C, (curriedTensor C).flip.obj P ⊣ HC.obj (op P))
 
 /-- **The map `E ⊗ K ⟶ H(E^∨, K)`**, for `E^∨ = H(E, 𝟙)`: the braiding `E ⊗ K ≅ K ⊗ E` followed by
 the adjoint of `(K ⊗ E) ⊗ E^∨ ≅ K ⊗ (E ⊗ E^∨) ⟶ K ⊗ 𝟙 ≅ K`, whose middle step is the braiding
 followed by the evaluation `E^∨ ⊗ E ⟶ 𝟙`. -/
-def tensorDualHomMap [BraidedCategory C] (E K : C) :
+def tensorDualHomMap [CategoryTheory.BraidedCategory C] (E K : C) :
     E ⊗ K ⟶ (HC.obj (op ((HC.obj (op E)).obj (𝟙_ C)))).obj K :=
   (β_ E K).hom ≫ (adjC ((HC.obj (op E)).obj (𝟙_ C))).homEquiv _ _
     ((α_ K E ((HC.obj (op E)).obj (𝟙_ C))).hom ≫
@@ -89,18 +91,18 @@ def tensorDualHomMap [BraidedCategory C] (E K : C) :
 diagonal `E ⊗ E^∨ ⟶ H(E, E ⊗ 𝟙)` is invertible: then `(E^∨, E)` is an exact pairing (the swap of
 `CategoryTheory.PullbackInternalHom.exactPairingOfIsIsoLeftTensorHomDiagonal`), and the map is the
 braiding followed by the invertible map `K ⊗ E ⟶ H(E^∨, K)` of that pairing. -/
-theorem isIso_tensorDualHomMap [BraidedCategory C] (E K : C)
-    (hE : IsIso (leftTensorHomDiagonal (curriedTensor C) HC adjC (fun A B D => α_ A B D) E E
+theorem isIso_tensorDualHomMap [CategoryTheory.BraidedCategory C] (E K : C)
+    (hE : CategoryTheory.IsIso (leftTensorHomDiagonal (curriedTensor C) HC adjC (fun A B D => α_ A B D) E E
       (𝟙_ C))) :
-    IsIso (tensorDualHomMap HC adjC E K) := by
+    CategoryTheory.IsIso (tensorDualHomMap HC adjC E K) := by
   let := exactPairingOfIsIsoLeftTensorHomDiagonal HC adjC E
-  let := BraidedCategory.exactPairing_swap E ((HC.obj (op E)).obj (𝟙_ C))
-  exact IsIso.comp_isIso' inferInstance
+  let := CategoryTheory.BraidedCategory.exactPairing_swap E ((HC.obj (op E)).obj (𝟙_ C))
+  exact CategoryTheory.IsIso.comp_isIso' inferInstance
     (isIso_exactPairingTensorHomMap (H := HC) (adj := adjC) ((HC.obj (op E)).obj (𝟙_ C)) E K)
 
 /-- **`E ⊗ K ⟶ H(E^∨, K)` is natural in `E`**, if the hom-set bijections of the internal Homs are
 dinatural. -/
-theorem tensorDualHomMap_naturality [BraidedCategory C]
+theorem tensorDualHomMap_naturality [CategoryTheory.BraidedCategory C]
     (hdinC : ∀ {P' P : C} (u : P' ⟶ P) {A M : C} (θ : A ⟶ (HC.obj (op P)).obj M),
       ((adjC P').homEquiv A M).symm (θ ≫ (HC.map u.op).app M) =
         ((curriedTensor C).obj A).map u ≫ ((adjC P).homEquiv A M).symm θ)
@@ -111,18 +113,18 @@ theorem tensorDualHomMap_naturality [BraidedCategory C]
   simp only [curriedTensor_map_app, curriedTensor_obj_map] at hev
   have key : f ▷ (HC.obj (op E')).obj (𝟙_ C) ≫ (β_ E' _).hom ≫ (adjC E').counit.app (𝟙_ C) =
       E ◁ (HC.map f.op).app (𝟙_ C) ≫ (β_ E _).hom ≫ (adjC E).counit.app (𝟙_ C) := by
-    rw [BraidedCategory.braiding_naturality_left_assoc,
-      BraidedCategory.braiding_naturality_right_assoc, hev]
+    rw [CategoryTheory.BraidedCategory.braiding_naturality_left_assoc,
+      CategoryTheory.BraidedCategory.braiding_naturality_right_assoc, hev]
   dsimp only [tensorDualHomMap]
-  rw [BraidedCategory.braiding_naturality_left_assoc, Category.assoc]
+  rw [CategoryTheory.BraidedCategory.braiding_naturality_left_assoc, CategoryTheory.Category.assoc]
   congr 1
   apply ((adjC _).homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_naturality_left_symm, hdinC, Equiv.symm_apply_apply,
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left_symm, hdinC, Equiv.symm_apply_apply,
     Equiv.symm_apply_apply]
-  simp only [Functor.flip_obj_map, curriedTensor_map_app, curriedTensor_obj_map]
+  simp only [CategoryTheory.Functor.flip_obj_map, curriedTensor_map_app, curriedTensor_obj_map]
   rw [associator_naturality_middle_assoc, associator_naturality_right_assoc,
-    ← MonoidalCategory.whiskerLeft_comp_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc,
-    ← Category.assoc, key, Category.assoc]
+    ← whiskerLeft_comp_assoc, ← whiskerLeft_comp_assoc,
+    ← CategoryTheory.Category.assoc, key, CategoryTheory.Category.assoc]
 
 /-- **The biduality map `Hom(𝟙, Q) ⟶ Hom(Q^∨, 𝟙)`**, `χ ↦ ρ⁻¹ ≫ (Q^∨ ◁ χ) ≫ ev`, for
 `Q^∨ = H(Q, 𝟙)` and the evaluation `ev : Q^∨ ⊗ Q ⟶ 𝟙`. -/
@@ -141,26 +143,26 @@ theorem unitHomDualMap_comp
   have hev := counit_dinaturality (curriedTensor C) HC adjC hdinC g (𝟙_ C)
   simp only [curriedTensor_map_app, curriedTensor_obj_map] at hev
   dsimp only [unitHomDualMap]
-  rw [MonoidalCategory.whiskerLeft_comp_assoc, ← hev, whisker_exchange_assoc,
+  rw [whiskerLeft_comp_assoc, ← hev, whisker_exchange_assoc,
     ← rightUnitor_inv_naturality_assoc]
 
 /-- **The biduality map is bijective when `Q` is dualizable**: by the exact pairing `(Q, Q^∨)` it
 is the hom-set bijection `Hom(𝟙, Q ⊗ 𝟙) ≃ Hom(Q^∨ ⊗ 𝟙, 𝟙)` of the pairing, up to unitors. -/
 theorem bijective_unitHomDualMap (Q : C)
-    (hQ : IsIso (leftTensorHomDiagonal (curriedTensor C) HC adjC (fun A B D => α_ A B D) Q Q
+    (hQ : CategoryTheory.IsIso (leftTensorHomDiagonal (curriedTensor C) HC adjC (fun A B D => α_ A B D) Q Q
       (𝟙_ C))) :
     Function.Bijective (unitHomDualMap HC adjC Q) := by
   let := exactPairingOfIsIsoLeftTensorHomDiagonal HC adjC Q
   have e : unitHomDualMap HC adjC Q =
       (fun g => (ρ_ _).inv ≫ g) ∘
-        (tensorLeftHomEquiv (𝟙_ C) Q ((HC.obj (op Q)).obj (𝟙_ C)) (𝟙_ C)).symm ∘
+        (CategoryTheory.tensorLeftHomEquiv (𝟙_ C) Q ((HC.obj (op Q)).obj (𝟙_ C)) (𝟙_ C)).symm ∘
           (fun χ => χ ≫ (ρ_ Q).inv) := by
     funext χ
-    simp only [Function.comp_apply, tensorLeftHomEquiv, Equiv.coe_fn_symm_mk,
-      unitHomDualMap, MonoidalCategory.whiskerLeft_comp, Category.assoc]
+    simp only [Function.comp_apply, CategoryTheory.tensorLeftHomEquiv, Equiv.coe_fn_symm_mk,
+      unitHomDualMap, whiskerLeft_comp, CategoryTheory.Category.assoc]
     congr 2
-    rw [whiskerLeft_rightUnitor_inv, Category.assoc, Iso.hom_inv_id_assoc,
-      ← rightUnitor_inv_naturality_assoc, ← unitors_inv_equal, Iso.inv_hom_id, Category.comp_id]
+    rw [whiskerLeft_rightUnitor_inv, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id_assoc,
+      ← rightUnitor_inv_naturality_assoc, ← unitors_inv_equal, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]
     rfl
   rw [e]
   exact ((bijective_comp_left_of_isIso _).comp (Equiv.bijective _)).comp
@@ -170,10 +172,10 @@ end Dual
 
 section Chain
 
-variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [BraidedCategory C]
-  [MonoidalCategory D]
+variable {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+  [CategoryTheory.MonoidalCategory D]
   {F : D ⥤ C} {G : C ⥤ D} (adj : F ⊣ G)
-  (α : Functor.uncurry.obj (curriedTensor D) ⋙ F ⟶ F.prod F ⋙ Functor.uncurry.obj (curriedTensor C))
+  (α : CategoryTheory.Functor.uncurry.obj (curriedTensor D) ⋙ F ⟶ F.prod F ⋙ CategoryTheory.Functor.uncurry.obj (curriedTensor C))
   (HC : Cᵒᵖ ⥤ C ⥤ C) (HD : Dᵒᵖ ⥤ D ⥤ D)
   (adjC : ∀ P : C, (curriedTensor C).flip.obj P ⊣ HC.obj (op P))
   (adjD : ∀ P : D, (curriedTensor D).flip.obj P ⊣ HD.obj (op P))
@@ -210,18 +212,18 @@ theorem dualityChainMap_naturality
   have hTr := pushforwardTrace_naturality_source adj (curriedTensor C) (curriedTensor D) α HC HD
     adjC adjD hdinC hdinD ((HC.map f.op).app (𝟙_ C)) ε
   dsimp only [dualityChainMap]
-  rw [hA, ← Category.assoc ι, Adjunction.homEquiv_naturality_right,
+  rw [hA, ← CategoryTheory.Category.assoc ι, CategoryTheory.Adjunction.homEquiv_naturality_right,
     unitHomDualMap_comp HD adjD hdinD, ← reassoc_of% hTr, ← G.map_comp_assoc, ← hκ,
     G.map_comp_assoc]
 
 /-- **The chain of maps of Stacks 0E5V (3) is bijective** when `E` and `G E^∨` are dualizable,
 the trace map at `E^∨` is invertible and `F 𝟙 ⟶ 𝟙` is invertible. -/
-theorem bijective_dualityChainMap (hι : IsIso ι) (E : C)
-    (hE : IsIso (leftTensorHomDiagonal (curriedTensor C) HC adjC (fun A B D => α_ A B D) E E
+theorem bijective_dualityChainMap (hι : CategoryTheory.IsIso ι) (E : C)
+    (hE : CategoryTheory.IsIso (leftTensorHomDiagonal (curriedTensor C) HC adjC (fun A B D => α_ A B D) E E
       (𝟙_ C)))
-    (hTr : IsIso (pushforwardTrace adj (curriedTensor C) (curriedTensor D) α HC HD adjC adjD
+    (hTr : CategoryTheory.IsIso (pushforwardTrace adj (curriedTensor C) (curriedTensor D) α HC HD adjC adjD
       ((HC.obj (op E)).obj (𝟙_ C)) ε))
-    (hQ : IsIso (leftTensorHomDiagonal (curriedTensor D) HD adjD (fun A B D => α_ A B D)
+    (hQ : CategoryTheory.IsIso (leftTensorHomDiagonal (curriedTensor D) HD adjD (fun A B D => α_ A B D)
       (G.obj ((HC.obj (op E)).obj (𝟙_ C))) (G.obj ((HC.obj (op E)).obj (𝟙_ C))) (𝟙_ D))) :
     Function.Bijective (dualityChainMap adj α HC HD adjC adjD ι ε E) := by
   have := isIso_tensorDualHomMap HC adjC E ω hE
@@ -232,7 +234,7 @@ theorem bijective_dualityChainMap (hι : IsIso ι) (E : C)
       (fun g => pre ≫ g) ∘ unitHomDualMap HD adjD _ ∘ adj.homEquiv _ _ ∘ (fun t => ι ≫ t) ∘
         (adjC E).homEquiv _ _ ∘ (fun φ : E ⟶ 𝟙_ C => (λ_ E).hom ≫ φ) := by
     funext φ
-    simp only [Function.comp_apply, dualityChainMap, pre, Category.assoc]
+    simp only [Function.comp_apply, dualityChainMap, pre, CategoryTheory.Category.assoc]
   rw [e]
   exact (bijective_comp_left_of_isIso pre).comp <| (bijective_unitHomDualMap HD adjD _ hQ).comp <|
     (Equiv.bijective _).comp <| (bijective_comp_left_of_isIso ι).comp <|
@@ -265,7 +267,7 @@ theorem bijective_comp_homothety
     have e : (fun y : Z ⟶ (HC.obj (op ω)).obj ω => y ▷ ω ≫ (adjC ω).counit.app ω) =
         ((adjC ω).homEquiv Z ω).symm := by
       funext y
-      rw [Adjunction.homEquiv_counit]
+      rw [CategoryTheory.Adjunction.homEquiv_counit]
       rfl
     rw [e]
     exact Equiv.bijective _
@@ -278,8 +280,8 @@ theorem bijective_comp_homothety
         (fun v : Z ⊗ ω ⟶ ω => G.map v ≫ ε) ∘ ((adjC ω).homEquiv Z ω).symm ∘
           (fun φ : Z ⟶ 𝟙_ C => φ ≫ b) := by
       funext φ
-      simp only [Function.comp_apply, b, Adjunction.homEquiv_naturality_left_symm,
-        Equiv.symm_apply_apply, ← hx, Functor.flip_obj_map, curriedTensor_map_app,
+      simp only [Function.comp_apply, b, CategoryTheory.Adjunction.homEquiv_naturality_left_symm,
+        Equiv.symm_apply_apply, ← hx, CategoryTheory.Functor.flip_obj_map, curriedTensor_map_app,
         G.map_comp_assoc]
     rw [e₁] at hZ
     exact (Function.Bijective.of_comp_iff' (hεZ.comp (Equiv.bijective _)) _).1
@@ -288,8 +290,8 @@ theorem bijective_comp_homothety
       fun φ => G.map (φ ▷ ω) ≫ dualityChainMap adj α HC HD adjC adjD ι ε (𝟙_ C) (𝟙 _) :=
     fun Z => funext fun φ => by
       rw [← dualityChainMap_naturality adj α HC HD adjC adjD ι ε hdinC hdinD φ (𝟙 _),
-        Category.comp_id]
-  exact (bijective_comp_iff_of_whiskerRight_comp_eq_leftUnitor _ hc ha
+        CategoryTheory.Category.comp_id]
+  exact (CategoryTheory.MonoidalCategory.bijective_comp_iff_of_whiskerRight_comp_eq_leftUnitor _ hc ha
     (hb (𝟙_ C) (hN' (𝟙_ C) ▸ hN₁) hε₁) E).2
     (hb E (hN' E ▸ hN) hεE)
 
@@ -324,7 +326,7 @@ theorem bijective_comp_of_isIso_homEquiv_symm
     (hdinD : ∀ {P' P : D} (u : P' ⟶ P) {A M : D} (θ : A ⟶ (HD.obj (op P)).obj M),
       ((adjD P').homEquiv A M).symm (θ ≫ (HD.map u.op).app M) =
         ((curriedTensor D).obj A).map u ≫ ((adjD P).homEquiv A M).symm θ)
-    {a : 𝟙_ C ⟶ (HC.obj (op ω)).obj ω} (ha : IsIso (((adjC ω).homEquiv _ _).symm a)) (E : C)
+    {a : 𝟙_ C ⟶ (HC.obj (op ω)).obj ω} (ha : CategoryTheory.IsIso (((adjC ω).homEquiv _ _).symm a)) (E : C)
     (hN : Function.Bijective (dualityChainMap adj α HC HD adjC adjD ι ε E))
     (hN₁ : Function.Bijective (dualityChainMap adj α HC HD adjC adjD ι ε (𝟙_ C)))
     (hεE : Function.Bijective fun v : E ⊗ ω ⟶ ω => G.map v ≫ ε)
@@ -334,11 +336,11 @@ theorem bijective_comp_of_isIso_homEquiv_symm
     hεE hε₁
   let g := (HC.obj (op ω)).map ((λ_ ω).inv ≫ ((adjC ω).homEquiv _ _).symm a)
   have hg : a = (adjC ω).homEquiv _ _ (λ_ ω).hom ≫ g := by
-    rw [← Adjunction.homEquiv_naturality_right, Iso.hom_inv_id_assoc, Equiv.apply_symm_apply]
+    rw [← CategoryTheory.Adjunction.homEquiv_naturality_right, CategoryTheory.Iso.hom_inv_id_assoc, Equiv.apply_symm_apply]
   have e : (fun φ : E ⟶ 𝟙_ C => φ ≫ a) =
       (fun x => x ≫ g) ∘ fun φ : E ⟶ 𝟙_ C => φ ≫ (adjC ω).homEquiv _ _ (λ_ ω).hom := by
     funext φ
-    rw [Function.comp_apply, hg, Category.assoc]
+    rw [Function.comp_apply, hg, CategoryTheory.Category.assoc]
   rw [e]
   exact (bijective_comp_right_of_isIso g).comp hb
 
@@ -347,3 +349,4 @@ end Chain
 end CategoryTheory.InternalHomTrace
 
 end
+end Stacks

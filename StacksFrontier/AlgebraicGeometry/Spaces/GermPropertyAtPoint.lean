@@ -63,13 +63,15 @@ Tag 03H5.
 * [Stacks Project, Tag 04RC](https://stacks.math.columbia.edu/tag/04RC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04RC.** A property `P` of germs of schemes holds at a point `x` of an algebraic
 space `F` when it holds at the germ of some étale scheme chart `yoneda.obj U ⟶ F` at some
@@ -77,12 +79,12 @@ field-valued point of `U` lying over `x`. For an étale-local property the choic
 immaterial, by `AlgebraicGeometry.Space.forall_etale_chart_iff_exists_etale_chart`; stating
 this one-chart condition needs neither that hypothesis nor that `F` is an algebraic space. -/
 @[stacks 04RC]
-abbrev HasPropertyAtPoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev HasPropertyAtPoint (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (x : points B S hS F)
     (P : GermOfScheme.{u} → Prop) : Prop :=
   ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a ∧
     ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
       pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x ∧
@@ -90,11 +92,11 @@ abbrev HasPropertyAtPoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
 
 /-- An étale morphism of charts of the big fppf site identifies an étale-local property of
 germs at a point of the source with the property at its image. -/
-private theorem etale_local_map (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem etale_local_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : BigFppfOver B S hS} (f : U ⟶ V)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     (P : GermOfScheme.{u} → Prop) (hP : GermOfScheme.IsEtaleLocal P)
-    (hf : Etale ((BigFppfOver.toScheme B S hS).map f)) :
+    (hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) :
     P ⟨(BigFppfOver.toScheme B S hS).obj V,
         schemePoint B S hS V
           (FieldValuedPoint.map B S hS (yoneda.obj U) (yoneda.map f) p)⟩ ↔
@@ -108,24 +110,24 @@ private theorem etale_local_map (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
       mem_source := by simp
       hom := X.scheme.topIso.hom ≫ (BigFppfOver.toScheme B S hS).map f
       map_point := by rfl }
-  have hcomp : Etale (X.scheme.topIso.hom ≫ (BigFppfOver.toScheme B S hS).map f) := by
-    have : Etale ((BigFppfOver.toScheme B S hS).map f) := hf
+  have hcomp : AlgebraicGeometry.Etale (X.scheme.topIso.hom ≫ (BigFppfOver.toScheme B S hS).map f) := by
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f) := hf
     have : IsIso X.scheme.topIso.hom := X.scheme.topIso.isIso_hom
-    have : Etale X.scheme.topIso.hom := inferInstance
-    exact Etale.etale_comp _ (f := X.scheme.topIso.hom)
-  have hr : Etale r.hom := by simpa [r] using hcomp
+    have : AlgebraicGeometry.Etale X.scheme.topIso.hom := inferInstance
+    exact AlgebraicGeometry.Etale.etale_comp _ (f := X.scheme.topIso.hom)
+  have hr : AlgebraicGeometry.Etale r.hom := by simpa [r] using hcomp
   exact hP (MorphismOfGerms.mk r) ⟨r, rfl, hr⟩
 
 /-- An étale-local property of germs takes the same value on any two étale scheme charts at
 the same point of an algebraic space. -/
-theorem chart_germ_property_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem chart_germ_property_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ F)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (hb : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     (q : FieldValuedPoint B S hS (yoneda.obj V))
@@ -193,9 +195,9 @@ theorem chart_germ_property_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
     refine ⟨j, ?_⟩
     change q'.value = (yoneda.map mV).app _ t
     simpa [q', w, wV, mV, FieldValuedPoint.map, FieldValuedPoint.siteObject] using htsnd.symm
-  have hEtU : Etale (T.map mU) :=
+  have hEtU : AlgebraicGeometry.Etale (T.map mU) :=
     hb.property a (yoneda.map mV) mU (by simpa [mV, hmU] using hpb.flip)
-  have hEtV : Etale (T.map mV) :=
+  have hEtV : AlgebraicGeometry.Etale (T.map mV) :=
     ha.property b (yoneda.map mU) mV (by simpa [mV, hmU] using hpb)
   rw [← schemePoint_eq_of_dominates B S hS U hdomU,
     ← schemePoint_eq_of_dominates B S hS V hdomV]
@@ -206,20 +208,20 @@ theorem chart_germ_property_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 holds at every étale scheme chart over a point of an algebraic space exactly when it holds at
 some such chart. -/
 @[stacks 04N2 "equivalence of chart conditions"]
-theorem forall_etale_chart_iff_exists_etale_chart (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem forall_etale_chart_iff_exists_etale_chart (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (x : points B S hS F)
     (P : GermOfScheme.{u} → Prop) (hP : GermOfScheme.IsEtaleLocal P) :
     (∀ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a →
       ∀ p : FieldValuedPoint B S hS (yoneda.obj U),
         pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x →
         P ⟨(BigFppfOver.toScheme B S hS).obj U, schemePoint B S hS U p⟩) ↔
     (∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
         pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x ∧
@@ -234,24 +236,24 @@ theorem forall_etale_chart_iff_exists_etale_chart (B : BigFppfSite.{u}) (S : Sch
     exact (chart_germ_property_iff B S hS hF a b ha hb p q (hxp.trans hxq.symm) P hP).mp hPp
 
 /-- A presheaf isomorphic to a represented one is an algebraic space. -/
-private theorem isAlgebraicSpace_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isAlgebraicSpace_of_iso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (X : BigFppfOver B S hS)
     (e : yoneda.obj X ≅ F) : IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_relativelyRepresentable B S hS e.inv
     (Functor.relativelyRepresentable.of_isIso yoneda e.inv)
-    (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS X)
+    (isAlgebraicSpace_yoneda B S hS X)
 
 /-- **Stacks 04N2, the representable case.** For a represented algebraic space the
 every-chart condition is the property of the germ of its representing scheme at the
 corresponding scheme point. -/
 @[stacks 04N2 "representable case"]
-theorem forall_etale_chart_iff_of_representable (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem forall_etale_chart_iff_of_representable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (X : BigFppfOver B S hS)
     (e : yoneda.obj X ≅ F) (p : FieldValuedPoint B S hS (yoneda.obj X))
     (P : GermOfScheme.{u} → Prop) (hP : GermOfScheme.IsEtaleLocal P) :
     (∀ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a →
       ∀ q : FieldValuedPoint B S hS (yoneda.obj U),
         pointsMap B S hS (yoneda.obj U) a (q.class B S hS (yoneda.obj U)) =
@@ -269,13 +271,13 @@ theorem forall_etale_chart_iff_of_representable (B : BigFppfSite.{u}) (S : Schem
 condition is the property of the germ of its representing scheme at the corresponding scheme
 point. -/
 @[stacks 04N2 "representable case, existential condition"]
-theorem exists_etale_chart_iff_of_representable (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_etale_chart_iff_of_representable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (X : BigFppfOver B S hS)
     (e : yoneda.obj X ≅ F) (p : FieldValuedPoint B S hS (yoneda.obj X))
     (P : GermOfScheme.{u} → Prop) (hP : GermOfScheme.IsEtaleLocal P) :
     (∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       ∃ q : FieldValuedPoint B S hS (yoneda.obj U),
         pointsMap B S hS (yoneda.obj U) a (q.class B S hS (yoneda.obj U)) =
@@ -290,3 +292,4 @@ theorem exists_etale_chart_iff_of_representable (B : BigFppfSite.{u}) (S : Schem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

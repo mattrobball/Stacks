@@ -22,13 +22,15 @@ the others because `C` is unramified over `k[x]_x`.
 * `AlgebraicGeometry.TameMultiplicativeGroup.exists_level_forall_isUnramifiedAt`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial IntermediateField
+open _root_.CategoryTheory _root_.Polynomial _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] localAwayAlgebra localAwayToAlgebra
 
@@ -166,7 +168,7 @@ include hfin hfu hψ in
 the integral closure of `F[s]` in `N` is unramified at every prime containing `s`. -/
 theorem exists_forall_level_isUnramifiedAt_zero
     (htame : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartZero k)
-      (Spec.map (CommRingCat.ofHom φ))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) :
     ∃ E₀ : ℕ, E₀ ≠ 0 ∧ (ringChar k).Coprime E₀ ∧ ∀ m, E₀ ∣ towerN k m →
       ∀ (P : Ideal (integralClosure (Algebra.adjoin (towerField k m) {levelGen k m})
         (coverField k m ψ))) [P.IsPrime],
@@ -187,7 +189,7 @@ include hfin hfu hψ in
 the integral closure of `F[s⁻¹]` in `N` is unramified at every prime containing `s⁻¹`. -/
 theorem exists_forall_level_isUnramifiedAt_infty
     (htame : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartInfty k)
-      (Spec.map (CommRingCat.ofHom φ))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) :
     ∃ E₁ : ℕ, E₁ ≠ 0 ∧ (ringChar k).Coprime E₁ ∧ ∀ m, E₁ ∣ towerN k m →
       ∀ (P : Ideal (integralClosure (Algebra.adjoin (towerField k m) {(levelGen k m)⁻¹})
         (coverField k m ψ))) [P.IsPrime],
@@ -283,9 +285,9 @@ include hfin hfu hψ in
 `F[s]` and of `F[s⁻¹]` in `N` are unramified at every prime. -/
 theorem exists_level_forall_isUnramifiedAt
     (h₀ : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartZero k)
-      (Spec.map (CommRingCat.ofHom φ)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
     (h₁ : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartInfty k)
-      (Spec.map (CommRingCat.ofHom φ))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) :
     ∃ m, (∀ (P : Ideal (integralClosure (Algebra.adjoin (towerField k m) {levelGen k m})
         (coverField k m ψ))) [P.IsPrime],
         Algebra.IsUnramifiedAt (Algebra.adjoin (towerField k m) {levelGen k m}) P) ∧
@@ -314,3 +316,4 @@ end Cover
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

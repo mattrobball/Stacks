@@ -44,7 +44,7 @@ perfectness either.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StrictlyPerfect
+open AlgebraicGeometry CategoryTheory _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -61,7 +61,7 @@ structure EnvelopePresentation {X : Scheme.{u}} (E : DerivedCategory X.Modules) 
   /-- The morphism to the ambient scheme. -/
   f : Y ⟶ X
   /-- The morphism is an envelope: proper and completely decomposed. -/
-  envelope : IsEnvelope f
+  envelope : AlgebraicGeometry.IsEnvelope f
   /-- The complex of finite locally free modules representing the derived pullback. -/
   P : CochainComplex Y.Modules ℤ
   /-- Its terms are finite locally free and vanish outside a finite range of degrees near each
@@ -85,7 +85,7 @@ finite locally free modules on its source, and an isomorphism of that complex wi
 pullback of `E` exist. -/
 theorem hasDefinedChernClasses_iff {X : Scheme.{u}} (E : DerivedCategory X.Modules) :
     HasDefinedChernClasses E ↔
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (P : CochainComplex Y.Modules ℤ),
+      ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (P : CochainComplex Y.Modules ℤ),
         IsLocallyBoundedFiniteLocallyFree P ∧
           Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
             f.toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) :=

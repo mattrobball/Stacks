@@ -116,7 +116,7 @@ graded module.** The inclusion of the finitely generated modules preserves finit
 the inclusion of a weak Serre class, and `kerObj` is a kernel in all graded modules. -/
 public def kerObjIso {X Y : FiniteGradedModules.{u, v, w} 𝒮} (f : X ⟶ Y) :
     (kernel f).obj ≅ kerObj f.hom :=
-  haveI := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
+  haveI := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
     (C := GradedModuleCat.{u, v, w} 𝒮) (fun M => Module.Finite S M.carrier)
   PreservesKernel.iso (ObjectProperty.ι (C := GradedModuleCat.{u, v, w} 𝒮)
       (fun M => Module.Finite S M.carrier)) f ≪≫
@@ -126,7 +126,7 @@ public def kerObjIso {X Y : FiniteGradedModules.{u, v, w} 𝒮} (f : X ⟶ Y) :
 underlying graded module.** -/
 public def cokerObjIso {X Y : FiniteGradedModules.{u, v, w} 𝒮} (f : X ⟶ Y) :
     (cokernel f).obj ≅ cokerObj f.hom :=
-  haveI := ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+  haveI := CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
     (C := GradedModuleCat.{u, v, w} 𝒮) (fun M => Module.Finite S M.carrier)
   PreservesCokernel.iso (ObjectProperty.ι (C := GradedModuleCat.{u, v, w} 𝒮)
       (fun M => Module.Finite S M.carrier)) f ≪≫

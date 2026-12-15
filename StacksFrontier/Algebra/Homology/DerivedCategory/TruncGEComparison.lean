@@ -75,6 +75,7 @@ a synthesized instance.
 * [Stacks Project, Tag 0FNG](https://stacks.math.columbia.edu/tag/0FNG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -83,6 +84,7 @@ open CategoryTheory.Triangulated DerivedCategory Category
 universe w v u
 
 namespace CategoryTheory.Triangulated.TStructure
+open scoped _root_.CategoryTheory.Triangulated.TStructure
 
 variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] (t : TStructure D)
@@ -113,6 +115,7 @@ theorem isIso_descTruncGE_of_distTriang {A X Y : D} (n : ℤ) (f : X ⟶ Y) [t.I
 end CategoryTheory.Triangulated.TStructure
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -125,13 +128,13 @@ already strictly `≥ b` complex `K.truncGE b`. -/
 def truncGEMapOfLE (K : CochainComplex C ℤ) {a b : ℤ} (h : a ≤ b) :
     K.truncGE a ⟶ K.truncGE b :=
   haveI : (K.truncGE b).IsStrictlyGE a := (K.truncGE b).isStrictlyGE_of_ge a b h
-  truncGEMap (K.πTruncGE b) a ≫ inv ((K.truncGE b).πTruncGE a)
+  _root_.CochainComplex.truncGEMap (K.πTruncGE b) a ≫ inv ((K.truncGE b).πTruncGE a)
 
 /-- A morphism into a strictly `≥ n` complex factors through the truncation projection. -/
 private theorem πTruncGE_comp_truncGEMap_comp_inv {K L : CochainComplex C ℤ} (φ : K ⟶ L) (n : ℤ)
-    [L.IsStrictlyGE n] : K.πTruncGE n ≫ truncGEMap φ n ≫ inv (L.πTruncGE n) = φ :=
+    [L.IsStrictlyGE n] : K.πTruncGE n ≫ _root_.CochainComplex.truncGEMap φ n ≫ inv (L.πTruncGE n) = φ :=
   (Category.assoc _ _ _).symm.trans
-    ((congrArg (fun z ↦ z ≫ inv (L.πTruncGE n)) (πTruncGE_naturality φ n)).trans
+    ((congrArg (fun z ↦ z ≫ inv (L.πTruncGE n)) (_root_.CochainComplex.πTruncGE_naturality φ n)).trans
       ((Category.assoc _ _ _).trans
         ((congrArg (fun z ↦ φ ≫ z) (IsIso.hom_inv_id (L.πTruncGE n))).trans
           (Category.comp_id _))))
@@ -139,7 +142,7 @@ private theorem πTruncGE_comp_truncGEMap_comp_inv {K L : CochainComplex C ℤ} 
 /-- The comparison of truncations is compatible with the canonical projections. -/
 @[simp]
 theorem πTruncGE_comp_truncGEMapOfLE (K : CochainComplex C ℤ) {a b : ℤ} (h : a ≤ b) :
-    K.πTruncGE a ≫ K.truncGEMapOfLE h = K.πTruncGE b :=
+    K.πTruncGE a ≫ (Stacks.CochainComplex.truncGEMapOfLE K h) = K.πTruncGE b :=
   have : (K.truncGE b).IsStrictlyGE a := (K.truncGE b).isStrictlyGE_of_ge a b h
   πTruncGE_comp_truncGEMap_comp_inv (K.πTruncGE b) a
 
@@ -178,7 +181,7 @@ theorem isIso_descTruncGE_Q_map_πTruncGE (K : CochainComplex C ℤ) (n : ℤ) :
     · refine Eq.trans (congrArg (fun z => (triangleOfSES hSES).mor₃ ≫ z)
         (CategoryTheory.Functor.map_id (shiftFunctor (DerivedCategory C) (1 : ℤ)) _)) ?_
       exact (Category.comp_id _).trans (Iso.hom_inv_id_assoc ε _).symm
-  exact TStructure.isIso_descTruncGE_of_distTriang TStructure.t n _ _ _ hmem
+  exact CategoryTheory.Triangulated.TStructure.isIso_descTruncGE_of_distTriang TStructure.t n _ _ _ hmem
     (inferInstanceAs (TStructure.t.IsLE (Q.obj (K.truncLE (n - 1))) (n - 1)))
 
 /-- **A quasi-isomorphism in degrees `≥ n` onto a strictly `≥ n` complex computes the
@@ -206,3 +209,4 @@ theorem isIso_descTruncGE_Q_map {K L : CochainComplex C ℤ} (φ : K ⟶ L) (n :
 end DerivedCategory
 
 end
+end Stacks

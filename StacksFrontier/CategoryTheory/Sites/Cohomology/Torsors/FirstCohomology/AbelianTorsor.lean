@@ -169,7 +169,7 @@ public def torsorSetoid (H : Sheaf J AddCommGrpCat.{t}) : Setoid (AbelianTorsor 
 @[sga "4½ Arcata 1.6.6"]
 public def torsorIsoClasses (H : Sheaf J AddCommGrpCat.{t}) :
     Type (max u v (t + 1)) :=
-  Quotient (torsorSetoid H)
+  _root_.Quotient (torsorSetoid H)
 
 /-- The action map of a pseudo-torsor at a single section is bijective. -/
 private theorem act_bijective_at {G : SheafOfGroups (C := C) J} (F : PseudoTorsor G)

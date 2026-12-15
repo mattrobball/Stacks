@@ -41,17 +41,19 @@ The local Noetherianity hypotheses of the third result are not used; they appear
 * [Stacks Project, Tag 0DRM](https://stacks.math.columbia.edu/tag/0DRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Relative dimension at a point of a represented algebraic space is the local dimension of
 the scheme theoretic fibre.** For a morphism `g : W ⟶ V` of the big fppf category of `S` and a
@@ -74,7 +76,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a morphism `g : W ⟶ V` of the big fppf category of `S` whose induced 1-morphism of
 algebraic stacks is locally of finite type, the relative dimension of Stacks 0DRG of that
@@ -147,3 +149,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,15 +42,17 @@ spectrum of an excellent ring.
 * [Stacks Project, Tag 0C23](https://stacks.math.columbia.edu/tag/0C23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring map essentially of finite type in Mathlib's sense is essentially of finite type in
 the Stacks sense of [Stacks, Tag 00QM]: the target is a localization of the finitely generated
@@ -66,26 +68,26 @@ theorem isEssentiallyOfFiniteType_of_essFiniteType {R S : Type u} [CommRing R] [
 /-- The structure map `C ⟶ 𝒪_{Y, y}` of a scheme `Y` locally of finite type over `Spec C` (the
 localization `C ⟶ 𝒪_{Spec C, f(y)}` followed by the stalk map of `f`) is essentially of finite
 type: a localization followed by a stalk map of a morphism locally of finite type. -/
-theorem essFiniteType_stalkStructureMap {C : Type u} [CommRing C] {Y : Scheme.{u}}
-    (f : Y ⟶ Spec (.of C)) [LocallyOfFiniteType f] (y : Y) :
-    ((f.stalkMap y).hom.comp ((Scheme.ΓSpecIso (.of C)).inv ≫
-      (Spec (.of C)).presheaf.germ ⊤ (f.base y) (by simp)).hom).EssFiniteType := by
+theorem essFiniteType_stalkStructureMap {C : Type u} [CommRing C] {Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of C)) [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y) :
+    ((f.stalkMap y).hom.comp ((AlgebraicGeometry.Scheme.ΓSpecIso (.of C)).inv ≫
+      (AlgebraicGeometry.Spec (.of C)).presheaf.germ ⊤ (f.base y) (by simp)).hom).EssFiniteType := by
   have := (f.base y).isPrime
   have h0 : (algebraMap C (Localization.AtPrime (f.base y).asIdeal)).EssFiniteType := by
     rw [RingHom.essFiniteType_algebraMap]
     exact Algebra.EssFiniteType.of_isLocalization _ (f.base y).asIdeal.primeCompl
-  have hiso : (Spec.stalkIso (.of C) (f.base y)).inv.hom.EssFiniteType :=
+  have hiso : (AlgebraicGeometry.Spec.stalkIso (.of C) (f.base y)).inv.hom.EssFiniteType :=
     (RingHom.FiniteType.of_surjective _
-      (asIso (Spec.stalkIso (.of C) (f.base y)).inv).commRingCatIsoToRingEquiv.surjective
+      (asIso (AlgebraicGeometry.Spec.stalkIso (.of C) (f.base y)).inv).commRingCatIsoToRingEquiv.surjective
       ).essFiniteType
-  have h1 : ((Scheme.ΓSpecIso (.of C)).inv ≫
-      (Spec (.of C)).presheaf.germ ⊤ (f.base y) (by simp)).hom.EssFiniteType := by
+  have h1 : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of C)).inv ≫
+      (AlgebraicGeometry.Spec (.of C)).presheaf.germ ⊤ (f.base y) (by simp)).hom.EssFiniteType := by
     have e := congrArg CommRingCat.Hom.hom
-      (Spec.algebraMap_stalkIso_inv (R := .of C) (x := f.base y))
+      (AlgebraicGeometry.Spec.algebraMap_stalkIso_inv (R := .of C) (x := f.base y))
     rw [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at e
     rw [← e]
     exact h0.comp hiso
-  exact h1.comp (LocallyOfFiniteType.stalkMap f y)
+  exact h1.comp (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f y)
 
 /-- Excellence along a ring map essentially of finite type ([Stacks, Tag 07QU]). -/
 @[ega "IV 7.8.3" "more general"]
@@ -99,7 +101,7 @@ theorem isExcellent_of_essFiniteType {R S : Type u} [CommRing R] [CommRing S] {f
 are excellent. -/
 @[ega "IV 7.8.3" "(ii), special case"]
 theorem isExcellent_stalk_of_locallyOfFiniteType {C : Type u} [CommRing C] (hC : IsExcellent C)
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of C)) [LocallyOfFiniteType f] (y : Y) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of C)) [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y) :
     IsExcellent (Y.presheaf.stalk y) :=
   isExcellent_of_essFiniteType (essFiniteType_stalkStructureMap f y) hC
 
@@ -120,11 +122,11 @@ theorem isNormalRing_adicCompletion_of_isExcellent_of_isNormalRing (R : Type u) 
 /-- **A normal Noetherian scheme of dimension at most two locally of finite type over an
 excellent ring has finitely many singular points.** An excellent ring is J-2. -/
 theorem finite_singularLocus_of_locallyOfFiniteType_of_isExcellent {C : Type u} [CommRing C]
-    (hC : IsExcellent C) {X : Scheme.{u}} [IsNoetherian X] [IsNormal X]
-    (f : X ⟶ Spec (.of C)) [LocallyOfFiniteType f] (hdim : topologicalKrullDim X ≤ 2) :
+    (hC : IsExcellent C) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [IsNormal X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of C)) [AlgebraicGeometry.LocallyOfFiniteType f] (hdim : topologicalKrullDim X ≤ 2) :
     (singularLocus X).Finite := by
   have : IsNoetherianRing C := hC.1.1
-  have : IsLocallyNoetherian (Spec (.of C)) := isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of C)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   exact finite_singularLocus_of_isJ2 X hdim
     (Scheme.isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian
       ((Scheme.isJ2_Spec_iff C).mpr hC.1.2.2) f)
@@ -132,3 +134,4 @@ theorem finite_singularLocus_of_locallyOfFiniteType_of_isExcellent {C : Type u} 
 end AlgebraicGeometry
 
 end
+end Stacks

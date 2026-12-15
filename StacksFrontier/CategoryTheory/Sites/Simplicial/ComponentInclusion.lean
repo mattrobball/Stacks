@@ -77,9 +77,10 @@ finite connected limits is
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
 
 universe u w
 
@@ -328,7 +329,7 @@ instance componentFunctor_isContinuous (S : SimplicialSiteSituation.{u})
           exact (cancel_epi (eqToHom (Functor.congr_obj hmapId
             ((C.underlying.map α₁).toFunctor.obj X.fiber)))).mp h'
         let v : X ⟶ (⟨Opposite.op n,
-            (C.underlying.map α₁).toFunctor.obj X.fiber⟩ : Grothendieck C.underlying) :=
+            (C.underlying.map α₁).toFunctor.obj X.fiber⟩ : CategoryTheory.Grothendieck C.underlying) :=
           ⟨α₁, 𝟙 _⟩
         have hA : (C.underlying.map (𝟙 (Opposite.op n))).toFunctor.obj
             ((C.underlying.map α₁).toFunctor.obj X.fiber) =
@@ -336,9 +337,9 @@ instance componentFunctor_isContinuous (S : SimplicialSiteSituation.{u})
         have hfac : ∀ {Y} (u : (C.underlying.map α₁).toFunctor.obj X.fiber ⟶ Y),
             (⟨α₁, u⟩ : X ⟶ F.obj Y) = v ≫ F.map u := by
           intro Y u
-          refine Grothendieck.ext _ _ (Category.comp_id α₁).symm ?_
+          refine CategoryTheory.Grothendieck.ext _ _ (Category.comp_id α₁).symm ?_
           have hR : (F.map u).fiber = eqToHom hA ≫ u := rfl
-          simp only [v, Grothendieck.comp_fiber, Functor.map_id, Category.id_comp, hR,
+          simp only [v, Grothendieck.comp_fiber, CategoryTheory.Functor.map_id, Category.id_comp, hR,
             eqToHom_trans_assoc]
         change ℱ.obj.map (Quiver.Hom.op (⟨α₁, u₁⟩ : X ⟶ F.obj Y₁)) (x g₁ hg₁) =
           ℱ.obj.map (Quiver.Hom.op (⟨α₁, u₂⟩ : X ⟶ F.obj Y₂)) (x g₂ hg₂)
@@ -412,7 +413,7 @@ noncomputable def componentLowerShriek_adjunction_restriction
     componentLowerShriek.{u, w} S n ⊣
       (componentFunctor S n).sheafPushforwardContinuous (Type w)
         (S.componentTopology n) S.totalTopology :=
-  (componentFunctor S n).sheafAdjunctionLowerShriek _ _ _
+  (Functor.sheafAdjunctionLowerShriek (componentFunctor S n) _ _ _)
 
 /-- The lower-shriek functor is left adjoint to inverse image along the morphism of topoi
 associated to a simplicial component. -/
@@ -422,8 +423,8 @@ noncomputable def componentLowerShriek_adjunction (S : SimplicialSiteSituation.{
     componentLowerShriek.{u, u} S n ⊣ (componentMorphism S n).inverseImage := by
   simpa [componentMorphism, gInv_eq_sheafPullbackCocontinuous] using
     (componentLowerShriek_adjunction_restriction.{u, u} S n).ofNatIsoRight
-      ((componentFunctor S n).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        _ _ _).symm
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (componentFunctor S n)
+        _ _ _)).symm
 
 end SimplicialSiteSituation
 
@@ -450,3 +451,4 @@ add_to_stacks 09WG "abelian_left_adjoint"
   CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
 
 end
+end Stacks

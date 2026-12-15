@@ -90,7 +90,7 @@ theorem one_le_ringKrullDim_quotient_of_ne_maximalIdeal {R : Type*} [CommRing R]
 
 /-- **The local ring of an integral scheme at a point outside a nonempty open has nonzero maximal
 ideal.** -/
-theorem maximalIdeal_stalk_ne_bot_of_notMem {X : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+theorem maximalIdeal_stalk_ne_bot_of_notMem {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     [Nonempty U.toScheme] {z : X} (hzU : z ∉ U) :
     maximalIdeal (X.presheaf.stalk z) ≠ ⊥ := by
   intro hbot
@@ -109,12 +109,12 @@ theorem maximalIdeal_stalk_ne_bot_of_notMem {X : Scheme.{u}} [IsIntegral X] {U :
 
 /-- **The maximal ideal of `𝒪^∧_{X, z}` is not an associated prime of `𝒪^∧_{X, z}`**, for `z` a
 point of an integral locally Noetherian scheme lying outside a nonempty open `U`. -/
-theorem not_isAssociatedPrimeStacks_maximalIdeal_completedStalk {X : Scheme.{u}} [IsIntegral X]
+theorem not_isAssociatedPrimeStacks_maximalIdeal_completedStalk {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {U : X.Opens} [Nonempty U.toScheme] {z : X} (hzU : z ∉ U) :
-    ¬ IsAssociatedPrimeStacks (X.completedLocalRingCat z) (X.completedLocalRingCat z)
-      (maximalIdeal (X.completedLocalRingCat z)) := by
+    ¬ IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRingCat X z)) ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))
+      (maximalIdeal ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))) := by
   obtain ⟨a, haM, ha0⟩ := Submodule.ne_bot_iff _ |>.mp (maximalIdeal_stalk_ne_bot_of_notMem hzU)
-  refine not_isAssociatedPrimeStacks_of_flat_of_mem (f := (X.toCompletedLocalRing z).hom)
+  refine not_isAssociatedPrimeStacks_of_flat_of_mem (f := ((AlgebraicGeometry.Scheme.toCompletedLocalRing X z)).hom)
     (AdicCompletion.flat_of_isNoetherian _) ha0 ?_
   rw [AdicCompletion.maximalIdeal_eq_map]
   exact Ideal.mem_map_of_mem _ haM
@@ -129,15 +129,15 @@ elements — with `dim(𝒪^∧_{X, z} ⧸ 𝔭) ≤ 1`, then `j_* 𝒪_U` is no
 @[stacks 0AWC "second paragraph, for an associated quotient of the completion of dimension at \
 most one", ega "IV 7.2.4" "(e) ⇒ (f)"]
 theorem not_isCoherent_pushforward_structureSheaf_of_isAssociatedPrime_completedStalk_le_one
-    {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {U : X.Opens}
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {U : X.Opens}
     [Nonempty U.toScheme] {z : X} (hzU : z ∉ U)
-    {p : PrimeSpectrum (X.completedLocalRingCat z)}
-    (hp : IsAssociatedPrimeStacks (X.completedLocalRingCat z) (X.completedLocalRingCat z)
+    {p : PrimeSpectrum ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))}
+    (hp : IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRingCat X z)) ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))
       p.asIdeal)
-    (hdim : ringKrullDim (X.completedLocalRingCat z ⧸ p.asIdeal) ≤ 1) :
-    ¬ ((Scheme.Modules.pushforward U.ι).obj (SheafOfModules.unit _)).IsCoherent := by
+    (hdim : ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRingCat X z) ⧸ p.asIdeal) ≤ 1) :
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (SheafOfModules.unit _))) := by
   have := p.isPrime
-  rcases eq_or_ne p.asIdeal (maximalIdeal (X.completedLocalRingCat z)) with hmax | hmax
+  rcases eq_or_ne p.asIdeal (maximalIdeal ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))) with hmax | hmax
   · exact absurd (hmax ▸ hp) (not_isAssociatedPrimeStacks_maximalIdeal_completedStalk hzU)
   · exact not_isCoherent_pushforward_structureSheaf_of_isAssociatedPrime_completedStalk hzU hp
       (le_antisymm hdim (one_le_ringKrullDim_quotient_of_ne_maximalIdeal p.asIdeal hmax))

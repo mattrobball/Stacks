@@ -43,7 +43,7 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 variable {Λ₁ Λ₂ : Type r} [CommRing Λ₁] [CommRing Λ₂] (φ : Λ₁ →+* Λ₂)
-  {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+  {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The comparison of the second diagram of [Stacks, Remark 0GL6]**,
 `Rf_!(E) ⊗^L_{Λ₁} Λ₂ ⟶ Rf_!(E ⊗^L_{Λ₁} Λ₂)`: the mate, for derived extension of coefficients

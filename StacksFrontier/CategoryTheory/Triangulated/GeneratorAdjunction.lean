@@ -78,13 +78,15 @@ paragraph of each of the two source proofs, with the geometric input isolated as
 * [Stacks Project, Tag 09SJ](https://stacks.math.columbia.edu/tag/09SJ)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-! ### Direct summands -/
 
@@ -97,20 +99,20 @@ retract of `Q` and every morphism from a shift of `Q` to `K` vanishes, then so d
 morphism from a shift of `P`: the shift functor carries the retract `P ⟶ Q ⟶ P` to a retract
 `P⟦a⟧ ⟶ Q⟦a⟧ ⟶ P⟦a⟧`, so a morphism `P⟦a⟧ ⟶ K` factors through `Q⟦a⟧`. -/
 theorem rightOrthogonal_shiftClosure_singleton_of_retract {P Q : C} (h : Retract P Q) {K : C}
-    (hK : ((singleton Q).shiftClosure ℤ).rightOrthogonal K) :
-    ((singleton P).shiftClosure ℤ).rightOrthogonal K := by
-  rw [rightOrthogonal_shiftClosure_ofObj_iff] at hK ⊢
+    (hK : ((ObjectProperty.singleton Q).shiftClosure ℤ).rightOrthogonal K) :
+    ((ObjectProperty.singleton P).shiftClosure ℤ).rightOrthogonal K := by
+  rw [Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hK ⊢
   intro _ a f
   rw [show f = (shiftFunctor C a).map h.i ≫ ((shiftFunctor C a).map h.r ≫ f) by
-        rw [← Category.assoc, ← Functor.map_comp, h.retract, Functor.map_id, Category.id_comp],
+        rw [← Category.assoc, ← Functor.map_comp, h.retract, CategoryTheory.Functor.map_id, Category.id_comp],
     hK () a ((shiftFunctor C a).map h.r ≫ f), comp_zero]
 
 /-- **An object with a weak generator as a direct summand is a weak generator.** An object right
 orthogonal to the shifts of `Q` is right orthogonal to the shifts of its retract `P`, hence
 zero. -/
 theorem isWeakTriangulatedGenerator_of_retract {P Q : C} (h : Retract P Q)
-    (hP : (singleton P).IsWeakTriangulatedGenerator) :
-    (singleton Q).IsWeakTriangulatedGenerator :=
+    (hP : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P))) :
+    (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton Q)) :=
   fun _ hK => hP _ (rightOrthogonal_shiftClosure_singleton_of_retract h hK)
 
 variable [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -126,21 +128,21 @@ additive. This is why the source's single generator `Q ⊕ K'` and the two-eleme
 family `{Q, K'}` are interchangeable. -/
 theorem rightOrthogonal_shiftClosure_singleton_biprod_iff (Q K E : C)
     [HasBinaryBiproduct Q K] :
-    ((singleton (Q ⊞ K)).shiftClosure ℤ).rightOrthogonal E ↔
-      ((singleton Q).shiftClosure ℤ).rightOrthogonal E ∧
-        ((singleton K).shiftClosure ℤ).rightOrthogonal E := by
+    ((ObjectProperty.singleton (Q ⊞ K)).shiftClosure ℤ).rightOrthogonal E ↔
+      ((ObjectProperty.singleton Q).shiftClosure ℤ).rightOrthogonal E ∧
+        ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E := by
   refine ⟨fun h => ⟨rightOrthogonal_shiftClosure_singleton_of_retract
       ⟨biprod.inl, biprod.fst, by simp⟩ h,
     rightOrthogonal_shiftClosure_singleton_of_retract ⟨biprod.inr, biprod.snd, by simp⟩ h⟩,
     fun ⟨hQ, hK⟩ => ?_⟩
-  rw [rightOrthogonal_shiftClosure_ofObj_iff] at hQ hK ⊢
+  rw [Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hQ hK ⊢
   intro _ a f
   have htotal : (shiftFunctor C a).map (biprod.fst (X := Q) (Y := K)) ≫
         (shiftFunctor C a).map (biprod.inl (X := Q) (Y := K)) +
       (shiftFunctor C a).map (biprod.snd (X := Q) (Y := K)) ≫
         (shiftFunctor C a).map (biprod.inr (X := Q) (Y := K)) = 𝟙 _ := by
     rw [← Functor.map_comp, ← Functor.map_comp, ← Functor.map_add, biprod.total,
-      Functor.map_id]
+      CategoryTheory.Functor.map_id]
   rw [show f = ((shiftFunctor C a).map biprod.fst ≫ (shiftFunctor C a).map biprod.inl +
         (shiftFunctor C a).map biprod.snd ≫ (shiftFunctor C a).map biprod.inr) ≫ f by
       rw [htotal, Category.id_comp],
@@ -169,10 +171,10 @@ morphism `Q⟦a⟧ ⟶ R (L E)`, which composed with the inverse of the unit is 
 vanishes. -/
 theorem rightOrthogonal_shiftClosure_singleton_map_of_isIso_unit {L : C ⥤ D} {R : D ⥤ C}
     (adj : L ⊣ R) [L.CommShift ℤ] {Q E : C} (hE : IsIso (adj.unit.app E))
-    (hQ : ((singleton Q).shiftClosure ℤ).rightOrthogonal E) :
-    ((singleton (L.obj Q)).shiftClosure ℤ).rightOrthogonal (L.obj E) := by
+    (hQ : ((ObjectProperty.singleton Q).shiftClosure ℤ).rightOrthogonal E) :
+    ((ObjectProperty.singleton (L.obj Q)).shiftClosure ℤ).rightOrthogonal (L.obj E) := by
   have : R.IsRightAdjoint := adj.isRightAdjoint
-  rw [rightOrthogonal_shiftClosure_ofObj_iff] at hQ ⊢
+  rw [Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hQ ⊢
   intro _ a g
   set e := (L.commShiftIso (A := ℤ) a).app Q with he
   -- The adjoint of `e.hom ≫ g`, read in `C`.
@@ -198,11 +200,11 @@ complex `K` on generators of the ideal cutting out `X \ U` forces `E = Rj_*(E|_U
 with the identification of `R(V → X)_*` with extension by zero, [Stacks, Tag 08DF]. -/
 theorem isZero_of_rightOrthogonal_of_adjunction {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     [L.CommShift ℤ] {Q K : C} {P : D} (hret : Retract P (L.obj Q))
-    (hP : (singleton P).IsWeakTriangulatedGenerator)
-    (hunit : ∀ E : C, ((singleton K).shiftClosure ℤ).rightOrthogonal E →
+    (hP : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)))
+    (hunit : ∀ E : C, ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E →
       IsIso (adj.unit.app E))
-    (E : C) (hQ : ((singleton Q).shiftClosure ℤ).rightOrthogonal E)
-    (hK : ((singleton K).shiftClosure ℤ).rightOrthogonal E) :
+    (E : C) (hQ : ((ObjectProperty.singleton Q).shiftClosure ℤ).rightOrthogonal E)
+    (hK : ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E) :
     IsZero E := by
   have : R.IsRightAdjoint := adj.isRightAdjoint
   have hiso := hunit E hK
@@ -217,10 +219,10 @@ hypothesis `hunit`. -/
 theorem isWeakTriangulatedGenerator_singleton_biprod_of_adjunction
     [∀ n : ℤ, (shiftFunctor C n).Additive] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     [L.CommShift ℤ] {Q K : C} [HasBinaryBiproduct Q K] {P : D} (hret : Retract P (L.obj Q))
-    (hP : (singleton P).IsWeakTriangulatedGenerator)
-    (hunit : ∀ E : C, ((singleton K).shiftClosure ℤ).rightOrthogonal E →
+    (hP : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)))
+    (hunit : ∀ E : C, ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E →
       IsIso (adj.unit.app E)) :
-    (singleton (Q ⊞ K)).IsWeakTriangulatedGenerator := fun E hE =>
+    (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (Q ⊞ K))) := fun E hE =>
   have h := (rightOrthogonal_shiftClosure_singleton_biprod_iff Q K E).1 hE
   isZero_of_rightOrthogonal_of_adjunction adj hret hP hunit E h.1 h.2
 
@@ -229,3 +231,4 @@ end Adjunction
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

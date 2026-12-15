@@ -149,16 +149,18 @@ setoids in one sentence, and that sentence is what is not formalized.
 * [Stacks Project, Tag 07XX](https://stacks.math.columbia.edu/tag/07XX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **Condition (3) of Stacks 07XN.** A category fibred in groupoids over the big fppf site of
 `S` is *representable by an algebraic space locally of finite presentation* when it is
@@ -206,7 +208,7 @@ cofiltered index categories in the universe of the schemes, which is the scope o
 form of Tag 06CX that the proof uses"]
 theorem isStackInSetoids_and_isLimitPreservingOnObjects_of_isRepresentableBySpaceLocallyOfFinPres
     (h : IsRepresentableBySpaceLocallyOfFinitePresentation B S hS 𝒳) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ∧
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ∧
       BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳
         (terminalCFG B S hS)
         (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳)) :=
@@ -244,7 +246,7 @@ algebraic-stack condition; the local-finite-presentation clause is Stacks 06CX r
 structure morphism, and costs nothing. -/
 theorem isRepresentableBySpaceLocallyOfFinitePresentation_of_isStackInSetoids
     (halg : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (hset : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS))
+    (hset : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳
       (terminalCFG B S hS)
       (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳))) :
@@ -261,7 +263,7 @@ This is the implication (2) ⟹ (1),
 followed by the implication (1) ⟹ (3) above. -/
 theorem isRepresentableBySpaceLocallyOfFinitePresentation_of_isLimitPreserving
     (halg : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (hset : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS))
+    (hset : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳) :
     IsRepresentableBySpaceLocallyOfFinitePresentation B S hS 𝒳 :=
   isRepresentableBySpaceLocallyOfFinitePresentation_of_isStackInSetoids B S hS 𝒳 halg hset
@@ -287,7 +289,7 @@ local finite presentation is Stacks 03XP part (1) for a morphism of the site
 `AlgebraicGeometry.Stack.hasRelativeProperty_of_equivalences`. -/
 theorem isRepresentableBySpaceLocallyOfFinitePresentation_schemeFibredCategory
     (U : BigFppfOver B S hS)
-    (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
+    (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
     IsRepresentableBySpaceLocallyOfFinitePresentation B S hS
       (schemeFibredCategory B S hS U) := by
   refine ⟨isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U, ?_⟩
@@ -353,7 +355,7 @@ documentation), and limit preservation on objects is what Stacks 07WI and Stacks
 consumers inside the proof of Stacks 07XX — ask for. -/
 theorem isLimitPreservingOnObjects_toTerminalCFG_schemeFibredCategory
     (U : BigFppfOver B S hS)
-    (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
+    (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS
       (schemeFibredCategory B S hS U) (terminalCFG B S hS)
       (Bicategory.InducedBicategory.mkHom
@@ -364,7 +366,7 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_schemeFibredCategory
 
 section TwoFibreProduct
 
-variable (𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (pf : 𝒳 ⟶ 𝒴) (qf : 𝒵 ⟶ 𝒴)
 
 /-- **A 2-fibre product of categories fibred in groupoids limit preserving on objects over a
@@ -435,7 +437,7 @@ space `Z` is the instance of that relative property at the final object of the s
 has no separate projection to it. -/
 theorem isRepresentableBySpaceLocallyOfFinitePresentation_twoFibreProduct_schemeFibredCategory
     (V : BigFppfOver B S hS)
-    (hV : LocallyOfFinitePresentation (B.inclusion.map V.hom))
+    (hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom))
     (y : schemeFibredCategory B S hS V ⟶ 𝒴)
     (hpf : IsRepresentableByAlgebraicSpaces B S hS pf.hom)
     (h𝒳 : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳
@@ -459,3 +461,4 @@ end TwoFibreProduct
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

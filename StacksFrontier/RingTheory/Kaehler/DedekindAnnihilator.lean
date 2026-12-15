@@ -37,11 +37,12 @@ Fitting ideal needs this; the reverse inclusion holds for every finite module.
 * [Stacks Project, Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA)
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **A prime of a Dedekind domain is principal modulo its square.** There is an element `π` of
 `P` with `P ≤ (π) + P²`; for a nonzero prime the ideals between `P²` and `P` are only `P` and
@@ -198,3 +199,4 @@ theorem annihilator_eq_fittingIdeal_zero_kaehlerDifferential [IsDedekindDomain A
 end Kaehler
 
 end
+end Stacks

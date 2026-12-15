@@ -65,35 +65,37 @@ satisfy `Q`; that is the `_of_members` form below.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Smoothness of morphisms of schemes contains the identities. Mathlib has the instance
 `Smooth (𝟙 X)` but not its packaging as `MorphismProperty.ContainsIdentities`, which is what the
 étale case of Stacks 07AK consumes. -/
 @[sga "1 II 1.3" "more general"]
-instance smooth_containsIdentities : MorphismProperty.ContainsIdentities (@Smooth) :=
+instance smooth_containsIdentities : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Smooth) :=
   ⟨fun _ ↦ inferInstance⟩
 
 namespace Stack
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
 
 /-- In a category fibred in groupoids every morphism is strongly cartesian over its own image
 (Stacks 003V). -/
 private lemma isStronglyCartesian_of_isFiberedInGroupoids
-    (hp : p.IsFiberedInGroupoids) {a b : X} (f : a ⟶ b) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {a b : X} (f : a ⟶ b) :
     p.IsStronglyCartesian (p.map f) f := by
   have : p.IsHomLift (p.map f) f := Functor.IsHomLift.map f
   exact hp.isStronglyCartesian_homLift (p.map f) f
 
-variable (Q : MorphismProperty Scheme.{u})
+variable (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- **The refinement property of the site associated to a category fibred in groupoids.** If
 every `τ`-covering sieve of the underlying category of schemes of `B` is refined by a covering
@@ -104,20 +106,20 @@ Two transports: first to the localization `(Sch/S)` of the base at `S`
 (`CategoryTheory.GrothendieckTopology.isRefinableBy_over`), then up the structure functor
 (`CategoryTheory.Functor.isRefinableBy_inheritedTopology`), where the cartesian lifts of a
 `Q`-refinement downstairs provide the refinement upstairs. -/
-theorem isRefinableBy_associatedTopology (hp : p.IsFiberedInGroupoids)
+theorem isRefinableBy_associatedTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes)
     [MorphismProperty.ContainsIdentities Q] [MorphismProperty.IsStableUnderComposition Q]
     [MorphismProperty.IsStableUnderBaseChange Q]
     (hτ : ∀ ⦃V : B.Schemes⦄ (T : Sieve V), T ∈ τ V →
-      τ.IsRefinableBy (Q.inverseImage B.inclusion) T)
+      (CategoryTheory.GrothendieckTopology.IsRefinableBy τ (Q.inverseImage B.inclusion) T))
     ⦃x : X⦄ (T : Sieve x) (hT : T ∈ associatedTopology B S hS p τ x) :
-    (associatedTopology B S hS p τ).IsRefinableBy
+    (CategoryTheory.GrothendieckTopology.IsRefinableBy (associatedTopology B S hS p τ)
       (((Q.inverseImage B.inclusion).inverseImage
-        (BigFppfOver.forget B S hS)).inverseImage p) T := by
+        (BigFppfOver.forget B S hS)).inverseImage p) T) := by
   have : p.IsFibered := hp.isFibered
-  exact p.isRefinableBy_inheritedTopology
+  exact (CategoryTheory.Functor.isRefinableBy_inheritedTopology p
     (isStronglyCartesian_of_isFiberedInGroupoids B S hS p hp) _ _
-    (τ.isRefinableBy_over (Q.inverseImage B.inclusion) (B.obj hS) hτ) T hT
+    ((CategoryTheory.GrothendieckTopology.isRefinableBy_over τ (Q.inverseImage B.inclusion) (B.obj hS) hτ)) T hT)
 
 /-- **Stacks 07AK, continuity.** Let `p : 𝒳 ⥤ (Sch/S)` be a category fibred in groupoids over the
 big fppf category of a scheme `S` in `B`, endowed with the site of Stacks 06TP for a topology `τ`
@@ -125,24 +127,24 @@ on the underlying category of schemes of `B`, and let `P` cut out a full subcate
 under the morphisms lying over `Q`-morphisms of schemes. If every `τ`-covering sieve is refined by
 a covering family of `Q`-morphisms, the inclusion of the full subcategory is continuous for the
 topology it inherits (Stacks 06NV). -/
-theorem isContinuous_ι_associatedTopology (hp : p.IsFiberedInGroupoids)
+theorem isContinuous_ι_associatedTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (P : ObjectProperty X)
     [MorphismProperty.ContainsIdentities Q] [MorphismProperty.IsStableUnderComposition Q]
     [MorphismProperty.IsStableUnderBaseChange Q]
     (hτ : ∀ ⦃V : B.Schemes⦄ (T : Sieve V), T ∈ τ V →
-      τ.IsRefinableBy (Q.inverseImage B.inclusion) T)
+      (CategoryTheory.GrothendieckTopology.IsRefinableBy τ (Q.inverseImage B.inclusion) T))
     (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Q (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsContinuous (P.ι.inheritedTopology (associatedTopology B S hS p τ))
+    P.ι.IsContinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p τ)))
       (associatedTopology B S hS p τ) := by
   have hcart : ∀ {a b : X} (f : a ⟶ b), p.IsStronglyCartesian (p.map f) f :=
     isStronglyCartesian_of_isFiberedInGroupoids B S hS p hp
   have : p.IsFibered := hp.isFibered
-  have := p.isStableUnderBaseChange_inverseImage hcart
-    ((Q.inverseImage B.inclusion).inverseImage (BigFppfOver.forget B S hS))
-  exact ObjectProperty.isContinuous_ι_inheritedTopology
+  have := (CategoryTheory.Functor.isStableUnderBaseChange_inverseImage p hcart
+    ((Q.inverseImage B.inclusion).inverseImage (BigFppfOver.forget B S hS)))
+  exact CategoryTheory.ObjectProperty.isContinuous_ι_inheritedTopology
     (Q := ((Q.inverseImage B.inclusion).inverseImage
       (BigFppfOver.forget B S hS)).inverseImage p)
-    (fun _ _ _ g f _ ↦ p.hasPullback_of_forall_isStronglyCartesian hcart g f)
+    (fun _ _ _ g f _ ↦ (CategoryTheory.Functor.hasPullback_of_forall_isStronglyCartesian p hcart g f))
     (fun _ _ f hf hy ↦ hclose f hf hy)
     (isRefinableBy_associatedTopology B S hS p Q hp τ hτ)
 
@@ -150,16 +152,16 @@ theorem isContinuous_ι_associatedTopology (hp : p.IsFiberedInGroupoids)
 `AlgebraicGeometry.Stack.isContinuous_ι_associatedTopology` the inclusion of the full subcategory
 is also cocontinuous: a covering sieve of an object of the subcategory, refined by a covering
 family of `Q`-morphisms, has all the sources of that family in the subcategory by closure. -/
-theorem isCocontinuous_ι_associatedTopology (hp : p.IsFiberedInGroupoids)
+theorem isCocontinuous_ι_associatedTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (P : ObjectProperty X)
     [MorphismProperty.ContainsIdentities Q] [MorphismProperty.IsStableUnderComposition Q]
     [MorphismProperty.IsStableUnderBaseChange Q]
     (hτ : ∀ ⦃V : B.Schemes⦄ (T : Sieve V), T ∈ τ V →
-      τ.IsRefinableBy (Q.inverseImage B.inclusion) T)
+      (CategoryTheory.GrothendieckTopology.IsRefinableBy τ (Q.inverseImage B.inclusion) T))
     (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Q (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsCocontinuous (P.ι.inheritedTopology (associatedTopology B S hS p τ))
+    P.ι.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p τ)))
       (associatedTopology B S hS p τ) :=
-  ObjectProperty.isCocontinuous_ι_inheritedTopology
+  CategoryTheory.ObjectProperty.isCocontinuous_ι_inheritedTopology
     (fun _ _ f hf hy ↦ hclose f hf hy)
     (isRefinableBy_associatedTopology B S hS p Q hp τ hτ)
 
@@ -180,26 +182,26 @@ covering families — as all five topologies of Stacks 03FF are — refinability
 that the members of a chosen covering family satisfy `Q`. -/
 theorem isRefinableBy_toGrothendieck_of_members ⦃V : B.Schemes⦄ (T : Sieve V)
     (hT : T ∈ K.toGrothendieck V) :
-    K.toGrothendieck.IsRefinableBy (Q.inverseImage B.inclusion) T :=
-  Precoverage.isRefinableBy_of_members (Q := Q.inverseImage B.inclusion)
+    (CategoryTheory.GrothendieckTopology.IsRefinableBy K.toGrothendieck (Q.inverseImage B.inclusion) T) :=
+  CategoryTheory.Precoverage.isRefinableBy_of_members (Q := Q.inverseImage B.inclusion)
     (fun _ _ _ _ _ _ ↦ inferInstance) (fun _ R hR _ g hg ↦ hK R hR g hg) T hT
 
 /-- **Stacks 07AK, continuity**, for an ambient topology generated by a chosen collection of
 covering families whose members satisfy `Q`. -/
-theorem isContinuous_ι_associatedTopology_of_members (hp : p.IsFiberedInGroupoids)
+theorem isContinuous_ι_associatedTopology_of_members (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (P : ObjectProperty X)
     (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Q (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsContinuous (P.ι.inheritedTopology (associatedTopology B S hS p K.toGrothendieck))
+    P.ι.IsContinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p K.toGrothendieck)))
       (associatedTopology B S hS p K.toGrothendieck) :=
   isContinuous_ι_associatedTopology B S hS p Q hp _ P
     (isRefinableBy_toGrothendieck_of_members B Q K hK) hclose
 
 /-- **Stacks 07AK, cocontinuity**, for an ambient topology generated by a chosen collection of
 covering families whose members satisfy `Q`. -/
-theorem isCocontinuous_ι_associatedTopology_of_members (hp : p.IsFiberedInGroupoids)
+theorem isCocontinuous_ι_associatedTopology_of_members (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (P : ObjectProperty X)
     (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Q (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsCocontinuous (P.ι.inheritedTopology (associatedTopology B S hS p K.toGrothendieck))
+    P.ι.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p K.toGrothendieck)))
       (associatedTopology B S hS p K.toGrothendieck) :=
   isCocontinuous_ι_associatedTopology B S hS p Q hp _ P
     (isRefinableBy_toGrothendieck_of_members B Q K hK) hclose
@@ -214,7 +216,7 @@ fppf precoverage is by definition joint surjectivity together with these two pro
 member. -/
 theorem flat_and_locallyOfFinitePresentation_of_mem_precoverage ⦃V : B.Schemes⦄
     (R : Presieve V) (hR : R ∈ B.precoverage V) ⦃W : B.Schemes⦄ (g : W ⟶ V) (hg : R g) :
-    Flat (B.inclusion.map g) ∧ LocallyOfFinitePresentation (B.inclusion.map g) := by
+    AlgebraicGeometry.Flat (B.inclusion.map g) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map g) := by
   obtain ⟨E, rfl, hE⟩ := hR
   exact (B.isFppfCovering_of_isCovering hE).2 (Presieve.map_map hg)
 
@@ -222,11 +224,11 @@ theorem flat_and_locallyOfFinitePresentation_of_mem_precoverage ⦃V : B.Schemes
 base change, hence usable as the closure property of Stacks 07AK in the fppf case. -/
 lemma flat_and_locallyOfFinitePresentation_instances :
     MorphismProperty.ContainsIdentities
-        ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) ∧
+        ((@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) ∧
       MorphismProperty.IsStableUnderComposition
-        ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) ∧
+        ((@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) ∧
       MorphismProperty.IsStableUnderBaseChange
-        ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) :=
+        ((@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   ⟨⟨fun _ ↦ ⟨inferInstance, inferInstance⟩⟩,
     MorphismProperty.IsStableUnderComposition.inf, MorphismProperty.IsStableUnderBaseChange.inf⟩
 
@@ -238,27 +240,27 @@ private alias flatLfp_instances := flat_and_locallyOfFinitePresentation_instance
 fibred in groupoids over the big fppf category of `S`, closed under the morphisms lying over a
 flat, locally finitely presented morphism of schemes, includes continuously into the fppf site of
 Stacks 06TP. -/
-theorem isContinuous_ι_fppfTopology (hp : p.IsFiberedInGroupoids) (P : ObjectProperty X)
-    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Flat (B.inclusion.map (p.map f).left) →
-      LocallyOfFinitePresentation (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsContinuous (P.ι.inheritedTopology (associatedTopology B S hS p B.topology))
+theorem isContinuous_ι_fppfTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (P : ObjectProperty X)
+    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), AlgebraicGeometry.Flat (B.inclusion.map (p.map f).left) →
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (p.map f).left) → P y → P x) :
+    P.ι.IsContinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p B.topology)))
       (associatedTopology B S hS p B.topology) := by
   obtain ⟨h₁, h₂, h₃⟩ := flatLfp_instances.{u}
   exact isContinuous_ι_associatedTopology_of_members B S hS p
-    ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) B.precoverage
+    ((@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) B.precoverage
     (flat_and_locallyOfFinitePresentation_of_mem_precoverage B) hp P
     fun _ _ f hf ↦ hclose f hf.1 hf.2
 
 /-- **Cocontinuity of the inclusion in Stacks 07AK, fppf case.** The same inclusion is
 cocontinuous. -/
-theorem isCocontinuous_ι_fppfTopology (hp : p.IsFiberedInGroupoids) (P : ObjectProperty X)
-    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Flat (B.inclusion.map (p.map f).left) →
-      LocallyOfFinitePresentation (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsCocontinuous (P.ι.inheritedTopology (associatedTopology B S hS p B.topology))
+theorem isCocontinuous_ι_fppfTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (P : ObjectProperty X)
+    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), AlgebraicGeometry.Flat (B.inclusion.map (p.map f).left) →
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (p.map f).left) → P y → P x) :
+    P.ι.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p B.topology)))
       (associatedTopology B S hS p B.topology) := by
   obtain ⟨h₁, h₂, h₃⟩ := flatLfp_instances.{u}
   exact isCocontinuous_ι_associatedTopology_of_members B S hS p
-    ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) B.precoverage
+    ((@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) B.precoverage
     (flat_and_locallyOfFinitePresentation_of_mem_precoverage B) hp P
     fun _ _ f hf ↦ hclose f hf.1 hf.2
 
@@ -268,7 +270,7 @@ section Etale
 
 variable (K : Precoverage B.Schemes)
   (hK : ∀ ⦃V : B.Schemes⦄ (R : Presieve V), R ∈ K V →
-    R.map B.inclusion ∈ Scheme.etalePrecoverage (B.inclusion.obj V))
+    R.map B.inclusion ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj V))
 
 include hK
 
@@ -277,27 +279,27 @@ covering family of schemes is smooth: it is étale, and an étale morphism is sm
 member condition of `AlgebraicGeometry.Stack.isContinuous_ι_associatedTopology_of_members` for
 `Q = Smooth` and any of the étale precoverages of Stacks 03FF. -/
 theorem smooth_of_mem_of_map_mem_etalePrecoverage ⦃V : B.Schemes⦄ (R : Presieve V)
-    (hR : R ∈ K V) ⦃W : B.Schemes⦄ (g : W ⟶ V) (hg : R g) : Smooth (B.inclusion.map g) := by
-  have : Etale (B.inclusion.map g) := (hK R hR).2 (Presieve.map_map hg)
+    (hR : R ∈ K V) ⦃W : B.Schemes⦄ (g : W ⟶ V) (hg : R g) : AlgebraicGeometry.Smooth (B.inclusion.map g) := by
+  have : AlgebraicGeometry.Etale (B.inclusion.map g) := (hK R hR).2 (Presieve.map_map hg)
   infer_instance
 
 /-- **Stacks 07AK, continuity, étale case.** A full subcategory of a category fibred in groupoids
 over the big fppf category of `S`, closed under the morphisms lying over a smooth morphism of
 schemes, includes continuously into the étale site of Stacks 06TP — for any of the étale
 precoverages of Stacks 03FF, i.e. any chosen collection of étale covering families. -/
-theorem isContinuous_ι_etaleTopology (hp : p.IsFiberedInGroupoids) (P : ObjectProperty X)
-    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Smooth (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsContinuous (P.ι.inheritedTopology (associatedTopology B S hS p K.toGrothendieck))
+theorem isContinuous_ι_etaleTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (P : ObjectProperty X)
+    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), AlgebraicGeometry.Smooth (B.inclusion.map (p.map f).left) → P y → P x) :
+    P.ι.IsContinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p K.toGrothendieck)))
       (associatedTopology B S hS p K.toGrothendieck) :=
-  isContinuous_ι_associatedTopology_of_members B S hS p (@Smooth) K
+  isContinuous_ι_associatedTopology_of_members B S hS p (@AlgebraicGeometry.Smooth) K
     (smooth_of_mem_of_map_mem_etalePrecoverage B K hK) hp P hclose
 
 /-- **Stacks 07AK, cocontinuity, étale case.** The same inclusion is cocontinuous. -/
-theorem isCocontinuous_ι_etaleTopology (hp : p.IsFiberedInGroupoids) (P : ObjectProperty X)
-    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), Smooth (B.inclusion.map (p.map f).left) → P y → P x) :
-    P.ι.IsCocontinuous (P.ι.inheritedTopology (associatedTopology B S hS p K.toGrothendieck))
+theorem isCocontinuous_ι_etaleTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (P : ObjectProperty X)
+    (hclose : ∀ ⦃x y : X⦄ (f : x ⟶ y), AlgebraicGeometry.Smooth (B.inclusion.map (p.map f).left) → P y → P x) :
+    P.ι.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p K.toGrothendieck)))
       (associatedTopology B S hS p K.toGrothendieck) :=
-  isCocontinuous_ι_associatedTopology_of_members B S hS p (@Smooth) K
+  isCocontinuous_ι_associatedTopology_of_members B S hS p (@AlgebraicGeometry.Smooth) K
     (smooth_of_mem_of_map_mem_etalePrecoverage B K hK) hp P hclose
 
 end Etale
@@ -307,3 +309,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

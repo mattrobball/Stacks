@@ -77,8 +77,8 @@ Definition 0FDG (1) attaches to the subcategory whose K-group it names, and the 
 definition does not consume as an instance. The definitional clause itself is \
 `AlgebraicGeometry.PerfectKZero`"]
 theorem perfectDerivedProperty_isSaturated (X : Scheme.{u}) :
-    (show ObjectProperty (DerivedCategory X.Modules) from
-      fun K => IsPerfect (X := X.toRingedSpace) K).IsSaturated :=
+    (CategoryTheory.ObjectProperty.IsSaturated (show ObjectProperty (DerivedCategory X.Modules) from
+      fun K => IsPerfect (X := X.toRingedSpace) K)) :=
   @isSaturated_isPerfect_of_biprod.{u, u, u + 1} X.toRingedSpace inferInstance
     (@Stacks.Cohomology.TorAmplitude.isPerfect_of_biprod.{u} X.toRingedSpace inferInstance)
 
@@ -101,8 +101,8 @@ assertional part of (1) and are registered separately, on \
 `perfectDerivedProperty_isClosedUnderIsomorphisms` (strictly full), \
 `perfectDerivedProperty_isTriangulated` (triangulated) and \
 `perfectDerivedProperty_isSaturated` (saturated)"]
-abbrev PerfectKZero (X : Scheme.{u}) : Type _ :=
-  Pretriangulated.K0 (Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X)
+abbrev _root_.Stacks.AlgebraicGeometry.PerfectKZero (X : Scheme.{u}) : Type _ :=
+  Stacks.CategoryTheory.Pretriangulated.K0 (Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X)
 
 end
 

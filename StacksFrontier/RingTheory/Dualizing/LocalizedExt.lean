@@ -86,9 +86,10 @@ small.
   paragraph consumes the naturality.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -144,9 +145,9 @@ theorem localized_ext_nontrivial_iff
     {M : Type (max v u)} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{max v u} A))
     (hKge : ∃ b : ℤ, K.IsGE b) (i : ℤ) :
-    Nontrivial (LocalizedModule T (DerivedCategory.Ext
+    Nontrivial (LocalizedModule T (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i)) ↔
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} (Localization T)) 0).obj
         ((ModuleCat.localizedModuleFunctor.{max v u} T).obj (ModuleCat.of A M)))
       ((ModuleCat.localizedModuleFunctor.{max v u} T).mapDerivedCategory.obj K) i) := by
@@ -160,7 +161,7 @@ theorem localized_ext_nontrivial_iff
   let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, max v u}
     (algebraMap A (Localization T))
   let HA := (Dualizing.dualizingDerivedHomFunctor.{u, max u v} A K).obj (.op X)
-  let eA : DerivedCategory.Ext X K i ≃ₗ[A]
+  let eA : CategoryTheory.DerivedCategory.Ext X K i ≃ₗ[A]
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) i).obj HA) := by
     change (X ⟶ K⟦i⟧) ≃ₗ[A] _
     exact Dualizing.extIntoOmegaAtLinearEquiv.{u, max u v} A K i (ModuleCat.of A M)
@@ -194,12 +195,12 @@ theorem localized_ext_nontrivial_iff
       (CochainComplex.DerivedTensor.derivedExtensionScalarsLocalizationHomologyIso.{u, u, max v u}
         (R := A) (A := Localization T) (S := T) i).app HA
   let eA_loc : LocalizedModule T
-      (DerivedCategory.Ext X K i) ≃ₗ[(Localization T)] LocalizedModule T
+      (CategoryTheory.DerivedCategory.Ext X K i) ≃ₗ[(Localization T)] LocalizedModule T
         ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) i).obj HA) :=
-    IsLocalizedModule.mapEquiv T (LocalizedModule.mkLinearMap T (DerivedCategory.Ext X K i))
+    IsLocalizedModule.mapEquiv T (LocalizedModule.mkLinearMap T (CategoryTheory.DerivedCategory.Ext X K i))
       (LocalizedModule.mkLinearMap T
         ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) i).obj HA)) (Localization T) eA
-  let eB : DerivedCategory.Ext Xloc Kloc i ≃ₗ[(Localization T)]
+  let eB : CategoryTheory.DerivedCategory.Ext Xloc Kloc i ≃ₗ[(Localization T)]
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} (Localization T)) i).obj Hloc) := by
     change (Xloc ⟶ Kloc⟦i⟧) ≃ₗ[(Localization T)] _
     exact Dualizing.extIntoOmegaAtLinearEquiv.{u, max u v} (Localization T) Kloc i
@@ -456,10 +457,10 @@ public noncomputable def localizedExtLinearEquivOfDerivedHom
     (T : Submonoid A) (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{u} A))
     (hKge : ∃ b : ℤ, K.IsGE b) (i : ℤ) :
-    LocalizedModule T (DerivedCategory.Ext
+    LocalizedModule T (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) K i) ≃ₗ[
         Localization T]
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).obj
         ((ModuleCat.localizedModuleFunctor.{u} T).obj (ModuleCat.of A M)))
       ((ModuleCat.localizedModuleFunctor.{u} T).mapDerivedCategory.obj K) i := by
@@ -476,18 +477,18 @@ public noncomputable def localizedExtLinearEquivOfDerivedHom
           (.op ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).obj
             ((ModuleCat.localizedModuleFunctor.{u} T).obj (ModuleCat.of A M)))))) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  letI : Module A (DerivedCategory.Ext
+  letI : Module A (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).obj
         ((ModuleCat.localizedModuleFunctor.{u} T).obj (ModuleCat.of A M)))
       ((ModuleCat.localizedModuleFunctor.{u} T).mapDerivedCategory.obj K) i) :=
     Module.compHom _ (algebraMap A (Localization T))
-  haveI : IsScalarTower A (Localization T) (DerivedCategory.Ext
+  haveI : IsScalarTower A (Localization T) (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).obj
         ((ModuleCat.localizedModuleFunctor.{u} T).obj (ModuleCat.of A M)))
       ((ModuleCat.localizedModuleFunctor.{u} T).mapDerivedCategory.obj K) i) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   exact (((IsLocalizedModule.mapEquiv T
-        (LocalizedModule.mkLinearMap T (DerivedCategory.Ext
+        (LocalizedModule.mkLinearMap T (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) K i))
         (LocalizedModule.mkLinearMap T
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
@@ -509,7 +510,7 @@ private theorem localizedExtLinearEquivOfDerivedHom_apply_mk
     {A : Type u} [CommRing A] [IsNoetherianRing A]
     (T : Submonoid A) (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{u} A)) (hKge : ∃ b : ℤ, K.IsGE b) (i : ℤ)
-    (y : DerivedCategory.Ext
+    (y : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) K i)
     (s : T) :
     localizedExtLinearEquivOfDerivedHom.{u} T M K hKge i (LocalizedModule.mk y s) =
@@ -539,7 +540,7 @@ public theorem localizedExtLinearEquivOfDerivedHom_naturality
     [AddCommGroup N] [Module A N] [Module.Finite A N]
     (f : ModuleCat.of A M ⟶ ModuleCat.of A N)
     (K : DerivedCategory (ModuleCat.{u} A)) (hKge : ∃ b : ℤ, K.IsGE b) (i : ℤ)
-    (x : LocalizedModule T (DerivedCategory.Ext
+    (x : LocalizedModule T (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A N)) K i)) :
     localizedExtLinearEquivOfDerivedHom.{u} T M K hKge i
         (LocalizedModule.map T
@@ -616,3 +617,4 @@ end Naturality
 end Dualizing
 
 end
+end Stacks

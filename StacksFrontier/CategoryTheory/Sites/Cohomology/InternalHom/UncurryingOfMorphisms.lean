@@ -28,9 +28,10 @@ morphism of complexes `Tot(A ⊗_O B) ⟶ M`, the *uncurrying* of `f`. On a loca
   on a local pure tensor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -304,3 +305,4 @@ theorem curryMap_comp_left
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

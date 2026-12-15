@@ -63,9 +63,10 @@ compatibility of Stacks 07A4 and the projection formula map of Stacks 0B56 are a
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe m t v₁ u₁ u
 
@@ -148,8 +149,9 @@ theorem isSheaf_shrinkCommRingPresheaf {J : GrothendieckTopology C}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure sheaf of the spaces-étale site in `Type u` -/
 
@@ -166,8 +168,8 @@ instance small_structurePresheaf_obj (V : (SpacesEtale B S hS X)ᵒᵖ) :
 ring of global regular functions of an algebraic space étale over `X`, which is `u`-small, read
 in `Type u`. -/
 def smallStructureSheaf : Sheaf (topology B S hS X) CommRingCat.{u} :=
-  ⟨shrinkCommRingPresheaf.{u, u + 1} (structurePresheaf B S hS X),
-    isSheaf_shrinkCommRingPresheaf _ (structurePresheaf_isSheaf B S hS X)⟩
+  ⟨CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (structurePresheaf B S hS X),
+    CategoryTheory.isSheaf_shrinkCommRingPresheaf _ (structurePresheaf_isSheaf B S hS X)⟩
 
 end SpacesEtale
 
@@ -234,9 +236,9 @@ def spacesEtaleBaseChangeSharp :
 of sites (Stacks 00X1): base change on the spaces-étale sites is representably flat, and so are
 the two comparisons with the small models, being equivalences. -/
 theorem isMorphismOfSites_smallModelBaseChange :
-    (smallModelBaseChange B S hS f).IsMorphismOfSites (smallModelTopology B S hS Y)
-      (smallModelTopology B S hS X) :=
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (smallModelBaseChange B S hS f) (smallModelTopology B S hS Y)
+      (smallModelTopology B S hS X)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 /-- **The morphism of models of ringed spaces-étale sites induced by `f : X ⟶ Y`.**  The
 underlying functor is base change `V ↦ V ×_Y X` (Stacks 03G2, part (1)) transported to the small
@@ -253,7 +255,7 @@ def spacesEtaleModelHom :
   { u := smallModelBaseChange B S hS f
     isContinuous := isContinuous_smallModelBaseChange B S hS f
     fSharp := ⟨Functor.whiskerLeft (equivSmallModel.{u} (SpacesEtale B S hS Y)).inverse.op
-      (shrinkCommRingPresheafMap.{u, u + 1} (spacesEtaleBaseChangeSharp B S hS f))⟩ }
+      (CategoryTheory.shrinkCommRingPresheafMap.{u, u + 1} (spacesEtaleBaseChangeSharp B S hS f))⟩ }
 
 /-- The functor of sites underlying `AlgebraicGeometry.Space.spacesEtaleModelHom f` is
 `AlgebraicGeometry.Space.smallModelBaseChange`. -/
@@ -264,8 +266,8 @@ theorem spacesEtaleModelHom_u :
 /-- The functor underlying `AlgebraicGeometry.Space.spacesEtaleModelHom` is a morphism of
 sites. -/
 theorem isMorphismOfSites_spacesEtaleModelHom :
-    (spacesEtaleModelHom B S hS f).u.IsMorphismOfSites (spacesEtaleModelRingedTopos B S hS Y).J
-      (spacesEtaleModelRingedTopos B S hS X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (spacesEtaleModelHom B S hS f).u (spacesEtaleModelRingedTopos B S hS Y).J
+      (spacesEtaleModelRingedTopos B S hS X).J) :=
   isMorphismOfSites_smallModelBaseChange B S hS f
 
 /-! ### The morphism to the punctual ringed topos of a ring -/
@@ -305,8 +307,8 @@ def spacesEtaleModelToPoint {R : CommRingCat.{u}}
 sites (Stacks 00X1). -/
 theorem isMorphismOfSites_spacesEtaleModelToPoint {R : CommRingCat.{u}}
     (ψ : R →+* (SpacesEtale.structurePresheaf B S hS X).obj (op (SpacesEtale.idObj B S hS X))) :
-    (spacesEtaleModelToPoint B S hS ψ).u.IsMorphismOfSites (pointRingedTopos R).J
-      (spacesEtaleModelRingedTopos B S hS X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (spacesEtaleModelToPoint B S hS ψ).u (pointRingedTopos R).J
+      (spacesEtaleModelRingedTopos B S hS X).J) :=
   isMorphismOfSites_toPointRingedTopos (spacesEtaleModelRingedTopos B S hS X)
     (isTerminal_spacesEtaleModelTerminal B S hS X) _
 
@@ -330,9 +332,10 @@ instance isDenseSubsite_spacesEtaleModelComparison :
   have : (comparisonFunctor B S hS X ⋙
       (equivSmallModel.{u} (SpacesEtale B S hS X)).functor).IsDenseSubsite
       (SmallEtale.topology B S hS X.obj) (smallModelTopology B S hS X) :=
-    Functor.isDenseSubsite_comp _ (SpacesEtale.topology B S hS X) _ _ _
-  Functor.isDenseSubsite_comp _ (SmallEtale.topology B S hS X.obj) _ _ _
+    CategoryTheory.Functor.isDenseSubsite_comp _ (SpacesEtale.topology B S hS X) _ _ _
+  CategoryTheory.Functor.isDenseSubsite_comp _ (SmallEtale.topology B S hS X.obj) _ _ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

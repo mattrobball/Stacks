@@ -53,7 +53,7 @@ universe to that of the space, which is where `TopCat.Presheaf.stalk` is availab
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u v
 

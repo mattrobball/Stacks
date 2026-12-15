@@ -15,9 +15,10 @@ proves the identities between them that the groupoid axioms need.
 * [Stacks Project, Tag 0APE](https://stacks.math.columbia.edu/tag/0APE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -352,3 +353,4 @@ theorem equivariantActionArrowInverse_source {S : Scheme.{u}} {G : GroupoidSchem
 end AlgebraicGeometry
 
 end
+end Stacks

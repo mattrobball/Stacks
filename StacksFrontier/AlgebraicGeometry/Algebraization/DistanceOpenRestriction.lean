@@ -38,7 +38,7 @@ universe u
 
 namespace Stacks.Algebraization
 
-open Topology IrreducibleClosedsCodim
+open _root_.Topology IrreducibleClosedsCodim
 
 /-- Taking closures of images along an open embedding preserves and reflects the order. -/
 private theorem map_le_map_iff {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
@@ -90,7 +90,7 @@ private theorem topCodim_map_openEmbedding {A B : Type*} [TopologicalSpace A]
 
 /-- Extend a distance system along an open immersion by taking the closures of its terms. -/
 private def extendDistanceSystem {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j]
-    [IsNoetherian Y] [IsNoetherian U] (Z : Closeds Y) (x : U)
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian U] (Z : Closeds Y) (x : U)
     (s : DistanceSystem U (Z.preimage j.continuous) x) :
     DistanceSystem Y Z (j x) := by
   classical
@@ -106,7 +106,7 @@ private def extendDistanceSystem {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersi
     simp
 
 private theorem extendDistanceSystem_weight {U Y : Scheme.{u}} (j : U ⟶ Y)
-    [IsOpenImmersion j] [IsNoetherian Y] [IsNoetherian U]
+    [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian U]
     (Z : Closeds Y) (x : U) (s : DistanceSystem U (Z.preimage j.continuous) x) :
     (extendDistanceSystem j Z x s).weight = s.weight := by
   classical
@@ -119,13 +119,13 @@ private theorem extendDistanceSystem_weight {U Y : Scheme.{u}} (j : U ⟶ Y)
 decrease the distance from a closed subset. -/
 @[stacks 0EIY "open_restriction_ge"]
 public theorem distanceFunction_le_of_isOpenImmersion
-    {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j] [IsNoetherian Y]
+    {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian Y]
     (Z : Closeds Y) (x : U) :
-    letI : IsNoetherian U :=
+    letI : AlgebraicGeometry.IsNoetherian U :=
       { toIsLocallyNoetherian := isLocallyNoetherian_of_isOpenImmersion j
         toCompactSpace := (j.isOpenEmbedding.isInducing.noetherianSpace).compactSpace }
     distanceFunction Y Z (j x) ≤ distanceFunction U (Z.preimage j.continuous) x := by
-  have : IsNoetherian U :=
+  have : AlgebraicGeometry.IsNoetherian U :=
     { toIsLocallyNoetherian := isLocallyNoetherian_of_isOpenImmersion j
       toCompactSpace := (j.isOpenEmbedding.isInducing.noetherianSpace).compactSpace }
   classical

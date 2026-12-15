@@ -126,43 +126,43 @@ variable (h : IsQuasicoherentAlgebraPullback.{u}) {T S : Scheme.{u}} (g : T ⟶ 
 
 /-- The value on an object of the composite of `X ↦ f_* 𝒪_X` with base change of
 quasi-coherent algebras is the base change of the pushed-forward structure sheaf. -/
-public theorem comp_qcohAlgebraPullbackFunctor_obj_obj (X : (AffineOver S)ᵒᵖ) :
+public theorem comp_qcohAlgebraPullbackFunctor_obj_obj (X : (AlgebraicGeometry.AffineOver S)ᵒᵖ) :
     ((affineQuasicoherentPushforwardFunctor S ⋙ qcohAlgebraPullbackFunctor h g).obj X).obj =
       (algebraPullback g).obj (pushforwardAlgebra X.unop.obj.hom) :=
   rfl
 
 /-- The value on an object of the composite of base change of affine schemes with
 `X ↦ f_* 𝒪_X` is the pushed-forward structure sheaf of the base-changed scheme. -/
-public theorem affineBaseChange_comp_obj_obj (X : (AffineOver S)ᵒᵖ) :
-    (((affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T).obj X).obj =
+public theorem affineBaseChange_comp_obj_obj (X : (AlgebraicGeometry.AffineOver S)ᵒᵖ) :
+    (((AlgebraicGeometry.affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T).obj X).obj =
       pushforwardAlgebra ((Over.pullback g).obj X.unop.obj).hom :=
   rfl
 
 /-- The action on a morphism of the composite of `X ↦ f_* 𝒪_X` with base change of
 quasi-coherent algebras. -/
-public theorem comp_qcohAlgebraPullbackFunctor_map_hom {X Y : (AffineOver S)ᵒᵖ} (f : X ⟶ Y) :
+public theorem comp_qcohAlgebraPullbackFunctor_map_hom {X Y : (AlgebraicGeometry.AffineOver S)ᵒᵖ} (f : X ⟶ Y) :
     ((affineQuasicoherentPushforwardFunctor S ⋙ qcohAlgebraPullbackFunctor h g).map f).hom =
       (algebraPullback g).map (pushforwardAlgebraMap f.unop.hom) :=
   rfl
 
 /-- The action on a morphism of the composite of base change of affine schemes with
 `X ↦ f_* 𝒪_X`. -/
-public theorem affineBaseChange_comp_map_hom {X Y : (AffineOver S)ᵒᵖ} (f : X ⟶ Y) :
-    (((affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T).map f).hom =
+public theorem affineBaseChange_comp_map_hom {X Y : (AlgebraicGeometry.AffineOver S)ᵒᵖ} (f : X ⟶ Y) :
+    (((AlgebraicGeometry.affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T).map f).hom =
       pushforwardAlgebraMap ((Over.pullback g).map f.unop.hom) :=
   rfl
 
 /-- The component at a scheme affine over `S` of the base-change natural isomorphism, read in
 the category of quasi-coherent `𝒪_T`-algebras. -/
-public noncomputable def baseChangeQuasicoherentIso (X : (AffineOver S)ᵒᵖ) :
+public noncomputable def baseChangeQuasicoherentIso (X : (AlgebraicGeometry.AffineOver S)ᵒᵖ) :
     (affineQuasicoherentPushforwardFunctor S ⋙ qcohAlgebraPullbackFunctor h g).obj X ≅
-      ((affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T).obj X :=
+      ((AlgebraicGeometry.affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T).obj X :=
   letI := X.unop.property
   ObjectProperty.isoMk _ (baseChangeAlgebraIso h g X.unop.obj)
 
 /-- The forward map of `baseChangeQuasicoherentIso`, read in the ambient category of algebra
 sheaves, is the base-change comparison. -/
-public theorem baseChangeQuasicoherentIso_hom_hom (X : (AffineOver S)ᵒᵖ) :
+public theorem baseChangeQuasicoherentIso_hom_hom (X : (AlgebraicGeometry.AffineOver S)ᵒᵖ) :
     (baseChangeQuasicoherentIso h g X).hom.hom =
       letI := X.unop.property
       baseChangeAlgebraHom g X.unop.obj :=
@@ -173,7 +173,7 @@ assertion `IsQuasicoherentAlgebraPullback`: base change of quasi-coherent algebr
 `g : T ⟶ S` corresponds, under `X ↦ f_* 𝒪_X`, to base change of schemes affine over `S`. -/
 public noncomputable def baseChangeQuasicoherentNatIso :
     affineQuasicoherentPushforwardFunctor S ⋙ qcohAlgebraPullbackFunctor h g ≅
-      (affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T :=
+      (AlgebraicGeometry.affineBaseChange g).op ⋙ affineQuasicoherentPushforwardFunctor T :=
   NatIso.ofComponents (baseChangeQuasicoherentIso h g) fun {X Y} f ↦
     letI := X.unop.property
     letI := Y.unop.property
@@ -186,7 +186,7 @@ public noncomputable def baseChangeQuasicoherentNatIso :
         (Eq.trans (baseChangeAlgebraHom_naturality g f.unop.hom)
           (congrArg (fun k ↦ baseChangeAlgebraHom g X.unop.obj ≫ k)
             (affineBaseChange_comp_map_hom g f).symm))))
-      (congrArg (fun k ↦ k ≫ (((affineBaseChange g).op ⋙
+      (congrArg (fun k ↦ k ≫ (((AlgebraicGeometry.affineBaseChange g).op ⋙
           affineQuasicoherentPushforwardFunctor T).map f).hom)
         (baseChangeQuasicoherentIso_hom_hom h g X).symm))
 
@@ -238,17 +238,17 @@ spectrum only up to the isomorphism `pushforwardAlgebraIso` of Tag 01LX part (3)
 public noncomputable def affineOverRelativeSpecIso {X S : Scheme.{u}} (f : X ⟶ S)
     [IsAffineHom f] :
     letI := isQuasicoherent_pushforwardAlgebra f
-    (⟨Over.mk f, ‹IsAffineHom f›⟩ : AffineOver S) ≅
+    (⟨Over.mk f, ‹IsAffineHom f›⟩ : AlgebraicGeometry.AffineOver S) ≅
       relativeSpecAffineOver (pushforwardAlgebra f) :=
   letI := isQuasicoherent_pushforwardAlgebra f
   ((fullyFaithfulAffineQuasicoherentPushforwardFunctor S).preimageIso
     (X := op (relativeSpecAffineOver (pushforwardAlgebra f)))
-    (Y := op (⟨Over.mk f, ‹IsAffineHom f›⟩ : AffineOver S))
+    (Y := op (⟨Over.mk f, ‹IsAffineHom f›⟩ : AlgebraicGeometry.AffineOver S))
     ((IsQuasicoherentAlgebra S).ι.preimageIso
       (X := (affineQuasicoherentPushforwardFunctor S).obj
         (op (relativeSpecAffineOver (pushforwardAlgebra f))))
       (Y := (affineQuasicoherentPushforwardFunctor S).obj
-        (op (⟨Over.mk f, ‹IsAffineHom f›⟩ : AffineOver S)))
+        (op (⟨Over.mk f, ‹IsAffineHom f›⟩ : AlgebraicGeometry.AffineOver S)))
       (pushforwardAlgebraIso (pushforwardAlgebra f)))).unop
 
 /-- **Stacks Project, Tag 01S8, the final statement.** For an affine morphism `f : X ⟶ S` there
@@ -258,7 +258,7 @@ public noncomputable def overRelativeSpecIso {X S : Scheme.{u}} (f : X ⟶ S) [I
     letI := isQuasicoherent_pushforwardAlgebra f
     (Over.mk f : Over S) ≅ Over.mk (relativeSpecToBase (pushforwardAlgebra f)) :=
   letI := isQuasicoherent_pushforwardAlgebra f
-  (IsAffineHomOver S).ι.mapIso (affineOverRelativeSpecIso f)
+  (AlgebraicGeometry.IsAffineHomOver S).ι.mapIso (affineOverRelativeSpecIso f)
 
 /-- A morphism of schemes isomorphic over the base to an affine morphism is affine. -/
 public theorem isAffineHom_of_overIso {X Y S : Scheme.{u}} (f : X ⟶ S) (q : Y ⟶ S)

@@ -68,6 +68,7 @@ here, so no choice of big étale site enters.
 * [Stacks Project, Tag 072R](https://stacks.math.columbia.edu/tag/072R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -75,18 +76,19 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
 namespace PointedFamily
 
 /-- The projection `E ×_{S,a} T ⟶ E` from a family restricted along `a : T ⟶ S` to the family it
 was restricted from. -/
-abbrev restrictProj {S T : Scheme.{u}} (E : PointedFamily S) (a : T ⟶ S) :
+abbrev restrictProj {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) (a : T ⟶ S) :
     (E.pullback a).total ⟶ E.total :=
   Limits.pullback.fst E.map a
 
 /-- The canonical morphism `E ×_{S, g ≫ a} U ⟶ E ×_{S, a} T` of restricted families induced by a
 morphism `g : U ⟶ T` of test schemes. -/
-abbrev restrictCompMap {S T U : Scheme.{u}} (E : PointedFamily S) (a : T ⟶ S) (g : U ⟶ T) :
+abbrev restrictCompMap {S T U : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) (a : T ⟶ S) (g : U ⟶ T) :
     (E.pullback (g ≫ a)).total ⟶ (E.pullback a).total :=
   E.pullbackMap g rfl
 
@@ -95,7 +97,7 @@ end PointedFamily
 /-- An isomorphism of pointed families over a fixed base `T`: an isomorphism of the total spaces
 over `T` carrying the one distinguished section to the other. This is an isomorphism of the two
 morphisms `T ⟶ 𝓜₁,₁` that the two families classify. -/
-structure FamilyIso {T : Scheme.{u}} (E F : PointedFamily T) where
+structure FamilyIso {T : AlgebraicGeometry.Scheme.{u}} (E F : PointedFamily T) where
   /-- The isomorphism of total spaces. -/
   iso : E.total ≅ F.total
   /-- It is a morphism over the base. -/
@@ -107,25 +109,25 @@ structure FamilyIso {T : Scheme.{u}} (E F : PointedFamily T) where
 `{Sᵢ ⟶ S}`: an elliptic curve on each member, a witness `αᵢⱼ` identifying the two restrictions
 over every test scheme mapping into the `i`-th and the `j`-th member over `S`, compatibility of
 the witnesses with further restriction, and the cocycle condition. -/
-structure EtaleGlueingDatum {S : Scheme.{u}}
-    (𝒰 : Scheme.Cover.{v, u} Scheme.etalePrecoverage S) where
+structure EtaleGlueingDatum {S : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : AlgebraicGeometry.Scheme.Cover.{v, u} AlgebraicGeometry.Scheme.etalePrecoverage S) where
   /-- The elliptic curve on each member of the covering. -/
   family (i : 𝒰.I₀) : PointedFamily (𝒰.X i)
   /-- Each member of the covering carries an elliptic curve. -/
   isElliptic (i : 𝒰.I₀) : (family i).IsElliptic
   /-- The witness `αᵢⱼ` over a test scheme mapping into the `i`-th and the `j`-th member. -/
-  witness (i j : 𝒰.I₀) {T : Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j)
+  witness (i j : 𝒰.I₀) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j)
     (hab : a ≫ 𝒰.f i = b ≫ 𝒰.f j) :
     FamilyIso ((family i).pullback a) ((family j).pullback b)
   /-- The witnesses are compatible with further restriction of the test scheme. -/
-  witness_restrict (i j : 𝒰.I₀) {T U : Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j)
+  witness_restrict (i j : 𝒰.I₀) {T U : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j)
     (hab : a ≫ 𝒰.f i = b ≫ 𝒰.f j) (g : U ⟶ T) :
     (witness i j (g ≫ a) (g ≫ b)
           (by rw [Category.assoc, Category.assoc, hab])).iso.hom ≫
         (family j).restrictCompMap b g =
       (family i).restrictCompMap a g ≫ (witness i j a b hab).iso.hom
   /-- The cocycle condition `αᵢₖ = αⱼₖ ∘ αᵢⱼ`. -/
-  cocycle (i j k : 𝒰.I₀) {T : Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j) (c : T ⟶ 𝒰.X k)
+  cocycle (i j k : 𝒰.I₀) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j) (c : T ⟶ 𝒰.X k)
     (hab : a ≫ 𝒰.f i = b ≫ 𝒰.f j) (hbc : b ≫ 𝒰.f j = c ≫ 𝒰.f k) :
     (witness i k a c (hab.trans hbc)).iso.hom =
       (witness i j a b hab).iso.hom ≫ (witness j k b c hbc).iso.hom
@@ -133,10 +135,10 @@ structure EtaleGlueingDatum {S : Scheme.{u}}
 /-- **Stacks Project, Tag 072R.** An elliptic curve `E` on the base, equipped with isomorphisms
 `r i` of the members of a glueing datum with the restrictions of `E` to the members of the
 covering, *glues* that datum when it recovers every witness of the datum. -/
-def IsGlueingOf {S : Scheme.{u}} {𝒰 : Scheme.Cover.{v, u} Scheme.etalePrecoverage S}
+def IsGlueingOf {S : AlgebraicGeometry.Scheme.{u}} {𝒰 : AlgebraicGeometry.Scheme.Cover.{v, u} AlgebraicGeometry.Scheme.etalePrecoverage S}
     (D : EtaleGlueingDatum 𝒰) (E : PointedFamily S)
     (r : ∀ i, FamilyIso (D.family i) (E.pullback (𝒰.f i))) : Prop :=
-  ∀ (i j : 𝒰.I₀) {T : Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j)
+  ∀ (i j : 𝒰.I₀) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ 𝒰.X i) (b : T ⟶ 𝒰.X j)
     (hab : a ≫ 𝒰.f i = b ≫ 𝒰.f j),
     (D.family i).restrictProj a ≫ (r i).iso.hom ≫ E.restrictProj (𝒰.f i) =
       (D.witness i j a b hab).iso.hom ≫
@@ -147,7 +149,7 @@ the category of all schemes. Every glueing datum of elliptic curves on an étale
 glued by an elliptic curve on the base, and that curve is unique up to a unique isomorphism
 compatible with the glueing isomorphisms. -/
 def HasEtaleDescentForObjects : Prop :=
-  ∀ {S : Scheme.{u}} (𝒰 : Scheme.Cover.{v, u} Scheme.etalePrecoverage S)
+  ∀ {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.Cover.{v, u} AlgebraicGeometry.Scheme.etalePrecoverage S)
     (D : EtaleGlueingDatum 𝒰),
     (∃ (E : PointedFamily S) (_ : E.IsElliptic)
         (r : ∀ i, FamilyIso (D.family i) (E.pullback (𝒰.f i))), IsGlueingOf D E r) ∧
@@ -162,23 +164,23 @@ def HasEtaleDescentForObjects : Prop :=
 /-- **Stacks Project, Tag 072R.** Condition (2): the key fact of Tag 072M, that the fibre product
 over `𝓜₁,₁` of two morphisms from schemes is representable by a scheme. -/
 def KeyFactHolds : Prop :=
-  ∀ {S S' : Scheme.{u}} (E : PointedFamily S) (E' : PointedFamily S'),
-    E.IsElliptic → E'.IsElliptic → ∃ P : Scheme.{u}, Nonempty (RepresentsComparisons E E' P)
+  ∀ {S S' : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) (E' : PointedFamily S'),
+    E.IsElliptic → E'.IsElliptic → ∃ P : AlgebraicGeometry.Scheme.{u}, Nonempty (RepresentsComparisons E E' P)
 
 /-- **Stacks Project, Tag 072P.** A morphism `S ⟶ 𝓜₁,₁`, that is, an elliptic curve over `S`, is
 surjective when for every morphism `S' ⟶ 𝓜₁,₁` the projection `S ×_{𝓜₁,₁} S' ⟶ S'` is a
 surjective morphism of schemes. This is the definition of smoothness with smoothness replaced by
 surjectivity, the extension the source prescribes. -/
-def PointedFamily.IsSurjective {S : Scheme.{u}} (E : PointedFamily S) (_hE : E.IsElliptic) :
+def PointedFamily.IsSurjective {S : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) (_hE : E.IsElliptic) :
     Prop :=
-  ∀ {S' : Scheme.{u}} (E' : PointedFamily S'), E'.IsElliptic →
-    ∀ (P : Scheme.{u}) (r : RepresentsComparisons E E' P),
+  ∀ {S' : AlgebraicGeometry.Scheme.{u}} (E' : PointedFamily S'), E'.IsElliptic →
+    ∀ (P : AlgebraicGeometry.Scheme.{u}) (r : RepresentsComparisons E E' P),
       AlgebraicGeometry.Surjective (r.homEquiv P (𝟙 P)).snd
 
 /-- **Stacks Project, Tag 072R.** Condition (3): there exists a surjective and smooth morphism
 `S ⟶ 𝓜₁,₁` from a scheme. -/
 def HasSmoothSurjectiveCover : Prop :=
-  ∃ (S : Scheme.{u}) (E : PointedFamily S) (hE : E.IsElliptic),
+  ∃ (S : AlgebraicGeometry.Scheme.{u}) (E : PointedFamily S) (hE : E.IsElliptic),
     E.IsSmooth hE ∧ E.IsSurjective hE
 
 /-- **Stacks Project, Tag 072R.** The moduli stack `𝓜₁,₁` of elliptic curves is an *algebraic
@@ -192,3 +194,4 @@ def ModuliStackIsAlgebraic : Prop :=
 end AlgebraicGeometry.ModuliEllipticCurves
 
 end
+end Stacks

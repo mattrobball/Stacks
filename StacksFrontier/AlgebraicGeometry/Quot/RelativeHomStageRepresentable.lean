@@ -32,6 +32,7 @@ No tag is placed: these are steps of the proof of Stacks 08JY.
 * [Stacks Project, Tag 08JQ](https://stacks.math.columbia.edu/tag/08JQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -45,15 +46,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] smallEtaleRingedSite_essentiallySmall in
 /-- `Rf_*R𝓗om(Q, L)` has no cohomology in negative degrees for `Q` in degrees `≤ 0` and `L` in
@@ -82,7 +84,7 @@ def stageRelHomIso :
     (toposPullbackData B S hS).relHomFunctor (toposPullbackData_isCoherent B S hS)
         (baseChangeProjectionCone v.f) v.F v.G ≅
       v.homFunctor (modulePushforwardCoherence B S hS) :=
-  PullbackData.relHomTransportIso (toposModulePullbackData B S hS)
+  CategoryTheory.PullbackData.relHomTransportIso (toposModulePullbackData B S hS)
       (fun f => (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules)
       (fun f => toposPullbackModulesIso f) (toposModulePullbackData_isCoherent B S hS)
       (baseChangeProjectionCone v.f) v.F v.G ≪≫
@@ -207,3 +209,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

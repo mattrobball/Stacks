@@ -94,15 +94,17 @@ is transported by nothing more than the isomorphism `𝒪(0) ≅ 𝒪`.
 * [Stacks Project, Tag 0E24](https://stacks.math.columbia.edu/tag/0E24)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The projective line: dimension and `H¹` -/
 
@@ -118,20 +120,20 @@ public theorem isZero_coh_one_unit_projectiveLineProj (k : Type u) [Field k] :
       (MvPolynomial.homogeneousSubmodule (Fin 2) k)).symm)
 
 /-- Vanishing of `H¹` of the structure sheaf transports along an isomorphism of schemes. -/
-public theorem isZero_coh_one_unit_of_iso {Y Z : Scheme.{u}} (ψ : Y ≅ Z)
+public theorem isZero_coh_one_unit_of_iso {Y Z : AlgebraicGeometry.Scheme.{u}} (ψ : Y ≅ Z)
     (h : IsZero ((Stacks.PicardFibreTrivial.coh Y 1).obj
       (SheafOfModules.unit Y.ringCatSheaf))) :
     IsZero ((Stacks.PicardFibreTrivial.coh Z 1).obj (SheafOfModules.unit Z.ringCatSheaf)) := by
   have h2 : IsZero ((Stacks.PicardFibreTrivial.coh Z 1).obj
-      ((Scheme.Modules.pushforward ψ.hom).obj (SheafOfModules.unit Y.ringCatSheaf))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward ψ.hom).obj (SheafOfModules.unit Y.ringCatSheaf))) :=
     (Stacks.PicardFibreTrivial.isZero_coh_pushforward_iff ψ.hom _ 1).2 h
   refine h2.of_iso ((Stacks.PicardFibreTrivial.coh Z 1).mapIso ?_)
   exact Stacks.ClosedImmersion.unitIsoOfIsIso ψ.hom _ ≪≫
-    (Scheme.Modules.pushforward ψ.hom).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward ψ.hom).mapIso
       (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso ψ.hom)
 
 /-- **A scheme isomorphic to the projective line has topological Krull dimension one.** -/
-public theorem topologicalKrullDim_eq_one_of_iso_projectiveLineProj {Y : Scheme.{u}}
+public theorem topologicalKrullDim_eq_one_of_iso_projectiveLineProj {Y : AlgebraicGeometry.Scheme.{u}}
     (k : Type u) [Field k] (ψ : projectiveLineProj k ≅ Y) :
     topologicalKrullDim Y = 1 := by
   let ε : projectiveSpaceOverRing 1 (CommRingCat.of k) ≅ Y :=
@@ -141,8 +143,9 @@ public theorem topologicalKrullDim_eq_one_of_iso_projectiveLineProj {Y : Scheme.
   rfl
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X X' : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
   [Stacks.Divisors.IsEffectiveCartierDivisor D] (e : projectiveLineProj k ≅ D.subscheme)
   (b : X ⟶ X')
 
@@ -157,16 +160,16 @@ public theorem exists_isInvertible_pullback_iso_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b) (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L]
-    (hL : Nonempty ((Scheme.Modules.pullback D.subschemeι).obj L ≅
+    (hL : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj L ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf)) :
     ∃ N : X'.Modules,
       Stacks.SheafOfModules.IsInvertible X'.presheaf
           (structureSheafRing X'.toRingedSpace).property N ∧
-        Nonempty ((Scheme.Modules.pullback b).obj N ≅ L) := by
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N ≅ L) := by
   classical
   have := hb.isNoetherian
-  have : IsProper b := hb.isProper
-  have : IsLocallyNoetherian X' := inferInstance
+  have : AlgebraicGeometry.IsProper b := hb.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X' := inferInstance
   have := hb.isIso_c
   have hO : ∀ W : X'.Opens, IsIso (b.app W) := fun W =>
     NatIso.isIso_app_of_isIso b.toLRSHom.toHom.c (Opposite.op W)
@@ -180,11 +183,11 @@ public theorem exists_isInvertible_pullback_iso_of_isContraction
   have hH1z : IsZero ((Stacks.PicardFibreTrivial.coh (b.fiber z) 1).obj
       (SheafOfModules.unit (b.fiber z).ringCatSheaf)) :=
     isZero_coh_one_unit_of_iso (e ≪≫ χ.symm) (isZero_coh_one_unit_projectiveLineProj k)
-  have hfib : (Scheme.Modules.pullback (b.fiberι z)).obj L ≅
+  have hfib : (AlgebraicGeometry.Scheme.Modules.pullback (b.fiberι z)).obj L ≅
       SheafOfModules.unit (b.fiber z).ringCatSheaf :=
-    (Scheme.Modules.pullbackCongr hχ.symm).app L ≪≫
-      ((Scheme.Modules.pullbackComp χ.hom _).app L).symm ≪≫
-      (Scheme.Modules.pullback χ.hom).mapIso eE ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hχ.symm).app L ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp χ.hom _).app L).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback χ.hom).mapIso eE ≪≫
       Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso χ.hom
   -- `ℒ` is trivial above a neighbourhood of every point of `X'`
   obtain ⟨U, hU, hUiso⟩ := Stacks.Modules.exists_restrict_iso_unit_of_isInvertible L
@@ -196,11 +199,11 @@ public theorem exists_isInvertible_pullback_iso_of_isContraction
     · have hyW : y ∈ (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) := hyz
       have hWiso : IsIso (b ∣_ (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens)) :=
         isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
-          (Scheme.IdealSheafData.coe_support_vanishingIdeal _) ebl hebl
+          (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) ebl hebl
       obtain ⟨x₀, hx₀⟩ :=
         (b ∣_ (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens)).homeomorph.surjective ⟨y, hyW⟩
       have hbx : b ((b ⁻¹ᵁ (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens)).ι x₀) = y := by
-        rw [← Scheme.Hom.comp_apply, ← morphismRestrict_ι, Scheme.Hom.comp_apply]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact congrArg Subtype.val hx₀
       have hsub : (b ⁻¹' {y} : Set X).Subsingleton :=
         Stacks.ResolutionOfSurfaces.subsingleton_fiber_of_isIso_restrict b _ hWiso hyW
@@ -228,14 +231,14 @@ private theorem exists_isInvertible_isIso_unit_app_pullback_iso
     (hb : IsContractionOfExceptionalCurve D b) (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L]
-    (hL : Nonempty ((Scheme.Modules.pullback D.subschemeι).obj L ≅
+    (hL : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj L ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf)) :
     ∃ N : X'.Modules, ∃ _ : Stacks.SheafOfModules.IsInvertible X'.presheaf
           (structureSheafRing X'.toRingedSpace).property N,
         IsIso ((Stacks.PicardFibreTrivial.unitPP b).app N) ∧
-        Nonempty ((Scheme.Modules.pullback b).obj N ≅ L) := by
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N ≅ L) := by
   have := hb.isIso_c
-  obtain ⟨N, hN, h⟩ := D.exists_isInvertible_pullback_iso_of_isContraction k e b hb L hL
+  obtain ⟨N, hN, h⟩ := (exists_isInvertible_pullback_iso_of_isContraction D k e b hb L hL)
   exact ⟨N, hN, Stacks.PicardFibreTrivial.isIso_unit_app_of_isInvertible b
     (fun W => NatIso.isIso_app_of_isIso b.toLRSHom.toHom.c (Opposite.op W)) N, h⟩
 
@@ -247,15 +250,15 @@ public theorem isInvertible_pushforward_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b) (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L]
-    (hL : Nonempty ((Scheme.Modules.pullback D.subschemeι).obj L ≅
+    (hL : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj L ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf)) :
     Stacks.SheafOfModules.IsInvertible X'.presheaf
       (structureSheafRing X'.toRingedSpace).property
-      ((Scheme.Modules.pushforward b).obj L) := by
-  obtain ⟨N, hN, _, ⟨eN⟩⟩ := D.exists_isInvertible_isIso_unit_app_pullback_iso k b e hb L hL
+      ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj L) := by
+  obtain ⟨N, hN, _, ⟨eN⟩⟩ := (exists_isInvertible_isIso_unit_app_pullback_iso D k b e hb L hL)
   exact Stacks.Picard.isInvertible_of_iso
     (asIso ((Stacks.PicardFibreTrivial.unitPP b).app N) ≪≫
-      (Scheme.Modules.pushforward b).mapIso eN) hN
+      (AlgebraicGeometry.Scheme.Modules.pushforward b).mapIso eN) hN
 
 include e in
 /-- **Stacks Project, Tag 0C5L: the counit `b^*b_*ℒ ⟶ ℒ` is an isomorphism.** Let `b : X ⟶ X'`
@@ -266,24 +269,24 @@ public theorem isIso_counit_app_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b) (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L]
-    (hL : Nonempty ((Scheme.Modules.pullback D.subschemeι).obj L ≅
+    (hL : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj L ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf)) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction b).counit.app L) := by
-  obtain ⟨N, hN, hu, ⟨eN⟩⟩ := D.exists_isInvertible_isIso_unit_app_pullback_iso k b e hb L hL
-  have hcounit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction b).counit.app
-      ((Scheme.Modules.pullback b).obj N)) := by
-    rw [← (Scheme.Modules.pullbackPushforwardAdjunction b).inv_map_unit]
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).counit.app L) := by
+  obtain ⟨N, hN, hu, ⟨eN⟩⟩ := (exists_isInvertible_isIso_unit_app_pullback_iso D k b e hb L hL)
+  have hcounit : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).counit.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N)) := by
+    rw [← (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).inv_map_unit]
     infer_instance
   exact (NatTrans.isIso_app_iff_of_iso
-    (Scheme.Modules.pullbackPushforwardAdjunction b).counit eN.symm).mpr hcounit
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).counit eN.symm).mpr hcounit
 
 /-! ### Exactness at `Pic(X)` -/
 
 omit [Stacks.Divisors.IsEffectiveCartierDivisor D] in
 /-- A Picard class of degree zero on the exceptional curve has a trivial restriction to it. -/
 private theorem nonempty_pullback_subschemeι_iso_unit_of_exceptionalDegree_eq_zero
-    (L : Stacks.Picard.ofScheme X) (hL : D.exceptionalDegree k e L = 0) :
-    Nonempty ((Scheme.Modules.pullback D.subschemeι).obj
+    (L : Stacks.Picard.ofScheme X) (hL : (exceptionalDegree D k e L) = 0) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (Stacks.Picard.picardRepresentative X.toRingedSpace L).obj ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf) := by
   refine (Stacks.Picard.schemePullbackClass_eq_zero_iff_nonempty_iso_unit _ L).1 ?_
@@ -308,14 +311,14 @@ b^*, for a general contraction of an exceptional curve of the first kind: with n
 beyond the contraction"]
 public theorem contractionPicardExactness_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b) :
-    D.ContractionPicardExactness k e b := by
+    (ContractionPicardExactness D k e b) := by
   intro L hL
   have : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property
       (Stacks.Picard.picardRepresentative X.toRingedSpace L).obj :=
     (Stacks.Picard.picardRepresentative X.toRingedSpace L).property
-  obtain ⟨N, hN, ⟨eN⟩⟩ := D.exists_isInvertible_pullback_iso_of_isContraction k e b hb _
-    (D.nonempty_pullback_subschemeι_iso_unit_of_exceptionalDegree_eq_zero k e L hL)
+  obtain ⟨N, hN, ⟨eN⟩⟩ := (exists_isInvertible_pullback_iso_of_isContraction D k e b hb _
+    ((nonempty_pullback_subschemeι_iso_unit_of_exceptionalDegree_eq_zero D k e L hL)))
   refine ⟨Stacks.SheafOfModules.picardClass X'.presheaf
     (Stacks.RingedSpace.structureIsSheaf X'.toRingedSpace) N hN, ?_⟩
   refine (Stacks.Picard.pullbackClass_classOf b.toLRSHom.toShHom N hN).trans ?_
@@ -333,10 +336,10 @@ exceptional curve of the first kind: with nothing assumed beyond the contraction
 Pic(X) discharged"]
 public def picardDecomposition_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) :
     Stacks.Picard.ofScheme X ≃+ Stacks.Picard.ofScheme X' × ℤ :=
-  D.picardDecompositionOfExactness k e b hb
-    (D.contractionPicardExactness_of_isContraction k e b hb) hE
+  (picardDecompositionOfExactness D k e b hb
+    ((contractionPicardExactness_of_isContraction D k e b hb)) hE)
 
 /-- The homomorphism `ℒ ↦ ℒ'` of the contraction `b : X ⟶ X'` of an exceptional curve of the first
 kind. It sends a Picard class `ℒ` of `X` to the unique class `ℒ'` on `X'` with `ℒ(nE) = b^*ℒ'`,
@@ -346,26 +349,26 @@ exceptional curve of the first kind: with nothing assumed beyond the contraction
 Pic(X) discharged"]
 public def contractedPicardHom_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) :
     Stacks.Picard.ofScheme X →+ Stacks.Picard.ofScheme X' :=
-  D.contractedPicardHomOfExactness k e b hb
-    (D.contractionPicardExactness_of_isContraction k e b hb) hE
+  (contractedPicardHomOfExactness D k e b hb
+    ((contractionPicardExactness_of_isContraction D k e b hb)) hE)
 
 /-- The `Pic(X')`-component of the decomposition of a general contraction is the homomorphism
 `ℒ ↦ ℒ'`. -/
 public theorem picardDecomposition_of_isContraction_apply_fst
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (L : Stacks.Picard.ofScheme X) :
-    (D.picardDecomposition_of_isContraction k e b hb hE L).1 =
-      D.contractedPicardHom_of_isContraction k e b hb hE L :=
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (L : Stacks.Picard.ofScheme X) :
+    ((picardDecomposition_of_isContraction D k e b hb hE L)).1 =
+      (contractedPicardHom_of_isContraction D k e b hb hE L) :=
   rfl
 
 /-- The integer component of the decomposition of a general contraction is the degree of `ℒ` on
 the exceptional curve. -/
 public theorem picardDecomposition_of_isContraction_apply_snd
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (L : Stacks.Picard.ofScheme X) :
-    (D.picardDecomposition_of_isContraction k e b hb hE L).2 = D.exceptionalDegree k e L :=
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (L : Stacks.Picard.ofScheme X) :
+    ((picardDecomposition_of_isContraction D k e b hb hE L)).2 = (exceptionalDegree D k e L) :=
   rfl
 
 /-- For the contraction of an exceptional curve of the first kind, a class `ℒ` corresponds under
@@ -375,12 +378,12 @@ L = (b^*L')(-nE), for a general contraction of an exceptional curve of the first
 nothing assumed beyond the contraction"]
 public theorem picardDecomposition_of_isContraction_eq_iff
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (L : Stacks.Picard.ofScheme X)
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (L : Stacks.Picard.ofScheme X)
     (L' : Stacks.Picard.ofScheme X') (n : ℤ) :
-    D.picardDecomposition_of_isContraction k e b hb hE L = (L', n) ↔
+    (picardDecomposition_of_isContraction D k e b hb hE L) = (L', n) ↔
       L = Stacks.Picard.schemePullbackClassHom b L' + negativeExceptionalMultipleHom D n :=
-  D.picardDecompositionOfExactness_eq_iff k e b hb
-    (D.contractionPicardExactness_of_isContraction k e b hb) hE L L' n
+  (picardDecompositionOfExactness_eq_iff D k e b hb
+    ((contractionPicardExactness_of_isContraction D k e b hb)) hE L L' n)
 
 /-- For the contraction of an exceptional curve of the first kind, a class `ℒ` corresponds under
 the decomposition to the pair `(ℒ', n)` if and only if `ℒ(nE)` is the pullback of `ℒ'` along
@@ -390,21 +393,21 @@ and only if L(nE) = b^*L', for a general contraction of an exceptional curve of 
 with nothing assumed beyond the contraction"]
 public theorem picardDecomposition_of_isContraction_eq_iff_exceptionalTwist
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (L : Stacks.Picard.ofScheme X)
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (L : Stacks.Picard.ofScheme X)
     (L' : Stacks.Picard.ofScheme X') (n : ℤ) :
-    D.picardDecomposition_of_isContraction k e b hb hE L = (L', n) ↔
-      D.exceptionalTwist n L = Stacks.Picard.schemePullbackClassHom b L' :=
-  D.picardDecompositionOfExactness_eq_iff_exceptionalTwist k e b hb
-    (D.contractionPicardExactness_of_isContraction k e b hb) hE L L' n
+    (picardDecomposition_of_isContraction D k e b hb hE L) = (L', n) ↔
+      (exceptionalTwist D n L) = Stacks.Picard.schemePullbackClassHom b L' :=
+  (picardDecompositionOfExactness_eq_iff_exceptionalTwist D k e b hb
+    ((contractionPicardExactness_of_isContraction D k e b hb)) hE L L' n)
 
 /-- The homomorphism `ℒ ↦ ℒ'` of a general contraction is left inverse to `b^*`. -/
 public theorem contractedPicardHom_of_isContraction_schemePullbackClassHom
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (L' : Stacks.Picard.ofScheme X') :
-    D.contractedPicardHom_of_isContraction k e b hb hE
-        (Stacks.Picard.schemePullbackClassHom b L') = L' :=
-  D.contractedPicardHomOfExactness_schemePullbackClassHom k e b hb
-    (D.contractionPicardExactness_of_isContraction k e b hb) hE L'
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (L' : Stacks.Picard.ofScheme X') :
+    (contractedPicardHom_of_isContraction D k e b hb hE
+        (Stacks.Picard.schemePullbackClassHom b L')) = L' :=
+  (contractedPicardHomOfExactness_schemePullbackClassHom D k e b hb
+    ((contractionPicardExactness_of_isContraction D k e b hb)) hE L')
 
 /-- For the contraction of an exceptional curve of the first kind, the `Pic(X')`-component of the
 decomposition is `p(ℒ(nE))`, with `n` the degree of `ℒ` on the exceptional curve, for every
@@ -415,34 +418,34 @@ curve of the first kind: with nothing assumed beyond the contraction, exactness 
 discharged and such a pushforward exhibited"]
 public theorem picardDecomposition_of_isContraction_apply_fst_pushforward
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (p : Stacks.Picard.ofScheme X →+ Stacks.Picard.ofScheme X')
     (hp : ∀ L' : Stacks.Picard.ofScheme X',
       p (Stacks.Picard.schemePullbackClassHom b L') = L')
     (L : Stacks.Picard.ofScheme X) :
-    (D.picardDecomposition_of_isContraction k e b hb hE L).1 =
-      p (D.exceptionalTwist (D.exceptionalDegree k e L) L) :=
-  D.picardDecompositionOfExactness_apply_fst k e b hb
-    (D.contractionPicardExactness_of_isContraction k e b hb) hE p hp L
+    ((picardDecomposition_of_isContraction D k e b hb hE L)).1 =
+      p ((exceptionalTwist D ((exceptionalDegree D k e L)) L)) :=
+  (picardDecompositionOfExactness_apply_fst D k e b hb
+    ((contractionPicardExactness_of_isContraction D k e b hb)) hE p hp L)
 
 /-- For the contraction of an exceptional curve of the first kind, `b_*ℒ(nE)` is invertible, where
 `ℒ(nE)` is represented by `Stacks.Picard.picardRepresentative` and `n` is the degree of `ℒ` on the
 exceptional curve. -/
 public theorem isInvertible_pushforward_exceptionalTwist_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (L : Stacks.Picard.ofScheme X) :
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (L : Stacks.Picard.ofScheme X) :
     Stacks.SheafOfModules.IsInvertible X'.presheaf
       (structureSheafRing X'.toRingedSpace).property
-      ((Scheme.Modules.pushforward b).obj (Stacks.Picard.picardRepresentative X.toRingedSpace
-        (D.exceptionalTwist (D.exceptionalDegree k e L) L)).obj) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj (Stacks.Picard.picardRepresentative X.toRingedSpace
+        ((exceptionalTwist D ((exceptionalDegree D k e L)) L))).obj) := by
   have : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property
       (Stacks.Picard.picardRepresentative X.toRingedSpace
-        (D.exceptionalTwist (D.exceptionalDegree k e L) L)).obj :=
+        ((exceptionalTwist D ((exceptionalDegree D k e L)) L))).obj :=
     (Stacks.Picard.picardRepresentative X.toRingedSpace _).property
-  exact D.isInvertible_pushforward_of_isContraction k e b hb _
-    (D.nonempty_pullback_subschemeι_iso_unit_of_exceptionalDegree_eq_zero k e _
-      (D.exceptionalDegree_exceptionalTwist_self k e hE L))
+  exact (isInvertible_pushforward_of_isContraction D k e b hb _
+    ((nonempty_pullback_subschemeι_iso_unit_of_exceptionalDegree_eq_zero D k e _
+      ((exceptionalDegree_exceptionalTwist_self D k e hE L)))))
 
 /-- **`ℒ' = b_*ℒ(nE)`.** For the contraction `b : X ⟶ X'` of an exceptional curve of the first
 kind, the `Pic(X')`-component `ℒ'` of the decomposition of a class `ℒ` is the class of the
@@ -453,26 +456,26 @@ the pushforward along b of a representative of L(nE), for a general contraction 
 exceptional curve of the first kind"]
 public theorem picardDecomposition_of_isContraction_apply_fst_eq_picardClass_pushforward
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (L : Stacks.Picard.ofScheme X) :
-    (D.picardDecomposition_of_isContraction k e b hb hE L).1 =
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (L : Stacks.Picard.ofScheme X) :
+    ((picardDecomposition_of_isContraction D k e b hb hE L)).1 =
       Stacks.SheafOfModules.picardClass X'.presheaf
         (Stacks.RingedSpace.structureIsSheaf X'.toRingedSpace)
-        ((Scheme.Modules.pushforward b).obj (Stacks.Picard.picardRepresentative X.toRingedSpace
-          (D.exceptionalTwist (D.exceptionalDegree k e L) L)).obj)
-        (D.isInvertible_pushforward_exceptionalTwist_of_isContraction k e b hb hE L) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj (Stacks.Picard.picardRepresentative X.toRingedSpace
+          ((exceptionalTwist D ((exceptionalDegree D k e L)) L))).obj)
+        ((isInvertible_pushforward_exceptionalTwist_of_isContraction D k e b hb hE L)) := by
   have : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property
       (Stacks.Picard.picardRepresentative X.toRingedSpace
-        (D.exceptionalTwist (D.exceptionalDegree k e L) L)).obj :=
+        ((exceptionalTwist D ((exceptionalDegree D k e L)) L))).obj :=
     (Stacks.Picard.picardRepresentative X.toRingedSpace _).property
-  have hc := D.isIso_counit_app_of_isContraction k e b hb
+  have hc := (isIso_counit_app_of_isContraction D k e b hb
     (Stacks.Picard.picardRepresentative X.toRingedSpace
-      (D.exceptionalTwist (D.exceptionalDegree k e L) L)).obj
-    (D.nonempty_pullback_subschemeι_iso_unit_of_exceptionalDegree_eq_zero k e _
-      (D.exceptionalDegree_exceptionalTwist_self k e hE L))
+      ((exceptionalTwist D ((exceptionalDegree D k e L)) L))).obj
+    ((nonempty_pullback_subschemeι_iso_unit_of_exceptionalDegree_eq_zero D k e _
+      ((exceptionalDegree_exceptionalTwist_self D k e hE L)))))
   refine injective_schemePullbackClassHom_of_isContraction (D := D) (b := b) (hb := hb) ?_
   rw [picardDecomposition_of_isContraction_apply_fst, contractedPicardHom_of_isContraction,
-    contractedPicardHomOfExactness_apply, D.schemePullbackClassHom_contractedClass k e b]
+    contractedPicardHomOfExactness_apply, (schemePullbackClassHom_contractedClass D k e b)]
   symm
   refine (Stacks.Picard.pullbackClass_classOf b.toLRSHom.toShHom _ _).trans ?_
   refine Eq.trans ?_ (Stacks.Picard.classOf_picardRepresentative X.toRingedSpace _)
@@ -485,3 +488,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

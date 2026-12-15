@@ -37,31 +37,34 @@ conjunction of `AlgebraicGeometry.FormallyUnramified` and
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.WeaklyEtale
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.WeaklyEtale
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- A flat monomorphism of schemes is weakly étale: its diagonal is an isomorphism. -/
 @[stacks 094X "(1) flat monomorphism"]
-instance (priority := 900) of_flat_of_mono [Flat f] [Mono f] : WeaklyEtale f where
+instance (priority := 900) of_flat_of_mono [AlgebraicGeometry.Flat f] [Mono f] : AlgebraicGeometry.WeaklyEtale f where
 
 /-- An open immersion of schemes is weakly étale. -/
 @[stacks 094X "(2) open immersion"]
-theorem of_isOpenImmersion [IsOpenImmersion f] : WeaklyEtale f :=
+theorem of_isOpenImmersion [AlgebraicGeometry.IsOpenImmersion f] : AlgebraicGeometry.WeaklyEtale f :=
   inferInstance
 
 /-- A flat unramified morphism of schemes is weakly étale: its diagonal is an open immersion. -/
 @[stacks 094X "(3) flat and unramified"]
-instance (priority := 900) of_flat_of_formallyUnramified [Flat f] [FormallyUnramified f]
-    [LocallyOfFiniteType f] : WeaklyEtale f where
+instance (priority := 900) of_flat_of_formallyUnramified [AlgebraicGeometry.Flat f] [AlgebraicGeometry.FormallyUnramified f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] : AlgebraicGeometry.WeaklyEtale f where
 
 /-- An étale morphism of schemes is weakly étale. -/
 @[stacks 094X "(4) étale"]
-theorem of_etale [Etale f] : WeaklyEtale f :=
+theorem of_etale [AlgebraicGeometry.Etale f] : AlgebraicGeometry.WeaklyEtale f :=
   of_flat_of_formallyUnramified f
 
 end AlgebraicGeometry.WeaklyEtale
+end Stacks

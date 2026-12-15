@@ -66,13 +66,15 @@ classes is not built there either.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The degree `p` part `A^p(X)` of the Chow cohomology of a good algebraic space `X/B`: the
 group `A^p(X ⟶ X)` of bivariant classes of degree `p` for the identity morphism of `X`, over the
@@ -99,3 +101,4 @@ abbrev chowCohomologyCanonical (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

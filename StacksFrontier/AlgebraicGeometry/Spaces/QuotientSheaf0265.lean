@@ -73,7 +73,7 @@ namespace CategoryTheory.Presheaf
 /-- **The Yoneda comparison morphism of a full functor is locally surjective.** For `F` full
 the map `(V ⟶ X) → (F.obj V ⟶ F.obj X)` is surjective for every `V`, so
 `CategoryTheory.yonedaMap F X` is already pointwise surjective. -/
-theorem isLocallySurjective_yonedaMap {C : Type u} [Category.{v} C] {D : Type*} [Category.{v} D]
+theorem _root_.Stacks.CategoryTheory.Presheaf.isLocallySurjective_yonedaMap {C : Type u} [Category.{v} C] {D : Type*} [Category.{v} D]
     (J : GrothendieckTopology C) (F : C ⥤ D) [F.Full] (X : C) :
     IsLocallySurjective J (yonedaMap F X) :=
   isLocallySurjective_of_surjective J _ fun _ g => F.map_surjective g
@@ -126,7 +126,7 @@ theorem isLocallySurjective_yonedaEquiv_symm_toQuotientSheaf (J : GrothendieckTo
     Presheaf.IsLocallySurjective J
       (yonedaEquiv.symm ((toQuotientSheaf J F j).app (op U) (𝟙 (F.obj U)))) := by
   rw [yonedaEquiv_symm_toQuotientSheaf_app_id]
-  have := Presheaf.isLocallySurjective_yonedaMap J F U
+  have := CategoryTheory.Presheaf.isLocallySurjective_yonedaMap J F U
   have := isLocallySurjective_toQuotientSheaf J F j
   infer_instance
 
@@ -148,21 +148,21 @@ condition on `j` is used.
 
 The sheafification hypothesis is not a restriction: the big fppf site over `S` is essentially
 small, so `AlgebraicGeometry.BigFppfOver.hasSheafify` discharges it unconditionally. -/
-theorem presheaf_surjective_toQuotientSheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (U : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_surjective_toQuotientSheaf (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     {R : Over S} (j : Stacks.Groupoids.PreRelation R ((Over.post B.inclusion).obj U))
     (hrep : yoneda.relativelyRepresentable
-      (yonedaEquiv.symm ((Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B S hS)
+      (yonedaEquiv.symm ((Stacks.Groupoids.toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j).app (op U) (𝟙 ((Over.post B.inclusion).obj U))))) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)))
-      (yonedaEquiv.symm ((Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B S hS)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
+      (yonedaEquiv.symm ((Stacks.Groupoids.toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j).app (op U) (𝟙 ((Over.post B.inclusion).obj U)))) :=
-  presheaf_surjective_of_isLocallySurjective B S hS hrep
+  Stacks.AlgebraicGeometry.Space.presheaf_surjective_of_isLocallySurjective B S hS hrep
     (Stacks.Groupoids.isLocallySurjective_yonedaEquiv_symm_toQuotientSheaf
-      (BigFppfOver.topology B S hS) (Over.post B.inclusion (X := B.obj hS)) j)
+      (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion (X := B.obj hS)) j)
 
 end AlgebraicGeometry.Space
 

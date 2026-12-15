@@ -64,7 +64,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry
 open scoped AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 

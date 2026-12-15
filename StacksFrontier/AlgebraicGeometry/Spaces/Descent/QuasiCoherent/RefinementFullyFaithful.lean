@@ -114,11 +114,13 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 00VT](https://stacks.math.columbia.edu/tag/00VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe v₁ u₁
 
@@ -138,8 +140,9 @@ end CategoryTheory.Iso
 universe u v v'
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -160,7 +163,7 @@ theorem transitionOn_self (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶
     (v : T ⟶ pair B S hS Y f i i) (w : T ⟶ Y i)
     (hi : v ≫ pairFst B S hS Y f i i = w) (hj : v ≫ pairSnd B S hS Y f i i = w) :
     transitionOn B S hS Y f D.F D.transition i i v w w hi hj = Iso.refl _ :=
-  Iso.eq_refl_of_trans_self (D.cocycle i i i T w w w v v v hi hj hi hj hi hj)
+  CategoryTheory.Iso.eq_refl_of_trans_self (D.cocycle i i i T w w w v v v hi hj hi hj hi hj)
 
 /-- The pairwise isomorphism of a descent datum at one index, read along two morphisms which are
 *equal*, is the transport along that equality. -/
@@ -262,7 +265,7 @@ The pairwise isomorphism of the given datum disappears: by
 `AlgebraicGeometry.Space.QuasiCoherentDescent.transitionOn_self` it is read there at two
 morphisms into one member which agree, so it is a transport, and the comparisons on either side
 are those of the canonical comparison. -/
-theorem transitionOn_pullbackDatum_self (Φ : 𝒰.HomOver 𝒱 g)
+theorem transitionOn_pullbackDatum_self (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     (D : DescentDatum B S hS 𝒱.X 𝒱.f) {T : AlgebraicSpaces B S hS} (i : 𝒰.I₀)
     (v : T ⟶ pair B S hS 𝒰.X 𝒰.f i i) (a b : T ⟶ 𝒰.X i)
     (hi : v ≫ pairFst B S hS 𝒰.X 𝒰.f i i = a)
@@ -291,7 +294,7 @@ Each member of the refining family covers the member it maps to, so the base cha
 the base change of `{Φ.h₀ j}` along the second leg of the result covers it in turn; the
 composite is the covering asked for, and it factors through `U i ×_X U j` because its two legs
 do. -/
-theorem exists_isEtaleCovering_familyPairMap (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem exists_isEtaleCovering_familyPairMap (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     (hcov : ∀ t, IsEtaleCovering B S hS (fun _ : Unit => (𝒰.X t).obj) (fun _ => (Φ.h₀ t).hom))
     (i j : 𝒰.I₀) :
     ∃ (Z : AlgebraicSpaces B S hS) (w : Z ⟶ pair B S hS 𝒰.X 𝒰.f i j),
@@ -353,7 +356,7 @@ morphisms of modules along `Φ.h₀ i` consumes.
 Two such morphisms have equal composites to `X` as well, so they factor through `U i ×_X U i`,
 and `AlgebraicGeometry.Space.QuasiCoherentDescent.transitionOn_pullbackDatum_self` identifies
 the pulled-back pairwise isomorphism read there with the canonical comparison. -/
-theorem canonicalComparison_naturality_of_pullbackDatumHom (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem canonicalComparison_naturality_of_pullbackDatumHom (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     {D E : DescentDatum B S hS 𝒱.X 𝒱.f}
     (ψ : pullbackDatum B S hS Φ D ⟶ pullbackDatum B S hS Φ E) (i : 𝒰.I₀)
     (P : AlgebraicSpaces B S hS) (a b : P ⟶ 𝒰.X i) (hab : a ≫ Φ.h₀ i = b ≫ Φ.h₀ i) :
@@ -373,7 +376,7 @@ theorem canonicalComparison_naturality_of_pullbackDatumHom (Φ : 𝒰.HomOver �
 family is determined by its components, and each component is determined by its inverse image
 along the member of the refining family above it, by the sheaf condition on the small étale site
 of that member. -/
-theorem faithful_pullbackFunctor (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem faithful_pullbackFunctor (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     (hcov : ∀ t, IsEtaleCovering B S hS (fun _ : Unit => (𝒰.X t).obj) (fun _ => (Φ.h₀ t).hom))
     (hsurj : ∀ j, ∃ i, Φ.s₀ i = j) :
     (pullbackFunctor B S hS Φ).Faithful where
@@ -399,7 +402,7 @@ the pairwise condition of the given morphism read on a test space, through the c
 
 The two legs and the two leg conditions of the pairwise isomorphism are left to be inferred in
 the closing step: written out and matched, they are a kernel deterministic timeout. -/
-theorem full_pullbackFunctor_of_exists_app (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem full_pullbackFunctor_of_exists_app (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     (hcov : ∀ t, IsEtaleCovering B S hS (fun _ : Unit => (𝒰.X t).obj) (fun _ => (Φ.h₀ t).hom))
     (hsurj : ∀ j, ∃ i, Φ.s₀ i = j)
     (happ : ∀ (D E : DescentDatum B S hS 𝒱.X 𝒱.f)
@@ -465,7 +468,7 @@ theorem refineFamily_f (i : 𝒱.I₀) : (refineFamily B S hS 𝒱 W u).f i = u 
 
 /-- **The refinement, as a morphism of families of morphisms with fixed target of Stacks 00VT
 over the identity of `X`.**  Its index map is the identity. -/
-def refineFamilyHom : (refineFamily B S hS 𝒱 W u).HomOver 𝒱 (𝟙 X) where
+def refineFamilyHom : (CategoryTheory.PreZeroHypercover.HomOver (refineFamily B S hS 𝒱 W u) 𝒱 (𝟙 X)) where
   s₀ i := i
   h₀ i := u i
   w₀ _ := (Category.comp_id _).symm
@@ -568,3 +571,4 @@ end SchemeRefinement
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

@@ -41,7 +41,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [CommRing Λ] (k : Type u) [Field k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`Hⁱ_c(X, K) ≅ Ext^i_X̄(Λ, j_! K)`**, read in abelian groups, for a sheaf of modules `K`
 placed in degree zero: compactly supported cohomology (Tag 0GJZ) is `Ext` out of the constant
@@ -53,7 +53,7 @@ def compactlySupportedCohomologyGroupSingleIsoExt (K : EtaleModules.{u, 0} Λ X)
       (extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
           j.space.smallEtaleTopology) i).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K) :=
-  let e₁ := (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).rightDerivedFunctorPlusObjSingleIso K
+  let e₁ := (CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (etaleModuleExtensionByZero.{u, 0} Λ j.immersion) K)
   let e₂ := (rightDerivedFunctorPlusCompIsoOfIso (etaleModuleDirectImage.{u, 0} Λ j.toBase)
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of k)))
     (etaleModuleGlobalSections.{u, 0} Λ j.space)

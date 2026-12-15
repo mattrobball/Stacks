@@ -19,7 +19,7 @@ direct summand of a finite free module.
 
 open scoped MonoidAlgebra
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 namespace Stacks.Trace
 

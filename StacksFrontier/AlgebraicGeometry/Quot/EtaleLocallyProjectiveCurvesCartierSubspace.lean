@@ -50,9 +50,9 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 open Stacks.Divisors in
 /-- **The finite piece of a chart divisor is an effective Cartier divisor on the family.** Let
@@ -69,12 +69,12 @@ every point of that fibre, whose image is an effective Cartier divisor on `X_T`.
 `(U, u)` is elementary: the residue field map of `φ` at `u` is an isomorphism. Taking `ψ = 𝟙`
 gives the piece over `U` itself; the étale `ψ` serve to
 put finitely many pieces over one étale neighbourhood. -/
-theorem exists_etale_isEffectiveCartierDivisor_range_of_chart
-    {X : AlgebraicSpaces B S hS} {S₀ W : BigFppfOver B S hS} (fX : X.obj ⟶ yoneda.obj S₀)
-    (hsep : IsSeparated B S hS fX)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_etale_isEffectiveCartierDivisor_range_of_chart
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {S₀ W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (fX : X.obj ⟶ yoneda.obj S₀)
+    (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS fX)
     (e : yoneda.obj W ⟶ X.obj) (he : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e)
     (w : W.left.obj) (hw : B.Contains (Spec (.of (W.left.obj.residueField w))))
-    (hmono : Mono (yoneda.map (residueFieldMap B S hS W w hw) ≫ e))
+    (hmono : Mono (yoneda.map (Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS W w hw) ≫ e))
     (gW : W ⟶ S₀) (hgW : e ≫ fX = yoneda.map gW)
     [Flat ((𝒯).map gW)] [LocallyOfFinitePresentation ((𝒯).map gW)] [IsAffine ((𝒯).obj W)]
     (Z : ((𝒯).obj W).IdealSheafData) (hwZ : w ∈ Z.support)
@@ -84,28 +84,28 @@ theorem exists_etale_isEffectiveCartierDivisor_range_of_chart
         ((Z.comap (((𝒯).map gW).fiberι ((𝒯).map gW w))).comap V.ι))
     (z : Z.subscheme) (hz : Z.subschemeι z = w)
     (hqf : (Z.subschemeι ≫ (𝒯).map gW).QuasiFiniteAt z) :
-    ∃ (U : BigFppfOver B S hS) (φ : U ⟶ S₀) (u : (𝒯).obj U),
+    ∃ (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (φ : U ⟶ S₀) (u : (𝒯).obj U),
       Etale ((𝒯).map φ) ∧ IsAffine ((𝒯).obj U) ∧ (𝒯).map φ u = (𝒯).map gW w ∧
       IsIso (((𝒯).map φ).residueFieldMap u) ∧
-      ∀ (T : BigFppfOver B S hS) (ψ : T ⟶ U), Etale ((𝒯).map ψ) →
-      ∀ (XU : AlgebraicSpaces B S hS) (qU : XU.obj ⟶ X.obj) (fU : XU.obj ⟶ yoneda.obj T),
+      ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ψ : T ⟶ U), Etale ((𝒯).map ψ) →
+      ∀ (XU : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (qU : XU.obj ⟶ X.obj) (fU : XU.obj ⟶ yoneda.obj T),
         IsPullback qU fU fX (yoneda.map (ψ ≫ φ)) →
-        ∃ (P : BigFppfOver B S hS) (π : yoneda.obj P ⟶ XU.obj) (p : P ⟶ T) (r : P ⟶ W)
-          (hπ : IsClosedImmersion B S hS π),
+        ∃ (P : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (π : yoneda.obj P ⟶ XU.obj) (p : P ⟶ T) (r : P ⟶ W)
+          (hπ : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS π),
           π ≫ fU = yoneda.map p ∧ π ≫ qU = yoneda.map r ≫ e ∧
           _root_.AlgebraicGeometry.IsFinite ((𝒯).map p) ∧ Flat ((𝒯).map p) ∧
           (∀ v, (𝒯).map ψ ((𝒯).map p v) = u → (𝒯).map r v = w) ∧
           (∀ t, (𝒯).map ψ t = u → ∃ v, (𝒯).map p v = t ∧ (𝒯).map r v = w) ∧
-          Space.IsEffectiveCartierDivisor B S hS XU
-            ⟨Subfunctor.range π, isClosedSubspace_range_of_isClosedImmersion B S hS π
-              (isAlgebraicSpace_yoneda B S hS P) hπ⟩ := by
+          Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS XU
+            ⟨Subfunctor.range π, Stacks.AlgebraicGeometry.Space.isClosedSubspace_range_of_isClosedImmersion B S hS π
+              (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P) hπ⟩ := by
   obtain ⟨U, N, P, φ, u, ι, j, hφ, hUaff, hu, hres, hι, hjc, hfin, hflat, hPu, ⟨v₀, hv₀⟩, J, hJ,
       ε, hε⟩ :=
-    exists_etale_cartier_piece_of_chart gW Z w hwZ hprin hfib z hz hqf
+    Stacks.AlgebraicGeometry.Space.exists_etale_cartier_piece_of_chart gW Z w hwZ hprin hfib z hz hqf
   let XU₀ := pullback fX (yoneda.map φ)
-  have hXU₀ : IsAlgebraicSpace B S hS XU₀ :=
-    isAlgebraicSpace_pullback B S hS fX (yoneda.map φ) X.property (isAlgebraicSpace_yoneda B S hS U)
-      (isAlgebraicSpace_yoneda B S hS S₀)
+  have hXU₀ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS XU₀ :=
+    Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fX (yoneda.map φ) X.property (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS S₀)
   have sq₀ : IsPullback (pullback.fst fX (yoneda.map φ)) (pullback.snd fX (yoneda.map φ)) fX
       (yoneda.map φ) := IsPullback.of_hasPullback _ _
   let eU₀ : yoneda.obj (pullback gW φ) ⟶ XU₀ :=
@@ -114,15 +114,15 @@ theorem exists_etale_isEffectiveCartierDivisor_range_of_chart
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((𝒯).map (j ≫ ι)) := hjc
   have : _root_.AlgebraicGeometry.IsFinite ((𝒯).map ((j ≫ ι) ≫ pullback.snd gW φ)) := by
     rwa [Category.assoc]
-  obtain ⟨V, huV, hV⟩ := exists_isOpen_isClosedImmersion_baseChange_of_elementaryChart hXU₀ fX
+  obtain ⟨V, huV, hV⟩ := Stacks.AlgebraicGeometry.Space.exists_isOpen_isClosedImmersion_baseChange_of_elementaryChart hXU₀ fX
     hsep e he w hw hmono gW hgW φ _ _ sq₀ eU₀ (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
     (j ≫ ι) u (by simpa only [Category.assoc] using hPu)
   obtain ⟨U₂, hU₂, huU₂, hU₂V⟩ := exists_isAffineOpen_mem_and_subset (X := (𝒯).obj U) huV
   have : IsAffine (U₂ : Scheme.{u}) := hU₂
   have hcU₂ : B.Contains (U₂ : Scheme.{u}) :=
-    BigFppfSite.contains_of_locallyOfFinitePresentation B U₂.ι U.left.property
-  let U' : BigFppfOver B S hS := BigFppfOver.siteObjectOver B S hS U hcU₂ U₂.ι
-  let ι₂ : U' ⟶ U := BigFppfOver.siteMapOver B S hS U hcU₂ U₂.ι
+    Stacks.AlgebraicGeometry.BigFppfSite.contains_of_locallyOfFinitePresentation B U₂.ι U.left.property
+  let U' : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS U hcU₂ U₂.ι
+  let ι₂ : U' ⟶ U := Stacks.AlgebraicGeometry.BigFppfOver.siteMapOver B S hS U hcU₂ U₂.ι
   have hι₂ : (𝒯).map ι₂ = U₂.ι := rfl
   let u' : (𝒯).obj U' := (⟨u, huU₂⟩ : (U₂ : Scheme.{u}))
   have hu' : (𝒯).map ι₂ u' = u := rfl
@@ -203,7 +203,7 @@ theorem exists_etale_isEffectiveCartierDivisor_range_of_chart
   let e' : yoneda.obj N' ⟶ XU.obj := yoneda.map m ≫ eU
   have he' : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e' :=
     MorphismProperty.comp_mem _ _ _
-      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS @Etale m).2 hmet) heU
+      ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS @Etale m).2 hmet) heU
   have he'₁ : e' ≫ qU = yoneda.map (nN ≫ ι ≫ pullback.fst gW φ) ≫ e := by
     simp only [e', Category.assoc, heU₁, ← Functor.map_comp_assoc, hm₁]
   have he'₂ : e' ≫ fU = yoneda.map nU := by
@@ -222,7 +222,7 @@ theorem exists_etale_isEffectiveCartierDivisor_range_of_chart
       simp only [r, Category.assoc]
     · rw [Category.assoc, hq₂, reassoc_of% hπ₂, Category.assoc, Category.assoc, pullback.lift_snd,
         ← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp, ← sqP.w]
-  have hπc : IsClosedImmersion B S hS π :=
+  have hπc : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS π :=
     hV XU.property κ (fun t => by
         rw [hκ, Functor.map_comp, Scheme.Hom.comp_apply]
         exact hU₂V ((𝒯).map ψ t).property)
@@ -271,7 +271,7 @@ theorem exists_etale_isEffectiveCartierDivisor_range_of_chart
       (IsPullback.isoIsPullback_hom_fst _ _ sqε sqJ).symm
     have hJ' : Stacks.Divisors.IsEffectiveCartierDivisor J' :=
       isPullbackDefined_of_flat ((𝒯).map nN) J hJ
-    exact isEffectiveCartierDivisor_range_of_etaleChart_of_ideal e' he' j' hπc J' hJ' ε' hε'
+    exact Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_range_of_etaleChart_of_ideal e' he' j' hπc J' hJ' ε' hε'
 
 end AlgebraicGeometry.Space
 

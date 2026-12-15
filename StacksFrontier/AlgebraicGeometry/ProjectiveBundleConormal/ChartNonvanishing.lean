@@ -83,7 +83,7 @@ theorem mem_nonvanishingLocusOn_tautologicalSection (W : X.Opens) (hW : IsAffine
   have hQ := mem_nonvanishingLocusOn_of_span_eq_top Q.L hW (Q.q.app W s) ht hx
   have hz : x ∈ Stacks.NonvanishingLocusRestrict.nonvanishingLocusOn
       ((Scheme.Modules.pullback σ).obj (tautologicalTwist E (symPieces E))) W
-      (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
         ((bundle E).toBase ⁻¹ᵁ W) W hσπ
         ((tautologicalMap E (symPieces E)).val.app (op ((bundle E).toBase ⁻¹ᵁ W))
           (unitSection (bundle E).toBase E W s))) :=

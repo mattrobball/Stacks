@@ -23,6 +23,7 @@ Two small facts about terminal objects used when a site is read at a representab
 * `CategoryTheory.ObjectProperty.isTerminal_of_isTerminal_obj`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -32,6 +33,7 @@ universe v₁ v₂ u₁ u₂
 namespace CategoryTheory
 
 namespace CostructuredArrow
+open scoped _root_.CategoryTheory.CostructuredArrow
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
@@ -49,7 +51,7 @@ def mkIsoTerminal {S : C ⥤ D} [S.Full] [S.Faithful] {Y : C} {X : D} (h : S.obj
     ext
     apply S.map_injective
     have hm : S.map m.left ≫ h = c.pt.hom := CostructuredArrow.w m
-    simp only [homMk_left, S.map_preimage]
+    simp only [CostructuredArrow.homMk_left, S.map_preimage]
     rw [← hm, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
 end CostructuredArrow
@@ -62,6 +64,7 @@ def Over.isTerminalMkOfIsIso {C : Type u₁} [Category.{v₁} C] {X A : C} (f : 
   CostructuredArrow.mkIsoTerminal (S := 𝟭 C) f
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u₁} [Category.{v₁} C] {P : ObjectProperty C}
 
@@ -77,3 +80,4 @@ end ObjectProperty
 end CategoryTheory
 
 end
+end Stacks

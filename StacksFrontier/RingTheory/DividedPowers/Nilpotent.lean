@@ -35,9 +35,11 @@ power ideal into `y ^ n = 0`; here `n = pᴺ`. Local nilpotence of an ideal is t
 * [Stacks Project, Tag 07GR](https://stacks.math.columbia.edu/tag/07GR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 /-- Let `p` be a prime number, let `γ` be a divided power structure on an ideal `I` of a
 commutative ring `A`, and assume `p` is nilpotent in `A ⧸ I`. Then `I` is locally nilpotent,
@@ -45,7 +47,7 @@ i.e. every element of `I` is nilpotent, if and only if `p` is nilpotent in `A`. 
 @[stacks 07GR]
 public theorem locallyNilpotent_iff_isNilpotent_natCast {A : Type*} [CommRing A] {p : ℕ}
     (hp : p.Prime) {I : Ideal A} (γ : DividedPowers I) (hpI : IsNilpotent (p : A ⧸ I)) :
-    I.LocallyNilpotent ↔ IsNilpotent (p : A) := by
+    (Stacks.Ideal.LocallyNilpotent I) ↔ IsNilpotent (p : A) := by
   constructor
   · intro hI
     obtain ⟨r, hr⟩ := hpI
@@ -53,10 +55,11 @@ public theorem locallyNilpotent_iff_isNilpotent_natCast {A : Type*} [CommRing A]
       rwa [← Ideal.Quotient.eq_zero_iff_mem, map_pow, map_natCast]
     exact (hI _ hmem).of_pow
   · rintro ⟨N, hN⟩ x hx
-    refine ⟨p ^ N, nilpotent_of_mem_dpIdeal (pow_ne_zero N hp.pos.ne') ?_ γ hx⟩
+    refine ⟨p ^ N, _root_.DividedPowers.nilpotent_of_mem_dpIdeal (pow_ne_zero N hp.pos.ne') ?_ γ hx⟩
     intro y _
     rw [nsmul_eq_mul, Nat.cast_pow, hN, zero_mul]
 
 end DividedPowers
 
 end
+end Stacks

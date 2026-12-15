@@ -162,8 +162,8 @@ theorem smooth_pieceToSpec : Smooth (pieceToSpec X E σ) := by
 
 /-- `Y_σ ⟶ Spec(E)` is projective: `X ×_k Spec(E) ⟶ Spec(E)` is (Stacks 01WF), and `Y_σ` is a
 closed subscheme of `X ×_k Spec(E)`. -/
-theorem isProjectiveMorphism_pieceToSpec : IsProjectiveMorphism (pieceToSpec X E σ) := by
-  have hsnd : IsProjectiveMorphism (snd X (spec k E)).hom.left :=
+theorem isProjectiveMorphism_pieceToSpec : AlgebraicGeometry.IsProjectiveMorphism (pieceToSpec X E σ) := by
+  have hsnd : AlgebraicGeometry.IsProjectiveMorphism (snd X (spec k E)).hom.left :=
     AlgebraicGeometry.IsProjectiveMorphism.baseChange (f := X.obj.hom)
       ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
         (SmoothProjectiveScheme.isProjective X))
@@ -187,7 +187,7 @@ include hsplit in
 /-- **`Y_σ ⟶ Spec(E)` is geometrically irreducible.** It is a base change of `X ⟶ Spec(k')`,
 which has geometrically connected fibres (Stacks 0FD1), and it is smooth, so geometrically
 irreducible. -/
-theorem geometricallyIrreducible_pieceToSpec : GeometricallyIrreducible (pieceToSpec X E σ) := by
+theorem geometricallyIrreducible_pieceToSpec : AlgebraicGeometry.GeometricallyIrreducible (pieceToSpec X E σ) := by
   have := smooth_pieceToSpec X E hsplit σ
   have : IsProper X.obj.hom := inferInstance
   have hconn : GeometricallyConnected X.obj.left.toSpecΓ :=
@@ -196,9 +196,9 @@ theorem geometricallyIrreducible_pieceToSpec : GeometricallyIrreducible (pieceTo
   have hσ : GeometricallyConnected (pieceToSpec X E σ) :=
     MorphismProperty.of_isPullback (P := @GeometricallyConnected) (isPullback_piece X E σ) hconn
   have : QuasiCompact (pieceToSpec X E σ) := by
-    have := isProper_of_isProjectiveMorphism _ (isProjectiveMorphism_pieceToSpec X E σ)
+    have := AlgebraicGeometry.isProper_of_isProjectiveMorphism _ (isProjectiveMorphism_pieceToSpec X E σ)
     infer_instance
-  exact geometricallyIrreducible_of_geometricallyConnected_of_smooth _ hσ
+  exact AlgebraicGeometry.geometricallyIrreducible_of_geometricallyConnected_of_smooth _ hσ
 
 /-- **`Y_σ` as a smooth projective scheme over `k`**, through `Y_σ ⟶ Spec(E) ⟶ Spec(k)`. -/
 abbrev pieceObj : (SmoothProjectiveScheme k).FullSubcategory :=

@@ -37,13 +37,15 @@ diagram all of whose terms are sections of `G` on *schemes*.
 * [Stacks Project, Tag 03H5](https://stacks.math.columbia.edu/tag/03H5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of ambient objects underlying the `CategoryTheory.eqToHom` of an equality of
 objects of a slice category over a full subcategory is the `CategoryTheory.eqToHom` of the
@@ -53,7 +55,7 @@ theorem over_left_underlying_eqToHom {D : Type*} [Category D] {P : ObjectPropert
     ((eqToHom e).left).hom = eqToHom (congrArg (fun Z : Over X => Z.left.obj) e) := by
   cases e; rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The self-intersection of a scheme chart over an object of the spaces-étale site of `X` is
@@ -143,3 +145,4 @@ theorem sections_equalizer_of_scheme_chart {U : SpacesEtale B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

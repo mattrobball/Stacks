@@ -50,7 +50,7 @@ Olsson--Laszlo Situation 0D6R. This file constructs both situations.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open CategoryTheory.SimplicialSiteSituation CategoryTheory.SimplicialSemiRepresentable
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable
 open Stacks.Cohomology.CohomologicalDescent Stacks.Cohomology
 
 universe u

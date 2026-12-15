@@ -32,18 +32,20 @@ the chart conditions quantify, exactly as for Stacks 0GCP and Stacks 0GGX.
 * [Stacks Project, Tag 0GH1](https://stacks.math.columbia.edu/tag/0GH1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **Stacks 0GH3.** A rig-smooth morphism of locally Noetherian formal algebraic spaces over
 `S` is rig-flat. -/
 @[stacks 0GH3]
-theorem isRigFlat_of_isRigSmooth (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isRigFlat_of_isRigSmooth (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hf : IsRigSmooth B S hS f) : IsRigFlat B S hS f := by
   intro U V hU hV a b t ha hb haet hbet hcomm A C _ _ _ _ _ _ _ _ _ _ hAadic hCadic hA D E
     eU eV g hg
@@ -53,3 +55,4 @@ theorem isRigFlat_of_isRigSmooth (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

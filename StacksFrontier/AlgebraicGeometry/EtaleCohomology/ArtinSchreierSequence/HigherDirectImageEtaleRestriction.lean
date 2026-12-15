@@ -63,10 +63,10 @@ def rightDerivedDirectImageEtaleRestrictIso {X X' Y Y' : Scheme.{u}} (f : X ⟶ 
       ((etaleAbelianDirectImage.{u, 0} f').rightDerived q).obj
         ((etaleAbelianInverseImage.{u, 0} g').obj F) :=
   have := isIso_etaleAbelianBaseChange_of_isPullback_of_etale.{u, 0} f g g' f' sq h
-  ((Functor.rightDerivedCompIso (etaleAbelianDirectImage.{u, 0} f)
+  ((CategoryTheory.Functor.rightDerivedCompIso (etaleAbelianDirectImage.{u, 0} f)
       (etaleAbelianInverseImage.{u, 0} g) q).app F).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (asIso (etaleAbelianBaseChange.{u, 0} f g g' f' h)) q).app F ≪≫
-    Functor.rightDerivedCompIsoOfPreservesInjectiveObjects (etaleAbelianInverseImage.{u, 0} g')
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (asIso (etaleAbelianBaseChange.{u, 0} f g g' f' h)) q).app F ≪≫
+    CategoryTheory.Functor.rightDerivedCompIsoOfPreservesInjectiveObjects (etaleAbelianInverseImage.{u, 0} g')
       (etaleAbelianDirectImage.{u, 0} f') F q
 
 end Stacks.ArtinSchreier

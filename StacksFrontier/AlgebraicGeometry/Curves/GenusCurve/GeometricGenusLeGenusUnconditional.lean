@@ -58,21 +58,23 @@ type over a field; no integrality is required.
 * [Stacks Project, Tag 0BAJ](https://stacks.math.columbia.edu/tag/0BAJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism that restricts to an isomorphism over an open `V` of its target has a closed
 immersion for its base change along `V`: the restriction square is a pullback, so the chosen
 pullback and the restriction differ by an isomorphism over `V`. -/
-public theorem isClosedImmersion_pullback_snd_of_isIso_morphismRestrict {X Y : Scheme.{u}}
+public theorem isClosedImmersion_pullback_snd_of_isIso_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (V : Y.Opens) [IsIso (f ∣_ V)] :
-    IsClosedImmersion (pullback.snd f V.ι) := by
-  have h := isPullback_morphismRestrict f V
+    AlgebraicGeometry.IsClosedImmersion (pullback.snd f V.ι) := by
+  have h := AlgebraicGeometry.isPullback_morphismRestrict f V
   have h' := (IsPullback.of_hasPullback f V.ι).flip
   have hα : (h.isoIsPullback _ _ h').hom ≫ pullback.snd f V.ι = f ∣_ V :=
     h.isoIsPullback_hom_fst _ _ h'
@@ -86,47 +88,47 @@ dimension at most one over a field `K`, `g(Z^ν) ≤ g(Z)`.  The normalization m
 through the reduction of `Z`; the closed immersion `Z_red ⟶ Z` and the normalization morphism of
 the reduced scheme `Z_red`, which is an isomorphism over a dense open, are each handled by
 [Stacks, Tag 0CE3]. -/
-public theorem genus_normalizationOverField_le (K : Type u) [Field K] {Z : Scheme.{u}}
-    (q : Z ⟶ Spec (.of K)) [IsProper q] (hdim : topologicalKrullDim (Z : Type u) ≤ 1) :
+public theorem genus_normalizationOverField_le (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q] (hdim : topologicalKrullDim (Z : Type u) ≤ 1) :
     genus (normalizationOverField K q ≫ q) ≤ genus q := by
   classical
   have hZfin : ∀ U : Z.Opens, IsCompact (U : Set Z) → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_of_locallyOfFiniteType K q
-  have hRfin := Z.finite_irreducibleComponents_reduction hZfin
-  have hred : IsReduced Z.nilradical.subscheme := isReduced_nilradical_subscheme Z
+  have hRfin := (AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction Z hZfin)
+  have hred : AlgebraicGeometry.IsReduced Z.nilradical.subscheme := isReduced_nilradical_subscheme Z
   -- the reduction and its normalization
   have hdimR : topologicalKrullDim (Z.nilradical.subscheme : Type u) ≤ 1 :=
     le_trans Z.nilradical.subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le hdim
-  have hνfin : IsFinite (Z.nilradical.subscheme.normalization hRfin) :=
+  have hνfin : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization Z.nilradical.subscheme hRfin)) :=
     isFinite_normalizationOverField K (Z.nilradical.subschemeι ≫ q)
-  have hprop : IsProper (Z.nilradical.subscheme.normalization hRfin ≫
+  have hprop : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.normalization Z.nilradical.subscheme hRfin) ≫
       (Z.nilradical.subschemeι ≫ q)) := inferInstance
   -- the normalization of `Z` is the normalization of its reduction
-  obtain ⟨e, he⟩ := Z.exists_normalizationScheme_iso_reduction hZfin
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction Z hZfin)
   have hmor : normalizationOverField K q ≫ q =
-      e.hom ≫ (Z.nilradical.subscheme.normalization hRfin ≫ (Z.nilradical.subschemeι ≫ q)) := by
+      e.hom ≫ ((AlgebraicGeometry.Scheme.normalization Z.nilradical.subscheme hRfin) ≫ (Z.nilradical.subschemeι ≫ q)) := by
     rw [show normalizationOverField K q = _ from he.symm, Category.assoc, Category.assoc]
   -- the normalization of the reduction is an isomorphism over a dense open
-  have hnoeth : ∀ {W : Scheme.{u}} (g : W ⟶ Spec (.of K)) [IsProper g], IsNoetherian W :=
-    fun g => { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian g
-               toCompactSpace := QuasiCompact.compactSpace_of_compactSpace g }
-  have hNoeth := hnoeth (Z.nilradical.subscheme.normalization hRfin ≫ (Z.nilradical.subschemeι ≫ q))
+  have hnoeth : ∀ {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper g], AlgebraicGeometry.IsNoetherian W :=
+    fun g => { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+               toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g }
+  have hNoeth := hnoeth ((AlgebraicGeometry.Scheme.normalization Z.nilradical.subscheme hRfin) ≫ (Z.nilradical.subschemeι ≫ q))
   have hNoethR := hnoeth (Z.nilradical.subschemeι ≫ q)
-  have : Finite (irreducibleComponents (Z.nilradical.subscheme.normalizationScheme hRfin)) :=
-    (finite_irreducibleComponents_of_isNoetherian
-      (X := Z.nilradical.subscheme.normalizationScheme hRfin)).to_subtype
+  have : Finite (irreducibleComponents ((AlgebraicGeometry.Scheme.normalizationScheme Z.nilradical.subscheme hRfin))) :=
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
+      (X := (AlgebraicGeometry.Scheme.normalizationScheme Z.nilradical.subscheme hRfin))).to_subtype
   have : Finite (irreducibleComponents Z.nilradical.subscheme) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := Z.nilradical.subscheme)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := Z.nilradical.subscheme)).to_subtype
   obtain ⟨V, hVdense, hViso⟩ := exists_dense_open_isIso_morphismRestrict_of_isBirational
-    (Z.nilradical.subscheme.normalization hRfin)
+    ((AlgebraicGeometry.Scheme.normalization Z.nilradical.subscheme hRfin))
     (Scheme.isBirational_normalization Z.nilradical.subscheme hRfin)
     (Or.inl inferInstance) (Or.inl ⟨inferInstance, hred⟩)
   calc genus (normalizationOverField K q ≫ q)
-      = genus (Z.nilradical.subscheme.normalization hRfin ≫
+      = genus ((AlgebraicGeometry.Scheme.normalization Z.nilradical.subscheme hRfin) ≫
           (Z.nilradical.subschemeι ≫ q)) := by rw [hmor, genus_comp_iso_eq]
     _ ≤ genus (Z.nilradical.subschemeι ≫ q) :=
         genus_le_of_isFinite_of_isClosedImmersion_over_dense_open K
-          (Z.nilradical.subschemeι ≫ q) (Z.nilradical.subscheme.normalization hRfin) hdimR V
+          (Z.nilradical.subschemeι ≫ q) ((AlgebraicGeometry.Scheme.normalization Z.nilradical.subscheme hRfin)) hdimR V
           hVdense (isClosedImmersion_pullback_snd_of_isIso_morphismRestrict _ V)
     _ ≤ genus q :=
         genus_le_of_isFinite_of_isClosedImmersion_over_dense_open K q Z.nilradical.subschemeι
@@ -137,7 +139,7 @@ geometric genus of a proper scheme of dimension at most one is at most its genus
 is made on the irreducible components: the scheme may be reducible and non-reduced. -/
 @[stacks 0CE5 "the per-fibre bound, over an algebraically closed field"]
 public theorem geometricGenus_le_genus_of_dim_le_one (K : Type u) [Field K] [IsAlgClosed K]
-    {Z : Scheme.{u}} (q : Z ⟶ Spec (.of K)) [IsProper q]
+    {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q]
     (hdim : topologicalKrullDim (Z : Type u) ≤ 1) :
     geometricGenus K q ≤ genus q :=
   (geometricGenus_le_genus_normalizationOverField K q hdim).trans
@@ -146,3 +148,4 @@ public theorem geometricGenus_le_genus_of_dim_le_one (K : Type u) [Field K] [IsA
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -161,15 +161,17 @@ term, which is Mathlib's own proof of that lemma with `IsIso` applied rather tha
 * [Stacks Project, Tag 020X](https://stacks.math.columbia.edu/tag/020X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Retypings at `SheafOfModules.{u} S.ringCatSheaf` -/
 
@@ -322,7 +324,7 @@ the small Zariski site being essentially small in the universe of the sections, 
 hence each slice pushforward a left adjoint; see the implementation notes for why it is supplied
 as a term rather than by `SheafOfModules.isQuasicoherent_pushforward_of_isLeftAdjoint`. -/
 public theorem isQuasicoherent_restrictModule
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite) :
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((restrictModuleOfSheaf B S hS).obj G) := by
   have : G.IsQuasicoherent :=
@@ -427,3 +429,4 @@ public noncomputable def associatedModuleEquivalence :
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

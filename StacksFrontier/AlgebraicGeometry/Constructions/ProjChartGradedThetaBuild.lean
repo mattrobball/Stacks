@@ -194,7 +194,7 @@ theorem eq_of_isUnit_smul_eq {R : Type*} [CommRing R] {M : Type*} [AddCommGroup 
   have := congrArg (fun z : M => ((u⁻¹ : Rˣ) : R) • z) h
   simpa only [smul_smul, Units.inv_mul, one_smul] using this
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (imageSectionsIso)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (imageSectionsIso)
 
 /-- `localApp` is the action on the sections over the image, conjugated by the identification
 of restricted sections with sections over the image. -/
@@ -206,8 +206,8 @@ theorem localApp_apply_eq {X Y : Scheme.{u}} (g : X ⟶ Y) [IsOpenImmersion g] {
   subst h
   simp [localApp, appImage, imageSectionsIso]
 
-open HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf integerGrading)
+open _root_.HomogeneousLocalization
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf integerGrading)
 open Stacks.GradedLocalization (gradedPiece)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjTwistAwayPiece (sectionsTwistEquivGradedPiece)
@@ -282,8 +282,8 @@ end Nested
 
 section Algebra
 
-open _root_.ProjectiveSpectrum (moduleRestrictionMaps localizedRingMap)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading)
+open _root_.Stacks.ProjectiveSpectrum (moduleRestrictionMaps localizedRingMap)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading)
 
 variable {σ : Type w} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -814,7 +814,7 @@ unit of a section `a` of `A.piece n` over `V`, is the value of `h.app n` on `a`.
 theorem transposeAppHom_pullbackUnit
     (h : SheafOfModules.GradedAlgebra.Hom A (pushforwardAlgebra f C)) (n : ℤ)
     (V : Opens Y.carrier) (a : (A.piece n).val.obj (op V)) :
-    (transposeAppHom f h n).val.app (op ((opensMap f).obj V))
+    (transposeAppHom f h n).val.app (op ((RingedSpaceModuleAdjunction.opensMap f).obj V))
         (pullbackUnit f (A.piece n) (op V) a) = (h.app n).val.app (op V) a :=
   SheafOfModules.GradedAlgebra.homEquiv_symm_val_app_unit f (M := A.piece n)
     (N := C.piece n) (h.app n) (op V) a
@@ -829,13 +829,13 @@ def transposeHom (h : SheafOfModules.GradedAlgebra.Hom A (pushforwardAlgebra f C
       (bilinPostcomp ((pullbackGradedAlgebra f A).mul i j) (transposeAppHom f h (i + j)))
       ((((C.mul i j).compLeft (transposeAppHom f h i).val).compRight
         (transposeAppHom f h j).val)) (fun V a b => ?_) U x y
-    change (transposeAppHom f h (i + j)).val.app (op ((opensMap f).obj V))
-        (((pullbackGradedAlgebra f A).mul i j).app (op ((opensMap f).obj V))
+    change (transposeAppHom f h (i + j)).val.app (op ((RingedSpaceModuleAdjunction.opensMap f).obj V))
+        (((pullbackGradedAlgebra f A).mul i j).app (op ((RingedSpaceModuleAdjunction.opensMap f).obj V))
           (pullbackUnit f (A.piece i) (op V) a) (pullbackUnit f (A.piece j) (op V) b)) =
-      (C.mul i j).app (op ((opensMap f).obj V))
-        ((transposeAppHom f h i).val.app (op ((opensMap f).obj V))
+      (C.mul i j).app (op ((RingedSpaceModuleAdjunction.opensMap f).obj V))
+        ((transposeAppHom f h i).val.app (op ((RingedSpaceModuleAdjunction.opensMap f).obj V))
           (pullbackUnit f (A.piece i) (op V) a))
-        ((transposeAppHom f h j).val.app (op ((opensMap f).obj V))
+        ((transposeAppHom f h j).val.app (op ((RingedSpaceModuleAdjunction.opensMap f).obj V))
           (pullbackUnit f (A.piece j) (op V) b))
     rw [pullbackGradedAlgebra_mul_pullbackUnit f A i j V a b, transposeAppHom_pullbackUnit,
       transposeAppHom_pullbackUnit, transposeAppHom_pullbackUnit]
@@ -889,7 +889,7 @@ open Stacks.AlgebraicGeometry.ProjChartGradedVeronese (iSup_nonvanishingOpen_le_
   gluedVeronese)
 open Stacks.AlgebraicGeometry.ProjChartGradedAlphaMatch (alphaVeronese)
 open Stacks.AlgebraicGeometry.ProjChartGradedAlphaMaps (eq_chartSection_of_smul_of_alpha)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.TensorPowerTrivialize (resTop)
 open Stacks.GradedLocalization (smul_mem_gradedPiece)
 open Stacks.AlgebraicGeometry.ProjChartAlphaInstance (pullbackDegreeSection)

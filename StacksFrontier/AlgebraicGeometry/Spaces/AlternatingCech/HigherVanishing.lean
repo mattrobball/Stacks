@@ -60,15 +60,17 @@ degree is existentially quantified because that predicate hides its own bound.
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- **A sheaf has a zero group of sections over an object covered by the empty sieve.** -/
 theorem isZero_obj_of_bot_mem {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
@@ -82,8 +84,9 @@ theorem isZero_obj_of_bot_mem {C : Type u} [Category.{v} C] {J : GrothendieckTop
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The sections of an abelian sheaf on the spaces-étale site of `X` over the complement `W` of
@@ -94,7 +97,7 @@ theorem isZero_obj_diagonalComplement_of_isEmpty_points (U : SpacesEtale B S hS 
     (hW : IsEmpty (points B S hS
       (underlying B S hS X (diagonalComplement B S hS X U n hsep)).obj)) :
     IsZero (F.obj.obj (op (diagonalComplement B S hS X U n hsep))) :=
-  Sheaf.isZero_obj_of_bot_mem F
+  CategoryTheory.Sheaf.isZero_obj_of_bot_mem F
     (bot_mem_topology_of_isEmpty_points B S hS X (diagonalComplement B S hS X U n hsep) hW)
 
 /-- The vanishing of [Stacks, Tag 072B] read uniformly in the coefficient sheaf: the degree
@@ -105,7 +108,7 @@ theorem exists_forall_isZero_sheafH_of_isEmpty_diagonalComplement (W : BigFppfOv
     (hbound : HasUniversallyBoundedFibers B S hS W c) :
     ∃ N : ℕ, ∀ F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1},
       (∀ (p : ℕ) (q : ℤ), 0 < q →
-        IsZero (AddCommGrpCat.of (Abelian.zExt
+        IsZero (AddCommGrpCat.of (CategoryTheory.Abelian.zExt
           ((koszulComplex B S hS X (chartObj B S hS X W c hc)).X p) F q))) →
       ∀ n : ℕ, N ≤ n → IsZero (AddCommGrpCat.of (Sheaf.H F n)) := by
   obtain ⟨d, hd⟩ := exists_forall_isEmpty_points_diagonalComplement B S hS X W c hc hsep hbound
@@ -153,7 +156,7 @@ theorem isZero_sheafH_of_isEmpty_diagonalComplement (W : BigFppfOver B S hS)
     (hbound : HasUniversallyBoundedFibers B S hS W c)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1})
     (hUpVanishing : ∀ (p : ℕ) (q : ℤ), 0 < q →
-      IsZero (AddCommGrpCat.of (Abelian.zExt
+      IsZero (AddCommGrpCat.of (CategoryTheory.Abelian.zExt
         ((koszulComplex B S hS X (chartObj B S hS X W c hc)).X p) F q))) :
     ∃ d : ℕ, ∀ n : ℕ, d ≤ n → IsZero (AddCommGrpCat.of (Sheaf.H F n)) := by
   obtain ⟨N, hN⟩ := exists_forall_isZero_sheafH_of_isEmpty_diagonalComplement B S hS X W c hc
@@ -163,3 +166,4 @@ theorem isZero_sheafH_of_isEmpty_diagonalComplement (W : BigFppfOver B S hS)
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

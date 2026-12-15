@@ -59,65 +59,67 @@ for arbitrary fpqc covering families.
 * [Stacks Project, Tag 0APJ](https://stacks.math.columbia.edu/tag/0APJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`Spec` of a pushout of algebras is a fibre product of schemes.** Let `f : X ⟶ S` be a
 morphism of affine schemes whose map on global functions is `algebraMap Γ(S, ⊤) Γ(X, ⊤)`, and let
 `C` be a ring which is the base change to `Γ(X, ⊤)` of a `Γ(S, ⊤)`-algebra `C₀`. Then `Spec C`,
 with the morphisms induced by `C₀ ⟶ C` and `Γ(X, ⊤) ⟶ C`, is the fibre product
 `Spec C₀ ×_S X`. -/
-theorem isPullback_specMap_algebraMap_of_isPushout {S X : Scheme.{u}} [IsAffine S] [IsAffine X]
+theorem isPullback_specMap_algebraMap_of_isPushout {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X]
     (f : X ⟶ S) (C₀ C : Type u) [CommRing C₀] [CommRing C]
     [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) C₀] [Algebra ↥Γ(S, ⊤) C]
     [Algebra ↥Γ(X, ⊤) C] [Algebra C₀ C]
     [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) C] [IsScalarTower ↥Γ(S, ⊤) C₀ C]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
     (hpo : Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤) C₀ C) :
-    IsPullback (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) C)) ≫ X.isoSpec.inv)
-      (Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
-      f (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) C₀)) ≫ S.isoSpec.inv) := by
-  have h0 : IsPullback (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) C)))
-      (Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
-      (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤))))
-      (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) C₀))) :=
-    isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_iff_isPushout.mpr hpo)
+    IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) C)) ≫ X.isoSpec.inv)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
+      f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) C₀)) ≫ S.isoSpec.inv) := by
+  have h0 : IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) C)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) C₀))) :=
+    AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_iff_isPushout.mpr hpo)
   refine h0.of_iso (Iso.refl _) X.isoSpec.symm (Iso.refl _) S.isoSpec.symm
     ((Category.id_comp _).symm) (by simp) ?_ ((Category.id_comp _).symm)
   rw [Iso.symm_hom, Iso.symm_hom, hRA]
-  exact Scheme.isoSpec_inv_naturality f
+  exact AlgebraicGeometry.Scheme.isoSpec_inv_naturality f
 
 /-- **The global functions of a flat surjection of affine schemes form a faithfully flat
 algebra**, read at an algebra structure whose `algebraMap` is the map on global functions. -/
-theorem faithfullyFlat_of_appTop_eq {S X : Scheme.{u}} [IsAffine S] [IsAffine X] (f : X ⟶ S)
-    [Flat f] [Surjective f] [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)]
+theorem faithfullyFlat_of_appTop_eq {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop) :
     Module.FaithfullyFlat ↥Γ(S, ⊤) ↥Γ(X, ⊤) := by
   have hhom : (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop.hom :=
     (CommRingCat.hom_ofHom _).symm.trans (congrArg CommRingCat.Hom.hom hRA)
   rw [← RingHom.faithfullyFlat_algebraMap_iff, hhom]
-  exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp
+  exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp
     ⟨inferInstance, inferInstance⟩
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
-    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
+    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      (D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E)
-    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      D.over.hom.appTop ≫ D.over.left.topToSubset E)
-    [IsAffine S] [IsAffine X] [Flat f] [Surjective f] [QuasiSeparatedSpace D.over.left]
+    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      (D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [QuasiSeparatedSpace D.over.left]
     {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
     (hU : ∀ i, IsCompact (U i : Set D.over.left)) (hE : E = ⋂ i, (U i : Set D.over.left))
     (h₁ : (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) ⊆
@@ -135,9 +137,9 @@ base change to `Γ(X, ⊤)` of the `Γ(S, ⊤)`-subalgebra of invariants of the 
 the datum induces on functions. -/
 theorem isPushout_descentInvariants :
     Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-      (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)
+      (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
         (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
-      ↥(D.over.left.sectionsRingOnSubset E) := by
+      ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) := by
   have _ : Module.FaithfullyFlat ↥Γ(S, ⊤) ↥Γ(X, ⊤) := faithfullyFlat_of_appTop_eq f hRA
   obtain ⟨Q₃, i₃, j₃, Λ, Λ', hQ₃, hΛ₁, hΛ₂, hΛ₁', hΛ₂', hcoc⟩ :=
     D.exists_cocycleDiagram_descentAlgebraTransition E hRA U hU hE h₁ h₂
@@ -152,15 +154,15 @@ induced by the inclusion of the subalgebra of invariants and the morphism to `X`
 restriction of functions exhibit `Spec Γ(E, 𝒪_V|_E)` as `Spec C₀ ×_S X`. -/
 theorem isPullback_specMap_descentInvariants :
     IsPullback
-      (Spec.map (CommRingCat.ofHom
-          (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E))) ≫ X.isoSpec.inv)
-      (Spec.map (CommRingCat.ofHom (algebraMap
-        (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) ≫ X.isoSpec.inv)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
+        (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
           (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
-        ↥(D.over.left.sectionsRingOnSubset E))))
+        ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))
       f
-      (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤)
-        (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤)
+        (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
           (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂)))) ≫ S.isoSpec.inv) :=
   isPullback_specMap_algebraMap_of_isPushout f _ _ hRA
     (D.isPushout_descentInvariants E hRA hRC hAC U hU hE h₁ h₂)
@@ -172,3 +174,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

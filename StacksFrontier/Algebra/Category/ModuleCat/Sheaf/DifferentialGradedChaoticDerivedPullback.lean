@@ -64,13 +64,15 @@ first is spelled out because instance search does not determine its universe.
 * [Stacks Project, Section 24.33 (Tag 0GZ8)](https://stacks.math.columbia.edu/tag/0GZ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe m u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -89,7 +91,7 @@ variable {C : Type u} [Category.{u} C]
 sections over every object.** -/
 theorem quasiIso_of_forall_quasiIso_sectionMap {M N : DifferentialGradedModule.{u, m, m} A}
     (g : M ⟶ N)
-    (h : ∀ U : Cᵒᵖ, QuasiIso ((_root_.DifferentialGradedModule.forgetToCochainComplex
+    (h : ∀ U : Cᵒᵖ, QuasiIso ((DifferentialGradedModule.forgetToCochainComplex
       (A.sectionAlgebra U)).map (sectionMap g U))) :
     QuasiIso g.toHomologicalComplex := by
   refine (Stacks.SheafOfModules.quasiIso_iff_forall_quasiIso_evaluation.{u, m}
@@ -126,37 +128,37 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} 
 the left to the acyclic modules to a quasi-isomorphism.** -/
 theorem quasiIso_pullbackFunctor_map {P P' : DifferentialGradedModule.{u, m, m} A}
     (f : P ⟶ P') (hf : QuasiIso f.toHomologicalComplex)
-    (hP : ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    (hP : ∀ U : Cᵒᵖ, (DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         (P.sectionModule U)))
     (hP' : ∀ U : Cᵒᵖ,
-      (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      (DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (P'.sectionModule U))) :
     QuasiIso ((pullbackFunctor φ).map f).toHomologicalComplex := by
   refine quasiIso_of_forall_quasiIso_sectionMap _ fun U' => ?_
   have h3 := DifferentialGraded.Bimodule.isIso_tensorFunctorToDerivedCategory_map_of_leftOrthogonal
     (pullbackBimodule φ U')
-    ((_root_.DifferentialGradedModule.toHomotopyCategory _).map (sectionMap f (F.op.obj U')))
+    ((DifferentialGradedModule.toHomotopyCategory _).map (sectionMap f (F.op.obj U')))
     (quasiIsomorphisms_sectionMap f _ hf) (hP _) (hP' _)
   have h4 : IsIso (((DifferentialGraded.Bimodule.tensorCompFunctor (pullbackBimodule φ U') ⋙
-      _root_.DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U')) ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q).map
+      DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U')) ⋙
+        (DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q).map
           (sectionMap f (F.op.obj U'))) :=
     (NatIso.isIso_map_iff (Functor.isoWhiskerRight
       (DifferentialGraded.Bimodule.tensorCompFunctor_quotient (pullbackBimodule φ U'))
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q) _).2 h3
-  have h5 : _root_.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U')).map
+      (DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q) _).2 h3
+  have h5 : DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')
+      ((DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U')).map
         (pullbackSectionsMap φ f U')) :=
-    _root_.DifferentialGradedModule.quasiIsomorphisms'_of_isIso_Q_map _ _ h4
-  have h6 := (_root_.DifferentialGradedModule.quasiIsomorphisms_map_iff' _ _).1 h5
+    DifferentialGradedModule.quasiIsomorphisms'_of_isIso_Q_map _ _ h4
+  have h6 := (DifferentialGradedModule.quasiIsomorphisms_map_iff' _ _).1 h5
   have e : Arrow.mk (sectionMap ((pullbackFunctor φ).map f) U') ≅
       Arrow.mk (pullbackSectionsMap φ f U') :=
     Arrow.isoMk ((pullbackSystem φ P).sectionsIso U') ((pullbackSystem φ P').sectionsIso U')
       (SectionSystem.sectionsIso_naturality (pullbackSystemMap φ f) U').symm
   exact (quasiIso_iff_of_arrow_mk_iso _ _
-    ((_root_.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).mapArrow.mapIso
+    ((DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).mapArrow.mapIso
       e)).2 h6
 
 /-- **The pullback on the homotopy categories** `K(A) ⥤ K(A')`. -/
@@ -180,8 +182,8 @@ variable (A) in
 orthogonal on the left to the acyclic modules (K-projective): the resolving class of the
 derived pullback. -/
 def sectionGoodProperty : ObjectProperty (HomotopyCategory.{u, m, m} A) :=
-  fun Y => ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-    ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+  fun Y => ∀ U : Cᵒᵖ, (DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+    ((DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
       (Y.as.sectionModule U))
 
 variable (A) in
@@ -227,7 +229,7 @@ attribute [local instance] hasRightCalculusOfFractions_quasiIsomorphisms
 /-- The pullback followed by localization has a pointwise left derived functor. -/
 theorem hasPointwiseLeftDerivedFunctor_pullbackToDerived :
     (pullbackToDerived φ).HasPointwiseLeftDerivedFunctor (quasiIsomorphisms.{u, m, m} A) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
     (quasiIsomorphisms.{u, m, m} A) (sectionGoodProperty A) (exists_sectionGoodProperty A) _
     (fun s hs hX hY => isIso_pullbackToDerived_map φ s hs hX hY)
 
@@ -269,11 +271,11 @@ instance isLeftDerivedFunctor_chaoticDerivedPullback :
 pullback: the counit is an isomorphism there. -/
 theorem isIso_chaoticDerivedPullbackCounit_app {P : DifferentialGradedModule.{u, m, m} A}
     (hP : ∀ U : Cᵒᵖ,
-      (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      (DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (P.sectionModule U))) :
     IsIso ((chaoticDerivedPullbackCounit φ).app ((HomotopyCategory.quotient A).obj P)) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{u, m, m} A)
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{u, m, m} A)
     (sectionGoodProperty A) (exists_sectionGoodProperty A) _
     (fun s hs hX hY => isIso_pullbackToDerived_map φ s hs hX hY)
     (toDerivedCategory.{u, m, m} A) (chaoticDerivedPullback φ) (chaoticDerivedPullbackCounit φ)
@@ -282,8 +284,8 @@ theorem isIso_chaoticDerivedPullbackCounit_app {P : DifferentialGradedModule.{u,
 /-- `Lg^*P ≅ g^*P` for a module `P` whose sections are K-projective. -/
 def chaoticDerivedPullbackObjIso {P : DifferentialGradedModule.{u, m, m} A}
     (hP : ∀ U : Cᵒᵖ,
-      (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      (DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (P.sectionModule U))) :
     (chaoticDerivedPullback φ).obj
         ((toDerivedCategory.{u, m, m} A).obj ((HomotopyCategory.quotient A).obj P)) ≅
@@ -299,8 +301,8 @@ variable (U' : C'ᵒᵖ)
 
 /-- The derived base change `- ⊗^𝐋_{A(F U')} A'(U')` along the homomorphism of sections. -/
 abbrev sectionDerivedBaseChange :
-    _root_.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra (F.op.obj U')) ⥤
-      _root_.DifferentialGradedModule.derivedCategory' (A'.sectionAlgebra U') :=
+    DifferentialGradedModule.derivedCategory' (A.sectionAlgebra (F.op.obj U')) ⥤
+      DifferentialGradedModule.derivedCategory' (A'.sectionAlgebra U') :=
   DifferentialGraded.Bimodule.derivedTensorFunctor (pullbackBimodule φ U')
 
 /-- The sections over `U'` of the pullback are the plain base change of the sections over
@@ -317,7 +319,7 @@ sections over `U'` of the derived pullback and the derived base change of the de
 over `F U'` are both left derived functors. -/
 abbrev sectionsBaseChangeToDerived :
     HomotopyCategory.{u, m, m} A ⥤
-      _root_.DifferentialGradedModule.derivedCategory' (A'.sectionAlgebra U') :=
+      DifferentialGradedModule.derivedCategory' (A'.sectionAlgebra U') :=
   sectionHomotopyFunctor A (F.op.obj U') ⋙
     DifferentialGraded.Bimodule.tensorFunctorToDerivedCategory (pullbackBimodule φ U')
 
@@ -333,14 +335,14 @@ def pullbackToDerivedSectionsIso :
     Functor.isoWhiskerLeft (pullbackFunctor φ) (derivedSectionsIso A' U') ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (pullbackSectionsNatIso φ U')
-      (_root_.DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U') ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q) ≪≫
+      (DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U') ⋙
+        (DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (sectionModuleFunctor A (F.op.obj U'))
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight
           (DifferentialGraded.Bimodule.tensorCompFunctor_quotient (pullbackBimodule φ U'))
-          (_root_.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q ≪≫
+          (DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q ≪≫
         Functor.associator _ _ _) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (sectionHomotopyFunctorIso A (F.op.obj U')).symm
@@ -382,7 +384,7 @@ instance isLeftDerivedFunctor_chaoticDerivedPullback_comp_derivedSections :
       ((Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (chaoticDerivedPullbackCounit φ) (derivedSections A' U'))
       (quasiIsomorphisms.{u, m, m} A) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
     (quasiIsomorphisms.{u, m, m} A) (sectionGoodProperty A) (exists_sectionGoodProperty A) _
     (fun s hs hX hY => isIso_pullbackToDerived_map φ s hs hX hY)
     (toDerivedCategory.{u, m, m} A) (chaoticDerivedPullback φ) (chaoticDerivedPullbackCounit φ)
@@ -397,7 +399,7 @@ theorem exists_chaoticDerivedPullbackSectionsIso :
         ((Functor.associator _ _ _).inv ≫
           Functor.whiskerRight (chaoticDerivedPullbackCounit φ) (derivedSections A' U')) ≫
           (pullbackToDerivedSectionsIso φ U').hom :=
-  LeftDerivedByResolutions.exists_leftDerivedIso_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.exists_leftDerivedIso_of_resolutions
     (quasiIsomorphisms.{u, m, m} A) (sectionGoodProperty A) (exists_sectionGoodProperty A)
     (pullbackToDerived φ ⋙ derivedSections A' U') (sectionsBaseChangeToDerived φ U')
     (pullbackToDerivedSectionsIso φ U')
@@ -435,3 +437,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

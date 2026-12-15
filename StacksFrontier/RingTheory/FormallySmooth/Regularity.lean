@@ -24,6 +24,7 @@ public import StacksFrontier.RingTheory.RegularRing.GlobalDimension
 public import StacksFrontier.RingTheory.TensorProduct.LocalAlgebra
 public import StacksFrontier.Topology.Algebra.AdicTopology.Continuous
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -295,9 +296,9 @@ section
 section
 
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -490,7 +491,7 @@ private theorem isRegularRing_quotient_polynomial_sub_C_of_not_pow_fractionRing
   exact isRegularRing_quotient_polynomial_sub_C_of_isUnit_derivation
     (algebraMap C U f) D hD g
 
-open IsPurelyInseparable in
+open _root_.IsPurelyInseparable in
 /-- The coefficient of a nontrivial purely inseparable minimal polynomial is not a p-th power. -/
 private theorem elemReduct_not_pow_of_elemExponent_pos
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
@@ -551,7 +552,7 @@ private theorem exists_derivation_isUnit_of_not_pow_field
   rw [hcU, D.leibniz, hpow, smul_zero, zero_add] at hD
   exact ⟨D, (IsUnit.mul_iff.mp hD).2⟩
 
-open IsPurelyInseparable IntermediateField Polynomial in
+open _root_.IsPurelyInseparable _root_.IntermediateField _root_.Polynomial in
 /-- Regularity is preserved by a simple purely inseparable extension when non-p-th-power
 coefficients are detected by derivations with unit values. -/
 private theorem isRegularRing_tensorProduct_adjoin_of_exists_derivation
@@ -647,7 +648,7 @@ private theorem exists_derivation_isUnit_tensorProduct_of_not_pow
   exact @exists_derivation_isUnit_of_not_pow_field A C S M U
     _ _ _ _ _ _ _ _ p _ _ _ _ n _ hs _ _ _ _ _ Q _ _ hCSU _ hCMU f hf
 
-open IntermediateField in
+open _root_.IntermediateField in
 /-- Let `L` be a finite purely inseparable extension of a field `K` of characteristic `p` and let
 `R` be a regular `K`-algebra. If every element of an intermediate field `M` that is not a `p`-th
 power has a unit image under some derivation of `M ⊗[K] R`, then `L ⊗[K] R` is regular. -/
@@ -1048,9 +1049,9 @@ section
 section
 
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open IsLocalRing UniformSpace
+open _root_.IsLocalRing UniformSpace
 
 universe u v
 
@@ -1301,3 +1302,4 @@ end
 end
 
 end
+end Stacks

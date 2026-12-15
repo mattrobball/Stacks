@@ -68,13 +68,15 @@ a morphism of complexes.
 * [Stacks Project, Tag 0A97](https://stacks.math.columbia.edu/tag/0A97)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section StructureSheaf
 
@@ -445,3 +447,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

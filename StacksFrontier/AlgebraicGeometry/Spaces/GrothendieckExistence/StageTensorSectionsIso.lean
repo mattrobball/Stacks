@@ -48,16 +48,18 @@ It is natural in `E`, and an isomorphism as soon as `E` has quasi-coherent cohom
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -121,7 +123,7 @@ omit E in
 (`derivedModulePushforwardSingleIsoOfIsAffineHom`, inverse). -/
 def stageTensorSectionsSingleNatTrans
     (H : Modules.{u, u} D.B D.S D.containsLimitBase (D.stage n).obj (D.stage n).property)
-    (hH : H.IsQuasicoherentOnSite) :=
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :=
   Functor.whiskerRight ((smallEtaleDerivedTensor D.B D.S D.containsLimitBase D.X.left).flip.map
       (derivedModulePushforwardSingleIsoOfIsAffineHom D.B D.S D.containsLimitBase
           (D.closedImmersion n) (D.isAffineHom_closedImmersion n) H hH).inv)
@@ -159,7 +161,7 @@ omit E in
 `affineBaseDerivedSectionsPushforwardIso`. -/
 def stageTensorSectionsNatTransOf
     (H : Modules.{u, u} D.B D.S D.containsLimitBase (D.stage n).obj (D.stage n).property)
-    (hH : H.IsQuasicoherentOnSite) :
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     (smallEtaleDerivedTensor D.B D.S D.containsLimitBase D.X.left).flip.obj
         ((DerivedCategory.singleFunctor _ 0).obj
           ((modulePushforward D.B D.S D.containsLimitBase (D.closedImmersion n)).obj H)) ⋙
@@ -303,3 +305,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

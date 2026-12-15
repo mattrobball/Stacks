@@ -47,12 +47,12 @@ namespace Stacks.AlgebraicGeometry.ReflexivePowers
 /-! ### The fibre rank over the isomorphism locus -/
 
 /-- A nonempty open of an integral scheme contains the generic point. -/
-private theorem genericPoint_mem_of_mem {X : Scheme.{u}} [IsIntegral X] (W : X.Opens) {x : X}
+private theorem genericPoint_mem_of_mem {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (W : X.Opens) {x : X}
     (hx : x ∈ W) : genericPoint X ∈ W :=
   ((genericPoint_spec X).specializes (Set.mem_univ x)).mem_open W.isOpen hx
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-  [F.IsCoherent] (s : F.sections)
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+  [(Root.SheafOfModules.IsCoherent F)] (s : F.sections)
 
 /-- The fibre rank of `ℱ` is one at every point of the isomorphism locus of `s`. -/
 theorem fiberRank_eq_one_of_mem_sectionIsomorphismOpen {z : X}
@@ -94,11 +94,11 @@ variable {X}
 /-- The closure of the generic point of an irreducible space has codimension zero. -/
 theorem codimension_closureSingleton_genericPoint {T : Type u} [TopologicalSpace T]
     [IrreducibleSpace T] [QuasiSober T] :
-    codimension (IrreducibleCloseds.closureSingleton (genericPoint T)) = 0 := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (genericPoint T)) = 0 := by
   rw [codimension_eq_coheight]
   refine Order.coheight_eq_zero.mpr fun A hA => ?_
-  change (A : Set T) ⊆ (IrreducibleCloseds.closureSingleton (genericPoint T) : Set T)
-  rw [show (IrreducibleCloseds.closureSingleton (genericPoint T) : Set T) = Set.univ from
+  change (A : Set T) ⊆ (TopologicalSpace.IrreducibleCloseds.closureSingleton (genericPoint T) : Set T)
+  rw [show (TopologicalSpace.IrreducibleCloseds.closureSingleton (genericPoint T) : Set T) = Set.univ from
     genericPoint_spec T]
   exact Set.subset_univ _
 
@@ -106,7 +106,7 @@ omit [IsLocallyNoetherian X] [IsNormal X] in
 /-- An open whose complement has codimension at least two contains the generic point. -/
 theorem genericPoint_mem_of_forall_two_le_codimension (V : X.Opens)
     (hV : ∀ x : X, x ∉ V →
-      (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+      (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     genericPoint X ∈ V := by
   by_contra hx
   have h := hV _ hx
@@ -118,7 +118,7 @@ omit [IsLocallyNoetherian X] [IsNormal X] in
 generic point. -/
 theorem nonempty_inf_of_forall_two_le_codimension (V : X.Opens)
     (hV : ∀ x : X, x ∉ V →
-      (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) (W : X.Opens) {x : X}
+      (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) (W : X.Opens) {x : X}
     (hx : x ∈ W) : genericPoint X ∈ V ⊓ W :=
   ⟨genericPoint_mem_of_forall_two_le_codimension V hV,
     genericPoint_mem_of_mem W hx⟩
@@ -136,7 +136,7 @@ theorem isInvertible_restrict_of_isFiniteLocallyFree (V : X.Opens)
     Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F) := by
   have : Nonempty V.toScheme := ⟨y⟩
-  have : IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
   have := hfree
   exact Scheme.Modules.isInvertible_of_fiberRank_eq_one
     ((Scheme.Modules.restrictFunctor V.ι).obj F) y

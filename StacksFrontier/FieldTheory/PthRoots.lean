@@ -193,7 +193,7 @@ degree `p ^ #ι` over `k`. -/
 `[Fact p.Prime] [Algebra (ZMod p) k]`, and `k(a_1^{1/p}, …, a_n^{1/p})` is
 `IntermediateField.adjoin k (Set.range b)` for a family `b` of `p`-th roots in an ambient extension
 `K/k`, which is unique since Frobenius is injective. See the module docstring."]
-public theorem IntermediateField.finrank_adjoin_eq_pow_of_linearIndependent_D {k K : Type*}
+public theorem _root_.Stacks.IntermediateField.finrank_adjoin_eq_pow_of_linearIndependent_D {k K : Type*}
     [Field k] [Field K] (p : ℕ) [Fact p.Prime] [Algebra (ZMod p) k] [Algebra k K] {ι : Type*}
     [Fintype ι] (a : ι → k) (b : ι → K) (hb : ∀ i, b i ^ p = algebraMap k K (a i))
     (h : LinearIndependent k fun i ↦ KaehlerDifferential.D (ZMod p) k (a i)) :

@@ -30,7 +30,7 @@ universe u
 
 namespace Stacks.Picard
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.IsCurve k f]
   (hdim : topologicalKrullDim X ≤ 1)
 
 /-- **The two degrees on the Picard group agree** under the identification
@@ -44,11 +44,11 @@ theorem picardDegree_picardModelAddEquiv (y : ofScheme X) :
       (AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf X) (Stacks.PicardCurve.rep y) :=
     (Stacks.Picard.picardRepresentative X.toRingedSpace y).property
   have hy : Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace y =
-      schemePicardClassOf X (Stacks.PicardCurve.rep y) hS :=
+      AlgebraicGeometry.schemePicardClassOf X (Stacks.PicardCurve.rep y) hS :=
     (congrArg (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace)
       (Stacks.Picard.classOf_picardRepresentative X.toRingedSpace y)).symm.trans
       (Stacks.GluePicard.picardModelAddEquiv_classOf _ _ hS)
-  rw [hy, picardDegree_classOf]
+  rw [hy, AlgebraicGeometry.picardDegree_classOf]
   rfl
 
 /-- **`Pic⁰(X)` is `n`-divisible** for a smooth proper curve `X` over an algebraically closed
@@ -58,11 +58,11 @@ theorem exists_nsmul_eq_of_picardDegree_eq_zero [IsAlgClosed k] [Smooth f]
     {n : ℕ} (hn : IsUnit (n : k)) (L : ofScheme X) (hL : Stacks.Picard.picardDegree f hdim L = 0) :
     ∃ M : ofScheme X, n • M = L := by
   set e := Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
-  have hx : e L ∈ picardDegreeZero k f hdim := by
+  have hx : e L ∈ AlgebraicGeometry.picardDegreeZero k f hdim := by
     rw [AlgebraicGeometry.mem_picardDegreeZero_iff, picardDegree_picardModelAddEquiv, hL]
-  obtain ⟨y, hy⟩ := exists_nsmul_eq_of_mem_picardDegreeZero f hdim hn ⟨e L, hx⟩
+  obtain ⟨y, hy⟩ := AlgebraicGeometry.exists_nsmul_eq_of_mem_picardDegreeZero f hdim hn ⟨e L, hx⟩
   refine ⟨e.symm y, ?_⟩
-  rw [← map_nsmul, show n • (y : schemePicard X) = e L from congrArg Subtype.val hy,
+  rw [← map_nsmul, show n • (y : AlgebraicGeometry.schemePicard X) = e L from congrArg Subtype.val hy,
     AddEquiv.symm_apply_apply]
 
 end Stacks.Picard

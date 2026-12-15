@@ -34,6 +34,7 @@ killed. The proof never passes to the quotient rings `R / I k`: the finiteness i
 
 @[expose] public section
 
+namespace Stacks
 open Filter
 
 /-- An element of the extension of a directed union of ideals lies in the extension of all
@@ -57,6 +58,7 @@ theorem AlgHom.map_algebraMap_le_comap (φ : P →ₐ[R] Q) (A : Ideal R) :
     rw [Ideal.map_map, AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap])
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- A criterion for `P / A P → Q / A Q` to be bijective: there is an ideal `L ⊆ A Q` of `Q` such
 that `P → Q / L` is surjective and `φ⁻¹ L ⊆ A P`. -/
@@ -64,7 +66,7 @@ theorem bijective_quotientMap_of_surjective (φ : P →ₐ[R] Q) {L : Ideal Q}
     (hL : Function.Surjective ((Ideal.Quotient.mkₐ R L).comp φ)) {A : Ideal R}
     (hLQ : L ≤ A.map (algebraMap R Q)) (hLP : L.comap φ.toRingHom ≤ A.map (algebraMap R P)) :
     Function.Bijective (Ideal.quotientMap (A.map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap A)) := by
+      ((AlgHom.map_algebraMap_le_comap φ A))) := by
   refine ⟨Ideal.quotientMap_injective' fun y hy => ?_, fun z => ?_⟩
   · have hmap : (A.map (algebraMap R Q)).map (Ideal.Quotient.mk L) =
         (A.map (algebraMap R P)).map ((Ideal.Quotient.mkₐ R L).comp φ).toRingHom := by
@@ -91,7 +93,7 @@ theorem bijective_quotientMap_of_surjective (φ : P →ₐ[R] Q) {L : Ideal Q}
 modulo `A Q`. -/
 private theorem exists_sub_mem_of_bijective_quotientMap (φ : P →ₐ[R] Q) {A : Ideal R}
     (h : Function.Bijective (Ideal.quotientMap (A.map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap A)))
+      ((AlgHom.map_algebraMap_le_comap φ A))))
     (q : Q) : ∃ p : P, φ p - q ∈ A.map (algebraMap R Q) := by
   obtain ⟨a, ha⟩ := h.2 (Ideal.Quotient.mk _ q)
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
@@ -101,7 +103,7 @@ private theorem exists_sub_mem_of_bijective_quotientMap (φ : P →ₐ[R] Q) {A 
 /-- If `φ : P → Q` is bijective modulo `A` and `φ y ∈ A Q`, then `y ∈ A P`. -/
 private theorem mem_map_of_bijective_quotientMap (φ : P →ₐ[R] Q) {A : Ideal R}
     (h : Function.Bijective (Ideal.quotientMap (A.map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap A)))
+      ((AlgHom.map_algebraMap_le_comap φ A))))
     {y : P} (hy : φ y ∈ A.map (algebraMap R Q)) : y ∈ A.map (algebraMap R P) := by
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   apply h.1
@@ -112,9 +114,9 @@ private theorem mem_map_of_bijective_quotientMap (φ : P →ₐ[R] Q) {A : Ideal
 larger ideal `B`. -/
 theorem bijective_quotientMap_of_le (φ : P →ₐ[R] Q) {A B : Ideal R} (hAB : A ≤ B)
     (h : Function.Bijective (Ideal.quotientMap (A.map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap A))) :
+      ((AlgHom.map_algebraMap_le_comap φ A)))) :
     Function.Bijective (Ideal.quotientMap (B.map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap B)) := by
+      ((AlgHom.map_algebraMap_le_comap φ B))) := by
   refine bijective_quotientMap_of_surjective φ (L := A.map (algebraMap R Q)) (fun z => ?_)
     (Ideal.map_mono hAB) fun y hy => Ideal.map_mono hAB ?_
   · obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective z
@@ -125,6 +127,7 @@ theorem bijective_quotientMap_of_le (φ : P →ₐ[R] Q) {A B : Ideal R} (hAB : 
 end Ideal
 
 namespace Algebra.FinitePresentation
+open scoped _root_.Algebra _root_.Algebra.FinitePresentation
 
 /-- Let `φ : P → Q` be a map of finitely presented `R`-algebras and let `I` be a monotone family
 of ideals of `R` over a directed index type. If `φ` is bijective modulo `⨆ k, I k`, then it is
@@ -136,9 +139,9 @@ theorem exists_bijective_quotientMap_of_bijective_iSup
     {κ : Type*} [Nonempty κ] [Preorder κ] [IsDirected κ (· ≤ ·)] (I : κ → Ideal R)
     (hI : Monotone I)
     (h : Function.Bijective (Ideal.quotientMap ((⨆ k, I k).map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap (⨆ k, I k)))) :
+      ((AlgHom.map_algebraMap_le_comap φ (⨆ k, I k))))) :
     ∃ k, Function.Bijective (Ideal.quotientMap ((I k).map (algebraMap R Q)) φ.toRingHom
-      (φ.map_algebraMap_le_comap (I k))) := by
+      ((AlgHom.map_algebraMap_le_comap φ (I k)))) := by
   classical
   -- every element of `Q` is the image of an element of `P` modulo `(⨆ I) Q`
   have hsurj := Ideal.exists_sub_mem_of_bijective_quotientMap φ h
@@ -184,3 +187,4 @@ theorem exists_bijective_quotientMap_of_bijective_iSup
   exact Ideal.span_le.mpr hkG hy'
 
 end Algebra.FinitePresentation
+end Stacks

@@ -85,7 +85,7 @@ universe u
 
 /-- If the image of `f : X ⟶ S` lies in an open `V` of `S`, the first projection
 `X ×_S V ⟶ X` is an isomorphism: `f` factors through the monomorphism `V ⟶ S`. -/
-theorem AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem {X S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem {X S : Scheme.{u}}
     (f : X ⟶ S) (V : S.Opens) (hf : ∀ x : X, f.base x ∈ V) : IsIso (pullback.fst f V.ι) := by
   set l : X ⟶ (V : Scheme.{u}) := IsOpenImmersion.lift V.ι f (by
     rintro _ ⟨x, rfl⟩
@@ -116,7 +116,7 @@ zero-dimensional components of a base as in section 42.63 and `m = 0` it is bije
 `Stacks.Chow.IsDedekindChowBase.bivariantCapOpenFundamentalClass_bijective`. -/
 def bivariantCapOpenFundamentalClass (m p : ℤ) :
     BivariantClass C G sX (𝟙 C.S) sX (Category.comp_id sX) p →+ chowGroup C sX (m - p) :=
-  haveI := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
+  haveI := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
   AddMonoidHom.mk'
     (fun c ↦ chowPushforwardOfIso C (pullback.fst sX V.ι ≫ sX) sX (pullback.fst sX V.ι) rfl
       (m - p) (c.cap V.ι m (fundamentalChowClass C (V.ι ≫ 𝟙 C.S) m)))
@@ -126,7 +126,7 @@ def bivariantCapOpenFundamentalClass (m p : ℤ) :
 `X ×_S V ⟶ X` of the cap product of the class with `[V]_m`. -/
 theorem bivariantCapOpenFundamentalClass_apply (m p : ℤ)
     (c : BivariantClass C G sX (𝟙 C.S) sX (Category.comp_id sX) p) :
-    haveI := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
+    haveI := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
     bivariantCapOpenFundamentalClass C G sX V hX m p c =
       chowPushforwardOfIso C (pullback.fst sX V.ι ≫ sX) sX (pullback.fst sX V.ι) rfl (m - p)
         (c.cap V.ι m (fundamentalChowClass C (V.ι ≫ 𝟙 C.S) m)) :=
@@ -145,8 +145,8 @@ theorem bivariantCapOpenFundamentalClass_bivariantProperPushforward {W : Scheme.
       properChowPushforward C (g ≫ sX) sX g rfl (m - p) (properPushforwardDescends C _ _ g rfl _)
         (bivariantCapOpenFundamentalClass C (gysinSystemOfInvertible C) (g ≫ sX) V
           (fun w ↦ hX (g.base w)) m p ξ) := by
-  have := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
-  have := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (g ≫ sX) V (fun w ↦ hX (g.base w))
+  have := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
+  have := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (g ≫ sX) V (fun w ↦ hX (g.base w))
   exact properChowPushforward_comp_eq C _ _ _ _ (bivariantPushforwardBaseChange g sX V.ι)
     (pullback.fst sX V.ι) (pullback.fst (g ≫ sX) V.ι) g
     (bivariantPushforwardBaseChange_fst g sX V.ι) _ rfl rfl rfl (m - p)
@@ -167,7 +167,7 @@ theorem bivariantCapOpenFundamentalClass_flatPullbackBivariantClass [Flat sX] (r
     (hdim : schemeDeltaDimension C (V.ι ≫ 𝟙 C.S) ≤ (m : EInt)) :
     bivariantCapOpenFundamentalClass C G sX V hX m (-(r : ℤ)) c =
       fundamentalChowClass C sX (m - -(r : ℤ)) := by
-  have := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
+  have := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
   rw [bivariantCapOpenFundamentalClass_apply, hc.cap_fundamentalChowClass V.ι m hdim,
     chowPushforwardOfIso_fundamentalChowClass]
 
@@ -192,7 +192,7 @@ theorem chowPushforwardOfIso_cap_opens_comp_structureFlatPullbackClass [Flat sX]
     (he : AlgebraicGeometry.RelativeDimension sX e) (m p : ℤ)
     (hdim : schemeDeltaDimension C (V.ι ≫ 𝟙 C.S) ≤ (m : EInt)) (n : ℤ) (hn : n = m + e)
     (c : chowCohomologyComponent C (gysinSystemOfInvertible C) sX p) :
-    haveI := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (𝟙 X ≫ sX) V fun x ↦ hX x
+    haveI := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (𝟙 X ≫ sX) V fun x ↦ hX x
     chowPushforwardOfIso C (pullback.fst (𝟙 X ≫ sX) V.ι ≫ sX) sX
         (pullback.fst (𝟙 X ≫ sX) V.ι) rfl (m - (p + -(e : ℤ)))
         ((bivariantCompositeOfInvertible C sX sX (𝟙 C.S) (𝟙 X) sX (Category.id_comp sX)
@@ -201,9 +201,9 @@ theorem chowPushforwardOfIso_cap_opens_comp_structureFlatPullbackClass [Flat sX]
           V.ι m (fundamentalChowClass C (V.ι ≫ 𝟙 C.S) m)) ≍
       chowCohomologyCapFundamentalClass C (gysinSystemOfInvertible C) sX n p c := by
   subst hn
-  have := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (𝟙 X ≫ sX) V fun x ↦ hX x
-  set h : (pullback sX V.ι : Scheme.{u}) ⟶ X := pullback.fst sX V.ι with hh
-  have : IsIso h := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
+  have := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (𝟙 X ≫ sX) V fun x ↦ hX x
+  set h : (Limits.pullback sX V.ι : Scheme.{u}) ⟶ X := pullback.fst sX V.ι with hh
+  have : IsIso h := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
   set k : ℤ := m - -(e : ℤ) with hk
   -- `g^* ∩ [V]_m = [X ×_S V]_k`
   have hstar :
@@ -267,7 +267,7 @@ variable {C : ChowSituation.{u}} (hS : IsDedekindChowBase C) (V : C.S.Opens)
 
 /-- The dimension function at the image of a point is at most the relative dimension there. -/
 private theorem dimensionFunction_apply_le_relativeDimension {X S : Scheme.{u}}
-    (δ : DimensionFunction S) (f : X ⟶ S) (x : X) : δ (f.base x) ≤ relativeDimension δ f x :=
+    (δ : TopologicalSpace.DimensionFunction S) (f : X ⟶ S) (x : X) : δ (f.base x) ≤ relativeDimension δ f x :=
   le_add_of_nonneg_right (Int.natCast_nonneg _)
 
 include hS hV in
@@ -293,7 +293,7 @@ pullback of `[V]₀`. Otherwise no point of `T` lies over `V`, so `X ×_S T` is 
 theorem cap_fundamentalChowClass_eq_zero_of_cap_opens {G : GysinSystem C} {p : ℤ}
     (c : BivariantClass C G sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap V.ι 0 (fundamentalChowClass C (V.ι ≫ 𝟙 C.S) 0) = 0)
-    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ) :
+    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 := by
   set η := genericPoint T with hη
   by_cases hηV : g.base η ∈ V
@@ -333,7 +333,7 @@ theorem cap_fundamentalChowClass_eq_zero_of_cap_opens {G : GysinSystem C} {p : �
         have hb' : b ⤳ g₀.base w := hb
         have h1 := hb'.map V.ι.continuous
         rw [hg₀pt] at h1
-        have h2 := (mem_genericPoints_iff_forall_specializes_eq s).1 hgen _ h1
+        have h2 := (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq s).1 hgen _ h1
         exact V.ι.isOpenEmbedding.injective (h2.trans (hg₀pt w).symm)
       rw [hmax, zero_add, hg₀, ← Category.comp_id V.ι, relativeDimension_opensι_comp,
         relativeDimension_id, hg₀pt, hδs, sub_zero]
@@ -350,7 +350,7 @@ theorem cap_fundamentalChowClass_eq_zero_of_cap_opens {G : GysinSystem C} {p : �
     · rw [fundamentalChowClass_eq_zero_of_ne C (g ≫ 𝟙 C.S) (by rw [hrd]; exact Ne.symm hk),
         map_zero]
   · -- no point of `T` lies over `V`, so `X ×_S T` is empty
-    have _ : IsEmpty ↥(pullback sX g) := by
+    have _ : IsEmpty ↥(Limits.pullback sX g) := by
       refine ⟨fun z ↦ hηV ?_⟩
       have hcond : sX.base ((pullback.fst sX g).base z) =
           g.base ((pullback.snd sX g).base z) := by
@@ -370,7 +370,7 @@ kills the fundamental class of every integral scheme over the base, and
 theorem bivariantCapOpenFundamentalClass_injective (q : ℤ) :
     Function.Injective
       (bivariantCapOpenFundamentalClass C (gysinSystemOfInvertible C) sX V hX 0 q) := by
-  have := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
+  have := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
   intro c d h
   rw [← sub_eq_zero, BivariantClass.eq_zero_iff_capsIntegral_canonical]
   intro T g _ _ k
@@ -408,26 +408,26 @@ theorem exists_cycle_mem_range_bivariantCapOpenFundamentalClass (q : ℤ) {J : T
     rw [hδ0] at h2
     omega
   obtain ⟨r, rfl⟩ : ∃ r : ℕ, q = -(r : ℤ) := ⟨(-q).toNat, by omega⟩
-  have _ : ∀ j, IsIntegral (integralComponentAt (y j)).subscheme := fun j ↦
+  have _ : ∀ j, AlgebraicGeometry.IsIntegral (integralComponentAt (y j)).subscheme := fun j ↦
     isIntegral_integralComponentAt _
   have hπ : ∀ j, (integralComponentAt (y j)).subschemeι.base
       (genericPoint (integralComponentAt (y j)).subscheme) = y j := fun j ↦
     genericPointOf_integralComponentAt _
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
   set v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-  have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hflat : ∀ j, Flat (v j ≫ sX) := fun j ↦ by
     refine hS.flat_of_mem_genericPoints _ ?_
     rw [Scheme.Hom.comp_apply, subschemeι_genericPoint_integralComponentAt]
     exact (hV _ (hX (y j))).2
-  have hdesc : Sigma.desc v ≫ sX = Sigma.desc fun j ↦ v j ≫ sX := by
+  have hdesc : Limits.Sigma.desc v ≫ sX = Limits.Sigma.desc fun j ↦ v j ≫ sX := by
     refine Sigma.hom_ext _ _ fun j ↦ ?_
     simp
-  have _ : Flat (Sigma.desc v ≫ sX) := by
+  have _ : Flat (Limits.Sigma.desc v ≫ sX) := by
     have := hflat
     rw [hdesc]
     infer_instance
-  have hr : AlgebraicGeometry.RelativeDimension (Sigma.desc v ≫ sX) r := by
+  have hr : AlgebraicGeometry.RelativeDimension (Limits.Sigma.desc v ≫ sX) r := by
     refine AlgebraicGeometry.RelativeDimension.of_sigmaι_comp Zs _ fun j ↦ ?_
     have _ := hflat j
     have h := hS.relativeDimension_integralComponentAt_comp sX (y j) (hV _ (hX (y j))).2
@@ -437,18 +437,18 @@ theorem exists_cycle_mem_range_bivariantCapOpenFundamentalClass (q : ℤ) {J : T
       omega
     rw [e] at h
     exact AlgebraicGeometry.RelativeDimension.of_eq (Sigma.ι_comp_desc_assoc _ _ _).symm h
-  set ξ := flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX) (𝟙 C.S)
-    (Sigma.desc v ≫ sX) (Category.comp_id _) r hr with hξdef
-  have hξ : bivariantCapOpenFundamentalClass C (gysinSystemOfInvertible C) (Sigma.desc v ≫ sX) V
-      (fun w ↦ hX ((Sigma.desc v).base w)) 0 (-(r : ℤ)) ξ =
-        fundamentalChowClass C (Sigma.desc v ≫ sX) (0 - -(r : ℤ)) :=
+  set ξ := flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX) (𝟙 C.S)
+    (Limits.Sigma.desc v ≫ sX) (Category.comp_id _) r hr with hξdef
+  have hξ : bivariantCapOpenFundamentalClass C (gysinSystemOfInvertible C) (Limits.Sigma.desc v ≫ sX) V
+      (fun w ↦ hX ((Limits.Sigma.desc v).base w)) 0 (-(r : ℤ)) ξ =
+        fundamentalChowClass C (Limits.Sigma.desc v ≫ sX) (0 - -(r : ℤ)) :=
     bivariantCapOpenFundamentalClass_flatPullbackBivariantClass C _ _ V _ r hr ξ
-      (isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX)
-        (𝟙 C.S) (Sigma.desc v ≫ sX) (Category.comp_id _) r hr) 0
+      (isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX)
+        (𝟙 C.S) (Limits.Sigma.desc v ≫ sX) (Category.comp_id _) r hr) 0
       (schemeDeltaDimension_opensι_le_zero hS V hV)
-  refine ⟨properPushforward C _ sX (Sigma.desc v) rfl (0 - -(r : ℤ))
+  refine ⟨properPushforward C _ sX (Limits.Sigma.desc v) rfl (0 - -(r : ℤ))
     (fundamentalCycle C _ (0 - -(r : ℤ))), ⟨bivariantProperPushforwardOfInvertible C _ sX (𝟙 C.S)
-      (Sigma.desc v) sX rfl (Category.comp_id sX) (-(r : ℤ)) ξ, ?_⟩,
+      (Limits.Sigma.desc v) sX rfl (Category.comp_id sX) (-(r : ℤ)) ξ, ?_⟩,
     fun x ↦ properPushforward_fundamentalCycle_sigma_apply C sX Zs v y hπ (0 - -(r : ℤ)) hδ x⟩
   rw [bivariantCapOpenFundamentalClass_bivariantProperPushforward, hξ]
   rfl
@@ -504,8 +504,8 @@ theorem chowCohomologyCapFundamentalClass_eq_bivariantCapOpenFundamentalClass [F
       chowGroupDegreeEquiv C sX (by ring)
         (bivariantCapOpenFundamentalClass C (gysinSystemOfInvertible C) sX V hX 0
           (p + -(e : ℤ)) (compStructureFlatPullbackClass C sX e he p c)) := by
-  have := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
-  have := Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (𝟙 X ≫ sX) V fun x ↦ hX x
+  have := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem sX V hX
+  have := AlgebraicGeometry.Scheme.Opens.isIso_pullback_fst_ι_of_forall_mem (𝟙 X ≫ sX) V fun x ↦ hX x
   refine eq_of_heq (HEq.trans ?_ (chowGroupDegreeEquiv_heq C sX _ _).symm)
   refine HEq.symm (HEq.trans ?_
     (chowPushforwardOfIso_cap_opens_comp_structureFlatPullbackClass C sX V hX e he 0 p

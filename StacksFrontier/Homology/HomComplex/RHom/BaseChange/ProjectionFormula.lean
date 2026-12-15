@@ -43,14 +43,14 @@ the target ring, on complexes, in the derived category, and on K-flat resolution
 private lemmas for the invertibility of the derived-Hom base-change map.
 -/
 
-open StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
+open _root_.Stacks.StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
     postcomp_bijective postcomp_quasiIso_of_homotopyEquivalence precomp_bijective
     precomp_quasiIso_of_homotopyEquivalence)
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex CochainComplex.HomComplex StacksDraft.DerivedHom
+open CochainComplex CochainComplex.HomComplex _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
@@ -367,7 +367,7 @@ open CategoryTheory.MonoidalCategory
 
 universe u
 
-open StacksDraft.TorAmplitude (tensorSingleInclusion tensorSingleInclusion_isIso)
+open _root_.Stacks.StacksDraft.TorAmplitude (tensorSingleInclusion tensorSingleInclusion_isIso)
 
 /-- Tensoring each term is naturally isomorphic to tensoring with a single complex. -/
 private noncomputable def tensorSingleIso {R : Type u} [CommRing R]
@@ -487,7 +487,7 @@ private theorem kFlatNatIso_hom_app {R : Type u} [CommRing R]
     {D : Type*} [Category* D] (F G : DerivedCategory (ModuleCat.{u} R) ⥤ D)
     (e : ((StacksDraft.DerivedHom.Model.KFlatComplexes R).ι ⋙ DerivedCategory.Q) ⋙ F ≅
       ((StacksDraft.DerivedHom.Model.KFlatComplexes R).ι ⋙ DerivedCategory.Q) ⋙ G)
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     (kFlatNatIso F G e).hom.app (DerivedCategory.Q.obj K) = e.hom.app ⟨K, hK⟩ := by
   let q := (DerivedCategory.quotientCompQhIso (ModuleCat.{u} R)).app K
   apply (cancel_epi (F.map q.hom)).1
@@ -551,15 +551,15 @@ private def derivedExtensionRestrictionIso
     letI : (ModuleCat.restrictScalars.{u} f).IsLeftAdjoint :=
       (ModuleCat.restrictCoextendScalarsAdj.{u} f).isLeftAdjoint
     F ⋙ (ModuleCat.restrictScalars f).mapDerivedCategory ≅
-      (Functor.curry.obj (_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R)).obj
+      (Functor.curry.obj (DerivedInternalHom.Model.tensor R)).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) := by
   let U := ModuleCat.restrictScalars f
   let B := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
     (U.obj (ModuleCat.of A A))
-  let H := (Functor.curry.obj (_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R)).obj
+  let H := (Functor.curry.obj (DerivedInternalHom.Model.tensor R)).obj
     (DerivedCategory.Q.obj B)
-  let d := _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
+  let d := DerivedInternalHom.Model.adjunction R
   let G := F ⋙ U.mapDerivedCategory
   let e := extensionRestrictionComplexIso f
   apply kFlatNatIso G H
@@ -599,7 +599,7 @@ private theorem derivedExtensionRestrictionIso_hom_app
     (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} A))
     (α : DerivedCategory.Q ⋙ F ⟶ CochainComplex.extendScalarsLarge f ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     letI : (ModuleCat.restrictScalars.{u} f).IsRightAdjoint :=
       (ModuleCat.extendRestrictScalarsAdj.{u} f).isRightAdjoint
     letI : (ModuleCat.restrictScalars.{u} f).IsLeftAdjoint :=
@@ -611,7 +611,7 @@ private theorem derivedExtensionRestrictionIso_hom_app
         ((ModuleCat.restrictScalars f).mapDerivedCategoryFactors.app
           ((CochainComplex.extendScalarsLarge f).obj K)).hom ≫
         DerivedCategory.Q.map ((extensionRestrictionComplexIso f).hom.app K) ≫
-        ((_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso B K hK).inv
+        ((DerivedInternalHom.Model.adjunction R).tensorIso B K hK).inv
           := by
   dsimp only [derivedExtensionRestrictionIso]
   rw [kFlatNatIso_hom_app _ _ _ K hK]
@@ -619,7 +619,7 @@ private theorem derivedExtensionRestrictionIso_hom_app
 
 section ProjectionResolution
 
-open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
+open _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model
 
 variable {R : Type u} [CommRing R]
 variable {A : Type u} [CommRing A] (f : R →+* A)
@@ -637,14 +637,14 @@ private def extensionRestrictionResolutionIso
     (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} A))
     (α : DerivedCategory.Q ⋙ F ⟶ CochainComplex.extendScalarsLarge f ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (p : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) [QuasiIso p]
     (L : CochainComplex (ModuleCat.{u} R) ℤ) :
     (ModuleCat.restrictScalars f).mapDerivedCategory.obj (F.obj (DerivedCategory.Q.obj L)) ≅
       DerivedCategory.Q.obj (P ⊗ L) :=
   (derivedExtensionRestrictionIso f F α).app (DerivedCategory.Q.obj L) ≪≫
-    (tensor R).mapIso ((asIso (DerivedCategory.Q.map p)).symm.prod
+    (DerivedInternalHom.Model.tensor R).mapIso ((asIso (DerivedCategory.Q.map p)).symm.prod
       (Iso.refl (DerivedCategory.Q.obj L))) ≪≫ tensorLeftIso P L hP
 
 /-- The resolution comparison is natural in the complex being extended. -/
@@ -652,7 +652,7 @@ private lemma extensionRestrictionResolutionIso_naturality
     (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} A))
     (α : DerivedCategory.Q ⋙ F ⟶ CochainComplex.extendScalarsLarge f ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (p : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) [QuasiIso p]
     {L L' : CochainComplex (ModuleCat.{u} R) ℤ} (g : L ⟶ L') :
@@ -668,19 +668,19 @@ private lemma extensionRestrictionResolutionIso_naturality
     Iso.prod_hom, Iso.symm_hom, asIso_inv, Iso.refl_hom, Iso.app_hom, Category.assoc]
   rw [reassoc_of% hn]
   congr 1
-  have hc : (tensor R).map
+  have hc : (DerivedInternalHom.Model.tensor R).map
       (show (DerivedCategory.Q.obj B, DerivedCategory.Q.obj L) ⟶
         (DerivedCategory.Q.obj B, DerivedCategory.Q.obj L') from
         (𝟙 _, DerivedCategory.Q.map g)) ≫
-      (tensor R).map
+      (DerivedInternalHom.Model.tensor R).map
         (show (DerivedCategory.Q.obj B, DerivedCategory.Q.obj L') ⟶
           (DerivedCategory.Q.obj P, DerivedCategory.Q.obj L') from
           (inv (DerivedCategory.Q.map p), 𝟙 _)) =
-    (tensor R).map
+    (DerivedInternalHom.Model.tensor R).map
         (show (DerivedCategory.Q.obj B, DerivedCategory.Q.obj L) ⟶
           (DerivedCategory.Q.obj P, DerivedCategory.Q.obj L) from
           (inv (DerivedCategory.Q.map p), 𝟙 _)) ≫
-      (tensor R).map
+      (DerivedInternalHom.Model.tensor R).map
         (show (DerivedCategory.Q.obj P, DerivedCategory.Q.obj L) ⟶
           (DerivedCategory.Q.obj P, DerivedCategory.Q.obj L') from
           (𝟙 _, DerivedCategory.Q.map g)) := by
@@ -696,10 +696,10 @@ private lemma extensionRestrictionResolutionIso_counit_of_kFlat
     (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} A))
     (α : DerivedCategory.Q ⋙ F ⟶ CochainComplex.extendScalarsLarge f ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (p : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) [QuasiIso p]
-    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     (extensionRestrictionResolutionIso f F α P hP p L).hom ≫
         DerivedCategory.Q.map (p ⊗ₘ 𝟙 L) =
       (ModuleCat.restrictScalars f).mapDerivedCategory.map (α.app L) ≫
@@ -716,7 +716,7 @@ private lemma extensionRestrictionResolutionIso_counit_of_kFlat
   rw [← hn, ← Functor.map_comp_assoc]
   simp only [prod_comp, IsIso.inv_hom_id, Category.comp_id,
     ← CategoryTheory.prod_id]
-  erw [(tensor R).map_id, Category.id_comp]
+  erw [(DerivedInternalHom.Model.tensor R).map_id, Category.id_comp]
   rw [derivedExtensionRestrictionIso_hom_app f F α L hL]
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id, Iso.app_hom]
 
@@ -726,7 +726,7 @@ private lemma extensionRestrictionResolutionIso_counit
     (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} A))
     (α : DerivedCategory.Q ⋙ F ⟶ CochainComplex.extendScalarsLarge f ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (p : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) [QuasiIso p]
     (L : CochainComplex (ModuleCat.{u} R) ℤ) :

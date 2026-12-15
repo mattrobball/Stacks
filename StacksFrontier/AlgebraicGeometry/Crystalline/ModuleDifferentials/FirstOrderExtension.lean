@@ -66,6 +66,7 @@ requires, and is not the degenerate reading of the displayed formula.
 * [Stacks Project, Tag 07HH](https://stacks.math.columbia.edu/tag/07HH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -320,3 +321,4 @@ end SquareZero
 end Crystalline
 
 end
+end Stacks

@@ -163,7 +163,7 @@ theorem capCoeff_baseChangeFamily_comp {X S T T' : Scheme.{u}} (f : X ⟶ S)
       fiberCycleRestrict (pullback.snd f (g' ≫ g)) (pullback.snd (pullback.snd f g) g')
         (pullbackLeftPullbackSndIso f g g').hom
         (pullbackLeftPullbackSndIso_hom_snd f g g') t r (baseChangeFamily f (g' ≫ g) r α t))
-    (β : AlgebraicCycle T' ℤ) (x : ↥(pullback (pullback.snd f g) g' : Scheme.{u})) :
+    (β : AlgebraicCycle T' ℤ) (x : ↥(Limits.pullback (pullback.snd f g) g' : Scheme.{u})) :
     capCoeff (pullback.snd (pullback.snd f g) g')
         (baseChangeFamily (pullback.snd f g) g' r (baseChangeFamily f g r α)) β x =
       capCoeff (pullback.snd f (g' ≫ g)) (baseChangeFamily f (g' ≫ g) r α) β
@@ -178,7 +178,7 @@ theorem capCoeff_baseChangeFamily_comp {X S T T' : Scheme.{u}} (f : X ⟶ S)
 base change is taken by an equal one. -/
 theorem capCoeff_baseChangeFamily_congr {X S T : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (g g' : T ⟶ S) (h : g = g') (r : ℕ) (α : FamilyOfCycles f r)
-    (β : AlgebraicCycle T ℤ) (x : ↥(pullback f g : Scheme.{u})) :
+    (β : AlgebraicCycle T ℤ) (x : ↥(Limits.pullback f g : Scheme.{u})) :
     capCoeff (pullback.snd f g) (baseChangeFamily f g r α) β x =
       capCoeff (pullback.snd f g') (baseChangeFamily f g' r α) β
         ((pullback.congrHom (rfl : f = f) h).hom x) := by
@@ -202,7 +202,7 @@ theorem compFamily_apply_cap {X Y S : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinite
   let : LocallyOfFiniteType (g.fiberToSpecResidueField s) :=
     inferInstanceAs (LocallyOfFiniteType (pullback.snd g (S.fromSpecResidueField s)))
   rw [baseChangeFamily_eq_baseChangeFamilyOfResidueIso f (g.fiberι s)
-    (fun t ↦ isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r α]
+    (fun t ↦ AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r α]
   rfl
 
 /-! ### The comparison isomorphism of the two fibre squares -/
@@ -233,8 +233,8 @@ variable {X Y Y' S : Scheme.{u}} (sY : Y ⟶ S) [LocallyOfFiniteType sY] (sY' : 
 
 /-- The canonical isomorphism `X' ×_{Y'} Y'_s ≅ (X ×_Y Y_s) ×_{Y_s} Y'_s` for `X' = X ×_Y Y'`,
 both sides being `X ×_Y Y'_s`. -/
-def fibreSquareIso : pullback (pullback.snd p g) (sY'.fiberι s) ≅
-    pullback (pullback.snd p (sY.fiberι s)) (inducedFiberMap sY' sY g hg s) :=
+def fibreSquareIso : Limits.pullback (pullback.snd p g) (sY'.fiberι s) ≅
+    Limits.pullback (pullback.snd p (sY.fiberι s)) (inducedFiberMap sY' sY g hg s) :=
   pullbackLeftPullbackSndIso p g (sY'.fiberι s) ≪≫
     pullback.congrHom (rfl : p = p) (inducedFiberMap_fiberι sY' sY g hg s).symm ≪≫
       (pullbackLeftPullbackSndIso p (sY.fiberι s) (inducedFiberMap sY' sY g hg s)).symm
@@ -385,11 +385,11 @@ theorem properPushforwardFamily_compFamily_baseChangeFamily {X Y Y' S : Scheme.{
       cap_apply, cap_apply,
       capCoeff_baseChangeFamily_comp p g (sY'.fiberι s) r α
         (baseChangeFamily_baseChangeFamily_of_residueIso p g (sY'.fiberι s)
-          (fun w ↦ isIso_residueFieldMap_of_isPreimmersion (sY'.fiberι s) w) r α) (β' s).val
+          (fun w ↦ AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (sY'.fiberι s) w) r α) (β' s).val
         ((compFiberIso (pullback.snd p g) sY' s).inv z),
       capCoeff_baseChangeFamily_comp p (sY.fiberι s) (inducedFiberMap sY' sY g hg s) r α
         (baseChangeFamily_baseChangeFamily p (sY.fiberι s) (inducedFiberMap sY' sY g hg s)
-          (fun w ↦ isIso_residueFieldMap_of_isPreimmersion (sY.fiberι s) w) r α) (β' s).val
+          (fun w ↦ AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (sY.fiberι s) w) r α) (β' s).val
         (((compFiberIso (pullback.snd p g) sY' s).symm ≪≫ fibreSquareIso sY sY' p g hg s).hom z),
       capCoeff_baseChangeFamily_congr p (sY'.fiberι s ≫ g)
         (inducedFiberMap sY' sY g hg s ≫ sY.fiberι s)
@@ -399,8 +399,8 @@ theorem properPushforwardFamily_compFamily_baseChangeFamily {X Y Y' S : Scheme.{
     refine congrArg (capCoeff
       (pullback.snd p (inducedFiberMap sY' sY g hg s ≫ sY.fiberι s))
       (baseChangeFamily p (inducedFiberMap sY' sY g hg s ≫ sY.fiberι s) r α) (β' s).val) ?_
-    have h := congrArg (fun m : pullback (pullback.snd p g) (sY'.fiberι s) ⟶
-        pullback p (inducedFiberMap sY' sY g hg s ≫ sY.fiberι s) ↦
+    have h := congrArg (fun m : Limits.pullback (pullback.snd p g) (sY'.fiberι s) ⟶
+        Limits.pullback p (inducedFiberMap sY' sY g hg s ≫ sY.fiberι s) ↦
       m ((compFiberIso (pullback.snd p g) sY' s).inv z))
       (fibreSquareIso_hom_comp_pullbackLeftPullbackSndIso sY sY' p g hg s)
     simpa only [Scheme.Hom.comp_apply, Iso.trans_hom, Iso.symm_hom] using h.symm
@@ -427,7 +427,7 @@ theorem properPushforwardFamily_compFamily_baseChangeFamily {X Y Y' S : Scheme.{
     (pullback.snd p (sY.fiberι s)) (inducedFiberMap sY' sY g hg s) rfl hgf r (e : ℤ)
     (baseChangeFamily p (sY.fiberι s) r α) (β' s)
   have hmainCoeff := congrArg
-    (fun z : AlgebraicCycle (pullback p (sY.fiberι s)) ℤ ↦
+    (fun z : AlgebraicCycle (Limits.pullback p (sY.fiberι s)) ℤ ↦
       z ((compFiberIso p sY s).symm.hom x)) (congrArg Subtype.val hmain)
   exact (hcompare.trans hmainCoeff).trans
     (compFamily_apply_cap p sY r e α (properPushforwardFamily sY' sY g hg e β') s x).symm

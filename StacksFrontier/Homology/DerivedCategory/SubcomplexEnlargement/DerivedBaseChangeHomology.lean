@@ -54,7 +54,7 @@ open Cardinal
 
 section Core
 
-open StacksDraft.TorAmplitude CategoryTheory.Functor CategoryTheory.MonoidalCategory
+open StacksDraft.TorAmplitude _root_.CategoryTheory.Functor CategoryTheory.MonoidalCategory
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
@@ -207,7 +207,7 @@ private def resolutionCounit (f : A →+* B) (i : ℤ) :
 /-- On a K-flat complex the resolution comparison is invertible: the augmentation of the
 resolution is a quasi-isomorphism, and tensoring with a K-flat complex preserves those. -/
 private lemma isIso_resolutionComparison_app (f : A →+* B) (i : ℤ)
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     IsIso ((resolutionComparison f i).app K) := by
   have : QuasiIso ((tensorLeft K).map (ProjectiveResolution.of (baseModule f)).π') :=
     quasiIso_tensorLeft_map K hK (ProjectiveResolution.of (baseModule f)).π'
@@ -244,7 +244,7 @@ private def derivedBaseChangeHomologyIsoAux (f : A →+* B)
     CochainComplex.DerivedTensor.KFlatDerived.isLeftDerivedFunctor_extension_postcomp.{u, u, u}
       f T α H
   let θ := (T ⋙ H).leftDerivedLift β W (resolutionDerived f i) (resolutionCounit f i)
-  have hflat (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) :
+  have hflat (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
       IsIso (θ.app (DerivedCategory.Q.obj K)) := by
     have hfac := (T ⋙ H).leftDerived_fac_app β W (resolutionDerived f i)
       (resolutionCounit f i) K

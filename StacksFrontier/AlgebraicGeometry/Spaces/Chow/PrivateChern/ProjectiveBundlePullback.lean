@@ -43,22 +43,24 @@ change to the presenting chart (Stacks 01OB, base change of the projective bundl
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
-  (f : Y ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+  (f : Y ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
 
 /-- The inverse image `f^*ℰ`. -/
 abbrev pullbackModule : Modules.{u, u} B S hS Y.obj Y.property := (modulePullback B S hS f).obj E
 
 /-- The inverse image `f^*ℰ` of a quasi-coherent module is quasi-coherent. -/
-theorem isQuasicoherentOnSite_pullbackModule : (pullbackModule f E).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_pullbackModule : (SheafOfModules.IsQuasicoherentOnSite (pullbackModule f E)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f E hE
 
 attribute [local instance] AlgebraicGeometry.Space.PrivateChern.isQuasicoherentOnSite_pullbackModule
@@ -78,7 +80,7 @@ theorem readingPullbackIso_comp {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     {ψ : representedAlgebraicSpace B S hS T ⟶ Y} {ψ' : representedAlgebraicSpace B S hS T' ⟶ Y}
     (w : representedSpaceMap B S hS g ≫ ψ = ψ')
     (w' : representedSpaceMap B S hS g ≫ (ψ ≫ f) = ψ' ≫ f) :
-    (Scheme.Modules.pullback (siteSchemeHom g)).mapIso (readingPullbackIso f E ψ) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom g)).mapIso (readingPullbackIso f E ψ) ≪≫
         schemeReadingPullbackIso E hE g w' =
       schemeReadingPullbackIso (pullbackModule f E) inferInstance g w ≪≫
         readingPullbackIso f E ψ' := by
@@ -122,50 +124,50 @@ theorem readingPullbackIso_comp {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 section Unitality
 
-variable {X₀ Y₀ : Scheme.{u}} (q : X₀ ⟶ Y₀) (M : Y₀.Modules)
+variable {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (q : X₀ ⟶ Y₀) (M : Y₀.Modules)
 
 /-- The comparison `q^* 𝟙^* M ≅ (q ≫ 𝟙)^* M ≅ q^* M` is `q^*` of the unit `𝟙^* M ≅ M`. -/
 theorem pullbackComp_id_hom_app :
-    (Scheme.Modules.pullbackComp q (𝟙 Y₀)).hom.app M ≫
-        (Scheme.Modules.pullbackCongr (Category.comp_id q)).hom.app M =
-      (Scheme.Modules.pullback q).map ((Scheme.Modules.pullbackId Y₀).hom.app M) := by
-  have h := congrArg (fun φ => φ.app M) (Scheme.Modules.pseudofunctor_left_unitality q)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp q (𝟙 Y₀)).hom.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.comp_id q)).hom.app M =
+      (AlgebraicGeometry.Scheme.Modules.pullback q).map ((AlgebraicGeometry.Scheme.Modules.pullbackId Y₀).hom.app M) := by
+  have h := congrArg (fun φ => φ.app M) (AlgebraicGeometry.Scheme.Modules.pseudofunctor_left_unitality q)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app,
     eqToHom_app] at h
-  have : Epi ((Scheme.Modules.pullbackComp q (𝟙 Y₀)).inv.app M) :=
-    ⟨fun _ _ e => by simpa using congrArg ((Scheme.Modules.pullbackComp q (𝟙 Y₀)).hom.app M ≫ ·) e⟩
-  rw [← cancel_epi ((Scheme.Modules.pullbackComp q (𝟙 Y₀)).inv.app M), ← Category.assoc,
+  have : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackComp q (𝟙 Y₀)).inv.app M) :=
+    ⟨fun _ _ e => by simpa using congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackComp q (𝟙 Y₀)).hom.app M ≫ ·) e⟩
+  rw [← cancel_epi ((AlgebraicGeometry.Scheme.Modules.pullbackComp q (𝟙 Y₀)).inv.app M), ← Category.assoc,
     Iso.inv_hom_id_app, Category.id_comp]
   refine (?_ : _ = eqToHom _).trans (h.symm.trans (congrArg (_ ≫ ·) (Category.comp_id _)))
-  simp only [Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
+  simp only [AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
 
 /-- The comparison `𝟙^* q^* M ≅ (𝟙 ≫ q)^* M ≅ q^* M` is the unit `𝟙^* (q^* M) ≅ q^* M`. -/
 theorem pullbackComp_id_left_hom_app :
-    (Scheme.Modules.pullbackComp (𝟙 X₀) q).hom.app M ≫
-        (Scheme.Modules.pullbackCongr (Category.id_comp q)).hom.app M =
-      (Scheme.Modules.pullbackId X₀).hom.app ((Scheme.Modules.pullback q).obj M) := by
-  have h := congrArg (fun φ => φ.app M) (Scheme.Modules.pseudofunctor_right_unitality q)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 X₀) q).hom.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.id_comp q)).hom.app M =
+      (AlgebraicGeometry.Scheme.Modules.pullbackId X₀).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M) := by
+  have h := congrArg (fun φ => φ.app M) (AlgebraicGeometry.Scheme.Modules.pseudofunctor_right_unitality q)
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app,
     eqToHom_app] at h
-  have : Epi ((Scheme.Modules.pullbackComp (𝟙 X₀) q).inv.app M) :=
-    ⟨fun _ _ e => by simpa using congrArg ((Scheme.Modules.pullbackComp (𝟙 X₀) q).hom.app M ≫ ·) e⟩
-  rw [← cancel_epi ((Scheme.Modules.pullbackComp (𝟙 X₀) q).inv.app M), ← Category.assoc,
+  have : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 X₀) q).inv.app M) :=
+    ⟨fun _ _ e => by simpa using congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 X₀) q).hom.app M ≫ ·) e⟩
+  rw [← cancel_epi ((AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 X₀) q).inv.app M), ← Category.assoc,
     Iso.inv_hom_id_app]
   refine (Category.id_comp _).trans ((?_ : _ = eqToHom _).trans
     (h.symm.trans (congrArg (_ ≫ ·) (Category.comp_id _))))
-  simp only [Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
+  simp only [AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
 
 end Unitality
 
 /-! ### The comparison of the projective bundles of the readings -/
 
 /-- The base-change morphism only depends on the morphism, up to `pullbackCongr`. -/
-theorem projectiveBundleBaseChange_congr {X₀ Y₀ : Scheme.{u}} {g₁ g₂ : X₀ ⟶ Y₀} (h : g₁ = g₂)
+theorem projectiveBundleBaseChange_congr {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} {g₁ g₂ : X₀ ⟶ Y₀} (h : g₁ = g₂)
     (M : Y₀.Modules) [M.IsQuasicoherent] (M' : X₀.Modules) [M'.IsQuasicoherent]
-    (c : M' ≅ (Scheme.Modules.pullback g₁).obj M) :
+    (c : M' ≅ (AlgebraicGeometry.Scheme.Modules.pullback g₁).obj M) :
     Stacks.RelativeProj.projectiveBundleBaseChange g₁ M M' c =
       Stacks.RelativeProj.projectiveBundleBaseChange g₂ M M'
-        (c ≪≫ (Scheme.Modules.pullbackCongr h).app M) := by
+        (c ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).app M) := by
   subst h
   congr 1
 
@@ -174,9 +176,9 @@ are compared. -/
 def readingBundlePullbackIso {T : BigFppfOver B S hS}
     (ψ : representedAlgebraicSpace B S hS T ⟶ Y) :
     schemeReading (pullbackModule f E) ψ ≅
-      (Scheme.Modules.pullback (𝟙 ((BigFppfOver.toScheme B S hS).obj T))).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 ((BigFppfOver.toScheme B S hS).obj T))).obj
         (schemeReading E (ψ ≫ f)) :=
-  readingPullbackIso f E ψ ≪≫ ((Scheme.Modules.pullbackId _).app (schemeReading E (ψ ≫ f))).symm
+  readingPullbackIso f E ψ ≪≫ ((AlgebraicGeometry.Scheme.Modules.pullbackId _).app (schemeReading E (ψ ≫ f))).symm
 
 omit hE in
 /-- The inverse of `readingBundlePullbackIso` is the unit `𝟙^* ℰ_{ψ ≫ f} ≅ ℰ_{ψ ≫ f}` followed by
@@ -184,7 +186,7 @@ the inverse of `readingPullbackIso`. -/
 theorem readingBundlePullbackIso_inv {T : BigFppfOver B S hS}
     (ψ : representedAlgebraicSpace B S hS T ⟶ Y) :
     (readingBundlePullbackIso f E ψ).inv =
-      (Scheme.Modules.pullbackId _).hom.app (schemeReading E (ψ ≫ f)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app (schemeReading E (ψ ≫ f)) ≫
         (readingPullbackIso f E ψ).inv :=
   rfl
 
@@ -203,7 +205,7 @@ theorem readingBundleMap_comp_readingBundlePullback {T' T : BigFppfOver B S hS} 
       readingBundlePullback f E ψ' ≫ readingBundleMap E g w' := by
   have hcomp := readingPullbackIso_comp f E g w w'
   have hθ : (schemeReadingPullbackIso (pullbackModule f E) inferInstance g w).symm ≪≫
-      (Scheme.Modules.pullback (siteSchemeHom g)).mapIso (readingPullbackIso f E ψ) =
+      (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom g)).mapIso (readingPullbackIso f E ψ) =
       readingPullbackIso f E ψ' ≪≫ (schemeReadingPullbackIso E hE g w').symm := by
     have key : ∀ {C : Type _} [Category C] {a b c d : C} (A : a ≅ b) (P : a ≅ c) (Q : c ≅ d)
         (R : b ≅ d), P ≪≫ Q = A ≪≫ R → A.symm ≪≫ P = R ≪≫ Q.symm := by
@@ -215,17 +217,17 @@ theorem readingBundleMap_comp_readingBundlePullback {T' T : BigFppfOver B S hS} 
   rw [readingBundleMap, readingBundleMap, readingBundlePullback, readingBundlePullback,
     Stacks.RelativeProj.projectiveBundleBaseChange_comp (siteSchemeHom g) (𝟙 _) _ _ _ _ _
       (((schemeReadingPullbackIso (pullbackModule f E) inferInstance g w).symm ≪≫
-        (Scheme.Modules.pullback (siteSchemeHom g)).mapIso (readingPullbackIso f E ψ)) ≪≫
-          (Scheme.Modules.pullbackCongr (Category.comp_id _)).symm.app _) ?_,
+        (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom g)).mapIso (readingPullbackIso f E ψ)) ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.comp_id _)).symm.app _) ?_,
     Stacks.RelativeProj.projectiveBundleBaseChange_comp (𝟙 _) (siteSchemeHom g) _ _ _ _ _
       ((readingPullbackIso f E ψ' ≪≫ (schemeReadingPullbackIso E hE g w').symm) ≪≫
-          (Scheme.Modules.pullbackCongr (Category.id_comp _)).symm.app _) ?_,
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.id_comp _)).symm.app _) ?_,
     projectiveBundleBaseChange_congr (Category.comp_id _),
     projectiveBundleBaseChange_congr (Category.id_comp _), hθ]
   · congr 1
   · simp only [Iso.trans_inv, Iso.symm_inv, Iso.app_inv, readingBundlePullbackIso_inv]
     rw [← Category.assoc, pullbackComp_id_left_hom_app]
-    have hn := (Scheme.Modules.pullbackId _).hom.naturality
+    have hn := (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.naturality
       (schemeReadingPullbackIso E hE g w').hom
     exact ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (readingPullbackIso f E ψ').inv)
       hn).trans (Category.assoc _ _ _))).symm
@@ -432,3 +434,4 @@ end Space
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

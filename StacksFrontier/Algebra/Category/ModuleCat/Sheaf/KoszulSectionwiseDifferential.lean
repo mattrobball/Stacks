@@ -78,14 +78,16 @@ What is forced and what is chosen.
 * [Stacks Project, Tag 062K](https://stacks.math.columbia.edu/tag/062K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped ExteriorAlgebra
+open _root_.CategoryTheory Opposite
+open scoped _root_.ExteriorAlgebra
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
@@ -347,3 +349,4 @@ end SectionwiseDual
 end PresheafOfModules
 
 end
+end Stacks

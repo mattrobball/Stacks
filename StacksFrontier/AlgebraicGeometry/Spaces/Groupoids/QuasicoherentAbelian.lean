@@ -111,19 +111,21 @@ identity.  Flatness of `t` is not used: in a groupoid it is equivalent to flatne
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS}
 
 /-- The inverse image of `𝒪`-modules along a morphism of algebraic spaces is additive. -/
@@ -258,8 +260,8 @@ theorem limitTransition_unit
   rw [← groupoidPullbackTransition_naturality B S hS G (M := c.pt) (N := (D.obj j).F.obj)
       (c.π.app j) (limitTransition_π D c hc j) (identityArrow G),
     (D.obj j).unit,
-    ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
-    ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
+    ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
+    ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
   exact (pullbackTransport_naturality₂ (M := c.pt) (N := (D.obj j).F.obj) (c.π.app j)
     ((identityArrow_comp_target G).trans (identityArrow_comp_source G).symm)).symm
 
@@ -270,7 +272,7 @@ variable [PreservesLimit (D ⋙ QuasicoherentModule.forget G)
 
 /-- A limit of the underlying modules of a diagram of quasi-coherent modules on a groupoid in
 algebraic spaces, with its transition morphism, as a quasi-coherent module on the groupoid. -/
-def limitModule (hqc : c.pt.IsQuasicoherentOnSite) : QuasicoherentModule B S hS G where
+def limitModule (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) : QuasicoherentModule B S hS G where
   F := ⟨c.pt, hqc⟩
   alpha := limitTransition D c hc
   cocycle := limitTransition_cocycle D c hc
@@ -278,7 +280,7 @@ def limitModule (hqc : c.pt.IsQuasicoherentOnSite) : QuasicoherentModule B S hS 
 
 /-- The cone on a diagram of quasi-coherent modules on a groupoid in algebraic spaces whose
 vertex is the limit of the underlying modules, with the legs of that limit. -/
-def liftedLimitCone (hqc : c.pt.IsQuasicoherentOnSite) : Cone D where
+def liftedLimitCone (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) : Cone D where
   pt := limitModule D c hc hqc
   π :=
     { app := fun j => { hom := c.π.app j, comm := limitTransition_π D c hc j }
@@ -292,34 +294,34 @@ def liftedLimitCone (hqc : c.pt.IsQuasicoherentOnSite) : Cone D where
 /-- The underlying module of the limit quasi-coherent module is the limit of the underlying
 modules. -/
 @[simp]
-theorem limitModule_F_obj (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem limitModule_F_obj (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (limitModule D c hc hqc).F.obj = c.pt :=
   rfl
 
 /-- The transition morphism of the limit quasi-coherent module is
 `AlgebraicGeometry.Space.QuasicoherentModule.limitTransition`. -/
 @[simp]
-theorem limitModule_alpha (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem limitModule_alpha (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (limitModule D c hc hqc).alpha = limitTransition D c hc :=
   rfl
 
 /-- The vertex of the lifted cone is the limit quasi-coherent module. -/
 @[simp]
-theorem liftedLimitCone_pt (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem liftedLimitCone_pt (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (liftedLimitCone D c hc hqc).pt = limitModule D c hc hqc :=
   rfl
 
 /-- The legs of the lifted limit cone are the legs of the limit cone of the underlying
 modules. -/
 @[simp]
-theorem liftedLimitCone_π_hom (hqc : c.pt.IsQuasicoherentOnSite) (j : J) :
+theorem liftedLimitCone_π_hom (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) (j : J) :
     ((liftedLimitCone D c hc hqc).π.app j).hom = c.π.app j :=
   rfl
 
 /-- The cone of `AlgebraicGeometry.Space.QuasicoherentModule.liftedLimitCone` is a limit: a
 morphism into it is a morphism into the limit of the underlying modules, and such a morphism is
 compatible with the transitions as soon as it is on every leg. -/
-def liftedLimitConeIsLimit (hqc : c.pt.IsQuasicoherentOnSite) :
+def liftedLimitConeIsLimit (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     IsLimit (liftedLimitCone D c hc hqc) where
   lift E :=
     { hom := hc.lift ((QuasicoherentModule.forget G).mapCone E)
@@ -397,14 +399,14 @@ theorem cokernelTransition_unit :
   simp only [CokernelCofork.map_π]
   rw [groupoidPullbackTransition_naturality B S hS G (M := Q.F.obj) (N := c.pt) (Cofork.π c)
       (cokernelTransition_π φ c hc).symm (identityArrow G),
-    Q.unit, ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
-    ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
+    Q.unit, ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
+    ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
   exact pullbackTransport_naturality₂ (M := Q.F.obj) (N := c.pt) (Cofork.π c)
     ((identityArrow_comp_target G).trans (identityArrow_comp_source G).symm)
 
 /-- A cokernel of the underlying morphism, with its transition morphism, as a quasi-coherent
 module on the groupoid. -/
-def cokernelModule (hqc : c.pt.IsQuasicoherentOnSite) : QuasicoherentModule B S hS G where
+def cokernelModule (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) : QuasicoherentModule B S hS G where
   F := ⟨c.pt, hqc⟩
   alpha := cokernelTransition φ c hc
   cocycle := cokernelTransition_cocycle φ c hc
@@ -412,13 +414,13 @@ def cokernelModule (hqc : c.pt.IsQuasicoherentOnSite) : QuasicoherentModule B S 
 
 /-- The underlying module of `cokernelModule` is the vertex of the cokernel cofork. -/
 @[simp]
-theorem cokernelModule_F_obj (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem cokernelModule_F_obj (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (cokernelModule φ c hc hqc).F.obj = c.pt :=
   rfl
 
 /-- The transition morphism of `cokernelModule` is `cokernelTransition`. -/
 @[simp]
-theorem cokernelModule_alpha (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem cokernelModule_alpha (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (cokernelModule φ c hc hqc).alpha = cokernelTransition φ c hc :=
   rfl
 
@@ -451,7 +453,7 @@ theorem cokernelTransition_comp (E : CokernelCofork φ) (d : c.pt ⟶ E.pt.F.obj
 
 /-- The cokernel cofork on a morphism of quasi-coherent modules on a groupoid in algebraic
 spaces whose vertex is a cokernel of the underlying morphism. -/
-def liftedCokernelCofork (hqc : c.pt.IsQuasicoherentOnSite) : CokernelCofork φ :=
+def liftedCokernelCofork (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) : CokernelCofork φ :=
   CokernelCofork.ofπ (f := φ)
     (show Q ⟶ cokernelModule φ c hc hqc from
       { hom := Cofork.π c, comm := (cokernelTransition_π φ c hc).symm })
@@ -462,20 +464,20 @@ def liftedCokernelCofork (hqc : c.pt.IsQuasicoherentOnSite) : CokernelCofork φ 
 
 /-- The vertex of `liftedCokernelCofork` is `cokernelModule`. -/
 @[simp]
-theorem liftedCokernelCofork_pt (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem liftedCokernelCofork_pt (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (liftedCokernelCofork φ c hc hqc).pt = cokernelModule φ c hc hqc :=
   rfl
 
 /-- The underlying morphism of the projection of `liftedCokernelCofork` is the projection of
 the cokernel cofork of the underlying morphism. -/
 @[simp]
-theorem liftedCokernelCofork_π (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem liftedCokernelCofork_π (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (Cofork.π (liftedCokernelCofork φ c hc hqc)).hom = Cofork.π c :=
   rfl
 
 /-- The morphism of quasi-coherent modules out of the cokernel induced by a cofork: the induced
 morphism of the underlying modules, which is compatible with the transition morphisms. -/
-def cokernelDesc (hqc : c.pt.IsQuasicoherentOnSite) (E : CokernelCofork φ) :
+def cokernelDesc (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) (E : CokernelCofork φ) :
     cokernelModule φ c hc hqc ⟶ E.pt where
   hom := hc.desc (forgetCofork φ E)
   comm := cokernelTransition_comp φ c hc E _ (Cofork.IsColimit.π_desc hc)
@@ -483,14 +485,14 @@ def cokernelDesc (hqc : c.pt.IsQuasicoherentOnSite) (E : CokernelCofork φ) :
 /-- The underlying morphism of `cokernelDesc` is the morphism induced on the cokernel of the
 underlying morphism by the forgotten cofork. -/
 @[simp]
-theorem cokernelDesc_hom (hqc : c.pt.IsQuasicoherentOnSite) (E : CokernelCofork φ) :
+theorem cokernelDesc_hom (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) (E : CokernelCofork φ) :
     (cokernelDesc φ c hc hqc E).hom = hc.desc (forgetCofork φ E) :=
   rfl
 
 /-- The cofork of `AlgebraicGeometry.Space.QuasicoherentModule.liftedCokernelCofork` is a
 colimit: a morphism out of it is a morphism out of the cokernel of the underlying morphism, and
 such a morphism is compatible with the transitions because it is after the projection. -/
-def liftedCokernelCoforkIsColimit (hqc : c.pt.IsQuasicoherentOnSite) :
+def liftedCokernelCoforkIsColimit (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     IsColimit (liftedCokernelCofork φ c hc hqc) :=
   Cofork.IsColimit.mk _ (fun E => cokernelDesc φ c hc hqc E)
     (fun E => QuasicoherentModule.Hom.ext (Cofork.IsColimit.π_desc (t := forgetCofork φ E) hc))
@@ -516,7 +518,7 @@ theorem hasLimit_of_forget {J : Type w} [Category.{w'} J] (D : J ⥤ Quasicohere
       (modulePullback B S hS (G.comp ≫ G.source))]
     [PreservesLimit (D ⋙ QuasicoherentModule.forget G)
       (modulePullback B S hS (identityArrow G ≫ G.source))]
-    (hqc : (limit (D ⋙ QuasicoherentModule.forget G)).IsQuasicoherentOnSite) : HasLimit D :=
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (limit (D ⋙ QuasicoherentModule.forget G)))) : HasLimit D :=
   ⟨⟨liftedLimitCone D _ (limit.isLimit _) hqc,
     liftedLimitConeIsLimit D _ (limit.isLimit _) hqc⟩⟩
 
@@ -553,7 +555,7 @@ theorem preservesLimit_forget {J : Type w} [Category.{w'} J]
       (modulePullback B S hS (G.comp ≫ G.source))]
     [PreservesLimit (D ⋙ QuasicoherentModule.forget G)
       (modulePullback B S hS (identityArrow G ≫ G.source))]
-    (hqc : c.pt.IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     PreservesLimit D (QuasicoherentModule.forget G) :=
   preservesLimit_of_preserves_limit_cone (liftedLimitConeIsLimit D c hc hqc)
     (IsLimit.ofIsoLimit hc (Cone.ext (Iso.refl _) (fun j => by simp)))
@@ -561,7 +563,7 @@ theorem preservesLimit_forget {J : Type w} [Category.{w'} J]
 /-- The forgetful functor preserves the cokernels it lifts: the underlying cofork of the lifted
 cokernel cofork is the cokernel cofork it was lifted from. -/
 theorem preservesColimit_forget {M N : QuasicoherentModule B S hS G} (φ : M ⟶ N)
-    (hqc : (cokernel (QuasicoherentModule.Hom.hom φ)).IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel (QuasicoherentModule.Hom.hom φ)))) :
     PreservesColimit (parallelPair φ 0) (QuasicoherentModule.forget G) :=
   preservesColimit_of_preserves_colimit_cocone
     (liftedCokernelCoforkIsColimit φ _ (cokernelIsCokernel _) hqc)
@@ -578,7 +580,7 @@ theorem isQuasicoherentOnSite_limit_parallelPair
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS G.objects.obj G.objects.property).O)))]
     {M N : QuasicoherentModule B S hS G} (φ : M ⟶ N) :
-    (limit (parallelPair φ 0 ⋙ QuasicoherentModule.forget G)).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (limit (parallelPair φ 0 ⋙ QuasicoherentModule.forget G))) := by
   have hiso : limit (parallelPair φ 0 ⋙ QuasicoherentModule.forget G) ≅
       kernel (QuasicoherentModule.Hom.hom φ) :=
     HasLimit.isoOfNatIso (diagramIsoParallelPair _)
@@ -682,3 +684,4 @@ end QuasicoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

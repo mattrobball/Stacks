@@ -15,18 +15,19 @@ inputs.
 This is part 4 of 10 of `StacksFrontier.Homology.RelativelyPerfect.Colimit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open Stacks.HomologyColimit
 
 namespace PseudoCoherence
 
-open StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
+open _root_.Stacks.StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
     homCochainBaseChange_bijective homCochainBaseChange_tmul homCochainExtendScalars
     homCochainRestrict homComplexBaseChange linearMap_isBaseChange_of_finiteFree)
 
@@ -473,7 +474,7 @@ private lemma isIso_of_mapDerivedCategory_map
     infer_instance
   have : IsIso (F.map ((DerivedCategory.homologyFunctor C n).map f)) :=
     (NatIso.isIso_map_iff
-      (_root_.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso F n) f).mp hi
+      (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso F n) f).mp hi
   exact isIso_of_reflects_iso ((DerivedCategory.homologyFunctor C n).map f) F
 
 
@@ -691,3 +692,4 @@ lemma isIso_stage_comparison_app_of_flat
 end PseudoCoherence
 
 end
+end Stacks

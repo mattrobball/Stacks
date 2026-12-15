@@ -44,9 +44,10 @@ on `W_T` of its pushforward.
 * [Stacks Project, Tag 01EX](https://stacks.math.columbia.edu/tag/01EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -59,7 +60,7 @@ variable {S W : Scheme.{u}} (q : W ⟶ S)
 of schemes over `S`. It is the morphism underlying the value of
 `Deformation.Artin.SectionsSheaf.baseChangeOver` on `T' → T`. -/
 abbrev baseChangeMap {T T' : Over S} (α : T' ⟶ T) :
-    pullback T'.hom q ⟶ pullback T.hom q :=
+    Limits.pullback T'.hom q ⟶ Limits.pullback T.hom q :=
   ((baseChangeOver q).map α).left
 
 /-- `W_{T'} → W_T` is compatible with the projections to `T'` and `T`. -/
@@ -116,21 +117,21 @@ modules, with scalars restricted to the global functions on `W_T`, is the `n`-th
 `W_T` of its pushforward, naturally in the module. -/
 def baseChangeCohomologyIso (n : ℕ) :
     letI := hα
-    (moduleGlobalSections (pullback T'.hom q)).rightDerived n ⋙
+    (moduleGlobalSections (Limits.pullback T'.hom q)).rightDerived n ⋙
         ModuleCat.restrictScalars (baseChangeMap q α).appTop.hom ≅
       AlgebraicGeometry.Scheme.Modules.pushforward (baseChangeMap q α) ⋙
-        (moduleGlobalSections (pullback T.hom q)).rightDerived n :=
+        (moduleGlobalSections (Limits.pullback T.hom q)).rightDerived n :=
   letI := hα
   Stacks.Cohomology.ClosedImmersion.closedImmersionCohomologyIso (baseChangeMap q α) n
 
 /-- For `i : W_{T'} → W_T` a closed immersion and a fixed sheaf of modules `G` on `W_{T'}`,
 `Hⁿ(W_T, i_* G) ≅ Hⁿ(W_{T'}, G)`. -/
-def baseChangeCohomologyObjIso (G : (pullback T'.hom q).Modules) (n : ℕ) :
+def baseChangeCohomologyObjIso (G : (Limits.pullback T'.hom q).Modules) (n : ℕ) :
     letI := hα
-    ((moduleGlobalSections (pullback T.hom q)).rightDerived n).obj
+    ((moduleGlobalSections (Limits.pullback T.hom q)).rightDerived n).obj
         ((AlgebraicGeometry.Scheme.Modules.pushforward (baseChangeMap q α)).obj G) ≅
       (ModuleCat.restrictScalars (baseChangeMap q α).appTop.hom).obj
-        (((moduleGlobalSections (pullback T'.hom q)).rightDerived n).obj G) :=
+        (((moduleGlobalSections (Limits.pullback T'.hom q)).rightDerived n).obj G) :=
   letI := hα
   Stacks.Cohomology.ClosedImmersion.cohomologyObjIsoPushforward (baseChangeMap q α) G n
 
@@ -139,3 +140,4 @@ end Cohomology
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

@@ -27,7 +27,7 @@ turns it into the Jacobian input `Stacks.WeilCohomology.JacobianParametrization`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -37,10 +37,10 @@ namespace Stacks.WeilCohomology
 geometrically irreducible curve over `K`. -/
 def CohomologyLocusDivisorExistence (K : Type u) [Field K] : Prop :=
   ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [SmoothOfRelativeDimension 1 f] [IsProper f]
-    [GeometricallyIrreducible f] (T : Over (Spec (.of K)))
+    [AlgebraicGeometry.GeometricallyIrreducible f] (T : Over (Spec (.of K)))
     (c : Stacks.Picard.ofScheme (Stacks.RigidifiedPicard.bc f T)),
     Stacks.RigidifiedPicard.HasInvertibleDirectImage f T c →
-      ∃ (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T (genus f))
+      ∃ (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T (AlgebraicGeometry.genus f))
         (n : Stacks.Picard.ofScheme T.left),
         Stacks.RigidifiedPicard.abelClass f Z =
           c + Stacks.Picard.schemePullbackClass (Stacks.RigidifiedPicard.bcProj f T) n
@@ -48,8 +48,8 @@ def CohomologyLocusDivisorExistence (K : Type u) [Field K] : Prop :=
 /-- **The claim in the proof of [Stacks, Tag 0B9X], uniqueness half.** -/
 def CohomologyLocusDivisorUniqueness (K : Type u) [Field K] : Prop :=
   ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [SmoothOfRelativeDimension 1 f] [IsProper f]
-    [GeometricallyIrreducible f] (T : Over (Spec (.of K)))
-    (Z Z' : Stacks.Hilbert.HilbertFamily (Over.mk f) T (genus f)),
+    [AlgebraicGeometry.GeometricallyIrreducible f] (T : Over (Spec (.of K)))
+    (Z Z' : Stacks.Hilbert.HilbertFamily (Over.mk f) T (AlgebraicGeometry.genus f)),
     Stacks.RigidifiedPicard.HasInvertibleDirectImage f T (Stacks.RigidifiedPicard.abelClass f Z) →
       (∃ n : Stacks.Picard.ofScheme T.left,
         Stacks.RigidifiedPicard.abelClass f Z' = Stacks.RigidifiedPicard.abelClass f Z +
@@ -58,26 +58,26 @@ def CohomologyLocusDivisorUniqueness (K : Type u) [Field K] : Prop :=
 /-- **[Stacks, Tag 0B9Y] in the degree-zero/degree-`g` form**, for every proper smooth curve over
 `K`. -/
 def PrescribedCohomologyTranslate (K : Type u) [Field K] : Prop :=
-  ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsProper f] [IsCurve K f] [Smooth f]
+  ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsProper f] [AlgebraicGeometry.IsCurve K f] [Smooth f]
     (L : Type u) [Field L] [Algebra K L]
-    (c : Stacks.Picard.ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap K L)))))
-    (hdimL : topologicalKrullDim ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap K L)))) ≤ 1),
-    invertibleCurveDegreeHom L (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K L))))
+    (c : Stacks.Picard.ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap K L)))))
+    (hdimL : topologicalKrullDim ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap K L)))) ≤ 1),
+    AlgebraicGeometry.invertibleCurveDegreeHom L (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K L))))
       hdimL c = 0 →
     ∀ θ : Stacks.Picard.ofScheme X,
-      invertibleCurveDegreeHom K f (IsCurve.topologicalKrullDim_eq_one (k := K) (f := f)).le θ =
-        genus f →
+      AlgebraicGeometry.invertibleCurveDegreeHom K f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := f)).le θ =
+        AlgebraicGeometry.genus f →
       ∃ c₀ : Stacks.Picard.ofScheme X,
-        invertibleCurveDegreeHom K f (IsCurve.topologicalKrullDim_eq_one (k := K) (f := f)).le
+        AlgebraicGeometry.invertibleCurveDegreeHom K f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := f)).le
           c₀ = 0 ∧
-        Module.finrank L (cohomologyOverField L
+        Module.finrank L (AlgebraicGeometry.cohomologyOverField L
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K L))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap K L)))) c₀ +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap K L)))) θ)).obj 0) = 1 ∧
-        IsZero (cohomologyOverField L
+        IsZero (AlgebraicGeometry.cohomologyOverField L
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K L))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
@@ -90,7 +90,7 @@ field**: over a separably closed field `K`, `PrescribedCohomologyTranslate K` ho
 theorem prescribedCohomologyTranslate_of_isSepClosed (K : Type u) [Field K] [IsSepClosed K] :
     PrescribedCohomologyTranslate K :=
   fun f _ _ _ L _ _ c _ hc θ hθ =>
-    exists_invertibleCurveDegreeHom_eq_zero_finrank_cohomologyOverField_eq_one K L f c hc θ hθ
+    AlgebraicGeometry.exists_invertibleCurveDegreeHom_eq_zero_finrank_cohomologyOverField_eq_one K L f c hc θ hθ
 
 /-- **The Jacobian input of [Stacks, Tag 0FH7] over an algebraically closed field**, from the
 claim of [Stacks, Tag 0B9X] and from [Stacks, Tag 0B9Y]. -/
@@ -105,9 +105,9 @@ theorem hasProjectiveJacobianParametrizations_of (K : Type u) [Field K] [IsAlgCl
   have hdimX : topologicalKrullDim X ≤ 1 := hdim.le
   have hdimF : ∀ s : Spec (.of K), topologicalKrullDim ↥(f.fiber s) ≤ 1 := fun s => by
     rw [Stacks.RigidifiedPicard.topologicalKrullDim_fiber_spec f s]; exact hdimX
-  have : IsIntegral X := Stacks.RigidifiedPicard.isIntegral_of_smooth_geometricallyIrreducible f
-  have : IsVariety K f := ⟨⟩
-  have : IsCurve K f := ⟨hdim⟩
+  have : AlgebraicGeometry.IsIntegral X := Stacks.RigidifiedPicard.isIntegral_of_smooth_geometricallyIrreducible f
+  have : AlgebraicGeometry.IsVariety K f := ⟨⟩
+  have : AlgebraicGeometry.IsCurve K f := ⟨hdim⟩
   have : Subsingleton (Spec (CommRingCat.of K)) := by
     change Subsingleton (PrimeSpectrum K); infer_instance
   have : IrreducibleSpace X := GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
@@ -120,12 +120,12 @@ theorem hasProjectiveJacobianParametrizations_of (K : Type u) [Field K] [IsAlgCl
     (Stacks.Hilbert.exists_representsHilbertFunctorOfRank_of_isProjectiveMorphism
       (Over.mk f) hproj d).some
   have h0 := curveHasOneDimensionalSections K f
-  have := GenusOne.isEffectiveCartierDivisor f h0 s.left hσ
-  set θ : Stacks.Picard.ofScheme X := genus f • Stacks.Divisors.picardClass
+  have := AlgebraicGeometry.GenusOne.isEffectiveCartierDivisor f h0 s.left hσ
+  set θ : Stacks.Picard.ofScheme X := AlgebraicGeometry.genus f • Stacks.Divisors.picardClass
     (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{GenusOne.point s.left}, GenusOne.isClosed_point f s.left hσ⟩ : TopologicalSpace.Closeds X))
-  have hθ : invertibleCurveDegreeHom K f hdimX θ = genus f := by
-    rw [map_nsmul, invertibleCurveDegreeHom_divisorPicardClass_point K f hdimX h0 s.left hσ,
+      (⟨{AlgebraicGeometry.GenusOne.point s.left}, AlgebraicGeometry.GenusOne.isClosed_point f s.left hσ⟩ : TopologicalSpace.Closeds X))
+  have hθ : AlgebraicGeometry.invertibleCurveDegreeHom K f hdimX θ = AlgebraicGeometry.genus f := by
+    rw [map_nsmul, AlgebraicGeometry.invertibleCurveDegreeHom_divisorPicardClass_point K f hdimX h0 s.left hσ,
       nsmul_eq_mul, mul_one]
   obtain ⟨A, ⟨e⟩, hA⟩ := Stacks.RigidifiedPicard.exists_smooth_grp_iso_functorZero f hdimX hdimF
     s.left hσ θ hθ (fun d => (H d).1) (fun d => (H d).2) (fun T c => hex f T c)

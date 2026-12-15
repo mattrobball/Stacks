@@ -40,17 +40,19 @@ point.
 * [Stacks Project, Tag 0D23](https://stacks.math.columbia.edu/tag/0D23)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The part of the scheme of an étale chart `U` of `F` lying over a set `T` of points of `F`:
@@ -148,3 +150,4 @@ theorem nonempty_points_of_nontrivial_globalFunctions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

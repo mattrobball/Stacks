@@ -20,10 +20,11 @@ than its cohomology objects.
   subcategory.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -95,3 +96,4 @@ theorem prop_map_Q_of_terms (F : DerivedCategory C ⥤ DerivedCategory D) [F.Com
 end StacksDraft.ExtremalDegrees
 
 end
+end Stacks

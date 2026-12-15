@@ -54,11 +54,13 @@ the cutoff of the site because the cutoff is a strong limit.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The product of two cardinals at most `2 ^ μ` is at most `2 ^ μ` for `μ` infinite. -/
 private theorem mul_le_two_pow {a b μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (ha : a ≤ 2 ^ μ)
@@ -74,15 +76,15 @@ private theorem mk_sigma_le_two_pow {ι : Type u} (f : ι → Type u) {μ : Card
 
 /-- The morphisms of schemes from the spectrum of a field `L` to a scheme `X` number at most
 `2 ^ μ` when `X` and `L` have size and cardinality at most the infinite cardinal `μ`. -/
-theorem mk_hom_spec_field_le {L : Type u} [Field L] (X : Scheme.{u}) {μ : Cardinal.{u}}
-    (hμ : ℵ₀ ≤ μ) (hX : X.size ≤ μ) (hL : #L ≤ μ) :
-    #(Spec (.of L) ⟶ X) ≤ 2 ^ μ := by
-  rw [Cardinal.mk_congr (Scheme.SpecToEquivOfField L X)]
+theorem mk_hom_spec_field_le {L : Type u} [Field L] (X : AlgebraicGeometry.Scheme.{u}) {μ : Cardinal.{u}}
+    (hμ : ℵ₀ ≤ μ) (hX : (AlgebraicGeometry.Scheme.size X) ≤ μ) (hL : #L ≤ μ) :
+    #(AlgebraicGeometry.Spec (.of L) ⟶ X) ≤ 2 ^ μ := by
+  rw [Cardinal.mk_congr (AlgebraicGeometry.Scheme.SpecToEquivOfField L X)]
   refine mk_sigma_le_two_pow _ hμ
-    (X.mk_le_two_pow_size.trans (power_le_power_left two_ne_zero hX)) fun x => ?_
+    ((AlgebraicGeometry.Scheme.mk_le_two_pow_size X).trans (power_le_power_left two_ne_zero hX)) fun x => ?_
   have hκ : #(X.residueField x) ≤ μ :=
     (mk_le_of_surjective (IsLocalRing.residue_surjective (R := X.presheaf.stalk x))).trans
-      ((X.mk_stalk_le_size x).trans hX)
+      (((AlgebraicGeometry.Scheme.mk_stalk_le_size X x)).trans hX)
   calc #(X.residueField x ⟶ CommRingCat.of L)
       ≤ #(X.residueField x → L) :=
         mk_le_of_injective (f := fun φ => ⇑φ.hom) fun φ ψ h =>
@@ -93,17 +95,17 @@ theorem mk_hom_spec_field_le {L : Type u} [Field L] (X : Scheme.{u}) {μ : Cardi
     _ = 2 ^ μ := power_self_eq hμ
 
 /-- A commutative ring has cardinality at most the size of its spectrum. -/
-theorem mk_le_size_spec (R : Type u) [CommRing R] : #R ≤ (Spec (.of R)).size :=
-  (mk_le_of_injective (f := fun r => (Scheme.ΓSpecIso (.of R)).inv r) fun a b hab => by
-    simpa using congrArg (Scheme.ΓSpecIso (.of R)).hom hab).trans
-    ((Spec (.of R)).mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩)
+theorem mk_le_size_spec (R : Type u) [CommRing R] : #R ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) :=
+  (mk_le_of_injective (f := fun r => (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv r) fun a b hab => by
+    simpa using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom hab).trans
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size (AlgebraicGeometry.Spec (.of R)) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩))
 
 /-- The morphisms from schemes `V i` isomorphic to spectra of fields of cardinality at most the
 infinite cardinal `μ`, indexed by a set of cardinality at most `2 ^ μ`, to a scheme of size at
 most `μ` number at most `2 ^ μ`. -/
-theorem mk_sigma_hom_le {I : Type u} (V : I → Scheme.{u}) (X : Scheme.{u}) {μ : Cardinal.{u}}
-    (hμ : ℵ₀ ≤ μ) (hX : X.size ≤ μ) (hI : #I ≤ 2 ^ μ)
-    (hV : ∀ i, ∃ (L : Type u) (_ : Field L), #L ≤ μ ∧ Nonempty (V i ≅ Spec (.of L))) :
+theorem mk_sigma_hom_le {I : Type u} (V : I → AlgebraicGeometry.Scheme.{u}) (X : AlgebraicGeometry.Scheme.{u}) {μ : Cardinal.{u}}
+    (hμ : ℵ₀ ≤ μ) (hX : (AlgebraicGeometry.Scheme.size X) ≤ μ) (hI : #I ≤ 2 ^ μ)
+    (hV : ∀ i, ∃ (L : Type u) (_ : Field L), #L ≤ μ ∧ Nonempty (V i ≅ AlgebraicGeometry.Spec (.of L))) :
     #(Σ i, V i ⟶ X) ≤ 2 ^ μ := by
   refine mk_sigma_le_two_pow _ hμ hI fun i => ?_
   obtain ⟨L, _, hL, ⟨eL⟩⟩ := hV i
@@ -113,9 +115,9 @@ theorem mk_sigma_hom_le {I : Type u} (V : I → Scheme.{u}) (X : Scheme.{u}) {μ
 /-- A surjective morphism locally of finite type onto a nonempty scheme admits a point
 `Spec L ⟶ P` with values in a field such that the composite to the target is locally of finite
 type. -/
-theorem exists_spec_field_hom_locallyOfFiniteType {P T : Scheme.{u}} (q : P ⟶ T) [Surjective q]
-    [LocallyOfFiniteType q] [Nonempty T] :
-    ∃ (L : Type u) (_ : Field L) (ι : Spec (.of L) ⟶ P), LocallyOfFiniteType (ι ≫ q) := by
+theorem exists_spec_field_hom_locallyOfFiniteType {P T : AlgebraicGeometry.Scheme.{u}} (q : P ⟶ T) [AlgebraicGeometry.Surjective q]
+    [AlgebraicGeometry.LocallyOfFiniteType q] [Nonempty T] :
+    ∃ (L : Type u) (_ : Field L) (ι : AlgebraicGeometry.Spec (.of L) ⟶ P), AlgebraicGeometry.LocallyOfFiniteType (ι ≫ q) := by
   obtain ⟨p, -⟩ := q.surjective (Nonempty.some inferInstance)
   obtain ⟨_, ⟨V, hV, rfl⟩, hpV, -⟩ :=
     P.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ p) isOpen_univ
@@ -123,24 +125,24 @@ theorem exists_spec_field_hom_locallyOfFiniteType {P T : Scheme.{u}} (q : P ⟶ 
   obtain ⟨m, hm⟩ := Ideal.exists_maximal Γ(P, V)
   let : Field (Γ(P, V) ⧸ m) := Ideal.Quotient.field m
   have : _root_.AlgebraicGeometry.IsClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m))) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have : _root_.AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
-  have : LocallyOfFiniteType hV.fromSpec := locallyOfFiniteType_of_isOpenImmersion _
+  have : AlgebraicGeometry.LocallyOfFiniteType hV.fromSpec := AlgebraicGeometry.locallyOfFiniteType_of_isOpenImmersion _
   exact ⟨Γ(P, V) ⧸ m, inferInstance,
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m)) ≫ hV.fromSpec, inferInstance⟩
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m)) ≫ hV.fromSpec, inferInstance⟩
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Restriction of a sheaf on the big fppf site along a surjective flat morphism locally of
 finite presentation is injective. -/
 theorem injective_map_op_of_isSheaf_of_flat {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) {V U : BigFppfOver B S hS}
-    (π : V ⟶ U) (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map π))
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map π))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map π)) :
+    (π : V ⟶ U) (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map π))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map π)) :
     Function.Injective (F.map π.op) := fun _ _ h =>
   (BigFppfOver.isSheafFor_singleton_of_isSheaf_of_flat B S hS F hF π hsurj hflat
     hlfp).isSeparatedFor.ext fun _ _ ⟨⟩ => h
@@ -151,20 +153,20 @@ one of the models isomorphic to the spectrum of a field, to the image of a morph
 atlas. -/
 theorem exists_map_siteMapOver_eq_app {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     {U₀ : BigFppfOver B S hS} {f : uliftYoneda.{w}.obj U₀ ⟶ Y}
-    (hfs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hfs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f)
-    (hfe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hfe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f)
     {U : BigFppfOver B S hS} [Nonempty ((BigFppfOver.toScheme B S hS).obj U)] {I : Type u}
     (V : I → AffineFiniteTypeOver ((BigFppfOver.toScheme B S hS).obj U))
     (hV : ∀ W : AffineFiniteTypeOver ((BigFppfOver.toScheme B S hS).obj U),
       ∃ i, ∃ e : (V i).obj ≅ W.obj, e.hom ≫ W.hom = (V i).hom)
     (hcont : ∀ i, B.Contains (V i).obj) {μ : Cardinal.{u}}
-    (hμ : ((BigFppfOver.toScheme B S hS).obj U).size ≤ μ) (y : Y.obj (op U)) :
+    (hμ : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤ μ) (y : Y.obj (op U)) :
     ∃ (i : I) (h : (V i).obj ⟶ (BigFppfOver.toScheme B S hS).obj U₀)
       (hh : h ≫ B.inclusion.map U₀.hom = B.inclusion.map
         (BigFppfOver.siteObjectOver B S hS U (hcont i) (V i).hom).hom),
-      (∃ (L : Type u) (_ : Field L), #L ≤ μ ∧ Nonempty ((V i).obj ≅ Spec (.of L))) ∧
+      (∃ (L : Type u) (_ : Field L), #L ≤ μ ∧ Nonempty ((V i).obj ≅ AlgebraicGeometry.Spec (.of L))) ∧
       Y.map (BigFppfOver.siteMapOver B S hS U (hcont i) (V i).hom).op y =
         f.app _ (ULift.up (homOfSchemeHom B S hS
           (T := BigFppfOver.siteObjectOver B S hS U (hcont i) (V i).hom) (T' := U₀) h hh)) := by
@@ -176,8 +178,8 @@ theorem exists_map_siteMapOver_eq_app {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (
   have hsq : uliftYoneda.{w}.map fst ≫ f = uliftYoneda.{w}.map snd ≫ g := by
     rw [rep.map_fst']
     exact rep.w g
-  have : Surjective ((BigFppfOver.toScheme B S hS).map snd) := hfs.property_snd g
-  have : Etale ((BigFppfOver.toScheme B S hS).map snd) := hfe.property_snd g
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) := hfs.property_snd g
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) := hfe.property_snd g
   have hres : Y.map snd.op y = f.app _ (ULift.up fst) := by
     have h1 := uliftYonedaEquiv_naturality g snd.op
     rw [Equiv.apply_symm_apply] at h1
@@ -187,7 +189,7 @@ theorem exists_map_siteMapOver_eq_app {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (
   obtain ⟨L, _, ιW, _⟩ :=
     exists_spec_field_hom_locallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd)
   let W : AffineFiniteTypeOver ((BigFppfOver.toScheme B S hS).obj U) :=
-    ⟨Spec (.of L), ιW ≫ (BigFppfOver.toScheme B S hS).map snd, inferInstance, inferInstance⟩
+    ⟨AlgebraicGeometry.Spec (.of L), ιW ≫ (BigFppfOver.toScheme B S hS).map snd, inferInstance, inferInstance⟩
   obtain ⟨i, e, he⟩ := hV W
   have := quasiCompact_of_subsingleton W.hom
   have hL : #L ≤ μ :=
@@ -230,26 +232,26 @@ field locally of finite type over `S` have cardinality at most `2 ^ μ`. -/
 theorem mk_obj_le_two_pow_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {U₀ : BigFppfOver B S hS}
     {f : uliftYoneda.{w}.obj U₀ ⟶ Y}
-    (hfs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hfs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f)
-    (hfe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hfe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f)
-    {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (hSμ : S.size ≤ μ)
-    (hU₀ : ((BigFppfOver.toScheme B S hS).obj U₀).size ≤ μ) (U : BigFppfOver B S hS)
-    (K : Type u) [Field K] (eK : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of K))
-    [LocallyOfFiniteType (B.inclusion.map U.hom)] :
+    {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (hSμ : (AlgebraicGeometry.Scheme.size S) ≤ μ)
+    (hU₀ : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) ≤ μ) (U : BigFppfOver B S hS)
+    (K : Type u) [Field K] (eK : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom)] :
     #(Y.obj (op U)) ≤ Cardinal.lift.{w} (2 ^ μ) := by
   set X₀ := (BigFppfOver.toScheme B S hS).obj U₀
   set T := (BigFppfOver.toScheme B S hS).obj U
-  have : IsAffine T := IsAffine.of_isIso eK.hom
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.IsAffine.of_isIso eK.hom
   have : Subsingleton T :=
-    ⟨fun a b => (Scheme.homeoOfIso eK).injective (Subsingleton.elim _ _)⟩
+    ⟨fun a b => (AlgebraicGeometry.Scheme.homeoOfIso eK).injective (Subsingleton.elim _ _)⟩
   have : Nonempty T := ⟨eK.inv (Nonempty.some inferInstance)⟩
-  have : IsIntegral T := isIntegral_of_isOpenImmersion eK.hom
-  have : IsLocallyNoetherian T := isLocallyNoetherian_of_isOpenImmersion eK.hom
-  have : QuasiCompact (B.inclusion.map U.hom) :=
+  have : AlgebraicGeometry.IsIntegral T := AlgebraicGeometry.isIntegral_of_isOpenImmersion eK.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian T := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion eK.hom
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map U.hom) :=
     quasiCompact_of_subsingleton (X := T) (B.inclusion.map U.hom)
-  have hTS : T.size ≤ μ :=
+  have hTS : (AlgebraicGeometry.Scheme.size T) ≤ μ :=
     (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact (B.inclusion.map U.hom)).trans hSμ
   obtain ⟨I, V, hI, hV⟩ := exists_index_affineFiniteTypeOver T
   have hcont : ∀ i, B.Contains (V i).obj := fun i =>
@@ -257,7 +259,7 @@ theorem mk_obj_le_two_pow_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max
   let π : ∀ i, BigFppfOver.siteObjectOver B S hS U (hcont i) (V i).hom ⟶ U := fun i =>
     BigFppfOver.siteMapOver B S hS U (hcont i) (V i).hom
   let good : I → Prop := fun i =>
-    ∃ (L : Type u) (_ : Field L), #L ≤ μ ∧ Nonempty ((V i).obj ≅ Spec (.of L))
+    ∃ (L : Type u) (_ : Field L), #L ≤ μ ∧ Nonempty ((V i).obj ≅ AlgebraicGeometry.Spec (.of L))
   choose ι hom hhom hgood hres using exists_map_siteMapOver_eq_app hfs hfe V hV hcont hTS
   let ψ : Y.obj (op U) → ULift.{w} (Σ i : {i // good i}, ((V i.val).obj ⟶ X₀)) :=
     fun y => ULift.up ⟨⟨ι y, hgood y⟩, hom y⟩
@@ -277,12 +279,12 @@ theorem mk_obj_le_two_pow_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max
       ⟨(eL.inv (Nonempty.some inferInstance) : (V (ι y)).obj)⟩
     exact injective_map_op_of_isSheaf_of_flat hY (π (ι y))
       ⟨fun _ => ⟨Nonempty.some inferInstance, Subsingleton.elim _ _⟩⟩ inferInstance
-      (LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr (V (ι y)).locallyOfFiniteType)
+      (AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr (V (ι y)).locallyOfFiniteType)
       (e₁.trans e₂.symm : Y.map (π (ι y)).op y = Y.map (π (ι y)).op y')
   have hIμ : #I ≤ 2 ^ μ :=
     hI.trans (mul_le_two_pow hμ (hμ.trans (cantor μ).le)
       (power_le_power_left two_ne_zero (max_le hμ
-        ((T.mk_sections_le_size ⟨⊤, isAffineOpen_top T⟩).trans hTS))))
+        (((AlgebraicGeometry.Scheme.mk_sections_le_size T ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩)).trans hTS))))
   calc #(Y.obj (op U)) ≤ #(ULift.{w} (Σ i : {i // good i}, ((V i.val).obj ⟶ X₀))) :=
         mk_le_of_injective hinj
     _ = Cardinal.lift.{w} #(Σ i : {i // good i}, ((V i.val).obj ⟶ X₀)) := mk_uLift _
@@ -296,26 +298,26 @@ the cardinalities of the values of `Y` on all objects of the site whose underlyi
 spectrum of a field locally of finite type over `S`. -/
 theorem exists_cardinal_bound_fieldPoints {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hY : IsAlgebraicSpaceULift.{w} B S hS Y) :
-    ∃ ν : Cardinal.{u}, S.size ≤ ν ∧ ν < B.cutoff ∧
+    ∃ ν : Cardinal.{u}, (AlgebraicGeometry.Scheme.size S) ≤ ν ∧ ν < B.cutoff ∧
       ∀ (U : BigFppfOver B S hS) (K : Type u) [Field K],
-        Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of K)) →
-        LocallyOfFiniteType (B.inclusion.map U.hom) →
+        Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of K)) →
+        AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) →
         #(Y.obj (op U)) ≤ Cardinal.lift.{w} ν := by
   obtain ⟨U₀, f, hfs, hfe⟩ := hY.exists_atlas
-  set μ : Cardinal.{u} := max S.size ((BigFppfOver.toScheme B S hS).obj U₀).size
+  set μ : Cardinal.{u} := max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))
   refine ⟨2 ^ μ, (le_max_left _ _).trans (cantor μ).le,
     B.cutoff_isStrongPrelimit (max_lt hS U₀.left.property), fun U K _ ⟨eK⟩ _ => ?_⟩
-  exact mk_obj_le_two_pow_of_atlas hY.isSheaf hfs hfe (S.aleph0_le_size.trans (le_max_left _ _))
+  exact mk_obj_le_two_pow_of_atlas hY.isSheaf hfs hfe ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (le_max_left _ _))
     (le_max_left _ _) (le_max_right _ _) U K eK
 
 /-- An object of the big fppf site over `S` whose size is at least a given cardinal `ν` with
 `size S ≤ ν < cutoff`, as soon as no object over `S` has an underlying scheme with a point when
 `S` is empty. Used to turn a cardinal bound into the bound by the size of an object that axiom
 `[-1]` asks for. -/
-theorem exists_le_size_of_le_of_lt (ν : Cardinal.{u}) (hSν : S.size ≤ ν) (hν : ν < B.cutoff) :
+theorem exists_le_size_of_le_of_lt (ν : Cardinal.{u}) (hSν : (AlgebraicGeometry.Scheme.size S) ≤ ν) (hν : ν < B.cutoff) :
     ∃ T₀ : BigFppfOver B S hS, ∀ U : BigFppfOver B S hS,
       Nonempty ((BigFppfOver.toScheme B S hS).obj U) →
-        ν ≤ ((BigFppfOver.toScheme B S hS).obj T₀).size := by
+        ν ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) := by
   by_cases hne : Nonempty S
   · obtain ⟨T₀, hT₀⟩ := BigFppfOver.exists_size_ge B S hS hne ν hSν hν
     exact ⟨T₀, fun _ _ => hT₀⟩
@@ -328,9 +330,9 @@ scheme is the spectrum of a field and is locally of finite type over `S`. -/
 theorem exists_sizeBound_fieldPoints {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hY : IsAlgebraicSpaceULift.{w} B S hS Y) :
     ∃ T₀ : BigFppfOver B S hS, ∀ (U : BigFppfOver B S hS) (K : Type u) [Field K],
-      Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of K)) →
-      LocallyOfFiniteType (B.inclusion.map U.hom) →
-      #(Y.obj (op U)) ≤ Cardinal.lift.{w} ((BigFppfOver.toScheme B S hS).obj T₀).size := by
+      Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of K)) →
+      AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) →
+      #(Y.obj (op U)) ≤ Cardinal.lift.{w} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) := by
   obtain ⟨ν, hSν, hν, hb⟩ := exists_cardinal_bound_fieldPoints hY
   obtain ⟨T₀, hT₀⟩ := exists_le_size_of_le_of_lt (hS := hS) ν hSν hν
   exact ⟨T₀, fun U K _ ⟨e⟩ hlft => (hb U K ⟨e⟩ hlft).trans
@@ -339,3 +341,4 @@ theorem exists_sizeBound_fieldPoints {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (m
 end Space
 
 end AlgebraicGeometry
+end Stacks

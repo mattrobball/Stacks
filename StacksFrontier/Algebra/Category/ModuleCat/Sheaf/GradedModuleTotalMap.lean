@@ -35,13 +35,15 @@ of every homogeneous piece.
 * [Stacks Project, Tag 0FQZ](https://stacks.math.columbia.edu/tag/0FQZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v u
 
 namespace SheafOfModules.GradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   {A : GradedAlgebra.{w, w} R}
@@ -182,3 +184,4 @@ theorem totalLinearMap_apply (U : Cᵒᵖ) (t : M.toPresheafGradedModule.Total U
 end SheafOfModules.GradedModule
 
 end
+end Stacks

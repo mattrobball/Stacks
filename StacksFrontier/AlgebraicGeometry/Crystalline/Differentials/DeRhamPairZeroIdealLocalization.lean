@@ -27,6 +27,7 @@ Kähler differentials, exterior powers and tensor products of localizations are 
 * `Crystalline.DeRhamPair.isLocalizedModule_tensorMap` — the map of de Rham terms is.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -36,7 +37,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -210,3 +211,5 @@ theorem isLocalizedModule_tensorMap {M N : Type u} [AddCommGroup M] [Module (B :
 end Localization
 
 end Crystalline.DeRhamPair
+end
+end Stacks

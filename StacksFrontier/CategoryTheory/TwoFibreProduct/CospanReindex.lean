@@ -65,11 +65,13 @@ Reindexing the second leg of the cospan is reindexing the first, conjugated by
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -88,7 +90,7 @@ private theorem whiskerLeft_inv_whiskerRight_associator {W V : A} (u : W ⟶ V) 
     {p : W ⟶ X} (η : p ⟶ u ≫ v) (θ : f ≅ f') :
     p ◁ θ.inv ≫ η ▷ f ≫ (α_ u v f).hom
       = η ▷ f' ≫ (α_ u v f').hom ≫ u ◁ v ◁ θ.inv := by
-  rw [whisker_exchange_assoc, associator_naturality_right]
+  rw [Bicategory.whisker_exchange_assoc, Bicategory.associator_naturality_right]
 
 /-- **The Stacks 003O compatibility square is insensitive to reindexing a cospan leg.**
 Data consisting of a 1-morphism `u` of apexes and two comparison 2-cells `aFst`, `aSnd`
@@ -108,13 +110,13 @@ theorem reindexFst_compat_iff {W V : A} (θ : f ≅ f') (u : W ⟶ V)
         (aFst ▷ f') ≫ (α_ u sfst f').hom ≫ (u ◁ (sfst ◁ θ.inv ≫ siso))) := by
   have hR : tfst ◁ θ.inv ≫ (aFst ▷ f) ≫ (α_ u sfst f).hom ≫ (u ◁ siso)
       = (aFst ▷ f') ≫ (α_ u sfst f').hom ≫ (u ◁ (sfst ◁ θ.inv ≫ siso)) := by
-    rw [whiskerLeft_comp, reassoc_of% whiskerLeft_inv_whiskerRight_associator u sfst aFst θ]
+    rw [Bicategory.whiskerLeft_comp, reassoc_of% whiskerLeft_inv_whiskerRight_associator u sfst aFst θ]
   rw [Category.assoc, ← hR]
   constructor
   · intro h
-    rw [← h, whiskerLeft_inv_hom_assoc]
+    rw [← h, Bicategory.whiskerLeft_inv_hom_assoc]
   · intro h
-    rw [h, whiskerLeft_hom_inv_assoc]
+    rw [h, Bicategory.whiskerLeft_hom_inv_assoc]
 
 /-- **Reindexing a 2-commutative square along a 2-isomorphism of the first cospan leg.**
 Given a square `P` over the cospan `(f, g)` and an invertible 2-morphism `θ : f ≅ f'`, the same
@@ -124,7 +126,7 @@ def TwoCommSq.reindexFst (P : TwoCommSq f g) (θ : f ≅ f') : TwoCommSq f' g wh
   pt := P.pt
   fst := P.fst
   snd := P.snd
-  iso := (whiskerLeftIso P.fst θ).symm ≪≫ P.iso
+  iso := (Bicategory.whiskerLeftIso P.fst θ).symm ≪≫ P.iso
 
 /-- The apex of `P.reindexFst θ` is the apex of `P`. -/
 @[simp]
@@ -282,3 +284,4 @@ end ReindexSnd
 end CategoryTheory.Bicategory
 
 end
+end Stacks

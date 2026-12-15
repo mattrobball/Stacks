@@ -27,6 +27,7 @@ exact at `⋀ⁿ⁺¹ M` for every `n`
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Koszul
@@ -52,6 +53,7 @@ theorem exists_d_eq_of_isZero_homology {r : ℕ} (f : Fin r → R) (n : ℕ)
 end Koszul
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M]
 
@@ -82,19 +84,20 @@ theorem exists_contraction_eq_of_isKoszulRegular {r : ℕ} (ψ : M →ₗ[R] R)
       rw [Module.Basis.equivFun_self]
       simp [Pi.single_apply, eq_comm]
     rw [he, Koszul.seqDual_single]
-  have hnat : ∀ m : ℕ, map m g.toLinearMap ∘ₗ contraction ψ m =
-      contraction (Koszul.seqDual f) m ∘ₗ map (m + 1) g.toLinearMap := fun m ↦ by
+  have hnat : ∀ m : ℕ, exteriorPower.map m g.toLinearMap ∘ₗ contraction ψ m =
+      contraction (Koszul.seqDual f) m ∘ₗ exteriorPower.map (m + 1) g.toLinearMap := fun m ↦ by
     rw [hψ]
     exact map_comp_contraction _ _ m
-  have hz' : Koszul.d (Koszul.seqDual f) n (map (n + 1) g.toLinearMap z) = 0 := by
+  have hz' : Koszul.d (Koszul.seqDual f) n (exteriorPower.map (n + 1) g.toLinearMap z) = 0 := by
     rw [← contraction_eq_koszulD, ← LinearMap.comp_apply, ← hnat, LinearMap.comp_apply, hz,
       map_zero]
   obtain ⟨w', hw'⟩ := Koszul.exists_d_eq_of_isZero_homology f n (hreg (n + 1) (by omega)) _ hz'
-  refine ⟨map (n + 2) g.symm.toLinearMap w', ?_⟩
-  refine map_injective (n := n + 1) g.symm.toLinearMap (LinearMap.ext g.symm_apply_apply) ?_
-  rwa [← LinearMap.comp_apply (map (n + 1) g.toLinearMap), hnat, LinearMap.comp_apply,
-    ← LinearMap.comp_apply (map (n + 2) g.toLinearMap), ← map_comp,
+  refine ⟨exteriorPower.map (n + 2) g.symm.toLinearMap w', ?_⟩
+  refine exteriorPower.map_injective (n := n + 1) g.symm.toLinearMap (LinearMap.ext g.symm_apply_apply) ?_
+  rwa [← LinearMap.comp_apply (exteriorPower.map (n + 1) g.toLinearMap), hnat, LinearMap.comp_apply,
+    ← LinearMap.comp_apply (exteriorPower.map (n + 2) g.toLinearMap), ← exteriorPower.map_comp,
     show g.toLinearMap ∘ₗ g.symm.toLinearMap = LinearMap.id from
-      LinearMap.ext g.apply_symm_apply, map_id, LinearMap.id_apply, contraction_eq_koszulD]
+      LinearMap.ext g.apply_symm_apply, exteriorPower.map_id, LinearMap.id_apply, contraction_eq_koszulD]
 
 end exteriorPower
+end Stacks

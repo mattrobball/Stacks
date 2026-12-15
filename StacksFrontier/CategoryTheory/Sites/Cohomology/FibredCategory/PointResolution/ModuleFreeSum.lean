@@ -83,7 +83,7 @@ theorem isZero_homology_mooreComplex_of_constFibre_isZero (n : ℕ)
 by `K`. -/
 theorem isZero_homology_mooreComplex_of_constFibre
     (hφ : ∀ k, ∃ f : constFibre φ k ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1},
-      SimplicialObject.homotopyEquivalences (Type v) f) (n : ℕ) (hn : 0 < n) :
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f) (n : ℕ) (hn : 0 < n) :
     IsZero (((alternatingFaceMapComplex AddCommGrpCat.{v}).obj (S ⋙ T)).homology n) :=
   isZero_homology_mooreComplex_of_constFibre_isZero φ T n fun k =>
     IsZero.of_iso (ChainComplex.alternatingConst_exactAt (T.obj PUnit.{v + 1}) n
@@ -97,7 +97,7 @@ namespace PresheafOfModules
 universe u u₁ v₁
 
 /-- The restriction map of a free presheaf of modules sends `r · [g]` to `r|_Y · [g|_Y]`. -/
-lemma freeObj_map_single {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
+lemma _root_.Stacks.PresheafOfModules.freeObj_map_single {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
     (F : Cᵒᵖ ⥤ Type u) {X Y : Cᵒᵖ} (f : X ⟶ Y) (g : F.obj X) (r : R.obj X) :
     ((PresheafOfModules.freeObj (R := R) F).map f) (Finsupp.single g r) =
       Finsupp.single (F.map f g) (R.map f r) := by
@@ -269,7 +269,7 @@ attribute [local instance]
 variable (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
   ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-    SimplicialObject.homotopyEquivalences (Type vC) f)
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 include hres in
 /-- **The simplicial abelian group `n ↦ O(V)[Hom(A_{n,V}, x)]` has no positive homology**: its

@@ -95,19 +95,21 @@ the source states it for a finite locally free `Z ⟶ U`, which is stronger.
 * [Stacks Project, Tag 05XR](https://stacks.math.columbia.edu/tag/05XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The comparison of a product in the site with a product of representables -/
 
 section ProdComparison
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
 
 /-- The comparison of the Yoneda image of a product of the site with the product of the Yoneda
 images is natural in the first factor. -/
@@ -136,7 +138,7 @@ private theorem isFinite_toScheme_map_prod_fst [HasBinaryProducts (BigFppfOver B
     _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B U hU).map (prod.fst : T ⨯ Z ⟶ T)) := by
   have hPbc : MorphismProperty.IsStableUnderBaseChange
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) := inferInstance
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
   have hcomm : yoneda.map (prod.fst : T ⨯ Z ⟶ T) =
       (PreservesLimitPair.iso yoneda T Z).hom ≫ prod.fst := by
     rw [← PreservesLimitPair.iso_inv_fst yoneda T Z, ← Category.assoc, Iso.hom_inv_id,
@@ -147,7 +149,7 @@ private theorem isFinite_toScheme_map_prod_fst [HasBinaryProducts (BigFppfOver B
       (isFinite_prod_fst T Z hZfin)).2
   have hpre := MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B U hU))) (PreservesLimitPair.iso yoneda T Z).hom prod.fst hpres
   rw [← hcomm] at hpre
   exact (presheaf_yoneda_map_iff B U hU hPbc (prod.fst : T ⨯ Z ⟶ T)).1 hpre
@@ -158,7 +160,7 @@ end ProdComparison
 
 section SeparatedChart
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
   {Z V : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
   {w : W ⟶ yoneda.obj Z} {v : yoneda.obj V ⟶ yoneda.obj Z} {p : yoneda.obj V ⟶ W}
 
@@ -181,7 +183,7 @@ private theorem exists_etale_surjective_cover_lift (hW : IsAlgebraicSpace B U hU
   have hfin : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B U hU).map (prod.fst : T ⨯ Z ⟶ T)) :=
     isFinite_toScheme_map_prod_fst T Z hZfin
-  have hW' : IsAlgebraicSpace B U hU (pullback σ.val p) :=
+  have hW' : IsAlgebraicSpace B U hU (Limits.pullback σ.val p) :=
     isAlgebraicSpace_pullback B U hU σ.val p (isAlgebraicSpace_yoneda_prod_yoneda T Z)
       (isAlgebraicSpace_yoneda B U hU V) hW
   have hw'et : IsEtale B U hU
@@ -196,9 +198,9 @@ private theorem exists_etale_surjective_cover_lift (hW : IsAlgebraicSpace B U hU
       (pointsMap_surjective_of_isIso B U hU _)
   obtain ⟨T', τ, hτs, hτe, s₀, hs₀⟩ :=
     Space.exists_surjective_etale_section_of_isFinite B U hU (prod.fst : T ⨯ Z ⟶ T)
-      (pullback σ.val p) (pullback.fst σ.val p ≫ (PreservesLimitPair.iso yoneda T Z).inv) hW'
+      (Limits.pullback σ.val p) (pullback.fst σ.val p ≫ (PreservesLimitPair.iso yoneda T Z).inv) hW'
       hw'surj hw'et
-  obtain ⟨c, hcsnd⟩ : ∃ c : T' ⨯ Z ⟶ pullback τ (prod.fst : T ⨯ Z ⟶ T),
+  obtain ⟨c, hcsnd⟩ : ∃ c : T' ⨯ Z ⟶ Limits.pullback τ (prod.fst : T ⨯ Z ⟶ T),
       c ≫ pullback.snd τ (prod.fst : T ⨯ Z ⟶ T) = prod.map τ (𝟙 Z) :=
     ⟨pullback.lift (prod.fst : T' ⨯ Z ⟶ T') (prod.map τ (𝟙 Z))
       (prod.map_fst τ (𝟙 Z)).symm, pullback.lift_snd _ _ _⟩
@@ -233,7 +235,7 @@ kernel pair `AlgebraicGeometry.Space.isPullback_sectionSpaceMap_self` along the 
 projection is étale and surjective. -/
 private theorem isEtale_and_isSurjective_of_isPullback_of_factors
     (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom))
     {T : BigFppfOver B U hU} {A : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
@@ -245,7 +247,7 @@ private theorem isEtale_and_isSurjective_of_isPullback_of_factors
   have hX : IsAlgebraicSpace B U hU (sectionSpace B U hU Z (yoneda.obj V) v) :=
     isAlgebraicSpace_sectionSpace_chart hV hv hZfin
   have hK : IsAlgebraicSpace B U hU
-      (sectionSpace B U hU Z (pullback p p) (pullback.snd p p ≫ v)) :=
+      (sectionSpace B U hU Z (Limits.pullback p p) (pullback.snd p p ≫ v)) :=
     isAlgebraicSpace_sectionSpace_pullback_chart hW hV hp hpe hw hZfin
   have hsq := IsPullback.of_right' sq (isPullback_sectionSpaceMap_self hp)
   have hb : b = hsq.isoPullback.hom ≫
@@ -293,7 +295,7 @@ cover the fibre is a base change of a projection of the kernel pair, hence étal
 cancellation on points. -/
 theorem isEtale_and_isSurjective_of_isPullback_sectionSpaceMap
     (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hps : IsSurjective B U hU p)
     (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom))
@@ -309,11 +311,11 @@ theorem isEtale_and_isSurjective_of_isPullback_sectionSpaceMap
   obtain ⟨T', τ, hτs, hτe, s, hs⟩ :=
     exists_etale_surjective_cover_lift hW hp hpe hps hZfin σ
   have hψe : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B U hU)).presheaf (yoneda.map τ) :=
     (presheaf_yoneda_map_etale_iff B U hU τ).2 hτe
   have hψs : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B U hU)).presheaf (yoneda.map τ) :=
     (presheaf_yoneda_map_iff B U hU
       (P := @_root_.AlgebraicGeometry.Surjective.{u}) inferInstance τ).2 hτs
@@ -329,7 +331,7 @@ theorem isEtale_and_isSurjective_of_isPullback_sectionSpaceMap
     rw [pullback.condition]
     exact isSurjective_comp B U hU hbs (isSurjective_yoneda_map B U hU τ hτs)
   have h2 : Function.Surjective (pointsMap B U hU A b ∘
-      pointsMap B U hU (pullback b (yoneda.map τ)) (pullback.fst b (yoneda.map τ))) := by
+      pointsMap B U hU (Limits.pullback b (yoneda.map τ)) (pullback.fst b (yoneda.map τ))) := by
     rw [← pointsMap_comp]
     exact h1
   exact h2.of_comp
@@ -340,7 +342,7 @@ theorem isEtale_and_isSurjective_of_isPullback_sectionSpaceMap
 surjective.** Every represented base change of it is surjective, which is surjectivity by
 Stacks 03MF. -/
 theorem isSurjective_sectionSpaceMap_of_chart (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hps : IsSurjective B U hU p)
     (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
@@ -356,7 +358,7 @@ the chart is a surjective étale chart of it by
 `AlgebraicGeometry.Space.isEtale_and_isSurjective_of_isPullback_sectionSpaceMap`, so Stacks 03Y3
 conditions (1), (2) and (3) apply. Along an étale chart no clause of Stacks 04S6 is needed. -/
 theorem isAlgebraicSpace_sectionSpace_of_chart (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hps : IsSurjective B U hU p)
     (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
@@ -381,7 +383,7 @@ is an algebraic space by
 `AlgebraicGeometry.Space.isAlgebraicSpace_sectionSpace_of_chart` — is étale, so Stacks 03FS
 condition (3) applies. -/
 theorem isEtale_sectionSpaceMap_of_chart (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hps : IsSurjective B U hU p)
     (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
@@ -398,7 +400,7 @@ surjective étale chart of the space of sections of `w`, and its structure morph
 because the space of sections of the chart is étale over `U`; Stacks 03FS condition (2) then
 applies. -/
 theorem isEtale_sectionSpace_of_chart (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hps : IsSurjective B U hU p)
     (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
@@ -423,17 +425,17 @@ end SeparatedChart
 
 section General
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
   {Z : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} {w : W ⟶ yoneda.obj Z}
 
 /-- A separated surjective étale chart of an algebraic space, in the form used for the
 comparison of the spaces of sections. -/
 private theorem exists_separated_etale_surjective_chart (hW : IsAlgebraicSpace B U hU W) :
     ∃ (V : BigFppfOver B U hU) (p : yoneda.obj V ⟶ W),
-      Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V) ∧ IsEtale B U hU p ∧
+      AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V) ∧ IsEtale B U hU p ∧
         IsSurjective B U hU p := by
   obtain ⟨V, p, hVsep, hps, hpe⟩ :=
-    _root_.AlgebraicGeometry.IsAlgebraicSpace.exists_etale_surjective_isSeparated_cover
+    AlgebraicGeometry.IsAlgebraicSpace.exists_etale_surjective_isSeparated_cover
       B U hU W hW
   exact ⟨V, p, hVsep, (isEtale_iff_presheaf_of_yoneda B U hU p).2 hpe,
     isSurjective_of_presheafSurjective B U hU p hps⟩
@@ -470,3 +472,4 @@ end General
 end AlgebraicGeometry.Space
 
 end
+end Stacks

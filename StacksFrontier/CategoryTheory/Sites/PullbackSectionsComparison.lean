@@ -64,6 +64,7 @@ determines it and the only property used downstream.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ w
@@ -448,3 +449,4 @@ public lemma sheafPullbackSectionsIso_restriction
 end SectionsComparison
 
 end CategoryTheory
+end Stacks

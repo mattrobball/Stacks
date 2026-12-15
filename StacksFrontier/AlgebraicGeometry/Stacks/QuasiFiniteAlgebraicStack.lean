@@ -34,15 +34,17 @@ unambiguous one.
 * [Stacks Project, Tag 0G2M](https://stacks.math.columbia.edu/tag/0G2M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` *is quasi-finite*
 when it is locally quasi-finite (**Stacks 06PU**) and quasi-compact (**Stacks 050U**). -/
@@ -53,3 +55,4 @@ abbrev IsQuasiFinite {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

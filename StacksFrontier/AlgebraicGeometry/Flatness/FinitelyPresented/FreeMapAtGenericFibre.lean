@@ -52,7 +52,8 @@ step that is not a formal consequence of the local-base Stacks Tag 05I3
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -143,3 +144,4 @@ public theorem Module.exists_freeMap_bijective_residueField {R S N : Type u} [Co
   have hp := Ideal.isPrime_map_of_flat_of_isGeometricallyIntegral r hgeom
   obtain ⟨n, a, ha⟩ := Module.freeMapAtResidueField S (r.map (algebraMap R S)) N
   exact ⟨n, a, hp, ha⟩
+end Stacks

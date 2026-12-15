@@ -36,27 +36,29 @@ turns surjectivity on objects into surjectivity on points.
 * [Stacks Project, Tag 0CPR](https://stacks.math.columbia.edu/tag/0CPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- If a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` makes `𝒳` a gerbe over `𝒴`, then
 its relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_𝒴 𝒳` is surjective. -/
 theorem isSurjective_relativeDiagonal_of_isGerbeOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : IsGerbeOver B S hS f) :
     Stack.IsSurjective B S hS (Stack.relativeDiagonalAlgebraicStacks B S hS f) := by
   have hlift : ∀ {m n : 𝒳.val.val.obj} {R T : BigFppfOver B S hS} (k : R ⟶ T) (φ : m ⟶ n),
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p).IsHomLift k φ →
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p).IsHomLift k φ →
       𝒳.val.val.p.IsHomLift k φ := by
     intro m n R T k φ h
     exact (BasedFunctor.isHomLift_iff f.hom.hom k φ).1
-      ((Functor.isHomLift_comp_iff _ _ k φ).1 h)
+      ((CategoryTheory.Functor.isHomLift_comp_iff _ _ k φ).1 h)
   refine Stack.pointsMap_surjective_of_isSurjectiveOnObjects B S hS _ ?_
   intro U hU P hP
   subst hP
@@ -81,3 +83,4 @@ theorem isSurjective_relativeDiagonal_of_isGerbeOver
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

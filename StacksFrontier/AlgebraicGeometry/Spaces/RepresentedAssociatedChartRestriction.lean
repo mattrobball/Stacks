@@ -41,18 +41,20 @@ the morphism of schemes `C₀ ⟶ Z₀` underlying the chart.
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `𝒢ᵃ`: the associated module of an `𝒪_{Z₀}`-module, read on the small étale site of the
 algebraic space `yoneda.obj Z`. -/
@@ -60,15 +62,15 @@ abbrev representedModuleOf (Z : BigFppfOver B S hS)
     (G : ((BigFppfOver.toScheme B S hS).obj Z).Modules) :
     SheafOfModules.{u} (representedStructureRingSheaf B S hS Z) :=
   (representedSmallEtaleModuleEquivalence B S hS Z).functor.obj
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj Z) Z.left.property).obj G)
 
 /-- The associated module of a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_representedModuleOf (Z : BigFppfOver B S hS)
     (G : ((BigFppfOver.toScheme B S hS).obj Z).Modules) (hG : G.IsQuasicoherent) :
-    (representedModuleOf B S hS Z G).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (representedModuleOf B S hS Z G)) :=
   (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS Z _).2
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent
+    (AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj Z) Z.left.property G hG)
 
 /-- **The restriction of `𝒢ᵃ` to the identity chart is `𝒢`**, for a quasi-coherent
@@ -78,7 +80,7 @@ def restrictToChartSchemeRepresentedModuleOfIso (Z : BigFppfOver B S hS)
     restrictToChartScheme B S hS (yoneda.obj Z) (isAlgebraicSpace_yoneda B S hS Z)
         (representedModuleOf B S hS Z G) (idEtaleChart B S hS Z) ≅ G :=
   restrictToChartSchemeIdEtaleChartIso B S hS Z _ ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj Z) Z.left.property).mapIso
         ((representedSmallEtaleModuleEquivalence B S hS Z).unitIso.app _).symm ≪≫
     (restrictModuleAssociatedModuleIsoSelf G hG).symm
@@ -105,7 +107,7 @@ def representedZariskiDirectImageChartIso (Z : BigFppfOver B S hS)
     (representedZariskiDirectImage B S hS ((SmallEtale.toOver B S hS (yoneda.obj Z)).obj C)).obj
         ((etaleModulePullback B S hS (chartToSpace B S hS (schemeSpace Z) C)
           (isEtale_chartToSpace B S hS (schemeSpace Z) C)).obj (representedModuleOf B S hS Z G)) ≅
-      (Scheme.Modules.pullback
+      (AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).map (representedEtaleChartToObject B S hS C))).obj G := by
   set T := (SmallEtale.toOver B S hS (yoneda.obj Z)).obj C
   set M := representedModuleOf B S hS Z G
@@ -125,7 +127,7 @@ def representedZariskiDirectImageChartIso (Z : BigFppfOver B S hS)
     ?_).symm ≪≫ ?_
   · change yoneda.map (representedEtaleChartToObject B S hS C) ≫ 𝟙 _ = 𝟙 _ ≫ C.obj.hom
     rw [Category.comp_id, Category.id_comp, yoneda_map_representedEtaleChartToObject]
-  exact (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+  exact (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
     (representedEtaleChartToObject B S hS C))).mapIso
       (restrictToChartIsoRestrictToChartScheme B S hS (isAlgebraicSpace_yoneda B S hS Z) M
         (idEtaleChart B S hS Z) ≪≫ restrictToChartSchemeRepresentedModuleOfIso B S hS Z G hG)
@@ -144,8 +146,8 @@ For a quasi-coherent `𝒪_{h_U}`-module `N`, `H^q(h_U, N) = 0` as soon as the Z
 `H^q(U₀, ε_* N)` vanishes. -/
 theorem isZero_rightDerived_globalSections_represented_of_isZero (U : BigFppfOver B S hS)
     (N : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (hN : N.IsQuasicoherentOnSite) (q : ℕ)
-    (h : IsZero ((((SheafOfModules.evaluation.{u}
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (q : ℕ)
+    (h : IsZero ((((_root_.SheafOfModules.evaluation.{u}
       (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤))).rightDerived q).obj
         ((representedZariskiDirectImage B S hS U).obj N))) :
     have := hasInjectiveResolutions_modules B S hS (schemeSpace U).obj (schemeSpace U).property
@@ -155,7 +157,7 @@ theorem isZero_rightDerived_globalSections_represented_of_isZero (U : BigFppfOve
   have := hasInjectiveResolutions_modules B S hS (schemeSpace U).obj (schemeSpace U).property
   have := hasInjectiveResolutions_representedModules B S hS U
   have h1 : IsZero ((ModuleCat.restrictScalars (representedTopRingHom B S hS U)).obj
-      (((SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
+      (((_root_.SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
         (op ((selfOpensFunctor B S hS U).obj ⊤))).rightDerived q).obj N)) :=
     h.of_iso (representedZariskiCohomologyIso B S hS U N hN q)
   exact isZero_rightDerived_globalSections_of_isTerminalChart B S hS (schemeSpace U)
@@ -165,3 +167,4 @@ theorem isZero_rightDerived_globalSections_represented_of_isZero (U : BigFppfOve
 end AlgebraicGeometry.Space
 
 end
+end Stacks

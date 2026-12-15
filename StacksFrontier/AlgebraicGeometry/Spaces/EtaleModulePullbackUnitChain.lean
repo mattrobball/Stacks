@@ -113,18 +113,20 @@ owed by this file.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V W : AlgebraicSpaces B S hS} (τ : V ⟶ W) (hτ : IsEtale B S hS τ.hom)
 
 /-! ### Step 2 in the spelling step 1 uses -/
@@ -139,7 +141,7 @@ definitionally equal, and crossing between them is affordable only in a declarat
 nothing else, which is what this one is. -/
 theorem moduleSheafFunctor_map_modulePullbackAdjunction_unit_app_homEquiv
     (M : Modules.{u, u} B S hS W.obj W.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
         ((modulePullbackAdjunction B S hS τ).unit.app M) =
       (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv _ _
         (pullbackScalarUnit (smallEtaleRingedToposHom B S hS τ) M) :=
@@ -160,11 +162,11 @@ theorem homEquiv_pullbackScalarUnit_comp (F : Modules.{u, u} B S hS W.obj W.prop
     (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv _ _
           (pullbackScalarUnit (smallEtaleRingedToposHom B S hS τ) F) ≫
         (smallEtaleDirectImage B S hS τ).map
-          ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
             ((modulePullbackIsoEtaleModulePullback B S hS τ hτ).hom.app F)) =
       (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv _ _
         (pullbackScalarUnit (smallEtaleRingedToposHom B S hS τ) F ≫
-          (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
             ((modulePullbackIsoEtaleModulePullback B S hS τ hτ).hom.app F)) :=
   ((smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv_naturality_right _ _).symm
 
@@ -190,16 +192,16 @@ for sheaves of sets; joining those two to this is where the budget runs out, and
 is in this file's "What is not done". -/
 theorem moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app_homEquiv
     (F : Modules.{u, u} B S hS W.obj W.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
         ((etaleModulePullbackAdjunction B S hS τ hτ).unit.app F) =
       (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv _ _
         (pullbackScalarUnit (smallEtaleRingedToposHom B S hS τ) F ≫
-          (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
             ((modulePullbackIsoEtaleModulePullback B S hS τ hτ).hom.app F)) :=
   ((moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app_comp B S hS τ hτ F).trans
     (congrArg
       (fun k ↦ k ≫ (smallEtaleDirectImage B S hS τ).map
-        ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
           ((modulePullbackIsoEtaleModulePullback B S hS τ hτ).hom.app F)))
       (moduleSheafFunctor_map_modulePullbackAdjunction_unit_app_homEquiv B S hS τ F))).trans
     (homEquiv_pullbackScalarUnit_comp B S hS τ hτ F)
@@ -237,7 +239,7 @@ theorem homEquiv_pullbackScalarUnit_comp_modulePullbackIsoEtaleModulePullback
     (F : Modules.{u, u} B S hS W.obj W.property) :
     (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv _ _
         (pullbackScalarUnit (smallEtaleRingedToposHom B S hS τ) F ≫
-          (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).map
             ((modulePullbackIsoEtaleModulePullback B S hS τ hτ).hom.app F)) =
       (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv _ _
         ((smallToposMorphismTypeU_inverseImageIso B S hS τ hτ).hom.app
@@ -260,11 +262,11 @@ the `𝒱(F|_V)` spelling, which is the one the left-hand side carries; see this
 implementation notes. -/
 theorem moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app_homEquiv_inverseImageIso
     (F : Modules.{u, u} B S hS W.obj W.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
         ((etaleModulePullbackAdjunction B S hS τ hτ).unit.app F) =
       (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv
           (moduleSetSheaf B S hS W F)
-          ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).obj
             ((etaleModulePullback.{u, u} B S hS τ hτ).obj F))
         ((smallToposMorphismTypeU_inverseImageIso B S hS τ hτ).hom.app
           (moduleSetSheaf B S hS W F)) :=
@@ -284,7 +286,7 @@ theorem homEquiv_smallToposMorphismTypeU_inverseImageIso_hom_app_moduleSheaf
     (F : Modules.{u, u} B S hS W.obj W.property) :
     (smallEtaleRingedToposHom B S hS τ).toToposHom.adj.homEquiv
           (moduleSetSheaf B S hS W F)
-          ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS V)).obj
             ((etaleModulePullback.{u, u} B S hS τ hτ).obj F))
         ((smallToposMorphismTypeU_inverseImageIso B S hS τ hτ).hom.app
           (moduleSetSheaf B S hS W F)) =
@@ -316,7 +318,7 @@ and step 4 is
 `AlgebraicGeometry.Space.homEquiv_smallToposMorphismTypeU_inverseImageIso_hom_app_moduleSheaf`. -/
 theorem moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app
     (F : Modules.{u, u} B S hS W.obj W.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS W)).map
         ((etaleModulePullbackAdjunction B S hS τ hτ).unit.app F) =
       (smallEtaleSetRestrictionAdjunction B S hS τ hτ).unit.app
         (moduleSetSheaf B S hS W F) :=
@@ -327,3 +329,4 @@ theorem moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

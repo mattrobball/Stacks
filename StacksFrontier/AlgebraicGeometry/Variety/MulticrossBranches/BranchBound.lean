@@ -36,9 +36,10 @@ transported along the underlying ring isomorphism.
 * [Stacks Project, Tag 0C1V](https://stacks.math.columbia.edu/tag/0C1V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -52,14 +53,14 @@ theorem numberOfBranches_eq_numberOfGeometricBranches_of_sepClosed
   let : CommRing H := (henselizationData A).commRing
   let : IsLocalRing H := (henselizationData A).isLocalRing
   let : Algebra A H := (henselizationData A).algebra
-  let : IsHenselization A (ResidueField A) H :=
+  let : Stacks.IsLocalRing.IsHenselization A (ResidueField A) H :=
     (henselizationData A).isHenselization
   let Dsh := strictHenselizationData A
   let S := Dsh.carrier
   let : CommRing S := (strictHenselizationData A).commRing
   let : IsLocalRing S := (strictHenselizationData A).isLocalRing
   let : Algebra A S := (strictHenselizationData A).algebra
-  let : IsHenselization A (SeparableClosure (ResidueField A)) S :=
+  let : Stacks.IsLocalRing.IsHenselization A (SeparableClosure (ResidueField A)) S :=
     (strictHenselizationData A).isHenselization
   let : IsSepClosure (ResidueField A) (ResidueField A) := inferInstance
   let e : SeparableClosure (ResidueField A) ≃ₐ[ResidueField A] ResidueField A :=
@@ -70,6 +71,7 @@ theorem numberOfBranches_eq_numberOfGeometricBranches_of_sepClosed
   exact encard_minimalPrimes_eq_of_ringEquiv f.toRingEquiv
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **The delta invariant of a reduced one-dimensional Nagata local algebra over a separably
 closed field is at least the number of branches minus one.** -/
@@ -87,3 +89,4 @@ theorem deltaInvariant_ge_numberOfBranches_sub_one
 end Ring
 
 end
+end Stacks

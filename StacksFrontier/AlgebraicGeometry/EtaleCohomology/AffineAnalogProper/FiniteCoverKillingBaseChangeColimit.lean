@@ -65,8 +65,8 @@ therefore takes it as the named argument `h03Q6` and is not registered.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -79,7 +79,7 @@ namespace Stacks.ExtAdjunction
 /-- A class precomposed with an isomorphism vanishes exactly when the class does. -/
 lemma mk₀_comp_eq_zero_iff_of_isIso {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C]
     {X Y Z : C} (f : X ⟶ Y) [IsIso f] {n : ℕ}
-    (y : Ext.{w} Y Z n) : (Ext.mk₀ f).comp y (zero_add n) = 0 ↔ y = 0 := by
+    (y : Abelian.Ext.{w} Y Z n) : (Ext.mk₀ f).comp y (zero_add n) = 0 ↔ y = 0 := by
   refine ⟨fun h => (precomp_mk₀_bijective_of_isIso f n).1 ?_, fun h => by rw [h, Ext.comp_zero]⟩
   rw [precomp_apply, precomp_apply, Ext.comp_zero]
   exact h
@@ -193,30 +193,30 @@ this library, and `h0245`, the descent statement part (1) carries (see
 `exists_isIntegralHom_surjective_forall_subsingleton_etaleH`); this is not registered as Tag
 09ZD (2). -/
 theorem exists_isFinite_surjective_etaleCohomologyRestrictionMap_eq_zero
-    (h0245 : ∀ B : BigEtaleSite.{u},
+    (h0245 : ∀ B : AlgebraicGeometry.BigEtaleSite.{u},
       Stacks.EtaleCohomology.EtaleDescentForFiniteEtaleRepresentability B)
     (h03Q6 : EtaleCohomologyBaseChangeColimit.{w, v, u})
     {X Z : Scheme.{u}} [IsAffine X] (i : Z ⟶ X) [IsClosedImmersion i]
     (M : AddCommGrpCat.{max (u + 1) v}) [Finite M] (q : ℕ) (hq : 0 < q)
     (ξ : Sheaf.H.{w} ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj M)
       q) :
-    ∃ (X' : Scheme.{u}) (π : X' ⟶ X), IsFinite π ∧ Surjective π ∧ FinitePresentation π ∧
+    ∃ (X' : Scheme.{u}) (π : X' ⟶ X), IsFinite π ∧ Surjective π ∧ AlgebraicGeometry.FinitePresentation π ∧
       etaleCohomologyRestrictionMap.{u, v, w} (pullback.snd π i) _ q ξ = 0 := by
   obtain ⟨X', W, π, j, -, -, hj, hW, hWi, hWn, hWs, P, hPs⟩ :=
-    exists_integralLimitPresentation_isClosedImmersion_isNormal X
+    AlgebraicGeometry.exists_integralLimitPresentation_isClosedImmersion_isNormal X
   have hD : ∀ k, IsAffine (P.diagram.obj k) := fun k =>
     have := P.stageFinite k
     have : IsAffine (((Functor.const P.indexTypeᵒᵖ).obj X).obj k) := inferInstanceAs (IsAffine X)
     isAffine_of_isAffineHom (P.structureMap.app k)
   -- `X' ×_X Z` is a closed subscheme of `W`, so its cohomology with coefficients in `M` vanishes
-  have hvan : ∀ G : Sheaf (pullback π i).smallEtaleTopology AddCommGrpCat.{max (u + 1) v},
-      (G ≅ (constantSheaf (pullback π i).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj M) →
+  have hvan : ∀ G : Sheaf (Limits.pullback π i).smallEtaleTopology AddCommGrpCat.{max (u + 1) v},
+      (G ≅ (constantSheaf (Limits.pullback π i).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj M) →
         ∀ x : Sheaf.H.{w} G q, x = 0 := by
     intro G e x
     have : IsClosedImmersion (pullback.fst π i) := inferInstance
-    have : Subsingleton (Sheaf.H.{w} ((constantSheaf (pullback π i).smallEtaleTopology
+    have : Subsingleton (Sheaf.H.{w} ((constantSheaf (Limits.pullback π i).smallEtaleTopology
         AddCommGrpCat.{max (u + 1) v}).obj M) q) :=
-      subsingleton_etaleH_constantSheaf_of_isClosedImmersion_of_isNormal h0245
+      AlgebraicGeometry.subsingleton_etaleH_constantSheaf_of_isClosedImmersion_of_isNormal h0245
         (pullback.fst π i ≫ j) M q hq
     exact (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso e.hom q).1 (Subsingleton.elim _ _)
   have hinj := (h03Q6 X P.indexType P.diagram P.structureMap X' P.limitCone P.isLimit π

@@ -93,8 +93,8 @@ public theorem isWeakTriangulatedGenerator_single_of_projective_separating
     {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{z} A]
     {ι : Type t} (P : ι → A) [∀ i, Projective (P i)]
     (hsep : (ObjectProperty.ofObj P).IsSeparating) :
-    (ObjectProperty.ofObj (fun i ↦
-      (DerivedCategory.singleFunctor A 0).obj (P i))).IsWeakTriangulatedGenerator := by
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj (fun i ↦
+      (DerivedCategory.singleFunctor A 0).obj (P i)))) := by
   intro K hK
   let L := DerivedCategory.Q.objPreimage K
   let e := DerivedCategory.Q.objObjPreimageIso K
@@ -147,8 +147,8 @@ is a compact object of the derived category. -/
 private theorem isCompactObject_derived_single
     {A : Type u} [Category.{v} A] [Abelian A] [IsGrothendieckAbelian.{t} A]
     [HasDerivedCategory.{z} A]
-    (P : A) [Projective P] [IsCompactObject.{t} P] (n : ℤ) :
-    IsCompactObject.{t} ((DerivedCategory.singleFunctor A n).obj P) := by
+    (P : A) [Projective P] [CategoryTheory.IsCompactObject.{t} P] (n : ℤ) :
+    CategoryTheory.IsCompactObject.{t} ((DerivedCategory.singleFunctor A n).obj P) := by
   have := StacksDraft.Perfect.isKProjective_single P n
   have := StacksDraft.Perfect.isCompactObject_cochain_single P n
   have := fun I : Type t ↦
@@ -223,8 +223,8 @@ private def freeSheafOnObjectHomAddEquiv (U : C)
 /-- Over a quasi-compact object the free module sheaf is a compact object of the abelian
 category of sheaves of modules: its morphism groups are the sections over that object, which
 commute with direct sums by Stacks 0935 part (2). -/
-private lemma isCompactObject_freeSheafOnObject (U : C) (hU : J.IsQuasiCompactObject U) :
-    IsCompactObject.{max u v w} (freeSheafOnObject J R U) := by
+private lemma isCompactObject_freeSheafOnObject (U : C) (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U)) :
+    CategoryTheory.IsCompactObject.{max u v w} (freeSheafOnObject J R U) := by
   classical
   constructor
   intro I _ E _
@@ -369,12 +369,12 @@ theorem isCompactlyGenerated_derivedCategory_of_hasEnoughObjects
     [HasSheafify J AddCommGrpCat.{max u v w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
     (P : ObjectProperty C)
-    (hqc : ∀ U : C, P U → J.IsQuasiCompactObject U)
+    (hqc : ∀ U : C, P U → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U))
     (hwc : ∀ U : C, P U → ∀ (F G : Sheaf J (Type (max u v w))) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op U)))
     (hEnough : ∀ T : C, ∃ (I : Type s) (V : I → C) (p : ∀ i, V i ⟶ T),
       Sieve.ofArrows V p ∈ J T ∧ ∀ i, P (V i)) :
-    Pretriangulated.IsCompactlyGenerated.{max u v w}
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{max u v w}
       (DerivedCategory (SheafOfModules.{max u v w} R)) := by
   classical
   let ι := ULift.{max u v w} {U : C // P U}
@@ -388,7 +388,7 @@ theorem isCompactlyGenerated_derivedCategory_of_hasEnoughObjects
   have hp (i : ι) : Projective (Q i) :=
     projective_freeSheafOnObject_of_isWeaklyContractible J R i.down.val (hwc _ i.down.property)
   refine ⟨ι, E, fun i ↦ ?_, isWeakTriangulatedGenerator_single_of_projective_separating Q hs⟩
-  have : IsCompactObject.{max u v w} (Q i) :=
+  have : CategoryTheory.IsCompactObject.{max u v w} (Q i) :=
     isCompactObject_freeSheafOnObject J R i.down.val (hqc _ i.down.property)
   exact isCompactObject_derived_single (Q i) 0
 
@@ -406,11 +406,11 @@ theorem isCompactlyGenerated_derivedCategory_of_hasEnoughObjects'
     [HasSheafify J AddCommGrpCat.{max u v w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
     (P : ObjectProperty C)
-    (hqc : ∀ U : C, P U → J.IsQuasiCompactObject U)
+    (hqc : ∀ U : C, P U → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U))
     (hwc : ∀ U : C, P U → ∀ (F G : Sheaf J (Type (max u v w))) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op U)))
-    (hEnough : J.HasEnoughObjects P) :
-    Pretriangulated.IsCompactlyGenerated.{max u v w}
+    (hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P)) :
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{max u v w}
       (DerivedCategory (SheafOfModules.{max u v w} R)) :=
   isCompactlyGenerated_derivedCategory_of_hasEnoughObjects J R P hqc hwc hEnough
 

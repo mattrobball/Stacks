@@ -115,7 +115,7 @@ assumed about `g`.
 
 In proving Stacks Project Tag 04DZ for a universal homeomorphism `g : X ⟶ Y` this allows `X` to
 be replaced by any scheme universally homeomorphic to it over `X`. -/
-theorem essSurj_smallEtaleBaseChange_of_comp (f : X ⟶ Y) [UniversalHomeomorphism f] (g : Y ⟶ Z)
+theorem essSurj_smallEtaleBaseChange_of_comp (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] (g : Y ⟶ Z)
     [(smallEtaleBaseChange (f ≫ g)).EssSurj] :
     (smallEtaleBaseChange g).EssSurj :=
   have := smallEtaleBaseChange_faithful_of_universalHomeomorphism f
@@ -143,7 +143,7 @@ This is not a proof of Stacks Project Tag 04DZ: it reduces that theorem for `g` 
 surjectivity along `f ≫ g`, which for no `f` is available in this development. The input still
 missing is Stacks Project Tag 0BTP. -/
 theorem isEquivalence_of_universalHomeomorphism_of_essSurj_comp (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (g : Y ⟶ Z) [UniversalHomeomorphism g]
+    [AlgebraicGeometry.UniversalHomeomorphism f] (g : Y ⟶ Z) [AlgebraicGeometry.UniversalHomeomorphism g]
     [(smallEtaleBaseChange (f ≫ g)).EssSurj] :
     (smallEtaleBaseChange g).IsEquivalence :=
   have := essSurj_smallEtaleBaseChange_of_comp f g

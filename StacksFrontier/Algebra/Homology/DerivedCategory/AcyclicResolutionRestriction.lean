@@ -21,11 +21,13 @@ that the cohomology of a sheaf of `Λ`-modules computed on an acyclic resolution
 abelian group, is the cohomology of the underlying abelian sheaf computed on the same resolution.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -61,10 +63,10 @@ private lemma inv_comp_chase {D : Type*} [Category* D] {A B C' X Y : D} (I : A �
 
 /-- **`Hᵐ` on acyclic complexes commutes with exact restriction functors.** -/
 theorem homologyIsoRightDerivedFunctorPlusOfRightAcyclic_restriction
-    (e : G' ⋙ rM ≅ rA ⋙ G) (hac : ∀ I : A', Injective I → G.rightAcyclic (rA.obj I))
-    (N : CochainComplex.Plus A') (hN : ∀ n, G'.rightAcyclic (N.obj.X n))
-    (hN' : ∀ n, G.rightAcyclic ((rA.mapCochainComplexPlus.obj N).obj.X n)) (m : ℤ) :
-    rM.map (G'.homologyIsoRightDerivedFunctorPlusOfRightAcyclic N hN m).hom ≫
+    (e : G' ⋙ rM ≅ rA ⋙ G) (hac : ∀ I : A', Injective I → (rightAcyclic G (rA.obj I)))
+    (N : CochainComplex.Plus A') (hN : ∀ n, (rightAcyclic G' (N.obj.X n)))
+    (hN' : ∀ n, (rightAcyclic G ((rA.mapCochainComplexPlus.obj N).obj.X n))) (m : ℤ) :
+    rM.map ((homologyIsoRightDerivedFunctorPlusOfRightAcyclic G' N hN m)).hom ≫
         (Stacks.DerivedFunctor.derivedHomologyIso rM m).inv.app
           (DerivedCategory.Plus.ι.obj
             (G'.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj N))) ≫
@@ -74,8 +76,8 @@ theorem homologyIsoRightDerivedFunctorPlusOfRightAcyclic_restriction
           ((G'.mapHomologicalComplex _).obj N.obj) ≫
         HomologicalComplex.homologyMap
           ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app N.obj) m ≫
-        (G.homologyIsoRightDerivedFunctorPlusOfRightAcyclic
-          (rA.mapCochainComplexPlus.obj N) hN' m).hom ≫
+        ((homologyIsoRightDerivedFunctorPlusOfRightAcyclic G
+          (rA.mapCochainComplexPlus.obj N) hN' m)).hom ≫
         (DerivedCategory.Plus.homologyFunctor M m).map
           (G.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusQIso rA).inv.app N)) := by
   have hU := mapCochainComplexPlusDerivedUnit_comp_rightDerivedRestrictionIso_hom_app G' G rA rM e
@@ -84,21 +86,21 @@ theorem homologyIsoRightDerivedFunctorPlusOfRightAcyclic_restriction
     ((G'.mapHomologicalComplex _).obj N.obj)
   have hι := ι_map_mapDerivedCategoryPlusQIso_hom_app rM (G'.mapCochainComplexPlus.obj N)
   have hn := (Stacks.DerivedFunctor.derivedHomologyIso rM m).inv.naturality
-    (DerivedCategory.Plus.ι.map (G'.mapCochainComplexPlusDerivedUnit.app N))
+    (DerivedCategory.Plus.ι.map ((mapCochainComplexPlusDerivedUnit G').app N))
   have hF := (DerivedCategory.homologyFunctorFactors M m).inv.naturality
     ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app N.obj)
-  have e1 : (G'.homologyIsoRightDerivedFunctorPlusOfRightAcyclic N hN m).hom =
+  have e1 : ((homologyIsoRightDerivedFunctorPlusOfRightAcyclic G' N hN m)).hom =
       (DerivedCategory.homologyFunctorFactors M' m).inv.app
           ((G'.mapHomologicalComplex _).obj N.obj) ≫
         (DerivedCategory.Plus.homologyFunctor M' m).map
-          (G'.mapCochainComplexPlusDerivedUnit.app N) :=
+          ((mapCochainComplexPlusDerivedUnit G').app N) :=
     rfl
-  have e2 : (G.homologyIsoRightDerivedFunctorPlusOfRightAcyclic
-      (rA.mapCochainComplexPlus.obj N) hN' m).hom =
+  have e2 : ((homologyIsoRightDerivedFunctorPlusOfRightAcyclic G
+      (rA.mapCochainComplexPlus.obj N) hN' m)).hom =
       (DerivedCategory.homologyFunctorFactors M m).inv.app
           ((G.mapHomologicalComplex _).obj (rA.mapCochainComplexPlus.obj N).obj) ≫
         (DerivedCategory.Plus.homologyFunctor M m).map
-          (G.mapCochainComplexPlusDerivedUnit.app (rA.mapCochainComplexPlus.obj N)) :=
+          ((mapCochainComplexPlusDerivedUnit G).app (rA.mapCochainComplexPlus.obj N)) :=
     rfl
   rw [e1, e2]
   have hU' := (Iso.inv_comp_eq ((mapDerivedCategoryPlusQIso rM).app
@@ -124,24 +126,24 @@ theorem homologyIsoRightDerivedFunctorPlusOfRightAcyclic_restriction
 /-- **`Hᵐ(G' N) ≅ Rᵐ G'(X)`** for a bounded below complex `N` of `G'`-acyclic objects and an
 isomorphism `ξ : X[0] ≅ N` in the derived category (`N` is an acyclic resolution of `X`). -/
 def homologyIsoRightDerivedPlusOfResolution {X : A'} (N : CochainComplex.Plus A')
-    (hN : ∀ n, G'.rightAcyclic (N.obj.X n))
+    (hN : ∀ n, (rightAcyclic G' (N.obj.X n)))
     (ξ : (DerivedCategory.Plus.singleFunctor A' 0).obj X ≅ DerivedCategory.Plus.Q.obj N) (m : ℤ) :
-    ((G'.mapHomologicalComplex _).obj N.obj).homology m ≅ (G'.rightDerivedPlus m).obj X :=
-  G'.homologyIsoRightDerivedFunctorPlusOfRightAcyclic N hN m ≪≫
+    ((G'.mapHomologicalComplex _).obj N.obj).homology m ≅ ((rightDerivedPlus G' m)).obj X :=
+  (homologyIsoRightDerivedFunctorPlusOfRightAcyclic G' N hN m) ≪≫
     (DerivedCategory.Plus.homologyFunctor M' m).mapIso (G'.rightDerivedFunctorPlus.mapIso ξ).symm
 
 /-- The comparison `r_ℳ Rᵐ G'(X) ≅ Rᵐ G(r_𝒜 X)` of an exact restriction: the derived homology
 comparison of `r_ℳ`, the comparison `RG' ⋙ r_ℳ ≅ r_𝒜 ⋙ RG` and `r_𝒜(X[0]) ≅ (r_𝒜 X)[0]`. -/
 def rightDerivedPlusRestrictionIso (e : G' ⋙ rM ≅ rA ⋙ G)
-    (hac : ∀ I : A', Injective I → G.rightAcyclic (rA.obj I)) (X : A') (m : ℤ) :
-    rM.obj ((G'.rightDerivedPlus m).obj X) ≅ (G.rightDerivedPlus m).obj (rA.obj X) :=
+    (hac : ∀ I : A', Injective I → (rightAcyclic G (rA.obj I))) (X : A') (m : ℤ) :
+    rM.obj (((rightDerivedPlus G' m)).obj X) ≅ ((rightDerivedPlus G m)).obj (rA.obj X) :=
   ((Stacks.DerivedFunctor.derivedHomologyIso rM m).app
       (DerivedCategory.Plus.ι.obj (G'.rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor A' 0).obj X)))).symm ≪≫
     (DerivedCategory.Plus.homologyFunctor M m).mapIso
       ((rightDerivedRestrictionIso G' G rA rM e hac).app
           ((DerivedCategory.Plus.singleFunctor A' 0).obj X) ≪≫
-        G.rightDerivedFunctorPlus.mapIso (rA.mapDerivedCategoryPlusObjSingleIso X))
+        G.rightDerivedFunctorPlus.mapIso ((mapDerivedCategoryPlusObjSingleIso rA X)))
 
 /-- The diagram chase behind `rightDerivedPlusRestrictionIso_resolution`, on abstract morphisms. -/
 private lemma resolution_chase {C D E F : Type*} [Category* C] [Category* D] [Category* E]
@@ -163,26 +165,26 @@ through `rightDerivedPlusRestrictionIso`, the identification `Hᵐ(G' N) ≅ R�
 resolution `ξ : X[0] ≅ N` is the identification `Hᵐ(G(r_𝒜 N)) ≅ Rᵐ G(r_𝒜 X)` of the restricted
 resolution, after `r_ℳ(Hᵐ(G' N)) ≅ Hᵐ(r_ℳ(G' N)) ≅ Hᵐ(G(r_𝒜 N))`. -/
 theorem rightDerivedPlusRestrictionIso_resolution
-    (e : G' ⋙ rM ≅ rA ⋙ G) (hac : ∀ I : A', Injective I → G.rightAcyclic (rA.obj I)) {X : A'}
-    (N : CochainComplex.Plus A') (hN : ∀ n, G'.rightAcyclic (N.obj.X n))
-    (hN' : ∀ n, G.rightAcyclic ((rA.mapCochainComplexPlus.obj N).obj.X n))
+    (e : G' ⋙ rM ≅ rA ⋙ G) (hac : ∀ I : A', Injective I → (rightAcyclic G (rA.obj I))) {X : A'}
+    (N : CochainComplex.Plus A') (hN : ∀ n, (rightAcyclic G' (N.obj.X n)))
+    (hN' : ∀ n, (rightAcyclic G ((rA.mapCochainComplexPlus.obj N).obj.X n)))
     (ξ : (DerivedCategory.Plus.singleFunctor A' 0).obj X ≅ DerivedCategory.Plus.Q.obj N) (m : ℤ) :
-    rM.map (G'.homologyIsoRightDerivedPlusOfResolution N hN ξ m).hom ≫
+    rM.map ((Functor.homologyIsoRightDerivedPlusOfResolution G' N hN ξ m)).hom ≫
         (rightDerivedPlusRestrictionIso G' G rA rM e hac X m).hom =
       (Stacks.DerivedFunctor.complexHomologyIso rM (ComplexShape.up ℤ) m).inv.app
           ((G'.mapHomologicalComplex _).obj N.obj) ≫
         HomologicalComplex.homologyMap
           ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app N.obj) m ≫
-        (G.homologyIsoRightDerivedPlusOfResolution (rA.mapCochainComplexPlus.obj N) hN'
-          ((rA.mapDerivedCategoryPlusObjSingleIso X).symm ≪≫ rA.mapDerivedCategoryPlus.mapIso ξ ≪≫
-            (mapDerivedCategoryPlusQIso rA).app N) m).hom := by
+        ((Functor.homologyIsoRightDerivedPlusOfResolution G (rA.mapCochainComplexPlus.obj N) hN'
+          (((mapDerivedCategoryPlusObjSingleIso rA X)).symm ≪≫ (mapDerivedCategoryPlus rA).mapIso ξ ≪≫
+            (mapDerivedCategoryPlusQIso rA).app N) m)).hom := by
   have hG :=
     homologyIsoRightDerivedFunctorPlusOfRightAcyclic_restriction G' G rA rM e hac N hN hN' m
   have hn := (Stacks.DerivedFunctor.derivedHomologyIso rM m).inv.naturality
     (DerivedCategory.Plus.ι.map (G'.rightDerivedFunctorPlus.map ξ.inv))
   have hθ := (rightDerivedRestrictionIso G' G rA rM e hac).hom.naturality ξ.inv
-  have e3 : (G'.homologyIsoRightDerivedPlusOfResolution N hN ξ m).hom =
-      (G'.homologyIsoRightDerivedFunctorPlusOfRightAcyclic N hN m).hom ≫
+  have e3 : ((Functor.homologyIsoRightDerivedPlusOfResolution G' N hN ξ m)).hom =
+      ((homologyIsoRightDerivedFunctorPlusOfRightAcyclic G' N hN m)).hom ≫
         (DerivedCategory.Plus.homologyFunctor M' m).map (G'.rightDerivedFunctorPlus.map ξ.inv) :=
     rfl
   have e4 : (rightDerivedPlusRestrictionIso G' G rA rM e hac X m).hom =
@@ -192,18 +194,18 @@ theorem rightDerivedPlusRestrictionIso_resolution
         (DerivedCategory.Plus.homologyFunctor M m).map
           ((rightDerivedRestrictionIso G' G rA rM e hac).hom.app
               ((DerivedCategory.Plus.singleFunctor A' 0).obj X) ≫
-            G.rightDerivedFunctorPlus.map (rA.mapDerivedCategoryPlusObjSingleIso X).hom) := rfl
-  have e5 : (G.homologyIsoRightDerivedPlusOfResolution (rA.mapCochainComplexPlus.obj N) hN'
-      ((rA.mapDerivedCategoryPlusObjSingleIso X).symm ≪≫ rA.mapDerivedCategoryPlus.mapIso ξ ≪≫
-        (mapDerivedCategoryPlusQIso rA).app N) m).hom =
-      (G.homologyIsoRightDerivedFunctorPlusOfRightAcyclic
-          (rA.mapCochainComplexPlus.obj N) hN' m).hom ≫
+            G.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusObjSingleIso rA X)).hom) := rfl
+  have e5 : ((Functor.homologyIsoRightDerivedPlusOfResolution G (rA.mapCochainComplexPlus.obj N) hN'
+      (((mapDerivedCategoryPlusObjSingleIso rA X)).symm ≪≫ (mapDerivedCategoryPlus rA).mapIso ξ ≪≫
+        (mapDerivedCategoryPlusQIso rA).app N) m)).hom =
+      ((homologyIsoRightDerivedFunctorPlusOfRightAcyclic G
+          (rA.mapCochainComplexPlus.obj N) hN' m)).hom ≫
         (DerivedCategory.Plus.homologyFunctor M m).map (G.rightDerivedFunctorPlus.map
-          (((mapDerivedCategoryPlusQIso rA).inv.app N ≫ rA.mapDerivedCategoryPlus.map ξ.inv) ≫
-            (rA.mapDerivedCategoryPlusObjSingleIso X).hom)) := rfl
+          (((mapDerivedCategoryPlusQIso rA).inv.app N ≫ (mapDerivedCategoryPlus rA).map ξ.inv) ≫
+            ((mapDerivedCategoryPlusObjSingleIso rA X)).hom)) := rfl
   rw [e3, e4, e5]
   exact resolution_chase rM (DerivedCategory.Plus.homologyFunctor M m) G.rightDerivedFunctorPlus
-    _ _ _ _ _ _ _ _ (rA.mapDerivedCategoryPlusObjSingleIso X).hom _ _ _ _ hn hθ hG
+    _ _ _ _ _ _ _ _ ((mapDerivedCategoryPlusObjSingleIso rA X)).hom _ _ _ _ hn hθ hG
 
 omit [EnoughInjectives A] [rA.Additive] [PreservesFiniteLimits rA] [PreservesFiniteColimits rA] in
 /-- The diagram chase behind `homologyIsoRightDerivedPlusOfResolution_hom_naturality`. -/
@@ -220,17 +222,17 @@ omit [EnoughInjectives A] [EnoughInjectives M'] [rA.Additive] [PreservesFiniteLi
 /-- **The resolution computation of `Rᵐ G'(X)` is natural**: a morphism of acyclic resolutions
 `g : N ⟶ N'` over `h : X ⟶ X'` induces `Rᵐ G'(h)` on cohomology. -/
 theorem homologyIsoRightDerivedPlusOfResolution_hom_naturality {X X' : A'} (h : X ⟶ X')
-    {N N' : CochainComplex.Plus A'} (g : N ⟶ N') (hN : ∀ n, G'.rightAcyclic (N.obj.X n))
-    (hN' : ∀ n, G'.rightAcyclic (N'.obj.X n))
+    {N N' : CochainComplex.Plus A'} (g : N ⟶ N') (hN : ∀ n, (rightAcyclic G' (N.obj.X n)))
+    (hN' : ∀ n, (rightAcyclic G' (N'.obj.X n)))
     (ξ : (DerivedCategory.Plus.singleFunctor A' 0).obj X ≅ DerivedCategory.Plus.Q.obj N)
     (ξ' : (DerivedCategory.Plus.singleFunctor A' 0).obj X' ≅ DerivedCategory.Plus.Q.obj N')
     (hξ : ξ.hom ≫ DerivedCategory.Plus.Q.map g =
       (DerivedCategory.Plus.singleFunctor A' 0).map h ≫ ξ'.hom) (m : ℤ) :
     HomologicalComplex.homologyMap ((G'.mapHomologicalComplex _).map g.hom) m ≫
-        (G'.homologyIsoRightDerivedPlusOfResolution N' hN' ξ' m).hom =
-      (G'.homologyIsoRightDerivedPlusOfResolution N hN ξ m).hom ≫
-        (G'.rightDerivedPlus m).map h := by
-  have hacy := G'.homologyIsoRightDerivedFunctorPlusOfRightAcyclic_hom_naturality g hN hN' m
+        ((Functor.homologyIsoRightDerivedPlusOfResolution G' N' hN' ξ' m)).hom =
+      ((Functor.homologyIsoRightDerivedPlusOfResolution G' N hN ξ m)).hom ≫
+        ((rightDerivedPlus G' m)).map h := by
+  have hacy := (homologyIsoRightDerivedFunctorPlusOfRightAcyclic_hom_naturality G' g hN hN' m)
   have hx : DerivedCategory.Plus.Q.map g ≫ ξ'.inv =
       ξ.inv ≫ (DerivedCategory.Plus.singleFunctor A' 0).map h := by
     refine (Iso.eq_inv_comp ξ).2 ?_
@@ -241,3 +243,4 @@ theorem homologyIsoRightDerivedPlusOfResolution_hom_naturality {X X' : A'} (h : 
 end CategoryTheory.Functor
 
 end
+end Stacks

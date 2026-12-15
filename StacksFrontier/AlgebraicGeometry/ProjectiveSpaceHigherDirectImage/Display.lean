@@ -109,14 +109,14 @@ speak about the same degree and disagree, so n >= 1 is the range in which it is 
 assertion"]
 def rightDerivedPlusPushforwardTwistOverDisplay (m : ℕ) (S : Scheme.{u}) (d : ℤ) :
     PProd (baseDegreeSheaf (m + 1) S d ≅
-        ((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus 0).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)) 0)).obj
           (twistOver (m + 1) S d))
       (PProd (∀ q : ℤ, q ≠ 0 → q ≠ ((m + 1 : ℕ) : ℤ) →
-            IsZero (((Scheme.Modules.pushforward
-              (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus q).obj
+            IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+              (projectiveSpaceOver (m + 1) S ↘ S)) q)).obj
                 (twistOver (m + 1) S d)))
-        (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-              ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) S d) ≅
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+              ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) S d) ≅
           dualSheaf (baseDegreeSheaf (m + 1) S (-((m + 1 : ℕ) : ℤ) - 1 - d)))) :=
   ⟨baseDegreeSheafIsoRightDerivedPushforwardTwistOver (m + 1) S (d := d)
       (Or.inr (Nat.succ_pos m)),

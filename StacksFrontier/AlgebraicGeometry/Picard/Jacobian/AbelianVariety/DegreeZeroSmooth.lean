@@ -34,17 +34,17 @@ namespace Stacks.PicardFunctor
 Picard functor, the degree-zero open subgroup scheme of `P` is smooth of relative dimension
 `genus X` over `k`. -/
 theorem smoothOfRelativeDimension_degreeZeroOpenSubgroupScheme
-    (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (k : Type u) [Field k]
+    (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (k : Type u) [Field k]
     [IsAlgClosed k] {hk : B.Contains (Spec (.of k))} (g : B.obj hX ⟶ B.obj hk)
-    [IsCurve k (B.inclusion.map g)] [IsProjectiveVariety k (B.inclusion.map g)]
-    [Smooth (B.inclusion.map g)] {P : BigFppfOver B (Spec (.of k)) hk}
+    [AlgebraicGeometry.IsCurve k (B.inclusion.map g)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)]
+    [Smooth (B.inclusion.map g)] {P : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P) :
     letI := representingGrpObj R
-    SmoothOfRelativeDimension (genus (B.inclusion.map g))
+    SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map g))
       (degreeZeroOpenSubgroupScheme B hX k g R).carrier.X.hom := by
   let := representingGrpObj R
   have := smoothOfRelativeDimension_picardScheme_of_representableBy B hX k g R
-  exact OpenSubgroupScheme.smoothOfRelativeDimension_carrier _ _
+  exact AlgebraicGeometry.OpenSubgroupScheme.smoothOfRelativeDimension_carrier _ _
 
 end Stacks.PicardFunctor
 

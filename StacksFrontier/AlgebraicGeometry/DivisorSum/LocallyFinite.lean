@@ -83,16 +83,16 @@ theorem finsetProd_ideal_le_of_subset {ι : Type*} (D : ι → X.IdealSheafData)
     (U : X.affineOpens) {s s' : Finset ι} (h : s ⊆ s') :
     (∏ i ∈ s', D i ^ n i).ideal U ≤ (∏ i ∈ s, D i ^ n i).ideal U := by
   classical
-  rw [Scheme.IdealSheafData.ideal_finsetProd_eq_prod,
-    Scheme.IdealSheafData.ideal_finsetProd_eq_prod, ← Finset.prod_sdiff h]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_finsetProd_eq_prod,
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_finsetProd_eq_prod, ← Finset.prod_sdiff h]
   exact Ideal.mul_le_right
 
 /-- **Raising the multiplicities enlarges the partial sum, hence shrinks its ideal.** -/
 theorem finsetProd_ideal_le_of_le {ι : Type*} (D : ι → X.IdealSheafData) {n m : ι → ℕ}
     (h : n ≤ m) (U : X.affineOpens) (s : Finset ι) :
     (∏ i ∈ s, D i ^ m i).ideal U ≤ (∏ i ∈ s, D i ^ n i).ideal U := by
-  rw [Scheme.IdealSheafData.ideal_finsetProd_eq_prod,
-    Scheme.IdealSheafData.ideal_finsetProd_eq_prod]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_finsetProd_eq_prod,
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_finsetProd_eq_prod]
   refine Finset.prod_le_prod fun i _ => ?_
   simp only [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
   exact Ideal.pow_le_pow_right (h i)
@@ -103,8 +103,8 @@ theorem finsetProd_ideal_eq_of_forall_eq_top {ι : Type*} (D : ι → X.IdealShe
     (U : X.affineOpens) {t s : Finset ι} (ht : ∀ i ∉ t, (D i).ideal U = ⊤) (hts : t ⊆ s) :
     (∏ i ∈ s, D i ^ n i).ideal U = (∏ i ∈ t, D i ^ n i).ideal U := by
   classical
-  rw [Scheme.IdealSheafData.ideal_finsetProd_eq_prod,
-    Scheme.IdealSheafData.ideal_finsetProd_eq_prod]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_finsetProd_eq_prod,
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_finsetProd_eq_prod]
   refine (Finset.prod_subset hts ?_).symm
   intro i _ hit
   simp only [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply, ht i hit, ← Ideal.one_eq_top, one_pow]

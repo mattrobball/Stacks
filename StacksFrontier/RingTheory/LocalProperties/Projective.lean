@@ -53,6 +53,7 @@ the structure `Pi.module'` puts on the product, so no transport is needed betwee
 * [Stacks Project, Tag 05JQ](https://stacks.math.columbia.edu/tag/05JQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -60,6 +61,7 @@ open scoped TensorProduct
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- Each factor of a product of rings is a projective module over the product: the `i`-th factor
 is a retract of the product via `Pi.single i`. -/
@@ -98,7 +100,7 @@ theorem Projective.pi {ι : Type*} [Finite ι] (A : ι → Type*) [∀ i, CommRi
   let (i : ι) : Module P (N i) := Module.compHom (N i) (Pi.evalRingHom A i)
   let (i : ι) : IsScalarTower P (A i) (N i) := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   have (i : ι) : Module.Projective P (A i) := Projective.pi_factor A i
-  have (i : ι) : Module.Projective P (N i) := Projective.trans P (A i) (N i)
+  have (i : ι) : Module.Projective P (N i) := _root_.Module.Projective.trans P (A i) (N i)
   exact Module.Projective.of_equiv' (DFinsupp.linearEquivFunOnFintype (R := P))
 
 /-- **The product of the localisations away from a family generating the unit ideal is faithfully
@@ -143,6 +145,7 @@ noncomputable def TensorProduct.piLeftOfPiRing (R : Type*) {ι : Type*} [Fintype
     simp [e, TensorProduct.smul_tmul']
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Projectivity is a Zariski-local property of modules.** Let `f : ι → R` be a finite family
 generating the unit ideal, let `A i` be a localisation of `R` away from `f i` and let
@@ -191,3 +194,4 @@ theorem projective_of_localized_span_range {R : Type*} [CommRing R] {M : Type*}
 end Module
 
 end
+end Stacks

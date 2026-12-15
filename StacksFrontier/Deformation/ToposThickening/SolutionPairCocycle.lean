@@ -30,15 +30,16 @@ homomorphism is additive, and the class of a pair does not depend on the family 
   cocycle identity.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u w v' u' w'
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf baseChange)
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal conormalDesc)
@@ -240,15 +241,15 @@ theorem tripleDatum_conormalMap_add :
 
 /-! ### The cocycle identity -/
 
-variable [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+variable [haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
+    HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
 
 /-- `Ext¹_𝒪(NL(α), G)` for the presentation `α` of the fibre product of the three solutions. -/
 noncomputable abbrev tripleExt : Type _ :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-  DerivedCategory.Ext (DerivedCategory.Q.obj
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
       (Stacks.SheafOfModules.presentationNaiveCotangentComplex.{v, u, max u v w, w} X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage
         (tripleGenerators Q₁ Q₂ Q₃) (tripleMap Q₁ Q₂ Q₃)))
@@ -256,9 +257,9 @@ noncomputable abbrev tripleExt : Type _ :=
 
 /-- `Ext¹_𝒪(NL_{𝒪/f⁻¹𝒪_B}, G)`, where the obstruction classes live. -/
 noncomputable abbrev obstructionExt : Type _ :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-  DerivedCategory.Ext (DerivedCategory.Q.obj
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
       (Stacks.SheafOfModules.naiveCotangentComplex.{v, u, max u v w, w} X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage))
     ((DerivedCategory.singleFunctor _ 0).obj (targetG S)) 1
@@ -269,8 +270,8 @@ theorem tripleDatum_extClass_add :
       (HAdd.hAdd (α := tripleExt Q₁ Q₂ Q₃) (β := tripleExt Q₁ Q₂ Q₃) (γ := tripleExt Q₁ Q₂ Q₃)
         (tripleDatum₁₂ Q₁ Q₂ Q₃).extClass (tripleDatum₂₃ Q₁ Q₂ Q₃).extClass)
       (tripleDatum₁₃ Q₁ Q₂ Q₃).extClass :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   (Stacks.SheafOfModules.presentationConormalExtClass_add.{t, w, v, u} X.J
     ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage
     (tripleGenerators Q₁ Q₂ Q₃) (tripleMap Q₁ Q₂ Q₃) (targetG S)
@@ -287,8 +288,8 @@ theorem tripleDatum_obstruction_add :
         (γ := obstructionExt (S := S))
         (tripleDatum₁₂ Q₁ Q₂ Q₃).obstruction (tripleDatum₂₃ Q₁ Q₂ Q₃).obstruction)
       (tripleDatum₁₃ Q₁ Q₂ Q₃).obstruction := by
-  have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   unfold PairDatum.obstruction
   rw [← Preadditive.comp_add, tripleDatum_extClass_add]
 
@@ -300,8 +301,8 @@ theorem pairDatumObstruction_add :
         (γ := obstructionExt (S := S))
         (pairDatumObstruction Q₁ Q₂) (pairDatumObstruction Q₂ Q₃))
       (pairDatumObstruction Q₁ Q₃) := by
-  have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   rw [← (tripleDatum₁₂ Q₁ Q₂ Q₃).obstruction_eq_pairDatumObstruction,
     ← (tripleDatum₂₃ Q₁ Q₂ Q₃).obstruction_eq_pairDatumObstruction,
     ← (tripleDatum₁₃ Q₁ Q₂ Q₃).obstruction_eq_pairDatumObstruction]
@@ -312,3 +313,4 @@ end CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

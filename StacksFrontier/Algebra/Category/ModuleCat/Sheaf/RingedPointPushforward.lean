@@ -122,7 +122,7 @@ variable {T : Type u} [Category.{v} T] (J : GrothendieckTopology T)
 preserves finite limits because it does so after passing to presheaves, where it is the
 pointwise forgetful functor. -/
 lemma preservesFiniteLimits_moduleSheafFunctor :
-    PreservesFiniteLimits (Sheaf.moduleSheafFunctor R) := by
+    PreservesFiniteLimits (CategoryTheory.Sheaf.moduleSheafFunctor R) := by
   have hcomp : PreservesFiniteLimits
       (sheafCompose J (forget AddCommGrpCat.{w}) ⋙ sheafToPresheaf J (Type w)) := by
     change PreservesFiniteLimits
@@ -139,8 +139,8 @@ lemma preservesFiniteLimits_moduleSheafFunctor :
 /-- The underlying sheaf of sets of a sheaf of modules reflects finite limits: it preserves
 them, and `SheafOfModules.toSheaf` reflects isomorphisms. -/
 lemma reflectsFiniteLimits_moduleSheafFunctor :
-    ReflectsFiniteLimits (Sheaf.moduleSheafFunctor R) := by
-  have : PreservesFiniteLimits (Sheaf.moduleSheafFunctor R) :=
+    ReflectsFiniteLimits (CategoryTheory.Sheaf.moduleSheafFunctor R) := by
+  have : PreservesFiniteLimits (CategoryTheory.Sheaf.moduleSheafFunctor R) :=
     preservesFiniteLimits_moduleSheafFunctor J R
   have : (SheafOfModules.toSheaf.{w} R).ReflectsIsomorphisms := inferInstance
   change ReflectsFiniteLimits
@@ -154,7 +154,7 @@ lemma preservesEpimorphisms_moduleSheafFunctor
     [J.HasSheafCompose (forget (Type w))]
     [HasSheafify J AddCommGrpCat.{w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{w}] :
-    PreservesEpimorphisms (Sheaf.moduleSheafFunctor R) := by
+    PreservesEpimorphisms (CategoryTheory.Sheaf.moduleSheafFunctor R) := by
   change PreservesEpimorphisms
     (SheafOfModules.toSheaf.{w} R ⋙ sheafCompose J (forget AddCommGrpCat.{w}))
   constructor
@@ -237,11 +237,11 @@ lemma preservesEpimorphisms_of_splitEpiCategory
   have : IsSplitEpi f := isSplitEpi_of_epi f
   infer_instance
 
-open AlgebraicGeometry Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
+open _root_.AlgebraicGeometry Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 
 namespace RingedPointSituation
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -253,8 +253,8 @@ of ringed topoi out of the ringed point is the direct image of the underlying sh
 naturally in the module. -/
 def pushforwardModulesUnderlyingIso :
     pushforwardModules s.toRingedToposHom ⋙
-        Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+        CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
         s.toRingedToposHom.toToposHom.pushforward :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => by
     simp only [Functor.comp_map]
@@ -272,8 +272,8 @@ theorem pushforwardModules_exact
   have : HasSheafify s.point.J AddCommGrpCat.{w} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   let F := pushforwardModules s.toRingedToposHom
-  let Uₚ := Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)
-  let Uₓ := Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+  let Uₚ := CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)
+  let Uₓ := CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   let f := s.toRingedToposHom.toToposHom
   have h_underlying : F ⋙ Uₓ ≅ Uₚ ⋙ f.pushforward := s.pushforwardModulesUnderlyingIso
   have hlim : PreservesFiniteLimits F := by
@@ -338,8 +338,8 @@ theorem pullbackPushforwardModules_counit_epi
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) :
     Epi ((pullbackAdjPushforwardModules s.toRingedToposHom).counit.app M) := by
   let adj := pullbackAdjPushforwardModules s.toRingedToposHom
-  let Uₚ := Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)
-  let Uₓ := Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+  let Uₚ := CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)
+  let Uₓ := CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   have hp : p.pushforward.Faithful := by
     have : ∀ A : Type w, Epi (p.adj.counit.app A) := fun A => inferInstance
     exact p.adj.faithful_R_of_epi_counit_app
@@ -362,12 +362,12 @@ theorem pullbackPushforwardModules_counit_underlying
     [HasWeakSheafify s.point.J AddCommGrpCat.{w}]
     [s.point.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
         ((pullbackAdjPushforwardModules s.toRingedToposHom).counit.app M) =
       s.pullbackUnderlyingImageIso.hom.app
           ((pushforwardModules s.toRingedToposHom).obj M) ≫
         s.toRingedToposHom.toToposHom.adj.counit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M) := by
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M) := by
   have h1 : (pullbackAdjPushforwardModules s.toRingedToposHom).counit.app M =
       s.extendScalarsFSharpIsoRestrictScalars.hom.app
           ((inverseImageModules s.toRingedToposHom.toToposHom
@@ -380,26 +380,26 @@ theorem pullbackPushforwardModules_counit_underlying
                 s.toRingedToposHom.fSharpInverseImage).obj M)) ≫
           s.ringIsoRestrictScalarsAdjunction.counit.app M :=
     comp_counit_app_of_leftAdjointUniq _ _ _ M
-  have h2 : (Sheaf.moduleSheafFunctor
+  have h2 : (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf s.toRingedToposHom.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map
         ((inverseImageAdjDirectImageModules s.toRingedToposHom.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).counit.app
           ((SheafOfModules.restrictScalars s.toRingedToposHom.fSharpInverseImage).obj M)) =
       s.toRingedToposHom.toToposHom.adj.counit.app
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M) :=
     moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit_app _ _ _
-  have h3 : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
+  have h3 : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
       ((SheafOfModules.restrictScalars s.ringIso.inv).map
           ((inverseImageAdjDirectImageModules s.toRingedToposHom.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).counit.app
             ((SheafOfModules.restrictScalars s.toRingedToposHom.fSharpInverseImage).obj M)) ≫
         s.ringIsoRestrictScalarsAdjunction.counit.app M) =
       s.toRingedToposHom.toToposHom.adj.counit.app
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M) := by
-    refine ((Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M) := by
+    refine ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map_comp _ _).trans ?_
-    refine (congrArg (fun z => (Sheaf.moduleSheafFunctor
+    refine (congrArg (fun z => (CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
       ((SheafOfModules.restrictScalars s.ringIso.inv).map
         ((inverseImageAdjDirectImageModules s.toRingedToposHom.toToposHom
@@ -408,15 +408,15 @@ theorem pullbackPushforwardModules_counit_underlying
             s.toRingedToposHom.fSharpInverseImage).obj M))) ≫ z)
       (s.moduleSheafFunctor_map_ringIsoRestrictScalarsAdjunction_counit_app M)).trans ?_
     exact (Category.comp_id _).trans h2
-  have h4 := congrArg (fun z => (Sheaf.moduleSheafFunctor
+  have h4 := congrArg (fun z => (CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
       (s.extendScalarsFSharpIsoRestrictScalars.hom.app
         ((inverseImageModules s.toRingedToposHom.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
           ((pushforwardModules s.toRingedToposHom).obj M))) ≫ z) h3
-  exact (congrArg (Sheaf.moduleSheafFunctor
+  exact (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map h1).trans
-    (((Sheaf.moduleSheafFunctor
+    (((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map_comp _ _).trans h4)
 
 /-- **The canonical identification `p⁻¹p_*M = (p^*p_*M)^♭`**: the stalk of the underlying sheaf
@@ -430,18 +430,18 @@ def pullbackPushforwardStalkIso
     [HasWeakSheafify s.point.J AddCommGrpCat.{w}]
     [s.point.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) :
-    s.pointEquiv.functor.obj ((Sheaf.moduleSheafFunctor
+    s.pointEquiv.functor.obj ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).obj
         ((s.toRingedToposHom.pullbackModules).obj
           ((pushforwardModules s.toRingedToposHom).obj M))) ≅
       p.inverseImage.obj (p.pushforward.obj (s.pointEquiv.functor.obj
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).obj M))) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).obj M))) :=
   s.pointEquiv.functor.mapIso
       (s.pullbackUnderlyingImageIso.app ((pushforwardModules s.toRingedToposHom).obj M)) ≪≫
     s.pointEquiv.functor.mapIso (s.toRingedToposHom.toToposHom.inverseImage.mapIso
       (s.toRingedToposHom.toToposHom.pushforward.mapIso
         (s.pointEquiv.unitIso.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M)))) ≪≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M)))) ≪≫
     s.inverseImageIso.app _ ≪≫
     p.inverseImage.mapIso (s.pointPushforwardIso.app _)
 
@@ -457,16 +457,16 @@ theorem pullbackPushforwardModules_counit_stalk
     [HasWeakSheafify s.point.J AddCommGrpCat.{w}]
     [s.point.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
       s.pointEquiv.functor).map
         ((pullbackAdjPushforwardModules s.toRingedToposHom).counit.app M) =
       (s.pullbackPushforwardStalkIso M).hom ≫
         p.adj.counit.app (s.pointEquiv.functor.obj
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).obj M)) := by
   have h1 := equivalence_functor_map_counit_app
     s.toRingedToposHom.toToposHom.adj s.pointEquiv s.inverseImageIso p.adj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M)
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) M)
   have h2 := congrArg (fun z => s.pointEquiv.functor.map
       (s.pullbackUnderlyingImageIso.hom.app
         ((pushforwardModules s.toRingedToposHom).obj M)) ≫ z) h1

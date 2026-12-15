@@ -45,21 +45,23 @@ being closed with closed image.  So `X_{U'}` is split by an open and closed subs
 * [Stacks Project, Tag 03H0](https://stacks.math.columbia.edu/tag/03H0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The morphism of spaces induced by an étale morphism of the site is flat. -/
 private theorem isFlat_schemeSpaceMap_of_etale {T T₂ : BigFppfOver B S hS} (ν : T₂ ⟶ T)
-    (hνet : Etale ((BigFppfOver.toScheme B S hS).map ν)) : IsFlat B S hS (schemeSpaceMap ν).hom :=
+    (hνet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)) : IsFlat B S hS (schemeSpaceMap ν).hom :=
   isFlat_of_presheafEtale B S hS ((presheaf_yoneda_map_iff B S hS
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange ν).2 hνet)
 
@@ -69,7 +71,7 @@ private theorem exists_siteObject_affine_isOpenImmersion_of_isOpen {T : BigFppfO
     (t : (BigFppfOver.toScheme B S hS).obj T) {W : Set ((BigFppfOver.toScheme B S hS).obj T)}
     (hW : IsOpen W) (ht : t ∈ W) :
     ∃ (T₂ : BigFppfOver B S hS) (ν : T₂ ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₂) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₂) ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ν) ∧
       IsFlat B S hS (schemeSpaceMap ν).hom ∧
       (∀ y, (BigFppfOver.toScheme B S hS).map ν y ∈ W) ∧
@@ -81,19 +83,19 @@ private theorem exists_siteObject_affine_isOpenImmersion_of_isOpen {T : BigFppfO
   obtain ⟨T₂, ν, e, hν⟩ := exists_siteObject_toScheme_map_eq B S hS hOc O.ι
   have hopen : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ν) := by
     rw [hν]; infer_instance
-  have : IsAffine O.toScheme := hO₀
+  have : AlgebraicGeometry.IsAffine O.toScheme := hO₀
   let tO : O.toScheme := ⟨t, htO⟩
-  refine ⟨T₂, ν, IsAffine.of_isIso e.hom, hopen, isFlat_schemeSpaceMap_of_etale ν inferInstance,
+  refine ⟨T₂, ν, AlgebraicGeometry.IsAffine.of_isIso e.hom, hopen, isFlat_schemeSpaceMap_of_etale ν inferInstance,
     fun y => hOW ?_, e.inv tO, ?_⟩
-  · rw [hν, Scheme.Hom.comp_apply]
+  · rw [hν, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (e.hom _).property
-  · rw [hν, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply e.inv e.hom, Iso.inv_hom_id]
+  · rw [hν, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply e.inv e.hom, Iso.inv_hom_id]
     rfl
 
 /-- In a base change of `f` along `ν`, the two projections of a point lie over the same point. -/
 private theorem pointsToScheme_pointsMap_pullback {T T₂ : BigFppfOver B S hS}
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T) (ν : T₂ ⟶ T)
-    (y : points B S hS (pullback f (schemeSpaceMap ν)).obj) :
+    (y : points B S hS (Limits.pullback f (schemeSpaceMap ν)).obj) :
     pointsToScheme B S hS T (pointsMap B S hS X.obj f.hom
         (pointsMap B S hS _ (pullback.fst f (schemeSpaceMap ν)).hom y)) =
       (BigFppfOver.toScheme B S hS).map ν
@@ -174,7 +176,7 @@ theorem iff_mem_of_isClosed_cover_of_isIso_fSharp {Z : BigFppfOver B S hS}
   let j := pullback.fst f (schemeSpaceMap ν)
   let g := pullback.snd f (schemeSpaceMap ν)
   -- the preimage of `C₁` is open and closed
-  let C : Set (points B S hS (pullback f (schemeSpaceMap ν)).obj) :=
+  let C : Set (points B S hS (Limits.pullback f (schemeSpaceMap ν)).obj) :=
     pointsMap B S hS _ j.hom ⁻¹' C₁
   have hCc : Cᶜ = pointsMap B S hS _ j.hom ⁻¹' C₂ := by
     ext y
@@ -228,12 +230,12 @@ locally Noetherian scheme, and let `f : X ⟶ T` be proper with `𝒪_T ⟶ f_* 
 Then for every point `t` of `T` the fibre `{x ∈ |X| : f(x) = t}` is preconnected; see the module
 documentation for the argument. -/
 theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     [IsIso (smallEtaleRingedToposHom B S hS f).fSharp]
     (t : (BigFppfOver.toScheme B S hS).obj T) :
-    IsPreconnected {x : points B S hS X.obj |
+    _root_.IsPreconnected {x : points B S hS X.obj |
       pointsToScheme B S hS T (pointsMap B S hS X.obj f.hom x) = t} := by
   classical
   rw [isPreconnected_iff_subset_of_disjoint_closed]
@@ -254,13 +256,13 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp {T : BigFppfOver B S hS
     isProper_comp B S hS hVsp X.property hT ρ f.hom hρP hf
   have hmProper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map m) := by
     have hpre : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map m) := by
       rw [hm]
       exact (presheaf_isProper_iff B S hS (ρ ≫ f.hom) hVsp hT
         (by rw [← hm]; exact Functor.relativelyRepresentable.map yoneda m)).mp hcompP
     change (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (yoneda.map m) at hpre
     have hpm := MorphismProperty.of_relative_map hpre
     exact hpm
@@ -293,7 +295,7 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp {T : BigFppfOver B S hS
     Stacks.SteinFactorization.exists_etaleNeighborhood_isClopen_of_isProper
     ((BigFppfOver.toScheme B S hS).map m) t P Q (hP₀.preimage hψc) (hQ₀.preimage hψc) hcov' hdisj'
   obtain ⟨Zu, ν, κ, u', -, hκ, hκν, hνet, hκu, hνu⟩ :=
-    exists_affine_siteObject_of_etaleNeighborhood B S hS (inferInstance : IsAffine Tsch) U
+    exists_affine_siteObject_of_etaleNeighborhood B S hS (inferInstance : AlgebraicGeometry.IsAffine Tsch) U
   -- the base change of `f` to `Zu`
   have hflat := isFlat_schemeSpaceMap_of_etale ν hνet
   let sq := IsPullback.of_hasPullback f (schemeSpaceMap ν)
@@ -347,10 +349,10 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp {T : BigFppfOver B S hS
       (z ∈ A' ↔ (BigFppfOver.toScheme B S hS).map a z ∈ P) := by
     intro z hz
     have hsnd : pullback.snd ((BigFppfOver.toScheme B S hS).map m) U.toBase (lam z) = U.point := by
-      rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply, hz, hκu]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_snd, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hκu]
     have hfst : pullback.fst ((BigFppfOver.toScheme B S hS).map m) U.toBase (lam z) =
         (BigFppfOver.toScheme B S hS).map a z := by
-      rw [← Scheme.Hom.comp_apply, pullback.lift_fst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_fst]
     change lam z ∈ A ↔ _
     rw [hAp (lam z) hsnd, hfst]
   -- the points of the base change of the Chow cover, read in `X'`
@@ -432,16 +434,16 @@ an affine open neighbourhood of `t`, which is preconnected by
 `AlgebraicGeometry.Space.isPreconnected_fibre_of_isProper_of_isIso_fSharp`: the base change of
 `f` to the open neighbourhood is proper, with `f_* 𝒪 = 𝒪` by flat base change. -/
 theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp' {T : BigFppfOver B S hS}
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     [IsIso (smallEtaleRingedToposHom B S hS f).fSharp]
     (t : (BigFppfOver.toScheme B S hS).obj T) :
-    IsPreconnected {x : points B S hS X.obj |
+    _root_.IsPreconnected {x : points B S hS X.obj |
       pointsToScheme B S hS T (pointsMap B S hS X.obj f.hom x) = t} := by
   obtain ⟨T₂, ν, haff, hopen, hflat, -, t₂, ht₂⟩ :=
     exists_siteObject_affine_isOpenImmersion_of_isOpen t isOpen_univ (Set.mem_univ t)
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T₂) :=
-    isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map ν)
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T₂) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map ν)
   let j := pullback.fst f (schemeSpaceMap ν)
   let g := pullback.snd f (schemeSpaceMap ν)
   have hfqc : IsQuasiCompact B S hS f.hom := hf.2.1.2
@@ -472,3 +474,4 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp' {T : BigFppfOver B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

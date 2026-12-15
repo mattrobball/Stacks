@@ -75,32 +75,34 @@ pro-étale site by `CategoryTheory.Sheaf.ΓNatIsoSheafSections`.
 * [Stacks Project, Tag 098K](https://stacks.math.columbia.edu/tag/098K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Quasi-compact quasi-separated objects -/
 
 /-- The objects of the small pro-étale site of `X` whose underlying scheme is quasi-compact and
 quasi-separated. These are the objects over which pro-étale cohomology can be computed by finite
 coverings, by `AlgebraicGeometry.ProEtale.exists_qcqsCovering_le`. -/
-def qcqsObjects (X : Scheme.{u}) : Set X.ProEt :=
+def qcqsObjects (X : AlgebraicGeometry.Scheme.{u}) : Set X.ProEt :=
   {U | CompactSpace U.left ∧ QuasiSeparatedSpace U.left}
 
 variable (X) in
 /-- `X` itself, as the identity object, is quasi-compact and quasi-separated as soon as it is. -/
 theorem proEtMkId_mem_qcqsObjects [CompactSpace X] [QuasiSeparatedSpace X] :
-    Scheme.ProEt.mk (𝟙 X) ∈ qcqsObjects X :=
+    AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X) ∈ qcqsObjects X :=
   ⟨inferInstanceAs (CompactSpace X), inferInstanceAs (QuasiSeparatedSpace X)⟩
 
 /-- A fibre product of two quasi-compact quasi-separated objects of the small pro-étale site
@@ -111,14 +113,14 @@ theorem compactSpace_quasiSeparatedSpace_pullback {U V W : X.ProEt} (f : V ⟶ U
     [QuasiSeparatedSpace U.left] [CompactSpace V.left] [QuasiSeparatedSpace V.left]
     [CompactSpace W.left] [QuasiSeparatedSpace W.left] :
     CompactSpace (pullback f g).left ∧ QuasiSeparatedSpace (pullback f g).left := by
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
   let e := PreservesPullback.iso q f g
-  have : CompactSpace ↥(pullback (q.map f) (q.map g) : Scheme) := by
-    change CompactSpace ↥(pullback f.left g.left : Scheme)
+  have : CompactSpace ↥(pullback (q.map f) (q.map g) : AlgebraicGeometry.Scheme) := by
+    change CompactSpace ↥(pullback f.left g.left : AlgebraicGeometry.Scheme)
     infer_instance
-  have : QuasiSeparatedSpace ↥(pullback (q.map f) (q.map g) : Scheme) := by
-    change QuasiSeparatedSpace ↥(pullback f.left g.left : Scheme)
-    exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst f.left g.left)
+  have : QuasiSeparatedSpace ↥(pullback (q.map f) (q.map g) : AlgebraicGeometry.Scheme) := by
+    change QuasiSeparatedSpace ↥(pullback f.left g.left : AlgebraicGeometry.Scheme)
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst f.left g.left)
   exact ⟨e.inv.homeomorph.compactSpace,
     (quasiSeparatedSpace_congr e.hom.homeomorph).mpr inferInstance⟩
 
@@ -150,56 +152,56 @@ do cover. Each member of the refinement is weakly étale over `X`, being the com
 morphism into a member of the family with that member's structure morphism, so it is again an
 object of the site. -/
 theorem exists_finite_affine_covering_le (U : X.ProEt) [CompactSpace U.left]
-    [QuasiSeparatedSpace U.left] (S : Sieve U) (hS : S ∈ Scheme.ProEt.topology X U) :
+    [QuasiSeparatedSpace U.left] (S : Sieve U) (hS : S ∈ AlgebraicGeometry.Scheme.ProEt.topology X U) :
     ∃ E : PreZeroHypercover.{u + 1} U, Finite E.I₀ ∧
-      E.presieve₀ ∈ Scheme.ProEt.precoverage X U ∧ E.sieve₀ ≤ S ∧
-      ∀ i, IsAffine (E.X i).left := by
+      E.presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage X U ∧ E.sieve₀ ≤ S ∧
+      ∀ i, AlgebraicGeometry.IsAffine (E.X i).left := by
   classical
-  let : (Scheme.ProEt.precoverage X).IsStableUnderComposition := by
-    dsimp [Scheme.ProEt.precoverage]; infer_instance
-  let : (Scheme.ProEt.precoverage X).IsStableUnderBaseChange := by
-    dsimp [Scheme.ProEt.precoverage]; infer_instance
-  let : (Scheme.ProEt.precoverage X).HasIsos := by
-    dsimp [Scheme.ProEt.precoverage]; infer_instance
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).IsStableUnderComposition := by
+    dsimp [AlgebraicGeometry.Scheme.ProEt.precoverage]; infer_instance
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).IsStableUnderBaseChange := by
+    dsimp [AlgebraicGeometry.Scheme.ProEt.precoverage]; infer_instance
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).HasIsos := by
+    dsimp [AlgebraicGeometry.Scheme.ProEt.precoverage]; infer_instance
   obtain ⟨R, hR, hRS⟩ := Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition.mp hS
   obtain ⟨E, hER⟩ := Precoverage.mem_iff_exists_zeroHypercover.mp hR
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
-  have hE : (E.toPreZeroHypercover.map q).presieve₀ ∈ Scheme.proetalePrecoverage U.left := by
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
+  have hE : (E.toPreZeroHypercover.map q).presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage U.left := by
     rw [PreZeroHypercover.presieve₀_map]
     exact E.mem₀
-  let V₀ : U.left.Cover (Scheme.precoverage @WeaklyEtale) :=
+  let V₀ : U.left.Cover (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) :=
     { E.toPreZeroHypercover.map q with mem₀ := hE.2 }
-  let : QuasiCompactCover V₀.toPreZeroHypercover :=
-    Scheme.presieve₀_mem_qcPrecoverage_iff.mp hE.1
-  let : MorphismProperty.RespectsLeft @WeaklyEtale @IsOpenImmersion := ⟨by
+  let : AlgebraicGeometry.QuasiCompactCover V₀.toPreZeroHypercover :=
+    AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hE.1
+  let : MorphismProperty.RespectsLeft @AlgebraicGeometry.WeaklyEtale @AlgebraicGeometry.IsOpenImmersion := ⟨by
     intro A B C i hi f hf
-    let : Etale i := inferInstance
-    let : WeaklyEtale i := inferInstance
+    let : AlgebraicGeometry.Etale i := inferInstance
+    let : AlgebraicGeometry.WeaklyEtale i := inferInstance
     exact inferInstance⟩
-  obtain ⟨V, f, hfin, hopen⟩ := QuasiCompactCover.exists_hom V₀
+  obtain ⟨V, f, hfin, hopen⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom V₀
   let := hfin
   let Vobj (i : V.I₀) : X.ProEt := by
-    let : WeaklyEtale (V.cover.f i) := V.cover.map_prop i
-    exact Scheme.ProEt.mk (V.cover.f i ≫ U.hom)
+    let : AlgebraicGeometry.WeaklyEtale (V.cover.f i) := V.cover.map_prop i
+    exact AlgebraicGeometry.Scheme.ProEt.mk (V.cover.f i ≫ U.hom)
   let F : PreZeroHypercover.{u + 1} U :=
     { I₀ := V.I₀, X := Vobj, f i := MorphismProperty.Over.homMk (V.cover.f i) rfl }
   have hMap : F.map q = V.cover.toPreZeroHypercover := by
     apply PreZeroHypercover.ext rfl
-    all_goals simp [F, Vobj, q, Scheme.ProEt.forget, MorphismProperty.Over.forget,
-      MorphismProperty.Comma.forget, Over.forget, Scheme.ProEt.mk]
-  have haff (i : V.I₀) : IsAffine (V.cover.X i) := inferInstanceAs (IsAffine (Spec (V.X i)))
-  have hVqc : QuasiCompactCover V.cover.toPreZeroHypercover := by
+    all_goals simp [F, Vobj, q, AlgebraicGeometry.Scheme.ProEt.forget, MorphismProperty.Over.forget,
+      MorphismProperty.Comma.forget, Over.forget, AlgebraicGeometry.Scheme.ProEt.mk]
+  have haff (i : V.I₀) : AlgebraicGeometry.IsAffine (V.cover.X i) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X i)))
+  have hVqc : AlgebraicGeometry.QuasiCompactCover V.cover.toPreZeroHypercover := by
     have : Finite V.cover.I₀ := hfin
     exact ⟨fun {W} hW => IsCompactOpenCovered.of_finite_of_isSpectralMap
       (fun i => by
         let := haff i
-        let : QuasiCompact (V.cover.f i) := quasiCompact_of_compactSpace _
+        let : AlgebraicGeometry.QuasiCompact (V.cover.f i) := AlgebraicGeometry.quasiCompact_of_compactSpace _
         exact (V.cover.f i).isSpectralMap)
       (fun x _ => ⟨V.idx x, V.covers x⟩) W.is_open' hW.isCompact⟩
   refine ⟨F, hfin, ?_, ?_, haff⟩
-  · change Presieve.map q F.presieve₀ ∈ Scheme.proetalePrecoverage U.left
+  · change Presieve.map q F.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage U.left
     rw [← PreZeroHypercover.presieve₀_map, hMap]
-    exact ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hVqc, V.cover.mem₀⟩
+    exact ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hVqc, V.cover.mem₀⟩
   · apply (Sieve.generate_le_iff _ _).mpr
     rintro Y g ⟨i⟩
     let a : F.X i ⟶ E.X (f.s₀ i) :=
@@ -217,27 +219,27 @@ theorem exists_finite_affine_covering_le (U : X.ProEt) [CompactSpace U.left]
 /-- The finite covering families of an object of the small pro-étale site by objects with affine
 underlying scheme, all of whose iterated fibre products are quasi-compact and
 quasi-separated. -/
-def qcqsCovering (X : Scheme.{u}) (U : X.ProEt) : Set (PreZeroHypercover.{u + 1} U) :=
+def qcqsCovering (X : AlgebraicGeometry.Scheme.{u}) (U : X.ProEt) : Set (PreZeroHypercover.{u + 1} U) :=
   {E | Stacks.Cohomology.HasIntersectionsIn (qcqsObjects X) E ∧
-    E.presieve₀ ∈ Scheme.ProEt.precoverage X U ∧ ∀ i, IsAffine (E.X i).left}
+    E.presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage X U ∧ ∀ i, AlgebraicGeometry.IsAffine (E.X i).left}
 
 /-- A covering family of `qcqsCovering` is a covering family of the small pro-étale
 topology. -/
 theorem sieve₀_mem_topology_of_mem_qcqsCovering (U : X.ProEt)
     (E : PreZeroHypercover.{u + 1} U) (hE : E ∈ qcqsCovering X U) :
-    E.sieve₀ ∈ Scheme.ProEt.topology X U :=
+    E.sieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.topology X U :=
   Precoverage.generate_mem_toGrothendieck hE.2.1
 
 /-- **The finite affine coverings are cofinal.** Every covering sieve of a quasi-compact
 quasi-separated object of the small pro-étale site contains a member of `qcqsCovering`. -/
 theorem exists_qcqsCovering_le (U : X.ProEt) (hU : U ∈ qcqsObjects X)
-    (S : Sieve U) (hS : S ∈ Scheme.ProEt.topology X U) :
+    (S : Sieve U) (hS : S ∈ AlgebraicGeometry.Scheme.ProEt.topology X U) :
     ∃ E ∈ qcqsCovering X U, E.sieve₀ ≤ S := by
   have := hU.1
   have := hU.2
   obtain ⟨E, hfin, hcover, hle, haff⟩ := exists_finite_affine_covering_le U S hS
   have hmember (i : E.I₀) : E.X i ∈ qcqsObjects X := by
-    have : IsAffine (E.X i).left := haff i
+    have : AlgebraicGeometry.IsAffine (E.X i).left := haff i
     exact ⟨inferInstance, inferInstance⟩
   refine ⟨E, ⟨⟨hfin, hU, hmember, fun n A ↦ ?_⟩, hcover, haff⟩, hle⟩
   exact Stacks.Cohomology.exists_widePullback_in (qcqsObjects X)
@@ -261,10 +263,10 @@ attribute [local instance] Stacks.Cohomology.ColimitsOfCohomology.additive_sheaf
 the coefficient universe: the site is essentially small there, abelian groups in that universe
 are Grothendieck abelian, and sheafification transports the axioms along the equivalence with a
 small model. -/
-theorem isGrothendieckAbelian_sheaf_proetale (X : Scheme.{u}) :
+theorem isGrothendieckAbelian_sheaf_proetale (X : AlgebraicGeometry.Scheme.{u}) :
     haveI := hasSheafify_proetale.{u, v} X
     IsGrothendieckAbelian.{max (u + 1) v}
-      (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :=
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :=
   haveI := hasSheafify_proetale.{u, v} X
   Sheaf.isGrothendieckAbelian_of_essentiallySmall _ _
 
@@ -272,8 +274,8 @@ attribute [local instance] isGrothendieckAbelian_sheaf_proetale
 
 /-- Abelian sheaves on the small pro-étale site have enough injectives, being a Grothendieck
 abelian category. -/
-theorem enoughInjectives_sheaf_proetale (X : Scheme.{u}) :
-    EnoughInjectives (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :=
+theorem enoughInjectives_sheaf_proetale (X : AlgebraicGeometry.Scheme.{u}) :
+    EnoughInjectives (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :=
   haveI := hasSheafify_proetale.{u, v} X
   CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
@@ -292,14 +294,14 @@ underlying scheme are cofinal among the coverings of such a `U`, and their itera
 products are again quasi-compact and quasi-separated. -/
 theorem isIso_colimit_post_rightDerived_sheafSections_proetale (p : ℕ) (U : X.ProEt)
     (hU : U ∈ qcqsObjects X) {I : Type (max (u + 1) v)} [SmallCategory I] [IsFiltered I]
-    (F : I ⥤ Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
+    (F : I ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     haveI := hasSheafify_proetale.{u, v} X
-    IsIso (colimit.post F (((sheafSections (Scheme.ProEt.topology X)
+    IsIso (colimit.post F (((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X)
       AddCommGrpCat.{max (u + 1) v}).obj (op U)).rightDerived p)) :=
   haveI := hasSheafify_proetale.{u, v} X
   Stacks.Cohomology.isIso_colimit_post_rightDerived_sheafSections_largeCoefficients.{v, u + 1,
       u, u + 1}
-    (Scheme.ProEt.topology X) (qcqsObjects X) (qcqsCovering X)
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (qcqsObjects X) (qcqsCovering X)
     sieve₀_mem_topology_of_mem_qcqsCovering (fun _ _ hE ↦ hE.1) exists_qcqsCovering_le p U hU F
 
 /-- **Stacks 0739 for the pro-étale cohomology of a quasi-compact quasi-separated scheme.** Let
@@ -314,24 +316,25 @@ Pro-étale cohomology is the right derived functor of global sections, which is 
 the final object `X ⟶ X` of the small pro-étale site; that object is quasi-compact and
 quasi-separated, so this is the case `U = X` of
 `AlgebraicGeometry.ProEtale.isIso_colimit_post_rightDerived_sheafSections_proetale`. -/
-theorem isIso_colimit_post_rightDerived_Γ_proetale (X : Scheme.{u})
+theorem isIso_colimit_post_rightDerived_Γ_proetale (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] (p : ℕ)
     {I : Type (max (u + 1) v)} [SmallCategory I] [IsFiltered I]
-    (F : I ⥤ Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
+    (F : I ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     haveI := hasSheafify_proetale.{u, v} X
-    IsIso (colimit.post F ((Sheaf.Γ (Scheme.ProEt.topology X)
+    IsIso (colimit.post F ((Sheaf.Γ (AlgebraicGeometry.Scheme.ProEt.topology X)
       AddCommGrpCat.{max (u + 1) v}).rightDerived p)) :=
   haveI := hasSheafify_proetale.{u, v} X
   by
-  let : MorphismProperty.ContainsIdentities @WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
-  have hT : IsTerminal (Scheme.ProEt.mk (𝟙 X)) := MorphismProperty.Over.mkIdTerminal _ _
+  let : MorphismProperty.ContainsIdentities @AlgebraicGeometry.WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
+  have hT : IsTerminal (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) := MorphismProperty.Over.mkIdTerminal _ _
   have := isIso_colimit_post_rightDerived_sheafSections_proetale.{v} p
-    (Scheme.ProEt.mk (𝟙 X)) (proEtMkId_mem_qcqsObjects X) F
+    (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) (proEtMkId_mem_qcqsObjects X) F
   exact Stacks.Cohomology.isIso_colimit_post_of_natIso F _ _
     (Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
-      (Sheaf.ΓNatIsoSheafSections (Scheme.ProEt.topology X)
+      (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.Scheme.ProEt.topology X)
         AddCommGrpCat.{max (u + 1) v} hT) p).symm
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

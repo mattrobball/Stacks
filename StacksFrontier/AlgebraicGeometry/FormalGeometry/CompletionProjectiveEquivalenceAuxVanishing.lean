@@ -183,7 +183,7 @@ public theorem isCoherent_piece [IsLocallyNoetherian X]
     (hP : ∀ (U : X.affineOpens) (m : ℤ), Module.Finite Γ(X, U.val) Γ(algPiece P m, U.val))
     (M : SheafOfModules.GradedModule P)
     (hqc : ∀ n : ℤ, (M.piece n).IsQuasicoherent) (hft : IsFiniteTypeOnAffine M) (n : ℤ) :
-    (modPiece M n).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (modPiece M n)) := by
   have : (modPiece M n).IsQuasicoherent := hqc n
   have : (modPiece M n).IsFiniteType :=
     Stacks.AlgebraicGeometry.TopDegreeFiniteType.isFiniteType_of_forall_moduleFinite_sections

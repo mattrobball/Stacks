@@ -57,15 +57,17 @@ transported at all.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Vanishing where the source module has no sections -/
 
@@ -125,11 +127,11 @@ of scalars appears on its right-hand side is the map on sections over the chart 
 (`AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_map_val_app_idEtaleChart`), which is
 zero by hypothesis, and the extension of scalars of the zero map is zero. -/
 theorem modulePullback_map_val_app_eq_zero_of_val_app_eq_zero {X' Y : AlgebraicSpaces B S hS}
-    (f : X' ⟶ Y) {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (u : M ⟶ N)
+    (f : X' ⟶ Y) {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (u : M ⟶ N)
     (d : ChartDiagram B S hS X'.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (h : u.val.app (op d.V) = 0) :
     ((modulePullback B S hS f).map u).val.app (op d.U) = 0 := by
   let : Algebra
@@ -152,3 +154,4 @@ theorem modulePullback_map_val_app_eq_zero_of_val_app_eq_zero {X' Y : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

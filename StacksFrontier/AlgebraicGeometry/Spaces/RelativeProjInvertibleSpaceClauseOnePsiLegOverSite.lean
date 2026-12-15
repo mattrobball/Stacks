@@ -28,20 +28,22 @@ proved by `subst`, so that no factor is converted between the two spellings.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism equal to the inverse comparison `(ι ≫ f)^*M ≅ ι^*f^*M` of Stacks 03LU followed
 by the inverse image `ι^*ψ` of `ψ : f^*M ⟶ L`, read over a second spelling of the site**: the
 equation over `B₁` gives the same equation over `B₂ = B₁`, for heterogeneously equal leaves. -/
 theorem eq_compIso_inv_comp_map_of_site_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {U₁ X₁ Y₁ : AlgebraicSpaces B₁ S₁ hS₁} {ι₁ : U₁ ⟶ X₁} {f₁ : X₁ ⟶ Y₁}
     {M₁ : Modules.{u, u} B₁ S₁ hS₁ Y₁.obj Y₁.property}
     {Lx₁ : Modules.{u, u} B₁ S₁ hS₁ X₁.obj X₁.property}
@@ -69,6 +71,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -120,3 +123,4 @@ theorem clauseOnePsiLeg_eq_overSite :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

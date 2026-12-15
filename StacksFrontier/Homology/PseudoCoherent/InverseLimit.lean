@@ -38,7 +38,7 @@ ring is replaced by its canonically equivalent small copy, as for Tag 0CYB.
 -/
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StacksDraft.PseudoCoherence
+open _root_.Stacks.StacksDraft.PseudoCoherence
 
 attribute [local instance] HasDerivedCategory.standard
 

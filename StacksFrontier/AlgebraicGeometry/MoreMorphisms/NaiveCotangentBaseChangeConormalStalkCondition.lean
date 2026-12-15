@@ -91,9 +91,9 @@ bookkeeping is done in bare categories (`map_inv_comp_comp_eq`, `coeff_comp_eq_o
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf structureSheafMap
   homEquiv_inverseImageStructureMap)
@@ -962,7 +962,7 @@ abbrev towerCanonicalPresentation :=
 instance isLocallySurjective_towerCanonicalPresentation :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.toRingedSpace.carrier)
       (towerCanonicalPresentation i h).hom :=
-  canonicalPresentation_isLocallySurjective _ _ _ _
+  SheafOfModules.canonicalPresentation_isLocallySurjective _ _ _ _
 
 /-- The presentation `R[𝒪_X] ⟶ 𝒪_X` attached to the identity of `𝒪_X` is locally surjective. -/
 instance isLocallySurjective_towerPresentationId :

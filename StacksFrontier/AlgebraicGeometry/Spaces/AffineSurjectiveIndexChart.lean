@@ -49,15 +49,17 @@ with `V` over `U`.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -67,10 +69,10 @@ variable {X Y : AlgebraicSpaces B S hS}
 an affine étale scheme chart `V` of `Y` there is an étale scheme chart of `X` above `X ×_Y V`
 whose underlying scheme is affine and whose morphism to `X ×_Y V` is surjective on points. -/
 theorem exists_isAffine_isSurjective_index (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (hf : IsQuasiCompact B S hS f.hom) :
     ∃ j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS X.obj).obj j.right.unop))
         ∧ IsSurjective B S hS ((SpacesEtale.toSpaces B S hS X).map j.hom.unop).hom := by
   obtain ⟨W, p, hWaff, hpsurj, hpEtale⟩ :=
@@ -188,7 +190,7 @@ variable {V : SmallEtale B S hS Y.obj} (m : V ⟶ U)
 /-- The underlying morphism of schemes of a morphism of étale scheme charts of `Y` is étale,
 by part (2) of Stacks 03EC. -/
 theorem etale_toOver_map_of_smallEtale :
-    Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y.obj).map m)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y.obj).map m)) :=
   etale_of_comp_etale_chart B S hS V.property U.property (CostructuredArrow.w m.hom)
 
 /-- The cartesian square of schemes exhibiting the fibre product of the chart of an index
@@ -210,7 +212,7 @@ theorem isPullback_pullbackIndexChart :
 
 /-- The projection of the fibre product to the chart of the given index object is étale. -/
 theorem etale_pullback_fst_chartBaseChangeMap :
-    Etale ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (pullback.fst (chartBaseChangeMap B S hS f U j₀)
         ((SmallEtale.toOver B S hS Y.obj).map m))) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -279,16 +281,16 @@ surjective onto `X ×_Y U`. Then the fibre product of the chart of `j₀` with `
 schemes identifying it as that fibre product is cartesian. -/
 theorem exists_isAffine_isSurjective_index_pullback (f : X ⟶ Y) {U V : SmallEtale B S hS Y.obj}
     (m : V ⟶ U)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (j₀ : StructuredArrow (op (chartBaseChange B S hS f U)) (comparisonFunctor B S hS X).op)
-    (hj₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hj₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj j₀.right.unop)))
     (hj₀ : IsSurjective B S hS ((SpacesEtale.toSpaces B S hS X).map j₀.hom.unop).hom) :
     ∃ (j₁ : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
       (r : (SmallEtale.toOver B S hS X.obj).obj j₁.right.unop ⟶
             (SmallEtale.toOver B S hS X.obj).obj j₀.right.unop),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS X.obj).obj j₁.right.unop))
         ∧ IsSurjective B S hS ((SpacesEtale.toSpaces B S hS X).map j₁.hom.unop).hom
         ∧ IsPullback
@@ -298,15 +300,15 @@ theorem exists_isAffine_isSurjective_index_pullback (f : X ⟶ Y) {U V : SmallEt
             ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f U j₀)) := by
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Y.obj).obj U)) := hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Y.obj).obj V)) := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS X.obj).obj j₀.right.unop)) := hj₀aff
   refine ⟨pullbackIndex B S hS f j₀ m,
     pullback.fst (chartBaseChangeMap B S hS f U j₀) ((SmallEtale.toOver B S hS Y.obj).map m),
-    IsAffine.of_isPullback (isPullback_pullbackIndexChart B S hS f j₀ m), ?_, ?_⟩
+    AlgebraicGeometry.IsAffine.of_isPullback (isPullback_pullbackIndexChart B S hS f j₀ m), ?_, ?_⟩
   · have hsq := isPullback_chartLift_of_isPullback B S hS f j₀
       (pullbackChartDiagram B S hS f j₀ m) m (pullbackIndexChartHom B S hS f j₀ m)
       (((IsPullback.of_hasPullback (chartBaseChangeMap B S hS f U j₀)
@@ -318,3 +320,4 @@ theorem exists_isAffine_isSurjective_index_pullback (f : X ⟶ Y) {U V : SmallEt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

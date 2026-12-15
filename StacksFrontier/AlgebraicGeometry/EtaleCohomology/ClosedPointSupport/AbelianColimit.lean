@@ -57,13 +57,15 @@ preserves colimits; the vertex is moved onto the given sheaf by the unit isomorp
 * [Stacks Project, Tag 04FS](https://stacks.math.columbia.edu/tag/04FS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `ULift ℤ` is a Noetherian ring, being isomorphic to `ℤ`. -/
 private instance isNoetherianRing_uliftInt : IsNoetherianRing (ULift.{v} ℤ) :=
@@ -89,7 +91,7 @@ private theorem isZero_equivalence_functor_obj_iff {A : Type*} [Category* A] {A'
 /-- Postcomposing the values of a presheaf on the small étale site with an equivalence of
 coefficient categories changes neither the geometric stalk, which is a colimit the equivalence
 preserves, nor the vanishing of it. -/
-private theorem isZero_etaleStalk_comp_equivalence_iff (B : BigEtaleSite.{u}) (S : Scheme.{u})
+private theorem isZero_etaleStalk_comp_equivalence_iff (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (p : GeometricPoint S) {A : Type*} [Category* A]
     [HasColimitsOfSize.{u, u} A] {A' : Type*} [Category* A'] [HasColimitsOfSize.{u, u} A']
     (e : A ≌ A') (F : (SmallEtale B S hS)ᵒᵖ ⥤ A) :
@@ -113,7 +115,7 @@ public def addCommGrpCatEquivULiftIntModuleCat :
 `ULift ℤ`-modules**, by postcomposition with
 `AlgebraicGeometry.addCommGrpCatEquivULiftIntModuleCat`. -/
 @[sga "4 IV 11.1.5" "small étale topos"]
-public def sheafAddCommGrpCatEquivULiftIntModuleCat (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public def sheafAddCommGrpCatEquivULiftIntModuleCat (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1} ≌
       Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} (ULift.{u + 1} ℤ)) := by
@@ -159,7 +161,7 @@ at `Λ = ULift ℤ`, transported along the equivalence
 not transported: it is a property of the sheaf of modules, and asserting it of the abelian sheaf
 would be a different statement. -/
 public theorem exists_isFilteredColimit_isClosed_support_abelian
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (E : Set X.obj) (hE : StableUnderSpecialization E)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hsupp : supportSheaf B X.obj X.property F ⊆ E) :
@@ -185,3 +187,4 @@ public theorem exists_isFilteredColimit_isClosed_support_abelian
 end AlgebraicGeometry
 
 end
+end Stacks

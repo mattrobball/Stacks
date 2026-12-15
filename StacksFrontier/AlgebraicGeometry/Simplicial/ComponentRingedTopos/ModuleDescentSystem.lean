@@ -42,9 +42,10 @@ natural in the sheaf, and so preserves the operations transported along the dire
 * [Stacks Project, Tag 07TH](https://stacks.math.columbia.edu/tag/07TH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Sheaves.RingedToposModules
 open scoped Simplicial
 
@@ -552,7 +553,7 @@ theorem ringRestriction_sectionsRingHom_self (n : SimplexCategory) (U : S.compon
   change ((S.totalRingSheaf O).obj.map (eqToHom (inclusion_obj_fibre ((S.inclusion n).obj U))).op ≫
       (S.totalRingSheaf O).obj.map
         (eqToHom (inclusion_obj_fibre ((S.inclusion n).obj U)).symm).op).hom r = r
-  rw [← Functor.map_comp, ← op_comp, eqToHom_trans, eqToHom_refl, op_id, Functor.map_id]
+  rw [← Functor.map_comp, ← op_comp, eqToHom_trans, eqToHom_refl, op_id, CategoryTheory.Functor.map_id]
   rfl
 
 /-- **The restriction of the descended sheaf of modules to degree `n` is `N_n`.** -/
@@ -656,3 +657,4 @@ end TotalModule
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

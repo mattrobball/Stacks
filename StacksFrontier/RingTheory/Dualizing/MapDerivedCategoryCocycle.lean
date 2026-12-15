@@ -30,6 +30,7 @@ cochain complex, where `Dualizing.mapDerivedCategoryCompNatIso_hom_app_Q` comput
 comparison through the factorisations `CategoryTheory.Functor.mapDerivedCategoryFactors`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -258,3 +259,4 @@ end UnitRight
 end Dualizing
 
 end
+end Stacks

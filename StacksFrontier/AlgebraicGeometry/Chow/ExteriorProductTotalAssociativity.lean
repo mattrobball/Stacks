@@ -86,7 +86,7 @@ theorem chowExteriorProduct_assoc_of_field (k : Type u) [Field k] {X Y Z : Schem
 
 section Total
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
 
 /-- The exterior product on total Chow groups, `CH_*(X) × CH_*(Y) ⟶ CH_*(X ×_S Y)`: the
@@ -123,7 +123,7 @@ def totalChowPushforwardOfIso {A B : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFini
     DirectSum.lof ℤ ℤ (fun d : ℤ ↦ chowGroup C sB d) d ∘ₗ
       (chowPushforwardOfIso C sA sB e he d).toIntLinearMap
 
-omit [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S] in
+omit [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S] in
 /-- On a homogeneous class, total pushforward along an isomorphism is the pushforward of
 `Stacks.Chow.chowPushforwardOfIso` in the same degree. -/
 @[simp]

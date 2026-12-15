@@ -33,11 +33,13 @@ transition maps.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open scoped TensorProduct
 
 namespace Algebra.FiniteTypeSystem
+open scoped _root_.Algebra
 
 variable {R : Type u} [CommRing R] (R₀ : Subring R)
 
@@ -272,3 +274,4 @@ theorem ringMap_isPushout :
 end Transition
 
 end Algebra.FiniteTypeSystem
+end Stacks

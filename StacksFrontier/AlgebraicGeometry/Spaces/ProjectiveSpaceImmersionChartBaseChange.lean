@@ -33,15 +33,17 @@ morphism `π : Z' ⟶ Z` of its Chow diagram, étale locally on the target.
 * [Stacks Project, Tag 08AR](https://stacks.math.columbia.edu/tag/08AR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProjectiveSpaceImmersion
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {n : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {n : ℕ}
   {hP : B.Contains (projectiveSpaceOver n S)} {X : AlgebraicSpaces B S hS} {Z : BigFppfOver B S hS}
 
 /-- **The 08AQ diagram over an étale chart.**  Let `D : h_Z ⟶ X ×_S P^n_S` be a closed immersion
@@ -74,11 +76,11 @@ theorem exists_chart_isClosedImmersion
   obtain ⟨π, hπ⟩ : ∃ π : hq.pullback v ⟶ Z, yoneda.map π = hq.fst v :=
     ⟨Yoneda.fullyFaithful.preimage (hq.fst v), Yoneda.fullyFaithful.map_preimage _⟩
   have wVP : s ≫ tV = (π ≫ k) ≫ toB := (Over.mkIdTerminal (X := B.obj hS)).hom_ext _ _
-  let L : hq.pullback v ⟶ pullback tV toB := pullback.lift s (π ≫ k) wVP
+  let L : hq.pullback v ⟶ Limits.pullback tV toB := pullback.lift s (π ≫ k) wVP
   have hLf : L ≫ pullback.fst tV toB = s := pullback.lift_fst _ _ _
   have hLs : L ≫ pullback.snd tV toB = π ≫ k := pullback.lift_snd _ _ _
   -- `V ×_S P^n_S ⟶ X ×_S P^n_S`
-  let m' : yoneda.obj (pullback tV toB) ⟶ D.projSpace.obj :=
+  let m' : yoneda.obj (Limits.pullback tV toB) ⟶ D.projSpace.obj :=
     D.isPullback.lift (yoneda.map (pullback.fst tV toB) ≫ v) (yoneda.map (pullback.snd tV toB))
       (hT.hom_ext _ _)
   have hm1 : m' ≫ D.proj.hom = yoneda.map (pullback.fst tV toB) ≫ v := D.isPullback.lift_fst _ _ _
@@ -104,7 +106,7 @@ theorem exists_chart_isClosedImmersion
   have hclL : IsClosedImmersion B S hS (yoneda.map L) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback (IsPullback.of_bot hsq hp hbot)
         D.imm_isClosedImmersion
   have hcl : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map L) :=
@@ -132,3 +134,4 @@ theorem exists_chart_isClosedImmersion
 end AlgebraicGeometry.Space.ProjectiveSpaceImmersion
 
 end
+end Stacks

@@ -43,11 +43,13 @@ independence of the chart (Stacks 0AFM), all of which the library proves.
 * [Stacks Project, Tag 0AFN](https://stacks.math.columbia.edu/tag/0AFN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory MonoidalCategory CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -78,7 +80,7 @@ theorem dimensionSubNat_mono (d : ℕ) {δ δ' : WithBot ℕ∞} (h : δ ≤ δ'
           rw [hL, hR, WithBotTop.coe_le_coe]
           omega
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- One smooth, locally of finite type chart `T ⟶ 𝒳` from an algebraic space which is surjective
 on points and has relative dimension `d` at every point bounds the dimension of `𝒳` above by
@@ -104,10 +106,10 @@ theorem dimension_le_dimensionSubNat_of_chart (𝒳 : AlgebraicStacks.{u, w} B S
 
 section Quotient
 
-variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
-variable (G : Space.GroupAlgebraicSpace C (Spec (.of k)) hk
-    (Space.terminalSpace C (Spec (.of k)) hk).obj
-    (Space.terminalSpace C (Spec (.of k)) hk).property)
+variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+variable (G : Space.GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property)
 
 /-- Let `X` be an algebraic space locally of finite type over a field `k`, and let `G` be a group
 algebraic space locally of finite type over `k`, not necessarily smooth, acting on `X`. Then the
@@ -117,18 +119,18 @@ dimension of `G` is a natural number `m`, and every model of the quotient stack 
 of finite type over the field, smooth or not, acting on an algebraic space locally of finite \
 type; the equality is `dimension_quotientStack_eq_of_isLocallyOfFiniteType`"]
 theorem dimension_quotientStack_le
-    (hGft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom)
-    (X : Over (Space.terminalSpace C (Spec (.of k)) hk).obj) [ModObj G.obj.X X]
-    (hX : IsAlgebraicSpace C (Spec (.of k)) hk X.left)
-    (hXft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk X.hom) :
-    ∃ m : ℕ, Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property = (m : WithBot ℕ∞) ∧
-      ∀ (𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+    (hGft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom)
+    (X : Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj) [ModObj G.obj.X X]
+    (hX : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk X.left)
+    (hXft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk X.hom) :
+    ∃ m : ℕ, Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property = (m : WithBot ℕ∞) ∧
+      ∀ (𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk)
         (_ : StacksRepresentableCFG.EquivalenceOver
-          (quotientStack (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk)
+          (quotientStack (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk)
             G.obj.X X G.property hX).groupoid).p 𝒬.val.val.p),
-        ∃ hN : IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒬,
-          dimension C (Spec (.of k)) hk 𝒬 hN ≤
-            dimensionSubNat (Space.dimension C (Spec (.of k)) hk X.left hX) m := by
+        ∃ hN : IsLocallyNoetherianStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk 𝒬,
+          dimension C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 hN ≤
+            dimensionSubNat (Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk X.left hX) m := by
   obtain ⟨m, hm, -, h⟩ :=
     dimension_quotientStack_eq_of_isLocallyOfFiniteType.{u, w} C hk G hGft X hX hXft
   exact ⟨m, hm, fun 𝒬 e => (h 𝒬 e).imp fun _ h => h.le⟩
@@ -140,13 +142,13 @@ smooth, the dimension of `G` is a natural number `m`, and every model of the cla
 type over the field, smooth or not; the equality is \
 `dimension_classifyingStack_eq_neg_of_isLocallyOfFiniteType`"]
 theorem dimension_classifyingStack_le
-    (hGft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom) :
-    ∃ m : ℕ, Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property = (m : WithBot ℕ∞) ∧
-      ∀ (𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+    (hGft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom) :
+    ∃ m : ℕ, Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property = (m : WithBot ℕ∞) ∧
+      ∀ (𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk)
         (_ : StacksRepresentableCFG.EquivalenceOver (classifyingStack C hk G).val.p
           𝒬.val.val.p),
-        ∃ hN : IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒬,
-          dimension C (Spec (.of k)) hk 𝒬 hN ≤ ((-(m : ℤ) : ℤ) : EInt) := by
+        ∃ hN : IsLocallyNoetherianStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk 𝒬,
+          dimension C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 hN ≤ ((-(m : ℤ) : ℤ) : EInt) := by
   obtain ⟨m, hm, -, h⟩ :=
     dimension_classifyingStack_eq_neg_of_isLocallyOfFiniteType.{u, w} C hk G hGft
   exact ⟨m, hm, fun 𝒬 e => (h 𝒬 e).imp fun _ h => h.le⟩
@@ -158,12 +160,12 @@ model of the classifying stack `BG` is locally Noetherian of negative dimension.
 `BG` has negative dimension, for every group algebraic space of positive dimension locally of \
 finite type over the field, smooth or not"]
 theorem dimension_classifyingStack_lt_zero
-    (hGft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom)
-    (hpos : 0 < Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property)
-    (𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+    (hGft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom)
+    (hpos : 0 < Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property)
+    (𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk)
     (e : StacksRepresentableCFG.EquivalenceOver (classifyingStack C hk G).val.p 𝒬.val.val.p) :
-    ∃ hN : IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒬,
-      dimension C (Spec (.of k)) hk 𝒬 hN < 0 :=
+    ∃ hN : IsLocallyNoetherianStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk 𝒬,
+      dimension C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 hN < 0 :=
   (dimension_classifyingStack_lt_zero_of_isLocallyOfFiniteType_of_pos.{u, w} C hk G hGft
     hpos).2 𝒬 e
 
@@ -172,3 +174,4 @@ end Quotient
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

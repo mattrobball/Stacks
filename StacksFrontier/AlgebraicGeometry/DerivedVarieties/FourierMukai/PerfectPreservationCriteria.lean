@@ -91,25 +91,27 @@ unchanged.
 * [Stacks Project, Tag 0B66](https://stacks.math.columbia.edu/tag/0B66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-! ### Tor amplitude over the base of `L pr_1^* M ⊗^𝐋 K` -/
 
 section TorAmplitude
 
-variable {Z W : Scheme.{u}} (p : Z ⟶ W)
+variable {Z W : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ W)
   [(Stacks.SheafOfModules.Tensor.sheafTensor Z.toRingedSpace.sheaf).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor Z.toRingedSpace.sheaf).obj M).Additive]
   [∀ K L : CochainComplex (Stacks.DerivedTensor.RingedSite.Modules Z.toRingedSpace.sheaf) ℤ,
@@ -162,8 +164,8 @@ end TorAmplitude
 
 section ClauseOne
 
-variable [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
-  [LocallyOfFiniteType g] [QuasiCompact g]
+variable [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+  [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
 
 /-- **[Stacks, Tag 0FYT], clause (1).** Let `S` be Noetherian, let `X ⟶ S` and `Y ⟶ S` be of
 finite type and let `K ∈ D^b_{Coh}(𝒪_{X ×_S Y})` be such that the support of every `H^i(K)` is
@@ -177,7 +179,7 @@ of its hypotheses on `T` derived from those on `K`; see the module documentation
 theorem isPerfect_fourierMukai_of_boundedCoherent_kernel
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (hsupp : ∀ (j : ℤ) (hcl : IsClosed (SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj K))),
       IsProperOver (Limits.pullback.snd f g) ⟨_, hcl⟩)
@@ -186,9 +188,9 @@ theorem isPerfect_fourierMukai_of_boundedCoherent_kernel
       ((Scheme.Hom.derivedScalarRestriction (Limits.pullback.snd f g)).obj K))
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g K).obj M) := by
-  have hXN : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  have hYN : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
-  have hPN : IsNoetherian (Limits.pullback f g) :=
+  have hXN : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hYN : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
+  have hPN : AlgebraicGeometry.IsNoetherian (Limits.pullback f g) :=
     isNoetherian_of_locallyOfFiniteType (Limits.pullback.snd f g)
   obtain ⟨c, d, hcd⟩ :=
     (hasFiniteTorDimension_derivedScalarRestriction_iff (Limits.pullback.snd f g) K).1 hTor
@@ -224,7 +226,7 @@ This is [Stacks, Tag 0A1H] for `pr_2 : X ×_S Y ⟶ Y`, which is of finite prese
 change, with `E = L pr_1^* M`, perfect by [Stacks, Tag 09UA]. -/
 @[stacks 0FYT "part (2)"]
 theorem isPerfect_fourierMukai_of_flatProperSupportFinitelyPresented_kernel
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (G : CochainComplex (Limits.pullback f g).Modules ℤ)
     (hG : FlatProperSupportFinitelyPresented (Limits.pullback.snd f g) G)
     (K : DerivedCategory (Limits.pullback f g).Modules) (e : DerivedCategory.Q.obj G ≅ K)
@@ -253,7 +255,7 @@ presentation and let `K` be perfect. Then `Φ_K` sends `D_perf(𝒪_X)` into `D_
 `R pr_{2,*} T` perfect. -/
 @[stacks 0FYT "part (3)"]
 theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_properFlatFinitePresentation
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K)
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M) :
@@ -270,8 +272,8 @@ let `K` be perfect. Then `Φ_K` sends `D_perf(𝒪_X)` into `D_perf(𝒪_Y)`.
 As in the source this is clause (3): `X ⟶ S` is of finite type over a Noetherian scheme, hence
 locally of finite presentation by [Stacks, Tag 01TX], an instance found by instance search. -/
 @[stacks 0FYT "part (4)"]
-theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_noetherian_properFlat [IsNoetherian S]
-    [IsProper f] [Flat f]
+theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_noetherian_properFlat [AlgebraicGeometry.IsNoetherian S]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K)
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M) :
@@ -288,9 +290,9 @@ The second assertion of [Stacks, Tag 0DI4] makes `T = L pr_1^* M ⊗^𝐋 K` `Y`
 [Stacks, Tag 0DJT] for `pr_2` makes `R pr_{2,*} T` perfect. -/
 @[stacks 0FYT "part (5)"]
 theorem isPerfect_fourierMukai_of_isRelativelyPerfect_kernel_of_properFlatFinitePresentation
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (K : DerivedCategory (Limits.pullback f g).Modules)
-    (hK : (Limits.pullback.snd f g).IsRelativelyPerfect K)
+    (hK : (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect (Limits.pullback.snd f g) K))
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g K).obj M) :=
   open Stacks.AlgebraicGeometry.RelativelyPerfectProperPushforward in
@@ -306,9 +308,9 @@ let `K` be `Y`-perfect. Then `Φ_K` sends `D_perf(𝒪_X)` into `D_perf(𝒪_Y)`
 This is clause (5), `X ⟶ S` being locally of finite presentation by [Stacks, Tag 01TX]. -/
 @[stacks 0FYT "part (6)"]
 theorem isPerfect_fourierMukai_of_isRelativelyPerfect_kernel_of_noetherian_properFlat
-    [IsNoetherian S] [IsProper f] [Flat f]
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
     (K : DerivedCategory (Limits.pullback f g).Modules)
-    (hK : (Limits.pullback.snd f g).IsRelativelyPerfect K)
+    (hK : (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect (Limits.pullback.snd f g) K))
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g K).obj M) :=
   isPerfect_fourierMukai_of_isRelativelyPerfect_kernel_of_properFlatFinitePresentation f g K hK
@@ -317,3 +319,4 @@ theorem isPerfect_fourierMukai_of_isRelativelyPerfect_kernel_of_noetherian_prope
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -66,13 +66,13 @@ new mathematics enters.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex comparisonAppIso)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex complexAdjunction
@@ -96,7 +96,7 @@ modules on a ringed space, where the same category and the same functors have tw
 a rewrite cannot cross between them: the consumer applies this by `exact`, whose definitional
 equality check sees through the difference, instead of rewriting with naturality of the counit,
 whose pattern must match the spelling in the goal. -/
-lemma map_comp_map_map_comp_counit (adj : L ⊣ R) {S : C} {T N : D}
+lemma _root_.Stacks.map_comp_map_map_comp_counit (adj : L ⊣ R) {S : C} {T N : D}
     (u : S ⟶ R.obj T) (v : T ⟶ N) :
     L.map u ≫ L.map (R.map v) ≫ adj.counit.app N =
       (L.map u ≫ adj.counit.app T) ≫ v := by

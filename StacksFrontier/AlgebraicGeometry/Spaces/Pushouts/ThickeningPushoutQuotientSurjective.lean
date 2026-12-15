@@ -25,13 +25,14 @@ epimorphism: on an affine chart diagram this is Stacks 08IG and 08KJ
 * [Stacks Project, Tag 08KJ](https://stacks.math.columbia.edu/tag/08KJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -55,8 +56,9 @@ theorem CategoryTheory.Abelian.exists_cokernel_kernelSubobject_iso {C : Type*} [
       WalkingParallelPair.one⟩
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The transpose of `u : g^*M ⟶ N` read on a chart diagram** is `u` applied to the chart
 section. -/
@@ -90,7 +92,7 @@ variable {A : Modules.{u, u} B S hS V.obj V.property}
     (modulePushforward B S hS (c ≫ a)).obj ((modulePullback B S hS c).obj A)}
   {ψ : (modulePushforward B S hS b).obj B' ⟶
     (modulePushforward B S hS (c ≫ a)).obj ((modulePullback B S hS c).obj A)}
-  {M : Modules.{u, u} B S hS P.obj P.property} (lam : M ⟶ pullback φ ψ)
+  {M : Modules.{u, u} B S hS P.obj P.property} (lam : M ⟶ Limits.pullback φ ψ)
   {u : (modulePullback B S hS a).obj M ⟶ A} {v : (modulePullback B S hS b).obj M ⟶ B'}
   (dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom)
 
@@ -117,11 +119,11 @@ theorem glueSnd_lift (hsnd : lam ≫ pullback.snd φ ψ =
 /-- **A module maps onto the glued module of two of its quotients, on an affine chart
 diagram** (Stacks 08IG and 08KJ). -/
 theorem surjective_lift_app
-    (hU : IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
       BigFppfOver.toScheme B S hS).obj dT.V))
-    (hM : M.IsQuasicoherentOnSite) (hA : A.IsQuasicoherentOnSite)
-    (hB : B'.IsQuasicoherentOnSite) (hθ : IsIso θ) (hu : Epi u) (hv : Epi v)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hB : (SheafOfModules.IsQuasicoherentOnSite B')) (hθ : IsIso θ) (hu : Epi u) (hv : Epi v)
     (hfst : lam ≫ pullback.fst φ ψ = (modulePullbackAdjunction B S hS a).homEquiv M A u)
     (hsnd : lam ≫ pullback.snd φ ψ = (modulePullbackAdjunction B S hS b).homEquiv M B' v)
     (hφ : ∀ x, modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
@@ -159,8 +161,8 @@ theorem surjective_lift_app
 omit dT in
 /-- **A module maps onto the glued module of two of its quotients** (the surjectivity in the
 proof of Stacks 08IW). -/
-theorem epi_lift (hM : M.IsQuasicoherentOnSite) (hA : A.IsQuasicoherentOnSite)
-    (hB : B'.IsQuasicoherentOnSite) (hθ : IsIso θ) (hu : Epi u) (hv : Epi v)
+theorem epi_lift (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hB : (SheafOfModules.IsQuasicoherentOnSite B')) (hθ : IsIso θ) (hu : Epi u) (hv : Epi v)
     (hfst : lam ≫ pullback.fst φ ψ = (modulePullbackAdjunction B S hS a).homEquiv M A u)
     (hsnd : lam ≫ pullback.snd φ ψ = (modulePullbackAdjunction B S hS b).homEquiv M B' v)
     (hφ : ∀ (dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom) x,
@@ -181,7 +183,7 @@ omit E in
 /-- A map into the glued module from two compatible maps into its pieces. -/
 theorem exists_lift_glue (x : M ⟶ (modulePushforward B S hS a).obj A)
     (y : M ⟶ (modulePushforward B S hS b).obj B') (w : x ≫ φ = y ≫ ψ) :
-    ∃ lam : M ⟶ pullback φ ψ, lam ≫ pullback.fst φ ψ = x ∧ lam ≫ pullback.snd φ ψ = y :=
+    ∃ lam : M ⟶ Limits.pullback φ ψ, lam ≫ pullback.fst φ ψ = x ∧ lam ≫ pullback.snd φ ψ = y :=
   ⟨pullback.lift x y w, pullback.lift_fst x y w, pullback.lift_snd x y w⟩
 
 omit E in
@@ -203,8 +205,8 @@ Stacks 08IW): if `λ : M ⟶ G` into the glued module is an epimorphism with com
 of `u` and `v`, the kernel `K` of `λ` has quotient `M/K ≅ G` quasi-coherent and flat over `Y'`,
 whose restrictions to `V` and to `U'` are identified with `A` and with `B'` compatibly with `u`
 and `v`; the quotient is the glued module. -/
-theorem exists_subobject_glue [Epi lam] (hA : A.IsQuasicoherentOnSite)
-    (hB : B'.IsQuasicoherentOnSite) (hθ : IsIso θ)
+theorem exists_subobject_glue [Epi lam] (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hB : (SheafOfModules.IsQuasicoherentOnSite B')) (hθ : IsIso θ)
     (hAf : IsFlatOver B S hS V.property pV.hom A) (hBf : IsFlatOver B S hS U'.property pU'.hom B')
     (hfst : lam ≫ pullback.fst φ ψ = (modulePullbackAdjunction B S hS a).homEquiv M A u)
     (hsnd : lam ≫ pullback.snd φ ψ = (modulePullbackAdjunction B S hS b).homEquiv M B' v)
@@ -218,16 +220,16 @@ theorem exists_subobject_glue [Epi lam] (hA : A.IsQuasicoherentOnSite)
         (E.dWZW dT) (ψ.val.app (op dT.U) y) =
       θ.val.app (op (E.WZ dT)) (modulePullbackChartSection B S hS d B' (E.dWZZ' dT)
         (modulePushforwardCounitApp B S hS b B' (E.dWZ' dT) y))) :
-    ∃ K : Subobject M, (cokernel K.arrow).IsQuasicoherentOnSite ∧
+    ∃ K : Subobject M, (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)) ∧
       IsFlatOver B S hS P.property p.hom (cokernel K.arrow) ∧
       (∃ j : (modulePullback B S hS a).obj (cokernel K.arrow) ⟶ A, IsIso j ∧
         (modulePullback B S hS a).map (cokernel.π K.arrow) ≫ j = u) ∧
       (∃ j : (modulePullback B S hS b).obj (cokernel K.arrow) ⟶ B', IsIso j ∧
         (modulePullback B S hS b).map (cokernel.π K.arrow) ≫ j = v) ∧
-      Nonempty (cokernel K.arrow ≅ pullback φ ψ) := by
+      Nonempty (cokernel K.arrow ≅ Limits.pullback φ ψ) := by
   have := E.isIso_glueCounitFst θ hA hB hθ hφ hψ
   have := E.isIso_glueCounitSnd θ hA hB hθ hφ hψ
-  obtain ⟨eK, hπ⟩ := Abelian.exists_cokernel_kernelSubobject_iso lam
+  obtain ⟨eK, hπ⟩ := CategoryTheory.Abelian.exists_cokernel_kernelSubobject_iso lam
   refine ⟨kernelSubobject lam, (E.isQuasicoherentOnSite_glue φ ψ hA hB).of_iso eK.symm,
     IsFlatOver.of_iso B S hS _ eK.symm (E.isFlatOver_glue θ hA hB hθ hAf hBf hφ hψ),
     ⟨(modulePullback B S hS a).map eK.hom ≫ glueCounitFst φ ψ, inferInstance, ?_⟩,
@@ -243,3 +245,4 @@ end ThickeningPushoutSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

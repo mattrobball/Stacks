@@ -56,7 +56,7 @@ universe u w
 
 namespace Stacks.Examples.UnboundedDerivedPushforward
 
-variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
   (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- The cyclic group `ℤ/pℤ`, written multiplicatively. -/
@@ -65,76 +65,76 @@ abbrev CyclicGroup := Multiplicative (ZMod p)
 include hS in
 /-- The big fppf site contains the constant group scheme `(ℤ/pℤ)_S` over `S = Spec k[x]`. -/
 theorem contains_cyclicGroupScheme :
-    𝒞.Contains (constantGroupScheme.{u} (CyclicGroup p) (Spec (.of (Polynomial k)))).X.left :=
-  Space.contains_constantGroupScheme.{u} (CyclicGroup p) hS
+    𝒞.Contains (AlgebraicGeometry.constantGroupScheme.{u} (CyclicGroup p) (Spec (.of (Polynomial k)))).X.left :=
+  AlgebraicGeometry.Space.contains_constantGroupScheme.{u} (CyclicGroup p) hS
 
 /-- The constant group algebraic space `(ℤ/pℤ)_S` over the final algebraic space of the big fppf
 site of `S = Spec k[x]`. -/
 abbrev cyclicGroupSpace :
-    Space.GroupAlgebraicSpace 𝒞 (Spec (.of (Polynomial k))) hS
-      (Space.terminalSpace 𝒞 _ hS).obj (Space.terminalSpace 𝒞 _ hS).property :=
-  Space.constantGroupSpace 𝒞 _ hS (CyclicGroup p) (Space.terminalSpace 𝒞 _ hS).obj
-    (Space.terminalSpace 𝒞 _ hS).property (contains_cyclicGroupScheme p 𝒞 hS)
+    AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 (Spec (.of (Polynomial k))) hS
+      (AlgebraicGeometry.Space.terminalSpace 𝒞 _ hS).obj (AlgebraicGeometry.Space.terminalSpace 𝒞 _ hS).property :=
+  AlgebraicGeometry.Space.constantGroupSpace 𝒞 _ hS (CyclicGroup p) (AlgebraicGeometry.Space.terminalSpace 𝒞 _ hS).obj
+    (AlgebraicGeometry.Space.terminalSpace 𝒞 _ hS).property (contains_cyclicGroupScheme p 𝒞 hS)
 
 /-- `(ℤ/pℤ)_S ⟶ S` is smooth. -/
 theorem isSmooth_cyclicGroupSpace :
-    Space.IsSmooth 𝒞 _ hS (cyclicGroupSpace p 𝒞 hS).obj.X.hom :=
-  Space.isSmooth_constantGroupSpace_terminal _ hS _
+    AlgebraicGeometry.Space.IsSmooth 𝒞 _ hS (cyclicGroupSpace p 𝒞 hS).obj.X.hom :=
+  AlgebraicGeometry.Space.isSmooth_constantGroupSpace_terminal _ hS _
 
 /-- **The classifying stack `𝒳 = [S/(ℤ/pℤ)]` over `S = Spec k[x]`**, the quotient stack of the
 trivial action of the constant group `(ℤ/pℤ)_S` on `S`, as an algebraic stack. -/
-abbrev cyclicClassifyingStack : Stack.AlgebraicStacks.{u, w} 𝒞 (Spec (.of (Polynomial k))) hS :=
-  Stack.classifyingAlgebraicStack.{u, w} (cyclicGroupSpace p 𝒞 hS)
+abbrev cyclicClassifyingStack : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} 𝒞 (Spec (.of (Polynomial k))) hS :=
+  AlgebraicGeometry.Stack.classifyingAlgebraicStack.{u, w} (cyclicGroupSpace p 𝒞 hS)
     (isSmooth_cyclicGroupSpace p 𝒞 hS)
 
 /-- The base `S = Spec k[x]`, as an algebraic stack over itself. -/
-abbrev baseStack : Stack.AlgebraicStacks.{u, w} 𝒞 (Spec (.of (Polynomial k))) hS :=
-  Stack.schemeStack.{u, w} 𝒞 _ hS (Over.mk (𝟙 (𝒞.obj hS)))
+abbrev baseStack : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} 𝒞 (Spec (.of (Polynomial k))) hS :=
+  AlgebraicGeometry.Stack.schemeStack.{u, w} 𝒞 _ hS (Over.mk (𝟙 (𝒞.obj hS)))
 
 /-- **The structure morphism `f : [S/(ℤ/pℤ)] ⟶ S`.** -/
 abbrev cyclicStructureMorphism : cyclicClassifyingStack.{u, w} p 𝒞 hS ⟶ baseStack.{u, w} 𝒞 hS :=
-  Stack.structureMorphism.{u, w} 𝒞 _ hS (cyclicClassifyingStack.{u, w} p 𝒞 hS)
+  AlgebraicGeometry.Stack.structureMorphism.{u, w} 𝒞 _ hS (cyclicClassifyingStack.{u, w} p 𝒞 hS)
 
 /-- The atlas `S ⟶ [S/(ℤ/pℤ)]`, the trivial torsor. -/
 abbrev cyclicAtlas :
-    Stack.schemeStack.{u, w} 𝒞 _ hS (Space.baseTerminal 𝒞 _ hS) ⟶
+    AlgebraicGeometry.Stack.schemeStack.{u, w} 𝒞 _ hS (AlgebraicGeometry.Space.baseTerminal 𝒞 _ hS) ⟶
       cyclicClassifyingStack.{u, w} p 𝒞 hS :=
-  Stack.siteObjectAlgebraicSpaceStackMap.{u, w} 𝒞 _ hS
-      (Space.terminalSpace 𝒞 _ hS).property (Iso.refl _) ≫
-    Stack.classifyingAtlas.{u, w} (cyclicGroupSpace p 𝒞 hS) (isSmooth_cyclicGroupSpace p 𝒞 hS)
+  AlgebraicGeometry.Stack.siteObjectAlgebraicSpaceStackMap.{u, w} 𝒞 _ hS
+      (AlgebraicGeometry.Space.terminalSpace 𝒞 _ hS).property (Iso.refl _) ≫
+    AlgebraicGeometry.Stack.classifyingAtlas.{u, w} (cyclicGroupSpace p 𝒞 hS) (isSmooth_cyclicGroupSpace p 𝒞 hS)
 
 /-- The atlas `S ⟶ [S/(ℤ/pℤ)]` is surjective. -/
-theorem isSurjective_cyclicAtlas : Stack.IsSurjective 𝒞 _ hS (cyclicAtlas.{u, w} p 𝒞 hS) := by
-  change Function.Surjective (Stack.AlgebraicStacks.pointsMap 𝒞 _ hS _)
-  rw [Stack.AlgebraicStacks.pointsMap_comp]
-  exact (Stack.classifyingAtlas_fppf.{u, w} _ _).2.1.comp
-    (Stack.pointsMap_surjective_siteObjectAlgebraicSpaceStackMap.{u, w} 𝒞 _ hS _ _)
+theorem isSurjective_cyclicAtlas : AlgebraicGeometry.Stack.IsSurjective 𝒞 _ hS (cyclicAtlas.{u, w} p 𝒞 hS) := by
+  change Function.Surjective (AlgebraicGeometry.Stack.AlgebraicStacks.pointsMap 𝒞 _ hS _)
+  rw [AlgebraicGeometry.Stack.AlgebraicStacks.pointsMap_comp]
+  exact (AlgebraicGeometry.Stack.classifyingAtlas_fppf.{u, w} _ _).2.1.comp
+    (AlgebraicGeometry.Stack.pointsMap_surjective_siteObjectAlgebraicSpaceStackMap.{u, w} 𝒞 _ hS _ _)
 
 /-- `[S/(ℤ/pℤ)]` is quasi-compact: the affine scheme `S` surjects onto it. -/
 theorem isQuasiCompactStack_cyclicClassifyingStack :
-    Stack.IsQuasiCompactStack.{u, w} 𝒞 _ hS (cyclicClassifyingStack.{u, w} p 𝒞 hS).val
+    AlgebraicGeometry.Stack.IsQuasiCompactStack.{u, w} 𝒞 _ hS (cyclicClassifyingStack.{u, w} p 𝒞 hS).val
       (cyclicClassifyingStack.{u, w} p 𝒞 hS).property :=
-  Stack.isQuasiCompactStack_of_isSurjective.{u, w} 𝒞 _ hS (cyclicAtlas.{u, w} p 𝒞 hS)
-    (Stack.isQuasiCompactStack_schemeStack_of_isAffine.{u, w} 𝒞 _ hS _
+  AlgebraicGeometry.Stack.isQuasiCompactStack_of_isSurjective.{u, w} 𝒞 _ hS (cyclicAtlas.{u, w} p 𝒞 hS)
+    (AlgebraicGeometry.Stack.isQuasiCompactStack_schemeStack_of_isAffine.{u, w} 𝒞 _ hS _
       (by change IsAffine (Spec (.of (Polynomial k))); infer_instance))
     (isSurjective_cyclicAtlas.{u, w} p 𝒞 hS)
 
 /-- **`f : [S/(ℤ/pℤ)] ⟶ S` is quasi-compact.** -/
 theorem isQuasiCompactMorphism_cyclicStructureMorphism :
-    Stack.IsQuasiCompactMorphism.{u, w} 𝒞 _ hS (cyclicStructureMorphism.{u, w} p 𝒞 hS) :=
-  Stack.isQuasiCompactMorphism_structureMorphism.{u, w} 𝒞 _ hS inferInstance _
+    AlgebraicGeometry.Stack.IsQuasiCompactMorphism.{u, w} 𝒞 _ hS (cyclicStructureMorphism.{u, w} p 𝒞 hS) :=
+  AlgebraicGeometry.Stack.isQuasiCompactMorphism_structureMorphism.{u, w} 𝒞 _ hS inferInstance _
     (isQuasiCompactStack_cyclicClassifyingStack.{u, w} p 𝒞 hS)
 
 /-- **`f : [S/(ℤ/pℤ)] ⟶ S` is quasi-separated**: the classifying stack of a proper, flat and
 finitely presented group is separated over the base. -/
 theorem isQuasiSeparated_cyclicStructureMorphism :
-    Stack.AlgebraicStacks.IsQuasiSeparated.{u, w} 𝒞 _ hS
+    AlgebraicGeometry.Stack.AlgebraicStacks.IsQuasiSeparated.{u, w} 𝒞 _ hS
       (cyclicStructureMorphism.{u, w} p 𝒞 hS) :=
   have hsm := isSmooth_cyclicGroupSpace p 𝒞 hS
-  Stack.AlgebraicStacks.isQuasiSeparated_of_isSeparated 𝒞 _ hS
-    (Stack.isSeparatedOver_classifyingAlgebraicStack.{u, w} _ _
-      (Space.isProper_constantGroupSpace_terminal _ hS _)
-      (Space.isFlat_of_isSmooth 𝒞 _ hS _ hsm)
-      (Space.isLocallyOfFinitePresentation_of_isSmooth 𝒞 _ hS hsm))
+  AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiSeparated_of_isSeparated 𝒞 _ hS
+    (AlgebraicGeometry.Stack.isSeparatedOver_classifyingAlgebraicStack.{u, w} _ _
+      (AlgebraicGeometry.Space.isProper_constantGroupSpace_terminal _ hS _)
+      (AlgebraicGeometry.Space.isFlat_of_isSmooth 𝒞 _ hS _ hsm)
+      (AlgebraicGeometry.Space.isLocallyOfFinitePresentation_of_isSmooth 𝒞 _ hS hsm))
 
 end Stacks.Examples.UnboundedDerivedPushforward

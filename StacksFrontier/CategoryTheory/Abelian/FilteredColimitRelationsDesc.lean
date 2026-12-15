@@ -25,11 +25,13 @@ colimits of shape `J` being exact, and that is killed by the induced morphism `c
   `ψ_j : E_j ⟶ N` killing every `κ_{j, r}` descends uniquely to a morphism `F ⟶ N`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 universe w v u
 
@@ -94,3 +96,4 @@ theorem existsUnique_desc_of_relations (E : J ⥤ C) {F : C} (π : E ⟶ (Functo
 end CategoryTheory.Abelian
 
 end
+end Stacks

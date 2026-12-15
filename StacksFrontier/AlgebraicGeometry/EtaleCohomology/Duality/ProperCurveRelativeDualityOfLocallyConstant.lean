@@ -39,8 +39,8 @@ bounded cohomology, and its cohomology sheaves are locally constant of finite ty
 def CurveDualityComplexLocallyConstant : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k], IsUnit (ℓ : k) →
     ∀ (S X : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ) [SmoothOfRelativeDimension e q]
-      [IsAffine S] (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f],
-      IsProjectiveMorphism f →
+      [IsAffine S] (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.GeometricallyIrreducible f],
+      AlgebraicGeometry.IsProjectiveMorphism f →
         ∃ a b : ℤ, (curveDualityComplex ℓ f).IsGE a ∧ (curveDualityComplex ℓ f).IsLE b ∧
           ∀ n : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, 0}
             S.smallEtaleTopology (ZMod ℓ)

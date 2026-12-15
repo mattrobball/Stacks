@@ -60,7 +60,7 @@ The derived categories are taken at `CategoryTheory.HasDerivedCategory.standard`
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.HigherDirectImage (moduleRestriction restrictToOpen)
 

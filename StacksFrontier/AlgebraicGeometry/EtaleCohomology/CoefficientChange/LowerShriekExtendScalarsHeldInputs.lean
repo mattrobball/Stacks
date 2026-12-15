@@ -41,8 +41,8 @@ formula comparison for `R(f̄)_*` invertible ([Stacks, Tag 0GL5]).
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -77,7 +77,7 @@ theorem isIso_derivedLowerShriekUnboundedExtendScalarsMap_of_properBaseChange
       (_hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F),
       IsIso (etaleAbelianSheafDerivedBaseChange.{u, 0} f g g' f' sq.w F))
     (hΛ₁ : ∀ x : Λ₁, ∃ n : ℕ, 0 < n ∧ (n : Λ₁) * x = 0)
-    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) :
+    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     IsIso (derivedLowerShriekUnboundedExtendScalarsMap.{u, r} φ f j) := by
   have hpbc : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p := fun _ _ p _ ↦
@@ -126,7 +126,7 @@ proper base change theorem, [Stacks, Tag 095T]
 @[stacks 0GL6 "diagram (2): Rf_! commutes with - ⊗^L_{Λ₁} Λ₂", sga "4 XVII 5.2.2" "special case"]
 theorem isIso_derivedLowerShriekUnboundedExtendScalarsMap_of_torsion
     (hΛ₁ : ∀ x : Λ₁, ∃ n : ℕ, 0 < n ∧ (n : Λ₁) * x = 0)
-    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) :
+    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     IsIso (derivedLowerShriekUnboundedExtendScalarsMap.{u, r} φ f j) :=
   isIso_derivedLowerShriekUnboundedExtendScalarsMap_of_properBaseChange φ
     (fun {_ _} f _ {_ _} g g' f' sq F hF ↦
@@ -144,7 +144,7 @@ compactification of `X` over `Y`, so that `Rf_! = R(f̄)_* ∘ j_!` as in [Stack
 @[stacks 0GL6]
 theorem derivedLowerShriekUnbounded_commutes_restrictScalars_and_extendScalars
     (hΛ₁ : ∀ x : Λ₁, ∃ n : ℕ, 0 < n ∧ (n : Λ₁) * x = 0)
-    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) :
+    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     Nonempty (derivedLowerShriekUnbounded.{u, r} f j Λ₂ ⋙
         etaleModuleDerivedRestrictScalars.{u, r} φ Y ≅
       etaleModuleDerivedRestrictScalars.{u, r} φ X ⋙ derivedLowerShriekUnbounded.{u, r} f j Λ₁) ∧

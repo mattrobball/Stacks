@@ -29,13 +29,13 @@ variable (S : RegularProperModelSituation.{u}) {Y : Scheme.{u}} (pY : Y ⟶ Spec
 
 /-- The morphism of special fibres `X_k ⟶ Y_k` induced by `c : X ⟶ Y` over `Spec R`. -/
 def specialFiberMap :
-    S.specialFiber ⟶ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) :=
+    S.specialFiber ⟶ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) :=
   pullback.map _ _ _ _ c (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hc]) (by simp)
 
 /-- The morphism of generic fibres `X_K ⟶ Y_K` induced by `c : X ⟶ Y` over `Spec R`. -/
 def genericFiberMap :
-    pullback S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) ⟶
-      pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) :=
+    Limits.pullback S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) ⟶
+      Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) :=
   pullback.map _ _ _ _ c (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hc]) (by simp)
 
 /-- The special fibre map `c_k` followed by the projection `Y_k ⟶ Y` equals the inclusion `X_k ⟶ X`

@@ -28,17 +28,19 @@ factors through that subfunctor exactly when the descent condition holds at `g`.
 * `AlgebraicGeometry.Space.DescentStratum.exists_lift_descentSubfunctor_iff`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 open BottomRankLocus
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section
 
@@ -177,3 +179,4 @@ theorem exists_comp_homMk_ι_descentSubfunctor_iff
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

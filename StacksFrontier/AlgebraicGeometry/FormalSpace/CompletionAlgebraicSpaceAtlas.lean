@@ -85,15 +85,17 @@ site because the diagonal of `X` is representable. No cofinality bound on the cu
 * [Stacks Project, Tag 0AIY](https://stacks.math.columbia.edu/tag/0AIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Raising the universe of the values of presheaves of types preserves local surjectivity:
 the image sieve of a lifted section is the image sieve of the section. -/
@@ -117,29 +119,29 @@ private theorem isLocallySurjective_sigmaDesc_sheafifiedULiftMap
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
       Sheaf.instHasColimitsOfSize;
     Sheaf.IsLocallySurjective
-      (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)) := by
+      (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have h₀' : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (Sigma.desc fun i ↦ uliftYoneda.{u + 1}.map (ι i)) :=
+      (Limits.Sigma.desc fun i ↦ uliftYoneda.{u + 1}.map (ι i)) :=
     (GrothendieckTopology.ofArrows_mem_iff_isLocallySurjective_sigmaDesc_uliftYoneda_map _ ι).1
       hsieve
   have h₀ : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) := h₀'
+      (Limits.Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) := h₀'
   have h₁ : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       (Functor.whiskerRight p uliftFunctor.{u + 1}) :=
     isLocallySurjective_whiskerRight_uliftFunctor _ p
   let G : K → FppfSheaf B S hS := fun i ↦ Space.sheafifiedULift B S hS (yoneda.obj (C i))
   let d : (∐ fun i ↦ yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) ⟶ (∐ G).obj :=
-    Sigma.desc fun i ↦ (BigFppfOver.topology B S hS).toSheafify
+    Limits.Sigma.desc fun i ↦ (BigFppfOver.topology B S hS).toSheafify
       (yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) ≫ (Sigma.ι G i).hom
-  have hfac : d ≫ (Sigma.desc fun i ↦
+  have hfac : d ≫ (Limits.Sigma.desc fun i ↦
         Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom =
-      (Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) ≫
+      (Limits.Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) ≫
         Functor.whiskerRight p uliftFunctor.{u + 1} ≫
           (BigFppfOver.topology B S hS).toSheafify (X ⋙ uliftFunctor.{u + 1}) := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     let JJ := BigFppfOver.topology B S hS
-    have hG : (Sigma.ι G i).hom ≫ (Sigma.desc fun i ↦
+    have hG : (Sigma.ι G i).hom ≫ (Limits.Sigma.desc fun i ↦
           Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom =
         (Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom := by
       rw [← ObjectProperty.FullSubcategory.comp_hom, Sigma.ι_comp_desc]
@@ -147,16 +149,16 @@ private theorem isLocallySurjective_sigmaDesc_sheafifiedULiftMap
         JJ.toSheafify (yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) ≫ (Sigma.ι G i).hom :=
       Sigma.ι_comp_desc _ i
     have hR : Sigma.ι (fun i ↦ yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) i ≫
-        (Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) =
+        (Limits.Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) =
           Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1} :=
       Sigma.ι_comp_desc _ i
     have e₁ : Sigma.ι (fun i ↦ yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) i ≫ d ≫
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom =
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom =
         (JJ.toSheafify (yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) ≫ (Sigma.ι G i).hom) ≫
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom :=
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom :=
       (Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hL)
     have e₂ : (JJ.toSheafify (yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) ≫ (Sigma.ι G i).hom) ≫
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom =
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom =
         JJ.toSheafify (yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) ≫
           (Space.sheafifiedULiftMap B S hS (yoneda.map (ι i) ≫ p)).hom :=
       (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) hG)
@@ -168,7 +170,7 @@ private theorem isLocallySurjective_sigmaDesc_sheafifiedULiftMap
     have e₄ : Functor.whiskerRight (yoneda.map (ι i) ≫ p) uliftFunctor.{u + 1} ≫
           JJ.toSheafify (X ⋙ uliftFunctor.{u + 1}) =
         Sigma.ι (fun i ↦ yoneda.obj (C i) ⋙ uliftFunctor.{u + 1}) i ≫
-          (Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) ≫
+          (Limits.Sigma.desc fun i ↦ Functor.whiskerRight (yoneda.map (ι i)) uliftFunctor.{u + 1}) ≫
             Functor.whiskerRight p uliftFunctor.{u + 1} ≫
               JJ.toSheafify (X ⋙ uliftFunctor.{u + 1}) :=
       ((congrArg (· ≫ _) (Functor.whiskerRight_comp _ _ _)).trans (Category.assoc _ _ _)).trans
@@ -194,26 +196,26 @@ this is the source's appeal to Properties of Spaces, Lemma 03FR / 0BGL. -/
 theorem exists_affine_etale_charts {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) :
     ∃ (U₀ : BigFppfOver B S hS) (K : Type u) (A : K → Type u) (_ : ∀ k, CommRing (A k))
-      (hA : ∀ k, B.Contains (Spec (.of (A k)))) (str : ∀ k, Spec (.of (A k)) ⟶ S)
+      (hA : ∀ k, B.Contains (AlgebraicGeometry.Spec (.of (A k)))) (str : ∀ k, AlgebraicGeometry.Spec (.of (A k)) ⟶ S)
       (a : ∀ k, yoneda.obj (affineOver B S hS (hA k) (str k)) ⟶ X),
-      #K ≤ ((BigFppfOver.toScheme B S hS).obj U₀).size ∧
-      (∀ k, (Spec (.of (A k))).size ≤ ((BigFppfOver.toScheme B S hS).obj U₀).size) ∧
+      #K ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) ∧
+      (∀ k, (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (A k)))) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))) ∧
       (∀ k, Space.IsEtale B S hS (a k)) ∧
       (letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize;
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun (i : ULift.{u + 1} K) ↦
+          (Limits.Sigma.desc fun (i : ULift.{u + 1} K) ↦
             Space.sheafifiedULiftMap B S hS (a i.down))) := by
   classical
   obtain ⟨U₀, p, hps, hpe⟩ := hX.exists_atlas
   let Y := (BigFppfOver.toScheme B S hS).obj U₀
   let K := Y.affineOpens
   let A : K → Type u := fun W ↦ Γ(Y, W.val)
-  have hopen : ∀ W : K, IsOpenImmersion (W.property.fromSpec : Spec (.of (A W)) ⟶ Y) := fun W ↦
-    IsAffineOpen.isOpenImmersion_fromSpec W.property
-  have hA : ∀ W : K, B.Contains (Spec (.of (A W))) := fun W ↦
-    Scheme.size_lt_of_isOpenImmersion (W.property.fromSpec : Spec (.of (A W)) ⟶ Y) U₀.left.property
-  let str : ∀ W : K, Spec (.of (A W)) ⟶ S := fun W ↦ W.property.fromSpec ≫ B.inclusion.map U₀.hom
+  have hopen : ∀ W : K, AlgebraicGeometry.IsOpenImmersion (W.property.fromSpec : AlgebraicGeometry.Spec (.of (A W)) ⟶ Y) := fun W ↦
+    AlgebraicGeometry.IsAffineOpen.isOpenImmersion_fromSpec W.property
+  have hA : ∀ W : K, B.Contains (AlgebraicGeometry.Spec (.of (A W))) := fun W ↦
+    Scheme.size_lt_of_isOpenImmersion (W.property.fromSpec : AlgebraicGeometry.Spec (.of (A W)) ⟶ Y) U₀.left.property
+  let str : ∀ W : K, AlgebraicGeometry.Spec (.of (A W)) ⟶ S := fun W ↦ W.property.fromSpec ≫ B.inclusion.map U₀.hom
   let ι : ∀ W : K, affineOver B S hS (hA W) (str W) ⟶ U₀ := fun W ↦
     Over.homMk (ObjectProperty.homMk W.property.fromSpec) rfl
   have hιmap : ∀ W, (BigFppfOver.toScheme B S hS).map (ι W) = W.property.fromSpec := fun W ↦ rfl
@@ -223,11 +225,11 @@ theorem exists_affine_etale_charts {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Space.isEtale_iff_presheaf_of_yoneda B S hS _).2
       ((Space.presheaf_yoneda_map_etale_iff B S hS (ι W)).2 (by
         have := hopen W
-        exact (inferInstance : Etale (W.property.fromSpec : Spec (.of (A W)) ⟶ Y))))
+        exact (inferInstance : AlgebraicGeometry.Etale (W.property.fromSpec : AlgebraicGeometry.Spec (.of (A W)) ⟶ Y))))
   have hpet : Space.IsEtale B S hS p := (Space.isEtale_iff_presheaf_of_yoneda B S hS p).2 hpe
-  refine ⟨U₀, K, A, inferInstance, hA, str, a, Y.mk_affineOpens_le_size, fun W ↦ ?_,
+  refine ⟨U₀, K, A, inferInstance, hA, str, a, (AlgebraicGeometry.Scheme.mk_affineOpens_le_size Y), fun W ↦ ?_,
     fun W ↦ Space.isEtale_comp B S hS (hιet W) hpet, ?_⟩
-  · exact (Scheme.size_congr W.property.isoSpec).symm.trans_le (Y.size_coe_opens_le W.val)
+  · exact (Scheme.size_congr W.property.isoSpec).symm.trans_le ((AlgebraicGeometry.Scheme.size_coe_opens_le Y W.val))
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
   let C : ULift.{u + 1} K → BigFppfOver B S hS := fun i ↦
@@ -235,13 +237,13 @@ theorem exists_affine_etale_charts {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hcovx : ∀ x : (BigFppfOver.toScheme B S hS).obj U₀,
       ∃ i : ULift.{u + 1} K, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (ι i.down)) := by
     intro x
-    obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (X := Y) (x := x) (U := ⊤)
+    obtain ⟨W, hW, hxW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := x) (U := ⊤)
       trivial
     refine ⟨ULift.up ⟨W, hW⟩, ?_⟩
     rw [hιmap]
     exact (Set.ext_iff.mp hW.range_fromSpec x).mpr hxW
   have hopen' : ∀ i : ULift.{u + 1} K,
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (ι i.down)) := fun i ↦ hopen i.down
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (ι i.down)) := fun i ↦ hopen i.down
   have hsieve : Sieve.ofArrows C (fun i ↦ ι i.down) ∈ J U₀ :=
     BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS (T := U₀) (X := C)
       (fun i ↦ ι i.down) hopen' hcovx
@@ -281,10 +283,10 @@ theorem satisfiesSetTheoreticCondition_of_isAlgebraicSpace_of_mono_of_epi
       ((pullback.snd (q ≫ m) (q ≫ m)).hom ≫ eV.hom) h h :=
     ((IsPullback.of_hasPullback (q ≫ m) (q ≫ m)).map (sheafToPresheaf J (Type (u + 1)))).of_iso
       (Iso.refl _) eV eV eX.symm (by simp) (by simp) (by simp [h]) (by simp [h])
-  let k : pullback q q ⟶ pullback (q ≫ m) (q ≫ m) :=
+  let k : Limits.pullback q q ⟶ Limits.pullback (q ≫ m) (q ≫ m) :=
     pullback.lift (pullback.fst q q) (pullback.snd q q) (by
       rw [← Category.assoc, pullback.condition, Category.assoc])
-  let g : pullback (q ≫ m) (q ≫ m) ⟶ pullback q q :=
+  let g : Limits.pullback (q ≫ m) (q ≫ m) ⟶ Limits.pullback q q :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _) (by
       rw [← cancel_mono m, Category.assoc, Category.assoc]
       exact pullback.condition)
@@ -293,7 +295,7 @@ theorem satisfiesSetTheoreticCondition_of_isAlgebraicSpace_of_mono_of_epi
     · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, Category.id_comp]
     · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd, Category.id_comp]
   have : IsSplitEpi g := ⟨⟨k, hkg⟩⟩
-  exact ⟨V, R, J.uliftYoneda.{u + 1}.obj V, pullback (q ≫ m) (q ≫ m), ⟨eV⟩,
+  exact ⟨V, R, J.uliftYoneda.{u + 1}.obj V, Limits.pullback (q ≫ m) (q ≫ m), ⟨eV⟩,
     ⟨hsq.isoIsPullback _ _ hpb⟩, q, inferInstance, g, IsSplitEpi.epi g⟩
 
 /-- The completions of the members of a jointly surjective family of morphisms into `X` along
@@ -304,29 +306,29 @@ theorem epi_sigmaDesc_completionSheafMap {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     {Y : Ix → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : ∀ i, Y i ⟶ X)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize;
-      Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i))) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i))) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize;
-    Epi (Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) := by
+    Epi (Limits.Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   set φ := Space.completionSheafInclusion B S hS X T with hφ
   set ψ := fun i ↦ Space.sheafifiedULiftMap B S hS (a i) with hψ
-  have hbase : Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
-    Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ ψ hcov
+  have hbase : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ ψ hcov
   let e : ∀ i, Space.completionSheaf B S hS (Y i) (Space.pointsMap B S hS _ (a i) ⁻¹' T) ≅
-      pullback (ψ i) φ := fun i ↦
+      Limits.pullback (ψ i) φ := fun i ↦
     (Space.isPullback_completionSheafMap B S hS (a i) T).isoPullback
   let t : (∐ fun i ↦ Space.completionSheaf B S hS (Y i)
-        (Space.pointsMap B S hS _ (a i) ⁻¹' T)) ⟶ (∐ fun i ↦ pullback (ψ i) φ) :=
-    Sigma.desc fun i ↦ (e i).hom ≫ Sigma.ι (fun j ↦ pullback (ψ j) φ) i
+        (Space.pointsMap B S hS _ (a i) ⁻¹' T)) ⟶ (∐ fun i ↦ Limits.pullback (ψ i) φ) :=
+    Limits.Sigma.desc fun i ↦ (e i).hom ≫ Sigma.ι (fun j ↦ Limits.pullback (ψ j) φ) i
   have hts : IsSplitEpi t :=
-    ⟨⟨Sigma.desc fun i ↦ (e i).inv ≫ Sigma.ι
+    ⟨⟨Limits.Sigma.desc fun i ↦ (e i).inv ≫ Sigma.ι
         (fun j ↦ Space.completionSheaf B S hS (Y j)
           (Space.pointsMap B S hS _ (a j) ⁻¹' T)) i, by
       apply Sigma.hom_ext
       intro i
       simp [t]⟩⟩
-  have hfac : (Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) =
-      t ≫ Sigma.desc fun i ↦ pullback.snd (ψ i) φ := by
+  have hfac : (Limits.Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) =
+      t ≫ Limits.Sigma.desc fun i ↦ pullback.snd (ψ i) φ := by
     apply Sigma.hom_ext
     intro i
     simp only [t, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.assoc]
@@ -366,9 +368,9 @@ coproduct of the quotient stages `Spec (A ⧸ J)`, over the ideals with zero loc
 object `V` of the site of size at most `max ℵ₀ (2 ^ #A)`, and its representable sheaf surjects
 onto the completion along `V(I)`, which is the colimit of the stages. -/
 theorem exists_epi_uliftYoneda_zeroLocusCompletion {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S) (I : Ideal A) :
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A) :
     ∃ (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ max ℵ₀ (2 ^ #A) ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ max ℵ₀ (2 ^ #A) ∧
       ∃ q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V ⟶
         zeroLocusCompletion B S hS hA f I, Epi q := by
   classical
@@ -376,7 +378,7 @@ theorem exists_epi_uliftYoneda_zeroLocusCompletion {A : Type u} [CommRing A]
   let Xs : SupportIdeal I → BigFppfOver B S hS := fun K ↦
     (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I K)
   have hAc : #A < B.cutoff := by
-    have h : (Spec (.of A)).size < B.cutoff := hA
+    have h : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) < B.cutoff := hA
     rw [Scheme.size_Spec] at h
     exact (le_max_right _ _).trans_lt h
   set μ : Cardinal.{u} := max ℵ₀ (2 ^ #A) with hμdef
@@ -387,21 +389,21 @@ theorem exists_epi_uliftYoneda_zeroLocusCompletion {A : Type u} [CommRing A]
           SetLike.coe_injective
       _ = 2 ^ #A := mk_set
       _ ≤ μ := le_max_right _ _
-  have hX : ∀ K, ((BigFppfOver.toScheme B S hS).obj (Xs K)).size ≤ μ := by
+  have hX : ∀ K, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Xs K))) ≤ μ := by
     intro K
-    change (Spec (.of (A ⧸ K.val))).size ≤ μ
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (A ⧸ K.val)))) ≤ μ
     rw [Scheme.size_Spec]
     exact max_le (le_max_left _ _)
       (mk_quotient_le.trans ((Cardinal.cantor _).le.trans (le_max_right _ _)))
   obtain ⟨V, j, -, -, ⟨hj⟩, -, ⟨hV⟩⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS Xs hμ hι hX
-  have hVsize : ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ :=
+  have hVsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ :=
     (Scheme.size_congr ((coproductIsCoproduct _).coconePointUniqueUpToIso hj)).symm.trans_le
       ((schemeSize_coproduct_le _ (max μ ℵ₀) (le_max_right _ _)
         (hι.trans (le_max_left _ _)) fun K ↦ (hX K).trans (le_max_left _ _)).trans
           (max_le le_rfl (le_max_left _ _)))
-  let eH : J.uliftYoneda.{u + 1} ≅ Sheaf.sheafifiedYoneda J :=
-    (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+  let eH : J.uliftYoneda.{u + 1} ≅ CategoryTheory.Sheaf.sheafifiedYoneda J :=
+    (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
   have := isIso_supportComparison B S hS hA f I
   refine ⟨V, hVsize, _, epi_cofanIsColimitDesc_comp hV (fun K ↦ eH.hom.app (Xs K))
     (fun K ↦ colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up K) ≫
@@ -417,20 +419,20 @@ with the index and the `V_k` bounded by one cardinal below the cutoff. Then some
 the site has its representable sheaf surjecting onto `Z`, namely the coproduct of the `V_k`. -/
 theorem exists_epi_uliftYoneda_of_jointly_epi {K : Type u} (V : K → BigFppfOver B S hS)
     {ν : Cardinal.{u}} (hν : ν < B.cutoff) (hK : #K ≤ ν)
-    (hV : ∀ k, ((BigFppfOver.toScheme B S hS).obj (V k)).size ≤ ν)
+    (hV : ∀ k, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V k))) ≤ ν)
     {Zk : K → FppfSheaf B S hS} {Z : FppfSheaf B S hS}
     (q : ∀ k, (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj (V k) ⟶ Zk k)
     [∀ k, Epi (q k)] (g : ∀ k, Zk k ⟶ Z)
     (hg : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize;
-      Epi (Sigma.desc fun i : ULift.{u + 1} K ↦ g i.down)) :
+      Epi (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ g i.down)) :
     ∃ (W : BigFppfOver B S hS)
       (p : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ Z), Epi p := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨W, j, -, -, -, -, ⟨hW⟩⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS V hν hK hV
   refine ⟨W, _, epi_cofanIsColimitDesc_comp hW q g fun g₁ g₂ hk ↦ ?_⟩
-  exact (cancel_epi (Sigma.desc fun i : ULift.{u + 1} K ↦ g i.down)).mp
+  exact (cancel_epi (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ g i.down)).mp
     (Sigma.hom_ext _ _ fun i ↦ by simpa using hk i.down)
 
 /-- **The set-theoretic condition of Stacks 0AIS for the completion of an algebraic space along a
@@ -462,14 +464,14 @@ theorem satisfiesSetTheoreticCondition_completionSheaf {X : (BigFppfOver B S hS)
       (supportedPoints_zeroLocus B S hS (hA k) (str k) _))
   choose V hVsize q hq using fun k ↦ exists_epi_uliftYoneda_zeroLocusCompletion (hA k) (str k)
     (PrimeSpectrum.vanishingIdeal (Ti k))
-  set μ : Cardinal.{u} := ((BigFppfOver.toScheme B S hS).obj U₀).size with hμ
+  set μ : Cardinal.{u} := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) with hμ
   have hμ0 : ℵ₀ ≤ μ := Scheme.aleph0_le_size _
   have hμν : μ ≤ 2 ^ μ := (Cardinal.cantor μ).le
   have hAk : ∀ k, #(A k) ≤ μ := fun k ↦ by
     have h := hAsize k
     rw [Scheme.size_Spec] at h
     exact (le_max_right _ _).trans h
-  have hVν : ∀ k, ((BigFppfOver.toScheme B S hS).obj (V k)).size ≤ 2 ^ μ := fun k ↦
+  have hVν : ∀ k, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V k))) ≤ 2 ^ μ := fun k ↦
     (hVsize k).trans (max_le (hμ0.trans hμν)
       (Cardinal.power_le_power_left two_ne_zero (hAk k)))
   let ψ : ∀ k, zeroLocusCompletion B S hS (hA k) (str k) (PrimeSpectrum.vanishingIdeal (Ti k)) ⟶
@@ -478,13 +480,13 @@ theorem satisfiesSetTheoreticCondition_completionSheaf {X : (BigFppfOver B S hS)
       Space.completionSheafMap B S hS (a k) T
   have hψ : let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize;
-      Epi (Sigma.desc fun i : ULift.{u + 1} K ↦ ψ i.down) := by
+      Epi (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ ψ i.down) := by
     intro
     have hatlas := epi_sigmaDesc_completionSheafMap T (fun i : ULift.{u + 1} K ↦ a i.down) hcov
-    have hfac : (Sigma.desc fun i : ULift.{u + 1} K ↦ ψ i.down) =
+    have hfac : (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ ψ i.down) =
         (Limits.Sigma.map fun i : ULift.{u + 1} K ↦
           eqToHom (congrArg (Space.completionSheaf B S hS _) (hP i.down).symm)) ≫
-        Sigma.desc fun i : ULift.{u + 1} K ↦ Space.completionSheafMap B S hS (a i.down) T := by
+        Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ Space.completionSheafMap B S hS (a i.down) T := by
       apply Sigma.hom_ext
       intro i
       simp [ψ]
@@ -545,10 +547,10 @@ theorem isLocallyNoetherian_completionSheaf_of_isLocallyNoetherian
     IsLocallyNoetherian B S hS (Space.completionSheaf B S hS X T) := by
   obtain ⟨U₀, K, A, _, hA, str, a, -, -, het, hcov⟩ := exists_affine_etale_charts hX
   have hNoeth : ∀ k, IsNoetherianRing (A k) := fun k ↦ by
-    have hloc : _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of (A k))) :=
+    have hloc : _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (A k))) :=
       hXN (affineOver B S hS (hA k) (str k)) (a k) (het k)
-    have : _root_.AlgebraicGeometry.IsNoetherian (Spec (.of (A k))) := ⟨⟩
-    exact isNoetherian_Spec.mp this
+    have : _root_.AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (.of (A k))) := ⟨⟩
+    exact AlgebraicGeometry.isNoetherian_Spec.mp this
   exact isLocallyNoetherian_completionSheaf hX T hT (Ix := ULift.{u + 1} K)
     (A := fun i ↦ A i.down) (fun i ↦ hNoeth i.down) (fun i ↦ hA i.down) (fun i ↦ str i.down)
     (fun i ↦ a i.down)
@@ -603,29 +605,29 @@ theorem isLocallyNoetherian_of_isLocallyOfFiniteType
   let q := hrep.snd g
   let fst := hrep.fst g
   have hpb := hrep.isPullback g
-  have hqs : Surjective ((BigFppfOver.toScheme B S hS).map q) := hbs.2 g fst q hpb
-  have hqe : Etale ((BigFppfOver.toScheme B S hS).map q) := hbe.2 g fst q hpb
+  have hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := hbs.2 g fst q hpb
+  have hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := hbe.2 g fst q hpb
   let r : P ⟶ UX := yoneda.preimage fst
   have hmulS := Space.isMultiplicative_presheaf_surjective B S hS
   have hmulE := Space.isMultiplicative_presheaf_etale B S hS
-  have hfs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hfs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ a) :=
     MorphismProperty.comp_mem _ _ _
       ((Space.presheaf_yoneda_map_iff B S hS inferInstance q).2 hqs) has
-  have hfe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hfe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ a) :=
     MorphismProperty.comp_mem _ _ _ ((Space.presheaf_yoneda_map_etale_iff B S hS q).2 hqe) hae
   have hUX : _root_.AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj UX) :=
     hXN UX b ((Space.isEtale_iff_presheaf_of_yoneda B S hS b).2 hbe)
-  have hr : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map r) := by
+  have hr : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map r) := by
     refine hh P UX (yoneda.map q ≫ a) b r hfe hbe ?_
     rw [Functor.map_preimage, Category.assoc]
     exact hpb.w
   have hP : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj P) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map r)
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map r)
   have hall := (Space.exists_atlas_iff_forall_etale B S hS Z
-    (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) hZ).mp
+    (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) hZ).mp
     ⟨P, yoneda.map q ≫ a, hfs, hfe, hP⟩
   exact fun W w hw ↦ hall W w ((Space.isEtale_iff_presheaf_of_yoneda B S hS w).1 hw)
 
@@ -656,3 +658,4 @@ theorem isLocallyNoetherianCompletionSheaf {X : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

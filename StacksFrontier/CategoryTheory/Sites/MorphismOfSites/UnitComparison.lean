@@ -158,7 +158,7 @@ theorem isIso_pullbackObjUnitToUnit_of_isMorphismOfSites
     {S : Sheaf J RingCat.{u}} {R : Sheaf K RingCat.{u}}
     (φ : S ⟶ (v.sheafPushforwardContinuous RingCat.{u} J K).obj R)
     [(SheafOfModules.pushforward.{u} φ).IsRightAdjoint]
-    (h : v.IsMorphismOfSites J K) :
+    (h : (CategoryTheory.Functor.IsMorphismOfSites v J K)) :
     IsIso (SheafOfModules.pullbackObjUnitToUnit.{u} φ) :=
   let := h.preservesFiniteLimits
   isIso_pullbackObjUnitToUnit v J K φ

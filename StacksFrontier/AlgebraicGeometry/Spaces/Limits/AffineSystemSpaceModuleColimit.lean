@@ -52,6 +52,7 @@ represents, which matches the inverse images coherently
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
@@ -59,13 +60,14 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} [Category.{u} I] [IsCofiltered I] (V : I ⥤ BigFppfOver B S hS) (c : Cone V)
 
 /-- The projection of the cone to a stage, with its source written as the vertex. -/
@@ -90,8 +92,8 @@ abbrev affineSpacePullbackSystem : Stacks.ModuleColimit.PullbackSystem.{u, u, u 
   comp {j _k} e := modulePullbackTriangle B S hS
     ((representedSpaceMap_comp B S hS (conePr B S hS V c j) (V.map e)).trans
       (congrArg (representedSpaceMap B S hS) (conePr_comp B S hS V c e)))
-  P _ M := M.IsFinitePresentationOnSite
-  PL M := M.IsFinitePresentationOnSite
+  P _ M := (SheafOfModules.IsFinitePresentationOnSite M)
+  PL M := (SheafOfModules.IsFinitePresentationOnSite M)
 
 /-- An object of the big fppf site, read as an object of the big étale site carried by the same
 category of schemes. -/
@@ -123,7 +125,7 @@ the scheme underlying `T`, with its source written as the modules of the algebra
 abbrev reprInv (T : BigFppfOver B S hS) :
     Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
         (representedAlgebraicSpace B S hS T).property ⥤
-      SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+      SheafOfModules.{u} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) (etaleObj B S hS T).obj (etaleObj B S hS T).property) :=
   (representedSmallEtaleModuleEquivalence B S hS T).inverse
 
@@ -135,7 +137,7 @@ def reprInvFullyFaithful (T : BigFppfOver B S hS) : (reprInv B S hS T).FullyFait
 /-- The pullback along the morphism of small étale ringed sites of a morphism of the big fppf
 site, in the spelling of `AlgebraicGeometry.Space.etaleObj`. -/
 abbrev etalePb {T' T : BigFppfOver B S hS} (g : T' ⟶ T) :=
-  SheafOfModules.pullback.{u} (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing
+  SheafOfModules.pullback.{u} (SmallEtale.smallEtaleStructureMapRing
     (associatedBigEtaleSite B) (etaleHom B S hS g))
 
 /-- The comparison of inverse images along a represented morphism with the pullback of the
@@ -149,10 +151,10 @@ abbrev affineSpaceβ {T' T : BigFppfOver B S hS} (g : T' ⟶ T) :
 `AlgebraicGeometry.Space.etaleObj`, transported along a factorization. -/
 abbrev etaleComp {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T) (p : T'' ⟶ T)
     (hp : h ≫ g = p) :=
-  _root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso (associatedBigEtaleSite B)
+  SmallEtale.smallEtalePullbackCompIso (associatedBigEtaleSite B)
       (etaleHom B S hS h) (etaleHom B S hS g) ≪≫
     eqToIso (congrArg (fun a => SheafOfModules.pullback.{u}
-      (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B) a))
+      (SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B) a))
       (show etaleHom B S hS h ≫ etaleHom B S hS g = etaleHom B S hS p from
         congrArg (fun q => q.left) hp))
 
@@ -184,7 +186,7 @@ theorem affineSpaceβ_coherence {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T')
         ((modulePullback B S hS (representedSpaceMap B S hS g)).obj M) ≫
       (reprInv B S hS T'').map
         ((representedModulePullbackCompIso B S hS h g).hom.app M) =
-      (_root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso (associatedBigEtaleSite B)
+      (SmallEtale.smallEtalePullbackCompIso (associatedBigEtaleSite B)
           (etaleHom B S hS h) (etaleHom B S hS g)).hom.app ((reprInv B S hS T).obj M) ≫
         (affineSpaceβ B S hS (h ≫ g)).inv.app M := key
   simp only [Functor.mapIso_hom, Iso.app_hom, Iso.symm_hom, Iso.trans_inv, eqToIso_refl,
@@ -216,19 +218,19 @@ theorem affineSpaceβ_coherence_abstract {T'' T' T : BigFppfOver B S hS} (h : T'
     (hPj : Pj = modulePullback B S hS (representedSpaceMap B S hS h))
     (κ : Pk ≅ Pe ⋙ Pj) (hκ : HEq κ (modulePullbackTriangle B S hS
       ((representedSpaceMap_comp B S hS h g).trans (congrArg (representedSpaceMap B S hS) hp))))
-    (Ak : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    (Ak : SheafOfModules.{u} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) (etaleObj B S hS T).obj (etaleObj B S hS T).property) ⥤
-      SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+      SheafOfModules.{u} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) (etaleObj B S hS T'').obj (etaleObj B S hS T'').property))
     (hAk : Ak = etalePb B S hS p)
-    (Ae : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    (Ae : SheafOfModules.{u} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) (etaleObj B S hS T).obj (etaleObj B S hS T).property) ⥤
-      SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+      SheafOfModules.{u} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) (etaleObj B S hS T').obj (etaleObj B S hS T').property))
     (hAe : Ae = etalePb B S hS g)
-    (Aj : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    (Aj : SheafOfModules.{u} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) (etaleObj B S hS T').obj (etaleObj B S hS T').property) ⥤
-      SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+      SheafOfModules.{u} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) (etaleObj B S hS T'').obj (etaleObj B S hS T'').property))
     (hAj : Aj = etalePb B S hS h)
     (l : Ak ≅ Ae ⋙ Aj) (hl : HEq l (etaleComp B S hS h g p hp).symm)
@@ -253,7 +255,7 @@ of the representing scheme. -/
 theorem isFinitePresentation_reprInv_obj_iff (T : BigFppfOver B S hS)
     (M : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
       (representedAlgebraicSpace B S hS T).property) :
-    ((reprInv B S hS T).obj M).IsFinitePresentation ↔ M.IsFinitePresentationOnSite := by
+    ((reprInv B S hS T).obj M).IsFinitePresentation ↔ (SheafOfModules.IsFinitePresentationOnSite M) := by
   have : ∀ X : (smallEtaleRingedSite B S hS (representedAlgebraicSpace B S hS T).obj
       (representedAlgebraicSpace B S hS T).property).C,
       HasSheafify ((smallEtaleRingedSite B S hS (representedAlgebraicSpace B S hS T).obj
@@ -273,9 +275,9 @@ theorem isFinitePresentation_reprInv_obj_iff (T : BigFppfOver B S hS)
 `AlgebraicGeometry.SmallEtale.smallEtalePullbackSystem` of `AlgebraicGeometry.Space.etaleDiagram`
 and `AlgebraicGeometry.Space.etaleCone` (`AlgebraicGeometry.Space.etalePullbackSystem_eq`). -/
 abbrev etalePullbackSystem : Stacks.ModuleColimit.PullbackSystem.{u, u, u + 1, u + 1} I where
-  C j := SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+  C j := SheafOfModules.{u} (SmallEtale.structureSheaf
     (associatedBigEtaleSite B) (etaleObj B S hS (V.obj j)).obj (etaleObj B S hS (V.obj j)).property)
-  L := SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+  L := SheafOfModules.{u} (SmallEtale.structureSheaf
     (associatedBigEtaleSite B) (etaleObj B S hS c.pt).obj (etaleObj B S hS c.pt).property)
   pb e := etalePb B S hS (V.map e)
   pbL j := etalePb B S hS (conePr B S hS V c j)
@@ -295,7 +297,7 @@ theorem etalePullbackSystem_eq : etalePullbackSystem B S hS V c =
 /- The inverse images and their composition comparisons are not unfolded below, so that the
 projections of the pullback systems are matched with them without unfolding them. -/
 attribute [local irreducible] modulePullback modulePullbackTriangle SheafOfModules.pullback
-  _root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso
+  SmallEtale.smallEtalePullbackCompIso
 
 omit [IsCofiltered I] in
 /-- The pasting coherence of `AlgebraicGeometry.Space.affineSpaceβ` with the comparisons of the
@@ -335,10 +337,10 @@ def affineSpaceTransfer :
     refine Eq.trans ?_ ((affineSpaceTransfer_coherence B S hS V c e M).trans ?_)
     · rfl
     · rfl
-  Q _ M := M.IsQuasicoherentOnSite
-  QL M := M.IsQuasicoherentOnSite
+  Q _ M := (SheafOfModules.IsQuasicoherentOnSite M)
+  QL M := (SheafOfModules.IsQuasicoherentOnSite M)
   Q_of_P _ M hM := by
-    have : M.IsFinitePresentationOnSite := hM
+    have : (SheafOfModules.IsFinitePresentationOnSite M) := hM
     infer_instance
   Q_pb e M hM := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ M hM
   QL_pbL j M hM := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ M hM
@@ -357,7 +359,7 @@ def affineSpaceTransfer :
     exact Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
       ((representedSmallEtaleModuleEquivalence B S hS (V.obj j)).unitIso.app X) hX
 
-variable (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+variable (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
   (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
 
 include hV hc in
@@ -366,7 +368,7 @@ theorem etaleClauses :
     (etalePullbackSystem B S hS V c).Faithfulness ∧ (etalePullbackSystem B S hS V c).Fullness ∧
       (etalePullbackSystem B S hS V c).EssSurj := by
   rw [etalePullbackSystem_eq]
-  have hV' : ∀ i, IsAffine ((etaleDiagram B S hS V ⋙ (associatedBigEtaleSite B).inclusion).obj i) :=
+  have hV' : ∀ i, AlgebraicGeometry.IsAffine ((etaleDiagram B S hS V ⋙ (associatedBigEtaleSite B).inclusion).obj i) :=
     hV
   have : ∀ {i j : I} (f : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom
@@ -407,10 +409,11 @@ theorem affineSpacePullbackSystem_essSurj :
     (affineSpacePullbackSystem B S hS V c).EssSurj :=
   (affineSpaceTransfer B S hS V c).essSurj (etaleClauses B S hS V c hV hc).2.2
     (fun M hM => by
-      have : M.IsFinitePresentationOnSite := hM
-      change M.IsQuasicoherentOnSite
+      have : (SheafOfModules.IsFinitePresentationOnSite M) := hM
+      change (SheafOfModules.IsQuasicoherentOnSite M)
       infer_instance)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

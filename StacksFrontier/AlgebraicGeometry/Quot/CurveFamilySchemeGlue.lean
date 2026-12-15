@@ -30,22 +30,24 @@ dimension of the total space, is the condition of Stacks 0D4Z.
 * [Stacks Project, Tag 06LR](https://stacks.math.columbia.edu/tag/06LR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The germ of a morphism of schemes whose fibre through a point has dimension at most `n` has,
 at that point, fibre dimension some natural number at most `n`. -/
-theorem exists_hasFiberDimensionAt_ofSchemeHom_of_fiberDimension_le {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (x : X) (n : ℕ) (hfib : f.fiberDimension (f x) ≤ ((n : ℕ∞) : WithBot ℕ∞)) :
+theorem exists_hasFiberDimensionAt_ofSchemeHom_of_fiberDimension_le {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (x : X) (n : ℕ) (hfib : (AlgebraicGeometry.Scheme.Hom.fiberDimension f (f x)) ≤ ((n : ℕ∞) : WithBot ℕ∞)) :
     ∃ e : ℕ, e ≤ n ∧ HasFiberDimensionAt (e : ℕ∞) (MorphismOfGerms.ofSchemeHom f x) := by
-  set h : ((⊤ : X.Opens) : Scheme.{u}) ⟶ Y := X.topIso.hom ≫ f with hh
-  set z : ((⊤ : X.Opens) : Scheme.{u}) := ⟨x, by simp⟩ with hz
-  have hfd : h.fiberDimension = f.fiberDimension :=
+  set h : ((⊤ : X.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ Y := X.topIso.hom ≫ f with hh
+  set z : ((⊤ : X.Opens) : AlgebraicGeometry.Scheme.{u}) := ⟨x, by simp⟩ with hz
+  have hfd : (AlgebraicGeometry.Scheme.Hom.fiberDimension h) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f) :=
     Scheme.Hom.fiberDimension_eq_of_over_iso (S := Y) (A := Over.mk h) (B := Over.mk f)
       (Over.isoMk X.topIso)
   have hle : topologicalKrullDimAt (h.fiber (h z)) (h.asFiber z) ≤ ((n : ℕ∞) : WithBot ℕ∞) :=
@@ -58,7 +60,7 @@ theorem exists_hasFiberDimensionAt_ofSchemeHom_of_fiberDimension_le {X Y : Schem
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative-dimension condition of Stacks 0D4Z from the fibres.** A morphism of the big
 fppf site of `S` all of whose scheme-theoretic fibres have dimension at most `n` induces a
@@ -66,7 +68,7 @@ morphism of algebraic spaces of relative dimension at most `n` in the sense of t
 `relativeDimensionLE` field of `AlgebraicGeometry.CurveFamily`. -/
 theorem relativeDimensionLE_schemeSpaceMap_of_fiberDimension_le {T U : BigFppfOver B S hS}
     (g : T ⟶ U) (n : ℕ)
-    (hfib : ∀ y, ((BigFppfOver.toScheme B S hS).map g).fiberDimension y ≤
+    (hfib : ∀ y, (AlgebraicGeometry.Scheme.Hom.fiberDimension ((BigFppfOver.toScheme B S hS).map g) y) ≤
       ((n : ℕ∞) : WithBot ℕ∞))
     (x : points B S hS (schemeSpace T).obj) :
     ∃ e : ℕ, e ≤ n ∧
@@ -215,7 +217,7 @@ theorem exists_hom_pullback_of_comp (F : CurveFamily B hZ) {U W : BigFppfOver B 
     ∃ χ : F.pullback r ⟶ F.pullback q, χ.baseMap = p ∧ χ ≫ F.pullbackHom q = F.pullbackHom r := by
   obtain ⟨χ, ⟨hχ, hχc⟩, -⟩ :=
     ((curvesFiberedCategory B hZ).property :
-      (curvesProjectionOver B hZ).IsFiberedInGroupoids).unique_lift
+      (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ))).unique_lift
       (F.pullbackHom q) (F.pullbackHom r) p
       (show p ≫ (F.pullbackHom q).baseMap = (F.pullbackHom r).baseMap by simpa using hpq)
   exact ⟨χ, hχ, hχc⟩
@@ -386,3 +388,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

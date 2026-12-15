@@ -60,6 +60,7 @@ two roots.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -67,6 +68,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In a reduced ring an element is determined by its `p`-th power together with its product
 with the prime number `p`. -/
@@ -95,14 +97,14 @@ private theorem eq_of_pow_eq_of_natCast_mul_eq {A : Type u} [CommRing A] [_root_
 
 /-- A section of the morphism of spectra induced by an algebra map is a ring retraction. -/
 private theorem exists_retraction_of_section {R : Type u} [CommRing R] (B : Type u) [CommRing B]
-    [Algebra R B] (s : Spec (.of R) ⟶ Spec (.of B))
-    (hs : s ≫ Scheme.Spec.map (CommRingCat.ofHom (algebraMap R B)).op = 𝟙 _) :
+    [Algebra R B] (s : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of B))
+    (hs : s ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R B)).op = 𝟙 _) :
     ∃ φ : CommRingCat.of B ⟶ CommRingCat.of R, ∀ r : R, φ.hom (algebraMap R B r) = r := by
-  refine ⟨(Spec.fullyFaithful.preimage s).unop, fun r => ?_⟩
-  have hφ : CommRingCat.ofHom (algebraMap R B) ≫ (Spec.fullyFaithful.preimage s).unop =
+  refine ⟨(AlgebraicGeometry.Spec.fullyFaithful.preimage s).unop, fun r => ?_⟩
+  have hφ : CommRingCat.ofHom (algebraMap R B) ≫ (AlgebraicGeometry.Spec.fullyFaithful.preimage s).unop =
       𝟙 (CommRingCat.of R) := by
     apply Quiver.Hom.op_inj
-    apply Scheme.Spec.map_injective
+    apply AlgebraicGeometry.Scheme.Spec.map_injective
     simpa [Functor.map_comp] using hs
   exact congrArg (fun k : CommRingCat.of R ⟶ CommRingCat.of R => k.hom r) hφ
 
@@ -116,22 +118,22 @@ private theorem aeval_root_eq_zero {R : Type u} [CommRing R] {I : Ideal (Polynom
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hf
 
 /-- The source of a universal homeomorphism onto an affine scheme is affine. -/
-theorem isAffine_of_universalHomeomorphism {Y Z : Scheme.{u}} [IsAffine Z] (f : Y ⟶ Z)
-    (hf : UniversalHomeomorphism f) : IsAffine Y := by
-  have : IsIntegralHom f :=
+theorem isAffine_of_universalHomeomorphism {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] (f : Y ⟶ Z)
+    (hf : UniversalHomeomorphism f) : AlgebraicGeometry.IsAffine Y := by
+  have : AlgebraicGeometry.IsIntegralHom f :=
     ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf).1
-  exact isAffine_of_isAffineHom f
+  exact AlgebraicGeometry.isAffine_of_isAffineHom f
 
 section Sections
 
-variable {P : Scheme.{u}} [IsAffine P]
+variable {P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P]
 
 /-- An affine scheme is a retract of the spectrum of an algebra over its sections as soon as
 the morphism of spectra, compared with the scheme itself through `Scheme.isoSpec`, admits a
 section. -/
 private theorem exists_retraction_of_section_isoSpec (B : Type u) [CommRing B]
-    [Algebra Γ(P, ⊤) B] (s : P ⟶ Spec (.of B))
-    (hs : s ≫ (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Γ(P, ⊤) B)).op ≫
+    [Algebra Γ(P, ⊤) B] (s : P ⟶ AlgebraicGeometry.Spec (.of B))
+    (hs : s ≫ (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Γ(P, ⊤) B)).op ≫
       P.isoSpec.inv) = 𝟙 P) :
     ∃ φ : CommRingCat.of B ⟶ CommRingCat.of Γ(P, ⊤),
       ∀ r : Γ(P, ⊤), φ.hom (algebraMap Γ(P, ⊤) B r) = r := by
@@ -143,8 +145,8 @@ private theorem exists_retraction_of_section_isoSpec (B : Type u) [CommRing B]
 homeomorphism onto it which induces isomorphisms on all residue fields has a section: the
 square-and-cube extension is such a universal homeomorphism, so the section supplies the
 common square and cube root. -/
-theorem isSeminormalRing_of_sections [IsReduced P]
-    (hsec : ∀ {Z : Scheme.{u}} (h : Z ⟶ P), UniversalHomeomorphism h →
+theorem isSeminormalRing_of_sections [AlgebraicGeometry.IsReduced P]
+    (hsec : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ P), UniversalHomeomorphism h →
       (∀ z : Z, IsIso (h.residueFieldMap z)) → ∃ s : P ⟶ Z, s ≫ h = 𝟙 P) :
     IsSeminormalRing Γ(P, ⊤) := by
   intro x y hxy
@@ -152,11 +154,11 @@ theorem isSeminormalRing_of_sections [IsReduced P]
     universalHomeomorphism_hasTwoOutOfThreeProperty.comp_mem _ _
       (squareCubeSpecMap_universalHomeomorphism Γ(P, ⊤) x y hxy)
       (universalHomeomorphism_of_isIso _)
-  have hinvres : ∀ w : Spec Γ(P, ⊤), IsIso (P.isoSpec.inv.residueFieldMap w) :=
+  have hinvres : ∀ w : AlgebraicGeometry.Spec Γ(P, ⊤), IsIso (P.isoSpec.inv.residueFieldMap w) :=
     fun w => inferInstance
   have hgqres : ∀ z, IsIso ((squareCubeSpecMap Γ(P, ⊤) x y ≫ P.isoSpec.inv).residueFieldMap z) :=
     fun z => by
-      rw [Scheme.residueFieldMap_comp]
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
       exact IsIso.comp_isIso' (hinvres _)
         (isIso_residueFieldMap_squareCubeSpecMap Γ(P, ⊤) x y hxy z)
   obtain ⟨s, hs⟩ := hsec _ hgq hgqres
@@ -182,14 +184,14 @@ theorem isSeminormalRing_of_sections [IsReduced P]
 /-- An affine scheme all of whose universal homeomorphisms have a section is a retract of the
 spectrum of any algebra over its sections whose spectrum is a universal homeomorphism. -/
 private theorem exists_retraction_of_sections (B : Type u) [CommRing B] [Algebra Γ(P, ⊤) B]
-    (hsec : ∀ {Z : Scheme.{u}} (h : Z ⟶ P), UniversalHomeomorphism h →
+    (hsec : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ P), UniversalHomeomorphism h →
       ∃ s : P ⟶ Z, s ≫ h = 𝟙 P)
     (hB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Γ(P, ⊤) B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Γ(P, ⊤) B)).op)) :
     ∃ φ : CommRingCat.of B ⟶ CommRingCat.of Γ(P, ⊤),
       ∀ r : Γ(P, ⊤), φ.hom (algebraMap Γ(P, ⊤) B r) = r := by
   have hgq : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Γ(P, ⊤) B)).op ≫ P.isoSpec.inv) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Γ(P, ⊤) B)).op ≫ P.isoSpec.inv) :=
     universalHomeomorphism_hasTwoOutOfThreeProperty.comp_mem _ _ hB
       (universalHomeomorphism_of_isIso _)
   obtain ⟨s, hs⟩ := hsec _ hgq
@@ -197,8 +199,8 @@ private theorem exists_retraction_of_sections (B : Type u) [CommRing B] [Algebra
 
 /-- The sections of an affine scheme all of whose universal homeomorphisms have a section are
 an absolutely weakly normal ring, provided the scheme is reduced. -/
-private theorem isAbsolutelyWeaklyNormalRing_of_sections [IsReduced P]
-    (hsec : ∀ {Z : Scheme.{u}} (h : Z ⟶ P), UniversalHomeomorphism h →
+private theorem isAbsolutelyWeaklyNormalRing_of_sections [AlgebraicGeometry.IsReduced P]
+    (hsec : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ P), UniversalHomeomorphism h →
       ∃ s : P ⟶ Z, s ≫ h = 𝟙 P) :
     IsAbsolutelyWeaklyNormalRing Γ(P, ⊤) := by
   refine ⟨isSeminormalRing_of_sections fun h hh _ => hsec h hh, ?_⟩
@@ -226,12 +228,12 @@ private theorem isAbsolutelyWeaklyNormalRing_of_sections [IsReduced P]
 
 end Sections
 
-variable {X : Scheme.{u}} {I : UniversalHomeomorphismOver X}
+variable {X : AlgebraicGeometry.Scheme.{u}} {I : UniversalHomeomorphismOver X}
 
 /-- Initiality turns a universal homeomorphism onto the initial universal homeomorphism into a
 retraction: the initial object maps back, and the composite is the identity. -/
 theorem exists_section_of_isInitial_universalHomeomorphismOver (hI : IsInitial I)
-    {Z : Scheme.{u}} (h : Z ⟶ I.obj.left) (hh : UniversalHomeomorphism h) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ I.obj.left) (hh : UniversalHomeomorphism h) :
     ∃ s : I.obj.left ⟶ Z, s ≫ h = 𝟙 I.obj.left := by
   let T : UniversalHomeomorphismOver X :=
     ⟨Over.mk (h ≫ I.obj.hom),
@@ -242,25 +244,25 @@ theorem exists_section_of_isInitial_universalHomeomorphismOver (hI : IsInitial I
 
 /-- An initial object of the category of universal homeomorphisms onto a scheme is reduced. -/
 theorem isReduced_of_isInitial_universalHomeomorphismOver (hI : IsInitial I) :
-    IsReduced I.obj.left := by
+    AlgebraicGeometry.IsReduced I.obj.left := by
   obtain ⟨s, hs⟩ := exists_section_of_isInitial_universalHomeomorphismOver hI
-    I.obj.left.reductionι (universalHomeomorphism_nilradical_subschemeι I.obj.left)
-  have hrs : I.obj.left.reductionι ≫ s = 𝟙 I.obj.left.reduction :=
-    (cancel_mono I.obj.left.reductionι).mp (by
+    (AlgebraicGeometry.Scheme.reductionι I.obj.left) (universalHomeomorphism_nilradical_subschemeι I.obj.left)
+  have hrs : (AlgebraicGeometry.Scheme.reductionι I.obj.left) ≫ s = 𝟙 (AlgebraicGeometry.Scheme.reduction I.obj.left) :=
+    (cancel_mono (AlgebraicGeometry.Scheme.reductionι I.obj.left)).mp (by
       rw [Category.assoc, hs, Category.comp_id, Category.id_comp])
-  have : IsIso I.obj.left.reductionι := ⟨s, hrs, hs⟩
-  exact isReduced_of_isOpenImmersion (inv I.obj.left.reductionι)
+  have : IsIso (AlgebraicGeometry.Scheme.reductionι I.obj.left) := ⟨s, hrs, hs⟩
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion (inv (AlgebraicGeometry.Scheme.reductionι I.obj.left))
 
 section Affine
 
-variable [IsAffine X]
+variable [AlgebraicGeometry.IsAffine X]
 
 /-- **Stacks Project, Tag 0EUS.** Over an affine base the ring of sections of the initial
 universal homeomorphism is absolutely weakly normal. -/
 theorem isAbsolutelyWeaklyNormalRing_of_isInitial_universalHomeomorphismOver
     (hI : IsInitial I) : IsAbsolutelyWeaklyNormalRing Γ(I.obj.left, ⊤) := by
-  have : IsAffine I.obj.left := isAffine_of_universalHomeomorphism I.obj.hom I.property
-  have : IsReduced I.obj.left := isReduced_of_isInitial_universalHomeomorphismOver hI
+  have : AlgebraicGeometry.IsAffine I.obj.left := isAffine_of_universalHomeomorphism I.obj.hom I.property
+  have : AlgebraicGeometry.IsReduced I.obj.left := isReduced_of_isInitial_universalHomeomorphismOver hI
   exact isAbsolutelyWeaklyNormalRing_of_sections
     (exists_section_of_isInitial_universalHomeomorphismOver hI)
 
@@ -271,7 +273,7 @@ injective: the morphism of spectra is surjective, hence dominant, so the kernel 
 the nilradical and therefore vanishes. -/
 theorem injective_of_universalHomeomorphism_specMap {S R : Type u} [CommRing S] [CommRing R]
     [_root_.IsReduced S] (ψ : S →+* R)
-    (hψ : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom ψ).op)) :
+    (hψ : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op)) :
     Function.Injective ψ := by
   have hsurj : Function.Surjective (PrimeSpectrum.comap ψ) := by
     have h := MorphismProperty.universally_le _ _ hψ.universally_isHomeomorph
@@ -287,14 +289,14 @@ theorem injective_of_universalHomeomorphism_specMap {S R : Type u} [CommRing S] 
 to the isomorphism of the spectrum of the range with the spectrum of the source. -/
 theorem exists_specMap_range_subtype_iso {S R : Type u} [CommRing S] [CommRing R]
     (ψ : S →+* R) (hinj : Function.Injective ψ) :
-    ∃ e : Spec (CommRingCat.of (ψ.range : Subring R)) ≅ Spec (CommRingCat.of S),
-      Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op ≫ e.hom =
-        Scheme.Spec.map (CommRingCat.ofHom ψ).op := by
+    ∃ e : AlgebraicGeometry.Spec (CommRingCat.of (ψ.range : Subring R)) ≅ AlgebraicGeometry.Spec (CommRingCat.of S),
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op ≫ e.hom =
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op := by
   let eR : S ≃+* (ψ.range : Subring R) := RingEquiv.ofBijective ψ.rangeRestrict
     ⟨fun u v h => hinj (congrArg Subtype.val h), RingHom.rangeRestrict_surjective ψ⟩
-  refine ⟨Scheme.Spec.mapIso eR.toCommRingCatIso.op, ?_⟩
-  have he : (Scheme.Spec.mapIso eR.toCommRingCatIso.op).hom =
-      Scheme.Spec.map (CommRingCat.ofHom eR.toRingHom).op := rfl
+  refine ⟨AlgebraicGeometry.Scheme.Spec.mapIso eR.toCommRingCatIso.op, ?_⟩
+  have he : (AlgebraicGeometry.Scheme.Spec.mapIso eR.toCommRingCatIso.op).hom =
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom eR.toRingHom).op := rfl
   rw [he, ← Functor.map_comp, ← op_comp, ← CommRingCat.ofHom_comp]
   rfl
 
@@ -302,9 +304,9 @@ theorem exists_specMap_range_subtype_iso {S R : Type u} [CommRing S] [CommRing R
 spectra as soon as the map itself does. -/
 theorem universalHomeomorphism_specMap_range_subtype {S R : Type u} [CommRing S] [CommRing R]
     (ψ : S →+* R) (hinj : Function.Injective ψ)
-    (hψ : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom ψ).op)) :
+    (hψ : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op) := by
   obtain ⟨e, hfactor⟩ := exists_specMap_range_subtype_iso ψ hinj
   refine universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp _ e.hom
     (universalHomeomorphism_of_isIso _) ?_
@@ -316,13 +318,13 @@ element outside the image would be a special element of Stacks Tag 0CNC for the 
 hence already a power root in the source. -/
 private theorem bijective_of_universalHomeomorphism_of_isAbsolutelyWeaklyNormalRing
     {S R : Type u} [CommRing S] [CommRing R] [_root_.IsReduced R] (ψ : S →+* R)
-    (hψ : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom ψ).op))
+    (hψ : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op))
     (hS : IsAbsolutelyWeaklyNormalRing S) : Function.Bijective ψ := by
   have : _root_.IsReduced S := absolutelyWeaklyNormalRing_isReduced hS
   have hinj : Function.Injective ψ := injective_of_universalHomeomorphism_specMap ψ hψ
   refine ⟨hinj, ?_⟩
   set C : Subring R := ψ.range
-  have hCsub : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom C.subtype).op) :=
+  have hCsub : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.subtype).op) :=
     universalHomeomorphism_specMap_range_subtype ψ hinj hψ
   intro b
   by_contra hb
@@ -353,26 +355,26 @@ private theorem bijective_of_universalHomeomorphism_of_isAbsolutelyWeaklyNormalR
 /-- **Stacks Project, Tag 0EUS.** Over an affine base the canonical morphism from the initial
 universal homeomorphism to a universal homeomorphism with absolutely weakly normal sections is
 an isomorphism. -/
-theorem isIso_of_isInitial_universalHomeomorphismOver [IsAffine X] (hI : IsInitial I)
+theorem isIso_of_isInitial_universalHomeomorphismOver [AlgebraicGeometry.IsAffine X] (hI : IsInitial I)
     (T : UniversalHomeomorphismOver X)
     (hT : IsAbsolutelyWeaklyNormalRing Γ(T.obj.left, ⊤)) :
     IsIso ((hI.to T).hom.left) := by
-  have : IsAffine I.obj.left := isAffine_of_universalHomeomorphism I.obj.hom I.property
-  have : IsAffine T.obj.left := isAffine_of_universalHomeomorphism T.obj.hom T.property
-  have : IsReduced I.obj.left := isReduced_of_isInitial_universalHomeomorphismOver hI
+  have : AlgebraicGeometry.IsAffine I.obj.left := isAffine_of_universalHomeomorphism I.obj.hom I.property
+  have : AlgebraicGeometry.IsAffine T.obj.left := isAffine_of_universalHomeomorphism T.obj.hom T.property
+  have : AlgebraicGeometry.IsReduced I.obj.left := isReduced_of_isInitial_universalHomeomorphismOver hI
   have hfU : UniversalHomeomorphism ((hI.to T).hom.left) := by
     refine universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp _ T.obj.hom
       T.property ?_
     rw [(hI.to T).hom.w]
     exact I.property
-  have hSpec : UniversalHomeomorphism (Spec.map ((hI.to T).hom.left).appTop) := by
+  have hSpec : UniversalHomeomorphism (AlgebraicGeometry.Spec.map ((hI.to T).hom.left).appTop) := by
     rw [universalHomeomorphism_iff] at hfU ⊢
-    exact ((MorphismProperty.universally (topologically @IsHomeomorph)).arrow_mk_iso_iff
-      (arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left))).mp hfU
+    exact ((MorphismProperty.universally (AlgebraicGeometry.topologically @IsHomeomorph)).arrow_mk_iso_iff
+      (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left))).mp hfU
   rw [← MorphismProperty.isomorphisms.iff,
-    (MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-      (arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left)),
-    MorphismProperty.isomorphisms.iff, isIso_SpecMap_iff]
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+      (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left)),
+    MorphismProperty.isomorphisms.iff, AlgebraicGeometry.isIso_SpecMap_iff]
   refine bijective_of_universalHomeomorphism_of_isAbsolutelyWeaklyNormalRing
     ((hI.to T).hom.left).appTop.hom ?_ hT
   rwa [CommRingCat.ofHom_hom]
@@ -380,3 +382,4 @@ theorem isIso_of_isInitial_universalHomeomorphismOver [IsAffine X] (hI : IsIniti
 end AlgebraicGeometry
 
 end
+end Stacks

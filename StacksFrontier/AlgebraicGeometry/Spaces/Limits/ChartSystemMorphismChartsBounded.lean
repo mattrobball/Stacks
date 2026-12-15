@@ -38,20 +38,22 @@ declaration carries the name of the one it generalizes with the suffix `_of_char
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 universe v u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 namespace LimitSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X) {U₀ R₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
   {g₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj R₀) ⟶ A.system.obj (op A.base)}
@@ -157,9 +159,9 @@ theorem isSectionsColimit_of_equalizerPresentation_of_relationChart_of_chartsBou
       (eT (A.stageProjection F₀ hX i σ)).val
         = ((A.chartStagesConeOfChartsBounded U₀ f₀' hI).π.app (op i)).appTop.hom (e i σ).val) :
     A.IsSectionsColimit F₀ hX :=
-  have : ∀ a, IsAffine ((A.chartStagesDiagram U₀ f₀').obj a) :=
+  have : ∀ a, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram U₀ f₀').obj a) :=
     A.isAffine_chartStagesDiagram_obj U₀ f₀'
-  have : ∀ a, IsAffine ((A.chartStagesDiagram R₀ (t ≫ f₀')).obj a) :=
+  have : ∀ a, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram R₀ (t ≫ f₀')).obj a) :=
     A.isAffine_chartStagesDiagram_obj R₀ (t ≫ f₀')
   A.isSectionsColimit_of_equalizerPresentation_of_isAffine F₀ hX _ _
     (A.isLimit_chartStagesConeOfChartsBounded U₀ f₀' hI)
@@ -178,3 +180,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

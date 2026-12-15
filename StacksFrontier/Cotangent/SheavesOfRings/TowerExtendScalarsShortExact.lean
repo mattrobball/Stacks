@@ -44,13 +44,15 @@ complex of `StacksFrontier.Cotangent.SheavesOfRings.ConormalSequenceSurjection`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 noncomputable section
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{u}} (h : A ⟶ B)
@@ -86,3 +88,4 @@ theorem shortExact_map_towerExtendScalars (S : ShortComplex (targetModules.{u, u
 end CategoryTheory.Sheaf
 
 end
+end Stacks

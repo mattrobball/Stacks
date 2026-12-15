@@ -52,7 +52,7 @@ degrees `Hⁱ_𝔪(M)` vanishes, so injectivity there is automatic and no hypoth
 open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

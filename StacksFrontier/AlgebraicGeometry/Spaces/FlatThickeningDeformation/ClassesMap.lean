@@ -29,17 +29,19 @@ isomorphism classes of deformations to the isomorphism classes of solutions.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-open _root_.Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
 
@@ -172,3 +174,4 @@ theorem classesMap_mk (D : Deformation f) :
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

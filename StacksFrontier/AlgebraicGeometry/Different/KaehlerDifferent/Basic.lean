@@ -46,7 +46,7 @@ differentials. -/
 @[stacks 0BVW]
 noncomputable abbrev kaehlerDifferent {Y X : Scheme.{u}} (f : Y ⟶ X)
     [LocallyOfFiniteType f] : Y.IdealSheafData :=
-  fittingIdeal (SheafOfModules.moduleOfDifferentials (inverseImageStructureMap f)) 0
+  AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (AlgebraicGeometry.inverseImageStructureMap f)) 0
 
 end Stacks.Discriminant
 

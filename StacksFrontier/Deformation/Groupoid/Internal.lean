@@ -70,9 +70,10 @@ given data.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.PointwiseGroupoid
 
@@ -250,7 +251,7 @@ namespace Deformation
 
 universe v₁ v₂ u₁ u₂ w
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
@@ -658,3 +659,4 @@ end GroupoidObject
 end Deformation
 
 end
+end Stacks

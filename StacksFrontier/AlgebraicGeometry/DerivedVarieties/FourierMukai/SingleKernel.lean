@@ -41,9 +41,10 @@ Fourier-Mukai functor with kernel `𝒦` is computed by the underived formula:
 * [Stacks Project, Tag 0G00](https://stacks.math.columbia.edu/tag/0G00)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -100,10 +101,10 @@ lemma isFlatOver_single_X (hK : IsFlatOver (Limits.pullback.fst f g).toLRSHom.to
 
 section FiniteType
 
-variable [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
+variable [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
   [LocallyOfFiniteType g] [QuasiCompact g]
 
-omit [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
+omit [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
   [QuasiCompact g] in
 /-- **A module flat over `X` has Tor amplitude `[0, 0]` over `pr_1^{-1}𝒪_X`.** -/
 lemma hasTorAmplitude_single_of_isFlatOver
@@ -117,7 +118,7 @@ lemma hasTorAmplitude_single_of_isFlatOver
     ((DerivedCategory.singleFunctorIsoCompQ _ 0).app K).symm 0 0 inferInstance inferInstance
     (isFlatOver_single_X f g K hK)
 
-omit [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
+omit [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
   [QuasiCompact g] in
 /-- **For `𝒦` flat over `X` and `pr₁` flat, `(pr_1^*ℱ)[0] ⊗^𝐋 𝒦[0] ⟶ (pr_1^*ℱ ⊗ 𝒦)[0]` is an
 isomorphism.** The source has no cohomology below degree `0` because `𝒦` has Tor amplitude
@@ -206,7 +207,7 @@ end Pushforward
 
 section Assembly
 
-variable [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
+variable [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
   [LocallyOfFiniteType g] [QuasiCompact g]
   (K : (Limits.pullback f g).Modules)
 
@@ -259,3 +260,4 @@ def fourierMukaiModuleTensorIso (K : (Limits.pullback f g).Modules) :
 end AlgebraicGeometry
 
 end
+end Stacks

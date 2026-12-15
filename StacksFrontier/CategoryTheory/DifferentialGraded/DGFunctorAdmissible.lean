@@ -24,6 +24,7 @@ image `F(π d(s))` of the connecting morphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -72,3 +73,4 @@ public theorem DGFunctor.onComp_map_b (F : DGFunctor A B) {x y z : A.Obj}
       F.onComp.map (X := (y : A.Comp)) (Y := (z : A.Comp)) E.b := rfl
 
 end DGCategory
+end Stacks

@@ -107,7 +107,7 @@ every `R`-algebra map carrying `q` into `𝔪 Sh`; `𝔪 Rh` is the case `A = Rh
 
 namespace Stacks.Henselian.HenselizationUnique
 
-open CategoryTheory IsLocalRing Stacks.Henselian.EtaleLifting
+open CategoryTheory _root_.IsLocalRing Stacks.Henselian.EtaleLifting
 
 /-- A ring map between local rings is local exactly when it pulls the maximal ideal back to the
 maximal ideal. -/
@@ -164,7 +164,7 @@ private theorem inducesResidueMap_of_le_comap {R : Type u} {A : Type v} {S : Typ
   rw [show x = algebraMap R A r + (x - algebraMap R A r) by ring, map_add, map_add, hLzero,
     map_add, map_add, hRzero, add_zero, add_zero, hbase, f.commutes r]
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- An `R`-algebra map between local rings is local exactly when it pulls the maximal ideal back
 to the maximal ideal. -/
 private theorem isLocalHom_algHom_iff {R : Type u} {Rh : Type v} {Sh : Type w} [CommRing R]
@@ -173,7 +173,7 @@ private theorem isLocalHom_algHom_iff {R : Type u} {Rh : Type v} {Sh : Type w} [
     IsLocalHom f ↔ maximalIdeal Rh = (maximalIdeal Sh).comap (f : Rh →+* Sh) := by
   rw [Ideal.comap_coe]; exact isLocalHom_iff_maximalIdeal_eq_comap f
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- The residue datum that Tag 08HR takes as input, in the case where `R → Rh` is surjective on
 residue fields: the inverse of the resulting isomorphism `κ(𝔪 R) → κ(𝔪 Rh)`, followed by the
 canonical map `κ(𝔪 R) → κ(Sh)`. -/
@@ -189,7 +189,7 @@ private noncomputable def residueDatum
         (Stacks.Etale.PrincipalPowerIso.exists_sub_mem_maximalIdeal_of_surjective_residueFieldMap
           (algebraMap R Rh) hres))).symm.toRingHom
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- `residueDatum` is a `κ(𝔪 R)`-algebra map, which is 08HR's hypothesis on its residue datum. -/
 private theorem residueDatum_spec
     {R : Type u} {Rh : Type v} {Sh : Type w} [CommRing R] [CommRing Rh] [CommRing Sh]
@@ -208,7 +208,7 @@ private theorem residueDatum_spec
     (Stacks.Etale.PrincipalPowerIso.exists_sub_mem_maximalIdeal_of_surjective_residueFieldMap
       (algebraMap R Rh) hres))).symm_apply_apply x
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Tag 08HR's lift at the forced residue datum. -/
 private noncomputable def map
     {R : Type u} {Rh : Type v} {Sh : Type w} [CommRing R] [CommRing Rh] [CommRing Sh]
@@ -223,7 +223,7 @@ private noncomputable def map
     (maximalIdeal Rh) (maximalIdeal_comap (algebraMap R Rh)).symm (residueDatum hres)
     (residueDatum_spec hres)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- `map` is a local ring map: 08HR's condition `𝔪 Rh = f⁻¹(𝔪 Sh)` *is* locality. -/
 @[sga "4 VIII 4.1" "partial"]
 private theorem isLocalHom_map
@@ -239,7 +239,7 @@ private theorem isLocalHom_map
       (maximalIdeal_comap (algebraMap R Sh)).symm (maximalIdeal Rh)
       (maximalIdeal_comap (algebraMap R Rh)).symm (residueDatum hres) (residueDatum_spec hres))
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- `map` is the only local `R`-algebra map `Rh → Sh`: a local map induces `residueDatum` rather
 than being assumed to, so 08HR's uniqueness applies to it. -/
 @[sga "4 VIII 4.1" "partial"]
@@ -373,7 +373,7 @@ are assumed — ind-étale, `(CommAlgCat.etale R).ind`, and surjectivity on resi
 commutative square is the `R`-algebra structure of the map. `isLocalHom_indEtaleAlgHom` and
 `indEtaleAlgHom_unique` are its defining property and its uniqueness. See the module
 docstring.", no_expose]
-noncomputable def HenselianLocalRing.indEtaleAlgHom
+noncomputable def _root_.Stacks.HenselianLocalRing.indEtaleAlgHom
     {R : Type u} {Rh : Type v} {Sh : Type w} [CommRing R] [CommRing Rh] [CommRing Sh]
     [IsLocalRing R]
     [IsLocalRing Rh] [HenselianLocalRing Sh] [Algebra R Rh] [Algebra R Sh]
@@ -387,7 +387,7 @@ noncomputable def HenselianLocalRing.indEtaleAlgHom
 open IsLocalRing in
 /-- `HenselianLocalRing.indEtaleAlgHom` is a local ring map. -/
 @[stacks 04GS "the defining property of `indEtaleAlgHom`"]
-public theorem HenselianLocalRing.isLocalHom_indEtaleAlgHom
+public theorem _root_.Stacks.HenselianLocalRing.isLocalHom_indEtaleAlgHom
     {R : Type u} {Rh : Type v} {Sh : Type w} [CommRing R] [CommRing Rh] [CommRing Sh]
     [IsLocalRing R]
     [IsLocalRing Rh] [HenselianLocalRing Sh] [Algebra R Rh] [Algebra R Sh]
@@ -395,13 +395,13 @@ public theorem HenselianLocalRing.isLocalHom_indEtaleAlgHom
     (hind : (CommAlgCat.etale.{max u v} R).ind.{max u v}
       (CommAlgCat.of R (ULift.{u} Rh)))
     (hres : Function.Surjective (ResidueField.map (algebraMap R Rh))) :
-    IsLocalHom (HenselianLocalRing.indEtaleAlgHom (Sh := Sh) hind hres) :=
+    IsLocalHom (Stacks.HenselianLocalRing.indEtaleAlgHom (Sh := Sh) hind hres) :=
   Stacks.Henselian.HenselizationUnique.isLocalHom_map hind hres
 
 open IsLocalRing in
 /-- `HenselianLocalRing.indEtaleAlgHom` is the only local `R`-algebra map `Rh → Sh`. -/
 @[stacks 04GS "uniqueness of `indEtaleAlgHom`"]
-public theorem HenselianLocalRing.indEtaleAlgHom_unique
+public theorem _root_.Stacks.HenselianLocalRing.indEtaleAlgHom_unique
     {R : Type u} {Rh : Type v} {Sh : Type w} [CommRing R] [CommRing Rh] [CommRing Sh]
     [IsLocalRing R]
     [IsLocalRing Rh] [HenselianLocalRing Sh] [Algebra R Rh] [Algebra R Sh]
@@ -410,7 +410,7 @@ public theorem HenselianLocalRing.indEtaleAlgHom_unique
       (CommAlgCat.of R (ULift.{u} Rh)))
     (hres : Function.Surjective (ResidueField.map (algebraMap R Rh)))
     (f : Rh →ₐ[R] Sh) (hf : IsLocalHom f) :
-    f = HenselianLocalRing.indEtaleAlgHom hind hres :=
+    f = Stacks.HenselianLocalRing.indEtaleAlgHom hind hres :=
   Stacks.Henselian.HenselizationUnique.map_unique hind hres f hf
 
 end
@@ -456,7 +456,7 @@ Then there exists a unique ring homomorphism `f : A → Sʰ` such that:
 open IsLocalRing
 
 /-- Localizing away from `g ∉ q` keeps the image of the prime `q` prime and contracts to `q`. -/
-private theorem isPrime_map_away_and_comap {A : Type*} [CommRing A] (q : Ideal A) [q.IsPrime]
+private theorem _root_.Stacks.isPrime_map_away_and_comap {A : Type*} [CommRing A] (q : Ideal A) [q.IsPrime]
     {g : A} (hg : g ∉ q) :
     (q.map (algebraMap A (Localization.Away g))).IsPrime ∧
       (q.map (algebraMap A (Localization.Away g))).comap (algebraMap A (Localization.Away g))
@@ -469,7 +469,7 @@ private theorem isPrime_map_away_and_comap {A : Type*} [CommRing A] (q : Ideal A
       (by simpa using hdisj)⟩
 
 /-- Two `R`-algebra maps out of a standard étale algebra agree once they agree at the generator. -/
-private theorem algHom_ext_of_standardEtalePresentation {R T B : Type*} [CommRing R] [CommRing T]
+private theorem _root_.Stacks.algHom_ext_of_standardEtalePresentation {R T B : Type*} [CommRing R] [CommRing T]
     [CommRing B] [Algebra R T] [Algebra R B] (pres : StandardEtalePresentation R T)
     {u v : T →ₐ[R] B} (h : u pres.x = v pres.x) : u = v := by
   rw [← AlgHom.cancel_right (g₁ := u) (g₂ := v) pres.equivRing.symm.surjective]
@@ -478,7 +478,7 @@ private theorem algHom_ext_of_standardEtalePresentation {R T B : Type*} [CommRin
 /-- If `Q ⊆ T` lies over `q ⊆ A` for a localization `T` of `A` and `R/𝔪 → κ(q)` is bijective, then
 `κ(Q)` embeds over `R` into the residue field of any `R`-algebra `Sh` with `R → Sh` local, and
 `R → κ(Q)` is surjective. -/
-private theorem exists_residueField_hom_of_comap_eq {R A T Sh : Type*} [CommRing R] [CommRing A]
+private theorem _root_.Stacks.exists_residueField_hom_of_comap_eq {R A T Sh : Type*} [CommRing R] [CommRing A]
     [CommRing T] [CommRing Sh] [IsLocalRing R] [IsLocalRing Sh] [Algebra R A] [Algebra A T]
     [Algebra R T] [IsScalarTower R A T] [Algebra R Sh] [IsLocalHom (algebraMap R Sh)] (g : A)
     [IsLocalization.Away g T] (q : Ideal A) [q.IsPrime] [q.LiesOver (maximalIdeal R)]
@@ -540,7 +540,7 @@ ssh ∘ rs`) and satisfies `(maximalIdeal Sh).comap f = q`. -/
   sga "1 I 6.2" "special case",
   sga "3 XI 1.11" "special case",
   sga "4 VIII 4.1" "(iii)"]
-theorem existsUnique_ringHom_to_henselian_of_etale
+theorem _root_.Stacks.existsUnique_ringHom_to_henselian_of_etale
     (R S Sh A : Type*)
     [CommRing R] [CommRing S] [CommRing Sh] [CommRing A]
     [IsLocalRing R] [IsLocalRing S]
@@ -565,11 +565,11 @@ theorem existsUnique_ringHom_to_henselian_of_etale
   have : IsLocalHom (algebraMap R Sh) := by rw [hRSh]; infer_instance
   -- The standard-étale neighborhood `T = A_g` of `q`, and the prime `Q` of `T` over `q`.
   obtain ⟨g, hg, hstd⟩ := Algebra.IsEtaleAt.exists_isStandardEtale (R := R) q
-  obtain ⟨hQprime, hQcomap⟩ := isPrime_map_away_and_comap q hg
+  obtain ⟨hQprime, hQcomap⟩ := Stacks.isPrime_map_away_and_comap q hg
   set T := Localization.Away g with hT
   set Q : Ideal T := q.map (algebraMap A T) with hQ
   obtain ⟨θ, hθinj, hθ_R, hRQsurj⟩ :=
-    exists_residueField_hom_of_comap_eq (Sh := Sh) g q Q hQcomap hres
+    Stacks.exists_residueField_hom_of_comap_eq (Sh := Sh) g q Q hQcomap hres
   obtain ⟨pres⟩ := hstd.nonempty_standardEtalePresentation
   -- The residue of the generator at `Q`, transported to the residue field of `Sh`.
   set χ₂ : T →ₐ[R] (maximalIdeal Sh).ResidueField :=
@@ -655,7 +655,7 @@ theorem existsUnique_ringHom_to_henselian_of_etale
       rw [pres.equivRing_x]
       exact pres.P.lift_X a hasMap
     have hχeq : (IsScalarTower.toAlgHom R Sh (maximalIdeal Sh).ResidueField).comp φ = χ₂ :=
-      algHom_ext_of_standardEtalePresentation pres (by
+      Stacks.algHom_ext_of_standardEtalePresentation pres (by
         change algebraMap Sh (maximalIdeal Sh).ResidueField (φ pres.x) = a₀
         rw [hφx, hres_a])
     -- The prime condition: `x ∈ φ⁻¹ 𝔪 ↔ χ₂ x = 0 ↔ x ∈ Q`, as `θ` is injective.
@@ -761,7 +761,7 @@ theorem existsUnique_ringHom_to_henselian_of_etale
     rintro f₁ f₂ ⟨hlin1, hcomap1⟩ ⟨hlin2, hcomap2⟩
     obtain ⟨Φ₁, hΦ₁, hQ₁⟩ := lift f₁ hlin1 hcomap1
     obtain ⟨Φ₂, hΦ₂, hQ₂⟩ := lift f₂ hlin2 hcomap2
-    have hΦ : Φ₁ = Φ₂ := algHom_ext_of_standardEtalePresentation pres
+    have hΦ : Φ₁ = Φ₂ := Stacks.algHom_ext_of_standardEtalePresentation pres
       (root_unique _ _ (pres.hasMap.map Φ₁) (pres.hasMap.map Φ₂) (by
         rw [← Ideal.algebraMap_residueField_eq_zero, map_sub, keyΦ Φ₁ hQ₁, keyΦ Φ₂ hQ₂, sub_self]))
     rw [← hΦ₁, ← hΦ₂, hΦ]

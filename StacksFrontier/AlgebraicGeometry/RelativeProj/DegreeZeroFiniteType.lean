@@ -193,7 +193,7 @@ condition (2) gives the same, which is
 theorem isLocallyProjective_relativeProjToBase_of_pieceZero
     (h₀ : SheafOfModules.IsFiniteType (s.algebra.piece 0))
     (hft : s.IsFiniteTypeOverDegreeZero) :
-    IsLocallyProjective (relativeProjToBase s) :=
+    AlgebraicGeometry.IsLocallyProjective (relativeProjToBase s) :=
   isLocallyProjective_relativeProjToBase s (isDegreeZeroFiniteType_of_isFiniteType h₀) hft
 
 /-- **Stacks 0800, properness.** If `𝒜_0` is a finite type `𝒪_S`-module and `𝒜` is of finite
@@ -203,7 +203,7 @@ theorem isProper_relativeProjToBase_of_pieceZero
     (h₀ : SheafOfModules.IsFiniteType (s.algebra.piece 0))
     (hft : s.IsFiniteTypeOverDegreeZero) :
     IsProper (relativeProjToBase s) :=
-  isProper_of_isLocallyProjective (isLocallyProjective_relativeProjToBase_of_pieceZero h₀ hft)
+  AlgebraicGeometry.isProper_of_isLocallyProjective (isLocallyProjective_relativeProjToBase_of_pieceZero h₀ hft)
 
 /-- **Stacks 0800.** Let `𝒜` be a quasi-coherent graded `𝒪_S`-algebra over a scheme `S` and
 `p : Proj_S(𝒜) ⟶ S` its relative homogeneous spectrum. The conditions
@@ -228,7 +228,7 @@ theorem relativeProj_finiteType_iff_and_isLocallyProjective_isProper :
     ((SheafOfModules.IsFiniteType (s.algebra.piece 0) ∧
         ∀ U : s.base.Opens, IsAffineOpen U →
           Algebra.FiniteType (s.sectionRingGrading U 0) (s.sectionRing U)) →
-      IsLocallyProjective (relativeProjToBase s) ∧ IsProper (relativeProjToBase s)) :=
+      AlgebraicGeometry.IsLocallyProjective (relativeProjToBase s) ∧ IsProper (relativeProjToBase s)) :=
   ⟨isFiniteType_and_isFiniteTypeOverDegreeZero_iff, fun ⟨h₀, hft⟩ =>
     ⟨isLocallyProjective_relativeProjToBase_of_pieceZero h₀ hft,
       isProper_relativeProjToBase_of_pieceZero h₀ hft⟩⟩
@@ -238,7 +238,7 @@ theorem relativeProj_finiteType_iff_and_isLocallyProjective_isProper :
 relative homogeneous spectrum is locally projective. -/
 theorem isLocallyProjective_relativeProjToBase_of_pieceZero_of_isFiniteTypeOverBase
     (h₀ : SheafOfModules.IsFiniteType (s.algebra.piece 0)) (hb : s.IsFiniteTypeOverBase) :
-    IsLocallyProjective (relativeProjToBase s) :=
+    AlgebraicGeometry.IsLocallyProjective (relativeProjToBase s) :=
   isLocallyProjective_relativeProjToBase_of_pieceZero h₀
     (isFiniteType_and_isFiniteTypeOverDegreeZero_iff.mpr ⟨h₀, hb⟩).2
 
@@ -246,7 +246,7 @@ theorem isLocallyProjective_relativeProjToBase_of_pieceZero_of_isFiniteTypeOverB
 theorem isProper_relativeProjToBase_of_pieceZero_of_isFiniteTypeOverBase
     (h₀ : SheafOfModules.IsFiniteType (s.algebra.piece 0)) (hb : s.IsFiniteTypeOverBase) :
     IsProper (relativeProjToBase s) :=
-  isProper_of_isLocallyProjective
+  AlgebraicGeometry.isProper_of_isLocallyProjective
     (isLocallyProjective_relativeProjToBase_of_pieceZero_of_isFiniteTypeOverBase h₀ hb)
 
 end Stacks.RelativeProj.Situation

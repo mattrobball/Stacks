@@ -126,15 +126,17 @@ versions the construction of the chart itself consumes.
 * [Stacks Project, Tag 0CT8](https://stacks.math.columbia.edu/tag/0CT8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A subsheaf of a universe-lifted representable carrying an étale chart of finite type is
 represented by an object of the site, locally of finite type over the ambient object.** Let `E`
@@ -167,12 +169,12 @@ theorem exists_locallyOfFiniteType_of_mono_of_chart
     {W : BigFppfOver B S hS} (w : W ⟶ c)
     (q : uliftYoneda.{u + 1}.obj W ⟶ E)
     (hfac : q ≫ m = uliftYoneda.{u + 1}.map w)
-    (hw : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w))
+    (hw : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w))
     (hsurj : (Space.surjectiveOnSite B S hS).relative uliftYoneda.{u + 1} q)
     (hetale : (Space.etaleOnSite B S hS).relative uliftYoneda.{u + 1} q) :
     ∃ (Po : BigFppfOver B S hS) (p : Po ⟶ c) (e : uliftYoneda.{u + 1}.obj Po ≅ E),
       e.hom ≫ m = uliftYoneda.{u + 1}.map p ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p) := by
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p) := by
   let H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
     uliftFunctor.{u + 1, u}
   obtain ⟨E', hE', ⟨eE⟩⟩ := Space.exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS
@@ -232,7 +234,7 @@ theorem essImage_uliftYoneda_of_mono_of_chart
     {W : BigFppfOver B S hS} (w : W ⟶ c)
     (q : uliftYoneda.{u + 1}.obj W ⟶ E)
     (hfac : q ≫ m = uliftYoneda.{u + 1}.map w)
-    (hw : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w))
+    (hw : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w))
     (hsurj : (Space.surjectiveOnSite B S hS).relative uliftYoneda.{u + 1} q)
     (hetale : (Space.etaleOnSite B S hS).relative uliftYoneda.{u + 1} q) :
     uliftYoneda.{u + 1}.essImage E :=
@@ -256,11 +258,11 @@ theorem relative_of_natIso {C : Type*} [Category* C] {D : Type*} [Category* D]
 /-- The sheafified Yoneda embedding of the big fppf site of `S`, read as a presheaf, is the
 universe-lifted Yoneda embedding, the site being subcanonical. -/
 noncomputable def sheafifiedYonedaPresheafIso :
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
       sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)) ≅ uliftYoneda.{u + 1} := by
   letI : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   exact Functor.isoWhiskerRight
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) ≪≫
     GrothendieckTopology.uliftYonedaCompSheafToPresheaf.{u + 1}
       (BigFppfOver.topology B S hS)
@@ -276,18 +278,18 @@ forgetful functor to presheaves is fully faithful and preserves fibre products, 
 monomorphism and the two relative properties of the chart transport. -/
 theorem essImage_sheafifiedYoneda_of_mono_of_chart
     {c : BigFppfOver B S hS} {E : FppfSheaf B S hS}
-    (m : E ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj c) (hm : Mono m)
+    (m : E ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj c) (hm : Mono m)
     {W : BigFppfOver B S hS} (w : W ⟶ c)
-    (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ E)
-    (hfac : q ≫ m = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map w)
-    (hw : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w))
+    (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ E)
+    (hfac : q ≫ m = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map w)
+    (hw : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w))
     (hsurj : (Space.surjectiveOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
     (hetale : (Space.etaleOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).essImage E := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q) :
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).essImage E := by
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let K := sheafToPresheaf J (Type (u + 1))
   let gl := sheafifiedYonedaPresheafIso B S hS
   have hnat : ∀ {c₁ c₂ : BigFppfOver B S hS} (k : c₁ ⟶ c₂),
@@ -326,28 +328,28 @@ For a formal algebraic space `N` is `a ⨯ b` and the chart is the étale coveri
 Stacks 0AIP; the implementation notes of this file say what remains to be proved about it. -/
 theorem hasRepresentableRelativeProducts_of_exists_mono_chart {X : FppfSheaf B S hS}
     (hchart : ∀ (a b : BigFppfOver B S hS)
-      (u : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
-      (v : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ X),
+      (u : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
+      (v : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ X),
       ∃ (N W : BigFppfOver B S hS)
-        (n : pullback u v ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj N)
+        (n : Limits.pullback u v ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj N)
         (w : W ⟶ N)
-        (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ pullback u v),
-        Mono n ∧ q ≫ n = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map w ∧
-          LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w) ∧
+        (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Limits.pullback u v),
+        Mono n ∧ q ≫ n = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map w ∧
+          AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w) ∧
           (Space.surjectiveOnSite B S hS).relative
-            (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q ∧
+            (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q ∧
           (Space.etaleOnSite B S hS).relative
-            (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q) :
+            (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q) :
     HasRepresentableRelativeProducts B S hS X := by
   intro a u b v
   obtain ⟨N, W, n, w, q, hn, hfac, hw, hsurj, hetale⟩ := hchart a b u v
   obtain ⟨P, ⟨eP⟩⟩ :=
     essImage_sheafifiedYoneda_of_mono_of_chart B S hS n hn w q hfac hw hsurj hetale
-  refine ⟨P, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).preimage
+  refine ⟨P, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).preimage
       (eP.hom ≫ pullback.snd u v), eP.hom ≫ pullback.fst u v, ?_⟩
   refine IsPullback.of_iso_pullback ⟨?_⟩ eP rfl
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_preimage _).symm
-  rw [(Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_preimage,
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_preimage _).symm
+  rw [(CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_preimage,
     Category.assoc, Category.assoc, pullback.condition]
 
 /-- **The relative product of two scheme-valued points sits inside the product of the site by a
@@ -362,19 +364,19 @@ preserves binary products, the big fppf site being subcanonical, and two morphis
 product agreeing after both projections agree. -/
 theorem exists_mono_toProd_pullback [HasBinaryProducts (BigFppfOver B S hS)]
     (a b : BigFppfOver B S hS) {X : FppfSheaf B S hS}
-    (u : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
-    (v : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ X) :
-    ∃ n : pullback u v ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (a ⨯ b),
+    (u : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
+    (v : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ X) :
+    ∃ n : Limits.pullback u v ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (a ⨯ b),
       Mono n ∧
-      n ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map prod.fst =
+      n ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map prod.fst =
         pullback.fst u v ∧
-      n ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map prod.snd =
+      n ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map prod.snd =
         pullback.snd u v := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   have : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   have : PreservesLimitsOfShape (Discrete WalkingPair) F :=
     preservesLimitsOfShape_of_natIso
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm
   let e : F.obj (a ⨯ b) ≅ F.obj a ⨯ F.obj b := PreservesLimitPair.iso F a b
   have : Mono (prod.lift (pullback.fst u v) (pullback.snd u v)) :=
     ⟨fun g h hgh => pullback.hom_ext
@@ -387,3 +389,4 @@ theorem exists_mono_toProd_pullback [HasBinaryProducts (BigFppfOver B S hS)]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

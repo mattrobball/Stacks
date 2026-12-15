@@ -64,15 +64,17 @@ scheme of `U` are.
 * [Stacks Project, Tag 03W7](https://stacks.math.columbia.edu/tag/03W7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two permanence properties of quasi-compactness of a morphism -/
 
@@ -93,11 +95,11 @@ kernel pair of a monomorphism. -/
 theorem isQuasiSeparatedOver_of_mono {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     [Mono f] (hG : IsQuasiSeparatedOver B S hS G) : IsQuasiSeparatedOver B S hS F := by
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (isPullback_diag_prodLift (IsKernelPair.id_of_mono f)) hG
+    (CategoryTheory.Limits.isPullback_diag_prodLift (IsKernelPair.id_of_mono f)) hG
 
 /-- Quasi-separatedness over `S` passes to a subfunctor. -/
 theorem isQuasiSeparatedOver_subfunctor {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -112,27 +114,27 @@ morphism maps into an affine open `V` of `S` has affine self-product `U ⨯ U`: 
 morphism factors through the open immersion of `V`, and the self-product is the fibre product
 of that factorization with itself, formed over the affine scheme `V`. -/
 theorem isAffine_prod_of_mapsTo_isAffineOpen (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (V : S.Opens) (hV : IsAffineOpen V)
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (himage : ∀ t : (BigFppfOver.toScheme B S hS).obj U, (B.inclusion.map U.hom) t ∈ V) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)) := by
   have hrange : Set.range (B.inclusion.map U.hom).base ⊆ Set.range V.ι := by
     rintro y ⟨t, rfl⟩
     exact ⟨⟨_, himage t⟩, rfl⟩
   let a : (BigFppfOver.toScheme B S hS).obj U ⟶ V.toScheme :=
-    IsOpenImmersion.lift V.ι (B.inclusion.map U.hom) hrange
-  have _ : IsAffine V.toScheme := hV
+    AlgebraicGeometry.IsOpenImmersion.lift V.ι (B.inclusion.map U.hom) hrange
+  have _ : AlgebraicGeometry.IsAffine V.toScheme := hV
   -- the fibre product of `V.ι` with `a ≫ V.ι` is the source of `a`, since `V.ι` is a
   -- monomorphism and the square with the identity on that source commutes
   have hinner : IsPullback a (𝟙 ((BigFppfOver.toScheme B S hS).obj U)) V.ι (a ≫ V.ι) :=
     IsPullback.of_vert_isIso_mono ⟨by simp⟩
-  have _ : IsAffine (pullback V.ι (a ≫ V.ι)) :=
+  have _ : AlgebraicGeometry.IsAffine (Limits.pullback V.ι (a ≫ V.ι)) :=
     .of_isIso (hinner.isoIsPullback _ _ (IsPullback.of_hasPullback V.ι (a ≫ V.ι))).inv
   -- the self-product in the slice is the fibre product of the structure morphisms
-  have _ : IsAffine (pullback (B.inclusion.map U.hom) (B.inclusion.map U.hom)) := by
-    rw [← IsOpenImmersion.lift_fac V.ι (B.inclusion.map U.hom) hrange]
+  have _ : AlgebraicGeometry.IsAffine (Limits.pullback (B.inclusion.map U.hom) (B.inclusion.map U.hom)) := by
+    rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι (B.inclusion.map U.hom) hrange]
     exact .of_isIso (pullbackRightPullbackFstIso V.ι (a ≫ V.ι) a).inv
-  exact IsAffine.of_isIso
+  exact AlgebraicGeometry.IsAffine.of_isIso
     (B.inclusion.mapIso (Over.prodLeftIsoPullback U U) ≪≫
       (Functor.map_isPullback B.inclusion (IsPullback.of_hasPullback U.hom U.hom)).isoIsPullback
         _ _ (IsPullback.of_hasPullback (B.inclusion.map U.hom)
@@ -147,7 +149,7 @@ fibre product of `q'` with a morphism `q : h_U ⟶ F` has compact underlying spa
 private theorem compactSpace_pullback_of_isQuasiCompact {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (U U' : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
     (q' : yoneda.obj U' ⟶ F) (hrel : yoneda.relativelyRepresentable q)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (hq' : IsQuasiCompact B S hS q') :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (hq' : IsQuasiCompact B S hS q') :
     CompactSpace ((BigFppfOver.toScheme B S hS).obj (hrel.pullback q')) :=
   compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
     ((hq' (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -161,19 +163,19 @@ along the induced chart of `F ⨯ F`, hence quasi-compact over the affine `U ⨯
 quasi-compact over `U`, and Stacks 02WZ transfers that to `q`. -/
 theorem isQuasiCompact_of_isQuasiSeparatedOver_affineEtaleAtlas
     (hF : IsAlgebraicSpace B S hS F) (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hUU : IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)))
     (hQS : IsQuasiSeparatedOver B S hS F)
     (hqSurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     IsQuasiCompact B S hS q := by
   have hrel : yoneda.relativelyRepresentable q := hF.diagonal_representable.of_diag q
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   -- the kernel pair is quasi-compact over `U ⨯ U`
@@ -184,7 +186,7 @@ theorem isQuasiCompact_of_isQuasiSeparatedOver_affineEtaleAtlas
         (isPullback_kernelPairToProd B S hS hrel) hQS)
   have hRcompact : CompactSpace
       ((BigFppfOver.toScheme B S hS).obj (hrel.pullback q)) := by
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)) := hUU
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)) := hUU
     exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS hrel))
   -- hence quasi-compact over the affine `U`
@@ -200,18 +202,18 @@ This is Stacks 03HD for an atlas whose source is affine, proved from the definit
 Stacks 03HE rather than from representability of the atlas. -/
 theorem presheafQuasiCompact_of_isQuasiCompact_affineEtaleAtlas
     (hF : IsAlgebraicSpace B S hS F) (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hq : IsQuasiCompact B S hS q)
     (hqSurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hrel : yoneda.relativelyRepresentable q := hF.diagonal_representable.of_diag q
   have hRcompact := compactSpace_pullback_of_isQuasiCompact B S hS U U q q hrel hU hq
   exact (presheaf_inverseImage_iff_atlas_snd B S hS
@@ -225,25 +227,25 @@ along the induced chart of `F ⨯ F`, which is again surjective and étale, so S
 transfers quasi-compactness to the diagonal. -/
 theorem isQuasiSeparatedOver_of_isQuasiCompact_affineEtaleAtlas
     (hF : IsAlgebraicSpace B S hS F) (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hUU : IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U ⨯ U)))
     (hq : IsQuasiCompact B S hS q)
     (hqSurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     IsQuasiSeparatedOver B S hS F := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have _ : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have hdiag : yoneda.relativelyRepresentable (diag F) := hF.diagonal_representable
   have hrel : yoneda.relativelyRepresentable q := hdiag.of_diag q
@@ -273,18 +275,18 @@ chart. -/
 theorem isQuasiCompact_of_isAffine_of_isQuasiCompact_atlas
     (hF : IsAlgebraicSpace B S hS F)
     (U₀ : BigFppfOver B S hS) (q₀ : yoneda.obj U₀ ⟶ F)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (hq₀ : IsQuasiCompact B S hS q₀)
     (hq₀surj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q₀)
     (hq₀etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q₀)
     (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     IsQuasiCompact B S hS q := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hrel : yoneda.relativelyRepresentable q := hF.diagonal_representable.of_diag q
   have hcompact := compactSpace_pullback_of_isQuasiCompact B S hS U U₀ q q₀ hrel hU hq₀
   exact isQuasiCompact_of_presheaf_quasiCompact B S hS
@@ -295,3 +297,4 @@ theorem isQuasiCompact_of_isAffine_of_isQuasiCompact_atlas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

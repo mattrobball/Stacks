@@ -39,16 +39,18 @@ because both sides are lengths over `𝒪^h_{X, ξ}` and `𝒪_{U, u}` directly.
 * [Stacks Project, Tag 02M1](https://stacks.math.columbia.edu/tag/02M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     [∀ W : PrimeDivisor B S hS X, Nontrivial ↥(W.genericHenselianLocalRing B S hS hX hdec)]
@@ -90,3 +92,4 @@ theorem orderOfVanishingSection_eq_ord_of_eq_stalkToHenselianLocalRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

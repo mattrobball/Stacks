@@ -19,6 +19,7 @@ finitely many pieces on which the rank is constant.
   to be positive.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -26,6 +27,7 @@ open scoped TensorProduct
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- A finite projective module splits into finitely many idempotent pieces on which its stalk
 rank is constant. The indexing type is the range of the stalk rank function, which is finite
@@ -110,3 +112,4 @@ theorem rankAtStalk_pos_of_comp_eq_id {R M : Type u} [CommRing R] [AddCommGroup 
 end Module
 
 end
+end Stacks

@@ -164,8 +164,8 @@ serves, the restriction of an isomorphism to each member being an isomorphism. -
 public theorem isFiniteLocallyFreeOnSite_of_iso {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M N : _root_.SheafOfModules.{w} R} (e : M ≅ N)
-    (h : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite N) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M := by
+    (h : IsFiniteLocallyFreeOnSite N) :
+    IsFiniteLocallyFreeOnSite M := by
   intro U
   obtain ⟨I, V, f, hcov, hfree⟩ := h U
   exact ⟨I, V, f, hcov, fun i => Stacks.SheafOfModules.isFiniteFree_of_iso
@@ -200,13 +200,13 @@ No colimit preservation is used: `Stacks.SheafOfModules.comparisonPushforward` i
 so `Stacks.Sheaves.GlobalTypeComparison.isColimitCofanOfMap` lifts the cofan's legs to `M` and
 reflects the colimit. -/
 public theorem isFiniteFree_of_comparisonPushforward (M : _root_.SheafOfModules.{w} R)
-    (hM : _root_.SheafOfModules.IsFiniteFree (ringOfLe h R)
+    (hM : IsFiniteFree (ringOfLe h R)
       ((comparisonPushforward.{u, v, w, w} h R).obj M)) :
-    _root_.SheafOfModules.IsFiniteFree R M := by
+    IsFiniteFree R M := by
   have hff := comparisonPushforwardFullyFaithful.{u, v, w, w} h R
   have := hff.full
   have := hff.faithful
-  rw [_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit] at hM ⊢
+  rw [isFiniteFree_iff_exists_isColimit] at hM ⊢
   obtain ⟨n, κ, ⟨hc⟩⟩ := hM
   exact ⟨n, _, ⟨Stacks.Sheaves.GlobalTypeComparison.isColimitCofanOfMap
     (comparisonPushforward.{u, v, w, w} h R) (comparisonPushforwardUnitIso h R) κ hc⟩⟩
@@ -225,9 +225,9 @@ the same sheaf of modules: restriction to a slice site changes only the underlyi
 index category, not the sheaf condition being asserted. -/
 public theorem isFiniteLocallyFreeOnSite_of_comparisonPushforward
     (M : _root_.SheafOfModules.{w} R)
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite
+    (hM : IsFiniteLocallyFreeOnSite
       ((comparisonPushforward.{u, v, w, w} h R).obj M)) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M := by
+    IsFiniteLocallyFreeOnSite M := by
   intro U
   obtain ⟨I, V, f, hcov, hfree⟩ := hM U
   exact ⟨I, V, f, h _ hcov, fun i => isFiniteFree_of_comparisonPushforward
@@ -248,38 +248,38 @@ This is the form in which Stacks 05B2 receives its hypothesis, whereas 05VG for 
 03DE (2) delivers the global finite freeness `SheafOfModules.IsFiniteFree`; the two forms are not
 comparable in general — a finite locally free module need not be finite free — and only this
 implication is wanted. -/
-public theorem isFiniteLocallyFree_of_isFiniteFree {C : Type u₁} [Category.{v} C]
+public theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_isFiniteFree {C : Type u₁} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
     [∀ X, HasWeakSheafify (J.over X) AddCommGrpCat.{u}]
     [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}] [HasBinaryProducts C]
     [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (F : _root_.SheafOfModules.{u} R)
-    (h : _root_.SheafOfModules.IsFiniteFree R F) :
-    IsFiniteLocallyFree.{u, v, u₁} F := by
-  rw [_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit] at h
+    (h : Stacks.SheafOfModules.IsFiniteFree R F) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, v, u₁} F := by
+  rw [Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit] at h
   obtain ⟨n, ι, ⟨hc⟩⟩ := h
   have e : F ≅ _root_.SheafOfModules.free (R := R) (ULift.{u} (Fin n)) :=
     hc.coconePointUniqueUpToIso (Stacks.Sheaves.QcohTypeComparison.isColimitFreeCofanFin n)
-  have : IsFiniteLocallyFreeOfRank.{u, v, u₁} F n :=
-    IsFiniteLocallyFreeOfRank.of_iso e.symm (isFiniteLocallyFreeOfRank_free.{u, v, u₁} n)
-  exact IsFiniteLocallyFreeOfRank.isFiniteLocallyFree F n
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, v, u₁} F n :=
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso e.symm (Stacks.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free.{u, v, u₁} n)
+  exact Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree F n
 
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The reindexing of Stacks 06WI carries the structure sheaf of the localization of
 `(Sch/S)_fppf` at `T` to the structure sheaf of the big fppf site of the scheme of `T`: both
 send an object to the global functions of its underlying scheme, which is
 `AlgebraicGeometry.BigFppfOver.reindexRing_objEquiv`. -/
-public noncomputable def objRestrictFunctorUnitIso (T : BigFppfOver B S hS) :
-    (objRestrictFunctor B S hS T).obj
-        (SheafOfModules.unit ((structureSheaf B S hS).over T)) ≅
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctorUnitIso (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T).obj
+        (SheafOfModules.unit ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T)) ≅
       SheafOfModules.unit
-        (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)) :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :=
   Iso.refl _
 
 /-- **Finite freeness of the restriction of `𝒢` to the localization at `T` is finite freeness of
@@ -288,16 +288,16 @@ two spellings, and the reindexing of Stacks 06WI between them is an equivalence
 (`AlgebraicGeometry.BigFppfOver.objRestrictEquivalence`), so
 `Stacks.SheafOfModules.isColimitCofanTransport` carries a colimiting cofan of copies of the
 structure sheaf across it. -/
-public theorem isFiniteFree_objRestrict (T : BigFppfOver B S hS)
-    (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (h : SheafOfModules.IsFiniteFree ((structureSheaf B S hS).over T) (G.over T)) :
-    SheafOfModules.IsFiniteFree
-      (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T))
-      ((objRestrict B S hS T).obj G) := by
-  rw [SheafOfModules.isFiniteFree_iff_exists_isColimit] at h ⊢
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteFree_objRestrict (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
+    (h : Stacks.SheafOfModules.IsFiniteFree ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T) (G.over T)) :
+    Stacks.SheafOfModules.IsFiniteFree
+      (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G) := by
+  rw [Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit] at h ⊢
   obtain ⟨n, ι, ⟨hc⟩⟩ := h
   exact ⟨n, _, ⟨Stacks.SheafOfModules.isColimitCofanTransport
-    (objRestrictEquivalence B S hS T) (objRestrictFunctorUnitIso B S hS T) (Iso.refl _) ι hc⟩⟩
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictEquivalence B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctorUnitIso B S hS T) (Iso.refl _) ι hc⟩⟩
 
 /-- **The pullback of `𝓗` along the structure morphism of `T` is finite free as soon as the
 restriction of `𝓗ᵃ` to the localization at `T` is.**
@@ -309,19 +309,19 @@ object, `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso`, which
 `AlgebraicGeometry.BigFppfOver.isFiniteFree_iff_baseAssociatedModule`, which is 05VG for Modules
 on Sites 03DE (2) at the big site and is an *iff*, so it reflects finite freeness down to `X`.
 The pullback is quasi-coherent by Stacks 01BG. -/
-public theorem isFiniteFree_pullback_of_isFiniteFree_over (T : BigFppfOver B S hS)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteFree_pullback_of_isFiniteFree_over (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (𝓗 : S.Modules) [h𝓗 : 𝓗.IsQuasicoherent]
-    (h : SheafOfModules.IsFiniteFree ((structureSheaf B S hS).over T)
-      (((associatedModule B S hS).obj 𝓗).over T)) :
-    SheafOfModules.IsFiniteFree (objScheme B S hS T).ringCatSheaf
-      ((Scheme.Modules.pullback (objHom B S hS T)).obj 𝓗) :=
-  (isFiniteFree_iff_baseAssociatedModule B (objScheme B S hS T)
-      (contains_objScheme B S hS T) .fppf
-    ⟨(Scheme.Modules.pullback (objHom B S hS T)).obj 𝓗,
+    (h : Stacks.SheafOfModules.IsFiniteFree ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T)
+      (((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗).over T)) :
+    Stacks.SheafOfModules.IsFiniteFree (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T).ringCatSheaf
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).obj 𝓗) :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.isFiniteFree_iff_baseAssociatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) .fppf
+    ⟨(Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).obj 𝓗,
       Stacks.Modules.isQuasicoherent_pullback _ 𝓗 h𝓗⟩).2
     (Stacks.SheafOfModules.isFiniteFree_of_iso
-      ((associatedModuleObjRestrictNatIso B S hS T).app 𝓗).symm
-      (isFiniteFree_objRestrict B S hS T ((associatedModule B S hS).obj 𝓗) h))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).app 𝓗).symm
+      (Stacks.AlgebraicGeometry.BigFppfOver.isFiniteFree_objRestrict B S hS T ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) h))
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (2): the descent direction, at
 the big fppf site.**  If the associated module `𝓗ᵃ` of a quasi-coherent `𝒪_S`-module is finite
@@ -339,27 +339,27 @@ refinement because it is inherited along every arrow of the site
 finite freeness of the pullback of `𝓗`, hence into finite local freeness in the local-generators
 form that Stacks 05B2 consumes; 05B2 descends it to `S`, and Stacks 03DN's comparison of the two
 forms returns it to the covering-family form of Stacks 03DL (2). -/
-public theorem isFiniteLocallyFreeOnSite_of_associatedModule (𝓗 : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteLocallyFreeOnSite_of_associatedModule (𝓗 : S.Modules)
     [h𝓗 : 𝓗.IsQuasicoherent]
-    (h : SheafOfModules.IsFiniteLocallyFreeOnSite ((associatedModule B S hS).obj 𝓗)) :
-    SheafOfModules.IsFiniteLocallyFreeOnSite (R := S.ringCatSheaf) 𝓗 := by
+    (h : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗)) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite (R := S.ringCatSheaf) 𝓗 := by
   classical
   obtain ⟨I, X, hX, hfree⟩ :=
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-      (baseRingedSite B S hS .fppf) ((associatedModule B S hS).obj 𝓗)).1 h
-  obtain ⟨I', Y, hY, hfpqc, hre⟩ := exists_coversTop_fpqc_refinement B S hS X hX
-  let 𝒰 : S.Cover.{u + 1} Scheme.fpqcPrecoverage := ⟨objHypercover B S hS Y, hfpqc⟩
-  have key : ∀ j, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS .fppf) ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗)).1 h
+  obtain ⟨I', Y, hY, hfpqc, hre⟩ := Stacks.AlgebraicGeometry.BigFppfOver.exists_coversTop_fpqc_refinement B S hS X hX
+  let 𝒰 : S.Cover.{u + 1} Scheme.fpqcPrecoverage := ⟨Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS Y, hfpqc⟩
+  have key : ∀ j, Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((Scheme.Modules.pullback (𝒰.f j)).obj 𝓗) := by
     intro j
     obtain ⟨i, ⟨g⟩⟩ := hre j
-    exact AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_isFiniteFree _
-      (isFiniteFree_pullback_of_isFiniteFree_over B S hS (Y j) 𝓗
-        ((SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2
+    exact Stacks.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_isFiniteFree _
+      (Stacks.AlgebraicGeometry.BigFppfOver.isFiniteFree_pullback_of_isFiniteFree_over B S hS (Y j) 𝓗
+        ((Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2
           (Stacks.SheafOfModules.exists_isColimitCofan_over_of_le
-            ((associatedModule B S hS).obj 𝓗) g (hfree i))))
+            ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) g (hfree i))))
   exact Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree 𝓗
-    (isFiniteLocallyFree_of_pullback_fpqcCover 𝓗 𝒰 key)
+    (Stacks.AlgebraicGeometry.isFiniteLocallyFree_of_pullback_fpqcCover 𝓗 𝒰 key)
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (2), on the big site, as an
 equivalence.**  A quasi-coherent `𝒪_S`-module `𝓗` is finite locally free on the small Zariski
@@ -379,18 +379,18 @@ This is clause 03DL (2) of 05VG at the **big** site `(Sch/S)_τ`, at every `τ`;
 `S_τ` for `τ ∈ {Zariski, étale}`, which Stacks 03DU (4) also treats, are not covered. -/
 @[stacks 05VG "finite locally free (03DL (2)), big site (Sch/S)_τ at every τ, at the \
 comparison functor of 03DX itself"]
-public theorem isFiniteLocallyFreeOnSite_baseAssociatedModule_iff (τ : SiteKind) (𝓗 : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteLocallyFreeOnSite_baseAssociatedModule_iff (τ : Stacks.AlgebraicGeometry.SiteKind) (𝓗 : S.Modules)
     [h𝓗 : 𝓗.IsQuasicoherent] :
-    SheafOfModules.IsFiniteLocallyFreeOnSite (R := S.ringCatSheaf) 𝓗 ↔
-      SheafOfModules.IsFiniteLocallyFreeOnSite ((baseAssociatedModule B S hS τ).obj 𝓗) := by
-  refine ⟨isFiniteLocallyFreeOnSite_baseAssociatedModule_of_isFiniteLocallyFreeOnSite
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite (R := S.ringCatSheaf) 𝓗 ↔
+      Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗) := by
+  refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.isFiniteLocallyFreeOnSite_baseAssociatedModule_of_isFiniteLocallyFreeOnSite
     B S hS τ 𝓗, fun h => ?_⟩
-  exact isFiniteLocallyFreeOnSite_of_associatedModule B S hS 𝓗
+  exact Stacks.AlgebraicGeometry.BigFppfOver.isFiniteLocallyFreeOnSite_of_associatedModule B S hS 𝓗
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_comparisonPushforward
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)
-      ((associatedModule B S hS).obj 𝓗)
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗)
       (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_iso
-        (restrictTopologyAssociatedModuleIso B S hS τ 𝓗) h))
+        (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleIso B S hS τ 𝓗) h))
 
 /-- **Descent, Lemma 0GNE (3), the parenthetical.**  A quasi-coherent `𝒪`-module `𝓕` on the big
 fppf site of `S` is finite locally free there if and only if its reading as an `𝒪`-module on
@@ -411,22 +411,22 @@ arbitrary module and an arbitrary pair of topologies.  Quasi-coherence is used o
 `only if` half, and it is the hypothesis the source's clause carries. -/
 @[stacks 0GNE "part (3), the parenthetical: finite local freeness agrees at τ = fppf, étale \
 and Zariski"]
-public theorem isFiniteLocallyFreeOnSite_restrictTopology_iff (τ : SiteKind)
-    (𝓕 : SheafOfModules.{u} (structureSheaf B S hS))
-    (h𝓕 : SheafOfModules.IsQuasicoherentOnSite.{u + 1, u, u, u} 𝓕) :
-    SheafOfModules.IsFiniteLocallyFreeOnSite 𝓕 ↔
-      SheafOfModules.IsFiniteLocallyFreeOnSite ((restrictTopology B S hS τ).obj 𝓕) := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteLocallyFreeOnSite_restrictTopology_iff (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (𝓕 : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
+    (h𝓕 : Stacks.SheafOfModules.IsQuasicoherentOnSite.{u + 1, u, u, u} 𝓕) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite 𝓕 ↔
+      Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ).obj 𝓕) := by
   obtain ⟨⟨𝓗, h𝓗⟩, ⟨e⟩⟩ :=
-    essImage_associatedModuleQcoh_of_isQuasicoherentOnSite B S hS 𝓕 h𝓕
+    Stacks.AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_isQuasicoherentOnSite B S hS 𝓕 h𝓕
   have : 𝓗.IsQuasicoherent := h𝓗
   refine ⟨fun hF => ?_, fun hF =>
     Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_comparisonPushforward
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS) 𝓕 hF⟩
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) 𝓕 hF⟩
   exact Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_iso
-    ((restrictTopology B S hS τ).mapIso e.symm ≪≫
-      restrictTopologyAssociatedModuleIso B S hS τ 𝓗)
-    ((isFiniteLocallyFreeOnSite_baseAssociatedModule_iff B S hS τ 𝓗).1
-      ((isFiniteLocallyFreeOnSite_baseAssociatedModule_iff B S hS .fppf 𝓗).2
+    ((Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ).mapIso e.symm ≪≫
+      Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleIso B S hS τ 𝓗)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.isFiniteLocallyFreeOnSite_baseAssociatedModule_iff B S hS τ 𝓗).1
+      ((Stacks.AlgebraicGeometry.BigFppfOver.isFiniteLocallyFreeOnSite_baseAssociatedModule_iff B S hS .fppf 𝓗).2
         (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_iso e hF)))
 
 end AlgebraicGeometry.BigFppfOver

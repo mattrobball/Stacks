@@ -69,15 +69,15 @@ namespace Stacks.EtaleCohomology
 
 section PrimeDivisor
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
 
 include g in
 /-- The generic point of a prime divisor of a curve is a closed point: it has coheight one, so it
 is not the generic point of the curve. -/
-theorem isClosed_singleton_genericPoint_of_isCurve (Z : PrimeDivisor X) :
+theorem isClosed_singleton_genericPoint_of_isCurve (Z : AlgebraicGeometry.PrimeDivisor X) :
     IsClosed ({Z.genericPoint} : Set X) := by
   refine Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint X
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)) fun h => ?_
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)) fun h => ?_
   have h1 := Z.coheight_genericPoint
   rw [h, show genericPoint X = (⊤ : X) from rfl, Order.coheight_top] at h1
   exact zero_ne_one h1
@@ -85,16 +85,16 @@ theorem isClosed_singleton_genericPoint_of_isCurve (Z : PrimeDivisor X) :
 /-- **The prime divisors of a curve are its closed points**: a prime divisor is determined by its
 generic point, the generic points of prime divisors are the points of coheight one, and on a curve
 these are the closed points. -/
-def primeDivisorEquivClosedPoints : PrimeDivisor X ≃ closedPoints X where
+def primeDivisorEquivClosedPoints : AlgebraicGeometry.PrimeDivisor X ≃ closedPoints X where
   toFun Z := ⟨Z.genericPoint, isClosed_singleton_genericPoint_of_isCurve g Z⟩
-  invFun x := PrimeDivisor.ofCoheightOne x.val
-    (IsCurve.coheight_eq_one (f := g) (ne_genericPoint_of_mem_closedPoints_of_isCurve g x))
-  left_inv Z := PrimeDivisor.genericPoint_injective (PrimeDivisor.genericPoint_ofCoheightOne _ _)
-  right_inv x := Subtype.ext (by exact PrimeDivisor.genericPoint_ofCoheightOne _ _)
+  invFun x := AlgebraicGeometry.PrimeDivisor.ofCoheightOne x.val
+    (AlgebraicGeometry.IsCurve.coheight_eq_one (f := g) (ne_genericPoint_of_mem_closedPoints_of_isCurve g x))
+  left_inv Z := AlgebraicGeometry.PrimeDivisor.genericPoint_injective (AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne _ _)
+  right_inv x := Subtype.ext (by exact AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne _ _)
 
 /-- The closed point corresponding to a prime divisor is its generic point. -/
 @[simp]
-theorem primeDivisorEquivClosedPoints_apply_coe (Z : PrimeDivisor X) :
+theorem primeDivisorEquivClosedPoints_apply_coe (Z : AlgebraicGeometry.PrimeDivisor X) :
     (primeDivisorEquivClosedPoints g Z : X) = Z.genericPoint :=
   rfl
 
@@ -102,8 +102,8 @@ theorem primeDivisorEquivClosedPoints_apply_coe (Z : PrimeDivisor X) :
 @[simp]
 theorem genericPoint_primeDivisorEquivClosedPoints_symm (x : closedPoints X) :
     ((primeDivisorEquivClosedPoints g).symm x).genericPoint = x.val :=
-  PrimeDivisor.genericPoint_ofCoheightOne x.val
-    (IsCurve.coheight_eq_one (f := g) (ne_genericPoint_of_mem_closedPoints_of_isCurve g x))
+  AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne x.val
+    (AlgebraicGeometry.IsCurve.coheight_eq_one (f := g) (ne_genericPoint_of_mem_closedPoints_of_isCurve g x))
 
 end PrimeDivisor
 
@@ -111,18 +111,18 @@ end PrimeDivisor
 
 section WeilDivisor
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
   [IsLocallyNoetherian X] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The Weil divisors of a curve are the divisors supported on its closed points.** -/
-def weilDivisorAddEquivClosedPointDivisor : WeilDivisor X ≃+ (closedPoints X →₀ ℤ) :=
-  weilDivisorEquivFinsupp.trans (Finsupp.domCongr (primeDivisorEquivClosedPoints g))
+def weilDivisorAddEquivClosedPointDivisor : AlgebraicGeometry.WeilDivisor X ≃+ (closedPoints X →₀ ℤ) :=
+  AlgebraicGeometry.weilDivisorEquivFinsupp.trans (Finsupp.domCongr (primeDivisorEquivClosedPoints g))
 
 omit [IsLocallyNoetherian X] in
 /-- The coefficient of the closed-point divisor of a Weil divisor `D` at a closed point `x` is the
 coefficient of `D` at the prime divisor corresponding to `x`. -/
 @[simp]
-theorem weilDivisorAddEquivClosedPointDivisor_apply (D : WeilDivisor X) (x : closedPoints X) :
+theorem weilDivisorAddEquivClosedPointDivisor_apply (D : AlgebraicGeometry.WeilDivisor X) (x : closedPoints X) :
     weilDivisorAddEquivClosedPointDivisor g D x =
       D.val ((primeDivisorEquivClosedPoints g).symm x) :=
   rfl
@@ -135,24 +135,24 @@ def rationalFunctionsUnitsMulEquiv (X : Scheme.{u}) [AlgebraicGeometry.IsIntegra
 /-- **Principal Weil divisors are the principal closed-point divisors.** -/
 theorem weilDivisorAddEquivClosedPointDivisor_principalDivisor
     (f : (Stacks.Chow.rationalFunctions X)ˣ) :
-    weilDivisorAddEquivClosedPointDivisor g (principalDivisor X f) =
+    weilDivisorAddEquivClosedPointDivisor g (AlgebraicGeometry.principalDivisor X f) =
       closedPointDivisorOfUnit X (Additive.ofMul (rationalFunctionsUnitsMulEquiv X f)) := by
   ext x
-  rw [weilDivisorAddEquivClosedPointDivisor_apply, principalDivisor_apply,
+  rw [weilDivisorAddEquivClosedPointDivisor_apply, AlgebraicGeometry.principalDivisor_apply,
     closedPointDivisorOfUnit_apply, genericPoint_primeDivisorEquivClosedPoints_symm]
   rfl
 
 /-- The image of the subgroup of principal Weil divisors under
 `weilDivisorAddEquivClosedPointDivisor` is the subgroup of principal closed-point divisors. -/
 theorem map_principalWeilDivisors :
-    (principalWeilDivisors X).map (weilDivisorAddEquivClosedPointDivisor g).toAddMonoidHom =
+    (AlgebraicGeometry.principalWeilDivisors X).map (weilDivisorAddEquivClosedPointDivisor g).toAddMonoidHom =
       (closedPointDivisorOfUnit X).range := by
   ext d
   constructor
   · rintro ⟨_, ⟨f, rfl⟩, rfl⟩
     exact ⟨_, (weilDivisorAddEquivClosedPointDivisor_principalDivisor g f).symm⟩
   · rintro ⟨f, rfl⟩
-    refine ⟨principalDivisor X ((rationalFunctionsUnitsMulEquiv X).symm (Additive.toMul f)),
+    refine ⟨AlgebraicGeometry.principalDivisor X ((rationalFunctionsUnitsMulEquiv X).symm (Additive.toMul f)),
       ⟨_, rfl⟩, ?_⟩
     change weilDivisorAddEquivClosedPointDivisor g _ = _
     rw [weilDivisorAddEquivClosedPointDivisor_principalDivisor, MulEquiv.apply_symm_apply]
@@ -160,12 +160,12 @@ theorem map_principalWeilDivisors :
 
 /-- **The Weil divisor class group of a curve is its closed-point class group.** -/
 def weilDivisorClassGroupAddEquivClosedPointClassGroup :
-    weilDivisorClassGroup X ≃+ closedPointClassGroup X :=
+    AlgebraicGeometry.weilDivisorClassGroup X ≃+ closedPointClassGroup X :=
   QuotientAddGroup.congr _ _ (weilDivisorAddEquivClosedPointDivisor g) (map_principalWeilDivisors g)
 
 /-- The class of a Weil divisor `D` maps to the class of the corresponding closed-point divisor. -/
-theorem weilDivisorClassGroupAddEquivClosedPointClassGroup_mk (D : WeilDivisor X) :
-    weilDivisorClassGroupAddEquivClosedPointClassGroup g (D : weilDivisorClassGroup X) =
+theorem weilDivisorClassGroupAddEquivClosedPointClassGroup_mk (D : AlgebraicGeometry.WeilDivisor X) :
+    weilDivisorClassGroupAddEquivClosedPointClassGroup g (D : AlgebraicGeometry.weilDivisorClassGroup X) =
       (QuotientAddGroup.mk (weilDivisorAddEquivClosedPointDivisor g D) :
         closedPointClassGroup X) :=
   rfl
@@ -179,15 +179,15 @@ section Picard
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
   AlgebraicGeometry.schemePicardGroupAddCommGroup
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
 
 variable [IsLocallyNoetherian X] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The closed-point class group of a smooth curve is its Picard group**: Tag 0BE9, the prime
 divisors being the closed points. -/
-def closedPointClassGroupAddEquivSchemePicard : closedPointClassGroup X ≃+ schemePicard X :=
+def closedPointClassGroupAddEquivSchemePicard : closedPointClassGroup X ≃+ AlgebraicGeometry.schemePicard X :=
   (weilDivisorClassGroupAddEquivClosedPointClassGroup g).symm.trans
-    ((picardEquivWeilDivisorClassGroupOfForallUniqueFactorizationMonoid X
+    ((AlgebraicGeometry.picardEquivWeilDivisorClassGroupOfForallUniqueFactorizationMonoid X
       (AlgebraicGeometry.uniqueFactorizationMonoid_stalk_of_smooth g)).symm.trans
       (Stacks.SheafOfModules.picardGroupShrinkAddEquiv X.sheaf.obj X.ringCatSheaf.property))
 
@@ -205,7 +205,7 @@ local instance schemeSheafPicardAddCommGroup (X : Scheme.{u}) :
     AddCommGroup (Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj X.ringCatSheaf.property) :=
   Stacks.SheafOfModules.Picard.instAddCommGroupPicardGroup X.sheaf.obj X.ringCatSheaf.property
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
 
 include g in
 /-- The reduced closed subscheme supported on a closed point of a smooth curve, as an effective
@@ -213,7 +213,7 @@ Cartier divisor. -/
 theorem isEffectiveCartierDivisor_closedPoint (x : closedPoints X) :
     Stacks.Divisors.IsEffectiveCartierDivisor
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))) :=
-  IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k g x.property
+  AlgebraicGeometry.IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k g x.property
 
 variable [IsLocallyNoetherian X]
 
@@ -225,7 +225,7 @@ generates the ideal that the reduced point `x` induces in the local ring at a po
 `𝒪_{X,x}` is a uniformizer) and `0` otherwise (`c` is a unit). -/
 theorem ord_of_stalk_vanishingIdeal_closure_singleton_eq_span (x : closedPoints X) {z : X}
     (c : X.presheaf.stalk z)
-    (hc : IdealSheafData.stalk
+    (hc : AlgebraicGeometry.IdealSheafData.stalk
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))) z =
         Ideal.span {c}) :
     X.ord (algebraMap (X.presheaf.stalk z) X.functionField c) z = if z = x.val then 1 else 0 := by
@@ -235,7 +235,7 @@ theorem ord_of_stalk_vanishingIdeal_closure_singleton_eq_span (x : closedPoints 
   split_ifs with h
   · subst h
     have hdvr : IsDiscreteValuationRing (X.presheaf.stalk z) :=
-      IsCurve.isDiscreteValuationRing_stalk_of_isClosed k g hx
+      AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed k g hx
     have hirr : Irreducible c := (IsDiscreteValuationRing.irreducible_iff_uniformizer c).2
       ((Stacks.Divisors.stalk_vanishingIdeal_closure_singleton z).symm.trans hc)
     exact Scheme.ord_algebraMap_irreducible hirr
@@ -247,7 +247,7 @@ theorem ord_of_stalk_vanishingIdeal_closure_singleton_eq_span (x : closedPoints 
       rw [Scheme.IdealSheafData.coe_support_vanishingIdeal, Closeds.coe_closure,
         hx.closure_eq, Set.mem_singleton_iff] at hmem'
       exact h hmem'
-    have htop := (IdealSheafData.stalk_eq_top_iff_notMem_support _ z).2 hnot
+    have htop := (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support _ z).2 hnot
     rw [hc, Ideal.span_singleton_eq_top] at htop
     exact Scheme.ord_algebraMap_eq_zero_of_isUnit htop
 
@@ -255,13 +255,13 @@ theorem ord_of_stalk_vanishingIdeal_closure_singleton_eq_span (x : closedPoints 
 theorem weilDivisorClassOfInvertibleSheaf_closedPoint [AlgebraicGeometry.IsNoetherian X]
     (x : closedPoints X) :
     haveI := isEffectiveCartierDivisor_closedPoint g x
-    weilDivisorClassOfInvertibleSheaf X (Stacks.Divisors.modulesInvertibleSheaf
+    AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf X (Stacks.Divisors.modulesInvertibleSheaf
         (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X)))) =
-      (((weilDivisorAddEquivClosedPointDivisor g).symm (Finsupp.single x 1) : WeilDivisor X) :
-        weilDivisorClassGroup X) := by
+      (((weilDivisorAddEquivClosedPointDivisor g).symm (Finsupp.single x 1) : AlgebraicGeometry.WeilDivisor X) :
+        AlgebraicGeometry.weilDivisorClassGroup X) := by
   classical
   have := isEffectiveCartierDivisor_closedPoint g x
-  refine weilDivisorClassOfInvertibleSheaf_eq_of_forall_ord _ _ fun Z c hc => ?_
+  refine AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf_eq_of_forall_ord _ _ fun Z c hc => ?_
   rw [ord_of_stalk_vanishingIdeal_closure_singleton_eq_span g x c hc]
   have hval : ((weilDivisorAddEquivClosedPointDivisor g).symm (Finsupp.single x 1)).val Z =
       Finsupp.single x (1 : ℤ) (primeDivisorEquivClosedPoints g Z) := by
@@ -281,35 +281,35 @@ theorem closedPointClassGroupAddEquivSchemePicard_single [AlgebraicGeometry.IsNo
     closedPointClassGroupAddEquivSchemePicard g
         (QuotientAddGroup.mk (Finsupp.single x 1) : closedPointClassGroup X) =
       haveI := isEffectiveCartierDivisor_closedPoint g x
-      divisorSchemePicardClass
+      AlgebraicGeometry.divisorSchemePicardClass
         (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))) := by
   have := isEffectiveCartierDivisor_closedPoint g x
   have h1 : (Stacks.SheafOfModules.picardGroupShrinkAddEquiv X.sheaf.obj
-      X.ringCatSheaf.property).symm (divisorSchemePicardClass
+      X.ringCatSheaf.property).symm (AlgebraicGeometry.divisorSchemePicardClass
         (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X)))) =
       Stacks.SheafOfModules.picardClass X.sheaf.obj X.ringCatSheaf.property
         (Stacks.Divisors.divisorSheaf
           (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))))
-        (stacksIsInvertible_divisorSheaf _) :=
+        (AlgebraicGeometry.stacksIsInvertible_divisorSheaf _) :=
     (AddEquiv.symm_apply_eq _).2 rfl
-  have h2 : (closedPointClassGroupAddEquivSchemePicard g).symm (divisorSchemePicardClass
+  have h2 : (closedPointClassGroupAddEquivSchemePicard g).symm (AlgebraicGeometry.divisorSchemePicardClass
         (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X)))) =
       (QuotientAddGroup.mk (Finsupp.single x 1) : closedPointClassGroup X) := by
     change weilDivisorClassGroupAddEquivClosedPointClassGroup g
-      (picardToWeilDivisorClassGroup X ((Stacks.SheafOfModules.picardGroupShrinkAddEquiv
-        X.sheaf.obj X.ringCatSheaf.property).symm (divisorSchemePicardClass
+      (AlgebraicGeometry.picardToWeilDivisorClassGroup X ((Stacks.SheafOfModules.picardGroupShrinkAddEquiv
+        X.sheaf.obj X.ringCatSheaf.property).symm (AlgebraicGeometry.divisorSchemePicardClass
           (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X)))))) = _
     rw [h1]
     change weilDivisorClassGroupAddEquivClosedPointClassGroup g
-      (weilDivisorClassOfPicardClass X _) = _
+      (AlgebraicGeometry.weilDivisorClassOfPicardClass X _) = _
     refine (congrArg (weilDivisorClassGroupAddEquivClosedPointClassGroup g)
-      ((@weilDivisorClassOfPicardClass_picardClass X _ _ _
-          (stacksIsInvertible_divisorSheaf _)).trans
+      ((@AlgebraicGeometry.weilDivisorClassOfPicardClass_picardClass X _ _ _
+          (AlgebraicGeometry.stacksIsInvertible_divisorSheaf _)).trans
         (weilDivisorClassOfInvertibleSheaf_closedPoint g x))).trans ?_
     rw [weilDivisorClassGroupAddEquivClosedPointClassGroup_mk, AddEquiv.apply_symm_apply]
   exact ((AddEquiv.symm_apply_eq _).1 h2).symm
 
-omit [IsCurve k g] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsCurve k g] [IsLocallyNoetherian X] in
 /-- **The reduced closed point of a curve over an algebraically closed field has degree one**: its
 ring of functions is the residue field, which is `k`. -/
 theorem finrank_globalSections_closedPoint [IsAlgClosed k] (x : closedPoints X) :
@@ -321,7 +321,7 @@ theorem finrank_globalSections_closedPoint [IsAlgClosed k] (x : closedPoints X) 
         (Closeds.closure ({x.val} : Set X))).subscheme, ⊤) = 1 := by
   set D := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))
   have : AlgebraicGeometry.IsIntegral D.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x.val
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x.val
   have hrange : ∀ a : D.subscheme, D.subschemeι a = x.val := fun a => by
     have ha : D.subschemeι a ∈ Set.range D.subschemeι := ⟨a, rfl⟩
     rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal,
@@ -340,11 +340,11 @@ degree one.** -/
 theorem picardDegree_closedPointClassGroupAddEquivSchemePicard_single [IsAlgClosed k]
     [IsProper g] [AlgebraicGeometry.IsNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
     (x : closedPoints X) :
-    picardDegree k g hdim (closedPointClassGroupAddEquivSchemePicard g
+    AlgebraicGeometry.picardDegree k g hdim (closedPointClassGroupAddEquivSchemePicard g
         (QuotientAddGroup.mk (Finsupp.single x 1) : closedPointClassGroup X)) = 1 := by
   have := isEffectiveCartierDivisor_closedPoint g x
   rw [closedPointClassGroupAddEquivSchemePicard_single,
-    picardDegree_divisorSchemePicardClass k g hdim, finrank_globalSections_closedPoint g x,
+    AlgebraicGeometry.picardDegree_divisorSchemePicardClass k g hdim, finrank_globalSections_closedPoint g x,
     Nat.cast_one]
 
 end ClosedPoint
@@ -356,13 +356,13 @@ section Degree
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] [IsProper g] [IsLocallyNoetherian X] [AlgebraicGeometry.IsNoetherian X]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g] [IsLocallyNoetherian X] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The degree of the line bundle of a divisor `D = ∑ n_x [x]` is `∑ n_x`**, on a smooth proper
 curve over an algebraically closed field. -/
 theorem picardDegree_closedPointClassGroupAddEquivSchemePicard_mk
     (hdim : topologicalKrullDim X ≤ 1) (d : closedPoints X →₀ ℤ) :
-    picardDegree k g hdim (closedPointClassGroupAddEquivSchemePicard g
+    AlgebraicGeometry.picardDegree k g hdim (closedPointClassGroupAddEquivSchemePicard g
         (QuotientAddGroup.mk d : closedPointClassGroup X)) = d.sum fun _ n => n := by
   induction d using Finsupp.induction_linear with
   | zero => simp
@@ -381,7 +381,7 @@ include g in
 zero**: its line bundle is trivial. -/
 theorem sum_closedPointDivisorOfUnit_eq_zero (f : Additive (X.functionField)ˣ) :
     ((closedPointDivisorOfUnit X f).sum fun _ n => n) = 0 := by
-  have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)).le
+  have hdim : topologicalKrullDim X ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)).le
   rw [← picardDegree_closedPointClassGroupAddEquivSchemePicard_mk g hdim,
     (QuotientAddGroup.eq_zero_iff _).2 (AddMonoidHom.mem_range.2 ⟨f, rfl⟩), map_zero,
     map_zero]
@@ -405,7 +405,7 @@ theorem closedPointClassGroupDegree_mk (d : closedPoints X →₀ ℤ) :
 /-- **`Cl(X) ≅ Pic(X)` preserves degrees.** -/
 theorem picardDegree_closedPointClassGroupAddEquivSchemePicard
     (hdim : topologicalKrullDim X ≤ 1) (c : closedPointClassGroup X) :
-    picardDegree k g hdim (closedPointClassGroupAddEquivSchemePicard g c) =
+    AlgebraicGeometry.picardDegree k g hdim (closedPointClassGroupAddEquivSchemePicard g c) =
       closedPointClassGroupDegree g c := by
   induction c using QuotientAddGroup.induction_on with
   | H d => rw [picardDegree_closedPointClassGroupAddEquivSchemePicard_mk,
@@ -414,9 +414,9 @@ theorem picardDegree_closedPointClassGroupAddEquivSchemePicard
 /-- **`Cl⁰(X) ≅ Pic⁰(X)`**: the degree-zero divisor classes of a smooth proper curve over an
 algebraically closed field are the degree-zero line bundles. -/
 def closedPointClassGroupDegreeZeroAddEquiv (hdim : topologicalKrullDim X ≤ 1) :
-    (closedPointClassGroupDegree g).ker ≃+ picardDegreeZero k g hdim where
+    (closedPointClassGroupDegree g).ker ≃+ AlgebraicGeometry.picardDegreeZero k g hdim where
   toFun c := ⟨closedPointClassGroupAddEquivSchemePicard g c.val, by
-    rw [mem_picardDegreeZero_iff, picardDegree_closedPointClassGroupAddEquivSchemePicard]
+    rw [AlgebraicGeometry.mem_picardDegreeZero_iff, picardDegree_closedPointClassGroupAddEquivSchemePicard]
     exact c.property⟩
   invFun y := ⟨(closedPointClassGroupAddEquivSchemePicard g).symm y.val, by
     rw [AddMonoidHom.mem_ker, ← picardDegree_closedPointClassGroupAddEquivSchemePicard g hdim,
@@ -431,7 +431,7 @@ def closedPointClassGroupDegreeZeroAddEquiv (hdim : topologicalKrullDim X ≤ 1)
 @[simp]
 theorem coe_closedPointClassGroupDegreeZeroAddEquiv (hdim : topologicalKrullDim X ≤ 1)
     (c : (closedPointClassGroupDegree g).ker) :
-    (closedPointClassGroupDegreeZeroAddEquiv g hdim c : schemePicard X) =
+    (closedPointClassGroupDegreeZeroAddEquiv g hdim c : AlgebraicGeometry.schemePicard X) =
       closedPointClassGroupAddEquivSchemePicard g c.val :=
   rfl
 
@@ -444,11 +444,11 @@ section Curve
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g]
 
 /-- **The divisor class group of a smooth curve over an algebraically closed field is its Picard
 group** (Tag 0BE9). -/
-def curveClassGroupAddEquivSchemePicard : curveClassGroup g ≃+ schemePicard X :=
+def curveClassGroupAddEquivSchemePicard : curveClassGroup g ≃+ AlgebraicGeometry.schemePicard X :=
   haveI := isLocallyNoetherian_of_isCurve g
   haveI := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
   closedPointClassGroupAddEquivSchemePicard g
@@ -459,7 +459,7 @@ theorem curveClassGroupAddEquivSchemePicard_single (x : closedPoints X) :
     curveClassGroupAddEquivSchemePicard g
         (QuotientAddGroup.mk (Finsupp.single x 1) : curveClassGroup g) =
       haveI := isEffectiveCartierDivisor_closedPoint g x
-      divisorSchemePicardClass
+      AlgebraicGeometry.divisorSchemePicardClass
         (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))) :=
   have := isLocallyNoetherian_of_isCurve g
   have := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
@@ -471,7 +471,7 @@ variable [IsProper g]
 degree one. -/
 theorem picardDegree_curveClassGroupAddEquivSchemePicard_single
     (hdim : topologicalKrullDim X ≤ 1) (x : closedPoints X) :
-    picardDegree k g hdim (curveClassGroupAddEquivSchemePicard g
+    AlgebraicGeometry.picardDegree k g hdim (curveClassGroupAddEquivSchemePicard g
         (QuotientAddGroup.mk (Finsupp.single x 1) : curveClassGroup g)) = 1 :=
   have := isLocallyNoetherian_of_isCurve g
   have := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
@@ -495,14 +495,14 @@ theorem curveClassGroupDegree_mk (d : closedPoints X →₀ ℤ) :
 /-- `Cl(X) ≅ Pic(X)` preserves degrees. -/
 theorem picardDegree_curveClassGroupAddEquivSchemePicard (hdim : topologicalKrullDim X ≤ 1)
     (c : curveClassGroup g) :
-    picardDegree k g hdim (curveClassGroupAddEquivSchemePicard g c) = curveClassGroupDegree g c :=
+    AlgebraicGeometry.picardDegree k g hdim (curveClassGroupAddEquivSchemePicard g c) = curveClassGroupDegree g c :=
   have := isLocallyNoetherian_of_isCurve g
   have := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
   picardDegree_closedPointClassGroupAddEquivSchemePicard g hdim c
 
 /-- **`Cl⁰(X) ≅ Pic⁰(X)`** for a smooth proper curve over an algebraically closed field. -/
 def curveClassGroupDegreeZeroAddEquiv (hdim : topologicalKrullDim X ≤ 1) :
-    (curveClassGroupDegree g).ker ≃+ picardDegreeZero k g hdim :=
+    (curveClassGroupDegree g).ker ≃+ AlgebraicGeometry.picardDegreeZero k g hdim :=
   haveI := isLocallyNoetherian_of_isCurve g
   haveI := Stacks.ProjectiveSpaceSections.isNoetherian_of_isCurve g
   closedPointClassGroupDegreeZeroAddEquiv g hdim
@@ -512,7 +512,7 @@ def curveClassGroupDegreeZeroAddEquiv (hdim : topologicalKrullDim X ≤ 1) :
 @[simp]
 theorem coe_curveClassGroupDegreeZeroAddEquiv (hdim : topologicalKrullDim X ≤ 1)
     (c : (curveClassGroupDegree g).ker) :
-    (curveClassGroupDegreeZeroAddEquiv g hdim c : schemePicard X) =
+    (curveClassGroupDegreeZeroAddEquiv g hdim c : AlgebraicGeometry.schemePicard X) =
       curveClassGroupAddEquivSchemePicard g c.val :=
   rfl
 

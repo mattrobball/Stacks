@@ -23,9 +23,11 @@ are therefore left untagged.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category Limits
+open CategoryTheory _root_.CategoryTheory Category Limits
 
 universe w v₁ v₂ u₁ u₂
 
@@ -52,18 +54,18 @@ chosen fibre product, and the gluing isomorphism base-changes by
 `CategoryTheory.Functor.SieveDescentDatum.iso_pullback`. -/
 theorem generators_compat [HasPullbacks 𝒮] {a : p.Fiber U}
     (ζ : ∀ l, (D.obj (f l) (ofArrows_gen l)).val ⟶ a.val)
-    (hglue : ∀ l m, Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m)
+    (hglue : ∀ l m, Functor.Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m)
           (Limits.pullback.fst (f l) (f m)) (Limits.pullback.snd (f l) (f m))
           Limits.pullback.condition).hom ≫
-        IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property
+        Functor.IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property
           (Limits.pullback.snd (f l) (f m)) ≫
           ζ m =
-      IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property
+      Functor.IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property
         (Limits.pullback.fst (f l) (f m)) ≫ ζ l)
     (l m : L) {Z : 𝒮} (γ : Z ⟶ N l) (γ' : Z ⟶ N m) (h : γ ≫ f l = γ' ≫ f m) :
-    Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m) γ γ' h).hom ≫
-        IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property γ' ≫ ζ m =
-      IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property γ ≫ ζ l := by
+    Functor.Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m) γ γ' h).hom ≫
+        Functor.IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property γ' ≫ ζ m =
+      Functor.IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property γ ≫ ζ l := by
   obtain ⟨k, rfl, rfl⟩ : ∃ k : Z ⟶ Limits.pullback (f l) (f m),
       k ≫ Limits.pullback.fst (f l) (f m) = γ ∧ k ≫ Limits.pullback.snd (f l) (f m) = γ' :=
     ⟨Limits.pullback.lift γ γ' h, Limits.pullback.lift_fst _ _ _, Limits.pullback.lift_snd _ _ _⟩
@@ -81,15 +83,15 @@ and the cocycle condition. -/
 theorem contract_inv_generators_eq [HasPullbacks 𝒮] {a : p.Fiber U}
     (ζ : ∀ l, (D.obj (f l) (ofArrows_gen l)).val ⟶ a.val)
     (hall : ∀ (l m : L) {Z : 𝒮} (γ : Z ⟶ N l) (γ' : Z ⟶ N m) (h : γ ≫ f l = γ' ≫ f m),
-      Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m) γ γ' h).hom ≫
-          IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property γ' ≫ ζ m =
-        IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property γ ≫ ζ l)
+      Functor.Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m) γ γ' h).hom ≫
+          Functor.IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property γ' ≫ ζ m =
+        Functor.IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property γ ≫ ζ l)
     {W : 𝒮} {b : W ⟶ U} (hb : (Sieve.ofArrows N f).arrows b) (m l : L) (δ : W ⟶ N m)
     (γ : W ⟶ N l) (hδ : δ ≫ f m = b) (hγ : γ ≫ f l = b) :
-    Fiber.fiberInclusion.map (D.contract (ofArrows_gen m) δ hb hδ).inv ≫
-        IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property δ ≫ ζ m =
-      Fiber.fiberInclusion.map (D.contract (ofArrows_gen l) γ hb hγ).inv ≫
-        IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property γ ≫ ζ l := by
+    Functor.Fiber.fiberInclusion.map (D.contract (ofArrows_gen m) δ hb hδ).inv ≫
+        Functor.IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property δ ≫ ζ m =
+      Functor.Fiber.fiberInclusion.map (D.contract (ofArrows_gen l) γ hb hγ).inv ≫
+        Functor.IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property γ ≫ ζ l := by
   have key : (D.contract (ofArrows_gen m) δ hb hδ).inv ≫
       (D.iso (ofArrows_gen m) (ofArrows_gen l) δ γ (hδ.trans hγ.symm)).hom =
         (D.contract (ofArrows_gen l) γ hb hγ).inv := by
@@ -110,12 +112,12 @@ and transported along the contraction of `D`. -/
 theorem isEffective_of_generators [HasPullbacks 𝒮] (a : p.Fiber U)
     (ζ : ∀ l, (D.obj (f l) (ofArrows_gen l)).val ⟶ a.val)
     (hcart : ∀ l, p.IsCartesian (f l) (ζ l))
-    (hglue : ∀ l m, Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m)
+    (hglue : ∀ l m, Functor.Fiber.fiberInclusion.map (D.iso (ofArrows_gen l) (ofArrows_gen m)
           (Limits.pullback.fst (f l) (f m)) (Limits.pullback.snd (f l) (f m))
           Limits.pullback.condition).hom ≫
-        IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property
+        Functor.IsPreFibered.pullbackMap (D.obj (f m) (ofArrows_gen m)).property
           (Limits.pullback.snd (f l) (f m)) ≫ ζ m =
-      IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property
+      Functor.IsPreFibered.pullbackMap (D.obj (f l) (ofArrows_gen l)).property
         (Limits.pullback.fst (f l) (f m)) ≫ ζ l) :
     D.IsEffective := by
   classical
@@ -124,27 +126,27 @@ theorem isEffective_of_generators [HasPullbacks 𝒮] (a : p.Fiber U)
     exists_factor_of_ofArrows hb
   choose lb γb hγb using hfac
   let ζ' : ∀ ⦃W : 𝒮⦄ (b : W ⟶ U) (hb : (Sieve.ofArrows N f).arrows b), (D.obj b hb).val ⟶ a.val :=
-    fun W b hb => Fiber.fiberInclusion.map (D.contract (ofArrows_gen (lb W b hb)) (γb W b hb) hb
+    fun W b hb => Functor.Fiber.fiberInclusion.map (D.contract (ofArrows_gen (lb W b hb)) (γb W b hb) hb
         (hγb W b hb)).inv ≫
-      IsPreFibered.pullbackMap (D.obj _ (ofArrows_gen (lb W b hb))).property (γb W b
+      Functor.IsPreFibered.pullbackMap (D.obj _ (ofArrows_gen (lb W b hb))).property (γb W b
           hb) ≫ ζ (lb W b hb)
   have hcart' : ∀ ⦃W : 𝒮⦄ (b : W ⟶ U) (hb : (Sieve.ofArrows N f).arrows b),
       p.IsCartesian b (ζ' b hb) := by
     intro W b hb
-    have h₁ : p.IsHomLift (𝟙 W) (Fiber.fiberInclusion.mapIso
+    have h₁ : p.IsHomLift (𝟙 W) (Functor.Fiber.fiberInclusion.mapIso
         (D.contract (ofArrows_gen (lb W b hb)) (γb W b hb) hb (hγb W b hb))).symm.hom :=
       (D.contract (ofArrows_gen (lb W b hb)) (γb W b hb) hb (hγb W b hb)).inv.property
-    have h₂ : p.IsCartesian (γb W b hb) (IsPreFibered.pullbackMap
+    have h₂ : p.IsCartesian (γb W b hb) (Functor.IsPreFibered.pullbackMap
         (D.obj _ (ofArrows_gen (lb W b hb))).property (γb W b hb)) :=
-      IsPreFibered.pullbackMap.IsCartesian _ _
+      Functor.IsPreFibered.pullbackMap.IsCartesian _ _
     have h₃ := hcart (lb W b hb)
-    have h₂₃ : p.IsCartesian (γb W b hb ≫ f (lb W b hb)) (IsPreFibered.pullbackMap
+    have h₂₃ : p.IsCartesian (γb W b hb ≫ f (lb W b hb)) (Functor.IsPreFibered.pullbackMap
         (D.obj _ (ofArrows_gen (lb W b hb))).property (γb W b hb) ≫ ζ (lb W b hb)) := inferInstance
     have h : p.IsCartesian (γb W b hb ≫ f (lb W b hb))
-        ((Fiber.fiberInclusion.mapIso (D.contract (ofArrows_gen (lb W b hb)) (γb W b hb) hb
-          (hγb W b hb))).symm.hom ≫ (IsPreFibered.pullbackMap
+        ((Functor.Fiber.fiberInclusion.mapIso (D.contract (ofArrows_gen (lb W b hb)) (γb W b hb) hb
+          (hγb W b hb))).symm.hom ≫ (Functor.IsPreFibered.pullbackMap
             (D.obj _ (ofArrows_gen (lb W b hb))).property (γb W b hb) ≫ ζ (lb W b hb))) :=
-      @IsCartesian.of_iso_comp _ _ _ _ p _ _ _ _ _ _ h₂₃ _ _ h₁
+      @Functor.IsCartesian.of_iso_comp _ _ _ _ p _ _ _ _ _ _ h₂₃ _ _ h₁
     rw [hγb W b hb] at h
     exact h
   refine ⟨a, ζ', D.descends_of_isoAlong a ζ' hcart' ?_⟩
@@ -176,3 +178,4 @@ theorem isEffective_of_generators [HasPullbacks 𝒮] (a : p.Fiber U)
 end SieveDescentDatum
 
 end CategoryTheory.Functor
+end Stacks

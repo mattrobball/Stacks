@@ -40,8 +40,8 @@ invertible there; and the equivalences `Stacks.EtaleCohomology.etaleDerivedEquiv
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
 attribute [local instance] Stacks.EtaleCohomology.etaleRingedPullback_additive
@@ -61,7 +61,7 @@ namespace Stacks.EtaleCohomology
 /-- Sheafification of presheaves of sets on the small model of the small étale site, at the
 universe of its objects (pinning the universe that a generic instance would leave free). -/
 local instance (priority := high) (Λ : Type r) [CommRing Λ] (Z : Scheme.{u}) :
-    HasSheafify (RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
+    HasSheafify (AlgebraicGeometry.RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
       (etaleRingedSite.{u, r} Λ Z)).J (Type (max (u + 1) r)) :=
   instHasSheafifyType.{max (u + 1) r, max (u + 1) r} _
 
@@ -82,11 +82,11 @@ theorem isIso_iff_of_comp_eq_comp {𝒞 : Type*} [Category 𝒞] {P Q R S T : �
 derived-functor unit of `Rf'_*` at `(g')^* K`. -/
 abbrev etaleRingedBaseChangeUnitComposite (K : CochainComplex (EtaleRingedModules.{u, r} Λ X) ℤ) :=
   DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-      (RingedToposHom.TwoIso.moduleBaseChangeComplex
+      (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w) K)) ≫
     ((pushforwardOnHomotopy (etaleRingedToposHom.{u, r} Λ f')).totalRightDerivedUnit
         DerivedCategory.Qh (sourceQuasiIso
-          (RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
+          (AlgebraicGeometry.RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
             (etaleRingedSite.{u, r} Λ X')))).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((etaleRingedToposHom.{u, r} Λ g').toModulesHom.pullbackModules.mapHomologicalComplex
@@ -102,11 +102,11 @@ theorem isIso_squareBaseChangeMap_iff_of_isKInjective
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K))) ↔
       IsIso (etaleRingedBaseChangeUnitComposite Λ f g f' g' w K) := by
-  have h := RingedToposHom.TwoIso.derivedBaseChange_fac
+  have h := AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_fac
     (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w) K
   have h₁ : IsIso ((pushforwardOnHomotopy (etaleRingedToposHom.{u, r} Λ f)).totalRightDerivedUnit
       DerivedCategory.Qh (sourceQuasiIso
-        (RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
           (etaleRingedSite.{u, r} Λ X))) |>.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
     Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective _ DerivedCategory.Qh _ _ K hK
@@ -129,7 +129,7 @@ theorem isIso_squareBaseChangeMap_of_isKInjective
           (((etaleModulesEquivalence.{u, r} Λ X).functor.mapHomologicalComplex
             (ComplexShape.up ℤ)).obj J)))))
     (E : DerivedCategory (SheafOfModules.{max (u + 1) r}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.ringedTopos.{max (u + 1) r, max (u + 1)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.ringedTopos.{max (u + 1) r, max (u + 1)
           r, max (u + 1) r} (etaleRingedSite.{u, r} Λ X)).O))) :
     IsIso (squareBaseChangeMap.{max (u + 1) r}
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w) E) := by
@@ -146,20 +146,20 @@ theorem isIso_squareBaseChangeMap_of_isKInjective
   have hn := Stacks.CategoryTheory.BaseChange.map_naturality
     (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f))
     (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f'))
-    (RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
+    (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _) e'.hom
   have h₀ := h J hJ
   have : IsIso (Stacks.CategoryTheory.BaseChange.map
       (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f))
       (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f'))
-      (RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _) E) := by
     have h₁ : IsIso ((derivedPullback (etaleRingedToposHom.{u, r} Λ g)).map
         ((derivedPushforward (etaleRingedToposHom.{u, r} Λ f)).map e'.hom) ≫
       Stacks.CategoryTheory.BaseChange.map
         (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f))
         (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f'))
-        (RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
+        (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
           (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _) E) := by
       rw [hn]
       exact IsIso.comp_isIso' h₀ inferInstance

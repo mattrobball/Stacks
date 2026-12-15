@@ -48,35 +48,37 @@ groupoid situation suffices.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Unramifiedness of morphisms of schemes is the affine-local property attached to the
 conjunction of formal unramifiedness and finite type of ring maps, in the form that applies to
 the class `AlgebraicGeometry.Unramified` itself. -/
 private instance hasRingHomProperty_unramified_pair :
-    HasRingHomProperty (@Unramified.{u})
+    AlgebraicGeometry.HasRingHomProperty (@Unramified.{u})
       (fun {R T : Type u} [CommRing R] [CommRing T] (g : R →+* T) =>
         g.FormallyUnramified ∧ g.FiniteType) :=
   hasRingHomProperty_unramified
 
 /-- Unramifiedness is local on the source for the Zariski topology. -/
 private instance unramified_isZariskiLocalAtSource :
-    IsZariskiLocalAtSource (@Unramified.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource
+    AlgebraicGeometry.IsZariskiLocalAtSource (@Unramified.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
 
 /-- Unramifiedness is stable under postcomposition with an open immersion, an open immersion
 being étale and hence unramified. -/
 private instance unramified_respectsRight_isOpenImmersion :
-    MorphismProperty.RespectsRight (@Unramified.{u}) @IsOpenImmersion where
+    MorphismProperty.RespectsRight (@Unramified.{u}) @AlgebraicGeometry.IsOpenImmersion where
   postcomp i hi f hf := have := hi; MorphismProperty.comp_mem _ f i hf (unramified_of_etale i)
 
 /-- A morphism of schemes is unramified at a point exactly when it is unramified on some open
 neighbourhood of that point. -/
-private theorem exists_mem_unramified_comp_ι_iff {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+private theorem exists_mem_unramified_comp_ι_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     (∃ U : X.Opens, x ∈ U ∧ Unramified (U.ι ≫ f)) ↔ UnramifiedAt f x := by
   constructor
   · rintro ⟨C, hx, hC⟩
@@ -102,14 +104,15 @@ public theorem exists_open_with_preimage_maximal_unramifiedLocus
       IsGreatest {V : D.fiberProduct.Opens | Unramified (V.ι ≫ D.h)}
         ((pullback.fst D.g D.groupoid.target.left) ⁻¹ᵁ W) :=
   exists_open_with_preimage_maximal_locus_of_pointwise
-    (@Unramified.{u}) (@LocallyOfFiniteType.{u}) (@LocallyOfFiniteType.{u})
+    (@Unramified.{u}) (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (@AlgebraicGeometry.LocallyOfFiniteType.{u})
     (fun {_ _} _ h => h)
     (fun _ _ f x => UnramifiedAt f x)
     (fun _ _ f _ => isOpen_setOf_unramifiedAt f)
     (fun _ _ f _ x => exists_mem_unramified_comp_ι_iff f x)
     (fun {_ _ _ _ f _ p q} hf _ hp x' => by
-      have : LocallyOfFiniteType f := hf
+      have : AlgebraicGeometry.LocallyOfFiniteType f := hf
       exact (unramifiedAt_iff_of_isPullback hp x').symm)
     D.groupoid D.g inferInstance inferInstance inferInstance
 
 end AlgebraicGeometry
+end Stacks

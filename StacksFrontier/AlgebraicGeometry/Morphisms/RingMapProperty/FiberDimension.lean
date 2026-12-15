@@ -28,9 +28,11 @@ natural-number bound.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A ring whose principal localizations along a spanning finite set all have Krull dimension
 at most `n` has Krull dimension at most `n`. -/
@@ -208,3 +210,4 @@ theorem fiberDimensionLE_propertyIsLocal (n : ℕ) :
     exact (ringKrullDim_eq_of_ringEquiv e.toRingEquiv).symm.trans_le (hloc ⟨a, ha⟩ p)
 
 end RingHom
+end Stacks

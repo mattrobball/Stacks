@@ -50,9 +50,10 @@ which is not what Tag 06XJ produces.)
 * [Stacks Project, Tag 06WY](https://stacks.math.columbia.edu/tag/06WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -83,17 +84,17 @@ theorem exists_fppfModuleCechSpectralSequence
     (F : SheafOfModules.{max (u + 1) a} (FibredSite.ringStructureSheafCore B S hS
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids SiteKind.fppf)) :
     ∃ data : Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf
         ((SheafOfModules.toSheaf _).obj F),
       ∀ p q : ℕ, letI := data.continuous p
         Nonempty ((data.sequence.page 1).X ((p : ℤ), (q : ℤ)) ≅
           (Sheaf.functorH (BigFppfOver.associatedTopology B S hS
             (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-              (CatFiberedInGroupoids.homFunctor f.hom) p ⋙ 𝒳.val.val.p) SiteKind.fppf) q).obj
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) p ⋙ 𝒳.val.val.p) SiteKind.fppf) q).obj
             ((SheafOfModules.toSheaf _).obj
               ((SheafOfModules.restrictAlongContinuous
                 (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-                  (CatFiberedInGroupoids.homFunctor f.hom) p)
+                  (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) p)
                 (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
                   𝒳.val.isFiberedInGroupoids SiteKind.fppf)).obj F))) := by
   obtain ⟨data⟩ := exists_fppfCechSpectralSequence.{u, w, a} B S hS f hrep hsurj hflat hlfp
@@ -103,3 +104,4 @@ theorem exists_fppfModuleCechSpectralSequence
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

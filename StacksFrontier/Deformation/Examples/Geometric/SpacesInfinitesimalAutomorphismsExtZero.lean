@@ -42,15 +42,17 @@ universe of the sections.
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- The `f♯`-derivations of `𝒪_X` with values in an `𝒪_X`-module form an abelian group, under
@@ -144,7 +146,7 @@ coefficient of the `Ext` group being `F` with its sections raised to the univers
 `NL_{X/Y}`. -/
 def naiveCotangentExtZeroAddEquivDerivations (f : X ⟶
     Y) (F : Modules.{u, u} B S hS X.obj X.property) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (naiveCotangentCoefficient B S hS F)) 0 ≃+
       PresheafOfModulesOfCommRing.Derivation' F.val (structureSharpInverseImage B S hS f).hom :=
   ((Stacks.SheafOfModules.naiveCotangentExtZeroAddEquiv.{u, u + 1, u, u, w}
@@ -160,7 +162,7 @@ with `Ω_{X/Y}` the sheaf of differentials of Stacks 04CT: both are the `f♯`-d
 `𝒪_X` with values in `F`. -/
 def naiveCotangentExtZeroAddEquivDifferentialsHom (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (naiveCotangentCoefficient B S hS F)) 0 ≃+
       (sheafOfDifferentials B S hS f ⟶ F) :=
   (naiveCotangentExtZeroAddEquivDerivations B S hS f F).trans
@@ -169,3 +171,4 @@ def naiveCotangentExtZeroAddEquivDifferentialsHom (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

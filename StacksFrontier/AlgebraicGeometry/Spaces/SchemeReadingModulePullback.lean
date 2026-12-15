@@ -34,15 +34,17 @@ naturality of the base change of the Zariski reading.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property)
 
 /-- **The reading of an inverse image is the reading along the composite**: for
@@ -56,12 +58,12 @@ def schemeReadingModulePullbackIso {T : BigFppfOver B S hS}
     ((representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso
       (QuasiCoherentDescent.pullbackComparison B S hS ψ g (ψ ≫ g) rfl E).symm)
 
-variable (hE : E.IsQuasicoherentOnSite)
+variable (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 
 include hE in
 /-- The inverse image of a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_modulePullback_obj_of_isQuasicoherentOnSite :
-    ((modulePullback B S hS g).obj E).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj E)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g E hE
 
 section Naturality
@@ -76,8 +78,8 @@ theorem schemeReadingModulePullbackIso_naturality {T' T : BigFppfOver B S hS} (k
     {ψ : representedAlgebraicSpace B S hS T ⟶ X'} {ψ' : representedAlgebraicSpace B S hS T' ⟶ X'}
     (w : representedSpaceMap B S hS k ≫ ψ = ψ')
     (wg : representedSpaceMap B S hS k ≫ (ψ ≫ g) = ψ' ≫ g) :
-    (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).mapIso
         (schemeReadingModulePullbackIso g E ψ) ≪≫ schemeReadingPullbackIso E hE k wg =
       schemeReadingPullbackIso ((modulePullback B S hS g).obj E)
           (isQuasicoherentOnSite_modulePullback_obj_of_isQuasicoherentOnSite g E hE) k w ≪≫
@@ -104,3 +106,4 @@ end Naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

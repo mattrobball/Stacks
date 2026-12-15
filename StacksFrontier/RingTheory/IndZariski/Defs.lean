@@ -45,6 +45,7 @@ two a priori different notions and no consumer could tell which one it had.
 * [Stacks Project, Tag 096E](https://stacks.math.columbia.edu/tag/096E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,6 +53,7 @@ open CategoryTheory
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The object property of `R`-algebras that are local isomorphisms over `R`. This is the
 analogue for `Algebra.IsLocalIso` of Mathlib's `CommAlgCat.etale`. -/
@@ -61,6 +63,7 @@ abbrev localIso (R : Type u) [CommRing R] : ObjectProperty (CommAlgCat.{v} R) :=
 end CommAlgCat
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- An `A`-algebra `B` is *ind-Zariski* if it is a filtered colimit of `A`-algebras whose
 structure maps are local isomorphisms. The stages and the lifted algebra live in
@@ -91,3 +94,4 @@ theorem IsLocalIso.isIndZariski (A : Type u) (B : Type v) [CommRing A] [CommRing
 end Algebra
 
 end
+end Stacks

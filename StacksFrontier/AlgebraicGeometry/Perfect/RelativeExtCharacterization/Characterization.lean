@@ -28,7 +28,7 @@ open Opposite MonoidalCategory AlgebraicGeometry
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.AlgebraicGeometry.RelativeExtCharacterization
 
@@ -130,16 +130,16 @@ objects, under the hypotheses of `exists_unit_bijective`, which the situation of
 theorem nonempty_naturalHomIdentification [QuasiCompact f] [QuasiSeparated f]
     (hE : ∀ i : ℤ, ((hStd X i).obj E).IsQuasicoherent)
     (FK : ℕ ⥤ DStd X) [HasCoproduct FK.obj] {K : DStd X}
-    {c : ∀ n, FK.obj n ⟶ K} (hK : IsHomotopyColimitWith FK K c)
+    {c : ∀ n, FK.obj n ⟶ K} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith FK K c)
     (hFK : ∀ n, IsPerfectSite (FK.obj n)) (hM : ∀ n, IsPerfectSite (stageM f E (FK.obj n)))
     [HasCoproduct (dualSystem (pushforwardSheafHomSystem f FK E)).obj] {L : DStd S}
     {d : ∀ n, (dualSystem (pushforwardSheafHomSystem f FK E)).obj n ⟶ L}
-    (hL : IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d)
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d)
     (hstage : ∀ k : ℤ, ∃ n, IsIso (((tStd X).truncGE k).map (c n)) ∧
       IsIso (((tStd S).truncGE k).map (d n)))
     (a : ℤ) (hΦ : ∀ (N : DStd S) (m : ℤ), (tStd S).IsGE N m →
       (tStd X).IsGE ((tensorPull f E).obj N) (m + a)) :
-    Nonempty (ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K
+    Nonempty (CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K
       (boundedBelowQCoh S)) := by
   obtain ⟨η, hη⟩ := exists_unit_bijective f E FK hK hFK hM hL hstage a hΦ (boundedBelowQCoh S)
     (fun N hN ↦ hN.1) (fun n N hN ↦ isIso_pfMap f E (FK.obj n) (hFK n) hE N hN.2)
@@ -152,9 +152,9 @@ theorem nonempty_naturalHomIdentification [QuasiCompact f] [QuasiSeparated f]
 `Hom(-, N) ≃ Hom(K, E ⊗^L Lf^*N)` on `D^+_{QCoh}(𝒪_S)` are isomorphic, by an isomorphism
 inducing the identifications ([Stacks, Tag 0DJS]-style canonicity). -/
 theorem exists_iso_of_naturalHomIdentification {K : DStd X} {L L' : DStd S}
-    (θ : ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K
+    (θ : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K
       (boundedBelowQCoh S))
-    (θ' : ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L' K
+    (θ' : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L' K
       (boundedBelowQCoh S))
     (hL : ∀ q : ℤ, ((hStd S q).obj L).IsQuasicoherent)
     (hL' : ∀ q : ℤ, ((hStd S q).obj L').IsQuasicoherent) :
@@ -170,14 +170,14 @@ theorem exists_iso_of_naturalHomIdentification {K : DStd X} {L L' : DStd S}
 section Ext
 
 variable {f E} {K : DStd X} {L : DStd S}
-  (θ : ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K (boundedBelowQCoh S))
+  (θ : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K (boundedBelowQCoh S))
 
 /-- **The identification of `Ext`-groups** `Ext^i_{𝒪_S}(L, ℱ) ≃ Ext^i_{𝒪_X}(K, E ⊗^L Lf^*ℱ)`
 for `ℱ` quasi-coherent, induced by a natural identification on `D^+_{QCoh}(𝒪_S)`. -/
 def extEquiv (F : S.Modules) (hF : F.IsQuasicoherent) (i : ℤ) :
     ShiftedHom L ((singleStd S).obj F) i ≃+
       ShiftedHom K ((tensorPull f E).obj ((singleStd S).obj F)) i :=
-  ShiftedHom.transport θ boundedBelowQCoh_shift ((singleStd S).obj F)
+  CategoryTheory.ShiftedHom.transport θ boundedBelowQCoh_shift ((singleStd S).obj F)
     (boundedBelowQCoh_single F hF) i
 
 /-- The identification of `Ext`-groups is natural in the quasi-coherent module. -/
@@ -185,7 +185,7 @@ theorem extEquiv_naturality {F F' : S.Modules} (hF : F.IsQuasicoherent)
     (hF' : F'.IsQuasicoherent) (g : F ⟶ F') (i : ℤ) (x : ShiftedHom L ((singleStd S).obj F) i) :
     extEquiv θ F' hF' i (x ≫ ((singleStd S).map g)⟦i⟧') =
       extEquiv θ F hF i x ≫ ((tensorPull f E).map ((singleStd S).map g))⟦i⟧' :=
-  ShiftedHom.transport_naturality θ boundedBelowQCoh_shift _ _ ((singleStd S).map g) i x
+  CategoryTheory.ShiftedHom.transport_naturality θ boundedBelowQCoh_shift _ _ ((singleStd S).map g) i x
 
 /-- The image of a shifted morphism under the identity functor is the morphism itself. -/
 theorem shiftedHom_map_id {Z : Scheme.{u}} {A B : DStd Z} {n : ℤ} (δ : ShiftedHom A B n) :
@@ -201,7 +201,7 @@ theorem extEquiv_comp_singleδ {T : ShortComplex S.Modules} (hT : T.ShortExact)
     (x : ShiftedHom L ((singleStd S).obj T.X₃) i) :
     extEquiv θ T.X₁ h₁ j (ShiftedHom.comp x (singleδStd hT) hij) =
       (extEquiv θ T.X₃ h₃ i x).comp (ShiftedHom.map (singleδStd hT) (tensorPull f E)) hij := by
-  have h := ShiftedHom.transport_comp_map θ boundedBelowQCoh_shift (boundedBelowQCoh_single _ h₃)
+  have h := CategoryTheory.ShiftedHom.transport_comp_map θ boundedBelowQCoh_shift (boundedBelowQCoh_single _ h₃)
     (boundedBelowQCoh_single _ h₁) (singleδStd hT) i j hij x
   rw [shiftedHom_map_id] at h
   exact h
@@ -228,17 +228,17 @@ such an identification is isomorphic to `L` compatibly with the identifications.
 theorem characterization_of_presentation [QuasiCompact f] [QuasiSeparated f]
     (hE : ∀ i : ℤ, ((hStd X i).obj E).IsQuasicoherent)
     (FK : ℕ ⥤ DStd X) [HasCoproduct FK.obj] {K : DStd X}
-    {c : ∀ n, FK.obj n ⟶ K} (hK : IsHomotopyColimitWith FK K c)
+    {c : ∀ n, FK.obj n ⟶ K} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith FK K c)
     (hFK : ∀ n, IsPerfectSite (FK.obj n)) (hM : ∀ n, IsPerfectSite (stageM f E (FK.obj n)))
     [HasCoproduct (dualSystem (pushforwardSheafHomSystem f FK E)).obj] {L : DStd S}
     {d : ∀ n, (dualSystem (pushforwardSheafHomSystem f FK E)).obj n ⟶ L}
-    (hL : IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d)
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d)
     (hstage : ∀ k : ℤ, ∃ n, IsIso (((tStd X).truncGE k).map (c n)) ∧
       IsIso (((tStd S).truncGE k).map (d n)))
     (hLq : ∀ q : ℤ, ((hStd S q).obj L).IsQuasicoherent)
     (a : ℤ) (hΦ : ∀ (N : DStd S) (m : ℤ), (tStd S).IsGE N m →
       (tStd X).IsGE ((tensorPull f E).obj N) (m + a)) :
-    ∃ θ : ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K
+    ∃ θ : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L K
         (boundedBelowQCoh S),
       (∀ {F F' : S.Modules} (hF : F.IsQuasicoherent) (hF' : F'.IsQuasicoherent) (g : F ⟶ F')
           (i : ℤ) (x : ShiftedHom L ((singleStd S).obj F) i),
@@ -250,7 +250,7 @@ theorem characterization_of_presentation [QuasiCompact f] [QuasiSeparated f]
         extEquiv θ T.X₁ h₁ j (ShiftedHom.comp x (singleδStd hT) hij) =
           (extEquiv θ T.X₃ h₃ i x).comp (ShiftedHom.map (singleδStd hT) (tensorPull f E)) hij) ∧
       ∀ (L' : DStd S), (∀ q : ℤ, ((hStd S q).obj L').IsQuasicoherent) →
-        ∀ θ' : ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L' K
+        ∀ θ' : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (tensorPull f E) L' K
           (boundedBelowQCoh S),
         ∃ φ : L' ≅ L, ∀ (N : DStd S) (hN : boundedBelowQCoh S N) (x : L ⟶ N),
           θ'.equiv N hN (φ.hom ≫ x) = θ.equiv N hN x := by

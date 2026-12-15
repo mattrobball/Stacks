@@ -48,7 +48,7 @@ variable {E : Type u} [Field E] {Z : Scheme.{u}} (f : Z ⟶ Spec (.of E)) [IsPro
 
 /-- The degree of the chosen representative of a Picard class. -/
 def picardDegreeFun (z : ofScheme Z) : ℤ :=
-  @invertibleCurveDegree E _ Z f _ hdim (picardRepresentative Z.toRingedSpace z).obj
+  @AlgebraicGeometry.invertibleCurveDegree E _ Z f _ hdim (picardRepresentative Z.toRingedSpace z).obj
     (picardRepresentative Z.toRingedSpace z).property
 
 /-- **The degree of a Picard class is the degree of any representative.** -/
@@ -56,8 +56,8 @@ theorem picardDegreeFun_picardClass (L : Z.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf (structureIsSheaf Z.toRingedSpace) L) :
     picardDegreeFun f hdim
         (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L hL) =
-      @invertibleCurveDegree E _ Z f _ hdim L hL := by
-  exact @invertibleCurveDegree_eq_of_iso E _ Z f _ hdim _ _
+      @AlgebraicGeometry.invertibleCurveDegree E _ Z f _ hdim L hL := by
+  exact @AlgebraicGeometry.invertibleCurveDegree_eq_of_iso E _ Z f _ hdim _ _
     (picardRepresentative Z.toRingedSpace _).property hL
     ((Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ _).1
       (classOf_picardRepresentative Z.toRingedSpace (Stacks.SheafOfModules.picardClass
@@ -86,7 +86,7 @@ theorem picardDegreeFun_add (x y : ofScheme Z) :
   have : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Z.toRingedSpace).presheaf,
         (Z.toRingedSpace).IsSheaf⟩).obj (L)).obj (N))) := hLN
-  exact invertibleCurveDegree_tensorSheaf_eq_add E f hdim L N
+  exact AlgebraicGeometry.invertibleCurveDegree_tensorSheaf_eq_add E f hdim L N
 
 /-- **The degree homomorphism `Pic(Z) → ℤ`** of a proper scheme of dimension at most one over a
 field. -/
@@ -105,13 +105,13 @@ theorem picardDegree_divisorPicardClass (D : Z.IdealSheafData)
     picardDegree f hdim (Stacks.Divisors.picardClass D) =
       (Module.finrank E Γ(D.subscheme, ⊤) : ℤ) := by
   exact (picardDegreeFun_picardClass f hdim _ _).trans
-    (invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections E f hdim D)
+    (AlgebraicGeometry.invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections E f hdim D)
 
 /-- **Classes of degree at least the genus are effective.** On a proper integral curve of genus
 `g` over a field, every Picard class of degree `≥ g` is the class `[𝒪_Z(D)]` of an effective
 Cartier divisor `D`. -/
-theorem exists_divisorPicardClass_eq_of_genus_le [IsCurve E f] (z : ofScheme Z)
-    (hz : (genus f : ℤ) ≤ picardDegree f hdim z) :
+theorem exists_divisorPicardClass_eq_of_genus_le [AlgebraicGeometry.IsCurve E f] (z : ofScheme Z)
+    (hz : (AlgebraicGeometry.genus f : ℤ) ≤ picardDegree f hdim z) :
     ∃ (D : Z.IdealSheafData) (_ : Stacks.Divisors.IsEffectiveCartierDivisor D),
       Stacks.Divisors.picardClass D = z := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian f
@@ -120,12 +120,12 @@ theorem exists_divisorPicardClass_eq_of_genus_le [IsCurve E f] (z : ofScheme Z)
     (picardRepresentative Z.toRingedSpace z).property
   have : Stacks.Ample.IsInvertibleModule Z M := hM
   have : SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property M := hM
-  have hRR := finrank_cohomologyOverField_zero_sub_one_eq E f hdim M hM
-  have hO := zero_lt_finrank_cohomologyOverField_zero_unit E f
-  have hdeg : @invertibleCurveDegree E _ Z f _ hdim M hM = picardDegree f hdim z := rfl
-  have hpos : 0 < Module.finrank E (cohomologyOverField E f M 0) := by omega
-  obtain ⟨s, hs⟩ := exists_section_of_finrank_pos E f M hpos
-  have hne := nonempty_nonvanishingLocus_of_eval_top_ne_zero M s hs
+  have hRR := AlgebraicGeometry.finrank_cohomologyOverField_zero_sub_one_eq E f hdim M hM
+  have hO := AlgebraicGeometry.zero_lt_finrank_cohomologyOverField_zero_unit E f
+  have hdeg : @AlgebraicGeometry.invertibleCurveDegree E _ Z f _ hdim M hM = picardDegree f hdim z := rfl
+  have hpos : 0 < Module.finrank E (AlgebraicGeometry.cohomologyOverField E f M 0) := by omega
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_section_of_finrank_pos E f M hpos
+  have hne := AlgebraicGeometry.nonempty_nonvanishingLocus_of_eval_top_ne_zero M s hs
   have heq : Stacks.NonvanishingTrivialize.nonvanishingLocus Z.toRingedSpace M s =
       Stacks.SheafOfModules.nonvanishingLocus (X := Z.toRingedSpace) M s := by
     rw [Stacks.NonvanishingSpelling.stalkNonvanishingLocus_eq]
@@ -134,9 +134,9 @@ theorem exists_divisorPicardClass_eq_of_genus_le [IsCurve E f] (z : ofScheme Z)
   have hopen : IsOpen (Stacks.SheafOfModules.nonvanishingLocus (X := Z.toRingedSpace) M s) := by
     rw [Stacks.NonvanishingSpelling.stalkNonvanishingLocus_eq]
     exact (Stacks.NonvanishingOpen.nonvanishingOpen Z M _).isOpen
-  obtain ⟨D, hD, -, ⟨e⟩⟩ := exists_effectiveCartierDivisor_of_nonvanishing (E := ∅) M s
+  obtain ⟨D, hD, -, ⟨e⟩⟩ := AlgebraicGeometry.exists_effectiveCartierDivisor_of_nonvanishing (E := ∅) M s
     (Set.empty_subset _) (by
-      rw [schemeAssociatedPoints_eq_singleton_genericPoint, Set.singleton_subset_iff, heq]
+      rw [AlgebraicGeometry.schemeAssociatedPoints_eq_singleton_genericPoint, Set.singleton_subset_iff, heq]
       exact ((genericPoint_spec Z).mem_open_set_iff hopen).2 (by simpa using hne))
   refine ⟨D, hD, ?_⟩
   rw [← classOf_picardRepresentative Z.toRingedSpace z]

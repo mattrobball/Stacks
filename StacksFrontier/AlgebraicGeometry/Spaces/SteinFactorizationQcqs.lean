@@ -38,17 +38,19 @@ isomorphism.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of sheaves of commutative rings on the small étale site of an algebraic space
 which is bijective on every chart is an isomorphism. -/
-theorem isIso_commRingSheafHom_of_bijective_app {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isIso_commRingSheafHom_of_bijective_app {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {R R' : Sheaf (SmallEtale.topology B S hS F) CommRingCat.{u}} (φ : R ⟶ R')
     (h : ∀ U, Function.Bijective (φ.hom.app U)) : IsIso φ := by
@@ -58,7 +60,7 @@ theorem isIso_commRingSheafHom_of_bijective_app {B : BigFppfSite.{u}} {S : Schem
     exact NatIso.isIso_of_isIso_app _
   exact isIso_of_reflects_iso _ (sheafToPresheaf _ _)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
 
@@ -145,3 +147,4 @@ theorem isIso_fSharp_toNormalizationInQcqs (huc : UniversallyClosed B S hS f.hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

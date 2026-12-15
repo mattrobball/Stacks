@@ -31,6 +31,7 @@ generate the relations among them (again 03DX(2)), while the sections of `H` ove
 cokernel of the sections of the two free modules, which gives bijectivity.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -42,13 +43,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.AffineExtension
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- Two global sections agreeing at a terminal chart are equal. -/
@@ -68,11 +70,11 @@ theorem bijective_app_cokernel_desc {Xs Rs : Type u} {Q : Modules.{u, u} B S hS 
     (φS : SheafOfModules.free
         (R := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O) Xs ⟶ Q)
     (hcond : ρ ≫ φS = 0)
-    (hF₀qc : (SheafOfModules.free
+    (hF₀qc : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.free
         (R := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)
-          Xs).IsQuasicoherentOnSite)
-    (hHqc : (cokernel ρ).IsQuasicoherentOnSite) {W : SmallEtale B S hS X}
-    (hW : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W))
+          Xs)))
+    (hHqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel ρ))) {W : SmallEtale B S hS X}
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W))
     (z : Xs → Q.val.obj (op W)) (v : Rs → (Xs →₀ chartRing B S hS X hX W))
     (hφS : ∀ c : Xs →₀ chartRing B S hS X hX W,
       φS.val.app (op W) (Stacks.Sites.freeSectionsMap
@@ -168,17 +170,17 @@ theorem comp_eq_zero_of_isTerminal {Xs Rs : Type u} {Q : Modules.{u, u} B S hS X
 relations among them, whose restrictions present `Q` over every affine chart mapping to `W₁`. -/
 theorem exists_finset_generators_relations_of_isTerminal
     {T₀ : SmallEtale B S hS X} (hT₀ : IsTerminal T₀)
-    (hT₀a : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj T₀))
-    (Q : Modules.{u, u} B S hS X hX) (hQ : Q.IsQuasicoherentOnSite)
+    (hT₀a : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj T₀))
+    (Q : Modules.{u, u} B S hS X hX) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
     {W₁ : SmallEtale B S hS X}
-    (hW₁ : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W₁))
+    (hW₁ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W₁))
     (hfp : Module.FinitePresentation (chartRing B S hS X hX W₁) (Q.val.obj (op W₁)))
     (x : Q.val.obj (op T₀)) :
     ∃ Xs : Finset (Q.val.obj (op T₀)), x ∈ Xs ∧ ∃ Rs : Finset (Xs →₀ chartRing B S hS X hX T₀),
       (∀ k ∈ Rs, Finsupp.linearCombination (chartRing B S hS X hX T₀)
         (fun i : Xs => (i : Q.val.obj (op T₀))) k = 0) ∧
       ∀ W : SmallEtale B S hS X,
-        IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Nonempty (W ⟶ W₁) →
             Submodule.span (chartRing B S hS X hX W)
                 (Set.range (α := Q.val.obj (op W))
@@ -242,16 +244,16 @@ theorem exists_finset_generators_relations_of_isTerminal
 affine charts over a given affine chart.** -/
 theorem exists_isFinitePresentation_bijective_of_isTerminal
     {T₀ : SmallEtale B S hS X} (hT₀ : IsTerminal T₀)
-    (hT₀a : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj T₀))
-    (Q : Modules.{u, u} B S hS X hX) (hQ : Q.IsQuasicoherentOnSite)
+    (hT₀a : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj T₀))
+    (Q : Modules.{u, u} B S hS X hX) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
     {W₁ : SmallEtale B S hS X}
-    (hW₁ : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W₁))
+    (hW₁ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W₁))
     (hfp : Module.FinitePresentation (chartRing B S hS X hX W₁) (Q.val.obj (op W₁)))
     (q : Q.val.sections) :
     ∃ (H : Modules.{u, u} B S hS X hX) (_ : H.IsFinitePresentation) (ψ : H ⟶ Q)
       (h : H.val.sections), PresheafOfModules.sectionsMap ψ.val h = q ∧
         ∀ W : SmallEtale B S hS X,
-          IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
+          AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) →
             Nonempty (W ⟶ W₁) → Function.Bijective (ψ.val.app (op W)) := by
   classical
   let Rg := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O
@@ -305,3 +307,4 @@ theorem exists_isFinitePresentation_bijective_of_isTerminal
 end AlgebraicGeometry.Space.AffineExtension
 
 end
+end Stacks

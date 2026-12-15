@@ -51,13 +51,15 @@ isolated in lemmas about an abstract abelian category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 open scoped ZeroObject
 
 universe u w
 
 namespace AlgebraicGeometry.CoherentModuleFunctors
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Short complexes and a functor -/
 
@@ -265,7 +267,7 @@ end FilteredColimits
 
 /-- The inclusion of the quasi-coherent modules into all modules preserves finite limits, being
 closed under kernels. -/
-private instance preservesFiniteLimits_isQuasicoherentι (X : Scheme.{u}) :
+private instance preservesFiniteLimits_isQuasicoherentι (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteLimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι := by
   have : ∀ {A B : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory} (f : A ⟶ B),
       PreservesLimit (parallelPair f 0)
@@ -274,19 +276,19 @@ private instance preservesFiniteLimits_isQuasicoherentι (X : Scheme.{u}) :
   exact Functor.preservesFiniteLimits_of_preservesKernels _
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` preserves zero morphisms. -/
-private instance preservesZeroMorphisms_coherentToQuasicoherent (X : Scheme.{u}) :
+private instance preservesZeroMorphisms_coherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     (coherentToQuasicoherent X).PreservesZeroMorphisms where
   map_zero _ _ := rfl
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` composed with the inclusion of the quasi-coherent
 modules into all modules is the inclusion of the coherent modules. -/
-private lemma coherentToQuasicoherent_comp_ι (X : Scheme.{u}) :
+private lemma coherentToQuasicoherent_comp_ι (X : AlgebraicGeometry.Scheme.{u}) :
     coherentToQuasicoherent X ⋙ (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι =
-      ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent) :=
+      ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) :=
   rfl
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` preserves finite limits. -/
-private instance preservesFiniteLimits_coherentToQuasicoherent (X : Scheme.{u}) :
+private instance preservesFiniteLimits_coherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteLimits (coherentToQuasicoherent X) := by
   have : PreservesFiniteLimits
       (coherentToQuasicoherent X ⋙ (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι) := by
@@ -296,7 +298,7 @@ private instance preservesFiniteLimits_coherentToQuasicoherent (X : Scheme.{u}) 
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` preserves finite colimits. -/
-private instance preservesFiniteColimits_coherentToQuasicoherent (X : Scheme.{u}) :
+private instance preservesFiniteColimits_coherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (coherentToQuasicoherent X) := by
   have : PreservesFiniteColimits
       (coherentToQuasicoherent X ⋙ (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι) := by
@@ -310,10 +312,10 @@ private instance preservesFiniteColimits_coherentToQuasicoherent (X : Scheme.{u}
 section Extension
 
 /-- The quasi-coherent `𝒪_X`-modules. -/
-private abbrev Qcoh (X : Scheme.{u}) :=
+private abbrev Qcoh (X : AlgebraicGeometry.Scheme.{u}) :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
   {F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf}
 
 /-- An extension sends the zero module to a zero module as soon as the original functor does, and
@@ -352,7 +354,7 @@ private lemma preservesZeroMorphisms_of_preservesFiniteColimits
 filtered colimit of the short complexes obtained by applying the original functor to a coherent
 approximation; the approximating short complexes are exact, with a kernel on the left and a
 cokernel on the right. -/
-private lemma exists_isColimit_map_extension [IsNoetherian X] [F.PreservesZeroMorphisms]
+private lemma exists_isColimit_map_extension [AlgebraicGeometry.IsNoetherian X] [F.PreservesZeroMorphisms]
     (E : FilteredColimitExtension X Y F) [E.functor.PreservesZeroMorphisms]
     (S : ShortComplex (Qcoh X)) (hS : S.ShortExact) :
     ∃ (J : Type u) (_ : SmallCategory J) (_ : IsFiltered J)
@@ -372,8 +374,8 @@ private lemma exists_isColimit_map_extension [IsNoetherian X] [F.PreservesZeroMo
     S.X₃.property
   obtain ⟨J, hJ, hJf, T₀, c, hpt, ⟨hc⟩, happrox⟩ :=
     exists_filtered_coherent_shortExact_approximation (X := X) _ hS₀
-  have hTcoh : ∀ j, (T₀.obj j).X₁.IsCoherent ∧ (T₀.obj j).X₂.IsCoherent ∧
-      (T₀.obj j).X₃.IsCoherent :=
+  have hTcoh : ∀ j, (Root.SheafOfModules.IsCoherent (T₀.obj j).X₁) ∧ (Root.SheafOfModules.IsCoherent (T₀.obj j).X₂) ∧
+      (Root.SheafOfModules.IsCoherent (T₀.obj j).X₃) :=
     fun j => ⟨(happrox j).2.1, (happrox j).2.2.1, (happrox j).2.2.2⟩
   have hTqc : ∀ j, (T₀.obj j).X₁.IsQuasicoherent ∧ (T₀.obj j).X₂.IsQuasicoherent ∧
       (T₀.obj j).X₃.IsQuasicoherent := fun j =>
@@ -385,7 +387,7 @@ private lemma exists_isColimit_map_extension [IsNoetherian X] [F.PreservesZeroMo
   have k₃ : c.pt.X₃.IsQuasicoherent := hpt ▸ h₃
   -- the approximating diagram, read in the coherent and in the quasi-coherent modules
   let T : J ⥤ ShortComplex (CoherentModules X.ringCatSheaf) :=
-    liftShortComplexFunctor (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent) T₀ hTcoh
+    liftShortComplexFunctor (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) T₀ hTcoh
   let cC : Cocone (T ⋙ Functor.mapShortComplex (coherentToQuasicoherent X)) :=
     liftCocone (SheafOfModules.isQuasicoherent X.ringCatSheaf) hTqc c k₁ k₂ k₃
   have hcC : IsColimit cC :=
@@ -408,17 +410,17 @@ private lemma exists_isColimit_map_extension [IsNoetherian X] [F.PreservesZeroMo
         (eqToIso (show (cC.pt.map (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι) =
           S.map (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι from hpt)))
   · exact isLimitOfReflects
-      (ObjectProperty.ι fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)
+      (ObjectProperty.ι fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
       ((KernelFork.isLimitMapConeEquiv (KernelFork.ofι (T.obj j).f (T.obj j).zero) _).symm
         (happrox j).1.fIsKernel)
   · exact isColimitOfReflects
-      (ObjectProperty.ι fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)
+      (ObjectProperty.ι fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
       ((CokernelCofork.isColimitMapCoconeEquiv (CokernelCofork.ofπ (T.obj j).g (T.obj j).zero)
         _).symm (happrox j).1.gIsCokernel)
 
 /-- The extension of a left exact functor sends a short exact sequence to an exact short complex
 with a monomorphism on the left. -/
-private theorem extension_exact_mono [IsNoetherian X] [IsNoetherian Y]
+private theorem extension_exact_mono [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (E : FilteredColimitExtension X Y F) [PreservesFiniteLimits F]
     [E.functor.PreservesZeroMorphisms]
     (S : ShortComplex (Qcoh X)) (hS : S.ShortExact) :
@@ -442,7 +444,7 @@ private theorem extension_exact_mono [IsNoetherian X] [IsNoetherian Y]
 
 /-- The extension of a right exact functor sends a short exact sequence to an exact short complex
 with an epimorphism on the right. -/
-private theorem extension_exact_epi [IsNoetherian X] [IsNoetherian Y]
+private theorem extension_exact_epi [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (E : FilteredColimitExtension X Y F) [PreservesFiniteColimits F]
     [E.functor.PreservesZeroMorphisms]
     (S : ShortComplex (Qcoh X)) (hS : S.ShortExact) :
@@ -466,7 +468,7 @@ private theorem extension_exact_epi [IsNoetherian X] [IsNoetherian Y]
   exact epi_of_epi e.hom.τ₂ _
 
 /-- The extension of a left exact functor preserves monomorphisms. -/
-private lemma extension_preservesMonomorphisms [IsNoetherian X] [IsNoetherian Y]
+private lemma extension_preservesMonomorphisms [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (E : FilteredColimitExtension X Y F) [PreservesFiniteLimits F]
     [E.functor.PreservesZeroMorphisms] :
     E.functor.PreservesMonomorphisms := by
@@ -476,7 +478,7 @@ private lemma extension_preservesMonomorphisms [IsNoetherian X] [IsNoetherian Y]
     ⟨ShortComplex.exact_cokernel f⟩).2
 
 /-- The extension of a right exact functor preserves epimorphisms. -/
-private lemma extension_preservesEpimorphisms [IsNoetherian X] [IsNoetherian Y]
+private lemma extension_preservesEpimorphisms [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (E : FilteredColimitExtension X Y F) [PreservesFiniteColimits F]
     [E.functor.PreservesZeroMorphisms] :
     E.functor.PreservesEpimorphisms := by
@@ -486,7 +488,7 @@ private lemma extension_preservesEpimorphisms [IsNoetherian X] [IsNoetherian Y]
     ⟨ShortComplex.exact_kernel f⟩).2
 
 /-- The extension of a left exact functor preserves kernels. -/
-private lemma extension_preservesKernels [IsNoetherian X] [IsNoetherian Y]
+private lemma extension_preservesKernels [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (E : FilteredColimitExtension X Y F) [PreservesFiniteLimits F]
     [E.functor.PreservesZeroMorphisms] {A B : Qcoh X} (f : A ⟶ B) :
     PreservesLimit (parallelPair f 0) E.functor := by
@@ -515,7 +517,7 @@ private lemma extension_preservesKernels [IsNoetherian X] [IsNoetherian Y]
       E.functor).symm hKf)
 
 /-- The extension of a right exact functor preserves cokernels. -/
-private lemma extension_preservesCokernels [IsNoetherian X] [IsNoetherian Y]
+private lemma extension_preservesCokernels [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (E : FilteredColimitExtension X Y F) [PreservesFiniteColimits F]
     [E.functor.PreservesZeroMorphisms] {A B : Qcoh X} (f : A ⟶ B) :
     PreservesColimit (parallelPair f 0) E.functor := by
@@ -551,8 +553,8 @@ end Extension
 /-- **Stacks Project, Tag 0FZL.** The extension of a left exact functor on the coherent modules
 of a Noetherian scheme is left exact. -/
 @[stacks 0FZL "left_exactness"]
-theorem FilteredColimitExtension.preservesFiniteLimits {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y]
+theorem FilteredColimitExtension.preservesFiniteLimits {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     {F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf}
     (E : FilteredColimitExtension X Y F) [PreservesFiniteLimits F] :
     PreservesFiniteLimits E.functor := by
@@ -564,8 +566,8 @@ theorem FilteredColimitExtension.preservesFiniteLimits {X Y : Scheme.{u}}
 /-- **Stacks Project, Tag 0FZL.** The extension of a right exact functor on the coherent modules
 of a Noetherian scheme is right exact. -/
 @[stacks 0FZL "right_exactness"]
-theorem FilteredColimitExtension.preservesFiniteColimits {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y]
+theorem FilteredColimitExtension.preservesFiniteColimits {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     {F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf}
     (E : FilteredColimitExtension X Y F) [PreservesFiniteColimits F] :
     PreservesFiniteColimits E.functor := by
@@ -577,8 +579,8 @@ theorem FilteredColimitExtension.preservesFiniteColimits {X Y : Scheme.{u}}
 /-- **Stacks Project, Tag 0FZL.** The extension of an exact functor on the coherent modules of a
 Noetherian scheme is exact. -/
 @[stacks 0FZL "exactness"]
-theorem FilteredColimitExtension.exactFunctor {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y]
+theorem FilteredColimitExtension.exactFunctor {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     {F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf}
     (E : FilteredColimitExtension X Y F)
     (hF : exactFunctor (CoherentModules X.ringCatSheaf) (CoherentModules Y.ringCatSheaf) F) :
@@ -589,3 +591,4 @@ theorem FilteredColimitExtension.exactFunctor {X Y : Scheme.{u}}
   exact ⟨E.preservesFiniteLimits, E.preservesFiniteColimits⟩
 
 end AlgebraicGeometry.CoherentModuleFunctors
+end Stacks

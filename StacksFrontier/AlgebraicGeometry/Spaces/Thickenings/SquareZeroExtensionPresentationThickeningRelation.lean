@@ -32,21 +32,23 @@ Stacks 05ZT: "applying the functor above we obtain an étale equivalence relatio
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable (P : Presentation B S hS X.obj X.property)
 
 /-- The two legs of an étale presentation are jointly monic on the underlying schemes, against
 every scheme. -/
-theorem presentation_legs_jointlyMono {T : Scheme.{u}}
+theorem presentation_legs_jointlyMono {T : AlgebraicGeometry.Scheme.{u}}
     (a b : T ⟶ chartScheme (presentationRelationChart P))
     (ht : a ≫ chartSchemeMap (presentationRelationTargetHom P) =
       b ≫ chartSchemeMap (presentationRelationTargetHom P))
@@ -95,3 +97,4 @@ noncomputable def presentationThickeningEquivalenceRelation :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

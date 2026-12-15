@@ -29,6 +29,7 @@ differential graded category.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe u v w
@@ -143,3 +144,4 @@ theorem comp_homotopic_zero_of_gradedSplitShortExact {x y z y₁ y₃ : A.Obj}
     (A.compCocycle_homotopic_left b hb'₀) (A.compCocycle_homotopic_right b'₀ hb₀)
 
 end DGCategory
+end Stacks

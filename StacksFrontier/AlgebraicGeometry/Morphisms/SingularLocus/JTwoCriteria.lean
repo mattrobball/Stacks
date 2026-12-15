@@ -47,11 +47,13 @@ finite type.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Regularity of a local ring is invariant under ring isomorphism. -/
 private lemma isRegularLocalRing_iff_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B]
@@ -61,54 +63,54 @@ private lemma isRegularLocalRing_iff_of_ringEquiv {A B : Type*} [CommRing A] [Co
 /-- On a spectrum the regular locus is the set of primes with regular localization: the stalk at
 a prime is the localization there. -/
 private lemma regularLocus_Spec (R : Type u) [CommRing R] :
-    regularLocus (Spec (.of R)) =
+    regularLocus (AlgebraicGeometry.Spec (.of R)) =
       {p : PrimeSpectrum R | IsRegularLocalRing (Localization.AtPrime p.asIdeal)} := by
   ext p
   let : p.asIdeal.IsPrime := p.isPrime
-  change IsRegularLocalRing ((Spec (.of R)).presheaf.stalk p) ↔
+  change IsRegularLocalRing ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk p) ↔
     IsRegularLocalRing (Localization.AtPrime p.asIdeal)
-  exact isRegularLocalRing_iff_of_ringEquiv (Spec.stalkIso (.of R) p).commRingCatIsoToRingEquiv
+  exact isRegularLocalRing_iff_of_ringEquiv (AlgebraicGeometry.Spec.stalkIso (.of R) p).commRingCatIsoToRingEquiv
 
 /-- An open immersion identifies stalks, hence pulls the regular locus back to the regular
 locus. -/
-private lemma preimage_regularLocus {S T : Scheme.{u}} (f : S ⟶ T) [IsOpenImmersion f] :
+private lemma preimage_regularLocus {S T : AlgebraicGeometry.Scheme.{u}} (f : S ⟶ T) [AlgebraicGeometry.IsOpenImmersion f] :
     f.base ⁻¹' regularLocus T = regularLocus S := by
   ext x
   change IsRegularLocalRing (T.presheaf.stalk (f x)) ↔ IsRegularLocalRing (S.presheaf.stalk x)
-  have : IsIso (f.stalkMap x) := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 x
+  have : IsIso (f.stalkMap x) := (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 x
   exact isRegularLocalRing_iff_of_ringEquiv (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv
 
 /-- Openness of the regular locus of an affine open is the J-1 condition on its section ring. -/
-private theorem isOpen_regularLocus_affineOpen_iff {X : Scheme.{u}} (U : X.affineOpens) :
-    IsOpen (regularLocus U.val.toScheme) ↔ _root_.IsJ1 Γ(X, U.val) := by
+private theorem isOpen_regularLocus_affineOpen_iff {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens) :
+    IsOpen (regularLocus U.val.toScheme) ↔ IsJ1 Γ(X, U.val) := by
   let e := U.property.isoSpec
   have hsurj : Function.Surjective e.hom.base :=
     (ConcreteCategory.bijective_of_isIso (C := TopCat) _).surjective
   calc
     IsOpen (regularLocus U.val.toScheme) ↔
-        IsOpen (e.hom.base ⁻¹' regularLocus (Spec (.of Γ(X, U.val)))) :=
+        IsOpen (e.hom.base ⁻¹' regularLocus (AlgebraicGeometry.Spec (.of Γ(X, U.val)))) :=
       Iff.of_eq (congrArg IsOpen (preimage_regularLocus e.hom).symm)
-    _ ↔ IsOpen (regularLocus (Spec (.of Γ(X, U.val)))) :=
+    _ ↔ IsOpen (regularLocus (AlgebraicGeometry.Spec (.of Γ(X, U.val)))) :=
       ((TopCat.homeoOfIso (asIso e.hom.base)).isOpenEmbedding.isOpen_iff_preimage_isOpen
         fun y _ => Set.mem_range.mpr (hsurj y)).symm
-    _ ↔ _root_.IsJ1 Γ(X, U.val) := isOpen_regularLocus_spec_iff _
+    _ ↔ IsJ1 Γ(X, U.val) := isOpen_regularLocus_spec_iff _
 
 /-- If an affine open is J-2 as a scheme, its section ring is J-2. -/
-private theorem isJ2_sectionRing_of_isJ2_affineOpen_noetherianOpen {X : Scheme.{u}}
-    (U : X.affineOpens) [IsLocallyNoetherian U.val.toScheme] (hU : IsJ2 U.val.toScheme) :
-    _root_.IsJ2 Γ(X, U.val) := by
+private theorem isJ2_sectionRing_of_isJ2_affineOpen_noetherianOpen {X : AlgebraicGeometry.Scheme.{u}}
+    (U : X.affineOpens) [AlgebraicGeometry.IsLocallyNoetherian U.val.toScheme] (hU : IsJ2 U.val.toScheme) :
+    Stacks.IsJ2 Γ(X, U.val) := by
   intro A _ _ _
   let φ : CommRingCat.of Γ(X, U.val) ⟶ CommRingCat.of A :=
     CommRingCat.ofHom (algebraMap Γ(X, U.val) A)
-  have : LocallyOfFiniteType (Spec.map φ) := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-  have : LocallyOfFiniteType (Spec.map φ ≫ U.property.isoSpec.inv) := locallyOfFiniteType_comp _ _
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ ≫ U.property.isoSpec.inv) := AlgebraicGeometry.locallyOfFiniteType_comp _ _
   exact (isOpen_regularLocus_spec_iff A).mp
-    (hU.isOpen_regularLocus (Spec.map φ ≫ U.property.isoSpec.inv))
+    (hU.isOpen_regularLocus (AlgebraicGeometry.Spec.map φ ≫ U.property.isoSpec.inv))
 
 /-- The preimages of the members of an open covering form an open covering. -/
-private lemma isOpenCover_preimage {X Y : Scheme.{u}} (f : Y ⟶ X) {ι : Type u} {U : ι → X.Opens}
+private lemma isOpenCover_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {ι : Type u} {U : ι → X.Opens}
     (hU : IsOpenCover U) : IsOpenCover fun i => f ⁻¹ᵁ U i := by
   refine Opens.ext (Set.eq_univ_of_forall fun y => ?_)
   obtain ⟨i, hi⟩ := hU.exists_mem (f y)
@@ -116,7 +118,7 @@ private lemma isOpenCover_preimage {X Y : Scheme.{u}} (f : Y ⟶ X) {ι : Type u
 
 /-- Refining every member of an open covering by the affine opens it contains gives an affine
 open covering. -/
-private lemma isOpenCover_affineOpens_le {X : Scheme.{u}} {ι : Type u} {U : ι → X.Opens}
+private lemma isOpenCover_affineOpens_le {X : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {U : ι → X.Opens}
     (hU : IsOpenCover U) :
     IsOpenCover fun j : Σ i, {V : X.affineOpens // (V : X.Opens) ≤ U i} =>
       (j.2.val : X.Opens) := by
@@ -130,9 +132,9 @@ private lemma isOpenCover_affineOpens_le {X : Scheme.{u}} {ι : Type u} {U : ι 
 /-- If the section rings of an affine open covering are J-2, the regular locus of every scheme
 locally of finite type over the base is open. -/
 @[ega "IV 7.8.6" "more general"]
-private theorem isOpen_regularLocus_of_isJ2_affineCover {X Y : Scheme.{u}} {ι : Type u}
+private theorem isOpen_regularLocus_of_isJ2_affineCover {X Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u}
     (U : ι → X.affineOpens) (hU : (⨆ i, (U i : X.Opens)) = ⊤)
-    (hJ2 : ∀ i, _root_.IsJ2 Γ(X, (U i : X.Opens))) (f : Y ⟶ X) [LocallyOfFiniteType f] :
+    (hJ2 : ∀ i, Stacks.IsJ2 Γ(X, (U i : X.Opens))) (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsOpen (regularLocus Y) := by
   have hV := isOpenCover_affineOpens_le (isOpenCover_preimage f (IsOpenCover.mk hU))
   rw [hV.isOpen_iff_coe_preimage]
@@ -141,13 +143,13 @@ private theorem isOpen_regularLocus_of_isJ2_affineCover {X Y : Scheme.{u}} {ι :
     (f.appLE (U j.1).val j.2.val.val j.2.property).hom.toAlgebra
   have : Algebra.FiniteType Γ(X, (U j.1 : X.Opens)) Γ(Y, (j.2.val.val : Y.Opens)) :=
     f.finiteType_appLE (U j.1).property j.2.val.property j.2.property
-  exact preimage_regularLocus (Scheme.Opens.ι j.2.val.val) ▸
+  exact preimage_regularLocus (AlgebraicGeometry.Scheme.Opens.ι j.2.val.val) ▸
     (isOpen_regularLocus_affineOpen_iff j.2.val).2 (hJ2 j.1 Γ(Y, (j.2.val.val : Y.Opens)))
 
 /-- The ring-theoretic J-2 condition transports along a ring isomorphism: an isomorphism is of
 finite type, so the two rings have the same finite type algebras. -/
 private lemma isJ2_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (e : A ≃+* B)
-    (h : _root_.IsJ2 A) : _root_.IsJ2 B := by
+    (h : Stacks.IsJ2 A) : Stacks.IsJ2 B := by
   let : Algebra A B := e.toRingHom.toAlgebra
   have : Algebra.FiniteType A B :=
     Algebra.FiniteType.equiv inferInstance (AlgEquiv.ofCommutes (R := A) e fun _ => rfl)
@@ -161,19 +163,20 @@ private lemma isJ2_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (e : A 
 condition is the ring-theoretic one. -/
 @[stacks 07R4 "the affine case"]
 public theorem isJ2_Spec_iff (R : Type u) [CommRing R] [IsNoetherianRing R] :
-    IsJ2 (Spec (.of R)) ↔ _root_.IsJ2 R := by
+    IsJ2 (AlgebraicGeometry.Spec (.of R)) ↔ Stacks.IsJ2 R := by
   constructor
   · intro h
-    have h3 : ∀ U : (Spec (.of R)).affineOpens, _root_.IsJ2 Γ(Spec (.of R), (U : _)) :=
-      ((isJ2_tfae (Spec (.of R))).out 1 3).mp h
-    exact isJ2_of_ringEquiv (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
-      (h3 ⟨⊤, isAffineOpen_top _⟩)
+    have h3 : ∀ U : (AlgebraicGeometry.Spec (.of R)).affineOpens, Stacks.IsJ2 Γ(AlgebraicGeometry.Spec (.of R), (U : _)) :=
+      ((isJ2_tfae (AlgebraicGeometry.Spec (.of R))).out 1 3).mp h
+    exact isJ2_of_ringEquiv (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
+      (h3 ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
   · intro h
-    have h4 : ∃ (I : Type u) (U : I → (Spec (.of R)).affineOpens),
-        (⨆ i, (U i : (Spec (.of R)).Opens)) = ⊤ ∧
-          ∀ i, _root_.IsJ2 Γ(Spec (.of R), (U i : _)) :=
-      ⟨PUnit.{u + 1}, fun _ => ⟨⊤, isAffineOpen_top _⟩, by simp,
-        fun _ => isJ2_of_ringEquiv (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv h⟩
-    exact ((isJ2_tfae (Spec (.of R))).out 4 1).mp h4
+    have h4 : ∃ (I : Type u) (U : I → (AlgebraicGeometry.Spec (.of R)).affineOpens),
+        (⨆ i, (U i : (AlgebraicGeometry.Spec (.of R)).Opens)) = ⊤ ∧
+          ∀ i, Stacks.IsJ2 Γ(AlgebraicGeometry.Spec (.of R), (U i : _)) :=
+      ⟨PUnit.{u + 1}, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp,
+        fun _ => isJ2_of_ringEquiv (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv h⟩
+    exact ((isJ2_tfae (AlgebraicGeometry.Spec (.of R))).out 4 1).mp h4
 
 end AlgebraicGeometry.Scheme
+end Stacks

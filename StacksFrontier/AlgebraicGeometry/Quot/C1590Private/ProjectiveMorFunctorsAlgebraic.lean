@@ -50,13 +50,15 @@ of that atlas, hence of bounded size (`AlgebraicGeometry.Scheme.size_le_of_mono`
 * [Stacks Project, Tag 01WE](https://stacks.math.columbia.edu/tag/01WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -88,8 +90,8 @@ theorem exists_isClosedImmersion_graphAmbient_comp_eq
     {U Z₁ Z₂ P : BigFppfOver B integerBase hZ} (q₁ : Z₁ ⟶ U) (q₂ : Z₂ ⟶ U) (s : P ⟶ U)
     (hZ₁ : IsAlgebraicSpace B integerBase hZ (yoneda.obj Z₁))
     (hZ₂ : IsAlgebraicSpace B integerBase hZ (yoneda.obj Z₂))
-    (hU : IsAlgebraicSpace B integerBase hZ (yoneda.obj U)) (i : pullback q₁ q₂ ⟶ P)
-    (hi : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map i))
+    (hU : IsAlgebraicSpace B integerBase hZ (yoneda.obj U)) (i : Limits.pullback q₁ q₂ ⟶ P)
+    (hi : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map i))
     (his : i ≫ s = pullback.snd q₁ q₂ ≫ q₂) :
     ∃ π : Space.graphAmbient B integerBase hZ (yoneda.map q₁) (yoneda.map q₂) hZ₁ hZ₂ hU ⟶
         schemeSpace P,
@@ -121,7 +123,7 @@ theorem projectiveMorFunctorsBounded_of_projectiveSpaceHilbertModelsBounded
   intro U Z₁ Z₂ q₁ q₂ hU hUμ hq₁ hq₂ hflat hprop hfp hprop₂ hfp₂
   -- the closed embedding of `Z₁ ×_U Z₂` into `ℙᴺ_U` over `U`
   obtain ⟨N, i, hi, hif⟩ := isProjectiveMorphism_toScheme_map_pullback_snd_comp q₁ q₂ hq₁ hq₂
-  let i' : pullback q₁ q₂ ⟶ ProjectiveQuot.projectiveSite B N U := CurveFamily.homOfScheme i
+  let i' : Limits.pullback q₁ q₂ ⟶ ProjectiveQuot.projectiveSite B N U := CurveFamily.homOfScheme i
   have hi' : i' ≫ ProjectiveQuot.projectiveSiteStructure B N U = pullback.snd q₁ q₂ ≫ q₂ :=
     (BigFppfOver.toScheme B integerBase hZ).map_injective (by rwa [Functor.map_comp])
   -- read on the algebraic spaces of the graph construction
@@ -153,7 +155,7 @@ theorem projectiveMorFunctorsBounded_of_projectiveSpaceHilbertModelsBounded
   refine ⟨hr.1.pullback a, hr.1.fst a,
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hpb ha₁,
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hpb ha₂, ?_⟩
-  have himm : IsImmersion ((BigFppfOver.toScheme B integerBase hZ).map (hr.1.snd a)) :=
+  have himm : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B integerBase hZ).map (hr.1.snd a)) :=
     hr.2 a _ _ hpb.flip
   refine (Scheme.size_le_of_mono ((BigFppfOver.toScheme B integerBase hZ).map (hr.1.snd a))).trans
     ((max_le ?_ ?_).trans (le_ciSup Cardinal.bddAbove_of_small N))
@@ -164,3 +166,4 @@ theorem projectiveMorFunctorsBounded_of_projectiveSpaceHilbertModelsBounded
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

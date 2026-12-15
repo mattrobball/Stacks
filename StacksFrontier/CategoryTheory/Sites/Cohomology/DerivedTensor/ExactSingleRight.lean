@@ -27,7 +27,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.DerivedTensor.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -58,15 +58,15 @@ functor `F`, then `K ⊗^𝐋 L[0] ≅ F(K)`, with `F` extended to the derived c
 def singleRightIsoOfExact (K : DerivedModules X.O) :
     (T.tensor.obj K).obj ((DerivedCategory.singleFunctor (Modules X.O) 0).obj L) ≅
       F.mapDerivedCategory.obj K :=
-  ((T.tensor.mapIso (RingedSite.kFlatModelIso X K)).app _).symm ≪≫
-    T.comparisonRight (RingedSite.kFlatModel X K) _ (kFlat_single_of_tensor_eq X L F hF) ≪≫
+  ((T.tensor.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X K)).app _).symm ≪≫
+    T.comparisonRight (AlgebraicGeometry.RingedSite.kFlatModel X K) _ (kFlat_single_of_tensor_eq X L F hF) ≪≫
     DerivedCategory.Q.mapIso
       (CochainComplex.KFlatBifunctor.totalSingleIso
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)
-        (RingedSite.kFlatModel X K) L ≪≫
+        (AlgebraicGeometry.RingedSite.kFlatModel X K) L ≪≫
        eqToIso (by subst hF; rfl)) ≪≫
-    (F.mapDerivedCategoryFactors.app (RingedSite.kFlatModel X K)).symm ≪≫
-    F.mapDerivedCategory.mapIso (RingedSite.kFlatModelIso X K)
+    (F.mapDerivedCategoryFactors.app (AlgebraicGeometry.RingedSite.kFlatModel X K)).symm ≪≫
+    F.mapDerivedCategory.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X K)
 
 end DerivedTensorProduct
 

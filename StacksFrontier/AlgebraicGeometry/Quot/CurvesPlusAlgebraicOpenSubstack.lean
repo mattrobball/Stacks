@@ -37,13 +37,15 @@ over the site to `AlgebraicGeometry.curvesFiberedCategory`
 * [Stacks Project, Tag 05UM](https://stacks.math.columbia.edu/tag/05UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -107,8 +109,8 @@ theorem exists_openSubstack_curvesPlus
                 CurveFamily.nonSmoothLocus B hZ X →
               Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom))) ∧
       (∀ (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-        (e : (BigFppfOver.toScheme B integerBase hZ).obj W ≅ Spec (.of k))
-        (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+        (e : (BigFppfOver.toScheme B integerBase hZ).obj W ≅ AlgebraicGeometry.Spec (.of k))
+        (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
         (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
         (y : BasedCategory.ofFunctor (Over.map W.hom) ⥤ᵇ
           (curvesShrinkHomsAlgebraicStack B hZ hCurvesAlgebraic).val.val),
@@ -163,3 +165,4 @@ theorem exists_openSubstack_curvesPlus
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -330,7 +330,7 @@ variable {J : Type u} [Category.{u} J] {A B : J ⥤ Scheme.{u}}
 
 /-- The scheme-theoretic fibre of the stage `j` at the image of `s`. -/
 private abbrev fiberObj (φ : A ⟶ B) (cB : Cone B) (s : cB.pt) (j : J) : Scheme.{u} :=
-  pullback (φ.app j) ((B.obj j).fromSpecResidueField (cB.π.app j s))
+  Limits.pullback (φ.app j) ((B.obj j).fromSpecResidueField (cB.π.app j s))
 
 variable (φ : A ⟶ B) (cB : Cone B) (s : cB.pt)
 
@@ -444,7 +444,7 @@ private lemma resApexHom_comp (j : J) :
 variable (cA : Cone A) (p : cA.pt ⟶ cB.pt)
 
 /-- The scheme-theoretic fibre of the morphism `p` into the apex of the cone. -/
-private abbrev limFiberObj : Scheme.{u} := pullback p (resApexHom cB s)
+private abbrev limFiberObj : Scheme.{u} := Limits.pullback p (resApexHom cB s)
 
 /-- The inclusion of the fibre of `p`. -/
 private abbrev limIncl : limFiberObj cB s cA p ⟶ cA.pt := pullback.fst _ _

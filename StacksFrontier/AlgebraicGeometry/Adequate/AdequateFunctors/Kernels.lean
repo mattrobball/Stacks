@@ -29,7 +29,8 @@ Thus the statement retains its canonical inclusion and universal property.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 universe u v w s
 
 namespace AdequateFunctor
@@ -268,3 +269,4 @@ end ProofImplementation
 
 
 end AdequateFunctor
+end Stacks

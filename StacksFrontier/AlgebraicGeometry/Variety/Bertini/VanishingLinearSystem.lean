@@ -209,7 +209,7 @@ rather than a consequence, as the note above records.
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite MonoidalCategory
 open TopologicalSpace
 open Stacks.Ample Stacks.AmpleEventualGeneration
-open AlgebraicGeometry.SheafOfModules.Submodule
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule
 open Stacks.AlgebraicGeometry.IdealPowerColimit Stacks.StalkwiseGeneration
 open scoped Stacks.ModuleStalk Stacks.FinGenFromCover
 
@@ -239,9 +239,9 @@ def restrictionMap (I : X.IdealSheafData) (F : X.Modules) :
     Stacks.Bertini.globalSections k f F →ₗ[k]
       Stacks.Bertini.globalSections k (I.subschemeι ≫ f)
         ((Scheme.Modules.pullback I.subschemeι).obj F) where
-  toFun s := pullbackGlobalSections I.subschemeι F s
+  toFun s := AlgebraicGeometry.pullbackGlobalSections I.subschemeι F s
   map_add' s t :=
-    map_add (ConcreteCategory.hom (pullbackGlobalSections I.subschemeι F)) s t
+    map_add (ConcreteCategory.hom (AlgebraicGeometry.pullbackGlobalSections I.subschemeι F)) s t
   map_smul' _ s :=
     AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul I.subschemeι F _ s
 
@@ -261,14 +261,14 @@ theorem mem_vanishingSections_iff (I : X.IdealSheafData) (L : X.Modules)
     [IsInvertibleModule X L] (n : ℤ)
     (s : Stacks.Bertini.globalSections k f (tensorPowModule X L n)) :
     s ∈ vanishingSections k f I L n ↔
-      pullbackGlobalSections I.subschemeι (tensorPowModule X L n) s = 0 :=
+      AlgebraicGeometry.pullbackGlobalSections I.subschemeι (tensorPowModule X L n) s = 0 :=
   Iff.rfl
 
 /-- **The projective space `P(V_n)`**, the target of the canonical morphism the source attaches
 to the linear system `V_n`: it is `Proj (Sym_k V_n)`, a scheme over `Spec k`. -/
 abbrev projectiveSpaceOfVanishingSections (I : X.IdealSheafData) (L : X.Modules)
     [IsInvertibleModule X L] (n : ℤ) : Scheme.{u} :=
-  projectiveSpaceOfModule k (vanishingSections k f I L n)
+  AlgebraicGeometry.projectiveSpaceOfModule k (vanishingSections k f I L n)
 
 /-! ### Generation off the closed subscheme -/
 
@@ -289,7 +289,7 @@ def GeneratesOffSupport (I : X.IdealSheafData) (L : X.Modules) [IsInvertibleModu
 sections of `F` becomes zero after restriction to the closed subscheme cut out by `I`. -/
 theorem pullback_map_ιModules_eq_zero (I : X.IdealSheafData) (F : X.Modules) :
     (Scheme.Modules.pullback I.subschemeι).map
-        (Stacks.Algebraization.idealPowerMultiple I 1 F).ιModules = 0 := by
+        (ιModules (Stacks.Algebraization.idealPowerMultiple I 1 F)) = 0 := by
   have h := Stacks.Algebraization.pullback_map_idealPowerMultiple_ι_eq_zero I 1 F
   rw [pow_one I] at h
   exact h
@@ -297,13 +297,13 @@ theorem pullback_map_ιModules_eq_zero (I : X.IdealSheafData) (F : X.Modules) :
 /-- **A global section of the subsheaf `I F` of `F` vanishes on the closed subscheme cut out by
 `I`.** At `F = ℒ ^⊗ n` this is the inclusion `Γ(X, I ℒ ^⊗ n) ⊆ V_n`. -/
 theorem restrictionMap_app_ιModules_eq_zero (I : X.IdealSheafData) (F : X.Modules)
-    (t : Γ((Stacks.Algebraization.idealPowerMultiple I 1 F).asModules, ⊤)) :
-    pullbackGlobalSections I.subschemeι F
-        ((Stacks.Algebraization.idealPowerMultiple I 1 F).ιModules.app ⊤ t) = 0 := by
+    (t : Γ((AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1 F)), ⊤)) :
+    AlgebraicGeometry.pullbackGlobalSections I.subschemeι F
+        ((ιModules (Stacks.Algebraization.idealPowerMultiple I 1 F)).app ⊤ t) = 0 := by
   have h := ConcreteCategory.congr_hom
     (Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality_app
       I.subschemeι
-      (Stacks.Algebraization.idealPowerMultiple I 1 F).ιModules) t
+      (ιModules (Stacks.Algebraization.idealPowerMultiple I 1 F))) t
   rw [pullback_map_ιModules_eq_zero I F] at h
   simpa using h.symm
 
@@ -315,7 +315,7 @@ subsheaf is all of `F`. -/
 theorem surjStalk_ιModules (I : X.IdealSheafData) (F : X.Modules) {x : X}
     (hx : x ∈ I.support.compl) :
     Stacks.SectionProduct.SurjStalk
-      (Stacks.Algebraization.idealPowerMultiple I 1 F).ιModules x := by
+      (ιModules (Stacks.Algebraization.idealPowerMultiple I 1 F)) x := by
   intro z
   obtain ⟨U, hxU, w, hw⟩ := F.presheaf.exists_germ_eq z
   obtain ⟨-, ⟨V, hVaff, rfl⟩, hxV, hVU⟩ :=
@@ -329,11 +329,11 @@ theorem surjStalk_ιModules (I : X.IdealSheafData) (F : X.Modules) {x : X}
   set wV : Γ(F, V) := F.presheaf.map (homOfLE (hVle.trans inf_le_left)).op w with hwV
   have hmem : wV ∈ (Stacks.Algebraization.idealPowerMultiple I 1 F).obj (op V) := by
     rw [htop]; trivial
-  refine ⟨((Stacks.Algebraization.idealPowerMultiple I 1 F).asModules.presheaf.germ V x hxV).hom
+  refine ⟨((AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1 F)).presheaf.germ V x hxV).hom
     ⟨wV, hmem⟩, ?_⟩
   rw [Stacks.ModuleStalk.mapFun_germ
-    (Stacks.Algebraization.idealPowerMultiple I 1 F).ιModules x V hxV ⟨wV, hmem⟩]
-  have happ : (Stacks.Algebraization.idealPowerMultiple I 1 F).ιModules.app V ⟨wV, hmem⟩ = wV :=
+    (ιModules (Stacks.Algebraization.idealPowerMultiple I 1 F)) x V hxV ⟨wV, hmem⟩]
+  have happ : (ιModules (Stacks.Algebraization.idealPowerMultiple I 1 F)).app V ⟨wV, hmem⟩ = wV :=
     rfl
   rw [happ, hwV, TopCat.Presheaf.germ_res_apply]
   exact hw
@@ -346,17 +346,17 @@ on the closed subscheme cut out by `I` generate `ℒ ^⊗ n` off that subscheme.
 theorem generatesOffSupport_of_isFinGen (I : X.IdealSheafData) (L : X.Modules)
     [IsInvertibleModule X L] (n : ℤ)
     (hgen : IsFinGen
-      (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)).asModules) :
+      (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)))) :
     GeneratesOffSupport k f I L n := by
   obtain ⟨J, t, hJ, hspan⟩ :=
     Stacks.AmpleLocalGeneration.isFinGenOn_of_isFinGen hgen ⊤
   intro x hx
   have hmem : ∀ j : J,
-      (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)).ιModules.app ⊤
+      (ιModules (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n))).app ⊤
         (t j) ∈ vanishingSections k f I L n := fun j =>
     restrictionMap_app_ιModules_eq_zero I (tensorPowModule X L n) (t j)
   have hbig := Stacks.SectionTensorFormula.span_transport
-    (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)).ιModules
+    (ιModules (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)))
     (surjStalk_ιModules I (tensorPowModule X L n) hx) ⊤ (Opens.mem_top x) t
     (hspan x (Opens.mem_top x))
   refine le_antisymm le_top ?_
@@ -375,13 +375,13 @@ theorem exists_isFinGen_idealPowerMultiple_tensorPowModule [IsLocallyNoetherian 
     (I : X.IdealSheafData) (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
       IsFinGen
-        (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)).asModules := by
+        (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n))) := by
   have : (structureModule X).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
   have hqc : (idealPow I 1).IsQuasicoherent := inferInstance
   have hft : SheafOfModules.IsFiniteType.{u, u, u} (idealPow I 1) :=
     Stacks.AlgebraicGeometry.FiniteTypeBridge.isFiniteType_idealPow I 1
-      fun V => Scheme.IdealSheafData.isFiniteType_of_isLocallyNoetherian I V
+      fun V => AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_of_isLocallyNoetherian I V
   obtain ⟨n₀, hn₀⟩ :=
     Stacks.AmpleLocalGeneration.isEventuallyGloballyGenerated_of_isAmple L hL
       (idealPow I 1) hqc hft
@@ -445,7 +445,7 @@ def homOfCover (V : Fin (N + 1) → Y.Opens) (hV : IsOpenCover V)
     (hw : ∀ i j k, resOfLE (inf_le_left : V i ⊓ V j ≤ V i) (t i k) =
       (w i j : Γ((V i ⊓ V j : Y.Opens).toScheme, ⊤)) *
         resOfLE (inf_le_right : V i ⊓ V j ≤ V j) (t j k)) :
-    Y ⟶ projectiveSpaceAtUniverse.{u} N :=
+    Y ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N :=
   (Y.openCoverOfIsOpenCover V hV).glueMorphisms
     (fun i => toProjectiveSpaceAtUniverse (t i) (ht i)) <| by
       have key : ∀ i j, Y.homOfLE (inf_le_left : V i ⊓ V j ≤ V i) ≫
@@ -752,7 +752,7 @@ glued over the charts of `X ∖ Z` on which one basis section does not vanish. -
 def toProjectiveSpaceAtUniverseOffSupport
     (b : Module.Basis (Fin (N + 1)) k (vanishingSections k f I L m))
     (h : GeneratesOffSupport k f I L m) :
-    (openComplement I).toScheme ⟶ projectiveSpaceAtUniverse.{u} N :=
+    (openComplement I).toScheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N :=
   homOfCover (chartOpen (basisSection k f b) (openComplement I))
     (isOpenCover_chartOpen _ _ fun _ hx => exists_mem_nvCover_basisSection k f b h hx)
     (chartSection (basisSection k f b) (openComplement I))
@@ -767,7 +767,7 @@ theorem ι_toProjectiveSpaceAtUniverseOffSupport
     (h : GeneratesOffSupport k f I L m) (i : Fin (N + 1)) :
     (chartOpen (basisSection k f b) (openComplement I) i).ι ≫
         toProjectiveSpaceAtUniverseOffSupport k f b h =
-      toProjectiveSpaceAtUniverse
+      SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse
         (chartSection (basisSection k f b) (openComplement I) i)
         (span_range_chartSection (basisSection k f b) (openComplement I) i) :=
   ι_homOfCover _ _ _ _ _ _ i
@@ -776,24 +776,24 @@ theorem ι_toProjectiveSpaceAtUniverseOffSupport
 def toProjectiveSpaceOverOffSupport
     (b : Module.Basis (Fin (N + 1)) k (vanishingSections k f I L m))
     (h : GeneratesOffSupport k f I L m) :
-    (openComplement I).toScheme ⟶ projectiveSpaceOverRing N (.of k) :=
+    (openComplement I).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOverRing N (.of k) :=
   Stacks.AmpleProjectiveImmersion.liftOver ((openComplement I).ι ≫ f)
     (toProjectiveSpaceAtUniverseOffSupport k f b h)
 
 /-- The coordinate isomorphism `ℙᴺ_k ≅ P(V_n)` of [Stacks, Tag 0FCY] attached to a basis of `V_n`,
 read as an isomorphism of schemes. -/
 def coordIso (b : Module.Basis (Fin (N + 1)) k (vanishingSections k f I L m)) :
-    projectiveSpaceOverRing N (.of k) ≅
-      projectiveSpaceOfModule k (vanishingSections k f I L m) :=
-  (CategoryTheory.Over.forget (Spec (.of k))).mapIso (basisProjectiveSpaceOfModuleIso b).symm
+    AlgebraicGeometry.projectiveSpaceOverRing N (.of k) ≅
+      AlgebraicGeometry.projectiveSpaceOfModule k (vanishingSections k f I L m) :=
+  (CategoryTheory.Over.forget (Spec (.of k))).mapIso (AlgebraicGeometry.basisProjectiveSpaceOfModuleIso b).symm
 
 /-- The coordinate isomorphism commutes with the two structure morphisms to `Spec k`. -/
 theorem coordIso_hom_comp_toSpec
     (b : Module.Basis (Fin (N + 1)) k (vanishingSections k f I L m)) :
-    (coordIso k f b).hom ≫ projectiveSpaceOfModuleToSpec k (vanishingSections k f I L m) =
+    (coordIso k f b).hom ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (vanishingSections k f I L m) =
       pullback.fst (terminal.from (Spec (.of k)))
-        (terminal.from (projectiveSpaceAtUniverse.{u} N)) :=
-  CategoryTheory.Over.w (basisProjectiveSpaceOfModuleIso b).inv
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) :=
+  CategoryTheory.Over.w (AlgebraicGeometry.basisProjectiveSpaceOfModuleIso b).inv
 
 /-- **The morphism `X ∖ Z ⟶ P(V_n)` of [Stacks, Tag 0FD5] in a basis of `V_n`**: the morphism to
 `ℙᴺ_k` attached to the basis sections, followed by the coordinate isomorphism `ℙᴺ_k ≅ P(V_n)` of
@@ -811,7 +811,7 @@ to be an immersion. -/
 def toProjectiveSpaceOfVanishingSections
     (b : Module.Basis (Fin (N + 1)) k (vanishingSections k f I L m))
     (h : GeneratesOffSupport k f I L m) :
-    (openComplement I).toScheme ⟶ projectiveSpaceOfModule k (vanishingSections k f I L m) :=
+    (openComplement I).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOfModule k (vanishingSections k f I L m) :=
   toProjectiveSpaceOverOffSupport k f b h ≫ (coordIso k f b).hom
 
 /-- **The morphism to `P(V_n)` is a morphism of schemes over `k`.**
@@ -822,7 +822,7 @@ theorem toProjectiveSpaceOfVanishingSections_comp_toSpec
     (b : Module.Basis (Fin (N + 1)) k (vanishingSections k f I L m))
     (h : GeneratesOffSupport k f I L m) :
     toProjectiveSpaceOfVanishingSections k f b h ≫
-        projectiveSpaceOfModuleToSpec k (vanishingSections k f I L m) =
+        AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (vanishingSections k f I L m) =
       (openComplement I).ι ≫ f := by
   rw [toProjectiveSpaceOfVanishingSections, Category.assoc, coordIso_hom_comp_toSpec]
   exact Stacks.AmpleProjectiveImmersion.liftOver_fst _ _
@@ -857,8 +857,8 @@ theorem exists_bound_hom_projectiveSpaceOfVanishingSections [IsProper f]
     ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n → ∀ (N : ℕ),
       Module.Basis (Fin (N + 1)) k (vanishingSections k f I L n) →
       ∃ p : (openComplement I).toScheme ⟶
-          projectiveSpaceOfModule k (vanishingSections k f I L n),
-        p ≫ projectiveSpaceOfModuleToSpec k (vanishingSections k f I L n) =
+          AlgebraicGeometry.projectiveSpaceOfModule k (vanishingSections k f I L n),
+        p ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (vanishingSections k f I L n) =
           (openComplement I).ι ≫ f := by
   obtain ⟨n₀, hn₀⟩ := exists_bound_generatesOffSupport k f I L hL
   exact ⟨n₀, fun n hn N b => ⟨toProjectiveSpaceOfVanishingSections k f b (hn₀ n hn),

@@ -136,7 +136,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -200,7 +200,7 @@ universally quantified over everything that theorem takes. Over an affine base i
 `Stacks.Algebraization.exists_isKernelCokernelAnnihilatedByPower_properDirectImage_of_isAffine`. -/
 public def IsProperDirectImageComparison
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A] : Prop :=
-  ∀ {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X]
+  ∀ {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X]
     (f : X ⟶ Spec (.of A)) (π : X' ⟶ X) [IsProper π] [IsProper f]
     (𝒦 : X.IdealSheafData)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
@@ -257,12 +257,12 @@ public theorem exists_isKernelCokernelAnnihilatedByPower_vanishingIdealCompl
           (Scheme.IdealSheafData.vanishingIdeal
             (⟨(U : Set Y)ᶜ, U.isOpen.isClosed_compl⟩ : Closeds Y)) α := by
   -- properness over the Noetherian base makes the source Noetherian
-  have hNoeth : ∀ {Z : Scheme.{u}} (h : Z ⟶ Spec (.of A)) [IsProper h], IsNoetherian Z := by
+  have hNoeth : ∀ {Z : Scheme.{u}} (h : Z ⟶ Spec (.of A)) [IsProper h], AlgebraicGeometry.IsNoetherian Z := by
     intro Z h _
     let _ := LocallyOfFiniteType.isLocallyNoetherian h
     let _ := QuasiCompact.compactSpace_of_compactSpace h
     exact { }
-  have _ : IsProper (π ≫ g) := isProper_of_isProjectiveMorphism (π ≫ g) hproj
+  have _ : IsProper (π ≫ g) := AlgebraicGeometry.isProper_of_isProjectiveMorphism (π ≫ g) hproj
   have _ := hNoeth g
   have _ := hNoeth (π ≫ g)
   -- the complement of the support of the vanishing ideal of `Y ∖ U` is `U`

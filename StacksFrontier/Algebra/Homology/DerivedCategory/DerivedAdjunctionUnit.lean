@@ -20,9 +20,11 @@ invertible.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -36,14 +38,14 @@ omit [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A] [EnoughI
 /-- **The unit of the degreewise adjunction on bounded below homotopy categories** is the
 degreewise image of the unit of `adj`, read through the comparison for the composite `L ⋙ R`. -/
 theorem mapHomotopyCategoryPlus_unit_app_comp (K : HomotopyCategory.Plus A) :
-    adj.mapHomotopyCategoryPlus.unit.app K ≫
+    (mapHomotopyCategoryPlus adj).unit.app K ≫
         (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (L ⋙ R))).hom.app K =
       (Stacks.Cohomology.BaseChange.mapPlus adj.unit).app K := by
   rw [Stacks.Cohomology.BaseChange.mapHomotopyCategoryPlusCompIso_refl_comp_hom]
   ext
-  change (HomotopyCategory.Plus.ι A).map (adj.mapHomotopyCategoryPlus.unit.app K) = _
+  change (HomotopyCategory.Plus.ι A).map ((mapHomotopyCategoryPlus adj).unit.app K) = _
   rw [Stacks.Cohomology.BaseChange.mapPlus_app_hom]
-  refine (map_restrictFullyFaithful_unit_app (adj.mapHomotopyCategory (ComplexShape.up ℤ))
+  refine (Adjunction.map_restrictFullyFaithful_unit_app ((mapHomotopyCategory adj (ComplexShape.up ℤ)))
     (HomotopyCategory.Plus.fullyFaithfulι A) (HomotopyCategory.Plus.fullyFaithfulι B)
     (L := L.mapHomotopyCategoryPlus) (R := R.mapHomotopyCategoryPlus)
     (Iso.refl (HomotopyCategory.Plus.ι A ⋙ L.mapHomotopyCategory (ComplexShape.up ℤ)))
@@ -59,10 +61,10 @@ theorem mapHomotopyCategoryPlus_unit_app_comp (K : HomotopyCategory.Plus A) :
 /-- **The unit of the derived adjunction** `RL ⊣ RR` is the inverse of the comparison
 `RL ⋙ RR ≅ R(L ⋙ R) ≅ 𝟭` induced by the inverse of the (invertible) underived unit. -/
 theorem rightDerivedFunctorPlus_unit_eq :
-    adj.rightDerivedFunctorPlus.unit =
+    (rightDerivedFunctorPlus adj).unit =
       (Functor.rightDerivedFunctorPlusCompIsoOfExact L R (L ⋙ R) (Iso.refl _) ≪≫
         Functor.rightDerivedFunctorPlusIdIsoOf (L ⋙ R) (asIso adj.unit).symm).inv := by
-  let := L.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+  let := (Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology L)
   have hαR : (L.rightDerivedFunctorPlus ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (asIso L.rightDerivedFunctorPlusUnith).inv R.rightDerivedFunctorPlus)
@@ -70,13 +72,13 @@ theorem rightDerivedFunctorPlus_unit_eq :
     Functor.isLeftDerivedFunctor_of_inverts _ _
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (asIso L.rightDerivedFunctorPlusUnith).symm _)
-  have hη : adj.rightDerivedFunctorPlus.unit =
-      adj.mapHomotopyCategoryPlus.derivedη (HomotopyCategory.Plus.quasiIso A)
+  have hη : (rightDerivedFunctorPlus adj).unit =
+      (mapHomotopyCategoryPlus adj).derivedη (HomotopyCategory.Plus.quasiIso A)
         (asIso L.rightDerivedFunctorPlusUnith).inv R.rightDerivedFunctorPlusUnith := rfl
   rw [hη]
   apply Localization.natTrans_ext DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)
   intro K
-  have h1 := adj.mapHomotopyCategoryPlus.derivedη_fac_app (HomotopyCategory.Plus.quasiIso A)
+  have h1 := (mapHomotopyCategoryPlus adj).derivedη_fac_app (HomotopyCategory.Plus.quasiIso A)
     (asIso L.rightDerivedFunctorPlusUnith).inv R.rightDerivedFunctorPlusUnith K
   have h2 := Functor.rightDerivedFunctorPlusCompIsoOfExact_fac L R (L ⋙ R) (Iso.refl _) K
   have h3 := mapHomotopyCategoryPlus_unit_app_comp adj K
@@ -94,3 +96,4 @@ theorem rightDerivedFunctorPlus_unit_eq :
     ← reassoc_of% h1, reassoc_of% hId]
 
 end CategoryTheory.Adjunction
+end Stacks

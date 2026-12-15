@@ -33,15 +33,17 @@ site; and its scheme-theoretic closure is the closed subspace cut out by the ker
 * `AlgebraicGeometry.Space.subspacePointSet_closedSubspaceOfIdeal`: the points of `Z_K`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The points of the algebraic space represented by `Q` in the range of a morphism of the site
 are those over the range of the underlying morphism of schemes. -/
@@ -61,7 +63,7 @@ theorem openSubspaceOfPoints_preimage_pointsToScheme (Q : BigFppfOver B S hS)
       rw [toScheme_map_openSubHom B S hS]
       exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion O.ι)))
   have hr : Set.range ((BigFppfOver.toScheme B S hS).map (openSubHom Q O)) = (O : Set _) := by
-    rw [← Scheme.Opens.range_ι O]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι O]
     exact congrArg (fun k : (BigFppfOver.toScheme B S hS).obj (openSub Q O) ⟶
       (BigFppfOver.toScheme B S hS).obj Q => Set.range k) (toScheme_map_openSubHom B S hS Q O)
   rw [h, range_pointsMap_yoneda_map_eq_preimage, hr]
@@ -86,7 +88,7 @@ theorem openSubspaceOfPoints_preimage_yoneda_map {Q Q' : BigFppfOver B S hS} (m 
   congr 1
   ext w
   simp only [Set.mem_preimage, pointsToScheme_pointsMap, SetLike.mem_coe,
-    Scheme.Hom.mem_preimage]
+    AlgebraicGeometry.Scheme.Hom.mem_preimage]
 
 /-- **The scheme-theoretic closure of an open subscheme `O` of `Q`, in the algebraic space
 represented by `Q`, is the closed subspace cut out by the kernel of `𝒪_Q ⟶ ι_*𝒪_O`.** -/
@@ -95,7 +97,7 @@ theorem schemeTheoreticImageSubfunctor_yoneda_openSubHom (Q : BigFppfOver B S hS
     schemeTheoreticImageSubfunctor B S hS (yoneda.map (openSubHom Q O)) =
       (closedSubspaceOfIdeal Q O.ι.ker).val := by
   have hO : ((BigFppfOver.toScheme B S hS).map (openSubHom Q O)).ker = O.ι.ker :=
-    congrArg Scheme.Hom.ker (toScheme_map_openSubHom B S hS Q O)
+    congrArg AlgebraicGeometry.Scheme.Hom.ker (toScheme_map_openSubHom B S hS Q O)
   have hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       (closedSubschemeOverι B S hS Q O.ι.ker)) :=
     inferInstanceAs (AlgebraicGeometry.IsClosedImmersion O.ι.ker.subschemeι)
@@ -103,7 +105,7 @@ theorem schemeTheoreticImageSubfunctor_yoneda_openSubHom (Q : BigFppfOver B S hS
   · -- `O` lies in the closed subscheme `V(ker)`
     refine schemeTheoreticImageSubfunctor_le B S hS _ (closedSubspaceOfIdeal Q O.ι.ker).property ?_
     exact (range_yoneda_map_le_iff_ker_le B S hS (closedSubschemeOverι B S hS Q O.ι.ker)
-      (openSubHom Q O) hj).2 (hO ▸ (Scheme.IdealSheafData.ker_subschemeι O.ι.ker).le)
+      (openSubHom Q O) hj).2 (hO ▸ (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι O.ι.ker).le)
   · -- the closure is cut out by a closed immersion through which `O` factors
     obtain ⟨R, j, hjR, heq⟩ := exists_closedImmersion_range B S hS
       (schemeTheoreticImageSubfunctor B S hS (yoneda.map (openSubHom Q O)))
@@ -124,8 +126,8 @@ theorem schemeTheoreticImageSubfunctor_yoneda_openSubHom (Q : BigFppfOver B S hS
     have h1 : ((BigFppfOver.toScheme B S hS).map j).ker ≤
         ((BigFppfOver.toScheme B S hS).map (openSubHom Q O)).ker := by
       rw [← hl, Functor.map_comp]
-      exact Scheme.Hom.le_ker_comp _ _
-    exact (Scheme.IdealSheafData.ker_subschemeι O.ι.ker).symm ▸ hO ▸ h1
+      exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+    exact (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι O.ι.ker).symm ▸ hO ▸ h1
 
 /-- **The points of `Z_K` are the points over the support of `K`.** -/
 theorem subspacePointSet_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
@@ -149,3 +151,4 @@ theorem subspacePointSet_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

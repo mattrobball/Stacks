@@ -90,15 +90,17 @@ composed here, and Tag 01BG at the quasi-coherence of a Zariski pullback.
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -135,7 +137,7 @@ def chartDifferentialsAssociatedCotangentIso (q : Y ⟶ Bb) (a : Z ⟶ Y)
       (chartToSpace B S hS Z A ≫ a) hc ≪≫
     (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A)
       (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A)).property).mapIso
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).mapIso
           (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)))
 
 /-- The Zariski cotangent sheaf of a chart square, pulled back along a morphism of the site, is
@@ -150,3 +152,4 @@ theorem isQuasicoherent_pullbackCotangentSheaf_chartSquare (k : W ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

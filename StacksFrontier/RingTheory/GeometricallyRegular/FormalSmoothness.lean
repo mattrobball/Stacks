@@ -259,7 +259,7 @@ open TensorProduct
 open Stacks.Flatness.NilpotentFibreCriterion
 open AlgebraTensorModule
 
-private theorem flat_of_flat_tensorProduct_of_faithfullyFlat
+private theorem _root_.Stacks.flat_of_flat_tensorProduct_of_faithfullyFlat
     {A C D P : Type*} [CommRing A] [CommRing C] [Algebra A C]
     [AddCommGroup D] [Module A D] [Module C D] [IsScalarTower A C D]
     [AddCommGroup P] [Module A P] [Module C P] [IsScalarTower A C P]
@@ -269,10 +269,10 @@ private theorem flat_of_flat_tensorProduct_of_faithfullyFlat
   intro X Y _ _ _ _ u hu
   rw [← coe_lTensor (A := C),
     ← Module.FaithfullyFlat.lTensor_injective_iff_injective (M := D) (f := lTensor C P u),
-    ← lTensor_baseChange_injective_iff]
+    ← Stacks.TensorProduct.AlgebraTensorModule.lTensor_baseChange_injective_iff]
   exact Module.Flat.lTensor_preserves_injective_linearMap _ hu
 
-private lemma flat_of_comp_of_faithfullyFlat
+private lemma _root_.Stacks.flat_of_comp_of_faithfullyFlat
     {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
     (f : A →+* B) (g : B →+* C)
     (hg : g.FaithfullyFlat) (hgf : (g.comp f).Flat) : f.Flat := by
@@ -284,7 +284,7 @@ private lemma flat_of_comp_of_faithfullyFlat
   have : Module.FaithfullyFlat B C := hg
   exact flat_of_flat_of_faithfullyFlat C
 
-private lemma flat_of_split_surjection
+private lemma _root_.Stacks.flat_of_split_surjection
     {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] [Module.Flat A C]
     (s : B →ₐ[A] C) (p : C →ₐ[A] B)
@@ -292,16 +292,16 @@ private lemma flat_of_split_surjection
   exact Module.Flat.of_retract s.toLinearMap p.toLinearMap
     (by ext x; exact congrArg (fun q : B →ₐ[A] B => q x) h)
 
-private lemma adic_to_top.{u,v,w} {A : Type v} {B : Type w}
+private lemma _root_.Stacks.adic_to_top.{u,v,w} {A : Type v} {B : Type w}
     [CommRing A] [CommRing B] (f : A →+* B) (n : Ideal B)
-    (hf : RingHom.FormallySmoothNAdic.{u} f n) :
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{u} f n) :
     letI : TopologicalSpace A := (⊥ : Ideal A).adicTopology
     letI : IsTopologicalRing A := (⊥ : Ideal A).ringFilterBasis.isTopologicalRing
     letI : IsLinearTopology A A := (⊥ : Ideal A).isLinearTopology
     letI : TopologicalSpace B := n.adicTopology
     letI : IsTopologicalRing B := n.ringFilterBasis.isTopologicalRing
     letI : IsLinearTopology B B := n.isLinearTopology
-    IsFormallySmooth.{u} f := by
+    Stacks.IsFormallySmooth.{u} f := by
   let : TopologicalSpace A := (⊥ : Ideal A).adicTopology
   let : IsTopologicalRing A := (⊥ : Ideal A).ringFilterBasis.isTopologicalRing
   let : IsLinearTopology A A := (⊥ : Ideal A).isLinearTopology
@@ -322,7 +322,7 @@ private lemma adic_to_top.{u,v,w} {A : Type v} {B : Type w}
       (⊥ : Ideal (T ⧸ J)).adicTopology ψ := by
     rw [← hTJ]
     exact hψ
-  obtain ⟨k, hkpos, hkψ⟩ := (RingHom.continuous_adic_iff ψ n ⊥).mp hψ'
+  obtain ⟨k, hkpos, hkψ⟩ := (Stacks.RingHom.continuous_adic_iff ψ n ⊥).mp hψ'
   have hker : n ^ k ≤ RingHom.ker ψ := by
     intro x hx
     simpa only [Ideal.mem_bot, RingHom.mem_ker] using hkψ x hx
@@ -340,7 +340,7 @@ private lemma adic_to_top.{u,v,w} {A : Type v} {B : Type w}
       Ideal.map g (n ^ k) ^ 2 ≤ J ^ 2 := pow_le_pow_left' hmap 2
       _ = ⊥ := hJ
   have hg' : @Continuous B T n.adicTopology (⊥ : Ideal T).adicTopology g := by
-    apply (RingHom.continuous_adic_iff g n ⊥).mpr
+    apply (Stacks.RingHom.continuous_adic_iff g n ⊥).mpr
     refine ⟨k * 2, by omega, ?_⟩
     intro x hx
     exact hmap2 (Ideal.mem_map_of_mem g hx)
@@ -348,10 +348,10 @@ private lemma adic_to_top.{u,v,w} {A : Type v} {B : Type w}
     convert hg' using 1
   exact ⟨g, hg, hφ, hπ⟩
 
-private lemma adic_to_top_of_continuous.{u, v, w}
+private lemma _root_.Stacks.adic_to_top_of_continuous.{u, v, w}
     {A : Type v} {B : Type w} [CommRing A] [CommRing B]
     (f : A →+* B) (m : Ideal A) (n : Ideal B)
-    (hf : RingHom.FormallySmoothNAdic.{u} f n)
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{u} f n)
     (hcont : @Continuous A B m.adicTopology n.adicTopology f) :
     letI : TopologicalSpace A := m.adicTopology
     letI : IsTopologicalRing A := m.ringFilterBasis.isTopologicalRing
@@ -359,7 +359,7 @@ private lemma adic_to_top_of_continuous.{u, v, w}
     letI : TopologicalSpace B := n.adicTopology
     letI : IsTopologicalRing B := n.ringFilterBasis.isTopologicalRing
     letI : IsLinearTopology B B := n.isLinearTopology
-    IsFormallySmooth.{u} f := by
+    Stacks.IsFormallySmooth.{u} f := by
   let : TopologicalSpace A := m.adicTopology
   let : IsTopologicalRing A := m.ringFilterBasis.isTopologicalRing
   let : IsLinearTopology A A := m.isLinearTopology
@@ -372,10 +372,10 @@ private lemma adic_to_top_of_continuous.{u, v, w}
   let : IsTopologicalRing A := (⊥ : Ideal A).ringFilterBasis.isTopologicalRing
   let : IsLinearTopology A A := (⊥ : Ideal A).isLinearTopology
   have : DiscreteTopology A := is_bot_adic_iff.mp rfl
-  have hs := (adic_to_top f n hf).2
+  have hs := (Stacks.adic_to_top f n hf).2
   exact hs T J hJ fA continuous_of_discreteTopology ψ hψ hcomm
 
-private lemma isPrecomplete_of_surjective
+private lemma _root_.Stacks.isPrecomplete_of_surjective
     {R M N : Type*} [CommRing R] (I : Ideal R)
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [IsPrecomplete I M] (f : M →ₗ[R] N) (hf : Function.Surjective f) :
@@ -386,7 +386,7 @@ private lemma isPrecomplete_of_surjective
   obtain ⟨m, rfl⟩ := AdicCompletion.of_surjective (I := I) (M := M) x
   exact ⟨f m, (AdicCompletion.map_of I f m).symm⟩
 
-private lemma isAdicComplete_of_surjective
+private lemma _root_.Stacks.isAdicComplete_of_surjective
     {R S : Type*} [CommRing R] [IsLocalRing R]
     [IsPrecomplete (maximalIdeal R) R]
     [CommRing S] [IsLocalRing S] [IsNoetherianRing S]
@@ -397,25 +397,25 @@ private lemma isAdicComplete_of_surjective
     rw [← map_maximalIdeal_of_surjective f hf]
     change IsPrecomplete ((maximalIdeal R).map (algebraMap R S)) S
     rw [IsPrecomplete.map_algebraMap_iff]
-    exact isPrecomplete_of_surjective (maximalIdeal R) (Algebra.linearMap R S) hf
+    exact Stacks.isPrecomplete_of_surjective (maximalIdeal R) (Algebra.linearMap R S) hf
   exact ⟨⟩
 
-private lemma continuous_of_isLocalHom
+private lemma _root_.Stacks.continuous_of_isLocalHom
     {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
     (f : R →+* S) [IsLocalHom f] :
     @Continuous R S (maximalIdeal R).adicTopology (maximalIdeal S).adicTopology f := by
-  apply (RingHom.continuous_adic_iff _ _ _).mpr
+  apply (Stacks.RingHom.continuous_adic_iff _ _ _).mpr
   refine ⟨1, le_rfl, ?_⟩
   simpa only [pow_one] using (show ∀ x ∈ maximalIdeal R, f x ∈ maximalIdeal S from
     fun x hx => map_maximalIdeal_le f (Ideal.mem_map_of_mem f hx))
 
-private lemma exists_section_of_surjective_of_formallySmooth.{u, v, w}
+private lemma _root_.Stacks.exists_section_of_surjective_of_formallySmooth.{u, v, w}
     {A : Type v} {B : Type w} {C : Type u} [CommRing A] [CommRing B] [IsLocalRing B]
     [IsNoetherianRing B] [CommRing C] [IsLocalRing C]
     [IsAdicComplete (maximalIdeal C) C]
     (f : A →+* B) (g : A →+* C) (p : C →+* B)
     (hp : Function.Surjective p) (hcomm : p.comp g = f)
-    (hf : RingHom.FormallySmoothNAdic.{u} f (maximalIdeal B)) :
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{u} f (maximalIdeal B)) :
     ∃ s : B →+* C, s.comp f = g ∧ p.comp s = RingHom.id B := by
   let : TopologicalSpace A := (⊥ : Ideal A).adicTopology
   let : IsTopologicalRing A := (⊥ : Ideal A).ringFilterBasis.isTopologicalRing
@@ -430,7 +430,7 @@ private lemma exists_section_of_surjective_of_formallySmooth.{u, v, w}
   have : T2Space B := (IsAdic.isHausdorff_iff (I := maximalIdeal B) rfl).mp inferInstance
   let J := RingHom.ker p
   let e : C ⧸ J ≃+* B := RingHom.quotientKerEquivOfSurjective hp
-  have hpcont : Continuous p := continuous_of_isLocalHom p
+  have hpcont : Continuous p := Stacks.continuous_of_isLocalHom p
   have hJ : IsClosed (J : Set C) := isClosed_singleton.preimage hpcont
   have hJne : J ≠ ⊤ := RingHom.ker_ne_top p
   have : Nontrivial (C ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJne
@@ -439,15 +439,15 @@ private lemma exists_section_of_surjective_of_formallySmooth.{u, v, w}
   have htop : (inferInstance : TopologicalSpace (C ⧸ J)) =
       (maximalIdeal (C ⧸ J)).adicTopology := by
     rw [← map_maximalIdeal_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective]
-    exact isAdic_map_quotient_mk (maximalIdeal C) J rfl
+    exact Stacks.isAdic_map_quotient_mk (maximalIdeal C) J rfl
   have : IsLocalHom e.symm.toRingHom := isLocalHom_toRingHom e.symm
   have hecont : Continuous e.symm := by
     exact (congrArg (fun t => @Continuous B (C ⧸ J)
       (maximalIdeal B).adicTopology t e.symm) htop).mpr
-        (continuous_of_isLocalHom e.symm.toRingHom)
+        (Stacks.continuous_of_isLocalHom e.symm.toRingHom)
   obtain ⟨s, _, hsg, hs⟩ :=
-    exists_continuous_lift_of_isFormallySmooth_of_isAdic
-      f (maximalIdeal B) rfl (adic_to_top f (maximalIdeal B) hf)
+    Stacks.exists_continuous_lift_of_isFormallySmooth_of_isAdic
+      f (maximalIdeal B) rfl (Stacks.adic_to_top f (maximalIdeal B) hf)
       (maximalIdeal C) rfl J hJ 1 le_rfl
       (by simpa using le_maximalIdeal hJne)
       g continuous_of_discreteTopology e.symm.toRingHom hecont (by
@@ -462,24 +462,24 @@ private lemma exists_section_of_surjective_of_formallySmooth.{u, v, w}
   rw [RingHom.quotientKerEquivOfSurjective_apply_mk] at h
   exact h.trans (e.apply_symm_apply b)
 
-lemma flat_of_surjective_of_formallySmooth.{u, v, w}
+lemma _root_.Stacks.flat_of_surjective_of_formallySmooth.{u, v, w}
     {A : Type v} {B : Type w} {C : Type u}
     [CommRing A] [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
     [CommRing C] [IsLocalRing C] [IsAdicComplete (maximalIdeal C) C]
     [Algebra A B] [Algebra A C] [Module.Flat A C]
     (p : C →ₐ[A] B) (hp : Function.Surjective p)
-    (hf : RingHom.FormallySmoothNAdic.{u} (algebraMap A B) (maximalIdeal B)) :
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{u} (algebraMap A B) (maximalIdeal B)) :
     Module.Flat A B := by
-  obtain ⟨s, hsg, hs⟩ := exists_section_of_surjective_of_formallySmooth
+  obtain ⟨s, hsg, hs⟩ := Stacks.exists_section_of_surjective_of_formallySmooth
     (algebraMap A B) (algebraMap A C) p.toRingHom hp
     (by ext a; exact p.commutes a) hf
   let s' : B →ₐ[A] C := { s with
     commutes' := fun a => congrArg (fun q : A →+* C => q a) hsg }
-  apply flat_of_split_surjection s' p
+  apply Stacks.flat_of_split_surjection s' p
   ext b
   exact congrArg (fun q : B →+* B => q b) hs
 
-private theorem formallySmoothNAdic_of_isFormallySmooth.{u, v, w}
+private theorem _root_.Stacks.formallySmoothNAdic_of_isFormallySmooth.{u, v, w}
     {A : Type v} {B : Type w} [CommRing A] [CommRing B]
     (f : A →+* B) (m : Ideal A) (n : Ideal B) :
     letI : TopologicalSpace A := m.adicTopology
@@ -488,7 +488,7 @@ private theorem formallySmoothNAdic_of_isFormallySmooth.{u, v, w}
     letI : TopologicalSpace B := n.adicTopology
     letI : IsTopologicalRing B := n.ringFilterBasis.isTopologicalRing
     letI : IsLinearTopology B B := n.isLinearTopology
-    IsFormallySmooth.{u} f → RingHom.FormallySmoothNAdic.{u} f n := by
+    Stacks.IsFormallySmooth.{u} f → Stacks.RingHom.FormallySmoothNAdic.{u} f n := by
   let : TopologicalSpace A := m.adicTopology
   let : IsTopologicalRing A := m.ringFilterBasis.isTopologicalRing
   let : IsLinearTopology A A := m.isLinearTopology
@@ -505,14 +505,14 @@ private theorem formallySmoothNAdic_of_isFormallySmooth.{u, v, w}
       (⊥ : Ideal (T ⧸ J)).adicTopology := is_bot_adic_iff.mpr inferInstance
   have hψ : Continuous ψ := by
     apply (congrArg (fun t => @Continuous B (T ⧸ J) n.adicTopology t ψ) hTJ).mpr
-    apply (RingHom.continuous_adic_iff ψ n ⊥).mpr
+    apply (Stacks.RingHom.continuous_adic_iff ψ n ⊥).mpr
     obtain ⟨k, hk, hker⟩ := hk
     exact ⟨k, hk, fun x hx => hker hx⟩
   have hcomp : @Continuous A (T ⧸ J) m.adicTopology
       (⊥ : Ideal (T ⧸ J)).adicTopology (ψ.comp f) := by
     rw [← hTJ]
     exact hψ.comp hf.1
-  obtain ⟨k, hk, hbound⟩ := (RingHom.continuous_adic_iff (ψ.comp f) m ⊥).mp hcomp
+  obtain ⟨k, hk, hbound⟩ := (Stacks.RingHom.continuous_adic_iff (ψ.comp f) m ⊥).mp hcomp
   have hmap : Ideal.map fA (m ^ k) ≤ J := by
     rw [Ideal.map_le_iff_le_comap]
     intro x hx
@@ -526,21 +526,21 @@ private theorem formallySmoothNAdic_of_isFormallySmooth.{u, v, w}
       Ideal.map fA (m ^ k) ^ 2 ≤ J ^ 2 := pow_le_pow_left' hmap 2
       _ = ⊥ := hJ
   have hfA : Continuous fA := by
-    apply (RingHom.continuous_adic_iff fA m ⊥).mpr
+    apply (Stacks.RingHom.continuous_adic_iff fA m ⊥).mpr
     exact ⟨k * 2, by omega, fun x hx => hmap2 (Ideal.mem_map_of_mem fA hx)⟩
   obtain ⟨g, _, hgf, hπ⟩ := hf.2 T J hJ fA hfA ψ hψ hcomm
   exact ⟨g, hπ, hgf⟩
 
-private theorem flat_of_isFormallySmooth_of_isAdicComplete.{v, w}
+private theorem _root_.Stacks.flat_of_isFormallySmooth_of_isAdicComplete.{v, w}
     {A : Type v} {B : Type w}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     [IsAdicComplete (maximalIdeal A) A]
     [IsAdicComplete (maximalIdeal B) B]
     (f : A →+* B) [IsLocalHom f]
-    (hf : RingHom.FormallySmoothNAdic.{max v w} f (maximalIdeal B)) : f.Flat := by
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{max v w} f (maximalIdeal B)) : f.Flat := by
   obtain ⟨R, S, _, _, _, _, _, _, g, qA, qB, hqA, hqB, hg, hqAloc, hqBloc,
-    hcomm, _, hflat⟩ := exists_powerSeries_presentation_of_isLocalHom f
+    hcomm, _, hflat⟩ := Stacks.exists_powerSeries_presentation_of_isLocalHom f
   let : Algebra R S := g.toAlgebra
   have : Module.Flat R S := hflat.1
   let I := RingHom.ker qA
@@ -562,14 +562,14 @@ private theorem flat_of_isFormallySmooth_of_isAdicComplete.{v, w}
   have : IsLocalRing C :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
   have : IsAdicComplete (maximalIdeal C) C :=
-    isAdicComplete_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
+    Stacks.isAdicComplete_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
   let : Algebra (R ⧸ I) C :=
     show Algebra (R ⧸ I) (S ⧸ I.map (algebraMap R S)) from inferInstance
   let e : R ⧸ I ≃+* A := RingHom.quotientKerEquivOfSurjective hqA
   let a : A →+* C := (algebraMap (R ⧸ I) C).comp e.symm.toRingHom
   have ha : a.Flat := by
     apply RingHom.Flat.comp (RingHom.Flat.of_bijective (f := e.symm.toRingHom) e.symm.bijective)
-    exact RingHom.flat_algebraMap_iff.mpr (flat_quotient_map I)
+    exact RingHom.flat_algebraMap_iff.mpr (Stacks.Root.flat_quotient_map I)
   have hpa : p.comp a = f := by
     apply RingHom.ext
     intro x
@@ -585,17 +585,17 @@ private theorem flat_of_isFormallySmooth_of_isAdicComplete.{v, w}
   have : Module.Flat A C := ha
   let p' : C →ₐ[A] B := { p with
     commutes' := fun x => congrArg (fun h : A →+* B => h x) hpa }
-  exact flat_of_surjective_of_formallySmooth p' hp hf
+  exact Stacks.flat_of_surjective_of_formallySmooth p' hp hf
 
 /-- **Stacks 07NP.** A formally smooth local homomorphism of Noetherian local rings, for the
 maximal-ideal-adic topologies on source and target, is flat. -/
 @[stacks 07NP, sga "1 III 1.7" "only if, flatness"]
-public theorem flat_of_isFormallySmooth_maximalIdeal_adic.{v, w}
+public theorem _root_.Stacks.flat_of_isFormallySmooth_maximalIdeal_adic.{v, w}
     {A : Type v} {B : Type w}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     (f : A →+* B) [IsLocalHom f]
-    (hf : RingHom.FormallySmoothNAdic.{max v w} f (maximalIdeal B)) :
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{max v w} f (maximalIdeal B)) :
     letI : Algebra A B := f.toAlgebra
     Module.Flat A B := by
   let : Algebra A B := f.toAlgebra
@@ -603,27 +603,27 @@ public theorem flat_of_isFormallySmooth_maximalIdeal_adic.{v, w}
   let : WithIdeal B := ⟨maximalIdeal B⟩
   have hm : (maximalIdeal A).FG := Ideal.fg_of_isNoetherianRing _
   have hn : (maximalIdeal B).FG := Ideal.fg_of_isNoetherianRing _
-  have hcont := continuous_of_isLocalHom f
+  have hcont := Stacks.continuous_of_isLocalHom f
   let fhat : Completion A →+* Completion B := Completion.mapRingHom f hcont
-  have hiff := isFormallySmooth_iff_adicCompletion.{max v w}
+  have hiff := Stacks.isFormallySmooth_iff_adicCompletion.{max v w}
     (maximalIdeal A) (maximalIdeal B) hm hn f hcont
   have hsmooth := hiff.2.mp (hiff.1.mp
-    (adic_to_top_of_continuous f (maximalIdeal A) (maximalIdeal B) hf hcont))
-  have hadic := formallySmoothNAdic_of_isFormallySmooth fhat
+    (Stacks.adic_to_top_of_continuous f (maximalIdeal A) (maximalIdeal B) hf hcont))
+  have hadic := Stacks.formallySmoothNAdic_of_isFormallySmooth fhat
     ((maximalIdeal A).map Completion.coeRingHom)
     ((maximalIdeal B).map Completion.coeRingHom) hsmooth
-  have := isNoetherianRing_uniformCompletion (maximalIdeal A)
-  have := isNoetherianRing_uniformCompletion (maximalIdeal B)
-  have := isLocalRing_uniformCompletion hm
-  have := isLocalRing_uniformCompletion hn
-  have := isAdicComplete_maximalIdeal_uniformCompletion hm
-  have := isAdicComplete_maximalIdeal_uniformCompletion hn
-  have : IsLocalHom fhat := isLocalHom_mapRingHom hm hn f hcont
-  rw [← maximalIdeal_uniformCompletion_eq_map hn] at hadic
-  have hflat : fhat.Flat := flat_of_isFormallySmooth_of_isAdicComplete fhat hadic
-  have hA := faithfullyFlat_coeRingHom (maximalIdeal A)
+  have := Stacks.isNoetherianRing_uniformCompletion (maximalIdeal A)
+  have := Stacks.isNoetherianRing_uniformCompletion (maximalIdeal B)
+  have := Stacks.isLocalRing_uniformCompletion hm
+  have := Stacks.isLocalRing_uniformCompletion hn
+  have := Stacks.isAdicComplete_maximalIdeal_uniformCompletion hm
+  have := Stacks.isAdicComplete_maximalIdeal_uniformCompletion hn
+  have : IsLocalHom fhat := Stacks.isLocalHom_mapRingHom hm hn f hcont
+  rw [← Stacks.maximalIdeal_uniformCompletion_eq_map hn] at hadic
+  have hflat : fhat.Flat := Stacks.flat_of_isFormallySmooth_of_isAdicComplete fhat hadic
+  have hA := Stacks.faithfullyFlat_coeRingHom (maximalIdeal A)
     (by rw [IsLocalRing.ringJacobson_eq_maximalIdeal])
-  have hB := faithfullyFlat_coeRingHom (maximalIdeal B)
+  have hB := Stacks.faithfullyFlat_coeRingHom (maximalIdeal B)
     (by rw [IsLocalRing.ringJacobson_eq_maximalIdeal])
   have hcomp : fhat.comp Completion.coeRingHom = Completion.coeRingHom.comp f := by
     ext a
@@ -631,7 +631,7 @@ public theorem flat_of_isFormallySmooth_maximalIdeal_adic.{v, w}
   have hflat' : (Completion.coeRingHom.comp f).Flat := by
     rw [← hcomp]
     exact hA.flat.comp hflat
-  exact flat_of_comp_of_faithfullyFlat f Completion.coeRingHom hB hflat'
+  exact Stacks.flat_of_comp_of_faithfullyFlat f Completion.coeRingHom hB hflat'
 
 end
 
@@ -656,7 +656,7 @@ homology injectively.
 
 If the structure map `B → S` factors through the universal square-zero extension of the
 tautological presentation of `S` over `A`, then `H₁(L_{S/B}) → H₁(L_{S/A})` is injective. -/
-public theorem h1Cotangent_map_injective_of_infinitesimal_lift
+public theorem _root_.Stacks.h1Cotangent_map_injective_of_infinitesimal_lift
     {A B S : Type*} [CommRing A] [CommRing B] [CommRing S]
     [Algebra A B] [Algebra A S] [Algebra B S] [IsScalarTower A B S]
     (g : B →ₐ[A] (Generators.self A S).toExtension.infinitesimal.Ring)
@@ -704,12 +704,12 @@ injective whenever the target kills a power of the adic ideal.
 
 If `A → B` is formally smooth for the `n`-adic topology and some power of `n` dies in `S`,
 then `H₁(L_{S/B}) → H₁(L_{S/A})` is injective. -/
-public theorem h1Cotangent_map_injective_of_formallySmoothNAdic
+public theorem _root_.Stacks.h1Cotangent_map_injective_of_formallySmoothNAdic
     {A : Type u} {B : Type v} {S : Type w}
     [CommRing A] [CommRing B] [CommRing S]
     [Algebra A B] [Algebra A S] [Algebra B S] [IsScalarTower A B S]
     (n : Ideal B)
-    (hf : RingHom.FormallySmoothNAdic.{max u w} (algebraMap A B) n)
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{max u w} (algebraMap A B) n)
     (hn : ∃ k : ℕ, 1 ≤ k ∧ n ^ k ≤ RingHom.ker (algebraMap B S)) :
     Function.Injective (H1Cotangent.map A B S S) := by
   let P := (Generators.self A S).toExtension
@@ -735,7 +735,7 @@ public theorem h1Cotangent_map_injective_of_formallySmoothNAdic
   let gA : B →ₐ[A] Q.Ring :=
     { __ := g
       commutes' := fun a ↦ RingHom.congr_fun hgA a }
-  apply h1Cotangent_map_injective_of_infinitesimal_lift gA
+  apply Stacks.h1Cotangent_map_injective_of_infinitesimal_lift gA
   ext x
   apply e.symm.injective
   exact (Ideal.quotientKerAlgEquivOfSurjective_symm_apply
@@ -750,18 +750,18 @@ canonical Jacobi–Zariski sequence
 
 is exact. -/
 @[stacks 0DYH, ega "0 20.6.23" "residue field, m-adic"]
-public theorem exact_jacobiZariski_residueField_of_formallySmoothNAdic
+public theorem _root_.Stacks.exact_jacobiZariski_residueField_of_formallySmoothNAdic
     {A : Type u} {B : Type v}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     (f : A →+* B) [IsLocalHom f]
-    (hf : RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal B)) :
+    (hf : Stacks.RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal B)) :
     let K := ResidueField B
     letI : Algebra A B := f.toAlgebra
     letI : Algebra A K := ((residue B).comp f).toAlgebra
     letI : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq' rfl
     let e : Algebra.H1Cotangent B K ≃ₗ[B] CotangentSpace B :=
-      (h1Cotangent_equiv_cotangent_of_surjective B K residue_surjective).trans
+      (Stacks.h1Cotangent_equiv_cotangent_of_surjective B K residue_surjective).trans
         (Ideal.Cotangent.equivOfEq _ _ (ker_residue (R := B)))
     let i : Algebra.H1Cotangent A K → CotangentSpace B :=
       fun x ↦ e (Algebra.H1Cotangent.map A B K K x)
@@ -777,10 +777,10 @@ public theorem exact_jacobiZariski_residueField_of_formallySmoothNAdic
   let _ : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq' rfl
   dsimp only
   let e : Algebra.H1Cotangent B K ≃ₗ[B] CotangentSpace B :=
-    (h1Cotangent_equiv_cotangent_of_surjective B K residue_surjective).trans
+    (Stacks.h1Cotangent_equiv_cotangent_of_surjective B K residue_surjective).trans
       (Ideal.Cotangent.equivOfEq _ _ (ker_residue (R := B)))
   have hi : Function.Injective (Algebra.H1Cotangent.map A B K K) :=
-    h1Cotangent_map_injective_of_formallySmoothNAdic (maximalIdeal B) hf
+    Stacks.h1Cotangent_map_injective_of_formallySmoothNAdic (maximalIdeal B) hf
       ⟨1, le_rfl, by
         change maximalIdeal B ^ 1 ≤ RingHom.ker (residue B)
         rw [pow_one, ker_residue]⟩
@@ -820,7 +820,7 @@ open IsLocalRing
 
 universe t u v
 
-private lemma exists_derivation_extension_of_injective
+private lemma _root_.Stacks.exists_derivation_extension_of_injective
     (R k A K M : Type*) [CommRing R] [CommRing k] [CommRing A] [Field K]
     [Algebra R k] [Algebra k A] [Algebra R A] [IsScalarTower R k A]
     [Algebra A K] [Algebra k K] [IsScalarTower k A K]
@@ -845,7 +845,7 @@ private lemma exists_derivation_extension_of_injective
   rw [hgx]
   simp [l]
 
-private lemma exists_lift_of_injective_kaehlerDifferential
+private lemma _root_.Stacks.exists_lift_of_injective_kaehlerDifferential
     (p : ℕ) (k A : Type*)
     [CommRing k] [CommRing A] [IsLocalRing A]
     [Algebra (ZMod p) k] [Algebra k A] [Algebra (ZMod p) A]
@@ -884,7 +884,7 @@ private lemma exists_lift_of_injective_kaehlerDifferential
     ext x
     exact RingHom.congr_fun hcomm x
   let d := derivationToSquareZeroOfLift J hJ φₐ he
-  obtain ⟨D, hD⟩ := exists_derivation_extension_of_injective
+  obtain ⟨D, hD⟩ := Stacks.exists_derivation_extension_of_injective
     (ZMod p) k A (ResidueField A) J hinj d
   let ψ' := liftOfDerivationToSquareZero J hJ D
   refine ⟨ψ'.toRingHom, ?_, ?_⟩
@@ -894,26 +894,26 @@ private lemma exists_lift_of_injective_kaehlerDifferential
     exact sub_add_cancel _ _
   · ext x
     exact liftOfDerivationToSquareZero_mk_apply J hJ D x
-private lemma formallySmoothNAdic_of_injective_kaehlerDifferential
+private lemma _root_.Stacks.formallySmoothNAdic_of_injective_kaehlerDifferential
     (p : ℕ) [Fact p.Prime] (k : Type u) (A : Type v)
     [Field k] [CharP k p] [CommRing A] [Algebra k A] [IsRegularLocalRing A]
     [Algebra (ZMod p) k] [Algebra (ZMod p) A] [IsScalarTower (ZMod p) k A]
     (hinj : Function.Injective
       ((KaehlerDifferential.mapBaseChange (ZMod p) k A).baseChange (ResidueField A))) :
-    RingHom.FormallySmoothNAdic.{t} (algebraMap k A) (maximalIdeal A) := by
+    Stacks.RingHom.FormallySmoothNAdic.{t} (algebraMap k A) (maximalIdeal A) := by
   let : TopologicalSpace k := ⊥
   let : DiscreteTopology k := ⟨rfl⟩
   let : TopologicalSpace A := (maximalIdeal A).adicTopology
   let : IsTopologicalRing A := (maximalIdeal A).ringFilterBasis.isTopologicalRing
   let : IsLinearTopology A A := (maximalIdeal A).isLinearTopology
-  apply (isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mp
+  apply (Stacks.isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mp
   have htop : (maximalIdeal k).adicTopology = (⊥ : TopologicalSpace k) := by
     rw [IsLocalRing.maximalIdeal_eq_bot]
     exact (is_bot_adic_iff.mpr (inferInstance : DiscreteTopology k)).symm
-  have hfs := (formallySmooth_adic_iff_lifts_local_squareZero.{t}
+  have hfs := (Stacks.formallySmooth_adic_iff_lifts_local_squareZero.{t}
     (algebraMap k A)).2 (inferInstance : IsNoetherianRing A)
   suffices H :
-      @IsFormallySmooth.{t} k A _ (maximalIdeal k).adicTopology
+      @Stacks.IsFormallySmooth.{t} k A _ (maximalIdeal k).adicTopology
         (maximalIdeal k).ringFilterBasis.isTopologicalRing
         (maximalIdeal k).isLinearTopology _ (maximalIdeal A).adicTopology
         (maximalIdeal A).ringFilterBasis.isTopologicalRing
@@ -932,9 +932,9 @@ private lemma formallySmoothNAdic_of_injective_kaehlerDifferential
     exact (pow_le_pow_left' (map_maximalIdeal_le gbar) n).trans_eq hnilq
   let : TopologicalSpace (ZMod p) := ⊥
   let : DiscreteTopology (ZMod p) := ⟨rfl⟩
-  have hFp := isFormallySmooth_maximalIdeal_of_isRegularLocalRing.{t}
-    (k := ZMod p) (A := A) (Algebra.isTranscendentalSeparable_of_perfectField _ _)
-  have hFpN := (isFormallySmooth_iff_formallySmoothNAdic
+  have hFp := Stacks.isFormallySmooth_maximalIdeal_of_isRegularLocalRing.{t}
+    (k := ZMod p) (A := A) (Stacks.Algebra.isTranscendentalSeparable_of_perfectField _ _)
+  have hFpN := (Stacks.isFormallySmooth_iff_formallySmoothNAdic
     (algebraMap (ZMod p) A) (maximalIdeal A) rfl).mp hFp
   obtain ⟨ψ, hψ, _⟩ := hFpN B J hJ (φ.comp (algebraMap (ZMod p) k)) gbar
     (by rw [IsScalarTower.algebraMap_eq (ZMod p) k A, ← RingHom.comp_assoc, hcomm,
@@ -949,7 +949,7 @@ private lemma formallySmoothNAdic_of_injective_kaehlerDifferential
       (Ideal.mk_ker (I := J))).length_eq.symm.trans hh
   have hann : Module.annihilator B J = maximalIdeal B :=
     eq_maximalIdeal (IsSimpleModule.annihilator_isMaximal (R := B) (M := J))
-  obtain ⟨ψ', hψ'k, hψ'q⟩ := exists_lift_of_injective_kaehlerDifferential p k A hinj
+  obtain ⟨ψ', hψ'k, hψ'q⟩ := Stacks.exists_lift_of_injective_kaehlerDifferential p k A hinj
     J hJ φ ψ (by rw [hψ]; exact hcomm.symm) (by
       intro a ha b hb
       have hmem : ψ a ∈ Module.annihilator B J := by
@@ -960,9 +960,9 @@ private lemma formallySmoothNAdic_of_injective_kaehlerDifferential
   have : IsLocalHom ((Ideal.Quotient.mk J).comp ψ') := hq.symm ▸ inferInstance
   exact ⟨ψ', isLocalHom_of_comp ψ' (Ideal.Quotient.mk J), hψ'k, hq⟩
 
-private lemma RingHom.FormallySmoothNAdic.exists_lift_of_surjective
+private lemma _root_.Stacks.RingHom.FormallySmoothNAdic.exists_lift_of_surjective
     {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (n : Ideal S)
-    (h : RingHom.FormallySmoothNAdic.{t} φ n)
+    (h : Stacks.RingHom.FormallySmoothNAdic.{t} φ n)
     {B : Type t} {C : Type*} [CommRing B] [CommRing C]
     (π : B →+* C) (hπ : Function.Surjective π) (hsq : RingHom.ker π ^ 2 = ⊥)
     (f : R →+* B) (g : S →+* C) (hcomm : g.comp φ = π.comp f)
@@ -979,7 +979,7 @@ private lemma RingHom.FormallySmoothNAdic.exists_lift_of_surjective
   have hx := congrArg e (RingHom.congr_fun hq x)
   simpa [e] using hx
 
-private lemma exists_derivation_extension_of_formallySmoothNAdic
+private lemma _root_.Stacks.exists_derivation_extension_of_formallySmoothNAdic
     (p : ℕ) (k : Type u) (A : Type v) [CommRing k]
     [CommRing A] [IsLocalRing A] [Algebra (ZMod p) k] [Algebra k A]
     [Algebra (ZMod p) A] [IsScalarTower (ZMod p) k A]
@@ -987,7 +987,7 @@ private lemma exists_derivation_extension_of_formallySmoothNAdic
     [Module A M] [Module k M] [Module (ZMod p) M]
     [IsScalarTower A (ResidueField A) M] [IsScalarTower k A M]
     [IsScalarTower (ZMod p) A M] [IsScalarTower (ZMod p) k M]
-    (h : RingHom.FormallySmoothNAdic.{max v t} (algebraMap k A) (maximalIdeal A))
+    (h : Stacks.RingHom.FormallySmoothNAdic.{max v t} (algebraMap k A) (maximalIdeal A))
     (d : Derivation (ZMod p) k M) :
     ∃ D : Derivation (ZMod p) A M, ∀ x, D (algebraMap k A x) = d x := by
   let K := ResidueField A
@@ -1014,7 +1014,7 @@ private lemma exists_derivation_extension_of_formallySmoothNAdic
           simpa only [IsScalarTower.algebraMap_apply k A K, IsScalarTower.algebraMap_smul]
             using d.leibniz x y }
   have hπ : Function.Surjective π := fun x => ⟨TrivSqZeroExt.inl x, rfl⟩
-  obtain ⟨g, hg, hgf⟩ := RingHom.FormallySmoothNAdic.exists_lift_of_surjective
+  obtain ⟨g, hg, hgf⟩ := Stacks.RingHom.FormallySmoothNAdic.exists_lift_of_surjective
     (algebraMap k A) (maximalIdeal A) h π hπ (TrivSqZeroExt.kerIdeal_sq K M)
     f (algebraMap A K) (by ext; rfl) ⟨1, le_rfl, by
       change maximalIdeal A ^ 1 ≤ RingHom.ker (residue A)
@@ -1036,11 +1036,11 @@ private lemma exists_derivation_extension_of_formallySmoothNAdic
         simp }
   refine ⟨D, fun x => ?_⟩
   exact congrArg TrivSqZeroExt.snd (RingHom.congr_fun hgf x)
-private lemma injective_kaehlerDifferential_of_formallySmoothNAdic
+private lemma _root_.Stacks.injective_kaehlerDifferential_of_formallySmoothNAdic
     (p : ℕ) (k : Type u) (A : Type v)
     [CommRing k] [CommRing A] [IsLocalRing A] [Algebra k A]
     [Algebra (ZMod p) k] [Algebra (ZMod p) A] [IsScalarTower (ZMod p) k A]
-    (h : RingHom.FormallySmoothNAdic.{max u v} (algebraMap k A) (maximalIdeal A)) :
+    (h : Stacks.RingHom.FormallySmoothNAdic.{max u v} (algebraMap k A) (maximalIdeal A)) :
     Function.Injective
       ((KaehlerDifferential.mapBaseChange (ZMod p) k A).baseChange (ResidueField A)) := by
   let K := ResidueField A
@@ -1050,7 +1050,7 @@ private lemma injective_kaehlerDifferential_of_formallySmoothNAdic
   let t₂ : A ⊗[k] Ω[k⁄ZMod p] →ₗ[A] M :=
     TensorProduct.mk A K (A ⊗[k] Ω[k⁄ZMod p]) 1
   let d := ((t₂.restrictScalars k).comp t₁).compDer (KaehlerDifferential.D (ZMod p) k)
-  obtain ⟨D, hD⟩ := exists_derivation_extension_of_formallySmoothNAdic p k A M h d
+  obtain ⟨D, hD⟩ := Stacks.exists_derivation_extension_of_formallySmoothNAdic p k A M h d
   let l := D.liftKaehlerDifferential.liftBaseChange K
   let f := (KaehlerDifferential.mapBaseChange (ZMod p) k A).baseChange K
   have hl : l.comp f = LinearMap.id := by
@@ -1081,7 +1081,7 @@ topology. In prime characteristic `p`, the following are equivalent:
   ega "0 22.6.7" "(i) b) ⇔ d)",
   ega "0 19.0.2" "special case",
   ega "0 19.6.7" "19.6.7(ii), special case"]
-public theorem formalSmoothness_maximalIdeal_characterizations
+public theorem _root_.Stacks.formalSmoothness_maximalIdeal_characterizations
     (k : Type u) (A : Type v) [Field k] [CommRing A] [Algebra k A]
     [IsNoetherianRing A] [IsLocalRing A] :
     (let m := IsLocalRing.maximalIdeal A
@@ -1092,7 +1092,7 @@ public theorem formalSmoothness_maximalIdeal_characterizations
      letI : IsLinearTopology A A := m.isLinearTopology
      ∀ [CharZero k],
        IsRegularLocalRing A ↔
-         IsFormallySmooth.{max u v} (algebraMap k A)) ∧
+         Stacks.IsFormallySmooth.{max u v} (algebraMap k A)) ∧
     (∀ (p : ℕ) [Fact p.Prime] [CharP k p],
       letI : Algebra (ZMod p) k := ZMod.algebra k p
       letI : Algebra (ZMod p) A :=
@@ -1106,8 +1106,8 @@ public theorem formalSmoothness_maximalIdeal_characterizations
       letI : IsTopologicalRing A := m.ringFilterBasis.isTopologicalRing
       letI : IsLinearTopology A A := m.isLinearTopology
       List.TFAE [
-        Algebra.IsGeometricallyRegular k A,
-        IsFormallySmooth.{max u v} (algebraMap k A),
+        Stacks.Algebra.IsGeometricallyRegular k A,
+        Stacks.IsFormallySmooth.{max u v} (algebraMap k A),
         (∀ (k' : IntermediateField k (PerfectClosure k p)),
           FiniteDimensional k k' →
           (∀ x : k', (x : PerfectClosure k p) ^ p ∈
@@ -1127,9 +1127,9 @@ public theorem formalSmoothness_maximalIdeal_characterizations
     constructor
     · intro h
       let := h
-      exact isFormallySmooth_maximalIdeal_of_isRegularLocalRing
-        (Algebra.isTranscendentalSeparable_of_perfectField k (ResidueField A))
-    · exact isRegularLocalRing_of_isFormallySmooth_maximalIdeal
+      exact Stacks.isFormallySmooth_maximalIdeal_of_isRegularLocalRing
+        (Stacks.Algebra.isTranscendentalSeparable_of_perfectField k (ResidueField A))
+    · exact Stacks.isRegularLocalRing_of_isFormallySmooth_maximalIdeal
   · intro p _ _
     dsimp only
     let : Algebra (ZMod p) k := ZMod.algebra k p
@@ -1142,20 +1142,20 @@ public theorem formalSmoothness_maximalIdeal_characterizations
     let : TopologicalSpace A := (maximalIdeal A).adicTopology
     let : IsTopologicalRing A := (maximalIdeal A).ringFilterBasis.isTopologicalRing
     let : IsLinearTopology A A := (maximalIdeal A).isLinearTopology
-    have hfour := geometricallyRegular_tfae p k A
+    have hfour := Stacks.geometricallyRegular_tfae p k A
     tfae_have 1 ↔ 3 := hfour.out 1 2
     tfae_have 1 ↔ 4 := hfour.out 1 3
     tfae_have 1 ↔ 5 := hfour.out 1 4
     tfae_have 2 → 5 := by
       intro h
-      refine ⟨isRegularLocalRing_of_isFormallySmooth_maximalIdeal h, ?_⟩
-      exact injective_kaehlerDifferential_of_formallySmoothNAdic p k A
-        ((isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mp h)
+      refine ⟨Stacks.isRegularLocalRing_of_isFormallySmooth_maximalIdeal h, ?_⟩
+      exact Stacks.injective_kaehlerDifferential_of_formallySmoothNAdic p k A
+        ((Stacks.isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mp h)
     tfae_have 5 → 2 := by
       rintro ⟨hreg, hinj⟩
       let := hreg
-      exact (isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mpr
-        (formallySmoothNAdic_of_injective_kaehlerDifferential p k A hinj)
+      exact (Stacks.isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mpr
+        (Stacks.formallySmoothNAdic_of_injective_kaehlerDifferential p k A hinj)
     tfae_finish
 
 end
@@ -1171,16 +1171,16 @@ universe u v w
 /-- `IsAdicallyFormallySmooth I f` means that `f` is formally smooth in the sense of
 `IsFormallySmooth` when its source has the discrete topology and its target has the
 `I`-adic topology. -/
-public def IsAdicallyFormallySmooth {R : Type v} {S : Type w} [CommRing R] [CommRing S]
+public def _root_.Stacks.IsAdicallyFormallySmooth {R : Type v} {S : Type w} [CommRing R] [CommRing S]
     (I : Ideal S) (f : R →+* S) : Prop :=
   letI : TopologicalSpace R := ⊥
   letI : DiscreteTopology R := ⟨rfl⟩
   letI : TopologicalSpace S := I.adicTopology
   letI : IsTopologicalRing S := I.ringFilterBasis.isTopologicalRing
   letI : IsLinearTopology S S := I.isLinearTopology
-  IsFormallySmooth.{max v w, v, w} f
+  Stacks.IsFormallySmooth.{max v w, v, w} f
 
-private theorem irreducible_X_pow_sub_C_of_not_isPow
+private theorem _root_.Stacks.irreducible_X_pow_sub_C_of_not_isPow
     (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] (a : k)
     (ha : a ∉ Set.range (fun b : k => b ^ p)) :
     Irreducible (Polynomial.X ^ p - Polynomial.C a) := by
@@ -1188,7 +1188,7 @@ private theorem irreducible_X_pow_sub_C_of_not_isPow
   intro b hb
   exact ha ⟨b, hb⟩
 
-private theorem kaehler_D_map_perfect {R : Type*} {K : Type*} {A : Type*}
+private theorem _root_.Stacks.kaehler_D_map_perfect {R : Type*} {K : Type*} {A : Type*}
     [CommRing R] [CommSemiring K] [CommRing A] [Algebra R A] [Algebra K A]
     (p : ℕ) [CharP A p] [PerfectRing K p] (a : K) :
     KaehlerDifferential.D R A (algebraMap K A a) = 0 := by
@@ -1198,7 +1198,7 @@ private theorem kaehler_D_map_perfect {R : Type*} {K : Type*} {A : Type*}
 open scoped BigOperators
 open PowerSeries
 
-private theorem exists_sum_pow_mul_X_pow
+private theorem _root_.Stacks.exists_sum_pow_mul_X_pow
     {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
     (hroot : Function.Surjective (fun x : R => x ^ p)) (f : PowerSeries R) :
     ∃ g : Fin p → PowerSeries R, f = ∑ i, g i ^ p * X ^ (i : ℕ) := by
@@ -1233,7 +1233,7 @@ private theorem exists_sum_pow_mul_X_pow
     · rfl
   · simp
 
-private theorem exists_kaehler_basis_powerSeries
+private theorem _root_.Stacks.exists_kaehler_basis_powerSeries
     {R K : Type*} [CommRing R] [CommRing K] [Algebra R K]
     (p : ℕ) [Fact p.Prime] [CharP K p]
     (hroot : Function.Surjective (fun x : K => x ^ p)) :
@@ -1255,7 +1255,7 @@ private theorem exists_kaehler_basis_powerSeries
     rw [← LinearMap.range_eq_top, eq_top_iff, ← KaehlerDifferential.span_range_derivation,
       Submodule.span_le]
     rintro _ ⟨f, rfl⟩
-    obtain ⟨g, rfl⟩ := exists_sum_pow_mul_X_pow p hroot f
+    obtain ⟨g, rfl⟩ := Stacks.exists_sum_pow_mul_X_pow p hroot f
     rw [map_sum]
     apply Submodule.sum_mem
     intro i _
@@ -1271,7 +1271,7 @@ private theorem exists_kaehler_basis_powerSeries
 
 open scoped nonZeroDivisors
 
-private theorem exists_ratFunc_to_powerSeries
+private theorem _root_.Stacks.exists_ratFunc_to_powerSeries
     {F K : Type*} [Field F] [Field K] (i : RatFunc F →+* K) :
     ∃ f : RatFunc F →+* PowerSeries K,
       f RatFunc.X = PowerSeries.C (i RatFunc.X) + PowerSeries.X := by
@@ -1294,7 +1294,7 @@ private theorem exists_ratFunc_to_powerSeries
   rw [IsLocalization.lift_eq]
   simp [h]
 
-private theorem exists_kaehler_basis_ratFunc
+private theorem _root_.Stacks.exists_kaehler_basis_ratFunc
     (F : Type*) [Field F] :
     ∃ b : Module.Basis Unit (RatFunc F) (KaehlerDifferential F (RatFunc F)),
       b () = KaehlerDifferential.D F (RatFunc F) RatFunc.X := by
@@ -1305,7 +1305,7 @@ private theorem exists_kaehler_basis_ratFunc
   simp [b, f, Module.Basis.ofIsLocalizedModule_apply, KaehlerDifferential.polynomialEquiv_symm,
     KaehlerDifferential.map_D, RatFunc.algebraMap_X]
 
-private theorem injective_baseChange_kaehler_mapBaseChange_of_basis
+private theorem _root_.Stacks.injective_baseChange_kaehler_mapBaseChange_of_basis
     {R A B S : Type*} [CommRing R] [CommRing A] [CommRing B] [CommRing S]
     [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
     [Algebra B S] {ι : Type*}
@@ -1323,7 +1323,7 @@ private theorem injective_baseChange_kaehler_mapBaseChange_of_basis
   rw [he]
   exact (LinearEquiv.baseChange B S _ _ e).injective
 
-private theorem exists_kaehler_basis_powerSeries_zmod
+private theorem _root_.Stacks.exists_kaehler_basis_powerSeries_zmod
     {K : Type*} [CommRing K] (p : ℕ) [Fact p.Prime] [CharP K p]
     [a : Algebra (ZMod p) (PowerSeries K)]
     (hroot : Function.Surjective (fun x : K => x ^ p)) :
@@ -1332,9 +1332,9 @@ private theorem exists_kaehler_basis_powerSeries_zmod
   let : Algebra (ZMod p) K := ZMod.algebra K p
   have heq : a = MvPowerSeries.instAlgebra := Subsingleton.elim _ _
   cases heq
-  exact exists_kaehler_basis_powerSeries p hroot
+  exact Stacks.exists_kaehler_basis_powerSeries p hroot
 
-private theorem exists_ratFunc_to_powerSeries_with_differential_bases (p : ℕ) [Fact p.Prime] :
+private theorem _root_.Stacks.exists_ratFunc_to_powerSeries_with_differential_bases (p : ℕ) [Fact p.Prime] :
     let k := RatFunc (ZMod p)
     let K := PerfectClosure k p
     let : Algebra k K := (PerfectClosure.of k p).toAlgebra
@@ -1359,14 +1359,14 @@ private theorem exists_ratFunc_to_powerSeries_with_differential_bases (p : ℕ) 
   let K := PerfectClosure k p
   let : Algebra k K := (PerfectClosure.of k p).toAlgebra
   let A := PowerSeries K
-  obtain ⟨f, hf⟩ := exists_ratFunc_to_powerSeries (PerfectClosure.of k p)
+  obtain ⟨f, hf⟩ := Stacks.exists_ratFunc_to_powerSeries (PerfectClosure.of k p)
   refine ⟨f, hf, ?_⟩
   let : Algebra k A := f.toAlgebra
   let : Algebra (ZMod p) A := (f.comp (algebraMap (ZMod p) k)).toAlgebra
   let : IsScalarTower (ZMod p) k A := IsScalarTower.of_algebraMap_eq' rfl
   have hchar : CharP A p := charP_of_injective_algebraMap PowerSeries.C_injective p
-  obtain ⟨bk, hbk⟩ := exists_kaehler_basis_ratFunc (ZMod p)
-  obtain ⟨ba, hba⟩ := exists_kaehler_basis_powerSeries_zmod (K := K) p
+  obtain ⟨bk, hbk⟩ := Stacks.exists_kaehler_basis_ratFunc (ZMod p)
+  obtain ⟨ba, hba⟩ := Stacks.exists_kaehler_basis_powerSeries_zmod (K := K) p
     (surjective_frobenius K p)
   have hd : KaehlerDifferential.map (ZMod p) (ZMod p) k A
       (KaehlerDifferential.D (ZMod p) k RatFunc.X) =
@@ -1374,7 +1374,7 @@ private theorem exists_ratFunc_to_powerSeries_with_differential_bases (p : ℕ) 
     rw [KaehlerDifferential.map_D]
     change KaehlerDifferential.D (ZMod p) A (f RatFunc.X) = _
     rw [hf, map_add]
-    have hz := kaehler_D_map_perfect (R := ZMod p) (A := A) p
+    have hz := Stacks.kaehler_D_map_perfect (R := ZMod p) (A := A) p
       (algebraMap k K RatFunc.X)
     change KaehlerDifferential.D (ZMod p) A (C _) = 0 at hz
     simpa only [RingHom.algebraMap_toAlgebra, zero_add] using congrArg
@@ -1392,14 +1392,14 @@ universe t
 
 end
 
-private theorem isAdicallyFormallySmooth_of_injective_kaehler_mapBaseChange
+private theorem _root_.Stacks.isAdicallyFormallySmooth_of_injective_kaehler_mapBaseChange
     {k A : Type*} [Field k] [CommRing A] [Algebra k A]
     [IsRegularLocalRing A] (p : ℕ) [Fact p.Prime] [CharP k p]
     [a₀ : Algebra (ZMod p) k] [a₁ : Algebra (ZMod p) A]
     [IsScalarTower (ZMod p) k A]
     (hinj : Function.Injective
       ((KaehlerDifferential.mapBaseChange (ZMod p) k A).baseChange (IsLocalRing.ResidueField A))) :
-    IsAdicallyFormallySmooth (IsLocalRing.maximalIdeal A) (algebraMap k A) := by
+    Stacks.IsAdicallyFormallySmooth (IsLocalRing.maximalIdeal A) (algebraMap k A) := by
   have hk : a₀ = ZMod.algebra k p := Subsingleton.elim _ _
   cases hk
   let : Algebra (ZMod p) k := ZMod.algebra k p
@@ -1412,10 +1412,10 @@ private theorem isAdicallyFormallySmooth_of_injective_kaehler_mapBaseChange
   let : TopologicalSpace A := (IsLocalRing.maximalIdeal A).adicTopology
   let : IsTopologicalRing A := (IsLocalRing.maximalIdeal A).ringFilterBasis.isTopologicalRing
   let : IsLinearTopology A A := (IsLocalRing.maximalIdeal A).isLinearTopology
-  exact (isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mpr
-    (formallySmoothNAdic_of_injective_kaehlerDifferential p k A hinj)
+  exact (Stacks.isFormallySmooth_iff_formallySmoothNAdic _ _ rfl).mpr
+    (Stacks.formallySmoothNAdic_of_injective_kaehlerDifferential p k A hinj)
 
-private theorem exists_adicallyFormallySmooth_ratFunc_to_powerSeries (p : ℕ) [Fact p.Prime] :
+private theorem _root_.Stacks.exists_adicallyFormallySmooth_ratFunc_to_powerSeries (p : ℕ) [Fact p.Prime] :
     let k := RatFunc (ZMod p)
     let K := PerfectClosure k p
     let : Algebra k K := (PerfectClosure.of k p).toAlgebra
@@ -1435,37 +1435,37 @@ private theorem exists_adicallyFormallySmooth_ratFunc_to_powerSeries (p : ℕ) [
       KaehlerDifferential.map (ZMod p) (ZMod p) k A
           (KaehlerDifferential.D (ZMod p) k RatFunc.X) =
         KaehlerDifferential.D (ZMod p) A PowerSeries.X ∧
-      IsAdicallyFormallySmooth (Ideal.span {PowerSeries.X}) f := by
+      Stacks.IsAdicallyFormallySmooth (Ideal.span {PowerSeries.X}) f := by
   classical
   let k := RatFunc (ZMod p)
   let K := PerfectClosure k p
   let : Algebra k K := (PerfectClosure.of k p).toAlgebra
   let A := PowerSeries K
-  obtain ⟨f, hf, hb, hc, hd⟩ := exists_ratFunc_to_powerSeries_with_differential_bases p
+  obtain ⟨f, hf, hb, hc, hd⟩ := Stacks.exists_ratFunc_to_powerSeries_with_differential_bases p
   refine ⟨f, hf, hb, hc, hd, ?_⟩
   let : Algebra k A := f.toAlgebra
   let : Algebra (ZMod p) A := (f.comp (algebraMap (ZMod p) k)).toAlgebra
   let : IsScalarTower (ZMod p) k A := IsScalarTower.of_algebraMap_eq' rfl
   obtain ⟨bk, hbk⟩ := hb
   obtain ⟨ba, hba⟩ := hc
-  have hinj := injective_baseChange_kaehler_mapBaseChange_of_basis
+  have hinj := Stacks.injective_baseChange_kaehler_mapBaseChange_of_basis
     (S := IsLocalRing.ResidueField A) bk ba (fun i => by
       cases i
       rw [hbk, hba]
       exact hd)
   rw [← PowerSeries.maximalIdeal_eq_span_X]
-  exact isAdicallyFormallySmooth_of_injective_kaehler_mapBaseChange p hinj
+  exact Stacks.isAdicallyFormallySmooth_of_injective_kaehler_mapBaseChange p hinj
 
-private theorem isAdicallyFormallySmooth_of_formallySmooth
+private theorem _root_.Stacks.isAdicallyFormallySmooth_of_formallySmooth
     {R : Type u} {A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [Algebra.FormallySmooth R A] (I : Ideal A) :
-    IsAdicallyFormallySmooth I (algebraMap R A) := by
+    Stacks.IsAdicallyFormallySmooth I (algebraMap R A) := by
   let : TopologicalSpace R := ⊥
   let : DiscreteTopology R := ⟨rfl⟩
   let : TopologicalSpace A := I.adicTopology
   let : IsTopologicalRing A := I.ringFilterBasis.isTopologicalRing
   let : IsLinearTopology A A := I.isLinearTopology
-  apply (isFormallySmooth_iff_formallySmoothNAdic _ I rfl).mpr
+  apply (Stacks.isFormallySmooth_iff_formallySmoothNAdic _ I rfl).mpr
   intro B _ J hJ f ψ hcomm _
   let : Algebra R B := f.toAlgebra
   let ψₐ : A →ₐ[R] B ⧸ J := { ψ with commutes' := fun r => RingHom.congr_fun hcomm r }
@@ -1473,10 +1473,10 @@ private theorem isAdicallyFormallySmooth_of_formallySmooth
   exact ⟨g.toRingHom, congrArg AlgHom.toRingHom hg, g.comp_algebraMap⟩
 
 open scoped TensorProduct in
-private theorem geometricallyRegular_of_formallySmooth_essFiniteType
+private theorem _root_.Stacks.geometricallyRegular_of_formallySmooth_essFiniteType
     {k : Type u} {A : Type v} [Field k] [CommRing A] [Algebra k A]
     [Algebra.EssFiniteType k A] [Algebra.FormallySmooth k A] :
-    Algebra.IsGeometricallyRegular k A := by
+    Stacks.Algebra.IsGeometricallyRegular k A := by
   constructor
   intro K _ _ _
   have : IsNoetherianRing (K ⊗[k] A) := Algebra.EssFiniteType.isNoetherianRing K _
@@ -1486,14 +1486,14 @@ private theorem geometricallyRegular_of_formallySmooth_essFiniteType
     Algebra.FormallySmooth.of_isLocalization q.primeCompl
   have : Algebra.FormallySmooth K (Localization.AtPrime q) :=
     Algebra.FormallySmooth.comp K (K ⊗[k] A) _
-  exact isRegularLocalRing_of_isFormallySmooth_maximalIdeal (k := K)
-    (isAdicallyFormallySmooth_of_formallySmooth (R := K)
+  exact Stacks.isRegularLocalRing_of_isFormallySmooth_maximalIdeal (k := K)
+    (Stacks.isAdicallyFormallySmooth_of_formallySmooth (R := K)
       (IsLocalRing.maximalIdeal (Localization.AtPrime q)))
 
 set_option synthInstance.maxHeartbeats 200000 in
 -- instance synthesis for the algebra structures on quotients of `MvPolynomial (Fin 2) R` is heavy
 set_option backward.isDefEq.respectTransparency false in
-private theorem formallySmooth_quotient_X_pow_sub_C_sub_X
+private theorem _root_.Stacks.formallySmooth_quotient_X_pow_sub_C_sub_X
     {R : Type*} [CommRing R] (n : ℕ) (a : R) :
     Algebra.FormallySmooth R
       (MvPolynomial (Fin 2) R ⧸ Ideal.span
@@ -1521,7 +1521,7 @@ private theorem formallySmooth_quotient_X_pow_sub_C_sub_X
   fin_cases i <;> simp [P, q, s, t, ← hg']
   rfl
 
-private theorem quotient_span_X_and_X_pow_sub_C_equiv_adjoinRoot
+private theorem _root_.Stacks.quotient_span_X_and_X_pow_sub_C_equiv_adjoinRoot
     {R : Type*} [CommRing R] (n : ℕ) (a : R) :
     Nonempty ((MvPolynomial (Fin 2) R ⧸ Ideal.span
       {(MvPolynomial.X 0 : MvPolynomial (Fin 2) R), MvPolynomial.X 1 ^ n - MvPolynomial.C a}) ≃ₐ[R]
@@ -1568,7 +1568,7 @@ private theorem quotient_span_X_and_X_pow_sub_C_equiv_adjoinRoot
     · simpa using hx.symm
     · exact hlroot
 
-private theorem isPurelyInseparable_of_adjoin_eq_top_of_pow_mem
+private theorem _root_.Stacks.isPurelyInseparable_of_adjoin_eq_top_of_pow_mem
     {k E : Type*} [Field k] [CommRing E] [IsDomain E] [Algebra k E]
     (p : ℕ) [Fact p.Prime] [CharP k p] [CharP E p] {x : E}
     (hx : Algebra.adjoin k {x} = ⊤) (hp : x ^ p ∈ (algebraMap k E).range) :
@@ -1586,7 +1586,7 @@ private theorem isPurelyInseparable_of_adjoin_eq_top_of_pow_mem
   change y ^ p ∈ (algebraMap k E).range at hy
   exact ⟨1, by simpa only [pow_one] using hy⟩
 
-private theorem exists_quotient_equiv_residueField_of_localization_surjective
+private theorem _root_.Stacks.exists_quotient_equiv_residueField_of_localization_surjective
     {R P A : Type*} [CommRing R] [CommRing P] [CommRing A]
     [Algebra R P] (m : Ideal P) [m.IsMaximal]
     [Algebra P A] [Algebra R A] [IsScalarTower R P A]
@@ -1638,7 +1638,7 @@ private theorem exists_quotient_equiv_residueField_of_localization_surjective
   obtain ⟨c, rfl⟩ := hPA z
   exact ⟨Ideal.Quotient.mk m c, rfl⟩
 
-private theorem formallySmooth_quotient_map_of_isLocalization
+private theorem _root_.Stacks.formallySmooth_quotient_map_of_isLocalization
     {R P : Type*} [CommRing R] [CommRing P] [Algebra R P]
     (M : Submonoid P) (B : Type*) [CommRing B] [Algebra P B]
     [Algebra R B] [IsScalarTower R P B] [IsLocalization M B]
@@ -1655,7 +1655,7 @@ private theorem formallySmooth_quotient_map_of_isLocalization
         rw [IsScalarTower.algebraMap_apply R P B])
   exact Algebra.FormallySmooth.comp R (P ⧸ I) _
 
-private theorem formallySmooth_localized_polynomial_example
+private theorem _root_.Stacks.formallySmooth_localized_polynomial_example
     (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] [CharP k p] (a : k)
     (ha : a ∉ Set.range (fun b : k => b ^ p)) :
     let P := MvPolynomial (Fin 2) k
@@ -1669,17 +1669,17 @@ private theorem formallySmooth_localized_polynomial_example
       ∃ hlocal : IsLocalRing A,
         letI : IsLocalRing A := hlocal
         IsNoetherianRing A ∧
-        Algebra.IsGeometricallyRegular k A ∧
+        Stacks.Algebra.IsGeometricallyRegular k A ∧
         IsPurelyInseparable k (IsLocalRing.ResidueField A) ∧
         Algebra.FormallySmooth k A ∧
-        @IsAdicallyFormallySmooth k A _ _ (IsLocalRing.maximalIdeal A) (algebraMap k A) := by
+        @Stacks.IsAdicallyFormallySmooth k A _ _ (IsLocalRing.maximalIdeal A) (algebraMap k A) := by
   let P := MvPolynomial (Fin 2) k
   let m : Ideal P := Ideal.span
     {MvPolynomial.X 0, MvPolynomial.X 1 ^ p - MvPolynomial.C a}
   let g : P := MvPolynomial.X 1 ^ p - MvPolynomial.C a - MvPolynomial.X 0
   let f := Polynomial.X ^ p - Polynomial.C a
-  have : Fact (Irreducible f) := ⟨irreducible_X_pow_sub_C_of_not_isPow p a ha⟩
-  obtain ⟨e⟩ := quotient_span_X_and_X_pow_sub_C_equiv_adjoinRoot p a
+  have : Fact (Irreducible f) := ⟨Stacks.irreducible_X_pow_sub_C_of_not_isPow p a ha⟩
+  obtain ⟨e⟩ := Stacks.quotient_span_X_and_X_pow_sub_C_equiv_adjoinRoot p a
   have hm : m.IsMaximal := Ideal.Quotient.maximal_of_isField m
     (e.toRingEquiv.toMulEquiv.isField (Field.toIsField (AdjoinRoot f)))
   let : m.IsMaximal := hm
@@ -1701,17 +1701,17 @@ private theorem formallySmooth_localized_polynomial_example
   let : Nontrivial A := Ideal.Quotient.nontrivial_iff.mpr hne
   let : IsLocalRing A :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-  have : Algebra.FormallySmooth k (P ⧸ I) := formallySmooth_quotient_X_pow_sub_C_sub_X p a
+  have : Algebra.FormallySmooth k (P ⧸ I) := Stacks.formallySmooth_quotient_X_pow_sub_C_sub_X p a
   have : Algebra.FormallySmooth k A :=
-    formallySmooth_quotient_map_of_isLocalization (R := k) m.primeCompl B I
-  have hadic := isAdicallyFormallySmooth_of_formallySmooth
+    Stacks.formallySmooth_quotient_map_of_isLocalization (R := k) m.primeCompl B I
+  have hadic := Stacks.isAdicallyFormallySmooth_of_formallySmooth
     (R := k) (A := A) (IsLocalRing.maximalIdeal A)
-  have hgeo : Algebra.IsGeometricallyRegular k A :=
-    geometricallyRegular_of_formallySmooth_essFiniteType
+  have hgeo : Stacks.Algebra.IsGeometricallyRegular k A :=
+    Stacks.geometricallyRegular_of_formallySmooth_essFiniteType
   have : IsPurelyInseparable k (AdjoinRoot f) := by
     have : CharP (AdjoinRoot f) p :=
       charP_of_injective_algebraMap (algebraMap k (AdjoinRoot f)).injective p
-    apply isPurelyInseparable_of_adjoin_eq_top_of_pow_mem
+    apply Stacks.isPurelyInseparable_of_adjoin_eq_top_of_pow_mem
       (k := k) (E := AdjoinRoot f) (x := AdjoinRoot.root f) p AdjoinRoot.adjoinRoot_eq_top
     refine ⟨a, ?_⟩
     have hr := AdjoinRoot.eval₂_root f
@@ -1719,7 +1719,7 @@ private theorem formallySmooth_localized_polynomial_example
       simpa [f] using hr
     exact (sub_eq_zero.mp hr').symm
   have : IsPurelyInseparable k (P ⧸ m) := e.symm.isPurelyInseparable
-  obtain ⟨er⟩ := exists_quotient_equiv_residueField_of_localization_surjective
+  obtain ⟨er⟩ := Stacks.exists_quotient_equiv_residueField_of_localization_surjective
     (R := k) (A := A) m (Ideal.Quotient.mk_surjective)
   exact ⟨inferInstance, inferInstance, hgeo, er.isPurelyInseparable, inferInstance, hadic⟩
 
@@ -1731,7 +1731,7 @@ residue field. Closely relatedly, if `K` is the perfect closure of `𝔽ₚ(t)`,
 For the latter map, `ds` and `dx` are the indicated bases of the Kähler differentials and the
 map on differentials sends `ds` to `dx`. -/
 @[stacks 07EM, ega "0 19.6.5.2" "existence of examples"]
-public theorem formallySmooth_adic_examples_with_inseparable_residueField
+public theorem _root_.Stacks.formallySmooth_adic_examples_with_inseparable_residueField
     (p : ℕ) [Fact p.Prime] :
     (∀ (k : Type u) [Field k] [CharP k p] (a : k),
       a ∉ Set.range (fun b : k => b ^ p) →
@@ -1746,11 +1746,11 @@ public theorem formallySmooth_adic_examples_with_inseparable_residueField
         ∃ hlocal : IsLocalRing A,
           letI : IsLocalRing A := hlocal
           IsNoetherianRing A ∧
-          Algebra.IsGeometricallyRegular k A ∧
+          Stacks.Algebra.IsGeometricallyRegular k A ∧
           IsPurelyInseparable k (IsLocalRing.ResidueField A) ∧
           Algebra.FormallySmooth k A ∧
           let n := IsLocalRing.maximalIdeal A
-          @IsAdicallyFormallySmooth k A _ _ n (algebraMap k A)) ∧
+          @Stacks.IsAdicallyFormallySmooth k A _ _ n (algebraMap k A)) ∧
     (let k := RatFunc (ZMod p)
      let K := PerfectClosure k p
      letI : Algebra k K := (PerfectClosure.of k p).toAlgebra
@@ -1771,11 +1771,11 @@ public theorem formallySmooth_adic_examples_with_inseparable_residueField
            (KaehlerDifferential.D (ZMod p) k RatFunc.X) =
          KaehlerDifferential.D (ZMod p) A PowerSeries.X ∧
        let x : Ideal A := Ideal.span {PowerSeries.X}
-       @IsAdicallyFormallySmooth k A _ _ x f) := by
+       @Stacks.IsAdicallyFormallySmooth k A _ _ x f) := by
   constructor
   · intro k _ _ a ha
-    exact formallySmooth_localized_polynomial_example p k a ha
-  · exact exists_adicallyFormallySmooth_ratFunc_to_powerSeries p
+    exact Stacks.formallySmooth_localized_polynomial_example p k a ha
+  · exact Stacks.exists_adicallyFormallySmooth_ratFunc_to_powerSeries p
 
 end
 
@@ -1790,28 +1790,28 @@ open scoped TensorProduct
 open IsLocalRing
 universe u v
 
-private theorem geometricallyRegular_iff_formallySmoothNAdic_of_charP
+private theorem _root_.Stacks.geometricallyRegular_iff_formallySmoothNAdic_of_charP
     (k : Type u) (C : Type v) [Field k] [CommRing C] [Algebra k C]
     [IsNoetherianRing C] [IsLocalRing C] (p : ℕ) [Fact p.Prime] [CharP k p] :
-    Algebra.IsGeometricallyRegular k C ↔
-      RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C) := by
+    Stacks.Algebra.IsGeometricallyRegular k C ↔
+      Stacks.RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C) := by
   let : TopologicalSpace k := ⊥
   let : DiscreteTopology k := ⟨rfl⟩
   let : TopologicalSpace C := (maximalIdeal C).adicTopology
   let : IsTopologicalRing C := (maximalIdeal C).ringFilterBasis.isTopologicalRing
   let : IsLinearTopology C C := (maximalIdeal C).isLinearTopology
-  change Algebra.IsGeometricallyRegular k C ↔
-    RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C)
-  rw [← isFormallySmooth_iff_formallySmoothNAdic
+  change Stacks.Algebra.IsGeometricallyRegular k C ↔
+    Stacks.RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C)
+  rw [← Stacks.isFormallySmooth_iff_formallySmoothNAdic
     (algebraMap k C) (maximalIdeal C) (by rfl)]
-  exact ((formalSmoothness_maximalIdeal_characterizations k C).2 p).out 1 2
+  exact ((Stacks.formalSmoothness_maximalIdeal_characterizations k C).2 p).out 1 2
 
-public theorem isGeometricallyRegular_of_isRegularRing_of_charZero (k : Type u) (C : Type v)
+public theorem _root_.Stacks.isGeometricallyRegular_of_isRegularRing_of_charZero (k : Type u) (C : Type v)
     [Field k] [CommRing C] [Algebra k C]
-    [CharZero k] [IsRegularRing C] : Algebra.IsGeometricallyRegular k C := by
+    [CharZero k] [IsRegularRing C] : Stacks.Algebra.IsGeometricallyRegular k C := by
   refine ⟨fun K _ _ _ => ?_⟩
   revert K
-  refine (Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
+  refine (Stacks.Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
     k C).mpr ?_
   intro K _ _ _ _
   have hbij : Function.Bijective (algebraMap k K) :=
@@ -1822,21 +1822,21 @@ public theorem isGeometricallyRegular_of_isRegularRing_of_charZero (k : Type u) 
       (Algebra.TensorProduct.lid k C)).toRingEquiv
   exact IsRegularRing.of_ringEquiv e'.symm
 
-private theorem geometricallyRegular_iff_formallySmoothNAdic_of_charZero
+private theorem _root_.Stacks.geometricallyRegular_iff_formallySmoothNAdic_of_charZero
     (k : Type u) (C : Type v) [Field k] [CommRing C] [Algebra k C]
     [IsNoetherianRing C] [IsLocalRing C] [CharZero k] :
-    Algebra.IsGeometricallyRegular k C ↔
-      RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C) := by
+    Stacks.Algebra.IsGeometricallyRegular k C ↔
+      Stacks.RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C) := by
   let : TopologicalSpace k := ⊥
   let : DiscreteTopology k := ⟨rfl⟩
   let : TopologicalSpace C := (maximalIdeal C).adicTopology
   let : IsTopologicalRing C := (maximalIdeal C).ringFilterBasis.isTopologicalRing
   let : IsLinearTopology C C := (maximalIdeal C).isLinearTopology
-  change Algebra.IsGeometricallyRegular k C ↔
-    RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C)
-  rw [← isFormallySmooth_iff_formallySmoothNAdic
+  change Stacks.Algebra.IsGeometricallyRegular k C ↔
+    Stacks.RingHom.FormallySmoothNAdic.{max u v} (algebraMap k C) (maximalIdeal C)
+  rw [← Stacks.isFormallySmooth_iff_formallySmoothNAdic
     (algebraMap k C) (maximalIdeal C) (by rfl)]
-  rw [← (formalSmoothness_maximalIdeal_characterizations k C).1]
+  rw [← (Stacks.formalSmoothness_maximalIdeal_characterizations k C).1]
   constructor
   · intro h
     have : IsRegularRing (k ⊗[k] C) := h.isRegularRing_tensorProduct k
@@ -1845,16 +1845,16 @@ private theorem geometricallyRegular_iff_formallySmoothNAdic_of_charZero
     exact IsRegularLocalRing.of_isRegularRing_of_isLocalRing C
   · intro h
     let : IsRegularLocalRing C := h
-    have : IsRegularRing C := ((IsLocalRing.isRegularRing_tfae (R := C)).out 1 3).mp h
-    exact isGeometricallyRegular_of_isRegularRing_of_charZero k C
+    have : IsRegularRing C := ((Stacks.IsLocalRing.isRegularRing_tfae (R := C)).out 1 3).mp h
+    exact Stacks.isGeometricallyRegular_of_isRegularRing_of_charZero k C
 
-private theorem formallySmoothNAdic_of_algEquiv.{t}
+private theorem _root_.Stacks.formallySmoothNAdic_of_algEquiv.{t}
     {K C D : Type*} [CommRing K] [CommRing C] [CommRing D]
     [Algebra K C] [Algebra K D] [IsLocalRing C] [IsLocalRing D]
     (e : C ≃ₐ[K] D)
-    (h : RingHom.FormallySmoothNAdic.{t}
+    (h : Stacks.RingHom.FormallySmoothNAdic.{t}
       (algebraMap K C) (maximalIdeal C)) :
-    RingHom.FormallySmoothNAdic.{t} (algebraMap K D) (maximalIdeal D) := by
+    Stacks.RingHom.FormallySmoothNAdic.{t} (algebraMap K D) (maximalIdeal D) := by
   intro E _ J hJ a psi hcomm hk
   have hcomm' : (psi.comp e.toRingHom).comp (algebraMap K C) =
       (Ideal.Quotient.mk J).comp a := by
@@ -1873,7 +1873,7 @@ private theorem formallySmoothNAdic_of_algEquiv.{t}
   · ext r
     simpa using DFunLike.congr_fun hda r
 
-private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)}
+private theorem _root_.Stacks.lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)}
     [CommRing R] [CommRing S] [CommRing E] [IsNoetherianRing S]
     (f : R →+* S) (hflat : letI := f.toAlgebra; Module.Flat R S)
     (I : Ideal R) (n : Ideal S)
@@ -2036,7 +2036,7 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
     change β (π t') = 0
     rw [hβ, Ideal.Quotient.eq_zero_iff_mem.mpr ht'M, map_zero]
   obtain ⟨γ, hγK, hγf⟩ := H (D ⧸ M) K hK α hαI β hβf ⟨j, by omega, hβn⟩
-  obtain ⟨s, hsπ, hsM⟩ := RingHom.section_of_disjoint π hπ M hdisj γ (fun e => by
+  obtain ⟨s, hsπ, hsM⟩ := Stacks.RingHom.section_of_disjoint π hπ M hdisj γ (fun e => by
     rw [← hβ e, ← hγK]; rfl)
   have hsf : ∀ r, s (f r) = ρ r := by
     intro r
@@ -2060,12 +2060,12 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
     rw [hsf r]
     rfl
 
-private theorem lift_through_specialFiber
+private theorem _root_.Stacks.lift_through_specialFiber
     {A : Type u} {B : Type v}
     [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
     (f : A →+* B) [IsLocalHom f]
     (hbar : letI : Algebra A B := f.toAlgebra
-      RingHom.FormallySmoothNAdic.{max u v}
+      Stacks.RingHom.FormallySmoothNAdic.{max u v}
         (algebraMap (ResidueField A) (ResidueField A ⊗[A] B))
         (maximalIdeal (ResidueField A ⊗[A] B)))
     (T : Type (max u v)) [CommRing T] (K : Ideal T) (hK : K ^ 2 = ⊥)
@@ -2125,17 +2125,17 @@ private theorem lift_through_specialFiber
     rw [← halg, ← RingHom.comp_apply γbar, hγk]
     rfl
 
-private theorem formallySmoothNAdic_of_flat_of_specialFiber
+private theorem _root_.Stacks.formallySmoothNAdic_of_flat_of_specialFiber
     {A : Type u} {B : Type v}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     (f : A →+* B) [IsLocalHom f]
     (hflat : letI : Algebra A B := f.toAlgebra; Module.Flat A B)
     (hbar : letI : Algebra A B := f.toAlgebra
-      RingHom.FormallySmoothNAdic.{max u v}
+      Stacks.RingHom.FormallySmoothNAdic.{max u v}
         (algebraMap (ResidueField A) (ResidueField A ⊗[A] B))
         (maximalIdeal (ResidueField A ⊗[A] B))) :
-    RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal B) := by
+    Stacks.RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal B) := by
   let I := maximalIdeal A
   let n := maximalIdeal B
   have H : ∀ (T : Type (max u v)) [CommRing T] (K : Ideal T), K ^ 2 = ⊥ →
@@ -2143,7 +2143,7 @@ private theorem formallySmoothNAdic_of_flat_of_specialFiber
         β.comp f = (Ideal.Quotient.mk K).comp α →
         (∃ j : ℕ, 1 ≤ j ∧ n ^ j ≤ RingHom.ker β) →
         ∃ γ : B →+* T, (Ideal.Quotient.mk K).comp γ = β ∧ γ.comp f = α :=
-    fun T _ K hK α hα β hβf hβn => lift_through_specialFiber f hbar T K hK α hα β hβf hβn
+    fun T _ K hK α hα β hβf hβn => Stacks.lift_through_specialFiber f hbar T K hK α hα β hβf hβn
   have step : ∀ t : ℕ, ∀ (E : Type (max u v)) [CommRing E] (L : Ideal E), L ^ 2 = ⊥ →
       ∀ (a : A →+* E) (φ : B →+* E ⧸ L), φ.comp f = (Ideal.Quotient.mk L).comp a →
         (∃ m : ℕ, 1 ≤ m ∧ n ^ m ≤ RingHom.ker φ) → (I.map a) ^ (t + 1) * L = ⊥ →
@@ -2153,7 +2153,7 @@ private theorem formallySmoothNAdic_of_flat_of_specialFiber
     | zero =>
       intro E _ L hL a φ hcomm ⟨m, hm, hφ⟩ hann
       rw [zero_add, pow_one] at hann
-      exact lift_of_annihilated.{u} f hflat I n H L hL a hann φ hcomm m hm hφ
+      exact Stacks.lift_of_annihilated.{u} f hflat I n H L hL a hann φ hcomm m hm hφ
     | succ t ih =>
       intro E _ L hL a φ hcomm ⟨m, hm, hφ⟩ hann
       let L' : Ideal E := (I.map a) ^ (t + 1) * L
@@ -2199,7 +2199,7 @@ private theorem formallySmoothNAdic_of_flat_of_specialFiber
           rw [pow_two]; exact Ideal.mul_mem_mul (h1 hx) (h1 hy)
         rw [hL₁] at this
         exact this
-      obtain ⟨g, hgK, hgf⟩ := lift_of_annihilated.{u} f hflat I n H L' hL'2 a hIL' g' hg'f
+      obtain ⟨g, hgK, hgf⟩ := Stacks.lift_of_annihilated.{u} f hflat I n H L' hL'2 a hIL' g' hg'f
         (m + m) (by omega) hg'n
       refine ⟨g, ?_, hgf⟩
       ext x
@@ -2237,7 +2237,7 @@ fibre. The following are equivalent:
   ega "0 19.0.2" "I",
   ega "0 19.7.1" "more general",
   sga "1 III 1.7" "Noetherian local rings", sga "1 III 1.3" "more general"]
-public theorem flat_geometricallyRegular_specialFiber_formallySmooth_tfae
+public theorem _root_.Stacks.flat_geometricallyRegular_specialFiber_formallySmooth_tfae
     {A : Type u} {B : Type v}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
@@ -2246,11 +2246,11 @@ public theorem flat_geometricallyRegular_specialFiber_formallySmooth_tfae
     let k := ResidueField A
     let Bbar := k ⊗[A] B
     List.TFAE [
-      Module.Flat A B ∧ Algebra.IsGeometricallyRegular k Bbar,
+      Module.Flat A B ∧ Stacks.Algebra.IsGeometricallyRegular k Bbar,
       Module.Flat A B ∧
-        RingHom.FormallySmoothNAdic.{max u v}
+        Stacks.RingHom.FormallySmoothNAdic.{max u v}
           (algebraMap k Bbar) (maximalIdeal Bbar),
-      RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal B)] := by
+      Stacks.RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal B)] := by
   let : Algebra A B := f.toAlgebra
   let k := ResidueField A
   let Bbar := k ⊗[A] B
@@ -2261,16 +2261,16 @@ public theorem flat_geometricallyRegular_specialFiber_formallySmooth_tfae
     obtain hk | ⟨p, hp, hkp⟩ := CharP.exists' k
     · let : CharZero k := hk
       exact and_congr_right fun _ ↦
-        geometricallyRegular_iff_formallySmoothNAdic_of_charZero k Bbar
+        Stacks.geometricallyRegular_iff_formallySmoothNAdic_of_charZero k Bbar
     · let := hp
       let := hkp
       exact and_congr_right fun _ =>
-        geometricallyRegular_iff_formallySmoothNAdic_of_charP k Bbar p
-  tfae_have 2 → 3 := fun h => formallySmoothNAdic_of_flat_of_specialFiber f h.1 h.2
+        Stacks.geometricallyRegular_iff_formallySmoothNAdic_of_charP k Bbar p
+  tfae_have 2 → 3 := fun h => Stacks.formallySmoothNAdic_of_flat_of_specialFiber f h.1 h.2
   tfae_have 3 → 2 := by
     intro h
-    refine ⟨flat_of_isFormallySmooth_maximalIdeal_adic f h, ?_⟩
-    have hb := RingHom.FormallySmoothNAdic.baseChange
+    refine ⟨Stacks.flat_of_isFormallySmooth_maximalIdeal_adic f h, ?_⟩
+    have hb := Stacks.RingHom.FormallySmoothNAdic.baseChange
       (R' := k) (maximalIdeal B) h
     let : Algebra k (B ⊗[A] k) := Algebra.TensorProduct.rightAlgebra
     let e : (B ⊗[A] k) ≃ₐ[k] Bbar :=
@@ -2278,7 +2278,7 @@ public theorem flat_geometricallyRegular_specialFiber_formallySmooth_tfae
     let : Nontrivial (B ⊗[A] k) := Function.Injective.nontrivial e.symm.injective
     let : IsLocalRing (B ⊗[A] k) :=
       IsLocalRing.of_surjective' e.symm.toRingHom e.symm.surjective
-    apply formallySmoothNAdic_of_algEquiv e
+    apply Stacks.formallySmoothNAdic_of_algEquiv e
     rw [← map_maximalIdeal_of_surjective
       (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[A] k)
       (by
@@ -2305,7 +2305,7 @@ open scoped TensorProduct
 universe u v w
 
 /-- The dimension of a quotient by an initial part of a parameter system. -/
-private theorem spanFinrank_quotient_add_length {S : Type*} [CommRing S]
+private theorem _root_.Stacks.spanFinrank_quotient_add_length {S : Type*} [CommRing S]
     [IsRegularLocalRing S] (xs zs : List S)
     (hgen : Ideal.ofList (xs ++ zs) = maximalIdeal S)
     (hlen : (xs ++ zs).length = (maximalIdeal S).spanFinrank) :
@@ -2313,7 +2313,7 @@ private theorem spanFinrank_quotient_add_length {S : Type*} [CommRing S]
       (maximalIdeal (S ⧸ Ideal.ofList xs)).spanFinrank + xs.length =
         (maximalIdeal S).spanFinrank := by
   have h :=
-    ((IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
+    ((Stacks.IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
       S).1 (xs ++ zs) hgen hlen).2 xs.length (by simp)
   rw [List.take_left] at h
   have := h.1
@@ -2326,7 +2326,7 @@ private theorem spanFinrank_quotient_add_length {S : Type*} [CommRing S]
 /-- Lifting a minimal parameter system from a quotient complements the parameters killed
 by the quotient. -/
 @[ega "IV 19.7.3" "J + R = m"]
-private theorem ofList_append_lift_eq_maximalIdeal {S : Type*} [CommRing S]
+private theorem _root_.Stacks.ofList_append_lift_eq_maximalIdeal {S : Type*} [CommRing S]
     [IsLocalRing S] (xs us : List S) [IsLocalRing (S ⧸ Ideal.ofList xs)]
     (hgen : Ideal.ofList (us.map (Ideal.Quotient.mk (Ideal.ofList xs))) =
       maximalIdeal (S ⧸ Ideal.ofList xs)) :
@@ -2340,7 +2340,7 @@ private theorem ofList_append_lift_eq_maximalIdeal {S : Type*} [CommRing S]
 
 /-- A regular presentation can be quotiented so that its closed fibre is a specified
 regular quotient, while retaining flatness over the parameter ring. -/
-private theorem exists_flat_quotient {R S B : Type*}
+private theorem _root_.Stacks.exists_flat_quotient {R S B : Type*}
     [CommRing R] [IsRegularLocalRing R] [CommRing S] [IsRegularLocalRing S]
     [CommRing B] [IsRegularLocalRing B]
     (g : R →+* S) [IsLocalHom g] (q : S →+* B) (hq : Function.Surjective q)
@@ -2357,7 +2357,7 @@ private theorem exists_flat_quotient {R S B : Type*}
   let ts := xs.map g
   let I := Ideal.ofList ts
   have hI : I = (maximalIdeal R).map g := by rw [← hxs, Ideal.map_ofList]
-  obtain ⟨hF, hdim⟩ := spanFinrank_quotient_add_length ts zs hgen hlen
+  obtain ⟨hF, hdim⟩ := Stacks.spanFinrank_quotient_add_length ts zs hgen hlen
   let π := Ideal.Quotient.mk I
   let qF : (S ⧸ I) →+* B := Ideal.Quotient.lift I q (hI ▸ hkill)
   have hqF : Function.Surjective qF := by
@@ -2367,14 +2367,14 @@ private theorem exists_flat_quotient {R S B : Type*}
   have hreg : IsRegularLocalRing ((S ⧸ I) ⧸ RingHom.ker qF) :=
     IsRegularLocalRing.of_ringEquiv (RingHom.quotientKerEquivOfSurjective hqF).symm
   obtain ⟨ws, hwgen, hwlen, n, hn, hwn, _⟩ :=
-    IsRegularLocalRing.exists_ofList_eq_maximalIdeal_length_eq_spanFinrank_and_ofList_take_eq
+    Stacks.IsRegularLocalRing.exists_ofList_eq_maximalIdeal_length_eq_spanFinrank_and_ofList_take_eq
       (RingHom.ker qF) hreg
   let us := ws.map (Function.surjInv (Ideal.Quotient.mk_surjective (I := I)))
   have hus : us.map π = ws := by
     simp only [us, List.map_map]
     exact List.map_id'' (Function.surjInv_eq Ideal.Quotient.mk_surjective) ws
   have huser : Ideal.ofList (ts ++ us) = maximalIdeal S :=
-    ofList_append_lift_eq_maximalIdeal ts us (by rw [hus]; exact hwgen)
+    Stacks.ofList_append_lift_eq_maximalIdeal ts us (by rw [hus]; exact hwgen)
   have huslen : (ts ++ us).length = (maximalIdeal S).spanFinrank := by
     simpa [us, List.length_append, hwlen, add_comm] using hdim
   let vs := us.take n
@@ -2391,7 +2391,7 @@ private theorem exists_flat_quotient {R S B : Type*}
   have hvlen : (vs ++ rest).length = (maximalIdeal S).spanFinrank :=
     hperm.length_eq.trans huslen
   let J := Ideal.ofList vs
-  obtain ⟨hT, hTdim⟩ := spanFinrank_quotient_add_length vs rest hvgen hvlen
+  obtain ⟨hT, hTdim⟩ := Stacks.spanFinrank_quotient_add_length vs rest hvgen hvlen
   have hJI : J ⊔ I = RingHom.ker q := by
     have hm : J.map π = RingHom.ker qF := by
       rw [Ideal.map_ofList, show vs.map π = ws.take n by rw [List.map_take, hus], hwn]
@@ -2416,10 +2416,10 @@ private theorem exists_flat_quotient {R S B : Type*}
       (maximalIdeal S).spanFinrank at hTdim
     omega
   have hr :=
-    ((IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
+    ((Stacks.IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
       (S ⧸ J)).1 _ hrest hrestlen).1.toIsWeaklyRegular
   have hflat : Module.Flat R (S ⧸ J) := by
-    apply Module.Flat.of_ofList_eq_maximalIdeal_of_isWeaklyRegular_map (S ⧸ J) (S ⧸ J)
+    apply Stacks.Module.Flat.of_ofList_eq_maximalIdeal_of_isWeaklyRegular_map (S ⧸ J) (S ⧸ J)
       xs hxs hxlen
     have hh := (RingTheory.Sequence.isWeaklyRegular_append_iff (S ⧸ J)
       (ts.map πJ) ((us.drop n).map πJ)).mp (by simpa [rest] using hr)
@@ -2428,7 +2428,7 @@ private theorem exists_flat_quotient {R S B : Type*}
   exact ⟨J, hJq, hT, hflat, by rwa [hI] at hJI⟩
 
 /-- A quotient with the kernel prescribed by base change represents the tensor product. -/
-private theorem nonempty_tensorProduct_equiv_of_ker
+private theorem _root_.Stacks.nonempty_tensorProduct_equiv_of_ker
     {R K T B : Type*} [CommRing R] [CommRing K] [CommRing T] [CommRing B]
     [Algebra R K] [Algebra R T] [Algebra R B] [Algebra K B] [IsScalarTower R K B]
     (hr : Function.Surjective (algebraMap R K))
@@ -2461,24 +2461,24 @@ private theorem nonempty_tensorProduct_equiv_of_ker
 
 /-- Flatness and formal smoothness of the special fibre imply formal smoothness of a
 local algebra. -/
-private theorem formallySmoothNAdic_of_flat_specialFiber
+private theorem _root_.Stacks.formallySmoothNAdic_of_flat_specialFiber
     {A : Type u} {C : Type v} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing C] [IsNoetherianRing C] [IsLocalRing C] [Algebra A C]
     [IsLocalHom (algebraMap A C)] [Module.Flat A C]
-    (h : RingHom.FormallySmoothNAdic.{max u v}
+    (h : Stacks.RingHom.FormallySmoothNAdic.{max u v}
       (algebraMap (ResidueField A) (ResidueField A ⊗[A] C))
       (maximalIdeal (ResidueField A ⊗[A] C))) :
-    RingHom.FormallySmoothNAdic.{max u v} (algebraMap A C) (maximalIdeal C) := by
+    Stacks.RingHom.FormallySmoothNAdic.{max u v} (algebraMap A C) (maximalIdeal C) := by
   let P (a : Algebra A C) : Prop :=
     let := a
     ∀ (_ : IsLocalHom (algebraMap A C)), Module.Flat A C →
-      RingHom.FormallySmoothNAdic.{max u v}
+      Stacks.RingHom.FormallySmoothNAdic.{max u v}
         (algebraMap (ResidueField A) (ResidueField A ⊗[A] C))
         (maximalIdeal (ResidueField A ⊗[A] C)) →
-      RingHom.FormallySmoothNAdic.{max u v} (algebraMap A C) (maximalIdeal C)
+      Stacks.RingHom.FormallySmoothNAdic.{max u v} (algebraMap A C) (maximalIdeal C)
   have hP : P (algebraMap A C).toAlgebra := by
     intro hl hf hs
-    exact ((flat_geometricallyRegular_specialFiber_formallySmooth_tfae
+    exact ((Stacks.flat_geometricallyRegular_specialFiber_formallySmooth_tfae
       (algebraMap A C)).out 2 3).mp (And.intro hf hs)
   have hP' : P (inferInstance : Algebra A C) := by
     rw [← toAlgebra_algebraMap (R := A) (S := C)]
@@ -2493,35 +2493,35 @@ ring `C` that is adically formally smooth over `A` via a local homomorphism. -/
   ega "0 19.7.2" "existence, J = 𝔪",
   ega "0 19.0.2" "III existence",
   ega "0 19.7.1.3" "A complete, B geom reg", ega "0 19.8.2" "(ii) existence", ega "0 22.2.7" "(i)"]
-public theorem exists_completeLocal_formallySmooth_lift
+public theorem _root_.Stacks.exists_completeLocal_formallySmooth_lift
     {A : Type u} {B : Type v}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A]
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     [IsAdicComplete (maximalIdeal B) B]
     [Algebra (ResidueField A) B]
-    (hB : RingHom.FormallySmoothNAdic.{max u v}
+    (hB : Stacks.RingHom.FormallySmoothNAdic.{max u v}
       (algebraMap (ResidueField A) B) (maximalIdeal B)) :
     ∃ (C : Type (max u v)) (_ : CommRing C) (_ : IsNoetherianRing C)
       (_ : IsLocalRing C) (_ : IsAdicComplete (maximalIdeal C) C)
       (f : A →+* C) (_ : IsLocalHom f),
-      RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal C) ∧
+      Stacks.RingHom.FormallySmoothNAdic.{max u v} f (maximalIdeal C) ∧
         letI : Algebra A C := f.toAlgebra
         Nonempty ((ResidueField A ⊗[A] C) ≃ₐ[ResidueField A] B) := by
   have hregB : IsRegularLocalRing B := by
-    apply isRegularLocalRing_of_isFormallySmooth_maximalIdeal (k := ResidueField A)
+    apply Stacks.isRegularLocalRing_of_isFormallySmooth_maximalIdeal (k := ResidueField A)
     let : TopologicalSpace (ResidueField A) := ⊥
     let : DiscreteTopology (ResidueField A) := ⟨rfl⟩
     let : TopologicalSpace B := (maximalIdeal B).adicTopology
     let : IsTopologicalRing B := (maximalIdeal B).ringFilterBasis.isTopologicalRing
     let : IsLinearTopology B B := (maximalIdeal B).isLinearTopology
-    exact (isFormallySmooth_iff_formallySmoothNAdic
+    exact (Stacks.isFormallySmooth_iff_formallySmoothNAdic
       (algebraMap (ResidueField A) B) (maximalIdeal B) rfl).mpr hB
   let f : A →+* B := (algebraMap (ResidueField A) B).comp (residue A)
   have : IsLocalHom f := RingHom.isLocalHom_comp _ _
   obtain ⟨R, S, hR, hregR, hcR, hS, hregS, hcS, g, qA, qB,
     hqA, hqB, hg, hqAl, hqBl, hcomm, hparams, _⟩ :=
-    exists_powerSeries_presentation_of_isLocalHom f
+    Stacks.exists_powerSeries_presentation_of_isLocalHom f
   obtain ⟨xs, ys, zs, hxs, hxlen, hys, hylen, rfl, _, _⟩ := hparams
   let : Algebra R A := qA.toAlgebra
   let : Algebra A B := f.toAlgebra
@@ -2543,13 +2543,13 @@ public theorem exists_completeLocal_formallySmooth_lift
     have hr' : r ∈ RingHom.ker (algebraMap R (ResidueField A)) := by rwa [hresker]
     rw [show algebraMap R (ResidueField A) r = 0 from hr', map_zero]
   obtain ⟨J, hJq, hregT, hflat, hker⟩ :=
-    exists_flat_quotient g qB hqB xs zs hxs hxlen hys hylen hkill
+    Stacks.exists_flat_quotient g qB hqB xs zs hxs hxlen hys hylen hkill
   let T := S ⧸ J
   let π := Ideal.Quotient.mk J
   let gT : R →+* T := π.comp g
   let : Algebra R T := gT.toAlgebra
   have : Module.Flat R T := hflat
-  have : IsAdicComplete (maximalIdeal T) T := isAdicComplete_of_surjective π
+  have : IsAdicComplete (maximalIdeal T) T := Stacks.isAdicComplete_of_surjective π
     Ideal.Quotient.mk_surjective
   let qT : T →ₐ[R] B :=
     { Ideal.Quotient.lift J qB hJq with
@@ -2568,7 +2568,7 @@ public theorem exists_completeLocal_formallySmooth_lift
       _ = (maximalIdeal R).map (algebraMap R T) := by
         rw [Ideal.map_sup, Ideal.map_quotient_self, bot_sup_eq, Ideal.map_map]
         rfl
-  obtain ⟨eT⟩ := nonempty_tensorProduct_equiv_of_ker hres qT hqT hqTker
+  obtain ⟨eT⟩ := Stacks.nonempty_tensorProduct_equiv_of_ker hres qT hqT hqTker
   let C := A ⊗[R] T
   let c : C →ₐ[A] B := AlgHom.liftEquiv R A T B qT
   have : Nontrivial C := c.toRingHom.domain_nontrivial
@@ -2576,7 +2576,7 @@ public theorem exists_completeLocal_formallySmooth_lift
   have hi : Function.Surjective i := Algebra.TensorProduct.includeRight_surjective T hqA
   have : IsLocalRing C := IsLocalRing.of_surjective' i hi
   have : IsNoetherianRing C := isNoetherianRing_of_surjective T C i hi
-  have : IsAdicComplete (maximalIdeal C) C := isAdicComplete_of_surjective i hi
+  have : IsAdicComplete (maximalIdeal C) C := Stacks.isAdicComplete_of_surjective i hi
   have : IsLocalHom (algebraMap A C) := by
     have hcomp : IsLocalHom (c.toRingHom.comp (algebraMap A C)) := by
       change IsLocalHom ((c : C →+* B).comp (algebraMap A C))
@@ -2585,13 +2585,13 @@ public theorem exists_completeLocal_formallySmooth_lift
     exact isLocalHom_of_comp (algebraMap A C) c.toRingHom
   let e : (ResidueField A ⊗[A] C) ≃ₐ[ResidueField A] B :=
     (Algebra.TensorProduct.cancelBaseChange R A (ResidueField A) (ResidueField A) T).trans eT
-  have hfsB : RingHom.FormallySmoothNAdic.{max u v}
+  have hfsB : Stacks.RingHom.FormallySmoothNAdic.{max u v}
       (algebraMap (ResidueField A) (ResidueField A ⊗[A] C))
       (maximalIdeal (ResidueField A ⊗[A] C)) :=
-    formallySmoothNAdic_of_algEquiv e.symm hB
-  have hfs : RingHom.FormallySmoothNAdic.{max u v}
+    Stacks.formallySmoothNAdic_of_algEquiv e.symm hB
+  have hfs : Stacks.RingHom.FormallySmoothNAdic.{max u v}
       (algebraMap A C) (maximalIdeal C) :=
-    formallySmoothNAdic_of_flat_specialFiber hfsB
+    Stacks.formallySmoothNAdic_of_flat_specialFiber hfsB
   refine ⟨C, inferInstance, inferInstance, inferInstance, inferInstance,
     algebraMap A C, inferInstance, hfs, ?_⟩
   rw [toAlgebra_algebraMap]
@@ -2615,12 +2615,12 @@ universe u v w x
 
 /-- Formal smoothness for an adic topology is invariant under an isomorphism of
 the source ring. -/
-private theorem formallySmoothNAdic_comp_of_bijective
+private theorem _root_.Stacks.formallySmoothNAdic_comp_of_bijective
     {R : Type u} {S : Type v} {T : Type w}
     [CommRing R] [CommRing S] [CommRing T]
     (f : R →+* S) (hf : Function.Bijective f) (g : S →+* T)
-    (n : Ideal T) (hg : RingHom.FormallySmoothNAdic.{x} g n) :
-    RingHom.FormallySmoothNAdic.{x} (g.comp f) n := by
+    (n : Ideal T) (hg : Stacks.RingHom.FormallySmoothNAdic.{x} g n) :
+    Stacks.RingHom.FormallySmoothNAdic.{x} (g.comp f) n := by
   let e : R ≃+* S := RingEquiv.ofBijective f hf
   intro A _ J hJ α ψ hcomm hk
   let β : S →+* A := α.comp e.symm.toRingHom
@@ -2641,18 +2641,18 @@ private theorem formallySmoothNAdic_comp_of_bijective
 
 /-- A surjective image of a Noetherian complete local ring is complete for its
 maximal ideal. -/
-private theorem isAdicComplete_of_surjective_07ns
+private theorem _root_.Stacks.isAdicComplete_of_surjective_07ns
     {R S : Type*} [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] [IsAdicComplete (maximalIdeal R) R]
     [CommRing S] [IsLocalRing S]
     (f : R →+* S) (hf : Function.Surjective f) :
     IsAdicComplete (maximalIdeal S) S :=
   have := isNoetherianRing_of_surjective R S f hf
-  isAdicComplete_of_surjective f hf
+  Stacks.isAdicComplete_of_surjective f hf
 
 /-- The special fibre of a Noetherian complete local algebra is again
 Noetherian and complete local. -/
-private theorem specialFiber_noetherian_complete
+private theorem _root_.Stacks.specialFiber_noetherian_complete
     {A B : Type*} [CommRing A] [IsLocalRing A]
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     [IsAdicComplete (maximalIdeal B) B]
@@ -2667,18 +2667,18 @@ private theorem specialFiber_noetherian_complete
   have hb : Function.Surjective b :=
     Algebra.TensorProduct.includeRight_surjective B residue_surjective
   exact ⟨isNoetherianRing_of_surjective B F b hb,
-    isAdicComplete_of_surjective_07ns b hb⟩
+    Stacks.isAdicComplete_of_surjective_07ns b hb⟩
 
-private theorem isAdicComplete_of_le_maximalIdeal
+private theorem _root_.Stacks.isAdicComplete_of_le_maximalIdeal
     {R M : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [AddCommGroup M] [Module R M]
     (hM : IsAdicComplete (maximalIdeal R) M)
     {I : Ideal R} (hI : I ≤ maximalIdeal R) : IsAdicComplete I M :=
-  isAdicComplete_of_le_of_fg_of_isAdicComplete hI hM I.fg_of_isNoetherianRing
+  Stacks.isAdicComplete_of_le_of_fg_of_isAdicComplete hI hM I.fg_of_isNoetherianRing
 
 /-- Every ideal of a Noetherian local ring is closed in the maximal-ideal-adic
 topology. -/
-private theorem ideal_isClosed_maximal_adic
+private theorem _root_.Stacks.ideal_isClosed_maximal_adic
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (K : Ideal R) :
     letI : TopologicalSpace R := (maximalIdeal R).adicTopology
@@ -2710,7 +2710,7 @@ private theorem ideal_isClosed_maximal_adic
 
 
 /-- The quotient topology of an adic ring is adic for the image ideal. -/
-private theorem quotient_isAdic_map
+private theorem _root_.Stacks.quotient_isAdic_map
     {R : Type*} [CommRing R] (I K : Ideal R) :
     letI : TopologicalSpace R := I.adicTopology
     IsAdic (I.map (Ideal.Quotient.mk K)) := by
@@ -2740,7 +2740,7 @@ private theorem quotient_isAdic_map
 
 /-- A local map to a quotient is continuous for the quotient of the maximal-ideal-adic
 topology. -/
-private theorem continuous_quotient_maximal_adic_of_localHom
+private theorem _root_.Stacks.continuous_quotient_maximal_adic_of_localHom
     {R S : Type*} [CommRing R] [IsLocalRing R]
     [CommRing S] [IsLocalRing S]
     (K : Ideal S) (hK : K ≤ maximalIdeal S)
@@ -2753,7 +2753,7 @@ private theorem continuous_quotient_maximal_adic_of_localHom
   have : IsLocalRing (S ⧸ K) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk K) Ideal.Quotient.mk_surjective
   let : TopologicalSpace S := (maximalIdeal S).adicTopology
-  have htop := quotient_isAdic_map (maximalIdeal S) K
+  have htop := Stacks.quotient_isAdic_map (maximalIdeal S) K
   have hmax : (maximalIdeal S).map (Ideal.Quotient.mk K) =
       maximalIdeal (S ⧸ K) :=
     IsLocalRing.map_maximalIdeal_of_surjective (Ideal.Quotient.mk K)
@@ -2762,39 +2762,39 @@ private theorem continuous_quotient_maximal_adic_of_localHom
   change (inferInstance : TopologicalSpace (S ⧸ K)) =
     (maximalIdeal (S ⧸ K)).adicTopology at htop
   rw [htop]
-  exact continuous_of_isLocalHom f
+  exact Stacks.continuous_of_isLocalHom f
 
 /-- The special fibre over `A'` is formally smooth over `A` when the two
 residue fields agree. -/
-private theorem formallySmoothNAdic_specialFiber_of_residueField_map_bijective
+private theorem _root_.Stacks.formallySmoothNAdic_specialFiber_of_residueField_map_bijective
     {A : Type u} {A' : Type v} {B : Type w}
     [CommRing A] [IsLocalRing A] [CommRing A'] [IsLocalRing A']
     [CommRing B] [IsLocalRing B]
     (f : A →+* A') [IsLocalHom f] (g : A' →+* B) [IsLocalHom g]
     (hf : Function.Bijective (ResidueField.map f))
     (hB : letI : Algebra A' B := g.toAlgebra
-      RingHom.FormallySmoothNAdic.{max u v w}
+      Stacks.RingHom.FormallySmoothNAdic.{max u v w}
         (algebraMap (ResidueField A') (ResidueField A' ⊗[A'] B))
         (maximalIdeal (ResidueField A' ⊗[A'] B))) :
     letI : Algebra A' B := g.toAlgebra
     let F := ResidueField A' ⊗[A'] B
     letI : Algebra (ResidueField A) F :=
       ((algebraMap (ResidueField A') F).comp (ResidueField.map f)).toAlgebra
-    RingHom.FormallySmoothNAdic.{max u v w}
+    Stacks.RingHom.FormallySmoothNAdic.{max u v w}
       (algebraMap (ResidueField A) F) (maximalIdeal F) := by
   let : Algebra A' B := g.toAlgebra
   let F := ResidueField A' ⊗[A'] B
   let : Algebra (ResidueField A) F :=
     ((algebraMap (ResidueField A') F).comp (ResidueField.map f)).toAlgebra
   dsimp only
-  exact formallySmoothNAdic_comp_of_bijective
+  exact Stacks.formallySmoothNAdic_comp_of_bijective
     (ResidueField.map f) hf
     (algebraMap (ResidueField A') (ResidueField A' ⊗[A'] B))
     (maximalIdeal (ResidueField A' ⊗[A'] B)) hB
 
 /-- Apply the complete local lifting theorem to the special fibre after
 identifying the two residue fields. -/
-private theorem exists_completeLocal_lift_for_specialFiber
+private theorem _root_.Stacks.exists_completeLocal_lift_for_specialFiber
     {A : Type u} {A' : Type v} {B : Type w}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A]
@@ -2804,7 +2804,7 @@ private theorem exists_completeLocal_lift_for_specialFiber
     (f : A →+* A') [IsLocalHom f] (g : A' →+* B) [IsLocalHom g]
     (hf : Function.Bijective (ResidueField.map f))
     (hB : letI : Algebra A' B := g.toAlgebra
-      RingHom.FormallySmoothNAdic.{max u v w}
+      Stacks.RingHom.FormallySmoothNAdic.{max u v w}
         (algebraMap (ResidueField A') (ResidueField A' ⊗[A'] B))
         (maximalIdeal (ResidueField A' ⊗[A'] B))) :
     letI : Algebra A' B := g.toAlgebra
@@ -2814,7 +2814,7 @@ private theorem exists_completeLocal_lift_for_specialFiber
     ∃ (C : Type (max u v w)) (_ : CommRing C) (_ : IsNoetherianRing C)
       (_ : IsLocalRing C) (_ : IsAdicComplete (maximalIdeal C) C)
       (a : A →+* C) (_ : IsLocalHom a),
-      RingHom.FormallySmoothNAdic.{max u v w} a (maximalIdeal C) ∧
+      Stacks.RingHom.FormallySmoothNAdic.{max u v w} a (maximalIdeal C) ∧
         letI : Algebra A C := a.toAlgebra
         Nonempty ((ResidueField A ⊗[A] C) ≃ₐ[ResidueField A] F) := by
   let : Algebra A' B := g.toAlgebra
@@ -2822,15 +2822,15 @@ private theorem exists_completeLocal_lift_for_specialFiber
   let : Algebra (ResidueField A) F :=
     ((algebraMap (ResidueField A') F).comp (ResidueField.map f)).toAlgebra
   have : IsLocalRing F := inferInstance
-  obtain ⟨hnoeth, hcomplete⟩ := specialFiber_noetherian_complete (A := A') (B := B)
+  obtain ⟨hnoeth, hcomplete⟩ := Stacks.specialFiber_noetherian_complete (A := A') (B := B)
   let : IsNoetherianRing F := hnoeth
   let : IsAdicComplete (maximalIdeal F) F := hcomplete
-  exact exists_completeLocal_formallySmooth_lift
-    (formallySmoothNAdic_specialFiber_of_residueField_map_bijective f g hf hB)
+  exact Stacks.exists_completeLocal_formallySmooth_lift
+    (Stacks.formallySmoothNAdic_specialFiber_of_residueField_map_bijective f g hf hB)
 
 /-- The isomorphism of special fibres determines a surjective map to the
 closed-fibre quotient. -/
-private theorem exists_quotient_map_of_specialFiber_equiv
+private theorem _root_.Stacks.exists_quotient_map_of_specialFiber_equiv
     {A : Type u} {A' : Type v} {B : Type w} {C : Type x}
     [CommRing A] [IsLocalRing A] [CommRing A'] [IsLocalRing A']
     [CommRing B] [CommRing C]
@@ -2938,11 +2938,11 @@ theorem isFormallySmooth_of_formallySmoothNAdic {A : Type u} {B : Type v}
 end Stacks.GeometricallyRegular.AdicLifting
 
 /-- Adic formal smoothness can be tested in any smaller universe. -/
-private theorem formallySmoothNAdic_universe_down
+private theorem _root_.Stacks.formallySmoothNAdic_universe_down
     {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     (f : R →+* S) (I : Ideal S)
-    (h : RingHom.FormallySmoothNAdic.{max w x} f I) :
-    RingHom.FormallySmoothNAdic.{w} f I := by
+    (h : Stacks.RingHom.FormallySmoothNAdic.{max w x} f I) :
+    Stacks.RingHom.FormallySmoothNAdic.{w} f I := by
   intro T _ J hJ a ψ hcomm hk
   let e : T ≃+* ULift.{x} T := ULift.ringEquiv.symm
   let K := J.map e.toRingHom
@@ -2975,12 +2975,12 @@ private theorem formallySmoothNAdic_universe_down
 
 /-- A surjective map onto a closed local quotient lifts along an adically
 formally smooth map, and the lift is local. -/
-private theorem exists_local_lift_of_formallySmoothNAdic
+private theorem _root_.Stacks.exists_local_lift_of_formallySmoothNAdic
     {R : Type u} {S : Type v} {T : Type w}
     [CommRing R] [CommRing S] [IsLocalRing S]
     [CommRing T] [IsNoetherianRing T] [IsLocalRing T]
     [IsAdicComplete (maximalIdeal T) T]
-    (f : R →+* S) (h : RingHom.FormallySmoothNAdic.{w} f (maximalIdeal S))
+    (f : R →+* S) (h : Stacks.RingHom.FormallySmoothNAdic.{w} f (maximalIdeal S))
     (a : R →+* T) (J : Ideal T) (hJ : J ≤ maximalIdeal T)
     (ψ : S →+* T ⧸ J) (hψ : Function.Surjective ψ)
     (hc : ψ.comp f = (Ideal.Quotient.mk J).comp a) :
@@ -2999,19 +2999,19 @@ private theorem exists_local_lift_of_formallySmoothNAdic
   let : TopologicalSpace T := (maximalIdeal T).adicTopology
   have : IsTopologicalRing T := (maximalIdeal T).ringFilterBasis.isTopologicalRing
   obtain ⟨b, _, hb, hbψ⟩ :=
-    exists_continuous_lift_of_isFormallySmooth_of_isAdic
+    Stacks.exists_continuous_lift_of_isFormallySmooth_of_isAdic
       f (maximalIdeal S) rfl
       (Stacks.GeometricallyRegular.AdicLifting.isFormallySmooth_of_formallySmoothNAdic f _ rfl h)
-      (maximalIdeal T) rfl J (ideal_isClosed_maximal_adic J)
+      (maximalIdeal T) rfl J (Stacks.ideal_isClosed_maximal_adic J)
       1 (le_refl 1) (by simpa only [pow_one] using hJ)
       a continuous_of_discreteTopology ψ
-      (continuous_quotient_maximal_adic_of_localHom J hJ ψ) hc
+      (Stacks.continuous_quotient_maximal_adic_of_localHom J hJ ψ) hc
   have : IsLocalHom ((Ideal.Quotient.mk J).comp b) := hbψ.symm ▸ inferInstance
   exact ⟨b, isLocalHom_of_comp b (Ideal.Quotient.mk J), hb, hbψ⟩
 
 /-- A homomorphism to a complete adic ring extends to the completion when it
 maps the ideal of definition into the target ideal. -/
-private theorem exists_extension_to_adicCompletion
+private theorem _root_.Stacks.exists_extension_to_adicCompletion
     {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (J : Ideal S) [IsAdicComplete J S]
     (f : R →+* S) (hf : I ≤ J.comap f) :
@@ -3059,14 +3059,14 @@ private theorem exists_extension_to_adicCompletion
 
 /-- Surjectivity modulo an ideal implies surjectivity of the induced map
 from the completion. -/
-private theorem exists_surjective_extension_to_adicCompletion
+private theorem _root_.Stacks.exists_surjective_extension_to_adicCompletion
     {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (hI : I.FG) (f : R →+* S)
     [IsAdicComplete (I.map f) S]
     (hf : Function.Surjective ((Ideal.Quotient.mk (I.map f)).comp f)) :
     ∃ q : AdicCompletion I R →+* S,
       q.comp (algebraMap R (AdicCompletion I R)) = f ∧ Function.Surjective q := by
-  obtain ⟨q, hq⟩ := exists_extension_to_adicCompletion I (I.map f) f Ideal.le_comap_map
+  obtain ⟨q, hq⟩ := Stacks.exists_extension_to_adicCompletion I (I.map f) f Ideal.le_comap_map
   let K := I.map (algebraMap R (AdicCompletion I R))
   have hK : K.map q = I.map f := by
     rw [Ideal.map_map, hq]
@@ -3083,7 +3083,7 @@ private theorem exists_surjective_extension_to_adicCompletion
 
 /-- Completion is Noetherian and complete local when its reduction is
 Noetherian and complete local and the ideal of definition is finitely generated. -/
-private theorem adicCompletion_noetherian_completeLocal
+private theorem _root_.Stacks.adicCompletion_noetherian_completeLocal
     {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG)
     [IsNoetherianRing (R ⧸ I)] [IsLocalRing (R ⧸ I)]
     [IsAdicComplete (maximalIdeal (R ⧸ I)) (R ⧸ I)] :
@@ -3092,7 +3092,7 @@ private theorem adicCompletion_noetherian_completeLocal
       IsAdicComplete (maximalIdeal (AdicCompletion I R)) (AdicCompletion I R) := by
   let D := AdicCompletion I R
   let K := I.map (algebraMap R D)
-  have : IsNoetherianRing D := (completion_noetherian R I inferInstance hI).1
+  have : IsNoetherianRing D := (Stacks.completion_noetherian R I inferInstance hI).1
   have : IsAdicComplete K D := AdicCompletion.isAdicComplete_self I hI
   let e : D ⧸ K ≃+* R ⧸ I :=
     (Ideal.quotEquivOfEq (AdicCompletion.ker_evalOneₐ_eq_map I hI).symm).trans
@@ -3112,7 +3112,7 @@ private theorem adicCompletion_noetherian_completeLocal
       (inferInstance : IsAdicComplete (maximalIdeal (R ⧸ I)) (R ⧸ I))
     change IsAdicComplete ((maximalIdeal (R ⧸ I)).map e.symm.toRingHom) (D ⧸ K) at he
     rwa [IsLocalRing.map_maximalIdeal_of_surjective e.symm.toRingHom e.symm.surjective] at he
-  refine ⟨inferInstance, inferInstance, IsAdicComplete.of_quotient K (maximalIdeal D) ?_⟩
+  refine ⟨inferInstance, inferInstance, Stacks.IsAdicComplete.of_quotient K (maximalIdeal D) ?_⟩
   apply (IsAdicComplete.map_algebraMap_iff (S := D ⧸ K) (maximalIdeal D) (D ⧸ K)).mp
   rw [Ideal.Quotient.algebraMap_eq,
     IsLocalRing.map_maximalIdeal_of_surjective (Ideal.Quotient.mk K) Ideal.Quotient.mk_surjective]
@@ -3120,7 +3120,7 @@ private theorem adicCompletion_noetherian_completeLocal
 
 /-- A commutative square of rings induces the compatible map from its tensor
 product, and it carries extended ideals to the corresponding extended ideals. -/
-private theorem exists_tensorProduct_map
+private theorem _root_.Stacks.exists_tensorProduct_map
     {A A' B C : Type*} [CommRing A] [CommRing A'] [CommRing B] [CommRing C]
     (f : A →+* A') (g : A' →+* B) (a : A →+* C) (c : C →+* B)
     (hc : c.comp a = g.comp f) :
@@ -3153,7 +3153,7 @@ private theorem exists_tensorProduct_map
 
 /-- For a square of local homomorphisms, surjectivity on the special fibre
 and on the base implies surjectivity on complete local algebras. -/
-private theorem surjective_of_surjective_base_of_surjective_specialFiber
+private theorem _root_.Stacks.surjective_of_surjective_base_of_surjective_specialFiber
     {A A' B C : Type*}
     [CommRing A] [IsLocalRing A] [CommRing A'] [IsLocalRing A']
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
@@ -3167,7 +3167,7 @@ private theorem surjective_of_surjective_base_of_surjective_specialFiber
     Function.Surjective c := by
   let I := (maximalIdeal A).map a
   have hI : I ≤ maximalIdeal C := map_maximalIdeal_le a
-  have : IsAdicComplete I C := isAdicComplete_of_le_maximalIdeal inferInstance hI
+  have : IsAdicComplete I C := Stacks.isAdicComplete_of_le_maximalIdeal inferInstance hI
   have hmap : I.map c = (maximalIdeal A').map g := by
     dsimp only [I]
     rw [Ideal.map_map, hc, ← Ideal.map_map,
@@ -3180,7 +3180,7 @@ private theorem surjective_of_surjective_base_of_surjective_specialFiber
 
 /-- A formally smooth special fibre admits a complete local lift with a
 compatible local map to the original algebra. -/
-private theorem exists_completeLocal_lift_with_local_map
+private theorem _root_.Stacks.exists_completeLocal_lift_with_local_map
     {A : Type u} {A' : Type v} {B : Type w}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A]
@@ -3192,7 +3192,7 @@ private theorem exists_completeLocal_lift_with_local_map
     (g : A' →+* B) [IsLocalHom g]
     (hf : Function.Bijective (ResidueField.map f))
     (hB : letI : Algebra A' B := g.toAlgebra
-      RingHom.FormallySmoothNAdic.{max u v w}
+      Stacks.RingHom.FormallySmoothNAdic.{max u v w}
         (algebraMap (ResidueField A') (ResidueField A' ⊗[A'] B))
         (maximalIdeal (ResidueField A' ⊗[A'] B))) :
     ∃ (C : Type (max u v w)) (_ : CommRing C) (_ : IsNoetherianRing C)
@@ -3200,7 +3200,7 @@ private theorem exists_completeLocal_lift_with_local_map
       (a : A →+* C) (_ : IsLocalHom a)
       (c : C →+* B) (_ : IsLocalHom c),
       c.comp a = g.comp f ∧
-      RingHom.FormallySmoothNAdic.{max u v w} a (maximalIdeal C) ∧
+      Stacks.RingHom.FormallySmoothNAdic.{max u v w} a (maximalIdeal C) ∧
       (letI : Algebra A A' := f.toAlgebra
        letI : Algebra A' B := g.toAlgebra
        letI : Algebra A C := a.toAlgebra
@@ -3222,16 +3222,16 @@ private theorem exists_completeLocal_lift_with_local_map
   let : Algebra (ResidueField A) F :=
     ((algebraMap (ResidueField A') F).comp (ResidueField.map f)).toAlgebra
   obtain ⟨C, hC, hnC, hlC, hcC, a, hla, ha, ⟨e⟩⟩ :=
-    exists_completeLocal_lift_for_specialFiber f g hf hB
+    Stacks.exists_completeLocal_lift_for_specialFiber f g hf hB
   let : CommRing C := hC
   let : IsNoetherianRing C := hnC
   let : IsLocalRing C := hlC
   let : IsAdicComplete (maximalIdeal C) C := hcC
   let : IsLocalHom a := hla
   let : Algebra A C := a.toAlgebra
-  obtain ⟨ψ, hψ, hψa, hψe⟩ := exists_quotient_map_of_specialFiber_equiv f g a e
-  obtain ⟨c, hlc, hca, hcψ⟩ := exists_local_lift_of_formallySmoothNAdic a
-    (formallySmoothNAdic_universe_down.{u, max u v w, w, max u v} a _ ha)
+  obtain ⟨ψ, hψ, hψa, hψe⟩ := Stacks.exists_quotient_map_of_specialFiber_equiv f g a e
+  obtain ⟨c, hlc, hca, hcψ⟩ := Stacks.exists_local_lift_of_formallySmoothNAdic a
+    (Stacks.formallySmoothNAdic_universe_down.{u, max u v w, w, max u v} a _ ha)
     (g.comp f) ((maximalIdeal A').map g) (map_maximalIdeal_le g) ψ hψ hψa
   let er : (ResidueField A ⊗[A] C) ≃+* F := e.toRingEquiv
   have he (x : ResidueField A) :
@@ -3257,7 +3257,7 @@ private theorem exists_completeLocal_lift_with_local_map
 
 /-- Base change along a local map inducing an isomorphism on residue fields
 preserves the special fibre, compatibly with the map from the original algebra. -/
-private theorem exists_tensorProduct_quotient_equiv
+private theorem _root_.Stacks.exists_tensorProduct_quotient_equiv
     {A A' C : Type*} [CommRing A] [IsLocalRing A]
     [CommRing A'] [IsLocalRing A'] [CommRing C]
     (f : A →+* A') [IsLocalHom f] (hf : Function.Bijective (ResidueField.map f))
@@ -3285,7 +3285,7 @@ private theorem exists_tensorProduct_quotient_equiv
 
 /-- Quotients of a completed algebra by powers of an extended ideal agree
 with the corresponding quotients before completion. -/
-private theorem exists_quotient_completion_linearEquiv
+private theorem _root_.Stacks.exists_quotient_completion_linearEquiv
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (I : Ideal R) (hI : I.FG) (n : ℕ) :
     let D := AdicCompletion (I.map (algebraMap R S)) S
@@ -3305,14 +3305,14 @@ private theorem exists_quotient_completion_linearEquiv
     (Submodule.Quotient.restrictScalarsEquiv R (J ^ n • (⊤ : Submodule S D)))
   let eS := (Submodule.quotEquivOfEq _ _ hS.symm).trans
     (Submodule.Quotient.restrictScalarsEquiv R (J ^ n • (⊤ : Submodule S S)))
-  let e := eD.trans (((AdicCompletion.quotPowSMulTopEquiv (hI.map _) S n).restrictScalars R).trans
+  let e := eD.trans (((Stacks.AdicCompletion.quotPowSMulTopEquiv (hI.map _) S n).restrictScalars R).trans
     eS.symm)
   exact ⟨e.extendScalarsOfSurjective Ideal.Quotient.mk_surjective⟩
 
 /-- A Noetherian local completion of a flat algebra is flat over the
 Noetherian base if the ideal of completion is extended from the base. -/
 @[ega "0 7.6.13" "special case"]
-private theorem flat_adicCompletion_of_isNoetherian_local
+private theorem _root_.Stacks.flat_adicCompletion_of_isNoetherian_local
     {R S : Type*} [CommRing R] [IsNoetherianRing R]
     [CommRing S] [Algebra R S] [Module.Flat R S]
     (I : Ideal R)
@@ -3322,7 +3322,7 @@ private theorem flat_adicCompletion_of_isNoetherian_local
   let D := AdicCompletion (I.map (algebraMap R S)) S
   have hflat (n : ℕ) : Module.Flat (R ⧸ I ^ (n + 1))
       (D ⧸ (I ^ (n + 1) • (⊤ : Submodule R D))) := by
-    obtain ⟨e⟩ := exists_quotient_completion_linearEquiv (S := S) I
+    obtain ⟨e⟩ := Stacks.exists_quotient_completion_linearEquiv (S := S) I
       I.fg_of_isNoetherianRing (n + 1)
     have : Module.Flat (R ⧸ I ^ (n + 1))
         (S ⧸ (I ^ (n + 1) • (⊤ : Submodule R S))) :=
@@ -3341,11 +3341,11 @@ private theorem flat_adicCompletion_of_isNoetherian_local
       exact not_not.mp hx
   have : IsLocalizedModule.AtPrime (maximalIdeal D) (LinearMap.id : D →ₗ[D] D) :=
     isLocalizedModule_id _ D D
-  exact Module.Flat.of_flat_quotient_pow I D hflat (maximalIdeal D) hK D LinearMap.id
+  exact Stacks.Module.Flat.of_flat_quotient_pow I D hflat (maximalIdeal D) hK D LinearMap.id
 
 /-- Completeness for a positive power of an ideal implies completeness for
 the ideal itself. -/
-private theorem isAdicComplete_of_pow
+private theorem _root_.Stacks.isAdicComplete_of_pow
     {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (I : Ideal R) (k : ℕ) (hk : 1 ≤ k) [IsAdicComplete (I ^ k) M] :
     IsAdicComplete I M where
@@ -3362,7 +3362,7 @@ private theorem isAdicComplete_of_pow
 
 /-- A finite algebra over a complete local ring is complete along an ideal
 whose power lies in the extended maximal ideal. -/
-private theorem isAdicComplete_of_finite_of_pow_le
+private theorem _root_.Stacks.isAdicComplete_of_finite_of_pow_le
     {R S : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R]
     [CommRing S] [Algebra R S] [Module.Finite R S]
@@ -3370,19 +3370,19 @@ private theorem isAdicComplete_of_finite_of_pow_le
     IsAdicComplete J S := by
   have : IsNoetherianRing S := IsNoetherianRing.of_finite R S
   have : IsAdicComplete (maximalIdeal R) S :=
-    isAdicComplete_of_iInf_smul_eq_bot (maximalIdeal R)
+    Stacks.isAdicComplete_of_iInf_smul_eq_bot (maximalIdeal R)
       (IsHausdorff.iInf_pow_smul (inferInstance : IsHausdorff (maximalIdeal R) S))
   have hc : IsAdicComplete ((maximalIdeal R).map (algebraMap R S)) S :=
     (IsAdicComplete.map_algebraMap_iff (S := S) (maximalIdeal R) S).mpr inferInstance
   have : IsAdicComplete (J ^ (k + 1)) S :=
-    isAdicComplete_of_le_of_fg_of_isAdicComplete
+    Stacks.isAdicComplete_of_le_of_fg_of_isAdicComplete
       ((Ideal.pow_le_pow_right (Nat.le_succ k)).trans hk) hc
       (J ^ (k + 1)).fg_of_isNoetherianRing
-  exact isAdicComplete_of_pow J (k + 1) (by omega)
+  exact Stacks.isAdicComplete_of_pow J (k + 1) (by omega)
 
 /-- In a square with finite base map, a map surjective on the special fibre
 is finite when the upper left ring is complete local. -/
-private theorem finite_of_finite_base_of_surjective_specialFiber
+private theorem _root_.Stacks.finite_of_finite_base_of_surjective_specialFiber
     {A A' B C : Type*}
     [CommRing A] [IsLocalRing A] [CommRing A'] [IsLocalRing A']
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
@@ -3417,8 +3417,8 @@ private theorem finite_of_finite_base_of_surjective_specialFiber
       _ = ((maximalIdeal A).map a).map (algebraMap C T) := by
         rw [Ideal.map_map, hbase, ← Ideal.map_map]
       _ ≤ (maximalIdeal C).map (algebraMap C T) := Ideal.map_mono (map_maximalIdeal_le a)
-  have : IsAdicComplete J T := isAdicComplete_of_finite_of_pow_le J hpow
-  obtain ⟨t, htC, htA', hmap⟩ := exists_tensorProduct_map f g a c hc
+  have : IsAdicComplete J T := Stacks.isAdicComplete_of_finite_of_pow_le J hpow
+  obtain ⟨t, htC, htA', hmap⟩ := Stacks.exists_tensorProduct_map f g a c hc
   have hJ : J.map t = (maximalIdeal A').map g := hmap _
   have : IsHausdorff (J.map t) B := by
     rw [hJ]
@@ -3438,7 +3438,7 @@ private theorem finite_of_finite_base_of_surjective_specialFiber
 
 /-- Injectivity on the reduction before completion identifies the inverse
 image of the ideal under any extension to the completion. -/
-private theorem mem_map_of_quotient_extension
+private theorem _root_.Stacks.mem_map_of_quotient_extension
     {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (hI : I.FG) (f : R →+* S)
     (q : AdicCompletion I R →+* S)
@@ -3474,7 +3474,7 @@ private theorem mem_map_of_quotient_extension
 open Module.Flat in
 /-- The local flatness criterion makes a map into a flat module injective
 when its reduction modulo the maximal ideal is injective. -/
-private theorem injective_of_flat_of_comap_maximalIdeal_le
+private theorem _root_.Stacks.injective_of_flat_of_comap_maximalIdeal_le
     {R S B : Type*} [CommRing R] [IsLocalRing R]
     [CommRing S] [IsNoetherianRing S] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -3484,7 +3484,7 @@ private theorem injective_of_flat_of_comap_maximalIdeal_le
       s ∈ (maximalIdeal R).map (algebraMap R S)) :
     Function.Injective q := by
   refine
-    (injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_isNoetherianRing
+    (Stacks.Module.Flat.injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_isNoetherianRing
       (S := S) q.toLinearMap ?_).1
   apply (injective_iff_map_eq_zero _).mpr
   intro z hz
@@ -3509,7 +3509,7 @@ The completed base change of `C` to `A'` is again Noetherian, complete, local, a
 is, finite when `A → A'` is finite, and the completed base-change map is an isomorphism when
 `A' → B` is flat. -/
 @[stacks 07NS, ega "0 22.2.7" "(i)"]
-public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
+public theorem _root_.Stacks.exists_completeLocal_formallySmooth_lift_with_baseChange
     {A : Type u} {A' : Type v} {B : Type w}
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A]
@@ -3521,7 +3521,7 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
     (g : A' →+* B) [IsLocalHom g]
     (hf : Function.Bijective (ResidueField.map f))
     (hB : letI : Algebra A' B := g.toAlgebra
-      RingHom.FormallySmoothNAdic.{max u v w}
+      Stacks.RingHom.FormallySmoothNAdic.{max u v w}
         (algebraMap (ResidueField A') (ResidueField A' ⊗[A'] B))
         (maximalIdeal (ResidueField A' ⊗[A'] B))) :
     ∃ (C : Type (max u v w)) (_ : CommRing C) (_ : IsNoetherianRing C)
@@ -3529,7 +3529,7 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
       (a : A →+* C) (_ : IsLocalHom a)
       (c : C →+* B) (_ : IsLocalHom c),
       c.comp a = g.comp f ∧
-      RingHom.FormallySmoothNAdic.{max u v w} a (maximalIdeal C) ∧
+      Stacks.RingHom.FormallySmoothNAdic.{max u v w} a (maximalIdeal C) ∧
       (letI : Algebra A A' := f.toAlgebra
        letI : Algebra A' B := g.toAlgebra
        letI : Algebra A C := a.toAlgebra
@@ -3567,7 +3567,7 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
          (g.Flat → Function.Bijective q)) :=
   by
   obtain ⟨C, hC, hnC, hlC, hcomplC, a, hla, c, hlc, hca, ha, hF⟩ :=
-    exists_completeLocal_lift_with_local_map f g hf hB
+    Stacks.exists_completeLocal_lift_with_local_map f g hf hB
   let : CommRing C := hC
   have : IsNoetherianRing C := hnC
   have : IsLocalRing C := hlC
@@ -3584,9 +3584,9 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
   let i : A' →+* T := Algebra.TensorProduct.includeRight.toRingHom
   let J := (maximalIdeal A').map i
   let L := (maximalIdeal A').map g
-  obtain ⟨t, htC, htA', htmap⟩ := exists_tensorProduct_map f g a c hca
+  obtain ⟨t, htC, htA', htmap⟩ := Stacks.exists_tensorProduct_map f g a c hca
   have hJL : J.map t = L := htmap _
-  obtain ⟨eT, heT⟩ := exists_tensorProduct_quotient_equiv (C := C) f hf
+  obtain ⟨eT, heT⟩ := Stacks.exists_tensorProduct_quotient_equiv (C := C) f hf
   let eB := Algebra.TensorProduct.quotIdealMapEquivQuotTensor B (maximalIdeal A')
   let e₀ : T ⧸ J ≃+* B ⧸ L := (eT.trans e.toRingEquiv).trans eB.symm.toRingEquiv
   have hCT : Function.Surjective ((Ideal.Quotient.mk J).comp (algebraMap C T)) := by
@@ -3627,18 +3627,18 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
   have : IsLocalRing (T ⧸ J) :=
     IsLocalRing.of_surjective' e₀.symm.toRingHom e₀.symm.surjective
   have : IsAdicComplete (maximalIdeal (B ⧸ L)) (B ⧸ L) :=
-    isAdicComplete_of_surjective_07ns (Ideal.Quotient.mk L) Ideal.Quotient.mk_surjective
+    Stacks.isAdicComplete_of_surjective_07ns (Ideal.Quotient.mk L) Ideal.Quotient.mk_surjective
   have : IsAdicComplete (maximalIdeal (T ⧸ J)) (T ⧸ J) :=
-    isAdicComplete_of_surjective_07ns e₀.symm.toRingHom e₀.symm.surjective
+    Stacks.isAdicComplete_of_surjective_07ns e₀.symm.toRingHom e₀.symm.surjective
   have hJfg : J.FG := (maximalIdeal A').fg_of_isNoetherianRing.map i
-  obtain ⟨hnD, hlD, hcD⟩ := adicCompletion_noetherian_completeLocal J hJfg
+  obtain ⟨hnD, hlD, hcD⟩ := Stacks.adicCompletion_noetherian_completeLocal J hJfg
   let D := AdicCompletion J T
   have : IsNoetherianRing D := hnD
   have : IsLocalRing D := hlD
   have : IsAdicComplete L B :=
-    isAdicComplete_of_le_maximalIdeal inferInstance (map_maximalIdeal_le g)
+    Stacks.isAdicComplete_of_le_maximalIdeal inferInstance (map_maximalIdeal_le g)
   have : IsAdicComplete (J.map t) B := hJL.symm ▸ inferInstance
-  obtain ⟨q, hqt, hqsurj⟩ := exists_surjective_extension_to_adicCompletion J hJfg t (by
+  obtain ⟨q, hqt, hqsurj⟩ := Stacks.exists_surjective_extension_to_adicCompletion J hJfg t (by
     rw [hJL]
     intro z
     obtain ⟨y, hy⟩ := hψ z
@@ -3646,12 +3646,12 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
     change Ideal.Quotient.mk L (t (algebraMap C T y)) = z
     rw [show t (algebraMap C T y) = c y from DFunLike.congr_fun htC y]
     exact hy)
-  have : Module.Flat A C := flat_of_isFormallySmooth_maximalIdeal_adic a ha
+  have : Module.Flat A C := Stacks.flat_of_isFormallySmooth_maximalIdeal_adic a ha
   let : Algebra A' T := Algebra.TensorProduct.rightAlgebra
   let ec : T ≃ₐ[A'] A' ⊗[A] C := (Algebra.TensorProduct.commRight A A' C).symm
   have : Module.Flat A' T := Module.Flat.of_linearEquiv ec.toLinearEquiv
   have hflatD : Module.Flat A' D :=
-    flat_adicCompletion_of_isNoetherian_local (S := T) (maximalIdeal A')
+    Stacks.flat_adicCompletion_of_isNoetherian_local (S := T) (maximalIdeal A')
   have hA'D : algebraMap A' D = (algebraMap T D).comp i :=
     IsScalarTower.algebraMap_eq A' T D
   have hqg : q.comp (algebraMap A' D) = g := by
@@ -3661,13 +3661,13 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
   refine ⟨t, q, hnD, hlD, htC, htA', hqt, hcD, ?_, hqsurj, ?_, ?_, ?_⟩
   · rw [← hA'D, RingHom.flat_algebraMap_iff]
     exact hflatD
-  · exact fun h => surjective_of_surjective_base_of_surjective_specialFiber
+  · exact fun h => Stacks.surjective_of_surjective_base_of_surjective_specialFiber
       f g a c hca h hψ
-  · exact fun h => finite_of_finite_base_of_surjective_specialFiber f g a c hca h hψ
+  · exact fun h => Stacks.finite_of_finite_base_of_surjective_specialFiber f g a c hca h hψ
   · intro hg
     have : Module.Flat A' B := hg
     let qa : D →ₐ[A'] B := { __ := q, commutes' := DFunLike.congr_fun hqg }
-    refine ⟨injective_of_flat_of_comap_maximalIdeal_le qa ?_, hqsurj⟩
+    refine ⟨Stacks.injective_of_flat_of_comap_maximalIdeal_le qa ?_, hqsurj⟩
     intro d hd
     have hmod : Function.Injective (Ideal.quotientMap (J.map t) t Ideal.le_comap_map) := by
       have htinj (K : Ideal B) (hK : K = L) (h : J ≤ K.comap t) :
@@ -3677,7 +3677,7 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
         rw [ht₀]
         exact e₀.injective
       exact htinj (J.map t) hJL Ideal.le_comap_map
-    have hmem := mem_map_of_quotient_extension J hJfg t q hqt hmod d
+    have hmem := Stacks.mem_map_of_quotient_extension J hJfg t q hqt hmod d
       (by rwa [hJL])
     rw [hA'D, ← Ideal.map_map]
     exact hmem

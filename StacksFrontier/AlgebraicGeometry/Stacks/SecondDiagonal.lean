@@ -67,9 +67,10 @@ form.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -94,40 +95,41 @@ def product (𝒳₁ 𝒳₂ : CatFiberedInGroupoids.{u, v, u + 1, w} 𝒞) :
 end CategoryTheory.CatFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The diagonal `Δ : 𝒳 ⟶ 𝒳 × 𝒳` of a category fibred in groupoids over the big fppf site of
 `S`, as a 1-morphism of categories over that site: it sends an object `x` to `(x, x)` together
 with the identity identification of the two images, and a morphism `f` to the pair `(f, f)`. -/
-def diagonalBasedFunctor (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
-    𝒳.val ⥤ᵇ (CatFiberedInGroupoids.product 𝒳 𝒳).val where
-  toFunctor := TwoFibreProductOver.diagonal (Functor.comp_id 𝒳.val.p)
+def diagonalBasedFunctor (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    𝒳.val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val where
+  toFunctor := CategoryTheory.TwoFibreProductOver.diagonal (Functor.comp_id 𝒳.val.p)
   w := by rfl
 
 /-- The relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_{f, 𝒴, f} 𝒳` of a 1-morphism `f` of categories over
 the big fppf site of `S`, as a 1-morphism of categories over that site. -/
 def relativeDiagonalBasedFunctor
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (𝒴 : CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS))
     (f : 𝒳.val ⥤ᵇ 𝒴.val) :
     𝒳.val ⥤ᵇ (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f f).val where
-  toFunctor := TwoFibreProductOver.diagonal f.w
+  toFunctor := CategoryTheory.TwoFibreProductOver.diagonal f.w
   w := by rfl
 
 /-- The diagonal `Δ : 𝒳 ⟶ 𝒳 × 𝒳`, as a 1-morphism of the 2-category of categories fibred in
 groupoids over the big fppf site of `S`. -/
 def diagonal
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)) :
-    𝒳 ⟶ CatFiberedInGroupoids.product 𝒳 𝒳 :=
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)) :
+    𝒳 ⟶ CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳 :=
   Bicategory.InducedBicategory.mkHom (diagonalBasedFunctor B S hS 𝒳)
 
 /-- The relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_{f, 𝒴, f} 𝒳` of a 1-morphism `f`, as a 1-morphism of
 the 2-category of categories fibred in groupoids over the big fppf site of `S`. -/
 def relativeDiagonal
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) : 𝒳 ⟶ twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom :=
   Bicategory.InducedBicategory.mkHom (relativeDiagonalBasedFunctor B S hS 𝒳 𝒴 f.hom)
 
@@ -136,7 +138,7 @@ def relativeDiagonal
 `AlgebraicGeometry.Stack.HasRepresentableDiagonal` is stated with is the one underlying
 `CategoryTheory.CatFiberedInGroupoids.product`. -/
 lemma hasRepresentableDiagonal_iff
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     HasRepresentableDiagonal B S hS 𝒳 ↔
       IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳) :=
   Iff.rfl
@@ -147,13 +149,14 @@ diagonal `Δ_Δ : 𝒳 ⟶ 𝒳 ×_{Δ, 𝒳 × 𝒳, Δ} 𝒳` with the compari
 `CategoryTheory.TwoFibreProductOver.isEquivalenceOver_toRelativeInertia`) gives the neutral
 section `x ↦ (x, 𝟙 x)`. This is the first step of the proof of Stacks 07WG. -/
 lemma secondDiagonal_comp_toRelativeInertia
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
-    (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
           (diagonalBasedFunctor B S hS 𝒳)).toFunctor ⋙
-        TwoFibreProductOver.toRelativeInertia (Functor.comp_id 𝒳.val.p) =
-      RelativeInertia.neutralSection 𝒳.val.p :=
-  TwoFibreProductOver.diagonal_comp_toRelativeInertia (Functor.comp_id 𝒳.val.p)
+        CategoryTheory.TwoFibreProductOver.toRelativeInertia (Functor.comp_id 𝒳.val.p) =
+      CategoryTheory.RelativeInertia.neutralSection 𝒳.val.p :=
+  CategoryTheory.TwoFibreProductOver.diagonal_comp_toRelativeInertia (Functor.comp_id 𝒳.val.p)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

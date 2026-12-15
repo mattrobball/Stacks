@@ -42,18 +42,20 @@ affine-locality statements of the two conjuncts: for pseudo-coherence
 * [The Stacks Project, Definition 15.85.1 (0DHS)](https://stacks.math.columbia.edu/tag/0DHS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Stacks 0DI2.** Let `f : X ⟶ S` be a morphism of schemes which is flat and locally of finite
 presentation, and let `E` be an object of the derived category of `𝒪_X`-modules all of whose
@@ -69,21 +71,21 @@ cohomology sheaves are quasi-coherent. The following are equivalent:
 `(X, f⁻¹𝒪_S)`, and `𝒪_S(V)`-perfectness of `RΓ(U, E)` is Stacks 0DHS for the chart ring map
 `f.appLE V U e`, which is flat and of finite presentation. -/
 @[stacks 0DI2]
-public theorem isPerfectRelativeTo_tfae [Flat f] [LocallyOfFinitePresentation f]
+public theorem isPerfectRelativeTo_tfae [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
     List.TFAE
       [IsPerfectRelativeTo f
           (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
             (RingedSpace.inverseImage S.toRingedSpace f.base)) E,
-        ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+        ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
           (e : U ≤ f ⁻¹ᵁ V), SectionsRelativelyPerfect f E hV hU e,
         ∃ (ι : Type u) (V : ι → S.affineOpens),
           (⨆ i, (V i : S.Opens)) = ⊤ ∧
             ∀ i, ∃ (κ : Type u) (U : κ → X.affineOpens) (hle : ∀ j, (U j).val ≤ f ⁻¹ᵁ (V i).val),
               (⨆ j, (U j : X.Opens)) = f ⁻¹ᵁ (V i).val ∧
                 ∀ j, SectionsRelativelyPerfect f E (V i).property (U j).property (hle j)] := by
-  have key : ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+  have key : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (e : U ≤ f ⁻¹ᵁ V), SectionsRelativelyPerfect f E hV hU e ↔
         (RingedSpace.IsPseudoCoherent
             ((RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E) ∧
@@ -115,3 +117,4 @@ public theorem isPerfectRelativeTo_tfae [Flat f] [LocallyOfFinitePresentation f]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

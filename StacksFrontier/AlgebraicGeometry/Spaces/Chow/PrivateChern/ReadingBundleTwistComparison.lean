@@ -39,13 +39,15 @@ inverse images of modules are not unfolded in this file.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
@@ -63,8 +65,8 @@ attribute [local irreducible] AlgebraicGeometry.Space.modulePullback
   AlgebraicGeometry.Space.QuasiCoherentDescent.pullbackComparison
   AlgebraicGeometry.Space.modulePullbackCompIso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The reading bundle over the presenting chart lies over `X` as the presenting chart bundle
@@ -341,3 +343,4 @@ theorem exists_iso_readingBundleSpaceMap_quotient {T : BigFppfOver B S hS}
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

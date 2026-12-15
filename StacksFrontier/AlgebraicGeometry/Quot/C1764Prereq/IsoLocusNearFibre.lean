@@ -47,6 +47,7 @@ triviality of `ω_{X/S}` from a fibre to a neighbourhood of it.
 * [Stacks Project, Tag 0E6Y](https://stacks.math.columbia.edu/tag/0E6Y)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -54,11 +55,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Space.pointTopology
@@ -69,7 +71,7 @@ namespace C1764Prereq
 
 section Generic
 
-variable {S : Scheme.{u}} {hS : B.Contains S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Surjectivity of a pulled back map is read on the support of the cokernel.** For a map
 `σ : M ⟶ L` of quasi-coherent `𝒪_X`-modules with `L` of finite type and a morphism `g : W ⟶ X`,
@@ -77,14 +79,14 @@ the pullback `g^*σ` is surjective exactly when no point of `W` maps into `Supp(
 is right exact, so `Coker(g^*σ) = g^*Coker σ`, whose support is `g⁻¹(Supp(Coker σ))`
 (Stacks 07TZ), and a module vanishes exactly when its support is empty. -/
 theorem epi_modulePullback_map_iff_forall_not_mem {X W : AlgebraicSpaces B S hS}
-    {M L : Space.Modules.{u, u} B S hS X.obj X.property} (hMq : M.IsQuasicoherentOnSite)
-    (hLq : L.IsQuasicoherentOnSite) (hLft : SheafOfModules.IsFiniteTypeOnSite L) (σ : M ⟶ L)
+    {M L : Space.Modules.{u, u} B S hS X.obj X.property} (hMq : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hLq : (SheafOfModules.IsQuasicoherentOnSite L)) (hLft : SheafOfModules.IsFiniteTypeOnSite L) (σ : M ⟶ L)
     (g : W ⟶ X) :
     Epi ((Space.modulePullback B S hS g).map σ) ↔
       ∀ w, Space.pointsMap B S hS W.obj g.hom w ∉
         Space.supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj
           (cokernel σ : Space.Modules.{u, u} B S hS X.obj X.property)) := by
-  have hCq : (cokernel σ).IsQuasicoherentOnSite :=
+  have hCq : (SheafOfModules.IsQuasicoherentOnSite (cokernel σ)) :=
     @Space.isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property M L hMq hLq σ
   have hCft :=
     Space.isFiniteTypeOnSite_cokernel_of_isFiniteTypeOnSite B S hS X.obj X.property σ hLft
@@ -127,12 +129,12 @@ theorem exists_opens_isIso_baseChange_of_epi_fibre (Y : CurveFamily B hZ)
         (Y.baseChangeHom (Space.openSubHom Y.base O)).totalMap).map σ) := by
   classical
   have hLa := Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L hL
-  have hMq : M.IsQuasicoherentOnSite := Space.isQuasicoherentOnSite_of_isInvertible B integerBase
+  have hMq : (SheafOfModules.IsQuasicoherentOnSite M) := Space.isQuasicoherentOnSite_of_isInvertible B integerBase
     hZ Y.total M (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ M hM)
-  have hLq : L.IsQuasicoherentOnSite :=
+  have hLq : (SheafOfModules.IsQuasicoherentOnSite L) :=
     Space.isQuasicoherentOnSite_of_isInvertible B integerBase hZ Y.total L hLa
   have hLft : SheafOfModules.IsFiniteTypeOnSite L := by
-    have : L.IsFinitePresentationOnSite :=
+    have : (SheafOfModules.IsFinitePresentationOnSite L) :=
       SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Space.isFiniteLocallyFreeOfRank_one_of_isInvertible B integerBase hZ Y.total L
           hLa).isFiniteLocallyFreeOnSite
@@ -157,7 +159,7 @@ theorem exists_opens_isIso_baseChange_of_epi_fibre (Y : CurveFamily B hZ)
           (yoneda.map (CurveFamily.residuePointMap B hZ Y t)) r :=
       Space.injective_pointsToScheme B integerBase hZ Y.base <| by
         rw [Space.pointsToScheme_pointsMap_yoneda, hr, hxt]
-        exact (Scheme.fromSpecResidueField_apply _ _).symm
+        exact (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _).symm
     obtain ⟨w, hw, -⟩ := Space.exists_points_of_isPullback B integerBase hZ hq x r hrx
     exact (epi_modulePullback_map_iff_forall_not_mem hMq hLq hLft σ
       (ObjectProperty.homMk q : schemeSpace V ⟶ Y.total)).1 hσ w (hw ▸ hx)
@@ -179,3 +181,5 @@ theorem exists_opens_isIso_baseChange_of_epi_fibre (Y : CurveFamily B hZ)
 end C1764Prereq
 
 end AlgebraicGeometry
+end
+end Stacks

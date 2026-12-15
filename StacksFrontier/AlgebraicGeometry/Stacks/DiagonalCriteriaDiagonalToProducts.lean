@@ -75,16 +75,18 @@ over `(𝒞/U) × (𝒞/U) = 𝒞/(U ×_S U)`, so it needs Stacks 02X2 in the fo
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PresheafOfCategories
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf site of `S` has binary products: the product of two schemes over `S` is their
 fibre product over `S`, which the site has because the category of schemes of `B` has pullbacks. -/
@@ -104,12 +106,12 @@ private theorem isEquivalence_comp' {A : Type*} [Category A] {Bb : Type*} [Categ
 the base, via the identity, is fibred in groupoids. -/
 private theorem isFiberedInGroupoids_structureFunctor_id {𝒞 : Type*} [Category 𝒞]
     {A : Type*} [Category A] {Bb : Type*} [Category Bb] (p : A ⥤ 𝒞) (q : Bb ⥤ 𝒞)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) :
-    (TwoFibreProductOver.structureFunctor p q (𝟭 𝒞) p q).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids p q (𝟭 _) p q hp hq
-    Functor.isFiberedInGroupoids_id rfl rfl
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor p q (𝟭 𝒞) p q)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p q (𝟭 _) p q hp hq
+    CategoryTheory.Functor.isFiberedInGroupoids_id rfl rfl
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- If the diagonal of `𝒳` is representable by algebraic spaces, then for 1-morphisms
 `xf : 𝒞/U ⥤ 𝒳` and `yf : 𝒞/V ⥤ 𝒳` over the site, the 2-fibre product of `xf` and `yf` is
@@ -120,57 +122,57 @@ private theorem exists_isAlgebraicSpace_equivalenceOver_sliceProduct
     (hxw : xf ⋙ 𝒳.val.p = Over.forget U) (hyw : yf ⋙ 𝒳.val.p = Over.forget V) :
     ∃ G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS G ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) 𝒳.val.p xf yf)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) 𝒳.val.p xf yf)
         (discreteProjection G)) := by
-  have hpZ : (TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) (𝟭 _)
-      (Over.forget U) (Over.forget V)).IsFiberedInGroupoids :=
-    isFiberedInGroupoids_structureFunctor_id _ _ (Functor.IsFiberedInGroupoids.over_forget U)
-      (Functor.IsFiberedInGroupoids.over_forget V)
+  have hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) (𝟭 _)
+      (Over.forget U) (Over.forget V))) :=
+    isFiberedInGroupoids_structureFunctor_id _ _ (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V)
   have hte : (Over.iteratedSliceBackward (U ⨯ V) ⋙
-      TwoFibreProductOver.sliceProd U V).IsEquivalence :=
+      CategoryTheory.TwoFibreProductOver.sliceProd U V).IsEquivalence :=
     isEquivalence_comp' _ _ (Over.iteratedSliceEquiv (U ⨯ V)).symm.isEquivalence_functor
-      (TwoFibreProductOver.instIsEquivalenceSliceProd U V)
-  have hcmp := TwoFibreProductOver.isEquivalence_precomposeFst
+      (CategoryTheory.TwoFibreProductOver.instIsEquivalenceSliceProd U V)
+  have hcmp := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst
     (Over.map (U ⨯ V).hom)
-    (TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) (𝟭 _)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) (𝟭 _)
       (Over.forget U) (Over.forget V))
     𝒳.val.p (ProdP 𝒳.val.p)
-    (TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)
-    (Over.iteratedSliceBackward (U ⨯ V) ⋙ TwoFibreProductOver.sliceProd U V) rfl
-    𝒳.isFiberedInGroupoids (Functor.IsFiberedInGroupoids.over_map (U ⨯ V).hom) hpZ hte rfl
+    (CategoryTheory.TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)
+    (Over.iteratedSliceBackward (U ⨯ V) ⋙ CategoryTheory.TwoFibreProductOver.sliceProd U V) rfl
+    𝒳.isFiberedInGroupoids (CategoryTheory.Functor.IsFiberedInGroupoids.over_map (U ⨯ V).hom) hpZ hte rfl
   obtain ⟨F, hF, ⟨e⟩⟩ := h₁ (U ⨯ V)
-    ((Over.iteratedSliceBackward (U ⨯ V) ⋙ TwoFibreProductOver.sliceProd U V) ⋙
-      TwoFibreProductOver.prodMap xf yf hxw hyw) rfl
+    ((Over.iteratedSliceBackward (U ⨯ V) ⋙ CategoryTheory.TwoFibreProductOver.sliceProd U V) ⋙
+      CategoryTheory.TwoFibreProductOver.prodMap xf yf hxw hyw) rfl
   obtain ⟨G, hG, ⟨e'⟩⟩ := exists_isAlgebraicSpace_equivalenceOver_comp_overMap B S hS (U ⨯ V)
-    (TwoFibreProductOver.fst (Over.map (U ⨯ V).hom) 𝒳.val.p (ProdP 𝒳.val.p)
-      ((Over.iteratedSliceBackward (U ⨯ V) ⋙ TwoFibreProductOver.sliceProd U V) ⋙
-        TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)) hF e
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map (U ⨯ V).hom) 𝒳.val.p (ProdP 𝒳.val.p)
+      ((Over.iteratedSliceBackward (U ⨯ V) ⋙ CategoryTheory.TwoFibreProductOver.sliceProd U V) ⋙
+        CategoryTheory.TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)) hF e
   refine ⟨G, hG, ?_⟩
-  have hQ₁ : (TwoFibreProductOver.structureFunctor (Over.map (U ⨯ V).hom) 𝒳.val.p
+  have hQ₁ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map (U ⨯ V).hom) 𝒳.val.p
       (ProdP 𝒳.val.p)
-      ((Over.iteratedSliceBackward (U ⨯ V) ⋙ TwoFibreProductOver.sliceProd U V) ⋙
-        TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
-      (Functor.IsFiberedInGroupoids.over_map (U ⨯ V).hom) 𝒳.isFiberedInGroupoids
+      ((Over.iteratedSliceBackward (U ⨯ V) ⋙ CategoryTheory.TwoFibreProductOver.sliceProd U V) ⋙
+        CategoryTheory.TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p))) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map (U ⨯ V).hom) 𝒳.isFiberedInGroupoids
       (isFiberedInGroupoids_structureFunctor_id _ _ 𝒳.isFiberedInGroupoids
         𝒳.isFiberedInGroupoids)
       rfl rfl
-  have hTgt : (TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) 𝒳.val.p
-      xf yf).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids (Over.forget U) (Over.forget V) 𝒳.val.p xf yf
-      (Functor.IsFiberedInGroupoids.over_forget U) (Functor.IsFiberedInGroupoids.over_forget V)
+  have hTgt : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) 𝒳.val.p
+      xf yf)) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.forget U) (Over.forget V) 𝒳.val.p xf yf
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V)
       𝒳.isFiberedInGroupoids hxw hyw
   obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence hQ₁ hTgt
-    (TwoFibreProductOver.precomposeFst (Over.map (U ⨯ V).hom)
-        (TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) (𝟭 _)
+    (CategoryTheory.TwoFibreProductOver.precomposeFst (Over.map (U ⨯ V).hom)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) (Over.forget V) (𝟭 _)
           (Over.forget U) (Over.forget V))
-        𝒳.val.p (ProdP 𝒳.val.p) (TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)
-        (Over.iteratedSliceBackward (U ⨯ V) ⋙ TwoFibreProductOver.sliceProd U V) rfl ⋙
-      TwoFibreProductOver.prodDiagComparison xf yf hxw hyw) rfl
+        𝒳.val.p (ProdP 𝒳.val.p) (CategoryTheory.TwoFibreProductOver.prodMap xf yf hxw hyw) (Diag 𝒳.val.p)
+        (Over.iteratedSliceBackward (U ⨯ V) ⋙ CategoryTheory.TwoFibreProductOver.sliceProd U V) rfl ⋙
+      CategoryTheory.TwoFibreProductOver.prodDiagComparison xf yf hxw hyw) rfl
     (isEquivalence_comp' _ _ hcmp
-      (TwoFibreProductOver.instIsEquivalenceProdDiagComparison xf yf hxw hyw))
+      (CategoryTheory.TwoFibreProductOver.instIsEquivalenceProdDiagComparison xf yf hxw hyw))
   exact ⟨k.symm.trans
-    (StacksRepresentableCFG.EquivalenceOver.ofEq TwoFibreProductOver.fst_comp_eq e')⟩
+    (StacksRepresentableCFG.EquivalenceOver.ofEq CategoryTheory.TwoFibreProductOver.fst_comp_eq e')⟩
 
 /-- **Stacks 045G, condition (1) implies condition (4).** If the diagonal of `𝒳` is representable
 by algebraic spaces, then the 2-fibre product over `𝒳` of any two scheme-valued points of `𝒳` is
@@ -194,3 +196,4 @@ theorem isRepresentableFromSchemes_of_isAlgebraicSpaceIsomPresheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

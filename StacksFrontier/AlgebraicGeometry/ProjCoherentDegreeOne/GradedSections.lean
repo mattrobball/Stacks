@@ -92,9 +92,9 @@ asks for surjectivity in *every* natural degree. Only the bounded form is availa
 `Stacks.ProjCoherentDegreeOne.exists_forall_surjective_degreeSection` produces a `q₀` above which
 the degree sections are surjective and says nothing below it. -/
 theorem surjective_degreeZeroToGlobalSections_of_le (q₀ : ℕ)
-    (h : ∀ q : ℕ, q₀ ≤ q → Function.Surjective (degreeSection 𝒜 q))
+    (h : ∀ q : ℕ, q₀ ≤ q → Function.Surjective (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 q))
     (b : ℤ) (hb : (q₀ : ℤ) ≤ b) :
-    Function.Surjective (degreeZeroToGlobalSections 𝒜 (twistGrading (S := A) 𝒜 b)) := by
+    Function.Surjective (degreeZeroToGlobalSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 b)) := by
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, b = (k : ℤ) :=
     ⟨b.toNat, (Int.toNat_of_nonneg ((Int.natCast_nonneg q₀).trans hb)).symm⟩
   intro s
@@ -115,7 +115,7 @@ theorem coeffScalar_smul_of (D : TwistedGlobalSectionsModule 𝒜 F) (a : 𝒜 0
     letI := D.moduleInst
     ((a : 𝒜 0) : A) •
         (DirectSum.of (fun k : ℤ => twistedSectionsComponent 𝒜 F k) n s :
-          twistedGlobalSections 𝒜 F) =
+          AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒜 F) =
       DirectSum.of (fun k : ℤ => twistedSectionsComponent 𝒜 F k) n (coeffScalar 𝒜 a • s) :=
   let := D.moduleInst
   (D.smul_homogeneous 0 n a s).trans
@@ -134,38 +134,38 @@ include hx hgen
 assertion (2) of [Stacks, Tag 0AG6] at `p = 0` applies to it, sections over an open being left
 exact so that their zeroth right derived functor is themselves. -/
 theorem moduleFinite_twistedSectionsComponent
-    (hF : _root_.SheafOfModules.IsCoherent F) (d : ℤ) :
+    (hF : Root.SheafOfModules.IsCoherent F) (d : ℤ) :
     Module.Finite (𝒜 0)
       ((ModuleCat.restrictScalars.{u} (coeffScalar 𝒜)).obj
         ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj 𝒜) ⊤).obj
-          (twistSheafOfModules 𝒜 F d))) :=
-  have hcoh : _root_.SheafOfModules.IsCoherent (twistSheafOfModules 𝒜 F d) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d))) :=
+  have hcoh : Root.SheafOfModules.IsCoherent (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d) :=
     AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistSheafOfModules 𝒜
       (adjoin_degreeOne_eq_top 𝒜 x hx hgen) F hF d
   have : Module.Finite (𝒜 0)
       ((ModuleCat.restrictScalars.{u} (coeffScalar 𝒜)).obj
         (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj 𝒜) ⊤).rightDerived 0).obj
-          (twistSheafOfModules 𝒜 F d))) :=
-    moduleFinite_cohomology_of_isCoherent 𝒜 x hgen (twistSheafOfModules 𝒜 F d) hcoh 0
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d))) :=
+    moduleFinite_cohomology_of_isCoherent 𝒜 x hgen (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d) hcoh 0
   Module.Finite.equiv
     (((ModuleCat.restrictScalars.{u} (coeffScalar 𝒜)).mapIso
       ((Stacks.Cohomology.sectionsFunctor
         (AlgebraicGeometry.Proj 𝒜) ⊤).rightDerivedZeroIsoSelf.app
-          (twistSheafOfModules 𝒜 F d))).toLinearEquiv)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d))).toLinearEquiv)
 
 /-- **The degree-`d` homogeneous piece of `⨁_{n ∈ ℤ} Γ(X, ℱ(n))` spans a finitely generated
 `A`-submodule.** The piece is `Γ(X, ℱ(d))`, a finite `A₀`-module, and a degree-zero coefficient
 acts through the global functions. -/
-theorem fg_span_twistedGlobalSectionsGrading (hF : _root_.SheafOfModules.IsCoherent F)
+theorem fg_span_twistedGlobalSectionsGrading (hF : Root.SheafOfModules.IsCoherent F)
     (D : TwistedGlobalSectionsModule 𝒜 F) (d : ℤ) :
     letI := D.moduleInst
     (Submodule.span A (twistedGlobalSectionsGrading 𝒜 F d :
-      Set (twistedGlobalSections 𝒜 F))).FG := by
+      Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒜 F))).FG := by
   let := D.moduleInst
   let : Module (𝒜 0) (twistedSectionsComponent 𝒜 F d) :=
     ((ModuleCat.restrictScalars.{u} (coeffScalar 𝒜)).obj
       ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj 𝒜) ⊤).obj
-        (twistSheafOfModules 𝒜 F d))).isModule
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d))).isModule
   exact Stacks.Blowup.fg_span_twistedGlobalSectionsGrading_of_moduleFinite 𝒜 F d (𝒜 0)
     (fun r => (r : A)) (fun r s => coeffScalar_smul_of 𝒜 F D r d s)
     (moduleFinite_twistedSectionsComponent 𝒜 F x hx hgen hF d)
@@ -175,7 +175,7 @@ all large degrees.** This is the dévissage of
 `../ProjTwistDegreeOneStep/Devissage.lean`, whose three inputs are assertion (1) of
 [Stacks, Tag 0AG6], assertion (3), and the surjectivity in large degrees of
 `A_q ⟶ Γ(X, 𝒪_X(q))`. -/
-theorem exists_forall_mem_degreeOneSections (hF : _root_.SheafOfModules.IsCoherent F) :
+theorem exists_forall_mem_degreeOneSections (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ B : ℤ, ∀ d : ℤ, B ≤ d →
       ∀ s : twistedSectionsComponent 𝒜 F ((1 : ℤ) + d),
         s ∈ degreeOneSections 𝒜 F d := by
@@ -191,7 +191,7 @@ theorem exists_forall_mem_degreeOneSections (hF : _root_.SheafOfModules.IsCohere
 
 /-- **Assertion (4) of [Stacks, Tag 0AG6].** For `ℱ` coherent on `X = Proj A` and every `k ∈ ℤ`
 the graded `A`-module `⨁_{d ≥ k} H⁰(X, ℱ(d))` is a finite `A`-module. -/
-theorem moduleFinite_truncation (hF : _root_.SheafOfModules.IsCoherent F)
+theorem moduleFinite_truncation (hF : Root.SheafOfModules.IsCoherent F)
     (D : TwistedGlobalSectionsModule 𝒜 F) (k : ℤ) :
     letI := D.moduleInst
     Module.Finite A (TwistedGlobalSectionsModule.truncation 𝒜 F D k) := by

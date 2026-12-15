@@ -39,8 +39,9 @@ is the unit ideal, so `I ^ n F` agrees with `F` there, and membership in a subsh
 
 public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.SubmoduleHomGlue (presheaf_map_map)
 
 universe u
@@ -51,14 +52,14 @@ namespace AlgebraicGeometry
 of a coherent module `F` over an open `W` lies in the subsheaf `I ^ n F` for every `n` if and
 only if it vanishes on some open `V ⊆ W` containing `V(I) ∩ W`. -/
 theorem forall_mem_idealPowerMultiple_iff_exists_restrict_eq_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
-    [F.IsCoherent] (W : X.Opens) (s : Γ(F, W)) :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (W : X.Opens) (s : Γ(F, W)) :
     (∀ n : ℕ, s ∈ (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple I n F).toSubmodule.obj
         (Opposite.op W)) ↔
       ∃ (V : X.Opens) (hVW : V ≤ W), (I.support : Set X) ∩ W ⊆ V ∧
         F.presheaf.map (homOfLE hVW).op s = 0 := by
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   constructor
   · intro hs
     have key : ∀ z ∈ (I.support : Set X) ∩ W, ∃ (O : X.Opens) (hO : O ≤ W), z ∈ O ∧
@@ -68,7 +69,7 @@ theorem forall_mem_idealPowerMultiple_iff_exists_restrict_eq_zero
         X.isBasis_affineOpens.exists_subset_of_mem_open hzW W.is_open'
       replace hUW : U ≤ W := hUW
       let U' : X.affineOpens := ⟨U, hU⟩
-      have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U'
+      have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
       have : Module.Finite Γ(X, U) Γ(F, U) :=
         Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F hU
       set t := F.presheaf.map (homOfLE hUW).op s with ht_def
@@ -124,8 +125,8 @@ theorem forall_mem_idealPowerMultiple_iff_exists_restrict_eq_zero
 global section `s` of a coherent module `F` lies in `I ^ n F` for every `n` if and only if it
 vanishes on some open neighbourhood of `V(I)`. -/
 theorem forall_mem_idealPowerMultiple_top_iff
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
-    [F.IsCoherent] (s : Γ(F, ⊤)) :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (s : Γ(F, ⊤)) :
     (∀ n : ℕ, s ∈ (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple I n F).toSubmodule.obj
         (Opposite.op ⊤)) ↔
       ∃ V : X.Opens, (I.support : Set X) ⊆ V ∧
@@ -135,3 +136,4 @@ theorem forall_mem_idealPowerMultiple_top_iff
   exact ⟨fun ⟨V, _, h₁, h₂⟩ => ⟨V, h₁, h₂⟩, fun ⟨V, h₁, h₂⟩ => ⟨V, le_top, h₁, h₂⟩⟩
 
 end AlgebraicGeometry
+end Stacks

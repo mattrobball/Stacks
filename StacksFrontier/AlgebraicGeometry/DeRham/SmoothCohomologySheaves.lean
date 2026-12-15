@@ -121,7 +121,7 @@ are baked at the standard one.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -193,7 +193,7 @@ isomorphism between them, granted the hypotheses the source does not discharge. 
 def deRhamFirstPageFlat (p q : ℤ) : Modules (inverseImageBase g) :=
   (pushforward (toInverseImageBase g)).obj
     (((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj
-      (Scheme.Hom.relativeDifferentialForms g p)).obj (deRhamCohomologySheaf f q))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g p)).obj (deRhamCohomologySheaf f q))
 
 /-- **The first page of [Stacks, Tag 0FMM] in the flat case of [Stacks, Tag 0FMN].** If the de
 Rham cohomology sheaves `ℋ^q_dR(X/Y)` are flat `𝒪_Y`-modules then
@@ -214,7 +214,7 @@ def deRhamFirstPageIsoFlat (d : FlatDegenerateDerivedTensor Y)
       (deRhamCohomologySheaf f q)) (p q : ℤ) :
     deRhamFirstPage f g p q ≅ deRhamFirstPageFlat f g p q :=
   (pushforward (toInverseImageBase g)).mapIso
-    (d (Scheme.Hom.relativeDifferentialForms g p)
+    (d (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g p)
       (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f)) (fun i => hflat i) q)
 
 /-- **The spectral sequence of [Stacks, Tag 0FMM] with the first page of [Stacks, Tag 0FMN].**
@@ -239,15 +239,15 @@ theorem exists_boundedDeRhamSpectralSequence_flat
       IsZero (higherDirectImage (derivedRelativePushforward f g)
         (K.filtration.obj (op p)) n))
     (hgr : ∀ p q : ℤ, Nonempty (higherDirectImage (derivedRelativePushforward f g)
-      ((FilteredObject.gr p).obj K) (p + q) ≅ deRhamFirstPage f g p q))
+      ((CategoryTheory.FilteredObject.gr p).obj K) (p + q) ≅ deRhamFirstPage f g p q))
     (d : FlatDegenerateDerivedTensor Y)
     (hflat : ∀ q : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf)
       (deRhamCohomologySheaf f q)) :
     ∃ E : CohomologicalSpectralSequence
         (SheafOfModules.{u} (structureSheafRing (inverseImageBase g))) 1,
-      _root_.IsBounded E ∧
+      IsBounded E ∧
       (∀ p q : ℤ, Nonempty ((E.page 1).X (p, q) ≅ deRhamFirstPageFlat f g p q)) ∧
-      SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) := by
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) := by
   obtain ⟨E, hbdd, hpage, habuts⟩ :=
     exists_boundedDeRhamSpectralSequence f g K hKX hexh hvanish hgr
   exact ⟨E, hbdd, fun p q => ⟨(hpage p q).some ≪≫ deRhamFirstPageIsoFlat f g d hflat p q⟩,

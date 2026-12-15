@@ -75,7 +75,7 @@ transports bijectivity of the canonical map along an equality of the lengths.
 
 namespace Stacks.QuasiregularSequence.BasicOpenSpread
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 section Reindex
 
@@ -419,20 +419,20 @@ public theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] {M : Type*
     [Module R M] [Module.Finite R M] (p : Ideal R) [p.IsPrime] (rs : List R) (Rₚ : Type*)
     [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p] (Mₚ : Type*) [AddCommGroup Mₚ]
     [Module R Mₚ] [Module Rₚ Mₚ] [IsScalarTower R Rₚ Mₚ] (fₚ : M →ₗ[R] Mₚ)
-    [IsLocalizedModule p.primeCompl fₚ] (hp : IsQuasiRegular Mₚ (rs.map (algebraMap R Rₚ))) :
+    [IsLocalizedModule p.primeCompl fₚ] (hp : RingTheory.Sequence.IsQuasiRegular Mₚ (rs.map (algebraMap R Rₚ))) :
     ∃ g ∉ p,
       ∀ (Rg : Type*) [CommRing Rg] [Algebra R Rg] [IsLocalization.Away g Rg] (Mg : Type*)
         [AddCommGroup Mg] [Module R Mg] [Module Rg Mg] [IsScalarTower R Rg Mg] (fg : M →ₗ[R] Mg)
         [IsLocalizedModule (Submonoid.powers g) fg],
-        IsQuasiRegular Mg (rs.map (algebraMap R Rg)) := by
+        RingTheory.Sequence.IsQuasiRegular Mg (rs.map (algebraMap R Rg)) := by
   obtain ⟨g, hg, hgk⟩ :=
     exists_mem_forall_smul_ker_eq_zero (M := M) (fun i : Fin rs.length => rs[i]) p.primeCompl
       ((bijective_quasiRegularCanonicalMap_localization_iff p.primeCompl _ Rₚ Mₚ fₚ).1
-        ((isQuasiRegular_map_iff rs Rₚ Mₚ).1 hp))
+        ((RingTheory.Sequence.isQuasiRegular_map_iff rs Rₚ Mₚ).1 hp))
   refine ⟨g, hg, ?_⟩
   intro Rg _ _ _ Mg _ _ _ _ fg _
   refine
-    (isQuasiRegular_map_iff rs Rg Mg).2
+    (RingTheory.Sequence.isQuasiRegular_map_iff rs Rg Mg).2
       ((bijective_quasiRegularCanonicalMap_localization_iff (Submonoid.powers g) _ Rg Mg fg).2
         fun k hk => ⟨g, Submonoid.mem_powers g, hgk k hk⟩)
 
@@ -499,17 +499,17 @@ namespace RingTheory.Sequence
 `rs = x₁, …, x_c` a sequence of elements of `R` whose image in `R_𝔭` is `M_𝔭`-quasi-regular. Then
 there is a `g ∈ R`, `g ∉ 𝔭`, such that the image of `rs` in `R_g` is `M_g`-quasi-regular. -/
 @[stacks 061Q]
-public theorem exists_notMem_isQuasiRegular_away_of_isQuasiRegular_atPrime {R : Type*} [CommRing R]
+public theorem _root_.Stacks.RingTheory.Sequence.exists_notMem_isQuasiRegular_away_of_isQuasiRegular_atPrime {R : Type*} [CommRing R]
     [IsNoetherianRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
     (p : Ideal R) [p.IsPrime] (rs : List R) (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ]
     [IsLocalization.AtPrime Rₚ p] (Mₚ : Type*) [AddCommGroup Mₚ] [Module R Mₚ] [Module Rₚ Mₚ]
     [IsScalarTower R Rₚ Mₚ] (fₚ : M →ₗ[R] Mₚ) [IsLocalizedModule p.primeCompl fₚ]
-    (hp : IsQuasiRegular Mₚ (rs.map (algebraMap R Rₚ))) :
+    (hp : Stacks.RingTheory.Sequence.IsQuasiRegular Mₚ (rs.map (algebraMap R Rₚ))) :
     ∃ g ∉ p,
       ∀ (Rg : Type*) [CommRing Rg] [Algebra R Rg] [IsLocalization.Away g Rg] (Mg : Type*)
         [AddCommGroup Mg] [Module R Mg] [Module Rg Mg] [IsScalarTower R Rg Mg] (fg : M →ₗ[R] Mg)
         [IsLocalizedModule (Submonoid.powers g) fg],
-        IsQuasiRegular Mg (rs.map (algebraMap R Rg)) :=
+        Stacks.RingTheory.Sequence.IsQuasiRegular Mg (rs.map (algebraMap R Rg)) :=
   Stacks.QuasiregularSequence.BasicOpenSpread.solution p rs Rₚ Mₚ fₚ hp
 
 end RingTheory.Sequence

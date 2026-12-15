@@ -79,17 +79,19 @@ other spelling fails its type-correctness check.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules (nonvanishingLocus)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **[Stacks, Tag 0AYX] on a proper curve**: for `ℰ` and `𝒱` finite locally free of constant
 ranks `n` and `m`,
@@ -102,28 +104,28 @@ The hypotheses `hdev`, `hclosed`, `hunit` and `h0AYT` are those of the form of
 is the rank of the tensor product. The fibre rank of `𝒱` at the generic point is `m` by
 `AlgebraicGeometry.Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank`, and then every
 term is rewritten into Euler characteristics, where the identity is arithmetic. -/
-theorem curveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [IsProper f]
+theorem curveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hunit : ∀ m,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
     (hdim : topologicalKrullDim X ≤ 1) (E V : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m]
-    (h0AYT : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G),
-      topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0 →
-      ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))).IsCoherent,
+    (h0AYT : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G),
+      topologicalKrullDim (SheafOfModules.supp G) ≤ 0 →
+      ∃ hT : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G)))),
         @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))) hT =
           (n : ℤ) * @eulerCharacteristic k _ X f _ G hG)
@@ -138,9 +140,9 @@ theorem curveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [IsProper f]
             (forget₂ CommRingCat RingCat)
             ((structureSheafRing X.toRingedSpace).property)⟩).obj (E)).obj (V))) (n * m) hEV =
       (m : ℤ) * curveDegree k f hdim E n + (n : ℤ) * curveDegree k f hdim V m := by
-  have hcV : SheafOfModules.IsCoherent V :=
+  have hcV : Root.SheafOfModules.IsCoherent V :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f V m
-  have hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+  have hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f _ 1
   obtain ⟨hT, hchi⟩ :=
     exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_devissage
@@ -168,18 +170,18 @@ invertible ([Stacks, Tag 01CT] part 1) and an invertible module is finite locall
 ([Stacks, Tag 0B8M] clause 2). The invertibility witness `hMN` of the tensor product is an explicit
 hypothesis, matching the hypothesis `hadd` of
 `AlgebraicGeometry.invertibleCurveDegree_tensorPower_eq_mul`; the degree does not depend on it. -/
-theorem invertibleCurveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [IsProper f]
+theorem invertibleCurveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hunit : ∀ m,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
@@ -201,11 +203,11 @@ theorem invertibleCurveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [IsP
   have := hM
   have := hN
   have := hMN
-  have hcM : SheafOfModules.IsCoherent M :=
+  have hcM : Root.SheafOfModules.IsCoherent M :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f M 1
-  have hcN : SheafOfModules.IsCoherent N :=
+  have hcN : Root.SheafOfModules.IsCoherent N :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f N 1
-  have hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+  have hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f _ 1
   obtain ⟨hT, hchi⟩ :=
     exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_devissage_one
@@ -232,18 +234,18 @@ theorem invertibleCurveDegree_tensorSheaf_eq_add_of_devissage [IsCurve k f] [IsP
 
 This is `AlgebraicGeometry.invertibleCurveDegree_tensorPower_eq_mul` with its hypothesis `hadd`
 supplied by `AlgebraicGeometry.invertibleCurveDegree_tensorSheaf_eq_add_of_devissage`. -/
-theorem invertibleCurveDegree_tensorPower_eq_mul_of_devissage [IsCurve k f] [IsProper f]
+theorem invertibleCurveDegree_tensorPower_eq_mul_of_devissage [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hunit : ∀ m,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
@@ -268,18 +270,18 @@ everywhere.
 This is `AlgebraicGeometry.invertibleCurveDegree_pos_of_isAmple` with its hypothesis `hmul`
 supplied by `AlgebraicGeometry.invertibleCurveDegree_tensorPower_eq_mul_of_devissage`; the
 remaining hypothesis `hpos` follows from [Stacks, Tag 0B40] part 2. -/
-theorem invertibleCurveDegree_pos_of_isAmple_of_devissage [IsCurve k f] [IsProper f]
+theorem invertibleCurveDegree_pos_of_isAmple_of_devissage [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hunit : ∀ m,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
@@ -307,3 +309,4 @@ theorem invertibleCurveDegree_pos_of_isAmple_of_devissage [IsCurve k f] [IsPrope
 end AlgebraicGeometry
 
 end
+end Stacks

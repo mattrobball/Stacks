@@ -21,17 +21,19 @@ representable sheaf of `Type (u + 1)` is the coproduct of theirs.
   representable sheaves of `Type (u + 1)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cofan
 
@@ -52,17 +54,17 @@ theirs. -/
 theorem exists_affineOpens_surjective_etale_sigma' (T : BigFppfOver B S hS) :
     ∃ (ι : Type u) (X : ι → BigFppfOver B S hS) (V : BigFppfOver B S hS) (j : ∀ i, X i ⟶ V)
       (q : V ⟶ T),
-      (∀ i, IsAffine ((toScheme B S hS).obj (X i))) ∧
-      (∀ i, IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
-      #ι ≤ ((toScheme B S hS).obj T).size ∧
-      (∀ i, ((toScheme B S hS).obj (X i)).size ≤ ((toScheme B S hS).obj T).size) ∧
-      Surjective ((toScheme B S hS).map q) ∧
-      Etale ((toScheme B S hS).map q) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (X i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
+      #ι ≤ (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj T)) ∧
+      (∀ i, (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj (X i))) ≤ (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj T))) ∧
+      AlgebraicGeometry.Surjective ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((toScheme B S hS).map q) ∧
       Nonempty (IsColimit (Cofan.mk V j)) ∧
       Nonempty (IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V)
         fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i))) := by
-  set W : Scheme.{u} := (toScheme B S hS).obj T with hWdef
-  let hU (i : W.affineOpens) : B.Contains (i.val : Scheme.{u}) :=
+  set W : AlgebraicGeometry.Scheme.{u} := (toScheme B S hS).obj T with hWdef
+  let hU (i : W.affineOpens) : B.Contains (i.val : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion i.val.ι T.left.property
   let f (i : W.affineOpens) : B.obj (hU i) ⟶ T.left :=
     B.inclusion.preimage
@@ -71,14 +73,14 @@ theorem exists_affineOpens_surjective_etale_sigma' (T : BigFppfOver B S hS) :
   let g (i : W.affineOpens) : X i ⟶ T := Over.homMk (f i) (by simp [X])
   have hfmap (i : W.affineOpens) : (toScheme B S hS).map (g i) = i.val.ι :=
     B.inclusion.map_preimage _
-  have hgopen (i : W.affineOpens) : IsOpenImmersion ((toScheme B S hS).map (g i)) := by
+  have hgopen (i : W.affineOpens) : AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (g i)) := by
     rw [hfmap i]
     infer_instance
   have hgcov : ∀ x : (toScheme B S hS).obj T,
       ∃ i, x ∈ Set.range ((toScheme B S hS).map (g i)) := by
     intro x
     obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
+      ((AlgebraicGeometry.iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
     refine ⟨i, ⟨x, hxi⟩, ?_⟩
     rw [hfmap i]
     rfl
@@ -94,3 +96,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

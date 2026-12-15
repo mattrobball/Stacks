@@ -33,15 +33,17 @@ square (Stacks 01R4).
 
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A composite `α ≪≫ eqToIso e ≪≫ β.symm` of natural isomorphisms, through a common target
 `L` of `α` and `β`. -/
@@ -315,7 +317,7 @@ theorem zariskiReadingPullbackHom_square (w : j' ≫ b = a ≫ j)
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackHom j).app N) ≫
         (zariskiReadingPullbackHom a).app
             ((modulePullback B S hS (representedSpaceMap B S hS j)).obj N) ≫
@@ -325,7 +327,7 @@ theorem zariskiReadingPullbackHom_square (w : j' ≫ b = a ≫ j)
             (representedSpaceMap B S hS b) hsq).hom.app N) =
       (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
           ((zariskiReadingFunctor T).obj N)).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
             ((zariskiReadingPullbackHom b).app N) ≫
         (zariskiReadingPullbackHom j').app
             ((modulePullback B S hS (representedSpaceMap B S hS b)).obj N) := by
@@ -380,7 +382,7 @@ theorem zariskiReadingKernelIdealIso_square_left
         (kernelIdealSheafSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j') (yonedaSpaceMap j)
         (yonedaSpaceMap b) hsq) ≫ (zariskiReadingKernelIdealIso j').hom ≫
         Stacks.ClosedImmersion.idealSheafι ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
           ((zariskiReadingFunctor T).map (kernelIdealSheaf B S hS (yonedaSpaceMap j)).ι) ≫
         (Stacks.RingedSpace.pullbackFunctor
             (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map b))).map
@@ -449,3 +451,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

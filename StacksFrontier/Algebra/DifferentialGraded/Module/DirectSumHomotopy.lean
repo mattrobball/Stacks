@@ -43,8 +43,9 @@ of Stacks Tag 09JJ.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -127,3 +128,4 @@ theorem leftOrthogonal_acyclic_of_directSum
       ev.symm_apply_apply, ev.symm_apply_apply, key]
 
 end DifferentialGradedModule
+end Stacks

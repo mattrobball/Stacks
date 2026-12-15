@@ -62,9 +62,10 @@ so the second part is stated for `S : CompleteLocalAlgCat.{u, w, w} Λ k`.
   chapter's standing assumption).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -201,7 +202,7 @@ theorem tangentSpace_finiteDimensional [Module.Finite Λ k]
 
 section Canonical
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uR vM uM
 
@@ -530,3 +531,4 @@ end Canonical
 end Deformation
 
 end
+end Stacks

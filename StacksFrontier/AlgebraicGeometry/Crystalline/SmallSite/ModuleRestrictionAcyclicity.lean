@@ -49,6 +49,7 @@ one.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,8 +62,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -104,7 +105,7 @@ variable [HasDerivedCategory.{v₁} (ModuleSheaf S)]
 /-- `i^{-1}` carries an injective sheaf of `𝒪_{X/S}`-modules on `CRIS(X/S)` to a
 `Γ(Cris(X/S), -)`-acyclic sheaf of `𝒪_{X/S}`-modules on `Cris(X/S)`. -/
 theorem rightAcyclic_moduleRestrictι_obj (I : BigModuleSheaf S) (hI : Injective I) :
-    (baseModuleGlobalSections S).rightAcyclic ((moduleRestrictι S).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (baseModuleGlobalSections S) ((moduleRestrictι S).obj I)) := by
   have : Injective I := hI
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
   intro n hn
@@ -138,7 +139,7 @@ below derived categories. -/
 def derivedRestrictModuleGlobalSectionsFunctorIso :
     derivedBigModuleGlobalSectionsFunctor S ≅
       derivedModuleRestrictι S ⋙ derivedModuleGlobalSectionsFunctor S :=
-  Functor.rightDerivedFunctorPlusNatIso (restrictModuleGlobalSectionsIso S) ≪≫
+  CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (restrictModuleGlobalSectionsIso S) ≪≫
     Stacks.Cohomology.DerivedPushforwardSections.compIso (moduleRestrictι S)
       (baseModuleGlobalSections S) (rightAcyclic_moduleRestrictι_obj S)
 
@@ -150,10 +151,11 @@ def derivedRestrictModuleGlobalSectionsObjIso (F : BigModuleSheaf S) :
   (derivedRestrictModuleGlobalSectionsFunctorIso S).app
       ((DerivedCategory.Plus.singleFunctor (BigModuleSheaf S) 0).obj F) ≪≫
     (derivedModuleGlobalSectionsFunctor S).mapIso
-      ((moduleRestrictι S).rightDerivedFunctorPlusObjSingleIso F)
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (moduleRestrictι S) F))
 
 end Derived
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

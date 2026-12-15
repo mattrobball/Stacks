@@ -45,62 +45,65 @@ No `@[stacks]` attribute is attached: this is the bridge between a dimension cou
 locus, not the statement of a tag.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Set TopologicalSpace
+open CategoryTheory Set _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {A : Scheme.{u}} (n : Type u) [Finite n]
+variable (k : Type u) [Field k] {A : AlgebraicGeometry.Scheme.{u}} (n : Type u) [Finite n]
 
 /-- **A non-smooth locus of dimension `< n` misses a nonempty open of `𝔸(n; Spec k)`.** For `q`
 locally of finite presentation with `A` locally of finite type over `k` and a Noetherian space,
 if the non-smooth subscheme of `q` has dimension `< n` then there is a nonempty open `U` of
 `𝔸(n; Spec k)` with `q ⁻¹ᵁ U` inside the smooth locus of `q`. -/
 theorem exists_nonempty_opens_preimage_subset_smoothLocus
-    (q : A ⟶ AffineSpace n (Spec (.of k))) [LocallyOfFinitePresentation q]
-    (sA : A ⟶ Spec (.of k)) [LocallyOfFiniteType sA] [NoetherianSpace A]
-    (hq : q ≫ (AffineSpace n (Spec (.of k)) ↘ Spec (.of k)) = sA)
-    (hdim : topologicalKrullDim q.nonSmoothSubscheme < (Nat.card n : WithBot ℕ∞)) :
-    ∃ U : (AffineSpace n (Spec (.of k))).Opens, (U : Set (AffineSpace n (Spec (.of k)))).Nonempty ∧
+    (q : A ⟶ AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sA] [NoetherianSpace A]
+    (hq : q ≫ (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = sA)
+    (hdim : topologicalKrullDim (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) < (Nat.card n : WithBot ℕ∞)) :
+    ∃ U : (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k))).Opens, (U : Set (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)))).Nonempty ∧
       ((q ⁻¹ᵁ U : A.Opens) : Set A) ⊆ (q.smoothLocus : Set A) := by
-  have : NoetherianSpace q.nonSmoothSubscheme :=
-    q.nonSmoothSubschemeι.isClosedEmbedding.isInducing.noetherianSpace
-  have hcomp : q.nonSmoothSubschemeToBase ≫ (AffineSpace n (Spec (.of k)) ↘ Spec (.of k)) =
-      q.nonSmoothSubschemeι ≫ sA := by
+  have : NoetherianSpace (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) :=
+    (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q).isClosedEmbedding.isInducing.noetherianSpace
+  have hcomp : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeToBase q) ≫ (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) =
+      (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA := by
     rw [Scheme.Hom.nonSmoothSubschemeToBase_eq, Category.assoc, hq]
-  have hne : closure (Set.range q.nonSmoothSubschemeToBase.base) ≠ Set.univ :=
+  have hne : closure (Set.range (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeToBase q).base) ≠ Set.univ :=
     AffineSpace.closure_range_ne_univ_of_topologicalKrullDim_lt k n
-      q.nonSmoothSubschemeToBase (q.nonSmoothSubschemeι ≫ sA) hcomp hdim
-  refine ⟨⟨(closure (Set.range q.nonSmoothSubschemeToBase.base))ᶜ,
+      (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeToBase q) ((AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA) hcomp hdim
+  refine ⟨⟨(closure (Set.range (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeToBase q).base))ᶜ,
     isClosed_closure.isOpen_compl⟩, Set.nonempty_compl.mpr hne, fun z hz => ?_⟩
   by_contra hzs
-  have hzmem : z ∈ Set.range q.nonSmoothSubschemeι :=
+  have hzmem : z ∈ Set.range (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) :=
     (Scheme.Hom.range_nonSmoothSubschemeι q).ge hzs
   obtain ⟨w, rfl⟩ := hzmem
   refine hz ?_
   refine subset_closure ⟨w, ?_⟩
-  rw [Scheme.Hom.nonSmoothSubschemeToBase_eq, Scheme.Hom.comp_apply]
+  rw [Scheme.Hom.nonSmoothSubschemeToBase_eq, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- **The restriction of `q` over a nonempty open is smooth** when the non-smooth subscheme of
 `q` has dimension `< n`. -/
 theorem smooth_restrict_of_topologicalKrullDim_nonSmoothSubscheme_lt
-    (q : A ⟶ AffineSpace n (Spec (.of k))) [LocallyOfFinitePresentation q]
-    (sA : A ⟶ Spec (.of k)) [LocallyOfFiniteType sA] [NoetherianSpace A]
-    (hq : q ≫ (AffineSpace n (Spec (.of k)) ↘ Spec (.of k)) = sA)
-    (hdim : topologicalKrullDim q.nonSmoothSubscheme < (Nat.card n : WithBot ℕ∞)) :
-    ∃ U : (AffineSpace n (Spec (.of k))).Opens, (U : Set (AffineSpace n (Spec (.of k)))).Nonempty ∧
-      Smooth ((q ⁻¹ᵁ U).ι ≫ q) := by
+    (q : A ⟶ AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sA] [NoetherianSpace A]
+    (hq : q ≫ (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = sA)
+    (hdim : topologicalKrullDim (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) < (Nat.card n : WithBot ℕ∞)) :
+    ∃ U : (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k))).Opens, (U : Set (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)))).Nonempty ∧
+      AlgebraicGeometry.Smooth ((q ⁻¹ᵁ U).ι ≫ q) := by
   obtain ⟨U, hU, hsub⟩ :=
     exists_nonempty_opens_preimage_subset_smoothLocus k n q sA hq hdim
   refine ⟨U, hU, ?_⟩
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq, eq_top_iff]
+  rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq, eq_top_iff]
   intro z _
-  rw [Scheme.Hom.mem_preimage]
+  rw [AlgebraicGeometry.Scheme.Hom.mem_preimage]
   exact hsub z.property
 
 end AlgebraicGeometry
 
 end
+end Stacks

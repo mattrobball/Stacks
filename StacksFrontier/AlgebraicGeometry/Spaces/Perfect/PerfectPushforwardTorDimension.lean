@@ -48,6 +48,7 @@ through `RΓ(U, -)`, and Stacks 0655.
 * [Stacks Project, Tag 0655](https://stacks.math.columbia.edu/tag/0655)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_representedAffineDerivedSections
@@ -61,7 +62,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 open CategoryTheory.PushforwardMayerVietoris
 
 universe u
@@ -136,6 +137,7 @@ theorem hasFiniteTorDimensionCanonical_biprod {X Y : DerivedCategory (ModuleCat.
 end StacksDraft.TorAmplitude
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -145,9 +147,9 @@ attribute [local instance] etaleModulePullback_additive
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The direct image along `g` carries every K-injective complex representing a perfect object to
 a complex whose derived sections over the affine `U` have finite Tor dimension over `Γ(U)`. -/
@@ -375,7 +377,7 @@ This is the induction principle of Stacks 08GP: the affine case is
 passes across elementary distinguished squares by the relative Mayer–Vietoris triangle,
 `AlgebraicGeometry.Space.preservesFiniteTorDimensionSections_of_isElementaryDistinguishedSquare`.
 -/
-theorem preservesFiniteTorDimensionSections_of_isPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesFiniteTorDimensionSections_of_isPerfect (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS}
     (f : X ⟶ (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS))
     (hf : IsPerfect B S hS f.hom)
@@ -417,3 +419,4 @@ theorem preservesFiniteTorDimensionSections_of_isPerfect (hZ : B.Contains (⊤_ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

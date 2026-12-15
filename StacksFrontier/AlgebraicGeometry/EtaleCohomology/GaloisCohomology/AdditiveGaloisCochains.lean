@@ -176,7 +176,7 @@ theorem isLocallyConstant_smul (b : Ω) : IsLocallyConstant fun g : Gal(Ω/K) �
   have hbL : b ∈ L.toIntermediateField := hb b rfl
   have key : (fun g : Gal(Ω/K) ↦ g • b) =
       fun g ↦ algebraMap ↥L Ω (AlgEquiv.restrictNormalHom ↥L g ⟨b, hbL⟩) :=
-    funext fun g ↦ (AlgEquiv.restrictNormal_commutes g ↥L ⟨b, hbL⟩).symm
+    _root_.funext fun g ↦ (AlgEquiv.restrictNormal_commutes g ↥L ⟨b, hbL⟩).symm
   rw [key]
   exact isLocallyConstant_comp_restrictNormalHom L fun σ ↦ algebraMap ↥L Ω (σ ⟨b, hbL⟩)
 
@@ -219,7 +219,7 @@ theorem exists_dZero_eq_additive (c : Gal(Ω/K) → Ω) (hloc : IsLocallyConstan
     rw [← map_mul ρ, map_add, hιsmul, hCe, hCe, hCe]
     exact hc g h
   obtain ⟨x, hx⟩ := exists_dZero_eq_finiteGalois K ↥L C hCcoc
-  refine ⟨ι x, funext fun g ↦ ?_⟩
+  refine ⟨ι x, _root_.funext fun g ↦ ?_⟩
   have h1 := congrArg ι (congrFun hx (ρ g))
   rwa [dZero_apply, map_sub, hιsmul, hCe] at h1
 
@@ -254,7 +254,7 @@ theorem exists_dOne_eq_additive (F : Gal(Ω/K) × Gal(Ω/K) → Ω) (hloc : IsLo
     rw [map_add, map_add, hιsmul, ← map_mul ρ, ← map_mul ρ, hCe, hCe, hCe, hCe]
     exact hF g h k
   obtain ⟨y, hy⟩ := exists_dOne_eq_finiteGalois K ↥L C hCcoc
-  refine ⟨fun g ↦ ι (y (ρ g)), ?_, funext fun q ↦ ?_⟩
+  refine ⟨fun g ↦ ι (y (ρ g)), ?_, _root_.funext fun q ↦ ?_⟩
   · exact isLocallyConstant_comp_restrictNormalHom L fun σ ↦ ι (y σ)
   · obtain ⟨g, h⟩ := q
     have h1 := congrArg ι (congrFun hy (ρ g, ρ h))
@@ -311,7 +311,7 @@ theorem exists_dOne_eq_artinSchreier (F : Gal(Ω/K) × Gal(Ω/K) → Ω)
   have hzloc : IsLocallyConstant fun g : Gal(Ω/K) ↦ φ (x g) := hxloc.comp fun y ↦ φ y
   have hz : dOne (fun g : Gal(Ω/K) ↦ φ (x g)) = 0 := by
     rw [← dOne_map φ hequiv x, hx]
-    exact funext fun q ↦ (hφ _).trans (hker q)
+    exact _root_.funext fun q ↦ (hφ _).trans (hker q)
   obtain ⟨a, ha⟩ := exists_dZero_eq_additive (fun g : Gal(Ω/K) ↦ φ (x g)) hzloc
     (isCocycle₁_of_dOne_eq_zero hz)
   obtain ⟨b, hb⟩ := artinSchreier_surjective p a
@@ -323,7 +323,7 @@ theorem exists_dOne_eq_artinSchreier (F : Gal(Ω/K) × Gal(Ω/K) → Ω)
     rw [h1, congrFun ha g]
   refine ⟨fun g ↦ x g - dZero (G := Gal(Ω/K)) b g,
     hxloc.comp₂ (isLocallyConstant_dZero hasOpenStabilizers b) (· - ·), fun g ↦ ?_,
-    funext fun q ↦ ?_⟩
+    _root_.funext fun q ↦ ?_⟩
   · rw [← hφ, map_sub, hdb, sub_self]
   · obtain ⟨g, h⟩ := q
     have h0 := congrFun (dOne_dZero (G := Gal(Ω/K)) b) (g, h)

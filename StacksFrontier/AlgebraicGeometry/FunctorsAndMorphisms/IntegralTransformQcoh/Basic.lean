@@ -122,7 +122,7 @@ add_to_ega "IV 2.7.1" "(ii)" AlgebraicGeometry.quasiSeparated_isStableUnderBaseC
 /-- The pullback--tensor--pushforward formula associated to a kernel `K`, with codomain the
 category of all module sheaves. -/
 @[simps! obj map]
-noncomputable def integralTransformFormula (R : Type u) [CommRing R]
+noncomputable def _root_.Stacks.AlgebraicGeometry.integralTransformFormula (R : Type u) [CommRing R]
     (X Y : Over (Spec (.of R)))
     (K : (pullback X.hom Y.hom).Modules) :
     (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤ Y.left.Modules :=
@@ -133,7 +133,7 @@ noncomputable def integralTransformFormula (R : Type u) [CommRing R]
     Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)
 
 /-- A lift of the pullback--tensor--pushforward formula to quasi-coherent modules. -/
-structure IntegralTransformData (R : Type u) [CommRing R]
+structure _root_.Stacks.AlgebraicGeometry.IntegralTransformData (R : Type u) [CommRing R]
     (X Y : Over (Spec (.of R)))
     (K : (SheafOfModules.isQuasicoherent
       (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) where
@@ -144,24 +144,24 @@ structure IntegralTransformData (R : Type u) [CommRing R]
   pullback--tensor--pushforward formula. -/
   comparison : functor ⋙
       ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf) ≅
-    integralTransformFormula R X Y K.obj
+    Stacks.AlgebraicGeometry.integralTransformFormula R X Y K.obj
 
 /-- **Stacks Project, Tag 0FZB (the functor).** A quasi-coherent kernel on `X ×_R Y`
 defines the pullback--tensor--pushforward functor from quasi-coherent modules on `X` to
 quasi-coherent modules on `Y`. -/
 @[stacks 0FZB "the functor"]
-noncomputable def quasicoherentIntegralTransformData
+noncomputable def _root_.Stacks.AlgebraicGeometry.quasicoherentIntegralTransformData
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
       (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
-    IntegralTransformData R X Y K := by
-  let F := integralTransformFormula R X Y K.obj
+    Stacks.AlgebraicGeometry.IntegralTransformData R X Y K := by
+  let F := Stacks.AlgebraicGeometry.integralTransformFormula R X Y K.obj
   have hF : ∀ M, (F.obj M).IsQuasicoherent := by
     intro M
     let : M.obj.IsQuasicoherent := M.property
     have hpb : ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj).IsQuasicoherent :=
-      @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
+      @Stacks.AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
         (pullback.fst X.hom Y.hom).toLRSHom.toShHom M.obj (by assumption)
     let pb := (Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj
     let : pb.IsQuasicoherent := hpb
@@ -171,30 +171,30 @@ noncomputable def quasicoherentIntegralTransformData
       change ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((pullback X.hom
         Y.hom).toRingedSpace)).presheaf, (((pullback X.hom
         Y.hom).toRingedSpace)).IsSheaf⟩).obj (K.obj)).obj (pb))).IsQuasicoherent
-      exact @AlgebraicGeometry.tensorSheaf_isQuasicoherent _
+      exact @Stacks.AlgebraicGeometry.tensorSheaf_isQuasicoherent _
         K.obj pb K.property hpb
-    exact @AlgebraicGeometry.pushforward_isQuasicoherent _ _ (pullback.snd X.hom Y.hom)
+    exact @Stacks.AlgebraicGeometry.pushforward_isQuasicoherent _ _ (pullback.snd X.hom Y.hom)
       inferInstance inferInstance ten hten
   let G : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory :=
     ObjectProperty.lift (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf) F hF
   exact ⟨G, ObjectProperty.liftCompιIso _ F hF⟩
 
-attribute [local irreducible] quasicoherentIntegralTransformData
+attribute [local irreducible] Stacks.AlgebraicGeometry.quasicoherentIntegralTransformData
 
 /-- The integral-transform functor associated to `K`. -/
-noncomputable abbrev quasicoherentIntegralTransform
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.quasicoherentIntegralTransform
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
       (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory :=
-  (quasicoherentIntegralTransformData R X Y K).functor
+  (Stacks.AlgebraicGeometry.quasicoherentIntegralTransformData R X Y K).functor
 
 /-- The ring map from the base ring to the ring of functions on an open of an `R`-scheme. -/
 @[simps!]
-noncomputable def baseRingToSections (R : Type u) [CommRing R]
+noncomputable def _root_.Stacks.AlgebraicGeometry.baseRingToSections (R : Type u) [CommRing R]
     (X : Over (Spec (.of R))) (U : X.left.Opensᵒᵖ) :
     R →+* X.left.ringCatSheaf.obj.obj U :=
   ((forget₂ CommRingCat RingCat).map
@@ -203,7 +203,7 @@ noncomputable def baseRingToSections (R : Type u) [CommRing R]
 
 /-- Multiplication by a base scalar, naturally on all module sheaves. -/
 @[simps!]
-noncomputable def baseScalar (R : Type u) [CommRing R]
+noncomputable def _root_.Stacks.AlgebraicGeometry.baseScalar (R : Type u) [CommRing R]
     (X : Over (Spec (.of R))) (r : R) :
     CatCenter (SheafOfModules.{u} X.left.ringCatSheaf) where
   asHom := {
@@ -211,12 +211,12 @@ noncomputable def baseScalar (R : Type u) [CommRing R]
       app U := by
         letI : CommRing (X.left.ringCatSheaf.obj.obj U) :=
           inferInstanceAs (CommRing (X.left.presheaf.obj U))
-        exact ModuleCat.ofHom ((baseRingToSections R X U r) •
+        exact ModuleCat.ofHom ((Stacks.AlgebraicGeometry.baseRingToSections R X U r) •
           LinearMap.id (R := X.left.ringCatSheaf.obj.obj U) (M := M.val.obj U))
       naturality {U V} f := by
         ext x
-        change baseRingToSections R X V r • (M.val.map f).hom x =
-          (M.val.map f).hom (baseRingToSections R X U r • x)
+        change Stacks.AlgebraicGeometry.baseRingToSections R X V r • (M.val.map f).hom x =
+          (M.val.map f).hom (Stacks.AlgebraicGeometry.baseRingToSections R X U r • x)
         rw [M.val.map_smul]
         congr 1
         exact congrArg (fun g => RingCat.Hom.hom g
@@ -233,10 +233,10 @@ noncomputable def baseScalar (R : Type u) [CommRing R]
 
 /-- The action of the base ring on the category of module sheaves. -/
 @[simps]
-noncomputable def baseRingToCenter (R : Type u) [CommRing R]
+noncomputable def _root_.Stacks.AlgebraicGeometry.baseRingToCenter (R : Type u) [CommRing R]
     (X : Over (Spec (.of R))) :
     R →+* CatCenter (SheafOfModules.{u} X.left.ringCatSheaf) where
-  toFun := baseScalar R X
+  toFun := Stacks.AlgebraicGeometry.baseScalar R X
   map_one' := by
     apply CatCenter.ext
     intro M
@@ -245,7 +245,7 @@ noncomputable def baseRingToCenter (R : Type u) [CommRing R]
     intro U
     apply ModuleCat.hom_ext
     ext x
-    change baseRingToSections R X U 1 • x = x
+    change Stacks.AlgebraicGeometry.baseRingToSections R X U 1 • x = x
     simp
   map_mul' r s := by
     apply CatCenter.ext
@@ -255,8 +255,8 @@ noncomputable def baseRingToCenter (R : Type u) [CommRing R]
     intro U
     apply ModuleCat.hom_ext
     ext x
-    change baseRingToSections R X U (r * s) • x =
-      baseRingToSections R X U r • (baseRingToSections R X U s • x)
+    change Stacks.AlgebraicGeometry.baseRingToSections R X U (r * s) • x =
+      Stacks.AlgebraicGeometry.baseRingToSections R X U r • (Stacks.AlgebraicGeometry.baseRingToSections R X U s • x)
     simp [mul_smul]
   map_zero' := by
     apply CatCenter.ext
@@ -266,7 +266,7 @@ noncomputable def baseRingToCenter (R : Type u) [CommRing R]
     intro U
     apply ModuleCat.hom_ext
     ext x
-    change baseRingToSections R X U 0 • x = 0
+    change Stacks.AlgebraicGeometry.baseRingToSections R X U 0 • x = 0
     simp
   map_add' r s := by
     apply CatCenter.ext
@@ -276,19 +276,19 @@ noncomputable def baseRingToCenter (R : Type u) [CommRing R]
     intro U
     apply ModuleCat.hom_ext
     ext x
-    change baseRingToSections R X U (r + s) • x =
-      baseRingToSections R X U r • x + baseRingToSections R X U s • x
+    change Stacks.AlgebraicGeometry.baseRingToSections R X U (r + s) • x =
+      Stacks.AlgebraicGeometry.baseRingToSections R X U r • x + Stacks.AlgebraicGeometry.baseRingToSections R X U s • x
     simp [add_smul]
 
 /-- The canonical linear structure on module sheaves over a scheme over `R`. -/
 @[instance_reducible]
-noncomputable def modulesLinear (R : Type u) [CommRing R]
+noncomputable def _root_.Stacks.AlgebraicGeometry.modulesLinear (R : Type u) [CommRing R]
     (X : Over (Spec (.of R))) : Linear R X.left.Modules :=
-  Linear.ofRingMorphism (baseRingToCenter R X)
+  Linear.ofRingMorphism (Stacks.AlgebraicGeometry.baseRingToCenter R X)
 
 /-- A left adjoint is linear as soon as its right adjoint is: the unit is natural, so the
 image of `r • 𝟙 X` and `r • 𝟙 (F.obj X)` have the same transpose. -/
-lemma leftAdjoint_linear_of_rightAdjoint_linear
+lemma _root_.Stacks.AlgebraicGeometry.leftAdjoint_linear_of_rightAdjoint_linear
     {C : Type uC} {D : Type uD} [Category.{vC} C] [Category.{vD} D]
     [Preadditive C] [Preadditive D] (R : Type u) [CommRing R]
     [Linear R C] [Linear R D] {F : C ⥤ D} {G : D ⥤ C}
@@ -312,24 +312,24 @@ section
 /-- Rewriting the scalar in a scalar multiplication.  The statement mentions only a bare
 ring element and a bare module element, so the motive of the substitution never touches the
 projections of a sheaf of rings. -/
-private lemma smul_congr_left {A : Type*} [Semiring A] {N : Type*} [AddCommMonoid N]
+private lemma _root_.Stacks.AlgebraicGeometry.smul_congr_left {A : Type*} [Semiring A] {N : Type*} [AddCommMonoid N]
     [Module A N] {a b : A} (h : a = b) (x : N) : a • x = b • x := by rw [h]
 
 /-- Pushforward along a morphism of `R`-schemes is `R`-linear: the scalar is pulled back
 from the base in both spellings, so the comparison is the identity on sections. -/
-lemma over_pushforward_linear (R : Type u) [CommRing R]
+lemma _root_.Stacks.AlgebraicGeometry.over_pushforward_linear (R : Type u) [CommRing R]
     {X Y : Over (Spec (.of R))} (f : X ⟶ Y) :
-    letI := modulesLinear R X
-    letI := modulesLinear R Y
+    letI := Stacks.AlgebraicGeometry.modulesLinear R X
+    letI := Stacks.AlgebraicGeometry.modulesLinear R Y
     (Scheme.Modules.pushforward f.left).Linear R := by
-  let := modulesLinear R X
-  let := modulesLinear R Y
+  let := Stacks.AlgebraicGeometry.modulesLinear R X
+  let := Stacks.AlgebraicGeometry.modulesLinear R Y
   rw [Functor.linear_iff]
   intro M r
   have hbase (U : Y.left.Opensᵒᵖ) :
-      ((f.left.toRingCatSheafHom.hom.app U).hom (baseRingToSections R Y U r) :
+      ((f.left.toRingCatSheafHom.hom.app U).hom (Stacks.AlgebraicGeometry.baseRingToSections R Y U r) :
           X.left.ringCatSheaf.obj.obj (Opposite.op (f.left ⁻¹ᵁ U.unop))) =
-        baseRingToSections R X (Opposite.op (f.left ⁻¹ᵁ U.unop)) r := by
+        Stacks.AlgebraicGeometry.baseRingToSections R X (Opposite.op (f.left ⁻¹ᵁ U.unop)) r := by
     have hY : U.unop ≤ Y.hom ⁻¹ᵁ ⊤ := le_top.trans (le_of_eq Y.hom.preimage_top.symm)
     have hX : (f.left ⁻¹ᵁ U.unop) ≤ X.hom ⁻¹ᵁ ⊤ :=
       le_top.trans (le_of_eq X.hom.preimage_top.symm)
@@ -348,37 +348,37 @@ lemma over_pushforward_linear (R : Type u) [CommRing R]
   intro U
   apply ModuleCat.hom_ext
   ext x
-  exact (@smul_congr_left
+  exact (@Stacks.AlgebraicGeometry.smul_congr_left
     ↥(X.left.ringCatSheaf.obj.obj (Opposite.op (f.left ⁻¹ᵁ U.unop))) _ _ _ _ _ _
     (hbase U) (show M.val.obj (Opposite.op (f.left ⁻¹ᵁ U.unop)) from x)).symm
 
 /-- Pullback along a morphism of `R`-schemes is `R`-linear, being the left adjoint of the
 `R`-linear pushforward. -/
-lemma over_pullback_linear (R : Type u) [CommRing R]
+lemma _root_.Stacks.AlgebraicGeometry.over_pullback_linear (R : Type u) [CommRing R]
     {X Y : Over (Spec (.of R))} (f : X ⟶ Y) :
-    letI := modulesLinear R X
-    letI := modulesLinear R Y
+    letI := Stacks.AlgebraicGeometry.modulesLinear R X
+    letI := Stacks.AlgebraicGeometry.modulesLinear R Y
     (Scheme.Modules.pullback f.left).Linear R := by
-  let := modulesLinear R X
-  let := modulesLinear R Y
-  let : (Scheme.Modules.pushforward f.left).Linear R := over_pushforward_linear R f
-  exact leftAdjoint_linear_of_rightAdjoint_linear R
+  let := Stacks.AlgebraicGeometry.modulesLinear R X
+  let := Stacks.AlgebraicGeometry.modulesLinear R Y
+  let : (Scheme.Modules.pushforward f.left).Linear R := Stacks.AlgebraicGeometry.over_pushforward_linear R f
+  exact Stacks.AlgebraicGeometry.leftAdjoint_linear_of_rightAdjoint_linear R
     (Scheme.Modules.pullbackPushforwardAdjunction f.left)
 
 /-- Tensoring on the left with a fixed module sheaf on an `R`-scheme is `R`-linear: the base
 scalar acts on the right-hand tensor factor and the universal map is bilinear. -/
-lemma tensorLeft_linear (R : Type u) [CommRing R]
-    (X : Over (Spec (.of R))) (K : SheafOfModules.{u} (ringSheaf X.left)) :
-    letI := modulesLinear R X
+lemma _root_.Stacks.AlgebraicGeometry.tensorLeft_linear (R : Type u) [CommRing R]
+    (X : Over (Spec (.of R))) (K : SheafOfModules.{u} (Stacks.AlgebraicGeometry.ringSheaf X.left)) :
+    letI := Stacks.AlgebraicGeometry.modulesLinear R X
     (show X.left.Modules ⥤ X.left.Modules from
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.left.presheaf, X.left.IsSheaf⟩).obj K).Linear R := by
-  let := modulesLinear R X
+  let := Stacks.AlgebraicGeometry.modulesLinear R X
   let ten : X.left.Modules ⥤ X.left.Modules :=
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.left.presheaf, X.left.IsSheaf⟩).obj K
   let univ := Stacks.SheafOfModules.tensorLeftFunctorUniversal X.left.presheaf
-    (ringSheafCond X.left) K
+    (Stacks.AlgebraicGeometry.ringSheafCond X.left) K
   change ten.Linear R
   rw [Functor.linear_iff]
   intro M r
@@ -389,31 +389,31 @@ lemma tensorLeft_linear (R : Type u) [CommRing R]
   -- `ringSheaf X.left` is `X.left.ringCatSheaf` at the spelling the tensor API is stated
   -- over; writing the tensor product and the scalar action over it keeps the goal
   -- type-correct without a transparency override.
-  let : CommRing ((ringSheaf X.left).obj.obj U) :=
+  let : CommRing ((Stacks.AlgebraicGeometry.ringSheaf X.left).obj.obj U) :=
     inferInstanceAs (CommRing (X.left.presheaf.obj U))
   -- The scalar `baseRingToSections R X U r` lives in `X.left.ringCatSheaf.obj.obj U`, so the
   -- two module structures it acts through are restated at that spelling, with the structures
   -- taken from the objects rather than searched for again.
   let : Module (X.left.ringCatSheaf.obj.obj U)
-      (((SheafOfModules.forget (ringSheaf X.left)).obj M).obj U) :=
-    (((SheafOfModules.forget (ringSheaf X.left)).obj M).obj U).isModule
+      (((SheafOfModules.forget (Stacks.AlgebraicGeometry.ringSheaf X.left)).obj M).obj U) :=
+    (((SheafOfModules.forget (Stacks.AlgebraicGeometry.ringSheaf X.left)).obj M).obj U).isModule
   let : Module (X.left.ringCatSheaf.obj.obj U)
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.left.presheaf, X.left.IsSheaf⟩).obj K ⋙
-        SheafOfModules.forget (ringSheaf X.left)).obj M).obj U) :=
+        SheafOfModules.forget (Stacks.AlgebraicGeometry.ringSheaf X.left)).obj M).obj U) :=
     ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.left.presheaf, X.left.IsSheaf⟩).obj K ⋙
-      SheafOfModules.forget (ringSheaf X.left)).obj M).obj U).isModule
+      SheafOfModules.forget (Stacks.AlgebraicGeometry.ringSheaf X.left)).obj M).obj U).isModule
   apply ModuleCat.MonoidalCategory.tensor_ext
   intro kernelSection moduleSection
   exact Stacks.RingedSpace.map_tmul_smul ((univ.ι.app M).app U).hom
-    (baseRingToSections R X U r)
+    (Stacks.AlgebraicGeometry.baseRingToSections R X U r)
     kernelSection moduleSection
 
 end
 
 /-- Tensoring on the left with a fixed module sheaf on a scheme preserves all colimits. -/
-private lemma tensorLeft_preservesColimits_modules (S : Scheme.{u}) (K : S.Modules) :
+private lemma _root_.Stacks.AlgebraicGeometry.tensorLeft_preservesColimits_modules (S : Scheme.{u}) (K : S.Modules) :
     PreservesColimitsOfSize.{u, u}
       (show S.Modules ⥤ S.Modules from
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -422,13 +422,13 @@ private lemma tensorLeft_preservesColimits_modules (S : Scheme.{u}) (K : S.Modul
 
 /-- The integral transform is additive on morphisms. -/
 @[stacks 0FZB "additivity"]
-theorem quasicoherentIntegralTransform_additive
+theorem _root_.Stacks.AlgebraicGeometry.quasicoherentIntegralTransform_additive
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
       (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
-    (quasicoherentIntegralTransform R X Y K).Additive := by
-  have hF : (integralTransformFormula R X Y K.obj).Additive := by
+    (Stacks.AlgebraicGeometry.quasicoherentIntegralTransform R X Y K).Additive := by
+  have hF : (Stacks.AlgebraicGeometry.integralTransformFormula R X Y K.obj).Additive := by
     let ι : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
         X.left.Modules :=
       ObjectProperty.ι (SheafOfModules.isQuasicoherent X.left.ringCatSheaf)
@@ -441,7 +441,7 @@ theorem quasicoherentIntegralTransform_additive
     let hpb : pb.Additive := inferInstance
     let hten : ten.Additive := by
       let : PreservesColimitsOfSize.{u, u} ten :=
-        tensorLeft_preservesColimits_modules _ K.obj
+        Stacks.AlgebraicGeometry.tensorLeft_preservesColimits_modules _ K.obj
       let : PreservesColimit (Functor.empty.{0} _) ten := by infer_instance
       let : Functor.PreservesZeroMorphisms ten :=
         Functor.preservesZeroMorphisms_of_preserves_initial_object (F := ten)
@@ -451,16 +451,16 @@ theorem quasicoherentIntegralTransform_additive
     let hpf : pf.Additive := inferInstance
     exact inferInstanceAs ((ι ⋙ pb ⋙ ten ⋙ pf).Additive)
   exact @Functor.additive_of_comp_faithful _ _ _ _ _ _ _ _ _
-    (quasicoherentIntegralTransformData R X Y K).functor
+    (Stacks.AlgebraicGeometry.quasicoherentIntegralTransformData R X Y K).functor
     (ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf))
     ⟨by intros; rfl⟩
     (@Functor.additive_of_iso _ _ _ _ _ _ _ hF _
-      (quasicoherentIntegralTransformData R X Y K).comparison.symm)
+      (Stacks.AlgebraicGeometry.quasicoherentIntegralTransformData R X Y K).comparison.symm)
     inferInstance
 
 /-- Linearity descends along a faithful linear functor: if `G` is faithful and linear and
 `F ⋙ G` is linear, then so is `F`. -/
-lemma linear_of_faithful_comp
+lemma _root_.Stacks.AlgebraicGeometry.linear_of_faithful_comp
     {C : Type*} {D : Type*} {E : Type*}
     [Category* C] [Category* D] [Category* E]
     [Preadditive C] [Preadditive D] [Preadditive E]
@@ -477,21 +477,21 @@ lemma linear_of_faithful_comp
 /-- **Stacks Project, Tag 0FZB (linearity).** The integral transform associated to a
 quasi-coherent kernel is linear over the base ring. -/
 @[stacks 0FZB "R-linearity"]
-theorem quasicoherentIntegralTransform_isLinearOverBase
+theorem _root_.Stacks.AlgebraicGeometry.quasicoherentIntegralTransform_isLinearOverBase
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
       (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
-    letI : Linear R (SheafOfModules.{u} X.left.ringCatSheaf) := modulesLinear R X
-    letI : Linear R (SheafOfModules.{u} Y.left.ringCatSheaf) := modulesLinear R Y
-    (quasicoherentIntegralTransform R X Y K).Linear R := by
-  let : Linear R (SheafOfModules.{u} X.left.ringCatSheaf) := modulesLinear R X
-  let : Linear R (SheafOfModules.{u} Y.left.ringCatSheaf) := modulesLinear R Y
-  let : Linear R X.left.Modules := modulesLinear R X
-  let : Linear R Y.left.Modules := modulesLinear R Y
+    letI : Linear R (SheafOfModules.{u} X.left.ringCatSheaf) := Stacks.AlgebraicGeometry.modulesLinear R X
+    letI : Linear R (SheafOfModules.{u} Y.left.ringCatSheaf) := Stacks.AlgebraicGeometry.modulesLinear R Y
+    (Stacks.AlgebraicGeometry.quasicoherentIntegralTransform R X Y K).Linear R := by
+  let : Linear R (SheafOfModules.{u} X.left.ringCatSheaf) := Stacks.AlgebraicGeometry.modulesLinear R X
+  let : Linear R (SheafOfModules.{u} Y.left.ringCatSheaf) := Stacks.AlgebraicGeometry.modulesLinear R Y
+  let : Linear R X.left.Modules := Stacks.AlgebraicGeometry.modulesLinear R X
+  let : Linear R Y.left.Modules := Stacks.AlgebraicGeometry.modulesLinear R Y
   let T : Over (Spec (.of R)) := Over.mk ((pullback.fst X.hom Y.hom) ≫ X.hom)
-  let : Linear R T.left.Modules := modulesLinear R T
-  let G := quasicoherentIntegralTransformData R X Y K
+  let : Linear R T.left.Modules := Stacks.AlgebraicGeometry.modulesLinear R T
+  let G := Stacks.AlgebraicGeometry.quasicoherentIntegralTransformData R X Y K
   let ιY := ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf)
   let hcomp : (G.functor ⋙ ιY).Linear R := by
     refine @Functor.linear_of_iso R _ _ _ _ _ _ _ _ _ _ _ G.comparison.symm ?_
@@ -510,21 +510,21 @@ theorem quasicoherentIntegralTransform_isLinearOverBase
         (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.left.ringCatSheaf)))
     let hpb : pb.Linear R := by
       let p : T ⟶ X := Over.homMk (pullback.fst X.hom Y.hom) (by simp [T])
-      exact over_pullback_linear R p
-    let hten : ten.Linear R := tensorLeft_linear R T K.obj
+      exact Stacks.AlgebraicGeometry.over_pullback_linear R p
+    let hten : ten.Linear R := Stacks.AlgebraicGeometry.tensorLeft_linear R T K.obj
     let hpf : pf.Linear R := by
       let q : T ⟶ Y := Over.homMk (pullback.snd X.hom Y.hom) (by
         simpa [T] using pullback.condition.symm)
       change (Scheme.Modules.pushforward q.left).Linear R
-      exact over_pushforward_linear R q
+      exact Stacks.AlgebraicGeometry.over_pushforward_linear R q
     exact inferInstanceAs ((ι ⋙ pb ⋙ ten ⋙ pf).Linear R)
-  exact linear_of_faithful_comp R G.functor ιY
+  exact Stacks.AlgebraicGeometry.linear_of_faithful_comp R G.functor ιY
 
 open Opposite TopologicalSpace Scheme.Modules
 
 section
 
-private theorem schemePushforward_preservesCoproducts
+private theorem _root_.Stacks.AlgebraicGeometry.schemePushforward_preservesCoproducts
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] (I : Type u) :
     PreservesColimitsOfShape (Discrete I) (Scheme.Modules.pushforward f) := by
   constructor
@@ -595,13 +595,13 @@ end
 /-- **Stacks Project, Tag 0FZB (direct sums).** The integral transform associated to a
 quasi-coherent kernel commutes with arbitrary direct sums. -/
 @[stacks 0FZB "arbitrary direct sums"]
-theorem quasicoherentIntegralTransform_preservesDirectSums
+theorem _root_.Stacks.AlgebraicGeometry.quasicoherentIntegralTransform_preservesDirectSums
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) (I : Type u) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) (I : Type u) :
     PreservesColimitsOfShape (Discrete I)
-      (quasicoherentIntegralTransform R X Y K) := by
+      (Stacks.AlgebraicGeometry.quasicoherentIntegralTransform R X Y K) := by
   let P₁ := SheafOfModules.isQuasicoherent X.left.ringCatSheaf
   let P₂ := SheafOfModules.isQuasicoherent Y.left.ringCatSheaf
   let : P₁.IsClosedUnderColimitsOfShape (Discrete I) :=
@@ -610,15 +610,15 @@ theorem quasicoherentIntegralTransform_preservesDirectSums
   let : P₂.IsClosedUnderColimitsOfShape (Discrete I) :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isClosedUnderColimitsOfShape
       (K := Discrete I) Y.left
-  let T := quasicoherentIntegralTransformData R X Y K
+  let T := Stacks.AlgebraicGeometry.quasicoherentIntegralTransformData R X Y K
   let hT : PreservesColimitsOfShape (Discrete I)
       (T.functor ⋙ ObjectProperty.ι P₂) := by
     refine @preservesColimitsOfShape_of_natIso _ _ _ _ _ _ _ _ T.comparison.symm ?_
     let ι₁ : P₁.FullSubcategory ⥤ X.left.Modules := ObjectProperty.ι P₁
     let PB := Scheme.Modules.pullback (pullback.fst X.hom Y.hom)
-    let ten : (pullback X.hom Y.hom).Modules ⥤ (pullback X.hom Y.hom).Modules :=
+    let ten : (Limits.pullback X.hom Y.hom).Modules ⥤ (Limits.pullback X.hom Y.hom).Modules :=
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ⟨(pullback X.hom Y.hom).presheaf, (pullback X.hom Y.hom).IsSheaf⟩).obj K.obj
+        ⟨(Limits.pullback X.hom Y.hom).presheaf, (Limits.pullback X.hom Y.hom).IsSheaf⟩).obj K.obj
     let pf := Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)
     let hHasX : HasColimitsOfShape (Discrete I) X.left.Modules := inferInstance
     let hHas₁ : HasColimitsOfShape (Discrete I) P₁.FullSubcategory :=
@@ -629,10 +629,10 @@ theorem quasicoherentIntegralTransform_preservesDirectSums
       inferInstanceAs (PreservesColimitsOfShape (Discrete I) (ObjectProperty.ι P₁))
     let hPB : PreservesColimitsOfShape (Discrete I) PB := inferInstance
     let : PreservesColimitsOfSize.{u, u} ten :=
-      tensorLeft_preservesColimits_modules _ K.obj
+      Stacks.AlgebraicGeometry.tensorLeft_preservesColimits_modules _ K.obj
     let hten : PreservesColimitsOfShape (Discrete I) ten := inferInstance
     let hpf : PreservesColimitsOfShape (Discrete I) pf :=
-      schemePushforward_preservesCoproducts (pullback.snd X.hom Y.hom) I
+      Stacks.AlgebraicGeometry.schemePushforward_preservesCoproducts (pullback.snd X.hom Y.hom) I
     exact inferInstanceAs (PreservesColimitsOfShape (Discrete I) (ι₁ ⋙ PB ⋙ ten ⋙ pf))
   exact preservesColimitsOfShape_of_reflects_of_preserves
     T.functor (ObjectProperty.ι P₂)

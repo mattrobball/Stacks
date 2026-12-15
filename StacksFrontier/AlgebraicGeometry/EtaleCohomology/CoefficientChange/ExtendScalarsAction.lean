@@ -22,7 +22,7 @@ derived extension of coefficients `- ⊗^L_{Λ₁} Λ₂ ⊣ res_φ`, read throu
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 attribute [local instance] HasDerivedCategory.standard
 

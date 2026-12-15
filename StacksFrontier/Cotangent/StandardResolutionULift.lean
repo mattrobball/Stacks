@@ -39,11 +39,13 @@ naturally in `B`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A]
 
@@ -170,14 +172,14 @@ theorem freeULiftIso_unit (S : Type u) :
 def polynomialComonadULiftIso :
     (polynomialComonad.{u, u} A).toFunctor ⋙ uliftBaseFunctor A ≅
       uliftBaseFunctor A ⋙ (polynomialComonad.{u + 1, u + 1} (ULift.{u + 1} A)).toFunctor :=
-  Adjunction.comonadSquareIso (freeULiftIso A) (forgetULiftIso A)
+  CategoryTheory.Adjunction.comonadSquareIso (freeULiftIso A) (forgetULiftIso A)
 
 /-- The comparison of the comonads commutes with their counits. -/
 theorem polynomialComonadULiftIso_counit (B : CommAlgCat.{u} A) :
     (polynomialComonadULiftIso A).hom.app B ≫
         (polynomialComonad.{u + 1, u + 1} (ULift.{u + 1} A)).ε.app ((uliftBaseFunctor A).obj B) =
       (uliftBaseFunctor A).map ((polynomialComonad.{u, u} A).ε.app B) :=
-  Adjunction.comonadSquareIso_counit (adj.{u, u} A) (adj.{u + 1, u + 1} (ULift.{u + 1} A))
+  CategoryTheory.Adjunction.comonadSquareIso_counit (adj.{u, u} A) (adj.{u + 1, u + 1} (ULift.{u + 1} A))
     (freeULiftIso A) (forgetULiftIso A) (freeULiftIso_unit A) B
 
 /-- The comparison of the comonads commutes with their comultiplications. -/
@@ -188,7 +190,7 @@ theorem polynomialComonadULiftIso_comul (B : CommAlgCat.{u} A) :
           ((polynomialComonadULiftIso A).hom.app B) =
       (polynomialComonadULiftIso A).hom.app B ≫
         (polynomialComonad.{u + 1, u + 1} (ULift.{u + 1} A)).δ.app ((uliftBaseFunctor A).obj B) :=
-  Adjunction.comonadSquareIso_comul (adj.{u, u} A) (adj.{u + 1, u + 1} (ULift.{u + 1} A))
+  CategoryTheory.Adjunction.comonadSquareIso_comul (adj.{u, u} A) (adj.{u + 1, u + 1} (ULift.{u + 1} A))
     (freeULiftIso A) (forgetULiftIso A) (freeULiftIso_unit A) B
 
 /-! ### The lift of the standard resolution -/
@@ -203,9 +205,9 @@ def standardResolutionULiftTermIso (n : ℕ) :
     (uliftBaseFunctor A).obj ((standardResolution.{u, u} A B).left.obj (op ⦋n⦌)) ≅
       (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A)
         ((uliftBaseFunctor A).obj B)).left.obj (op ⦋n⦌) :=
-  Functor.transportObjIso (uliftBaseFunctor A) (standardResolution_obj.{u, u} A B n)
+  CategoryTheory.Functor.transportObjIso (uliftBaseFunctor A) (standardResolution_obj.{u, u} A B n)
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) n)
-    (Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
+    (CategoryTheory.Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
 
 /-- The termwise comparison commutes with the face maps. -/
 theorem standardResolutionULiftTermIso_delta (n : ℕ) (j : Fin (n + 2)) :
@@ -214,15 +216,15 @@ theorem standardResolutionULiftTermIso_delta (n : ℕ) (j : Fin (n + 2)) :
       (standardResolutionULiftTermIso A B (n + 1)).hom ≫
         (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A)
           ((uliftBaseFunctor A).obj B)).left.δ j :=
-  Functor.transportObjIso_naturality (uliftBaseFunctor A)
+  CategoryTheory.Functor.transportObjIso_naturality (uliftBaseFunctor A)
     (standardResolution_obj.{u, u} A B (n + 1)) (standardResolution_obj.{u, u} A B n)
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) (n + 1))
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) n)
-    (Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 2) rfl)
-    (Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
+    (CategoryTheory.Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 2) rfl)
+    (CategoryTheory.Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
     (standardResolution_face.{u, u} A B n j)
     (standardResolution_face.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) n j)
-    (Functor.iterateCompIsoObj_godementFace (polynomialComonadULiftIso A)
+    (CategoryTheory.Functor.iterateCompIsoObj_godementFace (polynomialComonadULiftIso A)
       (polynomialComonad.{u, u} A).ε (polynomialComonad.{u + 1, u + 1} (ULift.{u + 1} A)).ε
       (polynomialComonadULiftIso_counit A) (n + 1) j rfl)
 
@@ -233,16 +235,16 @@ theorem standardResolutionULiftTermIso_sigma (n : ℕ) (j : Fin (n + 1)) :
       (standardResolutionULiftTermIso A B n).hom ≫
         (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A)
           ((uliftBaseFunctor A).obj B)).left.σ j :=
-  Functor.transportObjIso_naturality (uliftBaseFunctor A)
+  CategoryTheory.Functor.transportObjIso_naturality (uliftBaseFunctor A)
     (standardResolution_obj.{u, u} A B n) (standardResolution_obj.{u, u} A B (n + 1))
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) n)
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) (n + 1))
-    (Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
-    (Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 2) rfl)
+    (CategoryTheory.Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
+    (CategoryTheory.Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 2) rfl)
     (standardResolution_degeneracy.{u, u} A B n j)
     (standardResolution_degeneracy.{u + 1, u + 1} (ULift.{u + 1} A)
       ((uliftBaseFunctor A).obj B) n j)
-    (Functor.iterateCompIsoObj_godementDegeneracy (polynomialComonadULiftIso A)
+    (CategoryTheory.Functor.iterateCompIsoObj_godementDegeneracy (polynomialComonadULiftIso A)
       (polynomialComonad.{u, u} A).δ (polynomialComonad.{u + 1, u + 1} (ULift.{u + 1} A)).δ
       (polynomialComonadULiftIso_comul A) n j rfl)
 
@@ -251,7 +253,7 @@ over `ULift A`**, as simplicial `ULift A`-algebras. -/
 def standardResolutionULiftIso :
     (standardResolution.{u, u} A B).left ⋙ uliftBaseFunctor A ≅
       (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B)).left :=
-  SimplicialObject.isoCompOfFacesAndDegeneracies (uliftBaseFunctor A)
+  CategoryTheory.SimplicialObject.isoCompOfFacesAndDegeneracies (uliftBaseFunctor A)
     (standardResolution.{u, u} A B).left
     (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B)).left
     (standardResolutionULiftTermIso A B) (standardResolutionULiftTermIso_delta A B)
@@ -269,7 +271,7 @@ theorem standardResolutionULiftTermIso_augmentation_zero :
         (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A)
           ((uliftBaseFunctor A).obj B)).hom.app (op ⦋0⦌) =
       (uliftBaseFunctor A).map ((standardResolution.{u, u} A B).hom.app (op ⦋0⦌)) ≫ 𝟙 _ :=
-  Functor.transportObjIso_hom_comp_counit (polynomialComonadULiftIso A)
+  CategoryTheory.Functor.transportObjIso_hom_comp_counit (polynomialComonadULiftIso A)
     (polynomialComonad.{u, u} A).ε (polynomialComonad.{u + 1, u + 1} (ULift.{u + 1} A)).ε
     (polynomialComonadULiftIso_counit A) (standardResolution_obj.{u, u} A B 0)
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) 0) rfl
@@ -284,8 +286,8 @@ theorem standardResolutionULiftIso_hom_app_comp_augmentation (n : ℕ) :
         (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A)
           ((uliftBaseFunctor A).obj B)).hom.app (op ⦋n⦌) =
       (uliftBaseFunctor A).map ((standardResolution.{u, u} A B).hom.app (op ⦋n⦌)) := by
-  refine (SimplicialObject.hom_comp_toConst_of_zero
-    (SimplicialObject.mapToConst (uliftBaseFunctor A) (standardResolution.{u, u} A B).hom)
+  refine (CategoryTheory.SimplicialObject.hom_comp_toConst_of_zero
+    (CategoryTheory.SimplicialObject.mapToConst (uliftBaseFunctor A) (standardResolution.{u, u} A B).hom)
     (standardResolution.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B)).hom
     (standardResolutionULiftIso A B) (𝟙 _) ?_ n).trans (Category.comp_id _)
   exact standardResolutionULiftTermIso_augmentation_zero A B
@@ -299,16 +301,17 @@ theorem standardResolutionULiftTermIso_naturality {B C : CommAlgCat.{u} A} (f : 
       (standardResolutionULiftTermIso A B n).hom ≫
         ((standardResolutionFunctor.{u + 1, u + 1} (ULift.{u + 1} A)).map
           ((uliftBaseFunctor A).map f)).left.app (op ⦋n⦌) :=
-  Functor.transportObjIso_naturality (uliftBaseFunctor A)
+  CategoryTheory.Functor.transportObjIso_naturality (uliftBaseFunctor A)
     (standardResolution_obj.{u, u} A B n) (standardResolution_obj.{u, u} A C n)
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj B) n)
     (standardResolution_obj.{u + 1, u + 1} (ULift.{u + 1} A) ((uliftBaseFunctor A).obj C) n)
-    (Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
-    (Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
+    (CategoryTheory.Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
+    (CategoryTheory.Functor.iterateCompIsoObj (polynomialComonadULiftIso A) (n + 1) rfl)
     (Functor.congr_hom (standardEndofunctor_obj.{u, u} A n) f)
     (Functor.congr_hom (standardEndofunctor_obj.{u + 1, u + 1} (ULift.{u + 1} A) n)
       ((uliftBaseFunctor A).map f))
-    (by simpa [Functor.iterateCompIsoObj] using
-      ((Functor.iterateCompIso (polynomialComonadULiftIso A) (n + 1)).hom.naturality f))
+    (by simpa [CategoryTheory.Functor.iterateCompIsoObj] using
+      ((CategoryTheory.Functor.iterateCompIso (polynomialComonadULiftIso A) (n + 1)).hom.naturality f))
 
 end CommAlgCat
+end Stacks

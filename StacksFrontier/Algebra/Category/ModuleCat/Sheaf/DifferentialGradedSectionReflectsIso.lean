@@ -33,7 +33,8 @@ derived sections functor `RΓ(U, -) : D(A, d) ⥤ D(A(U), d)` carries it to an i
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a v u
 
@@ -52,6 +53,7 @@ theorem quasiIsomorphisms'_of_isIso_Q_map {X Y : HomotopyCategory.{a, a, a} B} (
 end DifferentialGradedModule
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -70,17 +72,17 @@ theorem quasiIso_of_forall_isIso_derivedSections_map {M N : DifferentialGradedMo
   refine (Stacks.SheafOfModules.quasiIso_iff_forall_quasiIso_evaluation.{t, a}
     g.toHomologicalComplex).2 fun U => ?_
   have h1 : IsIso ((sectionHomotopyFunctor A U ⋙
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q).map
+      (DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q).map
         ((HomotopyCategory.quotient A).map g)) :=
     (NatIso.isIso_map_iff (derivedSectionsFactorization A U) _).1 (h U)
-  have h2 : IsIso ((_root_.DifferentialGradedModule.quasiIsomorphisms'
+  have h2 : IsIso ((DifferentialGradedModule.quasiIsomorphisms'
       (A.sectionAlgebra U)).Q.map ((sectionModuleFunctor A U ⋙
-        _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map g)) :=
+        DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map g)) :=
     (NatIso.isIso_map_iff (Functor.isoWhiskerRight (sectionHomotopyFunctorIso A U)
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) g).1 h1
-  have h3 := (_root_.DifferentialGradedModule.quasiIsomorphisms_map_iff' (A.sectionAlgebra U)
+      (DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) g).1 h1
+  have h3 := (DifferentialGradedModule.quasiIsomorphisms_map_iff' (A.sectionAlgebra U)
     (sectionMap g U)).1
-    (_root_.DifferentialGradedModule.quasiIsomorphisms'_of_isIso_Q_map _ _ h2)
+    (DifferentialGradedModule.quasiIsomorphisms'_of_isIso_Q_map _ _ h2)
   have h4 : QuasiIso (((Stacks.SheafOfModules.sectionsFunctor R U).mapHomologicalComplex
       (ComplexShape.up ℤ)).map g.toHomologicalComplex) :=
     (quasiIso_iff_of_arrow_mk_iso _ _ (sectionsArrowIso g U)).2 h3
@@ -107,7 +109,7 @@ section SingleUniverse
 
 variable {C : Type u} [Category.{u} C] [HasSheafify (⊥ : GrothendieckTopology C) AddCommGrpCat.{a}]
   {Osharp : Sheaf (⊥ : GrothendieckTopology C) CommRingCat.{u}}
-  (A : DifferentialGradedAlgebra.{u, a} (Sheaf.toRingCat (⊥ : GrothendieckTopology C) Osharp))
+  (A : DifferentialGradedAlgebra.{u, a} (CategoryTheory.Sheaf.toRingCat (⊥ : GrothendieckTopology C) Osharp))
 
 /-- **On a chaotic site the derived sections functors jointly reflect isomorphisms**: a morphism
 of `D(A, d)` which every `RΓ(U, -)` carries to an isomorphism is an isomorphism. -/
@@ -155,7 +157,7 @@ variable {C : Type u} [Category.{u} C]
   [HasSheafify (⊥ : GrothendieckTopology C) AddCommGrpCat.{a}]
   {Osharp : Sheaf (⊥ : GrothendieckTopology C) CommRingCat.{u}}
   (A : DifferentialGradedAlgebra.{u, a}
-    (Sheaf.toRingCat (⊥ : GrothendieckTopology C) Osharp))
+    (CategoryTheory.Sheaf.toRingCat (⊥ : GrothendieckTopology C) Osharp))
 
 /-- **The section datum of a sheaf of differential graded algebras on a chaotic site reflects
 isomorphisms**: a morphism of `D(A, d)` which every derived sections functor of the section datum
@@ -167,3 +169,4 @@ theorem DifferentialGradedModule.sectionDatum_reflectsIsomorphisms :
 end SectionDatum
 
 end SheafOfModules
+end Stacks

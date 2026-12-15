@@ -29,13 +29,15 @@ for the invariant) keeps generating the exceptional ideal, so Tag 0BG2 applies.
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing Polynomial
+open _root_.IsLocalRing _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 
@@ -313,3 +315,4 @@ theorem map_maximalIdeal_eq_span_of_hasDoubleLineRelationUnit_chart_one (w : Fin
 end AlgebraicGeometry
 
 end
+end Stacks

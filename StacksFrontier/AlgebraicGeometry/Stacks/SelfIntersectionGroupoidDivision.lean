@@ -66,28 +66,30 @@ hypothesis on `𝒳` or on its relative diagonal enters.
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (kObj : BigFppfOver B S hS)
   (ξ : schemeStack.{u, w} B S hS kObj ⟶ 𝒳)
   (Rsp : AlgebraicSpaces B S hS)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (AlgebraicStacks.twoFibreProduct B S hS ξ ξ).val.val.p
-    (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
 
 section Finiteness
 
 variable (Usp : AlgebraicSpaces B S hS)
   (eU : StacksRepresentableCFG.EquivalenceOver
     (schemeStack.{u, w} B S hS kObj).val.val.p
-    (presheafOfCategories (Usp.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Usp.obj ⋙ typeToCat)).p)
 
 /-- **The source morphism of a self-intersection groupoid is flat as soon as the point is.** The
 second projection of the canonical 2-fibre product square of the cospan `(ξ, ξ)` is a base change
@@ -104,7 +106,7 @@ theorem isFlat_relationSource (hξ : AlgebraicStacks.IsFlat B S hS ξ) :
     (AlgebraicStacks.twoFibreProductSquare B S hS ξ ξ).snd
     (AlgebraicStacks.isFlat_baseChange B S hS ξ ξ
       (AlgebraicStacks.twoFibreProductSquare B S hS ξ ξ).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS ξ ξ)) hξ)
 
 /-- **The source morphism of a self-intersection groupoid is locally of finite presentation as
@@ -122,7 +124,7 @@ theorem isLocallyOfFinitePresentation_relationSource
     (AlgebraicStacks.twoFibreProductSquare B S hS ξ ξ).snd
     (AlgebraicStacks.isLocallyOfFinitePresentation_baseChange B S hS ξ ξ
       (AlgebraicStacks.twoFibreProductSquare B S hS ξ ξ).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS ξ ξ)) hξ)
 
 end Finiteness
@@ -148,20 +150,21 @@ theorem isLocallyOfFinitePresentation_source_pointGroupoid
 end AlgebraicGeometry.Stack.SelfIntersection
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The division at the field spectrum that Stacks 06MP hands over -/
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : FieldSpectrum B S hS)
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (ξ : schemeStack.{u, w} B S hS F.base ⟶ 𝒳)
   (Rsp : AlgebraicSpaces B S hS)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (AlgebraicStacks.twoFibreProduct B S hS ξ ξ).val.val.p
-    (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+    (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (h𝒳 : IsQuasiDMOver B S hS 𝒳)
   (hξ : AlgebraicStacks.IsLocallyOfFiniteType B S hS ξ)
 
@@ -177,7 +180,7 @@ def derealizationObjectsIsoSpec :
     haveI := isRepresentable_arrows_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR hZ h𝒳 hξ
     (GroupoidInAlgebraicSpaces.derealization
         (pointGroupoid B S hS F.base ξ Rsp eR)).objects.left ≅
-      Spec (CommRingCat.of F.carrier) :=
+      AlgebraicGeometry.Spec (CommRingCat.of F.carrier) :=
   haveI := isRepresentable_objects_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR
   haveI := isRepresentable_arrows_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR hZ h𝒳 hξ
   ((Over.forget S).mapIso
@@ -196,14 +199,14 @@ Artinian over the spectrum of the field. -/
 theorem isLocallyArtinian_arrows_derealization_pointGroupoid :
     haveI := isRepresentable_objects_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR
     haveI := isRepresentable_arrows_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR hZ h𝒳 hξ
-    IsLocallyArtinian (GroupoidInAlgebraicSpaces.derealization
+    AlgebraicGeometry.IsLocallyArtinian (GroupoidInAlgebraicSpaces.derealization
       (pointGroupoid B S hS F.base ξ Rsp eR)).arrows.left := by
-  have : Subsingleton (Spec (CommRingCat.of F.carrier) : Type u) := inferInstance
+  have : Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of F.carrier) : Type u) := inferInstance
   have := isRepresentable_objects_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR
   have := isRepresentable_arrows_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR hZ h𝒳 hξ
   exact GroupoidInAlgebraicSpaces.isLocallyArtinian_derealization_arrows_of_dimension_le_zero
     (pointGroupoid B S hS F.base ξ Rsp eR) F.base (Iso.refl _)
-    ⟨fun _ _ => (Scheme.homeoOfIso F.isSpec).injective (Subsingleton.elim _ _)⟩
+    ⟨fun _ _ => (AlgebraicGeometry.Scheme.homeoOfIso F.isSpec).injective (Subsingleton.elim _ _)⟩
     (isLocallyOfFiniteType_source_pointGroupoid B S hS F.base ξ Rsp eR hξ)
     (dimension_relation_le_zero_fieldSpectrum B S hS F ξ Rsp eR h𝒳 hξ)
     F.carrier (derealizationObjectsIsoSpec B S hS F ξ Rsp eR hZ h𝒳 hξ)
@@ -293,7 +296,7 @@ theorem exists_division_identityArrowOpens_etale_pointGroupoid
           {(pointGroupoidScheme_fieldSpectrum B S hS F ξ Rsp eR hZ h𝒳 hξ).identity.left.base u} ∧
         IsField Γ(D.quotient.left, ⊤) ∧
           _root_.AlgebraicGeometry.IsOpenImmersion D.descended.identity.left ∧
-          Etale D.descended.source.left ∧ Etale D.descended.target.left := by
+          AlgebraicGeometry.Etale D.descended.source.left ∧ AlgebraicGeometry.Etale D.descended.target.left := by
   have := isRepresentable_objects_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR
   have := isRepresentable_arrows_pointGroupoid_fieldSpectrum B S hS F ξ Rsp eR hZ h𝒳 hξ
   exact GroupoidInAlgebraicSpaces.exists_division_identityArrowOpens_etale_derealization
@@ -311,3 +314,4 @@ theorem exists_division_identityArrowOpens_etale_pointGroupoid
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

@@ -43,9 +43,10 @@ commutes on the nose, then `m` carries the section named by `z` to the section n
 * [Stacks Project, Tag 02XV](https://stacks.math.columbia.edu/tag/02XV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -165,3 +166,4 @@ end Section
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

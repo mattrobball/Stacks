@@ -54,9 +54,11 @@ subset, using that `PrimeSpectrum.basicOpen` is injective on idempotents.
 * [Stacks Project, Tag 0977](https://stacks.math.columbia.edu/tag/0977)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalSpace
 
@@ -443,3 +445,4 @@ theorem stratumQuotientPiEquiv_symm_single_one
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -53,9 +53,11 @@ in the two statements that need it to be stated at all.
 * [Stacks Project, Tag 04N1](https://stacks.math.columbia.edu/tag/04N1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -255,3 +257,4 @@ end GermOfScheme
 end AlgebraicGeometry
 
 end
+end Stacks

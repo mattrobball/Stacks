@@ -48,17 +48,19 @@ commutative square.
 * [Stacks Project, Tag 084B](https://stacks.math.columbia.edu/tag/084B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
 
 /-- **The section of `𝐏((x^*ℰ)_Zar) ⟶ T` attached to a point of `𝐏(ℰ)` over a scheme point `x`**
 (Stacks 084B and the comparison of `x^*Sym(ℰ)` with `Sym(x^*ℰ)`). -/
@@ -197,14 +199,14 @@ theorem pointFibreProjectiveBundleIso_hom_comp_projectiveBundleToBase (T : BigFp
     ((projectiveBundleSituation X E hE hb).relativeProjPoints.fibreHom_comp T x).symm
 
 /-- If `f ≫ j.hom = i.hom ≫ f'` for isomorphisms `i` and `j`, then `i.inv ≫ f = f' ≫ j.inv`. -/
-theorem _root_.CategoryTheory.inv_comp_eq_comp_inv_of_comp_hom_eq {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.inv_comp_eq_comp_inv_of_comp_hom_eq {𝒞 : Type*} [Category 𝒞]
     {A A' B B' : 𝒞} (i : A ≅ A') (j : B ≅ B') (f : A ⟶ B) (f' : A' ⟶ B')
     (H : f ≫ j.hom = i.hom ≫ f') : i.inv ≫ f = f' ≫ j.inv := by
   rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv, H]
 
 /-- If `pc.inv ≫ a.hom ≫ b.hom ≫ m = z.hom` for isomorphisms `pc`, `a`, `b` and `z`, then
 `b.inv ≫ a.inv ≫ pc.hom = m ≫ z.inv`. -/
-theorem _root_.CategoryTheory.inv_comp_inv_comp_hom_eq_of_cocycle {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.inv_comp_inv_comp_hom_eq_of_cocycle {𝒞 : Type*} [Category 𝒞]
     {X₀ X₁ X₂ X₃ X₄ : 𝒞} (pc : X₁ ≅ X₀) (a : X₁ ≅ X₂) (b : X₂ ≅ X₃) (m : X₃ ⟶ X₄) (z : X₀ ≅ X₄)
     (c : pc.inv ≫ a.hom ≫ b.hom ≫ m = z.hom) : b.inv ≫ a.inv ≫ pc.hom = m ≫ z.inv := by
   rw [Iso.eq_comp_inv, ← c]
@@ -217,9 +219,9 @@ variable {T₀ T₁ T₂ : BigFppfOver B S hS}
 /-- **The inverse base-change isomorphisms of the Zariski reading are natural.** -/
 theorem zariskiReadingPullbackIso_inv_naturality (τ : T₁ ⟶ T₀)
     {M N : Modules.{u, u} B S hS (yoneda.obj T₀) (isAlgebraicSpace_yoneda B S hS T₀)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (α : M ⟶ N) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (α : M ⟶ N) :
     (zariskiReadingPullbackIso τ M hM).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ)).map
           ((zariskiReadingFunctor T₀).map α) =
       (zariskiReadingFunctor T₁).map
           ((modulePullback B S hS (representedSpaceMap B S hS τ)).map α) ≫
@@ -231,20 +233,20 @@ theorem zariskiReadingPullbackIso_inv_naturality (τ : T₁ ⟶ T₀)
 composite `τ₁ ≫ τ₂` of test objects. -/
 theorem zariskiReadingPullbackIso_inv_comp (τ₁ : T₂ ⟶ T₁) (τ₂ : T₁ ⟶ T₀)
     (N : Modules.{u, u} B S hS (yoneda.obj T₀) (isAlgebraicSpace_yoneda B S hS T₀))
-    (hN : N.IsQuasicoherentOnSite)
-    (hN' : ((modulePullback B S hS (representedSpaceMap B S hS τ₂)).obj N).IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
+    (hN' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (representedSpaceMap B S hS τ₂)).obj N))) :
     (zariskiReadingPullbackIso τ₁ _ hN').inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
           (zariskiReadingPullbackIso τ₂ N hN).inv ≫
-        (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
           ((BigFppfOver.toScheme B S hS).map τ₂)).hom.app ((zariskiReadingFunctor T₀).obj N) =
       (zariskiReadingFunctor T₂).map ((modulePullbackCompIso B S hS
           (representedSpaceMap B S hS τ₁) (representedSpaceMap B S hS τ₂)).hom.app N) ≫
         (zariskiReadingPullbackIso (τ₁ ≫ τ₂) N hN).inv :=
   CategoryTheory.inv_comp_inv_comp_hom_eq_of_cocycle
-    ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
       ((BigFppfOver.toScheme B S hS).map τ₂)).app ((zariskiReadingFunctor T₀).obj N))
-    ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).mapIso
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).mapIso
       (zariskiReadingPullbackIso τ₂ N hN))
     (zariskiReadingPullbackIso τ₁ _ hN') _ (zariskiReadingPullbackIso (τ₁ ≫ τ₂) N hN)
     (zariskiReadingPullbackHom_comp τ₁ τ₂ N)
@@ -291,7 +293,7 @@ end PointClass
 
 /-- If `x.inv ≫ y.inv = z.inv ≫ w` for isomorphisms `x`, `y` and `z`, then
 `w ≫ y.hom = z.hom ≫ x.inv`. -/
-theorem _root_.CategoryTheory.comp_hom_eq_hom_comp_inv_of_inv_comp_eq {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_hom_eq_hom_comp_inv_of_inv_comp_eq {𝒞 : Type*} [Category 𝒞]
     {O₁ O₂ O₃ O₄ : 𝒞} (x : O₂ ≅ O₁) (y : O₃ ≅ O₂) (z : O₄ ≅ O₁) (w : O₄ ⟶ O₃)
     (H : x.inv ≫ y.inv = z.inv ≫ w) : w ≫ y.hom = z.hom ≫ x.inv := by
   have hw : w = z.hom ≫ x.inv ≫ y.inv := by rw [H, Iso.hom_inv_id_assoc]
@@ -360,7 +362,7 @@ theorem modulePullbackCompIso_map_inv_app_hom_app_eqToHom (a : W ⟶ Y) (b' : Y 
 
 /-- Pasting `x ≫ y ≫ aH = e₁ ≫ p`, `p ≫ aE ≫ q = e₂` and `aI ≫ j = q ≫ e₃ ≫ k` along
 `e₀ ≫ e₁ ≫ e₂ ≫ e₃ = 𝟙` gives `e₀ ≫ x ≫ y ≫ aH ≫ aE ≫ aI ≫ j = k`. -/
-theorem _root_.CategoryTheory.modulePullbackCompIso_square_paste {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.modulePullbackCompIso_square_paste {𝒞 : Type*} [Category 𝒞]
     {O₀ O₁ O₂ O₃ O₄ O₅ O₆ O₇ O₈ O₉ : 𝒞} (e₀ : O₀ ⟶ O₁) (x : O₁ ⟶ O₂) (y : O₂ ⟶ O₃)
     (aH : O₃ ⟶ O₄) (aE : O₄ ⟶ O₅) (aI : O₅ ⟶ O₆) (j : O₆ ⟶ O₇) (k : O₀ ⟶ O₇)
     (e₁ : O₁ ⟶ O₈) (p : O₈ ⟶ O₄) (q : O₅ ⟶ O₉) (e₃ : O₉ ⟶ O₀) (e₂ : O₈ ⟶ O₉)
@@ -414,14 +416,14 @@ end ModuleCoherence
 
 /-- The composite of the images of four composable morphisms under a functor is the image of
 their composite. -/
-theorem _root_.CategoryTheory.Functor.map_comp_four {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_four {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
     (F : 𝒞 ⥤ 𝒟) {A₀ A₁ A₂ A₃ A₄ : 𝒞} (f₁ : A₀ ⟶ A₁) (f₂ : A₁ ⟶ A₂) (f₃ : A₂ ⟶ A₃)
     (f₄ : A₃ ⟶ A₄) : F.map f₁ ≫ F.map f₂ ≫ F.map f₃ ≫ F.map f₄ = F.map (f₁ ≫ f₂ ≫ f₃ ≫ f₄) := by
   simp only [Functor.map_comp]
 
 /-- Pasting `rφ ≫ r₁ ≫ rα ≫ rm = r₀`, `z₁ ≫ pα = rα ≫ z₁'` and `z₁' ≫ pz₂ ≫ pc = rm ≫ z₀`, with
 `pe = pα ≫ pz₂` and `pq = 𝟙`, gives `r₀ ≫ z₀ = (rφ ≫ r₁ ≫ z₁) ≫ pe ≫ pc ≫ pq`. -/
-theorem _root_.CategoryTheory.pointZariskiModule_twoSpace_paste {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.pointZariskiModule_twoSpace_paste {𝒞 : Type*} [Category 𝒞]
     {A₀ A₁ A₂ A₃ A₄ A₅ A₆ A₇ A₉ : 𝒞} (r₀ : A₀ ⟶ A₁) (z₀ : A₁ ⟶ A₂) (rφ : A₀ ⟶ A₃)
     (r₁ : A₃ ⟶ A₄) (z₁ : A₄ ⟶ A₅) (pe : A₅ ⟶ A₆) (pc : A₆ ⟶ A₂) (pq : A₂ ⟶ A₂)
     (rα : A₄ ⟶ A₇) (rm : A₇ ⟶ A₁) (z₁' : A₇ ⟶ A₉) (pα : A₅ ⟶ A₉) (pz₂ : A₉ ⟶ A₆)
@@ -456,7 +458,7 @@ def pointTwoSpaceCompIso {Z : BigFppfOver B S hS} (f' : Z ⟶ T') :
 
 /-- A square `eS ≫ x₀ ≫ y ≫ aH ≫ aE ≫ aI ≫ j = k₀`, with its edges identified up to identities and
 an inverse pair `ε₂i ≫ ε₂ = 𝟙`, gives `(eφ ≫ x) ≫ y ≫ A ≫ j = k`. -/
-theorem _root_.CategoryTheory.comp_eq_of_square_of_eqToHom {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_eq_of_square_of_eqToHom {𝒞 : Type*} [Category 𝒞]
     {P₀ P₀' P₁ P₁' P₂ P₃ P₄ P₅ P₆ P₇ : 𝒞} (eφ : P₀ ⟶ P₁) (eS : P₀' ⟶ P₁') (ε₁ : P₁' ⟶ P₁)
     (x : P₁ ⟶ P₂) (ε₁' : P₂ ⟶ P₂) (y : P₂ ⟶ P₃) (aH : P₃ ⟶ P₄) (aE : P₄ ⟶ P₅) (aI : P₅ ⟶ P₆)
     (j : P₆ ⟶ P₇) (A : P₃ ⟶ P₆) (ε₂ : P₀' ⟶ P₀) (ε₂i : P₀ ⟶ P₀') (k : P₀ ⟶ P₇) (ε₂' : P₇ ⟶ P₇)
@@ -474,3 +476,4 @@ end TwoSpaceCocycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

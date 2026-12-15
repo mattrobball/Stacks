@@ -40,15 +40,17 @@ together with its full faithfulness
 * [Stacks Project, Tag 0BHB](https://stacks.math.columbia.edu/tag/0BHB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The essential surjectivity of the base change of Stacks 0BGY.** An algebraic space `Y`
@@ -116,3 +118,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

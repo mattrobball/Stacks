@@ -40,18 +40,20 @@ submodule into it.
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : AlgebraicSpaces B S hS}
 
 /-- **A finite type submodule lies in one member of a locally exhausting directed family.**  On a
@@ -85,7 +87,7 @@ theorem exists_le_of_isFiniteType_of_isQuasiCompactSpace
     have h := het U₀ (𝟙 (yoneda.obj U₀)) (presheaf_etale_id B S hS U₀)
     rwa [Category.id_comp] at h
   set A : SmallEtale B S hS U.obj := ⟨CostructuredArrow.mk φ, hchart⟩
-  have hAaff : IsAffine
+  have hAaff : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj A) := haff
   have hAcov : J.CoversTop (fun _ : PUnit.{u + 2} => A) :=
     SmallEtale.coversTop_of_isSurjective B S hS U.obj U.property A
@@ -138,3 +140,4 @@ theorem exists_le_of_isFiniteType_of_isQuasiCompactSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

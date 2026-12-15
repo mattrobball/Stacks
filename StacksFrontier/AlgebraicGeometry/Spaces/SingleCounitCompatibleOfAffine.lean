@@ -33,11 +33,11 @@ comparison of natural transformations, at the module `M` shared by both sides. T
 identification between the two spellings at the level of natural transformations.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
-attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
-attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePullback_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -63,7 +63,7 @@ theorem exists_single_counit_comparison_of_singleUnit (F w : A ⥤ Bc) [F.Additi
     (cmp : DerivedCategory.Qh ⋙ L ⟶ P.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (h0 : ∀ K, L.map (u.app K) ≫ adjD.counit.app (DerivedCategory.Qh.obj K) =
       cmp.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
-        DerivedCategory.Qh.map ((adjT.mapHomotopyCategory (ComplexShape.up ℤ)).counit.app K))
+        DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategory adjT (ComplexShape.up ℤ))).counit.app K))
     {G : Bc} {M : A} (a : G ⟶ w.obj M) (ha : IsIso ((adjM.homEquiv _ _).symm a))
     (i₁ : (DerivedCategory.singleFunctor Bc 0).obj G ⟶ (DerivedCategory.singleFunctor Bc 0).obj G)
     (hi₁ : i₁ = 𝟙 _)
@@ -107,15 +107,15 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- `a[0]` in the site spelling, read through `AlgebraicGeometry.Space.spaceToToposDerived`, is
 `a[0]` in the topos spelling. -/
-theorem spaceToToposDerived_map_spaceDerivedSingle (Y : AlgebraicSpaces B S hS)
-    {G G' : Modules.{u, u} B S hS Y.obj Y.property} (a : G ⟶ G') :
-    (spaceToToposDerived Y).map ((spaceDerivedSingle B S hS Y 0).map a) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.spaceToToposDerived_map_spaceDerivedSingle (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {G G' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property} (a : G ⟶ G') :
+    (Stacks.AlgebraicGeometry.Space.spaceToToposDerived Y).map ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS Y 0).map a) =
       (DerivedCategory.singleFunctor
-        (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) 0).map a :=
+        (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) 0).map a :=
   rfl
 
 /-- **Stacks 0FPI in degree `0` for an affine morphism of algebraic spaces**: for an affine
@@ -123,73 +123,73 @@ theorem spaceToToposDerived_map_spaceDerivedSingle (Y : AlgebraicSpaces B S hS)
 `f^*G ⟶ M` is an isomorphism, `AlgebraicGeometry.Space.SingleCounitCompatible` holds: the map
 `Lf^*(G[0]) ⟶ Lf^*((f_*M)[0]) ≅ Lf^*Rf_*(M[0]) ⟶ M[0]` is the comparison
 `Lf^*(G[0]) ⟶ (f^*G)[0]` followed by an isomorphism. -/
-theorem singleCounitCompatible (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
-    {G : Modules.{u, u} B S hS Y.obj Y.property} (a : G ⟶ (modulePushforward B S hS f).obj M)
-    (ha : IsIso (((modulePullbackAdjunction B S hS f).homEquiv _ _).symm a)) :
-    SingleCounitCompatible f hf M hM a := by
-  have e₀ : (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS f hf M hM).inv =
-      (modulePushforwardSingleToDerived B S hS f).app M := rfl
-  have e₁ : modulePushforwardSingleToDerived B S hS f =
+theorem _root_.Stacks.AlgebraicGeometry.Space.singleCounitCompatible (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    {G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property} (a : G ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M)
+    (ha : IsIso (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).homEquiv _ _).symm a)) :
+    Stacks.AlgebraicGeometry.Space.SingleCounitCompatible f hf M hM a := by
+  have e₀ : (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS f hf M hM).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS f).app M := rfl
+  have e₁ : Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS f =
       (Functor.isoWhiskerRight
-        (@eqToIso (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X) ⥤
-          SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) _ _ _
-          (pushforwardModules_eq_modulePushforward B S hS f))
+        (@eqToIso (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X) ⥤
+          SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) _ _ _
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f))
         (@DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) _
+          (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) _
           (SheafOfModules.instAbelian _) (HasDerivedCategory.standard _) 0)).inv ≫
         @Stacks.DerivedFunctor.singleUnit
-          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) _
+          (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) _
           (SheafOfModules.instAbelian _) (HasDerivedCategory.standard _)
-          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) _
+          (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) _
           (SheafOfModules.instAbelian _) (HasDerivedCategory.standard _)
-          (smallEtaleRingedToposHom B S hS f).pushforwardModules
-          (RingedToposHom.pullbackAdjPushforwardModules
-            (smallEtaleRingedToposHom B S hS f)).right_adjoint_additive
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModules
+          (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).right_adjoint_additive
           (Stacks.Cohomology.DerivedPushforward.derivedPushforward
-            (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
-            (smallEtaleRingedToposHom B S hS f))
+            (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
           ((Stacks.Cohomology.DerivedPushforward.pushforwardOnHomotopy
-            (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
-            (smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
+            (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
               (Stacks.Cohomology.DerivedPushforward.sourceQuasiIso
-                (smallEtaleRingedTopos B S hS X))) :=
-    (modulePushforwardSingleToRightDerived_eq_singleUnit B S hS f _ _).trans
+                (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X))) :=
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToRightDerived_eq_singleUnit B S hS f _ _).trans
       (Stacks.DerivedFunctor.singleUnit_eqToHom_comp _ _
-        (hw₁ := modulePushforward_additive B S hS f)
-        (hw₂ := (RingedToposHom.pullbackAdjPushforwardModules
-          (smallEtaleRingedToposHom B S hS f)).right_adjoint_additive)
-        (pushforwardModules_eq_modulePushforward B S hS f) _ _ _)
+        (hw₁ := Stacks.AlgebraicGeometry.Space.modulePushforward_additive B S hS f)
+        (hw₂ := (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).right_adjoint_additive)
+        (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f) _ _ _)
   have e₂ := (NatTrans.congr_app e₁ M).trans (NatTrans.comp_app _ _ M)
-  unfold SingleCounitCompatible
+  unfold Stacks.AlgebraicGeometry.Space.SingleCounitCompatible
   refine Exists.elim (@Stacks.DerivedSingleCounit.exists_single_counit_comparison_of_singleUnit
-    (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) _ (SheafOfModules.instAbelian _)
+    (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) _ (SheafOfModules.instAbelian _)
     (HasDerivedCategory.standard _) _ (SheafOfModules.instAbelian _) (HasDerivedCategory.standard _)
-    (smallEtaleRingedToposHom B S hS f).pushforwardModules (modulePushforward B S hS f)
-    (RingedToposHom.pullbackAdjPushforwardModules
-      (smallEtaleRingedToposHom B S hS f)).right_adjoint_additive
-    (modulePushforward_additive B S hS f) (pushforwardModules_eq_modulePushforward B S hS f)
-    (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules (modulePullback B S hS f)
-    (RingedToposHom.pullbackModules_additive (smallEtaleRingedToposHom B S hS f))
-    (modulePullback_additive f)
-    (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS f))
-    (modulePullbackAdjunction B S hS f) (smallEtaleDerivedModulePullback B S hS f)
-    (Stacks.Cohomology.DerivedPushforward.derivedPushforward (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f))
-    (smallEtaleDerivedModuleAdjunction B S hS f) _
-    (smallEtaleDerivedModulePullbackComparison B S hS f)
-    (smallEtaleDerivedModuleAdjunction_counit_fac B S hS f) G M a ha
-    ((singleSpaceToToposIso Y).inv.app G) (singleSpaceToToposIso_inv_app Y G)
-    ((derivedPushforwardSpaceToToposIso f).hom.app ((spaceDerivedSingle B S hS X 0).obj M))
-    (derivedPushforwardSpaceToToposIso_hom_app f _)
-    ((spaceToToposDerived Y).map ((spaceDerivedSingle B S hS Y 0).map a ≫
-      (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS f hf M hM).inv)) _ _ _
-    ((congrArg (fun t => (spaceToToposDerived Y).map ((spaceDerivedSingle B S hS Y 0).map a ≫ t))
-        (e₀.trans e₂)).trans (((spaceToToposDerived Y).map_comp _ _).trans
-          (congrArg (_ ≫ ·) ((spaceToToposDerived Y).map_comp _ _))))
-    (spaceToToposDerived_map_spaceDerivedSingle Y a)
-    (spaceToToposDerived_map Y _) (spaceToToposDerived_map Y _))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModules (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).right_adjoint_additive
+    (Stacks.AlgebraicGeometry.Space.modulePushforward_additive B S hS f) (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_additive (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+    (Stacks.AlgebraicGeometry.Space.modulePullback_additive f)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f)
+    (Stacks.Cohomology.DerivedPushforward.derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction_counit_fac B S hS f) G M a ha
+    ((Stacks.AlgebraicGeometry.Space.singleSpaceToToposIso Y).inv.app G) (Stacks.AlgebraicGeometry.Space.singleSpaceToToposIso_inv_app Y G)
+    ((Stacks.AlgebraicGeometry.Space.derivedPushforwardSpaceToToposIso f).hom.app ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M))
+    (Stacks.AlgebraicGeometry.Space.derivedPushforwardSpaceToToposIso_hom_app f _)
+    ((Stacks.AlgebraicGeometry.Space.spaceToToposDerived Y).map ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS Y 0).map a ≫
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS f hf M hM).inv)) _ _ _
+    ((congrArg (fun t => (Stacks.AlgebraicGeometry.Space.spaceToToposDerived Y).map ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS Y 0).map a ≫ t))
+        (e₀.trans e₂)).trans (((Stacks.AlgebraicGeometry.Space.spaceToToposDerived Y).map_comp _ _).trans
+          (congrArg (_ ≫ ·) ((Stacks.AlgebraicGeometry.Space.spaceToToposDerived Y).map_comp _ _))))
+    (Stacks.AlgebraicGeometry.Space.spaceToToposDerived_map_spaceDerivedSingle Y a)
+    (Stacks.AlgebraicGeometry.Space.spaceToToposDerived_map Y _) (Stacks.AlgebraicGeometry.Space.spaceToToposDerived_map Y _))
     (fun v hv => ⟨v, hv⟩)
 
 end AlgebraicGeometry.Space

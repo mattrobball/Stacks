@@ -47,17 +47,19 @@ open neighbourhood of the support of `𝒢`".
 * [Stacks Project, Tag 08JT](https://stacks.math.columbia.edu/tag/08JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
 
 /-- **The situation restricted along `j : U ⟶ X`**: the morphism `j ≫ f : U ⟶ base` and the two
 pulled-back modules, quasi-coherent by Stacks 03GA. -/
@@ -177,7 +179,7 @@ theorem isQuasiSeparated_restrictSource {U : AlgebraicSpaces B S hS} (j : U ⟶ 
 Noetherian base is Noetherian** (Stacks 08JY, the first sentence of the proof): it is
 quasi-compact by assumption, quasi-separated by Stacks 04ZH (2) and locally Noetherian by
 Stacks 04ZK. -/
-theorem isNoetherian_restrictSource (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherian_restrictSource (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hB : IsNoetherian B S hS hZ s.base.obj) (hf : IsLocallyOfFiniteType B S hS s.f.hom)
     (hfqs : IsQuasiSeparated B S hS s.f.hom) {U : AlgebraicSpaces B S hS} (j : U ⟶ s.X)
     (hj : IsOpenImmersion B S hS j.hom) (hU : IsQuasiCompactSpace B S hS U.obj) :
@@ -240,3 +242,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_restrictSource
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

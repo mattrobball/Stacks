@@ -35,6 +35,7 @@ reflects it.
   acyclicity.
 -/
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 universe u v
@@ -82,3 +83,4 @@ theorem CochainComplex.restrictScalars_acyclic_iff (φ : R →+* R')
   rw [HomologicalComplex.exactAt_iff, HomologicalComplex.exactAt_iff,
     ShortComplex.moduleCat_exact_iff, ShortComplex.moduleCat_exact_iff]
   rfl
+end Stacks

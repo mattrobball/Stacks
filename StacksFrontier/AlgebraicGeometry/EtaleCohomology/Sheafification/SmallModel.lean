@@ -53,7 +53,8 @@ made locally irreducible so that the presheaf functoriality proofs do not unfold
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory
 
@@ -125,7 +126,7 @@ canonical fibre-product covering without requiring a choice of fibre products. -
 theorem familyPlusPresheaf_map_mk {V : C} (f : V ⟶ U)
     (E : J.toPrecoverage.ZeroHypercover.{u} U)
     (G : J.toPrecoverage.ZeroHypercover.{u} V)
-    (φ : G.toPreZeroHypercover.HomOver E.toPreZeroHypercover f)
+    (φ : (PreZeroHypercover.HomOver G.toPreZeroHypercover E.toPreZeroHypercover f))
     (s : PreZeroHypercover.H0 F E.toPreZeroHypercover) :
     (familyPlusPresheaf J F).map f.op
         (equivShrink (FamilyPlusValue J F U)
@@ -197,13 +198,13 @@ theorem exists_common_refinement
     (Sieve.mem_ofArrows_iff E.toPreZeroHypercover.X E.toPreZeroHypercover.f _).1
       (hWE _ (hmem i))
   choose jE aE haE using witnessesE
-  let φ : H.toPreZeroHypercover.HomOver E.toPreZeroHypercover (𝟙 U) :=
+  let φ : (PreZeroHypercover.HomOver H.toPreZeroHypercover E.toPreZeroHypercover (𝟙 U)) :=
     ⟨jE, aE, fun i => by simpa using (haE i).symm⟩
   let witnessesG (i : H.toPreZeroHypercover.I₀) :=
     (Sieve.mem_ofArrows_iff G.toPreZeroHypercover.X G.toPreZeroHypercover.f _).1
       (hWG _ (hmem i))
   choose jG aG haG using witnessesG
-  let ψ : H.toPreZeroHypercover.HomOver G.toPreZeroHypercover (𝟙 U) :=
+  let ψ : (PreZeroHypercover.HomOver H.toPreZeroHypercover G.toPreZeroHypercover (𝟙 U)) :=
     ⟨jG, aG, fun i => by simpa using (haG i).symm⟩
   exact ⟨H, ⟨PreZeroHypercover.homOverIdEquivHom _ _ φ⟩,
     ⟨PreZeroHypercover.homOverIdEquivHom _ _ ψ⟩⟩
@@ -265,3 +266,4 @@ add_to_sga "3 IV 4.3.14" "more general" CategoryTheory.plusPlusAdjunction
 add_to_sga "3 IV 4.3.16" "more general" CategoryTheory.plusPlusAdjunction
 add_to_sga "4 II 3.4" CategoryTheory.plusPlusAdjunction
 add_to_sga "4 II 6.4" CategoryTheory.plusPlusAdjunction
+end Stacks

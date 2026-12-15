@@ -31,14 +31,16 @@ over the tensor product `A ⊗_R B` of the other étale local rings
 * [Stacks Project, Tag 09DM](https://stacks.math.columbia.edu/tag/09DM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] HasDerivedCategory.standard
@@ -74,3 +76,4 @@ theorem nonempty_homology_cone_iso_extendScalars_tensorProduct
 end CommAlgCat
 
 end
+end Stacks

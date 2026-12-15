@@ -78,7 +78,7 @@ terminal object. See
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.Sites
 
 universe w u₀ v₀ u₁ v₁ u
 
@@ -197,7 +197,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.IsMorphismOfSites.mo
 
 /-- The abelian inverse image of Stacks 04JC is left adjoint to the direct image of abelian
 sheaves read off through the group-object equivalence. -/
-noncomputable def abelianSheafAdjunction (h : v.IsMorphismOfSites J K) :
+noncomputable def abelianSheafAdjunction (h : (CategoryTheory.Functor.IsMorphismOfSites v J K)) :
     abelianInverseImage h.morphismOfTopoi ⊣
       (AbelianSheaf.internalSheaf K ⋙ (v.sheafPushforwardContinuous (Type u) J K).mapCommGrp ⋙
         AbelianSheaf.externalSheaf J) :=
@@ -212,7 +212,7 @@ noncomputable def abelianSheafAdjunction (h : v.IsMorphismOfSites J K) :
 
 /-- **The pullback of abelian sheaves along a morphism of sites is the abelian inverse image of
 Stacks 04JC.** Both are left adjoint to the direct image of abelian sheaves. -/
-noncomputable def sheafPullbackAbIsoAbelianInverseImage (h : v.IsMorphismOfSites J K)
+noncomputable def sheafPullbackAbIsoAbelianInverseImage (h : (CategoryTheory.Functor.IsMorphismOfSites v J K))
     [HasSheafify K AddCommGrpCat.{u}] :
     v.sheafPullback AddCommGrpCat.{u} J K ≅ abelianInverseImage h.morphismOfTopoi :=
   (v.sheafAdjunctionContinuous AddCommGrpCat.{u} J K).leftAdjointUniq
@@ -220,14 +220,14 @@ noncomputable def sheafPullbackAbIsoAbelianInverseImage (h : v.IsMorphismOfSites
 
 /-- **Stacks 04JC in the form its consumers assume it.** The pullback of abelian sheaves along a
 morphism of sites preserves finite limits. -/
-theorem preservesFiniteLimits_sheafPullback_of_isMorphismOfSites (h : v.IsMorphismOfSites J K)
+theorem preservesFiniteLimits_sheafPullback_of_isMorphismOfSites (h : (CategoryTheory.Functor.IsMorphismOfSites v J K))
     [HasSheafify K AddCommGrpCat.{u}] :
     PreservesFiniteLimits (v.sheafPullback AddCommGrpCat.{u} J K) :=
   preservesFiniteLimits_of_natIso (sheafPullbackAbIsoAbelianInverseImage h).symm
 
 /-- The monomorphism-preservation half of
 `Stacks.Sites.AbelianPullback.preservesFiniteLimits_sheafPullback_of_isMorphismOfSites`. -/
-theorem preservesMonomorphisms_sheafPullback_of_isMorphismOfSites (h : v.IsMorphismOfSites J K)
+theorem preservesMonomorphisms_sheafPullback_of_isMorphismOfSites (h : (CategoryTheory.Functor.IsMorphismOfSites v J K))
     [HasSheafify K AddCommGrpCat.{u}] :
     (v.sheafPullback AddCommGrpCat.{u} J K).PreservesMonomorphisms := by
   have := preservesFiniteLimits_sheafPullback_of_isMorphismOfSites h
@@ -235,7 +235,7 @@ theorem preservesMonomorphisms_sheafPullback_of_isMorphismOfSites (h : v.IsMorph
 
 /-- The transition functors of a simplicial site in case (A) of Stacks 09WE are morphisms of
 sites by definition, so the pullback of abelian sheaves along one of them is left exact. -/
-theorem preservesMonomorphisms_sheafPullback_transition (Cs : SimplicialSite.{u})
+theorem preservesMonomorphisms_sheafPullback_transition (Cs : CategoryTheory.SimplicialSite.{u})
     {m n : SimplexCategory} (φ : m ⟶ n)
     [HasSheafify (Cs.coverage n).toGrothendieck AddCommGrpCat.{u}] :
     haveI := (Cs.isMorphismOfSites φ).isContinuous
@@ -295,7 +295,7 @@ noncomputable def abelianSheafAdjunctionOfPreserves
     [(v.sheafPushforwardContinuous (Type q) J K).IsRightAdjoint]
     (hq : PreservesFiniteLimits (v.sheafPullback (Type q) J K)) :
     CategoryTheory.Sites.abelianInverseImage
-        (Functor.morphismOfTopoiOfPreservesFiniteLimits J K v hq) ⊣
+        (CategoryTheory.Functor.morphismOfTopoiOfPreservesFiniteLimits J K v hq) ⊣
       (AbelianSheaf.internalSheaf K ⋙
         (v.sheafPushforwardContinuous (Type q) J K).mapCommGrp ⋙
         AbelianSheaf.externalSheaf J) :=
@@ -317,7 +317,7 @@ noncomputable def sheafPullbackAbIsoAbelianInverseImageOfPreserves
     (hq : PreservesFiniteLimits (v.sheafPullback (Type q) J K)) :
     v.sheafPullback AddCommGrpCat.{q} J K ≅
       CategoryTheory.Sites.abelianInverseImage
-        (Functor.morphismOfTopoiOfPreservesFiniteLimits J K v hq) :=
+        (CategoryTheory.Functor.morphismOfTopoiOfPreservesFiniteLimits J K v hq) :=
   (v.sheafAdjunctionContinuous AddCommGrpCat.{q} J K).leftAdjointUniq
     ((abelianSheafAdjunctionOfPreserves hq).ofNatIsoRight
       (abelianSheafPushforwardIso v J K))
@@ -335,15 +335,15 @@ theorem preservesFiniteLimits_sheafPullback_ab_of_preserves
 /-- **Stacks 04JC in the form its consumers assume it, with sections in any larger universe.**
 The pullback of abelian sheaves along a morphism of sites preserves finite limits even when the
 coefficient universe is not the universe of the site. -/
-theorem preservesFiniteLimits_sheafPullback_ab_largeSections (h : v.IsMorphismOfSites J K)
+theorem preservesFiniteLimits_sheafPullback_ab_largeSections (h : (CategoryTheory.Functor.IsMorphismOfSites v J K))
     [(v.sheafPushforwardContinuous AddCommGrpCat.{max u w} J K).IsRightAdjoint] :
     PreservesFiniteLimits (v.sheafPullback AddCommGrpCat.{max u w} J K) :=
   preservesFiniteLimits_sheafPullback_ab_of_preserves
-    (hq := Functor.preservesFiniteLimits_sheafPullback_largeSections h)
+    (hq := CategoryTheory.Functor.preservesFiniteLimits_sheafPullback_largeSections h)
 
 /-- The monomorphism-preservation half of
 `Stacks.Sites.AbelianPullback.preservesFiniteLimits_sheafPullback_ab_largeSections`. -/
-theorem preservesMonomorphisms_sheafPullback_ab_largeSections (h : v.IsMorphismOfSites J K)
+theorem preservesMonomorphisms_sheafPullback_ab_largeSections (h : (CategoryTheory.Functor.IsMorphismOfSites v J K))
     [(v.sheafPushforwardContinuous AddCommGrpCat.{max u w} J K).IsRightAdjoint] :
     (v.sheafPullback AddCommGrpCat.{max u w} J K).PreservesMonomorphisms := by
   have : PreservesFiniteLimits (v.sheafPullback AddCommGrpCat.{max u w} J K) :=

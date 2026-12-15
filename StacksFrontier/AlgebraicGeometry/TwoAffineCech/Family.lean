@@ -145,7 +145,7 @@ theorem isZero_cohomology_of_two_le {m : ℕ} (hm : 2 ≤ m) :
 
 include hUaff in
 /-- Both terms of the two-term Čech complex are flat over `A` when `F` is. -/
-theorem flat_X (hflat : IsFlatOver f.toLRSHom.toShHom F) (n : ℕ) :
+theorem flat_X (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (n : ℕ) :
     Module.Flat A ((Stacks.Cech.alternatingCechModuleComplex f U F).X n) :=
   Stacks.Cech.alternatingCechModuleComplex_flat f U F hUaff hflat n
 
@@ -201,7 +201,7 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 omit [IsSeparated f] [F.IsQuasicoherent] in
 /-- **Finiteness of the cohomology over a Noetherian base**: for `f` proper over a Noetherian ring
 and `F` coherent, `Hⁱ(X, F)` is a finite `A`-module ([Stacks, Tag 02O6]). -/
-theorem moduleFinite_cohomology [IsNoetherianRing A] [IsProper f] [F.IsCoherent] (i : ℕ) :
+theorem moduleFinite_cohomology [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
     Module.Finite A ((ModuleCat.restrictScalars.{u} (Stacks.Cech.globalRingHom f).hom).obj
         ((((AlgebraicGeometry.moduleGlobalSections X)).rightDerived i).obj F)) := by
   have := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f F i
@@ -214,7 +214,7 @@ theorem moduleFinite_cohomology [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
 include hU hUaff in
 omit [IsSeparated f] in
 /-- The kernel of the two-term Čech differential is finite over a Noetherian base. -/
-theorem moduleFinite_ker [IsNoetherianRing A] [IsProper f] [F.IsCoherent] :
+theorem moduleFinite_ker [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)] :
     Module.Finite A (LinearMap.ker (cechD f U F)) := by
   have := moduleFinite_cohomology f F 0
   exact Module.Finite.equiv (cohomologyZeroIso f U F hU hUaff).toLinearEquiv
@@ -222,7 +222,7 @@ theorem moduleFinite_ker [IsNoetherianRing A] [IsProper f] [F.IsCoherent] :
 include hU hUaff in
 omit [IsSeparated f] in
 /-- The cokernel of the two-term Čech differential is finite over a Noetherian base. -/
-theorem moduleFinite_coker [IsNoetherianRing A] [IsProper f] [F.IsCoherent] :
+theorem moduleFinite_coker [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)] :
     Module.Finite A ((Stacks.Cech.alternatingCechModuleComplex f U F).X 1 ⧸
       LinearMap.range (cechD f U F)) := by
   have := moduleFinite_cohomology f F 1

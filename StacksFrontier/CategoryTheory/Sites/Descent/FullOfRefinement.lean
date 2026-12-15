@@ -58,19 +58,21 @@ proposition.
 * [Stacks Project, Tag 02ZD](https://stacks.math.columbia.edu/tag/02ZD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t t' w v' v u' u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Bicategory Opposite Pseudofunctor Pseudofunctor.LocallyDiscreteOpToCat
+open _root_.CategoryTheory.Bicategory Opposite _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 namespace Pseudofunctor
 
 section Bicategory
 
-variable {B : Type u} [Bicategory.{w, v} B] (F : Pseudofunctor B Cat.{v', u'})
+variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B] (F : CategoryTheory.Pseudofunctor B CategoryTheory.Cat.{v', u'})
 
 /-- **Pullback along a composite detects nothing new.**  If two parallel morphisms of `F.obj b₀`
 have the same image under the functor attached to `g : b₀ ⟶ b₁`, they have the same image under
@@ -86,11 +88,12 @@ theorem map_eq_of_map_eq_of_comp {b₀ b₁ b₂ : B} (g : b₀ ⟶ b₁) (h : b
 
 end Bicategory
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 namespace DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor.DescentData
 
-variable {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
+variable {F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'}}
   {ι : Type t} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
   {ι' : Type t'} {X' : ι' → C} {f' : ∀ j, X' j ⟶ S}
   {α : ι' → ι} {p' : ∀ j, X' j ⟶ X (α j)}
@@ -112,19 +115,19 @@ the pullback of its `α j`-th component.  The latter agrees for the two morphism
 `j`-th components of their images do, by
 `CategoryTheory.Pseudofunctor.map_eq_of_map_eq_of_comp`. -/
 lemma faithful_pullFunctor_of_hom_ext :
-    (pullFunctor F (f := f) (p := 𝟙 _) (f' := f') (p' := p') w).Faithful where
+    (DescentData.pullFunctor F (f := f) (p := 𝟙 _) (f' := f') (p' := p') w).Faithful where
   map_injective {D₁ D₂ ψ ψ'} hψ := by
-    refine hom_ext fun i ↦ hdet i _ _ _ _ fun j Z r b fac ↦ ?_
+    refine DescentData.hom_ext fun i ↦ hdet i _ _ _ _ fun j Z r b fac ↦ ?_
     have hf₂ : (b ≫ p' j) ≫ f (α j) = r ≫ f i := by
-      rw [Category.assoc, w j, Category.comp_id, fac]
+      rw [CategoryTheory.Category.assoc, w j, CategoryTheory.Category.comp_id, fac]
     have hj : (F.map (p' j).op.toLoc).toFunctor.map (ψ.hom (α j)) =
         (F.map (p' j).op.toLoc).toFunctor.map (ψ'.hom (α j)) :=
-      congrFun (congrArg Hom.hom hψ) j
+      congrFun (congrArg DescentData.Hom.hom hψ) j
     have hbig : (F.map (b ≫ p' j).op.toLoc).toFunctor.map (ψ.hom (α j)) =
         (F.map (b ≫ p' j).op.toLoc).toFunctor.map (ψ'.hom (α j)) :=
       map_eq_of_map_eq_of_comp F (p' j).op.toLoc b.op.toLoc (b ≫ p' j).op.toLoc
-        (by rw [← Quiver.Hom.comp_toLoc, ← op_comp]) hj
-    rw [← cancel_mono (D₂.hom (r ≫ f i) r (b ≫ p' j) rfl hf₂), ψ.comm _ r (b ≫ p' j) rfl hf₂,
+        (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp]) hj
+    rw [← CategoryTheory.cancel_mono (D₂.hom (r ≫ f i) r (b ≫ p' j) rfl hf₂), ψ.comm _ r (b ≫ p' j) rfl hf₂,
       ψ'.comm _ r (b ≫ p' j) rfl hf₂, hbig]
 
 include w hdet in
@@ -141,11 +144,11 @@ comparison, and the refinement functor is faithful by
 lemma full_toDescentData_of_refinement [(F.toDescentData f').Full] :
     (F.toDescentData f).Full := by
   have := faithful_pullFunctor_of_hom_ext w hdet
-  refine Functor.Full.of_comp_faithful_iso
-    (G := pullFunctor F (f := f) (p := 𝟙 _) (f' := f') (p' := p') w)
+  refine CategoryTheory.Functor.Full.of_comp_faithful_iso
+    (G := DescentData.pullFunctor F (f := f) (p := 𝟙 _) (f' := f') (p' := p') w)
     (H := F.toDescentData f') ?_
-  exact toDescentDataCompPullFunctorIso _ _ ≪≫
-    Functor.isoWhiskerRight (Cat.Hom.toNatIso (F.mapId _)) _ ≪≫ Functor.leftUnitor _
+  exact DescentData.toDescentDataCompPullFunctorIso _ _ ≪≫
+    CategoryTheory.Functor.isoWhiskerRight (CategoryTheory.Cat.Hom.toNatIso (F.mapId _)) _ ≪≫ CategoryTheory.Functor.leftUnitor _
 
 end DescentData
 
@@ -154,3 +157,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

@@ -30,6 +30,7 @@ properties.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v
@@ -716,3 +717,4 @@ private theorem oddHomogeneousProduct_fst_mul_snd_eq_zero
 end OddDividedPowers
 
 end DividedPowers.TateResolution
+end Stacks

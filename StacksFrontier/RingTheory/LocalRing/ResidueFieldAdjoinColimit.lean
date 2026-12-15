@@ -21,6 +21,7 @@ statement `κ(s) = colim κ(s_i)` of the proof of Stacks 0E7C, for the system of
 * `AlgebraicGeometry.AdjoinResidueField.isLimit`: `Spec κ(𝔭) = lim Spec κ(𝔭_s)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -28,6 +29,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.AdjoinResidueField
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] (R₀ : Type*) [CommRing R₀] [Algebra R₀ A] (p : Ideal A)
   [p.IsPrime]
@@ -156,15 +158,16 @@ def ringIsColimit : IsColimit (ringCocone R₀ p) := by
       rw [(Ideal.ResidueField.map _ _ _ (prime_eq R₀ p s)).injective h]⟩
 
 /-- The cofiltered system of the spectra of the residue fields `κ(𝔭 ∩ R₀[s])`. -/
-abbrev diagram : (Finset A)ᵒᵖ ⥤ Scheme.{u} := (ringDiagram R₀ p).op ⋙ Scheme.Spec
+abbrev diagram : (Finset A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (ringDiagram R₀ p).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- The cone of the morphisms `Spec κ(𝔭) ⟶ Spec κ(𝔭 ∩ R₀[s])`. -/
-abbrev cone : Cone (diagram R₀ p) := Scheme.Spec.mapCone (ringCocone R₀ p).op
+abbrev cone : Cone (diagram R₀ p) := AlgebraicGeometry.Scheme.Spec.mapCone (ringCocone R₀ p).op
 
 /-- **`Spec κ(𝔭)` is the limit of the spectra of the residue fields `κ(𝔭 ∩ R₀[s])`.** -/
 def isLimit : IsLimit (cone R₀ p) :=
-  isLimitOfPreserves Scheme.Spec (ringIsColimit R₀ p).op
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (ringIsColimit R₀ p).op
 
 end AlgebraicGeometry.AdjoinResidueField
 
 end
+end Stacks

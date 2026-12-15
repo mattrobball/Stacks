@@ -15,7 +15,7 @@ public import StacksFrontier.Topology.Sheaves.Cohomology.DerivedPullback.GlobalS
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite _root_.Stacks.StrictlyPerfect
   AlgebraicGeometry
 
 universe u
@@ -33,20 +33,20 @@ variable {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D]
 omit [Preadditive C₂] [Preadditive D] [HasZeroObject C₂] [HasZeroObject D]
   [F.Additive] [∀ M : C₁, (F.obj M).Additive] in
 /-- In degree zero, the map of complexes `φ[0] : A[0] ⟶ B[0]` is `φ` itself. -/
-theorem singleFunctor_map_f_zero {A B : C₁} (φ : A ⟶ B) :
+theorem _root_.Stacks.HomologicalComplex.singleFunctor_map_f_zero {A B : C₁} (φ : A ⟶ B) :
     ((CochainComplex.singleFunctor C₁ 0).map φ).f 0 = φ :=
   (single_map_f_self _ _ φ).trans ((Category.id_comp _).trans (Category.comp_id _))
 
 /-- On the `(0, 0)` summand, the identification `Tot(F(M[0], N[0])) ≅ F(M, N)[0]` is the
 identity of `F(M, N)`. -/
 @[reassoc]
-theorem ιMapBifunctor_mapBifunctorSingleIso_hom_f (M : C₁) (N : C₂)
+theorem _root_.Stacks.HomologicalComplex.ιMapBifunctor_mapBifunctorSingleIso_hom_f (M : C₁) (N : C₂)
     [HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
       ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)] :
     ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
         ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) 0 0 0 (by simp) ≫
-        (mapBifunctorSingleIso F M N).hom.f 0 = 𝟙 ((F.obj M).obj N) := by
-  simp only [mapBifunctorSingleIso, mapBifunctorSingleXZeroIso, Hom.isoOfComponents_hom_f,
+        (Stacks.HomologicalComplex.mapBifunctorSingleIso F M N).hom.f 0 = 𝟙 ((F.obj M).obj N) := by
+  simp only [Stacks.HomologicalComplex.mapBifunctorSingleIso, Stacks.HomologicalComplex.mapBifunctorSingleXZeroIso, Hom.isoOfComponents_hom_f,
     ↓reduceDIte, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom]
   refine (ι_mapBifunctorDesc_assoc _ _ _ _ _).trans ?_
   simp only [↓reduceDIte]
@@ -55,7 +55,7 @@ theorem ιMapBifunctor_mapBifunctorSingleIso_hom_f (M : C₁) (N : C₂)
       ((Category.id_comp _).trans ((F.obj M).map_id N)))
 
 /-- **The identification `Tot(F(M[0], N[0])) ≅ F(M, N)[0]` is natural in `M` and `N`.** -/
-theorem mapBifunctorMap_single_comp_mapBifunctorSingleIso_hom {M M' : C₁} {N N' : C₂}
+theorem _root_.Stacks.HomologicalComplex.mapBifunctorMap_single_comp_mapBifunctorSingleIso_hom {M M' : C₁} {N N' : C₂}
     (f : M ⟶ M') (g : N ⟶ N')
     [HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
       ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
@@ -63,8 +63,8 @@ theorem mapBifunctorMap_single_comp_mapBifunctorSingleIso_hom {M M' : C₁} {N N
       ((CochainComplex.singleFunctor C₂ 0).obj N') F (ComplexShape.up ℤ)] :
     mapBifunctorMap ((CochainComplex.singleFunctor C₁ 0).map f)
         ((CochainComplex.singleFunctor C₂ 0).map g) F (ComplexShape.up ℤ) ≫
-        (mapBifunctorSingleIso F M' N').hom =
-      (mapBifunctorSingleIso F M N).hom ≫
+        (Stacks.HomologicalComplex.mapBifunctorSingleIso F M' N').hom =
+      (Stacks.HomologicalComplex.mapBifunctorSingleIso F M N).hom ≫
         (CochainComplex.singleFunctor D 0).map ((F.map f).app N ≫ (F.obj M').map g) := by
   refine HomologicalComplex.hom_ext _ _ fun k => ?_
   by_cases hk : k = 0
@@ -75,11 +75,11 @@ theorem mapBifunctorMap_single_comp_mapBifunctorSingleIso_hom {M M' : C₁} {N N
       obtain rfl : j = 0 := by
         change 0 + j = 0 at hij
         omega
-      rw [comp_f, comp_f, ι_mapBifunctorMap_assoc, ιMapBifunctor_mapBifunctorSingleIso_hom_f,
-        ιMapBifunctor_mapBifunctorSingleIso_hom_f_assoc, singleFunctor_map_f_zero,
-        singleFunctor_map_f_zero, singleFunctor_map_f_zero]
+      rw [comp_f, comp_f, ι_mapBifunctorMap_assoc, Stacks.HomologicalComplex.ιMapBifunctor_mapBifunctorSingleIso_hom_f,
+        Stacks.HomologicalComplex.ιMapBifunctor_mapBifunctorSingleIso_hom_f_assoc, Stacks.HomologicalComplex.singleFunctor_map_f_zero,
+        Stacks.HomologicalComplex.singleFunctor_map_f_zero, Stacks.HomologicalComplex.singleFunctor_map_f_zero]
       exact (congrArg (_ ≫ ·) (Category.comp_id _)).trans (Category.id_comp _).symm
-    · exact (isZero_obj_obj_single_obj_X F M N i j (Or.inl hi)).eq_of_src _ _
+    · exact (Stacks.HomologicalComplex.isZero_obj_obj_single_obj_X F M N i j (Or.inl hi)).eq_of_src _ _
   · exact (isZero_single_obj_X _ 0 _ k hk).eq_of_tgt _ _
 
 end HomologicalComplex
@@ -458,27 +458,27 @@ attribute [local instance 2000] Stacks.Topology.SheafTensorAdditiveOnOpens.sheaf
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : Scheme.{u}} {f : X ⟶ S} (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f)
 
 /-- `L pr₁^*` on morphisms, `L pr₁^*K|_W ⟶ L pr₁^*L|_W` for `φ : K ⟶ L`, read in the module
 category of `D(𝒪_W)` that `D.derivedPullbackProj` lands in. -/
-def derivedPullbackProjMap {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)} (φ : K ⟶ L) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.derivedPullbackProjMap {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)} (φ : K ⟶ L) :
     D.derivedPullbackProj K ⟶ D.derivedPullbackProj L :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
     D.proj.toLRSHom.toShHom).map φ
 
 /-- The map that `ζ` defines, as the transpose under Stacks 08DI of `μ ≫ ζ`, with `μ` the
 derived multiplication of `Δ_*𝒪_X`. -/
-theorem diagonalAction_eq {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalAction_eq {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
     D.diagonalAction K ζ = (Stacks.SheafOfModules.derivedSheafHomTensorEquiv D.W.sheaf
       D.diagonalObject D.diagonalObject (D.derivedPullbackProj K)).symm
         (D.diagonalAlgebra.derivedMul ≫ ζ) := by
-  unfold diagonalAction
+  unfold Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalAction
   congr 1
 
 /-- The transpose of the map that `ζ` defines is `μ ≫ ζ`. -/
-theorem derivedSheafHomTensorEquiv_diagonalAction_apply
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.derivedSheafHomTensorEquiv_diagonalAction_apply
     {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
     Stacks.SheafOfModules.derivedSheafHomTensorEquiv D.W.sheaf D.diagonalObject D.diagonalObject
@@ -489,7 +489,7 @@ theorem derivedSheafHomTensorEquiv_diagonalAction_apply
 
 /-- **The map that `ξ` defines is natural in `K`.** For `φ : K ⟶ L`, the map defined by
 `ζ ≫ L pr₁^*φ` is the map defined by `ζ` followed by `R SheafHom(Δ_*𝒪_X, L pr₁^*φ)`. -/
-theorem diagonalAction_comp_derivedPullbackProjMap
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalAction_comp_derivedPullbackProjMap
     {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (φ : K ⟶ L) (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
     D.diagonalAction L (ζ ≫ D.derivedPullbackProjMap φ) =
@@ -509,7 +509,7 @@ theorem diagonalAction_comp_derivedPullbackProjMap
 /-- **The left inverse of the diagonal action**: a map `Δ_*𝒪_X ⟶ R SheafHom(Δ_*𝒪_X, E)` is sent to
 its transpose `Δ_*𝒪_X ⊗^L Δ_*𝒪_X ⟶ E` under Stacks 08DI precomposed with the section of the
 derived multiplication. -/
-def diagonalActionRetraction {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalActionRetraction {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ψ : D.diagonalObject ⟶
       ((Stacks.SheafOfModules.derivedSheafHom D.W.sheaf).obj (op D.diagonalObject)).obj
         (D.derivedPullbackProj K)) :
@@ -519,17 +519,17 @@ def diagonalActionRetraction {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)
       (D.derivedPullbackProj K) ψ
 
 /-- `diagonalActionRetraction` is a left inverse of the diagonal action. -/
-theorem diagonalActionRetraction_diagonalAction
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalActionRetraction_diagonalAction
     {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
     D.diagonalActionRetraction (D.diagonalAction K ζ) = ζ := by
-  unfold diagonalActionRetraction
+  unfold Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalActionRetraction
   rw [D.derivedSheafHomTensorEquiv_diagonalAction_apply ζ]
   rw [← Category.assoc, D.diagonalAlgebra.derivedMulSection_comp_derivedMul, Category.id_comp]
 
 /-- **The diagonal action is injective**: a map `ζ : Δ_*𝒪_X ⟶ L pr₁^*K|_W` is determined by the
 map it defines. -/
-theorem diagonalAction_injective (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalAction_injective (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     Function.Injective (D.diagonalAction K) :=
   Function.LeftInverse.injective D.diagonalActionRetraction_diagonalAction
 

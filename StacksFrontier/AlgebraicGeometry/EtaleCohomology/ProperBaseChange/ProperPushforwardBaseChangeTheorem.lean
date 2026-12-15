@@ -47,43 +47,43 @@ the set base change map of the square of `φ` over the strict henselization
 `π : Spec(O^{sh}_{S,s}) ⟶ S` becomes invertible after inverse image along the canonical lift
 `s̃ : Spec Ω ⟶ Spec(O^{sh}_{S,s})` of `s`). -/
 theorem isIso_etaleAbelianBaseChange_of_isProper_of_strictHenselizationSet
-    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : GeometricPoint S)
+    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : AlgebraicGeometry.GeometricPoint S)
       (F : Sheaf A.smallEtaleTopology (Type (u + 1))),
-      IsIso ((smallEtaleInverseImage.{u, 0} (geometricPointToStrictHenselization
-          (BigEtaleSite.containing S) S (BigEtaleSite.contains_containing S) s)).map
+      IsIso ((smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization
+          (AlgebraicGeometry.BigEtaleSite.containing S) S (AlgebraicGeometry.BigEtaleSite.contains_containing S) s)).map
         ((smallEtaleSetBaseChange.{u, 0}
-            (pullback.fst φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s))
-            (pullback.snd φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s))
-            φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s) pullback.condition).app F)))
+            (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s))
+            (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s))
+            φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s) pullback.condition).app F)))
     {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X)
     (f' : X' ⟶ Y') (sq : IsPullback g' f' f g) :
     IsIso (etaleAbelianBaseChange.{u, 0} f g g' f' sq.w) :=
   isIso_etaleAbelianBaseChange_of_isProper_of_strictHenselization
     (fun _ _ φ hφ s K ↦ isIso_etaleAbelianInverseImage_map_etaleAbelianBaseChange_app φ
-      (strictHenselizationToBase (BigEtaleSite.containing _) _
-        (BigEtaleSite.contains_containing _) s)
+      (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing _) _
+        (AlgebraicGeometry.BigEtaleSite.contains_containing _) s)
       (pullback.fst φ _) (pullback.snd φ _) pullback.condition
-      (geometricPointToStrictHenselization (BigEtaleSite.containing _) _
-        (BigEtaleSite.contains_containing _) s) K (hsh φ hφ s _))
+      (AlgebraicGeometry.geometricPointToStrictHenselization (AlgebraicGeometry.BigEtaleSite.containing _) _
+        (AlgebraicGeometry.BigEtaleSite.contains_containing _) s) K (hsh φ hφ s _))
     f g g' f' sq
 
 /-- Base change for a proper direct image of sheaves of sets, from Tag 03Q9 in degree zero for
 sheaves of sets. -/
 theorem isIso_smallEtaleSetBaseChange_of_isProper_of_strictHenselizationSet
-    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : GeometricPoint S)
+    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : AlgebraicGeometry.GeometricPoint S)
       (F : Sheaf A.smallEtaleTopology (Type (u + 1))),
-      IsIso ((smallEtaleInverseImage.{u, 0} (geometricPointToStrictHenselization
-          (BigEtaleSite.containing S) S (BigEtaleSite.contains_containing S) s)).map
+      IsIso ((smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization
+          (AlgebraicGeometry.BigEtaleSite.containing S) S (AlgebraicGeometry.BigEtaleSite.contains_containing S) s)).map
         ((smallEtaleSetBaseChange.{u, 0}
-            (pullback.fst φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s))
-            (pullback.snd φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s))
-            φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s) pullback.condition).app F)))
+            (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s))
+            (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s))
+            φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s) pullback.condition).app F)))
     {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X)
     (f' : X' ⟶ Y') (sq : IsPullback g' f' f g) :
     IsIso (smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w) :=
@@ -93,17 +93,17 @@ theorem isIso_smallEtaleSetBaseChange_of_isProper_of_strictHenselizationSet
 /-- The comparison of Tag 0A3T is bijective, from Tag 03Q9 in degree zero for sheaves of
 sets. -/
 theorem isIso_properGeometricFibreComparison_of_strictHenselizationSet
-    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : GeometricPoint S)
+    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : AlgebraicGeometry.GeometricPoint S)
       (F : Sheaf A.smallEtaleTopology (Type (u + 1))),
-      IsIso ((smallEtaleInverseImage.{u, 0} (geometricPointToStrictHenselization
-          (BigEtaleSite.containing S) S (BigEtaleSite.contains_containing S) s)).map
+      IsIso ((smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization
+          (AlgebraicGeometry.BigEtaleSite.containing S) S (AlgebraicGeometry.BigEtaleSite.contains_containing S) s)).map
         ((smallEtaleSetBaseChange.{u, 0}
-            (pullback.fst φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s))
-            (pullback.snd φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s))
-            φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-              (BigEtaleSite.contains_containing S) s) pullback.condition).app F)))
+            (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s))
+            (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s))
+            φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+              (AlgebraicGeometry.BigEtaleSite.contains_containing S) s) pullback.condition).app F)))
     {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ S) :
     IsIso (properGeometricFibreComparison.{u, 0} f x) :=

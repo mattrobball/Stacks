@@ -166,13 +166,13 @@ theorem ι_map_derived_app_of_unboundedFac (hbc : UnboundedFac F F' G G' τ RF u
         (F.rightDerivedFunctorPlus.obj K)) ≫
       DerivedCategory.Plus.ι.map
         ((derived F F' G G' τ (asIso G.rightDerivedFunctorPlusUnith)).app K) ≫
-      (F'.boundedDerivedIso RF' uF' hresC).hom.app (G'.rightDerivedFunctorPlus.obj K) ≫
+      ((CategoryTheory.Functor.boundedDerivedIso F' RF' uF' hresC)).hom.app (G'.rightDerivedFunctorPlus.obj K) ≫
       RF'.map (DerivedCategory.Plus.ι.map
         ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso G').inv.app K)) =
-    G.mapDerivedCategory.map ((F.boundedDerivedIso RF uF hresA).hom.app K) ≫
+    G.mapDerivedCategory.map (((CategoryTheory.Functor.boundedDerivedIso F RF uF hresA)).hom.app K) ≫
       bc.app (DerivedCategory.Plus.ι.obj K) := by
   let H₁ : DerivedCategory.Plus B ⥤ DerivedCategory D :=
-    G.mapDerivedCategoryPlus ⋙ DerivedCategory.Plus.ι
+    (CategoryTheory.Functor.mapDerivedCategoryPlus G) ⋙ DerivedCategory.Plus.ι
   let α : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙ H₁ ⟶
       DerivedCategory.Plus.Qh ⋙ (F.rightDerivedFunctorPlus ⋙ H₁) :=
     Functor.whiskerRight F.rightDerivedFunctorPlusUnith H₁ ≫ (Functor.associator _ _ _).hom
@@ -187,13 +187,13 @@ theorem ι_map_derived_app_of_unboundedFac (hbc : UnboundedFac F F' G G' τ RF u
           DerivedCategory.Plus.ι) ≫
       Functor.whiskerRight (derived F F' G G' τ (asIso G.rightDerivedFunctorPlusUnith))
         DerivedCategory.Plus.ι ≫
-      Functor.whiskerLeft G'.rightDerivedFunctorPlus (F'.boundedDerivedIso RF' uF' hresC).hom ≫
+      Functor.whiskerLeft G'.rightDerivedFunctorPlus ((CategoryTheory.Functor.boundedDerivedIso F' RF' uF' hresC)).hom ≫
       Functor.whiskerRight
         (Functor.whiskerRight (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso G').inv
           DerivedCategory.Plus.ι) RF'
   let R : F.rightDerivedFunctorPlus ⋙ H₁ ⟶
       DerivedCategory.Plus.ι ⋙ (G'.mapDerivedCategory ⋙ RF') :=
-    Functor.whiskerRight (F.boundedDerivedIso RF uF hresA).hom G.mapDerivedCategory ≫
+    Functor.whiskerRight ((CategoryTheory.Functor.boundedDerivedIso F RF uF hresA)).hom G.mapDerivedCategory ≫
       Functor.whiskerLeft DerivedCategory.Plus.ι bc
   have hLR : L = R := by
     refine Functor.rightDerived_ext (F.rightDerivedFunctorPlus ⋙ H₁) α
@@ -202,7 +202,7 @@ theorem ι_map_derived_app_of_unboundedFac (hbc : UnboundedFac F F' G G' τ RF u
     let M := F.mapHomotopyCategoryPlus.obj Kh
     let u := F.rightDerivedFunctorPlusUnith.app Kh
     let N := G'.mapHomotopyCategoryPlus.obj Kh
-    have n1 : DerivedCategory.Plus.ι.map (G.mapDerivedCategoryPlus.map u) ≫
+    have n1 : DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlus G).map u) ≫
         DerivedCategory.Plus.ι.map
           ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso G).hom.app
             (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj Kh))) =
@@ -215,7 +215,7 @@ theorem ι_map_derived_app_of_unboundedFac (hbc : UnboundedFac F F' G G' τ RF u
     have n2 : DerivedCategory.Plus.ι.map
           ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso G).hom.app
             (DerivedCategory.Plus.Qh.obj M)) =
-        DerivedCategory.Plus.ι.map (G.mapDerivedCategoryPlusFactorsh.hom.app M) ≫
+        DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh G).hom.app M) ≫
           DerivedCategory.Plus.ι.map ((asIso G.rightDerivedFunctorPlusUnith).hom.app M) := by
       rw [Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso_hom_app_Qh, ← Functor.map_comp]
       rfl
@@ -233,9 +233,9 @@ theorem ι_map_derived_app_of_unboundedFac (hbc : UnboundedFac F F' G G' τ RF u
     have hinv : DerivedCategory.Plus.ι.map ((asIso G.rightDerivedFunctorPlusUnith).hom.app M) ≫
         DerivedCategory.Plus.ι.map ((asIso G.rightDerivedFunctorPlusUnith).inv.app M) = 𝟙 _ := by
       rw [← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id]
-    have n3 := (F'.boundedDerivedIso RF' uF' hresC).hom.naturality
+    have n3 := ((CategoryTheory.Functor.boundedDerivedIso F' RF' uF' hresC)).hom.naturality
       (G'.rightDerivedFunctorPlusUnith.app Kh)
-    have p1 := Functor.boundedDerivedIso_hom_app F' RF' uF' hresC N
+    have p1 := CategoryTheory.Functor.boundedDerivedIso_hom_app F' RF' uF' hresC N
     have n4 : RF'.map (DerivedCategory.Plus.ι.map (G'.rightDerivedFunctorPlusUnith.app Kh)) ≫
         RF'.map (DerivedCategory.Plus.ι.map
           ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso G').inv.app
@@ -249,10 +249,10 @@ theorem ι_map_derived_app_of_unboundedFac (hbc : UnboundedFac F F' G G' τ RF u
     have hfG := Iso.hom_inv_id_app G.mapDerivedCategoryFactorsh
       ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj ((HomotopyCategory.Plus.ι A).obj Kh))
     have p2 : G.mapDerivedCategory.map (DerivedCategory.Plus.ι.map u) ≫
-        G.mapDerivedCategory.map ((F.boundedDerivedIso RF uF hresA).hom.app
+        G.mapDerivedCategory.map (((CategoryTheory.Functor.boundedDerivedIso F RF uF hresA)).hom.app
           (DerivedCategory.Plus.Qh.obj Kh)) =
         G.mapDerivedCategory.map (uF.app ((HomotopyCategory.Plus.ι A).obj Kh)) := by
-      rw [← Functor.map_comp, Functor.boundedDerivedIso_hom_app]
+      rw [← Functor.map_comp, CategoryTheory.Functor.boundedDerivedIso_hom_app]
     have key := unbounded_chase n1 n2 f1 hinv n3 p1 n4
       (hbc ((HomotopyCategory.Plus.ι A).obj Kh)) hfG p2
     change (H₁.map u ≫ 𝟙 _) ≫ L.app (DerivedCategory.Plus.Qh.obj Kh) =

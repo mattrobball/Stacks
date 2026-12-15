@@ -48,15 +48,17 @@ identified with the topos-theoretic inverse image `π⁻¹𝒪_X` of Tag 08VA by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- Presheaves of commutative rings on the chart site admit sheafification in the universe
 `u + 1` of its objects. -/
@@ -274,3 +276,4 @@ theorem W_chartBaseChangePresheafMap :
 
 
 end AlgebraicGeometry.PolynomialChart
+end Stacks

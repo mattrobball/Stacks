@@ -37,11 +37,12 @@ deformation bases (`Deformation.Artin.isVersal_stalk_ofPredeformation_of_realiza
 * [Stacks Project, Tag 0CXK](https://stacks.math.columbia.edu/tag/0CXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -90,8 +91,8 @@ end Points
 
 section Lifting
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S} [Mono iΛ]
   {x₀ : F} (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -146,8 +147,8 @@ end Lifting
 
 section Stalk
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A morphism conjugated by comparison isomorphisms is any morphism heterogeneously equal to
 it. -/
@@ -162,7 +163,7 @@ theorem eqToHom_comp_comp_eqToHom_of_heq {C : Type*} [Category C] {X X₁ X₂ Y
 spectrum of the quotient map onto its `n`-th adic truncation. -/
 theorem adicThickeningι_heq_specMap_truncation {Λ k : Type u} [CommRing Λ] [Field k]
     [Algebra Λ k] (A : CompleteLocalAlgCat.{u, u, u} Λ k) (n : ℕ) :
-    HEq (adicThickeningι A (maximalIdeal A) n)
+    HEq (AlgebraicGeometry.adicThickeningι A (maximalIdeal A) n)
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (AdicTruncation.ideal A n)))) :=
   HEq.rfl
 
@@ -360,3 +361,4 @@ end Stalk
 end Deformation.Artin
 
 end
+end Stacks

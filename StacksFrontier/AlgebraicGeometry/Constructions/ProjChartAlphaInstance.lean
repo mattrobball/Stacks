@@ -121,7 +121,7 @@ supplies to it is the per-chart trivialization `α`.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.ProjTwistSections
@@ -180,7 +180,7 @@ theorem mem_nonvanishingLocus_degreeSection {d k : ℕ} (hk : k = 1 * d) (f : �
     (hx : x ∈ Stacks.AlgebraicGeometry.ProjInvertibleLocus.whereInvertible 𝒜 d)
     (hf : x ∈ AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A)) :
     x ∈ Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 (k : ℤ)) (degreeSection 𝒜 k f) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k f) := by
   subst hk
   exact (Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff'
     𝒜 d 1 f hx).mpr hf
@@ -196,7 +196,7 @@ variable {Y : Scheme.{u}} {d : ℕ}
 @[ega "II 2.6.1" "more general"]
 instance isInvertibleModule_restrict_twistingSheaf_degreeOpen :
     Stacks.Ample.IsInvertibleModule (degreeOpen 𝒜 d).toScheme
-      ((Scheme.Modules.pullback (degreeOpen 𝒜 d).ι).obj (twistingSheaf 𝒜 (d : ℤ))) := by
+      ((Scheme.Modules.pullback (degreeOpen 𝒜 d).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))) := by
   have h := isInvertible_pullback_twistingSheaf_degreeOpen 𝒜 d 1
   rwa [mul_one] at h
 
@@ -212,10 +212,10 @@ instance isInvertibleModule_pullbackTwist (φ : Y ⟶ (degreeOpen 𝒜 d).toSche
     Stacks.Ample.IsInvertibleModule Y (pullbackTwist 𝒜 φ (d : ℤ)) :=
   letI : Stacks.Ample.IsInvertibleModule Y
       ((Scheme.Modules.pullback (degreeOpen 𝒜 d).ι ⋙ Scheme.Modules.pullback φ).obj
-        (twistingSheaf 𝒜 (d : ℤ))) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback φ _
   Stacks.AlgebraicGeometry.ProjAmpleTwist.isInvertibleModule_of_iso
-    ((Scheme.Modules.pullbackComp φ (degreeOpen 𝒜 d).ι).app (twistingSheaf 𝒜 (d : ℤ)))
+    ((Scheme.Modules.pullbackComp φ (degreeOpen 𝒜 d).ι).app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)))
 
 /-! ### The pulled-back degree-`d` sections -/
 
@@ -224,8 +224,8 @@ homogeneous element `f` of degree `d`. This is the degree-one value of `ψ^d_φ`
 `Stacks.AlgebraicGeometry.MorphismsIntoProj.psiPullbackHom` uses. -/
 def pullbackDegreeSection (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (f : 𝒜 d) :
     Γ(pullbackTwist 𝒜 φ (d : ℤ), ⊤) :=
-  pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 (d : ℤ)) ⊤ ⊤ (by simp)
-    (degreeSection 𝒜 d f)
+  pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) ⊤ ⊤ (by simp)
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 d f)
 
 /-- A morphism through `U_d` lands in `U_d`. -/
 theorem mem_degreeOpen_toProj (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (y : Y) :
@@ -244,8 +244,8 @@ theorem le_nonvanishingOpen_pullbackDegreeSection (φ : Y ⟶ (degreeOpen 𝒜 d
     {W : Y.Opens} (hW : W ≤ toProj 𝒜 φ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A)) :
     W ≤ nonvanishingOpen Y (pullbackTwist 𝒜 φ (d : ℤ)) (pullbackDegreeSection 𝒜 φ f) := by
   intro y hy
-  refine mem_nonvanishingLocus_pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 (d : ℤ)) _
-    (degreeSection 𝒜 d f) ?_
+  refine mem_nonvanishingLocus_pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) _
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 d f) ?_
   exact mem_nonvanishingLocus_degreeSection 𝒜 (one_mul d).symm f
     (degreeOpen_le_whereInvertible 𝒜 d (mem_degreeOpen_toProj 𝒜 φ y)) (hW hy)
 

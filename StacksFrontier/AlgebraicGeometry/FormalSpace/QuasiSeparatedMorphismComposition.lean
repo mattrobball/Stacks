@@ -77,15 +77,17 @@ theory, valid in any category with fibre products.
 * [Stacks Project, Tag 0ARR](https://stacks.math.columbia.edu/tag/0ARR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étaleness after every represented base change, for an étale morphism out of a
 universe-lifted Yoneda presheaf: take the identity for the étale chart of the source. -/
@@ -93,13 +95,13 @@ private theorem relative_etale_of_isEtaleULift {U : BigFppfOver B S hS}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} {m : (uliftYoneda.{w}).obj U ⟶ F}
     (hm : IsEtaleULift.{w} B S hS m) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) m := by
   simpa using hm U (𝟙 _) (relative_id_etale B S hS U)
 
 /-- Stability under composition of a property of schemes is inherited by the property of the
 morphism of schemes underlying a morphism of the big fppf site of `S`. -/
-private theorem inverseImage_comp (P : MorphismProperty Scheme.{u}) [P.IsMultiplicative] :
+private theorem inverseImage_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsMultiplicative] :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
   MorphismProperty.IsStableUnderComposition.inverseImage _
 
@@ -117,15 +119,15 @@ theorem isQuasiCompactSpaceULift_pullback_of_chart
     {F G P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} {U : BigFppfOver B S hS}
     (f : F ⟶ G) (g : P ⟶ G) (c : (uliftYoneda.{w}).obj U ⟶ P)
     (hcSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) c)
     (hcEtale : IsEtaleULift.{w} B S hS c)
-    (h : IsQuasiCompactSpaceULift.{w} B S hS (pullback (c ≫ g) f)) :
-    IsQuasiCompactSpaceULift.{w} B S hS (pullback g f) := by
+    (h : IsQuasiCompactSpaceULift.{w} B S hS (Limits.pullback (c ≫ g) f)) :
+    IsQuasiCompactSpaceULift.{w} B S hS (Limits.pullback g f) := by
   have hinstE := inverseImage_comp B S hS (@AlgebraicGeometry.Etale.{u})
   have hinstS := inverseImage_comp B S hS (@AlgebraicGeometry.Surjective.{u})
   have hcE := relative_etale_of_isEtaleULift B S hS hcEtale
-  let κ : pullback (c ≫ g) f ⟶ pullback g f :=
+  let κ : Limits.pullback (c ≫ g) f ⟶ Limits.pullback g f :=
     pullback.lift (pullback.fst (c ≫ g) f ≫ c) (pullback.snd (c ≫ g) f)
       (by rw [Category.assoc]; exact pullback.condition)
   have hbig : IsPullback (pullback.fst (c ≫ g) f) (κ ≫ pullback.snd g f) (c ≫ g) f := by
@@ -162,7 +164,7 @@ theorem isQuasiCompactULift_comp_of_presheaf
   obtain ⟨U, c, hUc, hcSurj, hcEtale⟩ := hb Z hZalg hZqc k
   have hUqc : IsQuasiCompactSpaceULift.{w} B S hS ((uliftYoneda.{w}).obj U) :=
     ⟨U, 𝟙 _, hUc, Space.relative_id_surjective B S hS U, fun _ φ hφ => by simpa using hφ⟩
-  have hstep : IsQuasiCompactSpaceULift.{w} B S hS (pullback (c ≫ pullback.snd k b) a) :=
+  have hstep : IsQuasiCompactSpaceULift.{w} B S hS (Limits.pullback (c ≫ pullback.snd k b) a) :=
     ha ((uliftYoneda.{w}).obj U) (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS U) hUqc
       (c ≫ pullback.snd k b)
   exact isQuasiCompactSpaceULift_of_iso B S hS (pullbackLeftPullbackSndIso k b a)
@@ -172,8 +174,9 @@ theorem isQuasiCompactULift_comp_of_presheaf
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ARR for the quasi-separatedness axiom of Stacks 0ARN.** A composite of two
 morphisms of fppf sheaves on the big fppf site of `S` with quasi-compact relative diagonal
@@ -205,3 +208,4 @@ theorem isQuasiSeparatedMorphism_comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

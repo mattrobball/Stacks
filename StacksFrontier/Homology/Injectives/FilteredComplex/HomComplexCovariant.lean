@@ -166,7 +166,7 @@ public noncomputable abbrev gradedDerived (S : FilteredHomComplexSetup (A := A))
 /-- Covariance of `Extⁿ(M,-)` in its second argument. -/
 public noncomputable def extPostcomp (M : DerivedCategory A) (n : ℤ)
     {X Y : DerivedCategory A} (f : X ⟶ Y) :
-    DerivedCategory.Ext M X n →+ DerivedCategory.Ext M Y n :=
+    CategoryTheory.DerivedCategory.Ext M X n →+ CategoryTheory.DerivedCategory.Ext M Y n :=
   { toFun := fun g ↦ g ≫ (shiftFunctor (DerivedCategory A) n).map f
     map_zero' := by simp
     map_add' := by simp }
@@ -190,7 +190,7 @@ public structure FilteredHomComplexRealization
       complex.filtration.ι.app (op p) ≫ underlyingIso.hom
   /-- Its associated graded complex is the prescribed cokernel of adjacent filtration steps. -/
   gradedIso (p : ℤ) :
-    (FilteredObject.gr p).obj complex ≅ gradedHomComplex S p
+    (CategoryTheory.FilteredObject.gr p).obj complex ≅ gradedHomComplex S p
   /-- The graded identification is the one induced by the step identifications. -/
   cokernel_π_comp_gradedIso_hom (p : ℤ) :
     cokernel.π
@@ -262,7 +262,7 @@ public noncomputable def filteredHomComplexRealization
                 homComplexPostcomp S.MComplex (S.J.filtration.ι.app i)
             rw [postcomp_comp]
             congr 1
-            exact S.J.filtration.diagram_map_comp_ι_app f)
+            exact (CategoryTheory.Filtration.diagram_map_comp_ι_app S.J.filtration f))
         map_id := fun _ ↦ Subsingleton.elim _ _
         map_comp := fun _ _ ↦ Subsingleton.elim _ _ }⟩ }
   exact
@@ -281,7 +281,7 @@ omit [IsGrothendieckAbelian.{w'} A]
 private noncomputable def homologyExtOfIsKInjective
     (P I : CochainComplex A ℤ) [I.IsKInjective] (n : ℤ) :
     (CochainComplex.HomComplex P I).homology n ≃+
-      DerivedCategory.Ext (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj I) n := by
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj I) n := by
   let q := DerivedCategory.quotientCompQhIso A
   let e : DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P) ≅
@@ -323,7 +323,7 @@ private lemma homologyExtOfIsKInjective_naturality
 
 private noncomputable def extCongrIso
     {X X' Y Y' : DerivedCategory A} (eX : X ≅ X') (eY : Y ≅ Y') (n : ℤ) :
-    DerivedCategory.Ext X Y n ≃+ DerivedCategory.Ext X' Y' n :=
+    CategoryTheory.DerivedCategory.Ext X Y n ≃+ CategoryTheory.DerivedCategory.Ext X' Y' n :=
   (CategoryTheory.Linear.homCongr ℤ eX
     ((shiftFunctor (DerivedCategory A) n).mapIso eY)).toAddEquiv
 
@@ -331,7 +331,7 @@ private noncomputable def homologyExtAlongQuasiIso
     (P K J : CochainComplex A ℤ) (f : K ⟶ J) [J.IsKInjective] [QuasiIso f]
     (M : DerivedCategory A) (representsM : DerivedCategory.Q.obj P ≅ M) (n : ℤ) :
     (CochainComplex.HomComplex P J).homology n ≃+
-      DerivedCategory.Ext M (DerivedCategory.Q.obj K) n :=
+      CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj K) n :=
   (homologyExtOfIsKInjective P J n).trans
     (extCongrIso representsM ((asIso (DerivedCategory.Q.map f)).symm) n)
 
@@ -481,16 +481,16 @@ public structure CohomologyExtComparison
   /-- The cohomology of the underlying Hom complex computes `Extⁿ(M,K)`. -/
   homComplexIso (n : ℤ) :
     ((homComplex S).homology n : Type v) ≃+
-      DerivedCategory.Ext S.M (underlyingDerived S) n
+      CategoryTheory.DerivedCategory.Ext S.M (underlyingDerived S) n
   /-- The cohomology of the `p`-th filtration step computes `Extⁿ(M,FᵖK)`. -/
   filtrationHomComplexIso (p n : ℤ) :
     ((filtrationHomComplex S p).homology n : Type v) ≃+
-      DerivedCategory.Ext S.M (filtrationDerived S p) n
+      CategoryTheory.DerivedCategory.Ext S.M (filtrationDerived S p) n
   /-- The cohomology of the `p`-th associated graded Hom complex computes
   `Extⁿ(M,grᵖK)`. -/
   gradedHomComplexIso (p n : ℤ) :
     ((gradedHomComplex S p).homology n : Type v) ≃+
-      DerivedCategory.Ext S.M (gradedDerived S p) n
+      CategoryTheory.DerivedCategory.Ext S.M (gradedDerived S p) n
   /-- The identifications commute with the maps from a filtration step to the
   underlying complex. -/
   filtration_naturality (p n : ℤ)

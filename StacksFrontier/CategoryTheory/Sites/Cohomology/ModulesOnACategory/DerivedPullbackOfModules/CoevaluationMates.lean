@@ -246,8 +246,8 @@ private theorem dCoevaluationAdjunction_unit_app_Q (U' : C'ᵒᵖ)
       (dCoevaluation.{r, v', u', w} R U') :=
     ⟨(coevaluation.{r, v', u', w} R U').mapDerivedCategoryFactors.symm⟩
   have h : dCoevaluationAdjunction.{r, v', u', w} R U' =
-      ((coevaluationAdjunction.{r, v', u', w} R U').mapHomologicalComplex
-        (ComplexShape.up ℤ)).localization
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (coevaluationAdjunction.{r, v', u', w} R U')
+        (ComplexShape.up ℤ))).localization
         DerivedCategory.Q
         (HomologicalComplex.quasiIso (PresheafOfModules.{max u' v' r w} R) (ComplexShape.up ℤ))
         DerivedCategory.Q
@@ -420,7 +420,7 @@ private theorem unit_dCoevRestrictionDescent {U' V' : C'ᵒᵖ} (a' : V' ⟶ U')
 private theorem dCoevRestrictionMate_eq_descent {U' V' : C'ᵒᵖ} (a' : V' ⟶ U') :
     dCoevRestrictionMate.{r, v', u', w} R a' =
       dCoevRestrictionDescent.{r, v', u', w} R a' := by
-  refine mateEquiv_eq_of_unit (dCoevaluationAdjunction.{r, v', u', w} R U')
+  refine CategoryTheory.mateEquiv_eq_of_unit (dCoevaluationAdjunction.{r, v', u', w} R U')
     (dCoevaluationAdjunction.{r, v', u', w} R V')
     (TwoSquare.mk (𝟭 _) _ _ _
       ((Functor.leftUnitor _).hom ≫ restrictionNatTrans.{w} R a'))

@@ -19,17 +19,19 @@ adjunction exists there and is left exact.
 * `AlgebraicGeometry.ProEtale.hasSheafify_proetale`: the same with values in `max (u + 1) v`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Presheaves of abelian groups on the small pro-étale site admit sheafification. -/
-theorem hasSheafify_proetale (X : Scheme.{u}) :
-    HasSheafify (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+theorem hasSheafify_proetale (X : AlgebraicGeometry.Scheme.{u}) :
+    HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
   hasSheafifyEssentiallySmallSite _ _
 
 /-- Presheaves of abelian groups on the small pro-étale site admit sheafification in every
@@ -42,11 +44,12 @@ Not an instance: instance search takes sheafification from Mathlib's plus constr
 where it applies, and it does not reach this coefficient universe here: above the universe of the
 site it needs the forgetful functor of `AddCommGrpCat` to preserve filtered colimits of a smaller
 size, which Mathlib does not provide. Use this theorem explicitly, with its universes written. -/
-theorem hasSheafify_proetale_addCommGrpCat (X : Scheme.{u}) [UnivLE.{u + 1, w}] :
-    HasSheafify (Scheme.ProEt.topology X) AddCommGrpCat.{w} :=
+theorem hasSheafify_proetale_addCommGrpCat (X : AlgebraicGeometry.Scheme.{u}) [UnivLE.{u + 1, w}] :
+    HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{w} :=
   have : UnivLE.{u, w} := @UnivLE.trans.{u, u + 1, w} UnivLE.succ.{u, u} ‹_›
-  Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat (Scheme.ProEt.topology X)
+  Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

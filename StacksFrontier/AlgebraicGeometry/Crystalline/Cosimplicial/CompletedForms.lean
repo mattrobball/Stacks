@@ -95,9 +95,10 @@ one.
 * [Stacks Project, Equation 60.21.1, Tag 07L0](https://stacks.math.columbia.edu/tag/07L0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite Simplicial
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory Opposite Simplicial
 
 universe u v w
 
@@ -548,3 +549,4 @@ end Vanishing
 end Crystalline
 
 end
+end Stacks

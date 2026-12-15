@@ -47,15 +47,17 @@ bounded by `S.size ^ ℵ₀`.
 
 @[expose] public noncomputable section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open subscheme of the underlying scheme of an object `T` of the big fppf site of `S`,
 regarded as an object of that site through the composite of its open immersion with the
@@ -91,12 +93,12 @@ theorem mem_topology_of_opensRestrictHom {T : BigFppfOver B S hS} {ι : Type*}
     (hR : ∀ i, R (opensRestrictHom B S hS T (O i))) : R ∈ topology B S hS T := by
   refine (topology B S hS).superset_covering ?_
     (ofArrows_mem_topology_of_isOpenImmersion B S hS (fun i => opensRestrictHom B S hS T (O i))
-      (fun i => inferInstanceAs (IsOpenImmersion (O i).ι)) fun x => ?_)
+      (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (O i).ι)) fun x => ?_)
   · rw [Sieve.ofArrows, Sieve.generate_le_iff]
     rintro _ _ ⟨i⟩
     exact hR i
   · obtain ⟨i, hi⟩ := hO x
-    exact ⟨i, (Scheme.Opens.range_ι (O i)).symm ▸ hi⟩
+    exact ⟨i, (AlgebraicGeometry.Scheme.Opens.range_ι (O i)).symm ▸ hi⟩
 
 end BigFppfOver
 
@@ -120,7 +122,7 @@ theorem bijective_app_pullback_lift {C : Type*} [Category* C] {P H K Y : Cᵒᵖ
     exact ⟨a, Types.ext_of_isPullback hsq ((e1 a).trans (congrArg Prod.fst ha))
       ((e2 a).trans (congrArg Prod.snd ha))⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -142,10 +144,10 @@ theorem isRepresentable_of_isAffineOpen_represented (H : (BigFppfOver B S hS)ᵒ
     (hH : Presheaf.IsSheaf (BigFppfOver.topology B S hS) H)
     (hloc : ∀ V : S.affineOpens, ∃ (X : BigFppfOver B S hS) (p : yoneda.obj X ⟶ H)
         (q : X ⟶ BigFppfOver.opensObj B S hS V.val),
-        (∀ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+        (∀ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
           Function.Bijective (fun f : T ⟶ X =>
             ((⟨p.app (op T) f, f ≫ q⟩ : _ × (T ⟶ BigFppfOver.opensObj B S hS V.val))))) ∧
-        ((BigFppfOver.toScheme B S hS).obj X).size ≤ S.size) :
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X)) ≤ (AlgebraicGeometry.Scheme.size S)) :
     H.IsRepresentable := by
   choose X p q hbij hsize using hloc
   let top : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
@@ -173,7 +175,7 @@ theorem isRepresentable_of_isAffineOpen_represented (H : (BigFppfOver B S hS)ᵒ
     refine BigFppfOver.mem_topology_of_opensRestrictHom B S hS
       (fun V : S.affineOpens => T.hom.hom ⁻¹ᵁ V.val) (fun x => ?_) (fun V => ?_)
     · obtain ⟨W, hW, hxW, -⟩ :=
-        exists_isAffineOpen_mem_and_subset (U := ⊤) (x := T.hom.hom x) (by trivial)
+        AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := T.hom.hom x) (by trivial)
       exact ⟨⟨W, hW⟩, hxW⟩
     · change K.map _ t ∈ (⨆ V, Subfunctor.range (c V)).obj _
       rw [Subfunctor.iSup_obj]
@@ -194,9 +196,10 @@ theorem isRepresentable_of_isAffineOpen_represented (H : (BigFppfOver B S hS)ᵒ
       (pullback.lift_snd _ _ _)
   exact isRepresentable_of_locally_covering_of_le_power B S hS c hcov hopen ⟨H, hH⟩ h p
     (fun V => yoneda.map (q V)) hp hS
-    (S.mk_affineOpens_le_size.trans (self_le_power _ one_le_aleph0))
+    ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size S).trans (self_le_power _ one_le_aleph0))
     (fun V => (hsize V).trans (self_le_power _ one_le_aleph0))
 
 end Space
 
 end AlgebraicGeometry
+end Stacks

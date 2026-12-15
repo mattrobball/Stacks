@@ -48,17 +48,17 @@ namespace Stacks.WeilCohomology.Weak
 
 variable {C : Type w} [Category.{v₁} C] {S : C ⥤ Scheme.{u}} (𝔚 : ChernSetup.{u, v, v₁, w} C S)
   [∀ X : C, Algebra ℚ (𝔚.A X)]
-  {ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
+  {ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
 
 /-- The second Adams operator of `K₀(Vect(S X))`. -/
-local notation "ψ²" X => VectorBundleKZero.secondAdamsRingHom
-  (VectorBundleKZero.squarePowersData (S.obj X))
+local notation "ψ²" X => AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom
+  (AlgebraicGeometry.VectorBundleKZero.squarePowersData (S.obj X))
 
 /-- `ψ²` commutes with the pullback ring maps of `K₀(Vect(-))` (Tag 0FEJ). -/
-theorem pullbackRingHom_secondAdams {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)) :
-    VectorBundleKZero.pullbackRingHom (S.map f) ((ψ² Y) α) =
-      (ψ² X) (VectorBundleKZero.pullbackRingHom (S.map f) α) := by
-  rw [← RingHom.comp_apply, ← VectorBundleKZero.secondAdamsRingHom_comp_pullbackRingHom,
+theorem pullbackRingHom_secondAdams {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)) :
+    AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) ((ψ² Y) α) =
+      (ψ² X) (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α) := by
+  rw [← RingHom.comp_apply, ← AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_comp_pullbackRingHom,
     RingHom.comp_apply]
 
 variable {𝔚}
@@ -68,42 +68,42 @@ theorem coeff_secondAdams_classOf_invertible
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     (X : C) (L : (S.obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (n : ℕ) :
-    PowerSeries.coeff n (ch X ((ψ² X) (VectorBundleKZero.classOf (S.obj X) L))) =
-      (2 ^ n : ℕ) • PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) L)) := by
+    PowerSeries.coeff n (ch X ((ψ² X) (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L))) =
+      (2 ^ n : ℕ) • PowerSeries.coeff n (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L)) := by
   have : Stacks.SheafOfModules.IsInvertible (S.obj X).sheaf.obj
       (S.obj X).ringCatSheaf.property L :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mpr hL
   have hLL := isInvertible_tensorObjRingedSpace L L hL hL
-  rw [VectorBundleKZero.secondAdamsRingHom_apply,
-    VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible, hinv X _ hLL, hinv X L hL,
+  rw [AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_apply,
+    AlgebraicGeometry.VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible, hinv X _ hLL, hinv X L hL,
     coeff_expFirstChernClass, coeff_expFirstChernClass,
     c₁_picardClassOf_tensorObjRingedSpace 𝔚 X L L hL hL hLL, ← two_nsmul, smul_pow,
     mul_smul_comm]
 
-variable (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (VectorBundleKZero.pullbackRingHom (S.map f) α))
+variable (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
   (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
 
 omit [∀ X : C, Algebra ℚ (𝔚.A X)] in
 include hpull in
 /-- Pulling the identity back: `p^*` of both sides of `ch^A_n(ψ²(α)) = 2^n ch^A_n(α)` is the same
 identity for `p^*α`. -/
-theorem pull_coeff_secondAdams {X P : C} (p : P ⟶ X) (α : VectorBundleKZero (S.obj X))
+theorem pull_coeff_secondAdams {X P : C} (p : P ⟶ X) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X))
     (n : ℕ) :
     𝔚.pull p (PowerSeries.coeff n (ch X ((ψ² X) α))) =
-        PowerSeries.coeff n (ch P ((ψ² P) (VectorBundleKZero.pullbackRingHom (S.map p) α))) ∧
+        PowerSeries.coeff n (ch P ((ψ² P) (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map p) α))) ∧
       𝔚.pull p ((2 ^ n : ℕ) • PowerSeries.coeff n (ch X α)) =
         (2 ^ n : ℕ) •
-          PowerSeries.coeff n (ch P (VectorBundleKZero.pullbackRingHom (S.map p) α)) := by
+          PowerSeries.coeff n (ch P (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map p) α)) := by
   refine ⟨?_, ?_⟩
   · rw [← PowerSeries.coeff_map, hpull, pullbackRingHom_secondAdams]
   · rw [map_nsmul, ← PowerSeries.coeff_map, hpull]
@@ -112,15 +112,15 @@ include hpull hinv in
 /-- The identity for a module of constant rank, by the splitting principle. -/
 theorem coeff_secondAdams_classOf_rank (X : C) (E : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) (n : ℕ) :
-    PowerSeries.coeff n (ch X ((ψ² X) (VectorBundleKZero.classOf (S.obj X) E))) =
-      (2 ^ n : ℕ) • PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) E)) := by
+    PowerSeries.coeff n (ch X ((ψ² X) (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E))) =
+      (2 ^ n : ℕ) • PowerSeries.coeff n (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)) := by
   classical
   obtain ⟨P, p, -, hinj, hfil⟩ :=
     𝔚.exists_injective_hasInvertibleFiltration X Unit (fun _ => E) (fun _ => r) fun _ => hE
   obtain ⟨-, L, hL, hsum⟩ := (hfil ()).exists_classOf_eq_sum
   refine hinj ?_
-  obtain ⟨h1, h2⟩ := pull_coeff_secondAdams hpull p (VectorBundleKZero.classOf (S.obj X) E) n
-  rw [h1, h2, VectorBundleKZero.pullbackRingHom_classOf (S.map p) E
+  obtain ⟨h1, h2⟩ := pull_coeff_secondAdams hpull p (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n
+  rw [h1, h2, AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map p) E
       ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry E).mpr
         hE.isFiniteLocallyFree), hsum, map_sum, map_sum, map_sum, map_sum, map_sum,
     Finset.smul_sum]
@@ -132,21 +132,21 @@ include hpull hinv in
 `exp(c₁^A(ℒ))` on every invertible module — the rule of Tag 0FIE — the second Adams operator of
 Tag 0FEJ scales the degree-`n` part by `2^n`: `ch^A_n(ψ²(α)) = 2^n ch^A_n(α)` for every
 `α ∈ K₀(Vect(X))`. -/
-theorem coeff_secondAdams (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ) :
+theorem coeff_secondAdams (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     PowerSeries.coeff n (ch X ((ψ² X) α)) = (2 ^ n : ℕ) • PowerSeries.coeff n (ch X α) := by
   classical
   have hhom : (PowerSeries.coeff n).toAddMonoidHom.comp
         ((ch X).toAddMonoidHom.comp (ψ² X).toAddMonoidHom) =
       (2 ^ n : ℕ) • (PowerSeries.coeff n).toAddMonoidHom.comp (ch X).toAddMonoidHom := by
-    refine VectorBundleKZero.addHom_ext fun E hE => ?_
-    change PowerSeries.coeff n (ch X ((ψ² X) (VectorBundleKZero.classOf (S.obj X) E))) =
-      (2 ^ n : ℕ) • PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) E))
+    refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun E hE => ?_
+    change PowerSeries.coeff n (ch X ((ψ² X) (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E))) =
+      (2 ^ n : ℕ) • PowerSeries.coeff n (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E))
     have hE' := (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry E).mp hE
     obtain ⟨ι, -, P, p, r, -, hrank, hinj⟩ := 𝔚.exists_clopenRankPieces X E hE'
     refine hinj (funext fun i => ?_)
-    obtain ⟨h1, h2⟩ := pull_coeff_secondAdams hpull (p i) (VectorBundleKZero.classOf (S.obj X) E) n
+    obtain ⟨h1, h2⟩ := pull_coeff_secondAdams hpull (p i) (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n
     change 𝔚.pull (p i) _ = 𝔚.pull (p i) _
-    rw [h1, h2, VectorBundleKZero.pullbackRingHom_classOf (S.map (p i)) E hE]
+    rw [h1, h2, AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map (p i)) E hE]
     exact coeff_secondAdams_classOf_rank hpull hinv (P i) _ (r i) (hrank i) n
   exact DFunLike.congr_fun hhom α
 

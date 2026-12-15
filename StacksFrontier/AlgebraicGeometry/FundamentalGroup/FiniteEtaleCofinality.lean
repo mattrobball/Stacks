@@ -38,14 +38,16 @@ equivariant map into a morphism `W ×_X X' ⟶ V`.
 * `AlgebraicGeometry.exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale` — cofinality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FundamentalGroup
 open scoped FintypeCatDiscrete
 
 universe u
 
 namespace MulAction
+open scoped _root_.MulAction
 
 /-- **Equivariant maps out of a `G`-set whose stabilizers act trivially.** Let `G` act on `A` and
 on a nonempty `Y`, and suppose every element of `G` fixing some point of `A` fixes every point of
@@ -55,13 +57,13 @@ theorem exists_smul_equivariant_of_forall_smul_eq {G A Y : Type*} [Group G] [Mul
     [MulAction G Y] (y₀ : Y) (h : ∀ (g : G) (a : A), g • a = a → ∀ y : Y, g • y = y) :
     ∃ t : A → Y, ∀ (g : G) (a : A), t (g • a) = g • t a := by
   classical
-  let r : A → A := fun a ↦ (Quotient.mk (orbitRel G A) a).out
+  let r : A → A := fun a ↦ (Quotient.mk (_root_.MulAction.orbitRel G A) a).out
   have hr : ∀ a, ∃ c : G, c • a = r a := fun a ↦
-    (orbitRel_apply).1 (Quotient.mk_out (s := orbitRel G A) a)
+    (_root_.MulAction.orbitRel_apply).1 (Quotient.mk_out (s := _root_.MulAction.orbitRel G A) a)
   choose c hc using hr
   refine ⟨fun a ↦ (c a)⁻¹ • y₀, fun g a ↦ ?_⟩
   have hra : r (g • a) = r a :=
-    congrArg Quotient.out (Quotient.sound ((orbitRel_apply).2 ⟨g, rfl⟩))
+    congrArg Quotient.out (Quotient.sound ((_root_.MulAction.orbitRel_apply).2 ⟨g, rfl⟩))
   have hfix : ((c a)⁻¹ * c (g • a) * g) • a = a := by
     rw [mul_smul, mul_smul, hc, hra, ← hc a, inv_smul_smul]
   calc (c (g • a))⁻¹ • y₀
@@ -75,10 +77,11 @@ theorem exists_smul_equivariant_of_forall_smul_eq {G A Y : Type*} [Group G] [Mul
 end MulAction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Fibre
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
 
 /-- **A nonempty finite étale cover of a connected scheme has a nonempty geometric fibre**: a cover
 with empty fibre is initial in the Galois category of finite étale covers, hence has empty
@@ -86,11 +89,11 @@ source. -/
 theorem nonempty_finiteEtaleFiber_of_nonempty_left (V : FiniteEtaleOver X) [Nonempty V.left] :
     Nonempty ((finiteEtaleFiberFunctor x).obj V) := by
   let : CategoryTheory.GaloisCategory (FiniteEtaleOver X) :=
-    IsGaloisCategory.toGaloisCategory (finiteEtaleFiberFunctor x)
-  let : IsGaloisCategory (finiteEtaleFiberFintypeFunctor X x ⋙ FintypeCat.incl) :=
+    CategoryTheory.IsGaloisCategory.toGaloisCategory (finiteEtaleFiberFunctor x)
+  let : CategoryTheory.IsGaloisCategory (finiteEtaleFiberFintypeFunctor X x ⋙ FintypeCat.incl) :=
     isGaloisCategory_finiteEtaleFiberFunctor x
   let : PreGaloisCategory.FiberFunctor (finiteEtaleFiberFintypeFunctor X x) :=
-    IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor X x)
+    CategoryTheory.IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor X x)
   exact (PreGaloisCategory.not_initial_iff_fiber_nonempty
     (finiteEtaleFiberFintypeFunctor X x) V).1
       fun h ↦ (isEmpty_left_of_isInitial_finiteEtaleOver V h).false (Classical.arbitrary _)
@@ -130,7 +133,7 @@ end Frames
 schemes dominating finite étale covers, and `x'` a geometric point of `X'`. Every nonempty finite
 étale cover `V` of `X'` receives a morphism of covers from the base change of a nonempty finite
 étale cover `W` of `X`. -/
-theorem exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale {X' X : Scheme.{u}}
+theorem exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale {X' X : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X'] [ConnectedSpace X] (g : X' ⟶ X) (hg : DominatesFiniteEtale g)
     (x' : GeometricPoint X') (V : FiniteEtaleOver X') [Nonempty V.left] :
     ∃ W : FiniteEtaleOver X, Nonempty W.left ∧ Nonempty ((finiteEtaleBaseChange g).obj W ⟶ V) := by
@@ -157,7 +160,7 @@ theorem exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale {X' X : Scheme.
     refine isOpen_iInter_of_finite fun s ↦ ?_
     let : TopologicalSpace S := ⊥
     have : DiscreteTopology S := ⟨rfl⟩
-    exact @Continuous.isOpen_preimage _ _ (functorAutomorphismTopology _) ⊥ _
+    exact @Continuous.isOpen_preimage _ _ (CategoryTheory.functorAutomorphismTopology _) ⊥ _
       (continuous_componentEmbedding_apply (finiteEtaleFiberFunctor x) U s) {s} trivial
   let E := finiteEtaleEquivalenceOfIsGaloisCategory X x
   let Qc : ContAction FintypeCat.{u} (EtaleFundamentalGroup X x) := ⟨Q, hQ⟩
@@ -222,3 +225,4 @@ theorem exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale {X' X : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

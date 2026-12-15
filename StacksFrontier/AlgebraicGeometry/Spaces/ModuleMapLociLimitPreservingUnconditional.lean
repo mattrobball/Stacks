@@ -135,6 +135,7 @@ instances `AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over` and
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -142,17 +143,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, supplied directly: instance search
 for them now times out. -/
@@ -349,7 +351,7 @@ affine base.  The clause itself is `limitPreserving_isoFunctor` below, which app
 stage clause (1) produces. -/
 theorem limitPreserving_isoFunctor_of_epi_of_isCompact_of_eq
     (D : ModuleMapSituation.{u, u} B S hS) [Epi D.u] {Y₀ : BigFppfOver B S hS}
-    (hDY : D.Y = schemeSpace Y₀) (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hDY : D.Y = schemeSpace Y₀) (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
     (hFcompact : IsCompact
@@ -515,7 +517,7 @@ theorem hasQuasiCompactSupportOverTarget_of_isQuasiCompact_schemeTheoreticSuppor
   have sq := sq₁.paste_vert (D.isPullback_baseChangeTargetSpace T.hom)
   have hqc := isQuasiCompact_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq)
     hZqc
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT
   have hPqc : IsQuasiCompactSpace B S hS (AlgebraicSpaces.fiberProduct B S hS i pr).obj :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS (isAlgebraicSpace_yoneda B S hS T.left)
       (isQuasiCompactSpace_yoneda_of_isAffine B S hS T.left haff) hqc
@@ -622,3 +624,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

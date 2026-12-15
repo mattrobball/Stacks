@@ -80,6 +80,7 @@ position, where definitional unfolding suffices.
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -87,21 +88,22 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **An fpqc covering stays an fpqc covering after base change.** -/
-lemma ofArrows_pullback_fst_mem_fpqcPrecoverage {I : Type v} {S T : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S) (g : T ⟶ S) :
+lemma ofArrows_pullback_fst_mem_fpqcPrecoverage {I : Type v} {S T : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (g : T ⟶ S) :
     Presieve.ofArrows (fun i ↦ pullback g (f i)) (fun i ↦ pullback.fst g (f i)) ∈
-      Scheme.fpqcPrecoverage T :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage T :=
   Precoverage.mem_coverings_of_isPullback f hf g _ (fun i ↦ pullback.snd g (f i))
     fun i ↦ IsPullback.of_hasPullback g (f i)
 
 namespace CanonicalDatum
 
-variable {S X Y : Scheme.{u}} (U : Over S) (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (U : Over S) (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- The morphism underlying `originalProjection U f` is the first projection of `U ×_S X`. -/
 @[simp]
@@ -315,7 +317,7 @@ lemma preimage_fst_eq_preimage_snd_of_preimage_eq
       (prod.snd : Over.mk f ⨯ component U g ⟶ _).left =
       pullback.snd (pullback.fst U.hom f) (pullback.fst U.hom g) :=
     congrArg Over.Hom.left (componentPairToSource_comp_snd_of_originalProjection U f g ψ horig hstr)
-  simpa only [← Scheme.Hom.comp_preimage, componentPairToSource_left_fst, hs] using
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_preimage, componentPairToSource_left_fst, hs] using
     (congrArg (fun T ↦ (componentPairToSource U f g).left ⁻¹ᵁ T) h).symm
 
 /-- Invariance of a pair of opens under the gluing isomorphism of the canonical descent datum,
@@ -330,7 +332,7 @@ private lemma preimage_fst_eq_preimage_snd_of_preimage_transition
   preimage_fst_eq_preimage_snd_of_preimage_eq U f g (transition U f g)
     (transition_original U f g) (transition_structure U f g) W₁ W₂ h
 
-variable {I : Type v} {Z : I → Scheme.{u}}
+variable {I : Type v} {Z : I → AlgebraicGeometry.Scheme.{u}}
 
 /-- **An invariant family of opens of a realization of the canonical descent datum of `U` along
 an fpqc covering comes from a unique open subscheme of `U`.** The gluing isomorphisms are given
@@ -338,7 +340,7 @@ as maps `ψ i j` between the two products which preserve the projection to `U` �
 characteristic property of the canonical datum — and the projection to the `j`-th member of the
 family, which every gluing isomorphism of a descent datum satisfies. -/
 theorem existsUnique_preimage_eq_of_preimage_eq (f : ∀ i, Z i ⟶ S)
-    (hf : Presieve.ofArrows Z f ∈ Scheme.fpqcPrecoverage S) (U : Over S)
+    (hf : Presieve.ofArrows Z f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (U : Over S)
     (ψ : ∀ i j, component U (f i) ⨯ Over.mk (f j) ⟶ Over.mk (f i) ⨯ component U (f j))
     (horig : ∀ i j, ψ i j ≫ prod.snd ≫ originalProjection U (f j) =
       prod.fst ≫ originalProjection U (f i))
@@ -368,7 +370,7 @@ theorem preimage_fst_eq_preimage_snd_of_isInvariantOpens (f : ∀ i, Z i ⟶ S) 
 comes from a unique open subscheme of `U`.** This is the application of Stacks 03N0 inside the
 proof of Stacks 0AP4. -/
 theorem existsUnique_preimage_eq_of_isInvariantOpens (f : ∀ i, Z i ⟶ S)
-    (hf : Presieve.ofArrows Z f ∈ Scheme.fpqcPrecoverage S) (U : Over S)
+    (hf : Presieve.ofArrows Z f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (U : Over S)
     (W : ∀ i, (pullback U.hom (f i)).Opens) (hW : (datum f U).IsInvariantOpens W) :
     ∃! U' : U.left.Opens, ∀ i, pullback.fst U.hom (f i) ⁻¹ᵁ U' = W i :=
   existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage _ _
@@ -378,15 +380,15 @@ theorem existsUnique_preimage_eq_of_isInvariantOpens (f : ∀ i, Z i ⟶ S)
 /-- **A descent datum mapping to the canonical datum of `U` by open immersions is the canonical
 datum of a unique open subscheme of `U`, as far as the underlying opens go.** -/
 theorem existsUnique_preimage_eq_opensRange (f : ∀ i, Z i ⟶ S)
-    (hf : Presieve.ofArrows Z f ∈ Scheme.fpqcPrecoverage S) (U : Over S)
-    {E : DescentData f} (φ : E ⟶ datum f U) [∀ i, IsOpenImmersion (φ.hom i).left] :
+    (hf : Presieve.ofArrows Z f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (U : Over S)
+    {E : DescentData f} (φ : E ⟶ datum f U) [∀ i, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left] :
     ∃! U' : U.left.Opens, ∀ i, pullback.fst U.hom (f i) ⁻¹ᵁ U' = (φ.hom i).left.opensRange :=
   existsUnique_preimage_eq_of_isInvariantOpens f hf U _
     (DescentData.isInvariantOpens_opensRange φ)
 
 section Single
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) [Surjective f] [QuasiCompact f] [Flat f]
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f]
 
 /-- **An invariant open of the canonical descent datum of `U` relative to a surjective
 quasi-compact flat morphism `f : X ⟶ S` is the inverse image of a unique open subscheme of
@@ -403,9 +405,9 @@ theorem existsUnique_preimage_eq_of_isInvariantOpens_of_flat (U : Over S)
 unique open subscheme of `U`** with the same inverse image in `X ×_S U`. -/
 theorem existsUnique_preimage_eq_opensRange_of_flat (U : Over S)
     {E : DescentData (fun _ : Unit ↦ f)} (φ : E ⟶ datum (fun _ : Unit ↦ f) U)
-    [IsOpenImmersion (φ.hom ()).left] :
+    [AlgebraicGeometry.IsOpenImmersion (φ.hom ()).left] :
     ∃! U' : U.left.Opens, pullback.fst U.hom f ⁻¹ᵁ U' = (φ.hom ()).left.opensRange := by
-  have : ∀ i : Unit, IsOpenImmersion (φ.hom i).left := fun _ ↦ ‹_›
+  have : ∀ i : Unit, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left := fun _ ↦ ‹_›
   exact existsUnique_preimage_eq_of_isInvariantOpens_of_flat f U _
     (DescentData.isInvariantOpens_opensRange φ)
 
@@ -418,3 +420,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -32,37 +32,39 @@ the generic point and to vanishing in the pushforward from the generic point.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.TorsionSubsheaf (IsTorsionElement)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private lemma affineSectionsIso_germ_eq_zero_iff {X : Scheme.{u}}
-    (F : X.Modules) {U : X.Opens} (hU : IsAffineOpen U)
-    (t : Γ(F.restrict hU.fromSpec, ⊤)) (x : Spec Γ(X, U)) :
+private lemma affineSectionsIso_germ_eq_zero_iff {X : AlgebraicGeometry.Scheme.{u}}
+    (F : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (t : Γ(F.restrict hU.fromSpec, ⊤)) (x : AlgebraicGeometry.Spec Γ(X, U)) :
     F.presheaf.germ U (hU.fromSpec x) (hU.isoSpec.inv x).property
       ((affineSectionsIso F hU).hom t) = 0 ↔
     (F.restrict hU.fromSpec).presheaf.germ ⊤ x trivial t = 0 := by
-  have he : hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U := by
-    rw [Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
+  have he : hU.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) = U := by
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
   have hbridge : (affineSectionsIso F hU).hom t =
       F.presheaf.map (eqToHom he.symm).op t := rfl
   have hg' := ConcreteCategory.congr_hom
-    (Scheme.Modules.germ_restrictStalkNatIso_hom_app hU.fromSpec x F (U := ⊤) trivial) t
+    (AlgebraicGeometry.Scheme.Modules.germ_restrictStalkNatIso_hom_app hU.fromSpec x F (U := ⊤) trivial) t
   have hkey : F.presheaf.germ U (hU.fromSpec x) (hU.isoSpec.inv x).property
         ((affineSectionsIso F hU).hom t) =
-      (Scheme.Modules.restrictStalkNatIso hU.fromSpec x).hom.app F
+      (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso hU.fromSpec x).hom.app F
         ((F.restrict hU.fromSpec).presheaf.germ ⊤ x trivial t) := by
     rw [hbridge]
     exact (F.presheaf.germ_res_apply (eqToHom he.symm) (hU.fromSpec x)
       (hU.isoSpec.inv x).property t).trans hg'.symm
   rw [hkey]
   exact map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso
-    ((Scheme.Modules.restrictStalkNatIso hU.fromSpec x).hom.app F)).injective
+    ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso hU.fromSpec x).hom.app F)).injective
 
-private lemma germ_eq_zero_iff_of_point_eq {X : Scheme.{u}} (F : X.Modules)
+private lemma germ_eq_zero_iff_of_point_eq {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     {V : X.Opens} (s : Γ(F, V)) {x y : X} (hxy : x = y)
     (hx : x ∈ V) (hy : y ∈ V) :
     F.presheaf.germ V x hx s = 0 ↔ F.presheaf.germ V y hy s = 0 := by
@@ -70,18 +72,18 @@ private lemma germ_eq_zero_iff_of_point_eq {X : Scheme.{u}} (F : X.Modules)
   rfl
 
 private lemma spec_generic_germ_zero_annihilator
-    (R : CommRingCat.{u}) [IsDomain R] (F : (Spec R).Modules) [F.IsQuasicoherent]
+    (R : CommRingCat.{u}) [IsDomain R] (F : (AlgebraicGeometry.Spec R).Modules) [F.IsQuasicoherent]
     (s : Γ(F, ⊤))
-    (hη : F.presheaf.germ ⊤ (genericPoint (Spec R)) trivial s = 0) :
+    (hη : F.presheaf.germ ⊤ (genericPoint (AlgebraicGeometry.Spec R)) trivial s = 0) :
     ∃ r : R, r ≠ 0 ∧ r • s = 0 := by
   obtain ⟨r, hr, hrs⟩ :=
-    (germ_eq_zero_iff_exists_smul_eq_zero F s (genericPoint (Spec R))).mp hη
+    (germ_eq_zero_iff_exists_smul_eq_zero F s (genericPoint (AlgebraicGeometry.Spec R))).mp hη
   refine ⟨r, fun hr0 ↦ hr ?_, hrs⟩
-  rw [hr0, genericPoint_eq_bot_of_affine]
+  rw [hr0, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   simp
 
 private lemma generic_germ_zero_torsion_at
-    (X : Scheme.{u}) [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (U : X.Opens) (s : Γ(F, U)) (x : X) (hx : x ∈ U)
     (hη : F.presheaf.germ U (genericPoint X)
       (((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr
@@ -98,12 +100,12 @@ private lemma generic_germ_zero_torsion_at
       ↑(F.presheaf.stalk (genericPoint X)) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val (genericPoint X)
-  obtain ⟨V, hV, hxV, hVU⟩ := exists_isAffineOpen_mem_and_subset hx
+  obtain ⟨V, hV, hxV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hx
   have : Nonempty V := ⟨⟨x, hxV⟩⟩
   have : IsDomain Γ(X, V) := inferInstance
-  have : IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
-  have hfgeneric : hV.fromSpec (genericPoint (Spec Γ(X, V))) = genericPoint X :=
-    genericPoint_eq_of_isOpenImmersion hV.fromSpec
+  have : AlgebraicGeometry.IsIntegral V.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion V.ι
+  have hfgeneric : hV.fromSpec (genericPoint (AlgebraicGeometry.Spec Γ(X, V))) = genericPoint X :=
+    AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion hV.fromSpec
   have hηV : genericPoint X ∈ V :=
     (genericPoint_specializes x).mem_open V.isOpen hxV
   have hVUle : V ≤ U := hVU
@@ -114,11 +116,11 @@ private lemma generic_germ_zero_torsion_at
     exact hη
   let t : Γ(F.restrict hV.fromSpec, ⊤) := (affineSectionsIso F hV).inv sV
   have htη : (F.restrict hV.fromSpec).presheaf.germ ⊤
-      (genericPoint (Spec Γ(X, V))) trivial t = 0 := by
+      (genericPoint (AlgebraicGeometry.Spec Γ(X, V))) trivial t = 0 := by
     apply (affineSectionsIso_germ_eq_zero_iff F hV t
-      (genericPoint (Spec Γ(X, V)))).mp
+      (genericPoint (AlgebraicGeometry.Spec Γ(X, V)))).mp
     simpa [t] using (germ_eq_zero_iff_of_point_eq F sV hfgeneric.symm
-      hηV ((hV.isoSpec.inv (genericPoint (Spec Γ(X, V)))).property)).mp hsVη
+      hηV ((hV.isoSpec.inv (genericPoint (AlgebraicGeometry.Spec Γ(X, V)))).property)).mp hsVη
   obtain ⟨r, hr, hrs⟩ :=
     spec_generic_germ_zero_annihilator (CommRingCat.of Γ(X, V))
       (F.restrict hV.fromSpec) t htη
@@ -127,7 +129,7 @@ private lemma generic_germ_zero_torsion_at
     rw [affineSectionsIso_hom_smul] at h
     simpa [t] using h
   have hscalar : X.presheaf.germ V x hxV r ≠ 0 := fun hzero ↦
-    hr (germ_injective_of_isIntegral X x hxV (by simpa using hzero))
+    hr (AlgebraicGeometry.germ_injective_of_isIntegral X x hxV (by simpa using hzero))
   have hkillx : (X.presheaf.germ V x hxV r) •
       (F.presheaf.germ V x hxV sV) = 0 := by
     calc
@@ -140,7 +142,7 @@ private lemma generic_germ_zero_torsion_at
     rw [F.presheaf.germ_res_apply]
   convert hkillx using 1; simp [hres]
 
-private def torsionAtStalk (X : Scheme.{u}) (F : X.Modules) (U : X.Opens)
+private def torsionAtStalk (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) (U : X.Opens)
     (s : Γ(F, U)) (x : X) (hx : x ∈ U) : Prop :=
   letI : Module (X.presheaf.stalk x) ↑(F.presheaf.stalk x) :=
     F.val.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier x
@@ -148,7 +150,7 @@ private def torsionAtStalk (X : Scheme.{u}) (F : X.Modules) (U : X.Opens)
     (F.presheaf.germ U x hx s)
 
 private lemma torsion_at_implies_generic_germ_zero
-    (X : Scheme.{u}) [IsIntegral X] (F : X.Modules) (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules) (U : X.Opens)
     (s : Γ(F, U)) (x : X) (hx : x ∈ U)
     (ht : torsionAtStalk X F U s x hx) :
     F.presheaf.germ U (genericPoint X)
@@ -209,7 +211,7 @@ private lemma torsion_at_implies_generic_germ_zero
     have haηV : genericPoint X ∈ V :=
       (genericPoint_specializes x).mem_open V.isOpen hxV
     have hηa : X.presheaf.germ V (genericPoint X) haηV a ≠ 0 := fun hz ↦
-      ha0 (germ_injective_of_isIntegral X (genericPoint X) haηV (by simpa using hz))
+      ha0 (AlgebraicGeometry.germ_injective_of_isIntegral X (genericPoint X) haηV (by simpa using hz))
     have heq : X.presheaf.germ W (genericPoint X) hηW aW =
         X.presheaf.germ V (genericPoint X) haηV a := by
       simp [aW]
@@ -222,7 +224,7 @@ and only if it is torsion at every stalk; equivalently, its germ at the generic 
 its image in the pushforward from the generic point vanish. -/
 @[stacks 0AXR]
 theorem torsion_section_tfae
-    (X : Scheme.{u}) [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (U : X.Opens) [Nonempty U] (s : Γ(F, U)) :
     let η := genericPoint X
     let hη : η ∈ U :=
@@ -280,3 +282,4 @@ theorem torsion_section_tfae
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

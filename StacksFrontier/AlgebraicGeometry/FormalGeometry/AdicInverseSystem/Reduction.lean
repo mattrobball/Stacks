@@ -42,7 +42,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry TopologicalSpace
 open scoped AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -329,7 +329,7 @@ private theorem map_mem_ideal_smul_top {R M N : Type*} [CommRing R] [AddCommGrou
 /-- The subsheaf `I^{n+1} F` of the limit of an adic inverse system is the kernel of the `n`-th
 limit projection. -/
 public theorem idealPowerMultiple_limitModule_eq_kernel
-    (hI : Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ) :
+    (hI : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ) :
     idealPowerMultiple S.I (n + 1) S.limitModule =
       kernelSubmodule (limit.π S.system (op n)) := by
   refine le_antisymm ((idealPowerMultiple_le_iff S.I (n + 1) S.limitModule _).2 fun U => ?_)
@@ -361,7 +361,7 @@ public theorem idealPowerMultiple_limitModule_eq_kernel
 (zero-indexed) term, compatibly with the canonical limit projection. -/
 @[stacks 0EI8 "reduction"]
 public theorem exists_idealPowerQuotientIso
-    (hI : Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ) :
+    (hI : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ) :
     ∃ e : idealPowerQuotient S.I (n + 1) S.limitModule ≅ S.system.obj (op n),
       cokernel.π ((idealPowerMultiple S.I (n + 1) S.limitModule).ι) ≫ e.hom =
         limit.π S.system (op n) := by

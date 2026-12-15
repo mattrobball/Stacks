@@ -74,6 +74,7 @@ its proof, not the tag's statement.
 * [Stacks Project, Tag 0B2U](https://stacks.math.columbia.edu/tag/0B2U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -108,6 +109,7 @@ public theorem symAlgMap_eq_zero_iff_lift_eq_zero {n : ℕ} (f : Module.Dual R M
 end SymPow
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -251,7 +253,7 @@ public theorem determinantForm_mem_symmetricPower :
 `𝐏 = 𝐏((End V)ᵛ)` on which the determinant form does not vanish. -/
 @[no_expose] public def invertibleLocus :
     (projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))).Opens :=
-  Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
+  AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
     (determinantForm k V)
 
 /-- **`Z`: the determinant hypersurface.** The complement in `𝐏 = 𝐏((End V)ᵛ)` of the invertible
@@ -331,7 +333,7 @@ public theorem coe_mem_invertibleLocus_iff_det_ne_zero
     (hpg : dualEndClosedPointsEquiv k V p = Projectivization.mk k g hg) :
     (p : projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))) ∈ invertibleLocus k V ↔
       LinearMap.det g ≠ 0 := by
-  rw [invertibleLocus, Proj.mem_basicOpen, val_eq_linearFunctionalPoint k V p g hg hpg]
+  rw [invertibleLocus, AlgebraicGeometry.Proj.mem_basicOpen, val_eq_linearFunctionalPoint k V p g hg hpg]
   refine not_congr ?_
   rw [linearFunctionalPoint_mem, SymPow.symAlgMap_eq_zero_iff_lift_eq_zero _
     (determinantForm_mem_symmetricPower k V), lift_eval_determinantForm]
@@ -509,3 +511,4 @@ end Irreducible
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

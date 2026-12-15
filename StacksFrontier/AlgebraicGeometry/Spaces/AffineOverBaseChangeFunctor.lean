@@ -111,15 +111,17 @@ is also absent.
 * [Stacks Project, Tag 03WI](https://stacks.math.columbia.edu/tag/03WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The base change `Y ×_X Z ⟶ Y ×_X Z'` of a morphism of algebraic spaces affine over `X`.**
@@ -198,3 +200,4 @@ theorem affineOverBaseChangeFunctor_map (g : Y ⟶ X) {Z Z' : AffineOver B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

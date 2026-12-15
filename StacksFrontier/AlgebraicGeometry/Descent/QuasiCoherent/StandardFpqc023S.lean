@@ -152,7 +152,7 @@ effective.
 This is the body of `Stacks.Descent.isEffective_of_isStack` with the stack condition replaced by
 the essential surjectivity it is used for. -/
 theorem isEffective_of_essSurj_qcohToDescentData
-    [(qcohPseudofunctor.toDescentData f).EssSurj] (D : QuasicoherentDescentData f) :
+    [(qcohPseudofunctor.toDescentData f).EssSurj] (D : AlgebraicGeometry.QuasicoherentDescentData f) :
     D.IsEffective := by
   obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage
     (F := qcohPseudofunctor.toDescentData f) (descentDataLift D)
@@ -169,7 +169,7 @@ namespace AlgebraicGeometry.QuasicoherentDescentData
 variable {S : Scheme.{u}} [IsAffine S]
 
 /-- **The images of a family cover the base after the base is moved along an isomorphism.** -/
-theorem iUnion_range_comp_isoSpec_hom (𝒲 : PreZeroHypercover.{0} S)
+theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.iUnion_range_comp_isoSpec_hom (𝒲 : PreZeroHypercover.{0} S)
     (hsurj : ⋃ i, Set.range (𝒲.f i) = Set.univ) :
     ⋃ i, Set.range (𝒲.f i ≫ S.isoSpec.hom) = Set.univ := by
   refine Set.iUnion_eq_univ_iff.2 fun y ↦ ?_
@@ -186,16 +186,16 @@ with the Zariski covering of `∐ X i` by its summands, so
 `CategoryTheory.Precoverage.comp_mem_coverings` applies.  The reindexing along the projection
 `(Σ _ : PUnit, I₀) → I₀` changes nothing, by
 `Stacks.Descent.presieve_ofArrows_comp_of_surjective`. -/
-theorem presieve₀_mem_fpqcPrecoverage_standardFpqc (𝒲 : PreZeroHypercover.{0} S) [Finite 𝒲.I₀]
+theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.presieve₀_mem_fpqcPrecoverage_standardFpqc (𝒲 : PreZeroHypercover.{0} S) [Finite 𝒲.I₀]
     [∀ i, IsAffine (𝒲.X i)] [∀ i, Flat (𝒲.f i)]
     (hsurj : ⋃ i, Set.range (𝒲.f i) = Set.univ) :
     𝒲.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S := by
-  have hsu : Surjective (Sigma.desc 𝒲.f) := Surjective.sigmaDesc_of_union_range_eq_univ hsurj
-  have hqc : QuasiCompact (Sigma.desc 𝒲.f) := quasiCompact_of_compactSpace _
-  have hsingle : Presieve.ofArrows (fun _ : PUnit.{1} ↦ ∐ 𝒲.X) (fun _ ↦ Sigma.desc 𝒲.f) ∈
+  have hsu : Surjective (Limits.Sigma.desc 𝒲.f) := Surjective.sigmaDesc_of_union_range_eq_univ hsurj
+  have hqc : QuasiCompact (Limits.Sigma.desc 𝒲.f) := quasiCompact_of_compactSpace _
+  have hsingle : Presieve.ofArrows (fun _ : PUnit.{1} ↦ ∐ 𝒲.X) (fun _ ↦ Limits.Sigma.desc 𝒲.f) ∈
       Scheme.fpqcPrecoverage.{u} S := by
     rw [Presieve.ofArrows_pUnit]
-    exact (Sigma.desc 𝒲.f).singleton_mem_fpqcPrecoverage
+    exact (Limits.Sigma.desc 𝒲.f).singleton_mem_fpqcPrecoverage
   have hzar : ∀ _ : PUnit.{1}, Presieve.ofArrows 𝒲.X (fun i ↦ Sigma.ι 𝒲.X i) ∈
       Scheme.fpqcPrecoverage.{u} (∐ 𝒲.X) := fun _ ↦ by
     refine Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ ?_
@@ -203,8 +203,8 @@ theorem presieve₀_mem_fpqcPrecoverage_standardFpqc (𝒲 : PreZeroHypercover.{
     change Presieve.ofArrows 𝒲.X (fun i ↦ (sigmaOpenCover 𝒲.X).f i) ∈ _ at hc
     simpa only [sigmaOpenCover_f] using hc
   have hcomp := Precoverage.comp_mem_coverings (J := Scheme.fpqcPrecoverage.{u})
-    (fun _ : PUnit.{1} ↦ Sigma.desc 𝒲.f) hsingle (fun _ i ↦ Sigma.ι 𝒲.X i) hzar
-  have hfun : (fun p : Σ _ : PUnit.{1}, 𝒲.I₀ ↦ Sigma.ι 𝒲.X p.2 ≫ Sigma.desc 𝒲.f) =
+    (fun _ : PUnit.{1} ↦ Limits.Sigma.desc 𝒲.f) hsingle (fun _ i ↦ Sigma.ι 𝒲.X i) hzar
+  have hfun : (fun p : Σ _ : PUnit.{1}, 𝒲.I₀ ↦ Sigma.ι 𝒲.X p.2 ≫ Limits.Sigma.desc 𝒲.f) =
       (fun p : Σ _ : PUnit.{1}, 𝒲.I₀ ↦ 𝒲.f p.2) := funext fun p ↦ Sigma.ι_comp_desc 𝒲.f p.2
   rw [hfun, Stacks.Descent.presieve_ofArrows_comp_of_surjective 𝒲.f
     (fun p : Σ _ : PUnit.{1}, 𝒲.I₀ ↦ p.2) (fun i ↦ ⟨⟨PUnit.unit, i⟩, rfl⟩)] at hcomp
@@ -221,12 +221,12 @@ which holds for an arbitrary fpqc covering family of an arbitrary scheme; all th
 is to supply the covering hypothesis in the elementary form in which Stacks 022F states it, by
 `AlgebraicGeometry.QuasicoherentDescentData.presieve₀_mem_fpqcPrecoverage_standardFpqc`. -/
 @[stacks 023S "full faithfulness", sga "1 VIII 1.1" "standard affine case"]
-theorem nonempty_fullyFaithful_canonicalDescentFunctor_standardFpqc
+theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.nonempty_fullyFaithful_canonicalDescentFunctor_standardFpqc
     (𝒲 : PreZeroHypercover.{0} S) [Finite 𝒲.I₀] [∀ i, IsAffine (𝒲.X i)] [∀ i, Flat (𝒲.f i)]
     (hsurj : ⋃ i, Set.range (𝒲.f i) = Set.univ) :
-    Nonempty (canonicalDescentFunctor 𝒲.f).FullyFaithful :=
-  nonempty_fullyFaithful_canonicalDescentFunctor_of_mem_fpqcPrecoverage 𝒲
-    (presieve₀_mem_fpqcPrecoverage_standardFpqc 𝒲 hsurj)
+    Nonempty (Stacks.AlgebraicGeometry.canonicalDescentFunctor 𝒲.f).FullyFaithful :=
+  Stacks.AlgebraicGeometry.QuasicoherentDescentData.nonempty_fullyFaithful_canonicalDescentFunctor_of_mem_fpqcPrecoverage 𝒲
+    (Stacks.AlgebraicGeometry.QuasicoherentDescentData.presieve₀_mem_fpqcPrecoverage_standardFpqc 𝒲 hsurj)
 
 /-- **The effectivity half of [Stacks, Tag 023S]**: let `S` be an affine scheme and let
 `{f i : X i ⟶ S}` be a standard fpqc covering of `S` in the sense of Stacks 022F — a finite
@@ -242,14 +242,14 @@ available; see the implementation notes of this file. -/
 @[stacks 023S "effectivity",
   sga "1 VIII 1.1" "standard affine case",
   sga "1 VIII 1.3" "Cor. 1.3, special case"]
-theorem isEffective_standardFpqc_of_isAffine (𝒲 : PreZeroHypercover.{0} S) [Finite 𝒲.I₀]
+theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_standardFpqc_of_isAffine (𝒲 : PreZeroHypercover.{0} S) [Finite 𝒲.I₀]
     [∀ i, IsAffine (𝒲.X i)] [∀ i, Flat (𝒲.f i)]
     (hsurj : ⋃ i, Set.range (𝒲.f i) = Set.univ)
-    (D : QuasicoherentDescentData 𝒲.f) : D.IsEffective := by
-  have hspec : ∀ D : QuasicoherentDescentData (fun i ↦ 𝒲.f i ≫ S.isoSpec.hom), D.IsEffective :=
-    isEffective_standardFpqc (R := Γ(S, ⊤))
+    (D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒲.f) : D.IsEffective := by
+  have hspec : ∀ D : Stacks.AlgebraicGeometry.QuasicoherentDescentData (fun i ↦ 𝒲.f i ≫ S.isoSpec.hom), D.IsEffective :=
+    Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_standardFpqc (R := Γ(S, ⊤))
       ⟨𝒲.I₀, 𝒲.X, fun i ↦ 𝒲.f i ≫ S.isoSpec.hom⟩
-      (iUnion_range_comp_isoSpec_hom 𝒲 hsurj)
+      (Stacks.AlgebraicGeometry.QuasicoherentDescentData.iUnion_range_comp_isoSpec_hom 𝒲 hsurj)
   have := Stacks.Descent.essSurj_toDescentData_of_baseIso Stacks.Descent.qcohPseudofunctor
     S.isoSpec (f := fun i ↦ 𝒲.f i ≫ S.isoSpec.hom) (f' := 𝒲.f) (fun _ ↦ rfl)
     (Stacks.Descent.essSurj_toDescentData_of_forall_isEffective hspec)

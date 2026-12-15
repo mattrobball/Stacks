@@ -75,13 +75,14 @@ charts of `h_U`, as in [Stacks, Tag 03DW] and [Stacks, Tag 03P2].  Its two input
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 -- As in `StacksFrontier/CategoryTheory/Sites/Cohomology/Acyclicity/TotallyAcyclicSections.lean`:
@@ -92,8 +93,9 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The image-open functor is left adjoint to the inclusion
 `AlgebraicGeometry.Space.selfOpensFunctor` of the Zariski opens of the scheme underlying `U`
@@ -101,11 +103,11 @@ among the étale charts of `yoneda.obj U`: the identification of the two small �
 followed by `AlgebraicGeometry.SmallEtale.imageOpenAdjunction` (openness of étale morphisms). -/
 def representedImageOpenAdjunctionSelf :
     ((representedSmallEtaleEquivalence B S hS U).functor ⋙
-        _root_.AlgebraicGeometry.SmallEtale.imageOpenFunctor (associatedBigEtaleSite B)
+        SmallEtale.imageOpenFunctor (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ⊣
       selfOpensFunctor B S hS U :=
   (representedSmallEtaleEquivalence B S hS U).toAdjunction.comp
-    (_root_.AlgebraicGeometry.SmallEtale.imageOpenAdjunction (associatedBigEtaleSite B)
+    (SmallEtale.imageOpenAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
 
 /-- `ε_*`: the direct image of `𝒪_{h_U}`-modules on the small étale site of `yoneda.obj U` to
@@ -149,7 +151,7 @@ theorem hasInjectiveResolutions_representedModules :
 /-- An affine open of the scheme underlying `U`, read as an étale chart of `yoneda.obj U`, is an
 affine chart. -/
 theorem isAffineChart_selfOpensFunctor_obj (W : (chartScheme (idEtaleChart B S hS U)).Opens)
-    (hW : IsAffineOpen W) :
+    (hW : AlgebraicGeometry.IsAffineOpen W) :
     IsAffineChart B S hS (yoneda.obj U) ((selfOpensFunctor B S hS U).obj W) := by
   rw [selfOpensFunctor_obj]
   exact hW
@@ -173,7 +175,7 @@ theorem isZero_rightDerived_representedZariskiDirectImage
     (selfOpensFunctor B S hS U) (representedStructureRingSheaf B S hS U)
     (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (selfOpensStructureMap B S hS U) q M ?_
   intro V
-  refine ⟨fun W _ => IsAffineOpen W, ?_, fun W g hW => ?_⟩
+  refine ⟨fun W _ => AlgebraicGeometry.IsAffineOpen W, ?_, fun W g hW => ?_⟩
   · intro x hx
     obtain ⟨W, hWaff, hxW, hWV⟩ :=
       (Opens.isBasis_iff_nbhd.mp (chartScheme (idEtaleChart B S hS U)).isBasis_affineOpens) hx
@@ -194,16 +196,17 @@ module is acyclic for sections over an object, [Stacks, Tag 0731] part (1). -/
 theorem acyclic_evaluation_representedZariskiDirectImage
     (I : SheafOfModules.{u} (representedStructureRingSheaf B S hS U)) (hI : Injective I) :
     Stacks.RightDerivedComp.acyclic
-      (SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤))
+      (_root_.SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤))
       ((representedZariskiDirectImage B S hS U).obj I) := by
   let := HasExt.standard
     (Sheaf (Opens.grothendieckTopology ↥(chartScheme (idEtaleChart B S hS U))) AddCommGrpCat.{u})
   have : EnoughInjectives (Sheaf (SmallEtale.topology B S hS (yoneda.obj U)) AddCommGrpCat.{u}) :=
     enoughInjectives_sheaf_smallEtale B S hS (yoneda.obj U)
-  have hadj := representedImageOpenAdjunctionSelf B S hS U
-    |>.nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
+  have hadj :=
+    Stacks.CategoryTheory.Adjunction.nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
       AddCommGrpCat.{u} (Opens.grothendieckTopology ↥(chartScheme (idEtaleChart B S hS U)))
       (SmallEtale.topology B S hS (yoneda.obj U))
+      (representedImageOpenAdjunctionSelf B S hS U)
   obtain ⟨adj⟩ := hadj.1
   have hlex := hadj.2.1
   have : Injective I := hI
@@ -227,8 +230,8 @@ abbrev representedTopRingHom :
 with scalars restricted along `AlgebraicGeometry.Space.representedTopRingHom`. -/
 def representedZariskiDirectImageCompEvaluationIso :
     representedZariskiDirectImage B S hS U ⋙
-        SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤) ≅
-      SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
+        _root_.SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤) ≅
+      _root_.SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
           (op ((selfOpensFunctor B S hS U).obj ⊤)) ⋙
         ModuleCat.restrictScalars (representedTopRingHom B S hS U) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
@@ -248,20 +251,20 @@ def representedZariskiCohomologyIso
     (hM : SheafOfModules.IsQuasicoherentOnSite M) (n : ℕ) :
     have := hasInjectiveResolutions_representedModules B S hS U
     (ModuleCat.restrictScalars (representedTopRingHom B S hS U)).obj
-        (((SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
+        (((_root_.SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
           (op ((selfOpensFunctor B S hS U).obj ⊤))).rightDerived n).obj M) ≅
-      ((SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf
+      ((_root_.SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf
           (op ⊤)).rightDerived n).obj ((representedZariskiDirectImage B S hS U).obj M) := by
   have := hasInjectiveResolutions_representedModules B S hS U
   have := enoughInjectives_representedModules B S hS U
-  refine ((Functor.rightDerivedCompIso
-      (SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
+  refine ((CategoryTheory.Functor.rightDerivedCompIso
+      (_root_.SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
         (op ((selfOpensFunctor B S hS U).obj ⊤)))
       (ModuleCat.restrictScalars (representedTopRingHom B S hS U)) n).app M).symm ≪≫ ?_
-  refine ((Functor.rightDerivedIsoOfNatIso
+  refine ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (representedZariskiDirectImageCompEvaluationIso B S hS U) n).app M).symm ≪≫ ?_
   exact Stacks.RightDerivedComp.objIsoOfAcyclicImage (representedZariskiDirectImage B S hS U)
-      (SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤))
+      (_root_.SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤))
       (fun q hq => isZero_rightDerived_representedZariskiDirectImage B S hS U M hM q hq)
       (fun I hI => acyclic_evaluation_representedZariskiDirectImage B S hS U I hI) n
 
@@ -286,7 +289,7 @@ theorem isCoherent_representedZariskiDirectImage
     (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
     (hM : IsCoherent B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) M)
     [hU : _root_.AlgebraicGeometry.IsLocallyNoetherian (chartScheme (idEtaleChart B S hS U))] :
-    SheafOfModules.IsCoherent ((representedZariskiDirectImage B S hS U).obj M) :=
+    Root.SheafOfModules.IsCoherent ((representedZariskiDirectImage B S hS U).obj M) :=
   Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_of_iso
     (representedZariskiDirectImageIsoChartSchemeModule B S hS U M
       hM.toIsQuasicoherentOnSite).symm
@@ -303,20 +306,20 @@ This is [Stacks, Tag 02O6] for the scheme,
 `AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology`, at the coherent module
 `ε_* M`, read through the comparison
 `AlgebraicGeometry.Space.representedZariskiCohomologyIso`. -/
-theorem moduleFinite_rightDerived_evaluation_selfOpensTop {W : Scheme.{u}}
-    (g : chartScheme (idEtaleChart B S hS U) ⟶ W) [_root_.AlgebraicGeometry.IsProper g] [IsAffine W]
+theorem moduleFinite_rightDerived_evaluation_selfOpensTop {W : AlgebraicGeometry.Scheme.{u}}
+    (g : chartScheme (idEtaleChart B S hS U) ⟶ W) [_root_.AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsAffine W]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian W]
     (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
     (hM : IsCoherent B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) M) (n : ℕ) :
     have := hasInjectiveResolutions_representedModules B S hS U
     Module.Finite Γ(W, ⊤)
       ((ModuleCat.restrictScalars ((representedTopRingHom B S hS U).comp g.appTop.hom)).obj
-        (((SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
+        (((_root_.SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS U)
           (op ((selfOpensFunctor B S hS U).obj ⊤))).rightDerived n).obj M)) := by
   have := hasInjectiveResolutions_representedModules B S hS U
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian (chartScheme (idEtaleChart B S hS U)) :=
-    LocallyOfFiniteType.isLocallyNoetherian g
-  have : SheafOfModules.IsCoherent ((representedZariskiDirectImage B S hS U).obj M) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : Root.SheafOfModules.IsCoherent ((representedZariskiDirectImage B S hS U).obj M) :=
     isCoherent_representedZariskiDirectImage B S hS U M hM
   have h := ProperCoherenceWitness.moduleFinite_cohomology g
     ((representedZariskiDirectImage B S hS U).obj M) n
@@ -326,3 +329,4 @@ theorem moduleFinite_rightDerived_evaluation_selfOpensTop {W : Scheme.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

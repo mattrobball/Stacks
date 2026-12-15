@@ -25,9 +25,9 @@ section `g ^ j` of `𝒪(j e)` with `s` is the restriction of the global section
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
   mem_homogeneousSubmodule twistingSheaf)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.AlgebraicGeometry.ProjTwistAwayPiece (sectionsTwistEquivGradedPiece
   coe_sectionsTwistEquivGradedPiece_mul coe_sectionsTwistEquivGradedPiece_degreeSection)
 open Stacks.GradedLocalization (gradedPiece mem_gradedPiece_iff)

@@ -39,12 +39,14 @@ subcategory cut out by `AlgebraicGeometry.LocallyOfFiniteType` and
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open pullback
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite-presentation code over a countable ring consists of finitely many variables and
 a finitely generated ideal of the corresponding polynomial ring. These codes form a countable
@@ -97,28 +99,28 @@ private theorem countable_fgAlgCatSkeleton
 /-- The coordinate ring of an affine chart mapping locally finitely to `Spec R` is a finite
 type `R`-algebra. -/
 private theorem affineChart_sections_finiteType
-    (R : Type u) [CommRing R] (U : Scheme) (g : U ⟶ Spec (.of R))
-    [IsAffine U] [LocallyOfFiniteType g] :
+    (R : Type u) [CommRing R] (U : AlgebraicGeometry.Scheme) (g : U ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.LocallyOfFiniteType g] :
     RingHom.FiniteType
       (g.appTop.hom.comp
-        (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.toRingHom) :=
-  (HasRingHomProperty.appTop (P := @LocallyOfFiniteType) g inferInstance).comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.toRingHom) :=
+  (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) g inferInstance).comp
     (RingHom.FiniteType.of_surjective _
-      (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.surjective)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.surjective)
 
 /-- The structure map of an affine chart, read as a ring homomorphism from the base ring to the
 global sections of the chart. -/
 private noncomputable def affineChartAlgebraMap
-    (R : Type u) [CommRing R] {U : Scheme} (g : U ⟶ Spec (.of R)) :
+    (R : Type u) [CommRing R] {U : AlgebraicGeometry.Scheme} (g : U ⟶ AlgebraicGeometry.Spec (.of R)) :
     R →+* Γ(U, ⊤) :=
   (g.appTop).hom.comp
-    (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.toRingHom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.toRingHom
 
 /-- Every affine chart of finite type over the base is the spectrum of one of the countably many
 polynomial-quotient models. -/
 private theorem affineChart_has_model
-    (R : Type u) [CommRing R] (U : Scheme) (g : U ⟶ Spec (.of R))
-    [IsAffine U] [LocallyOfFiniteType g] :
+    (R : Type u) [CommRing R] (U : AlgebraicGeometry.Scheme) (g : U ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.LocallyOfFiniteType g] :
     ∃ P : FGAlgCatSkeleton R, ∃ e : Γ(U, ⊤) ≃+* P.eval.obj,
       ∀ r, e (affineChartAlgebraMap R g r) = algebraMap R (P.eval.obj : Type u) r := by
   let : Algebra R Γ(U, ⊤) := (affineChartAlgebraMap R g).toAlgebra
@@ -131,17 +133,17 @@ private theorem affineChart_has_model
 to the base. -/
 private noncomputable abbrev affineModelOver (R : Type u) [CommRing R]
     (P : FGAlgCatSkeleton R) :
-    Over (Spec (.of R)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (P.eval.obj : Type u))))
+    Over (AlgebraicGeometry.Spec (.of R)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (P.eval.obj : Type u))))
 
 /-- The underlying affine scheme of a polynomial-quotient code. -/
 private noncomputable abbrev affineModelScheme (R : Type u) [CommRing R]
-    (P : FGAlgCatSkeleton R) : Scheme := Spec (.of (P.eval.obj : Type u))
+    (P : FGAlgCatSkeleton R) : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of (P.eval.obj : Type u))
 
 /-- An affine chart is isomorphic over the base to the model matching its ring of sections. -/
 private noncomputable def affineChartOverIso
-    (R : Type u) [CommRing R] (U : Scheme) (g : U ⟶ Spec (.of R))
-    [IsAffine U] (P : FGAlgCatSkeleton R)
+    (R : Type u) [CommRing R] (U : AlgebraicGeometry.Scheme) (g : U ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.IsAffine U] (P : FGAlgCatSkeleton R)
     (e : Γ(U, ⊤) ≃+* P.eval.obj)
     (he : ∀ r, e (affineChartAlgebraMap R g r) = algebraMap R (P.eval.obj : Type u) r) :
     affineModelOver R P ≅ Over.mk g := by
@@ -149,17 +151,17 @@ private noncomputable def affineChartOverIso
   letI : Algebra R Γ(U, ⊤) := f.toAlgebra
   letI : Algebra R P.eval.obj := algebraMap R (P.eval.obj : Type u) |>.toAlgebra
   let eAlg : Γ(U, ⊤) ≃ₐ[R] P.eval.obj := AlgEquiv.ofCommutes e he
-  haveI : IsAffine U := inferInstance
-  letI : U.Over (Spec (.of R)) := ⟨g⟩
-  let V : Over (Spec (.of R)) := Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R Γ(U, ⊤))))
-  let W : Over (Spec (.of R)) := Over.mk g
+  haveI : AlgebraicGeometry.IsAffine U := inferInstance
+  letI : U.Over (AlgebraicGeometry.Spec (.of R)) := ⟨g⟩
+  let V : Over (AlgebraicGeometry.Spec (.of R)) := Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(U, ⊤))))
+  let W : Over (AlgebraicGeometry.Spec (.of R)) := Over.mk g
   let hVW : V ≅ W := Over.isoMk U.isoSpec.symm (by
     change U.isoSpec.inv ≫ W.hom = V.hom
     calc
-      U.isoSpec.inv ≫ g = Spec.map (g.appTop) ≫ (Spec (.of R)).isoSpec.inv :=
-        (Scheme.isoSpec_inv_naturality g).symm
-      _ = Spec.map (CommRingCat.ofHom (algebraMap R Γ(U, ⊤))) := by
-        rw [Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
+      U.isoSpec.inv ≫ g = AlgebraicGeometry.Spec.map (g.appTop) ≫ (AlgebraicGeometry.Spec (.of R)).isoSpec.inv :=
+        (AlgebraicGeometry.Scheme.isoSpec_inv_naturality g).symm
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(U, ⊤))) := by
+        rw [AlgebraicGeometry.Scheme.isoSpec_Spec_inv, ← AlgebraicGeometry.Spec.map_comp]
         congr 1)
   let hPV : affineModelOver R P ≅ V :=
     (AlgebraicGeometry.algSpec (.of R)).mapIso (CommAlgCat.isoMk eAlg).op
@@ -167,32 +169,32 @@ private noncomputable def affineChartOverIso
 
 /-- The scheme underlying an affine model is affine. -/
 private theorem affineModelOver_isAffine (R : Type u) [CommRing R] (P : FGAlgCatSkeleton R) :
-    IsAffine (affineModelOver R P).left :=
-  inferInstanceAs (IsAffine (Spec (.of (P.eval.obj : Type u))))
+    AlgebraicGeometry.IsAffine (affineModelOver R P).left :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (P.eval.obj : Type u))))
 
 /-- The structure map of an affine model is locally of finite type. -/
 private theorem affineModelOver_locallyOfFiniteType
     (R : Type u) [CommRing R] (P : FGAlgCatSkeleton R) :
-    LocallyOfFiniteType (affineModelOver R P).hom := by
-  change LocallyOfFiniteType
-    (Spec.map (CommRingCat.ofHom (algebraMap R (P.eval.obj : Type u))))
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    AlgebraicGeometry.LocallyOfFiniteType (affineModelOver R P).hom := by
+  change AlgebraicGeometry.LocallyOfFiniteType
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (P.eval.obj : Type u))))
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr
     (inferInstance : Algebra.FiniteType R (P.eval.obj : Type u))
 
 /-- The basic affine charts occurring in the gluing code have countably many opens. -/
 private theorem countable_affineModel_opens
     (R : Type u) [CommRing R] [Countable R] [IsNoetherianRing R]
-    (P : FGAlgCatSkeleton R) : Countable ((Spec (.of (P.eval.obj : Type u))).Opens) := by
+    (P : FGAlgCatSkeleton R) : Countable ((AlgebraicGeometry.Spec (.of (P.eval.obj : Type u))).Opens) := by
   have := affineModelOver_isAffine R P
   have := affineModelOver_locallyOfFiniteType R P
-  have : QuasiCompact (affineModelOver R P).hom := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (affineModelOver R P).hom := inferInstance
   exact countable_opens_of_affine_finiteType (affineModelOver R P)
 
 /-- An open subscheme of an affine model, with its structure map to the base. -/
 private noncomputable def affineModelOpenOver (R : Type u) [CommRing R]
     (P : FGAlgCatSkeleton R) (U : ((affineModelOver R P).left).Opens) :
-    Over (Spec (.of R)) :=
+    Over (AlgebraicGeometry.Spec (.of R)) :=
   Over.mk (U.ι ≫ (affineModelOver R P).hom)
 
 /-- Between opens of two affine models there are only countably many morphisms over the base. -/
@@ -205,8 +207,8 @@ private theorem countable_affineModelOpen_hom
   have := affineModelOver_isAffine R Q
   have := affineModelOver_locallyOfFiniteType R P
   have := affineModelOver_locallyOfFiniteType R Q
-  have : QuasiCompact (affineModelOver R P).hom := inferInstance
-  have : QuasiCompact (affineModelOver R Q).hom := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (affineModelOver R P).hom := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (affineModelOver R Q).hom := inferInstance
   exact countable_open_hom_of_affine_finiteType (affineModelOver R P) (affineModelOver R Q) U V
 
 /-- Raw overlap and transition data on a finite list of the affine presentation models. -/
@@ -251,10 +253,10 @@ private theorem countable_finiteGluingAll
 
 /-- An affine atlas of a finite type scheme, recorded on the countable affine models. -/
 private structure finiteModelAtlas
-    (R : Type u) [CommRing R] (X : Over (Spec (.of R)))
+    (R : Type u) [CommRing R] (X : Over (AlgebraicGeometry.Spec (.of R)))
     (n : ℕ) (P : Fin n → FGAlgCatSkeleton R) where
   f : ∀ i, affineModelOver R (P i) ⟶ X
-  f_open : ∀ i, IsOpenImmersion (f i).left
+  f_open : ∀ i, AlgebraicGeometry.IsOpenImmersion (f i).left
   covers : ∀ x : X.left, ∃ i y, (f i).left y = x
   W : ∀ i _j, (affineModelScheme R (P i)).Opens
   transitions : ∀ i j,
@@ -267,19 +269,19 @@ private structure finiteModelAtlas
 
 /-- The charts of a finite model atlas form an open cover of the scheme. -/
 private noncomputable def finiteModelAtlas.openCover
-    {R : Type u} [CommRing R] {X : Over (Spec (.of R))} {n : ℕ}
+    {R : Type u} [CommRing R] {X : Over (AlgebraicGeometry.Spec (.of R))} {n : ℕ}
     {P : Fin n → FGAlgCatSkeleton R} (A : finiteModelAtlas R X n P) :
-    Scheme.OpenCover X.left where
+    AlgebraicGeometry.Scheme.OpenCover X.left where
   I₀ := Fin n
   X i := affineModelScheme R (P i)
   f i := (A.f i).left
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     exact ⟨A.covers, A.f_open⟩
 
 /-- The gluing code of a finite model atlas: its overlaps and transitions. -/
 private noncomputable def finiteModelAtlas.code
-    {R : Type u} [CommRing R] {X : Over (Spec (.of R))} {n : ℕ}
+    {R : Type u} [CommRing R] {X : Over (AlgebraicGeometry.Spec (.of R))} {n : ℕ}
     {P : Fin n → FGAlgCatSkeleton R} (A : finiteModelAtlas R X n P) :
   finiteGluingRaw R n P :=
   ⟨A.W, A.transitions⟩
@@ -287,7 +289,7 @@ private noncomputable def finiteModelAtlas.code
 /-- Two atlases with the same overlap code give compatible maps on the pullbacks of their
 charts. -/
 private theorem finiteModelAtlas.compatible_of_code_eq
-    {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))} {n : ℕ}
+    {R : Type u} [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))} {n : ℕ}
     {P : Fin n → FGAlgCatSkeleton R}
     (A : finiteModelAtlas R X n P) (B : finiteModelAtlas R Y n P)
     (h : A.code = B.code) (i j : Fin n) :
@@ -303,12 +305,12 @@ private theorem finiteModelAtlas.compatible_of_code_eq
     ⟨A.W, transitions_B⟩ at h
   cases h
   let p := pullback (A.f i).left (A.f j).left
-  have : IsOpenImmersion (A.f j).left := A.f_open j
+  have : AlgebraicGeometry.IsOpenImmersion (A.f j).left := A.f_open j
   have hrange := A.overlap i j
-  let q : p ⟶ A.W i j := IsOpenImmersion.lift (A.W i j).ι
+  let q : p ⟶ A.W i j := AlgebraicGeometry.IsOpenImmersion.lift (A.W i j).ι
     (pullback.fst (A.f i).left (A.f j).left) hrange
   have hq : q ≫ (A.W i j).ι = pullback.fst (A.f i).left (A.f j).left :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hqt : q ≫ (A.transitions i j).left ≫ (A.W j i).ι =
       pullback.snd (A.f i).left (A.f j).left := by
     apply (cancel_mono (A.f j).left).1
@@ -335,7 +337,7 @@ private theorem finiteModelAtlas.compatible_of_code_eq
 /-- A morphism of underlying schemes that restricts to the charts of another atlas commutes with
 the structure maps. -/
 private theorem finiteModelAtlas.comp_hom_eq
-    {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))} {n : ℕ}
+    {R : Type u} [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))} {n : ℕ}
     {P : Fin n → FGAlgCatSkeleton R}
     (A : finiteModelAtlas R X n P) (B : finiteModelAtlas R Y n P) (g : X.left ⟶ Y.left)
     (hg : ∀ i, (A.f i).left ≫ g = (B.f i).left) : g ≫ Y.hom = X.hom := by
@@ -346,7 +348,7 @@ private theorem finiteModelAtlas.comp_hom_eq
 /-- Two morphisms of underlying schemes that send the charts of one atlas to those of the other
 and back compose to the identity. -/
 private theorem finiteModelAtlas.comp_eq_id
-    {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))} {n : ℕ}
+    {R : Type u} [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))} {n : ℕ}
     {P : Fin n → FGAlgCatSkeleton R}
     (A : finiteModelAtlas R X n P) (B : finiteModelAtlas R Y n P) (g : X.left ⟶ Y.left)
     (g' : Y.left ⟶ X.left) (hg : ∀ i, (A.f i).left ≫ g = (B.f i).left)
@@ -357,7 +359,7 @@ private theorem finiteModelAtlas.comp_eq_id
 
 /-- Equal finite atlas codes determine isomorphic objects over the base. -/
 private noncomputable def finiteModelAtlas.iso_of_code_eq
-    {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))} {n : ℕ}
+    {R : Type u} [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))} {n : ℕ}
     {P : Fin n → FGAlgCatSkeleton R}
     (A : finiteModelAtlas R X n P) (B : finiteModelAtlas R Y n P)
     (h : A.code = B.code) : X ≅ Y := by
@@ -375,17 +377,17 @@ private noncomputable def finiteModelAtlas.iso_of_code_eq
 /-- Every scheme of finite type over a countable Noetherian base admits a finite model atlas. -/
 private theorem exists_finiteModelAtlas
     (R : Type u) [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X : Over (Spec (.of R))) [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] :
+    (X : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] :
     ∃ n : ℕ, ∃ P : Fin n → FGAlgCatSkeleton R,
       Nonempty (finiteModelAtlas R X n P) := by
   classical
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   let C := X.left.affineCover.finiteSubcover
   let n := Fintype.card C.I₀
   let eFin : C.I₀ ≃ Fin n := Fintype.equivFin C.I₀
   let chartObj (i : Fin n) := C.X (eFin.symm i)
-  let chartMap (i : Fin n) : chartObj i ⟶ Spec (.of R) :=
+  let chartMap (i : Fin n) : chartObj i ⟶ AlgebraicGeometry.Spec (.of R) :=
     C.f (eFin.symm i) ≫ X.hom
   have hmodels (i : Fin n) :
       ∃ P : FGAlgCatSkeleton R,
@@ -407,16 +409,16 @@ private theorem exists_finiteModelAtlas
       Over.mk (C.f (eFin.symm i) ≫ X.hom) ⟶ X :=
     Over.homMk (C.f (eFin.symm i)) rfl
   let f (i : Fin n) : affineModelOver R (P i) ⟶ X := (chartIso i).hom ≫ post i
-  have hfopen (i : Fin n) : IsOpenImmersion (f i).left := by
+  have hfopen (i : Fin n) : AlgebraicGeometry.IsOpenImmersion (f i).left := by
     have : IsIso (chartIso i).hom := (chartIso i).isIso_hom
     have : IsIso (chartIso i).hom.left := by
       simpa [Over.forget_map] using
-        (Functor.map_isIso (Over.forget (Spec (.of R))) (chartIso i).hom)
-    have h₁ : IsOpenImmersion (chartIso i).hom.left := IsOpenImmersion.of_isIso _
-    have h₂ : IsOpenImmersion (C.f (eFin.symm i)) := C.map_prop (eFin.symm i)
-    change IsOpenImmersion ((chartIso i).hom.left ≫ C.f (eFin.symm i))
-    exact @IsOpenImmersion.comp _ _ _ _ _ h₁ h₂
-  have (i : Fin n) : IsOpenImmersion (f i).left := hfopen i
+        (Functor.map_isIso (Over.forget (AlgebraicGeometry.Spec (.of R))) (chartIso i).hom)
+    have h₁ : AlgebraicGeometry.IsOpenImmersion (chartIso i).hom.left := AlgebraicGeometry.IsOpenImmersion.of_isIso _
+    have h₂ : AlgebraicGeometry.IsOpenImmersion (C.f (eFin.symm i)) := C.map_prop (eFin.symm i)
+    change AlgebraicGeometry.IsOpenImmersion ((chartIso i).hom.left ≫ C.f (eFin.symm i))
+    exact @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ h₁ h₂
+  have (i : Fin n) : AlgebraicGeometry.IsOpenImmersion (f i).left := hfopen i
   let W (i j : Fin n) : (affineModelScheme R (P i)).Opens :=
     (f i).left ⁻¹ᵁ (f j).left.opensRange
   have hRange (i j : Fin n) :
@@ -433,16 +435,16 @@ private theorem exists_finiteModelAtlas
     change (f j).left w = (f i).left z.val
     exact hw
   let trans (i j : Fin n) :
-      Scheme.Hom (W i j) (W j i) := by
-    have h₁ : IsOpenImmersion ((W j i).ι ≫ (f j).left) :=
-      @IsOpenImmersion.comp _ _ _ _ _ (by infer_instance) (hfopen j)
-    exact @IsOpenImmersion.lift _ _ _ ((W j i).ι ≫ (f j).left)
+      AlgebraicGeometry.Scheme.Hom (W i j) (W j i) := by
+    have h₁ : AlgebraicGeometry.IsOpenImmersion ((W j i).ι ≫ (f j).left) :=
+      @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ (by infer_instance) (hfopen j)
+    exact @AlgebraicGeometry.IsOpenImmersion.lift _ _ _ ((W j i).ι ≫ (f j).left)
       ((W i j).ι ≫ (f i).left) h₁ (hRange i j)
   have hfac (i j : Fin n) :
       (W i j).ι ≫ (f i).left = trans i j ≫ (W j i).ι ≫ (f j).left := by
-    have h₁ : IsOpenImmersion ((W j i).ι ≫ (f j).left) :=
-      @IsOpenImmersion.comp _ _ _ _ _ (by infer_instance) (hfopen j)
-    exact (@IsOpenImmersion.lift_fac _ _ _ ((W j i).ι ≫ (f j).left)
+    have h₁ : AlgebraicGeometry.IsOpenImmersion ((W j i).ι ≫ (f j).left) :=
+      @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ (by infer_instance) (hfopen j)
+    exact (@AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _ ((W j i).ι ≫ (f j).left)
       ((W i j).ι ≫ (f i).left) h₁ (hRange i j)).symm
   have hbase (i j : Fin n) :
       trans i j ≫ (W j i).ι ≫ (affineModelOver R (P j)).hom =
@@ -476,7 +478,7 @@ private theorem exists_finiteModelAtlas
   refine ⟨n, P, ⟨?_⟩⟩
   refine ⟨f, hfopen, hcover, W, transition, hfac, fun i j => ?_⟩
   rintro x ⟨z, rfl⟩
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   change (f i).left.base ((pullback.fst (f i).left (f j).left).base z) ∈
     Set.range (f j).left.base
   exact ⟨(pullback.snd (f i).left (f j).left).base z,
@@ -485,8 +487,8 @@ private theorem exists_finiteModelAtlas
 
 /-- The full subcategory of schemes of finite type over the base. -/
 private abbrev finiteTypeOver (R : Type u) [CommRing R] :=
-  ObjectProperty.FullSubcategory (fun X : Over (Spec (.of R)) =>
-    LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom)
+  ObjectProperty.FullSubcategory (fun X : Over (AlgebraicGeometry.Spec (.of R)) =>
+    AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom)
 
 /-- The codes that arise from an actual finite atlas. -/
 private def realizableFiniteGluing (R : Type u) [CommRing R] :=
@@ -509,7 +511,7 @@ private theorem realizableFiniteGluing.exists_atlas
 /-- The isomorphism class of the scheme realising a gluing code. -/
 private noncomputable def realizableFiniteGluing.toIsoClass
     (R : Type u) [CommRing R] (c : realizableFiniteGluing R) :
-    Quotient (isIsomorphicSetoid (finiteTypeOver R)) :=
+    _root_.Quotient (isIsomorphicSetoid (finiteTypeOver R)) :=
   Quotient.mk _ (c.target R)
 
 /-- Every isomorphism class of a finite-type scheme is realised by a gluing code. -/
@@ -519,8 +521,8 @@ private theorem surjective_toIsoClass
   classical
   intro q
   refine Quotient.inductionOn q fun X => ?_
-  have : LocallyOfFiniteType X.obj.hom := X.property.1
-  have : QuasiCompact X.obj.hom := X.property.2
+  have : AlgebraicGeometry.LocallyOfFiniteType X.obj.hom := X.property.1
+  have : AlgebraicGeometry.QuasiCompact X.obj.hom := X.property.2
   obtain ⟨n, P, ⟨A⟩⟩ := exists_finiteModelAtlas R X.obj
   let code : finiteGluingAll R := ⟨n, P, A.code⟩
   let c : realizableFiniteGluing R := ⟨code, X, A, rfl⟩
@@ -535,12 +537,13 @@ Noetherian ring. -/
 public theorem countable_isomorphismClasses_of_finiteType
     (R : Type u) [CommRing R] [Countable R] [IsNoetherianRing R] :
     Countable
-      (Quotient (isIsomorphicSetoid
-        (ObjectProperty.FullSubcategory (fun X : Over (Spec (.of R)) =>
-          LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom)))) := by
+      (_root_.Quotient (isIsomorphicSetoid
+        (ObjectProperty.FullSubcategory (fun X : Over (AlgebraicGeometry.Spec (.of R)) =>
+          AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom)))) := by
   classical
   have : Countable (finiteGluingAll R) := countable_finiteGluingAll R
   have : Countable (realizableFiniteGluing R) := Subtype.countable
   exact (surjective_toIsoClass R).countable
 
 end AlgebraicGeometry
+end Stacks

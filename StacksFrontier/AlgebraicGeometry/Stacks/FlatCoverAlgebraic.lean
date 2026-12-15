@@ -39,25 +39,27 @@ the cover as arguments, is no longer registered for Stacks 06DC; this file is it
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Artin's theorem on flat groupoids, for stacks in groupoids.** Let `F : 𝒳 ⟶ 𝒴` be a
 1-morphism of stacks in groupoids over the big fppf site of `S`. If `𝒳` is representable by an
 algebraic space and `F` is representable by algebraic spaces, surjective, flat and locally of
 finite presentation, then `𝒴` is an algebraic stack. -/
 theorem isAlgebraicStack_of_flatCover_stackInGroupoids
-    {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+    {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS)}
     {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F)) :
@@ -65,8 +67,8 @@ theorem isAlgebraicStack_of_flatCover_stackInGroupoids
   have hflat := fun U y hy P hP he => (hFprops U y hy P hP he).2.1
   have hlfp := fun U y hy P hP he => (hFprops U y hy P hP he).2.2
   let I := ULift.{u} {n : ℕ // 0 < n}
-  have h : ∀ i : I, (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴)
-      (F := F) (d := i.down.val)).p.IsFiberedInGroupoids := fun i =>
+  have h : ∀ i : I, (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴)
+      (F := F) (d := i.down.val)).p) := fun i =>
     isFiberedInGroupoids_lciFiniteHilbertCategory (FiniteHilbert.hasOpenLciLocus hF hflat hlfp)
   have hI : Cardinal.mk I < B.cutoff.ord.cof :=
     (Cardinal.mk_le_aleph0 (α := ULift.{u} {n : ℕ // 0 < n})).trans_lt B.aleph0_lt_cutoff_cof
@@ -95,9 +97,9 @@ and `𝒴` is a stack in groupoids by Stacks 02ZJ; clause (2) is read on every b
 algebraic space; the diagonal of `𝒴` (Stacks 05XW) and the smooth surjective cover by the \
 lci loci of the relative finite Hilbert stacks are proved, not assumed"]
 theorem isAlgebraicStack_of_flatCover
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒳 ⟶ 𝒴)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳)
     (hF : IsRepresentableByAlgebraicSpaces B S hS F.hom)
     (hFprops : ∀ (V : BigFppfOver B S hS)
@@ -106,9 +108,9 @@ theorem isAlgebraicStack_of_flatCover
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor F))
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor F))
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
@@ -122,3 +124,4 @@ theorem isAlgebraicStack_of_flatCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

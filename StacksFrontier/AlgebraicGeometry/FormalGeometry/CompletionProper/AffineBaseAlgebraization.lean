@@ -214,7 +214,7 @@ remaining are the source's own, so over an affine base Stacks 088B is unconditio
 reduction of a general base to this one is discussed in the module docstring. -/
 public theorem exists_isKernelCokernelAnnihilatedByPower_properDirectImage_of_isAffine
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X]
+    {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X]
     (f : X ⟶ Spec (.of A)) (π : X' ⟶ X) [IsProper π] [IsProper f] [IsAffine X]
     (𝒦 : X.IdealSheafData)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)

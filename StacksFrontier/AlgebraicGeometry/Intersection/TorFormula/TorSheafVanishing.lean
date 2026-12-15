@@ -50,9 +50,10 @@ transported across `stalkRingEquiv` by `IsRegularLocalRing.of_ringEquiv` and
 * [Stacks Project, Tag 00OE](https://stacks.math.columbia.edu/tag/00OE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -129,3 +130,4 @@ theorem isZero_torSheaf_of_lt (X : Scheme.{u})
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

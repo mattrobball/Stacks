@@ -46,15 +46,17 @@ quasi-coherent.
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The pullback direction -/
 
@@ -91,7 +93,7 @@ public theorem isFiniteLocallyFreeOnSite_associatedModule_of_isFiniteLocallyFree
       ((AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕) := by
   obtain ⟨I, V, hV, hfree⟩ :=
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-      S.zariskiRingedSite 𝓕).1 h
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕).1 h
   exact (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
     (smallEtaleRingedSite B S hS) ((associatedModule B S hS).obj 𝓕)).2
       ⟨ULift.{u + 1} I, fun i => (opensToSmallEtale B S hS).obj (V i.down),
@@ -132,9 +134,9 @@ public theorem isFiniteFree_pullback_of_isFiniteFree_over (𝓕 : S.Modules)
     (h : SheafOfModules.IsFiniteFree ((structureSheaf B S hS).over U)
       (((associatedModule B S hS).obj 𝓕).over U)) :
     SheafOfModules.IsFiniteFree (objScheme B S hS U).ringCatSheaf
-      ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) :=
   (isFiniteFree_iff_associatedModule B (objScheme B S hS U) (contains_objScheme B S hS U)
-    ⟨(Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕,
+    ⟨(AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕,
       Stacks.Modules.isQuasicoherent_pullback _ 𝓕 h𝓕⟩).2
     (Stacks.SheafOfModules.isFiniteFree_of_iso
       (associatedModuleObjRestrictObjIso B S hS U 𝓕).symm
@@ -154,10 +156,10 @@ public theorem isFiniteLocallyFreeOnSite_of_associatedModule (𝓕 : S.Modules)
   obtain ⟨I, X, hX, hfree⟩ :=
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
       (smallEtaleRingedSite B S hS) ((associatedModule B S hS).obj 𝓕)).1 h
-  let 𝒰 : S.Cover.{u + 1} Scheme.fpqcPrecoverage :=
+  let 𝒰 : S.Cover.{u + 1} AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     ⟨coveringHypercover B S hS X, presieve₀_mem_fpqcPrecoverage_coveringHypercover B S hS X hX⟩
   have key : ∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.pullback (𝒰.f i)).obj 𝓕) := fun i =>
+      ((AlgebraicGeometry.Scheme.Modules.pullback (𝒰.f i)).obj 𝓕) := fun i =>
     AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_isFiniteFree _
       (isFiniteFree_pullback_of_isFiniteFree_over B S hS (X i) 𝓕
         ((SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2 (hfree i)))
@@ -167,3 +169,4 @@ public theorem isFiniteLocallyFreeOnSite_of_associatedModule (𝓕 : S.Modules)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

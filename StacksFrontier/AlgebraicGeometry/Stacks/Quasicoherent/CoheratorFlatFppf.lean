@@ -55,19 +55,21 @@ detects quasi-coherence
 * [Stacks Project, Tag 0789](https://stacks.math.columbia.edu/tag/0789)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.isRightAdjoint_subsiteModulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.isContinuous_inclusion' FlatFppf.isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 namespace FlatFppf
@@ -104,8 +106,8 @@ theorem bijective_app_of_isIso_modulePullback_map {F G : fppfModules B S hS 𝒳
 cartesian along the arrows between flat objects over affine schemes, being the restriction of a
 module cartesian along all arrows between objects over affine schemes. -/
 theorem isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite (G : fppfModules B S hS 𝒳)
-    (hG : G.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS 𝒳).obj G).IsQuasicoherentOnSite := by
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS 𝒳).obj G)) := by
   refine isQuasicoherentOnSite_of_isIso_restrictionBaseChange_affine B S hS 𝒳 _ ?_
   intro y y' f hy hy'
   have h0 : IsIso (Stacks.PresheafOfModules.restrictionBaseChange
@@ -135,7 +137,7 @@ attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
 inverse to the unit, which is invertible (**Stacks 0789** (2)); the flat objects detect
 isomorphisms of quasi-coherent modules. -/
 theorem isIso_moduleLowerShriekAdjunction_counit_app_of_isQuasicoherentOnSite
-    (G : fppfModules B S hS 𝒳) (hG : G.IsQuasicoherentOnSite) :
+    (G : fppfModules B S hS 𝒳) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((FlatFppf.moduleLowerShriekAdjunction B S hS 𝒳).counit.app G) := by
   have := FlatFppf.isIso_moduleLowerShriekAdjunction_unit B S hS 𝒳
   let adjL := FlatFppf.moduleLowerShriekAdjunction B S hS 𝒳
@@ -158,7 +160,7 @@ def fullyFaithfulQuasicoherentInclusionCompModulePullback :
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         .fppf)).ι ⋙ FlatFppf.modulePullback B S hS 𝒳).FullyFaithful :=
   haveI := FlatFppf.isIso_moduleLowerShriekAdjunction_unit B S hS 𝒳
-  Adjunction.fullyFaithfulCompOfLeftAdjoint
+  CategoryTheory.Adjunction.fullyFaithfulCompOfLeftAdjoint
     (i := (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         .fppf)).ι) (FlatFppf.modulePullback B S hS 𝒳)
@@ -197,10 +199,10 @@ coherator, at every `𝒪_𝒳`-module `𝓕` whose restriction to the flat-fppf
 The restriction `ℋ` is then `g^{-1}` of the quasi-coherent module `g_! ℋ` (**Stacks 07B0** (2)),
 and `g_! g^{-1} 𝓕 ⟶ 𝓕` is the coherator of `𝓕` after restriction. -/
 theorem isIso_modulePullback_map_counit_app_of_isQuasicoherentOnSite (F : fppfModules B S hS 𝒳)
-    (hF : ((FlatFppf.modulePullback B S hS 𝒳).obj F).IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((FlatFppf.modulePullback B S hS 𝒳).obj F))) :
     IsIso ((FlatFppf.modulePullback B S hS 𝒳).map (adj.counit.app F)) :=
   have := FlatFppf.isIso_moduleLowerShriekAdjunction_unit B S hS 𝒳
-  adj.isIso_map_counit_app_of_leftAdjoint (FlatFppf.modulePullback B S hS 𝒳)
+  (CategoryTheory.Adjunction.isIso_map_counit_app_of_leftAdjoint adj) (FlatFppf.modulePullback B S hS 𝒳)
     (FlatFppf.moduleLowerShriekAdjunction B S hS 𝒳)
     (fun G => isIso_moduleLowerShriekAdjunction_counit_app_of_isQuasicoherentOnSite B S hS 𝒳
       G.obj G.property) F
@@ -228,8 +230,8 @@ modules with quasi-coherent restriction to it.** The adjunction maps of source a
 isomorphisms there (**Stacks 07B1**), so by naturality so does `i (Q k)`; and
 `QCoh(𝒪_𝒳) → Mod(𝒪_{𝒳_{flat,fppf}})` is fully faithful. -/
 theorem isIso_map_of_isIso_modulePullback_map {A A' : fppfModules B S hS 𝒳} (k : A ⟶ A')
-    (hA : ((FlatFppf.modulePullback B S hS 𝒳).obj A).IsQuasicoherentOnSite)
-    (hA' : ((FlatFppf.modulePullback B S hS 𝒳).obj A').IsQuasicoherentOnSite)
+    (hA : (SheafOfModules.IsQuasicoherentOnSite ((FlatFppf.modulePullback B S hS 𝒳).obj A)))
+    (hA' : (SheafOfModules.IsQuasicoherentOnSite ((FlatFppf.modulePullback B S hS 𝒳).obj A')))
     (hk : IsIso ((FlatFppf.modulePullback B S hS 𝒳).map k)) : IsIso (Q.map k) := by
   let r := FlatFppf.modulePullback B S hS 𝒳
   have := isIso_modulePullback_map_counit_app_of_isQuasicoherentOnSite B S hS 𝒳 adj A hA
@@ -269,9 +271,9 @@ lies over a flat morphism of schemes is an isomorphism. Every object of `LQCoh^f
 a module (**Stacks 0779**, the step R2 of its proof). -/
 def IsCartesianAlongFlatAffine (M : fppfModules B S hS 𝒳) : Prop :=
   ∀ ⦃z x : 𝒳.val.val.obj⦄ (φ : z ⟶ x),
-    Flat (B.inclusion.map (𝒳.val.val.p.map φ).left) →
-    IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z) →
-    IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x) →
+    AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map φ).left) →
+    AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z) →
+    AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x) →
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
         (etaleTopology_le_topology B)).obj) M.val φ.op)
@@ -281,7 +283,7 @@ objects is quasi-coherent (the step GT of the proof of **Stacks 0779**, with the
 quasi-coherence on the flat-fppf site by cartesian-ness between affine objects). -/
 theorem FlatFppf.isQuasicoherentOnSite_modulePullback_of_isCartesianAlongFlatAffine
     (M : fppfModules B S hS 𝒳) (hM : IsCartesianAlongFlatAffine B S hS 𝒳 M) :
-    ((FlatFppf.modulePullback B S hS 𝒳).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((FlatFppf.modulePullback B S hS 𝒳).obj M)) :=
   FlatFppf.isQuasicoherentOnSite_of_isIso_restrictionBaseChange_affine B S hS 𝒳 _
     fun _ _ f hy hy' => FlatFppf.isIso_restrictionBaseChange_modulePullback B S hS M hM f hy hy'
 
@@ -334,7 +336,7 @@ coherator kills it exactly when it is parasitic. -/
 theorem isZero_obj_iff_isParasitic_of_isCartesianAlongFlatAffine (F : fppfModules B S hS 𝒳)
     (hF : IsCartesianAlongFlatAffine B S hS 𝒳 F) :
     IsZero (Q.obj F) ↔ IsParasitic B S hS 𝒳 .fppf F.val :=
-  (Adjunction.isZero_obj_iff_isZero_map_obj_of_isIso adj (FlatFppf.modulePullback B S hS 𝒳) F
+  (CategoryTheory.Adjunction.isZero_obj_iff_isZero_map_obj_of_isIso adj (FlatFppf.modulePullback B S hS 𝒳) F
     (isIso_modulePullback_map_counit_app_of_isCartesianAlongFlatAffine B S hS 𝒳 adj F hF)).trans
     (FlatFppf.isParasitic_iff_isZero_modulePullback B S hS 𝒳 F).symm
 
@@ -369,7 +371,7 @@ theorem preservesColimitsOfShape_ι_comp_of_isCartesianAlongFlatAffine
   have : PreservesColimitsOfShape J
       (show fppfModules B S hS 𝒳 ⥤ _ from FlatFppf.modulePullback B S hS 𝒳) :=
     (FlatFppf.preservesColimitsOfSize_modulePullback B S hS 𝒳).preservesColimitsOfShape
-  Adjunction.preservesColimitsOfShape_ι_comp_of_isIso adj (FlatFppf.modulePullback B S hS 𝒳) P
+  CategoryTheory.Adjunction.preservesColimitsOfShape_ι_comp_of_isIso adj (FlatFppf.modulePullback B S hS 𝒳) P
     (fun F hF => isIso_modulePullback_map_counit_app_of_isCartesianAlongFlatAffine B S hS 𝒳 adj F
       (hP F hF)) J
 
@@ -406,3 +408,4 @@ end LQCoh
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -27,15 +27,17 @@ bijective on the inverse limits of the sections over every chart: the hypothesis
   reduction of `h0882` to affine charts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe w m u
 
 namespace AlgebraicGeometry.Space.SmallEtale.C1573
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 include hF in
@@ -44,7 +46,7 @@ over a chart `U` which agree on every affine chart over `U` are equal. -/
 theorem eq_of_forall_isAffine {P : (SmallEtale B S hS F)ᵒᵖ ⥤ Type w}
     (hP : Presieve.IsSheaf (topology B S hS F) P) {U : SmallEtale B S hS F}
     {x y : P.obj (op U)}
-    (h : ∀ (V : SmallEtale B S hS F) (g : V ⟶ U), IsAffine (chartScheme V) →
+    (h : ∀ (V : SmallEtale B S hS F) (g : V ⟶ U), AlgebraicGeometry.IsAffine (chartScheme V) →
       P.map g.op x = P.map g.op y) : x = y := by
   refine (hP _ ((isCoverDense_affineEtaleInclusion B S hS F hF).is_cover U)).isSeparatedFor.ext
     fun W f hf => ?_
@@ -59,13 +61,13 @@ members of the family compatibly with their maps to `U`, is the family of restri
 section over `U`. -/
 theorem exists_eq_of_forall_isAffine {P : (SmallEtale B S hS F)ᵒᵖ ⥤ Type w}
     (hP : Presieve.IsSheaf (topology B S hS F) P) {U : SmallEtale B S hS F}
-    (x : ∀ (V : SmallEtale B S hS F) (_ : V ⟶ U), IsAffine (chartScheme V) → P.obj (op V))
+    (x : ∀ (V : SmallEtale B S hS F) (_ : V ⟶ U), AlgebraicGeometry.IsAffine (chartScheme V) → P.obj (op V))
     (hx : ∀ (V₁ V₂ : SmallEtale B S hS F) (g₁ : V₁ ⟶ U) (g₂ : V₂ ⟶ U)
-      (h₁ : IsAffine (chartScheme V₁)) (h₂ : IsAffine (chartScheme V₂))
-      (W : SmallEtale B S hS F) (_ : IsAffine (chartScheme W)) (a₁ : W ⟶ V₁) (a₂ : W ⟶ V₂),
+      (h₁ : AlgebraicGeometry.IsAffine (chartScheme V₁)) (h₂ : AlgebraicGeometry.IsAffine (chartScheme V₂))
+      (W : SmallEtale B S hS F) (_ : AlgebraicGeometry.IsAffine (chartScheme W)) (a₁ : W ⟶ V₁) (a₂ : W ⟶ V₂),
       a₁ ≫ g₁ = a₂ ≫ g₂ → P.map a₁.op (x V₁ g₁ h₁) = P.map a₂.op (x V₂ g₂ h₂)) :
     ∃ t : P.obj (op U), ∀ (V : SmallEtale B S hS F) (g : V ⟶ U)
-      (h : IsAffine (chartScheme V)), P.map g.op t = x V g h := by
+      (h : AlgebraicGeometry.IsAffine (chartScheme V)), P.map g.op t = x V g h := by
   have hcov := (isCoverDense_affineEtaleInclusion B S hS F hF).is_cover U
   let T := Sieve.coverByImage (AffineEtale.inclusion B S hS F) U
   let fam : Presieve.FamilyOfElements P T.arrows := fun W f hf =>
@@ -88,8 +90,9 @@ theorem exists_eq_of_forall_isAffine {P : (SmallEtale B S hS F)ᵒᵖ ⥤ Type w
 end AlgebraicGeometry.Space.SmallEtale.C1573
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 section Sections
@@ -131,7 +134,7 @@ private theorem isSheaf_forget_modules (M : Modules.{u, m} B S hS F hF) :
 equal. -/
 private theorem eq_of_forall_isAffine_modules (M : Modules.{u, m} B S hS F hF)
     {U : (smallEtaleRingedSite B S hS F hF).C} {x y : M.val.obj (op U)}
-    (h : ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U), IsAffine (chartScheme V) →
+    (h : ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U), AlgebraicGeometry.IsAffine (chartScheme V) →
       M.val.map g.op x = M.val.map g.op y) : x = y :=
   SmallEtale.C1573.eq_of_forall_isAffine B S hS F hF (isSheaf_forget_modules B S hS F hF M) h
 
@@ -139,13 +142,13 @@ private theorem eq_of_forall_isAffine_modules (M : Modules.{u, m} B S hS F hF)
 `𝒪_F`-modules which is bijective on the inverse limits of the sections over every affine étale
 chart is bijective on the inverse limits of the sections over every étale chart. -/
 theorem bijective_adicSectionsMapAt_of_bijective_affineCharts
-    (h : ∀ V : (smallEtaleRingedSite B S hS F hF).C, IsAffine (chartScheme V) →
+    (h : ∀ V : (smallEtaleRingedSite B S hS F hF).C, AlgebraicGeometry.IsAffine (chartScheme V) →
       Function.Bijective (adicSectionsMapAt B S hS F hF X Y trX trY β hβ (op V)))
     (U : ((smallEtaleRingedSite B S hS F hF).C)ᵒᵖ) :
     Function.Bijective (adicSectionsMapAt B S hS F hF X Y trX trY β hβ U) := by
   obtain ⟨U⟩ := U
   have hres : ∀ {t t' : adicSectionsAt B S hS F hF X trX (op U)},
-      (∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U), IsAffine (chartScheme V) →
+      (∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U), AlgebraicGeometry.IsAffine (chartScheme V) →
         adicSectionsRes B S hS F hF X trX g.op t = adicSectionsRes B S hS F hF X trX g.op t') →
       t = t' := by
     intro t t' htt
@@ -154,19 +157,19 @@ theorem bijective_adicSectionsMapAt_of_bijective_affineCharts
     exact congrArg (fun z : adicSectionsAt B S hS F hF X trX (op V) => z.val n) (htt V g hV)
   refine ⟨fun t t' htt => hres fun V g hV => (h V hV).1 ?_, fun s => ?_⟩
   · rw [adicSectionsMapAt_adicSectionsRes, adicSectionsMapAt_adicSectionsRes, htt]
-  · let e : ∀ V : (smallEtaleRingedSite B S hS F hF).C, IsAffine (chartScheme V) →
+  · let e : ∀ V : (smallEtaleRingedSite B S hS F hF).C, AlgebraicGeometry.IsAffine (chartScheme V) →
         adicSectionsAt B S hS F hF X trX (op V) ≃ adicSectionsAt B S hS F hF Y trY (op V) :=
       fun V hV => Equiv.ofBijective _ (h V hV)
     let tV : ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (_ : V ⟶ U),
-        IsAffine (chartScheme V) → adicSectionsAt B S hS F hF X trX (op V) :=
+        AlgebraicGeometry.IsAffine (chartScheme V) → adicSectionsAt B S hS F hF X trX (op V) :=
       fun V g hV => (e V hV).symm (adicSectionsRes B S hS F hF Y trY g.op s)
     have htV : ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U)
-        (hV : IsAffine (chartScheme V)),
+        (hV : AlgebraicGeometry.IsAffine (chartScheme V)),
         adicSectionsMapAt B S hS F hF X Y trX trY β hβ (op V) (tV V g hV) =
           adicSectionsRes B S hS F hF Y trY g.op s := fun V g hV => (e V hV).apply_symm_apply _
     have hcompat : ∀ (V₁ V₂ : (smallEtaleRingedSite B S hS F hF).C) (g₁ : V₁ ⟶ U)
-        (g₂ : V₂ ⟶ U) (h₁ : IsAffine (chartScheme V₁)) (h₂ : IsAffine (chartScheme V₂))
-        (W : (smallEtaleRingedSite B S hS F hF).C) (_ : IsAffine (chartScheme W))
+        (g₂ : V₂ ⟶ U) (h₁ : AlgebraicGeometry.IsAffine (chartScheme V₁)) (h₂ : AlgebraicGeometry.IsAffine (chartScheme V₂))
+        (W : (smallEtaleRingedSite B S hS F hF).C) (_ : AlgebraicGeometry.IsAffine (chartScheme W))
         (a₁ : W ⟶ V₁) (a₂ : W ⟶ V₂), a₁ ≫ g₁ = a₂ ≫ g₂ →
           adicSectionsRes B S hS F hF X trX a₁.op (tV V₁ g₁ h₁) =
             adicSectionsRes B S hS F hF X trX a₂.op (tV V₂ g₂ h₂) := by
@@ -176,7 +179,7 @@ theorem bijective_adicSectionsMapAt_of_bijective_affineCharts
         htV V₂ g₂ h₂, adicSectionsRes_comp, adicSectionsRes_comp, ← op_comp, ← op_comp, ha]
     have hglue : ∀ n : ℕ, ∃ x : (X n).val.obj (op U),
         ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U)
-          (hV : IsAffine (chartScheme V)), (X n).val.map g.op x = (tV V g hV).val n := fun n =>
+          (hV : AlgebraicGeometry.IsAffine (chartScheme V)), (X n).val.map g.op x = (tV V g hV).val n := fun n =>
       SmallEtale.C1573.exists_eq_of_forall_isAffine B S hS F hF
         (isSheaf_forget_modules B S hS F hF (X n)) (fun V g hV => (tV V g hV).val n)
         fun V₁ V₂ g₁ g₂ h₁ h₂ W hW a₁ a₂ ha =>
@@ -199,3 +202,4 @@ end Sections
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

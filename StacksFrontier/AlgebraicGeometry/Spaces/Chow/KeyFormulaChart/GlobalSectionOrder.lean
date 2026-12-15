@@ -56,21 +56,23 @@ the image of a nonzerodivisor is `Ring.ord` of that nonzerodivisor
 * [Stacks Project, Tag 0EQF](https://stacks.math.columbia.edu/tag/0EQF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} (hdec : IsDecentSpace B S hS X.obj) (Z : PrimeDivisor B S hS X.obj)
     (hInt : IsIntegralSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **The order of vanishing of a nonzero global section along a prime divisor is the order of
@@ -95,7 +97,7 @@ theorem PrimeDivisor.orderOfVanishingSection_toMeromorphicSection_eq_ord
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule (B := B) X L)
     (s : L.sections) (hs : s ≠ 0)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -147,3 +149,4 @@ theorem PrimeDivisor.orderOfVanishingSection_toMeromorphicSection_eq_ord
 end AlgebraicGeometry.Space
 
 end
+end Stacks

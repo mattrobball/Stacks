@@ -54,9 +54,10 @@ parameter.
 * [Stacks Project, Tag 03YV](https://stacks.math.columbia.edu/tag/03YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u
 
@@ -82,9 +83,10 @@ theorem RingHom.formallyUnramified_of_comp_of_faithfullyFlat_of_etale
   exact (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R A B).toEquiv.subsingleton
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale morphism of schemes is G-unramified. -/
-theorem GUnramified.of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] : GUnramified f :=
+theorem GUnramified.of_etale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] : GUnramified f :=
   (gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified f).mpr
     ⟨inferInstance, inferInstance⟩
 
@@ -92,66 +94,67 @@ theorem GUnramified.of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] : GUnram
 local on the source for the étale topology. -/
 @[stacks 03YV "unramified"]
 instance unramified_isLocalAtSource :
-    MorphismProperty.IsLocalAtSource (@Unramified.{u}) Scheme.etalePrecoverage := by
-  have hrh : HasRingHomProperty (@Unramified.{u})
+    MorphismProperty.IsLocalAtSource (@Unramified.{u}) AlgebraicGeometry.Scheme.etalePrecoverage := by
+  have hrh : AlgebraicGeometry.HasRingHomProperty (@Unramified.{u})
       (fun {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) ↦
         f.FormallyUnramified ∧ f.FiniteType) := hasRingHomProperty_unramified
-  have : IsZariskiLocalAtSource (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  have : IsZariskiLocalAtTarget (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
-  have : MorphismProperty.RespectsLeft (@Unramified.{u}) (@Etale.{u}) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
+  have : MorphismProperty.RespectsLeft (@Unramified.{u}) (@AlgebraicGeometry.Etale.{u}) :=
     ⟨fun g hg f hf ↦ by
-      have : Etale g := hg
+      have : AlgebraicGeometry.Etale g := hg
       exact MorphismProperty.comp_mem _ g f (unramified_of_etale g) hf⟩
   refine isLocalAtSource_etale_of_affine_descent _ ?_
   intro X' X Y _ _ _ g f hsurj hetale hcomp
-  have : Surjective g := hsurj
-  have : Etale g := hetale
-  have hQcomp := HasRingHomProperty.appTop (P := @Unramified.{u}) (g ≫ f) hcomp
+  have : AlgebraicGeometry.Surjective g := hsurj
+  have : AlgebraicGeometry.Etale g := hetale
+  have hQcomp := AlgebraicGeometry.HasRingHomProperty.appTop (P := @Unramified.{u}) (g ≫ f) hcomp
   have hff : g.appTop.hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨inferInstance, inferInstance⟩
-  have hge : g.appTop.hom.Etale := HasRingHomProperty.appTop (P := @Etale) g inferInstance
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Unramified.{u})]
+    (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨inferInstance, inferInstance⟩
+  have hge : g.appTop.hom.Etale := AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) g inferInstance
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @Unramified.{u})]
   refine ⟨RingHom.formallyUnramified_of_comp_of_faithfullyFlat_of_etale
     f.appTop.hom g.appTop.hom ?_ hff hge,
     RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation ?_ hff
       hge.finitePresentation⟩
-  · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.1
-  · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.2
+  · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.1
+  · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.2
 
 /-- **Stacks Project, Tag 03YV, G-unramified case.** G-unramifiedness of morphisms of schemes
 is local on the source for the étale topology. -/
 @[stacks 03YV "g_unramified", sga "4 IV 8.5.5" "special case"]
 instance gUnramified_isLocalAtSource_etale :
-    MorphismProperty.IsLocalAtSource (@GUnramified.{u}) Scheme.etalePrecoverage := by
-  have hrh : HasRingHomProperty (@GUnramified.{u})
+    MorphismProperty.IsLocalAtSource (@GUnramified.{u}) AlgebraicGeometry.Scheme.etalePrecoverage := by
+  have hrh : AlgebraicGeometry.HasRingHomProperty (@GUnramified.{u})
       (fun {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) ↦
         f.FormallyUnramified ∧ f.FinitePresentation) := hasRingHomProperty_gUnramified
-  have : IsZariskiLocalAtSource (@GUnramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  have : IsZariskiLocalAtTarget (@GUnramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @GUnramified.{u})
-  have : MorphismProperty.RespectsLeft (@GUnramified.{u}) (@Etale.{u}) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@GUnramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@GUnramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @GUnramified.{u})
+  have : MorphismProperty.RespectsLeft (@GUnramified.{u}) (@AlgebraicGeometry.Etale.{u}) :=
     ⟨fun g hg f hf ↦ by
-      have : Etale g := hg
+      have : AlgebraicGeometry.Etale g := hg
       exact MorphismProperty.comp_mem _ g f (GUnramified.of_etale g) hf⟩
   refine isLocalAtSource_etale_of_affine_descent _ ?_
   intro X' X Y _ _ _ g f hsurj hetale hcomp
-  have : Surjective g := hsurj
-  have : Etale g := hetale
-  have hQcomp := HasRingHomProperty.appTop (P := @GUnramified.{u}) (g ≫ f) hcomp
+  have : AlgebraicGeometry.Surjective g := hsurj
+  have : AlgebraicGeometry.Etale g := hetale
+  have hQcomp := AlgebraicGeometry.HasRingHomProperty.appTop (P := @GUnramified.{u}) (g ≫ f) hcomp
   have hff : g.appTop.hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨inferInstance, inferInstance⟩
-  have hge : g.appTop.hom.Etale := HasRingHomProperty.appTop (P := @Etale) g inferInstance
-  rw [HasRingHomProperty.iff_of_isAffine (P := @GUnramified.{u})]
+    (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨inferInstance, inferInstance⟩
+  have hge : g.appTop.hom.Etale := AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) g inferInstance
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @GUnramified.{u})]
   refine ⟨RingHom.formallyUnramified_of_comp_of_faithfullyFlat_of_etale
     f.appTop.hom g.appTop.hom ?_ hff hge,
     RingHom.finitePresentation_of_comp_of_faithfullyFlat f.appTop.hom g.appTop.hom ?_ hff
       hge.finitePresentation⟩
-  · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.1
-  · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.2
+  · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.1
+  · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hQcomp.2
 
 end AlgebraicGeometry
 
 end
+end Stacks

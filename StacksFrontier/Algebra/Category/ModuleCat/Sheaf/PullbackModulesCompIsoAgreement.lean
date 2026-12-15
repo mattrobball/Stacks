@@ -89,15 +89,15 @@ step 1 of the 03EL chain.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.SheafOfModules
 
 universe w w' w'' v u v' u' v'' u''
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -126,20 +126,20 @@ private theorem pushforwardModulesCompIso_symm_trans_whiskerIso_app
             ((AlgebraicGeometry.RingedToposHom.pushforwardModules φ).obj M) =
       (ψ.comp φ).toModulesPushforwardIso.hom.app M ≫
         (AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso φ ψ).hom.app M := by
-  have hfour : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+  have hfour : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((pushforwardModulesCompIso φ.toModulesHom ψ.toModulesHom (ψ.comp φ).toModulesHom
           (compPushforwardToposIso φ ψ)
           (compPushforwardToposIso_fSharpSet φ ψ)).inv.app M) =
       (compPushforwardToposIso φ ψ).inv.app
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :=
     moduleSheafFunctor_map_pushforwardModulesCompInv φ.toModulesHom ψ.toModulesHom
       (ψ.comp φ).toModulesHom M (compPushforwardToposIso φ ψ)
       (compPushforwardToposIso_fSharpSet φ ψ)
-  have hwhisker : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+  have hwhisker : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((pushforwardModules ψ.toModulesHom).map (φ.toModulesPushforwardIso.hom.app M)) =
       CategoryStruct.id (ψ.toModulesHom.toToposHom.pushforward.obj
         (φ.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
     (moduleSheafFunctor_map_pushforwardModules_map ψ.toModulesHom
         (φ.toModulesPushforwardIso.hom.app M)).trans
       ((congrArg ψ.toModulesHom.toToposHom.pushforward.map
@@ -147,15 +147,15 @@ private theorem pushforwardModulesCompIso_symm_trans_whiskerIso_app
         φ M)).trans
         (CategoryTheory.Functor.map_id ψ.toModulesHom.toToposHom.pushforward
           (φ.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))))
-  have htwo : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))))
+  have htwo : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso φ ψ).hom.app M) =
-    CategoryStruct.id (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
+    CategoryStruct.id (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
       ((AlgebraicGeometry.RingedToposHom.pushforwardModules (ψ.comp φ)).obj M)) := rfl
   refine hom_ext_moduleSheafFunctor ?_
   simp only [CategoryTheory.Functor.map_comp, hfour, hwhisker, htwo,
     AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_toModulesPushforwardIso_hom_app_eq_id]
-  exact Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  exact CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
@@ -195,8 +195,8 @@ private theorem comp_ofNatIsoRight_toModulesPushforwardIso :
             (pushforwardModules ψ.toModulesHom) ≪≫
           Functor.isoWhiskerLeft (AlgebraicGeometry.RingedToposHom.pushforwardModules φ)
             ψ.toModulesPushforwardIso) := by
-  rw [Adjunction.comp_ofNatIsoRight_left, Adjunction.comp_ofNatIsoRight_right,
-    Adjunction.ofNatIsoRight_trans]
+  rw [CategoryTheory.Adjunction.comp_ofNatIsoRight_left, CategoryTheory.Adjunction.comp_ofNatIsoRight_right,
+    CategoryTheory.Adjunction.ofNatIsoRight_trans]
 
 omit [HasWeakSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat]
   [HasWeakSheafify Z.J AddCommGrpCat] [Z.J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -215,7 +215,7 @@ private theorem ofNatIsoRight_pushforwardModulesCompIso_eq :
             (pushforwardModules ψ.toModulesHom) ≪≫
           Functor.isoWhiskerLeft (AlgebraicGeometry.RingedToposHom.pushforwardModules φ)
             ψ.toModulesPushforwardIso) := by
-  rw [Adjunction.ofNatIsoRight_trans, Adjunction.ofNatIsoRight_trans,
+  rw [CategoryTheory.Adjunction.ofNatIsoRight_trans, CategoryTheory.Adjunction.ofNatIsoRight_trans,
     pushforwardModulesCompIso_symm_trans_whiskerIso]
 
 omit [HasWeakSheafify Z.J AddCommGrpCat] [Z.J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -251,7 +251,7 @@ theorem pullbackModulesCompAdjIso_eq :
             φ.toModulesPushforwardIso)) := rfl
   rw [hfour, htwo, ofNatIsoRight_pushforwardModulesCompIso_eq,
     comp_ofNatIsoRight_toModulesPushforwardIso,
-    Adjunction.leftAdjointUniq_ofNatIsoRight_congr]
+    CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_congr]
 
 omit [HasWeakSheafify Z.J AddCommGrpCat] [Z.J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- **The two compositors of Stacks 03D8 agree**, read on the transformation

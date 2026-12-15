@@ -111,23 +111,25 @@ fails on the universe constraint.  Both attributes are `local`.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Projective space over the base scheme, as an object of the site -/
 
@@ -255,7 +257,7 @@ input.  This lemma takes the chartwise vanishing as its argument `h02O1`, which 
 itself restated over the étale charts of `Y`; the arguments `hY` and `hF` are those of the source
 and are not used by the reduction. -/
 theorem exists_isZero_rightDerived_modulePushforward_tensor_twist
-    (hZ : B.Contains (⊤_ Scheme.{u})) (n : ℕ)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (n : ℕ)
     (hP : B.Contains (projectiveSpaceOver n S)) {X Y : AlgebraicSpaces B S hS}
     (D : ProjectiveSpaceImmersion B S hS n hP X Y)
     (hY : IsNoetherian B S hS hZ Y.obj) (F : Modules.{u, u} B S hS X.obj X.property)
@@ -277,3 +279,4 @@ theorem exists_isZero_rightDerived_modulePushforward_tensor_twist
 end AlgebraicGeometry.Space
 
 end
+end Stacks

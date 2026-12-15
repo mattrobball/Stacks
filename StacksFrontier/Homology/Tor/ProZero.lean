@@ -47,6 +47,7 @@ induced by the canonical surjection `A/I^n ↠ A/I^{n-c}` is zero.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
@@ -213,3 +214,4 @@ theorem tor_pro_zero
   induction q generalizing M with
   | zero => exact tor_pro_zero_one I M
   | succ q ih => exact tor_pro_zero_succ I q ih M
+end Stacks

@@ -45,6 +45,7 @@ K-injective complex stays K-injective because `u^*` has the exact left adjoint `
 * [Stacks Project, Tag 03DJ](https://stacks.math.columbia.edu/tag/03DJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -55,15 +56,16 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U X : AlgebraicSpaces B S hS} (f : U ⟶ X) (hf : IsEtale B S hS f.hom)
 
 /-! ### The functor between the models -/
@@ -340,10 +342,10 @@ theorem etaleModelSliceSiteEquiv_inverse_isContinuous (W : SmallEtaleModel B S h
       (smallEtaleModelTopology B S hS X.obj) (SmallEtale.topology B S hS X.obj) :=
     inferInstanceAs ((smallEtaleModelEquivalence B S hS X.obj).functor.IsContinuous _ _)
   let V := (smallEtaleModelEquivalence B S hS U.obj).functor.obj W
-  have hA := Over.postEquivInverseIsContinuous (J := smallEtaleModelTopology B S hS U.obj)
+  have hA := CategoryTheory.Over.postEquivInverseIsContinuous (J := smallEtaleModelTopology B S hS U.obj)
     (K := SmallEtale.topology B S hS U.obj) (smallEtaleModelEquivalence B S hS U.obj) W
   have hB := SmallEtale.isContinuous_postcompOverInverse B S hS f hf V
-  have hC := Over.postEquivInverseIsContinuous (J := SmallEtale.topology B S hS X.obj)
+  have hC := CategoryTheory.Over.postEquivInverseIsContinuous (J := SmallEtale.topology B S hS X.obj)
     (K := smallEtaleModelTopology B S hS X.obj) (smallEtaleModelEquivalence B S hS X.obj).symm
     ((smallEtalePostcomp B S hS f hf).obj V)
   exact @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _
@@ -492,3 +494,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

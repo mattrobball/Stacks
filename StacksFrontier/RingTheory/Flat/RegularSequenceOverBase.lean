@@ -49,7 +49,8 @@ the ideal `(f₁, …, f_i)` itself.
 * [Stacks Project, Tag 0470](https://stacks.math.columbia.edu/tag/0470)
 -/
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 open scoped Pointwise
 
 /-! ### 046Z: one element -/
@@ -78,7 +79,7 @@ public theorem Module.Flat.isSMulRegular_and_flat_quotient_smul_of_isSMulRegular
     {R S M : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [Module.FinitePresentation S M] [Module.Flat R M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) {f : S}
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) {f : S}
     (hf :
       IsSMulRegular (M ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S M))) f) :
     IsSMulRegular M f ∧ Module.Flat R (M ⧸ (Ideal.span {f} • (⊤ : Submodule S M))) := by
@@ -174,7 +175,7 @@ public theorem Module.Flat.isRegular_and_flat_quotient_ofList_smul_of_isRegular_
     {R S M : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [Module.FinitePresentation S M] [Module.Flat R M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (fs : List S)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (fs : List S)
     (hfs :
       RingTheory.Sequence.IsRegular
         (M ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S M))) fs) :
@@ -216,7 +217,7 @@ conjoined."]
 public theorem Module.Flat.isRegular_and_flat_quotient_ofList_of_isRegular_map_maximalIdeal
     {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [Module.Flat R S]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (fs : List S)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (fs : List S)
     (hfs :
       RingTheory.Sequence.IsRegular (S ⧸ (maximalIdeal R).map (algebraMap R S))
         (fs.map (Ideal.Quotient.mk ((maximalIdeal R).map (algebraMap R S))))) :
@@ -236,3 +237,4 @@ public theorem Module.Flat.isRegular_and_flat_quotient_ofList_of_isRegular_map_m
   have h := hflat i
   rw [Ideal.smul_eq_mul, Ideal.mul_top] at h
   exact h
+end Stacks

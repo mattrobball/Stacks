@@ -19,21 +19,22 @@ These are the class-level forms of `AlgebraicGeometry.Stack.GroupoidLift.exists_
 and `AlgebraicGeometry.Stack.GroupoidLift.exists_lift_of_cover`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Limits
-open AlgebraicGeometry AlgebraicGeometry.Stack AlgebraicGeometry.Stack.GroupoidLift
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Limits
+open _root_.AlgebraicGeometry AlgebraicGeometry.Stack AlgebraicGeometry.Stack.GroupoidLift
 
 namespace Deformation.Artin
 
 universe w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
 
 /-- A morphism of lifts over the identity gives equal classes. -/
-theorem underFiberClass_eq_of_hom {U V : BigFppfOver B S hS} {x : 𝒳.val.obj}
+theorem underFiberClass_eq_of_hom {U V : AlgebraicGeometry.BigFppfOver B S hS} {x : 𝒳.val.obj}
     (hx : 𝒳.val.p.obj x = U) (aa : U ⟶ V)
     (s t : (Under.post 𝒳.val.p).Fiber (Under.mk (eqToHom hx ≫ aa))) (θ : s.val.right ⟶ t.val.right)
     (hθ : 𝒳.val.p.IsHomLift (𝟙 V) θ) (hw : s.val.hom ≫ θ = t.val.hom) :
@@ -55,13 +56,13 @@ arrows of the charts of `𝒳` with isomorphic chart objects are locally of fini
 (`harr`; this holds when `𝒳 ⟶ S` or the inertia of `𝒳` is locally of finite presentation). -/
 theorem injective_underFiberClassPullback_of_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (harr : ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳)
-    {T c c' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
-    (i : T ⟶ T') (hi : IsDeformationSituation ((BigFppfOver.toScheme B S hS).map i).appTop.hom)
+    {T c c' : AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c')]
+    (i : T ⟶ T') (hi : IsDeformationSituation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i).appTop.hom)
     (j : c ⟶ T) (l : c ⟶ c') (k : c' ⟶ T') (hpb : IsPullback j l i k)
-    (hkf : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hks : Surjective ((BigFppfOver.toScheme B S hS).map k))
-    (hkp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
+    (hkf : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
+    (hks : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
+    (hkp : LocallyOfFinitePresentation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
     {x y : 𝒳.val.obj} (hx : 𝒳.val.p.obj x = T) (hy : 𝒳.val.p.obj y = c) (α : y ⟶ x)
     (hα : 𝒳.val.p.IsHomLift j α) :
     Function.Injective (underFiberClassPullback 𝒳.val.p 𝒳.isFiberedInGroupoids k hpb.w α hα
@@ -88,12 +89,12 @@ theorem injective_underFiberClassPullback_of_cover (h𝒳 : IsAlgebraicStack.{u,
   exact underFiberClass_eq_of_hom hx i u₁ u₂ θ hθ hφθ
 
 /-- The pullback of classes of lifts only depends on the base square and the arrow. -/
-theorem underFiberClassPullback_congr_arrow {U U' V V' : BigFppfOver B S hS} {aa : U ⟶ U'}
+theorem underFiberClassPullback_congr_arrow {U U' V V' : AlgebraicGeometry.BigFppfOver B S hS} {aa : U ⟶ U'}
     {cc : V ⟶ V'} {bb bb' : V ⟶ U} {D D' : V' ⟶ U'} (hb : bb = bb') (hD : D = D')
     (hsq : bb ≫ aa = cc ≫ D) (hsq' : bb' ≫ aa = cc ≫ D') {x y : 𝒳.val.obj}
     {hx : 𝒳.val.p.obj x = U} {hy : 𝒳.val.p.obj y = V} {φ φ' : y ⟶ x} (hφeq : φ = φ')
     (hφ : 𝒳.val.p.IsHomLift bb φ) (hφ' : 𝒳.val.p.IsHomLift bb' φ')
-    (a : Quotient (isIsomorphicSetoid ((Under.post 𝒳.val.p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
+    (a : _root_.Quotient (isIsomorphicSetoid ((Under.post 𝒳.val.p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
     underFiberClassPullback 𝒳.val.p 𝒳.isFiberedInGroupoids D hsq φ hφ (hy := hy) a =
       underFiberClassPullback 𝒳.val.p 𝒳.isFiberedInGroupoids D' hsq' φ' hφ' (hy := hy) a := by
   subst hb hD hφeq
@@ -104,15 +105,15 @@ two pullbacks to the double overlap**, under the finiteness `harr` of the spaces
 charts. -/
 theorem underFiberClassPullback_eq_iff_of_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (harr : ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳)
-    {T c c' c'' c₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
-    (i : T ⟶ T') (hi : IsDeformationSituation ((BigFppfOver.toScheme B S hS).map i).appTop.hom)
+    {T c c' c'' c₂ : AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c')]
+    (i : T ⟶ T') (hi : IsDeformationSituation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i).appTop.hom)
     (j : c ⟶ T) (l : c ⟶ c') (k : c' ⟶ T') (hpb : IsPullback j l i k)
-    (hl : IsDeformationSituation ((BigFppfOver.toScheme B S hS).map l).appTop.hom)
-    (hkf : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hks : Surjective ((BigFppfOver.toScheme B S hS).map k))
-    (hkp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
+    (hl : IsDeformationSituation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map l).appTop.hom)
+    (hkf : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
+    (hks : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
+    (hkp : LocallyOfFinitePresentation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
     (k₁ k₂ : c'' ⟶ c') (hpb₂ : IsPullback k₁ k₂ k k) (j₂ : c₂ ⟶ T) (l₂ : c₂ ⟶ c'')
     (hpb₃ : IsPullback j₂ l₂ i (k₁ ≫ k)) (h₁ h₂ : c₂ ⟶ c) (hh₁ : h₁ ≫ l = l₂ ≫ k₁)
     (hh₂ : h₂ ≫ l = l₂ ≫ k₂) (hh₁j : h₁ ≫ j = j₂) (hh₂j : h₂ ≫ j = j₂)
@@ -120,7 +121,7 @@ theorem underFiberClassPullback_eq_iff_of_cover (h𝒳 : IsAlgebraicStack.{u, w}
     (hy₂ : 𝒳.val.p.obj y₂ = c₂) (α : y ⟶ x) (hα : 𝒳.val.p.IsHomLift j α)
     (γ₁ γ₂ : y₂ ⟶ y) (hγ₁ : 𝒳.val.p.IsHomLift h₁ γ₁) (hγ₂ : 𝒳.val.p.IsHomLift h₂ γ₂)
     (hγ : γ₁ ≫ α = γ₂ ≫ α)
-    (t : Quotient (isIsomorphicSetoid ((Under.post 𝒳.val.p).Fiber (Under.mk (eqToHom hy ≫ l))))) :
+    (t : _root_.Quotient (isIsomorphicSetoid ((Under.post 𝒳.val.p).Fiber (Under.mk (eqToHom hy ≫ l))))) :
     underFiberClassPullback 𝒳.val.p 𝒳.isFiberedInGroupoids k₁ hh₁ γ₁ hγ₁ (hy := hy₂) t =
         underFiberClassPullback 𝒳.val.p 𝒳.isFiberedInGroupoids k₂ hh₂ γ₂ hγ₂ (hy := hy₂) t ↔
       ∃ s, underFiberClassPullback 𝒳.val.p 𝒳.isFiberedInGroupoids k hpb.w α hα
@@ -201,22 +202,22 @@ presentation, `Spec A₁ = Spec A ×_{Spec A[M]} Spec A₁[M₁]`, `Spec A₂[M�
 with reduction `Spec A₂ = Spec A ×_{Spec A[M]} Spec A₂[M₂]`, and `x₂ ⇉ x₁ ⟶ x` commutes. This is
 the sheaf condition of Stacks 0DNS for the covering `A[M] → A₁[M₁]`. -/
 theorem liftClassRowExact_of_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (squareZeroOver A B S hS toS M))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (squareZeroOver A₁ B S hS toS₁ M₁))]
-    (hi : IsDeformationSituation ((BigFppfOver.toScheme B S hS).map
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (squareZeroOver A B S hS toS M))]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (squareZeroOver A₁ B S hS toS₁ M₁))]
+    (hi : IsDeformationSituation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (squareZeroArrow A B S hS toS hA M)).appTop.hom)
-    (hl : IsDeformationSituation ((BigFppfOver.toScheme B S hS).map
+    (hl : IsDeformationSituation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (squareZeroArrow A₁ B S hS toS₁ hA₁ M₁)).appTop.hom)
     (hpb : IsPullback (algebraOverMapOfRingHom f₀₁ B S hS toS toS₁ hA hA₁ hf₀₁)
       (squareZeroArrow A₁ B S hS toS₁ hA₁ M₁) (squareZeroArrow A B S hS toS hA M)
       (tangentPullbackBase f₀₁ hf₀₁ ψ₀₁))
-    (hkf : Flat ((BigFppfOver.toScheme B S hS).map (tangentPullbackBase f₀₁ hf₀₁ ψ₀₁)))
-    (hks : Surjective ((BigFppfOver.toScheme B S hS).map (tangentPullbackBase f₀₁ hf₀₁ ψ₀₁)))
+    (hkf : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (tangentPullbackBase f₀₁ hf₀₁ ψ₀₁)))
+    (hks : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (tangentPullbackBase f₀₁ hf₀₁ ψ₀₁)))
     (hkp : LocallyOfFinitePresentation
-      ((BigFppfOver.toScheme B S hS).map (tangentPullbackBase f₀₁ hf₀₁ ψ₀₁)))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (tangentPullbackBase f₀₁ hf₀₁ ψ₀₁)))
     (hpb₂ : IsPullback (P := squareZeroOver A₂ B S hS toS₂ M₂)
       (X := squareZeroOver A₁ B S hS toS₁ M₁) (Y := squareZeroOver A₁ B S hS toS₁ M₁)
       (Z := squareZeroOver A B S hS toS M) (tangentPullbackBase a hfa ψa)
@@ -248,3 +249,4 @@ end Rows
 end Deformation.Artin
 
 end
+end Stacks

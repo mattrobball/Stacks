@@ -34,11 +34,12 @@ linearly adequate functor `L` on a domain of algebras with a base object.
 * [Stacks Project, Tag 06ZH](https://stacks.math.columbia.edu/tag/06ZH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t t' w v u
 
-open CategoryTheory Opposite TrivSqZeroExt
+open _root_.CategoryTheory Opposite TrivSqZeroExt
 open scoped TensorProduct
 
 namespace AdequateFunctor
@@ -64,17 +65,17 @@ noncomputable abbrev dualScalingOn :
     PresheafOfModules.{w} (pairRingDiagramOn Qr) ⥤ PresheafOfModules.{w} (pairRingDiagramOn Qr) :=
   PresheafOfModules.pushforward.{w} (dualNumberRingHomOn hQ)
 
-open Stacks.AlgebraicGeometry.RestrictionExact CategoryTheory.Limits in
+open Stacks.AlgebraicGeometry.RestrictionExact _root_.CategoryTheory.Limits in
 /-- The dual-number scaling `T^*` on a domain of pairs is additive. -/
 instance dualScalingOn_additive : (dualScalingOn.{w} hQ).Additive :=
   additive_presheafPushforward _
 
-open Stacks.AlgebraicGeometry.RestrictionExact CategoryTheory.Limits in
+open Stacks.AlgebraicGeometry.RestrictionExact _root_.CategoryTheory.Limits in
 /-- The dual-number scaling `T^*` on a domain of pairs is left exact. -/
 instance dualScalingOn_preservesFiniteLimits : PreservesFiniteLimits (dualScalingOn.{w} hQ) :=
   preservesFiniteLimits_presheafPushforward _
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- The dual-number scaling `T^*` on a domain of pairs is right exact. -/
 instance dualScalingOn_preservesFiniteColimits :
     PreservesFiniteColimits (dualScalingOn.{w} hQ) :=
@@ -543,7 +544,7 @@ section ExtVanishingOn
 variable {A : Type u} [CommRing A] {Pr : ObjectProperty (CommAlgCat.{max u v} A)}
   {Qr : ObjectProperty (AlgebraModulePair.{max u v} A)}
 
-open CategoryTheory.Abelian
+open _root_.CategoryTheory.Abelian
 
 /-- **`Ext^{n+1}(V, ψ_A^* G) = 0`** on a domain of pairs, for the rank-one free module `A` and
 every module-valued functor `G` on the allowed algebras. -/
@@ -600,7 +601,7 @@ variable {A : Type u} [CommRing A] {Pr : ObjectProperty (CommAlgCat.{max u v} A)
   {Qr : ObjectProperty (AlgebraModulePair.{max u v} A)}
   {N : Type (max u v)} [AddCommGroup N] [Module A N] (h : PairsDomainClosed N Pr Qr)
 
-open CategoryTheory.Abelian
+open _root_.CategoryTheory.Abelian
 
 /-- **Classes out of `V` see only the weight-one part of `ψ_N^* M̲`**, on a domain of pairs:
 for every `ξ ∈ Ext^n(V, ψ_N^* M̲)`, `ξ ∘ Π = ξ`. -/
@@ -648,7 +649,7 @@ section Assembly
 variable {A : Type u} [CommRing A] {Pr : ObjectProperty (CommAlgCat.{max u v} A)}
   {Qr : ObjectProperty (AlgebraModulePair.{max u v} A)}
 
-open CategoryTheory.Abelian
+open _root_.CategoryTheory.Abelian
 
 /-- Let `Pr` be a full subcategory of `A`-algebras with a base object, and `Qr` a full
 subcategory of pairs `(C, V)` such that, for every finitely presented `A`-module `N`, the
@@ -665,7 +666,7 @@ theorem subsingleton_zExt_isLinearlyAdequate_moduleExtensionOn
     [HasDerivedCategory.{t} (ModuleValuedFunctorOn.{max u v w} Pr.ι)]
     (L : ModuleValuedFunctorOn.{max u v w} Pr.ι) (hL : IsLinearlyAdequate.{max u v w, v} Pr.ι L)
     (M : ModuleCat.{max u v w} A) (i : ℤ) (hi : 0 < i) :
-    Subsingleton (Abelian.zExt L ((moduleExtensionFunctorOn.{max u v w, v} Pr.ι).obj M) i) := by
+    Subsingleton (CategoryTheory.Abelian.zExt L ((moduleExtensionFunctorOn.{max u v w, v} Pr.ι).obj M) i) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = ((n + 1 : ℕ) : ℤ) := ⟨(i - 1).toNat, by omega⟩
   let : HasExt.{t} (ModuleValuedFunctorOn.{max u v w} Pr.ι) := hasExt_of_hasDerivedCategory _
   let := HasExt.standard (PresheafOfModules.{max u v w} (pairRingDiagramOn Qr))
@@ -693,3 +694,4 @@ end Assembly
 end AdequateFunctor
 
 end
+end Stacks

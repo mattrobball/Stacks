@@ -161,7 +161,7 @@ theorem nonempty_structureSheafCohomology_extendScalars
   have : Flat (Spec.map (CommRingCat.ofHom φ)) := Flat.SpecMap_iff.mpr hφ
   have hqc : (SheafOfModules.unit V.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit V
-  obtain ⟨e⟩ := nonempty_cohomologyBaseChangeIso hsq (SheafOfModules.unit V.ringCatSheaf) n
+  obtain ⟨e⟩ := AlgebraicGeometry.nonempty_cohomologyBaseChangeIso hsq (SheafOfModules.unit V.ringCatSheaf) n
   have hsq' : φ.comp (gammaEquiv A).symm.toRingHom =
       (gammaEquiv B).symm.toRingHom.comp
         ((Spec.map (CommRingCat.ofHom φ)).appLE ⊤ ⊤
@@ -175,7 +175,7 @@ theorem nonempty_structureSheafCohomology_extendScalars
       (baseRestrictScalars f').mapIso
         (((_root_.SheafOfModules.evaluation.{u} W.ringCatSheaf
           (op (⊤ : W.Opens))).rightDerived n).mapIso
-            (Scheme.Modules.pullbackUnitIso p))) ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso p))) ≪≫
     (structureCohomologyRestrictIso f' n).symm⟩
 
 /-! ### Positive-degree cohomology is `𝔪`-power torsion -/
@@ -260,7 +260,7 @@ private theorem isZero_extendScalars_away_structureSheafCohomology
   have hpb0 : IsPullback (pullback.fst g sx) (pullback.snd g sx) g sx :=
     IsPullback.of_hasPullback g sx
   have haff : IsAffineHom (pullback.snd g sx) := MorphismProperty.of_isPullback hpb0 inferInstance
-  have : IsAffine (pullback g sx) := inferInstance
+  have : IsAffine (Limits.pullback g sx) := inferInstance
   have hpb : IsPullback (pullback.fst g sx) (pullback.snd g sx) f
       (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))) := by
     rw [← hg, ← hsx]
@@ -306,23 +306,23 @@ theorem nonempty_frobenius_structureSheafCohomology_iso
     change (p : Γ(Spec (.of A), ⊤)) = 0
     rw [← map_natCast (Scheme.ΓSpecIso (.of A)).inv.hom, hchar, map_zero]
   set F := absoluteFrobenius (Spec (.of A)) p hS
-  set Fv := absoluteFrobenius V p (isInCharacteristic_of_hom f p hS)
+  set Fv := absoluteFrobenius V p (AlgebraicGeometry.isInCharacteristic_of_hom f p hS)
   set X : Over (Spec (.of A)) := Over.mk f
   have : Etale X.hom := inferInstanceAs (Etale f)
-  have : IsIso (relativeFrobenius (Spec (.of A)) p hS X) :=
-    isIso_relativeFrobenius_of_etale _ p hS X
-  have hiso : IsIso (relativeFrobenius (Spec (.of A)) p hS X).left :=
+  have : IsIso (AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS X) :=
+    AlgebraicGeometry.isIso_relativeFrobenius_of_etale _ p hS X
+  have hiso : IsIso (AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS X).left :=
     (Over.forget _).map_isIso _
-  have hf : (relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.fst f F = Fv :=
-    relativeFrobenius_fst _ p hS X
-  have hs : (relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.snd f F = f :=
-    relativeFrobenius_snd _ p hS X
+  have hf : (AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.fst f F = Fv :=
+    AlgebraicGeometry.relativeFrobenius_fst _ p hS X
+  have hs : (AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.snd f F = f :=
+    AlgebraicGeometry.relativeFrobenius_snd _ p hS X
   have sq : IsPullback Fv f f F := by
-    refine IsPullback.of_iso_pullback ⟨?_⟩ (asIso (relativeFrobenius (Spec (.of A)) p hS X).left)
+    refine IsPullback.of_iso_pullback ⟨?_⟩ (asIso (AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS X).left)
       hf hs
-    calc Fv ≫ f = ((relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.fst f F) ≫ f :=
+    calc Fv ≫ f = ((AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.fst f F) ≫ f :=
           congrArg (· ≫ f) hf.symm
-      _ = ((relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.snd f F) ≫ F := by
+      _ = ((AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS X).left ≫ pullback.snd f F) ≫ F := by
           simp only [Category.assoc, pullback.condition]
       _ = f ≫ F := congrArg (· ≫ F) hs
   have he : F = Spec.map (CommRingCat.ofHom (frobeniusOfPrime p hp hchar)) := by

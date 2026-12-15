@@ -83,12 +83,14 @@ and `CochainComplex.homOfDegreeComponent` builds it by factoring through the com
 * [Stacks Project, Lemma 13.27.3 (Tag 06XS)](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+  _root_.CategoryTheory.Pretriangulated
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe w v u
 
@@ -257,13 +259,13 @@ theorem exists_splice_triangle (E L : CochainComplex A ℤ) (m : ℤ)
     (CategoryTheory.shiftFunctor (DerivedCategory A) (1 : ℤ)).map_surjective (-(e.inv ≫ g))
   obtain ⟨ψ, hψ⟩ := exists_hom_Q_map_eq (L⟦(-1 : ℤ)⟧) E m γ
   -- the connecting morphism of the cone triangle, with its codomain spelled out
-  obtain ⟨p₃, hp₃⟩ : ∃ p₃ : mappingCone ψ ⟶ (L⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧,
-      p₃ = (mappingCone.triangle ψ).mor₃ := ⟨_, rfl⟩
+  obtain ⟨p₃, hp₃⟩ : ∃ p₃ : _root_.CochainComplex.mappingCone ψ ⟶ (L⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧,
+      p₃ = (_root_.CochainComplex.mappingCone.triangle ψ).mor₃ := ⟨_, rfl⟩
   -- the image of the cone triangle, rotated once
-  have hdist : (DerivedCategory.Q.mapTriangle.obj (mappingCone.triangle ψ)).rotate ∈
+  have hdist : (DerivedCategory.Q.mapTriangle.obj (_root_.CochainComplex.mappingCone.triangle ψ)).rotate ∈
       distTriang (DerivedCategory A) :=
     rot_of_distTriang _ (DerivedCategory.mappingCone_triangle_distinguished ψ)
-  refine ⟨mappingCone ψ, mappingCone.inr ψ, p₃ ≫ eC.hom, ?_, ?_, ?_⟩
+  refine ⟨_root_.CochainComplex.mappingCone ψ, _root_.CochainComplex.mappingCone.inr ψ, p₃ ≫ eC.hom, ?_, ?_, ?_⟩
   · intro i hi
     refine mappingCone.isIso_inr_f ψ i ?_
     exact (L.isZero_of_isStrictlyLE (m - 1) i (by lia)).of_iso
@@ -279,13 +281,13 @@ theorem exists_splice_triangle (E L : CochainComplex A ℤ) (m : ℤ)
     exact IsIso.comp_isIso' h₂ h₃
   · refine isomorphic_distinguished _ hdist _ ?_
     refine Triangle.isoMk _ _ (Iso.refl (DerivedCategory.Q.obj E))
-      (Iso.refl (DerivedCategory.Q.obj (mappingCone ψ))) e ?_ ?_ ?_
-    · exact (comp_id (DerivedCategory.Q.map (mappingCone.inr ψ))).trans (id_comp _).symm
+      (Iso.refl (DerivedCategory.Q.obj (_root_.CochainComplex.mappingCone ψ))) e ?_ ?_ ?_
+    · exact (comp_id (DerivedCategory.Q.map (_root_.CochainComplex.mappingCone.inr ψ))).trans (id_comp _).symm
     · have hcancel : DerivedCategory.Q.map eC.hom ≫ DerivedCategory.Q.map eC.inv =
           𝟙 (DerivedCategory.Q.obj ((L⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧)) := by
         rw [← DerivedCategory.Q.map_comp, Iso.hom_inv_id, DerivedCategory.Q.map_id]
       have key : DerivedCategory.Q.map (p₃ ≫ eC.hom) ≫ e.hom =
-          DerivedCategory.Q.map (mappingCone.triangle ψ).mor₃ ≫
+          DerivedCategory.Q.map (_root_.CochainComplex.mappingCone.triangle ψ).mor₃ ≫
             (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (L⟦(-1 : ℤ)⟧) := by
         rw [DerivedCategory.Q.map_comp, he]
         simp only [assoc]
@@ -301,3 +303,4 @@ end Splice
 end CochainComplex
 
 end
+end Stacks

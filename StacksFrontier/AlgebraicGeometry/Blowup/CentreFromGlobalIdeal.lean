@@ -46,21 +46,23 @@ of the conclusion `V(t) = V(I)` of [Stacks, Tag 0810], stated as the equivalence
 * [Stacks Project, Tag 0811](https://stacks.math.columbia.edu/tag/0811)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The ideal sheaf attached to a finitely generated ideal of the global sections is of finite
 type.** On an affine open it is the image of the ideal under restriction, and the image of a
 finitely generated ideal is finitely generated. -/
-public theorem Scheme.IdealSheafData.isFiniteType_ofIdealTop {X : Scheme.{u}}
+public theorem Scheme.IdealSheafData.isFiniteType_ofIdealTop {X : AlgebraicGeometry.Scheme.{u}}
     {I : Ideal Γ(X, ⊤)} (hI : I.FG) :
-    (Scheme.IdealSheafData.ofIdealTop I).IsFiniteType := fun U ↦ by
-  rw [Scheme.IdealSheafData.ofIdealTop_ideal]
+    (IsFiniteType (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I)) := fun U ↦ by
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
   exact hI.map _
 
 /-- **An ideal whose vanishing locus is that of `t` has support missing the basic open of `t`.**
@@ -71,16 +73,16 @@ of `I` — which is the support of the ideal sheaf `I` defines — is contained 
 This is the clause "supported away from `U`" of a `U`-admissible blowup for the centre produced
 by [Stacks, Tag 0810], whose conclusion `V(t) = V(I)` is stated as the equivalence
 `t ∈ q ↔ I ≤ q` over primes. -/
-public theorem disjoint_basicOpen_coe_support_ofIdealTop {X : Scheme.{u}} (t : Γ(X, ⊤))
+public theorem disjoint_basicOpen_coe_support_ofIdealTop {X : AlgebraicGeometry.Scheme.{u}} (t : Γ(X, ⊤))
     (I : Ideal Γ(X, ⊤)) (h : ∀ q : Ideal Γ(X, ⊤), q.IsPrime → (t ∈ q ↔ I ≤ q)) :
     Disjoint ((X.basicOpen t : X.Opens) : Set X)
-      ((Scheme.IdealSheafData.ofIdealTop I).support : Set X) := by
+      ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).support : Set X) := by
   have ht : t ∈ I.radical := by
     rw [Ideal.radical_eq_sInf]
     exact Submodule.mem_sInf.mpr fun J hJ ↦ (h J hJ.2).mpr hJ.1
-  have hsub : ((Scheme.IdealSheafData.ofIdealTop I).support : Set X) ⊆
+  have hsub : ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).support : Set X) ⊆
       ((X.basicOpen t : X.Opens) : Set X)ᶜ := by
-    rw [Scheme.IdealSheafData.coe_support_ofIdealTop, ← X.zeroLocus_radical I,
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_ofIdealTop, ← X.zeroLocus_radical I,
       ← X.zeroLocus_singleton t]
     exact X.zeroLocus_mono (Set.singleton_subset_iff.mpr ht)
   exact Set.disjoint_left.mpr fun x hx hx' ↦ hsub hx' hx
@@ -88,3 +90,4 @@ public theorem disjoint_basicOpen_coe_support_ofIdealTop {X : Scheme.{u}} (t : �
 end AlgebraicGeometry
 
 end
+end Stacks

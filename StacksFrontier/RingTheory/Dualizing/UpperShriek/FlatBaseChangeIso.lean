@@ -33,9 +33,10 @@ everything is stated for an arbitrary presentation rather than one chosen by `Cl
 * [Stacks Project, Tag 0E29](https://stacks.math.columbia.edu/tag/0E29)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open StacksDraft.DerivedRingEquivIso
 
 attribute [local instance] HasDerivedCategory.standard
@@ -247,3 +248,4 @@ theorem PolynomialPresentation.isIso_upperShriekFlatBaseChange_app [IsNoetherian
 end Dualizing
 
 end
+end Stacks

@@ -55,7 +55,7 @@ to conclude that `𝒪_{X, x}` is Gorenstein, and once more, after shrinking, as
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -106,7 +106,7 @@ theorem isCohenMacaulay_spec (A : Type u) [CommRing A] [IsRegularLocalRing A] :
   have : IsNoetherianRing A := inferInstance
   have h := (AlgebraicGeometry.isCohenMacaulay_tfae_stalk (Spec (.of A))).out 1 2
   refine h.mpr ⟨inferInstance, fun p => ⟨inferInstance, ?_⟩⟩
-  have := isRegularLocalRing_stalk_spec A p
+  have := AlgebraicGeometry.isRegularLocalRing_stalk_spec A p
   exact IsRegularLocalRing.isCohenMacaulayLocalRing _
 
 /-! ### Étale points -/
@@ -114,9 +114,9 @@ theorem isCohenMacaulay_spec (A : Type u) [CommRing A] [IsRegularLocalRing A] :
 /-- At a point where a morphism locally of finite type is étale, the residue field extension has
 transcendence degree zero: it is finite ([Stacks, Tag 02GF]). -/
 theorem residueTrdeg_eq_zero_of_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    {x : X} (h : EtaleAt f x) : Stacks.Chow.residueTrdeg f x = 0 := by
-  have hu := ((etaleAt_iff_smoothAt_and_unramifiedAt f x).mp h).2
-  obtain ⟨-, hfin, -⟩ := ((unramifiedAt_tfae f x).out 1 7).mp hu
+    {x : X} (h : AlgebraicGeometry.EtaleAt f x) : Stacks.Chow.residueTrdeg f x = 0 := by
+  have hu := ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt f x).mp h).2
+  obtain ⟨-, hfin, -⟩ := ((AlgebraicGeometry.unramifiedAt_tfae f x).out 1 7).mp hu
   let : Algebra (Y.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   have : Module.Finite (Y.residueField (f x)) (X.residueField x) := hfin
   change Algebra.trdeg (Y.residueField (f x)) (X.residueField x) = 0
@@ -130,14 +130,14 @@ theorem exists_immersion_smooth_proper {Z S : Scheme.{u}} (h : Z ⟶ S) [Z.IsQua
     [LocallyOfFiniteType h] :
     ∃ (P : Scheme.{u}) (ι : Z ⟶ P) (g : P ⟶ S), IsImmersion ι ∧ Smooth g ∧ IsProper g ∧
       ι ≫ g = h := by
-  obtain ⟨n, i, hi, hif⟩ := exists_immersion_affineSpace h
+  obtain ⟨n, i, hi, hif⟩ := AlgebraicGeometry.exists_immersion_affineSpace h
   let e : ULift.{u} (Fin n) ≃ {j : Fin (n + 1) // j ≠ Fin.last n} :=
     Equiv.ulift.trans (finSuccAboveEquiv (Fin.last n))
-  refine ⟨projectiveSpaceOver n S, i ≫ projectiveSpaceOver.affineChart n (Fin.last n) e S,
-    projectiveSpaceOver n S ↘ S, ?_, inferInstance, isProper_projectiveSpaceOver n S, ?_⟩
+  refine ⟨AlgebraicGeometry.projectiveSpaceOver n S, i ≫ AlgebraicGeometry.projectiveSpaceOver.affineChart n (Fin.last n) e S,
+    AlgebraicGeometry.projectiveSpaceOver n S ↘ S, ?_, inferInstance, AlgebraicGeometry.isProper_projectiveSpaceOver n S, ?_⟩
   · have : IsImmersion i := hi
     exact inferInstanceAs (IsImmersion (_ ≫ _))
-  · rw [Category.assoc, projectiveSpaceOver.affineChart_over, hif]
+  · rw [Category.assoc, AlgebraicGeometry.projectiveSpaceOver.affineChart_over, hif]
 
 /-! ### `h^!𝒪 ≅ 𝒪_Z` -/
 
@@ -151,8 +151,8 @@ This is the first part of the proof of [Stacks, Tag 0EA3]; see the module docstr
 theorem nonempty_upperShriek_derivedStructureSheaf_iso {A : Type u} [CommRing A]
     [IsRegularLocalRing A] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of A)) [IsAffine Z]
     [LocallyOfFiniteType h] (hCM : AlgebraicGeometry.IsCohenMacaulay Z)
-    (het : ∀ z : Z, ringKrullDim (Z.presheaf.stalk z) ≤ 1 → EtaleAt h z)
-    (j : CompactificationOf (Over.mk h)) :
+    (het : ∀ z : Z, ringKrullDim (Z.presheaf.stalk z) ≤ 1 → AlgebraicGeometry.EtaleAt h z)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk h)) :
     Nonempty ((upperShriek (ftsHomToBase h) j).obj
       (DerivedPushforward.derivedStructureSheaf (Spec (.of A))) ≅
         DerivedPushforward.derivedStructureSheaf Z) := by
@@ -169,49 +169,49 @@ theorem nonempty_upperShriek_derivedStructureSheaf_iso {A : Type u} [CommRing A]
   have hK : IsDualizingComplex KZ :=
     isDualizingComplex_upperShriek_obj F j _ (isDualizingComplex_derivedStructureSheaf_spec A)
   obtain ⟨P, ι, g, hι, hg, hgp, hfac⟩ := exists_immersion_smooth_proper h
-  have : @IsImmersion (FTS.mk h).left P ι := hι
-  have : @Smooth P (FTS.mk (𝟙 (Spec (.of A)))).left g := hg
-  have : @IsProper P (FTS.mk (𝟙 (Spec (.of A)))).left g := hgp
-  have hKos : ∀ z : Z, ringKrullDim (Z.presheaf.stalk z) ≤ 1 → KoszulAt h z := fun z hz =>
-    SmoothLocus.koszulAt_of_smoothAt ((etaleAt_iff_smoothAt_and_unramifiedAt h z).mp (het z hz)).1
+  have : @IsImmersion (AlgebraicGeometry.FTS.mk h).left P ι := hι
+  have : @Smooth P (AlgebraicGeometry.FTS.mk (𝟙 (Spec (.of A)))).left g := hg
+  have : @IsProper P (AlgebraicGeometry.FTS.mk (𝟙 (Spec (.of A)))).left g := hgp
+  have hKos : ∀ z : Z, ringKrullDim (Z.presheaf.stalk z) ≤ 1 → AlgebraicGeometry.KoszulAt h z := fun z hz =>
+    SmoothLocus.koszulAt_of_smoothAt ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt h z).mp (het z hz)).1
   have htr : ∀ ξ : Z, closure {ξ} ∈ irreducibleComponents Z →
       Stacks.Chow.residueTrdeg h ξ = ((0 : ℕ) : Cardinal) := fun ξ hξ => by
     rw [Nat.cast_zero]
     refine residueTrdeg_eq_zero_of_etaleAt h (het ξ ?_)
     rw [Stacks.Chow.ringKrullDim_stalk_eq_zero_of_mem_genericPoints ⟨ξ, hξ⟩]
     norm_num
-  obtain ⟨φ, hφ⟩ : ∃ φ : Scheme.Modules.exteriorPower
-        (Scheme.Hom.relativeDifferentials F.left) 0 ⟶
+  obtain ⟨φ, hφ⟩ : ∃ φ : AlgebraicGeometry.Scheme.Modules.exteriorPower
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials F.left) 0 ⟶
         ClosedOpenProperFactorization.upperShriekHomology F j 0,
       ∀ x : Z, InfinitesimalLifting.SmoothAt F.left x →
         IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
-          (Sheaf.toRingCat (Opens.grothendieckTopology
+          (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
             ↥Z.toLocallyRingedSpace.toRingedSpace.carrier)
             Z.toLocallyRingedSpace.toRingedSpace.sheaf) x φ) :=
     SmoothLocus.exists_map_exteriorPower_isIso_of_smoothAt F 0 (isCohenMacaulay_spec A) ι g hfac
       hKos htr j
   let G : Z.Modules := (DerivedCategory.homologyFunctor Z.Modules 0).obj KZ
   have hGq : G.IsQuasicoherent := K.property 0
-  have hGc : G.IsCoherent := isCoherent_homology_of_isDualizingComplex hK 0
+  have hGc : (Root.SheafOfModules.IsCoherent G) := isCoherent_homology_of_isDualizingComplex hK 0
   let ψ : Stacks.Ample.unitModule Z ⟶ G :=
-    (VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).inv ≫ φ
+    (AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).inv ≫ φ
   have hψ : IsIso ψ := by
-    have : (Stacks.Ample.unitModule Z).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule Z)) :=
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
     refine AlgebraicGeometry.isIso_of_stalk_isIso_or_depth_two_and_not_associated ψ fun z => ?_
     by_cases hz : ringKrullDim (Z.presheaf.stalk z) ≤ 1
     · left
-      have h1 := hφ z ((etaleAt_iff_smoothAt_and_unramifiedAt h z).mp (het z hz)).1
+      have h1 := hφ z ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt h z).mp (het z hz)).1
       have hφz : IsIso ((Stacks.ConormalSequenceRight.stalkAb Z z).map φ) :=
         (ClosedOpenProperFactorization.isIso_stalkMap_iff_isIso_stalkAb (Z := Z) z φ).mp h1
       have h2 : IsIso ((Stacks.ConormalSequenceRight.stalkAb Z z).map ψ) := by
         change IsIso ((Stacks.ConormalSequenceRight.stalkAb Z z).map
-          ((VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).inv ≫ φ))
+          ((AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).inv ≫ φ))
         have h3 : IsIso ((Stacks.ConormalSequenceRight.stalkAb Z z).map
-            (VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).inv ≫
+            (AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).inv ≫
             (Stacks.ConormalSequenceRight.stalkAb Z z).map φ) :=
           (((Stacks.ConormalSequenceRight.stalkAb Z z).mapIso
-            (VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).symm) ≪≫
+            (AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit Z _).symm) ≪≫
               @asIso _ _ _ _ ((Stacks.ConormalSequenceRight.stalkAb Z z).map φ) hφz).isIso_hom
         convert h3 using 2
         exact Functor.map_comp _ _ _
@@ -227,7 +227,7 @@ theorem nonempty_upperShriek_derivedStructureSheaf_iso {A : Type u} [CommRing A]
           have := Order.add_one_le_of_lt h1
           rwa [one_add_one_eq_two] at this
         exact (WithBot.coe_le_coe.mpr h3 : ((2 : ℕ∞) : WithBot ℕ∞) ≤ d)
-      have := isRegularLocalRing_stalk_spec A (F.left.base z)
+      have := AlgebraicGeometry.isRegularLocalRing_stalk_spec A (F.left.base z)
       have hCMY : IsCohenMacaulayLocalRing ((Spec (.of A)).presheaf.stalk (F.left.base z)) :=
         IsRegularLocalRing.isCohenMacaulayLocalRing _
       have htrdeg : ∀ ξ : Z, closure {ξ} ∈ irreducibleComponents Z → z ∈ closure {ξ} →
@@ -277,10 +277,10 @@ Gorenstein (`Stacks.PurityRamification.isGorenstein_of_isDualizingComplex_unit`)
 theorem isGorenstein_of_isCohenMacaulay_of_etaleAt {A : Type u} [CommRing A]
     [IsRegularLocalRing A] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of A)) [IsAffine Z]
     [LocallyOfFiniteType h] (hCM : AlgebraicGeometry.IsCohenMacaulay Z)
-    (het : ∀ z : Z, ringKrullDim (Z.presheaf.stalk z) ≤ 1 → EtaleAt h z) :
+    (het : ∀ z : Z, ringKrullDim (Z.presheaf.stalk z) ≤ 1 → AlgebraicGeometry.EtaleAt h z) :
     AlgebraicGeometry.IsGorenstein Z := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian h
-  obtain ⟨j, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine h
+  obtain ⟨j, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine h
   obtain ⟨e⟩ := nonempty_upperShriek_derivedStructureSheaf_iso h hCM het j
   have hK := isDualizingComplex_upperShriek_obj (ftsHomToBase h) j _
     (isDualizingComplex_derivedStructureSheaf_spec A)

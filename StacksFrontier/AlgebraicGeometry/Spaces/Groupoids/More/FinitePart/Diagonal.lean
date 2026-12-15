@@ -51,9 +51,10 @@ points, which is where the point-set description of the closed set is used.
 * [Stacks Project, Tag 04PD](https://stacks.math.columbia.edu/tag/04PD)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -182,9 +183,9 @@ private theorem finiteSubspaceAgreement_openPoints
 private structure OpenPointSetOfScheme
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (T : AlgebraicGeometry.BigFppfOver B S hS) where
-  points : Set (_root_.AlgebraicGeometry.Space.points B S hS (yoneda.obj T))
+  points : Set (Space.points B S hS (yoneda.obj T))
   isOpen : @IsOpen _ (pointTopology B S hS (yoneda.obj T)) points
-  disagreement : Set (_root_.AlgebraicGeometry.Space.points B S hS (yoneda.obj T))
+  disagreement : Set (Space.points B S hS (yoneda.obj T))
   points_eq_compl_disagreement : points = disagreementᶜ
   schemeOpen : Scheme.Opens ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)
   point_iff : ∀ z : FieldValuedPoint B S hS (yoneda.obj T),
@@ -285,7 +286,7 @@ private theorem contains_toScheme_opens
     (T : AlgebraicGeometry.BigFppfOver B S hS)
     (V : Scheme.Opens ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) :
     B.Contains V.toScheme := by
-  change V.toScheme.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size V.toScheme) < B.cutoff
   exact (Scheme.size_coe_opens_le _ V).trans_lt T.left.property
 
 private noncomputable def siteObjectOfSchemeOpen
@@ -369,7 +370,7 @@ private noncomputable def finiteSubspaceBaseChangeMap
     (q : FiniteOpenSubspace B S hS f
       (schemeSpace T'))
     (hbase : q.toBase.hom = (schemeSpaceMap h).hom ≫ p.toBase.hom) :
-    pullback q.toBase.hom f.hom ⟶ pullback p.toBase.hom f.hom :=
+    Limits.pullback q.toBase.hom f.hom ⟶ Limits.pullback p.toBase.hom f.hom :=
   pullback.map q.toBase.hom f.hom p.toBase.hom f.hom
     ((schemeSpaceMap h).hom) (𝟙 X.obj) (𝟙 Y.obj) hbase (by simp)
 
@@ -445,7 +446,7 @@ private theorem finiteSubspace_baseChange_pointImage
       (schemeSpace T'))
     (hbc : FiniteOpenSubspace.IsBaseChange B S hS f h p q) :
     Set.range (pointsMap B S hS q.subspace.toFunctor q.subspace.ι) =
-      pointsMap B S hS (pullback q.toBase.hom f.hom)
+      pointsMap B S hS (Limits.pullback q.toBase.hom f.hom)
         (finiteSubspaceBaseChangeMap B S hS f h p q hbc.1) ⁻¹'
           Set.range (pointsMap B S hS p.subspace.toFunctor p.subspace.ι) := by
   obtain ⟨j, hsq⟩ := finiteSubspace_baseChange_ambient_isPullback
@@ -504,7 +505,7 @@ private theorem pointMap_not_in_finite_difference_image
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {T T' : AlgebraicGeometry.BigFppfOver B S hS} (h : T' ⟶ T)
     (pBase : schemeSpace T ⟶ Y)
-    (pSub qSub : Subfunctor (pullback pBase.hom f.hom))
+    (pSub qSub : Subfunctor (Limits.pullback pBase.hom f.hom))
     (pOpen : IsOpenSubspace B S hS pSub)
     (qOpen : IsOpenSubspace B S hS qSub)
     (pFinite : IsFinite B S hS
@@ -512,7 +513,7 @@ private theorem pointMap_not_in_finite_difference_image
     (qFinite : IsFinite B S hS
       (qSub.ι ≫ pullback.fst pBase.hom f.hom))
     (pBase' : schemeSpace T' ⟶ Y)
-    (pSub' qSub' : Subfunctor (pullback pBase'.hom f.hom))
+    (pSub' qSub' : Subfunctor (Limits.pullback pBase'.hom f.hom))
     (pOpen' : IsOpenSubspace B S hS pSub')
     (qOpen' : IsOpenSubspace B S hS qSub')
     (pFinite' : IsFinite B S hS
@@ -539,7 +540,7 @@ private theorem pointMap_not_in_finite_difference_image
   let p' : FiniteOpenSubspace B S hS f (schemeSpace T') := ⟨pBase', pSub', pOpen', pFinite'⟩
   let q' : FiniteOpenSubspace B S hS f (schemeSpace T') := ⟨pBase', qSub', qOpen', qFinite'⟩
   have hbaseMap : pBase'.hom = (schemeSpaceMap h).hom ≫ pBase.hom := hbc.1
-  let M' := pullback p'.toBase.hom f.hom
+  let M' := Limits.pullback p'.toBase.hom f.hom
   let K := finiteSubspaceBaseChangeMap B S hS f h p p' hbaseMap
   let hM := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS p.toBase.hom f.hom
     (schemeSpace T).property X.property Y.property
@@ -556,7 +557,7 @@ private theorem pointMap_not_in_finite_difference_image
   rintro ⟨v, hv, hvt⟩
   let zM := pointsMap B S hS p.subspace.toFunctor p.subspace.ι v
   have hcompat : pointsMap B S hS
-      (pullback p.toBase.hom f.hom) (pullback.fst p.toBase.hom f.hom) zM =
+      (Limits.pullback p.toBase.hom f.hom) (pullback.fst p.toBase.hom f.hom) zM =
       pointsMap B S hS (yoneda.obj T') (schemeSpaceMap h).hom z :=
     (congrFun (pointsMap_comp B S hS _ p.subspace.ι
       (pullback.fst p.toBase.hom f.hom)) v).symm.trans hvt
@@ -626,7 +627,7 @@ private theorem pullbackDiagonal_isPullback_absoluteDiagonal
 with the diagonal is the pullback of `g ≫ π`. -/
 private theorem eq_map_yonedaEquiv_of_diagonal_app_eq
     {C : Type*} [Category.{u} C] {F G : Cᵒᵖ ⥤ Type u} (a : F ⟶ G) {T : C}
-    (g : yoneda.obj T ⟶ pullback a a) (π : pullback a a ⟶ F)
+    (g : yoneda.obj T ⟶ Limits.pullback a a) (π : Limits.pullback a a ⟶ F)
     (hπ : pullback.diagonal a ≫ π = 𝟙 F) {T' : Cᵒᵖ} {x₂ : F.obj T'} {x₃ : T'.unop ⟶ T}
     (hx : (pullback.diagonal a).app T' x₂ = g.app T' x₃) :
     x₂ = F.map x₃.op (yonedaEquiv (g ≫ π)) := by
@@ -660,7 +661,7 @@ private theorem map_eq_of_range_subset_agreementOpen
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (fin : FinitePartPresheaf B S hS f)
     {T T' : AlgebraicGeometry.BigFppfOver B S hS} (h : T' ⟶ T)
     {ξ η : fin.toFunctor.obj (Opposite.op T)}
-    {pBase : schemeSpace T ⟶ Y} {pSub qSub : Subfunctor (pullback pBase.hom f.hom)}
+    {pBase : schemeSpace T ⟶ Y} {pSub qSub : Subfunctor (Limits.pullback pBase.hom f.hom)}
     {pOpen : IsOpenSubspace B S hS pSub} {qOpen : IsOpenSubspace B S hS qSub}
     {pFinite : IsFinite B S hS (pSub.ι ≫ pullback.fst pBase.hom f.hom)}
     {qFinite : IsFinite B S hS (qSub.ι ≫ pullback.fst pBase.hom f.hom)}
@@ -684,8 +685,8 @@ private theorem map_eq_of_range_subset_agreementOpen
   obtain rfl : prBase = qrBase := ObjectProperty.hom_ext _ (hpbc.1.trans hqbc.1.symm)
   let prFinal : FiniteOpenSubspace B S hS f (schemeSpace T') := ⟨prBase, prSub, prOpen, prFinite⟩
   let qrFinal : FiniteOpenSubspace B S hS f (schemeSpace T') := ⟨prBase, qrSub, qrOpen, qrFinite⟩
-  let M := pullback pN.toBase.hom f.hom
-  let M' := pullback prFinal.toBase.hom f.hom
+  let M := Limits.pullback pN.toBase.hom f.hom
+  let M' := Limits.pullback prFinal.toBase.hom f.hom
   let fstM := pullback.fst pN.toBase.hom f.hom
   let fstM' := pullback.fst prFinal.toBase.hom f.hom
   let K := finiteSubspaceBaseChangeMap B S hS f h pN prFinal hpbc.1
@@ -728,7 +729,7 @@ private theorem range_subset_agreementOpen_of_map_eq
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (fin : FinitePartPresheaf B S hS f)
     {T T' : AlgebraicGeometry.BigFppfOver B S hS} (h : T' ⟶ T)
     {ξ η : fin.toFunctor.obj (Opposite.op T)}
-    {pBase : schemeSpace T ⟶ Y} {pSub qSub : Subfunctor (pullback pBase.hom f.hom)}
+    {pBase : schemeSpace T ⟶ Y} {pSub qSub : Subfunctor (Limits.pullback pBase.hom f.hom)}
     {pOpen : IsOpenSubspace B S hS pSub} {qOpen : IsOpenSubspace B S hS qSub}
     {pFinite : IsFinite B S hS (pSub.ι ≫ pullback.fst pBase.hom f.hom)}
     {qFinite : IsFinite B S hS (qSub.ι ≫ pullback.fst pBase.hom f.hom)}
@@ -786,7 +787,7 @@ private theorem sections_toBase_fst_eq_snd
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (fin : FinitePartPresheaf B S hS f)
     {T : AlgebraicGeometry.BigFppfOver B S hS}
-    (g : yoneda.obj T ⟶ pullback fin.baseMap fin.baseMap) :
+    (g : yoneda.obj T ⟶ Limits.pullback fin.baseMap fin.baseMap) :
     (fin.sections T (yonedaEquiv (g ≫ pullback.fst fin.baseMap fin.baseMap))).toBase.hom =
       (fin.sections T (yonedaEquiv (g ≫ pullback.snd fin.baseMap fin.baseMap))).toBase.hom := by
   rw [← fin.baseMap_spec, ← fin.baseMap_spec,
@@ -799,8 +800,8 @@ private theorem exists_lift_of_diagonal_app_eq
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (fin : FinitePartPresheaf B S hS f)
     {T : AlgebraicGeometry.BigFppfOver B S hS}
-    (g : yoneda.obj T ⟶ pullback fin.baseMap fin.baseMap)
-    {pBase : schemeSpace T ⟶ Y} {pSub qSub : Subfunctor (pullback pBase.hom f.hom)}
+    (g : yoneda.obj T ⟶ Limits.pullback fin.baseMap fin.baseMap)
+    {pBase : schemeSpace T ⟶ Y} {pSub qSub : Subfunctor (Limits.pullback pBase.hom f.hom)}
     {pOpen : IsOpenSubspace B S hS pSub} {qOpen : IsOpenSubspace B S hS qSub}
     {pFinite : IsFinite B S hS (pSub.ι ≫ pullback.fst pBase.hom f.hom)}
     {qFinite : IsFinite B S hS (qSub.ι ≫ pullback.fst pBase.hom f.hom)}
@@ -940,3 +941,4 @@ theorem relativelyRepresentable_diag_finiteOpenSubspacePresheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

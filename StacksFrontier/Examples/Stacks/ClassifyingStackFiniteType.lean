@@ -46,16 +46,18 @@ type comes from Stacks 06PL instead; the statement is the same.
 * [Stacks Project, Tag 06PL](https://stacks.math.columbia.edu/tag/06PL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 variable {k : Type u} [Field k] (C : BigFppfSite.{u})
-  (hk : C.Contains (Spec (.of k)))
+  (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Stacks 04AH.** Let `k` be a field and let `G` be an affine group scheme over `k`. If the
 classifying stack `[Spec(k)/G]` has a smooth surjective covering by a scheme, then `G` is of
@@ -67,63 +69,64 @@ algebraicity to flatness and local finite presentation, the group is locally of 
 presentation over `k`. -/
 @[stacks 04AH]
 theorem isFiniteType_classifyingStack_of_smoothSchemeCovering
-    (G : Space.GroupAlgebraicSpace C (Spec (.of k)) hk
-      (Space.terminalSpace C (Spec (.of k)) hk).obj
-      (Space.terminalSpace C (Spec (.of k)) hk).property)
-    (hAffine : Space.IsAffineHom C (Spec (.of k)) hk G.obj.X.hom)
+    (G : Space.GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk
+      (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+      (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property)
+    (hAffine : Space.IsAffineHom C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom)
     (hcov :
-      ∃ (U : BigFppfOver C (Spec (.of k)) hk)
-        (f : (schemeFibredCategory C (Spec (.of k)) hk U).val ⥤ᵇ
+      ∃ (U : BigFppfOver C (AlgebraicGeometry.Spec (.of k)) hk)
+        (f : (schemeFibredCategory C (AlgebraicGeometry.Spec (.of k)) hk U).val ⥤ᵇ
           (classifyingStack C hk G).val),
-        IsRepresentableByAlgebraicSpaces C (Spec (.of k)) hk f ∧
-          ∀ (V : BigFppfOver C (Spec (.of k)) hk)
+        IsRepresentableByAlgebraicSpaces C (AlgebraicGeometry.Spec (.of k)) hk f ∧
+          ∀ (V : BigFppfOver C (AlgebraicGeometry.Spec (.of k)) hk)
             (y : BigFppfOver C V.left.obj V.left.property ⥤ (classifyingStack C hk G).val.obj)
             (_hy : y ⋙ (classifyingStack C hk G).val.p = Over.map V.hom)
             (F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
             (hF : IsAlgebraicSpace C V.left.obj V.left.property F),
             Nonempty (StacksRepresentableCFG.EquivalenceOver
-              (TwoFibreProductOver.fst (Over.map V.hom)
-                (schemeFibredCategory C (Spec (.of k)) hk U).val.p
+              (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
+                (schemeFibredCategory C (AlgebraicGeometry.Spec (.of k)) hk U).val.p
                 (classifyingStack C hk G).val.p y f.toFunctor)
-              (presheafOfCategories (F ⋙ typeToCat)).p) →
-              (let g := (algebraicSpaceMap C (Spec (.of k)) hk V
-                ((spacesOverSmallerBaseFunctor C V.left.obj (Spec (.of k)) V.left.property hk
+              (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+              (let g := (algebraicSpaceMap C (AlgebraicGeometry.Spec (.of k)) hk V
+                ((spacesOverSmallerBaseFunctor C V.left.obj (AlgebraicGeometry.Spec (.of k)) V.left.property hk
                   V.hom).obj ⟨F, hF⟩)).hom
-               Space.IsSurjective C (Spec (.of k)) hk g ∧
-                 Space.IsSmooth C (Spec (.of k)) hk g)) :
-    Space.IsFiniteType C (Spec (.of k)) hk G.obj.X.hom := by
-  have hdiag : HasRepresentableDiagonal C (Spec (.of k)) hk (classifyingStack C hk G) := by
-    let : ModObj G.obj.X (𝟙_ (Over (Space.terminalSpace C (Spec (.of k)) hk).obj)) :=
+               Space.IsSurjective C (AlgebraicGeometry.Spec (.of k)) hk g ∧
+                 Space.IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk g)) :
+    Space.IsFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom := by
+  have hdiag : HasRepresentableDiagonal C (AlgebraicGeometry.Spec (.of k)) hk (classifyingStack C hk G) := by
+    let : ModObj G.obj.X (𝟙_ (Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)) :=
       ModObj.trivialAction _ _
     exact hasRepresentableDiagonal_quotientStack
-      (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X
-        (𝟙_ (Over (Space.terminalSpace C (Spec (.of k)) hk).obj)) G.property
-        (Space.terminalSpace C (Spec (.of k)) hk).property).groupoid
+      (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X
+        (𝟙_ (Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)) G.property
+        (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property).groupoid
   -- The trivial action of the classifying stack and the one of Stacks 06PL are two module
   -- structures on a terminal object, hence equal.
-  have hm : ∀ m₁ m₂ : ModObj G.obj.X (𝟙_ (Over (Space.terminalSpace C (Spec (.of k)) hk).obj)),
+  have hm : ∀ m₁ m₂ : ModObj G.obj.X (𝟙_ (Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)),
       m₁ = m₂ := by
     intro m₁ m₂
     obtain ⟨s₁, -, -⟩ := m₁
     obtain ⟨s₂, -, -⟩ := m₂
     obtain rfl : s₁ = s₂ := toUnit_unique s₁ s₂
     rfl
-  have hfp : ∀ [m : ModObj G.obj.X (𝟙_ (Over (Space.terminalSpace C (Spec (.of k)) hk).obj))],
-      IsAlgebraicStack.{u, u} C (Spec (.of k)) hk
-        (quotientStack (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X
-          (𝟙_ (Over (Space.terminalSpace C (Spec (.of k)) hk).obj)) G.property
-          (Space.terminalSpace C (Spec (.of k)) hk).property).groupoid) →
-      Space.IsLocallyOfFinitePresentation C (Spec (.of k)) hk G.obj.X.hom := by
+  have hfp : ∀ [m : ModObj G.obj.X (𝟙_ (Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj))],
+      IsAlgebraicStack.{u, u} C (AlgebraicGeometry.Spec (.of k)) hk
+        (quotientStack (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X
+          (𝟙_ (Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)) G.property
+          (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property).groupoid) →
+      Space.IsLocallyOfFinitePresentation C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom := by
     intro m halg
     obtain rfl := hm m (Space.modObjTensorUnit G.obj.X)
     exact (isFlat_and_isLocallyOfFinitePresentation_of_isAlgebraicStack_trivialAction.{u, u}
-      (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X G.property
-      (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X
-        (𝟙_ (Over (Space.terminalSpace C (Spec (.of k)) hk).obj)) G.property
-        (Space.terminalSpace C (Spec (.of k)) hk).property) halg).2
+      (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X G.property
+      (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X
+        (𝟙_ (Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)) G.property
+        (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property) halg).2
   exact isFiniteType_of_smoothSchemeCovering_classifyingStack C hk G hAffine hdiag
     (fun halg => hfp (m := ModObj.trivialAction _ _) halg) hcov
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -32,16 +32,18 @@ fpqc covering `Q ⟶ W₀`, by
 * [Stacks Project, Tag 0GRH](https://stacks.math.columbia.edu/tag/0GRH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Functor CategoryTheory.TwoFibreProductOver.DiagonalFibre
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Functor CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
 attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
@@ -61,17 +63,17 @@ descent datum `D` relative to a sieve `R` of `U`, a morphism `u : V ⟶ U` and a
 quasi-compact `f : W ⟶ V` with `f ≫ u` an arrow of `R`, there is a smooth surjective
 `w₀ : W₀ ⟶ V` along whose composite with `u` the datum `D` becomes effective. -/
 theorem exists_smooth_surjective_isEffective_pullback
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hΔ : IsQuasiAffineHom B S hS (diagonal.{u, u, u} B S hS 𝒳))
-    {U V W : BigFppfOver B S hS} {R : Sieve U} (D : SieveDescentDatum 𝒳.val.p R)
+    {U V W : BigFppfOver B S hS} {R : Sieve U} (D : CategoryTheory.Functor.SieveDescentDatum 𝒳.val.p R)
     (u : V ⟶ U) {f : W ⟶ V} (hf : R.arrows (f ≫ u))
-    [Surjective ((BigFppfOver.toScheme B S hS).map f)]
-    [Flat ((BigFppfOver.toScheme B S hS).map f)]
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map f)] :
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f)] :
     ∃ (W₀ : BigFppfOver B S hS) (w₀ : W₀ ⟶ V),
-      Smooth ((BigFppfOver.toScheme B S hS).map w₀) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map w₀) ∧ (D.pullback (w₀ ≫ u)).IsEffective := by
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map w₀) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map w₀) ∧ (D.pullback (w₀ ≫ u)).IsEffective := by
   set F := BigFppfOver.toScheme B S hS with hF
   have hp := 𝒳.isFiberedInGroupoids
   obtain ⟨P, g, hg, hpres⟩ := exists_slicePresentation 𝒳 h𝒳
@@ -84,10 +86,10 @@ theorem exists_smooth_surjective_isEffective_pullback
     ⟨_, (BinaryFan.IsLimit.lift' hY (pr₁ ≫ f) pr₂).property⟩
   have hg₁' : g' ≫ q₁ ≫ u = pr₁ ≫ f ≫ u := by rw [← Category.assoc, hg₁, Category.assoc]
   -- the chart
-  obtain ⟨hA, hsurj, hsmooth⟩ := hpres W (pullbackSliceFunctor 𝒳.val.p (D.obj (f ≫ u) hf))
-    (pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf))
+  obtain ⟨hA, hsurj, hsmooth⟩ := hpres W (CategoryTheory.Functor.pullbackSliceFunctor 𝒳.val.p (D.obj (f ≫ u) hf))
+    (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf))
   obtain ⟨Q, π, e, he, hqa, hsm, hsu⟩ := exists_chart 𝒳 hg
-    (pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) h𝒳 hΔ hT hA hsurj hsmooth
+    (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) h𝒳 hΔ hT hA hsurj hsmooth
   -- `T = W ×_U Y`
   have hTpb : IsPullback pr₁ g' f q₁ := by
     refine IsPullback.of_isLimit (c := PullbackCone.mk pr₁ g' hg₁.symm)
@@ -117,16 +119,16 @@ theorem exists_smooth_surjective_isEffective_pullback
       · simp only [BinaryFan.mk_snd]
         rw [hl₂, ← h₂, Category.assoc, hg₂]
   have hTpbF := hTpb.map F
-  have : Surjective (F.map g') :=
-    MorphismProperty.of_isPullback (P := @Surjective) hTpbF ‹_›
-  have : Flat (F.map g') := MorphismProperty.of_isPullback (P := @Flat) hTpbF ‹_›
-  have : QuasiCompact (F.map g') := MorphismProperty.of_isPullback (P := @QuasiCompact) hTpbF ‹_›
+  have : AlgebraicGeometry.Surjective (F.map g') :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hTpbF ‹_›
+  have : AlgebraicGeometry.Flat (F.map g') := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hTpbF ‹_›
+  have : AlgebraicGeometry.QuasiCompact (F.map g') := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) hTpbF ‹_›
   -- the descent of the chart
   obtain ⟨W₀, i, k, hpb, hinv⟩ :=
     ChartAction.exists_descended_chart 𝒳 D hf hg pr₁ pr₂ hg₁' hg₂ e he hqa
-  have : Surjective k := MorphismProperty.of_isPullback (P := @Surjective) hpb ‹_›
-  have : Flat k := MorphismProperty.of_isPullback (P := @Flat) hpb ‹_›
-  have : QuasiCompact k := MorphismProperty.of_isPullback (P := @QuasiCompact) hpb ‹_›
+  have : AlgebraicGeometry.Surjective k := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hpb ‹_›
+  have : AlgebraicGeometry.Flat k := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb ‹_›
+  have : AlgebraicGeometry.QuasiCompact k := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) hpb ‹_›
   -- the descended scheme as an object of the site, over `U × P`
   have hW : B.Contains W₀ := BigFppfSite.contains_of_flat_surjective B k Q.left.property
   let i' : B.obj hW ⟶ Y.left := B.inclusion.preimage i
@@ -148,21 +150,21 @@ theorem exists_smooth_surjective_isEffective_pullback
   -- `Q = W ×_U W₀`, so `W₀ ⟶ U` is smooth and surjective
   have hQW := hpb.flip.paste_vert hTpbF.flip
   have hFw₀ : F.map (w₀' ≫ q₁) = i ≫ F.map q₁ := by rw [F.map_comp, hw₀']
-  have hfpqc : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) (F.map f) :=
+  have hfpqc : (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) (F.map f) :=
     ⟨⟨‹_›, ‹_›⟩, ‹_›⟩
-  have hsm' : Smooth (F.map (w₀' ≫ q₁)) := by
+  have hsm' : AlgebraicGeometry.Smooth (F.map (w₀' ≫ q₁)) := by
     rw [hFw₀]
-    exact MorphismProperty.of_isPullback_of_descendsAlong (P := @Smooth) hQW.flip hfpqc
+    exact MorphismProperty.of_isPullback_of_descendsAlong (P := @AlgebraicGeometry.Smooth) hQW.flip hfpqc
       (by rw [← F.map_comp]; exact hsm)
-  have hsu' : Surjective (F.map (w₀' ≫ q₁)) := by
+  have hsu' : AlgebraicGeometry.Surjective (F.map (w₀' ≫ q₁)) := by
     rw [hFw₀]
-    exact MorphismProperty.of_isPullback_of_descendsAlong (P := @Surjective) hQW.flip hfpqc
+    exact MorphismProperty.of_isPullback_of_descendsAlong (P := @AlgebraicGeometry.Surjective) hQW.flip hfpqc
       (by rw [← F.map_comp]; exact hsu)
   -- the descent along the fpqc covering `Q ⟶ W₀`
   have hmor := fun V (x y : 𝒳.val.p.Fiber V) =>
     isMorSheaf_fpqc_of_isAlgebraicStack B S hS 𝒳 h𝒳 V x y
   have he' : Sieve.generate (Presieve.singleton pr) ∈
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck W₀' := by
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck W₀' := by
     refine Precoverage.generate_mem_toGrothendieck
       (Space.singleton_mem_fpqcPrecoverage_comap pr ?_ ?_ ?_) <;> rw [← hF, hpr] <;> infer_instance
   set s₀ := e.hom.app (op Q) (𝟙 Q) with hs₀def
@@ -173,7 +175,7 @@ theorem exists_smooth_surjective_isEffective_pullback
     rw [hs₀, Category.id_comp, ← Category.assoc, hprw, Category.assoc, hg₂]
   let y : 𝒳.val.p.Fiber W₀' := ⟨g.obj (Over.mk (w₀' ≫ q₂)), Functor.congr_obj hg _⟩
   let prH : (Over.map pr₂).obj (Over.mk s₀.1) ⟶ Over.mk (w₀' ≫ q₂) := Over.homMk pr hpr₂
-  let ζ₁ : (pullbackFiber 𝒳.val.p (D.obj (f ≫ u) hf) (s₀.1 ≫ pr₁)).val ⟶ y.val :=
+  let ζ₁ : (CategoryTheory.Functor.pullbackFiber 𝒳.val.p (D.obj (f ≫ u) hf) (s₀.1 ≫ pr₁)).val ⟶ y.val :=
     s₀.2.val ≫ g.map prH
   have hζ₁ : 𝒳.val.p.IsHomLift pr ζ₁ := by
     have : 𝒳.val.p.IsHomLift (𝟙 Q) s₀.2.val := s₀.2.property
@@ -203,7 +205,7 @@ theorem exists_smooth_surjective_isEffective_pullback
     (hak.symm.trans (by rw [← hpr, ← F.map_comp, ← F.map_comp, hk])))
   have hsec : ∀ kk : Z ⟶ Q, e.hom.app (op Z) kk =
       ⟨kk ≫ s₀.1, VertHom.restrict 𝒳.isFiberedInGroupoids
-        (overMap_comp_eq_forget 𝒳 (pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) pr₁)
+        (overMap_comp_eq_forget 𝒳 (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) pr₁)
         (overMap_comp_eq_forget 𝒳 hg pr₂)
         (Over.homMk kk rfl : Over.mk (kk ≫ s₀.1) ⟶ Over.mk s₀.1) s₀.2⟩ := by
     intro kk
@@ -222,10 +224,10 @@ theorem exists_smooth_surjective_isEffective_pullback
     hpair.1 hpair.2)
   have htw := eq_of_heq (Sigma.mk.inj_iff.mp h4).2
   have fac₁ := VertHom.restrict_fac 𝒳.isFiberedInGroupoids
-    (overMap_comp_eq_forget 𝒳 (pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) pr₁)
+    (overMap_comp_eq_forget 𝒳 (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) pr₁)
     (overMap_comp_eq_forget 𝒳 hg pr₂) (Over.homMk k₁ rfl : Over.mk (k₁ ≫ s₀.1) ⟶ Over.mk s₀.1) s₀.2
   have fac₂ := VertHom.restrict_fac 𝒳.isFiberedInGroupoids
-    (overMap_comp_eq_forget 𝒳 (pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) pr₁)
+    (overMap_comp_eq_forget 𝒳 (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj (f ≫ u) hf)) pr₁)
     (overMap_comp_eq_forget 𝒳 hg pr₂) (Over.homMk k₂ rfl : Over.mk (k₂ ≫ s₀.1) ⟶ Over.mk s₀.1) s₀.2
   have hO : g.map (eqToHom (show (Over.map pr₂).obj (Over.mk (k₁ ≫ s₀.1)) =
         (Over.map pr₂).obj (Over.mk (k₂ ≫ s₀.1)) from congrArg Over.mk hpair.2)) ≫
@@ -248,3 +250,4 @@ theorem exists_smooth_surjective_isEffective_pullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

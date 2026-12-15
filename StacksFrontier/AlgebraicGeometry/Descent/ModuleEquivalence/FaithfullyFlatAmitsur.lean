@@ -55,12 +55,14 @@ devices that transport a tensor product along an equality of such instances.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u v w z u₁ u₂ v₁ v₂
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 section FaithfullyFlatDescent
 
@@ -452,10 +454,10 @@ private def extendedAlternatingCofaceMapComplexIso
 
 private theorem alternatingCofaceMapComplex_d
     {C : Type u₁} [Category.{v₁} C] [Preadditive C] (Z : CosimplicialObject C) (n : ℕ) :
-    ((alternatingCofaceMapComplex C).obj Z).d n (n + 1) =
+    ((AlgebraicTopology.alternatingCofaceMapComplex C).obj Z).d n (n + 1) =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • Z.δ i :=
   CochainComplex.of_d (fun m => Z.obj (SimplexCategory.mk m))
-    (AlternatingCofaceMapComplex.objD Z) n
+    (AlgebraicTopology.AlternatingCofaceMapComplex.objD Z) n
 
 /-- An additive functor commutes with the differential of the alternating coface map complex.
 
@@ -466,10 +468,10 @@ private theorem map_alternatingCofaceMapComplex_d
     {C : Type u₁} [Category.{v₁} C] [Preadditive C]
     {D : Type u₂} [Category.{v₂} D] [Preadditive D] (F : C ⥤ D) [F.Additive]
     (Z : CosimplicialObject C) (n : ℕ) :
-    ((alternatingCofaceMapComplex D).obj
+    ((AlgebraicTopology.alternatingCofaceMapComplex D).obj
         (((CosimplicialObject.whiskering C D).obj F).obj Z)).d n (n + 1) =
-      F.map (((alternatingCofaceMapComplex C).obj Z).d n (n + 1)) := by
-  have hL : ((alternatingCofaceMapComplex D).obj
+      F.map (((AlgebraicTopology.alternatingCofaceMapComplex C).obj Z).d n (n + 1)) := by
+  have hL : ((AlgebraicTopology.alternatingCofaceMapComplex D).obj
       (((CosimplicialObject.whiskering C D).obj F).obj Z)).d n (n + 1) =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • F.map (Z.δ i) :=
     alternatingCofaceMapComplex_d _ n
@@ -1263,3 +1265,4 @@ theorem amitsurExtendedCochainComplex_acyclic_of_faithfullyFlat
 
 end AlgebraicTopology
 
+end Stacks

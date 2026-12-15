@@ -74,7 +74,7 @@ It is what lets the quasi-coherence transfers, which are stated for
 `Stacks.SheafOfModules.moduleULift`. -/
 def moduleULiftIsoUliftForPresentation (R : Sheaf J RingCat.{w})
     (N : _root_.SheafOfModules.{m} R) :
-    (moduleULift.{t} R).obj N ≅ _root_.SheafOfModules.uliftForPresentation.{u, v, w, m, t} N :=
+    (moduleULift.{t} R).obj N ≅ uliftForPresentation.{u, v, w, m, t} N :=
   (_root_.SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk (fun _ => Iso.refl _) (by
       intro X Y f
@@ -85,8 +85,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **Clause (6) of Stacks 03M1 at the module universe of the schemes.**  For `𝒪_F`-modules
 `M`, `N` with sections in `u`, `M` of finite presentation and `N` quasi-coherent, the internal Hom
@@ -101,19 +101,19 @@ registration of the clause, transported along
 under isomorphism and is reflected by the universe lift of the sections, so no hypothesis is
 added and none is lost. -/
 @[sga "3 III 0.6" "more general"]
-theorem isQuasicoherentOnSite_smallEtaleInternalHomSmall (M N : Modules.{u, u} B S hS F hF)
-    (hN : N.IsQuasicoherentOnSite) (hMfp : M.IsFinitePresentationOnSite) :
-    (smallEtaleInternalHomSmall B S hS F hF M N).IsQuasicoherentOnSite := by
-  let hP := _root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
-  refine _root_.SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'.{u + 1, u, u, u,
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHomSmall (M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (hMfp : (Stacks.SheafOfModules.IsFinitePresentationOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomSmall B S hS F hF M N)) := by
+  let hP := Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)
+  refine Stacks.SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'.{u + 1, u, u, u,
     u + 1} ?_
   exact hP.prop_of_iso
     (Stacks.SheafOfModules.moduleULiftIsoUliftForPresentation.{u + 1, u, u, u, u + 1}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-      (smallEtaleInternalHomSmall B S hS F hF M N))
-    (hP.prop_of_iso (smallEtaleInternalHomSmallIso B S hS F hF M N).symm
-      (isQuasicoherentOnSite_smallEtaleInternalHom B S hS F hF M N hN hMfp))
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomSmall B S hS F hF M N))
+    (hP.prop_of_iso (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomSmallIso B S hS F hF M N).symm
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom B S hS F hF M N hN hMfp))
 
 end AlgebraicGeometry.Space
 

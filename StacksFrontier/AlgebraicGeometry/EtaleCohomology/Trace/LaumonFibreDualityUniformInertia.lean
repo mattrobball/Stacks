@@ -40,7 +40,7 @@ All names are in the namespace `Stacks.EtaleCohomology`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 open Stacks.Frobenius
 
 universe u
@@ -51,16 +51,16 @@ section Dimension
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k] [Finite k]
+  {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Finite k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
@@ -69,7 +69,7 @@ it is finite through `j₂` when it is through `j₁`, through a third compactif
 both ([Stacks, Tag 0ATU]). -/
 theorem
     LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomology_of_compactification
-    (j₁ j₂ : CompactificationOf (Over.mk f)) (F : LAdicSheaf B X ℓ) (i : ℤ)
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : LAdicSheaf B X ℓ) (i : ℤ)
     [FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j₁ kbar F i)] :
     FiniteDimensional ℚ_[ℓ]
@@ -87,22 +87,22 @@ section Roots
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime] [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
   (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -115,8 +115,8 @@ dimensional, then so is `H¹_c(X_k̄, ℱ_{Res_b(σ^∨)} ⊗ ℚ_ℓ)` through 
 the first is nonzero, with `q / z` a root of that of the second. Neither the dimensions nor the
 characteristic polynomials depend on the compactification. -/
 theorem LAdicSheaf.isRoot_div_charpoly_restrictScalarsRep_contragredient_of_compactification
-    [Algebra.IsAlgebraic k kbar] (j₀ : CompactificationOf (Over.mk f))
-    [IsCurve kbar (pullback.snd (Over.mk j₀.toBase).hom (specAlgebraMap k kbar))]
+    [Algebra.IsAlgebraic k kbar] (j₀ : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j₀.toBase).hom (specAlgebraMap k kbar))]
     [Smooth (pullback.snd (Over.mk j₀.toBase).hom (specAlgebraMap k kbar))]
     [Nonempty X.obj] (hℓp : ℓ ≠ p) {K : ℕ}
     (hF : LAdicSheaf.LocalTermsKilledBy B X ℓ f j₀ kbar
@@ -169,8 +169,8 @@ theorem LAdicSheaf.isRoot_div_charpoly_restrictScalarsRep_contragredient_of_comp
       B ℓ f kbar j₀ j _ 1
   refine ⟨hV', ?_⟩
   intro ι z hz
-  have key : ∀ (τ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
-      (hτ : Continuous (restrictScalarsRep b τ)) (j : CompactificationOf (Over.mk f))
+  have key : ∀ (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
+      (hτ : Continuous (restrictScalarsRep b τ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
       [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j
         kbar (LAdicSheaf.representationSheaf B X x (restrictScalarsRep b τ) hτ) 1)],
       letI := (restrictScalarsRepCoefficientSheaf B X x b τ hτ).rationalCohomologyModule f j kbar
@@ -231,14 +231,14 @@ theorem laumonFibreDualityInput_of_uniformInertia (h : LaumonUniformInertiaInput
   obtain ⟨K₀, hF⟩ := LAdicSheaf.exists_localTermsKilledBy_of_basePoint B
     (Stacks.ArtinSchreier.specObject (Polynomial k') B hX') ℓ k'
     (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k'))))
-    (affineLineProjectiveCompactification k') kbar' p' LAdicSheaf.localTermsSmoothBoundaryStalkInput
+    (AlgebraicGeometry.affineLineProjectiveCompactification k') kbar' p' LAdicSheaf.localTermsSmoothBoundaryStalkInput
     hℓp' x' _ hτ (fun L Ω _ _ _ _ _ _ _ _ _ t A _ _ _ _ _ _ _ P _ hA =>
       (hN n hn hpn k' x' hx' a c ha p₀ L Ω t A P hA).1)
   obtain ⟨hV', hroots⟩ :=
     LAdicSheaf.isRoot_div_charpoly_restrictScalarsRep_contragredient_of_compactification B
       (Stacks.ArtinSchreier.specObject (Polynomial k') B hX') ℓ x' E b _ hτ
       (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))) j' kbar' p' n' hcard'
-      (affineLineProjectiveCompactification k') hℓp' hF (hV := hV)
+      (AlgebraicGeometry.affineLineProjectiveCompactification k') hℓp' hF (hV := hV)
   exact ⟨hV', hroots ι'⟩
 
 end Final

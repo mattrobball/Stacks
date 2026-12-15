@@ -42,8 +42,8 @@ open Stacks.Cohomology.GlobalKunneth (baseRing baseSections tensorBase)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans)
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cech.ModuleCupProduct (CoeffRing totalCechComplexFunctorA)
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
-open RingTheory.TorProducts (cycleClass)
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
+open _root_.Stacks.RingTheory.TorProducts (cycleClass)
 open scoped CategoryTheory.Prod
 
 universe u

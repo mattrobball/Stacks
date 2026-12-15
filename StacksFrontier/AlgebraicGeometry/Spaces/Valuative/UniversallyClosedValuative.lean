@@ -28,15 +28,17 @@ the given valuation ring, with no extension of the fraction field and no dominat
 * [Stacks Project, Tag 0A3W](https://stacks.math.columbia.edu/tag/0A3W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- For a quasi-compact separated morphism `f : X ⟶ Y` of algebraic spaces over `S`, universal
@@ -60,3 +62,4 @@ public theorem universallyClosed_tfae_of_isQuasiCompact_of_isSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

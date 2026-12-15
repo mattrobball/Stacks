@@ -75,13 +75,15 @@ each binder still needs.
 * [Stacks Project, Tag 03H0](https://stacks.math.columbia.edu/tag/03H0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The morphism itself is a contraction**, not merely some morphism out of `X`. This is
 `AlgebraicGeometry.isContractionOfExceptionalCurve_of_isIso_blowUpClassifying` with the
@@ -92,16 +94,16 @@ Its predecessor
 `AlgebraicGeometry.exists_isContractionOfExceptionalCurve_of_isIso_blowUpClassifying` discards
 the witness; keeping it is what the second conjunct of [Stacks, Tag 0C2L] needs. -/
 public theorem isContractionOfExceptionalCurve_of_isIso_blowUpClassifying_of_eq
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (y : Y) (hy : IsClosed ({y} : Set Y))
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2) (f : X ⟶ Y)
-    (hfibre : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+    (hfibre : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (hclassify : ∀ g : X ⟶ AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
       g ≫ AlgebraicGeometry.blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
     IsContractionOfExceptionalCurve D f := by
   subst hfibre
   exact isContractionOfExceptionalCurve_of_isIso_blowUpClassifying y hy hreg hdim f
@@ -116,18 +118,18 @@ with its witness kept. What remains carried is `hreg` and `hdim`, that `𝒪_{Y,
 dimension two, `hfibre`, that the scheme-theoretic fibre over `y` is `E`, and `hclassify`, that
 the classifying morphism to the blowup at `y` is an isomorphism. -/
 public theorem isContractionOfExceptionalCurve_of_isProper_of_isIso_blowUpClassifying
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
     (hfibre : ∀ hy : IsClosed ({y} : Set Y),
-      D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+      D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (hclassify : ∀ (hy : IsClosed ({y} : Set Y)) (g : X ⟶ AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
       g ≫ AlgebraicGeometry.blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
     IsContractionOfExceptionalCurve D f :=
   have hy : IsClosed ({y} : Set Y) :=
     isClosed_singleton_of_isProper_of_forall_subschemeι_base_eq e f y hmaps
@@ -144,20 +146,20 @@ This is `AlgebraicGeometry.exists_isContractionOfExceptionalCurve_of_steinCase` 
 existential in both the hypothesis and the conclusion replaced by the morphism, which is what
 identifies the contraction as the Stein factorization of `f`. -/
 public theorem isContractionOfExceptionalCurve_toNormalization_of_steinCase
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x)
-    (H : ∀ (Y' : Scheme.{u}) (_ : IsNoetherian Y') (f' : X ⟶ Y') (_ : IsProper f')
-      (_ : GeometricallyConnected f') (_ : IsIso f'.c) (y' : Y') (_ : IsClosed ({y'} : Set Y'))
+    (H : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsNoetherian Y') (f' : X ⟶ Y') (_ : AlgebraicGeometry.IsProper f')
+      (_ : AlgebraicGeometry.GeometricallyConnected f') (_ : IsIso f'.c) (y' : Y') (_ : IsClosed ({y'} : Set Y'))
       (_ : ∀ z : D.subscheme, f'.base (D.subschemeι.base z) = y')
       (_ : ∀ x ∉ (D.support : Set X), quasiFiniteAt f' x),
       IsContractionOfExceptionalCurve D f') :
     IsContractionOfExceptionalCurve D f.toNormalization := by
   have hconn : _root_.IsConnected (D.support : Set X) :=
-    D.isConnected_support_of_iso_projectiveLineProj k e
+    (AlgebraicGeometry.Scheme.IdealSheafData.isConnected_support_of_iso_projectiveLineProj D k e)
   have hmaps' : ∀ x ∈ (D.support : Set X), f.base x = y :=
-    (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hmaps
+    ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hmaps
   obtain ⟨y', hy'maps, -⟩ :=
     exists_forall_toNormalization_base_eq f (D.support : Set X) hconn y hmaps'
   have := Stacks.SteinFactorization.isProper_toNormalization f
@@ -166,7 +168,7 @@ public theorem isContractionOfExceptionalCurve_toNormalization_of_steinCase
     (Stacks.SteinFactorization.isIso_c_toNormalization_of_isProper f) y'
     (isClosed_singleton_of_isProper_of_forall_base_eq f.toNormalization D.support hconn.1 y'
       hy'maps)
-    ((D.forall_subschemeι_base_eq_iff_forall_mem_support f.toNormalization y').2 hy'maps)
+    (((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f.toNormalization y')).2 hy'maps)
     fun x hx ↦ quasiFiniteAt_toNormalization f x (hqf x hx)
 
 /-- **Both conjuncts of [Stacks, Tag 0C2L]**, at the tag's own four hypotheses on `f`, modulo
@@ -185,28 +187,28 @@ fibre over `y'` be the curve, and `hclassify` that the classifying morphism to t
 `y'` be an isomorphism. Each is asked not of `f` but of every morphism carrying an
 `AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup`. -/
 public theorem isContractionOfExceptionalCurve_toNormalization_of_steinSetup
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x)
-    (hreg : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → IsRegularLocalRing (Y'.presheaf.stalk y'))
-    (hdim : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ringKrullDim (Y'.presheaf.stalk y') = 2)
-    (hfibre : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ∀ hy' : IsClosed ({y'} : Set Y'),
-        D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')).comap f')
-    (hclassify : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ∀ (hy' : IsClosed ({y'} : Set Y'))
+    (hreg : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → IsRegularLocalRing (Y'.presheaf.stalk y'))
+    (hdim : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ringKrullDim (Y'.presheaf.stalk y') = 2)
+    (hfibre : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ∀ hy' : IsClosed ({y'} : Set Y'),
+        D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')).comap f')
+    (hclassify : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ∀ (hy' : IsClosed ({y'} : Set Y'))
         (g : X ⟶ AlgebraicGeometry.blowUp
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y'))),
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y'))),
         g ≫ AlgebraicGeometry.blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) = f' → IsIso g) :
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) = f' → IsIso g) :
     IsContractionOfExceptionalCurve D f.toNormalization := by
   refine isContractionOfExceptionalCurve_toNormalization_of_steinCase e f y hmaps hqf ?_
   intro Y' hY' f' hf' hgc hc y' hy' hmaps' hqf'
-  have hsetup : D.IsSteinContractionSetup f' y' := ⟨hY', hf', hgc, hc, hy', hmaps', hqf'⟩
+  have hsetup : (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') := ⟨hY', hf', hgc, hc, hy', hmaps', hqf'⟩
   exact isContractionOfExceptionalCurve_of_isProper_of_isIso_blowUpClassifying hE f' y'
     hmaps' (hreg Y' f' y' hsetup) (hdim Y' f' y' hsetup)
     (fun _ ↦ hfibre Y' f' y' hsetup _) (fun _ ↦ hclassify Y' f' y' hsetup _)
@@ -222,28 +224,28 @@ the Stein factorization of `f` presented through its characterisation instead of
 `AlgebraicGeometry.Scheme.Hom.normalization`. The four binders are the same, and the tag is not
 registered. -/
 public theorem exists_isContractionOfExceptionalCurve_isSteinFactorization_of_steinSetup
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x)
-    (hreg : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → IsRegularLocalRing (Y'.presheaf.stalk y'))
-    (hdim : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ringKrullDim (Y'.presheaf.stalk y') = 2)
-    (hfibre : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ∀ hy' : IsClosed ({y'} : Set Y'),
-        D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')).comap f')
-    (hclassify : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ∀ (hy' : IsClosed ({y'} : Set Y'))
+    (hreg : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → IsRegularLocalRing (Y'.presheaf.stalk y'))
+    (hdim : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ringKrullDim (Y'.presheaf.stalk y') = 2)
+    (hfibre : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ∀ hy' : IsClosed ({y'} : Set Y'),
+        D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')).comap f')
+    (hclassify : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ∀ (hy' : IsClosed ({y'} : Set Y'))
         (g : X ⟶ AlgebraicGeometry.blowUp
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y'))),
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y'))),
         g ≫ AlgebraicGeometry.blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) = f' → IsIso g) :
-    ∃ (Z : Scheme.{u}) (b : X ⟶ Z) (π : Z ⟶ Y), b ≫ π = f ∧ IsIso b.c ∧ IsIntegralHom π ∧
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) = f' → IsIso g) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ Z) (π : Z ⟶ Y), b ≫ π = f ∧ IsIso b.c ∧ AlgebraicGeometry.IsIntegralHom π ∧
       IsContractionOfExceptionalCurve D b :=
   ⟨f.normalization, f.toNormalization, f.fromNormalization,
-    Scheme.Hom.toNormalization_fromNormalization f,
+    AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f,
     Stacks.SteinFactorization.isIso_c_toNormalization_of_isProper f,
     inferInstance,
     isContractionOfExceptionalCurve_toNormalization_of_steinSetup hE f y hmaps hqf hreg hdim
@@ -252,3 +254,4 @@ public theorem exists_isContractionOfExceptionalCurve_isSteinFactorization_of_st
 end AlgebraicGeometry
 
 end
+end Stacks

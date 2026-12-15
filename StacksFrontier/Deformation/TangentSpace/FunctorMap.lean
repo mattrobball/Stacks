@@ -34,9 +34,10 @@ derivations along `f`:
 * [Stacks Project, Tag 06ST](https://stacks.math.columbia.edu/tag/06ST)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -106,3 +107,4 @@ theorem tangentSpaceMapArtinian_apply
 end Deformation
 
 end
+end Stacks

@@ -98,7 +98,7 @@ namespace SheafOfModules
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
 /-- A section of a zero sheaf of modules is zero. -/
-theorem eq_zero_of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) (X : Cᵒᵖ)
+theorem _root_.Stacks.Root.SheafOfModules.eq_zero_of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) (X : Cᵒᵖ)
     (x : M.val.obj X) : x = 0 := by
   have h : (𝟙 M : M ⟶ M) = 0 := (IsZero.iff_id_eq_zero M).1 hM
   have h2 := congrArg (fun k : M ⟶ M => k.val.app X x) h
@@ -106,29 +106,29 @@ theorem eq_zero_of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) (X : Cᵒ�
 
 /-- The universe lift used for global presentations carries a zero sheaf of modules to a zero
 sheaf of modules: its sections are universe lifts of zero modules. -/
-theorem isZero_uliftForPresentation {M : SheafOfModules.{m} R} (hM : IsZero M) :
-    IsZero (uliftForPresentation.{u, v, r, m, t} M) := by
+theorem _root_.Stacks.SheafOfModules.isZero_uliftForPresentation {M : SheafOfModules.{m} R} (hM : IsZero M) :
+    IsZero (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, t} M) := by
   rw [IsZero.iff_id_eq_zero]
   ext X x
   change x = 0
-  exact ULift.ext (eq_zero_of_isZero hM X x.down)
+  exact ULift.ext (Stacks.Root.SheafOfModules.eq_zero_of_isZero hM X x.down)
 
 /-- Restriction to a slice of the site carries a zero sheaf of modules to a zero sheaf of
 modules: it preserves the zero morphisms, hence the identity of a zero object. -/
-theorem isZero_over {M : SheafOfModules.{m} R} (hM : IsZero M) (U : C) :
+theorem _root_.Stacks.SheafOfModules.isZero_over {M : SheafOfModules.{m} R} (hM : IsZero M) (U : C) :
     IsZero (M.over U) := by
   have : (overFunctor R U).PreservesZeroMorphisms := ⟨fun _ _ => by ext X x; rfl⟩
   exact (overFunctor R U).map_isZero hM
 
 /-- A zero sheaf of modules has a global presentation: it is the cokernel of the zero map
 between two empty coproducts of copies of the structure sheaf. -/
-theorem hasGlobalPresentation_of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
-    M.HasGlobalPresentation := by
-  have hP : IsZero (uliftForPresentation.{u, v, r, m, max u v r} M) :=
-    isZero_uliftForPresentation hM
+theorem _root_.Stacks.SheafOfModules.hasGlobalPresentation_of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
+    (Stacks.SheafOfModules.HasGlobalPresentation M) := by
+  have hP : IsZero (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M) :=
+    Stacks.SheafOfModules.isZero_uliftForPresentation hM
   refine ⟨PEmpty.{max u v r m + 1}, PEmpty.{max u v r m + 1},
-    uliftForPresentation.{u, v, r, m, max u v r} M,
-    uliftForPresentation.{u, v, r, m, max u v r} M,
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M,
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M,
     fun i => i.elim, fun i => i.elim, ⟨?_⟩, ⟨?_⟩, 0, 0, by rw [zero_comp], ⟨?_⟩⟩
   · exact Cofan.IsColimit.mk _ (fun _ => 0) (fun _ j => j.elim)
       (fun _ k _ => hP.eq_of_src k 0)
@@ -140,11 +140,11 @@ theorem hasGlobalPresentation_of_isZero {M : SheafOfModules.{m} R} (hM : IsZero 
 
 /-- A zero sheaf of modules is quasi-coherent: every object of the site is covered by itself,
 and the restriction of a zero module to any slice is again zero, hence globally presented. -/
-theorem IsQuasicoherentOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
-    M.IsQuasicoherentOnSite where
+theorem _root_.Stacks.SheafOfModules.IsQuasicoherentOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation U := by
     refine ⟨ULift.{max u v} PUnit, fun _ => U, fun _ => 𝟙 U, ?_,
-      fun _ => hasGlobalPresentation_of_isZero (isZero_over hM U)⟩
+      fun _ => Stacks.SheafOfModules.hasGlobalPresentation_of_isZero (Stacks.SheafOfModules.isZero_over hM U)⟩
     have htop : Sieve.ofArrows (fun _ : ULift.{max u v} PUnit => U) (fun _ => 𝟙 U) = ⊤ := by
       refine le_antisymm le_top fun Z g _ => ?_
       rw [Sieve.mem_ofArrows_iff]
@@ -153,27 +153,27 @@ theorem IsQuasicoherentOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : IsZero 
     exact J.top_mem U
 
 /-- Quasi-coherence of sheaves of modules contains a zero object. -/
-instance isQuasicoherentOnSite_containsZero [HasZeroObject (SheafOfModules.{m} R)] :
-    (isQuasicoherentOnSite.{u, v, r, m} R).ContainsZero where
+instance _root_.Stacks.SheafOfModules.isQuasicoherentOnSite_containsZero [HasZeroObject (SheafOfModules.{m} R)] :
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ContainsZero where
   exists_zero := by
     obtain ⟨Z, hZ⟩ := HasZeroObject.zero (C := SheafOfModules.{m} R)
-    exact ⟨Z, hZ, IsQuasicoherentOnSite.of_isZero hZ⟩
+    exact ⟨Z, hZ, Stacks.SheafOfModules.IsQuasicoherentOnSite.of_isZero hZ⟩
 
 section Reduction
 
 variable (R)
 variable [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
-  [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderKernels]
-  [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels]
-  [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderFiniteProducts]
+  [(Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderKernels]
+  [(Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels]
+  [(Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderFiniteProducts]
 
 /-- The inclusion of the quasi-coherent modules into all modules is left exact, as soon as
 quasi-coherence is closed under kernels and finite products: it then creates kernels, and a
 functor between preadditive categories preserving kernels preserves all finite limits. -/
-theorem preservesFiniteLimits_ι_isQuasicoherentOnSite :
-    PreservesFiniteLimits (isQuasicoherentOnSite.{u, v, r, m} R).ι :=
-  have : ∀ ⦃X Y : (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory⦄ (f : X ⟶ Y),
-      PreservesLimit (parallelPair f 0) (isQuasicoherentOnSite.{u, v, r, m} R).ι :=
+theorem _root_.Stacks.SheafOfModules.preservesFiniteLimits_ι_isQuasicoherentOnSite :
+    PreservesFiniteLimits (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ι :=
+  have : ∀ ⦃X Y : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory⦄ (f : X ⟶ Y),
+      PreservesLimit (parallelPair f 0) (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ι :=
     fun {_ _} f => ObjectProperty.preservesKernels_ι _ f
   CategoryTheory.Functor.preservesFiniteLimits_of_preservesKernels _
 
@@ -181,8 +181,8 @@ theorem preservesFiniteLimits_ι_isQuasicoherentOnSite :
 site form an abelian category as soon as quasi-coherence is closed under kernels, cokernels
 and finite products.  Closure under zero is `SheafOfModules.isQuasicoherentOnSite_containsZero`
 and is not a hypothesis. -/
-@[instance_reducible] noncomputable def abelian_fullSubcategory_isQuasicoherentOnSite :
-    Abelian (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
+@[instance_reducible] noncomputable def _root_.Stacks.SheafOfModules.abelian_fullSubcategory_isQuasicoherentOnSite :
+    Abelian (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
   inferInstance
 
 /-- **Stacks 077V, part (1), reduced.**  The quasi-coherent modules on a site form a
@@ -194,22 +194,22 @@ Exactness of the filtered colimits is not a hypothesis: they are computed in the
 category of all modules, where they are exact by Stacks 03DB, and the inclusion is left exact
 by `SheafOfModules.preservesFiniteLimits_ι_isQuasicoherentOnSite` and reflects finite limits
 because it is fully faithful. -/
-theorem isGrothendieckAbelian_fullSubcategory_isQuasicoherentOnSite
+theorem _root_.Stacks.SheafOfModules.isGrothendieckAbelian_fullSubcategory_isQuasicoherentOnSite
     [LocallySmall.{m} (SheafOfModules.{m} R)]
     (hfc : ∀ (K : Type m) [SmallCategory K] [IsFiltered K],
-      (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K)
-    [HasSeparator (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory] :
-    IsGrothendieckAbelian.{m} (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory := by
-  have hsmall : LocallySmall.{m} (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
-    locallySmall_of_faithful (isQuasicoherentOnSite.{u, v, r, m} R).ι
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K)
+    [HasSeparator (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory] :
+    IsGrothendieckAbelian.{m} (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory := by
+  have hsmall : LocallySmall.{m} (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
+    locallySmall_of_faithful (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ι
   have hcolim : HasFilteredColimitsOfSize.{m, m}
-      (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
     ⟨fun K _ _ => have := hfc K; inferInstance⟩
-  have hι := preservesFiniteLimits_ι_isQuasicoherentOnSite R
-  have hab5 : AB5OfSize.{m, m} (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
+  have hι := Stacks.SheafOfModules.preservesFiniteLimits_ι_isQuasicoherentOnSite R
+  have hab5 : AB5OfSize.{m, m} (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory :=
     ⟨fun K _ _ => have := hfc K
       HasExactColimitsOfShape.domain_of_functor K
-        (isQuasicoherentOnSite.{u, v, r, m} R).ι⟩
+        (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ι⟩
   exact ⟨hsmall, hcolim, hab5, inferInstance⟩
 
 end Reduction
@@ -218,37 +218,37 @@ end SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- Presheaves of abelian groups on the small étale ringed site of an algebraic space over
 `Scheme.{u}` have sheafifications in every universe at least `u + 1`: the site has its objects
 in `Type (u + 1)` and its morphisms in `Type u`. -/
-theorem hasSheafify_smallEtaleRingedSite_addCommGrpCat :
-    HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{max (u + 1) m} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat (smallEtaleRingedSite B S hS F hF).J
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedSite_addCommGrpCat :
+    HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{max (u + 1) m} :=
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J
 
 /-- On the small étale ringed site of an algebraic space, the local equivalences of presheaves
 of abelian groups in any universe at least `u + 1` are exactly the locally bijective morphisms;
 the site is essentially small at `u`. -/
-theorem wEqualsLocallyBijective_smallEtaleRingedSite_addCommGrpCat :
-    ((smallEtaleRingedSite B S hS F hF).J).WEqualsLocallyBijective
+theorem _root_.Stacks.AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedSite_addCommGrpCat :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u} _
 
 section Closure
 
-variable [HasWeakSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
-  [((smallEtaleRingedSite B S hS F hF).J).WEqualsLocallyBijective AddCommGrpCat.{m}]
-  [(SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
+variable [HasWeakSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
+  [((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J).WEqualsLocallyBijective AddCommGrpCat.{m}]
+  [(Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
     ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderKernels]
-  [(SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderKernels]
+  [(Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
     ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels]
-  [(SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels]
+  [(Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
     ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderFiniteProducts]
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderFiniteProducts]
 
 /-- **Stacks 077V, part (1), abelian structure, reduced to Stacks 03M1.**  The quasi-coherent
 modules on an algebraic space form an abelian category as soon as quasi-coherence on its small
@@ -258,9 +258,9 @@ The two sheafification hypotheses on the module universe are instances at `m = u
 `AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify`, and hold in every universe at
 least `u + 1` by `AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedSite_addCommGrpCat` and
 `AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedSite_addCommGrpCat`. -/
-@[instance_reducible] noncomputable def quasicoherentSheaves_abelian_of_closure :
-    Abelian (QuasicoherentSheaves.{u, m} B S hS F hF) :=
-  SheafOfModules.abelian_fullSubcategory_isQuasicoherentOnSite _
+@[instance_reducible] noncomputable def _root_.Stacks.AlgebraicGeometry.Space.quasicoherentSheaves_abelian_of_closure :
+    Abelian (Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, m} B S hS F hF) :=
+  Stacks.SheafOfModules.abelian_fullSubcategory_isQuasicoherentOnSite _
 
 /-- **Stacks 077V, part (1), reduced to Stacks 03M1, 03M3 and 077U.**  The quasi-coherent
 modules on an algebraic space form a Grothendieck abelian category as soon as quasi-coherence
@@ -271,15 +271,15 @@ separator.
 Local smallness is automatic in every module universe at least `u + 1`, where a hom type of
 modules on the site is already a type of that universe; at `m = u` it is not, and is the one
 hypothesis here that is a universe condition rather than mathematics. -/
-theorem quasicoherentSheaves_isGrothendieckAbelian_of_closure
-    [LocallySmall.{m} (Modules.{u, m} B S hS F hF)]
-    [HasSeparator (QuasicoherentSheaves.{u, m} B S hS F hF)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasicoherentSheaves_isGrothendieckAbelian_of_closure
+    [LocallySmall.{m} (Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)]
+    [HasSeparator (Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, m} B S hS F hF)]
     (hfc : ∀ (K : Type m) [SmallCategory K] [IsFiltered K],
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderColimitsOfShape K) :
-    IsGrothendieckAbelian.{m} (QuasicoherentSheaves.{u, m} B S hS F hF) :=
-  SheafOfModules.isGrothendieckAbelian_fullSubcategory_isQuasicoherentOnSite _ hfc
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderColimitsOfShape K) :
+    IsGrothendieckAbelian.{m} (Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, m} B S hS F hF) :=
+  Stacks.SheafOfModules.isGrothendieckAbelian_fullSubcategory_isQuasicoherentOnSite _ hfc
 
 end Closure
 

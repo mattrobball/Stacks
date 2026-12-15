@@ -30,9 +30,11 @@ this gives the localization statement at `a / f ^ n` itself.
 
 @[expose] public section
 
+namespace Stacks
 open DirectSum Stacks.GradedLocalization
 
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 universe u v w t
 
@@ -95,3 +97,4 @@ public lemma isLocalizedModule_degreeZeroMap_of_pow (f g : S) (d e : ℕ) (hd : 
   exact isLocalizedModule_degreeZeroMap 𝒜 𝒨 f g d e hd he hf hg hfg
 
 end ProjectiveSpectrum
+end Stacks

@@ -47,13 +47,15 @@ the big fppf site over `S`, finite locally free of degree `d` over `X_S`.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable (d : ℕ) [NeZero d]
 
@@ -64,7 +66,7 @@ noncomputable def universalStructure : FiniteFreeAlgebra Γ(scheme.{u} d, ⊤) d
 
 /-- Extending the scalars of the tautological structure along a point `x : T ⟶ X` gives the free
 `d`-dimensional algebra structure over `Γ(T, 𝒪_T)` that `x` classifies. -/
-theorem map_universalStructure {T : Scheme.{u}} (x : T ⟶ scheme.{u} d) :
+theorem map_universalStructure {T : AlgebraicGeometry.Scheme.{u}} (x : T ⟶ scheme.{u} d) :
     FiniteFreeAlgebra.map x.appTop.hom (universalStructure.{u} d) =
       (representation.{u} d).equiv T x := by
   rw [universalStructure, (representation.{u} d).naturality x (𝟙 _), Category.comp_id]
@@ -90,23 +92,24 @@ instance countable_universalSections : Countable ↥Γ(scheme.{u} d, ⊤) := by
     exact max_le (max_le Cardinal.mk_le_aleph0 Cardinal.mk_le_aleph0) le_rfl
   have huniv : Countable (universalRing d) := Ideal.Quotient.mk_surjective.countable
   exact Countable.of_equiv _
-    (Scheme.ΓSpecIso
+    (AlgebraicGeometry.Scheme.ΓSpecIso
       (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv.symm.toEquiv
 
 /-- The projection of the scheme `X_S` of structure constants over `S` to the scheme `X` of
 structure constants over the integers. -/
-noncomputable abbrev structureConstantsProj (S : Scheme.{u}) :
+noncomputable abbrev structureConstantsProj (S : AlgebraicGeometry.Scheme.{u}) :
     (structureConstantsBaseChange.{u} d S).left ⟶ scheme.{u} d :=
-  pullback.fst (specULiftZIsTerminal.from (scheme.{u} d)) (specULiftZIsTerminal.from S)
+  pullback.fst (AlgebraicGeometry.specULiftZIsTerminal.from (scheme.{u} d)) (AlgebraicGeometry.specULiftZIsTerminal.from S)
 
 /-- The base change of the universal degree-`d` cover to the scheme `X_S` of structure constants
 over a scheme `S`. -/
-noncomputable abbrev universalCoverBaseChange (S : Scheme.{u}) : Scheme.{u} :=
+noncomputable abbrev universalCoverBaseChange (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.{u} :=
   pullback (universalCoverHom.{u} d) (structureConstantsProj.{u} d S)
 
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FiniteFreeAlgebra
 
@@ -115,19 +118,19 @@ theorem contains_universalCover (𝒞 : BigFppfSite.{u}) (d : ℕ) [NeZero d] :
     𝒞.Contains (specCover (universalStructure.{u} d)).left := by
   have : Countable (Carrier (universalStructure.{u} d)) :=
     Countable.of_equiv _ (Carrier.coordLinearEquiv (universalStructure.{u} d)).toEquiv.symm
-  change (Spec (CommRingCat.of (Carrier (universalStructure.{u} d)))).size < 𝒞.cutoff
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (Carrier (universalStructure.{u} d))))) < 𝒞.cutoff
   rw [Scheme.size_Spec]
   exact max_lt 𝒞.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt 𝒞.aleph0_lt_cutoff)
 
 /-- The base change of the universal degree-`d` cover to `X_S` belongs to the big fppf site of
 `S`. -/
-theorem contains_universalCoverBaseChange (𝒞 : BigFppfSite.{u}) (S : Scheme.{u})
+theorem contains_universalCoverBaseChange (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : 𝒞.Contains S) (d : ℕ) [NeZero d] :
     𝒞.Contains (universalCoverBaseChange.{u} d S) :=
   Scheme.size_pullback_lt _ _ (contains_universalCover 𝒞 d)
     (contains_structureConstantsBaseChange 𝒞 S d hS)
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
 
 /-- The base change of the universal degree-`d` cover to `X_S`, read as an object of the big
 fppf site over `S`. -/
@@ -161,3 +164,4 @@ theorem isFiniteLocallyFreeOfRank_universalCoverSiteHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

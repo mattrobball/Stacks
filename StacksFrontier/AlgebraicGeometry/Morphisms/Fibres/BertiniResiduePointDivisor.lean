@@ -73,15 +73,15 @@ namespace AlgebraicGeometry
 
 /-- **The canonical morphism `Spec κ(y) → Y` on global sections** is the evaluation at `y`
 followed by the comparison of `κ(y)` with the global sections of its spectrum. -/
-theorem Scheme.appTop_fromSpecResidueField {Y : Scheme.{u}} (y : Y) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.appTop_fromSpecResidueField {Y : Scheme.{u}} (y : Y) :
     (Y.fromSpecResidueField y).appTop =
       Y.Γevaluation y ≫ (Scheme.ΓSpecIso (Y.residueField y)).inv :=
   CommRingCat.hom_ext (RingHom.ext fun u =>
-    Scheme.fromSpecResidueField_appTop_apply y u)
+    Stacks.AlgebraicGeometry.Scheme.fromSpecResidueField_appTop_apply y u)
 
 /-- **The canonical morphism `Spec κ(y) → Y` followed by a morphism to an affine scheme** is the
 spectrum of the structure map of `κ(y)` as an `R`-algebra. -/
-theorem fromSpecResidueField_comp_eq_Spec_map_algebraMap (R : Type u) [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.fromSpecResidueField_comp_eq_Spec_map_algebraMap (R : Type u) [CommRing R]
     {Y : Scheme.{u}} (g : Y ⟶ Spec (.of R)) (y : Y) :
     letI : Algebra R ↥(Y.residueField y) :=
       ((Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop ≫ Y.Γevaluation y).hom.toAlgebra
@@ -95,7 +95,7 @@ theorem fromSpecResidueField_comp_eq_Spec_map_algebraMap (R : Type u) [CommRing 
       (Scheme.ΓSpecIso (.of R)).inv ≫
         (Spec.map (CommRingCat.ofHom (algebraMap R ↥(Y.residueField y)))).appTop := by
     rw [← Scheme.ΓSpecIso_inv_naturality, RingHom.algebraMap_toAlgebra,
-      Scheme.appTop_fromSpecResidueField]
+      Stacks.AlgebraicGeometry.Scheme.appTop_fromSpecResidueField]
     simp only [Category.assoc, CommRingCat.ofHom_hom, CommRingCat.of_carrier]
   rw [Scheme.Hom.comp_appTop]
   exact (cancel_epi _).mp key
@@ -134,9 +134,9 @@ theorem parameterPoint_residueCoord (s : D.parameterBase) :
     D.parameterPoint (D.residueCoord s) = D.parameterBase.fromSpecResidueField s := by
   refine AffineSpace.hom_ext ?_ fun i => ?_
   · rw [D.parameterPoint_comp_base]
-    exact (fromSpecResidueField_comp_eq_Spec_map_algebraMap D.k
+    exact (AlgebraicGeometry.fromSpecResidueField_comp_eq_Spec_map_algebraMap D.k
       (𝔸(D.basisIndex; Spec (.of D.k)) ↘ Spec (.of D.k)) s).symm
-  · rw [D.parameterPoint_appTop_coord, Scheme.fromSpecResidueField_appTop_apply]
+  · rw [D.parameterPoint_appTop_coord, AlgebraicGeometry.Scheme.fromSpecResidueField_appTop_apply]
     simp only [residueCoord, CommRingCat.of_carrier]
 
 /-- **The divisor of the residue coordinates of a point of the parameter space** — the fibre of

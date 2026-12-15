@@ -61,11 +61,12 @@ content of a tag.
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TotalRowComparison
 
@@ -278,3 +279,4 @@ public def rowZeroHomologyIsoColumnZero_of_rowComparison
 end StacksDraft.TotalRowComparison
 
 end
+end Stacks

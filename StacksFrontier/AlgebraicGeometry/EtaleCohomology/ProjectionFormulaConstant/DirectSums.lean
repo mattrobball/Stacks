@@ -58,7 +58,7 @@ attribute [local instance] Stacks.PointRingedSite.ev_faithful
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open AlgebraicGeometry.RingedToposHom
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom
 open Stacks.EtaleCohomology.EtaleCoefficients
 open Stacks.Cohomology.SiteModules
 open Stacks.Cohomology.InjectiveModuleSheafAcyclicity
@@ -102,13 +102,13 @@ def pushforwardSectionsIso :
     pushforwardModules (X := ringedTopos Λ X) (Y := pointRingedTopos Λ) (toPoint Λ X) ⋙
         pointSections Λ ≅
       SheafOfModules.toSheaf.{u + 1} (etaleRing Λ X) ⋙
-        (sheafSections (topology X) AddCommGrpCat.{u + 1}).obj (op (terminal X)) :=
+        (sheafSections (topology X) AddCommGrpCat.{u + 1}).obj (op (EtaleCoefficients.terminal X)) :=
   Functor.isoWhiskerLeft _ (globalSectionsPointIso Λ).symm ≪≫ (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (Stacks.Cohomology.LerayOfToposHom.pushforwardModulesCompGlobalSectionsIso.{u + 1, u + 1,
         u + 1, u + 1, 0, 0} (toPoint Λ X)) _ ≪≫
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (restrictScalarsForgetIso _) ≪≫
-    globalSectionsForgetIsoOfIsTerminal (etaleRing Λ X) (terminalIsTerminal X)
+    globalSectionsForgetIsoOfIsTerminal (etaleRing Λ X) (EtaleCoefficients.terminalIsTerminal X)
 
 
 /-- The degreewise direct image of sheaves of modules to the point. -/
@@ -144,13 +144,13 @@ attribute [local instance] Stacks.Cohomology.ColimitsOfCohomology.additive_sheaf
 over `X`. -/
 theorem rightAcyclic_sections_toSheaf (I : SheafOfModules.{u + 1} (etaleRing Λ X))
     (_ : Injective I) :
-    ((sheafSections (topology X) AddCommGrpCat.{u + 1}).obj (op (terminal X))).rightAcyclic
-      ((SheafOfModules.toSheaf.{u + 1} (etaleRing Λ X)).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections (topology X) AddCommGrpCat.{u + 1}).obj (op (EtaleCoefficients.terminal X)))
+      ((SheafOfModules.toSheaf.{u + 1} (etaleRing Λ X)).obj I)) := by
   refine (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2 ?_
   intro p hp
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by lia⟩
   exact isZero_rightDerived_sections_toSheaf_succ.{0, u + 1, u + 1} (topology X) (etaleRing Λ X) I
-    (terminal X) q
+    (EtaleCoefficients.terminal X) q
 
 /-- **The higher direct images to the point, read on sections over the point, are the étale
 cohomology groups of the underlying abelian sheaf.** -/
@@ -162,8 +162,8 @@ def rightDerivedPushforwardIso (q : ℕ) :
       (pushforwardSectionsIso Λ X) q ≪≫
     Stacks.Cohomology.AcyclicCollapse.rightDerivedCompIsoOfAcyclic _ _
       (rightAcyclic_sections_toSheaf Λ X) q ≪≫
-    Functor.isoWhiskerLeft _ (Functor.rightDerivedIsoOfNatIso
-      (Sheaf.ΓNatIsoSheafSections (topology X) _ (terminalIsTerminal X)).symm q ≪≫
+    Functor.isoWhiskerLeft _ (CategoryTheory.Functor.rightDerivedIsoOfNatIso
+      (Sheaf.ΓNatIsoSheafSections (topology X) _ (EtaleCoefficients.terminalIsTerminal X)).symm q ≪≫
         rightDerivedΓSiteIso X q)
 
 
@@ -215,7 +215,7 @@ theorem preservesColimitsOfShape_rightDerived_pushforwardToPoint (q : ℕ) (I : 
 /-- **Finite cohomological dimension of `X` and torsion coefficients bound the higher direct
 images to the point.** -/
 theorem exists_isZero_rightDerived_pushforwardToPoint
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ) :
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ M : SheafOfModules.{u + 1} (etaleRing Λ X),
       IsZero (((pushforwardToPoint Λ X).rightDerived q).obj M) := by
   obtain ⟨d, hd⟩ := exists_isZero_rightDerived_Γ_site X hcd
@@ -231,7 +231,7 @@ theorem exists_isZero_rightDerived_pushforwardToPoint
 with direct sums when `X` is quasi-compact and quasi-separated with `cd(X) < ∞` and `Λ` is a
 torsion ring. This is [Stacks, Tag 0F11] (2). -/
 theorem preservesColimitsOfShape_derivedPushforward_toPoint
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
     (I : Type (u + 1)) :
     PreservesColimitsOfShape (Discrete I)
       (Stacks.Cohomology.DerivedPushforward.derivedPushforward (X := ringedTopos Λ X)

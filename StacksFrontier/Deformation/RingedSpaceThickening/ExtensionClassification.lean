@@ -95,9 +95,10 @@ once, in term mode, rather than inside every `rw`.
 * [Stacks Project, Tag 0A75](https://stacks.math.columbia.edu/tag/0A75)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Preadditive
 open Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -105,6 +106,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 section Biprod
 
@@ -772,3 +774,4 @@ theorem preservesFiniteLimits_modulePushforward :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

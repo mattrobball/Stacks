@@ -57,13 +57,15 @@ makes the conclusion independent of which witness is used.
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsQuasiProjective
 
@@ -75,24 +77,24 @@ Finite type is stable under base change, which is the finite-type half of [Stack
 and the pullback along `X' ⟶ X` of a sheaf ample relative to `f` is ample relative to `f'`,
 which is [Stacks, Tag 0893] in the form `Stacks.AmpleBridge.relativelyAmpleBaseChange`. -/
 @[stacks 0B3G]
-public theorem of_isPullback {X S X' S' : Scheme.{u}} {p : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S}
+public theorem of_isPullback {X S X' S' : AlgebraicGeometry.Scheme.{u}} {p : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S}
     {g : S' ⟶ S} (hsq : IsPullback p f' f g) (hf : IsQuasiProjective f) :
     IsQuasiProjective f' := by
   obtain ⟨L, hL, hLA⟩ := hf.exists_isRelativelyAmple
   have hLi :
       AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   have hLp : AlgebraicGeometry.SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
-      ((Scheme.Modules.pullback p).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L) :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback p.toLRSHom.toShHom L
-  refine ⟨⟨MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) hsq hf.locallyOfFiniteType,
-      MorphismProperty.of_isPullback (P := @QuasiCompact) hsq hf.quasiCompact⟩,
-    (Scheme.Modules.pullback p).obj L, hLp, ?_⟩
+  refine ⟨⟨MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType) hsq hf.locallyOfFiniteType,
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) hsq hf.quasiCompact⟩,
+    (AlgebraicGeometry.Scheme.Modules.pullback p).obj L, hLp, ?_⟩
   exact Stacks.AmpleBridge.relativelyAmpleBaseChange hsq L hLA
 
 /-- **[Stacks, Tag 0B3G] for the chosen fibre product.** The base change
 `pullback.snd f g : X ×_S S' ⟶ S'` of a quasi-projective morphism `f : X ⟶ S` along any
 `g : S' ⟶ S` is quasi-projective. -/
-public theorem pullback_snd {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+public theorem pullback_snd {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (hf : IsQuasiProjective f) : IsQuasiProjective (pullback.snd f g) :=
   of_isPullback (IsPullback.of_hasPullback f g) hf
 
@@ -101,3 +103,4 @@ end IsQuasiProjective
 end AlgebraicGeometry
 
 end
+end Stacks

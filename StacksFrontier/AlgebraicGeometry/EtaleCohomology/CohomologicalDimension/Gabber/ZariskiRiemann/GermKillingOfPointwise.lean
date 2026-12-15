@@ -59,10 +59,11 @@ all the germs at once.
 * [Stacks Project, Tag 01UA](https://stacks.math.columbia.edu/tag/01UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -82,7 +83,7 @@ private theorem etale_pullbackMap_etale {B : Type u} [CommRing B] (M : ProperMod
       h.left (𝟙 _) (𝟙 _)
       (by rw [Category.comp_id]; exact (MorphismProperty.Over.w h).symm) (by simp)) :=
   MorphismProperty.pullbackMap (P := @Etale) (inferInstance : Etale h.left)
-    (inferInstance : Etale (𝟙 (pullback M.f x))) (MorphismProperty.Over.w h).symm
+    (inferInstance : Etale (𝟙 (Limits.pullback M.f x))) (MorphismProperty.Over.w h).symm
     (Category.id_comp _).symm
 
 variable {B : Type u} [CommRing B] [IsDomain B] (M : ProperModel B)
@@ -93,22 +94,22 @@ is a Noetherian space: it is quasi-compact, and étale over `Y_Ω`, which is of 
 the field `Ω`. -/
 theorem noetherianSpace_pullback_etale {Ω : Type u} [Field Ω] (x : Spec (.of Ω) ⟶ Spec (.of B))
     (V : M.Y.Etale) [CompactSpace V.left] :
-    NoetherianSpace ↥(pullback V.hom (pullback.fst M.f x)) := by
+    NoetherianSpace ↥(Limits.pullback V.hom (pullback.fst M.f x)) := by
   have : IsAffineHom x := isAffineHom_of_isAffine x
   have : QuasiCompact (pullback.fst M.f x) := inferInstance
   have : QuasiCompact (pullback.fst V.hom (pullback.fst M.f x)) := inferInstance
   have : CompactSpace ((𝟭 Scheme).obj V.left) := ‹CompactSpace V.left›
-  have : CompactSpace ↥(pullback V.hom (pullback.fst M.f x)) :=
+  have : CompactSpace ↥(Limits.pullback V.hom (pullback.fst M.f x)) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst V.hom (pullback.fst M.f x))
   have hP : LocallyOfFiniteType M.f := M.isProper.toLocallyOfFiniteType
   have hΩ : IsLocallyNoetherian (Spec (.of Ω)) := inferInstance
   have h₁ : LocallyOfFiniteType (pullback.snd M.f x) :=
     locallyOfFiniteType_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback M.f x) hP
-  have : IsLocallyNoetherian (pullback M.f x) :=
+  have : IsLocallyNoetherian (Limits.pullback M.f x) :=
     @LocallyOfFiniteType.isLocallyNoetherian _ _ (pullback.snd M.f x) h₁ hΩ
-  have : IsLocallyNoetherian (pullback V.hom (pullback.fst M.f x)) :=
+  have : IsLocallyNoetherian (Limits.pullback V.hom (pullback.fst M.f x)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd V.hom (pullback.fst M.f x))
-  have : IsNoetherian (pullback V.hom (pullback.fst M.f x)) := {}
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback V.hom (pullback.fst M.f x)) := {}
   exact IsNoetherian.noetherianSpace
 
 omit [IsDomain B] in
@@ -140,7 +141,7 @@ compact. -/
 theorem exists_finite_germ_cover_of_compactSpace {Ω : Type u} [Field Ω]
     (x : Spec (.of Ω) ⟶ Spec (.of B)) (V : M.Y.Etale) [CompactSpace V.left]
     (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op V))
-    (hpt : ∀ z : ↥(pullback V.hom (pullback.fst M.f x)),
+    (hpt : ∀ z : ↥(Limits.pullback V.hom (pullback.fst M.f x)),
       (¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
           pullback.snd V.hom (pullback.fst M.f x) z ∈
             Scheme.trdegLESet Ω (pullback.snd M.f x) a) →
@@ -148,7 +149,7 @@ theorem exists_finite_germ_cover_of_compactSpace {Ω : Type u} [Field Ω]
         (∃ (M' : ProperModel B) (φ : Refinement M' M),
           φ.Kills F q (germHom W
             ((((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.map h.op g))) ∧
-        ∃ z' : ↥(pullback W.hom (pullback.fst M.f x)),
+        ∃ z' : ↥(Limits.pullback W.hom (pullback.fst M.f x)),
           pullback.map W.hom (pullback.fst M.f x) V.hom (pullback.fst M.f x)
             h.left (𝟙 _) (𝟙 _)
             (by rw [Category.comp_id]; exact (MorphismProperty.Over.w h).symm)
@@ -158,22 +159,22 @@ theorem exists_finite_germ_cover_of_compactSpace {Ω : Type u} [Field Ω]
         φ.Kills F q (germHom (W k)
           ((((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.map
             (h k).op g))) ∧
-      ∀ z : ↥(pullback V.hom (pullback.fst M.f x)),
+      ∀ z : ↥(Limits.pullback V.hom (pullback.fst M.f x)),
         (¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
             pullback.snd V.hom (pullback.fst M.f x) z ∈
               Scheme.trdegLESet Ω (pullback.snd M.f x) a) →
-        ∃ (k : Fin m) (z' : ↥(pullback (W k).hom (pullback.fst M.f x))),
+        ∃ (k : Fin m) (z' : ↥(Limits.pullback (W k).hom (pullback.fst M.f x))),
           pullback.map (W k).hom (pullback.fst M.f x) V.hom (pullback.fst M.f x)
             (h k).left (𝟙 _) (𝟙 _)
             (by rw [Category.comp_id]; exact (MorphismProperty.Over.w (h k)).symm)
             (by simp) z' = z := by
   classical
   have := M.noetherianSpace_pullback_etale x V
-  set S : Set ↥(pullback V.hom (pullback.fst M.f x)) := {z | ¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
+  set S : Set ↥(Limits.pullback V.hom (pullback.fst M.f x)) := {z | ¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
     pullback.snd V.hom (pullback.fst M.f x) z ∈ Scheme.trdegLESet Ω (pullback.snd M.f x) a}
   choose W hW hkill z' hz' using fun z : S ↦ hpt z.val z.property
-  let pmf : ∀ i : S, pullback (W i).hom (pullback.fst M.f x) ⟶
-      pullback V.hom (pullback.fst M.f x) := fun i ↦
+  let pmf : ∀ i : S, Limits.pullback (W i).hom (pullback.fst M.f x) ⟶
+      Limits.pullback V.hom (pullback.fst M.f x) := fun i ↦
     pullback.map (W i).hom (pullback.fst M.f x) V.hom (pullback.fst M.f x) (hW i).left (𝟙 _)
       (𝟙 _) (by rw [Category.comp_id]; exact (MorphismProperty.Over.w (hW i)).symm) (by simp)
   obtain ⟨t, ht⟩ := (NoetherianSpace.isCompact S).elim_finite_subcover
@@ -183,7 +184,7 @@ theorem exists_finite_germ_cover_of_compactSpace {Ω : Type u} [Field Ω]
   refine ⟨t.card, fun k ↦ W (ε.symm k), fun k ↦ hW (ε.symm k), fun k ↦ hkill _,
     fun z hz ↦ ?_⟩
   obtain ⟨i, hi, w, hw⟩ := Set.mem_iUnion₂.1 (ht hz)
-  obtain ⟨k, hk⟩ : ∃ k : Fin t.card, ∃ w' : ↥(pullback (W (ε.symm k).val).hom (pullback.fst M.f x)),
+  obtain ⟨k, hk⟩ : ∃ k : Fin t.card, ∃ w' : ↥(Limits.pullback (W (ε.symm k).val).hom (pullback.fst M.f x)),
       pmf (ε.symm k).val w' = z :=
     ⟨ε ⟨i, hi⟩, by rw [ε.symm_apply_apply]; exact ⟨w, hw⟩⟩
   exact ⟨k, hk⟩
@@ -210,11 +211,11 @@ def GermKillingQuasiCompact (n : ℕ) : Prop :=
                 φ.Kills F q (ProperModel.germHom (W k)
                   ((((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.map
                     (h k).op g))) ∧
-              ∀ z : ↥(pullback V.hom (pullback.fst M.f x)),
+              ∀ z : ↥(Limits.pullback V.hom (pullback.fst M.f x)),
                 (¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
                     pullback.snd V.hom (pullback.fst M.f x) z ∈
                       Scheme.trdegLESet Ω (pullback.snd M.f x) a) →
-                ∃ (k : Fin m) (z' : ↥(pullback (W k).hom (pullback.fst M.f x))),
+                ∃ (k : Fin m) (z' : ↥(Limits.pullback (W k).hom (pullback.fst M.f x))),
                   pullback.map (W k).hom (pullback.fst M.f x) V.hom (pullback.fst M.f x)
                     (h k).left (𝟙 _) (𝟙 _)
                     (by rw [Category.comp_id]; exact (MorphismProperty.Over.w (h k)).symm)
@@ -258,7 +259,7 @@ theorem killedSubsheafSystemBound_of_pointwiseGermDeath {n : ℕ}
   apply isZero_smallEtaleStalkAb_cokernel_of_forall_germ
   intro V ℓ g
   have hℓ : ℓ.left ≫ V.hom = s.hom ≫ pullback.fst M.f x := Over.w ℓ
-  let z₀ : Spec (.of s.residueField) ⟶ pullback V.hom (pullback.fst M.f x) :=
+  let z₀ : Spec (.of s.residueField) ⟶ Limits.pullback V.hom (pullback.fst M.f x) :=
     pullback.lift ℓ.left s.hom hℓ
   have hz₀snd : z₀ ≫ pullback.snd V.hom (pullback.fst M.f x) = s.hom := pullback.lift_snd _ _ _
   have hz₀fst : z₀ ≫ pullback.fst V.hom (pullback.fst M.f x) = ℓ.left := pullback.lift_fst _ _ _
@@ -307,3 +308,4 @@ theorem fractionFieldVanishingBound_of_pointwiseGermDeath {n : ℕ}
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

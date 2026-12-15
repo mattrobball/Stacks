@@ -69,15 +69,15 @@ variable (x : ProjectiveSpectrum.top (polyGrading R n))
 /-- The stalk at `x` of a morphism of twisting sheaves sends the germ of a section to the germ
 of its image. -/
 theorem stalkMap_associatedModuleSheafGerm {c d : ℤ}
-    (φ : twistingSheaf (polyGrading R n) c ⟶ twistingSheaf (polyGrading R n) d)
+    (φ : ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) c ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
     (U : Opens (ProjectiveSpectrum.top (polyGrading R n))) (hxU : x ∈ U)
-    (a : (twistingSheaf (polyGrading R n) c).val.obj (op U)) :
-    (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x φ).hom
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) c).val.obj (op U)) :
+    (SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x φ).hom
         (associatedModuleSheafGerm (polyGrading R n)
-          (twistGrading (polyGrading R n) c) x U hxU a) =
-      associatedModuleSheafGerm (polyGrading R n) (twistGrading (polyGrading R n) d) x U hxU
+          (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) c) x U hxU a) =
+      associatedModuleSheafGerm (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) d) x U hxU
         (φ.val.app (op U) a) :=
-  _root_.AlgebraicGeometry.SheafOfModules.stalkMap_germ (projRingSheaf (polyGrading R n)) x φ
+  SheafOfModules.stalkMap_germ (projRingSheaf (polyGrading R n)) x φ
     U hxU a
 
 variable (i : Fin (n + 1))
@@ -92,8 +92,8 @@ theorem mem_basicOpen_X_of_notMem
 /-- The germ at `x` of the section `1 / Tᵢ` of `𝒪_X(-1)` over the standard chart `D₊(Tᵢ)`. -/
 def invCoordGerm (hx : (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R) ∉ x.asHomogeneousIdeal) :
     associatedModuleSheafStalk (polyGrading R n)
-      (twistGrading (polyGrading R n) (-1)) x :=
-  associatedModuleSheafGerm (polyGrading R n) (twistGrading (polyGrading R n) (-1)) x
+      (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x :=
+  associatedModuleSheafGerm (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x
     (ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i))
     (mem_basicOpen_X_of_notMem R n x i hx) (invCoordSection R n i le_rfl)
 
@@ -140,7 +140,7 @@ def coordRatio (hx : (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R) ∉ x.asH
     (j : Fin (n + 1)) :
     ToType ((ProjectiveSpectrum.Proj.structureSheaf (polyGrading R n)).presheaf.stalk x) :=
   twistingSheafZeroStalkEquiv (polyGrading R n) x
-    ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x
+    ((SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x
       (contraction R n j)).hom
       ((twistingSheafMinusOneStalkEquiv (polyGrading R n) (X_mem_one R n i) hx).symm 1))
 
@@ -151,14 +151,14 @@ theorem coordRatio_eq_germ
     (j : Fin (n + 1)) :
     coordRatio R n x i hx j =
       twistingSheafZeroStalkEquiv (polyGrading R n) x
-        (associatedModuleSheafGerm (polyGrading R n) (twistGrading (polyGrading R n) 0) x
+        (associatedModuleSheafGerm (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 0) x
           (ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i))
           (mem_basicOpen_X_of_notMem R n x i hx)
           ((contraction R n j).val.app
             (op (ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i)))
             (invCoordSection R n i le_rfl))) :=
   (congrArg (fun z => twistingSheafZeroStalkEquiv (polyGrading R n) x
-      ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x
+      ((SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x
         (contraction R n j)).hom z)) (tw_symm_one R n x i hx)).trans
     (congrArg (twistingSheafZeroStalkEquiv (polyGrading R n) x)
       (stalkMap_associatedModuleSheafGerm R n x (contraction R n j)
@@ -199,15 +199,15 @@ stalk of `𝒪_X(-1)` is identified with the local ring at `x` by the trivializi
 theorem tw0_stalkMap_contraction
     (hx : (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R) ∉ x.asHomogeneousIdeal)
     (j : Fin (n + 1))
-    (d : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
-      (projRingSheaf (polyGrading R n)) x (twistingSheaf (polyGrading R n) (-1)))) :
+    (d : ↥(SheafOfModules.stalkObj
+      (projRingSheaf (polyGrading R n)) x (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (-1)))) :
     twistingSheafZeroStalkEquiv (polyGrading R n) x
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+        ((SheafOfModules.stalkMap
           (projRingSheaf (polyGrading R n)) x (contraction R n j)).hom d) =
       coordRatio R n x i hx j *
         twistingSheafMinusOneStalkEquiv (polyGrading R n) (X_mem_one R n i) hx d := by
   obtain ⟨U, hxU, a, ha⟩ := associatedModuleSheafStalk_exists_germ (polyGrading R n)
-    (twistGrading (polyGrading R n) (-1)) x d
+    (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x d
   subst ha
   obtain ⟨V, hxV, iV, k, m, s, hm, hs, hn, hfrac⟩ := a.property ⟨x, hxU⟩
   have hsx : s ∈ x.asHomogeneousIdeal.toIdeal.primeCompl := hn ⟨x, hxV⟩
@@ -222,10 +222,10 @@ theorem tw0_stalkMap_contraction
         (fun z => Localization.mk (MvPolynomial.X j : MvPolynomial (Fin (n + 1)) R) 1 * z) hax')
   have hleft : HomogeneousLocalization.val (Proj.stalkIso' (polyGrading R n) x
       (twistingSheafZeroStalkEquiv (polyGrading R n) x
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+        ((SheafOfModules.stalkMap
           (projRingSheaf (polyGrading R n)) x (contraction R n j)).hom
           (associatedModuleSheafGerm (polyGrading R n)
-            (twistGrading (polyGrading R n) (-1)) x U hxU a)))) =
+            (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x U hxU a)))) =
       Localization.mk (MvPolynomial.X j : MvPolynomial (Fin (n + 1)) R) 1 *
         Localization.mk m ⟨s, hsx⟩ :=
     (congrArg (fun z => HomogeneousLocalization.val (Proj.stalkIso' (polyGrading R n) x z))
@@ -237,7 +237,7 @@ theorem tw0_stalkMap_contraction
       (coordRatio R n x i hx j *
         twistingSheafMinusOneStalkEquiv (polyGrading R n) (X_mem_one R n i) hx
           (associatedModuleSheafGerm (polyGrading R n)
-            (twistGrading (polyGrading R n) (-1)) x U hxU a))) =
+            (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x U hxU a))) =
       Localization.mk (MvPolynomial.X j : MvPolynomial (Fin (n + 1)) R)
           ⟨MvPolynomial.X i, hx⟩ *
         Localization.mk ((MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R) * m) ⟨s, hsx⟩ := by

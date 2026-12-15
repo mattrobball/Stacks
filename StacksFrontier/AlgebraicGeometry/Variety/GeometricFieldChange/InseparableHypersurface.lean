@@ -49,13 +49,15 @@ degree `p`.
 * [Stacks Project, Tag 038Y](https://stacks.math.columbia.edu/tag/038Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 variable (p : ℕ) [Fact p.Prime]
@@ -69,12 +71,12 @@ abbrev hypersurfaceRing :=
   Polynomial (RatFunc (ZMod p)) ⧸ Ideal.span {hypersurfaceEquation p}
 
 /-- The affine hypersurface `xᵖ - t = 0`. -/
-noncomputable abbrev hypersurface : Scheme := Spec (.of (hypersurfaceRing p))
+noncomputable abbrev hypersurface : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of (hypersurfaceRing p))
 
 /-- The canonical structure morphism over `𝔽ₚ(t)`. -/
 noncomputable def hypersurfaceToBase :
-    hypersurface p ⟶ Spec (.of (RatFunc (ZMod p))) :=
-  Spec.map (CommRingCat.ofHom (algebraMap (RatFunc (ZMod p)) (hypersurfaceRing p)))
+    hypersurface p ⟶ AlgebraicGeometry.Spec (.of (RatFunc (ZMod p))) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (RatFunc (ZMod p)) (hypersurfaceRing p)))
 
 private theorem ratFunc_X_not_pth_power :
     ∀ b : RatFunc (ZMod p), b ^ p ≠ RatFunc.X := by
@@ -115,10 +117,10 @@ theorem hypersurface_isVariety :
     IsVariety (RatFunc (ZMod p)) (hypersurfaceToBase p) := by
   have : Module.Finite (RatFunc (ZMod p)) (hypersurfaceRing p) :=
     Polynomial.Monic.finite_adjoinRoot (hypersurfaceEquation_monic p)
-  have : IsFinite (hypersurfaceToBase p) := by
-    change IsFinite (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.IsFinite (hypersurfaceToBase p) := by
+    change AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (RatFunc (ZMod p)) (hypersurfaceRing p))))
-    rw [IsFinite.SpecMap_iff]
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
   exact {}
 
@@ -127,10 +129,10 @@ theorem hypersurface_isVariety :
 theorem hypersurface_isRegular :
     IsRegular (hypersurface p) := by
   intro x
-  refine ⟨⟨⊤, isAffineOpen_top _⟩, ?_, ?_⟩
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, ?_, ?_⟩
   · simp
   · let e : Γ(hypersurface p, ⊤) ≃+* hypersurfaceRing p :=
-      (Scheme.ΓSpecIso (.of (hypersurfaceRing p))).commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (hypersurfaceRing p))).commRingCatIsoToRingEquiv
     have : IsRegularRing (hypersurfaceRing p) := by
       let := (Field.toIsField (hypersurfaceRing p)).toField
       infer_instance
@@ -139,7 +141,7 @@ theorem hypersurface_isRegular :
 /-- **Stacks Project, Tag 038Y.** The hypersurface is not geometrically reduced. -/
 @[stacks 038Y "regular_not_geometrically_reduced"]
 theorem hypersurface_not_geometricallyReduced :
-    ¬ GeometricallyReduced (hypersurfaceToBase p) := by
+    ¬ AlgebraicGeometry.GeometricallyReduced (hypersurfaceToBase p) := by
   let A := hypersurfaceRing p
   let k := RatFunc (ZMod p)
   let α : A := AdjoinRoot.root (hypersurfaceEquation p)
@@ -197,16 +199,17 @@ theorem hypersurface_not_geometricallyReduced :
     have hh := congrArg (TensorProduct.rid k A) (congrArg ψ hz)
     simp [z, ψ, hell0, hellα] at hh
   intro hgeom
-  have hpb : IsReduced (Limits.pullback (hypersurfaceToBase p)
-      (Spec.map (CommRingCat.ofHom (algebraMap k A)))) :=
-    (geometrically_iff_of_isClosedUnderIsomorphisms.mp
-      ((geometricallyReduced_iff (hypersurfaceToBase p)).mp hgeom)) A
-      (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-  have hspec : IsReduced (Spec (.of (TensorProduct k A A))) :=
-    CategoryTheory.ObjectProperty.prop_of_iso IsReduced (pullbackSpecIso k A A) hpb
+  have hpb : AlgebraicGeometry.IsReduced (Limits.pullback (hypersurfaceToBase p)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))) :=
+    (AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms.mp
+      ((AlgebraicGeometry.geometricallyReduced_iff (hypersurfaceToBase p)).mp hgeom)) A
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+  have hspec : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (TensorProduct k A A))) :=
+    CategoryTheory.ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced (AlgebraicGeometry.pullbackSpecIso k A A) hpb
   exact hzne ((_root_.isReduced_iff _).mp
-    ((affine_isReduced_iff (.of (TensorProduct k A A))).mp hspec) z ⟨p, hznil⟩)
+    ((AlgebraicGeometry.affine_isReduced_iff (.of (TensorProduct k A A))).mp hspec) z ⟨p, hznil⟩)
 
 end AlgebraicGeometry
 
 end
+end Stacks

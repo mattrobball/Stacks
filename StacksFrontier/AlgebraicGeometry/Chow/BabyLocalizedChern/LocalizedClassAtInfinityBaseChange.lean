@@ -77,7 +77,7 @@ variable (C : ChowSituation.{u}) {X X₁ X₂ X' X₁' X₂' : Scheme.{u}} (sX :
 
 /-- The map `X'₂ ×_{X'} V' ⟶ X₂ ×_X V` induced by `a₂` and `m`. -/
 def closedCoverTestMap :
-    pullback i₂' t' ⟶ pullback i₂ t :=
+    Limits.pullback i₂' t' ⟶ Limits.pullback i₂ t :=
   pullback.lift (pullback.fst i₂' t' ≫ a₂) (pullback.snd i₂' t' ≫ m) (by
     rw [Category.assoc, ha₂, ← Category.assoc, pullback.condition, Category.assoc,
       Category.assoc, hm])
@@ -214,8 +214,8 @@ theorem chowPush_bivariantClassCongr_cap {Y X T A : Scheme.{u}} (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (sX : X ⟶ C.S) [LocallyOfFiniteType sX] {f f' : Y ⟶ X}
     [LocallyOfFiniteType f] [LocallyOfFiniteType f'] (hff : f = f') (hf : f ≫ sX = sY)
     (hf' : f' ≫ sX = sY) (n : ℤ) (a : BivariantClass C G sY sX f hf n) (t : T ⟶ X)
-    [LocallyOfFiniteType t] (sA : A ⟶ C.S) [LocallyOfFiniteType sA] (v : pullback f' t ⟶ A)
-    [IsProper v] (v₀ : pullback f t ⟶ A) [IsProper v₀]
+    [LocallyOfFiniteType t] (sA : A ⟶ C.S) [LocallyOfFiniteType sA] (v : Limits.pullback f' t ⟶ A)
+    [IsProper v] (v₀ : Limits.pullback f t ⟶ A) [IsProper v₀]
     (hv₀ : v₀ = (pullback.congrHom hff rfl).hom ≫ v) (hv : v ≫ sA = pullback.fst f' t ≫ sY)
     (hv₀' : v₀ ≫ sA = pullback.fst f t ≫ sY) (k : ℤ) (α : chowGroup C (t ≫ sX) k) :
     chowPush C (pullback.fst f' t ≫ sY) sA v hv (k - n)
@@ -240,8 +240,8 @@ variable {X W Z S : Scheme.{u}} (f : X ⟶ S) (b : W ⟶ projectiveLineProduct f
 /-- On a test scheme `t : T₀ ⟶ X`, the base change `E ×_{W_∞} (W_∞ ×_X T₀) ⟶ Z ×_X T₀` of the
 morphism `E ⟶ Z`. -/
 def preimageTestMap {T₀ : Scheme.{u}} (t : T₀ ⟶ X) :
-    pullback (preimageInclusion f b jZ) (pullback.fst (modificationProjectionAtInfinity f b) t) ⟶
-      pullback jZ t :=
+    Limits.pullback (preimageInclusion f b jZ) (pullback.fst (modificationProjectionAtInfinity f b) t) ⟶
+      Limits.pullback jZ t :=
   pullback.lift (pullback.fst _ _ ≫ preimageProjection f b jZ)
     (pullback.snd _ _ ≫ pullback.snd (modificationProjectionAtInfinity f b) t) (by
       rw [Category.assoc, ← pullback.condition, ← Category.assoc, pullback.condition,
@@ -381,9 +381,9 @@ variable {X X' W Z S : Scheme.{u}} (f : X ⟶ S) (b : W ⟶ projectiveLineProduc
 /-- The morphism `E' ⟶ E` from the inverse image of `Z' = Z ×_X X'` in `W'_∞` to the inverse image
 of `Z` in `W_∞`. -/
 def preimageBaseChangeMap :
-    pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q))
+    Limits.pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q))
         (pullback.snd jZ q) ⟶
-      pullback (modificationProjectionAtInfinity f b) jZ :=
+      Limits.pullback (modificationProjectionAtInfinity f b) jZ :=
   pullback.lift (preimageInclusion (q ≫ f) (baseChangedModification f b q) (pullback.snd jZ q) ≫
       baseChangedInfinityMap f b q)
     (preimageProjection (q ≫ f) (baseChangedModification f b q) (pullback.snd jZ q) ≫
@@ -648,7 +648,7 @@ theorem preimageBaseChangeMap_comp_structure :
 
 /-- `c_p(Q'|_{E'})` operates as `c_p(Q|_E)` does through `E' ⟶ E`. -/
 theorem idRule_chernClassOnPreimage_baseChange_heq {U : Scheme.{u}}
-    (v : U ⟶ pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q))
+    (v : U ⟶ Limits.pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q))
       (pullback.snd jZ q)) [LocallyOfFiniteType v] (k : ℤ)
     (α : chowGroup C (v ≫ (preimageInclusion (q ≫ f) (baseChangedModification f b q)
       (pullback.snd jZ q) ≫ modificationProjectionAtInfinity (q ≫ f)
@@ -671,8 +671,8 @@ theorem idRule_chernClassOnPreimage_baseChange_heq {U : Scheme.{u}}
 
 /-- `P_p(Q'|_{E'})` operates as `P_p(Q|_E)` does through `E' ⟶ E`. -/
 theorem idRule_powerSumOnPreimage_baseChange_heq
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q) {U : Scheme.{u}}
-    (v : U ⟶ pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q))
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q) {U : Scheme.{u}}
+    (v : U ⟶ Limits.pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q))
       (pullback.snd jZ q)) [LocallyOfFiniteType v] (k : ℤ)
     (α : chowGroup C (v ≫ (preimageInclusion (q ≫ f) (baseChangedModification f b q)
       (pullback.snd jZ q) ≫ modificationProjectionAtInfinity (q ≫ f)
@@ -684,7 +684,7 @@ theorem idRule_powerSumOnPreimage_baseChange_heq
         p).idRule C _ (gysinSystemOfInvertible C) v k α ≍
       (powerSumOnPreimage C f b jZ hQ p).idRule C _ (gysinSystemOfInvertible C)
         (v ≫ preimageBaseChangeMap f b jZ q) k α' := by
-  have perfE := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+  have perfE := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (preimageInclusion f b jZ).toLRSHom.toShHom _ (isPerfect_restrictionAtInfinity C f b perfect)
   have hE := hasDefinedChernClasses_derivedPullback (preimageInclusion f b jZ)
     (hasDefinedChernClasses_restrictionAtInfinity f b hQ)
@@ -764,7 +764,7 @@ morphism `Z' ⟶ X' ⟶ S` as in `localizedChernClassAtInfinity_baseChange`. -/
 @[stacks 0GUI "the classes P'_p: P'_p(Q') built as in Stacks 0F9K from b', Q' and T' is the \
 restriction of P'_p(Q)"]
 theorem localizedPowerSumClassAtInfinity_baseChange
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hV : ∀ w, (modificationProjectionAtInfinity f b).base w ∉ Set.range jZ.base →
       w ∈ Set.range iV.base)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -772,7 +772,7 @@ theorem localizedPowerSumClassAtInfinity_baseChange
     localizedPowerSumClassAtInfinity C (haveI := hA; isIso_baseChangedModification_chart f b q)
         (pullback.snd jZ q)
         (hasDefinedChernClasses_derivedPullback (pullback.fst b (familyBaseChange f q)) hQ)
-        (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q perfect)
+        (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q perfect)
         (baseChange_mem_range f b jZ iV q hV) (isZero_restriction_baseChange f b iV q hzero)
         (p := p) =
       bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst jZ q ≫ jZ ≫ f)
@@ -787,7 +787,7 @@ theorem localizedPowerSumClassAtInfinity_baseChange
     (localizedPowerSumOnPreimage C jZ hQ perfect hV hzero (p := p))
     (localizedPowerSumOnPreimage C (pullback.snd jZ q)
       (hasDefinedChernClasses_derivedPullback (pullback.fst b (familyBaseChange f q)) hQ)
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q perfect)
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q perfect)
       (baseChange_mem_range f b jZ iV q hV) (isZero_restriction_baseChange f b iV q hzero)
       (p := p))
     (fun g _ k y ↦ ?_) _ (fun t _ k α ↦ cap_localizedClassAtInfinity C f b hA jZ (p : ℤ) _ t k α)
@@ -799,7 +799,7 @@ theorem localizedPowerSumClassAtInfinity_baseChange
     (pullback.snd iV (baseChangedInfinityMap f b q)) rfl _ rfl
     (range_union_range_preimageInclusion _ _ _ _ (baseChange_mem_range f b jZ iV q hV)) _
     (chowCohomologyRestriction_powerSumOnPreimage_eq_zero C _ _ _ _ _
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
         (pullback.fst b (familyBaseChange f q)).toLRSHom.toShHom Q perfect) p
       (isZero_restriction_baseChange f b iV q hzero))
     (baseChangedInfinityMap f b q) (baseChangedInfinityMap_comp_structure f b q f)

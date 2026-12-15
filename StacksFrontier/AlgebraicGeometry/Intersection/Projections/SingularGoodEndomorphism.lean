@@ -94,9 +94,10 @@ that such a closed subset is available.
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 
 /-- **The dimension drop of a hyperplane section.** A closed subset `C` of a Noetherian space
@@ -129,7 +130,7 @@ public theorem topologicalKrullDim_inter_add_one_le_of_not_subset {T : Type*}
       (interior A) Aᶜ isOpen_interior hAclosed.isOpen_compl ⟨a, Set.mem_univ a, ha⟩
       ⟨b, Set.mem_univ b, hb⟩
     exact hc.2 (interior_subset hc.1)
-  have h := hAnd.topologicalKrullDim_add_one_le hAclosed
+  have h := (IsNowhereDense.topologicalKrullDim_add_one_le hAnd hAclosed)
   rwa [hA, topologicalKrullDim_preimage_val Y (Y ∩ C) Set.inter_subset_left] at h
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -513,7 +514,7 @@ public theorem two_le_codimension_of_isClosed_subset_bad [Nontrivial V]
         (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈
           badParameterLocus k V (X : Set (projectiveSpaceOfModule k V))
             (Y : Set (projectiveSpaceOfModule k V))) :
-    ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+    ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   have h2 : 2 ≤ Module.finrank k V :=
     two_le_finrank_of_isClosed_ne_univ k V X.isClosed' hXne X.isIrreducible'.nonempty
   obtain ⟨p₀, hZmem, hbad₀⟩ :=
@@ -565,7 +566,7 @@ public theorem exists_isOpen_closedPoint_line_isGood_of_clauseTwo_split [Nontriv
       ¬ IsGoodEndomorphism k V (X : Set (projectiveSpaceOfModule k V))
           (Y : Set (projectiveSpaceOfModule k V)) g →
       (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈ BG)
-    (hBGcodim : ∀ x ∈ BG, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hBGcodim : ∀ x ∈ BG, (2 : ℕ∞) ≤ codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (BZ : Set (projectiveSpaceOfModule k (ParameterModule k V))) (hBZc : IsClosed BZ)
     (hBZZ : BZ ⊆ determinantHypersurface k V)
     (hBZbad : ∀ p : ClosedPoints k (ParameterModule k V),
@@ -604,3 +605,4 @@ public theorem exists_isOpen_closedPoint_line_isGood_of_clauseTwo_split [Nontriv
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

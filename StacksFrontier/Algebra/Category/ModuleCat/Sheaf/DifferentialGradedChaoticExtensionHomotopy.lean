@@ -28,16 +28,18 @@ modules.
 * [Stacks Project, Lemma 24.34.1 (Tag 0GZE)](https://stacks.math.columbia.edu/tag/0GZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
-open DifferentialGraded.Bimodule (tensorCompFunctor regular)
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
+open _root_.Stacks.DifferentialGraded.Bimodule (tensorCompFunctor regular)
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -79,7 +81,7 @@ variable {C : Type u} [Category.{u} C] {C' : Type u} [Category.{u} C'] {F : C' �
 commuting with the restriction homomorphisms. -/
 structure AlongSystem.Homotopy {X Y : AlongSystem F A} (f g : X ⟶ Y) where
   /-- The homotopy over `U'`. -/
-  app (U' : C'ᵒᵖ) : _root_.DifferentialGradedModule.Homotopy (f.app U') (g.app U')
+  app (U' : C'ᵒᵖ) : Stacks.DifferentialGradedModule.Homotopy (f.app U') (g.app U')
   /-- The homotopies commute with restriction. -/
   naturality {U' V' : C'ᵒᵖ} (a : V' ⟶ U') (x : (X.obj V').M) :
     Y.restrFun a ((app V').toLinearMap x) = (app U').toLinearMap (X.restrFun a x)
@@ -95,21 +97,21 @@ attribute [local irreducible] DifferentialGradedAlgebra.sectionAlgebra in
 def toAlongHomotopy {X X' : SectionSystem (A.restrict F)} {f g : X ⟶ X'}
     (h : SectionSystem.Homotopy f g) :
     AlongSystem.Homotopy ((toAlong F A).map f) ((toAlong F A).map g) where
-  app U' := _root_.DifferentialGradedModule.Homotopy.restrictScalars _ (h.app U')
+  app U' := Stacks.DifferentialGradedModule.Homotopy.restrictScalars _ (h.app U')
   naturality a x := h.naturality a x
 
 attribute [local irreducible] DifferentialGradedAlgebra.sectionAlgebra in
 /-- A homotopy of presheaves of section modules along `F`, read over `A'`. -/
 def ofAlongHomotopy {Z Z' : AlongSystem F A} {f g : Z ⟶ Z'} (h : AlongSystem.Homotopy f g) :
     SectionSystem.Homotopy ((ofAlong F A).map f) ((ofAlong F A).map g) where
-  app U' := _root_.DifferentialGradedModule.Homotopy.restrictScalars _ (h.app U')
+  app U' := Stacks.DifferentialGradedModule.Homotopy.restrictScalars _ (h.app U')
   naturality a x := h.naturality a x
 
 /-- Two composites of additive maps out of `X ⊗_B C` agreeing on the homogeneous pure tensors
 agree everywhere. -/
 private theorem tensor_comp_eq_of_pure
-    {B B' : _root_.DifferentialGradedAlgebra.{u, u} (ULift.{u} ℤ)} (ψ : B.Hom B')
-    {X : _root_.DifferentialGradedModule.{u, u, u} B} {Q Q' P : Type*}
+    {B B' : Stacks.DifferentialGradedAlgebra.{u, u} (ULift.{u} ℤ)} (ψ : B.Hom B')
+    {X : Stacks.DifferentialGradedModule.{u, u, u} B} {Q Q' P : Type*}
     [AddCommGroup Q] [AddCommGroup Q'] [AddCommGroup P]
     (f₁ : ((tensorCompFunctor (regular ψ)).obj X).M →+ Q) (g₁ : Q →+ P)
     (f₂ : ((tensorCompFunctor (regular ψ)).obj X).M →+ Q') (g₂ : Q' →+ P)
@@ -123,7 +125,7 @@ variable {X Y : AlongSystem F A} {f g : X ⟶ Y} (h : AlongSystem.Homotopy f g)
 
 /-- A homotopy, tensored with `A(U)` at the term `b`. -/
 abbrev termHomotopy {U : Cᵒᵖ} (b : StructuredArrow U.unop F) :
-    _root_.DifferentialGradedModule.Homotopy (termMap f b) (termMap g b) :=
+    Stacks.DifferentialGradedModule.Homotopy (termMap f b) (termMap g b) :=
   tensorHomotopy (regular (arrowHom F A b)) (h.app (Opposite.op b.right))
 
 section TermHomotopy
@@ -173,8 +175,8 @@ end TermHomotopy
 
 /-- The extension of a homotopy over `U`. -/
 def extHomotopyApp (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.Homotopy ((extMap f).app U) ((extMap g).app U) :=
-  _root_.DifferentialGradedModule.FilteredColimit.mapHomotopy
+    Stacks.DifferentialGradedModule.Homotopy ((extMap f).app U) ((extMap g).app U) :=
+  Stacks.DifferentialGradedModule.FilteredColimit.mapHomotopy
     (fun j => termHomotopy h j.unop) fun _ _ φ z => termHomotopy_transition h φ.unop z
 
 omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -183,7 +185,7 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} 
 homotopy applied to `w`. -/
 theorem extHomotopyApp_germ {U : Cᵒᵖ} (b : StructuredArrow U.unop F) (w : (term X b).M) :
     (extHomotopyApp h U).toLinearMap (germ X b w) = germ Y b ((termHomotopy h b).toLinearMap w) :=
-  _root_.DifferentialGradedModule.FilteredColimit.homotopyLinear_germ (T := diagram X U)
+  Stacks.DifferentialGradedModule.FilteredColimit.homotopyLinear_germ (T := diagram X U)
     (T' := diagram Y U) (τ := diagramMap f U) (τ' := diagramMap g U)
     (fun j => termHomotopy h j.unop) (fun _ _ φ z => termHomotopy_transition h φ.unop z)
     (Opposite.op b) w
@@ -207,7 +209,7 @@ homotopies `h(U') ⊗ A(U)` passed to the colimit. -/
 def extHomotopy : SectionSystem.Homotopy (extMap f) (extMap g) where
   app U := extHomotopyApp h U
   naturality {U V} a z := by
-    obtain ⟨j, w, rfl⟩ := _root_.DifferentialGradedModule.FilteredColimit.exists_germ
+    obtain ⟨j, w, rfl⟩ := Stacks.DifferentialGradedModule.FilteredColimit.exists_germ
       (diagram X V) z
     exact extHomotopyApp_naturality_germ h a j.unop w
 
@@ -218,3 +220,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

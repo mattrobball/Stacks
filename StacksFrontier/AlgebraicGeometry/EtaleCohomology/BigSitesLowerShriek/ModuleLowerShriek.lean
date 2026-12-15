@@ -83,13 +83,15 @@ limits.
 * [Stacks Project, Tag 04HS](https://stacks.math.columbia.edu/tag/04HS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The big Zariski site -/
 
@@ -517,3 +519,4 @@ end Syntomic
 end AlgebraicGeometry
 
 end
+end Stacks

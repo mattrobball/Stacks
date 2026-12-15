@@ -49,14 +49,14 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
 /-- **`H⁰ ∘ Φ` is left exact**: it carries a monomorphism of sheaves to a monomorphism, the
 preceding term of the long exact sequence being `H⁻¹(Φ(-)) = 0`. -/
-theorem mono_homology_zero_fourierTransform_map_of_mono (j : CompactificationOf (Over.mk 𝔸f))
+theorem mono_homology_zero_fourierTransform_map_of_mono (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     {A G : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (α : A ⟶ G) [Mono α] :
     Mono ((DerivedCategory.Plus.homologyFunctor _ 0).map
       ((fourierTransform k Λ ψ B p₀ j).map ((DerivedCategory.Plus.singleFunctor _ 0).map α))) := by
@@ -77,8 +77,8 @@ theorem mono_homology_zero_fourierTransform_map_of_mono (j : CompactificationOf 
 `Hom(H²(Φ(A[0])), H²(Φ(G[0]))) = 0`, then `n • 𝟙 A = 0`. -/
 theorem nsmul_id_eq_zero_of_nsmul_homology_one_fourierTransform_map_eq_zero
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     {A G : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (α : A ⟶ G) [Mono α] (n : ℕ)
     (hGf : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -132,8 +132,8 @@ stalks and `H⁰(Φ(G[0])) = 0`, `H²(Φ(A[0]))` punctual and `H¹(Φ(G[0]))`, `
 constant, `n • H¹(Φ(α)) = 0` implies `n • 𝟙 A = 0`. -/
 theorem nsmul_id_eq_zero_of_isPunctual_of_isLocallyConstantWith
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     {A G : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (α : A ⟶ G) [Mono α] (n : ℕ)
     (hGf : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -154,9 +154,9 @@ theorem nsmul_id_eq_zero_of_isPunctual_of_isLocallyConstantWith
       ((DerivedCategory.Plus.homologyFunctor _ 2).obj
         ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj G)))) :
     n • 𝟙 A = 0 := by
-  have : IsIntegral (Spec (.of (Polynomial k))) := inferInstance
-  have : IsNormal (Spec (.of (Polynomial k))) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed (Polynomial k))
+  have : AlgebraicGeometry.IsIntegral (Spec (.of (Polynomial k))) := inferInstance
+  have : AlgebraicGeometry.IsNormal (Spec (.of (Polynomial k))) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed (Polynomial k))
   exact nsmul_id_eq_zero_of_nsmul_homology_one_fourierTransform_map_eq_zero k Λ ψ B p₀ hψ hq j jQ
     α n hGf hG0 hu
     (singleFunctor_hom_eq_zero_of_isPunctual_of_isLocallyConstantWith Λ hP Q₁ hL₁ 2 1 (by omega))

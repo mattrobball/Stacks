@@ -39,15 +39,17 @@ families in the universe `u + 1` of the integral closed subspaces of the spaces 
 * [Stacks Project, Tag 0ESC](https://stacks.math.columbia.edu/tag/0ESC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.Space.PrivateChern
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.Space.PrivateChern
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -87,3 +89,4 @@ theorem exists_projectiveBundleTower_hasInjectiveChowPullbacks_filtration
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,14 +45,16 @@ different objects.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.LimitFPObjectDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- Base change preserves finite presentation of a scheme over a base. -/
-theorem finitePresentation_overPullback {S T : Scheme.{u}} (f : T ⟶ S) (X : Over S)
+theorem finitePresentation_overPullback {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (X : Over S)
     (hX : FinitePresentation X.hom) :
     FinitePresentation ((Over.pullback f).obj X).hom := by
   change FinitePresentation (pullback.snd X.hom f)
@@ -65,14 +67,14 @@ over `S` and `Y` is of finite presentation over `S`, then so is `X`.
 The section `X ⟶ Y` is of finite presentation by tag 02FV, because its composite with `Y ⟶ S` is
 the structure morphism of `X`, which is of finite presentation since it is a retraction composed
 with that morphism. -/
-theorem finitePresentation_of_retract {S : Scheme.{u}} {X Y : Over S}
+theorem finitePresentation_of_retract {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S}
     (s : X ⟶ Y) (r : Y ⟶ X) (hsr : s ≫ r = 𝟙 X) (hY : FinitePresentation Y.hom) :
     FinitePresentation X.hom := by
   obtain ⟨_, _, _⟩ := hY
-  have : LocallyOfFiniteType (r.left ≫ X.hom) := by rw [Over.w r]; infer_instance
-  have : QuasiSeparated (r.left ≫ X.hom) := by rw [Over.w r]; infer_instance
-  have : LocallyOfFiniteType r.left := locallyOfFiniteType_of_comp r.left X.hom
-  have : QuasiSeparated r.left := QuasiSeparated.of_comp r.left X.hom
+  have : AlgebraicGeometry.LocallyOfFiniteType (r.left ≫ X.hom) := by rw [Over.w r]; infer_instance
+  have : AlgebraicGeometry.QuasiSeparated (r.left ≫ X.hom) := by rw [Over.w r]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType r.left := AlgebraicGeometry.locallyOfFiniteType_of_comp r.left X.hom
+  have : AlgebraicGeometry.QuasiSeparated r.left := AlgebraicGeometry.QuasiSeparated.of_comp r.left X.hom
   obtain ⟨_, _, _⟩ := finitePresentation_of_comp s.left r.left (by
     rw [← Over.comp_left, hsr, Over.id_left]
     exact ⟨inferInstance, inferInstance, inferInstance⟩)
@@ -80,8 +82,8 @@ theorem finitePresentation_of_retract {S : Scheme.{u}} {X Y : Over S}
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 variable {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D)
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 /-- A scheme over the limit which is a retract of the base change of a scheme of finite
@@ -157,3 +159,4 @@ theorem exists_model_of_retract (hc : IsLimit c) (X : Over c.pt) (i : I) (Y : Ov
     simpa only [Category.assoc] using he
 
 end AlgebraicGeometry.LimitFPObjectDescent
+end Stacks

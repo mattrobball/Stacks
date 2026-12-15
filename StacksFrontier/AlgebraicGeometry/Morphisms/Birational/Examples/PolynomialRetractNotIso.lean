@@ -37,31 +37,33 @@ variable survives.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialRetract
+open scoped _root_.AlgebraicGeometry
 
 /-- If a spectrum map induces an isomorphism on the local ring at a point, then the
 corresponding localization homomorphism is bijective. -/
 private lemma stalkLocalizationMap_bijective
     {R S : CommRingCat.{u}} (φ : R ⟶ S) (p : PrimeSpectrum S)
-    (h : IsIso ((Spec.map φ).stalkMap p)) :
+    (h : IsIso ((AlgebraicGeometry.Spec.map φ).stalkMap p)) :
     Function.Bijective (Localization.localRingHom (p.comap φ.hom).asIdeal p.asIdeal
       φ.hom rfl) :=
   (ConcreteCategory.isIso_iff_bijective _).mp <|
-    (Arrow.isIso_iff_isIso_of_isIso (Scheme.arrowStalkMapSpecIso φ p).hom).mp h
+    (Arrow.isIso_iff_isIso_of_isIso (AlgebraicGeometry.Scheme.arrowStalkMapSpecIso φ p).hom).mp h
 
 /-- The spectrum of the polynomial retract is not isomorphic to the base over
 any nonempty open. -/
 @[stacks 01RQ "projection_not_iso"]
 theorem not_isIso_restrict_specMap_inclusionMap
     (k : Type u) [Field k] [Infinite k]
-    (U : (Spec (.of (baseRing k))).Opens) (hU : (U : Set (Spec (.of (baseRing k)))).Nonempty) :
-    ¬ IsIso ((Spec.map (CommRingCat.ofHom (inclusionMap k))) ∣_ U) := by
+    (U : (AlgebraicGeometry.Spec (.of (baseRing k))).Opens) (hU : (U : Set (AlgebraicGeometry.Spec (.of (baseRing k)))).Nonempty) :
+    ¬ IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inclusionMap k))) ∣_ U) := by
   intro hIso
-  let f := Spec.map (CommRingCat.ofHom (inclusionMap k))
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inclusionMap k))
   let V : TopologicalSpace.Opens (PrimeSpectrum (extensionRing k)) :=
     (TopologicalSpace.Opens.map f.base).obj U
   have hV : (V : Set (PrimeSpectrum (extensionRing k))).Nonempty := by
@@ -74,7 +76,7 @@ theorem not_isIso_restrict_specMap_inclusionMap
   let p := evaluationPrime k α
   let x : f ⁻¹ᵁ U := ⟨p, hαV⟩
   have hstalk : IsIso (f.stalkMap p) := by
-    rw [← Arrow.isIso_iff_isIso_of_isIso (morphismRestrictStalkMap f U x).hom]
+    rw [← Arrow.isIso_iff_isIso_of_isIso (AlgebraicGeometry.morphismRestrictStalkMap f U x).hom]
     exact (AlgebraicGeometry.isIso_iff_isIso_stalkMap (f ∣_ U)).mp hIso |>.2 x
   let φ := CommRingCat.ofHom (inclusionMap k)
   let q := (p.comap (inclusionMap k)).asIdeal
@@ -118,11 +120,11 @@ over any nonempty open of the target. -/
 @[stacks 01RQ "section_not_iso"]
 theorem not_isIso_restrict_specMap_retractionMap
     (k : Type u) [Field k] [Infinite k]
-    (U : (Spec (.of (extensionRing k))).Opens)
-    (hU : (U : Set (Spec (.of (extensionRing k)))).Nonempty) :
-    ¬ IsIso ((Spec.map (CommRingCat.ofHom (retractionMap k))) ∣_ U) := by
+    (U : (AlgebraicGeometry.Spec (.of (extensionRing k))).Opens)
+    (hU : (U : Set (AlgebraicGeometry.Spec (.of (extensionRing k)))).Nonempty) :
+    ¬ IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (retractionMap k))) ∣_ U) := by
   intro hIso
-  let f := Spec.map (CommRingCat.ofHom (retractionMap k))
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (retractionMap k))
   obtain ⟨α, hpU, hJ⟩ :=
     exists_evaluationPrime_mem_and_projectionKernel_localization_ne_bot k U hU
   let p := evaluationPrime k α
@@ -156,3 +158,4 @@ theorem not_isIso_restrict_specMap_retractionMap
     (algebraMap (extensionRing k) (Localization.AtPrime p.asIdeal))).2 hmap_le_ker
 
 end AlgebraicGeometry.PolynomialRetract
+end Stacks

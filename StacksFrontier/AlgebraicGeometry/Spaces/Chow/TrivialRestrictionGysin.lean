@@ -121,13 +121,15 @@ of the class is the hypothesis `hchern`.
 * [Stacks Project, Tag 0845](https://stacks.math.columbia.edu/tag/0845)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -594,3 +596,4 @@ end CanonicalZeroScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

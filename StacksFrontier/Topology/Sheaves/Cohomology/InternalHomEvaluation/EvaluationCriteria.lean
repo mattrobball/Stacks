@@ -99,7 +99,7 @@ theorem isIso_derivedSheafHomMap
     {A A' B B' : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc))}
     (a : A' ⟶ A) (b : B ⟶ B') [IsIso a] [IsIso b] :
     IsIso (derivedSheafHomMap Rc a b) :=
-  RingedSite.isIso_derivedSheafHomMap_of_isIso (ringedSite Rc) (derivedInternalHom Rc) a b
+  AlgebraicGeometry.RingedSite.isIso_derivedSheafHomMap_of_isIso (ringedSite Rc) (derivedInternalHom Rc) a b
 
 variable [(Tensor.sheafTensor.{u, u, u, u, u} Rc).Additive]
   [∀ M, ((Tensor.sheafTensor.{u, u, u, u, u} Rc).obj M).Additive]
@@ -112,7 +112,7 @@ theorem isIso_derivedTensorMap
     {A A' B B' : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc))}
     (a : A ⟶ A') (b : B ⟶ B') [IsIso a] [IsIso b] :
     IsIso (derivedTensorMap Rc a b) :=
-  RingedSite.isIso_derivedTensorMap (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.isIso_derivedTensorMap (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) a b
 
 /-- **Derived evaluation at representatives is the class of the evaluation morphism of
@@ -125,13 +125,13 @@ theorem derivedSheafHomEvaluation_eq_conjugate
     (hP : IsKFlat Rc P) [J.IsKInjective] [I.IsKInjective] :
     derivedSheafHomEvaluation Rc (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj J)
         (DerivedCategory.Q.obj I) =
-      (RingedSite.derivedEvaluationSourceComparison (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.derivedEvaluationSourceComparison (ringedSite Rc)
             (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc)
             P J I hP).hom ≫
-        DerivedCategory.Q.map (RingedSite.evaluationMap (ringedSite Rc) P J I) ≫
-          (RingedSite.derivedEvaluationTargetComparison (ringedSite Rc)
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.evaluationMap (ringedSite Rc) P J I) ≫
+          (AlgebraicGeometry.RingedSite.derivedEvaluationTargetComparison (ringedSite Rc)
             (derivedInternalHom Rc) P J I).inv :=
-  RingedSite.derivedSheafHomEvaluation_eq_conjugate (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_eq_conjugate (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) P J I hP
 
 /-- **Derived evaluation at representatives is invertible exactly when its complex model is.**
@@ -142,8 +142,8 @@ theorem isIso_derivedSheafHomEvaluation_iff_isIso_Q_map
     (hP : IsKFlat Rc P) [J.IsKInjective] [I.IsKInjective] :
     IsIso (derivedSheafHomEvaluation Rc (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj J)
         (DerivedCategory.Q.obj I)) ↔
-      IsIso (DerivedCategory.Q.map (RingedSite.evaluationMap (ringedSite Rc) P J I)) :=
-  RingedSite.isIso_derivedSheafHomEvaluation_iff_isIso_Q_map (ringedSite Rc)
+      IsIso (DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.evaluationMap (ringedSite Rc) P J I)) :=
+  AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_iff_isIso_Q_map (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) P J I hP
 
 /-- **Derived evaluation at representatives is invertible exactly when its complex model is a
@@ -155,8 +155,8 @@ theorem isIso_derivedSheafHomEvaluation_iff_quasiIso
     (hP : IsKFlat Rc P) [J.IsKInjective] [I.IsKInjective] :
     IsIso (derivedSheafHomEvaluation Rc (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj J)
         (DerivedCategory.Q.obj I)) ↔
-      QuasiIso (RingedSite.evaluationMap (ringedSite Rc) P J I) :=
-  RingedSite.isIso_derivedSheafHomEvaluation_iff_quasiIso (ringedSite Rc)
+      QuasiIso (AlgebraicGeometry.RingedSite.evaluationMap (ringedSite Rc) P J I) :=
+  AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_iff_quasiIso (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) P J I hP
 
 /-- **Invertibility of derived evaluation depends only on the isomorphism classes of its three
@@ -168,7 +168,7 @@ theorem isIso_derivedSheafHomEvaluation_of_iso
     (eK : K ≅ K') (eL : L ≅ L') (eM : M ≅ M')
     (h : IsIso (derivedSheafHomEvaluation Rc K L M)) :
     IsIso (derivedSheafHomEvaluation Rc K' L' M') :=
-  RingedSite.isIso_derivedSheafHomEvaluation_of_iso (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_iso (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) eK eL eM h
 
 /-- **Derived evaluation is invertible as soon as its complex model is a quasi-isomorphism.**
@@ -181,7 +181,7 @@ theorem isIso_derivedSheafHomEvaluation_of_quasiIso
     (hP : IsKFlat Rc P) [J.IsKInjective] [I.IsKInjective]
     (eP : DerivedCategory.Q.obj P ≅ K) (eJ : DerivedCategory.Q.obj J ≅ L)
     (eI : DerivedCategory.Q.obj I ≅ M)
-    (h : QuasiIso (RingedSite.evaluationMap (ringedSite Rc) P J I)) :
+    (h : QuasiIso (AlgebraicGeometry.RingedSite.evaluationMap (ringedSite Rc) P J I)) :
     IsIso (derivedSheafHomEvaluation Rc K L M) :=
   isIso_derivedSheafHomEvaluation_of_iso Rc eP eJ eI
     ((isIso_derivedSheafHomEvaluation_iff_quasiIso Rc P J I hP).2 h)

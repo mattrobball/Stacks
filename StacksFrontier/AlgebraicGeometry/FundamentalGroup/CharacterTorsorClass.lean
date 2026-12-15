@@ -27,13 +27,15 @@ the geometric fundamental group concludes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Kummer Stacks.Cohomology.Torsors
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Kummer Stacks.Cohomology.Torsors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X} {n : ℕ} [NeZero n]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X} {n : ℕ} [NeZero n]
   {V : Subgroup (EtaleFundamentalGroup X x)} {Y : FiniteEtaleOver X}
   {eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V}
   {χ : V → ZMod n} {hadd : ∀ a b, χ (a * b) = χ a + χ b}
@@ -53,7 +55,7 @@ abbrev τY (a : ZMod n) : D.overY ⟶ D.overY :=
 omit [NeZero n] in
 /-- The base change along `g : Z ⟶ Y` of the translation `D.τY a` is the translation `D.τZ g a`
 of `T_χ ×_Y Z`. -/
-theorem baseChange_map_τY_left {Z : Scheme.{u}} (g : Z ⟶ Y.left) (a : ZMod n) :
+theorem baseChange_map_τY_left {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y.left) (a : ZMod n) :
     ((finiteEtaleBaseChange g).map (D.τY a)).left = D.τZ g a := by
   apply pullback.hom_ext
   · exact (finiteEtaleBaseChange_map_left_fst g (D.τY a)).trans
@@ -65,43 +67,43 @@ theorem baseChange_map_τY_left {Z : Scheme.{u}} (g : Z ⟶ Y.left) (a : ZMod n)
 
 omit [NeZero n] in
 /-- The translation by `0` of `T_χ ×_Y Z` is the identity. -/
-theorem τZ_zero {Z : Scheme.{u}} (g : Z ⟶ Y.left) : D.τZ g 0 = 𝟙 _ :=
+theorem τZ_zero {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y.left) : D.τZ g 0 = 𝟙 _ :=
   baseChangeTranslation_zero _ _ _ _ (by rw [D.τ_zero]; rfl)
 
 omit [NeZero n] in
 /-- The translation by `a + b` of `T_χ ×_Y Z` is the composite of the translations by `a` and by
 `b`. -/
-theorem τZ_add {Z : Scheme.{u}} (g : Z ⟶ Y.left) (a b : ZMod n) :
+theorem τZ_add {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y.left) (a b : ZMod n) :
     D.τZ g (a + b) = D.τZ g a ≫ D.τZ g b :=
   baseChangeTranslation_add _ _ _ _ (fun a b => by
     rw [D.τ_add, MorphismProperty.Comma.comp_left]) a b
 
 /-- The translations of `T_χ ×_Y Z` form a free action of `ℤ/n`. -/
-theorem isFreeTranslation_τZ {Z : Scheme.{u}} (g : Z ⟶ Y.left) : IsFreeTranslation (D.τZ g) :=
+theorem isFreeTranslation_τZ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y.left) : IsFreeTranslation (D.τZ g) :=
   isFreeTranslation_baseChange _ _ _ _
     (isFreeTranslation_of_isIso _ _ D.isIso_torsorComparison)
 
 /-- The translations of `T_χ ×_Y Z` act locally transitively on the fibres of the projection
 `T_χ ×_Y Z ⟶ Z`. -/
-theorem isLocallyTransitive_τZ {Z : Scheme.{u}} (g : Z ⟶ Y.left) :
+theorem isLocallyTransitive_τZ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y.left) :
     IsLocallyTransitive (D.τZ g) (pullback.snd D.q.left g) :=
   isLocallyTransitive_baseChange _ _ _ _
     (isLocallyTransitive_of_isIso _ _ D.isIso_torsorComparison)
 
 /-- The projection `T_χ ×_Y Z ⟶ Z` is étale. -/
-instance etale_snd {Z : Scheme.{u}} (g : Z ⟶ Y.left) : Etale (pullback.snd D.q.left g) :=
-  haveI : Etale D.q.left := (finiteEtale_left_of_hom D.q).2
+instance etale_snd {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y.left) : AlgebraicGeometry.Etale (pullback.snd D.q.left g) :=
+  haveI : AlgebraicGeometry.Etale D.q.left := (finiteEtale_left_of_hom D.q).2
   inferInstance
 
 omit [NeZero n] in
 /-- For `Y` connected, the projection `T_χ ×_Y Z ⟶ Z` is surjective. -/
-theorem surjective_snd [ConnectedSpace Y.left] {Z : Scheme.{u}} (g : Z ⟶ Y.left) :
-    Surjective (pullback.snd D.q.left g) :=
-  have : Surjective D.q.left := ⟨D.surjective_q⟩
+theorem surjective_snd [ConnectedSpace Y.left] {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y.left) :
+    AlgebraicGeometry.Surjective (pullback.snd D.q.left g) :=
+  have : AlgebraicGeometry.Surjective D.q.left := ⟨D.surjective_q⟩
   inferInstance
 
 variable {K : Type u} [Field K] [DecidableEq K] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
-  {S : Scheme.{u}} (fS : S ⟶ Spec (.of K)) (π : S ⟶ Y.left) [ConnectedSpace Y.left]
+  {S : AlgebraicGeometry.Scheme.{u}} (fS : S ⟶ AlgebraicGeometry.Spec (.of K)) (π : S ⟶ Y.left) [ConnectedSpace Y.left]
 
 /-- **The `μ_n`-torsor over `S` of the torsor cover of a character**: the sheaf of sections of the
 base change `T_χ ×_Y S`. -/
@@ -115,10 +117,10 @@ end CharacterTorsorData
 
 open CharacterTorsorData
 
-variable {k : Type u} [Field k] [Finite k] (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Finite k] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   (heY : ∀ (σ : EtaleFundamentalGroup X x) y, eY (σ • y) = σ • eY y)
-  {K₀ : Type u} [Field K₀] [Algebra k K₀] [Module.Finite k K₀] (r : Y.left ⟶ Spec (.of K₀))
-  (hr : r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K₀)) = Y.hom ≫ f)
+  {K₀ : Type u} [Field K₀] [Algebra k K₀] [Module.Finite k K₀] (r : Y.left ⟶ AlgebraicGeometry.Spec (.of K₀))
+  (hr : r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K₀)) = Y.hom ≫ f)
   {K : Type u} [Field K] [DecidableEq K] [Algebra K₀ K] [Algebra.IsAlgebraic K₀ K]
   {ζ : K} (hζ : IsPrimitiveRoot ζ n)
   [ConnectedSpace Y.left] [CompactSpace Y.left] [QuasiSeparatedSpace Y.left]
@@ -160,3 +162,4 @@ theorem CharacterTorsorData.eq_of_baseTorsor_eq {χ₁ χ₂ : V → ZMod n}
   exact this
 
 end AlgebraicGeometry
+end Stacks

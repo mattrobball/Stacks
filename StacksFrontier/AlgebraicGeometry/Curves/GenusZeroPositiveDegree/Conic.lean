@@ -35,18 +35,20 @@ morphism to `𝐏²_k` they define is a closed immersion onto a plane curve of d
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.ProjectiveFromSections Stacks.ModuleStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The nonvanishing open of a multiple of a section lies in that of the section.** -/
 alias nvOpen_smul_le := AlgebraicGeometry.ProjectiveLineCriterion.nvOpen_smul_le
 
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Three sections of a degree-two module on a genus-zero curve.** On a proper integral scheme
 of dimension at most one over `k` with `H⁰(X, 𝒪_X) = k` and genus `0`, an invertible module of
@@ -57,21 +59,21 @@ have no common zero and no `sᵢ` is nowhere vanishing.
 `s₁` a section not vanishing on its zero scheme, which exists because `H¹(X, 𝒪_X) = 0`. A
 multiple of `s₀` vanishes wherever `s₀` does, and `s₀` vanishes somewhere because the degree is
 positive, so `s₀, s₁` are independent; `s₂` completes them to a basis. -/
-theorem exists_sections_of_invertibleCurveDegree_eq_two [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem exists_sections_of_invertibleCurveDegree_eq_two [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hgenus : genus f = 0) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hdeg : invertibleCurveDegree k f hdim L = 2) :
     ∃ s : Fin 3 → Γ(L, ⊤), nvCover s 0 ⊔ nvCover s 1 = ⊤ ∧ (∀ i, nvCover s i ≠ ⊤) ∧
       ∀ c : Fin 3 → k,
-        ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0 := by
+        ∑ j, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0 := by
   have hpos : 0 < invertibleCurveDegree k f hdim L := by rw [hdeg]; norm_num
   let M := (restrictScalarsOverBase k f).obj
-    ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)
   have hfin : Module.finrank k M = 3 := by
     have := finrank_globalSections_eq_invertibleCurveDegree_add_one k f hdim L hgenus hpos
     rw [hdeg] at this
     exact_mod_cast this
-  let ι := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  let ι := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
   have hsmul : ∀ (c : k) (σ : M), (show Γ(L, ⊤) from c • σ) = ι c • (show Γ(L, ⊤) from σ) :=
     fun c σ => smul_globalSections_eq k f L c σ
   obtain ⟨s0, hs0⟩ := exists_eval_top_ne_zero_of_invertibleCurveDegree_pos k f hdim L hgenus hpos
@@ -122,14 +124,14 @@ generated over `k` by the ratios `sⱼ / sᵢ`.
 
 This is `AlgebraicGeometry.adjoin_ratio_eq_top`; the dimension of the zero scheme of `sᵢ` read on
 `X_{sₚ}` is the degree, `2`, by `AlgebraicGeometry.finrank_quotient_span_ratio_le`. -/
-theorem adjoin_ratio_eq_top_of_invertibleCurveDegree_eq_two [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem adjoin_ratio_eq_top_of_invertibleCurveDegree_eq_two [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hdeg : invertibleCurveDegree k f hdim L = 2) (s : Fin 3 → Γ(L, ⊤)) (i p : Fin 3)
     (hcov : nvCover s i ⊔ nvCover s p = ⊤) (hvan : ∀ j, nvCover s j ≠ ⊤)
-    (hV : IsAffineOpen (nvCover s p))
+    (hV : AlgebraicGeometry.IsAffineOpen (nvCover s p))
     (hind : ∀ c : Fin 3 → k,
-      ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0) :
+      ∑ j, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0) :
     letI := (sectionConstants f (nvCover s i)).toAlgebra
     Algebra.adjoin k (Set.range (ratio s i)) = ⊤ := by
   have hsi : s i ≠ 0 := by
@@ -171,15 +173,15 @@ ratios (`AlgebraicGeometry.adjoin_ratio_eq_top_of_invertibleCurveDegree_eq_two`)
 closed immersion onto a plane curve of degree `d`, with `d ∈ {1, 2}` because the genus is
 `(d - 1)(d - 2)/2 = 0`, and `d ≠ 1` because the `sⱼ` are independent
 (`AlgebraicGeometry.PlaneConic.exists_planeCurveData_deg_two`). -/
-theorem exists_planeCurveData_deg_two_of_invertibleCurveDegree_eq_two [IsProper f]
-    [IsIntegral X] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem exists_planeCurveData_deg_two_of_invertibleCurveDegree_eq_two [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsIntegral X] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X = 1) (hgenus : genus f = 0) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hdeg : invertibleCurveDegree k f hdim.le L = 2) :
     ∃ C : ProjectiveSpectrum.Proj.PlaneCurveData k, C.deg = 2 ∧
       ∃ e : X ≅ C.Z, e.hom ≫ C.toSpec = f := by
   obtain ⟨s, hcov, hvan, hind⟩ :=
     exists_sections_of_invertibleCurveDegree_eq_two f hdim.le hgenus L hdeg
-  have hV : ∀ i, IsAffineOpen (nvCover s i) :=
+  have hV : ∀ i, AlgebraicGeometry.IsAffineOpen (nvCover s i) :=
     PlaneConic.isAffineOpen_nvCover f s hdim.le hcov hvan
   refine PlaneConic.exists_planeCurveData_deg_two f s hdim hcov hvan hgenus hind ?_
   intro i hi a
@@ -195,3 +197,4 @@ theorem exists_planeCurveData_deg_two_of_invertibleCurveDegree_eq_two [IsProper 
   rwa [Algebra.adjoin_eq_ring_closure] at hmem
 
 end AlgebraicGeometry
+end Stacks

@@ -71,9 +71,10 @@ The charts through those objects are what Stacks 07XY provides.
 * [Stacks Project, Tag 07XY](https://stacks.math.columbia.edu/tag/07XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -83,7 +84,7 @@ universe u v v' v'' w z vX vI wI uX
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- **The conclusion of Stacks 07XY for `𝒳`: every finite type field-valued object of `𝒳` has a
 smooth neighbourhood of finite type.** For every finite type field `k` over `S` and every object
@@ -95,7 +96,7 @@ object to `x`, which is representable by algebraic spaces and smooth.
 This is the statement Artin's criterion is assembled out of; see the implementation notes for why
 it is carried as a hypothesis here. -/
 public abbrev HasSmoothFiniteTypeNeighborhoods
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS)) : Prop :=
   ∀ (k : Type u) [Field k] (i₀ : Spec (.of k) ⟶ S)
     (x₀ : 𝒳.val.obj)
@@ -117,7 +118,7 @@ public abbrev HasSmoothFiniteTypeNeighborhoods
             eqToHom (congrArg (Over.post B.inclusion).obj hx)).left =
           Spec.map (CommRingCat.ofHom e.toRingHom) ≫
             U.left.obj.fromSpecResidueField u₀) ∧
-        Nonempty ((Functor.twoYonedaEvaluation 𝒳.val.p U).obj f ≅
+        Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p U).obj f ≅
           (⟨x, hx⟩ : 𝒳.val.p.Fiber U)) ∧
         (∃ _hrep : IsRepresentableByAlgebraicSpaces B S hS f,
           ∀ (V : AlgebraicGeometry.BigFppfOver B S hS)
@@ -126,10 +127,10 @@ public abbrev HasSmoothFiniteTypeNeighborhoods
             (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
             (hF : AlgebraicGeometry.IsAlgebraicSpace B V.left.obj V.left.property F),
             Nonempty (StacksRepresentableCFG.EquivalenceOver
-              (TwoFibreProductOver.fst (Over.map V.hom)
+              (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
                 (schemeFibredCategory B S hS U).val.p 𝒳.val.p y
                 f.toFunctor)
-              (presheafOfCategories (F ⋙ typeToCat)).p) →
+              (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
             AlgebraicGeometry.Space.IsSmooth B S hS
               (AlgebraicGeometry.algebraicSpaceMap B S hS V
                 ((spacesOverSmallerBaseFunctor
@@ -217,13 +218,13 @@ private theorem nonempty_section_of_equivalenceOver
     {C : Type w} [Category.{v} C] {D : Type*} [Category D]
     (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) (x : D) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) (x : D) :
     Nonempty (F.obj (Opposite.op (p.obj x))) := by
   let z := e.hom.functor.obj x
   have hz := congrArg (fun q : D ⥤ C => q.obj x) e.hom.w
   change z.base = p.obj x at hz
   rw [← hz]
-  exact ⟨(PresheafOfCategories.objEquiv (F ⋙ typeToCat) z).2.as⟩
+  exact ⟨(CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat) z).2.as⟩
 
 private theorem fieldPoint_mem_range_algebraicSpaceMap_of_nonempty_section
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -238,7 +239,7 @@ private theorem fieldPoint_mem_range_algebraicSpaceMap_of_nonempty_section
           B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom) := by
   obtain ⟨s⟩ := hp
   let G := (spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩
-  let z : ((OverShriek.relocalizePresheafFunctor V.hom).obj F).obj
+  let z : ((CategoryTheory.OverShriek.relocalizePresheafFunctor V.hom).obj F).obj
       (Opposite.op p.siteObject) := ⟨⟨p.value.left, s⟩, p.value.w⟩
   let q : Space.FieldValuedPoint B S hS G.obj.left :=
     { carrier := p.carrier
@@ -266,7 +267,7 @@ private theorem fieldPoint_mem_range_algebraicSpaceMap_of_object
     {D : Type w} [Category.{v} D]
     (q : D ⥤ AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)
     (e : StacksRepresentableCFG.EquivalenceOver q
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (p : Space.FieldValuedPoint B S hS (yoneda.obj V))
     (x : D) (hx : q.obj x = Over.mk p.value.left) :
     p.class ∈ Set.range (Space.pointsMap B S hS _
@@ -281,13 +282,13 @@ private theorem fieldPoint_mem_range_algebraicSpaceMap_of_object
 strongly cartesian over `δ.left`. -/
 private theorem isStronglyCartesian_map_over
     {C : Type*} [Category C] {D : Type*} [Category D]
-    (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) {W : C}
+    (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {W : C}
     (g : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ BasedCategory.ofFunctor p)
     {T : Over W} (δ : T ⟶ Over.mk (𝟙 W)) :
     p.IsStronglyCartesian δ.left (g.map δ) := by
   have hw : g.toFunctor ⋙ p = Over.forget W := g.w
   have : (Over.forget W).IsHomLift δ.left δ := IsHomLift.of_fac' _ _ _ rfl rfl (by simp)
-  have : p.IsHomLift δ.left (g.map δ) := Functor.isHomLift_map_of_comp_eq hw δ.left δ
+  have : p.IsHomLift δ.left (g.map δ) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hw δ.left δ
   exact hp.isStronglyCartesian_homLift _ _
 
 section IsoSchemePoint
@@ -297,10 +298,10 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 
 private theorem exists_iso_schemePoint_obj_of_hom
     {C : Type*} [Category C] {D : Type*} [Category D]
-    (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) {W A : C}
+    (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {W A : C}
     (g : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ BasedCategory.ofFunctor p)
     (x : D) (hx : p.obj x = W)
-    (heval : Nonempty ((Functor.twoYonedaEvaluation p W).obj g ≅
+    (heval : Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation p W).obj g ≅
       (⟨x, hx⟩ : p.Fiber W)))
     {z : D} (a : A ⟶ W) (r : z ⟶ x) (hr : p.IsHomLift a r) :
     ∃ e : z ≅ g.obj (Over.mk a), p.IsHomLift (𝟙 A) e.hom := by
@@ -327,33 +328,33 @@ end IsoSchemePoint
 private theorem exists_twoFibreProductOver_of_hom
     {C : Type*} [Category C] {D : Type*} [Category D]
     {E : Type*} [Category E]
-    (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) (q : E ⥤ C)
+    (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (q : E ⥤ C)
     (y : E ⥤ D) {W : C}
     (g : BasedCategory.ofFunctor (Over.forget W) ⥤ᵇ BasedCategory.ofFunctor p)
     (x : D) (hx : p.obj x = W)
-    (heval : Nonempty ((Functor.twoYonedaEvaluation p W).obj g ≅
+    (heval : Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation p W).obj g ≅
       (⟨x, hx⟩ : p.Fiber W)))
     (t : E) (a : q.obj t ⟶ W) (r : y.obj t ⟶ x)
     (hr : p.IsHomLift a r) :
-    ∃ z : TwoFibreProductOver q (Over.forget W) p y g.toFunctor, z.x = t := by
+    ∃ z : CategoryTheory.TwoFibreProductOver q (Over.forget W) p y g.toFunctor, z.x = t := by
   obtain ⟨e, he⟩ := exists_iso_schemePoint_obj_of_hom p hp g x hx heval a r hr
   exact ⟨⟨q.obj t, t, Over.mk a, rfl, rfl, e, he⟩, rfl⟩
 
 private theorem fieldPoint_mem_range_algebraicSpaceMap_of_hom
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (W V : AlgebraicGeometry.BigFppfOver B S hS)
     (g : (schemeFibredCategory B S hS W).val ⥤ᵇ 𝒳.val)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = W)
-    (heval : Nonempty ((Functor.twoYonedaEvaluation 𝒳.val.p W).obj g ≅
+    (heval : Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p W).obj g ≅
       (⟨x, hx⟩ : 𝒳.val.p.Fiber W)))
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hF : AlgebraicGeometry.IsAlgebraicSpace B V.left.obj V.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
         (schemeFibredCategory B S hS W).val.p 𝒳.val.p y g.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (p : Space.FieldValuedPoint B S hS (yoneda.obj V))
     (a : (Over.map V.hom).obj (Over.mk p.value.left) ⟶ W)
     (r : y.obj (Over.mk p.value.left) ⟶ x)
@@ -372,7 +373,7 @@ private theorem exists_fieldBaseOver_iso
     [LocallyOfFiniteType p.toBase] [QuasiCompact p.toBase] :
     ∃ d : finiteTypeFieldBaseData S, Nonempty (p.siteObject ≅ fieldBaseOver B S hS d.val) := by
   obtain ⟨d, e, he⟩ := exists_finiteTypeFieldBaseMap S p.carrier p.toBase
-  let eSpec : Spec (.of p.carrier) ≅ Spec (.of (FreeCommRing S.size.out ⧸ d.val.2.1.val)) :=
+  let eSpec : Spec (.of p.carrier) ≅ Spec (.of (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.val.2.1.val)) :=
     Scheme.Spec.mapIso e.toCommRingCatIso.op
   let eSite : p.siteObject.left ≅ (fieldBaseOver B S hS d.val).left :=
     B.inclusion.preimageIso eSpec
@@ -385,13 +386,13 @@ private theorem exists_fieldBaseOver_iso
 
 private theorem exists_hom_of_iso_base
     {C : Type*} [Category C] {D : Type*} [Category D]
-    (p : D ⥤ C) (hp : p.IsFiberedInGroupoids)
+    (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {A A' W : C} (e : A ≅ A') (x : p.Fiber A) (z : p.Fiber W)
     (h : ∀ x' : p.Fiber A', ∃ (a : A' ⟶ W) (r : x'.val ⟶ z.val),
       p.IsHomLift a r) :
     ∃ (a : A ⟶ W) (r : x.val ⟶ z.val), p.IsHomLift a r := by
   let : p.IsFibered := hp.isFibered
-  let x' := Functor.pullbackFiber p x e.inv
+  let x' := CategoryTheory.Functor.pullbackFiber p x e.inv
   let s : x'.val ⟶ x.val := Functor.IsPreFibered.pullbackMap x.property e.inv
   have hs : p.IsHomLift e.inv s := inferInstance
   have hsCart : p.IsStronglyCartesian e.inv s := hp.isStronglyCartesian_homLift e.inv s
@@ -404,7 +405,7 @@ private theorem exists_hom_of_iso_base
 
 section SchemePoints
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 attribute [local implicit_reducible] Fiber Fiber.fiberInclusion Fiber.mk
 
 private def precomposeSchemePoint
@@ -417,26 +418,26 @@ private def precomposeSchemePoint
 
 private def precomposeSchemePoint_evaluationIso
     {C : Type u} [Category C] {D : Type w} [Category.{v} D]
-    (p : D ⥤ C) [p.IsFibered] (hp : p.IsFiberedInGroupoids)
+    (p : D ⥤ C) [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {U V : C} (a : U ⟶ V)
     (g : BasedCategory.ofFunctor (Over.forget V) ⥤ᵇ BasedCategory.ofFunctor p) :
-    (twoYonedaEvaluation p U).obj (precomposeSchemePoint p a g) ≅
-      pullbackFiber p ((twoYonedaEvaluation p V).obj g) a := by
-  let x := (twoYonedaEvaluation p V).obj g
-  let y := (twoYonedaEvaluation p U).obj (precomposeSchemePoint p a g)
+    (CategoryTheory.Functor.twoYonedaEvaluation p U).obj (precomposeSchemePoint p a g) ≅
+      CategoryTheory.Functor.pullbackFiber p ((CategoryTheory.Functor.twoYonedaEvaluation p V).obj g) a := by
+  let x := (CategoryTheory.Functor.twoYonedaEvaluation p V).obj g
+  let y := (CategoryTheory.Functor.twoYonedaEvaluation p U).obj (precomposeSchemePoint p a g)
   let δ : (Over.map a).obj (Over.mk (𝟙 U)) ⟶ Over.mk (𝟙 V) :=
     Over.homMk a (by simp)
   have hcart : p.IsStronglyCartesian a (g.map δ) := isStronglyCartesian_map_over p hp g δ
-  exact (Restriction.ofCartesian y.property x.property (g.map δ) hcart).fiberIso.symm
+  exact (CategoryTheory.Functor.Restriction.ofCartesian y.property x.property (g.map δ) hcart).fiberIso.symm
 
 private theorem schemePoint_iso_of_evaluation_iso
     {C : Type u} [Category C] {D : Type w} [Category.{v} D]
-    (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C)
+    (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (U : C)
     (f g : BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ BasedCategory.ofFunctor p)
-    (h : Nonempty ((twoYonedaEvaluation p U).obj f ≅ (twoYonedaEvaluation p U).obj g)) :
+    (h : Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation p U).obj f ≅ (CategoryTheory.Functor.twoYonedaEvaluation p U).obj g)) :
     Nonempty (f ≅ g) := by
-  let : (twoYonedaEvaluation p U).IsEquivalence := twoYonedaEvaluation_isEquivalence p hp U
-  exact ⟨(twoYonedaEvaluation p U).preimageIso h.some⟩
+  let : (CategoryTheory.Functor.twoYonedaEvaluation p U).IsEquivalence := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence p hp U
+  exact ⟨(CategoryTheory.Functor.twoYonedaEvaluation p U).preimageIso h.some⟩
 
 end SchemePoints
 
@@ -445,11 +446,11 @@ private theorem exists_hom_to_glued_object
     {C : Type*} [Category C] {D : Type*} [Category D]
     (p : D ⥤ C) [p.IsFibered] {A U W : C}
     (j : U ⟶ W) (z : p.Fiber W) (x : p.Fiber U)
-    (e : Functor.pullbackFiber p z j ≅ x)
+    (e : CategoryTheory.Functor.pullbackFiber p z j ≅ x)
     (y : p.Fiber A) (a : A ⟶ U) (r : y.val ⟶ x.val)
     (hr : p.IsHomLift a r) :
     ∃ s : y.val ⟶ z.val, p.IsHomLift (a ≫ j) s := by
-  let t : x.val ⟶ (Functor.pullbackFiber p z j).val :=
+  let t : x.val ⟶ (CategoryTheory.Functor.pullbackFiber p z j).val :=
     Functor.Fiber.fiberInclusion.map e.inv
   have ht : p.IsHomLift (𝟙 U) t := e.inv.property
   let q := Functor.IsPreFibered.pullbackMap z.property j
@@ -459,7 +460,7 @@ private theorem exists_hom_to_glued_object
   exact ⟨r ≫ (t ≫ q), IsHomLift.comp p a j r (t ≫ q)⟩
 
 private theorem exists_hom_of_field_models
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (W : AlgebraicGeometry.BigFppfOver B S hS) (z : 𝒳.val.p.Fiber W)
     (hmodels : ∀ d : finiteTypeFieldBaseData S,
@@ -476,11 +477,11 @@ private theorem exists_hom_of_field_models
 
 
 private theorem isSurjective_of_field_models [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (W : AlgebraicGeometry.BigFppfOver B S hS) (z : 𝒳.val.p.Fiber W)
     (g : (schemeFibredCategory B S hS W).val ⥤ᵇ 𝒳.val)
-    (heval : Nonempty ((Functor.twoYonedaEvaluation 𝒳.val.p W).obj g ≅ z))
+    (heval : Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p W).obj g ≅ z))
     (hmodels : ∀ d : finiteTypeFieldBaseData S,
       ∀ x : 𝒳.val.p.Fiber (fieldBaseOver B S hS d.val),
       ∃ (a : fieldBaseOver B S hS d.val ⟶ W) (r : x.val ⟶ z.val),
@@ -492,9 +493,9 @@ private theorem isSurjective_of_field_models [IsLocallyNoetherian S]
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hF : AlgebraicGeometry.IsAlgebraicSpace B V.left.obj V.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
         (schemeFibredCategory B S hS W).val.p 𝒳.val.p y g.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hsmooth : AlgebraicGeometry.Space.IsSmooth B S hS
       (AlgebraicGeometry.algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor
@@ -539,3 +540,4 @@ private theorem isSurjective_of_field_models [IsLocallyNoetherian S]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

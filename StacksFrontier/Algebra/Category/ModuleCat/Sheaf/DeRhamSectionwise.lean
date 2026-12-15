@@ -104,13 +104,15 @@ relative differentials, using the local surjectivity proved in
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 /-- `deRhamDifferential` commutes with multiplication by a scalar that comes from the base
 ring. -/
@@ -128,16 +130,16 @@ theorem deRhamDifferential_comm {A A' B B' : Type*} [CommRing A] [CommRing A'] [
     (ψ' : ⋀[B]^(p + 1) (Ω[B⁄A]) →+ ⋀[B']^(p + 1) (Ω[B'⁄A']))
     (hψs : ∀ (s : B) (x : ⋀[B]^p (Ω[B⁄A])), ψ (s • x) = σB s • ψ x)
     (hψ's : ∀ (s : B) (x : ⋀[B]^(p + 1) (Ω[B⁄A])), ψ' (s • x) = σB s • ψ' x)
-    (hψ : ∀ b : Fin p → B, ψ (exteriorPower.ιMulti B p fun i ↦ D A B (b i)) =
-      exteriorPower.ιMulti B' p fun i ↦ D A' B' (σB (b i)))
-    (hψ' : ∀ b : Fin (p + 1) → B, ψ' (exteriorPower.ιMulti B (p + 1) fun i ↦ D A B (b i)) =
-      exteriorPower.ιMulti B' (p + 1) fun i ↦ D A' B' (σB (b i)))
+    (hψ : ∀ b : Fin p → B, ψ (exteriorPower.ιMulti B p fun i ↦ KaehlerDifferential.D A B (b i)) =
+      exteriorPower.ιMulti B' p fun i ↦ KaehlerDifferential.D A' B' (σB (b i)))
+    (hψ' : ∀ b : Fin (p + 1) → B, ψ' (exteriorPower.ιMulti B (p + 1) fun i ↦ KaehlerDifferential.D A B (b i)) =
+      exteriorPower.ιMulti B' (p + 1) fun i ↦ KaehlerDifferential.D A' B' (σB (b i)))
     (ω : ⋀[B]^p (Ω[B⁄A])) :
     ψ' (deRhamDifferential p ω) = deRhamDifferential (A := A') p (ψ ω) := by
   have hmem : ω ∈ Submodule.span A (Set.range fun b : Fin (p + 1) → B ↦
-      b 0 • exteriorPower.ιMulti B p fun i ↦ D A B (b i.succ)) := by
-    rw [Crystalline.span_range_smul_ιMulti_eq_top (R := A) (D A B)
-      (span_range_derivation A B) p]
+      b 0 • exteriorPower.ιMulti B p fun i ↦ KaehlerDifferential.D A B (b i.succ)) := by
+    rw [Crystalline.span_range_smul_ιMulti_eq_top (R := A) (KaehlerDifferential.D A B)
+      (KaehlerDifferential.span_range_derivation A B) p]
     exact Submodule.mem_top
   induction hmem using Submodule.span_induction with
   | mem v hv =>
@@ -153,6 +155,7 @@ theorem deRhamDifferential_comm {A A' B B' : Type*} [CommRing A] [CommRing A'] [
 end KaehlerDifferential
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section RestrictScalars
 
@@ -165,7 +168,7 @@ noncomputable def restrictScalarsHom (α : R ⟶ R') {M N : PresheafOfModules.{w
     (hsmul : ∀ (U : Cᵒᵖ) (r : R.obj U) (x : M.obj U),
       g U (α.app U r • x) = α.app U r • g U x)
     (hnat : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (x : M.obj U), g V (M.map f x) = N.map f (g U x)) :
-    (restrictScalars α).obj M ⟶ (restrictScalars α).obj N where
+    (PresheafOfModules.restrictScalars α).obj M ⟶ (PresheafOfModules.restrictScalars α).obj N where
   app U := ModuleCat.ofHom
     (X := (ModuleCat.restrictScalars (α.app U).hom).obj (M.obj U))
     (Y := (ModuleCat.restrictScalars (α.app U).hom).obj (N.obj U))
@@ -196,7 +199,7 @@ variable {C : Type u} [Category.{v} C] {R R' : Cᵒᵖ ⥤ CommRingCat.{w}} (φ 
 `R`-modules. -/
 noncomputable abbrev sectionwiseForms (p : ℕ) :
     PresheafOfModules.{w} (R ⋙ forget₂ CommRingCat RingCat) :=
-  (restrictScalars (Functor.whiskerRight φ (forget₂ CommRingCat RingCat))).obj
+  (PresheafOfModules.restrictScalars (Functor.whiskerRight φ (forget₂ CommRingCat RingCat))).obj
     (extPow.{v, u, w, w} p (relativeDifferentials' φ))
 
 /-- The restriction map of `extPow n (relativeDifferentials' φ)`, as a semilinear map between
@@ -337,3 +340,4 @@ end DeRham
 end PresheafOfModules
 
 end
+end Stacks

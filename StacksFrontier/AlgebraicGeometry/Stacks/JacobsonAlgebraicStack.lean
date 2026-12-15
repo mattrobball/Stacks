@@ -37,31 +37,34 @@ quantified over and local Noetherianity is not part of the asserted property.
 * [Stacks Project, Tag 04YG](https://stacks.math.columbia.edu/tag/04YG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- Being a Jacobson scheme is local for the smooth precoverage. -/
 instance jacobsonSpace_isLocal_smooth :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => JacobsonSpace X)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
   ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
 
 namespace Stack.AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack over `S` is *Jacobson* when it admits a smooth surjective 1-morphism from
 a scheme of the big fppf site over `S` whose underlying scheme is a Jacobson space. -/
 abbrev IsJacobson (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) : Prop :=
-  Stack.HasPropertyOnSomeSchemeAtlas B S hS (fun X : Scheme.{u} => JacobsonSpace X) 𝒳
+  Stack.HasPropertyOnSomeSchemeAtlas B S hS (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X) 𝒳
 
 end Stack.AlgebraicStacks
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,18 +75,20 @@ ideals used below, by `PrimeSpectrum.le_iff_specializes` and the injectivity of
 * [Stacks Project, Tag 0DX5](https://stacks.math.columbia.edu/tag/0DX5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A germ of a quasi-coherent module over an affine open vanishes exactly when the section is
 killed by a function not vanishing at the point. -/
-private lemma affine_germ_eq_zero_iff {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U)
+private lemma affine_germ_eq_zero_iff {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (x : X) (hx : x ∈ U) (m : Γ(F, U)) :
     F.presheaf.germ U x hx m = 0 ↔
       ∃ r : Γ(X, U), r ∉ (hU.primeIdealOf ⟨x, hx⟩).asIdeal ∧ r • m = 0 := by
@@ -162,8 +164,8 @@ private lemma isAssociatedPrimeStacks_map_of_isLocalizationAtPrime
 
 /-- An associated prime of the sections over an affine open which is contained in the prime of a
 point of that open stays an associated prime after localizing at that point. -/
-private lemma associatedPrime_stalk_of_sections {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U)
+private lemma associatedPrime_stalk_of_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (x : X) (hx : x ∈ U) (p : Ideal Γ(X, U))
     (hp : IsAssociatedPrimeStacks Γ(X, U) Γ(F, U) p)
     (hpq : p ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal) :
@@ -234,14 +236,14 @@ public theorem isAssociatedPrimeStacks_of_injective {R M N : Type*} [CommRing R]
 /-- An affine open containing `x`, together with the primes of its ring of functions cut out by
 an associated point `x'` specializing immediately to `x`, the induced inclusion of primes, and
 the interval condition that inclusion inherits from immediacy. -/
-private lemma exists_affine_interval_of_isImmediateSpecialization {X : Scheme.{u}}
-    (x' x : X) (himm : IsImmediateSpecialization x' x) :
-    ∃ (U : X.Opens) (hU : IsAffineOpen U) (hx : x ∈ U) (hx' : x' ∈ U),
+private lemma exists_affine_interval_of_isImmediateSpecialization {X : AlgebraicGeometry.Scheme.{u}}
+    (x' x : X) (himm : TopologicalSpace.IsImmediateSpecialization x' x) :
+    ∃ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hx : x ∈ U) (hx' : x' ∈ U),
       (hU.primeIdealOf ⟨x', hx'⟩).asIdeal ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal ∧
       (∀ r : Ideal Γ(X, U), r.IsPrime → (hU.primeIdealOf ⟨x', hx'⟩).asIdeal ≤ r →
         r ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal →
         r = (hU.primeIdealOf ⟨x', hx'⟩).asIdeal ∨ r = (hU.primeIdealOf ⟨x, hx⟩).asIdeal) := by
-  obtain ⟨U, hU, hx, -⟩ := exists_isAffineOpen_mem_and_subset (X := X) (x := x)
+  obtain ⟨U, hU, hx, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x)
     (U := ⊤) (by trivial)
   have hx' : x' ∈ U := himm.1.mem_open U.isOpen hx
   have ep : hU.fromSpec (hU.primeIdealOf ⟨x', hx'⟩) = x' := hU.fromSpec_primeIdealOf ⟨x', hx'⟩
@@ -265,10 +267,10 @@ private lemma exists_affine_interval_of_isImmediateSpecialization {X : Scheme.{u
 
 /-- An affine open containing `x`, with the interval condition of immediacy and an associated prime
 of the stalk at `x` cut out by an associated point `x'` specializing immediately to `x`. -/
-private lemma exists_affine_interval_associatedPrime_stalk {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (x' x : X)
-    (hass : x' ∈ Stacks.Divisors.associatedPoints F) (himm : IsImmediateSpecialization x' x) :
-    ∃ (U : X.Opens) (hU : IsAffineOpen U) (hx : x ∈ U) (hx' : x' ∈ U),
+private lemma exists_affine_interval_associatedPrime_stalk {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (x' x : X)
+    (hass : x' ∈ Stacks.Divisors.associatedPoints F) (himm : TopologicalSpace.IsImmediateSpecialization x' x) :
+    ∃ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hx : x ∈ U) (hx' : x' ∈ U),
       (hU.primeIdealOf ⟨x', hx'⟩).asIdeal ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal ∧
       (∀ r : Ideal Γ(X, U), r.IsPrime → (hU.primeIdealOf ⟨x', hx'⟩).asIdeal ≤ r →
         r ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal →
@@ -281,7 +283,7 @@ private lemma exists_affine_interval_associatedPrime_stalk {X : Scheme.{u}}
   obtain ⟨U, hU, hx, hx', hpq, hinterval⟩ :=
     exists_affine_interval_of_isImmediateSpecialization x' x himm
   have : IsNoetherianRing Γ(X, U) :=
-    IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   exact ⟨U, hU, hx, hx', hpq, hinterval, associatedPrime_stalk_of_sections F U hU x hx _
     (isAssociatedPrime_sections_of_isAssociatedPoint_of_fg F U hU hx'
       (Ideal.FG.of_isNoetherianRing _) hass) hpq⟩
@@ -295,9 +297,9 @@ dimension at most one, by
 a finite module is bounded by the dimension of the quotient by an associated prime, which is
 `Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes`. -/
 public theorem depth_stalk_le_one_of_isAssociatedPoint_of_isImmediateSpecialization
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
     (x' x : X) (hass : x' ∈ Stacks.Divisors.associatedPoints F)
-    (himm : IsImmediateSpecialization x' x)
+    (himm : TopologicalSpace.IsImmediateSpecialization x' x)
     (hfinite :
       letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -338,9 +340,9 @@ cuts out the associated point.
 No finiteness of the stalk is needed; the depth bound this yields for a finite stalk is
 `AlgebraicGeometry.depth_stalk_le_one_of_isAssociatedPoint_of_isImmediateSpecialization`. -/
 public theorem exists_associatedPrime_stalk_of_isImmediateSpecialization
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
     (x' x : X) (hass : x' ∈ Stacks.Divisors.associatedPoints F)
-    (himm : IsImmediateSpecialization x' x) :
+    (himm : TopologicalSpace.IsImmediateSpecialization x' x) :
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) F.val x
@@ -440,7 +442,7 @@ the module of sections by `AlgebraicGeometry.associatedPrime_comap_of_witness`, 
 prime of the sections over an affine open is an associated point by
 `AlgebraicGeometry.isAssociatedPoint_of_isAssociatedPrime_sections`. -/
 public theorem isAssociatedPoint_fromSpecStalk_of_isAssociatedPrimeStacks
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
     (x : X) (q : PrimeSpectrum (X.presheaf.stalk x))
     (hq :
       letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
@@ -453,8 +455,8 @@ public theorem isAssociatedPoint_fromSpecStalk_of_isAssociatedPrimeStacks
       (R := X.presheaf) F.val x
   obtain ⟨_, m, hm⟩ := hq
   obtain ⟨V, hxV, a, ha⟩ := F.presheaf.exists_germ_eq m
-  obtain ⟨U, hU, hxU, hUV⟩ := exists_isAffineOpen_mem_and_subset hxV
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  obtain ⟨U, hU, hxU, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxV
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let aU : Γ(F, U) := F.presheaf.map (homOfLE (show U ≤ V from hUV)).op a
   have ham : F.presheaf.germ U x hxU aU = m := by
     dsimp only [aU]
@@ -474,7 +476,7 @@ public theorem isAssociatedPoint_fromSpecStalk_of_isAssociatedPrimeStacks
         (hU.primeIdealOf ⟨x, hxU⟩).asIdeal t).mpr ht, hta⟩
     · simpa only [ham] using hm
   have he : hU.fromSpec p = X.fromSpecStalk x q :=
-    congrArg (fun g : Spec (X.presheaf.stalk x) ⟶ X => g q)
+    congrArg (fun g : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ X => g q)
       (hU.fromSpecStalk_eq_fromSpecStalk hxU)
   have hyU : hU.fromSpec p ∈ U := (hU.isoSpec.inv p).property
   have hprime : hU.primeIdealOf ⟨hU.fromSpec p, hyU⟩ = p :=
@@ -490,22 +492,22 @@ The three components of immediacy come from `Spec 𝒪_{X, x} → X` being an em
 set of points specializing to `x`: the specialization from the closed point, the injectivity of
 the map, and the interval condition on primes. -/
 public theorem isImmediateSpecialization_fromSpecStalk
-    {X : Scheme.{u}} (x : X) (q : PrimeSpectrum (X.presheaf.stalk x))
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X) (q : PrimeSpectrum (X.presheaf.stalk x))
     (hlt : q.asIdeal < IsLocalRing.maximalIdeal (X.presheaf.stalk x))
     (hinterval : ∀ r : Ideal (X.presheaf.stalk x), r.IsPrime → q.asIdeal ≤ r →
       r ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) →
       r = q.asIdeal ∨ r = IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :
-    IsImmediateSpecialization (X.fromSpecStalk x q) x := by
+    TopologicalSpace.IsImmediateSpecialization (X.fromSpecStalk x q) x := by
   let j := X.fromSpecStalk x
   have he : j (IsLocalRing.closedPoint (X.presheaf.stalk x)) = x :=
-    Scheme.fromSpecStalk_closedPoint
+    AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   refine ⟨?_, ?_, ?_⟩
   · exact ((IsLocalRing.specializes_closedPoint q).map j.continuous).trans
       (specializes_of_eq he)
   · intro h
     exact hlt.ne (congrArg PrimeSpectrum.asIdeal (j.isEmbedding.injective (h.trans he.symm)))
   · intro z hqz hzx
-    obtain ⟨r, hr⟩ := (Scheme.range_fromSpecStalk (x := x)).symm.subset hzx
+    obtain ⟨r, hr⟩ := (AlgebraicGeometry.Scheme.range_fromSpecStalk (x := x)).symm.subset hzx
     have hqr : q.asIdeal ≤ r.asIdeal := (PrimeSpectrum.le_iff_specializes _ _).mpr
       (j.isEmbedding.isInducing.specializes_iff.mp (by simpa only [j, hr] using hqz))
     rcases hinterval r.asIdeal r.isPrime hqr
@@ -516,3 +518,4 @@ public theorem isImmediateSpecialization_fromSpecStalk
 end AlgebraicGeometry
 
 end
+end Stacks

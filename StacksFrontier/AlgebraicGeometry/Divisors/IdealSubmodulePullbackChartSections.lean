@@ -75,9 +75,9 @@ hypothesis.  The other is the inverse of
 composed with the inclusion of `I.comap q` into the structure sheaf is the canonical map, so the
 image of a section of `I.comap q` under the inverse is a preimage of it. -/
 theorem exists_pullbackIdealMap_app_eq_iff_mem [AlgebraicGeometry.Flat q] (W : X.Opens)
-    (t : Γ(Scheme.unitModule X, W)) :
+    (t : Γ(AlgebraicGeometry.Scheme.unitModule X, W)) :
     (∃ s, Scheme.Modules.Hom.app (pullbackIdealMap q I) W s = t) ↔
-      t ∈ ((I.comap q).unitSubmodule).toSubmodule.obj (op W) := by
+      t ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.obj (op W) := by
   refine ⟨?_, fun ht => ?_⟩
   · rintro ⟨s, rfl⟩
     exact pullbackIdealMap_app_mem_opens q I W s
@@ -86,7 +86,7 @@ theorem exists_pullbackIdealMap_app_eq_iff_mem [AlgebraicGeometry.Flat q] (W : X
       (congrArg (fun k => (pullbackIdealFlatIso q I).inv ≫ k)
           (pullbackIdealFlatIso_hom_comp_iota q I)).symm.trans
         ((pullbackIdealFlatIso q I).inv_hom_id_assoc (idealIota (I.comap q)))
-    obtain ⟨y, hy⟩ : ∃ y : Γ((((I.comap q).unitSubmodule).toSheafOfModules : X.Modules), W),
+    obtain ⟨y, hy⟩ : ∃ y : Γ((((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSheafOfModules : X.Modules), W),
         Scheme.Modules.Hom.app (idealIota (I.comap q)) W y = t := ⟨⟨t, ht⟩, rfl⟩
     exact ⟨Scheme.Modules.Hom.app (pullbackIdealFlatIso q I).inv W y,
       (congrArg (fun k => Scheme.Modules.Hom.app k W y) hfac).trans hy⟩
@@ -99,7 +99,7 @@ This is `Stacks.ClosedSubscheme.exists_pullbackIdealMap_app_eq_iff_mem` with
 side.  It is the form a consumer at an affine chart uses: the right-hand side is the
 affine-local data of the inverse-image sheaf of ideals and nothing else. -/
 theorem exists_pullbackIdealMap_app_eq_iff_mem_ideal [AlgebraicGeometry.Flat q]
-    (V : X.affineOpens) (t : Γ(Scheme.unitModule X, V.val)) :
+    (V : X.affineOpens) (t : Γ(AlgebraicGeometry.Scheme.unitModule X, V.val)) :
     (∃ s, Scheme.Modules.Hom.app (pullbackIdealMap q I) V.val s = t) ↔
       t ∈ (I.comap q).ideal V := by
   rw [exists_pullbackIdealMap_app_eq_iff_mem q I V.val t,

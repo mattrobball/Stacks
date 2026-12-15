@@ -178,23 +178,23 @@ restriction followed by the open-subscheme equivalence
 faithfulness of that equivalence followed by transport along the comparison at the two objects.
 It is the Hom-level form in which the gluing of morphisms is read in the spelling the
 pseudofunctor speaks. -/
-noncomputable def frobeniusColimitPullbackHomEquivOver (V : X.Opens)
+noncomputable def _root_.Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver (V : X.Opens)
     (hV : IsInCharacteristic V.toScheme p)
-    (M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) :
+    (M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)) :
     (M.over V ⟶ N.over V) ≃
       ((_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M ⟶
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M ⟶
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N) :=
-  letI βM : (frobeniusColimitModuleOpenEquiv X p hX V hV).functor.obj (M.over V) ≅
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N) :=
+  letI βM : (Stacks.AlgebraicGeometry.frobeniusColimitModuleOpenEquiv X p hX V hV).functor.obj (M.over V) ≅
       (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M :=
-    (frobeniusColimitModuleRestrictIsoPullback X p hX V hV).app M
-  letI βN : (frobeniusColimitModuleOpenEquiv X p hX V hV).functor.obj (N.over V) ≅
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M :=
+    (Stacks.AlgebraicGeometry.frobeniusColimitModuleRestrictIsoPullback X p hX V hV).app M
+  letI βN : (Stacks.AlgebraicGeometry.frobeniusColimitModuleOpenEquiv X p hX V hV).functor.obj (N.over V) ≅
       (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N :=
-    (frobeniusColimitModuleRestrictIsoPullback X p hX V hV).app N
-  ((frobeniusColimitModuleOpenEquiv X p hX V hV).fullyFaithfulFunctor.homEquiv).trans
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N :=
+    (Stacks.AlgebraicGeometry.frobeniusColimitModuleRestrictIsoPullback X p hX V hV).app N
+  ((Stacks.AlgebraicGeometry.frobeniusColimitModuleOpenEquiv X p hX V hV).fullyFaithfulFunctor.homEquiv).trans
     (Iso.homCongr βM βN)
 
 /-- **The bijection of `AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver` carries the slice
@@ -203,30 +203,30 @@ restriction of a global morphism to its extension of scalars.**
 This is naturality of `AlgebraicGeometry.frobeniusColimitModuleRestrictIsoPullback` at the
 morphism, and it is what lets a gluing statement about slice restrictions be read as one about
 the transition functors on both sides: the hypothesis and the conclusion. -/
-theorem frobeniusColimitPullbackHomEquivOver_apply_overFunctor_map (V : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver_apply_overFunctor_map (V : X.Opens)
     (hV : IsInCharacteristic V.toScheme p)
-    {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)} (φ : M ⟶ N) :
-    frobeniusColimitPullbackHomEquivOver X p hX V hV M N
-        ((_root_.SheafOfModules.overFunctor (frobeniusColimitRingSheaf X p hX) V).map φ) =
+    {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)} (φ : M ⟶ N) :
+    Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver X p hX V hV M N
+        ((_root_.SheafOfModules.overFunctor (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) V).map φ) =
       (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p V.ι hV hX)).map φ :=
-  NatIso.naturality_1 (frobeniusColimitModuleRestrictIsoPullback X p hX V hV) φ
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).map φ :=
+  NatIso.naturality_1 (Stacks.AlgebraicGeometry.frobeniusColimitModuleRestrictIsoPullback X p hX V hV) φ
 
 /-- Gluing of morphisms of slice restrictions, transported along bijections `e i` that carry the
 slice restriction of a global morphism to its image under `F i`. -/
-private theorem existsUnique_map_eq_of_equiv {ι : Type t} (V : ι → X.Opens)
-    (hVcov : ⨆ i, V i = ⊤) {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
+private theorem _root_.Stacks.AlgebraicGeometry.existsUnique_map_eq_of_equiv {ι : Type t} (V : ι → X.Opens)
+    (hVcov : ⨆ i, V i = ⊤) {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)}
     (φ : ∀ i, M.over (V i) ⟶ N.over (V i))
     (hφ : ∀ (i j : ι) (W : X.Opens) (hWi : W ≤ V i) (hWj : W ≤ V j),
       (φ i).val.app (op (Over.mk (homOfLE hWi))) =
         (φ j).val.app (op (Over.mk (homOfLE hWj))))
     {T : ι → Sort*} (e : ∀ i, (M.over (V i) ⟶ N.over (V i)) ≃ T i) (F : ∀ i, (M ⟶ N) → T i)
-    (hF : ∀ i χ, e i ((_root_.SheafOfModules.overFunctor (frobeniusColimitRingSheaf X p hX)
+    (hF : ∀ i χ, e i ((_root_.SheafOfModules.overFunctor (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)
       (V i)).map χ) = F i χ) (ψ : ∀ i, T i) (hψ : ∀ i, e i (φ i) = ψ i) :
     ∃! χ : M ⟶ N, ∀ i, F i χ = ψ i := by
   obtain ⟨χ, hχ, huniq⟩ :=
     Stacks.SheafOfModules.existsUnique_hom_of_over_of_cover
-      (X := (X : TopCat)) (R := frobeniusColimitRingSheaf X p hX) (M := M) (N := N)
+      (X := (X : TopCat)) (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) (M := M) (N := N)
       (ι := ι) V hVcov φ hφ
   refine ⟨χ, fun i => ?_, fun χ' hχ' => huniq χ' fun i => (e i).injective ?_⟩
   · rw [← hF, hχ, hψ]
@@ -254,29 +254,29 @@ sheaf in order to type the components, and it does not terminate.
 
 The index type of the cover is arbitrary, as the families of the big h category over `S`
 require. -/
-theorem existsUnique_frobeniusColimitPullback_map_eq {ι : Type t} (V : ι → X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_frobeniusColimitPullback_map_eq {ι : Type t} (V : ι → X.Opens)
     (hVcov : ⨆ i, V i = ⊤)
-    {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
+    {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)}
     (φ : ∀ i, M.over (V i) ⟶ N.over (V i))
-    (ψ : ∀ i, (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p (V i).ι
-          (isInCharacteristic_toScheme hX (V i)) hX)).obj M ⟶
-        (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p (V i).ι
-          (isInCharacteristic_toScheme hX (V i)) hX)).obj N)
-    (hψ : ∀ i, frobeniusColimitPullbackHomEquivOver X p hX (V i)
-      (isInCharacteristic_toScheme hX (V i)) M N (φ i) = ψ i)
+    (ψ : ∀ i, (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (V i).ι
+          (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V i)) hX)).obj M ⟶
+        (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (V i).ι
+          (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V i)) hX)).obj N)
+    (hψ : ∀ i, Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver X p hX (V i)
+      (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V i)) M N (φ i) = ψ i)
     (hφ : ∀ (i j : ι) (W : X.Opens) (hWi : W ≤ V i) (hWj : W ≤ V j),
       (φ i).val.app (op (Over.mk (homOfLE hWi))) =
         (φ j).val.app (op (Over.mk (homOfLE hWj)))) :
     ∃! χ : M ⟶ N, ∀ i, (_root_.SheafOfModules.pullback.{u}
-      (frobeniusColimitStructureSheafHom p (V i).ι
-        (isInCharacteristic_toScheme hX (V i)) hX)).map χ = ψ i := by
-  exact existsUnique_map_eq_of_equiv X p hX V hVcov φ hφ
-    (fun i => frobeniusColimitPullbackHomEquivOver X p hX (V i)
-      (isInCharacteristic_toScheme hX (V i)) M N)
-    (fun i => (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p (V i).ι
-      (isInCharacteristic_toScheme hX (V i)) hX)).map)
-    (fun i => frobeniusColimitPullbackHomEquivOver_apply_overFunctor_map X p hX (V i)
-      (isInCharacteristic_toScheme hX (V i))) ψ hψ
+      (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (V i).ι
+        (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V i)) hX)).map χ = ψ i := by
+  exact Stacks.AlgebraicGeometry.existsUnique_map_eq_of_equiv X p hX V hVcov φ hφ
+    (fun i => Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver X p hX (V i)
+      (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V i)) M N)
+    (fun i => (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (V i).ι
+      (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V i)) hX)).map)
+    (fun i => Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver_apply_overFunctor_map X p hX (V i)
+      (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V i))) ψ hψ
 
 /-! ### Along a family of open immersions -/
 
@@ -287,46 +287,46 @@ The transition functor of the isomorphism `θ` is an equivalence
 (`AlgebraicGeometry.frobeniusColimitPullbackEquivOfIso`), so it is fully faithful, and
 `AlgebraicGeometry.frobeniusColimitPullbackTriangleIso` identifies its composite with the
 transition of `V.ι` with the transition of `j`. -/
-noncomputable def frobeniusColimitPullbackHomEquivOfFactor (V : X.Opens)
+noncomputable def _root_.Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOfFactor (V : X.Opens)
     (hV : IsInCharacteristic V.toScheme p) {Y : Scheme.{u}} (j : Y ⟶ X)
     (hY : IsInCharacteristic Y p) (θ : Y ⟶ V.toScheme) [IsIso θ] (hθ : θ ≫ V.ι = j)
-    (M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) :
+    (M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)) :
     ((_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M ⟶
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M ⟶
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N) ≃
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N) ≃
       ((_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p j hY hX)).obj M ⟶
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p j hY hX)).obj M ⟶
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p j hY hX)).obj N) :=
-  letI τM : (frobeniusColimitPullbackEquivOfIso p (asIso θ) hY hV).functor.obj
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p j hY hX)).obj N) :=
+  letI τM : (Stacks.AlgebraicGeometry.frobeniusColimitPullbackEquivOfIso p (asIso θ) hY hV).functor.obj
         ((_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M) ≅
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj M) ≅
       (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p j hY hX)).obj M :=
-    (frobeniusColimitPullbackTriangleIso p θ V.ι j hY hV hX hθ).app M
-  letI τN : (frobeniusColimitPullbackEquivOfIso p (asIso θ) hY hV).functor.obj
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p j hY hX)).obj M :=
+    (Stacks.AlgebraicGeometry.frobeniusColimitPullbackTriangleIso p θ V.ι j hY hV hX hθ).app M
+  letI τN : (Stacks.AlgebraicGeometry.frobeniusColimitPullbackEquivOfIso p (asIso θ) hY hV).functor.obj
         ((_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N) ≅
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).obj N) ≅
       (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p j hY hX)).obj N :=
-    (frobeniusColimitPullbackTriangleIso p θ V.ι j hY hV hX hθ).app N
-  ((frobeniusColimitPullbackEquivOfIso p (asIso θ) hY hV).fullyFaithfulFunctor.homEquiv).trans
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p j hY hX)).obj N :=
+    (Stacks.AlgebraicGeometry.frobeniusColimitPullbackTriangleIso p θ V.ι j hY hV hX hθ).app N
+  ((Stacks.AlgebraicGeometry.frobeniusColimitPullbackEquivOfIso p (asIso θ) hY hV).fullyFaithfulFunctor.homEquiv).trans
     (Iso.homCongr τM τN)
 
 /-- The bijection of `AlgebraicGeometry.frobeniusColimitPullbackHomEquivOfFactor` carries the
 extension of scalars of a global morphism along `V.ι` to its extension of scalars along `j`.
 This is naturality of `AlgebraicGeometry.frobeniusColimitPullbackTriangleIso`. -/
-theorem frobeniusColimitPullbackHomEquivOfFactor_apply_map (V : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOfFactor_apply_map (V : X.Opens)
     (hV : IsInCharacteristic V.toScheme p) {Y : Scheme.{u}} (j : Y ⟶ X)
     (hY : IsInCharacteristic Y p) (θ : Y ⟶ V.toScheme) [IsIso θ] (hθ : θ ≫ V.ι = j)
-    {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)} (χ : M ⟶ N) :
-    frobeniusColimitPullbackHomEquivOfFactor X p hX V hV j hY θ hθ M N
+    {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)} (χ : M ⟶ N) :
+    Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOfFactor X p hX V hV j hY θ hθ M N
         ((_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p V.ι hV hX)).map χ) =
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p V.ι hV hX)).map χ) =
       (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p j hY hX)).map χ :=
-  NatIso.naturality_1 (frobeniusColimitPullbackTriangleIso p θ V.ι j hY hV hX hθ) χ
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p j hY hX)).map χ :=
+  NatIso.naturality_1 (Stacks.AlgebraicGeometry.frobeniusColimitPullbackTriangleIso p θ V.ι j hY hV hX hθ) χ
 
 /-- **Morphisms of the slice restriction of `M` to the image of an open immersion `g` are the same
 as morphisms of the extensions of scalars along `g`.**
@@ -337,40 +337,40 @@ through that image. It is the form in which the full half of the stack condition
 `AlgebraicGeometry.frobeniusColimitModulePseudofunctor` reads its data: the components of a
 morphism of descent data along a family `g i : Y i ⟶ X` live over the `Y i`, not over opens
 of `X`. -/
-noncomputable def frobeniusColimitPullbackHomEquivOpenImmersion {Y : Scheme.{u}} (g : Y ⟶ X)
+noncomputable def _root_.Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion {Y : Scheme.{u}} (g : Y ⟶ X)
     [IsOpenImmersion g] (hY : IsInCharacteristic Y p)
-    (M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) :
+    (M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)) :
     (M.over g.opensRange ⟶ N.over g.opensRange) ≃
       ((_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p g hY hX)).obj M ⟶
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hX)).obj M ⟶
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p g hY hX)).obj N) :=
-  (frobeniusColimitPullbackHomEquivOver X p hX g.opensRange
-      (isInCharacteristic_toScheme hX g.opensRange) M N).trans
-    (frobeniusColimitPullbackHomEquivOfFactor X p hX g.opensRange
-      (isInCharacteristic_toScheme hX g.opensRange) g hY
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hX)).obj N) :=
+  (Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver X p hX g.opensRange
+      (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX g.opensRange) M N).trans
+    (Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOfFactor X p hX g.opensRange
+      (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX g.opensRange) g hY
       (IsOpenImmersion.isoOfRangeEq g g.opensRange.ι (by simp)).hom
       (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) M N)
 
 /-- The bijection of `AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion` carries the
 slice restriction of a global morphism to its extension of scalars along `g`. -/
-theorem frobeniusColimitPullbackHomEquivOpenImmersion_apply_overFunctor_map {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion_apply_overFunctor_map {Y : Scheme.{u}}
     (g : Y ⟶ X) [IsOpenImmersion g] (hY : IsInCharacteristic Y p)
-    {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)} (χ : M ⟶ N) :
-    frobeniusColimitPullbackHomEquivOpenImmersion X p hX g hY M N
-        ((_root_.SheafOfModules.overFunctor (frobeniusColimitRingSheaf X p hX)
+    {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)} (χ : M ⟶ N) :
+    Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion X p hX g hY M N
+        ((_root_.SheafOfModules.overFunctor (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)
           g.opensRange).map χ) =
       (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p g hY hX)).map χ :=
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hX)).map χ :=
   (congrArg
-      (frobeniusColimitPullbackHomEquivOfFactor X p hX g.opensRange
-        (isInCharacteristic_toScheme hX g.opensRange) g hY
+      (Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOfFactor X p hX g.opensRange
+        (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX g.opensRange) g hY
         (IsOpenImmersion.isoOfRangeEq g g.opensRange.ι (by simp)).hom
         (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) M N)
-      (frobeniusColimitPullbackHomEquivOver_apply_overFunctor_map X p hX g.opensRange
-        (isInCharacteristic_toScheme hX g.opensRange) χ)).trans
-    (frobeniusColimitPullbackHomEquivOfFactor_apply_map X p hX g.opensRange
-      (isInCharacteristic_toScheme hX g.opensRange) g hY
+      (Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOver_apply_overFunctor_map X p hX g.opensRange
+        (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX g.opensRange) χ)).trans
+    (Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOfFactor_apply_map X p hX g.opensRange
+      (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX g.opensRange) g hY
       (IsOpenImmersion.isoOfRangeEq g g.opensRange.ι (by simp)).hom
       (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) χ)
 
@@ -389,27 +389,27 @@ existence.
 The members of the family need not be inclusions of opens — the family a Zariski presieve of the
 big h category over `S` presents is a family of open immersions of schemes — and the index type
 is arbitrary. -/
-theorem existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion {ι : Type t}
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion {ι : Type t}
     {Y : ι → Scheme.{u}} (g : ∀ i, Y i ⟶ X) [∀ i, IsOpenImmersion (g i)]
     (hY : ∀ i, IsInCharacteristic (Y i) p) (hcov : ⨆ i, (g i).opensRange = ⊤)
-    {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
+    {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)}
     (φ : ∀ i, M.over (g i).opensRange ⟶ N.over (g i).opensRange)
     (ψ : ∀ i, (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj M ⟶
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj M ⟶
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj N)
-    (hψ : ∀ i, frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N (φ i) = ψ i)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj N)
+    (hψ : ∀ i, Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N (φ i) = ψ i)
     (hφ : ∀ (i₁ i₂ : ι) (W : X.Opens) (hW₁ : W ≤ (g i₁).opensRange)
         (hW₂ : W ≤ (g i₂).opensRange),
       (φ i₁).val.app (op (Over.mk (homOfLE hW₁))) =
         (φ i₂).val.app (op (Over.mk (homOfLE hW₂)))) :
     ∃! χ : M ⟶ N, ∀ i, (_root_.SheafOfModules.pullback.{u}
-      (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map χ = ψ i := by
-  exact existsUnique_map_eq_of_equiv X p hX (fun i => (g i).opensRange) hcov φ hφ
-    (fun i => frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N)
+      (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map χ = ψ i := by
+  exact Stacks.AlgebraicGeometry.existsUnique_map_eq_of_equiv X p hX (fun i => (g i).opensRange) hcov φ hφ
+    (fun i => Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N)
     (fun i => (_root_.SheafOfModules.pullback.{u}
-      (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map)
-    (fun i => frobeniusColimitPullbackHomEquivOpenImmersion_apply_overFunctor_map X p hX (g i)
+      (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map)
+    (fun i => Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion_apply_overFunctor_map X p hX (g i)
       (hY i)) ψ hψ
 
 /-- **Morphisms of sheaves of `colim_F 𝒪_X`-modules given over the members of a family of open
@@ -427,25 +427,25 @@ over `S` will consume: the compatibility a morphism of descent data carries over
 site mapping to two members of the family is an equality of morphisms of sheaves of modules
 there, not of maps on sections, so the component form had to be crossed before the hypothesis
 could be matched. -/
-theorem existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion_of_overMap {ι : Type t}
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion_of_overMap {ι : Type t}
     {Y : ι → Scheme.{u}} (g : ∀ i, Y i ⟶ X) [∀ i, IsOpenImmersion (g i)]
     (hY : ∀ i, IsInCharacteristic (Y i) p) (hcov : ⨆ i, (g i).opensRange = ⊤)
-    {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
+    {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)}
     (φ : ∀ i, M.over (g i).opensRange ⟶ N.over (g i).opensRange)
     (ψ : ∀ i, (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj M ⟶
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj M ⟶
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj N)
-    (hψ : ∀ i, frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N (φ i) = ψ i)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj N)
+    (hψ : ∀ i, Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N (φ i) = ψ i)
     (hφ : ∀ (i₁ i₂ : ι) (W : X.Opens) (hW₁ : W ≤ (g i₁).opensRange)
         (hW₂ : W ≤ (g i₂).opensRange),
-      (_root_.SheafOfModules.overMap (frobeniusColimitRingSheaf X p hX)
+      (_root_.SheafOfModules.overMap (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)
           (homOfLE hW₁)).map (φ i₁) =
-        (_root_.SheafOfModules.overMap (frobeniusColimitRingSheaf X p hX)
+        (_root_.SheafOfModules.overMap (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)
           (homOfLE hW₂)).map (φ i₂)) :
     ∃! χ : M ⟶ N, ∀ i, (_root_.SheafOfModules.pullback.{u}
-      (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map χ = ψ i :=
-  existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion X p hX g hY hcov φ ψ hψ
+      (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map χ = ψ i :=
+  Stacks.AlgebraicGeometry.existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion X p hX g hY hcov φ ψ hψ
     fun i₁ i₂ W hW₁ hW₂ =>
       congrArg (fun t => t.val.app (op (Over.mk (homOfLE (le_refl W)))))
         (hφ i₁ i₂ W hW₁ hW₂)
@@ -465,26 +465,26 @@ It is the shape the final Zariski glueing of [Stacks, Tag 0EXD] consumes:  there
 because only over a basic open is the almost blowup square of [Stacks, Example 0EVH] again a
 two-generator square, namely the one over the localisation.  Over an arbitrary open below two
 members there is no local square at all, and so no local comparison to appeal to. -/
-theorem existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion_of_isBasis {ι : Type t}
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion_of_isBasis {ι : Type t}
     {Y : ι → Scheme.{u}} (g : ∀ i, Y i ⟶ X) [∀ i, IsOpenImmersion (g i)]
     (hY : ∀ i, IsInCharacteristic (Y i) p) (hcov : ⨆ i, (g i).opensRange = ⊤)
     {B : Set X.Opens} (hB : Opens.IsBasis B)
-    {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
+    {M N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)}
     (φ : ∀ i, M.over (g i).opensRange ⟶ N.over (g i).opensRange)
     (ψ : ∀ i, (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj M ⟶
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj M ⟶
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj N)
-    (hψ : ∀ i, frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N (φ i) = ψ i)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).obj N)
+    (hψ : ∀ i, Stacks.AlgebraicGeometry.frobeniusColimitPullbackHomEquivOpenImmersion X p hX (g i) (hY i) M N (φ i) = ψ i)
     (hφ : ∀ (i₁ i₂ : ι), ∀ W ∈ B, ∀ (hW₁ : W ≤ (g i₁).opensRange)
         (hW₂ : W ≤ (g i₂).opensRange),
-      (_root_.SheafOfModules.overMap (frobeniusColimitRingSheaf X p hX)
+      (_root_.SheafOfModules.overMap (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)
           (homOfLE hW₁)).map (φ i₁) =
-        (_root_.SheafOfModules.overMap (frobeniusColimitRingSheaf X p hX)
+        (_root_.SheafOfModules.overMap (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)
           (homOfLE hW₂)).map (φ i₂)) :
     ∃! χ : M ⟶ N, ∀ i, (_root_.SheafOfModules.pullback.{u}
-      (frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map χ = ψ i :=
-  existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion_of_overMap X p hX g hY hcov φ ψ hψ
+      (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (g i) (hY i) hX)).map χ = ψ i :=
+  Stacks.AlgebraicGeometry.existsUnique_frobeniusColimitPullback_map_eq_of_openImmersion_of_overMap X p hX g hY hcov φ ψ hψ
     fun i₁ i₂ _W hW₁ hW₂ =>
       Stacks.SheafOfModules.overMap_map_eq_of_isBasis hB (φ i₁) (φ i₂)
         (fun W' hW'B => hφ i₁ i₂ W' hW'B) hW₁ hW₂

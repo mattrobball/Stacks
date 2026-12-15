@@ -40,6 +40,7 @@ The comparison of direct images is `toposPushforwardRestrictCoeffIso`.
 * [Stacks Project, Tag 0FSI](https://stacks.math.columbia.edu/tag/0FSI)
 -/
 
+namespace Stacks
 attribute [local instance]
   SheafOfModules.DifferentialGradedModule.hasSheafify_inverseImageRingedTopos_addCommGrpCat
 attribute [local instance]
@@ -49,12 +50,13 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory MonoidalCategory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.RingedToposModules.RingedToposHom
 
 universe v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, max u₁ v₁}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{max u₁ v₁} RingCat.{max u₁ v₁})]
@@ -73,7 +75,7 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 variable (f : RingedToposHom X Y)
 
-variable {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat Y.J Y.O)}
+variable {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 omit [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max u₁ v₁})] in
 /-- **The pullback of an acyclic module along `(Sh(C'), f⁻¹O) ⟶ (Sh(C), O)` is acyclic**: its
@@ -84,9 +86,9 @@ theorem acyclic_toposPullbackModule_inverseImageRingedToposHom
     (toposPullbackModule (inverseImageRingedToposHom f) P).complex.Acyclic :=
   acyclic_map_pullbackModules_inverseImageRingedToposHom f P.complex hac
 
-variable {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat X.J X.O)}
+variable {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (ψ : A ⟶ toposPushforwardAlgebra (toposDirectImageModules f) B) (hψ : ψ.IsUnital)
-  {α : toRingCat X.J (inverseImageStructureSheaf f) ⟶ toRingCat X.J X.O}
+  {α : CategoryTheory.Sheaf.toRingCat X.J (inverseImageStructureSheaf f) ⟶ CategoryTheory.Sheaf.toRingCat X.J X.O}
 
 /-- **Every pullback of a good acyclic module is acyclic, given the comparison of direct
 images.** Let `g : (Sh(C'), f⁻¹O) ⟶ (Sh(C), O)` be `f` with the identity of `f⁻¹O` as structure
@@ -145,3 +147,4 @@ theorem acyclic_toposPullbackModule_of_isGoodToposBaseChange
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

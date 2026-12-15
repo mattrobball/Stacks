@@ -29,26 +29,28 @@ naturality square of Stacks 0ENK commute
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y) (f : X ⟶ Y)
     (hgen : pointsMap B S hS X f (genericPoint B S hS hX hintX) =
       genericPoint B S hS hY hintY)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (ZX : PrimeDivisor B S hS X) (ZY : PrimeDivisor B S hS Y)
 
 /-- The structure morphism of an elementary étale neighbourhood is étale on charts. -/
@@ -56,7 +58,7 @@ private theorem presheaf_etale_toSpace_of_neighborhood {Z : (BigFppfOver B S hS)
     {hZ : IsAlgebraicSpace B S hS Z} {z : points B S hS Z}
     (W : ElementaryEtaleNeighborhood B S hS Z hZ z) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf W.toSpace :=
   (isEtale_iff_presheaf_of_yoneda B S hS W.toSpace).1 W.etale_toSpace
 
@@ -94,10 +96,10 @@ theorem exists_genericHenselianLocalRingHom_naturality_map_maximalIdeal_of_isEta
       hdecX hY hdecY f hf (ZX.genericPoint B S hS X)
   obtain ⟨U, r, hUaff⟩ := ElementaryEtaleNeighborhood.exists_affine_refinement B S hS X hX
     (ZX.genericPoint B S hS X) U₀
-  have : IsAffine V.scheme.left.obj := hVaff
-  have : IsAffine U.scheme.left.obj := hUaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
+  have : AlgebraicGeometry.IsAffine V.scheme.left.obj := hVaff
+  have : AlgebraicGeometry.IsAffine U.scheme.left.obj := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
   have hsq : yoneda.map (r.hom ≫ j₀) ≫ V.toSpace = U.toSpace ≫ f := by
     rw [Functor.map_comp, Category.assoc, hsq₀, ← Category.assoc, r.over]
   have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (r.hom ≫ j₀)) :=
@@ -107,7 +109,7 @@ theorem exists_genericHenselianLocalRingHom_naturality_map_maximalIdeal_of_isEta
   have hj : (Γ(V.scheme.left.obj, ⊤))⁰ ≤ ((Γ(U.scheme.left.obj, ⊤))⁰).comap
       (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀)) := fun _ hc =>
     Ring.map_mem_nonZeroDivisors_of_flatHom
-      (Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map (r.hom ≫ j₀))) hc
+      (AlgebraicGeometry.Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map (r.hom ≫ j₀))) hc
   have hcompat : ∀ a : Γ(V.scheme.left.obj, ⊤),
       φ (ZY.neighborhoodSectionsToGenericHenselianLocalRing B S hS hY hdecY V a) =
         ZX.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdecX U
@@ -119,7 +121,7 @@ theorem exists_genericHenselianLocalRingHom_naturality_map_maximalIdeal_of_isEta
       (j₀.left.hom.appTop a)
     rw [show chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) a =
         r.hom.left.hom.appTop (j₀.left.hom.appTop a) by
-      rw [chartGlobalSectionsRestrict, Functor.map_comp, Scheme.Hom.comp_appTop]; rfl, h₂]
+      rw [chartGlobalSectionsRestrict, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl, h₂]
     exact h₁
   exact ⟨φ, hφloc, hφflat, hmax, fun g =>
     toGenericTotalFractionRing_rationalFunctionMap_of_chartSquare
@@ -164,3 +166,4 @@ theorem exists_genericHenselianLocalRingHom_naturality_multiplicity_eq_one_of_is
 end AlgebraicGeometry.Space
 
 end
+end Stacks

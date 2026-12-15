@@ -58,15 +58,17 @@ property of a morphism of algebraic spaces.
 * [Stacks Project, Tag 0G2Q](https://stacks.math.columbia.edu/tag/0G2Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0G2Q.** If a composite of 1-morphisms of algebraic stacks over `S` is quasi-finite
 and its second factor is quasi-separated and quasi-DM, then its first factor is quasi-finite.
@@ -88,3 +90,4 @@ theorem isQuasiFinite_of_comp_of_isQuasiSeparated_of_isQuasiDM
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

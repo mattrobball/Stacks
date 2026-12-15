@@ -33,6 +33,7 @@ the cone of the comparison map of [Stacks, Tag 07Q9], which the cokernel bound o
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,7 +46,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite Simplicial
 
 universe u
 
@@ -194,7 +195,7 @@ end RanUnit
 
 section Algebra
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable {R B : Type*} [CommRing R] [AddCommGroup B] [Module R B] {M : Type*} [AddCommGroup M]
   [Module R M]
@@ -278,7 +279,7 @@ end UnitEval
 
 section Pointwise
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable {S S' : GlobalCrystallineSituation.{u}} (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
   (hf : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
@@ -360,3 +361,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

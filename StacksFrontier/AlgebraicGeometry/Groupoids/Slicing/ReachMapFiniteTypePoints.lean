@@ -59,6 +59,7 @@ surjectivity and is not assumed.
 * [Stacks Project, Tag 04N0](https://stacks.math.columbia.edu/tag/04N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -66,15 +67,16 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The image of a flat morphism locally of finite presentation is open.
 
 Such a morphism is universally open ([Stacks Project, Tag 01UA], Mathlib's
 `AlgebraicGeometry.UniversallyOpen.of_flat`), hence an open map on the underlying spaces. -/
-theorem isOpen_range_of_flat_of_locallyOfFinitePresentation {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] [LocallyOfFinitePresentation f] : IsOpen (Set.range f.base) :=
+theorem isOpen_range_of_flat_of_locallyOfFinitePresentation {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] : IsOpen (Set.range f.base) :=
   f.isOpenMap.isOpen_range
 
 /-- **The covering clause of Step 3 of the proof of [Stacks Project, Tag 0489].**
@@ -92,13 +94,13 @@ containing every finite type point of `U`, hence all of `U`
 `AlgebraicGeometry.surjective_reachMap_of_jointly_covering` applies to the coproduct
 injections. -/
 theorem surjective_reachMap_sigmaDesc_of_finiteTypePoints (G : GroupoidScheme S) {I : Type u}
-    [Small.{u} I] {V : I → Scheme.{u}} (q : ∀ i, V i ⟶ G.objects.left)
-    (hflat : ∀ i, Flat (pullback.snd (q i) G.target.left ≫ G.source.left))
-    (hlfp : ∀ i, LocallyOfFinitePresentation
+    [Small.{u} I] {V : I → AlgebraicGeometry.Scheme.{u}} (q : ∀ i, V i ⟶ G.objects.left)
+    (hflat : ∀ i, AlgebraicGeometry.Flat (pullback.snd (q i) G.target.left ≫ G.source.left))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation
       (pullback.snd (q i) G.target.left ≫ G.source.left))
     (hft : ∀ x : G.objects.left, IsFiniteTypePoint x →
       ∃ (i : I) (y : V i), (q i) y = x) :
-    Surjective (pullback.snd (Sigma.desc q) G.target.left ≫ G.source.left) := by
+    AlgebraicGeometry.Surjective (pullback.snd (Sigma.desc q) G.target.left ≫ G.source.left) := by
   let W : G.objects.left.Opens :=
     ⟨⋃ i, Set.range (pullback.snd (q i) G.target.left ≫ G.source.left).base,
       isOpen_iUnion fun i =>
@@ -107,7 +109,7 @@ theorem surjective_reachMap_sigmaDesc_of_finiteTypePoints (G : GroupoidScheme S)
     refine Scheme.Opens.eq_top_of_finiteTypePoints_subset (fun x hx => ?_)
     obtain ⟨i, y, hy⟩ := hft x hx
     obtain ⟨e, he⟩ := exists_section_comp_reachMap_eq G (q i)
-    exact Set.mem_iUnion.2 ⟨i, e y, by rw [← Scheme.Hom.comp_apply, he, hy]⟩
+    exact Set.mem_iUnion.2 ⟨i, e y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he, hy]⟩
   refine surjective_reachMap_of_jointly_covering G (Sigma.desc q) (Sigma.ι V) q
     (fun i => Sigma.ι_comp_desc _ _) (fun x => ?_)
   have hx : x ∈ (W : Set G.objects.left) := by simp [hWtop]
@@ -116,3 +118,4 @@ theorem surjective_reachMap_sigmaDesc_of_finiteTypePoints (G : GroupoidScheme S)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,13 +53,15 @@ inverse is therefore not part of the statement, which is about the functor induc
 * [Stacks Project, Tag 09AL](https://stacks.math.columbia.edu/tag/09AL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 universe v u v' u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The right derived functor `D⁺(𝒜) ⥤ D⁺(ℬ)` of an additive functor out of an abelian category
 with enough injectives exists, with unit `Functor.rightDerivedFunctorPlusUnith`. Instance search
@@ -71,13 +73,13 @@ theorem hasRightDerivedFunctor_mapHomotopyCategoryPlus_of_enoughInjectives {A B 
     [HasDerivedCategory B] [EnoughInjectives A] (G : A ⥤ B) [G.Additive] :
     (G.mapHomotopyCategoryPlus ⋙ Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso A) :=
-  HasRightDerivedFunctor.mk' (RF := G.rightDerivedFunctorPlus)
+  Functor.HasRightDerivedFunctor.mk' (RF := G.rightDerivedFunctorPlus)
     (α := G.rightDerivedFunctorPlusUnith)
 
 end CategoryTheory.Functor
 
 attribute [local instance]
-  Functor.hasRightDerivedFunctor_mapHomotopyCategoryPlus_of_enoughInjectives
+  CategoryTheory.Functor.hasRightDerivedFunctor_mapHomotopyCategoryPlus_of_enoughInjectives
 
 namespace DerivedCategoryB
 
@@ -94,8 +96,8 @@ theorem derivedCategoryBPlus_mapDerivedCategory_obj (X : DerivedCategory A)
     (hX : derivedCategoryBPlus P X) :
     derivedCategoryBPlus Q (L.mapDerivedCategory.obj X) := by
   obtain ⟨n, hn⟩ := (isBoundedBelow_iff_exists_isGE X).1 hX.1
-  exact ⟨(isBoundedBelow_iff_exists_isGE _).2 ⟨n, L.isGE_obj_mapDerivedCategory X n hn⟩,
-    fun q ↦ Q.prop_of_iso ((L.mapDerivedCategoryHomologyIso q).app X).symm (hPQ _ (hX.2 q))⟩
+  exact ⟨(isBoundedBelow_iff_exists_isGE _).2 ⟨n, (CategoryTheory.Functor.isGE_obj_mapDerivedCategory L X n hn)⟩,
+    fun q ↦ Q.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L q)).app X).symm (hPQ _ (hX.2 q))⟩
 
 /-- **The functor `D⁺_P(𝒜) ⥤ D⁺_Q(ℬ)` induced by an exact functor `L` with `L(P) ⊆ Q`**: `L`
 applied degreewise to complexes. -/
@@ -117,7 +119,7 @@ of `D(𝒜)`: `L` commutes with cohomology. -/
 theorem derivedCategoryB_essImage_of_essImage_mapDerivedCategory {X : DerivedCategory B}
     (hX : L.mapDerivedCategory.essImage X) : derivedCategoryB L.essImage X := by
   obtain ⟨M, ⟨e⟩⟩ := hX
-  exact fun q ↦ ⟨_, ⟨((L.mapDerivedCategoryHomologyIso q).app M).symm ≪≫
+  exact fun q ↦ ⟨_, ⟨(((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L q)).app M).symm ≪≫
     (homologyFunctor B q).mapIso e⟩⟩
 
 omit [HasDerivedCategory A] in
@@ -135,16 +137,16 @@ def fullyFaithfulToPlus [HasDerivedCategory A] (P : ObjectProperty A) :
 
 variable [EnoughInjectives A] [EnoughInjectives B] {R : B ⥤ A} [R.Additive]
 
-variable (adj : L ⊣ R) [IsIso adj.unit] (hR : ∀ I : A, Injective I → R.rightAcyclic (L.obj I))
+variable (adj : L ⊣ R) [IsIso adj.unit] (hR : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic R (L.obj I)))
 
 include adj hR in
 /-- **`L` is fully faithful on `D⁺(𝒜)`** when the unit of `L ⊣ R` is invertible and `L` carries
 injective objects to objects right acyclic for `R`. -/
-def fullyFaithfulMapDerivedCategoryPlus : L.mapDerivedCategoryPlus.FullyFaithful :=
+def fullyFaithfulMapDerivedCategoryPlus : (CategoryTheory.Functor.mapDerivedCategoryPlus L).FullyFaithful :=
   have : L.PreservesHomology := Functor.preservesHomologyOfExact L
-  have := adj.isIso_rightDerivedFunctorPlus_unit hR
-  adj.rightDerivedFunctorPlus.fullyFaithfulLOfIsIsoUnit.ofIso
-    (L.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus)
+  have := (CategoryTheory.Adjunction.isIso_rightDerivedFunctorPlus_unit adj hR)
+  (CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).fullyFaithfulLOfIsIsoUnit.ofIso
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus L))
 
 include adj hR in
 /-- The functor induced on `D⁺_P(𝒜)` is fully faithful. -/
@@ -163,7 +165,7 @@ objects lie in `Q`: it is invertible on objects of the essential image of the fu
 `L.mapDerivedCategoryPlus`, among which are the cohomology objects of `K` in degree zero, and
 the dévissage along truncations passes to `K`. -/
 theorem isIso_counit_app_of_cohomology {G : Plus B ⥤ Plus A}
-    (adj' : L.mapDerivedCategoryPlus ⊣ G) [G.CommShift ℤ] [adj'.CommShift ℤ]
+    (adj' : (CategoryTheory.Functor.mapDerivedCategoryPlus L) ⊣ G) [G.CommShift ℤ] [adj'.CommShift ℤ]
     (hG : ∀ (K : Plus B) (m : ℤ), K.IsGE m → (G.obj K).IsGE m)
     (hess : ∀ N : B, Q N → ∃ M : A, Nonempty (L.obj M ≅ N))
     (K : Plus B) (hK : ∀ q : ℤ, Q ((Plus.homologyFunctor B q).obj K)) :
@@ -173,13 +175,13 @@ theorem isIso_counit_app_of_cohomology {G : Plus B ⥤ Plus A}
   have := hff.faithful
   have : G.IsTriangulated := adj'.isTriangulated_rightAdjoint
   obtain ⟨a, ha⟩ := K.property
-  refine Plus.isIso_app_of_bounded_below adj'.counit
-    (fun M m hM ↦ L.isGE_mapDerivedCategoryPlus_obj _ m (hG M m hM)) (fun M m hM ↦ hM) K a
+  refine Stacks.DerivedCategory.Plus.isIso_app_of_bounded_below adj'.counit
+    (fun M m hM ↦ (CategoryTheory.Functor.isGE_mapDerivedCategoryPlus_obj L _ m (hG M m hM))) (fun M m hM ↦ hM) K a
     ((Plus.isGE_ι_obj_iff K a).1 ha) fun q ↦ ?_
   obtain ⟨M, ⟨e⟩⟩ := hess _ (hK q)
   rw [adj'.isIso_counit_app_iff_mem_essImage]
   exact ⟨(Plus.singleFunctor A 0).obj M, ⟨(TStructure.t.plus.fullyFaithfulι.preimageIso
-    (X := L.mapDerivedCategoryPlus.obj ((Plus.singleFunctor A 0).obj M))
+    (X := (CategoryTheory.Functor.mapDerivedCategoryPlus L).obj ((Plus.singleFunctor A 0).obj M))
     (Y := (Plus.singleFunctor B 0).obj (L.obj M))
     ((L.mapDerivedCategorySingleFunctor 0).app M)) ≪≫ (Plus.singleFunctor B 0).mapIso e⟩⟩
 
@@ -196,15 +198,15 @@ theorem isEquivalence_mapDerivedCategoryBPlus [P.IsClosedUnderIsomorphisms]
     (mapDerivedCategoryBPlus L P Q hPQ).IsEquivalence := by
   have hFF := fullyFaithfulMapDerivedCategoryBPlus L P Q hPQ adj hR
   have : L.PreservesHomology := Functor.preservesHomologyOfExact L
-  let adj' : L.mapDerivedCategoryPlus ⊣ R.rightDerivedFunctorPlus :=
-    adj.rightDerivedFunctorPlus.ofNatIsoLeft L.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+  let adj' : (CategoryTheory.Functor.mapDerivedCategoryPlus L) ⊣ R.rightDerivedFunctorPlus :=
+    (CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).ofNatIsoLeft (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus L)
   let : R.rightDerivedFunctorPlus.CommShift ℤ := adj'.rightAdjointCommShift ℤ
   have : adj'.CommShift ℤ := adj'.commShift_of_leftAdjoint ℤ
   have : (mapDerivedCategoryBPlus L P Q hPQ).EssSurj := ⟨fun Y ↦ by
     let K : Plus B := (toPlus Q).obj Y
     have : IsIso (adj'.counit.app K) :=
       isIso_counit_app_of_cohomology L Q adj hR adj'
-        (fun K m _ ↦ R.isGE_rightDerivedFunctorPlus_obj K m)
+        (fun K m _ ↦ (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj R K m))
         (fun N hN ↦ (hess N hN).imp fun _ h ↦ h.2) K Y.property.2
     let X : Plus A := R.rightDerivedFunctorPlus.obj K
     have hX : derivedCategoryBPlus P (Plus.ι.obj X) := by
@@ -213,7 +215,7 @@ theorem isEquivalence_mapDerivedCategoryBPlus [P.IsClosedUnderIsomorphisms]
       obtain ⟨M, hM, ⟨e⟩⟩ := hess _ (Y.property.2 q)
       let e' : L.obj ((homologyFunctor A q).obj (Plus.ι.obj X)) ≅
           (homologyFunctor B q).obj Y.obj :=
-        ((L.mapDerivedCategoryHomologyIso q).app (Plus.ι.obj X)).symm ≪≫
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L q)).app (Plus.ι.obj X)).symm ≪≫
           (homologyFunctor B q).mapIso (Plus.ι.mapIso (asIso (adj'.counit.app K)))
       exact P.prop_of_iso (adj.fullyFaithfulLOfIsIsoUnit.preimageIso (e ≪≫ e'.symm)) hM
     exact ⟨⟨Plus.ι.obj X, hX⟩, ⟨(derivedCategoryBPlus Q).fullyFaithfulι.preimageIso
@@ -230,7 +232,7 @@ abbrev plusEssImage : ObjectProperty (Plus B) :=
 omit [EnoughInjectives A] [EnoughInjectives B] [R.Additive] in
 /-- `L` applied termwise carries `D⁺(𝒜)` into `D⁺_{L(𝒜)}(ℬ)`. -/
 theorem plusEssImage_mapDerivedCategoryPlus_obj (K : Plus A) :
-    plusEssImage L (L.mapDerivedCategoryPlus.obj K) := by
+    plusEssImage L ((CategoryTheory.Functor.mapDerivedCategoryPlus L).obj K) := by
   obtain ⟨n, hn⟩ := K.property
   exact derivedCategoryBPlus_mapDerivedCategory_obj L ⊤ L.essImage
     (fun M _ ↦ L.obj_mem_essImage M) (Plus.ι.obj K)
@@ -244,18 +246,18 @@ essential image of `L`, with quasi-inverse the right derived functor of `R`: the
 derived adjunction is invertible, and so is its counit on these objects. -/
 def plusEquivalenceEssImage : Plus A ≌ (plusEssImage L).FullSubcategory :=
   have : L.PreservesHomology := Functor.preservesHomologyOfExact L
-  let adj' : L.mapDerivedCategoryPlus ⊣ R.rightDerivedFunctorPlus :=
-    adj.rightDerivedFunctorPlus.ofNatIsoLeft L.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+  let adj' : (CategoryTheory.Functor.mapDerivedCategoryPlus L) ⊣ R.rightDerivedFunctorPlus :=
+    (CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).ofNatIsoLeft (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus L)
   letI : R.rightDerivedFunctorPlus.CommShift ℤ := adj'.rightAdjointCommShift ℤ
   have : adj'.CommShift ℤ := adj'.commShift_of_leftAdjoint ℤ
   have hff := fullyFaithfulMapDerivedCategoryPlus L adj hR
-  have : L.mapDerivedCategoryPlus.Full := hff.full
-  have : L.mapDerivedCategoryPlus.Faithful := hff.faithful
+  have : (CategoryTheory.Functor.mapDerivedCategoryPlus L).Full := hff.full
+  have : (CategoryTheory.Functor.mapDerivedCategoryPlus L).Faithful := hff.faithful
   have hc : ∀ K : (plusEssImage L).FullSubcategory, IsIso (adj'.counit.app K.obj) := fun K ↦
     isIso_counit_app_of_cohomology L L.essImage adj hR adj'
-      (fun K m _ ↦ R.isGE_rightDerivedFunctorPlus_obj K m) (fun _ h ↦ h) K.obj K.property.2
+      (fun K m _ ↦ (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj R K m)) (fun _ h ↦ h) K.obj K.property.2
   CategoryTheory.Equivalence.mk
-    ((plusEssImage L).lift L.mapDerivedCategoryPlus (plusEssImage_mapDerivedCategoryPlus_obj L))
+    ((plusEssImage L).lift (CategoryTheory.Functor.mapDerivedCategoryPlus L) (plusEssImage_mapDerivedCategoryPlus_obj L))
     ((plusEssImage L).ι ⋙ R.rightDerivedFunctorPlus)
     (asIso adj'.unit)
     (NatIso.ofComponents (fun K ↦ (plusEssImage L).fullyFaithfulι.preimageIso
@@ -264,7 +266,7 @@ def plusEquivalenceEssImage : Plus A ≌ (plusEssImage L).FullSubcategory :=
 
 /-- The functor of `plusEquivalenceEssImage` is `L` applied termwise. -/
 theorem plusEquivalenceEssImage_functor_comp_ι :
-    (plusEquivalenceEssImage L adj hR).functor ⋙ (plusEssImage L).ι = L.mapDerivedCategoryPlus :=
+    (plusEquivalenceEssImage L adj hR).functor ⋙ (plusEssImage L).ι = (CategoryTheory.Functor.mapDerivedCategoryPlus L) :=
   rfl
 
 /-- The quasi-inverse of `plusEquivalenceEssImage` is the right derived functor of `R`. -/
@@ -292,3 +294,4 @@ theorem derivedCategoryBPlus_essImage_iff (X : DerivedCategory B) :
 end DerivedCategoryB
 
 end
+end Stacks

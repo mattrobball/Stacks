@@ -65,9 +65,10 @@ to the unit object.
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.Bicategory.InducedBicategory
@@ -85,7 +86,7 @@ abbrev siteOver (U : BigFppfOver B S hS) := BigFppfOver B U.left.obj U.left.prop
 fibred in groupoids the two objects represent. -/
 def schemeMorphism {U V : BigFppfOver B S hS} (r : U ⟶ V) :
     schemeFibredCategory B S hS U ⟶ schemeFibredCategory B S hS V :=
-  Bicategory.InducedBicategory.mkHom (BasedFunctor.overMap r)
+  Bicategory.InducedBicategory.mkHom (CategoryTheory.BasedFunctor.overMap r)
 
 /-- The underlying functor of `schemeMorphism r` is `CategoryTheory.Over.map r`. -/
 @[simp]
@@ -98,7 +99,7 @@ theorem schemeMorphism_hom_toFunctor {U V : BigFppfOver B S hS} (r : U ⟶ V) :
 theorem schemeMorphism_eq_of_canonical {U V : BigFppfOver B S hS} (r : U ⟶ V)
     (j : schemeFibredCategory B S hS U ⟶ schemeFibredCategory B S hS V)
     (hj : j.hom.toFunctor = Over.map r) : j = schemeMorphism B r :=
-  Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' hj)
+  Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' hj)
 
 /-- `schemeMorphism` is functorial. -/
 theorem schemeMorphism_comp {U V W : BigFppfOver B S hS} (r : U ⟶ V) (s : V ⟶ W) :
@@ -114,7 +115,7 @@ The two sites are related by `CategoryTheory.Over.iteratedSliceBackward`, which 
 site over the scheme `U.left.1` with the slice of the site of `S` over `U`. -/
 def sitePointOfSchemePoint (U : BigFppfOver B S hS)
     (y : schemeFibredCategory B S hS U ⟶ 𝒴.val) : siteOver B U ⥤ 𝒴.val.val.obj :=
-  Over.iteratedSliceBackward U ⋙ CatFiberedInGroupoids.homFunctor y
+  Over.iteratedSliceBackward U ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor y
 
 /-- The functor attached to a scheme-valued point by
 `AlgebraicGeometry.Stack.sitePointOfSchemePoint` is strictly over the restriction functor
@@ -122,7 +123,7 @@ def sitePointOfSchemePoint (U : BigFppfOver B S hS)
 theorem sitePointOfSchemePoint_compatible (U : BigFppfOver B S hS)
     (y : schemeFibredCategory B S hS U ⟶ 𝒴.val) :
     sitePointOfSchemePoint B U y ⋙ 𝒴.val.val.p = Over.map U.hom := by
-  have hy : CatFiberedInGroupoids.homFunctor y ⋙ 𝒴.val.val.p = Over.forget U := y.hom.w
+  have hy : CategoryTheory.CatFiberedInGroupoids.homFunctor y ⋙ 𝒴.val.val.p = Over.forget U := y.hom.w
   exact (congrArg (Over.iteratedSliceBackward U ⋙ ·) hy).trans (Over.iteratedSliceBackward_forget U)
 
 variable {f : 𝒳 ⟶ 𝒴}
@@ -136,7 +137,7 @@ special point of the canonical arrow to the unit object. -/
 noncomputable def pointLink (q : ValuativeSquare B S hS f) :
     f.hom.hom.obj (q.x.hom.obj (Over.mk (𝟙 _))) ⟶ q.y.hom.obj (Over.mk (𝟙 _)) :=
   (@asIso _ _ _ _ (q.γ.hom.app (Over.mk (𝟙 _)))
-      (Functor.isIso_of_fiber_isGroupoid
+      (CategoryTheory.Functor.isIso_of_fiber_isGroupoid
         (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid _) (q.γ.hom.app (Over.mk (𝟙 _)))
         (q.γ.hom.isHomLift' (Over.mk (𝟙 _))))).inv ≫
     q.y.hom.map (Over.mkIdTerminal.from (q.j.hom.obj (Over.mk (𝟙 _))))
@@ -157,7 +158,7 @@ noncomputable abbrev dominatingSpecialObject {q : ValuativeSquare B S hS f}
 /-- The filling 2-morphism of a valuative square is invertible at the unit object. -/
 private theorem isIso_gamma_app (q : ValuativeSquare B S hS f) :
     IsIso (q.γ.hom.app (Over.mk (𝟙 _))) :=
-  Functor.isIso_of_fiber_isGroupoid (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid _) _
+  CategoryTheory.Functor.isIso_of_fiber_isGroupoid (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid _) _
     (q.γ.hom.isHomLift' _)
 
 /-- The link of a valuative square lies over the canonical map from the generic point to the
@@ -173,7 +174,7 @@ theorem pointLink_lift (q : ValuativeSquare B S hS f) :
     IsHomLift.lift_id_inv_isIso 𝒴.val.val.p K (q.γ.hom.app (Over.mk (𝟙 K)))
   have hterm : 𝒴.val.val.p.IsHomLift q.genericMap
       (q.y.hom.map (Over.mkIdTerminal.from (q.j.hom.obj (Over.mk (𝟙 K))))) :=
-    Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq
+    CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq
       𝒴.val.val.p q.genericMap (H := q.y.hom) _
       (Functor.congr_obj q.j_canonical (Over.mk (𝟙 K)))
   exact @IsHomLift.comp_lift_id_left _ _ _ _ 𝒴.val.val.p _ _ _ _ _ q.genericMap _ hterm
@@ -235,3 +236,4 @@ theorem outerSquare_pointLink (q : ValuativeSquare B S hS f) (e : q.DominatingEx
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

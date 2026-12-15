@@ -48,18 +48,20 @@ inequality because that is what `AlgebraicGeometry.asymptotic_riemann_roch` take
 * [Stacks Project, Tag 0FD8](https://stacks.math.columbia.edu/tag/0FD8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Filter Polynomial
+open _root_.CategoryTheory Filter _root_.Polynomial
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
   (d : ℕ) (hdim : topologicalKrullDim X = (d : WithBot ℕ∞)) (hd : 1 ≤ d) (L : X.Modules)
   [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
   (hL : Scheme.Modules.IsAmple X L)
@@ -113,3 +115,4 @@ public theorem exists_forall_le_finrank_globalSectionsOverField (c : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

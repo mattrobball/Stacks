@@ -52,13 +52,15 @@ existential's universe metavariables are fixed to `0` before the algebra is seen
 * [Stacks Project, Tag 0FU1](https://stacks.math.columbia.edu/tag/0FU1)
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section General
 
@@ -73,8 +75,8 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
 carrying the sheafification instances of the construction. Tag 0FU2 is
 `SheafOfModules.exists_good_quasiIso_differentialGradedAlgebra`. -/
 theorem exists_good_quasiIso_differentialGradedAlgebra_of_instances
-    (B : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)) :
-    ∃ (A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)) (f : A ⟶ B),
+    (B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) :
+    ∃ (A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) (f : A ⟶ B),
       (∀ U : Y.Cᵒᵖ, (f.toHomologicalComplex.f 0).val.app U (A.one.eval U) = B.one.eval U) ∧
         QuasiIso f.toHomologicalComplex ∧
           IsGoodToposBaseChange.{w, v₁, u₁} (DifferentialGradedAlgebra.toUnitModule A) :=
@@ -102,8 +104,8 @@ The homomorphism is unital; graded flatness, K-flatness and their persistence af
 the goodness of Tag 0FSA of `A` over `(O, 0)`. -/
 @[stacks 0FU2]
 theorem exists_good_quasiIso_differentialGradedAlgebra
-    (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)) :
-    ∃ (A : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)) (f : A ⟶ B),
+    (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) :
+    ∃ (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) (f : A ⟶ B),
       (∀ U : Y.Cᵒᵖ, (f.toHomologicalComplex.f 0).val.app U (A.one.eval U) = B.one.eval U) ∧
         QuasiIso f.toHomologicalComplex ∧
           IsGoodToposBaseChange.{u, v₁, u₁}
@@ -115,3 +117,4 @@ end Tag
 end SheafOfModules
 
 end
+end Stacks

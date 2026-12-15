@@ -42,7 +42,7 @@ namespace AlgebraicGeometry.RingedSpace
 variable (X : RingedSpace.{u, u}) {Z W V : TopCat.{u}}
 
 /-- The sheaf-level structure map of `inverseImageMap`. -/
-noncomputable abbrev inverseImageMapSheafHom (i : Z ⟶ W) (j : W ⟶ X.carrier) :
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageMapSheafHom (i : Z ⟶ W) (j : W ⟶ X.carrier) :
     (TopCat.Sheaf.pullback CommRingCat.{u} j).obj X.sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat.{u} i).obj
         ((TopCat.Sheaf.pullback CommRingCat.{u} (i ≫ j)).obj X.sheaf) :=
@@ -53,10 +53,10 @@ noncomputable abbrev inverseImageMapSheafHom (i : Z ⟶ W) (j : W ⟶ X.carrier)
 
 /-- The sheaf-level structure map along `i₂` followed by the direct image along `i₂` of the
 sheaf-level structure map along `i₁` is the sheaf-level structure map along `i₁ ≫ i₂`. -/
-lemma inverseImageMapSheafHom_comp (i₁ : Z ⟶ W) (i₂ : W ⟶ V) (j : V ⟶ X.carrier) :
-    inverseImageMapSheafHom X i₂ j ≫
-        (TopCat.Sheaf.pushforward CommRingCat.{u} i₂).map (inverseImageMapSheafHom X i₁ (i₂ ≫ j)) =
-      inverseImageMapSheafHom X (i₁ ≫ i₂) j := by
+lemma _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageMapSheafHom_comp (i₁ : Z ⟶ W) (i₂ : W ⟶ V) (j : V ⟶ X.carrier) :
+    Stacks.AlgebraicGeometry.RingedSpace.inverseImageMapSheafHom X i₂ j ≫
+        (TopCat.Sheaf.pushforward CommRingCat.{u} i₂).map (Stacks.AlgebraicGeometry.RingedSpace.inverseImageMapSheafHom X i₁ (i₂ ≫ j)) =
+      Stacks.AlgebraicGeometry.RingedSpace.inverseImageMapSheafHom X (i₁ ≫ i₂) j := by
   change _ = ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).homEquiv X.sheaf
       ((TopCat.Sheaf.pushforward CommRingCat.{u} i₂).obj
         ((TopCat.Sheaf.pushforward CommRingCat.{u} i₁).obj
@@ -80,10 +80,10 @@ lemma inverseImageMapSheafHom_comp (i₁ : Z ⟶ W) (i₂ : W ⟶ V) (j : V ⟶ 
   exact h
 
 /-- **The canonical morphisms of inverse-image ringed spaces compose.** -/
-theorem inverseImageMap_comp (i₁ : Z ⟶ W) (i₂ : W ⟶ V) (j : V ⟶ X.carrier) :
-    inverseImageMap X i₁ (i₂ ≫ j) ≫ inverseImageMap X i₂ j = inverseImageMap X (i₁ ≫ i₂) j :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap_comp (i₁ : Z ⟶ W) (i₂ : W ⟶ V) (j : V ⟶ X.carrier) :
+    Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap X i₁ (i₂ ≫ j) ≫ Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap X i₂ j = Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap X (i₁ ≫ i₂) j :=
   InducedCategory.hom_ext (PresheafedSpace.hext _ _ rfl
-    (heq_of_eq (congrArg (fun t => t.hom) (inverseImageMapSheafHom_comp X i₁ i₂ j))))
+    (heq_of_eq (congrArg (fun t => t.hom) (Stacks.AlgebraicGeometry.RingedSpace.inverseImageMapSheafHom_comp X i₁ i₂ j))))
 
 end AlgebraicGeometry.RingedSpace
 

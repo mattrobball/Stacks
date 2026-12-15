@@ -88,9 +88,10 @@ found over the dense open with one found over its complement.
 Noether normalization, quasi-finite, fibre dimension, relative dimension
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits EventualFibreDimension
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits EventualFibreDimension
 
 universe u
 
@@ -381,7 +382,7 @@ private theorem exists_pow_add_fiberDimension_le
   let l : S →ₐ[R] L := IsScalarTower.toAlgHom R S L
   let q : S →ₐ[R] S ⧸ J := Ideal.Quotient.mkₐ R J
   obtain ⟨n₀, hn₀⟩ :=
-    eventually_topologicalKrullDim_fiber_specMapAeval_pow_add_le d (l a) (l b) hloc
+    AlgebraicGeometry.eventually_topologicalKrullDim_fiber_specMapAeval_pow_add_le d (l a) (l b) hloc
   let n := max n₀ 1
   have hn : 0 < n := lt_of_lt_of_le Nat.zero_lt_one (le_max_right _ _)
   refine ⟨n, hn, ?_⟩
@@ -502,10 +503,10 @@ private theorem exists_fiberDimension_aeval_le_away_of_localization
 private theorem relativeDimensionAt_eq_of_fiber {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] (q : Ideal S) [hq : q.IsPrime] :
     Algebra.relativeDimensionAt R q =
-      _root_.relativeDimensionAt R S
+      relativeDimensionAt R S
         (PrimeSpectrum.comap (algebraMap R S) (⟨q, hq⟩ : PrimeSpectrum S)).asIdeal
         (PrimeSpectrum.preimageHomeomorphFiber R S _ ⟨⟨q, hq⟩, rfl⟩) := by
-  rw [_root_.relativeDimensionAt, krullDimAt_eq_topologicalKrullDimAt,
+  rw [relativeDimensionAt, krullDimAt_eq_topologicalKrullDimAt,
     ← topologicalKrullDimAt_eq_of_homeomorph, Algebra.relativeDimensionAt]
 
 private theorem comap_fiberMap_preimageHomeomorphFiber {R S : Type*} [CommRing R]
@@ -535,7 +536,7 @@ private theorem exists_quasiFinite_localization_of_relativeDimension
   let qbar := PrimeSpectrum.preimageHomeomorphFiber R S pS ⟨qS, rfl⟩
   have hqbar : PrimeSpectrum.comap (fiberMap R S pS.asIdeal) qbar = qS :=
     comap_fiberMap_preimageHomeomorphFiber q
-  have hdim : _root_.relativeDimensionAt R S pS.asIdeal qbar = (n : ℕ∞) := by
+  have hdim : relativeDimensionAt R S pS.asIdeal qbar = (n : ℕ∞) := by
     rw [← relativeDimensionAt_eq_of_fiber (R := R) (S := S) q, hn]
     norm_cast
   obtain ⟨g, hg, φ, hcomm, hft, hqf⟩ :=
@@ -603,7 +604,7 @@ private theorem affine_fiberDimension_eq_ringKrullDim
   exact (PrimeSpectrum.preimageHomeomorphFiber R S p).isHomeomorph.topologicalKrullDim_eq.trans
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _)
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
 private theorem fiberDimension_le_of_quasiFinite_mvPolynomial
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (d : ℕ)
@@ -641,7 +642,7 @@ private theorem fiberDimension_le_of_quasiFinite_mvPolynomial
   simpa using ringKrullDim_le_natCard_of_quasiFinite_mvPolynomial p.asIdeal.ResidueField
     (σ := Fin d) (S := (MvPolynomial (Fin d) p.asIdeal.ResidueField) ⊗[P] S)
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 private theorem exists_quasiFinite_mvPolynomial_tensorProduct
     {R₀ S₀ R : Type u} [CommRing R₀] [CommRing S₀] [CommRing R]
@@ -689,7 +690,7 @@ private theorem exists_quasiFinite_mvPolynomial_of_surjective
   exact ⟨g.comp φ, finiteType_algHom_of_finiteType _,
     (quasiFinite_of_surjective hg).comp hφ⟩
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 private theorem exists_quasiFinite_mvPolynomial_of_adjoin_eq_top
     {A R S : Type u} [CommRing A] [CommRing R] [CommRing S]
@@ -974,7 +975,7 @@ private theorem exists_fiberDimension_aeval_le_of_noetherian_generic
       ((AlgebraicGeometry.specMapAeval a).fiber p) ≤ (d : WithBot ℕ∞) := by
   classical
   have : WellFoundedGT (Ideal R) :=
-    IsNoetherian.wellFoundedGT (h := (inferInstance : IsNoetherian R R))
+    IsNoetherian.wellFoundedGT (h := (inferInstance : _root_.IsNoetherian R R))
   have hwf : WellFounded ((· > ·) : Ideal R → Ideal R → Prop) := wellFounded_gt
   induction I using hwf.induction generalizing S with
   | h I ih =>
@@ -1118,6 +1119,7 @@ private alias exists_quasiFinite_mvPolynomial_of_fiberDimension_le :=
 end WeakRelativeNoetherNormalization
 
 namespace Algebra
+open scoped _root_.Algebra
 
 open WeakRelativeNoetherNormalization
 
@@ -1182,3 +1184,4 @@ public theorem relativeDimension_le_iff_exists_quasiFinite_mvPolynomial
 end Algebra
 
 end
+end Stacks

@@ -65,7 +65,7 @@ universe v u w
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 /-- **Stalkwise descent of invertibility for modules of finite presentation**: the statement
 that every sheaf of modules of finite presentation on the ringed space `Y` whose stalks are all
@@ -85,31 +85,31 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- Countable coproducts of sheaves of modules, stated directly: instance search for
 `HasColimit (Discrete.functor _)` in `SheafOfModules` times out under Lean v4.35.0. -/
-local instance : HasColimitsOfShape (Discrete ℕ)
-    (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
-  haveI := PresheafOfModules.hasColimitsOfShape (CategoryTheory.Sheaf.toRingCat J Osharp).obj
+local instance _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.instHasColimitsOfShapeDiscreteNatToRingCat : HasColimitsOfShape (Discrete ℕ)
+    (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :=
+  haveI := PresheafOfModules.hasColimitsOfShape (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj
     (Discrete ℕ)
   SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-    (CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
+    (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
 
 section Annihilator
 
-variable (A : TensorExteriorSymmetricAlgebras J F) (n : ℕ)
+variable (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
 
 /-- A local section of `⋀ⁿ F` over `U` is *exterior annihilated* when its restriction along
 every arrow out of `U` is killed by multiplication by every degree-one section there. -/
-def IsExteriorAnnihilated {U : Cᵒᵖ} (x : (A.exteriorPower n).val.obj U) : Prop :=
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.IsExteriorAnnihilated {U : Cᵒᵖ} (x : (A.exteriorPower n).val.obj U) : Prop :=
   ∀ (V : Cᵒᵖ) (f : U ⟶ V) (m : F.val.obj V),
     (A.exterior.mul 1 (n : ℤ)).app V (A.exteriorGenerator.val.app V m)
       ((A.exteriorPower n).val.restrictₛₗ f x) = 0
 
 /-- The annihilator of the degree-one part inside `⋀ⁿ F`, as a family of submodules of the
 underlying presheaf of modules. -/
-noncomputable def exteriorAnnihilatorPresheaf : (A.exteriorPower n).val.Submodule where
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAnnihilatorPresheaf : (A.exteriorPower n).val.Submodule where
   obj U :=
     { carrier := {x | A.IsExteriorAnnihilated n x}
       zero_mem' := fun V f m => by
@@ -124,7 +124,7 @@ noncomputable def exteriorAnnihilatorPresheaf : (A.exteriorPower n).val.Submodul
     exact hx V (g ≫ f) m
 
 /-- The annihilator of the degree-one part inside `⋀ⁿ F`, as a submodule of a sheaf of modules. -/
-noncomputable def exteriorAnnihilator : (A.exteriorPower n).Submodule where
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAnnihilator : (A.exteriorPower n).Submodule where
   toSubmodule := A.exteriorAnnihilatorPresheaf n
   isSheaf {U} x hx V f m := by
     refine Stacks.eq_of_isSeparated (A.exterior.piece (1 + (n : ℤ)))
@@ -132,7 +132,7 @@ noncomputable def exteriorAnnihilator : (A.exteriorPower n).Submodule where
     intro T h hh
     have key : A.IsExteriorAnnihilated n ((A.exteriorPower n).val.restrictₛₗ (f ≫ h.op) x) := hh
     have hval := key (op T) (𝟙 _) (F.val.map h.op m)
-    rw [PresheafOfModules.restrictₛₗ_apply, PresheafOfModules.map_id_apply] at hval
+    rw [PresheafOfModules.restrictₛₗ_apply, Stacks.PresheafOfModules.map_id_apply] at hval
     have hnat := (A.exterior.mul 1 (n : ℤ)).naturality (X := V) (Y := op T) h.op
       (A.exteriorGenerator.val.app V m) ((A.exteriorPower n).val.map f x)
     rw [map_zero, PresheafOfModules.restrictₛₗ_apply, hnat,
@@ -142,14 +142,14 @@ noncomputable def exteriorAnnihilator : (A.exteriorPower n).Submodule where
 
 /-- A local section of `⋀ⁿ F` lies in the annihilator exactly when it is exterior annihilated. -/
 @[simp]
-lemma mem_exteriorAnnihilator_obj {U : Cᵒᵖ} (x : (A.exteriorPower n).val.obj U) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_exteriorAnnihilator_obj {U : Cᵒᵖ} (x : (A.exteriorPower n).val.obj U) :
     x ∈ (A.exteriorAnnihilator n).toSubmodule.obj U ↔ A.IsExteriorAnnihilated n x :=
   Iff.rfl
 
 /-- **Membership in the determinant in degree `n`.** A local section of `⋀ⁿ F` over `U` lies in
 the annihilator exactly when its restriction along every arrow out of `U` is killed by
 multiplication by every degree-one section there. -/
-lemma mem_exteriorAnnihilator_iff {U : Cᵒᵖ} (x : (A.exteriorPower n).val.obj U) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_exteriorAnnihilator_iff {U : Cᵒᵖ} (x : (A.exteriorPower n).val.obj U) :
     x ∈ (A.exteriorAnnihilator n).toSubmodule.obj U ↔
       ∀ (V : Cᵒᵖ) (f : U ⟶ V) (m : F.val.obj V),
         (A.exterior.mul 1 (n : ℤ)).app V (A.exteriorGenerator.val.app V m)
@@ -160,19 +160,19 @@ end Annihilator
 
 section Determinant
 
-variable (A : TensorExteriorSymmetricAlgebras J F)
+variable (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- **The determinant `det(F) ⊆ ⋀(F)`.** The annihilator of the degree-one part of the exterior
 algebra, formed degree by degree and assembled as a direct sum. -/
-noncomputable def determinant : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinant : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) :=
   ∐ fun n : ℕ => (A.exteriorAnnihilator n).toSheafOfModules
 
 /-- The inclusion of the determinant into the exterior algebra. -/
-noncomputable def determinantι : A.determinant ⟶ A.exteriorAlgebraSheaf :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinantι : A.determinant ⟶ A.exteriorAlgebraSheaf :=
   CategoryTheory.Limits.Sigma.map fun n : ℕ => (A.exteriorAnnihilator n).ι
 
 /-- The degree-`n` summand of the determinant. -/
-noncomputable def determinantSummand (n : ℕ) :
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinantSummand (n : ℕ) :
     (A.exteriorAnnihilator n).toSheafOfModules ⟶ A.determinant :=
   CategoryTheory.Limits.Sigma.ι (fun m : ℕ => (A.exteriorAnnihilator m).toSheafOfModules) n
 
@@ -182,12 +182,12 @@ end Determinant
 
 section RingedSpace
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
-variable {X : RingedSpace.{w, w}} {G : SheafOfModules.{w} (structureSheafRing X)}
+variable {X : RingedSpace.{w, w}} {G : SheafOfModules.{w} (Stacks.structureSheafRing X)}
 
 /-- **The stalks of a flat sheaf of modules of finite presentation are projective.** -/
-lemma projective_stalk [hfp : G.IsFinitePresentation] (x : X)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.projective_stalk [hfp : G.IsFinitePresentation] (x : X)
     (hflat : @Module.Flat _ _ _ _ (Stacks.SheafOfModules.stalkModule G x)) :
     @Module.Projective _ _ _ _ (Stacks.SheafOfModules.stalkModule G x) :=
   let _ := Stacks.SheafOfModules.stalkModule G x
@@ -197,48 +197,48 @@ lemma projective_stalk [hfp : G.IsFinitePresentation] (x : X)
 
 /-- **The stalks of the determinant are invertible modules**, granted the stalkwise
 identification `hstalk` of `det(F)_x` with the determinant line of `F_x`. -/
-lemma stalk_invertible_of_determinantStalkEquiv
-    (F : SheafOfModules.{w} (structureSheafRing X)) [hfp : F.IsFinitePresentation]
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.stalk_invertible_of_determinantStalkEquiv
+    (F : SheafOfModules.{w} (Stacks.structureSheafRing X)) [hfp : F.IsFinitePresentation]
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F)
     (hflat : ∀ x : X, @Module.Flat _ _ _ _ (Stacks.SheafOfModules.stalkModule F x))
     (hstalk : ∀ (x : X)
       (hfin : @Module.Finite _ _ _ _ (Stacks.SheafOfModules.stalkModule F x))
       (hproj : @Module.Projective _ _ _ _ (Stacks.SheafOfModules.stalkModule F x)),
       Nonempty (@LinearEquiv _ _ _ _ (RingHom.id _) (RingHom.id _) _ _
         (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{w}) A.determinant.val.presheaf x))
-        (@ProjectiveDeterminant.module _ _ _ _ (Stacks.SheafOfModules.stalkModule F x)
+        (@Stacks.ProjectiveDeterminant.«module» _ _ _ _ (Stacks.SheafOfModules.stalkModule F x)
           hfin hproj) _ _
         (Stacks.SheafOfModules.stalkModule A.determinant x) _))
     (x : X) :
     @Module.Invertible _ _ _ _ (Stacks.SheafOfModules.stalkModule A.determinant x) := by
   let instF := Stacks.SheafOfModules.stalkModule F x
   have := Stacks.SheafOfModules.finitePresentation_stalk F x
-  have hproj := projective_stalk x (hflat x)
+  have hproj := Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.projective_stalk x (hflat x)
   obtain ⟨e⟩ := hstalk x inferInstance hproj
-  have := @ProjectiveDeterminant.invertible _ _ _ _ instF _ hproj
+  have := @Stacks.ProjectiveDeterminant.invertible _ _ _ _ instF _ hproj
   exact Module.Invertible.congr e.symm
 
 /-- The determinant of a flat sheaf of modules of finite presentation on a ringed space is an
 invertible module, granted the stalkwise identification `det(F)_x = det(F_x)`, the finite
 presentation of `det(F)` and the stalkwise descent of invertibility. -/
-theorem determinant_isInvertible
-    (F : SheafOfModules.{w} (structureSheafRing X)) [hfp : F.IsFinitePresentation]
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinant_isInvertible
+    (F : SheafOfModules.{w} (Stacks.structureSheafRing X)) [hfp : F.IsFinitePresentation]
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F)
     (hflat : ∀ x : X, @Module.Flat _ _ _ _ (Stacks.SheafOfModules.stalkModule F x))
     (hstalk : ∀ (x : X)
       (hfin : @Module.Finite _ _ _ _ (Stacks.SheafOfModules.stalkModule F x))
       (hproj : @Module.Projective _ _ _ _ (Stacks.SheafOfModules.stalkModule F x)),
       Nonempty (@LinearEquiv _ _ _ _ (RingHom.id _) (RingHom.id _) _ _
         (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{w}) A.determinant.val.presheaf x))
-        (@ProjectiveDeterminant.module _ _ _ _ (Stacks.SheafOfModules.stalkModule F x)
+        (@Stacks.ProjectiveDeterminant.«module» _ _ _ _ (Stacks.SheafOfModules.stalkModule F x)
           hfin hproj) _ _
         (Stacks.SheafOfModules.stalkModule A.determinant x) _))
     (hdet : A.determinant.IsFinitePresentation)
     (hstalkDescent : Stacks.SheafOfModules.StalkwiseInvertibleDescent X) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ X.presheaf
         (forget₂ CommRingCat.{w} RingCat.{w}) X.IsSheaf) A.determinant :=
-  hstalkDescent A.determinant hdet (stalk_invertible_of_determinantStalkEquiv F A hflat hstalk)
+  hstalkDescent A.determinant hdet (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.stalk_invertible_of_determinantStalkEquiv F A hflat hstalk)
 
 end RingedSpace
 

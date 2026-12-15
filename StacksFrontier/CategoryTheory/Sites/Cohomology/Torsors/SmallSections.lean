@@ -61,6 +61,7 @@ presheaves to have values in the same universe.
 * [Stacks Project, Tag 03AH](https://stacks.math.columbia.edu/tag/03AH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -255,3 +256,4 @@ noncomputable def shrinkNatIso (F : PseudoTorsor.{t} 𝒢) :
 end PseudoTorsor
 
 end
+end Stacks

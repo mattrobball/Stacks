@@ -60,10 +60,11 @@ isomorphic, compatibly with the two maps, so the first reading of flatness impli
 * [Stacks Project, Tag 00YV](https://stacks.math.columbia.edu/tag/00YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor
   commRingImageAdjunction pushforwardCommRingCompIso pushforwardCommRingCompIso_hom_forget
@@ -503,3 +504,4 @@ end FlatnessOverBase
 end Deformation.ToposThickening
 
 end
+end Stacks

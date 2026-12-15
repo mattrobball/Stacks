@@ -40,6 +40,7 @@ sections `p^e` vanishes lies in the image of `CRIS(X/S_e)` (`...levelLift`).
   limit of the `Γ(CRIS(X/S_e), N_e)`.**
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,8 +53,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -412,3 +413,5 @@ def isLimitLevelSectionsCone : IsLimit (S.levelSectionsCone hN N) := by
 end Limit
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

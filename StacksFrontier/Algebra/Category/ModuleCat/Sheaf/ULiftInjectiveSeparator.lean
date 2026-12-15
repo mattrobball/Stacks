@@ -43,7 +43,7 @@ include hL hsub in
 /-- **A fully faithful functor whose essential image is closed under subobjects carries
 injective objects to injective objects**, provided its target is Grothendieck abelian and it
 carries some object to a separator. -/
-theorem injective_obj_of_isSeparator_obj [IsGrothendieckAbelian.{z} ℬ] {G : 𝒜}
+theorem _root_.Stacks.CategoryTheory.Functor.injective_obj_of_isSeparator_obj [IsGrothendieckAbelian.{z} ℬ] {G : 𝒜}
     (hG : IsSeparator (L.obj G)) (I : 𝒜) [Injective I] : Injective (L.obj I) := by
   have := hL.faithful
   rw [injective_iff_rlp_monomorphisms_zero,
@@ -63,9 +63,9 @@ omit [Abelian 𝒜] in
 include hL hsub in
 /-- `CategoryTheory.Functor.injective_obj_of_isSeparator_obj`, as preservation of injective
 objects. -/
-theorem preservesInjectiveObjects_of_isSeparator_obj [IsGrothendieckAbelian.{z} ℬ] {G : 𝒜}
+theorem _root_.Stacks.CategoryTheory.Functor.preservesInjectiveObjects_of_isSeparator_obj [IsGrothendieckAbelian.{z} ℬ] {G : 𝒜}
     (hG : IsSeparator (L.obj G)) : L.PreservesInjectiveObjects where
-  injective_obj {X} _ := injective_obj_of_isSeparator_obj hL hsub hG X
+  injective_obj {X} _ := Stacks.CategoryTheory.Functor.injective_obj_of_isSeparator_obj hL hsub hG X
 
 end CategoryTheory.Functor
 
@@ -83,8 +83,8 @@ theorem exists_moduleULift_descent {M : _root_.SheafOfModules.{v} R}
     have : Small.{v} (((moduleULift.{t, v} R).obj M).val.obj U) :=
       inferInstanceAs (Small.{v} (ULift.{t} (M.val.obj U)))
     exact small_of_injective (injective_app_of_mono i U)
-  let e : (moduleULift.{t, v} R).obj (_root_.SheafOfModules.shrinkSame.{v} S) ≅ S :=
-    _root_.SheafOfModules.uliftShrinkIso.{v} S
+  let e : (moduleULift.{t, v} R).obj (shrinkSame.{v} S) ≅ S :=
+    uliftShrinkIso.{v} S
   exact ⟨_, (moduleULiftFullyFaithful.{t, v} R).preimage (e.hom ≫ i), e,
     ((moduleULiftFullyFaithful.{t, v} R).map_preimage _).symm⟩
 
@@ -142,8 +142,8 @@ theorem isSeparator_moduleULift_max_obj {G : _root_.SheafOfModules.{max v₁ w} 
     IsSeparator ((moduleULift.{max u₁ v₁ w t, max v₁ w} R).obj G) := by
   have := (moduleULiftFullyFaithful.{max u₁ v₁ w t, max v₁ w} R).full
   have := (moduleULiftFullyFaithful.{max u₁ v₁ w t, max v₁ w} R).faithful
-  refine (moduleULift.{max u₁ v₁ w t, max v₁ w} R).isSeparator_obj_of_isSeparating
-    (fun i _ ↦ exists_moduleULift_descent R i) (isSeparating_extensionByZeroUnit.{t} R) ?_ hG
+  refine (CategoryTheory.Functor.isSeparator_obj_of_isSeparating (moduleULift.{max u₁ v₁ w t, max v₁ w} R)
+    (fun i _ ↦ exists_moduleULift_descent R i) (isSeparating_extensionByZeroUnit.{t} R)) ?_ hG
   rintro _ ⟨U⟩
   exact ⟨_, ⟨extensionByZeroUnitIsoModuleULift.{t} R U⟩⟩
 
@@ -153,8 +153,8 @@ the site, provided the modules in the smaller universe have a separator. -/
 theorem preservesInjectiveObjects_moduleULift_max
     [HasSeparator (_root_.SheafOfModules.{max v₁ w} R)] :
     (moduleULift.{max u₁ v₁ w t, max v₁ w} R).PreservesInjectiveObjects :=
-  have := _root_.SheafOfModules.isGrothendieckAbelian_of_univLE.{max u₁ v₁ w t} R
-  Functor.preservesInjectiveObjects_of_isSeparator_obj (moduleULiftFullyFaithful R)
+  have := isGrothendieckAbelian_of_univLE.{max u₁ v₁ w t} R
+  CategoryTheory.Functor.preservesInjectiveObjects_of_isSeparator_obj (moduleULiftFullyFaithful R)
     (fun i _ ↦ exists_moduleULift_descent R i)
     (isSeparator_moduleULift_max_obj.{t} R (isSeparator_separator _))
 

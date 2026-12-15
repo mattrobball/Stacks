@@ -56,15 +56,17 @@ the support is closed in it by Stacks 07TZ.
 * [Stacks Project, Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 attribute [local instance] pointTopology
@@ -77,7 +79,7 @@ membership in the annihilator ideal. -/
 theorem fittingIdeal_zero_le_annihilatorIdealSheaf
     (G : Modules.{u, u} B S hS X.obj X.property) (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS X.obj X.property W) (G.val.obj (op W))) :
     fittingIdeal B S hS X.obj X.property G 0 ≤ annihilatorIdealSheaf B S hS X G := by
   intro U a ha W g t
@@ -106,7 +108,7 @@ the closed subspaces whose defining ideal sheaf annihilates `G`, and `Z₀` is o
 `Fit_0(G)` annihilates `G`. -/
 @[stacks 0CZ6 "part (1)"]
 theorem schemeTheoreticSupport_le_fittingClosedSubspace
-    (G : Modules.{u, u} B S hS X.obj X.property) [G.IsQuasicoherentOnSite]
+    (G : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite G)]
     [SheafOfModules.IsFiniteTypeOnSite G] (Z₀ : ClosedSubspaces B S hS X.obj)
     (cutOut : definingIdealSheaf B S hS X Z₀ = fittingIdeal B S hS X.obj X.property G 0) :
     IsClosedSubspace B S hS (schemeTheoreticSupport B S hS X G) ∧
@@ -132,7 +134,7 @@ latter is the support by
 closed by Stacks 07TZ. -/
 @[stacks 0CZ6 "part (2)", sga "7 VI 5.1" "more general"]
 theorem range_pointsMap_schemeTheoreticSupport_eq_supportOfSheaf
-    (G : Modules.{u, u} B S hS X.obj X.property) [G.IsQuasicoherentOnSite]
+    (G : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite G)]
     [SheafOfModules.IsFiniteTypeOnSite G] (Z₀ : ClosedSubspaces B S hS X.obj)
     (cutOut : definingIdealSheaf B S hS X Z₀ = fittingIdeal B S hS X.obj X.property G 0) :
     Set.range (pointsMap B S hS (schemeTheoreticSupport B S hS X G).toFunctor
@@ -174,12 +176,12 @@ of Stacks 04CJ part (3) for the closed immersion `Z₀ → X`,
 quasi-coherent module; it is of finite type by Stacks 07U0 part (3). -/
 @[stacks 0CZ6 "part (3)"]
 theorem exists_module_on_fittingClosedSubspace
-    (G : Modules.{u, u} B S hS X.obj X.property) [G.IsQuasicoherentOnSite]
+    (G : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite G)]
     [SheafOfModules.IsFiniteTypeOnSite G] (Z₀ : ClosedSubspaces B S hS X.obj)
     (cutOut : definingIdealSheaf B S hS X Z₀ = fittingIdeal B S hS X.obj X.property G 0) :
     ∃ G₀ : Modules.{u, u} B S hS (closedSubspaceToSpace B S hS X Z₀).obj
         (closedSubspaceToSpace B S hS X Z₀).property,
-      G₀.IsQuasicoherentOnSite ∧ SheafOfModules.IsFiniteTypeOnSite G₀ ∧
+      (SheafOfModules.IsQuasicoherentOnSite G₀) ∧ SheafOfModules.IsFiniteTypeOnSite G₀ ∧
         Nonempty ((modulePushforward B S hS (closedSubspaceInclusion B S hS X Z₀)).obj G₀ ≅
           G) := by
   have hcart :=
@@ -195,3 +197,4 @@ theorem exists_module_on_fittingClosedSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

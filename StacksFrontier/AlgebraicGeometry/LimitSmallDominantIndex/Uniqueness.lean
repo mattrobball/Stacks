@@ -53,9 +53,10 @@ The index type lives in a universe `v` independent of the scheme universe `u`.
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -72,38 +73,39 @@ public def toTailBase {I : Type v} [Preorder I] {i₀ : I} (j : Over (op i₀)) 
 end CategoryTheory
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace GoodDiagram
 
-variable {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+variable {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
 
 /-! ### Instances on the image system -/
 
 /-- Every stage map of a good diagram is affine. -/
 public instance isAffineHom_stageMap (G : GoodDiagram D f) (j : Over (op G.index)) :
-    IsAffineHom (G.stageMap j) := by
+    AlgebraicGeometry.IsAffineHom (G.stageMap j) := by
   rw [← G.induced_comp_stageProj j]
   infer_instance
 
 /-- Every leg of the image cone is quasi-compact. -/
 public instance quasiCompact_imageCone_π_app (G : GoodDiagram D f) (j : Over (op G.index)) :
-    QuasiCompact (G.imageCone.π.app j) := by
+    AlgebraicGeometry.QuasiCompact (G.imageCone.π.app j) := by
   rw [G.imageCone_π_app j]
-  have : QuasiCompact ((G.stageMap j).toImage ≫ (G.stageMap j).imageι) := by
-    rw [Scheme.Hom.toImage_imageι]
+  have : AlgebraicGeometry.QuasiCompact ((G.stageMap j).toImage ≫ (G.stageMap j).imageι) := by
+    rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     infer_instance
-  exact QuasiCompact.of_comp (G.stageMap j).toImage (G.stageMap j).imageι
+  exact AlgebraicGeometry.QuasiCompact.of_comp (G.stageMap j).toImage (G.stageMap j).imageι
 
 /-! ### The restricted image system as a system affine over a fixed base -/
 
 /-- The base change `S_{i₀} ×_{S_i} W` of the model of a good diagram to the common stage `i₀`.
 The whole restricted image system is affine over this scheme. -/
 public noncomputable abbrev tailAmbient (G : GoodDiagram D f) {i₀ : I} (hX : G.index ≤ i₀) :
-    Scheme.{u} :=
-  G.stageTarget ((Over.map (homOfLE hX).op).obj (tailBase i₀))
+    AlgebraicGeometry.Scheme.{u} :=
+  G.stageTarget ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀))
 
 /-- The structure morphism of a stage of the restricted image system down to
 `AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram.tailAmbient`: the closed embedding of the
@@ -112,12 +114,12 @@ public noncomputable def imageOverHom (G : GoodDiagram D f) {i₀ : I} (hX : G.i
     (j : Over (op i₀)) :
     (Over.map (homOfLE hX).op ⋙ G.imageSystem).obj j ⟶ G.tailAmbient hX :=
   G.restrictedImageι hX j ≫
-    G.stageTargetMap ((Over.map (homOfLE hX).op).map (toTailBase j))
+    G.stageTargetMap ((Over.map (homOfLE hX).op).map (CategoryTheory.toTailBase j))
 
 /-- The structure morphism of a stage of the restricted image system down to
 `AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram.tailAmbient` is affine. -/
 public instance isAffineHom_imageOverHom (G : GoodDiagram D f) {i₀ : I} (hX : G.index ≤ i₀)
-    (j : Over (op i₀)) : IsAffineHom (G.imageOverHom hX j) := by
+    (j : Over (op i₀)) : AlgebraicGeometry.IsAffineHom (G.imageOverHom hX j) := by
   rw [imageOverHom]
   infer_instance
 
@@ -128,23 +130,23 @@ public lemma imageOverHom_naturality (G : GoodDiagram D f) {i₀ : I} (hX : G.in
       G.imageOverHom hX j := by
   rw [imageOverHom, imageOverHom, ← Category.assoc, G.restrictedImageι_naturality hX a,
     Category.assoc, G.stageTargetMap_comp, ← Functor.map_comp,
-    show a ≫ toTailBase k = toTailBase j from Subsingleton.elim _ _]
+    show a ≫ CategoryTheory.toTailBase k = CategoryTheory.toTailBase j from Subsingleton.elim _ _]
 
 /-- The cone leg from `X` followed by the structure morphism of a stage is the stage map at the
 base stage, independently of the stage. -/
 public lemma imageCone_π_comp_imageOverHom (G : GoodDiagram D f) {i₀ : I} (hX : G.index ≤ i₀)
     (j : Over (op i₀)) :
     G.imageCone.π.app ((Over.map (homOfLE hX).op).obj j) ≫ G.imageOverHom hX j =
-      G.stageMap ((Over.map (homOfLE hX).op).obj (tailBase i₀)) :=
+      G.stageMap ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀)) :=
   (Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ G.stageTargetMap ((Over.map (homOfLE hX).op).map (toTailBase j)))
+    ((congrArg (· ≫ G.stageTargetMap ((Over.map (homOfLE hX).op).map (CategoryTheory.toTailBase j)))
       (G.imageCone_π_app_imageι ((Over.map (homOfLE hX).op).obj j))).trans
       (G.stageMap_comp_stageTargetMap _))
 
 /-- The restricted image system, reindexed by the stages above `i₀` as the opposite of the
 preorder `Set.Ici i₀`. -/
 public noncomputable abbrev tailImageSystem (G : GoodDiagram D f) {i₀ : I} (hX : G.index ≤ i₀) :
-    (Set.Ici i₀)ᵒᵖ ⥤ Scheme.{u} :=
+    (Set.Ici i₀)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   tailToOver i₀ ⋙ (Over.map (homOfLE hX).op ⋙ G.imageSystem)
 
 /-- The cone from `X` to the reindexed restricted image system. -/
@@ -172,7 +174,7 @@ end GoodDiagram
 
 namespace MorphismAt
 
-variable {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
   {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
   {i₀ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀}
 
@@ -206,7 +208,7 @@ public theorem exists_eq_app_of_dominant (F G : MorphismAt D f GX GY i₀ hX hY)
   obtain ⟨k, hik, hjk, hk⟩ :=
     Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant
       (GX.tailImageSystem hX) (GX.tailImageCone hX) (GX.isLimitTailImageCone hX)
-      (GX.tailImageHom hX) (GX.stageMap ((Over.map (homOfLE hX).op).obj (tailBase i₀)))
+      (GX.tailImageHom hX) (GX.stageMap ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀)))
       (fun x => GX.imageCone_π_comp_imageOverHom hX ((tailToOver i₀).obj x))
       (fun x => GX.isAffineHom_imageOverHom hX ((tailToOver i₀).obj x))
       (GX.isAffineHom_stageMap _)
@@ -214,14 +216,14 @@ public theorem exists_eq_app_of_dominant (F G : MorphismAt D f GX GY i₀ hX hY)
       (fun x => GX.isSchemeTheoreticallyDominant_π _)
       (fun x => GX.compactSpace_imageSystem_obj _)
       (tailStructureMap GX hX GY hY) GY.modelMap GY.locallyOfFiniteType
-      (i := ⟨i₀, le_rfl⟩) (F.modelComponent (tailBase i₀))
-      (F.modelComponent_comp_modelMap (tailBase i₀)).symm
-      (j := ⟨i₀, le_rfl⟩) (G.modelComponent (tailBase i₀))
-      (G.modelComponent_comp_modelMap (tailBase i₀)).symm
-      ((F.π_comp_modelComponent (tailBase i₀)).trans
-        (G.π_comp_modelComponent (tailBase i₀)).symm)
+      (i := ⟨i₀, le_rfl⟩) (F.modelComponent (CategoryTheory.tailBase i₀))
+      (F.modelComponent_comp_modelMap (CategoryTheory.tailBase i₀)).symm
+      (j := ⟨i₀, le_rfl⟩) (G.modelComponent (CategoryTheory.tailBase i₀))
+      (G.modelComponent_comp_modelMap (CategoryTheory.tailBase i₀)).symm
+      ((F.π_comp_modelComponent (CategoryTheory.tailBase i₀)).trans
+        (G.π_comp_modelComponent (CategoryTheory.tailBase i₀)).symm)
   refine ⟨k.val, k.property, ?_⟩
-  have ha : stageAt k.property ⟶ tailBase i₀ := (tailToOver i₀).map ((homOfLE hik).op)
+  have ha : stageAt k.property ⟶ CategoryTheory.tailBase i₀ := (tailToOver i₀).map ((homOfLE hik).op)
   rw [← cancel_mono (GY.restrictedImageι hY (stageAt k.property))]
   refine pullback.hom_ext ?_ ?_
   · exact (Category.assoc _ _ _).trans ((F.over_base (stageAt k.property)).trans
@@ -244,7 +246,7 @@ end AlgebraicGeometry.LimitNoetherianSituation
 
 namespace Tag0CNRDominant
 
-open AlgebraicGeometry AlgebraicGeometry.LimitNoetherianSituation
+open AlgebraicGeometry _root_.AlgebraicGeometry AlgebraicGeometry.LimitNoetherianSituation
 
 example {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : LimitNoetherianSituation.{v, u} I)
@@ -260,3 +262,4 @@ example {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 end Tag0CNRDominant
 
 end
+end Stacks

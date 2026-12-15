@@ -127,10 +127,11 @@ therefore applied as a term, once, in `AlgebraicGeometry.isEquivalence_tensorLef
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.TopologicalSpace
 
 universe u
 
@@ -390,7 +391,7 @@ theorem shortExact_zeroScheme_twist_of_isRegularSection (X : Scheme.{u}) (L : X.
     mono_comp' _ _ (mono_of_isIso' _ inferInstance)
       (mono_map' (tensorLeft M) (L.unitHomEquiv.symm s) hs)
   obtain ⟨e, he⟩ := exists_cokernelIso_unit_zeroScheme_twist X L s M
-  exact ShortComplex.shortExact_of_cokernelIso _ hmono e he
+  exact CategoryTheory.ShortComplex.shortExact_of_cokernelIso _ hmono e he
 
 /-! ### The twisted sequence for an arbitrary module factor -/
 
@@ -487,3 +488,4 @@ theorem exists_cokernelIso_unit_zeroScheme_twist' (X : Scheme.{u}) (L : X.Module
 end AlgebraicGeometry
 
 end
+end Stacks

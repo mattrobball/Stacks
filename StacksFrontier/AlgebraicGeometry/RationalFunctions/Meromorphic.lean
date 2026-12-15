@@ -86,13 +86,15 @@ which is what makes the two specializations unconditional.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A dense open set contains every generic point -/
 
@@ -125,7 +127,7 @@ theorem mem_of_dense_of_closure_singleton_mem_irreducibleComponents
     (isClosed_of_mem_irreducibleComponents W hWT.1)
   exact hWT.2 (le_antisymm (hx.2 hWT.1.1 hZW) hZW)
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Restricting a section of the structure sheaf in two steps. -/
 lemma presheaf_map_res_res {A B C : X.Opens} (hAB : A ≤ B) (hBC : B ≤ C) (g : Γ(X, C)) :
@@ -140,7 +142,7 @@ theorem mem_of_dense_of_mem_genericPoints
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     {U : X.Opens} (hU : Dense (U : Set X)) (η : genericPoints X) : η.val ∈ U := by
   obtain ⟨V, hVaff, hηV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := η.val) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := η.val) trivial
   have hcomp : closure {(⟨η.val, hηV⟩ : (V : Set X))} ∈ irreducibleComponents (V : Set X) := by
     rw [Topology.IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, Set.image_singleton]
     exact preimage_mem_irreducibleComponents η.property V.isOpen.isOpenEmbedding_subtypeVal
@@ -203,7 +205,7 @@ lemma isIso_stalkSpecPushforward_presheaf_map (η : genericPoints X) {V : X.Open
     fromSpecStalk_preimage_eq_top η.property trivial
   have heq : X.fromSpecStalk η.val ⁻¹ᵁ V = X.fromSpecStalk η.val ⁻¹ᵁ (⊤ : X.Opens) := by
     rw [h1, h2]
-  change IsIso ((Spec (X.presheaf.stalk η.val)).presheaf.map
+  change IsIso ((AlgebraicGeometry.Spec (X.presheaf.stalk η.val)).presheaf.map
     ((Opens.map (X.fromSpecStalk η.val).base).map (homOfLE (le_top : V ≤ ⊤))).op)
   rw [show (Opens.map (X.fromSpecStalk η.val).base).map (homOfLE (le_top : V ≤ ⊤)) =
       eqToHom heq from Subsingleton.elim _ _]
@@ -218,7 +220,7 @@ theorem bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     {V : X.Opens} (hVgen : ∀ η : genericPoints X, η.val ∈ V) :
     Function.Bijective
-      (X.totalQuotientSheaf.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom := by
+      ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom := by
   have hiso : IsIso (toGenericPointStalkProduct X) := isIso_toGenericPointStalkProduct hass hfinite
   have hhom : IsIso (toGenericPointStalkProduct X).hom :=
     Functor.map_isIso (TopCat.Sheaf.forget CommRingCat.{u} X) (toGenericPointStalkProduct X)
@@ -232,9 +234,9 @@ theorem bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem
     bijective_pi_presheaf_map _ _ fun η => by
       rw [← ConcreteCategory.isIso_iff_bijective]
       exact isIso_stalkSpecPushforward_presheaf_map η (hVgen η)
-  have hsq : ∀ x : X.totalQuotientSheaf.presheaf.obj (op ⊤),
+  have hsq : ∀ x : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤),
       ((toGenericPointStalkProduct X).hom.app (op V)).hom
-          ((X.totalQuotientSheaf.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom x) =
+          (((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom x) =
         ((genericPointStalkProduct X).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom
           (((toGenericPointStalkProduct X).hom.app (op ⊤)).hom x) :=
     fun x => NatTrans.naturality_apply (toGenericPointStalkProduct X).hom
@@ -248,36 +250,36 @@ because the latter is the localization of the former at its nonzerodivisors. -/
 theorem injective_toTotalQuotientSheaf_app_of_isAffineOpen
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    Function.Injective (X.toTotalQuotientSheaf.hom.app (op U)).hom := by
-  let _ : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
-  have h : IsLocalization (nonZeroDivisors Γ(X, U)) (X.totalQuotientSheaf.obj.obj (op U)) :=
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    Function.Injective ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom := by
+  let _ : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
+  have h : IsLocalization (nonZeroDivisors Γ(X, U)) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
     isLocalization_totalQuotientSheaf_obj hass hfinite hU
   exact IsLocalization.injective (M := nonZeroDivisors Γ(X, U))
-    (X.totalQuotientSheaf.obj.obj (op U)) le_rfl
+    ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) le_rfl
 
 /-- The map from the structure sheaf to the sheaf of total quotient rings commutes with
 restriction. -/
 private lemma toTotalQuotientSheaf_app_res {P Q : X.Opens} (hQP : Q ≤ P) (g : Γ(X, P)) :
-    (X.toTotalQuotientSheaf.hom.app (op Q)).hom ((X.presheaf.map (homOfLE hQP).op).hom g) =
-      (X.totalQuotientSheaf.presheaf.map (homOfLE hQP).op).hom
-        ((X.toTotalQuotientSheaf.hom.app (op P)).hom g) :=
-  NatTrans.naturality_apply X.toTotalQuotientSheaf.hom (homOfLE hQP).op g
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom ((X.presheaf.map (homOfLE hQP).op).hom g) =
+      ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE hQP).op).hom
+        (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom g) :=
+  NatTrans.naturality_apply (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom (homOfLE hQP).op g
 
 /-- **The structure sheaf injects into the sheaf of total quotient rings**, over every open
 set. -/
 theorem injective_toTotalQuotientSheaf_app
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) : Function.Injective (X.toTotalQuotientSheaf.hom.app (op U)).hom := by
+    (U : X.Opens) : Function.Injective ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom := by
   intro a b hab
   refine TopCat.Presheaf.section_ext X.sheaf U a b fun y hy => ?_
-  obtain ⟨V, hVaff, hyV, hVU⟩ := exists_isAffineOpen_mem_and_subset hy
+  obtain ⟨V, hVaff, hyV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hy
   have hres : (X.presheaf.map (homOfLE hVU).op) a = (X.presheaf.map (homOfLE hVU).op) b := by
     refine injective_toTotalQuotientSheaf_app_of_isAffineOpen hass hfinite hVaff ?_
     exact (toTotalQuotientSheaf_app_res hVU a).trans
-      ((congrArg (X.totalQuotientSheaf.presheaf.map (homOfLE hVU).op).hom hab).trans
+      ((congrArg ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE hVU).op).hom hab).trans
         (toTotalQuotientSheaf_app_res hVU b).symm)
   exact (TopCat.Presheaf.germ_res_apply X.presheaf (homOfLE hVU) y hyV a).symm.trans
     ((congrArg (X.presheaf.germ V y hyV).hom hres).trans
@@ -287,38 +289,38 @@ theorem injective_toTotalQuotientSheaf_app
 
 /-- The restriction of a global section of the sheaf of total quotient rings — a global
 meromorphic function — to an open set. -/
-noncomputable abbrev resTotalQuotientSheaf (t : X.totalQuotientSheaf.presheaf.obj (op ⊤))
-    (P : X.Opens) : X.totalQuotientSheaf.presheaf.obj (op P) :=
-  (X.totalQuotientSheaf.presheaf.map (homOfLE (le_top : P ≤ ⊤)).op).hom t
+noncomputable abbrev resTotalQuotientSheaf (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤))
+    (P : X.Opens) : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op P) :=
+  ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE (le_top : P ≤ ⊤)).op).hom t
 
-lemma resTotalQuotientSheaf_res (t : X.totalQuotientSheaf.presheaf.obj (op ⊤)) {P Q : X.Opens}
+lemma resTotalQuotientSheaf_res (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) {P Q : X.Opens}
     (hPQ : P ≤ Q) :
-    (X.totalQuotientSheaf.presheaf.map (homOfLE hPQ).op).hom (resTotalQuotientSheaf t Q) =
+    ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE hPQ).op).hom (resTotalQuotientSheaf t Q) =
       resTotalQuotientSheaf t P := by
-  refine Eq.trans ?_ (congrArg (fun m => (X.totalQuotientSheaf.presheaf.map m).hom t)
+  refine Eq.trans ?_ (congrArg (fun m => ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map m).hom t)
     (Subsingleton.elim ((homOfLE (le_top : Q ≤ ⊤) : Q ⟶ ⊤).op ≫ (homOfLE hPQ : P ⟶ Q).op)
       ((homOfLE (le_top : P ≤ ⊤) : P ⟶ ⊤).op)))
-  rw [X.totalQuotientSheaf.presheaf.map_comp, ConcreteCategory.comp_apply]
+  rw [(AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map_comp, ConcreteCategory.comp_apply]
 
-lemma resTotalQuotientSheaf_top (t : X.totalQuotientSheaf.presheaf.obj (op ⊤)) :
+lemma resTotalQuotientSheaf_top (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) :
     resTotalQuotientSheaf t ⊤ = t := by
-  change (X.totalQuotientSheaf.presheaf.map
+  change ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
     (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)).op).hom t = t
   rw [show (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤) : (⊤ : X.Opens) ⟶ ⊤).op = 𝟙 _ from
-    Subsingleton.elim _ _, X.totalQuotientSheaf.presheaf.map_id]
+    Subsingleton.elim _ _, (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map_id]
   rfl
 
 /-- On the basic open set of a denominator, a fraction description of a section of the sheaf of
 total quotient rings is the image of an honest section of the structure sheaf: the denominator is
 invertible there. -/
-lemma exists_section_toTotalQuotientSheaf_app_eq_on_basicOpen (X : Scheme.{u}) {U : X.Opens}
-    (t : X.totalQuotientSheaf.presheaf.obj (op U)) {V : X.Opens} (hVU : V ≤ U) (a b : Γ(X, V))
-    (heq : (X.totalQuotientSheaf.presheaf.map (homOfLE hVU).op).hom t *
-        (X.toTotalQuotientSheaf.hom.app (op V)).hom b =
-      (X.toTotalQuotientSheaf.hom.app (op V)).hom a) :
+lemma exists_section_toTotalQuotientSheaf_app_eq_on_basicOpen (X : AlgebraicGeometry.Scheme.{u}) {U : X.Opens}
+    (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op U)) {V : X.Opens} (hVU : V ≤ U) (a b : Γ(X, V))
+    (heq : ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE hVU).op).hom t *
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom b =
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom a) :
     ∃ s : Γ(X, X.basicOpen b),
-      (X.toTotalQuotientSheaf.hom.app (op (X.basicOpen b))).hom s =
-        (X.totalQuotientSheaf.presheaf.map
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op (X.basicOpen b))).hom s =
+        ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
           (homOfLE ((X.basicOpen_le b).trans hVU)).op).hom t := by
   set W : X.Opens := X.basicOpen b with hW
   set ra : Γ(X, W) := (X.presheaf.map (homOfLE (X.basicOpen_le b)).op).hom a with hra
@@ -328,28 +330,28 @@ lemma exists_section_toTotalQuotientSheaf_app_eq_on_basicOpen (X : Scheme.{u}) {
     obtain ⟨v, hv⟩ := hu
     exact ⟨↑v⁻¹, by rw [← hv]; exact v.mul_inv⟩
   have hsrb : rb * (c * ra) = ra := by rw [← mul_assoc, hc, one_mul]
-  have hres : (X.totalQuotientSheaf.presheaf.map
+  have hres : ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
         (homOfLE ((X.basicOpen_le b).trans hVU)).op).hom t *
-      (X.toTotalQuotientSheaf.hom.app (op W)).hom rb =
-      (X.toTotalQuotientSheaf.hom.app (op W)).hom ra := by
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom rb =
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom ra := by
     have h := mul_toTotalQuotientSheaf_eq_of_le X.sheaf (X.basicOpen_le b) heq
     rw [show (homOfLE ((X.basicOpen_le b).trans hVU) : W ⟶ U).op =
         (homOfLE hVU : V ⟶ U).op ≫ (homOfLE (X.basicOpen_le b) : W ⟶ V).op from rfl,
-      X.totalQuotientSheaf.presheaf.map_comp, ConcreteCategory.comp_apply]
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map_comp, ConcreteCategory.comp_apply]
     exact h
-  have hunit : IsUnit ((X.toTotalQuotientSheaf.hom.app (op W)).hom rb) :=
-    hu.map (X.toTotalQuotientSheaf.hom.app (op W)).hom
+  have hunit : IsUnit (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom rb) :=
+    hu.map ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom
   refine ⟨c * ra, hunit.mul_left_cancel ?_⟩
-  calc (X.toTotalQuotientSheaf.hom.app (op W)).hom rb *
-        (X.toTotalQuotientSheaf.hom.app (op W)).hom (c * ra)
-      = (X.toTotalQuotientSheaf.hom.app (op W)).hom ra :=
-        (map_mul (X.toTotalQuotientSheaf.hom.app (op W)).hom rb (c * ra)).symm.trans
-          (congrArg (X.toTotalQuotientSheaf.hom.app (op W)).hom hsrb)
-    _ = (X.totalQuotientSheaf.presheaf.map
+  calc ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom rb *
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom (c * ra)
+      = ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom ra :=
+        (map_mul ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom rb (c * ra)).symm.trans
+          (congrArg ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom hsrb)
+    _ = ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
           (homOfLE ((X.basicOpen_le b).trans hVU)).op).hom t *
-        (X.toTotalQuotientSheaf.hom.app (op W)).hom rb := hres.symm
-    _ = (X.toTotalQuotientSheaf.hom.app (op W)).hom rb *
-        (X.totalQuotientSheaf.presheaf.map
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom rb := hres.symm
+    _ = ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom rb *
+        ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
           (homOfLE ((X.basicOpen_le b).trans hVU)).op).hom t := mul_comm _ _
 
 /-- **A global section of the sheaf of total quotient rings is a section of the structure sheaf
@@ -360,17 +362,17 @@ into the sheaf of total quotient rings. -/
 theorem exists_dense_section_toTotalQuotientSheaf_app_eq
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (t : X.totalQuotientSheaf.presheaf.obj (op ⊤)) :
+    (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) :
     ∃ U : X.Opens, Dense (U : Set X) ∧ ∃ s : Γ(X, U),
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom s = resTotalQuotientSheaf t U := by
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s = resTotalQuotientSheaf t U := by
   classical
   choose V hVU hVaff hxV a b hb hbu heq using
-    fun x : X => X.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf (U := ⊤) t
-      (x := x) trivial
+    fun x : X => (AlgebraicGeometry.Scheme.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf X (U := ⊤) t
+      (x := x) trivial)
   choose s hs using fun x : X =>
     exists_section_toTotalQuotientSheaf_app_eq_on_basicOpen X t (hVU x) (a x) (b x) (heq x)
   set W : X → X.Opens := fun x => X.basicOpen (b x) with hWdef
-  have hsT : ∀ x, (X.toTotalQuotientSheaf.hom.app (op (W x))).hom (s x) =
+  have hsT : ∀ x, ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op (W x))).hom (s x) =
       resTotalQuotientSheaf t (W x) := hs
   set U : X.Opens := ⨆ x, W x with hUdef
   have hWU : ∀ x, W x ≤ U := fun x => le_iSup W x
@@ -387,7 +389,7 @@ theorem exists_dense_section_toTotalQuotientSheaf_app_eq
     intro x y
     refine injective_toTotalQuotientSheaf_app hass hfinite (W x ⊓ W y) ?_
     have key : ∀ (z : X) (m : W x ⊓ W y ⟶ W z) (hz : W x ⊓ W y ≤ W z),
-        (X.toTotalQuotientSheaf.hom.app (op (W x ⊓ W y))).hom
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op (W x ⊓ W y))).hom
           ((X.presheaf.map m.op).hom (s z)) = resTotalQuotientSheaf t (W x ⊓ W y) := by
       intro z m hz
       rw [show m = homOfLE hz from Subsingleton.elim _ _]
@@ -396,18 +398,18 @@ theorem exists_dense_section_toTotalQuotientSheaf_app_eq
   obtain ⟨g, hg, -⟩ := TopCat.Sheaf.existsUnique_gluing' X.sheaf W U
     (fun x => homOfLE (hWU x)) le_rfl s hcompat
   refine ⟨U, hdense, g, ?_⟩
-  refine TopCat.Presheaf.section_ext X.totalQuotientSheaf U _ _ fun y hy => ?_
+  refine TopCat.Presheaf.section_ext (AlgebraicGeometry.Scheme.totalQuotientSheaf X) U _ _ fun y hy => ?_
   obtain ⟨x, hxW⟩ : ∃ x, y ∈ W x := by
     have hyU : y ∈ ⨆ x, W x := hUdef ▸ hy
     exact Opens.mem_iSup.mp hyU
-  have e1 := TopCat.Presheaf.germ_res_apply X.totalQuotientSheaf.presheaf (homOfLE (hWU x)) y hxW
-    ((X.toTotalQuotientSheaf.hom.app (op U)).hom g)
-  have e2 := TopCat.Presheaf.germ_res_apply X.totalQuotientSheaf.presheaf (homOfLE (hWU x)) y hxW
+  have e1 := TopCat.Presheaf.germ_res_apply (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf (homOfLE (hWU x)) y hxW
+    (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom g)
+  have e2 := TopCat.Presheaf.germ_res_apply (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf (homOfLE (hWU x)) y hxW
     (resTotalQuotientSheaf t U)
   refine e1.symm.trans (Eq.trans ?_ e2)
-  refine congrArg (X.totalQuotientSheaf.presheaf.germ (W x) y hxW).hom ?_
+  refine congrArg ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ (W x) y hxW).hom ?_
   refine (toTotalQuotientSheaf_app_res (hWU x) g).symm.trans
-    ((congrArg (X.toTotalQuotientSheaf.hom.app (op (W x))).hom (hg x)).trans ?_)
+    ((congrArg ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op (W x))).hom (hg x)).trans ?_)
   rw [hsT x, resTotalQuotientSheaf_res]
 
 /-! ### The comparison -/
@@ -427,17 +429,17 @@ theorem exists_equiv_totalQuotientSheaf_top
     (hsep : ∀ (P : X.Opens) (hP : Dense (P : Set X)) (f f' : Γ(X, P)),
       σ P hP f = σ P hP f' → ∃ (Q : X.Opens) (_ : Dense (Q : Set X)) (hQP : Q ≤ P),
         (X.presheaf.map (homOfLE hQP).op).hom f = (X.presheaf.map (homOfLE hQP).op).hom f') :
-    ∃ e : X.totalQuotientSheaf.presheaf.obj (op ⊤) ≃ R,
-      ∀ (t : X.totalQuotientSheaf.presheaf.obj (op ⊤)) (P : X.Opens) (hP : Dense (P : Set X))
-        (f : Γ(X, P)), (X.toTotalQuotientSheaf.hom.app (op P)).hom f = resTotalQuotientSheaf t P →
+    ∃ e : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤) ≃ R,
+      ∀ (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) (P : X.Opens) (hP : Dense (P : Set X))
+        (f : Γ(X, P)), ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom f = resTotalQuotientSheaf t P →
         e t = σ P hP f := by
   classical
   choose D hD sec hsec using
     fun t => exists_dense_section_toTotalQuotientSheaf_app_eq hass hfinite t
-  set Θ : X.totalQuotientSheaf.presheaf.obj (op ⊤) → R := fun t => σ (D t) (hD t) (sec t) with hΘ
-  have hwd : ∀ (t : X.totalQuotientSheaf.presheaf.obj (op ⊤)) (P : X.Opens)
+  set Θ : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤) → R := fun t => σ (D t) (hD t) (sec t) with hΘ
+  have hwd : ∀ (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) (P : X.Opens)
       (hP : Dense (P : Set X)) (f : Γ(X, P)),
-      (X.toTotalQuotientSheaf.hom.app (op P)).hom f = resTotalQuotientSheaf t P →
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom f = resTotalQuotientSheaf t P →
         Θ t = σ P hP f := by
     intro t P hP f hf
     have hQ : Dense (((D t ⊓ P : X.Opens)) : Set X) :=
@@ -465,19 +467,19 @@ theorem exists_equiv_totalQuotientSheaf_top
         hres (D t') (D t ⊓ D t') (hD t') hQ inf_le_right (sec t')]
       exact htt
     obtain ⟨Q, hQd, hQP, he⟩ := hsep (D t ⊓ D t') hQ _ _ h1
-    have e1 : (X.toTotalQuotientSheaf.hom.app (op Q)).hom
+    have e1 : ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom
           ((X.presheaf.map
             (homOfLE (hQP.trans (inf_le_left : D t ⊓ D t' ≤ D t))).op).hom (sec t)) =
         resTotalQuotientSheaf t Q := by
       rw [toTotalQuotientSheaf_app_res, hsec t, resTotalQuotientSheaf_res]
-    have e2 : (X.toTotalQuotientSheaf.hom.app (op Q)).hom
+    have e2 : ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom
           ((X.presheaf.map
             (homOfLE (hQP.trans (inf_le_right : D t ⊓ D t' ≤ D t'))).op).hom (sec t')) =
         resTotalQuotientSheaf t' Q := by
       rw [toTotalQuotientSheaf_app_res, hsec t', resTotalQuotientSheaf_res]
     have hrQ : resTotalQuotientSheaf t Q = resTotalQuotientSheaf t' Q := by
       rw [← e1, ← e2]
-      refine congrArg (X.toTotalQuotientSheaf.hom.app (op Q)).hom ?_
+      refine congrArg ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom ?_
       rw [← presheaf_map_res_res hQP (inf_le_left : D t ⊓ D t' ≤ D t) (sec t),
         ← presheaf_map_res_res hQP (inf_le_right : D t ⊓ D t' ≤ D t') (sec t'), he]
     exact (bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem hass hfinite
@@ -487,7 +489,7 @@ theorem exists_equiv_totalQuotientSheaf_top
     obtain ⟨P, hP, f, hf⟩ := hsurj r
     obtain ⟨t, ht⟩ := (bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem hass hfinite
       (mem_of_dense_of_mem_genericPoints hfinite hP)).2
-      ((X.toTotalQuotientSheaf.hom.app (op P)).hom f)
+      (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom f)
     exact ⟨t, (hwd t P hP f ht.symm).trans hf⟩
   exact ⟨Equiv.ofBijective Θ ⟨hinj, hsur⟩, hwd⟩
 
@@ -505,39 +507,39 @@ theorem nonempty_ringEquiv_totalQuotientSheaf_top
     (hsep : ∀ (P : X.Opens) (hP : Dense (P : Set X)) (f f' : Γ(X, P)),
       φ P hP f = φ P hP f' → ∃ (Q : X.Opens) (_ : Dense (Q : Set X)) (hQP : Q ≤ P),
         (X.presheaf.map (homOfLE hQP).op).hom f = (X.presheaf.map (homOfLE hQP).op).hom f') :
-    Nonempty (R ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤)) := by
+    Nonempty (R ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) := by
   have htopdense : Dense (((⊤ : X.Opens)) : Set X) := by simp
   obtain ⟨e, he⟩ := exists_equiv_totalQuotientSheaf_top hass hfinite R
     (fun P hP f => φ P hP f) hres hsurj hsep
   have happ_add : ∀ (Q : X.Opens) (x y : Γ(X, Q)),
-      (X.toTotalQuotientSheaf.hom.app (op Q)).hom (x + y) =
-        (X.toTotalQuotientSheaf.hom.app (op Q)).hom x +
-          (X.toTotalQuotientSheaf.hom.app (op Q)).hom y := fun Q x y => map_add _ x y
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom (x + y) =
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom x +
+          ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom y := fun Q x y => map_add _ x y
   have happ_mul : ∀ (Q : X.Opens) (x y : Γ(X, Q)),
-      (X.toTotalQuotientSheaf.hom.app (op Q)).hom (x * y) =
-        (X.toTotalQuotientSheaf.hom.app (op Q)).hom x *
-          (X.toTotalQuotientSheaf.hom.app (op Q)).hom y := fun Q x y => map_mul _ x y
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom (x * y) =
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom x *
+          ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom y := fun Q x y => map_mul _ x y
   have happ_one : ∀ Q : X.Opens,
-      (X.toTotalQuotientSheaf.hom.app (op Q)).hom 1 = 1 := fun Q => map_one _
-  have hres_add : ∀ (t t' : X.totalQuotientSheaf.presheaf.obj (op ⊤)) (Q : X.Opens),
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op Q)).hom 1 = 1 := fun Q => map_one _
+  have hres_add : ∀ (t t' : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) (Q : X.Opens),
       resTotalQuotientSheaf (t + t') Q =
         resTotalQuotientSheaf t Q + resTotalQuotientSheaf t' Q := fun t t' Q => map_add _ t t'
-  have hres_mul : ∀ (t t' : X.totalQuotientSheaf.presheaf.obj (op ⊤)) (Q : X.Opens),
+  have hres_mul : ∀ (t t' : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) (Q : X.Opens),
       resTotalQuotientSheaf (t * t') Q =
         resTotalQuotientSheaf t Q * resTotalQuotientSheaf t' Q := fun t t' Q => map_mul _ t t'
   have hone : e 1 = 1 := by
     rw [he 1 ⊤ htopdense 1 ((happ_one ⊤).trans (resTotalQuotientSheaf_top (1 : _)).symm)]
     exact map_one _
-  have hbin : ∀ (t t' : X.totalQuotientSheaf.presheaf.obj (op ⊤))
+  have hbin : ∀ (t t' : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤))
       (P : X.Opens) (hP : Dense (P : Set X)) (f f' : Γ(X, P)),
-      (X.toTotalQuotientSheaf.hom.app (op P)).hom f = resTotalQuotientSheaf t P →
-      (X.toTotalQuotientSheaf.hom.app (op P)).hom f' = resTotalQuotientSheaf t' P →
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom f = resTotalQuotientSheaf t P →
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom f' = resTotalQuotientSheaf t' P →
       e t = φ P hP f ∧ e t' = φ P hP f' :=
     fun t t' P hP f f' h h' => ⟨he t P hP f h, he t' P hP f' h'⟩
-  have hdata : ∀ t t' : X.totalQuotientSheaf.presheaf.obj (op ⊤),
+  have hdata : ∀ t t' : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤),
       ∃ (P : X.Opens) (hP : Dense (P : Set X)) (f f' : Γ(X, P)),
-        (X.toTotalQuotientSheaf.hom.app (op P)).hom f = resTotalQuotientSheaf t P ∧
-        (X.toTotalQuotientSheaf.hom.app (op P)).hom f' = resTotalQuotientSheaf t' P := by
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom f = resTotalQuotientSheaf t P ∧
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op P)).hom f' = resTotalQuotientSheaf t' P := by
     intro t t'
     obtain ⟨U, hU, s, hs⟩ := exists_dense_section_toTotalQuotientSheaf_app_eq hass hfinite t
     obtain ⟨U', hU', s', hs'⟩ := exists_dense_section_toTotalQuotientSheaf_app_eq hass hfinite t'
@@ -568,7 +570,7 @@ theorem nonempty_ringEquiv_totalQuotientSheaf_top
     exact h0.symm
   exact ⟨(RingEquiv.ofBijective
     ({ toFun := e, map_one' := hone, map_mul' := hmul, map_zero' := hzero,
-        map_add' := hadd } : X.totalQuotientSheaf.presheaf.obj (op ⊤) →+* R)
+        map_add' := hadd } : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤) →+* R)
     e.bijective).symm⟩
 
 /-! ### Part (6) for the rational functions -/
@@ -579,65 +581,65 @@ irreducible components and whose quasi-compact opens have finitely many irreduci
 The commutative ring structure on the rational functions is carried as a hypothesis, characterized
 exactly as in [Stacks, Tag 01RU]: every section on a dense open set is a ring homomorphism to
 it. -/
-theorem nonempty_rationalFunctions_ringEquiv_totalQuotientSheaf_top (X : Scheme.{u})
+theorem nonempty_rationalFunctions_ringEquiv_totalQuotientSheaf_top (X : AlgebraicGeometry.Scheme.{u})
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    [CommRing X.rationalFunctions]
+    [CommRing (AlgebraicGeometry.Scheme.rationalFunctions X)]
     (hofSection : ∀ (U : X.Opens) (hU : Dense (U : Set X)),
-      ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-        ∀ s, ψ s = X.rationalFunctionOfSection U hU s) :
-    Nonempty (X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤)) := by
+      ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+        ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) :
+    Nonempty ((AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) := by
   classical
   choose ψ hψ using hofSection
-  refine nonempty_ringEquiv_totalQuotientSheaf_top hass hfinite X.rationalFunctions ψ
+  refine nonempty_ringEquiv_totalQuotientSheaf_top hass hfinite (AlgebraicGeometry.Scheme.rationalFunctions X) ψ
     ?_ ?_ ?_
   · intro P Q hP hQ hQP f
-    rw [hψ, hψ, X.rationalFunctionOfSection_res hP hQ hQP]
+    rw [hψ, hψ, (AlgebraicGeometry.Scheme.rationalFunctionOfSection_res X hP hQ hQP)]
   · intro r
-    obtain ⟨U, hU, s, hs⟩ := X.exists_rationalFunctionOfSection_eq r
+    obtain ⟨U, hU, s, hs⟩ := (AlgebraicGeometry.Scheme.exists_rationalFunctionOfSection_eq X r)
     exact ⟨U, hU, s, (hψ U hU s).trans hs⟩
   · intro P hP f f' hff
     rw [hψ, hψ] at hff
-    exact X.exists_dense_res_eq_of_rationalFunctionOfSection_eq hP f f' hff
+    exact (AlgebraicGeometry.Scheme.exists_dense_res_eq_of_rationalFunctionOfSection_eq X hP f f' hff)
 
 /-- **Part (6) of [Stacks, Tag 0EMF]**, with the commutative ring structure on the rational
 functions constructed rather than assumed: it is transported from the global sections of the sheaf
 of total quotient rings along the bijection, and every section on a dense open set is a ring
 homomorphism to it, which is the characterization of [Stacks, Tag 01RU]. -/
 @[stacks 0EMF "part (6)", ega "I 7.1.3" "special case"]
-theorem exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top (X : Scheme.{u})
+theorem exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top (X : AlgebraicGeometry.Scheme.{u})
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
-    ∃ _ : CommRing X.rationalFunctions,
+    ∃ _ : CommRing (AlgebraicGeometry.Scheme.rationalFunctions X),
       (∀ (U : X.Opens) (hU : Dense (U : Set X)),
-          ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-            ∀ s, ψ s = X.rationalFunctionOfSection U hU s) ∧
-        Nonempty (X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤)) := by
+          ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+            ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) ∧
+        Nonempty ((AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) := by
   classical
-  obtain ⟨e, he⟩ := exists_equiv_totalQuotientSheaf_top hass hfinite X.rationalFunctions
-    (fun P hP f => X.rationalFunctionOfSection P hP f)
-    (fun P Q hP hQ hQP f => X.rationalFunctionOfSection_res hP hQ hQP f)
-    (fun r => X.exists_rationalFunctionOfSection_eq r)
-    (fun P hP f f' h => X.exists_dense_res_eq_of_rationalFunctionOfSection_eq hP f f' h)
-  let _ : CommRing X.rationalFunctions := Equiv.commRing e.symm
-  let hring : X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤) :=
+  obtain ⟨e, he⟩ := exists_equiv_totalQuotientSheaf_top hass hfinite (AlgebraicGeometry.Scheme.rationalFunctions X)
+    (fun P hP f => (AlgebraicGeometry.Scheme.rationalFunctionOfSection X P hP f))
+    (fun P Q hP hQ hQP f => (AlgebraicGeometry.Scheme.rationalFunctionOfSection_res X hP hQ hQP f))
+    (fun r => (AlgebraicGeometry.Scheme.exists_rationalFunctionOfSection_eq X r))
+    (fun P hP f f' h => (AlgebraicGeometry.Scheme.exists_dense_res_eq_of_rationalFunctionOfSection_eq X hP f f' h))
+  let _ : CommRing (AlgebraicGeometry.Scheme.rationalFunctions X) := Equiv.commRing e.symm
+  let hring : (AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤) :=
     e.symm.ringEquiv
   refine ⟨inferInstance, fun U hU => ?_, ⟨hring⟩⟩
   have hbij := bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem hass hfinite
     (mem_of_dense_of_mem_genericPoints hfinite hU)
-  let ρ : X.totalQuotientSheaf.presheaf.obj (op ⊤) ≃+*
-      X.totalQuotientSheaf.presheaf.obj (op U) :=
+  let ρ : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤) ≃+*
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op U) :=
     RingEquiv.ofBijective
-      (X.totalQuotientSheaf.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom hbij
+      ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom hbij
   refine ⟨(hring.symm.toRingHom.comp ρ.symm.toRingHom).comp
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom, fun s => ?_⟩
-  have hrs : resTotalQuotientSheaf (ρ.symm ((X.toTotalQuotientSheaf.hom.app (op U)).hom s)) U =
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom s :=
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom, fun s => ?_⟩
+  have hrs : resTotalQuotientSheaf (ρ.symm (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s)) U =
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s :=
     ρ.apply_symm_apply _
-  change hring.symm (ρ.symm ((X.toTotalQuotientSheaf.hom.app (op U)).hom s)) = _
+  change hring.symm (ρ.symm (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s)) = _
   rw [RingEquiv.symm_apply_eq]
-  change ρ.symm ((X.toTotalQuotientSheaf.hom.app (op U)).hom s) =
-    e.symm (X.rationalFunctionOfSection U hU s)
+  change ρ.symm (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s) =
+    e.symm ((AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s))
   exact (Equiv.eq_symm_apply e).mpr (he _ U hU s hrs.symm)
 
 /-- **Part (6) of [Stacks, Tag 02OW].** On a reduced scheme whose quasi-compact opens have
@@ -645,13 +647,13 @@ finitely many irreducible components, the ring of rational functions is the ring
 meromorphic functions. -/
 @[stacks 02OW "part (6)", ega "IV 20.2.13" "(ii) global sections", ega "I 7.1.3" "special case"]
 theorem exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top_of_isReduced
-    (X : Scheme.{u}) [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    ∃ _ : CommRing X.rationalFunctions,
+    ∃ _ : CommRing (AlgebraicGeometry.Scheme.rationalFunctions X),
       (∀ (U : X.Opens) (hU : Dense (U : Set X)),
-          ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-            ∀ s, ψ s = X.rationalFunctionOfSection U hU s) ∧
-        Nonempty (X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤)) :=
+          ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+            ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) ∧
+        Nonempty ((AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) :=
   exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top X
     (weaklyAssociatedPointsOfScheme_eq_genericPoints X).subset hfinite
 
@@ -661,12 +663,12 @@ One clause of [Stacks, Tag 0EMH]; the complete statement is
 `AlgebraicGeometry.genericPointDecomposition_of_hasNoEmbeddedPoints`. -/
 @[ega "I 7.1.3" "special case"]
 theorem exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top_of_hasNoEmbeddedPoints
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
-    ∃ _ : CommRing X.rationalFunctions,
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
+    ∃ _ : CommRing (AlgebraicGeometry.Scheme.rationalFunctions X),
       (∀ (U : X.Opens) (hU : Dense (U : Set X)),
-          ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-            ∀ s, ψ s = X.rationalFunctionOfSection U hU s) ∧
-        Nonempty (X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤)) :=
+          ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+            ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) ∧
+        Nonempty ((AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) :=
   exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top X
     (schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X hX).le
     (finite_irreducibleComponents_of_isCompact X)
@@ -674,27 +676,28 @@ theorem exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top_of_ha
 /-- **Part (6) of [Stacks, Tag 02OW]**, for a ring structure on the rational functions supplied by
 the caller. -/
 theorem nonempty_rationalFunctions_ringEquiv_totalQuotientSheaf_top_of_isReduced
-    (X : Scheme.{u}) [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    [CommRing X.rationalFunctions]
+    [CommRing (AlgebraicGeometry.Scheme.rationalFunctions X)]
     (hofSection : ∀ (U : X.Opens) (hU : Dense (U : Set X)),
-      ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-        ∀ s, ψ s = X.rationalFunctionOfSection U hU s) :
-    Nonempty (X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤)) :=
+      ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+        ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) :
+    Nonempty ((AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) :=
   nonempty_rationalFunctions_ringEquiv_totalQuotientSheaf_top X
     (weaklyAssociatedPointsOfScheme_eq_genericPoints X).subset hfinite hofSection
 
 /-- **[Stacks, Tag 0EMH]**, for a ring structure on the rational functions supplied by the
 caller. -/
 theorem nonempty_rationalFunctions_ringEquiv_totalQuotientSheaf_top_of_hasNoEmbeddedPoints
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
-    [CommRing X.rationalFunctions]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
+    [CommRing (AlgebraicGeometry.Scheme.rationalFunctions X)]
     (hofSection : ∀ (U : X.Opens) (hU : Dense (U : Set X)),
-      ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-        ∀ s, ψ s = X.rationalFunctionOfSection U hU s) :
-    Nonempty (X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤)) :=
+      ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+        ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) :
+    Nonempty ((AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤)) :=
   nonempty_rationalFunctions_ringEquiv_totalQuotientSheaf_top X
     (schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X hX).le
     (finite_irreducibleComponents_of_isCompact X) hofSection
 
 end AlgebraicGeometry
+end Stacks

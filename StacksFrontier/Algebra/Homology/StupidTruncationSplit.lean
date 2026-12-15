@@ -25,9 +25,10 @@ map. A short exact sequence with a section of its quotient map splits
 an isomorphism because `K` is concentrated in degrees `≥ 0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
+open CategoryTheory CategoryTheory.Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.StupidTruncation
 
@@ -59,3 +60,4 @@ theorem nonempty_iso_single_biprod_stupidTrunc [K.IsStrictlyGE 0] (hd : K.d 0 1 
 end StacksDraft.StupidTruncation
 
 end
+end Stacks

@@ -47,15 +47,17 @@ site, hence an algebraic space.
 * [Stacks Project, Tag 0D4F](https://stacks.math.columbia.edu/tag/0D4F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- The diagonal `𝒫olarized ⟶ 𝒫olarized × 𝒫olarized` of the stack of polarized proper flat
 families of finite presentation, over the big fppf site of a terminal base scheme, is representable
@@ -75,3 +77,4 @@ theorem hasRepresentableDiagonal_polarizedStackUnconditional :
 end AlgebraicGeometry
 
 end
+end Stacks

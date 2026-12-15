@@ -68,7 +68,7 @@ include hgen
 Noetherian, so this is [Stacks, Tag 02O6] over the base ring. -/
 @[ega "III 2.2.2"]
 theorem moduleFinite_cohomology_of_isCoherent
-    (F : (AlgebraicGeometry.Proj 𝒜).Modules) (hF : _root_.SheafOfModules.IsCoherent F) (q : ℕ) :
+    (F : (AlgebraicGeometry.Proj 𝒜).Modules) (hF : Root.SheafOfModules.IsCoherent F) (q : ℕ) :
     Module.Finite (𝒜 0)
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of (𝒜 0))).inv ≫
           (AlgebraicGeometry.Proj.toSpecZero 𝒜).appTop).hom).obj

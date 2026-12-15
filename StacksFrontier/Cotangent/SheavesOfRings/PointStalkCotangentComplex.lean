@@ -47,13 +47,15 @@ by the germ maps `A(U) → A_Φ`, `B(U) → B_Φ`.
 * [Stacks Project, Tag 08S9](https://stacks.math.columbia.edu/tag/08S9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [LocallySmall.{max u v w} C] (Φ : J.Point.{max u v w})
@@ -99,7 +101,7 @@ def pointStalkCotangentCocone (n : ℤ) :
 neighbourhoods. -/
 theorem nonempty_isColimitPointStalkCotangentCocone (n : ℤ) :
     Nonempty (IsColimit (pointStalkCotangentCocone J Φ f n)) := by
-  obtain ⟨α, _, _, _, F, _⟩ := Φ.exists_directed_final
+  obtain ⟨α, _, _, _, F, _⟩ := (GrothendieckTopology.Point.exists_directed_final Φ)
   exact ⟨(Functor.Final.isColimitWhiskerEquiv F _)
     (AddCommGrpCat.isColimit_of_isDirectedColimitOfTypes _ _
       (isDirectedColimitOfTypes_pointStalkCotangent J Φ f F n))⟩
@@ -506,3 +508,4 @@ end Naturality
 end CategoryTheory.Sheaf
 
 end
+end Stacks

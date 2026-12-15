@@ -34,9 +34,10 @@ preserves quasi-isomorphisms, so it descends to an endofunctor `- ⊗_A Q` of `D
   right derived functor of an additive `A`-linear functor, on bounded below objects.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u w₀
 
@@ -125,13 +126,13 @@ lemma injective_tot_X (a b : ℤ) [Q.IsStrictlyLE b] [Q.IsStrictlyGE a] (K : Coc
     have hij' : i.val.2 = j.val.2 := hij
     exact Subtype.ext (Prod.ext (by omega) hij')
   have : Finite S := hS.to_subtype
-  exact injective_coproduct_of_isZero
+  exact Limits.injective_coproduct_of_isZero
     (((((matrixAction A).mapBifunctorHomologicalComplex (ComplexShape.up ℤ)
       (ComplexShape.up ℤ)).obj K).obj Q).toGradedObject.mapObjFun
         (ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)) n) S
     (fun i hi => isZero_matrixAction_X_X A K Q a b _ _
       (by simp only [S, Set.mem_ofPred_eq, not_and_or, not_le] at hi; omega))
-    fun i _ => injective_biproduct _
+    fun i _ => Limits.injective_biproduct _
 
 section Derived
 
@@ -257,3 +258,4 @@ end Derived
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

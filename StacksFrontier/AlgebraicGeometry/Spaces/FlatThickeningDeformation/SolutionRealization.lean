@@ -34,17 +34,19 @@ the first step of the surjectivity half of the proof of [Stacks Project, Tag 0D1
 * [Stacks Project, Tag 0D17](https://stacks.math.columbia.edu/tag/0D17)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-open _root_.Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
   {f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)}
@@ -61,7 +63,7 @@ def pulledBackConormalIso (f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : Alge
 ideal sheaf is quasi-coherent, and so are its pullbacks). -/
 theorem isQuasicoherentOnSite_pulledBackConormal
     (f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) :
-    (pulledBackConormal f).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (pulledBackConormal f)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f _
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
       (isQuasicoherentOnSite_definingIdealSheaf B S hS Y' Z))
@@ -179,3 +181,4 @@ end Realized
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

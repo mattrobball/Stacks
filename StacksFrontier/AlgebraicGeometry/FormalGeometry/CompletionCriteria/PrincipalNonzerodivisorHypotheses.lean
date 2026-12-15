@@ -89,7 +89,7 @@ abbrev complementCohomologyBaseQuotient (f : S.A) (p : ℕ) : ModuleCat.{u} S.A 
     (baseQuotient S f) p
 
 /-- The open complement `U = X \ V(𝔞)` of the situation is `zeroLocusCompl 𝔞`. -/
-theorem U_eq_zeroLocusCompl : S.U = zeroLocusCompl S.a := rfl
+theorem U_eq_zeroLocusCompl : S.U = AlgebraicGeometry.zeroLocusCompl S.a := rfl
 
 /-- `H^p(U, 𝒪_U/f𝒪_U)` is a finite `A`-module exactly when the local cohomology
 `H^(p+1)_𝔞(A/fA)` is. -/
@@ -122,9 +122,9 @@ theorem free_stalk_quotient_of_isFiniteLocallyFreeAdic
     (hfree : IsFiniteLocallyFreeAdic (idealOnOpen S) F) (n : ℕ)
     {y : S.U.toScheme} (hy : y ∈ (idealOnOpen S).support) :
     Module.Free
-      (S.U.toScheme.presheaf.stalk y ⧸ IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
+      (S.U.toScheme.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
       ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1))) ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1))))))) := by
   obtain ⟨N, hN, ⟨e⟩⟩ := hfree n

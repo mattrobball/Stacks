@@ -70,15 +70,17 @@ These are tags of Chapter 74, Descent on Spaces.
 * [Stacks Project, Tag 06FA](https://stacks.math.columbia.edu/tag/06FA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Smoothness of identities and isomorphisms -/
 
@@ -89,7 +91,7 @@ theorem isSmooth_id {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) : IsSmooth B S hS (𝟙 X) := by
   obtain ⟨U, a, haSurj, haEtale⟩ := hX.exists_atlas
   refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Smooth.isEtaleLocalOnSourceAndTarget hX hX (𝟙 X)).mpr ?_
   refine ⟨U, U, a, a, 𝟙 U, haEtale, haEtale, haSurj, by simp, ?_⟩
   simp only [CategoryTheory.Functor.map_id]
@@ -491,3 +493,4 @@ theorem smoothLocalOnSourceAndTarget_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

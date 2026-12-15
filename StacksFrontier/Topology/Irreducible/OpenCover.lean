@@ -26,6 +26,7 @@ one alone — it is exactly what the proof uses, applying preirreducibility of `
 opens `u` and `Vᵢ ∩ Vⱼ` and then preirreducibility of `S ∩ Vⱼ` to the opens `u ∩ Vᵢ` and `v`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {T : Type*} [TopologicalSpace T] {S : Set T} {ι : Sort*}
@@ -61,3 +62,4 @@ theorem isIrreducible_of_isOpen_cover (hne : S.Nonempty) (V : ι → Set T)
   ⟨hne, isPreirreducible_of_isOpen_cover V hV hcover (fun i hi => (hirr i hi).2) hmeet⟩
 
 end
+end Stacks

@@ -36,7 +36,7 @@ attribute [local instance] moduleCat_hasLimitsOfSize
   preservesBinaryBiproducts_of_preservesBinaryProducts
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {X Y : Scheme.{u}} (N : ℕ) (D : EtaleModules.{u, 0} (ZMod ℓ) X)
-  (t : Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ)
+  (t : Abelian.Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ)
   (Φ : EtaleModules.{u, 0} (ZMod ℓ) Y ⥤ EtaleModules.{u, 0} (ZMod ℓ) X) [Φ.Additive]
   [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ] (F : EtaleModules.{u, 0} (ZMod ℓ) Y)
 
@@ -47,13 +47,13 @@ at `Φ(j_{V!} F|_V)` for every finite intersection `V` of members of a finite no
 opens, it holds at `Φ(j_{V!} F|_V)` for their union. -/
 theorem isDualityPerfect_extensionByZero_sup' {ι : Type*} {s : Finset ι} (hs : s.Nonempty)
     (U : ι → Y.Opens)
-    (hvan : ∀ V : Y.Opens, Subsingleton (Ext (unitSheaf (X := X) ℓ)
+    (hvan : ∀ V : Y.Opens, Subsingleton (Abelian.Ext (unitSheaf (X := X) ℓ)
       (Φ.obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj F)) (N + 1)))
-    (hU : ∀ K ⊆ s, ∀ hK : K.Nonempty, Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
+    (hU : ∀ K ⊆ s, ∀ hK : K.Nonempty, CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
       (Φ.obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) (K.inf' hK U).ι).obj F))) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
       (Φ.obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) (s.sup' hs U).ι).obj F)) :=
-  Ext.isDualityPerfect_sup'_of_shortExact
+  CategoryTheory.Abelian.Ext.isDualityPerfect_sup'_of_shortExact
     (fun V : Y.Opens => Φ.obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj F))
     (fun A B => ⟨_, (shortExact_etaleModuleOpensShortComplex (ZMod ℓ) A B F).map_of_exact Φ,
       ⟨Iso.refl _⟩, ⟨Φ.mapBiprod _ _⟩, ⟨Iso.refl _⟩⟩) hvan

@@ -171,7 +171,7 @@ The fibre of `i` over `y` is a single point, so the stalk of the direct image at
 of `𝒪_W` at the generic point, which is the function field of `W` and hence a field; the stalk
 map of `i` is then a surjective local homomorphism onto a field. -/
 theorem nonempty_stalkLinearEquiv_residueField_pushforward_unit {W U : Scheme.{u}} (i : W ⟶ U)
-    [IsClosedImmersion i] [IsIntegral W] (y : U) (hy : i (genericPoint W) = y) :
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W] (y : U) (hy : i (genericPoint W) = y) :
     Nonempty (TopCat.Presheaf.stalk (C := Ab.{u})
         ((Scheme.Modules.pushforward i).obj (structureSheafModule W)).val.presheaf y
       ≃ₗ[U.presheaf.stalk y]
@@ -206,7 +206,7 @@ theorem nonempty_stalkLinearEquiv_residueField_pointClosureStructureSheaf {U : S
         (pointClosureStructureSheaf x).val.presheaf x
       ≃ₗ[U.presheaf.stalk x]
         (U.presheaf.stalk x ⧸ IsLocalRing.maximalIdeal (U.presheaf.stalk x))) :=
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   nonempty_stalkLinearEquiv_residueField_pushforward_unit _ x
@@ -216,7 +216,7 @@ theorem nonempty_stalkLinearEquiv_residueField_pointClosureStructureSheaf {U : S
 [Stacks, Tag 01Y6] for the closed immersion `i_x` this is coherence of `𝒪_{W_x}`, which holds
 because `W_x` is locally Noetherian. -/
 theorem isCoherent_pointClosureStructureSheaf {U : Scheme.{u}} [IsLocallyNoetherian U] (x : U) :
-    (pointClosureStructureSheaf x).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (pointClosureStructureSheaf x)) := by
   have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
     Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
@@ -262,7 +262,7 @@ This is the source's "by Cohomology of Schemes, Lemma 01Y4 there is an open `x �
 `exists_injective_stalkLinearMap_of_isSimpleModule`. Tag 01Y4 applies because a coherent module
 is of finite presentation. -/
 theorem exists_hom_over_germ_eq_of_isSimpleModule {U : Scheme.{u}} (G F : U.Modules)
-    [G.IsCoherent] (x : U) (hG : IsSimpleModule (U.presheaf.stalk x) (G.presheaf.stalk x))
+    [(Root.SheafOfModules.IsCoherent G)] (x : U) (hG : IsSimpleModule (U.presheaf.stalk x) (G.presheaf.stalk x))
     (hx : Stacks.Divisors.IsAssociatedPoint F x) :
     ∃ (V : U.Opens) (_ : x ∈ V) (θ : G.over V ⟶ F.over V)
       (ψ : TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x
@@ -332,7 +332,7 @@ invertible on the stalk because `f` does not vanish at `x`, with the injective s
 is injective on the stalk at `x`; at every other point the hypothesis `Ass(G) ⊆ {x}` applies, so
 [Stacks, Tag 0AVL] makes it a monomorphism. -/
 theorem exists_mono_of_isSimpleModule {U : Scheme.{u}} [AlgebraicGeometry.IsNoetherian U]
-    [U.IsQuasiAffine] (G F : U.Modules) [G.IsCoherent] [F.IsQuasicoherent] (x : U)
+    [U.IsQuasiAffine] (G F : U.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent] (x : U)
     (hG : IsSimpleModule (U.presheaf.stalk x) (G.presheaf.stalk x))
     (hGass : Stacks.Divisors.associatedPoints G ⊆ {x})
     (hx : Stacks.Divisors.IsAssociatedPoint F x) :
@@ -382,8 +382,8 @@ theorem isCoherent_pushforward_pointClosure_of_isAssociatedPoint {U X : Scheme.{
     [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian U]
     [U.IsQuasiAffine] (x : U) (F : U.Modules) [F.IsQuasicoherent]
     (hx : Stacks.Divisors.IsAssociatedPoint F x)
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)).IsCoherent := by
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x))) := by
   obtain ⟨φ, _⟩ := exists_mono_of_isAssociatedPoint F x hx
   exact isCoherent_pushforward_pointClosure_of_mono j x φ hF
 

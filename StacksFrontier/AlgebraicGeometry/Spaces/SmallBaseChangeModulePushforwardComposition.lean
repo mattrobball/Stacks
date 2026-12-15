@@ -28,17 +28,19 @@ compares the direct image along the composite with the composite of the two dire
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe m u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The direct image of modules along base change of étale scheme charts is compatible with
@@ -60,7 +62,7 @@ noncomputable def smallBaseChangeModulePushforwardCompIsoOfRepresentable (f : X 
       (smallBaseChangeSharp B S hS f hf) ≪≫
     SheafOfModules.pushforwardCongr₂.{m} _ (smallBaseChange_comp B S hS f g hf hg hfg).symm (by
       have h := smallBaseChangeSharp_comp B S hS f g hf hg hfg
-      rw [Functor.sheafPushforwardContinuousComp'_hom_eq] at h
+      rw [CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_eq] at h
       exact (Category.assoc _ _ _).trans h.symm)
 
 /-- The comparison `AlgebraicGeometry.Space.smallBaseChangeModulePushforwardCompIsoOfRepresentable`
@@ -81,3 +83,4 @@ theorem smallBaseChangeModulePushforwardCompIso_hom_app_val_app (f : X ⟶ Y) (g
 end AlgebraicGeometry.Space
 
 end
+end Stacks

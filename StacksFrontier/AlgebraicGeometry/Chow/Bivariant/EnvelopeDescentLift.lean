@@ -157,7 +157,7 @@ variable {X Y Y' T T₀ : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (t : T ⟶ Y)
 /-- For a test scheme `t : T ⟶ Y` and a morphism `e : T₀ ⟶ T` whose composite with `t` factors
 as `m ≫ g` through `g : Y' ⟶ Y`, the morphism `X' ×_{Y'} T₀ ⟶ X ×_Y T` induced by `e`, where
 `X' = X ×_Y Y'`. -/
-def envelopeDescentMap : pullback (pullback.snd f g) m ⟶ pullback f t :=
+def envelopeDescentMap : Limits.pullback (pullback.snd f g) m ⟶ Limits.pullback f t :=
   pullback.lift (pullback.fst (pullback.snd f g) m ≫ pullback.fst f g)
     (pullback.snd (pullback.snd f g) m ≫ e) (by
       rw [Category.assoc, pullback.condition (f := f) (g := g), ← Category.assoc,
@@ -207,7 +207,7 @@ theorem baseChangeMapOfEq_comp_envelopeDescentMap {T₁ : Scheme.{u}} (φ : T₁
 /-- Postcomposing the comparison morphism with a base change `T₂ ×_Y X ⟶ T ×_Y X` of a morphism
 `r : T₂ ⟶ T` of test schemes gives the comparison morphism of `e ≫ r`. -/
 theorem envelopeDescentMap_comp_baseChange {T₂ : Scheme.{u}} (t₂ : T₂ ⟶ Y) (r : T ⟶ T₂)
-    (r' : pullback f t ⟶ pullback f t₂) (hr₁ : r' ≫ pullback.fst f t₂ = pullback.fst f t)
+    (r' : Limits.pullback f t ⟶ Limits.pullback f t₂) (hr₁ : r' ≫ pullback.fst f t₂ = pullback.fst f t)
     (hr₂ : r' ≫ pullback.snd f t₂ = pullback.snd f t ≫ r) (hm' : m ≫ g = (e ≫ r) ≫ t₂) :
     envelopeDescentMap f g t e m hm ≫ r' = envelopeDescentMap f g t₂ (e ≫ r) m hm' := by
   refine pullback.hom_ext ?_ ?_
@@ -225,15 +225,15 @@ variable {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
 /-- The morphism `f'' : X' ×_X X' ⟶ Y' ×_Y Y'` induced by `f' : X' ⟶ Y'`, where
 `X' = X ×_Y Y'`. -/
 abbrev envelopeFibreSquareMap :
-    pullback (pullback.fst f g) (pullback.fst f g) ⟶ pullback g g :=
+    Limits.pullback (pullback.fst f g) (pullback.fst f g) ⟶ Limits.pullback g g :=
   pullback.map (pullback.fst f g) (pullback.fst f g) g g (pullback.snd f g) (pullback.snd f g) f
     pullback.condition pullback.condition
 
 /-- The comparison `X' ×_{Y'} (Y' ×_Y Y') ⟶ X' ×_X X'` along the first projection
 `a : X' ×_X X' ⟶ X'`. -/
 def envelopeFibreSquareFstHom :
-    pullback (pullback.snd f g) (pullback.fst g g) ⟶
-      pullback (pullback.fst f g) (pullback.fst f g) :=
+    Limits.pullback (pullback.snd f g) (pullback.fst g g) ⟶
+      Limits.pullback (pullback.fst f g) (pullback.fst f g) :=
   pullback.lift (pullback.fst (pullback.snd f g) (pullback.fst g g))
     (pullback.lift (pullback.fst (pullback.snd f g) (pullback.fst g g) ≫ pullback.fst f g)
       (pullback.snd (pullback.snd f g) (pullback.fst g g) ≫ pullback.snd g g) (by
@@ -244,16 +244,16 @@ def envelopeFibreSquareFstHom :
 
 /-- The inverse comparison `X' ×_X X' ⟶ X' ×_{Y'} (Y' ×_Y Y')`. -/
 def envelopeFibreSquareFstInv :
-    pullback (pullback.fst f g) (pullback.fst f g) ⟶
-      pullback (pullback.snd f g) (pullback.fst g g) :=
+    Limits.pullback (pullback.fst f g) (pullback.fst f g) ⟶
+      Limits.pullback (pullback.snd f g) (pullback.fst g g) :=
   pullback.lift (pullback.fst (pullback.fst f g) (pullback.fst f g))
     (envelopeFibreSquareMap f g) (by simp)
 
 /-- The comparison `X' ×_{Y'} (Y' ×_Y Y') ⟶ X' ×_X X'` along the second projection
 `b : X' ×_X X' ⟶ X'`. -/
 def envelopeFibreSquareSndHom :
-    pullback (pullback.snd f g) (pullback.snd g g) ⟶
-      pullback (pullback.fst f g) (pullback.fst f g) :=
+    Limits.pullback (pullback.snd f g) (pullback.snd g g) ⟶
+      Limits.pullback (pullback.fst f g) (pullback.fst f g) :=
   pullback.lift
     (pullback.lift (pullback.fst (pullback.snd f g) (pullback.snd g g) ≫ pullback.fst f g)
       (pullback.snd (pullback.snd f g) (pullback.snd g g) ≫ pullback.fst g g) (by
@@ -265,16 +265,16 @@ def envelopeFibreSquareSndHom :
 
 /-- The inverse comparison `X' ×_X X' ⟶ X' ×_{Y'} (Y' ×_Y Y')` along the second projection. -/
 def envelopeFibreSquareSndInv :
-    pullback (pullback.fst f g) (pullback.fst f g) ⟶
-      pullback (pullback.snd f g) (pullback.snd g g) :=
+    Limits.pullback (pullback.fst f g) (pullback.fst f g) ⟶
+      Limits.pullback (pullback.snd f g) (pullback.snd g g) :=
   pullback.lift (pullback.snd (pullback.fst f g) (pullback.fst f g))
     (envelopeFibreSquareMap f g) (by simp)
 
 /-- The identification `X' ×_{Y'} (Y' ×_Y Y') ≅ X' ×_X X'`, the fibre product on the left taken
 along the first projection `p : Y' ×_Y Y' ⟶ Y'`. -/
 def envelopeFibreSquareFstIso :
-    pullback (pullback.snd f g) (pullback.fst g g) ≅
-      pullback (pullback.fst f g) (pullback.fst f g) where
+    Limits.pullback (pullback.snd f g) (pullback.fst g g) ≅
+      Limits.pullback (pullback.fst f g) (pullback.fst f g) where
   hom := envelopeFibreSquareFstHom f g
   inv := envelopeFibreSquareFstInv f g
   hom_inv_id := by
@@ -287,8 +287,8 @@ def envelopeFibreSquareFstIso :
 /-- The identification `X' ×_{Y'} (Y' ×_Y Y') ≅ X' ×_X X'`, the fibre product on the left taken
 along the second projection `q : Y' ×_Y Y' ⟶ Y'`. -/
 def envelopeFibreSquareSndIso :
-    pullback (pullback.snd f g) (pullback.snd g g) ≅
-      pullback (pullback.fst f g) (pullback.fst f g) where
+    Limits.pullback (pullback.snd f g) (pullback.snd g g) ≅
+      Limits.pullback (pullback.fst f g) (pullback.fst f g) where
   hom := envelopeFibreSquareSndHom f g
   inv := envelopeFibreSquareSndInv f g
   hom_inv_id := by
@@ -558,7 +558,7 @@ theorem envelopeDescentPush_eq_of_res_eq (hgys : G.IsNaturalUnderBaseChangeIso)
     (hq : m₁ ≫ (g ≫ sY) = m₂ ≫ (g ≫ sY)) (γ : chowGroup C (m₁ ≫ (g ≫ sY)) k) :
     envelopeDescentPush C G sX sY f hf g p c' t e m₁ h₁ k γ =
       envelopeDescentPush C G sX sY f hf g p c' t e m₂ h₂ k (chowGroupCongr C hq k γ) := by
-  set w : T₀ ⟶ pullback g g := pullback.lift m₁ m₂ (h₁.trans h₂.symm) with hw
+  set w : T₀ ⟶ Limits.pullback g g := pullback.lift m₁ m₂ (h₁.trans h₂.symm) with hw
   have hw₁ : w ≫ pullback.fst g g = m₁ := pullback.lift_fst _ _ _
   have hw₂ : w ≫ pullback.snd g g = m₂ := pullback.lift_snd _ _ _
   have : LocallyOfFiniteType w := by
@@ -617,14 +617,14 @@ theorem envelopeDescentPush_eq_of_res_eq (hgys : G.IsNaturalUnderBaseChangeIso)
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType f] in
 /-- Every class on a test scheme `T` lifts along the base change `Y' ×_Y T ⟶ T` of an
 envelope. -/
-theorem exists_envelopeLiftPush_eq (hgE : IsEnvelope g) {T : Scheme.{u}} (t : T ⟶ Y)
+theorem exists_envelopeLiftPush_eq (hgE : AlgebraicGeometry.IsEnvelope g) {T : Scheme.{u}} (t : T ⟶ Y)
     [LocallyOfFiniteType t] (k : ℤ) (β : chowGroup C (t ≫ sY) k) :
     ∃ β' : chowGroup C (pullback.fst g t ≫ (g ≫ sY)) k,
       envelopeLiftPush C sY g t (pullback.snd g t) (pullback.fst g t) pullback.condition k β' =
         β := by
-  have henv : IsEnvelope (pullback.snd g t) :=
+  have henv : AlgebraicGeometry.IsEnvelope (pullback.snd g t) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {A B : Scheme.{u}} (q : A ⟶ B) ↦ IsEnvelope q)
+      (P := fun {A B : Scheme.{u}} (q : A ⟶ B) ↦ AlgebraicGeometry.IsEnvelope q)
       (IsPullback.of_hasPullback g t) hgE
   obtain ⟨β', hβ'⟩ := envelope_chow_surjective C (t ≫ sY) (pullback.snd g t) henv k
     (properPushforwardFactorsThroughRationalEquivalence C _ _ _ rfl k) β
@@ -642,7 +642,7 @@ theorem exists_envelopeLiftPush_eq (hgE : IsEnvelope g) {T : Scheme.{u}} (t : T 
 theorem envelopeDescentPush_canonical_eq (hgys : G.IsNaturalUnderBaseChangeIso)
     (hres : envelopeDescentRes₁ C G sX sY f hf g p hgys c' =
       envelopeDescentRes₂ C G sX sY f hf g p hgys c')
-    (hgE : IsEnvelope g) {T : Scheme.{u}} (t : T ⟶ Y) [LocallyOfFiniteType t] (k : ℤ)
+    (hgE : AlgebraicGeometry.IsEnvelope g) {T : Scheme.{u}} (t : T ⟶ Y) [LocallyOfFiniteType t] (k : ℤ)
     (β₁ β₂ : chowGroup C (pullback.fst g t ≫ (g ≫ sY)) k)
     (h : envelopeLiftPush C sY g t (pullback.snd g t) (pullback.fst g t) pullback.condition k β₁ =
       envelopeLiftPush C sY g t (pullback.snd g t) (pullback.fst g t) pullback.condition k β₂) :
@@ -654,9 +654,9 @@ theorem envelopeDescentPush_canonical_eq (hgys : G.IsNaturalUnderBaseChangeIso)
   set ut := pullback.fst g t with hut
   have hT : ut ≫ (g ≫ sY) = gt ≫ (t ≫ sY) :=
     (envelopeDescent_comp_structureMorphism C sY g t _ _ pullback.condition).symm
-  have hcd : IsCompletelyDecomposed gt :=
+  have hcd : AlgebraicGeometry.IsCompletelyDecomposed gt :=
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {A B : Scheme.{u}} (q : A ⟶ B) ↦ IsEnvelope q)
+      (P := fun {A B : Scheme.{u}} (q : A ⟶ B) ↦ AlgebraicGeometry.IsEnvelope q)
       (IsPullback.of_hasPullback g t) hgE).isCompletelyDecomposed
   rw [← sub_eq_zero, ← map_sub]
   set δ := β₁ - β₂ with hδ
@@ -683,7 +683,7 @@ theorem envelopeDescentPush_canonical_eq (hgys : G.IsNaturalUnderBaseChangeIso)
       show P ≫ gt = Q ≫ gt from pullback.condition]
   have hδ' : δ = chowGroupCongr C hT.symm k (chowGroupCongr C hT k δ) := by
     rw [chowGroupCongr_chowGroupCongr]; rfl
-  have hpush (R : pullback gt gt ⟶ pullback g t) [IsProper R]
+  have hpush (R : Limits.pullback gt gt ⟶ Limits.pullback g t) [IsProper R]
       (hR : R ≫ (gt ≫ (t ≫ sY)) = P ≫ gt ≫ (t ≫ sY))
       (hRq : P ≫ gt ≫ (t ≫ sY) = (R ≫ ut) ≫ (g ≫ sY)) :
       chowGroupCongr C hT.symm k (chowPush C _ _ R hR k γ) =
@@ -712,7 +712,7 @@ theorem exists_canonical_envelopeDescentPush {T T₀ : Scheme.{u}} (t : T ⟶ Y)
       envelopeDescentPush C G sX sY f hf g p c' t (pullback.snd g t) (pullback.fst g t)
           pullback.condition k β' =
         envelopeDescentPush C G sX sY f hf g p c' t e m hm k γ := by
-  set φ : T₀ ⟶ pullback g t := pullback.lift m e hm with hφ
+  set φ : T₀ ⟶ Limits.pullback g t := pullback.lift m e hm with hφ
   have hφ₁ : φ ≫ pullback.fst g t = m := pullback.lift_fst _ _ _
   have hφ₂ : φ ≫ pullback.snd g t = e := pullback.lift_snd _ _ _
   have : IsProper φ := MorphismProperty.of_postcomp (W := @IsProper) (W' := @IsSeparated) φ
@@ -738,7 +738,7 @@ have the same descended image. -/
 theorem envelopeDescentPush_eq_of_envelopeLiftPush_eq (hgys : G.IsNaturalUnderBaseChangeIso)
     (hres : envelopeDescentRes₁ C G sX sY f hf g p hgys c' =
       envelopeDescentRes₂ C G sX sY f hf g p hgys c')
-    (hgE : IsEnvelope g) {T T₁ T₂ : Scheme.{u}} (t : T ⟶ Y) [LocallyOfFiniteType t]
+    (hgE : AlgebraicGeometry.IsEnvelope g) {T T₁ T₂ : Scheme.{u}} (t : T ⟶ Y) [LocallyOfFiniteType t]
     (e₁ : T₁ ⟶ T) [IsProper e₁] (m₁ : T₁ ⟶ Y') [LocallyOfFiniteType m₁] (h₁ : m₁ ≫ g = e₁ ≫ t)
     (e₂ : T₂ ⟶ T) [IsProper e₂] (m₂ : T₂ ⟶ Y') [LocallyOfFiniteType m₂] (h₂ : m₂ ≫ g = e₂ ≫ t)
     (k : ℤ) (γ₁ : chowGroup C (m₁ ≫ (g ≫ sY)) k) (γ₂ : chowGroup C (m₂ ≫ (g ≫ sY)) k)
@@ -767,7 +767,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Y' : Scheme.{u}}
   (hgys : G.IsNaturalUnderBaseChangeIso)
   (hres : envelopeDescentRes₁ C G sX sY f hf g p hgys c' =
     envelopeDescentRes₂ C G sX sY f hf g p hgys c')
-  (hgE : IsEnvelope g)
+  (hgE : AlgebraicGeometry.IsEnvelope g)
 
 /-- **The cap operation `c ∩ -` of Stacks 0GUC.** On a test scheme `t : T ⟶ Y`, a class `β` is
 lifted to `β'` on `Y' ×_Y T` along the envelope `Y' ×_Y T ⟶ T`, and `c ∩ β = h_*(c' ∩ β')`. -/
@@ -805,7 +805,7 @@ theorem envelopeDescentCap_envelopeLiftPush {T T₀ : Scheme.{u}} (t : T ⟶ Y)
 
 /-- **Stacks 0B76 (1) for the descended cap operation.** -/
 theorem envelopeDescentCap_proper_naturality {T T' : Scheme.{u}} (t : T ⟶ Y)
-    [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h] (h' : pullback f (h ≫ t) ⟶ pullback f t)
+    [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h] (h' : Limits.pullback f (h ≫ t) ⟶ Limits.pullback f t)
     (sq : IsPullback (pullback.snd f (h ≫ t)) h' h (pullback.snd f t))
     (hfst : h' ≫ pullback.fst f t = pullback.fst f (h ≫ t)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -851,7 +851,7 @@ omit [LocallyOfFiniteType f] [IsProper g] in
 /-- The square formed by the comparison morphisms over a flat morphism `h : T' ⟶ T` of test
 schemes is cartesian. -/
 theorem isPullback_envelopeDescentMap_flat {T T' : Scheme.{u}} (t : T ⟶ Y) (h : T' ⟶ T)
-    (h' : pullback f (h ≫ t) ⟶ pullback f t)
+    (h' : Limits.pullback f (h ≫ t) ⟶ Limits.pullback f t)
     (sq : IsPullback (pullback.snd f (h ≫ t)) h' h (pullback.snd f t))
     (hfst : h' ≫ pullback.fst f t = pullback.fst f (h ≫ t)) :
     IsPullback
@@ -879,7 +879,7 @@ theorem isPullback_envelopeDescentMap_flat {T T' : Scheme.{u}} (t : T ⟶ Y) (h 
 /-- **Stacks 0B76 (2) for the descended cap operation.** -/
 theorem envelopeDescentCap_flat_naturality {T T' : Scheme.{u}} (t : T ⟶ Y)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
-    (hr : AlgebraicGeometry.RelativeDimension h r) (h' : pullback f (h ≫ t) ⟶ pullback f t)
+    (hr : AlgebraicGeometry.RelativeDimension h r) (h' : Limits.pullback f (h ≫ t) ⟶ Limits.pullback f t)
     (sq : IsPullback (pullback.snd f (h ≫ t)) h' h (pullback.snd f t))
     (hfst : h' ≫ pullback.fst f t = pullback.fst f (h ≫ t)) (k : ℤ) :
     letI : LocallyOfFiniteType h' :=

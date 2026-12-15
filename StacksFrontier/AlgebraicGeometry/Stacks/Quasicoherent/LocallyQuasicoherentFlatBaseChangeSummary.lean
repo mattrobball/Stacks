@@ -111,9 +111,10 @@ At the sheaf-level reading of **Stacks 0762**: part (1) in
 * [Stacks Project, Tag 07B6](https://stacks.math.columbia.edu/tag/07B6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w t s
 
@@ -127,7 +128,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 section PartOne
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The fppf sheaf condition for the presheaf-level `LQCoh^fbc`.** A presheaf of modules over
 the structure sheaf of a category fibred in groupoids over the big fppf site which is locally
@@ -263,34 +264,34 @@ theorem isLocallyQuasicoherentWithFlatBaseChangeUnivLE_moduleSheafHigherDirectIm
     (hqc : IsQuasiCompactMorphism B S hS f)
     (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f) (i : ℕ) :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     ∀ ℱ : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
         (etaleTopology B) (etaleTopology_le_topology B)),
       IsLocallyQuasicoherent B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
         HasFlatBaseChangePropertyUnivLE B E h S hS
-            (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
             (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
             (etaleTopology B) (etaleTopology_le_topology B) ℱ.val →
           IsLocallyQuasicoherent B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
               ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-                (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
                 (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-                (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
                 (etaleTopology_le_topology B) i).obj ℱ).val ∧
             HasFlatBaseChangePropertyUnivLE B E h S hS 𝒴.val.val.p
               𝒴.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)
               ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-                (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
                 (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-                (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
                 (etaleTopology_le_topology B) i).obj ℱ).val :=
   fun ℱ hlqc hfbc =>
     hcrit (locallyQuasicoherentFlatBaseChangeRule B E h S hS) hserre
@@ -302,3 +303,4 @@ theorem isLocallyQuasicoherentWithFlatBaseChangeUnivLE_moduleSheafHigherDirectIm
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

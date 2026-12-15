@@ -191,7 +191,7 @@ lemma acyclic_shortExact_X₂ (S : ShortComplex D) (hS : S.ShortExact)
     acyclic T S.X₂ ∧ (S.map T).ShortExact := by
   let _ := HasDerivedCategory.standard D
   let _ := HasDerivedCategory.standard E
-  obtain ⟨h₂, hse⟩ := (Functor.rightAcyclic_and_shortExact_map_of_shortExact T S hS).1
+  obtain ⟨h₂, hse⟩ := (CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact T S hS).1
     ((rightAcyclic_iff_acyclic T S.X₁).2 h₁) ((rightAcyclic_iff_acyclic T S.X₃).2 h₃)
   exact ⟨(rightAcyclic_iff_acyclic T S.X₂).1 h₂, hse⟩
 

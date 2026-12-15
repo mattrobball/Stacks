@@ -63,7 +63,7 @@ this development.
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ModuleLimits
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 universe u
 

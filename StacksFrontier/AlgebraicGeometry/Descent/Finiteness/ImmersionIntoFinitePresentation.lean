@@ -46,16 +46,18 @@ over an honestly Noetherian affine scheme.  Finite presentation of a morphism is
 * [Stacks Project, Tag 01ZE](https://stacks.math.columbia.edu/tag/01ZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 /-- The integers, viewed as the affine base over which Noetherian approximation takes place. -/
-private abbrev integersBase : Scheme.{u} := Spec (CommRingCat.of (ULift.{u} ℤ))
+private abbrev integersBase : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))
 
 private instance : IsNoetherianRing (ULift.{u} ℤ) :=
   isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
@@ -64,23 +66,23 @@ private instance : IsNoetherianRing (ULift.{u} ℤ) :=
 [Stacks, Tag 07RN] applied to the empty open subscheme, which is the inverse limit of the
 constant one-object system on itself, so that the conclusion constrains nothing and the
 approximation is of `X` alone. -/
-private def finiteTypeApproximationBot (X : Scheme.{u}) [CompactSpace X]
+private def finiteTypeApproximationBot (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] :
     Scheme.FiniteTypeApproximation
-      ((Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : Scheme.{u}))
+      ((Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}))
       X (⊥ : X.Opens) (𝟙 _) := by
-  let D : PUnit.{u + 1}ᵒᵈ ⥤ Scheme.{u} :=
-    (Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : Scheme.{u})
-  let c : Cone D := Cone.mk ((⊥ : X.Opens) : Scheme.{u}) (𝟙 _)
-  have : IsEmpty ((⊥ : X.Opens) : Scheme.{u}) := ⟨fun x => x.property⟩
-  have : ∀ i : PUnit.{u + 1}ᵒᵈ, LocallyOfFiniteType (terminal.from (D.obj i)) := fun _ =>
-    inferInstanceAs (LocallyOfFiniteType (terminal.from ((⊥ : X.Opens) : Scheme.{u})))
-  have : ∀ i : PUnit.{u + 1}ᵒᵈ, QuasiCompact (terminal.from (D.obj i)) := by
+  let D : PUnit.{u + 1}ᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u} :=
+    (Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u})
+  let c : Cone D := Cone.mk ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}) (𝟙 _)
+  have : IsEmpty ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}) := ⟨fun x => x.property⟩
+  have : ∀ i : PUnit.{u + 1}ᵒᵈ, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i)) := fun _ =>
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u})))
+  have : ∀ i : PUnit.{u + 1}ᵒᵈ, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i)) := by
     intro i
     cases i
     refine ⟨fun V _ _ => ?_⟩
     have : IsEmpty (D.obj PUnit.unit) :=
-      inferInstanceAs (IsEmpty ((⊥ : X.Opens) : Scheme.{u}))
+      inferInstanceAs (IsEmpty ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}))
     exact Set.eq_empty_of_isEmpty (terminal.from (D.obj PUnit.unit) ⁻¹' V) ▸ isCompact_empty
   have hc : IsLimit c :=
     { lift := fun s => s.π.app PUnit.unit
@@ -88,52 +90,52 @@ private def finiteTypeApproximationBot (X : Scheme.{u}) [CompactSpace X]
       uniq := by
         intro s m _
         have : IsEmpty (D.obj PUnit.unit) :=
-          inferInstanceAs (IsEmpty ((⊥ : X.Opens) : Scheme.{u}))
+          inferInstanceAs (IsEmpty ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}))
         have : IsEmpty s.pt := ⟨fun x => isEmptyElim ((s.π.app PUnit.unit).base x)⟩
-        exact (isInitialOfIsEmpty : IsInitial s.pt).hom_ext m (s.π.app PUnit.unit) }
+        exact (AlgebraicGeometry.isInitialOfIsEmpty : IsInitial s.pt).hom_ext m (s.π.app PUnit.unit) }
   exact finiteTypeApproximationOfIsLimit D X (⊥ : X.Opens) (𝟙 _) hc
 
 /-- A scheme quasi-compact and locally of finite type over the integers is quasi-compact and
 quasi-separated: it is locally Noetherian, hence quasi-separated, and quasi-compactness of its
 structural morphism is compactness of its space. -/
 @[ega "IV 1.2.8" "special case"]
-private theorem compactSpace_and_quasiSeparatedSpace_of_locallyOfFiniteType {Y : Scheme.{u}}
-    (g : Y ⟶ integersBase.{u}) [LocallyOfFiniteType g] [QuasiCompact (terminal.from Y)] :
+private theorem compactSpace_and_quasiSeparatedSpace_of_locallyOfFiniteType {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ integersBase.{u}) [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact (terminal.from Y)] :
     CompactSpace Y ∧ QuasiSeparatedSpace Y :=
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  ⟨(quasiCompact_iff_compactSpace (terminal.from Y)).mp inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  ⟨(AlgebraicGeometry.quasiCompact_iff_compactSpace (terminal.from Y)).mp inferInstance, inferInstance⟩
 
 /-- The base change to `S` of a quasi-compact morphism locally of finite type to the integers is
 of finite presentation: over a Noetherian base finite type implies finite presentation, which is
 stable under base change. -/
-private theorem finitePresentation_pullback_snd {Y S : Scheme.{u}} (g : Y ⟶ integersBase.{u})
-    [LocallyOfFiniteType g] [QuasiCompact g] (h : S ⟶ integersBase.{u}) :
+private theorem finitePresentation_pullback_snd {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ integersBase.{u})
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g] (h : S ⟶ integersBase.{u}) :
     FinitePresentation (pullback.snd g h) := by
   obtain ⟨hlfp, hqc, hqs⟩ := finitePresentation_of_finiteType g
-  have : LocallyOfFinitePresentation g := hlfp
-  have : QuasiSeparated g := hqs
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := hlfp
+  have : AlgebraicGeometry.QuasiSeparated g := hqs
   exact FinitePresentation.mk inferInstance inferInstance inferInstance
 
 /-- **Being an immersion is Zariski local on the target.**  A morphism which restricts to a
 closed immersion over each member of a family of opens covering the image is an immersion. -/
-private theorem isImmersion_of_isClosedImmersion_resLE {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem isImmersion_of_isClosedImmersion_resLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {ι : Type*} (U : ι → Y.Opens) (hcover : ∀ x : X, ∃ i, f x ∈ U i)
-    (hclosed : ∀ i, IsClosedImmersion (f.resLE (U i) (f ⁻¹ᵁ U i) le_rfl)) : IsImmersion f := by
-  have : MorphismProperty.RespectsRight (@IsImmersion) (@IsOpenImmersion) :=
+    (hclosed : ∀ i, AlgebraicGeometry.IsClosedImmersion (f.resLE (U i) (f ⁻¹ᵁ U i) le_rfl)) : AlgebraicGeometry.IsImmersion f := by
+  have : MorphismProperty.RespectsRight (@AlgebraicGeometry.IsImmersion) (@AlgebraicGeometry.IsOpenImmersion) :=
     ⟨fun i hi g hg => by
-      have : IsOpenImmersion i := hi
-      have : IsImmersion g := hg
+      have : AlgebraicGeometry.IsOpenImmersion i := hi
+      have : AlgebraicGeometry.IsImmersion g := hg
       infer_instance⟩
-  have : MorphismProperty.HasOfPostcompProperty (@IsImmersion) (@IsOpenImmersion) :=
+  have : MorphismProperty.HasOfPostcompProperty (@AlgebraicGeometry.IsImmersion) (@AlgebraicGeometry.IsOpenImmersion) :=
     ⟨fun p i _ hpi => MorphismProperty.HasOfPostcompProperty.of_postcomp
-      (W := @IsImmersion) (W' := (⊤ : MorphismProperty Scheme)) p i trivial hpi⟩
-  apply IsZariskiLocalAtTarget.of_forall_source_exists_preimage (P := @IsImmersion) f
+      (W := @AlgebraicGeometry.IsImmersion) (W' := (⊤ : MorphismProperty AlgebraicGeometry.Scheme)) p i trivial hpi⟩
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_source_exists_preimage (P := @AlgebraicGeometry.IsImmersion) f
   intro x
   obtain ⟨i, hx⟩ := hcover x
   refine ⟨U i, hx, ?_⟩
-  have : IsClosedImmersion (f.resLE (U i) (f ⁻¹ᵁ U i) le_rfl) := hclosed i
-  have hcomp : IsImmersion (f.resLE (U i) (f ⁻¹ᵁ U i) le_rfl ≫ (U i).ι) := inferInstance
-  simpa only [Scheme.Hom.resLE_comp_ι] using hcomp
+  have : AlgebraicGeometry.IsClosedImmersion (f.resLE (U i) (f ⁻¹ᵁ U i) le_rfl) := hclosed i
+  have hcomp : AlgebraicGeometry.IsImmersion (f.resLE (U i) (f ⁻¹ᵁ U i) le_rfl ≫ (U i).ι) := inferInstance
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] using hcomp
 
 /-- An algebra whose structure map is of finite type admits a finite family of generators. -/
 private theorem exists_generators_of_finiteType_algebraMap {R A : Type*} [CommRing R]
@@ -160,19 +162,19 @@ private theorem surjective_of_generators_in_range {R C A : Type*} [CommRing R] [
 
 /-- A quasi-compact scheme over `S` has a finite affine open cover each of whose members maps
 into an affine open of `S`. -/
-private theorem exists_finite_affine_open_cover_subordinate {X S : Scheme.{u}} [CompactSpace X]
+private theorem exists_finite_affine_open_cover_subordinate {X S : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     (f : X ⟶ S) :
     ∃ (s : Finset X) (U : s → S.Opens) (V : s → X.Opens),
-      (∀ j, IsAffineOpen (U j) ∧ IsAffineOpen (V j) ∧ V j ≤ f ⁻¹ᵁ U j) ∧
+      (∀ j, AlgebraicGeometry.IsAffineOpen (U j) ∧ AlgebraicGeometry.IsAffineOpen (V j) ∧ V j ≤ f ⁻¹ᵁ U j) ∧
         TopologicalSpace.IsOpenCover V := by
   classical
-  have htarget (x : X) : ∃ U : S.Opens, IsAffineOpen U ∧ f x ∈ U := by
-    obtain ⟨_, ⟨U, hU : IsAffineOpen U, rfl⟩, hfx, -⟩ :=
+  have htarget (x : X) : ∃ U : S.Opens, AlgebraicGeometry.IsAffineOpen U ∧ f x ∈ U := by
+    obtain ⟨_, ⟨U, hU : AlgebraicGeometry.IsAffineOpen U, rfl⟩, hfx, -⟩ :=
       S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
     exact ⟨U, hU, hfx⟩
   choose U hU hfx using htarget
-  have hsource (x : X) : ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ V ≤ f ⁻¹ᵁ U x := by
-    obtain ⟨_, ⟨V, hV : IsAffineOpen V, rfl⟩, hx, hle⟩ :=
+  have hsource (x : X) : ∃ V : X.Opens, AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V ∧ V ≤ f ⁻¹ᵁ U x := by
+    obtain ⟨_, ⟨V, hV : AlgebraicGeometry.IsAffineOpen V, rfl⟩, hx, hle⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (hfx x) (f ⁻¹ᵁ U x).is_open'
     exact ⟨V, hV, hx, hle⟩
   choose V hV hx hle using hsource
@@ -189,39 +191,39 @@ Each section lives on the preimage of an affine open of a fixed stage, which is 
 the affine opens of the later stages, so each descends individually; the index category is
 cofiltered, so a single later stage dominates all the finitely many stages obtained. -/
 private theorem exists_common_stage_sections {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (c : Cone D) (hc : IsLimit c) (i : I) {J : Type u} [Finite J] (W : J → (D.obj i).Opens)
-    (hW : ∀ j, IsAffineOpen (W j))
+    (hW : ∀ j, AlgebraicGeometry.IsAffineOpen (W j))
     (s : ∀ j, Γ((c.π.app i ⁻¹ᵁ W j : c.pt.Opens), ⊤)) :
-    ∃ (k : Over i) (t : ∀ j, Γ((opensDiagram D i (W j)).obj k, ⊤)),
-      ∀ j, s j = ((opensCone D c i (W j)).π.app k).appTop (t j) := by
+    ∃ (k : Over i) (t : ∀ j, Γ((AlgebraicGeometry.opensDiagram D i (W j)).obj k, ⊤)),
+      ∀ j, s j = ((AlgebraicGeometry.opensCone D c i (W j)).π.app k).appTop (t j) := by
   classical
-  have hAff (j : J) (k : Over i) : IsAffine ((opensDiagram D i (W j)).obj k) :=
+  have hAff (j : J) (k : Over i) : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i (W j)).obj k) :=
     (hW j).preimage (D.map k.hom)
-  have (j : J) : ∀ k : Over i, CompactSpace ((opensDiagram D i (W j)).obj k) := fun k =>
-    have : IsAffine ((opensDiagram D i (W j)).obj k) := hAff j k
+  have (j : J) : ∀ k : Over i, CompactSpace ((AlgebraicGeometry.opensDiagram D i (W j)).obj k) := fun k =>
+    have : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i (W j)).obj k) := hAff j k
     inferInstance
-  have (j : J) : ∀ k : Over i, QuasiSeparatedSpace ((opensDiagram D i (W j)).obj k) := fun k =>
-    have : IsAffine ((opensDiagram D i (W j)).obj k) := hAff j k
+  have (j : J) : ∀ k : Over i, QuasiSeparatedSpace ((AlgebraicGeometry.opensDiagram D i (W j)).obj k) := fun k =>
+    have : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i (W j)).obj k) := hAff j k
     inferInstance
-  choose a t ht using fun j => exists_appTop_π_eq_of_isLimit (opensDiagram D i (W j))
-    (opensCone D c i (W j)) (isLimitOpensCone D c hc i (W j)) (s j)
+  choose a t ht using fun j => AlgebraicGeometry.exists_appTop_π_eq_of_isLimit (AlgebraicGeometry.opensDiagram D i (W j))
+    (AlgebraicGeometry.opensCone D c i (W j)) (AlgebraicGeometry.isLimitOpensCone D c hc i (W j)) (s j)
   have : Fintype J := Fintype.ofFinite J
   obtain ⟨k, hk⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image a)
   let m (j : J) : k ⟶ a j := (hk (Finset.mem_image.mpr ⟨j, Finset.mem_univ j, rfl⟩)).some
-  refine ⟨k, fun j => ((opensDiagram D i (W j)).map (m j)).appTop (t j), fun j => ?_⟩
-  rw [ht j, ← (opensCone D c i (W j)).w (m j)]
-  simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
+  refine ⟨k, fun j => ((AlgebraicGeometry.opensDiagram D i (W j)).map (m j)).appTop (t j), fun j => ?_⟩
+  rw [ht j, ← (AlgebraicGeometry.opensCone D c i (W j)).w (m j)]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
   rfl
 
 /-- **Stacks Project, Tag 01ZE.**  A quasi-compact, quasi-separated scheme locally of finite
 type over `S` immerses over `S` into a scheme of finite presentation over `S`. -/
 @[stacks 01ZE]
-theorem exists_finitePresentation_isImmersion {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [CompactSpace X] [QuasiSeparatedSpace X] :
-    ∃ (X' : Scheme.{u}) (f' : X' ⟶ S) (i : X ⟶ X'),
-      FinitePresentation f' ∧ IsImmersion i ∧ i ≫ f' = f := by
+theorem exists_finitePresentation_isImmersion {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [CompactSpace X] [QuasiSeparatedSpace X] :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (f' : X' ⟶ S) (i : X ⟶ X'),
+      FinitePresentation f' ∧ AlgebraicGeometry.IsImmersion i ∧ i ≫ f' = f := by
   classical
   let A := finiteTypeApproximationBot X
   let _ : Preorder A.indexType := A.indexPreorder
@@ -230,38 +232,38 @@ theorem exists_finitePresentation_isImmersion {X S : Scheme.{u}} (f : X ⟶ S)
   let D := A.ambient
   let c : Cone D := Cone.mk X A.ambientCone
   have hc : IsLimit c := A.ambientCone_isLimit
-  let e : (⊤_ Scheme.{u}) ≅ integersBase.{u} :=
-    (specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
-  have _ : ∀ {j j' : A.indexTypeᵒᵈ} (g : j ⟶ j'), IsAffineHom (D.map g) := A.transition_affine
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ integersBase.{u} :=
+    (AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
+  have _ : ∀ {j j' : A.indexTypeᵒᵈ} (g : j ⟶ j'), AlgebraicGeometry.IsAffineHom (D.map g) := A.transition_affine
   have hstage : ∀ j : A.indexTypeᵒᵈ, CompactSpace (D.obj j) ∧ QuasiSeparatedSpace (D.obj j) := by
     intro j
-    have : LocallyOfFiniteType (terminal.from (D.obj j)) := A.locallyOfFiniteType j
-    have : QuasiCompact (terminal.from (D.obj j)) := A.quasiCompact j
+    have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj j)) := A.locallyOfFiniteType j
+    have : AlgebraicGeometry.QuasiCompact (terminal.from (D.obj j)) := A.quasiCompact j
     exact compactSpace_and_quasiSeparatedSpace_of_locallyOfFiniteType
       (terminal.from (D.obj j) ≫ e.hom)
   have _ : ∀ j : A.indexTypeᵒᵈ, CompactSpace (D.obj j) := fun j => (hstage j).1
   have _ : ∀ j : A.indexTypeᵒᵈ, QuasiSeparatedSpace (D.obj j) := fun j => (hstage j).2
   obtain ⟨s, U, V, hcharts, hcover⟩ := exists_finite_affine_open_cover_subordinate f
   obtain ⟨i, t, W, hWcover, hW⟩ :=
-    Scheme.exists_isOpenCover_and_isAffine D c hc V hcover fun j => (hcharts j).2.1
+    AlgebraicGeometry.Scheme.exists_isOpenCover_and_isAffine D c hc V hcover fun j => (hcharts j).2.1
   let hS : S ⟶ integersBase.{u} := terminal.from S ≫ e.hom
   let Vlim (j : t) : X.Opens := c.π.app i ⁻¹ᵁ W j
   have hVeq (j : t) : Vlim j = V j.val := ((hW j).2).symm
-  have hVlim (j : t) : IsAffineOpen (Vlim j) := hVeq j ▸ (hcharts j.val).2.1
+  have hVlim (j : t) : AlgebraicGeometry.IsAffineOpen (Vlim j) := hVeq j ▸ (hcharts j.val).2.1
   have hle (j : t) : Vlim j ≤ f ⁻¹ᵁ U j.val := hVeq j ▸ (hcharts j.val).2.2
-  let fchart (j : t) : (Vlim j : Scheme) ⟶ (U j.val : Scheme) := f.resLE (U j.val) (Vlim j) (hle j)
-  have _ (j : t) : IsAffine (U j.val : Scheme) := (hcharts j.val).1
-  have _ (j : t) : IsAffine (Vlim j : Scheme) := hVlim j
-  have _ (j : t) : LocallyOfFiniteType (fchart j) := inferInstanceAs
-    (LocallyOfFiniteType (f.resLE (U j.val) (Vlim j) (hle j)))
-  let R (j : t) := Γ((U j.val : Scheme), ⊤)
-  let B (j : t) := Γ((Vlim j : Scheme), ⊤)
+  let fchart (j : t) : (Vlim j : AlgebraicGeometry.Scheme) ⟶ (U j.val : AlgebraicGeometry.Scheme) := f.resLE (U j.val) (Vlim j) (hle j)
+  have _ (j : t) : AlgebraicGeometry.IsAffine (U j.val : AlgebraicGeometry.Scheme) := (hcharts j.val).1
+  have _ (j : t) : AlgebraicGeometry.IsAffine (Vlim j : AlgebraicGeometry.Scheme) := hVlim j
+  have _ (j : t) : AlgebraicGeometry.LocallyOfFiniteType (fchart j) := inferInstanceAs
+    (AlgebraicGeometry.LocallyOfFiniteType (f.resLE (U j.val) (Vlim j) (hle j)))
+  let R (j : t) := Γ((U j.val : AlgebraicGeometry.Scheme), ⊤)
+  let B (j : t) := Γ((Vlim j : AlgebraicGeometry.Scheme), ⊤)
   let φ (j : t) : R j →+* B j := (fchart j).appTop.hom
   let _ (j : t) : Algebra (R j) (B j) := (φ j).toAlgebra
   have hgens (j : t) : ∃ n, Nonempty (Algebra.Generators (R j) (B j) (Fin n)) :=
     exists_generators_of_finiteType_algebraMap
       (show RingHom.FiniteType (algebraMap (R j) (B j)) from
-        HasRingHomProperty.appTop (@LocallyOfFiniteType) (fchart j) inferInstance)
+        AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType) (fchart j) inferInstance)
   let n (j : t) : ℕ := Classical.choose (hgens j)
   let P (j : t) : Algebra.Generators (R j) (B j) (Fin (n j)) :=
     Classical.choice (Classical.choose_spec (hgens j))
@@ -269,47 +271,47 @@ theorem exists_finitePresentation_isImmersion {X S : Scheme.{u}} (f : X ⟶ S)
   obtain ⟨k, tgen, htgen⟩ := exists_common_stage_sections D c hc i (fun a : J => W a.1)
     (fun a => (hW a.1).1) fun a : J => (P a.1).val a.2
   let g : D.obj k.left ⟶ integersBase.{u} := terminal.from (D.obj k.left) ≫ e.hom
-  have _ : LocallyOfFiniteType (terminal.from (D.obj k.left)) := A.locallyOfFiniteType k.left
-  have _ : QuasiCompact (terminal.from (D.obj k.left)) := A.quasiCompact k.left
-  have _ : LocallyOfFiniteType g := inferInstanceAs
-    (LocallyOfFiniteType (terminal.from (D.obj k.left) ≫ e.hom))
-  have _ : QuasiCompact g := inferInstanceAs
-    (QuasiCompact (terminal.from (D.obj k.left) ≫ e.hom))
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj k.left)) := A.locallyOfFiniteType k.left
+  have _ : AlgebraicGeometry.QuasiCompact (terminal.from (D.obj k.left)) := A.quasiCompact k.left
+  have _ : AlgebraicGeometry.LocallyOfFiniteType g := inferInstanceAs
+    (AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj k.left) ≫ e.hom))
+  have _ : AlgebraicGeometry.QuasiCompact g := inferInstanceAs
+    (AlgebraicGeometry.QuasiCompact (terminal.from (D.obj k.left) ≫ e.hom))
   let X' := pullback g hS
   let f' : X' ⟶ S := pullback.snd g hS
-  have hbase : c.π.app k.left ≫ g = f ≫ hS := specULiftZIsTerminal.hom_ext _ _
+  have hbase : c.π.app k.left ≫ g = f ≫ hS := AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
   let q : X ⟶ X' := pullback.lift (c.π.app k.left) f hbase
   have hqfst : q ≫ pullback.fst g hS = c.π.app k.left := pullback.lift_fst _ _ _
   have hqf : q ≫ f' = f := pullback.lift_snd _ _ _
   let Wk (j : t) : (D.obj k.left).Opens := D.map k.hom ⁻¹ᵁ W j
   let Uopen (j : t) : X'.Opens := pullback.fst g hS ⁻¹ᵁ Wk j ⊓ f' ⁻¹ᵁ U j.val
   have hWlim (j : t) : c.π.app k.left ⁻¹ᵁ Wk j = Vlim j := by
-    rw [show Wk j = D.map k.hom ⁻¹ᵁ W j from rfl, ← Scheme.Hom.comp_preimage, c.w]
+    rw [show Wk j = D.map k.hom ⁻¹ᵁ W j from rfl, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
   have hpreV (j : t) : q ⁻¹ᵁ Uopen j = Vlim j := by
     have h₁ : q ⁻¹ᵁ (pullback.fst g hS ⁻¹ᵁ Wk j) = Vlim j := by
-      rw [← Scheme.Hom.comp_preimage, hqfst, hWlim]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hqfst, hWlim]
     have h₂ : q ⁻¹ᵁ (f' ⁻¹ᵁ U j.val) = f ⁻¹ᵁ U j.val := by
-      rw [← Scheme.Hom.comp_preimage, hqf]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hqf]
     rw [show Uopen j = pullback.fst g hS ⁻¹ᵁ Wk j ⊓ f' ⁻¹ᵁ U j.val from rfl,
-      Scheme.Hom.preimage_inf, h₁, h₂]
+      AlgebraicGeometry.Scheme.Hom.preimage_inf, h₁, h₂]
     exact inf_eq_left.mpr (hle j)
-  let wι (j : t) : (Wk j : Scheme) ⟶ D.obj k.left := (opensDiagramι D i (W j)).app k
-  let uι (j : t) : (U j.val : Scheme) ⟶ S := (U j.val).ι
-  let wToZ (j : t) : (Wk j : Scheme) ⟶ integersBase.{u} := wι j ≫ g
-  let uToZ (j : t) : (U j.val : Scheme) ⟶ integersBase.{u} := uι j ≫ hS
+  let wι (j : t) : (Wk j : AlgebraicGeometry.Scheme) ⟶ D.obj k.left := (AlgebraicGeometry.opensDiagramι D i (W j)).app k
+  let uι (j : t) : (U j.val : AlgebraicGeometry.Scheme) ⟶ S := (U j.val).ι
+  let wToZ (j : t) : (Wk j : AlgebraicGeometry.Scheme) ⟶ integersBase.{u} := wι j ≫ g
+  let uToZ (j : t) : (U j.val : AlgebraicGeometry.Scheme) ⟶ integersBase.{u} := uι j ≫ hS
   let Tj (j : t) := pullback (wToZ j) (uToZ j)
-  have _ (j : t) : IsOpenImmersion (wι j) :=
-    inferInstanceAs (IsOpenImmersion ((opensDiagramι D i (W j)).app k))
-  have _ (j : t) : IsOpenImmersion (uι j) := inferInstanceAs (IsOpenImmersion (U j.val).ι)
+  have _ (j : t) : AlgebraicGeometry.IsOpenImmersion (wι j) :=
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion ((AlgebraicGeometry.opensDiagramι D i (W j)).app k))
+  have _ (j : t) : AlgebraicGeometry.IsOpenImmersion (uι j) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (U j.val).ι)
   let tmap (j : t) : Tj j ⟶ X' :=
     pullback.map (wToZ j) (uToZ j) g hS (wι j) (uι j) (𝟙 _) (by simp [wToZ]) (by simp [uToZ])
   have htmapRange (j : t) : (tmap j).opensRange = Uopen j := by
-    have hWrange : Set.range (wι j) = (Wk j : Set (D.obj k.left)) := Scheme.Opens.range_ι _
-    have hUrange : Set.range (uι j) = (U j.val : Set S) := Scheme.Opens.range_ι _
+    have hWrange : Set.range (wι j) = (Wk j : Set (D.obj k.left)) := AlgebraicGeometry.Scheme.Opens.range_ι _
+    have hUrange : Set.range (uι j) = (U j.val : Set S) := AlgebraicGeometry.Scheme.Opens.range_ι _
     refine TopologicalSpace.Opens.ext ?_
     change Set.range (tmap j).base = _
     rw [show tmap j = pullback.map (wToZ j) (uToZ j) g hS (wι j) (uι j) (𝟙 _)
-        (by simp [wToZ]) (by simp [uToZ]) from rfl, Scheme.Pullback.range_map, hWrange, hUrange]
+        (by simp [wToZ]) (by simp [uToZ]) from rfl, AlgebraicGeometry.Scheme.Pullback.range_map, hWrange, hUrange]
     rfl
   have hcover' (x : X) : ∃ j : t, q x ∈ Uopen j := by
     have hx : (c.π.app i).base x ∈ (⨆ j, W j : (D.obj i).Opens) := by
@@ -317,34 +319,34 @@ theorem exists_finitePresentation_isImmersion {X S : Scheme.{u}} (f : X ⟶ S)
       trivial
     obtain ⟨j, hxj⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
     have hpoint : (D.map k.hom).base ((c.π.app k.left).base x) = (c.π.app i).base x := by
-      simpa only [Scheme.Hom.comp_apply] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg (fun z : X ⟶ D.obj i => z x) (c.w k.hom)
     refine ⟨j, ⟨?_, ?_⟩⟩
     · change (pullback.fst g hS).base (q x) ∈ Wk j
-      rw [← Scheme.Hom.comp_apply, hqfst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hqfst]
       change (D.map k.hom).base ((c.π.app k.left).base x) ∈ W j
       exact hpoint ▸ hxj
     · change f'.base (q x) ∈ U j.val
-      rw [← Scheme.Hom.comp_apply, hqf]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hqf]
       exact hle j (show x ∈ Vlim j from hxj)
-  have hclosed (j : t) : IsClosedImmersion (q.resLE (Uopen j) (q ⁻¹ᵁ Uopen j) le_rfl) := by
-    have _ : IsOpenImmersion (tmap j) := inferInstanceAs
-      (IsOpenImmersion (pullback.map (wToZ j) (uToZ j) g hS (wι j) (uι j) (𝟙 _)
+  have hclosed (j : t) : AlgebraicGeometry.IsClosedImmersion (q.resLE (Uopen j) (q ⁻¹ᵁ Uopen j) le_rfl) := by
+    have _ : AlgebraicGeometry.IsOpenImmersion (tmap j) := inferInstanceAs
+      (AlgebraicGeometry.IsOpenImmersion (pullback.map (wToZ j) (uToZ j) g hS (wι j) (uι j) (𝟙 _)
         (by simp [wToZ]) (by simp [uToZ])))
-    let a : (Vlim j : Scheme) ⟶ (Wk j : Scheme) :=
+    let a : (Vlim j : AlgebraicGeometry.Scheme) ⟶ (Wk j : AlgebraicGeometry.Scheme) :=
       (c.π.app k.left).resLE (Wk j) (Vlim j) (hWlim j).ge
-    let b : (Vlim j : Scheme) ⟶ (U j.val : Scheme) := fchart j
-    have ha : a ≫ wι j = (Vlim j).ι ≫ c.π.app k.left := Scheme.Hom.resLE_comp_ι _ _
-    have hb : b ≫ uι j = (Vlim j).ι ≫ f := Scheme.Hom.resLE_comp_ι _ _
+    let b : (Vlim j : AlgebraicGeometry.Scheme) ⟶ (U j.val : AlgebraicGeometry.Scheme) := fchart j
+    have ha : a ≫ wι j = (Vlim j).ι ≫ c.π.app k.left := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
+    have hb : b ≫ uι j = (Vlim j).ι ≫ f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
     have hab : a ≫ wToZ j = b ≫ uToZ j := by
       change a ≫ wι j ≫ g = b ≫ uι j ≫ hS
       rw [reassoc_of% ha, reassoc_of% hb, hbase]
-    let ℓ : (Vlim j : Scheme) ⟶ Tj j := pullback.lift a b hab
-    have _ : IsAffine (Wk j : Scheme) := (hW j).1.preimage (D.map k.hom)
-    have _ : IsAffine (Tj j) := isAffine_of_isAffineHom (pullback.snd (wToZ j) (uToZ j))
+    let ℓ : (Vlim j : AlgebraicGeometry.Scheme) ⟶ Tj j := pullback.lift a b hab
+    have _ : AlgebraicGeometry.IsAffine (Wk j : AlgebraicGeometry.Scheme) := (hW j).1.preimage (D.map k.hom)
+    have _ : AlgebraicGeometry.IsAffine (Tj j) := AlgebraicGeometry.isAffine_of_isAffineHom (pullback.snd (wToZ j) (uToZ j))
     let _ : Algebra (R j) Γ(Tj j, ⊤) :=
       (pullback.snd (wToZ j) (uToZ j)).appTop.hom.toAlgebra
-    let ψ : Γ(Tj j, ⊤) →ₐ[R j] Γ((Vlim j : Scheme), ⊤) :=
+    let ψ : Γ(Tj j, ⊤) →ₐ[R j] Γ((Vlim j : AlgebraicGeometry.Scheme), ⊤) :=
       { toRingHom := ℓ.appTop.hom
         commutes' := fun r => by
           change (ℓ ≫ pullback.snd (wToZ j) (uToZ j)).appTop.hom r = φ j r
@@ -354,8 +356,8 @@ theorem exists_finitePresentation_isImmersion {X S : Scheme.{u}} (f : X ⟶ S)
       change (ℓ ≫ pullback.fst (wToZ j) (uToZ j)).appTop.hom (tgen ⟨j, a'⟩) = _
       rw [pullback.lift_fst]
       exact (htgen ⟨j, a'⟩).symm
-    have hℓ : IsClosedImmersion ℓ :=
-      IsClosedImmersion.of_surjective_of_isAffine ℓ (surjective_of_generators_in_range ψ (P j) hgen)
+    have hℓ : AlgebraicGeometry.IsClosedImmersion ℓ :=
+      AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine ℓ (surjective_of_generators_in_range ψ (P j) hgen)
     let hIso := (tmap j).isoOpensRange ≪≫ X'.isoOfEq (htmapRange j)
     have htmapfst : tmap j ≫ pullback.fst g hS = pullback.fst (wToZ j) (uToZ j) ≫ wι j :=
       pullback.lift_fst _ _ _
@@ -366,19 +368,20 @@ theorem exists_finitePresentation_isImmersion {X S : Scheme.{u}} (f : X ⟶ S)
       have hℓfst : ℓ ≫ pullback.fst (wToZ j) (uToZ j) = a := pullback.lift_fst _ _ _
       have hℓsnd : ℓ ≫ pullback.snd (wToZ j) (uToZ j) = b := pullback.lift_snd _ _ _
       calc q.resLE (Uopen j) (Vlim j) (hpreV j).symm.le ≫ (Uopen j).ι =
-            (Vlim j).ι ≫ q := Scheme.Hom.resLE_comp_ι _ _
+            (Vlim j).ι ≫ q := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
         _ = ℓ ≫ tmap j := by
           refine pullback.hom_ext ?_ ?_
           · rw [Category.assoc, hqfst, Category.assoc, htmapfst, ← Category.assoc, hℓfst, ha]
           · rw [Category.assoc, hqf, Category.assoc, htmapsnd, ← Category.assoc, hℓsnd, hb]
         _ = ℓ ≫ hIso.hom ≫ (Uopen j).ι := by simp [hIso]
         _ = (ℓ ≫ hIso.hom) ≫ (Uopen j).ι := (Category.assoc _ _ _).symm
-    refine (q.resLE_congr le_rfl rfl (hpreV j) (P := @IsClosedImmersion)).mpr ?_
+    refine (q.resLE_congr le_rfl rfl (hpreV j) (P := @AlgebraicGeometry.IsClosedImmersion)).mpr ?_
     rw [hfactor]
-    exact MorphismProperty.RespectsIso.postcomp (@IsClosedImmersion) hIso.hom ℓ hℓ
+    exact MorphismProperty.RespectsIso.postcomp (@AlgebraicGeometry.IsClosedImmersion) hIso.hom ℓ hℓ
   exact ⟨X', f', q, finitePresentation_pullback_snd g hS,
     isImmersion_of_isClosedImmersion_resLE q Uopen hcover' hclosed, hqf⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

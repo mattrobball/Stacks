@@ -25,9 +25,10 @@ unique morphisms over the slice `Y/uU`.
 * [Stacks Project, Tag 03EO](https://stacks.math.columbia.edu/tag/03EO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite MonoidalCategory
+open _root_.CategoryTheory Opposite MonoidalCategory
 open Stacks.PresheafOfModules.InternalHom
 
 universe u v w
@@ -98,7 +99,7 @@ theorem pullbackHomMap_internalHomSheafSmall_section
           (internalHomSheafSmallApplyLinear X
             ((SheafOfModules.pushforward.{w} φ).obj (internalHomSheafSmall Y M K))
             ((SheafOfModules.pushforward.{w} φ).obj M) ((SheafOfModules.pushforward.{w} φ).obj K)
-            (PullbackInternalHom.pullbackHomMap
+            (CategoryTheory.PullbackInternalHom.pullbackHomMap
               (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, w, w} Y.O)
               (Stacks.SheafOfModules.Tensor.sheafTensor X.O) μ
               (internalHomSheafSmallBifunctor Y) (internalHomSheafSmallBifunctor X)
@@ -146,12 +147,12 @@ theorem isIso_pullbackHomMap_internalHomSheafSmall
     (hμ : PushforwardTensorCompat φ μ)
     (hslice : PushforwardSliceUnique φ)
     (M K : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
-    IsIso (PullbackInternalHom.pullbackHomMap (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
+    IsIso (CategoryTheory.PullbackInternalHom.pullbackHomMap (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (Stacks.SheafOfModules.Tensor.sheafTensor X.O) μ
       (internalHomSheafSmallBifunctor Y) (internalHomSheafSmallBifunctor X)
       (fun P ↦ internalHomSheafSmallAdjunction Y P)
       (fun P ↦ internalHomSheafSmallAdjunction X P) M K) := by
-  set g := PullbackInternalHom.pullbackHomMap
+  set g := CategoryTheory.PullbackInternalHom.pullbackHomMap
       (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, w, w} Y.O)
       (Stacks.SheafOfModules.Tensor.sheafTensor X.O) μ
       (internalHomSheafSmallBifunctor Y) (internalHomSheafSmallBifunctor X)
@@ -204,3 +205,4 @@ theorem isIso_pullbackHomMap_internalHomSheafSmall
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

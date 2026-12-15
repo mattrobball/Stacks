@@ -31,18 +31,20 @@ change is the vanishing of the pullback of the composite `K ⟶ F_T ⟶ Q'`.
 * [Stacks Project, Tag 0DPF](https://stacks.math.columbia.edu/tag/0DPF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -105,7 +107,7 @@ theorem quotientPullback_le_iff_isZeroAt_subobjectToQuotientSituation
       (D.subobjectToQuotientSituation K K' hK hK').IsZeroAt (modulePullbackSystem B S hS)
         (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map t)) := by
   rw [show D.quotientPullback _ K ≤ D.quotientPullback _ K' ↔ _ from
-    Functor.conjSubobject_le_conjSubobject_iff
+    CategoryTheory.Functor.conjSubobject_le_conjSubobject_iff
       (preservesFiniteColimits_spaceModulePullback (D.relativeMap (CostructuredArrow.homMk t rfl :
         CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map t ≫ T.hom) ⟶ T)))
       (D.baseChangeComparison (CostructuredArrow.homMk t rfl :
@@ -145,3 +147,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

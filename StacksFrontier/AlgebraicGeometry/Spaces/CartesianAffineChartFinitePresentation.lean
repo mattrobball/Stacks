@@ -24,7 +24,8 @@ change `𝒪_F(V) ⊗ G(U)` and base change is right exact.
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
@@ -87,8 +88,9 @@ theorem exists_coeff_of_sum_tmul_eq_zero {R R' M : Type*} [CommRing R] [CommRing
   rw [← h1]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **Relations among restrictions of generators are locally combinations of the given
@@ -96,7 +98,7 @@ relations.** Over each affine chart `Y → V` the sections of a cartesian module
 change of the sections over the affine chart `U`, and base change is right exact. -/
 theorem exists_sieve_relation_coeff (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     {n p : ℕ} (s : Fin n → G.val.obj (op U))
     (hspan : Submodule.span (chartRing B S hS F hF U) (Set.range s) = ⊤)
     (r : Fin p → Fin n → chartRing B S hS F hF U)
@@ -142,7 +144,7 @@ theorem exists_sieve_relation_coeff (G : Modules.{u, u} B S hS F hF)
 there.** -/
 theorem hasSectionsPresentation_of_finitePresentation (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     [Module.FinitePresentation (chartRing B S hS F hF U) (G.val.obj (op U))] :
     Stacks.SheafOfModules.HasSectionsPresentation (SmallEtale.topology B S hS F) G U := by
   classical
@@ -167,10 +169,11 @@ theorem hasSectionsPresentation_of_finitePresentation (G : Modules.{u, u} B S hS
 global presentation on the slice at that chart.** -/
 theorem hasFiniteGlobalPresentation_over_of_finitePresentation (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U : (smallEtaleRingedSite B S hS F hF).C}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     [Module.FinitePresentation (chartRing B S hS F hF U) (G.val.obj (op U))] :
-    (G.over U).HasFiniteGlobalPresentation :=
+    (SheafOfModules.HasFiniteGlobalPresentation (G.over U)) :=
   Stacks.SheafOfModules.hasFiniteGlobalPresentation_over_of_hasSectionsPresentation
     (hasSectionsPresentation_of_finitePresentation G hG hU)
 
 end AlgebraicGeometry.Space
+end Stacks

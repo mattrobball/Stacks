@@ -69,14 +69,16 @@ functor `𝒜' ⥤ D^?(𝒜/ℬ)` is essentially surjective it is a localization
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Triangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.Triangulated
 
 universe w w' v v' u u'
 
 /-! ### Exact functors on the bounded above and bounded derived categories -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
@@ -98,7 +100,7 @@ def mapDerivedCategoryBounded : DerivedCategory.Bounded C ⥤ DerivedCategory.Bo
     (fun X ↦ by
       obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := X.property
       have : X.obj.IsLE b := hb
-      exact ⟨⟨a, F.isGE_obj_mapDerivedCategory X.obj a ha⟩,
+      exact ⟨⟨a, (isGE_obj_mapDerivedCategory F X.obj a ha)⟩,
         ⟨b, Stacks.Homology.isLE_mapDerivedCategory_obj F X.obj b⟩⟩)
 
 end CategoryTheory.Functor
@@ -107,10 +109,10 @@ end CategoryTheory.Functor
 
 namespace DerivedCategoryB
 
-open DerivedCategory ObjectProperty WeakSerre
+open _root_.DerivedCategory ObjectProperty WeakSerre
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
-  (B : ObjectProperty A) [B.IsWeakSerreClass]
+  (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
 
 /-- `D⁺(𝒜)` is right `D_ℬ(𝒜)`-localizing: a morphism `X ⟶ Y` with `X ∈ D_ℬ(𝒜)` and `Y ≥ n`
 factors through `τ^{≥n}X ∈ D⁺(𝒜) ∩ D_ℬ(𝒜)`. -/
@@ -161,8 +163,9 @@ end DerivedCategoryB
 /-! ### The bounded versions of [Stacks, Tag 06XM] -/
 
 namespace CategoryTheory.ObjectProperty.SerreClassLocalization
+open scoped _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.SerreClassLocalization
 
-open DerivedCategory DerivedCategoryB
+open _root_.DerivedCategory DerivedCategoryB
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
@@ -199,7 +202,7 @@ private lemma isStrictlyLE_mapHomologicalComplex (K : CochainComplex D ℤ) (n :
   (CochainComplex.isStrictlyLE_mapHomologicalComplex_obj_iff K u n).2 inferInstance
 
 include adj in
-private lemma essSurj_mapDerivedCategoryPlus : L.mapDerivedCategoryPlus.EssSurj where
+private lemma essSurj_mapDerivedCategoryPlus : (Functor.mapDerivedCategoryPlus L).EssSurj where
   mem_essImage Y := by
     obtain ⟨n, hn⟩ := Y.property
     have := hn
@@ -209,7 +212,7 @@ private lemma essSurj_mapDerivedCategoryPlus : L.mapDerivedCategoryPlus.EssSurj 
       ⟨ObjectProperty.isoMk _ (mapDerivedCategoryObjQIso L adj K ≪≫ e.symm)⟩⟩
 
 include adj in
-private lemma essSurj_mapDerivedCategoryMinus : L.mapDerivedCategoryMinus.EssSurj where
+private lemma essSurj_mapDerivedCategoryMinus : (Functor.mapDerivedCategoryMinus L).EssSurj where
   mem_essImage Y := by
     obtain ⟨n, hn⟩ := Y.property
     have := hn
@@ -239,7 +242,7 @@ subcategory `ℬ = P`, with a fully faithful left adjoint `u` — the induced fu
 `D⁺_ℬ(𝒜)`, i.e. `D⁺(𝒜)/D⁺_ℬ(𝒜) = D⁺(𝒜/ℬ)`. -/
 @[stacks 06XM "bounded below version"]
 public theorem isLocalization_mapDerivedCategoryPlus_of_leftAdjoint :
-    L.mapDerivedCategoryPlus.IsLocalization
+    (Functor.mapDerivedCategoryPlus L).IsLocalization
       ((derivedCategoryB P).inverseImage (Plus.ι (C := C))).trW := by
   obtain ⟨_, _, _⟩ := isLocalization_isTriangulated_derivedCategoryB L adj P
   have := essSurj_mapDerivedCategoryPlus L adj
@@ -253,7 +256,7 @@ functor `D⁻(𝒜) ⥤ D⁻(𝒜/ℬ)` is a localization functor for the morphi
 lies in `D⁻_ℬ(𝒜)`. -/
 @[stacks 06XM "bounded above version"]
 public theorem isLocalization_mapDerivedCategoryMinus_of_leftAdjoint :
-    L.mapDerivedCategoryMinus.IsLocalization
+    (Functor.mapDerivedCategoryMinus L).IsLocalization
       ((derivedCategoryB P).inverseImage (Minus.ι (C := C))).trW := by
   obtain ⟨_, _, _⟩ := isLocalization_isTriangulated_derivedCategoryB L adj P
   have := essSurj_mapDerivedCategoryMinus L adj
@@ -281,7 +284,7 @@ private noncomputable def boundedEquivalence : (minusPlus C).FullSubcategory ≌
 /-- The action of `v` on the bounded above part of `D⁺`. -/
 private noncomputable def mapMinusPlus :
     (minusPlus C).FullSubcategory ⥤ (minusPlus D).FullSubcategory :=
-  (minusPlus D).lift ((minusPlus C).ι ⋙ L.mapDerivedCategoryPlus) (fun X ↦ by
+  (minusPlus D).lift ((minusPlus C).ι ⋙ (Functor.mapDerivedCategoryPlus L)) (fun X ↦ by
     obtain ⟨n, hn⟩ := X.property
     have : X.obj.obj.IsLE n := hn
     exact ⟨n, Stacks.Homology.isLE_mapDerivedCategory_obj L X.obj.obj n⟩)
@@ -307,14 +310,14 @@ include adj in
 `Dᵇ_ℬ(𝒜)`. -/
 @[stacks 06XM "bounded version"]
 public theorem isLocalization_mapDerivedCategoryBounded_of_leftAdjoint :
-    L.mapDerivedCategoryBounded.IsLocalization
+    (Functor.mapDerivedCategoryBounded L).IsLocalization
       ((derivedCategoryB P).inverseImage (Bounded.ι (C := C))).trW := by
   obtain ⟨_, _, _⟩ := isLocalization_isTriangulated_derivedCategoryB L adj P
   have := isLocalization_mapDerivedCategoryPlus_of_leftAdjoint L adj P
   have := essSurj_mapMinusPlus L adj
   have h₁ := ((minusPlus C).triangulatedLocalizerMorphism
     ((derivedCategoryB P).inverseImage Plus.ι)).isLocalization_of_isLocalizedFullyFaithful
-      (L₂ := L.mapDerivedCategoryPlus) (L₁ := mapMinusPlus L) (F := (minusPlus D).ι) (Iso.refl _)
+      (L₂ := (Functor.mapDerivedCategoryPlus L)) (L₁ := mapMinusPlus L) (F := (minusPlus D).ι) (Iso.refl _)
   have h₂ := Functor.IsLocalization.of_equivalence_target (mapMinusPlus L)
     ((((derivedCategoryB P).inverseImage Plus.ι).inverseImage (minusPlus C).ι).trW)
     (mapMinusPlus L ⋙ (boundedEquivalence D).functor) (boundedEquivalence D) (Iso.refl _)
@@ -324,16 +327,17 @@ public theorem isLocalization_mapDerivedCategoryBounded_of_leftAdjoint :
     (boundedEquivalence C) ?_ ?_ (Iso.refl _)
   · intro X Y f hf
     refine MorphismProperty.le_isoClosure _ _ ?_
-    rw [trW_inverseImage_ι_iff] at hf
+    rw [ObjectProperty.trW_inverseImage_ι_iff] at hf
     have hf' : ((TStructure.t.minus ⊓ derivedCategoryB P).inverseImage Plus.ι).trW f.hom := hf
-    rw [trW_inverseImage_ι_iff] at hf'
-    exact (trW_inverseImage_ι_iff _ _ _).2
-      (trW_monotone (fun Z h ↦ ⟨⟨h.1, h.2.1⟩, h.2.2⟩) _ hf')
+    rw [ObjectProperty.trW_inverseImage_ι_iff] at hf'
+    exact (ObjectProperty.trW_inverseImage_ι_iff _ _ _).2
+      (ObjectProperty.trW_monotone (fun Z h ↦ ⟨⟨h.1, h.2.1⟩, h.2.2⟩) _ hf')
   · intro X Y f hf
-    rw [trW_inverseImage_ι_iff] at hf
+    rw [ObjectProperty.trW_inverseImage_ι_iff] at hf
     have : IsIso (L.mapDerivedCategory.map f.hom) :=
-      Localization.inverts _ (derivedCategoryB P).trW _ (trW_monotone (fun _ h ↦ h.2) _ hf)
-    have : IsIso (Bounded.ι.map (L.mapDerivedCategoryBounded.map f)) := this
+      Localization.inverts _ (derivedCategoryB P).trW _ (ObjectProperty.trW_monotone (fun _ h ↦ h.2) _ hf)
+    have : IsIso (Bounded.ι.map ((Functor.mapDerivedCategoryBounded L).map f)) := this
     exact isIso_of_fully_faithful Bounded.ι _
 
 end CategoryTheory.ObjectProperty.SerreClassLocalization
+end Stacks

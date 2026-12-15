@@ -59,10 +59,10 @@ be stated under; here the degree is a natural number and there is no transport, 
 `cohomologyIsoSectionsRightDerivedPushforward_natCast` can identify the two. -/
 def cohomologyIsoSectionsRightDerivedPushforwardOfNat (n : ℕ) :
     quasicoherentInclusion X ⋙
-        (sectionsFunctor X ⊤).rightDerivedPlus (n : ℤ) ⋙
+        (CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X ⊤) (n : ℤ)) ⋙
           ModuleCat.restrictScalars f.appTop.hom ≅
       quasicoherentInclusion X ⋙
-        (Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ) ⋙ sectionsFunctor S ⊤ :=
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ)) ⋙ sectionsFunctor S ⊤ :=
   Functor.isoWhiskerLeft (quasicoherentInclusion X)
       (Functor.isoWhiskerRight
         (Stacks.DerivedIndexing.rightDerivedIso (sectionsFunctor X ⊤) n).symm

@@ -60,7 +60,7 @@ instance initiallySmall_elements_smallEtaleBaseChange_comp_pointSmallEtale_fiber
     InitiallySmall.{u}
       (smallEtaleBaseChange g ⋙ (Scheme.pointSmallEtale s).fiber).Elements :=
   initiallySmall_of_initial_of_initiallySmall
-    (CategoryOfElements.equivalenceOfNatIso (pointSmallEtaleBaseChangeFiberIso g s)).functor
+    (CategoryTheory.CategoryOfElements.equivalenceOfNatIso (pointSmallEtaleBaseChangeFiberIso g s)).functor
 
 /-- Base change along a morphism of schemes carries covering sieves of the small étale site of the
 target to covering sieves of the small étale site of the source. -/
@@ -91,7 +91,7 @@ def smallEtaleStalkPullbackAbIso :
     smallEtalePullbackAb g ⋙ smallEtaleStalkAb s ≅ smallEtaleStalkAb (s ≫ g) :=
   ((Scheme.pointSmallEtale s).sheafFiberComapIso (smallEtaleBaseChange g)
       (coverPreserving_smallEtaleBaseChange g) Ab.{u + 1}).symm ≪≫
-    (Point.sheafFiberIsoOfFiberIso (A := Ab.{u + 1}) (Scheme.pointSmallEtale (s ≫ g))
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := Ab.{u + 1}) (Scheme.pointSmallEtale (s ≫ g))
       ((Scheme.pointSmallEtale s).comap (smallEtaleBaseChange g)
         (coverPreserving_smallEtaleBaseChange g)) (pointSmallEtaleComapFiberIso g s)).symm
 
@@ -100,7 +100,7 @@ isomorphism of fibre functors followed by the identification of the stalk at an
 inverse-image point with the stalk of the inverse image. -/
 theorem smallEtaleStalkPullbackAbIso_inv_app (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
     (smallEtaleStalkPullbackAbIso g s).inv.app F =
-      (Point.presheafFiberIsoOfFiberIso (A := Ab.{u + 1}) (Scheme.pointSmallEtale (s ≫ g))
+      (CategoryTheory.GrothendieckTopology.Point.presheafFiberIsoOfFiberIso (A := Ab.{u + 1}) (Scheme.pointSmallEtale (s ≫ g))
           ((Scheme.pointSmallEtale s).comap (smallEtaleBaseChange g)
             (coverPreserving_smallEtaleBaseChange g))
           (pointSmallEtaleComapFiberIso g s)).hom.app F.obj ≫
@@ -121,11 +121,11 @@ theorem toPresheafFiber_comp_smallEtaleStalkPullbackAbIso_inv
         (Scheme.pointSmallEtale s).toPresheafFiber ((smallEtaleBaseChange g).obj W)
           ((pointSmallEtaleComapFiberIso g s).hom.app W v)
           ((smallEtalePullbackAb g).obj F).obj := by
-  have h1 := Point.toPresheafFiber_presheafFiberIsoOfFiberIso (A := Ab.{u + 1})
+  have h1 := CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberIsoOfFiberIso (A := Ab.{u + 1})
     (Scheme.pointSmallEtale (s ≫ g))
     ((Scheme.pointSmallEtale s).comap (smallEtaleBaseChange g)
       (coverPreserving_smallEtaleBaseChange g)) (pointSmallEtaleComapFiberIso g s) F.obj W v
-  have h2 := Point.toSheafFiber_sheafFiberComapIso_hom (Scheme.pointSmallEtale s)
+  have h2 := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom (Scheme.pointSmallEtale s)
     (smallEtaleBaseChange g) (coverPreserving_smallEtaleBaseChange g) F W
     ((pointSmallEtaleComapFiberIso g s).hom.app W v)
   rw [smallEtaleStalkPullbackAbIso_inv_app]

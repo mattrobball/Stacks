@@ -118,7 +118,7 @@ own route, where it is the normalizing shift of the transported complex and noth
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 attribute [local instance] HasDerivedCategory.standard
 

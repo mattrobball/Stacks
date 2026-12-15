@@ -40,11 +40,12 @@ so the latter is an isomorphism for every perfect `E`, and
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped CategoryTheory.Prod
 
 universe u
@@ -104,6 +105,7 @@ theorem isIso_of_isIso_derivedBaseChangeComparison_comp_map {R S : Type u}
 end StacksDraft.DerivedInverseLimit
 
 namespace AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedAdjunction)
 
@@ -117,7 +119,7 @@ def restrictionMap (n : ℕ) : (derivedPullback (S.levelInclusion n)).obj S.limi
 /-- The underlying topological space of the scheme `X` is compact. -/
 instance : CompactSpace S.X.left := by
   have := S.proper
-  exact QuasiCompact.compactSpace_of_compactSpace S.X.hom
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.X.hom
 
 /-- `cₙ` is an isomorphism as soon as `RΓ(Xₙ, cₙ ⊗^𝐋 Liₙ^*E)` is one for every perfect `E`. -/
 theorem isIso_restrictionMap_of_forall (n : ℕ)
@@ -208,3 +210,4 @@ instance (n : ℕ) : IsIso (S.restrictionMap n) := S.isIso_restrictionMap n
 end AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
 
 end
+end Stacks

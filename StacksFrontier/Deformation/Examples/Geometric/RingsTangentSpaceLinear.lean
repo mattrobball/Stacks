@@ -197,14 +197,14 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The `k`-module structure on a first Ext group of the naive cotangent complex of `P` over
 `k` is the restriction of scalars along `algebraMap k P`. -/
-local instance moduleBaseNaiveCotangentExtOne {k P : Type w} [Field k] [CommRing P]
+local instance _root_.Stacks.Deformation.Examples.moduleBaseNaiveCotangentExtOne {k P : Type w} [Field k] [CommRing P]
     [Algebra k P] {N : Type w} [AddCommGroup N] [Module P N] :
     Module k (naiveCotangentExtOne k P N) :=
   Module.compHom _ (algebraMap k P)
 
 /-- The scalar actions of `k` and `P` on a first Ext group of the naive cotangent complex of `P`
 over `k` form a scalar tower. -/
-local instance isScalarTowerBaseNaiveCotangentExtOne {k P : Type w} [Field k] [CommRing P]
+local instance _root_.Stacks.Deformation.Examples.isScalarTowerBaseNaiveCotangentExtOne {k P : Type w} [Field k] [CommRing P]
     [Algebra k P] {N : Type w} [AddCommGroup N] [Module P N] :
     IsScalarTower k P (naiveCotangentExtOne k P N) :=
   ⟨fun a b x => by
@@ -218,25 +218,25 @@ variable (k P : Type w) [Field k] [CommRing P] [Algebra k P]
   [AddCommGroup V''] [Module k V'']
 
 /-- The coefficient map induced by the identity is the identity. -/
-public lemma tensorRightMap_eq_id :
-    tensorRightMap (k := k) P (LinearMap.id : V →ₗ[k] V) = LinearMap.id :=
-  LinearMap.ext fun x => tensorRightMap_id P x
+public lemma _root_.Stacks.Deformation.Examples.tensorRightMap_eq_id :
+    Examples.tensorRightMap (k := k) P (LinearMap.id : V →ₗ[k] V) = LinearMap.id :=
+  LinearMap.ext fun x => Examples.tensorRightMap_id P x
 
 /-- The coefficient map induced by a composite is the composite of the coefficient maps. -/
-public lemma tensorRightMap_comp (f : V →ₗ[k] V') (g : V' →ₗ[k] V'') :
-    tensorRightMap (k := k) P (g.comp f)
-      = (tensorRightMap P g).comp (tensorRightMap P f) := by
-  simp [tensorRightMap, ← TensorProduct.AlgebraTensorModule.map_comp]
+public lemma _root_.Stacks.Deformation.Examples.tensorRightMap_comp (f : V →ₗ[k] V') (g : V' →ₗ[k] V'') :
+    Examples.tensorRightMap (k := k) P (g.comp f)
+      = (Examples.tensorRightMap P g).comp (Examples.tensorRightMap P f) := by
+  simp [Examples.tensorRightMap, ← TensorProduct.AlgebraTensorModule.map_comp]
 
 /-- The coefficient map is additive in the inducing `k`-linear map. -/
-public lemma tensorRightMap_add (f g : V →ₗ[k] V') :
-    tensorRightMap (k := k) P (f + g) = tensorRightMap P f + tensorRightMap P g :=
+public lemma _root_.Stacks.Deformation.Examples.tensorRightMap_add (f g : V →ₗ[k] V') :
+    Examples.tensorRightMap (k := k) P (f + g) = Examples.tensorRightMap P f + Examples.tensorRightMap P g :=
   TensorProduct.AlgebraTensorModule.map_add_right _ _ _
 
 /-- The coefficient map is `k`-linear in the inducing `k`-linear map, the scalar acting on the
 target through `algebraMap k P`. -/
-public lemma tensorRightMap_smul (a : k) (f : V →ₗ[k] V') :
-    tensorRightMap (k := k) P (a • f) = algebraMap k P a • tensorRightMap P f := by
+public lemma _root_.Stacks.Deformation.Examples.tensorRightMap_smul (a : k) (f : V →ₗ[k] V') :
+    Examples.tensorRightMap (k := k) P (a • f) = algebraMap k P a • Examples.tensorRightMap P f := by
   refine LinearMap.ext fun x => ?_
   induction x with
   | tmul p v =>
@@ -254,63 +254,63 @@ This is the functor against which the extension class of a first-order deformati
 natural, so it is the receptacle that
 `Deformation.finiteDimensional_artinianTangentSpace_of_natural_injection` consumes for the
 tangent space of the deformation category of `P`. -/
-public def naiveCotangentExtOneTensorFunctor : FGModuleCat.{w} k ⥤ ModuleCat.{w + 1} k where
+public def _root_.Stacks.Deformation.Examples.naiveCotangentExtOneTensorFunctor : FGModuleCat.{w} k ⥤ ModuleCat.{w + 1} k where
   obj V := ModuleCat.of k (naiveCotangentExtOne k P (P ⊗[k] V.obj))
   map f := ModuleCat.ofHom
-    ((naiveCotangentExtOneLinearMap k P (tensorRightMap P f.hom.hom)).restrictScalars k)
+    ((naiveCotangentExtOneLinearMap k P (Examples.tensorRightMap P f.hom.hom)).restrictScalars k)
   map_id V := by
     ext x
-    change naiveCotangentExtOneMap k P (tensorRightMap P (LinearMap.id : V.obj →ₗ[k] V.obj)) x
+    change naiveCotangentExtOneMap k P (Examples.tensorRightMap P (LinearMap.id : V.obj →ₗ[k] V.obj)) x
       = x
-    rw [tensorRightMap_eq_id, naiveCotangentExtOneMap_id]
+    rw [Examples.tensorRightMap_eq_id, naiveCotangentExtOneMap_id]
   map_comp f g := by
     ext x
-    change naiveCotangentExtOneMap k P (tensorRightMap P (g.hom.hom.comp f.hom.hom)) x = _
-    rw [tensorRightMap_comp, naiveCotangentExtOneMap_comp]
+    change naiveCotangentExtOneMap k P (Examples.tensorRightMap P (g.hom.hom.comp f.hom.hom)) x = _
+    rw [Examples.tensorRightMap_comp, naiveCotangentExtOneMap_comp]
     rfl
 
 /-- The functor `naiveCotangentExtOneTensorFunctor k P` sends `V` to
 `Ext¹_P(NL_{P/k}, P ⊗[k] V)`. -/
 @[simp]
-public lemma naiveCotangentExtOneTensorFunctor_obj (V : FGModuleCat.{w} k) :
-    (naiveCotangentExtOneTensorFunctor k P).obj V
+public lemma _root_.Stacks.Deformation.Examples.naiveCotangentExtOneTensorFunctor_obj (V : FGModuleCat.{w} k) :
+    (Examples.naiveCotangentExtOneTensorFunctor k P).obj V
       = ModuleCat.of k (naiveCotangentExtOne k P (P ⊗[k] V.obj)) := rfl
 
 /-- The functor `naiveCotangentExtOneTensorFunctor k P` sends a morphism `f` to the map induced
 by the coefficient map `tensorRightMap P f`. -/
 @[simp]
-public lemma naiveCotangentExtOneTensorFunctor_map_apply {V V' : FGModuleCat.{w} k} (f : V ⟶ V')
+public lemma _root_.Stacks.Deformation.Examples.naiveCotangentExtOneTensorFunctor_map_apply {V V' : FGModuleCat.{w} k} (f : V ⟶ V')
     (x : naiveCotangentExtOne k P (P ⊗[k] V.obj)) :
-    (naiveCotangentExtOneTensorFunctor k P).map f x
-      = naiveCotangentExtOneMap k P (tensorRightMap P f.hom.hom) x := rfl
+    (Examples.naiveCotangentExtOneTensorFunctor k P).map f x
+      = naiveCotangentExtOneMap k P (Examples.tensorRightMap P f.hom.hom) x := rfl
 
 /-- The receptacle functor is additive. -/
-public instance naiveCotangentExtOneTensorFunctor_additive :
-    (naiveCotangentExtOneTensorFunctor k P).Additive where
+public instance _root_.Stacks.Deformation.Examples.naiveCotangentExtOneTensorFunctor_additive :
+    (Examples.naiveCotangentExtOneTensorFunctor k P).Additive where
   map_add {V V'} f g := by
     ext x
-    change naiveCotangentExtOneMap k P (tensorRightMap P (f.hom.hom + g.hom.hom)) x
-      = naiveCotangentExtOneMap k P (tensorRightMap P f.hom.hom) x
-        + naiveCotangentExtOneMap k P (tensorRightMap P g.hom.hom) x
-    rw [tensorRightMap_add]
+    change naiveCotangentExtOneMap k P (Examples.tensorRightMap P (f.hom.hom + g.hom.hom)) x
+      = naiveCotangentExtOneMap k P (Examples.tensorRightMap P f.hom.hom) x
+        + naiveCotangentExtOneMap k P (Examples.tensorRightMap P g.hom.hom) x
+    rw [Examples.tensorRightMap_add]
     exact naiveCotangentExtOneMap_add k P _ _ x
 
 /-- **The receptacle functor is `k`-linear.**  This is the hypothesis of
 `Deformation.finiteDimensional_artinianTangentSpace_of_natural_injection` that cannot be
 weakened: a finite-dimensionality transported along an additive equivalence is not
 finite-dimensionality over `k`. -/
-public instance naiveCotangentExtOneTensorFunctor_linear :
-    (naiveCotangentExtOneTensorFunctor k P).Linear k where
+public instance _root_.Stacks.Deformation.Examples.naiveCotangentExtOneTensorFunctor_linear :
+    (Examples.naiveCotangentExtOneTensorFunctor k P).Linear k where
   map_smul {V V'} f a := by
     ext x
-    change naiveCotangentExtOneMap k P (tensorRightMap P (a • f.hom.hom)) x
-      = a • naiveCotangentExtOneMap k P (tensorRightMap P f.hom.hom) x
-    rw [tensorRightMap_smul]
+    change naiveCotangentExtOneMap k P (Examples.tensorRightMap P (a • f.hom.hom)) x
+      = a • naiveCotangentExtOneMap k P (Examples.tensorRightMap P f.hom.hom) x
+    rw [Examples.tensorRightMap_smul]
     exact naiveCotangentExtOneMap_smul k P (algebraMap k P a) _ x
 
 /-- The value of the receptacle at the rank-one module is the first Ext group with coefficients
 in `P` itself, `Ext¹_P(NL_{P/k}, P)`, through `P ⊗[k] k ≅ P`. -/
-public def naiveCotangentExtOneTensorFunctorObjRankOne :
+public def _root_.Stacks.Deformation.Examples.naiveCotangentExtOneTensorFunctorObjRankOne :
     naiveCotangentExtOne k P (P ⊗[k] (FGModuleCat.of k k).obj)
       ≃ₗ[P] naiveCotangentExtOne k P P :=
   naiveCotangentExtOneCongr k P (TensorProduct.AlgebraTensorModule.rid k P P)
@@ -322,13 +322,13 @@ primes. Then `Ext¹_P(NL_{P/k}, P ⊗[k] k)` is a finite-dimensional `k`-vector 
 This is `Deformation.Examples.finiteDimensional_naiveCotangentExtOne` transported along
 `P ⊗[k] k ≅ P`; the transport is `P`-linear, hence `k`-linear for the restricted scalars, which
 is why it carries finite-dimensionality. -/
-public theorem finiteDimensional_naiveCotangentExtOneTensorFunctor_obj_rankOne
+public theorem _root_.Stacks.Deformation.Examples.finiteDimensional_naiveCotangentExtOneTensorFunctor_obj_rankOne
     [Algebra.FiniteType k P]
     (hfinite : {q : PrimeSpectrum P | ¬ Algebra.IsSmoothAt k q.asIdeal}.Finite) :
-    FiniteDimensional k ((naiveCotangentExtOneTensorFunctor k P).obj (FGModuleCat.of k k)) := by
+    FiniteDimensional k ((Examples.naiveCotangentExtOneTensorFunctor k P).obj (FGModuleCat.of k k)) := by
   have : FiniteDimensional k (naiveCotangentExtOne k P P) :=
-    finiteDimensional_naiveCotangentExtOne k P hfinite
-  exact ((naiveCotangentExtOneTensorFunctorObjRankOne k P).symm.restrictScalars k).finiteDimensional
+    Examples.finiteDimensional_naiveCotangentExtOne k P hfinite
+  exact ((Examples.naiveCotangentExtOneTensorFunctorObjRankOne k P).symm.restrictScalars k).finiteDimensional
 
 end Functor
 

@@ -38,11 +38,13 @@ using the simplicial homotopy equivalence of the opposite objects.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 section SplitCechMaps
 
@@ -140,3 +142,4 @@ theorem cechConerve_homotopyEquivalent_const_of_section
     exact Relation.EqvGen.refl _
 
 end CategoryTheory.Arrow
+end Stacks

@@ -43,11 +43,11 @@ It also records the sibling relation of [Stacks, Tag 0FZZ] for exact functors
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
-open AlgebraicGeometry.CoherentModuleFunctors
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
+open _root_.Stacks.AlgebraicGeometry.CoherentModuleFunctors
 
 universe u
 
@@ -61,7 +61,7 @@ attribute [local instance 100000] CoherentAbelian.coherentModulesAbelian
 
 /-- **An invertible module on a regular Noetherian scheme, placed in degree zero, is perfect**: it
 is coherent ([Stacks, Tag 01XZ]). -/
-theorem isPerfect_single_of_isInvertible {X : Scheme.{u}} (hX : IsRegular X) [IsNoetherian X]
+theorem isPerfect_single_of_isInvertible {X : Scheme.{u}} (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X]
     (L : X.Modules) (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L) :
     IsPerfect (X := X.toRingedSpace) ((DerivedCategory.singleFunctor X.Modules 0).obj L) :=
   isPerfect_single_of_isCoherent X hX L
@@ -72,22 +72,22 @@ section PerfectRegularSource
 /-- **[Stacks, Tag 0FXU] as an inequality of properties of objects of `D(𝒪_Y)`.** On a Noetherian
 scheme every perfect object is bounded with coherent cohomology, so `D_perf(𝒪_Y)` is contained in
 `D^b_Coh(𝒪_Y)`. -/
-theorem _root_.AlgebraicGeometry.perfectInModules_le_derivedCategoryBBounded (Y : Scheme.{u})
-    [IsNoetherian Y] :
+theorem _root_.Stacks.AlgebraicGeometry.perfectInModules_le_derivedCategoryBBounded (Y : Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian Y] :
     perfectInModules Y ≤ DerivedCategoryB.derivedCategoryBBounded (coherentInModules Y) :=
   fun K hK => Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect Y K hK
 
 /-- The inclusion `Coh(𝒪_X) ⥤ D_perf(𝒪_X)` of the coherent modules placed in degree zero, on a
 quasi-compact regular scheme: the inclusion into `D^b_Coh(𝒪_X)` followed by the identification
 `D^b_Coh(𝒪_X) = D_perf(𝒪_X)` of [Stacks, Tag 0FDC]. -/
-def _root_.AlgebraicGeometry.perfectCoherentSingleFunctor {X : Scheme.{u}} (hX : IsRegular X)
+def _root_.Stacks.AlgebraicGeometry.perfectCoherentSingleFunctor {X : Scheme.{u}} (hX : IsRegular X)
     [CompactSpace X] :
     AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf ⥤
       (perfectInModules X).FullSubcategory :=
   boundedCoherentSingleFunctor X ⋙
     ObjectProperty.ιOfLE (perfectInModules_eq_derivedCategoryBBounded X hX).ge
 
-variable {X Y : Scheme.{u}} (hX : IsRegular X) [CompactSpace X] [IsNoetherian Y]
+variable {X Y : Scheme.{u}} (hX : IsRegular X) [CompactSpace X] [AlgebraicGeometry.IsNoetherian Y]
   (F F' : (perfectInModules X).FullSubcategory ⥤ (perfectInModules Y).FullSubcategory)
   [F.CommShift ℤ] [F.IsTriangulated] [F'.CommShift ℤ] [F'.IsTriangulated]
 
@@ -102,7 +102,7 @@ Noetherian, as a scheme of finite type over a field is). For `Y` regular as well
 (`AlgebraicGeometry.areSiblingsPerfect_iff_areSiblingsPerfectRegularSource`). -/
 @[stacks 0FZZ "the case of a regular source: siblings of exact functors \
 `D_perf(𝒪_X) ⥤ D_perf(𝒪_Y)` for `X` quasi-compact regular and `Y` Noetherian"]
-def _root_.AlgebraicGeometry.AreSiblingsPerfectRegularSource : Prop :=
+def _root_.Stacks.AlgebraicGeometry.AreSiblingsPerfectRegularSource : Prop :=
   AreSiblingsCoherent
     (ObjectProperty.ιOfLE (perfectInModules_eq_derivedCategoryBBounded X hX).ge ⋙ F ⋙
       ObjectProperty.ιOfLE (perfectInModules_le_derivedCategoryBBounded Y))
@@ -111,7 +111,7 @@ def _root_.AlgebraicGeometry.AreSiblingsPerfectRegularSource : Prop :=
 
 /-- **For a regular target the two readings of [Stacks, Tag 0FZZ] on `D_perf` agree**: the
 inclusion `D_perf(𝒪_Y) ⊆ D^b_Coh(𝒪_Y)` is then half of the identification of the two. -/
-theorem _root_.AlgebraicGeometry.areSiblingsPerfect_iff_areSiblingsPerfectRegularSource
+theorem _root_.Stacks.AlgebraicGeometry.areSiblingsPerfect_iff_areSiblingsPerfectRegularSource
     (hY : IsRegular Y) :
     AreSiblingsPerfect hX hY F F' ↔ AreSiblingsPerfectRegularSource hX F F' :=
   Iff.rfl
@@ -119,7 +119,7 @@ theorem _root_.AlgebraicGeometry.areSiblingsPerfect_iff_areSiblingsPerfectRegula
 /-- **Being siblings on `D_perf` of a regular Noetherian scheme, spelled out**: two exact functors
 `D_perf(𝒪_X) ⥤ D_perf(𝒪_Y)` are siblings exactly when their restrictions to the coherent modules
 are naturally isomorphic and their values at every perfect object are isomorphic. -/
-theorem _root_.AlgebraicGeometry.areSiblingsPerfectRegularSource_iff [IsNoetherian X] :
+theorem _root_.Stacks.AlgebraicGeometry.areSiblingsPerfectRegularSource_iff [AlgebraicGeometry.IsNoetherian X] :
     AreSiblingsPerfectRegularSource hX F F' ↔
       Nonempty (perfectCoherentSingleFunctor hX ⋙ F ≅ perfectCoherentSingleFunctor hX ⋙ F') ∧
         ∀ K, Nonempty (F.obj K ≅ F'.obj K) := by
@@ -143,7 +143,7 @@ end PerfectRegularSource
 
 section Siblings
 
-variable {X : Scheme.{u}} {hX : IsRegular X} [IsNoetherian X]
+variable {X : Scheme.{u}} {hX : IsRegular X} [AlgebraicGeometry.IsNoetherian X]
   (e : PerfectDerivedCategory X ≌ PerfectDerivedCategory X) [e.functor.CommShift ℤ]
   [e.inverse.CommShift ℤ] [e.functor.IsTriangulated]
   (hfix : ∀ (x : X) (hx : IsClosed ({x} : Set X)),
@@ -204,7 +204,7 @@ end Siblings
 section Field
 
 variable {k : Type u} [Field k] {X : Over (Spec (CommRingCat.of k))} [IsProper X.hom]
-  {hX : IsRegular X.left} [IsNoetherian X.left]
+  {hX : IsRegular X.left} [AlgebraicGeometry.IsNoetherian X.left]
 
 /-- **[Stacks, Tag 0G27] for an autoequivalence fixing the closed-point skyscrapers.** For `X`
 proper and regular over `k` and a `k`-linear exact autoequivalence `e` of `D_perf(𝒪_X)` with

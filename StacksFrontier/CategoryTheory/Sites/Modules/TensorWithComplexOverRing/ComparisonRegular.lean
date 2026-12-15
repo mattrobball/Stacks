@@ -35,11 +35,13 @@ unit is compatible with the degree-`k` identification `E ⟶ E[k]`
 * [Stacks Project, Tag 09LV](https://stacks.math.columbia.edu/tag/09LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -317,3 +319,4 @@ theorem isIso_tensorHomComparison_shift :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

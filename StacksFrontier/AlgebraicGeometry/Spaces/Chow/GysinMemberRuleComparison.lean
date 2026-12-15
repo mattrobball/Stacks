@@ -40,13 +40,15 @@ transported rule with the rules on `V` that the source's two cases use.
 * [Stacks Project, Tag 0ERA](https://stacks.math.columbia.edu/tag/0ERA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory MonoidalCategory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -415,3 +417,4 @@ end Member
 end AlgebraicGeometry.Space
 
 end
+end Stacks

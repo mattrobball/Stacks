@@ -53,13 +53,15 @@ as hypotheses avoids having to count the closed points of `ℙⁿ_K`.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A two-transitive action is transitive -/
 
@@ -140,14 +142,14 @@ theorem projectiveSpaceMatrixToAut_hom_apply (M : Matrix.GeneralLinearGroup (Fin
   rw [show (projectiveSpaceMatrixToAut K n M).asIso.hom = _ from
       projectiveSpaceLinearToAut_hom (Pi.basisFun K (Fin (n + 1)))
         (Matrix.GeneralLinearGroup.toLin M),
-    Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
+    AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The standard-basis identification of `𝐏(Fin (n + 1) → K)` with `ℙⁿ_K` recovers a point of
 `ℙⁿ_K` from its preimage. -/
 theorem projectiveSpaceOfModuleIso_hom_inv_apply (p : projectiveSpaceOverRing n (.of K)) :
     (projectiveSpaceOfModuleIso (Pi.basisFun K (Fin (n + 1)))).hom
         ((projectiveSpaceOfModuleIso (Pi.basisFun K (Fin (n + 1)))).inv p) = p :=
-  (Scheme.homeoOfIso (projectiveSpaceOfModuleIso (Pi.basisFun K (Fin (n + 1))))).apply_symm_apply p
+  (AlgebraicGeometry.Scheme.homeoOfIso (projectiveSpaceOfModuleIso (Pi.basisFun K (Fin (n + 1))))).apply_symm_apply p
 
 /-- That identification is injective on points in the direction used below. -/
 theorem projectiveSpaceOfModuleIso_inv_injective {p q : projectiveSpaceOverRing n (.of K)}
@@ -161,7 +163,7 @@ theorem isClosed_singleton_projectiveSpaceOfModuleIso_inv
     {p : projectiveSpaceOverRing n (.of K)} (hp : IsClosed ({p} : Set _)) :
     IsClosed ({(projectiveSpaceOfModuleIso (Pi.basisFun K (Fin (n + 1)))).inv p} : Set _) := by
   have h :=
-    (Scheme.homeoOfIso
+    (AlgebraicGeometry.Scheme.homeoOfIso
       (projectiveSpaceOfModuleIso (Pi.basisFun K (Fin (n + 1)))).symm).isClosedMap _ hp
   rwa [Set.image_singleton] at h
 
@@ -228,34 +230,34 @@ variable (K : Type u) [Field K] [IsAlgClosed K]
 /-- **A section of the structure morphism of a scheme locally of finite type over an
 algebraically closed field has a closed image point.** This is one half of
 `AlgebraicGeometry.pointEquivClosedPoint`. -/
-theorem isClosed_singleton_apply_closedPoint {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-    [LocallyOfFiniteType f] (p : Spec (.of K) ⟶ X) (hp : p ≫ f = 𝟙 _) :
+theorem isClosed_singleton_apply_closedPoint {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (p : AlgebraicGeometry.Spec (.of K) ⟶ X) (hp : p ≫ f = 𝟙 _) :
     IsClosed ({p (IsLocalRing.closedPoint K)} : Set X) :=
-  (pointEquivClosedPoint f ⟨p, hp⟩).property
+  (AlgebraicGeometry.pointEquivClosedPoint f ⟨p, hp⟩).property
 
 /-- **Two rational points with the same image point are equal**, over an algebraically closed
 field. This is `AlgebraicGeometry.ext_of_apply_closedPoint_eq`, restated as the contrapositive
 used below. -/
 @[ega "IV 10.10.3" "partial"]
-theorem apply_closedPoint_ne_of_ne {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-    [LocallyOfFiniteType f] {p q : Spec (.of K) ⟶ X} (hp : p ≫ f = 𝟙 _) (hq : q ≫ f = 𝟙 _)
+theorem apply_closedPoint_ne_of_ne {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType f] {p q : AlgebraicGeometry.Spec (.of K) ⟶ X} (hp : p ≫ f = 𝟙 _) (hq : q ≫ f = 𝟙 _)
     (hpq : p ≠ q) :
     p (IsLocalRing.closedPoint K) ≠ q (IsLocalRing.closedPoint K) := fun h =>
-  hpq (ext_of_apply_closedPoint_eq f hp hq h)
+  hpq (AlgebraicGeometry.ext_of_apply_closedPoint_eq f hp hq h)
 
 variable (n : ℕ)
 
 /-- Two `K`-rational points moved by a matrix agree once their image points do. -/
 private theorem comp_matrixToAut_hom_eq_of_apply_eq (M : Matrix.GeneralLinearGroup (Fin (n + 1)) K)
-    {a b : Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K)}
-    (ha : a ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
-    (hb : b ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
+    {a b : AlgebraicGeometry.Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K)}
+    (ha : a ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
+    (hb : b ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
     (h : (projectiveSpaceMatrixToAut K n M).asIso.hom (a (IsLocalRing.closedPoint K)) =
       b (IsLocalRing.closedPoint K)) :
     a ≫ (projectiveSpaceMatrixToAut K n M).asIso.hom = b :=
-  ext_of_apply_closedPoint_eq _
+  AlgebraicGeometry.ext_of_apply_closedPoint_eq _
     (by rw [Category.assoc, projectiveSpaceMatrixToAut_hom_comp_structureMorphism, ha]) hb
-    ((Scheme.Hom.comp_apply a _ _).trans h)
+    ((AlgebraicGeometry.Scheme.Hom.comp_apply a _ _).trans h)
 
 /-- **The matrix action on `ℙⁿ_K` carries any ordered pair of distinct `K`-rational points to any
 other**, for `K` algebraically closed.
@@ -264,11 +266,11 @@ This is the form the contraction step of [Stacks, Tag 0AEM] uses: the source arg
 points, and what it needs of the group `(GL_{2,k})^n` is exactly that its factors move a pair of
 distinct rational points of `ℙ¹` to any other such pair. -/
 theorem exists_comp_matrixToAut_hom_eq_and_eq
-    (a b c d : Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K))
-    (ha : a ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
-    (hb : b ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
-    (hc : c ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
-    (hd : d ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
+    (a b c d : AlgebraicGeometry.Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K))
+    (ha : a ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
+    (hb : b ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
+    (hc : c ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
+    (hd : d ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
     (hab : a ≠ b) (hcd : c ≠ d) :
     ∃ M : Matrix.GeneralLinearGroup (Fin (n + 1)) K,
       a ≫ (projectiveSpaceMatrixToAut K n M).asIso.hom = c ∧
@@ -287,12 +289,12 @@ theorem exists_comp_matrixToAut_hom_eq_and_eq
 /-- **The matrix action on `ℙⁿ_K` is transitive on the `K`-rational points**, given a pair of
 distinct rational points to start from. -/
 theorem exists_comp_matrixToAut_hom_eq
-    {u v : Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K)}
-    (hu : u ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
-    (hv : v ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _) (huv : u ≠ v)
-    (a b : Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K))
-    (ha : a ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _)
-    (hb : b ≫ (projectiveSpaceOverRing n (.of K) ↘ Spec (.of K)) = 𝟙 _) :
+    {u v : AlgebraicGeometry.Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K)}
+    (hu : u ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
+    (hv : v ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _) (huv : u ≠ v)
+    (a b : AlgebraicGeometry.Spec (.of K) ⟶ projectiveSpaceOverRing n (.of K))
+    (ha : a ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _)
+    (hb : b ≫ (projectiveSpaceOverRing n (.of K) ↘ AlgebraicGeometry.Spec (.of K)) = 𝟙 _) :
     ∃ M : Matrix.GeneralLinearGroup (Fin (n + 1)) K,
       a ≫ (projectiveSpaceMatrixToAut K n M).asIso.hom = b := by
   obtain ⟨M, hM⟩ := exists_matrixToAut_apply_eq K n
@@ -309,3 +311,4 @@ end RationalPoints
 end AlgebraicGeometry
 
 end
+end Stacks

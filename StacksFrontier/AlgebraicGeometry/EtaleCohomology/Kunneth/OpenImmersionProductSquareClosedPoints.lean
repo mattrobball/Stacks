@@ -49,18 +49,18 @@ not closed, then it is invertible at every geometric point lying over a non-clos
 of `Y ×_K X` is closed if and only if its images in `X` and in `Y` are. -/
 theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed (i : ℕ)
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
-    (hX : ∀ z : GeometricPoint (pullback sY sX),
+    (hX : ∀ z : AlgebraicGeometry.GeometricPoint (pullback sY sX),
       ¬ IsClosed ({pullback.snd sY sX (z.hom default)} : Set X) →
         IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
           (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)))
-    (hY : ∀ z : GeometricPoint (pullback sY sX),
+    (hY : ∀ z : AlgebraicGeometry.GeometricPoint (pullback sY sX),
       ¬ IsClosed ({pullback.fst sY sX (z.hom default)} : Set Y) →
         IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
           (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)))
-    (z : GeometricPoint (pullback sY sX)) (hz : ¬ IsClosed ({z.hom default} : Set _)) :
+    (z : AlgebraicGeometry.GeometricPoint (pullback sY sX)) (hz : ¬ IsClosed ({z.hom default} : Set _)) :
     IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
       (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)) := by
-  rw [isClosed_singleton_pullback_iff, not_and_or] at hz
+  rw [AlgebraicGeometry.isClosed_singleton_pullback_iff, not_and_or] at hz
   rcases hz with hz | hz
   · exact hY z hz
   · exact hX z hz
@@ -72,15 +72,15 @@ in `X` or in `Y` is not closed, and at every geometric point lying over a closed
 base change map is invertible. -/
 theorem isIso_higherBaseChangeMapAb_of_closedPoints (i : ℕ)
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
-    (hX : ∀ z : GeometricPoint (pullback sY sX),
+    (hX : ∀ z : AlgebraicGeometry.GeometricPoint (pullback sY sX),
       ¬ IsClosed ({pullback.snd sY sX (z.hom default)} : Set X) →
         IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
           (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)))
-    (hY : ∀ z : GeometricPoint (pullback sY sX),
+    (hY : ∀ z : AlgebraicGeometry.GeometricPoint (pullback sY sX),
       ¬ IsClosed ({pullback.fst sY sX (z.hom default)} : Set Y) →
         IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
           (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)))
-    (hc : ∀ z : GeometricPoint (pullback sY sX), IsClosed ({z.hom default} : Set _) →
+    (hc : ∀ z : AlgebraicGeometry.GeometricPoint (pullback sY sX), IsClosed ({z.hom default} : Set _) →
       IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
         (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕))) :
     IsIso ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)

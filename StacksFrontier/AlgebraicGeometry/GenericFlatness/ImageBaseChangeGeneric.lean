@@ -53,8 +53,8 @@ namespace Stacks.GenericFlatness
 /-- Finite presentation over the base is stable under base change. -/
 @[sga "3 III 0.13" "partial"]
 theorem finitePresentation_pullback {S T : Scheme.{u}} (g : T ⟶ S)
-    (X : Over S) (hX : FinitePresentation X.hom) :
-    FinitePresentation ((Over.pullback g).obj X).hom := by
+    (X : Over S) (hX : AlgebraicGeometry.FinitePresentation X.hom) :
+    AlgebraicGeometry.FinitePresentation ((Over.pullback g).obj X).hom := by
   obtain ⟨hlfp, hqc, hqs⟩ := hX
   change LocallyOfFinitePresentation (pullback.snd X.hom g) ∧
     QuasiCompact (pullback.snd X.hom g) ∧ QuasiSeparated (pullback.snd X.hom g)
@@ -114,12 +114,12 @@ schemes of finite type over an integral Noetherian affine base, formation of the
 image commutes with arbitrary base change after restricting the base to a suitable nonempty
 standard open. -/
 theorem exists_good_open_of_isAffine
-    {T : Scheme.{u}} [IsNoetherian T] [IsIntegral T] [IsAffine T]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsIntegral T] [IsAffine T]
     (X Y : Over T) [IsAffine X.left] [IsAffine Y.left] (f : X ⟶ Y)
     (hX : X.hom.appTop.hom.FiniteType)
     (hY : Y.hom.appTop.hom.FiniteType) :
     ∃ U : T.Opens, Nonempty U ∧
-      ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
+      AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
   let R := Γ(T, ⊤)
   let A := Γ(Y.left, ⊤)
   let B := Γ(X.left, ⊤)
@@ -228,11 +228,11 @@ theorem exists_affine_source_cover {T : Scheme.{u}} (X : Over T) [CompactSpace X
 /-- The integral affine case with affine target and merely quasi-compact source: replace the
 source by the disjoint union of an affine cover, which has the same scheme-theoretic image. -/
 theorem exists_good_open_of_isAffine_target
-    {T : Scheme.{u}} [IsNoetherian T] [IsIntegral T] [IsAffine T]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsIntegral T] [IsAffine T]
     (X Y : Over T) [IsAffine Y.left] (f : X ⟶ Y)
     [CompactSpace X.left] [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom] :
     ∃ U : T.Opens, Nonempty U ∧
-      ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
+      AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
   obtain ⟨Z, p, 𝒰, _, _, _, l, hl⟩ := exists_affine_source_cover X
   have : LocallyOfFiniteType Z.hom := by
     rw [← p.w]
@@ -326,11 +326,11 @@ finitely many resulting good opens of the irreducible base meet in a nonempty on
 kernel ideal sheaves glue is the statement that an ideal sheaf is determined by its inverse
 images along an open cover. -/
 theorem exists_good_open_of_isIntegral
-    (T : Scheme.{u}) [IsNoetherian T] [IsIntegral T] [IsAffine T]
+    (T : Scheme.{u}) [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsIntegral T] [IsAffine T]
     (X Y : Over T) (f : X ⟶ Y)
-    (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom) :
+    (hX : AlgebraicGeometry.FinitePresentation X.hom) (hY : AlgebraicGeometry.FinitePresentation Y.hom) :
     ∃ U : T.Opens, Nonempty U ∧
-      ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
+      AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
   have : QuasiSeparated Y.hom := hY.2.2
   have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
   have : QuasiCompact X.hom := hX.2.1
@@ -352,7 +352,7 @@ theorem exists_good_open_of_isIntegral
   have hpb (i : 𝒰.I₀) : IsPullback (fi i).left (ai i).left (bi i).left f.left :=
     (IsPullback.of_hasPullback f.left (𝒰.f i)).flip
   have hgood (i : 𝒰.I₀) : ∃ U : T.Opens, Nonempty U ∧
-      ImageCommutesWithBaseChange ((Over.pullback U.ι).map (fi i)) := by
+      AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback U.ι).map (fi i)) := by
     have : IsAffine (Yi i).left := by
       change IsAffine (𝒰.X i)
       infer_instance
@@ -371,10 +371,10 @@ theorem exists_good_open_of_isIntegral
       infer_instance
     exact exists_good_open_of_isAffine_target (Xi i) (Yi i) (fi i)
   have hmono : ∀ (i : 𝒰.I₀) {U V : T.Opens}, V ≤ U →
-      ImageCommutesWithBaseChange ((Over.pullback U.ι).map (fi i)) →
-      ImageCommutesWithBaseChange ((Over.pullback V.ι).map (fi i)) := by
+      AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback U.ι).map (fi i)) →
+      AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback V.ι).map (fi i)) := by
     intro i U V hVU hfU
-    have h : ImageCommutesWithBaseChange
+    have h : AlgebraicGeometry.ImageCommutesWithBaseChange
         ((Over.pullback (T.homOfLE hVU ≫ U.ι)).map (fi i)) :=
       imageCommutesWithBaseChange_comp U.ι (T.homOfLE hVU) hfU
     intro T'' g
@@ -382,10 +382,10 @@ theorem exists_good_open_of_isIntegral
     rw [T.homOfLE_ι hVU] at hval
     exact hval
   obtain ⟨U, hUne, hU⟩ : ∃ U : T.Opens, Nonempty U ∧
-      ∀ i, ImageCommutesWithBaseChange ((Over.pullback U.ι).map (fi i)) :=
+      ∀ i, AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback U.ι).map (fi i)) :=
     exists_nonempty_open_forall_of_finite
       (P := fun i (V : T.Opens) ↦
-        ImageCommutesWithBaseChange ((Over.pullback (Scheme.Opens.ι V)).map (fi i)))
+        AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback (Scheme.Opens.ι V)).map (fi i)))
       hmono hgood
   refine ⟨U, hUne, ?_⟩
   let X0 := (Over.pullback U.ι).obj X
@@ -397,7 +397,7 @@ theorem exists_good_open_of_isIntegral
   let bi0 (i : 𝒰.I₀) := (Over.pullback U.ι).map (bi i)
   let 𝒞 := overPullbackOpenCover Y 𝒰 U.ι
   have hCf (i : 𝒰.I₀) : 𝒞.f i = (bi0 i).left := rfl
-  change ImageCommutesWithBaseChange f0
+  change AlgebraicGeometry.ImageCommutesWithBaseChange f0
   intro T' g
   let f1 := (Over.pullback g).map f0
   let Yi1 (i : 𝒰.I₀) := (Over.pullback g).obj (Yi0 i)
@@ -469,8 +469,8 @@ theorem exists_good_open_of_isIntegral
 
 /-- A nonempty reduced Noetherian scheme has a nonempty integral affine open subscheme. -/
 theorem exists_nonempty_integral_affine_open (T : Scheme.{u})
-    [IsNoetherian T] [IsReduced T] [Nonempty T] :
-    ∃ U : T.Opens, IsAffineOpen U ∧ Nonempty U ∧ IsIntegral U.toScheme := by
+    [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsReduced T] [Nonempty T] :
+    ∃ U : T.Opens, IsAffineOpen U ∧ Nonempty U ∧ AlgebraicGeometry.IsIntegral U.toScheme := by
   classical
   let x : T := Classical.choice inferInstance
   obtain ⟨V, hV, ⟨y, hy⟩, hVC⟩ :=
@@ -488,14 +488,14 @@ theorem exists_nonempty_integral_affine_open (T : Scheme.{u})
 between schemes of finite presentation becomes compatible with arbitrary base change after
 restricting the base to a nonempty open subscheme. -/
 theorem exists_good_open_of_isReduced
-    (T : Scheme.{u}) [IsNoetherian T] [IsReduced T] [Nonempty T]
+    (T : Scheme.{u}) [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsReduced T] [Nonempty T]
     (X Y : Over T) (f : X ⟶ Y)
-    (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom) :
+    (hX : AlgebraicGeometry.FinitePresentation X.hom) (hY : AlgebraicGeometry.FinitePresentation Y.hom) :
     ∃ U : T.Opens, Nonempty U ∧
-      ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
+      AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback U.ι).map f) := by
   obtain ⟨V, hV, hVne, hVint⟩ := exists_nonempty_integral_affine_open T
   have : IsAffine V.toScheme := hV
-  have : IsNoetherian V.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := ⟨⟩
   obtain ⟨U, hUne, hU⟩ := exists_good_open_of_isIntegral V.toScheme
     ((Over.pullback V.ι).obj X) ((Over.pullback V.ι).obj Y)
     ((Over.pullback V.ι).map f)
@@ -504,7 +504,7 @@ theorem exists_good_open_of_isReduced
   have hw : Nonempty W := by
     obtain ⟨x⟩ := hUne
     exact ⟨⟨V.ι x.val, x.val, x.property, rfl⟩⟩
-  have hp : ImageCommutesWithBaseChange ((Over.pullback (U.ι ≫ V.ι)).map f) :=
+  have hp : AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback (U.ι ≫ V.ι)).map f) :=
     imageCommutesWithBaseChange_of_isIso
       ((Over.pullbackComp U.ι V.ι).app X) ((Over.pullbackComp U.ι V.ι).app Y)
       ((Over.pullbackComp U.ι V.ι).hom.naturality f) hU

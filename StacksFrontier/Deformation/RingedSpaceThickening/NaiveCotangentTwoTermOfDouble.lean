@@ -40,10 +40,11 @@ triangle comes from `CochainComplex.doubleTriangleQ_distinguished`, which identi
 by `f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated HomologicalComplex
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.HomologicalComplex
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 universe w v u
 
@@ -136,3 +137,4 @@ theorem ofDoubleNegOne_obj :
 end AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm
 
 end
+end Stacks

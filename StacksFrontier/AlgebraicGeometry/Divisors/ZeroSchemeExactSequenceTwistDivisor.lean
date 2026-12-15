@@ -60,7 +60,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] schemeModulesMonoidal schemeModulesSymmetric
+attribute [local instance] Stacks.AlgebraicGeometry.schemeModulesMonoidal Stacks.AlgebraicGeometry.schemeModulesSymmetric
 
 variable {X : Scheme.{u}}
 
@@ -76,7 +76,7 @@ unit of the pullback–pushforward adjunction.
 This is verbatim the conclusion of
 `AlgebraicGeometry.shortExact_zeroScheme_twist_of_isRegularSection`, except that the subscheme is
 an argument instead of being `zeroScheme X L (s.eval (op ⊤))`. -/
-def IsShortExactTwistSequence (I : X.IdealSheafData) (L M : X.Modules) (s : L.sections) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.IsShortExactTwistSequence (I : X.IdealSheafData) (L M : X.Modules) (s : L.sections) : Prop :=
   let i := I.subschemeι
   let f : M ⟶ M ⊗ L := (ρ_ M).inv ≫ M ◁ L.unitHomEquiv.symm s
   let g : (M ⊗ L : X.Modules) ⟶ (Scheme.Modules.pushforward i).obj
@@ -86,12 +86,12 @@ def IsShortExactTwistSequence (I : X.IdealSheafData) (L M : X.Modules) (s : L.se
 
 /-- **The twisted form of [Stacks, Tag 0C6K], second assertion, as
 `AlgebraicGeometry.IsShortExactTwistSequence`.** -/
-theorem isShortExactTwistSequence_zeroScheme (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
-    (hs : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s) (M : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M] :
-    IsShortExactTwistSequence (zeroScheme X L (s.eval (op ⊤))) L M s :=
-  shortExact_zeroScheme_twist_of_isRegularSection X L s hs M
+theorem _root_.Stacks.AlgebraicGeometry.isShortExactTwistSequence_zeroScheme (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
+    (hs : Stacks.AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property s) (M : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M] :
+    Stacks.AlgebraicGeometry.IsShortExactTwistSequence (Stacks.AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))) L M s :=
+  Stacks.AlgebraicGeometry.shortExact_zeroScheme_twist_of_isRegularSection X L s hs M
 
 end AlgebraicGeometry
 
@@ -99,8 +99,8 @@ namespace Stacks.Divisors
 
 open _root_.AlgebraicGeometry
 
-attribute [local instance] _root_.AlgebraicGeometry.schemeModulesMonoidal
-  _root_.AlgebraicGeometry.schemeModulesSymmetric
+attribute [local instance] AlgebraicGeometry.schemeModulesMonoidal
+  AlgebraicGeometry.schemeModulesSymmetric
 
 variable {X : Scheme.{u}} (D : X.IdealSheafData) [hD : IsEffectiveCartierDivisor D]
 
@@ -119,8 +119,8 @@ section: the two agree by `Stacks.Divisors.zeroScheme_canonicalSections`. At `M 
 `𝒪_X ⊗ 𝒪_X(D)` with `𝒪_X(D)`. -/
 theorem isShortExactTwistSequence_canonicalSections (M : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M] :
-    IsShortExactTwistSequence D (modulesInvertibleSheaf D) M (canonicalSections D) := by
-  have key := isShortExactTwistSequence_zeroScheme (modulesInvertibleSheaf D)
+    AlgebraicGeometry.IsShortExactTwistSequence D (modulesInvertibleSheaf D) M (canonicalSections D) := by
+  have key := AlgebraicGeometry.isShortExactTwistSequence_zeroScheme (modulesInvertibleSheaf D)
     (canonicalSections D) (isRegularSection_canonicalSections D) M
   rwa [zeroScheme_canonicalSections D] at key
 

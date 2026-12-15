@@ -63,7 +63,7 @@ the ideal-sheaf statement is obtained the same way, from
 theorem baseIdeal_pow_sq_le_pow_succ (p : U ⟶ Spec (CommRingCat.of A)) (I : Ideal A) {i : ℕ}
     (hi : 1 ≤ i) : (baseIdeal p I ^ i) ^ 2 ≤ baseIdeal p I ^ (i + 1) := by
   rw [← pow_mul]
-  exact Scheme.IdealSheafData.pow_le_pow_of_le _ (by omega)
+  exact AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le _ (by omega)
 
 /-- **Over an Artinian local base the tower of square-zero extensions is finite, of length the
 order of nilpotence of `𝔪`.**

@@ -52,17 +52,19 @@ of Stacks 04ZN to the corresponding square of `𝒳` and `𝒳'`, and applies St
 * [Stacks Project, Tag 0CQ1](https://stacks.math.columbia.edu/tag/0CQ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 
@@ -71,8 +73,8 @@ theorem isSurjectiveFlatLocallyOfFinitePresentation_quotientChart
     {Y : AlgebraicSpaces B S hS} {G : GroupoidInAlgebraicSpaces B S hS Y}
     (hG : GroupoidInAlgebraicSpaces.IsSmooth B S hS G)
     (hdiag : HasRepresentableDiagonal B S hS (quotientStackCFG B S hS G))
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence (quotientStack G) 𝒳.val) :
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (e : CategoryTheory.BasedCategory.Equivalence (quotientStack G) 𝒳.val) :
     IsSurjectiveFlatLocallyOfFinitePresentation B S hS
       (Bicategory.InducedBicategory.mkHom (BasedFunctor.comp (quotientStackProjection G)
         e.functor) : fibredCategory B S hS G.objects.obj ⟶ 𝒳) := by
@@ -87,7 +89,7 @@ theorem isSurjectiveFlatLocallyOfFinitePresentation_quotientChart
     Bicategory.InducedBicategory.mkHom (BasedFunctor.comp (quotientStackProjection G) e.functor)
   let α : BasedFunctor.comp a (quotientStackProjectionHom G).hom ≅
       BasedFunctor.comp g.hom e.inverse :=
-    (BasedCategory.isoWhiskerLeft (quotientStackProjection G) e.unitIso).symm
+    (CategoryTheory.BasedCategory.isoWhiskerLeft (quotientStackProjection G) e.unitIso).symm
   have : Functor.IsEquivalence a.toFunctor :=
     (ULiftHom.equiv (C := (fibredCategory B S hS G.objects.obj).val.obj)).isEquivalence_functor
   have : Functor.IsEquivalence e.inverse.toFunctor := e.symm.equiv.isEquivalence_functor
@@ -106,9 +108,9 @@ section Square
 
 variable {Y : AlgebraicSpaces B S hS} {G G' : GroupoidInAlgebraicSpaces B S hS Y}
   (φ : GroupoidInAlgebraicSpaces.Hom G G')
-  {𝒳 𝒳' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-  (e : BasedCategory.Equivalence 𝒳.val (quotientStack G))
-  (e' : BasedCategory.Equivalence (quotientStack G') 𝒳'.val)
+  {𝒳 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+  (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val (quotientStack G))
+  (e' : CategoryTheory.BasedCategory.Equivalence (quotientStack G') 𝒳'.val)
 
 /-- The chart `U' ⟶ [U'/R'] ≃ 𝒳'` of a model of a quotient stack. -/
 noncomputable abbrev modelChart : fibredCategory B S hS G'.objects.obj ⟶ 𝒳' :=
@@ -130,47 +132,47 @@ noncomputable abbrev functorialityCellBased :
 /-- The 2-commutative square `U ⟶ U'`, `U ⟶ [U/R] ≃ 𝒳` over `U' ⟶ 𝒳'`, `𝒳 ⟶ 𝒳'` whose 2-fibre
 product property is Stacks 04ZN read on the models. -/
 noncomputable def modelSquare :
-    Bicategory.TwoCommSq (modelChart (G' := G') e') (modelMap φ e e') where
+    CategoryTheory.Bicategory.TwoCommSq (modelChart (G' := G') e') (modelMap φ e e') where
   pt := fibredCategory B S hS G.objects.obj
   fst := Bicategory.InducedBicategory.mkHom (objectSpaceMap φ)
   snd := Bicategory.InducedBicategory.mkHom
     (BasedFunctor.comp (quotientStackProjection G) e.inverse)
   iso := Bicategory.InducedBicategory.isoMk
-    ((BasedCategory.isoWhiskerRight (functorialityCellBased φ) e'.functor).symm ≪≫
-      BasedCategory.isoWhiskerRight (BasedCategory.isoWhiskerRight
-        (BasedCategory.isoWhiskerLeft (quotientStackProjection G) e.counitIso).symm
+    ((CategoryTheory.BasedCategory.isoWhiskerRight (functorialityCellBased φ) e'.functor).symm ≪≫
+      CategoryTheory.BasedCategory.isoWhiskerRight (CategoryTheory.BasedCategory.isoWhiskerRight
+        (CategoryTheory.BasedCategory.isoWhiskerLeft (quotientStackProjection G) e.counitIso).symm
           (quotientStackMap φ)) e'.functor)
 
 /-- The comparison of the square of Stacks 04ZN read on the models with the square of Stacks 04ZN
 itself: the 2-fibre product of the models, carried by the two equivalences onto the 2-fibre
 product of the quotient stacks. -/
 noncomputable abbrev modelComparison :
-    TwoFibreProductOver (fibredCategory B S hS G'.objects.obj).val.p 𝒳.val.p 𝒳'.val.p
+    CategoryTheory.TwoFibreProductOver (fibredCategory B S hS G'.objects.obj).val.p 𝒳.val.p 𝒳'.val.p
         (modelChart (G' := G') e').hom.toFunctor (modelMap φ e e').hom.toFunctor ⥤
       functorialityTwoFibreProductObj φ :=
-  TwoFibreProductOver.swap _ _ _ _ _ ⋙
-  TwoFibreProductOver.mapBase (pT := 𝒳.val.p) (p𝒜 := (fibredCategory B S hS G'.objects.obj).val.p)
+  CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _ ⋙
+  CategoryTheory.TwoFibreProductOver.mapBase (pT := 𝒳.val.p) (p𝒜 := (fibredCategory B S hS G'.objects.obj).val.p)
     _ _ e'.inverse.toFunctor e'.inverse.w ⋙
-  TwoFibreProductOver.reindex (p𝒴 := (fibredCategory B S hS G'.objects.obj).val.p)
+  CategoryTheory.TwoFibreProductOver.reindex (p𝒴 := (fibredCategory B S hS G'.objects.obj).val.p)
     (F' := e.functor.toFunctor ⋙ (quotientStackMap φ).toFunctor)
     (Functor.isoWhiskerLeft (e.functor.toFunctor ⋙ (quotientStackMap φ).toFunctor)
-      (BasedFunctor.toFunctorIso e'.functor e'.inverse e'.unitIso)) (fun x => by
+      (CategoryTheory.BasedFunctor.toFunctorIso e'.functor e'.inverse e'.unitIso)) (fun x => by
         have h := e'.unitIso.hom.isHomLift' ((quotientStackMap φ).obj (e.functor.obj x))
         rwa [BasedFunctor.w_obj, BasedFunctor.w_obj] at h) ⋙
-  TwoFibreProductOver.precomposeFst _ _ _ _ _ _ e.functor.toFunctor e.functor.w ⋙
-  TwoFibreProductOver.swap _ _ _ _ _ ⋙
-  TwoFibreProductOver.reindex (p𝒴 := (quotientStack G).p)
+  CategoryTheory.TwoFibreProductOver.precomposeFst _ _ _ _ _ _ e.functor.toFunctor e.functor.w ⋙
+  CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _ ⋙
+  CategoryTheory.TwoFibreProductOver.reindex (p𝒴 := (quotientStack G).p)
     (F := (quotientStackProjection G').toFunctor ⋙ e'.functor.toFunctor ⋙ e'.inverse.toFunctor)
     (F' := (ULiftHom.up : (fibredCategory B S hS G'.objects.obj).val.obj ⥤ _) ⋙
           (liftedQuotientStackProjection G').toFunctor)
     (Functor.isoWhiskerLeft (quotientStackProjection G').toFunctor
-      (BasedFunctor.toFunctorIso e'.functor e'.inverse e'.unitIso)) (fun x => by
+      (CategoryTheory.BasedFunctor.toFunctorIso e'.functor e'.inverse e'.unitIso)) (fun x => by
         have h := e'.unitIso.hom.isHomLift' ((quotientStackProjection G').obj x)
         rwa [BasedFunctor.w_obj] at h) ⋙
-  TwoFibreProductOver.precomposeFst (fibredCategory B S hS G'.objects.obj).val.p
+  CategoryTheory.TwoFibreProductOver.precomposeFst (fibredCategory B S hS G'.objects.obj).val.p
     (liftedFibredCategory G'.objects).p _ _ _ _
     (ULiftHom.up : (fibredCategory B S hS G'.objects.obj).val.obj ⥤ _) rfl ⋙
-  TwoFibreProductOver.swap _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _
 
 /-- **The comparison of the two 2-fibre products is an equivalence**: it is a composite of two
 exchanges of factors, a change of target along an equivalence, two reindexings along
@@ -184,30 +186,30 @@ theorem isEquivalence_modelComparison : (modelComparison φ e e').IsEquivalence 
   unfold modelComparison
   refine @Functor.isEquivalence_trans _ _ _ _ _ _ _ _ inferInstance <|
     @Functor.isEquivalence_trans _ _ _ _ _ _ _ _
-      (TwoFibreProductOver.isEquivalence_mapBase e'.inverse.w) <|
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase e'.inverse.w) <|
     @Functor.isEquivalence_trans _ _ _ _ _ _ _ _
-      (TwoFibreProductOver.isEquivalence_reindex _ _) <|
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_reindex _ _) <|
     @Functor.isEquivalence_trans _ _ _ _ _ _ _ _
-      (TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _ hW hX hQ
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _ hW hX hQ
         e.equiv.isEquivalence_functor (quotientStackMap φ).w) <|
     @Functor.isEquivalence_trans _ _ _ _ _ _ _ _ inferInstance <|
     @Functor.isEquivalence_trans _ _ _ _ _ _ _ _
-      (TwoFibreProductOver.isEquivalence_reindex _ _) <|
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_reindex _ _) <|
     @Functor.isEquivalence_trans _ _ _ _ _ _ _ _
-      (TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _ hQ hW hL
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _ hQ hW hL
         (ULiftHom.equiv (C := (fibredCategory B S hS G'.objects.obj).val.obj)).isEquivalence_functor
         (liftedQuotientStackProjection G').w) inferInstance
 
 /-- The comparison 1-morphism of the square of models, followed by the comparison of the two
 2-fibre products, is the comparison 1-morphism of the square of Stacks 04ZN. -/
 noncomputable def modelComparisonIso :
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
       (modelChart (G' := G') e') (modelMap φ e e') (modelSquare φ e e')).hom.toFunctor ⋙
         modelComparison φ e e' ≅
       (ULiftHom.up : (fibredCategory B S hS G.objects.obj).val.obj ⥤ _) ⋙
         functorialityComparison φ :=
-  NatIso.ofComponents (fun u => TwoFibreProductOver.isoMkVertical
-    ((BasedFunctor.toFunctorIso e.inverse e.functor e.counitIso).app
+  NatIso.ofComponents (fun u => CategoryTheory.TwoFibreProductOver.isoMkVertical
+    ((CategoryTheory.BasedFunctor.toFunctorIso e.inverse e.functor e.counitIso).app
       ((quotientStackProjection G).obj u)) (Iso.refl _)
     (e.counitIso.hom.isHomLift' ((quotientStackProjection G).obj u))
     (IsHomLift.id rfl) (by
@@ -241,10 +243,10 @@ noncomputable def modelComparisonIso :
           (CategoryTheory.Functor.map_id (liftedQuotientStackProjection G').toFunctor _).symm))
     (by
     intro u v f
-    apply TwoFibreProductOver.Hom.ext'
-    · simp only [TwoFibreProductOver.comp_a]
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
+    · simp only [CategoryTheory.TwoFibreProductOver.comp_a]
       exact e.counitIso.hom.toNatTrans.naturality ((quotientStackProjection G).toFunctor.map f)
-    · rw [TwoFibreProductOver.comp_b, TwoFibreProductOver.comp_b]
+    · rw [CategoryTheory.TwoFibreProductOver.comp_b, CategoryTheory.TwoFibreProductOver.comp_b]
       change _ ≫ 𝟙 _ = 𝟙 _ ≫ _
       rw [Category.comp_id]
       exact (Category.id_comp _).symm)
@@ -254,7 +256,7 @@ noncomputable def modelComparisonIso :
 noncomputable def isTwoFibreProduct_modelSquare
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G.source.hom G'.source.hom
       φ.toGroupoidHom.mapObjects) :
-    Bicategory.IsTwoFibreProduct (modelSquare φ e e') := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (modelSquare φ e e') := by
   have h₁ := isEquivalence_functorialityComparison φ hφ
   have h₂ : ((ULiftHom.up : (fibredCategory B S hS G.objects.obj).val.obj ⥤ _) ⋙
       functorialityComparison φ).IsEquivalence :=
@@ -262,9 +264,9 @@ noncomputable def isTwoFibreProduct_modelSquare
       (ULiftHom.equiv (C := (fibredCategory B S hS G.objects.obj).val.obj)).isEquivalence_functor
       h₁
   have h₃ := @Functor.isEquivalence_of_iso _ _ _ _ _ _ (modelComparisonIso φ e e').symm h₂
-  exact Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  exact CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
       (modelSquare φ e e'))
     (@Functor.isEquivalence_of_comp_right _ _ _ _ _ _ _ (modelComparison φ e e')
       (isEquivalence_modelComparison φ e e') h₃)
@@ -283,8 +285,8 @@ stack. For algebraic stacks `𝒳 ≃ [U/R]` and `𝒳' ≃ [U'/R']`, the induce
 closed immersion, by Stacks 0503 for closed immersions
 (`AlgebraicStacks.isClosedImmersion_iff_exists_isClosedImmersion_representingMap`). -/
 theorem isClosedImmersion_modelMap {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
-    (e : BasedCategory.Equivalence 𝒳.val.val (quotientStack G))
-    (e' : BasedCategory.Equivalence (quotientStack G') 𝒳'.val.val)
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val.val (quotientStack G))
+    (e' : CategoryTheory.BasedCategory.Equivalence (quotientStack G') 𝒳'.val.val)
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G.source.hom G'.source.hom
       φ.toGroupoidHom.mapObjects)
     (hU : Space.IsClosedImmersion B S hS φ.toGroupoidHom.mapObjects)
@@ -313,8 +315,8 @@ theorem isClosedImmersion_modelMap {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
 theorem exists_isClosedImmersion_of_models {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
     (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
-    (e : BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G))
-    (e' : BasedCategory.EquivalenceOver (quotientStackToBase G') f'.hom.hom)
+    (e : CategoryTheory.BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G))
+    (e' : CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G') f'.hom.hom)
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G.source.hom G'.source.hom
       φ.toGroupoidHom.mapObjects)
     (hU : Space.IsClosedImmersion B S hS φ.toGroupoidHom.mapObjects)
@@ -324,7 +326,7 @@ theorem exists_isClosedImmersion_of_models {𝒳 𝒳' : AlgebraicStacks.{u, w} 
   refine ⟨Bicategory.InducedBicategory.mkHom (modelMap φ e.equiv e'.equiv),
     isClosedImmersion_modelMap φ e.equiv e'.equiv hφ hU hG' halg', ⟨?_⟩⟩
   exact isoMkAlgebraicStacks B S hS
-    (BasedCategory.isoWhiskerLeft (BasedFunctor.comp e.equiv.functor (quotientStackMap φ))
+    (CategoryTheory.BasedCategory.isoWhiskerLeft (BasedFunctor.comp e.equiv.functor (quotientStackMap φ))
       e'.compIso ≪≫
     eqToIso (congrArg (BasedFunctor.comp e.equiv.functor)
       (quotientStackMap_comp_quotientStackToBase φ)) ≪≫ e.compIso)
@@ -350,16 +352,16 @@ theorem exists_closedImmersion_stageModel_of_isFiniteType
     (hlft : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (h𝒳qc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
     (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
           B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     ∃ (G : GroupoidInAlgebraicSpaces B S hS D.limitSpace) (Δ : G.LimitDescent),
       Space.IsQuasiSeparated B S hS G.objectsToBase.hom ∧
       Space.IsQuasiSeparated B S hS G.arrowsToBase.hom ∧
-      Nonempty (BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) ∧
+      Nonempty (CategoryTheory.BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) ∧
       ∀ (i : I) (h : Δ.index ≤ i),
         ∃ M : QuotientStackModel.{u, w} (D.stageSpace i) (Δ.stageGroupoid i h),
         AlgebraicStacks.IsFinitePresentation B S hS M.structureMorphism ∧
@@ -399,3 +401,4 @@ end Stage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

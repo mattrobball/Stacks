@@ -91,16 +91,18 @@ structure, and seating it by name is what lets the two actions be compared by `r
 * [Stacks Project, Tag 01SA](https://stacks.math.columbia.edu/tag/01SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     {V' V : SmallEtale B S hS X.obj} (h : V' ⟶ V)
 
@@ -111,14 +113,14 @@ open cuts out.**  This is `AlgebraicGeometry.Scheme.restrictFunctorΓ`, read thr
 `AlgebraicGeometry.Space.openChartFunctor_comp_toScheme`, as a ring isomorphism. -/
 def chartOpenRingEquiv (W : SmallEtale B S hS X.obj) (O : (chartScheme W).Opens) :
     Γ(chartScheme W, O) ≃+* chartRing B S hS X.obj X.property (openChart B S hS X.obj W O) :=
-  ((Scheme.restrictFunctorΓ (X := chartScheme W)).app (op O)).symm.commRingCatIsoToRingEquiv
+  ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme W)).app (op O)).symm.commRingCatIsoToRingEquiv
 
 /-- `chartOpenRingEquiv` is evaluation of the inverse of the component of
 `AlgebraicGeometry.Scheme.restrictFunctorΓ` at `O`. -/
 theorem chartOpenRingEquiv_apply (W : SmallEtale B S hS X.obj) (O : (chartScheme W).Opens)
     (r : Γ(chartScheme W, O)) :
     chartOpenRingEquiv B S hS X W O r =
-      ((Scheme.restrictFunctorΓ (X := chartScheme W)).inv.app (op O)).hom r :=
+      ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme W)).inv.app (op O)).hom r :=
   rfl
 
 /-- **The two base rings are identified compatibly with the two restriction maps.**  Restricting a
@@ -168,7 +170,7 @@ theorem chartSchemeModuleBaseChangeHom_app_pullbackSection
         (a : A.right.obj.obj (op (openChart B S hS X.obj V V₀))) := by
   have hnat := PresheafOfModules.naturality_apply
     (chartSchemeModuleBaseChangeHom B S hS X A h).val (homOfLE hle).op
-    (PresheafOfModules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction
+    (PresheafOfModules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (chartSchemeMap h)).unit.app
       (chartSchemeAlgebra B S hS X A V).underlyingModule).val (op V₀) a)
   refine Eq.trans hnat ?_
@@ -189,7 +191,7 @@ Proposition [Stacks, Tag 03DX] (2) transported to that pair of rings — and the
 map of the two targets through which the two base-change maps factor. -/
 theorem bijective_chartSchemeModuleBaseChangeHom_app (hA : A.IsQuasicoherent)
     {V₀ : (chartScheme V).Opens} {U' : (chartScheme V').Opens}
-    (hV₀ : IsAffineOpen V₀) (hU' : IsAffineOpen U') (hle : U' ≤ chartSchemeMap h ⁻¹ᵁ V₀) :
+    (hV₀ : AlgebraicGeometry.IsAffineOpen V₀) (hU' : AlgebraicGeometry.IsAffineOpen U') (hle : U' ≤ chartSchemeMap h ⁻¹ᵁ V₀) :
     Function.Bijective
       ((chartSchemeModuleBaseChangeHom B S hS X A h).val.app (op U')) := by
   have : ((chartSchemeAlgebra B S hS X A V).underlyingModule).IsQuasicoherent :=
@@ -200,7 +202,7 @@ theorem bijective_chartSchemeModuleBaseChangeHom_app (hA : A.IsQuasicoherent)
   let modRP := Scheme.Modules.pullbackSectionsModule (chartSchemeMap h)
     (chartSchemeAlgebra B S hS X A V).underlyingModule V₀ U' hle
   have towerP : IsScalarTower Γ(chartScheme V, V₀) Γ(chartScheme V', U')
-      Γ((Scheme.Modules.pullback (chartSchemeMap h)).obj
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap h)).obj
         (chartSchemeAlgebra B S hS X A V).underlyingModule, U') :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let modM : Module (chartRing B S hS X.obj X.property (openChart B S hS X.obj V V₀))
@@ -293,7 +295,7 @@ theorem isIso_chartSchemeModuleBaseChangeHom (hA : A.IsQuasicoherent) :
     isQuasicoherent_chartSchemeAlgebra B S hS X A hA V
   have : ((chartSchemeAlgebra B S hS X A V').underlyingModule).IsQuasicoherent :=
     isQuasicoherent_chartSchemeAlgebra B S hS X A hA V'
-  have : ((Scheme.Modules.pullback (chartSchemeMap h)).obj
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap h)).obj
       (chartSchemeAlgebra B S hS X A V).underlyingModule).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _
   choose V₀ U' hmem hle using exists_affineOpens_le_preimage_chartSchemeMap B S hS X h
@@ -319,3 +321,4 @@ theorem isIso_chartSchemeAlgebraBaseChangeHom (hA : A.IsQuasicoherent) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,9 +49,10 @@ file: it is proved directly from the two face maps of the simplicial tensor prod
 caller.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialObject MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.SimplicialObject MonoidalCategory
 open Opposite AlgebraicTopology
 
 open scoped Simplicial TensorProduct
@@ -151,35 +152,35 @@ variable (N : SimplicialObject (ModuleCat.{max v w} B))
 terms of `N` rather than through the augmented object: `Comma.right` and `Functor.id` are not
 reducible, so a composite written with Mathlib's spelling of `section_` has implicit arguments
 that no rewrite can match against one written with `decAug`. -/
-public def decSection : (const (ModuleCat.{max v w} B)).obj (N _⦋0⦌) ⟶ dec N :=
-  (decExtraDegeneracy N).section_
+public def decSection : (const (ModuleCat.{max v w} B)).obj (N _⦋0⦌) ⟶ CategoryTheory.SimplicialObject.dec N :=
+  (CategoryTheory.SimplicialObject.decExtraDegeneracy N).section_
 
 public lemma decSection_comp_decAug :
-    decSection N ≫ decAug N = 𝟙 ((const (ModuleCat.{max v w} B)).obj (N _⦋0⦌)) :=
-  (decExtraDegeneracy N).section_comp_hom
+    decSection N ≫ CategoryTheory.SimplicialObject.decAug N = 𝟙 ((const (ModuleCat.{max v w} B)).obj (N _⦋0⦌)) :=
+  (CategoryTheory.SimplicialObject.decExtraDegeneracy N).section_comp_hom
 
 /-- The idempotent of the décalage cut out by its augmentation. -/
-public def decIdem : dec N ⟶ dec N :=
-  decAug N ≫ decSection N
+public def decIdem : CategoryTheory.SimplicialObject.dec N ⟶ CategoryTheory.SimplicialObject.dec N :=
+  CategoryTheory.SimplicialObject.decAug N ≫ decSection N
 
-public lemma decIdem_comp_decAug : decIdem N ≫ decAug N = decAug N := by
+public lemma decIdem_comp_decAug : decIdem N ≫ CategoryTheory.SimplicialObject.decAug N = CategoryTheory.SimplicialObject.decAug N := by
   rw [decIdem, Category.assoc, decSection_comp_decAug, Category.comp_id]
 
 /-- The reduced décalage of `N`: the degreewise kernel of the augmentation of the décalage. -/
-public def decRed : SimplicialObject (ModuleCat.{max v w} B) := simpKer (decAug N)
+public def decRed : SimplicialObject (ModuleCat.{max v w} B) := simpKer (CategoryTheory.SimplicialObject.decAug N)
 
 /-- The inclusion of the reduced décalage into the décalage. -/
-public def decRedι : decRed N ⟶ dec N := simpKerι (decAug N)
+public def decRedι : decRed N ⟶ CategoryTheory.SimplicialObject.dec N := simpKerι (CategoryTheory.SimplicialObject.decAug N)
 
-public lemma decRedι_comp_decAug : decRedι N ≫ decAug N = 0 := simpKerι_comp (decAug N)
+public lemma decRedι_comp_decAug : decRedι N ≫ CategoryTheory.SimplicialObject.decAug N = 0 := simpKerι_comp (CategoryTheory.SimplicialObject.decAug N)
 
 /-- The retraction of the décalage onto its reduced part. -/
-public def decRedπ : dec N ⟶ decRed N :=
-  simpKerLift (decAug N) (𝟙 (dec N) - decIdem N) (by
+public def decRedπ : CategoryTheory.SimplicialObject.dec N ⟶ decRed N :=
+  simpKerLift (CategoryTheory.SimplicialObject.decAug N) (𝟙 (CategoryTheory.SimplicialObject.dec N) - decIdem N) (by
     intro n x
     rw [LinearMap.mem_ker]
-    have h : ((decAug N).app n).hom (((decIdem N).app n).hom x) =
-        ((decAug N).app n).hom x :=
+    have h : ((CategoryTheory.SimplicialObject.decAug N).app n).hom (((decIdem N).app n).hom x) =
+        ((CategoryTheory.SimplicialObject.decAug N).app n).hom x :=
       comp_hom_apply (NatTrans.congr_app (decIdem_comp_decAug N) n) x
     rw [NatTrans.app_sub, ModuleCat.hom_sub, LinearMap.sub_apply, map_sub,
       NatTrans.id_app, ModuleCat.hom_id, LinearMap.id_apply, h, sub_self])
@@ -189,10 +190,10 @@ public lemma decRedι_comp_decIdem : decRedι N ≫ decIdem N = 0 := by
 
 /-- The idempotent of the décalage kills its reduced part, degreewise. -/
 public lemma decIdem_app_apply_eq_zero (n : SimplexCategoryᵒᵖ)
-    (x : LinearMap.ker ((decAug N).app n).hom) :
-    ((decIdem N).app n).hom (x : (dec N).obj n) = 0 := by
-  have h : ((decIdem N).app n).hom (x : (dec N).obj n) =
-      ((decSection N).app n).hom (((decAug N).app n).hom (x : (dec N).obj n)) := rfl
+    (x : LinearMap.ker ((CategoryTheory.SimplicialObject.decAug N).app n).hom) :
+    ((decIdem N).app n).hom (x : (CategoryTheory.SimplicialObject.dec N).obj n) = 0 := by
+  have h : ((decIdem N).app n).hom (x : (CategoryTheory.SimplicialObject.dec N).obj n) =
+      ((decSection N).app n).hom (((CategoryTheory.SimplicialObject.decAug N).app n).hom (x : (CategoryTheory.SimplicialObject.dec N).obj n)) := rfl
   rw [h, LinearMap.mem_ker.mp x.property, map_zero]
 
 /-- Two morphisms into the reduced décalage agree as soon as they agree after the inclusion. -/
@@ -201,7 +202,7 @@ public lemma decRed_hom_ext {Z : SimplicialObject (ModuleCat.{max v w} B)}
   ext n : 2
   exact LinearMap.ext fun x => Subtype.ext (hom_apply_congr (NatTrans.congr_app h n) x)
 
-public lemma decRedπ_comp_decRedι : decRedπ N ≫ decRedι N = 𝟙 (dec N) - decIdem N := by
+public lemma decRedπ_comp_decRedι : decRedπ N ≫ decRedι N = 𝟙 (CategoryTheory.SimplicialObject.dec N) - decIdem N := by
   ext n : 2
   exact LinearMap.ext fun _ => rfl
 
@@ -212,27 +213,27 @@ public lemma decRedι_comp_decRedπ : decRedι N ≫ decRedπ N = 𝟙 (decRed N
 
 /-- The reduced décalage is simplicially null-homotopic: its identity is simplicially homotopic
 to zero, and therefore remains so after degreewise tensoring with any simplicial module. -/
-public def decRedNullHomotopy : Homotopy (0 : decRed N ⟶ decRed N) (𝟙 (decRed N)) := by
-  refine (((decExtraDegeneracy N).homotopy.precomp (decRedι N)).postcomp
-    (decRedπ N)).ofEq ?_ ?_
+public def decRedNullHomotopy : CategoryTheory.SimplicialObject.Homotopy (0 : decRed N ⟶ decRed N) (𝟙 (decRed N)) := by
+  refine (CategoryTheory.SimplicialObject.Homotopy.ofEq (((CategoryTheory.SimplicialObject.decExtraDegeneracy N).homotopy.precomp (decRedι N)).postcomp
+    (decRedπ N))) ?_ ?_
   · change (decRedι N ≫ decIdem N) ≫ decRedπ N = 0
     rw [decRedι_comp_decIdem, zero_comp]
-  · change (decRedι N ≫ 𝟙 (dec N)) ≫ decRedπ N = 𝟙 (decRed N)
+  · change (decRedι N ≫ 𝟙 (CategoryTheory.SimplicialObject.dec N)) ≫ decRedπ N = 𝟙 (decRed N)
     rw [Category.comp_id, decRedι_comp_decRedπ]
 
 public lemma isZero_homology_decRed (n : ℕ) :
     IsZero (((alternatingFaceMapComplex (ModuleCat.{max v w} B)).obj (decRed N)).homology n) :=
-  Homotopy.isZero_homology_of_nullHomotopy (decRedNullHomotopy N) n
+  CategoryTheory.SimplicialObject.Homotopy.isZero_homology_of_nullHomotopy (decRedNullHomotopy N) n
 
 public lemma isZero_homology_tensor_decRed (M : SimplicialObject (ModuleCat.{max v w} B))
     (n : ℕ) :
     IsZero (((alternatingFaceMapComplex (ModuleCat.{max v w} B)).obj
       (M ⊗ decRed N)).homology n) :=
-  Homotopy.isZero_homology_of_nullHomotopy
-    (Homotopy.whiskerLeftNullHomotopy M (decRedNullHomotopy N)) n
+  CategoryTheory.SimplicialObject.Homotopy.isZero_homology_of_nullHomotopy
+    (CategoryTheory.SimplicialObject.Homotopy.whiskerLeftNullHomotopy M (decRedNullHomotopy N)) n
 
 /-- The covering of `N` by its reduced décalage. -/
-public def decRedδ₀ : decRed N ⟶ N := decRedι N ≫ decδ₀ N
+public def decRedδ₀ : decRed N ⟶ N := decRedι N ≫ CategoryTheory.SimplicialObject.decδ₀ N
 
 end DecRed
 
@@ -259,7 +260,7 @@ so `(dec N).obj (op ⦋k⦌)` and `N _⦋k + 1⦌` are definitionally but not sy
 instance synthesis for the addition of simplices needs the latter. -/
 private def decCone (N : SimplicialObject (ModuleCat.{max v w} B)) (k : ℕ) :
     N.obj (op ⦋1⦌) ⟶ N.obj (op ⦋k + 1⦌) :=
-  (dec N).map (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op
+  (CategoryTheory.SimplicialObject.dec N).map (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op
 
 /-- The correction term of the covering: the décalage of the constant morphism minus the
 constant-degenerate simplex at the zeroth vertex. The two have the same zeroth face, so the
@@ -271,27 +272,27 @@ private def decCorr (N : SimplicialObject (ModuleCat.{max v w} B)) (k : ℕ) :
   decCone N k - N.δ (0 : Fin 2) ≫ N.map (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0).op
 
 private lemma σ_zero_comp_decAug_app (N : SimplicialObject (ModuleCat.{max v w} B)) (k : ℕ) :
-    N.σ (0 : Fin (k + 1)) ≫ (decAug N).app (op ⦋k⦌) =
+    N.σ (0 : Fin (k + 1)) ≫ (CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌) =
       N.map (SimplexCategory.const ⦋0⦌ ⦋k⦌ 0).op := by
   have hσ0 : (SimplexCategory.σ (0 : Fin (k + 1))).toOrderHom 0 = 0 := by
     simp [SimplexCategory.σ, Fin.predAbove]
-  rw [N.σ_def, decAug_app, map_op_comp N (SimplexCategory.const ⦋0⦌ ⦋k + 1⦌ 0)
+  rw [N.σ_def, CategoryTheory.SimplicialObject.decAug_app, map_op_comp N (SimplexCategory.const ⦋0⦌ ⦋k + 1⦌ 0)
     (SimplexCategory.σ 0), SimplexCategory.const_comp, hσ0]
 
 private lemma decCorr_comp_decAug_app (N : SimplicialObject (ModuleCat.{max v w} B)) (k : ℕ) :
-    decCorr N k ≫ (decAug N).app (op ⦋k⦌) = N.δ (1 : Fin 2) - N.δ (0 : Fin 2) := by
-  have hCaug : N.map (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0).op ≫ (decAug N).app (op ⦋k⦌) =
+    decCorr N k ≫ (CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌) = N.δ (1 : Fin 2) - N.δ (0 : Fin 2) := by
+  have hCaug : N.map (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0).op ≫ (CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌) =
       𝟙 (N.obj (op ⦋0⦌)) := by
-    rw [decAug_app, map_op_comp N (SimplexCategory.const ⦋0⦌ ⦋k + 1⦌ 0)
+    rw [CategoryTheory.SimplicialObject.decAug_app, map_op_comp N (SimplexCategory.const ⦋0⦌ ⦋k + 1⦌ 0)
       (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0), SimplexCategory.const_comp,
       SimplexCategory.const_apply, SimplexCategory.const_eq_id, op_id, N.map_id]
-  have hGaug : decCone N k ≫ (decAug N).app (op ⦋k⦌) = N.δ (1 : Fin 2) := by
-    have h : decCone N k ≫ (decAug N).app (op ⦋k⦌) =
-        (decAug N).app (op ⦋0⦌) ≫ 𝟙 (N.obj (op ⦋0⦌)) :=
-      (decAug N).naturality (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op
-    exact h.trans ((Category.comp_id _).trans (decAug_app_zero N))
+  have hGaug : decCone N k ≫ (CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌) = N.δ (1 : Fin 2) := by
+    have h : decCone N k ≫ (CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌) =
+        (CategoryTheory.SimplicialObject.decAug N).app (op ⦋0⦌) ≫ 𝟙 (N.obj (op ⦋0⦌)) :=
+      (CategoryTheory.SimplicialObject.decAug N).naturality (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op
+    exact h.trans ((Category.comp_id _).trans (CategoryTheory.SimplicialObject.decAug_app_zero N))
   have hCCaug : (N.δ (0 : Fin 2) ≫
-        N.map (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0).op) ≫ (decAug N).app (op ⦋k⦌) =
+        N.map (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0).op) ≫ (CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌) =
       N.δ (0 : Fin 2) :=
     (Category.assoc _ _ _).trans
       ((congrArg (fun g => N.δ (0 : Fin 2) ≫ g) hCaug).trans (Category.comp_id _))
@@ -305,7 +306,7 @@ private lemma decCorr_comp_δ_zero (N : SimplicialObject (ModuleCat.{max v w} B)
       (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0), SimplexCategory.comp_const]
   have hGδ : decCone N k ≫ N.δ (0 : Fin (k + 2)) =
       N.δ (0 : Fin 2) ≫ N.map (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op :=
-    (decδ₀ N).naturality (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op
+    (CategoryTheory.SimplicialObject.decδ₀ N).naturality (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op
   have hCCδ : (N.δ (0 : Fin 2) ≫
         N.map (SimplexCategory.const ⦋k + 1⦌ ⦋0⦌ 0).op) ≫ N.δ (0 : Fin (k + 2)) =
       N.δ (0 : Fin 2) ≫ N.map (SimplexCategory.const ⦋k⦌ ⦋0⦌ 0).op :=
@@ -329,10 +330,10 @@ public lemma decRedδ₀_app_surjective (N : SimplicialObject (ModuleCat.{max v 
   rw [LinearMap.sub_apply] at hu
   have hσδ : N.σ (0 : Fin (k + 1)) ≫ N.δ (0 : Fin (k + 2)) = 𝟙 _ :=
     N.δ_comp_σ_self' (by simp)
-  have e₁ : ((decAug N).app (op ⦋k⦌)).hom ((N.σ (0 : Fin (k + 1))).hom y) =
+  have e₁ : ((CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌)).hom ((N.σ (0 : Fin (k + 1))).hom y) =
       (N.map (SimplexCategory.const ⦋0⦌ ⦋k⦌ 0).op).hom y :=
     comp_hom_apply (σ_zero_comp_decAug_app N k) y
-  have e₂ : ((decAug N).app (op ⦋k⦌)).hom ((decCorr N k).hom u) =
+  have e₂ : ((CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌)).hom ((decCorr N k).hom u) =
       (N.δ (1 : Fin 2)).hom u - (N.δ (0 : Fin 2)).hom u := by
     have h := comp_hom_apply (decCorr_comp_decAug_app N k) u
     rwa [ModuleCat.hom_sub, LinearMap.sub_apply] at h
@@ -343,7 +344,7 @@ public lemma decRedδ₀_app_surjective (N : SimplicialObject (ModuleCat.{max v 
   have hadd : ∀ {P Q : ModuleCat.{max v w} B} (f : P ⟶ Q) (a b : P),
       f.hom (a + b) = f.hom a + f.hom b := fun _ _ _ => map_add _ _ _
   obtain ⟨z, hz₁, hz₂⟩ : ∃ z : N.obj (op ⦋k + 1⦌),
-      ((decAug N).app (op ⦋k⦌)).hom z = 0 ∧ (N.δ (0 : Fin (k + 2))).hom z = y := by
+      ((CategoryTheory.SimplicialObject.decAug N).app (op ⦋k⦌)).hom z = 0 ∧ (N.δ (0 : Fin (k + 2))).hom z = y := by
     refine ⟨(N.σ (0 : Fin (k + 1))).hom y + (decCorr N k).hom u, ?_, ?_⟩
     · refine (hadd _ _ _).trans ?_
       rw [e₁, e₂, ← hu]
@@ -374,7 +375,7 @@ private def tensorKerSES (M : SimplicialObject (ModuleCat.{max v w} B))
   g := M ◁ f
   zero := by
     rw [← MonoidalCategory.whiskerLeft_comp, simpKerι_comp]
-    exact whiskerLeft_eq_zero M
+    exact CategoryTheory.SimplicialObject.whiskerLeft_eq_zero M
 
 /-- The Moore complexes of a short complex of simplicial modules. -/
 private def mooreSES (S : ShortComplex (SimplicialObject (ModuleCat.{max v w} B))) :
@@ -554,3 +555,4 @@ public theorem quasiIso_whiskerLeft_of_quasiIso (M : SimplicialObject (ModuleCat
 end StacksDraft.SimplicialTensor
 
 end
+end Stacks

@@ -43,27 +43,27 @@ map induced by `Spec A' → U`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
   [ConnectedSpace Y.obj] {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj]
-  (y : GeometricPoint Y.obj)
-  (ρ : EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
+  (y : AlgebraicGeometry.GeometricPoint Y.obj)
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (μ : O →+* Matrix (Fin r) (Fin r) ℤ_[ℓ])
   (hμ : ∀ o g, μ o * (ρ g).val = (ρ g).val * μ o)
-  (ρ' : EtaleFundamentalGroup Y.obj y →* GL (Fin r) ℤ_[ℓ]) (hρ' : Continuous ρ')
+  (ρ' : AlgebraicGeometry.EtaleFundamentalGroup Y.obj y →* GL (Fin r) ℤ_[ℓ]) (hρ' : Continuous ρ')
   (hμ' : ∀ o g, μ o * (ρ' g).val = (ρ' g).val * μ o)
-  (h : ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom = ρ')
+  (h : ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom = ρ')
 
 attribute [local instance] hasWeakSheafify_smallEtale_levels
 
@@ -105,7 +105,7 @@ variable (k : Type u) [Field k] [Fintype k] {A : Type u} [CommRing A] [Algebra k
 
 /-- The Artin–Schreier character does not depend on the point of the fibre at which it is read. -/
 public theorem artinSchreierCharacter_eq_of_point [ConnectedSpace (Spec (.of A))]
-    (x : GeometricPoint (Spec (.of A))) (p₀ p₁ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
+    (x : AlgebraicGeometry.GeometricPoint (Spec (.of A))) (p₀ p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
     artinSchreierCharacter k A g ψ x p₀ = artinSchreierCharacter k A g ψ x p₁ := by
   ext σ
   rw [artinSchreierCharacter_apply, artinSchreierCharacter_apply]
@@ -116,23 +116,23 @@ public theorem artinSchreierCharacter_eq_of_point [ConnectedSpace (Spec (.of A))
 /-- **The Artin–Schreier character of `φ(g)` is that of `g` composed with
 `π₁(Spec A') → π₁(Spec A)`**, read at any points of the fibres. -/
 public theorem artinSchreierCharacter_map [ConnectedSpace (Spec (.of A))]
-    [ConnectedSpace (Spec (.of A'))] (y : GeometricPoint (Spec (.of A')))
-    (p₀' : (finiteEtaleFiberFunctor y).obj (cover k A' (φ g)))
-    (p₀ : (finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj
+    [ConnectedSpace (Spec (.of A'))] (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
+    (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k A' (φ g)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj
       (cover k A g)) :
     artinSchreierCharacter k A' (φ g) ψ y p₀' =
       (artinSchreierCharacter k A g ψ (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) p₀).comp
-        (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom := by
-  rw [artinSchreierCharacter_eq_of_point k g ψ _ p₀ (finiteEtaleFiberProjection
+        (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom := by
+  rw [artinSchreierCharacter_eq_of_point k g ψ _ p₀ (AlgebraicGeometry.finiteEtaleFiberProjection
     (Spec.map (CommRingCat.ofHom φ.toRingHom)) y (cover k A g)
-    ((finiteEtaleFiberFunctor y).map (coverBaseChangeHom k g φ) p₀'))]
+    ((AlgebraicGeometry.finiteEtaleFiberFunctor y).map (coverBaseChangeHom k g φ) p₀'))]
   ext σ
   rw [MonoidHom.comp_apply, artinSchreierCharacter_apply, artinSchreierCharacter_apply,
     torsorCover_character_map k g φ y p₀' σ]
   rfl
 
-variable (B : BigEtaleSite.{u}) (hX : schemeSizeBelow B.cutoff (Spec (.of A)))
-  (hY : schemeSizeBelow B.cutoff (Spec (.of A')))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
+  (hY : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A')))
   {ℓ : ℕ} [Fact ℓ.Prime] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Module.Basis (Fin d) ℤ_[ℓ] O) {r : ℕ}
   [ConnectedSpace (Spec (.of A))] [ConnectedSpace (Spec (.of A'))]
 
@@ -142,11 +142,11 @@ attribute [local instance] hasWeakSheafify_smallEtale_levels
 local notation "φS" => (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ.toRingHom)) :
   specObject A' B hY ⟶ specObject A B hX)
 
-variable (y : GeometricPoint (Spec (.of A')))
-  (p₀ : (finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj
+variable (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj
     (cover k A g))
-  (p₀' : (finiteEtaleFiberFunctor y).obj (cover k A' (φ g)))
-  (ρ : EtaleFundamentalGroup (specObject A B hX).obj
+  (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k A' (φ g)))
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup (specObject A B hX).obj
     (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) →* GL (Fin r) O)
   (hρ : Continuous (restrictScalarsRepresentation B (specObject A B hX)
     (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) b ρ))
@@ -158,19 +158,19 @@ continuous. -/
 public theorem continuous_restrictScalarsRepresentation_comp_map :
     Continuous (restrictScalarsRepresentation B (specObject A' B hY) y b
       (ρ.comp
-        (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)) :=
-  hρ.comp (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).continuous
+        (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)) :=
+  hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).continuous
 
 /-- The restriction of scalars of `(ρ ⊗ ψ(-χ_g)) ∘ φ_*` is that of `ρ ∘ φ_* ⊗ ψ(-χ_{φ(g)})`. -/
 public theorem restrictScalarsRepresentation_artinSchreierTwist_comp :
     (restrictScalarsRepresentation B (specObject A B hX)
         (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) b
         (characterTwist ρ (artinSchreierCharacter k A g ψ _ p₀))).comp
-          (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom =
+          (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom =
       restrictScalarsRepresentation B (specObject A' B hY) y b
         (characterTwist
           (ρ.comp
-            (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
+            (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
           (artinSchreierCharacter k A' (φ g) ψ y p₀')) := by
   rw [artinSchreierCharacter_map k g φ ψ y p₀' p₀]
   rfl
@@ -178,9 +178,9 @@ public theorem restrictScalarsRepresentation_artinSchreierTwist_comp :
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian (Spec (.of A))] [IsNoetherian (Spec (.of A'))]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian (Spec (.of A))] [AlgebraicGeometry.IsNoetherian (Spec (.of A'))]
 
 /-- **The inverse image of `ℱ_ρ ⊗ L_ψ(g)` along `Spec A' → Spec A` is `ℱ_{ρ ∘ φ_*} ⊗ L_ψ(φ(g))`**
 (as ℓ-adic sheaves; the actions of `O` correspond by
@@ -195,7 +195,7 @@ public def artinSchreierTwistSheafInverseImageIso :=
     (restrictScalarsRepresentation_artinSchreierTwist_comp k g φ ψ B hX hY b y p₀ p₀' ρ)
     (artinSchreierTwistSheaf k A g ψ B hX b _ p₀ ρ hρ) rfl
     (artinSchreierTwistSheaf k A' (φ g) ψ B hY b y p₀'
-      (ρ.comp (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
+      (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
       (continuous_restrictScalarsRepresentation_comp_map k φ B hX hY b y ρ hρ)) rfl
 
 /-- The isomorphism `(Spec φ)⁻¹(ℱ_ρ ⊗ L_ψ(g)) ≅ ℱ_{ρ ∘ φ_*} ⊗ L_ψ(φ(g))` is the general
@@ -212,7 +212,7 @@ public theorem artinSchreierTwistSheafInverseImageIso_eq :
     (artinSchreierTwistSheaf k A g ψ B hX b _ p₀ ρ hρ) rfl
     (artinSchreierTwistSheaf k A' (φ g) ψ B hY b y p₀'
           (ρ.comp
-            (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
+            (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
           (continuous_restrictScalarsRepresentation_comp_map k φ B hX hY b y ρ hρ)) rfl :=
   rfl
 
@@ -221,7 +221,7 @@ public theorem artinSchreierTwistSheafInverseImageIso_hom_act (o : O) :
     (artinSchreierTwistSheafInverseImageIso k g φ ψ B hX hY b y p₀ p₀' ρ hρ).hom ≫
         ((artinSchreierTwistSheaf k A' (φ g) ψ B hY b y p₀'
           (ρ.comp
-            (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
+            (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y).toMonoidHom)
           (continuous_restrictScalarsRepresentation_comp_map k φ B hX hY b y ρ hρ)).act o).asHom =
       ((LAdicSheaf.CoefficientSheaf.inverseImage φS
           (artinSchreierTwistSheaf k A g ψ B hX b _ p₀ ρ hρ)).act o).asHom ≫
@@ -234,9 +234,9 @@ public theorem artinSchreierTwistSheafInverseImageIso_hom_act (o : O) :
 section Family
 
 variable {A₀ : Type u} [CommRing A₀] [Algebra k A₀] (x : A₀)
-  (hU : schemeSizeBelow B.cutoff (Spec (.of A₀)))
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial A₀))))
-  [IsNoetherian (Spec (.of A₀))] [IsNoetherian (Spec (.of (Polynomial A₀)))]
+  (hU : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A₀)))
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial A₀))))
+  [AlgebraicGeometry.IsNoetherian (Spec (.of A₀))] [AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial A₀)))]
   [ConnectedSpace (Spec (.of A₀))] [ConnectedSpace (Spec (.of (Polynomial A₀)))]
 
 /-- **The family `pr₁^*ℱ_ρ ⊗ L_ψ(x·t)` on `U × 𝔸¹`** (`U = Spec A₀`, `t` the coordinate of `𝔸¹`,
@@ -245,9 +245,9 @@ variable {A₀ : Type u} [CommRing A₀] [Algebra k A₀] (x : A₀)
 `Spec A' → U × 𝔸¹` of a `k`-algebra map `φ : A₀[t] → A'` (the fibre at `t = c` for `φ(t) = c`) is
 `ℱ_{ρ ∘ pr₁_* ∘ φ_*} ⊗ L_ψ(φ(x)·c)`: `Stacks.ArtinSchreier.artinSchreierTwistSheafInverseImageIso`
 with `g = x·t`. -/
-public def fourierFamilySheaf (z : GeometricPoint (Spec (.of (Polynomial A₀))))
-    (p₀ : (finiteEtaleFiberFunctor z).obj (cover k (Polynomial A₀) (Polynomial.C x * Polynomial.X)))
-    (ρ : EtaleFundamentalGroup (specObject A₀ B hU).obj
+public def fourierFamilySheaf (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial A₀))))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj (cover k (Polynomial A₀) (Polynomial.C x * Polynomial.X)))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup (specObject A₀ B hU).obj
       (z.map (Spec.map (CommRingCat.ofHom
         (IsScalarTower.toAlgHom k A₀ (Polynomial A₀)).toRingHom))) →* GL (Fin r) O)
     (hρ : Continuous (restrictScalarsRepresentation B (specObject A₀ B hU)
@@ -255,7 +255,7 @@ public def fourierFamilySheaf (z : GeometricPoint (Spec (.of (Polynomial A₀)))
         (IsScalarTower.toAlgHom k A₀ (Polynomial A₀)).toRingHom))) b ρ)) :
     LAdicSheaf.CoefficientSheaf B (specObject (Polynomial A₀) B hS) ℓ O :=
   artinSchreierTwistSheaf k (Polynomial A₀) (Polynomial.C x * Polynomial.X) ψ B hS b z p₀
-    (ρ.comp (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+    (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
       (IsScalarTower.toAlgHom k A₀ (Polynomial A₀)).toRingHom)) z).toMonoidHom)
     (continuous_restrictScalarsRepresentation_comp_map k
       (IsScalarTower.toAlgHom k A₀ (Polynomial A₀)) B hU hS b z ρ hρ)

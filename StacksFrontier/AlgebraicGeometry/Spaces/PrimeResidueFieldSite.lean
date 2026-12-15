@@ -34,6 +34,7 @@ spectra in the site.
 * [Stacks Project, Tag 000P](https://stacks.math.columbia.edu/tag/000P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -41,16 +42,17 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The cardinality of a ring whose spectrum is an object of the site is below the cutoff. -/
 theorem mk_lt_cutoff_of_contains_spec (B : BigFppfSite.{u}) {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (.of A))) : Cardinal.mk A < B.cutoff :=
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) : Cardinal.mk A < B.cutoff :=
   lt_of_le_of_lt (le_max_right _ _) (by simpa [Scheme.size_Spec] using hA)
 
 /-- A ring whose cardinality is below the cutoff has its spectrum in the site. -/
 theorem contains_spec_of_mk_lt_cutoff (B : BigFppfSite.{u}) {A : Type u} [CommRing A]
-    (hA : Cardinal.mk A < B.cutoff) : B.Contains (Spec (.of A)) := by
-  change (Spec (.of A)).size < B.cutoff
+    (hA : Cardinal.mk A < B.cutoff) : B.Contains (AlgebraicGeometry.Spec (.of A)) := by
+  change (Scheme.size (AlgebraicGeometry.Spec (.of A))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff hA
 
@@ -58,8 +60,8 @@ theorem contains_spec_of_mk_lt_cutoff (B : BigFppfSite.{u}) {A : Type u} [CommRi
 @[stacks 000R "(9), for a tensor product"]
 theorem contains_spec_tensorProduct (B : BigFppfSite.{u}) {R A C : Type u}
     [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C]
-    (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C))) :
-    B.Contains (Spec (.of (A ⊗[R] C))) :=
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) :
+    B.Contains (AlgebraicGeometry.Spec (.of (A ⊗[R] C))) :=
   contains_spec_of_mk_lt_cutoff B (Cardinal.mk_tensorProduct_le.trans_lt (max_lt
     B.aleph0_lt_cutoff
     (max_lt (mk_lt_cutoff_of_contains_spec B hA) (mk_lt_cutoff_of_contains_spec B hC))))
@@ -67,8 +69,8 @@ theorem contains_spec_tensorProduct (B : BigFppfSite.{u}) {R A C : Type u}
 /-- The spectrum of an algebraic closure of a contained field is contained. -/
 @[stacks 000R "(9), for an algebraic closure"]
 theorem contains_spec_algebraicClosure (B : BigFppfSite.{u}) {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) :
-    B.Contains (Spec (.of (AlgebraicClosure K))) :=
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
+    B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure K))) :=
   contains_spec_of_mk_lt_cutoff B
     ((Algebra.IsAlgebraic.cardinalMk_le_max K (AlgebraicClosure K)).trans_lt
       (max_lt (mk_lt_cutoff_of_contains_spec B hK) B.aleph0_lt_cutoff))
@@ -76,9 +78,9 @@ theorem contains_spec_algebraicClosure (B : BigFppfSite.{u}) {K : Type u} [Field
 /-- The spectrum of the residue field of a prime of a contained spectrum is contained. -/
 @[stacks 000R "(9), for the residue field of a prime"]
 theorem contains_spec_residueField_atPrime (B : BigFppfSite.{u}) {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (.of A))) (p : Ideal A) [p.IsPrime] :
-    B.Contains (Spec (.of (IsLocalRing.ResidueField (Localization.AtPrime p)))) := by
-  have hL : B.Contains (Spec (.of (Localization.AtPrime p))) :=
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (p : Ideal A) [p.IsPrime] :
+    B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField (Localization.AtPrime p)))) := by
+  have hL : B.Contains (AlgebraicGeometry.Spec (.of (Localization.AtPrime p))) :=
     Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       p.primeCompl (Localization.AtPrime p) hA
   exact contains_spec_of_mk_lt_cutoff B ((Cardinal.mk_le_of_surjective
@@ -92,9 +94,9 @@ site. -/
 product"]
 theorem contains_spec_algebraicClosure_residueField_tensorProduct (B : BigFppfSite.{u})
     {R A C : Type u} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C]
-    (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
     (s : Ideal (A ⊗[R] C)) [s.IsPrime] :
-    B.Contains (Spec (.of (AlgebraicClosure
+    B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure
       (IsLocalRing.ResidueField (Localization.AtPrime s))))) :=
   contains_spec_algebraicClosure B
     (contains_spec_residueField_atPrime B (contains_spec_tensorProduct B hA hC) s)
@@ -102,3 +104,4 @@ theorem contains_spec_algebraicClosure_residueField_tensorProduct (B : BigFppfSi
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

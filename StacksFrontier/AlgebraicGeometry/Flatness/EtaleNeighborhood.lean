@@ -42,6 +42,7 @@ induced extension of residue fields is trivial, i.e. when the canonical map
 * [Stacks Project, Tag 02LE](https://stacks.math.columbia.edu/tag/02LE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -49,24 +50,25 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `x₁ = x₂`, the residue field map of `f` at `x₁` is an isomorphism if and only if the one
 at `x₂` is. -/
-theorem Scheme.Hom.isIso_residueFieldMap_congr {X Y : Scheme.{u}} (f : X ⟶ Y) {x₁ x₂ : X}
+theorem Scheme.Hom.isIso_residueFieldMap_congr {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {x₁ x₂ : X}
     (e : x₁ = x₂) : IsIso (f.residueFieldMap x₁) ↔ IsIso (f.residueFieldMap x₂) := by
   subst e; rfl
 
 /-- An *étale neighbourhood* of a scheme `S` at a point `s` is a scheme which is étale over `S`,
 together with a distinguished point lying over `s`. -/
 @[stacks 02LE "part (1)"]
-structure EtaleNeighborhood (S : Scheme.{u}) (s : S) where
+structure EtaleNeighborhood (S : AlgebraicGeometry.Scheme.{u}) (s : S) where
   /-- The scheme underlying the neighbourhood. -/
-  scheme : Scheme.{u}
+  scheme : AlgebraicGeometry.Scheme.{u}
   /-- The distinguished point of the neighbourhood. -/
   point : scheme
   /-- The structure morphism of the neighbourhood, which is étale. -/
   toBase : scheme ⟶ S
-  [etale_toBase : Etale toBase]
+  [etale_toBase : AlgebraicGeometry.Etale toBase]
   /-- The distinguished point lies over the given point of the base. -/
   map_point : toBase point = s
 
@@ -74,7 +76,7 @@ namespace EtaleNeighborhood
 
 attribute [instance] etale_toBase
 
-variable {S : Scheme.{u}} {s : S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {s : S}
 
 /-- A morphism of étale neighbourhoods of `(S, s)` is a morphism of schemes over `S` which
 carries the distinguished point to the distinguished point. -/
@@ -133,40 +135,40 @@ theorem isElementary_iff (U : EtaleNeighborhood S s) :
   rw [IsElementary, residueFieldMap_def, isIso_comp_left_iff]
 
 /-- The identity morphism of `S`, with the point `s`, is an étale neighbourhood of `(S, s)`. -/
-def self (S : Scheme.{u}) (s : S) : EtaleNeighborhood S s where
+def self (S : AlgebraicGeometry.Scheme.{u}) (s : S) : EtaleNeighborhood S s where
   scheme := S
   point := s
   toBase := 𝟙 S
   map_point := by simp
 
 /-- The neighbourhood `EtaleNeighborhood.self` is elementary. -/
-theorem isElementary_self (S : Scheme.{u}) (s : S) : (self S s).IsElementary := by
+theorem isElementary_self (S : AlgebraicGeometry.Scheme.{u}) (s : S) : (self S s).IsElementary := by
   rw [isElementary_iff]
-  exact (Scheme.residueFieldMap_id s).symm ▸ IsIso.id _
+  exact (AlgebraicGeometry.Scheme.residueFieldMap_id s).symm ▸ IsIso.id _
 
 /-- An étale morphism together with a point of its source is an étale neighbourhood of the base
 at the image of that point. -/
-def ofEtale {X : Scheme.{u}} (f : X ⟶ S) [Etale f] (x : X) : EtaleNeighborhood S (f x) where
+def ofEtale {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] (x : X) : EtaleNeighborhood S (f x) where
   scheme := X
   point := x
   toBase := f
   map_point := rfl
 
 @[simp]
-lemma ofEtale_scheme {X : Scheme.{u}} (f : X ⟶ S) [Etale f] (x : X) :
+lemma ofEtale_scheme {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] (x : X) :
     (ofEtale f x).scheme = X := rfl
 
 @[simp]
-lemma ofEtale_point {X : Scheme.{u}} (f : X ⟶ S) [Etale f] (x : X) :
+lemma ofEtale_point {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] (x : X) :
     (ofEtale f x).point = x := rfl
 
 @[simp]
-lemma ofEtale_toBase {X : Scheme.{u}} (f : X ⟶ S) [Etale f] (x : X) :
+lemma ofEtale_toBase {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] (x : X) :
     (ofEtale f x).toBase = f := rfl
 
 /-- An open subscheme is an elementary étale neighbourhood of each of its points. -/
-theorem isElementary_ofEtale_of_isOpenImmersion {X : Scheme.{u}} (f : X ⟶ S)
-    [IsOpenImmersion f] (x : X) : (ofEtale f x).IsElementary := by
+theorem isElementary_ofEtale_of_isOpenImmersion {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion f] (x : X) : (ofEtale f x).IsElementary := by
   rw [isElementary_iff]
   exact inferInstanceAs (IsIso (f.residueFieldMap x))
 
@@ -195,11 +197,12 @@ lemma comp_toBase (U : EtaleNeighborhood S s) (V : EtaleNeighborhood U.scheme U.
 theorem IsElementary.comp {U : EtaleNeighborhood S s} {V : EtaleNeighborhood U.scheme U.point}
     (hU : U.IsElementary) (hV : V.IsElementary) : (U.comp V).IsElementary := by
   rw [isElementary_iff] at hU hV ⊢
-  exact Scheme.residueFieldMap_comp V.toBase U.toBase V.point ▸
-    IsIso.comp_isIso' ((U.toBase.isIso_residueFieldMap_congr V.map_point).mpr hU) hV
+  exact AlgebraicGeometry.Scheme.residueFieldMap_comp V.toBase U.toBase V.point ▸
+    IsIso.comp_isIso' (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr U.toBase V.map_point)).mpr hU) hV
 
 end EtaleNeighborhood
 
 end AlgebraicGeometry
 
 end
+end Stacks

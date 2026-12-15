@@ -63,9 +63,10 @@ needed for the exactness above.
   quasi-isomorphisms of `K(A)` being a saturated multiplicative system.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w' u
 
@@ -74,6 +75,7 @@ which is not an instance; it is activated here explicitly. -/
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{w'} A]
 
@@ -131,8 +133,8 @@ no attribute.
 -/
 @[sga "4 XVII 1.2.2" "(ii), special case"]
 theorem derivedHomFunctor_isTriangulated
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     letI := derivedHomFunctorCommShift A K h
     (derivedHomFunctor A K h).IsTriangulated := by
   have : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).IsCompatibleWithTriangulation := by
@@ -142,7 +144,7 @@ theorem derivedHomFunctor_isTriangulated
   let _ := derivedHomFunctorCommShift A K h
   have := derivedHomFunctor_isRightDerivedFunctor A K h
   have := natTrans_commShift_derivedHomFunctorUnit A K h
-  exact Functor.isTriangulated_of_isRightDerivable (homToDerivedCategory A K)
+  exact CategoryTheory.Functor.isTriangulated_of_isRightDerivable (homToDerivedCategory A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     (derivedHomFunctor A K h) (derivedHomFunctorUnit A K h)
     (HomotopyCategory.isSaturated_subcategoryAcyclic_and_quasiIso_and_kernel_eq
@@ -151,3 +153,4 @@ theorem derivedHomFunctor_isTriangulated
 end CochainComplex
 
 end
+end Stacks

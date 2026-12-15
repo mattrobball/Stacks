@@ -29,9 +29,10 @@ structure sheaf of `U_{n, spaces, étale}`, and it is a sheaf because the coveri
 * [Stacks Project, Tag 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pseudofunctor
 
 universe u
 
@@ -55,8 +56,9 @@ lemma CategoryTheory.SimplicialSite.totalPseudofunctor_mapComp_app (C : Simplici
   rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 open EtaleComponent
@@ -106,7 +108,7 @@ theorem realizeComparison_id (n : SimplexCategoryᵒᵖ) :
   refine NatTrans.ext (funext fun y => ?_)
   exact (comparison_id_eq_eqToHom y _).trans (eqToHom_eq_map_of_eq_eqToHom
     (realizeFunctor (A := A) n.unop ⋙ SpacesEtale.toSpaces B S hS _) _ _
-    (SimplicialSite.totalPseudofunctor_mapId_app (etaleSimplicialSite A) n y))
+    (CategoryTheory.SimplicialSite.totalPseudofunctor_mapId_app (etaleSimplicialSite A) n y))
 
 /-- The cocycle law for the comparison maps between realizations. -/
 theorem realizeComparison_comp {k m n : SimplexCategoryᵒᵖ} (f : k ⟶ m) (g : m ⟶ n) :
@@ -122,14 +124,14 @@ theorem realizeComparison_comp {k m n : SimplexCategoryᵒᵖ} (f : k ⟶ m) (g 
     (congrArg (· ≫ comparison f.unop (y.push g.unop) ≫ comparison g.unop y)
       (eqToHom_eq_map_of_eq_eqToHom
         (realizeFunctor (A := A) k.unop ⋙ SpacesEtale.toSpaces B S hS _) _ _
-        (SimplicialSite.totalPseudofunctor_mapComp_app (etaleSimplicialSite A) f g y)))
+        (CategoryTheory.SimplicialSite.totalPseudofunctor_mapComp_app (etaleSimplicialSite A) f g y)))
 
 /-- **The realization functor of `U_étale`.** An object of `U_étale` in degree `n` goes to the
 algebraic space realizing it, étale over `U_n`, and a morphism over `φ` to the morphism of
 realizations over `U(φ)`. -/
 def etaleTotalToSpaces :
     CoGrothendieck (etaleSimplicialSite A).totalPseudofunctor ⥤ AlgebraicSpaces B S hS :=
-  CoGrothendieck.functorFrom
+  CategoryTheory.Pseudofunctor.CoGrothendieck.functorFrom
     (fun n => realizeFunctor (A := A) n.unop ⋙ SpacesEtale.toSpaces B S hS _)
     (fun {_ _} f => realizeComparison A f.unop) (realizeComparison_id A)
     (fun f g => realizeComparison_comp A f g)
@@ -139,7 +141,7 @@ realization of the degree-`n` site. -/
 def etaleTotalToSpacesιIso (n : SimplexCategoryᵒᵖ) :
     CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor n ⋙ etaleTotalToSpaces A ≅
       realizeFunctor (A := A) n.unop ⋙ SpacesEtale.toSpaces B S hS _ :=
-  CoGrothendieck.ιCompFunctorFrom _ _ (realizeComparison_id A)
+  CategoryTheory.Pseudofunctor.CoGrothendieck.ιCompFunctorFrom _ _ (realizeComparison_id A)
     (fun f g => realizeComparison_comp A f g) n
 
 /-- The structure presheaf of the simplicial algebraic space on `U_étale`: global regular
@@ -173,7 +175,7 @@ theorem etaleStructurePresheaf_isSheaf :
   refine (Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange
     (J := (etaleSimplicialSite A).totalCoverage) _).2 ?_
   rintro X R ⟨T, hT, rfl⟩
-  refine Presieve.isSheafFor_map _ _ _ ?_
+  refine CategoryTheory.Presieve.isSheafFor_map _ _ _ ?_
   refine Presieve.isSheafFor_iso
     (Functor.isoWhiskerRight (etaleStructurePresheafRestrictIso A X.base)
       (forget CommRingCat.{u + 1})).symm ?_
@@ -195,3 +197,4 @@ def etaleStructureSheaf : Sheaf (etaleSituation A).totalTopology CommRingCat.{u 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

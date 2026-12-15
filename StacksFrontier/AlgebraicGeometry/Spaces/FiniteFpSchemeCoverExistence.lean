@@ -71,9 +71,10 @@ of the local clause are representable open subspaces, in the form
 * [Stacks Project, Tag 0CP0](https://stacks.math.columbia.edu/tag/0CP0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -149,3 +150,4 @@ theorem existsFiniteSurjectiveSchemeCover_and_refining
 end AlgebraicGeometry.Space
 
 end
+end Stacks

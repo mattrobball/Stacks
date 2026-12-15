@@ -213,8 +213,8 @@ theorem preservesFiniteColimits_finiteTypeLocallyConstantι (X : Scheme.{u}) (Λ
       (IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, u + 1, r} X.smallEtaleTopology Λ) f
   exact Functor.preservesFiniteColimits_of_preservesCokernels _
 
-variable {ℓ : ℕ} [NeZero ℓ] (B : BigEtaleSite.{u}) (XT : B.Scheme) [ConnectedSpace XT.obj]
-  (t : GeometricPoint XT.obj)
+variable {ℓ : ℕ} [NeZero ℓ] (B : AlgebraicGeometry.BigEtaleSite.{u}) (XT : B.Scheme) [ConnectedSpace XT.obj]
+  (t : AlgebraicGeometry.GeometricPoint XT.obj)
 
 /-- **The exact functor of Stacks 0A3R from the modules over the group ring to the sheaves on the
 cover.** Given a finite type locally constant sheaf `A` of `F_ℓ`-modules on the small étale site
@@ -228,13 +228,13 @@ theorem exists_pullbackFunctor_of_rep (hℓ : ℓ.Prime)
       (fun A : Sheaf XT.obj.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ)) ↦
         IsFiniteTypeLocallyConstant (ZMod ℓ) XT.obj.smallEtaleTopology A))
     (K : Type (u + 1)) [Group K] [Finite K]
-    (π' : EtaleFundamentalGroup XT.obj t →* K)
-    (hπ' : ∀ k : K, IsOpen {σ : EtaleFundamentalGroup XT.obj t | π' σ = k})
+    (π' : AlgebraicGeometry.EtaleFundamentalGroup XT.obj t →* K)
+    (hπ' : ∀ k : K, IsOpen {σ : AlgebraicGeometry.EtaleFundamentalGroup XT.obj t | π' σ = k})
     {V : Type (u + 1)} [AddCommGroup V] [Module (ZMod ℓ) V] [Finite V]
     (τ : Representation (ZMod ℓ) K V)
     (e : Representation.Equiv (τ.comp π')
-      (Stacks.ContinuousCohomology.rep (ZMod ℓ) (EtaleFundamentalGroup XT.obj t)
-        ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B XT t (ZMod ℓ)).functor.obj
+      (Stacks.ContinuousCohomology.rep (ZMod ℓ) (AlgebraicGeometry.EtaleFundamentalGroup XT.obj t)
+        ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B XT t (ZMod ℓ)).functor.obj
           A).obj)) :
     ∃ Φ : (ModuleCat.isFG.{u + 1} (MonoidAlgebra (ZMod ℓ) K)).FullSubcategory ⥤
         Sheaf XT.obj.smallEtaleTopology (ModuleCat.{max (u + 1) v} (ZMod ℓ)),
@@ -250,7 +250,7 @@ theorem exists_pullbackFunctor_of_rep (hℓ : ℓ.Prime)
                 (ModuleCat.{max (u + 1) v} (ZMod ℓ))).obj
               (ModuleCat.of (ZMod ℓ) (ULift.{max (u + 1) v} (ZMod ℓ)))) := by
   have : Fact ℓ.Prime := ⟨hℓ⟩
-  set D := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B XT t (ZMod ℓ) with hD
+  set D := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B XT t (ZMod ℓ) with hD
   set Ψ := groupRingFiniteTypeContinuousModule (ZMod ℓ) π' hπ' with hΨ
   set U := sheafCompose XT.obj.smallEtaleTopology (ModuleCat.uliftFunctor.{v, u + 1} (ZMod ℓ))
     with hU
@@ -261,13 +261,13 @@ theorem exists_pullbackFunctor_of_rep (hℓ : ℓ.Prime)
   · have h₁ := preservesFiniteLimits_groupRingFiniteTypeContinuousModule (ZMod ℓ) π' hπ'
     have h₂ : PreservesFiniteLimits D.inverse := inferInstance
     have h₃ := preservesFiniteLimits_finiteTypeLocallyConstantι.{u, 0} XT.obj (ZMod ℓ)
-    have h₄ := preservesFiniteLimits_sheafCompose_smallEtale_moduleUliftFunctor.{v} XT.obj (ZMod ℓ)
+    have h₄ := AlgebraicGeometry.preservesFiniteLimits_sheafCompose_smallEtale_moduleUliftFunctor.{v} XT.obj (ZMod ℓ)
     exact comp_preservesFiniteLimits _ _
   · have h₁ := preservesFiniteColimits_groupRingFiniteTypeContinuousModule (ZMod ℓ) π' hπ'
     have h₂ : PreservesFiniteColimits D.inverse := inferInstance
     have h₃ := preservesFiniteColimits_finiteTypeLocallyConstantι.{u, 0} XT.obj (ZMod ℓ)
     have h₄ :=
-      preservesFiniteColimits_sheafCompose_smallEtale_moduleUliftFunctor.{v} XT.obj (ZMod ℓ)
+      AlgebraicGeometry.preservesFiniteColimits_sheafCompose_smallEtale_moduleUliftFunctor.{v} XT.obj (ZMod ℓ)
     exact comp_preservesFiniteColimits _ _
   · obtain ⟨i⟩ := nonempty_iso_groupRingFiniteTypeContinuousModule_res (ZMod ℓ) π' hπ' τ
       (D.functor.obj A) e
@@ -279,14 +279,14 @@ theorem exists_pullbackFunctor_of_rep (hℓ : ℓ.Prime)
     have : Finite (ToType (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))) :=
       inferInstance
     obtain ⟨i⟩ := nonempty_iso_of_rho_eq_one_of_natCard_eq
-      (EtaleFundamentalGroup XT.obj t) (ZMod ℓ) (Ψ.obj W)
-      (D.functor.obj (constantSheafFiniteTypeLocallyConstantModuleEtaleSite B XT (ZMod ℓ)
+      (AlgebraicGeometry.EtaleFundamentalGroup XT.obj t) (ZMod ℓ) (Ψ.obj W)
+      (D.functor.obj (AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModuleEtaleSite B XT (ZMod ℓ)
         (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))))
       (rho_eq_one_groupRingFiniteTypeContinuousModule (ZMod ℓ) π' hπ' W htriv)
-      (rho_eq_one_moduleSheafEquivalenceEtaleSite_constantSheaf B XT (ZMod ℓ) t _)
+      (AlgebraicGeometry.rho_eq_one_moduleSheafEquivalenceEtaleSite_constantSheaf B XT (ZMod ℓ) t _)
       (by
         rw [hΨ, natCard_groupRingFiniteTypeContinuousModule, hcard,
-          natCard_moduleSheafEquivalenceEtaleSite_constantSheaf, hMc])
+          AlgebraicGeometry.natCard_moduleSheafEquivalenceEtaleSite_constantSheaf, hMc])
     have hlift : Nat.card (ULift.{v} (ULift.{u + 1} (ZMod ℓ))) =
         Nat.card (ULift.{max (u + 1) v} (ZMod ℓ)) := by
       simp

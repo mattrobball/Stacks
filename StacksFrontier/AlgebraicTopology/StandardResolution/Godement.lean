@@ -77,13 +77,15 @@ an endomorphism of the identity functor, are in
 * [Paul G. Goerss, John F. Jardine, *Simplicial Homotopy Theory*][goerss-jardine-2009]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ u₁ v₂ u₂ v' u' v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C]
 
@@ -96,7 +98,7 @@ Godement's `X_n`, a composite of `n + 1` copies of `Y`, is `Y.iterate (n + 1)`, 
 @[stacks 0G5M]
 public def iterate (Y : C ⥤ C) : ℕ → C ⥤ C
   | 0 => 𝟭 C
-  | n + 1 => Y.iterate n ⋙ Y
+  | n + 1 => (Functor.iterate Y n) ⋙ Y
 
 attribute [implicit_reducible] iterate
 
@@ -118,8 +120,8 @@ The powers of an endofunctor are additive: `Y^{m+n} = Y^m ∘ Y^n` in `⋙`-orde
 where `X_n = Y.iterate (n + 1)`. -/
 @[stacks 0G5M]
 public theorem iterate_add (Y : C ⥤ C) (m n : ℕ) :
-    Y.iterate (m + n) = Y.iterate m ⋙ Y.iterate n :=
-  iterate_add_of_rec Y Y.iterate rfl (fun _ => rfl) m n
+    (Functor.iterate Y (m + n)) = (Functor.iterate Y m) ⋙ (Functor.iterate Y n) :=
+  iterate_add_of_rec Y (Functor.iterate Y) rfl (fun _ => rfl) m n
 
 end CategoryTheory.Functor
 
@@ -136,10 +138,10 @@ and `d^{n+1}_{j+1} = 1_Y ⋆ d^n_j`; in particular `face d 0 0 = d : X_0 = Y ⟶
 augmentation. No compatibility between `d` and a comultiplication is assumed. -/
 @[stacks 0G5M]
 public def face (d : Y ⟶ 𝟭 C) :
-    (n : ℕ) → Fin (n + 1) → (Y.iterate (n + 1) ⟶ Y.iterate n)
-  | 0, _ => Functor.whiskerLeft (Y.iterate 0) d
+    (n : ℕ) → Fin (n + 1) → ((Functor.iterate Y (n + 1)) ⟶ (Functor.iterate Y n))
+  | 0, _ => Functor.whiskerLeft ((Functor.iterate Y 0)) d
   | n + 1, j =>
-      Fin.cases (Functor.whiskerLeft (Y.iterate (n + 1)) d)
+      Fin.cases (Functor.whiskerLeft ((Functor.iterate Y (n + 1))) d)
         (fun i => Functor.whiskerRight (face d n i) Y) j
 
 /-- **Stacks 0G5M**.
@@ -150,10 +152,10 @@ and `0 ≤ j ≤ n`: it whiskers `s` into the `j`-th of the `n + 1` copies of `Y
 and `s^{n+1}_{j+1} = 1_Y ⋆ s^n_j`. No compatibility between `s` and a counit is assumed. -/
 @[stacks 0G5M]
 public def degeneracy (s : Y ⟶ Y ⋙ Y) :
-    (n : ℕ) → Fin (n + 1) → (Y.iterate (n + 1) ⟶ Y.iterate (n + 2))
-  | 0, _ => Functor.whiskerLeft (Y.iterate 0) s
+    (n : ℕ) → Fin (n + 1) → ((Functor.iterate Y (n + 1)) ⟶ (Functor.iterate Y (n + 2)))
+  | 0, _ => Functor.whiskerLeft ((Functor.iterate Y 0)) s
   | n + 1, j =>
-      Fin.cases (Functor.whiskerLeft (Y.iterate (n + 1)) s)
+      Fin.cases (Functor.whiskerLeft ((Functor.iterate Y (n + 1))) s)
         (fun i => Functor.whiskerRight (degeneracy s n i) Y) j
 
 end CategoryTheory.Godement
@@ -169,7 +171,7 @@ variable {C : Type u} [Category.{v} C] {Y : C ⥤ C}
 /-- The first defining clause of `Godement.face`: `d^n_0` whiskers `d` into the outermost factor of
 `X_n = Y^{n+1}`. -/
 public lemma CategoryTheory.Godement.Prep.face_zero (d : Y ⟶ 𝟭 C) (n : ℕ) :
-    Godement.face d n 0 = Functor.whiskerLeft (Y.iterate n) d := by
+    Godement.face d n 0 = Functor.whiskerLeft ((Functor.iterate Y n)) d := by
   cases n <;> rfl
 
 /-- The second defining clause of `Godement.face`: `d^{n+1}_{j+1}` is `d^n_j` whiskered with `Y` on
@@ -180,7 +182,7 @@ public lemma CategoryTheory.Godement.Prep.face_succ (d : Y ⟶ 𝟭 C) (n : ℕ)
 
 /-- The first defining clause of `Godement.degeneracy`. -/
 public lemma CategoryTheory.Godement.Prep.degeneracy_zero (s : Y ⟶ Y ⋙ Y) (n : ℕ) :
-    Godement.degeneracy s n 0 = Functor.whiskerLeft (Y.iterate n) s := by
+    Godement.degeneracy s n 0 = Functor.whiskerLeft ((Functor.iterate Y n)) s := by
   cases n <;> rfl
 
 /-- The second defining clause of `Godement.degeneracy`. -/
@@ -307,16 +309,16 @@ variable (d : Y ⟶ 𝟭 C) (s : Y ⟶ Y ⋙ Y)
 
 /-- The outermost face commutes past any transformation whiskered into the inner factors: this is
 the interchange law for `d`. -/
-private lemma whiskerRight_comp_face_zero {m n : ℕ} (α : Y.iterate m ⟶ Y.iterate n) :
-    Functor.whiskerRight α Y ≫ Godement.face d n 0 = Godement.face d m 0 ≫ α := by
+private lemma whiskerRight_comp_face_zero {m n : ℕ} (α : (CategoryTheory.Functor.iterate Y m) ⟶ (CategoryTheory.Functor.iterate Y n)) :
+    Functor.whiskerRight α Y ≫ CategoryTheory.Godement.face d n 0 = CategoryTheory.Godement.face d m 0 ≫ α := by
   rw [face_zero, face_zero]
   exact (Functor.whiskerLeft_comp_whiskerRight α d).symm
 
 /-- The outermost degeneracy commutes past any transformation whiskered into the inner factors: the
 interchange law for `s`. -/
-private lemma whiskerRight_comp_degeneracy_zero {m n : ℕ} (α : Y.iterate m ⟶ Y.iterate n) :
-    Functor.whiskerRight α Y ≫ Godement.degeneracy s n 0
-      = Godement.degeneracy s m 0 ≫ Functor.whiskerRight (Functor.whiskerRight α Y) Y := by
+private lemma whiskerRight_comp_degeneracy_zero {m n : ℕ} (α : (CategoryTheory.Functor.iterate Y m) ⟶ (CategoryTheory.Functor.iterate Y n)) :
+    Functor.whiskerRight α Y ≫ CategoryTheory.Godement.degeneracy s n 0
+      = CategoryTheory.Godement.degeneracy s m 0 ≫ Functor.whiskerRight (Functor.whiskerRight α Y) Y := by
   rw [degeneracy_zero, degeneracy_zero]
   exact (Functor.whiskerLeft_comp_whiskerRight α s).symm
 
@@ -329,14 +331,14 @@ private lemma whiskerLeft_comp_eq_id (K : C ⥤ C) {F G : C ⥤ C} {a : F ⟶ G}
 
 /-- The first counit identity, whiskered with a power of `Y`: `d^{n+1}_0 ∘ s^n_0 = id`. -/
 private lemma degeneracy_zero_comp_face_zero (left_counit : s ≫ Functor.whiskerLeft Y d = 𝟙 Y)
-    (n : ℕ) : Godement.degeneracy s n 0 ≫ Godement.face d (n + 1) 0 = 𝟙 (Y.iterate (n + 1)) := by
+    (n : ℕ) : CategoryTheory.Godement.degeneracy s n 0 ≫ CategoryTheory.Godement.face d (n + 1) 0 = 𝟙 ((CategoryTheory.Functor.iterate Y (n + 1))) := by
   rw [degeneracy_zero, face_zero]
   exact whiskerLeft_comp_eq_id _ left_counit
 
 /-- The second counit identity, whiskered with a power of `Y`: `d^{n+1}_1 ∘ s^n_0 = id`. -/
 private lemma degeneracy_zero_comp_face_one (right_counit : s ≫ Functor.whiskerRight d Y = 𝟙 Y)
-    (n : ℕ) : Godement.degeneracy s n 0 ≫ Godement.face d (n + 1) (0 : Fin (n + 1)).succ
-      = 𝟙 (Y.iterate (n + 1)) := by
+    (n : ℕ) : CategoryTheory.Godement.degeneracy s n 0 ≫ CategoryTheory.Godement.face d (n + 1) (0 : Fin (n + 1)).succ
+      = 𝟙 ((CategoryTheory.Functor.iterate Y (n + 1))) := by
   rw [degeneracy_zero, face_succ, face_zero]
   exact whiskerLeft_comp_eq_id _ right_counit
 
@@ -344,8 +346,8 @@ variable (d s)
 
 /-- The first simplicial identity for Godement's system: it holds for arbitrary `d`. -/
 private lemma face_comp_face (n : ℕ) (i j : Fin (n + 1)) (h : i ≤ j) :
-    Godement.face d (n + 1) j.succ ≫ Godement.face d n i
-      = Godement.face d (n + 1) i.castSucc ≫ Godement.face d n j := by
+    CategoryTheory.Godement.face d (n + 1) j.succ ≫ CategoryTheory.Godement.face d n i
+      = CategoryTheory.Godement.face d (n + 1) i.castSucc ≫ CategoryTheory.Godement.face d n j := by
   induction n, i using succ_induction with
   | h0 n => rw [face_succ, Fin.castSucc_zero]; exact whiskerRight_comp_face_zero d _
   | hs n i ih =>
@@ -357,8 +359,8 @@ private lemma face_comp_face (n : ℕ) (i j : Fin (n + 1)) (h : i ≤ j) :
 `s`. -/
 private lemma degeneracy_comp_face_of_le (n : ℕ) (i : Fin (n + 2)) (j : Fin (n + 1))
     (h : i ≤ j.castSucc) :
-    Godement.degeneracy s (n + 1) j.succ ≫ Godement.face d (n + 2) i.castSucc
-      = Godement.face d (n + 1) i ≫ Godement.degeneracy s n j := by
+    CategoryTheory.Godement.degeneracy s (n + 1) j.succ ≫ CategoryTheory.Godement.face d (n + 2) i.castSucc
+      = CategoryTheory.Godement.face d (n + 1) i ≫ CategoryTheory.Godement.degeneracy s n j := by
   induction n, i using succ_induction' with
   | h0 n => rw [degeneracy_succ, Fin.castSucc_zero]; exact whiskerRight_comp_face_zero d _
   | h1 i => grind
@@ -373,7 +375,7 @@ private lemma degeneracy_comp_face_of_le (n : ℕ) (i : Fin (n + 2)) (j : Fin (n
 up. -/
 private lemma degeneracy_comp_face_self (left_counit : s ≫ Functor.whiskerLeft Y d = 𝟙 Y)
     (n : ℕ) (i : Fin (n + 1)) :
-    Godement.degeneracy s n i ≫ Godement.face d (n + 1) i.castSucc = 𝟙 (Y.iterate (n + 1)) := by
+    CategoryTheory.Godement.degeneracy s n i ≫ CategoryTheory.Godement.face d (n + 1) i.castSucc = 𝟙 ((CategoryTheory.Functor.iterate Y (n + 1))) := by
   induction n, i using succ_induction with
   | h0 n => rw [Fin.castSucc_zero]; exact degeneracy_zero_comp_face_zero left_counit n
   | hs n i ih => exact whiskerRight_comp_eq_id ih
@@ -382,7 +384,7 @@ private lemma degeneracy_comp_face_self (left_counit : s ≫ Functor.whiskerLeft
 whiskered up. -/
 private lemma degeneracy_comp_face_succ (right_counit : s ≫ Functor.whiskerRight d Y = 𝟙 Y)
     (n : ℕ) (i : Fin (n + 1)) :
-    Godement.degeneracy s n i ≫ Godement.face d (n + 1) i.succ = 𝟙 (Y.iterate (n + 1)) := by
+    CategoryTheory.Godement.degeneracy s n i ≫ CategoryTheory.Godement.face d (n + 1) i.succ = 𝟙 ((CategoryTheory.Functor.iterate Y (n + 1))) := by
   induction n, i using succ_induction with
   | h0 n => exact degeneracy_zero_comp_face_one right_counit n
   | hs n i ih => exact whiskerRight_comp_eq_id ih
@@ -391,15 +393,15 @@ private lemma degeneracy_comp_face_succ (right_counit : s ≫ Functor.whiskerRig
 `s`. -/
 private lemma degeneracy_comp_face_of_gt (n : ℕ) (i : Fin (n + 2)) (j : Fin (n + 1))
     (h : j.castSucc < i) :
-    Godement.degeneracy s (n + 1) j.castSucc ≫ Godement.face d (n + 2) i.succ
-      = Godement.face d (n + 1) i ≫ Godement.degeneracy s n j := by
+    CategoryTheory.Godement.degeneracy s (n + 1) j.castSucc ≫ CategoryTheory.Godement.face d (n + 2) i.succ
+      = CategoryTheory.Godement.face d (n + 1) i ≫ CategoryTheory.Godement.degeneracy s n j := by
   induction n, j using succ_induction with
   | h0 n =>
       cases i using Fin.cases with
       | zero => simp at h
       | succ i =>
           rw [Fin.castSucc_zero, face_succ, face_succ]
-          exact (whiskerRight_comp_degeneracy_zero s (Godement.face d n i)).symm
+          exact (whiskerRight_comp_degeneracy_zero s (CategoryTheory.Godement.face d n i)).symm
   | hs n j ih =>
       cases i using Fin.cases with
       | zero => simp at h
@@ -413,27 +415,27 @@ otherwise. -/
 private lemma degeneracy_comp_degeneracy_zero
     (coassoc : s ≫ Functor.whiskerLeft Y s = s ≫ Functor.whiskerRight s Y) (n : ℕ)
     (j : Fin (n + 1)) :
-    Godement.degeneracy s n j ≫ Godement.degeneracy s (n + 1) 0
-      = Godement.degeneracy s n 0 ≫ Godement.degeneracy s (n + 1) j.succ := by
+    CategoryTheory.Godement.degeneracy s n j ≫ CategoryTheory.Godement.degeneracy s (n + 1) 0
+      = CategoryTheory.Godement.degeneracy s n 0 ≫ CategoryTheory.Godement.degeneracy s (n + 1) j.succ := by
   induction n, j using succ_induction with
   | h0 n =>
-      have e : Functor.whiskerLeft (Y.iterate n) s
-            ≫ Functor.whiskerLeft (Y.iterate n) (Functor.whiskerLeft Y s)
-          = Functor.whiskerLeft (Y.iterate n) s
-            ≫ Functor.whiskerLeft (Y.iterate n) (Functor.whiskerRight s Y) := by
+      have e : Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y n)) s
+            ≫ Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y n)) (Functor.whiskerLeft Y s)
+          = Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y n)) s
+            ≫ Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y n)) (Functor.whiskerRight s Y) := by
         rw [← Functor.whiskerLeft_comp, ← Functor.whiskerLeft_comp, coassoc]
       rw [degeneracy_zero, degeneracy_zero, degeneracy_succ, degeneracy_zero]
       exact e
   | hs n j _ =>
       rw [degeneracy_succ]
-      exact whiskerRight_comp_degeneracy_zero s (Godement.degeneracy s n j)
+      exact whiskerRight_comp_degeneracy_zero s (CategoryTheory.Godement.degeneracy s n j)
 
 /-- The degeneracy identity. -/
 private lemma degeneracy_comp_degeneracy
     (coassoc : s ≫ Functor.whiskerLeft Y s = s ≫ Functor.whiskerRight s Y) (n : ℕ)
     (i j : Fin (n + 1)) (h : i ≤ j) :
-    Godement.degeneracy s n j ≫ Godement.degeneracy s (n + 1) i.castSucc
-      = Godement.degeneracy s n i ≫ Godement.degeneracy s (n + 1) j.succ := by
+    CategoryTheory.Godement.degeneracy s n j ≫ CategoryTheory.Godement.degeneracy s (n + 1) i.castSucc
+      = CategoryTheory.Godement.degeneracy s n i ≫ CategoryTheory.Godement.degeneracy s (n + 1) j.succ := by
   induction n, i using succ_induction with
   | h0 n => rw [Fin.castSucc_zero]; exact degeneracy_comp_degeneracy_zero s coassoc n j
   | hs n i ih =>
@@ -450,9 +452,9 @@ variable {C : Type u} [Category.{v} C] {Y : C ⥤ C}
 /-- The `n`-fold horizontal power `aug d n = d ⋆ … ⋆ d : Y^n ⟶ 𝟭 C` of `d : Y ⟶ 𝟭 C`, defined by
 `aug d 0 = 𝟙` and `aug d (n + 1) = d^n_0 ∘ aug d n`, so that it is the outermost face which
 shortens it. The augmentation of `X_n = Y^{n+1}` is `aug d (n + 1)`. -/
-private def aug (d : Y ⟶ 𝟭 C) : (n : ℕ) → (Y.iterate n ⟶ 𝟭 C) :=
-  Nat.rec (motive := fun n => Y.iterate n ⟶ 𝟭 C) (𝟙 (𝟭 C))
-    fun n a => Godement.face d n 0 ≫ a
+private def aug (d : Y ⟶ 𝟭 C) : (n : ℕ) → ((CategoryTheory.Functor.iterate Y n) ⟶ 𝟭 C) :=
+  Nat.rec (motive := fun n => (CategoryTheory.Functor.iterate Y n) ⟶ 𝟭 C) (𝟙 (𝟭 C))
+    fun n a => CategoryTheory.Godement.face d n 0 ≫ a
 
 variable (d : Y ⟶ 𝟭 C) (s : Y ⟶ Y ⋙ Y)
 
@@ -460,21 +462,21 @@ variable (d : Y ⟶ 𝟭 C) (s : Y ⟶ Y ⋙ Y)
 private lemma aug_zero : aug d 0 = 𝟙 (𝟭 C) := rfl
 
 /-- The outermost face shortens the augmentation. -/
-private lemma aug_succ (n : ℕ) : aug d (n + 1) = Godement.face d n 0 ≫ aug d n := rfl
+private lemma aug_succ (n : ℕ) : aug d (n + 1) = CategoryTheory.Godement.face d n 0 ≫ aug d n := rfl
 
 /-- A transformation whiskered with `Y` on the outside is compatible with the augmentation as soon
 as it is compatible one degree lower. -/
-private lemma whiskerRight_comp_aug {m n : ℕ} (α : Y.iterate m ⟶ Y.iterate n)
+private lemma whiskerRight_comp_aug {m n : ℕ} (α : (CategoryTheory.Functor.iterate Y m) ⟶ (CategoryTheory.Functor.iterate Y n))
     (h : α ≫ aug d n = aug d m) :
     Functor.whiskerRight α Y ≫ aug d (n + 1) = aug d (m + 1) := by
-  have key : (Functor.whiskerRight α Y ≫ Godement.face d n 0) ≫ aug d n = aug d (m + 1) :=
+  have key : (Functor.whiskerRight α Y ≫ CategoryTheory.Godement.face d n 0) ≫ aug d n = aug d (m + 1) :=
     (congrArg (· ≫ aug d n) (whiskerRight_comp_face_zero d α)).trans
-      ((Category.assoc _ _ _).trans (congrArg (Godement.face d m 0 ≫ ·) h))
+      ((Category.assoc _ _ _).trans (congrArg (CategoryTheory.Godement.face d m 0 ≫ ·) h))
   exact (Category.assoc _ _ _).symm.trans key
 
 /-- Every face is compatible with the augmentation: `(d ⋆ … ⋆ d) ∘ d^n_i = d ⋆ … ⋆ d`. -/
 private lemma face_comp_aug (n : ℕ) (i : Fin (n + 1)) :
-    Godement.face d n i ≫ aug d n = aug d (n + 1) := by
+    CategoryTheory.Godement.face d n i ≫ aug d n = aug d (n + 1) := by
   induction n, i using succ_induction with
   | h0 n => exact (aug_succ d n).symm
   | hs n i ih => exact whiskerRight_comp_aug d _ ih
@@ -484,7 +486,7 @@ variable {d s}
 /-- Every degeneracy is compatible with the augmentation: `(d ⋆ … ⋆ d) ∘ s^n_i = d ⋆ … ⋆ d`. In the
 outermost degree this is the first counit identity. -/
 private lemma degeneracy_comp_aug (left_counit : s ≫ Functor.whiskerLeft Y d = 𝟙 Y)
-    (n : ℕ) (i : Fin (n + 1)) : Godement.degeneracy s n i ≫ aug d (n + 2) = aug d (n + 1) := by
+    (n : ℕ) (i : Fin (n + 1)) : CategoryTheory.Godement.degeneracy s n i ≫ aug d (n + 2) = aug d (n + 1) := by
   induction n, i using succ_induction with
   | h0 n =>
       rw [aug_succ, ← Category.assoc, degeneracy_zero_comp_face_zero left_counit,
@@ -522,10 +524,10 @@ private def augPrefunctor :
   map {a b} f :=
     match f with
     | FreeSimplexQuiver.Hom.δ (n := n) i =>
-        StructuredArrow.homMk (Godement.face d (n + 1) i).op
+        StructuredArrow.homMk (CategoryTheory.Godement.face d (n + 1) i).op
           (congrArg Quiver.Hom.op (face_comp_aug d (n + 1) i))
     | FreeSimplexQuiver.Hom.σ (n := n) i =>
-        StructuredArrow.homMk (Godement.degeneracy s n i).op
+        StructuredArrow.homMk (CategoryTheory.Godement.degeneracy s n i).op
           (congrArg Quiver.Hom.op (degeneracy_comp_aug left_counit n i))
 
 /-- Godement's system as a functor out of the category presented by the generators `δ i`, `σ i` and
@@ -564,24 +566,24 @@ private def stdFunctor : SimplexCategoryGenRel ⥤ (C ⥤ C)ᵒᵖ :=
 
 private lemma stdFunctor_map_δ (n : ℕ) (i : Fin (n + 2)) :
     (stdFunctor d s left_counit right_counit coassoc).map (SimplexCategoryGenRel.δ i)
-      = (Godement.face d (n + 1) i).op :=
+      = (CategoryTheory.Godement.face d (n + 1) i).op :=
   congrArg CommaMorphism.right
     (lift_of_map (augPrefunctor d s left_counit) (FreeSimplexQuiver.Hom.δ i))
 
 private lemma stdFunctor_map_σ (n : ℕ) (i : Fin (n + 1)) :
     (stdFunctor d s left_counit right_counit coassoc).map (SimplexCategoryGenRel.σ i)
-      = (Godement.degeneracy s n i).op :=
+      = (CategoryTheory.Godement.degeneracy s n i).op :=
   congrArg CommaMorphism.right
     (lift_of_map (augPrefunctor d s left_counit) (FreeSimplexQuiver.Hom.σ i))
 
 private lemma stdFunctor_leftOp_map_δ (n : ℕ) (i : Fin (n + 2)) :
     (stdFunctor d s left_counit right_counit coassoc).leftOp.map (SimplexCategoryGenRel.δ i).op
-      = Godement.face d (n + 1) i :=
+      = CategoryTheory.Godement.face d (n + 1) i :=
   congrArg Quiver.Hom.unop (stdFunctor_map_δ d s left_counit right_counit coassoc n i)
 
 private lemma stdFunctor_leftOp_map_σ (n : ℕ) (i : Fin (n + 1)) :
     (stdFunctor d s left_counit right_counit coassoc).leftOp.map (SimplexCategoryGenRel.σ i).op
-      = Godement.degeneracy s n i :=
+      = CategoryTheory.Godement.degeneracy s n i :=
   congrArg Quiver.Hom.unop (stdFunctor_map_σ d s left_counit right_counit coassoc n i)
 
 /-- The augmentation of Godement's system, as a transformation from the constant functor. -/
@@ -615,7 +617,7 @@ public theorem exists_augmented_standardResolution {C : Type u} [Category.{v} C]
     (right_counit : s ≫ Functor.whiskerRight d Y = 𝟙 Y)
     (coassoc : s ≫ Functor.whiskerLeft Y s = s ≫ Functor.whiskerRight s Y) :
     ∃ (X : SimplicialObject.Augmented (C ⥤ C))
-      (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = Y.iterate (n + 1)) (hX : X.right = 𝟭 C),
+      (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (Functor.iterate Y (n + 1))) (hX : X.right = 𝟭 C),
       (∀ (n : ℕ) (j : Fin (n + 2)),
         X.left.δ j = eqToHom (h (n + 1)) ≫ face d (n + 1) j ≫ eqToHom (h n).symm) ∧
       (∀ (n : ℕ) (j : Fin (n + 1)),
@@ -625,7 +627,7 @@ public theorem exists_augmented_standardResolution {C : Type u} [Category.{v} C]
     SimplicialObject.bijective_comp_toSimplexCategory_op_and_whiskerLeft (C ⥤ C)
   obtain ⟨X₁, hX₁⟩ :=
     hobj.surjective (stdFunctor d s left_counit right_counit coassoc).leftOp
-  have h : ∀ n : ℕ, X₁.obj (op ⦋n⦌) = Y.iterate (n + 1) := fun n =>
+  have h : ∀ n : ℕ, X₁.obj (op ⦋n⦌) = (Functor.iterate Y (n + 1)) := fun n =>
     Functor.congr_obj hX₁ (op (SimplexCategoryGenRel.mk n))
   obtain ⟨a, ha⟩ := (hmor X₁ ((SimplicialObject.const (C ⥤ C)).obj (𝟭 C))).surjective
     (eqToHom hX₁ ≫ (augTrans d s left_counit right_counit coassoc).leftOp)
@@ -667,7 +669,7 @@ private theorem exists_augmented_map_standardResolution {C : Type u} [Category.{
     (right_counit : s ≫ Functor.whiskerRight d Y = 𝟙 Y)
     (coassoc : s ≫ Functor.whiskerLeft Y s = s ≫ Functor.whiskerRight s Y) :
     ∃ (X : SimplicialObject.Augmented D)
-      (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = W.obj (Y.iterate (n + 1)))
+      (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = W.obj ((CategoryTheory.Functor.iterate Y (n + 1))))
       (hX : X.right = W.obj (𝟭 C)),
       (∀ (n : ℕ) (j : Fin (n + 2)),
         X.left.δ j = eqToHom (h (n + 1)) ≫ W.map (face d (n + 1) j) ≫ eqToHom (h n).symm) ∧
@@ -703,7 +705,7 @@ public theorem exists_augmented_standardResolution_whisker
     (right_counit : s ≫ Functor.whiskerRight d Y = 𝟙 Y)
     (coassoc : s ≫ Functor.whiskerLeft Y s = s ≫ Functor.whiskerRight s Y) :
     ∃ (X : SimplicialObject.Augmented (A ⥤ B))
-      (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = F ⋙ Y.iterate (n + 1) ⋙ G)
+      (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = F ⋙ (Functor.iterate Y (n + 1)) ⋙ G)
       (hX : X.right = F ⋙ G),
       (∀ (n : ℕ) (j : Fin (n + 2)),
         X.left.δ j = eqToHom (h (n + 1)) ≫
@@ -757,6 +759,7 @@ private lemma constZeroSection_comp {Y : SimplicialObject D} {R : D}
 end Section
 
 namespace CategoryTheory.SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 /-- **Stacks 0G5Q**.
 Let `X` be an augmented simplicial object of `D`, with augmentation
@@ -778,3 +781,4 @@ public theorem exists_section_of_comp_hom_app_zero_eq_id {D : Type u} [Category.
 end CategoryTheory.SimplicialObject.Augmented
 
 end
+end Stacks

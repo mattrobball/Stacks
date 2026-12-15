@@ -84,7 +84,7 @@ theorem support_properPushforward_subset (C : ChowSituation.{u}) {X Y : Scheme.{
 in the Chow group `A_k(W)`. -/
 abbrev FirstChernComponentClassRule (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) : Type u :=
-  ∀ W : X.IdealSheafData, IsIntegral W.subscheme →
+  ∀ W : X.IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
     schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) →
     chowGroup C (W.subschemeι ≫ p) k
 
@@ -99,7 +99,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 `W` of delta-dimension `k + 1`: the fundamental cycle of the scheme-theoretic intersection
 `W ∩ D` when `W` is not contained in the zero scheme `D`, and the pushforward to `D` of a cycle
 representing the first Chern class of `L|_W` when it is. -/
-def gysinComponentCycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+def gysinComponentCycle (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     CycleGroup C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k :=
   open Classical in
@@ -113,7 +113,7 @@ def gysinComponentCycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
 
 /-- **Stacks 02T8 (1).** For an integral component not contained in the zero scheme the Gysin
 component cycle is the fundamental cycle of the scheme-theoretic intersection. -/
-theorem gysinComponentCycle_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinComponentCycle_of_not_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinComponentCycle C p k L s chern W hW hDim =
@@ -124,7 +124,7 @@ theorem gysinComponentCycle_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.
 
 /-- **Stacks 02T8 (1).** For an integral component contained in the zero scheme the Gysin
 component cycle is the pushforward of a representative of the first Chern class. -/
-theorem gysinComponentCycle_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinComponentCycle_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinComponentCycle C p k L s chern W hW hDim =
@@ -136,7 +136,7 @@ theorem gysinComponentCycle_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subs
 
 /-- The Gysin component cycle of `W` is supported over `W`. -/
 theorem support_gysinComponentCycle_subset (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     Function.support (gysinComponentCycle C p k L s chern W hW hDim).val ⊆
       (Stacks.Divisors.zeroScheme X L s).subschemeι.base ⁻¹' (W.support : Set X) := by
@@ -172,7 +172,7 @@ def IsGysinHomomorphism
     (F : CycleGroup C p (k + 1) →+
       chowGroup C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k) : Prop :=
   ∀ {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (_hLocal : LocallyFinite (fun j ↦ ((W j).support : Set X)))
     (n : J → ℤ) (α : CycleGroup C p (k + 1)),
@@ -202,7 +202,7 @@ def gysinHomomorphism : CycleGroup C p (k + 1) →+
 
 /-- **Stacks 02T8.** The Gysin image of an integral closed subscheme not contained in the zero
 scheme is the class of its scheme-theoretic intersection with that zero scheme. -/
-theorem gysinHomomorphism_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinHomomorphism_of_not_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinHomomorphism C p k L s chern
@@ -220,7 +220,7 @@ theorem gysinHomomorphism_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.su
 
 /-- **Stacks 02T8.** The locally finite component rule for the Gysin map. -/
 theorem gysinHomomorphism_finsum {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite (fun j ↦ ((W j).support : Set X))) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))

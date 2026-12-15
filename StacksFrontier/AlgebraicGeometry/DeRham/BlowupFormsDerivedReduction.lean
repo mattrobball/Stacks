@@ -65,11 +65,11 @@ instance isIso_pushforwardSingleToDerived {X Y : Scheme.{u}} (g : X ⟶ Y) [IsAf
         N).symm ▸ inferInstance
     · exact Stacks.Duality.isQuasicoherent_of_isZero _
         (HomologicalComplex.isZero_single_obj_X _ _ _ _ hn)
-  have := isIso_to_rightDerived_of_termwise_acyclic g
+  have := AlgebraicGeometry.isIso_to_rightDerived_of_termwise_acyclic g
     ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).obj N) hqc
-    (fun n => have := hqc n; rightAcyclic_pushforward_of_isAffineHom g _)
-    (schemeDerivedPushforward g) (schemeDerivedPushforwardUnit g)
-  have h : IsIso ((schemeDerivedPushforwardUnit g).app
+    (fun n => have := hqc n; AlgebraicGeometry.rightAcyclic_pushforward_of_isAffineHom g _)
+    (AlgebraicGeometry.schemeDerivedPushforward g) (AlgebraicGeometry.schemeDerivedPushforwardUnit g)
+  have h : IsIso ((AlgebraicGeometry.schemeDerivedPushforwardUnit g).app
       ((HomotopyCategory.singleFunctor X.Modules 0).obj N)) := this
   unfold pushforwardSingleToDerived
   infer_instance
@@ -83,11 +83,11 @@ theorem isIso_homology_formsDerivedSquareComparison_iff {S X X' Z E : Scheme.{u}
     IsIso ((DerivedCategory.homologyFunctor X.Modules q).map
         (formsDerivedSquareComparison f w (a : ℤ))) ↔
       IsIso ((DerivedCategory.homologyFunctor X.Modules q).map
-        ((schemeDerivedPushforward b).map ((DerivedCategory.singleFunctor X'.Modules 0).map
-          (Scheme.Hom.formsDirectImageComparison j (b ≫ f) (a : ℤ))))) := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (j ≫ b ≫ f) a
-  have hP : IsIso ((schemeDerivedPushforward b).map (pushforwardSingleToDerived j
-      (Scheme.Hom.relativeDifferentialForms (j ≫ b ≫ f) (a : ℤ)))) := inferInstance
+        ((AlgebraicGeometry.schemeDerivedPushforward b).map ((DerivedCategory.singleFunctor X'.Modules 0).map
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j (b ≫ f) (a : ℤ))))) := by
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (j ≫ b ≫ f) a
+  have hP : IsIso ((AlgebraicGeometry.schemeDerivedPushforward b).map (pushforwardSingleToDerived j
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ b ≫ f) (a : ℤ)))) := inferInstance
   unfold formsDerivedSquareComparison
   rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, Category.assoc, isIso_comp_right_iff]
 
@@ -95,8 +95,8 @@ theorem isIso_homology_formsDerivedSquareComparison_iff {S X X' Z E : Scheme.{u}
 abbrev formsRestrictionHomology {S X Y E : Scheme.{u}} (b : Y ⟶ X) (j : E ⟶ Y) (p : Y ⟶ S)
     (a : ℕ) (q : ℤ) :=
   (DerivedCategory.homologyFunctor X.Modules q).map
-    ((schemeDerivedPushforward b).map ((DerivedCategory.singleFunctor Y.Modules 0).map
-      (Scheme.Hom.formsDirectImageComparison j p (a : ℤ))))
+    ((AlgebraicGeometry.schemeDerivedPushforward b).map ((DerivedCategory.singleFunctor Y.Modules 0).map
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j p (a : ℤ))))
 
 section Transfer
 
@@ -113,34 +113,34 @@ canonical maps on forms along `g'` and `h` are invertible.  Then the inverse ima
 theorem isIso_formsRestrictionHomology_iff [Flat g] [QuasiCompact b] [QuasiSeparated b]
     [QuasiCompact j] [QuasiSeparated j] (a : ℕ) (q : ℤ)
     [IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans w).app
-      (Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ)))]
-    [IsIso (Scheme.Hom.relativeDifferentialFormsMap g' p p' s hs (a : ℤ))]
-    [IsIso (Scheme.Hom.relativeDifferentialFormsMap h (j ≫ p) (j' ≫ p') s
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ)))]
+    [IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' p p' s hs (a : ℤ))]
+    [IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap h (j ≫ p) (j' ≫ p') s
       (forms_square_comm_aux j j' g' h w p p' s hs) (a : ℤ))] :
     IsIso ((Scheme.Modules.pullback g).map (formsRestrictionHomology b j p a q)) ↔
       IsIso (formsRestrictionHomology b' j' p' a q) := by
-  have hF := Scheme.Hom.isQuasicoherent_relativeDifferentialForms p a
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (j ≫ p) a
+  have hF := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms p a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (j ≫ p) a
   have hG := AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward j
-    (Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ)) inferInstance
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ)) inferInstance
   have hnat := homologyDerivedPushforwardBaseChange_naturality
-    H (Scheme.Hom.formsDirectImageComparison j p (a : ℤ)) q
+    H (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j p (a : ℤ)) q
   let Φ : Y₁.Modules ⥤ X₁.Modules := DerivedCategory.singleFunctor Y₁.Modules 0 ⋙
-    schemeDerivedPushforward b' ⋙ DerivedCategory.homologyFunctor X₁.Modules q
+    AlgebraicGeometry.schemeDerivedPushforward b' ⋙ DerivedCategory.homologyFunctor X₁.Modules q
   have hsq := formsDirectImageComparison_baseChange j j' g' h w p p' s hs (a : ℤ)
   have hΦ := congrArg Φ.map hsq
   simp only [Functor.map_comp] at hΦ
   have hBF := isIso_homologyDerivedPushforwardBaseChange
-    H (Scheme.Hom.relativeDifferentialForms p (a : ℤ)) q
+    H (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p (a : ℤ)) q
   have hBG := isIso_homologyDerivedPushforwardBaseChange
-    H ((Scheme.Modules.pushforward j).obj (Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ))) q
+    H ((Scheme.Modules.pushforward j).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ))) q
   change IsIso ((Scheme.Modules.pullback g).map (formsRestrictionHomology b j p a q)) ↔
-    IsIso (Φ.map (Scheme.Hom.formsDirectImageComparison j' p' (a : ℤ)))
+    IsIso (Φ.map (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j' p' (a : ℤ)))
   rw [← isIso_comp_right_iff _ (homologyDerivedPushforwardBaseChange H
       ((Scheme.Modules.pushforward j).obj
-        (Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ))) q),
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ))) q),
     hnat, isIso_comp_left_iff, ← isIso_comp_left_iff (Φ.map
-      (Scheme.Hom.relativeDifferentialFormsMap g' p p' s hs (a : ℤ))), ← hΦ,
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' p p' s hs (a : ℤ))), ← hΦ,
     ← Category.assoc, isIso_comp_right_iff, isIso_comp_right_iff]
   rfl
 

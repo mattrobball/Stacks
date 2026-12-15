@@ -104,15 +104,17 @@ reflects limits — in the other; no hypothesis is added.
 * [Stacks Project, Tag 021V](https://stacks.math.columbia.edu/tag/021V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The ringed site `((Aff/S)_τ, 𝒪_Aff)` -/
 
@@ -197,16 +199,16 @@ public theorem bigAffine_exists_moduleLiftOf (τ : SiteKind)
 quasi-coherent.** -/
 public theorem bigAffine_isQuasicoherentOnSite_restrictionOf (τ : SiteKind)
     (M : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((bigAffineModuleRestrictionOf B S hS τ).obj M).IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((bigAffineModuleRestrictionOf B S hS τ).obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite
     (BigAffineFppf.inclusion B S hS) (FibredSite.baseRingStructureSheaf B S hS τ) M hM
 
 /-- **Quasi-coherence reflects along restriction to `(Aff/S)_τ`.** -/
 public theorem bigAffine_isQuasicoherentOnSite_reflectOf (τ : SiteKind)
     (M : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ))
-    (hM : ((bigAffineModuleRestrictionOf B S hS τ).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((bigAffineModuleRestrictionOf B S hS τ).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (BigAffineFppf.inclusion B S hS) (FibredSite.baseRingStructureSheaf B S hS τ) M hM
 
@@ -220,7 +222,7 @@ counterparts, each read at the big `τ`-site that `B` carries. -/
 public theorem bigAffine_isIso_canonicalMapOf_of_isQuasicoherentOnSite (τ : SiteKind)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineRingedSiteOf B S hS τ).O))
-    (hM : M.IsQuasicoherentOnSite) {U V : BigAffineFppf B S hS} (f : U ⟶ V) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {U V : BigAffineFppf B S hS} (f : U ⟶ V) :
     IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineRingedSiteOf B S hS τ) M f) := by
   cases τ with
   | zariski =>
@@ -247,7 +249,7 @@ in which conditions (1)–(8) are stated is `CategoryTheory.Presheaf.isSheaf_of_
 public theorem bigAffine_isSheaf_fppf_of_isQuasicoherentOnSite (τ : SiteKind)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineRingedSiteOf B S hS τ).O))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     Presheaf.IsSheaf (BigAffineFppf.topology B S hS) M.val.presheaf := by
   have : HasPullbacks (BigAffineFppf B S hS) := hasPullbacks_bigAffineFppf B S hS
   have : HasPullbacks (BigAffineZariski B.toBigZariskiSite S hS) :=
@@ -270,13 +272,13 @@ public theorem bigAffine_isSheaf_fppf_of_isQuasicoherentOnSite (τ : SiteKind)
       (BigAffineSyntomic.toScheme B.toBigSyntomicSite S hS) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan (BigAffineFppf.toScheme B S hS))
   have : ∀ X : BigAffineZariski B.toBigZariskiSite S hS,
-      IsAffine ((BigAffineZariski.toScheme B.toBigZariskiSite S hS).obj X) := fun X => X.property
+      AlgebraicGeometry.IsAffine ((BigAffineZariski.toScheme B.toBigZariskiSite S hS).obj X) := fun X => X.property
   have : ∀ X : BigAffineEtale B.toBigEtaleSite S hS,
-      IsAffine ((BigAffineEtale.toScheme B.toBigEtaleSite S hS).obj X) := fun X => X.property
+      AlgebraicGeometry.IsAffine ((BigAffineEtale.toScheme B.toBigEtaleSite S hS).obj X) := fun X => X.property
   have : ∀ X : BigAffineSmooth B.toBigSmoothSite S hS,
-      IsAffine ((BigAffineSmooth.toScheme B.toBigSmoothSite S hS).obj X) := fun X => X.property
+      AlgebraicGeometry.IsAffine ((BigAffineSmooth.toScheme B.toBigSmoothSite S hS).obj X) := fun X => X.property
   have : ∀ X : BigAffineSyntomic B.toBigSyntomicSite S hS,
-      IsAffine ((BigAffineSyntomic.toScheme B.toBigSyntomicSite S hS).obj X) := fun X => X.property
+      AlgebraicGeometry.IsAffine ((BigAffineSyntomic.toScheme B.toBigSyntomicSite S hS).obj X) := fun X => X.property
   have h2 := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation.{u + 1, u, u, u} hM
   have key : Presheaf.IsSheaf (BigAffineFppf.topology B S hS)
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1} M).val.presheaf := by
@@ -319,7 +321,7 @@ condition for the fppf topology is
 public noncomputable def bigAffineToFppfOf (τ : SiteKind)
     (F : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineRingedSiteOf B S hS τ).O))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineFppfRingedSite B S hS).O) :=
   ⟨F.val, bigAffine_isSheaf_fppf_of_isQuasicoherentOnSite B S hS τ F hF⟩
@@ -329,7 +331,7 @@ identity. -/
 public theorem coarsenModules_bigAffineToFppfOf (τ : SiteKind)
     (F : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineRingedSiteOf B S hS τ).O))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (RingedSite.coarsenModules.{u + 1, u, u, u} (bigAffineFppfRingedSite B S hS)
       (BigAffineFppf.topologyOf_le_topology B S hS τ)).obj
         (bigAffineToFppfOf B S hS τ F hF) = F := rfl
@@ -388,7 +390,7 @@ public abbrev IsRestrictionOfQuasicoherentOf (τ : SiteKind)
     (F : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineRingedSiteOf B S hS τ).O)) : Prop :=
   ∃ M : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ),
-    M.IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite M) ∧
       Nonempty (F ≅ (bigAffineModuleRestrictionOf B S hS τ).obj M)
 
 /-- **Condition (8) of Stacks 0GZV at `τ`**: `𝓕` is the restriction to the affine objects of the
@@ -432,7 +434,7 @@ public theorem bigAffine_isRestrictionOfQuasicoherentOf_of_canonicalMap_isIso (�
     (h : ∀ ⦃U V : BigAffineFppf B S hS⦄ (f : U ⟶ V),
       IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineRingedSiteOf B S hS τ) F f)) :
     BigAffineFppf.IsRestrictionOfQuasicoherentOf B S hS τ F := by
-  have hF : F.IsQuasicoherentOnSite :=
+  have hF : (SheafOfModules.IsQuasicoherentOnSite F) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
   obtain ⟨M, ⟨e⟩⟩ := bigAffine_exists_moduleLiftOf B S hS τ F
   refine ⟨M, ?_, ⟨e⟩⟩
@@ -469,7 +471,7 @@ public theorem bigAffine_isRestrictedAssociatedModuleOf_of_canonicalMap_isIso (�
     (h : ∀ ⦃U V : BigAffineFppf B S hS⦄ (f : U ⟶ V),
       IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineRingedSiteOf B S hS τ) F f)) :
     BigAffineFppf.IsRestrictedAssociatedModuleOf B S hS τ F := by
-  have hF : F.IsQuasicoherentOnSite :=
+  have hF : (SheafOfModules.IsQuasicoherentOnSite F) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
   obtain ⟨G, ⟨e⟩, -⟩ := bigAffineFppf_isRestrictedAssociatedModule_of_canonicalMap_isIso B S hS
     (bigAffineToFppfOf B S hS τ F hF) h
@@ -507,3 +509,4 @@ public theorem bigAffine_isRestrictionOfQuasicoherentOf_iff_isRestrictedAssociat
 end AlgebraicGeometry
 
 end
+end Stacks

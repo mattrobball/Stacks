@@ -90,11 +90,13 @@ point of that stack.
 * [Stacks Project, Tag 06MU](https://stacks.math.columbia.edu/tag/06MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -108,7 +110,7 @@ the source refers to) at the monomorphisms, written out rather than invoked; see
 implementation notes. -/
 @[stacks 04ZW]
 abbrev AlgebraicStacks.IsMonomorphism
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Prop :=
   IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ∧
     ∀ (U : BigFppfOver B S hS)
@@ -117,9 +119,9 @@ abbrev AlgebraicStacks.IsMonomorphism
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-          (CatFiberedInGroupoids.homFunctor f.hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Mono (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))
 
@@ -127,22 +129,22 @@ abbrev AlgebraicStacks.IsMonomorphism
 reduced underlying scheme. This is the existential scheme criterion of **Stacks 04YF** at
 reducedness, which is local for the smooth precoverage. -/
 abbrev IsReducedStack
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS) : Prop :=
-  HasPropertyOnSomeSchemeAtlas B S hS (fun X : Scheme.{u} => IsReduced X) 𝒳
+  HasPropertyOnSomeSchemeAtlas B S hS (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) 𝒳
 
 /-- An algebraic stack over `S` is *locally Noetherian* when some smooth surjective scheme atlas
 of it has locally Noetherian underlying scheme. This is the existential scheme criterion of
 **Stacks 04YF** at local Noetherianity, which is local for the smooth precoverage. -/
 abbrev IsLocallyNoetherianStack
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS) : Prop :=
-  HasPropertyOnSomeSchemeAtlas B S hS (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳
+  HasPropertyOnSomeSchemeAtlas B S hS (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳
 
 /-- The source of a 1-morphism `f` of algebraic stacks has exactly one point, and that point maps
 to `x` under `f`. -/
 abbrev HasUniquePointOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒵 ⟶ 𝒳)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property)) : Prop :=
   ∃ z : points B S hS 𝒵.val.val (Classical.choose 𝒵.property),
@@ -153,7 +155,7 @@ abbrev HasUniquePointOver
 /-- **Condition (1) of Stacks 06MT.** Some algebraic stack admits a monomorphism to `𝒳` whose
 space of points is a singleton mapping to `x`. -/
 abbrev HasSingletonPointMonomorphism
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property)) : Prop :=
   ∃ (𝒵 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒳),
@@ -164,7 +166,7 @@ reduced. -/
 @[stacks 06MU "part (1), the existence of the residual gerbe of X at x, read as condition (2) \
 of the three equivalent conditions of Stacks 06MT"]
 abbrev HasReducedSingletonPointMonomorphism
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property)) : Prop :=
   ∃ (𝒵 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒳),
@@ -174,14 +176,14 @@ abbrev HasReducedSingletonPointMonomorphism
 /-- The spectrum of a field, as an object of the big fppf site of `S` presented together with an
 isomorphism identifying its underlying scheme. -/
 structure FieldSpectrum
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The field. -/
   carrier : Type u
   [field : Field carrier]
   /-- The object of the big fppf site of `S`. -/
   base : BigFppfOver B S hS
   /-- Its underlying scheme is the spectrum of the field. -/
-  isSpec : (BigFppfOver.toScheme B S hS).obj base ≅ Spec (.of carrier)
+  isSpec : (BigFppfOver.toScheme B S hS).obj base ≅ AlgebraicGeometry.Spec (.of carrier)
 
 attribute [instance] FieldSpectrum.field
 
@@ -189,7 +191,7 @@ attribute [instance] FieldSpectrum.field
 surjective flat 1-morphism to it from the algebraic stack of the spectrum of a field, some point
 of which maps to `x` under `f`. -/
 abbrev HasFlatFieldCoverMonomorphism
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property)) : Prop :=
   ∃ (𝒵 : AlgebraicStacks.{u, w} B S hS)
@@ -215,7 +217,7 @@ locally Noetherian, and that subcategory has exactly one point, lying over `x`.
 Stacks 06MT asserts that under its equivalent conditions exactly one object property of `𝒳` has
 this property; it is the *residual gerbe of `𝒳` at `x`* of Stacks 06MU. -/
 abbrev IsResidualGerbeAt
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property))
     (P : ObjectProperty 𝒳.val.val.obj) : Prop :=
@@ -231,7 +233,7 @@ which replaces the substack by its reduction, is
 `AlgebraicGeometry.Stack.hasReducedSingletonPointMonomorphism_of_hasSingletonPointMonomorphism`
 of `StacksFrontier.AlgebraicGeometry.Stacks.ResidualGerbeEquivalentConditions`. -/
 theorem hasSingletonPointMonomorphism_of_reduced
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property))
     (h : HasReducedSingletonPointMonomorphism B S hS 𝒳 x) :
@@ -263,7 +265,7 @@ with uniqueness under the equivalent conditions as
 @[stacks 06MU "part (2), the residual gerbe as an algebraic stack: the strictly full subcategory \
 of X cut out by an object property meeting the specification IsResidualGerbeAt of Stacks 06MT"]
 abbrev residualGerbe
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property))
     (P : ObjectProperty 𝒳.val.val.obj) (hP : IsResidualGerbeAt B S hS 𝒳 x P) :
@@ -286,7 +288,7 @@ assertion of Stacks 06MR, in a module downstream of this one. -/
 @[stacks 06MU "part (2), the inclusion of the residual gerbe into X as a strictly full \
 subcategory"]
 def residualGerbeInclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property))
     (P : ObjectProperty 𝒳.val.val.obj) (hP : IsResidualGerbeAt B S hS 𝒳 x P) :
@@ -296,3 +298,4 @@ def residualGerbeInclusion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

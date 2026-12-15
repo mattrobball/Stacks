@@ -60,10 +60,11 @@ between the two geometric stalks: a germ at `s` of a section over an étale neig
 * [Stacks Project, Tag 03Q9](https://stacks.math.columbia.edu/tag/03Q9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
@@ -311,3 +312,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

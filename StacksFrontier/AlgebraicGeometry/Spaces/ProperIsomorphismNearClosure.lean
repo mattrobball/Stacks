@@ -86,15 +86,17 @@ and contains every point over `T`; so it contains the closure of `T`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Stacks 0F47 -/
 
@@ -113,7 +115,7 @@ Stacks 087F enters in its corrected form,
 `AlgebraicGeometry.Space.exists_isBlowupAlong_isOpenImmersion_strictTransformSpaceToBlowUp`,
 applied to a proper, hence separated, morphism.  See the module documentation for the proof. -/
 theorem exists_isAdmissibleBlowup_isIso_strictTransform_near_closure
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
     (V : OpenSubspaces B S hS Y.obj) (hVqc : IsQuasiCompactSpace B S hS V.val.toFunctor)
@@ -207,7 +209,7 @@ theorem exists_isAdmissibleBlowup_isIso_strictTransform_near_closure
     ObjectProperty.homMk (Y₀s.preimage f₁.hom).ι with hu
   set w : X₁₀ ⟶ Y₀ := ObjectProperty.homMk (Y₀s.fromPreimage f₁.hom) with hw
   have hsq : IsPullback u.hom w.hom f₁.hom v.hom :=
-    (Subfunctor.isPullback_preimage f₁.hom Y₀s).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage f₁.hom Y₀s).flip
   have hsqA : IsPullback u w f₁ v :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
@@ -240,12 +242,12 @@ theorem exists_isAdmissibleBlowup_isIso_strictTransform_near_closure
     rw [ht]
     exact hxW
   have hw_iso : IsIso (pullback.snd w.hom U₀.val.ι) := by
-    refine isIso_pullbackSnd_of_isPullback_of_isIso_comp hsq U₀.val.ι ?_
+    refine CategoryTheory.Limits.isIso_pullbackSnd_of_isPullback_of_isIso_comp hsq U₀.val.ι ?_
     have hle : Subfunctor.range (U₀.val.ι ≫ Y₀s.ι) ≤ W.val.preimage b₁.hom := by
       refine le_trans ?_ hU₀W
       rintro T _ ⟨y, rfl⟩
       exact ⟨y.property, y.val.property⟩
-    exact isIso_pullbackSnd_of_eq_comp _ _ _ (Subfunctor.lift_ι (U₀.val.ι ≫ Y₀s.ι) hle).symm hf₁W
+    exact CategoryTheory.Limits.isIso_pullbackSnd_of_eq_comp _ _ _ (Subfunctor.lift_ι (U₀.val.ι ≫ Y₀s.ι) hle).symm hf₁W
   have hU₀qc : IsQuasiCompactSpace B S hS U₀.val.toFunctor := by
     refine isQuasiCompactSpace_of_isOpenImmersion_of_isCompact U₀.property.1 (U₀.val.ι ≫ Y₀s.ι)
       (isOpenImmersion_comp B S hS _ _ U₀.property.2 hY₀.2) ?_
@@ -387,32 +389,33 @@ theorem exists_isAdmissibleBlowup_isIso_strictTransform_near_closure
   · -- `F₀` is an isomorphism over its range
     have hA1 : IsIso (pullback.snd F₀.hom O₀.ι) := by
       have hk : IsIso (pullback.snd O₀.ι O₀.ι) :=
-        isIso_pullbackSnd_of_isPullback (IsKernelPair.id_of_mono O₀.ι) inferInstance
-      exact isIso_pullbackSnd_of_eq (Subfunctor.toRange_ι F₀.hom) rfl
-        (isIso_pullbackSnd_iso_comp (asIso (Subfunctor.toRange F₀.hom)) O₀.ι O₀.ι hk)
+        CategoryTheory.Limits.isIso_pullbackSnd_of_isPullback (IsKernelPair.id_of_mono O₀.ι) inferInstance
+      exact CategoryTheory.Limits.isIso_pullbackSnd_of_eq (Subfunctor.toRange_ι F₀.hom) rfl
+        (CategoryTheory.Limits.isIso_pullbackSnd_iso_comp (asIso (Subfunctor.toRange F₀.hom)) O₀.ι O₀.ι hk)
     -- the strict transform over `Y'₀` is the base change of the one over `Y'`
     rw [hpre] at hST
     obtain ⟨φ, hS1⟩ := exists_isPullback_of_eq_preimage can.hom hST
     have hS2 : IsPullback can.hom (strictTransformPullbackToBlowUp B S hS w c₀).hom
         (strictTransformPullbackToBlowUp B S hS f₁ c).hom m.hom :=
-      IsPullback.of_cube pullback.condition pullback.condition hsq
+      CategoryTheory.Limits.IsPullback.of_cube pullback.condition pullback.condition hsq
         (AlgebraicSpaces.isPullback_hom B S hS hsqm) (AlgebraicSpaces.isPullback_hom B S hS hcanP)
         (congrArg (fun k => k.hom) hcanB)
     have hQ : IsPullback φ F₀.hom F''.hom m.hom := hS1.paste_vert hS2
     have hA3 : IsIso (pullback.snd F''.hom (O₀.ι ≫ m.hom)) :=
-      isIso_pullbackSnd_of_isPullback ((IsPullback.of_hasPullback F₀.hom O₀.ι).paste_horiz hQ) hA1
+      CategoryTheory.Limits.isIso_pullbackSnd_of_isPullback ((IsPullback.of_hasPullback F₀.hom O₀.ι).paste_horiz hQ) hA1
     have hA4 : IsIso (pullback.snd F''.hom W's.ι) :=
-      isIso_pullbackSnd_of_isIso_comp F''.hom W's.ι (asIso (Subfunctor.toRange (O₀.ι ≫ m.hom)))
-        (isIso_pullbackSnd_of_eq rfl (Subfunctor.toRange_ι _).symm hA3)
+      CategoryTheory.Limits.isIso_pullbackSnd_of_isIso_comp F''.hom W's.ι (asIso (Subfunctor.toRange (O₀.ι ≫ m.hom)))
+        (CategoryTheory.Limits.isIso_pullbackSnd_of_eq rfl (Subfunctor.toRange_ι _).symm hA3)
     let jP : (strictTransformSpace B S hS f₁ c (Z'.val.preimage c.hom)).obj ≅
         (strictTransformSpace B S hS f (c ≫ b₁) (Yc.val.preimage (c ≫ b₁).hom)).obj :=
       { hom := j.hom.hom, inv := j.inv.hom,
         hom_inv_id := congrArg (fun k => k.hom) j.hom_inv_id,
         inv_hom_id := congrArg (fun k => k.hom) j.inv_hom_id }
-    refine isIso_pullbackSnd_of_eq ?_ rfl (isIso_pullbackSnd_iso_comp jP.symm F''.hom W's.ι hA4)
+    refine CategoryTheory.Limits.isIso_pullbackSnd_of_eq ?_ rfl (CategoryTheory.Limits.isIso_pullbackSnd_iso_comp jP.symm F''.hom W's.ι hA4)
     rw [hF''F']
     exact (Category.assoc _ _ _).symm.trans
       ((congrArg (fun k => k ≫ F'.hom) (congrArg (fun k => k.hom) j.inv_hom_id)).trans
         (Category.id_comp _))
 
 end AlgebraicGeometry.Space
+end Stacks

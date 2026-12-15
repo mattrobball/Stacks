@@ -33,7 +33,7 @@ For a flat morphism of ringed spaces `f : X ⟶ Y`, an invertible ideal sheaf `I
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-open RingedSpaceModuleAdjunction (modulePullbackObjUnitIso)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullbackObjUnitIso)
 
 open Stacks.RingedSpace (pullbackFunctor)
 

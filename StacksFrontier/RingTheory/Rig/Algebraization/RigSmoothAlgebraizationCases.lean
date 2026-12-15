@@ -36,6 +36,7 @@ of this file for its first two partial results.
 * [Stacks Project, Tag 0AKA](https://stacks.math.columbia.edu/tag/0AKA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -66,3 +67,4 @@ public theorem exists_finiteType_adicCompletion_algEquiv_of_isRigSmooth_of_isGRi
 end Rig
 
 end
+end Stacks

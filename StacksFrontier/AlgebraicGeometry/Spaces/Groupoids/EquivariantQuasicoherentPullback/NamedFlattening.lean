@@ -16,9 +16,10 @@ See `StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.EquivariantQuasicoherentP
 overview and the section on the named flattening.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory MonObj
 
 universe u
@@ -26,8 +27,9 @@ universe u
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
 
 /-! ### Transferring the laws of a transition morphism along flattening -/
 
@@ -84,7 +86,7 @@ theorem modulePullbackFlatten_reindex_cocycle_left
   (modulePullbackFlatten_reindex_of_flatten g m F α β hassoc hβ R R' hR
         (comp_comp_eq_of_matched g m ha hR)
         (comp_comp_eq_of_matched g m hb.symm hR).symm).trans
-    ((comp₃_congr rfl hcoc rfl).trans
+    ((CategoryTheory.comp₃_congr rfl hcoc rfl).trans
       (comp_transport_merge₂ _ _ _ _ _ _ _ _ _
         (pullbackTransport_comp F (comp_comp_eq_of_matched g m ha hR) ht' K₁)
         (pullbackTransport_comp F hs'.symm
@@ -113,7 +115,7 @@ def modulePullbackFlatten' (g : U' ⟶ U) {a b : V' ⟶ U'} {c d : V' ⟶ U}
     (α : (modulePullback 𝒞 S hS a).obj ((modulePullback 𝒞 S hS g).obj M) ⟶
       (modulePullback 𝒞 S hS b).obj ((modulePullback 𝒞 S hS g).obj M)) :
     (modulePullback 𝒞 S hS c).obj M ⟶ (modulePullback 𝒞 S hS d).obj M :=
-  comp₃ (pullbackTransport M hc.symm) (modulePullbackFlatten g α) (pullbackTransport M hd)
+  CategoryTheory.comp₃ (pullbackTransport M hc.symm) (modulePullbackFlatten g α) (pullbackTransport M hd)
 
 /-- The named flattening is the flattening between the two canonical identifications. -/
 theorem modulePullbackFlatten'_eq_comp (g : U' ⟶ U) {a b : V' ⟶ U'} {c d : V' ⟶ U}
@@ -122,7 +124,7 @@ theorem modulePullbackFlatten'_eq_comp (g : U' ⟶ U) {a b : V' ⟶ U'} {c d : V
       (modulePullback 𝒞 S hS b).obj ((modulePullback 𝒞 S hS g).obj M)) :
     modulePullbackFlatten' g hc hd α =
       pullbackTransport M hc.symm ≫ modulePullbackFlatten g α ≫ pullbackTransport M hd :=
-  comp₃_eq (pullbackTransport M hc.symm) (modulePullbackFlatten g α) (pullbackTransport M hd)
+  CategoryTheory.comp₃_eq (pullbackTransport M hc.symm) (modulePullbackFlatten g α) (pullbackTransport M hd)
 
 /-- Flattening is the named flattening read back between the two canonical identifications. -/
 theorem modulePullbackFlatten_eq_conjugate_flatten' (g : U' ⟶ U) {a b : V' ⟶ U'}
@@ -135,7 +137,7 @@ theorem modulePullbackFlatten_eq_conjugate_flatten' (g : U' ⟶ U) {a b : V' ⟶
         pullbackTransport M hd.symm :=
   (sandwich_cancel (pullbackTransport_comp_self M hc hc.symm)
       (pullbackTransport_comp_self M hd hd.symm) (modulePullbackFlatten g α)).symm.trans
-    (comp₃_congr rfl (modulePullbackFlatten'_eq_comp g hc hd α).symm rfl)
+    (CategoryTheory.comp₃_congr rfl (modulePullbackFlatten'_eq_comp g hc hd α).symm rfl)
 
 /-- **The named flattening is injective.** -/
 theorem modulePullbackFlatten'_injective (g : U' ⟶ U) {a b : V' ⟶ U'} {c d : V' ⟶ U}
@@ -143,7 +145,7 @@ theorem modulePullbackFlatten'_injective (g : U' ⟶ U) {a b : V' ⟶ U'} {c d :
     Function.Injective (modulePullbackFlatten' g hc hd (M := M)) := fun α α' h =>
   modulePullbackFlatten_injective g
     ((modulePullbackFlatten_eq_conjugate_flatten' g hc hd α).trans
-      ((comp₃_congr rfl h rfl).trans
+      ((CategoryTheory.comp₃_congr rfl h rfl).trans
         (modulePullbackFlatten_eq_conjugate_flatten' g hc hd α').symm))
 
 /-- **The named flattening is compatible with composition.** -/
@@ -157,12 +159,12 @@ theorem modulePullbackFlatten'_comp_morphism (g : U' ⟶ U) {a b e : V' ⟶ U'}
     modulePullbackFlatten' g hc hk (α ≫ α') =
       modulePullbackFlatten' g hc hd α ≫ modulePullbackFlatten' g hd hk α' :=
   (modulePullbackFlatten'_eq_comp g hc hk (α ≫ α')).trans
-    ((comp₃_congr rfl (modulePullbackFlatten_comp_morphism g α α') rfl).trans
+    ((CategoryTheory.comp₃_congr rfl (modulePullbackFlatten_comp_morphism g α α') rfl).trans
       ((sandwich_comp_sandwich (pullbackTransport M hc.symm) (modulePullbackFlatten g α)
             (pullbackTransport M hd) (pullbackTransport M hd.symm)
             (modulePullbackFlatten g α') (pullbackTransport M hk)
             (pullbackTransport_comp_self M hd hd.symm)).symm.trans
-        (comp₂_congr (modulePullbackFlatten'_eq_comp g hc hd α)
+        (CategoryTheory.comp₂_congr (modulePullbackFlatten'_eq_comp g hc hd α)
           (modulePullbackFlatten'_eq_comp g hd hk α')).symm))
 
 /-- The named flattening of a fivefold composite. -/
@@ -217,8 +219,8 @@ theorem modulePullbackFlatten'_pullbackTransport (g : U' ⟶ U) {a b : V' ⟶ U'
   have e₁ : a ≫ g = b ≫ g := congrArg (· ≫ g) hab
   have e₂ : a ≫ g = d := e₁.trans hd
   (modulePullbackFlatten'_eq_comp g hc hd _).trans
-    ((comp₃_congr rfl (modulePullbackFlatten_pullbackTransport g hab M e₁) rfl).trans
-      ((comp₂_congr rfl (pullbackTransport_comp M e₁ hd e₂)).trans
+    ((CategoryTheory.comp₃_congr rfl (modulePullbackFlatten_pullbackTransport g hab M e₁) rfl).trans
+      ((CategoryTheory.comp₂_congr rfl (pullbackTransport_comp M e₁ hd e₂)).trans
         (pullbackTransport_comp M hc.symm e₂ e)))
 
 /-- The flattening of a reindexed transition morphism, as a named threefold composite. -/
@@ -233,12 +235,12 @@ theorem modulePullbackFlatten_reindex_comp₃
       pullbackTransport F ha ≫ modulePullbackReindex m α ≫ pullbackTransport F hb)
     (w : W ⟶ V') (n : W ⟶ V) (hn : w ≫ m = n) :
     modulePullbackFlatten g (modulePullbackReindex w β) =
-      comp₃ (pullbackTransport F (comp_comp_eq_of_matched g m ha hn))
+      CategoryTheory.comp₃ (pullbackTransport F (comp_comp_eq_of_matched g m ha hn))
         (modulePullbackReindex n α)
         (pullbackTransport F (comp_comp_eq_of_matched g m hb.symm hn).symm) :=
   (modulePullbackFlatten_reindex_of_flatten g m F α β hassoc hβ w n hn
         (comp_comp_eq_of_matched g m ha hn)
-        (comp_comp_eq_of_matched g m hb.symm hn).symm).trans (comp₃_eq _ _ _).symm
+        (comp_comp_eq_of_matched g m hb.symm hn).symm).trans (CategoryTheory.comp₃_eq _ _ _).symm
 
 /-- The flattening of a reindexed transition morphism, as a named threefold composite between
 canonical identifications whose composites are bracketed to the left. -/
@@ -254,7 +256,7 @@ theorem modulePullbackFlatten_reindex_comp₃'
     (w : W ⟶ V') (n : W ⟶ V) (hn : w ≫ m = n)
     (hc : (w ≫ a') ≫ g = n ≫ a) (hd : (w ≫ b') ≫ g = n ≫ b) :
     modulePullbackFlatten g (modulePullbackReindex w β) =
-      comp₃ (pullbackTransport F hc) (modulePullbackReindex n α)
+      CategoryTheory.comp₃ (pullbackTransport F hc) (modulePullbackReindex n α)
         (pullbackTransport F hd.symm) :=
   (modulePullbackFlatten_reindex_comp₃ hassoc g m F α β hβ w n hn).trans rfl
 
@@ -274,7 +276,7 @@ theorem modulePullbackFlatten_reindex_of_flatten'
     modulePullbackFlatten g (modulePullbackReindex w β) =
       pullbackTransport F hc ≫ modulePullbackReindex n α ≫ pullbackTransport F hd.symm :=
   (modulePullbackFlatten_reindex_comp₃' hassoc g m F α β hβ w n hn hc hd).trans
-    (comp₃_eq _ _ _)
+    (CategoryTheory.comp₃_eq _ _ _)
 
 /-- **The named flattening of a reindexed transition morphism is the reindexing of the given
 transition morphism along the pushed test morphism**, with no transports left over.  This is the
@@ -293,12 +295,12 @@ theorem modulePullbackFlatten'_reindex_of_flatten
     modulePullbackFlatten' g hc hd (modulePullbackReindex w β) =
       modulePullbackReindex n α :=
   (modulePullbackFlatten'_eq_comp g hc hd _).trans
-    ((comp₃_congr rfl
+    ((CategoryTheory.comp₃_congr rfl
           (modulePullbackFlatten_reindex_of_flatten' hassoc g m F α β hβ w n hn hc hd)
           rfl).trans
-      ((comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp_self F hc.symm hc)
+      ((CategoryTheory.comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp_self F hc.symm hc)
             (pullbackTransport_comp_self F hd.symm hd)).trans
-        (id_comp_comp_id (modulePullbackReindex n α)).symm))
+        (CategoryTheory.id_comp_comp_id (modulePullbackReindex n α)).symm))
 
 /-- Two parallel morphisms matched by `m`, read after a test morphism, with the composite along
 `g` bracketed to the left. -/
@@ -350,7 +352,7 @@ theorem modulePullbackReindex_cocycle_of_flatten
           modulePullbackFlatten'_reindex_of_flatten hassoc g m F α β hβ R R' hR K₀ K₅
       _ = pullbackTransport F ht' ≫ modulePullbackReindex P' α ≫
             pullbackTransport F hm' ≫ modulePullbackReindex Q' α ≫
-            pullbackTransport F hs'.symm := hcoc.trans (comp_assoc₅ _ _ _ _ _)
+            pullbackTransport F hs'.symm := hcoc.trans (CategoryTheory.comp_assoc₅ _ _ _ _ _)
       _ = modulePullbackFlatten' g K₀ K₁
               (pullbackTransport ((modulePullback 𝒞 S hS g).obj F) ht) ≫
             modulePullbackFlatten' g K₁ K₂ (modulePullbackReindex P β) ≫
@@ -359,7 +361,7 @@ theorem modulePullbackReindex_cocycle_of_flatten
             modulePullbackFlatten' g K₃ K₄ (modulePullbackReindex Q β) ≫
             modulePullbackFlatten' g K₄ K₅
               (pullbackTransport ((modulePullback 𝒞 S hS g).obj F) hs.symm) :=
-          comp₅_congr (modulePullbackFlatten'_pullbackTransport g K₀ K₁ ht F ht').symm
+          CategoryTheory.comp₅_congr (modulePullbackFlatten'_pullbackTransport g K₀ K₁ ht F ht').symm
             (modulePullbackFlatten'_reindex_of_flatten hassoc g m F α β hβ P P' hP K₁
               K₂).symm
             (modulePullbackFlatten'_pullbackTransport g K₂ K₃ hm F hm').symm
@@ -373,10 +375,11 @@ theorem modulePullbackReindex_cocycle_of_flatten
                 modulePullbackReindex Q β) ≫
               pullbackTransport ((modulePullback 𝒞 S hS g).obj F) hs.symm) :=
           (modulePullbackFlatten'_comp₅ g K₀ K₁ K₂ K₃ K₄ K₅ _ _ _ _ _).symm.trans
-            (congrArg (modulePullbackFlatten' g K₀ K₅) (comp_assoc₅ _ _ _ _ _).symm)
+            (congrArg (modulePullbackFlatten' g K₀ K₅) (CategoryTheory.comp_assoc₅ _ _ _ _ _).symm)
 
 end FlattenNamed
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

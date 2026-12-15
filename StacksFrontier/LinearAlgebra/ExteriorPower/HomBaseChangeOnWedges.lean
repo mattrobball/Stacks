@@ -46,12 +46,14 @@ on `1 ⊗ₜ y`.
 * [Stacks Project, Tag 0BQY](https://stacks.math.columbia.edu/tag/0BQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped ExteriorAlgebra
-open TensorProduct
+open scoped _root_.ExteriorAlgebra
+open _root_.TensorProduct
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
   (ι : Type*) [Fintype ι] [DecidableEq ι] (n : ℕ)
@@ -66,7 +68,7 @@ theorem homFreeBaseChangeEquiv_apply_ιMulti_baseChange
         (exteriorPower.ιMulti S n fun k =>
           Algebra.TensorProduct.piScalarRight R S S ι ((1 : S) ⊗ₜ[R] v k)) =
       Ψ (exteriorPower.ιMulti R n v) := by
-  have hcongr : (_root_.exteriorPowerCongr n
+  have hcongr : (exteriorPowerCongr n
         (Algebra.TensorProduct.piScalarRight R S S ι).toLinearEquiv).symm
       (exteriorPower.ιMulti S n fun k =>
         Algebra.TensorProduct.piScalarRight R S S ι ((1 : S) ⊗ₜ[R] v k)) =
@@ -108,3 +110,4 @@ theorem homFreeBaseChangeEquiv_apply_ιMulti_single
 end exteriorPower
 
 end
+end Stacks

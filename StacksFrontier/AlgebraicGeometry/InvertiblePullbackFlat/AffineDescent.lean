@@ -57,13 +57,15 @@ invertibility.
 * [Stacks Project, Tag 09ME](https://stacks.math.columbia.edu/tag/09ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open IsLocalRing IsDiscreteValuationRing
+open IsLocalRing _root_.IsDiscreteValuationRing
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 /-- The nonzero elements of a domain `R` stay nonzerodivisors in a domain `A` containing it. -/
 theorem algebraMapSubmonoid_le_nonZeroDivisors {R A : Type u} [CommRing R] [IsDomain R]
@@ -107,6 +109,7 @@ theorem exists_mul_eq_algebraMap_of_isUnit {R A B : Type u} [CommRing R] [IsDoma
 end IsLocalization
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- An element lying in each symbolic power `𝔭ᵢ^(eᵢ) A` of the extended primes lies in the
 extension of `⋂ᵢ 𝔭ᵢ^(eᵢ)`. -/
@@ -318,3 +321,4 @@ end Local
 end Ideal
 
 end
+end Stacks

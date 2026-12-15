@@ -64,7 +64,8 @@ concentrated in degree zero, and both the vanishing and the nonvanishing of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -464,7 +465,7 @@ private theorem finiteInjectiveDimension_extendScalars_common
       (DerivedCategory.singleFunctor (ModuleCat.{max u v w} B) 0).mapIso
         (quotient_module_iso_extendScalars.{u, v, w} (J.comap (algebraMap A B)) J
           (ideal_map_comap_eq_of_quotient_bijective _ I hquotient J hIJ))) hExtA
-  simpa [XB, Kplus, DerivedCategory.Ext] using hExtB
+  simpa [XB, Kplus, CategoryTheory.DerivedCategory.Ext] using hExtB
 
 private lemma exists_injective_representative
     {R : Type u} [CommRing R] [Small.{v} R]
@@ -806,7 +807,7 @@ private theorem residueExtVanish_of_normalization
             ((ModuleCat.uliftFunctor.{v} (IsLocalRing.ResidueField R)).obj
               (ModuleCat.of (IsLocalRing.ResidueField R)
                 (IsLocalRing.ResidueField R))))) :
-    ∃ b : ℤ, ∀ i : ℤ, b < i → Subsingleton (DerivedCategory.Ext
+    ∃ b : ℤ, ∀ i : ℤ, b < i → Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} R) 0).obj
         (ModuleCat.of R (Shrink.{max v u}
           (R ⧸ IsLocalRing.maximalIdeal R)))) K i) := by
@@ -876,7 +877,7 @@ private theorem hasFiniteInjectiveDimension_of_residueExtVanish
     (hfinite : ∀ i : ℤ, Module.Finite R
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} R) i).obj K))
     (hExt : ∃ b : ℤ, ∀ i : ℤ, b < i →
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} R) 0).obj
           (ModuleCat.of R (Shrink.{max v u}
             (R ⧸ IsLocalRing.maximalIdeal R)))) K i)) :
@@ -949,7 +950,7 @@ public theorem isNormalizedDualizingComplex_extendScalars_of_flat
   have hfinite := finiteCohomology_extendScalars (B := B) K hK.1.finiteCohomology
   obtain ⟨c, hc⟩ := residueExtVanish_of_normalization.{u, max v w} K hK.2
   have hExtB : ∃ e : ℤ, ∀ i : ℤ, e < i →
-      Subsingleton (DerivedCategory.Ext XB (F.mapDerivedCategory.obj K) i) := by
+      Subsingleton (CategoryTheory.DerivedCategory.Ext XB (F.mapDerivedCategory.obj K) i) := by
     refine ⟨c, fun i hi => ?_⟩
     exact subsingleton_hom_shift_of_flat_pseudoCoherent.{u, v, w} XA K a i hGE hXApc eX (hc i hi)
   have hDual : IsDualizingComplex (F.mapDerivedCategory.obj K) :=
@@ -966,3 +967,4 @@ public theorem isNormalizedDualizingComplex_extendScalars_of_flat
 end
 
 end Dualizing
+end Stacks

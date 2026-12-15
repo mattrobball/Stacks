@@ -130,7 +130,7 @@ theorem exists_mem_pullback_iso_free_of_fromSpecStalk {X Y : Scheme.{u}} (f : X 
       pullback.snd X₀.hom (c.π.app W₀) ≫ Y.fromSpecStalk s := by
     rw [Category.assoc, pullback.condition, ← Category.assoc]
     exact (h1 =≫ ιW).trans (by rw [Category.assoc, h2])
-  let κ : cL.pt ⟶ pullback f (Y.fromSpecStalk s) :=
+  let κ : cL.pt ⟶ Limits.pullback f (Y.fromSpecStalk s) :=
     pullback.lift _ _ hcond
   have hκ : cL.π.app j₀ ≫ toX j₀ = κ ≫ pullback.fst f (Y.fromSpecStalk s) :=
     (LimitDescent.bcπ_fst_assoc D c W₀ X₀ j₀ _).trans (pullback.lift_fst _ _ _).symm
@@ -146,12 +146,12 @@ theorem exists_mem_pullback_iso_free_of_fromSpecStalk {X Y : Scheme.{u}} (f : X 
     change (affineOpenNhdsDiagram Y s).map j.hom ≫ Scheme.Opens.ι (X := Y) W₀.obj.val = W.ι
     rw [affineOpenNhdsDiagram_map]
     exact Scheme.homOfLE_ι _ _
-  let σ₀ : pullback f W.ι ⟶ X₀.left :=
+  let σ₀ : Limits.pullback f W.ι ⟶ X₀.left :=
     pullback.lift (pullback.fst f W.ι) (pullback.snd f W.ι ≫ D.map j.hom)
       (pullback.condition.trans ((congrArg (pullback.snd f W.ι ≫ ·) hjW.symm).trans
         (Category.assoc _ _ _).symm))
   have hσ₀ : σ₀ ≫ X₀.hom = pullback.snd f W.ι ≫ D.map j.hom := pullback.lift_snd _ _ _
-  let σ : pullback f W.ι ⟶ L.obj j := pullback.lift σ₀ (pullback.snd f W.ι) hσ₀
+  let σ : Limits.pullback f W.ι ⟶ L.obj j := pullback.lift σ₀ (pullback.snd f W.ι) hσ₀
   have hσ : σ ≫ (L.map g ≫ toX j₀) = pullback.fst f W.ι := by
     have e1 : σ ≫ pullback.fst X₀.hom (D.map j.hom) = σ₀ := pullback.lift_fst _ _ _
     have e2 : σ₀ ≫ pullback.fst f ιW = pullback.fst f W.ι := pullback.lift_fst _ _ _

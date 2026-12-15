@@ -18,13 +18,14 @@ system, and the isomorphism of first derived inverse limits induced by a termwis
 sequence of inverse systems.
 -/
 
+namespace Stacks
 section
 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v w x
 
@@ -678,7 +679,7 @@ private theorem milnorTriangle_homology_shortExact
   obtain ⟨hz, hse⟩ := shortExact_cokernel_kernel (d (p - 1)) c a (d p)
     hc hca ha hc_exact hca_exact ha_exact
   let eLim : limit (V p) ≅ kernel (d p) :=
-    (inverseSystemLimitKernelForkIsLimit (V p)).conePointUniqueUpToIso (limit.isLimit _)
+    (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit (V p)).conePointUniqueUpToIso (limit.isLimit _)
   have heLim : eLim.hom ≫ kernel.ι (d p) = Pi.lift (fun n : ℕ ↦ limit.π (V p) ⟨n⟩) :=
     IsLimit.conePointUniqueUpToIso_hom_comp _ _ WalkingParallelPair.zero
   let i := cokernel.desc (d (p - 1)) c hc
@@ -814,3 +815,4 @@ end PrincipalCompletionDiagram
 end
 
 end
+end Stacks

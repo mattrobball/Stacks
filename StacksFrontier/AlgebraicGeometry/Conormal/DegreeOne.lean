@@ -48,7 +48,7 @@ sheaves which is an isomorphism and is linear.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u v
 
@@ -304,11 +304,11 @@ private noncomputable def conormalChartDegreeOneHom (i : Z ⟶ X) [IsImmersion i
     (U : ConormalChart i) :
     AddCommGrpCat.of ((conormalSheaf i).val.obj (op (i ⁻¹ᵁ U.val.val))) ⟶
       AddCommGrpCat.of (((conormalAlgebra i).algebra.piece 1).val.obj (op (i ⁻¹ᵁ U.val.val))) :=
-  chartDegreeOneAddHom i U.val (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)
+  chartDegreeOneAddHom i U.val (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)
     (Classical.choose (exists_chartIdeal_affineModel i U.val
-      (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)))
+      (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)))
     (Classical.choose_spec (exists_chartIdeal_affineModel i U.val
-      (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)))
+      (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)))
 
 private theorem conormalChartDegreeOneHom_restrict (i : Z ⟶ X) [IsImmersion i]
     (U A : ConormalChart i) (hAU : A.val.val ≤ U.val.val)
@@ -318,12 +318,12 @@ private theorem conormalChartDegreeOneHom_restrict (i : Z ⟶ X) [IsImmersion i]
         ((conormalChartDegreeOneHom i U).hom x) =
       (conormalChartDegreeOneHom i A).hom ((conormalSheaf i).val.map (homOfLE hZU).op x) :=
   chartDegreeOneAddHom_restrict i U.val A.val hAU hZU
-    (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)
-    (isClosedImmersion_resLE_of_le_coborderRange i A.val.val A.property) _
+    (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)
+    (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i A.val.val A.property) _
     (Classical.choose_spec (exists_chartIdeal_affineModel i U.val
-      (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property))) _
+      (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property))) _
     (Classical.choose_spec (exists_chartIdeal_affineModel i A.val
-      (isClosedImmersion_resLE_of_le_coborderRange i A.val.val A.property))) x
+      (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i A.val.val A.property))) x
 
 private theorem conormalChartDegreeOneHom_restrict_of_le (i : Z ⟶ X) [IsImmersion i]
     (U A : ConormalChart i) (hZU : (i ⁻¹ᵁ A.val.val) ≤ (i ⁻¹ᵁ U.val.val))
@@ -421,7 +421,7 @@ private theorem conormalDegreeOneAddHom_smul (i : Z ⟶ X) [IsImmersion i] (U : 
         conormalChartDegreeOneHom i C := conormalDegreeOneAddHom_chart i C
     rw [happ] at h
     exact (congrArg (fun k => k.hom y) h).symm
-  have hA' := isClosedImmersion_resLE_of_le_coborderRange i A.val hAW
+  have hA' := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i A.val hAW
   have hmodel := exists_chartIdeal_affineModel i A hA'
   have e2 := (conormalSheaf i).val.map_smul f r x
   have e3 := chartDegreeOneAddHom_smul i A hA' (Classical.choose hmodel)
@@ -437,9 +437,9 @@ private theorem conormalDegreeOneAddHom_smul (i : Z ⟶ X) [IsImmersion i] (U : 
 private theorem conormalChartDegreeOneHom_bijective (i : Z ⟶ X) [IsImmersion i]
     (U : ConormalChart i) : Function.Bijective (conormalChartDegreeOneHom i U).hom :=
   chartDegreeOneAddHom_bijective i U.val
-      (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property) _
+      (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property) _
     (Classical.choose_spec (exists_chartIdeal_affineModel i U.val
-      (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)))
+      (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)))
 
 private theorem conormalDegreeOneAddHom_isIso (i : Z ⟶ X) [IsImmersion i] :
     IsIso (conormalDegreeOneAddHom i) := by

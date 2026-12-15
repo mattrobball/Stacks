@@ -39,7 +39,8 @@ of a curve is determined, up to unique isomorphism, by the components it contrac
 
 @[expose] public section
 
-open Set Topology TopologicalSpace
+namespace Stacks
+open Set _root_.Topology _root_.TopologicalSpace
 
 variable {X Y Y' : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Y']
 
@@ -73,8 +74,8 @@ theorem IsPreconnected.subsingleton_of_subset_finite {S T : Set Y} (hS : S.Finit
   have hB : IsClosed (S \ {a}) := by
     rw [← biUnion_of_singleton (S \ {a})]
     exact hS.sdiff.isClosed_biUnion fun y hy ↦ hcl y hy.1
-  exact (hT.mem_of_subset_singleton_union (hcl a (hTS ha)) hB
-    (fun z hz ↦ (em (z = a)).imp id fun h ↦ ⟨hTS hz, h⟩) ha hb fun h ↦ hab h.symm).2 rfl
+  exact ((mem_of_subset_singleton_union hT (hcl a (hTS ha)) hB
+    (fun z hz ↦ (em (z = a)).imp id fun h ↦ ⟨hTS hz, h⟩) ha hb) fun h ↦ hab h.symm).2 rfl
 
 /-- In a `T₀` space of Krull dimension at most one every point is closed or the generic point of
 an irreducible component. -/
@@ -106,8 +107,8 @@ private theorem subsingleton_image_connectedComponentIn_contractedLocus [Noether
     obtain ⟨C, hC, hsub, hzC⟩ := mem_contractedLocus_iff.1 hz
     have hCc : IsClosed (f '' C) := hcl _ (isClosed_of_mem_irreducibleComponents C hC)
     rwa [hsub.eq_singleton_of_mem (mem_image_of_mem f hzC)] at hCc
-  exact (isPreconnected_connectedComponentIn.image f hf.continuousOn).subsingleton_of_subset_finite
-    hS hScl (image_mono (connectedComponentIn_subset Z x))
+  exact (Stacks.IsPreconnected.subsingleton_of_subset_finite (hT := (isPreconnected_connectedComponentIn.image f hf.continuousOn))
+    hS hScl (image_mono (connectedComponentIn_subset Z x)))
 
 section Fibres
 
@@ -147,7 +148,7 @@ private theorem IsPreconnected.subset_contractedLocus
   have hpiece : ∀ T ∈ S, (∃ t, T = {t} ∧ IsClosed ({t} : Set X)) ∨
       T ⊆ contractedLocus f := by
     intro T hT
-    refine (hSirr T hT).eq_singleton_or_mem_irreducibleComponents hdim (hSc T hT) |>.imp
+    refine (Stacks.IsIrreducible.eq_singleton_or_mem_irreducibleComponents (hT := (hSirr T hT)) hdim (hSc T hT)) |>.imp
       id fun hcomp ↦ ?_
     have hTF : T ⊆ F := hFS ▸ subset_sUnion_of_mem hT
     exact fun z hz ↦ mem_contractedLocus_iff.2 ⟨T, hcomp, hFf.anti (image_mono hTF), hz⟩
@@ -172,7 +173,7 @@ private theorem IsPreconnected.subset_contractedLocus
     · exact Or.inl (by rwa [hzS T hT hzT] at hwT)
     · exact Or.inr ⟨T, ⟨hT, hzT⟩, hwT⟩
   obtain ⟨w, hwF, hwz⟩ := hFnt.exists_ne z
-  obtain ⟨T, ⟨-, hzT⟩, hzT'⟩ := hFconn.mem_of_subset_singleton_union hzc hBc hcover hz hwF hwz
+  obtain ⟨T, ⟨-, hzT⟩, hzT'⟩ := (mem_of_subset_singleton_union hFconn hzc hBc hcover hz hwF hwz)
   exact hzT hzT'
 
 omit [QuasiSober X] in
@@ -223,10 +224,10 @@ theorem apply_eq_apply_iff_of_isClosedMap
     refine or_iff_not_imp_left.2 fun hxe ↦ ?_
     have hFconn := hconn (f x)
     have hxF : x ∈ f ⁻¹' {f x} := rfl
-    have hFZ := hFconn.subset_contractedLocus hdim
+    have hFZ := (Stacks.IsPreconnected.subset_contractedLocus (hFconn := hFconn) hdim
       ((isClosed_singleton_apply_of_apply_eq_apply hdim hcl hFconn hxx' hxe).preimage hf)
       ⟨x, hxF, x', hxx'.symm, hxe⟩ ((subsingleton_singleton (a := f x)).anti
-        (image_preimage_subset _ _))
+        (image_preimage_subset _ _)))
     exact ⟨hFZ hxF, hFconn.subset_connectedComponentIn hxF hFZ hxx'.symm⟩
   · rintro (rfl | ⟨hx, hx'⟩)
     · rfl
@@ -284,3 +285,4 @@ theorem preimage_singleton_eq_singleton_of_mem_diff {f : X → Y} {C X' : Set X}
         exact hzKC ⟨hpK, hpC⟩) with h | h
   · exact Subset.antisymm (fun z hz ↦ hO' z hz (h hz).1 (h hz).2) (singleton_subset_iff.mpr rfl)
   · exact (h (rfl : p ∈ F) ⟨hpK, hpC⟩).elim
+end Stacks

@@ -54,22 +54,22 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
   AlgebraicGeometry.preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
   AlgebraicGeometry.additive_smallEtaleSheafPullback_moduleCat
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ]
   [∀ (S S' : B.Scheme) (f : S' ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
   [∀ S : B.Scheme, (curriedTensor
-      (Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
   [∀ (S : B.Scheme)
-      (F : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)),
-    ((curriedTensor (Sheaf (SmallEtale.topology B S.obj S.property)
+      (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive]
   [∀ (S : B.Scheme) (P G : CochainComplex
-      (Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ),
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
       (curriedTensor
-        (Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)))
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)))
       (ComplexShape.up ℤ)]
 
 /-- **Inverse image along a morphism of a big étale site commutes with the total tensor complex**
@@ -78,42 +78,42 @@ of two cochain complexes of sheaves of `Λ`-modules:
 
 Nothing is asked of either scheme, of `Λ`, or of the complexes. -/
 public def smallEtaleSheafPullbackMapBifunctorIso {S T : B.Scheme} (f : T ⟶ S)
-    (P G : CochainComplex (Sheaf (SmallEtale.topology B S.obj S.property)
+    (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ) :
-    ((((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-          (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property)).mapHomologicalComplex
+    ((((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+          (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+          (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
         (HomologicalComplex.mapBifunctor P G (curriedTensor _) (ComplexShape.up ℤ)) ≅
       HomologicalComplex.mapBifunctor
-        ((((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-            (SmallEtale.topology B S.obj S.property)
-            (SmallEtale.topology B T.obj T.property)).mapHomologicalComplex
+        ((((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+            (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+            (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P)
-        ((((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-            (SmallEtale.topology B S.obj S.property)
-            (SmallEtale.topology B T.obj T.property)).mapHomologicalComplex
+        ((((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+            (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+            (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj G)
         (curriedTensor _) (ComplexShape.up ℤ)) :=
   letI : ∀ n : ℤ, PreservesColimitsOfShape
       (Discrete ↥(ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
         (ComplexShape.up ℤ) ⁻¹' {n}))
-      ((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)) := fun _ =>
-    (((smallEtaleBaseChange B f).sheafAdjunctionContinuous
-      (ModuleCat.{max (u + 1) w} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj
+      ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)) := fun _ =>
+    (((AlgebraicGeometry.smallEtaleBaseChange B f).sheafAdjunctionContinuous
+      (ModuleCat.{max (u + 1) w} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj
         T.property)).leftAdjoint_preservesColimits).preservesColimitsOfShape
   CategoryTheory.Functor.mapBifunctorTotalIso
-    (curriedTensor (Sheaf (SmallEtale.topology B S.obj S.property)
+    (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
       (ModuleCat.{max (u + 1) w} Λ)))
-    (curriedTensor (Sheaf (SmallEtale.topology B T.obj T.property)
+    (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
       (ModuleCat.{max (u + 1) w} Λ))) _ _ _
-    (fun a b => smallEtaleSheafPullbackTensorIso.{w} B f Λ a b)
+    (fun a b => AlgebraicGeometry.smallEtaleSheafPullbackTensorIso.{w} B f Λ a b)
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
-    (smallEtaleSheafPullbackTensorIso_naturality_left.{u, w} B f Λ)
-    (smallEtaleSheafPullbackTensorIso_naturality_right.{u, w} B f Λ) P G
+    (AlgebraicGeometry.smallEtaleSheafPullbackTensorIso_naturality_left.{u, w} B f Λ)
+    (AlgebraicGeometry.smallEtaleSheafPullbackTensorIso_naturality_right.{u, w} B f Λ) P G
 
 end Stacks.EtaleCohomology
 

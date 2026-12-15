@@ -24,9 +24,11 @@ morphism `ℙ¹ × ℙⁿ ⟶ ℙⁿ⁺¹` multiplying binary forms.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial TensorProduct
 
 namespace Algebra.QuasiFinite
+open scoped _root_.Algebra _root_.Algebra.QuasiFinite
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -56,3 +58,4 @@ theorem of_adjoin_singleton_of_isUnit_coeff (s : S) (hs : Algebra.adjoin R {s} =
   exact ⟨hfg⟩
 
 end Algebra.QuasiFinite
+end Stacks

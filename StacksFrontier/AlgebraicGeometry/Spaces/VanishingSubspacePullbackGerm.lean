@@ -43,15 +43,17 @@ matching them is exactly what this identity does.
 * [Stacks Project, Tag 06MD](https://stacks.math.columbia.edu/tag/06MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The germ of a pulled-back global function.** Let `g : X ⟶ Y` be a morphism of algebraic
@@ -89,3 +91,4 @@ theorem eval_eq_val (t : (SheafOfModules.unit (structureRingSheaf B S hS X)).sec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

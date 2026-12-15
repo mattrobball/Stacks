@@ -139,9 +139,10 @@ Hom functor's own functoriality laws work around.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -186,12 +187,13 @@ theorem Subfunctor.isSheafFor_of_local {C : Type*} [Category* C] {F : Cᵒᵖ �
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The base changes of a covering family of test schemes -/
 
 section BaseChangeCovering
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -275,17 +277,17 @@ This is the statement that the functor from quasi-coherent modules on `W` to des
 the covering is faithful and full on isomorphisms, read on one morphism.  It is proved, from
 Stacks 04W8, as `AlgebraicGeometry.Space.reflectsIsoAlongFpqcCovering` of
 `StacksFrontier/AlgebraicGeometry/Quot/RelativeIsomFpqcSheaf.lean`. -/
-def ReflectsIsoAlongFpqcCovering (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def ReflectsIsoAlongFpqcCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ {I : Type v} {W : AlgebraicSpaces B S hS} {Z : I → AlgebraicSpaces B S hS}
     (p : ∀ i, Z i ⟶ W), IsFpqcCovering B S hS (fun i ↦ (p i).hom) →
     ∀ M N : Modules.{u, u} B S hS W.obj W.property,
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
     ∀ φ : M ⟶ N, (∀ i, IsIso ((modulePullback B S hS (p i)).map φ)) → IsIso φ
 
 namespace HomSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (s : HomSituation B S hS)
 
 /-! ### The relative Isom functor -/
@@ -318,7 +320,7 @@ underlying `α`.  This is the definition of
 that invertibility can be read off from it. -/
 theorem toModuleHom_homMap {U T : s.SchemesOver} (g : U ⟶ T) (α : s.homAt T) :
     s.toModuleHom (s.homMap g α) =
-      Functor.conjHom (s.baseChangeComparison g) (s.toModuleHom α) :=
+      CategoryTheory.Functor.conjHom (s.baseChangeComparison g) (s.toModuleHom α) :=
   rfl
 
 /-- **Invertibility of a pullback is invertibility of the inverse image.**  The pullback of a
@@ -332,7 +334,7 @@ theorem isIsomAt_homMap_iff {U T : s.SchemesOver} (g : U ⟶ T) (α : s.homAt T)
     s.IsIsomAt (s.homMap g α) ↔
       IsIso ((modulePullback B S hS (baseChangeMap s.f g)).map (s.toModuleHom α)) := by
   rw [s.isIsomAt_iff (s.homMap g α), s.toModuleHom_homMap g α]
-  exact Functor.isIso_conjHom_iff (L := modulePullback B S hS (baseChangeMap s.f g))
+  exact CategoryTheory.Functor.isIso_conjHom_iff (L := modulePullback B S hS (baseChangeMap s.f g))
     (M := s.F) (N := s.G) (s.baseChangeComparison g) (s.toModuleHom α)
 
 /-- **Invertibility is stable under pullback along a morphism of test schemes.**  The inverse
@@ -398,8 +400,8 @@ theorem isIsomAt_of_isFpqcCovering
     {I : Type v} {T : s.SchemesOver} {U : I → s.SchemesOver} (g : ∀ i, U i ⟶ T)
     (hg : IsFpqcCovering B S hS
       fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom)
-    (hF : (s.baseChangedModule T s.F).IsQuasicoherentOnSite)
-    (hG : (s.baseChangedModule T s.G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite (s.baseChangedModule T s.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite (s.baseChangedModule T s.G)))
     (α : s.homAt T) (hα : ∀ i, s.IsIsomAt (s.homMap (g i) α)) : s.IsIsomAt α :=
   hdesc (fun i ↦ baseChangeMap s.f (g i)) (isFpqcCovering_baseChangeMap s.f g hg)
     (s.baseChangedModule T s.F) (s.baseChangedModule T s.G) hF hG (s.toModuleHom α)
@@ -426,12 +428,12 @@ theorem isSheafFor_isomFunctor
     {I : Type v} {T : s.SchemesOver} {U : I → s.SchemesOver} (g : ∀ i, U i ⟶ T)
     (hg : IsFpqcCovering B S hS
       fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom)
-    (hF : (s.baseChangedModule T s.F).IsQuasicoherentOnSite)
-    (hG : (s.baseChangedModule T s.G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite (s.baseChangedModule T s.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite (s.baseChangedModule T s.G)))
     (hHom : Presieve.IsSheafFor (s.homFunctor (modulePushforwardCoherence B S hS))
       (Presieve.ofArrows U g)) :
     Presieve.IsSheafFor s.isomFunctor (Presieve.ofArrows U g) := by
-  refine s.isomSubfunctor.isSheafFor_of_local hHom fun α hα ↦ ?_
+  refine (CategoryTheory.Subfunctor.isSheafFor_of_local s.isomSubfunctor hHom) fun α hα ↦ ?_
   refine s.isIsomAt_of_isFpqcCovering hdesc g hg hF hG α fun i ↦ ?_
   have h := hα (g i) (Presieve.ofArrows.mk i)
   have e : (s.homFunctor (modulePushforwardCoherence B S hS)).map (g i).op =
@@ -445,3 +447,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

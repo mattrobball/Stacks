@@ -56,7 +56,7 @@ noncomputable def rightDerivedObjIsoOfSquare (sq : E ⋙ F' ≅ F ⋙ Φ) (Z : A
   letI : PreservesFiniteLimits E := inferInstance
   letI : PreservesFiniteColimits E := inferInstance
   (RightDerivedComp.objIso E (injectiveResolution Z)
-      (fun n hn ↦ E.isZero_rightDerived_of_exact Z n hn) F' p).symm ≪≫
+      (fun n hn ↦ (CategoryTheory.Functor.isZero_rightDerived_of_exact E Z n hn)) F' p).symm ≪≫
     { hom := (NatTrans.rightDerived sq.hom p).app Z
       inv := (NatTrans.rightDerived sq.inv p).app Z
       hom_inv_id := by

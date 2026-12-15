@@ -91,9 +91,10 @@ instances transfer.
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
@@ -289,7 +290,7 @@ theorem isIso_pushforward_sheafHomExactSupportRestrictComparison_app
   have hε : Function.Injective (((moduleRestriction S.X U).map ε).val.app W) :=
     S.counit_app_injective F _
   have hsqb : Function.Bijective (sq.val.app W) :=
-    ConcreteCategory.bijective_of_isIso ((SheafOfModules.evaluation _ W).map sq)
+    ConcreteCategory.bijective_of_isIso ((_root_.SheafOfModules.evaluation _ W).map sq)
   refine ⟨fun x y hxy => hsqb.1 (hε (by rw [← key, ← key, hxy])), fun t => ?_⟩
   have hm := (S.restrict U).counit_app_mem _ W.unop t
   rw [S.restrict_mem_sectionsLocallyAnnihilated_iff] at hm
@@ -315,3 +316,4 @@ instance isIso_sheafHomExactSupportRestrictComparison :
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

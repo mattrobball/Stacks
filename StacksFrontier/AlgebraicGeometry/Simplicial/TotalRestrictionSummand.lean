@@ -27,13 +27,15 @@ composite of the three functors of sites is the forgetful functor `C/U_{n,i} ⥤
 * [Stacks Project, Tag 0DCB](https://stacks.math.columbia.edu/tag/0DCB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **Three successive pushforwards of sheaves of modules are one**, along a functor of sites
 isomorphic to the composite: `pushforwardComp` twice followed by `pushforwardCongr₂`. The
@@ -95,7 +97,7 @@ namespace CategoryTheory.SimplicialSemiRepresentable
 
 open CategoryTheory.SimplicialSiteSituation
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- **`((N|_{(C/K)_total})_n)|_{C/U_{n,i}} = N|_{C/U_{n,i}}`**: restricting a sheaf of
@@ -186,3 +188,4 @@ theorem totalRestriction_summand_transition {m n : SimplexCategory} (φ : m ⟶ 
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

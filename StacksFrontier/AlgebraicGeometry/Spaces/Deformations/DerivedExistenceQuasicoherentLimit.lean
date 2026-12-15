@@ -44,6 +44,7 @@ the Milnor sequence); and the bounded cohomological dimension of `DQ_X` ([Stacks
 * [Stacks Project, Tag 0CSS](https://stacks.math.columbia.edu/tag/0CSS)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -55,12 +56,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -106,22 +108,22 @@ theorem derivedLimit_isBoundedAbove_of_affineCase
     (haffine : FlatSheafExistenceSituation.AffineCoheratorCase D.B (limitBase D.system)
       D.containsLimitBase) :
     (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.IsLeftAdjoint ∧
-    (∃ L, IsDerivedLimit D.spaceTower L) ∧
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L) ∧
     (∀ (DQ : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left ⥤
         (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
           D.X.left).FullSubcategory)
       (_ : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
       (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left),
-      IsDerivedLimit D.spaceTower L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L →
         (∃ _ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩,
-          IsDerivedLimit D.quasicoherentTower (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower (DQ.obj L)) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B (limitBase D.system) D.containsLimitBase
           D.X.left c ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
             D.X.left).ι.obj (DQ.obj L))) ∧
     ∀ (_ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
         D.X.left).FullSubcategory),
-      IsDerivedLimit D.quasicoherentTower K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower K →
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B (limitBase D.system) D.containsLimitBase
           D.X.left c ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
             D.X.left).ι.obj K) := by
@@ -135,9 +137,9 @@ theorem derivedLimit_isBoundedAbove_of_affineCase
   have hmain : ∀ (DQ : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase
         D.X.left ⥤ P.FullSubcategory) (_ : P.ι ⊣ DQ)
       (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left),
-      IsDerivedLimit D.spaceTower L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L →
         (∃ _ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩,
-          IsDerivedLimit D.quasicoherentTower (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower (DQ.obj L)) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B (limitBase D.system) D.containsLimitBase
           D.X.left c (P.ι.obj (DQ.obj L)) := by
     intro DQ adj L hL
@@ -176,3 +178,5 @@ theorem derivedLimit_isBoundedAbove_of_affineCase
 end SeparatedDerivedExistenceSystem
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -57,17 +57,17 @@ theorem d₁_comp_d₀ : d₁ f U F ∘ₗ d₀ f U F = 0 := by
 
 /-- The base change of a proper separated morphism with a finite affine cover and a coherent
 module along `Spec S ⟶ Spec A` again has these properties. -/
-private theorem pullback_cover_data [IsProper f] [F.IsCoherent] (hU : (⊤ : X.Opens) = ⨆ i, U i)
+private theorem pullback_cover_data [IsProper f] [(Root.SheafOfModules.IsCoherent F)] (hU : (⊤ : X.Opens) = ⨆ i, U i)
     (hUaff : ∀ i, IsAffineOpen (U i)) {S : Type u} [CommRing S] [IsNoetherianRing S] (φ : A →+* S) :
     IsSeparated (pullback.snd f (Spec.map (CommRingCat.ofHom φ))) ∧
     IsProper (pullback.snd f (Spec.map (CommRingCat.ofHom φ))) ∧
-    ((Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom φ)))).obj F).IsCoherent ∧
-    (⊤ : (pullback f (Spec.map (CommRingCat.ofHom φ))).Opens) =
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom φ)))).obj F)) ∧
+    (⊤ : (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).Opens) =
       ⨆ i, pullback.fst f (Spec.map (CommRingCat.ofHom φ)) ⁻¹ᵁ U i ∧
     ∀ i, IsAffineOpen (pullback.fst f (Spec.map (CommRingCat.ofHom φ)) ⁻¹ᵁ U i) := by
   have hsq := IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom φ))
   refine ⟨MorphismProperty.of_isPullback hsq inferInstance,
-    MorphismProperty.of_isPullback hsq inferInstance, isCoherent_pullback _ F, ?_, fun i => ?_⟩
+    MorphismProperty.of_isPullback hsq inferInstance, AlgebraicGeometry.isCoherent_pullback _ F, ?_, fun i => ?_⟩
   · rw [← Scheme.Hom.preimage_iSup, ← hU, Scheme.Hom.preimage_top]
   · exact Stacks.Cech.isAffineOpen_preimage_of_isPullback φ f _ _ hsq (hUaff i)
 
@@ -77,7 +77,7 @@ variable [Finite I] [IsSeparated f] [F.IsQuasicoherent] (hUaff : ∀ i, IsAffine
   {S : Type u} [CommRing S] (φ : A →+* S)
 
 /-- The base change of `X` along `Spec S ⟶ Spec A`. -/
-noncomputable abbrev X' : Scheme.{u} := pullback f (Spec.map (CommRingCat.ofHom φ))
+noncomputable abbrev X' : Scheme.{u} := Limits.pullback f (Spec.map (CommRingCat.ofHom φ))
 
 /-- The degreewise base-change isomorphism `S ⊗_A Cᵖ ≃ C'ᵖ`. -/
 noncomputable def bcEquiv (p : ℕ) :
@@ -121,7 +121,7 @@ end Core
 
 section Finite
 
-variable [Finite I] [LinearOrder I] [IsSeparated f] [IsProper f] [F.IsCoherent]
+variable [Finite I] [LinearOrder I] [IsSeparated f] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
   (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
 
 omit [Finite I] in
@@ -207,7 +207,7 @@ end Transport
 
 section Finiteness
 
-variable [Finite I] [LinearOrder I] [IsSeparated f] [IsProper f] [F.IsCoherent]
+variable [Finite I] [LinearOrder I] [IsSeparated f] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
   [F.IsQuasicoherent]
   (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
 
@@ -249,7 +249,7 @@ end Finiteness
 
 section BaseChangeFinite
 
-variable [Finite I] [LinearOrder I] [IsSeparated f] [IsProper f] [F.IsCoherent]
+variable [Finite I] [LinearOrder I] [IsSeparated f] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
   [F.IsQuasicoherent]
   (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
 

@@ -58,15 +58,17 @@ unconditional direction is stated.
 * [Stacks Project, Tag 04ZS](https://stacks.math.columbia.edu/tag/04ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0BPS.** A composite of thickenings of algebraic stacks over `S` is a thickening:
 the composite is a closed immersion by Stacks 0502, and it is surjective on points because each
@@ -114,3 +116,4 @@ theorem isSurjective_outer_of_inner {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u,
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

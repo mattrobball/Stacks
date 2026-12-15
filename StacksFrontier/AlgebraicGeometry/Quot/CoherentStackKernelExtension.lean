@@ -25,12 +25,13 @@ the class of the deformation in Stacks 08W8.
   with trivial base.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 universe u
 
@@ -43,17 +44,18 @@ local instance {k : Type u} [Field k] (V : FGModuleCat.{u} k) : IsCentralScalar 
   Module.isCentralScalar_oppositeOfCommSemiring k V
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory predefCategory
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CoherentObject D)
-  (hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The identification of the global functions of `Spec k` with `k`. -/
 def residueRingEquiv : k ≃+* D.testRing x₀.T :=
@@ -78,9 +80,9 @@ include hd in
 /-- The scheme of the test scheme of a deformation over `k[M]` is `Spec k[M]`. -/
 theorem toScheme_defPoint :
     (BigFppfOver.toScheme B S hS).obj d.point.T.left =
-      Spec (CommRingCat.of (TrivSqZeroExt k M)) :=
+      AlgebraicGeometry.Spec (CommRingCat.of (TrivSqZeroExt k M)) :=
   (D.toScheme_deformationPoint iΛ x₀ hx₀ d).trans
-    (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => Spec (CommRingCat.of A)) hd)
+    (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => AlgebraicGeometry.Spec (CommRingCat.of A)) hd)
 
 /-- The identification of the global functions of the test scheme of `x` with `k[M]`. -/
 def fiberRingEquiv : TrivSqZeroExt k M ≃+* D.testRing d.point.T :=
@@ -112,7 +114,7 @@ theorem siteΓ_fiberSection (y : TrivSqZeroExt k M) :
 theorem siteΓ_trivialBase (π : d.point.T ⟶ x₀.T)
     (hπ : (BigFppfOver.toScheme B S hS).map π.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M d hd) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) (c : k) :
     (siteΓ π.left).hom (D.residueRingEquiv iΛ x₀ hx₀ c) =
       D.fiberRingEquiv iΛ x₀ hx₀ M d hd (algebraMap k (TrivSqZeroExt k M) c) := by
@@ -122,8 +124,8 @@ theorem siteΓ_trivialBase (π : d.point.T ⟶ x₀.T)
   exact congrArg (fun f => f.hom c) key
 
 /-- A scheme equal to the spectrum of a ring is affine. -/
-private theorem isAffine_of_eq_spec {X : Scheme.{u}} {R : CommRingCat.{u}} (h : X = Spec R) :
-    IsAffine X := by
+private theorem isAffine_of_eq_spec {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (h : X = AlgebraicGeometry.Spec R) :
+    AlgebraicGeometry.IsAffine X := by
   rw [h]
   infer_instance
 
@@ -131,12 +133,12 @@ private theorem isAffine_of_eq_spec {X : Scheme.{u}} {R : CommRingCat.{u}} (h : 
 theorem fiberSection_comp_trivialBase (π : d.point.T ⟶ x₀.T)
     (hπ : (BigFppfOver.toScheme B S hS).map π.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M d hd) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) :
     (D.homOf d.arrow).base ≫ π = 𝟙 x₀.T := by
   have hT₀ := isAffine_of_eq_spec (D.toScheme_basePoint (k := k) iΛ x₀ hx₀)
   refine CostructuredArrow.hom_ext _ _ ((BigFppfOver.toScheme B S hS).map_injective
-    (ext_of_isAffine ?_))
+    (AlgebraicGeometry.ext_of_isAffine ?_))
   change siteΓ ((D.homOf d.arrow).base.left ≫ π.left) = siteΓ (𝟙 x₀.T.left)
   rw [siteΓ_comp, siteΓ_id]
   ext t
@@ -149,13 +151,13 @@ theorem fiberSection_comp_trivialBase (π : d.point.T ⟶ x₀.T)
 include hx₀ in
 /-- The scheme of the test scheme of `x₀` is affine. -/
 theorem isAffine_basePoint :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj x₀.T.left) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x₀.T.left) :=
   isAffine_of_eq_spec (D.toScheme_basePoint (k := k) iΛ x₀ hx₀)
 
 include hd in
 /-- The scheme of the test scheme of a deformation over `k[M]` is affine. -/
 theorem isAffine_fiberPoint :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.point.T.left) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.point.T.left) :=
   isAffine_of_eq_spec (D.toScheme_defPoint iΛ x₀ hx₀ M d hd)
 
 /-- Pullback of functions along the section kills the square-zero functions. -/
@@ -231,7 +233,7 @@ theorem siteΓ_fiberSection_of_fiberResidue_eq_zero (a : D.testRing d.point.T)
 theorem kernel_isSplitThickeningBy (π : d.point.T ⟶ x₀.T)
     (hπ : (BigFppfOver.toScheme B S hS).map π.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M d hd) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) :
     IsSplitThickeningBy B S hS (D.relativeMap π) (D.splitRep π)
       (D.relativeMap (D.homOf d.arrow).base)
@@ -265,10 +267,10 @@ vector of `M`, each `n j` lies in `I • ℱ(U)`, `I` being the kernel of restri
 theorem kernel_flat (π : d.point.T ⟶ x₀.T)
     (hπ : (BigFppfOver.toScheme B S hS).map π.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M d hd) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm)
     (U : SmallEtale B S hS (D.space x₀.T).obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS (D.space x₀.T).obj ⋙
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (D.space x₀.T).obj ⋙
       BigFppfOver.toScheme B S hS).obj U))
     (n : Fin (Module.finrank k M) → d.point.F.val.obj (op (retractionChartDiagram B S hS
       (D.relativeMap π) (D.splitRep π) (D.relativeMap (D.homOf d.arrow).base)
@@ -308,7 +310,7 @@ theorem kernel_flat (π : d.point.T ⟶ x₀.T)
 def kernelExtension (π : d.point.T ⟶ x₀.T)
     (hπ : (BigFppfOver.toScheme B S hS).map π.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M d hd) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) :
     letI := D.residueLinear iΛ x₀ hx₀
     ModuleDeformation.CopowerExtension x₀.F M :=
@@ -322,3 +324,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

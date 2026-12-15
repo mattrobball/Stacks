@@ -54,9 +54,10 @@ block: which of the two triangulated-subcategory instances a given declaration n
 from declaration to declaration, so a shared block would give them different argument orders.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated.K0
 
@@ -221,3 +222,4 @@ theorem TensorAction.exists_module_restrictPair {C : Type u} [Category.{v} C] [H
 end CategoryTheory.Pretriangulated.K0
 
 end
+end Stacks

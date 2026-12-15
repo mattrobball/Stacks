@@ -82,14 +82,16 @@ system.
 * [Stacks Project, Tag 04CJ](https://stacks.math.columbia.edu/tag/04CJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -131,7 +133,7 @@ structure InverseSystemExistenceSituation where
     Function.Surjective (system.map (homOfLE (Nat.le_succ n)).op).hom
   /-- The kernels of those transition maps are locally nilpotent ideals. -/
   transition_locallyNilpotent (n : ℕ) :
-    (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent
+    (Ideal.LocallyNilpotent (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom))
   /-- The big fppf site in which the algebraic spaces are taken. -/
   B : BigFppfSite.{u}
   /-- The inverse-limit base `Spec A` belongs to the site. -/
@@ -155,7 +157,7 @@ structure InverseSystemExistenceSituation where
   sheaf (n : ℕ) :
     QuasicoherentSheavesAt system B containsLimitBase containsBaseAt X n
   /-- Each `Fₙ` is of finite presentation. -/
-  finitePresentation_sheaf (n : ℕ) : (sheaf n).obj.IsFinitePresentationOnSite
+  finitePresentation_sheaf (n : ℕ) : (SheafOfModules.IsFinitePresentationOnSite (sheaf n).obj)
   /-- Each `Fₙ` is flat over `Aₙ`, that is, flat relative to the projection
   `Xₙ ⟶ Spec Aₙ`. -/
   flat_sheaf (n : ℕ) :
@@ -191,3 +193,4 @@ structure InverseSystemExistenceSituation where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

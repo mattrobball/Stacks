@@ -86,9 +86,10 @@ finite in number as soon as the index type is.
 * [Stacks Project, Tag 0B8J](https://stacks.math.columbia.edu/tag/0B8J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 universe u v₁ u₁
 
@@ -164,7 +165,7 @@ theorem free_stalk_of_isFlat {X : Scheme.{u}} (F : X.Modules) [F.IsFinitePresent
   have : _root_.SheafOfModules.IsFiniteType.{u, u, u} F :=
     _root_.SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   have : Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F x
+    SheafOfModules.finite_stalk X.sheaf F x
   have : Module.Flat (X.presheaf.stalk x) (F.presheaf.stalk x) :=
     (isFlat_iff_stalk_flat X.sheaf F).mp hflat x
   exact Module.free_of_flat_of_isLocalRing
@@ -217,7 +218,7 @@ theorem isFiniteLocallyFree_of_isFlat {X : Scheme.{u}} (F : X.Modules) [F.IsFini
   have hft : _root_.SheafOfModules.IsFiniteType.{u, u, u} F :=
     _root_.SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   obtain ⟨r, hr⟩ := nonempty_stalk_linearEquiv_finsupp F x
-    (free_stalk_of_isFlat F hflat x) (_root_.SheafOfModules.finite_stalk X.sheaf F x)
+    (free_stalk_of_isFlat F hflat x) (SheafOfModules.finite_stalk X.sheaf F x)
   obtain ⟨U, hxU, hiso⟩ :=
     Stacks.SheafOfModules.exists_iso_free_over_of_stalk_iso_free F ‹_› x r hr
   exact ⟨U, hxU, ULift.{u} (Fin r), inferInstance, ⟨hiso.some.symm⟩⟩
@@ -309,3 +310,4 @@ theorem isFiniteLocallyFree_iff_isFlat_and_isFinitePresentation {X : Scheme.{u}}
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

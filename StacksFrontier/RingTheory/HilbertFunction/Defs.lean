@@ -115,6 +115,7 @@ fallback `0` nor always constant.
 Hilbert polynomial, Hilbert function, ideal of definition, Noetherian local ring, length
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Filter Polynomial in
@@ -140,3 +141,4 @@ public noncomputable def Ideal.hilbertPolynomial {R : Type*} [CommRing R] (I : I
   else 0
 
 end
+end Stacks

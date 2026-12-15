@@ -23,16 +23,18 @@ in `W` when `g` lies in `V`. Restricting to a smaller open keeps the fibre prope
 * `AlgebraicGeometry.unit_mem_translatedOpen`: the unit lies in `W` when `g` lies in `V`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {S : Scheme.{u}} (Γ : Over S) [GrpObj Γ] (g : 𝟙_ (Over S) ⟶ Γ)
+variable {S : AlgebraicGeometry.Scheme.{u}} (Γ : Over S) [GrpObj Γ] (g : 𝟙_ (Over S) ⟶ Γ)
 
 /-- Composing a point with the left translation by `g` multiplies it by `g` on the left. -/
 lemma comp_leftTranslation {T : Over S} (x : T ⟶ Γ) :
@@ -61,7 +63,7 @@ noncomputable abbrev translatedOpen (V : Γ.left.Opens) : Γ.left.Opens :=
   (leftTranslation Γ g).left ⁻¹ᵁ V
 
 /-- The translated map `π ∘ λ_g : λ_g⁻¹ V ⟶ X`. -/
-noncomputable def translatedQuotient (V : Γ.left.Opens) {X : Scheme.{u}} (π : V.toScheme ⟶ X) :
+noncomputable def translatedQuotient (V : Γ.left.Opens) {X : AlgebraicGeometry.Scheme.{u}} (π : V.toScheme ⟶ X) :
     (translatedOpen Γ g V).toScheme ⟶ X :=
   (leftTranslation Γ g).left ∣_ V ≫ π
 
@@ -69,11 +71,11 @@ noncomputable def translatedQuotient (V : Γ.left.Opens) {X : Scheme.{u}} (π : 
 lemma translatedQuotient_over (V : Γ.left.Opens) (X : Over S) (π : V.toScheme ⟶ X.left)
     (hπ : π ≫ X.hom = V.ι ≫ Γ.hom) :
     translatedQuotient Γ g V π ≫ X.hom = (translatedOpen Γ g V).ι ≫ Γ.hom := by
-  rw [translatedQuotient, Category.assoc, hπ, morphismRestrict_ι_assoc, Over.w]
+  rw [translatedQuotient, Category.assoc, hπ, AlgebraicGeometry.morphismRestrict_ι_assoc, Over.w]
 
 /-- The translated map `translatedQuotient Γ g V π` is flat when `π` is flat. -/
-instance translatedQuotient_flat (V : Γ.left.Opens) {X : Scheme.{u}} (π : V.toScheme ⟶ X)
-    [Flat π] : Flat (translatedQuotient Γ g V π) := by
+instance translatedQuotient_flat (V : Γ.left.Opens) {X : AlgebraicGeometry.Scheme.{u}} (π : V.toScheme ⟶ X)
+    [AlgebraicGeometry.Flat π] : AlgebraicGeometry.Flat (translatedQuotient Γ g V π) := by
   rw [translatedQuotient]
   infer_instance
 
@@ -87,7 +89,7 @@ lemma unit_mem_translatedOpen (V : Γ.left.Opens) (p : (𝟙_ (Over S)).left)
 /-- **The fibre property survives translation.**  If any two points `x, y` of `Γ` through `V`
 with `π x = π y` have `x⁻¹ y` satisfying `P`, then the same holds for `λ_g⁻¹ V` and the translated
 map. -/
-lemma translatedQuotient_fibre (V : Γ.left.Opens) (X : Scheme.{u}) (π : V.toScheme ⟶ X)
+lemma translatedQuotient_fibre (V : Γ.left.Opens) (X : AlgebraicGeometry.Scheme.{u}) (π : V.toScheme ⟶ X)
     (P : ∀ T : Over S, (T ⟶ Γ) → Prop)
     (hP : ∀ (T : Over S) (x y : T ⟶ Γ) (x' y' : T.left ⟶ V.toScheme),
       x' ≫ V.ι = x.left → y' ≫ V.ι = y.left → x' ≫ π = y' ≫ π →
@@ -101,15 +103,15 @@ lemma translatedQuotient_fibre (V : Γ.left.Opens) (X : Scheme.{u}) (π : V.toSc
   let := Hom.group (X := T) (G := Γ)
   have key := hP T (x ≫ leftTranslation Γ g) (y ≫ leftTranslation Γ g)
     (x' ≫ (leftTranslation Γ g).left ∣_ V) (y' ≫ (leftTranslation Γ g).left ∣_ V)
-    (by rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, hx, Over.comp_left])
-    (by rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, hy, Over.comp_left])
+    (by rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hx, Over.comp_left])
+    (by rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hy, Over.comp_left])
     (by simpa only [translatedQuotient, Category.assoc] using hxy)
   rw [comp_leftTranslation, comp_leftTranslation, mul_inv_rev, mul_assoc,
     inv_mul_cancel_left] at key
   exact key
 
 /-- The fibre property passes to a smaller open. -/
-lemma fibre_of_le {V V' : Γ.left.Opens} (hV : V' ≤ V) (X : Scheme.{u}) (π : V.toScheme ⟶ X)
+lemma fibre_of_le {V V' : Γ.left.Opens} (hV : V' ≤ V) (X : AlgebraicGeometry.Scheme.{u}) (π : V.toScheme ⟶ X)
     (P : ∀ T : Over S, (T ⟶ Γ) → Prop)
     (hP : ∀ (T : Over S) (x y : T ⟶ Γ) (x' y' : T.left ⟶ V.toScheme),
       x' ≫ V.ι = x.left → y' ≫ V.ι = y.left → x' ≫ π = y' ≫ π →
@@ -121,9 +123,10 @@ lemma fibre_of_le {V V' : Γ.left.Opens} (hV : V' ≤ V) (X : Scheme.{u}) (π : 
     letI := Hom.group (X := T) (G := Γ)
     P T (x⁻¹ * y) :=
   hP T x y (x' ≫ Γ.left.homOfLE hV) (y' ≫ Γ.left.homOfLE hV)
-    (by rw [Category.assoc, Scheme.homOfLE_ι, hx]) (by rw [Category.assoc, Scheme.homOfLE_ι, hy])
+    (by rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hx]) (by rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hy])
     (by simpa only [Category.assoc] using hxy)
 
 end AlgebraicGeometry
 
 end
+end Stacks

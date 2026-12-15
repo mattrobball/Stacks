@@ -51,14 +51,14 @@ reads the pullback and the first Chern class of Tag 0FMT as those of the data
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace DirectSum
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme Stacks.DeRhamWeil
-open AlgebraicGeometry.SheafOfModules (deRhamCohomology deRhamPiece gradedDeRhamCohomology
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (deRhamCohomology deRhamPiece gradedDeRhamCohomology
   deRhamCohomologyPow reindexDeRhamCohomology)
 
 universe u
@@ -70,7 +70,7 @@ namespace Stacks.WeilDeRham
 section Pow
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier)
     (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
   (D : AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
@@ -134,7 +134,7 @@ variable {k : Type u} [Field k]
 /-- A homogeneous class of degree `m` lies in the part of degree `m'` of `H^*_{dR}(X/k)` for
 `m = m'`. -/
 theorem of_mem_grade_of_eq (X : (SmoothProjectiveScheme k).FullSubcategory) {m m' : ℤ}
-    (h : m = m') (x : piece X m) : DirectSum.of (piece X) m x ∈ grade X m' :=
+    (h : m = m') (x : piece X m) : DirectSum.of (piece X) m x ∈ DeRhamWeil.grade X m' :=
   h ▸ of_mem_grade X m x
 
 /-- Up to a nonzero scalar, `x ↦ [x]` is a bijection `H^m_{dR}(X/k) → H^*_{dR}(X/k)^{m'}` for
@@ -143,7 +143,7 @@ theorem bijective_smul_of_grade (X : (SmoothProjectiveScheme k).FullSubcategory)
     (h : m = m') {c : k} (hc : c ≠ 0) :
     Function.Bijective fun x : piece X m =>
       (⟨c • DirectSum.of (piece X) m x, Submodule.smul_mem _ c (of_mem_grade_of_eq X h x)⟩ :
-        grade X m') := by
+        DeRhamWeil.grade X m') := by
   subst h
   refine ⟨fun x y hxy => DirectSum.of_injective (β := piece X) m ?_, fun y => ?_⟩
   · exact smul_right_injective _ hc (congrArg Subtype.val hxy)
@@ -156,7 +156,7 @@ theorem bijective_smul_of_grade (X : (SmoothProjectiveScheme k).FullSubcategory)
 `[c]^i ∪ p^*[x] = [c^i ∪ p^*x]`. -/
 theorem of_pow_mul_pullback_of {P X : (SmoothProjectiveScheme k).FullSubcategory}
     (p : P ⟶ X) (d : ℕ) (c : piece P (d : ℤ)) (i : ℕ) (m : ℤ) (x : piece X m) :
-    DirectSum.of (piece P) (d : ℤ) c ^ i * pullback p (DirectSum.of (piece X) m x) =
+    DirectSum.of (piece P) (d : ℤ) c ^ i * DeRhamWeil.pullback p (DirectSum.of (piece X) m x) =
       DirectSum.of (piece P) (((d * i : ℕ) : ℤ) + m)
         (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup (algebras P) (differential P) _ m
           (deRhamCohomologyPow (algebras P) (differential P) d c i) (pullbackPiece p m x)) := by
@@ -190,7 +190,7 @@ theorem pullbackPiece_bundleProj (X : (SmoothProjectiveScheme k).FullSubcategory
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1)]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (m : ℤ) :
     pullbackPiece (bundleProj X E r) m =
-      DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) X.obj.hom m :=
+      AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) X.obj.hom m :=
   rfl
 
 /-- On `𝐏(ℰ)`, the first Chern class of the de Rham data is the first Chern class
@@ -217,9 +217,9 @@ theorem bundleClassU_pow_mul_pull (X : (SmoothProjectiveScheme k).FullSubcategor
             (DirectSum.of (piece X) _ x : (deRhamFirstChernClassData k).H X)) =
       DirectSum.of (piece (bundle X E r)) n ((eqToHom (congrArg
           (AlgebraicGeometry.SheafOfModules.deRhamCohomology
-            (Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))))
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))))
           (add_sub_cancel ((2 * i : ℕ) : ℤ) n))).hom
         (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ ((2 * i : ℕ) : ℤ)
           (n - ((2 * i : ℕ) : ℤ))
@@ -229,7 +229,7 @@ theorem bundleClassU_pow_mul_pull (X : (SmoothProjectiveScheme k).FullSubcategor
               (picardClassOf _ (Stacks.Chow.bundleTwist E)
                 (Stacks.ProjectiveBundleSplitting.isInvertible_tautologicalTwist E
                   (Stacks.Chow.bundlePieces E)))) i)
-          (DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) X.obj.hom
+          (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) X.obj.hom
             (n - ((2 * i : ℕ) : ℤ)) x))) := by
   let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
   -- Read the pullback and the first Chern class of Tag 0FMT in the right-hand side as those of the
@@ -270,9 +270,9 @@ theorem bijective_degreewiseMap_deRham (X : (SmoothProjectiveScheme k).FullSubca
   -- The identification of the source of Tag 0FMT (spelled as there: the scheme of `X` read as
   -- `(toScheme k).obj X`) with that of `degreewiseMap`, the `i`-th summand rescaled by `μ^{-i}`.
   let Φ : (∀ i : Fin (r + 1), AlgebraicGeometry.SheafOfModules.deRhamCohomology
-      (Scheme.Hom.deRhamAlgebras (X := (toScheme k).obj X) X.obj.hom)
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (X := (toScheme k).obj X) X.obj.hom)
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras (X := (toScheme k).obj X) X.obj.hom))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (X := (toScheme k).obj X) X.obj.hom))
       (n - ((2 * (i : ℕ) : ℕ) : ℤ))) →
       ∀ i : Fin (r + 1), (deRhamFirstChernClassData k).grade X (n - 2 * ((i : ℕ) : ℤ)) :=
     fun a i => ⟨(μ⁻¹) ^ (i : ℕ) • DirectSum.of (piece X) _ (a i),

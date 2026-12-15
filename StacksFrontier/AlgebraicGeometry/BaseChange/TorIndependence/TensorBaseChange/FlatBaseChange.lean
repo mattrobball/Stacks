@@ -25,27 +25,29 @@ localization of `𝒪_{X,x} ⊗_{𝒪_{S,s}} 𝒪_{S',s'}`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct ChangeOfRings
 open RingTheory.TorIndependence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackTensor Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- For `g` flat, the ring map `𝒪_{S,s} ⟶ 𝒪_{S',s'}` of Stacks 0DJ7 is flat. -/
-theorem flat_baseStalkMap (w : g' ≫ f = f' ≫ g) [Flat g] (x' : X') :
+theorem flat_baseStalkMap (w : g' ≫ f = f' ≫ g) [AlgebraicGeometry.Flat g] (x' : X') :
     (baseStalkMap f g f' g' w x').Flat :=
   RingHom.Flat.comp (RingHom.Flat.of_bijective
     (ConcreteCategory.bijective_of_isIso
       (S.presheaf.stalkCongr (.of_eq (congrArg (fun h : X' ⟶ S ↦ h x') w))).hom))
-    (Flat.stalkMap g (f' x'))
+    (AlgebraicGeometry.Flat.stalkMap g (f' x'))
 
 private theorem id_chase {C : Type*} [Category C] {X Y Z : C} (m : X ⟶ Y) (p : X ⟶ Z)
     (hp : IsIso p) (i : Z ⟶ Z) (hi : i = 𝟙 Z) : m ≫ 𝟙 Y = (p ≫ i) ≫ @inv _ _ _ _ p hp ≫ m := by
@@ -55,7 +57,7 @@ private theorem id_chase {C : Type*} [Category C] {X Y Z : C} (m : X ⟶ Y) (p :
 /-- **Flat base change for the map of Stacks 0DJ7.**  For a cartesian square of schemes with
 `g` flat, the map of Stacks 0DJ7 at `(M, L(g')^*M, id)` is an isomorphism at every point of `X'`
 and in every degree. -/
-theorem isIso_baseChangeCohomologyMap_id_of_flat (hpb : IsPullback g' f' f g) [Flat g]
+theorem isIso_baseChangeCohomologyMap_id_of_flat (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat g]
     (M : DerivedCategory X.Modules) (x' : X') (n : ℤ) :
     IsIso (baseChangeCohomologyMap f g f' g' hpb.w M ((derivedPullback g'.toLRSHom.toShHom).obj M)
       (𝟙 _) x' n) := by
@@ -63,7 +65,7 @@ theorem isIso_baseChangeCohomologyMap_id_of_flat (hpb : IsPullback g' f' f g) [F
   have hpc : IsIso (pullbackComparisonOnComplex g' N) :=
     isIso_derivedPullbackNatTrans_app g'.toLRSHom.toShHom N hN
   have key : IsIso (baseChangeCohomologyMap f g f' g' hpb.w (DerivedCategory.Q.obj N)
-      (DerivedCategory.Q.obj (((Scheme.Modules.pullback g').mapHomologicalComplex
+      (DerivedCategory.Q.obj (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex
         (ComplexShape.up ℤ)).obj N))
       (pullbackComparisonOnComplex g' N ≫ DerivedCategory.Q.map (𝟙 _)) x' n) := by
     let : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
@@ -88,7 +90,7 @@ theorem isIso_baseChangeCohomologyMap_id_of_flat (hpb : IsPullback g' f' f g) [F
         (ComplexShape.up ℤ)).hom.app N ≫
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor X' x').mapHomologicalComplex
           (ComplexShape.up ℤ)).map
-          (𝟙 (((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj N))) :=
+          (𝟙 (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj N))) :=
       IsIso.comp_isIso' (Iso.isIso_hom ((NatIso.mapHomologicalComplex
         (Stacks.ModuleSkyscraper.pullbackStalkIso g' x') (ComplexShape.up ℤ)).app N))
         (Functor.map_isIso _ _)
@@ -109,7 +111,7 @@ theorem isIso_baseChangeCohomologyMap_id_of_flat (hpb : IsPullback g' f' f g) [F
 For a cartesian square of schemes with `g` flat, if the map of Stacks 0DJ7 at `(K, K', φ)` is an
 isomorphism at every point of `X'` and in every degree, then `φ : L(g')^*K ⟶ K'` is an
 isomorphism. -/
-theorem isIso_of_isIso_baseChangeCohomologyMap_of_flat (hpb : IsPullback g' f' f g) [Flat g]
+theorem isIso_of_isIso_baseChangeCohomologyMap_of_flat (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat g]
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (h : ∀ (x' : X') (n : ℤ), IsIso (baseChangeCohomologyMap f g f' g' hpb.w K K' φ x' n)) :
@@ -125,3 +127,4 @@ theorem isIso_of_isIso_baseChangeCohomologyMap_of_flat (hpb : IsPullback g' f' f
     X'.ringCatSheaf φ).2 fun x' => (isIso_derivedStalkFunctor_map_iff x' φ).1 (hst x')
 
 end AlgebraicGeometry
+end Stacks

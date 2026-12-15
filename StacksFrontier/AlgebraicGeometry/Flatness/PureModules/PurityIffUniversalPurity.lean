@@ -42,11 +42,13 @@ the local ring coming from the Mathlib instance for a locally Noetherian scheme.
 * [Stacks Project, Tag 05J8](https://stacks.math.columbia.edu/tag/05J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,8 +57,8 @@ finite type quasi-coherent module which is universally pure relative to the base
 relative to the base, there being fewer impurity diagrams to exclude. -/
 @[stacks 05L6 "the implication universally pure relative to S implies pure relative to S, with
 no flatness and no Noetherian hypothesis"]
-theorem isPureRelative_of_isUniversallyPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules)
+theorem isPureRelative_of_isUniversallyPureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (h : IsUniversallyPureRelative f F) :
     IsPureRelative f F :=
   fun s D _ _ => h s D
@@ -66,8 +68,8 @@ let `ℱ` be a finite type quasi-coherent `𝒪_X`-module which is flat over `S`
 relative to `S` then it is universally pure relative to `S`. -/
 @[stacks 05L6 "the implication pure relative to S implies universally pure relative to S, for a
 module flat over S, with no hypothesis on S"]
-theorem isUniversallyPureRelative_of_isPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules)
+theorem isUniversallyPureRelative_of_isPureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (hflat : IsFlatOver f.toLRSHom.toShHom F)
     (h : IsPureRelative f F) :
     IsUniversallyPureRelative f F :=
@@ -78,8 +80,8 @@ theorem isUniversallyPureRelative_of_isPureRelative {X S : Scheme.{u}} (f : X �
 quasi-coherent `𝒪_X`-module which is flat over `S`. Then `ℱ` is pure relative to `S` if and only
 if it is universally pure relative to `S`. -/
 @[stacks 05L6]
-theorem isPureRelative_iff_isUniversallyPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules)
+theorem isPureRelative_iff_isUniversallyPureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     IsPureRelative f F ↔ IsUniversallyPureRelative f F :=
   ⟨isUniversallyPureRelative_of_isPureRelative f F hflat,
@@ -92,8 +94,8 @@ universally pure relative to `S`. -/
 @[stacks 05L6 "a strengthening over a locally Noetherian base: Tag 05J8 replaces Tag 05L5 and
 needs no flatness, so the flatness hypothesis of the source is dropped here"]
 theorem isPureRelative_iff_isUniversallyPureRelative_of_isLocallyNoetherian
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
-    [IsLocallyNoetherian S] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.IsLocallyNoetherian S] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] :
     IsPureRelative f F ↔ IsUniversallyPureRelative f F := by
   refine ⟨fun h s => ?_, isPureRelative_of_isUniversallyPureRelative f F⟩
   exact (isPureAlong_iff_isUniversallyPureAlong_of_isNoetherianRing_stalk
@@ -102,3 +104,4 @@ theorem isPureRelative_iff_isUniversallyPureRelative_of_isLocallyNoetherian
 end AlgebraicGeometry
 
 end
+end Stacks

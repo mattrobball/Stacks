@@ -88,7 +88,7 @@ followed by the pushforward of the datum's own chart identification. -/
 public def chartPush (D : TwistData A) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ) :
     D.algebra.piece n ⟶
       (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).obj
-        (twistingSheaf (A.grading U) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   (Scheme.Modules.restrictAdjunction ((relativeProj A).chart U hU)).unit.app
       (D.algebra.piece n) ≫
     (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).map
@@ -137,7 +137,7 @@ those of the direct image of the absolute twist. -/
 public def chartLoc (D : TwistData A) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ) :
     TopCat.Sheaf.LocalModuleEquiv (D.algebra.piece n).val
       (ChartTransNonNested.pushforwardVal ((relativeProj A).chart U hU)
-        (twistingSheaf (A.grading U) n))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
       ((relativeProj A).toBase ⁻¹ᵁ U) :=
   ChartTransRelativeProj.localModuleEquivOfBijective (chartPush D U hU n).val
     ((relativeProj A).toBase ⁻¹ᵁ U) (bijective_chartPush D U hU n)

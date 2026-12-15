@@ -46,7 +46,8 @@ functors is exactly what these isomorphisms record.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -79,8 +80,8 @@ public noncomputable def bigPHMorphism :
   have : F.IsCocontinuous J K := inferInstance
   exact
     { pushforward := F.sheafPushforwardCocontinuous (Type (u + 1)) J K
-      inverseImage := F.sheafPullbackCocontinuous (Type (u + 1)) J K
-      adj := F.sheafAdjunctionPullbackCocontinuous (Type (u + 1)) J K
+      inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous F (Type (u + 1)) J K)
+      adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous F (Type (u + 1)) J K)
       preservesFiniteLimits := inferInstance }
 
 /-- **Stacks 0DBR.** Inverse image is restriction along postcomposition, naturally in
@@ -91,9 +92,9 @@ public noncomputable def bigPHMorphismInverseImageIso :
       (Over.map f).sheafPushforwardContinuous (Type (u + 1))
         (BigPHOver.topology B T.obj T.property)
         (BigPHOver.topology B S.obj S.property) :=
-  (Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+  (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
     (Type (u + 1)) (BigPHOver.topology B T.obj T.property)
-    (BigPHOver.topology B S.obj S.property)
+    (BigPHOver.topology B S.obj S.property))
 
 /-- **Stacks 0DBR.** Direct image is restriction along base change, naturally in sheaves
 and objects. -/
@@ -103,7 +104,7 @@ public noncomputable def bigPHMorphismPushforwardIso :
       (Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (BigPHOver.topology B S.obj S.property)
         (BigPHOver.topology B T.obj T.property) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
 
 /-- **Stacks 0DBR.** The lower shriek functor is left adjoint to inverse image. -/
 @[stacks 0DBR "existence of lower shriek"]
@@ -112,7 +113,7 @@ public noncomputable def bigPHLowerShriekAdjunction :
       (BigPHOver.topology B T.obj T.property)
       (BigPHOver.topology B S.obj S.property) ⊣
         (bigPHMorphism B T S f).inverseImage :=
-  (((Over.map f).sheafAdjunctionLowerShriek (Type (u + 1)) _ _).ofNatIsoLeft
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (Over.map f) (Type (u + 1)) _ _)).ofNatIsoLeft
     (Functor.sheafPullbackConstruction.sheafPullbackIso (Over.map f)
       (Type (u + 1)) _ _).symm).ofNatIsoRight
     (bigPHMorphismInverseImageIso B T S f).symm
@@ -126,7 +127,7 @@ public instance bigPHLowerShriek_preservesPullbacks :
         (BigPHOver.topology B S.obj S.property)) := by
   have hET := bigPHOver_hasEqualizers B T
   have hES := bigPHOver_hasEqualizers B S
-  exact Functor.preservesLimitsOfShape_sheafPullback
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (Over.map f) (BigPHOver.topology B T.obj T.property)
     (BigPHOver.topology B S.obj S.property) (I := WalkingCospan)
 
@@ -139,8 +140,9 @@ public instance bigPHLowerShriek_preservesEqualizers :
         (BigPHOver.topology B S.obj S.property)) := by
   have hET := bigPHOver_hasEqualizers B T
   have hES := bigPHOver_hasEqualizers B S
-  exact Functor.preservesLimitsOfShape_sheafPullback
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (Over.map f) (BigPHOver.topology B T.obj T.property)
     (BigPHOver.topology B S.obj S.property) (I := WalkingParallelPair)
 
 end AlgebraicGeometry
+end Stacks

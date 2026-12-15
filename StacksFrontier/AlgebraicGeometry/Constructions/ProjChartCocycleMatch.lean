@@ -94,7 +94,7 @@ below is one of its inputs.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry HomogeneousLocalization
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
@@ -142,7 +142,7 @@ variable {σ : Type w} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 /-- `𝒪(d)` on `Proj 𝒜`, read as a module on the scheme. The twisting sheaf has to be read at this
 spelling for the scalar action on its sections to be found; see the implementation notes of
 `StacksFrontier/AlgebraicGeometry/TwistPullbackRatio/Basic.lean`. -/
-abbrev twistDeg : (AlgebraicGeometry.Proj 𝒜).Modules := twistingSheaf 𝒜 (d : ℤ)
+abbrev twistDeg : (AlgebraicGeometry.Proj 𝒜).Modules := ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)
 
 /-- **On `D₊(q)` the degree-`d` section of `p` is the fraction `p/q` times the degree-`d` section
 of `q`**, for two homogeneous elements of one common degree `d`.
@@ -154,25 +154,25 @@ is the fraction `element / 1` in every degree
 `AlgebraicGeometry.Proj.awayToSection` is the fraction itself, and what is left is
 `p/1 = (p/q)·(q/1)` in the local ring. -/
 theorem resTop_degreeSection_eq_smul {p q : A} (hp : p ∈ 𝒜 d) (hq : q ∈ 𝒜 d) :
-    resTop (twistDeg 𝒜 (d := d)) (degreeSection 𝒜 d ⟨p, hp⟩)
+    resTop (twistDeg 𝒜 (d := d)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d ⟨p, hp⟩)
           (AlgebraicGeometry.Proj.basicOpen 𝒜 q)
       = (AlgebraicGeometry.Proj.awayToSection 𝒜 q).hom
             (Away.mk 𝒜 hq 1 p (by simpa using hp)) •
-        resTop (twistDeg 𝒜 (d := d)) (degreeSection 𝒜 d ⟨q, hq⟩)
+        resTop (twistDeg 𝒜 (d := d)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d ⟨q, hq⟩)
           (AlgebraicGeometry.Proj.basicOpen 𝒜 q) := by
   refine Subtype.ext (funext fun x => ?_)
   have hdeg : ∀ (r : A) (hr : r ∈ 𝒜 d),
-      (resTop (twistDeg 𝒜 (d := d)) (degreeSection 𝒜 d ⟨r, hr⟩)
+      (resTop (twistDeg 𝒜 (d := d)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d ⟨r, hr⟩)
         (AlgebraicGeometry.Proj.basicOpen 𝒜 q)).val x = Localization.mk r 1 :=
     fun r hr => degreeSection_apply 𝒜 d ⟨r, hr⟩ _
   have hR : ((AlgebraicGeometry.Proj.awayToSection 𝒜 q).hom
           (Away.mk 𝒜 hq 1 p (by simpa using hp)) •
-        resTop (twistDeg 𝒜 (d := d)) (degreeSection 𝒜 d ⟨q, hq⟩)
+        resTop (twistDeg 𝒜 (d := d)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d ⟨q, hq⟩)
           (AlgebraicGeometry.Proj.basicOpen 𝒜 q)).val x =
       HomogeneousLocalization.val
           (((AlgebraicGeometry.Proj.awayToSection 𝒜 q).hom
             (Away.mk 𝒜 hq 1 p (by simpa using hp))).val x) *
-        (resTop (twistDeg 𝒜 (d := d)) (degreeSection 𝒜 d ⟨q, hq⟩)
+        (resTop (twistDeg 𝒜 (d := d)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d ⟨q, hq⟩)
           (AlgebraicGeometry.Proj.basicOpen 𝒜 q)).val x := rfl
   have hval : HomogeneousLocalization.val
       (((AlgebraicGeometry.Proj.awayToSection 𝒜 q).hom
@@ -188,10 +188,10 @@ section read over the open. -/
 theorem resTop_pullbackDegreeSection (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (e : 𝒜 d)
     (V : Y.Opens) :
     resTop (pullbackTwist 𝒜 φ (d : ℤ)) (pullbackDegreeSection 𝒜 φ e) V
-      = pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 (d : ℤ)) ⊤ V (by simp)
-          (degreeSection 𝒜 d e) :=
-  resTop_pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 (d : ℤ)) ⊤ (by simp) (by simp)
-    le_top (degreeSection 𝒜 d e)
+      = pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) ⊤ V (by simp)
+          (ProjectiveSpectrum.Proj.degreeSection 𝒜 d e) :=
+  resTop_pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) ⊤ (by simp) (by simp)
+    le_top (ProjectiveSpectrum.Proj.degreeSection 𝒜 d e)
 
 /-- **The ratio of two pulled-back degree-`d` sections.** Over an open mapping into `D₊(f_j)` the
 pullback of the degree-`d` section of `f_i` is `φ^♯(f_i/f_j)` times the pullback of the degree-`d`
@@ -209,14 +209,14 @@ theorem resTop_pullbackDegreeSection_eq_smul (φ : Y ⟶ (degreeOpen 𝒜 d).toS
             (Away.mk 𝒜 j.property 1 (i : A) (by simp)))
         • resTop (pullbackTwist 𝒜 φ (d : ℤ)) (pullbackDegreeSection 𝒜 φ j) V := by
   have key : ∀ e : 𝒜 d, resTop (pullbackTwist 𝒜 φ (d : ℤ)) (pullbackDegreeSection 𝒜 φ e) V
-      = pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 (d : ℤ))
+      = pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))
           (AlgebraicGeometry.Proj.basicOpen 𝒜 (j : A)) V hV
-          (resTop (twistDeg 𝒜 (d := d)) (degreeSection 𝒜 d e)
+          (resTop (twistDeg 𝒜 (d := d)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d e)
             (AlgebraicGeometry.Proj.basicOpen 𝒜 (j : A))) := fun e => by
     rw [resTop_pullbackDegreeSection]
-    exact (pullbackSectionHom_map (toProj 𝒜 φ) (twistingSheaf 𝒜 (d : ℤ)) ⊤
+    exact (pullbackSectionHom_map (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) ⊤
       (AlgebraicGeometry.Proj.basicOpen 𝒜 (j : A)) le_top V hV (by simp)
-      (degreeSection 𝒜 d e)).symm
+      (ProjectiveSpectrum.Proj.degreeSection 𝒜 d e)).symm
   rw [key i, key j, resTop_degreeSection_eq_smul 𝒜 i.property j.property]
   exact pullbackSectionHom_smul _ _ _ _ _ _ _
 

@@ -22,14 +22,14 @@ namespace Stacks.SheafOfModules.InternalHom
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   (F G : SheafOfModules.{u} (Tensor.ringSheaf Y.O))
 
 /-- Read the finite-global-presentation case at the associated morphism of ringed topoi. -/
 theorem isIso_toposPullbackInternalHomMap_of_hasFiniteGlobalPresentation
     (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift
       f.ringedToposHom.fSharpInverseImage)
-    (hF : _root_.SheafOfModules.HasFiniteGlobalPresentation F) :
+    (hF : HasFiniteGlobalPresentation F) :
     IsIso (toposPullbackInternalHomMap f.ringedToposHom F G) :=
   Eq.mpr (congrArg IsIso (toposPullbackInternalHomMap_ringedToposHom
     (F := F) (G := G) f))
@@ -40,14 +40,14 @@ global presentation, by the two factorizations of the localization square. -/
 theorem isIso_pullbackInternalHomMap_over_of_hasFiniteGlobalPresentation
     (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift
       f.ringedToposHom.fSharpInverseImage)
-    (V : Y.C) (hV : _root_.SheafOfModules.HasFiniteGlobalPresentation (F.over V)) :
+    (V : Y.C) (hV : HasFiniteGlobalPresentation (F.over V)) :
     IsIso ((pullbackInternalHomMap f F G).over (f.u.obj V)) := by
   let U := f.u.obj V
   let jU := X.localizationRingedToposHom U
   let jV := Y.localizationRingedToposHom V
   let fV := f.localizedRingedToposHom V
-  let χ := RingedToposHom.comp (X := RingedSite.ringedTopos (X.over U))
-    (Y := RingedSite.ringedTopos X) (Z := RingedSite.ringedTopos Y) f.ringedToposHom jU
+  let χ := AlgebraicGeometry.RingedToposHom.comp (X := AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+    (Y := AlgebraicGeometry.RingedSite.ringedTopos X) (Z := AlgebraicGeometry.RingedSite.ringedTopos Y) f.ringedToposHom jU
   have hlocal := isIso_toposPullbackInternalHomMap_of_hasFiniteGlobalPresentation
     (f.localized V) (F.over V) ((toposPullback jV).obj G)
     (f.isFlatMapULift_localized_ringedToposHom_fSharpInverseImage V hf) hV
@@ -64,8 +64,8 @@ theorem isIso_pullbackInternalHomMap_over_of_hasFiniteGlobalPresentation
     (isIso_toposPullbackInternalHomMap_localization Y V F G) hlocal'
   have hm0 := isIso_map_toposPullbackInternalHomMap_of_compOf
     (X := X.over U) (Y := X) (Z := Y) jU f.ringedToposHom χ
-    (RingedToposHom.toModulesHomPushforwardIso jU f.ringedToposHom)
-    (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso jU f.ringedToposHom) F G hχ
+    (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso jU f.ringedToposHom)
+    (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso jU f.ringedToposHom) F G hχ
     (isIso_toposPullbackInternalHomMap_localization X U
       ((toposPullback f.ringedToposHom).obj F) ((toposPullback f.ringedToposHom).obj G))
   have hm : IsIso ((toposPullback jU).map (pullbackInternalHomMap f F G)) :=
@@ -79,7 +79,7 @@ finitely presented. This statement uses a single universe for the site and coeff
 @[stacks 0GN2 "the isomorphism under the source's own hypotheses: `F` of finite presentation in
 the local sense of Tag 03DL and `f` flat; stated for a site and coefficients in one universe"]
 theorem isIso_pullbackInternalHomMap_of_isFinitePresentationOnSite
-    [F.IsFinitePresentationOnSite]
+    [(IsFinitePresentationOnSite F)]
     (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift
       f.ringedToposHom.fSharpInverseImage) : IsIso (pullbackInternalHomMap f F G) :=
   isIso_pullbackInternalHomMap_of_isIso_over f F G fun V ↦

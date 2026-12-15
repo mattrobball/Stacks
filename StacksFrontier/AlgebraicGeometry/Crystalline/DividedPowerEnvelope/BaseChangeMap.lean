@@ -57,28 +57,29 @@ homomorphism.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 private lemma dividedPowerPolynomial_embed_mem_ideal
     (B : DividedPowerRing.{u}) (T : Type u) (m : T →₀ B) :
     DividedPowerAlgebra.embed B (T →₀ B) m ∈
-      dividedPowerPolynomialIdeal B.ideal T := by
+      Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal T := by
   apply Ideal.mem_sup_right
-  change (dividedPowerPolynomialAugmentation B T).toRingHom
+  change (Stacks.DividedPowers.dividedPowerPolynomialAugmentation B T).toRingHom
     (DividedPowerAlgebra.embed B (T →₀ B) m) = 0
-  simp [dividedPowerPolynomialAugmentation,
+  simp [Stacks.DividedPowers.dividedPowerPolynomialAugmentation,
     DividedPowerAlgebra.lift_embed_apply]
 
 private lemma dividedPowerPolynomial_embed_single
     (B : DividedPowerRing.{u}) (T : Type u) (t : T) (a : B) :
     DividedPowerAlgebra.embed B (T →₀ B) (Finsupp.single t a) =
-      algebraMap B (DividedPowerAlgebra B (T →₀ B)) a * dividedPowerPolynomialVariable B t := by
+      algebraMap B (DividedPowerAlgebra B (T →₀ B)) a * Stacks.DividedPowers.dividedPowerPolynomialVariable B t := by
   rw [← Finsupp.smul_single_one, map_smul, Algebra.smul_def]
   rfl
 
@@ -99,10 +100,10 @@ private lemma dividedPowers_dpow_finset_sum_mem
 
 private theorem setIndexedDividedPowerPolynomial_dpow_embed
     (B : DividedPowerRing.{u}) (T : Type u) (n : ℕ) (m : T →₀ B) :
-    (setIndexedDividedPowerPolynomialDividedPowers
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers
       B T).dpow n (DividedPowerAlgebra.embed B (T →₀ B) m) = DividedPowerAlgebra.dp B n m := by
   classical
-  let δ := setIndexedDividedPowerPolynomialDividedPowers B T
+  let δ := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B T
   induction m using Finsupp.induction generalizing n with
   | zero =>
       cases n with
@@ -113,12 +114,12 @@ private theorem setIndexedDividedPowerPolynomial_dpow_embed
           simpa [δ, DividedPowerAlgebra.embed, DividedPowerAlgebra.dp_null] using
             δ.dpow_mul (n := n + 1) (a := 0) (x := 0) (Ideal.zero_mem _)
   | @single_add i a m hi ha ih =>
-      let x := dividedPowerPolynomialVariable B i
-      have hx : x ∈ dividedPowerPolynomialIdeal B.ideal T := variable_mem_polynomialIdeal B i
+      let x := Stacks.DividedPowers.dividedPowerPolynomialVariable B i
+      have hx : x ∈ Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal T := Stacks.DividedPowers.variable_mem_polynomialIdeal B i
       have hvar (j : ℕ) : δ.dpow j x =
           DividedPowerAlgebra.dp B j (Finsupp.single i 1) := by
-        simpa [δ, x, dividedPowerPolynomialVariableMonomial] using
-          setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B i j
+        simpa [δ, x, Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial] using
+          Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B i j
       calc
         δ.dpow n (DividedPowerAlgebra.embed B (T →₀ B) (Finsupp.single i a + m)) =
             (Finset.antidiagonal n).sum fun k =>
@@ -168,8 +169,8 @@ private lemma polynomialCoefficientChange_algebraMap
 private lemma polynomialCoefficientChange_variable
     {B B' : DividedPowerRing.{u}} {T : Type u}
     (φ : DividedPowers.DPMorphism B.dividedPowers B'.dividedPowers) (t : T) :
-    polynomialCoefficientChange (T := T) φ (dividedPowerPolynomialVariable B t) =
-      dividedPowerPolynomialVariable B' t := by
+    polynomialCoefficientChange (T := T) φ (Stacks.DividedPowers.dividedPowerPolynomialVariable B t) =
+      Stacks.DividedPowers.dividedPowerPolynomialVariable B' t := by
   let : Algebra B B' := φ.toRingHom.toAlgebra
   let : IsScalarTower B B' (DividedPowerAlgebra B' (T →₀ B')) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -185,9 +186,9 @@ private lemma polynomialCoefficientChange_variable
 private lemma polynomialCoefficientChange_variable_sub
     {B B' : DividedPowerRing.{u}} {T : Type u}
     (φ : DividedPowers.DPMorphism B.dividedPowers B'.dividedPowers) (b : B) (t : T) :
-    polynomialCoefficientChange (T := T) φ (dividedPowerPolynomialVariable B t -
+    polynomialCoefficientChange (T := T) φ (Stacks.DividedPowers.dividedPowerPolynomialVariable B t -
         algebraMap B (DividedPowerAlgebra B (T →₀ B)) b) =
-      dividedPowerPolynomialVariable B' t -
+      Stacks.DividedPowers.dividedPowerPolynomialVariable B' t -
         algebraMap B' (DividedPowerAlgebra B' (T →₀ B')) (φ.toRingHom b) := by
   rw [map_sub, polynomialCoefficientChange_variable, polynomialCoefficientChange_algebraMap]
 
@@ -197,36 +198,36 @@ public theorem polynomialCoefficientChange_isDPMorphism
     {B B' : DividedPowerRing.{u}} {T : Type u}
     (φ : DividedPowers.DPMorphism B.dividedPowers B'.dividedPowers) :
     DividedPowers.IsDPMorphism
-      (setIndexedDividedPowerPolynomialDividedPowers B T)
-      (setIndexedDividedPowerPolynomialDividedPowers B' T)
+      (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B T)
+      (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B' T)
       (polynomialCoefficientChange (T := T) φ) := by
   classical
   let F := DividedPowerAlgebra B (T →₀ B)
   let F' := DividedPowerAlgebra B' (T →₀ B')
-  let δB := setIndexedDividedPowerPolynomialDividedPowers B T
-  let δB' := setIndexedDividedPowerPolynomialDividedPowers B' T
-  let CB' := setIndexedDividedPowerPolynomialDividedPowerRing B' T
+  let δB := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B T
+  let δB' := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B' T
+  let CB' := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing B' T
   let : Algebra B B' := φ.toRingHom.toAlgebra
   let : IsScalarTower B B' F' :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   let α : F →ₐ[B] F' := DividedPowerAlgebra.map B'
     (Finsupp.mapRange.linearMap (α := T) (Algebra.linearMap B B'))
-  obtain ⟨q, hq, -⟩ := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B T CB'
-    ((setIndexedDividedPowerPolynomialCoefficientDPMorphism B' T).comp φ)
-    fun t => ⟨dividedPowerPolynomialVariable B' t, variable_mem_polynomialIdeal B' t⟩
+  obtain ⟨q, hq, -⟩ := Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B T CB'
+    ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B' T).comp φ)
+    fun t => ⟨Stacks.DividedPowers.dividedPowerPolynomialVariable B' t, Stacks.DividedPowers.variable_mem_polynomialIdeal B' t⟩
   let qAlg : F →ₐ[B] F' :=
     { toRingHom := q.toRingHom
       commutes' := fun b => congrArg (fun g => g b) hq.1 }
-  have hαvar (t : T) : α (dividedPowerPolynomialVariable B t) =
-      dividedPowerPolynomialVariable B' t :=
+  have hαvar (t : T) : α (Stacks.DividedPowers.dividedPowerPolynomialVariable B t) =
+      Stacks.DividedPowers.dividedPowerPolynomialVariable B' t :=
     polynomialCoefficientChange_variable φ t
   have hEmbed (m : T →₀ B) : qAlg (DividedPowerAlgebra.embed B (T →₀ B) m) =
       α (DividedPowerAlgebra.embed B (T →₀ B) m) := by
     induction m using Finsupp.induction with
     | zero => simp
     | @single_add t a m ht ha ih =>
-        have hqAlgVar : qAlg (dividedPowerPolynomialVariable B t) =
-            dividedPowerPolynomialVariable B' t := hq.2 t
+        have hqAlgVar : qAlg (Stacks.DividedPowers.dividedPowerPolynomialVariable B t) =
+            Stacks.DividedPowers.dividedPowerPolynomialVariable B' t := hq.2 t
         rw [map_add, map_add, ih, dividedPowerPolynomial_embed_single, map_add, map_mul, map_mul,
           hqAlgVar, hαvar t]
         congr 2
@@ -255,17 +256,17 @@ private lemma dividedPowerPolynomial_relation_mem_ideal
     (r : T →₀ B) (r₀ : B.ideal)
     (_hr : r.sum (fun t a => a * f t) = (r₀ : B)) :
     r.sum (fun t a => algebraMap B (DividedPowerAlgebra B (T →₀ B)) a *
-      dividedPowerPolynomialVariable B t) -
+      Stacks.DividedPowers.dividedPowerPolynomialVariable B t) -
         algebraMap B (DividedPowerAlgebra B (T →₀ B)) (r₀ : B) ∈
-      dividedPowerPolynomialIdeal B.ideal T := by
+      Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal T := by
   classical
-  refine Ideal.sub_mem _ (Ideal.mem_sup_right ?_) (coefficient_mem_polynomialIdeal B r₀.property)
-  exact Submodule.sum_mem _ fun t _ => Ideal.mul_mem_left _ _ (variable_mem_positiveIdeal B t)
+  refine Ideal.sub_mem _ (Ideal.mem_sup_right ?_) (Stacks.DividedPowers.coefficient_mem_polynomialIdeal B r₀.property)
+  exact Submodule.sum_mem _ fun t _ => Ideal.mul_mem_left _ _ (Stacks.DividedPowers.variable_mem_positiveIdeal B t)
 
 /-- The variable relation `X_t - f t` lies in the presentation ideal of `f`. -/
 private lemma variable_sub_mem_kernelPresentationIdeal
     (B : DividedPowerRing.{u}) (T : Type u) (f : T → B) (t : T) :
-    dividedPowerPolynomialVariable B t - algebraMap B (DividedPowerAlgebra B (T →₀ B)) (f t) ∈
+    Stacks.DividedPowers.dividedPowerPolynomialVariable B t - algebraMap B (DividedPowerAlgebra B (T →₀ B)) (f t) ∈
       kernelPresentationIdeal B T f := by
   unfold kernelPresentationIdeal
   exact Ideal.subset_span (Or.inl ⟨t, rfl⟩)
@@ -275,9 +276,9 @@ divided power ideal lies in the presentation ideal of `f`. -/
 private lemma dpow_relation_mem_kernelPresentationIdeal
     (B : DividedPowerRing.{u}) (T : Type u) (f : T → B) {n : ℕ} (hn : n ≠ 0)
     (r : T →₀ B) (r₀ : B.ideal) (hr : r.sum (fun t a => a * f t) = (r₀ : B)) :
-    (setIndexedDividedPowerPolynomialDividedPowers B T).dpow n
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B T).dpow n
         (r.sum (fun t a => algebraMap B (DividedPowerAlgebra B (T →₀ B)) a *
-          dividedPowerPolynomialVariable B t) -
+          Stacks.DividedPowers.dividedPowerPolynomialVariable B t) -
           algebraMap B (DividedPowerAlgebra B (T →₀ B)) (r₀ : B)) ∈
       kernelPresentationIdeal B T f := by
   unfold kernelPresentationIdeal
@@ -289,10 +290,10 @@ private lemma finsuppSum_sub_eq_sum_mul_variable_sub
     (B : DividedPowerRing.{u}) {T : Type u} (g : T → B) (v : T →₀ B) {S : Finset T}
     (hv : v.support ⊆ S) :
     v.sum (fun t a => algebraMap B (DividedPowerAlgebra B (T →₀ B)) a *
-        dividedPowerPolynomialVariable B t) -
+        Stacks.DividedPowers.dividedPowerPolynomialVariable B t) -
         algebraMap B (DividedPowerAlgebra B (T →₀ B)) (v.sum fun t a => a * g t) =
       ∑ t ∈ S, algebraMap B (DividedPowerAlgebra B (T →₀ B)) (v t) *
-        (dividedPowerPolynomialVariable B t -
+        (Stacks.DividedPowers.dividedPowerPolynomialVariable B t -
           algebraMap B (DividedPowerAlgebra B (T →₀ B)) (g t)) := by
   rw [Finsupp.sum_of_support_subset v hv, Finsupp.sum_of_support_subset v hv]
   · simp only [map_sum, map_mul, mul_sub, Finset.sum_sub_distrib]
@@ -306,10 +307,10 @@ private lemma polynomialCoefficientChange_relation
     {S : Finset T} (hv : v.support ⊆ S) :
     polynomialCoefficientChange (T := T) φ
         (v.sum (fun t a => algebraMap B (DividedPowerAlgebra B (T →₀ B)) a *
-          dividedPowerPolynomialVariable B t) -
+          Stacks.DividedPowers.dividedPowerPolynomialVariable B t) -
           algebraMap B (DividedPowerAlgebra B (T →₀ B)) (v.sum fun t a => a * g t)) =
       ∑ t ∈ S, algebraMap B' (DividedPowerAlgebra B' (T →₀ B')) (φ.toRingHom (v t)) *
-        (dividedPowerPolynomialVariable B' t -
+        (Stacks.DividedPowers.dividedPowerPolynomialVariable B' t -
           algebraMap B' (DividedPowerAlgebra B' (T →₀ B')) (φ.toRingHom (g t))) := by
   rw [finsuppSum_sub_eq_sum_mul_variable_sub B g v hv, map_sum]
   simp only [map_mul, polynomialCoefficientChange_variable_sub,
@@ -357,7 +358,7 @@ relation over `B'`, so the latter lies in the extension of the presentation idea
 private lemma variable_sub_mem_map_kernelPresentationIdeal
     {B B' : DividedPowerRing.{u}} {T : Type u}
     (φ : DividedPowers.DPMorphism B.dividedPowers B'.dividedPowers) (f : T → B) (t : T) :
-    dividedPowerPolynomialVariable B' t -
+    Stacks.DividedPowers.dividedPowerPolynomialVariable B' t -
         algebraMap B' (DividedPowerAlgebra B' (T →₀ B')) (φ.toRingHom (f t)) ∈
       Ideal.map (polynomialCoefficientChange (T := T) φ) (kernelPresentationIdeal B T f) := by
   rw [← polynomialCoefficientChange_variable_sub φ (f t) t]
@@ -389,9 +390,9 @@ private lemma dpow_relation_mem_map_kernelPresentationIdeal
       (Ideal.map_le_iff_le_comap.mp φ.ideal_comp)))
     (f : T → B) (r' : T →₀ B') (r₀' : B'.ideal)
     (hr : r'.sum (fun t a => a * φ.toRingHom (f t)) = r₀') {n : ℕ} (hn : n ≠ 0) :
-    (setIndexedDividedPowerPolynomialDividedPowers B' T).dpow n
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B' T).dpow n
         (r'.sum (fun t a => algebraMap B' (DividedPowerAlgebra B' (T →₀ B')) a *
-          dividedPowerPolynomialVariable B' t) -
+          Stacks.DividedPowers.dividedPowerPolynomialVariable B' t) -
           algebraMap B' (DividedPowerAlgebra B' (T →₀ B')) (r₀' : B')) ∈
       Ideal.map (polynomialCoefficientChange (T := T) φ) (kernelPresentationIdeal B T f) := by
   classical
@@ -399,22 +400,22 @@ private lemma dpow_relation_mem_map_kernelPresentationIdeal
     B.ideal B'.ideal φ.toRingHom φ.ideal_comp hflat f r' (hr ▸ r₀'.property)
   let P' := DividedPowerAlgebra B' (T →₀ B')
   let α := polynomialCoefficientChange (T := T) φ
-  let δ' := setIndexedDividedPowerPolynomialDividedPowers B' T
-  let Ipoly' := dividedPowerPolynomialIdeal B'.ideal T
+  let δ' := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B' T
+  let Ipoly' := Stacks.DividedPowers.dividedPowerPolynomialIdeal B'.ideal T
   let Kext := Ideal.map α (kernelPresentationIdeal B T f)
   let S := r'.support
   let i : T → B' := fun t => r' t - ∑ j, c j * φ.toRingHom (s j t)
-  let Q (t : T) : P' := dividedPowerPolynomialVariable B' t - algebraMap B' P' (φ.toRingHom (f t))
+  let Q (t : T) : P' := Stacks.DividedPowers.dividedPowerPolynomialVariable B' t - algebraMap B' P' (φ.toRingHom (f t))
   let R (j : Fin k) : DividedPowerAlgebra B (T →₀ B) :=
     (s j).sum (fun t a => algebraMap B (DividedPowerAlgebra B (T →₀ B)) a *
-      dividedPowerPolynomialVariable B t) -
+      Stacks.DividedPowers.dividedPowerPolynomialVariable B t) -
       algebraMap B (DividedPowerAlgebra B (T →₀ B)) ((s j).sum fun t a => a * f t)
-  have hdp : DividedPowers.IsDPMorphism (setIndexedDividedPowerPolynomialDividedPowers B T) δ' α :=
+  have hdp : DividedPowers.IsDPMorphism (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B T) δ' α :=
     polynomialCoefficientChange_isDPMorphism (T := T) φ
-  have hRmem (j : Fin k) : R j ∈ dividedPowerPolynomialIdeal B.ideal T :=
+  have hRmem (j : Fin k) : R j ∈ Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal T :=
     dividedPowerPolynomial_relation_mem_ideal B T f (s j) ⟨_, hsI j⟩ rfl
   have hRI (j : Fin k) : α (R j) ∈ Ipoly' := hdp.ideal_comp (Ideal.mem_map_of_mem _ (hRmem j))
-  have hiI (t : T) : algebraMap B' P' (i t) ∈ Ipoly' := coefficient_mem_polynomialIdeal B' (hres t)
+  have hiI (t : T) : algebraMap B' P' (i t) ∈ Ipoly' := Stacks.DividedPowers.coefficient_mem_polynomialIdeal B' (hres t)
   have hAI (t : T) (_ : t ∈ S) : algebraMap B' P' (i t) * Q t ∈ Ipoly' :=
     Ipoly'.mul_mem_right _ (hiI t)
   have hCI (j : Fin k) (_ : j ∈ Finset.univ) : algebraMap B' P' (c j) * α (R j) ∈ Ipoly' :=
@@ -429,7 +430,7 @@ private lemma dpow_relation_mem_map_kernelPresentationIdeal
     rw [δ'.dpow_mul (hRI j), hdp.dpow_comp (n := m) _ (hRmem j)]
     exact Kext.mul_mem_left _ (Ideal.mem_map_of_mem α
       (dpow_relation_mem_kernelPresentationIdeal B T f hm (s j) ⟨_, hsI j⟩ rfl))
-  have hdecomp : r'.sum (fun t a => algebraMap B' P' a * dividedPowerPolynomialVariable B' t) -
+  have hdecomp : r'.sum (fun t a => algebraMap B' P' a * Stacks.DividedPowers.dividedPowerPolynomialVariable B' t) -
       algebraMap B' P' (r₀' : B') =
         ∑ t ∈ S, algebraMap B' P' (i t) * Q t + ∑ j, algebraMap B' P' (c j) * α (R j) := by
     have hRmap (j : Fin k) : α (R j) = ∑ t ∈ S, algebraMap B' P' (φ.toRingHom (s j t)) * Q t :=
@@ -491,3 +492,4 @@ public noncomputable def dividedPowerEnvelopeBaseChangeMap
   exact ((D.homEquiv D'.object a).symm ⟨p, hp⟩).val
 
 end Crystalline
+end Stacks

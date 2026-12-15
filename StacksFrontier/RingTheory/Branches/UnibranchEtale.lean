@@ -83,6 +83,7 @@ discrete-fibre criterion of Stacks 0GS5 forces it to vanish.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w x
 
 section DiscreteGenericFibres
@@ -220,8 +221,8 @@ end DiscreteGenericFibres
 
 section UnibranchEtale
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- Base change to the local normalization embeds the target in a normal local domain. -/
 private theorem isDomain_of_isGeometricallyUnibranch_of_normal_tensorProduct
@@ -391,3 +392,4 @@ theorem exists_etale_isLocalization_of_isGeometricallyUnibranch
   exact ⟨x', s', hfs ▸ s.property, by rwa [hfx, hfs]⟩
 
 end UnibranchEtale
+end Stacks

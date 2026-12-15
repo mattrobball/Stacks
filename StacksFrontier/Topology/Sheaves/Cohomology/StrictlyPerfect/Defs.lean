@@ -39,4 +39,4 @@ modules.
 
 @[expose] public section
 
-add_to_stacks 08C4 StrictlyPerfect.IsStrictlyPerfect
+add_to_stacks 08C4 Stacks.StrictlyPerfect.IsStrictlyPerfect

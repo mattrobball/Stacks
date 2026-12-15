@@ -25,11 +25,13 @@ chosen.
   image of every object satisfying `P` are equal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -101,3 +103,4 @@ theorem exists_natIso_of_isoOnResolutions
 end CategoryTheory
 
 end
+end Stacks

@@ -204,7 +204,7 @@ theorem isZero_homology_of_projectiveResolution {M : ModuleCat.{u} A} {d : ℕ}
     (K : ProjectiveResolution M) (hK : ∀ n, d < n → IsZero (K.complex.X n))
     (P : SimplicialProjectiveResolution M) {i : ℕ} (hi : 2 * d < i) : IsZero (homology P i) :=
   have hM : HasProjectiveDimensionLE M d :=
-    ((hasProjectiveDimensionLE_tfae_leftResolution M d).out 2 1).1
+    ((CategoryTheory.hasProjectiveDimensionLE_tfae_leftResolution M d).out 2 1).1
       (Exists.intro (leftResolutionOfProjectiveResolution K K.projective) hK)
   isZero_homology_of_hasProjectiveDimensionLE hM P hi
 

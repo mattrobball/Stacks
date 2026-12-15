@@ -48,9 +48,11 @@ spectrum.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **Stacks Project, Tag 09MY.** The standing data for glueing two rings along a common
 fraction field: a field `K` together with two subrings `A` and `B` of `K`, each of which has
@@ -220,3 +222,4 @@ public lemma SemilocalDVRGluingSituation.toGluingSituation_R (S : SemilocalDVRGl
     S.toGluingSituation.R = S.R := rfl
 
 end Ring
+end Stacks

@@ -33,6 +33,7 @@ The second half, that a field is flat over a subfield, is `Module.Flat.of_free`;
 half that needs the fraction field, because `A ⟶ K` is not a localisation.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
@@ -61,3 +62,4 @@ theorem Module.Flat.of_subalgebra_of_field {k : Type u} (K : Type u) [Field k] [
   Module.Flat.of_isDomain_of_field A K
 
 end
+end Stacks

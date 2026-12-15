@@ -76,11 +76,13 @@ an algebraic space (`AlgebraicGeometry.Stack.isAlgebraicSpace_isomSpace`,
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -98,8 +100,8 @@ theorem exists_affine_etale_isPullback_isProjectiveMorphism_pair (F G : CurveFam
     (s : (BigFppfOver.toScheme B integerBase hZ).obj F.base) :
     ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ F.base)
       (u : (BigFppfOver.toScheme B integerBase hZ).obj U),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
       (BigFppfOver.toScheme B integerBase hZ).map φ u = s ∧
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
@@ -115,7 +117,7 @@ theorem exists_affine_etale_isPullback_isProjectiveMorphism_pair (F G : CurveFam
     (fun b => by cases b <;> assumption) (fun b => by cases b <;> assumption)
   obtain ⟨g₁, hg₁⟩ := hg true
   obtain ⟨g₂, hg₂⟩ := hg false
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) := hU
   refine ⟨U, φ, u, hφ, hU, hu, ?_, ?_⟩
   · obtain ⟨Z', p', q', h1, h2⟩ :=
       exists_isPullback_isProjectiveMorphism_of_polarizedChart F hsq₁ L₁ hamp₁ g₁
@@ -143,11 +145,11 @@ theorem isQuasiCompact_isomFunctorProjection_of_isSmoothLocallyPolarized
     (halg : IsAlgebraicSpace B integerBase hZ
       (isomFunctor F G (G.toBase.hom ≫ yoneda.map (eqToHom hb))).toFunctor)
     (hF : F.IsSmoothLocallyPolarized) (hG : G.IsSmoothLocallyPolarized)
-    (haff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F.base))
-    (hnoeth : IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F.base))
+    (haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F.base))
+    (hnoeth : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F.base))
     (hproj : ∀ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ F.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
         IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q)) →
@@ -174,14 +176,14 @@ theorem isQuasiCompact_isomFunctorProjection_of_isSmoothLocallyPolarized
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun s => Set.range (toS.map (φ s)))
     hopen (fun s _ => Set.mem_iUnion.2 ⟨s, u s, hu s⟩)
   -- each chart is Noetherian
-  have hUn : ∀ s, IsNoetherian (toS.obj (U s)) := fun s => by
+  have hUn : ∀ s, AlgebraicGeometry.IsNoetherian (toS.obj (U s)) := fun s => by
     have := hU s
     have := hφ s
-    have : IsLocallyNoetherian (toS.obj (U s)) :=
-      LocallyOfFiniteType.isLocallyNoetherian (toS.map (φ s))
+    have : AlgebraicGeometry.IsLocallyNoetherian (toS.obj (U s)) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (toS.map (φ s))
     exact { }
   -- the base changes of `Isom` to the charts
-  let Fi : t → (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u := fun j => pullback f (yoneda.map (φ j))
+  let Fi : t → (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u := fun j => Limits.pullback f (yoneda.map (φ j))
   have hFi : ∀ j, IsAlgebraicSpace B integerBase hZ (Fi j) := fun j =>
     isAlgebraicSpace_pullback B integerBase hZ f (yoneda.map (φ j)) halg
       (isAlgebraicSpace_yoneda B integerBase hZ (U j)) hV
@@ -227,7 +229,7 @@ isomorphism space of an algebraic stack is one over `U`
 theorem isAlgebraicSpace_isomFunctor_of_isAlgebraicStack
     (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
     (hiso : ∀ (U : BigFppfOver B integerBase hZ) (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
-      Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
+      Nonempty (Arrow.mk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
             (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
           yoneda.map (eqToHom y₁.property.symm)) ≅
         Arrow.mk (CurveFamily.isomFunctorProjection
@@ -271,12 +273,12 @@ theorem
     (hsep : ∀ (U : BigFppfOver B integerBase hZ) (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
       letI : (curvesSmall B hZ).val.p.IsFibered :=
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)))
     (hiso : ∀ (U : BigFppfOver B integerBase hZ) (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
       letI : (curvesSmall B hZ).val.p.IsFibered :=
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
-      Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
+      Nonempty (Arrow.mk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
             (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
           yoneda.map (eqToHom y₁.property.symm)) ≅
         Arrow.mk (CurveFamily.isomFunctorProjection
@@ -287,8 +289,8 @@ theorem
     (hpol : ∀ X : CurveFamily B hZ, X.IsSmoothLocallyPolarized)
     (hproj : ∀ (F G : CurveFamily B hZ) (hb : G.base = F.base) (U : BigFppfOver B integerBase hZ)
       (φ : U ⟶ F.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
         IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q)) →
@@ -314,3 +316,4 @@ theorem
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,13 +56,15 @@ the identity
 * [Stacks Project, Tag 0ER1](https://stacks.math.columbia.edu/tag/0ER1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- For subfunctors `G` and `H` of `F`, the isomorphism between the inverse image of `H` in `G`
 and the inverse image of `G` in `H` which is the identity on underlying elements. -/
@@ -83,6 +85,7 @@ theorem preimageιIso_hom_comp_ι {C : Type*} [Category C]
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -90,7 +93,7 @@ attribute [local instance] pointTopology
 
 section Equiv
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The point set of the image of an integral closed subspace under an isomorphism is the image
@@ -124,10 +127,10 @@ subspace. -/
 theorem IntegralClosedSubspace.isClosedSubspace_image :
     IsClosedSubspace B S hS (V.subspace.image i) := by
   have : Mono i := mono_of_isClosedImmersion B S hS i hi
-  refine ⟨isAlgebraicSpace_of_iso B S hS (asIso (V.subspace.toImage i))
+  refine ⟨isAlgebraicSpace_of_iso B S hS (asIso ((CategoryTheory.Subfunctor.toImage V.subspace i)))
     V.isClosedSubspace.1, ?_⟩
-  have h : (V.subspace.image i).ι = inv (V.subspace.toImage i) ≫ V.subspace.ι ≫ i := by
-    rw [IsIso.eq_inv_comp, Subfunctor.toImage_ι]
+  have h : (V.subspace.image i).ι = inv ((CategoryTheory.Subfunctor.toImage V.subspace i)) ≫ V.subspace.ι ≫ i := by
+    rw [IsIso.eq_inv_comp, CategoryTheory.Subfunctor.toImage_ι]
   rw [h]
   exact isClosedImmersion_comp B S hS _ _ (isClosedImmersion_of_isIso B S hS _)
     (isClosedImmersion_comp B S hS _ _ V.isClosedSubspace.2 hi)
@@ -166,8 +169,8 @@ theorem IntegralClosedSubspace.exists_lift_image :
     hXdec hi V
   have h₂ : Set.range (pointsMap B S hS _ (V.subspace.image i).ι) =
       Set.range (pointsMap B S hS V.subspace.toFunctor (V.subspace.ι ≫ i)) := by
-    rw [← Subfunctor.toImage_ι, pointsMap_comp, Set.range_comp,
-      (bijective_pointsMap_of_isIso B S hS (V.subspace.toImage i)).2.range_eq, Set.image_univ]
+    rw [← CategoryTheory.Subfunctor.toImage_ι, pointsMap_comp, Set.range_comp,
+      (bijective_pointsMap_of_isIso B S hS ((CategoryTheory.Subfunctor.toImage V.subspace i))).2.range_eq, Set.image_univ]
   exact (exists_lift_closedSubspace_iff_pointsMap_range_subset B S hS hX
     (IntegralClosedSubspace.pushforward B S hS hX hY hXdec hi V).isClosedSubspace.1 _
     (IntegralClosedSubspace.isClosedSubspace_image hi V)
@@ -186,13 +189,13 @@ noncomputable def IntegralClosedSubspace.isoPushforward :
   have : Mono (IntegralClosedSubspace.pushforward B S hS hX hY hXdec hi V).subspace.ι :=
     mono_of_isClosedImmersion B S hS _
       (IntegralClosedSubspace.pushforward B S hS hX hY hXdec hi V).isClosedSubspace.2
-  have h₁ : inv (V.subspace.toImage i) ≫ V.subspace.ι ≫ i = (V.subspace.image i).ι := by
-    rw [IsIso.inv_comp_eq, Subfunctor.toImage_ι]
+  have h₁ : inv ((CategoryTheory.Subfunctor.toImage V.subspace i)) ≫ V.subspace.ι ≫ i = (V.subspace.image i).ι := by
+    rw [IsIso.inv_comp_eq, CategoryTheory.Subfunctor.toImage_ι]
   have hg := (IntegralClosedSubspace.exists_lift_pushforward hX hY hXdec hi V).choose_spec
   have hg' := (IntegralClosedSubspace.exists_lift_image hX hY hXdec hi V).choose_spec
   { hom := (IntegralClosedSubspace.exists_lift_pushforward hX hY hXdec hi V).choose
     inv := (IntegralClosedSubspace.exists_lift_image hX hY hXdec hi V).choose ≫
-      inv (V.subspace.toImage i)
+      inv ((CategoryTheory.Subfunctor.toImage V.subspace i))
     hom_inv_id := by
       rw [← cancel_mono (V.subspace.ι ≫ i), Category.assoc, Category.assoc, h₁, hg', hg,
         Category.id_comp]
@@ -482,8 +485,8 @@ theorem integralClosedSubspacePushforward_closedSubspaceCycle_preimage_eq (k : �
           (isClosedSubspace_preimage D.site D.base D.base_mem E.val.ι W.subspace hp.1 hE.1
             W.isClosedSubspace) k hd') :=
   cycleGroupClosedPushforward_closedSubspaceCycle_eq_of_iso D p hp W.isClosedSubspace.2 E.property.2
-    _ hW _ hE rfl rfl _ _ _ _ (Subfunctor.preimageιIso W.subspace E.val)
-    (Subfunctor.preimageιIso_hom_comp_ι W.subspace E.val) k hd hd'
+    _ hW _ hE rfl rfl _ _ _ _ (CategoryTheory.Subfunctor.preimageιIso W.subspace E.val)
+    (CategoryTheory.Subfunctor.preimageιIso_hom_comp_ι W.subspace E.val) k hd hd'
 
 include hp in
 /-- If an integral closed subspace `W ⊆ X` of δ-dimension `k + 1` is not contained in the closed
@@ -527,3 +530,4 @@ end FibreProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

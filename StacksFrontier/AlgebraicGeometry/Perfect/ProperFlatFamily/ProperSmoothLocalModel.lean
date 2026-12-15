@@ -96,7 +96,7 @@ theorem exists_nhds_globalFunctions_finiteEtale_and_split {X S : Scheme.{u}} (f 
     have hx : Spec.map (CommRingCat.ofHom φ) x ∈ PrimeSpectrum.basicOpen a := by
       rwa [hφ]
     exact hx (hle (Ideal.subset_span rfl))
-  let X' := pullback h (Spec.map (CommRingCat.ofHom φ))
+  let X' := Limits.pullback h (Spec.map (CommRingCat.ofHom φ))
   let f' : X' ⟶ Spec (.of Γ(S, V)) := pullback.snd _ _
   let g' : X' ⟶ Y := pullback.fst _ _
   have hsq0 : IsPullback g' f' h (Spec.map (CommRingCat.ofHom φ)) := IsPullback.of_hasPullback _ _

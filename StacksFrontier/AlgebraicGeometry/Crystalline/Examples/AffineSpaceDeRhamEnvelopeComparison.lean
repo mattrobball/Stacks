@@ -31,6 +31,7 @@ two complexes, through
 * [Stacks Project, Section 60.17, Tag 07J7](https://stacks.math.columbia.edu/tag/07J7)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,7 +41,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory DividedPowers
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.DividedPowers
 
 namespace Crystalline
 
@@ -115,14 +116,14 @@ def deRhamComplexNatIsoFormsComplex :
 /-! ### The envelope of the presentation -/
 
 /-- A divided power structure transported along an equality of ideals, as a source. -/
-theorem _root_.Crystalline.isDPMorphism_cast_left {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.Crystalline.isDPMorphism_cast_left {R S : Type*} [CommRing R] [CommRing S]
     {J J' : Ideal R} (h : J = J') (δ : DividedPowers J) {K : Ideal S} {ε : DividedPowers K}
     {f : R →+* S} (hf : IsDPMorphism (h ▸ δ) ε f) : IsDPMorphism δ ε f := by
   subst h
   exact hf
 
 /-- A divided power structure transported along an equality of ideals, as a target. -/
-theorem _root_.Crystalline.isDPMorphism_cast_right {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.Crystalline.isDPMorphism_cast_right {R S : Type*} [CommRing R] [CommRing S]
     {I : Ideal R} {ε : DividedPowers I} {J J' : Ideal S} (h : J = J') (δ : DividedPowers J)
     {f : R →+* S} (hf : IsDPMorphism ε (h ▸ δ) f) : IsDPMorphism ε δ f := by
   subst h
@@ -173,3 +174,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

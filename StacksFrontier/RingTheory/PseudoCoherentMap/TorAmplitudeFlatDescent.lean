@@ -45,16 +45,18 @@ this is the public one.
 * [The Stacks Project, Lemma 37.61.11 (069C)](https://stacks.math.columbia.edu/tag/069C)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory StacksDraft.TorAmplitude
+open _root_.CategoryTheory StacksDraft.TorAmplitude
 open AlgebraicGeometry.AffineRelativeTorAmplitude AlgebraicGeometry.BaseChangeTorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A Tor-amplitude bound for a module over a flat algebra descends to the base ring: if `S` is
 flat over `R` and the `S`-module `N`, placed in degree zero, has Tor amplitude in `[a, b]` over
@@ -107,3 +109,4 @@ public theorem isPerfect_of_isZero {R : Type u} [Ring R]
 end RingHom
 
 end
+end Stacks

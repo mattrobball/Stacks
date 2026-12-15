@@ -47,20 +47,22 @@ source is exactly the class of flat local complete intersection morphisms. Its n
 * [Stacks Project, Tag 069K](https://stacks.math.columbia.edu/tag/069K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0C15.** A syntomic morphism of schemes is a Gorenstein morphism: the syntomic
 morphisms are contained in the morphism property of having locally Noetherian fibres and being
 Gorenstein. -/
 @[stacks 0C15 "a syntomic morphism is Gorenstein, as an inclusion of morphism properties"]
 public theorem syntomic_le_gorensteinWithLocallyNoetherianFibers :
-    (@Syntomic : MorphismProperty Scheme.{u}) ≤ gorensteinWithLocallyNoetherianFibers :=
+    (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ gorensteinWithLocallyNoetherianFibers :=
   fun _ _ f hf => ⟨isLocallyNoetherian_fiber_of_syntomic hf, isGorenstein_of_syntomic f hf⟩
 
 /-- **Stacks 0C15.** A flat local complete intersection morphism of schemes is a Gorenstein
@@ -69,7 +71,7 @@ the morphism property of having locally Noetherian fibres and being Gorenstein. 
 formulation of the lemma, equivalent to the first by Stacks 069K. -/
 @[stacks 0C15 "a flat lci morphism is Gorenstein, as an inclusion of morphism properties"]
 public theorem flat_inf_lci_le_gorensteinWithLocallyNoetherianFibers :
-    (@Flat ⊓ @IsLocalCompleteIntersectionMorphism : MorphismProperty Scheme.{u}) ≤
+    (@AlgebraicGeometry.Flat ⊓ @IsLocalCompleteIntersectionMorphism : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
       gorensteinWithLocallyNoetherianFibers :=
   fun _ _ f hf =>
     syntomic_le_gorensteinWithLocallyNoetherianFibers _ _ f
@@ -78,3 +80,4 @@ public theorem flat_inf_lci_le_gorensteinWithLocallyNoetherianFibers :
 end AlgebraicGeometry
 
 end
+end Stacks

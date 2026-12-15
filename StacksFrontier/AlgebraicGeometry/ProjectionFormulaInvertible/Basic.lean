@@ -62,7 +62,7 @@ morphism of ringed spaces.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open scoped CategoryTheory.Prod
 
 universe u
@@ -81,7 +81,7 @@ private theorem isEquivalence_tensorRightOf_uncurry {Z : RingedSpace.{u, u}}
     (tensorRightOf (Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Z.IsSheaf⟩)) H).IsEquivalence :=
   @Functor.isEquivalence_of_iso _ _ _ _ _ _
-    (Functor.tensorRightOfUncurryIso
+    (CategoryTheory.Functor.tensorRightOfUncurryIso
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Z.IsSheaf⟩) H).symm
     (Stacks.SheafOfModules.TensorPower.isEquivalence_tensorRightFunctor Z.sheaf.obj
       (structureRingSheaf Z).property H)

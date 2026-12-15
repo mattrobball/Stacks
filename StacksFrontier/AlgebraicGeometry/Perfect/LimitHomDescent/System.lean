@@ -41,7 +41,7 @@ unchanged by composing the structure morphisms with a morphism of bases.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback (schemeFactorIso schemeFactorHom)
 

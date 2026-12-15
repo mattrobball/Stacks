@@ -42,15 +42,17 @@ empty), and restriction to the summands is bijective on morphisms
 * [Stacks Project, Tag 023E](https://stacks.math.columbia.edu/tag/023E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} (Z : I → Scheme.{u})
+variable {I : Type u} (Z : I → AlgebraicGeometry.Scheme.{u})
 
 /-- The unique linear equivalence between two trivial modules. -/
 def subsingletonLinearEquiv {R : Type*} [Ring R] {A B : Type*} [AddCommGroup A]
@@ -64,24 +66,24 @@ def subsingletonLinearEquiv {R : Type*} [Ring R] {A B : Type*} [AddCommGroup A]
   right_inv _ := Subsingleton.elim _ _
 
 /-- An open of `∐ Z` contained in the ranges of two distinct summands is empty. -/
-theorem eq_bot_of_le_opensRange_sigmaι {i j : I} (hij : i ≠ j) {V : (∐ Z : Scheme.{u}).Opens}
+theorem eq_bot_of_le_opensRange_sigmaι {i j : I} (hij : i ≠ j) {V : (∐ Z : AlgebraicGeometry.Scheme.{u}).Opens}
     (hi : V ≤ (Sigma.ι Z i).opensRange) (hj : V ≤ (Sigma.ι Z j).opensRange) : V = ⊥ :=
-  le_bot_iff.mp ((disjoint_opensRange_sigmaι Z i j hij).le_bot.trans' (le_inf hi hj))
+  le_bot_iff.mp ((AlgebraicGeometry.disjoint_opensRange_sigmaι Z i j hij).le_bot.trans' (le_inf hi hj))
 
 /-- The sections over an empty open of the pushforward of a sheaf of modules on a summand are
 trivial. -/
 theorem subsingleton_openSections_of_eq_bot (M : ∀ i, (Z i).Modules) (i : I)
-    {V : (∐ Z : Scheme.{u}).Opens} (hV : V = ⊥) :
+    {V : (∐ Z : AlgebraicGeometry.Scheme.{u}).Opens} (hV : V = ⊥) :
     Subsingleton (Stacks.SheafOfModules.openSections (Sigma.ι Z i) (M i) V) :=
   RingedSpace.subsingleton_sections_of_eq_bot
-    ((Scheme.Modules.pushforward (Sigma.ι Z i)).obj (M i)) hV
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (Sigma.ι Z i)).obj (M i)) hV
 
 /-- The transition of `AlgebraicGeometry.sigmaModulesGlueData` on the diagonal: the identity,
 transported along `i = j`. -/
 def sigmaModulesTransDiag (M : ∀ i, (Z i).Modules) {i j : I} (h : i = j)
-    (V : (∐ Z : Scheme.{u}).Opens) :
+    (V : (∐ Z : AlgebraicGeometry.Scheme.{u}).Opens) :
     Stacks.SheafOfModules.openSections (Sigma.ι Z i) (M i) V ≃ₗ[ToType
-        ((∐ Z : Scheme.{u}).ringCatSheaf.obj.obj (op V))]
+        ((∐ Z : AlgebraicGeometry.Scheme.{u}).ringCatSheaf.obj.obj (op V))]
       Stacks.SheafOfModules.openSections (Sigma.ι Z j) (M j) V := by
   subst h
   exact LinearEquiv.refl _ _
@@ -90,10 +92,10 @@ def sigmaModulesTransDiag (M : ∀ i, (Z i).Modules) {i j : I} (h : i = j)
 and off it the unique linear equivalence between the trivial modules of sections over an open
 contained in the ranges of two distinct summands, which is empty. -/
 def sigmaModulesTrans (M : ∀ i, (Z i).Modules) (i j : I)
-    {V : (∐ Z : Scheme.{u}).Opens} (hi : V ≤ (Sigma.ι Z i).opensRange)
+    {V : (∐ Z : AlgebraicGeometry.Scheme.{u}).Opens} (hi : V ≤ (Sigma.ι Z i).opensRange)
     (hj : V ≤ (Sigma.ι Z j).opensRange) :
     Stacks.SheafOfModules.openSections (Sigma.ι Z i) (M i) V ≃ₗ[ToType
-        ((∐ Z : Scheme.{u}).ringCatSheaf.obj.obj (op V))]
+        ((∐ Z : AlgebraicGeometry.Scheme.{u}).ringCatSheaf.obj.obj (op V))]
       Stacks.SheafOfModules.openSections (Sigma.ι Z j) (M j) V :=
   letI := Classical.decEq I
   if h : i = j then sigmaModulesTransDiag Z M h V
@@ -106,7 +108,7 @@ def sigmaModulesTrans (M : ∀ i, (Z i).Modules) (i j : I)
 
 /-- On the diagonal, `AlgebraicGeometry.sigmaModulesTrans` is the identity. -/
 theorem sigmaModulesTrans_self (M : ∀ i, (Z i).Modules) (i : I)
-    {V : (∐ Z : Scheme.{u}).Opens} (hi hj : V ≤ (Sigma.ι Z i).opensRange) :
+    {V : (∐ Z : AlgebraicGeometry.Scheme.{u}).Opens} (hi hj : V ≤ (Sigma.ι Z i).opensRange) :
     sigmaModulesTrans Z M i i hi hj = LinearEquiv.refl _ _ := by
   rw [sigmaModulesTrans, dite_eq_left rfl]
   rfl
@@ -141,28 +143,28 @@ def sigmaModulesGlueData (M : ∀ i, (Z i).Modules) :
 /-- Every family of sheaves of modules on the summands of `∐ Z` is the restriction of a sheaf
 of modules on `∐ Z`. -/
 theorem exists_restrict_iso_of_summandModules (M : ∀ i, (Z i).Modules) :
-    ∃ N : (∐ Z : Scheme.{u}).Modules,
-      ∀ i, Nonempty ((Scheme.Modules.pullback (Sigma.ι Z i)).obj N ≅ M i) :=
+    ∃ N : (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules,
+      ∀ i, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).obj N ≅ M i) :=
   ⟨(sigmaModulesGlueData Z M).glued, fun i =>
-    ⟨(Scheme.Modules.restrictFunctorIsoPullback (Sigma.ι Z i)).symm.app _ ≪≫
+    ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (Sigma.ι Z i)).symm.app _ ≪≫
       (sigmaModulesGlueData Z M).chartIso i⟩⟩
 
 /-- **Restriction to the summands**, as one functor to the product of the categories of sheaves
 of modules on the summands. -/
-def sigmaModulesFunctor : (∐ Z : Scheme.{u}).Modules ⥤ ∀ i, (Z i).Modules :=
-  Functor.pi' fun i => Scheme.Modules.pullback (Sigma.ι Z i)
+def sigmaModulesFunctor : (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ⥤ ∀ i, (Z i).Modules :=
+  Functor.pi' fun i => AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)
 
 /-- The component of `AlgebraicGeometry.sigmaModulesFunctor` at a summand `Z i` sends a sheaf of
 modules to its pullback along `Sigma.ι Z i`. -/
 @[simp]
-theorem sigmaModulesFunctor_obj (N : (∐ Z : Scheme.{u}).Modules) (i : I) :
-    (sigmaModulesFunctor Z).obj N i = (Scheme.Modules.pullback (Sigma.ι Z i)).obj N := rfl
+theorem sigmaModulesFunctor_obj (N : (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules) (i : I) :
+    (sigmaModulesFunctor Z).obj N i = (AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).obj N := rfl
 
 /-- The component of `AlgebraicGeometry.sigmaModulesFunctor` at a summand `Z i` sends a morphism to
 its pullback along `Sigma.ι Z i`. -/
 @[simp]
-theorem sigmaModulesFunctor_map {N N' : (∐ Z : Scheme.{u}).Modules} (φ : N ⟶ N') (i : I) :
-    (sigmaModulesFunctor Z).map φ i = (Scheme.Modules.pullback (Sigma.ι Z i)).map φ := rfl
+theorem sigmaModulesFunctor_map {N N' : (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules} (φ : N ⟶ N') (i : I) :
+    (sigmaModulesFunctor Z).map φ i = (AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).map φ := rfl
 
 /-- Restriction to the summands is faithful. -/
 instance sigmaModulesFunctor_faithful : (sigmaModulesFunctor Z).Faithful where
@@ -187,16 +189,17 @@ Restriction to the summands is an equivalence of categories
   `(∐ Z).Modules ≌ ∀ i, (Z i).Modules`,
 
 for an arbitrary family of schemes and with no hypothesis on it. -/
-def sigmaModulesEquivalence : (∐ Z : Scheme.{u}).Modules ≌ ∀ i, (Z i).Modules :=
+def sigmaModulesEquivalence : (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ≌ ∀ i, (Z i).Modules :=
   (sigmaModulesFunctor Z).asEquivalence
 
 /-- **Invertibility of a morphism of sheaves of modules on a coproduct of schemes is detected on
 the summands.** -/
-theorem isIso_of_isIso_pullback_sigmaι {N N' : (∐ Z : Scheme.{u}).Modules} (φ : N ⟶ N')
-    (h : ∀ i, IsIso ((Scheme.Modules.pullback (Sigma.ι Z i)).map φ)) : IsIso φ := by
+theorem isIso_of_isIso_pullback_sigmaι {N N' : (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules} (φ : N ⟶ N')
+    (h : ∀ i, IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).map φ)) : IsIso φ := by
   have : IsIso ((sigmaModulesFunctor Z).map φ) := by rwa [isIso_pi_iff]
   exact isIso_of_reflects_iso φ (sigmaModulesFunctor Z)
 
 end AlgebraicGeometry
 
 end
+end Stacks

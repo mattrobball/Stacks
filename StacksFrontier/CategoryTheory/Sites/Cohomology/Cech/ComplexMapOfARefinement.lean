@@ -41,7 +41,7 @@ universe w w' v v' u u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local implicit_reducible] cechFormalCoproduct cechFormalCoproductMap
 
@@ -50,7 +50,7 @@ iterated fibre product in the refined family. -/
 noncomputable def cechProductMap
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f) (n : ℕ) (i : Fin (n + 1) → E.I₀)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ) (i : Fin (n + 1) → E.I₀)
     [∀ i : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [∀ i : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (i a)))] :
     (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left ⟶
@@ -69,7 +69,7 @@ universe t
 private noncomputable def cechProductMapOver
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f) (n : ℕ) (i : Fin (n + 1) → E.I₀)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ) (i : Fin (n + 1) → E.I₀)
     [hE : ∀ i : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [hG : ∀ i : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (i a)))] :
     (Over.map f).obj (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))) ⟶
@@ -102,7 +102,7 @@ theorem cechFormalCoproductMap_φ_comp_π
 private theorem cechProductMapOver_comp_π
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f) (n : ℕ) (i : Fin (n + 1) → E.I₀)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ) (i : Fin (n + 1) → E.I₀)
     [hE : ∀ i : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [hG : ∀ i : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (i a)))]
     (b : Fin (n + 1)) :
@@ -121,7 +121,7 @@ private theorem cechProductMapOver_comp_π
 private theorem cechProductMapOver_comp_π_left
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f) (n : ℕ) (i : Fin (n + 1) → E.I₀)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ) (i : Fin (n + 1) → E.I₀)
     [hE : ∀ i : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [hG : ∀ i : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (i a)))]
     (b : Fin (n + 1)) :
@@ -145,7 +145,7 @@ private theorem cechFormalCoproductMap_φ_comp_π_left
 private theorem cechProductMapOver_reindex
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f) (n : ℕ) (d : Fin (n + 1) → Fin (n + 2))
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ) (d : Fin (n + 1) → Fin (n + 2))
     (i : Fin (n + 2) → E.I₀)
     [hEFull : ∀ j : Fin (n + 2) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
     [hEFace : ∀ j : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
@@ -188,7 +188,7 @@ the reindexing map for the family `E` equals postcomposing with the reindexing m
 theorem cechProductMap_face_naturality
     {C : Type u} [Category.{v} C] {U V : C} {f : U ⟶ V}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V)
-    (φ : E.HomOver G f) (n : ℕ) (d : Fin (n + 1) → Fin (n + 2))
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ) (d : Fin (n + 1) → Fin (n + 2))
     (i : Fin (n + 2) → E.I₀)
     [hEFull : ∀ j : Fin (n + 2) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
     [hEFace : ∀ j : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
@@ -222,7 +222,7 @@ the projection to the tuple `φ.s₀ ∘ i` followed by `F` applied to `cechProd
 noncomputable def cechComplexMapDegree
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
     {A : Type u'} [Category.{v'} A] [Preadditive A]
     [HasProducts.{w} A] [HasProducts.{w'} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -245,7 +245,7 @@ noncomputable def cechComplexMapDegree
 theorem cechComplexMapDegree_comp_π_formal
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
     {A : Type u'} [Category.{v'} A] [Preadditive A]
     [HasProducts.{w} A] [HasProducts.{w'} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -287,7 +287,7 @@ cosimplicial objects whose alternating-coface complexes are the two Čech comple
 theorem cechComplexMapDegree_zsmul_δ_comm
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
     {A : Type u'} [Category.{v'} A] [Preadditive A]
     [HasProducts.{w} A] [HasProducts.{w'} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -350,7 +350,7 @@ theorem cechComplexMapDegree_zsmul_δ_comm
 theorem cechComplexMapDegree_comm
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
     {A : Type u'} [Category.{v'} A] [Preadditive A]
     [HasProducts.{w} A] [HasProducts.{w'} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -380,7 +380,7 @@ from the Čech complex of the refined family `G` to that of the refining family 
 noncomputable def cechComplexMap
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
     {A : Type u'} [Category.{v'} A] [Preadditive A]
     [HasProducts.{w} A] [HasProducts.{w'} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -395,7 +395,7 @@ the map of iterated fibre products induced by `φ`. -/
 theorem cechComplexMap_f_Pi_π
     {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V) {f : U ⟶ V}
-    (φ : E.HomOver G f)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
     {A : Type u'} [Category.{v'} A] [Preadditive A]
     [HasProducts.{w} A] [HasProducts.{w'} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]

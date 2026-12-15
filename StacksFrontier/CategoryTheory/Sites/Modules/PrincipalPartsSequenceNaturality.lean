@@ -104,9 +104,10 @@ site is not assumed small.
   sheaves of modules is a sheaf.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w m t
 
@@ -712,3 +713,4 @@ end Inclusion
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

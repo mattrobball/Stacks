@@ -60,11 +60,13 @@ ring homomorphisms between carriers in one fixed universe.
 * [Stacks Project, Tag 096I](https://stacks.math.columbia.edu/tag/096I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Algebra.IdentifiesLocalRings
+open scoped _root_.Algebra
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
@@ -172,3 +174,4 @@ public theorem Algebra.identifiesLocalRings_iff_stalkwise {R S : Type u} [CommRi
   exact ⟨fun H q hq ↦ @H q hq, fun H q hq ↦ H q hq⟩
 
 end
+end Stacks

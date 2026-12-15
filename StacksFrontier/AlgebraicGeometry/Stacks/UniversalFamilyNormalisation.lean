@@ -86,45 +86,47 @@ categories.
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₂ u₂ a₁ b₁
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒯 : BasedCategory.{v₂, u₂} (BigFppfOver B S hS)}
 
 /-- The scheme-valued point of `𝒯` over the base of an object `X` of `𝒯` which the 2-Yoneda
 lemma attaches to `X`, assembled from chosen strongly cartesian lifts of the structure morphisms
 of the slice. -/
-noncomputable def objUniversalFamily (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj) :
+noncomputable def objUniversalFamily (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj) :
     Over (𝒯.p.obj X).left ⥤ 𝒯.obj :=
   Over.iteratedSliceBackward (𝒯.p.obj X) ⋙
-    Functor.TwoYoneda.liftFunctor 𝒯.p h𝒯 (𝒯.p.obj X) (Functor.Fiber.mk rfl)
+    CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒯.p h𝒯 (𝒯.p.obj X) (Functor.Fiber.mk rfl)
 
 /-- The 2-Yoneda point of an object is a 1-morphism over the big fppf site. -/
-theorem objUniversalFamily_comp (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj) :
+theorem objUniversalFamily_comp (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj) :
     objUniversalFamily h𝒯 X ⋙ 𝒯.p = Over.map (𝒯.p.obj X).hom := by
   dsimp only [objUniversalFamily]
-  rw [Functor.assoc, Functor.TwoYoneda.liftFunctor_w]
+  rw [Functor.assoc, CategoryTheory.Functor.TwoYoneda.liftFunctor_w]
   rfl
 
 attribute [local implicit_reducible] objUniversalFamily
 
 /-- **The value of the 2-Yoneda point of an object at the tautological object is that object.**
 This is `CategoryTheory.Functor.TwoYoneda.liftFunctorTautIso` for the projection of `𝒯`. -/
-noncomputable def objUniversalFamilyTautIso (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj) :
+noncomputable def objUniversalFamilyTautIso (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj) :
     (objUniversalFamily h𝒯 X).obj (Over.mk (𝟙 (𝒯.p.obj X).left)) ≅ X :=
-  Functor.TwoYoneda.liftFunctorTautIso 𝒯.p h𝒯 (𝒯.p.obj X) (Functor.Fiber.mk rfl)
+  CategoryTheory.Functor.TwoYoneda.liftFunctorTautIso 𝒯.p h𝒯 (𝒯.p.obj X) (Functor.Fiber.mk rfl)
 
 /-- `AlgebraicGeometry.Stack.objUniversalFamilyTautIso` is vertical. -/
-theorem isHomLift_objUniversalFamilyTautIso (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj) :
+theorem isHomLift_objUniversalFamilyTautIso (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj) :
     𝒯.p.IsHomLift (𝟙 ((Over.map (𝒯.p.obj X).hom).obj (Over.mk (𝟙 (𝒯.p.obj X).left))))
       (objUniversalFamilyTautIso h𝒯 X).hom :=
-  Functor.TwoYoneda.isHomLift_liftFunctorTautIso_hom _ _ _ _
+  CategoryTheory.Functor.TwoYoneda.isHomLift_liftFunctorTautIso_hom _ _ _ _
 
 /-- The assertion that the 2-fibre product of a 1-morphism `f` into `𝒯` with the 2-Yoneda point
 of an object `X` of `𝒯` is representable by an algebraic space over the base of `X`, for every
@@ -133,14 +135,14 @@ object `X`.
 This is the condition of Stacks 02ZW restricted to those scheme-valued points of `𝒯` which the
 2-Yoneda lemma attaches to an object. -/
 abbrev FibresOverObjUniversalFamiliesAlgebraic {𝒵 : BasedCategory.{a₁, b₁} (BigFppfOver B S hS)}
-    (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (f : 𝒵 ⥤ᵇ 𝒯) : Prop :=
+    (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (f : 𝒵 ⥤ᵇ 𝒯) : Prop :=
   ∀ X : 𝒯.obj,
     ∃ A : (BigFppfOver B (𝒯.p.obj X).left.obj (𝒯.p.obj X).left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B (𝒯.p.obj X).left.obj (𝒯.p.obj X).left.property A ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map (𝒯.p.obj X).hom) 𝒵.p 𝒯.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map (𝒯.p.obj X).hom) 𝒵.p 𝒯.p
             (objUniversalFamily h𝒯 X) f.toFunctor)
-          (presheafOfCategories (A ⋙ typeToCat)).p)
+          (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
 
 /-- **A scheme-valued point whose value at the tautological object is a given object `X` has the
 same 2-fibre product as the 2-Yoneda point of `X`.** The two points agree, vertically, at the
@@ -150,7 +152,7 @@ Stacks 02Y4, and reindexing the 2-fibre product along that 2-isomorphism is an e
 the site of the base. -/
 theorem exists_isAlgebraicSpace_equivalenceOver_of_objTarget
     {𝒵 : BasedCategory.{a₁, b₁} (BigFppfOver B S hS)} (f : 𝒵 ⥤ᵇ 𝒯)
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids) (h𝒯 : 𝒯.p.IsFiberedInGroupoids)
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p))
     (hfam : FibresOverObjUniversalFamiliesAlgebraic h𝒯 f)
     (X : 𝒯.obj) (U : BigFppfOver B S hS) (hXU : 𝒯.p.obj X = U)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒯.obj) (hy : y ⋙ 𝒯.p = Over.map U.hom)
@@ -158,8 +160,8 @@ theorem exists_isAlgebraicSpace_equivalenceOver_of_objTarget
     ∃ A : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B U.left.obj U.left.property A ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒵.p 𝒯.p y f.toFunctor)
-          (presheafOfCategories (A ⋙ typeToCat)).p) := by
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒵.p 𝒯.p y f.toFunctor)
+          (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p) := by
   subst hXU
   obtain ⟨A, hA, ⟨e⟩⟩ := hfam X
   refine ⟨A, hA, ?_⟩
@@ -192,13 +194,13 @@ theorem exists_isAlgebraicSpace_equivalenceOver_of_objTarget
   -- the 2-fibre product over any point over the site is fibred in groupoids over the site
   have hfib : ∀ (z : BigFppfOver B (𝒯.p.obj X).left.obj (𝒯.p.obj X).left.property ⥤ 𝒯.obj)
       (hz : z ⋙ 𝒯.p = Over.map (𝒯.p.obj X).hom),
-      (TwoFibreProductOver.fst (Over.map (𝒯.p.obj X).hom) 𝒵.p 𝒯.p z
-        f.toFunctor).IsFiberedInGroupoids := fun z hz =>
-    (Functor.isFiberedInGroupoids_comp_overMap_iff (𝒯.p.obj X).hom _).1 (by
-      rw [TwoFibreProductOver.fst_comp_eq]
-      exact TwoFibreProductOver.isFiberedInGroupoids (Over.map (𝒯.p.obj X).hom) 𝒵.p 𝒯.p z
-        f.toFunctor (Functor.IsFiberedInGroupoids.over_map (𝒯.p.obj X).hom) h𝒵 h𝒯 hz f.w)
-  obtain ⟨k⟩ := TwoFibreProductOver.nonempty_equivalenceOver_reindex α hα (hfib y hy)
+      (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map (𝒯.p.obj X).hom) 𝒵.p 𝒯.p z
+        f.toFunctor)) := fun z hz =>
+    (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff (𝒯.p.obj X).hom _).1 (by
+      rw [CategoryTheory.TwoFibreProductOver.fst_comp_eq]
+      exact CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map (𝒯.p.obj X).hom) 𝒵.p 𝒯.p z
+        f.toFunctor (CategoryTheory.Functor.IsFiberedInGroupoids.over_map (𝒯.p.obj X).hom) h𝒵 h𝒯 hz f.w)
+  obtain ⟨k⟩ := CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_reindex α hα (hfib y hy)
     (hfib _ (objUniversalFamily_comp h𝒯 X))
   exact ⟨k.trans e⟩
 
@@ -212,16 +214,17 @@ Given a scheme-valued point `y` over `U`, the object `X = y(id_U)` has base `U`,
 the 2-fibre product over `y` with the one over the 2-Yoneda point of `X`. -/
 theorem isRepresentableByAlgebraicSpaces_of_objUniversalFamilies
     {𝒵 : BasedCategory.{a₁, b₁} (BigFppfOver B S hS)} (f : 𝒵 ⥤ᵇ 𝒯)
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids) (h𝒯 : 𝒯.p.IsFiberedInGroupoids)
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p))
     (hfam : FibresOverObjUniversalFamiliesAlgebraic h𝒯 f) :
     IsRepresentableByAlgebraicSpaces B S hS f := by
   intro U 𝒰 p𝒰 y hy
   have hXU : 𝒯.p.obj (y.obj (Over.mk (𝟙 U.left))) = U :=
     (congrArg (fun K => K.obj (Over.mk (𝟙 U.left))) hy).trans
-      (Over.iteratedSliceBackward_obj_mk_id_left U)
+      (CategoryTheory.Over.iteratedSliceBackward_obj_mk_id_left U)
   exact exists_isAlgebraicSpace_equivalenceOver_of_objTarget f h𝒵 h𝒯 hfam
     (y.obj (Over.mk (𝟙 U.left))) U hXU y hy rfl
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

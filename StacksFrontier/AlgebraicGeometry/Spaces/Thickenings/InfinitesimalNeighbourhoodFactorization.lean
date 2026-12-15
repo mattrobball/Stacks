@@ -55,34 +55,36 @@ sheaves commute with powers, `Stacks.IdealSheaf.comap_pow`.
 * [Stacks Project, Tag 0APQ](https://stacks.math.columbia.edu/tag/0APQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A proper sheaf of ideals on the spectrum of an Artinian local ring is nilpotent.** Its
 ideal of global sections lies in the maximal ideal, which is nilpotent. -/
-theorem Scheme.IdealSheafData.exists_pow_succ_eq_bot_of_isArtinianRing {T : Scheme.{u}}
-    {R : CommRingCat.{u}} [IsLocalRing R] [IsArtinianRing R] (e : T ≅ Spec R)
+theorem Scheme.IdealSheafData.exists_pow_succ_eq_bot_of_isArtinianRing {T : AlgebraicGeometry.Scheme.{u}}
+    {R : CommRingCat.{u}} [IsLocalRing R] [IsArtinianRing R] (e : T ≅ AlgebraicGeometry.Spec R)
     (I : T.IdealSheafData) (hI : I ≠ ⊤) : ∃ n : ℕ, I ^ (n + 1) = ⊥ := by
-  have : IsAffine T := IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.IsAffine.of_isIso e.hom
   let ρ : Γ(T, ⊤) ≃+* R :=
-    (Scheme.Γ.mapIso e.op).symm.commRingCatIsoToRingEquiv.trans
-      (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Γ.mapIso e.op).symm.commRingCatIsoToRingEquiv.trans
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv
   obtain ⟨N, hN⟩ := IsArtinianRing.isNilpotent_jacobson R
   rw [IsLocalRing.ringJacobson_eq_maximalIdeal] at hN
-  set I₀ := I.ideal ⟨⊤, isAffineOpen_top T⟩ with hI₀
+  set I₀ := I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩ with hI₀
   have hI₀top : I₀ ≠ ⊤ := fun h =>
-    hI (Scheme.IdealSheafData.ext_of_isAffine (by rw [← hI₀, h]; rfl))
+    hI (AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine (by rw [← hI₀, h]; rfl))
   have hmap : I₀.map ρ ≠ ⊤ := by
     intro h
     apply hI₀top
     have := congrArg (Ideal.comap ρ) h
     rwa [Ideal.comap_map_of_bijective ρ ρ.bijective, Ideal.comap_top] at this
-  refine ⟨N, Scheme.IdealSheafData.ext_of_isAffine ?_⟩
+  refine ⟨N, AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine ?_⟩
   change I₀ ^ (N + 1) = ⊥
   refine (Ideal.map_eq_bot_iff_of_injective ρ.injective).mp ?_
   rw [Ideal.map_pow, eq_bot_iff]
@@ -93,14 +95,14 @@ theorem Scheme.IdealSheafData.exists_pow_succ_eq_bot_of_isArtinianRing {T : Sche
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ X.obj}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
 
 /-- The subobject cut out by an ideal sheaf of a scheme of the site is an immersion. -/
 private theorem isImmersion_arrow_mk_subschemeι {U : BigFppfOver B S hS}
@@ -168,10 +170,10 @@ theorem mem_nthOrderInfinitesimalNeighbourhood_of_ker_pow_eq_bot
     rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map, hk, yonedaEquiv_naturality, yonedaEquiv_comp,
       yonedaEquiv_yoneda_map]
   rw [mem_subschemePoints_iff, Scheme.IdealSheafData.factors_mk_subschemeι_iff,
-    ← Scheme.IdealSheafData.map_bot, Scheme.IdealSheafData.le_map_iff_comap_le,
+    ← AlgebraicGeometry.Scheme.IdealSheafData.map_bot, AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le,
     Stacks.IdealSheaf.comap_pow, ← hJker, ← schemeKer_snd_comp B S hS Z φ k, hw,
     schemeKer_snd_comp B S hS Z β g, ← Stacks.IdealSheaf.comap_pow, hker,
-    Scheme.IdealSheafData.comap_bot]
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 include hs in
 /-- **A morphism from the spectrum of an Artinian local ring centred in a closed subspace lands
@@ -188,7 +190,7 @@ theorem exists_mem_nthOrderInfinitesimalNeighbourhood_of_isArtinianRing
     (hJ : IsInvariantIdealSheaf B S hS hs J)
     (hZJ : invariantSubspace B S hS φ (Subobject.mk J.subschemeι) = Z.val)
     {R : CommRingCat.{u}} [IsLocalRing R] [IsArtinianRing R] {T : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R) (β : yoneda.obj T ⟶ X.obj)
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R) (β : yoneda.obj T ⟶ X.obj)
     (w : points B S hS (yoneda.obj T))
     (hw : pointsMap B S hS (yoneda.obj T) β w ∈
       Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι)) :
@@ -197,7 +199,7 @@ theorem exists_mem_nthOrderInfinitesimalNeighbourhood_of_isArtinianRing
   obtain ⟨w', -, -⟩ := exists_points_of_isPullback B S hS (Z.property.2.rep.isPullback β) z w hz
   obtain ⟨p, -⟩ := Quot.exists_rep w'
   have hne : ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd β)).ker ≠ ⊤ := fun h =>
-    ((Scheme.Hom.ker_eq_top_iff_isEmpty _).mp h).false (schemePoint B S hS _ p)
+    ((AlgebraicGeometry.Scheme.Hom.ker_eq_top_iff_isEmpty _).mp h).false (schemePoint B S hS _ p)
   obtain ⟨n, hn⟩ := Scheme.IdealSheafData.exists_pow_succ_eq_bot_of_isArtinianRing e _ hne
   exact ⟨n, mem_nthOrderInfinitesimalNeighbourhood_of_ker_pow_eq_bot B S hS hs Z hJ hZJ β hn⟩
 
@@ -206,3 +208,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,6 +44,7 @@ All of (4) and (5) come from the adjunction `hj.functor ⊣ Opens.map j` of pose
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopCat
 
 universe w v u
@@ -225,3 +226,4 @@ noncomputable def sheafPullbackStalkIso (G : X.Sheaf A) (u : U) :
 end Mathlib
 
 end OpenImmersionSheaves
+end Stacks

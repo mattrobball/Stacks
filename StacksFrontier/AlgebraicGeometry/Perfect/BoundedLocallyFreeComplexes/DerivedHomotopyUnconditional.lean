@@ -95,16 +95,16 @@ attribute [local instance 10000] HasDerivedCategory.standard
 the resolution property**, namely over itself.  This is the hypothesis `hmodel` of the
 formalized form of [Stacks, Tag 0F8H] and of [Stacks, Tag 0F8C]; the point of stating it is that it
 makes that hypothesis satisfiable, so the tagged statement can be instantiated. -/
-theorem exists_affineNoetherianModel_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X]
-    [HasResolutionProperty X] :
+theorem exists_affineNoetherianModel_of_isNoetherian (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.HasResolutionProperty X] :
     ∃ (Y : Scheme.{u}) (f : X ⟶ Y),
-      IsAffineHom f ∧ IsNoetherian Y ∧ HasResolutionProperty Y :=
+      IsAffineHom f ∧ AlgebraicGeometry.IsNoetherian Y ∧ AlgebraicGeometry.HasResolutionProperty Y :=
   ⟨X, 𝟙 X, inferInstance, inferInstance, inferInstance⟩
 
 /-- **[Stacks, Tag 0F8H] on a quasi-compact separated scheme with the resolution property.**  A
 separated scheme has affine diagonal, so no form of [Stacks, Tag 0F8C] is needed. -/
 theorem exists_boundedFiniteLocallyFree_homotopy_of_isSeparated (X : Scheme.{u})
-    [CompactSpace X] [X.IsSeparated] [HasResolutionProperty X]
+    [CompactSpace X] [X.IsSeparated] [AlgebraicGeometry.HasResolutionProperty X]
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
     (α β : E ⟶ F) (h : DerivedCategory.Q.map α = DerivedCategory.Q.map β) :
@@ -116,7 +116,7 @@ theorem exists_boundedFiniteLocallyFree_homotopy_of_isSeparated (X : Scheme.{u})
 hypothesis `hmodel` is satisfied by the identity of `X`, so nothing is assumed beyond the scheme
 being Noetherian with the resolution property. -/
 theorem exists_boundedFiniteLocallyFree_homotopy_of_isNoetherian (X : Scheme.{u})
-    [IsNoetherian X] [HasResolutionProperty X]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.HasResolutionProperty X]
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
     (α β : E ⟶ F) (h : DerivedCategory.Q.map α = DerivedCategory.Q.map β) :
@@ -137,7 +137,7 @@ theorem exists_boundedFiniteLocallyFree_homotopy_of_isAmple (X : Scheme.{u}) (L 
     ∃ (G : CochainComplex X.Modules ℤ) (γ : G ⟶ E) (_ : QuasiIso γ),
       boundedFiniteLocallyFreeComplex X G ∧ Nonempty (Homotopy (γ ≫ α) (γ ≫ β)) :=
   have _ : CompactSpace X := hL.1
-  have _ : HasResolutionProperty X := hasResolutionProperty_of_isAmple L hL
+  have _ : AlgebraicGeometry.HasResolutionProperty X := AlgebraicGeometry.hasResolutionProperty_of_isAmple L hL
   have _ : X.IsSeparated :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple X L hL).isSeparated
   exists_boundedFiniteLocallyFree_homotopy_of_isSeparated X E F hE hF α β h
@@ -162,7 +162,7 @@ theorem exists_boundedFiniteLocallyFree_homotopy_unit_spec (R : CommRingCat.{u})
         (SheafOfModules.unit (Spec R).ringCatSheaf)) (_ : QuasiIso γ),
       boundedFiniteLocallyFreeComplex (Spec R) G ∧
         Nonempty (Homotopy (γ ≫ 𝟙 _) (γ ≫ 𝟙 _)) :=
-  have hE := boundedFiniteLocallyFreeComplex_single (Spec R) _ (isFiniteLocallyFree_unit (Spec R))
+  have hE := boundedFiniteLocallyFreeComplex_single (Spec R) _ (AlgebraicGeometry.isFiniteLocallyFree_unit (Spec R))
   exists_boundedFiniteLocallyFree_homotopy_of_isAffine (Spec R) _ _ hE hE (𝟙 _) (𝟙 _) rfl
 
 /-- Finite local freeness of the hyperplane sheaf of `ℙⁿ_S`, in the spelling
@@ -170,12 +170,12 @@ theorem exists_boundedFiniteLocallyFree_homotopy_unit_spec (R : CommRingCat.{u})
 one. -/
 private theorem isFiniteLocallyFree_projectiveSpaceTwistingSheaf (n : ℕ) (S : Scheme.{u})
     [IsAffine S] :
-    IsFiniteLocallyFree.{u, u, u} (R := (projectiveSpaceOver n S).ringCatSheaf)
+    IsFiniteLocallyFree.{u, u, u} (R := (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf)
       (projectiveSpaceTwistingSheaf n S) := by
   have hrk := Stacks.InvertibleRankOneScheme.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule
-    (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S)
+    (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S)
   constructor
-  exact (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
+  exact (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (M := projectiveSpaceTwistingSheaf n S) (r := 1)
     (hM := hrk)).exists_isFiniteLocallyFreeData
 
@@ -183,14 +183,14 @@ private theorem isFiniteLocallyFree_projectiveSpaceTwistingSheaf (n : ℕ) (S : 
 filled in, at a scheme that is not affine. -/
 theorem exists_boundedFiniteLocallyFree_homotopy_twistingSheaf_projectiveSpace
     (n : ℕ) (S : Scheme.{u}) [IsAffine S] :
-    ∃ (G : CochainComplex (projectiveSpaceOver n S).Modules ℤ)
-      (γ : G ⟶ (CochainComplex.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+    ∃ (G : CochainComplex (AlgebraicGeometry.projectiveSpaceOver n S).Modules ℤ)
+      (γ : G ⟶ (CochainComplex.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (projectiveSpaceTwistingSheaf n S)) (_ : QuasiIso γ),
-      boundedFiniteLocallyFreeComplex (projectiveSpaceOver n S) G ∧
+      boundedFiniteLocallyFreeComplex (AlgebraicGeometry.projectiveSpaceOver n S) G ∧
         Nonempty (Homotopy (γ ≫ 𝟙 _) (γ ≫ 𝟙 _)) :=
   have hE := boundedFiniteLocallyFreeComplex_single _ _
     (isFiniteLocallyFree_projectiveSpaceTwistingSheaf n S)
-  exists_boundedFiniteLocallyFree_homotopy_of_isAmple (projectiveSpaceOver n S)
+  exists_boundedFiniteLocallyFree_homotopy_of_isAmple (AlgebraicGeometry.projectiveSpaceOver n S)
     (projectiveSpaceTwistingSheaf n S) (isAmple_projectiveSpaceTwistingSheaf n S) _ _
     hE hE (𝟙 _) (𝟙 _) rfl
 
@@ -198,14 +198,14 @@ theorem exists_boundedFiniteLocallyFree_homotopy_twistingSheaf_projectiveSpace
 [Stacks, Tag 0F8H] is exhibited as satisfiable: it is Noetherian, which is what `hmodel` needs,
 and it is not affine. -/
 abbrev projectiveSpaceOverIntegers (n : ℕ) : Scheme.{u} :=
-  projectiveSpaceOver n (Spec (CommRingCat.of (ULift.{u} ℤ)))
+  AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of (ULift.{u} ℤ)))
 
 /-- `ℙⁿ_ℤ` is Noetherian: the integers are, and projective space over a Noetherian scheme is
 Noetherian. -/
 private theorem isNoetherian_projectiveSpaceOverIntegers (n : ℕ) :
-    IsNoetherian (projectiveSpaceOverIntegers.{u} n) :=
+    AlgebraicGeometry.IsNoetherian (projectiveSpaceOverIntegers.{u} n) :=
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  projectiveSpaceOver_isNoetherian n (Spec (CommRingCat.of (ULift.{u} ℤ)))
+  AlgebraicGeometry.projectiveSpaceOver_isNoetherian n (Spec (CommRingCat.of (ULift.{u} ℤ)))
 
 /-- **[Stacks, Tag 0F8H] for the identity of `𝒪(1)` on `ℙⁿ_ℤ`, through the tagged statement
 itself.**  Every binder of
@@ -221,14 +221,14 @@ theorem exists_boundedFiniteLocallyFree_homotopy_twistingSheaf_projectiveSpaceOv
       (_ : QuasiIso γ),
       boundedFiniteLocallyFreeComplex (projectiveSpaceOverIntegers.{u} n) G ∧
         Nonempty (Homotopy (γ ≫ 𝟙 _) (γ ≫ 𝟙 _)) :=
-  have hN : IsNoetherian (projectiveSpaceOverIntegers.{u} n) :=
+  have hN : AlgebraicGeometry.IsNoetherian (projectiveSpaceOverIntegers.{u} n) :=
     isNoetherian_projectiveSpaceOverIntegers n
   have _ : CompactSpace (projectiveSpaceOverIntegers.{u} n) := hN.toCompactSpace
   have _ : IsLocallyNoetherian (projectiveSpaceOverIntegers.{u} n) := hN.toIsLocallyNoetherian
   have _ : QuasiSeparatedSpace (projectiveSpaceOverIntegers.{u} n) :=
     IsLocallyNoetherian.quasiSeparatedSpace
-  have _ : HasResolutionProperty (projectiveSpaceOverIntegers.{u} n) :=
-    hasResolutionProperty_of_isAmple (projectiveSpaceTwistingSheaf n _)
+  have _ : AlgebraicGeometry.HasResolutionProperty (projectiveSpaceOverIntegers.{u} n) :=
+    AlgebraicGeometry.hasResolutionProperty_of_isAmple (projectiveSpaceTwistingSheaf n _)
       (isAmple_projectiveSpaceTwistingSheaf n (Spec (CommRingCat.of (ULift.{u} ℤ))))
   have hE := boundedFiniteLocallyFreeComplex_single _ _
     (isFiniteLocallyFree_projectiveSpaceTwistingSheaf n (Spec (CommRingCat.of (ULift.{u} ℤ))))

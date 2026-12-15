@@ -80,6 +80,7 @@ The covering condition of the local notion is `Ideal.span s = ⊤`; that it says
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- Let `k` be a field. A `k`-algebra `S` is a *global complete intersection over `k`* if either
@@ -266,6 +267,7 @@ public class Algebra.IsRelativeGlobalCompleteIntersection (R : Type*) [CommRing 
   /-- There is a presentation `S = R[x_1, …, x_n]/(f_1, …, f_c)` of `S` over `R` all of whose
   nonempty fibres have dimension `n - c`. -/
   out : ∃ (n c : ℕ) (P : Algebra.Presentation R S (Fin n) (Fin c)),
-    P.IsRelativeGlobalCompleteIntersection
+    (Presentation.IsRelativeGlobalCompleteIntersection P)
 
 end
+end Stacks

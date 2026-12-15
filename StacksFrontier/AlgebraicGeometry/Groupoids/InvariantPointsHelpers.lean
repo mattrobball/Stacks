@@ -29,6 +29,7 @@ morphism out of the spectrum of a ring with its map on global functions.
   its map on global functions.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -37,6 +38,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Ring-theoretic preliminaries -/
 
@@ -185,31 +187,32 @@ theorem det_lmul_ne_zero_iff_isUnit {k F : Type u} [Field k] [CommRing F] [Algeb
 
 /-- Two points of an affine scheme valued in a ring agree as soon as they agree on global
 functions. -/
-theorem ext_of_appTop_eq {k : Type u} [CommRing k] {X : Scheme.{u}} [IsAffine X]
-    (x y : Spec (.of k) ⟶ X)
-    (h : (x.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom =
-      (y.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom) : x = y := by
+theorem ext_of_appTop_eq {k : Type u} [CommRing k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (x y : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (h : (x.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom =
+      (y.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom) : x = y := by
   refine AlgebraicGeometry.ext_of_isAffine ?_
-  exact (cancel_mono (Scheme.ΓSpecIso (CommRingCat.of k)).hom).1 (CommRingCat.hom_ext h)
+  exact (cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom).1 (CommRingCat.hom_ext h)
 
 /-- A morphism between spectra of rings is the spectrum of its map on global functions. -/
 theorem eq_specMap_appTop {R k : Type u} [CommRing R] [CommRing k]
-    (x : Spec (.of k) ⟶ Spec (.of R)) :
-    x = Spec.map (CommRingCat.ofHom
-      ((Scheme.ΓSpecIso (.of R)).inv ≫ x.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom) := by
+    (x : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (.of R)) :
+    x = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ x.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom) := by
   refine AlgebraicGeometry.ext_of_isAffine ?_
   calc
-    x.appTop = (Scheme.ΓSpecIso (.of R)).hom ≫ CommRingCat.ofHom
-        ((Scheme.ΓSpecIso (.of R)).inv ≫ x.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom ≫
-        (Scheme.ΓSpecIso (.of k)).inv := by
-      refine (cancel_mono (Scheme.ΓSpecIso (.of k)).hom).1 ?_
+    x.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom ≫ CommRingCat.ofHom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ x.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom ≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv := by
+      refine (cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).1 ?_
       simp [Category.assoc]
-    _ = (Scheme.ΓSpecIso (.of R)).hom ≫ ((Scheme.ΓSpecIso (.of R)).inv ≫
-        (Spec.map (CommRingCat.ofHom ((Scheme.ΓSpecIso (.of R)).inv ≫ x.appTop ≫
-          (Scheme.ΓSpecIso (.of k)).hom).hom)).appTop) := by
-      rw [Scheme.ΓSpecIso_inv_naturality]
+    _ = (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom ≫ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ x.appTop ≫
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom)).appTop) := by
+      rw [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
     _ = _ := by simp only [Iso.hom_inv_id_assoc]
 
 end AlgebraicGeometry
 
 end
+end Stacks

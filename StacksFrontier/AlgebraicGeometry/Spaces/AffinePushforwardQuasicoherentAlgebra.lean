@@ -59,15 +59,17 @@ in the statements below mentions that file, so the non-public import suffices.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The direct image of the structure sheaf along an affine morphism of algebraic spaces is a
 quasi-coherent algebra.**  For an algebraic space `Y` affine over `X`, the sheaf of
@@ -80,7 +82,7 @@ theorem isQuasicoherent_pushforwardAlgebra_of_isAffineHom' {X : AlgebraicSpaces 
     (pushforwardAlgebra B S hS Y).IsQuasicoherent := by
   have h := isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS Y.hom hY
     (SheafOfModules.unit (structureRingSheaf B S hS Y.left))
-    (SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Y.left))
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Y.left))
   rw [← underlyingModule_pushforwardAlgebra B S hS Y.hom] at h
   exact h
 
@@ -109,3 +111,4 @@ theorem affineQuasicoherentPushforwardAlgebraFunctor_map_right (X : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -85,7 +85,7 @@ an assertion of the source.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry
 
 universe u

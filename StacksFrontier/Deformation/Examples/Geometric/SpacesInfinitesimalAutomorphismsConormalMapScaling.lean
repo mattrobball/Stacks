@@ -35,11 +35,12 @@ function `c` on `X'` pulls back to multiplication by the function `c` on `G`
   equation.
 -/
 
+namespace Stacks
 attribute [local instance] Deformation.Examples.familyStructureRingSheaf_isMulCommutative
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -113,7 +114,7 @@ end AlgebraicGeometry.Space
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
 variable (P : FlatAlgebraicSpaceFamily B hΛ hSpec) (f : P.base ⟶ residueFieldBase Λ k)
 
@@ -140,7 +141,7 @@ def familySpecialBaseFunction (a : P.base) :
 /-- The inverse image along `G ⊆ X'` of multiplication by the function `a` is multiplication by
 the function `a`. -/
 theorem modulePullback_map_globalSmul_familyBaseFunction (a : P.base)
-    (M : Space.Modules.{u, u} B (Spec (.of Λ)) hΛ P.space P.algebraic) :
+    (M : AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ P.space P.algebraic) :
     (modulePullback B (Spec (.of Λ)) hΛ (subspaceInclusion B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec P) (spaceSpecialSubspace B hΛ hSpec P f))).map
         (globalSmul _ (familyBaseFunction B hΛ hSpec P a) M) =
@@ -162,7 +163,7 @@ theorem familySpecialBaseFunction_one : familySpecialBaseFunction B hΛ hSpec P 
 
 /-- Multiplication by the function `1` on the special fibre is the identity. -/
 theorem globalSmul_familySpecialBaseFunction_one
-    (M : Space.Modules.{u, u} B (Spec (.of Λ)) hΛ (spaceSpecialSpace B hΛ hSpec P f).obj
+    (M : AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ (spaceSpecialSpace B hΛ hSpec P f).obj
       (spaceSpecialSpace B hΛ hSpec P f).property) :
     globalSmul _ (familySpecialBaseFunction B hΛ hSpec P f 1) M = 𝟙 M := by
   rw [familySpecialBaseFunction_one]
@@ -212,7 +213,7 @@ theorem modulePullback_map_specialEpsilonMul_comp_conormalMap
     {σ : P.base ⟶ P.base}
     {J : spaceTotalSpace B hΛ hSpec P ⟶ spaceTotalSpace B hΛ hSpec P}
     (hJ : J ≫ spaceTotalToBase B hΛ hSpec P =
-      spaceTotalToBase B hΛ hSpec P ≫ schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
+      spaceTotalToBase B hΛ hSpec P ≫ AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
     (c : P.base) (hσ : σ.hom εA = c * εA)
     (hsq : subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
         (spaceSpecialSubspace B hΛ hSpec P f) ≫ J =
@@ -274,7 +275,7 @@ theorem modulePullback_map_specialEpsilonMul_comp_conormalMap
 /-- The identity of the total space lies over the identity of the base. -/
 theorem id_comp_spaceTotalToBase_eq :
     𝟙 (spaceTotalSpace B hΛ hSpec P) ≫ spaceTotalToBase B hΛ hSpec P =
-      spaceTotalToBase B hΛ hSpec P ≫ schemeSpaceMap (spaceBaseOverMap B hΛ hSpec (𝟙 P.base)) := by
+      spaceTotalToBase B hΛ hSpec P ≫ AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec (𝟙 P.base)) := by
   rw [spaceBaseOverMap_id, Category.id_comp]
   apply ObjectProperty.hom_ext
   change P.toBase = P.toBase ≫ yoneda.map (𝟙 _)
@@ -292,7 +293,7 @@ theorem conormalMap_spaceSpecialSubspace_eq_comp_globalSmul
     {σ : P.base ⟶ P.base}
     {J : spaceTotalSpace B hΛ hSpec P ⟶ spaceTotalSpace B hΛ hSpec P}
     (hJ : J ≫ spaceTotalToBase B hΛ hSpec P =
-      spaceTotalToBase B hΛ hSpec P ≫ schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
+      spaceTotalToBase B hΛ hSpec P ≫ AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
     (c : P.base) (hσ : σ.hom εA = c * εA)
     (hsq : subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
         (spaceSpecialSubspace B hΛ hSpec P f) ≫ J =
@@ -354,7 +355,7 @@ theorem conormalMap_spaceSpecialSubspace_eq_map_familySpecialConormalSmul
     {σ : P.base ⟶ P.base}
     {J : spaceTotalSpace B hΛ hSpec P ⟶ spaceTotalSpace B hΛ hSpec P}
     (hJ : J ≫ spaceTotalToBase B hΛ hSpec P =
-      spaceTotalToBase B hΛ hSpec P ≫ schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
+      spaceTotalToBase B hΛ hSpec P ≫ AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
     (c : P.base) (hσ : σ.hom εA = c * εA)
     (hsq : subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
         (spaceSpecialSubspace B hΛ hSpec P f) ≫ J =
@@ -379,3 +380,4 @@ end Conormal
 end Deformation.Examples
 
 end
+end Stacks

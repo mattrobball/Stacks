@@ -29,17 +29,19 @@ of its objects and `x̄ : Spec Ω ⟶ X` a geometric point, with geometric fibre
 * [Stacks Project, Tag 0DG2](https://stacks.math.columbia.edu/tag/0DG2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Homology.DerivedSquare (totalRightDerived totalRightDerivedUnit)
 open AlgebraicGeometry.Space
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleAbelianInverseImage_additive
   additive_globalSections_spacesEtale
@@ -69,7 +71,7 @@ def abelianSheafFiberHomologyDerivedPushforwardIso
           ((totalRightDerived (smallEtalePushforward T f)).obj E)) ≅
     (DerivedCategory.homologyFunctor Ab.{u + 1} n).obj
       ((totalRightDerived (Sheaf.Γ (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem
-          (pullback f (geometricPointHom x))) Ab.{u + 1})).obj
+          (Limits.pullback f (geometricPointHom x))) Ab.{u + 1})).obj
         ((CategoryTheory.Sites.abelianInverseImage
           (smallEtaleMorphism T (pullback.fst f (geometricPointHom x)))).mapDerivedCategory.obj
             E)) :=
@@ -96,7 +98,7 @@ def abelianSheafFiberRightDerivedPushforwardIso
     AddCommGrpCat.of (Sheaf.H.{u + 1} ((CategoryTheory.Sites.abelianInverseImage
       (smallEtaleMorphism T (pullback.fst f (geometricPointHom x)))).obj F) n) :=
   let Γ' := Sheaf.Γ (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem
-    (pullback f (geometricPointHom x))) Ab.{u + 1}
+    (Limits.pullback f (geometricPointHom x))) Ab.{u + 1}
   let g' := pullback.fst f (geometricPointHom x)
   ((spacesEtaleSitePoint x).sheafFiber (A := Ab.{u + 1})).mapIso
       (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso (smallEtalePushforward T f)
@@ -113,7 +115,7 @@ def abelianSheafFiberRightDerivedPushforwardIso
       (totalRightDerivedUnit Γ')
       (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian _) _ n ≪≫
     (Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH.{u}
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem (pullback f (geometricPointHom x)))
+      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem (Limits.pullback f (geometricPointHom x)))
         n).app _
 
 end Stalk
@@ -121,3 +123,4 @@ end Stalk
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

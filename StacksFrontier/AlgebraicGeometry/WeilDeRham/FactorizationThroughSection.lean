@@ -57,12 +57,12 @@ base the latter only sees the pullback along the section
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction AlgebraicGeometry.Scheme.Hom
+open _root_.Stacks.RingedSpaceModuleAdjunction AlgebraicGeometry.Scheme.Hom
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCupHodge
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyCast)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace)
 open scoped Stacks.StandardDerivedModel TensorProduct
 
@@ -375,7 +375,7 @@ theorem isLE_sectionsOverBase_singleFunctor_forms [IsNoetherianRing A] [IsProper
     [SmoothOfRelativeDimension n f] (a : ℕ) :
     ((sectionsOverBase f.toLRSHom.toShHom).obj
       ((DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).obj
-        (relativeDifferentialForms f (a : ℤ)))).IsLE (n : ℤ) := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ)))).IsLE (n : ℤ) := by
   have h := AlgebraicGeometry.TopDegreeDifferential.isLE_sectionsOverBase_forms f n a
   exact ⟨(DerivedCategory.TStructure.t.le (n : ℤ)).prop_of_iso
     ((sectionsOverBase f.toLRSHom.toShHom).mapIso
@@ -387,28 +387,28 @@ theorem isIso_kunnethGlobalMapCanonical_id_forms [IsProper f] [Smooth f] (b n : 
       (𝟙 (Spec (.of A)) : Spec (.of A) ⟶ Spec (.of A)).toLRSHom.toShHom
       (𝟙 X : X ⟶ X).toLRSHom.toShHom f.toLRSHom.toShHom
       (𝟙 X ≫ f).toLRSHom.toShHom rfl (by rw [Category.id_comp]; exact Category.comp_id _)
-      ((DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).obj (relativeDifferentialForms f (b : ℤ)))
+      ((DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (b : ℤ)))
       (unitInDegree (Spec (.of A)) n)) := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f b
-  exact kunnethSingleIso f (𝟙 _) (relativeDifferentialForms f (b : ℤ))
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f b
+  exact kunnethSingleIso f (𝟙 _) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (b : ℤ))
     (SheafOfModules.unit (Spec (.of A)).ringCatSheaf)
-    (isFlatOver_unit_of_flat (𝟙 (Spec (.of A)))) ((0 : ℕ) : ℤ) (n : ℤ) (𝟙 X) f
+    (AlgebraicGeometry.isFlatOver_unit_of_flat (𝟙 (Spec (.of A)))) ((0 : ℕ) : ℤ) (n : ℤ) (𝟙 X) f
     (asIso (pullback.fst f (𝟙 _))).symm (by simp) (by simp)
     (by rw [Category.id_comp, Category.comp_id])
 
 /-- The Künneth isomorphism through `X ×_S X` at the forms and the structure sheaf, for
 projections exhibiting the fibre product up to an automorphism. -/
 theorem isIso_kunnethGlobalMapCanonical_forms [IsProper f] [Smooth f] (b n : ℕ)
-    (q p : pullback f f ⟶ X) (hqp : q ≫ f = p ≫ f) (e : pullback f f ≅ pullback f f)
+    (q p : Limits.pullback f f ⟶ X) (hqp : q ≫ f = p ≫ f) (e : Limits.pullback f f ≅ Limits.pullback f f)
     (he₁ : e.hom ≫ pullback.fst f f = q) (he₂ : e.hom ≫ pullback.snd f f = p) :
     IsIso (Stacks.Cohomology.GlobalKunneth.kunnethGlobalMapCanonical f.toLRSHom.toShHom
       f.toLRSHom.toShHom q.toLRSHom.toShHom p.toLRSHom.toShHom (q ≫ f).toLRSHom.toShHom rfl
       (by rw [hqp]; rfl)
-      ((DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).obj (relativeDifferentialForms f (b : ℤ)))
+      ((DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (b : ℤ)))
       (unitInDegree X n)) := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f b
-  exact kunnethSingleIso f f (relativeDifferentialForms f (b : ℤ))
-    (SheafOfModules.unit X.ringCatSheaf) (isFlatOver_unit_of_flat f) ((0 : ℕ) : ℤ) (n : ℤ) q p
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f b
+  exact kunnethSingleIso f f (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (b : ℤ))
+    (SheafOfModules.unit X.ringCatSheaf) (AlgebraicGeometry.isFlatOver_unit_of_flat f) ((0 : ℕ) : ℤ) (n : ℤ) q p
     e he₁ he₂ hqp
 
 variable [IsNoetherianRing A] [IsProper f] (e : ℕ) [SmoothOfRelativeDimension (e + 1) f]
@@ -419,7 +419,7 @@ variable [IsNoetherianRing A] [IsProper f] (e : ℕ) [SmoothOfRelativeDimension 
 `(σ ∘ f, id)^*ε = (σ ∘ f, id)^*ε'`, `p₁^*θ ∪ ε = p₁^*θ ∪ ε'`. -/
 theorem cupFactorsThroughSection_fst (a b : ℕ) :
     CupFactorsThroughSection (pullback.fst f f) (pullback.snd f f) (sectionFst f σ hσ)
-      (relativeDifferentialForms f (a : ℤ)) (relativeDifferentialForms f (b : ℤ)) (e + 1) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ)) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (b : ℤ)) (e + 1) := by
   have : Smooth f := SmoothOfRelativeDimension.smooth (e + 1) f
   have := isLE_sectionsOverBase_singleFunctor_forms f (e + 1) a
   exact cupFactorsThroughSection_of_isIso f σ hσ (pullback.fst f f) (pullback.snd f f)
@@ -436,7 +436,7 @@ theorem cupFactorsThroughSection_fst (a b : ℕ) :
 `(id, σ ∘ f)^*ε = (id, σ ∘ f)^*ε'`, `p₂^*θ ∪ ε = p₂^*θ ∪ ε'`. -/
 theorem cupFactorsThroughSection_snd (a b : ℕ) :
     CupFactorsThroughSection (pullback.snd f f) (pullback.fst f f) (sectionSnd f σ hσ)
-      (relativeDifferentialForms f (a : ℤ)) (relativeDifferentialForms f (b : ℤ)) (e + 1) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ)) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (b : ℤ)) (e + 1) := by
   have : Smooth f := SmoothOfRelativeDimension.smooth (e + 1) f
   have := isLE_sectionsOverBase_singleFunctor_forms f (e + 1) a
   exact cupFactorsThroughSection_of_isIso f σ hσ (pullback.snd f f) (pullback.fst f f)

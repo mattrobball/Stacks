@@ -73,15 +73,17 @@ member of the family, whose remaining input — the square-zero chart datum — 
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 variable {B X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
@@ -99,7 +101,7 @@ so formal étaleness of the chart of `Y` — [Stacks Project, Tag 04AL] — exte
 over the whole chart, compatibly with the given section. -/
 theorem exists_hom_tgtChart_app_eq
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     {y : Y.obj.obj (op ((SmallEtale.toOver C S hS X'.obj).obj U'))}
     (hy : IsChartLift C S hS p q a U' (yonedaEquiv.symm y)) :
@@ -120,7 +122,7 @@ theorem exists_hom_tgtChart_app_eq
 presentation, granted that that chart is étale. -/
 theorem exists_hom_tgtChart_app_eq_coe
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (β : (liftsSubfunctor C S hS p q a).toFunctor.obj (op U')) :
     ∃ b : (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.tgt,
@@ -133,10 +135,10 @@ that the two charts of `q` are étale: the factorization through the chart of `Y
 restriction, because `exists_hom_tgtChart_app_eq` supplies it for every section. -/
 theorem exists_translateSection_eq_of_isEtale
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (β : (liftsSubfunctor C S hS p q a).toFunctor.obj (op U')) :
     ∃ δ : P.Deriv, P.translateSection δ = β :=
@@ -147,10 +149,10 @@ theorem exists_translateSection_eq_of_isEtale
 sheaf of lifts over the chart**, granted that the two charts of `q` are étale. -/
 theorem exists_translateActionSection_eq_of_isEtale
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (β : (liftsSubfunctor C S hS p q a).toFunctor.obj (op U')) :
     ∃ θ : P.ActionSection, P.translateActionSection θ = β :=
@@ -187,11 +189,11 @@ theorem exists_affine_chartSquare_hom_ofArrows {F : (BigFppfOver C S hS)ᵒᵖ �
         (SmallEtale.toOver C S hS B.obj).obj (V i))
       (c : ∀ i, (SmallEtale.toOver C S hS F).obj (Z i) ⟶
         (SmallEtale.toOver C S hS Y.obj).obj (W i)),
-      (∀ i, IsAffine ((BigFppfOver.toScheme C S hS).obj
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
         ((SmallEtale.toOver C S hS F).obj (Z i)))) ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme C S hS).obj
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
         ((SmallEtale.toOver C S hS Y.obj).obj (W i)))) ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme C S hS).obj
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
         ((SmallEtale.toOver C S hS B.obj).obj (V i)))) ∧
       (∀ i, yoneda.map (ψ i) ≫ (V i).obj.hom = (W i).obj.hom ≫ q.hom) ∧
       (∀ i, yoneda.map ((SmallEtale.toOver C S hS F).map (r i)) ≫ g
@@ -208,7 +210,7 @@ theorem exists_affine_chartSquare_hom_ofArrows {F : (BigFppfOver C S hS)ᵒᵖ �
   -- the morphism of the site underlying the cover of the chart
   have hpr₀ : yoneda.map (Yoneda.fullyFaithful.preimage pr) = pr :=
     Yoneda.fullyFaithful.map_preimage pr
-  have key : ∀ {P : MorphismProperty Scheme.{u}},
+  have key : ∀ {P : MorphismProperty AlgebraicGeometry.Scheme.{u}},
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme C S hS)).presheaf pr →
       P ((BigFppfOver.toScheme C S hS).map (Yoneda.fullyFaithful.preimage pr)) := fun {P} h =>
     MorphismProperty.of_relative_map
@@ -240,9 +242,9 @@ theorem exists_affine_chartSquare_hom_ofArrows {F : (BigFppfOver C S hS)ᵒᵖ �
     fun i => (dglob.restrictOpens i.2.1.val.val i.1.val i.2.1.property).V,
     fun i => (dglob.restrictOpens i.2.1.val.val i.1.val i.2.1.property).g,
     fun i => openSubMap α i.2.2.val.val i.2.1.val.val i.2.2.property,
-    fun i => inferInstanceAs (IsAffine ((i.2.2.val : _) : Scheme)),
-    fun i => inferInstanceAs (IsAffine (i.2.1.val.val : Scheme)),
-    fun i => inferInstanceAs (IsAffine (i.1.val : Scheme)),
+    fun i => inferInstanceAs (AlgebraicGeometry.IsAffine ((i.2.2.val : _) : AlgebraicGeometry.Scheme)),
+    fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (i.2.1.val.val : AlgebraicGeometry.Scheme)),
+    fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (i.1.val : AlgebraicGeometry.Scheme)),
     fun i => (dglob.restrictOpens i.2.1.val.val i.1.val i.2.1.property).comm.symm,
     fun i => ?_, ?_⟩
   · -- the restriction of `g` to the member factors through the member's chart of `Y`
@@ -259,32 +261,32 @@ theorem exists_affine_chartSquare_hom_ofArrows {F : (BigFppfOver C S hS)ᵒᵖ �
     obtain ⟨y, hy⟩ := hprSu.surj x
     obtain ⟨PB, hPB, hPBmem, -⟩ :=
       TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-        (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj VB))
+        (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj VB))
         (show (BigFppfOver.toScheme C S hS).map ψ₀
           ((BigFppfOver.toScheme C S hS).map α y) ∈ (⊤ : _) from trivial)
     obtain ⟨OY, hOY, hOYmem, hOYsub⟩ :=
       TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-        (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj WY))
+        (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj WY))
         (show (BigFppfOver.toScheme C S hS).map α y ∈
           (BigFppfOver.toScheme C S hS).map ψ₀ ⁻¹ᵁ PB from hPBmem)
     obtain ⟨OU, hOU, hOUmem, hOUsub⟩ :=
       TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-        (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj U₀))
+        (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj U₀))
         (show y ∈ (BigFppfOver.toScheme C S hS).map α ⁻¹ᵁ OY from hOYmem)
     refine ⟨⟨⟨PB, hPB⟩, ⟨⟨OY, hOY⟩, hOYsub⟩, ⟨⟨OU, hOU⟩, hOUsub⟩⟩, ?_⟩
-    obtain ⟨z, hz⟩ := (Scheme.Opens.range_ι (X := (BigFppfOver.toScheme C S hS).obj U₀) OU).ge
+    obtain ⟨z, hz⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι (X := (BigFppfOver.toScheme C S hS).obj U₀) OU).ge
       hOUmem
     refine ⟨z, ?_⟩
     have hmap : (BigFppfOver.toScheme C S hS).map ((SmallEtale.toOver C S hS F).map
           (openChartInclusion C S hS F Uc OU ≫ UctoU')) =
-        Scheme.Opens.ι OU ≫
+        AlgebraicGeometry.Scheme.Opens.ι OU ≫
           (BigFppfOver.toScheme C S hS).map (Yoneda.fullyFaithful.preimage pr) := by
       rw [Functor.map_comp, Functor.map_comp,
         toScheme_map_toOver_map_openChartInclusion C S hS F Uc OU]
       rfl
     rw [hmap]
     change ((BigFppfOver.toScheme C S hS).map (Yoneda.fullyFaithful.preimage pr))
-      ((Scheme.Opens.ι OU) z) = x
+      ((AlgebraicGeometry.Scheme.Opens.ι OU) z) = x
     rw [hz]
     exact hy
 
@@ -297,28 +299,28 @@ statement has forgotten them. -/
 theorem exists_chartLiftPresentation_of_isEtale (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
     (a : X.toFunctor ⟶ Y.obj) (hX : IsFirstOrderThickening C S hS X' X)
     (U' : SmallEtale C S hS X'.obj)
-    (hU' : IsAffine
+    (hU' : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj U')))
     {W V : BigFppfOver C S hS}
-    (hW : IsAffine ((BigFppfOver.toScheme C S hS).obj W))
-    (hV : IsAffine ((BigFppfOver.toScheme C S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj W))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj V))
     (w : yoneda.obj W ⟶ Y.obj) (v : yoneda.obj V ⟶ B.obj) (ψ : W ⟶ V)
     (hsq : yoneda.map ψ ≫ v = w ≫ q.hom)
     (c : (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ W)
     (hc : IsChartLift C S hS p q a U' (yoneda.map c ≫ w))
     (hwE : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf w)
     (hvE : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf v) :
     ∃ P : ChartLiftPresentation C S hS p q a U',
       P.liftValue = yonedaEquiv (yoneda.map c ≫ w) ∧
       (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart ∧
       (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf P.bseChart := by
   obtain ⟨T₀, i₀, u₀, hpb, -, -, hsz⟩ :=
     exists_squareZeroChart_of_isFirstOrderThickening C S hS hX
@@ -359,10 +361,10 @@ theorem exists_chartLiftPresentation_ofArrows (p : X' ⟶ B) (q : Y ⟶ B) {X : 
       (P : ∀ i, ChartLiftPresentation C S hS p q a (Z i)),
       (∀ i, (P i).liftValue = Y.obj.map ((SmallEtale.toOver C S hS X'.obj).map (r i)).op y) ∧
       (∀ i, (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf (P i).tgtChart) ∧
       (∀ i, (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf (P i).bseChart) ∧
       Sieve.ofArrows Z r ∈ SmallEtale.topology C S hS X'.obj U' := by
   classical
@@ -385,10 +387,10 @@ theorem exists_chartLiftPresentation_liftSection_ofArrows (p : X' ⟶ B) (q : Y 
       (P : ∀ i, ChartLiftPresentation C S hS p q a (Z i)),
       (∀ i, (P i).liftSection = (liftsSubfunctor C S hS p q a).toFunctor.map (r i).op β) ∧
       (∀ i, (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf (P i).tgtChart) ∧
       (∀ i, (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf (P i).bseChart) ∧
       Sieve.ofArrows Z r ∈ SmallEtale.topology C S hS X'.obj U' := by
   obtain ⟨I, Z, r, P, hval, hw, hv, hcov⟩ :=
@@ -424,3 +426,4 @@ theorem exists_chartLiftPresentation_simplyTransitive_ofArrows (p : X' ⟶ B) (q
 end AlgebraicGeometry.Space
 
 end
+end Stacks

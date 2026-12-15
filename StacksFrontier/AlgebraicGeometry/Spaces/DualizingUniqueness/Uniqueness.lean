@@ -38,11 +38,11 @@ because two dualizing complexes on a locally Noetherian scheme are
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -129,7 +129,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (Y : RingedSite.{u, u, u})
+variable (Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
@@ -142,50 +142,50 @@ variable (Y : RingedSite.{u, u, u})
 /-- **Biduality at the structure sheaf gives `R𝓗om(K, K) ≅ O`.** If the biduality morphism
 `O ⟶ R𝓗om(R𝓗om(O, K), K)` is an isomorphism, then so is `R𝓗om(K, K) ≅ O`, through
 `R𝓗om(O, K) ≅ K` (Stacks 08JD). -/
-theorem nonempty_derivedSheafHom_self_iso_of_isIso_derivedBiduality
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.nonempty_derivedSheafHom_self_iso_of_isIso_derivedBiduality
     (K : @DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) _ _
       (HasDerivedCategory.standard _))
-    (h : IsIso (derivedBiduality Y K
+    (h : IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality Y K
       ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard _) 0).obj
         (SheafOfModules.unit _)))) :
-    Nonempty (((@derivedSheafHomBifunctor Y (HasDerivedCategory.standard _)).obj (op K)).obj K ≅
+    Nonempty (((@Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y (HasDerivedCategory.standard _)).obj (op K)).obj K ≅
       (@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard _) 0).obj
         (SheafOfModules.unit _)) := by
   let := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  exact ⟨((derivedSheafHomBifunctor Y).mapIso (derivedStructureSheafHomIso Y K).op).app K ≪≫
-    (@asIso _ _ _ _ (derivedBiduality Y K _) h).symm⟩
+  exact ⟨((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).mapIso (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso Y K).op).app K ≪≫
+    (@asIso _ _ _ _ (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality Y K _) h).symm⟩
 
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **Stacks 0E52 from biduality on the model.** Let `X` be a locally Noetherian algebraic space
 and `K`, `K'` dualizing complexes on `X`. If the biduality morphisms of `R𝓗om(-, K)` on the
 equi-universe model are isomorphisms at the structure sheaf and at `K'`, then
 `K' ≅ K ⊗^L_{𝒪_X} L` for an invertible object `L` of `D(𝒪_X)`. -/
-theorem exists_isInvertible_tensor_iso_of_isIso_derivedBiduality
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (K K' : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
-    (hK : IsDualizingComplexOnSpace B S hS X.obj X.property hN K)
-    (hK' : IsDualizingComplexOnSpace B S hS X.obj X.property hN K')
-    (hO : IsIso (RingedSite.derivedBiduality (smallEtaleModelRingedSite B S hS X.obj X.property)
-      ((modelDerivedEquivalence B S hS X.obj X.property).functor.obj K.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isInvertible_tensor_iso_of_isIso_derivedBiduality
+    (hN : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (K K' : Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
+    (hK : Stacks.AlgebraicGeometry.Space.IsDualizingComplexOnSpace B S hS X.obj X.property hN K)
+    (hK' : Stacks.AlgebraicGeometry.Space.IsDualizingComplexOnSpace B S hS X.obj X.property hN K')
+    (hO : IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+      ((Stacks.AlgebraicGeometry.Space.modelDerivedEquivalence B S hS X.obj X.property).functor.obj K.obj)
       ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard _) 0).obj
         (SheafOfModules.unit _))))
-    (hK'bid : IsIso (RingedSite.derivedBiduality (smallEtaleModelRingedSite B S hS X.obj X.property)
-      ((modelDerivedEquivalence B S hS X.obj X.property).functor.obj K.obj)
-      ((modelDerivedEquivalence B S hS X.obj X.property).functor.obj K'.obj))) :
-    letI := derivedMonoidalOfModel B S hS X.obj X.property
-    ∃ L, IsInvertible L ∧ Nonempty (K'.obj ≅ K.obj ⊗ L) :=
-  exists_isInvertible_tensor_iso_of_model B S hS X.obj X.property K.obj K'.obj
-    (exists_isInvertibleObject_tensor_iso_of_dualizing_of_biduality B S hS X hN K K' hK hK'
-      (RingedSite.nonempty_derivedSheafHom_self_iso_of_isIso_derivedBiduality
-        (smallEtaleModelRingedSite B S hS X.obj X.property) _ hO)
+    (hK'bid : IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+      ((Stacks.AlgebraicGeometry.Space.modelDerivedEquivalence B S hS X.obj X.property).functor.obj K.obj)
+      ((Stacks.AlgebraicGeometry.Space.modelDerivedEquivalence B S hS X.obj X.property).functor.obj K'.obj))) :
+    letI := Stacks.AlgebraicGeometry.Space.derivedMonoidalOfModel B S hS X.obj X.property
+    ∃ L, Stacks.CategoryTheory.MonoidalCategory.IsInvertible L ∧ Nonempty (K'.obj ≅ K.obj ⊗ L) :=
+  Stacks.AlgebraicGeometry.Space.exists_isInvertible_tensor_iso_of_model B S hS X.obj X.property K.obj K'.obj
+    (Stacks.AlgebraicGeometry.Space.exists_isInvertibleObject_tensor_iso_of_dualizing_of_biduality B S hS X hN K K' hK hK'
+      (Stacks.AlgebraicGeometry.RingedSite.nonempty_derivedSheafHom_self_iso_of_isIso_derivedBiduality
+        (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property) _ hO)
       ⟨@asIso _ _ _ _
-          (RingedSite.derivedBiduality (smallEtaleModelRingedSite B S hS X.obj X.property) _ _)
+          (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property) _ _)
         hK'bid⟩)
 
 /-- **Stacks 0E52.** Let `S` be a scheme and `X` a locally Noetherian algebraic space over `S`. If
@@ -199,16 +199,16 @@ The proof is the source's: `R𝓗om(K', K)` is invertible because affine locally
 of `K` (Stacks 0A7F, 0ATP) and `R𝓗om(K, K) = 𝒪_X`, and `K' ≅ R𝓗om(R𝓗om(K', K), K)` by
 biduality (Stacks 0E51). -/
 @[stacks 0E52]
-theorem exists_isInvertible_tensor_iso_of_isDualizingComplexOnSpace
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (K K' : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
-    (hK : IsDualizingComplexOnSpace B S hS X.obj X.property hN K)
-    (hK' : IsDualizingComplexOnSpace B S hS X.obj X.property hN K') :
-    letI := derivedMonoidalOfModel B S hS X.obj X.property
-    ∃ L, IsInvertible L ∧ Nonempty (K'.obj ≅ K.obj ⊗ L) :=
-  exists_isInvertible_tensor_iso_of_isIso_derivedBiduality B S hS X hN K K' hK hK'
-    (isIso_derivedBiduality_model_unit B S hS X.obj X.property hN K hK)
-    (isIso_derivedBiduality_model_of_isDualizingComplexOnSpace B S hS X.obj X.property hN K
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isInvertible_tensor_iso_of_isDualizingComplexOnSpace
+    (hN : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (K K' : Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
+    (hK : Stacks.AlgebraicGeometry.Space.IsDualizingComplexOnSpace B S hS X.obj X.property hN K)
+    (hK' : Stacks.AlgebraicGeometry.Space.IsDualizingComplexOnSpace B S hS X.obj X.property hN K') :
+    letI := Stacks.AlgebraicGeometry.Space.derivedMonoidalOfModel B S hS X.obj X.property
+    ∃ L, Stacks.CategoryTheory.MonoidalCategory.IsInvertible L ∧ Nonempty (K'.obj ≅ K.obj ⊗ L) :=
+  Stacks.AlgebraicGeometry.Space.exists_isInvertible_tensor_iso_of_isIso_derivedBiduality B S hS X hN K K' hK hK'
+    (Stacks.AlgebraicGeometry.Space.isIso_derivedBiduality_model_unit B S hS X.obj X.property hN K hK)
+    (Stacks.AlgebraicGeometry.Space.isIso_derivedBiduality_model_of_isDualizingComplexOnSpace B S hS X.obj X.property hN K
         K' hK hK')
 
 end AlgebraicGeometry.Space

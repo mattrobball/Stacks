@@ -104,8 +104,8 @@ condition.** The two implications are
 theorem isZero_cohomology_iff_isZero_rightDerivedPlus_pushforward
     {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [QuasiCompact g] [QuasiSeparated g] [IsAffine Y₀]
     (i : ℤ) (F : X₀.Modules) [F.IsQuasicoherent] :
-    IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F) ↔
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F) ↔
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F) :=
   ⟨isZero_rightDerivedPlus_pushforward_of_isZero_cohomology g i F,
     isZero_cohomology_of_isZero_rightDerivedPlus_pushforward g i F⟩
 
@@ -119,8 +119,8 @@ theorem isZero_cohomology_of_forall_isZero_stalk_rightDerivedPlus
     {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [QuasiCompact g] [QuasiSeparated g] [IsAffine Y₀]
     (i : ℤ) (F : X₀.Modules) [F.IsQuasicoherent]
     (h : ∀ y : Y₀,
-      IsZero ((((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F).presheaf.stalk y)) :
-    IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F) :=
+      IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F).presheaf.stalk y)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F) :=
   isZero_cohomology_of_isZero_rightDerivedPlus_pushforward g i F
     (AlgebraicGeometry.isZero_of_forall_isZero_stalk _ h)
 
@@ -135,9 +135,9 @@ quasi-coherent and coherent modules. -/
 theorem isZero_cohomology_iff_forall_isZero_stalk_rightDerivedPlus
     {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [QuasiCompact g] [QuasiSeparated g] [IsAffine Y₀]
     (i : ℤ) (F : X₀.Modules) [F.IsQuasicoherent] :
-    IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F) ↔
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F) ↔
       ∀ y : Y₀,
-        IsZero ((((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F).presheaf.stalk y) :=
+        IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F).presheaf.stalk y) :=
   ⟨fun h y => isZero_stalk_of_isZero_module _ y
       (isZero_rightDerivedPlus_pushforward_of_isZero_cohomology g i F h),
     isZero_cohomology_of_forall_isZero_stalk_rightDerivedPlus g i F⟩

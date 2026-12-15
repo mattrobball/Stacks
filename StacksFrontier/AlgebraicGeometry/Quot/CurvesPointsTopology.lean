@@ -53,13 +53,15 @@ continuous (Stacks 04XL).
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -199,7 +201,7 @@ theorem chartCurveFamilies_comp_projection
 `V ⟶ U` exactly when its point lies in the image of `V`. -/
 theorem nonempty_hom_iff_schemePoint_mem_range {U : BigFppfOver B integerBase hZ}
     (p : Space.FieldValuedPoint B integerBase hZ (yoneda.obj U))
-    (V : BigFppfOver B U.left.obj U.left.property) (hV : IsOpenImmersion V.hom.hom) :
+    (V : BigFppfOver B U.left.obj U.left.property) (hV : AlgebraicGeometry.IsOpenImmersion V.hom.hom) :
     Nonempty ((Over.mk p.value.left : BigFppfOver B U.left.obj U.left.property) ⟶ V) ↔
       Space.schemePoint B integerBase hZ U p ∈ Set.range V.hom.hom.base := by
   constructor
@@ -211,15 +213,15 @@ theorem nonempty_hom_iff_schemePoint_mem_range {U : BigFppfOver B integerBase hZ
     rfl
   · intro hmem
     have hsub : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj p.siteObject) :=
-      inferInstanceAs (Subsingleton (Spec (.of p.carrier)))
+      inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of p.carrier)))
     have hrange : Set.range p.value.left.hom.base ⊆ Set.range V.hom.hom.base := by
       rintro _ ⟨x, rfl⟩
       rw [hsub.elim x (IsLocalRing.closedPoint p.carrier)]
       exact hmem
-    let l := IsOpenImmersion.lift V.hom.hom p.value.left.hom hrange
+    let l := AlgebraicGeometry.IsOpenImmersion.lift V.hom.hom p.value.left.hom hrange
     refine ⟨Over.homMk (ObjectProperty.homMk l) ?_⟩
     apply ObjectProperty.hom_ext
-    exact IsOpenImmersion.lift_fac V.hom.hom p.value.left.hom hrange
+    exact AlgebraicGeometry.IsOpenImmersion.lift_fac V.hom.hom p.value.left.hom hrange
 
 variable {P : ObjectProperty (CurveFamily B hZ)}
 
@@ -328,3 +330,4 @@ end Specialization
 end AlgebraicGeometry
 
 end
+end Stacks

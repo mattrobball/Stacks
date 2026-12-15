@@ -136,7 +136,7 @@ nose, and the structure sheaf in degree zero as its unit. The coherence is that 
 Stacks 0FPT, transported along `derivedTensorMonoidalIso`. -/
 @[instance_reducible]
 def derivedMonoidalStructure : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-  @reseat _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _ (derivedTensorMonoidalIso Rc)
+  @CategoryTheory.MonoidalCategory.reseat _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _ (derivedTensorMonoidalIso Rc)
     (DerivedMonoidal.canonicalUnitIso Rc)
 
 /-- **That monoidal structure is symmetric**, with the commutativity constraint the Koszul
@@ -145,7 +145,7 @@ symmetry of Stacks 0FNI transported from complexes. -/
 def derivedSymmetricStructure :
     @SymmetricCategory (DerivedCategory (StructureSheafModules Rc)) _
       (derivedMonoidalStructure Rc) :=
-  @reseatSymmetric _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _
+  @CategoryTheory.MonoidalCategory.reseatSymmetric _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _
     (DerivedMonoidal.derivedSymmetric Rc) (derivedTensorMonoidalIso Rc)
     (DerivedMonoidal.canonicalUnitIso Rc)
 

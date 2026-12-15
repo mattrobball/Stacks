@@ -432,7 +432,7 @@ theorem isFinite_subalg [IsLocallyNoetherian X] {A : AlgebraSheaf X} (C : Subalg
   have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let := algebraSections A U
   have : Module.Finite Γ(X, U) (sections A U) := hA U hU
-  have : IsNoetherian Γ(X, U) (sections A U) := isNoetherian_of_isNoetherianRing_of_finite _ _
+  have : _root_.IsNoetherian Γ(X, U) (sections A U) := isNoetherian_of_isNoetherianRing_of_finite _ _
   let := algebraSections (Subalg.toAlgebraSheaf C) U
   change Module.Finite Γ(X, U) (sections (Subalg.toAlgebraSheaf C) U)
   exact Module.Finite.of_injective
@@ -455,7 +455,7 @@ the denominators come from `Γ(X, U)`, so their germs do not lie in `m_x`.
 This is the step both ends of the properness of a spread-out subalgebra turn on, isolated: the
 upper end needs it to see that the germs of the sections over `U` generate the whole stalk over
 `𝒪_{X,x}`, and the lower end needs it to realise a prescribed stalk element as such a germ. -/
-theorem exists_germ_eq_mul_unit {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFinite f] {U : X.Opens}
+theorem exists_germ_eq_mul_unit {X' X : Scheme.{u}} (f : X' ⟶ X) [AlgebraicGeometry.IsFinite f] {U : X.Opens}
     (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (b' : (f.base _* X'.presheaf).stalk x) :
     letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=
       (stalkPushforwardMap f x).hom.toAlgebra
@@ -470,13 +470,13 @@ theorem exists_germ_eq_mul_unit {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFinite f] 
     (stalkPushforwardMap f x).hom.toAlgebra
   have hloc : IsLocalization (Algebra.algebraMapSubmonoid Γ(X', f ⁻¹ᵁ U)
       (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl) ((f.base _* X'.presheaf).stalk x) :=
-    IsAffineOpen.isLocalization_pushforwardStalk f hU hx
+    AlgebraicGeometry.IsAffineOpen.isLocalization_pushforwardStalk f hU hx
   obtain ⟨⟨b, sden⟩, hbs⟩ := IsLocalization.surj (Algebra.algebraMapSubmonoid Γ(X', f ⁻¹ᵁ U)
     (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl) b'
   obtain ⟨r, hr, hrs⟩ := sden.property
   have hunit : IsUnit (X.presheaf.germ U x hx r) :=
     IsLocalRing.notMem_maximalIdeal.mp fun hcon =>
-      hr (IsAffineOpen.comap_maximalIdeal_germ hU (⟨x, hx⟩ : U) ▸ Ideal.mem_comap.mpr hcon)
+      hr (AlgebraicGeometry.IsAffineOpen.comap_maximalIdeal_germ hU (⟨x, hx⟩ : U) ▸ Ideal.mem_comap.mpr hcon)
   obtain ⟨v, hv⟩ := hunit
   have hsden : algebraMap Γ(X', f ⁻¹ᵁ U) ((f.base _* X'.presheaf).stalk x)
         (sden : Γ(X', f ⁻¹ᵁ U)) =
@@ -500,7 +500,7 @@ affine open `U ∋ x` of the subalgebra it cuts out are not all the sections of 
 Were they, every germ at `x` of a section over `U` would lie in `E`, and
 `Stacks.GlueSquishFactor.exists_germ_eq_mul_unit` turns those germs, divided by units of
 `𝒪_{X,x}`, into the whole stalk. -/
-theorem ne_top_obj_germPreimage {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFinite f] {U : X.Opens}
+theorem ne_top_obj_germPreimage {X' X : Scheme.{u}} (f : X' ⟶ X) [AlgebraicGeometry.IsFinite f] {U : X.Opens}
     (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
     (E : letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=
         (stalkPushforwardMap f x).hom.toAlgebra
@@ -523,7 +523,7 @@ theorem ne_top_obj_germPreimage {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFinite f] 
 subalgebra it cuts out has, over an affine open `U ∋ x`, a section which is not a section of
 `𝒪_X`: an element of `E` outside the image is a germ over `U` divided by a unit, and that germ
 is the section wanted. -/
-theorem exists_mem_obj_germPreimage_notMem_range {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFinite f]
+theorem exists_mem_obj_germPreimage_notMem_range {X' X : Scheme.{u}} (f : X' ⟶ X) [AlgebraicGeometry.IsFinite f]
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
     (E : letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=
         (stalkPushforwardMap f x).hom.toAlgebra
@@ -585,7 +585,7 @@ branch `m_x·(f_*𝒪_{X'})_x ⊆ 𝒪_{X,x}` every subalgebra absorbs it, and i
 Compared with `Stacks.GlueSquishFactor.exists_isFinite_subalg_ne_top` the hypotheses are weaker:
 neither coherence of the underlying module nor closedness of `{x}` is used. -/
 theorem exists_isFinite_subalg_ne_top_of_subalgebra_lt {X' X : Scheme.{u}} (f : X' ⟶ X)
-    [IsFinite f] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsFinite f] [IsLocallyNoetherian X]
     [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
     (E : letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=
@@ -643,7 +643,7 @@ splitting dichotomy of [Stacks, Tag 0C1L] in which no splitting is available —
 the proof of the lemma needs it. It is the contrapositive of
 `Stacks.GlueSquishFactor.exists_isFinite_subalg_ne_top_of_subalgebra_lt`. -/
 theorem forall_eq_bot_or_eq_top_of_forall_isFinite_subalg {X' X : Scheme.{u}} (f : X' ⟶ X)
-    [IsFinite f] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsFinite f] [IsLocallyNoetherian X]
     [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
     (hno : ∀ C : AlgebraSheaf.Subalg (pushforwardAlgebra f),
@@ -681,7 +681,7 @@ No `@[stacks]` attribute: `hiso`, `hno` and the fibre identification are hypothe
 does not grant. -/
 theorem exists_isGlueingTwoPoints_of_forall_isFinite_subalg {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))] (f : X' ⟶ X)
-    [IsFinite f] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsFinite f] [IsLocallyNoetherian X]
     [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
     (hf : f.IsOver (Spec (.of k))) (x : Spec (.of k) ⟶ X) (hx : x.IsOver (Spec (.of k)))
     (hX'ft : LocallyOfFiniteType (X' ↘ Spec (.of k)))
@@ -707,7 +707,7 @@ theorem exists_isGlueingTwoPoints_of_forall_isFinite_subalg {k : Type u} [Field 
         ((f.base _* X'.presheaf).stalk (basePoint x))) ≠ ⊤ →
       (((f.base _* X'.presheaf).stalk (basePoint x) ⧸
           stalkFibreIdeal f (basePoint x)) ≃ₐ[k] k × k) →
-      ∃ a b : Spec (.of k) ⟶ X', IsGlueingTwoPoints f a b := by
+      ∃ a b : Spec (.of k) ⟶ X', AlgebraicGeometry.IsGlueingTwoPoints f a b := by
   let : Algebra (X.presheaf.stalk (basePoint x))
       ((f.base _* X'.presheaf).stalk (basePoint x)) :=
     (stalkPushforwardMap f (basePoint x)).hom.toAlgebra

@@ -41,15 +41,17 @@ proved in `StacksFrontier.AlgebraicGeometry.Spaces.CommonAdmissibleBlowupUncondi
 * [Stacks Project, Tag 088N](https://stacks.math.columbia.edu/tag/088N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 088S.**  Let `f : X ⟶ Y` be a separated morphism of finite type of algebraic spaces
 over `S`, with `Y` Noetherian.  Then there are a dense open subspace `U ⊆ X`, an integer `n` and
@@ -59,7 +61,7 @@ immersion `X' ⟶ Z'`, a proper representable `Z' ⟶ Y`, a `U`-admissible blowu
 closed immersion `Z ⟶ ℙⁿ_Y`, with the arrows out of `U` open immersions and everything
 commuting. -/
 @[stacks 088S]
-theorem exists_denseOpen_hasChowBlowupDiagram (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem exists_denseOpen_hasChowBlowupDiagram (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
@@ -81,3 +83,4 @@ theorem exists_denseOpen_hasChowBlowupDiagram (hTop : B.Contains (⊤_ Scheme.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

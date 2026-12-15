@@ -41,10 +41,11 @@ This file records two facts about that situation.
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.ToposPullback (pullbackRingSheafMap pullbackModuleUnitIso
   isPullback_terminal_of_sections existsUnique_sections_of_isPullback
@@ -110,11 +111,11 @@ variable {Y X : RingedSite.{u, u, u}}
 
 /-- The inclusion `ℱ ⟶ 𝒜'`, on underlying sheaves of sets. -/
 noncomputable def kernelInclSheafSetsOf :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf A')
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf A')
         ((SheafOfModules.restrictScalars ((sheafCompose X.J
           (forget₂ CommRingCat.{u} RingCat.{u})).map π)).obj F) ⟶
-      Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf A') :=
-  (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf A')).map ι
+      CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf A') :=
+  (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf A')).map ι
 
 variable {π ι}
   (hzero : ∀ (U : X.Cᵒᵖ) (m : F.val.obj U),
@@ -130,10 +131,10 @@ theorem isPullback_kernelInclSheafSetsOf :
     IsPullback (kernelInclSheafSetsOf π ι) (terminal.from _)
       ((sheafCompose X.J (forget RingCat.{u})).map
         ((Stacks.forgetCommRingSheaf X.J).map π))
-      (Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf A)) := by
+      (CategoryTheory.Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf A)) := by
   refine isPullback_terminal_of_sections _ _ _ ?_ (fun U b b' h ↦ ?_) fun U a ha ↦ ?_
-  · refine Sheaf.hom_ext_sections fun U b ↦ ?_
-    rw [(Sheaf.sectionsFunctor X.J U).map_comp_apply]
+  · refine CategoryTheory.Sheaf.hom_ext_sections fun U b ↦ ?_
+    rw [(CategoryTheory.Sheaf.sectionsFunctor X.J U).map_comp_apply]
     exact hzero U b
   · obtain ⟨n, -, hn⟩ := huniv U (ι.val.app U b) (hzero U b)
     exact (hn b rfl).trans (hn b' h.symm).symm
@@ -174,7 +175,7 @@ variable (π ι) in
 /-- The inclusion of `g⁻¹ℱ` is, on sections, the inverse image of the inclusion of `ℱ`. -/
 theorem invKernelInclOf_val_app (U : Y.Cᵒᵖ) (a : (invIdealOf g F).val.obj U) :
     (invKernelInclOf π ι g).val.app U a =
-      (Sheaf.sectionsFunctor Y.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
         (g.toToposHom.inverseImage.map (kernelInclSheafSetsOf π ι)) a :=
   congrArg (fun y ↦ (((pullbackModuleObjRestrictScalarsIso Y.J g.toToposHom.inverseImage
       ((Stacks.forgetCommRingSheaf X.J).map π) F).hom ≫
@@ -206,7 +207,7 @@ theorem existsUnique_invKernelInclOf (U : Y.Cᵒᵖ) (x : ((invImage g).obj A').
     (hx : ((invImage g).map π).hom.app U x = 0) :
     ∃! a : (invIdealOf g F).val.obj U,
       (show ((invImage g).obj A').obj.obj U from (invKernelInclOf π ι g).val.app U a) = x := by
-  have hx' : (Sheaf.sectionsFunctor Y.J U).map ((sheafCompose Y.J (forget RingCat.{u})).map
+  have hx' : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map ((sheafCompose Y.J (forget RingCat.{u})).map
       (pullbackRingSheafMap Y.J g.toToposHom.inverseImage
         ((Stacks.forgetCommRingSheaf X.J).map π))) x = 0 := by
     rw [← ringMap_invImage_map g π]
@@ -222,3 +223,4 @@ end InverseImageExtension
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -33,27 +33,29 @@ affine scheme which is finite, respectively integral, over that test scheme.
 * [Stacks Project, Tag 03ZR](https://stacks.math.columbia.edu/tag/03ZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of algebraic spaces over `S` is *finite* when, for every object `U` of the big fppf
 site with affine underlying scheme and every morphism `ξ` from `yoneda.obj U` to the target, the
 base change of `f` along `ξ` is represented by an object `V` of the site with affine underlying
 scheme whose projection to `U` is a finite morphism of schemes. -/
 @[stacks 03ZP "finite_morphism"]
-abbrev IsFinite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsFinite (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   ∀ (U : BigFppfOver B S hS),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ (ξ : yoneda.obj U ⟶ Y),
       ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
         (i : yoneda.obj V ⟶ X),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p) ∧
         IsPullback i (yoneda.map p) f ξ
 
@@ -62,15 +64,15 @@ fppf site with affine underlying scheme and every morphism `g` from `yoneda.obj 
 the base change of `f` along `g` is represented by an object `W` of the site with affine underlying
 scheme whose projection to `Z` is an integral morphism of schemes. -/
 @[stacks 03ZP "integral_morphism"]
-abbrev IsIntegralHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsIntegralHom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) : Prop :=
   ∀ (Z : BigFppfOver B S hS),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
     ∀ (g : yoneda.obj Z ⟶ G),
       ∃ (W : BigFppfOver B S hS) (p : W ⟶ Z)
         (q : yoneda.obj W ⟶ F),
         IsPullback q (yoneda.map p) f g ∧
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
           _root_.AlgebraicGeometry.IsIntegralHom
             ((BigFppfOver.toScheme B S hS).map p)
 
@@ -78,7 +80,7 @@ abbrev IsIntegralHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Comp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An affine test of two successive integral morphisms of algebraic spaces has compatible
@@ -88,14 +90,14 @@ by an affine `W` integral over `V`, and `W` represents the base change of `f ≫
 original test. -/
 theorem exists_affine_pullback_comp_of_isIntegralHom (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsIntegralHom B S hS f) (hg : IsIntegralHom B S hS g)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (ξ : yoneda.obj T ⟶ Z) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ T) (j : yoneda.obj V ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p) ∧
         IsPullback j (yoneda.map p) g ξ ∧
         ∃ (W : BigFppfOver B S hS) (q : W ⟶ V) (i : yoneda.obj W ⟶ X),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
             _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map q) ∧
             IsPullback i (yoneda.map q) f j ∧
             IsPullback i (yoneda.map (q ≫ p)) (f ≫ g) ξ := by
@@ -109,14 +111,14 @@ affine representatives, finite at each stage and Cartesian over both the interme
 final target. -/
 theorem exists_affine_pullback_comp_of_isFinite (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsFinite B S hS f) (hg : IsFinite B S hS g)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (ξ : yoneda.obj T ⟶ Z) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ T) (j : yoneda.obj V ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p) ∧
         IsPullback j (yoneda.map p) g ξ ∧
         ∃ (W : BigFppfOver B S hS) (q : W ⟶ V) (i : yoneda.obj W ⟶ X),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
             _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map q) ∧
             IsPullback i (yoneda.map q) f j ∧
             IsPullback i (yoneda.map (q ≫ p)) (f ≫ g) ξ := by
@@ -154,3 +156,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

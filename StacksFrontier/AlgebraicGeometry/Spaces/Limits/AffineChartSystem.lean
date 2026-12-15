@@ -64,15 +64,17 @@ composites of the unnamed forms need unfolding.
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Diagram
 
@@ -158,11 +160,11 @@ abbrev siteDiagram : Over i₀ ⥤ BigFppfOver B S hS :=
   C.diagram ⋙ BigAffineFppf.inclusion B S hS
 
 /-- The diagram of schemes underlying a chart system. -/
-abbrev schemeDiagram : Over i₀ ⥤ Scheme.{u} :=
+abbrev schemeDiagram : Over i₀ ⥤ AlgebraicGeometry.Scheme.{u} :=
   C.siteDiagram ⋙ BigFppfOver.toScheme B S hS
 
 /-- Every chart is affine as a scheme. -/
-theorem isAffine_obj (j : Over i₀) : IsAffine (C.schemeDiagram.obj j) :=
+theorem isAffine_obj (j : Over i₀) : AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) :=
   (C.diagram.obj j).property
 
 /-- Every transition morphism of the chart system is an affine morphism of schemes: both its
@@ -171,7 +173,7 @@ theorem isAffineHom_map {j k : Over i₀} (g : j ⟶ k) :
     _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) :=
   have := C.isAffine_obj j
   have := C.isAffine_obj k
-  isAffineHom_of_isAffine _
+  AlgebraicGeometry.isAffineHom_of_isAffine _
 
 /-- The projection of a chart to its own stage of `D`. -/
 noncomputable def stageMap (j : Over i₀) :
@@ -285,7 +287,7 @@ noncomputable def limitBridgeOfBounded [IsCofiltered I]
     (hb : Scheme.DiagramBoundedBelow B.cutoff C.schemeDiagram) :
     LimitBridge C := by
   classical
-  have hWaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
     C.isAffine_obj
   have _ : HasLimit C.siteDiagram :=
     BigFppfOver.hasLimit_of_isAffine_of_bounded C.siteDiagram hWaff hb
@@ -339,7 +341,7 @@ along `f₀`. -/
 noncomputable def limitBridge [IsCofiltered I] (C : AffineChartSystem B S hS i₀ D U₀ f₀)
     (hSize : #I < B.cutoff.ord.cof) (hHomSize : ∀ i j : I, #(i ⟶ j) < B.cutoff.ord.cof) :
     LimitBridge C :=
-  have hWaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
     C.isAffine_obj
   have hJ : #(Over i₀) < B.cutoff.ord.cof :=
     mk_over_lt B.aleph0_lt_cutoff_cof hSize hHomSize i₀
@@ -355,11 +357,11 @@ noncomputable def limitBridgeOfMono [IsCofiltered I]
     (hν : ν < B.cutoff) (hHomSize : ∀ i j : I, #(i ⟶ j) ≤ ν)
     (hMono : ∀ {i j : I} (f : i ⟶ j), Mono (D.map f)) :
     LimitBridge C :=
-  have hWaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
     C.isAffine_obj
   have hJ : #(Over i₀) < B.cutoff :=
     mk_over_lt_of_mk_hom_le B.aleph0_lt_cutoff hSize hν hHomSize i₀
-  have hstage : ∀ j, ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)).size ≤
+  have hstage : ∀ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j))) ≤
       monoSizeBound B S hS ((BigAffineFppf.inclusion B S hS).obj U₀) := fun j =>
     size_le_monoSizeBound_of_mono B S hS (C.baseMap j)
       (MorphismProperty.IsStableUnderBaseChange.of_isPullback (C.isPullback j) (hMono j.hom))
@@ -379,7 +381,7 @@ noncomputable def limitBridgeOfBaseChangeSizeBounded [IsCofiltered I]
     (hν : ν < B.cutoff) (hHomSize : ∀ i j : I, #(i ⟶ j) ≤ ν)
     (hB : BaseChangeSizeBounded B S hS D) :
     LimitBridge C :=
-  have hWaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
     C.isAffine_obj
   have hJ : #(Over i₀) < B.cutoff :=
     mk_over_lt_of_mk_hom_le B.aleph0_lt_cutoff hSize hν hHomSize i₀
@@ -475,9 +477,9 @@ theorem isPullback_stage (j : Over i₀) :
   isPullback_comp_iso_chart L.iso L.iso_comp_π j
 
 /-- The underlying scheme of the limit of a chart system is affine. -/
-theorem isAffine_pt : IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) := by
-  have : ∀ j, IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
-  exact Scheme.isAffine_of_isLimit _ L.schemeIsLimit
+theorem isAffine_pt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) := by
+  have : ∀ j, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
+  exact AlgebraicGeometry.Scheme.isAffine_of_isLimit _ L.schemeIsLimit
 
 end LimitBridge
 
@@ -553,8 +555,9 @@ end LimitBridge
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Diagram
 
@@ -632,7 +635,7 @@ noncomputable def limitBridgeOfLimitInSite [IsCofiltered I]
     (hL : BigFppfOver.LimitInSite C.siteDiagram) :
     LimitBridge C := by
   classical
-  have hWaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
     C.isAffine_obj
   have _ : HasLimit C.siteDiagram :=
     BigFppfOver.hasLimit_of_isAffine_of_limitInSite C.siteDiagram hWaff hL
@@ -684,3 +687,4 @@ end LimitBridge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

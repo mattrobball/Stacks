@@ -102,8 +102,8 @@ base case this file transports; see the implementation notes of
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -243,10 +243,10 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_supported_of_iso_spec {Y : 
     (hTc : IsCompact Tᶜ) :
     ∃ G : Stacks.Duality.QuasiCoherentSupportedDerivedCategory Y T,
       IsPerfect (X := Y.toRingedSpace) G.obj ∧
-        (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
   obtain ⟨G, hGmem, hGperf, hGdet⟩ := exists_isPerfect_generator_supported_of_iso_spec e T hT hTc
   refine ⟨⟨G, hGmem⟩, hGperf, ?_⟩
-  refine (@ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _ _ _
+  refine (@CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _ _ _
     (Stacks.Duality.quasiCoherentSupported Y T)
     (Stacks.Duality.Supported.quasiCoherentSupported_isTriangulated Y T).toIsStableUnderShift
     ⟨G, hGmem⟩).2 ?_

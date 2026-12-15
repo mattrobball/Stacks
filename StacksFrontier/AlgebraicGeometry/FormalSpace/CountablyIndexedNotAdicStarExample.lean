@@ -80,6 +80,7 @@ killed, while it must contain the `(n+1)`-st power of some `x_γ`, which does no
 * [Stacks Project, Tag 0AIJ](https://stacks.math.columbia.edu/tag/0AIJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Filter Topology
@@ -733,3 +734,4 @@ theorem isCofinalVanishingSequence_gabberPowerIdeal.{v} :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

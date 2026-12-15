@@ -34,17 +34,19 @@ equivalent to formal smoothness of `ψ` for every, or for some surjective, such 
   the two equivalences with formal smoothness of `f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open ChartGlue
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The geometric setup of a lifting problem.** For an infinitesimal lifting problem for `f`,
@@ -53,20 +55,20 @@ through which `x` factors over `E`. -/
 theorem exists_chart_setup (_hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    {T T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
+    {T T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
     (x : X.obj (op T)) (y : Y.obj (op T')) (hxy : f.app (op T) x = Y.map i.op y) :
     let hrep := relativelyRepresentable_of_isAlgebraicSpace B S hS hY (a ≫ f)
     ∃ (E : BigFppfOver B S hS) (eZ : E ⟶ UZ B S hS T' f y a hrep) (Wa : BigFppfOver B S hS)
-      (wa : Wa ⟶ T) (m : Wa ⟶ E), IsAffine ((BigFppfOver.toScheme B S hS).obj E) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map eZ) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Wa) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map wa) ∧
+      (wa : Wa ⟶ T) (m : Wa ⟶ E), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map eZ) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Wa) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map wa) ∧
       Function.Surjective ((BigFppfOver.toScheme B S hS).map wa) ∧
       m ≫ eZ ≫ UZsnd B S hS T' f y a hrep = wa ≫ i ∧
       a.app _ (m ≫ eZ ≫ UZfst B S hS T' f y a hrep) = X.map wa.op x := by
@@ -77,7 +79,7 @@ theorem exists_chart_setup (_hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSp
   have hwsq : yoneda.map wU ≫ a = yoneda.map wT ≫ yonedaEquiv.symm x := by
     rw [Functor.relativelyRepresentable.map_fst']
     exact ha.rep.w (yonedaEquiv.symm x)
-  have hwEt : Etale ((BigFppfOver.toScheme B S hS).map wT) :=
+  have hwEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map wT) :=
     ha.property _ _ _ (ha.rep.isPullback (yonedaEquiv.symm x))
   have hwSurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map wT) :=
     (haSurj.property _ _ _ (ha.rep.isPullback (yonedaEquiv.symm x))).surj
@@ -108,14 +110,14 @@ smooth. Then every infinitesimal lifting problem for `f` over an affine square-z
 theorem exists_isLift_of_chart (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hfs : FormallySmooth (a ≫ f))
-    {T T' : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) (i : T ⟶ T')
+    {T T' : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) (i : T ⟶ T')
     (hi : IsSquareZeroClosedImmersion B S hS i)
     (x : X.obj (op T)) (y : Y.obj (op T')) (hxy : f.app (op T) x = Y.map i.op y) :
     ∃ z, IsLift f i x y z := by
@@ -124,7 +126,7 @@ theorem exists_isLift_of_chart (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebrai
   have := hEaff
   have := hWaff
   have hε : FormallyEtale (yoneda.map eZ) :=
-    formallyEtale_of_etale B S hS _ (presheaf_yoneda_map_of_inverseImage B S hS (P := @Etale)
+    formallyEtale_of_etale B S hS _ (presheaf_yoneda_map_of_inverseImage B S hS (P := @AlgebraicGeometry.Etale)
       inferInstance eZ hEet)
   obtain ⟨hg₀, hrel, hRsm⟩ := chart_of_etale (hfa := formallyEtale_of_etale B S hS a ha) hfs hε
   let : Algebra (ringOf B S hS T') (ringE B S hS (E := E)) :=
@@ -146,7 +148,7 @@ theorem exists_isLift_of_chart (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebrai
     IsScalarTower.of_algebraMap_eq fun r ↦ (hW.commutes r).symm
   have : Algebra.Etale (ringE B S hS (E := T)) (ringE B S hS (E := Wa)) := by
     change RingHom.Etale ((BigFppfOver.toScheme B S hS).map wa).appTop.hom
-    exact (HasRingHomProperty.iff_of_isAffine (P := @Etale)).mp hwaEt
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).mp hwaEt
   have : Module.FaithfullyFlat (ringE B S hS (E := T)) (ringE B S hS (E := Wa)) := by
     change RingHom.FaithfullyFlat ((BigFppfOver.toScheme B S hS).map wa).appTop.hom
     have := hwaEt
@@ -178,7 +180,7 @@ theorem exists_isLift_of_chart (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebrai
   let P : ObjectProperty (CommAlgCat.{u} (ringOf B S hS T')) := fun D ↦ #D ≤ κ
   have hP : ∀ (D : Type u) [CommRing D] [Algebra (ringOf B S hS T') D], #D ≤ κ →
       P (CommAlgCat.of (ringOf B S hS T') D) := fun _ _ _ h ↦ h
-  have hPs : ∀ D : P.FullSubcategory, B.Contains (Spec (CommRingCat.of D.obj)) :=
+  have hPs : ∀ D : P.FullSubcategory, B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D.obj)) :=
     fun D ↦ contains_spec_of_mk_lt B (D.property.trans_lt hκlt)
   let Φ := algChart B S hS T' f y P hPs (ringE B S hS (E := E)) (contains_specRingE B S hS)
     (chartPoint B S hS T' f y a _ eZ) hg₀ hrel
@@ -193,7 +195,7 @@ theorem exists_isLift_of_chart (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebrai
       Stacks.ChartGlue.FrameDescent.frame (ringE B S hS (E := E))
         (Stacks.ChartGlue.Concrete.Bb (ringOf B S hS T') (ringE B S hS (E := T)) C) :=
     AlgHom.ext fun r ↦ Algebra.FormallySmooth.liftOfSurjective_apply _ _ _ hnil r
-  have hBb : B.Contains (Spec (CommRingCat.of (ringE B S hS (E := T) ⊗[ringOf B S hS T'] C))) :=
+  have hBb : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ringE B S hS (E := T) ⊗[ringOf B S hS T'] C))) :=
     contains_spec_of_mk_lt B ((Stacks.ChartGlue.Assembly.mk_Bb hκ _ hA C hA' hC).trans_lt hκlt)
   have hWc := contains_specRingE B S hS (E := Wa)
   let K := Stacks.ChartGlue.Assembly.Kc hκ hP (ringE B S hS (E := T)) C hA' hC
@@ -242,8 +244,8 @@ theorem exists_isLift_of_chart (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebrai
       RingHom.finitePresentation_algebraMap.2 inferInstance
     exact eq_of_map_specMap_eq B S hS T' (contains_specRingE B S hS) hBb ι'' hX.isSheaf hff hfp
       y₁.val y₂.val (congrArg Subtype.val h)
-  have hCc : B.Contains (Spec (CommRingCat.of C)) := contains_spec_of_mk_lt B (hC.trans_lt hκlt)
-  have hCC : B.Contains (Spec (CommRingCat.of (C ⊗[ringOf B S hS T'] C))) :=
+  have hCc : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)) := contains_spec_of_mk_lt B (hC.trans_lt hκlt)
+  have hCC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[ringOf B S hS T'] C))) :=
     contains_spec_of_mk_lt B ((Stacks.ChartGlue.Assembly.mk_B₂ hκ C hC).trans_lt hκlt)
   have hffC : (algebraMap (ringOf B S hS T') C).FaithfullyFlat :=
     RingHom.faithfullyFlat_algebraMap_iff.2 hCff
@@ -292,13 +294,13 @@ theorem formallySmooth_of_surjectiveEtaleChart_of_formallySmoothScheme
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (haSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hsq : a ≫ f = yoneda.map ψ ≫ b)
     (hψ : Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ)) :
@@ -320,13 +322,13 @@ theorem formallySmooth_tfae_etaleCharts (hX : IsAlgebraicSpace B S hS X)
       HoldsOnEveryEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f,
       ∃ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
         yoneda.map ψ ≫ b = a ≫ f ∧
         Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ)] := by
   tfae_have 1 → 2 := holdsOnEveryEtaleChart_formallySmoothScheme'
@@ -364,3 +366,4 @@ theorem formallySmooth_iff_holdsOnSurjectiveEtaleChart_of_isAlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -97,33 +97,35 @@ proved by a `congrArg` chain rather than by rewriting.
 * [Stacks Project, Tag 0E1Y](https://stacks.math.columbia.edu/tag/0E1Y), the consumer.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Category
 open CategoryTheory.Preadditive
 
 universe v u
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] {L M : CochainComplex 𝒜 ℤ} (g : L ⟶ M)
 
 /-- The right inclusion of the cone is a monomorphism in every degree, being split. -/
-theorem mono_inr_f (n : ℤ) : Mono ((inr g).f n) :=
-  mono_of_mono_fac (inr_f_snd_v g n)
+theorem mono_inr_f (n : ℤ) : Mono ((_root_.CochainComplex.mappingCone.inr g).f n) :=
+  mono_of_mono_fac (_root_.CochainComplex.mappingCone.inr_f_snd_v g n)
 
 /-- The first projection of the cone is an epimorphism, being split. -/
-theorem epi_fst_v (p q : ℤ) (hpq : q + 1 = p) : Epi ((fst g).val.v q p hpq) :=
-  epi_of_epi_fac (inl_v_fst_v g p q hpq)
+theorem epi_fst_v (p q : ℤ) (hpq : q + 1 = p) : Epi ((_root_.CochainComplex.mappingCone.fst g).val.v q p hpq) :=
+  epi_of_epi_fac (_root_.CochainComplex.mappingCone.inl_v_fst_v g p q hpq)
 
 /-- **The differential of the cone out of degree `-1`, on a decomposed morphism.**  A morphism
 into `C(g)^{-1} = L^0 ⊕ M^{-1}` with components `a` and `b` is carried by the differential to
 `a ≫ g + b ≫ d_M`, read in `M^0` — the `L^1`-component of the differential vanishing because
 `L` is zero in degree `1`. -/
 theorem decomp_comp_d (hL : IsZero (L.X 1)) {A : 𝒜} (a : A ⟶ L.X 0) (b : A ⟶ M.X (-1)) :
-    (a ≫ (inl g).v 0 (-1) (by norm_num) + b ≫ (inr g).f (-1)) ≫ (mappingCone g).d (-1) 0 =
-      (a ≫ g.f 0 + b ≫ M.d (-1) 0) ≫ (inr g).f 0 := by
-  rw [add_comp, assoc, assoc, inl_v_d g 0 (-1) 1 (by norm_num) (by norm_num), inr_f_d,
+    (a ≫ (_root_.CochainComplex.mappingCone.inl g).v 0 (-1) (by norm_num) + b ≫ (_root_.CochainComplex.mappingCone.inr g).f (-1)) ≫ (_root_.CochainComplex.mappingCone g).d (-1) 0 =
+      (a ≫ g.f 0 + b ≫ M.d (-1) 0) ≫ (_root_.CochainComplex.mappingCone.inr g).f 0 := by
+  rw [add_comp, assoc, assoc, _root_.CochainComplex.mappingCone.inl_v_d g 0 (-1) 1 (by norm_num) (by norm_num), _root_.CochainComplex.mappingCone.inr_f_d,
     hL.eq_of_tgt (L.d 0 1) 0, zero_comp, sub_zero, add_comp, assoc, assoc]
 
 /-- **The differential of the cone into degree `-1`, read on the second component**, is `g` in
@@ -131,12 +133,12 @@ degree `-1` precomposed with the first projection — the `M^{-2}`-term of the d
 vanishing because `M` is zero in degree `-2`.  This is the morphism whose cokernel the homology
 of the cone in degree `-1` is. -/
 theorem twoTermInducedMap (hM : IsZero (M.X (-2))) :
-    (mappingCone g).d (-2) (-1) ≫ (snd g).v (-1) (-1) (add_zero _) =
-      (fst g).val.v (-2) (-1) (by norm_num) ≫ g.f (-1) :=
-  (d_snd_v g (-2) (-1) (by norm_num)).trans
-    ((congrArg (fun t => (fst g).val.v (-2) (-1) (by norm_num) ≫ g.f (-1) + t)
-      (show (snd g).v (-2) (-2) (add_zero _) ≫ M.d (-2) (-1) = 0 by
-        rw [hM.eq_of_tgt ((snd g).v (-2) (-2) (add_zero _)) 0, zero_comp])).trans (add_zero _))
+    (_root_.CochainComplex.mappingCone g).d (-2) (-1) ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _) =
+      (_root_.CochainComplex.mappingCone.fst g).val.v (-2) (-1) (by norm_num) ≫ g.f (-1) :=
+  (_root_.CochainComplex.mappingCone.d_snd_v g (-2) (-1) (by norm_num)).trans
+    ((congrArg (fun t => (_root_.CochainComplex.mappingCone.fst g).val.v (-2) (-1) (by norm_num) ≫ g.f (-1) + t)
+      (show (_root_.CochainComplex.mappingCone.snd g).v (-2) (-2) (add_zero _) ≫ M.d (-2) (-1) = 0 by
+        rw [hM.eq_of_tgt ((_root_.CochainComplex.mappingCone.snd g).v (-2) (-2) (add_zero _)) 0, zero_comp])).trans (add_zero _))
 
 section TwoTerm
 
@@ -145,13 +147,13 @@ variable [IsIso (g.f 0)]
 /-- **The cycles of the cone in degree `-1`, as a morphism out of `M^{-1}`.**  A cycle of
 `C(g)^{-1} = L^0 ⊕ M^{-1}` is a pair `(l, m)` with `g l + d_M m = 0`, so when `g` is invertible
 in degree `0` it is `(-g⁻¹ (d_M m), m)`. -/
-noncomputable def coneCycleι : M.X (-1) ⟶ (mappingCone g).X (-1) :=
-  (-(M.d (-1) 0 ≫ inv (g.f 0))) ≫ (inl g).v 0 (-1) (by norm_num) + (inr g).f (-1)
+noncomputable def coneCycleι : M.X (-1) ⟶ (_root_.CochainComplex.mappingCone g).X (-1) :=
+  (-(M.d (-1) 0 ≫ inv (g.f 0))) ≫ (_root_.CochainComplex.mappingCone.inl g).v 0 (-1) (by norm_num) + (_root_.CochainComplex.mappingCone.inr g).f (-1)
 
 /-- The second component of `coneCycleι g` is the identity of `M^{-1}`. -/
 @[reassoc (attr := simp)]
 theorem coneCycleι_snd :
-    coneCycleι g ≫ (snd g).v (-1) (-1) (add_zero _) = 𝟙 _ := by
+    coneCycleι g ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _) = 𝟙 _ := by
   simp [coneCycleι]
 
 /-- The morphism `coneCycleι g : M^{-1} ⟶ C(g)^{-1}` is a monomorphism. -/
@@ -163,7 +165,7 @@ attribute [local instance] mono_coneCycleι
 /-- **The identification lands in the cycles**: the composite with the differential of the cone
 vanishes, by the choice of the first component. -/
 theorem coneCycleι_comp_d (hL : IsZero (L.X 1)) :
-    coneCycleι g ≫ (mappingCone g).d (-1) 0 = 0 := by
+    coneCycleι g ≫ (_root_.CochainComplex.mappingCone g).d (-1) 0 = 0 := by
   have h := decomp_comp_d g hL (-(M.d (-1) 0 ≫ inv (g.f 0))) (𝟙 _)
   simp only [id_comp] at h
   simp only [coneCycleι]
@@ -172,16 +174,16 @@ theorem coneCycleι_comp_d (hL : IsZero (L.X 1)) :
 
 /-- **A cycle of the cone in degree `-1` is the image of its second component.**  This is what
 makes `CochainComplex.mappingCone.coneCycleι` a kernel of the differential. -/
-theorem coneCycleι_liftK (hL : IsZero (L.X 1)) {A : 𝒜} (k : A ⟶ (mappingCone g).X (-1))
-    (hk : k ≫ (mappingCone g).d (-1) 0 = 0) :
-    (k ≫ (snd g).v (-1) (-1) (add_zero _)) ≫ coneCycleι g = k := by
-  obtain ⟨a, b, rfl⟩ := decomp_to g k 0 (by norm_num)
-  have hb : (a ≫ (inl g).v 0 (-1) (by norm_num) + b ≫ (inr g).f (-1)) ≫
-      (snd g).v (-1) (-1) (add_zero _) = b := by
+theorem coneCycleι_liftK (hL : IsZero (L.X 1)) {A : 𝒜} (k : A ⟶ (_root_.CochainComplex.mappingCone g).X (-1))
+    (hk : k ≫ (_root_.CochainComplex.mappingCone g).d (-1) 0 = 0) :
+    (k ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _)) ≫ coneCycleι g = k := by
+  obtain ⟨a, b, rfl⟩ := _root_.CochainComplex.mappingCone.decomp_to g k 0 (by norm_num)
+  have hb : (a ≫ (_root_.CochainComplex.mappingCone.inl g).v 0 (-1) (by norm_num) + b ≫ (_root_.CochainComplex.mappingCone.inr g).f (-1)) ≫
+      (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _) = b := by
     simp
   have hcyc : a ≫ g.f 0 + b ≫ M.d (-1) 0 = 0 := by
     have hmono := mono_inr_f g 0
-    rw [← cancel_mono ((inr g).f 0), zero_comp, ← decomp_comp_d g hL a b]
+    rw [← cancel_mono ((_root_.CochainComplex.mappingCone.inr g).f 0), zero_comp, ← decomp_comp_d g hL a b]
     exact hk
   have hbd : b ≫ M.d (-1) 0 = -(a ≫ g.f 0) := eq_neg_of_add_eq_zero_right hcyc
   have ha : b ≫ (-(M.d (-1) 0 ≫ inv (g.f 0))) = a := by
@@ -197,29 +199,29 @@ left homology data has to rewrite under an equation whose type mentions `H`, and
 type-correctness at that transparency. -/
 @[implicit_reducible]
 noncomputable def twoTermLeftHomologyData (hL : IsZero (L.X 1)) (hM : IsZero (M.X (-2))) :
-    ((mappingCone g).sc' (-2) (-1) 0).LeftHomologyData where
+    ((_root_.CochainComplex.mappingCone g).sc' (-2) (-1) 0).LeftHomologyData where
   K := M.X (-1)
   H := cokernel (g.f (-1))
   i := coneCycleι g
   π := cokernel.π _
   wi := coneCycleι_comp_d g hL
   hi := KernelFork.IsLimit.ofι' (coneCycleι g) (coneCycleι_comp_d g hL) fun k hk =>
-    ⟨k ≫ (snd g).v (-1) (-1) (add_zero _), coneCycleι_liftK g hL k hk⟩
+    ⟨k ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _), coneCycleι_liftK g hL k hk⟩
   wπ := by
-    change ((mappingCone g).d (-2) (-1) ≫ (snd g).v (-1) (-1) (add_zero _)) ≫ cokernel.π _ = 0
+    change ((_root_.CochainComplex.mappingCone g).d (-2) (-1) ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _)) ≫ cokernel.π _ = 0
     rw [twoTermInducedMap g hM, assoc, cokernel.condition, comp_zero]
   hπ := by
     haveI := epi_fst_v g (-1) (-2) (by norm_num)
     refine isCokernelEpiComp (cokernelIsCokernel (g.f (-1)))
-      ((fst g).val.v (-2) (-1) (by norm_num)) ?_
+      ((_root_.CochainComplex.mappingCone.fst g).val.v (-2) (-1) (by norm_num)) ?_
     refine Eq.trans ?_ (twoTermInducedMap g hM)
     rfl
 
 /-- **`H^{-1}` of the cone of a morphism of two-term complexes which is invertible in degree `0`
 is the cokernel of that morphism in degree `-1`.** -/
 noncomputable def homologyNegOneIsoCokernel (hL : IsZero (L.X 1)) (hM : IsZero (M.X (-2))) :
-    (mappingCone g).homology (-1) ≅ cokernel (g.f (-1)) :=
-  ((mappingCone g).homologyIsoSc' (-2) (-1) 0 (by rw [CochainComplex.prev]; omega)
+    (_root_.CochainComplex.mappingCone g).homology (-1) ≅ cokernel (g.f (-1)) :=
+  ((_root_.CochainComplex.mappingCone g).homologyIsoSc' (-2) (-1) 0 (by rw [CochainComplex.prev]; omega)
       (by rw [CochainComplex.next]; omega)).trans
     (twoTermLeftHomologyData g hL hM).homologyIso
 
@@ -231,7 +233,7 @@ canonical map of Stacks 0E1Y to the shifted cone is to be compared. -/
 noncomputable def shiftedHomologyZeroIsoCokernel (hL : IsZero (L.X 1))
     (hM : IsZero (M.X (-2))) :
     ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-        (mappingCone g)).homology 0 ≅ cokernel (g.f (-1)) :=
+        (_root_.CochainComplex.mappingCone g)).homology 0 ≅ cokernel (g.f (-1)) :=
   (CochainComplex.shiftedMappingConeHomologyIso g 0 (-1) (by omega)).trans
     (homologyNegOneIsoCokernel g hL hM)
 
@@ -242,6 +244,7 @@ end CochainComplex.mappingCone
 /-! ## `H⁰` of a complex that vanishes in degree `1` -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -266,15 +269,15 @@ noncomputable def toHomologyZero (P : CochainComplex 𝒜 ℤ) (hP : IsZero (P.X
 
 /-- The map `P^0 ⟶ H⁰(P)` of a complex vanishing in degree `1` is an epimorphism. -/
 instance epi_toHomologyZero (P : CochainComplex 𝒜 ℤ) (hP : IsZero (P.X 1)) :
-    Epi (P.toHomologyZero hP) := by
-  have := P.isIso_liftCycles_id hP
+    Epi ((Stacks.CochainComplex.toHomologyZero P hP)) := by
+  have := (Stacks.CochainComplex.isIso_liftCycles_id P hP)
   exact epi_comp (P.liftCycles (𝟙 (P.X 0)) 1 (by rw [CochainComplex.next]; omega) (by
     rw [Category.id_comp]; exact hP.eq_of_tgt (P.d 0 1) 0)) (P.homologyπ 0)
 
 /-- **The canonical epimorphism `P^0 ⟶ H⁰(P)` kills the boundaries.** -/
 @[reassoc (attr := simp)]
 theorem d_comp_toHomologyZero (P : CochainComplex 𝒜 ℤ) (hP : IsZero (P.X 1)) :
-    P.d (-1) 0 ≫ P.toHomologyZero hP = 0 := by
+    P.d (-1) 0 ≫ (Stacks.CochainComplex.toHomologyZero P hP) = 0 := by
   rw [toHomologyZero, ← Category.assoc, HomologicalComplex.comp_liftCycles]
   exact HomologicalComplex.liftCycles_homologyπ_eq_zero_of_boundary P
     (P.d (-1) 0 ≫ 𝟙 (P.X 0)) 1 (by rw [CochainComplex.next]; omega) (𝟙 (P.X (-1)))
@@ -329,7 +332,7 @@ cokernel of `d_P^{-1}`, not merely an epimorphism killing the boundaries. -/
 @[reassoc]
 theorem toHomologyZero_comp_homologyZeroIsoCokernel (P : CochainComplex 𝒜 ℤ)
     (hP : IsZero (P.X 1)) :
-    P.toHomologyZero hP ≫ (homologyZeroIsoCokernel P hP).hom = cokernel.π (P.d (-1) 0) := by
+    (Stacks.CochainComplex.toHomologyZero P hP) ≫ (homologyZeroIsoCokernel P hP).hom = cokernel.π (P.d (-1) 0) := by
   rw [toHomologyZero, homologyZeroIsoCokernel, Category.assoc]
   refine (liftCycles_homologyπ_homologyIsoSc'_trans_hom _ _ (homologyZeroLeftHomologyData P hP)
     _ _ _ _ (𝟙 (P.X 0)) ?_).trans (Category.id_comp _)
@@ -340,19 +343,20 @@ end CochainComplex
 /-! ## The canonical map into the shifted cone, read on `H⁰` -/
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] {L M : CochainComplex 𝒜 ℤ} (g : L ⟶ M)
 
 variable {P : CochainComplex 𝒜 ℤ}
-  (c : P ⟶ (CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj (mappingCone g))
+  (c : P ⟶ (CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj (_root_.CochainComplex.mappingCone g))
 
 /-- **The degree `0` component of a morphism into the shifted cone, read against the second
 projection of the cone.**  For the canonical map of Stacks 0E1Y this is exactly the degree `-1`
 component of its null homotopy, with no sign:
 `CochainComplex.mappingCone.shiftedSndZero_factorThroughShiftedMappingCone`. -/
 noncomputable def shiftedSndZero : P.X 0 ⟶ M.X (-1) :=
-  c.f 0 ≫ ((mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom ≫
-    (snd g).v (-1) (-1) (add_zero _)
+  c.f 0 ≫ ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom ≫
+    (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _)
 
 /-- **For the factorisation of Stacks 08RI (2) there is no sign.**  The degree `0` component of
 `CochainComplex.factorThroughShiftedMappingCone f g H`, read against the second projection of the
@@ -374,7 +378,7 @@ theorem shiftedSndZero_factorThroughShiftedMappingCone (f : P ⟶ L)
     z.v 0 (-1) (by omega)) (factorThroughShiftedMappingCone_comp_snd f g H)
   rw [CochainComplex.HomComplex.Cochain.zero_cochain_comp_v,
     CochainComplex.HomComplex.Cochain.ofHom_v,
-    CochainComplex.HomComplex.Cochain.leftShift_v (snd g) (-1) (-1) (by omega) 0 (-1)
+    CochainComplex.HomComplex.Cochain.leftShift_v (_root_.CochainComplex.mappingCone.snd g) (-1) (-1) (by omega) 0 (-1)
       (by omega) (-1) (add_zero _)] at h
   rw [shiftedSndZero]
   refine Eq.trans ?_ h
@@ -387,34 +391,34 @@ minus the first component of `c` in degree `-1` followed by `g`, by the two-term
 `-1`. -/
 theorem d_comp_shiftedSndZero (hM : IsZero (M.X (-2))) :
     P.d (-1) 0 ≫ shiftedSndZero g c =
-      -((c.f (-1) ≫ ((mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
-        (fst g).val.v (-2) (-1) (by omega)) ≫ g.f (-1)) := by
+      -((c.f (-1) ≫ ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
+        (_root_.CochainComplex.mappingCone.fst g).val.v (-2) (-1) (by omega)) ≫ g.f (-1)) := by
   have hd : ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-        (mappingCone g)).d (-1) 0 ≫
-      ((mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom =
-      -(((mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
-        (mappingCone g).d (-2) (-1)) := by
+        (_root_.CochainComplex.mappingCone g)).d (-1) 0 ≫
+      ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom =
+      -(((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
+        (_root_.CochainComplex.mappingCone g).d (-2) (-1)) := by
     rw [CochainComplex.shiftFunctor_obj_d']
     simp [HomologicalComplex.XIsoOfEq]
   calc P.d (-1) 0 ≫ shiftedSndZero g c
       = (P.d (-1) 0 ≫ c.f 0) ≫
-          ((mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom ≫
-            (snd g).v (-1) (-1) (add_zero _) := by
+          ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom ≫
+            (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _) := by
         rw [shiftedSndZero, Category.assoc]
     _ = c.f (-1) ≫ (((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-            (mappingCone g)).d (-1) 0 ≫
-          ((mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom) ≫
-            (snd g).v (-1) (-1) (add_zero _) := by
+            (_root_.CochainComplex.mappingCone g)).d (-1) 0 ≫
+          ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom) ≫
+            (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _) := by
         rw [← c.comm (-1) 0]
         simp only [Category.assoc]
-    _ = c.f (-1) ≫ (-(((mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
-            (mappingCone g).d (-2) (-1))) ≫ (snd g).v (-1) (-1) (add_zero _) := by
+    _ = c.f (-1) ≫ (-(((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
+            (_root_.CochainComplex.mappingCone g).d (-2) (-1))) ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _) := by
         rw [hd]
-    _ = -(c.f (-1) ≫ ((mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
-            ((mappingCone g).d (-2) (-1) ≫ (snd g).v (-1) (-1) (add_zero _))) := by
+    _ = -(c.f (-1) ≫ ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
+            ((_root_.CochainComplex.mappingCone g).d (-2) (-1) ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _))) := by
         simp only [Preadditive.neg_comp, Preadditive.comp_neg, Category.assoc]
-    _ = -((c.f (-1) ≫ ((mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
-            (fst g).val.v (-2) (-1) (by omega)) ≫ g.f (-1)) := by
+    _ = -((c.f (-1) ≫ ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) (-1) (-2) (by omega)).hom ≫
+            (_root_.CochainComplex.mappingCone.fst g).val.v (-2) (-1) (by omega)) ≫ g.f (-1)) := by
         rw [twoTermInducedMap g hM]
         simp only [Category.assoc]
 
@@ -432,16 +436,16 @@ cone.**  The differential of the shifted complex is minus that of the cone, rein
 conditions agree. -/
 theorem shiftedCycle_comp_d {A : 𝒜}
     (f : A ⟶ ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-      (mappingCone g)).X 0)
+      (_root_.CochainComplex.mappingCone g)).X 0)
     (hf : f ≫ ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-      (mappingCone g)).d 0 1 = 0) :
-    (f ≫ ((mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom) ≫
-      (mappingCone g).d (-1) 0 = 0 := by
-  have hd : ((mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom ≫
-      (mappingCone g).d (-1) 0 =
+      (_root_.CochainComplex.mappingCone g)).d 0 1 = 0) :
+    (f ≫ ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom) ≫
+      (_root_.CochainComplex.mappingCone g).d (-1) 0 = 0 := by
+  have hd : ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom ≫
+      (_root_.CochainComplex.mappingCone g).d (-1) 0 =
       -(((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-          (mappingCone g)).d 0 1 ≫
-        ((mappingCone g).shiftFunctorObjXIso (-1) 1 0 (by omega)).hom) := by
+          (_root_.CochainComplex.mappingCone g)).d 0 1 ≫
+        ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 1 0 (by omega)).hom) := by
     rw [CochainComplex.shiftFunctor_obj_d']
     simp [HomologicalComplex.XIsoOfEq]
   rw [Category.assoc, hd, Preadditive.comp_neg, ← Category.assoc, hf, zero_comp, neg_zero]
@@ -455,19 +459,19 @@ transparency, so `rw` refuses to act on it.  Restating it here fixes the spellin
 @[reassoc]
 theorem liftCycles_homologyπ_shift {A : 𝒜}
     (f : A ⟶ ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-      (mappingCone g)).X 0)
+      (_root_.CochainComplex.mappingCone g)).X 0)
     (hf : f ≫ ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-      (mappingCone g)).d 0 1 = 0) :
+      (_root_.CochainComplex.mappingCone g)).d 0 1 = 0) :
     ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-          (mappingCone g)).liftCycles f 1 (by rw [CochainComplex.next]; omega) hf ≫
+          (_root_.CochainComplex.mappingCone g)).liftCycles f 1 (by rw [CochainComplex.next]; omega) hf ≫
         ((CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj
-          (mappingCone g)).homologyπ 0 =
-      (mappingCone g).liftCycles
-          (f ≫ ((mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom) 0
+          (_root_.CochainComplex.mappingCone g)).homologyπ 0 =
+      (_root_.CochainComplex.mappingCone g).liftCycles
+          (f ≫ ((_root_.CochainComplex.mappingCone g).shiftFunctorObjXIso (-1) 0 (-1) (by omega)).hom) 0
           (by rw [CochainComplex.next]; omega) (shiftedCycle_comp_d g f hf) ≫
-        (mappingCone g).homologyπ (-1) ≫
+        (_root_.CochainComplex.mappingCone g).homologyπ (-1) ≫
           (CochainComplex.shiftedMappingConeHomologyIso g 0 (-1) (by omega)).inv :=
-  CochainComplex.liftCycles_shift_homologyπ (mappingCone g) f 1
+  CochainComplex.liftCycles_shift_homologyπ (_root_.CochainComplex.mappingCone g) f 1
     (by rw [CochainComplex.next]; omega) hf (-1) (by omega) 0
     (by rw [CochainComplex.next]; omega)
 
@@ -479,14 +483,14 @@ variable [IsIso (g.f 0)]
 cycle of the cone in degree `-1` has, as its class in `coker (g^{-1})`, the class of its second
 component. -/
 theorem liftCycles_homologyπ_comp_homologyNegOneIsoCokernel (hL : IsZero (L.X 1))
-    (hM : IsZero (M.X (-2))) {A : 𝒜} (k : A ⟶ (mappingCone g).X (-1))
-    (hk : k ≫ (mappingCone g).d (-1) 0 = 0) :
-    (mappingCone g).liftCycles k 0 (by rw [CochainComplex.next]; omega) hk ≫
-        (mappingCone g).homologyπ (-1) ≫ (homologyNegOneIsoCokernel g hL hM).hom =
-      (k ≫ (snd g).v (-1) (-1) (add_zero _)) ≫ cokernel.π (g.f (-1)) := by
+    (hM : IsZero (M.X (-2))) {A : 𝒜} (k : A ⟶ (_root_.CochainComplex.mappingCone g).X (-1))
+    (hk : k ≫ (_root_.CochainComplex.mappingCone g).d (-1) 0 = 0) :
+    (_root_.CochainComplex.mappingCone g).liftCycles k 0 (by rw [CochainComplex.next]; omega) hk ≫
+        (_root_.CochainComplex.mappingCone g).homologyπ (-1) ≫ (homologyNegOneIsoCokernel g hL hM).hom =
+      (k ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _)) ≫ cokernel.π (g.f (-1)) := by
   rw [homologyNegOneIsoCokernel]
   exact CochainComplex.liftCycles_homologyπ_homologyIsoSc'_trans_hom _ _
-    (twoTermLeftHomologyData g hL hM) k _ _ _ (k ≫ (snd g).v (-1) (-1) (add_zero _))
+    (twoTermLeftHomologyData g hL hM) k _ _ _ (k ≫ (_root_.CochainComplex.mappingCone.snd g).v (-1) (-1) (add_zero _))
     (coneCycleι_liftK g hL k hk)
 
 /-- **The canonical map into the shifted cone, read on `H⁰` against the identification
@@ -504,7 +508,7 @@ statement about one commutative square: no cone, no shift and no connecting morp
 right-hand side. -/
 theorem toHomologyZero_comp_homologyMap_comp_shiftedHomologyZeroIsoCokernel
     (hL : IsZero (L.X 1)) (hM : IsZero (M.X (-2))) (hP : IsZero (P.X 1)) :
-    P.toHomologyZero hP ≫ HomologicalComplex.homologyMap c 0 ≫
+    (Stacks.CochainComplex.toHomologyZero P hP) ≫ HomologicalComplex.homologyMap c 0 ≫
         (shiftedHomologyZeroIsoCokernel g hL hM).hom =
       shiftedSndZero g c ≫ cokernel.π (g.f (-1)) := by
   rw [CochainComplex.toHomologyZero, Category.assoc,
@@ -532,7 +536,7 @@ being descended is the degree `-1` component of its null homotopy
 (`CochainComplex.mappingCone.shiftedSndZero_factorThroughShiftedMappingCone`). -/
 theorem homologyMap_zero_eq_cokernelDesc
     (hL : IsZero (L.X 1)) (hM : IsZero (M.X (-2))) (hP : IsZero (P.X 1)) :
-    (P.homologyZeroIsoCokernel hP).inv ≫ HomologicalComplex.homologyMap c 0 ≫
+    ((Stacks.CochainComplex.homologyZeroIsoCokernel P hP)).inv ≫ HomologicalComplex.homologyMap c 0 ≫
         (shiftedHomologyZeroIsoCokernel g hL hM).hom =
       cokernel.desc (P.d (-1) 0) (shiftedSndZero g c ≫ cokernel.π (g.f (-1)))
         (d_comp_shiftedSndZero_comp_π g c hM) := by
@@ -560,3 +564,4 @@ end TwoTermCompare
 end CochainComplex.mappingCone
 
 end
+end Stacks

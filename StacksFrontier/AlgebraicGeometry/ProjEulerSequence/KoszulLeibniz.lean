@@ -38,25 +38,27 @@ definitionally, as for `Stacks.GradedAlgebra.homogeneousProd`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite TopologicalSpace
-open scoped ExteriorAlgebra
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite TopologicalSpace
+open scoped _root_.ExteriorAlgebra
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Leibniz
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1) (hA : GradedAlgebra.IsExteriorAlgebra A gen)
-  (φ : M ⟶ SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  (φ : M ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 /-- The comparison of Tag 01CG on a wedge of local sections is the ordered product of their
 generators. -/
 theorem extPowCmp_app_ιMulti (n : ℕ) (V : Opens ↥X) (s : Fin n → M.val.obj (op V)) :
-    (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+    (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
         n).app (op V)
         (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op V)) n s) =
       A.toPresheafGradedAlgebra.homogeneousProd (op V) n fun i => gen.val.app (op V) (s i) :=
@@ -94,11 +96,11 @@ the wedge of the extended family. -/
 theorem mul_gen_extPowCmp_ιMulti (n : ℕ) (V : Opens ↥X) (s : Fin n → M.val.obj (op V))
     (e : M.val.obj (op V)) :
     (A.mul (n : ℤ) 1).app (op V)
-        ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+        ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
             n).app (op V)
                 (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) n s))
         (gen.val.app (op V) e) =
-      (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+      (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
           (n + 1)).app (op V)
         (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) (n + 1)
           (Fin.snoc s e : Fin (n + 1) → M.val.obj (op V))) := by
@@ -112,10 +114,10 @@ family may be rewritten along equalities. -/
 private theorem extPowCmp_app_smul_ιMulti_congr (n : ℕ) (V : Opens ↥X)
     (c c' : (Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))
     (f f' : Fin n → M.val.obj (op V)) (hc : c = c') (hf : f = f') :
-    (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+    (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
         n).app (op V)
         (c • exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) n f) =
-      c' • (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen
+      c' • (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen
         hA.1 n).app (op V)
         (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) n f') := by
   subst hc hf
@@ -124,7 +126,7 @@ private theorem extPowCmp_app_smul_ιMulti_congr (n : ℕ) (V : Opens ↥X)
 /-- A term of the contraction of a wedge extended by `e`, at an entry other than the last. -/
 theorem extPowCmp_contraction_term_castSucc (k : ℕ) (V : Opens ↥X)
     (s : Fin (k + 1) → M.val.obj (op V)) (e : M.val.obj (op V)) (j : Fin (k + 1)) :
-    (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+    (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
         (k + 1)).app (op V)
         (((-1 : ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))) ^ (j.castSucc : ℕ) *
             unitDualApp φ (op V) ((Fin.snoc s e : Fin (k + 1 + 1) → M.val.obj (op V)) j.castSucc)) •
@@ -133,7 +135,7 @@ theorem extPowCmp_contraction_term_castSucc (k : ℕ) (V : Opens ↥X)
       ((-1 : ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))) ^ (j : ℕ) * unitDualApp φ
           (op V) (s j)) •
         (A.mul (k : ℤ) 1).app (op V)
-          ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+          ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
               k).app (op V)
                   (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) k
                       fun i => s (j.succAbove i)))
@@ -146,7 +148,7 @@ theorem extPowCmp_contraction_term_castSucc (k : ℕ) (V : Opens ↥X)
 /-- The last term of the contraction of a wedge extended by `e`. -/
 theorem extPowCmp_contraction_term_last (k : ℕ) (V : Opens ↥X)
     (s : Fin (k + 1) → M.val.obj (op V)) (e : M.val.obj (op V)) :
-    (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+    (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
         (k + 1)).app (op V)
         (((-1 : ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))) ^
             ((Fin.last (k + 1) : Fin (k + 1 + 1)) : ℕ) *
@@ -157,7 +159,7 @@ theorem extPowCmp_contraction_term_last (k : ℕ) (V : Opens ↥X)
               ((Fin.last (k + 1)).succAbove i)) =
       ((-1 : ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))) ^ (k + 1) * unitDualApp φ
           (op V) e) •
-        (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+        (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
             (k + 1)).app (op V)
                 (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))
                     (k + 1) s) := by
@@ -170,7 +172,7 @@ theorem mul_gen_exteriorContraction_extPowCmp_ιMulti (k : ℕ) (V : Opens ↥X)
     (s : Fin (k + 1) → M.val.obj (op V)) (e : M.val.obj (op V)) :
     (A.mul (k : ℤ) 1).app (op V)
         ((exteriorContraction M A gen hA φ k).val.app (op V)
-          ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+          ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
               (k + 1)).app (op V)
                   (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))
                       (k + 1) s)))
@@ -179,7 +181,7 @@ theorem mul_gen_exteriorContraction_extPowCmp_ιMulti (k : ℕ) (V : Opens ↥X)
           ((-1 : ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))) ^ (j : ℕ) * unitDualApp φ
               (op V) (s j)) •
         (A.mul (k : ℤ) 1).app (op V)
-          ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+          ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
               k).app (op V)
                   (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) k
                       fun i => s (j.succAbove i)))
@@ -202,21 +204,21 @@ theorem exteriorContraction_mul_gen_ιMulti (k : ℕ) (V : Opens ↥X)
     (s : Fin (k + 1) → M.val.obj (op V)) (e : M.val.obj (op V)) :
     (exteriorContraction M A gen hA φ (k + 1)).val.app (op V)
         ((A.mul ((k + 1 : ℕ) : ℤ) 1).app (op V)
-          ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+          ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
               (k + 1)).app (op V)
                   (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))
                       (k + 1) s))
           (gen.val.app (op V) e)) =
       (show (A.piece ((k + 1 : ℕ) : ℤ)).val.obj (op V) from (A.mul (k : ℤ) 1).app (op V)
           ((exteriorContraction M A gen hA φ k).val.app (op V)
-            ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen
+            ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen
                 hA.1 (k + 1)).app (op V)
                     (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))
                         (k + 1) s)))
           (gen.val.app (op V) e)) +
         ((-1 : ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))) ^ (k + 1) * unitDualApp φ
             (op V) e) •
-          (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+          (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
               (k + 1)).app (op V)
                   (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))
                       (k + 1) s) := by
@@ -246,7 +248,7 @@ noncomputable def leibnizDefect (k : ℕ) (U : Opens ↥X)
 theorem leibnizDefect_extPowCmp_ιMulti (k : ℕ) (V : Opens ↥X)
     (s : Fin (k + 1) → M.val.obj (op V)) (e : M.val.obj (op V)) :
     leibnizDefect A gen hA φ k V
-      ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+      ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
           (k + 1)).app (op V)
               (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) (k + 1)
                   s)) e = 0 := by
@@ -256,7 +258,7 @@ theorem leibnizDefect_extPowCmp_ιMulti (k : ℕ) (V : Opens ↥X)
 /-- Multiplication on the right by a degree-one generator, as a linear map. -/
 noncomputable def mulGenLinear (n : ℕ) (U : Opens ↥X) (e : M.val.obj (op U)) :
     (A.piece (n : ℤ)).val.obj (op U)
-        →ₗ[((toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U))]
+        →ₗ[((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U))]
             (A.piece ((n + 1 : ℕ) : ℤ)).val.obj (op U) where
   toFun g := (A.mul (n : ℤ) 1).app (op U) g (gen.val.app (op U) e)
   map_add' g g' := by
@@ -267,12 +269,12 @@ noncomputable def mulGenLinear (n : ℕ) (U : Opens ↥X) (e : M.val.obj (op U))
 /-- The defect of the Leibniz rule, as a linear map in the section of the exterior power. -/
 noncomputable def leibnizDefectLinear (k : ℕ) (U : Opens ↥X) (e : M.val.obj (op U)) :
     (A.piece ((k + 1 : ℕ) : ℤ)).val.obj (op U)
-        →ₗ[((toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U))]
+        →ₗ[((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U))]
       (A.piece ((k + 1 : ℕ) : ℤ)).val.obj (op U) :=
   ((exteriorContraction M A gen hA φ (k + 1)).val.app (op U)).hom ∘ₗ
       mulGenLinear A gen (k + 1) U e -
     mulGenLinear A gen k U e ∘ₗ ((exteriorContraction M A gen hA φ k).val.app (op U)).hom -
-    ((-1 : ((toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U))) ^ (k + 1) *
+    ((-1 : ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U))) ^ (k + 1) *
         unitDualApp φ (op U) e) • LinearMap.id
 
 /-- The defect as a linear map, on a section. -/
@@ -285,10 +287,10 @@ theorem leibnizDefect_extPowCmp (k : ℕ) (V : Opens ↥X)
     (z : ⋀[((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))]^(k + 1) (M.val.obj (op V)))
         (e : M.val.obj (op V)) :
     leibnizDefect A gen hA φ k V
-        ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+        ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
             (k + 1)).app (op V) z) e = 0 := by
   have h : leibnizDefectLinear A gen hA φ k V e ∘ₗ
-      ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+      ((A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
           (k + 1)).app (op V)).hom = 0 := by
     refine exteriorPower.linearMap_ext (AlternatingMap.ext fun s => ?_)
     exact leibnizDefect_extPowCmp_ιMulti A gen hA φ k V s e
@@ -374,11 +376,11 @@ theorem leibnizDefect_eq_zero (k : ℕ) (U : Opens ↥X)
   have ht' := (PresheafOfModules.stalkMapL_germ x _ V hxV z).symm.trans ht
   obtain ⟨W, hxW, iV, iU, hW⟩ := TopCat.Presheaf.germ_eq _ x hxV hx _ _ ht'
   have hz : (A.piece ((k + 1 : ℕ) : ℤ)).val.map iU.op g =
-      (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
+      (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1
           (k + 1)).app (op W) ((PresheafOfModules.extPow (k + 1) M.val).map iV.op z) :=
     hW.symm.trans
         (PresheafOfModules.naturality_apply
-            (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen
+            (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen
                 hA.1 (k + 1)) iV.op z).symm
   let P := ((AlgebraicGeometry.SheafOfModules.toTopSheaf _).obj
     (A.piece ((k + 1 : ℕ) : ℤ))).presheaf
@@ -446,3 +448,4 @@ theorem exteriorContraction_mul_gen_of_eq_zero (k : ℕ) (U : Opens ↥X)
 end Leibniz
 
 end SheafOfModules
+end Stacks

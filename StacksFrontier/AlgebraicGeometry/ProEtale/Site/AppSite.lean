@@ -66,21 +66,23 @@ pro-étale covering.
 * [Stacks Project, Tag 097Z](https://stacks.math.columbia.edu/tag/097Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The objects of the small pro-étale site of `S` which are affine and whose ring of global
 sections is ind-étale over that of `S`. For `S` affine these are the objects of the site
 `S_app` of the Stacks Project. -/
 public def IsAppSmall : ObjectProperty S.ProEt := fun X ↦
-  IsAffine X.left ∧
+  AlgebraicGeometry.IsAffine X.left ∧
     @StacksDraft.IndEtale Γ(S, ⊤) Γ(X.left, ⊤) _ _ X.hom.appTop.hom.toAlgebra
 
 /-- An object of `S_app` is an affine object of the small pro-étale site. -/
@@ -110,7 +112,7 @@ public theorem toAffine_comp_ι :
 
 /-- Standard finite pro-étale covering families of objects of `S_app`. -/
 public abbrev IsCovering (E : Covering (AppSmallProetale S)) : Prop :=
-  (E.2.map (inclusion S)).presieve₀ ∈ Scheme.ProEt.precoverage S E.1.obj ∧
+  (E.2.map (inclusion S)).presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S E.1.obj ∧
     Finite E.2.I₀
 
 /-- Precoverage of `S_app` by standard finite pro-étale covering families. -/
@@ -125,7 +127,7 @@ public abbrev topology : GrothendieckTopology (AppSmallProetale S) :=
 /-- A standard pro-étale covering family of an object of `S_app` generates a covering sieve of
 the small pro-étale site of `S`. -/
 public theorem precoverage_le_comap :
-    precoverage S ≤ ((Scheme.ProEt.topology S).toPrecoverage).comap (inclusion S) := by
+    precoverage S ≤ ((AlgebraicGeometry.Scheme.ProEt.topology S).toPrecoverage).comap (inclusion S) := by
   intro X R hR
   obtain ⟨E, hEq, hE⟩ := hR
   rw [Precoverage.mem_comap_iff, hEq, ← PreZeroHypercover.presieve₀_map,
@@ -135,7 +137,7 @@ public theorem precoverage_le_comap :
 /-- The standard pro-étale topology on `S_app` is contained in the topology restricted from the
 small pro-étale site of `S` along the inclusion. -/
 public theorem topology_le_restrictedTopology :
-    topology S ≤ (inclusion S).restrictedTopology (Scheme.ProEt.topology S) :=
+    topology S ≤ (inclusion S).restrictedTopology (AlgebraicGeometry.Scheme.ProEt.topology S) :=
   Precoverage.toGrothendieck_mono (precoverage_le_comap S)
 
 /-- The faithfulness condition of `CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous`
@@ -167,7 +169,7 @@ public def HasAppCover : Prop :=
   ∀ X : S.ProEt, IsAffineSmall S X →
     ∃ (Y : AppSmallProetale S) (f : (inclusion S).obj Y ⟶ X),
       Presieve.ofArrows (fun _ : Unit ↦ (inclusion S).obj Y) (fun _ ↦ f) ∈
-        Scheme.ProEt.precoverage S X
+        AlgebraicGeometry.Scheme.ProEt.precoverage S X
 
 variable {S}
 
@@ -178,26 +180,26 @@ of the small pro-étale site of `S` is covered by objects of `S_app`.
 Every object is covered by its affine opens, which are affine objects of the small pro-étale
 site, and each of those is covered by an object of `S_app` by hypothesis. -/
 public theorem isCoverDense_of_hasAppCover (h : HasAppCover S) :
-    (inclusion S).IsCoverDense (Scheme.ProEt.topology S) := by
+    (inclusion S).IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology S) := by
   refine ⟨fun X ↦ ?_⟩
   let G := inclusion S
-  let K := Scheme.ProEt.topology S
+  let K := AlgebraicGeometry.Scheme.ProEt.topology S
   let E : PreZeroHypercover X := {
     I₀ := X.left.affineCover.I₀
-    X i := Scheme.ProEt.mk (X.left.affineCover.f i ≫ X.hom)
+    X i := AlgebraicGeometry.Scheme.ProEt.mk (X.left.affineCover.f i ≫ X.hom)
     f i := MorphismProperty.Over.homMk (X.left.affineCover.f i) (by
-      rw [Scheme.ProEt.mk_hom]; rfl)
+      rw [AlgebraicGeometry.Scheme.ProEt.mk_hom]; rfl)
   }
-  have hmap : E.map (Scheme.ProEt.forget S ⋙ Over.forget S) =
+  have hmap : E.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) =
       X.left.affineCover.toPreZeroHypercover := by
     apply PreZeroHypercover.ext rfl
-    all_goals simp [E, Scheme.ProEt.forget, MorphismProperty.Over.forget,
-      MorphismProperty.Comma.forget, Over.forget, Scheme.ProEt.mk]
-  have hE : E.presieve₀ ∈ Scheme.ProEt.precoverage S X := by
-    rw [Scheme.ProEt.precoverage, Precoverage.mem_comap_iff,
+    all_goals simp [E, AlgebraicGeometry.Scheme.ProEt.forget, MorphismProperty.Over.forget,
+      MorphismProperty.Comma.forget, Over.forget, AlgebraicGeometry.Scheme.ProEt.mk]
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S X := by
+    rw [AlgebraicGeometry.Scheme.ProEt.precoverage, Precoverage.mem_comap_iff,
       ← PreZeroHypercover.presieve₀_map]
-    change (E.map (Scheme.ProEt.forget S ⋙ Over.forget S)).presieve₀ ∈
-      Scheme.proetalePrecoverage X.left
+    change (E.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S)).presieve₀ ∈
+      AlgebraicGeometry.Scheme.proetalePrecoverage X.left
     rw [hmap]
     exact zariskiPrecoverage_le_proetalePrecoverage X.left X.left.affineCover.mem₀
   refine K.transitive (Precoverage.generate_mem_toGrothendieck hE) _ ?_
@@ -205,7 +207,7 @@ public theorem isCoverDense_of_hasAppCover (h : HasAppCover S) :
   obtain ⟨W, i, p, hp, rfl⟩ := hg
   obtain ⟨j⟩ := hp
   obtain ⟨Y, q, hq⟩ := h (E.X j)
-    (show IsAffine (X.left.affineCover.X j) from inferInstance)
+    (show AlgebraicGeometry.IsAffine (X.left.affineCover.X j) from inferInstance)
   have hY : Sieve.generate (Presieve.ofArrows (fun _ : Unit ↦ G.obj Y) (fun _ ↦ q)) ∈
       K (E.X j) := Precoverage.generate_mem_toGrothendieck hq
   have hle : Sieve.generate (Presieve.ofArrows (fun _ : Unit ↦ G.obj Y) (fun _ ↦ q)) ≤
@@ -227,17 +229,17 @@ The two remaining hypotheses are the only content of Stacks 098X beyond the defi
 other three conditions of Stacks 03A0 hold because the inclusion is fully faithful and because
 a standard pro-étale covering family is a pro-étale covering family. -/
 public theorem isDenseSubsite_of_isCoverDense_of_isCocontinuous
-    (hd : (inclusion S).IsCoverDense (Scheme.ProEt.topology S))
-    (hc : (inclusion S).IsCocontinuous (topology S) (Scheme.ProEt.topology S)) :
-    (inclusion S).IsDenseSubsite (topology S) (Scheme.ProEt.topology S) := by
-  let : (inclusion S).IsCoverDense (Scheme.ProEt.topology S) := hd
-  let : (inclusion S).IsCocontinuous (topology S) (Scheme.ProEt.topology S) := hc
-  have hpres : CoverPreserving (topology S) (Scheme.ProEt.topology S) (inclusion S) := by
+    (hd : (inclusion S).IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology S))
+    (hc : (inclusion S).IsCocontinuous (topology S) (AlgebraicGeometry.Scheme.ProEt.topology S)) :
+    (inclusion S).IsDenseSubsite (topology S) (AlgebraicGeometry.Scheme.ProEt.topology S) := by
+  let : (inclusion S).IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology S) := hd
+  let : (inclusion S).IsCocontinuous (topology S) (AlgebraicGeometry.Scheme.ProEt.topology S) := hc
+  have hpres : CoverPreserving (topology S) (AlgebraicGeometry.Scheme.ProEt.topology S) (inclusion S) := by
     constructor
     intro U T hT
     rw [← Functor.mem_restrictedTopology_iff]
     exact topology_le_restrictedTopology S U hT
-  exact Functor.isDenseSubsite_of_isCocontinuous (inclusion S) _ _ hpres
+  exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous (inclusion S) _ _ hpres
     (fun _ _ a b hab ↦ equalizerSieve_mem S a b hab) (fun _ _ f ↦ imageSieve_mem S f)
 
 end AppSmallProetale
@@ -245,3 +247,4 @@ end AppSmallProetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

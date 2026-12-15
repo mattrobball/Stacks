@@ -62,9 +62,10 @@ module, and nothing identifies their presentations across the levels `n`.
 * [Stacks Project, Tag 0EFX](https://stacks.math.columbia.edu/tag/0EFX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated DerivedCategory
+open _root_.CategoryTheory Limits Pretriangulated _root_.DerivedCategory
 open Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -314,3 +315,4 @@ end Dualizing
 end Dualizing
 
 end
+end Stacks

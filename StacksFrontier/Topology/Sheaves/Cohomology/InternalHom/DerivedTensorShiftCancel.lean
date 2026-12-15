@@ -74,11 +74,11 @@ end Stacks.SheafOfModules.DerivedMonoidal
 
 namespace Stacks.Cohomology.MonoidalDerived
 
-open AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
 
 universe d
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (Mod X.sheaf)]
+variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
 
 /-- **`K ⊗^L_{𝒪_X} -` commutes with the shift**, for the monoidal structure of Tag 0FPT on
 `D(𝒪_X)`. -/
@@ -106,20 +106,20 @@ def derivedTensorShiftCancelIso (M N : DerivedModules X.sheaf) (n : ℤ) :
   letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
   letI := fun K : DerivedModules X.sheaf => commShift_derivedTensorLeft.{u, d} X K
   letI := fun K : DerivedModules X.sheaf => commShift_derivedTensorRight.{u, d} X K
-  MonoidalCategory.shiftNegTensorShiftIso M N n
+  CategoryTheory.MonoidalCategory.shiftNegTensorShiftIso M N n
 
 /-- **Opposite shifts of modules cancel in the derived tensor product**:
 `A[n] ⊗^L B[-n] ≅ A[0] ⊗^L B[0]` in `D(𝒪_X)`, for two `𝒪_X`-modules `A` and `B`. -/
-def derivedTensorSingleShiftCancelIso (A B : Mod X.sheaf) (n : ℤ) :
+def derivedTensorSingleShiftCancelIso (A B : SheafOfModules.DerivedMonoidal.Mod X.sheaf) (n : ℤ) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
-    MonoidalCategory.tensorObj ((DerivedCategory.singleFunctor (Mod X.sheaf) n).obj A)
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) (-n)).obj B) ≅
-      MonoidalCategory.tensorObj ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj A)
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj B) :=
+    MonoidalCategory.tensorObj ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) n).obj A)
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) (-n)).obj B) ≅
+      MonoidalCategory.tensorObj ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj A)
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj B) :=
   letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
   MonoidalCategory.tensorIso
-      (((DerivedCategory.singleFunctors (Mod X.sheaf)).shiftIso (-n) n 0 (by omega)).app A).symm
-      (((DerivedCategory.singleFunctors (Mod X.sheaf)).shiftIso n (-n) 0 (by omega)).app B).symm ≪≫
+      (((DerivedCategory.singleFunctors (SheafOfModules.DerivedMonoidal.Mod X.sheaf)).shiftIso (-n) n 0 (by omega)).app A).symm
+      (((DerivedCategory.singleFunctors (SheafOfModules.DerivedMonoidal.Mod X.sheaf)).shiftIso n (-n) 0 (by omega)).app B).symm ≪≫
     derivedTensorShiftCancelIso.{u, d} X _ _ n
 
 end Stacks.Cohomology.MonoidalDerived

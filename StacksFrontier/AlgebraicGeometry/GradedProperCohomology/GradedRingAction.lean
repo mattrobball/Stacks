@@ -72,7 +72,7 @@ resulting element of `B` in the order `k, l`: that is the order in which the com
 `Fₙ ⟶ F_{n+l} ⟶ F_{n+l+k}` of the actions of `b'` and then `b` is read, and it is what makes the
 ring homomorphism of `HomogeneousSections.actRingHom` multiplicative on the nose. -/
 structure HomogeneousSections {X : Scheme.{u}}
-    (𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf)
+    (𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf)
     {A : Type u} [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] where
   /-- The global section of `𝓑ₖ` named by a homogeneous element of degree `k`. -/
@@ -85,19 +85,19 @@ structure HomogeneousSections {X : Scheme.{u}}
     (sec (GradedMonoid.GOne.one (A := fun n : ℕ => ↥(𝒜 n)))).eval U = 𝓑.one.eval U
   /-- A product of homogeneous elements names the product of the sections. -/
   castHom_mul : ∀ {k l : ℕ} (b : ↥(𝒜 k)) (b' : ↥(𝒜 l)) (U : (Opens ↥X)ᵒᵖ),
-    _root_.SheafOfModules.castHom 𝓑.piece
+    SheafOfModules.castHom 𝓑.piece
         (by push_cast; ring : (l : ℤ) + (k : ℤ) = ((k + l : ℕ) : ℤ)) U
         ((𝓑.mul (l : ℤ) (k : ℤ)).app U ((sec b').eval U) ((sec b).eval U)) =
       (sec (GradedMonoid.GMul.mul (A := fun n : ℕ => ↥(𝒜 n)) b b')).eval U
 
 namespace HomogeneousSections
 
-open _root_.SheafOfModules.GradedModule
+open _root_.Stacks.SheafOfModules.GradedModule
 
-variable {X : Scheme.{u}} {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+variable {X : Scheme.{u}} {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
   {A : Type u} [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
   {𝒜 : ℕ → Submodule A B} [_root_.GradedAlgebra 𝒜]
-  (S : HomogeneousSections 𝓑 𝒜) (M : _root_.SheafOfModules.GradedModule.{u, u, u} 𝓑)
+  (S : HomogeneousSections 𝓑 𝒜) (M : SheafOfModules.GradedModule.{u, u, u} 𝓑)
 
 /-! ### The action on a graded module -/
 
@@ -180,27 +180,27 @@ abbrev cohPiece (n : ℤ) : Type u := (cohomologyOf X p (pieceModule M n) : Type
 /-- `Hᵖ(X, −)` of a morphism of `𝒪_X`-modules, as an additive map. -/
 abbrev cohAddHom {N P : X.Modules} (φ : N ⟶ P) :
     (cohomologyOf X p N : Type u) →+ (cohomologyOf X p P : Type u) :=
-  (((moduleGlobalSections X).rightDerived p).map φ).hom.toAddMonoidHom
+  (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map φ).hom.toAddMonoidHom
 
 /-- `Hᵖ(X, −)` of a composite, read on elements. -/
 theorem cohAddHom_comp {N P Q : X.Modules} (φ : N ⟶ P) (ψ : P ⟶ Q)
     (y : (cohomologyOf X p N : Type u)) :
     cohAddHom p (φ ≫ ψ) y = cohAddHom p ψ (cohAddHom p φ y) := by
-  change (((moduleGlobalSections X).rightDerived p).map (φ ≫ ψ)).hom y = _
+  change (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map (φ ≫ ψ)).hom y = _
   rw [CategoryTheory.Functor.map_comp]
   rfl
 
 /-- `Hᵖ(X, −)` is additive, read on elements. -/
 theorem cohAddHom_add {N P : X.Modules} (φ ψ : N ⟶ P) (y : (cohomologyOf X p N : Type u)) :
     cohAddHom p (φ + ψ) y = cohAddHom p φ y + cohAddHom p ψ y := by
-  change (((moduleGlobalSections X).rightDerived p).map (φ + ψ)).hom y = _
+  change (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map (φ + ψ)).hom y = _
   rw [CategoryTheory.Functor.map_add]
   rfl
 
 /-- `Hᵖ(X, −)` sends the identity to the identity, read on elements. -/
 theorem cohAddHom_id {N : X.Modules} (y : (cohomologyOf X p N : Type u)) :
     cohAddHom p (𝟙 N) y = y := by
-  change (((moduleGlobalSections X).rightDerived p).map (𝟙 N)).hom y = _
+  change (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map (𝟙 N)).hom y = _
   rw [CategoryTheory.Functor.map_id]
   rfl
 

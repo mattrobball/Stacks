@@ -15,18 +15,20 @@ that one summand.
   `A : ι → D` with `IsZero (A i)` for every `i ≠ i₀`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- A coproduct all but one of whose summands vanish is that summand. -/
-public def coprodIsoOfSingleSupport {D : Type*} [Category D] [Preadditive D] {ι : Type*}
-    (A : ι → D) [HasCoproduct A] (i₀ : ι) (h : ∀ i, i ≠ i₀ → IsZero (A i)) :
+public def coprodIsoOfSingleSupport {D : Type*} [CategoryTheory.Category D] [CategoryTheory.Preadditive D] {ι : Type*}
+    (A : ι → D) [CategoryTheory.Limits.HasCoproduct A] (i₀ : ι) (h : ∀ i, i ≠ i₀ → CategoryTheory.Limits.IsZero (A i)) :
     ∐ A ≅ A i₀ := by
   classical
-  refine ⟨Sigma.desc (fun i => if hi : i = i₀ then eqToHom (congrArg A hi) else 0),
-    Sigma.ι A i₀, ?_, by simp⟩
-  refine Sigma.hom_ext _ _ fun i => ?_
+  refine ⟨CategoryTheory.Limits.Sigma.desc (fun i => if hi : i = i₀ then CategoryTheory.eqToHom (congrArg A hi) else 0),
+    CategoryTheory.Limits.Sigma.ι A i₀, ?_, by simp⟩
+  refine CategoryTheory.Limits.Sigma.hom_ext _ _ fun i => ?_
   by_cases hi : i = i₀
   · subst hi
     simp
@@ -35,3 +37,4 @@ public def coprodIsoOfSingleSupport {D : Type*} [Category D] [Preadditive D] {ι
 end CategoryTheory.Limits
 
 end
+end Stacks

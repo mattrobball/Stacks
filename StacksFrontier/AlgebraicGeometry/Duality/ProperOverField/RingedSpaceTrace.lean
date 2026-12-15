@@ -49,8 +49,8 @@ the locally small models.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -91,7 +91,7 @@ instance sectionsOverOpenTop_additive : (sectionsOverOpen X.toRingedSpace ⊤).A
 /-- The comparison from termwise `k`-linear global sections to `baseSectionsOverField f`, read on
 homotopy categories. -/
 def homotopyGlobalSectionsOverIso :
-    homotopyGlobalSectionsOver f ≅
+    AlgebraicGeometry.homotopyGlobalSectionsOver f ≅
       ((homotopySectionsOverOpen X.toRingedSpace ⊤ ⋙
           (ModuleCat.restrictScalars.{u} (globalRingHom f)).mapDerivedCategory :
         HomotopyCategory X.Modules (ComplexShape.up ℤ) ⥤ DerivedCategory (ModuleCat.{u} k))) :=
@@ -113,7 +113,7 @@ def homotopyGlobalSectionsOverIso :
 
 /-- The comparison `Γ(X, -) ⟶ RΓ(X, -)` for `baseSectionsOverField f`. -/
 def baseSectionsOverFieldUnit :
-    homotopyGlobalSectionsOver f ⟶ DerivedCategory.Qh ⋙ baseSectionsOverField f :=
+    AlgebraicGeometry.homotopyGlobalSectionsOver f ⟶ DerivedCategory.Qh ⋙ baseSectionsOverField f :=
   (homotopyGlobalSectionsOverIso f).hom ≫
     Functor.whiskerRight (derivedSectionsOverOpenUnit X.toRingedSpace ⊤)
       (ModuleCat.restrictScalars.{u} (globalRingHom f)).mapDerivedCategory ≫
@@ -143,14 +143,14 @@ theorem isRightDerivedFunctor_baseSectionsOverField :
 right derived functors of `k`-linear global sections, so the canonical comparison is
 invertible. -/
 def derivedGlobalSectionsOverStandardIso :
-    derivedGlobalSectionsOver f ≅ baseSectionsOverField f :=
+    AlgebraicGeometry.derivedGlobalSectionsOver f ≅ baseSectionsOverField f :=
   haveI := isRightDerivedFunctor_baseSectionsOverField f
   @asIso _ _ _ _
-    ((derivedGlobalSectionsOver f).rightDerivedDesc (derivedGlobalSectionsOverUnit f)
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f).rightDerivedDesc (AlgebraicGeometry.derivedGlobalSectionsOverUnit f)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) _
       (baseSectionsOverFieldUnit f))
     ((Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc _
-      (derivedGlobalSectionsOverUnit f) _ _ (baseSectionsOverFieldUnit f)).1
+      (AlgebraicGeometry.derivedGlobalSectionsOverUnit f) _ _ (baseSectionsOverFieldUnit f)).1
       (isRightDerivedFunctor_baseSectionsOverField f))
 
 end Standard
@@ -168,18 +168,18 @@ variable (hX₁ : HasDerivedCategory.{w₁} X.Modules) (hk₁ : HasDerivedCatego
 
 /-- `homotopyGlobalSectionsOver` at two models of `D(k)`. -/
 def homotopyGlobalSectionsOverModelEquivIso :
-    @homotopyGlobalSectionsOver k _ X f hk₁ ⋙ (modelEquiv hk₁ hk₂).functor ≅
-      @homotopyGlobalSectionsOver k _ X f hk₂ :=
+    @AlgebraicGeometry.homotopyGlobalSectionsOver k _ X f hk₁ ⋙ (modelEquiv hk₁ hk₂).functor ≅
+      @AlgebraicGeometry.homotopyGlobalSectionsOver k _ X f hk₂ :=
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Localization.compUniqFunctor _ _ _)
 
 /-- **`RΓ(X, -) : D(𝒪_X) ⥤ D(k)` does not depend on the models**: at two models of `D(𝒪_X)`
 and of `D(k)` it commutes with the comparison equivalences. -/
 def derivedGlobalSectionsOverModelEquivIso :
-    @derivedGlobalSectionsOver k _ X f hX₁ hk₁ ⋙ (modelEquiv hk₁ hk₂).functor ≅
-      (modelEquiv hX₁ hX₂).functor ⋙ @derivedGlobalSectionsOver k _ X f hX₂ hk₂ :=
+    @AlgebraicGeometry.derivedGlobalSectionsOver k _ X f hX₁ hk₁ ⋙ (modelEquiv hk₁ hk₂).functor ≅
+      (modelEquiv hX₁ hX₂).functor ⋙ @AlgebraicGeometry.derivedGlobalSectionsOver k _ X f hX₂ hk₂ :=
   rightDerivedModelIso (HomotopyCategory.quasiIso X.Modules (.up ℤ))
-    (@derivedGlobalSectionsOverUnit k _ X f hX₁ hk₁)
-    (@derivedGlobalSectionsOverUnit k _ X f hX₂ hk₂)
+    (@AlgebraicGeometry.derivedGlobalSectionsOverUnit k _ X f hX₁ hk₁)
+    (@AlgebraicGeometry.derivedGlobalSectionsOverUnit k _ X f hX₂ hk₂)
     (Localization.compUniqFunctor _ _ _) (homotopyGlobalSectionsOverModelEquivIso f hk₁ hk₂)
 
 end Models
@@ -196,7 +196,7 @@ def cohomologyBridge (n : ℤ) :
         @DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) _ _
           (HasDerivedCategory.standard _) n ⋙
         ModuleCat.restrictScalars.{u} (globalRingHom f) ≅
-      (Scheme.Modules.derivedModelEquiv X).functor ⋙ derivedGlobalSectionsOver f ⋙
+      (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} k) n :=
   letI := HasDerivedCategory.standard (ModuleCat.{u} k)
   letI := HasDerivedCategory.standard (ModuleCat.{u} (baseRing X.toRingedSpace))
@@ -211,7 +211,7 @@ def cohomologyBridge (n : ℤ) :
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (derivedGlobalSectionsOverModelEquivIso f (HasDerivedCategory.standard _)
-        (HasDerivedCategory.standard _) (Scheme.Modules.hasDerivedCategory X)
+        (HasDerivedCategory.standard _) (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
         ModuleCat.hasDerivedCategory) _ ≪≫
     Functor.associator _ _ _
 
@@ -233,7 +233,7 @@ local notation "ωM" =>
 
 /-- `H⁰(X, -) = H⁰ ∘ RΓ(X, -)` on the locally small `D(𝒪_X)`, with values in `k`-vector spaces;
 its shift sequence is `Hⁿ(X, -) = Hⁿ ∘ RΓ(X, -)`. -/
-local notation "HX" => derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat k) 0
+local notation "HX" => AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat k) 0
 
 /-- The dualizing module `ω_X = H^{-dim X}(ω_X^•)` of [Stacks, Tag 0FVV], with `ω_X^•` at the
 locally small model of `D(𝒪_X)`. -/
@@ -250,9 +250,9 @@ abbrev dualizingModuleSingle : @DerivedCategory X.Modules _ _ (HasDerivedCategor
 `ω_X^• ≅ ω_X[d]` of [Stacks, Tag 0FVZ], shifted by `-d`. -/
 def dualizingModuleSingleIso (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d) :
-    (Scheme.Modules.derivedModelEquiv X).functor.obj (dualizingModuleSingle f) ≅
+    (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj (dualizingModuleSingle f) ≅
       (ωX).obj⟦-(d : ℤ)⟧ :=
-  (Scheme.Modules.derivedModelEquivCompQIso X).app
+  (AlgebraicGeometry.Scheme.Modules.derivedModelEquivCompQIso X).app
       ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).obj ωM) ≪≫
     ((shiftFunctorCompIsoId (DerivedCategory X.Modules) (d : ℤ) (-(d : ℤ))
       (by omega)).app _).symm ≪≫
@@ -283,30 +283,30 @@ theorem bijective_map_comp_topTrace (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (Z : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _))
     (hZ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj
-      ((Scheme.Modules.derivedModelEquiv X).functor.obj Z)).IsQuasicoherent) :
+      ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj Z)).IsQuasicoherent) :
     Function.Bijective (fun β : Z ⟶ dualizingModuleSingle f =>
       (ModuleCat.restrictScalars.{u} (globalRingHom f)).map
           ((@DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) _ _
             (HasDerivedCategory.standard _) d).map ((baseSections X.toRingedSpace).map β)) ≫
         topTrace f hCM hequi d hd) := by
-  let K : quasiCoherentDerivedCategory X := ⟨(Scheme.Modules.derivedModelEquiv X).functor.obj Z, hZ⟩
+  let K : quasiCoherentDerivedCategory X := ⟨(AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj Z, hZ⟩
   let ι := (dualizingModuleSingleIso f hCM hequi d hd).hom
   have key : ∀ (a : ℤ) (ha : a = -(-(d : ℤ))), Function.Bijective
-      (fun α : DerivedCategory.Ext K.obj (ωX).obj (-(d : ℤ)) =>
+      (fun α : CategoryTheory.DerivedCategory.Ext K.obj (ωX).obj (-(d : ℤ)) =>
         (HX).shiftMap α a 0 (by omega) ≫ traceOverField f) := by
     rintro a rfl
     exact bijective_dualityPairing f K (-(d : ℤ))
   have h₁ := key d (by omega)
   have h₂ : Function.Bijective (fun β : Z ⟶ dualizingModuleSingle f =>
-      ((Scheme.Modules.derivedModelEquiv X).functor.map β ≫ ι :
-        DerivedCategory.Ext K.obj (ωX).obj (-(d : ℤ)))) :=
+      ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.map β ≫ ι :
+        CategoryTheory.DerivedCategory.Ext K.obj (ωX).obj (-(d : ℤ)))) :=
     (Iso.homToEquiv (dualizingModuleSingleIso f hCM hequi d hd)).bijective.comp
-      ((Scheme.Modules.derivedModelEquiv X).fullyFaithfulFunctor.map_bijective _ _)
+      ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).fullyFaithfulFunctor.map_bijective _ _)
   have h₃ : Function.Bijective (fun g : ((HX).shift (d : ℤ)).obj K.obj ⟶ ModuleCat.of k k =>
       ((cohomologyBridge f d).app Z).hom ≫ g) :=
     (Iso.homFromEquiv ((cohomologyBridge f d).app Z).symm).bijective
   have h₁₂ : Function.Bijective (fun β : Z ⟶ dualizingModuleSingle f =>
-      ((HX).shift (d : ℤ)).map ((Scheme.Modules.derivedModelEquiv X).functor.map β) ≫
+      ((HX).shift (d : ℤ)).map ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.map β) ≫
         (HX).shiftMap ι (d : ℤ) 0 (by omega) ≫ traceOverField f) := by
     have h := h₁.comp h₂
     refine (congrArg Function.Bijective (funext fun β => ?_)).mp h
@@ -316,7 +316,7 @@ theorem bijective_map_comp_topTrace (hCM : AlgebraicGeometry.IsCohenMacaulay X)
           ((@DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) _ _
             (HasDerivedCategory.standard _) d).map ((baseSections X.toRingedSpace).map β)) ≫
         topTrace f hCM hequi d hd) = fun β => ((cohomologyBridge f d).app Z).hom ≫
-          (((HX).shift (d : ℤ)).map ((Scheme.Modules.derivedModelEquiv X).functor.map β) ≫
+          (((HX).shift (d : ℤ)).map ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.map β) ≫
             (HX).shiftMap ι (d : ℤ) 0 (by omega) ≫ traceOverField f) := by
     funext β
     exact ((cohomologyBridge f d).hom.naturality_assoc β _)

@@ -166,7 +166,7 @@ index type is free: `isQuasicoherent_symmetricAlgebraSheaf` takes it in any `Typ
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
-  AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+  AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w t v u v' u'
 
@@ -289,7 +289,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (G : C �
 /-- Pushforward of presheaves of modules along `G`, with no change of scalars. This is
 `PresheafOfModules.pushforward₀`, which is the `PresheafOfModules.pushforward` at the identity
 used by `Stacks.SheafOfModules.PushforwardSheafification.presheafPushforwardFunctor`. -/
-noncomputable abbrev sitePushforward :
+noncomputable abbrev _root_.Stacks.PresheafOfModules.sitePushforward :
     PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat.{w} RingCat.{w}) ⥤
       PresheafOfModules.{w} (G.op ⋙ (O ⋙ forget₂ CommRingCat.{w} RingCat.{w})) :=
   pushforward₀.{w} G (O ⋙ forget₂ CommRingCat.{w} RingCat.{w})
@@ -299,50 +299,50 @@ noncomputable abbrev sitePushforward :
 /-- The identity map of underlying presheaves of abelian groups, from the pushforward of the
 presheaf of sectionwise symmetric powers to the presheaf of sectionwise symmetric powers of the
 pushforward. -/
-noncomputable def symPowPushforwardAb :
-    ((sitePushforward G (O := O)).obj (symPow n P)).presheaf ⟶
-      (symPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P)).presheaf where
-  app X := 𝟙 (((sitePushforward G (O := O)).obj (symPow n P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.symPowPushforwardAb :
+    ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf ⟶
+      (Stacks.PresheafOfModules.symPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P)).presheaf where
+  app X := 𝟙 (((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- The inverse of `PresheafOfModules.symPowPushforwardAb`, again the identity on sections. -/
-noncomputable def symPowPushforwardAbInv :
-    (symPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P)).presheaf ⟶
-      ((sitePushforward G (O := O)).obj (symPow n P)).presheaf where
-  app X := 𝟙 ((symPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.symPowPushforwardAbInv :
+    (Stacks.PresheafOfModules.symPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P)).presheaf ⟶
+      ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf where
+  app X := 𝟙 ((Stacks.PresheafOfModules.symPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- **The presheaf of sectionwise symmetric powers commutes with pushforward along an arbitrary
 functor.** The comparison is the identity on sections. -/
-noncomputable def symPowPushforwardIso :
-    (sitePushforward G (O := O)).obj (symPow n P) ≅
-      symPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P) where
-  hom := homMk (symPowPushforwardAb G n P) (fun _ _ _ => rfl)
-  inv := homMk (symPowPushforwardAbInv G n P) (fun _ _ _ => rfl)
+noncomputable def _root_.Stacks.PresheafOfModules.symPowPushforwardIso :
+    (Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.symPow n P) ≅
+      Stacks.PresheafOfModules.symPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P) where
+  hom := homMk (Stacks.PresheafOfModules.symPowPushforwardAb G n P) (fun _ _ _ => rfl)
+  inv := homMk (Stacks.PresheafOfModules.symPowPushforwardAbInv G n P) (fun _ _ _ => rfl)
   hom_inv_id := by ext X x; rfl
   inv_hom_id := by ext X x; rfl
 
 /-- The comparison of sectionwise symmetric powers is the identity on sections. -/
 @[simp]
-theorem symPowPushforwardAb_app (X : Cᵒᵖ) : (symPowPushforwardAb G n P).app X =
-    𝟙 (((sitePushforward G (O := O)).obj (symPow n P)).presheaf.obj X) := rfl
+theorem _root_.Stacks.PresheafOfModules.symPowPushforwardAb_app (X : Cᵒᵖ) : (Stacks.PresheafOfModules.symPowPushforwardAb G n P).app X =
+    𝟙 (((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf.obj X) := rfl
 
 /-! #### Exterior powers -/
 
 /-- The identity map of underlying presheaves of abelian groups, from the pushforward of the
 presheaf of sectionwise exterior powers to the presheaf of sectionwise exterior powers of the
 pushforward. -/
-noncomputable def extPowPushforwardAb :
-    ((sitePushforward G (O := O)).obj (extPow n P)).presheaf ⟶
-      (extPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P)).presheaf where
-  app X := 𝟙 (((sitePushforward G (O := O)).obj (extPow n P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.extPowPushforwardAb :
+    ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf ⟶
+      (Stacks.PresheafOfModules.extPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P)).presheaf where
+  app X := 𝟙 (((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- The inverse of `PresheafOfModules.extPowPushforwardAb`, again the identity on sections. -/
-noncomputable def extPowPushforwardAbInv :
-    (extPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P)).presheaf ⟶
-      ((sitePushforward G (O := O)).obj (extPow n P)).presheaf where
-  app X := 𝟙 ((extPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.extPowPushforwardAbInv :
+    (Stacks.PresheafOfModules.extPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P)).presheaf ⟶
+      ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf where
+  app X := 𝟙 ((Stacks.PresheafOfModules.extPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- **The presheaf of sectionwise exterior powers commutes with pushforward along an arbitrary
@@ -353,18 +353,18 @@ As in `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SlicePowerRestriction`, t
 `PresheafOfModules.isoMk`: the latter asks for isomorphisms of the `ModuleCat` objects, whose
 `Module` instance is reached through `exteriorPower`, a submodule of a quotient algebra, and the
 resulting `isDefEq` query exhausts the heartbeat budget. -/
-noncomputable def extPowPushforwardIso :
-    (sitePushforward G (O := O)).obj (extPow n P) ≅
-      extPow (O := G.op ⋙ O) n ((sitePushforward G (O := O)).obj P) where
-  hom := homMk (extPowPushforwardAb G n P) (fun _ _ _ => rfl)
-  inv := homMk (extPowPushforwardAbInv G n P) (fun _ _ _ => rfl)
+noncomputable def _root_.Stacks.PresheafOfModules.extPowPushforwardIso :
+    (Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.extPow n P) ≅
+      Stacks.PresheafOfModules.extPow (O := G.op ⋙ O) n ((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj P) where
+  hom := homMk (Stacks.PresheafOfModules.extPowPushforwardAb G n P) (fun _ _ _ => rfl)
+  inv := homMk (Stacks.PresheafOfModules.extPowPushforwardAbInv G n P) (fun _ _ _ => rfl)
   hom_inv_id := by ext X x; rfl
   inv_hom_id := by ext X x; rfl
 
 /-- The comparison of sectionwise exterior powers is the identity on sections. -/
 @[simp]
-theorem extPowPushforwardAb_app (X : Cᵒᵖ) : (extPowPushforwardAb G n P).app X =
-    𝟙 (((sitePushforward G (O := O)).obj (extPow n P)).presheaf.obj X) := rfl
+theorem _root_.Stacks.PresheafOfModules.extPowPushforwardAb_app (X : Cᵒᵖ) : (Stacks.PresheafOfModules.extPowPushforwardAb G n P).app X =
+    𝟙 (((Stacks.PresheafOfModules.sitePushforward G (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf.obj X) := rfl
 
 end SitePushforward
 
@@ -377,18 +377,18 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- `SymmetricAlgebra.symmetricPowerZeroEquiv` with its type spelled at the sections of
 `PresheafOfModules.unit` and of `PresheafOfModules.symPow`. -/
-noncomputable def symPowZeroApp (X : Cᵒᵖ) :
+noncomputable def _root_.Stacks.PresheafOfModules.symPowZeroApp (X : Cᵒᵖ) :
     (PresheafOfModules.unit (O ⋙ forget₂ _ RingCat)).obj X ≃ₗ[(O ⋙ forget₂ _ RingCat).obj X]
-      (symPow 0 F).obj X :=
-  SymmetricAlgebra.symmetricPowerZeroEquiv _ _
+      (Stacks.PresheafOfModules.symPow 0 F).obj X :=
+  Stacks.SymmetricAlgebra.symmetricPowerZeroEquiv _ _
 
 /-- **The zeroth sectionwise symmetric power is the free presheaf of modules of rank one.**
 The symmetric analogue of `PresheafOfModules.extPowZeroIso`. -/
-noncomputable def symPowZeroIso :
-    PresheafOfModules.unit (O ⋙ forget₂ _ RingCat) ≅ symPow 0 F :=
-  PresheafOfModules.isoMk (fun X => (symPowZeroApp F X).toModuleIso) fun {X Y} f => by
+noncomputable def _root_.Stacks.PresheafOfModules.symPowZeroIso :
+    PresheafOfModules.unit (O ⋙ forget₂ _ RingCat) ≅ Stacks.PresheafOfModules.symPow 0 F :=
+  PresheafOfModules.isoMk (fun X => (Stacks.PresheafOfModules.symPowZeroApp F X).toModuleIso) fun {X Y} f => by
     refine ModuleCat.hom_ext (LinearMap.ext fun r => Subtype.ext ?_)
-    exact (SymmetricAlgebra.mapₛₗ_algebraMap ((O ⋙ forget₂ _ RingCat).map f).hom
+    exact (Stacks.SymmetricAlgebra.mapₛₗ_algebraMap ((O ⋙ forget₂ _ RingCat).map f).hom
       (F.restrictₛₗ f) r).symm
 
 end SymPowZero
@@ -402,24 +402,24 @@ open PresheafOfModules
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
 
 /-- The sheafification of the zeroth sectionwise symmetric power is the structure sheaf. The
 symmetric analogue of `SheafOfModules.sheafifyExtPowZeroIso`. -/
-noncomputable def sheafifySymPowZeroIso :
-    (moduleSheafification J a).obj (symPow 0 F) ≅ SheafOfModules.unit (toRingCat J Osharp) :=
-  (moduleSheafification J a).mapIso (symPowZeroIso F).symm ≪≫
-    sheafificationObjUnitIso (toRingCatMap J a)
+noncomputable def _root_.Stacks.SheafOfModules.sheafifySymPowZeroIso :
+    (Stacks.PresheafOfModules.moduleSheafification J a).obj (Stacks.PresheafOfModules.symPow 0 F) ≅ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (Stacks.PresheafOfModules.moduleSheafification J a).mapIso (Stacks.PresheafOfModules.symPowZeroIso F).symm ≪≫
+    Stacks.PresheafOfModules.sheafificationObjUnitIso (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
 
 /-- **The degree-zero piece of the sheafified sectionwise symmetric algebra is the structure
 sheaf.** This is what Tag 01CJ does not supply: it presents only the powers of degree at least
 one. -/
-noncomputable def sectionwiseSymmetricPieceZeroIso :
-    (sectionwiseSymmetricAlgebra J a F).piece 0 ≅ SheafOfModules.unit (toRingCat J Osharp) :=
-  sheafifySymPowZeroIso J a F
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseSymmetricPieceZeroIso :
+    (Stacks.SheafOfModules.sectionwiseSymmetricAlgebra J a F).piece 0 ≅ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  Stacks.SheafOfModules.sheafifySymPowZeroIso J a F
 
 end SheafOfModules
 
@@ -437,7 +437,7 @@ variable {Cs : Type u} [Category.{v} Cs] {Ct : Type u'} [Category.{v'} Ct]
   [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
   [Js.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Js AddCommGrpCat.{w}]
-  (M : _root_.SheafOfModules.{w} (toRingCat Jt Osharp)) (n : ℕ)
+  (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Jt Osharp)) (n : ℕ)
 
 /-- The pushforward of the sheaf of commutative rings along `G`. Composing it with the forgetful
 functor to `RingCat` gives
@@ -448,37 +448,37 @@ noncomputable abbrev pushforwardCommRingSheaf : Sheaf Js CommRingCat.{w} :=
 
 /-- **The sheafified sectionwise symmetric power commutes with pushforward.** -/
 noncomputable def sectionwiseSymmetricPowerPushforwardIso :
-    (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj
-        ((_root_.SheafOfModules.sectionwiseSymmetricAlgebra Jt (𝟙 Osharp.obj) M.val).piece
+    (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj
+        ((sectionwiseSymmetricAlgebra Jt (𝟙 Osharp.obj) M.val).piece
           (n : ℤ)) ≅
-      (_root_.SheafOfModules.sectionwiseSymmetricAlgebra Js
+      (sectionwiseSymmetricAlgebra Js
         (𝟙 (pushforwardCommRingSheaf Js G (Osharp := Osharp)).obj)
-        ((sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M).val).piece (n : ℤ) :=
-  (pushforwardSheafifyIso.{w} Js G (toRingCat Jt Osharp) (symPow n M.val)).symm ≪≫
-    (sheafification.{w} (𝟙 (pushforwardRingSheaf Js G (toRingCat Jt Osharp)).obj)).mapIso
-      (symPowPushforwardIso G n M.val)
+        ((sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M).val).piece (n : ℤ) :=
+  (pushforwardSheafifyIso.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp) (PresheafOfModules.symPow n M.val)).symm ≪≫
+    (PresheafOfModules.sheafification.{w} (𝟙 (pushforwardRingSheaf Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)).mapIso
+      (PresheafOfModules.symPowPushforwardIso G n M.val)
 
 /-- **The sheafified sectionwise exterior power commutes with pushforward.** -/
 noncomputable def sectionwiseExteriorPowerPushforwardIso :
-    (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj
-        ((_root_.SheafOfModules.sectionwiseExteriorAlgebra Jt (𝟙 Osharp.obj) M.val).piece
+    (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj
+        ((sectionwiseExteriorAlgebra Jt (𝟙 Osharp.obj) M.val).piece
           (n : ℤ)) ≅
-      (_root_.SheafOfModules.sectionwiseExteriorAlgebra Js
+      (sectionwiseExteriorAlgebra Js
         (𝟙 (pushforwardCommRingSheaf Js G (Osharp := Osharp)).obj)
-        ((sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M).val).piece (n : ℤ) :=
-  (pushforwardSheafifyIso.{w} Js G (toRingCat Jt Osharp) (extPow n M.val)).symm ≪≫
-    (sheafification.{w} (𝟙 (pushforwardRingSheaf Js G (toRingCat Jt Osharp)).obj)).mapIso
-      (extPowPushforwardIso G n M.val)
+        ((sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M).val).piece (n : ℤ) :=
+  (pushforwardSheafifyIso.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp) (PresheafOfModules.extPow n M.val)).symm ≪≫
+    (PresheafOfModules.sheafification.{w} (𝟙 (pushforwardRingSheaf Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj)).mapIso
+      (PresheafOfModules.extPowPushforwardIso G n M.val)
 
 section Symmetric
 
-variable (A : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat Jt Osharp))
+variable (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp))
   (gen : M ⟶ A.piece 1)
-  (hA : _root_.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A gen)
-  (B : _root_.SheafOfModules.GradedAlgebra.{w, w}
-    (toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
-  (gen' : (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
-  (hB : _root_.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B gen')
+  (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
+  (B : GradedAlgebra.{w, w}
+    (CategoryTheory.Sheaf.toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
+  (gen' : (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
+  (hB : GradedAlgebra.IsSymmetricAlgebra B gen')
 
 /-- **Pushforward along a continuous and cocontinuous functor of sites commutes with the
 symmetric power**, for an arbitrary symmetric algebra `A` of `M` on the target site and an
@@ -490,38 +490,38 @@ universal properties arguments. `B` may always be taken to be the source site's 
 symmetric algebra, whose universal property is
 `SheafOfModules.isSymmetricAlgebra_sectionwiseSymmetricAlgebra_val`. -/
 noncomputable def symmetricPowerPushforwardIso :
-    (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj (A.piece (n : ℤ)) ≅
+    (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj (A.piece (n : ℤ)) ≅
       B.piece (n : ℤ) :=
-  (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).mapIso
-      (_root_.SheafOfModules.symmetricPieceIso M A gen hA (n : ℤ)).symm ≪≫
+  (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).mapIso
+      (symmetricPieceIso M A gen hA (n : ℤ)).symm ≪≫
     sectionwiseSymmetricPowerPushforwardIso Js G M n ≪≫
-      _root_.SheafOfModules.symmetricPieceIso (J := Js)
+      symmetricPieceIso (J := Js)
         (Osharp := pushforwardCommRingSheaf Js G (Osharp := Osharp))
-        ((sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M) B gen' hB (n : ℤ)
+        ((sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M) B gen' hB (n : ℤ)
 
 end Symmetric
 
 section Exterior
 
-variable (A : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat Jt Osharp))
+variable (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp))
   (gen : M ⟶ A.piece 1)
-  (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
-  (B : _root_.SheafOfModules.GradedAlgebra.{w, w}
-    (toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
-  (gen' : (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
-  (hB : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
+  (hA : GradedAlgebra.IsExteriorAlgebra A gen)
+  (B : GradedAlgebra.{w, w}
+    (CategoryTheory.Sheaf.toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
+  (gen' : (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
+  (hB : GradedAlgebra.IsExteriorAlgebra B gen')
 
 /-- **Pushforward along a continuous and cocontinuous functor of sites commutes with the
 exterior power**, for an arbitrary pair of exterior algebras. -/
 noncomputable def exteriorPowerPushforwardIso :
-    (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj (A.piece (n : ℤ)) ≅
+    (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj (A.piece (n : ℤ)) ≅
       B.piece (n : ℤ) :=
-  (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).mapIso
-      (_root_.SheafOfModules.exteriorPieceIso M A gen hA (n : ℤ)).symm ≪≫
+  (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).mapIso
+      (exteriorPieceIso M A gen hA (n : ℤ)).symm ≪≫
     sectionwiseExteriorPowerPushforwardIso Js G M n ≪≫
-      _root_.SheafOfModules.exteriorPieceIso (J := Js)
+      exteriorPieceIso (J := Js)
         (Osharp := pushforwardCommRingSheaf Js G (Osharp := Osharp))
-        ((sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M) B gen' hB (n : ℤ)
+        ((sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M) B gen' hB (n : ℤ)
 
 end Exterior
 
@@ -591,20 +591,20 @@ presentation.** This is Tag 01CJ for the degrees at least one, through
 identification of the symmetric algebra with the structure sheaf. -/
 theorem nonempty_presentation_symmetricPower {Y : RingedSpace.{u, u}}
     {M : _root_.SheafOfModules.{u} (structureSheafRing Y)} (q : M.Presentation)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Y.carrier) M) (n : ℕ) :
     Nonempty (A.symmetricPower n).Presentation := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact ⟨presentationOfIso
-      ((_root_.SheafOfModules.symmetricPieceIso M A.symmetric A.symmetricGenerator
+      ((symmetricPieceIso M A.symmetric A.symmetricGenerator
         A.symmetric_isSymmetricAlgebra 0).symm ≪≫
-        _root_.SheafOfModules.sectionwiseSymmetricPieceZeroIso
+        SheafOfModules.sectionwiseSymmetricPieceZeroIso
           (Opens.grothendieckTopology Y.carrier) (𝟙 Y.sheaf.obj) M.val).symm presentationUnit⟩
   · obtain ⟨T, ι₂, ι₁, -, -, -, -, hT₃, hex, hepi, ⟨e₁⟩, ⟨e₂⟩⟩ :=
       exists_free_symmetricPower_presentation
-        (S := ShortComplex.mk q.relationsHom q.generators.π q.relationsHom_comp_π)
-        (ShortComplex.exact_of_g_is_cokernel _ q.isColimitRelationsHom) q.generators.epi
-        (_root_.SheafOfModules.ringedSpaceAlgebras Y _) A
+        (S := ShortComplex.mk (SheafOfModules.Presentation.relationsHom q) q.generators.π (SheafOfModules.Presentation.relationsHom_comp_π q))
+        (ShortComplex.exact_of_g_is_cokernel _ (SheafOfModules.Presentation.isColimitRelationsHom q)) q.generators.epi
+        (ringedSpaceAlgebras Y _) A
         q.relations.I q.generators.I (Iso.refl _) (Iso.refl _) n hn
     rw [← hT₃]
     exact nonempty_presentation_of_exact_free hex hepi e₁ e₂
@@ -616,16 +616,16 @@ identification is the field
 `SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorPieceZeroIsoUnit` of the bundle. -/
 theorem nonempty_presentation_exteriorPower {Y : RingedSpace.{u, u}}
     {M : _root_.SheafOfModules.{u} (structureSheafRing Y)} (q : M.Presentation)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Y.carrier) M) (n : ℕ) :
     Nonempty (A.exteriorPower n).Presentation := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact ⟨presentationOfIso A.exteriorPieceZeroIsoUnit.symm presentationUnit⟩
   · obtain ⟨T, ι₂, ι₁, -, -, -, -, hT₃, hex, hepi, ⟨e₁⟩, ⟨e₂⟩⟩ :=
       exists_free_exteriorPower_presentation
-        (S := ShortComplex.mk q.relationsHom q.generators.π q.relationsHom_comp_π)
-        (ShortComplex.exact_of_g_is_cokernel _ q.isColimitRelationsHom) q.generators.epi
-        (_root_.SheafOfModules.ringedSpaceAlgebras Y _) A
+        (S := ShortComplex.mk (SheafOfModules.Presentation.relationsHom q) q.generators.π (SheafOfModules.Presentation.relationsHom_comp_π q))
+        (ShortComplex.exact_of_g_is_cokernel _ (SheafOfModules.Presentation.isColimitRelationsHom q)) q.generators.epi
+        (ringedSpaceAlgebras Y _) A
         q.relations.I q.generators.I (Iso.refl _) (Iso.refl _) n hn
     rw [← hT₃]
     exact nonempty_presentation_of_exact_free hex hepi e₁ e₂
@@ -691,13 +691,13 @@ variable (F : _root_.SheafOfModules.{u} (structureSheafRing X))
 
 /-- The chosen package of algebras of the restriction of `F` to the open subspace `U`. -/
 noncomputable abbrev openSubspaceAlgebras :
-    _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology (openSubspace U).carrier)
       ((openSubspaceEquiv U).functor.obj (F.over U)) :=
-  _root_.SheafOfModules.ringedSpaceAlgebras (openSubspace U)
+  ringedSpaceAlgebras (openSubspace U)
     ((openSubspaceEquiv U).functor.obj (F.over U))
 
-variable (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **A presentation of `F` over an open presents every symmetric power of `F` over that same
@@ -707,7 +707,7 @@ further shrinking happens in any degree. -/
 theorem nonempty_presentation_symmetricPower_over
     (p : (F.over U).Presentation) (n : ℕ) :
     Nonempty ((A.symmetricPower n).over U).Presentation := by
-  have hB := _root_.SheafOfModules.isSymmetricAlgebra_sectionwiseSymmetricAlgebra_val
+  have hB := isSymmetricAlgebra_sectionwiseSymmetricAlgebra_val
     (J := (Opens.grothendieckTopology X.carrier).over U) (Osharp := X.sheaf.over U) (F.over U)
   obtain ⟨q⟩ := nonempty_presentation_symmetricPower
     (p.map (openSubspaceEquiv U).functor
@@ -728,7 +728,7 @@ open.** -/
 theorem nonempty_presentation_exteriorPower_over
     (p : (F.over U).Presentation) (n : ℕ) :
     Nonempty ((A.exteriorPower n).over U).Presentation := by
-  have hB := _root_.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra_val
+  have hB := isExteriorAlgebra_sectionwiseExteriorAlgebra_val
     (J := (Opens.grothendieckTopology X.carrier).over U) (Osharp := X.sheaf.over U) (F.over U)
   obtain ⟨q⟩ := nonempty_presentation_exteriorPower
     (p.map (openSubspaceEquiv U).functor
@@ -750,7 +750,7 @@ section Conclusions
 
 variable {X : RingedSpace.{u, u}} (F : _root_.SheafOfModules.{u} (structureSheafRing X))
   [F.IsQuasicoherent]
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **Each symmetric power of a quasi-coherent sheaf of modules on a ringed space is

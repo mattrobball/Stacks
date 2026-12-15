@@ -50,9 +50,10 @@ is still `B`.
 * [Stacks Project, Tag 086X](https://stacks.math.columbia.edu/tag/086X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
@@ -68,9 +69,10 @@ instance isDirected_subtype_le {α : Type*} [Preorder α] [IsDirected α (· ≤
   exact ⟨⟨m, x.property.trans hxm⟩, hxm, hym⟩
 
 namespace AlgebraicGeometry.Space.MorphismDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 /-- The source of an affine morphism of algebraic spaces into a quasi-compact, quasi-separated
@@ -250,9 +252,10 @@ condition on the size of the index; the descent results then take the explicit
 hypothesis `hb : AlgebraicGeometry.Space.IsSiteSmall B S hS D.base`. -/
 
 namespace AlgebraicGeometry.Space.MorphismDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- The indices of a morphism descent system at or beyond its distinguished stage. -/
@@ -468,9 +471,10 @@ end AlgebraicGeometry.Space.MorphismDescentSituation
 
 
 namespace AlgebraicGeometry.Space.MorphismDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 /-- **Stacks 0851.** In the situation of Stacks 084W, if the base change `f` of `f₀` to the
@@ -484,3 +488,4 @@ theorem exists_isSeparated_mapAt_of_isSeparated_mapLimit (hf : IsSeparated B S h
 end AlgebraicGeometry.Space.MorphismDescentSystem
 
 end
+end Stacks

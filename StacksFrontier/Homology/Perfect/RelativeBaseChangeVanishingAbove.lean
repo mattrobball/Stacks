@@ -43,9 +43,10 @@ over a polynomial presentation `P = R[x₁, …, xₙ] ↠ B`, shortening it on 
 * [Stacks Project, Tag 064S](https://stacks.math.columbia.edu/tag/064S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 universe u
@@ -64,7 +65,7 @@ theorem exists_pow_smul_eq_zero_of_restrictScalars {P B : Type u} [CommRing P] [
         ((ModuleCat.restrictScalars α).mapDerivedCategory.obj E))))
     (x : (DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj E) :
     ∃ k : ℕ, α g₀ ^ k • x = 0 := by
-  let e := ((ModuleCat.restrictScalars α).mapDerivedCategoryHomologyIso i).app E
+  let e := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars α) i)).app E
   rw [LocalizedModule.subsingleton_iff] at h
   obtain ⟨r, ⟨k, rfl⟩, hr⟩ := h (e.inv.hom x)
   refine ⟨k, ?_⟩
@@ -86,7 +87,7 @@ to `R` with `Hⁱ(E|_R ⊗^𝐋_R R₀) = 0` for `i > b`. For every prime `p` of
 theorem exists_forall_pow_smul_eq_zero_of_isRelativelyPseudoCoherent {R B R₀ : Type u}
     [CommRing R] [CommRing B] [CommRing R₀] [Algebra R B] [Algebra.FiniteType R B]
     (E : DerivedCategory (ModuleCat.{u} B))
-    (hE : ∀ m : ℤ, _root_.PseudoCoherence.IsRelativelyPseudoCoherentFrom (R := R) E m)
+    (hE : ∀ m : ℤ, PseudoCoherence.IsRelativelyPseudoCoherentFrom (R := R) E m)
     (π : R →+* R₀) (hπ : Function.Surjective π) (b : ℤ)
     (hb : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R₀) i).obj
       ((totalDerivedExtensionScalars.{u, u, u} π).functor.obj
@@ -165,17 +166,17 @@ presentation, then [Stacks, Tag 0561]). -/
 theorem finitePresentation_homology_zero_of_isRelativelyPseudoCoherent {R B : Type u}
     [CommRing R] [CommRing B] [Algebra R B] [Algebra.FiniteType R B]
     (E : DerivedCategory (ModuleCat.{u} B))
-    (hE : _root_.PseudoCoherence.IsRelativelyPseudoCoherentFrom (R := R) E (-1))
+    (hE : PseudoCoherence.IsRelativelyPseudoCoherentFrom (R := R) E (-1))
     (hvan : ∀ i : ℤ, 0 < i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj E)) :
     Module.FinitePresentation B ((DerivedCategory.homologyFunctor (ModuleCat.{u} B) 0).obj E) := by
   obtain ⟨n, α, hα⟩ :=
     (Algebra.FiniteType.iff_quotient_mvPolynomial'' (R := R) (S := B)).mp inferInstance
   let K' := (ModuleCat.restrictScalars α.toRingHom).mapDerivedCategory.obj E
-  have h := _root_.PseudoCoherence.finitePresentation_homology_succ_of_isPseudoCoherentFrom K' (-1)
+  have h := PseudoCoherence.finitePresentation_homology_succ_of_isPseudoCoherentFrom K' (-1)
     (hE n α hα) fun i hi => StacksDraft.isZero_homology_restrictScalars α.toRingHom E i
       (hvan i (by omega))
   rw [show (-1 : ℤ) + 1 = 0 by norm_num] at h
-  let e := ((ModuleCat.restrictScalars α.toRingHom).mapDerivedCategoryHomologyIso 0).app E
+  let e := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars α.toRingHom) 0)).app E
   let : Algebra (MvPolynomial (Fin n) R) B := α.toRingHom.toAlgebra
   have : Algebra.FiniteType (MvPolynomial (Fin n) R) B :=
     Algebra.FiniteType.of_surjective (Algebra.ofId _ B) hα
@@ -201,3 +202,4 @@ theorem finitePresentation_homology_zero_of_isRelativelyPseudoCoherent {R B : Ty
 end StacksDraft.Perfect
 
 end
+end Stacks

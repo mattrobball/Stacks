@@ -38,15 +38,17 @@ This is the step of the proof of Stacks 05ZT which maps the chart thickenings to
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 
 /-- A chart diagram `g : W ⟶ V` restricted to a Zariski open `O` of `V` and its preimage
@@ -80,8 +82,8 @@ theorem ChartDiagram.restrictChartOpens_comm (d : ChartDiagram B S hS X.obj Y.ob
   apply B.inclusion.map_injective
   change (chartScheme d.U).homOfLE ((Opens.map d.schemeMap.base).map i).le ≫
       (d.schemeMap ∣_ O) = (d.schemeMap ∣_ O') ≫ (chartScheme d.V).homOfLE i.le
-  rw [← cancel_mono (Scheme.Opens.ι O), Category.assoc, Category.assoc, morphismRestrict_ι,
-    Scheme.homOfLE_ι, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι]
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι O), Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+    AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 section Naturality
 
@@ -122,9 +124,9 @@ theorem restrictChartOpens_comm_of_comm (O : (chartScheme d.V).Opens) :
   change ((chartScheme d'.U).homOfLE (preimage_le_preimage_of_comm d d' i j h O) ≫
       (chartSchemeMap i ∣_ (d.schemeMap ⁻¹ᵁ O))) ≫ (d.schemeMap ∣_ O) =
     (d'.schemeMap ∣_ (chartSchemeMap j ⁻¹ᵁ O)) ≫ (chartSchemeMap j ∣_ O)
-  rw [← cancel_mono (Scheme.Opens.ι O)]
-  simp only [Category.assoc, morphismRestrict_ι, morphismRestrict_ι_assoc,
-    Scheme.homOfLE_ι_assoc]
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι O)]
+  simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι_assoc,
+    AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
   rw [chartSchemeMap_comp_schemeMap d d' i j h]
 
 end Naturality
@@ -132,8 +134,9 @@ end Naturality
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable {Z : AlgebraicSpaces B S hS} {k : X ⟶ Z}
   (φ : (smallEtaleRingedToposHom B S hS k).toToposHom.inverseImageRing.obj
@@ -204,7 +207,7 @@ theorem chartBaseRingHom_naturality (d : ChartDiagram B S hS X.obj Z.obj k.hom)
   have hΓ : O'.topIso.inv ((chartScheme d.V).presheaf.map i.op a) =
       (smallEtaleRingedTopos B S hS Z).O.obj.map ((chartOpens B S hS d.V).map i).op
         (O.topIso.inv a) :=
-    ConcreteCategory.congr_hom ((Scheme.restrictFunctorΓ (X := chartScheme d.V)).inv.naturality
+    ConcreteCategory.congr_hom ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme d.V)).inv.naturality
       i.op) a
   exact inverseImageHomChartRingHom_naturality_of_eq E φ (d.restrictChartOpens O)
     (d.restrictChartOpens O') ((chartOpens B S hS d.U).map ((Opens.map d.schemeMap.base).map i))
@@ -254,7 +257,7 @@ theorem chartRealizedSchemeMap_comp_chartRealizedSchemeToBase
       d'.g ≫ (SmallEtale.toOver B S hS Z.obj).map j) :
     E.chartRealizedSchemeMap i ≫ E.chartRealizedSchemeToBase φ hφ d =
       E.chartRealizedSchemeToBase φ hφ d' ≫ chartSchemeMap j := by
-  refine Scheme.Hom.ext ?_ (fun O ↦ ?_)
+  refine AlgebraicGeometry.Scheme.Hom.ext ?_ (fun O ↦ ?_)
   · change (chartSchemeMap i ≫ d.schemeMap).base = (d'.schemeMap ≫ chartSchemeMap j).base
     exact congrArg (fun q ↦ q.base) (chartSchemeMap_comp_schemeMap d d' i j h)
   ext a
@@ -276,3 +279,4 @@ theorem chartRealizedSchemeMap_comp_chartRealizedSchemeToBase
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

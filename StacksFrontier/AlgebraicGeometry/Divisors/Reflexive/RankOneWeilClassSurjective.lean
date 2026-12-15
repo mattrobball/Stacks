@@ -41,15 +41,17 @@ the rule the tag states.
 * [Stacks Project, Tag 0EBL](https://stacks.math.columbia.edu/tag/0EBL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
 
 /-- **The surjectivity clause of [Stacks, Tag 0EBM].**  Every Weil divisor class is the class of
 a rank one coherent reflexive `𝒪_X`-module. -/
@@ -101,8 +103,8 @@ Multiplication and unit are those of
 class whose Weil divisor class is `-[ℱ]`. -/
 @[instance_reducible,
   stacks 0EBL "the abelian group law on isomorphism classes of rank 1 coherent reflexive modules"]
-noncomputable def rankOneSkeletonCommGroup (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] :
+noncomputable def rankOneSkeletonCommGroup (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] :
     CommGroup (Skeleton (RankOneReflexiveModules X)) where
   __ := rankOneSkeletonCommMonoid X
   inv c := (Equiv.ofBijective _ rankOneSkeletonToWeilClass_bijective).symm
@@ -114,11 +116,12 @@ noncomputable def rankOneSkeletonCommGroup (X : Scheme.{u}) [IsIntegral X]
 
 /-- The multiplication and the unit of `rankOneSkeletonCommGroup` are those of
 `rankOneSkeletonCommMonoid`. -/
-theorem rankOneSkeletonCommGroup_toCommMonoid (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] :
+theorem rankOneSkeletonCommGroup_toCommMonoid (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] :
     (rankOneSkeletonCommGroup X).toCommMonoid = rankOneSkeletonCommMonoid X :=
   rfl
 
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

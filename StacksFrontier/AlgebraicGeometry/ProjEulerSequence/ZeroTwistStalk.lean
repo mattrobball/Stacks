@@ -76,7 +76,7 @@ attribute [local instance] fiberModule stalkModuleDegreeZeroModuleAt
 over the structure-sheaf stalk: the stalk acts on both sides through
 `AlgebraicGeometry.Proj.stalkIso'`. -/
 def twistZeroStalkLinearEquiv (x : ProjectiveSpectrum.top 𝒮) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 0) x
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x
       ≃ₗ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x]
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x where
   toFun z := (Proj.stalkIso' 𝒮 x).symm ((degreeZeroModuleAtZeroEquiv 𝒮 x).symm z)
@@ -97,10 +97,10 @@ def twistZeroStalkLinearEquiv (x : ProjectiveSpectrum.top 𝒮) :
 with `m` and `s` of the same degree is an element of the local ring at `x`, and that is already
 the identification. -/
 def twistingSheafZeroStalkEquiv (x : ProjectiveSpectrum.top 𝒮) :
-    associatedModuleSheafStalk 𝒮 (twistGrading (S := S) 𝒮 0) x
+    associatedModuleSheafStalk 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x
       ≃ₗ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x]
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x :=
-  (associatedModuleSheafStalkLinearEquiv 𝒮 (twistGrading (S := S) 𝒮 0) x).trans
+  (associatedModuleSheafStalkLinearEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x).trans
     (twistZeroStalkLinearEquiv 𝒮 x)
 
 /-- **The computation rule at a stalk**: if a section `a` of `𝒪(0)` over a neighbourhood of `x`
@@ -109,21 +109,21 @@ has value `z` at `x`, its germ is sent to the element of the local ring at `x` w
 theorem val_twistingSheafZeroStalkEquiv_germ (x : ProjectiveSpectrum.top 𝒮)
     (U : Opens (ProjectiveSpectrum.top 𝒮)) (hxU : x ∈ U)
     (a : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮
-      (twistGrading (S := S) 𝒮 0)).val.obj (op U))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0)).val.obj (op U))
     {z : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x}
     (ha : ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
-        (twistGrading (S := S) 𝒮 0) U).toFun a).val ⟨x, hxU⟩ = z) :
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) U).toFun a).val ⟨x, hxU⟩ = z) :
     HomogeneousLocalization.val (Proj.stalkIso' 𝒮 x
         (twistingSheafZeroStalkEquiv 𝒮 x
-          (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 0) x U hxU a))) = z := by
+          (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x U hxU a))) = z := by
   have h : twistingSheafZeroStalkEquiv 𝒮 x
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 0) x U hxU a) =
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x U hxU a) =
       (Proj.stalkIso' 𝒮 x).symm ((degreeZeroModuleAtZeroEquiv 𝒮 x).symm
-        (associatedModuleSheafStalkEquiv 𝒮 (twistGrading (S := S) 𝒮 0) x
-          (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 0) x U hxU a))) := rfl
+        (associatedModuleSheafStalkEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x
+          (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x U hxU a))) := rfl
   rw [h, RingEquiv.apply_symm_apply]
   exact (val_degreeZeroModuleAtZeroEquiv_symm 𝒮 x _).trans
-    ((associatedModuleSheafStalkEquiv_germ 𝒮 (twistGrading (S := S) 𝒮 0) x U hxU a).trans ha)
+    ((associatedModuleSheafStalkEquiv_germ 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x U hxU a).trans ha)
 
 end Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 

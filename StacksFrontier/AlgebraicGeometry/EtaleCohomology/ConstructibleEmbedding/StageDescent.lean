@@ -54,17 +54,17 @@ theorem stage_naturality {i j : P.indexTypeᵒᵖ} (φ : i ⟶ j) :
 /-- The comparison `f_{i,*} 𝓛_{Y_i}(M) ⟶ f_* 𝓛_Y(M)` of a stage with the limit. -/
 def stageMap (i : P.indexTypeᵒᵖ) :
     (etaleModuleDirectImage.{u, r} Λ (stage P i)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M) ⟶
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M) ⟶
       (etaleModuleDirectImage.{u, r} Λ f).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M) :=
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M) :=
   locallyConstantPushforwardMap Λ M (stage P i) f (P.limitCone.app i) (P.compatible i).symm
 
 /-- The comparison between two stages. -/
 def transitionMap {i j : P.indexTypeᵒᵖ} (φ : i ⟶ j) :
     (etaleModuleDirectImage.{u, r} Λ (stage P j)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj j) M) ⟶
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj j) M) ⟶
       (etaleModuleDirectImage.{u, r} Λ (stage P i)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M) :=
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M) :=
   locallyConstantPushforwardMap Λ M (stage P j) (stage P i) (P.diagram.map φ)
     (stage_naturality P φ)
 
@@ -100,15 +100,15 @@ instance isAffine_pullback_stage {W : Scheme.{u}} [IsAffine W] (w : W ⟶ X)
 
 /-- The limit cone of the presentation, base changed along `w : W ⟶ X`, is a limit cone. -/
 def isLimitOverBaseChange {W : Scheme.{u}} (w : W ⟶ X) :
-    IsLimit (overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
+    IsLimit (AlgebraicGeometry.overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
       (fun i => (P.compatible i).symm)) :=
-  isLimitOverBaseChangeCone (Cone.mk Y P.limitCone) P.isLimit w (stage P) (stage_naturality P) f
+  AlgebraicGeometry.isLimitOverBaseChangeCone (Cone.mk Y P.limitCone) P.isLimit w (stage P) (stage_naturality P) f
     (fun i => (P.compatible i).symm)
 
 /-- The leg at `i` of the base-changed limit cone is the map `W ×_X Y ⟶ W ×_X Y_i` induced by
 `Y ⟶ Y_i`. -/
 theorem overBaseChangeCone_π_app_eq {W : Scheme.{u}} (w : W ⟶ X) (i : P.indexTypeᵒᵖ) :
-    (overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
+    (AlgebraicGeometry.overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
         (fun i => (P.compatible i).symm)).π.app i =
       pullback.map w f w (stage P i) (𝟙 _) (P.limitCone.app i) (𝟙 _) (by simp)
         (by simp [P.compatible i]) := by
@@ -118,9 +118,9 @@ variable {P} in
 /-- Compactness and quasi-separatedness of the stages of a base change along an affine scheme. -/
 private theorem stage_compact_qs {W : Scheme.{u}} [IsAffine W] (w : W ⟶ X) :
     (∀ i, CompactSpace
-      ↥((overBaseChangeDiagram P.diagram w (stage P) (stage_naturality P)).obj i)) ∧
+      ↥((AlgebraicGeometry.overBaseChangeDiagram P.diagram w (stage P) (stage_naturality P)).obj i)) ∧
     (∀ i, QuasiSeparatedSpace
-      ↥((overBaseChangeDiagram P.diagram w (stage P) (stage_naturality P)).obj i)) :=
+      ↥((AlgebraicGeometry.overBaseChangeDiagram P.diagram w (stage P) (stage_naturality P)).obj i)) :=
   have := isAffine_pullback_stage P w
   ⟨fun i => inferInstanceAs (CompactSpace ↥(pullback w (stage P i))),
     fun i => inferInstanceAs (QuasiSeparatedSpace ↥(pullback w (stage P i)))⟩
@@ -128,13 +128,13 @@ private theorem stage_compact_qs {W : Scheme.{u}} [IsAffine W] (w : W ⟶ X) :
 /-- **Every section of `f_* 𝓛_Y(M)` over an affine étale `X`-scheme comes from a stage.** -/
 theorem exists_stageMap_app_eq (W : X.Etale) [IsAffine W.left]
     (σ : ((etaleModuleDirectImage.{u, r} Λ f).obj
-      (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M)).obj.obj (op W)) :
+      (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M)).obj.obj (op W)) :
     ∃ (i : P.indexTypeᵒᵖ) (τ : ((etaleModuleDirectImage.{u, r} Λ (stage P i)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M)).obj.obj (op W)),
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M)).obj.obj (op W)),
       (stageMap Λ M P i).hom.app (op W) τ = σ := by
   let w : W.left ⟶ X := W.hom
   obtain ⟨h₁, h₂⟩ := stage_compact_qs (P := P) w
-  obtain ⟨i, τ, hτ⟩ := exists_locallyConstant_comap_eq_of_isLimit _ _ (isLimitOverBaseChange P w)
+  obtain ⟨i, τ, hτ⟩ := AlgebraicGeometry.exists_locallyConstant_comap_eq_of_isLimit _ _ (isLimitOverBaseChange P w)
     (M := M) (σ : LocallyConstant ↥(pullback w f) M)
   refine ⟨i, τ, ?_⟩
   rw [← hτ, overBaseChangeCone_π_app_eq]
@@ -144,24 +144,24 @@ theorem exists_stageMap_app_eq (W : X.Etale) [IsAffine W.left]
 at a later stage.** -/
 theorem exists_transitionMap_app_eq (W : X.Etale) [IsAffine W.left] {i : P.indexTypeᵒᵖ}
     (τ τ' : ((etaleModuleDirectImage.{u, r} Λ (stage P i)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M)).obj.obj (op W))
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ (P.diagram.obj i) M)).obj.obj (op W))
     (h : (stageMap Λ M P i).hom.app (op W) τ = (stageMap Λ M P i).hom.app (op W) τ') :
     ∃ (j : P.indexTypeᵒᵖ) (φ : j ⟶ i),
       (transitionMap Λ M P φ).hom.app (op W) τ = (transitionMap Λ M P φ).hom.app (op W) τ' := by
   let w : W.left ⟶ X := W.hom
   obtain ⟨h₁, -⟩ := stage_compact_qs (P := P) w
   have h' : (τ : LocallyConstant ↥(pullback w (stage P i)) M).comap
-        ((overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
+        ((AlgebraicGeometry.overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
           (fun i => (P.compatible i).symm)).π.app i).base.hom =
       (τ' : LocallyConstant ↥(pullback w (stage P i)) M).comap
-        ((overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
+        ((AlgebraicGeometry.overBaseChangeCone (Cone.mk Y P.limitCone) w (stage P) (stage_naturality P) f
           (fun i => (P.compatible i).symm)).π.app i).base.hom := by
     rw [overBaseChangeCone_π_app_eq]
     exact h
-  obtain ⟨j, φ, hj⟩ := exists_locallyConstant_comap_map_eq_of_isLimit _ _
+  obtain ⟨j, φ, hj⟩ := AlgebraicGeometry.exists_locallyConstant_comap_map_eq_of_isLimit _ _
     (isLimitOverBaseChange P w) τ τ' h'
   refine ⟨j, φ, ?_⟩
-  have hmap : (overBaseChangeDiagram P.diagram w (stage P) (stage_naturality P)).map φ =
+  have hmap : (AlgebraicGeometry.overBaseChangeDiagram P.diagram w (stage P) (stage_naturality P)).map φ =
       pullback.map w (stage P j) w (stage P i) (𝟙 _) (P.diagram.map φ) (𝟙 _) (by simp)
         (by simp [stage_naturality P φ]) := by
     ext <;> simp [pullback.map]

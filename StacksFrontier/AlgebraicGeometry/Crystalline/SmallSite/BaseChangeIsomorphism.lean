@@ -188,6 +188,7 @@ variant with it computed, for coefficients given on the big site.
 * [Stacks Project, Tag 07JH](https://stacks.math.columbia.edu/tag/07JH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -198,8 +199,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe v u wS wS' wA wA'
 
@@ -482,7 +483,7 @@ def IsBaseChangeIso07MU (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (F' : SheafOfModules.{u} (structureSheaf S')) (F : SheafOfModules.{u} (structureSheaf S))
     (φ : BaseChangeMap07MT f F' F) : Prop :=
   IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤)) →
-    F'.IsQuasicoherentOnSite → IsSheafCrystal F' →
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F') → IsSheafCrystal F' →
       QuasiCompact S'.toClosedFiber → QuasiSeparated S'.toClosedFiber →
         IsPullback g S.toClosedFiber S'.toClosedFiber
             (DividedPowerScheme.closedFiberMap f) →
@@ -528,7 +529,7 @@ def DegreewiseBaseChangeIso07MU (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (F' : SheafOfModules.{u} (structureSheaf S')) (F : SheafOfModules.{u} (structureSheaf S))
     (φ : BaseChangeMap07MT f F' F) : Prop :=
   IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤)) →
-    F'.IsQuasicoherentOnSite → IsSheafCrystal F' →
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F') → IsSheafCrystal F' →
       QuasiCompact S'.toClosedFiber → QuasiSeparated S'.toClosedFiber →
         IsPullback g S.toClosedFiber S'.toClosedFiber
             (DividedPowerScheme.closedFiberMap f) →
@@ -599,7 +600,7 @@ theorem isZero_homologyFunctor_obj_moduleULiftDerivedGlobalSections_of_neg
     (F : SheafOfModules.{u} (structureSheaf S)) (n : ℤ) (hn : n < 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) n).obj
       (DerivedCategory.Plus.ι.obj (moduleULiftDerivedGlobalSections S F))) :=
-  (baseModuleGlobalSections S).isZero_rightDerivedPlus_of_neg ((moduleULift S).obj F) n hn
+  (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (baseModuleGlobalSections S) ((moduleULift S).obj F) n hn)
 
 /-- **What [Stacks, Tag 07MU] forces on the derived tensor product**: if a base change map (07MT)
 is an isomorphism then `RΓ(Cris(X'/S'), F') ⊗^L_{A'} A` has no cohomology in negative degrees.
@@ -640,3 +641,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

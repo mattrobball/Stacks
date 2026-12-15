@@ -232,7 +232,7 @@ Stacks Tag 0FH7 is **not** registered on this declaration, and must not be: the 
 are not hypotheses of the tag. -/
 theorem exists_finiteSeparable_rationalPointChowClass_sub_eq_zsmul (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S)
-    [IsProper f] [Smooth f] [GeometricallyIrreducible f]
+    [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     (n : ℤ) (hn : IsUnit ((n : ℤ) : k))
     (h03RP : ∀ (A : Over (Spec (.of (SeparableClosure k)))) [CategoryTheory.GrpObj A]
       [AlgebraicGeometry.IsAbelianVariety (SeparableClosure k) A],
@@ -252,7 +252,7 @@ theorem exists_finiteSeparable_rationalPointChowClass_sub_eq_zsmul (k : Type u) 
   have hn' : IsUnit ((n : ℤ) : SeparableClosure k) := by
     rw [← map_intCast (algebraMap k (SeparableClosure k)) n]
     exact hn.map _
-  obtain ⟨d, hdim⟩ := exists_topologicalKrullDim_eq_natCast_of_isProper k f
+  obtain ⟨d, hdim⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isProper k f
     (Nonempty.map (fun p ↦ x.base p) inferInstance)
   have : QuasiCompact (Over.mk f).hom := (inferInstance : QuasiCompact f)
   have : LocallyOfFiniteType (Over.mk f).hom := (inferInstance : LocallyOfFiniteType f)
@@ -262,12 +262,12 @@ theorem exists_finiteSeparable_rationalPointChowClass_sub_eq_zsmul (k : Type u) 
   have hg : ∀ (y : (fieldChowSituation k).S ⟶ X), y ≫ f = 𝟙 (fieldChowSituation k).S →
       (g ≫ y) ≫ f = 𝟙 (fieldChowSituation (SeparableClosure k)).S ≫ g := fun y hy ↦ by
     rw [Category.assoc, hy, Category.comp_id, Category.id_comp]
-  have hdim' : topologicalKrullDim (pullback f g : Scheme.{u}) = (d : WithBot ℕ∞) :=
-    (topologicalKrullDim_baseChange k (SeparableClosure k) (pullback.fst f g)
+  have hdim' : topologicalKrullDim (Limits.pullback f g : Scheme.{u}) = (d : WithBot ℕ∞) :=
+    (AlgebraicGeometry.topologicalKrullDim_baseChange k (SeparableClosure k) (pullback.fst f g)
       (pullback.snd f g) f (IsPullback.of_hasPullback _ _)).trans hdim
-  let y : (fieldChowSituation (SeparableClosure k)).S ⟶ pullback f g :=
+  let y : (fieldChowSituation (SeparableClosure k)).S ⟶ Limits.pullback f g :=
     pullback.lift (g ≫ x) (𝟙 _) (hg x hx)
-  let y' : (fieldChowSituation (SeparableClosure k)).S ⟶ pullback f g :=
+  let y' : (fieldChowSituation (SeparableClosure k)).S ⟶ Limits.pullback f g :=
     pullback.lift (g ≫ x') (𝟙 _) (hg x' hx')
   obtain ⟨γ, hγ⟩ := rationalPointDifferenceDivisible_of_isSepClosed (SeparableClosure k) n hn'
     h03RP hJac hBertini d (pullback.snd f g) hdim' y y' (pullback.lift_snd _ _ _)

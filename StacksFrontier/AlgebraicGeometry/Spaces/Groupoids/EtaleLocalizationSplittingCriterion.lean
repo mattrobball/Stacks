@@ -144,58 +144,58 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (C : BigFppfSite.{u}) {S : Scheme.{u}} (hS : C.Contains S)
+variable (C : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : C.Contains S)
 
 /-- The object `Spec κ(x) ⟶ S` of the big fppf site over `S` attached to a point `x` of a scheme
 `X` over `S` whose residue field spectrum the site contains. -/
-noncomputable abbrev residueFieldSiteObject {X : Over S} (x : X.left)
-    (hK : C.Contains (Spec (X.left.residueField x))) : BigFppfOver C S hS :=
-  schemeSiteObject C hS (X := Over.mk (X.left.fromSpecResidueField x ≫ X.hom)) hK
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.residueFieldSiteObject {X : Over S} (x : X.left)
+    (hK : C.Contains (Spec (X.left.residueField x))) : Stacks.AlgebraicGeometry.BigFppfOver C S hS :=
+  Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Over.mk (X.left.fromSpecResidueField x ≫ X.hom)) hK
 
 /-- A point `x` of a scheme `X` over `S` which the site contains, read as a point of the
 algebraic space represented by `X`: the class of the canonical morphism `Spec κ(x) ⟶ X`. -/
-noncomputable def yonedaResidueFieldPoint {X : Over S} (hX : C.Contains X.left) (x : X.left)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.yonedaResidueFieldPoint {X : Over S} (hX : C.Contains X.left) (x : X.left)
     (hK : C.Contains (Spec (X.left.residueField x))) :
-    points C S hS (yoneda.obj (schemeSiteObject C hS hX)) :=
-  FieldValuedPoint.class C S hS _
+    Stacks.AlgebraicGeometry.Space.points C S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS hX)) :=
+  Stacks.AlgebraicGeometry.Space.FieldValuedPoint.«class» C S hS _
     { carrier := X.left.residueField x
       contained := hK
       toBase := X.left.fromSpecResidueField x ≫ X.hom
-      value := (yonedaSchemePointEquiv C hS hX
-        (Opposite.op (residueFieldSiteObject C hS x hK))).symm
+      value := (Stacks.AlgebraicGeometry.Space.yonedaSchemePointEquiv C hS hX
+        (Opposite.op (Stacks.AlgebraicGeometry.Space.residueFieldSiteObject C hS x hK))).symm
         (Over.homMk (X.left.fromSpecResidueField x)) }
 
 /-- A `Spec κ(x)`-valued section of a presheaf over `S` whose image in the algebraic space
 represented by `X` is the canonical morphism `Spec κ(x) ⟶ X` represents the point `x`. -/
-theorem pointsMap_class_eq_yonedaResidueFieldPoint {X : Over S} (hX : C.Contains X.left)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointsMap_class_eq_yonedaResidueFieldPoint {X : Over S} (hX : C.Contains X.left)
     (x : X.left) (hK : C.Contains (Spec (X.left.residueField x)))
-    {Y : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (f : Y ⟶ yoneda.obj (schemeSiteObject C hS hX))
-    (v : Y.obj (Opposite.op (residueFieldSiteObject C hS x hK)))
-    (hv : (yonedaSchemePointEquiv C hS hX (Opposite.op (residueFieldSiteObject C hS x hK))
+    {Y : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
+    (f : Y ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS hX))
+    (v : Y.obj (Opposite.op (Stacks.AlgebraicGeometry.Space.residueFieldSiteObject C hS x hK)))
+    (hv : (Stacks.AlgebraicGeometry.Space.yonedaSchemePointEquiv C hS hX (Opposite.op (Stacks.AlgebraicGeometry.Space.residueFieldSiteObject C hS x hK))
       (f.app _ v)).left = X.left.fromSpecResidueField x) :
-    pointsMap C S hS Y f
-        (FieldValuedPoint.class C S hS Y
+    Stacks.AlgebraicGeometry.Space.pointsMap C S hS Y f
+        (Stacks.AlgebraicGeometry.Space.FieldValuedPoint.«class» C S hS Y
           { carrier := X.left.residueField x, contained := hK,
             toBase := X.left.fromSpecResidueField x ≫ X.hom, value := v }) =
-      yonedaResidueFieldPoint C hS hX x hK := by
-  have h : f.app (Opposite.op (residueFieldSiteObject C hS x hK)) v =
-      (yonedaSchemePointEquiv C hS hX
-        (Opposite.op (residueFieldSiteObject C hS x hK))).symm
+      Stacks.AlgebraicGeometry.Space.yonedaResidueFieldPoint C hS hX x hK := by
+  have h : f.app (Opposite.op (Stacks.AlgebraicGeometry.Space.residueFieldSiteObject C hS x hK)) v =
+      (Stacks.AlgebraicGeometry.Space.yonedaSchemePointEquiv C hS hX
+        (Opposite.op (Stacks.AlgebraicGeometry.Space.residueFieldSiteObject C hS x hK))).symm
         (Over.homMk (X.left.fromSpecResidueField x)) := by
     rw [Equiv.eq_symm_apply]
     exact Over.OverMorphism.ext hv
-  rw [pointsMap_class, yonedaResidueFieldPoint]
+  rw [Stacks.AlgebraicGeometry.Space.pointsMap_class, Stacks.AlgebraicGeometry.Space.yonedaResidueFieldPoint]
   refine congrArg _ ?_
-  rw [FieldValuedPoint.map]
+  rw [Stacks.AlgebraicGeometry.Space.FieldValuedPoint.map]
   exact congrArg _ h
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- An arrow of `H` whose target is a point whose image in `G` lies in the subfunctor `Q` lifts
 into an open subspace `Z` of the arrow space of `H` which is cut out by `Q`.
@@ -204,45 +204,45 @@ This is the mechanism by which the finite part of a groupoid splits a restrictio
 hypothesis `hZQ` says that a section of the arrow space of `H` lies in `Z` exactly when its
 image in `G` has target a section of `Q`, and `hu'` says that the image of the point `u'` in `G`
 lies in `Q`. -/
-theorem exists_mem_arrows_of_target_eq {G H : GroupoidInAlgebraicSpaces C S hS B} (φ : Hom H G)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.exists_mem_arrows_of_target_eq {G H : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B} (φ : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom H G)
     (Z : Subfunctor H.arrows.obj) (Q : Subfunctor G.objects.obj)
-    (hZQ : ∀ (T : (BigFppfOver C S hS)ᵒᵖ) (a : H.arrows.obj.obj T),
+    (hZQ : ∀ (T : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (a : H.arrows.obj.obj T),
       a ∈ Z.obj T ↔ G.target.hom.app T (φ.toGroupoidHom.mapArrows.app T a) ∈ Q.obj T)
-    (u' : Space.points C S hS H.objects.obj)
-    (hu' : ∃ q : Space.points C S hS Q.toFunctor,
-      Space.pointsMap C S hS Q.toFunctor Q.ι q =
-        Space.pointsMap C S hS H.objects.obj φ.toGroupoidHom.mapObjects u')
-    (r : Space.points C S hS H.arrows.obj)
-    (ht : Space.pointsMap C S hS H.arrows.obj H.target.hom r = u') :
-    ∃ z : Space.points C S hS Z.toFunctor,
-      Space.pointsMap C S hS Z.toFunctor Z.ι z = r := by
+    (u' : Stacks.AlgebraicGeometry.Space.points C S hS H.objects.obj)
+    (hu' : ∃ q : Stacks.AlgebraicGeometry.Space.points C S hS Q.toFunctor,
+      Stacks.AlgebraicGeometry.Space.pointsMap C S hS Q.toFunctor Q.ι q =
+        Stacks.AlgebraicGeometry.Space.pointsMap C S hS H.objects.obj φ.toGroupoidHom.mapObjects u')
+    (r : Stacks.AlgebraicGeometry.Space.points C S hS H.arrows.obj)
+    (ht : Stacks.AlgebraicGeometry.Space.pointsMap C S hS H.arrows.obj H.target.hom r = u') :
+    ∃ z : Stacks.AlgebraicGeometry.Space.points C S hS Z.toFunctor,
+      Stacks.AlgebraicGeometry.Space.pointsMap C S hS Z.toFunctor Z.ι z = r := by
   obtain ⟨q, hq⟩ := hu'
   obtain ⟨q₀, rfl⟩ := Quot.exists_rep q
   obtain ⟨r₀, rfl⟩ := Quot.exists_rep r
-  let x₀ : Space.FieldValuedPoint C S hS G.objects.obj :=
-    Space.FieldValuedPoint.map C S hS G.arrows.obj G.target.hom
-      (Space.FieldValuedPoint.map C S hS H.arrows.obj φ.toGroupoidHom.mapArrows r₀)
-  let y₀ : Space.FieldValuedPoint C S hS G.objects.obj :=
-    Space.FieldValuedPoint.map C S hS H.objects.obj φ.toGroupoidHom.mapObjects
-      (Space.FieldValuedPoint.map C S hS H.arrows.obj H.target.hom r₀)
+  let x₀ : Stacks.AlgebraicGeometry.Space.FieldValuedPoint C S hS G.objects.obj :=
+    Stacks.AlgebraicGeometry.Space.FieldValuedPoint.map C S hS G.arrows.obj G.target.hom
+      (Stacks.AlgebraicGeometry.Space.FieldValuedPoint.map C S hS H.arrows.obj φ.toGroupoidHom.mapArrows r₀)
+  let y₀ : Stacks.AlgebraicGeometry.Space.FieldValuedPoint C S hS G.objects.obj :=
+    Stacks.AlgebraicGeometry.Space.FieldValuedPoint.map C S hS H.objects.obj φ.toGroupoidHom.mapObjects
+      (Stacks.AlgebraicGeometry.Space.FieldValuedPoint.map C S hS H.arrows.obj H.target.hom r₀)
   have hxy : x₀.class C S hS G.objects.obj = y₀.class C S hS G.objects.obj := by
-    refine Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension C S hS _ ?_
-    refine ⟨x₀, Space.FieldValuedPoint.dominates_refl C S hS _ x₀, ⟨𝟙 _, ?_⟩⟩
+    refine Stacks.AlgebraicGeometry.Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension C S hS _ ?_
+    refine ⟨x₀, Stacks.AlgebraicGeometry.Space.FieldValuedPoint.dominates_refl C S hS _ x₀, ⟨𝟙 _, ?_⟩⟩
     change G.objects.obj.map (𝟙 _).op y₀.value = x₀.value
     rw [op_id, G.objects.obj.map_id]
     exact (φ.toGroupoidHom.map_target _ r₀.value).symm
   have hclass : x₀.class C S hS G.objects.obj =
-      Space.pointsMap C S hS H.objects.obj φ.toGroupoidHom.mapObjects u' := by
+      Stacks.AlgebraicGeometry.Space.pointsMap C S hS H.objects.obj φ.toGroupoidHom.mapObjects u' := by
     rw [hxy, ← ht]
     rfl
-  obtain ⟨w, ⟨f₁, hf₁⟩, ⟨g₁, hg₁⟩⟩ : Space.FieldValuedPoint.HasCommonExtension C S hS
-      G.objects.obj (Space.FieldValuedPoint.map C S hS Q.toFunctor Q.ι q₀) x₀ := by
-    rw [← Space.FieldValuedPoint.class_eq_class_iff, hclass, ← hq]
+  obtain ⟨w, ⟨f₁, hf₁⟩, ⟨g₁, hg₁⟩⟩ : Stacks.AlgebraicGeometry.Space.FieldValuedPoint.HasCommonExtension C S hS
+      G.objects.obj (Stacks.AlgebraicGeometry.Space.FieldValuedPoint.map C S hS Q.toFunctor Q.ι q₀) x₀ := by
+    rw [← Stacks.AlgebraicGeometry.Space.FieldValuedPoint.class_eq_class_iff, hclass, ← hq]
     rfl
   have hwmem : w.value ∈ Q.obj (Opposite.op w.siteObject) := by
     rw [← hf₁]
     exact Q.map f₁.op q₀.value.property
-  let r₁ : Space.FieldValuedPoint C S hS H.arrows.obj :=
+  let r₁ : Stacks.AlgebraicGeometry.Space.FieldValuedPoint C S hS H.arrows.obj :=
     { w with value := H.arrows.obj.map g₁.op r₀.value }
   have hr₁val : G.target.hom.app (Opposite.op r₁.siteObject)
       (φ.toGroupoidHom.mapArrows.app (Opposite.op r₁.siteObject) r₁.value) = w.value := by
@@ -255,31 +255,31 @@ theorem exists_mem_arrows_of_target_eq {G H : GroupoidInAlgebraicSpaces C S hS B
       congrArg (fun k => k r₀.value) (φ.toGroupoidHom.mapArrows.naturality g₁.op)]
     exact congrArg (fun k => k (φ.toGroupoidHom.mapArrows.app _ r₀.value))
       (G.target.hom.naturality g₁.op)
-  refine ⟨Space.FieldValuedPoint.class C S hS Z.toFunctor
+  refine ⟨Stacks.AlgebraicGeometry.Space.FieldValuedPoint.«class» C S hS Z.toFunctor
     { r₁ with value := ⟨r₁.value, (hZQ _ r₁.value).mpr (hr₁val ▸ hwmem)⟩ }, ?_⟩
-  rw [Space.pointsMap_class]
-  exact Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension C S hS _
-    ⟨r₁, Space.FieldValuedPoint.dominates_refl C S hS _ r₁, ⟨g₁, rfl⟩⟩
+  rw [Stacks.AlgebraicGeometry.Space.pointsMap_class]
+  exact Stacks.AlgebraicGeometry.Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension C S hS _
+    ⟨r₁, Stacks.AlgebraicGeometry.Space.FieldValuedPoint.dominates_refl C S hS _ r₁, ⟨g₁, rfl⟩⟩
 
 /-- Reading a point of `U'` in the object space of the restriction `R|_{U'}` and then pushing it
 forward to `U` is pushing it forward along `g : U' ⟶ U`. -/
-theorem pointsMap_mapObjects_pointsMap_eqToHom
-    (G : GroupoidInAlgebraicSpaces C S hS B) {U' : AlgebraicSpaces C S hS}
-    (g : U' ⟶ G.objects) (z : Space.points C S hS U'.obj) :
-    Space.pointsMap C S hS (restrict G g).groupoid.objects.obj
-        (restrict G g).hom.toGroupoidHom.mapObjects
-        (Space.pointsMap C S hS U'.obj (eqToHom (restrict G g).objects_eq.symm).hom z) =
-      Space.pointsMap C S hS U'.obj g.hom z := by
-  have key : (eqToHom (restrict G g).objects_eq.symm).hom ≫
-      (restrict G g).hom.toGroupoidHom.mapObjects = g.hom := by
-    rw [(restrict G g).mapObjects_eq]
-    change ((eqToHom (restrict G g).objects_eq.symm) ≫
-      (eqToHom (restrict G g).objects_eq ≫ g)).hom = g.hom
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.pointsMap_mapObjects_pointsMap_eqToHom
+    (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B) {U' : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
+    (g : U' ⟶ G.objects) (z : Stacks.AlgebraicGeometry.Space.points C S hS U'.obj) :
+    Stacks.AlgebraicGeometry.Space.pointsMap C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).groupoid.objects.obj
+        (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).hom.toGroupoidHom.mapObjects
+        (Stacks.AlgebraicGeometry.Space.pointsMap C S hS U'.obj (eqToHom (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).objects_eq.symm).hom z) =
+      Stacks.AlgebraicGeometry.Space.pointsMap C S hS U'.obj g.hom z := by
+  have key : (eqToHom (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).objects_eq.symm).hom ≫
+      (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).hom.toGroupoidHom.mapObjects = g.hom := by
+    rw [(Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).mapObjects_eq]
+    change ((eqToHom (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).objects_eq.symm) ≫
+      (eqToHom (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).objects_eq ≫ g)).hom = g.hom
     rw [← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp]
   rw [← key]
-  exact (congrFun (Space.pointsMap_comp C S hS U'.obj
-    (eqToHom (restrict G g).objects_eq.symm).hom
-    (restrict G g).hom.toGroupoidHom.mapObjects) z).symm
+  exact (congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp C S hS U'.obj
+    (eqToHom (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).objects_eq.symm).hom
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).hom.toGroupoidHom.mapObjects) z).symm
 
 /-- The output of Stacks 04RU in the form Stacks 03FM and Stacks 0DTC use it: an algebraic space
 `U'` with an étale morphism `g : U' ⟶ U` to the object space, an open finite subgroupoid `Z` of
@@ -291,53 +291,53 @@ The last condition is the universal lifting property of the finite part, Stacks 
 in the form its consumers use.  It is a property of `Z` relative to `Q` and not the splitting
 condition it is used to derive: it determines the arrows of `Z` completely, in both directions,
 whereas a splitting condition only asks for arrows over one point to be present. -/
-structure TargetLocusSubgroupoid (G : GroupoidInAlgebraicSpaces C S hS B)
-    extends FinitePartSubgroupoid G where
+structure _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B)
+    extends Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.FinitePartSubgroupoid G where
   /-- The open subspace `Q` of the object space which cuts out the subgroupoid. -/
   targetLocus : Subfunctor G.objects.obj
   /-- `Q` is an open subspace. -/
-  targetLocus_open : Space.IsOpenSubspace C S hS targetLocus
+  targetLocus_open : Stacks.AlgebraicGeometry.Space.IsOpenSubspace C S hS targetLocus
   /-- An arrow of `R|_{U'}` lies in the subgroupoid exactly when its target in `R` lies in `Q`. -/
-  mem_arrows_iff : ∀ (T : (BigFppfOver C S hS)ᵒᵖ)
-      (a : (restrict G objectProjection).groupoid.arrows.obj.obj T),
+  mem_arrows_iff : ∀ (T : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
+      (a : (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G objectProjection).groupoid.arrows.obj.obj T),
     a ∈ restrictedSubgroupoid.arrows.obj T ↔
       G.target.hom.app T
-        ((restrict G objectProjection).hom.toGroupoidHom.mapArrows.app T a) ∈ targetLocus.obj T
+        ((Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G objectProjection).hom.toGroupoidHom.mapArrows.app T a) ∈ targetLocus.obj T
 
 namespace TargetLocusSubgroupoid
 
-variable {G : GroupoidInAlgebraicSpaces C S hS B}
+variable {G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
 
 /-- The image in the object space of a point of the restricted object space lies in the open `Q`
 cutting out the subgroupoid. -/
-def PointMem (F : TargetLocusSubgroupoid G)
-    (u' : Space.points C S hS (restrict G F.objectProjection).groupoid.objects.obj) : Prop :=
-  ∃ q : Space.points C S hS F.targetLocus.toFunctor,
-    Space.pointsMap C S hS F.targetLocus.toFunctor F.targetLocus.ι q =
-      Space.pointsMap C S hS (restrict G F.objectProjection).groupoid.objects.obj
-        (restrict G F.objectProjection).hom.toGroupoidHom.mapObjects u'
+def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid.PointMem (F : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid G)
+    (u' : Stacks.AlgebraicGeometry.Space.points C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.objects.obj) : Prop :=
+  ∃ q : Stacks.AlgebraicGeometry.Space.points C S hS F.targetLocus.toFunctor,
+    Stacks.AlgebraicGeometry.Space.pointsMap C S hS F.targetLocus.toFunctor F.targetLocus.ι q =
+      Stacks.AlgebraicGeometry.Space.pointsMap C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.objects.obj
+        (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).hom.toGroupoidHom.mapObjects u'
 
 /-- Every arrow of `R|_{U'}` whose target is a point lying in `Q` lifts into the subgroupoid. -/
-theorem exists_mem_arrows (F : TargetLocusSubgroupoid G)
-    {u' : Space.points C S hS (restrict G F.objectProjection).groupoid.objects.obj}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid.exists_mem_arrows (F : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid G)
+    {u' : Stacks.AlgebraicGeometry.Space.points C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.objects.obj}
     (hu' : F.PointMem u')
-    (r : Space.points C S hS (restrict G F.objectProjection).groupoid.arrows.obj)
-    (ht : Space.pointsMap C S hS (restrict G F.objectProjection).groupoid.arrows.obj
-      (restrict G F.objectProjection).groupoid.target.hom r = u') :
-    ∃ z : Space.points C S hS F.restrictedSubgroupoid.arrows.toFunctor,
-      Space.pointsMap C S hS F.restrictedSubgroupoid.arrows.toFunctor
+    (r : Stacks.AlgebraicGeometry.Space.points C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.arrows.obj)
+    (ht : Stacks.AlgebraicGeometry.Space.pointsMap C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.arrows.obj
+      (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.target.hom r = u') :
+    ∃ z : Stacks.AlgebraicGeometry.Space.points C S hS F.restrictedSubgroupoid.arrows.toFunctor,
+      Stacks.AlgebraicGeometry.Space.pointsMap C S hS F.restrictedSubgroupoid.arrows.toFunctor
         F.restrictedSubgroupoid.arrows.ι z = r :=
-  exists_mem_arrows_of_target_eq (restrict G F.objectProjection).hom
+  Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.exists_mem_arrows_of_target_eq (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).hom
     F.restrictedSubgroupoid.arrows F.targetLocus F.mem_arrows_iff u' hu' r ht
 
 /-- **The strong splitting condition of Stacks 04RK, part (1)**, for the subgroupoid cut out by
 `Q`: every arrow of `R|_{U'}` with both endpoints at a point lying in `Q` lifts into it.
 
 Only the condition on the target is used; the condition on the source is not needed. -/
-def strongSplitting (F : TargetLocusSubgroupoid G)
-    (u' : Space.points C S hS (restrict G F.objectProjection).groupoid.objects.obj)
+def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid.strongSplitting (F : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid G)
+    (u' : Stacks.AlgebraicGeometry.Space.points C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.objects.obj)
     (hu' : F.PointMem u') :
-    StrongSplitting (restrict G F.objectProjection).groupoid u' :=
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.StrongSplitting (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid u' :=
   { F.restrictedSubgroupoid with
     contains_arrows := fun _ h => F.exists_mem_arrows hu' _ h.2 }
 
@@ -347,14 +347,14 @@ every point of the stabilizer over a point lying in `Q` lifts into it.
 The underlying arrow of a point of the stabilizer has target the point it lies over, by
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow_target`, so this is the previous
 derivation applied to that arrow. -/
-def splitting (F : TargetLocusSubgroupoid G)
-    (u' : Space.points C S hS (restrict G F.objectProjection).groupoid.objects.obj)
+def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid.splitting (F : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid G)
+    (u' : Stacks.AlgebraicGeometry.Space.points C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid.objects.obj)
     (hu' : F.PointMem u') :
-    Splitting (restrict G F.objectProjection).groupoid u' :=
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Splitting (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid u' :=
   { F.restrictedSubgroupoid with
     contains_stabilizer := fun g hg => F.exists_mem_arrows hu' _ (by
-      rwa [← stabilizerArrow_target (restrict G F.objectProjection).groupoid,
-        Space.pointsMap_comp] at hg) }
+      rwa [← Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow_target (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid,
+        Stacks.AlgebraicGeometry.Space.pointsMap_comp] at hg) }
 
 end TargetLocusSubgroupoid
 
@@ -362,7 +362,7 @@ end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-open AlgebraicGeometry AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 /-- A `Spec κ(u)`-valued point `v` of `U'` whose composition with `g : U' ⟶ U` is the canonical
 morphism `Spec κ(u) ⟶ U`, at a point `u` lying in the open `Q` which cuts out the subgroupoid,
@@ -377,7 +377,7 @@ theorem pointMem_of_lies_over {S : Scheme.{u}} (G : GroupoidScheme S) (u : G.obj
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
     (hP : C.Contains (pullback G.source G.target).left)
     (hK : C.Contains (Spec (G.objects.left.residueField u)))
-    (F : TargetLocusSubgroupoid (G.realization C hS hU hR hP))
+    (F : AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid (G.realization C hS hU hR hP))
     (v : F.objects.obj.obj (Opposite.op
       (AlgebraicGeometry.Space.residueFieldSiteObject C hS (X := G.objects) u hK)))
     (hv : (AlgebraicGeometry.Space.yonedaSchemePointEquiv C hS hU
@@ -387,7 +387,7 @@ theorem pointMem_of_lies_over {S : Scheme.{u}} (G : GroupoidScheme S) (u : G.obj
       AlgebraicGeometry.Space.pointsMap C S hS F.targetLocus.toFunctor F.targetLocus.ι q =
         AlgebraicGeometry.Space.yonedaResidueFieldPoint C hS hU u hK) :
     F.PointMem (AlgebraicGeometry.Space.pointsMap C S hS F.objects.obj
-      (eqToHom (restrict (G.realization C hS hU hR hP)
+      (eqToHom (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
         F.objectProjection).objects_eq.symm).hom
       (AlgebraicGeometry.Space.FieldValuedPoint.class C S hS F.objects.obj
         { carrier := G.objects.left.residueField u
@@ -396,7 +396,7 @@ theorem pointMem_of_lies_over {S : Scheme.{u}} (G : GroupoidScheme S) (u : G.obj
           value := v })) := by
   obtain ⟨q, hq⟩ := hQ
   refine ⟨q, hq.trans ?_⟩
-  rw [pointsMap_mapObjects_pointsMap_eqToHom]
+  rw [AlgebraicGeometry.GroupoidInAlgebraicSpaces.pointsMap_mapObjects_pointsMap_eqToHom]
   exact (AlgebraicGeometry.Space.pointsMap_class_eq_yonedaResidueFieldPoint C hS hU u hK
     F.objectProjection.hom v hv).symm
 
@@ -425,12 +425,12 @@ the source over `u` supplied by
 -- `AlgebraicGeometry.Space.exists_stronglySplit_of_strongSplittingSituation` in
 -- `EtaleLocalizationArrowContainment`, which is where the attribute sits.
 theorem exists_etale_strongSplitting (D : AlgebraicGeometry.Space.StrongSplittingSituation.{u})
-    (C : BigFppfSite.{u}) (hS : C.Contains D.S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
     (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
-    (F : TargetLocusSubgroupoid (D.groupoid.realization C hS hU hR hP))
+    (F : AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid (D.groupoid.realization C hS hU hR hP))
     (hlift : ∀ W : (D.groupoid.source.left.fiber D.u).Opens,
       (∀ x : D.groupoid.source.left.fiber D.u,
         x ∈ W ↔ D.groupoid.target.left (D.groupoid.source.left.fiberι D.u x) = D.u) →
@@ -448,7 +448,7 @@ theorem exists_etale_strongSplitting (D : AlgebraicGeometry.Space.StrongSplittin
     (hQ : ∃ q : AlgebraicGeometry.Space.points C D.S hS F.targetLocus.toFunctor,
       AlgebraicGeometry.Space.pointsMap C D.S hS F.targetLocus.toFunctor F.targetLocus.ι q =
         AlgebraicGeometry.Space.yonedaResidueFieldPoint C hS hU D.u hK) :
-    ∃ (U' : AlgebraicSpaces C D.S hS)
+    ∃ (U' : AlgebraicGeometry.AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
       AlgebraicGeometry.Space.IsEtale C D.S hS g.hom ∧
       ∃ v : U'.obj.obj (Opposite.op
@@ -459,9 +459,9 @@ theorem exists_etale_strongSplitting (D : AlgebraicGeometry.Space.StrongSplittin
               (X := D.groupoid.objects) D.u hK))
             (g.hom.app _ v)).left =
               D.groupoid.objects.left.fromSpecResidueField D.u ∧
-        IsStronglySplitAt (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
+        AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsStronglySplitAt (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
           (AlgebraicGeometry.Space.pointsMap C D.S hS U'.obj
-            (eqToHom (restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
+            (eqToHom (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
             (AlgebraicGeometry.Space.FieldValuedPoint.class C D.S hS U'.obj
               { carrier := D.groupoid.objects.left.residueField D.u
                 contained := hK
@@ -503,20 +503,20 @@ and the splitting condition has to be derived again. -/
 -- whereas in Situation 0DTB the only available open is supported on the stabilizer image, a
 -- proper subset of `{r | s r = u ∧ t r = u}` in general.
 theorem exists_etale_splitting (D : AlgebraicGeometry.Space.SplittingSituation.{u})
-    (C : BigFppfSite.{u}) (hS : C.Contains D.S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
     (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
-    (F : TargetLocusSubgroupoid (D.groupoid.realization C hS hU hR hP))
+    (F : AlgebraicGeometry.GroupoidInAlgebraicSpaces.TargetLocusSubgroupoid (D.groupoid.realization C hS hU hR hP))
     (hlift : ∀ W : (D.groupoid.source.left.fiber D.u).Opens,
       (∀ x : D.groupoid.source.left.fiber D.u,
-        x ∈ W ↔ ∃ g : (stabilizer D.groupoid).left,
-          (stabilizer D.groupoid).hom g = D.u ∧
-            stabilizerArrow D.groupoid g = D.groupoid.source.left.fiberι D.u x) →
-      (∀ g : (stabilizer D.groupoid).left, (stabilizer D.groupoid).hom g = D.u →
+        x ∈ W ↔ ∃ g : (AlgebraicGeometry.stabilizer D.groupoid).left,
+          (AlgebraicGeometry.stabilizer D.groupoid).hom g = D.u ∧
+            AlgebraicGeometry.stabilizerArrow D.groupoid g = D.groupoid.source.left.fiberι D.u x) →
+      (∀ g : (AlgebraicGeometry.stabilizer D.groupoid).left, (AlgebraicGeometry.stabilizer D.groupoid).hom g = D.u →
         ∃ x : D.groupoid.source.left.fiber D.u, x ∈ W ∧
-          D.groupoid.source.left.fiberι D.u x = stabilizerArrow D.groupoid g) →
+          D.groupoid.source.left.fiberι D.u x = AlgebraicGeometry.stabilizerArrow D.groupoid g) →
       IsClosed (W : Set (D.groupoid.source.left.fiber D.u)) →
       AlgebraicGeometry.IsFinite
         (W.ι ≫ D.groupoid.source.left.fiberToSpecResidueField D.u) →
@@ -531,7 +531,7 @@ theorem exists_etale_splitting (D : AlgebraicGeometry.Space.SplittingSituation.{
     (hQ : ∃ q : AlgebraicGeometry.Space.points C D.S hS F.targetLocus.toFunctor,
       AlgebraicGeometry.Space.pointsMap C D.S hS F.targetLocus.toFunctor F.targetLocus.ι q =
         AlgebraicGeometry.Space.yonedaResidueFieldPoint C hS hU D.u hK) :
-    ∃ (U' : AlgebraicSpaces C D.S hS)
+    ∃ (U' : AlgebraicGeometry.AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
       AlgebraicGeometry.Space.IsEtale C D.S hS g.hom ∧
       ∃ v : U'.obj.obj (Opposite.op
@@ -542,9 +542,9 @@ theorem exists_etale_splitting (D : AlgebraicGeometry.Space.SplittingSituation.{
               (X := D.groupoid.objects) D.u hK))
             (g.hom.app _ v)).left =
               D.groupoid.objects.left.fromSpecResidueField D.u ∧
-        IsSplitAt (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
+        AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsSplitAt (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
           (AlgebraicGeometry.Space.pointsMap C D.S hS U'.obj
-            (eqToHom (restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
+            (eqToHom (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
             (AlgebraicGeometry.Space.FieldValuedPoint.class C D.S hS U'.obj
               { carrier := D.groupoid.objects.left.residueField D.u
                 contained := hK

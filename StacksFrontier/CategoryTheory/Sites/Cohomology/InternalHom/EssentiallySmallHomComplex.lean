@@ -62,13 +62,15 @@ smaller universe, of the same morphism of complexes.
 * [Stacks Project, Tag 0A8X](https://stacks.math.columbia.edu/tag/0A8X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe c u
 
 namespace CategoryTheory.Functor.FullyFaithful
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.FullyFaithful
 
 variable {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
   {F : C ⥤ D} [F.Additive] (hF : F.FullyFaithful)
@@ -88,20 +90,20 @@ def liftCochainComplex (K : CochainComplex D ℤ) (Y : ℤ → C) (e : ∀ n, F.
 /-- The image of `liftCochainComplex` under `F` is the original complex. -/
 def liftCochainComplexIso (K : CochainComplex D ℤ) (Y : ℤ → C)
     (e : ∀ n, F.obj (Y n) ≅ K.X n) :
-    (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj (hF.liftCochainComplex K Y e) ≅ K :=
+    (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FullyFaithful.liftCochainComplex hF K Y e)) ≅ K :=
   HomologicalComplex.Hom.isoOfComponents e (fun i j _ => by simp [liftCochainComplex])
 
 /-- The degree-`n` component of `liftCochainComplexIso` is `(e n).hom`. -/
 @[simp]
 theorem liftCochainComplexIso_hom_f (K : CochainComplex D ℤ) (Y : ℤ → C)
     (e : ∀ n, F.obj (Y n) ≅ K.X n) (n : ℤ) :
-    (hF.liftCochainComplexIso K Y e).hom.f n = (e n).hom := rfl
+    ((FullyFaithful.liftCochainComplexIso hF K Y e)).hom.f n = (e n).hom := rfl
 
 /-- The degree-`n` component of the inverse of `liftCochainComplexIso` is `(e n).inv`. -/
 @[simp]
 theorem liftCochainComplexIso_inv_f (K : CochainComplex D ℤ) (Y : ℤ → C)
     (e : ∀ n, F.obj (Y n) ≅ K.X n) (n : ℤ) :
-    (hF.liftCochainComplexIso K Y e).inv.f n = (e n).inv := rfl
+    ((FullyFaithful.liftCochainComplexIso hF K Y e)).inv.f n = (e n).inv := rfl
 
 variable {K K' K'' : CochainComplex D ℤ} {Y Y' Y'' : ℤ → C} (e : ∀ n, F.obj (Y n) ≅ K.X n)
   (e' : ∀ n, F.obj (Y' n) ≅ K'.X n) (e'' : ∀ n, F.obj (Y'' n) ≅ K''.X n)
@@ -109,34 +111,35 @@ variable {K K' K'' : CochainComplex D ℤ} {Y Y' Y'' : ℤ → C} (e : ∀ n, F.
 /-- A morphism of cochain complexes in `D` between complexes of the form of
 `liftCochainComplex`, read as a morphism of the lifted complexes. -/
 def liftCochainComplexMap (φ : K ⟶ K') :
-    hF.liftCochainComplex K Y e ⟶ hF.liftCochainComplex K' Y' e' where
+    (FullyFaithful.liftCochainComplex hF K Y e) ⟶ (FullyFaithful.liftCochainComplex hF K' Y' e') where
   f n := hF.preimage ((e n).hom ≫ φ.f n ≫ (e' n).inv)
   comm' i j _ := hF.map_injective (by simp [liftCochainComplex])
 
 /-- The image of `liftCochainComplexMap φ` under `F` is `φ`, conjugated by the identifications
 of `liftCochainComplexIso`. -/
 theorem map_liftCochainComplexMap (φ : K ⟶ K') :
-    (F.mapHomologicalComplex (ComplexShape.up ℤ)).map (hF.liftCochainComplexMap e e' φ) =
-      (hF.liftCochainComplexIso K Y e).hom ≫ φ ≫ (hF.liftCochainComplexIso K' Y' e').inv := by
+    (F.mapHomologicalComplex (ComplexShape.up ℤ)).map ((FullyFaithful.liftCochainComplexMap hF e e' φ)) =
+      ((FullyFaithful.liftCochainComplexIso hF K Y e)).hom ≫ φ ≫ ((FullyFaithful.liftCochainComplexIso hF K' Y' e')).inv := by
   ext n
   simp [liftCochainComplexMap]
 
 /-- `liftCochainComplexMap` sends the identity of `K` to the identity of the lifted complex. -/
 theorem liftCochainComplexMap_id :
-    hF.liftCochainComplexMap e e (𝟙 K) = 𝟙 _ := by
+    (FullyFaithful.liftCochainComplexMap hF e e (𝟙 K)) = 𝟙 _ := by
   ext n
   exact hF.map_injective (by simp [liftCochainComplexMap, liftCochainComplex])
 
 /-- `liftCochainComplexMap` sends a composite `φ ≫ ψ` to the composite of the lifts. -/
 theorem liftCochainComplexMap_comp (φ : K ⟶ K') (ψ : K' ⟶ K'') :
-    hF.liftCochainComplexMap e e'' (φ ≫ ψ) =
-      hF.liftCochainComplexMap e e' φ ≫ hF.liftCochainComplexMap e' e'' ψ := by
+    (FullyFaithful.liftCochainComplexMap hF e e'' (φ ≫ ψ)) =
+      (FullyFaithful.liftCochainComplexMap hF e e' φ) ≫ (FullyFaithful.liftCochainComplexMap hF e' e'' ψ) := by
   ext n
   exact hF.map_injective (by simp [liftCochainComplexMap, liftCochainComplex])
 
 end CategoryTheory.Functor.FullyFaithful
 
 namespace CategoryTheory.Functor.FullyFaithful
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.FullyFaithful
 
 variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
   {F : C ⥤ D} [F.Additive] (hF : F.FullyFaithful)
@@ -147,16 +150,17 @@ variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
 when its lift is, for a fully faithful additive functor between abelian categories which
 preserves homology. -/
 theorem quasiIso_liftCochainComplexMap_iff [F.PreservesHomology]
-    (φ : K ⟶ K') : QuasiIso (hF.liftCochainComplexMap e e' φ) ↔ QuasiIso φ := by
+    (φ : K ⟶ K') : QuasiIso ((FullyFaithful.liftCochainComplexMap hF e e' φ)) ↔ QuasiIso φ := by
   have : F.Full := hF.full
   have : F.Faithful := hF.faithful
   rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology _ F, map_liftCochainComplexMap]
   exact quasiIso_iff_of_arrow_mk_iso _ φ
-    (Arrow.isoMk (hF.liftCochainComplexIso K Y e) (hF.liftCochainComplexIso K' Y' e') (by simp))
+    (Arrow.isoMk ((FullyFaithful.liftCochainComplexIso hF K Y e)) ((FullyFaithful.liftCochainComplexIso hF K' Y' e')) (by simp))
 
 end CategoryTheory.Functor.FullyFaithful
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
 
@@ -198,8 +202,8 @@ differentials are the ones of that complex, brought down by full faithfulness of
 lift. -/
 def sheafHomComplexSmall :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
-  (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max c u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).liftCochainComplex
+  (CategoryTheory.Functor.FullyFaithful.liftCochainComplex (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max c u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (sheafHomComplex X L M).obj
     (fun n => Stacks.SheafOfModules.sheafShrink.{u, max c u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((sheafHomComplex X L M).obj.X n))
@@ -213,8 +217,8 @@ def sheafHomComplexSmallIso :
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (sheafHomComplexSmall X L M) ≅
       (sheafHomComplex X L M).obj :=
-  (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max c u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).liftCochainComplexIso _ _ _
+  (CategoryTheory.Functor.FullyFaithful.liftCochainComplexIso (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max c u}
+    (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) _ _ _)
 
 variable {L M} {L' M' L'' M'' : CochainComplex
   (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
@@ -224,8 +228,8 @@ variable {L M} {L' M' L'' M'' : CochainComplex
 `AlgebraicGeometry.RingedSite.homMap` read through `sheafHomComplexSmallIso`. -/
 def homMapSmall (k : L' ⟶ L) (m : M ⟶ M') :
     sheafHomComplexSmall X L M ⟶ sheafHomComplexSmall X L' M' :=
-  (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max c u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).liftCochainComplexMap _ _ (homMap X k m)
+  (CategoryTheory.Functor.FullyFaithful.liftCochainComplexMap (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max c u}
+    (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) _ _ (homMap X k m))
 
 /-- The universe lift of `homMapSmall X k m` is `homMap X k m`. -/
 theorem map_homMapSmall (k : L' ⟶ L) (m : M ⟶ M') :
@@ -234,7 +238,7 @@ theorem map_homMapSmall (k : L' ⟶ L) (m : M ⟶ M') :
           (ComplexShape.up ℤ)).map (homMapSmall X k m) =
       (sheafHomComplexSmallIso X L M).hom ≫ homMap X k m ≫
         (sheafHomComplexSmallIso X L' M').inv :=
-  Functor.FullyFaithful.map_liftCochainComplexMap _ _ _ _
+  CategoryTheory.Functor.FullyFaithful.map_liftCochainComplexMap _ _ _ _
 
 /-- `homMapSmall` sends the pair of identities of `L` and `M` to the identity of
 `sheafHomComplexSmall X L M`. -/
@@ -242,14 +246,14 @@ theorem homMapSmall_id (L M : CochainComplex
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     homMapSmall X (𝟙 L) (𝟙 M) = 𝟙 _ := by
   rw [homMapSmall, homMap_id]
-  exact Functor.FullyFaithful.liftCochainComplexMap_id _ _
+  exact CategoryTheory.Functor.FullyFaithful.liftCochainComplexMap_id _ _
 
 /-- `homMapSmall` is functorial: contravariantly in the first variable and covariantly in the
 second, `homMapSmall X (k' ≫ k) (m ≫ m')` is `homMapSmall X k m ≫ homMapSmall X k' m'`. -/
 theorem homMapSmall_comp (k : L' ⟶ L) (k' : L'' ⟶ L') (m : M ⟶ M') (m' : M' ⟶ M'') :
     homMapSmall X (k' ≫ k) (m ≫ m') = homMapSmall X k m ≫ homMapSmall X k' m' := by
   rw [homMapSmall, ← homMap_comp]
-  exact Functor.FullyFaithful.liftCochainComplexMap_comp _ _ _ _ _ _
+  exact CategoryTheory.Functor.FullyFaithful.liftCochainComplexMap_comp _ _ _ _ _ _
 
 variable [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -280,9 +284,10 @@ theorem homMapSmall_quasiIso {I' I : CochainComplex
     (i : I' ⟶ I) [QuasiIso i] [I'.IsKInjective] [I.IsKInjective]
     (l : L' ⟶ L) [QuasiIso l] : QuasiIso (homMapSmall X l i) := by
   have := preservesHomology_moduleULift X
-  exact (Functor.FullyFaithful.quasiIso_liftCochainComplexMap_iff _ _ _ _).2
+  exact (CategoryTheory.Functor.FullyFaithful.quasiIso_liftCochainComplexMap_iff _ _ _ _).2
     (homMap_quasiIso X i l)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

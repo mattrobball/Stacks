@@ -31,12 +31,14 @@ The predicates themselves, together with the comparison engine for finite presen
 surjective ring map, live in `StacksFrontier.RingTheory.FinitePresentation.Relative`.
 -/
 
+namespace Stacks
 universe u v w
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 variable {M : Type w} [AddCommGroup M] [Module A M]
 
 namespace Module.FinitePresentationRel
+open scoped _root_.Module
 
 /-- Stacks 05GY, `(3) → (2)`. A polynomial ring `R[x_1, …, x_n]` is itself a finitely presented
 `R`-algebra, so every presentation of `A` is one of the finitely presented covers of condition
@@ -314,3 +316,4 @@ theorem Module.finitePresentationRel_of_prod {R A : Type*} [CommRing R] [CommRin
   have : Module.FinitePresentation (MvPolynomial (Fin n) R) (M × M') := hfp
   exact ⟨⟨n, α, hα, Module.FinitePresentation.fst (M := M) (M' := M')⟩,
     ⟨n, α, hα, Module.FinitePresentation.snd (M := M) (M' := M')⟩⟩
+end Stacks

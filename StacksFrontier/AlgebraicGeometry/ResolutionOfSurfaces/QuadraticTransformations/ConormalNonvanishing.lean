@@ -50,7 +50,7 @@ curve, and a generator of it is not in its square.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -127,7 +127,7 @@ as `Spec (Γ(X, U) ⧸ I)`, the conormal class of an element `a ∈ I` is nonzer
 Here the sections of `𝒞_{Z/X}` over `Z ∩ U` are `I/I²` (part (2) of [Stacks, Tag 01R3]). -/
 public theorem ne_zero_conormalClass_of_notMem_sq {Z Y : Scheme.{u}} (i : Z ⟶ Y) [IsImmersion i]
     (U : Y.Opens) (hU : IsAffineOpen U) (I : Ideal Γ(Y, U))
-    (e : pullback i U.ι ≅ Spec (.of (Γ(Y, U) ⧸ I)))
+    (e : Limits.pullback i U.ι ≅ Spec (.of (Γ(Y, U) ⧸ I)))
     (he : pullback.snd i U.ι ≫ hU.isoSpec.hom =
       e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
     (a : I) (ha : (i.app U).hom (a : Γ(Y, U)) = 0) (hnot : (a : Γ(Y, U)) ∉ I ^ 2) :
@@ -150,7 +150,7 @@ public theorem ne_zero_immersionConormalSheafMap_of_notMem_sq {Z Z' W W' : Schem
     [IsImmersion i] [IsImmersion j] (hcomm : i ≫ k = f ≫ j)
     (V : W'.Opens) (r : Γ(W', V)) (hr : (j.app V).hom r = 0)
     (U : Z'.Opens) (hUV : U ≤ k ⁻¹ᵁ V) (hU : IsAffineOpen U) (I : Ideal Γ(Z', U))
-    (e : pullback i U.ι ≅ Spec (.of (Γ(Z', U) ⧸ I)))
+    (e : Limits.pullback i U.ι ≅ Spec (.of (Γ(Z', U) ⧸ I)))
     (he : pullback.snd i U.ι ≫ hU.isoSpec.hom =
       e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
     (a : I) (ha : (a : Γ(Z', U)) =

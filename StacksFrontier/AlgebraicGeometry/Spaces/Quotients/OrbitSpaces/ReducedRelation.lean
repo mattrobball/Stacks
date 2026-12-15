@@ -47,26 +47,28 @@ Reducedness of the relation space is the étale-local property
 * [Stacks Project, Tag 048Y](https://stacks.math.columbia.edu/tag/048Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Surjective étale atlases are locally surjective -/
 
 /-- A surjective étale atlas of a presheaf on the big fppf site of `S` is locally surjective
 for the topology of that site. -/
-private theorem isLocallySurjective_atlas {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem isLocallySurjective_atlas {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V : BigFppfOver B S hS)
     (a : yoneda.obj V ⟶ F)
     (haSurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) a := by
   let T := BigFppfOver.toScheme B S hS
@@ -75,9 +77,9 @@ private theorem isLocallySurjective_atlas {B : BigFppfSite.{u}} {S : Scheme.{u}}
   let rep := MorphismProperty.relative.rep haSurj
   let W' := rep.pullback g
   let q := rep.snd g
-  have hsurj : Surjective (T.map q) :=
+  have hsurj : AlgebraicGeometry.Surjective (T.map q) :=
     haSurj.property g (rep.fst g) q (rep.isPullback g)
-  have hetale : Etale (T.map q) :=
+  have hetale : AlgebraicGeometry.Etale (T.map q) :=
     haEtale.property g (rep.fst g) q (rep.isPullback g)
   have hcover : Sieve.generate (Presieve.singleton q) ∈ BigFppfOver.topology B S hS W := by
     rw [BigFppfOver.topology, GrothendieckTopology.mem_over_iff, Sieve.overEquiv_generate]
@@ -123,7 +125,7 @@ private theorem eq_of_isLocallySurjective {C : Type v} [Category.{u, v} C]
 
 /-! ### Set-theoretic invariance on a reduced relation -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- At a geometric point of the relation space the two endpoint composites of a
@@ -149,7 +151,7 @@ morphism is locally separated are equal as soon as they agree over `Z` and at ev
 point. -/
 private theorem eq_of_geometricPoints_of_reduced {X : Over Z} (V : BigFppfOver B S hS)
     (f g : yoneda.obj V ⟶ X.left) (hfgB : f ≫ X.hom = g ≫ X.hom)
-    (hred : IsReduced ((BigFppfOver.toScheme B S hS).obj V))
+    (hred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V))
     (hX : IsLocallySeparated B S hS X.hom)
     (hpoints : ∀ p : GeometricPoint B S hS (yoneda.obj V),
       yonedaEquiv.symm p.val.value ≫ f = yonedaEquiv.symm p.val.value ≫ g) :
@@ -160,7 +162,7 @@ private theorem eq_of_geometricPoints_of_reduced {X : Over Z} (V : BigFppfOver B
   have hqfst : q ≫ pullback.fst X.hom X.hom = f := pullback.lift_fst _ _ _
   have hqsnd : q ≫ pullback.snd X.hom X.hom = g := pullback.lift_snd _ _ _
   let Pimm := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hd : Pimm.presheaf d := hX
   let rep := hd.rep
   let i := rep.snd q
@@ -201,14 +203,14 @@ private theorem eq_of_geometricPoints_of_reduced {X : Over Z} (V : BigFppfOver B
     exact FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS (yoneda.obj V)
       (FieldValuedPoint.hasCommonExtension_symm B S hS (yoneda.obj V) hcommon)
   let Psurj := MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hsurjPresheaf : Psurj.presheaf (yoneda.map i) :=
     (surjective_iff_surjective_pointsMap B S hS (yoneda.obj V)
       (isAlgebraicSpace_yoneda B S hS V) W (yoneda.map i)).2 hpointsSurj
   have hsurj : AlgebraicGeometry.Surjective (T.map i) :=
     MorphismProperty.of_relative_map (P := Psurj) (F := yoneda) hsurjPresheaf
   have : AlgebraicGeometry.IsImmersion (T.map i) := hi
-  have : IsReduced (T.obj V) := hred
+  have : AlgebraicGeometry.IsReduced (T.obj V) := hred
   have : AlgebraicGeometry.IsClosedImmersion (T.map i) :=
     AlgebraicGeometry.IsClosedImmersion.iff_isPreimmersion.mpr
       ⟨inferInstance, by rw [Set.range_eq_univ.mpr hsurj.surj]; exact isClosed_univ⟩
@@ -230,7 +232,7 @@ locally separated target implies that the morphism is invariant under the pre-re
 theorem isInvariant_of_isSetTheoreticallyInvariant_of_reduced {R U X : Over Z}
     (j : PreRelation R U)
     (φ : U ⟶ X) (hφ : IsSetTheoreticallyInvariant j φ.left)
-    (hR : HasEtaleLocalProperty B S hS R.left (fun Y : Scheme.{u} ↦ IsReduced Y))
+    (hR : HasEtaleLocalProperty B S hS R.left (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y))
     (hX : IsLocallySeparated B S hS X.hom)
     (hXsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X.left) :
     IsInvariant j φ.left := by
@@ -264,3 +266,4 @@ theorem isInvariant_of_isSetTheoreticallyInvariant_of_reduced {R U X : Over Z}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

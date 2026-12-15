@@ -69,15 +69,17 @@ the reading of it at the other spelling of the same sheaf.
   quasi-coherence this supplies.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Quasi-coherence in the unshrunk spelling -/
@@ -93,9 +95,9 @@ preserved by raising the universe of the sections, and the raised sheaf is this 
 `AlgebraicGeometry.RingedSite.internalHomSheafSmallIso`. -/
 theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_isFinitePresentationOnSite
     (M N : Modules.{u, u} B S hS F hF)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (hfp : M.IsFinitePresentationOnSite) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF M N)) := by
   let := smallEtaleRingedSite_essentiallySmall B S hS F hF
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso
     (RingedSite.internalHomSheafSmallIso (smallEtaleRingedSite B S hS F hF) M N) ?_
@@ -105,3 +107,4 @@ theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_isFinitePresentationOnSit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

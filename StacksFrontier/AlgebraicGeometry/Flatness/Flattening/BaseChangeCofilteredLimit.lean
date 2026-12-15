@@ -52,6 +52,7 @@ and the stages of the system need only be affine, which is exactly the hypothesi
 * [Stacks Project, Tag 05MP](https://stacks.math.columbia.edu/tag/05MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -59,6 +60,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w' w u
 
 namespace AlgebraicGeometry.FreeAtGenericPointsSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : FreeAtGenericPointsSituation.{u})
 
@@ -83,7 +85,7 @@ theorem transitionHom_comp {T T' T'' : Over D.S} (g : T'' ⟶ T') (g' : T' ⟶ T
 /-- Base change along the family of the situation, as a functor from schemes over the base to
 schemes: it sends `T` to `X ×_S T` and a morphism to its transition morphism. -/
 @[simps]
-noncomputable def baseChangeFunctor : Over D.S ⥤ Scheme.{u} where
+noncomputable def baseChangeFunctor : Over D.S ⥤ AlgebraicGeometry.Scheme.{u} where
   obj T := pullback D.f T.hom
   map g := D.transitionHom g
   map_id T := D.transitionHom_id T
@@ -103,7 +105,7 @@ noncomputable def baseChangeFunctorIsoPullback :
 total space is a right adjoint, and the forgetful functor of that slice preserves connected
 limits. -/
 instance preservesLimitsOfShape_baseChangeFunctor {I : Type w} [Category.{w'} I]
-    [IsConnected I] : PreservesLimitsOfShape I D.baseChangeFunctor :=
+    [CategoryTheory.IsConnected I] : PreservesLimitsOfShape I D.baseChangeFunctor :=
   preservesLimitsOfShape_of_natIso D.baseChangeFunctorIsoPullback.symm
 
 /-- Base change along the family of the situation commutes with cofiltered limits: if a cone on
@@ -113,24 +115,24 @@ noncomputable def isLimitMapConeBaseChangeFunctor {I : Type w} [Category.{w'} I]
     [IsCofiltered I] (E : I ⥤ Over D.S) (c : Cone E)
     (hc : IsLimit ((Over.forget D.S).mapCone c)) :
     IsLimit (D.baseChangeFunctor.mapCone c) := by
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   exact isLimitOfPreserves D.baseChangeFunctor (isLimitOfReflects (Over.forget D.S) hc)
 
 /-- A transition morphism of base changes along a morphism of affine schemes over the base is
 affine: it is a base change of that morphism. -/
 theorem isAffineHom_transitionHom {T T' : Over D.S} (g : T' ⟶ T)
-    [IsAffine T.left] [IsAffine T'.left] : IsAffineHom (D.transitionHom g) :=
+    [AlgebraicGeometry.IsAffine T.left] [AlgebraicGeometry.IsAffine T'.left] : AlgebraicGeometry.IsAffineHom (D.transitionHom g) :=
   MorphismProperty.of_isPullback (D.isPullback_transitionHom g).flip
-    (isAffineHom_of_isAffine g.left)
+    (AlgebraicGeometry.isAffineHom_of_isAffine g.left)
 
 /-- The transition morphisms of the system of base changes of a system of affine schemes over
 the base are affine, in the shape in which the approximation results for cofiltered limits of
 schemes take them as an instance. -/
 theorem isAffineHom_comp_baseChangeFunctor_map {I : Type w} [Category.{w'} I]
-    (E : I ⥤ Over D.S) (hE : ∀ i, IsAffine ((Over.forget D.S).obj (E.obj i)))
-    {i j : I} (e : i ⟶ j) : IsAffineHom ((E ⋙ D.baseChangeFunctor).map e) :=
-  have : IsAffine (E.obj j).left := hE j
-  have : IsAffine (E.obj i).left := hE i
+    (E : I ⥤ Over D.S) (hE : ∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i)))
+    {i j : I} (e : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((E ⋙ D.baseChangeFunctor).map e) :=
+  have : AlgebraicGeometry.IsAffine (E.obj j).left := hE j
+  have : AlgebraicGeometry.IsAffine (E.obj i).left := hE i
   D.isAffineHom_transitionHom (E.map e)
 
 /-- **Stacks Project, Tag 01Z4 (1)** for the base changes of a cofiltered system of affine
@@ -138,17 +140,18 @@ schemes over the base: a quasi-compact open of the base change to the limit is t
 a quasi-compact open of the base change to some stage of the system. -/
 theorem exists_preimage_eq_transitionHom {I : Type u} [Category.{u} I] [IsCofiltered I]
     (E : I ⥤ Over D.S) (c : Cone E) (hc : IsLimit ((Over.forget D.S).mapCone c))
-    (hE : ∀ i, IsAffine ((Over.forget D.S).obj (E.obj i)))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i)))
     (U : (pullback D.f c.pt.hom).Opens)
     (hU : IsCompact (U : Set ↥(pullback D.f c.pt.hom))) :
     ∃ (i : I) (V : (pullback D.f (E.obj i).hom).Opens),
       IsCompact (V : Set ↥(pullback D.f (E.obj i).hom)) ∧
         D.transitionHom (c.π.app i) ⁻¹ᵁ V = U := by
-  have : ∀ {i j : I} (e : i ⟶ j), IsAffineHom ((E ⋙ D.baseChangeFunctor).map e) :=
+  have : ∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom ((E ⋙ D.baseChangeFunctor).map e) :=
     fun e ↦ D.isAffineHom_comp_baseChangeFunctor_map E hE e
-  exact exists_preimage_eq (E ⋙ D.baseChangeFunctor) (D.baseChangeFunctor.mapCone c)
+  exact AlgebraicGeometry.exists_preimage_eq (E ⋙ D.baseChangeFunctor) (D.baseChangeFunctor.mapCone c)
     (D.isLimitMapConeBaseChangeFunctor E c hc) U hU
 
 end AlgebraicGeometry.FreeAtGenericPointsSituation
 
 end
+end Stacks

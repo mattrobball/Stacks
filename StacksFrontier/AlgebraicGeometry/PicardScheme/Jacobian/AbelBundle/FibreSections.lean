@@ -42,14 +42,14 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) {B₀ : Over S} (L₀ : (bc f B₀).Mo
 `c₀, …, c_{n-1}` on `T`. -/
 noncomputable def abelSection {T : Over S} (v : T ⟶ B₀) (c : Fin n → Γ(T.left, ⊤)) :
     Γ((Scheme.Modules.pullback (bcMap f v)).obj L₀, ⊤) :=
-  ∑ i, ((bcProj f T).appTop (c i) : Γ(bc f T, ⊤)) • pullbackGlobalSections (bcMap f v) L₀ (e i)
+  ∑ i, ((bcProj f T).appTop (c i) : Γ(bc f T, ⊤)) • AlgebraicGeometry.pullbackGlobalSections (bcMap f v) L₀ (e i)
 
 /-- **The sections `eᵢ` form a basis after every affine base change into `V`.** -/
 def IsSectionBasis (V : B₀.left.Opens) : Prop :=
   ∀ {T' Y' : Scheme.{u}} [IsAffine T'] (h : T' ⟶ B₀.left), Set.range h ⊆ V →
     ∀ (p' : Y' ⟶ T') (g' : Y' ⟶ bc f B₀), IsPullback g' p' (bcProj f B₀) h →
       Function.Bijective (fun c : Fin n → Γ(T', ⊤) =>
-        ∑ i, (p'.appTop (c i) : Γ(Y', ⊤)) • pullbackGlobalSections g' L₀ (e i))
+        ∑ i, (p'.appTop (c i) : Γ(Y', ⊤)) • AlgebraicGeometry.pullbackGlobalSections g' L₀ (e i))
 
 /-- **Pulling back `∑ cᵢ eᵢ`.** Along `g' : Y' ⟶ X_T` lying over `h' : T' ⟶ T`, the pullback of
 `∑ cᵢ eᵢ` is `∑ h'^*cᵢ · g'^*eᵢ`, read on the pullback along the composite. -/
@@ -57,9 +57,9 @@ theorem pullbackComp_app_pullbackGlobalSections_abelSection {T : Over S} (v : T 
     (c : Fin n → Γ(T.left, ⊤)) {Y' T' : Scheme.{u}} (g' : Y' ⟶ bc f T) (p' : Y' ⟶ T')
     (h' : T' ⟶ T.left) (w : g' ≫ bcProj f T = p' ≫ h') :
     ((Scheme.Modules.pullbackComp g' (bcMap f v)).hom.app L₀).app ⊤
-        (pullbackGlobalSections g' _ (abelSection f L₀ e v c)) =
+        (AlgebraicGeometry.pullbackGlobalSections g' _ (abelSection f L₀ e v c)) =
       ∑ i, (p'.appTop (h'.appTop (c i)) : Γ(Y', ⊤)) •
-        pullbackGlobalSections (g' ≫ bcMap f v) L₀ (e i) := by
+        AlgebraicGeometry.pullbackGlobalSections (g' ≫ bcMap f v) L₀ (e i) := by
   rw [abelSection, map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul,
@@ -102,7 +102,7 @@ theorem pullbackGlobalSections_fiberι_abelSection_ne_zero {V : B₀.left.Opens}
     (hbasis : IsSectionBasis f L₀ e V) {T : Over S} (v : T ⟶ B₀)
     (hv : Set.range v.left ⊆ V) (c : Fin n → Γ(T.left, ⊤))
     (hc : ∀ t, ∃ i, t ∈ T.left.basicOpen (c i)) (t : T.left) :
-    pullbackGlobalSections ((bcProj f T).fiberι t) _ (abelSection f L₀ e v c) ≠ 0 := by
+    AlgebraicGeometry.pullbackGlobalSections ((bcProj f T).fiberι t) _ (abelSection f L₀ e v c) ≠ 0 := by
   intro h0
   set ι := (bcProj f T).fiberι t
   set p' := (bcProj f T).fiberToSpecResidueField t

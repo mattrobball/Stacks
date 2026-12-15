@@ -23,11 +23,12 @@ one.
 * `Rig.SquareZeroLift.cechDiff_cechDiff`: `δ ∘ δ = 0` in degree one.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open Cech FormalGlueing
+open Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe v v'
 
@@ -267,3 +268,4 @@ theorem cechDiff_one_eq_zero_iff (x : FamTerm X 1) :
 end Rig.SquareZeroLift
 
 end
+end Stacks

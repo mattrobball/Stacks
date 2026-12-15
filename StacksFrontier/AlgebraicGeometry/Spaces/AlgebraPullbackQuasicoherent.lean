@@ -91,15 +91,17 @@ quasi-coherence is invoked.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The sheaf of rings underlying the inverse image of a morphism of sheaves of commutative
@@ -218,3 +220,4 @@ theorem algebraPullback_isQuasicoherent (g : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

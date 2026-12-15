@@ -120,7 +120,7 @@ shorter base-change route.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample (IsAmple IsInvertibleModule)
 open Stacks.AmpleLocallyClosed (pullbackModule)
 open Stacks.AlgebraicGeometry.Fibres
@@ -262,7 +262,7 @@ theorem isAmple_fibre_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) (A : S.O
 
 /-- The source of a proper morphism to a Noetherian scheme is quasi-compact. -/
 private theorem compactSpace_of_isProper_of_isNoetherian {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g]
-    [hY : IsNoetherian Y] : CompactSpace X := by
+    [hY : AlgebraicGeometry.IsNoetherian Y] : CompactSpace X := by
   obtain ⟨-, huc, -⟩ := (isProper_iff g).mp ‹_›
   -- `QuasiCompact` follows from `UniversallyClosed` by the priority-900 instance of
   -- Mathlib's `StacksFrontier/AlgebraicGeometry/Spaces/Morphisms/UniversallyClosed.lean`; it is
@@ -273,7 +273,7 @@ private theorem compactSpace_of_isProper_of_isNoetherian {X Y : Scheme.{u}} (g :
 
 /-- The source of a proper morphism to a Noetherian scheme is quasi-separated. -/
 private theorem quasiSeparatedSpace_of_isProper_of_isNoetherian {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsProper g] [hY : IsNoetherian Y] : QuasiSeparatedSpace X := by
+    [IsProper g] [hY : AlgebraicGeometry.IsNoetherian Y] : QuasiSeparatedSpace X := by
   obtain ⟨-, -, hlft⟩ := (isProper_iff g).mp ‹_›
   have : IsLocallyNoetherian X :=
     @LocallyOfFiniteType.isLocallyNoetherian _ _ g hlft hY.toIsLocallyNoetherian
@@ -321,7 +321,7 @@ theorem exists_mem_isRelativelyAmple_of_isAmple_fibre_of_qcqs {X S : Scheme.{u}}
   have hB : IsLimit (Arrow.rightFunc.mapCone c') := isLimitRightFuncMapCone D c' hc'
   have hpr : ∀ j, IsProper (D.obj j).hom := hproper
   -- every stage of the base system is Noetherian, being of finite type over `ℤ`
-  have hNoe : ∀ j : Iᵒᵖ, IsNoetherian (D.obj j).right := fun j =>
+  have hNoe : ∀ j : Iᵒᵖ, AlgebraicGeometry.IsNoetherian (D.obj j).right := fun j =>
     Stacks.BlowupAmpleFamily.isNoetherian_of_finiteType (D.obj j).right
       (hftype j).1 (hftype j).2
   have : ∀ j : Iᵒᵖ, CompactSpace ((D ⋙ Arrow.leftFunc).obj j) := fun j =>
@@ -352,7 +352,7 @@ theorem exists_mem_isRelativelyAmple_of_isAmple_fibre_of_qcqs {X S : Scheme.{u}}
   have : ∀ {a b : Iᵒᵖ} (g : a ⟶ b),
       IsAffineHom ((fiberDiagram φ (Arrow.rightFunc.mapCone c') y).map g) := fun g =>
     isAffineHom_pullback_map _ _ _ _ ((D ⋙ Arrow.leftFunc).map g)
-      (Spec.map (residueTransition (D ⋙ Arrow.rightFunc) (Arrow.rightFunc.mapCone c') y g))
+      (Spec.map (AlgebraicGeometry.Fibres.residueTransition (D ⋙ Arrow.rightFunc) (Arrow.rightFunc.mapCone c') y g))
       ((D ⋙ Arrow.rightFunc).map g) (φ.naturality g).symm
       (specMap_residueTransition (D ⋙ Arrow.rightFunc) (Arrow.rightFunc.mapCone c') y g).symm
   have : ∀ j, CompactSpace ((fiberDiagram φ (Arrow.rightFunc.mapCone c') y).obj j) := fun j =>

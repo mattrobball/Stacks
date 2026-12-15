@@ -54,19 +54,21 @@ local normal domain of dimension two, the source applies [Stacks, Tags 0BGN and 
 * [Stacks Project, Tag 0BGN](https://stacks.math.columbia.edu/tag/0BGN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The completion of the local ring at a singular point of a normal locally Noetherian scheme of
 dimension at most two has Krull dimension two: the local ring itself has dimension two, and
 completion preserves the dimension of a Noetherian local ring. -/
-theorem ringKrullDim_adicCompletion_stalk_eq_two_of_mem_singularLocus (N : Scheme.{u})
-    [IsLocallyNoetherian N] [IsNormal N] (hdim : topologicalKrullDim N ≤ 2) (y : N)
+theorem ringKrullDim_adicCompletion_stalk_eq_two_of_mem_singularLocus (N : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian N] [IsNormal N] (hdim : topologicalKrullDim N ≤ 2) (y : N)
     (hy : y ∈ singularLocus N) :
     ringKrullDim (AdicCompletion (maximalIdeal (N.presheaf.stalk y)) (N.presheaf.stalk y)) =
       2 := by
@@ -83,25 +85,25 @@ normal domain descends to the spectrum of the local ring itself, the completion 
 hypothesis and Nagata as a complete Noetherian local ring; and resolutions by normalized blowups
 of the spectra of the local rings of the normalization at its singular points globalize. -/
 @[ega "IV 7.9.6" "special case"]
-theorem hasResolutionByNormalizedBlowUps_of_adicCompletion_stalks (Y : Scheme.{u})
-    [IsIntegral Y] [IsNoetherian Y]
+theorem hasResolutionByNormalizedBlowUps_of_adicCompletion_stalks (Y : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
     (hdim : topologicalKrullDim Y = 2)
-    (hfin : IsFinite (Scheme.normalization Y hY))
-    (hsing : (singularLocus (Y.normalizationScheme hY)).Finite)
-    (hnormal : ∀ y : Y.normalizationScheme hY, y ∈ singularLocus (Y.normalizationScheme hY) →
+    (hfin : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY))
+    (hsing : (singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY))).Finite)
+    (hnormal : ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme Y hY), y ∈ singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) →
       IsNormalRing (AdicCompletion
-        (maximalIdeal ((Y.normalizationScheme hY).presheaf.stalk y))
-        ((Y.normalizationScheme hY).presheaf.stalk y)))
-    (hres : ∀ y : Y.normalizationScheme hY, y ∈ singularLocus (Y.normalizationScheme hY) →
-      HasResolutionByNormalizedBlowUps (Spec (.of (AdicCompletion
-        (maximalIdeal ((Y.normalizationScheme hY).presheaf.stalk y))
-        ((Y.normalizationScheme hY).presheaf.stalk y))))) :
+        (maximalIdeal (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))
+        (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y)))
+    (hres : ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme Y hY), y ∈ singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) →
+      HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of (AdicCompletion
+        (maximalIdeal (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))
+        (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))))) :
     HasResolutionByNormalizedBlowUps Y := by
-  let N := Y.normalizationScheme hY
+  let N := (AlgebraicGeometry.Scheme.normalizationScheme Y hY)
   have : IsNormal N := Scheme.isNormal_normalizationScheme Y hY
-  have : IsLocallyNoetherian N :=
-    LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
+  have : AlgebraicGeometry.IsLocallyNoetherian N :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
   refine hasResolutionByNormalizedBlowUps_of_local Y hY hdim hfin hsing fun y hy => ?_
   have : IsNormalDomain (N.presheaf.stalk y) :=
     ⟨IsNormal.stalk_isDomain y, IsNormal.stalk_normal y⟩
@@ -125,20 +127,20 @@ theorem tfae_exists_isAlteration_isRegular_of_gorensteinChain
     (h0BBV : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       (∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y)
-    (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y] (hdim : topologicalKrullDim Y = 2) :
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y)
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y] (hdim : topologicalKrullDim Y = 2) :
     List.TFAE
-      [∃ (X : Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X,
-       ∃ (X : Scheme.{u}) (f : X ⟶ Y), IsResolution f,
+      [∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X,
+       ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsResolution f,
        HasResolutionByNormalizedBlowUps Y,
        ∃ hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite,
-        IsFinite (Scheme.normalization Y hY) ∧
-        (singularLocus (Y.normalizationScheme hY)).Finite ∧
-        ∀ y : Y.normalizationScheme hY, y ∈ singularLocus (Y.normalizationScheme hY) →
+        AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) ∧
+        (singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY))).Finite ∧
+        ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme Y hY), y ∈ singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) →
           IsNormalRing (AdicCompletion
-            (maximalIdeal ((Y.normalizationScheme hY).presheaf.stalk y))
-            ((Y.normalizationScheme hY).presheaf.stalk y))] := by
+            (maximalIdeal (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))
+            (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))] := by
   have hY := finite_irreducibleComponents_of_isCompact Y
   tfae_have 3 → 2 := exists_resolution_of_hasResolutionByNormalizedBlowUps Y hdim
   tfae_have 2 → 1 := exists_regular_alteration_of_exists_resolution Y
@@ -148,10 +150,10 @@ theorem tfae_exists_isAlteration_isRegular_of_gorensteinChain
     rintro ⟨hY, hfin, hsing, hnormal⟩
     refine hasResolutionByNormalizedBlowUps_of_adicCompletion_stalks Y hY hdim hfin hsing
       hnormal fun y hy => ?_
-    let N := Y.normalizationScheme hY
+    let N := (AlgebraicGeometry.Scheme.normalizationScheme Y hY)
     have : IsNormal N := Scheme.isNormal_normalizationScheme Y hY
-    have : IsLocallyNoetherian N :=
-      LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
+    have : AlgebraicGeometry.IsLocallyNoetherian N :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
     let B := AdicCompletion (maximalIdeal (N.presheaf.stalk y)) (N.presheaf.stalk y)
     obtain ⟨hdom, hic⟩ := (hnormal y hy).of_isLocalRing
     have : IsNormalDomain B := ⟨hdom, hic⟩
@@ -165,3 +167,4 @@ theorem tfae_exists_isAlteration_isRegular_of_gorensteinChain
 end AlgebraicGeometry
 
 end
+end Stacks

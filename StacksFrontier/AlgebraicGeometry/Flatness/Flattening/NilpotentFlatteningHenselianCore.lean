@@ -72,7 +72,7 @@ supplies from the same property of `A → B`. -/
 theorem exists_least_flattening_tensorPrime [Module.FinitePresentation B N]
     (Ah : Type u) [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
     [IsLocalRing.IsHenselization A (ResidueField A) Ah]
-    (hB : (algebraMap A B).EssentiallyOfFinitePresentation) :
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap A B))) :
     ∃ I : Ideal Ah, I.FG ∧ ∀ K : Ideal Ah,
       Module.Flat (Ah ⧸ K)
           ((Localization.AtPrime (tensorPrime (A := A) (B := B) Ah) ⊗[B] N) ⧸
@@ -124,7 +124,7 @@ theorem flat_of_flat_away_of_flat_quotient_pow {A : Type u} [CommRing A] [IsLoca
     {B : Type v} [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
     [Algebra.EssFiniteType A B] {N : Type w} [AddCommGroup N] [Module A N] [Module B N]
     [IsScalarTower A B N] [Module.FinitePresentation B N]
-    (hB : (algebraMap A B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap A B)))
     {ι : Type*} [Finite ι] (g : ι → A) (hJtop : Ideal.span (Set.range g) ≠ ⊤)
     (hU : ∀ i, Module.Flat (Localization.Away (g i)) (Localization.Away (g i) ⊗[A] N))
     (hpow : ∀ n : ℕ, 0 < n → Module.Flat (A ⧸ Ideal.span (Set.range g) ^ n)

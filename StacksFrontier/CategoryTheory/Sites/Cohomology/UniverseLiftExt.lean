@@ -77,7 +77,7 @@ private lemma uliftFunctor_exact :
     ⟨fun K _ _ ↦
       have : HasWeakSheafify J AddCommGrpCat.{max a b} := inferInstance
       SheafOfModules.preservesLimitsOfShape_sheafCompose_uliftFunctor (J := J) K⟩,
-    ⟨fun K _ _ ↦ preservesColimitsOfShape_sheafCompose J _ K⟩⟩
+    ⟨fun K _ _ ↦ CategoryTheory.preservesColimitsOfShape_sheafCompose J _ K⟩⟩
 
 /-- Vanishing of sheaf cohomology in degree `n` is equivalent before and after the lift: the lift
 is a bijection on the `Ext`-groups out of the constant sheaf on `ULift ℤ`. -/

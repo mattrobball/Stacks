@@ -31,26 +31,28 @@ a fibre product.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EUS.** A morphism of schemes has a unique compatible
 lift to their seminormalizations. -/
 @[stacks 0EUS "seminormalization_functorial"]
-theorem existsUnique_seminormalization_lift {X' X : Scheme.{u}}
+theorem existsUnique_seminormalization_lift {X' X : AlgebraicGeometry.Scheme.{u}}
     [HasInitial (SeminormalizationCategory X')]
     [HasInitial (SeminormalizationCategory X)]
     (h : X' ⟶ X) :
-    ∃! hsn : X'.seminormalization ⟶ X.seminormalization,
-      hsn ≫ X.seminormalizationHom =
-        X'.seminormalizationHom ≫ h := by
-  let f := X.seminormalizationHom
-  let f' := X'.seminormalizationHom
+    ∃! hsn : (Scheme.seminormalization X') ⟶ (Scheme.seminormalization X),
+      hsn ≫ (Scheme.seminormalizationHom X) =
+        (Scheme.seminormalizationHom X') ≫ h := by
+  let f := (Scheme.seminormalizationHom X)
+  let f' := (Scheme.seminormalizationHom X')
   have hf := (initial (SeminormalizationCategory X)).property
   let target : SeminormalizationCategory X' :=
     ⟨Over.mk (pullback.snd f h),
@@ -80,3 +82,4 @@ theorem existsUnique_seminormalization_lift {X' X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

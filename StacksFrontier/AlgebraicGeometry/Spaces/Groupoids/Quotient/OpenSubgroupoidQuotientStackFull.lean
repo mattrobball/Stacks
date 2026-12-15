@@ -41,15 +41,17 @@ faithfulness into representability. Surjectivity is Stacks 06D7 from surjectivit
 * [Stacks Project, Tag 0DU2](https://stacks.math.columbia.edu/tag/0DU2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
 
 /-- **`[φ]` is representable by algebraic spaces** when `φ` is the inclusion of an open
 subgroupoid of a groupoid whose source and target are flat and locally of finite presentation:
@@ -110,3 +112,4 @@ theorem isAlgebraicStack_representable_surjective_etale_quotientStackMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

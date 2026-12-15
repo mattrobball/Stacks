@@ -40,12 +40,14 @@ corresponding to `T₀ / T₁`.
 * [Stacks Project, Tag 01MR](https://stacks.math.columbia.edu/tag/01MR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits HomogeneousLocalization
+open _root_.CategoryTheory Limits HomogeneousLocalization
 open Stacks.AlgebraicGeometry.ProjPolyChart
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -306,31 +308,31 @@ theorem projectiveLineLaurentToProjOverlap_comp_overlapInverseCoordinate :
 
 /-- The chart `Spec R[x] ⟶ Proj R[T₀, T₁]` onto the standard open `D₊(Tᵢ)`. -/
 def projectiveLineProjChart (i : Fin (1 + 1)) :
-    Spec (.of (Polynomial R)) ⟶ Proj (polyGrading R 1) :=
-  Spec.map (CommRingCat.ofHom (projectiveLineProjChartRingEquiv R i).symm.toRingHom) ≫
-    Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos
+    AlgebraicGeometry.Spec (.of (Polynomial R)) ⟶ AlgebraicGeometry.Proj (polyGrading R 1) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineProjChartRingEquiv R i).symm.toRingHom) ≫
+    AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos
 
 /-- The open `D₊(T₀ T₁)` lies in `D₊(Tᵢ)` through the restriction map. -/
 theorem Spec_map_projectiveLineProjChartToOverlap_comp_awayι (i : Fin (1 + 1)) :
-    Spec.map (CommRingCat.ofHom (projectiveLineProjChartToOverlap R i)) ≫
-        Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos =
-      Proj.awayι (polyGrading R 1) (projectiveLineProjOverlapElem R)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineProjChartToOverlap R i)) ≫
+        AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos =
+      AlgebraicGeometry.Proj.awayι (polyGrading R 1) (projectiveLineProjOverlapElem R)
         (projectiveLineProjOverlapElem_mem R) two_pos :=
-  Proj.SpecMap_awayMap_awayι (polyGrading R 1) (X_mem_one R 1 i) Nat.one_pos
+  AlgebraicGeometry.Proj.SpecMap_awayMap_awayι (polyGrading R 1) (X_mem_one R 1 i) Nat.one_pos
     (X_mem_one R 1 i.rev) (projectiveLineProjOverlapElem_eq R i)
 
 /-- On the overlap `Spec R[T, T⁻¹]`, both charts factor through `D₊(T₀ T₁)`. -/
 theorem projectiveLinePuncturedChart_comp_projectiveLineProjChart :
     projectiveLinePuncturedChart R ≫ projectiveLineProjChart R 0 =
-      Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate R).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate R).toRingHom) ≫
         projectiveLineProjChart R 1 := by
   have h (i : Fin (1 + 1)) (φ : Polynomial R →+* LaurentPolynomial R)
       (hφ : ((projectiveLineProjOverlapToLaurent R).comp
         (projectiveLineProjChartToOverlap R i)).comp
           (projectiveLineProjChartRingEquiv R i).toRingHom = φ) :
-      Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineProjChart R i =
-        Spec.map (CommRingCat.ofHom (projectiveLineProjOverlapToLaurent R)) ≫
-          Proj.awayι (polyGrading R 1) (projectiveLineProjOverlapElem R)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineProjChart R i =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineProjOverlapToLaurent R)) ≫
+          AlgebraicGeometry.Proj.awayι (polyGrading R 1) (projectiveLineProjOverlapElem R)
             (projectiveLineProjOverlapElem_mem R) two_pos := by
     have hφ' : φ.comp (projectiveLineProjChartRingEquiv R i).symm.toRingHom =
         (projectiveLineProjOverlapToLaurent R).comp (projectiveLineProjChartToOverlap R i) := by
@@ -344,7 +346,7 @@ theorem projectiveLinePuncturedChart_comp_projectiveLineProjChart :
     h 1 _ (projectiveLineProjOverlapToLaurent_comp_one R)]
 
 /-- The morphism `ℙ¹_R ⟶ Proj R[T₀, T₁]` glued from the two charts. -/
-def projectiveLineToProj : projectiveLine R ⟶ Proj (polyGrading R 1) :=
+def projectiveLineToProj : projectiveLine R ⟶ AlgebraicGeometry.Proj (polyGrading R 1) :=
   projectiveLineDesc (projectiveLineProjChart R 0) (projectiveLineProjChart R 1)
     (projectiveLinePuncturedChart_comp_projectiveLineProjChart R)
 
@@ -365,15 +367,15 @@ theorem projectiveLineYChart_comp_projectiveLineToProj :
 /-- The chart `D₊(Tᵢ) = Spec R[T]_{(Tᵢ)} ⟶ ℙ¹_R`: the first chart of `ℙ¹_R` for `i = 0`, the
 second for `i = 1`. -/
 def projectiveLineFromProjChart (i : Fin (1 + 1)) :
-    Spec (.of (Away (polyGrading R 1) (MvPolynomial.X i))) ⟶ projectiveLine R :=
-  Spec.map (CommRingCat.ofHom (projectiveLineProjChartRingEquiv R i).toRingHom) ≫
+    AlgebraicGeometry.Spec (.of (Away (polyGrading R 1) (MvPolynomial.X i))) ⟶ projectiveLine R :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineProjChartRingEquiv R i).toRingHom) ≫
     ![projectiveLineXChart R, projectiveLineYChart R] i
 
 /-- On the overlap `D₊(T₀ T₁)`, both charts factor through `Spec R[T, T⁻¹]`. -/
 theorem Spec_map_projectiveLineProjChartToOverlap_comp_fromProjChart :
-    Spec.map (CommRingCat.ofHom (projectiveLineProjChartToOverlap R 0)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineProjChartToOverlap R 0)) ≫
         projectiveLineFromProjChart R 0 =
-      Spec.map (CommRingCat.ofHom (projectiveLineProjChartToOverlap R 1)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineProjChartToOverlap R 1)) ≫
         projectiveLineFromProjChart R 1 := by
   simp only [projectiveLineFromProjChart, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [← Category.assoc, ← Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom,
@@ -385,43 +387,43 @@ theorem Spec_map_projectiveLineProjChartToOverlap_comp_fromProjChart :
 
 /-- The charts `D₊(T₀) ⟶ ℙ¹_R` and `D₊(T₁) ⟶ ℙ¹_R` agree on the intersection `D₊(T₀) ∩ D₊(T₁)`. -/
 theorem pullback_fst_comp_projectiveLineFromProjChart_zero :
-    pullback.fst (Proj.awayι (polyGrading R 1) (MvPolynomial.X 0) (X_mem_one R 1 0) Nat.one_pos)
-        (Proj.awayι (polyGrading R 1) (MvPolynomial.X 1) (X_mem_one R 1 1) Nat.one_pos) ≫
+    pullback.fst (AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X 0) (X_mem_one R 1 0) Nat.one_pos)
+        (AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X 1) (X_mem_one R 1 1) Nat.one_pos) ≫
         projectiveLineFromProjChart R 0 =
       pullback.snd _ _ ≫ projectiveLineFromProjChart R 1 := by
-  rw [← cancel_epi (Proj.pullbackAwayιIso (polyGrading R 1) (X_mem_one R 1 0) Nat.one_pos
+  rw [← cancel_epi (AlgebraicGeometry.Proj.pullbackAwayιIso (polyGrading R 1) (X_mem_one R 1 0) Nat.one_pos
     (X_mem_one R 1 1) Nat.one_pos (projectiveLineProjOverlapElem_eq R 0)).inv,
-    Proj.pullbackAwayιIso_inv_fst_assoc, Proj.pullbackAwayιIso_inv_snd_assoc]
+    AlgebraicGeometry.Proj.pullbackAwayιIso_inv_fst_assoc, AlgebraicGeometry.Proj.pullbackAwayιIso_inv_snd_assoc]
   exact Spec_map_projectiveLineProjChartToOverlap_comp_fromProjChart R
 
 /-- The charts `D₊(T₁) ⟶ ℙ¹_R` and `D₊(T₀) ⟶ ℙ¹_R` agree on the intersection `D₊(T₁) ∩ D₊(T₀)`. -/
 theorem pullback_fst_comp_projectiveLineFromProjChart_one :
-    pullback.fst (Proj.awayι (polyGrading R 1) (MvPolynomial.X 1) (X_mem_one R 1 1) Nat.one_pos)
-        (Proj.awayι (polyGrading R 1) (MvPolynomial.X 0) (X_mem_one R 1 0) Nat.one_pos) ≫
+    pullback.fst (AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X 1) (X_mem_one R 1 1) Nat.one_pos)
+        (AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X 0) (X_mem_one R 1 0) Nat.one_pos) ≫
         projectiveLineFromProjChart R 1 =
       pullback.snd _ _ ≫ projectiveLineFromProjChart R 0 := by
   rw [← cancel_epi (pullbackSymmetry _ _).hom]
   simpa using (pullback_fst_comp_projectiveLineFromProjChart_zero R).symm
 
 /-- The morphism `Proj R[T₀, T₁] ⟶ ℙ¹_R` glued over the standard cover. -/
-def projToProjectiveLine : Proj (polyGrading R 1) ⟶ projectiveLine R :=
+def projToProjectiveLine : AlgebraicGeometry.Proj (polyGrading R 1) ⟶ projectiveLine R :=
   (affineChartCover R 1).openCover.glueMorphisms (projectiveLineFromProjChart R) (by
     intro i j
     change Fin (1 + 1) at i j
     fin_cases i <;> fin_cases j
     · exact congrArg (· ≫ projectiveLineFromProjChart R 0) ((cancel_mono
-        (Proj.awayι (polyGrading R 1) (MvPolynomial.X 0) (X_mem_one R 1 0) Nat.one_pos)).1
+        (AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X 0) (X_mem_one R 1 0) Nat.one_pos)).1
           pullback.condition)
     · exact pullback_fst_comp_projectiveLineFromProjChart_zero R
     · exact pullback_fst_comp_projectiveLineFromProjChart_one R
     · exact congrArg (· ≫ projectiveLineFromProjChart R 1) ((cancel_mono
-        (Proj.awayι (polyGrading R 1) (MvPolynomial.X 1) (X_mem_one R 1 1) Nat.one_pos)).1
+        (AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X 1) (X_mem_one R 1 1) Nat.one_pos)).1
           pullback.condition))
 
 /-- On `D₊(Tᵢ)`, the morphism `Proj R[T₀, T₁] ⟶ ℙ¹_R` is the chart `D₊(Tᵢ) ⟶ ℙ¹_R`. -/
 @[reassoc (attr := simp)]
 theorem awayι_comp_projToProjectiveLine (i : Fin (1 + 1)) :
-    Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos ≫
+    AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos ≫
         projToProjectiveLine R = projectiveLineFromProjChart R i :=
   (affineChartCover R 1).openCover.ι_glueMorphisms _ _ i
 
@@ -434,13 +436,13 @@ theorem projectiveLineProjChart_comp_projToProjectiveLine (i : Fin (1 + 1)) :
       ![projectiveLineXChart R, projectiveLineYChart R] i := by
   rw [projectiveLineProjChart, Category.assoc, awayι_comp_projToProjectiveLine,
     projectiveLineFromProjChart, ← Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom,
-    RingEquiv.symm_toRingHom_comp_toRingHom, CommRingCat.ofHom_id, Spec.map_id,
+    RingEquiv.symm_toRingHom_comp_toRingHom, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id,
     Category.id_comp]
 
 /-- The chart `D₊(Tᵢ) ⟶ ℙ¹_R` followed by `ℙ¹_R ⟶ Proj R[T₀, T₁]` is the inclusion of `D₊(Tᵢ)`. -/
 theorem projectiveLineFromProjChart_comp_projectiveLineToProj (i : Fin (1 + 1)) :
     projectiveLineFromProjChart R i ≫ projectiveLineToProj R =
-      Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos := by
+      AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos := by
   have h : ![projectiveLineXChart R, projectiveLineYChart R] i ≫ projectiveLineToProj R =
       projectiveLineProjChart R i := by
     fin_cases i
@@ -448,12 +450,12 @@ theorem projectiveLineFromProjChart_comp_projectiveLineToProj (i : Fin (1 + 1)) 
     · exact projectiveLineYChart_comp_projectiveLineToProj R
   rw [projectiveLineFromProjChart, Category.assoc, h, projectiveLineProjChart,
     ← Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom,
-    RingEquiv.toRingHom_comp_symm_toRingHom, CommRingCat.ofHom_id, Spec.map_id,
+    RingEquiv.toRingHom_comp_symm_toRingHom, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id,
     Category.id_comp]
 
 /-- **The glued projective line is `Proj R[T₀, T₁]`.** The chart `Spec R[x]` is carried onto
 `D₊(T₀)` with `x = T₁ / T₀`, and the chart `Spec R[y]` onto `D₊(T₁)` with `y = T₀ / T₁`. -/
-def projectiveLineIsoProj : projectiveLine R ≅ Proj (polyGrading R 1) where
+def projectiveLineIsoProj : projectiveLine R ≅ AlgebraicGeometry.Proj (polyGrading R 1) where
   hom := projectiveLineToProj R
   inv := projToProjectiveLine R
   hom_inv_id := projectiveLine_hom_ext
@@ -461,7 +463,7 @@ def projectiveLineIsoProj : projectiveLine R ≅ Proj (polyGrading R 1) where
     (by simpa using projectiveLineProjChart_comp_projToProjectiveLine R 1)
   inv_hom_id := (affineChartCover R 1).openCover.hom_ext _ _ fun i ↦ by
     change Fin (1 + 1) at i
-    change Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos ≫ _ = _
+    change AlgebraicGeometry.Proj.awayι (polyGrading R 1) (MvPolynomial.X i) (X_mem_one R 1 i) Nat.one_pos ≫ _ = _
     rw [awayι_comp_projToProjectiveLine_assoc,
       projectiveLineFromProjChart_comp_projectiveLineToProj, Category.comp_id]
     rfl
@@ -491,7 +493,7 @@ affine line. -/
 theorem projectiveLineProjChart_comp_projToSpecCoeff (i : Fin (1 + 1)) :
     projectiveLineProjChart R i ≫ projToSpecCoeff R 1 =
       projectiveLineAffineStructureMorphism R := by
-  rw [projectiveLineProjChart, projToSpecCoeff, Category.assoc, Proj.awayι_toSpecZero_assoc,
+  rw [projectiveLineProjChart, projToSpecCoeff, Category.assoc, AlgebraicGeometry.Proj.awayι_toSpecZero_assoc,
     Spec_map_ofHom_comp_Spec_map_ofHom, Spec_map_ofHom_comp_Spec_map_ofHom,
     projectiveLineAffineStructureMorphism]
   congr 2
@@ -505,7 +507,7 @@ theorem projectiveLineProjChart_comp_projToSpecCoeff (i : Fin (1 + 1)) :
 /-- **The isomorphism `ℙ¹_R ≅ Proj R[T₀, T₁]` is an isomorphism over `Spec R`.** -/
 @[reassoc (attr := simp)]
 theorem projectiveLineIsoProj_hom_comp_projToSpecCoeff :
-    (projectiveLineIsoProj R).hom ≫ projToSpecCoeff R 1 = projectiveLine R ↘ Spec (.of R) :=
+    (projectiveLineIsoProj R).hom ≫ projToSpecCoeff R 1 = projectiveLine R ↘ AlgebraicGeometry.Spec (.of R) :=
   projectiveLine_hom_ext
     (by simp [projectiveLineProjChart_comp_projToSpecCoeff])
     (by simp [projectiveLineProjChart_comp_projToSpecCoeff])
@@ -515,7 +517,7 @@ theorem projectiveLineIsoProj_hom_comp_projToSpecCoeff :
 /-- **The glued projective line is the projective line `ℙ¹_{Spec R}`** defined by base change of
 `Proj (ULift ℤ)[T₀, T₁]` along `Spec R ⟶ Spec ℤ`. -/
 def projectiveLineIsoProjectiveSpaceOver :
-    projectiveLine R ≅ projectiveSpaceOver 1 (Spec (.of R)) :=
+    projectiveLine R ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of R)) :=
   projectiveLineIsoProj R ≪≫
     (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison R 1).iso.symm
 
@@ -523,8 +525,8 @@ def projectiveLineIsoProjectiveSpaceOver :
 @[reassoc (attr := simp)]
 theorem projectiveLineIsoProjectiveSpaceOver_hom_fst :
     (projectiveLineIsoProjectiveSpaceOver R).hom ≫
-        (projectiveSpaceOver 1 (Spec (.of R)) ↘ Spec (.of R)) =
-      projectiveLine R ↘ Spec (.of R) := by
+        (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R)) =
+      projectiveLine R ↘ AlgebraicGeometry.Spec (.of R) := by
   have h := (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison R 1).toBase
   rw [← Iso.eq_inv_comp] at h
   change (projectiveLineIsoProj R).hom ≫
@@ -535,8 +537,8 @@ theorem projectiveLineIsoProjectiveSpaceOver_hom_fst :
 
 /-- **The glued projective line and `ℙ¹_{Spec R}` are isomorphic as schemes over `Spec R`.** -/
 def projectiveLineOverIsoProjectiveSpaceOver :
-    Over.mk (projectiveLine R ↘ Spec (.of R)) ≅
-      Over.mk (projectiveSpaceOver 1 (Spec (.of R)) ↘ Spec (.of R)) :=
+    Over.mk (projectiveLine R ↘ AlgebraicGeometry.Spec (.of R)) ≅
+      Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R)) :=
   Over.isoMk (projectiveLineIsoProjectiveSpaceOver R)
     (projectiveLineIsoProjectiveSpaceOver_hom_fst R)
 
@@ -550,3 +552,4 @@ theorem projectiveLineOverIsoProjectiveSpaceOver_hom_left :
 end AlgebraicGeometry
 
 end
+end Stacks

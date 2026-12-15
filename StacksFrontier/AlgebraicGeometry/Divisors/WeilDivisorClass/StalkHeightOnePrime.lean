@@ -38,60 +38,62 @@ the function field, so that orders can be compared there — and `𝒪_{X, y}` a
 * [Stacks Project, Tag 02RO](https://stacks.math.columbia.edu/tag/02RO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Order TopologicalSpace
+open Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an affine open, the prime ideal attached to a point of the image of `Spec Γ(X, U)` is the
 prime it is the image of. -/
-theorem IsAffineOpen.primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem IsAffineOpen.primeIdealOf_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (y : PrimeSpectrum Γ(X, U)) (hy : hU.fromSpec.base y ∈ U) :
     hU.primeIdealOf ⟨hU.fromSpec.base y, hy⟩ = y := by
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   exact hU.fromSpec.isOpenEmbedding.injective
     (hU.fromSpec_primeIdealOf ⟨hU.fromSpec.base y, hy⟩)
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- **Height-one primes of a local ring are the prime divisors through the point.** Let `X` be a
 locally Noetherian integral scheme, `x ∈ X`, `𝔭 ⊆ 𝒪_{X, x}` a prime of height one and `V` an open
 neighbourhood of `x`. There is a prime divisor `Z` of `X` whose generic point lies in `V` and
 specializes to `x`, which induces `𝔭` in `𝒪_{X, x}`, and whose local ring is the localization of
 `𝒪_{X, x}` at `𝔭` read inside the function field. -/
 theorem exists_primeDivisor_stalk_eq_of_height_eq_one
-    (x : X) (p : Ideal (X.presheaf.stalk x)) [p.IsPrime] (hp : p.height = 1)
+    (x : X) (p : _root_.Ideal (X.presheaf.stalk x)) [p.IsPrime] (hp : p.height = 1)
     (V : X.Opens) (hxV : x ∈ V) :
     ∃ Z : PrimeDivisor X, Z.genericPoint ⤳ x ∧ Z.genericPoint ∈ V ∧
       IdealSheafData.stalk Z.idealSheaf x = p ∧
       ∃ e : (Localization.subalgebra.ofField X.functionField _
           p.primeCompl_le_nonZeroDivisors) ≃+* X.presheaf.stalk Z.genericPoint,
         ∀ a, algebraMap (X.presheaf.stalk Z.genericPoint) X.functionField (e a) = a := by
-  obtain ⟨W, hW, hxW, hWV⟩ := exists_isAffineOpen_mem_and_subset (U := V) (x := x) hxV
+  obtain ⟨W, hW, hxW, hWV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := V) (x := x) hxV
   set U : X.affineOpens := ⟨W, hW⟩ with hUdef
   have hxU : x ∈ U.val := hxW
   let : Algebra Γ(X, U.val) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
   set q : PrimeSpectrum Γ(X, U.val) := hW.primeIdealOf ⟨x, hxU⟩ with hqdef
   have : IsLocalization.AtPrime (X.presheaf.stalk x) q.asIdeal := hW.isLocalization_stalk ⟨x, hxU⟩
   -- The contraction of `p` to the affine chart.
-  set r : Ideal Γ(X, U.val) := p.under Γ(X, U.val) with hrdef
+  set r : _root_.Ideal Γ(X, U.val) := p.under Γ(X, U.val) with hrdef
   have hrprime : r.IsPrime := by rw [hrdef]; infer_instance
   have hrheight : r.height = 1 := by
     rw [hrdef, IsLocalization.height_under q.asIdeal.primeCompl p]
     exact hp
   -- The point of `U` it names.
   set ySpec : PrimeSpectrum Γ(X, U.val) := ⟨r, hrprime⟩ with hySpecdef
-  have : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
   set y : X := hW.fromSpec.base ySpec with hydef
   have hyU : y ∈ U.val := by
     have hmem : y ∈ Set.range hW.fromSpec.base := ⟨ySpec, rfl⟩
     rw [hW.range_fromSpec] at hmem
     exact hmem
-  have hyprime : hW.primeIdealOf ⟨y, hyU⟩ = ySpec := hW.primeIdealOf_fromSpec ySpec hyU
+  have hyprime : hW.primeIdealOf ⟨y, hyU⟩ = ySpec := (IsAffineOpen.primeIdealOf_fromSpec hW ySpec hyU)
   let : Algebra Γ(X, U.val) (X.presheaf.stalk y) := X.presheaf.algebra_section_stalk ⟨y, hyU⟩
   have hylocal : IsLocalization.AtPrime (X.presheaf.stalk y) r := by
     have h := hW.isLocalization_stalk ⟨y, hyU⟩
@@ -124,7 +126,7 @@ theorem exists_primeDivisor_stalk_eq_of_height_eq_one
   · -- The ideal induced in `𝒪_{X, x}` is `p`.
     have hideal : (Stacks.Chow.integralComponentAt y).ideal U = r := by
       rw [show Stacks.Chow.integralComponentAt y =
-          Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set X)) from rfl,
+          AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set X)) from rfl,
         Stacks.Divisors.ideal_vanishingIdeal_closure_singleton y U hW hyU, hyprime]
     change IdealSheafData.stalk (Stacks.Chow.integralComponentAt y) x = p
     rw [IdealSheafData.stalk_eq_map_germ _ x U hxU, hideal, hrdef]
@@ -135,7 +137,7 @@ theorem exists_primeDivisor_stalk_eq_of_height_eq_one
       p.primeCompl_le_nonZeroDivisors with hAdef
     have : Nonempty U.val := ⟨⟨x, hxU⟩⟩
     have : IsScalarTower Γ(X, U.val) (X.presheaf.stalk x) X.functionField :=
-      functionField_isScalarTower X U.val ⟨x, hxU⟩
+      AlgebraicGeometry.functionField_isScalarTower X U.val ⟨x, hxU⟩
     let : Algebra Γ(X, U.val) A :=
       ((algebraMap (X.presheaf.stalk x) A).comp
         (algebraMap Γ(X, U.val) (X.presheaf.stalk x))).toAlgebra
@@ -155,7 +157,7 @@ theorem exists_primeDivisor_stalk_eq_of_height_eq_one
         (e (algebraMap Γ(X, U.val) A b)) = _
       rw [e.commutes]
       have : IsScalarTower Γ(X, U.val) (X.presheaf.stalk y) X.functionField :=
-        functionField_isScalarTower X U.val ⟨y, hyU⟩
+        AlgebraicGeometry.functionField_isScalarTower X U.val ⟨y, hyU⟩
       rw [← IsScalarTower.algebraMap_apply Γ(X, U.val) (X.presheaf.stalk y) X.functionField]
       change algebraMap Γ(X, U.val) X.functionField b =
         algebraMap (X.presheaf.stalk x) X.functionField (algebraMap Γ(X, U.val) _ b)
@@ -165,3 +167,4 @@ theorem exists_primeDivisor_stalk_eq_of_height_eq_one
 end AlgebraicGeometry
 
 end
+end Stacks

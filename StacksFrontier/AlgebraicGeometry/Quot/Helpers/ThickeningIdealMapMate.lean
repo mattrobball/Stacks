@@ -49,17 +49,18 @@ statement is very slow to elaborate.
 * `AlgebraicGeometry.Space.homEquiv_thickeningIdealMap`: `λ_g` is the mate of `κ_g`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules (pullbackModulesObjUnitIso)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 
 namespace Deformation.ToposThickening
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.RingedToposHom (unitStructureMap pullbackUnitStructureMap
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom (unitStructureMap pullbackUnitStructureMap
   pushforwardModules pullbackAdjPushforwardModules)
 
 universe v u' w v' u'' w' v'' u''' w''
@@ -134,7 +135,7 @@ theorem homEquiv_eq_homEquiv_comp_map_unit_comp_of_eq {X : C₀} {Y : C₁} (δ 
     (hq : q = (Adjunction.leftAdjointCompIso adj₁ adj₂ adj e).inv.app X ≫ L₂.map δ) :
     adj.homEquiv X (L₂.obj Y) q =
       adj₁.homEquiv X Y δ ≫ R₁.map (adj₂.unit.app Y) ≫ e.hom.app (L₂.obj Y) := by
-  rw [Adjunction.homEquiv_eq_leftAdjointCompIso adj₁ adj₂ adj e q, hq, Iso.hom_inv_id_app_assoc]
+  rw [CategoryTheory.Adjunction.homEquiv_eq_leftAdjointCompIso adj₁ adj₂ adj e q, hq, Iso.hom_inv_id_app_assoc]
   have h₂ : adj₂.homEquiv _ _ (L₂.map δ) = δ ≫ adj₂.unit.app Y := by
     rw [Adjunction.homEquiv_unit]
     exact (adj₂.unit.naturality δ).symm
@@ -145,10 +146,11 @@ end MateOfComp
 end Deformation.ToposThickening
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section CompOfEq
 
@@ -275,8 +277,8 @@ private theorem representedSpaceMap_comp_eq {U U'₁ U'₂ : BigFppfOver B S hS}
 
 section AffineSmul
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
 
 /-- **The pullback along `g : U' ⟶ U` of multiplication by `y ∈ Γ(U)` on `𝒪_U` is
 multiplication by `g^♯ y` on `𝒪_{U'}`**, through `𝒪_{U'} ≅ g^*𝒪_U`, in the spelling of the small
@@ -313,8 +315,8 @@ end AffineSmul
 
 section ToposGenerator
 
-variable {U U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (h : U ⟶ U')
+variable {U U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (h : U ⟶ U')
   (hiso : IsIso (Subfunctor.toRange (representedSpaceMap B S hS h).hom))
   (hfo : IsFirstOrderThickening B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩
     (Subfunctor.range (representedSpaceMap B S hS h).hom))
@@ -373,9 +375,9 @@ end ToposGenerator
 
 section IdealMapMate
 
-variable {U U'₁ U'₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)]
+variable {U U'₁ U'₂ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)]
   (h₁ : U ⟶ U'₁) (h₂ : U ⟶ U'₂) (g : U'₂ ⟶ U'₁) (hg : h₂ ≫ g = h₁)
   (hiso₁ : IsIso (Subfunctor.toRange ((schemeSpaceFunctor B S hS).map h₁).hom))
   (hfo₁ : IsFirstOrderThickening B S hS ((schemeSpaceFunctor B S hS).obj U'₁)
@@ -421,9 +423,9 @@ def thickeningIdealPushforwardMap :
     (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g))).homEquiv _ _
     (thickeningIdealPullbackMap h₁ h₂ g hg hiso₁ hfo₁ hiso₂ hfo₂)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)] in
 /-- `δ_g` followed by the inclusion of `𝒥₂` is `g^*` of the inclusion of `𝒥₁` followed by
 `g^*𝒪_{U'₁} ⟶ 𝒪_{U'₂}`. -/
 theorem thickeningIdealPullbackMap_comp_incl :
@@ -440,9 +442,9 @@ theorem thickeningIdealPullbackMap_comp_incl :
     (Adjunction.leftAdjointCompIso _ _ _
       (modulePushforwardCompIsoOfEq _ _ _ (representedSpaceMap_comp_eq h₁ h₂ g hg)))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)] in
 /-- **`κ_g` is `g^♯` on `𝒥₁`**: `κ_g ≫ g_*(𝒥₂ ⟶ 𝒪_{U'₂}) = (𝒥₁ ⟶ 𝒪_{U'₁}) ≫ g^♯`. This
 characterizes `κ_g`, `g_*` of the inclusion being a monomorphism. -/
 theorem thickeningIdealPushforwardMap_comp_map_incl :
@@ -468,8 +470,8 @@ theorem thickeningIdealPushforwardMap_comp_map_incl :
 `𝒥₁` attached to `a ∈ J₁` followed by `δ_g` is the generator of `𝒥₂` attached to any `b ∈ J₂`
 with `b = g^♯ a`. -/
 theorem pullbackModulesObjUnitIso_hom_comp_map_generator_comp_thickeningIdealPullbackMap
-    (a : RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₁)).hom)
-    (b : RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₂)).hom)
+    (a : RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₁)).hom)
+    (b : RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₂)).hom)
     (hb : (b : Γ((BigFppfOver.toScheme B S hS).obj U'₂, ⊤)) =
       (representedAffineCommRingCatHom B S hS g).hom
         (a : Γ((BigFppfOver.toScheme B S hS).obj U'₁, ⊤))) :
@@ -523,8 +525,8 @@ theorem pullbackModulesObjUnitIso_hom_comp_map_generator_comp_thickeningIdealPul
 `t₂^*g^*𝒥₁` by the composition law of pullbacks and then by `t₂^*δ_g`, is the global section `b̄`
 of `t₂^*𝒥₂` for any `b ∈ J₂` with `b = g^♯ a`. -/
 theorem representedThickeningIdealSection_comp_thickeningIdealPullbackMap
-    (a : RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₁)).hom)
-    (b : RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₂)).hom)
+    (a : RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₁)).hom)
+    (b : RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₂)).hom)
     (hb : (b : Γ((BigFppfOver.toScheme B S hS).obj U'₂, ⊤)) =
       (representedAffineCommRingCatHom B S hS g).hom
         (a : Γ((BigFppfOver.toScheme B S hS).obj U'₁, ⊤))) :
@@ -556,8 +558,8 @@ theorem representedThickeningIdealSection_comp_thickeningIdealPullbackMap
 /-- `λ_g` and its pullback form agree on the global section `ā` of `t₁^*𝒥₁`, given the value
 `b̄` of `λ_g` on `ā`. -/
 theorem representedThickeningIdealSection_comp_thickeningIdealMap_eq
-    (a : RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₁)).hom)
-    (b : RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₂)).hom)
+    (a : RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₁)).hom)
+    (b : RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map h₂)).hom)
     (hb : (b : Γ((BigFppfOver.toScheme B S hS).obj U'₂, ⊤)) =
       (representedAffineCommRingCatHom B S hS g).hom
         (a : Γ((BigFppfOver.toScheme B S hS).obj U'₁, ⊤)))
@@ -663,3 +665,4 @@ end IdealMapMate
 end AlgebraicGeometry.Space
 
 end
+end Stacks

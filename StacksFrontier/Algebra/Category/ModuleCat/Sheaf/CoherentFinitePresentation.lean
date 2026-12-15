@@ -215,7 +215,7 @@ and reuse the existing `ofIsIso` instance. -/
 /-- `Presentation.map` preserves `IsFinite`: the finiteness of the generator and
 relation index types is transported across `map_generators_I` / `map_relations_I`. -/
 @[ega "0 5.2.5" "special case"]
-instance Presentation.IsFinite.map {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
+instance _root_.Stacks.Presentation.IsFinite.map {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}}
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u})]
@@ -240,7 +240,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- If `Xc` covers the site and each `D i` is quasicoherent data for `M.over (Xc i)` all of
 whose presentations are finite, then the glued quasicoherent data
 `QuasicoherentData.bind M Xc hX D` on `M` consists of finite presentations. -/
-theorem bind_isFinitePresentation
+theorem _root_.Stacks.bind_isFinitePresentation
     (M : SheafOfModules.{u} Rs) {I : Type u}
     (Xc : I → C) (hX : J.CoversTop Xc)
     (D : (i : I) → (M.over (Xc i)).QuasicoherentData)
@@ -265,7 +265,7 @@ of this map is identified with `(kernel g.π).over V = F.obj (kernel g.π)` via
 `PreservesKernel.iso` (`F` preserves kernels) and `kernelIsIsoComp` (kernel is
 invariant under precomposition with the iso `e.hom`); transporting `r` along that
 iso (an epi) gives the relations. -/
-noncomputable def overPresentation (M : SheafOfModules.{u} Rs) (U : C) (V : Over U)
+noncomputable def _root_.Stacks.overPresentation (M : SheafOfModules.{u} Rs) (U : C) (V : Over U)
     (g : (M.over U).GeneratingSections) [Finite g.I]
     (r : ((kernel g.π).over V).GeneratingSections) :
     ((M.over U).over V).Presentation :=
@@ -297,10 +297,10 @@ noncomputable def overPresentation (M : SheafOfModules.{u} Rs) (U : C) (V : Over
 /-- The per-slice presentation `overPresentation` is `IsFinite` whenever both the
 generators `g` and the kernel generators `r` are finite (its generator and relation
 index types are `g.I` and `r.I` respectively). -/
-instance overPresentation_isFinite (M : SheafOfModules.{u} Rs) (U : C) (V : Over U)
+instance _root_.Stacks.overPresentation_isFinite (M : SheafOfModules.{u} Rs) (U : C) (V : Over U)
     (g : (M.over U).GeneratingSections) [Finite g.I]
     (r : ((kernel g.π).over V).GeneratingSections) [Finite r.I] :
-    (overPresentation M U V g r).IsFinite where
+    (Stacks.overPresentation M U V g r).IsFinite where
   isFiniteType_generators := ⟨inferInstanceAs (Finite g.I)⟩
   isFiniteType_relations := ⟨inferInstanceAs (Finite r.I)⟩
 
@@ -308,7 +308,7 @@ instance overPresentation_isFinite (M : SheafOfModules.{u} Rs) (U : C) (V : Over
 top-covering property: `Sieve.ofObjects (Y ∘ f)` and `Sieve.ofObjects Y` cut out
 the same sieve when `f` is surjective. (Used to lift a cover
 to a larger universe.) -/
-theorem coversTop_comp_of_surjective {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
+theorem _root_.Stacks.coversTop_comp_of_surjective {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
     {ι : Type*} {κ : Type*} {Y : ι → C} (h : J.CoversTop Y) {f : κ → ι}
     (hf : Function.Surjective f) : J.CoversTop (Y ∘ f) := by
   intro W
@@ -360,7 +360,7 @@ finitely-presented `QuasicoherentData` via `Presentation.quasicoherentData`). Th
 top-level `obtain ⟨τ, hτ⟩ := hker.exists_localGeneratorsData` then
 `exact ⟨QuasicoherentData.bind _ τ.X τ.coversTop D', bind_isFinitePresentation …⟩`
 with `D' k` the per-slice finite-presentation data from (B1)–(B3). -/
-theorem over_quasicoherentData_isFP_of_finiteGenerators_finiteKernel
+theorem _root_.Stacks.over_quasicoherentData_isFP_of_finiteGenerators_finiteKernel
     (M : SheafOfModules.{u} Rs) (U : C)
     (g : (M.over U).GeneratingSections) [Finite g.I]
     (hker : (kernel g.π).IsFiniteType) :
@@ -375,8 +375,8 @@ theorem over_quasicoherentData_isFP_of_finiteGenerators_finiteKernel
     { I := τ.I
       X := τ.X
       coversTop := τ.coversTop
-      presentation := fun k => overPresentation M U (τ.X k) g (τ.generators k) }
-  exact ⟨q, ⟨fun k => overPresentation_isFinite M U (τ.X k) g (τ.generators k)⟩⟩
+      presentation := fun k => Stacks.overPresentation M U (τ.X k) g (τ.generators k) }
+  exact ⟨q, ⟨fun k => Stacks.overPresentation_isFinite M U (τ.X k) g (τ.generators k)⟩⟩
 
 end GeneralSite
 
@@ -395,7 +395,7 @@ associated map of the finite family of sections
 `(M.over U).freeHomEquiv φ : I → (M.over U).sections`, so quantifying over `φ` is
 the same as quantifying over finite families of sections, as in Stacks Tag 01BV. -/
 @[ega "0 5.3.1", ega "0 5.3.7", sga "6 IV 2.1" "special case"]
-class SheafOfModules.IsCoherent (M : SheafOfModules.{u} R) : Prop where
+class _root_.Stacks.Root.SheafOfModules.IsCoherent (M : SheafOfModules.{u} R) : Prop where
   /-- A coherent sheaf is of finite type. -/
   isFiniteType : M.IsFiniteType
   /-- The kernel of the associated map of any finite family of sections over any
@@ -414,12 +414,12 @@ this body fully proved (no open goals): take a finite-type local-generators datu
 apply coherence condition (2) to the finite generators over each cover open to
 learn the kernel is finite type, feed that to Lemma B, and glue with Lemma A. -/
 @[stacks 01BW "(1)", ega "0 5.3.2" "first assertion", sga "6 I 3.5" "a) (ii)⇒(i)"]
-theorem isFinitePresentation_of_isCoherent (M : SheafOfModules.{u} R)
-    [M.IsCoherent] : M.IsFinitePresentation := by
+theorem _root_.Stacks.isFinitePresentation_of_isCoherent (M : SheafOfModules.{u} R)
+    [(Stacks.Root.SheafOfModules.IsCoherent M)] : M.IsFinitePresentation := by
   -- A finite-type local-generators datum: a cover `σ.X` with finite generating
   -- sections `σ.generators i` of `M.over (σ.X i)` for each `i`.
   obtain ⟨σ, hσ⟩ :=
-    (SheafOfModules.IsCoherent.isFiniteType (M := M)).exists_localGeneratorsData
+    (Stacks.Root.SheafOfModules.IsCoherent.isFiniteType (M := M)).exists_localGeneratorsData
   -- For each cover index, produce finitely-presented quasicoherent data over the open.
   have hQ : ∀ i, ∃ q : QuasicoherentData.{u, u, u, u} (M.over (σ.X i)),
       q.IsFinitePresentation := by
@@ -428,29 +428,29 @@ theorem isFinitePresentation_of_isCoherent (M : SheafOfModules.{u} R)
     have hfin : Finite (σ.generators i).I := (hσ.isFiniteType i).finite
     -- ... and coherence condition (2) makes the kernel of their associated map
     -- `(σ.generators i).π : free (σ.generators i).I ⟶ M.over (σ.X i)` finite type.
-    exact over_quasicoherentData_isFP_of_finiteGenerators_finiteKernel M (σ.X i)
-      (σ.generators i) (SheafOfModules.IsCoherent.kernel_isFiniteType (σ.X i) _ hfin _)
+    exact Stacks.over_quasicoherentData_isFP_of_finiteGenerators_finiteKernel M (σ.X i)
+      (σ.generators i) (Stacks.Root.SheafOfModules.IsCoherent.kernel_isFiniteType (σ.X i) _ hfin _)
   choose D hD using hQ
   -- Glue the per-open finitely-presented data over the cover via `bind` (Lemma A).
   constructor
   exact ⟨QuasicoherentData.bind M σ.X σ.coversTop D,
-    bind_isFinitePresentation M σ.X σ.coversTop D⟩
+    Stacks.bind_isFinitePresentation M σ.X σ.coversTop D⟩
 
 /-- **Stacks Tag 01BW, implication (2): finite presentation ⟹ quasi-coherent.**
 A sheaf of modules of finite presentation is quasi-coherent. (This is immediate
 from the definitions, since finite free modules are free modules; in Mathlib it
 is recorded as an instance.) -/
 @[stacks 01BW "(2)", ega "0 5.2.5" "fin. pres. ⇒ quasi-coh."]
-theorem isQuasicoherent_of_isFinitePresentation (M : SheafOfModules.{u} R)
+theorem _root_.Stacks.isQuasicoherent_of_isFinitePresentation (M : SheafOfModules.{u} R)
     [M.IsFinitePresentation] : M.IsQuasicoherent :=
   inferInstance
 
 /-- **Stacks Tag 01BW (combined).**
 A coherent sheaf of modules over a ringed space is quasi-coherent. -/
 @[ega "I 1.5.1" "a)"]
-theorem isQuasicoherent_of_isCoherent (M : SheafOfModules.{u} R)
-    [M.IsCoherent] : M.IsQuasicoherent :=
-  have := isFinitePresentation_of_isCoherent M
+theorem _root_.Stacks.isQuasicoherent_of_isCoherent (M : SheafOfModules.{u} R)
+    [(Stacks.Root.SheafOfModules.IsCoherent M)] : M.IsQuasicoherent :=
+  have := Stacks.isFinitePresentation_of_isCoherent M
   inferInstance
 
 /-
@@ -467,12 +467,12 @@ associated map of such a family. This is the defining property of
 `SheafOfModules.freeHomEquiv`, and witnesses that the quantification over `φ` in
 `IsCoherent.kernel_isFiniteType` is the same as quantification over finite
 families of sections (Stacks Tag 01BV, condition 2). -/
-theorem associatedMap_eq (M : SheafOfModules.{u} R) (U : Opens X) (I : Type u)
+theorem _root_.Stacks.associatedMap_eq (M : SheafOfModules.{u} R) (U : Opens X) (I : Type u)
     (s : I → (M.over U).sections) :
     (M.over U).freeHomEquiv ((M.over U).freeHomEquiv.symm s) = s :=
   (M.over U).freeHomEquiv.apply_symm_apply s
 
 /-- **Definition 3, condition 1.** A coherent sheaf is of finite type. -/
-theorem IsCoherent.toIsFiniteType (M : SheafOfModules.{u} R) [M.IsCoherent] :
+theorem _root_.Stacks.IsCoherent.toIsFiniteType (M : SheafOfModules.{u} R) [(Stacks.Root.SheafOfModules.IsCoherent M)] :
     M.IsFiniteType :=
-  SheafOfModules.IsCoherent.isFiniteType
+  Stacks.Root.SheafOfModules.IsCoherent.isFiniteType

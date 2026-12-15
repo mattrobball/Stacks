@@ -27,13 +27,15 @@ those closed subschemes commutes with arbitrary base change.
 * [Stacks Project, Tag 01V2](https://stacks.math.columbia.edu/tag/01V2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a cartesian square of schemes with right edge `f : X ⟶ S` locally of finite type, left
 edge `f' : X' ⟶ S'` and top edge `g' : X' ⟶ X`, the inverse image along `g'` of the `r`-th
@@ -41,16 +43,16 @@ Fitting ideal sheaf of `Ω_{X/S}` is the `r`-th Fitting ideal sheaf of `Ω_{X'/S
 subschemes cut out by the Fitting ideals of the relative differentials commute with arbitrary
 base change. -/
 @[stacks 0C3I, sga "7 VI 5.3" "(1)"]
-public theorem fittingIdeal_relativeDifferentials_comap {X' X S' S : Scheme.{u}} (g' : X' ⟶ X)
+public theorem fittingIdeal_relativeDifferentials_comap {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
     (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) (h : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (r : ℤ) :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (r : ℤ) :
     (fittingIdeal (Scheme.Hom.relativeDifferentials f) r).comap g' =
       fittingIdeal (Scheme.Hom.relativeDifferentials f') r := by
-  have : LocallyOfFiniteType f' :=
-    locallyOfFiniteType_isStableUnderBaseChange.of_isPullback h inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f' :=
+    AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback h inferInstance
   have : IsIso (Scheme.Hom.relativeDifferentialsMap g' f f' g h.w) :=
     Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback g' f' f g h
-  have : ((Scheme.Modules.pullback g').obj (Scheme.Hom.relativeDifferentials f)).IsFiniteType :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Scheme.Hom.relativeDifferentials f)).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType g'.toLRSHom.toShHom _
   exact (fittingIdeal_comap g' _ r).trans
     (fittingIdeal_congr (asIso (Scheme.Hom.relativeDifferentialsMap g' f f' g h.w)) r)
@@ -58,3 +60,4 @@ public theorem fittingIdeal_relativeDifferentials_comap {X' X S' S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

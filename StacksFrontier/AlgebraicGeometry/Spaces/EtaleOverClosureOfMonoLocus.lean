@@ -52,15 +52,17 @@ points over `|Z|`, which contains the closure of the image of `|W|`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this). -/
 local instance hasPullbacks_presheaf_EtaleOverClosureOfMonoLocus :
@@ -138,7 +140,7 @@ theorem isEtaleAt_of_mono_pullback_snd {E Y W : AlgebraicSpaces B S hS} (F : E �
   let EZ := AlgebraicSpaces.fiberProduct B S hS ι F
   have sq₁ := AlgebraicSpaces.isPullback_fiberProduct B S hS ι F
   set FZ : EZ ⟶ Z := ObjectProperty.homMk (pullback.fst ι.hom F.hom)
-  have hEZ : IsAlgebraicSpace B S hS (pullback C.ι F.hom) := EZ.property
+  have hEZ : IsAlgebraicSpace B S hS (Limits.pullback C.ι F.hom) := EZ.property
   have hFZ := isFlat_and_isLocallyOfFinitePresentation_of_isPullback sq₁.flip
     ⟨hflat, hlfp⟩
   have hFZsep : IsSeparated B S hS (pullback.fst C.ι F.hom) :=
@@ -146,7 +148,7 @@ theorem isEtaleAt_of_mono_pullback_snd {E Y W : AlgebraicSpaces B S hS} (F : E �
   -- the square `P = E_Z ×_Z E_Z` and its map to `Z`
   have sq₂ := AlgebraicSpaces.isPullback_fiberProduct B S hS FZ FZ
   set f₀ := pullback.fst C.ι F.hom
-  have hP : IsAlgebraicSpace B S hS (pullback f₀ f₀) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f₀ f₀) :=
     isAlgebraicSpace_pullback B S hS f₀ f₀ hEZ hEZ hC.1
   have hp₂ := isFlat_and_isLocallyOfFinitePresentation_of_isPullback sq₂ hFZ
   set q := pullback.snd f₀ f₀ ≫ f₀ with hq
@@ -169,7 +171,7 @@ theorem isEtaleAt_of_mono_pullback_snd {E Y W : AlgebraicSpaces B S hS} (F : E �
       _ = (Subfunctor.lift (D.ι ≫ q) hL ≫ inv (Subfunctor.toRange h₀)) ≫ h₀ := by
           rw [Subfunctor.toRange_ι h₀, Category.assoc]
   have hfst : pullback.fst f₀ f₀ ≫ f₀ = pullback.snd f₀ f₀ ≫ f₀ := pullback.condition
-  have hc : ∀ k : D.toFunctor ⟶ pullback C.ι F.hom, k ≫ f₀ = w ≫ h₀ →
+  have hc : ∀ k : D.toFunctor ⟶ Limits.pullback C.ι F.hom, k ≫ f₀ = w ≫ h₀ →
       (k ≫ pullback.snd C.ι F.hom) ≫ F.hom = w ≫ h.hom := by
     intro k hk
     rw [Category.assoc, ← pullback.condition, ← Category.assoc, hk, Category.assoc, hh₀ι]
@@ -247,3 +249,4 @@ theorem bijective_etaleLocalRingMap_of_isEtaleAt {X Y : AlgebraicSpaces B S hS} 
   exact (Function.Bijective.of_comp_iff' (hb (ObjectProperty.homMk U.ι : Ub ⟶ X) hιe ubar) _).mp h₂
 
 end AlgebraicGeometry.Space
+end Stacks

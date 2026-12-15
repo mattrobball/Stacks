@@ -85,15 +85,17 @@ length over the local ring of `X` is the residue degree of `g` there, which is
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -113,14 +115,14 @@ Indeed a chain of irreducible closed subsets of `T` lifts to a chain of speciali
 point `z` above the generic point of `T`, so the closure of `z` has height at least `d`; if `z`
 were not the generic point its closure would not be maximal, hence would have positive coheight,
 and the dimension of `Z` would exceed `d`. -/
-public theorem eq_genericPoint_of_map_eq_genericPoint_of_dim_eq {Z T : Scheme.{u}} (h : Z ⟶ T)
-    [IsIntegral Z] [IsIntegral T] (hcl : IsClosedMap (ConcreteCategory.hom h.base)) {d : ℕ}
+public theorem eq_genericPoint_of_map_eq_genericPoint_of_dim_eq {Z T : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ T)
+    [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsIntegral T] (hcl : IsClosedMap (ConcreteCategory.hom h.base)) {d : ℕ}
     (hZ : topologicalKrullDim Z = (d : WithBot ℕ∞))
     (hT : topologicalKrullDim T = (d : WithBot ℕ∞))
     {z : Z} (hz : h.base z = genericPoint T) : z = genericPoint Z := by
   by_contra hne
-  have : IrreducibleSpace Z := irreducibleSpace_of_isIntegral Z
-  set Q : IrreducibleCloseds Z := IrreducibleCloseds.closureSingleton z with hQdef
+  have : IrreducibleSpace Z := AlgebraicGeometry.irreducibleSpace_of_isIntegral Z
+  set Q : IrreducibleCloseds Z := TopologicalSpace.IrreducibleCloseds.closureSingleton z with hQdef
   have hQne : (Q : Set Z) ≠ Set.univ := fun hfull =>
     hne ((show IsGenericPoint z (Set.univ : Set Z) from hfull).eq
       (Set.top_eq_univ (α := Z) ▸ genericPoint_spec Z))
@@ -157,16 +159,16 @@ public theorem eq_genericPoint_of_map_eq_genericPoint_of_dim_eq {Z T : Scheme.{u
 
 /-- **The structure sheaf is supported everywhere**: its stalk at a point is the local ring
 there, which is not the zero ring. -/
-private theorem supp_unitModule (Z : Scheme.{u}) :
-    _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
+private theorem supp_unitModule (Z : AlgebraicGeometry.Scheme.{u}) :
+    SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
   Set.eq_univ_of_forall fun x =>
-    (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mpr
+    (SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mpr
       (Stacks.Ample.unitStalkEquiv Z x).symm.injective.nontrivial
 
 /-- **The structure sheaf of an integral scheme has multiplicity one at the generic point**: the
 local ring there is a field, hence a simple module over itself. -/
 @[ega "IV 3.2.1" "a) ⇒ c)"]
-private theorem length_unitModule_stalk_genericPoint (Z : Scheme.{u}) [IsIntegral Z] :
+private theorem length_unitModule_stalk_genericPoint (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] :
     (Module.length (Z.presheaf.stalk (genericPoint Z))
       ((Stacks.Ample.unitModule Z).presheaf.stalk (genericPoint Z))).toNat = 1 := by
   let : Field (Z.presheaf.stalk (genericPoint Z)) := inferInstanceAs (Field Z.functionField)
@@ -175,33 +177,33 @@ private theorem length_unitModule_stalk_genericPoint (Z : Scheme.{u}) [IsIntegra
   rfl
 
 /-- The underlying space of a module supported everywhere is the scheme itself. -/
-private def suppUnitHomeomorph (Z : Scheme.{u}) :
-    ↥(_root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)) ≃ₜ Z :=
+private def suppUnitHomeomorph (Z : AlgebraicGeometry.Scheme.{u}) :
+    ↥(SheafOfModules.supp (Stacks.Ample.unitModule Z)) ≃ₜ Z :=
   (Homeomorph.setCongr (supp_unitModule Z)).trans (Homeomorph.Set.univ Z)
 
 /-- **Every point of the fibre of the support of `𝒪_Z` over the image of the generic point is the
 generic point of a component of the support**, when that fibre is a single point. -/
-private theorem exists_component_isGenericPoint_fibre_unitModule {Z X : Scheme.{u}} (g : Z ⟶ X)
-    [IsIntegral Z] (hfib : ∀ z : Z, g.base z = g.base (genericPoint Z) → z = genericPoint Z) :
+private theorem exists_component_isGenericPoint_fibre_unitModule {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
+    [AlgebraicGeometry.IsIntegral Z] (hfib : ∀ z : Z, g.base z = g.base (genericPoint Z) → z = genericPoint Z) :
     ∀ z : ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-        z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)},
+        z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)},
       ∃ W : irreducibleComponents
-        (_root_.SheafOfModules.supp (Stacks.Ample.unitModule Z) : Set Z),
+        (SheafOfModules.supp (Stacks.Ample.unitModule Z) : Set Z),
       IsGenericPoint z.val (Subtype.val '' W.val : Set Z) := by
-  have hsupp : _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
+  have hsupp : SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
     supp_unitModule Z
-  have hirr : IrreducibleSpace ↥(_root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)) :=
+  have hirr : IrreducibleSpace ↥(SheafOfModules.supp (Stacks.Ample.unitModule Z)) :=
     (suppUnitHomeomorph Z).symm.surjective.irreducibleSpace
       (suppUnitHomeomorph Z).symm.continuous
-  have hcomp : (Set.univ : Set ↥(_root_.SheafOfModules.supp (Stacks.Ample.unitModule Z))) ∈
-      irreducibleComponents ↥(_root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)) := by
+  have hcomp : (Set.univ : Set ↥(SheafOfModules.supp (Stacks.Ample.unitModule Z))) ∈
+      irreducibleComponents ↥(SheafOfModules.supp (Stacks.Ample.unitModule Z)) := by
     rw [irreducibleComponents_eq_singleton]
     rfl
   intro z
   refine ⟨⟨Set.univ, hcomp⟩, ?_⟩
   have hz : z.val = genericPoint Z := hfib z.val z.property.1
   have himg : (Subtype.val ''
-      (Set.univ : Set ↥(_root_.SheafOfModules.supp (Stacks.Ample.unitModule Z))) : Set Z) =
+      (Set.univ : Set ↥(SheafOfModules.supp (Stacks.Ample.unitModule Z))) : Set Z) =
       Set.univ := by
     rw [Subtype.coe_image_univ]
     exact hsupp
@@ -213,26 +215,26 @@ only point of the fibre.** The stalk of `g_*𝒪_Z` there is the stalk of `𝒪_
 point, by the product decomposition of [Stacks, Tag 02R6] along the fibre of the support, and
 the length of that stalk over the local ring downstairs is its length upstairs — namely one —
 times the residue degree of `g`. -/
-private theorem sheafMultiplicity_pushforward_unitModule {Z X : Scheme.{u}} (g : Z ⟶ X)
-    [IsProper g] [IsIntegral Z] [IsLocallyNoetherian Z]
+private theorem sheafMultiplicity_pushforward_unitModule {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
+    [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsLocallyNoetherian Z]
     (hfib : ∀ z : Z, g.base z = g.base (genericPoint Z) → z = genericPoint Z) :
-    Stacks.Chow.sheafMultiplicity ((Scheme.Modules.pushforward g).obj
+    Stacks.Chow.sheafMultiplicity ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj
         (Stacks.Ample.unitModule Z)) (g.base (genericPoint Z)) =
       g.residueDegree (genericPoint Z) := by
   classical
-  have hsupp : _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
+  have hsupp : SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
     supp_unitModule Z
-  have hηmem : genericPoint Z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z) := by
+  have hηmem : genericPoint Z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z) := by
     rw [hsupp]; trivial
   let : Unique ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-      z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)} :=
+      z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)} :=
     { default := ⟨genericPoint Z, rfl, hηmem⟩
       uniq := fun z => Subtype.ext (hfib z.val z.property.1) }
   let : Fintype ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-      z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)} :=
+      z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)} :=
     Fintype.ofSubsingleton ⟨genericPoint Z, rfl, hηmem⟩
   let : ∀ z : ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-        z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)},
+        z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)},
       Module (X.presheaf.stalk (g.base (genericPoint Z)))
         ((Stacks.Ample.unitModule Z).presheaf.stalk z.val) :=
     Stacks.Chow.supportFibreStalkModule g (Stacks.Ample.unitModule Z)
@@ -244,23 +246,23 @@ private theorem sheafMultiplicity_pushforward_unitModule {Z X : Scheme.{u}} (g :
   have hgen := exists_component_isGenericPoint_fibre_unitModule g hfib
   -- the stalk of the direct image is the stalk at the generic point upstairs
   have hA : Module.length (X.presheaf.stalk (g.base (genericPoint Z)))
-      (((Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)).presheaf.stalk
+      (((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)).presheaf.stalk
         (g.base (genericPoint Z))) =
       Module.length (X.presheaf.stalk (g.base (genericPoint Z)))
         ((Stacks.Ample.unitModule Z).presheaf.stalk (genericPoint Z)) := by
     refine (Stacks.Chow.pushforwardStalkLinearEquivPi g (Stacks.Ample.unitModule Z)
-      (_root_.SheafOfModules.isClosed_supp _) (g.base (genericPoint Z))
+      (SheafOfModules.isClosed_supp _) (g.base (genericPoint Z))
       (Stacks.Chow.locallyFinite_irreducibleComponents_supp _) hgen).length_eq.trans ?_
     rw [Module.length_pi_of_fintype, Finset.univ_unique, Finset.sum_singleton]
     rfl
   have hB := Stacks.Chow.length_stalk_restrictScalars_toNat g (Stacks.Ample.unitModule Z)
     (genericPoint Z)
   have hfin : (Module.length (X.presheaf.stalk (g.base (genericPoint Z)))
-      (((Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)).presheaf.stalk
+      (((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)).presheaf.stalk
         (g.base (genericPoint Z)))).toNat = g.residueDegree (genericPoint Z) := by
     rw [hA, hB, length_unitModule_stalk_genericPoint Z, one_mul]
   change ((Module.length (X.presheaf.stalk (g.base (genericPoint Z)))
-      (((Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)).presheaf.stalk
+      (((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)).presheaf.stalk
         (g.base (genericPoint Z)))).toNat : ℤ) = (g.residueDegree (genericPoint Z) : ℤ)
   exact_mod_cast hfin
 
@@ -270,7 +272,7 @@ open Stacks.SheafOfModules.Invertible in
 /-- **Isomorphic families of invertible modules give isomorphic twists**, at nonnegative
 exponents: the fold of `AlgebraicGeometry.twistList` is carried along factor by factor, the
 factors being compared by `Stacks.SheafOfModules.Invertible.tensorPowerCongr`. -/
-private def twistListFamilyIso {X : Scheme.{u}} {r : ℕ} (L M : Fin r → X.Modules)
+private def twistListFamilyIso {X : AlgebraicGeometry.Scheme.{u}} {r : ℕ} (L M : Fin r → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M j)]
     (e : ∀ j, L j ≅ M j) (m : Fin r → ℕ) (l : List (Fin r)) :
@@ -284,7 +286,7 @@ private def twistListFamilyIso {X : Scheme.{u}} {r : ℕ} (L M : Fin r → X.Mod
 
 /-- **Isomorphic families of invertible modules give isomorphic twisted sheaves**, at
 nonnegative exponents. -/
-private def twistedSheafFamilyIso {X : Scheme.{u}} {r : ℕ} (L M : Fin r → X.Modules)
+private def twistedSheafFamilyIso {X : AlgebraicGeometry.Scheme.{u}} {r : ℕ} (L M : Fin r → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M j)]
     (e : ∀ j, L j ≅ M j) (m : Fin r → ℕ) {F G : X.Modules} (ε : F ≅ G) :
@@ -326,32 +328,32 @@ private theorem mixedCoeff_eq_zero_of_eq_zero_or_totalDegree_lt {d : ℕ}
 /-- The polynomial of [Stacks, Tag 0BEM] attached to a coherent module: its values at the
 integer vectors are the Euler characteristics of its twists. -/
 @[ega "III 2.5.3" "(i), special case", sga "6 X 2.3.1"]
-private noncomputable def twistEulerPolynomial (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] {r : ℕ} (L : Fin r → X.Modules)
+private noncomputable def twistEulerPolynomial (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] {r : ℕ} (L : Fin r → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
-    (F : X.Modules) [F.IsCoherent] : MvPolynomial (Fin r) ℚ :=
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : MvPolynomial (Fin r) ℚ :=
   (exists_eulerPolynomial_twistedSheaf_of_isProper k p L F inferInstance).choose
 
 /-- The values of `AlgebraicGeometry.twistEulerPolynomial` are the Euler characteristics of the
 twists. -/
 @[ega "III 7.9.11" "special case"]
-private theorem twistEulerPolynomial_eval (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] {r : ℕ} (L : Fin r → X.Modules)
+private theorem twistEulerPolynomial_eval (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] {r : ℕ} (L : Fin r → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
-    (F : X.Modules) [F.IsCoherent] (n : Fin r → ℤ) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : Fin r → ℤ) :
     MvPolynomial.eval (fun j => (n j : ℚ)) (twistEulerPolynomial k p L F) =
       ((eulerCharacteristic k p (twistedSheaf F L n) : ℤ) : ℚ) :=
   (exists_eulerPolynomial_twistedSheaf_of_isProper k p L F inferInstance).choose_spec.2 n
 
 /-- The total degree of `AlgebraicGeometry.twistEulerPolynomial` is at most the dimension of the
 support. -/
-private theorem twistEulerPolynomial_degree (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] {r : ℕ} (L : Fin r → X.Modules)
+private theorem twistEulerPolynomial_degree (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] {r : ℕ} (L : Fin r → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     twistEulerPolynomial k p L F = 0 ∨
       (((twistEulerPolynomial k p L F).totalDegree : ℕ) : WithBot ℕ∞) ≤
-        topologicalKrullDim (_root_.SheafOfModules.supp F) :=
+        topologicalKrullDim (SheafOfModules.supp F) :=
   (exists_eulerPolynomial_twistedSheaf_of_isProper k p L F inferInstance).choose_spec.1
 
 /-- If the support has dimension at most `d`, the polynomial of [Stacks, Tag 0BEM] has total
@@ -359,10 +361,10 @@ degree at most `d`, so its coefficient of `n_1 ⋯ n_d` is the mixed finite diff
 Euler characteristics at the indicator vectors. -/
 @[sga "6 XIII 2.1" "more general"]
 private theorem sum_indicator_eulerCharacteristic_eq_mixedCoeff (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] {d : ℕ} (L : Fin d → X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] {d : ℕ} (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
-    (F : X.Modules) [F.IsCoherent]
-    (hsupp : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ (d : WithBot ℕ∞)) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hsupp : topologicalKrullDim (SheafOfModules.supp F) ≤ (d : WithBot ℕ∞)) :
     ∑ T : Finset (Fin d), (-1 : ℚ) ^ (d - T.card) *
         ((eulerCharacteristic k p
           (twistedSheaf F L (fun j => if j ∈ T then 1 else 0)) : ℤ) : ℚ) =
@@ -389,55 +391,55 @@ private theorem sum_indicator_eulerCharacteristic_eq_mixedCoeff (k : Type u) [Fi
 defined from an injective resolution and so mentions no model of the derived category.  The
 statements imported below use three different models, and
 `Stacks.DerivedIndexing.rightDerivedIso` compares each of them with this one. -/
-private abbrev higherDirectImage {Z T : Scheme.{u}} (h : Z ⟶ T) (q : ℕ) :
+private abbrev higherDirectImage {Z T : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ T) (q : ℕ) :
     Z.Modules ⥤ T.Modules :=
-  (Scheme.Modules.pushforward h).rightDerived q
+  (AlgebraicGeometry.Scheme.Modules.pushforward h).rightDerived q
 
 /-- Coherence transfers across an isomorphism. -/
-private theorem isCoherent_of_iso_coherent {W : Scheme.{u}} {M N : W.Modules} (e : M ≅ N)
-    (h : N.IsCoherent) : M.IsCoherent := by
+private theorem isCoherent_of_iso_coherent {W : AlgebraicGeometry.Scheme.{u}} {M N : W.Modules} (e : M ≅ N)
+    (h : (Root.SheafOfModules.IsCoherent N)) : (Root.SheafOfModules.IsCoherent M) := by
   have := isWeakSerreClass_coherentModules W
-  exact ObjectProperty.prop_of_iso (P := fun P : W.Modules => P.IsCoherent) e.symm h
+  exact ObjectProperty.prop_of_iso (P := fun P : W.Modules => (Root.SheafOfModules.IsCoherent P)) e.symm h
 
 /-- **[Stacks, Tag 02O5]** as an instance: the higher direct images of a coherent module along a
 proper morphism to a locally Noetherian scheme are coherent. -/
-private instance isCoherent_higherDirectImage {Z T : Scheme.{u}} (h : Z ⟶ T) [IsProper h]
-    [IsLocallyNoetherian T] (F : Z.Modules) [F.IsCoherent] (q : ℕ) :
-    ((higherDirectImage h q).obj F).IsCoherent := by
+private instance isCoherent_higherDirectImage {Z T : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ T) [AlgebraicGeometry.IsProper h]
+    [AlgebraicGeometry.IsLocallyNoetherian T] (F : Z.Modules) [(Root.SheafOfModules.IsCoherent F)] (q : ℕ) :
+    (Root.SheafOfModules.IsCoherent ((higherDirectImage h q).obj F)) := by
   let : HasDerivedCategory.{u + 1} Z.Modules := HasDerivedCategory.standard _
   let : HasDerivedCategory.{u + 1} T.Modules := HasDerivedCategory.standard _
   exact isCoherent_of_iso_coherent
     ((Stacks.DerivedIndexing.rightDerivedIso.{u, u, u + 1, u + 1, u + 1, u + 1}
-      (Scheme.Modules.pushforward h) q).app F)
+      (AlgebraicGeometry.Scheme.Modules.pushforward h) q).app F)
     (ProperCoherenceWitness.higherDirectImageIsCoherent Z T h inferInstance inferInstance F
       inferInstance q)
 
 /-- **The projection formula of [Stacks, Tag 01E8] for the `ℕ`-indexed higher direct images**:
 `R^q h_*(𝒪_Z ⊗ ⨂_j (h^*ι^*𝓛_j)^{⊗ n_j}) ≅ (R^q h_*𝒪_Z) ⊗ ⨂_j (ι^*𝓛_j)^{⊗ n_j}`. -/
-private def higherDirectImageTwistIso {Z T X : Scheme.{u}} (ι : T ⟶ X) (h : Z ⟶ T)
+private def higherDirectImageTwistIso {Z T X : AlgebraicGeometry.Scheme.{u}} (ι : T ⟶ X) (h : Z ⟶ T)
     {d : ℕ} (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     (n : Fin d → ℤ) (q : ℕ) :
     (higherDirectImage h q).obj
         (twistedSheaf (Stacks.Ample.unitModule Z)
-          (fun j => (Scheme.Modules.pullback h).obj
-            ((Scheme.Modules.pullback ι).obj (L j))) n) ≅
+          (fun j => (AlgebraicGeometry.Scheme.Modules.pullback h).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j))) n) ≅
       twistedSheaf ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))
-        (fun j => (Scheme.Modules.pullback ι).obj (L j)) n :=
+        (fun j => (AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j)) n :=
   (Stacks.DerivedIndexing.rightDerivedIso.{u, u, u + 1, u + 1, u, u}
-      (Scheme.Modules.pushforward h) q).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward h) q).app _ ≪≫
     Stacks.ProjectionFormula.higherDirectImageTwistedSheafIso h
-        (fun j => (Scheme.Modules.pullback ι).obj (L j)) (Stacks.Ample.unitModule Z) n (q : ℤ) ≪≫
-      twistedSheafIsoOfIso (fun j => (Scheme.Modules.pullback ι).obj (L j))
+        (fun j => (AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j)) (Stacks.Ample.unitModule Z) n (q : ℤ) ≪≫
+      twistedSheafIsoOfIso (fun j => (AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j))
         ((Stacks.DerivedIndexing.rightDerivedIso.{u, u, u + 1, u + 1, u, u}
-          (Scheme.Modules.pushforward h) q).app _).symm n
+          (AlgebraicGeometry.Scheme.Modules.pushforward h) q).app _).symm n
 
 /-- The dimension of the support of a direct image along a closed immersion is at most the
 dimension of the subscheme. -/
-private theorem topologicalKrullDim_supp_pushforward_le {T X : Scheme.{u}} (ι : T ⟶ X)
-    [IsClosedImmersion ι] (N : T.Modules) :
-    topologicalKrullDim (_root_.SheafOfModules.supp
-        ((Scheme.Modules.pushforward ι).obj N)) ≤ topologicalKrullDim T := by
+private theorem topologicalKrullDim_supp_pushforward_le {T X : AlgebraicGeometry.Scheme.{u}} (ι : T ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion ι] (N : T.Modules) :
+    topologicalKrullDim (SheafOfModules.supp
+        ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj N)) ≤ topologicalKrullDim T := by
   rw [topologicalKrullDim_supp_pushforward_of_isClosedImmersion ι N]
   exact Topology.IsInducing.subtypeVal.topologicalKrullDim_le
 
@@ -445,19 +447,19 @@ private theorem topologicalKrullDim_supp_pushforward_le {T X : Scheme.{u}} (ι :
 
 /-- A closed subscheme of a scheme proper over a field is proper over the target of any
 morphism over that field. -/
-public theorem isProper_comp_of_structureMap (k : Type u) [Field k] {Y X Z : Scheme.{u}}
-    (pY : Y ⟶ Spec (.of k)) (pX : X ⟶ Spec (.of k)) [IsProper pY] [IsProper pX]
-    (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y) [IsClosedImmersion i] : IsProper (i ≫ f) := by
-  have : IsProper ((i ≫ f) ≫ pX) := by
+public theorem isProper_comp_of_structureMap (k : Type u) [Field k] {Y X Z : AlgebraicGeometry.Scheme.{u}}
+    (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.IsProper pX]
+    (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] : AlgebraicGeometry.IsProper (i ≫ f) := by
+  have : AlgebraicGeometry.IsProper ((i ≫ f) ≫ pX) := by
     rw [Category.assoc, hf]
     infer_instance
-  exact IsProper.of_comp (i ≫ f) pX
+  exact AlgebraicGeometry.IsProper.of_comp (i ≫ f) pX
 
 /-- The Euler characteristic does not depend on which of two equal structure morphisms is
 used. -/
-private theorem eulerCharacteristic_congr_structureMap (k : Type u) [Field k] {W : Scheme.{u}}
-    {p q : W ⟶ Spec (.of k)} (hpq : p = q) [IsProper p] [IsProper q] (G : W.Modules)
-    (hG : G.IsCoherent) :
+private theorem eulerCharacteristic_congr_structureMap (k : Type u) [Field k] {W : AlgebraicGeometry.Scheme.{u}}
+    {p q : W ⟶ AlgebraicGeometry.Spec (.of k)} (hpq : p = q) [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.IsProper q] (G : W.Modules)
+    (hG : (Root.SheafOfModules.IsCoherent G)) :
     @eulerCharacteristic k _ W p _ G hG = @eulerCharacteristic k _ W q _ G hG := by
   subst hpq
   rfl
@@ -468,22 +470,22 @@ the Euler characteristic of a twist of `𝒪_Z` by the pullbacks of invertible `
 alternating sum of the Euler characteristics of the twists of the direct images of the higher
 direct images `R^q h_*𝒪_Z`. -/
 private theorem eulerCharacteristic_twist_eq_finsum (k : Type u) [Field k]
-    {Z T X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsProper pX] (ι : T ⟶ X)
-    [IsClosedImmersion ι] (h : Z ⟶ T) [IsProper h] {d : ℕ} (L : Fin d → X.Modules)
+    {Z T X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper pX] (ι : T ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion ι] (h : Z ⟶ T) [AlgebraicGeometry.IsProper h] {d : ℕ} (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] (n : Fin d → ℤ) :
-    haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-    haveI : IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
-    haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian h
+    haveI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+    haveI : AlgebraicGeometry.IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
+    haveI : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian h
     eulerCharacteristic k (h ≫ ι ≫ pX)
         (twistedSheaf (Stacks.Ample.unitModule Z)
-          (fun j => (Scheme.Modules.pullback h).obj
-            ((Scheme.Modules.pullback ι).obj (L j))) n) =
+          (fun j => (AlgebraicGeometry.Scheme.Modules.pullback h).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j))) n) =
       ∑ᶠ q : ℕ, (-1 : ℤ) ^ q * eulerCharacteristic k pX
-        (twistedSheaf ((Scheme.Modules.pushforward ι).obj
+        (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
           ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))) L n) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian h
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian h
   let : HasDerivedCategory.{u + 1} Z.Modules := HasDerivedCategory.standard _
   let : HasDerivedCategory.{u + 1} T.Modules := HasDerivedCategory.standard _
   rw [eulerCharacteristic_eq_finsum_higherDirectImage k h (ι ≫ pX) _]
@@ -497,36 +499,36 @@ private theorem eulerCharacteristic_twist_eq_finsum (k : Type u) [Field k]
       inferInstance q)
     inferInstance
     (((Stacks.DerivedIndexing.rightDerivedIso.{u, u, u + 1, u + 1, u + 1, u + 1}
-        (Scheme.Modules.pushforward h) q).app
+        (AlgebraicGeometry.Scheme.Modules.pushforward h) q).app
         (twistedSheaf (Stacks.Ample.unitModule Z)
-          (fun j => (Scheme.Modules.pullback h).obj
-            ((Scheme.Modules.pullback ι).obj (L j))) n)).symm ≪≫
+          (fun j => (AlgebraicGeometry.Scheme.Modules.pullback h).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j))) n)).symm ≪≫
       higherDirectImageTwistIso ι h L n q)
 
 /-- **The intersection number of the pullbacks, as an alternating sum of the coefficients of the
 polynomials of [Stacks, Tag 0BEM] attached to the higher direct images.** -/
 private theorem intersectionNumber_pullback_eq_sum_mixedCoeff (k : Type u) [Field k]
-    {Y X Z T : Scheme.{u}} (pY : Y ⟶ Spec (.of k)) (pX : X ⟶ Spec (.of k))
-    [IsProper pY] [IsProper pX] (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y)
-    [IsClosedImmersion i] [IsIntegral Z] (ι : T ⟶ X) [IsClosedImmersion ι] (h : Z ⟶ T)
-    [IsProper h] (hfac : h ≫ ι = i ≫ f) (d : ℕ)
+    {Y X Z T : AlgebraicGeometry.Scheme.{u}} (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.IsProper pX] (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ι : T ⟶ X) [AlgebraicGeometry.IsClosedImmersion ι] (h : Z ⟶ T)
+    [AlgebraicGeometry.IsProper h] (hfac : h ≫ ι = i ≫ f) (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞))
     (hT : topologicalKrullDim T ≤ (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] :
-    haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-    haveI : IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
-    haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian h
+    haveI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+    haveI : AlgebraicGeometry.IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
+    haveI : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian h
     ∃ N : ℕ, 0 < N ∧ ((intersectionNumber k pY i d hd
-        (fun j => (Scheme.Modules.pullback f).obj (L j)) : ℤ) : ℚ) =
+        (fun j => (AlgebraicGeometry.Scheme.Modules.pullback f).obj (L j)) : ℤ) : ℚ) =
       ∑ q ∈ Finset.range N, (-1 : ℚ) ^ q *
         mixedCoeff (twistEulerPolynomial k pX L
-          ((Scheme.Modules.pushforward ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
             ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z)))) := by
   classical
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian h
-  have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace (ι ≫ pX)
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsLocallyNoetherian T := isLocallyNoetherian_of_isClosedImmersion ι
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian h
+  have : CompactSpace T := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (ι ≫ pX)
   obtain ⟨B, hB⟩ :=
     Stacks.AlgebraicGeometry.HigherDirectImageQcoh.exists_isZero_rightDerivedNat_pushforward h
   refine ⟨B + 1, Nat.succ_pos B, ?_⟩
@@ -535,19 +537,19 @@ private theorem intersectionNumber_pullback_eq_sum_mixedCoeff (k : Type u) [Fiel
     rw [← Category.assoc, hfac, Category.assoc, hf]
   -- the two families of restrictions of the `𝓛_j` to `Z` are isomorphic
   have efam : ∀ j : Fin d,
-      (Scheme.Modules.pullback i).obj ((Scheme.Modules.pullback f).obj (L j)) ≅
-        (Scheme.Modules.pullback h).obj ((Scheme.Modules.pullback ι).obj (L j)) := fun j =>
-    (Scheme.Modules.pullbackComp i f).app (L j) ≪≫
-      (Scheme.Modules.pullbackCongr hfac.symm).app (L j) ≪≫
-      ((Scheme.Modules.pullbackComp h ι).app (L j)).symm
+      (AlgebraicGeometry.Scheme.Modules.pullback i).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (L j)) ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback h).obj ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j)) := fun j =>
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp i f).app (L j) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac.symm).app (L j) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp h ι).app (L j)).symm
   -- the Euler characteristic of each twist, expanded over the higher direct images
   have key : ∀ S : Finset (Fin d),
       (eulerCharacteristic k (i ≫ pY)
           (twistedSheaf (Stacks.Ample.unitModule Z)
-            (fun j => (Scheme.Modules.pullback i).obj ((Scheme.Modules.pullback f).obj (L j)))
+            (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (L j)))
             (fun j => if j ∈ S then 1 else 0)) : ℤ) =
         ∑ᶠ q : ℕ, (-1 : ℤ) ^ q * eulerCharacteristic k pX
-          (twistedSheaf ((Scheme.Modules.pushforward ι).obj
+          (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
             ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))) L
             (fun j => if j ∈ S then 1 else 0)) := by
     intro S
@@ -555,8 +557,8 @@ private theorem intersectionNumber_pullback_eq_sum_mixedCoeff (k : Type u) [Fiel
         (fun j : Fin d => if j ∈ S then (1 : ℤ) else 0) :=
       funext fun j => by split_ifs <;> simp
     have hiso := twistedSheafFamilyIso
-      (fun j => (Scheme.Modules.pullback i).obj ((Scheme.Modules.pullback f).obj (L j)))
-      (fun j => (Scheme.Modules.pullback h).obj ((Scheme.Modules.pullback ι).obj (L j)))
+      (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (L j)))
+      (fun j => (AlgebraicGeometry.Scheme.Modules.pullback h).obj ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj (L j)))
       efam (fun j => if j ∈ S then 1 else 0) (Iso.refl (Stacks.Ample.unitModule Z))
     rw [hexp] at hiso
     refine Eq.trans (eulerCharacteristic_congr_structureMap k hstruct _ inferInstance) ?_
@@ -565,7 +567,7 @@ private theorem intersectionNumber_pullback_eq_sum_mixedCoeff (k : Type u) [Fiel
   -- only finitely many degrees contribute, uniformly in the twist
   have hsupport : ∀ S : Finset (Fin d), (Function.support fun q : ℕ => (-1 : ℤ) ^ q *
       eulerCharacteristic k pX
-        (twistedSheaf ((Scheme.Modules.pushforward ι).obj
+        (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
           ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))) L
           (fun j => if j ∈ S then 1 else 0))) ⊆
       (Finset.range (B + 1) : Set ℕ) := by
@@ -575,24 +577,24 @@ private theorem intersectionNumber_pullback_eq_sum_mixedCoeff (k : Type u) [Fiel
       have : B + 1 ≤ q := Nat.le_of_not_lt (by simpa using hnot)
       omega
     have hzero := hB (Stacks.Ample.unitModule Z) (isQuasicoherent_of_isCoherent _) q hqB
-    have hzero' : IsZero ((Scheme.Modules.pushforward ι).obj
+    have hzero' : IsZero ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
         ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))) :=
-      (Scheme.Modules.pushforward ι).map_isZero hzero
-    have htw : IsZero (twistedSheaf ((Scheme.Modules.pushforward ι).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward ι).map_isZero hzero
+    have htw : IsZero (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
         ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))) L
         (fun j => if j ∈ S then 1 else 0)) :=
       isZero_twistedSheaf_of_isZero L hzero' _
     refine hq ?_
     change (-1 : ℤ) ^ q * eulerCharacteristic k pX
-      (twistedSheaf ((Scheme.Modules.pushforward ι).obj
+      (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
         ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))) L
         (fun j => if j ∈ S then 1 else 0)) = 0
     rw [eulerCharacteristic_eq_zero_of_isZero k pX _ inferInstance htw, mul_zero]
   -- assemble
   have hstepZ : intersectionNumber k pY i d hd
-      (fun j => (Scheme.Modules.pullback f).obj (L j)) =
+      (fun j => (AlgebraicGeometry.Scheme.Modules.pullback f).obj (L j)) =
       ∑ S : Finset (Fin d), ∑ q ∈ Finset.range (B + 1), (-1 : ℤ) ^ (d - S.card) * ((-1 : ℤ) ^ q *
-        eulerCharacteristic k pX (twistedSheaf ((Scheme.Modules.pushforward ι).obj
+        eulerCharacteristic k pX (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward ι).obj
           ((higherDirectImage h q).obj (Stacks.Ample.unitModule Z))) L
           (fun j => if j ∈ S then 1 else 0))) := by
     rw [intersectionNumber_eq_sum_eulerCharacteristic]
@@ -614,38 +616,38 @@ private theorem intersectionNumber_pullback_eq_sum_mixedCoeff (k : Type u) [Fiel
 /-- **The direct image of the structure sheaf is supported at the image of the generic point**,
 when that point is the only point of its fibre: the stalk there is the function field of the
 source, which is not the zero ring. -/
-private theorem mem_supp_pushforward_unitModule {Z X : Scheme.{u}} (g : Z ⟶ X)
-    [IsProper g] [IsIntegral Z] [IsLocallyNoetherian Z]
+private theorem mem_supp_pushforward_unitModule {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
+    [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsLocallyNoetherian Z]
     (hfib : ∀ z : Z, g.base z = g.base (genericPoint Z) → z = genericPoint Z) :
-    g.base (genericPoint Z) ∈ _root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)) := by
+    g.base (genericPoint Z) ∈ SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (Stacks.Ample.unitModule Z)) := by
   classical
-  have hsupp : _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
+  have hsupp : SheafOfModules.supp (Stacks.Ample.unitModule Z) = Set.univ :=
     supp_unitModule Z
-  have hηmem : genericPoint Z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z) := by
+  have hηmem : genericPoint Z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z) := by
     rw [hsupp]; trivial
   let : Unique ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-      z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)} :=
+      z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)} :=
     { default := ⟨genericPoint Z, rfl, hηmem⟩
       uniq := fun z => Subtype.ext (hfib z.val z.property.1) }
   let : ∀ z : ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-        z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)},
+        z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)},
       Module (X.presheaf.stalk (g.base (genericPoint Z)))
         ((Stacks.Ample.unitModule Z).presheaf.stalk z.val) :=
     Stacks.Chow.supportFibreStalkModule g (Stacks.Ample.unitModule Z)
       (g.base (genericPoint Z))
   have hgen := exists_component_isGenericPoint_fibre_unitModule g hfib
-  refine (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ _).mpr ?_
+  refine (SheafOfModules.mem_supp_iff_nontrivial_stalk _ _).mpr ?_
   have : Nontrivial ((Stacks.Ample.unitModule Z).presheaf.stalk (genericPoint Z)) :=
     (Stacks.Ample.unitStalkEquiv Z (genericPoint Z)).symm.injective.nontrivial
   have : Nontrivial (∀ z : ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-      z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)},
+      z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)},
       (Stacks.Ample.unitModule Z).presheaf.stalk z.val) :=
     (Equiv.piUnique (fun z : ↥{z : Z | g.base z = g.base (genericPoint Z) ∧
-      z ∈ _root_.SheafOfModules.supp (Stacks.Ample.unitModule Z)} =>
+      z ∈ SheafOfModules.supp (Stacks.Ample.unitModule Z)} =>
       (Stacks.Ample.unitModule Z).presheaf.stalk z.val)).symm.injective.nontrivial
   exact (Stacks.Chow.pushforwardStalkLinearEquivPi g (Stacks.Ample.unitModule Z)
-    (_root_.SheafOfModules.isClosed_supp _) (g.base (genericPoint Z))
+    (SheafOfModules.isClosed_supp _) (g.base (genericPoint Z))
     (Stacks.Chow.locallyFinite_irreducibleComponents_supp _)
     hgen).symm.injective.nontrivial
 
@@ -659,25 +661,25 @@ integral closed subscheme of dimension at most `d` and let `𝓛_1, …, 𝓛_d`
 `(f^*𝓛_1 ⋯ f^*𝓛_d · Z) = 0`. -/
 @[stacks 0BET "the right-hand side is zero when the scheme-theoretic image has dimension less \
 than d"]
-public theorem intersectionNumber_pullback_eq_zero (k : Type u) [Field k] {Y X Z : Scheme.{u}}
-    (pY : Y ⟶ Spec (.of k)) (pX : X ⟶ Spec (.of k)) [IsProper pY] [IsProper pX]
-    (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y) [IsClosedImmersion i] [IsIntegral Z]
+public theorem intersectionNumber_pullback_eq_zero (k : Type u) [Field k] {Y X Z : AlgebraicGeometry.Scheme.{u}}
+    (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.IsProper pX]
+    (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     (hIm : topologicalKrullDim (i ≫ f).image < (d : WithBot ℕ∞)) :
-    intersectionNumber k pY i d hd (fun j => (Scheme.Modules.pullback f).obj (L j)) = 0 := by
+    intersectionNumber k pY i d hd (fun j => (AlgebraicGeometry.Scheme.Modules.pullback f).obj (L j)) = 0 := by
   have := isProper_comp_of_structureMap k pY pX f hf i
   have := Stacks.Chow.isProper_toImage (i ≫ f)
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsLocallyNoetherian (i ≫ f).image :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsLocallyNoetherian (i ≫ f).image :=
     isLocallyNoetherian_of_isClosedImmersion (i ≫ f).imageι
-  have : IsLocallyNoetherian Z :=
-    LocallyOfFiniteType.isLocallyNoetherian (i ≫ f).toImage
+  have : AlgebraicGeometry.IsLocallyNoetherian Z :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (i ≫ f).toImage
   obtain ⟨N, -, hsum⟩ := intersectionNumber_pullback_eq_sum_mixedCoeff k pY pX f hf i
     (i ≫ f).imageι (i ≫ f).toImage (i ≫ f).toImage_imageι d hd hIm.le L
   have hzero : ∀ q ∈ Finset.range N, (-1 : ℚ) ^ q *
       mixedCoeff (twistEulerPolynomial k pX L
-        ((Scheme.Modules.pushforward (i ≫ f).imageι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).imageι).obj
           ((higherDirectImage (i ≫ f).toImage q).obj (Stacks.Ample.unitModule Z)))) = 0 := by
     intro q _
     refine mul_eq_zero_of_right _ (mixedCoeff_eq_zero_of_eq_zero_or_totalDegree_lt _ ?_)
@@ -696,32 +698,32 @@ dimension `d` and let `𝓛_1, …, 𝓛_d` be invertible `𝒪_X`-modules.  If 
 the degree being the one of [Stacks, Morphisms, Definition 02NY]. -/
 @[stacks 0BET "the degree formula when the scheme-theoretic image has the same dimension"]
 public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field k]
-    {Y X Z : Scheme.{u}} (pY : Y ⟶ Spec (.of k)) (pX : X ⟶ Spec (.of k))
-    [IsProper pY] [IsProper pX] (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y)
-    [IsClosedImmersion i] [IsIntegral Z] (d : ℕ)
+    {Y X Z : AlgebraicGeometry.Scheme.{u}} (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.IsProper pX] (f : Y ⟶ X) (hf : f ≫ pX = pY) (i : Z ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (d : ℕ)
     (hZ : topologicalKrullDim Z = (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     (hIm : topologicalKrullDim (i ≫ f).image = (d : WithBot ℕ∞)) :
-    haveI : IsProper (i ≫ f) := isProper_comp_of_structureMap k pY pX f hf i
-    haveI : IsIntegral (i ≫ f).image := Stacks.Chow.isIntegral_image (i ≫ f)
-    haveI : IsProper (i ≫ f).toImage := Stacks.Chow.isProper_toImage (i ≫ f)
-    intersectionNumber k pY i d hZ.le (fun j => (Scheme.Modules.pullback f).obj (L j)) =
+    haveI : AlgebraicGeometry.IsProper (i ≫ f) := isProper_comp_of_structureMap k pY pX f hf i
+    haveI : AlgebraicGeometry.IsIntegral (i ≫ f).image := Stacks.Chow.isIntegral_image (i ≫ f)
+    haveI : AlgebraicGeometry.IsProper (i ≫ f).toImage := Stacks.Chow.isProper_toImage (i ≫ f)
+    intersectionNumber k pY i d hZ.le (fun j => (AlgebraicGeometry.Scheme.Modules.pullback f).obj (L j)) =
       degreeOver (i ≫ f).toImage *
         intersectionNumber k pX (i ≫ f).imageι d hIm.le L := by
   classical
   have := isProper_comp_of_structureMap k pY pX f hf i
-  have hint : IsIntegral (i ≫ f).image := Stacks.Chow.isIntegral_image (i ≫ f)
+  have hint : AlgebraicGeometry.IsIntegral (i ≫ f).image := Stacks.Chow.isIntegral_image (i ≫ f)
   have := Stacks.Chow.isProper_toImage (i ≫ f)
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsLocallyNoetherian (i ≫ f).image :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsLocallyNoetherian (i ≫ f).image :=
     isLocallyNoetherian_of_isClosedImmersion (i ≫ f).imageι
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (i ≫ f).toImage
-  have hG₀coh : ((Scheme.Modules.pushforward (i ≫ f)).obj
-      (Stacks.Ample.unitModule Z)).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (i ≫ f).toImage
+  have hG₀coh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj
+      (Stacks.Ample.unitModule Z))) :=
     ProperCoherenceWitness.isCoherent_pushforward (i ≫ f) (Stacks.Ample.unitModule Z)
-  have : ((Scheme.Modules.pushforward (i ≫ f)).obj
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj
       (Stacks.Ample.unitModule Z)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   -- the generic fibre of `Z ⟶ f(Z)` is the generic point of `Z`
   have hfibT : ∀ z : Z, (i ≫ f).toImage.base z = genericPoint (i ≫ f).image →
       z = genericPoint Z := fun z hz =>
@@ -746,32 +748,32 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
     exact (i ≫ f).imageι.isEmbedding.injective h1
   -- the support of `g_*𝒪_Z` is the scheme-theoretic image
   have hξsupp : (i ≫ f).imageι.base (genericPoint (i ≫ f).image) ∈
-      _root_.SheafOfModules.supp
-        ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) := by
+      SheafOfModules.supp
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) := by
     rw [← hgη]
     exact mem_supp_pushforward_unitModule (i ≫ f) hfibg
-  have hsuppG : _root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) =
+  have hsuppG : SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) =
       ((i ≫ f).ker.support : Set X) := by
-    have hiso : (Scheme.Modules.pushforward (i ≫ f).imageι).obj
-        ((Scheme.Modules.pushforward (i ≫ f).toImage).obj (Stacks.Ample.unitModule Z)) ≅
-        (Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z) :=
-      (Scheme.Modules.pushforwardComp (i ≫ f).toImage (i ≫ f).imageι).app
+    have hiso : (AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).imageι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).toImage).obj (Stacks.Ample.unitModule Z)) ≅
+        (AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp (i ≫ f).toImage (i ≫ f).imageι).app
           (Stacks.Ample.unitModule Z) ≪≫
-        (Scheme.Modules.pushforwardCongr (i ≫ f).toImage_imageι).app
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (i ≫ f).toImage_imageι).app
           (Stacks.Ample.unitModule Z)
     refine Set.Subset.antisymm ?_ ?_
-    · rw [← _root_.SheafOfModules.supp_eq_of_iso hiso,
+    · rw [← SheafOfModules.supp_eq_of_iso hiso,
         supp_pushforward_of_isClosedImmersion, ← (i ≫ f).ker.range_subschemeι]
       exact Set.image_subset_range _ _
     · rw [← Stacks.AlgebraicGeometry.CoherentDevissageGlue.isGenericPoint_subschemeι_genericPoint
         (i ≫ f).ker]
       exact closure_minimal (Set.singleton_subset_iff.mpr hξsupp)
-        (_root_.SheafOfModules.isClosed_supp _)
+        (SheafOfModules.isClosed_supp _)
   have hkd : topologicalKrullDim ((i ≫ f).ker.support : Set X) = (d : WithBot ℕ∞) :=
     (topologicalKrullDim_support_eq (i ≫ f).ker).trans hIm
-  have hdimG : topologicalKrullDim (_root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) =
+  have hdimG : topologicalKrullDim (SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) =
       (d : WithBot ℕ∞) := by rw [hsuppG, hkd]
   -- the scheme-theoretic image is the only top-dimensional integral component of that support
   have hirrS : IsIrreducible ((i ≫ f).ker.support : Set X) := by
@@ -779,10 +781,10 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
       (i ≫ f).ker]
     exact isIrreducible_singleton.closure
   let W₀ : TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) :=
     ⟨(i ≫ f).ker, hint, hsuppG.ge, hIm.trans hdimG.symm⟩
   have huniq : ∀ W : TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)), W = W₀ := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)), W = W₀ := by
     intro W
     refine TopDimIntegralSubscheme.val_injective _ ?_
     have hWsub : (W.val.support : Set X) ⊆ ((i ≫ f).ker.support : Set X) := by
@@ -819,11 +821,11 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
       (i ≫ f).ker]
     exact closure_minimal (Set.singleton_subset_iff.mpr hξW) W.val.support.isClosed
   let : Unique (TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) :=
     { default := W₀, uniq := huniq }
   -- the multiplicity at the generic point is the degree
   have hmult : Stacks.Chow.sheafMultiplicity
-      ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) W₀.genericPt =
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) W₀.genericPt =
       (degreeOver (i ≫ f).toImage : ℤ) := by
     have hpt : W₀.genericPt = (i ≫ f).base (genericPoint Z) := by
       rw [hgη]
@@ -841,7 +843,7 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
   -- only the degree-zero term survives
   have hposvanish : ∀ q ∈ Finset.range N, q ≠ 0 → (-1 : ℚ) ^ q *
       mixedCoeff (twistEulerPolynomial k pX L
-        ((Scheme.Modules.pushforward (i ≫ f).imageι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).imageι).obj
           ((higherDirectImage (i ≫ f).toImage q).obj (Stacks.Ample.unitModule Z)))) = 0 := by
     intro q _ hq0
     refine mul_eq_zero_of_right _ ?_
@@ -852,21 +854,21 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
     have hz0 := Stacks.FormalFunctions.isZero_stalk_higherDirectImage_of_finite_fibre
       (i ≫ f).toImage (genericPoint (i ≫ f).image) hfinfib (Stacks.Ample.unitModule Z)
       (q : ℤ) (by exact_mod_cast Nat.pos_of_ne_zero hq0)
-    have hnotmem : genericPoint (i ≫ f).image ∉ _root_.SheafOfModules.supp
+    have hnotmem : genericPoint (i ≫ f).image ∉ SheafOfModules.supp
         ((higherDirectImage (i ≫ f).toImage q).obj (Stacks.Ample.unitModule Z)) := by
-      rw [_root_.SheafOfModules.supp_eq_of_iso
+      rw [SheafOfModules.supp_eq_of_iso
         ((Stacks.DerivedIndexing.rightDerivedIso.{u, u, u + 1, u + 1, u + 1, u + 1}
-          (Scheme.Modules.pushforward (i ≫ f).toImage) q).app (Stacks.Ample.unitModule Z))]
+          (AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).toImage) q).app (Stacks.Ample.unitModule Z))]
       intro hmem
       exact (not_nontrivial_iff_subsingleton.mpr (AddCommGrpCat.subsingleton_of_isZero hz0))
-        ((_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ _).mp hmem)
+        ((SheafOfModules.mem_supp_iff_nontrivial_stalk _ _).mp hmem)
     have : ((higherDirectImage (i ≫ f).toImage q).obj
         (Stacks.Ample.unitModule Z)).IsFiniteType :=
-      _root_.SheafOfModules.IsCoherent.isFiniteType
-    have hne : _root_.SheafOfModules.supp ((higherDirectImage (i ≫ f).toImage q).obj
+      Root.SheafOfModules.IsCoherent.isFiniteType
+    have hne : SheafOfModules.supp ((higherDirectImage (i ≫ f).toImage q).obj
         (Stacks.Ample.unitModule Z)) ≠ Set.univ := fun he => hnotmem (he ▸ Set.mem_univ _)
     have hlt := topologicalKrullDim_lt_of_isClosed_ne_univ
-      (_root_.SheafOfModules.isClosed_supp
+      (SheafOfModules.isClosed_supp
         ((higherDirectImage (i ≫ f).toImage q).obj (Stacks.Ample.unitModule Z))) hne
       (by rw [hIm]; exact WithBot.coe_lt_coe.mpr (ENat.natCast_lt_top _))
     rw [hIm] at hlt
@@ -877,20 +879,20 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
   rw [Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr hNpos)
     (fun q hq hq0 => hposvanish q hq hq0), pow_zero, one_mul] at hsum
   -- in degree zero the higher direct image is the direct image
-  have e0 : (Scheme.Modules.pushforward (i ≫ f).imageι).obj
+  have e0 : (AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).imageι).obj
       ((higherDirectImage (i ≫ f).toImage 0).obj (Stacks.Ample.unitModule Z)) ≅
-      (Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z) :=
-    (Scheme.Modules.pushforward (i ≫ f).imageι).mapIso
+      (AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).imageι).mapIso
         ((Functor.rightDerivedZeroIsoSelf
-          (Scheme.Modules.pushforward (i ≫ f).toImage)).app (Stacks.Ample.unitModule Z)) ≪≫
-      (Scheme.Modules.pushforwardComp (i ≫ f).toImage (i ≫ f).imageι).app
+          (AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).toImage)).app (Stacks.Ample.unitModule Z)) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp (i ≫ f).toImage (i ≫ f).imageι).app
         (Stacks.Ample.unitModule Z) ≪≫
-      (Scheme.Modules.pushforwardCongr (i ≫ f).toImage_imageι).app (Stacks.Ample.unitModule Z)
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (i ≫ f).toImage_imageι).app (Stacks.Ample.unitModule Z)
   have hA : mixedCoeff (twistEulerPolynomial k pX L
-        ((Scheme.Modules.pushforward (i ≫ f).imageι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f).imageι).obj
           ((higherDirectImage (i ≫ f).toImage 0).obj (Stacks.Ample.unitModule Z)))) =
       mixedCoeff (twistEulerPolynomial k pX L
-        ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) := by
     rw [← sum_indicator_eulerCharacteristic_eq_mixedCoeff k pX L _
         ((topologicalKrullDim_supp_pushforward_le (i ≫ f).imageι _).trans hIm.le),
       ← sum_indicator_eulerCharacteristic_eq_mixedCoeff k pX L _ hdimG.le]
@@ -900,7 +902,7 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
       (eulerCharacteristic_eq_of_iso k pX (twistedSheafIsoOfIso L e0 _))
   -- the leading coefficient is the multiplicity times the intersection number of the image
   obtain ⟨R, hRdeg, hReval⟩ := exists_eulerPolynomial_sub_topDimComponents_totalDegree_lt k pX L
-    ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
   rw [hdimG] at hRdeg
   have hRdegle : R.totalDegree ≤ d := by
     rcases hRdeg with h0 | hlt
@@ -914,10 +916,10 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
   have hvals : ∀ S : Finset (Fin d),
       MvPolynomial.eval (fun j => if j ∈ S then (1 : ℚ) else 0) R =
         ((eulerCharacteristic k pX (twistedSheaf
-            ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) L
+            ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) L
             (fun j => if j ∈ S then 1 else 0)) : ℤ) : ℚ) -
           ((Stacks.Chow.sheafMultiplicity
-            ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
+            ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
             W₀.genericPt : ℤ) : ℚ) *
             ((componentTwistEulerCharacteristic k pX L W₀
               (fun j => if j ∈ S then 1 else 0) : ℤ) : ℚ) := by
@@ -929,9 +931,9 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
     rw [hh, finsum_unique]
     rfl
   have hfinal : mixedCoeff (twistEulerPolynomial k pX L
-        ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))) =
       ((Stacks.Chow.sheafMultiplicity
-        ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
         W₀.genericPt : ℤ) : ℚ) *
         ((intersectionNumber k pX (i ≫ f).imageι d hIm.le L : ℤ) : ℚ) := by
     rw [← sum_indicator_eulerCharacteristic_eq_mixedCoeff k pX L _ hdimG.le]
@@ -944,10 +946,10 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
       exact Finset.sum_congr rfl fun S _ => rfl
     have h1 : ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
         (((eulerCharacteristic k pX (twistedSheaf
-              ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) L
+              ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z)) L
               (fun j => if j ∈ S then 1 else 0)) : ℤ) : ℚ) -
           ((Stacks.Chow.sheafMultiplicity
-            ((Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
+            ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj (Stacks.Ample.unitModule Z))
             W₀.genericPt : ℤ) : ℚ) *
             ((componentTwistEulerCharacteristic k pX L W₀
               (fun j => if j ∈ S then 1 else 0) : ℤ) : ℚ)) = 0 := by
@@ -963,3 +965,4 @@ public theorem intersectionNumber_pullback_eq_degreeOver_mul (k : Type u) [Field
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -122,8 +122,8 @@ noncomputable abbrev koszulValPresheaf (Osharp : Sheaf (Opens.grothendieckTopolo
 is sheafified: the identity of `O♯`, read in `RingCat`. -/
 noncomputable abbrev koszulAlpha :
     (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) ⟶
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj :=
-  toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj :=
+  CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)
 
 /-- The `ℤ`-graded algebra of sectionwise exterior powers of `(O♯)ʳ`. Its sheafification is the
 exterior algebra of `Stacks.RegularSequence.koszulAlgebras`, on the nose. -/
@@ -143,7 +143,7 @@ theorem koszulAlgebras_exterior :
 presheaf of modules. -/
 noncomputable def koszulDualApp
     (φ : koszulFreeSheaf Osharp r ⟶
-      SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+      SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (U : (Opens ↥X)ᵒᵖ) :
     Module.Dual ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U)
       ((koszulValPresheaf Osharp r).obj U) :=
@@ -153,13 +153,13 @@ noncomputable def koszulDualApp
 modules. Its compatibility with restriction is the naturality of `φ`. -/
 noncomputable def koszulDual
     (φ : koszulFreeSheaf Osharp r ⟶
-      SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+      SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
     PresheafOfModules.SectionwiseDual.{u, u, u, u} (koszulValPresheaf Osharp r) where
   app U := koszulDualApp φ U
   naturality f m := (PresheafOfModules.naturality_apply φ.val f m).symm
 
 variable (φ : koszulFreeSheaf Osharp r ⟶
-  SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 /-- **The Koszul differential of `φ` on the exterior algebra of the constructed bundle**: the
 sheafification of the sectionwise Koszul differential of
@@ -186,30 +186,30 @@ theorem koszulD_exteriorGenerator (U : (Opens ↥X)ᵒᵖ)
     (koszulD φ 1).val.app U ((koszulAlgebras Osharp r).exteriorGenerator.val.app U e) =
       unitScalar φ U e • (koszulAlgebras Osharp r).exterior.one.eval U := by
   have hone : ∀ (V : (Opens ↥X)ᵒᵖ)
-      (y : (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj V),
+      (y : (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj V),
       y • (koszulAlgebras Osharp r).exterior.one.eval V =
         (koszulAlgebras Osharp r).exteriorPieceZeroIsoUnit.inv.val.app V y := fun V y =>
     (koszulAlgebras Osharp r).exteriorPieceZeroIsoUnit_smul_one V _ _
       (iso_hom_val_app_inv_val_app (koszulAlgebras Osharp r).exteriorPieceZeroIsoUnit V y)
   have htri : ∀ (V : (Opens ↥X)ᵒᵖ) (m : (koszulValPresheaf Osharp r).obj V),
-      (SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
+      (Root.SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
           (koszulFreeSheaf Osharp r)).hom.val.app V
-        (Hom.app (sheafifyUnit (koszulAlpha (Osharp := Osharp))
+        (Hom.app (PresheafOfModules.sheafifyUnit (koszulAlpha (Osharp := Osharp))
           (koszulValPresheaf Osharp r)) V m) = m := fun V m =>
     congrArg (fun k => Hom.app k V m)
       ((PresheafOfModules.sheafificationAdjunction
         (koszulAlpha (Osharp := Osharp))).right_triangle_components (koszulFreeSheaf Osharp r))
-  have hgen : ((SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
+  have hgen : ((Root.SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
           (koszulFreeSheaf Osharp r)).hom ≫
         (koszulAlgebras Osharp r).exteriorGenerator) =
       SheafOfModules.sectionwiseExteriorAlgebraGen (Opens.grothendieckTopology ↥X)
         (𝟙 Osharp.obj) (koszulValPresheaf Osharp r) :=
     Iso.hom_inv_id_assoc _ _
   have hmor :
-      (SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
+      (Root.SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
           (koszulFreeSheaf Osharp r)).hom ≫
         ((koszulAlgebras Osharp r).exteriorGenerator ≫ koszulD φ 1) =
-      (SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
+      (Root.SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
           (koszulFreeSheaf Osharp r)).hom ≫
         (φ ≫ (koszulAlgebras Osharp r).exteriorPieceZeroIsoUnit.inv) := by
     rw [← Category.assoc, ← Category.assoc]
@@ -219,10 +219,10 @@ theorem koszulD_exteriorGenerator (U : (Opens ↥X)ᵒᵖ)
     have e1 := Stacks.GradedAlgebra.sheafifyGen_unit (koszulAlpha (Osharp := Osharp))
       (koszulPreAlgebra (Osharp := Osharp) (r := r))
       (PresheafOfModules.extPowGen (koszulValPresheaf Osharp r)) V m
-    have hL : (((SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
+    have hL : (((Root.SheafOfModules.sheafifyValIso (Opens.grothendieckTopology ↥X)
               (koszulFreeSheaf Osharp r)).hom ≫
             (koszulAlgebras Osharp r).exteriorGenerator) ≫ koszulD φ 1).val.app V
-          (Hom.app (sheafifyUnit (koszulAlpha (Osharp := Osharp))
+          (Hom.app (PresheafOfModules.sheafifyUnit (koszulAlpha (Osharp := Osharp))
             (koszulValPresheaf Osharp r)) V m) =
         (koszulDual φ).app V m • (koszulAlgebras Osharp r).exterior.one.eval V := by
       rw [hgen]
@@ -230,7 +230,7 @@ theorem koszulD_exteriorGenerator (U : (Opens ↥X)ᵒᵖ)
           ((Stacks.GradedAlgebra.sheafifyD_unit (koszulAlpha (Osharp := Osharp))
               (koszulPreAlgebra (Osharp := Osharp) (r := r)) (koszulDual φ).extKoszulD 1 V
               (Hom.app (PresheafOfModules.extPowGen (koszulValPresheaf Osharp r)) V m)).trans
-            ((congrArg (fun z => Hom.app (sheafifyUnit (koszulAlpha (Osharp := Osharp))
+            ((congrArg (fun z => Hom.app (PresheafOfModules.sheafifyUnit (koszulAlpha (Osharp := Osharp))
                   (PresheafOfModules.SectionwiseDual.extPowFamily
                     (koszulValPresheaf Osharp r) (1 - 1))) V z)
                 ((koszulDual φ).extKoszulD_extPowGen V m)).trans
@@ -297,7 +297,7 @@ hypothesis discharged by `Stacks.RegularSequence.koszulChainData`. -/
 theorem exists_stalkChainIso_koszulAlgebras
     (f : Fin r → ↑(Osharp.obj.obj (op (⊤ : Opens ↥X))))
     (hφ : ∀ k : Fin r,
-      ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
+      ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
         (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k) (x : ↥X) :
     ∃ e : (((stalkAbFunctor Osharp x).mapHomologicalComplex (ComplexShape.down ℤ)).obj
           (koszulChainData φ).chain) ≅

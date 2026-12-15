@@ -55,9 +55,10 @@ carries `a ⊗ b` to `r a ⊗ r b` up to the tensorators, an isomorphism when `r
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u w
 
@@ -119,9 +120,9 @@ algebraic stack, which is essentially small. -/
 @[stacks 0GQM "(i): the tensor product of two quasi-coherent modules on an algebraic stack is \
   quasi-coherent"]
 theorem isQuasicoherentOnSite_sheafTensor (F G : Stack.fppfModules B S hS 𝒳)
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor (FibredSite.structureSheaf B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)).obj F).obj G).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor (FibredSite.structureSheaf B S hS 𝒳.val.val.p
+      𝒳.val.isFiberedInGroupoids .fppf)).obj F).obj G)) :=
   FibredSite.isQuasicoherentOnSite_tensorSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     .fppf F G
 
@@ -136,7 +137,7 @@ instance isMonoidal_isQuasicoherentOnSite :
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         .fppf)).IsMonoidal where
   prop_tensor F G hF hG := isQuasicoherentOnSite_sheafTensor B S hS 𝒳 F G hF hG
-  prop_unit := SheafOfModules.isQuasicoherentOnSite_unit
+  prop_unit := Root.SheafOfModules.isQuasicoherentOnSite_unit
     (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf)
 
 /-- **Stacks 0GQM, (iii), the first inclusion into `Mod(𝒪_𝒳)`.** `QCoh(𝒪_𝒳)` is a symmetric
@@ -263,3 +264,4 @@ end Parasitic
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

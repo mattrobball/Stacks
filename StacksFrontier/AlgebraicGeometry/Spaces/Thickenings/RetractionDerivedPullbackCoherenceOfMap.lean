@@ -30,16 +30,18 @@ with `i_W ≫ H = i_V`, and for data heterogeneously equal to those of the retra
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe d d' u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {CV CW YV YW Z : Type*} {_ : Category* CV} {_ : Category* CW} {_ : Category* YV}
   {_ : Category* YW} {_ : Category* Z}
@@ -58,6 +60,7 @@ def BaseChangePullbackCoherence (L : CV ⥤ CW) (TW : CW ⥤ Z) (TV : CV ⥤ Z) 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Coherence
 
@@ -68,8 +71,8 @@ attribute [local instance 20000] SmallEtale.instHasSheafify SmallEtale.instWEqua
 
 attribute [local instance] isContinuous_smallBaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {k : Type u} [CommRing k] {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {k : Type u} [CommRing k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
   {V W : SiteModule k B}
   {X X'V X'W : AlgebraicSpaces B S hS} {p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk)}
   {iV : X ⟶ X'V} (hiV : IsThickeningHom B S hS iV)
@@ -229,7 +232,7 @@ theorem squareZeroDerivedPullbackIso_comp_coherence_of_heq
       hiH hg))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (sqZeroExtSheafAnySite (structureSheaf B S hS X.obj X.property) MV)))) :
-    Functor.BaseChangePullbackCoherence (derivedExtensionOfScalars.{d, d'} g)
+    CategoryTheory.Functor.BaseChangePullbackCoherence (derivedExtensionOfScalars.{d, d'} g)
       (derivedExtensionOfScalarsData.{d', u + 1} (sqZeroExtSheafAnySiteProj MW)).baseChange
       (derivedExtensionOfScalarsData.{d, u + 1} (sqZeroExtSheafAnySiteProj MV)).baseChange FV FW
       (derivedPull B S hS (hasDerivedModulePullbacks B S hS) H)
@@ -254,3 +257,4 @@ end Coherence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

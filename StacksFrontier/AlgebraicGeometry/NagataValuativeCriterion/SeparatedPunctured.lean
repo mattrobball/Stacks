@@ -54,7 +54,7 @@ namespace Stacks.AlgebraicGeometry.NagataValuativeCriterion
 /-- On an integral scheme `C`, the morphism `Spec (Frac 𝒪_{C,c}) ⟶ Spec 𝒪_{C,c} ⟶ C` lands in
 `C \ {c}` when `𝒪_{C,c}` has dimension one.  Its image is the generic point of `C`, whose local
 ring has dimension zero, so it is not `c`. -/
-theorem range_fractionRing_fromSpecStalk_subset_compl {C : Scheme.{u}} [IsIntegral C] {c : C}
+theorem range_fractionRing_fromSpecStalk_subset_compl {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] {c : C}
     (hc : IsClosed ({c} : Set C)) (hdim : ringKrullDim (C.presheaf.stalk c) = 1) :
     Set.range (Spec.map (CommRingCat.ofHom
         (algebraMap (C.presheaf.stalk c) (FractionRing (C.presheaf.stalk c)))) ≫
@@ -72,7 +72,7 @@ theorem range_fractionRing_fromSpecStalk_subset_compl {C : Scheme.{u}} [IsIntegr
 /-- The canonical morphism `Spec K ⟶ C \ {c}`, `K = Frac 𝒪_{C,c}`, for a closed point `c` of an
 integral scheme `C` with `dim 𝒪_{C,c} = 1`: the factorization of
 `Spec K ⟶ Spec 𝒪_{C,c} ⟶ C` through the open immersion `C \ {c} ⟶ C`. -/
-noncomputable def fractionRingToPuncture {C : Scheme.{u}} [IsIntegral C] {c : C}
+noncomputable def fractionRingToPuncture {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] {c : C}
     (hc : IsClosed ({c} : Set C)) (hdim : ringKrullDim (C.presheaf.stalk c) = 1) :
     Spec (.of (FractionRing (C.presheaf.stalk c))) ⟶
       Scheme.Opens.toScheme (X := C) ⟨({c} : Set C)ᶜ, hc.isOpen_compl⟩ :=
@@ -81,7 +81,7 @@ noncomputable def fractionRingToPuncture {C : Scheme.{u}} [IsIntegral C] {c : C}
 /-- Composing `fractionRingToPuncture hc hdim` with the open immersion `C \ {c} ⟶ C` gives the
 morphism `Spec (Frac 𝒪_{C,c}) ⟶ Spec 𝒪_{C,c} ⟶ C`. -/
 @[reassoc (attr := simp)]
-theorem fractionRingToPuncture_ι {C : Scheme.{u}} [IsIntegral C] {c : C}
+theorem fractionRingToPuncture_ι {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] {c : C}
     (hc : IsClosed ({c} : Set C)) (hdim : ringKrullDim (C.presheaf.stalk c) = 1) :
     fractionRingToPuncture hc hdim ≫ Scheme.Opens.ι (X := C) ⟨({c} : Set C)ᶜ, hc.isOpen_compl⟩ =
       Spec.map (CommRingCat.ofHom
@@ -99,7 +99,7 @@ that `A = 𝒪_{C,c}` has dimension `1`.  Then the square with `Spec K ⟶ U ⟶
 `Spec A ⟶ X` making it commute. -/
 def HasAtMostOneLiftOverPuncturedCurves {S X Y : Scheme.{u}} (hX : X ⟶ S) (hY : Y ⟶ S)
     (f : X ⟶ Y) : Prop :=
-  ∀ (C : Scheme.{u}) (p : C ⟶ S) [IsNormal C] [IsIntegral C]
+  ∀ (C : Scheme.{u}) (p : C ⟶ S) [IsNormal C] [AlgebraicGeometry.IsIntegral C]
     [LocallyOfFiniteType p] [QuasiCompact p]
     (c : C) (hc : IsClosed ({c} : Set C)) (hdim : ringKrullDim (C.presheaf.stalk c) = 1)
     (a : Scheme.Opens.toScheme (X := C) ⟨({c} : Set C)ᶜ, hc.isOpen_compl⟩ ⟶ X) (q : C ⟶ Y),

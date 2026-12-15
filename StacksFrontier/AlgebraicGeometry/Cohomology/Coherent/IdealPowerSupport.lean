@@ -33,7 +33,7 @@ open Stacks.Algebraization Stacks.AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.IdealPowerSupport
 
@@ -206,7 +206,7 @@ public lemma smul_pow_eq_bot_of_le_exponent (I : X.IdealSheafData) (F : X.Module
 
 /-- Tag 00L6 for the sections of a coherent module on an affine open of a Noetherian scheme. -/
 private lemma exists_pow_smul_top_eq_bot_iff (I : X.IdealSheafData) (F : X.Modules)
-    [IsNoetherian X] [F.IsQuasicoherent] [F.IsFiniteType] (U : X.affineOpens) :
+    [AlgebraicGeometry.IsNoetherian X] [F.IsQuasicoherent] [F.IsFiniteType] (U : X.affineOpens) :
     (∃ k : ℕ, I.ideal U ^ k • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val)) = ⊥) ↔
       Module.support Γ(X, U.val) Γ(F, U.val) ⊆
           PrimeSpectrum.zeroLocus (I.ideal U : Set Γ(X, U.val)) := by
@@ -230,14 +230,14 @@ member of the cover to any affine open inside it, which is enough to conclude by
 separation. -/
 @[stacks 01Y9, ega "I 9.3.4"]
 public theorem exists_idealPowerMultiple_eq_bot_iff_supp_subset {X : Scheme.{u}}
-    [IsNoetherian X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (I : X.IdealSheafData) :
     (∃ n : ℕ, idealPowerMultiple I n F = ⊥) ↔
       SheafOfModules.supp F ⊆ (I.support : Set X) := by
   classical
-  have _hqc : F.IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ F inferInstance
+  have _hqc : F.IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ F inferInstance
   have _hft : F.IsFiniteType :=
-    @_root_.SheafOfModules.IsCoherent.isFiniteType _ _ _ F inferInstance
+    @Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ F inferInstance
   constructor
   · rintro ⟨n, hn⟩ x hx
     obtain ⟨U, -, hxU⟩ := exists_affineOpens_le (⊤ : X.Opens) (show x ∈ (⊤ : X.Opens) from trivial)

@@ -97,18 +97,18 @@ lemma map_geometricFrobeniusPushforwardIso_extension
           (ModuleCat.{max (u + 1) r} Λ)).hom.app M) ≫
       (etaleModuleDirectImageComp.{u, r} Λ (geometricFrobenius (extensionOver Y k') p (q * m)
         hcard').left (extensionProj Y k')
-        (extensionProj Y k' ≫ absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
-        (absoluteFrobeniusPow_naturality (extensionProj Y k') p _ _ (q * m)).symm).hom.app M =
+        (extensionProj Y k' ≫ AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
+        (AlgebraicGeometry.absoluteFrobeniusPow_naturality (extensionProj Y k') p _ _ (q * m)).symm).hom.app M =
     (frobeniusPowDescent Λ Y p (q * m) (mul_ne_zero_of_card_extension k' p q m hcard')).app
         ((etaleModuleDirectImage.{u, r} Λ (extensionProj Y k')).obj M) ≫
       (etaleModuleDirectImageComp.{u, r} Λ (extensionProj Y k')
-        (absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
-        (extensionProj Y k' ≫ absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
+        (AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
+        (extensionProj Y k' ≫ AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
         rfl).hom.app M :=
   smallEtalePushforward_map_etaleSheafPushforwardComparison (extensionProj Y k') p
     (isInCharacteristic_of_over Y) (isInCharacteristic_of_over (extensionOver Y k'))
     (mul_ne_zero_of_card_extension k' p q m hcard') _
-    (absoluteFrobeniusPow_naturality (extensionProj Y k') p _ _ (q * m)).symm rfl
+    (AlgebraicGeometry.absoluteFrobeniusPow_naturality (extensionProj Y k') p _ _ (q * m)).symm rfl
     (ModuleCat.{max (u + 1) r} Λ) M
 
 /-- **The base change map intertwines the Frobenius twists.**  Under the base change map
@@ -136,7 +136,7 @@ theorem extensionBaseChangeMap_comp_frobeniusBaseChangeTwist (L : EtaleModules.{
               ((etaleModuleInverseImage.{u, r} Λ (extensionProj Y k')).obj L))) =
       (etaleModuleBaseChangeTwist.{u, r} Λ (fieldBaseChangeProj Y kbar)
           (geometricFrobeniusBaseChangePow Y kbar p q hcard m)
-          (absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
+          (AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m))
           (geometricFrobeniusBaseChangePow_fst Y kbar p q hcard m)
           (frobeniusPowDescent Λ Y p (q * m)
             (mul_ne_zero_of_card_extension k' p q m hcard'))).app L ≫
@@ -226,7 +226,7 @@ def frobeniusExtensionCohomologyIso (C : CochainComplex.Plus (EtaleModules.{u, r
       (etaleModuleDerivedGlobalSections.{u, r} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, r} Λ Y kbar C)) :=
-  Functor.twistTransportIso
+  CategoryTheory.Functor.twistTransportIso
       (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
       (etaleModuleDirectImage.{u, r} Λ (fieldBaseChangeExtensionIso Y k' kbar).hom)
@@ -280,7 +280,7 @@ theorem frobeniusExtensionCohomologyIso_hom_naturality
           (DerivedCategory.Plus.Q.map
             ((etaleModuleInverseImage.{u, r} Λ
               (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map φ))) := by
-  have hT := Functor.twistTransportIso_hom_naturality
+  have hT := CategoryTheory.Functor.twistTransportIso_hom_naturality
     (F₁ := etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
     (Φ := etaleModuleDirectImage.{u, r} Λ (fieldBaseChangeExtensionIso Y k' kbar).hom)
@@ -333,7 +333,7 @@ theorem frobeniusExtensionCohomologyIso_comm (m : ℕ) (hcard' : Fintype.card k'
     (geometricFrobeniusBaseChangePow_fst Y kbar p q hcard (m + 1))
     (geometricFrobeniusBaseChangePow_snd Y kbar p q hcard (m + 1)).symm,
     frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo]
-  have hT := Functor.derivedTwistEndo_transport
+  have hT := CategoryTheory.Functor.derivedTwistEndo_transport
     (P := etaleModuleDirectImage.{u, r} Λ
       (geometricFrobeniusBaseChangePow Y kbar p q hcard (m + 1)))
     (F₁ := etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
@@ -364,7 +364,7 @@ theorem frobeniusExtensionCohomologyIso_comm (m : ℕ) (hcard' : Fintype.card k'
       (geometricFrobeniusPushforwardIso (extensionOver Y k') p (q * (m + 1)) hcard'
         (ModuleCat.{max (u + 1) r} Λ)).hom
       ((etaleModuleInverseImage.{u, r} Λ (extensionProj Y k')).mapCochainComplexPlus.obj C))
-  have hN := Functor.derivedTwistEndo_naturality
+  have hN := CategoryTheory.Functor.derivedTwistEndo_naturality
     (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChangePow Y kbar p q hcard (m + 1)))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -383,7 +383,7 @@ theorem frobeniusExtensionCohomologyIso_comm (m : ℕ) (hcard' : Fintype.card k'
           (geometricFrobeniusPushforwardIso (extensionOver Y k') p (q * (m + 1)) hcard'
             (ModuleCat.{max (u + 1) r} Λ)).hom
           ((etaleModuleInverseImage.{u, r} Λ (extensionProj Y k')).mapCochainComplexPlus.obj C)) ≫
-      Functor.transportTwistMap
+      CategoryTheory.Functor.transportTwistMap
         (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChangePow Y kbar p q hcard (m + 1)))
         (etaleModuleDirectImage.{u, r} Λ (fieldBaseChangeExtensionIso Y k' kbar).hom)
         (etaleModuleDirectImage.{u, r} Λ

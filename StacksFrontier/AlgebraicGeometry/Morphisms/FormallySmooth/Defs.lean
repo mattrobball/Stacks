@@ -26,6 +26,7 @@ the original square and of the two triangles formed by a lift.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory
 open Stacks.Thickenings
 
@@ -43,3 +44,4 @@ public abbrev FormallySmooth {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
         ∃ g' : T' ⟶ X, (g' ≫ f = h) ∧ (i ≫ g' = g)
 
 end AlgebraicGeometry
+end Stacks

@@ -86,7 +86,7 @@ theorem mapDerivedCategoryCompIso_inv_comp_isoOfNatIso_hom (F : AY ⥤ AX) (G : 
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     [H.Additive] [PreservesFiniteLimits H] [PreservesFiniteColimits H] (e : F ⋙ G ≅ H) :
     (mapDerivedCategoryCompIso F G).inv ≫ (mapDerivedCategoryIsoOfNatIso _ _ e).hom =
-      (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom :=
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom :=
   Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso AY (ComplexShape.up ℤ)) fun _ => rfl
 

@@ -94,15 +94,17 @@ section is the sought `α` once transported along the comparison of `t` with the
 * [Stacks Project, Tag 0DTM](https://stacks.math.columbia.edu/tag/0DTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every point is represented over an algebraically closed field.** A point of a category
 fibred in groupoids over the big fppf site of `S` is the class of a field-valued point whose
@@ -114,23 +116,23 @@ statement about geometric points be read as a statement about points — the cou
 category fibred in groupoids of
 `AlgebraicGeometry.Space.exists_geometricRepresentative`. -/
 theorem exists_isAlgClosed_fieldValuedPoint
-    (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+    (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (y : points B S hS 𝒳 h𝒳) :
     ∃ p : FieldValuedPoint B S hS 𝒳, IsAlgClosed p.carrier ∧
       pointClass B S hS 𝒳 h𝒳 p = y := by
   classical
   obtain ⟨p₀, rfl⟩ := Quotient.exists_rep y
   let K := AlgebraicClosure p₀.carrier
-  have hKsite : B.Contains (Spec (.of K)) := by
-    have hb : ((BigFppfOver.toScheme B S hS).obj p₀.base).size < B.cutoff := p₀.base.left.property
+  have hKsite : B.Contains (AlgebraicGeometry.Spec (.of K)) := by
+    have hb : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj p₀.base)) < B.cutoff := p₀.base.left.property
     rw [Scheme.size_congr p₀.isSpec, Scheme.size_Spec] at hb
-    change (Spec (.of K)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of K))) < B.cutoff
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff ((Algebra.IsAlgebraic.cardinalMk_le_max p₀.carrier K).trans_lt
       (max_lt ((le_max_right _ _).trans_lt hb) B.aleph0_lt_cutoff))
   -- The spectrum of the algebraic closure, as an object of the site over the base of `p₀`.
-  let gScheme : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj p₀.base :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap p₀.carrier K)).op ≫ p₀.isSpec.inv
+  let gScheme : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj p₀.base :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap p₀.carrier K)).op ≫ p₀.isSpec.inv
   let e : B.obj hKsite ⟶ p₀.base.left := B.inclusion.preimage gScheme
   let W : BigFppfOver B S hS := Over.mk (e ≫ p₀.base.hom)
   let eOver : W ⟶ p₀.base := Over.homMk e
@@ -155,13 +157,13 @@ scheme, the 2-arrows between them are the arrows lying over the identity of that
 and `β = id_f ⋆ α` is the equation `f(α) = β`. -/
 abbrev LiftsTwoArrowsAtGeometricPoints (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-    ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+    ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ (x₁ x₂ : 𝒳.val.val.obj), 𝒳.val.val.p.obj x₁ = V → 𝒳.val.val.p.obj x₂ = V →
-        ∀ β : (CatFiberedInGroupoids.homFunctor f.hom).obj x₁ ⟶
-            (CatFiberedInGroupoids.homFunctor f.hom).obj x₂,
+        ∀ β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x₁ ⟶
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x₂,
           𝒴.val.val.p.IsHomLift (𝟙 V) β →
             ∃ α : x₁ ⟶ x₂, 𝒳.val.val.p.IsHomLift (𝟙 V) α ∧
-              (CatFiberedInGroupoids.homFunctor f.hom).map α = β
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map α = β
 
 /-- **Stacks 0CPN, the implication (3) `⟹` (2).** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks
 over `S` which lifts 2-arrows at geometric points has surjective relative diagonal
@@ -181,9 +183,9 @@ theorem isSurjective_relativeDiagonal_of_liftsTwoArrowsAtGeometricPoints (f : �
     (Classical.choose (AlgebraicStacks.twoFibreProduct B S hS f f).property) tc
   have : IsAlgClosed P.carrier := hPclosed
   -- The object of the 2-fibre product underlying `P` is a triple `(x₁, x₂, β)`.
-  set Q : TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom) := P.obj
+  set Q : CategoryTheory.TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) := P.obj
   have hbase : Q.base = P.base := P.over
   have hx₁ : 𝒳.val.val.p.obj Q.x = P.base := Q.hx.trans hbase
   have hx₂ : 𝒳.val.val.p.obj Q.y = P.base := Q.hy.trans hbase
@@ -198,8 +200,8 @@ theorem isSurjective_relativeDiagonal_of_liftsTwoArrowsAtGeometricPoints (f : �
       «over» := hx₁ },
     ((class_eq_class_iff_hasCommonExtension B S hS
       (AlgebraicStacks.twoFibreProduct B S hS f f).val.val _ _ _).2
-      ⟨_, ⟨𝟙 _⟩, ⟨TwoFibreProductOver.homDiagonal
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom) Q α hα⟩⟩).trans hPt⟩
+      ⟨_, ⟨𝟙 _⟩, ⟨CategoryTheory.TwoFibreProductOver.homDiagonal
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) Q α hα⟩⟩).trans hPt⟩
 
 /-- **Stacks 0CPN, the implication (3) `⟹` (1).** A 1-morphism of algebraic stacks over `S`
 which lifts 2-arrows at geometric points is universally injective: its relative diagonal is
@@ -216,16 +218,16 @@ theorem universallyInjective_of_liftsTwoArrowsAtGeometricPoints (f : 𝒳 ⟶ �
 `𝒳 ×_𝒴 𝒳` with values in an algebraically closed field `k` has a `k`-point as soon as it has a
 point: it is an algebraic space locally of finite type over `Spec k` by **Stacks 04XS**. -/
 private theorem nonempty_relVertHomPresheaf_obj_base_of_nonempty_points (f : 𝒳 ⟶ 𝒴) (k : Type u)
-    [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS) (e : V.left.obj ≅ Spec (.of k))
-    (Y : BigFppfOver B V.left.obj V.left.property ⥤ TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom))
-    (hY : Y ⋙ TwoFibreProductOver.RelativeDiagonalFibre.RelProdP 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) = Over.map V.hom)
+    [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS) (e : V.left.obj ≅ AlgebraicGeometry.Spec (.of k))
+    (Y : BigFppfOver B V.left.obj V.left.property ⥤ CategoryTheory.TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+    (hY : Y ⋙ CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.RelProdP 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) = Over.map V.hom)
     (hne : Nonempty (Space.points B V.left.obj V.left.property
-      (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+      (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
         𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids hY f.hom.hom.w))) :
-    Nonempty ((TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+    Nonempty ((CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
       𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids hY f.hom.hom.w).obj
         (Opposite.op (Over.mk (𝟙 (B.obj V.left.property))))) := by
   obtain ⟨G, hG, ⟨eG⟩⟩ := isAlgebraicSpace_relVertHomPresheaf_of_isAlgebraicStack.{u, u, u + 1}
@@ -260,15 +262,15 @@ theorem liftsTwoArrowsAtGeometricPoints_of_isSurjective_relativeDiagonal (f : �
   have _ := hq.isStronglyCartesian_homLift (𝟙 V) β
   have _ : IsIso β := Functor.IsStronglyCartesian.isIso_of_base_isIso 𝒴.val.val.p (𝟙 V) β
   -- The triple `t = (x₁, x₂, β)`, a point of `𝒳 ×_𝒴 𝒳` over `V`.
-  set Q : TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom) :=
+  set Q : CategoryTheory.TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) :=
     { base := V, x := x₁, y := x₂, hx := hx₁, hy := hx₂, iso := asIso β, vertical := hβ }
   -- Read it as a 1-morphism out of the slice site of `V`, by 2-Yoneda.
   obtain ⟨Y, hY, ξ, hξ⟩ := StacksRepresentableCFG.exists_pointOverMap_of_obj
-    (TwoFibreProductOver.RelativeDiagonalFibre.RelProdP 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom))
-    (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hp hp hq f.hom.hom.w f.hom.hom.w) V Q rfl
+    (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.RelProdP 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hp hp hq f.hom.hom.w f.hom.hom.w) V Q rfl
   -- Surjectivity of `Δ_f` at `t`: a point of `𝒳` whose diagonal image is `t`.
   obtain ⟨cpt, hcpt⟩ := h₂ (pointClass B S hS
     (AlgebraicStacks.twoFibreProduct B S hS f f).val.val
@@ -281,26 +283,26 @@ theorem liftsTwoArrowsAtGeometricPoints_of_isSurjective_relativeDiagonal (f : �
   obtain ⟨qp, rfl⟩ := Quotient.exists_rep cpt
   obtain ⟨r, ⟨u⟩, ⟨w⟩⟩ := (class_eq_class_iff_hasCommonExtension B S hS _ _ _ _).1 hcpt
   -- The comparison isomorphism of the common refinement descends, as it maps to a diagonal.
-  have hu : r.obj ⟶ (TwoFibreProductOver.diagonal (𝒮 := 𝒳.val.val.obj)
+  have hu : r.obj ⟶ (CategoryTheory.TwoFibreProductOver.diagonal (𝒮 := 𝒳.val.val.obj)
       f.hom.hom.w).obj qp.obj := u
   -- So the fibre has a section over an object of the slice site with nonempty underlying scheme.
   obtain ⟨a, ha, ⟨m⟩⟩ :=
-    TwoFibreProductOver.RelativeDiagonalFibre.exists_nonempty_relVertHom_of_hom
+    CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.exists_nonempty_relVertHom_of_hom
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids hY f.hom.hom.w r.obj (w ≫ ξ.inv)
-      (TwoFibreProductOver.exists_map_eq_iso_of_hom_to_diagonal hp hq f.hom.hom.w hu)
+      (CategoryTheory.TwoFibreProductOver.exists_map_eq_iso_of_hom_to_diagonal hp hq f.hom.hom.w hu)
   have hane : Nonempty ((BigFppfOver.toScheme B V.left.obj V.left.property).obj a) := by
     rw [show (BigFppfOver.toScheme B V.left.obj V.left.property).obj a =
         B.inclusion.obj a.left from rfl,
       ha, show r.obj.base = r.base from r.over]
-    exact ⟨r.isSpec.inv.base (Classical.arbitrary (Spec (CommRingCat.of r.carrier)))⟩
+    exact ⟨r.isSpec.inv.base (Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of r.carrier)))⟩
   -- It is nonempty, so it has a `k`-point: a section over the base object of the slice site.
   obtain ⟨m₀⟩ := nonempty_relVertHomPresheaf_obj_base_of_nonempty_points B S hS f k V e Y hY
     (Space.nonempty_points_of_section B V.left.obj V.left.property _ a hane m)
   -- Unwinding, that section is the 2-arrow.
-  obtain ⟨α, hα⟩ := TwoFibreProductOver.exists_map_eq_iso_of_hom hp hq f.hom.hom.w ξ.inv
-    ((TwoFibreProductOver.RelativeDiagonalFibre.nonempty_relVertHom_iff
+  obtain ⟨α, hα⟩ := CategoryTheory.TwoFibreProductOver.exists_map_eq_iso_of_hom hp hq f.hom.hom.w ξ.inv
+    ((CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_relVertHom_iff
       hY f.hom.hom.w (Over.mk (𝟙 V.left))).1 ⟨m₀⟩)
-  exact ⟨α, TwoFibreProductOver.isHomLift_id_of_map_eq_iso f.hom.hom.w Q α hα, hα⟩
+  exact ⟨α, CategoryTheory.TwoFibreProductOver.isHomLift_id_of_map_eq_iso f.hom.hom.w Q α hα, hα⟩
 
 /-- **Stacks 0CPN, parts (1) and (3).** A 1-morphism of algebraic stacks over `S` is universally
 injective if and only if it lifts 2-arrows at geometric points. -/
@@ -314,3 +316,4 @@ theorem universallyInjective_iff_liftsTwoArrowsAtGeometricPoints (f : 𝒳 ⟶ �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

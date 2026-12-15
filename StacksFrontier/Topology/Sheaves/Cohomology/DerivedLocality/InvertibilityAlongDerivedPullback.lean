@@ -39,7 +39,7 @@ stated at.  The index type is arbitrary and no hypothesis is placed on `X` or on
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u

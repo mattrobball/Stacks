@@ -65,15 +65,17 @@ by `AlgebraicGeometry.isAlgebraicSpace_pullback`.
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -132,7 +134,7 @@ theorem isSeparatedMorphism_completionSheafMap
     (f : X' ⟶ X) (T : Set (Space.points B S hS X))
     (hf : Space.IsSeparated B S hS f) :
     IsSeparatedMorphism B S hS (Space.completionSheafMap B S hS f T) := by
-  have hX'' : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hX'' : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX' hX' hX
   have hΔ : IsClosedImmersion B S hS
       (Space.completionSheafMap B S hS (pullback.diagonal f)
@@ -164,7 +166,7 @@ theorem isQuasiSeparatedMorphism_completionSheafMap
     (f : X' ⟶ X) (T : Set (Space.points B S hS X))
     (hf : Space.IsQuasiSeparated B S hS f) :
     IsQuasiSeparatedMorphism B S hS (Space.completionSheafMap B S hS f T) := by
-  have hX'' : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hX'' : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX' hX' hX
   obtain ⟨_, hprop⟩ := isQuasiCompact_completionSheafMap B S hS hX' hX''
     (pullback.diagonal f) (Space.pullbackPoints B S hS f f T) hf
@@ -189,3 +191,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

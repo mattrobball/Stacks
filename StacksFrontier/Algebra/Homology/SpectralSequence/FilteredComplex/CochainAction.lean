@@ -67,9 +67,11 @@ The middle term `F^k/F^{k+2}` of the graded short exact sequence
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Opposite Preadditive CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory Category Limits Opposite Preadditive CochainComplex.HomComplex
 
 namespace CochainComplex.Filtered
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {D : Type*} [Category* D] [Abelian D]
   (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
@@ -177,7 +179,7 @@ inclusion of `F^{k+1}`. -/
 @[reassoc (attr := simp)]
 lemma succStep_ι (k : ℤ) :
     M.succStep k ≫ M.filtration.ι.app (op k) = M.filtration.ι.app (op (k + 1)) :=
-  Filtration.step_comp_ι_app _ _
+  CategoryTheory.Filtration.step_comp_ι_app _ _
 
 /-- The projection of `actionStep` onto `Φ(gr^{k'})` vanishes on `Φ(F^{k+1})`. -/
 lemma map_succStep_actionStep_grπ (hw : RespectsFiltration F M w) (k k' : ℤ) (hk : k + p = k')
@@ -190,7 +192,7 @@ lemma map_succStep_actionStep_grπ (hw : RespectsFiltration F M w) (k k' : ℤ) 
 /-- The degree-`n` component of `μ_w^k`. -/
 def actionGrF (hw : RespectsFiltration F M w) (k k' : ℤ) (hk : k + p = k') (n m : ℤ)
     (h : n + p = m) :
-    F.obj (((FilteredObject.gr k).obj M).X n) ⟶ F.obj (((FilteredObject.gr k').obj M).X m) :=
+    F.obj (((CategoryTheory.FilteredObject.gr k).obj M).X n) ⟶ F.obj (((CategoryTheory.FilteredObject.gr k').obj M).X m) :=
   quotDesc F (M.succStep k) n (actionStep hw k k' hk n m h ≫ F.map ((M.grπ k').f m))
     (map_succStep_actionStep_grπ hw k k' hk n m h)
 
@@ -243,19 +245,19 @@ the filtration with one more step. In degree `n` it is `π ∘ w` on `Φ(F^kK^n)
 `Φ(gr^kK^n)` (`grπ_actionGr`). -/
 def actionGr (hw : RespectsFiltration F M w) (hw' : RespectsFiltration F M (δ p (p + 1) w))
     (k k' : ℤ) (hk : k + p = k') :
-    (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr k).obj M) ⟶
-      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr k').obj M))⟦p⟧ where
+    (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr k).obj M) ⟶
+      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr k').obj M))⟦p⟧ where
   f n := actionGrF hw k k' hk n (n + p) rfl
   comm' i j hij := by
     have hij : i + 1 = j := hij
     rw [← cancel_epi (F.map ((M.grπ k).f i)), ← sub_eq_zero]
     have hd := actionStep_d hw hw' k k' hk i (i + p) j (j + p) rfl rfl hij
-    have hπ : ∀ (l a b : ℤ), F.map ((M.grπ l).f a) ≫ F.map (((FilteredObject.gr l).obj M).d a b) =
+    have hπ : ∀ (l a b : ℤ), F.map ((M.grπ l).f a) ≫ F.map (((CategoryTheory.FilteredObject.gr l).obj M).d a b) =
         F.map ((M.filtration.obj (op l)).d a b) ≫ F.map ((M.grπ l).f b) := fun l a b => by
       rw [← F.map_comp, ← F.map_comp, (M.grπ l).comm]
     have key : F.map ((M.grπ k).f i) ≫ actionGrF hw k k' hk i (i + p) rfl ≫
-          (p.negOnePow • F.map (((FilteredObject.gr k').obj M).d (i + p) (j + p))) -
-        F.map ((M.grπ k).f i) ≫ F.map (((FilteredObject.gr k).obj M).d i j) ≫
+          (p.negOnePow • F.map (((CategoryTheory.FilteredObject.gr k').obj M).d (i + p) (j + p))) -
+        F.map ((M.grπ k).f i) ≫ F.map (((CategoryTheory.FilteredObject.gr k).obj M).d i j) ≫
           actionGrF hw k k' hk j (j + p) rfl =
         (p.negOnePow • (actionStep hw k k' hk i (i + p) rfl ≫
           F.map ((M.filtration.obj (op k')).d (i + p) (j + p))) -
@@ -279,7 +281,7 @@ lemma grπ_actionGr (hw : RespectsFiltration F M w)
 /-- The degree-`n` component of `μ_w^k` does not depend on how the target degree is named. -/
 lemma actionGrF_XIsoOfEq (hw : RespectsFiltration F M w) (k k' : ℤ) (hk : k + p = k')
     (n m m' : ℤ) (h : n + p = m) (hm : m = m') :
-    actionGrF hw k k' hk n m h ≫ F.map ((((FilteredObject.gr k').obj M).XIsoOfEq hm).hom) =
+    actionGrF hw k k' hk n m h ≫ F.map ((((CategoryTheory.FilteredObject.gr k').obj M).XIsoOfEq hm).hom) =
       actionGrF hw k k' hk n m' (h.trans hm) := by
   subst hm
   simp
@@ -333,14 +335,14 @@ variable (M) in
 lemma grπ_grShortComplex_f (k : ℤ) :
     M.grπ (k + 1) ≫ (M.grShortComplex k).f =
       M.succStep k ≫ cokernel.π (M.succStep (k + 1) ≫ M.succStep k) := by
-  simp [FilteredObject.grMapπ, cokernel.map]
+  simp [CategoryTheory.FilteredObject.grMapπ, cokernel.map]
 
 variable (M) in
 /-- The second map of the graded short exact sequence, on the projections. -/
 @[reassoc]
 lemma π_grShortComplex_g (k : ℤ) :
     cokernel.π (M.succStep (k + 1) ≫ M.succStep k) ≫ (M.grShortComplex k).g = M.grπ k := by
-  simp [FilteredObject.grMapπ, cokernel.map]
+  simp [CategoryTheory.FilteredObject.grMapπ, cokernel.map]
 
 /-- The first compatibility of `actionMid` with the actions on the graded pieces. -/
 lemma ofHom_f_comp_actionMid (hw : RespectsFiltration F M w)
@@ -382,7 +384,7 @@ lemma grπ_actionGr_XIsoOfEq (hw : RespectsFiltration F M w)
     (hw' : RespectsFiltration F M (δ p (p + 1) w)) (k k' : ℤ) (hk : k + p = k') (n m : ℤ)
     (hm : n + p = m) :
     F.map ((M.grπ k).f n) ≫ (actionGr hw hw' k k' hk).f n ≫
-        F.map ((((FilteredObject.gr k').obj M).XIsoOfEq hm).hom) =
+        F.map ((((CategoryTheory.FilteredObject.gr k').obj M).XIsoOfEq hm).hom) =
       actionStep hw k k' hk n m hm ≫ F.map ((M.grπ k').f m) := by
   subst hm
   simp
@@ -398,12 +400,12 @@ lemma mapHomologicalComplex_XIsoOfEq_hom (K : CochainComplex C ℤ) {a b : ℤ} 
 /-- The defect of `actionMid`: wedge with `δw`, read as a morphism of complexes
 `Φ(gr^k) ⟶ Φ(gr^{k'+1})[p][1]`, up to the sign `(-1)^p`. -/
 def actionDefect (hw' : RespectsFiltration F M (δ p (p + 1) w)) (k k' : ℤ) (hk : k + p = k') :
-    (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr k).obj M) ⟶
+    (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr k).obj M) ⟶
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        ((FilteredObject.gr (k' + 1)).obj M))⟦p⟧⟦(1 : ℤ)⟧ :=
+        ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M))⟦p⟧⟦(1 : ℤ)⟧ :=
   p.negOnePow • (actionGr hw' respectsFiltration_δ_δ k (k' + 1) (by omega) ≫
     (CategoryTheory.shiftFunctorAdd' (CochainComplex D ℤ) p 1 (p + 1) rfl).hom.app
-      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr (k' + 1)).obj M)))
+      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M)))
 
 /-- **The defect of the middle map**: `δ(actionMid) = g ∘ h ∘ f` for `h` the cocycle of
 `actionDefect`. -/
@@ -476,15 +478,15 @@ theorem Q_map_actionGr_comp_triangleOfSESδ (hw : RespectsFiltration F M w)
       (DerivedCategory.triangleOfSESδ (grShortComplexFunctorMap_shortExact F M k) ≫
           (DerivedCategory.Q.map (actionGr hw hw' (k + 1) (k' + 1) (by omega)))⟦(1 : ℤ)⟧' :
             DerivedCategory.Q.obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-              ((FilteredObject.gr k).obj M)) ⟶
+              ((CategoryTheory.FilteredObject.gr k).obj M)) ⟶
               (DerivedCategory.Q.obj (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-                ((FilteredObject.gr (k' + 1)).obj M))⟦p⟧))⟦(1 : ℤ)⟧) +
+                ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M))⟦p⟧))⟦(1 : ℤ)⟧) +
         (DerivedCategory.Q.map (actionDefect hw' k k' hk) ≫
           (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app _ :
             DerivedCategory.Q.obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-              ((FilteredObject.gr k).obj M)) ⟶
+              ((CategoryTheory.FilteredObject.gr k).obj M)) ⟶
               (DerivedCategory.Q.obj (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-                ((FilteredObject.gr (k' + 1)).obj M))⟦p⟧))⟦(1 : ℤ)⟧) := by
+                ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M))⟦p⟧))⟦(1 : ℤ)⟧) := by
   have h := DerivedCategory.map_triangleOfSESδ_of_defect
     (S := grShortComplexFunctorMap F M k)
     (T := (grShortComplexFunctorMap F M k').map
@@ -509,7 +511,7 @@ variable {T : Type*} [Category* T] [HasShift T ℤ] {Ab : Type*} [Category* Ab]
 omit [Preadditive T] [Preadditive Ab] in
 /-- **Two maps induced on a shift sequence compose to the map induced by the composite**: for
 `β : X ⟶ Y[a]` and `γ : Y ⟶ Z[b]`, `β ≫ γ[a]` read in `Z[c]`, `b + a = c`. -/
-lemma _root_.CategoryTheory.Functor.shiftMap_comp_shiftMap {X Y Z : T} {a b : ℤ} (β : X ⟶ Y⟦a⟧)
+lemma _root_.Stacks.CategoryTheory.Functor.shiftMap_comp_shiftMap {X Y Z : T} {a b : ℤ} (β : X ⟶ Y⟦a⟧)
     (γ : Y ⟶ Z⟦b⟧) (c : ℤ) (hc : b + a = c) {n n₁ n₂ : ℤ} (h₁ : a + n = n₁)
     (h₂ : b + n₁ = n₂) :
     H.shiftMap β n n₁ h₁ ≫ H.shiftMap γ n₁ n₂ h₂ =
@@ -522,7 +524,7 @@ lemma _root_.CategoryTheory.Functor.shiftMap_comp_shiftMap {X Y Z : T} {a b : �
 
 /-- The map induced on a shift sequence by `e • β`, for a unit `e : ℤˣ`, is `e` times the map
 induced by `β`. -/
-lemma _root_.CategoryTheory.Functor.shiftMap_units_smul {X Y : T} {a : ℤ} (e : ℤˣ)
+lemma _root_.Stacks.CategoryTheory.Functor.shiftMap_units_smul {X Y : T} {a : ℤ} (e : ℤˣ)
     (β : X ⟶ Y⟦a⟧) (n n₁ : ℤ) (h : a + n = n₁) [(H.shift n).Additive] :
     H.shiftMap (e • β) n n₁ h = e • H.shiftMap β n n₁ h := by
   simp only [Functor.shiftMap, Functor.map_units_smul, Linear.units_smul_comp]
@@ -541,9 +543,9 @@ variable (F M) in
 commutation of `G` with the shift. -/
 abbrev derivedConnecting (k : ℤ) :
     (DerivedCategory.Q ⋙ G).obj
-        ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr k).obj M)) ⟶
+        ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr k).obj M)) ⟶
       ((DerivedCategory.Q ⋙ G).obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        ((FilteredObject.gr (k + 1)).obj M)))⟦(1 : ℤ)⟧ :=
+        ((CategoryTheory.FilteredObject.gr (k + 1)).obj M)))⟦(1 : ℤ)⟧ :=
   G.map (DerivedCategory.triangleOfSESδ (grShortComplexFunctorMap_shortExact F M k)) ≫
     (G.commShiftIso (1 : ℤ)).hom.app _
 
@@ -560,20 +562,20 @@ theorem derivedShiftedMap_actionGr_comp_derivedConnecting (hw : RespectsFiltrati
     derivedShiftedMap G (actionGr hw hw' k k' hk) ≫ (derivedConnecting F M G k')⟦p⟧' ≫
         (CategoryTheory.shiftFunctorAdd' (DerivedCategory B) 1 p (p + 1) (by omega)).inv.app
           ((DerivedCategory.Q ⋙ G).obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          ((FilteredObject.gr (k' + 1)).obj M))) =
+          ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M))) =
       derivedShiftedMap G (actionGr hw' respectsFiltration_δ_δ k (k' + 1) (by omega)) +
         (p.negOnePow • (derivedConnecting F M G k ≫
           (derivedShiftedMap G (actionGr hw hw' (k + 1) (k' + 1) (by omega)))⟦(1 : ℤ)⟧' ≫
             (CategoryTheory.shiftFunctorAdd' (DerivedCategory B) p 1 (p + 1) rfl).inv.app
           ((DerivedCategory.Q ⋙ G).obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          ((FilteredObject.gr (k' + 1)).obj M)))) : (DerivedCategory.Q ⋙ G).obj
-            ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr k).obj M)) ⟶
+          ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M)))) : (DerivedCategory.Q ⋙ G).obj
+            ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr k).obj M)) ⟶
               (((DerivedCategory.Q ⋙ G).obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          ((FilteredObject.gr (k' + 1)).obj M))))⟦p + 1⟧) := by
+          ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M))))⟦p + 1⟧) := by
   have E0 := Q_map_actionGr_comp_triangleOfSESδ hw hw' k k' hk
   set H := DerivedCategory.Q ⋙ G with hH
-  set B₀ := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr k').obj M)
-  set B₁ := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr (k' + 1)).obj M)
+  set B₀ := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr k').obj M)
+  set B₁ := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M)
   set δT := DerivedCategory.triangleOfSESδ
     ((grShortComplexFunctorMap_shortExact F M k').map_of_exact
     (CategoryTheory.shiftFunctor (CochainComplex D ℤ) p))
@@ -638,7 +640,7 @@ theorem derivedShiftedMap_actionGr_comp_derivedConnecting (hw : RespectsFiltrati
     have hn : G.map ((DerivedCategory.Q.map (actionGr hw hw' (k + 1) (k' + 1) (by omega)))⟦1⟧') ≫
         (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj (B₁⟦p⟧)) =
         (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj
-          ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr (k + 1)).obj M))) ≫
+          ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr (k + 1)).obj M))) ≫
           (G.map (DerivedCategory.Q.map (actionGr hw hw' (k + 1) (k' + 1) (by omega))))⟦1⟧' :=
       (G.commShiftIso (1 : ℤ)).hom.naturality _
     rw [reassoc_of% hn]
@@ -679,9 +681,9 @@ theorem shiftMap_actionGr_comp_derivedConnecting (hw : RespectsFiltration F M w)
           (derivedConnecting F M G k) n n₃ h₃ ≫
         (DerivedCategory.homologyFunctor B 0).shiftMap
           (derivedShiftedMap G (actionGr hw hw' (k + 1) (k' + 1) (by omega))) n₃ n₂ h₄) := by
-  rw [Functor.shiftMap_comp_shiftMap _ _ _ (p + 1) (by omega),
-    Functor.shiftMap_comp_shiftMap _ _ _ (p + 1) rfl,
-    derivedShiftedMap_actionGr_comp_derivedConnecting, ← Functor.shiftMap_units_smul]
+  rw [CategoryTheory.Functor.shiftMap_comp_shiftMap _ _ _ (p + 1) (by omega),
+    CategoryTheory.Functor.shiftMap_comp_shiftMap _ _ _ (p + 1) rfl,
+    derivedShiftedMap_actionGr_comp_derivedConnecting, ← CategoryTheory.Functor.shiftMap_units_smul]
   simp only [Functor.shiftMap, Functor.map_add, add_comp]
 
 variable [HasDerivedCategory C]
@@ -696,7 +698,7 @@ lemma mapDerivedCategory_map_triangleOfSESδ (k : ℤ) :
         (F.mapDerivedCategory.commShiftIso (1 : ℤ)).hom.app _ =
       F.mapDerivedCategoryFactors.hom.app _ ≫
         DerivedCategory.triangleOfSESδ (grShortComplexFunctorMap_shortExact F M k) ≫
-          (F.mapDerivedCategoryFactors.inv.app ((FilteredObject.gr (k + 1)).obj M))⟦(1 : ℤ)⟧' := by
+          (F.mapDerivedCategoryFactors.inv.app ((CategoryTheory.FilteredObject.gr (k + 1)).obj M))⟦(1 : ℤ)⟧' := by
   rw [DerivedCategory.map_triangleOfSESδ]
   simp only [assoc, Iso.inv_hom_id_app]
   exact congrArg (fun x => _ ≫ _ ≫ x) (comp_id _)
@@ -704,3 +706,4 @@ lemma mapDerivedCategory_map_triangleOfSESδ (k : ℤ) :
 end Derived
 
 end CochainComplex.Filtered
+end Stacks

@@ -47,19 +47,21 @@ property (4) of Stacks 0F6T carries one between their direct images with compact
 * [Stacks Project, Tag 0F6T](https://stacks.math.columbia.edu/tag/0F6T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Congr
 
 variable (B : BigEtaleSite.{u}) {X T : B.Scheme} {k₁ k₂ : X ⟶ T}
-  [LocallyOfFiniteType (B.inclusion.map k₁)] [LocallyQuasiFinite (B.inclusion.map k₁)]
-  [LocallyOfFiniteType (B.inclusion.map k₂)] [LocallyQuasiFinite (B.inclusion.map k₂)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k₁)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k₁)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k₂)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k₂)]
 
 /-- Equal morphisms have equal upper shriek functors. -/
 public theorem fUpperShriekFunctor_congr (h : k₁ = k₂) :
@@ -81,8 +83,8 @@ end Congr
 section Comp
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
 
 /-- **Stacks 0F5B, the canonical isomorphism.** For composable locally quasi-finite morphisms
 `f : X ⟶ Y` and `g : Y ⟶ Z` there is a canonical isomorphism `(g ∘ f)^! ≅ f^! ∘ g^!` of upper
@@ -102,7 +104,7 @@ public def upperShriekCompIso :
 `(g ∘ f)_! ≅ g_! ∘ f_!` of Stacks 0F6T. -/
 public theorem upperShriekCompIso_hom :
     (upperShriekCompIso.{u, v} B f g).hom =
-      Adjunction.rightAdjointCompNatTrans (fShriekAdjunction.{u, v} B f)
+      CategoryTheory.Adjunction.rightAdjointCompNatTrans (fShriekAdjunction.{u, v} B f)
         (fShriekAdjunction.{u, v} B g) (fShriekAdjunction.{u, v} B (f ≫ g))
         (fShriekCompIso.{u, v} B f g).inv :=
   rfl
@@ -112,9 +114,9 @@ end Comp
 section Assoc
 
 variable (B : BigEtaleSite.{u}) {X Y Z T : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ T)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map h)] [LocallyQuasiFinite (B.inclusion.map h)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map h)]
 
 /-- Property (4) of Stacks 0F6T, for the inverses of the composition isomorphisms and in the
 shape of a cocycle law for compositors `L₀₁ ⋙ L₁₂ ⟶ L₀₂`. -/
@@ -122,7 +124,7 @@ theorem fShriekCompIso_inv_assoc :
     whiskerRight (fShriekCompIso.{u, v} B f g).inv (fShriekFunctor.{u, v} B h) ≫
         (fShriekCompIso.{u, v} B (f ≫ g) h).inv ≫
           eqToHom (fShriekFunctor_congr.{u, v} B (Category.assoc f g h)) =
-      (associator (fShriekFunctor.{u, v} B f) (fShriekFunctor.{u, v} B g)
+      (Functor.associator (fShriekFunctor.{u, v} B f) (fShriekFunctor.{u, v} B g)
           (fShriekFunctor.{u, v} B h)).hom ≫
         whiskerLeft (fShriekFunctor.{u, v} B f) (fShriekCompIso.{u, v} B g h).inv ≫
           (fShriekCompIso.{u, v} B f (g ≫ h)).inv := by
@@ -154,9 +156,9 @@ public theorem upperShriekCompIso_assoc :
           whiskerLeft (fUpperShriekFunctor.{u, v} B h) (upperShriekCompIso.{u, v} B f g).hom =
       (upperShriekCompIso.{u, v} B f (g ≫ h)).hom ≫
         whiskerRight (upperShriekCompIso.{u, v} B g h).hom (fUpperShriekFunctor.{u, v} B f) ≫
-          (associator (fUpperShriekFunctor.{u, v} B h) (fUpperShriekFunctor.{u, v} B g)
+          (Functor.associator (fUpperShriekFunctor.{u, v} B h) (fUpperShriekFunctor.{u, v} B g)
             (fUpperShriekFunctor.{u, v} B f)).hom := by
-  have key := Adjunction.rightAdjointCompNatTrans_assoc (fShriekAdjunction.{u, v} B f)
+  have key := CategoryTheory.Adjunction.rightAdjointCompNatTrans_assoc (fShriekAdjunction.{u, v} B f)
     (fShriekAdjunction.{u, v} B g) (fShriekAdjunction.{u, v} B h)
     (fShriekAdjunction.{u, v} B (f ≫ g)) (fShriekAdjunction.{u, v} B (g ≫ h))
     (fShriekAdjunction.{u, v} B (f ≫ g ≫ h))
@@ -166,7 +168,7 @@ public theorem upperShriekCompIso_assoc :
       eqToHom (fShriekFunctor_congr.{u, v} B (Category.assoc f g h)))
     (fShriekCompIso_inv_assoc.{u, v} B f g h)
   refine Eq.trans ?_ key
-  rw [Adjunction.rightAdjointCompNatTrans, ← conjugateEquiv_comp _
+  rw [CategoryTheory.Adjunction.rightAdjointCompNatTrans, ← conjugateEquiv_comp _
     (fShriekAdjunction.{u, v} B ((f ≫ g) ≫ h)),
     conjugateEquiv_eqToHom_fShriekFunctor.{u, v} B (Category.assoc f g h).symm]
   rfl
@@ -176,3 +178,4 @@ end Assoc
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

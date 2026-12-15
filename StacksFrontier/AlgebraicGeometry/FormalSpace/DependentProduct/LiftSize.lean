@@ -26,20 +26,22 @@ inside the site, uniformly over the affine opens of a test object.
 * [Stacks Project, Section 000H](https://stacks.math.columbia.edu/tag/000H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The size of an étale lift across a thickening.** If `q : L ⟶ U` is étale and
 `j : L₀ ⟶ L` is a closed immersion surjective on points, then `size L ≤ max (size L₀) (size U)`.
 -/
-theorem Scheme.size_le_of_etale_of_isClosedImmersion {L U L₀ : Scheme.{u}} (q : L ⟶ U)
-    [Etale q] (j : L₀ ⟶ L) [IsClosedImmersion j] (hj : Function.Surjective j.base) :
-    L.size ≤ max L₀.size U.size := by
+theorem Scheme.size_le_of_etale_of_isClosedImmersion {L U L₀ : AlgebraicGeometry.Scheme.{u}} (q : L ⟶ U)
+    [AlgebraicGeometry.Etale q] (j : L₀ ⟶ L) [AlgebraicGeometry.IsClosedImmersion j] (hj : Function.Surjective j.base) :
+    (size L) ≤ max (size L₀) (size U) := by
   refine Scheme.size_le_of_bounds ((Scheme.aleph0_le_size L₀).trans (le_max_left _ _)) ?_ ?_
   · -- the affine opens of `L` inject into those of `L₀`
     refine (mk_le_of_injective (f := fun W : L.affineOpens ↦
@@ -52,12 +54,13 @@ theorem Scheme.size_le_of_etale_of_isClosedImmersion {L U L₀ : Scheme.{u}} (q 
     exact Iff.of_eq (congrArg (y ∈ ·) h')
   · -- an affine open of `L` is of finite type and quasi-compact over `U`
     intro W
-    have : IsAffine (W.val : Scheme.{u}) := W.property
+    have : AlgebraicGeometry.IsAffine (W.val : AlgebraicGeometry.Scheme.{u}) := W.property
     rw [← Scheme.mk_sections_coe_opens L W.val]
-    refine ((Scheme.mk_sections_le_size (W.val : Scheme.{u})
-      ⟨⊤, isAffineOpen_top _⟩).trans ?_).trans (le_max_right _ _)
+    refine ((Scheme.mk_sections_le_size (W.val : AlgebraicGeometry.Scheme.{u})
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).trans ?_).trans (le_max_right _ _)
     exact Scheme.size_le_of_locallyOfFiniteType (W.val.ι ≫ q)
 
 end AlgebraicGeometry
 
 end
+end Stacks

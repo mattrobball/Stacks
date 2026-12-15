@@ -66,16 +66,18 @@ structure map.
   structure map.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Functor
 open Stacks.Sites Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Bb : AlgebraicSpaces B S hS} (b : X ⟶ Bb) (f : X' ⟶ X)
   (M : Modules.{u, u} B S hS X'.obj X'.property)
   (D : PresheafOfModulesOfCommRing.Derivation' ((modulePushforward B S hS f).obj M).val
@@ -86,25 +88,25 @@ functor on sheaves of sets on the small étale site of `X`. -/
 noncomputable abbrev inverseImageSections (W : (SmallEtale B S hS X'.obj)ᵒᵖ) :
     Sheaf (SmallEtale.topology B S hS X.obj) (Type u) ⥤ Type u :=
   (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage ⋙
-    sectionsFunctor (SmallEtale.topology B S hS X'.obj) W
+    CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X'.obj) W
 
 /-- **The transpose of a derivation of `𝒪_X` with values in `f_*M` along `f^{-1} ⊣ f_*`**, as a
 morphism `f^{-1}𝒪_X ⟶ M` of the underlying sheaves of sets on the small étale site of `X'`. -/
 noncomputable def inverseImageDerivationHom :
     (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage.obj
-        (Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)) ⟶
-      Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M :=
+        (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)) ⟶
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M :=
   (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage.map
       (derivationHom B S hS b ((modulePushforward B S hS f).obj M) D) ≫
     (smallEtaleRingedToposHom B S hS f).toToposHom.adj.counit.app
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M)
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M)
 
 /-- The image of the transpose under the hom-set bijection of `f^{-1} ⊣ f_*` is the morphism of
 sheaves of sets belonging to `D`. -/
 theorem homEquiv_inverseImageDerivationHom :
     (smallEtaleRingedToposHom B S hS f).toToposHom.adj.homEquiv
-        (Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X))
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M)
+        (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X))
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M)
         (inverseImageDerivationHom B S hS b f M D) =
       derivationHom B S hS b ((modulePushforward B S hS f).obj M) D :=
   ((smallEtaleRingedToposHom B S hS f).toToposHom.adj.homEquiv_apply_eq _ _).2 rfl
@@ -119,10 +121,10 @@ noncomputable def inverseImageDerivationFun (W : (SmallEtale B S hS X'.obj)ᵒ�
 `X'`, with values in the sections of `M`. -/
 noncomputable def inverseImageCounitFun (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
     (z : (inverseImageSections B S hS f W).obj
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         ((modulePushforward B S hS f).obj M))) : M.val.obj W :=
   (counitSections (smallEtaleRingedToposHom B S hS f).toToposHom W).app
-    (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M) z
+    (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M) z
 
 /-- The transpose on sections is the inverse image of the derivation followed by the counit. -/
 theorem inverseImageDerivationFun_eq (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
@@ -137,41 +139,41 @@ theorem inverseImageDerivationFun_eq (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
 addition of those sections. -/
 theorem ringAddObj_inverseImageSections (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
     (x y : (structureRingSheafInverseImage B S hS f).obj.obj W) :
-    ringAddObj (structureRingSheaf B S hS X) (inverseImageSections B S hS f W) x y = x + y :=
+    CategoryTheory.Sheaf.ringAddObj (structureRingSheaf B S hS X) (inverseImageSections B S hS f W) x y = x + y :=
   (ringAddHom_pullback_apply (SmallEtale.topology B S hS X'.obj)
       (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
       (structureRingSheaf B S hS X) W x y).symm.trans
-    (sectionsFunctor_map_ringAddHom (structureRingSheafInverseImage B S hS f) W x y)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (structureRingSheafInverseImage B S hS f) W x y)
 
 /-- The multiplication transported to the sections of `f^{-1}𝒪_X` over an étale chart is the
 ring multiplication of those sections. -/
 theorem ringMulObj_inverseImageSections (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
     (x y : (structureRingSheafInverseImage B S hS f).obj.obj W) :
-    ringMulObj (structureRingSheaf B S hS X) (inverseImageSections B S hS f W) x y = x * y :=
+    CategoryTheory.Sheaf.ringMulObj (structureRingSheaf B S hS X) (inverseImageSections B S hS f W) x y = x * y :=
   (ringMulHom_pullback_apply (SmallEtale.topology B S hS X'.obj)
       (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
       (structureRingSheaf B S hS X) W x y).symm.trans
-    (sectionsFunctor_map_ringMulHom (structureRingSheafInverseImage B S hS f) W x y)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (structureRingSheafInverseImage B S hS f) W x y)
 
 /-- **The counit is additive on sections**, for the addition transported to the sections of the
 inverse image of the sheaf of sets of `f_*M`. -/
 theorem inverseImageCounitFun_moduleAddObj (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
     (m n : (inverseImageSections B S hS f W).obj
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         ((modulePushforward B S hS f).obj M))) :
     inverseImageCounitFun B S hS f M W
-        (moduleAddObj (structureRingSheaf B S hS X) ((modulePushforward B S hS f).obj M)
+        (CategoryTheory.Sheaf.moduleAddObj (structureRingSheaf B S hS X) ((modulePushforward B S hS f).obj M)
           (inverseImageSections B S hS f W) m n) =
       inverseImageCounitFun B S hS f M W m + inverseImageCounitFun B S hS f M W n :=
   Eq.trans
     (congrArg ((counitSections (smallEtaleRingedToposHom B S hS f).toToposHom W).app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M))
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M))
       (moduleAddObj_comp (SmallEtale.topology B S hS X.obj)
         (smallEtaleDirectImage B S hS f) (structureRingSheaf B S hS X') M
         (inverseImageSections B S hS f W) m n))
-    ((moduleAddObj_naturality (structureRingSheaf B S hS X') M
+    ((CategoryTheory.Sheaf.moduleAddObj_naturality (structureRingSheaf B S hS X') M
         (counitSections (smallEtaleRingedToposHom B S hS f).toToposHom W) m n).trans
-      (sectionsFunctor_map_moduleAddHom (structureRingSheaf B S hS X') M W _ _))
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom (structureRingSheaf B S hS X') M W _ _))
 
 /-- **The transpose of a derivation is additive on sections.** -/
 theorem inverseImageDerivationFun_add (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
@@ -192,7 +194,7 @@ the inverse-image form.** -/
 theorem counitSections_structureSharpSet (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
     (r : (structureRingSheafInverseImage B S hS f).obj.obj W) :
     (counitSections (smallEtaleRingedToposHom B S hS f).toToposHom W).app
-        (Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X'))
+        (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X'))
         ((inverseImageSections B S hS f W).map (structureSharpSet B S hS f) r) =
       (structureSharpRingInverseImage B S hS f).hom.app W r := by
   have h : structureSharpInverseImageSet B S hS f =
@@ -205,8 +207,8 @@ theorem counitSections_structureSharpSet (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
       (Adjunction.homEquiv_counit _ _ _ _)
   refine Eq.trans ?_ (structureSharpRingInverseImage_app B S hS f W r).symm
   refine Eq.trans ?_ (congrArg
-    (fun m ↦ (sectionsFunctor (SmallEtale.topology B S hS X'.obj) W).map m r) h.symm)
-  exact ((sectionsFunctor (SmallEtale.topology B S hS X'.obj) W).map_comp_apply
+    (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X'.obj) W).map m r) h.symm)
+  exact ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X'.obj) W).map_comp_apply
     ((smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage.map
       (structureSharpSet B S hS f))
     ((smallEtaleRingedToposHom B S hS f).toToposHom.adj.counit.app
@@ -223,10 +225,10 @@ through the inverse-image form `f^♯ : f^{-1}𝒪_X ⟶ 𝒪_{X'}` of the struc
 theorem inverseImageCounitFun_moduleSMulObj (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
     (r : (structureRingSheafInverseImage B S hS f).obj.obj W)
     (m : (inverseImageSections B S hS f W).obj
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         ((modulePushforward B S hS f).obj M))) :
     inverseImageCounitFun B S hS f M W
-        (moduleSMulObj (structureRingSheaf B S hS X) ((modulePushforward B S hS f).obj M)
+        (CategoryTheory.Sheaf.moduleSMulObj (structureRingSheaf B S hS X) ((modulePushforward B S hS f).obj M)
           (inverseImageSections B S hS f W) r m) =
       ((structureSharpRingInverseImage B S hS f).hom.app W r :
           (structureRingSheaf B S hS X').obj.obj W) •
@@ -240,9 +242,9 @@ theorem inverseImageCounitFun_moduleSMulObj (W : (SmallEtale B S hS X'.obj)ᵒ�
       (smallEtaleDirectImage B S hS f) (structureRingSheaf B S hS X') M
       (inverseImageSections B S hS f W)
       ((inverseImageSections B S hS f W).map (structureSharpSet B S hS f) r) m)) ?_
-  refine Eq.trans (moduleSMulObj_naturality (structureRingSheaf B S hS X') M
+  refine Eq.trans (CategoryTheory.Sheaf.moduleSMulObj_naturality (structureRingSheaf B S hS X') M
     (counitSections (smallEtaleRingedToposHom B S hS f).toToposHom W) _ m) ?_
-  refine Eq.trans (sectionsFunctor_map_moduleSMulHom
+  refine Eq.trans (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom
     (structureRingSheaf B S hS X') M W _ _) ?_
   exact congrArg (fun z : (structureRingSheaf B S hS X').obj.obj W ↦
       z • inverseImageCounitFun B S hS f M W m)
@@ -271,18 +273,18 @@ theorem inverseImageDerivationFun_mul (W : (SmallEtale B S hS X'.obj)ᵒᵖ)
 /-- **The counit sends the transported zero section to zero.** -/
 theorem inverseImageCounitFun_moduleZeroObj (W : (SmallEtale B S hS X'.obj)ᵒᵖ) :
     inverseImageCounitFun B S hS f M W
-        (moduleZeroObj (structureRingSheaf B S hS X)
+        (CategoryTheory.Sheaf.moduleZeroObj (structureRingSheaf B S hS X)
           ((modulePushforward B S hS f).obj M)
           (inverseImageSections B S hS f W)) = 0 :=
   Eq.trans
     (congrArg ((counitSections (smallEtaleRingedToposHom B S hS f).toToposHom W).app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M))
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M))
       (moduleZeroObj_comp (SmallEtale.topology B S hS X.obj)
         (smallEtaleDirectImage B S hS f) (structureRingSheaf B S hS X') M
         (inverseImageSections B S hS f W)))
-    ((moduleZeroObj_naturality (structureRingSheaf B S hS X') M
+    ((CategoryTheory.Sheaf.moduleZeroObj_naturality (structureRingSheaf B S hS X') M
         (counitSections (smallEtaleRingedToposHom B S hS f).toToposHom W)).trans
-      (sectionsFunctor_map_moduleZeroHom (structureRingSheaf B S hS X') M W _))
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleZeroHom (structureRingSheaf B S hS X') M W _))
 
 /-- **The transpose of a derivation kills the sections read from the base.**  A section of
 `f^{-1}𝒪_X` in the image of `f^{-1}(b^♯)` — the inverse image along `f` of the inverse-image
@@ -317,3 +319,4 @@ theorem inverseImageDerivationFun_map {W V : (SmallEtale B S hS X'.obj)ᵒᵖ} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

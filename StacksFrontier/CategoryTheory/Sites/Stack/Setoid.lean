@@ -78,21 +78,23 @@ construction, applied to the bicategory `BasedCategory 𝒞` of categories over 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- **Stacks 042Z**.
 A *stack in setoids* over the site `(𝒞, J)`: a stack over `𝒞` all of whose fibre categories are
 setoids, that is groupoids in which there is at most one morphism between any two objects. -/
 @[stacks_fixed 042Z "(1)"]
-structure Functor.IsStackInSetoids (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) : Prop where
+structure Functor.IsStackInSetoids (p : 𝒮 ⥤ 𝒞) (J : CategoryTheory.GrothendieckTopology 𝒞) : Prop where
   /-- `p` is a stack over the site `(𝒞, J)`. -/
-  isStack : p.IsStack J
+  isStack : (IsStack p J)
   /-- Every fibre category of `p` is a groupoid. -/
-  fiber_isGroupoid (U : 𝒞) : IsGroupoid (p.Fiber U)
+  fiber_isGroupoid (U : 𝒞) : CategoryTheory.IsGroupoid (p.Fiber U)
   /-- Every fibre category of `p` is thin: it has at most one morphism between any two
   objects. -/
   fiber_isThin (U : 𝒞) : Quiver.IsThin (p.Fiber U)
@@ -101,26 +103,27 @@ structure Functor.IsStackInSetoids (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology
 A *stack in sets*, also called a *stack in discrete categories*, over the site `(𝒞, J)`: a stack
 over `𝒞` all of whose fibre categories are discrete. -/
 @[stacks_fixed 042Z "(2)"]
-structure Functor.IsStackInSets (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) : Prop where
+structure Functor.IsStackInSets (p : 𝒮 ⥤ 𝒞) (J : CategoryTheory.GrothendieckTopology 𝒞) : Prop where
   /-- `p` is a stack over the site `(𝒞, J)`. -/
-  isStack : p.IsStack J
+  isStack : (IsStack p J)
   /-- Every fibre category of `p` is discrete. -/
-  fiber_isDiscrete (U : 𝒞) : IsDiscrete (p.Fiber U)
+  fiber_isDiscrete (U : 𝒞) : CategoryTheory.IsDiscrete (p.Fiber U)
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {p : 𝒮 ⥤ 𝒞} {J : GrothendieckTopology 𝒞}
+variable {p : 𝒮 ⥤ 𝒞} {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 /-- A stack in setoids is a category fibred in groupoids: it is a fibred category with groupoid
 fibres. Together with thinness of the fibres this is the canonical spelling of "fibred in
 setoids". -/
-lemma IsStackInSetoids.isFiberedInGroupoids (h : p.IsStackInSetoids J) :
-    p.IsFiberedInGroupoids :=
+lemma IsStackInSetoids.isFiberedInGroupoids (h : (IsStackInSetoids p J)) :
+    (IsFiberedInGroupoids p) :=
   IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid.mpr
     ⟨h.isStack.isFibered, h.fiber_isGroupoid⟩
 
 /-- A stack in sets is a stack in setoids: a discrete category is a thin groupoid. -/
-lemma IsStackInSets.isStackInSetoids (h : p.IsStackInSets J) : p.IsStackInSetoids J where
+lemma IsStackInSets.isStackInSetoids (h : (IsStackInSets p J)) : (IsStackInSetoids p J) where
   isStack := h.isStack
   fiber_isGroupoid U := have := h.fiber_isDiscrete U; {}
   fiber_isThin U := have := h.fiber_isDiscrete U; fun _ _ ↦ inferInstance
@@ -131,13 +134,13 @@ end Functor
 An object of the 2-category of stacks in setoids over the site `(𝒞, J)`: a category over `𝒞`
 whose structure functor is a stack in setoids. -/
 @[stacks_fixed 0433]
-structure StackInSetoids (𝒞 : Type u₁) [Category.{v₁} 𝒞] (J : GrothendieckTopology 𝒞) where
+structure StackInSetoids (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] (J : CategoryTheory.GrothendieckTopology 𝒞) where
   /-- The underlying category over `𝒞`. -/
-  toBasedCategory : BasedCategory.{v₂, u₂} 𝒞
+  toBasedCategory : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞
   /-- Its structure functor is a stack in setoids. -/
-  isStackInSetoids : toBasedCategory.p.IsStackInSetoids J
+  isStackInSetoids : (Functor.IsStackInSetoids toBasedCategory.p J)
 
-variable {J : GrothendieckTopology 𝒞}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 /-- **Stacks 0433**.
 The 2-category of stacks in setoids over the site `(𝒞, J)`: the full sub-2-category of the
@@ -145,8 +148,9 @@ The 2-category of stacks in setoids over the site `(𝒞, J)`: the full sub-2-ca
 1-morphism `𝒳 ⟶ 𝒴` is a functor `G` over `𝒞`, that is with `p' ∘ G = p`, and a 2-morphism
 `F ⟶ G` is a morphism of functors `t` with `p'(t_x) = 𝟙 (p x)` for every object `x`. -/
 @[stacks 0433]
-instance StackInSetoids.bicategory : Bicategory (StackInSetoids.{v₁, v₂, u₁, u₂} 𝒞 J) :=
-  Bicategory.InducedBicategory.bicategory (C := BasedCategory.{v₂, u₂} 𝒞)
+instance StackInSetoids.bicategory : CategoryTheory.Bicategory (StackInSetoids.{v₁, v₂, u₁, u₂} 𝒞 J) :=
+  CategoryTheory.Bicategory.InducedBicategory.bicategory (C := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞)
     (F := fun 𝒳 : StackInSetoids.{v₁, v₂, u₁, u₂} 𝒞 J ↦ 𝒳.toBasedCategory)
 
 end CategoryTheory
+end Stacks

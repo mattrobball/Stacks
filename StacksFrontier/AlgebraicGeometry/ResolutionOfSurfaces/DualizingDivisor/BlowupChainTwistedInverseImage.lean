@@ -29,38 +29,40 @@ the chain. This is the induction step of the proof of the second sentence of
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory Stacks.Duality
+open _root_.CategoryTheory Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure sheaf placed in degree zero, as an object of `D_QCoh(𝒪_X)`. -/
-noncomputable abbrev unitQC (X : Scheme.{u}) : quasiCoherentDerivedCategory X :=
+noncomputable abbrev unitQC (X : AlgebraicGeometry.Scheme.{u}) : quasiCoherentDerivedCategory X :=
   singleQuasiCoherent (SheafOfModules.unit X.ringCatSheaf)
     inferInstance 0
 
 /-- **A proper morphism with trivial twisted inverse image**: `f^×(𝒪_Y[0]) ≅ 𝒪_X[0]` in
 `D_QCoh(𝒪_X)`, for `f^×` the right adjoint of `Rf_*` on `D_QCoh` ([Stacks, Tag 0A9E]). -/
-def HasTrivialTwistedInverseImage {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
-    [QuasiSeparated f] [CompactSpace Y] : Prop :=
+def HasTrivialTwistedInverseImage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] [CompactSpace Y] : Prop :=
   letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
   Nonempty ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
     (unitQC Y) ≅ unitQC X)
 
 /-- The identity has trivial twisted inverse image (`Stacks.Duality.twistedInverseImageIdIso`). -/
-theorem hasTrivialTwistedInverseImage_id (X : Scheme.{u}) [CompactSpace X] :
+theorem hasTrivialTwistedInverseImage_id (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] :
     HasTrivialTwistedInverseImage (𝟙 X) :=
   ⟨(twistedInverseImageIdIso X _).app _⟩
 
 /-- **Trivial twisted inverse image is stable under composition**, by
 `(f ≫ g)^× ≅ g^× ⋙ f^×` ([Stacks, Tag 0ATX], `Stacks.Duality.twistedInverseImageCompIsoOfQcqs`). -/
-theorem HasTrivialTwistedInverseImage.comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g] [CompactSpace Y]
+theorem HasTrivialTwistedInverseImage.comp {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] [CompactSpace Y]
     [CompactSpace Z] (hf : HasTrivialTwistedInverseImage f)
     (hg : HasTrivialTwistedInverseImage g) : HasTrivialTwistedInverseImage (f ≫ g) := by
   let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
@@ -77,25 +79,27 @@ theorem HasTrivialTwistedInverseImage.comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g
 (`SingularPointBlowupChain`). If the blowup of every Noetherian stage `W` of the chain in a
 singular closed point `w` has trivial twisted inverse image, then so does `g`; every stage is
 Noetherian and proper over `X`. -/
-theorem SingularPointBlowupChain.hasTrivialTwistedInverseImage {P : Scheme.{u} → Prop}
-    {X Y : Scheme.{u}} [IsNoetherian X] {g : Y ⟶ X} (hg : SingularPointBlowupChain P X Y g)
-    (hstage : ∀ (W : Scheme.{u}) [IsNoetherian W], P W → ∀ (w : W) (hw : IsClosed ({w} : Set W)),
+theorem SingularPointBlowupChain.hasTrivialTwistedInverseImage {P : AlgebraicGeometry.Scheme.{u} → Prop}
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {g : Y ⟶ X} (hg : SingularPointBlowupChain P X Y g)
+    (hstage : ∀ (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian W], P W → ∀ (w : W) (hw : IsClosed ({w} : Set W)),
       w ∈ singularLocus W →
         HasTrivialTwistedInverseImage
-          (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
-    ∃ (_ : IsProper g) (_ : IsNoetherian Y), HasTrivialTwistedInverseImage g := by
+          (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
+    ∃ (_ : AlgebraicGeometry.IsProper g) (_ : AlgebraicGeometry.IsNoetherian Y), HasTrivialTwistedInverseImage g := by
   induction hg with
   | refl hX => exact ⟨inferInstance, inferInstance, hasTrivialTwistedInverseImage_id X⟩
   | @step W h hh w hw hsing hP ih =>
     obtain ⟨_, _, ih⟩ := ih
     have hb := hstage W hh.last w hw hsing
-    have : IsNoetherian (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) :=
-      have := LocallyOfFiniteType.isLocallyNoetherian
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-      have : CompactSpace (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) :=
-        QuasiCompact.compactSpace_of_compactSpace
-          (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+    have : AlgebraicGeometry.IsNoetherian (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) :=
+      have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+      have : CompactSpace (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) :=
+        AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
+          (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
       ⟨⟩
     exact ⟨inferInstance, inferInstance, hb.comp ih⟩
 
 end AlgebraicGeometry.DualizingDivisor
+end
+end Stacks

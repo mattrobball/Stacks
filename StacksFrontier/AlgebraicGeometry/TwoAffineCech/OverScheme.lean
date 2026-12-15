@@ -56,7 +56,7 @@ include hU hUaff in
 /-- **The affine case.** Over `Spec A` for a `k`-algebra `A`, the fibre locus with vanishing `H¹`
 and `r`-dimensional `H⁰` of an invertible module on `X_A` is open. -/
 theorem isOpen_setOf_fibreCohomology_affine
-    (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
+    (L : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
     [Stacks.Ample.IsInvertibleModule _ L] (r : ℕ) :
     IsOpen {x : Spec (.of A) |
       Module.finrank ((Spec (.of A)).residueField x)
@@ -90,10 +90,10 @@ theorem isOpen_setOf_fibreCohomology_affine
   have : IsAffineHom pA' := MorphismProperty.of_isPullback hsqA' (isAffineHom_of_isAffine _)
   have : Algebra.FiniteType k A' := (Subalgebra.fg_iff_finiteType _).1 hA'
   have : IsNoetherianRing A' := Algebra.FiniteType.isNoetherianRing k A'
-  have : IsLocallyNoetherian (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX) :=
+  have : IsLocallyNoetherian (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX) :=
     LocallyOfFiniteType.isLocallyNoetherian fA'
   have : L'.IsFinitePresentation := @Stacks.Divisors.isFinitePresentation_of_isInvertible _ L' hL'
-  have : L'.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent L') :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation L' inferInstance
   have : L'.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent L').1
@@ -101,9 +101,9 @@ theorem isOpen_setOf_fibreCohomology_affine
     (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry L').mp
       (@Stacks.Divisors.isFiniteLocallyFree_of_isInvertible _ L' hL')
   have : Flat fA' := MorphismProperty.of_isPullback hsqA'.flip inferInstance
-  have hflat : IsFlatOver fA'.toLRSHom.toShHom L' :=
+  have hflat : AlgebraicGeometry.IsFlatOver fA'.toLRSHom.toShHom L' :=
     AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree fA' L'
-  have hU' : (⊤ : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX).Opens) =
+  have hU' : (⊤ : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX).Opens) =
       ⨆ i, pA' ⁻¹ᵁ U i := by
     rw [← Scheme.Hom.preimage_iSup, ← hU, Scheme.Hom.preimage_top]
   have hUaff' : ∀ i, IsAffineOpen (pA' ⁻¹ᵁ U i) := fun i => (hUaff i).preimage pA'
@@ -130,7 +130,7 @@ include hU hUaff in
 characteristic of an invertible module on `X_A` is locally constant. -/
 @[ega "III 7.9.4" "special case"]
 theorem isLocallyConstant_fibreEuler_affine
-    (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
+    (L : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX).Modules)
     [Stacks.Ample.IsInvertibleModule _ L] :
     IsLocallyConstant fun x : Spec (.of A) =>
       (Module.finrank ((Spec (.of A)).residueField x)
@@ -164,10 +164,10 @@ theorem isLocallyConstant_fibreEuler_affine
   have : IsAffineHom pA' := MorphismProperty.of_isPullback hsqA' (isAffineHom_of_isAffine _)
   have : Algebra.FiniteType k A' := (Subalgebra.fg_iff_finiteType _).1 hA'
   have : IsNoetherianRing A' := Algebra.FiniteType.isNoetherianRing k A'
-  have : IsLocallyNoetherian (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX) :=
+  have : IsLocallyNoetherian (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX) :=
     LocallyOfFiniteType.isLocallyNoetherian fA'
   have : L'.IsFinitePresentation := @Stacks.Divisors.isFinitePresentation_of_isInvertible _ L' hL'
-  have : L'.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent L') :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation L' inferInstance
   have : L'.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent L').1
@@ -175,9 +175,9 @@ theorem isLocallyConstant_fibreEuler_affine
     (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry L').mp
       (@Stacks.Divisors.isFiniteLocallyFree_of_isInvertible _ L' hL')
   have : Flat fA' := MorphismProperty.of_isPullback hsqA'.flip inferInstance
-  have hflat : IsFlatOver fA'.toLRSHom.toShHom L' :=
+  have hflat : AlgebraicGeometry.IsFlatOver fA'.toLRSHom.toShHom L' :=
     AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree fA' L'
-  have hU' : (⊤ : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX).Opens) =
+  have hU' : (⊤ : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) fX).Opens) =
       ⨆ i, pA' ⁻¹ᵁ U i := by
     rw [← Scheme.Hom.preimage_iSup, ← hU, Scheme.Hom.preimage_top]
   have hUaff' : ∀ i, IsAffineOpen (pA' ⁻¹ᵁ U i) := fun i => (hUaff i).preimage pA'
@@ -219,7 +219,7 @@ through every point, and the base change of the family to it. -/
 theorem exists_affineChart (x : T) :
     ∃ (R : Type u) (_ : CommRing R) (_ : Algebra k R) (ι : Spec (.of R) ⟶ T)
       (_ : IsOpenImmersion ι) (y : Spec (.of R))
-      (q : pullback (Spec.map (CommRingCat.ofHom (algebraMap k R))) fX ⟶ XT),
+      (q : Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k R))) fX ⟶ XT),
       ι y = x ∧ IsPullback q (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k R))) fX)
         fT ι := by
   obtain ⟨R', ι, hι, y, hy⟩ := Scheme.exists_Spec_apply_eq x

@@ -111,7 +111,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **An invertible morphism of modules is bijective on the sections over every open.**
 Evaluation at an open is a functor, so it carries an isomorphism to an isomorphism, and an
 isomorphism of modules is a bijection. -/
-theorem bijective_app_of_isIso {Y : Scheme.{u}} {M N : Y.Modules} (a : M ⟶ N)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.bijective_app_of_isIso {Y : Scheme.{u}} {M N : Y.Modules} (a : M ⟶ N)
     (ha : IsIso a) (W : Y.Opens) : Function.Bijective (a.val.app (op W)) := by
   have := ha
   have : IsIso (a.val.app (op W)) :=
@@ -130,10 +130,10 @@ transpose, as `Stacks.Immersion.IsInducedConormalSheafMap` is — usable against
 normalization `AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul`, which is stated
 through `pullbackSection`.  It is naturality of `a` together with
 `CategoryTheory.Adjunction.homEquiv_unit`. -/
-theorem app_pullbackSection {Y Z : Scheme.{u}} (f : Z ⟶ Y) {F : Y.Modules} {H : Z.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.app_pullbackSection {Y Z : Scheme.{u}} (f : Z ⟶ Y) {F : Y.Modules} {H : Z.Modules}
     (a : (Scheme.Modules.pullback f).obj F ⟶ H) (W : Y.Opens) (W' : Z.Opens)
     (hW : W' ≤ f ⁻¹ᵁ W) (m : F.val.obj (op W)) :
-    a.val.app (op W') (Scheme.Modules.pullbackSection f F W W' hW m) =
+    a.val.app (op W') (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F W W' hW m) =
       H.val.map (homOfLE hW).op
         (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv F H a).val.app
           (op W) m) := by
@@ -156,7 +156,7 @@ spelling, while the commutative algebra of the tag is stated for the plain tenso
 an `AddEquiv` rather than a `LinearEquiv` because the two `Module B _` instances on the two sides,
 although definitionally equal, are not recognised as such at the transparency the elaborator uses
 for instance arguments. -/
-def tensorAddEquiv {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
+def _root_.Stacks.ModuleCat.ExtendScalars.tensorAddEquiv {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
     (N : Type u) [AddCommGroup N] [Module A N] :
     letI := f.toAlgebra
     (B ⊗[A] N) ≃+ ((ModuleCat.extendScalars f).obj (ModuleCat.of A N)) :=
@@ -225,13 +225,13 @@ consumed in, where the ideal must be the same one the commutative algebra of
 [Stacks Project, Tag 063Y] is stated for. -/
 theorem exists_affineModel_ker {X X' : Scheme.{u}} (i : X ⟶ X') [IsClosedImmersion i]
     (U : X'.Opens) (hU : IsAffineOpen U) :
-    ∃ e : pullback i U.ι ≅ Spec (.of (Γ(X', U) ⧸ RingHom.ker (i.app U).hom)),
+    ∃ e : Limits.pullback i U.ι ≅ Spec (.of (Γ(X', U) ⧸ RingHom.ker (i.app U).hom)),
       pullback.snd i U.ι ≫ hU.isoSpec.hom =
         e.hom ≫ Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (RingHom.ker (i.app U).hom))) := by
   obtain ⟨I, e, he⟩ := exists_affineModel i U hU
   have hI : RingHom.ker (i.app U).hom = I := by
-    rw [← Scheme.Hom.appLE_preimage_self i U]
+    rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i U]
     exact ker_appLE_eq_of_affineModel i U hU I e he
   rw [hI]
   exact ⟨e, he⟩
@@ -345,10 +345,10 @@ theorem flat_and_ker_eq_of_addEquiv_chart
   have hflatQ : Module.Flat (R ⧸ RingHom.ker (algebraMap R A)) B :=
     Module.Flat.trans (R ⧸ RingHom.ker (algebraMap R A)) A B
   have hbij : Function.Bijective
-      ((RingHom.ker (algebraMap R A)).fibreTensorSMulHomToKer T B hI2 hT) := by
+      ((Ideal.fibreTensorSMulHomToKer (RingHom.ker (algebraMap R A)) T B hI2 hT)) := by
     have hcomm : ∀ z : B ⊗[R] (RingHom.ker (algebraMap R A)),
-        (RingHom.ker (algebraMap R A)).fibreTensorSMulHomToKer T B hI2 hT
-          (TensorProduct.comm R B (RingHom.ker (algebraMap R A)) z) = ψ z := by
+        (Ideal.fibreTensorSMulHomToKer (RingHom.ker (algebraMap R A)) T B hI2 hT
+          (TensorProduct.comm R B (RingHom.ker (algebraMap R A)) z)) = ψ z := by
       intro z
       induction z with
       | add z w hz hw =>
@@ -360,17 +360,17 @@ theorem flat_and_ker_eq_of_addEquiv_chart
         rw [TensorProduct.comm_tmul, Ideal.coe_fibreTensorSMulHomToKer_apply,
           Ideal.fibreTensorSMulHom_tmul, hψ b' x, Algebra.smul_def]
         exact mul_comm _ _
-    have hcomp : ((RingHom.ker (algebraMap R A)).fibreTensorSMulHomToKer T B hI2 hT) ∘
+    have hcomp : ((Ideal.fibreTensorSMulHomToKer (RingHom.ker (algebraMap R A)) T B hI2 hT)) ∘
         (TensorProduct.comm R B (RingHom.ker (algebraMap R A))) = ψ := funext hcomm
     have hb : Function.Bijective
-        (((RingHom.ker (algebraMap R A)).fibreTensorSMulHomToKer T B hI2 hT) ∘
+        (((Ideal.fibreTensorSMulHomToKer (RingHom.ker (algebraMap R A)) T B hI2 hT)) ∘
           (TensorProduct.comm R B (RingHom.ker (algebraMap R A)))) := by
       rw [hcomp]; exact ψ.bijective
     exact (Function.Bijective.of_comp_iff _
       (TensorProduct.comm R B (RingHom.ker (algebraMap R A))).bijective).mp hb
   obtain ⟨hflatRT, hker⟩ :=
-    ((RingHom.ker (algebraMap R A)).bijective_fibreTensorSMulHomToKer_iff T B hJ2 hI2
-      hT hflatQ).mp hbij
+    ((Ideal.bijective_fibreTensorSMulHomToKer_iff (RingHom.ker (algebraMap R A)) T B hJ2 hI2
+      hT hflatQ)).mp hbij
   refine ⟨hflatRT, Submodule.restrictScalars_injective R T T ?_⟩
   rw [hker, Ideal.smul_top_eq_map]
 
@@ -489,15 +489,15 @@ theorem ideal_eq_and_flat_of_isIso_immersionConormalSheafMap (i : X ⟶ X') (j :
       ModuleCat.of Γ(X', U) (RingHom.ker (i.app U).hom).Cotangent :=
     Stacks.Conormal.affineConormalIsoCotangent i U hU _ eI heI
   let eN : Γ(F, j ⁻¹ᵁ V) ≃ₗ[Γ(S', V)] RingHom.ker (j.app V).hom :=
-    cJ.toLinearEquiv.trans ((RingHom.ker (j.app V).hom).cotangentEquivOfSqZero hJ2)
+    cJ.toLinearEquiv.trans ((Ideal.cotangentEquivOfSqZero (RingHom.ker (j.app V).hom) hJ2))
   let eM : Γ(H, i ⁻¹ᵁ U) ≃ₗ[Γ(X', U)] RingHom.ker (i.app U).hom :=
-    cI.toLinearEquiv.trans ((RingHom.ker (i.app U).hom).cotangentEquivOfSqZero hI2)
+    cI.toLinearEquiv.trans ((Ideal.cotangentEquivOfSqZero (RingHom.ker (i.app U).hom) hI2))
   let a : (Scheme.Modules.pullback f).obj F ⟶ H :=
     immersionConormalSheafMap i j f f' (toShHom_square comm)
-  let e₃ := (affinePullbackSectionsBaseChangeIso f F hV₀ hU₀ hred).toLinearEquiv
+  let e₃ := (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f F hV₀ hU₀ hred).toLinearEquiv
   let e₄ : Γ((Scheme.Modules.pullback f).obj F, i ⁻¹ᵁ U) ≃ₗ[Γ(X, i ⁻¹ᵁ U)] Γ(H, i ⁻¹ᵁ U) :=
     LinearEquiv.ofBijective (a.val.app (op (i ⁻¹ᵁ U))).hom
-      (Scheme.Modules.bijective_app_of_isIso a hiso (i ⁻¹ᵁ U))
+      (AlgebraicGeometry.Scheme.Modules.bijective_app_of_isIso a hiso (i ⁻¹ᵁ U))
   let Θ := e₃.toAddEquiv.trans (e₄.toAddEquiv.trans eM.toAddEquiv)
   have key := flat_and_ker_eq_of_extendScalars_chart (f'.appLE V U hUV).hom (j.app V).hom
     (i.app U).hom (f.appLE (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred).hom
@@ -515,19 +515,19 @@ theorem ideal_eq_and_flat_of_isIso_immersionConormalSheafMap (i : X ⟶ X') (j :
       ⟨(f'.appLE V U hUV).hom (eN n : Γ(S', V)), hmem⟩ rfl
     have hb : e₃ ((1 : Γ(X, i ⁻¹ᵁ U)) ⊗ₜ[Γ(S, j ⁻¹ᵁ V),
           (f.appLE (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred).hom] n) =
-        Scheme.Modules.pullbackSection f F (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred n :=
-      affinePullbackSectionsBaseChangeIso_one_tmul f F hV₀ hU₀ hred n
-    have h2 : e₄ (Scheme.Modules.pullbackSection f F (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred n) =
+        AlgebraicGeometry.Scheme.Modules.pullbackSection f F (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred n :=
+      AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul f F hV₀ hU₀ hred n
+    have h2 : e₄ (AlgebraicGeometry.Scheme.Modules.pullbackSection f F (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred n) =
         cI.inv.hom ((RingHom.ker (i.app U).hom).toCotangent
           ⟨(f'.appLE V U hUV).hom (eN n : Γ(S', V)), hmem⟩) := by
-      have h0 := (Scheme.Modules.app_pullbackSection f a (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred
+      have h0 := (AlgebraicGeometry.Scheme.Modules.app_pullbackSection f a (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred
         (eN.symm (eN n))).trans hgen
       rwa [eN.symm_apply_apply] at h0
     have hone : eM (e₄ (e₃ ((1 : Γ(X, i ⁻¹ᵁ U)) ⊗ₜ[Γ(S, j ⁻¹ᵁ V),
           (f.appLE (j ⁻¹ᵁ V) (i ⁻¹ᵁ U) hred).hom] n))) =
         (⟨(f'.appLE V U hUV).hom (eN n : Γ(S', V)), hmem⟩ : RingHom.ker (i.app U).hom) := by
       rw [hb, h2]
-      change ((RingHom.ker (i.app U).hom).cotangentEquivOfSqZero hI2)
+      change ((Ideal.cotangentEquivOfSqZero (RingHom.ker (i.app U).hom) hI2))
         (cI.toLinearEquiv (cI.toLinearEquiv.symm
           ((RingHom.ker (i.app U).hom).toCotangent _))) = _
       rw [LinearEquiv.apply_symm_apply, Ideal.cotangentEquivOfSqZero_toCotangent]

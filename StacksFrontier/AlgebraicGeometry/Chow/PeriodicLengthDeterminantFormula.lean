@@ -46,11 +46,13 @@ length.
 * [Stacks Project, Tag 02QE](https://stacks.math.columbia.edu/tag/02QE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -345,3 +347,4 @@ theorem length_quotient_sub_length_ker_eq_finsum_ordOfResidueUnit
 end AlgebraicGeometry
 
 end
+end Stacks

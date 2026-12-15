@@ -66,19 +66,21 @@ the left adjoint needs; the fibre products of algebraic spaces themselves are Ta
 * [Stacks Project, Tag 0DFE](https://stacks.math.columbia.edu/tag/0DFE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0DFD "postcomposition functor" CategoryTheory.Over.map
 add_to_stacks 0DFD "fibre-product right adjoint" CategoryTheory.Over.pullback
 add_to_stacks 0DFD "site adjunction" CategoryTheory.Over.mapPullbackAdj
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) {Y X : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) {Y X : T.Spaces} (f : Y ⟶ X)
 
 /-- **Stacks 0DFD.** The morphism of big fppf topoi induced by a morphism of algebraic
 spaces: the functor of sites is base change along `f`, which is continuous with exact
@@ -150,14 +152,14 @@ noncomputable def bigFppfMorphism_lowerShriek_adjunction :
 @[stacks 0DFD "lower shriek preserves fibre products"]
 theorem bigFppfMorphism_lowerShriek_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan (bigFppfMorphism_lowerShriek T f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigFppfSpaceOver.topology T Y) (BigFppfSpaceOver.topology T X) WalkingCospan
 
 /-- **Stacks 0DFD.** Lower shriek preserves equalizers of big fppf sheaves. -/
 @[stacks 0DFD "lower shriek preserves equalizers"]
 theorem bigFppfMorphism_lowerShriek_preservesEqualizers :
     PreservesLimitsOfShape WalkingParallelPair (bigFppfMorphism_lowerShriek T f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigFppfSpaceOver.topology T Y) (BigFppfSpaceOver.topology T X) WalkingParallelPair
 
 section Comp
@@ -197,3 +199,4 @@ end Comp
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

@@ -137,7 +137,7 @@ theorem exists_isSubbundleDivisorModule {X : Scheme.{u}} (T : ShortComplex X.Mod
         (@Stacks.Chow.bundle X T.X₂ hE2).presheaf
         (@Stacks.Chow.bundle X T.X₂ hE2).ringCatSheaf.property L),
       IsSubbundleDivisorModule T hT hE2 hE3 L hL ∧
-        Nonempty (Scheme.Modules.tensorObj
+        Nonempty (AlgebraicGeometry.Scheme.Modules.tensorObj
           ((Scheme.Modules.pullback (@Stacks.Chow.bundleProj X T.X₂ hE2)).obj T.X₁) L ≅
             @Stacks.Chow.bundleTwist X T.X₂ hE2) := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
@@ -175,7 +175,7 @@ theorem twistClass_eq_picardClassOf_add (B : BundleObject S X E r) (M : (S.obj X
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
       (@Stacks.Chow.bundle (S.obj X) E B.isFiniteLocallyFree).presheaf
       (@Stacks.Chow.bundle (S.obj X) E B.isFiniteLocallyFree).ringCatSheaf.property L)
-    (eT : Scheme.Modules.tensorObj
+    (eT : AlgebraicGeometry.Scheme.Modules.tensorObj
         ((Scheme.Modules.pullback
           (@Stacks.Chow.bundleProj (S.obj X) E B.isFiniteLocallyFree)).obj M) L ≅
       @Stacks.Chow.bundleTwist (S.obj X) E B.isFiniteLocallyFree) :

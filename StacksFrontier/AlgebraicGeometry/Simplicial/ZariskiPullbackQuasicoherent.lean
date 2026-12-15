@@ -32,15 +32,17 @@ quasi-coherence of Stacks 03DO, and is carried back.
 * [Stacks Project, Tag 07TI](https://stacks.math.columbia.edu/tag/07TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- Let `f : V ⟶ U` be a morphism of simplicial schemes and let `F` be a quasi-coherent module on
 `U_Zar`. Then the pullback `f^*F` is a quasi-coherent module on `V_Zar`. -/
@@ -49,8 +51,8 @@ through the localization 04J0 of a morphism of ringed sites at an object, in the
 only that every object of the source site admit an arrow into the image of the functor, applied \
 on the equi-universe model of the total Zariski site, and not through 0D7M"]
 public theorem isQuasicoherentOnSite_modulePullback (f : V ⟶ U) {F : Modules U}
-    (hF : F.IsQuasicoherentOnSite) :
-    ((modulePullback f).obj F).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback f).obj F)) :=
   (isQuasicoherentOnSite_zariskiModulesEquivModelModules_iff V ((modulePullback f).obj F)).1
     (SheafOfModules.IsQuasicoherentOnSite.of_iso (zariskiModelPullbackObjIso f F)
       (Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos_ofHom
@@ -60,3 +62,4 @@ public theorem isQuasicoherentOnSite_modulePullback (f : V ⟶ U) {F : Modules U
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

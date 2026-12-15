@@ -47,10 +47,10 @@ theorem exists_isPerfectComplex_supported_restrict_iso_biprod_shift_of_isAffine
     (U : X.Opens) (hU : IsCompact (U : Set X))
     (F : DerivedCategory U.toScheme.Modules)
     (hF : IsPerfect (X := U.toScheme.toRingedSpace) F)
-    (hFT : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F) :
+    (hFT : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F) :
     ∃ P : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) ℤ,
       IsPerfectComplex P ∧
-      CohomologySupportedOn X.ringCatSheaf T (DerivedCategory.Q.obj P) ∧
+      AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T (DerivedCategory.Q.obj P) ∧
       Nonempty ((F ⊞ F⟦(1 : ℤ)⟧) ≅ DerivedCategory.Q.obj
         (((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X.toRingedSpace
           U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) := by
@@ -72,7 +72,7 @@ theorem exists_isPerfectComplex_supported_restrict_iso_biprod_shift_of_isAffine
       globalScalar U.toScheme.ringCatSheaf (U.ι.appTop (φ i)) ^ n • 𝟙 F = 0 := fun i =>
     exists_pow_smul_eq_zero_of_isPerfect_of_cohomologySupportedOn (X := U.toScheme)
       (U.ι.appTop (φ i)) F F
-      (PerfectApproximation.isQuasicoherent_homology_of_isPerfect U.toScheme F hF) hF
+      (AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect U.toScheme F hF) hF
       (cohomologySupportedOn_mono_standard (fun y hy => by
         rw [Scheme.zeroLocus_singleton, ← Scheme.preimage_basicOpen_top]
         exact fun hy' => hdisj i y.val hy' hy) hFT) (𝟙 F)
@@ -110,7 +110,7 @@ theorem exists_isPerfectComplex_supported_restrict_iso_biprod_shift_of_isAffine
     (fun K => IsPerfect (X := X.toRingedSpace) K)
     (fun T' hT' h₁ h₂ => isPerfect_obj₃_of_distinguished_modules (X) T' hT' h₁ h₂)
     E₀ hE₀ F (F⟦(1 : ℤ)⟧) (biprod.braiding _ _ ≪≫ e₁) hs
-  have hET : CohomologySupportedOn X.ringCatSheaf T E := by
+  have hET : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E := by
     intro j x hx
     obtain ⟨i, hi⟩ := hcov x hx
     obtain ⟨k, hk⟩ := hEk i
@@ -124,7 +124,7 @@ theorem exists_isPerfectComplex_supported_restrict_iso_biprod_shift_of_isAffine
       U).app E).symm
   obtain ⟨E₁, γ, a, hE₁, ⟨I, ⟨eI⟩⟩, hα⟩ :=
     exists_isPerfect_derivedTensor_restrict_eq_biprod_map_id_zero_of_isAffine X U hU E hE G F b'
-  have hE₁T : CohomologySupportedOn X.ringCatSheaf T E₁ :=
+  have hE₁T : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E₁ :=
     (Stacks.SheafOfModules.cohomologySupportedOn_derivedTensor_left X.sheaf T E I
       hET).of_iso eI.symm
   let γ' : (E₁ : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)) ⟶
@@ -132,17 +132,17 @@ theorem exists_isPerfectComplex_supported_restrict_iso_biprod_shift_of_isAffine
   obtain ⟨Z, g, h, hTr⟩ := distinguished_cocone_triangle γ'
   obtain ⟨P, hP, ⟨iP⟩⟩ :=
     Stacks.Cohomology.PerfectComplexTriangles.isPerfect_obj₃_of_distinguished _ hTr hE₁ hE
-  have hZT : CohomologySupportedOn X.ringCatSheaf T Z :=
-    cohomologySupportedOn_obj₃_of_distinguished _ T _ hTr hE₁T hET
+  have hZT : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T Z :=
+    AlgebraicGeometry.cohomologySupportedOn_obj₃_of_distinguished _ T _ hTr hE₁T hET
   obtain ⟨eZ⟩ : Nonempty ((F ⊞ F⟦(1 : ℤ)⟧) ≅
       (AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).obj Z) :=
-    nonempty_iso_biprod_shift_of_map_eq_biprod_map_id_zero
+    CategoryTheory.Pretriangulated.nonempty_iso_biprod_shift_of_map_eq_biprod_map_id_zero
       (AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U) γ' g h hTr a b' hα
-  have hPT : CohomologySupportedOn X.ringCatSheaf T (DerivedCategory.Q.obj P) :=
+  have hPT : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T (DerivedCategory.Q.obj P) :=
     fun i x hx => by
-      rw [← SheafOfModules.isZero_stalkFunctor_obj_iff]
-      exact ((SheafOfModules.isZero_stalkFunctor_obj_iff _ x _).2 (hZT i x hx)).of_iso
-        ((SheafOfModules.stalkFunctor _ x).mapIso
+      rw [← AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff]
+      exact ((AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff _ x _).2 (hZT i x hx)).of_iso
+        ((AlgebraicGeometry.SheafOfModules.stalkFunctor _ x).mapIso
           ((DerivedCategory.homologyFunctor _ i).mapIso iP))
   exact ⟨P, hP, hPT, ⟨eZ ≪≫
     ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).mapIso

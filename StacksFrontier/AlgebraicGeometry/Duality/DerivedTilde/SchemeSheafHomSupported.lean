@@ -30,9 +30,10 @@ variable.
 * [Stacks Project, Tag 08DA](https://stacks.math.columbia.edu/tag/08DA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules (ringedSite)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -40,6 +41,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An additive functor carries a zero object to a zero object. -/
 private theorem isZero_obj_of_additive {C D : Type*} [Category C] [Category D] [Preadditive C]
@@ -49,7 +51,7 @@ private theorem isZero_obj_of_additive {C D : Type*} [Category C] [Category D] [
 
 /-- For `X` a scheme, `T ⊆ X` closed and `E` an object of `D(𝒪_X)` with cohomology supported on
 `T`, the cohomology of `R𝓗om_{𝒪_X}(P, E)` is supported on `T` for every `P`. -/
-theorem cohomologySupportedOn_derivedSheafHom (X : Scheme.{u}) {T : Set X} (hT : IsClosed T)
+theorem cohomologySupportedOn_derivedSheafHom (X : AlgebraicGeometry.Scheme.{u}) {T : Set X} (hT : IsClosed T)
     (P E : (ringedSite X.sheaf).DerivedModules)
     (hE : CohomologySupportedOn X.ringCatSheaf T E) :
     CohomologySupportedOn X.ringCatSheaf T
@@ -68,3 +70,4 @@ theorem cohomologySupportedOn_derivedSheafHom (X : Scheme.{u}) {T : Set X} (hT :
 end AlgebraicGeometry
 
 end
+end Stacks

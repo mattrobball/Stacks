@@ -39,11 +39,13 @@ morphism extends uniquely to a morphism `F ⟶ G` of sheaves
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J (Type max u v)]
@@ -164,3 +166,4 @@ theorem exists_isColimit_sheafifiedYoneda (F : Sheaf J (Type max u v)) :
     restrictedIndexingDiagram_obj_mem J F E, ⟨isColimitRestrictedCocone⟩⟩
 
 end CategoryTheory.Sheaf
+end Stacks

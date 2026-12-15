@@ -43,9 +43,10 @@ distinct closed points have distinct hyperplanes and these have equal finite cor
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -112,3 +113,4 @@ public theorem exists_closedPoint_notMem_linearSubspace {N : Submodule k V} (hN 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

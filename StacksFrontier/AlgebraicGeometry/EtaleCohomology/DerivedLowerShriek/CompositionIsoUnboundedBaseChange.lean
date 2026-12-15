@@ -69,32 +69,32 @@ namespace AlgebraicGeometry.CompactificationOf
 variable {X Y Z X' Y' Z' : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z' ⟶ Z} {hY : Y' ⟶ Y}
   {g' : Y' ⟶ Z'} {hX : X' ⟶ X} {f' : X' ⟶ Y'}
   (sqg : IsPullback hY g' g h) (sqf : IsPullback hX f' f hY)
-  (jg : CompactificationOf (Over.mk g)) (jX : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+  (jg : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g)) (jX : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
 
 /-- The square of the open immersions `X̄★ ×_{Ȳ'} Y' ⟶ X̄★` and `X̄ ×_Ȳ Y ⟶ X̄` over the
 projections `X̄★ ⟶ X̄` and `X̄★ ×_{Ȳ'} Y' ⟶ X̄ ×_Ȳ Y` is cartesian, for `X̄★ = X̄ ×_Ȳ Ȳ'`. -/
-theorem isPullback_restrictBaseι_baseChange :
-    IsPullback (restrictBaseBaseChangeι sqg sqf jg jX)
-      (restrictBaseι (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-      (restrictBaseι jg jX) (compImmersionBaseChangeι sqg sqf jg jX) := by
-  have outer := (IsPullback.of_hasPullback (compImmersionBaseChange sqg sqf jg jX).toBase
-    (jg.baseChange sqg).immersion).flip.paste_horiz (isPullback_baseChange sqg jg)
-  have e1 : pullback.snd (compImmersionBaseChange sqg sqf jg jX).toBase
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.isPullback_restrictBaseι_baseChange :
+    IsPullback (Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι sqg sqf jg jX)
+      (Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseι (jg.baseChange sqg) (Stacks.AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+      (Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (Stacks.AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) := by
+  have outer := (IsPullback.of_hasPullback (Stacks.AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase
+    (jg.baseChange sqg).immersion).flip.paste_horiz (Stacks.AlgebraicGeometry.CompactificationOf.isPullback_baseChange sqg jg)
+  have e1 : pullback.snd (Stacks.AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase
         (jg.baseChange sqg).immersion ≫ hY =
-      restrictBaseBaseChangeι sqg sqf jg jX ≫ pullback.snd jX.toBase jg.immersion :=
-    (restrictBaseBaseChangeι_snd sqg sqf jg jX).symm
-  have e2 : (compImmersionBaseChange sqg sqf jg jX).toBase ≫ pullback.fst jg.toBase h =
-      compImmersionBaseChangeι sqg sqf jg jX ≫ jX.toBase := pullback.condition.symm
+      Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι sqg sqf jg jX ≫ pullback.snd jX.toBase jg.immersion :=
+    (Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι_snd sqg sqf jg jX).symm
+  have e2 : (Stacks.AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase ≫ pullback.fst jg.toBase h =
+      Stacks.AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX ≫ jX.toBase := pullback.condition.symm
   rw [e1, e2] at outer
-  exact IsPullback.of_right outer (restrictBaseBaseChangeι_fst sqg sqf jg jX)
+  exact IsPullback.of_right outer (Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι_fst sqg sqf jg jX)
     (IsPullback.of_hasPullback jX.toBase jg.immersion).flip
 
 end AlgebraicGeometry.CompactificationOf
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance high] CompactificationOf.etale_restrictBaseι
-  CompactificationOf.etale_overBar_immersion
+attribute [local instance high] AlgebraicGeometry.CompactificationOf.etale_restrictBaseι
+  AlgebraicGeometry.CompactificationOf.etale_overBar_immersion
 
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
@@ -726,7 +726,7 @@ variable (Λ : Type) [CommRing Λ] (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
   {X Y Z X' Y' Z' : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z' ⟶ Z}
   {hY : Y' ⟶ Y} {g' : Y' ⟶ Z'} {hX : X' ⟶ X} {f' : X' ⟶ Y'}
   (sqg : IsPullback hY g' g h) (sqf : IsPullback hX f' f hY)
-  (jg : CompactificationOf (Over.mk g)) (jX : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
 
 open CompactificationOf in
 /-- The component of `Stacks.EtaleCohomology.derivedLowerShriekUnboundedCompOverIso`: the Leray
@@ -737,38 +737,38 @@ theorem derivedLowerShriekUnboundedCompOverIso_hom_app_unfolded [CompactSpace jg
     (derivedLowerShriekUnboundedCompOverIso Λ hΛ f g jg jX).hom.app K =
       (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ jX.toBase jg.toBase _ rfl).hom.app
           ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-            ((restrictBase jg jX).immersion ≫ restrictBaseι jg jX)).obj K) ≫
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).obj K) ≫
         (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ jg.toBase).map
           ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ jX.toBase).map
               ((etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ
-                  ((restrictBase jg jX).immersion ≫ restrictBaseι jg jX) ≪≫
+                  ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) ≪≫
                 Stacks.DerivedFunctor.mapDerivedCategoryCompIsoOfIso _ _ _
-                  (etaleModuleExtensionByZeroCompIso.{u, 0} Λ (restrictBase jg jX).immersion
-                    (restrictBaseι jg jX))).hom.app K) ≫
+                  (etaleModuleExtensionByZeroCompIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+                    (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).hom.app K) ≫
             (etaleModuleExtensionByZeroDirectImageUnboundedIso Λ hΛ jX.toBase jg.immersion
-                (restrictBaseι jg jX) (restrictBase jg jX).toBase
+                (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
                 (IsPullback.of_hasPullback jX.toBase jg.immersion)).hom.app
               ((etaleModuleExtensionByZero.{u, 0} Λ
-                (restrictBase jg jX).immersion).mapDerivedCategory.obj K) ≫
+                (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).mapDerivedCategory.obj K) ≫
             (etaleModuleExtensionByZero.{u, 0} Λ jg.immersion).mapDerivedCategory.map
-              ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (restrictBase jg jX).toBase).map
+              ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
                 ((etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ
-                  (restrictBase jg jX).immersion).inv.app K)) ≫
+                  (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).inv.app K)) ≫
             (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ jg.immersion).inv.app
-              ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (restrictBase jg jX).toBase).obj
+              ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).obj
                 ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-                  (restrictBase jg jX).immersion).obj K))) := by
+                  (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).obj K))) := by
   exact DerivedComparisonPaste.compOverIso_hom_app_abstract
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ
-        ((restrictBase jg jX).immersion ≫ restrictBaseι jg jX) ≪≫
+        ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) ≪≫
       Stacks.DerivedFunctor.mapDerivedCategoryCompIsoOfIso _ _ _
-        (etaleModuleExtensionByZeroCompIso.{u, 0} Λ (restrictBase jg jX).immersion
-          (restrictBaseι jg jX)))
+        (etaleModuleExtensionByZeroCompIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)))
     (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ jX.toBase jg.toBase _ rfl)
     (etaleModuleExtensionByZeroDirectImageUnboundedIso Λ hΛ jX.toBase jg.immersion
-      (restrictBaseι jg jX) (restrictBase jg jX).toBase
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
       (IsPullback.of_hasPullback jX.toBase jg.immersion))
-    (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ (restrictBase jg jX).immersion)
+    (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion)
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ jg.immersion) K
 
 open CompactificationOf DerivedComparisonPaste in
@@ -781,89 +781,89 @@ theorem derivedLowerShriekUnboundedCompOverIso_baseChange [CompactSpace jg.space
     (etaleModuleDerivedInverseImage.{u, 0} Λ h).map
         ((derivedLowerShriekUnboundedCompOverIso Λ hΛ f g jg jX).hom.app K) ≫
       (derivedLowerShriekUnboundedBaseChange.{u, 0} Λ sqg jg).app
-        ((derivedLowerShriekUnbounded.{u, 0} f (restrictBase jg jX) Λ).obj K) ≫
+        ((derivedLowerShriekUnbounded.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ).obj K) ≫
       (derivedLowerShriekUnbounded.{u, 0} g' (jg.baseChange sqg) Λ).map
-        ((derivedLowerShriekUnboundedBaseChangeCube Λ (restrictBase jg jX)
-          (restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-          (restrictBaseBaseChangeι sqg sqf jg jX) (isPullback_restrictBase_baseChange sqg sqf jg jX)
-          (restrictBase_baseChange_toBase_comm sqg sqf jg jX)).app K) =
-    (derivedLowerShriekUnboundedBaseChangeCube Λ (compOver jg jX)
-        (compOver (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-        (compImmersionBaseChangeι sqg sqf jg jX) (isPullback_compOver_baseChange sqg sqf jg jX)
-        (compOver_baseChange_toBase_comm sqg sqf jg jX)).app K ≫
+        ((derivedLowerShriekUnboundedBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)
+          (AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+          (AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.isPullback_restrictBase_baseChange sqg sqf jg jX)
+          (AlgebraicGeometry.CompactificationOf.restrictBase_baseChange_toBase_comm sqg sqf jg jX)).app K) =
+    (derivedLowerShriekUnboundedBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.compOver jg jX)
+        (AlgebraicGeometry.CompactificationOf.compOver (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+        (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.isPullback_compOver_baseChange sqg sqf jg jX)
+        (AlgebraicGeometry.CompactificationOf.compOver_baseChange_toBase_comm sqg sqf jg jX)).app K ≫
       (derivedLowerShriekUnboundedCompOverIso Λ hΛ f' g' (jg.baseChange sqg)
-        (compImmersionBaseChange sqg sqf jg jX)).hom.app
+        (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).hom.app
           ((etaleModuleDerivedInverseImage.{u, 0} Λ hX).obj K) := by
   have hcab : IsPullback hX
-      ((restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).immersion ≫
-        restrictBaseι (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-      ((restrictBase jg jX).immersion ≫ restrictBaseι jg jX)
-      (compImmersionBaseChangeι sqg sqf jg jX) :=
-    isPullback_compOver_baseChange sqg sqf jg jX
-  have wp : compImmersionBaseChangeι sqg sqf jg jX ≫ jX.toBase =
-      (compImmersionBaseChange sqg sqf jg jX).toBase ≫ pullback.fst jg.toBase h :=
-    (overBar_baseChange_toBase_comm sqg sqf jg jX).symm
+      ((AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).immersion ≫
+        AlgebraicGeometry.CompactificationOf.restrictBaseι (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+      ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) :=
+    AlgebraicGeometry.CompactificationOf.isPullback_compOver_baseChange sqg sqf jg jX
+  have wp : AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX ≫ jX.toBase =
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase ≫ pullback.fst jg.toBase h :=
+    (AlgebraicGeometry.CompactificationOf.overBar_baseChange_toBase_comm sqg sqf jg jX).symm
   have wq : pullback.fst jg.toBase h ≫ jg.toBase = (jg.baseChange sqg).toBase ≫ h :=
     pullback.condition
-  have wpq : compImmersionBaseChangeι sqg sqf jg jX ≫ (jX.toBase ≫ jg.toBase) =
-      ((compImmersionBaseChange sqg sqf jg jX).toBase ≫ (jg.baseChange sqg).toBase) ≫ h :=
-    (compOver_baseChange_toBase_comm sqg sqf jg jX).symm
+  have wpq : AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX ≫ (jX.toBase ≫ jg.toBase) =
+      ((AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase ≫ (jg.baseChange sqg).toBase) ≫ h :=
+    (AlgebraicGeometry.CompactificationOf.compOver_baseChange_toBase_comm sqg sqf jg jX).symm
   rw [derivedLowerShriekUnboundedCompOverIso_hom_app_unfolded,
     derivedLowerShriekUnboundedCompOverIso_hom_app_unfolded]
   refine compOver_baseChange_abstract
     (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ jX.toBase jg.toBase _ rfl)
     (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ
-      (compImmersionBaseChange sqg sqf jg jX).toBase (jg.baseChange sqg).toBase _ rfl)
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase (jg.baseChange sqg).toBase _ rfl)
     (etaleModuleDerivedBaseChangeUnbounded.{u, 0} Λ jg.toBase h (pullback.fst jg.toBase h)
       (jg.baseChange sqg).toBase wq)
     (etaleModuleDerivedBaseChangeUnbounded.{u, 0} Λ jX.toBase (pullback.fst jg.toBase h)
-      (compImmersionBaseChangeι sqg sqf jg jX) (compImmersionBaseChange sqg sqf jg jX).toBase wp)
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase wp)
     (etaleModuleDerivedBaseChangeUnbounded.{u, 0} Λ (jX.toBase ≫ jg.toBase) h
-      (compImmersionBaseChangeι sqg sqf jg jX)
-      ((compImmersionBaseChange sqg sqf jg jX).toBase ≫ (jg.baseChange sqg).toBase) wpq)
-    (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ (isPullback_baseChange sqg jg))
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX)
+      ((AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase ≫ (jg.baseChange sqg).toBase) wpq)
+    (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ (AlgebraicGeometry.CompactificationOf.isPullback_baseChange sqg jg))
     (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hcab)
     (derivedLowerShriekUnboundedBaseChange.{u, 0} Λ sqg jg)
-    (derivedLowerShriekUnboundedBaseChangeCube Λ (compOver jg jX)
-        (compOver (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-        (compImmersionBaseChangeι sqg sqf jg jX) (isPullback_compOver_baseChange sqg sqf jg jX)
-        (compOver_baseChange_toBase_comm sqg sqf jg jX))
-    (derivedLowerShriekUnboundedBaseChangeCube Λ (overBar jg jX)
-        (overBar (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-        (compImmersionBaseChangeι sqg sqf jg jX) (isPullback_overBar_baseChange sqg sqf jg jX)
-        (overBar_baseChange_toBase_comm sqg sqf jg jX))
-    (derivedLowerShriekUnboundedBaseChangeCube Λ (restrictBase jg jX)
-          (restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-          (restrictBaseBaseChangeι sqg sqf jg jX) (isPullback_restrictBase_baseChange sqg sqf jg jX)
-          (restrictBase_baseChange_toBase_comm sqg sqf jg jX))
+    (derivedLowerShriekUnboundedBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.compOver jg jX)
+        (AlgebraicGeometry.CompactificationOf.compOver (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+        (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.isPullback_compOver_baseChange sqg sqf jg jX)
+        (AlgebraicGeometry.CompactificationOf.compOver_baseChange_toBase_comm sqg sqf jg jX))
+    (derivedLowerShriekUnboundedBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.overBar jg jX)
+        (AlgebraicGeometry.CompactificationOf.overBar (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+        (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.isPullback_overBar_baseChange sqg sqf jg jX)
+        (AlgebraicGeometry.CompactificationOf.overBar_baseChange_toBase_comm sqg sqf jg jX))
+    (derivedLowerShriekUnboundedBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)
+          (AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+          (AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.isPullback_restrictBase_baseChange sqg sqf jg jX)
+          (AlgebraicGeometry.CompactificationOf.restrictBase_baseChange_toBase_comm sqg sqf jg jX))
     rfl rfl rfl
     (etaleModuleDerivedBaseChangeUnbounded_comp Λ jX.toBase jg.toBase (jX.toBase ≫ jg.toBase) rfl
-      (compImmersionBaseChange sqg sqf jg jX).toBase (jg.baseChange sqg).toBase
-      ((compImmersionBaseChange sqg sqf jg jX).toBase ≫ (jg.baseChange sqg).toBase) rfl
-      (compImmersionBaseChangeι sqg sqf jg jX) (pullback.fst jg.toBase h) h wp wq wpq)
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase (jg.baseChange sqg).toBase
+      ((AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase ≫ (jg.baseChange sqg).toBase) rfl
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) (pullback.fst jg.toBase h) h wp wq wpq)
     K _ _ ?_
   let cmdA := mapDerivedCategoryCube (etaleModuleInverseImage.{u, 0} Λ hX)
       (etaleModuleExtensionByZero.{u, 0} Λ
-        (restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).immersion)
-      (etaleModuleExtensionByZero.{u, 0} Λ (restrictBase jg jX).immersion)
-      (etaleModuleInverseImage.{u, 0} Λ (restrictBaseBaseChangeι sqg sqf jg jX))
+        (AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).immersion)
+      (etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion)
+      (etaleModuleInverseImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι sqg sqf jg jX))
       (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ
-        (isPullback_restrictBase_baseChange sqg sqf jg jX))
+        (AlgebraicGeometry.CompactificationOf.isPullback_restrictBase_baseChange sqg sqf jg jX))
   let cmdB := mapDerivedCategoryCube
-      (etaleModuleInverseImage.{u, 0} Λ (restrictBaseBaseChangeι sqg sqf jg jX))
+      (etaleModuleInverseImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι sqg sqf jg jX))
       (etaleModuleExtensionByZero.{u, 0} Λ
-        (restrictBaseι (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)))
-      (etaleModuleExtensionByZero.{u, 0} Λ (restrictBaseι jg jX))
-      (etaleModuleInverseImage.{u, 0} Λ (compImmersionBaseChangeι sqg sqf jg jX))
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)))
+      (etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))
+      (etaleModuleInverseImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX))
       (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ
-        (isPullback_restrictBaseι_baseChange sqg sqf jg jX))
+        (AlgebraicGeometry.CompactificationOf.isPullback_restrictBaseι_baseChange sqg sqf jg jX))
   let cmdAB := mapDerivedCategoryCube (etaleModuleInverseImage.{u, 0} Λ hX)
       (etaleModuleExtensionByZero.{u, 0} Λ
-        ((restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).immersion ≫
-          restrictBaseι (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)))
+        ((AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).immersion ≫
+          AlgebraicGeometry.CompactificationOf.restrictBaseι (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)))
       (etaleModuleExtensionByZero.{u, 0} Λ
-        ((restrictBase jg jX).immersion ≫ restrictBaseι jg jX))
-      (etaleModuleInverseImage.{u, 0} Λ (compImmersionBaseChangeι sqg sqf jg jX))
+        ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))
+      (etaleModuleInverseImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX))
       (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hcab)
   have : Functor.Additive (C := EtaleModules.{u, 0} Λ jg.space)
       (D := EtaleModules.{u, 0} Λ (jg.baseChange sqg).space)
@@ -881,63 +881,63 @@ theorem derivedLowerShriekUnboundedCompOverIso_baseChange [CompactSpace jg.space
       (etaleModuleExtensionByZero.{u, 0} Λ (jg.baseChange sqg).immersion)
       (etaleModuleExtensionByZero.{u, 0} Λ jg.immersion)
       (etaleModuleInverseImage.{u, 0} Λ (pullback.fst jg.toBase h))
-      (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ (isPullback_baseChange sqg jg))
+      (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.isPullback_baseChange sqg jg))
   exact restrictBase_baseChange_unbounded_abstract
-    (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ (restrictBase jg jX).immersion)
+    (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion)
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ
-      (restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).immersion)
+      (AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).immersion)
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ
-      ((restrictBase jg jX).immersion ≫ restrictBaseι jg jX))
+      ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ
-      ((restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).immersion ≫
-        restrictBaseι (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)))
+      ((AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).immersion ≫
+        AlgebraicGeometry.CompactificationOf.restrictBaseι (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)))
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ jg.immersion)
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ (jg.baseChange sqg).immersion)
     (Stacks.DerivedFunctor.mapDerivedCategoryCompIsoOfIso _ _ _
-      (etaleModuleExtensionByZeroCompIso.{u, 0} Λ (restrictBase jg jX).immersion
-        (restrictBaseι jg jX)))
+      (etaleModuleExtensionByZeroCompIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)))
     (Stacks.DerivedFunctor.mapDerivedCategoryCompIsoOfIso _ _ _
       (etaleModuleExtensionByZeroCompIso.{u, 0} Λ
-        (restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).immersion
-        (restrictBaseι (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))))
+        (AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))))
     (etaleModuleExtensionByZeroDirectImageUnboundedIso Λ hΛ jX.toBase jg.immersion
-      (restrictBaseι jg jX) (restrictBase jg jX).toBase
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
       (IsPullback.of_hasPullback jX.toBase jg.immersion))
     (etaleModuleExtensionByZeroDirectImageUnboundedIso Λ hΛ
-      (compImmersionBaseChange sqg sqf jg jX).toBase (jg.baseChange sqg).immersion
-      (restrictBaseι (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX))
-      (restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).toBase
-      (IsPullback.of_hasPullback (compImmersionBaseChange sqg sqf jg jX).toBase
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase (jg.baseChange sqg).immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX))
+      (AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).toBase
+      (IsPullback.of_hasPullback (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase
         (jg.baseChange sqg).immersion))
     cmdA cmdB cmdAB cmdI
-    (etaleModuleDerivedBaseChangeUnbounded.{u, 0} Λ (restrictBase jg jX).toBase hY
-      (restrictBaseBaseChangeι sqg sqf jg jX)
-      (restrictBase (jg.baseChange sqg) (compImmersionBaseChange sqg sqf jg jX)).toBase
-      (restrictBase_baseChange_toBase_comm sqg sqf jg jX).symm)
+    (etaleModuleDerivedBaseChangeUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase hY
+      (AlgebraicGeometry.CompactificationOf.restrictBaseBaseChangeι sqg sqf jg jX)
+      (AlgebraicGeometry.CompactificationOf.restrictBase (jg.baseChange sqg) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX)).toBase
+      (AlgebraicGeometry.CompactificationOf.restrictBase_baseChange_toBase_comm sqg sqf jg jX).symm)
     (etaleModuleDerivedBaseChangeUnbounded.{u, 0} Λ jX.toBase (pullback.fst jg.toBase h)
-      (compImmersionBaseChangeι sqg sqf jg jX) (compImmersionBaseChange sqg sqf jg jX).toBase wp)
+      (AlgebraicGeometry.CompactificationOf.compImmersionBaseChangeι sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase wp)
     (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ
-      (isPullback_restrictBase_baseChange sqg sqf jg jX))
+      (AlgebraicGeometry.CompactificationOf.isPullback_restrictBase_baseChange sqg sqf jg jX))
     (by simp only [etaleModuleDerivedExtensionByZeroUnboundedCubeIso, mapDerivedCategoryCube,
       Iso.trans_assoc, cmdA])
     (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hcab)
     (by simp only [etaleModuleDerivedExtensionByZeroUnboundedCubeIso, mapDerivedCategoryCube,
       Iso.trans_assoc, cmdAB])
-    (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ (isPullback_baseChange sqg jg))
+    (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ (AlgebraicGeometry.CompactificationOf.isPullback_baseChange sqg jg))
     (by simp only [etaleModuleDerivedExtensionByZeroUnboundedCubeIso, mapDerivedCategoryCube,
       Iso.trans_assoc, cmdI])
     (fun K' => mapDerivedCategoryCube_comp _ _ _ _ _ _ _
       (fun N => mapDerivedCategoryCompIsoOfIso_hom_app_Q _ _ _ _ N)
       (fun N => mapDerivedCategoryCompIsoOfIso_hom_app_Q _ _ _ _ N)
       (fun F => etaleModuleInverseImageExtensionByZeroIso_comp Λ
-        (isPullback_restrictBase_baseChange sqg sqf jg jX)
-        (isPullback_restrictBaseι_baseChange sqg sqf jg jX) hcab F) K')
+        (AlgebraicGeometry.CompactificationOf.isPullback_restrictBase_baseChange sqg sqf jg jX)
+        (AlgebraicGeometry.CompactificationOf.isPullback_restrictBaseι_baseChange sqg sqf jg jX) hcab F) K')
     (fun L => etaleModuleExtensionByZeroDirectImageUnboundedIso_baseChange Λ hΛ
       (IsPullback.of_hasPullback jX.toBase jg.immersion)
-      (IsPullback.of_hasPullback (compImmersionBaseChange sqg sqf jg jX).toBase
+      (IsPullback.of_hasPullback (AlgebraicGeometry.CompactificationOf.compImmersionBaseChange sqg sqf jg jX).toBase
         (jg.baseChange sqg).immersion)
-      (isPullback_restrictBaseι_baseChange sqg sqf jg jX) (isPullback_baseChange sqg jg) wp
-      (restrictBase_baseChange_toBase_comm sqg sqf jg jX).symm L)
+      (AlgebraicGeometry.CompactificationOf.isPullback_restrictBaseι_baseChange sqg sqf jg jX) (AlgebraicGeometry.CompactificationOf.isPullback_baseChange sqg jg) wp
+      (AlgebraicGeometry.CompactificationOf.restrictBase_baseChange_toBase_comm sqg sqf jg jX).symm L)
     K
 
 end CompOver

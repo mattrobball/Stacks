@@ -51,24 +51,26 @@ unit ideal, with equation `1`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Module
+open scoped _root_.Module
 
 variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- Freeness after base change persists under a further base change. -/
 theorem free_baseChange_of_free_baseChange [Algebra R S] [Algebra S T] [Algebra R T]
     [IsScalarTower R S T] (M : Type u) [AddCommGroup M] [Module R M]
     [Module.Free S (S ⊗[R] M)] : Module.Free T (T ⊗[R] M) :=
   Module.Free.of_equiv (AlgebraTensorModule.cancelBaseChange R S T T M)
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- A finitely presented module whose localization at a prime is free becomes free after base
 change to some localization away from an element outside the prime, in any model of that
 localization. -/
@@ -95,16 +97,17 @@ theorem exists_free_baseChange_away (p : Ideal R) [p.IsPrime] (M : Type u) [AddC
 end Module
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
-open TensorProduct
+open _root_.TensorProduct
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Finitely many finite projective modules become free near a point.** For finitely many
 finite projective modules over the sections of an affine open `V` and a point `x ∈ V`, there is
 a basic open neighbourhood `D(g) ⊆ V` of `x` over whose sections all their base changes are
 free. -/
-theorem exists_basicOpen_free_baseChange {V : X.Opens} (hV : IsAffineOpen V) {x : X}
+theorem exists_basicOpen_free_baseChange {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {x : X}
     (hx : x ∈ V) (s : Finset ℤ) (M : ℤ → Type u) [∀ i, AddCommGroup (M i)]
     [∀ i, Module Γ(X, V) (M i)] [∀ i, Module.Finite Γ(X, V) (M i)]
     [∀ i, Module.Projective Γ(X, V) (M i)] :
@@ -112,7 +115,7 @@ theorem exists_basicOpen_free_baseChange {V : X.Opens} (hV : IsAffineOpen V) {x 
       ∀ i ∈ s, Module.Free Γ(X, X.basicOpen g) (Γ(X, X.basicOpen g) ⊗[Γ(X, V)] M i) := by
   classical
   induction s using Finset.induction with
-  | empty => exact ⟨1, by rwa [Scheme.basicOpen_one], by simp⟩
+  | empty => exact ⟨1, by rwa [AlgebraicGeometry.Scheme.basicOpen_one], by simp⟩
   | insert i₀ s _ ih =>
     obtain ⟨g, hxg, hg⟩ := ih
     let p := (hV.primeIdealOf ⟨x, hx⟩).asIdeal
@@ -122,7 +125,7 @@ theorem exists_basicOpen_free_baseChange {V : X.Opens} (hV : IsAffineOpen V) {x 
       Module.free_of_flat_of_isLocalRing
     obtain ⟨r, hr, hfree⟩ := Module.exists_free_baseChange_away p (M i₀)
     have hxr : x ∈ X.basicOpen r := (hV.mem_basicOpen_iff_notMem_primeIdealOf ⟨x, hx⟩ r).2 hr
-    refine ⟨g * r, by rw [Scheme.basicOpen_mul]; exact ⟨hxg, hxr⟩, ?_⟩
+    refine ⟨g * r, by rw [AlgebraicGeometry.Scheme.basicOpen_mul]; exact ⟨hxg, hxr⟩, ?_⟩
     intro i hi
     -- freeness over `D(h)` passes to `D(g r)` whenever `D(g r) ≤ D(h)`
     have key : ∀ (h : Γ(X, V)) (hle : X.basicOpen (g * r) ≤ X.basicOpen h) (m : ℤ),
@@ -139,15 +142,16 @@ theorem exists_basicOpen_free_baseChange {V : X.Opens} (hV : IsAffineOpen V) {x 
         exact Module.free_baseChange_of_free_baseChange (S := Γ(X, X.basicOpen h)) (M m)
     rcases Finset.mem_insert.mp hi with rfl | hi
     · have : IsLocalization.Away r Γ(X, X.basicOpen r) := hV.isLocalization_basicOpen r
-      exact key r (by rw [Scheme.basicOpen_mul]; exact inf_le_right) i (hfree _)
-    · exact key g (by rw [Scheme.basicOpen_mul]; exact inf_le_left) i (hg i hi)
+      exact key r (by rw [AlgebraicGeometry.Scheme.basicOpen_mul]; exact inf_le_right) i (hfree _)
+    · exact key g (by rw [AlgebraicGeometry.Scheme.basicOpen_mul]; exact inf_le_left) i (hg i hi)
 
 end AlgebraicGeometry.IsAffineOpen
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- The situation of a perfect object with the empty divisor. -/
-abbrev ofPerfect (X : Scheme.{u}) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+abbrev ofPerfect (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     ComplexAndDivisorSituation.{u, u + 1} where
   X := X
@@ -157,13 +161,13 @@ abbrev ofPerfect (X : Scheme.{u}) (E : DerivedCategory (OXMod.{u, u} X.toRingedS
   M := E
   isPerfect := (Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace E).1 hE
 
-variable {X : Scheme.{u}} {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+variable {X : AlgebraicGeometry.Scheme.{u}} {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
 
 /-- Restriction along an open immersion carries perfect objects to perfect objects. -/
-theorem isPerfect_restrictFunctor_mapDerivedCategory {Y : Scheme.{u}} (j : Y ⟶ X)
-    [IsOpenImmersion j] (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} E) :
+theorem isPerfect_restrictFunctor_mapDerivedCategory {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} E) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := Y.toRingedSpace)
-      ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E) :=
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E) :=
   Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := Y.toRingedSpace)
     ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).app E).symm
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback j.toLRSHom.toShHom E hE)
@@ -174,15 +178,15 @@ an affine open `V` of `X`, a perfect object `E` of `D(𝒪_X)` is the sheaf, tra
 theorem exists_isPerfect_presentation
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} E) (V : X.affineOpens) :
     ∃ ω : DerivedCategory (ModuleCat.{u} Γ(X, V.val)), StacksDraft.Perfect.IsPerfect ω ∧
-      Nonempty ((Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj E ≅
-        (tilde.functor Γ(X, V.val) ⋙
-          Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapDerivedCategory.obj ω) := by
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj E ≅
+        (AlgebraicGeometry.tilde.functor Γ(X, V.val) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapDerivedCategory.obj ω) := by
   obtain ⟨ω, ⟨e⟩⟩ := Stacks.Duality.exists_nonempty_iso_tilde_of_isQuasicoherent (K := E) V.property
     (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ E hE)
   refine ⟨ω, (isPerfect_tilde_iff ω).1 ?_, ⟨e⟩⟩
   exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-    (X := (Spec Γ(X, V.val)).toRingedSpace)
-    ((Scheme.Modules.restrictFunctor V.property.isoSpec.inv).mapDerivedCategory.mapIso e ≪≫
+    (X := (AlgebraicGeometry.Spec Γ(X, V.val)).toRingedSpace)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.isoSpec.inv).mapDerivedCategory.mapIso e ≪≫
       (Stacks.AffineTilde.tildeIsoSpecCancelIso V.property).app ω)
     (isPerfect_restrictFunctor_mapDerivedCategory V.property.isoSpec.inv
       (isPerfect_restrictFunctor_mapDerivedCategory V.val.ι hE))
@@ -207,7 +211,7 @@ theorem exists_affineChart_ofPerfect
   obtain ⟨ω, ⟨P, a, b, hGE, hLE, hfin, hproj, ⟨eP⟩⟩, ⟨e⟩⟩ :=
     exists_isPerfect_presentation hE ⟨V, hV⟩
   obtain ⟨g, hxg, hfree⟩ :=
-    hV.exists_basicOpen_free_baseChange hxV (Finset.Icc a b) (fun i => P.X i)
+    (AlgebraicGeometry.IsAffineOpen.exists_basicOpen_free_baseChange hV hxV (Finset.Icc a b) (fun i => P.X i))
   let φ := (X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom
   let := Stacks.Duality.preservesFiniteLimits_extendScalars_basicOpen ⟨V, hV⟩ g
   obtain ⟨e₁⟩ := Stacks.Duality.nonempty_iso_extendScalars_basicOpen (K := E) ⟨V, hV⟩ g ω e
@@ -235,17 +239,17 @@ theorem exists_affineChart_ofPerfect
       by_contra fun hni => hi (ModuleCat.isZero_iff_subsingleton.mp (hzero i hni))
   obtain ⟨B⟩ := Stacks.Eta.BasisPresentation.exists_of_free hfree' hfin' hsupp
   let U : X.affineOpens := X.affineBasicOpen (U := ⟨V, hV⟩) g
-  let T := tilde.functor Γ(X, U.val) ⋙ Scheme.Modules.restrictFunctor U.property.isoSpec.hom
+  let T := AlgebraicGeometry.tilde.functor Γ(X, U.val) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor U.property.isoSpec.hom
   let E₀ := DerivedCategory.Q.objPreimage E
   let e₀ : DerivedCategory.Q.obj E₀ ≅ E := DerivedCategory.Q.objObjPreimageIso E
   refine ⟨{ U := U
             f := 1
             regular := isRegular_one
-            divisor_ideal := by simp [Scheme.IdealSheafData.ideal_top]
+            divisor_ideal := by simp [AlgebraicGeometry.Scheme.IdealSheafData.ideal_top]
             complex := B.toBoundedComplex
             represents := ⟨E₀, ⟨e₀⟩, ⟨?_⟩⟩ }, hxg, (X.basicOpen_le g).trans hVW⟩
-  exact ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategoryFactors.app E₀).symm ≪≫
-    (Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.mapIso e₀ ≪≫ e₁ ≪≫
+  exact ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategoryFactors.app E₀).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.mapIso e₀ ≪≫ e₁ ≪≫
     T.mapDerivedCategory.mapIso (F.mapDerivedCategory.mapIso eP ≪≫
       F.mapDerivedCategoryFactors.app P ≪≫ DerivedCategory.Q.mapIso B.iso) ≪≫
     T.mapDerivedCategoryFactors.app B.toBoundedComplex.toCochainComplex
@@ -275,3 +279,4 @@ theorem AffineChart.map_fittingMinorIdeal_eq {S : ComplexAndDivisorSituation.{u,
 end Compat
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
+end Stacks

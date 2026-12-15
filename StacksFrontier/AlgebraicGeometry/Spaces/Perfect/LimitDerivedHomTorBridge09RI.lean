@@ -49,6 +49,7 @@ it by `StacksFrontier/AlgebraicGeometry/Perfect/LimitHomDescent/Counterexample.l
 * [Stacks Project, Tag 08FZ](https://stacks.math.columbia.edu/tag/08FZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -61,9 +62,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,8 +73,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
   (E₀ K₀ : derivedModules B S hS (D.stage D.base))
 
@@ -94,9 +96,9 @@ theorem isColim_limitSystem_of_isPseudoCoherent_of_hasFiniteTorDimension
     (hcase :
       ((smallEtaleRingedSite B S hS (D.stage D.base).obj
           (D.stage D.base).property).IsPseudoCoherent E₀ ∧
-        (∀ n : ℤ, ((DerivedCategory.homologyFunctor
+        (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
           (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-            n).obj K₀).IsQuasicoherentOnSite) ∧
+            n).obj K₀))) ∧
         Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T K₀)) :
     D.limitSystem.IsColim (smallEtaleDerivedPullbackData B S hS) E₀ K₀ :=
   isColim_limitSystem_of_isPseudoCoherent_of_isQuasicoherentOnSite D E₀ K₀ hI hcase.1 hcase.2.1
@@ -119,9 +121,9 @@ theorem isHomColimit_canonicalDerivedPullbackSystem_of_isPseudoCoherent_of_hasFi
     (hcase :
       ((smallEtaleRingedSite B S hS (D.stage D.base).obj
           (D.stage D.base).property).IsPseudoCoherent E₀ ∧
-        (∀ n : ℤ, ((DerivedCategory.homologyFunctor
+        (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
           (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-            n).obj K₀).IsQuasicoherentOnSite) ∧
+            n).obj K₀))) ∧
         Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T K₀)) :
     IsHomColimit D.canonicalDerivedPullbackSystem E₀ K₀ :=
   (isHomColimit_canonicalDerivedPullbackSystem_iff D E₀ K₀).2
@@ -132,3 +134,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

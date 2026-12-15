@@ -29,18 +29,20 @@ covariance of Stacks 0F6S for `jY` carries it to `g_{p!}(f_! F)`, and sheafifyin
   sheafification.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Restriction
 
 variable (B : BigEtaleSite.{u}) {Y' Y : B.Scheme} (jY : Y' ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
   (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The comparison of the two descriptions of restriction does not enlarge supports. -/
@@ -52,9 +54,9 @@ public theorem supportSection_openRestrictionIso_hom_subset (Q : SmallEtale B Y'
   let U : ((SmallEtale.toScheme B Y'.obj Y'.property).obj Q).Opens :=
     zeroOpen B Y.obj Y.property G ((openPostcompose B jY).obj Q) t
   let i := openObjectι B Y'.obj Y'.property Q U
-  have : IsOpenImmersion ((SmallEtale.toScheme B Y'.obj Y'.property).map i) :=
+  have : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B Y'.obj Y'.property).map i) :=
     isOpenImmersion_openObjectι B Y'.obj Y'.property Q U
-  have hiY : IsOpenImmersion ((SmallEtale.toScheme B Y.obj Y.property).map
+  have hiY : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B Y.obj Y.property).map
       ((openPostcompose B jY).map i)) := by
     rw [openPostcompose_toScheme_map]
     exact isOpenImmersion_openObjectι B Y'.obj Y'.property Q U
@@ -85,7 +87,7 @@ end Restriction
 
 section Empty
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- A section supported on the empty set is zero. -/
@@ -113,8 +115,8 @@ section Image
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))] [LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
 
 /-- The image in `W ×_Z Y'` of a support `T ⊆ W ×_Z X'` finite over `W`. -/
@@ -123,7 +125,7 @@ public abbrev compChartImage (W : SmallEtale B Z.obj Z.property)
     Set ((SmallEtale.toScheme B Y.obj Y.property).obj (compChartBase B g jY W)) :=
   (B.inclusion.map (compChartMap B g sq W)).base '' T.val
 
-omit [IsOpenImmersion (B.inclusion.map jX)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] in
 /-- The image of a support finite over `W` is closed in `W ×_Z Y'` and proper over `W`, the
 morphism `W ×_Z Y' ⟶ W` being separated. -/
 public theorem exists_isProperOver_compChartImage (W : SmallEtale B Z.obj Z.property)
@@ -133,26 +135,26 @@ public theorem exists_isProperOver_compChartImage (W : SmallEtale B Z.obj Z.prop
       IsProperOver (B.inclusion.map (pullback.fst W.obj.hom (jY ≫ g)))
         ⟨compChartImage B g sq W T, hC⟩ := by
   obtain ⟨Zs, i, hi, hfin, hrange⟩ := T.property
-  have : IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion i := hi
   let p := i ≫ B.inclusion.map (fiberProjection B (jX ≫ f ≫ g) W)
   let r := i ≫ B.inclusion.map (compChartMap B g sq W)
   let q := B.inclusion.map (fiberProjection B (jY ≫ g) W)
-  have : IsFinite p := hfin
-  have : IsSeparated q := MorphismProperty.of_isPullback
+  have : AlgebraicGeometry.IsFinite p := hfin
+  have : AlgebraicGeometry.IsSeparated q := MorphismProperty.of_isPullback
     ((isPullback_fiberProjection B (jY ≫ g) W).map B.inclusion).flip inferInstance
-  have : LocallyOfFiniteType q := MorphismProperty.of_isPullback
+  have : AlgebraicGeometry.LocallyOfFiniteType q := MorphismProperty.of_isPullback
     ((isPullback_fiberProjection B (jY ≫ g) W).map B.inclusion).flip inferInstance
   have hfg : r ≫ q = p :=
     (Category.assoc _ _ _).trans (congrArg (fun m => i ≫ m)
       ((B.inclusion.map_comp _ _).symm.trans
         (congrArg B.inclusion.map (compChartMap_fst B g sq W))))
   have hZ : IsProperOver p ⊤ := by
-    change IsProper ((Scheme.IdealSheafData.vanishingIdeal ⊤).subschemeι ≫ p)
+    change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⊤).subschemeι ≫ p)
     infer_instance
   have himg := isProperOver_image p q r hfg ⊤ hZ
   have hset : r.base '' ((⊤ : Closeds Zs) : Set Zs) = compChartImage B g sq W T := by
     change r.base '' Set.univ = _
-    rw [Set.image_univ, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
+    rw [Set.image_univ, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
     rfl
   have hC := hset ▸ isClosed_image_of_isProperOver p q r hfg ⊤ hZ
   exact ⟨hC, (Closeds.ext hset.symm : (⟨_, hC⟩ : Closeds _) = ⟨_, _⟩) ▸ himg⟩
@@ -163,10 +165,10 @@ section Support
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
@@ -201,7 +203,7 @@ public theorem supportSection_toSheafify_generator_subset (W' : SmallEtale B Y.o
         ((SmallEtale.toScheme B X.obj X.property).map ((smallEtaleBaseChange B f).map i₀) y) =
         (SmallEtale.toScheme B Y.obj Y.property).map i₀
           (B.inclusion.map (baseChangeObjProjection B f _) y) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact congrArg (fun m => m.base y)
         ((B.inclusion.map_comp _ _).symm.trans
           ((congrArg B.inclusion.map (baseChangeObjProjection_naturality B f i₀)).trans
@@ -236,10 +238,10 @@ section Piece
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
@@ -282,7 +284,7 @@ public theorem supportSection_compChartRestrict_subset (W : SmallEtale B Z.obj Z
     rintro _ ⟨x, hx, rfl⟩
     change B.inclusion.map (baseChangeObjProjection B f _)
       (B.inclusion.map (compChartHom B g sq W).hom.left x) ∈ compChartImage B g sq W T
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, compChartHom_proj]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, compChartHom_proj]
     exact ⟨x, hx, rfl⟩
   exact (supportSection_openRestrictionIso_hom_subset B jY
     ((fShriekFunctor.{u, v} B f).obj F) (baseChange B (jY ≫ g) W) _).trans hsupp
@@ -375,3 +377,4 @@ end Piece
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -49,17 +49,19 @@ cases are `cases`.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -78,7 +80,7 @@ variable
   (hT : IsIso (T.fromPreimage f)) (hcompl : openComplement B S hS T ≤ W₀)
   (hf : IsEtale B S hS f) (hsep : IsSeparated B S hS f)
   (hiso : IsIso (pullback.snd h (W₀.preimage f).ι))
-  {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (κ : Q ⟶ pullback f f)
+  {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (κ : Q ⟶ Limits.pullback f f)
   (hQ : IsAlgebraicSpace B S hS Q)
 
 include hT hcompl in
@@ -170,3 +172,4 @@ theorem excisionGlue_exists
 end AlgebraicGeometry.Space
 
 end
+end Stacks

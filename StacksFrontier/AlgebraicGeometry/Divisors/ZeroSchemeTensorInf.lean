@@ -122,7 +122,7 @@ theorem coord_restrict_of_generator (L : X.Modules) (s : Γ(L, ⊤)) {U V : X.Op
     (hα : L.presheaf.map (homOfLE le_top).op s = α • generatorVal L g) :
     L.presheaf.map (homOfLE le_top).op s =
       X.presheaf.map (homOfLE h).op α • generatorVal L (generatorRestrict L h g) := by
-  rw [← Scheme.Modules.map_map_le_top L s h, hα, Scheme.Modules.map_smul,
+  rw [← AlgebraicGeometry.Scheme.Modules.map_map_le_top L s h, hα, Scheme.Modules.map_smul,
     generatorVal_generatorRestrict]
 
 /-! ### The local equation of the zero scheme of a tensor product -/
@@ -139,7 +139,7 @@ private theorem zeroScheme_ideal_eq_span_of_generator (L : X.Modules)
         U.val) (α : Γ(X, U.val))
     (h : L.presheaf.map (homOfLE le_top).op s = α • generatorVal L g) :
     (zeroScheme X L s).ideal U = Ideal.span ({α} : Set Γ(X, U.val)) :=
-  zeroScheme_ideal_eq_span_singleton_of_bijective_smul X L s U (generatorVal L g)
+  AlgebraicGeometry.zeroScheme_ideal_eq_span_singleton_of_bijective_smul X L s U (generatorVal L g)
     (bijective_smul_generator L g) α h
 
 omit [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
@@ -171,7 +171,7 @@ theorem zeroScheme_ideal_tensorSection_of_generators (a : Γ(M, ⊤)) (b : Γ(N,
       Ideal.span ({α * β} : Set Γ(X, U.val)) := by
   have hprod : tensorSection M N U.val (generatorVal M g) (generatorVal N w) =
       generatorVal (tensorModules M N) (tmulGenerator g w) := rfl
-  refine zeroScheme_ideal_eq_span_singleton_of_bijective_smul X (tensorModules M N)
+  refine AlgebraicGeometry.zeroScheme_ideal_eq_span_singleton_of_bijective_smul X (tensorModules M N)
     (tensorSection M N ⊤ a b) U (generatorVal (tensorModules M N) (tmulGenerator g w))
     (bijective_smul_generator (tensorModules M N) (tmulGenerator g w)) (α * β) ?_
   rw [tensorSection_restrict M N (homOfLE (le_top : U.val ≤ ⊤)) a b, ha, hb,

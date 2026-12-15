@@ -40,6 +40,7 @@ characteristics of `K_n = Rf_{T,*}((E_n)_T ⊗^𝐋 𝓕)`, which is perfect (St
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -50,13 +51,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 namespace NumericalSituation
 
@@ -89,3 +91,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

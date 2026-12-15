@@ -39,15 +39,17 @@ its sections (`CategoryTheory.PresheafOfCategories.isoClassPresheafIsoOfEquivale
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A gerbe is a gerbe over the algebraic stack of an algebraic space.** If an algebraic stack
 `𝒲` is a gerbe (Stacks 06QC), there are an algebraic space `V` and a 1-morphism
@@ -64,12 +66,12 @@ theorem exists_isGerbeOver_algebraicSpaceStack {𝒲 : AlgebraicStacks.{u, w} B 
   refine ⟨V, hV, Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom F), ?_⟩
   change CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS)
     (algebraicSpaceStack.{u, w} B S hS V hV).val.val.p
-    (CatFiberedInGroupoids.homFunctor g.hom ⋙ E.hom.functor)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ E.hom.functor)
   refine CategoryTheory.IsGerbeOver.comp ?_
     (CategoryTheory.IsGerbeOver.of_equivalenceOver
       (algebraicSpaceStack.{u, w} B S hS V hV).val.isFiberedInGroupoids E)
   exact (congrArg (fun q => CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) q
-    (CatFiberedInGroupoids.homFunctor g.hom)) E.hom.w).mpr hg
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)) E.hom.w).mpr hg
 
 /-- The section named by the image of an object under the 1-morphism of algebraic stacks induced
 by `φ : V ⟶ Y` is the image under `φ` of the section the object names. -/
@@ -77,11 +79,11 @@ theorem sectionOfObj_algebraicSpaceStackMap {V Y : (BigFppfOver B S hS)ᵒᵖ �
     (hV : IsAlgebraicSpace B S hS V) (hY : IsAlgebraicSpace B S hS Y) (φ : V ⟶ Y)
     (z : (algebraicSpaceStack.{u, w} B S hS V hV).val.val.obj) {W : BigFppfOver B S hS}
     (hz : (algebraicSpaceStack.{u, w} B S hS V hV).val.val.p.obj z = W) :
-    PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
+    CategoryTheory.PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS Y hY).val.val.p)
-        ((CatFiberedInGroupoids.homFunctor
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor
           (algebraicSpaceStackMap.{u, w} B S hS hV hY φ).hom).obj z) hz =
-      φ.app (op W) (PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
+      φ.app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS V hV).val.val.p) z hz) := by
   subst hz
   rfl
@@ -92,46 +94,46 @@ theorem nonempty_iso_of_forall_sectionOfObj_eq {𝒲 : AlgebraicStacks.{u, w} B 
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (k h : 𝒲 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
     (hkh : ∀ x : 𝒲.val.val.obj,
-      PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
+      CategoryTheory.PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS Y hY).val.val.p)
-          ((CatFiberedInGroupoids.homFunctor k.hom).obj x)
-          (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p k.hom) x) =
-        PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom).obj x)
+          (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) x) =
+        CategoryTheory.PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS Y hY).val.val.p)
-          ((CatFiberedInGroupoids.homFunctor h.hom).obj x)
-          (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p h.hom) x)) :
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).obj x)
+          (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom) x)) :
     Nonempty (k ≅ h) := by
   let p := 𝒲.val.val.p
   let qY := (algebraicSpaceStack.{u, w} B S hS Y hY).val.val.p
-  have hqY : qY.IsFiberedInGroupoids := (algebraicSpaceStack.{u, w} B S hS Y hY).val.property
+  have hqY : (CategoryTheory.Functor.IsFiberedInGroupoids qY) := (algebraicSpaceStack.{u, w} B S hS Y hY).val.property
   let : qY.IsFibered := hqY.isFibered
-  let eY : qY.isoClassPresheaf ≅ Y ⋙ uliftFunctor.{u + 1} :=
-    PresheafOfCategories.isoClassPresheafIsoOfEquivalenceOver.{u, u + 1, u, u + 1} (F := Y)
+  let eY : (CategoryTheory.Functor.isoClassPresheaf qY) ≅ Y ⋙ uliftFunctor.{u + 1} :=
+    CategoryTheory.PresheafOfCategories.isoClassPresheafIsoOfEquivalenceOver.{u, u + 1, u, u + 1} (F := Y)
       (StacksRepresentableCFG.EquivalenceOver.refl qY)
-  have hvert : ∀ x : 𝒲.val.val.obj, ∃ θ : (CatFiberedInGroupoids.homFunctor k.hom).obj x ⟶
-      (CatFiberedInGroupoids.homFunctor h.hom).obj x, qY.IsHomLift (𝟙 (p.obj x)) θ := by
+  have hvert : ∀ x : 𝒲.val.val.obj, ∃ θ : (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom).obj x ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).obj x, qY.IsHomLift (𝟙 (p.obj x)) θ := by
     intro x
-    have hk : qY.obj ((CatFiberedInGroupoids.homFunctor k.hom).obj x) = p.obj x :=
-      Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p k.hom) x
-    have hh : qY.obj ((CatFiberedInGroupoids.homFunctor h.hom).obj x) = p.obj x :=
-      Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p h.hom) x
-    have hcl : Functor.isoClassMk qY (Functor.Fiber.mk hk) =
-        Functor.isoClassMk qY (Functor.Fiber.mk hh) := by
+    have hk : qY.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom).obj x) = p.obj x :=
+      Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) x
+    have hh : qY.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).obj x) = p.obj x :=
+      Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom) x
+    have hcl : CategoryTheory.Functor.isoClassMk qY (Functor.Fiber.mk hk) =
+        CategoryTheory.Functor.isoClassMk qY (Functor.Fiber.mk hh) := by
       apply (eY.app (op (p.obj x))).toEquiv.injective
-      change ULift.up (PresheafOfCategories.sectionOfObj
+      change ULift.up (CategoryTheory.PresheafOfCategories.sectionOfObj
           (StacksRepresentableCFG.EquivalenceOver.refl qY) _ hk) =
-        ULift.up (PresheafOfCategories.sectionOfObj
+        ULift.up (CategoryTheory.PresheafOfCategories.sectionOfObj
           (StacksRepresentableCFG.EquivalenceOver.refl qY) _ hh)
       exact congrArg ULift.up (hkh x)
-    obtain ⟨i⟩ := Functor.exists_iso_of_isoClassMk_eq hcl
+    obtain ⟨i⟩ := CategoryTheory.Functor.exists_iso_of_isoClassMk_eq hcl
     exact ⟨i.hom.val, i.hom.property⟩
-  have : qY.IsFiberedInSetoids :=
+  have : (CategoryTheory.Functor.IsFiberedInSetoids qY) :=
     StacksRepresentableCFG.isFiberedInSetoids_of_equivalenceOver
       (StacksRepresentableCFG.EquivalenceOver.refl qY)
-      (PresheafOfCategories.isFiberedInSetoids_discreteProjection Y)
-  obtain ⟨e, he, -⟩ := Functor.existsUnique_twoIso_of_forall_exists_vertical_hom
-    (q := qY) (CatFiberedInGroupoids.homFunctor_comp_p k.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p h.hom) hvert
+      (CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection Y)
+  obtain ⟨e, he, -⟩ := CategoryTheory.Functor.existsUnique_twoIso_of_forall_exists_vertical_hom
+    (q := qY) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom) hvert
   exact ⟨Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
     (BasedNatIso.mkNatIso e he))⟩
 
@@ -162,43 +164,43 @@ theorem exists_twoIso_comp_algebraicSpaceStackMap_of_isGerbeOver
   let p := 𝒲.val.val.p
   let qV := (algebraicSpaceStack.{u, w} B S hS V hV).val.val.p
   let qY := (algebraicSpaceStack.{u, w} B S hS Y hY).val.val.p
-  have hqV : qV.IsFiberedInGroupoids := (algebraicSpaceStack.{u, w} B S hS V hV).val.property
-  have hqY : qY.IsFiberedInGroupoids := (algebraicSpaceStack.{u, w} B S hS Y hY).val.property
-  let : p.IsFibered := (CatFiberedInGroupoids.isFiberedInGroupoids 𝒲.val).isFibered
+  have hqV : (CategoryTheory.Functor.IsFiberedInGroupoids qV) := (algebraicSpaceStack.{u, w} B S hS V hV).val.property
+  have hqY : (CategoryTheory.Functor.IsFiberedInGroupoids qY) := (algebraicSpaceStack.{u, w} B S hS Y hY).val.property
+  let : p.IsFibered := (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒲.val).isFibered
   let : qV.IsFibered := hqV.isFibered
   let : qY.IsFibered := hqY.isFibered
-  let eV : qV.isoClassPresheaf ≅ V ⋙ uliftFunctor.{u + 1} :=
-    PresheafOfCategories.isoClassPresheafIsoOfEquivalenceOver.{u, u + 1, u, u + 1} (F := V)
+  let eV : (CategoryTheory.Functor.isoClassPresheaf qV) ≅ V ⋙ uliftFunctor.{u + 1} :=
+    CategoryTheory.PresheafOfCategories.isoClassPresheafIsoOfEquivalenceOver.{u, u + 1, u, u + 1} (F := V)
       (StacksRepresentableCFG.EquivalenceOver.refl qV)
-  let eY : qY.isoClassPresheaf ≅ Y ⋙ uliftFunctor.{u + 1} :=
-    PresheafOfCategories.isoClassPresheafIsoOfEquivalenceOver.{u, u + 1, u, u + 1} (F := Y)
+  let eY : (CategoryTheory.Functor.isoClassPresheaf qY) ≅ Y ⋙ uliftFunctor.{u + 1} :=
+    CategoryTheory.PresheafOfCategories.isoClassPresheafIsoOfEquivalenceOver.{u, u + 1, u, u + 1} (F := Y)
       (StacksRepresentableCFG.EquivalenceOver.refl qY)
-  let hmG := Functor.isFibredOneMorphism_of_isFiberedInGroupoids hqV
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-  let hmH := Functor.isFibredOneMorphism_of_isFiberedInGroupoids hqY
-    (CatFiberedInGroupoids.homFunctor_comp_p h.hom)
-  let a : p.isoClassPresheaf ⟶ V ⋙ uliftFunctor.{u + 1} := Functor.isoClassMap hmG ≫ eV.hom
-  let b : p.isoClassPresheaf ⟶ Y ⋙ uliftFunctor.{u + 1} := Functor.isoClassMap hmH ≫ eY.hom
+  let hmG := CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids hqV
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+  let hmH := CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids hqY
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)
+  let a : (CategoryTheory.Functor.isoClassPresheaf p) ⟶ V ⋙ uliftFunctor.{u + 1} := CategoryTheory.Functor.isoClassMap hmG ≫ eV.hom
+  let b : (CategoryTheory.Functor.isoClassPresheaf p) ⟶ Y ⋙ uliftFunctor.{u + 1} := CategoryTheory.Functor.isoClassMap hmH ≫ eY.hom
   have hlocI : Presheaf.IsLocallyInjective J a := by
-    let : Presheaf.IsLocallyInjective J (Functor.isoClassMap hmG) :=
-      IsGerbeOver.isLocallyInjective_isoClassMap hg hmG
+    let : Presheaf.IsLocallyInjective J (CategoryTheory.Functor.isoClassMap hmG) :=
+      CategoryTheory.IsGerbeOver.isLocallyInjective_isoClassMap hg hmG
     infer_instance
   have hlocS : Presheaf.IsLocallySurjective J a := by
-    let : Presheaf.IsLocallySurjective J (Functor.isoClassMap hmG) :=
-      IsGerbeOver.isLocallySurjective_isoClassMap hg hmG
+    let : Presheaf.IsLocallySurjective J (CategoryTheory.Functor.isoClassMap hmG) :=
+      CategoryTheory.IsGerbeOver.isLocallySurjective_isoClassMap hg hmG
     infer_instance
   have hVsh := isSheaf_uliftFunctor_of_isAlgebraicSpace B S hS hV
   have hYsh := isSheaf_uliftFunctor_of_isAlgebraicSpace B S hS hY
   -- the factorization of `b` through the locally bijective `a`
   let liftA := J.sheafifyLift a hVsh
-  have hfacA : J.toSheafify p.isoClassPresheaf ≫ liftA = a := J.toSheafify_sheafifyLift a hVsh
+  have hfacA : J.toSheafify (CategoryTheory.Functor.isoClassPresheaf p) ≫ liftA = a := J.toSheafify_sheafifyLift a hVsh
   have hliftIso : IsIso liftA := by
     have hI : Presheaf.IsLocallyInjective J liftA :=
       Presheaf.isLocallyInjective_of_isLocallyInjective_of_isLocallySurjective_fac J a hfacA
     have hS' : Presheaf.IsLocallySurjective J liftA :=
       Presheaf.isLocallySurjective_of_isLocallySurjective_fac J hfacA
     let Psh : Sheaf J (Type (u + 1)) :=
-      ⟨J.sheafify p.isoClassPresheaf, J.sheafify_isSheaf p.isoClassPresheaf⟩
+      ⟨J.sheafify (CategoryTheory.Functor.isoClassPresheaf p), J.sheafify_isSheaf (CategoryTheory.Functor.isoClassPresheaf p)⟩
     let Qsh : Sheaf J (Type (u + 1)) := ⟨V ⋙ uliftFunctor.{u + 1}, hVsh⟩
     let liftSh : Psh ⟶ Qsh := ObjectProperty.homMk liftA
     have hIsoSh : IsIso liftSh := (Sheaf.isLocallyBijective_iff_isIso liftSh).mp ⟨hI, hS'⟩
@@ -219,14 +221,15 @@ theorem exists_twoIso_comp_algebraicSpaceStackMap_of_isGerbeOver
         exact congrArg ULift.down hn }
   -- `g ≫ φ` and `h` name the same sections
   refine ⟨φ, nonempty_iso_of_forall_sectionOfObj_eq B S hS hY _ h fun x => ?_⟩
-  let cls := Functor.isoClassMk p (Functor.Fiber.mk (rfl : p.obj x = p.obj x))
+  let cls := CategoryTheory.Functor.isoClassMk p (Functor.Fiber.mk (rfl : p.obj x = p.obj x))
   have hb : c.app (op (p.obj x)) (a.app (op (p.obj x)) cls) = b.app (op (p.obj x)) cls := by
     rw [← hc]
     rfl
   exact (sectionOfObj_algebraicSpaceStackMap.{u, w} B S hS hV hY φ _
-    (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p g.hom) x)).trans
+    (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) x)).trans
       (congrArg ULift.down hb)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

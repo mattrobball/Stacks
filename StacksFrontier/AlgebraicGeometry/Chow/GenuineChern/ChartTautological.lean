@@ -51,11 +51,11 @@ theorem tautologicalMap_unitSection (U : X.Opens) (x : Γ(E, U)) :
         (op ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U))
         (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase E U x) =
       ((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-        ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x) :=
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x) :=
   (congrArg (fun w =>
       (Stacks.ProjectiveBundleSplitting.tautologicalTwistMap E hqc 1).val.app
         (op ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)) w)
-      (unitSection_pullback_map _ (Scheme.Modules.symmetricAlgebraGen X E) U x)).trans
+      (unitSection_pullback_map _ (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) U x)).trans
     (app_homEquiv_symm _ _ U _)
 
 variable {E hqc} in
@@ -69,7 +69,7 @@ theorem chartIso_inv_degreeSection (U : X.Opens) (hU : IsAffineOpen U)
       (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U) :
     letI := (projectiveBundleTwistData E hqc).chartData.chart_isOpenImmersion U hU
     ((projectiveBundleTwistData E hqc).chartData.chartIso U hU ((1 : ℕ) : ℤ)).inv.val.app (op ⊤)
-        (degreeSection ((schemeSheafGradedAlgebra E hqc).grading U) 1
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((schemeSheafGradedAlgebra E hqc).grading U) 1
           ⟨DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1 a,
             (schemeSheafGradedAlgebra E hqc).of_mem_grading U a⟩) =
       ((projectiveBundleTwistData E hqc).algebra.piece ((1 : ℕ) : ℤ)).val.map (homOfLE h).op

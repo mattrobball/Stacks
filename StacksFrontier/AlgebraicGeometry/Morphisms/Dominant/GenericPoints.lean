@@ -52,11 +52,13 @@ by sobriety.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Set TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Separating a generic point from the image of a quasi-compact morphism -/
 
@@ -110,26 +112,26 @@ private theorem stableUnderGeneralization_singleton_of_mem_genericPoints {S : Ty
 /-- The spectral form of `minPoint_range`, for a morphism of affine schemes presented as
 `Spec.map` of a ring map. -/
 private theorem specMap_minPoint_range {A B : CommRingCat} (φ : A ⟶ B)
-    (p : Spec A) (hp : p.asIdeal ∈ minimalPrimes A)
-    (hcl : p ∈ closure (Set.range (Spec.map φ))) :
-    p ∈ Set.range (Spec.map φ) := by
+    (p : AlgebraicGeometry.Spec A) (hp : p.asIdeal ∈ minimalPrimes A)
+    (hcl : p ∈ closure (Set.range (AlgebraicGeometry.Spec.map φ))) :
+    p ∈ Set.range (AlgebraicGeometry.Spec.map φ) := by
   change (p : PrimeSpectrum A) ∈
     closure (Set.range (PrimeSpectrum.comap φ.hom)) at hcl
   exact minPoint_range φ.hom p hp hcl
 
 /-- A generic point of the target lying in an affine open corresponds to a minimal prime of the
 ring of sections. -/
-private theorem isoSpec_mem_minimalPrimes_of_mem_genericPoints {S : Scheme} {U : S.Opens}
-    (hU : IsAffineOpen U) {η : S} (hη : η ∈ genericPoints S) (hηU : η ∈ U) :
+private theorem isoSpec_mem_minimalPrimes_of_mem_genericPoints {S : AlgebraicGeometry.Scheme} {U : S.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {η : S} (hη : η ∈ genericPoints S) (hηU : η ∈ U) :
     (hU.isoSpec.hom ⟨η, hηU⟩).asIdeal ∈ minimalPrimes Γ(S, U) := by
-  let ηU : (↑U : Scheme) := ⟨η, hηU⟩
-  let p : Spec Γ(S, U) := hU.isoSpec.hom ηU
+  let ηU : (↑U : AlgebraicGeometry.Scheme) := ⟨η, hηU⟩
+  let p : AlgebraicGeometry.Spec Γ(S, U) := hU.isoSpec.hom ηU
   have hpStable : StableUnderGeneralization ({p} : Set (PrimeSpectrum Γ(S, U))) := by
     intro x y hy hx
     obtain rfl := Set.mem_singleton_iff.mp hx
     have hyU : hU.isoSpec.inv y ⤳ ηU := by
-      simpa [p] using hy.map (Scheme.Hom.continuous hU.isoSpec.inv)
-    have hyS : U.ι (hU.isoSpec.inv y) ⤳ η := hyU.map (Scheme.Hom.continuous U.ι)
+      simpa [p] using hy.map (AlgebraicGeometry.Scheme.Hom.continuous hU.isoSpec.inv)
+    have hyS : U.ι (hU.isoSpec.inv y) ⤳ η := hyU.map (AlgebraicGeometry.Scheme.Hom.continuous U.ι)
     have hyEtaU : hU.isoSpec.inv y = ηU :=
       Subtype.ext (stableUnderGeneralization_singleton_of_mem_genericPoints hη hyS rfl)
     refine hU.isoSpec.schemeIsoToHomeo.symm.injective ?_
@@ -139,12 +141,12 @@ private theorem isoSpec_mem_minimalPrimes_of_mem_genericPoints {S : Scheme} {U :
 
 /-- Over an affine open `U`, a point of `U` given by a minimal prime of `Γ(S, U)` that lies in
 the closure of the image of a morphism from an affine scheme lies in that image. -/
-private theorem mem_range_of_mem_closure_of_isAffineOpen {S : Scheme} {U : S.Opens}
-    (hU : IsAffineOpen U) {R : CommRingCat} (l : Spec R ⟶ (↑U : Scheme)) (y : (↑U : Scheme))
+private theorem mem_range_of_mem_closure_of_isAffineOpen {S : AlgebraicGeometry.Scheme} {U : S.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {R : CommRingCat} (l : AlgebraicGeometry.Spec R ⟶ (↑U : AlgebraicGeometry.Scheme)) (y : (↑U : AlgebraicGeometry.Scheme))
     (hy : (hU.isoSpec.hom y).asIdeal ∈ minimalPrimes Γ(S, U))
     (hcl : y ∈ closure (Set.range l)) : y ∈ Set.range l := by
-  let p : Spec Γ(S, U) := hU.isoSpec.hom y
-  let hAffine : Spec R ⟶ Spec Γ(S, U) := l ≫ hU.isoSpec.hom
+  let p : AlgebraicGeometry.Spec Γ(S, U) := hU.isoSpec.hom y
+  let hAffine : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec Γ(S, U) := l ≫ hU.isoSpec.hom
   have hAffineRange : Set.range hAffine = hU.isoSpec.hom '' Set.range l := by
     rw [← Set.range_comp]
     rfl
@@ -152,14 +154,14 @@ private theorem mem_range_of_mem_closure_of_isAffineOpen {S : Scheme} {U : S.Ope
     rw [hAffineRange]
     exact (image_closure_subset_closure_image
       (f := hU.isoSpec.hom) hU.isoSpec.hom.continuous) ⟨y, hcl, rfl⟩
-  obtain ⟨ψ, hψ⟩ := Spec.map_surjective hAffine
+  obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.Spec.map_surjective hAffine
   obtain ⟨x, hx⟩ := specMap_minPoint_range ψ p hy (by rwa [hψ])
   have hxAffine : hAffine x = p := by rwa [← hψ]
   have hx' : hU.isoSpec.hom (l x) = hU.isoSpec.hom y := by
     simpa [hAffine, p] using hxAffine
   refine ⟨x, hU.isoSpec.schemeIsoToHomeo.injective ?_⟩
-  change Scheme.homeoOfIso hU.isoSpec (l x) = Scheme.homeoOfIso hU.isoSpec y
-  rwa [Scheme.homeoOfIso_apply]
+  change AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec (l x) = AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec y
+  rwa [AlgebraicGeometry.Scheme.homeoOfIso_apply]
 
 /-- A generic point of an irreducible component of the target lying in the closure of the image
 of a quasi-compact morphism already lies in that image.
@@ -169,18 +171,18 @@ The point is pulled into an affine open `U` of the target, where it is a minimal
 of `U` the image of an affine scheme, so the situation becomes a ring map whose image has the
 minimal prime in its closure, and `minPoint_range` applies. -/
 private theorem qc_genericPoint_mem_range_of_mem_closure
-    {X S : Scheme} (f : X ⟶ S) [QuasiCompact f]
+    {X S : AlgebraicGeometry.Scheme} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
     (η : S) (hη : η ∈ genericPoints S)
     (hηcl : η ∈ closure (Set.range f)) :
     η ∈ Set.range f := by
   let i := S.affineCover.idx η
   let U : S.Opens := (S.affineCover.f i).opensRange
-  have hU : IsAffineOpen U := isAffineOpen_opensRange (S.affineCover.f i)
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_opensRange (S.affineCover.f i)
   have hηU : η ∈ U := by
     simpa [U] using S.affineCover.covers η
   obtain ⟨R, g, hg⟩ :=
-    (isCompact_iff_exists (U := f ⁻¹ᵁ U)).mp (f.isCompact_preimage hU.isCompact)
-  let h : Spec R ⟶ S := g ≫ f
+    (AlgebraicGeometry.isCompact_iff_exists (U := f ⁻¹ᵁ U)).mp (f.isCompact_preimage hU.isCompact)
+  let h : AlgebraicGeometry.Spec R ⟶ S := g ≫ f
   have hrange : Set.range h = Set.range f ∩ (U : Set S) := by
     change Set.range (f ∘ g) = _
     rw [Set.range_comp, hg]
@@ -192,13 +194,13 @@ private theorem qc_genericPoint_mem_range_of_mem_closure
   have hsub : Set.range h ⊆ Set.range U.ι := by
     rw [hrange]
     exact fun z hz => ⟨⟨z, hz.2⟩, rfl⟩
-  let l : Spec R ⟶ (↑U : Scheme) := IsOpenImmersion.lift U.ι h hsub
-  have hlift : l ≫ U.ι = h := IsOpenImmersion.lift_fac U.ι h hsub
+  let l : AlgebraicGeometry.Spec R ⟶ (↑U : AlgebraicGeometry.Scheme) := AlgebraicGeometry.IsOpenImmersion.lift U.ι h hsub
+  have hlift : l ≫ U.ι = h := AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι h hsub
   have hImage : U.ι '' Set.range l = Set.range h := by
     rw [← Set.range_comp]
     change Set.range (l ≫ U.ι) = Set.range h
     rw [hlift]
-  have hηUcl : (⟨η, hηU⟩ : (↑U : Scheme)) ∈ closure (Set.range l) := by
+  have hηUcl : (⟨η, hηU⟩ : (↑U : AlgebraicGeometry.Scheme)) ∈ closure (Set.range l) := by
     rw [U.ι.isOpenEmbedding.toIsEmbedding.closure_eq_preimage_closure_image]
     change U.ι ⟨η, hηU⟩ ∈ closure (U.ι '' Set.range l)
     rwa [hImage]
@@ -217,7 +219,7 @@ component is not in the image of a quasi-compact morphism of schemes, it has
 an open neighbourhood with empty inverse image. -/
 @[stacks 02NE, ega "IV 9.7.5.1" "more general"]
 theorem exists_open_nhds_disjoint_range_of_quasiCompact
-    {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
     (η : S) (hη : η ∈ genericPoints S) (hηf : η ∉ Set.range f) :
     ∃ V : S.Opens, η ∈ V ∧ f ⁻¹ᵁ V = ⊥ := by
   let V : S.Opens := ⟨(closure (Set.range f))ᶜ, isClosed_closure.isOpen_compl⟩
@@ -225,16 +227,16 @@ theorem exists_open_nhds_disjoint_range_of_quasiCompact
   rw [eq_bot_iff]
   intro x hx
   have hxV : f x ∉ closure (Set.range f) := by
-    simpa [Scheme.Hom.mem_preimage, V, Set.mem_compl_iff] using hx
+    simpa [AlgebraicGeometry.Scheme.Hom.mem_preimage, V, Set.mem_compl_iff] using hx
   exact (hxV (subset_closure ⟨x, rfl⟩)).elim
 
 /-- **Stacks Project, Tag 01RL.** A quasi-compact morphism of schemes is dominant if and only if
 its image contains every generic point of an irreducible component of the target. -/
 @[stacks 01RL, ega "IV 1.1.5" "a) <=> b)", ega "I 6.6.5"]
-theorem isDominant_iff_genericPoints_subset_range {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] :
-    IsDominant f ↔ genericPoints S ⊆ Set.range f := by
-  rw [isDominant_iff, DenseRange]
+theorem isDominant_iff_genericPoints_subset_range {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.IsDominant f ↔ genericPoints S ⊆ Set.range f := by
+  rw [AlgebraicGeometry.isDominant_iff, DenseRange]
   constructor
   · intro hf η hη
     by_contra hηf
@@ -250,7 +252,7 @@ end QuasiCompact
 /-- If a dominant morphism of schemes has only finitely many irreducible components, then the
 closures of the images of chosen generic points of those components cover the target. -/
 theorem iUnion_closure_image_genericPoints_eq_univ
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsDominant f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsDominant f]
     (hfinite : (irreducibleComponents X).Finite)
     (ξ : irreducibleComponents X → X)
     (hξ : ∀ Z, IsGenericPoint (ξ Z) (Z : Set X)) :
@@ -270,7 +272,7 @@ theorem iUnion_closure_image_genericPoints_eq_univ
 /-- The closures of the images of the generic points of the finitely many irreducible components
 of the source of a dominant morphism cover the target. -/
 private theorem iUnion_closure_genericPoint_eq_univ
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsDominant f] (hfinite : (irreducibleComponents X).Finite) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsDominant f] (hfinite : (irreducibleComponents X).Finite) :
     (⋃ Z : irreducibleComponents X, closure ({f Z.property.1.genericPoint} : Set S)) = Set.univ :=
   iUnion_closure_image_genericPoints_eq_univ f hfinite _
     fun Z => Z.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _
@@ -281,9 +283,9 @@ components is dominant if and only if its image contains the generic point of ev
 component of the target. -/
 @[stacks 01RM "dominant_iff_generic_points_in_image"]
 lemma isDominant_iff_genericPoint_mem_range
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [Finite (irreducibleComponents X)] :
-      IsDominant f ↔
+      AlgebraicGeometry.IsDominant f ↔
       ∀ Z : irreducibleComponents S, Z.property.1.genericPoint ∈ Set.range f := by
   classical
   constructor
@@ -299,7 +301,7 @@ lemma isDominant_iff_genericPoint_mem_range
         (closure_singleton_eq_of_subset Z.property hsub ▸ isGenericPoint_closure).eq
       (genericPoints.isGenericPoint_ofComponent Z)⟩
   · intro himg
-    rw [isDominant_iff, denseRange_iff_closure_range]
+    rw [AlgebraicGeometry.isDominant_iff, denseRange_iff_closure_range]
     apply Set.eq_univ_of_univ_subset
     rw [← genericPoints.closure]
     apply closure_mono
@@ -313,7 +315,7 @@ lemma isDominant_iff_genericPoint_mem_range
 finitely many irreducible components in its target. -/
 @[stacks 01RM "finite_irreducible_components_target"]
 theorem finite_irreducibleComponents_of_isDominant
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsDominant f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsDominant f]
     (hX : (irreducibleComponents X).Finite) :
     (irreducibleComponents S).Finite := by
   classical
@@ -336,3 +338,4 @@ theorem finite_irreducibleComponents_of_isDominant
   exact ⟨Z, closure_singleton_eq_of_subset hT hTU⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -97,15 +97,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LR](https://stacks.math.columbia.edu/tag/03LR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X U R Y : AlgebraicSpaces B S hS} (τ : U ⟶ X) (hτ : IsEtale B S hS τ.hom)
     {ρ : R ⟶ X} (hρ : IsEtale B S hS ρ.hom) (θ : R ⟶ U) (hθ : θ ≫ τ = ρ) (f : X ⟶ Y)
 
@@ -273,3 +275,4 @@ theorem directImageEtaleRestrictionParallel_sectionsIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

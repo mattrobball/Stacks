@@ -48,7 +48,7 @@ chaotic site taking sections over a stage preserves quasi-isomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Stacks.PresheafOfModules CountableMilnorTower
+open CategoryTheory Opposite Limits Stacks.PresheafOfModules _root_.Stacks.CountableMilnorTower
 
 universe u
 
@@ -91,18 +91,18 @@ theorem quasiIso_sectionsTowerMap_app
 
 section Milnor
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
-variable (ℬ : DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := LiftedNat.{u}) R))
+variable (ℬ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := LiftedNat.{u}) R))
 
 /-- **The augmentation of the global sections into the Milnor model** of the tower of complexes
 of sections: the map `Γ(M) ⟶ Milnor(n ↦ M(n))` given by the legs of the limit cone. -/
-def milnorAug (M : DifferentialGradedModule.{u, u, u} ℬ) :
+def milnorAug (M : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) :
     (dgGlobalSections R ℬ).obj M ⟶ countableMilnorFunctor.obj (sectionsTower R M.complex) :=
   TowerAugmentation.augmentationMap (TowerAugmentation.ofCone (sectionsTowerCone R M.complex))
 
 /-- The global sections of a homomorphism are compatible with the legs of the limit cones. -/
-theorem dgGlobalSections_map_π {M N : DifferentialGradedModule.{u, u, u} ℬ} (f : M ⟶ N)
+theorem dgGlobalSections_map_π {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ} (f : M ⟶ N)
     (n : ℕ) :
     (dgGlobalSections R ℬ).map f ≫ (sectionsTowerCone R N.complex).π.app (op n) =
       (sectionsTowerCone R M.complex).π.app (op n) ≫
@@ -111,7 +111,7 @@ theorem dgGlobalSections_map_π {M N : DifferentialGradedModule.{u, u, u} ℬ} (
   exact limMap_π _ _
 
 /-- **Naturality of the augmentation into the Milnor model.** -/
-theorem milnorAug_naturality {M N : DifferentialGradedModule.{u, u, u} ℬ} (f : M ⟶ N) :
+theorem milnorAug_naturality {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ} (f : M ⟶ N) :
     (dgGlobalSections R ℬ).map f ≫ milnorAug R ℬ N =
       milnorAug R ℬ M ≫ countableMilnorFunctor.map (sectionsTowerMap R f.toHomologicalComplex) :=
   TowerAugmentation.augmentationMap_naturality
@@ -121,7 +121,7 @@ theorem milnorAug_naturality {M N : DifferentialGradedModule.{u, u, u} ℬ} (f :
 
 /-- **For a graded injective K-injective module the augmentation into the Milnor model is a
 quasi-isomorphism**: the transition maps of its tower of sections are surjective. -/
-theorem quasiIso_milnorAug_of_isDGInjective {I : DifferentialGradedModule.{u, u, u} ℬ}
+theorem quasiIso_milnorAug_of_isDGInjective {I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
     (hI : IsDGInjective I) : QuasiIso (milnorAug R ℬ I) := by
   have := epi_sectionsTower_map R I.complex
     (fun k _ _ h => surjective_sections_map_of_isDGInjective hI k h)
@@ -130,24 +130,24 @@ theorem quasiIso_milnorAug_of_isDGInjective {I : DifferentialGradedModule.{u, u,
 /-- The source `Qh(K(Γ)(M))` of the comparison map of the derived global sections at a module `M`
 is the class `Q(Γ(M))` of the complex of global sections: the component of
 `DerivedCategory.quotientCompQhIso` at `Γ(M)`. -/
-def derivedGlobalSectionsAuxIso (M : DifferentialGradedModule.{u, u, u} ℬ) :
+def derivedGlobalSectionsAuxIso (M : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) :
     (derivedGlobalSectionsAux R ℬ).obj
-        ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M) ≅
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M) ≅
       DerivedCategory.Q.obj ((dgGlobalSections R ℬ).obj M) :=
   (DerivedCategory.quotientCompQhIso (ModuleCat.{u} R)).app ((dgGlobalSections R ℬ).obj M)
 
 /-- The identification `Qh(K(Γ)(M)) ≅ Q(Γ(M))` is the component of
 `DerivedCategory.quotientCompQhIso`. -/
-theorem derivedGlobalSectionsAuxIso_hom (M : DifferentialGradedModule.{u, u, u} ℬ) :
+theorem derivedGlobalSectionsAuxIso_hom (M : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) :
     (derivedGlobalSectionsAuxIso R ℬ M).hom =
       (DerivedCategory.quotientCompQhIso (ModuleCat.{u} R)).hom.app
         ((dgGlobalSections R ℬ).obj M) := rfl
 
 /-- Naturality of the identification `Qh(K(Γ)(M)) ≅ Q(Γ(M))`. -/
-theorem derivedGlobalSectionsAuxIso_hom_naturality {M N : DifferentialGradedModule.{u, u, u} ℬ}
+theorem derivedGlobalSectionsAuxIso_hom_naturality {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
     (f : M ⟶ N) :
     (derivedGlobalSectionsAux R ℬ).map
-        ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).map f) ≫
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).map f) ≫
         (derivedGlobalSectionsAuxIso R ℬ N).hom =
       (derivedGlobalSectionsAuxIso R ℬ M).hom ≫
         DerivedCategory.Q.map ((dgGlobalSections R ℬ).map f) :=
@@ -159,18 +159,18 @@ attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective in
 right differential graded `ℬ`-module `M` there is an isomorphism `ψ` from `RΓ(M)` to the class
 of the Milnor model of the tower `n ↦ M(n)` of complexes of sections, such that the comparison
 map `Qh(Γ(M)) ⟶ RΓ(M)` followed by `ψ` is the class of the augmentation `milnorAug`. -/
-theorem exists_milnorIso (M : DifferentialGradedModule.{u, u, u} ℬ) :
+theorem exists_milnorIso (M : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) :
     ∃ ψ : (derivedGlobalSections R ℬ).obj ((toDerivedCategory.{u, u, u} ℬ).obj
-        ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M)) ≅
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M)) ≅
         DerivedCategory.Q.obj (countableMilnorFunctor.obj (sectionsTower R M.complex)),
       (derivedGlobalSectionsUnit R ℬ).app
-          ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M) ≫ ψ.hom =
+          ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M) ≫ ψ.hom =
         (derivedGlobalSectionsAuxIso R ℬ M).hom ≫ DerivedCategory.Q.map (milnorAug R ℬ M) := by
-  obtain ⟨I, f, hf, hG, hK⟩ : ∃ (I : DifferentialGradedModule.{u, u, u} ℬ) (f : M ⟶ I),
+  obtain ⟨I, f, hf, hG, hK⟩ : ∃ (I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) (f : M ⟶ I),
       QuasiIso f.toHomologicalComplex ∧ GradedInjective I ∧ IsKInjective I :=
     hasKInjectiveResolutions_dg.{u, u, u} (X := constRingedSite LiftedNat.{u} R) ℬ M
   have hI : IsDGInjective I := ⟨hG, hK⟩
-  let q := DifferentialGradedModule.HomotopyCategory.quotient ℬ
+  let q := SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ
   let T := sectionsTowerMap R f.toHomologicalComplex
   have hTQ : IsIso (DerivedCategory.Q.map (countableMilnorFunctor.map T)) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]

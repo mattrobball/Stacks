@@ -16,9 +16,10 @@ fppf covering of a compact scheme can be refined by a finite one.
 * `AlgebraicGeometry.FormalSpace.isQuasiCompactObject_over_of_compact_scheme`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w w₁ w₂
 
@@ -26,7 +27,7 @@ namespace AlgebraicGeometry.FormalSpace
 
 public theorem isQuasiCompactObject_of_compact_scheme (B : BigFppfSite.{u})
     (T : B.Schemes) [CompactSpace (B.inclusion.obj T)] :
-    B.topology.IsQuasiCompactObject T := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject B.topology T) := by
   intro 𝒰 h𝒰
   obtain ⟨E, hE, hER⟩ := Space.exists_covering_refining_sieve B h𝒰
   have hEfp' : (E.map B.inclusion).presieve₀ ∈
@@ -72,7 +73,7 @@ public theorem isQuasiCompactObject_over_of_compact_scheme
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj U)] :
-    (BigFppfOver.topology B S hS).IsQuasiCompactObject U := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) U) := by
   intro 𝒰 h𝒰
   let 𝒰' : PreZeroHypercover U.left := {
     I₀ := 𝒰.I₀
@@ -116,3 +117,4 @@ public theorem isQuasiCompactObject_over_of_compact_scheme
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

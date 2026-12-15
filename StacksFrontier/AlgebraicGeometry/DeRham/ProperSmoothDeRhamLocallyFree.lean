@@ -76,7 +76,7 @@ main results mention no derived category.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open Stacks.DeRhamDirectImage RingedSpaceModuleAdjunction
+open Stacks.DeRhamDirectImage _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -230,7 +230,7 @@ theorem exists_isPullback_noetherian_algebraRat_properSmooth [Algebra ℚ A] [Is
       (Y' : Scheme.{u}) (h' : Y' ⟶ Spec R') (q : X ⟶ Y'),
       IsProper h' ∧ Smooth h' ∧ IsPullback q f h' (Spec.map ψ) := by
   obtain ⟨R, _, φ, Y, h, q', _, -, hpr, hsm, hpb⟩ :=
-    HodgeSpreadingOut.exists_isPullback_finiteType_properSmooth A f
+    AlgebraicGeometry.HodgeSpreadingOut.exists_isPullback_finiteType_properSmooth A f
   have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   let S : Submonoid R := Submonoid.map (Int.castRingHom R) (nonZeroDivisors ℤ)
   let R' : CommRingCat.{u} := CommRingCat.of (Localization S)
@@ -310,17 +310,17 @@ def deRhamCohomologySheafRestrictIso (p : X ⟶ Y) (g : U ⟶ Y) [IsOpenImmersio
     deRhamCohomologySheaf (pullback.snd p g) n ≅
       (Scheme.Modules.restrictFunctor g).obj (deRhamCohomologySheaf p n) :=
   have : PreservesFiniteLimits (modulePullback g.toLRSHom.toShHom) :=
-    preservesFiniteLimits_modulePullback_of_isOpenImmersion g
+    AlgebraicGeometry.preservesFiniteLimits_modulePullback_of_isOpenImmersion g
   have : PreservesFiniteColimits (modulePullback g.toLRSHom.toShHom) :=
-    preservesFiniteColimits_modulePullback_of_isOpenImmersion g
+    AlgebraicGeometry.preservesFiniteColimits_modulePullback_of_isOpenImmersion g
   (DerivedCategory.homologyFunctor _ n).mapIso
-      (DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso (pullback.snd p g) ≪≫
+      (AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso (pullback.snd p g) ≪≫
         (deRhamUnboundedBaseChangeIsoOfIsPullback p g _ _ (IsPullback.of_hasPullback p g)).symm ≪≫
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           g.toLRSHom.toShHom).mapIso
-          (DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso p).symm ≪≫
-        (SpecField.derivedPullbackMapDerivedIso g.toLRSHom.toShHom).app _) ≪≫
-    ((modulePullback g.toLRSHom.toShHom).mapDerivedCategoryHomologyIso n).app _ ≪≫
+          (AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso p).symm ≪≫
+        (AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso g.toLRSHom.toShHom).app _) ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePullback g.toLRSHom.toShHom) n)).app _ ≪≫
     (Scheme.Modules.restrictFunctorIsoPullback g).symm.app _
 
 /-- **Stacks Project, Tag 0FMN, finite local freeness, from the Artinian case.** Let
@@ -339,14 +339,14 @@ theorem isLocallyFree_deRhamCohomologySheaf_of_artinian (hArt : ArtinianDeRhamLo
     {S : Scheme.{u}} {R : CommRingCat.{u}} [Algebra ℚ R] (f : X ⟶ Y) (g : Y ⟶ S)
     (σ : S ⟶ Spec R) [IsProper f] [Smooth f] (q : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (deRhamCohomologySheaf f q) := by
-  rw [← Scheme.Modules.isFiniteLocallyFree_iff]
+  rw [← AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff]
   let 𝒰 := Y.affineOpenCover
-  refine Scheme.Modules.isFiniteLocallyFree_of_isOpenImmersion_cover 𝒰.f
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_isOpenImmersion_cover 𝒰.f
     𝒰.openCover.iSup_opensRange fun j => ?_
   let ρ : R ⟶ 𝒰.X j := Spec.preimage (𝒰.f j ≫ g ≫ σ)
   let : Algebra ℚ (𝒰.X j) := (ρ.hom.comp (algebraMap ℚ R)).toAlgebra
-  exact Scheme.Modules.IsFiniteLocallyFree.of_iso (deRhamCohomologySheafRestrictIso f (𝒰.f j) q)
-    ((Scheme.Modules.isFiniteLocallyFree_iff _).2
+  exact AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso (deRhamCohomologySheafRestrictIso f (𝒰.f j) q)
+    ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).2
       (isFiniteLocallyFree_deRhamCohomologySheaf_of_affine_of_algebraRat
         (pullback.snd f (𝒰.f j)) hArt q))
 

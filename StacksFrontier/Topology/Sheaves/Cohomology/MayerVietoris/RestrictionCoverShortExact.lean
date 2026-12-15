@@ -80,7 +80,7 @@ nothing, and is the form the derived-category assertion of Tag 08BV needs.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 

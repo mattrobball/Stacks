@@ -53,47 +53,49 @@ schemes.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphisms between two objects of a fibre form a small type** when the `Isom` sheaves of
 the category fibred in groupoids are algebraic spaces (condition (2) of Stacks 045G). -/
 theorem small_fiber_hom_of_isAlgebraicSpaceIsomPresheaf
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
     (h : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) {U : BigFppfOver B S hS}
     (x y : 𝒳.val.p.Fiber U) : Small.{u} (x ⟶ y) := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   obtain ⟨F, -, ⟨e⟩⟩ := h U x y
   let o : Over U.left := (Over.iteratedSliceForward U).obj (Over.mk (𝟙 U))
   -- the value of `Isom(x, y)` at `o` is small, being in bijection with a value of `F`
-  have h₁ : Small.{u} ((𝒳.val.p.isomPresheaf x y).obj
+  have h₁ : Small.{u} (((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).obj
       (op ((Over.iteratedSliceBackward U).obj o))) :=
     ⟨⟨F.obj (op o), ⟨Equiv.ulift.symm.trans ((e.app (op o)).toEquiv.symm.trans Equiv.ulift)⟩⟩⟩
   -- the object of `Over U` it lies over is the identity of `U`, up to isomorphism
   let i : Over.mk (𝟙 U) ≅ (Over.iteratedSliceBackward U).obj o :=
     (Over.iteratedSliceEquiv U).unitIso.app (Over.mk (𝟙 U))
-  have h₂ : Small.{u} ((𝒳.val.p.isomPresheaf x y).obj (op (Over.mk (𝟙 U)))) :=
-    small_map ((𝒳.val.p.isomPresheaf x y).mapIso i.op).toEquiv.symm
+  have h₂ : Small.{u} (((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).obj (op (Over.mk (𝟙 U)))) :=
+    small_map (((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).mapIso i.op).toEquiv.symm
   -- there `Isom(x, y)` is `Mor(x, y)`, whose sections are the morphisms of the fibre
-  have h₃ : Small.{u} ((𝒳.val.p.morPresheaf x y).obj (op (Over.mk (𝟙 U)))) :=
+  have h₃ : Small.{u} (((CategoryTheory.Functor.morPresheaf 𝒳.val.p x y)).obj (op (Over.mk (𝟙 U)))) :=
     small_map ((isomPresheafIsoMorPresheaf 𝒳.val.p 𝒳.isFiberedInGroupoids x y).app
       (op (Over.mk (𝟙 U)))).toEquiv.symm
-  have : Small.{u} (𝒳.val.p.pullbackFiber x (𝟙 U) ⟶ 𝒳.val.p.pullbackFiber y (𝟙 U)) := h₃
-  exact small_map (Iso.homCongr (Functor.pullbackFiberIdIso x).symm
-    (Functor.pullbackFiberIdIso y).symm)
+  have : Small.{u} ((CategoryTheory.Functor.pullbackFiber 𝒳.val.p x (𝟙 U)) ⟶ (CategoryTheory.Functor.pullbackFiber 𝒳.val.p y (𝟙 U))) := h₃
+  exact small_map (Iso.homCongr (CategoryTheory.Functor.pullbackFiberIdIso x).symm
+    (CategoryTheory.Functor.pullbackFiberIdIso y).symm)
 
 /-- **The total category is locally small** when the `Isom` sheaves are algebraic spaces: a
 morphism `a ⟶ b` is its image `g` in the site together with the vertical morphism through which it
 factors over the chosen cartesian lift of `g` at `b`, and both range over small types. -/
 theorem locallySmall_of_isAlgebraicSpaceIsomPresheaf
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
     (h : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) : LocallySmall.{u} 𝒳.val.obj := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   refine ⟨fun a b => ?_⟩
@@ -127,18 +129,18 @@ theorem locallySmall_of_isAlgebraicSpaceIsomPresheaf
 whatever the universe of its morphisms: its diagonal is representable by algebraic spaces. -/
 theorem locallySmall_of_isAlgebraicStack {𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS)}
     (h : IsAlgebraicStack.{u, w} B S hS 𝒳) : LocallySmall.{u} 𝒳.obj :=
-  locallySmall_of_isAlgebraicSpaceIsomPresheaf B S hS (CatFiberedInGroupoids.mk 𝒳 h.1)
+  locallySmall_of_isAlgebraicSpaceIsomPresheaf B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h.1)
     ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS
-      (CatFiberedInGroupoids.mk 𝒳 h.1)).mp h.2.2.1)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h.1)).mp h.2.2.1)
 
 /-- **The small model of an algebraic stack is an algebraic stack**, by Stacks 03YQ in independent
 universes. -/
 theorem isAlgebraicStack_shrinkHoms {𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS)}
     (h : IsAlgebraicStack.{u, w} B S hS 𝒳) :
     letI := locallySmall_of_isAlgebraicStack B S hS h
-    IsAlgebraicStack.{u, w} B S hS (𝒳.shrinkHoms.{u}) :=
+    IsAlgebraicStack.{u, w} B S hS ((CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒳)) :=
   let := locallySmall_of_isAlgebraicStack B S hS h
-  isAlgebraicStack_of_equivalenceOver B S hS (BasedCategory.shrinkHomsEquivalenceOver 𝒳) h
+  isAlgebraicStack_of_equivalenceOver B S hS (CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver 𝒳) h
 
 /-- **The small model of an algebraic stack**, as an object of the 2-category of algebraic stacks
 of Stacks 03YP: its total category is that of the given algebraic stack with the hom types
@@ -147,7 +149,7 @@ noncomputable def AlgebraicStacks.smallModel
     (𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS))
     (h : IsAlgebraicStack.{u, w} B S hS 𝒳) : AlgebraicStacks.{u, w} B S hS :=
   letI := locallySmall_of_isAlgebraicStack B S hS h
-  ⟨CatFiberedInGroupoids.mk (𝒳.shrinkHoms.{u}) (isAlgebraicStack_shrinkHoms B S hS h).1,
+  ⟨CategoryTheory.CatFiberedInGroupoids.mk ((CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒳)) (isAlgebraicStack_shrinkHoms B S hS h).1,
     isAlgebraicStack_shrinkHoms B S hS h⟩
 
 /-- **An algebraic stack is equivalent over the site to its small model.** -/
@@ -156,8 +158,9 @@ noncomputable def AlgebraicStacks.smallModelEquivalenceOver
     (h : IsAlgebraicStack.{u, w} B S hS 𝒳) :
     StacksRepresentableCFG.EquivalenceOver 𝒳.p (smallModel B S hS 𝒳 h).val.val.p :=
   letI := locallySmall_of_isAlgebraicStack B S hS h
-  BasedCategory.shrinkHomsEquivalenceOver 𝒳
+  CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver 𝒳
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

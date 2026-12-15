@@ -218,7 +218,7 @@ restriction is used, and `x ∉ 𝔪` makes `𝔭 + (x) = ⊤`, which has no min
 @[stacks 0CN5 "Stated over an arbitrary Noetherian ring for an arbitrary `x`: the source's \
   locality is unused, and `x ∈ 𝔪` is implied to the extent it matters by `𝔮` being a minimal \
   prime over `𝔭 + (x)`."]
-public theorem exists_mem_associatedPrimes_quotSMulTop_pow_of_mem_minimalPrimes {R : Type*}
+public theorem _root_.Stacks.exists_mem_associatedPrimes_quotSMulTop_pow_of_mem_minimalPrimes {R : Type*}
     [CommRing R] [IsNoetherianRing R] {M : Type*} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (x : R) {p q : Ideal R} (hp : p ∈ associatedPrimes R M)
     (hq : q ∈ (p + Ideal.span {x}).minimalPrimes) :

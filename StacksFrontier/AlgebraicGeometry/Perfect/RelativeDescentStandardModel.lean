@@ -162,9 +162,10 @@ model, not a further part of the tag's statement.
 * [Stacks Project, Tag 0DI7](https://stacks.math.columbia.edu/tag/0DI7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPullbackComparison)
@@ -381,3 +382,4 @@ theorem affinePullbackComparison_fac (M : CochainComplex (ModuleCat.{u} R) ℤ) 
 end AlgebraicGeometry.StandardModel
 
 end
+end Stacks

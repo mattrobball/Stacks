@@ -65,7 +65,8 @@ in this library: `AlgebraicGeometry.Space.IsQuasiCompact` (Stacks 03HE),
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -106,33 +107,34 @@ end Algebra
 /-! ### An fpqc covering of the big fppf site by affine objects -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A finite family of morphisms of affine objects of the big fppf site of `S`, whose
 underlying family of morphisms of schemes is an fpqc covering, is an fpqc covering of
 algebraic spaces over `S` after Yoneda. -/
 theorem isFpqcCovering_yoneda_map_of_mem_fpqcPrecoverage {ι : Type (u + 1)} [Finite ι]
     {V : BigFppfOver B S hS} (U : ι → BigFppfOver B S hS) (b : ∀ i, U i ⟶ V)
-    (hU : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (U i)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U i)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hmem : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (U i))
       (fun i ↦ (BigFppfOver.toScheme B S hS).map (b i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V)) :
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V)) :
     IsFpqcCovering B S hS (fun i ↦ yoneda.map (b i)) := by
   let G := BigFppfOver.toScheme B S hS
   let Af := BigAffineFppf.inclusion B S hS
-  have hflat : ∀ i, Flat (G.map (b i)) := ((Scheme.ofArrows_mem_precoverage_iff _).mp hmem.2).2
+  have hflat : ∀ i, AlgebraicGeometry.Flat (G.map (b i)) := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp hmem.2).2
   refine ⟨fun i ↦ isFlat_yoneda_map B S hS (b i) (hflat i), fun T g ↦ ?_⟩
   let h : Af.obj T ⟶ V := yoneda.preimage g
   have hg : yoneda.map h = g := yoneda.map_preimage _
   have sq (i : ι) := (IsPullback.of_hasPullback h (b i)).map G
-  have : IsAffine (G.obj V) := hV
-  have : IsAffine (G.obj (Af.obj T)) := T.property
-  have hW (i : ι) : IsAffine (G.obj (pullback h (b i))) :=
+  have : AlgebraicGeometry.IsAffine (G.obj V) := hV
+  have : AlgebraicGeometry.IsAffine (G.obj (Af.obj T)) := T.property
+  have hW (i : ι) : AlgebraicGeometry.IsAffine (G.obj (Limits.pullback h (b i))) :=
     have := hU i
     .of_isIso (sq i).isoPullback.hom
-  let W (i : ι) : BigAffineFppf B S hS := ⟨pullback h (b i), hW i⟩
+  let W (i : ι) : BigAffineFppf B S hS := ⟨Limits.pullback h (b i), hW i⟩
   let E : PreZeroHypercover.{u + 1} T :=
     ⟨ι, W, fun i ↦ ObjectProperty.homMk (pullback.fst h (b i))⟩
   refine ⟨E, inferInstanceAs (Finite ι), ?_, fun i ↦ ⟨i, yoneda.map (pullback.snd h (b i)), ?_⟩⟩
@@ -148,38 +150,39 @@ end AlgebraicGeometry.Space
 /-! ### The covering of `Spec A` by `Spec A^∧` and the `Spec A_t`, `t ∈ I` -/
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] (I : Ideal A) (hA : B.Contains (Spec (.of A)))
-  (s : Spec (.of A) ⟶ S) {k : ℕ} (t : Fin k → A)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] (I : Ideal A) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  (s : AlgebraicGeometry.Spec (.of A) ⟶ S) {k : ℕ} (t : Fin k → A)
 
 /-- The spectrum of a localization `A_a` of a ring `A` whose spectrum is in the site is in the
 site. -/
-theorem contains_spec_away {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A))) (a : A) :
-    B.Contains (Spec (.of (Localization.Away a))) :=
+theorem contains_spec_away {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (a : A) :
+    B.Contains (AlgebraicGeometry.Spec (.of (Localization.Away a))) :=
   lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact
-    (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away a))))) hA
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away a))))) hA
 
 /-- The members of the covering of `Spec A` by `Spec A^∧` (index `none`) and the `Spec A_{t j}`
 (index `some j`), as objects of the big fppf site of `S`. -/
-def completionAwayCoverObj (I : Ideal A) (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
+def completionAwayCoverObj (I : Ideal A) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
     {k : ℕ} (t : Fin k → A) : Option (Fin k) → BigFppfOver B S hS
   | none => affineOver B S hS (B.contains_spec_adicCompletion hA I)
-      (Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A))) ≫ s)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A))) ≫ s)
   | some j => affineOver B S hS (contains_spec_away hA (t j))
-      (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (t j)))) ≫ s)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (t j)))) ≫ s)
 
 /-- The morphisms of the covering of `Spec A` by `Spec A^∧` and the `Spec A_{t j}`. -/
-def completionAwayCoverHom (I : Ideal A) (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
+def completionAwayCoverHom (I : Ideal A) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
     {k : ℕ} (t : Fin k → A) : ∀ j, completionAwayCoverObj I hA s t j ⟶ affineOver B S hS hA s
   | none => affineOverMap (algebraMap A (AdicCompletion I A)) hA _ s
   | some j => affineOverMap (algebraMap A (Localization.Away (t j))) hA _ s
 
 /-- The members of the covering of `Spec A` by `Spec A^∧` and the `Spec A_{t j}` are affine. -/
 theorem isAffine_completionAwayCoverObj (j : Option (Fin k)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (completionAwayCoverObj (hS := hS) I hA s t j)) := by
-  rcases j with _ | j <;> exact inferInstanceAs (IsAffine (Spec _))
+  rcases j with _ | j <;> exact inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 variable [IsNoetherianRing A]
 
@@ -189,7 +192,7 @@ theorem mem_fpqcPrecoverage_completionAwayCover (ht : Ideal.span (Set.range t) =
     Presieve.ofArrows (fun j : ULift.{u + 1} (Option (Fin k)) ↦
         (BigFppfOver.toScheme B S hS).obj (completionAwayCoverObj I hA s t j.down))
       (fun j ↦ (BigFppfOver.toScheme B S hS).map (completionAwayCoverHom I hA s t j.down)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS hA s)) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS hA s)) := by
   have hsurj : ∀ x, ∃ j : ULift.{u + 1} (Option (Fin k)),
       x ∈ Set.range
         ((BigFppfOver.toScheme B S hS).map (completionAwayCoverHom I hA s t j.down)) := by
@@ -204,22 +207,22 @@ theorem mem_fpqcPrecoverage_completionAwayCover (ht : Ideal.span (Set.range t) =
       have hmem : p ∈ (PrimeSpectrum.basicOpen (t j) : Set (PrimeSpectrum A)) := hj
       rw [← PrimeSpectrum.localization_away_comap_range (Localization.Away (t j)) (t j)] at hmem
       exact ⟨⟨some j⟩, hmem⟩
-  refine ⟨?_, (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hsurj, ?_⟩⟩
+  refine ⟨?_, (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hsurj, ?_⟩⟩
   · let E : PreZeroHypercover.{u + 1}
         ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS hA s)) :=
       ⟨ULift.{u + 1} (Option (Fin k)),
         fun j ↦ (BigFppfOver.toScheme B S hS).obj (completionAwayCoverObj I hA s t j.down),
         fun j ↦ (BigFppfOver.toScheme B S hS).map (completionAwayCoverHom I hA s t j.down)⟩
     change E.presieve₀ ∈ _
-    rw [Scheme.presieve₀_mem_qcPrecoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff]
     refine ⟨fun {U} hU ↦ .of_finite_of_isSpectralMap (fun j ↦ ?_) (fun x _ ↦ hsurj x) U.is_open'
       hU.isCompact⟩
     rcases j with ⟨_ | j⟩
-    · exact (Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))).isSpectralMap
-    · exact (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (t j))))).isSpectralMap
+    · exact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))).isSpectralMap
+    · exact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (t j))))).isSpectralMap
   · rintro ⟨_ | j⟩
-    · exact Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
-    · exact Flat.SpecMap_iff.mpr
+    · exact AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+    · exact AlgebraicGeometry.Flat.SpecMap_iff.mpr
         (RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers (t j))))
 
 /-- The covering of `Spec A` by `Spec A^∧` and the `Spec A_{t j}` is an fpqc covering of
@@ -231,7 +234,7 @@ theorem isFpqcCovering_completionAwayCover (ht : Ideal.span (Set.range t) = I) :
     (fun j : ULift.{u + 1} (Option (Fin k)) ↦ completionAwayCoverObj I hA s t j.down)
     (fun j ↦ completionAwayCoverHom I hA s t j.down)
     (fun j ↦ isAffine_completionAwayCoverObj I hA s t j.down)
-    (inferInstanceAs (IsAffine (Spec _)))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)))
     (mem_fpqcPrecoverage_completionAwayCover I hA s t ht)
 
 end AlgebraicGeometry.FormalSpace
@@ -239,8 +242,9 @@ end AlgebraicGeometry.FormalSpace
 /-! ### Properties of morphisms which are local on the base for the fpqc topology -/
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A property of morphisms of algebraic spaces over `S` which is local on the base for the fpqc
 topology holds for `f : X' ⟶ X` as soon as, for some fpqc covering `{Y i ⟶ X}`, it holds for
@@ -260,7 +264,7 @@ theorem prop_of_forall_isPullback (P : MorphismProperty (AlgebraicSpaces B S hS)
       exact h i _ _ _ (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f (g i)))
 
 variable {A R : Type u} [CommRing A] [CommRing R] (φ : A →+* R) (I : Ideal A)
-  (hA : B.Contains (Spec (.of A))) (hR : B.Contains (Spec (.of R))) (s : Spec (.of A) ⟶ S)
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
 
 /-- The ring map `R → A^∧` through which `A → A^∧` factors, when `φ : A →+* R` induces an
 isomorphism `A^∧ ≅ R^∧` of completions. -/
@@ -281,13 +285,13 @@ theorem completionLift_comp (h : Function.Bijective (adicCompletionMap φ I (I.m
 def completionAwayCoverLift {k : ℕ} (t : Fin k → A)
     (h : Function.Bijective (adicCompletionMap φ I (I.map φ) le_rfl)) :
     completionAwayCoverObj (hS := hS) I hA s t none ⟶
-      affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (completionLift φ I h)))) (by
+      affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) :=
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (completionLift φ I h)))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (completionLift φ I h)) ≫
-        (Spec.map (CommRingCat.ofHom φ) ≫ s) =
-      Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A))) ≫ s
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, completionLift_comp])
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (completionLift φ I h)) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A))) ≫ s
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, completionLift_comp])
 
 /-- `completionAwayCoverLift` is a factorization of `Spec A^∧ ⟶ Spec A` through
 `Spec R ⟶ Spec A`. -/
@@ -297,9 +301,9 @@ theorem completionAwayCoverLift_comp {k : ℕ} (t : Fin k → A)
       completionAwayCoverHom I hA s t none := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (completionLift φ I h)) ≫ Spec.map (CommRingCat.ofHom φ) =
-    Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, completionLift_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (completionLift φ I h)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, completionLift_comp]
 
 /-- The open subspace `Spec A ∖ V(I)` of `Spec A`. -/
 abbrev zeroLocusComplement : Subfunctor (yoneda.obj (affineOver B S hS hA s)) :=
@@ -348,15 +352,15 @@ theorem prop_iff_of_affineModificationBaseChange_obj_iso
     (M : Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS
       (yoneda.obj (affineOver B S hS hA s)) (zeroLocusPoints B S hS hA s I)ᶜ))
     (N : Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS
-      (yoneda.obj (affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s)))
-      (zeroLocusPoints B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ))ᶜ))
+      (yoneda.obj (affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s)))
+      (zeroLocusPoints B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ))ᶜ))
     (e : (affineModificationBaseChange B S hS φ I hA hR s).obj M ≅ N) :
     P (ObjectProperty.homMk M.obj.hom :
         (⟨M.obj.left, M.property.1.1⟩ : AlgebraicSpaces B S hS) ⟶
           schemeSpace (affineOver B S hS hA s)) ↔
       P (ObjectProperty.homMk N.obj.hom :
         (⟨N.obj.left, N.property.1.1⟩ : AlgebraicSpaces B S hS) ⟶
-          schemeSpace (affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s))) := by
+          schemeSpace (affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s))) := by
   let G := yoneda.map (affineOverMap (hS := hS) φ hA hR s)
   let e' : N.obj ≅ (Over.pullback G).obj M.obj :=
     (ObjectProperty.ι _).mapIso e.symm ≪≫
@@ -418,8 +422,8 @@ theorem fpqcLocalProperties_iff_of_affineModificationBaseChange_obj_iso
     (M : Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS
       (yoneda.obj (affineOver B S hS hA s)) (zeroLocusPoints B S hS hA s I)ᶜ))
     (N : Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS
-      (yoneda.obj (affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s)))
-      (zeroLocusPoints B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ))ᶜ))
+      (yoneda.obj (affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s)))
+      (zeroLocusPoints B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ))ᶜ))
     (e : (affineModificationBaseChange B S hS φ I hA hR s).obj M ≅ N) :
     (Space.IsQuasiCompact B S hS M.obj.hom ↔ Space.IsQuasiCompact B S hS N.obj.hom) ∧
       (Space.IsQuasiSeparated B S hS M.obj.hom ↔ Space.IsQuasiSeparated B S hS N.obj.hom) ∧
@@ -444,3 +448,4 @@ theorem fpqcLocalProperties_iff_of_affineModificationBaseChange_obj_iso
       (fun f _ ↦ Space.isFinite_of_isIso B S hS f.hom) h M N e⟩
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

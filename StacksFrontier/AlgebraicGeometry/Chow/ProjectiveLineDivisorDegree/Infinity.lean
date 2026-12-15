@@ -53,7 +53,7 @@ theorem mem_range_puncturedChart_of_X_notMem
     {x : Spec (CommRingCat.of (Polynomial (ULift.{u} ℤ)))}
     (hx : (Polynomial.X : Polynomial (ULift.{u} ℤ)) ∉
       (x : PrimeSpectrum (Polynomial (ULift.{u} ℤ))).asIdeal) :
-    x ∈ Set.range (projectiveLinePuncturedChart (ULift.{u} ℤ)).base := by
+    x ∈ Set.range (AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ)).base := by
   change (x : PrimeSpectrum (Polynomial (ULift.{u} ℤ))) ∈
     Set.range (PrimeSpectrum.comap (Polynomial.toLaurent (R := ULift.{u} ℤ)))
   rw [show (Polynomial.toLaurent (R := ULift.{u} ℤ)) =
@@ -64,28 +64,28 @@ theorem mem_range_puncturedChart_of_X_notMem
 /-- The coordinate of the second chart vanishes at every point of `ℙ¹_ℤ` off the first chart. -/
 theorem X_mem_of_notMem_range_projectiveLineXChart
     {x : Spec (CommRingCat.of (Polynomial (ULift.{u} ℤ)))}
-    (hx : (projectiveLineYChart (ULift.{u} ℤ)).base x ∉
-      Set.range (projectiveLineXChart (ULift.{u} ℤ))) :
+    (hx : (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)).base x ∉
+      Set.range (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ))) :
     (Polynomial.X : Polynomial (ULift.{u} ℤ)) ∈
       (x : PrimeSpectrum (Polynomial (ULift.{u} ℤ))).asIdeal := by
   by_contra hXn
   obtain ⟨y, hy⟩ := mem_range_puncturedChart_of_X_notMem hXn
   refine hx ⟨(Spec.map (CommRingCat.ofHom
-    (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)).base y, ?_⟩
-  calc (projectiveLineXChart (ULift.{u} ℤ)).base
+    (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)).base y, ?_⟩
+  calc (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)).base
         ((Spec.map (CommRingCat.ofHom
-          (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)).base y)
+          (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)).base y)
       = (Spec.map (CommRingCat.ofHom
-          (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom) ≫
-          projectiveLineXChart (ULift.{u} ℤ)).base y :=
+          (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom) ≫
+          AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)).base y :=
         (Scheme.Hom.comp_apply _ _ y).symm
-    _ = (projectiveLinePuncturedChart (ULift.{u} ℤ) ≫
-          projectiveLineYChart (ULift.{u} ℤ)).base y := by
-        rw [(isPullback_projectiveLineCharts' (ULift.{u} ℤ)).w]
-    _ = (projectiveLineYChart (ULift.{u} ℤ)).base
-          ((projectiveLinePuncturedChart (ULift.{u} ℤ)).base y) :=
+    _ = (AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) ≫
+          AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)).base y := by
+        rw [(AlgebraicGeometry.isPullback_projectiveLineCharts' (ULift.{u} ℤ)).w]
+    _ = (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)).base
+          ((AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ)).base y) :=
         Scheme.Hom.comp_apply _ _ y
-    _ = (projectiveLineYChart (ULift.{u} ℤ)).base x := by rw [hy]
+    _ = (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)).base x := by rw [hy]
 
 /-- A point of `Spec ℤ[X]` at which the coordinate vanishes lies in the image of the origin
 `Spec ℤ ⟶ Spec ℤ[X]`. -/
@@ -104,7 +104,7 @@ theorem mem_range_specMap_evalRingHom_zero_of_X_mem
 
 /-- The point at infinity is the only point of `ℙ¹_ℤ` off the first chart. -/
 theorem compl_range_projectiveLineXChart :
-    (Set.range (projectiveLineXChart (ULift.{u} ℤ)))ᶜ =
+    (Set.range (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)))ᶜ =
       Set.range (integralInfinitySection.{u}) := by
   refine Set.eq_of_subset_of_subset (fun p hp => ?_) (fun p hp => ?_)
   · obtain ⟨x, rfl⟩ := Or.resolve_left (Set.eq_univ_iff_forall.mp
@@ -140,7 +140,7 @@ theorem compl_range_affineChart_eq_singleton (S : Scheme.{u}) [Subsingleton S] [
 /-- The residue-field map of the structure morphism of `ℙ¹_S` at a point in the image of a
 constant section is bijective. -/
 theorem bijective_residueFieldMap_relativeProjectiveLine_of_lineConstantSection
-    (S : Scheme.{u}) (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) (s : S) :
+    (S : Scheme.{u}) (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) (s : S) :
     Function.Bijective
       (((relativeProjectiveLine S ↘ S).residueFieldMap
         ((lineConstantSection S e).base s)).hom) := by
@@ -158,7 +158,7 @@ theorem bijective_residueFieldMap_relativeProjectiveLine_of_lineConstantSection
 /-- The residue degree of the structure morphism of `ℙ¹_S` at a point in the image of a section
 is one. -/
 theorem residueDegree_eq_one_of_lineConstantSection (S : Scheme.{u})
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) (s : S) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) (s : S) :
     (relativeProjectiveLine S ↘ S).residueDegree ((lineConstantSection S e).base s) = 1 := by
   let _ := ((relativeProjectiveLine S ↘ S).residueFieldMap
     ((lineConstantSection S e).base s)).hom.toAlgebra

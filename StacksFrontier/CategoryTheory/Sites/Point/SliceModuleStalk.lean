@@ -60,12 +60,12 @@ theorem presheafFiberOverIso_hom_toPresheafFiber_apply {A : Type*} [Category A]
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
     (P : Cᵒᵖ ⥤ A) (W : Over U) (y : (Φ.over x).fiber.obj W)
     (s : ToType (P.obj (op W.left))) :
-    ((Φ.presheafFiberOverIso x A).app P).hom
+    (((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x A)).app P).hom
         ((Φ.over x).toPresheafFiber W y ((Over.forget U).op ⋙ P) s) =
       Φ.toPresheafFiber W.left y.val P s :=
   (ConcreteCategory.comp_apply _ _ s).symm.trans
     (ConcreteCategory.congr_hom
-      (Functor.Final.ι_colimitIso_hom (GrothendieckTopology.Point.overElements Φ x).op
+      (Functor.Final.ι_colimitIso_hom (CategoryTheory.GrothendieckTopology.Point.overElements Φ x).op
         ((Functor.Elements.π Φ.fiber).op ⋙ P) (op ((Φ.over x).fiber.elementsMk W y))) s)
 
 /-- **The stalk of a restricted sheaf of rings at a lifted point** (Stacks 04H2): the ring
@@ -73,7 +73,7 @@ theorem presheafFiberOverIso_hom_toPresheafFiber_apply {A : Type*} [Category A]
 def ringFiberOverEquiv :
     ((Φ.over x).presheafFiber (A := CommRingCat.{w})).obj (O.over U).obj ≃+*
       (Φ.presheafFiber (A := CommRingCat.{w})).obj O.obj :=
-  ((Φ.presheafFiberOverIso x CommRingCat.{w}).app O.obj).commRingCatIsoToRingEquiv
+  (((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x CommRingCat.{w})).app O.obj).commRingCatIsoToRingEquiv
 
 /-- The ring identification of Stacks 04H2 sends a germ at `(W, y)` to the germ at
 `(W.left, y)`. -/

@@ -35,9 +35,11 @@ Tag 04KU.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,15 +69,15 @@ private lemma connectedSpace_of_finite_level_fibers {Y : Type*} [TopologicalSpac
 /-- The comparison morphism from the base change to a separable closure down to the base change
 to a finite intermediate extension. -/
 private noncomputable def finiteLevelMap {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsSepClosure k K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (E : IntermediateField k K) :
+    [Algebra k K] [IsSepClosure k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (E : IntermediateField k K) :
     pullback f (spectrumMap k K) ⟶ pullback f (spectrumMap k E) := by
-  let y : Spec (.of K) ⟶ Spec (.of E) :=
-    Spec.map (CommRingCat.ofHom E.val.toRingHom)
+  let y : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of E) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val.toRingHom)
   let gE := spectrumMap k E
   have hy : spectrumMap k K = y ≫ gE := by
     dsimp [spectrumMap, y, gE]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
   let e : pullback f (spectrumMap k K) ≅
       pullback (pullback.snd f gE) y :=
@@ -84,38 +86,38 @@ private noncomputable def finiteLevelMap {k K : Type u} [Field k] [Field K]
 
 /-- The comparison morphism to a finite level is integral. -/
 private lemma finiteLevelMap_isIntegralHom {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsSepClosure k K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (E : IntermediateField k K) :
-    IsIntegralHom (finiteLevelMap f E) := by
+    [Algebra k K] [IsSepClosure k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (E : IntermediateField k K) :
+    AlgebraicGeometry.IsIntegralHom (finiteLevelMap f E) := by
   unfold finiteLevelMap
-  let y : Spec (.of K) ⟶ Spec (.of E) :=
-    Spec.map (CommRingCat.ofHom E.val.toRingHom)
-  let : IsIntegralHom y := by
+  let y : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of E) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val.toRingHom)
+  let : AlgebraicGeometry.IsIntegralHom y := by
     dsimp [y]
-    rw [IsIntegralHom.SpecMap_iff]
+    rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff]
     exact algebraMap_isIntegral_iff.mpr (Algebra.IsIntegral.tower_top k)
   infer_instance
 
 /-- The comparison morphism to a finite level is universally open. -/
 private lemma finiteLevelMap_universallyOpen {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsSepClosure k K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (E : IntermediateField k K) :
-    UniversallyOpen (finiteLevelMap f E) := by
+    [Algebra k K] [IsSepClosure k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (E : IntermediateField k K) :
+    AlgebraicGeometry.UniversallyOpen (finiteLevelMap f E) := by
   unfold finiteLevelMap
   infer_instance
 
 /-- The comparison morphism to a finite level is surjective. -/
 private lemma finiteLevelMap_surjective {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsSepClosure k K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (E : IntermediateField k K) :
-    Surjective (finiteLevelMap f E) := by
+    [Algebra k K] [IsSepClosure k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (E : IntermediateField k K) :
+    AlgebraicGeometry.Surjective (finiteLevelMap f E) := by
   unfold finiteLevelMap
   infer_instance
 
 /-- The comparison morphism to a finite level commutes with the projections to `X`. -/
 private lemma finiteLevelMap_fst {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsSepClosure k K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (E : IntermediateField k K) :
+    [Algebra k K] [IsSepClosure k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (E : IntermediateField k K) :
     finiteLevelMap f E ≫ pullback.fst f (spectrumMap k E) =
       pullback.fst f (spectrumMap k K) := by
   unfold finiteLevelMap
@@ -126,11 +128,11 @@ private lemma finiteLevelMap_fst {k K : Type u} [Field k] [Field K]
 /-- The comparison morphism to a finite level acts on the second projection through the
 inclusion of the intermediate field. -/
 private lemma finiteLevelMap_snd {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsSepClosure k K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (E : IntermediateField k K) :
+    [Algebra k K] [IsSepClosure k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (E : IntermediateField k K) :
     finiteLevelMap f E ≫ pullback.snd f (spectrumMap k E) =
       pullback.snd f (spectrumMap k K) ≫
-        Spec.map (CommRingCat.ofHom E.val.toRingHom) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val.toRingHom) := by
   unfold finiteLevelMap
   simp only [Iso.trans_hom, Iso.symm_hom, CategoryTheory.Category.assoc,
     pullbackLeftPullbackSndIso_inv_fst_snd, pullback.congrHom_hom, pullback.map,
@@ -139,8 +141,8 @@ private lemma finiteLevelMap_snd {k K : Type u} [Field k] [Field K]
 /-- Connectedness at every finite separable level gives connectedness of the base change to a
 separable closure. -/
 private lemma connectedSpace_separableClosure {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsSepClosure k K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k))
+    [Algebra k K] [IsSepClosure k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (h : ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
       [Algebra.IsSeparable k k'],
       ConnectedSpace ↥(pullback f (spectrumMap k k'))) :
@@ -174,8 +176,8 @@ private lemma connectedSpace_separableClosure {k K : Type u} [Field k] [Field K]
       apply pullback.hom_ext
       · simpa only [finiteLevelMap_fst] using hqfst
       · simpa only [finiteLevelMap_snd,
-          show Spec.map (CommRingCat.ofHom E.val.toRingHom) =
-            Spec.map (CommRingCat.ofHom E.val) from rfl] using hqsnd
+          show AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val.toRingHom) =
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val) from rfl] using hqsnd
     refine ⟨⟨E, hE⟩, ?_⟩
     intro y hy
     have hmem : ∀ z : ↥(pullback f (spectrumMap k K)),
@@ -191,13 +193,13 @@ private lemma connectedSpace_separableClosure {k K : Type u} [Field k] [Field K]
 finite separable extension is connected. -/
 @[stacks 0389, ega "IV 8.4.5" "more general", ega "IV 4.5.17" "more general"]
 public theorem geometricallyConnected_iff_forall_finite_separable
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
-    GeometricallyConnected f ↔
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyConnected f ↔
       ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
         [Algebra.IsSeparable k k'],
         ConnectedSpace ↥(pullback f
-          (Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
   refine ⟨fun hf k' _ _ _ _ ↦ hf.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _),
     fun h ↦ ?_⟩
   rw [geometricallyConnected_iff_baseChange_fieldExtension k (SeparableClosure k) f,
@@ -205,3 +207,4 @@ public theorem geometricallyConnected_iff_forall_finite_separable
   exact connectedSpace_separableClosure f h
 
 end AlgebraicGeometry
+end Stacks

@@ -82,7 +82,7 @@ public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
 open TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.PushforwardRestriction
 
 universe v₁ u₁ u w w'
@@ -97,7 +97,7 @@ This is the general form of `Stacks.Koszul.Truncation.rightOrthogonal_koszulObje
 the same bookkeeping specialised to the Koszul object of
 [Stacks, Tag 08CZ]; that declaration is the case `K = koszulObject f` and could be replaced by
 this one. -/
-theorem rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero
     {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasShift C ℤ] (K E : C) :
     ((singleton K).shiftClosure ℤ).rightOrthogonal E ↔ ∀ (n : ℤ) (g : K⟦n⟧ ⟶ E), g = 0 := by
   constructor
@@ -129,7 +129,7 @@ standard model installed; the construction itself does not need one, because
 arguments. -/
 noncomputable def derivedJShriekAdjunction :
     (jShriek V O).mapDerivedCategory ⊣ (jStar V O).mapDerivedCategory :=
-  (jShriekAdjunction V O).mapDerivedCategory
+  (CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction V O))
 
 /-- **Maps out of a shift of an extension by zero.** For `K` in `D(𝒪_V)` and `E` in `D(𝒪_Y)`,
 morphisms `(j_! K)⟦n⟧ ⟶ E` correspond bijectively to morphisms `K⟦n⟧ ⟶ E|_V`.
@@ -238,11 +238,11 @@ theorem forall_hom_shift_derivedPushforward_eq_zero_iff (E : DerivedCategory X.M
     inferInstance
   let : Preadditive (DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) := inferInstance
   let : (jStar V X.ringCatSheaf).Additive :=
-    RingedSpace.restrictModules_additive X.toRingedSpace V
+    AlgebraicGeometry.RingedSpace.restrictModules_additive X.toRingedSpace V
   let : PreservesFiniteLimits (jStar V X.ringCatSheaf) :=
-    RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace V
+    AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace V
   let : PreservesFiniteColimits (jStar V X.ringCatSheaf) :=
-    RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace V
+    AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace V
   refine (forall_congr' fun n =>
     @forall_hom_eq_zero_iff_of_isIso (DerivedCategory X.Modules) _ _ _ _ _ _
       ((shiftFunctor (DerivedCategory X.Modules) n).map
@@ -267,13 +267,13 @@ This is the shape the generation step consumes: the hypothesis of
 [Stacks, Tag 09IR] are both stated through `ObjectProperty.shiftClosure`. -/
 theorem rightOrthogonal_shiftClosure_singleton_derivedPushforward_iff
     (E : DerivedCategory X.Modules) :
-    ((singleton ((Stacks.Duality.derivedPushforward V.ι).obj K)).shiftClosure ℤ).rightOrthogonal
+    ((ObjectProperty.singleton ((Stacks.Duality.derivedPushforward V.ι).obj K)).shiftClosure ℤ).rightOrthogonal
         E ↔
-      ((singleton K).shiftClosure ℤ).rightOrthogonal
+      ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal
         ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E) :=
-  (rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).trans
+  (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).trans
     ((forall_hom_shift_derivedPushforward_eq_zero_iff V T hT hTV K hK E).trans
-      (rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).symm)
+      (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).symm)
 
 end Stacks.DerivedQCoh.AnyModel
 

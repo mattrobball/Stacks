@@ -118,7 +118,7 @@ private theorem koszulPowerUnitChain_f_zero_apply {r : ℕ} (f : Fin r → A) (n
       a • (⟨ExteriorAlgebra.ιMulti A 0 (fun i ↦ Fin.elim0 i),
         Koszul.ιMulti_mem 0 (fun i ↦ Fin.elim0 i)⟩ : ⋀[A]^0 (Fin r → A)) :=
   (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (_root_.koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.2.1 n a
+    (Classical.choose_spec (koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.2.1 n a
 
 /-- The canonical maps `A ⟶ K(f^{n+1})` are compatible with the transition maps of the
 Koszul power system. -/
@@ -127,7 +127,7 @@ private theorem koszulPowerUnitChain_transition {r : ℕ} (f : Fin r → A) (m n
       AdicKoszul.koszulPowerUnitChain f n :=
   (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec
-      (_root_.koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.2.2.1 m n h
+      (koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.2.2.1 m n h
 
 /-- The canonical map `A ⟶ K(f^{n+1})` is surjective in degree zero: the zeroth exterior power
 is free of rank one on the unit. -/

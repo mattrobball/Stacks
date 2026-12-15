@@ -22,7 +22,8 @@ complete with respect to an ideal `I` to objects derived complete with respect t
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 
 namespace DerivedCompletionReflection
@@ -60,3 +61,4 @@ theorem isDerivedComplete_obj (G : 𝒟 ⥤ ℰ) [G.Additive] [G.Linear A]
   fun f hf => isDerivedCompleteAt_obj G (h f hf)
 
 end DerivedCompletionReflection
+end Stacks

@@ -163,7 +163,7 @@ theorem exists_mvPolynomial_localArtinianFactorization_mem {k Λ : Type u} [Fiel
         (_ : IsLocalRing (primePowerQuotient 𝔮 n))
         (_ : IsArtinianRing (primePowerQuotient 𝔮 n))
         (_ : IsLocalRing D) (_ : IsArtinianRing D),
-        a.IsEssentiallySmooth ∧ D.subtype.Flat := by
+        (RingHom.IsEssentiallySmooth a) ∧ D.subtype.Flat := by
   obtain ⟨m, φ, g, u, D, a, hmap, hg, hgflat, hu, ha, hE, hlocD, hartD, hess, hflat⟩ :=
     exists_mvPolynomial_factorization_mem_isEssentiallySmooth_flat (k := k) 𝔮 p hn E
   have hlocP : IsLocalRing (primePowerQuotient (Ideal.comap φ.toRingHom 𝔮) n) :=

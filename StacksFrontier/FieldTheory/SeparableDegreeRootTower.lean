@@ -17,7 +17,8 @@ embeddings from the roots alone (`IntermediateField.rootTowerAlgHom`), and Stack
 
 @[expose] public section
 
-open Polynomial IntermediateField
+namespace Stacks
+open _root_.Polynomial _root_.IntermediateField
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
 
@@ -243,3 +244,4 @@ theorem IntermediateField.bijOn_algHom_apply_rootTowerAlgHom [Algebra.IsAlgebrai
     refine ⟨ψ.comp ((equivOfEq hgen).trans topEquiv).symm.toAlgHom, trivial, ?_⟩
     funext ⟨i, hi⟩
     exact hψβ i hi
+end Stacks

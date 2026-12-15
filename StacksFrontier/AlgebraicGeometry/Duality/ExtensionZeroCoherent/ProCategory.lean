@@ -51,9 +51,10 @@ sequence with a corepresentable functor.
 * [Stacks Project, Tag 0G2X](https://stacks.math.columbia.edu/tag/0G2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -144,3 +145,4 @@ end ProSeq
 end CategoryTheory
 
 end
+end Stacks

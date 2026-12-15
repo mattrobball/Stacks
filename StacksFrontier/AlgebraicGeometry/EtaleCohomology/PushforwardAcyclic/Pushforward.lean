@@ -48,18 +48,20 @@ comes from Mathlib's plus construction at the coefficient universe `u + 1`, the 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 -- As in `AlgebraicGeometry.pushforward_injective_rightAcyclic_sections`, Grothendieck
 -- abelianness of the sheaf category is what supplies its enough injectives, and it is stated
 -- rather than registered, so it is installed here and the global instance set is unchanged.
-attribute [local instance] _root_.AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sheaf_succ
+attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
 -- As in `AlgebraicGeometry.pushforward_injective_rightAcyclic_sections`, raising the priority
 -- of this instance is what lets the right derived functors below be found; at the default
@@ -82,10 +84,10 @@ public theorem pushforward_injective_rightAcyclic_pushforward
       (Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})]
     (I : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     [Injective I] :
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous
+    (CategoryTheory.Functor.rightAcyclic ((smallEtaleBaseChange B g).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1}
       (SmallEtale.topology B Z.obj Z.property)
-      (SmallEtale.topology B Y.obj Y.property)).rightAcyclic
+      (SmallEtale.topology B Y.obj Y.property)))
       (((smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{u + 1}
         (SmallEtale.topology B Y.obj Y.property)
@@ -97,8 +99,8 @@ public theorem pushforward_injective_rightAcyclic_pushforward
     (Stacks.HigherDirectImage.pushforward.{u, u + 1} B g) F).2 fun p hp => ?_
   have hpresheaf : IsZero (Stacks.HigherDirectImage.preimageCohomologyPresheaf B g F p) := by
     refine Functor.isZero _ fun V => ?_
-    have hsections : (Stacks.HigherDirectImage.sectionsOnPreimage.{u, u + 1} B g
-        V.unop).rightAcyclic F :=
+    have hsections : (CategoryTheory.Functor.rightAcyclic (Stacks.HigherDirectImage.sectionsOnPreimage.{u, u + 1} B g
+        V.unop) F) :=
       hF ▸ pushforward_injective_rightAcyclic_sections B f I
         ((smallEtaleBaseChange B g).obj V.unop)
     exact ((Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived
@@ -121,10 +123,10 @@ public theorem pushforward_injective_rightAcyclic_pushforward_of_smallEtale
     (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     (I : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     [Injective I] :
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous
+    (CategoryTheory.Functor.rightAcyclic ((smallEtaleBaseChange B g).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1}
       (SmallEtale.topology B Z.obj Z.property)
-      (SmallEtale.topology B Y.obj Y.property)).rightAcyclic
+      (SmallEtale.topology B Y.obj Y.property)))
       (((smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{u + 1}
         (SmallEtale.topology B Y.obj Y.property)
@@ -132,3 +134,4 @@ public theorem pushforward_injective_rightAcyclic_pushforward_of_smallEtale
   pushforward_injective_rightAcyclic_pushforward B f g I
 
 end AlgebraicGeometry
+end Stacks

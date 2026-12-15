@@ -115,7 +115,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.preservesColimit_tensorRight_sheafTensor
   CochainComplex.symmetricCategory
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -193,7 +193,7 @@ def mapDerivedCategoryMonoidal :
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (X.O.over U)
     (restriction X U).mapDerivedCategory.Monoidal :=
   letI := sheafRestrictionMonoidal X U
-  Functor.mapDerivedCategoryMonoidal (restriction X U) (kFlat_restriction X U)
+  CategoryTheory.Functor.mapDerivedCategoryMonoidal (restriction X U) (kFlat_restriction X U)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution X.O)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution (X.O.over U))
 

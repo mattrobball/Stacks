@@ -25,13 +25,15 @@ of the algebra structure on the algebraization.
 * [Stacks Project, Tag 088F](https://stacks.math.columbia.edu/tag/088F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Descent (pushUnit pushUnit_app pullbackCompHom
   unit_pullbackPushforwardAdjunction_comp pushforwardCongr_rfl_hom pullbackCongr_rfl_hom)
@@ -55,36 +57,36 @@ private theorem comp_comp_comp_eq_comp {C : Type*} [Category C] {O₁ O₂ O₃ 
   subst hs
   simp [hcd]
 
-variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of A)) [IsLocallyNoetherian X] [LocallyOfFiniteType f]
-  (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.LocallyOfFiniteType f]
+  (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
     AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
   (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
   (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
   (hBtrans : ∀ n, Nonempty
     ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-  (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+  (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
   (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
     (AlgebraSheaf.underlyingModule (B 0)))
   (P : Stacks.Algebraization.CoherentModulesProperOver f)
   (e : (adicThickeningCompletionFunctor A I f).obj P ≅
     adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh hM0)
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The structure morphisms of a cartesian system of algebra sheaves, read on an algebraization,
 are compatible with the transitions: the family `uₙ = 𝒪_{Xₙ} ⟶ ℳₙ ⟶ 𝒩|_{Xₙ}`, the structure
 morphism of `B n` followed by the `n`-th component of the inverse of `e`, commutes with the
 transitions of the completion of `𝒩`. -/
 public theorem unitModuleMap_comp_comp_adicThickeningCompletionTransition (n : ℕ) :
     (pullbackUnitIso (adicBaseChangeSucc A I f n)).inv ≫
-        (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
             (unitModuleMap (B (n + 1)) ≫ e.inv.app (n + 1)) ≫
           (adicThickeningCompletionTransition A I f P.obj.obj n).hom =
       unitModuleMap (B n) ≫ e.inv.app n := by
   refine Eq.trans (congrArg (fun z =>
       (pullbackUnitIso (adicBaseChangeSucc A I f n)).inv ≫ z ≫
         (adicThickeningCompletionTransition A I f P.obj.obj n).hom)
-    ((Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map_comp
+    ((AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map_comp
       (unitModuleMap (B (n + 1))) (e.inv.app (n + 1)))) ?_
   exact comp_comp_comp_eq_comp (e.inv.comm n)
     (unitModuleMap_comp_adicAlgebraModuleSystem_transitionIso A I f hpullback B hqc hBtrans
@@ -99,7 +101,7 @@ through `e`. -/
 public theorem exists_unit_of_adicAlgebraModuleSystem [IsAdicComplete I A] :
     ∃ μ : SheafOfModules.unit X.ringCatSheaf ⟶ P.obj.obj, ∀ n : ℕ,
       (pullbackUnitIso (pullback.fst f (adicThickeningι A I n))).inv ≫
-          (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
+          (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
         unitModuleMap (B n) ≫ e.inv.app n :=
   exists_unit_of_adicThickeningTransitionFamily A I f P.obj P.property
     (fun n => unitModuleMap (B n) ≫ e.inv.app n)
@@ -111,3 +113,4 @@ end Algebra
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -67,15 +67,17 @@ For `τ ∈ {smooth, syntomic, fppf}` and a quasi-coherent `𝒪_S`-module `𝓕
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallFlatSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- The associated-module functor of the small `τ`-site preserves colimits, recorded at the
 retyping `AlgebraicGeometry.SmallFlatSite.associatedModuleOfSheaf`. -/
@@ -108,7 +110,7 @@ every `τ ∈ {smooth, syntomic, fppf}`.**  A quasi-coherent `𝒪_S`-module is 
 (the small sites extending the source's)"]
 theorem isFree_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    F.obj.IsFree ↔ ((associatedModuleQcoh B S hS κ).obj F).IsFree :=
+    (SheafOfModules.IsFree F.obj) ↔ (SheafOfModules.IsFree ((associatedModuleQcoh B S hS κ).obj F)) :=
   have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS κ
   Stacks.Sheaves.QcohTypeComparison.isFree_iff _ (associatedModuleUnitIso B S hS κ) _
     (fullyFaithfulAssociatedModuleQcoh B S hS κ)
@@ -136,8 +138,8 @@ sections if and only if `𝓕^a` is so as an `𝒪`-module on `S_τ`. -/
 {smooth, syntomic, fppf} (the small sites extending the source's)"]
 theorem isGeneratedByGlobalSections_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    F.obj.IsGeneratedByGlobalSections ↔
-      ((associatedModuleQcoh B S hS κ).obj F).IsGeneratedByGlobalSections :=
+    (SheafOfModules.IsGeneratedByGlobalSections F.obj) ↔
+      (SheafOfModules.IsGeneratedByGlobalSections ((associatedModuleQcoh B S hS κ).obj F)) :=
   have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS κ
   have := preservesEpimorphisms_associatedModuleOfSheaf B S hS κ
   Stacks.Sheaves.QcohTypeComparison.isGeneratedByGlobalSections_iff _
@@ -152,8 +154,8 @@ global sections, with the same `r` if and only if `𝓕^a` is so as an `𝒪`-mo
 {smooth, syntomic, fppf} (the small sites extending the source's)"]
 theorem isGeneratedByGlobalSectionsOfCard_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) (r : ℕ) :
-    F.obj.IsGeneratedByGlobalSectionsOfCard r ↔
-      ((associatedModuleQcoh B S hS κ).obj F).IsGeneratedByGlobalSectionsOfCard r :=
+    (SheafOfModules.IsGeneratedByGlobalSectionsOfCard F.obj r) ↔
+      (SheafOfModules.IsGeneratedByGlobalSectionsOfCard ((associatedModuleQcoh B S hS κ).obj F) r) :=
   have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS κ
   have := preservesEpimorphisms_associatedModuleOfSheaf B S hS κ
   Stacks.Sheaves.QcohTypeComparison.isGeneratedByGlobalSectionsOfCard_iff _
@@ -168,8 +170,8 @@ many global sections if and only if `𝓕^a` is so as an `𝒪`-module on `S_τ`
 every τ ∈ {smooth, syntomic, fppf} (the small sites extending the source's)"]
 theorem exists_isGeneratedByGlobalSectionsOfCard_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    (∃ r : ℕ, F.obj.IsGeneratedByGlobalSectionsOfCard r) ↔
-      ∃ r : ℕ, ((associatedModuleQcoh B S hS κ).obj F).IsGeneratedByGlobalSectionsOfCard r :=
+    (∃ r : ℕ, (SheafOfModules.IsGeneratedByGlobalSectionsOfCard F.obj r)) ↔
+      ∃ r : ℕ, (SheafOfModules.IsGeneratedByGlobalSectionsOfCard ((associatedModuleQcoh B S hS κ).obj F) r) :=
   have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS κ
   have := preservesEpimorphisms_associatedModuleOfSheaf B S hS κ
   Stacks.Sheaves.QcohTypeComparison.exists_isGeneratedByGlobalSectionsOfCard_iff _
@@ -185,8 +187,8 @@ presentation, with the same two index types if and only if `𝓕^a` is so as an 
 {smooth, syntomic, fppf} (the small sites extending the source's)"]
 theorem isPresentedByGlobalSections_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    F.obj.IsPresentedByGlobalSections ↔
-      ((associatedModuleQcoh B S hS κ).obj F).IsPresentedByGlobalSections :=
+    (SheafOfModules.IsPresentedByGlobalSections F.obj) ↔
+      (SheafOfModules.IsPresentedByGlobalSections ((associatedModuleQcoh B S hS κ).obj F)) :=
   have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS κ
   have := preservesEpimorphisms_associatedModuleOfSheaf B S hS κ
   have := preservesZeroMorphisms_associatedModuleOfSheaf B S hS κ
@@ -203,8 +205,8 @@ on `S_τ`. -/
 τ ∈ {smooth, syntomic, fppf} (the small sites extending the source's)"]
 theorem isFinitelyPresentedByGlobalSections_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    F.obj.IsFinitelyPresentedByGlobalSections ↔
-      ((associatedModuleQcoh B S hS κ).obj F).IsFinitelyPresentedByGlobalSections :=
+    (SheafOfModules.IsFinitelyPresentedByGlobalSections F.obj) ↔
+      (SheafOfModules.IsFinitelyPresentedByGlobalSections ((associatedModuleQcoh B S hS κ).obj F)) :=
   have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS κ
   have := preservesEpimorphisms_associatedModuleOfSheaf B S hS κ
   have := preservesZeroMorphisms_associatedModuleOfSheaf B S hS κ
@@ -311,3 +313,4 @@ theorem isFinitePresentation_iff_associatedModule (𝓗 : S.Modules) [𝓗.IsQua
 end AlgebraicGeometry.SmallFlatSite
 
 end
+end Stacks

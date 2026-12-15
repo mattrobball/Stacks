@@ -76,34 +76,37 @@ presheaves proved here.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w w' v u
 
-variable {𝒟 : Type u} [Category.{v} 𝒟] {P Q T : 𝒟ᵒᵖ ⥤ Type w}
+variable {𝒟 : Type u} [CategoryTheory.Category.{v} 𝒟] {P Q T : 𝒟ᵒᵖ ⥤ Type w}
 
 /-- **Raising the universe of the values of a presheaf preserves local injectivity.** The sections
 of `P ⋙ uliftFunctor` are the sections of `P` wrapped in `ULift.up`, which is injective, and the
 equalizer sieve of two of them is the equalizer sieve of their underlying sections. -/
-instance isLocallyInjective_whiskerRight_typeUliftFunctor (K : GrothendieckTopology 𝒟) (φ : P ⟶ Q)
-    [IsLocallyInjective K φ] :
-    IsLocallyInjective K (Functor.whiskerRight φ uliftFunctor.{w'}) where
+instance isLocallyInjective_whiskerRight_typeUliftFunctor (K : CategoryTheory.GrothendieckTopology 𝒟) (φ : P ⟶ Q)
+    [CategoryTheory.Presheaf.IsLocallyInjective K φ] :
+    CategoryTheory.Presheaf.IsLocallyInjective K (CategoryTheory.Functor.whiskerRight φ CategoryTheory.uliftFunctor.{w'}) where
   equalizerSieve_mem x y h := by
-    convert equalizerSieve_mem K φ x.down y.down (congrArg ULift.down h) using 1
+    convert CategoryTheory.Presheaf.equalizerSieve_mem K φ x.down y.down (congrArg ULift.down h) using 1
     ext Y f
     exact ⟨fun hh => congrArg ULift.down hh, fun hh => congrArg ULift.up hh⟩
 
 /-- **Raising the universe of the values of a presheaf preserves local surjectivity.** The image
 sieve of a section of `Q ⋙ uliftFunctor` is the image sieve of its underlying section. -/
-instance isLocallySurjective_whiskerRight_typeUliftFunctor (K : GrothendieckTopology 𝒟)
-    (φ : P ⟶ Q) [IsLocallySurjective K φ] :
-    IsLocallySurjective K (Functor.whiskerRight φ uliftFunctor.{w'}) where
+instance isLocallySurjective_whiskerRight_typeUliftFunctor (K : CategoryTheory.GrothendieckTopology 𝒟)
+    (φ : P ⟶ Q) [CategoryTheory.Presheaf.IsLocallySurjective K φ] :
+    CategoryTheory.Presheaf.IsLocallySurjective K (CategoryTheory.Functor.whiskerRight φ CategoryTheory.uliftFunctor.{w'}) where
   imageSieve_mem s := by
-    convert imageSieve_mem K φ s.down using 1
+    convert CategoryTheory.Presheaf.imageSieve_mem K φ s.down using 1
     ext Y f
     exact ⟨fun ⟨t, ht⟩ => ⟨t.down, congrArg ULift.down ht⟩,
       fun ⟨t, ht⟩ => ⟨ULift.up t, congrArg ULift.up ht⟩⟩
@@ -115,50 +118,50 @@ local lift of it.
 This is the converse of `CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_typeUliftFunctor`
 and is stated as a plain lemma rather than an instance, the universe `w'` not being determined by
 the conclusion. -/
-lemma isLocallySurjective_of_whiskerRight_typeUliftFunctor (K : GrothendieckTopology 𝒟)
+lemma isLocallySurjective_of_whiskerRight_typeUliftFunctor (K : CategoryTheory.GrothendieckTopology 𝒟)
     (φ : P ⟶ Q)
-    (hφ : IsLocallySurjective K (Functor.whiskerRight φ uliftFunctor.{w'})) :
-    IsLocallySurjective K φ := by
+    (hφ : CategoryTheory.Presheaf.IsLocallySurjective K (CategoryTheory.Functor.whiskerRight φ CategoryTheory.uliftFunctor.{w'})) :
+    CategoryTheory.Presheaf.IsLocallySurjective K φ := by
   refine ⟨fun {V} s ↦ K.superset_covering ?_
-    (imageSieve_mem K (Functor.whiskerRight φ uliftFunctor.{w'})
-      (ULift.up s : (Q ⋙ uliftFunctor.{w'}).obj (op V)))⟩
+    (CategoryTheory.Presheaf.imageSieve_mem K (CategoryTheory.Functor.whiskerRight φ CategoryTheory.uliftFunctor.{w'})
+      (ULift.up s : (Q ⋙ CategoryTheory.uliftFunctor.{w'}).obj (op V)))⟩
   rintro W g ⟨r, hr⟩
   exact ⟨r.down, congrArg ULift.down hr⟩
 
 /-- Raising the universe of the values of a presheaf changes nothing about local surjectivity. -/
-lemma isLocallySurjective_whiskerRight_typeUliftFunctor_iff (K : GrothendieckTopology 𝒟)
+lemma isLocallySurjective_whiskerRight_typeUliftFunctor_iff (K : CategoryTheory.GrothendieckTopology 𝒟)
     (φ : P ⟶ Q) :
-    IsLocallySurjective K (Functor.whiskerRight φ uliftFunctor.{w'}) ↔
-      IsLocallySurjective K φ :=
+    CategoryTheory.Presheaf.IsLocallySurjective K (CategoryTheory.Functor.whiskerRight φ CategoryTheory.uliftFunctor.{w'}) ↔
+      CategoryTheory.Presheaf.IsLocallySurjective K φ :=
   ⟨isLocallySurjective_of_whiskerRight_typeUliftFunctor K φ,
     fun _ ↦ isLocallySurjective_whiskerRight_typeUliftFunctor K φ⟩
 
 /-- **Raising the universe of the values of a sheaf of types gives a sheaf.** The amalgamations of
 a compatible family are the amalgamations of the family of its underlying sections. -/
-lemma isSheaf_whiskerRight_typeUliftFunctor (K : GrothendieckTopology 𝒟) (hT : IsSheaf K T) :
-    IsSheaf K (T ⋙ uliftFunctor.{w'}) :=
-  (isSheaf_iff_isSheaf_of_type K _).2
-    (Presieve.isSheaf_comp_uliftFunctor K ((isSheaf_iff_isSheaf_of_type K T).1 hT))
+lemma isSheaf_whiskerRight_typeUliftFunctor (K : CategoryTheory.GrothendieckTopology 𝒟) (hT : CategoryTheory.Presheaf.IsSheaf K T) :
+    CategoryTheory.Presheaf.IsSheaf K (T ⋙ CategoryTheory.uliftFunctor.{w'}) :=
+  (CategoryTheory.isSheaf_iff_isSheaf_of_type K _).2
+    (CategoryTheory.Presieve.isSheaf_comp_uliftFunctor K ((CategoryTheory.isSheaf_iff_isSheaf_of_type K T).1 hT))
 
 /-- Two sections of a sheaf which agree after restriction along every member of a covering sieve
 are equal. -/
-theorem eq_of_restrict_eq (K : GrothendieckTopology 𝒟) (hT : IsSheaf K T) {X : 𝒟}
-    {t₁ t₂ : T.obj (op X)} {S : Sieve X} (hS : S ∈ K X)
+theorem eq_of_restrict_eq (K : CategoryTheory.GrothendieckTopology 𝒟) (hT : CategoryTheory.Presheaf.IsSheaf K T) {X : 𝒟}
+    {t₁ t₂ : T.obj (op X)} {S : CategoryTheory.Sieve X} (hS : S ∈ K X)
     (h : ∀ ⦃Y : 𝒟⦄ ⦃f : Y ⟶ X⦄, S.arrows f → T.map f.op t₁ = T.map f.op t₂) :
     t₁ = t₂ :=
-  ((isSheaf_iff_isSheaf_of_type K T).1 hT S hS).isSeparatedFor.ext h
+  ((CategoryTheory.isSheaf_iff_isSheaf_of_type K T).1 hT S hS).isSeparatedFor.ext h
 
 /-- A map into a sheaf identifies any two sections with the same image under a locally injective
 map: the two sections agree along a covering sieve, hence so do their images, and a sheaf is
 separated. -/
-theorem app_eq_of_app_eq (K : GrothendieckTopology 𝒟) (φ : P ⟶ Q) (ψ : P ⟶ T)
-    [IsLocallyInjective K φ] (hT : IsSheaf K T) {X : 𝒟} {a b : P.obj (op X)}
+theorem app_eq_of_app_eq (K : CategoryTheory.GrothendieckTopology 𝒟) (φ : P ⟶ Q) (ψ : P ⟶ T)
+    [CategoryTheory.Presheaf.IsLocallyInjective K φ] (hT : CategoryTheory.Presheaf.IsSheaf K T) {X : 𝒟} {a b : P.obj (op X)}
     (h : φ.app (op X) a = φ.app (op X) b) :
     ψ.app (op X) a = ψ.app (op X) b := by
-  refine eq_of_restrict_eq K hT (equalizerSieve_mem K φ a b h) ?_
+  refine eq_of_restrict_eq K hT (CategoryTheory.Presheaf.equalizerSieve_mem K φ a b h) ?_
   intro Y f hf
   have hab : P.map f.op a = P.map f.op b := hf
-  rw [← NatTrans.naturality_apply ψ f.op a, ← NatTrans.naturality_apply ψ f.op b, hab]
+  rw [← CategoryTheory.NatTrans.naturality_apply ψ f.op a, ← CategoryTheory.NatTrans.naturality_apply ψ f.op b, hab]
 
 /-- **The value of a section of `Q` under the factorisation.** Let `φ : P ⟶ Q` be locally
 injective and locally surjective and let `ψ : P ⟶ T` be a map into a sheaf. A section `s` of `Q`
@@ -167,39 +170,39 @@ over `X` determines a unique section of `T` over `X` whose restriction along a m
 
 Existence is the sheaf condition applied to the family of `ψ`-images of the chosen lifts of `s`
 over the sieve where `s` lifts; uniqueness is separatedness of `T` on that same sieve. -/
-theorem existsUnique_section (K : GrothendieckTopology 𝒟) (φ : P ⟶ Q) (ψ : P ⟶ T)
-    [IsLocallyInjective K φ] [IsLocallySurjective K φ] (hT : IsSheaf K T) {X : 𝒟}
+theorem existsUnique_section (K : CategoryTheory.GrothendieckTopology 𝒟) (φ : P ⟶ Q) (ψ : P ⟶ T)
+    [CategoryTheory.Presheaf.IsLocallyInjective K φ] [CategoryTheory.Presheaf.IsLocallySurjective K φ] (hT : CategoryTheory.Presheaf.IsSheaf K T) {X : 𝒟}
     (s : Q.obj (op X)) :
     ∃! t : T.obj (op X), ∀ ⦃Y : 𝒟⦄ (f : Y ⟶ X) (a : P.obj (op Y)),
       φ.app (op Y) a = Q.map f.op s → T.map f.op t = ψ.app (op Y) a := by
-  have hcompat : Presieve.FamilyOfElements.Compatible
-      (P := T) (R := ((imageSieve φ s : Sieve X) : Presieve X))
-      (fun _Y f hf => ψ.app _ (localPreimage φ s f hf)) := by
-    refine (Presieve.compatible_iff_sieveCompatible _).2 ?_
+  have hcompat : CategoryTheory.Presieve.FamilyOfElements.Compatible
+      (P := T) (R := ((CategoryTheory.Presheaf.imageSieve φ s : CategoryTheory.Sieve X) : CategoryTheory.Presieve X))
+      (fun _Y f hf => ψ.app _ (CategoryTheory.Presheaf.localPreimage φ s f hf)) := by
+    refine (CategoryTheory.Presieve.compatible_iff_sieveCompatible _).2 ?_
     intro Y Z f g hf
     dsimp only
-    rw [← NatTrans.naturality_apply ψ g.op]
+    rw [← CategoryTheory.NatTrans.naturality_apply ψ g.op]
     refine app_eq_of_app_eq K φ ψ hT ?_
-    rw [app_localPreimage, NatTrans.naturality_apply φ g.op, app_localPreimage, op_comp,
-      Functor.map_comp_apply]
+    rw [CategoryTheory.Presheaf.app_localPreimage, CategoryTheory.NatTrans.naturality_apply φ g.op, CategoryTheory.Presheaf.app_localPreimage, CategoryTheory.op_comp,
+      CategoryTheory.Functor.map_comp_apply]
   obtain ⟨t, hamalg, -⟩ :=
-    ((isSheaf_iff_isSheaf_of_type K T).1 hT (imageSieve φ s) (imageSieve_mem K φ s)) _ hcompat
+    ((CategoryTheory.isSheaf_iff_isSheaf_of_type K T).1 hT (CategoryTheory.Presheaf.imageSieve φ s) (CategoryTheory.Presheaf.imageSieve_mem K φ s)) _ hcompat
   -- The characterising property holds of any section restricting to the `ψ`-images of the chosen
   -- lifts, because any two lifts of one section have the same `ψ`-image.
-  have key : ∀ t' : T.obj (op X), (∀ ⦃Y : 𝒟⦄ (f : Y ⟶ X) (hf : (imageSieve φ s).arrows f),
-      T.map f.op t' = ψ.app _ (localPreimage φ s f hf)) →
+  have key : ∀ t' : T.obj (op X), (∀ ⦃Y : 𝒟⦄ (f : Y ⟶ X) (hf : (CategoryTheory.Presheaf.imageSieve φ s).arrows f),
+      T.map f.op t' = ψ.app _ (CategoryTheory.Presheaf.localPreimage φ s f hf)) →
       ∀ ⦃Y : 𝒟⦄ (f : Y ⟶ X) (a : P.obj (op Y)),
         φ.app (op Y) a = Q.map f.op s → T.map f.op t' = ψ.app (op Y) a := by
     intro t' ht' Y f a ha
-    have hf : (imageSieve φ s).arrows f := ⟨a, ha⟩
+    have hf : (CategoryTheory.Presheaf.imageSieve φ s).arrows f := ⟨a, ha⟩
     rw [ht' f hf]
     refine app_eq_of_app_eq K φ ψ hT ?_
-    rw [app_localPreimage, ha]
+    rw [CategoryTheory.Presheaf.app_localPreimage, ha]
   refine ⟨t, key t fun {_Y} f hf => hamalg f hf, ?_⟩
   intro t' ht'
-  refine eq_of_restrict_eq K hT (imageSieve_mem K φ s) ?_
+  refine eq_of_restrict_eq K hT (CategoryTheory.Presheaf.imageSieve_mem K φ s) ?_
   intro Y f hf
-  rw [ht' f (localPreimage φ s f hf) (app_localPreimage φ s f hf), hamalg f hf]
+  rw [ht' f (CategoryTheory.Presheaf.localPreimage φ s f hf) (CategoryTheory.Presheaf.app_localPreimage φ s f hf), hamalg f hf]
 
 /-- **The factorisation of a map into a sheaf through a locally bijective map.** Let `(𝒟, K)` be a
 site, let `φ : P ⟶ Q` be a map of presheaves of types which is locally injective and locally
@@ -210,8 +213,8 @@ Neither `P` nor `Q` is assumed to be a sheaf, and no sheafification functor is u
 statement is free of the universe hypothesis that Mathlib's
 `CategoryTheory.GrothendieckTopology.W.homEquiv` needs for type-valued presheaves. -/
 @[ega "0 3.5.6" "Set-valued presheaves"]
-theorem existsUnique_hom_of_isLocallyBijective (K : GrothendieckTopology 𝒟) (φ : P ⟶ Q)
-    (ψ : P ⟶ T) [IsLocallyInjective K φ] [IsLocallySurjective K φ] (hT : IsSheaf K T) :
+theorem existsUnique_hom_of_isLocallyBijective (K : CategoryTheory.GrothendieckTopology 𝒟) (φ : P ⟶ Q)
+    (ψ : P ⟶ T) [CategoryTheory.Presheaf.IsLocallyInjective K φ] [CategoryTheory.Presheaf.IsLocallySurjective K φ] (hT : CategoryTheory.Presheaf.IsSheaf K T) :
     ∃! χ : Q ⟶ T, φ ≫ χ = ψ := by
   -- The value of a section, and the two halves of its characterisation.
   let val : ∀ X : 𝒟ᵒᵖ, Q.obj X → T.obj X :=
@@ -230,10 +233,10 @@ theorem existsUnique_hom_of_isLocallyBijective (K : GrothendieckTopology 𝒟) (
     intro X Y h s
     refine hvaluniq Y (Q.map h s) _ ?_
     intro Z f a ha
-    have hcomp : h ≫ f.op = (f ≫ h.unop).op := by rw [op_comp, Quiver.Hom.op_unop]
-    rw [← Functor.map_comp_apply, hcomp]
+    have hcomp : h ≫ f.op = (f ≫ h.unop).op := by rw [CategoryTheory.op_comp, Quiver.Hom.op_unop]
+    rw [← CategoryTheory.Functor.map_comp_apply, hcomp]
     refine hval X s (f ≫ h.unop) a ?_
-    rw [ha, ← hcomp, Functor.map_comp_apply]
+    rw [ha, ← hcomp, CategoryTheory.Functor.map_comp_apply]
   refine ⟨{ app := fun X => ↾fun s => val X s, naturality := ?_ }, ?_, ?_⟩
   · intro X Y h
     ext s
@@ -244,16 +247,17 @@ theorem existsUnique_hom_of_isLocallyBijective (K : GrothendieckTopology 𝒟) (
     ext X s
     refine hvaluniq X s (χ.app X s) ?_
     intro Y f a ha
-    rw [← NatTrans.naturality_apply χ f.op s, ← ha, ← NatTrans.comp_app_apply, hχ]
+    rw [← CategoryTheory.NatTrans.naturality_apply χ f.op s, ← ha, ← CategoryTheory.NatTrans.comp_app_apply, hχ]
 
 end Presheaf
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe vb v u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒮 : Type u₂} [Category.{v} 𝒮]
-  {𝒮' : Type u₃} [Category.{v} 𝒮'] {𝒳 : Type u₄} [Category.{v} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v} 𝒮]
+  {𝒮' : Type u₃} [CategoryTheory.Category.{v} 𝒮'] {𝒳 : Type u₄} [CategoryTheory.Category.{v} 𝒳]
 
 /-- **The morphism half of the universal property of stackification, Stacks 0435.** Let `(𝒞, J)`
 be a site, let `p : 𝒮 ⥤ 𝒞`, `p' : 𝒮' ⥤ 𝒞` and `q : 𝒳 ⥤ 𝒞` be fibred categories over `𝒞` and let
@@ -270,11 +274,11 @@ Then there is a unique map `Mor(G x, G y) ⟶ Mor(F x, F y)` of presheaves on `�
 the map induced by `F` factors. Any 1-morphism `H : 𝒮' ⥤ 𝒳` over `𝒞` with `F ≅ G ⋙ H` induces
 that map, so this pins the action of the extension of `F` along `G` on morphisms between objects
 in the image of `G`. -/
-theorem existsUnique_morPresheafMap_fac {J : GrothendieckTopology 𝒞} {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞}
+theorem existsUnique_morPresheafMap_fac {J : CategoryTheory.GrothendieckTopology 𝒞} {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞}
     {q : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} {F : 𝒮 ⥤ 𝒳} [p.IsFibered] [p'.IsFibered] [q.IsFibered]
-    (hG : p.IsFibredOneMorphism p' G) (hF : p.IsFibredOneMorphism q F) {U : 𝒞} (x y : p.Fiber U)
-    (hinj : Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y))
-    (hsurj : Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
+    (hG : (IsFibredOneMorphism p p' G)) (hF : (IsFibredOneMorphism p q F)) {U : 𝒞} (x y : p.Fiber U)
+    (hinj : CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y))
+    (hsurj : CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
     (hq : IsMorSheaf q J U ((fiberFunctorOfCompEq hF.comp_eq U).obj x)
       ((fiberFunctorOfCompEq hF.comp_eq U).obj y)) :
     ∃! χ : morPresheaf p' ((fiberFunctorOfCompEq hG.comp_eq U).obj x)
@@ -296,13 +300,13 @@ uniquely through the one induced by `G`.
 This is `CategoryTheory.Functor.existsUnique_morPresheafMap_fac` with the two conditions supplied
 from the hypotheses that provide them: the sheaf condition on `Mor(F x, F y)` is clause (2) of
 Stacks 026F for the stack `q`, and the local bijectivity is clause (1) of Stacks 02ZN for `G`. -/
-theorem existsUnique_morPresheafMap_fac_of_isStack {J : GrothendieckTopology 𝒞} {p : 𝒮 ⥤ 𝒞}
-    {p' : 𝒮' ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} {F : 𝒮 ⥤ 𝒳} [p.IsFibered] (hp' : p'.IsStack J)
-    (hq : q.IsStack J) (hG : p.IsFibredOneMorphism p' G) (hF : p.IsFibredOneMorphism q F)
+theorem existsUnique_morPresheafMap_fac_of_isStack {J : CategoryTheory.GrothendieckTopology 𝒞} {p : 𝒮 ⥤ 𝒞}
+    {p' : 𝒮' ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} {F : 𝒮 ⥤ 𝒳} [p.IsFibered] (hp' : (IsStack p' J))
+    (hq : (IsStack q J)) (hG : (IsFibredOneMorphism p p' G)) (hF : (IsFibredOneMorphism p q F))
     (hmor : haveI : p'.IsFibered := hp'.isFibered
       ∀ (U : 𝒞) (x y : p.Fiber U),
-        Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
-          Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
+        CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
+          CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
     (U : 𝒞) (x y : p.Fiber U) :
     haveI : p'.IsFibered := hp'.isFibered
     haveI : q.IsFibered := hq.isFibered
@@ -319,3 +323,4 @@ theorem existsUnique_morPresheafMap_fac_of_isStack {J : GrothendieckTopology �
 end Functor
 
 end CategoryTheory
+end Stacks

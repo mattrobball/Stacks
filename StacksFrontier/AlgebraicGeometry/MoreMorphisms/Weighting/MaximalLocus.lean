@@ -37,29 +37,31 @@ many pairwise disjoint opens each finite over the base, hence finite.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma isFinite_of_finite_disjoint_open_cover
-    {ι : Type*} [Finite ι] {Q T : Scheme.{u}} (g : Q ⟶ T)
+    {ι : Type*} [Finite ι] {Q T : AlgebraicGeometry.Scheme.{u}} (g : Q ⟶ T)
     (V : ι → Q.Opens)
     (hcover : ∀ x, ∃ i, x ∈ V i)
-    (hdisj : Pairwise fun i j ↦ Disjoint (V i : Set Q) (V j))
-    (hfinite : ∀ i, IsFinite ((V i).ι ≫ g)) : IsFinite g := by
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (V i : Set Q) (V j))
+    (hfinite : ∀ i, AlgebraicGeometry.IsFinite ((V i).ι ≫ g)) : AlgebraicGeometry.IsFinite g := by
   classical
   have hcover' : ⨆ i, (V i).ι.opensRange = ⊤ := by
     apply Opens.ext
     ext p
-    simpa [Scheme.Opens.opensRange_ι] using hcover p
-  have hdisj' : Pairwise fun i j ↦ Disjoint (V i).ι.opensRange (V j).ι.opensRange := by
+    simpa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using hcover p
+  have hdisj' : _root_.Pairwise fun i j ↦ Disjoint (V i).ι.opensRange (V j).ι.opensRange := by
     intro i j hij
-    simpa [Scheme.Opens.opensRange_ι, ← Opens.coe_disjoint] using hdisj hij
-  let (i : ι) : IsFinite ((V i).ι ≫ g) := hfinite i
-  have hcop : IsFinite (Limits.Sigma.desc fun i ↦ (V i).ι ≫ g) := by infer_instance
-  let W : ι → Scheme.{u} := fun i ↦ V i
+    simpa [AlgebraicGeometry.Scheme.Opens.opensRange_ι, ← Opens.coe_disjoint] using hdisj hij
+  let (i : ι) : AlgebraicGeometry.IsFinite ((V i).ι ≫ g) := hfinite i
+  have hcop : AlgebraicGeometry.IsFinite (Limits.Sigma.desc fun i ↦ (V i).ι ≫ g) := by infer_instance
+  let W : ι → AlgebraicGeometry.Scheme.{u} := fun i ↦ V i
   let hc := (AlgebraicGeometry.nonempty_isColimit_cofanMk_of
     (fun i ↦ (V i).ι) hcover' hdisj').some
   let e : (∐ W) ≅ Q := IsColimit.coconePointUniqueUpToIso
@@ -74,22 +76,22 @@ private lemma isFinite_of_finite_disjoint_open_cover
   infer_instance
 
 private lemma isFinite_restrict_of_finite_disjoint_open_cover_except
-    {ι : Type*} [Finite ι] {Q T : Scheme.{u}} (g : Q ⟶ T)
+    {ι : Type*} [Finite ι] {Q T : AlgebraicGeometry.Scheme.{u}} (g : Q ⟶ T)
     (V : ι → Q.Opens) (bad : ι)
     (hcover : ∀ x, ∃ i, x ∈ V i)
-    (hdisj : Pairwise fun i j ↦ Disjoint (V i : Set Q) (V j))
-    (hfinite : ∀ i, i ≠ bad → IsFinite ((V i).ι ≫ g)) (W : T.Opens)
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (V i : Set Q) (V j))
+    (hfinite : ∀ i, i ≠ bad → AlgebraicGeometry.IsFinite ((V i).ι ≫ g)) (W : T.Opens)
     (hbad : ∀ x : (g ⁻¹ᵁ W).toScheme, (g ⁻¹ᵁ W).ι x ∉ V bad) :
-    IsFinite (g ∣_ W) := by
+    AlgebraicGeometry.IsFinite (g ∣_ W) := by
   classical
   let QW := g ⁻¹ᵁ W
   let QWs := QW.toScheme
   let j : QWs ⟶ Q := QW.ι
   let E : ι → QWs.Opens := fun i ↦ j ⁻¹ᵁ V i
   have hcov : ∀ x : QWs, ∃ i, x ∈ E i := fun x ↦ hcover (j x)
-  have hpair : Pairwise fun i k ↦ Disjoint (E i : Set QWs) (E k) := fun i k hik ↦
+  have hpair : _root_.Pairwise fun i k ↦ Disjoint (E i : Set QWs) (E k) := fun i k hik ↦
     Set.disjoint_left.mpr fun x hxi hxk ↦ Set.disjoint_left.mp (hdisj hik) hxi hxk
-  have hEfinite (i : ι) : IsFinite ((E i).ι ≫ (g ∣_ W)) := by
+  have hEfinite (i : ι) : AlgebraicGeometry.IsFinite ((E i).ι ≫ (g ∣_ W)) := by
     by_cases hi : i = bad
     · subst i
       have hempty : E bad = ⊥ := by
@@ -102,8 +104,8 @@ private lemma isFinite_restrict_of_finite_disjoint_open_cover_except
         change IsEmpty (∅ : Set QWs)
         infer_instance
       infer_instance
-    · have hpb := (isPullback_morphismRestrict j (V i)).paste_vert
-        (isPullback_morphismRestrict g W).flip
+    · have hpb := (AlgebraicGeometry.isPullback_morphismRestrict j (V i)).paste_vert
+        (AlgebraicGeometry.isPullback_morphismRestrict g W).flip
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb (hfinite i hi)
   exact isFinite_of_finite_disjoint_open_cover (g ∣_ W) E hcov hpair hEfinite
 
@@ -120,10 +122,10 @@ private lemma isOpen_eq_of_lowerSemicontinuous_of_le
   exact lowerSemicontinuous_iff_isOpen_preimage.mp hls (d - 1)
 
 private lemma isFinite_pullback_of_restrict_baseChange
-    {X Y B : Scheme.{u}} (f : X ⟶ Y) (j : B ⟶ Y)
+    {X Y B : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (j : B ⟶ Y)
     (W : Y.Opens) (V : B.Opens) (hV : V ≤ j ⁻¹ᵁ W)
-    (hfinite : IsFinite ((pullback.snd f j) ∣_ V)) :
-    IsFinite (pullback.snd (f ∣_ W) (j.resLE W V hV)) := by
+    (hfinite : AlgebraicGeometry.IsFinite ((pullback.snd f j) ∣_ V)) :
+    AlgebraicGeometry.IsFinite (pullback.snd (f ∣_ W) (j.resLE W V hV)) := by
   classical
   let P := pullback f j
   let π : P ⟶ B := pullback.snd f j
@@ -132,45 +134,45 @@ private lemma isFinite_pullback_of_restrict_baseChange
   let πV : Q ⟶ V := π ∣_ V
   let α : Q ⟶ X := k ≫ pullback.fst f j
   let t : (V : B.Opens).toScheme ⟶ (W : Y.Opens).toScheme :=
-    Scheme.Hom.resLE j W V hV
+    AlgebraicGeometry.Scheme.Hom.resLE j W V hV
   let β : Q ⟶ W := πV ≫ t
   have houter : IsPullback πV α (V.ι ≫ j) f := by
     dsimp [πV, α, π, Q, k, P]
-    exact (isPullback_morphismRestrict (pullback.snd f j) V).paste_vert
+    exact (AlgebraicGeometry.isPullback_morphismRestrict (pullback.snd f j) V).paste_vert
       (IsPullback.of_hasPullback f j).flip
   have hcomm : α ≫ f = β ≫ W.ι := by
     calc
       α ≫ f = πV ≫ (V.ι ≫ j) := houter.w.symm
       _ = πV ≫ (t ≫ W.ι) := by
-        rw [Scheme.Hom.resLE_comp_ι j hV]
+        rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι j hV]
       _ = β ≫ W.ι := by simp [β, Category.assoc]
   let l : Q ⟶ pullback f W.ι := pullback.lift α β hcomm
-  let a : Q ⟶ (f ⁻¹ᵁ W).toScheme := l ≫ (pullbackRestrictIsoRestrict f W).hom
+  let a : Q ⟶ (f ⁻¹ᵁ W).toScheme := l ≫ (AlgebraicGeometry.pullbackRestrictIsoRestrict f W).hom
   have haX : a ≫ (f ⁻¹ᵁ W).ι = α := by
-    change (l ≫ (pullbackRestrictIsoRestrict f W).hom) ≫ (f ⁻¹ᵁ W).ι = α
-    rw [Category.assoc, pullbackRestrictIsoRestrict_hom_ι, pullback.lift_fst]
+    change (l ≫ (AlgebraicGeometry.pullbackRestrictIsoRestrict f W).hom) ≫ (f ⁻¹ᵁ W).ι = α
+    rw [Category.assoc, AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι, pullback.lift_fst]
   have haF : a ≫ (f ∣_ W) = β := by
-    change (l ≫ (pullbackRestrictIsoRestrict f W).hom) ≫ (f ∣_ W) = β
-    rw [Category.assoc, pullbackRestrictIsoRestrict_hom_morphismRestrict, pullback.lift_snd]
+    change (l ≫ (AlgebraicGeometry.pullbackRestrictIsoRestrict f W).hom) ≫ (f ∣_ W) = β
+    rw [Category.assoc, AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict, pullback.lift_snd]
   have houter' :
       IsPullback πV (a ≫ (f ⁻¹ᵁ W).ι) (t ≫ W.ι) f := by
-    rw [haX, Scheme.Hom.resLE_comp_ι j hV]
+    rw [haX, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι j hV]
     exact houter
   have hpull : IsPullback πV a t (f ∣_ W) :=
     IsPullback.of_bot (h₁₁ := πV) (h₂₁ := f ∣_ W) (h₃₁ := f)
       (v₁₁ := a) (v₁₂ := t) (v₂₁ := (f ⁻¹ᵁ W).ι) (v₂₂ := W.ι)
-      houter' (by rw [haF]) (isPullback_morphismRestrict f W)
-  change IsFinite (pullback.snd (f ∣_ W) t)
+      houter' (by rw [haF]) (AlgebraicGeometry.isPullback_morphismRestrict f W)
+  change AlgebraicGeometry.IsFinite (pullback.snd (f ∣_ W) t)
   rw [← hpull.flip.isoPullback_inv_snd]
-  have : IsFinite πV := hfinite
+  have : AlgebraicGeometry.IsFinite πV := hfinite
   infer_instance
 
 /-- Over an étale neighbourhood of a point of the maximum locus there is an open subset
 containing the distinguished point, still inside the maximum locus, over which the base change
 is finite. -/
 private lemma exists_isOpen_isFinite_restrict_of_isGreatest
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [LocallyQuasiFinite f] [IsSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.IsSeparated f]
     (hfinite : ∀ y : Y, (f ⁻¹' {y}).Finite) (w : X → ℤ)
     (hw : IsWeighting f w) (hpositive : ∀ x : X, 0 < w x)
     (d : ℤ)
@@ -181,13 +183,13 @@ private lemma exists_isOpen_isFinite_restrict_of_isGreatest
     (m : Fin n → ℕ) (D : Option (Σ i, Fin (m i)) → (pullback f U.toBase).Opens)
     (hdisj : Set.PairwiseDisjoint Set.univ (fun k ↦ (D k).carrier))
     (hcover : (⋃ k, (D k).carrier) = Set.univ)
-    (hpieces : ∀ i j, IsFinite ((D (some ⟨i, j⟩)).ι ≫ pullback.snd f U.toBase))
+    (hpieces : ∀ i j, AlgebraicGeometry.IsFinite ((D (some ⟨i, j⟩)).ι ≫ pullback.snd f U.toBase))
     (hnone : ∀ z : D none,
       ((D none).ι ≫ pullback.snd f U.toBase) z = U.point →
         ∀ i, ((D none).ι ≫ pullback.fst f U.toBase) z ≠ f.fiberι y (xs i)) :
     ∃ T : U.scheme.Opens, U.point ∈ T ∧
       (∀ z ∈ T, separableDegreeWeightedFiberSum f w (U.toBase z) = d) ∧
-      IsFinite ((pullback.snd f U.toBase) ∣_ T) := by
+      AlgebraicGeometry.IsFinite ((pullback.snd f U.toBase) ∣_ T) := by
   classical
   let P := pullback f U.toBase
   let fst : P ⟶ X := pullback.fst f U.toBase
@@ -287,11 +289,11 @@ private lemma exists_isOpen_isFinite_restrict_of_isGreatest
       rw [hsum u, huniv, Finset.sum_insertNone]
     have hzero : part none u = 0 := by omega
     have hposPart : 0 < part none u := by
-      have : LocallyQuasiFinite ((D none).ι ≫ π) := inferInstance
+      have : AlgebraicGeometry.LocallyQuasiFinite ((D none).ι ≫ π) := inferInstance
       exact separableDegreeWeightedFiberSum_pos ((D none).ι ≫ π) (hfiniteD none)
         (wP ∘ (D none).ι) (fun q ↦ hpositive (fst ((D none).ι q))) u ⟨⟨p, hx⟩, rfl⟩
     omega
-  have hpiecesfinite : ∀ k : Option A, k ≠ none → IsFinite ((D k).ι ≫ π) := by
+  have hpiecesfinite : ∀ k : Option A, k ≠ none → AlgebraicGeometry.IsFinite ((D k).ι ≫ π) := by
     intro k hk
     cases k with
     | none => exact (hk rfl).elim
@@ -307,8 +309,8 @@ and a positive weighting is finite over the open locus where its weighted fibre 
 global maximum. -/
 @[stacks 0F3L]
 theorem exists_isFinite_restrict_separableDegreeWeightedFiberSum_maxLocus
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [LocallyQuasiFinite f] [IsSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.IsSeparated f]
     (hfinite : ∀ y : Y, (f ⁻¹' {y}).Finite)
     (w : X → ℤ) (hw : IsWeighting f w)
     (hpositive : ∀ x : X, 0 < w x)
@@ -316,14 +318,14 @@ theorem exists_isFinite_restrict_separableDegreeWeightedFiberSum_maxLocus
     (hmax : IsGreatest (Set.range (separableDegreeWeightedFiberSum f w)) d) :
     ∃ U : Y.Opens,
       (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d} ∧
-        IsFinite (f ∣_ U) := by
+        AlgebraicGeometry.IsFinite (f ∣_ U) := by
   classical
   let U : Y.Opens := ⟨_, isOpen_eq_of_lowerSemicontinuous_of_le _ d
     (lowerSemicontinuous_separableDegreeWeightedFiberSum f hfinite w hw hpositive)
     (fun y ↦ hmax.2 ⟨y, rfl⟩)⟩
   refine ⟨U, rfl, ?_⟩
-  have hlocal (y : U) : ∃ (B : Scheme.{u}) (j : B ⟶ U),
-      Etale j ∧ (∃ b, j b = y) ∧ IsFinite (pullback.snd (f ∣_ U) j) := by
+  have hlocal (y : U) : ∃ (B : AlgebraicGeometry.Scheme.{u}) (j : B ⟶ U),
+      AlgebraicGeometry.Etale j ∧ (∃ b, j b = y) ∧ AlgebraicGeometry.IsFinite (pullback.snd (f ∣_ U) j) := by
     obtain ⟨n, xs, hxs, hxi⟩ := exists_fin_bijective_isolated_fiber f hfinite y.val
     obtain ⟨N, m, D, v, hdisj, hcover, _hclopen, hpieces, hnone⟩ :=
       exists_etaleNeighborhood_purelyInseparable_decomposition f n y.val xs hxs.1 hxi
@@ -336,20 +338,21 @@ theorem exists_isFinite_restrict_separableDegreeWeightedFiberSum_maxLocus
     refine ⟨⟨N.point, ht⟩, ?_⟩
     apply Subtype.ext
     have heq := congrArg (fun k : T.toScheme ⟶ Y ↦ k ⟨N.point, ht⟩)
-      (Scheme.Hom.resLE_comp_ι N.toBase hTU)
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι N.toBase hTU)
     exact heq.trans N.map_point
   choose B j hj hpoint hfin using hlocal
-  let C : U.toScheme.Cover Scheme.fppfPrecoverage :=
-    Scheme.Cover.mkOfCovers (P := @Flat ⊓ @LocallyOfFinitePresentation) U B j
+  let C : U.toScheme.Cover AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) U B j
       (fun y ↦ ⟨y, hpoint y⟩) (fun y ↦ by
         let := hj y
         exact ⟨inferInstance, inferInstance⟩)
-  have : MorphismProperty.IsLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+  have : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     Stacks.Morphisms.isFinite_isLocalAtTarget_fpqc_of_isAffineHom inferInstance
   exact MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-    (P := @IsFinite) (K := Scheme.fpqcPrecoverage)
-    (Scheme.fppfPrecoverage_le_fpqcPrecoverage _ C.mem₀)
+    (P := @AlgebraicGeometry.IsFinite) (K := AlgebraicGeometry.Scheme.fpqcPrecoverage)
+    (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ C.mem₀)
     (by rintro _ _ _ ⟨y⟩; exact hfin y)
 
 end AlgebraicGeometry
+end Stacks

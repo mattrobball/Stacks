@@ -87,16 +87,18 @@ either tag here would claim they are proved twice.
 * [Stacks Project, Tag 082K](https://stacks.math.columbia.edu/tag/082K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -111,7 +113,7 @@ chart whose every represented base change is a surjective morphism of schemes, a
 theorem exists_affine_isSurjective_isEtale_of_isQuasiCompactSpace
     (X : AlgebraicSpaces B S hS) (hX : IsQuasiCompactSpace B S hS X.obj) :
     ∃ (V : BigFppfOver B S hS) (φ : yoneda.obj V ⟶ X.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         IsSurjective B S hS φ ∧ IsEtale B S hS φ := by
   obtain ⟨V, φ, haffine, hsurjective, hetale⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
@@ -133,7 +135,7 @@ structure ResolutionPropertyDescentSituation (X : AlgebraicSpaces B S hS)
   /-- The scheme of the site covering `X`. -/
   V : BigFppfOver B S hS
   /-- It is an affine scheme. -/
-  isAffine_V : IsAffine ((BigFppfOver.toScheme B S hS).obj V)
+  isAffine_V : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)
   /-- The chosen morphism `φ : V → X`. -/
   φ : yoneda.obj V ⟶ X.obj
   /-- It is surjective, in the point-set sense of Stacks 03ME. -/
@@ -163,3 +165,4 @@ structure ResolutionPropertyDescentSituation (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

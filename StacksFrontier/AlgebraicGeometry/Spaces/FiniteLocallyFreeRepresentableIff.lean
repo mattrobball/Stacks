@@ -40,15 +40,17 @@ local freeness, and its rank, are those of `ψ_*𝒪`.
 * [Stacks Project, Tag 05VG](https://stacks.math.columbia.edu/tag/05VG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The rank clause of Stacks 0409 crosses the chart-scheme identification.**  A module on the
 slice of the small étale site of an algebraic space at an étale chart has rank `r` if and only if
@@ -58,7 +60,7 @@ theorem isFiniteLocallyFreeOfRank_chartSchemeSiteModule_iff (U : AlgebraicSpaces
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       ((smallEtaleRingedSite B S hS U.obj U.property).over W).O)) (r : ℕ) :
     RingedSite.IsFiniteLocallyFreeOfRank
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W))
           (chartOverObject B S hS U W).left.property)
         (chartSchemeSiteModule B S hS U W M) r ↔
@@ -81,13 +83,13 @@ private noncomputable def chartSchemeSiteModuleIsoAssociatedModule (f : X ⟶ Y)
     (hrep : yoneda.relativelyRepresentable f.hom)
     (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C)
     [_root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (baseChangeChartHom B S hS f hrep V).left)] :
     chartSchemeSiteModule B S hS Y V ((pushforwardStructureModule B S hS f).over V) ≅
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) _
+      (SmallEtale.associatedModule (associatedBigEtaleSite B) _
         (chartOverObject B S hS Y V).left.property).obj
         (Stacks.Morphisms.pushforwardStructureSheaf
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (baseChangeChartHom B S hS f hrep V).left)) :=
   chartSchemePushforwardStructureModuleIso B S hS f hrep V ≪≫
     AlgebraicGeometry.SmallEtale.pushforwardUnitAssociatedModuleIso (associatedBigEtaleSite B)
@@ -107,7 +109,7 @@ theorem isFiniteLocallyFreeOnSite_over_of_isFiniteLocallyFree_baseChangeChartHom
         (smallEtaleRingedSite B S hS Y.obj Y.property).O).over V)
       ((pushforwardStructureModule B S hS f).over V) := by
   have : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (baseChangeChartHom B S hS f hrep V).left) := h.toIsAffineHom
   refine (isFiniteLocallyFreeOnSite_chartSchemeModule_iff B S hS Y V _).1 ?_
   refine SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
@@ -127,7 +129,7 @@ theorem isFiniteLocallyFreeOfRank_over_iff_baseChangeChartHom (f : X ⟶ Y)
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         ((BigFppfOver.toScheme B S hS).map (baseChangeChartHom B S hS f hrep V)) r := by
   have : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (baseChangeChartHom B S hS f hrep V).left) :=
     isAffineHom_baseChangeChartHom B S hS f hrep haff V
   have : _root_.AlgebraicGeometry.IsAffineHom
@@ -153,7 +155,7 @@ finite locally free morphism of schemes — is finite locally free in the sense 
 affine, with `f_*𝒪_X` a finite locally free `𝒪_Y`-module. -/
 theorem isFiniteLocallyFree_of_presheaf (f : X ⟶ Y)
     (h : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom) :
     IsFiniteLocallyFree B S hS f := by
   obtain ⟨V, hV⟩ := exists_surjective_smallEtale_chart B S hS Y.obj Y.property
@@ -196,3 +198,4 @@ end ChartComparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

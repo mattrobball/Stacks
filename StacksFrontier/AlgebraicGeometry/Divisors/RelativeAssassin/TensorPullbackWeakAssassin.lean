@@ -38,16 +38,18 @@ spaces, Stacks 0CV1, writes the same set differently: as the points of the *rela
 * [Stacks Project, Tag 0CV1](https://stacks.math.columbia.edu/tag/0CV1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of the scheme-theoretic fibre of `f` over `s` is carried to `s` by `f`. -/
-theorem apply_fiberι {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (y : f.fiber s) :
+theorem apply_fiberι {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) (y : f.fiber s) :
     f (f.fiberι s y) = s := by
   simpa only [Set.mem_preimage, Set.mem_singleton_iff] using
     (f.range_fiberι s).le ⟨y, rfl⟩
@@ -55,7 +57,7 @@ theorem apply_fiberι {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (y : f.fiber s) :
 /-- Selecting the fibres over a subset `A` of the base is the same as intersecting with
 `f^{-1}(A)`: for any family `P` of subsets of the fibres of `f`, the union of the images of `P s`
 over `s ∈ A` consists of the points of the union over all of `S` whose image lies in `A`. -/
-theorem iUnion_image_fiberι_inter_preimage {X S : Scheme.{u}} (f : X ⟶ S)
+theorem iUnion_image_fiberι_inter_preimage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (P : ∀ s : S, Set (f.fiber s)) (A : Set S) :
     (⋃ s ∈ A, f.fiberι s '' P s) =
       {x | x ∈ (⋃ s : S, f.fiberι s '' P s) ∧ f x ∈ A} := by
@@ -73,34 +75,34 @@ theorem iUnion_image_fiberι_inter_preimage {X S : Scheme.{u}} (f : X ⟶ S)
 points of `F ⊗_{𝒪_X} f^*G` are exactly the points of the relative assassin `Ass_{X/S}(F)` whose
 image under `f` is weakly associated to `G`. -/
 theorem weaklyAssociatedPoints_tensor_pullback_eq_relativeAssassin
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
     (hF : IsFlatOver f.toLRSHom.toShHom F)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian S] :
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian S] :
     Stacks.Divisors.weaklyAssociatedPoints
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
             ((X.toLocallyRingedSpace.toRingedSpace)).IsSheaf⟩).obj (F)).obj
-          (((Scheme.Modules.pullback f).obj G)))) =
+          (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)))) =
       {x | x ∈ Stacks.Divisors.relativeAssassin f F ∧
         f x ∈ Stacks.Divisors.weaklyAssociatedPoints G} := by
   refine Eq.trans (associatedPoints_eq_weaklyAssociatedPoints X
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
           ((X.toLocallyRingedSpace.toRingedSpace)).IsSheaf⟩).obj (F)).obj
-        (((Scheme.Modules.pullback f).obj G))))).symm ?_
+        (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G))))).symm ?_
   refine Eq.trans (associatedPoints_tensor_pullback_eq_relativeAssassin f F G hF) ?_
   refine Eq.trans ?_ (iUnion_image_fiberι_inter_preimage f
     (fun s => Stacks.Divisors.associatedPoints
-      ((Scheme.Modules.pullback (f.fiberι s)).obj F))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F))
     (Stacks.Divisors.weaklyAssociatedPoints G))
   rw [associatedPoints_eq_weaklyAssociatedPoints S G]
 
 /-- Over locally Noetherian fibres the relative weak assassin of Stacks 05AV is the relative
 assassin of Stacks 05AT. -/
 theorem relativeWeaklyAssociatedPoints_eq_relativeAssassin_of_isLocallyNoetherian
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
-    (hfib : ∀ s : S, IsLocallyNoetherian (f.fiber s)) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+    (hfib : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber s)) :
     relativeWeaklyAssociatedPoints f F = Stacks.Divisors.relativeAssassin f F := by
   unfold relativeWeaklyAssociatedPoints Stacks.Divisors.relativeAssassin
   congr 1
@@ -113,16 +115,16 @@ theorem relativeWeaklyAssociatedPoints_eq_relativeAssassin_of_isLocallyNoetheria
 Then the weakly associated points of `F ⊗_{𝒪_X} f^*G` are exactly the points of the relative weak
 assassin `WeakAss_{X/S}(F)` of Stacks 05AV whose image under `f` is weakly associated to `G`. -/
 theorem weaklyAssociatedPoints_tensor_pullback_eq_relativeWeaklyAssociatedPoints
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
     (hF : IsFlatOver f.toLRSHom.toShHom F)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian S]
-    (hfib : ∀ s : S, IsLocallyNoetherian (f.fiber s)) :
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian S]
+    (hfib : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber s)) :
     Stacks.Divisors.weaklyAssociatedPoints
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
             ((X.toLocallyRingedSpace.toRingedSpace)).IsSheaf⟩).obj (F)).obj
-          (((Scheme.Modules.pullback f).obj G)))) =
+          (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)))) =
       {x | x ∈ relativeWeaklyAssociatedPoints f F ∧
         f x ∈ Stacks.Divisors.weaklyAssociatedPoints G} := by
   rw [relativeWeaklyAssociatedPoints_eq_relativeAssassin_of_isLocallyNoetherian f F hfib]
@@ -131,3 +133,4 @@ theorem weaklyAssociatedPoints_tensor_pullback_eq_relativeWeaklyAssociatedPoints
 end AlgebraicGeometry
 
 end
+end Stacks

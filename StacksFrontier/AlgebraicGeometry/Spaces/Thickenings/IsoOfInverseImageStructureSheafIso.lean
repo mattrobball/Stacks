@@ -35,16 +35,18 @@ and Stacks 04M6 identifies `i₁ ≫ f` with `i₂`, both inducing morphisms 2-i
 * [Stacks Project, Tag 04M6](https://stacks.math.columbia.edu/tag/04M6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
-  {X X'₁ X'₂ : AlgebraicSpaces B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
+  {X X'₁ X'₂ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
   (i₁ : X ⟶ X'₁) (i₂ : X ⟶ X'₂)
   [(smallEtaleRingedToposHom B _ hZ i₁).toToposHom.pushforward.IsEquivalence]
   [(smallEtaleRingedToposHom B _ hZ i₂).toToposHom.pushforward.IsEquivalence]
@@ -92,7 +94,7 @@ theorem trans_trans_symm_hom_comp_eq_of_comp_eq {C : Type*} [Category C] {A A' P
   subst h₁ h₂ he
   simp
 
-variable {Z₁ Z₂ : AlgebraicSpaces B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
+variable {Z₁ Z₂ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
 
 /-- `j⁻¹𝒪_{X'}` restricted to `X` along an isomorphism `θ : X ≅ Z`, for `j : Z ⟶ X'`. -/
 abbrev etaleRestrictedInverseImageStructureSheaf (θ : X ≅ Z₁) (j : Z₁ ⟶ X'₁) :=
@@ -146,3 +148,4 @@ end EtaleRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

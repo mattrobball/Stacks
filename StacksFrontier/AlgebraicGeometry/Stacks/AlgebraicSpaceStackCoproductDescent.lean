@@ -22,13 +22,15 @@ contractible.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The fibre of an algebraic stack over an empty scheme is contractible**: between any two
 objects over an empty object of the site there is exactly one morphism over the identity. The
@@ -38,7 +40,7 @@ theorem AlgebraicStacks.existsUnique_hom_of_isEmpty (𝒴 : AlgebraicStacks.{u, 
     {V : BigFppfOver B S hS} (hV : IsEmpty ((BigFppfOver.toScheme B S hS).obj V))
     {a b : 𝒴.val.val.obj} (ha : 𝒴.val.val.p.obj a = V) (hb : 𝒴.val.val.p.obj b = V) :
     ∃! φ : a ⟶ b, 𝒴.val.val.p.IsHomLift (𝟙 V) φ := by
-  have hp : 𝒴.val.val.p.IsStackInGroupoids.{0} (BigFppfOver.topology B S hS) :=
+  have hp : (CategoryTheory.Functor.IsStackInGroupoids.{0} 𝒴.val.val.p (BigFppfOver.topology B S hS)) :=
     AlgebraicStacks.isStackInGroupoids 𝒴
   have hcov : Sieve.ofArrows (fun k : PEmpty.{1} => (k.elim : BigFppfOver B S hS))
       (fun k => k.elim) ∈ BigFppfOver.topology B S hS V :=
@@ -65,7 +67,7 @@ theorem AlgebraicStacks.hom_eq_of_isEmpty (𝒴 : AlgebraicStacks.{u, w} B S hS)
     {W V : BigFppfOver B S hS} (hW : IsEmpty ((BigFppfOver.toScheme B S hS).obj W))
     (g : W ⟶ V) {x y : 𝒴.val.val.obj} (φ φ' : x ⟶ y) [𝒴.val.val.p.IsHomLift g φ]
     [𝒴.val.val.p.IsHomLift g φ'] : φ = φ' := by
-  have hg : 𝒴.val.val.p.IsFiberedInGroupoids := 𝒴.val.property
+  have hg : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.val.p) := 𝒴.val.property
   have := hg.isStronglyCartesian_homLift g φ
   have hx : 𝒴.val.val.p.obj x = W := IsHomLift.domain_eq _ g φ
   have hτ := (existsUnique_hom_of_isEmpty 𝒴 hW hx hx).unique
@@ -170,3 +172,4 @@ def disjointGluing : PointwiseGluing e F where
 end Disjoint
 
 end AlgebraicGeometry.Stack
+end Stacks

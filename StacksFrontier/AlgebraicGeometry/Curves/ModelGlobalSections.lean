@@ -66,24 +66,26 @@ model of `(X_K)_red`, since a model is only defined for a curve.
 * [Stacks Project, Tag 04L2](https://stacks.math.columbia.edu/tag/04L2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Irreducibility of all base changes passes from a morphism to its composition with a universal
 homeomorphism: a base change of the latter is a homeomorphism, so the two base changes have
 homeomorphic underlying spaces. -/
 public theorem geometricallyIrreducible_comp_of_universalHomeomorphism
-    {X Y S : Scheme.{u}} (i : X ⟶ Y) (f : Y ⟶ S)
-    [UniversalHomeomorphism i] [GeometricallyIrreducible f] :
-    GeometricallyIrreducible (i ≫ f) := by
-  refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun L _ y => ?_⟩
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (f : Y ⟶ S)
+    [UniversalHomeomorphism i] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    AlgebraicGeometry.GeometricallyIrreducible (i ≫ f) := by
+  refine ⟨AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun L _ y => ?_⟩
   have hirr : IrreducibleSpace ↥(pullback f y) :=
-    pullback_of_geometrically ‹GeometricallyIrreducible f›.geometrically_irreducibleSpace L y
+    AlgebraicGeometry.pullback_of_geometrically ‹AlgebraicGeometry.GeometricallyIrreducible f›.geometrically_irreducibleSpace L y
   have hbase : IsHomeomorph (pullback.snd i (pullback.fst f y)) :=
     ‹UniversalHomeomorphism i›.universally_isHomeomorph _ _ _
       (IsPullback.of_hasPullback i (pullback.fst f y)).flip
@@ -101,15 +103,15 @@ private theorem separableClosure_eq_bot_of_algEquiv {K L L' : Type*} [Field K] [
 field exactly when it is trivial in the residue field at the generic point: the stalk at the
 generic point is already a field, so the residue map there is an isomorphism of algebras. -/
 private theorem separableClosure_functionField_eq_bot_iff_residueField
-    (K : Type u) [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsCurve K f] :
+    (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K f] :
     letI : Algebra K (X.residueField (genericPoint X)) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop ≫
         X.Γevaluation (genericPoint X)).hom.toAlgebra
     letI : Algebra K X.functionField := functionFieldAlgebra K f
     (separableClosure K X.functionField = ⊥ ↔
       separableClosure K (X.residueField (genericPoint X)) = ⊥) := by
   let _ : Algebra K (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let _ : Algebra K X.functionField := functionFieldAlgebra K f
   let e : X.functionField ≃ₐ[K] X.residueField (genericPoint X) :=
@@ -121,17 +123,17 @@ namespace NonsingularProjectiveModel
 /-- A nonsingular projective model of a geometrically irreducible curve over a field `K` is
 itself geometrically irreducible over `K`: the condition only depends on the function field, and
 the model is equipped with a `K`-algebra isomorphism of function fields. -/
-public theorem geometricallyIrreducible_structureMap (K : Type u) [Field K] {Z : Scheme.{u}}
-    {sZ : Z ⟶ Spec (.of K)} [IsCurve K sZ] [GeometricallyIrreducible sZ]
+public theorem geometricallyIrreducible_structureMap (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
+    {sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)} [IsCurve K sZ] [AlgebraicGeometry.GeometricallyIrreducible sZ]
     (M : NonsingularProjectiveModel K Z sZ) :
-    GeometricallyIrreducible M.structureMap := by
+    AlgebraicGeometry.GeometricallyIrreducible M.structureMap := by
   let _ : IsCurve K M.structureMap := M.isCurve
   let _ : Algebra K Z.functionField := functionFieldAlgebra K sZ
   let _ : Algebra K M.Y.functionField := functionFieldAlgebra K M.structureMap
   have hZ : separableClosure K Z.functionField = ⊥ :=
     (separableClosure_functionField_eq_bot_iff_residueField K sZ).mpr
       (((geometricallyIrreducible_tfae_functionField K Z sZ (genericPoint Z)
-        (genericPoint_spec Z)).out 1 3).mp ‹GeometricallyIrreducible sZ›)
+        (genericPoint_spec Z)).out 1 3).mp ‹AlgebraicGeometry.GeometricallyIrreducible sZ›)
   have hY : separableClosure K M.Y.functionField = ⊥ :=
     separableClosure_eq_bot_of_algEquiv M.functionFieldEquiv hZ
   exact ((geometricallyIrreducible_tfae_functionField K M.Y M.structureMap
@@ -143,26 +145,26 @@ end NonsingularProjectiveModel
 /-- The reduction `(X_K)_red` of the base change of a scheme over a field `k` along a field
 extension `K/k`. -/
 public abbrev reducedBaseChange (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) : Scheme.{u} :=
-  (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reduction
+    {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.reduction (pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
 
 /-- The structure morphism of `(X_K)_red` over the extension field `K`. -/
 public abbrev reducedBaseChangeStructureMap (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) :
-    reducedBaseChange k K sX ⟶ Spec (.of K) :=
-  (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι ≫
-    pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    reducedBaseChange k K sX ⟶ AlgebraicGeometry.Spec (.of K) :=
+  (AlgebraicGeometry.Scheme.reductionι (pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) ≫
+    pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
 
 /-- The reduction of the base change of a geometrically irreducible scheme along a field
 extension is geometrically irreducible over the larger field. -/
 public instance geometricallyIrreducible_reducedBaseChangeStructureMap
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [GeometricallyIrreducible sX] :
-    GeometricallyIrreducible (reducedBaseChangeStructureMap k K sX) := by
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.GeometricallyIrreducible sX] :
+    AlgebraicGeometry.GeometricallyIrreducible (reducedBaseChangeStructureMap k K sX) := by
   let _ : UniversalHomeomorphism
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
+      (AlgebraicGeometry.Scheme.reductionι (pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
     inferInstanceAs (UniversalHomeomorphism
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
+      (pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
   exact geometricallyIrreducible_comp_of_universalHomeomorphism _ _
 
 /-- **Stacks Project, Tag 0BY4, part (3).** Let `k` be a field, let `X` be a geometrically
@@ -181,20 +183,20 @@ k K sX)]` adds nothing: it follows from `[IsCurve k sX]` and `[GeometricallyIrre
 the instance `AlgebraicGeometry.isCurve_reducedBaseChangeStructureMap'`, which is proved in a \
 module importing this one and so is unavailable here"]
 public theorem isIso_globalSections_of_geometricallyReduced_model_reducedBaseChange
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX]
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX]
     [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
       (reducedBaseChangeStructureMap k K sX))
-    (hred : GeometricallyReduced M.structureMap) :
-    IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ M.structureMap.appTop) := by
+    (hred : AlgebraicGeometry.GeometricallyReduced M.structureMap) :
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ M.structureMap.appTop) := by
   let _ : IsCurve K M.structureMap := M.isCurve
   let _ : IsProjectiveVariety K M.structureMap := M.isProjectiveVariety
-  let _ : GeometricallyReduced M.structureMap := hred
-  let _ : GeometricallyIrreducible M.structureMap :=
+  let _ : AlgebraicGeometry.GeometricallyReduced M.structureMap := hred
+  let _ : AlgebraicGeometry.GeometricallyIrreducible M.structureMap :=
     M.geometricallyIrreducible_structureMap K
-  let _ : GeometricallyIntegral M.structureMap :=
-    GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible M.structureMap
+  let _ : AlgebraicGeometry.GeometricallyIntegral M.structureMap :=
+    AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible M.structureMap
   exact isIso_globalSections_of_geometricallyIntegral K M.structureMap
 
 /-- **Stacks Project, Tag 0BY4, part (3).** Let `k` be a field, let `X` be a geometrically
@@ -210,17 +212,18 @@ nothing: it follows from `[IsCurve k sX]` and `[GeometricallyIrreducible sX]` by
 `AlgebraicGeometry.isCurve_reducedBaseChangeStructureMap'`, which is proved in a module importing \
 this one and so is unavailable here"]
 public theorem isIso_globalSections_of_smooth_model_reducedBaseChange
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX]
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX]
     [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
       (reducedBaseChangeStructureMap k K sX))
-    (hsm : Smooth M.structureMap) :
-    IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ M.structureMap.appTop) :=
-  have : Smooth M.structureMap := hsm
+    (hsm : AlgebraicGeometry.Smooth M.structureMap) :
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ M.structureMap.appTop) :=
+  have : AlgebraicGeometry.Smooth M.structureMap := hsm
   isIso_globalSections_of_geometricallyReduced_model_reducedBaseChange k K sX M
     (geometricallyReduced_of_smooth M.structureMap)
 
 end AlgebraicGeometry
 
 end
+end Stacks

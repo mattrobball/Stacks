@@ -102,15 +102,17 @@ space one is written out qualified. The same holds for
 * [Stacks Project, Tag 0CIT](https://stacks.math.columbia.edu/tag/0CIT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` *is étale* when
 it is representable by algebraic spaces and every algebraic space representing its base change
@@ -118,7 +120,7 @@ along a scheme-valued point of the target has étale structural morphism, read a
 algebraic spaces over `S`. This is the notion of Stacks 04XB at
 `AlgebraicGeometry.Space.IsEtale`, i.e. the relative property of Stacks 03YK there. -/
 abbrev IsRelativelyEtale
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ) : Prop :=
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ) : Prop :=
   ∃ _hg : IsRepresentableByAlgebraicSpaces B S hS g.hom,
     ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ ℬ.val.obj)
@@ -126,9 +128,9 @@ abbrev IsRelativelyEtale
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p ℬ.val.p y
-          (CatFiberedInGroupoids.homFunctor g))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p ℬ.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsEtale B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -147,9 +149,9 @@ abbrev HasPropertyOnEveryEtaleSmoothDiagram
     (h : U ⟶ V)
     (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom),
       IsRelativelySmooth B S hS b.hom →
-      (∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (k : Bicategory.TwoCommSq.PreHom
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
           (diagramCone B S hS f.hom a.hom b.hom h η) Q),
           IsRelativelyEtale B S hS k.hom) →
       P (ObjectProperty.homMk h : (⟨U, hU⟩ : AlgebraicSpaces B S hS) ⟶ ⟨V, hV⟩)
@@ -170,9 +172,9 @@ abbrev HasPropertyOnSomeEtaleSmoothDiagram
     (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom),
       IsSurjective B S hS a ∧
       IsRelativelySmooth B S hS b.hom ∧
-      (∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (k : Bicategory.TwoCommSq.PreHom
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
           (diagramCone B S hS f.hom a.hom b.hom h η) Q),
           IsRelativelyEtale B S hS k.hom) ∧
       P (ObjectProperty.homMk h : (⟨U, hU⟩ : AlgebraicSpaces B S hS) ⟶ ⟨V, hV⟩)
@@ -234,3 +236,4 @@ abbrev IsEtale {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

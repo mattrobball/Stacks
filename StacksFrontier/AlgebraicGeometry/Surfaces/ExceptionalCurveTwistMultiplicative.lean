@@ -72,12 +72,12 @@ sections, invariant under replacing one identification by another.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Divisors
 open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
 open Stacks.Tag01VSPullbackTensor
 open Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover (DegreeOneCover twistMultiplicationIso)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGlobalSections)
 open Stacks.AlgebraicGeometry.ProjTwistSectionRing (mul mul_apply)
 open Stacks.AlgebraicGeometry.RelativeProjTwists (absoluteTwistProduct)
 
@@ -172,7 +172,7 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
-  {e : projectiveLineProj k ≅ D.subscheme}
+  {e : Stacks.AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme}
 
 namespace IsExceptionalCurveOfFirstKind
 
@@ -182,16 +182,16 @@ namespace IsExceptionalCurveOfFirstKind
 `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`
 `.nonempty_pullback_negativeTwist_pow_iso_twistingSheaf`, named so that it may be used twice in
 one statement. It carries no information relating two degrees, and none is asked of it. -/
-def twistIso (hE : IsExceptionalCurveOfFirstKind D k e) (m : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.twistIso (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m : ℕ) :
     (Scheme.Modules.pullback e.hom).obj
         ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m : ℤ) :=
-  (nonempty_pullback_negativeTwist_pow_iso_twistingSheaf hE m).some
+  (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.nonempty_pullback_negativeTwist_pow_iso_twistingSheaf hE m).some
 
 /-- The global section of `𝒪_{𝐏¹_k}(m)` attached to a global section of `𝒪_X(-D ^ m)|_E`: pull
 back along `e` and read through the chosen identification. -/
-def twistSection (hE : IsExceptionalCurveOfFirstKind D k e) (m : ℕ)
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.twistSection (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m : ℕ)
     (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m)),
       (⊤ : D.subscheme.Opens))) :
     twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin 2) k) m :=
@@ -200,8 +200,8 @@ def twistSection (hE : IsExceptionalCurveOfFirstKind D k e) (m : ℕ)
       ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ⊤ a)
 
 /-- **The comparison of one graded piece with the sections of a twist is bijective.** -/
-theorem bijective_twistSection (hE : IsExceptionalCurveOfFirstKind D k e) (m : ℕ) :
-    Function.Bijective (twistSection hE m) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.bijective_twistSection (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m : ℕ) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.twistSection hE m) :=
   bijective_homApp_modulesPullbackUnit e.hom (hE.twistIso m)
 
 /-! ### The identification in the degree of a product, built from the two factors -/
@@ -213,11 +213,11 @@ The four steps are the multiplication of the ideal sheaves restricted to `E`, th
 pullback–tensor comparison of [Stacks, Tag 01CD] along `e`, the chosen identifications of the
 two factors, and Equation [Stacks, Tag 01MO]. -/
 @[sga "7 X 2.14" "more general"]
-def prodTwistIso [IsEffectiveCartierDivisor D] (hE : IsExceptionalCurveOfFirstKind D k e)
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.prodTwistIso [IsEffectiveCartierDivisor D] (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)
     (m n : ℕ) :
     (Scheme.Modules.pullback e.hom).obj
         ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m * D ^ n))) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) ((m : ℤ) + (n : ℤ)) :=
   ((Scheme.Modules.pullback e.hom).mapIso
       (restrictedIdealTensorMulIso D (D ^ m) (D ^ n) inferInstance)).symm ≪≫
@@ -231,8 +231,8 @@ def prodTwistIso [IsEffectiveCartierDivisor D] (hE : IsExceptionalCurveOfFirstKi
 /-- The global section of `𝒪_{𝐏¹_k}(m + n)` attached to a global section of
 `𝒪_X(-(D ^ m · D ^ n))|_E`, read through
 `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.prodTwistIso`. -/
-def prodTwistSection [IsEffectiveCartierDivisor D]
-    (hE : IsExceptionalCurveOfFirstKind D k e) (m n : ℕ)
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.prodTwistSection [IsEffectiveCartierDivisor D]
+    (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m n : ℕ)
     (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m * D ^ n)),
       (⊤ : D.subscheme.Opens))) :
     twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m + n) :=
@@ -241,8 +241,8 @@ def prodTwistSection [IsEffectiveCartierDivisor D]
       ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m * D ^ n))) ⊤ x)
 
 /-- **The comparison in the degree of a product is bijective.** -/
-theorem bijective_prodTwistSection [IsEffectiveCartierDivisor D]
-    (hE : IsExceptionalCurveOfFirstKind D k e) (m n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.bijective_prodTwistSection [IsEffectiveCartierDivisor D]
+    (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m n : ℕ) :
     Function.Bijective (hE.prodTwistSection m n) :=
   bijective_homApp_modulesPullbackUnit e.hom (hE.prodTwistIso m n)
 
@@ -262,8 +262,8 @@ sections is known —
 `Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso_hom_modulesPullbackUnit`,
 `Stacks.Tag01VSPullbackTensor.tensorSheafMapIso_hom_toTensorSheafSection`, and the definition of
 `Stacks.AlgebraicGeometry.RelativeProjTwists.absoluteTwistProduct`. -/
-theorem prodTwistSection_restrictedIdealMulSections [IsEffectiveCartierDivisor D]
-    (hE : IsExceptionalCurveOfFirstKind D k e) (m n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.prodTwistSection_restrictedIdealMulSections [IsEffectiveCartierDivisor D]
+    (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m n : ℕ)
     (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m)),
       (⊤ : D.subscheme.Opens)))
     (b : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ n)),
@@ -340,34 +340,34 @@ theorem prodTwistSection_restrictedIdealMulSections [IsEffectiveCartierDivisor D
             ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m)))
             ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ n)))
             (op (⊤ : D.subscheme.Opens)) (a ⊗ₜ b))) =
-      toTensorSheafSection (projectiveLineProj k).toRingedSpace
+      toTensorSheafSection (Stacks.AlgebraicGeometry.projectiveLineProj k).toRingedSpace
         ((Scheme.Modules.pullback e.hom).obj
           ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))))
         ((Scheme.Modules.pullback e.hom).obj
           ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ n))))
-        (op (⊤ : (projectiveLineProj k).Opens))
+        (op (⊤ : (Stacks.AlgebraicGeometry.projectiveLineProj k).Opens))
         (modulesPullbackUnit e.hom
             ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ⊤ a ⊗ₜ
           modulesPullbackUnit e.hom
             ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ n))) ⊤ b) :=
     schemePullbackTensorIso_hom_modulesPullbackUnit e.hom _ _ ⊤ a b
   have h3 : Scheme.Modules.Hom.app (tensorSheafMapIso (hE.twistIso m) (hE.twistIso n)).hom ⊤
-        (toTensorSheafSection (projectiveLineProj k).toRingedSpace
+        (toTensorSheafSection (Stacks.AlgebraicGeometry.projectiveLineProj k).toRingedSpace
           ((Scheme.Modules.pullback e.hom).obj
             ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))))
           ((Scheme.Modules.pullback e.hom).obj
             ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ n))))
-          (op (⊤ : (projectiveLineProj k).Opens))
+          (op (⊤ : (Stacks.AlgebraicGeometry.projectiveLineProj k).Opens))
           (modulesPullbackUnit e.hom
               ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ⊤ a ⊗ₜ
             modulesPullbackUnit e.hom
               ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ n))) ⊤ b)) =
-      toTensorSheafSection (projectiveLineProj k).toRingedSpace
-        (ProjectiveSpectrum.Proj.twistingSheaf
+      toTensorSheafSection (Stacks.AlgebraicGeometry.projectiveLineProj k).toRingedSpace
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
           (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m : ℤ))
-        (ProjectiveSpectrum.Proj.twistingSheaf
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
           (MvPolynomial.homogeneousSubmodule (Fin 2) k) (n : ℤ))
-        (op (⊤ : (projectiveLineProj k).Opens))
+        (op (⊤ : (Stacks.AlgebraicGeometry.projectiveLineProj k).Opens))
         (hE.twistSection m a ⊗ₜ hE.twistSection n b) :=
     tensorSheafMapIso_hom_toTensorSheafSection (hE.twistIso m) (hE.twistIso n) ⊤ _ _
   rw [key, h12, h2]
@@ -382,8 +382,8 @@ theorem prodTwistSection_restrictedIdealMulSections [IsEffectiveCartierDivisor D
 
 /-- `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.prodTwistSection` as an
 additive map: both the pullback unit and the action of an isomorphism on sections are additive. -/
-def prodTwistSectionHom [IsEffectiveCartierDivisor D]
-    (hE : IsExceptionalCurveOfFirstKind D k e) (m n : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.prodTwistSectionHom [IsEffectiveCartierDivisor D]
+    (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m n : ℕ) :
     Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m * D ^ n)),
         (⊤ : D.subscheme.Opens)) →+
       twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m + n) :=
@@ -399,8 +399,8 @@ def prodTwistSectionHom [IsEffectiveCartierDivisor D]
 
 /-- The additive map `prodTwistSectionHom` agrees pointwise with `prodTwistSection`. -/
 @[simp]
-theorem prodTwistSectionHom_apply [IsEffectiveCartierDivisor D]
-    (hE : IsExceptionalCurveOfFirstKind D k e) (m n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.prodTwistSectionHom_apply [IsEffectiveCartierDivisor D]
+    (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (m n : ℕ)
     (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m * D ^ n)),
       (⊤ : D.subscheme.Opens))) :
     hE.prodTwistSectionHom m n x = hE.prodTwistSection m n x := rfl
@@ -419,8 +419,8 @@ that the degree-`d` monomials in two lifts of a basis of `H⁰(𝐏¹_k, 𝒪(1)
 `.prodTwistSection_restrictedIdealMulSections`: the comparison in the degree of the product
 carries a restricted product to a pointwise product, and it is bijective, so it carries the
 products onto the products and the sums of products onto the sums of products. -/
-theorem mem_closure_restrictedIdealMulSections [IsEffectiveCartierDivisor D]
-    (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.mem_closure_restrictedIdealMulSections [IsEffectiveCartierDivisor D]
+    (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (n : ℕ)
     (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ 1 * D ^ n)),
       (⊤ : D.subscheme.Opens))) :
     x ∈ AddSubgroup.closure

@@ -466,7 +466,7 @@ finitely many relation vectors `k : Fin m → (Fin r → R[I₀/a₀][x₁ … x
 span.  If the quotient over `A` is flat over `A`, then the quotient over some chart `c ≥ c₀` is
 flat over that chart (not over `R`). -/
 theorem exists_chart_flat_quotient {n r m : ℕ}
-    (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (hdom : Dominates R A)
+    (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (hdom : AffineBlowup.Dominates R A)
     (c₀ : AdmissibleChart R A) (k : Fin m → (Fin r → MvPolynomial (Fin n) (chartRing c₀)))
     (hflat : Module.Flat (valRing A)
       ((Fin r → MvPolynomial (Fin n) (valRing A)) ⧸ relSpanTop k)) :

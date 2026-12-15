@@ -80,19 +80,19 @@ variable (S : CohomologyComparison C) (X : C) {A : Type*} [Category A] [Abelian 
 cohomology sheaves are the images under `P` of those of the complex. -/
 theorem derivedWeakSerre_mapDerivedCategoryPlus_obj (hP : ∀ F : A, S.weakSerre X (P.obj F))
     (K : DerivedCategory.Plus A) :
-    derivedWeakSerre S X (P.mapDerivedCategoryPlus.obj K) := fun i ↦
+    derivedWeakSerre S X ((CategoryTheory.Functor.mapDerivedCategoryPlus P).obj K) := fun i ↦
   (S.weakSerreClass X).toIsClosedUnderIsomorphisms.of_iso
-    ((P.mapDerivedCategoryHomologyIso i).app K.obj).symm (hP _)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P i)).app K.obj).symm (hP _)
 
 /-- **The map `P K ⟶ Rε_{X,*}(a_X^{-1} K)`** for `a_X^{-1} = P ⋙ ε_X^{-1}`. It is the unit
 `P K ⟶ Rε_{X,*}(ε_X^{-1}(P K))` of the change of topology, followed by `Rε_{X,*}` of the
 identification `ε_X^{-1}(P K) ≅ a_X^{-1} K` of the derived actions of the exact functors. -/
 def derivedComparisonUnitAlong :
-    P.mapDerivedCategoryPlus ⟶
-      (P ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus P) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (P ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage X)) ⋙
         (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
           S.coarse_le_fine X).rightDerivedFunctorPlus :=
-  Functor.whiskerLeft P.mapDerivedCategoryPlus (derivedComparisonUnit S X) ≫
+  Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus P) (derivedComparisonUnit S X) ≫
     Functor.whiskerRight (Stacks.DerivedFunctor.mapDerivedCategoryPlusCompIso P
         (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)).hom
       (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
@@ -103,7 +103,7 @@ def derivedComparisonUnitAlong :
 theorem isIso_derivedComparisonUnitAlong (hP : ∀ F : A, S.weakSerre X (P.obj F)) :
     IsIso (derivedComparisonUnitAlong S X P) := by
   have (K : DerivedCategory.Plus A) :
-      IsIso ((derivedComparisonUnit S X).app (P.mapDerivedCategoryPlus.obj K)) :=
+      IsIso ((derivedComparisonUnit S X).app ((CategoryTheory.Functor.mapDerivedCategoryPlus P).obj K)) :=
     isIso_derivedComparisonUnit_app S X _ (derivedWeakSerre_mapDerivedCategoryPlus_obj S X P hP K)
   rw [NatTrans.isIso_iff_isIso_app]
   intro K
@@ -134,34 +134,34 @@ It is `β` followed by the base change of Stacks 0EZF (2) at `P_X K`, which lies
 The derived actions of the exact functors `P` and `ε^{-1}` are identified with each other and
 with their right derived functors. -/
 def derivedBaseChangeAlongIso (hPX : ∀ F : A, S.weakSerre X (PX.obj F))
-    (β : g.rightDerivedFunctorPlus ⋙ PY.mapDerivedCategoryPlus ≅
-      PX.mapDerivedCategoryPlus ⋙
+    (β : g.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus PY) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus PX) ⋙
         (overPushforward S.coarseCoverage.toGrothendieck f).rightDerivedFunctorPlus) :
     g.rightDerivedFunctorPlus ⋙
-        (PY ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage Y).mapDerivedCategoryPlus ≅
-      (PX ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (PY ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage Y)) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (PX ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage X)) ⋙
         (overPushforward S.fineCoverage.toGrothendieck f).rightDerivedFunctorPlus := by
   let εY := abelianComparisonPullback S.fineCoverage S.coarseCoverage Y
   let εX := abelianComparisonPullback S.fineCoverage S.coarseCoverage X
   let fc := overPushforward S.coarseCoverage.toGrothendieck f
   let ff := overPushforward S.fineCoverage.toGrothendieck f
   have (K : DerivedCategory.Plus A) :
-      IsIso ((derivedComparisonBaseChange S f).app (PX.mapDerivedCategoryPlus.obj K)) :=
+      IsIso ((derivedComparisonBaseChange S f).app ((CategoryTheory.Functor.mapDerivedCategoryPlus PX).obj K)) :=
     isIso_derivedComparisonBaseChange_app S f _
       (derivedWeakSerre_mapDerivedCategoryPlus_obj S X PX hPX K)
-  have : IsIso (Functor.whiskerLeft PX.mapDerivedCategoryPlus (derivedComparisonBaseChange S f)) :=
+  have : IsIso (Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus PX) (derivedComparisonBaseChange S f)) :=
     @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun K ↦ this K
   exact Functor.isoWhiskerLeft g.rightDerivedFunctorPlus
       (Stacks.DerivedFunctor.mapDerivedCategoryPlusCompIso PY εY).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight β εY.mapDerivedCategoryPlus ≪≫
+    Functor.isoWhiskerRight β (CategoryTheory.Functor.mapDerivedCategoryPlus εY) ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft PX.mapDerivedCategoryPlus
+    Functor.isoWhiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus PX)
       (Functor.isoWhiskerLeft fc.rightDerivedFunctorPlus
-        (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus εY).symm) ≪≫
-    asIso (Functor.whiskerLeft PX.mapDerivedCategoryPlus (derivedComparisonBaseChange S f)) ≪≫
-    Functor.isoWhiskerLeft PX.mapDerivedCategoryPlus
-      (Functor.isoWhiskerRight (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus εX)
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus εY).symm) ≪≫
+    asIso (Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus PX) (derivedComparisonBaseChange S f)) ≪≫
+    Functor.isoWhiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus PX)
+      (Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus εX)
         ff.rightDerivedFunctorPlus) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (Stacks.DerivedFunctor.mapDerivedCategoryPlusCompIso PX εX)
@@ -177,8 +177,8 @@ The two exact functors `a^{-1}` commute with cohomology and with complexes conce
 degree, and `Stacks.DerivedIndexing.rightDerivedIso` identifies the degree-`i` cohomology of a
 right derived functor at an object in degree zero with Mathlib's `R^i`. -/
 def higherBaseChangeAlongIso [EnoughInjectives A'] (hPX : ∀ F : A, S.weakSerre X (PX.obj F))
-    (β : g.rightDerivedFunctorPlus ⋙ PY.mapDerivedCategoryPlus ≅
-      PX.mapDerivedCategoryPlus ⋙
+    (β : g.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus PY) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus PX) ⋙
         (overPushforward S.coarseCoverage.toGrothendieck f).rightDerivedFunctorPlus) (i : ℕ) :
     g.rightDerived i ⋙ (PY ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage Y) ≅
       (PX ⋙ abelianComparisonPullback S.fineCoverage S.coarseCoverage X) ⋙
@@ -190,11 +190,11 @@ def higherBaseChangeAlongIso [EnoughInjectives A'] (hPX : ∀ F : A, S.weakSerre
   let Hi := DerivedCategory.Plus.homologyFunctor
     (AbelianSheaves S.fineCoverage.toGrothendieck Y) (i : ℤ)
   -- `a^{-1}` commutes with cohomology on `D⁺`.
-  let eH : aY.mapDerivedCategoryPlus ⋙ Hi ≅
+  let eH : (CategoryTheory.Functor.mapDerivedCategoryPlus aY) ⋙ Hi ≅
       DerivedCategory.Plus.homologyFunctor A' (i : ℤ) ⋙ aY :=
-    Functor.isoWhiskerLeft DerivedCategory.Plus.ι (aY.mapDerivedCategoryHomologyIso (i : ℤ))
+    Functor.isoWhiskerLeft DerivedCategory.Plus.ι ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso aY (i : ℤ)))
   -- `a^{-1}` commutes with complexes concentrated in degree zero on `D⁺`.
-  let eS : single ⋙ aX.mapDerivedCategoryPlus ≅
+  let eS : single ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus aX) ≅
       aX ⋙ DerivedCategory.Plus.singleFunctor (AbelianSheaves S.fineCoverage.toGrothendieck X) 0 :=
     (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
       (aX.mapDerivedCategorySingleFunctor 0)

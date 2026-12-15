@@ -57,9 +57,10 @@ Coefficients sit at the site universe, as for the resolution of Stacks 0D9B.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -338,3 +339,4 @@ public theorem exists_sectionsComplex (S : SimplicialSiteSituation.{u})
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

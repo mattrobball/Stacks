@@ -136,7 +136,7 @@ variable {X : Scheme.{u}} [ConnectedSpace X]
 /-- The choices producing a Frobenius element at a closed point `x` with finite residue field:
 an algebraic closure of `κ(x)`, which gives a geometric point of `X` above `x`, and an
 isomorphism of the fibre functor there with the fibre functor at the base point. -/
-public structure FrobeniusData (base : GeometricPoint X) (x : closedPoints X) where
+public structure _root_.Stacks.AlgebraicGeometry.FrobeniusData (base : Stacks.AlgebraicGeometry.GeometricPoint X) (x : closedPoints X) where
   /-- An algebraic closure of the residue field at `x`. -/
   closure : Type u
   [field_closure : Field closure]
@@ -147,37 +147,37 @@ public structure FrobeniusData (base : GeometricPoint X) (x : closedPoints X) wh
   finite_residueField : Finite (X.residueField x.val)
   /-- An isomorphism transporting the fibre functor at the geometric point above `x` to the
   fibre functor at the base point. -/
-  path : finiteEtaleFiberFunctor
-      ((algebraicClosureGeometricPoint (X.residueField x.val) closure).map
-        (X.fromSpecResidueField x.val)) ≅ finiteEtaleFiberFunctor base
+  path : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor
+      ((Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField x.val) closure).map
+        (X.fromSpecResidueField x.val)) ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor base
 
 namespace FrobeniusData
 
-attribute [instance] field_closure algebra_closure isSepClosure_closure isAlgClosed_closure
+attribute [instance] Stacks.AlgebraicGeometry.FrobeniusData.field_closure Stacks.AlgebraicGeometry.FrobeniusData.algebra_closure Stacks.AlgebraicGeometry.FrobeniusData.isSepClosure_closure Stacks.AlgebraicGeometry.FrobeniusData.isAlgClosed_closure
 
-variable {base : GeometricPoint X} {x : closedPoints X}
+variable {base : Stacks.AlgebraicGeometry.GeometricPoint X} {x : closedPoints X}
 
 /-- The image in `π₁(X)` at the geometric point above `x` of the arithmetic Frobenius of the
 residue field at `x`, before transport to the base point. -/
-public def localElement (c : FrobeniusData base x) :
-    EtaleFundamentalGroup X
-      ((algebraicClosureGeometricPoint (X.residueField x.val) c.closure).map
+public def _root_.Stacks.AlgebraicGeometry.FrobeniusData.localElement (c : Stacks.AlgebraicGeometry.FrobeniusData base x) :
+    Stacks.AlgebraicGeometry.EtaleFundamentalGroup X
+      ((Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField x.val) c.closure).map
         (X.fromSpecResidueField x.val)) :=
   have : Finite (X.residueField x.val) := c.finite_residueField
   let _ : Fintype (X.residueField x.val) := Fintype.ofFinite _
-  etaleFundamentalGroupMap (X.fromSpecResidueField x.val)
-    (algebraicClosureGeometricPoint (X.residueField x.val) c.closure)
-    (galoisEquivEtaleFundamentalGroup (X.residueField x.val) c.closure c.closure
+  Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (X.fromSpecResidueField x.val)
+    (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField x.val) c.closure)
+    (Stacks.AlgebraicGeometry.galoisEquivEtaleFundamentalGroup (X.residueField x.val) c.closure c.closure
       (FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField x.val) c.closure))
 
 /-- The Frobenius element of `π₁(X, base)` determined by the choices `c`. -/
-public def element (c : FrobeniusData base x) : EtaleFundamentalGroup X base :=
-  etaleFundamentalGroupMulEquiv c.path c.localElement
+public def _root_.Stacks.AlgebraicGeometry.FrobeniusData.element (c : Stacks.AlgebraicGeometry.FrobeniusData base x) : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base :=
+  Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv c.path c.localElement
 
 /-- Composing the path with an element of `π₁(X, base)` conjugates the Frobenius element by
 that element. -/
-public theorem element_path_trans (c : FrobeniusData base x) (g : EtaleFundamentalGroup X base) :
-    ({c with path := c.path ≪≫ g.asIso} : FrobeniusData base x).element =
+public theorem _root_.Stacks.AlgebraicGeometry.FrobeniusData.element_path_trans (c : Stacks.AlgebraicGeometry.FrobeniusData base x) (g : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base) :
+    ({c with path := c.path ≪≫ g.asIso} : Stacks.AlgebraicGeometry.FrobeniusData base x).element =
       g * c.element * g⁻¹ :=
   (Iso.trans_conjAut c.path g.asIso c.localElement).trans
     (Aut.ext (by rw [Iso.conjAut_apply]; rfl))
@@ -185,30 +185,30 @@ public theorem element_path_trans (c : FrobeniusData base x) (g : EtaleFundament
 end FrobeniusData
 
 /-- All Frobenius elements of `π₁(X, base)` at the closed points of a family `S`. -/
-public def frobeniusElements (base : GeometricPoint X) (S : Set (closedPoints X)) :
-    Set (EtaleFundamentalGroup X base) :=
-  {g | ∃ x ∈ S, ∃ c : FrobeniusData base x, c.element = g}
+public def _root_.Stacks.AlgebraicGeometry.frobeniusElements (base : Stacks.AlgebraicGeometry.GeometricPoint X) (S : Set (closedPoints X)) :
+    Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base) :=
+  {g | ∃ x ∈ S, ∃ c : Stacks.AlgebraicGeometry.FrobeniusData base x, c.element = g}
 
 /-- The Frobenius elements at a family of closed points are stable under conjugation: they are a
 union of conjugacy classes. -/
-public theorem frobeniusElements_conj_mem {base : GeometricPoint X} {S : Set (closedPoints X)}
-    (g : EtaleFundamentalGroup X base) {t : EtaleFundamentalGroup X base}
-    (ht : t ∈ frobeniusElements base S) : g * t * g⁻¹ ∈ frobeniusElements base S := by
+public theorem _root_.Stacks.AlgebraicGeometry.frobeniusElements_conj_mem {base : Stacks.AlgebraicGeometry.GeometricPoint X} {S : Set (closedPoints X)}
+    (g : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base) {t : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base}
+    (ht : t ∈ Stacks.AlgebraicGeometry.frobeniusElements base S) : g * t * g⁻¹ ∈ Stacks.AlgebraicGeometry.frobeniusElements base S := by
   obtain ⟨x, hx, c, rfl⟩ := ht
   exact ⟨x, hx, _, c.element_path_trans g⟩
 
 /-- If the Frobenius elements at a family of closed points lie in no proper open normal subgroup
 of `π₁(X, base)`, then they topologically generate it. -/
-public theorem frobeniusElements_topologicalClosure_eq_top (base : GeometricPoint X)
+public theorem _root_.Stacks.AlgebraicGeometry.frobeniusElements_topologicalClosure_eq_top (base : Stacks.AlgebraicGeometry.GeometricPoint X)
     (S : Set (closedPoints X))
-    (hgen : ∀ U : Subgroup (EtaleFundamentalGroup X base), U.Normal →
-      IsOpen (U : Set (EtaleFundamentalGroup X base)) →
-      frobeniusElements base S ⊆ (U : Set (EtaleFundamentalGroup X base)) → U = ⊤) :
-    (Subgroup.closure (frobeniusElements base S)).topologicalClosure = ⊤ := by
-  have := compactSpace_etaleFundamentalGroup X base
-  have := totallyDisconnectedSpace_etaleFundamentalGroup X base
+    (hgen : ∀ U : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base), U.Normal →
+      IsOpen (U : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base)) →
+      Stacks.AlgebraicGeometry.frobeniusElements base S ⊆ (U : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base)) → U = ⊤) :
+    (Subgroup.closure (Stacks.AlgebraicGeometry.frobeniusElements base S)).topologicalClosure = ⊤ := by
+  have := Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup X base
+  have := Stacks.AlgebraicGeometry.totallyDisconnectedSpace_etaleFundamentalGroup X base
   exact Stacks.FundamentalGroup.topologicalClosure_closure_eq_top_of_forall_isOpen_normal
-    (fun g _ ht ↦ frobeniusElements_conj_mem g ht) hgen
+    (fun g _ ht ↦ Stacks.AlgebraicGeometry.frobeniusElements_conj_mem g ht) hgen
 
 end AlgebraicGeometry
 

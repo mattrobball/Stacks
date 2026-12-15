@@ -66,13 +66,15 @@ the iterated slices `(C/V)/W` that the local condition on a slice quantifies ove
 * [Stacks Project, Tag 0GUJ](https://stacks.math.columbia.edu/tag/0GUJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   CategoryTheory.Functor.sheafPushforwardContinuous
@@ -166,3 +168,4 @@ theorem strictlyPerfectHomComparison_isIso_of_coversTop
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

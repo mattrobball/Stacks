@@ -140,16 +140,16 @@ theorem mem_ker_ideal_iff (V : Y.affineOpens) (s : Γ(Y, V.val))
 scheme-theoretic image of the subscheme cut out by `I`, is `c_*(I 𝒪_X)`. -/
 theorem exists_idealPowerMultiple_ker_iso_pushforward
     (hc : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) :
-    ∃ e : (Stacks.Algebraization.idealPowerMultiple (I.subschemeι ≫ c).ker 1
-        (SheafOfModules.unit Y.ringCatSheaf)).asModules ≅
+    ∃ e : (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple (I.subschemeι ≫ c).ker 1
+        (SheafOfModules.unit Y.ringCatSheaf))) ≅
       (Scheme.Modules.pushforward c).obj
-        (Stacks.Algebraization.idealPowerMultiple I 1
-          (SheafOfModules.unit X.ringCatSheaf)).asModules,
+        (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1
+          (SheafOfModules.unit X.ringCatSheaf))),
       e.hom ≫ (Scheme.Modules.pushforward c).map
-          (Stacks.Algebraization.idealPowerMultiple I 1
-            (SheafOfModules.unit X.ringCatSheaf)).ιModules =
-        (Stacks.Algebraization.idealPowerMultiple (I.subschemeι ≫ c).ker 1
-          (SheafOfModules.unit Y.ringCatSheaf)).ιModules ≫
+          (ιModules (Stacks.Algebraization.idealPowerMultiple I 1
+            (SheafOfModules.unit X.ringCatSheaf))) =
+        (ιModules (Stacks.Algebraization.idealPowerMultiple (I.subschemeι ≫ c).ker 1
+          (SheafOfModules.unit Y.ringCatSheaf))) ≫
           SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom := by
   set P := Stacks.Algebraization.idealPowerMultiple (I.subschemeι ≫ c).ker 1
     (SheafOfModules.unit Y.ringCatSheaf)
@@ -185,10 +185,10 @@ theorem exists_idealPowerMultiple_ker_iso_pushforward
     refine (mem_ker_ideal_iff I c W _ (N.toSheafOfModules.val.map (homOfLE hW).op x).val ?_).2
       (N.toSheafOfModules.val.map (homOfLE hW).op x).property
     exact (hinv W.val _).symm.trans (congrArg (c.app W.val) hnat)
-  let f₁ : P.toSheafOfModules ⟶ N.toSheafOfModules := N.factorThru (P.ι ≫ u) h1
-  let f₂ : N.toSheafOfModules ⟶ P.toSheafOfModules := P.factorThru (N.ι ≫ inv u) h2
-  have hf₁ : f₁ ≫ N.ι = P.ι ≫ u := N.factorThru_ι _ h1
-  have hf₂ : f₂ ≫ P.ι = N.ι ≫ inv u := P.factorThru_ι _ h2
+  let f₁ : P.toSheafOfModules ⟶ N.toSheafOfModules := (SheafOfModules.Submodule.factorThru N (P.ι ≫ u) h1)
+  let f₂ : N.toSheafOfModules ⟶ P.toSheafOfModules := (SheafOfModules.Submodule.factorThru P (N.ι ≫ inv u) h2)
+  have hf₁ : f₁ ≫ N.ι = P.ι ≫ u := (SheafOfModules.Submodule.factorThru_ι N _ h1)
+  have hf₂ : f₂ ≫ P.ι = N.ι ≫ inv u := (SheafOfModules.Submodule.factorThru_ι P _ h2)
   let e : P.toSheafOfModules ≅ N.toSheafOfModules :=
     { hom := f₁
       inv := f₂
@@ -226,31 +226,31 @@ exact sequence, and everything vanishes in degrees `≥ 2`. -/
 theorem finsum_finrank_cohomologyOverField_add_of_shortExact {T : Scheme.{u}}
     (f : T ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim T ≤ 1)
     {S : ShortComplex T.Modules} (hS : S.ShortExact)
-    (h₂ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₂ n))
-    (h₃ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₃ n)) :
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f S.X₂ n) : ℤ)) =
-      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f S.X₁ n) : ℤ)) +
-        ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f S.X₃ n) : ℤ) := by
-  obtain ⟨d, hinj, -, -, hca⟩ := exists_cohomologyOverField_longExactSequence k f hS
-  have h₁ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₁ n) := by
+    (h₂ : ∀ n, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f S.X₂ n))
+    (h₃ : ∀ n, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f S.X₃ n)) :
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f S.X₂ n) : ℤ)) =
+      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f S.X₁ n) : ℤ)) +
+        ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f S.X₃ n) : ℤ) := by
+  obtain ⟨d, hinj, -, -, hca⟩ := AlgebraicGeometry.exists_cohomologyOverField_longExactSequence k f hS
+  have h₁ : ∀ n, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f S.X₁ n) := by
     intro n
     cases n with
     | zero =>
       have := h₂ 0
-      exact Module.Finite.of_injective (cohomologyOverFieldMap k f S.f 0).hom hinj
+      exact Module.Finite.of_injective (AlgebraicGeometry.cohomologyOverFieldMap k f S.f 0).hom hinj
     | succ m =>
       have := h₂ (m + 1)
       have := h₃ m
       exact Module.finiteDimensional_of_exact (d m).hom
-        (cohomologyOverFieldMap k f S.f (m + 1)).hom (hca m)
-  exact finsum_alternating_finrank_cohomologyOverField_add_of_shortExact k f hS h₁
-    (fun n => finiteDimensional_cohomologyOverField_of_shortExact k f hS n (h₁ n) (h₃ n)) h₃ 2
-    (isZero_cohomologyOverField_two_le k f hdim _) (isZero_cohomologyOverField_two_le k f hdim _)
-    (isZero_cohomologyOverField_two_le k f hdim _)
+        (AlgebraicGeometry.cohomologyOverFieldMap k f S.f (m + 1)).hom (hca m)
+  exact AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_add_of_shortExact k f hS h₁
+    (fun n => AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_shortExact k f hS n (h₁ n) (h₃ n)) h₃ 2
+    (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim _) (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim _)
+    (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim _)
 
 /-- The structure sheaf of a scheme is invertible. -/
 private theorem onSpace_isInvertible_unit (X : Scheme.{u}) :
-    SheafOfModules.OnSpace.IsInvertible (SheafOfModules.unit X.ringCatSheaf) :=
+    AlgebraicGeometry.SheafOfModules.OnSpace.IsInvertible (SheafOfModules.unit X.ringCatSheaf) :=
   haveI : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf) :=
     AlgebraicGeometry.SheafOfModules.isInvertible_unit _ _
@@ -262,31 +262,31 @@ private theorem finsum_finrank_eq_add_idealPowerMultiple {T S : Scheme.{u}}
     (f : T ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim T ≤ 1) (g : S ⟶ T)
     [IsClosedImmersion g] {J : T.IdealSheafData} (hg : g.ker = J) {M : T.Modules}
     [M.IsQuasicoherent] (eM : M ≅ SheafOfModules.unit T.ringCatSheaf) :
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f M n) : ℤ)) =
-      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f
-        (Stacks.Algebraization.idealPowerMultiple J 1 M).asModules n) : ℤ)) +
-      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k (g ≫ f)
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f M n) : ℤ)) =
+      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f
+        (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple J 1 M)) n) : ℤ)) +
+      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (g ≫ f)
         (SheafOfModules.unit S.ringCatSheaf) n) : ℤ) := by
   set N := Stacks.Algebraization.idealPowerMultiple J 1 M
-  have hS := Stacks.Curves.shortExact_cokernelSequence N.ιModules
-  have e₃ : cokernel N.ιModules ≅ (Scheme.Modules.pushforward g).obj
+  have hS := Stacks.Curves.shortExact_cokernelSequence (AlgebraicGeometry.SheafOfModules.Submodule.ιModules N)
+  have e₃ : cokernel (AlgebraicGeometry.SheafOfModules.Submodule.ιModules N) ≅ (Scheme.Modules.pushforward g).obj
       (SheafOfModules.unit S.ringCatSheaf) :=
     Stacks.Algebraization.idealQuotientPushforwardIso J 1 M g (by rw [hg, pow_one]) ≪≫
       (Scheme.Modules.pushforward g).mapIso
-        ((Scheme.Modules.pullback g).mapIso eM ≪≫ Scheme.Modules.pullbackUnitIso g)
+        ((Scheme.Modules.pullback g).mapIso eM ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g)
   have hadd := finsum_finrank_cohomologyOverField_add_of_shortExact k f hdim hS
-    (fun n => have := forall_finiteDimensional_cohomologyOverField_unit k f n
-      Module.Finite.equiv (cohomologyOverFieldIso k f eM n).toLinearEquiv.symm)
-    (fun n => have := forall_finiteDimensional_cohomologyOverField_unit k (g ≫ f) n
-      Module.Finite.equiv ((cohomologyOverFieldIso k f e₃ n) ≪≫
-        (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k g f _ n).symm).toLinearEquiv.symm)
+    (fun n => have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k f n
+      Module.Finite.equiv (AlgebraicGeometry.cohomologyOverFieldIso k f eM n).toLinearEquiv.symm)
+    (fun n => have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k (g ≫ f) n
+      Module.Finite.equiv ((AlgebraicGeometry.cohomologyOverFieldIso k f e₃ n) ≪≫
+        (AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k g f _ n).symm).toLinearEquiv.symm)
   have e3 := finsum_congr fun n => congrArg (fun m : ℕ => (-1 : ℤ) ^ n * (m : ℤ))
-    ((finrank_cohomologyOverField_eq_of_iso k f e₃ n).trans
-      (finrank_cohomologyOverField_pushforward_of_isClosedImmersion k g f _ n).symm)
-  change (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f M n) : ℤ)) =
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f N.asModules n) : ℤ)) +
+    ((AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k f e₃ n).trans
+      (AlgebraicGeometry.finrank_cohomologyOverField_pushforward_of_isClosedImmersion k g f _ n).symm)
+  change (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f M n) : ℤ)) =
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (AlgebraicGeometry.SheafOfModules.Submodule.asModules N) n) : ℤ)) +
       ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k
-        (cohomologyOverField k f (cokernel N.ιModules) n) : ℤ) at hadd
+        (AlgebraicGeometry.cohomologyOverField k f (cokernel (AlgebraicGeometry.SheafOfModules.Submodule.ιModules N)) n) : ℤ) at hadd
   rwa [e3] at hadd
 
 /-- **The ideal of the attaching point of a rational tail has Euler characteristic zero.** Let
@@ -295,39 +295,39 @@ of `C ∩ X'` in `C`. Then `χ(C, 𝓘' 𝒪_C) = χ(C, 𝒪_C) - χ(C ∩ X', �
 theorem finsum_idealPowerMultiple_ker_inclusion_eq_zero {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
-    (hdim : topologicalKrullDim X = 1) {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
+    (hdim : topologicalKrullDim X = 1) {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k
       (C.subschemeι ≫ (X ↘ Spec (.of k)))
-      (Stacks.Algebraization.idealPowerMultiple (Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).ker 1
+      (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple (Scheme.IdealSheafData.inclusion
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker 1
         ((Scheme.Modules.pullback C.subschemeι).obj
-          (SheafOfModules.unit X.ringCatSheaf))).asModules n) : ℤ)) = 0 := by
+          (SheafOfModules.unit X.ringCatSheaf)))) n) : ℤ)) = 0 := by
   set fC := C.subschemeι ≫ (X ↘ Spec (.of k))
-  set K := intersectionWithComplementaryCurveIdeal C
+  set K := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C
   set incl := Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ K)
   set M := (Scheme.Modules.pullback C.subschemeι).obj (SheafOfModules.unit X.ringCatSheaf)
   have hCdim : topologicalKrullDim C.subscheme ≤ 1 :=
     le_of_eq (Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalTail k X hdim C hC)
   have eM : M ≅ SheafOfModules.unit C.subscheme.ringCatSheaf :=
-    Scheme.Modules.pullbackUnitIso C.subschemeι
+    AlgebraicGeometry.Scheme.Modules.pullbackUnitIso C.subschemeι
   have : M.IsQuasicoherent := Stacks.Modules.isQuasicoherent_pullback _ _
     (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X)
   have hinclf : incl ≫ fC = K.subschemeι ≫ (X ↘ Spec (.of k)) := by
     simp only [fC, incl, ← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
     rfl
-  have h₂ : ∀ n, Module.finrank k (cohomologyOverField k fC M n) =
+  have h₂ : ∀ n, Module.finrank k (AlgebraicGeometry.cohomologyOverField k fC M n) =
       Module.finrank k
-        (cohomologyOverField k fC (SheafOfModules.unit C.subscheme.ringCatSheaf) n) :=
-    fun n => finrank_cohomologyOverField_eq_of_iso k fC eM n
+        (AlgebraicGeometry.cohomologyOverField k fC (SheafOfModules.unit C.subscheme.ringCatSheaf) n) :=
+    fun n => AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k fC eM n
   have hadd := finsum_finrank_eq_add_idealPowerMultiple k fC hCdim incl rfl eM
-  have hO := eulerCharacteristic_unit_of_isRationalTail hdim hC
-  unfold eulerCharacteristic at hO
-  have hI := finrank_globalSections_intersection_of_isRationalTail hC
+  have hO := AlgebraicGeometry.eulerCharacteristic_unit_of_isRationalTail hdim hC
+  unfold AlgebraicGeometry.eulerCharacteristic at hO
+  have hI := AlgebraicGeometry.finrank_globalSections_intersection_of_isRationalTail hC
   have : IsIso (Scheme.IdealSheafData.inclusion
-      (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C) ≫ C.subscheme.toSpecΓ) :=
-    isIso_inclusion_comp_toSpecΓ_of_isRationalTail hC
+      (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) ≫ C.subscheme.toSpecΓ) :=
+    AlgebraicGeometry.isIso_inclusion_comp_toSpecΓ_of_isRationalTail hC
   have : IsAffine K.subscheme := IsAffine.of_isIso (incl ≫ C.subscheme.toSpecΓ)
-  have hP := finsum_alternating_finrank_unit_eq_finrank_of_isAffine (incl ≫ fC)
+  have hP := AlgebraicGeometry.finsum_alternating_finrank_unit_eq_finrank_of_isAffine (incl ≫ fC)
   rw [hinclf] at hP hadd
   simp only [h₂] at hadd
   rw [hO, hP, hI] at hadd
@@ -344,36 +344,36 @@ theorem finsum_idealPowerMultiple_ker_comp_eq_zero {X Y : Scheme.{u}} [X.Over (S
     [IsProper (X ↘ Spec (.of k))]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hdim : topologicalKrullDim X = 1) (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) (gY : Y ⟶ Spec (.of k)) [IsProper gY]
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) (gY : Y ⟶ Spec (.of k)) [IsProper gY]
     (c : X ⟶ Y) (hcg : c ≫ gY = X ↘ Spec (.of k)) [IsAffineHom (C.subschemeι ≫ c)]
-    [QuasiCompact ((complementaryCurveIdeal C).subschemeι ≫ c)]
+    [QuasiCompact ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ c)]
     (hcO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) :
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k gY
-      (Stacks.Algebraization.idealPowerMultiple
-        ((complementaryCurveIdeal C).subschemeι ≫ c).ker 1
-        (SheafOfModules.unit Y.ringCatSheaf)).asModules n) : ℤ)) = 0 := by
-  have : IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k gY
+      (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple
+        ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ c).ker 1
+        (SheafOfModules.unit Y.ringCatSheaf))) n) : ℤ)) = 0 := by
+  have : AlgebraicGeometry.IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
   have := onSpace_isInvertible_unit X
   have := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
-  set K := intersectionWithComplementaryCurveIdeal C
+  set K := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C
   set incl := Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ K)
   set M := (Scheme.Modules.pullback C.subschemeι).obj (SheafOfModules.unit X.ringCatSheaf)
   have : M.IsQuasicoherent := Stacks.Modules.isQuasicoherent_pullback _ _
     (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X)
   set N := Stacks.Algebraization.idealPowerMultiple incl.ker 1 M
-  have : N.asModules.IsQuasicoherent := by
+  have : (AlgebraicGeometry.SheafOfModules.Submodule.asModules N).IsQuasicoherent := by
     have h := Stacks.AlgebraicGeometry.IdealPowerComparison.isQuasicoherent_idealPowerMultiple
       incl.ker 1 M
     rwa [← Stacks.AlgebraicGeometry.IdealPowerComparison.algebraization_idealPowerMultiple_eq]
       at h
-  obtain ⟨e₁, -⟩ := exists_idealPowerMultiple_ker_iso_pushforward (complementaryCurveIdeal C) c hcO
+  obtain ⟨e₁, -⟩ := exists_idealPowerMultiple_ker_iso_pushforward (AlgebraicGeometry.complementaryCurveIdeal C) c hcO
   obtain ⟨e₂⟩ := Stacks.Curves.nonempty_pushforward_idealPowerMultiple_ker_iso
     (SheafOfModules.unit X.ringCatSheaf) C K
     (Stacks.Curves.tail_inf_complementaryCurveIdeal_eq_bot k X hdim hnodal C hC) rfl le_sup_left
-  let e : (Stacks.Algebraization.idealPowerMultiple
-        ((complementaryCurveIdeal C).subschemeι ≫ c).ker 1
-        (SheafOfModules.unit Y.ringCatSheaf)).asModules ≅
-      (Scheme.Modules.pushforward (C.subschemeι ≫ c)).obj N.asModules :=
+  let e : (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple
+        ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ c).ker 1
+        (SheafOfModules.unit Y.ringCatSheaf))) ≅
+      (Scheme.Modules.pushforward (C.subschemeι ≫ c)).obj (AlgebraicGeometry.SheafOfModules.Submodule.asModules N) :=
     e₁ ≪≫ (Scheme.Modules.pushforward c).mapIso e₂.symm ≪≫
       (Scheme.Modules.pushforwardComp C.subschemeι c).app _
   have hfC : (C.subschemeι ≫ c) ≫ gY = C.subschemeι ≫ (X ↘ Spec (.of k)) := by
@@ -381,29 +381,29 @@ theorem finsum_idealPowerMultiple_ker_comp_eq_zero {X Y : Scheme.{u}} [X.Over (S
   have h := finsum_idealPowerMultiple_ker_inclusion_eq_zero k hdim hC
   rw [← h]
   refine finsum_congr fun n => ?_
-  rw [finrank_cohomologyOverField_eq_of_iso k gY e n,
-    ← finrank_cohomologyOverField_pushforward_of_isAffineHom k (C.subschemeι ≫ c) gY, hfC]
+  rw [AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k gY e n,
+    ← AlgebraicGeometry.finrank_cohomologyOverField_pushforward_of_isAffineHom k (C.subschemeι ≫ c) gY, hfC]
 
 /-- The cohomology of `i_* i^* 𝒪_Y` along a closed immersion `i` is that of `𝒪` on the source. -/
 theorem finrank_cohomologyOverField_pushforward_pullback_unit {T Y : Scheme.{u}}
     (gY : Y ⟶ Spec (.of k)) (i : T ⟶ Y) [IsClosedImmersion i] (n : ℕ) :
-    Module.finrank k (cohomologyOverField k gY ((Scheme.Modules.pushforward i).obj
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k gY ((Scheme.Modules.pushforward i).obj
       ((Scheme.Modules.pullback i).obj (SheafOfModules.unit Y.ringCatSheaf))) n) =
-      Module.finrank k (cohomologyOverField k (i ≫ gY)
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k (i ≫ gY)
         (SheafOfModules.unit T.ringCatSheaf) n) := by
-  rw [← finrank_cohomologyOverField_pushforward_of_isClosedImmersion k i gY]
-  exact finrank_cohomologyOverField_eq_of_iso k _ (Scheme.Modules.pullbackUnitIso i) n
+  rw [← AlgebraicGeometry.finrank_cohomologyOverField_pushforward_of_isClosedImmersion k i gY]
+  exact AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k _ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso i) n
 
 /-- Finite dimensionality of the cohomology of `i_* i^* 𝒪_Y` along a closed immersion. -/
 theorem finiteDimensional_cohomologyOverField_pushforward_pullback_unit {T Y : Scheme.{u}}
     (gY : Y ⟶ Spec (.of k)) [IsProper gY] (i : T ⟶ Y) [IsClosedImmersion i] (n : ℕ) :
-    FiniteDimensional k (cohomologyOverField k gY ((Scheme.Modules.pushforward i).obj
+    FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k gY ((Scheme.Modules.pushforward i).obj
       ((Scheme.Modules.pullback i).obj (SheafOfModules.unit Y.ringCatSheaf))) n) := by
-  have := forall_finiteDimensional_cohomologyOverField_unit k (i ≫ gY) n
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k (i ≫ gY) n
   have e : (Scheme.Modules.pullback i).obj (SheafOfModules.unit Y.ringCatSheaf) ≅
-      SheafOfModules.unit T.ringCatSheaf := Scheme.Modules.pullbackUnitIso i
-  exact Module.Finite.equiv ((cohomologyOverFieldIso k (i ≫ gY) e.symm n) ≪≫
-      cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i gY _ n).toLinearEquiv
+      SheafOfModules.unit T.ringCatSheaf := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso i
+  exact Module.Finite.equiv ((AlgebraicGeometry.cohomologyOverFieldIso k (i ≫ gY) e.symm n) ≪≫
+      AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i gY _ n).toLinearEquiv
 
 /-- **`χ` along the union of two closed subschemes**: if `I ⊓ J = ⊥` on a curve `Y`, then
 `χ(𝒪_Y) + χ(𝒪_{I ⊔ J}) = χ(𝒪_I) + χ(𝒪_J)`, by the sequence
@@ -411,13 +411,13 @@ theorem finiteDimensional_cohomologyOverField_pushforward_pullback_unit {T Y : S
 theorem finsum_finrank_unit_add_of_inf_eq_bot {Y : Scheme.{u}} (gY : Y ⟶ Spec (.of k))
     [IsProper gY] (hdim : topologicalKrullDim Y ≤ 1) {I J : Y.IdealSheafData}
     (hbot : I ⊓ J = ⊥) :
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k gY
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k gY
         (SheafOfModules.unit Y.ringCatSheaf) n) : ℤ)) +
-      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
+      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k
         ((I ⊔ J).subschemeι ≫ gY) (SheafOfModules.unit (I ⊔ J).subscheme.ringCatSheaf) n) : ℤ)) =
-      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
+      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k
         (I.subschemeι ≫ gY) (SheafOfModules.unit I.subscheme.ringCatSheaf) n) : ℤ)) +
-      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
+      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k
         (J.subschemeι ≫ gY) (SheafOfModules.unit J.subscheme.ringCatSheaf) n) : ℤ) := by
   have := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit Y
   have := onSpace_isInvertible_unit Y
@@ -426,15 +426,15 @@ theorem finsum_finrank_unit_add_of_inf_eq_bot {Y : Scheme.{u}} (gY : Y ⟶ Spec 
   have hfin := fun (T : Scheme.{u}) (i : T ⟶ Y) (_ : IsClosedImmersion i) n =>
     finiteDimensional_cohomologyOverField_pushforward_pullback_unit k gY i n
   have hadd := finsum_finrank_cohomologyOverField_add_of_shortExact k gY hdim hS
-    (fun n => finiteDimensional_cohomologyOverField_biprod k gY _ _ n
+    (fun n => AlgebraicGeometry.finiteDimensional_cohomologyOverField_biprod k gY _ _ n
       (hfin _ I.subschemeι inferInstance n) (hfin _ J.subschemeι inferInstance n))
     (fun n => hfin _ (I ⊔ J).subschemeι inferInstance n)
-  have hbi : ∀ n, Module.finrank k (cohomologyOverField k gY (ShortComplex.mk a b w).X₂ n) =
-      Module.finrank k (cohomologyOverField k (I.subschemeι ≫ gY)
+  have hbi : ∀ n, Module.finrank k (AlgebraicGeometry.cohomologyOverField k gY (ShortComplex.mk a b w).X₂ n) =
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k (I.subschemeι ≫ gY)
         (SheafOfModules.unit I.subscheme.ringCatSheaf) n) +
-      Module.finrank k (cohomologyOverField k (J.subschemeι ≫ gY)
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k (J.subschemeι ≫ gY)
         (SheafOfModules.unit J.subscheme.ringCatSheaf) n) := fun n => by
-    obtain ⟨e⟩ := nonempty_cohomologyOverField_biprod_linearEquiv k gY
+    obtain ⟨e⟩ := AlgebraicGeometry.nonempty_cohomologyOverField_biprod_linearEquiv k gY
       ((Scheme.Modules.pushforward I.subschemeι).obj
         ((Scheme.Modules.pullback I.subschemeι).obj (SheafOfModules.unit Y.ringCatSheaf)))
       ((Scheme.Modules.pushforward J.subschemeι).obj
@@ -445,15 +445,15 @@ theorem finsum_finrank_unit_add_of_inf_eq_bot {Y : Scheme.{u}} (gY : Y ⟶ Spec 
       ← finrank_cohomologyOverField_pushforward_pullback_unit k gY J.subschemeι,
       ← Module.finrank_prod]
     exact e.finrank_eq
-  have h₃ : ∀ n, Module.finrank k (cohomologyOverField k gY (ShortComplex.mk a b w).X₃ n) =
-      Module.finrank k (cohomologyOverField k ((I ⊔ J).subschemeι ≫ gY)
+  have h₃ : ∀ n, Module.finrank k (AlgebraicGeometry.cohomologyOverField k gY (ShortComplex.mk a b w).X₃ n) =
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k ((I ⊔ J).subschemeι ≫ gY)
         (SheafOfModules.unit (I ⊔ J).subscheme.ringCatSheaf) n) := fun n =>
     finrank_cohomologyOverField_pushforward_pullback_unit k gY _ n
   have e2 := finsum_congr fun n => congrArg (fun m : ℕ => (-1 : ℤ) ^ n * (m : ℤ)) (hbi n)
   have e3 := finsum_congr fun n => congrArg (fun m : ℕ => (-1 : ℤ) ^ n * (m : ℤ)) (h₃ n)
   simp only [Nat.cast_add, mul_add] at e2
   have hsupp : ∀ (T : Scheme.{u}) (i : T ⟶ Y) [IsClosedImmersion i],
-      (Function.support fun n : ℕ => (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
+      (Function.support fun n : ℕ => (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k
         (i ≫ gY) (SheafOfModules.unit T.ringCatSheaf) n) : ℤ)).Finite := by
     intro T i _
     refine (Set.finite_lt_nat 2).subset fun n hn => ?_
@@ -461,7 +461,7 @@ theorem finsum_finrank_unit_add_of_inf_eq_bot {Y : Scheme.{u}} (gY : Y ⟶ Spec 
     refine hn ?_
     have hT : topologicalKrullDim T ≤ 1 :=
       (i.isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hdim
-    have hz := isZero_cohomologyOverField_two_le k (i ≫ gY) hT
+    have hz := AlgebraicGeometry.isZero_cohomologyOverField_two_le k (i ≫ gY) hT
       (SheafOfModules.unit T.ringCatSheaf) n (by simp only [Set.mem_ofPred_eq, not_lt] at h2; omega)
     have := ModuleCat.subsingleton_of_isZero hz
     simp [Module.finrank_zero_of_subsingleton]
@@ -472,12 +472,12 @@ theorem finsum_finrank_unit_add_of_inf_eq_bot {Y : Scheme.{u}} (gY : Y ⟶ Spec 
 /-- **`χ(𝒪_Y) = χ(I 𝒪_Y) + χ(𝒪_I)`** on a curve, by the sequence `0 ⟶ I 𝒪_Y ⟶ 𝒪_Y ⟶ 𝒪_I ⟶ 0`. -/
 theorem finsum_finrank_unit_eq_add_idealPowerMultiple {Y : Scheme.{u}} (gY : Y ⟶ Spec (.of k))
     [IsProper gY] (hdim : topologicalKrullDim Y ≤ 1) (I : Y.IdealSheafData) :
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k gY
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k gY
         (SheafOfModules.unit Y.ringCatSheaf) n) : ℤ)) =
-      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k gY
-        (Stacks.Algebraization.idealPowerMultiple I 1
-          (SheafOfModules.unit Y.ringCatSheaf)).asModules n) : ℤ)) +
-      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
+      (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k gY
+        (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1
+          (SheafOfModules.unit Y.ringCatSheaf))) n) : ℤ)) +
+      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k
         (I.subschemeι ≫ gY) (SheafOfModules.unit I.subscheme.ringCatSheaf) n) : ℤ) := by
   have : (SheafOfModules.unit Y.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
@@ -489,9 +489,9 @@ subscheme cut out by `J` lies in the zero-dimensional one cut out by `I ≤ J`, 
 `χ(𝒪_J) ≤ χ(𝒪_I)`, the difference being `h⁰` of the ideal of the first in the second. -/
 theorem finsum_finrank_unit_le_of_le {Y : Scheme.{u}} (gY : Y ⟶ Spec (.of k)) [IsProper gY]
     {I J : Y.IdealSheafData} (hIJ : I ≤ J) (hI : topologicalKrullDim I.subscheme ≤ 0) :
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k (J.subschemeι ≫ gY)
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (J.subschemeι ≫ gY)
         (SheafOfModules.unit J.subscheme.ringCatSheaf) n) : ℤ)) ≤
-      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k (I.subschemeι ≫ gY)
+      ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (I.subschemeι ≫ gY)
         (SheafOfModules.unit I.subscheme.ringCatSheaf) n) : ℤ) := by
   set fI := I.subschemeι ≫ gY
   set incl := Scheme.IdealSheafData.inclusion hIJ
@@ -501,9 +501,9 @@ theorem finsum_finrank_unit_le_of_le {Y : Scheme.{u}} (gY : Y ⟶ Spec (.of k)) 
     simp only [fI, incl, ← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
   have hadd := finsum_finrank_eq_add_idealPowerMultiple k fI
     (hI.trans (by exact_mod_cast zero_le_one)) incl rfl (Iso.refl M)
-  have hN := finsum_alternating_finrank_cohomologyOverField_eq_finrank_zero k fI
-    (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M).asModules
-    fun i hi => isZero_cohomologyOverField_of_topologicalKrullDim_le k fI _ (d := 0)
+  have hN := AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_finrank_zero k fI
+    (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M))
+    fun i hi => AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k fI _ (d := 0)
       (by exact_mod_cast hI) hi
   rw [hinclf, hN] at hadd
   omega
@@ -511,7 +511,7 @@ theorem finsum_finrank_unit_le_of_le {Y : Scheme.{u}} (gY : Y ⟶ Spec (.of k)) 
 end Euler
 /-- A scheme with a locally finite type, quasi-compact morphism to `Spec k` is noetherian. -/
 private theorem isNoetherian_of_hom_to_spec {k : Type u} [Field k] {T : Scheme.{u}}
-    (f : T ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] : IsNoetherian T :=
+    (f : T ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] : AlgebraicGeometry.IsNoetherian T :=
   haveI := LocallyOfFiniteType.isLocallyNoetherian f
   haveI := QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
@@ -524,7 +524,7 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} [X.Over (Spec (.of k))]
 
 /-- A closed subscheme and the closure of its complement cover the scheme. -/
 theorem support_union_support_complementaryCurveIdeal (C : X.IdealSheafData) :
-    (C.support : Set X) ∪ (complementaryCurveIdeal C).support = Set.univ := by
+    (C.support : Set X) ∪ (AlgebraicGeometry.complementaryCurveIdeal C).support = Set.univ := by
   refine Set.eq_univ_of_forall fun x => ?_
   by_cases hx : x ∈ (C.support : Set X)
   · exact Or.inl hx
@@ -538,26 +538,26 @@ attached at `x`, which `c` does not map to a point. A point of `C ∖ X'` is alo
 the fibres of `c` being connected and those of `c|_C` discrete; so a point in the images of both
 `C` and `X'` is the image of a point of `C ∩ X' = {x}`. -/
 theorem range_inter_range_subset_singleton [IsProper (X ↘ Spec (.of k))] {C : X.IdealSheafData}
-    (hC : IsRationalTail k X C) (c : X ⟶ Y) [IsProper c]
+    (hC : AlgebraicGeometry.IsRationalTail k X C) (c : X ⟶ Y) [IsProper c]
     (hiso : ∀ U : Y.Opens, IsIso (c.app U)) (hCdim : topologicalKrullDim C.subscheme ≤ 1)
     (hns : ¬ (Set.range (C.subschemeι ≫ c)).Subsingleton) :
-    Set.range (C.subschemeι ≫ c) ∩ Set.range ((complementaryCurveIdeal C).subschemeι ≫ c) ⊆
+    Set.range (C.subschemeι ≫ c) ∩ Set.range ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ c) ⊆
       {c (C.subschemeι hC.attachingPoint)} := by
-  have : IsIntegral C.subscheme := hC.isIntegral
-  have : IsNoetherian C.subscheme :=
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsNoetherian C.subscheme :=
     isNoetherian_of_hom_to_spec (C.subschemeι ≫ (X ↘ Spec (.of k)))
   rintro y ⟨⟨a, rfl⟩, ⟨b, hb⟩⟩
   set a' := C.subschemeι a
-  set b' := (complementaryCurveIdeal C).subschemeι b
+  set b' := (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι b
   have ha'C : a' ∈ (C.support : Set X) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]
     exact ⟨a, rfl⟩
-  have hb'X : b' ∈ ((complementaryCurveIdeal C).support : Set X) := by
+  have hb'X : b' ∈ ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]
     exact ⟨b, rfl⟩
   have hfib : c b' = c a' := hb
-  by_cases ha'X : a' ∈ ((complementaryCurveIdeal C).support : Set X)
-  · have hmem : a' ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X) := by
+  by_cases ha'X : a' ∈ ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X)
+  · have hmem : a' ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X) := by
       rw [Scheme.IdealSheafData.support_sup]
       exact ⟨ha'C, ha'X⟩
     rw [hC.intersectionWithComplementaryCurveIdeal_eq,
@@ -576,12 +576,12 @@ theorem range_inter_range_subset_singleton [IsProper (X ↘ Spec (.of k))] {C : 
         exact ⟨w, hzc, rfl⟩
       · rintro ⟨w, hw, rfl⟩
         exact ⟨⟨w, rfl⟩, hw⟩
-    have hdisc' : IsDiscrete ((C.support : Set X) ∩ c ⁻¹' {c a'}) := by
+    have hdisc' : _root_.IsDiscrete ((C.support : Set X) ∩ c ⁻¹' {c a'}) := by
       rw [himg]
       exact hdisc.image C.subschemeι.isClosedEmbedding.isInducing
-    have hconn := (c.isConnected_preimage_singleton_of_isIso_app hiso (c a')).isPreconnected
-    have hsing := _root_.preimage_singleton_eq_singleton_of_mem_diff C.support.isClosed
-      (complementaryCurveIdeal C).support.isClosed
+    have hconn := ((AlgebraicGeometry.Scheme.Hom.isConnected_preimage_singleton_of_isIso_app c hiso (c a'))).isPreconnected
+    have hsing := preimage_singleton_eq_singleton_of_mem_diff C.support.isClosed
+      (AlgebraicGeometry.complementaryCurveIdeal C).support.isClosed
       (support_union_support_complementaryCurveIdeal C) ha'C ha'X hconn hdisc'
     have : b' ∈ c ⁻¹' {c a'} := hfib
     rw [hsing, Set.mem_singleton_iff] at this
@@ -620,9 +620,9 @@ theorem one_le_topologicalKrullDim_of_not_subsingleton (T : Type*) [TopologicalS
 /-- A proper scheme over `k` of dimension at most zero has nonnegative Euler characteristic. -/
 private theorem finsum_finrank_nonneg_of_topologicalKrullDim_le_zero {T : Scheme.{u}}
     (f : T ⟶ Spec (.of k)) [IsProper f] (F : T.Modules) (hdim : topologicalKrullDim T ≤ 0) :
-    0 ≤ ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f F n) : ℤ) := by
-  rw [finsum_alternating_finrank_cohomologyOverField_eq_finrank_zero k f F
-    fun i hi => isZero_cohomologyOverField_of_topologicalKrullDim_le k f F (d := 0)
+    0 ≤ ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f F n) : ℤ) := by
+  rw [AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_finrank_zero k f F
+    fun i hi => AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k f F (d := 0)
       (by exact_mod_cast hdim) hi]
   positivity
 
@@ -650,9 +650,9 @@ theorem subsingleton_range_of_isRationalTail {X Y : Scheme.{u}} [X.Over (Spec (.
     [IsProper (X ↘ Spec (.of k))]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hdim : topologicalKrullDim X = 1) (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y}
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y}
     (hst : IsStableContraction (X ↘ Spec (.of k)) gY c)
-    (hωY : ∀ (D : Y.IdealSheafData) (_ : IsIntegral D.subscheme)
+    (hωY : ∀ (D : Y.IdealSheafData) (_ : AlgebraicGeometry.IsIntegral D.subscheme)
       (_ : topologicalKrullDim D.subscheme = 1),
       haveI : IsProper gY := hst.isProper
       letI : Field Γ(D.subscheme, ⊤) :=
@@ -669,17 +669,17 @@ theorem subsingleton_range_of_isRationalTail {X Y : Scheme.{u}} [X.Over (Spec (.
   have hiso : ∀ U : Y.Opens, IsIso (c.app U) :=
     Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c
       hst.isIso_unitToPushforwardObjUnit
-  have : Surjective c := c.surjective_of_isIso_app hiso
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : Surjective c := (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c hiso)
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hCdim := Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalTail k X hdim C hC
-  have : IsNoetherian C.subscheme :=
+  have : AlgebraicGeometry.IsNoetherian C.subscheme :=
     isNoetherian_of_hom_to_spec (C.subschemeι ≫ (X ↘ Spec (.of k)))
   set h := C.subschemeι ≫ c
-  have : IsFinite h := h.isFinite_of_not_subsingleton_range hCdim.le hns
-  have : IsReduced Y := hst.isReduced
+  have : IsFinite h := (AlgebraicGeometry.Scheme.Hom.isFinite_of_not_subsingleton_range h hCdim.le hns)
+  have : AlgebraicGeometry.IsReduced Y := hst.isReduced
   have hYdim : topologicalKrullDim Y = 1 := hst.topologicalKrullDim_eq
-  have : IsNoetherian Y := isNoetherian_of_hom_to_spec gY
-  set Z := ((complementaryCurveIdeal C).subschemeι ≫ c).ker
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_hom_to_spec gY
+  set Z := ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ c).ker
   set D := h.ker
   -- `χ(𝒪_Y) = χ(𝒪_Z)`
   have hP := finsum_idealPowerMultiple_ker_comp_eq_zero k hdim hnodal hC gY c hst.comp_eq
@@ -689,13 +689,13 @@ theorem subsingleton_range_of_isRationalTail {X Y : Scheme.{u}} [X.Over (Spec (.
   have hsuppD : (D.support : Set Y) = Set.range h := by
     rw [Scheme.Hom.support_ker]
     exact h.isClosedMap.isClosed_range.closure_eq
-  have hsuppZ : (Z.support : Set Y) = Set.range ((complementaryCurveIdeal C).subschemeι ≫ c) := by
+  have hsuppZ : (Z.support : Set Y) = Set.range ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ c) := by
     rw [Scheme.Hom.support_ker]
     exact (Scheme.Hom.isClosedMap _).isClosed_range.closure_eq
   have hcov : ∀ y : Y, y ∈ (D.support : Set Y) ∨ y ∈ (Z.support : Set Y) := fun y => by
     obtain ⟨p, rfl⟩ := c.surjective y
     rcases (support_union_support_complementaryCurveIdeal C ▸ Set.mem_univ p :
-      p ∈ (C.support : Set X) ∪ (complementaryCurveIdeal C).support) with hp | hp
+      p ∈ (C.support : Set X) ∪ (AlgebraicGeometry.complementaryCurveIdeal C).support) with hp | hp
     · rw [← Scheme.IdealSheafData.range_subschemeι] at hp
       obtain ⟨q, rfl⟩ := hp
       exact Or.inl (hsuppD ▸ ⟨q, rfl⟩)
@@ -709,9 +709,9 @@ theorem subsingleton_range_of_isRationalTail {X Y : Scheme.{u}} [X.Over (Spec (.
     · exact Scheme.IdealSheafData.support_antitone inf_le_left hy
     · exact Scheme.IdealSheafData.support_antitone inf_le_right hy
   -- `Y' ⊆ Z`
-  have hZY' : Z ≤ complementaryCurveIdeal D := by
+  have hZY' : Z ≤ AlgebraicGeometry.complementaryCurveIdeal D := by
     change Z ≤ (Scheme.Opens.ι D.support.compl).ker
-    rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
+    rw [AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
       ← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal]
     refine closure_minimal (fun y hy => ?_) Z.support.isClosed
     rw [Scheme.Opens.range_ι] at hy
@@ -730,19 +730,19 @@ theorem subsingleton_range_of_isRationalTail {X Y : Scheme.{u}} [X.Over (Spec (.
         exact hint ⟨hsuppD ▸ hw.1, hsuppZ ▸ hw.2⟩
     rw [hmem a, hmem b]
   have hdimDZ := topologicalKrullDim_le_zero_of_subsingleton (D ⊔ Z).subscheme
-  have hdimDY := topologicalKrullDim_intersectionWithComplementaryCurve_le_zero
+  have hdimDY := AlgebraicGeometry.topologicalKrullDim_intersectionWithComplementaryCurve_le_zero
     hYdim.le D
   have hun := finsum_finrank_unit_add_of_inf_eq_bot k gY hYdim.le hDZ
   have hle := finsum_finrank_unit_le_of_le k gY (sup_le_sup_left hZY' D) hdimDZ
   have hδ := finsum_finrank_nonneg_of_topologicalKrullDim_le_zero k
-    ((D ⊔ complementaryCurveIdeal D).subschemeι ≫ gY)
-    (SheafOfModules.unit (D ⊔ complementaryCurveIdeal D).subscheme.ringCatSheaf) hdimDY
+    ((D ⊔ AlgebraicGeometry.complementaryCurveIdeal D).subschemeι ≫ gY)
+    (SheafOfModules.unit (D ⊔ AlgebraicGeometry.complementaryCurveIdeal D).subscheme.ringCatSheaf) hdimDY
   -- `D` is an integral curve
-  have : IsReduced D.subscheme := Scheme.Hom.isReduced_image h
-  have : IrreducibleSpace D.subscheme := Scheme.IdealSheafData.irreducibleSpace_subscheme Y D (by
+  have : AlgebraicGeometry.IsReduced D.subscheme := AlgebraicGeometry.Scheme.Hom.isReduced_image h
+  have : IrreducibleSpace D.subscheme := AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme Y D (by
     rw [Scheme.IdealSheafData.range_subschemeι, hsuppD, ← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ C.subscheme).image h h.continuous.continuousOn)
-  have : IsIntegral D.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsIntegral D.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
   have hDdim : topologicalKrullDim D.subscheme = 1 := by
     refine le_antisymm (D.subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le.trans
       hYdim.le) (one_le_topologicalKrullDim_of_not_subsingleton _ fun hsub => hns ?_)
@@ -764,7 +764,7 @@ theorem subsingleton_range_of_isRationalTail {X Y : Scheme.{u}} [X.Over (Spec (.
     rw [hst.comp_eq]
     infer_instance
   have hYeq : TopologicalSpace.Equidimensional Y :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (Y ↘ Spec (.of k)) hYdim
+    AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (Y ↘ Spec (.of k)) hYdim
   have hDeq : TopologicalSpace.Equidimensional D.subscheme :=
     TopologicalSpace.Equidimensional.of_preirreducibleSpace D.subscheme
   obtain ⟨a, b, w, hS⟩ := (Stacks.Curves.dualizingSheafOverField_closedSubcurve_of_isInvertible
@@ -787,18 +787,18 @@ theorem subsingleton_range_of_isRationalTail {X Y : Scheme.{u}} [X.Over (Spec (.
     change D.subscheme.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ fD.appTop) = fD
     rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality]
     simp
-  have hdeg := invertibleCurveDegree_eq_sub_two_mul_of_shortExact D hDdim.le
+  have hdeg := AlgebraicGeometry.invertibleCurveDegree_eq_sub_two_mul_of_shortExact D hDdim.le
     Γ(D.subscheme, ⊤) D.subscheme.toSpecΓ hf hS (Iso.refl _) (Iso.refl _)
-  have hpos := invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom k fD hDdim
+  have hpos := AlgebraicGeometry.invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom k fD hDdim
     D.subschemeι _ hL
-  change 0 < invertibleCurveDegree k fD hDdim.le
+  change 0 < AlgebraicGeometry.invertibleCurveDegree k fD hDdim.le
     ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Duality.dualizingSheafOverField gY)) at hpos
-  change invertibleCurveDegree k fD hDdim.le
+  change AlgebraicGeometry.invertibleCurveDegree k fD hDdim.le
     ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Duality.dualizingSheafOverField gY)) =
-    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
-      ((D ⊔ complementaryCurveIdeal D).subschemeι ≫ gY)
-      (SheafOfModules.unit (D ⊔ complementaryCurveIdeal D).subscheme.ringCatSheaf) n) : ℤ)) -
-    2 * ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k fD
+    (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k
+      ((D ⊔ AlgebraicGeometry.complementaryCurveIdeal D).subschemeι ≫ gY)
+      (SheafOfModules.unit (D ⊔ AlgebraicGeometry.complementaryCurveIdeal D).subscheme.ringCatSheaf) n) : ℤ)) -
+    2 * ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (AlgebraicGeometry.cohomologyOverField k fD
       (SheafOfModules.unit D.subscheme.ringCatSheaf) n) : ℤ) at hdeg
   rw [hdeg] at hpos
   rw [hP, zero_add] at hYZ
@@ -815,12 +815,12 @@ contraction (`Stacks.Curves.StableModel.contraction_comp_eq_of_factors`), and th
 descend along an acyclic contraction (`Stacks.Curves.StableModel.IsStableContraction.of_comp`). -/
 theorem exists_comp_eq_of_isIteratedContractionOfRationalTails {X X₁ Y : Scheme.{u}}
     {fX : X ⟶ Spec (.of k)} {f₁ : X₁ ⟶ Spec (.of k)} {t : X ⟶ X₁}
-    (hseq : IsIteratedContractionOfRationalTails k fX f₁ t) (hproper : IsProper fX)
+    (hseq : AlgebraicGeometry.IsIteratedContractionOfRationalTails k fX f₁ t) (hproper : IsProper fX)
     (hdim : topologicalKrullDim X = 1) (hglob : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fX.appTop))
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨fX⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X)
     {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y} (hst : IsStableContraction fX gY c)
-    (hωY : ∀ (D : Y.IdealSheafData) (_ : IsIntegral D.subscheme)
+    (hωY : ∀ (D : Y.IdealSheafData) (_ : AlgebraicGeometry.IsIntegral D.subscheme)
       (_ : topologicalKrullDim D.subscheme = 1),
       haveI : IsProper gY := hst.isProper
       letI : Field Γ(D.subscheme, ⊤) :=
@@ -837,7 +837,7 @@ theorem exists_comp_eq_of_isIteratedContractionOfRationalTails {X X₁ Y : Schem
     have : IsProper (X ↘ Spec (.of k)) := hproper
     have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) := hglob
     -- the one-step chain
-    have h1 : IsIteratedContractionOfRationalTails k fX f₁ (c₁ ≫ 𝟙 X₁) :=
+    have h1 : AlgebraicGeometry.IsIteratedContractionOfRationalTails k fX f₁ (c₁ ≫ 𝟙 X₁) :=
       .step C hC e hc hbase (.identity X₁ f₁)
     have : IsProper fX := hproper
     have := hglob
@@ -852,7 +852,7 @@ theorem exists_comp_eq_of_isIteratedContractionOfRationalTails {X X₁ Y : Schem
     have hsub := subsingleton_range_of_isRationalTail k hdim hnodal hC hst hωY
     have hfac := exists_comp_eq_canonicalMapToAttachingPoint k X hC c hsub
     have hcomp := contraction_comp_eq_of_factors k X hdim hnodal hC hc c hfac
-    set c₂ := e.inv ≫ complementaryCurveι C ≫ c
+    set c₂ := e.inv ≫ AlgebraicGeometry.complementaryCurveι C ≫ c
     have hc₂ : c₁ ≫ c₂ = c := by
       rw [← hcomp]
       simp only [c₂, Category.assoc]

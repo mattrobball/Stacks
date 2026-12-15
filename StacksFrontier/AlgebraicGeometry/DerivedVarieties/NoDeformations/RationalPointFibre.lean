@@ -74,57 +74,59 @@ not a result of the source.
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section RationalPoint
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- **A `k`-rational point has residue field `k`.** For a section `s` of `q : S ⟶ Spec k` the
 canonical map `ψ : κ(s(pt)) ⟶ k` through which `s` factors is an isomorphism: it is injective
 because its source is a field, and `Spec κ(s(pt)) ⟶ S ⟶ Spec k` is `Spec` of a ring map
 `τ : k ⟶ κ(s(pt))` with `τ ≫ ψ = 𝟙`, so it is onto as well. -/
 theorem isIso_descResidueField_of_isSection (hs : s ≫ q = 𝟙 _) :
-    IsIso (S.descResidueField (Scheme.stalkClosedPointTo s)) := by
-  set ψ := S.descResidueField (Scheme.stalkClosedPointTo s) with hψ
-  have hfac : Spec.map ψ ≫
+    IsIso (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s)) := by
+  set ψ := S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s) with hψ
+  have hfac : AlgebraicGeometry.Spec.map ψ ≫
       S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k)) = s :=
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k S s
-  set τ := Spec.preimage
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k S s
+  set τ := AlgebraicGeometry.Spec.preimage
     (S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k)) ≫ q) with hτ
   have hτψ : τ ≫ ψ = 𝟙 (CommRingCat.of k) :=
-    Spec.map_inj.mp (by
-      rw [Spec.map_comp, Spec.map_id, hτ, Spec.map_preimage, ← Category.assoc, hfac, hs])
+    AlgebraicGeometry.Spec.map_inj.mp (by
+      rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_id, hτ, AlgebraicGeometry.Spec.map_preimage, ← Category.assoc, hfac, hs])
   exact (ConcreteCategory.isIso_iff_bijective ψ).mpr
     ⟨RingHom.injective _, fun z => ⟨τ.hom z,
       congrArg (fun h : CommRingCat.of k ⟶ CommRingCat.of k => h.hom z) hτψ⟩⟩
 
 /-- `Spec` of the residue-field identification of a `k`-rational point. -/
 theorem isIso_specMap_descResidueField_of_isSection (hs : s ≫ q = 𝟙 _) :
-    IsIso (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo s))) :=
+    IsIso (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s))) :=
   have := isIso_descResidueField_of_isSection q s hs
   inferInstance
 
 /-- **The isomorphism `Spec k ≅ Spec κ(s(pt))` at a `k`-rational point**, through which `s`
 factors as `Spec k ≅ Spec κ(s(pt)) ⟶ S`. -/
 def rationalPointResidueFieldSpecIso (hs : s ≫ q = 𝟙 _) :
-    Spec (.of k) ≅ Spec (S.residueField (s (IsLocalRing.closedPoint k))) :=
+    AlgebraicGeometry.Spec (.of k) ≅ AlgebraicGeometry.Spec (S.residueField (s (IsLocalRing.closedPoint k))) :=
   haveI := isIso_specMap_descResidueField_of_isSection q s hs
-  asIso (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo s)))
+  asIso (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s)))
 
 /-- The forward map of `rationalPointResidueFieldSpecIso` is `Spec` of the canonical map
 `κ(s(pt)) ⟶ k`. -/
 @[simp]
 theorem rationalPointResidueFieldSpecIso_hom (hs : s ≫ q = 𝟙 _) :
     (rationalPointResidueFieldSpecIso q s hs).hom =
-      Spec.map (S.descResidueField (Scheme.stalkClosedPointTo s)) :=
+      AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s)) :=
   rfl
 
 /-- **`Y_s` is the scheme-theoretic fibre of `g` at `s(pt)`.** The fibre square of `g` at the
@@ -134,15 +136,15 @@ theorem rationalPointResidueFieldSpecIso_hom (hs : s ≫ q = 𝟙 _) :
 theorem isPullback_fibreAtRationalPoint (hs : s ≫ q = 𝟙 _) :
     IsPullback (fibreAtRationalPointι g s)
       (fibreAtRationalPointπ g s ≫
-        Spec.map (S.descResidueField (Scheme.stalkClosedPointTo s)))
+        AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s)))
       g (S.fromSpecResidueField (s (IsLocalRing.closedPoint k))) := by
   have := isIso_specMap_descResidueField_of_isSection q s hs
   have hbot : IsPullback s
-      (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo s))) (𝟙 S)
+      (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s))) (𝟙 S)
       (S.fromSpecResidueField (s (IsLocalRing.closedPoint k))) :=
     IsPullback.of_vert_isIso ⟨by
       rw [Category.comp_id,
-        Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k S s]⟩
+        AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k S s]⟩
   have h := (IsPullback.of_hasPullback g s).paste_vert hbot
   rwa [Category.comp_id] at h
 
@@ -168,7 +170,7 @@ theorem fibreAtRationalPointIsoFiber_hom_fiberToSpecResidueField (hs : s ≫ q =
     (fibreAtRationalPointIsoFiber q g s hs).hom ≫
         g.fiberToSpecResidueField (s (IsLocalRing.closedPoint k)) =
       fibreAtRationalPointπ g s ≫
-        Spec.map (S.descResidueField (Scheme.stalkClosedPointTo s)) :=
+        AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s)) :=
   (isPullback_fibreAtRationalPoint q g s hs).isoPullback_hom_snd
 
 /-- The identification `Y_s ≅ g.fiber (s(pt))` is an isomorphism of schemes over `Spec k`: the
@@ -188,3 +190,4 @@ end RationalPoint
 end AlgebraicGeometry
 
 end
+end Stacks

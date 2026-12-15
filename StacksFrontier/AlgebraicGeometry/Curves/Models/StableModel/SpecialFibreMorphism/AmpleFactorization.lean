@@ -36,7 +36,7 @@ be surjective with `𝒪_{Y₀} = d_*𝒪_X` and `Y₀` reduced, `c : X ⟶ Y` w
 `d`: each affine `Y_s`, `s ∈ Γ(Y, L^{⊗ n})`, has `c⁻¹Y_s = d⁻¹(Y₀)_{s₀}` for some `s₀`, and these
 charts glue (`exists_comp_eq`). No condition on `c_*𝒪_X` is needed. -/
 theorem exists_comp_eq_of_isAmple_of_isIso_unitToPushforwardObjUnit_left [Surjective d]
-    [IsReduced Y₀] [Y.IsSeparated]
+    [AlgebraicGeometry.IsReduced Y₀] [Y.IsSeparated]
     (hd : IsIso (SheafOfModules.unitToPushforwardObjUnit d.toRingCatSheafHom))
     (L₀ : Y₀.Modules) (L : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
@@ -44,7 +44,7 @@ theorem exists_comp_eq_of_isAmple_of_isIso_unitToPushforwardObjUnit_left [Surjec
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property L]
     (φ : (Scheme.Modules.pullback d).obj L₀ ≅ (Scheme.Modules.pullback c).obj L)
-    (hL : Scheme.Modules.IsAmple Y L) : ∃ e : Y₀ ⟶ Y, d ≫ e = c := by
+    (hL : AlgebraicGeometry.Scheme.Modules.IsAmple Y L) : ∃ e : Y₀ ⟶ Y, d ≫ e = c := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property ((Scheme.Modules.pullback d).obj L₀) :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback d.toLRSHom.toShHom L₀

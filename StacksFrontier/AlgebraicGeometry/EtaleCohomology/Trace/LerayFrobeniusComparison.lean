@@ -36,7 +36,7 @@ standard model `HasDerivedCategory.standard`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -49,9 +49,9 @@ def IsLPowerTorsion (ℓ : ℕ) [Fact ℓ.Prime] (X : Scheme.{u}) :
     ObjectProperty (EtaleModules.{u, 0} ℤ_[ℓ] X) :=
   fun K => ∃ N : ℕ, ℓ ^ N • 𝟙 K = 0
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} (g : U ⟶ W)
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g))) {k : Type u} [Field k] [Fintype k]
-  (fW : W.obj ⟶ Spec (.of k)) (jW : CompactificationOf (Over.mk fW))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} (g : U ⟶ W)
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g))) {k : Type u} [Field k] [Fintype k]
+  (fW : W.obj ⟶ Spec (.of k)) (jW : AlgebraicGeometry.CompactificationOf (Over.mk fW))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -64,7 +64,7 @@ abbrev LAdicSheaf.torsionLowerShriek :
 
 /-- `K ↦ RΓ_c(U_k̄, K)` on ℓ-power torsion sheaves placed in degree `0`. -/
 abbrev LAdicSheaf.torsionCompactSupport
-    (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) :
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) :
     (IsLPowerTorsion ℓ U.obj).FullSubcategory ⥤ DerivedCategory.Plus (ModuleCat.{u + 1} ℤ_[ℓ]) :=
   (IsLPowerTorsion ℓ U.obj).ι ⋙ singlePlus _ ⋙
     compactSupportFrobeniusFunctor.{u, 0} ℤ_[ℓ] (B.inclusion.map g ≫ fW) jU kbar
@@ -74,7 +74,7 @@ abbrev LAdicSheaf.torsionCompactSupport
 computing `Rg_!` (`C K ≅ Rg_! K` in `D⁺(W_ét)`, naturally), and a natural isomorphism
 `RΓ_c(U_k̄, K) ≅ RΓ_c(W_k̄, C K)` commuting with the canonical geometric Frobenius. -/
 def LAdicSheaf.LerayFrobeniusComparison : Prop :=
-  ∃ (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
+  ∃ (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
     (C : (IsLPowerTorsion ℓ U.obj).FullSubcategory ⥤
       CochainComplex.Plus (EtaleModules.{u, 0} ℤ_[ℓ] W.obj))
     (_ : C ⋙ DerivedCategory.Plus.Q ≅ LAdicSheaf.torsionLowerShriek B ℓ g jg)

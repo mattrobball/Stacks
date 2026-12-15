@@ -27,7 +27,7 @@ model gives one at the other.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -44,21 +44,21 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace X] [QuasiSeparatedSpace 
 /-- **An isomorphism `E[-k] ≅ a(𝒪_Y)` at the locally small model gives one at the standard
 model.** -/
 def singleFunctorIsoRelativeDualizingComplexOfModel (k : ℤ) (E : X.Modules)
-    (ψ₀ : (@DerivedCategory.singleFunctor X.Modules _ _ (Scheme.Modules.hasDerivedCategory X)
+    (ψ₀ : (@DerivedCategory.singleFunctor X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
       k).obj E ≅ (@Stacks.Duality.relativeDualizingComplex X Y f
-          (Scheme.Modules.hasDerivedCategory X) (Scheme.Modules.hasDerivedCategory Y)
+          (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
           (Stacks.Duality.DerivedPushforward.isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_qcqs
             f) (Stacks.Duality.DerivedPushforward.derivedStructureSheaf Y)).obj) :
     (DerivedCategory.singleFunctor X.Modules k).obj E ≅
       (Stacks.Duality.relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward f)
         (derivedStructureSheafInDegree Y 0)).obj :=
-  (Scheme.Modules.derivedModelEquiv X).unitIso.app _ ≪≫
-    (Scheme.Modules.derivedModelEquiv X).inverse.mapIso
+  (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).unitIso.app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).inverse.mapIso
       ((StacksDraft.DerivedModel.modelSingleFunctorIso (HasDerivedCategory.standard X.Modules)
-        (Scheme.Modules.hasDerivedCategory X) k).app E ≪≫ ψ₀ ≪≫
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) k).app E ≪≫ ψ₀ ≪≫
         ((ι _).mapIso (relativeDualizingComplexModelIso f)).symm) ≪≫
-    (Scheme.Modules.derivedModelEquiv X).unitIso.symm.app _
+    (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).unitIso.symm.app _
 
 end Stacks.Duality.StandardModel
 

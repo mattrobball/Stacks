@@ -22,7 +22,7 @@ closedness step (`Stacks.Cube.nonempty_iso_unit_fibre_of_forall_away`) of the pr
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open AlgebraicGeometry.DescentLocusComparison
+open _root_.Stacks.AlgebraicGeometry.DescentLocusComparison
 
 universe u
 
@@ -32,13 +32,13 @@ variable {Z X Y P : Scheme.{u}} {fX : X ⟶ Z} {fY : Y ⟶ Z} {r : P ⟶ X} {q :
 
 /-- The base change of `r : P ⟶ X` along `t : T ⟶ Z`, between the canonical base changes. -/
 abbrev baseChangeFst {T : Scheme.{u}} (t : T ⟶ Z) :
-    pullback (r ≫ fX) t ⟶ pullback fX t :=
+    Limits.pullback (r ≫ fX) t ⟶ Limits.pullback fX t :=
   pullback.lift (pullback.fst _ _ ≫ r) (pullback.snd _ _)
     (by rw [Category.assoc]; exact pullback.condition)
 
 /-- The base change of `q : P ⟶ Y` along `t : T ⟶ Z`, between the canonical base changes. -/
 abbrev baseChangeSnd (H : IsPullback r q fX fY) {T : Scheme.{u}} (t : T ⟶ Z) :
-    pullback (r ≫ fX) t ⟶ pullback fY t :=
+    Limits.pullback (r ≫ fX) t ⟶ Limits.pullback fY t :=
   pullback.lift (pullback.fst _ _ ≫ q) (pullback.snd _ _)
     (by rw [Category.assoc, ← H.w]; exact pullback.condition)
 
@@ -87,8 +87,8 @@ theorem geometricallyIntegral_comp (H : IsPullback r q fX fY)
     set fX₀ := pullback.snd fX t
     set fY₀ := pullback.snd fY t
     have : GeometricallyReduced (pullback.fst fX₀ fY₀ ≫ fX₀) :=
-      geometricallyReduced_pullback_over_field fX₀ fY₀
-    have : IsReduced (pullback fX₀ fY₀) :=
+      AlgebraicGeometry.geometricallyReduced_pullback_over_field fX₀ fY₀
+    have : AlgebraicGeometry.IsReduced (Limits.pullback fX₀ fY₀) :=
       GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian (pullback.fst fX₀ fY₀ ≫ fX₀)
     exact isReduced_of_isOpenImmersion (isPullback_baseChange H t).isoPullback.hom
   exact GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
@@ -96,27 +96,27 @@ theorem geometricallyIntegral_comp (H : IsPullback r q fX fY)
 /-- Triviality of a pullback is inherited along a factorization. -/
 theorem nonempty_iso_unit_pullback_of_fac {X₁ X₂ X₃ : Scheme.{u}} (k : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)
     (g' : X₁ ⟶ X₃) (h : k ≫ g = g') (L : X₃.Modules)
-    (e : Nonempty ((Scheme.Modules.pullback g).obj L ≅ Scheme.unitModule X₂)) :
-    Nonempty ((Scheme.Modules.pullback g').obj L ≅ Scheme.unitModule X₁) :=
+    (e : Nonempty ((Scheme.Modules.pullback g).obj L ≅ AlgebraicGeometry.Scheme.unitModule X₂)) :
+    Nonempty ((Scheme.Modules.pullback g').obj L ≅ AlgebraicGeometry.Scheme.unitModule X₁) :=
   ⟨((Scheme.Modules.pullbackCongr h).app L).symm ≪≫
     ((Scheme.Modules.pullbackComp k g).app L).symm ≪≫
-    (Scheme.Modules.pullback k).mapIso e.some ≪≫ Scheme.Modules.pullbackUnitIso k⟩
+    (Scheme.Modules.pullback k).mapIso e.some ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k⟩
 
 /-- Triviality of an iterated pullback is triviality of the pullback along the composite. -/
 theorem nonempty_iso_unit_pullback_pullback {X₁ X₂ X₃ : Scheme.{u}} (k : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)
     (L : X₃.Modules)
-    (e : Nonempty ((Scheme.Modules.pullback (k ≫ g)).obj L ≅ Scheme.unitModule X₁)) :
+    (e : Nonempty ((Scheme.Modules.pullback (k ≫ g)).obj L ≅ AlgebraicGeometry.Scheme.unitModule X₁)) :
     Nonempty ((Scheme.Modules.pullback k).obj ((Scheme.Modules.pullback g).obj L) ≅
-      Scheme.unitModule X₁) :=
+      AlgebraicGeometry.Scheme.unitModule X₁) :=
   ⟨(Scheme.Modules.pullbackComp k g).app L ≪≫ e.some⟩
 
 /-- Triviality of the pullback along `g` gives triviality of the pullback along `a` of the
 pullback along `b`, when `k ≫ g = a ≫ b`. -/
 private theorem nonempty_iso_unit_pullback_pullback_of_fac {X₁ X₂ X₃ X₄ : Scheme.{u}}
     (k : X₁ ⟶ X₂) (g : X₂ ⟶ X₃) (a : X₁ ⟶ X₄) (b : X₄ ⟶ X₃) (h : k ≫ g = a ≫ b) (L : X₃.Modules)
-    (e : Nonempty ((Scheme.Modules.pullback g).obj L ≅ Scheme.unitModule X₂)) :
+    (e : Nonempty ((Scheme.Modules.pullback g).obj L ≅ AlgebraicGeometry.Scheme.unitModule X₂)) :
     Nonempty ((Scheme.Modules.pullback a).obj ((Scheme.Modules.pullback b).obj L) ≅
-      Scheme.unitModule X₁) :=
+      AlgebraicGeometry.Scheme.unitModule X₁) :=
   nonempty_iso_unit_pullback_pullback _ _ L (nonempty_iso_unit_pullback_of_fac k g _ h L e)
 
 /-- **Triviality on the fibre over a point gives triviality over every field point with that
@@ -124,10 +124,10 @@ image.** A morphism `t : Spec K ⟶ Z` with image `z` factors through `Spec κ(z
 theorem nonempty_iso_unit_fibre_of_residueField {P : Scheme.{u}} (p : P ⟶ Z) (L : P.Modules)
     (z : Z)
     (hz : Nonempty ((Scheme.Modules.pullback (pullback.fst p (Z.fromSpecResidueField z))).obj
-      L ≅ Scheme.unitModule (pullback p (Z.fromSpecResidueField z))))
+      L ≅ AlgebraicGeometry.Scheme.unitModule (Limits.pullback p (Z.fromSpecResidueField z))))
     {K : Type u} [Field K] (t : Spec (.of K) ⟶ Z) (ht : t.base (IsLocalRing.closedPoint K) = z) :
     Nonempty ((Scheme.Modules.pullback (pullback.fst p t)).obj L ≅
-      Scheme.unitModule (pullback p t)) := by
+      AlgebraicGeometry.Scheme.unitModule (Limits.pullback p t)) := by
   subst ht
   have hfac := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Z t
   set m := Spec.map (Z.descResidueField (Scheme.stalkClosedPointTo t))
@@ -166,18 +166,18 @@ variable (H : IsPullback r q fX fY)
   (j₁ : Y ⟶ P) (hj₁r : j₁ ≫ r = fY ≫ σ) (hj₁q : j₁ ≫ q = 𝟙 Y)
   (j₂ : X ⟶ P) (hj₂r : j₂ ≫ r = 𝟙 X) (hj₂q : j₂ ≫ q = fX ≫ τ)
   (L : P.Modules) [Stacks.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property L]
-  (e₁ : Nonempty ((Scheme.Modules.pullback j₁).obj L ≅ Scheme.unitModule Y))
-  (e₂ : Nonempty ((Scheme.Modules.pullback j₂).obj L ≅ Scheme.unitModule X))
+  (e₁ : Nonempty ((Scheme.Modules.pullback j₁).obj L ≅ AlgebraicGeometry.Scheme.unitModule Y))
+  (e₂ : Nonempty ((Scheme.Modules.pullback j₂).obj L ≅ AlgebraicGeometry.Scheme.unitModule X))
 
 include H hσ hτ hj₁r hj₁q hj₂r hj₂q e₁ e₂ in
 /-- **The openness step of the theorem of the cube.** If `L` is trivial on the fibre of
 `P ⟶ Z` over `z`, then it is trivial over the preimage of an affine open neighbourhood of `z`. -/
 theorem exists_isAffineOpen_trivial (z : Z)
     (hz : Nonempty ((Scheme.Modules.pullback (pullback.fst (r ≫ fX) (Z.fromSpecResidueField z))).obj
-      L ≅ Scheme.unitModule (pullback (r ≫ fX) (Z.fromSpecResidueField z)))) :
+      L ≅ AlgebraicGeometry.Scheme.unitModule (Limits.pullback (r ≫ fX) (Z.fromSpecResidueField z)))) :
     ∃ U : Z.Opens, z ∈ U ∧ IsAffineOpen U ∧
       Nonempty ((Scheme.Modules.pullback ((r ≫ fX) ⁻¹ᵁ U).ι).obj L ≅
-        Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U)) := by
+        AlgebraicGeometry.Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U)) := by
   classical
   -- an affine chart adapted to the two sections
   obtain ⟨_, ⟨V₀, hV₀, rfl⟩, hzV₀, -⟩ :=
@@ -210,14 +210,14 @@ theorem exists_isAffineOpen_trivial (z : Z)
   have hrA' : rA ≫ pullback.fst fX ι = pullback.fst (r ≫ fX) ι ≫ r := pullback.lift_fst _ _ _
   have hqA' : qA ≫ pullback.fst fY ι = pullback.fst (r ≫ fX) ι ≫ q := pullback.lift_fst _ _ _
   have hqA : qA ≫ fYA = pullback.snd (r ≫ fX) ι := pullback.lift_snd _ _ _
-  set σA : Spec (.of A) ⟶ pullback fX ι := pullback.lift (ι ≫ σ) (𝟙 _)
+  set σA : Spec (.of A) ⟶ Limits.pullback fX ι := pullback.lift (ι ≫ σ) (𝟙 _)
     (by rw [Category.assoc, hσ, Category.comp_id, Category.id_comp])
-  set τA : Spec (.of A) ⟶ pullback fY ι := pullback.lift (ι ≫ τ) (𝟙 _)
+  set τA : Spec (.of A) ⟶ Limits.pullback fY ι := pullback.lift (ι ≫ τ) (𝟙 _)
     (by rw [Category.assoc, hτ, Category.comp_id, Category.id_comp])
-  set j₁A : pullback fY ι ⟶ pullback (r ≫ fX) ι := pullback.lift (pullback.fst fY ι ≫ j₁)
+  set j₁A : Limits.pullback fY ι ⟶ Limits.pullback (r ≫ fX) ι := pullback.lift (pullback.fst fY ι ≫ j₁)
     (pullback.snd fY ι) (by
       rw [Category.assoc, reassoc_of% hj₁r, hσ, Category.comp_id]; exact pullback.condition)
-  set j₂A : pullback fX ι ⟶ pullback (r ≫ fX) ι := pullback.lift (pullback.fst fX ι ≫ j₂)
+  set j₂A : Limits.pullback fX ι ⟶ Limits.pullback (r ≫ fX) ι := pullback.lift (pullback.fst fX ι ≫ j₂)
     (pullback.snd fX ι) (by
       rw [Category.assoc, reassoc_of% hj₂r]; exact pullback.condition)
   have hj₁rA : j₁A ≫ rA = fYA ≫ σA := by
@@ -244,10 +244,10 @@ theorem exists_isAffineOpen_trivial (z : Z)
         Category.comp_id]
   set gA := pullback.fst (r ≫ fX) ι
   set LA := (Scheme.Modules.pullback gA).obj L
-  have e₁A : Nonempty ((Scheme.Modules.pullback j₁A).obj LA ≅ Scheme.unitModule _) :=
+  have e₁A : Nonempty ((Scheme.Modules.pullback j₁A).obj LA ≅ AlgebraicGeometry.Scheme.unitModule _) :=
     nonempty_iso_unit_pullback_pullback_of_fac (pullback.fst fY ι) j₁ _ _
       (pullback.lift_fst _ _ _).symm L e₁
-  have e₂A : Nonempty ((Scheme.Modules.pullback j₂A).obj LA ≅ Scheme.unitModule _) :=
+  have e₂A : Nonempty ((Scheme.Modules.pullback j₂A).obj LA ≅ AlgebraicGeometry.Scheme.unitModule _) :=
     nonempty_iso_unit_pullback_pullback_of_fac (pullback.fst fX ι) j₂ _ _
       (pullback.lift_fst _ _ _).symm L e₂
   -- the affine opens containing the sections
@@ -281,7 +281,7 @@ theorem exists_isAffineOpen_trivial (z : Z)
   have hfib := nonempty_iso_unit_fibre_of_residueField (r ≫ fX) L z hz (sp ≫ ι)
     ((congrArg ι.base (base_spec_map_algebraMap_residueField pz _)).trans hpz)
   have e' : Nonempty ((Scheme.Modules.pullback (pullback.fst (rA ≫ fXA) sp)).obj LA ≅
-      Scheme.unitModule (pullback (rA ≫ fXA) sp)) :=
+      AlgebraicGeometry.Scheme.unitModule (Limits.pullback (rA ≫ fXA) sp)) :=
     nonempty_iso_unit_pullback_pullback_of_fac
       (pullback.lift (pullback.fst (rA ≫ fXA) sp ≫ gA) (pullback.snd (rA ≫ fXA) sp) (by
         rw [Category.assoc, pullback.condition, ← hrA, ← Category.assoc, pullback.condition,
@@ -326,9 +326,9 @@ over `z`. -/
 theorem nonempty_iso_unit_fibre_of_mem_closure [IsProper fX] [IsProper fY] (z : Z)
     (hz : z ∈ closure {w : Z | ∃ U : Z.Opens, w ∈ U ∧
       Nonempty ((Scheme.Modules.pullback ((r ≫ fX) ⁻¹ᵁ U).ι).obj L ≅
-        Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U))}) :
+        AlgebraicGeometry.Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U))}) :
     Nonempty ((Scheme.Modules.pullback (pullback.fst (r ≫ fX) (Z.fromSpecResidueField z))).obj
-      L ≅ Scheme.unitModule (pullback (r ≫ fX) (Z.fromSpecResidueField z))) := by
+      L ≅ AlgebraicGeometry.Scheme.unitModule (Limits.pullback (r ≫ fX) (Z.fromSpecResidueField z))) := by
   classical
   have : IsProper r := MorphismProperty.of_isPullback H.flip inferInstance
   have : Flat r := MorphismProperty.of_isPullback H.flip inferInstance
@@ -382,10 +382,10 @@ theorem nonempty_iso_unit_fibre_of_mem_closure [IsProper fX] [IsProper fY] (z : 
   set sp := Spec.map (CommRingCat.ofHom (algebraMap A pz.asIdeal.ResidueField))
   let m : Spec (Z.residueField z) ⟶ Spec (.of pz.asIdeal.ResidueField) := m₀
   have hm : m ≫ sp = t' := hm₀
-  set kA : pullback (r ≫ fX) (Z.fromSpecResidueField z) ⟶ pullback (r ≫ fX) ι :=
+  set kA : Limits.pullback (r ≫ fX) (Z.fromSpecResidueField z) ⟶ Limits.pullback (r ≫ fX) ι :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ t') (by
       rw [Category.assoc, ht']; exact pullback.condition)
-  set k : pullback (r ≫ fX) (Z.fromSpecResidueField z) ⟶ pullback h sp :=
+  set k : Limits.pullback (r ≫ fX) (Z.fromSpecResidueField z) ⟶ Limits.pullback h sp :=
     pullback.lift kA (pullback.snd _ _ ≫ m) (by
       rw [Category.assoc, hm]; exact pullback.lift_snd _ _ _)
   have hk : k ≫ pullback.fst h sp ≫ gA = pullback.fst (r ≫ fX) (Z.fromSpecResidueField z) := by
@@ -401,14 +401,14 @@ closedness step and the openness step, and nonempty by the openness step. -/
 theorem forall_exists_isAffineOpen_trivial [ConnectedSpace Z] (z₀ : Z)
     (hz₀ : Nonempty ((Scheme.Modules.pullback (pullback.fst (r ≫ fX)
       (Z.fromSpecResidueField z₀))).obj L ≅
-        Scheme.unitModule (pullback (r ≫ fX) (Z.fromSpecResidueField z₀)))) (z : Z) :
+        AlgebraicGeometry.Scheme.unitModule (Limits.pullback (r ≫ fX) (Z.fromSpecResidueField z₀)))) (z : Z) :
     ∃ U : Z.Opens, z ∈ U ∧ IsAffineOpen U ∧
       Nonempty ((Scheme.Modules.pullback ((r ≫ fX) ⁻¹ᵁ U).ι).obj L ≅
-        Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U)) := by
+        AlgebraicGeometry.Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U)) := by
   have key := exists_isAffineOpen_trivial H σ τ hσ hτ j₁ hj₁r hj₁q j₂ hj₂r hj₂q L e₁ e₂
   set W : Set Z := {w : Z | ∃ U : Z.Opens, w ∈ U ∧
       Nonempty ((Scheme.Modules.pullback ((r ≫ fX) ⁻¹ᵁ U).ι).obj L ≅
-        Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U))}
+        AlgebraicGeometry.Scheme.unitModule ((r ≫ fX) ⁻¹ᵁ U))}
   have hopen : IsOpen W := isOpen_iff_forall_mem_open.2 fun w ⟨U, hwU, hU⟩ =>
     ⟨U, fun w' hw' => ⟨U, hw', hU⟩, U.isOpen, hwU⟩
   have hclosed : IsClosed W := closure_subset_iff_isClosed.1 fun w hw => by

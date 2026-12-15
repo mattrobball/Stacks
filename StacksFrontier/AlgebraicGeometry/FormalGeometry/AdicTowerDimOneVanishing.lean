@@ -60,19 +60,19 @@ the module-valued spelling through the comparisons of the library, and the long 
 of the short exact sequence `0 ⟶ Ker p ⟶ E ⟶ G ⟶ 0` gives the claim. -/
 theorem isZero_rightDerived_one_of_epi {X : Scheme.{u}} [NoetherianSpace X]
     (hdim : topologicalKrullDim X ≤ ((1 : ℕ) : WithBot ℕ∞)) {E G : X.Modules} (p : E ⟶ G)
-    [Epi p] (hE : IsZero (((moduleGlobalSections X).rightDerived 1).obj E)) :
-    IsZero (((moduleGlobalSections X).rightDerived 1).obj G) := by
+    [Epi p] (hE : IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj E)) :
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj G) := by
   have hS : (ShortComplex.mk (kernel.ι p) p (kernel.condition p)).ShortExact :=
     ShortComplex.ShortExact.mk' (ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel p))
       inferInstance inferInstance
-  have h2 : IsZero (((moduleGlobalSections X).rightDerived (1 + 1)).obj (kernel p)) := by
+  have h2 : IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived (1 + 1)).obj (kernel p)) := by
     refine Stacks.Cohomology.Affine.isZero_rightDerived_evaluation_of_isZero_Hgroup
       X.ringCatSheaf ⊤ 2 _ ?_
     rw [Stacks.Cohomology.ModuleComparison.isZero_schemeHgroupTop_iff_subsingleton_sheafH]
     exact Stacks.CohomologyVanishing.subsingleton_sheafCohomology_of_noetherianSpace_of_dim_le
       hdim (by norm_num) _
   exact Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₃ hS
-    (moduleGlobalSections X) 1 hE h2
+    (AlgebraicGeometry.moduleGlobalSections X) 1 hE h2
 
 /-- **`H¹` of a module living on a closed subscheme, from a surjection upstairs.** Let
 `j : Z ⟶ X` be a closed immersion into a scheme whose underlying space is Noetherian of dimension
@@ -87,9 +87,9 @@ theorem isZero_rightDerived_one_of_epi_of_smul_eq_zero {Z X : Scheme.{u}} (j : Z
     [IsClosedImmersion j] [NoetherianSpace X]
     (hdim : topologicalKrullDim X ≤ ((1 : ℕ) : WithBot ℕ∞)) {E G : X.Modules} (p : E ⟶ G)
     [Epi p] (hG : ∀ (U : X.Opens) (a : Γ(X, U)), (j.app U).hom a = 0 → ∀ m : Γ(G, U), a • m = 0)
-    (hE : IsZero (((moduleGlobalSections Z).rightDerived 1).obj
+    (hE : IsZero (((AlgebraicGeometry.moduleGlobalSections Z).rightDerived 1).obj
       ((Scheme.Modules.pullback j).obj E))) :
-    IsZero (((moduleGlobalSections X).rightDerived 1).obj G) := by
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj G) := by
   let adj := Scheme.Modules.pullbackPushforwardAdjunction j
   have := Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero j G hG
   let g := (Scheme.Modules.pushforward j).map ((Scheme.Modules.pullback j).map p) ≫
@@ -103,8 +103,8 @@ theorem isZero_rightDerived_one_of_epi_of_smul_eq_zero {Z X : Scheme.{u}} (j : Z
     (Stacks.Cohomology.ClosedImmersion.isZero_rightDerived_one_sectionsFunctor_pushforward j _ hE)
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {Xn : ℕ → Scheme.{u}}
-  (q : ∀ n, Xn n ⟶ adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
 
 include hcart in
 /-- **The composite inclusion `X₀ ⟶ Xₙ` of the tower is surjective**, being a base change of the
@@ -114,7 +114,7 @@ theorem surjective_incl (n : ℕ) : Surjective (Stacks.AdicTower.incl t n) := by
   | zero => exact inferInstanceAs (Surjective (𝟙 _))
   | succ n ih =>
     have : Surjective (t n) :=
-      MorphismProperty.of_isPullback (hcart n).flip (surjective_adicThickeningSucc A I n)
+      MorphismProperty.of_isPullback (hcart n).flip (AlgebraicGeometry.surjective_adicThickeningSucc A I n)
     exact inferInstanceAs (Surjective (Stacks.AdicTower.incl t n ≫ t n))
 
 include hcart in

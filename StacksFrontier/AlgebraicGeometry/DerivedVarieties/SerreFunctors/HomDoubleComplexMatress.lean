@@ -38,6 +38,7 @@ isomorphism and the periodicity as functions are for.
 * [Stacks Project, Tag 0H8B](https://stacks.math.columbia.edu/tag/0H8B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -263,3 +264,4 @@ noncomputable def homDoubleComplexMatress (K : HomDoubleComplexSetup (C := C)) :
 end AlgebraicGeometry.HomDoubleComplexSetup
 
 end
+end Stacks

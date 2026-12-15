@@ -37,16 +37,18 @@ The statement in the situation is an instance of the statement for variable spac
 base objects, the spaces and `(B, S, hS)` passed as named arguments.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -102,3 +104,5 @@ theorem stageTensorSectionsNatTransOf_transition :
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

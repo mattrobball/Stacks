@@ -193,7 +193,7 @@ theorem hasPointwiseLeftDerivedFunctor_of_enoughProjectives
         DerivedCategory.Qh).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   have := containsZero_isProjective A
-  apply F.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex (isProjective A)
+  apply (CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex F (isProjective A))
   · intro X Y hX hY
     have := hX
     have := hY
@@ -219,7 +219,7 @@ theorem isLeftDerivedFunctor_comp_of_enoughProjectives
       ((Functor.associator DerivedCategory.Qh LF G).inv ≫ Functor.whiskerRight α G)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   have := containsZero_isProjective A
-  apply F.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex (isProjective A)
+  apply (CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex F (isProjective A))
   · intro X Y hX hY
     have := hX
     have := hY
@@ -259,7 +259,7 @@ def derivedAdjunctionOfEnoughProjectives
     Functor.isRightDerivedFunctor_of_inverts _ _
       ((Functor.associator DerivedCategory.Qh G.mapDerivedCategory LF).symm ≪≫
         Functor.isoWhiskerRight G.mapDerivedCategoryFactorsh LF)
-  (adj.mapHomotopyCategory (ComplexShape.up ℤ)).derived
+  ((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).derived
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) α
     G.mapDerivedCategoryFactorsh.inv
@@ -471,8 +471,8 @@ theorem totalDerivedColimitAdjunction_unit_app_comp_counit
         (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategory.map
           ((totalDerivedColimitCounit C D).app X) =
       DerivedCategory.Qh.map
-          (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app X) ≫
+          (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app X) ≫
         (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
           (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X) := by
   have := colim_hasPointwiseLeftDerivedFunctor C D
@@ -481,8 +481,8 @@ theorem totalDerivedColimitAdjunction_unit_app_comp_counit
     (totalDerivedColimit C D) (totalDerivedColimitCounit C D)
     (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategory
   exact Adjunction.derivedη_fac_app
-    ((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-      (ComplexShape.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+      (ComplexShape.up ℤ)))
     (HomotopyCategory.quasiIso (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ))
     (totalDerivedColimitCounit C D)
     (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv X
@@ -602,8 +602,8 @@ theorem totalDerivedColimitAdjunction_unit_app_comp_counit'
         (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategory.map
           ((totalDerivedColimitCounit' C D).app X) =
       DerivedCategory.Qh.map
-          (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app X) ≫
+          (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app X) ≫
         (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
           (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X) := by
   have := colim_hasPointwiseLeftDerivedFunctor' C D
@@ -612,8 +612,8 @@ theorem totalDerivedColimitAdjunction_unit_app_comp_counit'
     (totalDerivedColimit' C D) (totalDerivedColimitCounit' C D)
     (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategory
   exact Adjunction.derivedη_fac_app
-    ((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-      (ComplexShape.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+      (ComplexShape.up ℤ)))
     (HomotopyCategory.quasiIso (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ))
     (totalDerivedColimitCounit' C D)
     (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv X

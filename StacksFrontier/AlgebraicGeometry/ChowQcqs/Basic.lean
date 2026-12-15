@@ -85,13 +85,15 @@ unfolding `CategoryTheory.Limits.getLimitCone`, whose definition this module doe
 * [EGA II, Theorem 5.6.1(b)]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generic points -/
 
@@ -123,8 +125,8 @@ generic points.** If no generic point of `X` has an image specializing to the im
 different one, then the image of a generic point of `X` is a generic point of `Y`.
 
 Dominance enters through [Stacks, Tag 01RL]: every generic point of `Y` is hit. -/
-theorem mapsTo_genericPoints_of_forall_not_specializes {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [IsDominant f]
+theorem mapsTo_genericPoints_of_forall_not_specializes {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsDominant f]
     (hf : ∀ a b : genericPoints X, a ≠ b → ¬f a.val ⤳ f b.val) :
     Set.MapsTo f (genericPoints X) (genericPoints Y) := by
   intro η hη
@@ -145,8 +147,8 @@ theorem mapsTo_genericPoints_of_forall_not_specializes {X Y : Scheme.{u}} (f : X
 with affine transition morphisms the preimages of affine opens form a basis, so an open
 separating two points is refined by the preimage of an open at some stage. -/
 theorem exists_not_specializes_π_app {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (E : J ⥤ Scheme.{u}) (cE : Cone E) (hcE : IsLimit cE)
-    [∀ {j k : J} (e : j ⟶ k), IsAffineHom (E.map e)] {x y : cE.pt} (hxy : ¬x ⤳ y) :
+    (E : J ⥤ AlgebraicGeometry.Scheme.{u}) (cE : Cone E) (hcE : IsLimit cE)
+    [∀ {j k : J} (e : j ⟶ k), AlgebraicGeometry.IsAffineHom (E.map e)] {x y : cE.pt} (hxy : ¬x ⤳ y) :
     ∃ j, ¬cE.π.app j x ⤳ cE.π.app j y := by
   obtain ⟨U, hU, hy, hx⟩ := not_specializes_iff_exists_open.mp hxy
   obtain ⟨V, ⟨j, W, hW, rfl⟩, hyW, hWU⟩ :=
@@ -158,22 +160,22 @@ theorem exists_not_specializes_π_app {J : Type u} [Category.{u} J] [IsCofiltere
 
 /-- The restriction of a pullback projection to the preimage of an open over which the other
 projection's base is an isomorphism is an isomorphism. -/
-theorem isIso_restrict_pullback_fst {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (V : Z.Opens)
+theorem isIso_restrict_pullback_fst {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (V : Z.Opens)
     [IsIso (g ∣_ V)] : IsIso (pullback.fst f g ∣_ (f ⁻¹ᵁ V)) := by
-  have H := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g).flip
+  have H := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g).flip
     (US := V) (UT := f ⁻¹ᵁ V) (UX := g ⁻¹ᵁ V) le_rfl le_rfl
     (UY := pullback.fst f g ⁻¹ᵁ f ⁻¹ᵁ V) (by
-      rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, pullback.condition]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition]
       exact (inf_idem _).symm)
   have : IsIso (g.resLE V (g ⁻¹ᵁ V) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     infer_instance
-  simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using H.isIso_snd_of_isIso
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using H.isIso_snd_of_isIso
 
 /-- A map `Q ×_C D ⟶ B ×_C D` over a factorization `t = u ≫ v` through `B` is a base change of
 `u` if it is compatible with both projections. -/
-private theorem isPullback_of_comp_projections {A B C D : Scheme.{u}} (u : A ⟶ B) (v : B ⟶ C)
-    (w : D ⟶ C) (t : A ⟶ C) (ht : u ≫ v = t) (m : pullback t w ⟶ pullback v w)
+private theorem isPullback_of_comp_projections {A B C D : AlgebraicGeometry.Scheme.{u}} (u : A ⟶ B) (v : B ⟶ C)
+    (w : D ⟶ C) (t : A ⟶ C) (ht : u ≫ v = t) (m : Limits.pullback t w ⟶ Limits.pullback v w)
     (hf : m ≫ pullback.fst v w = pullback.fst t w ≫ u)
     (hs : m ≫ pullback.snd v w = pullback.snd t w) :
     IsPullback m (pullback.fst t w) (pullback.fst v w) u := by
@@ -185,23 +187,23 @@ private theorem isPullback_of_comp_projections {A B C D : Scheme.{u}} (u : A ⟶
 /-- **An immersion into a base change stays an immersion after a further base change of the
 target.** If `X ⟶ Z ×_T S` is an immersion then so is `Y ×_Z X ⟶ (Y ×_Z Z) ×_T S`, for any
 `r : Y ⟶ Z`. -/
-theorem isImmersion_pullbackLift_baseChange {X Y Z S T : Scheme.{u}} (f : X ⟶ S) (k : X ⟶ Z)
-    (g : Z ⟶ T) (p : S ⟶ T) (w : k ≫ g = f ≫ p) [IsImmersion (pullback.lift k f w)]
+theorem isImmersion_pullbackLift_baseChange {X Y Z S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (k : X ⟶ Z)
+    (g : Z ⟶ T) (p : S ⟶ T) (w : k ≫ g = f ≫ p) [AlgebraicGeometry.IsImmersion (pullback.lift k f w)]
     (r : Y ⟶ Z) :
-    IsImmersion (pullback.lift (pullback.snd k r) (pullback.fst k r ≫ f)
+    AlgebraicGeometry.IsImmersion (pullback.lift (pullback.snd k r) (pullback.fst k r ≫ f)
       (show pullback.snd k r ≫ (r ≫ g) = (pullback.fst k r ≫ f) ≫ p by
         rw [← Category.assoc, ← pullback.condition, Category.assoc, w, Category.assoc])) := by
-  let a : X ⟶ pullback g p := pullback.lift k f w
+  let a : X ⟶ Limits.pullback g p := pullback.lift k f w
   have haf : a ≫ pullback.fst g p = k := pullback.lift_fst _ _ _
   have has : a ≫ pullback.snd g p = f := pullback.lift_snd _ _ _
-  let b : pullback (r ≫ g) p ⟶ pullback g p :=
+  let b : Limits.pullback (r ≫ g) p ⟶ Limits.pullback g p :=
     pullback.lift (pullback.fst _ _ ≫ r) (pullback.snd _ _) (by
       rw [Category.assoc, pullback.condition])
   have hbf : b ≫ pullback.fst g p = pullback.fst (r ≫ g) p ≫ r := pullback.lift_fst _ _ _
   have hbs : b ≫ pullback.snd g p = pullback.snd (r ≫ g) p := pullback.lift_snd _ _ _
   have hb : IsPullback b (pullback.fst (r ≫ g) p) (pullback.fst g p) r :=
     isPullback_of_comp_projections r g p _ rfl b hbf hbs
-  let j : pullback k r ⟶ pullback (r ≫ g) p :=
+  let j : Limits.pullback k r ⟶ Limits.pullback (r ≫ g) p :=
     pullback.lift (pullback.snd k r) (pullback.fst k r ≫ f) (by
       rw [← Category.assoc, ← pullback.condition, Category.assoc, w, Category.assoc])
   have hjf : j ≫ pullback.fst (r ≫ g) p = pullback.snd k r := pullback.lift_fst _ _ _
@@ -217,7 +219,7 @@ theorem isImmersion_pullbackLift_baseChange {X Y Z S T : Scheme.{u}} (f : X ⟶ 
     exact (IsPullback.of_hasPullback k r).flip
   have hj : IsPullback j (pullback.fst k r) b a :=
     IsPullback.of_right houter hmid hb.flip
-  exact MorphismProperty.of_isPullback hj.flip ‹IsImmersion (pullback.lift k f w)›
+  exact MorphismProperty.of_isPullback hj.flip ‹AlgebraicGeometry.IsImmersion (pullback.lift k f w)›
 
 /-- **Transporting a dense Chow modification along a base change.** Suppose `k : X ⟶ Z` and
 `p : S ⟶ T` sit over `g : Z ⟶ T` and `f : X ⟶ S` in such a way that the induced
@@ -227,24 +229,24 @@ Chow modification: pull `π` back along `k`.
 
 The immersion into `ℙⁿ_S` is the composite of the base-changed immersion `X ×_Z Z' ⟶ ℙⁿ_T ×_T S`
 with `AlgebraicGeometry.ProjectiveSpace.baseChangeIso`. -/
-theorem hasDenseChowModification_of_baseChange {X Z S T : Scheme.{u}} (f : X ⟶ S) (k : X ⟶ Z)
-    (g : Z ⟶ T) (p : S ⟶ T) (w : k ≫ g = f ≫ p) [IsImmersion (pullback.lift k f w)]
-    {n : ℕ} {Z' : Scheme.{u}} (π : Z' ⟶ Z) (i : Z' ⟶ ProjectiveSpace n T) (V : Z.Opens)
-    (hπ : IsProper π) (hsurj : Surjective π) (himm : IsImmersion i)
+theorem hasDenseChowModification_of_baseChange {X Z S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (k : X ⟶ Z)
+    (g : Z ⟶ T) (p : S ⟶ T) (w : k ≫ g = f ≫ p) [AlgebraicGeometry.IsImmersion (pullback.lift k f w)]
+    {n : ℕ} {Z' : AlgebraicGeometry.Scheme.{u}} (π : Z' ⟶ Z) (i : Z' ⟶ ProjectiveSpace n T) (V : Z.Opens)
+    (hπ : AlgebraicGeometry.IsProper π) (hsurj : AlgebraicGeometry.Surjective π) (himm : AlgebraicGeometry.IsImmersion i)
     (hcomm : π ≫ g = i ≫ (ProjectiveSpace n T ↘ T)) (hiso : IsIso (π ∣_ V))
     (hV : Dense ((k ⁻¹ᵁ V : X.Opens) : Set X)) :
     HasDenseChowModification f := by
-  let π' : pullback k π ⟶ X := pullback.fst _ _
-  let j : pullback k π ⟶ pullback (π ≫ g) p :=
+  let π' : Limits.pullback k π ⟶ X := pullback.fst _ _
+  let j : Limits.pullback k π ⟶ Limits.pullback (π ≫ g) p :=
     pullback.lift (pullback.snd k π) (π' ≫ f) (by
       dsimp [π']
       rw [← Category.assoc, ← pullback.condition, Category.assoc, w, Category.assoc])
-  have : IsImmersion j := isImmersion_pullbackLift_baseChange f k g p w π
+  have : AlgebraicGeometry.IsImmersion j := isImmersion_pullbackLift_baseChange f k g p w π
   let d : Over.mk (π ≫ g) ⟶ Over.mk (ProjectiveSpace n T ↘ T) := Over.homMk i hcomm.symm
   let dS := ((Over.pullback p).map d).left
-  have : IsImmersion dS := MorphismProperty.overPullbackMap p d himm
+  have : AlgebraicGeometry.IsImmersion dS := MorphismProperty.overPullbackMap p d himm
   let e := ProjectiveSpace.baseChangeIso n p
-  refine ⟨n, pullback k π, π', j ≫ dS ≫ e.hom, k ⁻¹ᵁ V, inferInstance, inferInstance,
+  refine ⟨n, Limits.pullback k π, π', j ≫ dS ≫ e.hom, k ⁻¹ᵁ V, inferInstance, inferInstance,
     inferInstance, ?_, hV, isIso_restrict_pullback_fst k π V⟩
   have hd : dS ≫ pullback.snd (ProjectiveSpace n T ↘ T) p = pullback.snd (π ≫ g) p :=
     Over.w ((Over.pullback p).map d)
@@ -263,9 +265,9 @@ theorem chowOverNoetherianBase : ChowOverNoetherianBase.{u} :=
 type onto a quasi-compact quasi-separated scheme admits a proper surjective modification immersed
 in a projective space over the base. -/
 @[stacks 0202, sga "4 XVII 7.0.6" "(i), (iii)", sga "4 XII 7.1" "Chow diagram"]
-theorem hasChowModification_of_compactSpace_quasiSeparatedSpace {X S : Scheme.{u}} (f : X ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] : HasChowModification f := by
+theorem hasChowModification_of_compactSpace_quasiSeparatedSpace {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] : HasChowModification f := by
   obtain ⟨Y, g, ι, hsep, hfp, hclosed, hcomm⟩ :=
     exists_isClosedImmersion_into_isSeparated_finitePresentation f
   exact hasChowModification_of_isClosedImmersion_of_finitePresentation
@@ -273,9 +275,9 @@ theorem hasChowModification_of_compactSpace_quasiSeparatedSpace {X S : Scheme.{u
 
 /-- **The transition morphisms of a base-changed inverse system are base changes.** Hence they
 are affine as soon as the transition morphisms of the original system are. -/
-theorem isAffineHom_pullbackDiagram_map {I : Type u} [Category.{u} I] {T : Scheme.{u}}
-    (D : I ⥤ Scheme.{u}) (i : I) (fT : T ⟶ D.obj i) {j k : Over i} (g : j ⟶ k)
-    (h : IsAffineHom (D.map g.left)) : IsAffineHom ((pullbackDiagram D i fT).map g) := by
+theorem isAffineHom_pullbackDiagram_map {I : Type u} [Category.{u} I] {T : AlgebraicGeometry.Scheme.{u}}
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) (fT : T ⟶ D.obj i) {j k : Over i} (g : j ⟶ k)
+    (h : AlgebraicGeometry.IsAffineHom (D.map g.left)) : AlgebraicGeometry.IsAffineHom ((pullbackDiagram D i fT).map g) := by
   have hm : IsPullback ((pullbackDiagram D i fT).map g) (pullback.fst (D.map j.hom) fT)
       (pullback.fst (D.map k.hom) fT) (D.map g.left) :=
     isPullback_of_comp_projections (D.map g.left) (D.map k.hom) fT (D.map j.hom)
@@ -299,9 +301,9 @@ dense open of `X` because it contains every generic point. -/
   sga "4 XVII 7.0.6" "finite irred. components",
   ega "II 5.6.1" "(b); (i),(ii)",
   sga "4 XII 7.1" "finite irred. components"]
-theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{u}} (f : X ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] (hX : (irreducibleComponents X).Finite) :
+theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] (hX : (irreducibleComponents X).Finite) :
     HasDenseChowModification f := by
   classical
   -- Absolute Noetherian approximation of the base, Tag 01ZA.
@@ -312,27 +314,27 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
   have : IsDirected I (· ≤ ·) := hIdir
   let c : Cone D := Cone.mk S cπ
   have hcL : IsLimit c := hc
-  have haffD : ∀ {i j : Iᵒᵈ} (e : i ⟶ j), IsAffineHom (D.map e) := fun e => haff e
-  have : ∀ {i j : Iᵒᵈ} (e : i ⟶ j), IsAffineHom (D.map e) := haffD
-  have hnoeth : ∀ i : Iᵒᵈ, IsNoetherian (D.obj i) := fun i =>
+  have haffD : ∀ {i j : Iᵒᵈ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e) := fun e => haff e
+  have : ∀ {i j : Iᵒᵈ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e) := haffD
+  have hnoeth : ∀ i : Iᵒᵈ, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i =>
     isNoetherian_of_locallyOfFiniteType_terminalFrom _ (hft i) (hqcT i)
-  have : ∀ i : Iᵒᵈ, IsNoetherian (D.obj i) := hnoeth
+  have : ∀ i : Iᵒᵈ, AlgebraicGeometry.IsNoetherian (D.obj i) := hnoeth
   -- Tag 01ZJ: embed `X` in a scheme separated and of finite presentation over `S`.
   obtain ⟨Y, g, ι, hsepg, hfpg, hclosed, hcommg⟩ :=
     exists_isClosedImmersion_into_isSeparated_finitePresentation f
-  have : IsSeparated (Over.mk g).hom := hsepg
+  have : AlgebraicGeometry.IsSeparated (Over.mk g).hom := hsepg
   -- Descend it to a separated model of finite presentation over a Noetherian stage.
   obtain ⟨i₁, Y₁, hfp₁, hsep₁, ⟨e₁⟩⟩ :=
     exists_isSeparated_finitePresentation_model_of_isLimit D c hcL (Over.mk g) hfpg
-  have : LocallyOfFinitePresentation Y₁.hom := hfp₁.1
-  have : QuasiCompact Y₁.hom := hfp₁.2.1
-  have : LocallyOfFiniteType Y₁.hom := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Y₁.hom := hfp₁.1
+  have : AlgebraicGeometry.QuasiCompact Y₁.hom := hfp₁.2.1
+  have : AlgebraicGeometry.LocallyOfFiniteType Y₁.hom := inferInstance
   -- The inverse system `Yⱼ = Sⱼ ×_{S_{i₁}} Y₁` for `j ≥ i₁`, with limit `Y`, Tag 01YZ.
   -- Spelled out as a structure literal, so that `E.obj` and `cE.pt` reduce by projection; the
   -- functor and cone laws are inherited from `AlgebraicGeometry.pullbackDiagram`, to which this
   -- is definitionally equal.
-  let E : Over i₁ ⥤ Scheme.{u} :=
-    { obj := fun jj => pullback (D.map jj.hom) Y₁.hom
+  let E : Over i₁ ⥤ AlgebraicGeometry.Scheme.{u} :=
+    { obj := fun jj => Limits.pullback (D.map jj.hom) Y₁.hom
       map := fun {jj kk} e =>
         pullback.lift (pullback.fst (D.map jj.hom) Y₁.hom ≫ D.map e.left)
           (pullback.snd (D.map jj.hom) Y₁.hom) (by
@@ -340,15 +342,15 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
             exact pullback.condition)
       map_id := fun jj => (pullbackDiagram D i₁ Y₁.hom).map_id jj
       map_comp := fun e e' => (pullbackDiagram D i₁ Y₁.hom).map_comp e e' }
-  let cE : Cone E := Cone.mk (pullback (c.π.app i₁) Y₁.hom) (pullbackCone D c i₁ Y₁.hom).π
+  let cE : Cone E := Cone.mk (Limits.pullback (c.π.app i₁) Y₁.hom) (pullbackCone D c i₁ Y₁.hom).π
   have hcE : IsLimit cE := isLimitPullbackCone D c hcL i₁ Y₁.hom
-  have : ∀ {j k : Over i₁} (e : j ⟶ k), IsAffineHom (E.map e) := fun e =>
+  have : ∀ {j k : Over i₁} (e : j ⟶ k), AlgebraicGeometry.IsAffineHom (E.map e) := fun e =>
     isAffineHom_pullbackDiagram_map D i₁ Y₁.hom e (haffD _)
   -- `X` closed-immerses into the limit vertex `S ×_{S_{i₁}} Y₁`.
-  let eY : Y ≅ pullback (c.π.app i₁) Y₁.hom :=
+  let eY : Y ≅ Limits.pullback (c.π.app i₁) Y₁.hom :=
     ((Over.forget S).mapIso e₁).trans (pullbackSymmetry Y₁.hom (c.π.app i₁))
-  let a : X ⟶ pullback (c.π.app i₁) Y₁.hom := ι ≫ eY.hom
-  have : IsClosedImmersion a := inferInstance
+  let a : X ⟶ Limits.pullback (c.π.app i₁) Y₁.hom := ι ≫ eY.hom
+  have : AlgebraicGeometry.IsClosedImmersion a := inferInstance
   have ha : a ≫ pullback.fst (c.π.app i₁) Y₁.hom = f := by
     have h1 : eY.hom ≫ pullback.fst (c.π.app i₁) Y₁.hom = g :=
       calc eY.hom ≫ pullback.fst (c.π.app i₁) Y₁.hom
@@ -371,7 +373,7 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
   choose stage hstage using hex
   have hsfin : (Set.range stage).Finite := Set.finite_range stage
   obtain ⟨j, hj⟩ := IsCofiltered.inf_objs_exists hsfin.toFinset
-  let hjX : X ⟶ pullback (D.map j.hom) Y₁.hom := a ≫ cE.π.app j
+  let hjX : X ⟶ Limits.pullback (D.map j.hom) Y₁.hom := a ≫ cE.π.app j
   have hdistinct (x y : genericPoints X) (hne : x ≠ y) : ¬hjX x.val ⤳ hjX y.val := by
     intro hs
     obtain ⟨e⟩ := hj (hsfin.mem_toFinset.mpr ⟨⟨(x, y), hne⟩, rfl⟩)
@@ -381,8 +383,8 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
           rw [Category.assoc, cE.w e])
     exact hstage ⟨(x, y), hne⟩ (by simpa only [he] using hs.map (E.map e).continuous)
   -- The stage morphism is affine, so `hjX` is quasi-compact and has a scheme-theoretic image.
-  have : IsAffineHom (cE.π.app j) := isAffineHom_π_app' E cE hcE j
-  have : QuasiCompact hjX := inferInstance
+  have : AlgebraicGeometry.IsAffineHom (cE.π.app j) := isAffineHom_π_app' E cE hcE j
+  have : AlgebraicGeometry.QuasiCompact hjX := inferInstance
   have hπfst : cE.π.app j ≫ pullback.fst (D.map j.hom) Y₁.hom
       = pullback.fst (c.π.app i₁) Y₁.hom ≫ c.π.app j.left := pullback.lift_fst _ _ _
   have hπsnd : cE.π.app j ≫ pullback.snd (D.map j.hom) Y₁.hom
@@ -392,7 +394,7 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
     isPullback_of_comp_projections _ _ _ _ (c.w j.hom) _ hπfst hπsnd
   have hwE : hjX ≫ pullback.fst (D.map j.hom) Y₁.hom = f ≫ c.π.app j.left := by
     rw [Category.assoc, hπfst, ← Category.assoc, ha]
-  have himmE : IsImmersion (pullback.lift hjX f hwE) := by
+  have himmE : AlgebraicGeometry.IsImmersion (pullback.lift hjX f hwE) := by
     have he : pullback.lift hjX f hwE = a ≫ hcart.isoPullback.hom := by
       refine pullback.hom_ext ?_ ?_
       · rw [pullback.lift_fst, Category.assoc, hcart.isoPullback_hom_fst]
@@ -400,17 +402,17 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
     rw [he]
     infer_instance
   -- Chow's lemma over the Noetherian stage, applied to the scheme-theoretic image of `hjX`.
-  have : IsNoetherian (D.obj j.left) := hnoeth _
+  have : AlgebraicGeometry.IsNoetherian (D.obj j.left) := hnoeth _
   have : AlgebraicGeometry.IsLocallyNoetherian
       (Limits.pullback (D.map j.hom) Y₁.hom) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (D.map j.hom) Y₁.hom)
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (D.map j.hom) Y₁.hom)
   have : CompactSpace (Limits.pullback (D.map j.hom) Y₁.hom).carrier :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst (D.map j.hom) Y₁.hom)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst (D.map j.hom) Y₁.hom)
   let gZ : hjX.image ⟶ D.obj j.left := hjX.imageι ≫ pullback.fst (D.map j.hom) Y₁.hom
   have : AlgebraicGeometry.IsLocallyNoetherian hjX.image :=
-    LocallyOfFiniteType.isLocallyNoetherian hjX.imageι
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian hjX.imageι
   have : CompactSpace hjX.image.carrier :=
-    QuasiCompact.compactSpace_of_compactSpace hjX.imageι
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace hjX.imageι
   have : AlgebraicGeometry.IsNoetherian hjX.image := {}
   obtain ⟨n, Z', πZ, iP, V, hπ, hsurj, himm, hcm, hVdense, hViso⟩ :=
     hasDenseChowModification gZ
@@ -418,7 +420,7 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
   have hkgen : Set.MapsTo hjX.toImage (genericPoints X) (genericPoints hjX.image) := by
     refine mapsTo_genericPoints_of_forall_not_specializes _ (fun x y hne hs => ?_)
     have hv (z : X) : hjX.imageι (hjX.toImage z) = hjX z :=
-      congrArg (fun t : X ⟶ pullback (D.map j.hom) Y₁.hom => t z) hjX.toImage_imageι
+      congrArg (fun t : X ⟶ Limits.pullback (D.map j.hom) Y₁.hom => t z) hjX.toImage_imageι
     exact hdistinct x y hne (by simpa only [hv] using hs.map hjX.imageι.continuous)
   have hdense : Dense ((hjX.toImage ⁻¹ᵁ V : X.Opens) : Set X) :=
     (dense_iff_closure_eq.mpr genericPoints.closure).mono fun x hx =>
@@ -427,14 +429,14 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
   have hw : hjX.toImage ≫ gZ = f ≫ c.π.app j.left := by
     rw [← hwE]
     exact (Category.assoc _ _ _).symm.trans (by rw [hjX.toImage_imageι])
-  have himmk : IsImmersion (pullback.lift hjX.toImage f hw) := by
+  have himmk : AlgebraicGeometry.IsImmersion (pullback.lift hjX.toImage f hw) := by
     have wm : (pullback.fst gZ (c.π.app j.left) ≫ hjX.imageι) ≫
         pullback.fst (D.map j.hom) Y₁.hom
         = pullback.snd gZ (c.π.app j.left) ≫ c.π.app j.left := by
       rw [Category.assoc]
       exact pullback.condition
-    let m : pullback gZ (c.π.app j.left) ⟶
-        pullback (pullback.fst (D.map j.hom) Y₁.hom) (c.π.app j.left) :=
+    let m : Limits.pullback gZ (c.π.app j.left) ⟶
+        Limits.pullback (pullback.fst (D.map j.hom) Y₁.hom) (c.π.app j.left) :=
       pullback.lift (pullback.fst gZ (c.π.app j.left) ≫ hjX.imageι)
         (pullback.snd gZ (c.π.app j.left)) wm
     have hmf : m ≫ pullback.fst (pullback.fst (D.map j.hom) Y₁.hom) (c.π.app j.left)
@@ -446,13 +448,14 @@ theorem hasDenseChowModification_of_finite_irreducibleComponents {X S : Scheme.{
       · simp only [Category.assoc, hmf, pullback.lift_fst_assoc, hjX.toImage_imageι,
           pullback.lift_fst]
       · simp only [Category.assoc, hms, pullback.lift_snd]
-    have hcomp : IsImmersion (pullback.lift hjX.toImage f hw ≫ m) := by
+    have hcomp : AlgebraicGeometry.IsImmersion (pullback.lift hjX.toImage f hw ≫ m) := by
       rw [he]
       exact himmE
-    exact IsImmersion.of_comp (pullback.lift hjX.toImage f hw) m
+    exact AlgebraicGeometry.IsImmersion.of_comp (pullback.lift hjX.toImage f hw) m
   exact hasDenseChowModification_of_baseChange f hjX.toImage gZ (c.π.app j.left) hw
     πZ iP V hπ hsurj himm hcm hViso hdense
 
 end AlgebraicGeometry
 
 end
+end Stacks

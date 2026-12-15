@@ -40,9 +40,10 @@ used are those of `StacksFrontier/Deformation/ToposThickening/IdealPartInclBaseC
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' u u'
 
@@ -145,3 +146,4 @@ theorem idealPartIncl_app_comp_unit
 end Deformation.ComplexLift
 
 end
+end Stacks

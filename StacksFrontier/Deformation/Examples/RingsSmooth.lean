@@ -65,8 +65,9 @@ from the cartesian square: the first from its universal property applied to the 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -588,7 +589,7 @@ public theorem existsUnique_ringDeformationClass_of_smooth [Algebra.Smooth k P]
     (hε : ε * ε = 0) (hσε : σ ε = 1)
     (hD : ∀ a : (Aε : Type w),
       algebraMap k Aε (Aε.residueEquiv (residue Aε a)) + σ a • ε = a) :
-    ∃ x : Quotient (isIsomorphicSetoid
+    ∃ x : _root_.Quotient (isIsomorphicSetoid
         ((objectsOverFunctor (FlatAlgebraCategory.projection (Λ := Λ) (k := k))
           (residueFieldAlgebra (Λ := Λ) (k := k) P)).Fiber Aε)),
       ∀ y, y = x := by
@@ -700,7 +701,7 @@ form a single isomorphism class. -/
 @[stacks 0DZL]
 public theorem existsUnique_ringDeformationClass_artinianDualNumbers_of_smooth
     [Algebra.Smooth k P] :
-    ∃ x : Quotient (isIsomorphicSetoid
+    ∃ x : _root_.Quotient (isIsomorphicSetoid
         ((objectsOverFunctor (FlatAlgebraCategory.projection (Λ := Λ) (k := k))
           (residueFieldAlgebra (Λ := Λ) (k := k) P)).Fiber
           (artinianDualNumbers.{u, w, w} Λ k))),
@@ -713,3 +714,4 @@ public theorem existsUnique_ringDeformationClass_artinianDualNumbers_of_smooth
 end DualNumbers
 
 end Deformation.Examples
+end Stacks

@@ -80,13 +80,15 @@ an arbitrary coefficient universe, so no universe hypothesis is incurred.
 * [Stacks Project, Tag 021I](https://stacks.math.columbia.edu/tag/021I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
 
@@ -231,7 +233,7 @@ categories because the embedding is a dense subsite inclusion.  Transporting the
 `toEtaleSite_* ⋙ (bounded base change)_*` as a composite carrying surjections to surjections,
 and the equivalence `toEtaleSite_*` on its left cancels. -/
 theorem smallEtaleBaseChange_pushforward_preservesEpimorphisms
-    [IsIntegralHom (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] :
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (Type (u + 1))
       (topology B S.obj S.property) (topology B T.obj T.property)).PreservesEpimorphisms := by
   have hc : (Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)).IsContinuous
@@ -283,3 +285,4 @@ theorem smallEtaleBaseChange_pushforward_preservesEpimorphisms
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

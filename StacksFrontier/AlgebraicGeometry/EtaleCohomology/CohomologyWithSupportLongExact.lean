@@ -96,23 +96,25 @@ engine.
 * [Stacks Project, Tag 03S5](https://stacks.math.columbia.edu/tag/03S5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The open complement of a closed immersion, as an object of the small étale site of the
 ambient scheme: its structure morphism is the inclusion of that complement, an open immersion
 and hence étale. -/
 public def closedComplementObject : SmallEtale B X.obj X.property :=
   ⟨Over.mk (closedComplementInclusion B i), by
-    change Etale (B.inclusion.map (closedComplementInclusion B i))
+    change AlgebraicGeometry.Etale (B.inclusion.map (closedComplementInclusion B i))
     infer_instance⟩
 
 /-- The structure morphism of the open complement, read as an object of the small étale site,
@@ -122,7 +124,7 @@ public theorem closedComplementObject_hom :
 
 section Injectives
 
-variable (Y : Scheme.{u}) (hY : B.Contains Y) (U : SmallEtale B Y hY)
+variable (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y) (U : SmallEtale B Y hY)
 
 /-- The direct image with compact support along the structure morphism of an object of the
 small étale site preserves monomorphisms, being exact by [Stacks, Tag 03S5]. -/
@@ -235,7 +237,7 @@ public def complementPullbackPushforwardRightDerivedIso (n : ℕ) :
 abelian sheaf: this is `supportedSectionsShortComplex_shortExact_of_injective`. -/
 public theorem supportedShortComplex_shortExact_on_injectives
     (F : SmallEtaleAbelianSheaf B X) (hF : Injective F) :
-    (NatTrans.appShortComplex (supportedSectionsPushforwardInclusion B i)
+    (CategoryTheory.NatTrans.appShortComplex (supportedSectionsPushforwardInclusion B i)
       (complementRestriction B i)
       (supportedSectionsPushforwardInclusion_comp_complementRestriction B i) F).ShortExact :=
   have : Injective F := hF
@@ -246,7 +248,7 @@ public theorem supportedShortComplex_shortExact_on_injectives
 public def supportedCohomologyDelta (n : ℕ) :
     (complementPullbackPushforward B i).rightDerived n ⟶
       (supportedSectionsPushforward B i).rightDerived (n + 1) :=
-  rightDerivedDelta (supportedSectionsPushforwardInclusion B i) (complementRestriction B i)
+  CategoryTheory.rightDerivedDelta (supportedSectionsPushforwardInclusion B i) (complementRestriction B i)
     (supportedSectionsPushforwardInclusion_comp_complementRestriction B i)
     (supportedShortComplex_shortExact_on_injectives B i) n
 
@@ -261,7 +263,7 @@ public theorem exact_supportedCohomology_composableArrows₅
       ((supportedCohomologyDelta B i n).app F)
       ((NatTrans.rightDerived (supportedSectionsPushforwardInclusion B i) (n + 1)).app F)
       ((NatTrans.rightDerived (complementRestriction B i) (n + 1)).app F)).Exact :=
-  exact_rightDerived_composableArrows₅ (supportedSectionsPushforwardInclusion B i)
+  CategoryTheory.exact_rightDerived_composableArrows₅ (supportedSectionsPushforwardInclusion B i)
     (complementRestriction B i)
     (supportedSectionsPushforwardInclusion_comp_complementRestriction B i)
     (supportedShortComplex_shortExact_on_injectives B i) (injectiveResolution F) n
@@ -270,7 +272,7 @@ public theorem exact_supportedCohomology_composableArrows₅
 is exact. -/
 public theorem isZero_rightDerived_id_obj (F : SmallEtaleAbelianSheaf B X) (n : ℕ) (hn : 0 < n) :
     IsZero (((𝟭 (SmallEtaleAbelianSheaf B X)).rightDerived n).obj F) :=
-  Functor.isZero_rightDerived_of_exact (𝟭 (SmallEtaleAbelianSheaf B X)) F n hn
+  CategoryTheory.Functor.isZero_rightDerived_of_exact (𝟭 (SmallEtaleAbelianSheaf B X)) F n hn
 
 /-- The restriction map and the connecting morphism in degree `n` form an exact short complex. -/
 private theorem exact_rightDerived_complementRestriction_supportedCohomologyDelta
@@ -362,7 +364,7 @@ public theorem epi_complementToSupportedCohomologyOne_app (F : SmallEtaleAbelian
 public theorem complementRestriction_comp_complementToSupportedCohomologyOne_app
     (F : SmallEtaleAbelianSheaf B X) :
     (complementRestriction B i).app F ≫ (complementToSupportedCohomologyOne B i).app F = 0 := by
-  have hsq := Functor.toRightDerivedZero_naturality_app (complementRestriction B i) F
+  have hsq := CategoryTheory.Functor.toRightDerivedZero_naturality_app (complementRestriction B i) F
   have hz : (NatTrans.rightDerived (complementRestriction B i) 0).app F ≫
       (supportedCohomologyDelta B i 0).app F = 0 :=
     (exact_supportedCohomology_composableArrows₅ B i F 0).toIsComplex.zero' 1 2 3
@@ -381,7 +383,7 @@ public theorem exact_complementToSupportedCohomologyOne_app (F : SmallEtaleAbeli
     (ShortComplex.mk ((complementRestriction B i).app F)
         ((complementToSupportedCohomologyOne B i).app F)
         (complementRestriction_comp_complementToSupportedCohomologyOne_app B i F)).Exact := by
-  have hsq := Functor.toRightDerivedZero_naturality_app (complementRestriction B i) F
+  have hsq := CategoryTheory.Functor.toRightDerivedZero_naturality_app (complementRestriction B i) F
   have e : (ShortComplex.mk ((NatTrans.rightDerived (complementRestriction B i) 0).app F)
         ((supportedCohomologyDelta B i 0).app F)
         ((exact_supportedCohomology_composableArrows₅ B i F 0).toIsComplex.zero' 1 2 3)) ≅
@@ -417,3 +419,4 @@ end LongExact
 end AlgebraicGeometry
 
 end
+end Stacks

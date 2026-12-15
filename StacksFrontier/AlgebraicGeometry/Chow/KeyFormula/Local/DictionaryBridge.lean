@@ -63,10 +63,10 @@ variable {W : Scheme.{u}}
 /-- **The two descriptions of the codimension-one points through `x''` agree.** On an integral
 scheme `W` whose local ring at `x''` is two-dimensional, a point `z` is a coheight-one
 generization of `x''` exactly when `genericPoint W ⇝ z ⇝ x''` with both steps immediate. -/
-theorem specializes_and_coheight_eq_one_iff_isImmediateSpecialization [IsIntegral W] {x'' : W}
+theorem specializes_and_coheight_eq_one_iff_isImmediateSpecialization [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2) (z : W) :
     z ⤳ x'' ∧ coheight z = 1 ↔
-      IsImmediateSpecialization (genericPoint W) z ∧ IsImmediateSpecialization z x'' := by
+      TopologicalSpace.IsImmediateSpecialization (genericPoint W) z ∧ TopologicalSpace.IsImmediateSpecialization z x'' := by
   refine ⟨fun ⟨hzx, hz⟩ => ⟨?_, ?_⟩, fun ⟨hgen, himm⟩ => ⟨himm.1, ?_⟩⟩
   · exact (coheight_eq_one_iff_isImmediateSpecialization_genericPoint z).mp hz
   · exact isImmediateSpecialization_of_coheight_eq_one_of_coheight_eq_two
@@ -77,16 +77,16 @@ theorem specializes_and_coheight_eq_one_iff_isImmediateSpecialization [IsIntegra
 /-- The coheight-one generizations of `x''` and the intermediate points of
 `genericPoint W ⇝ x''`, identified by
 `Stacks.Chow.specializes_and_coheight_eq_one_iff_isImmediateSpecialization`. -/
-def coheightOneGenerizationEquivIntermediatePoint [IsIntegral W] {x'' : W}
+def coheightOneGenerizationEquivIntermediatePoint [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2) :
     {z : W // z ⤳ x'' ∧ coheight z = 1} ≃
-      {x' : W // IsImmediateSpecialization (genericPoint W) x' ∧
-        IsImmediateSpecialization x' x''} :=
+      {x' : W // TopologicalSpace.IsImmediateSpecialization (genericPoint W) x' ∧
+        TopologicalSpace.IsImmediateSpecialization x' x''} :=
   Equiv.subtypeEquivRight (specializes_and_coheight_eq_one_iff_isImmediateSpecialization hdim)
 
 /-- The equivalence `coheightOneGenerizationEquivIntermediatePoint` sends a point `z` to `z`
 itself. -/
-@[simp] theorem coheightOneGenerizationEquivIntermediatePoint_apply [IsIntegral W] {x'' : W}
+@[simp] theorem coheightOneGenerizationEquivIntermediatePoint_apply [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2) (z : {z : W // z ⤳ x'' ∧ coheight z = 1}) :
     (coheightOneGenerizationEquivIntermediatePoint hdim z : W) = (z : W) :=
   rfl
@@ -95,7 +95,7 @@ itself. -/
 
 /-- The point the correspondence attaches to a height-one prime of `𝒪_{W, x''}` is the point the
 dictionary attaches to it. -/
-@[simp] theorem heightOnePrimeEquivIntermediatePoint_heightOnePrimeIdeal [IsIntegral W] {x'' : W}
+@[simp] theorem heightOnePrimeEquivIntermediatePoint_heightOnePrimeIdeal [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2)
     (𝔮 : HeightOnePrime (W.presheaf.stalk x'')) :
     (heightOnePrimeEquivIntermediatePoint hdim (heightOnePrimeIdeal 𝔮) : W) =
@@ -104,9 +104,9 @@ dictionary attaches to it. -/
 
 /-- The point the correspondence attaches to a height-one prime ideal of `𝒪_{W, x''}` is the
 point the dictionary attaches to the corresponding point of the prime spectrum. -/
-theorem heightOnePrimeEquivIntermediatePoint_apply_eq_pointOfHeightOnePrime [IsIntegral W]
+theorem heightOnePrimeEquivIntermediatePoint_apply_eq_pointOfHeightOnePrime [AlgebraicGeometry.IsIntegral W]
     {x'' : W} (hdim : ringKrullDim (W.presheaf.stalk x'') = 2)
-    (q : {q : Ideal (W.presheaf.stalk x'') // q.IsPrime ∧ q.height = 1}) :
+    (q : {q : _root_.Ideal (W.presheaf.stalk x'') // q.IsPrime ∧ q.height = 1}) :
     (heightOnePrimeEquivIntermediatePoint hdim q : W) =
       pointOfHeightOnePrime (heightOnePrimeEquivIdeal.symm q) :=
   rfl
@@ -115,7 +115,7 @@ theorem heightOnePrimeEquivIntermediatePoint_apply_eq_pointOfHeightOnePrime [IsI
 `Stacks.Chow.heightOnePrimeEquivCoheightOneGenerization` along the identification of the index
 types and the identification of the targets gives
 `Stacks.Chow.heightOnePrimeEquivIntermediatePoint`. -/
-theorem heightOnePrimeEquivIntermediatePoint_eq [IsIntegral W] {x'' : W}
+theorem heightOnePrimeEquivIntermediatePoint_eq [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2) :
     heightOnePrimeEquivIntermediatePoint hdim =
       (heightOnePrimeEquivIdeal (A := W.presheaf.stalk x'')).symm.trans

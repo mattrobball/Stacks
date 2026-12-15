@@ -48,36 +48,38 @@ meets no other component: a point of `C_j` lying on the point `C_i` would make `
 * [Stacks Project, Tag 0BAE](https://stacks.math.columbia.edu/tag/0BAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A modification of the spectrum of a normal domain has geometrically connected fibres.**
 This is the second conclusion of [Stacks, Tag 0AY8]: the generic fibre of a birational morphism
 is the spectrum of the function field of the base, so `H⁰` of the generic fibre is that field. -/
 theorem IsModification.geometricallyConnected {A : Type u} [CommRing A] [IsNormalDomain A]
-    {X : Scheme.{u}} {f : X ⟶ Spec (.of A)} (hf : IsModification f) :
-    GeometricallyConnected f := by
-  have hX : IsIntegral X := hf.source_isIntegral
-  have hP : IsProper f := hf.isProper
-  have hN : IsNormal (Spec (.of A)) :=
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)} (hf : IsModification f) :
+    AlgebraicGeometry.GeometricallyConnected f := by
+  have hX : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have hP : AlgebraicGeometry.IsProper f := hf.isProper
+  have hN : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have hfib : IsIso (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))) :=
+  have hfib : IsIso (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))) :=
     isIso_fiberToSpecResidueField_genericPoint_of_isBirational f hf.isBirational
-  have hfibΓ : IsIso (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).appTop := by
-    have hc0 : IsIso (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).c :=
-      PresheafedSpace.c_isIso_of_iso
-        (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).toPshHom
+  have hfibΓ : IsIso (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).appTop := by
+    have hc0 : IsIso (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).c :=
+      AlgebraicGeometry.PresheafedSpace.c_isIso_of_iso
+        (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).toPshHom
     exact NatIso.isIso_app_of_isIso _ (Opposite.op ⊤)
-  have hΓ : IsIso ((Scheme.ΓSpecIso
-      ((Spec (.of A)).residueField (genericPoint (Spec (.of A))))).inv ≫
-      (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).appTop) :=
+  have hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso
+      ((AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A))))).inv ≫
+      (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).appTop) :=
     inferInstance
-  have hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint (Spec (.of A)) := by
+  have hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint (AlgebraicGeometry.Spec (.of A)) := by
     intro x hx
     have hmem := hf.isBirational.bijOn.mapsTo hx
     rwa [genericPoints_eq_singleton, Set.mem_singleton_iff] at hmem
@@ -173,14 +175,14 @@ theorem isIso_f_of_topologicalKrullDim_component_eq_zero (i : Fin V.numberOfComp
     have : Subsingleton V.specialFiber :=
       ⟨fun y z => hsub (huniv ▸ Set.mem_univ y) (huniv ▸ Set.mem_univ z)⟩
     exact Set.finite_coe_iff.mp ((V.f.fiberHomeo V.closedPoint).finite_iff.mp inferInstance)
-  obtain ⟨W, hsW, hW⟩ := exists_isFinite_morphismRestrict_of_finite_preimage_singleton V.f
+  obtain ⟨W, hsW, hW⟩ := AlgebraicGeometry.exists_isFinite_morphismRestrict_of_finite_preimage_singleton V.f
     V.closedPoint hfib
   have hWtop : W = ⊤ := (IsLocalRing.closedPoint_mem_iff W).mp hsW
-  have : IsFinite V.f := by
+  have : AlgebraicGeometry.IsFinite V.f := by
     subst hWtop
-    have : IsIso (Scheme.Opens.ι (⊤ : V.base.Opens)) := V.base.topIso.isIso_hom
-    have h1 : IsFinite ((⊤ : V.X.Opens).ι ≫ V.f) := by
-      rw [show (⊤ : V.X.Opens) = V.f ⁻¹ᵁ ⊤ from rfl, ← morphismRestrict_ι]
+    have : IsIso (AlgebraicGeometry.Scheme.Opens.ι (⊤ : V.base.Opens)) := V.base.topIso.isIso_hom
+    have h1 : AlgebraicGeometry.IsFinite ((⊤ : V.X.Opens).ι ≫ V.f) := by
+      rw [show (⊤ : V.X.Opens) = V.f ⁻¹ᵁ ⊤ from rfl, ← AlgebraicGeometry.morphismRestrict_ι]
       infer_instance
     have h2 : V.f = V.X.topIso.inv ≫ ((⊤ : V.X.Opens).ι ≫ V.f) := by
       rw [← Category.assoc, show (⊤ : V.X.Opens).ι = V.X.topIso.hom from rfl,
@@ -218,3 +220,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

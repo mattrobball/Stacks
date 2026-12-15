@@ -34,6 +34,7 @@ All names are in the namespace `CategoryTheory.RatioCosimplicialRing`.
   of `b ∈ R₀` along a vertex, then `b` vanishes at `x₀ = 0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MvPolynomial
@@ -600,3 +601,4 @@ end RatioCosimplicialRing
 end CategoryTheory
 
 end
+end Stacks

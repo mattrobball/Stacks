@@ -96,9 +96,10 @@ of unbounded order is of no finite order, so that coproduct does not exist in th
 * [Stacks Project, Tag 0FMA](https://stacks.math.columbia.edu/tag/0FMA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -137,7 +138,7 @@ theorem HomologicalComplex.hasMapBifunctor_up_ℤ_of_isZero {C₁ C₂ D : Type*
     [HasFiniteCoproducts D] (K : CochainComplex C₁ ℤ) (L : CochainComplex C₂ ℤ)
     (F : C₁ ⥤ C₂ ⥤ D) [F.PreservesZeroMorphisms] [∀ X₁, (F.obj X₁).PreservesZeroMorphisms]
     (n₁ n₂ : ℤ) (hK : ∀ p, p < n₁ → IsZero (K.X p)) (hL : ∀ q, q < n₂ → IsZero (L.X q)) :
-    HasMapBifunctor K L F (ComplexShape.up ℤ) := by
+    HomologicalComplex.HasMapBifunctor K L F (ComplexShape.up ℤ) := by
   have key : ∀ p q : ℤ, IsZero (K.X p) → IsZero ((F.obj (K.X p)).obj (L.X q)) := by
     intro p q h
     rw [IsZero.iff_id_eq_zero, ← NatTrans.id_app, ← F.map_id,
@@ -152,8 +153,9 @@ theorem HomologicalComplex.hasMapBifunctor_up_ℤ_of_isZero {C₁ C₂ D : Type*
   exact ⟨p, ⟨hp, by lia⟩, by simp [show n - p = q by lia]⟩
 
 namespace AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
 
 /-- **The box product of a zero operator on `X/S` with an operator on `Y/S` is zero**, by
 additivity of the box product in its first argument. -/
@@ -251,10 +253,11 @@ theorem ιMapBifunctor_d_up_ℤ
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open FiniteOrderDifferentialOperatorCategory
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- **The double complex `Ω^p_{X/S} ⊠ Ω^q_{Y/S}` of finite-order differential operators on
 `X ×_S Y / S`**, obtained from the two relative de Rham complexes by the construction of
@@ -303,3 +306,4 @@ theorem deRhamBoxTotal_eq :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

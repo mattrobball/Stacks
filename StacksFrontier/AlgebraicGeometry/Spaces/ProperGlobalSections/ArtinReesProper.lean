@@ -4,50 +4,52 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ProperGlobalSections.Yoned
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 
-variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {hA : B.Contains (Spec (.of A))}
+variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **Artin-Rees for the structure module of a reduced algebraic space proper over a Noetherian
 ring.** The structure module embeds into the direct image of the structure module of a Chow
 cover, whose global sections are finite, and Artin-Rees holds there by
 `AlgebraicGeometry.Space.hasSectionsArtinRees_unit_yoneda`. -/
 theorem hasSectionsArtinRees_unit_of_isReduced [IsNoetherianRing A]
-    (Z : AlgebraicSpaces B (Spec (.of A)) hA)
-    (hZp : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from Z.obj))
-    (hred : HasEtaleLocalProperty B (Spec (.of A)) hA Z.obj (fun T : Scheme.{u} => IsReduced T))
+    (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (hZp : IsProper B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from Z.obj))
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA Z.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (I : Ideal A) :
     HasSectionsArtinRees A Z (baseIdealSheaf A Z I) I (SheafOfModules.unit _) := by
   obtain ⟨V, ρ, hρS, hVP⟩ := exists_isProper_chowChart B A hA Z _ hZp
-  let ρ' : yonedaSpace B (Spec (.of A)) hA V ⟶ Z := ObjectProperty.homMk ρ
+  let ρ' : yonedaSpace B (AlgebraicGeometry.Spec (.of A)) hA V ⟶ Z := ObjectProperty.homMk ρ
   have hρ : yoneda.relativelyRepresentable ρ'.hom :=
-    relativelyRepresentable_of_isAlgebraicSpace B (Spec (.of A)) hA Z.property ρ
-  let := isContinuous_smallBaseChange B (Spec (.of A)) hA ρ' hρ
-  let φ₀ : (SheafOfModules.unit _ : Modules.{u, u} B (Spec (.of A)) hA Z.obj Z.property) ⟶
-      (smallBaseChangeModulePushforward.{u, u} B (Spec (.of A)) hA ρ' hρ).obj
+    relativelyRepresentable_of_isAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA Z.property ρ
+  let := isContinuous_smallBaseChange B (AlgebraicGeometry.Spec (.of A)) hA ρ' hρ
+  let φ₀ : (SheafOfModules.unit _ : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA Z.obj Z.property) ⟶
+      (smallBaseChangeModulePushforward.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA ρ' hρ).obj
         (SheafOfModules.unit _) :=
-    SheafOfModules.unitToPushforwardObjUnit (smallBaseChangeSharp B (Spec (.of A)) hA ρ' hρ)
+    SheafOfModules.unitToPushforwardObjUnit (smallBaseChangeSharp B (AlgebraicGeometry.Spec (.of A)) hA ρ' hρ)
   have hmono' : Mono φ₀ := mono_unitToPushforwardObjUnit_smallBaseChangeSharp ρ' hρ hρS hred
-  let φ : SheafOfModules.unit _ ⟶ (modulePushforward B (Spec (.of A)) hA ρ').obj
+  let φ : SheafOfModules.unit _ ⟶ (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA ρ').obj
       (SheafOfModules.unit _) :=
-    φ₀ ≫ ((modulePushforwardChartIso B (Spec (.of A)) hA ρ' hρ).app _).inv
-  have hinv : Mono ((modulePushforwardChartIso B (Spec (.of A)) hA ρ' hρ).app
+    φ₀ ≫ ((modulePushforwardChartIso B (AlgebraicGeometry.Spec (.of A)) hA ρ' hρ).app _).inv
+  have hinv : Mono ((modulePushforwardChartIso B (AlgebraicGeometry.Spec (.of A)) hA ρ' hρ).app
       (SheafOfModules.unit _)).inv :=
     ⟨fun g h hgh => by
-      have := congrArg (· ≫ ((modulePushforwardChartIso B (Spec (.of A)) hA ρ' hρ).app
+      have := congrArg (· ≫ ((modulePushforwardChartIso B (AlgebraicGeometry.Spec (.of A)) hA ρ' hρ).app
         (SheafOfModules.unit _)).hom) hgh
       simpa only [Category.assoc, Iso.inv_hom_id, Category.comp_id] using this⟩
   have : Mono φ := @mono_comp _ _ _ _ _ φ₀ hmono' _ hinv
   let := siteObjSectionsAlgebra A V
   have hfin : Module.Finite A ((sectionsOverBase A B hA Z.obj Z.property).obj
-      ((modulePushforward B (Spec (.of A)) hA ρ').obj (SheafOfModules.unit _))) := by
+      ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA ρ').obj (SheafOfModules.unit _))) := by
     have := module_finite_siteObjFunctions B A hA V hVP
     exact Module.Finite.equiv ((sectionsOverBasePushforwardIso A ρ' _).toLinearEquiv.trans
       (unitSectionsYonedaLinearEquiv A V)).symm
@@ -67,10 +69,10 @@ for finite modules), and for `i_* 𝓙`, with `𝓙` a sheaf of ideals on a redu
 `i : Z ⟶ X`, it passes to `𝓙 ⊆ 𝒪_Z` and then to the direct image along `i`, where
 `AlgebraicGeometry.Space.hasSectionsArtinRees_unit_of_isReduced` applies. -/
 theorem hasSectionsArtinRees_of_isProper [IsNoetherianRing A]
-    (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (hX : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
-    (I : Ideal A) (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property)
-    (hM : IsCoherent B (Spec (.of A)) hA X.obj X.property M) :
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (hX : IsProper B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
+    (I : Ideal A) (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
+    (hM : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M) :
     HasSectionsArtinRees A X (baseIdealSheaf A X I) I M := by
   have hN := isNoetherian_of_isProper_toBase A X hX
   refine property_of_ideal_pushforward_and_extensions B _ hA X hN
@@ -95,3 +97,4 @@ theorem hasSectionsArtinRees_of_isProper [IsNoetherianRing A]
       (hasSectionsArtinRees_unit_of_isReduced A Zs hZp hred.1 I)
 
 end AlgebraicGeometry.Space
+end Stacks

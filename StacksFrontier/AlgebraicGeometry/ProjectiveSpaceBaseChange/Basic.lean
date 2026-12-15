@@ -73,30 +73,32 @@ need the transpose, obtained with `CategoryTheory.IsPullback.flip`.
 * [Stacks Project, Tag 08A4](https://stacks.math.columbia.edu/tag/08A4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The morphism `ℙⁿ_{S'} ⟶ ℙⁿ_S` induced by a morphism `g : S' ⟶ S` of base schemes: both
 projective spaces are pullbacks of the integral model over the terminal scheme, and this is the
 induced morphism of pullbacks which is `g` on the base and the identity on the integral model. -/
-public noncomputable def projectiveSpaceOverMap (n : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S) :
+public noncomputable def projectiveSpaceOverMap (n : ℕ) {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     projectiveSpaceOver n S' ⟶ projectiveSpaceOver n S :=
   pullback.map _ _ _ _ g (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 /-- `projectiveSpaceOverMap` is the identity on the integral model. -/
-public theorem projectiveSpaceOverMap_snd (n : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S) :
+public theorem projectiveSpaceOverMap_snd (n : ℕ) {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     projectiveSpaceOverMap n g ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
       projectiveSpaceOver.toIntegralAtUniverse n S' := by
   rw [projectiveSpaceOverMap, pullback.map]
   exact pullback.lift_snd _ _ _
 
 /-- `projectiveSpaceOverMap` lies over `g`. -/
-public theorem projectiveSpaceOverMap_fst (n : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S) :
+public theorem projectiveSpaceOverMap_fst (n : ℕ) {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     projectiveSpaceOverMap n g ≫ pullback.fst (terminal.from S)
         (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
       pullback.fst (terminal.from S')
@@ -108,7 +110,7 @@ public theorem projectiveSpaceOverMap_fst (n : ℕ) {S' S : Scheme.{u}} (g : S' 
 the pullback defining `ℙⁿ_S`, and they agree on the base by
 `AlgebraicGeometry.projectiveSpaceOverMap_fst` and on the integral model by
 `AlgebraicGeometry.projectiveSpaceOverMap_snd`. -/
-public theorem projectiveSpaceOverMap_comp (n : ℕ) {S'' S' S : Scheme.{u}} (g : S'' ⟶ S')
+public theorem projectiveSpaceOverMap_comp (n : ℕ) {S'' S' S : AlgebraicGeometry.Scheme.{u}} (g : S'' ⟶ S')
     (h : S' ⟶ S) :
     projectiveSpaceOverMap n g ≫ projectiveSpaceOverMap n h =
       projectiveSpaceOverMap n (g ≫ h) := by
@@ -118,7 +120,7 @@ public theorem projectiveSpaceOverMap_comp (n : ℕ) {S'' S' S : Scheme.{u}} (g 
   · simp [projectiveSpaceOverMap_snd]
 
 /-- **`projectiveSpaceOverMap` of an identity is an identity.** -/
-public theorem projectiveSpaceOverMap_id (n : ℕ) (S : Scheme.{u}) :
+public theorem projectiveSpaceOverMap_id (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     projectiveSpaceOverMap n (𝟙 S) = 𝟙 (projectiveSpaceOver n S) := by
   refine pullback.hom_ext ?_ ?_
   · simp [projectiveSpaceOverMap_fst]
@@ -127,7 +129,7 @@ public theorem projectiveSpaceOverMap_id (n : ℕ) (S : Scheme.{u}) :
 /-- **Projective space is stable under base change.** The square whose horizontal arrows are
 `projectiveSpaceOverMap n g` and `g` and whose vertical arrows are the structure morphisms is
 cartesian: pasted onto the defining square of `ℙⁿ_S` it is the defining square of `ℙⁿ_{S'}`. -/
-public theorem isPullback_projectiveSpaceOverMap (n : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S) :
+public theorem isPullback_projectiveSpaceOverMap (n : ℕ) {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     IsPullback (projectiveSpaceOverMap n g)
       (pullback.fst (terminal.from S') (terminal.from (projectiveSpaceAtUniverse.{u} n)))
       (pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n))) g := by
@@ -141,13 +143,13 @@ public theorem isPullback_projectiveSpaceOverMap (n : ℕ) {S' S : Scheme.{u}} (
 `R ⟶ S`. -/
 public noncomputable def projectiveSpaceOverRingMap (n : ℕ) {R S : CommRingCat.{u}} (f : R ⟶ S) :
     projectiveSpaceOverRing n S ⟶ projectiveSpaceOverRing n R :=
-  projectiveSpaceOverMap n (Spec.map f)
+  projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map f)
 
 /-- `AlgebraicGeometry.projectiveSpaceOverRingMap` is
 `AlgebraicGeometry.projectiveSpaceOverMap` of the morphism of spectra, spelled so that the
 functoriality of the latter applies to it. -/
 public theorem projectiveSpaceOverRingMap_eq (n : ℕ) {R S : CommRingCat.{u}} (f : R ⟶ S) :
-    projectiveSpaceOverRingMap n f = projectiveSpaceOverMap n (Spec.map f) :=
+    projectiveSpaceOverRingMap n f = projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map f) :=
   rfl
 
 /-- The map from projective space over `K` to projective space over `k` induced by a field
@@ -162,27 +164,28 @@ public noncomputable def projectiveSpaceFieldExtensionMap (k K : Type u) [Field 
 public theorem isPullback_projectiveSpaceFieldExtensionMap (k K : Type u) [Field k] [Field K]
     [Algebra k K] (n : ℕ) :
     IsPullback (projectiveSpaceFieldExtensionMap k K n)
-      (pullback.fst (terminal.from (Spec (.of K)))
+      (pullback.fst (terminal.from (AlgebraicGeometry.Spec (.of K)))
         (terminal.from (projectiveSpaceAtUniverse.{u} n)))
-      (pullback.fst (terminal.from (Spec (.of k)))
+      (pullback.fst (terminal.from (AlgebraicGeometry.Spec (.of k)))
         (terminal.from (projectiveSpaceAtUniverse.{u} n)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
   isPullback_projectiveSpaceOverMap n _
 
 /-- The field-extension map of projective spaces is an affine morphism, being the base change of
 `Spec K ⟶ Spec k`. -/
 public instance isAffineHom_projectiveSpaceFieldExtensionMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (n : ℕ) : IsAffineHom (projectiveSpaceFieldExtensionMap k K n) :=
+    [Algebra k K] (n : ℕ) : AlgebraicGeometry.IsAffineHom (projectiveSpaceFieldExtensionMap k K n) :=
   MorphismProperty.of_isPullback (isPullback_projectiveSpaceFieldExtensionMap k K n).flip
     inferInstance
 
 /-- The field-extension map of projective spaces is flat, being the base change of
 `Spec K ⟶ Spec k` and `K` being flat over `k`. -/
 public instance flat_projectiveSpaceFieldExtensionMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (n : ℕ) : Flat (projectiveSpaceFieldExtensionMap k K n) :=
+    [Algebra k K] (n : ℕ) : AlgebraicGeometry.Flat (projectiveSpaceFieldExtensionMap k K n) :=
   MorphismProperty.of_isPullback (isPullback_projectiveSpaceFieldExtensionMap k K n).flip
     inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

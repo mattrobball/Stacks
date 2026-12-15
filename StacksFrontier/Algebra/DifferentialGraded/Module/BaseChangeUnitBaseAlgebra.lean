@@ -60,9 +60,10 @@ encoding of the differential graded chapter in this tree (Tag 09JJ).
   [Tag 065W](https://stacks.math.columbia.edu/tag/065W) for the graded tensor product.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule DifferentialGradedAlgebra
+open _root_.CategoryTheory DifferentialGradedModule DifferentialGradedAlgebra
 open scoped TensorProduct
 
 universe u
@@ -275,3 +276,4 @@ end Bimodule
 end DifferentialGraded
 
 end
+end Stacks

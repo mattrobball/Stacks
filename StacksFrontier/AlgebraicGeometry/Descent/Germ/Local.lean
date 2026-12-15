@@ -42,7 +42,9 @@ field is the direct API for applying the definition without unfolding it.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,3 +76,4 @@ structure MorphismOfGerms.IsEtaleLocalOnSourceAndTarget
         MorphismOfGerms.comp h' b = MorphismOfGerms.comp a h → (Q h ↔ Q h')
 
 end AlgebraicGeometry
+end Stacks

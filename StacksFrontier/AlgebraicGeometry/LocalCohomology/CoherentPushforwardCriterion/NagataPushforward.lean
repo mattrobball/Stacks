@@ -51,18 +51,20 @@ it.
 * [Stacks Project, Tag 0345](https://stacks.math.columbia.edu/tag/0345)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The stalk of a sheaf of modules has depth at least two at every point outside an open
 subscheme. This is the hypothesis of the Hartogs extension theorem
 `AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two`. -/
-public abbrev HasDepthTwoOutside (X : Scheme.{u}) (G : X.Modules) (U : X.Opens) : Prop :=
+public abbrev HasDepthTwoOutside (X : AlgebraicGeometry.Scheme.{u}) (G : X.Modules) (U : X.Opens) : Prop :=
   ∀ z : X, z ∉ (U : Set X) →
     letI : Module (X.presheaf.stalk z)
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf z) :=
@@ -76,14 +78,14 @@ public abbrev HasDepthTwoOutside (X : Scheme.{u}) (G : X.Modules) (U : X.Opens) 
 provided the stalks of the module have depth at least two along the complement: the module is
 then carried isomorphically onto that direct image by the unit of the adjunction. -/
 public theorem isCoherent_pushforward_pullback_of_depth_ge_two
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (G : X.Modules) [G.IsCoherent] (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (U : X.Opens)
     (hdepth : HasDepthTwoOutside X G U) :
-    ((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj G)).IsCoherent := by
-  have h : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G) :=
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj G))) := by
+  have h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G) :=
     isIso_unit_restrict_pushforward_of_depth_ge_two X G U hdepth
   have hG : Stacks.SheafOfModules.coherentModules X.ringCatSheaf ((𝟭 X.Modules).obj G) :=
-    Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent'_of_isCoherent ‹G.IsCoherent›
+    Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent'_of_isCoherent ‹(Root.SheafOfModules.IsCoherent G)›
   have hres := ObjectProperty.prop_of_iso (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
     (@asIso _ _ _ _ _ h) hG
   exact Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isCoherent' hres
@@ -93,18 +95,18 @@ module embeds into the restriction of a coherent module whose stalks have depth 
 along the complement: the direct image is then a quasi-coherent submodule of a coherent
 module. -/
 public theorem isCoherent_pushforward_of_mono_of_depth_ge_two
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (U : X.Opens)
-    (G : X.Modules) [G.IsCoherent] (hdepth : HasDepthTwoOutside X G U)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens)
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (hdepth : HasDepthTwoOutside X G U)
     (F : U.toScheme.Modules) [F.IsQuasicoherent]
-    (φ : F ⟶ (Scheme.Modules.pullback U.ι).obj G) [Mono φ] :
-    ((Scheme.Modules.pushforward U.ι).obj F).IsCoherent := by
+    (φ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj G) [Mono φ] :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj F)) := by
   have hcoh := isCoherent_pushforward_pullback_of_depth_ge_two X G U hdepth
-  have hpl : Limits.PreservesLimitsOfSize.{u, u} (Scheme.Modules.pushforward U.ι) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction U.ι).rightAdjoint_preservesLimits
-  have hmono : Mono ((Scheme.Modules.pushforward U.ι).map φ) :=
+  have hpl : Limits.PreservesLimitsOfSize.{u, u} (AlgebraicGeometry.Scheme.Modules.pushforward U.ι) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).rightAdjoint_preservesLimits
+  have hmono : Mono ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map φ) :=
     preserves_mono_of_preservesLimit _ φ
   exact Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono
-    ((Scheme.Modules.pushforward U.ι).map φ)
+    ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map φ)
 
 /-- A local ring of a normal locally Noetherian scheme whose dimension is at least two has depth
 at least two, by Serre's condition `(S₂)`. -/
@@ -112,7 +114,7 @@ at least two, by Serre's condition `(S₂)`. -/
   ega "IV 7.3.9" "(i)",
   sga "2 XI 3.11" "necessity: (ii)"]
 public theorem two_le_depth_stalk_of_isNormal_of_two_le_ringKrullDim
-    (Y : Scheme.{u}) [IsLocallyNoetherian Y] (hY : IsNormal Y) (y : Y)
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian Y] (hY : IsNormal Y) (y : Y)
     (hdim : (2 : WithBot ℕ∞) ≤ ringKrullDim (Y.presheaf.stalk y)) :
     (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y) := by
@@ -126,3 +128,4 @@ public theorem two_le_depth_stalk_of_isNormal_of_two_le_ringKrullDim
 end AlgebraicGeometry
 
 end
+end Stacks

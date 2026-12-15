@@ -202,7 +202,7 @@ the structure sheaf in degree zero, both by `rfl`, so `ρ_ K` is a morphism
 `K ⊗ 𝟙_` and the bifunctor application is not type-correct at the `implicit` transparency
 level. -/
 def derivedRightUnitorHom (K : DerivedCategory (StructureSheafModules Rc)) :
-    ((derivedTensor Rc).obj K).obj (RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶ K :=
+    ((derivedTensor Rc).obj K).obj (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶ K :=
   letI := derivedMonoidalStructure Rc
   (ρ_ K).hom
 
@@ -218,14 +218,14 @@ theorem derivedRightUnitorHom_eq (K : DerivedCategory (StructureSheafModules Rc)
 to be K-flat for the one-sided comparison `comparisonRight`, and the right factor here is the
 structure sheaf in degree zero, so `A` need not be K-flat. -/
 def unitComparisonRightHom (A : CochainComplex (StructureSheafModules Rc) ℤ)
-    (hO : IsKFlat Rc (RingedSite.structureSheafComplex (ringedSite Rc))) :
+    (hO : IsKFlat Rc (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) :
     ((derivedTensor Rc).obj (DerivedCategory.Q.obj A)).obj
-        (RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
       DerivedCategory.Q.obj
         (((Tensor.tensorComplex (ringedSite Rc).O).obj A).obj
-          (RingedSite.structureSheafComplex (ringedSite Rc))) :=
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) :=
   ((canonicalDerivedTensorProduct (ringedSite Rc)).comparisonRight A
-    (RingedSite.structureSheafComplex (ringedSite Rc)) hO).hom
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) hO).hom
 
 /-- `Stacks.SheafOfModules.unitComparisonRightHom` is the two-sided K-flat comparison of
 `Stacks.SheafOfModules.derivedTensorAsSiteDatum` at the unit of `Comp(Mod(O_X))` in the right
@@ -239,7 +239,7 @@ type-correct at the `implicit` transparency level, so the crossing is paid here 
 the mirror of `Stacks.SheafOfModules.unitComparisonHom_eq`. -/
 theorem unitComparisonRightHom_eq (A : CochainComplex (StructureSheafModules Rc) ℤ)
     (hA : IsKFlat Rc A)
-    (hO : IsKFlat Rc (RingedSite.structureSheafComplex (ringedSite Rc))) :
+    (hO : IsKFlat Rc (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) :
     unitComparisonRightHom Rc A hO =
       ((derivedTensorAsSiteDatum Rc).comparison A (𝟙_ (DerivedMonoidal.Complexes Rc)) hA
         (DerivedMonoidal.kFlat_tensorUnit_complexes Rc)).hom :=
@@ -266,18 +266,18 @@ The mirror of `Stacks.SheafOfModules.derivedLeftUnitorHom_eq_comparison`, and of
 `derivedTensorAsSiteDatum` rather than at Stacks 06YU's canonical datum. -/
 theorem derivedRightUnitorHom_eq_comparison (A : CochainComplex (StructureSheafModules Rc) ℤ)
     (hA : IsKFlat Rc A)
-    (hO : IsKFlat Rc (RingedSite.structureSheafComplex (ringedSite Rc))) :
+    (hO : IsKFlat Rc (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) :
     derivedRightUnitorHom Rc (DerivedCategory.Q.obj A) =
       unitComparisonRightHom Rc A hO ≫
         DerivedCategory.Q.map
-          (RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom :=
+          (AlgebraicGeometry.RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom :=
   letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
     DerivedMonoidal.derivedMonoidal Rc
-  reseat_rightUnitor_comp_of_unitality (derivedTensorMonoidalIso Rc)
+  CategoryTheory.MonoidalCategory.reseat_rightUnitor_comp_of_unitality (derivedTensorMonoidalIso Rc)
     (DerivedMonoidal.canonicalUnitIso Rc)
     (DerivedCategory.Q.map
-      (RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom)
-    ((congrArg (fun v ↦ (reseatIso (derivedTensorMonoidalIso Rc)
+      (AlgebraicGeometry.RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom)
+    ((congrArg (fun v ↦ (CategoryTheory.MonoidalCategory.reseatIso (derivedTensorMonoidalIso Rc)
             (DerivedCategory.Q.obj A)
             (DerivedCategory.Q.obj (𝟙_ (DerivedMonoidal.Complexes Rc)))).hom ≫ v)
           (unitComparisonRightHom_eq Rc A hA hO)).trans
@@ -310,12 +310,12 @@ can be taken by `rw` rather than by unfolding a definition inside a larger goal.
 `Stacks.SheafOfModules.tensorHomRepresentativeIso_unit_inv`. -/
 theorem tensorHomRepresentativeIso_unit_inv_right
     (A I : CochainComplex (StructureSheafModules Rc) ℤ)
-    (hO : IsKFlat Rc (RingedSite.structureSheafComplex (ringedSite Rc))) [I.IsKInjective] :
-    (RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A
-        (RingedSite.structureSheafComplex (ringedSite Rc)) I hO).inv =
-      (RingedSite.derivedSheafHomComparison (ringedSite Rc)
+    (hO : IsKFlat Rc (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) [I.IsKInjective] :
+    (AlgebraicGeometry.RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) I hO).inv =
+      (AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc)
           (((Tensor.tensorComplex (ringedSite Rc).O).obj A).obj
-            (RingedSite.structureSheafComplex (ringedSite Rc))) I).inv ≫
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) I).inv ≫
         ((derivedSheafHom Rc).map (unitComparisonRightHom Rc A hO).op).app
           (DerivedCategory.Q.obj I) :=
   rfl
@@ -332,16 +332,16 @@ target, and step 2, `derivedRightUnitorHom_eq_comparison`.  The mirror of
 `Stacks.SheafOfModules.derivedSheafHomComparison_comp_homMap_unitCollapse`. -/
 theorem derivedSheafHomComparison_comp_homMap_unitCollapse_right
     (A I : CochainComplex (StructureSheafModules Rc) ℤ) (hA : IsKFlat Rc A)
-    (hO : IsKFlat Rc (RingedSite.structureSheafComplex (ringedSite Rc))) [I.IsKInjective] :
-    (RingedSite.derivedSheafHomComparison (ringedSite Rc) A I).hom ≫
-        DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc)
-            (RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom (𝟙 I)) ≫
-          (RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A
-            (RingedSite.structureSheafComplex (ringedSite Rc)) I hO).inv =
+    (hO : IsKFlat Rc (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) [I.IsKInjective] :
+    (AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) A I).hom ≫
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom (𝟙 I)) ≫
+          (AlgebraicGeometry.RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) I hO).inv =
       ((derivedSheafHom Rc).map (derivedRightUnitorHom Rc (DerivedCategory.Q.obj A)).op).app
         (DerivedCategory.Q.obj I) := by
-  have hnat := RingedSite.derivedSheafHomComparison_naturality (ringedSite Rc)
-    (RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom (𝟙 I)
+  have hnat := AlgebraicGeometry.RingedSite.derivedSheafHomComparison_naturality (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.structureSheafComplexTensorRightIso (ringedSite Rc) A).hom (𝟙 I)
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, Category.id_comp] at hnat
   rw [← Category.assoc, ← hnat, tensorHomRepresentativeIso_unit_inv_right]
   refine (paste_cancel _ _ _).trans ?_
@@ -363,19 +363,19 @@ comparison, the target one against
 `derivedSheafHomComparison_comp_homMap_unitCollapse_right`. -/
 theorem homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso_model
     (A I : CochainComplex (StructureSheafModules Rc) ℤ) (hA : IsKFlat Rc A)
-    (hO : IsKFlat Rc (RingedSite.structureSheafComplex (ringedSite Rc))) [I.IsKInjective] :
+    (hO : IsKFlat Rc (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) [I.IsKInjective] :
     ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj A))).map
-          (RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
             (DerivedCategory.Q.obj I)).inv ≫
         (derivedCurryIso Rc (DerivedCategory.Q.obj A)
-          (RingedSite.derivedStructureSheaf (ringedSite Rc))
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
             (DerivedCategory.Q.obj I)).hom =
       ((derivedSheafHom Rc).map (derivedRightUnitorHom Rc (DerivedCategory.Q.obj A)).op).app
         (DerivedCategory.Q.obj I) :=
-  leg_of_inv_comp (RingedSite.derivedSheafHomComparison (ringedSite Rc) A I) _ _
-    (RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A
-      (RingedSite.structureSheafComplex (ringedSite Rc)) I hO)
-    (RingedSite.homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso' (ringedSite Rc)
+  leg_of_inv_comp (AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) A I) _ _
+    (AlgebraicGeometry.RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) I hO)
+    (AlgebraicGeometry.RingedSite.homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso' (ringedSite Rc)
       A I hO)
     (derivedSheafHomComparison_comp_homMap_unitCollapse_right Rc A I hA hO)
 
@@ -386,9 +386,9 @@ is the map induced by the left factor alone; the right-hand counterpart of
 `Stacks.SheafOfModules.derivedTensorMap_unit_left`, pinned for the same reason. -/
 theorem derivedTensorMap_unit_right
     {K K' : DerivedCategory (StructureSheafModules Rc)} (k : K ⟶ K') :
-    derivedTensorMap Rc k (𝟙 (RingedSite.derivedStructureSheaf (ringedSite Rc))) =
-      ((derivedTensor Rc).map k).app (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
-  RingedSite.derivedTensorMap_id_right (ringedSite Rc)
+    derivedTensorMap Rc k (𝟙 (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) =
+      ((derivedTensor Rc).map k).app (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+  AlgebraicGeometry.RingedSite.derivedTensorMap_id_right (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) k _
 
 /-- **The right unit constraint of `D(O_X)` is natural**, in the pinned spelling: for
@@ -398,7 +398,7 @@ spelled as the action of the derived tensor bifunctor -- which is what it is, by
 re-seated monoidal structure. -/
 theorem derivedRightUnitorHom_naturality
     {A A' : DerivedCategory (StructureSheafModules Rc)} (a : A' ⟶ A) :
-    ((derivedTensor Rc).map a).app (RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
+    ((derivedTensor Rc).map a).app (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
         derivedRightUnitorHom Rc A =
       derivedRightUnitorHom Rc A' ≫ a :=
   letI := derivedMonoidalStructure Rc
@@ -413,11 +413,11 @@ private lemma rhs_naturality_right
     ((derivedSheafHom Rc).map (derivedRightUnitorHom Rc A).op).app M ≫
         derivedSheafHomMap Rc
           (((derivedTensor Rc).map a).app
-            (RingedSite.derivedStructureSheaf (ringedSite Rc))) m =
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) m =
       derivedSheafHomMap Rc a m ≫
         ((derivedSheafHom Rc).map (derivedRightUnitorHom Rc A').op).app M' :=
   hom_bifunctor_paste (derivedSheafHom Rc) (derivedRightUnitorHom Rc A)
-    (((derivedTensor Rc).map a).app (RingedSite.derivedStructureSheaf (ringedSite Rc))) a
+    (((derivedTensor Rc).map a).app (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) a
     (derivedRightUnitorHom Rc A') m (derivedRightUnitorHom_naturality Rc a)
 
 omit [(Tensor.sheafTensor.{u, u, u, u, u} Rc).Additive]
@@ -431,14 +431,14 @@ private lemma source_naturality_right
     {A A' M M' : DerivedCategory (StructureSheafModules Rc)} (a : A' ⟶ A) (m : M ⟶ M') :
     derivedSheafHomMap Rc a
           (((derivedSheafHom Rc).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).map m) ≫
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).map m) ≫
         (((derivedSheafHom Rc).obj (op A')).mapIso
-          (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M')).hom =
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M')).hom =
       (((derivedSheafHom Rc).obj (op A)).mapIso
-          (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M)).hom ≫
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M)).hom ≫
         derivedSheafHomMap Rc a m :=
   bifunctor_target_naturality (derivedSheafHom Rc) a m _ _ _
-    (RingedSite.derivedStructureSheafHomIso_naturality (ringedSite Rc) m)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_naturality (ringedSite Rc) m)
 
 /-- **The left-hand side of the right unit coherence is natural**, as far as the currying
 isomorphism is concerned: `Stacks.SheafOfModules.derivedCurryIso_natural` at the identity of the
@@ -448,21 +448,21 @@ private lemma curry_naturality_right
     {A A' M M' : DerivedCategory (StructureSheafModules Rc)} (a : A' ⟶ A) (m : M ⟶ M') :
     derivedSheafHomMap Rc a
           (((derivedSheafHom Rc).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).map m) ≫
-        (derivedCurryIso Rc A' (RingedSite.derivedStructureSheaf (ringedSite Rc)) M').hom =
-      (derivedCurryIso Rc A (RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom ≫
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).map m) ≫
+        (derivedCurryIso Rc A' (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M').hom =
+      (derivedCurryIso Rc A (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom ≫
         derivedSheafHomMap Rc
           (((derivedTensor Rc).map a).app
-            (RingedSite.derivedStructureSheaf (ringedSite Rc))) m :=
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) m :=
   (congrArg
         (fun v ↦ derivedSheafHomMap Rc a v ≫
-          (derivedCurryIso Rc A' (RingedSite.derivedStructureSheaf (ringedSite Rc)) M').hom)
+          (derivedCurryIso Rc A' (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M').hom)
         (derivedSheafHomMap_unit_left Rc m).symm).trans
     ((derivedCurryIso_natural Rc a
-          (𝟙 (RingedSite.derivedStructureSheaf (ringedSite Rc))) m).trans
+          (𝟙 (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) m).trans
       (congrArg
         (fun v ↦
-          (derivedCurryIso Rc A (RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom ≫
+          (derivedCurryIso Rc A (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom ≫
             derivedSheafHomMap Rc v m)
         (derivedTensorMap_unit_right Rc a)))
 
@@ -477,26 +477,26 @@ K-injectivity of `I` and the two isomorphisms. -/
 private lemma right_unit_law_of_models
     (A M : DerivedCategory (StructureSheafModules Rc))
     (L I : CochainComplex (StructureSheafModules Rc) ℤ) (hL : IsKFlat Rc L)
-    (hO : IsKFlat Rc (RingedSite.structureSheafComplex (ringedSite Rc)))
+    (hO : IsKFlat Rc (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))
     [I.IsKInjective] (e : DerivedCategory.Q.obj L ≅ A)
     (f : DerivedCategory.Q.obj I ≅ M) :
     ((derivedSheafHom Rc).obj (op A)).map
-          (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv ≫
-        (derivedCurryIso Rc A (RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom =
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv ≫
+        (derivedCurryIso Rc A (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom =
       ((derivedSheafHom Rc).map (derivedRightUnitorHom Rc A).op).app M := by
   have hmap : ∀ {A A' B B' : DerivedCategory (StructureSheafModules Rc)} (a : A' ⟶ A) (b : B ⟶ B'),
       IsIso a → IsIso b → IsIso (derivedSheafHomMap Rc a b) := fun a b _ _ => by
     change IsIso (((derivedSheafHom Rc).map a.op).app _ ≫ ((derivedSheafHom Rc).obj (op _)).map b)
     infer_instance
   have := hmap (((derivedTensor Rc).map e.hom).app
-    (RingedSite.derivedStructureSheaf (ringedSite Rc))) f.inv inferInstance inferInstance
+    (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) f.inv inferInstance inferInstance
   refine (cancel_mono (derivedSheafHomMap Rc
     (((derivedTensor Rc).map e.hom).app
-      (RingedSite.derivedStructureSheaf (ringedSite Rc))) f.inv)).1 ?_
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) f.inv)).1 ?_
   refine Eq.trans (transport_leg _ _ (derivedSheafHomMap Rc e.hom f.inv)
     (derivedSheafHomMap Rc e.hom
       (((derivedSheafHom Rc).obj
-        (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).map f.inv)) _ _ _
+        (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).map f.inv)) _ _ _
     (source_naturality_right Rc e.hom f.inv)
     (curry_naturality_right Rc e.hom f.inv)) ?_
   refine Eq.trans (congrArg (fun v ↦ derivedSheafHomMap Rc e.hom f.inv ≫ v)
@@ -520,17 +520,17 @@ and the K-flatness of the structure sheaf in degree zero is
 theorem homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso
     (A M : DerivedCategory (StructureSheafModules Rc)) :
     ((derivedSheafHom Rc).obj (op A)).map
-          (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv ≫
-        (derivedCurryIso Rc A (RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom =
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv ≫
+        (derivedCurryIso Rc A (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom =
       ((derivedSheafHom Rc).map (derivedRightUnitorHom Rc A).op).app M :=
-  haveI : (RingedSite.kInjectiveModel (ringedSite Rc) M).IsKInjective :=
-    RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) M
-  right_unit_law_of_models Rc A M (RingedSite.kFlatModel (ringedSite Rc) A)
-    (RingedSite.kInjectiveModel (ringedSite Rc) M)
-    (RingedSite.isKFlat_kFlatModel (ringedSite Rc) A)
+  haveI : (AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) M).IsKInjective :=
+    AlgebraicGeometry.RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) M
+  right_unit_law_of_models Rc A M (AlgebraicGeometry.RingedSite.kFlatModel (ringedSite Rc) A)
+    (AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) M)
+    (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel (ringedSite Rc) A)
     (isKFlat_single_unit (ringedSite Rc).O)
-    (RingedSite.kFlatModelIso (ringedSite Rc) A)
-    (RingedSite.kInjectiveModelIso (ringedSite Rc) M)
+    (AlgebraicGeometry.RingedSite.kFlatModelIso (ringedSite Rc) A)
+    (AlgebraicGeometry.RingedSite.kInjectiveModelIso (ringedSite Rc) M)
 
 /-! ### From the right unit coherence to (UR) -/
 
@@ -550,7 +550,7 @@ private lemma globalSectionsEquiv_naturality_target'
           ((derivedModuleGlobalSections (ringedSite Rc)).map
             (((derivedSheafHom Rc).obj (op L)).map φ)) x) =
       derivedSheafHomGlobalSectionsEquiv Rc L M x ≫ φ :=
-  RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_target (ringedSite Rc) L φ x
+  AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_target (ringedSite Rc) L φ x
 
 /-- **Stacks 08JA, naturality in the source variable**, at the ringed-space spelling of the
 identification, for the reason given on `globalSectionsEquiv_naturality_target'`. -/
@@ -565,7 +565,7 @@ private lemma globalSectionsEquiv_naturality_source'
           ((derivedModuleGlobalSections (ringedSite Rc)).map
             (((derivedSheafHom Rc).map u.op).app M)) x) =
       u ≫ derivedSheafHomGlobalSectionsEquiv Rc L M x :=
-  RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_source_homologyMap (ringedSite Rc) M u x
+  AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_source_homologyMap (ringedSite Rc) M u x
 
 /-- The right unit coherence `homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso`, read
 on degree-zero global hypercohomology and applied to a class. -/
@@ -579,11 +579,11 @@ theorem homologyMap_homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso
           (((derivedSheafHom Rc).map (derivedRightUnitorHom Rc A).op).app M)) x =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite Rc)).map
-          (derivedCurryIso Rc A (RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom)
+          (derivedCurryIso Rc A (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M).hom)
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections (ringedSite Rc)).map
             (((derivedSheafHom Rc).obj (op A)).map
-              (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv)) x) := by
+              (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv)) x) := by
   rw [← ConcreteCategory.comp_apply, ← CategoryTheory.Functor.map_comp,
     ← CategoryTheory.Functor.map_comp,
     homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso]
@@ -607,13 +607,13 @@ theorem derivedSheafHomCounit_right_unit_law_apply
     ((derivedTensor Rc).map
             (derivedSheafHomGlobalSectionsEquiv Rc M
               (((derivedSheafHom Rc).obj
-                (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
+                (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
               ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
                 ((derivedModuleGlobalSections (ringedSite Rc)).map
                   (((derivedSheafHom Rc).obj (op M)).map
-                    (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv))
-                w))).app (RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
-        derivedSheafHomCounit Rc (RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
+                    (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv))
+                w))).app (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
+        derivedSheafHomCounit Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
       derivedRightUnitorHom Rc M ≫ derivedSheafHomGlobalSectionsEquiv Rc M M w := by
   rw [derivedTensor_map_app_comp_derivedSheafHomCounit, derivedSheafHomTensorEquiv_globalSections,
     ← homologyMap_homMap_derivedStructureSheafHomIso_inv_comp_derivedCurryIso]
@@ -632,20 +632,20 @@ published identifications, not a clause of either. -/
 theorem derivedStructureSheafHomIso_inv_whiskerRight_comp_derivedSheafHomCounit
     (M : DerivedCategory (StructureSheafModules Rc)) :
     ((derivedTensor Rc).map
-          (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv).app
-        (RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
-      derivedSheafHomCounit Rc (RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv).app
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
+      derivedSheafHomCounit Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
     derivedRightUnitorHom Rc M := by
   have hw : derivedSheafHomGlobalSectionsEquiv Rc M M
       ((derivedSheafHomGlobalSectionsEquiv Rc M M).symm (𝟙 M)) = 𝟙 M :=
     (derivedSheafHomGlobalSectionsEquiv Rc M M).apply_symm_apply (𝟙 M)
   have htgt := globalSectionsEquiv_naturality_target' Rc M
-    (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
     ((derivedSheafHomGlobalSectionsEquiv Rc M M).symm (𝟙 M))
   rw [hw, Category.id_comp] at htgt
   refine Eq.trans (congrArg (fun v ↦ ((derivedTensor Rc).map v).app
-      (RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
-    derivedSheafHomCounit Rc (RingedSite.derivedStructureSheaf (ringedSite Rc)) M)
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ≫
+    derivedSheafHomCounit Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M)
       htgt.symm) ?_
   refine Eq.trans (derivedSheafHomCounit_right_unit_law_apply Rc M
     ((derivedSheafHomGlobalSectionsEquiv Rc M M).symm (𝟙 M))) ?_
@@ -677,9 +677,9 @@ produces. -/
 theorem derivedStructureSheafHomIso_inv_whiskerRight_comp_derivedSheafHomCounit_monoidal
     (M : DerivedCategory (StructureSheafModules Rc)) :
     MonoidalCategoryStruct.whiskerRight (C := DerivedCategory (StructureSheafModules Rc))
-          (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
           (𝟙_ (DerivedCategory (StructureSheafModules Rc))) ≫
-        derivedSheafHomCounit Rc (RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
+        derivedSheafHomCounit Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
       (ρ_ M).hom :=
   derivedStructureSheafHomIso_inv_whiskerRight_comp_derivedSheafHomCounit Rc M
 
@@ -713,15 +713,15 @@ theorem derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_c
         𝟙_ (DerivedCategory (StructureSheafModules Rc)))
     (hcomp : letI := derivedMonoidalStructure Rc
       derivedSheafHomComposition Rc L
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) M ▷ L ≫
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M ▷ L ≫
           derivedSheafHomCounit Rc L M =
         (α_ (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
             (derivedDual Rc L) L).hom ≫
           (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M ◁ ev) ≫
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M ◁ ev) ≫
             derivedSheafHomCounit Rc
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :
     letI := derivedMonoidalStructure Rc
     derivedTensorDualToSheafHom Rc L M ▷ L ≫ derivedSheafHomCounit Rc L M =
       (α_ M (derivedDual Rc L) L).hom ≫ (M ◁ ev) ≫ (ρ_ M).hom :=
@@ -740,16 +740,16 @@ def exactPairingDerivedDualOfCompositionLaw
     (K : DerivedCategory (StructureSheafModules Rc)) (hK : (ringedSite Rc).IsPerfect K)
     (hcomp : letI := derivedMonoidalStructure Rc
       derivedSheafHomComposition Rc K
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) K ▷ K ≫
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K ▷ K ≫
           derivedSheafHomCounit Rc K K =
         (α_ (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
             (derivedDual Rc K) K).hom ≫
           (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K ◁
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K ◁
             derivedDualEvaluation Rc K) ≫
             derivedSheafHomCounit Rc
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)) K) :
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K) :
     letI := derivedMonoidalStructure Rc
     ExactPairing K (derivedDual Rc K) :=
   exactPairingDerivedDualOfCompositionUnitLaws Rc K hK hcomp

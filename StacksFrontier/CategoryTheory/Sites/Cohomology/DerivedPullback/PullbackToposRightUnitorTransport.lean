@@ -54,11 +54,11 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 /-- **A morphism out of the free sheaf of modules of rank one is determined by the image of the
 unit section.** -/
-theorem unit_hom_ext_val_app_one {N : SheafOfModules.{u} R} (a b : SheafOfModules.unit R ⟶ N)
+theorem _root_.Stacks.CategoryTheory.Sheaf.unit_hom_ext_val_app_one {N : SheafOfModules.{u} R} (a b : SheafOfModules.unit R ⟶ N)
     (h : ∀ W : Cᵒᵖ, a.val.app W (1 : R.obj.obj W) = b.val.app W (1 : R.obj.obj W)) : a = b := by
   have key : ∀ (c : SheafOfModules.unit R ⟶ N) (W : Cᵒᵖ),
       (SheafOfModules.unitHomEquiv N c).val W = c.val.app W (1 : R.obj.obj W) := fun c W ↦
-    (unitHomEquiv_symm_val_app_one N (SheafOfModules.unitHomEquiv N c) W).symm.trans
+    (Stacks.CategoryTheory.Sheaf.unitHomEquiv_symm_val_app_one N (SheafOfModules.unitHomEquiv N c) W).symm.trans
       (congrArg (fun z : SheafOfModules.unit R ⟶ N ↦ z.val.app W (1 : R.obj.obj W))
         ((SheafOfModules.unitHomEquiv N).symm_apply_apply c))
   refine (SheafOfModules.unitHomEquiv N).injective ?_
@@ -106,11 +106,11 @@ section SiteMorphism
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /- Sheafification of abelian presheaves is not a section variable here: the statement and proof
 below use the global instance `Stacks.SheafOfModules.coefficientSheafification`. -/
@@ -130,7 +130,7 @@ pullback of the right unitor. The conclusion is
 `Stacks.Sheaves.DerivedPullback.PullbackToposRightUnitorCoherence`, the same statement for the
 site-presented pullback and Mathlib's unit comparison `SheafOfModules.pullbackObjUnitToUnit`. -/
 theorem pullbackToposRightUnitorCoherence_of_fourFieldCoherence
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hfour : ∀ A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O),
       (Stacks.SheafOfModules.pullbackTensorIso (modulesHomOfSiteHom f hmos)).hom.app
             (A, SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫

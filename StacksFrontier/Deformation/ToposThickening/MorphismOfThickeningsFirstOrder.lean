@@ -103,11 +103,12 @@ independent, nothing below reading `t` as a closed immersion.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
-open AlgebraicGeometry.RingedToposHom (pushforwardModules pullbackAdjPushforwardModules)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom (pushforwardModules pullbackAdjPushforwardModules)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe v u w v' u' w' v'' u'' w'' v''' u''' w'''
@@ -128,7 +129,7 @@ lemma IsThickening.isClosedImmersion {i : RingedToposHom X Y} (hi : IsThickening
     MorphismOfTopoi.IsClosedImmersion i.toToposHom := by
   have : i.toToposHom.pushforward.IsEquivalence := hi.1
   refine ⟨⟨Functor.IsEquivalence.full, Functor.IsEquivalence.faithful⟩, ?_⟩
-  refine ⟨emptySheaf.{u', v', w} Y.J, mono_terminal_from_emptySheaf Y.J, ?_⟩
+  refine ⟨CategoryTheory.emptySheaf.{u', v', w} Y.J, mono_terminal_from_emptySheaf Y.J, ?_⟩
   ext G
   constructor
   · intro _
@@ -226,7 +227,7 @@ theorem IsThickening.epi_unit_app (hi : IsThickening i)
   obtain ⟨ff⟩ := hi.nonempty_pushforwardModules_fullyFaithful
   have : (pushforwardModules i).Full := ff.full
   have : (pushforwardModules i).Faithful := ff.faithful
-  refine Adjunction.epi_unit_app_of_isIso_unit_app_image _ M (hi.isIso_unit_app_of_annihilates _ ?_)
+  refine CategoryTheory.Adjunction.epi_unit_app_of_isIso_unit_app_image _ M (hi.isIso_unit_app_of_annihilates _ ?_)
   intro U a ha m
   refine Stacks.SheafOfModules.smul_eq_zero_of_mono
     (R := Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Abelian.image.ι _) U a ?_ m
@@ -374,3 +375,4 @@ end MorphismOfThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

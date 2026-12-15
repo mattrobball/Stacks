@@ -73,38 +73,40 @@ below crosses the two by hand.
 * [Stacks Project, Tag 00FV](https://stacks.math.columbia.edu/tag/00FV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The residue field at a point of a scheme over `k`, as a `k`-module.** The structure
 morphism `f : X ⟶ Spec k` composed with evaluation at `x` is a ring map `k → κ(x)`, and this is
 `κ(x)` with the `k`-action it gives. -/
-public noncomputable abbrev residueFieldOverBase (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) : ModuleCat.{u} k :=
+public noncomputable abbrev residueFieldOverBase (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom).obj
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom).obj
       (ModuleCat.of (X.residueField x) (X.residueField x))
 
 /-- **The residue field at a closed point of a scheme locally of finite type over `k` is
 finite-dimensional over `k`.** The structural map `k → κ(x)` is of finite type, and a field of
 finite type over `k` is finite over `k` by the Hilbert Nullstellensatz. -/
 @[ega "I 6.4.2" "necessity", sga "3 X 1.4" "partial"]
-public theorem finite_residueFieldOverBase (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
+public theorem finite_residueFieldOverBase (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
     Module.Finite k (residueFieldOverBase k f x) := by
   have hbridge : fieldToResidue f x
-      = (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x := by
-    simp only [fieldToResidue, fieldToStalk, Scheme.Γevaluation, Scheme.evaluation,
+      = (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x := by
+    simp only [fieldToResidue, fieldToStalk, AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation,
       Category.assoc]
   have hft := Stacks.EtaleCohomology.finiteType_fieldToResidue f x hx
   rw [hbridge] at hft
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   have : Algebra.FiniteType k (X.residueField x) := hft
   exact finite_of_finite_type_of_isJacobsonRing k (X.residueField x)
 
@@ -113,11 +115,11 @@ germ at `x` of a global section of `𝓛` is read through a trivialization `𝓛
 stalk and then mapped to the residue field. The trivialization is only unique up to a unit, so
 the individual values of this map carry no meaning; what is well defined is whether a value is
 zero, which is `AlgebraicGeometry.notMem_nonvanishingLocus_of_sectionEvaluation_eq_zero`. -/
-public noncomputable def sectionEvaluation (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (P : X.Modules)
+public noncomputable def sectionEvaluation (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (P : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P] (x : X) :
     (restrictScalarsOverBase k f).obj
-        ((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj P) →ₗ[k]
+        ((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj P) →ₗ[k]
       residueFieldOverBase k f x :=
   let e := (Stacks.InvertibleStalk.nonempty_linearEquiv_stalk P x).some
   { toFun := fun s => X.residue x (e ((P.presheaf.Γgerm x).hom s))
@@ -128,24 +130,24 @@ public noncomputable def sectionEvaluation (k : Type u) [Field k] {X : Scheme.{u
           (map_add (X.residue x).hom _ _))
     map_smul' := fun a s => by
       refine (congrArg (fun z => X.residue x (e z)) (Stacks.ModuleStalk.Γgerm_smul P x
-        (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom a) s)).trans ?_
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom a) s)).trans ?_
       refine (congrArg (fun y => X.residue x y) (e.map_smul _ _)).trans ?_
       refine (map_mul (X.residue x).hom _ _).trans ?_
       refine congrArg (fun v : Γ(X, ⊤) =>
         X.residue x ((X.presheaf.Γgerm x).hom v) *
           X.residue x (e ((P.presheaf.Γgerm x).hom s))) ?_
-      exact congrArg (fun q : Γ(Spec (.of k), ⊤) ⟶ Γ(X, ⊤) =>
-        q.hom ((Scheme.ΓSpecIso (.of k)).inv.hom a)) f.appLE_eq_app }
+      exact congrArg (fun q : Γ(AlgebraicGeometry.Spec (.of k), ⊤) ⟶ Γ(X, ⊤) =>
+        q.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom a)) f.appLE_eq_app }
 
 /-- **A global section of an invertible module whose evaluation at `x` vanishes vanishes at
 `x`.** The chosen trivialization of the stalk carries `𝔪_x 𝓛_x` onto the maximal ideal of
 `𝒪_{X,x}`, which is the kernel of the residue map, so a zero value forces the germ into
 `𝔪_x 𝓛_x` — that is, `x` lies outside the nonvanishing locus of [Stacks, Tag 01CY]. -/
 public theorem notMem_nonvanishingLocus_of_sectionEvaluation_eq_zero (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (P : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (P : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P] (x : X)
     (s : (restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj P))
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj P))
     (hs : sectionEvaluation k f P x s = 0) :
     x ∉ Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) P
       (Stacks.SheafOfModules.sectionsOfTop (X := X.toRingedSpace) P s) := by
@@ -167,3 +169,4 @@ public theorem notMem_nonvanishingLocus_of_sectionEvaluation_eq_zero (k : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

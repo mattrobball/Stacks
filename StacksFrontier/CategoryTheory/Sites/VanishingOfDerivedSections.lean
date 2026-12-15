@@ -79,7 +79,7 @@ has vanishing sections over `X` itself.
 Two morphisms out of the sections over `X` that agree after restriction along every arrow of a
 covering presieve are equal, because a sheaf is separated for that presieve; apply this to the
 morphism in question and to the zero morphism, whose restrictions agree by naturality. -/
-theorem hom_app_eq_zero_of_covering {F G : Sheaf J A} (φ : F ⟶ G) {X : C} (R : Presieve X)
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_app_eq_zero_of_covering {F G : Sheaf J A} (φ : F ⟶ G) {X : C} (R : Presieve X)
     (hR : Sieve.generate R ∈ J X)
     (h : ∀ ⦃Y : C⦄ ⦃f : Y ⟶ X⦄, R f → φ.hom.app (op Y) = 0) :
     φ.hom.app (op X) = 0 := by
@@ -95,26 +95,26 @@ theorem hom_app_eq_zero_of_covering {F G : Sheaf J A} (φ : F ⟶ G) {X : C} (R 
 
 /-- A morphism of sheaves whose sections over the objects of a covering family vanish is
 zero. -/
-theorem hom_eq_zero_of_isCoveringFamily {F G : Sheaf J A} (φ : F ⟶ G) {P : ObjectProperty C}
-    (hP : J.IsCoveringFamily P) (h : ∀ Y : C, P Y → φ.hom.app (op Y) = 0) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_eq_zero_of_isCoveringFamily {F G : Sheaf J A} (φ : F ⟶ G) {P : ObjectProperty C}
+    (hP : (Stacks.CategoryTheory.GrothendieckTopology.IsCoveringFamily J P)) (h : ∀ Y : C, P Y → φ.hom.app (op Y) = 0) :
     φ = 0 := by
   rw [Sheaf.hom_ext_iff]
   ext X
   obtain ⟨R, hR, hRP⟩ := hP X.unop
   have hX : φ.hom.app (op X.unop) = 0 :=
-    hom_app_eq_zero_of_covering φ R hR fun {Y} {_} hf => h Y (hRP hf)
+    Stacks.CategoryTheory.Sheaf.hom_app_eq_zero_of_covering φ R hR fun {Y} {_} hf => h Y (hRP hf)
   simpa using hX
 
 /-- The target of an epimorphism of sheaves whose sections over the objects of a covering family
 vanish is the zero sheaf. -/
-theorem isZero_of_epi_of_isCoveringFamily {F G : Sheaf J A} (φ : F ⟶ G) (hφ : Epi φ)
-    {P : ObjectProperty C} (hP : J.IsCoveringFamily P)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isZero_of_epi_of_isCoveringFamily {F G : Sheaf J A} (φ : F ⟶ G) (hφ : Epi φ)
+    {P : ObjectProperty C} (hP : (Stacks.CategoryTheory.GrothendieckTopology.IsCoveringFamily J P))
     (h : ∀ Y : C, P Y → φ.hom.app (op Y) = 0) :
     IsZero G := by
   have _ := hφ
   rw [IsZero.iff_id_eq_zero]
   refine (cancel_epi φ).1 ?_
-  rw [Category.comp_id, comp_zero, hom_eq_zero_of_isCoveringFamily φ hP h]
+  rw [Category.comp_id, comp_zero, Stacks.CategoryTheory.Sheaf.hom_eq_zero_of_isCoveringFamily φ hP h]
 
 end CategoryTheory.Sheaf
 
@@ -203,7 +203,7 @@ zero.** This is the step *"since every object has a covering by such objects, th
 sheaves vanish, hence the complex is zero"* of the vanishing arguments of **Stacks 0H13** and
 **Stacks 0H14**, for an arbitrary site. -/
 theorem isZero_of_isZero_derivedAbelianSections {P : ObjectProperty C}
-    (hP : J.IsCoveringFamily P)
+    (hP : (CategoryTheory.GrothendieckTopology.IsCoveringFamily J P))
     (K : DerivedCategory (Sheaf J AddCommGrpCat.{max u₁ v₁ w}))
     (h : ∀ y : C, P y → IsZero ((BigSite.derivedAbelianSections.{w} J y).obj K)) :
     IsZero K := by

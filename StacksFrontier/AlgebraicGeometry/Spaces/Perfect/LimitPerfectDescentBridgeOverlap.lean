@@ -150,11 +150,13 @@ heartbeat budget.
 * [Stacks Project, Lemma 75.9.1 (Tag 08GN)](https://stacks.math.columbia.edu/tag/08GN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -208,7 +210,7 @@ theorem edsBridgeCore {C : Type*} [Category C] {X₁ X₂ Y₁ Y₂ Z₁ Z₂ A�
   have key := congrArg (fun t ↦ mA.inv ≫ iA.hom ≫ t ≫ iB.inv ≫ mB.hom) h
   simpa using key
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
@@ -508,3 +510,4 @@ end Bridge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

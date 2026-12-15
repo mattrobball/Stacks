@@ -38,15 +38,17 @@ expensive to check.  The proofs below therefore state such equations with both s
 of `N`, and compare morphisms through their underlying abelian presheaves, elementwise.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- **The morphism over the identity attached to a composite arrow is the composite of the
@@ -361,7 +363,7 @@ variable (G) in
 is surjective on objects. -/
 theorem isCoverDense_pointwiseObjectInclusion :
     (pointwiseObjectInclusion G).IsCoverDense (associatedTopology C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p C.topology) where
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p C.topology) where
   is_cover x := by
     have : Sieve.coverByImage (pointwiseObjectInclusion G) x = ⊤ :=
       (Sieve.id_mem_iff_eq_top).1 ⟨⟨objPt G x.base x.fiber, 𝟙 _, 𝟙 _, Category.id_comp _⟩⟩
@@ -371,7 +373,7 @@ theorem isCoverDense_pointwiseObjectInclusion :
 /-- **A module on the pointwise groupoid fibration is quasi-coherent if and only if its
 restriction to the object space is.** -/
 theorem isQuasicoherentOnSite_objectRestriction_iff (N : SheafOfModules.{u} (pointwiseRing G)) :
-    ((objectRestriction G).obj N).IsQuasicoherentOnSite ↔ N.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objectRestriction G).obj N)) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
   ⟨isQuasicoherentOnSite_of_modulePullback' C S hS _ _ _ _ _ _
       (isCoverDense_pointwiseObjectInclusion G) N,
     isQuasicoherentOnSite_modulePullback' C S hS _ _ _ _ _ _ N⟩
@@ -396,11 +398,12 @@ between `QCoh(𝒪_P)` (Stacks 06WG) and the descent data whose underlying modul
 quasi-coherent. -/
 def pointwiseQuasicoherentEquivalence :
     FibredSite.quasicoherentModules.{u, u + 1, u, u} C S hS
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-        (isFiberedInGroupoids_presheafOfGroupoids _) ≌
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) ≌
       (PointwiseDescentDatum.qcoh G).FullSubcategory :=
   (pointwiseDescentEquivalence G).congrFullSubcategory (inverseImage_descentRestriction_qcoh G)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -37,15 +37,17 @@ local freeness of the restriction of `f_*𝒪_X` to the slice of the small étal
 * [Stacks Project, Tag 03ZV](https://stacks.math.columbia.edu/tag/03ZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The module conjunct of the chart comparison -/
@@ -142,7 +144,7 @@ of `f` is a finite locally free morphism of schemes — if and only if `f` is af
 theorem presheaf_iff_isFiniteLocallyFree (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f.hom ↔
       IsFiniteLocallyFree B S hS f := by
   obtain ⟨V, hV⟩ := exists_surjective_smallEtale_chart B S hS Y.obj Y.property
@@ -152,3 +154,4 @@ theorem presheaf_iff_isFiniteLocallyFree (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

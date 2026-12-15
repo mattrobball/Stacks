@@ -73,13 +73,15 @@ Claim 1 of Stacks 05U9.
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An element of `X` lies in `J • X` exactly when its class modulo a submodule `P ≤ J • X`
 lies in `J • (X ⧸ P)`. -/
@@ -95,7 +97,7 @@ namespace PolynomialLocalizationPresentation
 variable {A : Type u₁} [CommRing A] [IsLocalRing A] {B : Type u₂} [CommRing B] [IsLocalRing B]
   [Algebra A B] [IsLocalHom (algebraMap A B)]
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- **The extension of a proper ideal of `A` to the polynomial algebra lies in the prime of a
 presentation.** The prime of a presentation is the contraction of `𝔪_B` along the polynomial
 algebra, `E` lies in `𝔪_A`, and `A → B` is local. -/
@@ -116,7 +118,7 @@ theorem map_C_le_prime (P : PolynomialLocalizationPresentation A B) {E : Ideal A
   exact Module.FlatAtPointSituation.map_maximalIdeal_le (algebraMap A B)
     (Ideal.mem_map_of_mem _ (hE ha))
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- **A presentation of `B` over `A` reduces to one of `B ⧸ EB` over `A ⧸ E`.** If `B` is the
 localization of `A[x_1, …, x_n]` at a prime `q` then `B ⧸ EB` is the localization of
 `(A ⧸ E)[x_1, …, x_n]` at the image of `q`, in the same number of variables.
@@ -151,7 +153,7 @@ noncomputable def quotient (P : PolynomialLocalizationPresentation A B) (E : Ide
       (B ⧸ Ideal.map (algebraMap A B) E) :=
     (MvPolynomial.eval₂Hom (algebraMap (A ⧸ E) (B ⧸ Ideal.map (algebraMap A B) E))
       (fun i ↦ Ideal.Quotient.mk (Ideal.map (algebraMap A B) E)
-        (algebraMap (MvPolynomial (Fin P.variableCount) A) B (X i)))).toAlgebra
+        (algebraMap (MvPolynomial (Fin P.variableCount) A) B (MvPolynomial.X i)))).toAlgebra
   have hH : (Ideal.Quotient.mk (Ideal.map (algebraMap A B) E)).comp
       (algebraMap (MvPolynomial (Fin P.variableCount) A) B) =
       (algebraMap (MvPolynomial (Fin P.variableCount) (A ⧸ E))
@@ -163,8 +165,8 @@ noncomputable def quotient (P : PolynomialLocalizationPresentation A B) (E : Ide
       rw [happ, MvPolynomial.map_C, MvPolynomial.eval₂Hom_C,
         Ideal.Quotient.algebraMap_quotient_map_quotient]
     · simp only [RingHom.comp_apply, hf]
-      change Ideal.Quotient.mk _ (algebraMap (MvPolynomial (Fin P.variableCount) A) B (X i)) =
-        MvPolynomial.eval₂Hom _ _ (MvPolynomial.map (Ideal.Quotient.mk E) (X i))
+      change Ideal.Quotient.mk _ (algebraMap (MvPolynomial (Fin P.variableCount) A) B (MvPolynomial.X i)) =
+        MvPolynomial.eval₂Hom _ _ (MvPolynomial.map (Ideal.Quotient.mk E) (MvPolynomial.X i))
       rw [MvPolynomial.map_X, MvPolynomial.eval₂Hom_X']
   have hH' : RingHom.ker (Ideal.Quotient.mk (Ideal.map (algebraMap A B) E)) ≤
       (RingHom.ker f).map (algebraMap (MvPolynomial (Fin P.variableCount) A) B) := by
@@ -506,3 +508,4 @@ end InjectiveModuloMaximalIdealSituation
 end AlgebraicGeometry
 
 end
+end Stacks

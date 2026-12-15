@@ -27,8 +27,8 @@ records the tags.
 
 add_to_stacks 0DGP "both maps: π_X^*𝓕 ≅ ε_{X,*}a_X^*𝓕 ⟶ Rε_{X,*}a_X^*𝓕 and 𝓕 ≅ a_{X,*}a_X^*𝓕 ⟶ \
 Ra_{X,*}a_X^*𝓕, the second map in each being the canonical (right acyclicity) isomorphism"
-  AlgebraicGeometry.BigFppfSpaceSite.isIso_derivedPushforward_pullback_of_quasicoherent
+  Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_derivedPushforward_pullback_of_quasicoherent
 
-add_to_stacks 0DGQ AlgebraicGeometry.BigFppfSpaceSite.homology_pullback_of_quasicoherent
+add_to_stacks 0DGQ Stacks.AlgebraicGeometry.BigFppfSpaceSite.homology_pullback_of_quasicoherent
 
 end

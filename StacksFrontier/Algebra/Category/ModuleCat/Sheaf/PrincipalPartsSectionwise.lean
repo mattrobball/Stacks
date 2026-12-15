@@ -75,7 +75,7 @@ universe v v₁ u u₁ w₁ w₂ w₃ w₄
 namespace LinearMap
 
 /-- Precomposition with a semilinear map preserves the order of a differential operator. -/
-theorem isDifferentialOperatorOfOrderLE_of_eq_comp
+theorem _root_.Stacks.LinearMap.isDifferentialOperatorOfOrderLE_of_eq_comp
     {R S R' S' : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [CommRing R'] [CommRing S'] [Algebra R' S']
     {M M' N : Type*}
@@ -85,9 +85,9 @@ theorem isDifferentialOperatorOfOrderLE_of_eq_comp
     [Module R N] [Module S N] [IsScalarTower R S N]
     (σ : S →+* S') (hσ : ∀ (g : S) (n : N), g • n = σ g • n)
     (u : M →+ M') (hu : ∀ (g : S) (m : M), u (g • m) = σ g • u m) :
-    ∀ (k : ℕ) {D : M' →ₗ[R'] N} (_ : D.IsDifferentialOperatorOfOrderLE S' k)
+    ∀ (k : ℕ) {D : M' →ₗ[R'] N} (_ : (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S' k))
       {E : M →ₗ[R] N} (_ : ∀ m, E m = D (u m)),
-      E.IsDifferentialOperatorOfOrderLE S k := by
+      (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S k) := by
   intro k
   induction k with
   | zero =>
@@ -101,7 +101,7 @@ theorem isDifferentialOperatorOfOrderLE_of_eq_comp
       simp only [LinearMap.sub_apply, comp_apply, Algebra.lsmul_coe, hE, hu, hσ]
 
 /-- Transport of a universal differential operator along a map of base rings. -/
-theorem existsUnique_comp_eq_of_isUniversal
+theorem _root_.Stacks.LinearMap.existsUnique_comp_eq_of_isUniversal
     {R : Type w₁} {S : Type w₂} {R' S' : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [CommRing R'] [CommRing S'] [Algebra R' S']
     {M : Type w₃} {P : Type w₄} {M' : Type*} {P' : Type (max w₂ w₃ w₄)}
@@ -114,8 +114,8 @@ theorem existsUnique_comp_eq_of_isUniversal
     (hσ : ∀ (g : S) (n : P'), g • n = σ g • n)
     (hρσ : ∀ r : R, σ (algebraMap R S r) = algebraMap R' S' (ρ r))
     (u : M →+ M') (hu : ∀ (g : S) (m : M), u (g • m) = σ g • u m)
-    {k : ℕ} {D : M →ₗ[R] P} (hD : D.IsUniversalDifferentialOperatorOfOrderLE S k)
-    {D' : M' →ₗ[R'] P'} (hD' : D'.IsDifferentialOperatorOfOrderLE S' k) :
+    {k : ℕ} {D : M →ₗ[R] P} (hD : (Stacks.LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D) S k))
+    {D' : M' →ₗ[R'] P'} (hD' : (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D') S' k)) :
     ∃! α : P →ₗ[S] P', ∀ m, α (D m) = D' (u m) := by
   have hRP' : ∀ (r : R) (n : P'), r • n = ρ r • n := by
     intro r n
@@ -127,7 +127,7 @@ theorem existsUnique_comp_eq_of_isUniversal
         dsimp
         rw [← IsScalarTower.algebraMap_smul S r m, hu, hρσ,
           IsScalarTower.algebraMap_smul, map_smul, hRP'] }
-  exact hD.2 E (isDifferentialOperatorOfOrderLE_of_eq_comp σ hσ u hu k hD' (E := E)
+  exact hD.2 E (Stacks.LinearMap.isDifferentialOperatorOfOrderLE_of_eq_comp σ hσ u hu k hD' (E := E)
     (fun _ ↦ rfl))
 
 end LinearMap
@@ -345,7 +345,7 @@ theorem isUniversal_sectionwiseUniversalOperator (X : Cᵒᵖ) :
       IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
     ∃ d : F.obj X →ₗ[O₁.obj X] (sectionwisePrincipalParts φ F k hφ).obj X,
       (∀ x, d x = ((sectionwiseUniversalOperator φ F k hφ).app X).hom x) ∧
-        d.IsUniversalDifferentialOperatorOfOrderLE (O₂.obj X) k :=
+        (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := d) (O₂.obj X) k) :=
   ⟨(sectionData (O₁ := O₁) F k X).op, fun _ ↦ rfl,
     (sectionData (O₁ := O₁) F k X).isUniversal⟩
 
@@ -375,7 +375,7 @@ noncomputable def sectionwisePrincipalPartsData {C : Type u₁} [Category.{v₁}
             IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
           ∃ d : F.obj X →ₗ[O₁.obj X] P.obj X,
             (∀ x, d x = (D.app X).hom x) ∧
-              d.IsUniversalDifferentialOperatorOfOrderLE (O₂.obj X) k := by
+              (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := d) (O₂.obj X) k) := by
   letI : ∀ X : Cᵒᵖ, Algebra (O₁.obj X) (O₂.obj X) := fun X ↦ (φ.app X).hom.toAlgebra
   letI : ∀ X : Cᵒᵖ, Module (O₁.obj X) (F.obj X) :=
     fun X ↦ Module.compHom (F.obj X) (φ.app X).hom

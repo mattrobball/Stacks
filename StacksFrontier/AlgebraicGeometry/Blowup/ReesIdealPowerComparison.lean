@@ -103,7 +103,7 @@ theorem piece_reesGradedModule_natCast (n : ℕ) :
 
 /-- If `F` is coherent, then `⨁ₙ ℐⁿF` is a graded module of finite type over the Rees algebra
 `⨁ₙ ℐⁿ`. -/
-theorem isFiniteType_reesGradedModule_of_isCoherent (hF : F.IsCoherent) :
+theorem isFiniteType_reesGradedModule_of_isCoherent (hF : (Root.SheafOfModules.IsCoherent F)) :
     (reesGradedModule I F).IsFiniteType := by
   have hsheafify : ∀ U : X.Opens,
       HasSheafify ((Opens.grothendieckTopology X).over U) AddCommGrpCat.{u} := fun _ =>

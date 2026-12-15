@@ -18,43 +18,46 @@ computing the left Kan extension, and it preserves sheafification.
   comparison isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ModuleSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ModuleSheaf
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] proetalePostcompose_isContinuous
 
 variable (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
 
 /-- **Inverse image commutes with restriction of coefficients along `Λ → Λ ⧸ I`.** -/
-def restrictQuotientScalarsProetaleModuleInverseImageIso {Z X : Scheme.{u}} (g : Z ⟶ X)
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I))) :
+def restrictQuotientScalarsProetaleModuleInverseImageIso {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I))) :
     (Stacks.ModuleSheaf.restrictQuotientScalars.{u + 1, u, max (u + 1) v w}
-        (Scheme.ProEt.topology Z) Λ I).obj
+        (AlgebraicGeometry.Scheme.ProEt.topology Z) Λ I).obj
         ((proetaleModuleInverseImage.{u, v, w} g (Λ ⧸ I)).obj G) ≅
       (proetaleModuleInverseImage.{u, v, w} g Λ).obj
         ((Stacks.ModuleSheaf.restrictQuotientScalars.{u + 1, u, max (u + 1) v w}
-          (Scheme.ProEt.topology X) Λ I).obj G) := by
+          (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I).obj G) := by
   let bc := Scheme.proetaleBaseChange g
   let adj := ModuleCat.restrictCoextendScalarsAdj.{max (u + 1) w} (Ideal.Quotient.mk I)
   let R := ModuleCat.restrictScalars.{max (u + 1) v w} (Ideal.Quotient.mk I)
-  have : (Scheme.ProEt.topology Z).PreservesSheafification R :=
+  have : (AlgebraicGeometry.Scheme.ProEt.topology Z).PreservesSheafification R :=
     Sheaf.preservesSheafification_of_adjunction _ adj
   have hc : PreservesColimitsOfSize.{u, u + 1} R := adj.leftAdjoint_preservesColimits
   have hcolim (W : Z.ProEtᵒᵖ) : PreservesColimitsOfShape (CostructuredArrow bc.op W) R :=
     @PreservesColimitsOfSize.preservesColimitsOfShape _ _ _ _ _ hc _ _
   exact (sheafCompose _ R).mapIso
       ((proetaleModuleInverseImageIsoSheafPullback.{u, v, w} (Λ ⧸ I) g).app G) ≪≫
-    (bc.sheafPullbackSheafComposeIso (ModuleCat.{max (u + 1) v w} (Λ ⧸ I))
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z) R G).symm ≪≫
-    ((bc.sheafAdjunctionContinuous (ModuleCat.{max (u + 1) v w} Λ) (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z)).leftAdjointUniq
+    ((CategoryTheory.Functor.sheafPullbackSheafComposeIso bc (ModuleCat.{max (u + 1) v w} (Λ ⧸ I))
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z) R G)).symm ≪≫
+    ((bc.sheafAdjunctionContinuous (ModuleCat.{max (u + 1) v w} Λ) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z)).leftAdjointUniq
         (proetaleModuleInverseImageAdjunction.{u, v, w} Λ g)).app _
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

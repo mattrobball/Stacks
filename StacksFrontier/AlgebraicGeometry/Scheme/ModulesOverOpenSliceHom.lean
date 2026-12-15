@@ -60,15 +60,17 @@ slice at an open, not an assertion of any tag.
 * [Stacks Project, Tag 01YB](https://stacks.math.columbia.edu/tag/01YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {T : Scheme.{u}} {G F : T.Modules}
+variable {T : AlgebraicGeometry.Scheme.{u}} {G F : T.Modules}
 
 /-- **A compatible family of linear maps on sections is a morphism of the restrictions to the
 slice of the small Zariski site at an open.**
@@ -130,3 +132,4 @@ theorem exists_over_hom_of_sections (W : T.Opens)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

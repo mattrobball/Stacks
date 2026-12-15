@@ -54,40 +54,42 @@ identification is the induced isomorphism of right derived functors.
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ w₃ w₄ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A A' : Type u} [CommRing A] [CommRing A'] {X X' : Scheme.{u}}
-  (i : X' ⟶ X) (f : X ⟶ Spec (.of A)) (f' : X' ⟶ Spec (.of A')) (φ : A →+* A')
+variable {A A' : Type u} [CommRing A] [CommRing A'] {X X' : AlgebraicGeometry.Scheme.{u}}
+  (i : X' ⟶ X) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of A')) (φ : A →+* A')
 
 /-- The two ring maps `A ⟶ Γ(X', 𝒪_{X'})` of the square agree. -/
-theorem globalSectionsOver_ringHom_comp_eq (h : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) :
-    (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) ≫ i.appTop).hom =
-      ((Scheme.ΓSpecIso (.of A')).inv ≫ f'.appTop).hom.comp φ := by
-  have h' := congrArg Scheme.Hom.appTop h
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at h'
-  rw [Category.assoc, h', ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality]
+theorem globalSectionsOver_ringHom_comp_eq (h : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) ≫ i.appTop).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ f'.appTop).hom.comp φ := by
+  have h' := congrArg AlgebraicGeometry.Scheme.Hom.appTop h
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop] at h'
+  rw [Category.assoc, h', ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rfl
 
 /-- **Global sections of a direct image.** `Γ_A(X, i_* ℱ) = Γ(X', ℱ)` read over `A` through
 `A ⟶ Γ(X, 𝒪_X) ⟶ Γ(X', 𝒪_{X'})`, which by the commutativity of the square is
 `φ^* Γ_{A'}(X', ℱ)`. -/
 def pushforwardGlobalSectionsOverRestrictScalarsIso
-    (h : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) :
-    Scheme.Modules.pushforward i ⋙ globalSectionsOver f ≅
+    (h : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :
+    AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ globalSectionsOver f ≅
       globalSectionsOver f' ⋙ ModuleCat.restrictScalars φ :=
   Functor.isoWhiskerLeft (SheafOfModules.evaluation X'.ringCatSheaf (op ⊤))
-    (ModuleCat.restrictScalarsComp' φ ((Scheme.ΓSpecIso (.of A')).inv ≫ f'.appTop).hom
-      (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) ≫ i.appTop).hom
+    (ModuleCat.restrictScalarsComp' φ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ f'.appTop).hom
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) ≫ i.appTop).hom
       (globalSectionsOver_ringHom_comp_eq i f f' φ h))
 
 /-- The functor `Γ_A(X, i_* -)` is additive. -/
-instance : (Scheme.Modules.pushforward i ⋙ globalSectionsOver f).Additive where
+instance : (AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ globalSectionsOver f).Additive where
   map_add := rfl
 
 /-- The functor `φ^* Γ_{A'}(X', -)` is additive. -/
@@ -103,14 +105,14 @@ variable [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} X'.Mod
 
 /-- A right derived unit on the homotopy category of `Y.Modules` is invertible at a K-injective
 complex. -/
-private theorem isIso_unit_app_of_isKInjective {Y : Scheme.{u}} {H : Type*} [Category H]
+private theorem isIso_unit_app_of_isKInjective {Y : AlgebraicGeometry.Scheme.{u}} {H : Type*} [Category H]
     [HasDerivedCategory.{w₁} Y.Modules]
     (F : HomotopyCategory Y.Modules (ComplexShape.up ℤ) ⥤ H)
     (RF : DerivedCategory Y.Modules ⥤ H) (α : F ⟶ DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso Y.Modules (ComplexShape.up ℤ))]
     (I : CochainComplex Y.Modules ℤ) (hI : I.IsKInjective) :
     IsIso (α.app ((HomotopyCategory.quotient Y.Modules (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F
     (Scheme.Modules.exists_quasiIso_isKInjective Y)).2 DerivedCategory.Qh RF α I hI
 
 omit [HasDerivedCategory X'.Modules] in
@@ -120,11 +122,11 @@ derived categories: for a K-injective complex `I` of `𝒪_{X'}`-modules, the un
 theorem isIso_derivedGlobalSectionsOverUnit_app_pushforward
     (I : CochainComplex X'.Modules ℤ) (hI : I.IsKInjective) :
     IsIso ((derivedGlobalSectionsOverUnit f).app
-      (((Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+      (((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient X'.Modules (ComplexShape.up ℤ)).obj I))) := by
   obtain ⟨J, g, hJ, hg⟩ := Scheme.Modules.exists_quasiIso_isKInjective X
-    (((Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
-  let s : ((Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+    (((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
+  let s : ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).obj
       ((HomotopyCategory.quotient X'.Modules (ComplexShape.up ℤ)).obj I) ⟶
       (HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj J :=
     (HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).map g
@@ -133,14 +135,14 @@ theorem isIso_derivedGlobalSectionsOverUnit_app_pushforward
   have hpre :=
     Stacks.Cohomology.DerivedSectionsLeray.quasiIso_preimageSections_map_pushforward_of_isKInjective
       i.toLRSHom.toShHom f.toLRSHom.toShHom ⊤ I hI J hJ s hs
-  have hres := Functor.quasiIso_mapHomotopyCategory_map (ComplexShape.up ℤ)
-    (ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of A)).inv.hom) _ hpre
+  have hres := CategoryTheory.Functor.quasiIso_mapHomotopyCategory_map (ComplexShape.up ℤ)
+    (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom) _ hpre
   have hΓ : HomotopyCategory.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)
       (((globalSectionsOver f).mapHomotopyCategory (ComplexShape.up ℤ)).map s) :=
     ((HomotopyCategory.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)).arrow_mk_iso_iff
       (Arrow.isoOfNatIso (Functor.mapHomotopyCategoryCompIso (Iso.refl
         (Stacks.Cohomology.DerivedSectionsLeray.preimageSections f.toLRSHom.toShHom ⊤ ⋙
-          ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of A)).inv.hom)) (ComplexShape.up ℤ))
+          ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)) (ComplexShape.up ℤ))
         (Arrow.mk s))).1 hres
   have h₁ := isIso_unit_app_of_isKInjective (homotopyGlobalSectionsOver f)
     (derivedGlobalSectionsOver f) (derivedGlobalSectionsOverUnit f) J hJ
@@ -160,19 +162,19 @@ theorem isIso_derivedGlobalSectionsOverUnit_app_pushforward
   exact (isIso_comp_right_iff _ _).mp h₂
 
 variable (Ri : DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules)
-  (αi : (Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  (αi : (AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Ri)
 
 /-- The comparison exhibiting `Ri_* ⋙ RΓ_A(X, -)` as a right derived functor of
 `Γ_A(X, i_* -)`: the unit of `RΓ_A(X, -)` at a direct image, followed by the image of the unit
 `αi` of `Ri_*`. -/
 def derivedGlobalSectionsOverPushforwardUnit :
-    (Scheme.Modules.pushforward i ⋙ globalSectionsOver f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ globalSectionsOver f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ (Ri ⋙ derivedGlobalSectionsOver f) :=
   Functor.whiskerRight (Functor.mapHomotopyCategoryCompIso
-      (Iso.refl (Scheme.Modules.pushforward i ⋙ globalSectionsOver f)) (ComplexShape.up ℤ)).inv
+      (Iso.refl (AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ globalSectionsOver f)) (ComplexShape.up ℤ)).inv
       DerivedCategory.Qh ≫
-    Functor.whiskerLeft ((Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ))
+    Functor.whiskerLeft ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ))
       (derivedGlobalSectionsOverUnit f) ≫
     Functor.whiskerRight αi (derivedGlobalSectionsOver f)
 
@@ -228,7 +230,7 @@ categories and every right derived functor `Ri_*` of `i_*`, the two functors
 this is the isomorphism they induce. -/
 def derivedGlobalSectionsOverPushforwardRestrictScalarsIso
     [Ri.IsRightDerivedFunctor αi (HomotopyCategory.quasiIso X'.Modules (ComplexShape.up ℤ))]
-    (h : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) :
+    (h : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :
     Ri ⋙ derivedGlobalSectionsOver f ≅
       derivedGlobalSectionsOver f' ⋙ (ModuleCat.restrictScalars φ).mapDerivedCategory :=
   have := isRightDerivedFunctor_derivedGlobalSectionsOverPushforward i f Ri αi
@@ -245,7 +247,7 @@ units of the two right derived functors it is the underived identification
 `Γ_A(X, i_* -) ≅ φ^* Γ_{A'}(X', -)`. -/
 theorem derivedGlobalSectionsOverPushforwardRestrictScalarsIso_fac
     [Ri.IsRightDerivedFunctor αi (HomotopyCategory.quasiIso X'.Modules (ComplexShape.up ℤ))]
-    (h : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) :
+    (h : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :
     derivedGlobalSectionsOverPushforwardUnit i f Ri αi ≫
         Functor.whiskerLeft DerivedCategory.Qh
           (derivedGlobalSectionsOverPushforwardRestrictScalarsIso i f f' φ Ri αi h).hom =
@@ -270,13 +272,13 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 [Stacks, Tag 0A1J] and of [Stacks, Tag 08EU] in this library), at the standard model of the
 derived categories, which is the only model at which that functor is defined. -/
 def derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso
-    (h : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) :
+    (h : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward i.toLRSHom.toShHom :
         DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules) ⋙ derivedGlobalSectionsOver f ≅
       derivedGlobalSectionsOver f' ⋙ (ModuleCat.restrictScalars φ).mapDerivedCategory :=
   let Ri : DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward i.toLRSHom.toShHom
-  let αi : (Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let αi : (AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Ri :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardUnit i.toLRSHom.toShHom
   haveI : Ri.IsRightDerivedFunctor αi (HomotopyCategory.quasiIso X'.Modules (ComplexShape.up ℤ)) :=
@@ -289,3 +291,4 @@ def derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso
 end AlgebraicGeometry
 
 end
+end Stacks

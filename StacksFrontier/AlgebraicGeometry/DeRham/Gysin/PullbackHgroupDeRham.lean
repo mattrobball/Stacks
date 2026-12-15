@@ -32,7 +32,7 @@ composition law of pullback maps moves the result back to `X` and `W`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.UnderlyingAbelianSheaf
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCohomologyDeRham
 open Stacks.DeRhamDirectImage (inverseImageBase toInverseImageBase)
@@ -88,24 +88,24 @@ theorem abelianHgroupMap_eq_of_inverseImageBase (a a' m m' : ℤ) (n : ℕ) (hn 
 /-- **The relative de Rham differential as a morphism of `f⁻¹𝒪_S`-modules**, between the direct
 images of the forms along `(X, 𝒪_X) ⟶ (X, f⁻¹𝒪_S)`. -/
 def deRhamDifferentialInverseImageBase (p : ℕ) :
-    (modulePushforward (toInverseImageBase f)).obj (f.relativeDifferentialForms (p : ℤ)) ⟶
+    (modulePushforward (toInverseImageBase f)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) ⟶
       (modulePushforward (toInverseImageBase f)).obj
-        (f.relativeDifferentialForms ((p + 1 : ℕ) : ℤ)) :=
-  (Scheme.Hom.deRhamComplex f).d p (p + 1)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((p + 1 : ℕ) : ℤ))) :=
+  (AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d p (p + 1)
 
 /-- The underlying morphism of abelian sheaves of `deRhamDifferentialInverseImageBase` is the de
 Rham differential read on abelian sheaves. -/
 theorem forgetModules_map_deRhamDifferentialInverseImageBase (p : ℕ) :
     (forgetModules (inverseImageBase f)).map (deRhamDifferentialInverseImageBase f p) =
-      Scheme.Hom.deRhamDifferentialAbHom f p :=
+      AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p :=
   rfl
 
 /-- **The action of a de Rham differential on cohomology does not depend on the placement
 degree.** -/
 theorem abelianHgroupMap_deRham_eq (a a' m m' : ℤ) (n : ℕ) (hn : m - a = n) (hn' : m' - a' = n)
     (p : ℕ) :
-    abelianHgroupMap X.toRingedSpace a m n hn (Scheme.Hom.deRhamDifferentialAbHom f p) =
-      abelianHgroupMap X.toRingedSpace a' m' n hn' (Scheme.Hom.deRhamDifferentialAbHom f p) :=
+    abelianHgroupMap X.toRingedSpace a m n hn (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) =
+      abelianHgroupMap X.toRingedSpace a' m' n hn' (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) :=
   abelianHgroupMap_eq_of_inverseImageBase f a a' m m' n hn hn'
     (deRhamDifferentialInverseImageBase f p) _ rfl
 
@@ -121,17 +121,17 @@ variable {X W S : Scheme.{u}} (f : X ⟶ S) (G : W ⟶ X) (h : W ⟶ S) (w : G �
 image of `Ω^p_{X/S} ⟶ G_*Ω^p_{W/S}` along `(X, 𝒪_X) ⟶ (X, f⁻¹𝒪_S)`, read as a `G♭`-map for the
 morphism `G♭ : (W, h⁻¹𝒪_S) ⟶ (X, f⁻¹𝒪_S)` of `Stacks.DeRhamBaseChange.inverseImageBaseMap`. -/
 def formsBaseChangeInverseImageBase (p : ℤ) :
-    (modulePushforward (toInverseImageBase f)).obj (f.relativeDifferentialForms p) ⟶
+    (modulePushforward (toInverseImageBase f)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)) ⟶
       (modulePushforward (Stacks.DeRhamBaseChange.inverseImageBaseMap G h f (𝟙 S) w)).obj
-        ((modulePushforward (toInverseImageBase h)).obj (h.relativeDifferentialForms p)) :=
+        ((modulePushforward (toInverseImageBase h)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h p))) :=
   (modulePushforward (toInverseImageBase f)).map (Stacks.Gysin.formsBaseChangeHom G f h (𝟙 S) w p) ≫
     (modulePushforwardComp G.toLRSHom.toShHom (toInverseImageBase f)).hom.app
-      (h.relativeDifferentialForms p) ≫
-    eqToHom (congrArg (fun K => (modulePushforward K).obj (h.relativeDifferentialForms p))
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h p)) ≫
+    eqToHom (congrArg (fun K => (modulePushforward K).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h p)))
       (Stacks.DeRhamBaseChange.toShHom_comp_toInverseImageBase G h f (𝟙 S) w)) ≫
     (modulePushforwardComp (toInverseImageBase h)
       (Stacks.DeRhamBaseChange.inverseImageBaseMap G h f (𝟙 S) w)).inv.app
-      (h.relativeDifferentialForms p)
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h p))
 
 /-- `formsBaseChangeInverseImageBase` is the degree-`p` component of the canonical map of de Rham
 complexes of the square (`Stacks.DeRhamBaseChange.formsPushforward`). -/
@@ -139,20 +139,20 @@ theorem formsBaseChangeInverseImageBase_eq (p : ℕ) :
     formsBaseChangeInverseImageBase f G h w (p : ℤ) =
       Stacks.DeRhamBaseChange.formsPushforward G h f (𝟙 S) w p := by
   have hu := (modulePullbackPushforwardAdjunction G.toLRSHom.toShHom).homEquiv_unit
-    (f.relativeDifferentialForms (p : ℤ)) (h.relativeDifferentialForms (p : ℤ))
-    (Scheme.Hom.relativeDifferentialFormsMap G f h (𝟙 S) w (p : ℤ))
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h (p : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap G f h (𝟙 S) w (p : ℤ))
   refine Eq.trans ?_ ((Stacks.DeRhamBaseChange.formsPushforward_eq G h f (𝟙 S) w p).trans
     (congrArg (_ ≫ ·) (Stacks.DeRhamBaseChange.pushforwardSquareIso_inv_app_eq G h f (𝟙 S) w
       _))).symm
   have he := eqToHom_app (congrArg modulePushforward
     (Stacks.DeRhamBaseChange.toShHom_comp_toInverseImageBase G h f (𝟙 S) w))
-    (h.relativeDifferentialForms (p : ℤ))
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h (p : ℤ)))
   exact congrArg₂ (fun φ t => (modulePushforward (toInverseImageBase f)).map φ ≫
     ((modulePushforwardComp G.toLRSHom.toShHom (toInverseImageBase f)).hom.app
-      (h.relativeDifferentialForms (p : ℤ)) ≫ t ≫
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h (p : ℤ))) ≫ t ≫
     (modulePushforwardComp (toInverseImageBase h)
       (Stacks.DeRhamBaseChange.inverseImageBaseMap G h f (𝟙 S) w)).inv.app
-      (h.relativeDifferentialForms (p : ℤ)))) hu he.symm
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h (p : ℤ))))) hu he.symm
 
 /-- **The canonical map of forms commutes with the de Rham differentials, over the inverse-image
 ringed spaces**: this is the chain map `Stacks.DeRhamBaseChange.deRhamPushforwardChain`. -/
@@ -184,28 +184,28 @@ pullback maps along the two factorizations of `W ⟶ X♭`. -/
 theorem pullbackHgroup_toInverseImageBase_comp_formsBaseChangeHom (a m : ℤ) (n : ℕ)
     (hn : m - a = n) (q : ℤ) :
     pullbackHgroup (CohomologyPullbackComparison.canonical (toInverseImageBase f)) a m n hn
-        (𝟙 ((modulePushforward (toInverseImageBase f)).obj (f.relativeDifferentialForms q))) ≫
+        (𝟙 ((modulePushforward (toInverseImageBase f)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f q)))) ≫
       pullbackHgroup (CohomologyPullbackComparison.canonical G.toLRSHom.toShHom) a m n hn
         (Stacks.Gysin.formsBaseChangeHom G f h (𝟙 S) w q) =
     pullbackHgroup (CohomologyPullbackComparison.canonical
         (Stacks.DeRhamBaseChange.inverseImageBaseMap G h f (𝟙 S) w)) a m n hn
         (formsBaseChangeInverseImageBase f G h w q) ≫
       pullbackHgroup (CohomologyPullbackComparison.canonical (toInverseImageBase h)) a m n hn
-        (𝟙 ((modulePushforward (toInverseImageBase h)).obj (h.relativeDifferentialForms q))) := by
+        (𝟙 ((modulePushforward (toInverseImageBase h)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h q)))) := by
   have h1 := pullbackHgroup_canonical_comp G.toLRSHom.toShHom (toInverseImageBase f) a m n hn
-    (𝟙 ((modulePushforward (toInverseImageBase f)).obj (f.relativeDifferentialForms q)))
+    (𝟙 ((modulePushforward (toInverseImageBase f)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f q))))
     (Stacks.Gysin.formsBaseChangeHom G f h (𝟙 S) w q)
   have h2 := pullbackHgroup_canonical_comp (toInverseImageBase h)
     (Stacks.DeRhamBaseChange.inverseImageBaseMap G h f (𝟙 S) w) a m n hn
     (formsBaseChangeInverseImageBase f G h w q)
-    (𝟙 ((modulePushforward (toInverseImageBase h)).obj (h.relativeDifferentialForms q)))
+    (𝟙 ((modulePushforward (toInverseImageBase h)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h q))))
   have h3 := pullbackHgroup_canonical_congr
     (Stacks.DeRhamBaseChange.toShHom_comp_toInverseImageBase G h f (𝟙 S) w) a m n hn
-    (𝟙 ((modulePushforward (toInverseImageBase f)).obj (f.relativeDifferentialForms q)) ≫
+    (𝟙 ((modulePushforward (toInverseImageBase f)).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f q))) ≫
       (modulePushforward (toInverseImageBase f)).map
         (Stacks.Gysin.formsBaseChangeHom G f h (𝟙 S) w q) ≫
       (modulePushforwardComp G.toLRSHom.toShHom (toInverseImageBase f)).hom.app
-        (h.relativeDifferentialForms q))
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h q)))
   rw [← h1, ← h2, h3]
   congr 1
 
@@ -218,20 +218,20 @@ theorem pullbackHgroup_formsBaseChangeHom_comm_deRham (a m : ℤ) (n : ℕ) (hn 
     (p : ℕ) :
     pullbackHgroup (CohomologyPullbackComparison.canonical G.toLRSHom.toShHom) a m n hn
         (Stacks.Gysin.formsBaseChangeHom G f h (𝟙 S) w (p : ℤ)) ≫
-      abelianHgroupMap W.toRingedSpace a m n hn (Scheme.Hom.deRhamDifferentialAbHom h p) =
-    abelianHgroupMap X.toRingedSpace a m n hn (Scheme.Hom.deRhamDifferentialAbHom f p) ≫
+      abelianHgroupMap W.toRingedSpace a m n hn (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom h p) =
+    abelianHgroupMap X.toRingedSpace a m n hn (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) ≫
       pullbackHgroup (CohomologyPullbackComparison.canonical G.toLRSHom.toShHom) a m n hn
         (Stacks.Gysin.formsBaseChangeHom G f h (𝟙 S) w ((p + 1 : ℕ) : ℤ)) := by
   have := isIso_pullbackHgroup_canonical_id (toInverseImageBase f) a m n hn
-    (f.relativeDifferentialForms (p : ℤ))
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
   exact deRham_pullback_chase _ _ _ _ _ _ _ _ _ _ _ _
     (pullbackHgroup_toInverseImageBase_comp_formsBaseChangeHom f G h w a m n hn (p : ℤ))
     (pullbackHgroup_toInverseImageBase_comp_formsBaseChangeHom f G h w a m n hn
       ((p + 1 : ℕ) : ℤ))
     (pullbackHgroup_toInverseImageBase_abelianHgroupMap h a m n hn
-      (deRhamDifferentialInverseImageBase h p) (Scheme.Hom.deRhamDifferentialAbHom h p) rfl)
+      (deRhamDifferentialInverseImageBase h p) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom h p) rfl)
     (pullbackHgroup_toInverseImageBase_abelianHgroupMap f a m n hn
-      (deRhamDifferentialInverseImageBase f p) (Scheme.Hom.deRhamDifferentialAbHom f p) rfl)
+      (deRhamDifferentialInverseImageBase f p) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) rfl)
     (pullbackHgroup_naturality (CohomologyPullbackComparison.canonical
         (Stacks.DeRhamBaseChange.inverseImageBaseMap G h f (𝟙 S) w))
       a m n hn (deRhamDifferentialInverseImageBase f p) (deRhamDifferentialInverseImageBase h p)

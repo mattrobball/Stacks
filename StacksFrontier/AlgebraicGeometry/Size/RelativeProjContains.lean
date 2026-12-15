@@ -118,9 +118,9 @@ theorem contains_relativeProj (hbase : B.Contains S) {c : Cardinal.{u}} (hc : c 
   have : Nonempty S.affineOpens := ⟨⟨⊥, isAffineOpen_bot S⟩⟩
   have : ∀ U : S.affineOpens, IsOpenImmersion ((relativeProj A).chart U.val U.property) :=
     fun U => isOpenImmersion_chart (relativeProj A) U.val U.property
-  refine B.contains_of_openCover_of_size_le (μ := max S.size (max ℵ₀ c))
+  refine B.contains_of_openCover_of_size_le (μ := max (AlgebraicGeometry.Scheme.size S) (max ℵ₀ c))
     (max_lt hbase (max_lt B.aleph0_lt_cutoff hc))
-    (S.mk_affineOpens_le_size.trans (le_max_left _ _))
+    ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size S).trans (le_max_left _ _))
     (fun U : S.affineOpens => (relativeProj A).chart U.val U.property)
     (fun x => ⟨(chartCover A (relativeProj A)).idx x,
       (chartCover A (relativeProj A)).covers x⟩)

@@ -47,7 +47,7 @@ universe u
 /-- If `f` is a nonzerodivisor and `f^m · I = f^n · J` as ideals, then `J` is principal as soon
 as `I` is: a generator of `J` is the element whose product with `f^n` is `f^m` times a generator
 of `I`. -/
-public theorem Ideal.isPrincipal_of_pow_mul_eq {A : Type u} [CommRing A] {f : A}
+public theorem _root_.Stacks.Ideal.isPrincipal_of_pow_mul_eq {A : Type u} [CommRing A] {f : A}
     (hf : f ∈ nonZeroDivisors A) {I J : Ideal A} {m n : ℕ}
     (h : Ideal.span {f ^ m} * I = Ideal.span {f ^ n} * J)
     (hI : I.IsPrincipal) : J.IsPrincipal := by

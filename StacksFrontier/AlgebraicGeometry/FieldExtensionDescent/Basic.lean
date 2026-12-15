@@ -60,6 +60,7 @@ The ample half of [Stacks, Tag 0BDE] rests on the descent of ampleness along a f
 * [Stacks Project, Tag 00QP](https://stacks.math.columbia.edu/tag/00QP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -67,10 +68,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The underlying space of a scheme that is the image of a scheme with quasi-compact space is
 itself quasi-compact. -/
-public theorem compactSpace_of_surjective {Y X : Scheme.{u}} (p : Y ⟶ X) [Surjective p]
+public theorem compactSpace_of_surjective {Y X : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.Surjective p]
     [CompactSpace Y] : CompactSpace X :=
   ⟨by
     rw [← Set.image_univ_of_surjective p.surjective]
@@ -82,87 +84,87 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Faithful
 
 /-- The morphism of spectra induced by a faithfully flat algebra is surjective. -/
 public instance surjective_SpecMap_algebraMap :
-    Surjective (Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
-  ((flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap R S))).2
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
+  ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap R S))).2
     (RingHom.faithfullyFlat_algebraMap_iff.mpr ‹Module.FaithfullyFlat R S›)).2
 
 /-- The morphism of spectra induced by a faithfully flat algebra is flat. -/
 public instance flat_SpecMap_algebraMap :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
-  ((flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap R S))).2
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
+  ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap R S))).2
     (RingHom.faithfullyFlat_algebraMap_iff.mpr ‹Module.FaithfullyFlat R S›)).1
 
 /-- The morphism of spectra induced by a faithfully flat algebra is an fpqc covering: surjective,
 flat and quasi-compact. -/
 public theorem surjective_inf_flat_inf_quasiCompact_SpecMap_algebraMap :
-    ((@Surjective ⊓ @Flat) ⊓ @QuasiCompact : MorphismProperty Scheme)
-      (Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
+    ((@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat) ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
   ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
 
 /-- Being locally of finite type descends along the base change by a faithfully flat algebra. -/
 public theorem locallyOfFiniteType_of_faithfullyFlat_baseChange
-    (h : LocallyOfFiniteType
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
-    LocallyOfFiniteType f :=
+    (h : AlgebraicGeometry.LocallyOfFiniteType
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
+    AlgebraicGeometry.LocallyOfFiniteType f :=
   MorphismProperty.of_pullback_snd_of_descendsAlong
-    (P := @LocallyOfFiniteType) (Q := (@Surjective ⊓ @Flat) ⊓ @QuasiCompact)
+    (P := @AlgebraicGeometry.LocallyOfFiniteType) (Q := (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat) ⊓ @AlgebraicGeometry.QuasiCompact)
     surjective_inf_flat_inf_quasiCompact_SpecMap_algebraMap h
 
 /-- If the base change of a scheme along a faithfully flat algebra is quasi-compact over the
 larger ring, then the scheme has quasi-compact underlying space. -/
 public theorem compactSpace_of_faithfullyFlat_baseChange
-    (h : QuasiCompact (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
+    (h : AlgebraicGeometry.QuasiCompact (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
     CompactSpace X :=
   have := h.compactSpace_of_compactSpace
-    (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))
-  compactSpace_of_surjective (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R S))))
+    (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))
+  compactSpace_of_surjective (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))
 
 /-- Quasi-compactness of a morphism to an affine scheme descends along the base change by a
 faithfully flat algebra. -/
 @[ega "IV 2.7.3" "(i), special case"]
 public theorem quasiCompact_of_faithfullyFlat_baseChange
-    (h : QuasiCompact (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
-    QuasiCompact f :=
+    (h : AlgebraicGeometry.QuasiCompact (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
+    AlgebraicGeometry.QuasiCompact f :=
   have : CompactSpace X := compactSpace_of_faithfullyFlat_baseChange f h
-  (quasiCompact_iff_compactSpace f).mpr this
+  (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mpr this
 
 end FaithfullyFlat
 
 section FieldExtension
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Being locally of finite type descends from a field extension. This is the first assertion of
 the proof of [Stacks, Tag 0BDE]. -/
 public theorem locallyOfFiniteType_of_fieldExtension
-    (h : LocallyOfFiniteType (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    LocallyOfFiniteType f :=
+    (h : AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    AlgebraicGeometry.LocallyOfFiniteType f :=
   locallyOfFiniteType_of_faithfullyFlat_baseChange f h
 
 /-- A scheme over a field has quasi-compact underlying space as soon as its base change to some
 extension field is quasi-compact over that field. -/
 public theorem compactSpace_of_fieldExtension
-    (h : QuasiCompact (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (h : AlgebraicGeometry.QuasiCompact (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     CompactSpace X :=
   compactSpace_of_faithfullyFlat_baseChange f h
 
 /-- Quasi-compactness descends from a field extension. This is the second assertion of the proof
 of [Stacks, Tag 0BDE]. -/
 public theorem quasiCompact_of_fieldExtension
-    (h : QuasiCompact (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    QuasiCompact f :=
+    (h : AlgebraicGeometry.QuasiCompact (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    AlgebraicGeometry.QuasiCompact f :=
   quasiCompact_of_faithfullyFlat_baseChange f h
 
 /-- Being of finite type — locally of finite type and quasi-compact — descends from a field
 extension. This is the finite-type half of [Stacks, Tag 0BDE]; the other half is the descent of
 a relatively ample invertible sheaf. -/
 public theorem locallyOfFiniteType_and_quasiCompact_of_fieldExtension
-    (h : LocallyOfFiniteType (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-      QuasiCompact (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    LocallyOfFiniteType f ∧ QuasiCompact f :=
+    (h : AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+      AlgebraicGeometry.QuasiCompact (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f :=
   ⟨locallyOfFiniteType_of_fieldExtension k K f h.1, quasiCompact_of_fieldExtension k K f h.2⟩
 
 end FieldExtension
@@ -170,3 +172,4 @@ end FieldExtension
 end AlgebraicGeometry
 
 end
+end Stacks

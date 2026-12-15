@@ -34,6 +34,7 @@ The equivalence of (1) and (2) is
 * [Stacks Project, Tag 0BAD](https://stacks.math.columbia.edu/tag/0BAD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -41,8 +42,10 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- For irreducible schemes `X` and `Y` locally of finite presentation over `S`, with generic
 points `x` and `y`, the following are equivalent: `X` and `Y` are `S`-birational (isomorphic in
@@ -51,9 +54,9 @@ opens of `X` and `Y` which are isomorphic over `S`; `x` and `y` map to the same 
 and the local rings `𝒪_{X, x}` and `𝒪_{Y, y}` are isomorphic as `𝒪_{S, s}`-algebras. -/
 @[stacks 0BAD "Conditions (1), (2) and (3) of the lemma, with (1) the `S`-birationality of Tag
 0A20."]
-theorem dominantBirationalOver_tfae_generic_stalk_iso {S X Y : Scheme.{u}} [X.Over S] [Y.Over S]
+theorem dominantBirationalOver_tfae_generic_stalk_iso {S X Y : AlgebraicGeometry.Scheme.{u}} [X.Over S] [Y.Over S]
     [IrreducibleSpace X] [IrreducibleSpace Y]
-    [LocallyOfFinitePresentation (X ↘ S)] [LocallyOfFinitePresentation (Y ↘ S)] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation (X ↘ S)] [AlgebraicGeometry.LocallyOfFinitePresentation (Y ↘ S)] :
     List.TFAE
       [DominantBirationalOver S X Y,
         ∃ (U : X.Opens) (V : Y.Opens),
@@ -74,3 +77,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

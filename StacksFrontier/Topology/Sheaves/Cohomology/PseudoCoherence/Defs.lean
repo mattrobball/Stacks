@@ -54,7 +54,7 @@ cohomology above degree `m` and surjective in degree `m`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace.PseudoCoherence
 
@@ -64,7 +64,7 @@ variable {X : RingedSpace.{u, u}}
 
 /-- Restriction of module sheaves to an open subspace of a ringed space. -/
 @[implicit_reducible]
-def restrictModules (X : RingedSpace.{u, v}) (U : Opens X.carrier) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules (X : RingedSpace.{u, v}) (U : Opens X.carrier) :
     OXMod.{u, v} X ⥤ OXMod.{u, v} (X.restrict U.isOpenEmbedding) :=
   letI : (U.isOpenEmbedding.functor).IsContinuous
       (Opens.grothendieckTopology (X.restrict U.isOpenEmbedding).carrier)
@@ -74,49 +74,49 @@ def restrictModules (X : RingedSpace.{u, v}) (U : Opens X.carrier) :
     (𝟙 (structureSheafOfRings (X.restrict U.isOpenEmbedding)))
 
 /-- Restriction of module sheaves to an open subspace preserves zero morphisms. -/
-instance (X : RingedSpace.{u, v}) (U : Opens X.carrier) :
-    (restrictModules.{u, v} X U).PreservesZeroMorphisms where
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.instPreservesZeroMorphismsOXModRestrictCommRingCatRestrictModules (X : RingedSpace.{u, v}) (U : Opens X.carrier) :
+    (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u, v} X U).PreservesZeroMorphisms where
   map_zero _ _ := by
     ext
     rfl
 
 /-- Restrict a complex of modules to the open ringed subspace `U`. -/
 @[implicit_reducible]
-def restrictComplex (E : CochainComplex (OXMod.{u, u} X) ℤ) (U : Opens X.carrier) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictComplex (E : CochainComplex (OXMod.{u, u} X) ℤ) (U : Opens X.carrier) :
     CochainComplex (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ :=
-  ((restrictModules.{u, u} X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E
+  ((Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u, u} X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E
 
 /-- A complex is `m`-pseudo-coherent if every point has a neighbourhood on which
 it admits a strictly perfect approximation in degrees at least `m`. -/
-abbrev IsPseudoCoherentComplexFrom (E : CochainComplex (OXMod.{u, u} X) ℤ) (m : ℤ) : Prop :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom (E : CochainComplex (OXMod.{u, u} X) ℤ) (m : ℤ) : Prop :=
   ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
     ∃ P : CochainComplex (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ,
       IsStrictlyPerfect P ∧
-      ∃ α : P ⟶ restrictComplex E U,
+      ∃ α : P ⟶ Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictComplex E U,
         (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j)) ∧
         Epi (HomologicalComplex.homologyMap α m)
 
 /-- A complex is pseudo-coherent if it is `m`-pseudo-coherent for every integer `m`. -/
-abbrev IsPseudoCoherentComplex (E : CochainComplex (OXMod.{u, u} X) ℤ) : Prop :=
-  ∀ m : ℤ, IsPseudoCoherentComplexFrom E m
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplex (E : CochainComplex (OXMod.{u, u} X) ℤ) : Prop :=
+  ∀ m : ℤ, Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom E m
 
 /-- An object of the derived category is `m`-pseudo-coherent if it has an
 `m`-pseudo-coherent complex representative. -/
-abbrev IsPseudoCoherentFrom [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentFrom [HasDerivedCategory.{d} (OXMod.{u, u} X)]
     (E : DerivedCategory (OXMod.{u, u} X)) (m : ℤ) : Prop :=
   ∃ K : CochainComplex (OXMod.{u, u} X) ℤ,
-    IsPseudoCoherentComplexFrom K m ∧ Nonempty (DerivedCategory.Q.obj K ≅ E)
+    Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom K m ∧ Nonempty (DerivedCategory.Q.obj K ≅ E)
 
 /-- An object of the derived category is pseudo-coherent if it has a
 pseudo-coherent complex representative. -/
-abbrev IsPseudoCoherent [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent [HasDerivedCategory.{d} (OXMod.{u, u} X)]
     (E : DerivedCategory (OXMod.{u, u} X)) : Prop :=
   ∃ K : CochainComplex (OXMod.{u, u} X) ℤ,
-    IsPseudoCoherentComplex K ∧ Nonempty (DerivedCategory.Q.obj K ≅ E)
+    Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplex K ∧ Nonempty (DerivedCategory.Q.obj K ≅ E)
 
 /-- Modules over the slice sheaf of rings `(structureSheafOfRings X).over U` are equivalent to
 modules on the restricted ringed space `X.restrict U.isOpenEmbedding`. -/
-def sheafOfModulesEquivRestrict (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
     SheafOfModules.{u} ((structureSheafOfRings X).over U) ≌
       OXMod.{u, u} (X.restrict U.isOpenEmbedding) :=
   Opens.sheafOfModulesEquivOver U (structureSheafOfRings X)

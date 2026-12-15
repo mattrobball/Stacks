@@ -148,18 +148,20 @@ refuted there.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
     (Z' : ClosedSubspaces B S hS X'.obj) (g : X ⟶ X')
     (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -204,11 +206,11 @@ noncomputable def structureModuleFMap :
       (SheafOfModules.unit (structureRingSheaf B S hS X')) where
   app d s := chartDiagramPullback B S hS g d s
   naturality d d' i j hij s := by
-    have hcomm : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hcomm : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X'.obj).map j)).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS X.obj).map i)).op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, ← Functor.map_comp,
         ← Functor.map_comp, hij]
@@ -398,3 +400,4 @@ theorem isIso_conormalMap_of_epi_idealSheafMap_of_mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

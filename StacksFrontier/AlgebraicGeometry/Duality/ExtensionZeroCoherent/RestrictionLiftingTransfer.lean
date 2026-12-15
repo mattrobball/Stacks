@@ -29,9 +29,10 @@ transfers the dévissage of that tag needs on top of
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open InverseSequence
 
 universe v u u' u''
@@ -79,3 +80,4 @@ public lemma RestrictionLifting.of_iso_target {F : ℕᵒᵖ ⥤ 𝒟} {R : 𝒟
 end CategoryTheory
 
 end
+end Stacks

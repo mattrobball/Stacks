@@ -37,23 +37,25 @@ the second is its conjugate under the derived adjunctions `Lg_! ⊣ g⁻¹`, `L(
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
   (alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
     exists_quasiIso_isKInjective_of_isGrothendieckAbelian)
 open Stacks.Cohomology.SupportedComplexes (derivedAdjunctionOfExactLeftAdjoint)
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (hf : AlgebraicStacks.IsFlat B S hS f)
 
@@ -125,19 +127,19 @@ def derivedRestrictionBaseChangeIso
       haveI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
           (associatedTopology B S hS 𝒳.val.val.p B.topology)
           (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-        Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+        CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
       (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
           (associatedTopology B S hS 𝒳.val.val.p B.topology)
           (associatedTopology B S hS 𝒴.val.val.p B.topology)).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
     (αf' : haveI := isCocontinuous_subsiteFunctor B S hS f hf
-      haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
           (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).Additive :=
-        Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-      ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+        CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -172,13 +174,13 @@ def derivedRestrictionBaseChangeIso
   haveI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
       (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-  haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+  haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
     AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
     (inclusionTopology B S hS 𝒴)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
   Stacks.Cohomology.UnboundedComplexes.derivedBaseChangeIsoOfUnit
     (subsiteRestriction B S hS 𝒳.val.val.p B.topology (flatObject B S hS 𝒳.val))
     (subsiteRestriction B S hS 𝒴.val.val.p B.topology (flatObject B S hS 𝒴.val))
@@ -199,7 +201,7 @@ abbrev derivedAbelianDirectImage :
   haveI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
       (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
     ((f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
@@ -217,19 +219,19 @@ abbrev derivedAbelianSubsiteDirectImage :
     DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (inclusionTopology B S hS 𝒴) AddCommGrpCat.{u + 1}) :=
   haveI := isCocontinuous_subsiteFunctor B S hS f hf
-  haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+  haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
     AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
     (inclusionTopology B S hS 𝒴)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
-    (((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
-  (((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+  (((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -242,7 +244,7 @@ abbrev derivedAbelianDirectImageUnit :
     haveI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p B.topology)
         (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
     (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p B.topology)
         (associatedTopology B S hS 𝒴.val.val.p B.topology)).mapHomotopyCategory
@@ -252,7 +254,7 @@ abbrev derivedAbelianDirectImageUnit :
   haveI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
       (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
     ((f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
@@ -267,31 +269,31 @@ abbrev derivedAbelianDirectImageUnit :
 /-- The comparison exhibiting `derivedAbelianSubsiteDirectImage` as a right derived functor. -/
 abbrev derivedAbelianSubsiteDirectImageUnit :
     haveI := isCocontinuous_subsiteFunctor B S hS f hf
-    haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
       AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
       (inclusionTopology B S hS 𝒴)).Additive :=
-      Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-    ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+      CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
       AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
       (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ derivedAbelianSubsiteDirectImage B S hS f hf :=
   haveI := isCocontinuous_subsiteFunctor B S hS f hf
-  haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+  haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
     AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
     (inclusionTopology B S hS 𝒴)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
-    (((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
-  (((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+  (((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -308,7 +310,7 @@ abbrev derivedAbelianInverseImage :
         AddCommGrpCat.{u + 1}) :=
   haveI := (isContinuous_and_isCocontinuous_homFunctor B S hS f).1
   haveI := (isContinuous_and_isCocontinuous_homFunctor B S hS f).2
-  haveI := Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
+  haveI := CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
     (associatedTopology B S hS 𝒳.val.val.p B.topology)
     (associatedTopology B S hS 𝒴.val.val.p B.topology) f.hom.hom.toFunctor
   (f.hom.hom.toFunctor.sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -322,11 +324,11 @@ abbrev derivedAbelianSubsiteInverseImage :
       DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) AddCommGrpCat.{u + 1}) :=
   haveI := isContinuous_subsiteFunctor B S hS f hf
   haveI := isCocontinuous_subsiteFunctor B S hS f hf
-  haveI := Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
+  haveI := CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
     (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴)
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf))
-  ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+  ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
     (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴)).mapDerivedCategory
 
@@ -353,30 +355,30 @@ def derivedLowerShriekBaseChangeIso :
   haveI := (isContinuous_and_isCocontinuous_homFunctor B S hS f).2
   haveI := isContinuous_subsiteFunctor B S hS f hf
   haveI := isCocontinuous_subsiteFunctor B S hS f hf
-  haveI := Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
+  haveI := CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
     (associatedTopology B S hS 𝒳.val.val.p B.topology)
     (associatedTopology B S hS 𝒴.val.val.p B.topology) f.hom.hom.toFunctor
-  haveI := Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
+  haveI := CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isCocontinuous
     (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴)
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf))
   haveI : (f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
       (associatedTopology B S hS 𝒴.val.val.p B.topology)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-  haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+  haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
     AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
     (inclusionTopology B S hS 𝒴)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
     ((f.hom.hom.toFunctor.sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
       (associatedTopology B S hS 𝒴.val.val.p B.topology)).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
-    (((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -388,7 +390,7 @@ def derivedLowerShriekBaseChangeIso :
     (derivedAbelianDirectImage B S hS f) (derivedAbelianDirectImageUnit B S hS f)
     exists_quasiIso_isKInjective_of_isGrothendieckAbelian
   let adjf' := derivedAdjunctionOfExactLeftAdjoint
-    ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafAdjunctionCocontinuous AddCommGrpCat.{u + 1}
       (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴))
     (derivedAbelianSubsiteDirectImage B S hS f hf)
@@ -401,3 +403,5 @@ def derivedLowerShriekBaseChangeIso :
       (derivedAbelianSubsiteDirectImageUnit B S hS f hf))
 
 end AlgebraicGeometry.Stack.FlatFppf
+end
+end Stacks

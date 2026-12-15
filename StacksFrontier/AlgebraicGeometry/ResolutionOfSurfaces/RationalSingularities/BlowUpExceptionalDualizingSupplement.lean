@@ -19,9 +19,10 @@ Results about `AlgebraicGeometry.BlowUpDualizing.exceptionalDualizingModule`, th
 of a local ring `A`, that need imports beyond those of the file defining it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor cohomologyDeltaFunctor_functor)
@@ -31,6 +32,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -44,12 +46,12 @@ complex on the blowup `X`, then the module `ω_E = H¹(a(ω_X))` on the exceptio
 at the closed immersion `i`. -/
 theorem isDualizingModule_exceptionalDualizingModule (ωX : (blowUpScheme A).Modules)
     [ωX.IsQuasicoherent] (n : ℤ)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingComplex
         ((DerivedCategory.singleFunctor (blowUpScheme A).Modules n).obj ωX)) :
-    letI : IsLocallyNoetherian (exceptionalCurve A) := isLocallyNoetherian_exceptionalCurve A
+    letI : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve A) := isLocallyNoetherian_exceptionalCurve A
     Stacks.Duality.IsDualizingModule (exceptionalDualizingModule A ωX) := by
-  have : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
   exact Stacks.Divisors.isDualizingModule_homologyOne_derivedSheafHomExactSupport
     (exceptionalIdeal (centre A)) ωX n hωX
 
@@ -87,7 +89,7 @@ isomorphism of modules on `E`, in place of the `n`-indexed curve vanishing carri
 `AlgebraicGeometry.BlowUpDualizing.isZero_firstCohomology_dualizingTwist_of_normalized`. -/
 theorem isZero_firstCohomology_dualizingTwist_of_exceptionalDualizingIso
     (ωX : (blowUpScheme S.A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
       Stacks.Duality.IsDualizingModule ωX)
     (e : exceptionalDualizingModule S.A ωX ≅ Stacks.Duality.dualizingSheafOverField
       (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
@@ -95,8 +97,8 @@ theorem isZero_firstCohomology_dualizingTwist_of_exceptionalDualizingIso
     (n : ℕ) :
     IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor 1).obj
       (schemeTwist S.A ωX n)) := by
-  have : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
-  have : IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+  have : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
   obtain ⟨m, hm⟩ := hωX.2
   have : ωX.IsQuasicoherent :=
     (((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (blowUpScheme S.A) ωX).out 1 2
@@ -112,3 +114,4 @@ end OverResidueField
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

@@ -218,7 +218,7 @@ public theorem solution (R : Type u) [CommRing R] [Small.{v} R] (M : Type v) [Ad
     obtain ⟨P', _, _, _, f', g, hfg, key⟩ :=
       exists_factorization_forall_rTensor_eq_zero (fun α : relIndex f => stdFP R α.2.2.1)
         (H (relIndex f) _) f (fun α => (α.2.2.2 : P ⊗[R] stdFP R α.2.2.1)) fun α => α.2.2.2.property
-    have hdom : f'.Dominates f := by
+    have hdom : (LinearMap.Dominates f' f) := by
       rw [LinearMap.dominates_iff_forall_finitePresentation]
       intro Q _ _ _ z hz
       obtain ⟨n, m, c, ⟨e⟩⟩ := exists_linearEquiv_stdFP R Q
@@ -333,7 +333,7 @@ Proposition 059E — if and only if for every family `(Q α)` of `R`-modules the
 `M ⊗[R] (∀ α, Q α) → ∀ α, M ⊗[R] Q α` is injective. -/
 @[stacks 059M "Mittag-Leffler is spelled out inline as condition (1) of 059E; test data in the
 universe of `M`, as in 059J and 059K, whence `Small.{v} R`. See the module docstring."]
-public theorem Module.mittagLeffler_iff_piRightHom_injective (R : Type u) [CommRing R]
+public theorem _root_.Stacks.Module.mittagLeffler_iff_piRightHom_injective (R : Type u) [CommRing R]
     [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M] :
     (∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
         (f : P →ₗ[R] M), ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q)

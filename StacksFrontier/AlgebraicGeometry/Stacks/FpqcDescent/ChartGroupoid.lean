@@ -24,28 +24,30 @@ isomorphism `Q ×_Y T ≅ T ×_Y Q` of fibre products of the site, over `T ×_Y 
   action.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Functor CategoryTheory.TwoFibreProductOver.DiagonalFibre
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Functor CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack.ChartAction
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   [𝒳.val.p.IsFibered] {U W P T Y : BigFppfOver B S hS} {R : Sieve U}
-  (D : SieveDescentDatum 𝒳.val.p R) {f : W ⟶ U} (hf : R.arrows f)
+  (D : CategoryTheory.Functor.SieveDescentDatum 𝒳.val.p R) {f : W ⟶ U} (hf : R.arrows f)
   {g : Over P ⥤ 𝒳.val.obj} (hg : g ⋙ 𝒳.val.p = Over.forget P) (pr₁ : T ⟶ W) (pr₂ : T ⟶ P)
   {q₁ : Y ⟶ U} {q₂ : Y ⟶ P} {g' : T ⟶ Y}
   (hg₁ : g' ≫ q₁ = pr₁ ≫ f) (hg₂ : g' ≫ q₂ = pr₂)
   {Q : BigFppfOver B S hS} {π : Q ⟶ T}
   (e : yoneda.obj Q ≅ chartPresheaf 𝒳 D hf hg pr₁ pr₂)
-  (he : e.hom ≫ OverShriek.presheafToYoneda _ = yoneda.map π)
+  (he : e.hom ≫ CategoryTheory.OverShriek.presheafToYoneda _ = yoneda.map π)
 
 include hg₁ hg₂ in
 /-- Two arrows into `T` that agree after `g'` agree after `pr₁ ≫ f` and after `pr₂`. -/
@@ -97,14 +99,14 @@ lemma actY_congr {Z : BigFppfOver B S hS} {q q' : Z ⟶ Q} {t t' : Z ⟶ T} (hq 
   rfl
 
 /-- The morphism `Q ×_Y T ⟶ T ×_Y Q` of the action: `(q, t) ↦ (q ≫ π, q · t)`. -/
-noncomputable def chartIsoHom : pullback (π ≫ g') g' ⟶ pullback g' (π ≫ g') :=
+noncomputable def chartIsoHom : Limits.pullback (π ≫ g') g' ⟶ Limits.pullback g' (π ≫ g') :=
   pullback.lift (pullback.fst _ _ ≫ π)
     (actY 𝒳 D hf hg pr₁ pr₂ hg₁ hg₂ e he (pullback.fst _ _) (pullback.snd _ _)
       pullback.condition)
     (by rw [Category.assoc, pullback.condition, ← Category.assoc _ π g', actY_comp_π])
 
 /-- The morphism `T ×_Y Q ⟶ Q ×_Y T` of the action: `(t, q) ↦ (q · t, q ≫ π)`. -/
-noncomputable def chartIsoInv : pullback g' (π ≫ g') ⟶ pullback (π ≫ g') g' :=
+noncomputable def chartIsoInv : Limits.pullback g' (π ≫ g') ⟶ Limits.pullback (π ≫ g') g' :=
   pullback.lift
     (actY 𝒳 D hf hg pr₁ pr₂ hg₁ hg₂ e he (pullback.snd _ _) (pullback.fst _ _)
       pullback.condition.symm)
@@ -112,7 +114,7 @@ noncomputable def chartIsoInv : pullback g' (π ≫ g') ⟶ pullback (π ≫ g')
     (by rw [← Category.assoc _ π g', actY_comp_π, pullback.condition, Category.assoc])
 
 /-- **The isomorphism of fibre products defined by the action on the chart.** -/
-noncomputable def chartIso : pullback (π ≫ g') g' ≅ pullback g' (π ≫ g') where
+noncomputable def chartIso : Limits.pullback (π ≫ g') g' ≅ Limits.pullback g' (π ≫ g') where
   hom := chartIsoHom 𝒳 D hf hg pr₁ pr₂ hg₁ hg₂ e he
   inv := chartIsoInv 𝒳 D hf hg pr₁ pr₂ hg₁ hg₂ e he
   hom_inv_id := by
@@ -152,11 +154,11 @@ action is a descent datum on the quasi-affine `π` relative to the fpqc covering
 effective: there are a scheme `W₀` over `Y`, a Cartesian square exhibiting `Q` as `T ×_Y W₀`, and
 the invariance of the projection `Q ⟶ W₀` under the action, read on points of the site. -/
 theorem exists_descended_chart
-    [Surjective ((BigFppfOver.toScheme B S hS).map g')]
-    [Flat ((BigFppfOver.toScheme B S hS).map g')]
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map g')]
-    (hπ : _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π)) :
-    ∃ (W₀ : Scheme.{u}) (i : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj Y)
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g')]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g')]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g')]
+    (hπ : AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π)) :
+    ∃ (W₀ : AlgebraicGeometry.Scheme.{u}) (i : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj Y)
       (k : (BigFppfOver.toScheme B S hS).obj Q ⟶ W₀),
       IsPullback ((BigFppfOver.toScheme B S hS).map π) k
         ((BigFppfOver.toScheme B S hS).map g') i ∧
@@ -186,7 +188,7 @@ theorem exists_descended_chart
     intro Z a b h
     simp only [Functor.mapIso_hom, ← F.map_comp, hθ, chartIso]
     rw [lift_chartIsoHom_snd]
-  have hsq1lift : ∀ {Z : Scheme.{u}} {Z' : BigFppfOver B S hS} (u : Z ⟶ F.obj Z') (a : Z' ⟶ Q)
+  have hsq1lift : ∀ {Z : AlgebraicGeometry.Scheme.{u}} {Z' : BigFppfOver B S hS} (u : Z ⟶ F.obj Z') (a : Z' ⟶ Q)
       (b : Z' ⟶ T) (h : a ≫ π ≫ g' = b ≫ g') (x : Z ⟶ F.obj Q) (y : Z ⟶ F.obj T)
       (h' : x ≫ F.map π ≫ F.map g' = y ≫ F.map g'), x = u ≫ F.map a → y = u ≫ F.map b →
       sq1.lift x y h' = u ≫ F.map (pullback.lift a b h) := by
@@ -195,7 +197,7 @@ theorem exists_descended_chart
     refine sq1.hom_ext ?_ ?_
     · rw [sq1.lift_fst, Category.assoc, ← F.map_comp, pullback.lift_fst]
     · rw [sq1.lift_snd, Category.assoc, ← F.map_comp, pullback.lift_snd]
-  have hassoc : ∀ ⦃Z : Scheme.{u}⦄ (ξ : Z ⟶ F.obj (pullback (π ≫ g') g'))
+  have hassoc : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (ξ : Z ⟶ F.obj (Limits.pullback (π ≫ g') g'))
       (y : Z ⟶ F.obj T)
       (h₁ : (ξ ≫ (F.mapIso θ).hom ≫ F.map (pullback.snd g' (π ≫ g'))) ≫ F.map π ≫ F.map g' =
         y ≫ F.map g')
@@ -246,3 +248,4 @@ theorem exists_descended_chart
 end AlgebraicGeometry.Stack.ChartAction
 
 end
+end Stacks

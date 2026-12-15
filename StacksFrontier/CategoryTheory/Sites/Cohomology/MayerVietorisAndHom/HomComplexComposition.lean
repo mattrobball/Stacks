@@ -66,7 +66,7 @@ the compatibility with the differentials free of transport terms.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 open CochainComplex.HomComplex
 open Stacks.Cohomology.InternalHom
 
@@ -586,7 +586,7 @@ private noncomputable def compositionPresheaf
 
 /-- There is a composition morphism for every three complexes of `O`-modules. -/
 theorem exists_composition : Nonempty (CompositionConstruction X) :=
-  ⟨{ comp := fun K L M => sheafifyLift X (compositionPresheaf X K L M)
+  ⟨{ comp := fun K L M => RingedSite.sheafifyLift X (compositionPresheaf X K L M)
      comp_tmul := by
        intro K L M U p q r s hrs hsp β γ x
        unfold tensorTotalSection

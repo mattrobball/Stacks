@@ -111,15 +111,17 @@ carry them; so the conclusion of Stacks 082H is not assembled here either.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -179,7 +181,7 @@ theorem exists_isPullback_comparison_of_etaleChart
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ Zu Z : BigFppfOver B S hS}
     (k₁ : P ⟶ yoneda.obj Y₀) (ν : Zu ⟶ Y₀) {τ : Z ⟶ Y₀} (b : yoneda.obj Z ⟶ P)
     (hτ : yoneda.map τ = b ≫ k₁) :
-    ∃ c : yoneda.obj (pullback τ ν) ⟶ pullback (yoneda.map ν) k₁,
+    ∃ c : yoneda.obj (Limits.pullback τ ν) ⟶ Limits.pullback (yoneda.map ν) k₁,
       IsPullback (yoneda.map (pullback.fst τ ν)) c b (pullback.snd (yoneda.map ν) k₁) ∧
       c ≫ pullback.fst (yoneda.map ν) k₁ = yoneda.map (pullback.snd τ ν) := by
   have hsq1 : IsPullback (yoneda.map (pullback.fst τ ν)) (yoneda.map (pullback.snd τ ν))
@@ -210,9 +212,9 @@ comparison morphism has it as a base change of `b`, and the form is multiplicati
 theorem exists_etale_comparison_of_etale_site_hom
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ Zu Z₁ Z : BigFppfOver B S hS}
     (k₁ : P ⟶ yoneda.obj Y₀) (ν : Zu ⟶ Y₀) {τ : Z ⟶ Y₀} {b : yoneda.obj Z ⟶ P}
-    (hbE : IsEtale B S hS b) (hτ : yoneda.map τ = b ≫ k₁) (η : Z₁ ⟶ pullback τ ν)
+    (hbE : IsEtale B S hS b) (hτ : yoneda.map τ = b ≫ k₁) (η : Z₁ ⟶ Limits.pullback τ ν)
     (hηE : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map η)) :
-    ∃ c : yoneda.obj (pullback τ ν) ⟶ pullback (yoneda.map ν) k₁,
+    ∃ c : yoneda.obj (Limits.pullback τ ν) ⟶ Limits.pullback (yoneda.map ν) k₁,
       IsPullback (yoneda.map (pullback.fst τ ν)) c b (pullback.snd (yoneda.map ν) k₁) ∧
       c ≫ pullback.fst (yoneda.map ν) k₁ = yoneda.map (pullback.snd τ ν) ∧
       IsEtale B S hS (yoneda.map η ≫ c) := by
@@ -242,11 +244,11 @@ on underlying schemes because an open immersion is and an isomorphism is. -/
 theorem exists_etale_site_hom_of_openImmersion {Y₀ Zu Z₁ Z : BigFppfOver B S hS} (ν : Zu ⟶ Y₀)
     (τ : Z ⟶ Y₀) (ζ : Z₁ ⟶ Zu)
     (θ : (BigFppfOver.toScheme B S hS).obj Z₁ ⟶
-      pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
     (hθoi : _root_.AlgebraicGeometry.IsOpenImmersion θ)
     (hθfac : θ ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
       ((BigFppfOver.toScheme B S hS).map ν) = (BigFppfOver.toScheme B S hS).map ζ) :
-    ∃ η : Z₁ ⟶ pullback τ ν,
+    ∃ η : Z₁ ⟶ Limits.pullback τ ν,
       _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map η) ∧
       η ≫ pullback.snd τ ν = ζ ∧
       (BigFppfOver.toScheme B S hS).map η ≫
@@ -296,11 +298,11 @@ theorem exists_etale_yoneda_hom_of_openImmersion
     (k₁ : P ⟶ yoneda.obj Y₀) (ν : Zu ⟶ Y₀) {ζ : Z₁ ⟶ Zu} {τ : Z ⟶ Y₀}
     {b : yoneda.obj Z ⟶ P} (hbE : IsEtale B S hS b) (hτ : yoneda.map τ = b ≫ k₁)
     (θ : (BigFppfOver.toScheme B S hS).obj Z₁ ⟶
-      pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
     (hθoi : _root_.AlgebraicGeometry.IsOpenImmersion θ)
     (hθfac : θ ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
       ((BigFppfOver.toScheme B S hS).map ν) = (BigFppfOver.toScheme B S hS).map ζ) :
-    ∃ (z : yoneda.obj Z₁ ⟶ pullback (yoneda.map ν) k₁) (ξ : Z₁ ⟶ Z),
+    ∃ (z : yoneda.obj Z₁ ⟶ Limits.pullback (yoneda.map ν) k₁) (ξ : Z₁ ⟶ Z),
       IsEtale B S hS z ∧
       z ≫ pullback.fst (yoneda.map ν) k₁ = yoneda.map ζ ∧
       z ≫ pullback.snd (yoneda.map ν) k₁ = yoneda.map ξ ≫ b ∧
@@ -330,14 +332,14 @@ theorem exists_etale_yoneda_hom_of_openImmersion_pullback
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {Y₀ Zu Z₁ Z : BigFppfOver B S hS} (g₀ : yoneda.obj Y₀ ⟶ Y)
     (ν : Zu ⟶ Y₀) {ζ : Z₁ ⟶ Zu} {τ : Z ⟶ Y₀}
-    {b : yoneda.obj Z ⟶ pullback g₀ f} (hbE : IsEtale B S hS b)
+    {b : yoneda.obj Z ⟶ Limits.pullback g₀ f} (hbE : IsEtale B S hS b)
     (hτ : yoneda.map τ = b ≫ pullback.fst g₀ f)
     (θ : (BigFppfOver.toScheme B S hS).obj Z₁ ⟶
-      pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
     (hθoi : _root_.AlgebraicGeometry.IsOpenImmersion θ)
     (hθfac : θ ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
       ((BigFppfOver.toScheme B S hS).map ν) = (BigFppfOver.toScheme B S hS).map ζ) :
-    ∃ (z : yoneda.obj Z₁ ⟶ pullback (yoneda.map ν ≫ g₀) f) (ξ : Z₁ ⟶ Z),
+    ∃ (z : yoneda.obj Z₁ ⟶ Limits.pullback (yoneda.map ν ≫ g₀) f) (ξ : Z₁ ⟶ Z),
       IsEtale B S hS z ∧
       z ≫ pullback.fst (yoneda.map ν ≫ g₀) f = yoneda.map ζ ∧
       z ≫ pullback.snd (yoneda.map ν ≫ g₀) f =
@@ -515,3 +517,4 @@ theorem mem_range_pointsMap_comp_iso_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

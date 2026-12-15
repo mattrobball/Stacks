@@ -31,11 +31,13 @@ identification to the values of `φ` on the sections `1 ⊗ m`, `m ∈ lim Iₙ`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v w
 
 namespace CategoryTheory.Limits.Types
+open scoped _root_.CategoryTheory.Limits.Types
 
 /-- **An element at level `n` of an inverse system of sets with surjective transitions extends to
 a compatible family**: lifts are chosen at the levels above `n` and pushed down to all levels. -/
@@ -66,6 +68,7 @@ theorem exists_mem_sections_of_surjective_map {F : ℕᵒᵖ ⥤ Type v}
 end CategoryTheory.Limits.Types
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **The projections out of the limit of an inverse system of modules with surjective
 transitions are surjective.** -/
@@ -73,7 +76,7 @@ theorem surjective_limit_π_of_surjective_map {R : Type u} [Ring R] (F : ℕᵒ�
     (hF : ∀ n : ℕ, Function.Surjective (F.map (homOfLE (Nat.le_succ n)).op)) (n : ℕ) :
     Function.Surjective (limit.π F (op n)) := by
   intro x
-  obtain ⟨s, hs, hsx⟩ := Types.exists_mem_sections_of_surjective_map (F := F ⋙ forget _)
+  obtain ⟨s, hs, hsx⟩ := CategoryTheory.Limits.Types.exists_mem_sections_of_surjective_map (F := F ⋙ forget _)
     hF n x
   have hc := isLimitOfPreserves (forget (ModuleCat.{u} R)) (limit.isLimit F)
   refine ⟨(Types.isLimitEquivSections hc).symm ⟨s, hs⟩, ?_⟩
@@ -124,21 +127,22 @@ theorem exists_iso_eq_limitPost_comp_of_sections {R : Type u} [Ring R] {𝒞 : T
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
   (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 /-- **`φ` is the canonical map `𝒪_{X₀} ⊗ lim Iₙ ⟶ lim 𝒪_{X₀} ⊗ Iₙ` once it is so on the sections
 `1 ⊗ m`.** If, for every `n` and `m ∈ lim Iₙ`, the section `1 ⊗ m` of `𝒪_{X₀} ⊗ lim Iₙ`, read in
@@ -167,7 +171,7 @@ theorem exists_towerLimitKernelMap_eq_of_sections
         (towerProblemKernelIso ξ hsurj hsq e cR hcR c eLimit hc).hom ≫
           limit.post (towerBaseKernelSystem ξ hsurj hsq e) (Space.baseRingTensorModule B S hS
             (towerSpace ξ 0) (Space.baseRingHomOfMap (towerStructureMap ξ 0))) ≫ β.hom := by
-  obtain ⟨β, hβ⟩ := exists_iso_eq_limitPost_comp_of_sections
+  obtain ⟨β, hβ⟩ := CategoryTheory.Limits.exists_iso_eq_limitPost_comp_of_sections
     (Space.baseRingTensorModule B S hS (towerSpace ξ 0)
       (Space.baseRingHomOfMap (towerStructureMap ξ 0)))
     (Space.baseRingTensorSection B S hS (towerSpace ξ 0)
@@ -184,3 +188,4 @@ theorem exists_towerLimitKernelMap_eq_of_sections
   exact ⟨β, (Iso.inv_comp_eq _).1 hβ⟩
 
 end AlgebraicGeometry.ProperFlatFibre
+end Stacks

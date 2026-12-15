@@ -82,15 +82,17 @@ body off.
 * [Stacks Project, Tag 043Y](https://stacks.math.columbia.edu/tag/043Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B U R : AlgebraicSpaces C S hS} {qU : U ⟶ B} {qR : R ⟶ B}
 
 /-! ### Sections of the space of composable pairs -/
@@ -251,7 +253,7 @@ private theorem sectionRel_of_rel (j : PreRelation (Over.mk qR.hom) (Over.mk qU.
 pre-equivalence relation is an equivalence relation. -/
 theorem sectionRel_equivalence (j : PreRelation (Over.mk qR.hom) (Over.mk qU.hom))
     (he : IsPreEquivalenceRelation j) (T : BigFppfOver C S hS) :
-    Equivalence (SectionRel j T) where
+    _root_.Equivalence (SectionRel j T) where
   refl x := by
     have h := (he T (yonedaEquiv.symm x ≫ qU.hom)).refl
       (⟨yonedaEquiv.symm x, rfl⟩ : TestPoint T _ (Over.mk qU.hom))
@@ -568,3 +570,4 @@ theorem existsUnique_groupoid_of_isEquivalenceRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

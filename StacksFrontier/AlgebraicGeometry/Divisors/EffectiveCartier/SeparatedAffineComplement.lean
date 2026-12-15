@@ -39,21 +39,23 @@ the complement of that equality.
 * [Stacks Project, Tag 0BDX](https://stacks.math.columbia.edu/tag/0BDX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0BCW.** Let `X` be a Noetherian separated scheme and `U ⊆ X` a dense
 affine open whose complement meets only points with factorial local rings.  Then there is an
 effective Cartier divisor `D ⊆ X` with `U = X ∖ D`. -/
 @[stacks 0BCW]
 theorem exists_effectiveCartierDivisor_compl_affineOpen_of_isSeparated
-    (X : Scheme.{u}) [IsNoetherian X] [Scheme.IsSeparated X]
-    (U : X.Opens) (hU : IsAffineOpen U) (hdense : Dense (U : Set X))
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.Scheme.IsSeparated X]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hdense : Dense (U : Set X))
     (hUFD : ∀ x : X, x ∉ U → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
     ∃ I : X.IdealSheafData,
       IsEffectiveCartierDivisor I ∧ (U : Set X) = (I.support : Set X)ᶜ := by
@@ -65,8 +67,8 @@ theorem exists_effectiveCartierDivisor_compl_affineOpen_of_isSeparated
 affine open is the complement of an effective Cartier divisor: a nonempty open subset of an
 irreducible space is dense, so no density hypothesis is needed. -/
 theorem exists_effectiveCartierDivisor_compl_affineOpen_of_preirreducible
-    (X : Scheme.{u}) [IsNoetherian X] [Scheme.IsSeparated X] [PreirreducibleSpace X]
-    (U : X.Opens) (hU : IsAffineOpen U) (hne : (U : Set X).Nonempty)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.Scheme.IsSeparated X] [PreirreducibleSpace X]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hne : (U : Set X).Nonempty)
     (hUFD : ∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)) :
     ∃ I : X.IdealSheafData,
       IsEffectiveCartierDivisor I ∧ (U : Set X) = (I.support : Set X)ᶜ :=
@@ -76,3 +78,4 @@ theorem exists_effectiveCartierDivisor_compl_affineOpen_of_preirreducible
 end AlgebraicGeometry
 
 end
+end Stacks

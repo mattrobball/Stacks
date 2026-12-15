@@ -58,9 +58,10 @@ rewritten.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -168,7 +169,7 @@ theorem forget_map_conjugateEquiv_ringAdjunction_comp
       ν.inv.app ((sheafCompose J (forget CommRingCat.{w})).obj O) := by
     refine (congrArg (fun t => g.adj.homEquiv _ _ (f.adj.homEquiv _ _ t))
       ((congrArg (fun t => _ ≫ t) (Adjunction.homEquiv_symm_id h.adj _).symm).trans
-        (Adjunction.leftAdjointUniq_ofNatIsoRight_hom_app_comp_homEquiv_symm (g.comp f).adj h.adj
+        (CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_hom_app_comp_homEquiv_symm (g.comp f).adj h.adj
           ν (𝟙 _)))).trans ?_
     refine (Adjunction.comp_homEquiv_apply g.adj f.adj _).symm.trans ?_
     exact (((g.comp f).adj.homEquiv _ _).apply_symm_apply _).trans (Category.id_comp _)
@@ -184,8 +185,9 @@ theorem forget_map_conjugateEquiv_ringAdjunction_comp
 end MorphismOfTopoi
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W Y Z : AlgebraicSpaces B S hS}
 
 /-- The ring-level composition law in inverse-image form is, on underlying sheaves of sets, the
@@ -326,7 +328,7 @@ theorem spacesBaseChangeSkyscraperRingIso_comp (a : W ⟶ Y) (b : Y ⟶ Z)
     (a ≫ b) w M U q)).symm
   refine Eq.trans ?_ (congrArg (· ≫ _) hc).symm
   exact (congrArg (Pi.π _) (spacesBaseChangeFiberIso_inv_comp B S hS a b w U q)).symm.trans
-    (Point.skyscraperPresheaf_map_π (spacesEtaleSitePoint w)
+    (CategoryTheory.GrothendieckTopology.Point.skyscraperPresheaf_map_π (spacesEtaleSitePoint w)
       ((spacesBaseChange_comp B S hS a b).inv.app U) M _).symm
 
 /-- The small étale skyscraper comparison of Stacks 03G8 is the ring-level direct-image comparison
@@ -436,7 +438,7 @@ theorem smallEtaleInverseImageFiberRingIso_comp (a : W ⟶ Y) (b : Y ⟶ Z)
         ((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
           ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS a b).hom.app F) =
       (smallEtaleInverseImageFiberRingIso B S hS (a ≫ b) w).hom.app F :=
-  conjugateIsoEquiv_symm_comp_of_rightAdjoint
+  CategoryTheory.conjugateIsoEquiv_symm_comp_of_rightAdjoint
     (smallEtaleRingedToposHom B S hS a).toToposHom.ringAdjunction
     (smallEtaleRingedToposHom B S hS b).toToposHom.ringAdjunction
     (smallEtaleRingedToposHom B S hS (a ≫ b)).toToposHom.ringAdjunction
@@ -454,3 +456,4 @@ theorem smallEtaleInverseImageFiberRingIso_comp (a : W ⟶ Y) (b : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

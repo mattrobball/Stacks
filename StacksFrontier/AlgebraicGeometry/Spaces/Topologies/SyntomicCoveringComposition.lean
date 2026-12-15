@@ -38,15 +38,17 @@ algebraic spaces such as `AlgebraicGeometry.Space.isSmoothCovering_comp` and
 * [Stacks Project, Tag 041B](https://stacks.math.columbia.edu/tag/041B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 041B**, the composition clause. A syntomic covering of each member of a syntomic
 covering composes to a syntomic covering of the original algebraic space. -/
@@ -75,3 +77,4 @@ theorem isSyntomicCovering_comp {I : Type v} (J : I → Type w)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

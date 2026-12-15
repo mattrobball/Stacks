@@ -50,6 +50,7 @@ attribute is attached.
 * [Stacks Project, Tag 01J3](https://stacks.math.columbia.edu/tag/01J3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -57,10 +58,12 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 namespace IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- If every component ideal of an ideal sheaf `I` is radical, then the closed subscheme of `X`
 cut out by `I` is reduced.
@@ -68,18 +71,18 @@ cut out by `I` is reduced.
 Reducedness is local on an affine cover, and `I.subschemeCover` covers `I.subscheme` by the
 spectra of the quotients `Γ(X, U) ⧸ I.ideal U`. -/
 theorem isReduced_subscheme (I : X.IdealSheafData)
-    (hI : ∀ U : X.affineOpens, (I.ideal U).IsRadical) : IsReduced I.subscheme := by
-  have (i : I.subschemeCover.openCover.I₀) : IsReduced (I.subschemeCover.openCover.X i) := by
+    (hI : ∀ U : X.affineOpens, (I.ideal U).IsRadical) : AlgebraicGeometry.IsReduced I.subscheme := by
+  have (i : I.subschemeCover.openCover.I₀) : AlgebraicGeometry.IsReduced (I.subschemeCover.openCover.X i) := by
     have : _root_.IsReduced (I.subschemeCover.X i) :=
       (Ideal.isRadical_iff_quotient_reduced (I.ideal i)).mp (hI i)
-    exact inferInstanceAs (IsReduced (Spec (I.subschemeCover.X i)))
+    exact inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (I.subschemeCover.X i)))
   exact .of_openCover _ I.subschemeCover.openCover
 
 /-- The closed subscheme cut out by the radical of an ideal sheaf is reduced. -/
 @[ega "I 5.1.2" "more general"]
-instance isReduced_subscheme_radical (I : X.IdealSheafData) : IsReduced I.radical.subscheme :=
-  I.radical.isReduced_subscheme fun U ↦ by
-    rw [radical_ideal]; exact Ideal.radical_isRadical _
+instance isReduced_subscheme_radical (I : X.IdealSheafData) : AlgebraicGeometry.IsReduced I.radical.subscheme :=
+  (IdealSheafData.isReduced_subscheme I.radical) fun U ↦ by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.radical_ideal]; exact Ideal.radical_isRadical _
 
 /-- **The reduced induced closed subscheme structure on a closed subset is reduced.**
 
@@ -94,9 +97,9 @@ a subset of `Spec Γ(X, U)`, which is a radical ideal. -/
   ega "IV 3.4.1" "partial",
   ega "IV 4.9.4" "partial", sga "3 XV 3.2" "partial", sga "6 X 1.1.2" "reducedness of Z(x)"]
 instance isReduced_subscheme_vanishingIdeal (Z : Closeds X) :
-    IsReduced (vanishingIdeal Z).subscheme :=
+    AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
   isReduced_subscheme _ fun U ↦ by
-    rw [vanishingIdeal_ideal]; exact PrimeSpectrum.isRadical_vanishingIdeal _
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal]; exact PrimeSpectrum.isRadical_vanishingIdeal _
 
 /-- The reduced induced closed subscheme on a closed subset `Z` has underlying set `Z`.
 
@@ -104,14 +107,14 @@ Together with the instance above this says that `(vanishingIdeal Z).subscheme` i
 closed subscheme of `X` supported exactly on `Z`. -/
 @[simp]
 theorem range_subschemeι_vanishingIdeal (Z : Closeds X) :
-    Set.range (vanishingIdeal Z).subschemeι = Z :=
-  (range_subschemeι _).trans (coe_support_vanishingIdeal Z)
+    Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι = Z :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι _).trans (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z)
 
 /-- A closed subscheme supported on an irreducible closed subset has irreducible underlying
 space: its closed immersion is an embedding, hence a homeomorphism onto that subset. -/
-theorem irreducibleSpace_subscheme (X : Scheme.{u}) (I : X.IdealSheafData)
+theorem irreducibleSpace_subscheme (X : AlgebraicGeometry.Scheme.{u}) (I : X.IdealSheafData)
     (hirr : IsIrreducible (Set.range I.subschemeι)) : IrreducibleSpace I.subscheme := by
-  have hemb : Topology.IsEmbedding I.subschemeι.base := IsPreimmersion.isEmbedding I.subschemeι
+  have hemb : Topology.IsEmbedding I.subschemeι.base := AlgebraicGeometry.IsPreimmersion.isEmbedding I.subschemeι
   let h : I.subscheme ≃ₜ Set.range I.subschemeι.base := hemb.toHomeomorph
   have : IrreducibleSpace (Set.range I.subschemeι.base) := by
     rw [← isIrreducible_iff_irreducibleSpace]; exact hirr
@@ -122,3 +125,4 @@ end IdealSheafData
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

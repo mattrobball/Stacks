@@ -178,15 +178,17 @@ that the kernel asks for are read off `𝒳` by the scheme criterion of **Stacks
 * [Stacks Project, Tag 0DS3](https://stacks.math.columbia.edu/tag/0DS3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The Jacobson condition along a locally-of-finite-type 1-morphism -/
 
@@ -206,7 +208,7 @@ theorem AlgebraicStacks.isJacobson_of_isLocallyOfFiniteType
     (h𝒳 : AlgebraicStacks.IsJacobson B S hS 𝒳) :
     AlgebraicStacks.IsJacobson B S hS 𝒴 := by
   obtain ⟨U, a, haSurj, haSmooth, hU⟩ := h𝒳
-  have hQ : Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS f a) :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS f a) :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f a
   have hfstSmooth : AlgebraicStacks.IsSmooth B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS f a).fst :=
@@ -216,12 +218,12 @@ theorem AlgebraicStacks.isJacobson_of_isLocallyOfFiniteType
       (twoFibreProductSquareAlgebraicStacks B S hS f a).fst :=
     isSurjective_of_isTwoFibreProduct B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS f a).swap
-      (Bicategory.isTwoFibreProduct_swap hQ) haSurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) haSurj
   have hsndType : AlgebraicStacks.IsLocallyOfFiniteType B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS f a).snd :=
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS f a
       (twoFibreProductSquareAlgebraicStacks B S hS f a).swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hf
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hf
   obtain ⟨V, c, hcSmooth, hcSurj⟩ := exists_smooth_surjective_schemeStack B S hS
     (twoFibreProductSquareAlgebraicStacks B S hS f a).pt
   have hcType : AlgebraicStacks.IsLocallyOfFiniteType B S hS c :=
@@ -230,12 +232,12 @@ theorem AlgebraicStacks.isJacobson_of_isLocallyOfFiniteType
   obtain ⟨g, hg⟩ := exists_schemeMap_locallyOfFiniteType_of_schemeStackHom B S hS
     (c ≫ (twoFibreProductSquareAlgebraicStacks B S hS f a).snd)
     (AlgebraicStacks.isLocallyOfFiniteType_comp B S hS c _ hcType hsndType)
-  let _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hg
+  let _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hg
   let _ := hU
   exact ⟨V, c ≫ (twoFibreProductSquareAlgebraicStacks B S hS f a).fst,
     isSurjective_comp B S hS c _ hcSurj hfstSurj,
     AlgebraicStacks.isSmooth_comp B S hS c _ hcSmooth hfstSmooth,
-    LocallyOfFiniteType.jacobsonSpace ((BigFppfOver.toScheme B S hS).map g)⟩
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace ((BigFppfOver.toScheme B S hS).map g)⟩
 
 /-! ### The comparison 1-morphism of an algebraic space representing an algebraic stack -/
 
@@ -252,7 +254,7 @@ theorem exists_isSmooth_isSurjective_representingMap_eq_id
     (𝒵 : AlgebraicStacks.{u, w} B S hS)
     (E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hE : IsAlgebraicSpace B S hS E)
     (eE : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-      (presheafOfCategories (E ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (E ⋙ typeToCat)).p) :
     ∃ c : algebraicSpaceStack.{u, w} B S hS E hE ⟶ 𝒵,
       representingMap B S hS (algebraicSpaceStack.{u, w} B S hS E hE).val 𝒵.val E E
           (StacksRepresentableCFG.EquivalenceOver.refl _) eE c.hom = 𝟙 E ∧
@@ -367,7 +369,7 @@ private theorem dimensionAtPoint_chart_le_of_isTwoFibreProduct (m : 𝒯 ⟶ �
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     (a : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (hasm : AlgebraicStacks.IsSmooth B S hS a)
-    (Q : Bicategory.TwoCommSq m a) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq m a) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h𝒰N : IsLocallyNoetherianStack.{u, w} B S hS (algebraicSpaceStack.{u, w} B S hS U hU))
     (hQN : IsLocallyNoetherianStack.{u, w} B S hS Q.pt)
     (z : points B S hS Q.pt.val.val Q.pt.val.property) :
@@ -453,10 +455,10 @@ theorem dimensionAtPoint_le_dimensionAtPoint_representingMap (m : 𝒯 ⟶ 𝒳)
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     (a : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (hasm : AlgebraicStacks.IsSmooth B S hS a)
-    (Q : Bicategory.TwoCommSq m a) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq m a) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU' : IsAlgebraicSpace B S hS U')
     (eU' : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-      (presheafOfCategories (U' ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U' ⋙ typeToCat)).p)
     (u' : Space.points B S hS U') :
     Space.dimensionAtPoint B S hS U hU
           (Space.pointsMap B S hS U'
@@ -526,8 +528,8 @@ composite with `j`, a morphism of the site, to étaleness in the sense of **Stac
 `AlgebraicGeometry.Space.presheaf_yoneda_map_etale_iff` and
 `AlgebraicGeometry.Space.isEtale_of_presheafEtale`. -/
 theorem exists_openSubspace_isEtale_of_mono_of_dimensionAtPoint_le (U₀ : BigFppfOver B S hS)
-    (hU₀red : IsReduced ((BigFppfOver.toScheme B S hS).obj U₀))
-    (hU₀N : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀red : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀N : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀))
     (U'' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU'' : IsAlgebraicSpace B S hS U'')
     (g : U'' ⟶ yoneda.obj U₀) (hgmono : Mono g)
     (hgType : Space.IsLocallyOfFiniteType B S hS g) (x : Space.points B S hS U'')
@@ -554,12 +556,12 @@ theorem exists_openSubspace_isEtale_of_mono_of_dimensionAtPoint_le (U₀ : BigFp
     exact mono_comp _ _
   have _ : Mono j := Functor.mono_of_mono_map yoneda hjmono
   have _ : Mono ((BigFppfOver.toScheme B S hS).map j) := Space.mono_toScheme_map B S hS j
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) :=
     hgType U''.reprX U₀ U''.reprW.hom (𝟙 (yoneda.obj U₀)) j
       (Space.presheaf_etale_of_iso B S hS U''.reprW)
       (Space.presheaf_etale_id B S hS U₀) (by rw [Category.comp_id, hj])
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀red
-  have _ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀N
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀red
+  have _ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀N
   -- the point of the representing scheme above `x`
   obtain ⟨q, hq⟩ := Space.pointsMap_surjective_of_isIso B S hS U''.reprW.hom x
   -- the two dimensions, read as local Krull dimensions of the representing schemes
@@ -638,7 +640,7 @@ theorem exists_chart_openSubspace_isSmooth_of_isTwoFibreProduct (m : 𝒯 ⟶ �
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     (a : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (hasm : AlgebraicStacks.IsSmooth B S hS a) (hasurj : IsSurjective B S hS a)
-    (Q : Bicategory.TwoCommSq m a) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq m a) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hopen : ∀ (U'' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU'' : IsAlgebraicSpace B S hS U'')
       (g : U'' ⟶ U), Mono g → Space.IsLocallyOfFiniteType B S hS g →
       ∀ x : Space.points B S hS U'',
@@ -656,26 +658,26 @@ theorem exists_chart_openSubspace_isSmooth_of_isTwoFibreProduct (m : 𝒯 ⟶ �
           AlgebraicStacks.IsSmooth B S hS
             (algebraicSpaceStackMap.{u, w} B S hS hW hU' i ≫ f' ≫ m) := by
   classical
-  have hQc : Bicategory.IsTwoFibreProduct Q.underlying :=
-    Bicategory.isTwoFibreProduct_underlying (twoFibreProductSquareAlgebraicStacks B S hS m a) hQ
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct Q.underlying :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_underlying (twoFibreProductSquareAlgebraicStacks B S hS m a) hQ
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         m.hom a.hom)
   have hfstSmooth : AlgebraicStacks.IsSmooth B S hS Q.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS a m Q hQ hasm
   have hfstSurj : IsSurjective B S hS Q.fst :=
     isSurjective_of_isTwoFibreProduct B S hS Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hasurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hasurj
   have hsndType : AlgebraicStacks.IsLocallyOfFiniteType B S hS Q.snd :=
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS m a Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hft
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hft
   -- the algebraic space representing the apex, and the comparison 1-morphism
   obtain ⟨U', hU', ⟨eU'₀⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1}
     B S hS 𝒯.val 𝒳.val (algebraicSpaceStack.{u, w} B S hS U hU).val m.hom a.hom
-    Q.underlying.swap (Bicategory.isTwoFibreProduct_swap hQc) hmono.1
+    Q.underlying.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) hmono.1
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS U hU)
   -- the representing equivalence, read at the apex of the square itself
   have eU' : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-      (presheafOfCategories (U' ⋙ typeToCat)).p := eU'₀
+      (CategoryTheory.presheafOfCategories (U' ⋙ typeToCat)).p := eU'₀
   obtain ⟨c, hc, hcsm, hcsurj⟩ := exists_isSmooth_isSurjective_representingMap_eq_id.{u, w}
     B S hS Q.pt U' hU' eU'
   obtain ⟨g, hg⟩ : ∃ g : U' ⟶ U, g = representingMap B S hS Q.pt.val
@@ -695,7 +697,7 @@ theorem exists_chart_openSubspace_isSmooth_of_isTwoFibreProduct (m : 𝒯 ⟶ �
       (prop_representingMap_of_hasRelativeProperty B S hS
         (MorphismProperty.monomorphisms (AlgebraicSpaces B S hS)) m.hom hmono.1 hmono.2
         (algebraicSpaceStack.{u, w} B S hS U hU).val a.hom Q.underlying.swap
-        (Bicategory.isTwoFibreProduct_swap hQc) U' U hU' hU eU'
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) U' U hU' hU eU'
         (StacksRepresentableCFG.EquivalenceOver.refl _))
   have hgType : Space.IsLocallyOfFiniteType B S hS g := by
     rw [hg]
@@ -759,7 +761,7 @@ theorem exists_chart_openSubspace_isSmooth_of_isTwoFibreProduct (m : 𝒯 ⟶ �
   exact hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS _
     (Bicategory.whiskerLeftIso
       ((algebraicSpaceStackMap.{u, w} B S hS hW hU' i).hom ≫ c.hom)
-      (Bicategory.InducedBicategory.isoHom Q.iso).symm) hWX
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom Q.iso).symm) hWX
 
 /-- **The chart-level conclusion of the proof of Stacks 0DS2.** Let `m : 𝒯 ⟶ 𝒳` be a
 monomorphism of algebraic stacks over `S`, locally of finite type, with `𝒳` Jacobson,
@@ -797,15 +799,15 @@ theorem exists_chart_openSubspace_isSmooth (m : 𝒯 ⟶ 𝒳)
             (algebraicSpaceStackMap.{u, w} B S hS hW hU' i ≫ f' ≫ m) := by
   obtain ⟨U₀, a₀, ha₀sm, ha₀surj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
   -- Stacks 04YF: the chart scheme is reduced and locally Noetherian, because `𝒳` is.
-  have hU₀red : IsReduced ((BigFppfOver.toScheme B S hS).obj U₀) :=
-    (exists_scheme_atlas_iff_forall_scheme B S hS (fun Y : Scheme.{u} => IsReduced Y) 𝒳).1
+  have hU₀red : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U₀) :=
+    (exists_scheme_atlas_iff_forall_scheme B S hS (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) 𝒳).1
       h𝒳red U₀ a₀ ha₀sm
-  have hU₀N : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀) := by
-    let _ : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-        (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  have hU₀N : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀) := by
+    let _ : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+        (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
       ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
     exact (exists_scheme_atlas_iff_forall_scheme B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳).1 h𝒳N U₀ a₀ ha₀sm
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳).1 h𝒳N U₀ a₀ ha₀sm
   obtain ⟨e, hesm, hesurj⟩ := exists_smooth_surjective_algebraicSpaceStack_hom.{u, w} B S hS U₀
   exact exists_chart_openSubspace_isSmooth_of_isTwoFibreProduct B S hS m hmono hft h𝒳Jacobson
     h𝒳Catenary h𝒳N h𝒯Irreducible d h𝒯dim h𝒳dim (isAlgebraicSpace_yoneda B S hS U₀) (e ≫ a₀)
@@ -822,3 +824,4 @@ end Chart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

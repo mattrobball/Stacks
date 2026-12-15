@@ -36,16 +36,18 @@ clause (1)) at which `f_* 𝒪_X = 𝒪_Y` enters.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Idempotent
 
@@ -97,7 +99,7 @@ theorem exists_isIdempotentElem_sectionSupport_eq (hF : IsAlgebraicSpace B S hS 
       ((BigFppfOver.toScheme B S hS).map g.hom.left).appTop (E U) = E U' := by
     intro U U' g
     apply Scheme.eq_of_isIdempotentElem_of_basicOpen_eq ((hEidem U).map _) (hEidem U')
-    rw [hEbasic U', ← Scheme.preimage_basicOpen_top]
+    rw [hEbasic U', ← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
     change (BigFppfOver.toScheme B S hS).map g.hom.left ⁻¹'
       (((BigFppfOver.toScheme B S hS).obj U.obj.left).basicOpen (E U) : Set _) = _
     rw [hEbasic U]
@@ -122,7 +124,7 @@ end Idempotent
 /-! ### Pullback of global functions along a morphism with `f_* 𝒪_X = 𝒪_Y` -/
 
 /-- If `a ↦ φ a * u` is bijective in a commutative monoid, then so is `φ`. -/
-private theorem _root_.Function.Bijective.of_bijective_mul_right {α β : Type*} [Monoid β]
+private theorem _root_.Stacks.Function.Bijective.of_bijective_mul_right {α β : Type*} [Monoid β]
     {φ : α → β} {u : β} (hcomm : ∀ x y : β, x * y = y * x)
     (h : Function.Bijective fun a => φ a * u) :
     Function.Bijective φ := by
@@ -185,7 +187,7 @@ theorem bijective_globalSectionsRingHom_of_isIso_fSharp (f : X ⟶ Y)
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).obj,
       x * y = y * x := fun x y => Subtype.ext (funext fun Z =>
     mul_comm (x.val Z : (smallEtaleRingedTopos B S hS X).O.obj.obj Z) (y.val Z))
-  exact hbij.of_bijective_mul_right hcomm
+  exact (Function.Bijective.of_bijective_mul_right (h := hbij) hcomm)
 
 /-- **Pullback of global functions along a morphism with invertible structure map is
 bijective.**  It is the ring map of
@@ -232,7 +234,7 @@ theorem exists_preimage_eq_of_isClopen_of_isIso_fSharp {T : BigFppfOver B S hS}
   have ha : a = pullbackToGlobalFunctions B S hS (schemeSpace T) T (𝟙 _) ε := by
     apply injective_globalFunctions_val_of_isSurjective B S hS _ (schemeSpace T).property top
       (isSurjective_id B S hS _)
-    change ε = Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+    change ε = AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (𝟙 (yoneda.obj T) ≫ 𝟙 _)))) ε
     rw [Category.comp_id, Functor.preimage_id, CategoryTheory.Functor.map_id]
     rfl
@@ -249,3 +251,4 @@ end Clopen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

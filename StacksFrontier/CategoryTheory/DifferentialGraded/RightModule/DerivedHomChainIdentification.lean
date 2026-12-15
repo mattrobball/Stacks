@@ -67,14 +67,15 @@ is not discharged here.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DGCategory
 
 universe v' u' v r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R]
 
@@ -114,8 +115,8 @@ def chainEquivReflectorEvaluation
         (L.obj (yonedaObjK (y : C.Obj)))) e n ≃ (q.obj x ⟶ (q.obj y)⟦n⟧) :=
   ((homShiftEquivEvaluationGradedCohomology (L.obj (yonedaObjK (y : C.Obj)))
       (x : C.Obj) e n).symm.trans
-    (homEquivReflectorShift (ofObj fun i ↦ yonedaObjK (G i))
-      (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q hL hη
+    (CategoryTheory.ObjectProperty.homEquivReflectorShift (ofObj fun i ↦ yonedaObjK (G i))
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q hL hη
       (yonedaObjK (x : C.Obj)) (yonedaObjK (y : C.Obj)) n)).trans
     (homEquivDerivedYonedaOnK' C G q x y n).symm
 
@@ -197,3 +198,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

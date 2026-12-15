@@ -64,10 +64,10 @@ public theorem exists_dualSection_annihilating_germ (F : X.Modules) [F.IsFiniteP
 
 /-- On an integral scheme, the canonical map of a torsion free coherent module to its double dual
 is a monomorphism. -/
-public theorem mono_toDoubleDual_of_isTorsionFree [IsIntegral X] (F : X.Modules)
-    [F.IsCoherent] (h : IsTorsionFree F) : Mono (toDoubleDual F) := by
+public theorem mono_toDoubleDual_of_isTorsionFree [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (h : IsTorsionFree F) : Mono (toDoubleDual F) := by
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType (M := F)
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := F)
   have : F.IsFinitePresentation := CoherentTFAE.isFinitePresentation_of_isCoherent' F
   refine @OXModule.mono_of_stalkMapAdd_injective _ F _ (toDoubleDual F) (fun x => ?_)
   have : Module.Finite (ToType (X.presheaf.stalk x)) (ToType (F.presheaf.stalk x)) :=
@@ -132,14 +132,14 @@ public theorem mono_toDoubleDual_of_isTorsionFree [IsIntegral X] (F : X.Modules)
 /-- On an integral scheme, the canonical map of a coherent module to its double dual is a
 monomorphism if and only if the module is torsion free. -/
 @[stacks 0AY2 "part (2)"]
-public theorem mono_toDoubleDual_iff_isTorsionFree [IsIntegral X] (F : X.Modules)
-    [F.IsCoherent] : Mono (toDoubleDual F) ↔ IsTorsionFree F :=
+public theorem mono_toDoubleDual_iff_isTorsionFree [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] : Mono (toDoubleDual F) ↔ IsTorsionFree F :=
   ⟨fun hm => @isTorsionFree_of_mono_toDoubleDual X _ F hm, mono_toDoubleDual_of_isTorsionFree F⟩
 
 /-- On an integral scheme, the canonical map of a coherent module to its double dual is injective
 on the sections over every open if and only if the module is torsion free. -/
-public theorem injective_toDoubleDual_app_iff_isTorsionFree [IsIntegral X] (F : X.Modules)
-    [F.IsCoherent] :
+public theorem injective_toDoubleDual_app_iff_isTorsionFree [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] :
     (∀ U : X.Opens, Function.Injective (Scheme.Modules.Hom.app (toDoubleDual F) U)) ↔
       IsTorsionFree F := by
   refine ⟨fun hinj => isTorsionFree_of_injective_toDual (toDoubleDual F) hinj, fun h => ?_⟩
@@ -149,8 +149,8 @@ public theorem injective_toDoubleDual_app_iff_isTorsionFree [IsIntegral X] (F : 
 /-- On an integral scheme, a map `j` of a coherent module `F` to its reflexive hull sending a
 local section `f` of `F` to evaluation at `f` is a monomorphism if and only if `F` is torsion
 free. -/
-public theorem mono_toReflexiveHull_iff_isTorsionFree [IsIntegral X] (F : X.Modules)
-    [F.IsCoherent]
+public theorem mono_toReflexiveHull_iff_isTorsionFree [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)]
     (j : { j : F ⟶ ReflexiveModules.reflexiveHull F //
       ∀ (U : X.Opens) (f : Γ(F, U)) (lam : Γ(dualSheaf F, U)),
         (((j.val.app (op U)).hom f).app (op (Over.mk (𝟙 U)))).hom lam =
@@ -161,8 +161,8 @@ public theorem mono_toReflexiveHull_iff_isTorsionFree [IsIntegral X] (F : X.Modu
 
 /-- On an integral locally Noetherian scheme, the canonical map of a coherent module to its double
 dual is a monomorphism if and only if the module is torsion free. -/
-public theorem mono_toDoubleDual_iff_isTorsionFree_of_isLocallyNoetherian [IsIntegral X]
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] :
+public theorem mono_toDoubleDual_iff_isTorsionFree_of_isLocallyNoetherian [AlgebraicGeometry.IsIntegral X]
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     Mono (toDoubleDual F) ↔ IsTorsionFree F :=
   mono_toDoubleDual_iff_isTorsionFree F
 

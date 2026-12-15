@@ -53,10 +53,12 @@ extension to be nonalgebraic.
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 universe u v w
 
@@ -299,3 +301,4 @@ theorem formallySmoothNAdic_trans (A : Type u) (B : Type v) (C : Type w)
   exact isTranscendentalSeparable_trans _ (ResidueField B) _
 
 end IsDiscreteValuationRing
+end Stacks

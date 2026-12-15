@@ -109,7 +109,7 @@ of the monoidal lift of `f^*` to complexes.** -/
 theorem pullbackTensorComplexIso_eq_tensorator
     (K L : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ) :
     pullbackTensorComplexIsoOfIsIso f K L =
-      (Functor.mapHomologicalComplexTensorator (StacksDraft.KFlat.modulePullback f) K L).symm :=
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator (StacksDraft.KFlat.modulePullback f) K L).symm :=
   pullbackTensorComplexIsoOfIsIso_eq f (isComparisonTensorator_sheafTensor f) K L
 
 /-- **The right unit coherence of the comparison of total tensor complexes.**  With the unit

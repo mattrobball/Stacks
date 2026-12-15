@@ -70,13 +70,15 @@ the argument goes through.
 * [Stacks Project, Tag 09JT](https://stacks.math.columbia.edu/tag/09JT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
@@ -84,7 +86,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
-  {A B : DifferentialGradedAlgebra.{t, max u v} (toRingCat J Osharp)}
+  {A B : DifferentialGradedAlgebra.{t, max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {M M' M'' : DifferentialGradedModule.{t, max u v, max u v} A}
 
 /-- **The tensor product `h ⊗ 1` of a homomorphism of the underlying right graded `A`-modules
@@ -157,7 +159,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
-  {A B : DifferentialGradedAlgebra.{t, max u v} (toRingCat J Osharp)}
+  {A B : DifferentialGradedAlgebra.{t, max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {K L M : DifferentialGradedModule.{t, max u v, max u v} A} {f : K ⟶ L} {g : L ⟶ M}
 
 /-- **The relative tensor product of an admissible short exact sequence with a differential
@@ -204,3 +206,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

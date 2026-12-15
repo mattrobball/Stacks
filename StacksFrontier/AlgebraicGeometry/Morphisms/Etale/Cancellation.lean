@@ -28,24 +28,27 @@ morphism is unramified and an unramified morphism cancels on the right.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The cancellation law for étale morphisms.** If a composite `f ≫ q` is étale and the
 second factor `q` is étale, then the first factor `f` is étale. -/
-theorem Etale.of_comp_right {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) [Etale q]
-    [Etale (f ≫ q)] : Etale f :=
-  MorphismProperty.of_postcomp @Etale (W' := @Etale) f q ‹_› ‹_›
+theorem Etale.of_comp_right {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.Etale q]
+    [AlgebraicGeometry.Etale (f ≫ q)] : AlgebraicGeometry.Etale f :=
+  MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) f q ‹_› ‹_›
 
 /-- **Stacks Project, Tag 02GW.** A morphism between two schemes that are étale over a common
 base, and which commutes with the structure morphisms, is étale. -/
 @[stacks 02GW, sga "4 VII 1.2"]
-theorem etale_of_etale_over {X Y S : Scheme.{u}} (f : X ⟶ Y) {p : X ⟶ S} {q : Y ⟶ S}
-    (h : f ≫ q = p) [Etale p] [Etale q] : Etale f :=
-  have : Etale (f ≫ q) := h ▸ ‹Etale p›
+theorem etale_of_etale_over {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {p : X ⟶ S} {q : Y ⟶ S}
+    (h : f ≫ q = p) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.Etale q] : AlgebraicGeometry.Etale f :=
+  have : AlgebraicGeometry.Etale (f ≫ q) := h ▸ ‹AlgebraicGeometry.Etale p›
   Etale.of_comp_right f q
 
 end AlgebraicGeometry
+end Stacks

@@ -28,26 +28,28 @@ than a product, so the extensionality used is that of
 * [Stacks Project, Tag 0ADI](https://stacks.math.columbia.edu/tag/0ADI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open CategoryTheory.Limits
 
 namespace Limits
 
-variable {C : Type u} [Category.{v} C] [HasBinaryProducts C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasBinaryProducts C]
 
 /-- The product of two pullback squares is a pullback square. -/
 lemma IsPullback.prod {P₁ X₁ Y₁ S₁ P₂ X₂ Y₂ S₂ : C} {a₁ : P₁ ⟶ X₁} {b₁ : P₁ ⟶ Y₁}
     {f₁ : X₁ ⟶ S₁} {g₁ : Y₁ ⟶ S₁} {a₂ : P₂ ⟶ X₂} {b₂ : P₂ ⟶ Y₂} {f₂ : X₂ ⟶ S₂}
-    {g₂ : Y₂ ⟶ S₂} (h₁ : IsPullback a₁ b₁ f₁ g₁) (h₂ : IsPullback a₂ b₂ f₂ g₂) :
-    IsPullback (prod.map a₁ a₂) (prod.map b₁ b₂) (prod.map f₁ f₂) (prod.map g₁ g₂) := by
+    {g₂ : Y₂ ⟶ S₂} (h₁ : CategoryTheory.IsPullback a₁ b₁ f₁ g₁) (h₂ : CategoryTheory.IsPullback a₂ b₂ f₂ g₂) :
+    CategoryTheory.IsPullback (prod.map a₁ a₂) (prod.map b₁ b₂) (prod.map f₁ f₂) (prod.map g₁ g₂) := by
   have hw : prod.map a₁ a₂ ≫ prod.map f₁ f₂ = prod.map b₁ b₂ ≫ prod.map g₁ g₂ := by
     simp [h₁.w, h₂.w]
-  apply IsPullback.of_isLimit (c := PullbackCone.mk _ _ hw)
+  apply CategoryTheory.IsPullback.of_isLimit (c := PullbackCone.mk _ _ hw)
   refine PullbackCone.IsLimit.mk hw (fun s ↦ prod.lift
     (h₁.lift (s.fst ≫ prod.fst) (s.snd ≫ prod.fst) (by
       simpa using s.condition =≫ prod.fst))
@@ -68,13 +70,14 @@ end Limits
 
 /-- Two maps into the underlying object of a binary product in an over-category agree as soon
 as they agree after both projections. -/
-lemma Over.prod_left_ext {C : Type u} [Category.{v} C] {R : C} (A B : Over R)
+lemma Over.prod_left_ext {C : Type u} [CategoryTheory.Category.{v} C] {R : C} (A B : CategoryTheory.Over R)
     [HasBinaryProduct A B] [HasPullback A.hom B.hom] {Z : C} {a b : Z ⟶ (A ⨯ B).left}
     (h₁ : a ≫ (prod.fst : A ⨯ B ⟶ A).left = b ≫ (prod.fst : A ⨯ B ⟶ A).left)
     (h₂ : a ≫ (prod.snd : A ⨯ B ⟶ B).left = b ≫ (prod.snd : A ⨯ B ⟶ B).left) : a = b := by
-  apply (cancel_mono (Over.prodLeftIsoPullback A B).hom).mp
+  apply (CategoryTheory.cancel_mono (CategoryTheory.Over.prodLeftIsoPullback A B).hom).mp
   apply pullback.hom_ext <;> simpa using (by assumption)
 
 end CategoryTheory
 
 end
+end Stacks

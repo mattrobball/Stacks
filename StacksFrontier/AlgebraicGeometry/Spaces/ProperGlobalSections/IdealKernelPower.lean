@@ -23,6 +23,7 @@ completion functor of Stacks 08B4 are built.  This file identifies them.
   with the two projections from `F`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -31,14 +32,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing ((Stacks.SheafOfModules.Tensor.ringSheaf
     (smallEtaleRingedSite B S hS X.obj X.property).O)))) (J : Ideal A)
@@ -73,7 +75,7 @@ theorem idealChartEval_mem_chartIdeal_pow (n : ℕ) {a : A} (ha : a ∈ J ^ n)
 
 /-- Over an affine étale chart, `(J 𝒪_X)ⁿ` is the extension of `Jⁿ`. -/
 theorem chartIdeal_idealKernel_pow_le_of_isAffine (n : ℕ) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     chartIdeal B S hS ⟨X.obj, X.property⟩ (idealKernel φ J) U ^ n ≤
       Ideal.map (S := chartRing B S hS X.obj X.property U) (idealChartEval φ U) (J ^ n) := by
   have h : chartIdeal B S hS ⟨X.obj, X.property⟩ (idealKernel φ J) U ≤
@@ -220,3 +222,4 @@ theorem idealQuotientπ_comp_idealPowerQuotientMapOfHom_conj (n : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

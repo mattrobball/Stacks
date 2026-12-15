@@ -49,12 +49,12 @@ generation of `f𝒪_U` on charts, and the vanishing, and feeds them to
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
-attribute [local instance] ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction IsLocalRing
+open _root_.Stacks.RingedSpaceModuleAdjunction IsLocalRing
 open scoped AlgebraicGeometry
 
 universe u

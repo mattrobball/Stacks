@@ -142,8 +142,8 @@ def altChernEven (V : Y.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V r] :
     chernTotalSubring C sY :=
   ∏ n ∈ (range (r + 1)).filter Even,
-    letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-    chernTotal C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)
+    letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+    chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)
 
 open scoped IsMulCommutative in
 /-- **The product `c_- = ∏_{n odd} c(⋀ⁿ ℰ)`** over `0 ≤ n ≤ r`, for `ℰ` of rank `r`. -/
@@ -151,21 +151,21 @@ def altChernOdd (V : Y.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V r] :
     chernTotalSubring C sY :=
   ∏ n ∈ (range (r + 1)).filter (fun n => ¬ Even n),
-    letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-    chernTotal C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)
+    letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+    chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)
 
 /-- `c(⋀⁰ ℰ) = 1`. -/
 theorem chernTotal_exteriorPower_zero (V : Y.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V r] :
-    letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 0
-    chernTotal C sY (Scheme.Modules.exteriorPower V ((0 : ℕ) : ℤ)) (r.choose 0) = 1 := by
-  let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 0
+    letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 0
+    chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((0 : ℕ) : ℤ)) (r.choose 0) = 1 := by
+  let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 0
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.exteriorPower V ((0 : ℕ) : ℤ)) 1 :=
-    Nat.choose_zero_right r ▸ Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 0
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((0 : ℕ) : ℤ)) 1 :=
+    Nat.choose_zero_right r ▸ AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 0
   rw [chernTotal_congr C sY (Iso.refl _) (Nat.choose_zero_right r)]
   exact Subtype.ext (totalChern_eq_one_of_iso_unit C sY _
-    (_root_.SheafOfModules.algebras _ V).exteriorPieceIso_zero)
+    (SheafOfModules.algebras _ V).exteriorPieceIso_zero)
 
 variable {r : ℕ} {V : Y.Modules} {L : Fin r → Y.Modules}
   [∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (L i) 1]
@@ -174,8 +174,8 @@ open scoped IsMulCommutative in
 /-- The Chern roots of every exterior power, the zeroth one included. -/
 theorem chernTotal_exteriorPower_eq_prod (h : HasQuotients Y r V L) (n : ℕ) :
     letI := isFiniteLocallyFreeOfRank_of_hasQuotients r V L h
-    letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-    chernTotal C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n) =
+    letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+    chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n) =
       ∏ I ∈ powersetCard n (univ : Finset (Fin r)), (1 + ∑ i ∈ I, firstChernTot C sY (L i)) := by
   let := isFiniteLocallyFreeOfRank_of_hasQuotients r V L h
   rcases n with _ | k
@@ -188,8 +188,8 @@ private theorem prod_chernTotal_filter_eq_prod (h : HasQuotients Y r V L) (P : �
     [DecidablePred P] :
     letI := isFiniteLocallyFreeOfRank_of_hasQuotients r V L h
     (∏ n ∈ (range (r + 1)).filter P,
-      letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-      chernTotal C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)) =
+      letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+      chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)) =
       ∏ I ∈ (univ : Finset (Finset (Fin r))).filter (fun I => P #I),
         (1 + ∑ i ∈ I, firstChernTot C sY (L i)) := by
   classical
@@ -273,12 +273,12 @@ theorem homComponent_totalChern_rank_of_hasQuotients (h : HasQuotients Y r V L) 
       ((∏ i, firstChernTot C sY (L i) : chernTotalSubring C sY) : TotalChowClass C sY) := by
   classical
   let := isFiniteLocallyFreeOfRank_of_hasQuotients r V L h
-  let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 1
+  let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r 1
   have hx : ∀ i, ((firstChernTot C sY (L i) : chernTotalSubring C sY) :
       TotalChowClass C sY).IsHomogeneous 1 := fun i => isHomogeneous_firstChernTot C sY (L i)
   have h1 : chernTotal C sY V r =
-      chernTotal C sY (Scheme.Modules.exteriorPower V ((1 : ℕ) : ℤ)) (r.choose 1) :=
-    chernTotal_congr C sY (_root_.SheafOfModules.algebras _ V).exteriorPowerOneIso.symm
+      chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((1 : ℕ) : ℤ)) (r.choose 1) :=
+    chernTotal_congr C sY (SheafOfModules.algebras _ V).exteriorPowerOneIso.symm
       (Nat.choose_one_right r).symm
   rw [chernTotal_exteriorPower_eq_prod C sY h 1] at h1
   have h2 : totalChern C sY V r = _ := congrArg Subtype.val h1

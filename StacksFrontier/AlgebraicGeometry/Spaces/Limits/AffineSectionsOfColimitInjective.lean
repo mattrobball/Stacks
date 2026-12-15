@@ -33,19 +33,21 @@ filtered diagram absorbs the finitely many indices; the kernels of the transitio
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- A section of a member of a filtered colimit of modules which dies in the colimit dies
@@ -110,7 +112,7 @@ quasi-coherent modules. -/
 theorem exists_map_eq_zero_of_isColimit {K : Type u} [SmallCategory K] [IsFiltered K]
     {D : K ⥤ Modules.{u, u} B S hS F hF} {c : Cocone D} (hc : IsColimit c)
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
     (k : K) (y : (D.obj k).val.obj (op U)) (hy : (c.ι.app k).val.app (op U) y = 0) :
     ∃ (l : K) (f : k ⟶ l), (D.map f).val.app (op U) y = 0 := by
   let N : (Σ l : K, k ⟶ l) → (D.obj k).Submodule := fun p =>
@@ -144,3 +146,4 @@ theorem exists_map_eq_zero_of_isColimit {K : Type u} [SmallCategory K] [IsFilter
 end AlgebraicGeometry.Space
 
 end
+end Stacks

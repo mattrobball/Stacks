@@ -44,26 +44,28 @@ transported along a `congrArg`, as in `StacksRepresentableCFG.EquivalenceOver.tr
 * [Stacks Project, Tag 04SV](https://stacks.math.columbia.edu/tag/04SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v v₁ u u₁
 
-variable {𝒞 : Type u} [Category.{v} 𝒞] {E : Type u₁} [Category.{v₁} E]
+variable {𝒞 : Type u} [CategoryTheory.Category.{v} 𝒞] {E : Type u₁} [CategoryTheory.Category.{v₁} E]
 
 /-- **A morphism of a category fibred in sets which lies over an identity is an `eqToHom`.**
 Its source and its target agree, and it is the transport along that equality: a lift of a
 morphism of the base is unique together with its domain, and the identity is a second lift. -/
 theorem Functor.IsFiberedInSets.exists_eq_eqToHom_of_isHomLift_id (r : E ⥤ 𝒞)
-    [r.IsFiberedInSets] {y z : E} (φ : y ⟶ z) (hφ : r.IsHomLift (𝟙 (r.obj z)) φ) :
-    ∃ h : y = z, φ = eqToHom h := by
+    [(IsFiberedInSets r)] {y z : E} (φ : y ⟶ z) (hφ : r.IsHomLift (𝟙 (r.obj z)) φ) :
+    ∃ h : y = z, φ = CategoryTheory.eqToHom h := by
   obtain ⟨h, hc⟩ := Functor.IsFiberedInSets.eq_of_isHomLift r (𝟙 (r.obj z)) φ (𝟙 z)
-  exact ⟨h, hc.trans (Category.comp_id _)⟩
+  exact ⟨h, hc.trans (CategoryTheory.Category.comp_id _)⟩
 
 end CategoryTheory
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -75,7 +77,7 @@ variable {𝒞 : Type u} [Category.{v} 𝒞] {E : Type u₁} [Category.{v₁} E]
 /-- A component of a natural transformation which is vertical for `a ⋙ r` is carried by `a` to
 a morphism which is vertical for `a`, when `r` is fibred in sets: its image under `a` is
 vertical for `r`, hence an `eqToHom`. -/
-theorem isHomLift_of_isHomLift_comp_of_isFiberedInSets {r : E ⥤ 𝒞} [r.IsFiberedInSets]
+theorem isHomLift_of_isHomLift_comp_of_isFiberedInSets {r : E ⥤ 𝒞} [(Functor.IsFiberedInSets r)]
     {p : D₁ ⥤ 𝒞} {a : D₁ ⥤ E} (ha : a ⋙ r = p) {x y : D₁} (φ : x ⟶ y)
     (hφ : p.IsHomLift (𝟙 (p.obj x)) φ) :
     a.IsHomLift (𝟙 (a.obj x)) φ := by
@@ -90,7 +92,7 @@ theorem isHomLift_of_isHomLift_comp_of_isFiberedInSets {r : E ⥤ 𝒞} [r.IsFib
 /-- The counit of an equivalence over `𝒞` is vertical for a structure functor `b` to a category
 fibred in sets over `𝒞` through which `q` factors. -/
 theorem EquivalenceOver.isHomLift_counitIso_hom_app_of_isFiberedInSets {r : E ⥤ 𝒞}
-    [r.IsFiberedInSets] {p : D₁ ⥤ 𝒞} {q : D₂ ⥤ 𝒞} {b : D₂ ⥤ E} (hb : b ⋙ r = q)
+    [(Functor.IsFiberedInSets r)] {p : D₁ ⥤ 𝒞} {q : D₂ ⥤ 𝒞} {b : D₂ ⥤ E} (hb : b ⋙ r = q)
     (e : EquivalenceOver p q) (y : D₂) :
     b.IsHomLift (𝟙 (b.obj ((e.inv.functor ⋙ e.hom.functor).obj y))) (e.counitIso.hom.app y) := by
   have hy : q.obj ((e.inv.functor ⋙ e.hom.functor).obj y) = q.obj y := by
@@ -104,7 +106,7 @@ equivalence over `𝒞` commutes strictly with the two structure functors to a c
 in sets over `𝒞`, then so does the backward one: the two candidate 1-morphisms into `E` agree on
 objects, because the counit is vertical and `E` is fibred in sets, and a 1-morphism into a
 category fibred in sets is determined by its action on objects (**Stacks 02Y2**). -/
-theorem EquivalenceOver.inv_comp_eq_of_isFiberedInSets (r : E ⥤ 𝒞) [r.IsFiberedInSets]
+theorem EquivalenceOver.inv_comp_eq_of_isFiberedInSets (r : E ⥤ 𝒞) [(Functor.IsFiberedInSets r)]
     {p : D₁ ⥤ 𝒞} {q : D₂ ⥤ 𝒞} {a : D₁ ⥤ E} {b : D₂ ⥤ E} (ha : a ⋙ r = p) (hb : b ⋙ r = q)
     (e : EquivalenceOver p q) (hh : e.hom.functor ⋙ b = a) :
     e.inv.functor ⋙ a = b := by
@@ -122,7 +124,7 @@ are the given ones; the strict commutations over `E` are the hypothesis `hh` and
 `StacksRepresentableCFG.EquivalenceOver.inv_comp_eq_of_isFiberedInSets`, and verticality over `E`
 follows from verticality over `𝒞` because a vertical morphism of a category fibred in sets is an
 `eqToHom`. -/
-def EquivalenceOver.ofIsFiberedInSetsBase (r : E ⥤ 𝒞) [r.IsFiberedInSets]
+def EquivalenceOver.ofIsFiberedInSetsBase (r : E ⥤ 𝒞) [(Functor.IsFiberedInSets r)]
     {p : D₁ ⥤ 𝒞} {q : D₂ ⥤ 𝒞} {a : D₁ ⥤ E} {b : D₂ ⥤ E} (ha : a ⋙ r = p) (hb : b ⋙ r = q)
     (e : EquivalenceOver p q) (hh : e.hom.functor ⋙ b = a) :
     EquivalenceOver a b where
@@ -139,3 +141,4 @@ def EquivalenceOver.ofIsFiberedInSetsBase (r : E ⥤ 𝒞) [r.IsFiberedInSets]
 end StacksRepresentableCFG
 
 end
+end Stacks

@@ -21,6 +21,7 @@ where `u` is the universe of `R` and `S`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v uR uS uM
@@ -135,3 +136,4 @@ lemma acyclic_extendScalarsComplex_of_flat
       (ComplexShape.up ℤ)).obj M).Acyclic := by
   have := extendScalars_preservesHomology_of_flat.{u,v} f hf
   exact fun i => (hM i).map (ModuleCat.extendScalars.{u,u,max v u} f)
+end Stacks

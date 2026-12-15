@@ -144,14 +144,14 @@ theorem isFinitePresentation_blowupModPullback (N : ModuleCat.{u} (A ⧸ I ^ n))
     [Module.FinitePresentation A (resModule I n N)] :
     ((blowupModPullback I n).obj N).IsFinitePresentation :=
   Stacks.Modules.isFinitePresentation_pullback (Stacks.Blowup.toSpec I) _
-    ((tilde_isFinitePresentation_iff (R := CommRingCat.of A) (resModule I n N)).2 inferInstance)
+    ((AlgebraicGeometry.tilde_isFinitePresentation_iff (R := CommRingCat.of A) (resModule I n N)).2 inferInstance)
 
 /-- **The dual is quasi-coherent** for `M` finitely presented over `A` ([Stacks, Tag 01LA]): the
 internal Hom from a module of finite presentation into the quasi-coherent `𝒪_{Yₙ}`. -/
 theorem isQuasicoherent_blowupDual (N : ModuleCat.{u} (A ⧸ I ^ n))
     [Module.FinitePresentation A (resModule I n N)] : (blowupDual I n N).IsQuasicoherent := by
   have := isFinitePresentation_blowupModPullback I n N
-  exact sheafHom_isQuasicoherent _ _
+  exact AlgebraicGeometry.sheafHom_isQuasicoherent _ _
 
 /-- The twists of the dual are quasi-coherent, for `M` finitely presented over `A`. -/
 theorem isQuasicoherent_blowupDualTwist (N : ModuleCat.{u} (A ⧸ I ^ n))

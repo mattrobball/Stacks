@@ -44,15 +44,15 @@ namespace Stacks.Examples.NonAlgebraicHomStack
 `A` be an abelian scheme over `S = Spec k⟦t⟧` and let `X ⟶ S` be a family whose total space `X`
 is a two dimensional regular integral Noetherian scheme. Then the first fppf cohomology of the
 points sheaf of `A`, on the big fppf site over `S` at the object `X`, is torsion. -/
-theorem isAddTorsion_H1_totalObj {k : Type u} [Field k] (B : BigFppfSite.{u})
+theorem isAddTorsion_H1_totalObj {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (base k)) {X : Scheme.{u}} (fX : X ⟶ base k) (hX : B.Contains X)
-    [IsIntegral X] [IsNoetherian X] (hreg : IsRegular X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] (hreg : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = (2 : WithBot ℕ∞))
-    (A : Over (base k)) [GrpObj A] [IsAbelianScheme A] (hA : B.Contains A.left)
-    [HasSheafify (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})] :
-    IsAddTorsion (Sheaf.H' (pointsSheaf B (base k) hS A hA) 1 (totalObj B hS fX hX)) :=
-  isAddTorsion_H1_pointsSheaf_of_isRegular B (base k) hS A hA hX fX hreg hdim
+    (A : Over (base k)) [GrpObj A] [AlgebraicGeometry.IsAbelianScheme A] (hA : B.Contains A.left)
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})] :
+    IsAddTorsion (Sheaf.H' (AlgebraicGeometry.pointsSheaf B (base k) hS A hA) 1 (totalObj B hS fX hX)) :=
+  AlgebraicGeometry.isAddTorsion_H1_pointsSheaf_of_isRegular B (base k) hS A hA hX fX hreg hdim
 
 end Stacks.Examples.NonAlgebraicHomStack
 

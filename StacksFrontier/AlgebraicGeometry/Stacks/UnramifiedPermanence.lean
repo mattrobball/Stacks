@@ -68,15 +68,17 @@ is used.
 * [Stacks Project, Tag 0CIZ](https://stacks.math.columbia.edu/tag/0CIZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A diagram of algebraic spaces over `f` that extends to one over `f ≫ g`.** There are
 algebraic spaces `U`, `V`, `W` over `S` with 1-morphisms `a : U ⟶ 𝒳`, `b : V ⟶ 𝒴`, `c : W ⟶ 𝒵`
@@ -103,14 +105,14 @@ abbrev HasSurjectiveEtaleSmoothDiagramOver
       IsSurjective B S hS a ∧
       IsRelativelySmooth B S hS b.hom ∧
       IsRelativelySmooth B S hS c.hom ∧
-      (∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (m : Bicategory.TwoCommSq.PreHom
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (m : CategoryTheory.Bicategory.TwoCommSq.PreHom
           (diagramCone B S hS f.hom a.hom b.hom h η) Q),
           IsRelativelyEtale B S hS m.hom) ∧
-      (∀ (Q : Bicategory.TwoCommSq c.hom (f ≫ g).hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (m : Bicategory.TwoCommSq.PreHom
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq c.hom (f ≫ g).hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (m : CategoryTheory.Bicategory.TwoCommSq.PreHom
           (diagramCone B S hS (f ≫ g).hom a.hom c.hom (h ≫ k) θ) Q),
           IsRelativelyEtale B S hS m.hom)
 
@@ -160,3 +162,4 @@ theorem isUnramified_of_comp {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

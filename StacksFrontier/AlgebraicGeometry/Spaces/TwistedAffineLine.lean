@@ -32,13 +32,15 @@ relation, and is additive (as an exclusive or) along composition. Twisting the a
   relation is an étale equivalence relation.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedAffineLine
+open scoped _root_.AlgebraicGeometry
 
 open _root_.AlgebraicGeometry.AffineSpace
 
@@ -57,7 +59,7 @@ theorem idx_eq (i : Idx.{u}) : i = c₀ := by
 
 section Twist
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The twist of the affine line over `X` by an idempotent global section `e`**: the morphism
 `t ↦ t + e (1 - 2t)` over `X`. It is the identity where `e = 0` and `t ↦ 1 - t` where
@@ -78,12 +80,12 @@ theorem twist_appTop_coord (e : Γ(X, ⊤)) (i : Idx.{u}) :
   homOfVector_appTop_coord _ _ _
 
 /-- The coordinate of a point of the affine line, read after the twist. -/
-theorem comp_twist_appTop_coord {T : Scheme.{u}} (e : Γ(X, ⊤)) (g : T ⟶ 𝔸(Idx; X))
+theorem comp_twist_appTop_coord {T : AlgebraicGeometry.Scheme.{u}} (e : Γ(X, ⊤)) (g : T ⟶ 𝔸(Idx; X))
     (i : Idx.{u}) :
     (g ≫ twist e).appTop (coord X i) =
       g.appTop (coord X c₀) + (g ≫ 𝔸(Idx; X) ↘ X).appTop e * (1 - 2 * g.appTop (coord X c₀)) := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, twist_appTop_coord]
-  simp only [map_add, map_mul, map_sub, map_one, map_ofNat, Scheme.Hom.comp_appTop,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, twist_appTop_coord]
+  simp only [map_add, map_mul, map_sub, map_one, map_ofNat, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.comp_apply]
 
 /-- The twist by an idempotent is an involution. -/
@@ -92,7 +94,7 @@ theorem twist_comp_twist {e : Γ(X, ⊤)} (he : IsIdempotentElem e) :
   ext1
   · simp
   · rename_i i
-    rw [comp_twist_appTop_coord, twist_over, twist_appTop_coord, Scheme.Hom.id_appTop, idx_eq i]
+    rw [comp_twist_appTop_coord, twist_over, twist_appTop_coord, AlgebraicGeometry.Scheme.Hom.id_appTop, idx_eq i]
     set c := coord X c₀
     set f := (𝔸(Idx; X) ↘ X).appTop e
     have hf : f * f = f := he.map _
@@ -109,37 +111,37 @@ end Twist
 
 section Relation
 
-open Stack.AlgebraicStacks (affineSpaceChart)
+open _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks (affineSpaceChart)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {W R : BigFppfOver B S hS} (s t : R ⟶ W)
 variable (e : Γ((BigFppfOver.toScheme B S hS).obj R, ⊤))
 
 /-- **The source projection of the twisted relation**: the affine line over the source
 projection of the relation. -/
 noncomputable def twistedSource : affineSpaceChart B S hS R 1 ⟶ affineSpaceChart B S hS W 1 :=
-  Over.homMk ⟨AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s)⟩ (by
+  Over.homMk ⟨AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s)⟩ (by
     ext1
-    change AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s) ≫
+    change AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s) ≫
         (𝔸(Idx; ((BigFppfOver.toScheme B S hS).obj W)) ↘ ((BigFppfOver.toScheme B S hS).obj W)) ≫
           B.inclusion.map W.hom =
       (𝔸(Idx; ((BigFppfOver.toScheme B S hS).obj R)) ↘ ((BigFppfOver.toScheme B S hS).obj R)) ≫
         B.inclusion.map R.hom
-    rw [AffineSpace.map_over_assoc]
+    rw [map_over_assoc]
     congr 1
     exact congrArg B.inclusion.map (Over.w s))
 
 /-- **The target projection of the twisted relation**: the affine line over the target
 projection of the relation, precomposed with the twist by `e`. -/
 noncomputable def twistedTarget : affineSpaceChart B S hS R 1 ⟶ affineSpaceChart B S hS W 1 :=
-  Over.homMk ⟨twist e ≫ AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t)⟩ (by
+  Over.homMk ⟨twist e ≫ AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t)⟩ (by
     ext1
-    change (twist e ≫ AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t)) ≫
+    change (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t)) ≫
         (𝔸(Idx; ((BigFppfOver.toScheme B S hS).obj W)) ↘ ((BigFppfOver.toScheme B S hS).obj W)) ≫
           B.inclusion.map W.hom =
       (𝔸(Idx; ((BigFppfOver.toScheme B S hS).obj R)) ↘ ((BigFppfOver.toScheme B S hS).obj R)) ≫
         B.inclusion.map R.hom
-    rw [Category.assoc, AffineSpace.map_over_assoc, twist_over_assoc]
+    rw [Category.assoc, map_over_assoc, twist_over_assoc]
     congr 1
     exact congrArg B.inclusion.map (Over.w t))
 
@@ -149,7 +151,7 @@ end Relation
 
 /-- A morphism into the affine line over a scheme is determined by its projection and its
 coordinate. -/
-theorem eq_homOfVector {Y X : Scheme.{u}} (g : Y ⟶ 𝔸(Idx; X)) :
+theorem eq_homOfVector {Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ 𝔸(Idx; X)) :
     g = homOfVector (g ≫ 𝔸(Idx; X) ↘ X) fun _ ↦ g.appTop (coord X c₀) := by
   ext1
   · simp
@@ -158,7 +160,7 @@ theorem eq_homOfVector {Y X : Scheme.{u}} (g : Y ⟶ 𝔸(Idx; X)) :
 
 /-- Two morphisms into the affine line over a scheme agree if and only if their projections and
 their coordinates agree. -/
-theorem homOfVector_eq_homOfVector_iff {Y X : Scheme.{u}} {f f' : Y ⟶ X}
+theorem homOfVector_eq_homOfVector_iff {Y X : AlgebraicGeometry.Scheme.{u}} {f f' : Y ⟶ X}
     {a a' : Γ(Y, ⊤)} :
     (homOfVector f fun (_ : Idx.{u}) ↦ a) = homOfVector f' (fun (_ : Idx.{u}) ↦ a') ↔
       f = f' ∧ a = a' := by
@@ -168,18 +170,18 @@ theorem homOfVector_eq_homOfVector_iff {Y X : Scheme.{u}} {f f' : Y ⟶ X}
 
 /-- The affine line over a morphism `g`, on a point given by a projection `f` and a coordinate
 `a`, gives the point with projection `f ≫ g` and coordinate `a`. -/
-theorem homOfVector_comp_map {Y X X' : Scheme.{u}} (f : Y ⟶ X) (g : X ⟶ X')
+theorem homOfVector_comp_map {Y X X' : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : X ⟶ X')
     (a : Γ(Y, ⊤)) :
-    (homOfVector f fun (_ : Idx.{u}) ↦ a) ≫ AffineSpace.map Idx g =
+    (homOfVector f fun (_ : Idx.{u}) ↦ a) ≫ AlgebraicGeometry.AffineSpace.map Idx g =
       homOfVector (f ≫ g) fun _ ↦ a := by
   ext1
   · simp
   · rename_i i
-    rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.map_appTop_coord,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, map_appTop_coord,
       homOfVector_appTop_coord, homOfVector_appTop_coord]
 
 /-- The twist, on a point given by a projection and a coordinate. -/
-theorem homOfVector_comp_twist {Y X : Scheme.{u}} (f : Y ⟶ X) (e : Γ(X, ⊤))
+theorem homOfVector_comp_twist {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (e : Γ(X, ⊤))
     (a : Γ(Y, ⊤)) :
     (homOfVector f fun (_ : Idx.{u}) ↦ a) ≫ twist e =
       homOfVector f fun _ ↦ a + f.appTop e * (1 - 2 * a) := by
@@ -205,9 +207,9 @@ theorem twistCoord_self {A : Type*} [CommRing A] {e : A} (he : IsIdempotentElem 
 
 section Points
 
-open Stack.AlgebraicStacks (affineSpaceChart affineSpaceChartHom)
+open _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks (affineSpaceChart affineSpaceChartHom)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of schemes underlying a point, over an arbitrary scheme over `S`, of a site
 object, typed with the underlying scheme of the object as its target. -/
@@ -281,7 +283,7 @@ theorem mkPoint_comp_twistedSource {T : Over (B.inclusion.obj (B.obj hS))}
       mkPoint B S hS (ρ ≫ (Over.post B.inclusion).map s) a := by
   ext1
   change (homOfVector (schemeHom B S hS ρ) fun _ ↦ a) ≫
-      AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s) = _
+      AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s) = _
   rw [homOfVector_comp_map]
   rfl
 
@@ -294,7 +296,7 @@ theorem mkPoint_comp_twistedTarget {T : Over (B.inclusion.obj (B.obj hS))}
         (a + (schemeHom B S hS ρ).appTop e * (1 - 2 * a)) := by
   ext1
   change (homOfVector (schemeHom B S hS ρ) fun _ ↦ a) ≫
-      twist e ≫ AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t) = _
+      twist e ≫ AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t) = _
   rw [← Category.assoc, homOfVector_comp_twist, homOfVector_comp_map]
   rfl
 
@@ -304,10 +306,10 @@ end Points
 
 section Equivalence
 
-open Stack.AlgebraicStacks (affineSpaceChart affineSpaceChartHom)
+open _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks (affineSpaceChart affineSpaceChartHom)
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {W R : BigFppfOver B S hS} (s t : R ⟶ W)
 variable (e : Γ((BigFppfOver.toScheme B S hS).obj R, ⊤))
 
@@ -372,10 +374,10 @@ theorem isEtaleEquivalenceRelation_twisted
       (Space.relation B S hS (twistedSource B S hS s) (twistedTarget B S hS t e)) := by
   obtain ⟨hmono, hpre⟩ := (isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation
     (Space.relation B S hS s t)).1 hrel.isEquivalenceRelation
-  have hetS : Etale ((Over.post B.inclusion).map s).left := by
+  have hetS : AlgebraicGeometry.Etale ((Over.post B.inclusion).map s).left := by
     have := hrel.etale_source
     rwa [relation_source_eq] at this
-  have hetT : Etale ((Over.post B.inclusion).map t).left := by
+  have hetT : AlgebraicGeometry.Etale ((Over.post B.inclusion).map t).left := by
     have := hrel.etale_target
     rwa [relation_target_eq] at this
   have hidem : ∀ {T : Over (B.inclusion.obj (B.obj hS))}
@@ -465,17 +467,17 @@ theorem isEtaleEquivalenceRelation_twisted
   have hiso := isIso_twist he
   have hequiv := (isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation _).2
     ⟨hmono', hpre'⟩
-  have hs' : Etale (Space.relation B S hS (twistedSource B S hS s)
+  have hs' : AlgebraicGeometry.Etale (Space.relation B S hS (twistedSource B S hS s)
       (twistedTarget B S hS t e)).source.left := by
     rw [relation_source_eq]
-    change Etale (AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s))
-    exact MorphismProperty.of_isPullback (AffineSpace.isPullback_map _).flip hetS
-  have ht' : Etale (Space.relation B S hS (twistedSource B S hS s)
+    change AlgebraicGeometry.Etale (AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map s))
+    exact MorphismProperty.of_isPullback (isPullback_map _).flip hetS
+  have ht' : AlgebraicGeometry.Etale (Space.relation B S hS (twistedSource B S hS s)
       (twistedTarget B S hS t e)).target.left := by
     rw [relation_target_eq]
-    change Etale (twist e ≫ AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t))
-    have : Etale (AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t)) :=
-      MorphismProperty.of_isPullback (AffineSpace.isPullback_map _).flip hetT
+    change AlgebraicGeometry.Etale (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t))
+    have : AlgebraicGeometry.Etale (AlgebraicGeometry.AffineSpace.map Idx ((BigFppfOver.toScheme B S hS).map t)) :=
+      MorphismProperty.of_isPullback (isPullback_map _).flip hetT
     infer_instance
   exact @IsEtaleEquivalenceRelation.mk _ _ _ _ hequiv hs' ht'
 
@@ -484,3 +486,4 @@ end Equivalence
 end AlgebraicGeometry.TwistedAffineLine
 
 end
+end Stacks

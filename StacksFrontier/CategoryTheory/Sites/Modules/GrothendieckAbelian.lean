@@ -225,7 +225,7 @@ Not an instance: instance search uses Mathlib's plus construction. Use this theo
 with its universes written, where the coefficient universe `t` is strictly larger than the
 universes `u` and `v` of the site. -/
 theorem coefficientSheafification [UnivLE.{u, t}] [UnivLE.{v, t}] : HasSheafify J Ab.{t} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{t, v, u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{t, v, u} J
 
 /-- **Local bijectivity characterises the sheafification equivalences** in any coefficient
 universe containing the site.

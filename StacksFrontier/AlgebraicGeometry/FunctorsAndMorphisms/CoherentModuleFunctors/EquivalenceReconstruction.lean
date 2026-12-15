@@ -61,31 +61,33 @@ assumed; the coherent case is deduced by extending `F` to the quasi-coherent mod
 * [Stacks Project, Tag 0GPJ](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 
 universe u
 
 namespace AlgebraicGeometry.CoherentModuleFunctors
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The functor `𝓕 ↦ f^*𝓕 ⊗ ℒ` -/
 
 /-- The inverse image along `f : Y ⟶ X` of an `𝒪_X`-module, tensored by a fixed `𝒪_Y`-module
 `L`: the functor `𝓕 ↦ f^*𝓕 ⊗ L` from `𝒪_X`-modules to `𝒪_Y`-modules. -/
-def pullbackTensor {X Y : Scheme.{u}} (f : Y ⟶ X) (L : Y.Modules) : X.Modules ⥤ Y.Modules :=
-  Scheme.Modules.pullback f ⋙
+def pullbackTensor {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (L : Y.Modules) : X.Modules ⥤ Y.Modules :=
+  AlgebraicGeometry.Scheme.Modules.pullback f ⋙
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).flip.obj L
 
 /-- The inclusion `Coh(𝒪_X) ⥤ Mod(𝒪_X)` of the coherent `𝒪_X`-modules into all
 `𝒪_X`-modules. -/
-def coherentToModules (X : Scheme.{u}) : CoherentModules X.ringCatSheaf ⥤ X.Modules :=
-  ObjectProperty.ι fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent
+def coherentToModules (X : AlgebraicGeometry.Scheme.{u}) : CoherentModules X.ringCatSheaf ⥤ X.Modules :=
+  ObjectProperty.ι fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)
 
 /-- The inclusion `Coh(𝒪_X) ⥤ Mod(𝒪_X)` is the inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` followed by
 the inclusion `QCoh(𝒪_X) ⥤ Mod(𝒪_X)`. -/
-def coherentToQuasicoherentCompιIso (X : Scheme.{u}) :
+def coherentToQuasicoherentCompιIso (X : AlgebraicGeometry.Scheme.{u}) :
     coherentToQuasicoherent X ⋙ (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ≅
       coherentToModules X :=
   ObjectProperty.ιOfLECompιIso _
@@ -94,7 +96,7 @@ def coherentToQuasicoherentCompιIso (X : Scheme.{u}) :
 
 namespace FilteredColimitExtension
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- An extension of a functor is an extension of any functor isomorphic to it. -/
 def ofIso {F G : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf}
@@ -118,7 +120,7 @@ def comp {F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf}
 
 /-- The identity functor on the quasi-coherent modules extends the identity functor on the
 coherent modules. -/
-def id (X : Scheme.{u}) : FilteredColimitExtension X X (𝟭 (CoherentModules X.ringCatSheaf)) where
+def id (X : AlgebraicGeometry.Scheme.{u}) : FilteredColimitExtension X X (𝟭 (CoherentModules X.ringCatSheaf)) where
   functor := 𝟭 _
   preservesFilteredColimits := inferInstance
   iso := Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm
@@ -127,7 +129,7 @@ def id (X : Scheme.{u}) : FilteredColimitExtension X X (𝟭 (CoherentModules X.
 categories of quasi-coherent modules.** The quasi-inverse extends too, and the composites of the
 extensions are extensions of the identity functors, so the uniqueness of the extension identifies
 them with the identity. -/
-lemma isEquivalence [IsNoetherian X] [IsNoetherian Y]
+lemma isEquivalence [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     {F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf} [F.IsEquivalence]
     (E : FilteredColimitExtension X Y F) : E.functor.IsEquivalence := by
   let e := F.asEquivalence
@@ -146,10 +148,10 @@ end FilteredColimitExtension
 `AlgebraicGeometry.CoherentModuleFunctors.pullbackTensor` tensors on the *right* and
 `AlgebraicGeometry.pullbackTensorFunctor` on the *left*; the two agree by
 `Stacks.SheafOfModules.TensorRaised.tensorRightRaisedIso`, the canonical native tensor symmetry. -/
-def pullbackTensorFunctorIsoCompPullbackTensor {X Y : Scheme.{u}} (g : Y ⟶ X) (L : Y.Modules) :
+def pullbackTensorFunctorIsoCompPullbackTensor {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (L : Y.Modules) :
     ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) ⋙ pullbackTensor g L ≅
       pullbackTensorFunctor g L :=
-  Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft (Scheme.Modules.pullback g)
+  Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback g)
     (Stacks.SheafOfModules.TensorRaised.tensorRightRaisedIso.{u, u, u, u} Y.sheaf L))
 
 /-- **Stacks Project, Tag 0GPJ**, for Noetherian schemes and in the spelling this file consumes:
@@ -165,8 +167,8 @@ covering set for Tag 0GPJ is
 `AlgebraicGeometry.exists_natIso_pullbackTensorFunctor_of_quasicoherentEquivalence` together
 with the pieces already registered.  What matters here is that it is unconditional — it is
 what used to be the carried hypothesis `hquasicoherent` of Tags 0GPK, 0GPL and 0FZR. -/
-theorem exists_iso_pullbackTensor_quasicoherent (X' Y' : Scheme.{u}) (hX : IsNoetherian X')
-    (hY : IsNoetherian Y')
+theorem exists_iso_pullbackTensor_quasicoherent (X' Y' : AlgebraicGeometry.Scheme.{u}) (hX : AlgebraicGeometry.IsNoetherian X')
+    (hY : AlgebraicGeometry.IsNoetherian Y')
     (G : (SheafOfModules.isQuasicoherent X'.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y'.ringCatSheaf).FullSubcategory) (hG : G.IsEquivalence) :
     ∃ (g : Y' ≅ X') (L : Y'.Modules),
@@ -190,7 +192,7 @@ quasi-coherent modules is Tag 0GPJ, available here as
 `exists_iso_pullbackTensor_quasicoherent`; the coherent case follows from it by extending `F` to
 the quasi-coherent modules. Nothing is hypothesised. -/
 @[stacks 0GPK]
-theorem exists_iso_pullbackTensor {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+theorem exists_iso_pullbackTensor {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (F : CoherentModules X.ringCatSheaf ⥤ CoherentModules Y.ringCatSheaf) [F.IsEquivalence] :
     ∃ (f : Y ≅ X) (L : Y.Modules),
       Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L ∧
@@ -212,3 +214,4 @@ theorem exists_iso_pullbackTensor {X Y : Scheme.{u}} [IsNoetherian X] [IsNoether
 end AlgebraicGeometry.CoherentModuleFunctors
 
 end
+end Stacks

@@ -165,6 +165,7 @@ lack. This paragraph is a suggestion about where to look, not a verified route.
 * [Stacks Project, Tag 05EC](https://stacks.math.columbia.edu/tag/05EC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Finset TrivSqZeroExt
@@ -489,3 +490,4 @@ theorem not_exists_additive_obstructionVariation_of_param {G : Type v} {H : Type
 end Deformation.ObstructionVariation
 
 end
+end Stacks

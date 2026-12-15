@@ -53,6 +53,7 @@ No Stacks tag is attached: Step C is not itself a tag of the source.
   proof
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
@@ -60,6 +61,7 @@ open scoped nonZeroDivisors
 open Polynomial
 
 namespace IsFractionRing
+open scoped _root_.IsFractionRing
 
 variable {R F L : Type*} [CommRing R] [IsDomain R] [NormalizedGCDMonoid R]
   [Field F] [Algebra R F] [IsFractionRing R F]
@@ -128,3 +130,4 @@ theorem exists_isPrimitive_irreducible_aeval_eq_zero_iff_dvd {θ : L} (hθ : IsI
 end IsFractionRing
 
 end
+end Stacks

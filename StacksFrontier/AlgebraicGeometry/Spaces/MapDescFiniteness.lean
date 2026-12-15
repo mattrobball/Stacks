@@ -83,46 +83,48 @@ Stacks 03HF, are in `StacksFrontier.AlgebraicGeometry.Spaces.MapDescent`.
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Absorbing an étale morphism on the left -/
 
 /-- Local finite type of morphisms of schemes absorbs an étale morphism on the left. -/
 theorem LocallyOfFiniteType.respectsLeft_etale :
     MorphismProperty.RespectsLeft
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) where
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp i hi p hp :=
-    have : Etale i := hi
-    have : LocallyOfFiniteType i := inferInstance
-    have : LocallyOfFiniteType p := hp
+    have : AlgebraicGeometry.Etale i := hi
+    have : AlgebraicGeometry.LocallyOfFiniteType i := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType p := hp
     inferInstance
 
 /-- Local quasi-finiteness of morphisms of schemes in the sense of Stacks 03XJ — local finite
 type together with Mathlib's fibre condition — absorbs an étale morphism on the left. -/
 theorem LocallyOfFiniteType.inf_locallyQuasiFinite_respectsLeft_etale :
     MorphismProperty.RespectsLeft
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      (@Etale.{u} : MorphismProperty Scheme.{u}) where
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp i hi p hp :=
-    have : Etale i := hi
+    have : AlgebraicGeometry.Etale i := hi
     have hi' := locallyQuasiFinite_of_etale i
-    have : LocallyOfFiniteType i := hi'.1
-    have : LocallyQuasiFinite i := hi'.2
-    have : LocallyOfFiniteType p := hp.1
-    have : LocallyQuasiFinite p := hp.2
+    have : AlgebraicGeometry.LocallyOfFiniteType i := hi'.1
+    have : AlgebraicGeometry.LocallyQuasiFinite i := hi'.2
+    have : AlgebraicGeometry.LocallyOfFiniteType p := hp.1
+    have : AlgebraicGeometry.LocallyQuasiFinite p := hp.2
     ⟨inferInstance, inferInstance⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### From the relative morphism property to the chart condition -/
 
@@ -131,7 +133,7 @@ section Chart
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The relative morphism property `P.presheaf` is inherited along a pullback square. -/
-private theorem presheaf_inverseImage_of_isPullback (P : MorphismProperty Scheme.{u})
+private theorem presheaf_inverseImage_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {A B' C D : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : A ⟶ C} {f' : A ⟶ B'} {f : C ⟶ D}
     {g : B' ⟶ D} (hsq : IsPullback p f' f g)
     (hf : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f) :
@@ -142,18 +144,18 @@ private theorem presheaf_inverseImage_of_isPullback (P : MorphismProperty Scheme
 absorbing an étale morphism on the left. A representable morphism of presheaves on the big
 fppf site of `S` all of whose represented base changes have `P` has `P` on every commuting
 square of étale scheme charts. -/
-theorem holdsOnEveryEtaleChart_of_relative (P : MorphismProperty Scheme.{u})
-    (hP : P.RespectsLeft (@Etale.{u} : MorphismProperty Scheme.{u})) (f : F ⟶ G)
+theorem holdsOnEveryEtaleChart_of_relative (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : P.RespectsLeft (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (f : F ⟶ G)
     (hrel : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f) :
     HoldsOnEveryEtaleChart B S hS P f := by
   intro U V a b h ha hb hab
-  have hx : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hx : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hrel.1.fst b) :=
     presheaf_inverseImage_of_isPullback B S hS _ (hrel.1.isPullback b).flip hb
   have hsx : yoneda.map (hrel.1.lift a h hab.symm) ≫ hrel.1.fst b = a :=
     hrel.1.lift_fst _ _ _
   have hst : hrel.1.lift a h hab.symm ≫ hrel.1.snd b = h := hrel.1.lift_snd _ _ _
-  have hsEtale : Etale ((BigFppfOver.toScheme B S hS).map (hrel.1.lift a h hab.symm)) :=
+  have hsEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrel.1.lift a h hab.symm)) :=
     etale_of_etale_charts B S hS a (hrel.1.fst b) ha hx (hrel.1.lift a h hab.symm) hsx
   have key : P ((BigFppfOver.toScheme B S hS).map (hrel.1.lift a h hab.symm) ≫
       (BigFppfOver.toScheme B S hS).map (hrel.1.snd b)) :=
@@ -171,7 +173,7 @@ variable {X Y Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A relative morphism property of the absolute diagonal of `Z` is inherited by the comparison
 of fibre products, which is a base change of it through the relative diagonal of `h`. -/
-theorem presheaf_mapDesc_of_presheaf_diag (P : MorphismProperty Scheme.{u})
+theorem presheaf_mapDesc_of_presheaf_diag (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hd : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (diag Z)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.mapDesc f g h) :=
   presheaf_inverseImage_of_isPullback B S hS P (pullback_map_diagonal_isPullback f g h)
@@ -184,3 +186,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

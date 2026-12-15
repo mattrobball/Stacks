@@ -43,6 +43,7 @@ All names are in the namespace `CochainComplex.KFlatMonoidal`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
 
 universe v u
@@ -50,6 +51,7 @@ universe v u
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 /-- A cochain complex is *acyclic* when all of its cohomology objects vanish. -/
 abbrev Acyclic (K : CochainComplex A ℤ) : Prop := K.Acyclic
@@ -96,3 +98,4 @@ theorem KFlat.tensorObj {K L : CochainComplex A ℤ} (hK : KFlat K) (hL : KFlat 
   (hL _ (hK F hF) n).of_iso (α_ F K L)
 
 end CochainComplex.KFlatMonoidal
+end Stacks

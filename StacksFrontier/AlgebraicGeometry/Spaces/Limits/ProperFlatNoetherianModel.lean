@@ -51,26 +51,28 @@ by Stacks 08AJ, because it receives a surjection from a scheme proper over `Spec
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Surjectivity of a restriction -/
 
 section Restrict
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-  {T : Scheme.{u}} (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
+  {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
 
 /-- **Restriction to a smaller base preserves surjectivity.** Viewed again over `S`, the
 restriction of `f` is a base change of `f`, and the points of a presheaf over `T` are the points
 of its lower-shriek extension to `S`. -/
 theorem isSurjective_relocalizeRestrict_map (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hf : IsSurjective B S hS f) :
-    IsSurjective B T hT ((OverShriek.relocalizeRestrict g).map f) := by
+    IsSurjective B T hT ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   let Xₐ : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let Yₐ : AlgebraicSpaces B S hS := ⟨Y, hY⟩
   let XTₐ : AlgebraicSpaces B S hS := ⟨_, isAlgebraicSpace_relocalize B (B.obj hT) (B.obj hS) g _
@@ -79,11 +81,11 @@ theorem isSurjective_relocalizeRestrict_map (hX : IsAlgebraicSpace B S hS X)
     (isAlgebraicSpace_relocalizeRestrict B T S hT hS g Y hY)⟩
   have hsq := isPullback_relocalize_relocalizeRestrict_map B S hS f hT g
   have hA : IsPullback
-      (ObjectProperty.homMk (OverShriek.relocalizeRestrictCounit g X) : XTₐ ⟶ Xₐ)
-      (ObjectProperty.homMk ((OverShriek.relocalizePresheafFunctor g).map
-        ((OverShriek.relocalizeRestrict g).map f)) : XTₐ ⟶ YTₐ)
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictCounit g X) : XTₐ ⟶ Xₐ)
+      (ObjectProperty.homMk ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
+        ((CategoryTheory.OverShriek.relocalizeRestrict g).map f)) : XTₐ ⟶ YTₐ)
       (ObjectProperty.homMk f : Xₐ ⟶ Yₐ)
-      (ObjectProperty.homMk (OverShriek.relocalizeRestrictCounit g Y) : YTₐ ⟶ Yₐ) :=
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictCounit g Y) : YTₐ ⟶ Yₐ) :=
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hsq.w) hsq
   intro y
   obtain ⟨x', hx'⟩ :=
@@ -96,8 +98,8 @@ end Restrict
 
 /-! ### Models over a ring of finite type over `ℤ` -/
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 
 include B in
 /-- **A model of finite presentation over a ring of finite type over `ℤ`.** Let `X` be an
@@ -106,18 +108,18 @@ over `ℤ` with a map `A₀ → A`, and an algebraic space `X₀` of finite pres
 separated if `X` is separated over `Spec A` and flat if `X` is flat over `Spec A`, whose base
 change along `Spec A ⟶ Spec A₀` is `X`. -/
 theorem exists_finiteType_model_of_isFinitePresentation
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hfp : IsFinitePresentation B (Spec (.of A)) hA f) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
+    (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f) :
     ∃ (A₀ : Type u) (_ : CommRing A₀) (_ : Algebra A₀ A) (_ : Algebra.FiniteType ℤ A₀)
-      (hA₀ : B.Contains (Spec (.of A₀))) (X₀ : (BigFppfOver B (Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (Spec (.of A₀)) hA₀ X₀)
+      (hA₀ : B.Contains (AlgebraicGeometry.Spec (.of A₀))) (X₀ : (BigFppfOver B (AlgebraicGeometry.Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
+      (_ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ X₀)
       (f₀ : X₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA₀)))),
-      IsFinitePresentation B (Spec (.of A₀)) hA₀ f₀ ∧
-      (IsSeparated B (Spec (.of A)) hA f → IsSeparated B (Spec (.of A₀)) hA₀ f₀) ∧
-      (IsFlat B (Spec (.of A)) hA f → IsFlat B (Spec (.of A₀)) hA₀ f₀) ∧
+      IsFinitePresentation B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀ ∧
+      (IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f → IsSeparated B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀) ∧
+      (IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f → IsFlat B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀) ∧
       ∀ (g : B.obj hA ⟶ B.obj hA₀),
-        B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
-        Nonempty (X ≅ (OverShriek.relocalizeRestrict g).obj X₀) := by
+        B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
+        Nonempty (X ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X₀) := by
   obtain ⟨i, X₀, hX₀, f₀, h₁, h₂, h₃, h₄⟩ := exists_stageModel B hX f hfp
   exact ⟨Algebra.adjoin ℤ (i.unop : Set A), inferInstance, inferInstance,
     finiteType_adjoinFinset_int A i.unop, contains_specAdjoinFinsetDiagram_obj B i, X₀, hX₀, f₀,
@@ -131,30 +133,30 @@ over `ℤ` with a map `A₀ → A`, an algebraic space `X₀` of finite presenta
 separated if `X` is separated over `Spec A`, and a surjective étale atlas `q : W₀ ⟶ X₀` with
 `W₀` affine, whose base change along `Spec A ⟶ Spec A₀` is `p : W ⟶ X`. -/
 theorem exists_finiteType_model_of_atlas
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hfp : IsFinitePresentation B (Spec (.of A)) hA f) {W : BigFppfOver B (Spec (.of A)) hA}
-    (p : yoneda.obj W ⟶ X) (hW : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj W))
-    (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p)
-    (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
+    (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f) {W : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
+    (p : yoneda.obj W ⟶ X) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj W))
+    (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p)
+    (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p) :
     ∃ (A₀ : Type u) (_ : CommRing A₀) (_ : Algebra A₀ A) (_ : Algebra.FiniteType ℤ A₀)
-      (hA₀ : B.Contains (Spec (.of A₀))) (X₀ : (BigFppfOver B (Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (Spec (.of A₀)) hA₀ X₀)
+      (hA₀ : B.Contains (AlgebraicGeometry.Spec (.of A₀))) (X₀ : (BigFppfOver B (AlgebraicGeometry.Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
+      (_ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ X₀)
       (f₀ : X₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA₀)))),
-      IsFinitePresentation B (Spec (.of A₀)) hA₀ f₀ ∧
-      (IsSeparated B (Spec (.of A)) hA f → IsSeparated B (Spec (.of A₀)) hA₀ f₀) ∧
-      ∃ (W₀ : BigFppfOver B (Spec (.of A₀)) hA₀) (q : yoneda.obj W₀ ⟶ X₀),
-        IsAffine ((BigFppfOver.toScheme B (Spec (.of A₀)) hA₀).obj W₀) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B (Spec (.of A₀)) hA₀)).presheaf q ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B (Spec (.of A₀)) hA₀)).presheaf q ∧
+      IsFinitePresentation B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀ ∧
+      (IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f → IsSeparated B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀) ∧
+      ∃ (W₀ : BigFppfOver B (AlgebraicGeometry.Spec (.of A₀)) hA₀) (q : yoneda.obj W₀ ⟶ X₀),
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A₀)) hA₀).obj W₀) ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+          (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A₀)) hA₀)).presheaf q ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+          (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A₀)) hA₀)).presheaf q ∧
         ∀ (g : B.obj hA ⟶ B.obj hA₀),
-          B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
-          ∃ (e : X ≅ (OverShriek.relocalizeRestrict g).obj X₀) (φ : (Over.pullback g).obj W₀ ≅ W),
-            p ≫ e.hom = yoneda.map φ.inv ≫ (OverShriek.restrictYonedaIso g W₀).hom ≫
-              (OverShriek.relocalizeRestrict g).map q := by
+          B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
+          ∃ (e : X ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X₀) (φ : (Over.pullback g).obj W₀ ≅ W),
+            p ≫ e.hom = yoneda.map φ.inv ≫ (CategoryTheory.OverShriek.restrictYonedaIso g W₀).hom ≫
+              (CategoryTheory.OverShriek.relocalizeRestrict g).map q := by
   obtain ⟨i, X₀, hX₀, f₀, h₁, h₂, -, W₀, q, hW₀, hqs, hqe, h₄⟩ :=
     exists_stageModel_of_atlas B hX f hfp p hW hps hpe
   exact ⟨Algebra.adjoin ℤ (i.unop : Set A), inferInstance, inferInstance,
@@ -168,18 +170,18 @@ presentation. Then there are a ring `A₀` of finite type over `ℤ` with a map 
 algebraic space `X₀` over `Spec A₀` whose structure morphism is proper, flat and of finite
 presentation, whose base change along `Spec A ⟶ Spec A₀` is `X`. -/
 theorem exists_finiteType_model_of_isProper
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hprop : IsProper B (Spec (.of A)) hA f) (hflat : IsFlat B (Spec (.of A)) hA f)
-    (hfp : IsFinitePresentation B (Spec (.of A)) hA f) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
+    (hprop : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f) (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f) :
     ∃ (A₀ : Type u) (_ : CommRing A₀) (_ : Algebra A₀ A) (_ : Algebra.FiniteType ℤ A₀)
-      (hA₀ : B.Contains (Spec (.of A₀))) (X₀ : (BigFppfOver B (Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (Spec (.of A₀)) hA₀ X₀)
+      (hA₀ : B.Contains (AlgebraicGeometry.Spec (.of A₀))) (X₀ : (BigFppfOver B (AlgebraicGeometry.Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
+      (_ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ X₀)
       (f₀ : X₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA₀)))),
-      IsProper B (Spec (.of A₀)) hA₀ f₀ ∧ IsFlat B (Spec (.of A₀)) hA₀ f₀ ∧
-      IsFinitePresentation B (Spec (.of A₀)) hA₀ f₀ ∧
+      IsProper B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀ ∧ IsFlat B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀ ∧
+      IsFinitePresentation B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀ ∧
       ∀ (g : B.obj hA ⟶ B.obj hA₀),
-        B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
-        Nonempty (X ≅ (OverShriek.relocalizeRestrict g).obj X₀) := by
+        B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
+        Nonempty (X ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X₀) := by
   classical
   obtain ⟨i, X₀, hX₀, f₀, hfp₀, hsep₀, hflat₀, hiso⟩ := exists_stageModel B hX f hfp
   have hsep0 := hsep₀ hprop.1
@@ -193,24 +195,24 @@ theorem exists_finiteType_model_of_isProper
     (isFiniteType_of_isFinitePresentation B _ h₀ hfp₀)
   have hX'a := isAlgebraicSpace_yoneda B (D.obj i) h₀ X'
   let Z : Over (D.obj i) := (Over.post (X := B.obj h₀) B.inclusion).obj X'
-  have : LocallyOfFiniteType Z.hom := IsHQuasiProjective.locallyOfFiniteType hX'
-  have : QuasiCompact Z.hom := IsHQuasiProjective.quasiCompact hX'
+  have : AlgebraicGeometry.LocallyOfFiniteType Z.hom := IsHQuasiProjective.locallyOfFiniteType hX'
+  have : AlgebraicGeometry.QuasiCompact Z.hom := IsHQuasiProjective.quasiCompact hX'
   have : _root_.AlgebraicGeometry.IsSeparated Z.hom := IsHQuasiProjective.isSeparated hX'
   have hZfp : FinitePresentation Z.hom := ⟨inferInstance, inferInstance, inferInstance⟩
   have : MorphismProperty.RespectsIso (@_root_.AlgebraicGeometry.IsProper.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   -- over a base `S` mapping to the stage, the base change of the Chow cover is proper iff its
   -- composite with any map to the base is, as a morphism of spaces
-  have hiff : ∀ {S : Scheme.{u}} (hS : B.Contains S) (g : B.obj hS ⟶ B.obj h₀)
-      (u : (OverShriek.relocalizeRestrict g).obj X₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))),
-      IsProper B S hS ((OverShriek.relocalizeRestrict g).map π ≫ u) ↔
+  have hiff : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (g : B.obj hS ⟶ B.obj h₀)
+      (u : (CategoryTheory.OverShriek.relocalizeRestrict g).obj X₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))),
+      IsProper B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).map π ≫ u) ↔
         _root_.AlgebraicGeometry.IsProper ((Over.pullback (B.inclusion.map g)).obj Z).hom := by
     intro S hS g u
-    let ι := (Over.postPullbackIso B.inclusion g).app X'
-    rw [(isTerminal_yoneda_obj_base B _ hS).hom_ext ((OverShriek.relocalizeRestrict g).map π ≫ u)
-      ((OverShriek.restrictYonedaIso g X').inv ≫ yoneda.map (Over.homMk _ (Category.comp_id _) :
+    let ι := (CategoryTheory.Over.postPullbackIso B.inclusion g).app X'
+    rw [(isTerminal_yoneda_obj_base B _ hS).hom_ext ((CategoryTheory.OverShriek.relocalizeRestrict g).map π ≫ u)
+      ((CategoryTheory.OverShriek.restrictYonedaIso g X').inv ≫ yoneda.map (Over.homMk _ (Category.comp_id _) :
         (Over.pullback g).obj X' ⟶ Over.mk (𝟙 (B.obj hS))))]
-    refine (@isProper_isIso_comp_iff B _ hS _ _ _ (OverShriek.restrictYonedaIso g X').inv
+    refine (@isProper_isIso_comp_iff B _ hS _ _ _ (CategoryTheory.OverShriek.restrictYonedaIso g X').inv
       (Iso.isIso_inv _) _).trans ⟨fun h => prop_of_overIso @_root_.AlgebraicGeometry.IsProper ι
       (isProper_of_isProper_yoneda_map B _ h), fun h => isProper_yoneda_map B _ hS _
         (prop_of_overIso @_root_.AlgebraicGeometry.IsProper ι.symm h)⟩
@@ -220,8 +222,8 @@ theorem exists_finiteType_model_of_isProper
   have hZA : _root_.AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i)).obj Z).hom := by
     have hXg := isAlgebraicSpace_relocalizeRestrict B _ _ hA h₀ g X₀ hX₀
     have hYg := isAlgebraicSpace_relocalizeRestrict B _ _ hA h₀ g _ hX'a
-    have hb := isAlgebraicSpace_yoneda B (Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))
-    have hπg : IsProper B _ hA ((OverShriek.relocalizeRestrict g).map π) :=
+    have hb := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))
+    have hπg : IsProper B _ hA ((CategoryTheory.OverShriek.relocalizeRestrict g).map π) :=
       isProper_relocalizeRestrict_map B (D.obj i) h₀ π hA g hX'a hX₀ hπ
     have hef : IsProper B _ hA (e.inv ≫ f) := (isProper_isIso_comp_iff B _ hA e.inv f).2 hprop
     exact (hiff hA g (e.inv ≫ f)).1 (isProper_comp B _ hA hYg hXg hb _ _ hπg hef)
@@ -230,18 +232,18 @@ theorem exists_finiteType_model_of_isProper
     exists_isProper_overPullbackObj_of_isLimit D c (isLimit_specAdjoinFinsetCone A) i Z hZfp
   have h₁ := contains_specAdjoinFinsetDiagram_obj B j
   let h : B.obj h₁ ⟶ B.obj h₀ := ObjectProperty.homMk (D.map a)
-  let Xj := (OverShriek.relocalizeRestrict h).obj X₀
+  let Xj := (CategoryTheory.OverShriek.relocalizeRestrict h).obj X₀
   have hXj := isAlgebraicSpace_relocalizeRestrict B _ _ h₁ h₀ h X₀ hX₀
   have hYj := isAlgebraicSpace_relocalizeRestrict B _ _ h₁ h₀ h _ hX'a
   have hbj := isAlgebraicSpace_yoneda B (D.obj j) h₁ (Over.mk (𝟙 (B.obj h₁)))
-  let τ : (OverShriek.relocalizeRestrict h).obj (yoneda.obj (Over.mk (𝟙 (B.obj h₀)))) ≅
+  let τ : (CategoryTheory.OverShriek.relocalizeRestrict h).obj (yoneda.obj (Over.mk (𝟙 (B.obj h₀)))) ≅
       yoneda.obj (Over.mk (𝟙 (B.obj h₁))) :=
-    ((baseYoneda_isTerminal B _ h₀).isTerminalObj (OverShriek.relocalizeRestrict h) _).uniqueUpToIso
+    ((baseYoneda_isTerminal B _ h₀).isTerminalObj (CategoryTheory.OverShriek.relocalizeRestrict h) _).uniqueUpToIso
       (isTerminal_yoneda_obj_base B _ h₁)
   let fj : Xj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj h₁))) :=
-    (OverShriek.relocalizeRestrict h).map f₀ ≫ τ.hom
+    (CategoryTheory.OverShriek.relocalizeRestrict h).map f₀ ≫ τ.hom
   have hfpj : IsFinitePresentation B _ h₁ fj :=
-    isFinitePresentation_of_arrowIso B _ h₁ ((OverShriek.relocalizeRestrict h).map f₀) fj (𝟙 _)
+    isFinitePresentation_of_arrowIso B _ h₁ ((CategoryTheory.OverShriek.relocalizeRestrict h).map f₀) fj (𝟙 _)
       τ.hom (by simp [fj])
       (isFinitePresentation_relocalizeRestrict_map B _ h₀ f₀ h₁ h hX₀ hYo₀ hfp₀)
   have hflatj : IsFlat B _ h₁ fj :=
@@ -250,7 +252,7 @@ theorem exists_finiteType_model_of_isProper
   -- Stacks 08AJ: `Xj` is universally closed over the stage
   have hucj : UniversallyClosed B _ h₁ fj := by
     refine universallyClosed_of_isSurjective_comp B _ h₁ hYj hXj hbj
-      ((OverShriek.relocalizeRestrict h).map π) fj ?_
+      ((CategoryTheory.OverShriek.relocalizeRestrict h).map π) fj ?_
       (isSurjective_relocalizeRestrict_map B _ h₀ π h₁ h hX'a hX₀ hπs)
     exact ((hiff h₁ h fj).2 hZj).2.2
   have hpropj : IsProper B _ h₁ fj :=
@@ -263,6 +265,7 @@ theorem exists_finiteType_model_of_isProper
     finiteType_adjoinFinset_int A j.unop, h₁, Xj, hXj, fj, hpropj, hflatj, hfpj,
     fun g' hg' => ?_⟩
   obtain rfl : g' = gj := ObjectProperty.hom_ext _ hg'
-  exact ⟨e' ≪≫ (OverShriek.relocalizeRestrictComp gj h X₀).symm⟩
+  exact ⟨e' ≪≫ (CategoryTheory.OverShriek.relocalizeRestrictComp gj h X₀).symm⟩
 
 end AlgebraicGeometry.Space
+end Stacks

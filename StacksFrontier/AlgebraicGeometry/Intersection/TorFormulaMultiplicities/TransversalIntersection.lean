@@ -75,6 +75,7 @@ degree zero is read off from the right exactness of the tensor product instead.
 * [Stacks Project, Tag 0AZR](https://stacks.math.columbia.edu/tag/0AZR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
@@ -98,6 +99,7 @@ def Ideal.localIntersectionMultiplicity {A : Type u} [CommRing A] (I : Ideal A)
         (ModuleCat.of A M))).toNat : ℚ)
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 /-! ### The image of an ideal in the cotangent space -/
 
@@ -616,7 +618,7 @@ theorem localIntersectionMultiplicity_eq_one_of_length_quotient_sup_eq_one {A : 
     [CommRing A] [IsRegularLocalRing A] (I J : Ideal A)
     (hmult : Module.length A (A ⧸ (I ⊔ J)) = 1)
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J)) :
-    I.localIntersectionMultiplicity (A ⧸ J) = 1 := by
+    (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) = 1 := by
   classical
   have hterm : ∀ i : ℕ, (-1 : ℚ) ^ i *
       ((Module.length A (((Tor (ModuleCat.{u} A) i).obj (ModuleCat.of A (A ⧸ I))).obj
@@ -630,3 +632,4 @@ theorem localIntersectionMultiplicity_eq_one_of_length_quotient_sup_eq_one {A : 
 end IsRegularLocalRing
 
 end
+end Stacks

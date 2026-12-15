@@ -38,52 +38,54 @@ Stacks 0265. Quasi-separatedness of the quotient is
 * [Stacks Project, Tag 0ENT](https://stacks.math.columbia.edu/tag/0ENT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineLineInvolution
 
 variable (k : Type u) [Field k]
 
 /-- The affine line is locally Noetherian, being of finite type over a field. -/
-theorem isLocallyNoetherian_affineLine : IsLocallyNoetherian (affineLine k).left := by
+theorem isLocallyNoetherian_affineLine : AlgebraicGeometry.IsLocallyNoetherian (affineLine k).left := by
   have _ : Finite PUnit.{u + 1} := inferInstance
-  have _ : LocallyOfFinitePresentation (affineLine k).hom := by
-    change LocallyOfFinitePresentation
-      (AffineSpace PUnit.{u + 1} (Spec (.of k)) ↘ Spec (.of k))
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (affineLine k).hom := by
+    change AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
     infer_instance
-  have _ : IsLocallyNoetherian (Spec (.of k)) := inferInstance
-  have _ : LocallyOfFiniteType (affineLine k).hom :=
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.mp ‹_›
-  exact LocallyOfFiniteType.isLocallyNoetherian (affineLine k).hom
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k)) := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (affineLine k).hom :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mp ‹_›
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (affineLine k).hom
 
 /-- Away from characteristic two, the quotient of the affine line by the punctured graph of
 negation is a Noetherian algebraic space over the ground field: it is quasi-compact,
 quasi-separated and locally Noetherian. -/
 @[stacks 0ENT "the Noetherian property"]
 theorem isNoetherian_involutionQuotient (hchar : (2 : k) ≠ 0) (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k))) (hZ : B.Contains (⊤_ Scheme.{u}))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    Space.IsNoetherian B (Spec (.of k)) hS hZ (involutionQuotient k B hS).obj := by
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] :
+    Space.IsNoetherian B (AlgebraicGeometry.Spec (.of k)) hS hZ (involutionQuotient k B hS).obj := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have : Stacks.Groupoids.IsEtaleEquivalenceRelation
       (R := relationScheme k)
       (U := (Over.post B.inclusion).obj (affineLineChart k B hS))
       (involutionRelation k) := isEtaleEquivalenceRelation k
-  have hdiagRep := Space.relativelyRepresentable_diag_quotientSheaf B (Spec (.of k)) hS
+  have hdiagRep := Space.relativelyRepresentable_diag_quotientSheaf B (AlgebraicGeometry.Spec (.of k)) hS
     (affineLineChart k B hS) (involutionRelation k)
-    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (Spec (.of k)) hS)
+    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (AlgebraicGeometry.Spec (.of k)) hS)
   have hsurj := Space.presheaf_surjective_quotientChart_of_relativelyRepresentable_diag
-    B (Spec (.of k)) hS (affineLineChart k B hS) (involutionRelation k) hdiagRep
+    B (AlgebraicGeometry.Spec (.of k)) hS (affineLineChart k B hS) (involutionRelation k) hdiagRep
   have hetale := Space.presheaf_etale_quotientChart_of_relativelyRepresentable_diag
-    B (Spec (.of k)) hS (affineLineChart k B hS) (involutionRelation k) hdiagRep
+    B (AlgebraicGeometry.Spec (.of k)) hS (affineLineChart k B hS) (involutionRelation k) hdiagRep
   refine ⟨⟨affineLineChart k B hS, _, ?_, hsurj,
-    (Space.isEtale_iff_presheaf_of_yoneda B (Spec (.of k)) hS _).2 hetale⟩,
+    (Space.isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of k)) hS _).2 hetale⟩,
     isAbsolutelyQuasiSeparated_involutionQuotient k B hS hchar hZ,
     ⟨affineLineChart k B hS, _, hsurj, hetale, ?_⟩⟩
   · change CompactSpace (affineLine k).left
@@ -95,3 +97,4 @@ end AffineLineInvolution
 end AlgebraicGeometry
 
 end
+end Stacks

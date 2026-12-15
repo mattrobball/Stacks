@@ -55,15 +55,17 @@ rig-flatness to rig-flatness.
 * [Stacks Project, Tag 00HI](https://stacks.math.columbia.edu/tag/00HI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open RestrictedPowerSeries TopologicalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -251,7 +253,7 @@ private theorem isNoetherianRing_completedTensorProduct_restrictedPowerSeries
         ⟨I₀, hI₀def.1, fun x hx =>
           TopologicalRing.CompletionOver.isTopologicallyNilpotent_of_mem_isIdealOfDefinition
             hI₀def hx⟩
-        (_root_.RingHom.isTaut_of_isAdic (algebraMap A B) hP.1) hP.2.1⟩
+        (RingHom.isTaut_of_isAdic (algebraMap A B) hP.1) hP.2.1⟩
 
 /-- `B ⊗̂_A A{σ}` is adic: Stacks 0GB4. -/
 private theorem isAdic_completedTensorProduct_restrictedPowerSeries
@@ -280,7 +282,7 @@ private theorem isNaivelyRigFlat_of_flat_atPrime {C D : Type u} [CommRing C] [Co
     (hDw : TopologicalRing.IsWeaklyAdmissible D)
     (hCstar : ∃ I : Ideal C, _root_.IsAdic I ∧ I.FG)
     (hDstar : ∃ J : Ideal D, _root_.IsAdic J ∧ J.FG)
-    (hadic : _root_.RingHom.IsAdic (algebraMap C D))
+    (hadic : RingHom.IsAdic (algebraMap C D))
     (hft : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap C D))
     (h : ∀ (p : Ideal D) (hp : p.IsPrime),
       (∃ J : Ideal D, TopologicalRing.IsIdealOfDefinition J ∧ ¬ J ≤ p) →
@@ -347,13 +349,13 @@ private theorem isNaivelyRigFlat_of_presentation
     (h₀ : TopologicalRing.IsAdic A) (h₁ : TopologicalRing.IsAdic B)
     (hc₁ : Continuous (algebraMap A B))
     (hP : Rig.RingHom.IsRigFlat (algebraMap A B))
-    (hQadic : _root_.RingHom.IsAdic (algebraMap A C))
+    (hQadic : RingHom.IsAdic (algebraMap A C))
     (hAw : TopologicalRing.IsWeaklyAdmissible A)
     (hCw : TopologicalRing.IsWeaklyAdmissible C)
     (hDw : TopologicalRing.IsWeaklyAdmissible
       (CompletedTensorProduct (R := A) (M := B) (N := C)))
     (hDcont : Continuous (algebraMap C (CompletedTensorProduct (R := A) (M := B) (N := C))))
-    (hDadic : _root_.RingHom.IsAdic
+    (hDadic : RingHom.IsAdic
       (algebraMap C (CompletedTensorProduct (R := A) (M := B) (N := C))))
     (hDft : TopologicalRing.IsTopologicallyOfFiniteType
       (algebraMap C (CompletedTensorProduct (R := A) (M := B) (N := C))))
@@ -366,24 +368,24 @@ private theorem isNaivelyRigFlat_of_presentation
     Rig.RingHom.IsNaivelyRigFlat (algebraMap C
       (CompletedTensorProduct (R := A) (M := B) (N := C))) := by
   have hJ : _root_.IsAdic (I.map (algebraMap A B)) :=
-    _root_.RingHom.isAdic_map_of_isAdic (algebraMap A B) hP.1 hIadic
+    RingHom.isAdic_map_of_isAdic (algebraMap A B) hP.1 hIadic
   have := isAdicComplete_of_isAdic h₀ hIadic
   have := isAdicComplete_of_isAdic h₁ hJ
   let : IsNoetherianRing
       (CompletedTensorProduct (R := A) (M := B) (N := RestrictedPowerSeries I σ)) :=
     isNoetherianRing_completedTensorProduct_restrictedPowerSeries h₀ h₁ hc₁ hP I σ
-  have hADadic : _root_.RingHom.IsAdic
+  have hADadic : RingHom.IsAdic
       (algebraMap A (CompletedTensorProduct (R := A) (M := B) (N := C))) := by
     rw [IsScalarTower.algebraMap_eq A C (CompletedTensorProduct (R := A) (M := B) (N := C))]
-    exact _root_.RingHom.isAdic_comp (algebraMap A C)
+    exact RingHom.isAdic_comp (algebraMap A C)
       (algebraMap C (CompletedTensorProduct (R := A) (M := B) (N := C))) hQadic hDadic
   exact isNaivelyRigFlat_of_flat_atPrime hDcont hCw hDw
     ⟨I₂, hI₂adic, Ideal.fg_of_isNoetherianRing I₂⟩
-    ⟨_, _root_.RingHom.isAdic_map_of_isAdic _ hDadic hI₂adic,
+    ⟨_, RingHom.isAdic_map_of_isAdic _ hDadic hI₂adic,
       (Ideal.fg_of_isNoetherianRing I₂).map _⟩ hDadic hDft
     (fun p hp hpaway => flat_atPrime_of_presentation h₁ hc₁ hP hAw I hIadic σ hJ
       (isAdic_coefficientIdeal I (Ideal.fg_of_isNoetherianRing I) σ) π hsurj hπcont hπopen hπcomp
-      (isIdealOfDefinition_of_isAdic (_root_.RingHom.isAdic_map_of_isAdic _ hADadic hIadic))
+      (isIdealOfDefinition_of_isAdic (RingHom.isAdic_map_of_isAdic _ hADadic hIadic))
       p hp hpaway)
 
 /-- **The third paragraph of the proof of Stacks 0GGR.**  For `A → B` rig-flat and `A → C` adic
@@ -407,7 +409,7 @@ public theorem isNaivelyRigFlat_completedTensorProduct_of_adicFiniteType
     (h₀ : TopologicalRing.IsAdic A) (h₁ : TopologicalRing.IsAdic B)
     (h₂ : TopologicalRing.IsAdic C) (hc₁ : Continuous (algebraMap A B))
     (hc₂ : Continuous (algebraMap A C)) (hP : Rig.RingHom.IsRigFlat (algebraMap A B))
-    (hQ : _root_.RingHom.IsAdic (algebraMap A C) ∧
+    (hQ : RingHom.IsAdic (algebraMap A C) ∧
       TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C)) :
     Rig.RingHom.IsNaivelyRigFlat (algebraMap C
       (CompletedTensorProduct (R := A) (M := B) (N := C))) := by
@@ -456,7 +458,7 @@ public theorem isRigFlat_completedTensorProduct_baseChange
     (h₀ : TopologicalRing.IsAdic A) (h₁ : TopologicalRing.IsAdic B)
     (h₂ : TopologicalRing.IsAdic C) (hc₁ : Continuous (algebraMap A B))
     (hc₂ : Continuous (algebraMap A C)) (hP : Rig.RingHom.IsRigFlat (algebraMap A B))
-    (hQ : _root_.RingHom.IsAdic (algebraMap A C) ∧
+    (hQ : RingHom.IsAdic (algebraMap A C) ∧
       TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C)) :
     Rig.RingHom.IsRigFlat (algebraMap C
       (CompletedTensorProduct (R := A) (M := B) (N := C))) :=
@@ -473,3 +475,4 @@ public theorem rigFlatBaseChangeByAdicFiniteType : RigFlatBaseChangeByAdicFinite
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

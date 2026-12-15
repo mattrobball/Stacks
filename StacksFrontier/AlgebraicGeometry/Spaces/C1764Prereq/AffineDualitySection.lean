@@ -33,6 +33,7 @@ This is the duality step of the genus one case of the proof of [Stacks, Tag 0E6Y
 * [Stacks Project, Tag 0A1K](https://stacks.math.columbia.edu/tag/0A1K)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -40,7 +41,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -51,12 +52,13 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace C1764Prereq
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure sheaf placed in degree `-1`, `𝒪_X[1]`, as an object of `D_QCoh(𝒪_X)`. -/
 def structureSheafShifted (X : AlgebraicSpaces B S hS) :
@@ -66,7 +68,7 @@ def structureSheafShifted (X : AlgebraicSpaces B S hS) :
         (Space.smallEtaleRingedSite B S hS X.obj X.property).O))),
     DerivedCategoryB.derivedCategoryB_singleFunctor_obj _
       (Space.isWeakSerre_isQuasicoherentOnSite X) (-1)
-      (SheafOfModules.isQuasicoherentOnSite_unit _)⟩
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)⟩
 
 /-- A morphism whose composite with an isomorphism vanishes is zero. -/
 private theorem eq_zero_of_comp_eq_zero_of_isIso {C : Type*} [Category C] [Preadditive C]
@@ -156,7 +158,7 @@ private theorem derivedPullback_map_singleFunctor_map_eq_zero {X Y : AlgebraicSp
   rw [h5]
   simp only [Functor.map_comp, hzero, zero_comp, comp_zero]
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A section of `M ≅ H^{-1}(a'(𝒪_{Y'}))` from a split epimorphism `Rf'_*(𝒪_{X'}[1]) ⟶ 𝒪_{Y'}`,
 nonzero on every base change with nonzero structure sheaf.** For a cartesian square with `f` of
@@ -245,3 +247,5 @@ theorem exists_section_ne_zero_of_isSplitEpi {X Y X' Y' : AlgebraicSpaces B S hS
 end C1764Prereq
 
 end AlgebraicGeometry
+end
+end Stacks

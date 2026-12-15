@@ -93,15 +93,17 @@ to the induced morphism of reductions.
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### From the relative étale condition to the every-étale-chart condition -/
 
@@ -122,8 +124,8 @@ Neither an atlas of the source nor étale locality of `P` is needed: the cancell
 among morphisms of the site rather than among charts, so the only input is that `P` holds for
 étale morphisms of schemes. -/
 theorem holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site
-    (P : MorphismProperty Scheme.{u})
-    (hPE : ∀ {A C : Scheme.{u}} (k : A ⟶ C), Etale k → P k)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hPE : ∀ {A C : AlgebraicGeometry.Scheme.{u}} (k : A ⟶ C), AlgebraicGeometry.Etale k → P k)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     {U : BigFppfOver B S hS} (m : F ⟶ (uliftYoneda.{u + 1}).obj U)
     (hm : Space.IsEtaleULift.{u + 1} B S hS m) :
@@ -134,7 +136,7 @@ theorem holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site
   have hsite : h ≫ β = α := (uliftYoneda.{u + 1}).map_injective (by simp [hα, hsq])
   have hαE := (Space.relative_etale_uliftYoneda_map_iff B S hS α).1 (hα ▸ hm W a ha)
   have hβE := (Space.relative_etale_uliftYoneda_map_iff B S hS β).1 hb
-  exact hPE _ (MorphismProperty.of_postcomp (W := @Etale.{u}) (W' := @Etale.{u}) _ _ hβE
+  exact hPE _ (MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale.{u}) (W' := @AlgebraicGeometry.Etale.{u}) _ _ hβE
     (by rw [← Functor.map_comp, hsite]; exact hαE))
 
 /-- A morphism of fppf sheaves on the big fppf site of `S` which is representable by algebraic
@@ -148,8 +150,8 @@ private theorem hasPropertyULift_smooth_of_etale {X Y : FppfSheaf B S hS} {f : X
     Space.HasPropertyULift.{u + 1} B S hS (Space.smoothPropertyULift.{u + 1} B S hS)
       f.hom hrep := fun U ξ ↦
   holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
-    (fun k hk ↦ by have : Etale k := hk; infer_instance) _ (het U ξ)
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (fun k hk ↦ by have : AlgebraicGeometry.Etale k := hk; infer_instance) _ (het U ξ)
 
 /-- Étaleness in the sense of Stacks 03FR, in the value universe of the formal algebraic spaces,
 is invariant under isomorphism of algebraic spaces over `S`: the relative étaleness condition on
@@ -167,7 +169,7 @@ private instance isEtaleULiftProperty_respectsIso :
     have _ := hiso e
     have hpre := MorphismProperty.RespectsIso.postcomp
       ((MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})) e.hom.hom φ hφ
     simpa [Category.assoc] using hg V (φ ≫ e.hom.hom) hpre
   · intro V φ hφ
@@ -207,7 +209,7 @@ theorem isEtale_map (hX : IsFormalAlgebraicSpace B S hS X)
       f.hom RY.inclusion.hom :=
     sq.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   -- The comparison morphism `X_red ⟶ X ×_Y Y_red`, an isomorphism by Stacks 0GB7.
-  set c : liftSheaf B S hS RX.space ⟶ pullback f RY.inclusion :=
+  set c : liftSheaf B S hS RX.space ⟶ Limits.pullback f RY.inclusion :=
     sq.lift RX.inclusion (liftSheafMap B S hS (RX.map RY f))
       (RX.liftSheafMap_map RY f).symm with hc
   have hcfst : c ≫ pullback.fst f RY.inclusion = RX.inclusion := sq.lift_fst _ _ _
@@ -220,7 +222,7 @@ theorem isEtale_map (hX : IsFormalAlgebraicSpace B S hS X)
     CategoryTheory.Functor.map_isIso
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) c
   -- The second projection is a base change of `f`, hence étale on every chart.
-  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback f RY.inclusion).obj :=
+  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback f RY.inclusion).obj :=
     (isReduction_pullback_reduction_of_smooth B S hS hX hY hrep hsmooth
       RY.isReduction sq).algebraic
   have hsndRep := Space.isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS
@@ -228,7 +230,7 @@ theorem isEtale_map (hX : IsFormalAlgebraicSpace B S hS X)
     RY.inclusion.hom sqh hrep
   have hsndProp := Space.hasPropertyULift_of_isPullback B S hS sqh hrep het
   have hsndChart : Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (pullback.snd f RY.inclusion).hom :=
     Space.holdsOnEveryEtaleChartULift_of_forall_pullback_fst B S hS _
       AlgebraicGeometry.etale_isEtaleLocalOnSourceAndTarget hPalg
@@ -237,17 +239,17 @@ theorem isEtale_map (hX : IsFormalAlgebraicSpace B S hS X)
           (fun _ hk ↦ hk) _ (hsndProp U ξ))
   -- Transport along the comparison isomorphism, then descend the value universe.
   have hlift : Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (Functor.whiskerRight (RX.map RY f).hom uliftFunctor.{u + 1}) := by
     have hcomp := Space.holdsOnEveryEtaleChartULift_precomp B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) c.hom
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) c.hom
       (pullback.snd f RY.inclusion).hom hsndChart
     have heq : c.hom ≫ (pullback.snd f RY.inclusion).hom =
         Functor.whiskerRight (RX.map RY f).hom uliftFunctor.{u + 1} :=
       congrArg (fun k : liftSheaf B S hS RX.space ⟶ liftSheaf B S hS RY.space ↦ k.hom) hcsnd
     rwa [heq] at hcomp
   have hchart : Space.HoldsOnEveryEtaleChart B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (RX.map RY f).hom :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (RX.map RY f).hom :=
     (Space.holdsOnEveryEtaleChartULift_whiskerRight_iff.{u + 1} B S hS _
       (RX.map RY f).hom).mp hlift
   obtain ⟨U, V, a, b, h, ha, hb, haS, hw, hhE⟩ :=
@@ -342,3 +344,4 @@ end Reduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

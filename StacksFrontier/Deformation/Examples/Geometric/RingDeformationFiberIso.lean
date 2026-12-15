@@ -62,7 +62,8 @@ cannot do.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
@@ -238,3 +239,4 @@ public noncomputable def henselizationEquivOfIdealEq
   exact ⟨RingEquiv.refl _, fun _ => rfl⟩
 
 end Deformation.Examples
+end Stacks

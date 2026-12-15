@@ -25,15 +25,17 @@ In the namespace `AlgebraicGeometry.Artin.ContractionSituation`:
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The contraction functor is limit preserving once every element over a limit comes from a
 stage**: if for every cofiltered limit `κ` of affine objects every element of `F(κ.pt)` is the
@@ -43,8 +45,8 @@ theorem limitPreserving_contractionFunctor_of_exists_stage (c : ContractionSitua
     (hsurj : ∀ (I : Type u) [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ LocallyNoetherianOver B S hS) (κ : Cone D),
       IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ) →
-      (∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) →
-      IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) →
+      AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt) →
       ∀ ξ : Triple c κ.pt.obj, ∃ (i : I) (y : Triple c (D.obj i).obj),
         mapTriple c (κ.π.app i).hom y = ξ) :
     LimitPreserving.{u, u + 1, u, u, u + 1, u} (LocallyNoetherianOver.toScheme B S hS)
@@ -56,3 +58,4 @@ theorem limitPreserving_contractionFunctor_of_exists_stage (c : ContractionSitua
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

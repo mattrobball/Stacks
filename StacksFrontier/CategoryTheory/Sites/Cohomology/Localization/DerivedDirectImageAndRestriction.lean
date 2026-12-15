@@ -158,7 +158,7 @@ section RingedSite
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) (V : Y.C)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y) (V : Y.C)
 
 /-- Continuity of `Over.post u`, the functor underlying the localized morphism of ringed sites.
 This is Stacks 03CF clause (a); it is restated here in the shape instance search keys on. -/
@@ -189,7 +189,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_add
 
 /-- The localized pushforward `Stacks.Cohomology.Localization.localizedPushforward` is additive. -/
 local instance additive_localizedPushforward : (localizedPushforward f V).Additive :=
-  RingedToposSiteHom.pushforwardTopos_additive.{u} _
+  AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive.{u} _
 
 /-- Restriction to the localized site followed by the localized pushforward is additive. -/
 local instance additive_overFunctor_comp_localizedPushforward :
@@ -219,14 +219,14 @@ theorem pushforwardTopos_comp_overFunctor :
         SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V =
       SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (f.u.obj V) ⋙
         localizedPushforward f V := by
-  have e : RingedSite.MorphismLocalization.localizedStructureMap f.u X.J Y.J V
+  have e : AlgebraicGeometry.RingedSite.MorphismLocalization.localizedStructureMap f.u X.J Y.J V
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) f.toRingedToposSiteHom.fSharpRing
       = (f.localized V).toRingedToposSiteHom.fSharpRing :=
-    (RingedSite.MorphismLocalization.localizedStructureMap_eq f.u X.J Y.J V
+    (AlgebraicGeometry.RingedSite.MorphismLocalization.localizedStructureMap_eq f.u X.J Y.J V
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
       f.toRingedToposSiteHom.fSharpRing).trans (fSharpRing_localized f V).symm
-  have h := RingedSite.MorphismLocalization.pushforward_overPullback_comm_modules
+  have h := AlgebraicGeometry.RingedSite.MorphismLocalization.pushforward_overPullback_comm_modules
     f.u X.J Y.J V (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) f.toRingedToposSiteHom.fSharpRing
   rw [e] at h
@@ -293,7 +293,7 @@ theorem isRightDerivedFunctor_pushforwardRestrictionUnit :
     additive_overFunctor.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V
   @isRightDerivedFunctor_comp_of_kInjectives _ _ _ _ _ _ _ _ _ _ _ _ _
     f.toRingedToposSiteHom.pushforwardTopos
-    (RingedToposSiteHom.pushforwardTopos_additive.{u} f.toRingedToposSiteHom)
+    (AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive.{u} f.toRingedToposSiteHom)
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V)
     (additive_overFunctor.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V)
     (derivedPushforward.{u} f.toRingedToposSiteHom) (derivedRestriction Y V)

@@ -100,7 +100,7 @@ theorem app_comp_eq_of_models {CY CX : Type*} [Category* CY] [Category* CX]
 
 section Generic
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -109,7 +109,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (g : RingedToposSiteHom X Y) (f : RingedToposHom X Y)
+  (g : AlgebraicGeometry.RingedToposSiteHom X Y) (f : AlgebraicGeometry.RingedToposHom X Y)
   [(Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.pullbackOnHomotopy
     g).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u}
@@ -166,7 +166,7 @@ theorem app_comp_comp_comp_eq_of_squares {C D : Type*} [Category* C] [Category* 
 /-- **`derivedPullbackIsoOfIso` on a K-flat complex with flat terms**: after the identifications
 `L(-)^*(QK) ≅ Q((-)^*K)` of Stacks 06YY for the two readings, it is `θ` in each degree. -/
 theorem derivedPullbackIsoOfIso_hom_app_flatPullbackIso
-    (hmos : g.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) K)
@@ -196,7 +196,7 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additiv
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (hmos : g.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J X.J))
 
 /-- **An isomorphism `θ : g^* ≅ φ^*` of the pullback of a site-presented morphism with that of a
 four-field morphism carries the comparison of total tensor complexes of Stacks 03EL of one to
@@ -372,7 +372,7 @@ theorem isIso_projectionFormulaMap_iff_of_totalTensorCompat
 
 /-- **The commutativity constraint of Stacks 0FPT on the uncurried derived tensor product**, as
 an isomorphism `M ⊗^L N ≅ N ⊗^L M` natural in the pair. -/
-def braidingIso (Z : RingedSite.{u, u, u}) [HasSheafify Z.J AddCommGrpCat.{u}]
+def braidingIso (Z : AlgebraicGeometry.RingedSite.{u, u, u}) [HasSheafify Z.J AddCommGrpCat.{u}]
     [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}] :
     Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.O) ≅
       CategoryTheory.Prod.swap _ _ ⋙

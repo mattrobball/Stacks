@@ -101,11 +101,11 @@ corepresents the sections over the final object `e` through `1`. -/
 theorem isCorepresentingSection_lowerShriek_uliftUnit :
     IsCorepresentingSection
       (T := (lowerShriek.{u + 1} J K g O).obj
-        (_root_.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
+        (uliftForPresentation.{u + 1, u, u, u, u + 1}
           (_root_.SheafOfModules.unit (inverseImageRing J K g O))))
       (g.obj e)
       ((((lowerShriekAdjunction.{u + 1} J K g O).unit.app
-        (_root_.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
+        (uliftForPresentation.{u + 1, u, u, u, u + 1}
           (_root_.SheafOfModules.unit (inverseImageRing J K g O)))).val.app (op e)).hom
         (ULift.up (1 : (inverseImageRing J K g O).obj.obj (op e)))) := by
   intro N
@@ -120,12 +120,12 @@ of the source to a final object of the target, the structure sheaves raised to t
 universe: both sides corepresent the sections over the final object `g(e)` of the target. -/
 theorem nonempty_lowerShriekUliftUnitIso :
     Nonempty ((lowerShriek.{u + 1} J K g O).obj
-        (_root_.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
+        (uliftForPresentation.{u + 1, u, u, u, u + 1}
           (_root_.SheafOfModules.unit (inverseImageRing J K g O))) ≅
-      _root_.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
+      uliftForPresentation.{u + 1, u, u, u, u + 1}
         (_root_.SheafOfModules.unit O)) := by
   have hT := isCorepresentingSection_lowerShriek_uliftUnit J K g O he
-  obtain ⟨φ, hφ⟩ := (hT (_root_.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
+  obtain ⟨φ, hφ⟩ := (hT (uliftForPresentation.{u + 1, u, u, u, u + 1}
     (_root_.SheafOfModules.unit O))).2 (ULift.up (1 : O.obj.obj (op (g.obj e))))
   have := isIso_of_isCorepresentingSection hT
     (isCorepresentingSection_uliftForPresentation.{u, u + 1} K O
@@ -138,8 +138,8 @@ presentations** (Stacks 03DE (6)): it preserves colimits, being a left adjoint, 
 structure sheaf to the structure sheaf. -/
 theorem hasGlobalPresentation_lowerShriek_of_isTerminal
     (M : _root_.SheafOfModules.{u + 1} (inverseImageRing J K g O))
-    (hM : M.HasGlobalPresentation) :
-    ((lowerShriek.{u + 1} J K g O).obj M).HasGlobalPresentation := by
+    (hM : (SheafOfModules.HasGlobalPresentation M)) :
+    (SheafOfModules.HasGlobalPresentation ((lowerShriek.{u + 1} J K g O).obj M)) := by
   have adj := lowerShriekAdjunction.{u + 1} J K g O
   have : PreservesColimitsOfSize.{u + 1, u + 1} (lowerShriek.{u + 1} J K g O) :=
     adj.leftAdjoint_preservesColimits
@@ -170,11 +170,11 @@ rings, the universe in which a global presentation (Stacks 03DE (6)) is taken on
 the structure sheaf to the structure sheaf. This is the module-universe-`u + 1` form of
 `Stacks.SheafOfModules.isPresentedByGlobalSections_pushforward_of_isTerminal`. -/
 theorem hasGlobalPresentation_pushforward_of_isTerminal_succ
-    (M : _root_.SheafOfModules.{u + 1} R) (hM : (M.over y).HasGlobalPresentation) :
-    ((_root_.SheafOfModules.pushforward.{u + 1} χ).obj M).HasGlobalPresentation := by
+    (M : _root_.SheafOfModules.{u + 1} R) (hM : (SheafOfModules.HasGlobalPresentation (M.over y))) :
+    (SheafOfModules.HasGlobalPresentation ((_root_.SheafOfModules.pushforward.{u + 1} χ).obj M)) := by
   have := isContinuous_equivalenceOfIsTerminal_inverse J' he
   have := isCocontinuous_equivalenceOfIsTerminal_inverse J' he
-  have := Functor.isContinuous_overPost J' J σ e
+  have := CategoryTheory.Functor.isContinuous_overPost J' J σ e
   let v : C' ⥤ Over y := (Over.equivalenceOfIsTerminal he).inverse ⋙ Over.post σ ⋙ Over.map φ
   have : v.IsContinuous J' (J.over y) := Functor.isContinuous_comp _ _ _ (J'.over e) _
   have : (Over.post σ ⋙ Over.map φ).IsCocontinuous (J'.over e) (J.over y) :=
@@ -184,11 +184,11 @@ theorem hasGlobalPresentation_pushforward_of_isTerminal_succ
   let ψ : R' ⟶ (v.sheafPushforwardContinuous RingCat.{u} J' (J.over y)).obj (R.over y) := χ
   have : IsIso ψ := inferInstanceAs (IsIso χ)
   have : HasSheafify J' AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have : J'.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have : HasSheafify (J.over y) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have : (J.over y).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have : PreservesColimitsOfSize.{u + 1, u + 1} (_root_.SheafOfModules.pushforward.{u + 1} ψ) :=

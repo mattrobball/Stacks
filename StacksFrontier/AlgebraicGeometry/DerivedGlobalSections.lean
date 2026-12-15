@@ -77,20 +77,23 @@ one view and the only crossing is by passing a term.
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 universe w₁ w₂ w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Every cochain complex of sheaves of modules on a scheme admits a quasi-isomorphism into a
 K-injective complex: `𝒪_X`-modules form a Grothendieck abelian category, and such a category
 carries a functorial K-injective resolution (Stacks 079P). -/
-theorem exists_quasiIso_isKInjective (X : Scheme.{u}) (K : CochainComplex X.Modules ℤ) :
+theorem exists_quasiIso_isKInjective (X : AlgebraicGeometry.Scheme.{u}) (K : CochainComplex X.Modules ℤ) :
     ∃ (I : CochainComplex X.Modules ℤ) (f : K ⟶ I), I.IsKInjective ∧ QuasiIso f :=
   ⟨_, (Stacks.Injectives.kInjectiveResolutionInclusion X.Modules).app K,
     inferInstance, inferInstance⟩
@@ -100,12 +103,12 @@ homotopy category of cochain complexes of `𝒪_X`-modules to any category has a
 functor along the quasi-isomorphisms: the K-injective resolutions of
 `exists_quasiIso_isKInjective` feed the derivability criterion of Stacks 070K. No boundedness
 hypothesis is involved. -/
-theorem hasRightDerivedFunctor (X : Scheme.{u}) {H : Type v} [Category.{w} H]
+theorem hasRightDerivedFunctor (X : AlgebraicGeometry.Scheme.{u}) {H : Type v} [Category.{w} H]
     (F : HomotopyCategory X.Modules (ComplexShape.up ℤ) ⥤ H) :
     F.HasRightDerivedFunctor (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
   have : F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u, w,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u, w,
       0, u + 1, v, 0} F (exists_quasiIso_isKInjective X)).1
   inferInstance
 
@@ -114,11 +117,11 @@ end Scheme.Modules
 /-- `𝒪_W` placed in degree zero, as an object of the unbounded derived category of
 `𝒪_W`-modules. It is the unit of the monoidal structure of [Stacks, Tag 0FPB] on `D(𝒪_W)`, and
 the complex whose derived global sections are `RΓ(W, 𝒪_W)`. -/
-abbrev derivedUnitObject (W : Scheme.{u}) [HasDerivedCategory.{w₁} W.Modules] :
+abbrev derivedUnitObject (W : AlgebraicGeometry.Scheme.{u}) [HasDerivedCategory.{w₁} W.Modules] :
     DerivedCategory W.Modules :=
   (DerivedCategory.singleFunctor W.Modules 0).obj (SheafOfModules.unit W.ringCatSheaf)
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
   [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} A)]
 
 /-- **`A`-linear global sections of a scheme over `A`.** Global sections of a sheaf of
@@ -126,7 +129,7 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)`. -/
 abbrev globalSectionsOver : X.Modules ⥤ ModuleCat.{u} A :=
   SheafOfModules.evaluation X.ringCatSheaf (op ⊤) ⋙
-    ModuleCat.restrictScalars (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom)
+    ModuleCat.restrictScalars (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom)
 
 /-- `A`-linear global sections is an additive functor; addition of sections of a sheaf of
 modules is computed open by open. -/
@@ -171,3 +174,4 @@ instance derivedGlobalSectionsOver_isRightDerivedFunctor :
 end AlgebraicGeometry
 
 end
+end Stacks

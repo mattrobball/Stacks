@@ -61,19 +61,19 @@ namespace Stacks.Algebraization
 ring `𝒪_{X,x}`. -/
 public def stalkModuleFunctor {X : Scheme.{u}} (x : X) :
     X.Modules ⥤ ModuleCat.{u} (X.presheaf.stalk x) :=
-  SheafOfModules.stalkFunctor X.ringCatSheaf x ⋙
+  AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x ⋙
     ModuleCat.restrictScalars (SemilinearStalk.commStalkIso X.presheaf x).inv.hom
 
 /-- The `I`-adic completion `𝒪_{X,x}^∧ = lim 𝒪_{X,x}/Iⁿ𝒪_{X,x}` of the local ring of `X`
 at `x`. -/
 public abbrev completedLocalRing {X : Scheme.{u}} (I : X.IdealSheafData) (x : X) :=
-  AdicCompletion (IdealSheafData.stalk I x) (X.presheaf.stalk x)
+  AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk I x) (X.presheaf.stalk x)
 
 /-- The ideal `I𝒪_{X,x}^∧` of the completed local ring, the image of the stalk `I_x` under the
 structure map to the completion. -/
 public abbrev completedLocalIdeal {X : Scheme.{u}} (I : X.IdealSheafData) (x : X) :
     Ideal (completedLocalRing I x) :=
-  (IdealSheafData.stalk I x).map
+  (AlgebraicGeometry.IdealSheafData.stalk I x).map
     (algebraMap (X.presheaf.stalk x) (completedLocalRing I x))
 
 /-- The inverse limit `ℱ_x^∧ = lim ℱ_{n,x}` of the stalks of a coherent adic system, as a
@@ -86,7 +86,7 @@ public abbrev formalStalk {X : Scheme.{u}} {I : X.IdealSheafData}
 by `I`-adically completing `Stacks.Algebraization.formalStalk`. -/
 public abbrev completedStalk {X : Scheme.{u}} (I : X.IdealSheafData)
     (F : Stacks.Coherent.CoherentAdicSystems I) (x : X) :=
-  AdicCompletion (IdealSheafData.stalk I x) (formalStalk F x)
+  AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk I x) (formalStalk F x)
 
 end Stacks.Algebraization
 

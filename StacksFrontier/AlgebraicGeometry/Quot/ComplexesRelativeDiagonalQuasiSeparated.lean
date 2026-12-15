@@ -58,15 +58,17 @@ hypothesis `hIsom`, read on the relative derived Isom functor of `X_T ⟶ T`
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- The property of a morphism of algebraic spaces over `S` of being quasi-compact and
@@ -108,7 +110,7 @@ theorem exists_isAlgebraicSpace_qcqs_of_isFinitePresentation (U : BigFppfOver B 
   let Y := spaceOverSmallerBase B U.left.obj S U.left.property hS U.hom H p.hom
   refine ⟨Y.obj, Y.property, ⟨?_⟩, ?_⟩
   · let e₁ : Y.obj ≅ (Over.iteratedSliceBackward U).op ⋙
-        OverShriek.fiber (𝟙 (yoneda.obj U)) p.hom := Iso.refl _
+        CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) p.hom := Iso.refl _
     exact Functor.isoWhiskerRight e₁ _ ≪≫ Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _
         (Functor.isoWhiskerRight (ComplexesSituation.overToSchemesOverPointsIso p).symm _ ≪≫
@@ -123,8 +125,8 @@ theorem exists_isAlgebraicSpace_qcqs_of_isFinitePresentation (U : BigFppfOver B 
     have hqs := (isQuasiSeparated_isIso_comp_iff B S hS
       (relocalizeSpaceOverSmallerBaseIso B U.left.obj S U.left.property hS U.hom H p.hom).hom
           p.hom).2 hp.2.2
-    change IsQuasiCompact B S hS (OverShriek.relocalizeToYoneda U.hom Y.obj) ∧
-      IsQuasiSeparated B S hS (OverShriek.relocalizeToYoneda U.hom Y.obj)
+    change IsQuasiCompact B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom Y.obj) ∧
+      IsQuasiSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom Y.obj)
     rw [← hw]
     exact ⟨hqc, hqs⟩
 
@@ -149,7 +151,7 @@ theorem exists_isomPresheaf_qcqs_of_isom (D : ComplexesSituation B S hS)
       ∃ (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
         Nonempty (G ⋙ uliftFunctor.{u + 1, u} ≅
-          ((Over.iteratedSliceBackward U).op ⋙ (complexesCFG D).val.p.isomPresheaf x x') ⋙
+          ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf (complexesCFG D).val.p x x')) ⋙
             uliftFunctor.{u, u + 1}) ∧
         quasiCompactQuasiSeparated B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -205,12 +207,12 @@ theorem exists_isRepresentable_and_qcqs_relativeDiagonal_complexesToBase
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) (complexesCFG D).val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (complexesCFG D).val.p
             (Stack.twoFibreProduct B S hS (baseCFG D.Y) (complexesCFG D) (complexesCFG D)
               (complexesToBase D) (complexesToBase D)).val.p y
             (Stack.relativeDiagonalBasedFunctor B S hS (complexesCFG D) (baseCFG D.Y)
               (complexesToBase D)).toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         IsQuasiCompact B S hS (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
                 ⟨F, hF⟩)).hom ∧
@@ -227,3 +229,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

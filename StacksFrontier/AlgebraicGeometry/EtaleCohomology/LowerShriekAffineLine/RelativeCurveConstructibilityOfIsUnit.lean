@@ -69,8 +69,8 @@ theorem
                 ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))).obj
                   (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))))
     (M : ModuleCat.{u + 1} Λ) [Module.Finite Λ M] {n : ℕ} (hn0 : 0 < n)
-    (hM : ∀ m : M, n • m = 0) {X Y W : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f]
-    [QuasiCompact f] [SmoothOfRelativeDimension 1 f] (J : CompactificationOf (Over.mk f))
+    (hM : ∀ m : M, n • m = 0) {X Y W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f]
+    [QuasiCompact f] [SmoothOfRelativeDimension 1 f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (e : W ⟶ X) [Etale e] [IsAffine W] (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤))) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj
       ((DerivedCategory.singleFunctor (EtaleModules.{u, u + 1} Λ X) 0).obj
@@ -78,7 +78,7 @@ theorem
           ((constantSheaf W.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M)))) := by
   classical
   let G := (constantSheaf W.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M
-  have : IsNoetherian J.space := isNoetherian_of_locallyOfFiniteType J.toBase
+  have : AlgebraicGeometry.IsNoetherian J.space := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType J.toBase
   let ε := e ≫ J.immersion
   have : LocallyOfFinitePresentation ε :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
@@ -90,7 +90,7 @@ theorem
   have hg : ι ≫ π ≫ J.toBase = e ≫ f := by
     rw [← Category.assoc, ← hfac]
     simp [ε]
-  let J' := CompactificationOf.ofFactorizationGeneral (e ≫ f) ι (π ≫ J.toBase) hg
+  let J' := AlgebraicGeometry.CompactificationOf.ofFactorizationGeneral (e ≫ f) ι (π ≫ J.toBase) hg
   have : SmoothOfRelativeDimension 0 e :=
     (Etale.iff_smoothOfRelativeDimension_zero e).1 inferInstance
   have : SmoothOfRelativeDimension 1 (e ≫ f) :=
@@ -162,15 +162,15 @@ theorem
         ∀ F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1},
           Stacks.Torsion.torsionSheafProperty S.smallEtaleTopology F → ∀ q : ℕ, 2 * N < q →
             IsZero (((etaleAbelianDirectImage.{u, u + 1} p).rightDerived q).obj F))
-    {X Y : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f] [QuasiCompact f]
-    [SmoothOfRelativeDimension 1 f] (J : CompactificationOf (Over.mk f))
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f] [QuasiCompact f]
+    [SmoothOfRelativeDimension 1 f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, u + 1} Λ X) (hF : IsConstructibleEtaleModule Λ F) {n : ℕ} (hn0 : 0 < n)
     (hn : n • 𝟙 F = 0) (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤))) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj
       ((DerivedCategory.singleFunctor (EtaleModules.{u, u + 1} Λ X) 0).obj F)) := by
   classical
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   obtain ⟨N, hNall⟩ := exists_bound_derivedLowerShriekUnbounded.{u, u + 1} Λ h095U J
   let := etaleModuleDerivedDirectImageUnboundedCommShift.{u, u + 1} Λ J.toBase
   have := etaleModuleDerivedDirectImageUnbounded_isTriangulated.{u, u + 1} Λ J.toBase

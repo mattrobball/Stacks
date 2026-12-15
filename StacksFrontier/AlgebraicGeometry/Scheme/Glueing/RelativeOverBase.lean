@@ -72,6 +72,7 @@ morphisms rather than by a cocycle, is
 * [Stacks Project, Tag 01LH](https://stacks.math.columbia.edu/tag/01LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -79,6 +80,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A gluing datum relative to an open cover of a base scheme `S`: an open cover `{base i}` of
 `S`, a scheme `obj i` over each `base i`, and transition isomorphisms between the preimages of
@@ -86,7 +88,7 @@ namespace AlgebraicGeometry.Scheme
 
 Unlike `AlgebraicGeometry.Scheme.GlueData`, the overlaps are not part of the data: they are the
 preimages of the members of the cover of the base. -/
-structure RelativeGlueData (S : Scheme.{u}) where
+structure RelativeGlueData (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The index type of the cover of the base. -/
   J : Type u
   /-- The `i`-th member of the open cover of the base. -/
@@ -94,7 +96,7 @@ structure RelativeGlueData (S : Scheme.{u}) where
   /-- The members of `base` cover the base. -/
   iSup_base : ⨆ i, base i = ⊤
   /-- The scheme living over the `i`-th member of the cover. -/
-  obj : J → Scheme.{u}
+  obj : J → AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of `obj i`, as a morphism to the base. -/
   proj : ∀ i, obj i ⟶ S
   /-- The structure morphism of `obj i` factors through `base i`. -/
@@ -116,7 +118,7 @@ structure RelativeGlueData (S : Scheme.{u}) where
 
 namespace RelativeGlueData
 
-variable {S : Scheme.{u}} (D : RelativeGlueData S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (D : RelativeGlueData S)
 
 /-- The overlap `pᵢ⁻¹(Sⱼ)`, an open subscheme of `obj i`. -/
 abbrev overlap (i j : D.J) : (D.obj i).Opens := D.proj i ⁻¹ᵁ D.base j
@@ -130,13 +132,13 @@ lemma overlap_self (i : D.J) : D.overlap i i = ⊤ := D.proj_preimage_eq_top i
 
 /-- The inclusion of the self-overlap `pᵢ⁻¹(Sᵢ)` into `obj i` is an isomorphism. -/
 instance isIso_overlap_self_ι (i : D.J) : IsIso (D.overlap i i).ι :=
-  isIso_of_isOpenImmersion_of_opensRange_eq_top _ <| by
-    rw [Opens.opensRange_ι, D.overlap_self]
+  AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top _ <| by
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, D.overlap_self]
 
 /-- The intersection of two overlaps inside `obj i`, as the pullback of their inclusions. -/
 def overlapPullbackIso (i j k : D.J) :
     (D.overlap i j ⊓ D.overlap i k).toScheme ≅ pullback (D.overlap i j).ι (D.overlap i k).ι :=
-  (isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback
+  (AlgebraicGeometry.isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback
 
 /-- The first projection of the intersection of two overlaps, read through
 `AlgebraicGeometry.Scheme.RelativeGlueData.overlapPullbackIso`. -/
@@ -144,7 +146,7 @@ def overlapPullbackIso (i j k : D.J) :
 lemma overlapPullbackIso_inv_fst (i j k : D.J) :
     (D.overlapPullbackIso i j k).inv ≫ (D.obj i).homOfLE inf_le_left =
       pullback.fst (D.overlap i j).ι (D.overlap i k).ι :=
-  (isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_inv_fst
+  (AlgebraicGeometry.isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_inv_fst
 
 /-- The second projection of the intersection of two overlaps, read through
 `AlgebraicGeometry.Scheme.RelativeGlueData.overlapPullbackIso`. -/
@@ -152,7 +154,7 @@ lemma overlapPullbackIso_inv_fst (i j k : D.J) :
 lemma overlapPullbackIso_hom_snd (i j k : D.J) :
     (D.overlapPullbackIso i j k).hom ≫ pullback.snd (D.overlap i j).ι (D.overlap i k).ι =
       (D.obj i).homOfLE inf_le_right :=
-  (isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_hom_snd
+  (AlgebraicGeometry.isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_hom_snd
 
 /-- The transition morphism on triple overlaps is determined by the one on double overlaps, so
 `AlgebraicGeometry.Scheme.RelativeGlueData.t'` carries no information beyond the assertion that
@@ -169,7 +171,7 @@ lemma eq_t'_of_fac (i j k : D.J)
 /-- The absolute gluing datum underlying a relative one: the overlaps are the preimages of the
 members of the cover of the base, and the transition maps on triple overlaps are transported
 from the infimum presentation to the pullback presentation. -/
-@[implicit_reducible] def toGlueData : Scheme.GlueData.{u} where
+@[implicit_reducible] def toGlueData : AlgebraicGeometry.Scheme.GlueData.{u} where
   J := D.J
   U := D.obj
   V ij := (D.overlap ij.1 ij.2).toScheme
@@ -189,13 +191,13 @@ from the infimum presentation to the pullback presentation. -/
   f_open i j := inferInstance
 
 /-- The scheme obtained by gluing the pieces of a relative gluing datum. -/
-abbrev glued : Scheme.{u} := D.toGlueData.glued
+abbrev glued : AlgebraicGeometry.Scheme.{u} := D.toGlueData.glued
 
 /-- The `i`-th chart of the glued scheme. -/
 abbrev ι (i : D.J) : D.obj i ⟶ D.glued := D.toGlueData.ι i
 
 /-- Each chart of the glued scheme is an open immersion. -/
-instance isOpenImmersion_ι (i : D.J) : IsOpenImmersion (D.ι i) :=
+instance isOpenImmersion_ι (i : D.J) : AlgebraicGeometry.IsOpenImmersion (D.ι i) :=
   D.toGlueData.ι_isOpenImmersion i
 
 /-- The charts of the glued scheme cover it. -/
@@ -232,7 +234,7 @@ lemma ι_toBase (i : D.J) : D.ι i ≫ D.toBase = D.proj i :=
 /-- The structure morphism of the glued scheme sends a point of the `i`-th chart to its image
 under the structure morphism of the `i`-th piece. -/
 lemma toBase_ι_apply (i : D.J) (y : D.obj i) : D.toBase (D.ι i y) = D.proj i y := by
-  rw [← Scheme.Hom.comp_apply, D.ι_toBase]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, D.ι_toBase]
 
 /-- The `i`-th chart of the glued scheme is exactly the part lying over the `i`-th member of
 the cover of the base. -/
@@ -257,8 +259,8 @@ lemma toBase_preimage_eq_opensRange_ι (i : D.J) :
 /-- The structure morphism of the `i`-th piece, as a morphism to the `i`-th member of the cover
 of the base. -/
 def projRestrict (i : D.J) : D.obj i ⟶ (D.base i).toScheme :=
-  IsOpenImmersion.lift (D.base i).ι (D.proj i) <| by
-    rw [Opens.range_ι]
+  AlgebraicGeometry.IsOpenImmersion.lift (D.base i).ι (D.proj i) <| by
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨y, rfl⟩
     exact D.proj_mem_base i y
 
@@ -266,22 +268,22 @@ def projRestrict (i : D.J) : D.obj i ⟶ (D.base i).toScheme :=
 of the base. -/
 @[reassoc (attr := simp)]
 lemma projRestrict_ι (i : D.J) : D.projRestrict i ≫ (D.base i).ι = D.proj i :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The `i`-th chart identifies the `i`-th piece with the part of the glued scheme lying over
 the `i`-th member of the cover of the base. -/
 lemma isPullback_projRestrict_ι (i : D.J) :
     IsPullback (D.projRestrict i) (D.ι i) (D.base i).ι D.toBase :=
-  IsOpenImmersion.isPullback _ _ _ _ (by simp) <| by
-    rw [Opens.opensRange_ι, D.toBase_preimage_eq_opensRange_ι]
+  AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (by simp) <| by
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, D.toBase_preimage_eq_opensRange_ι]
 
 /-- Two morphisms out of the glued scheme which agree on every chart are equal. -/
-lemma hom_ext {Y : Scheme.{u}} {a b : D.glued ⟶ Y} (h : ∀ i, D.ι i ≫ a = D.ι i ≫ b) : a = b :=
+lemma hom_ext {Y : AlgebraicGeometry.Scheme.{u}} {a b : D.glued ⟶ Y} (h : ∀ i, D.ι i ≫ a = D.ι i ≫ b) : a = b :=
   Multicoequalizer.hom_ext _ _ _ h
 
 section OfHom
 
-variable {X : Scheme.{u}} (f : X ⟶ S)
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- A morphism `f : X ⟶ S` is itself a relative gluing datum, over the cover of `S` by `S`:
 there is one chart, namely `X`, and the transition morphism is the identity. -/
@@ -301,7 +303,7 @@ there is one chart, namely `X`, and the transition morphism is the identity. -/
 
 /-- The unique chart of the relative gluing of a morphism `f` is an isomorphism. -/
 instance isIso_ofHom_ι : IsIso ((ofHom f).ι ⟨⟩) :=
-  isIso_of_isOpenImmersion_of_opensRange_eq_top _ <| by
+  AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top _ <| by
     ext x
     obtain ⟨⟨⟩, y, hy⟩ := (ofHom f).ι_jointly_surjective x
     simpa using ⟨y, hy⟩
@@ -319,3 +321,4 @@ end RelativeGlueData
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

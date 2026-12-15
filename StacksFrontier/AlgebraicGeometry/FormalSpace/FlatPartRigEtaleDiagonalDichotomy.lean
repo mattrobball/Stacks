@@ -25,15 +25,17 @@ if `X'` has a point and `X'` is initial otherwise.
 * [Stacks Project, Tag 0GD9](https://stacks.math.columbia.edu/tag/0GD9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [TopologicalSpace A]
   [IsTopologicalRing A] [IsLinearTopology A A] (D : QuotientSystem B S hS A)
 
@@ -56,19 +58,19 @@ theorem mono_of_isRigEtale_of_isRigSurjective_diagonal
   have ha : ∀ i, IsRepresentableEtale B S hS (a i) := haet
   -- pulling back the atlas along any map to `X'` gives a covering
   have hcov : ∀ {Y : FppfSheaf B S hS} (f : Y ⟶ X'),
-      Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ pullback.snd (a i) f) := fun f ↦
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i ↦ pullback.snd (a i) f) := fun f ↦
     isLocallySurjective_sigmaDesc_of_isPullback B S hS f
       (fun i ↦ IsPullback.of_hasPullback (a i) f) hsurj
   -- the covering `{X' ×_{Spf A} Uⱼ ⟶ X' ×_{Spf A} X'}` and its refinement
-  let e : ∀ j, pullback (a j) (pullback.snd q q) ⟶ pullback q q :=
+  let e : ∀ j, Limits.pullback (a j) (pullback.snd q q) ⟶ Limits.pullback q q :=
     fun j ↦ pullback.snd (a j) (pullback.snd q q)
-  let w : ∀ j i, pullback (a i) (e j ≫ pullback.fst q q) ⟶ pullback (a j) (pullback.snd q q) :=
+  let w : ∀ j i, Limits.pullback (a i) (e j ≫ pullback.fst q q) ⟶ Limits.pullback (a j) (pullback.snd q q) :=
     fun j i ↦ pullback.snd (a i) (e j ≫ pullback.fst q q)
   -- every member of the refined covering factors through the diagonal
-  have hfac : ∀ s : Σ j, I, ∃ r : pullback (a s.2) (e s.1 ≫ pullback.fst q q) ⟶ X',
+  have hfac : ∀ s : Σ j, I, ∃ r : Limits.pullback (a s.2) (e s.1 ≫ pullback.fst q q) ⟶ X',
       r ≫ pullback.diagonal q = w s.1 s.2 ≫ e s.1 := by
     rintro ⟨j, i⟩
-    set Z := pullback (a i) (e j ≫ pullback.fst q q)
+    set Z := Limits.pullback (a i) (e j ≫ pullback.fst q q)
     let u₁ : Z ⟶ U i := pullback.fst _ _
     let u₂ : Z ⟶ U j := w j i ≫ pullback.fst (a j) (pullback.snd q q)
     have hu₁ : u₁ ≫ a i = w j i ≫ e j ≫ pullback.fst q q := pullback.condition
@@ -77,7 +79,7 @@ theorem mono_of_isRigEtale_of_isRigSurjective_diagonal
       rw [pullback.condition]
     have hcond : u₁ ≫ a i ≫ q = u₂ ≫ a j ≫ q := by
       rw [reassoc_of% hu₁, reassoc_of% hu₂, pullback.condition]
-    let ℓ : Z ⟶ pullback (a i ≫ q) (a j ≫ q) := pullback.lift u₁ u₂ hcond
+    let ℓ : Z ⟶ Limits.pullback (a i ≫ q) (a j ≫ q) := pullback.lift u₁ u₂ hcond
     have hiso := isIso_pullback_map_of_isRigEtale_of_isRigSurjective_diagonal B S hS D hAadic hAc
       q hX' hq hqflat hdiagE hdiagS (a i) (a j)
       (haff i) (haff j) (ha i) (ha j)
@@ -90,7 +92,7 @@ theorem mono_of_isRigEtale_of_isRigSurjective_diagonal
     · rw [Category.assoc, pullback.diagonal_snd, Category.comp_id, pullback.condition, ← hg₂,
         Category.assoc g, IsIso.inv_hom_id_assoc, ← Category.assoc, pullback.lift_snd, hu₂,
         Category.assoc]
-  obtain ⟨r, hr⟩ := Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc (pullback.diagonal q)
+  obtain ⟨r, hr⟩ := CategoryTheory.Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc (pullback.diagonal q)
     (𝟙 _) (fun s : Σ j, I ↦ w s.1 s.2 ≫ e s.1)
     (isLocallySurjective_sigmaDesc_comp_sigmaDesc B S hS e w (hcov _) fun j ↦ hcov _)
     (fun s ↦ (hfac s).imp fun r hr ↦ by rw [hr, Category.comp_id])
@@ -111,18 +113,18 @@ theorem pointsULift_formalSpectrum_eq_residuePoint
   classical
   obtain ⟨p, rfl⟩ := Quot.exists_rep z
   have hcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS _)) :=
-    inferInstanceAs (CompactSpace (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   obtain ⟨I, t, ht⟩ := exists_factorsThroughStage_of_compactSpace
     ⟨IsLocalRing.maximalIdeal A, TopologicalRing.isWeakIdealOfDefinition_of_isAdic hAadic⟩ D _ hcpt
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm p.value)
-  have h₁ : p.value = Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t ≫
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm p.value)
+  have h₁ : p.value = CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t ≫
         formalSpectrumInclusion D (OrderDual.toDual I)) :=
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply p.value).symm.trans
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply p.value).symm.trans
       (congrArg _ ht.symm)
-  let f : Spec (CommRingCat.of p.carrier) ⟶ Spec (CommRingCat.of (A ⧸ I.val)) := t.left.hom
-  let φ : A ⧸ I.val →+* p.carrier := (Spec.preimage f).hom
-  have hφ : t.left.hom = Spec.map (CommRingCat.ofHom φ) := (Spec.map_preimage f).symm
+  let f : AlgebraicGeometry.Spec (CommRingCat.of p.carrier) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ I.val)) := t.left.hom
+  let φ : A ⧸ I.val →+* p.carrier := (AlgebraicGeometry.Spec.preimage f).hom
+  have hφ : t.left.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := (AlgebraicGeometry.Spec.map_preimage f).symm
   -- `I` lies in the maximal ideal and contains a power of it
   have hIm : I.val ≤ IsLocalRing.maximalIdeal A := by
     refine IsLocalRing.le_maximalIdeal fun htop => ?_
@@ -139,10 +141,10 @@ theorem pointsULift_formalSpectrum_eq_residuePoint
   let t₂ : (residuePoint hAadic D).siteObject B S hS _ ⟶
       (BigAffineFppf.inclusion B S hS).obj (D.stage I) :=
     (BigAffineFppf.inclusion B S hS).map (D.transition (show I.val ≤ mI.val from hIm))
-  have h₂ : (residuePoint hAadic D).value = Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t₂ ≫
+  have h₂ : (residuePoint hAadic D).value = CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t₂ ≫
         formalSpectrumInclusion D (OrderDual.toDual I)) :=
-    congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) (colimit.w
+    congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) (colimit.w
       (formalSpectrumDiagram D)
       (homOfLE (show OrderDual.toDual mI ≤ OrderDual.toDual I from hIm))).symm
   let : Field (A ⧸ mI.val) := Ideal.Quotient.field _
@@ -227,3 +229,4 @@ theorem isIso_or_isInitial_of_isFlat_of_isRigEtale_of_isRigSurjective_diagonal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

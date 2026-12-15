@@ -87,7 +87,7 @@ noncomputable def kerGradedPresentation {c : ℕ} (f : Fin c → R)
 nonzero ring is the rank of the conormal module of the kernel.** -/
 theorem eq_of_basis_cotangent_ker [Nontrivial S] {c m : ℕ} (f : Fin c → R)
     (hspan : RingHom.ker φ = Ideal.span (Set.range f))
-    (hqr : _root_.RingTheory.Sequence.IsQuasiRegular R (List.ofFn f))
+    (hqr : Sequence.IsQuasiRegular R (List.ofFn f))
     (b : letI := cotangentKerModule φ hφ; Module.Basis (Fin m) S (RingHom.ker φ).Cotangent) :
     c = m := by
   let := cotangentKerModule φ hφ

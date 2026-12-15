@@ -39,11 +39,12 @@ isomorphisms of arrows with the spectra
 * [Stacks Project, Tag 0DHX](https://stacks.math.columbia.edu/tag/0DHX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry StrictlyPerfect
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry StrictlyPerfect
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -456,3 +457,4 @@ theorem restrictPerfectEssentiallySurjective_of_isAffineOpenOverAffine
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

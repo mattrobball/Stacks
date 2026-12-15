@@ -25,15 +25,17 @@ morphisms `e`, `inv`, `comp` glued over the pieces.
 * `AlgebraicGeometry.Stack.KeelMoriCover.isEtaleEquivalenceRelation_rel`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 namespace AlgebraicGeometry.Stack.KeelMoriCover
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {C : KeelMoriCover B S hS 𝒳} (hC : C.IsSmall)
 
 /-! ### Geometric points of `U` and `R` -/
@@ -44,14 +46,14 @@ private theorem map_apply_eq_of_comp_eq {W X X' Y : BigFppfOver B S hS} {a : W �
     (w : (BigFppfOver.toScheme B S hS).obj W) :
     (BigFppfOver.toScheme B S hS).map b ((BigFppfOver.toScheme B S hS).map a w) =
       (BigFppfOver.toScheme B S hS).map b' ((BigFppfOver.toScheme B S hS).map a' w) := by
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp, h]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp, h]
 
 /-- An object of the site whose underlying scheme is a field spectrum has a single point. -/
 theorem eq_of_isSpec {V : BigFppfOver B S hS} {k : Type u} [Field k]
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (y y' : (BigFppfOver.toScheme B S hS).obj V) : y = y' := by
   have h : e.hom y = e.hom y' := Subsingleton.elim _ _
-  have hy (y) : e.inv (e.hom y) = y := by rw [← Scheme.Hom.comp_apply, e.hom_inv_id]; rfl
+  have hy (y) : e.inv (e.hom y) = y := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id]; rfl
   rw [← hy y, ← hy y', h]
 
 /-- The inclusion of a piece `M i` into `U` is a monomorphism. -/
@@ -64,7 +66,7 @@ theorem mono_ιR (p : C.ι × C.ι) : Mono (ιR hC p) :=
 
 /-- A morphism to `R` out of a field spectrum factors through one of the pieces `N i j`. -/
 theorem exists_factor_ιR {V : BigFppfOver B S hS} {k : Type u} [Field k]
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) (g : V ⟶ R hC) :
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) (g : V ⟶ R hC) :
     ∃ (p : C.ι × C.ι) (n : V ⟶ C.N p.1 p.2), n ≫ ιR hC p = g := by
   obtain ⟨y₀⟩ : Nonempty ((BigFppfOver.toScheme B S hS).obj V) := ⟨e.inv default⟩
   obtain ⟨p, hp⟩ := cover_ιR hC ((BigFppfOver.toScheme B S hS).map g y₀)
@@ -76,7 +78,7 @@ theorem exists_factor_ιR {V : BigFppfOver B S hS} {k : Type u} [Field k]
 /-- Two morphisms out of a field spectrum into two pieces `M i`, `M i'` of `U` with the same
 composite to `U` lie in the same piece. -/
 theorem eq_of_comp_ιU_eq {V : BigFppfOver B S hS} {k : Type u} [Field k]
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) {i i' : C.ι} (n : V ⟶ C.M i)
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) {i i' : C.ι} (n : V ⟶ C.M i)
     (n' : V ⟶ C.M i') (h : n ≫ ιU hC i = n' ≫ ιU hC i') : i = i' := by
   by_contra hne
   obtain ⟨y₀⟩ : Nonempty ((BigFppfOver.toScheme B S hS).obj V) := ⟨e.inv default⟩
@@ -85,7 +87,7 @@ theorem eq_of_comp_ιU_eq {V : BigFppfOver B S hS} {k : Type u} [Field k]
 
 /-- **`R (k) ⟶ U (k) × U (k)` is injective** for an algebraically closed field `k`. -/
 theorem eq_of_comp_sR_eq_of_comp_tR_eq (k : Type u) [Field k] [IsAlgClosed k]
-    (V : BigFppfOver B S hS) (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (V : BigFppfOver B S hS) (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (g₁ g₂ : V ⟶ R hC) (hs : g₁ ≫ sR hC = g₂ ≫ sR hC) (ht : g₁ ≫ tR hC = g₂ ≫ tR hC) :
     g₁ = g₂ := by
   obtain ⟨p, n₁, rfl⟩ := exists_factor_ιR hC e g₁
@@ -208,7 +210,7 @@ theorem invR_tR : invR hC ≫ tR hC = sR hC := hom_ext_R hC fun p => by
 /-! ### Composition -/
 
 /-- The scheme `R ×_{tR, U, sR} R` of composable pairs. -/
-noncomputable abbrev Q : BigFppfOver B S hS := pullback (tR hC) (sR hC)
+noncomputable abbrev Q : BigFppfOver B S hS := Limits.pullback (tR hC) (sR hC)
 
 /-- The first projection of `R ×_U R`. -/
 noncomputable abbrev q₁ : Q hC ⟶ R hC := pullback.fst _ _
@@ -233,18 +235,18 @@ theorem exists_preimage_pullback_site {X Y Z : BigFppfOver B S hS} (f : X ⟶ Z)
     ∃ z, (BigFppfOver.toScheme B S hS).map (pullback.fst f g) z = x ∧
       (BigFppfOver.toScheme B S hS).map (pullback.snd f g) z = y := by
   have hP := (IsPullback.of_hasPullback f g).map (BigFppfOver.toScheme B S hS)
-  obtain ⟨w, hw₁, hw₂⟩ := Scheme.Pullback.exists_preimage_pullback x y h
+  obtain ⟨w, hw₁, hw₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y h
   refine ⟨hP.isoPullback.inv w, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, hP.isoPullback_inv_fst, hw₁]
-  · rw [← Scheme.Hom.comp_apply, hP.isoPullback_inv_snd, hw₂]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hP.isoPullback_inv_fst, hw₁]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hP.isoPullback_inv_snd, hw₂]
 
 /-- The piece of `R ×_U R` where the first factor lies in `N i j`. -/
 noncomputable abbrev A₁ (τ : C.ι × C.ι × C.ι) : BigFppfOver B S hS :=
-  pullback (q₁ hC) (ιR hC (τ.1, τ.2.1))
+  Limits.pullback (q₁ hC) (ιR hC (τ.1, τ.2.1))
 
 /-- The piece of `R ×_U R` where the factors lie in `N i j` and `N j k`. -/
 noncomputable abbrev A₂ (τ : C.ι × C.ι × C.ι) : BigFppfOver B S hS :=
-  pullback (pullback.fst (q₁ hC) (ιR hC (τ.1, τ.2.1)) ≫ q₂ hC) (ιR hC (τ.2.1, τ.2.2))
+  Limits.pullback (pullback.fst (q₁ hC) (ιR hC (τ.1, τ.2.1)) ≫ q₂ hC) (ιR hC (τ.2.1, τ.2.2))
 
 /-- The inclusion of a piece into `R ×_U R`. -/
 noncomputable def inclA (τ : C.ι × C.ι × C.ι) : A₂ hC τ ⟶ Q hC :=
@@ -309,8 +311,8 @@ theorem cover_inclA (z : (BigFppfOver.toScheme B S hS).obj (Q hC)) :
   obtain ⟨z₁, hz₁, hz₁'⟩ := exists_preimage_pullback_site (q₁ hC) (ιR hC (a, b)) z y₁ hy₁.symm
   obtain ⟨z₂, hz₂, -⟩ := exists_preimage_pullback_site
     (pullback.fst (q₁ hC) (ιR hC (a, b)) ≫ q₂ hC) (ιR hC (b, c)) z₁ y₂
-    (by rw [Functor.map_comp, Scheme.Hom.comp_apply, hz₁, hy₂])
-  exact ⟨(a, b, c), z₂, by rw [inclA, Functor.map_comp, Scheme.Hom.comp_apply, hz₂, hz₁]⟩
+    (by rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz₁, hy₂])
+  exact ⟨(a, b, c), z₂, by rw [inclA, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz₂, hz₁]⟩
 
 /-- Distinct pieces of `R ×_U R` have disjoint images. -/
 theorem disjoint_inclA {τ τ' : C.ι × C.ι × C.ι} (h : τ ≠ τ')
@@ -440,3 +442,4 @@ instance isEtaleEquivalenceRelation_rel : IsEtaleEquivalenceRelation (rel hC) wh
 end AlgebraicGeometry.Stack.KeelMoriCover
 
 end
+end Stacks

@@ -24,8 +24,8 @@ the same lemma along the continuous and cocontinuous functor of composition with
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -57,19 +57,19 @@ theorem isConstructibleEtaleSheaf_constantSheaf (X : Scheme.{u}) (M : AddCommGrp
     [Finite M] :
     IsConstructibleSmallEtaleSheaf
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   refine ⟨B, hX, ?_⟩
   have := AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
   have : ∀ X' : (X.Etale)ᵒᵖ, HasLimitsOfShape (StructuredArrow X'
-      (SmallEtale.toEtaleSite B X hX).op) AddCommGrpCat.{u + 1} :=
+      (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).op) AddCommGrpCat.{u + 1} :=
     fun _ ↦ hasLimitsOfShape_of_essentiallySmall.{u} _ _
   let e := (Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-    (SmallEtale.topology B X hX) X.smallEtaleTopology (SmallEtale.toEtaleSite B X hX)
+    (AlgebraicGeometry.SmallEtale.topology B X hX) X.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX)
     AddCommGrpCat.{u + 1}).app M
-  have := isFiniteLocallyConstant_constantSheaf_anyUniverse (SmallEtale.topology B X hX) M
-  exact isConstructibleAbelianSheaf_congr B (B.obj X hX) e.symm
-    (isConstructibleAbelianSheaf_of_isFiniteLocallyConstant.{u + 1, u} B (B.obj X hX) _)
+  have := isFiniteLocallyConstant_constantSheaf_anyUniverse (AlgebraicGeometry.SmallEtale.topology B X hX) M
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_congr B (B.obj X hX) e.symm
+    (AlgebraicGeometry.isConstructibleAbelianSheaf_of_isFiniteLocallyConstant.{u + 1, u} B (B.obj X hX) _)
 
 /-- **Restriction along an étale morphism takes the constant sheaf to the constant sheaf.** -/
 def etaleRestrictionConstantSheafIso {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
@@ -78,10 +78,10 @@ def etaleRestrictionConstantSheafIso {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
         ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) ≅
       (constantSheaf U.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M :=
   have : ∀ X' : (X.Etale)ᵒᵖ, HasLimitsOfShape (StructuredArrow X'
-      (Scheme.Etale.smallEtaleCompose j).op) AddCommGrpCat.{u + 1} :=
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op) AddCommGrpCat.{u + 1} :=
     fun _ ↦ inferInstance
   (Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-    U.smallEtaleTopology X.smallEtaleTopology (Scheme.Etale.smallEtaleCompose j)
+    U.smallEtaleTopology X.smallEtaleTopology (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     AddCommGrpCat.{u + 1}).app M
 
 end Stacks.EtaleCohomology

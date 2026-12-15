@@ -32,13 +32,15 @@ the localization at the transported section.
   `Č(f')`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) (U : X.C) (W : Over U)
 
@@ -71,31 +73,31 @@ theorem sliceTransport_obj_unit :
 /-- A global section of the structure sheaf of the iterated slice `(𝒞/U)/W`, read on the slice
 `𝒞/W.left`: its value over `T` is its value over the image of `T` in the iterated slice. -/
 def globalSectionTransport
-    (h : Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u})) :
-    Presheaf.globalSections ((X.over W.left).O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
-    { val := fun T => (Presheaf.globalSectionsEquivSections _ h).val
+    (h : CategoryTheory.Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u})) :
+    CategoryTheory.Presheaf.globalSections ((X.over W.left).O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
+    { val := fun T => (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).val
         (op (W.iteratedSliceBackward.obj T.unop))
-      property := fun {_ _} f => (Presheaf.globalSectionsEquivSections _ h).property
+      property := fun {_ _} f => (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).property
         (W.iteratedSliceBackward.map f.unop).op }
 
 /-- The value of the transported global section over `T` is the value of the original section
 over the image of `T` in the iterated slice. -/
 @[simp]
 theorem globalSectionVal_globalSectionTransport
-    (h : Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
     (T : (Over W.left)ᵒᵖ) :
     globalSectionVal (globalSectionTransport X U W h) T =
       globalSectionVal h (op (W.iteratedSliceBackward.obj T.unop)) := by
-  change (Presheaf.globalSectionsEquivSections _
-    ((Presheaf.globalSectionsEquivSections _).symm _)).val T = _
+  change (CategoryTheory.Presheaf.globalSectionsEquivSections _
+    ((CategoryTheory.Presheaf.globalSectionsEquivSections _).symm _)).val T = _
   rw [Equiv.apply_symm_apply]
 
 section Smul
 
 variable [HasWeakSheafify ((X.over U).over W).J CommRingCat.{u}]
   [HasWeakSheafify (X.over W.left).J CommRingCat.{u}]
-  (h : Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify ((X.over U).over W).J CommRingCat.{u}]
   [HasWeakSheafify (X.over W.left).J CommRingCat.{u}] in
@@ -252,7 +254,7 @@ section Prod
 
 variable [HasWeakSheafify ((X.over U).over W).J CommRingCat.{u}]
   [HasWeakSheafify (X.over W.left).J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify ((X.over U).over W).J CommRingCat.{u}]
   [HasWeakSheafify (X.over W.left).J CommRingCat.{u}] in
@@ -260,7 +262,7 @@ omit [HasWeakSheafify ((X.over U).over W).J CommRingCat.{u}]
 theorem globalSectionTransport_prodGlobalSection (S : Finset (Fin r)) :
     globalSectionTransport X U W (prodGlobalSection f S) =
       prodGlobalSection (fun i => globalSectionTransport X U W (f i)) S := by
-  refine (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
+  refine (CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
   change globalSectionVal (globalSectionTransport X U W (prodGlobalSection f S)) V =
     globalSectionVal (prodGlobalSection (fun i => globalSectionTransport X U W (f i)) S) V
   rw [globalSectionVal_globalSectionTransport, globalSectionVal_prodGlobalSection,
@@ -270,8 +272,8 @@ theorem globalSectionTransport_prodGlobalSection (S : Finset (Fin r)) :
 
 /-- `awayModuleTransportIso`, transported along an equality of the target section. -/
 def awayModuleTransportIsoOfEq
-    {h : Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u})}
-    {h' : Presheaf.globalSections ((X.over W.left).O.obj ⋙ forget CommRingCat.{u})}
+    {h : CategoryTheory.Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u})}
+    {h' : CategoryTheory.Presheaf.globalSections ((X.over W.left).O.obj ⋙ forget CommRingCat.{u})}
     (e : globalSectionTransport X U W h = h') :
     (sliceTransport X U W).obj (awayModule ((X.over U).over W) h) ≅
       awayModule (X.over W.left) h' :=
@@ -280,8 +282,8 @@ def awayModuleTransportIsoOfEq
 /-- `awayModuleTransportIsoOfEq` is compatible with the canonical maps out of the structure
 sheaf. -/
 theorem sliceTransport_map_unitToAwayModule_comp_awayModuleTransportIsoOfEq
-    {h : Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u})}
-    {h' : Presheaf.globalSections ((X.over W.left).O.obj ⋙ forget CommRingCat.{u})}
+    {h : CategoryTheory.Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u})}
+    {h' : CategoryTheory.Presheaf.globalSections ((X.over W.left).O.obj ⋙ forget CommRingCat.{u})}
     (e : globalSectionTransport X U W h = h') :
     (sliceTransport X U W).map (unitToAwayModule ((X.over U).over W) h) ≫
         (awayModuleTransportIsoOfEq X U W e).hom =
@@ -314,7 +316,7 @@ theorem sliceTransport_map_awayModuleTransition_comp_awayModuleProdTransportIso
         (awayModuleProdTransportIso X U W f T).hom =
       (awayModuleProdTransportIso X U W f S).hom ≫
         awayModuleTransition (X.over W.left) (fun i ↦ globalSectionTransport X U W (f i)) hST :=
-  comp_hom_eq_hom_comp_of_hom_ext (awayModuleProdTransportIso X U W f S)
+  CategoryTheory.comp_hom_eq_hom_comp_of_hom_ext (awayModuleProdTransportIso X U W f S)
     (awayModuleProdTransportIso X U W f T)
     ((sliceTransport X U W).map (awayModuleTransition ((X.over U).over W) f hST))
     (awayModuleTransition (X.over W.left) (fun i ↦ globalSectionTransport X U W (f i)) hST)
@@ -341,9 +343,9 @@ def extendedAlternatingCechTransportIso :
     ((sliceTransport X U W).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (extendedAlternatingCech ((X.over U).over W) f) ≅
       extendedAlternatingCech (X.over W.left) (fun i ↦ globalSectionTransport X U W (f i)) :=
-  AlternatingCech.mapComplexIso (sliceTransport X U W)
+  CategoryTheory.AlternatingCech.mapComplexIso (sliceTransport X U W)
       (awayLocalizationFunctor ((X.over U).over W) f) ≪≫
-    AlternatingCech.complexMapIso (awayLocalizationFunctorTransportIso X U W f)
+    CategoryTheory.AlternatingCech.complexMapIso (awayLocalizationFunctorTransportIso X U W f)
 
 /-- The identification is compatible with the augmentations out of the structure sheaf. -/
 theorem sliceTransport_map_extendedAlternatingCechAugmentation_comp :
@@ -351,7 +353,7 @@ theorem sliceTransport_map_extendedAlternatingCechAugmentation_comp :
         (extendedAlternatingCechTransportIso X U W f).hom.f 0 =
       extendedAlternatingCechAugmentation (X.over W.left)
         (fun i ↦ globalSectionTransport X U W (f i)) :=
-  AlternatingCech.mapTermIso_hom_comp_mapTerm_comp_lift
+  CategoryTheory.AlternatingCech.mapTermIso_hom_comp_mapTerm_comp_lift
     (sliceTransport X U W) (awayLocalizationFunctor ((X.over U).over W) f)
     (awayLocalizationFunctorTransportIso X U W f)
     (fun S ↦ unitToAwayModule ((X.over U).over W) (prodGlobalSection f S))
@@ -395,7 +397,7 @@ section Ideal
 
 variable (I : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) {s : ℕ}
-  (g : Fin s → Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin s → CategoryTheory.Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **A finite family generating `(ℐ|_U)|_W` on the iterated slice transports to a family
 generating `ℐ|_{W.left}` on the slice.** The transported generators are sections of
@@ -437,3 +439,4 @@ end Ideal
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

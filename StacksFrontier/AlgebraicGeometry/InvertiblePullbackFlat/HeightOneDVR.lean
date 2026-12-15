@@ -82,6 +82,7 @@ not reachable from here; that copy should be made public and this one deleted.
 * [Stacks Project, Tag 031T](https://stacks.math.columbia.edu/tag/031T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -89,6 +90,7 @@ universe u
 open IsLocalRing
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- A prime minimal over a nonzero principal ideal of a Noetherian domain has height one: at most
 one by Krull's principal ideal theorem, and at least one because it is nonzero. This is item (2)
@@ -127,6 +129,7 @@ theorem isDiscreteValuationRing_localizationAtPrime_of_height_eq_one
   exact hdvr
 
 namespace Ideal
+open scoped _root_.Ideal
 
 section FaithfullyFlat
 
@@ -295,6 +298,7 @@ end Valuations
 section SymbolicPowers
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- A prime of height one containing a nonzero element `f` of a Noetherian domain is one of the
 minimal primes over `(f)`: it contains such a minimal prime, which already has height one, so the
@@ -416,3 +420,4 @@ end Ideal
 end SymbolicPowers
 
 end
+end Stacks

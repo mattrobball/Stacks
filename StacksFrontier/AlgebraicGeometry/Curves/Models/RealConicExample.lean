@@ -90,7 +90,7 @@ theorem two_ne_zero_of_isUnit (h2 : IsUnit (2 : R)) : (2 : K) ≠ 0 := by
 /-- The generic fibre of `X = V(T₁² + T₂² - πT₀²)` is the conic `V(T₁² + T₂² - πT₀²) ⊆ ℙ²_K`. -/
 def genericFiberIso (π : R) :
     scheme (algebraMap R K π) ≅
-      pullback (toSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
+      Limits.pullback (toSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
   PlaneCurveModel.schemeCongr (isHomogeneous_equation _) ((isHomogeneous_equation π).map _)
       (map_equation _ π).symm ≪≫
     (PlaneCurveModel.isPullback_mapMap (equation π) (isHomogeneous_equation π)
@@ -162,7 +162,7 @@ theorem algebraMap_X_residueField :
   exact Ideal.mem_span_singleton_self _
 
 /-- **`X = V(T₁² + T₂² - πT₀²) ⊆ ℙ²_{ℝ[[π]]}` is regular.** -/
-theorem isRegular_powerSeries : IsRegular (scheme (PowerSeries.X : PowerSeries ℝ)) :=
+theorem isRegular_powerSeries : AlgebraicGeometry.IsRegular (scheme (PowerSeries.X : PowerSeries ℝ)) :=
   isRegular_scheme PowerSeries.irreducible_X isUnit_two_powerSeries
 
 /-- **The special fibre of `X` is irreducible.** -/
@@ -173,7 +173,7 @@ theorem irreducibleSpace_specialFiber_powerSeries :
 
 /-- **The special fibre of `X` is singular.** -/
 theorem not_isRegular_specialFiber_powerSeries :
-    ¬ IsRegular (specialFiber (PowerSeries.X : PowerSeries ℝ)
+    ¬ AlgebraicGeometry.IsRegular (specialFiber (PowerSeries.X : PowerSeries ℝ)
       (IsLocalRing.ResidueField (PowerSeries ℝ))) :=
   not_isRegular_specialFiber _ _ algebraMap_X_residueField
 
@@ -181,7 +181,7 @@ theorem not_isRegular_specialFiber_powerSeries :
 regular. -/
 theorem not_smooth_powerSeries : ¬ Smooth (toSpec (PowerSeries.X : PowerSeries ℝ)) := by
   intro h
-  exact not_isRegular_specialFiber_powerSeries (isRegular_of_smooth_over_field
+  exact not_isRegular_specialFiber_powerSeries (AlgebraicGeometry.isRegular_of_smooth_over_field
     (pullback.snd (toSpec (PowerSeries.X : PowerSeries ℝ))
       (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ)
         (IsLocalRing.ResidueField (PowerSeries ℝ)))))))
@@ -263,7 +263,7 @@ variable (K : Type) [Field K] [Algebra (PowerSeries ℝ) K] [IsFractionRing (Pow
 
 /-- The generic fibre of `X` is a curve over `K`. -/
 instance isCurve_toSpec_powerSeries :
-    IsCurve K (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) :=
+    AlgebraicGeometry.IsCurve K (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) :=
   isCurve_toSpec (algebraMap_ne_zero K PowerSeries.irreducible_X)
     (two_ne_zero_of_isUnit K isUnit_two_powerSeries)
 
@@ -295,7 +295,7 @@ fibres. Otherwise the special fibre of `X` would be `ℙ¹` over the residue fie
 theorem exists_iso_of_isMinimalModel_powerSeries {Y : Scheme.{0}}
     (pY : Y ⟶ Spec (.of (PowerSeries ℝ)))
     (eY : scheme (algebraMap (PowerSeries ℝ) K PowerSeries.X) ≅
-      pullback pY (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ) K))))
+      Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ) K))))
     (hY : IsMinimalModel (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) pY eY) :
     ∃ φ : scheme (PowerSeries.X : PowerSeries ℝ) ≅ Y,
       φ.hom ≫ pY = toSpec (PowerSeries.X : PowerSeries ℝ) ∧
@@ -313,8 +313,8 @@ theorem exists_iso_of_isMinimalModel_powerSeries {Y : Scheme.{0}}
 omit [IsFractionRing (PowerSeries ℝ) K] in
 /-- The generic fibre of `X` is projective over `K`. -/
 theorem isProjective_toSpec_powerSeries :
-    IsProjective (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) :=
-  (isProjective_iff_isProjectiveMorphism_of_isAffine _).mpr (isHProjective_toSpec _)
+    AlgebraicGeometry.IsProjective (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) :=
+  (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).mpr (isHProjective_toSpec _)
 
 /-- **The generic fibre of `X` does not have good reduction over `ℝ[[π]]`**: a smooth proper model
 would force every minimal model, `X` among them, to be smooth over `ℝ[[π]]`
@@ -346,16 +346,16 @@ theorem realConic_example :
       (GenusZero.conicToSpec (PowerSeries.X : PowerSeries ℂ))
       (toSpec (PowerSeries.X : PowerSeries ℝ))
       (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ) (PowerSeries ℂ)))) ∧
-    IsRegular (scheme (PowerSeries.X : PowerSeries ℝ)) ∧
+    AlgebraicGeometry.IsRegular (scheme (PowerSeries.X : PowerSeries ℝ)) ∧
     IrreducibleSpace (specialFiber (PowerSeries.X : PowerSeries ℝ)
       (IsLocalRing.ResidueField (PowerSeries ℝ))) ∧
-    ¬ IsRegular (specialFiber (PowerSeries.X : PowerSeries ℝ)
+    ¬ AlgebraicGeometry.IsRegular (specialFiber (PowerSeries.X : PowerSeries ℝ)
       (IsLocalRing.ResidueField (PowerSeries ℝ))) ∧
     IsMinimalModel (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X))
       (toSpec (PowerSeries.X : PowerSeries ℝ)) (genericFiberIso K PowerSeries.X) ∧
     (∀ (Y : Scheme.{0}) (pY : Y ⟶ Spec (.of (PowerSeries ℝ)))
       (eY : scheme (algebraMap (PowerSeries ℝ) K PowerSeries.X) ≅
-        pullback pY (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ) K)))),
+        Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ) K)))),
       IsMinimalModel (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) pY eY →
         ∃ φ : scheme (PowerSeries.X : PowerSeries ℝ) ≅ Y,
           φ.hom ≫ pY = toSpec (PowerSeries.X : PowerSeries ℝ) ∧
@@ -364,7 +364,7 @@ theorem realConic_example :
                 (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ) K))) ≫ φ.hom =
             eY.hom ≫
               pullback.fst pY (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries ℝ) K)))) ∧
-    genus (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) = 0 ∧
+    AlgebraicGeometry.genus (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X)) = 0 ∧
     ¬ HasGoodReduction (PowerSeries ℝ) (toSpec (algebraMap (PowerSeries ℝ) K PowerSeries.X))
       (isProjective_toSpec_powerSeries K) :=
   ⟨isPullback_complexification, isRegular_powerSeries, irreducibleSpace_specialFiber_powerSeries,

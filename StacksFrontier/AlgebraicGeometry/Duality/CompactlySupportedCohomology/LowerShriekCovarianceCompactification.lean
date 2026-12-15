@@ -27,13 +27,14 @@ morphism `f̄ : X̄ ⟶ Y` and set `j' = j ∘ i`, a compactification of `U` ove
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X Y : FTS S}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {U X Y : FTS S}
 
 /-- **[Stacks, Tag 0G56], construction (2).** Let `f : X ⟶ Y` be a morphism of `FTS_S`,
 `i : U ⟶ X` an open immersion, `c` a compactification `j : X ⟶ X̄` of `X` over `Y` with structure
@@ -53,6 +54,7 @@ def lowerShriekOpenImmersionMapOfCompactification (f : X ⟶ Y)
       (restrictBoundedCoherentLiftCompIso i.left c.immersion _ rfl).symm
       (DeligneSystem.values c.immersion).toAssignment
       (DeligneSystem.values (i.left ≫ c.immersion)).toAssignment)
-    (ProSeq.map (properPushforwardBoundedCoherent c.toBase))
+    (CategoryTheory.ProSeq.map (properPushforwardBoundedCoherent c.toBase))
 
 end AlgebraicGeometry
+end Stacks

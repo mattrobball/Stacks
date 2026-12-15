@@ -81,15 +81,17 @@ have the same class.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- A field-valued point whose section is the restriction of the section of another along a
 morphism of site objects has the same class as that other: the first point is already a common
@@ -104,10 +106,11 @@ theorem FieldValuedPoint.class_eq_class_of_dominates
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 section Translation
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **Stacks 06E3, as an equation of morphisms.**  Left translation by a family `r` of arrows
@@ -162,9 +165,9 @@ end Translation
 
 section Restriction
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
-  {k : Type u} [Field k] (hk : C.Contains (Spec (.of k)))
-  (structureMap : Spec (.of k) ⟶ S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+  {k : Type u} [Field k] (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+  (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (hU : G.objects = Space.fieldSpace C hS hk structureMap)
 
@@ -172,26 +175,26 @@ variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
 object space is the algebraic space of the spectrum of the extension field and its arrow space
 is `AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows`. -/
 noncomputable abbrev extensionRestriction {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k') :
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k') :
     GroupoidInAlgebraicSpaces C S hS B :=
   (restrict G (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).groupoid
 
 /-- The tautological field-valued point of the object space of the restriction of `G` along an
 extension field: the identity section of the spectrum of that field. -/
 noncomputable def extensionTautologicalPoint {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k') :
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k') :
     Space.FieldValuedPoint C S hS
       (extensionRestriction C hS hk structureMap G hU hk' i).objects.obj where
   carrier := k'
   contained := hk'
-  toBase := Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap
+  toBase := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap
   value := 𝟙 (extensionSiteObject C hS structureMap hk' i)
 
 /-- The family of arrows of the restriction of `G` along an extension field determined by a
 single arrow over that field: the morphism out of the object space which Yoneda associates with
 the section. -/
 noncomputable def restrictionArrowFamily {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (r : (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
         (Opposite.op (extensionSiteObject C hS structureMap hk' i))) :
@@ -201,7 +204,7 @@ noncomputable def restrictionArrowFamily {k' : Type u} [Field k']
 
 /-- The family of arrows determined by `r` takes the identity section to `r`. -/
 theorem restrictionArrowFamily_hom_app_id {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (r : (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
         (Opposite.op (extensionSiteObject C hS structureMap hk' i))) :
@@ -221,7 +224,7 @@ private theorem yonedaEquiv_symm_comp_eq_yoneda_map {E : Type*} [Category E]
 /-- The composite of the family of arrows determined by `r` with the source of the restriction
 is the Yoneda image of the source of `r`. -/
 theorem restrictionArrowFamily_hom_comp_source {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (r : (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
         (Opposite.op (extensionSiteObject C hS structureMap hk' i))) :
@@ -235,7 +238,7 @@ theorem restrictionArrowFamily_hom_comp_source {k' : Type u} [Field k']
 /-- The composite of the family of arrows determined by `r` with the target of the restriction
 is the Yoneda image of the target of `r`. -/
 theorem restrictionArrowFamily_hom_comp_target {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (r : (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
         (Opposite.op (extensionSiteObject C hS structureMap hk' i))) :
@@ -249,7 +252,7 @@ theorem restrictionArrowFamily_hom_comp_target {k' : Type u} [Field k']
 /-- The identity arrow of the restriction of `G` along an extension field, read as a section of
 the restricted arrow space over the spectrum of that field. -/
 noncomputable def restrictionIdentityArrow {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k') :
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k') :
     (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
         (Opposite.op (extensionSiteObject C hS structureMap hk' i)) :=
@@ -259,7 +262,7 @@ noncomputable def restrictionIdentityArrow {k' : Type u} [Field k']
 
 /-- The point of the restricted arrow space carried by the identity arrow of the restriction. -/
 noncomputable def restrictionIdentityArrowPoint {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k') :
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k') :
     Space.points C S hS (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj :=
   restrictionArrowPoint C hS hk structureMap G hU hk' i
@@ -269,7 +272,7 @@ noncomputable def restrictionIdentityArrowPoint {k' : Type u} [Field k']
 arrows is the point of the restricted arrow space carried by the value of that family on the
 identity section. -/
 theorem pointsMap_extensionTautologicalPoint {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (f : (extensionRestriction C hS hk structureMap G hU hk' i).objects ⟶
       (extensionRestriction C hS hk structureMap G hU hk' i).arrows) :
     Space.pointsMap C S hS
@@ -285,7 +288,7 @@ theorem pointsMap_extensionTautologicalPoint {k' : Type u} [Field k']
 point: the object space is the algebraic space of the spectrum of a field, which has a single
 point. -/
 theorem pointsMap_extensionTautologicalPoint_endo {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (f : (extensionRestriction C hS hk structureMap G hU hk' i).objects ⟶
       (extensionRestriction C hS hk structureMap G hU hk' i).objects) :
     Space.pointsMap C S hS
@@ -308,7 +311,7 @@ whose spectrum lies in the site.  If the arrow space of the restriction of `G` a
 geometrically unibranch at the point of every arrow over `Spec k'` whose source and target are
 automorphisms of `Spec k'`. -/
 theorem isGeometricallyUnibranchAt_restriction_of_identity {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (r : (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
         (Opposite.op (extensionSiteObject C hS structureMap hk' i)))
@@ -380,7 +383,7 @@ restricted arrow space at the identity arrow, which is the local computation of 
 paragraphs of the source proof and so is the hard part of the tag itself. -/
 theorem isGeometricallyUnibranch_arrows_of_identityArrows
     (hres : ∀ (k' : Type u) (_ : Field k') (_ : IsAlgClosed k') (i : k →+* k')
-      (hk' : C.Contains (Spec (.of k'))),
+      (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))),
       Space.IsGeometricallyUnibranchAt C S hS
         (restrictionArrows G
           (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj
@@ -396,3 +399,4 @@ end Restriction
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

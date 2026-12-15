@@ -52,9 +52,10 @@ whole proof.
 * [Stacks Project, Lemma 60.19.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW
@@ -241,3 +242,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

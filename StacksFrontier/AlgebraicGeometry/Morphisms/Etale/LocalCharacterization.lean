@@ -36,6 +36,7 @@ depending on `j`, both in the universe of the schemes.
 * [Stacks Project, Tag 02GJ](https://stacks.math.columbia.edu/tag/02GJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -43,14 +44,15 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- If `f` is étale then so is its restriction `U → V` to any opens `U ⊆ X`, `V ⊆ S` with
 `f(U) ⊆ V`. -/
 @[stacks 02GJ "moreover: restriction to open subschemes"]
-theorem etale_resLE {f : X ⟶ S} (hf : Etale f) (U : X.Opens) (V : S.Opens)
-    (e : U ≤ f ⁻¹ᵁ V) : Etale (f.resLE V U e) :=
+theorem etale_resLE {f : X ⟶ S} (hf : AlgebraicGeometry.Etale f) (U : X.Opens) (V : S.Opens)
+    (e : U ≤ f ⁻¹ᵁ V) : AlgebraicGeometry.Etale (f.resLE V U e) :=
   have := hf
   inferInstance
 
@@ -59,33 +61,33 @@ coverings of the target and of the preimages of their members, or on affine such
 @[stacks 02GJ "equivalence of (1), (2), (3) and (4)"]
 theorem etale_tfae (f : X ⟶ S) :
     List.TFAE [
-      Etale f,
+      AlgebraicGeometry.Etale f,
       ∀ (U : X.affineOpens) (V : S.affineOpens) (e : U.val ≤ f ⁻¹ᵁ V.val),
         (f.appLE V U e).hom.Etale,
       ∃ (J : Type u) (V : J → S.Opens) (I : J → Type u) (U : ∀ j, I j → X.Opens),
         ⨆ j, V j = ⊤ ∧ (∀ j, ⨆ i, U j i = f ⁻¹ᵁ V j) ∧
-          ∀ j i, ∃ e : U j i ≤ f ⁻¹ᵁ V j, Etale (f.resLE (V j) (U j i) e),
+          ∀ j i, ∃ e : U j i ≤ f ⁻¹ᵁ V j, AlgebraicGeometry.Etale (f.resLE (V j) (U j i) e),
       ∃ (J : Type u) (V : J → S.affineOpens) (I : J → Type u) (U : ∀ j, I j → X.affineOpens),
         ⨆ j, (V j).val = ⊤ ∧ (∀ j, ⨆ i, (U j i).val = f ⁻¹ᵁ (V j).val) ∧
           ∀ j i, ∃ e : (U j i).val ≤ f ⁻¹ᵁ (V j).val, (f.appLE (V j) (U j i) e).hom.Etale] := by
-  have : IsZariskiLocalAtSource @Etale.{u} :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-  have : IsZariskiLocalAtTarget @Etale.{u} :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Etale.{u}) (Q := RingHom.Etale)
-  have : MorphismProperty.RespectsRight @Etale.{u} @IsOpenImmersion :=
-    ⟨fun i _ f hf ↦ by have : Etale f := hf; exact inferInstance⟩
-  tfae_have 1 → 2 := fun hf U V e ↦ HasRingHomProperty.appLE @Etale f hf V U e
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.Etale.{u} :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+  have : MorphismProperty.RespectsRight @AlgebraicGeometry.Etale.{u} @AlgebraicGeometry.IsOpenImmersion :=
+    ⟨fun i _ f hf ↦ by have : AlgebraicGeometry.Etale f := hf; exact inferInstance⟩
+  tfae_have 1 → 2 := fun hf U V e ↦ AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Etale f hf V U e
   tfae_have 2 → 4 := by
     intro h
     refine ⟨S.affineOpens, id, fun V ↦ {U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V.val},
-      fun _ U ↦ U.val, iSup_affineOpens_eq_top S, fun V ↦ ?_,
+      fun _ U ↦ U.val, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V ↦ ?_,
           fun V U ↦ ⟨U.property, h U.val V U.property⟩⟩
     refine le_antisymm (iSup_le fun U ↦ U.property) fun x hx ↦ ?_
     obtain ⟨U, hU, hxU, hUV⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens hx
     exact Opens.mem_iSup.mpr ⟨⟨⟨U, hU⟩, hUV⟩, hxU⟩
   tfae_have 4 → 1 := by
     rintro ⟨J, V, I, U, hV, hU, H⟩
-    refine (HasRingHomProperty.iff_exists_appLE (P := @Etale)
+    refine (AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.Etale)
       (RingHom.Etale.stableUnderComposition.stableUnderCompositionWithLocalizationAway
         (RingHom.Etale.propertyIsLocal.HoldsForLocalizationAway
           RingHom.Etale.containsIdentities)).1).mpr fun x ↦ ?_
@@ -98,7 +100,7 @@ theorem etale_tfae (f : X ⟶ S) :
     iSup_const, fun _ ↦ iSup_const, fun _ _ ↦ ⟨le_rfl, etale_resLE hf _ _ _⟩⟩
   tfae_have 3 → 1 := by
     rintro ⟨J, V, I, U, hV, hU, H⟩
-    refine (IsZariskiLocalAtSource.iff_exists_resLE (P := @Etale)).mpr fun x ↦ ?_
+    refine (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @AlgebraicGeometry.Etale)).mpr fun x ↦ ?_
     obtain ⟨j, hj⟩ := Opens.mem_iSup.mp (show f x ∈ ⨆ j, V j by rw [hV]; trivial)
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (show x ∈ ⨆ i, U j i by rw [hU j]; exact hj)
     obtain ⟨e, he⟩ := H j i
@@ -110,18 +112,19 @@ restrictions to open subschemes. -/
 @[stacks 02GJ]
 theorem etale_tfae_and_resLE (f : X ⟶ S) :
     List.TFAE [
-      Etale f,
+      AlgebraicGeometry.Etale f,
       ∀ (U : X.affineOpens) (V : S.affineOpens) (e : U.val ≤ f ⁻¹ᵁ V.val),
         (f.appLE V U e).hom.Etale,
       ∃ (J : Type u) (V : J → S.Opens) (I : J → Type u) (U : ∀ j, I j → X.Opens),
         ⨆ j, V j = ⊤ ∧ (∀ j, ⨆ i, U j i = f ⁻¹ᵁ V j) ∧
-          ∀ j i, ∃ e : U j i ≤ f ⁻¹ᵁ V j, Etale (f.resLE (V j) (U j i) e),
+          ∀ j i, ∃ e : U j i ≤ f ⁻¹ᵁ V j, AlgebraicGeometry.Etale (f.resLE (V j) (U j i) e),
       ∃ (J : Type u) (V : J → S.affineOpens) (I : J → Type u) (U : ∀ j, I j → X.affineOpens),
         ⨆ j, (V j).val = ⊤ ∧ (∀ j, ⨆ i, (U j i).val = f ⁻¹ᵁ (V j).val) ∧
           ∀ j i, ∃ e : (U j i).val ≤ f ⁻¹ᵁ (V j).val, (f.appLE (V j) (U j i) e).hom.Etale] ∧
-    (Etale f → ∀ (U : X.Opens) (V : S.Opens) (e : U ≤ f ⁻¹ᵁ V), Etale (f.resLE V U e)) :=
+    (AlgebraicGeometry.Etale f → ∀ (U : X.Opens) (V : S.Opens) (e : U ≤ f ⁻¹ᵁ V), AlgebraicGeometry.Etale (f.resLE V U e)) :=
   ⟨etale_tfae f, fun hf U V e ↦ etale_resLE hf U V e⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

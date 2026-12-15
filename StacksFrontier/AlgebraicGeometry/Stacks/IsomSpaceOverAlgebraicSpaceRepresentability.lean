@@ -53,11 +53,13 @@ them.
 * [Stacks Project, Tag 0CPK](https://stacks.math.columbia.edu/tag/0CPK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -67,7 +69,7 @@ universe u w
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -398,10 +400,10 @@ site of `U`, where a representable-diagonal hypothesis on a stack can be used. -
 theorem isRepresentableByAlgebraicSpaces_of_isAlgebraicSpace_fibreOfSection
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (h : ∀ (U : BigFppfOver B S hS) (β : yoneda.obj (Over.mk U.hom) ⟶ G),
-      IsAlgebraicSpace B U.left.obj U.left.property (OverShriek.fibreOfSection U.hom a β)) :
+      IsAlgebraicSpace B U.left.obj U.left.property (CategoryTheory.OverShriek.fibreOfSection U.hom a β)) :
     Space.IsRepresentableByAlgebraicSpaces B S hS a := fun U ξ =>
   Space.isAlgebraicSpace_of_iso B S hS
-    (OverShriek.isPullback_relocalizeFibreOfSectionMap U.hom a ξ).flip.isoPullback
+    (CategoryTheory.OverShriek.isPullback_relocalizeFibreOfSectionMap U.hom a ξ).flip.isoPullback
     (Space.isAlgebraicSpace_relocalizePresheaf B S hS U _ (h U ξ))
 
 /-! ### The isomorphism sheaves are algebraic spaces over `Z` -/
@@ -416,7 +418,7 @@ variable (U : BigFppfOver B S hS) (β : yoneda.obj (Over.mk U.hom) ⟶ Z)
 over `U`: the restriction of `β` along the tautological morphism of `τ`. -/
 abbrev slicePointElt (τ : BigFppfOver B U.left.obj U.left.property) :
     Z.obj (Opposite.op ((Over.map U.hom).obj τ)) :=
-  β.app (Opposite.op ((Over.map U.hom).obj τ)) (OverShriek.overMapTautHom U.hom τ)
+  β.app (Opposite.op ((Over.map U.hom).obj τ)) (CategoryTheory.OverShriek.overMapTautHom U.hom τ)
 
 /-- **The scheme-valued point of `𝒳` over the big fppf site of `U` determined by a section of
 `Z` over `U`**: evaluate the algebraic-space-valued point `x` of `𝒳` on the point of `Z` that
@@ -443,7 +445,7 @@ lemma pointOfSchemePoint_map_eq {τ₁ τ₂ : BigFppfOver B U.left.obj U.left.p
     (pointOfSchemePoint B S hS U β).map h =
       spacePointHom.{u, w} B S hS Z hZ ((Over.map U.hom).map h).op
         (slicePointElt B S hS Z U β τ₂) (slicePointElt B S hS Z U β τ₁) hz :=
-  PresheafOfCategories.elements_hom_ext _ _ rfl
+  CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ rfl
 
 /-- **The restriction maps of the sheaf of vertical morphisms are the restriction maps of the
 isomorphism sheaf.** Both are defined by the universal property of the image under `x₂` of the
@@ -478,7 +480,7 @@ comparison is `AlgebraicGeometry.Stack.pointHomCongr`, and its compatibility wit
 `AlgebraicGeometry.Stack.vertHomRestrict_eq_pointRestrict`. -/
 noncomputable def fibreOfSectionIsoVertHomPresheaf
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
-    OverShriek.fibreOfSection U.hom (isomSpaceOverSpaceProj B S hS Z hZ x₁ x₂) β ≅
+    CategoryTheory.OverShriek.fibreOfSection U.hom (isomSpaceOverSpaceProj B S hS Z hZ x₁ x₂) β ≅
       vertHomPresheaf 𝒳.val.isFiberedInGroupoids
         (pairFunctor_comp (slicePointFunctor_comp_eq.{u, w} B S hS Z hZ U β x₁)
           (slicePointFunctor_comp_eq.{u, w} B S hS Z hZ U β x₂)) :=
@@ -495,10 +497,10 @@ noncomputable def fibreOfSectionIsoVertHomPresheaf
       refine ConcreteCategory.hom_ext _ _ fun s => ?_
       rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
       refine ((vertHomRestrict_eq_pointRestrict B S hS Z hZ U β x₁ x₂ g.unop
-        (PresheafOfCategories.app_overMapTautHom_map U.hom β g.unop).symm _).trans ?_).symm
+        (CategoryTheory.PresheafOfCategories.app_overMapTautHom_map U.hom β g.unop).symm _).trans ?_).symm
       exact pointRestrict_pointHomCongr_section B S hS Z hZ x₁ x₂
         ((Over.map U.hom).map g.unop).op s.val _ rfl _ _ s.property
-        ((OverShriek.fibreOfSection U.hom
+        ((CategoryTheory.OverShriek.fibreOfSection U.hom
           (isomSpaceOverSpaceProj B S hS Z hZ x₁ x₂) β).map g s).property _)
 
 /-- **The fibre of the structure morphism of `Isom_𝒳(x₁, x₂)` over a section of `Z` is an
@@ -510,7 +512,7 @@ diagonal of an algebraic stack is representable by algebraic spaces, which is it
 theorem isAlgebraicSpace_fibreOfSection_isomSpaceOverSpaceProj
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     IsAlgebraicSpace B U.left.obj U.left.property
-      (OverShriek.fibreOfSection U.hom (isomSpaceOverSpaceProj B S hS Z hZ x₁ x₂) β) := by
+      (CategoryTheory.OverShriek.fibreOfSection U.hom (isomSpaceOverSpaceProj B S hS Z hZ x₁ x₂) β) := by
   obtain ⟨F, hF, hE⟩ :=
     SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property U
       (pairFunctor (slicePointFunctor_comp_eq.{u, w} B S hS Z hZ U β x₁)
@@ -568,3 +570,4 @@ theorem isAlgebraicSpace_relativeIsomSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

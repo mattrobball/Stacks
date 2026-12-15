@@ -69,15 +69,17 @@ state of (2).
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **A finite locally free quasi-coherent module on a scheme is finite locally free on the small
 étale site of the algebraic space the scheme represents.**  Let `U` be an object of the big fppf
@@ -95,12 +97,13 @@ public theorem isFiniteLocallyFreeOnSite_representedQuasicoherentSchemeEquivalen
     SheafOfModules.IsFiniteLocallyFreeOnSite
       ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨M, hM⟩).obj := by
   have hetale : SheafOfModules.IsFiniteLocallyFreeOnSite
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M) :=
-    _root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
+    SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property M hflf
   exact (isFiniteLocallyFreeOnSite_representedSmallEtaleModule_iff B S hS U _).2 hetale
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

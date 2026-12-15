@@ -42,8 +42,9 @@ source proof uses.
 
 @[expose] public section
 
+namespace Stacks
 open Matrix
-open LinearMap.BilinForm
+open _root_.LinearMap.BilinForm
 
 namespace Matrix
 
@@ -677,7 +678,7 @@ private lemma finite_discriminantGroup_of_positive
     {M : Type*} [AddCommGroup M] [Module.Free ℤ M] [Module.Finite ℤ M]
     (form : LinearMap.BilinForm ℤ M)
     (hpos : ∀ x : M, x ≠ 0 → 0 < form x x) :
-    Finite (DiscriminantGroup form) := by
+    Finite (LinearMap.BilinForm.DiscriminantGroup form) := by
   classical
   let : Module.Finite ℤ (Module.Dual ℤ M) :=
     (Module.finite_dual_iff ℤ).mpr inferInstance
@@ -696,20 +697,20 @@ private lemma finrank_torsionBy_discriminantGroup_le
     (form : LinearMap.BilinForm ℤ M)
     (hpos : ∀ x : M, x ≠ 0 → 0 < form x x)
     {ℓ : ℕ} [Fact ℓ.Prime] :
-    let T := AddSubgroup.torsionBy (DiscriminantGroup form) (ℓ : ℤ)
+    let T := AddSubgroup.torsionBy (LinearMap.BilinForm.DiscriminantGroup form) (ℓ : ℤ)
     letI : Module (ZMod ℓ) T := AddSubgroup.torsionBy.zmodModule
     Module.finrank (ZMod ℓ) T ≤ Module.finrank ℤ M := by
   classical
   let : Module.Finite ℤ (Module.Dual ℤ M) :=
     (Module.finite_dual_iff ℤ).mpr inferInstance
-  let : Finite (DiscriminantGroup form) :=
+  let : Finite (LinearMap.BilinForm.DiscriminantGroup form) :=
     finite_discriminantGroup_of_positive form hpos
-  let T := AddSubgroup.torsionBy (DiscriminantGroup form) (ℓ : ℤ)
+  let T := AddSubgroup.torsionBy (LinearMap.BilinForm.DiscriminantGroup form) (ℓ : ℤ)
   let : Module (ZMod ℓ) T := AddSubgroup.torsionBy.zmodModule
   let b := Module.Free.chooseBasis ℤ M
   calc
     Module.finrank (ZMod ℓ)
-        (AddSubgroup.torsionBy (DiscriminantGroup form) (ℓ : ℤ)) ≤
+        (AddSubgroup.torsionBy (LinearMap.BilinForm.DiscriminantGroup form) (ℓ : ℤ)) ≤
         Module.finrank ℤ (Module.Dual ℤ M) :=
       finrank_torsionBy_le_finrank_of_surjective
         (LinearMap.range form).mkQ (LinearMap.range form).mkQ_surjective (ℓ := ℓ)
@@ -766,7 +767,7 @@ private lemma diagonalCoker_annihilated_product
 private noncomputable def weightedDiscriminantEquivDiagonal
     {E : Type*} [Fintype E] [DecidableEq E] (w : E → ℤ) :
     ((E → ℤ) ⧸ LinearMap.range (integerDiagonalLin w)) ≃ₗ[ℤ]
-      DiscriminantGroup (weightedDotForm w) := by
+      LinearMap.BilinForm.DiscriminantGroup (weightedDotForm w) := by
   let e : (E → ℤ) ≃ₗ[ℤ] Module.Dual ℤ (E → ℤ) :=
     LinearEquiv.ofBijective dotForm dotForm_bijective
   have hform : weightedDotForm w = e.toLinearMap.comp (integerDiagonalLin w) := by
@@ -780,7 +781,7 @@ private noncomputable def weightedDiscriminantEquivDiagonal
 
 private lemma weightedDiscriminant_annihilated_product
     {E : Type*} [Fintype E] (w : E → ℤ) :
-    ∀ x : DiscriminantGroup (weightedDotForm w),
+    ∀ x : LinearMap.BilinForm.DiscriminantGroup (weightedDotForm w),
       (∏ e, w e) • x = 0 := by
   classical
   intro x
@@ -1014,26 +1015,26 @@ private lemma finrank_torsionBy_incidenceCokernel_le
       _ = f₀ x (ds y) := (dotForm_isSymm (κ := V)).eq _ _
   have hA : Module.IsTorsionFree ℤ ((E → ℤ) ⧸ A) :=
     incidence_range_quotient_torsionFree src tgt hV hconn
-  obtain ⟨eT⟩ := torsionCokernelEquiv_discriminantGroup_range
+  obtain ⟨eT⟩ := LinearMap.BilinForm.torsionCokernelEquiv_discriminantGroup_range
     f₀ f₁ dotForm_isSymm (weightedDotForm_isSymm w)
     (weightedDotForm_pos w hw) d ds hpair dotForm_bijective
   obtain ⟨iL, hiL, qL, hqL⟩ :=
-    exists_injective_to_discriminantGroup_left
+    LinearMap.BilinForm.exists_injective_to_discriminantGroup_left
       f₁ (weightedDotForm_isSymm w) A hA
   obtain ⟨iR, hiR, qR, hqR⟩ :=
-    exists_injective_to_discriminantGroup_orthogonal
+    LinearMap.BilinForm.exists_injective_to_discriminantGroup_orthogonal
       f₁ (weightedDotForm_isSymm w) (weightedDotForm_pos w hw) A hA
   let c : ℤ := ∏ e, w e
   obtain ⟨a, b, hab⟩ : IsCoprime (ℓ : ℤ) c := IsCoprime.prod_right fun e _ => hcop e
-  have hkill : ∀ x : DiscriminantGroup f₁, c • x = 0 :=
+  have hkill : ∀ x : LinearMap.BilinForm.DiscriminantGroup f₁, c • x = 0 :=
     weightedDiscriminant_annihilated_product w
-  have hQ : ∀ x : SubmoduleDiscriminantGroup f₁ A ⧸
+  have hQ : ∀ x : LinearMap.BilinForm.SubmoduleDiscriminantGroup f₁ A ⧸
       LinearMap.range iL, (ℓ : ℤ) • x = 0 → x = 0 :=
     no_ell_torsion_of_surjective_of_annihilated qL hqL c hkill a b hab
   have hEqL := finrank_torsionBy_eq_of_coker_torsionFree iL hiL hQ
   have hposH : ∀ x : H, x ≠ 0 → 0 < (f₁.restrict H) x x := fun x hx =>
     weightedDotForm_pos w hw x.val fun h => hx (Subtype.ext h)
-  let : Finite (SubmoduleDiscriminantGroup f₁ H) :=
+  let : Finite (LinearMap.BilinForm.SubmoduleDiscriminantGroup f₁ H) :=
     finite_discriminantGroup_of_positive (f₁.restrict H) hposH
   have hLeR := finrank_torsionBy_le_of_injective iR hiR (ℓ := ℓ)
   have hDisc := finrank_torsionBy_discriminantGroup_le
@@ -1052,12 +1053,12 @@ private lemma finrank_torsionBy_incidenceCokernel_le
     rw [hfin]
     exact finrank_ker_weightedAdjoint src tgt w hw hV hconn
   have hT := finrank_torsionBy_eq_of_addGroupTorsionEquiv eT (ℓ := ℓ)
-  let Q := OrthogonalSumQuotient f₁ A
+  let Q := LinearMap.BilinForm.OrthogonalSumQuotient f₁ A
   let TQ := AddSubgroup.torsionBy Q (ℓ : ℤ)
   let TA := AddSubgroup.torsionBy
-    (SubmoduleDiscriminantGroup f₁ A) (ℓ : ℤ)
+    (LinearMap.BilinForm.SubmoduleDiscriminantGroup f₁ A) (ℓ : ℤ)
   let TH := AddSubgroup.torsionBy
-    (SubmoduleDiscriminantGroup f₁ H) (ℓ : ℤ)
+    (LinearMap.BilinForm.SubmoduleDiscriminantGroup f₁ H) (ℓ : ℤ)
   let : Module (ZMod ℓ) TA := AddSubgroup.torsionBy.zmodModule
   let : Module (ZMod ℓ) TQ := AddSubgroup.torsionBy.zmodModule
   let : Module (ZMod ℓ) TH := AddSubgroup.torsionBy.zmodModule
@@ -1067,12 +1068,12 @@ private lemma finrank_torsionBy_incidenceCokernel_le
   calc
     Module.finrank (ZMod ℓ) T + Fintype.card V =
         Module.finrank (ZMod ℓ)
-          (AddSubgroup.torsionBy (SubmoduleDiscriminantGroup f₁ A)
+          (AddSubgroup.torsionBy (LinearMap.BilinForm.SubmoduleDiscriminantGroup f₁ A)
             (ℓ : ℤ)) + Fintype.card V := by rw [hT]
     _ = Module.finrank (ZMod ℓ) TQ + Fintype.card V := by
       rw [hEqL]
     _ ≤ Module.finrank (ZMod ℓ)
-          (AddSubgroup.torsionBy (SubmoduleDiscriminantGroup f₁ H)
+          (AddSubgroup.torsionBy (LinearMap.BilinForm.SubmoduleDiscriminantGroup f₁ H)
             (ℓ : ℤ)) + Fintype.card V := Nat.add_le_add_right hLeR _
     _ ≤ Module.finrank ℤ H + Fintype.card V :=
       Nat.add_le_add_right hDisc _
@@ -1391,3 +1392,4 @@ lemma finrank_torsionBy_matrixCokernel_le_cycleRank
     simp [C, T, hfin]
 
 end Matrix
+end Stacks

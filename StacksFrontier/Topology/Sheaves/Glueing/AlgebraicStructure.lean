@@ -74,11 +74,13 @@ compatible families of Stacks 00AL.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}}
 
@@ -221,7 +223,7 @@ groups is a sheaf of abelian groups. Since its underlying presheaf of sets is th
 00AL, this is the sheaf condition of Stacks 00AL read through the forgetful functor. -/
 @[stacks 00AM, ega "0 4.1.7" "partial"]
 theorem gluedAddPresheaf_isSheaf : D.gluedAddPresheaf.IsSheaf :=
-  (Presheaf.isSheaf_iff_isSheaf_comp (CategoryTheory.forget AddCommGrpCat) _).2
+  (_root_.TopCat.Presheaf.isSheaf_iff_isSheaf_comp (CategoryTheory.forget AddCommGrpCat) _).2
     (D.gluedAddPresheaf_forget ▸ D.toGlueData.gluedPresheaf_isSheaf)
 
 /-- The sheaf of abelian groups on `X` glued from a glueing data of sheaves of abelian groups. -/
@@ -378,7 +380,7 @@ theorem gluedModulePresheaf_forget :
 00AL, this is the sheaf condition of Stacks 00AL read through the forgetful functor. -/
 @[stacks 00AM]
 theorem gluedModulePresheaf_isSheaf : D.gluedModulePresheaf.IsSheaf :=
-  (Presheaf.isSheaf_iff_isSheaf_comp (CategoryTheory.forget (ModuleCat R)) _).2
+  (_root_.TopCat.Presheaf.isSheaf_iff_isSheaf_comp (CategoryTheory.forget (ModuleCat R)) _).2
     (D.gluedModulePresheaf_forget ▸ D.toGlueData.gluedPresheaf_isSheaf)
 
 /-- The sheaf of `R`-modules on `X` glued from a glueing data of sheaves of `R`-modules. -/
@@ -397,3 +399,4 @@ def sectionsHom (i : ι) {V : Opens X} (hV : V ≤ U i) :
 end ModuleGlueData
 
 end TopCat.Sheaf
+end Stacks

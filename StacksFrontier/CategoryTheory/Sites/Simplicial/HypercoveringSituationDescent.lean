@@ -80,9 +80,10 @@ limits.
 * [Stacks Project, Tag 07TF](https://stacks.math.columbia.edu/tag/07TF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -257,3 +258,4 @@ end Over
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

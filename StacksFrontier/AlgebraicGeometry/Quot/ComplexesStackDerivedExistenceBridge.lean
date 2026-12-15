@@ -49,6 +49,7 @@ here is registered.
   `isStronglyFormallyEffective_complexes_of_derivedExistence`: Stacks 0DLM with Stacks 0DIQ.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -59,24 +60,25 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection baseTransition)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection baseTransition)
 
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 /-- `D(𝒪_Y)` in the spelling of the ringed topos of `Y`, the one
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullback` is stated at. -/
-abbrev toposDerived {B : BigFppfSite.{u}} {W : Scheme.{u}} {hW : B.Contains W}
+abbrev toposDerived {B : BigFppfSite.{u}} {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W}
     (Y : AlgebraicSpaces B W hW) :=
   @DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B W hW Y)) _ _
     (HasDerivedCategory.standard _)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : ComplexesSituation B S hS}
 
 namespace SpecLimitTower
@@ -92,7 +94,7 @@ def limitRingIso : L.cR.pt ≅ limit L.R :=
 
 /-- The test scheme `T` over the limit is the chosen limit base `Spec (lim R_n)`. -/
 def limitBaseIso : (BigFppfOver.toScheme B S hS).obj L.T.left ≅ limitBase L.R :=
-  L.eLimit ≪≫ Scheme.Spec.mapIso L.limitRingIso.symm.op
+  L.eLimit ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso L.limitRingIso.symm.op
 
 /-- The limit base `Spec (lim R_n)` lies in the site, being isomorphic to `T`. -/
 theorem contains_limitBase : B.Contains (limitBase L.R) :=
@@ -182,8 +184,8 @@ theorem e_hom_baseProjection (n : ℕ) :
     L.isLimit.conePointUniqueUpToIso_hom_comp (limit.isLimit _) (op n)
   rw [limitBaseIso, Iso.trans_hom, ← Category.assoc, L.toLimit_e, Category.assoc]
   congr 1
-  change Spec.map _ = Spec.map _ ≫ Spec.map _
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   rw [← hπ, ← Category.assoc]
   change _ = (L.limitRingIso.inv ≫ L.limitRingIso.hom) ≫ _
@@ -216,7 +218,7 @@ def limitObjectIso :
 /-- The lower-shriek extension of `Spec R_n`, the level `n` base over the limit base, is `T_n`,
 at the spelling of the representable presheaves. -/
 def relocalizeBaseYonedaIso (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
         (yoneda.obj (baseObjectAt L.R B L.contains_limitBase L.contains_baseAt n)) ≅
       yoneda.obj (level n).left :=
   relocalizedYonedaIso B (B.obj L.contains_limitBase) (B.obj hS) L.limitBaseHom _ ≪≫
@@ -225,7 +227,7 @@ def relocalizeBaseYonedaIso (n : ℕ) :
 /-- The lower-shriek extension of the limit base over itself is `T`, at the spelling of the
 representable presheaves. -/
 def relocalizeLimitYonedaIso :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
         (yoneda.obj (limitBaseObject L.R B L.contains_limitBase)) ≅
       yoneda.obj L.T.left :=
   relocalizedYonedaIso B (B.obj L.contains_limitBase) (B.obj hS) L.limitBaseHom _ ≪≫
@@ -234,7 +236,7 @@ def relocalizeLimitYonedaIso :
 /-- The identifications `relocalizeBaseYonedaIso` and `relocalizeLimitYonedaIso` carry the
 lower-shriek extension of the projection to level `n` to the map `T_n ⟶ T`. -/
 theorem relocalize_yonedaMap_baseObjectProjection (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
         (yoneda.map (baseObjectProjection L.R B L.contains_limitBase L.contains_baseAt n)) ≫
       L.relocalizeLimitYonedaIso.hom =
     (L.relocalizeBaseYonedaIso n).hom ≫ yoneda.map (L.toLimit n).left := by
@@ -252,7 +254,7 @@ theorem relocalize_yonedaMap_baseObjectProjection (n : ℕ) :
 /-- The identification `relocalizeBaseYonedaIso` carries the lower-shriek extension of the
 transition at level `n` to the map `T_n ⟶ T_{n+1}`. -/
 theorem relocalize_yonedaMap_baseObjectTransition (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
         (yoneda.map (baseObjectTransition L.R B L.contains_limitBase L.contains_baseAt n)) ≫
       (L.relocalizeBaseYonedaIso (n + 1)).hom =
     (L.relocalizeBaseYonedaIso n).hom ≫ yoneda.map (transition n).left := by
@@ -272,9 +274,9 @@ by `relocalizeLimitYonedaIso`, is `OverShriek.relocalizeToYoneda` followed by th
 `limitTestSchemeIso`. -/
 theorem relocalize_toYonedaId_comp_relocalizeLimitYonedaIso
     (F : (BigFppfOver B (limitBase L.R) L.contains_limitBase)ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
         (toYonedaId B (limitBase L.R) L.contains_limitBase F) ≫ L.relocalizeLimitYonedaIso.hom =
-      OverShriek.relocalizeToYoneda L.limitBaseHom F ≫
+      CategoryTheory.OverShriek.relocalizeToYoneda L.limitBaseHom F ≫
         yoneda.map L.limitTestSchemeIso.inv := by
   simp only [relocalizeLimitYonedaIso, limitObjectIso, Iso.trans_hom, Functor.mapIso_hom,
     ← Category.assoc]
@@ -283,21 +285,21 @@ theorem relocalize_toYonedaId_comp_relocalizeLimitYonedaIso
 /-- **The lower-shriek extension of `Spec R_n`, the level `n` base over the limit base, is
 `T_n`.** -/
 def relocalizeBaseIso (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
         (schemeSpace (baseObjectAt L.R B L.contains_limitBase L.contains_baseAt n)).obj ≅
       ((schemeSpaceFunctor B S hS).obj (level n).left).obj :=
   L.relocalizeBaseYonedaIso n
 
 /-- **The lower-shriek extension of the limit base over itself is `T`.** -/
 def relocalizeLimitIso :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj
         (schemeSpace (limitBaseObject L.R B L.contains_limitBase)).obj ≅
       ((schemeSpaceFunctor B S hS).obj L.T.left).obj :=
   L.relocalizeLimitYonedaIso
 
 /-- The structure morphism of `Spec R_n` to the limit base, extended to `S`, is `T_n ⟶ T`. -/
 theorem relocalize_baseSpaceProjection (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
         (baseSpaceProjection L.R B L.contains_limitBase L.contains_baseAt n).hom ≫
       L.relocalizeLimitIso.hom =
     (L.relocalizeBaseIso n).hom ≫ ((schemeSpaceFunctor B S hS).map (L.toLimit n).left).hom :=
@@ -305,7 +307,7 @@ theorem relocalize_baseSpaceProjection (n : ℕ) :
 
 /-- The transition `Spec R_n ⟶ Spec R_{n+1}`, extended to `S`, is `T_n ⟶ T_{n+1}`. -/
 theorem relocalize_baseSpaceTransition (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
         (baseSpaceTransition L.R B L.contains_limitBase L.contains_baseAt n).hom ≫
       (L.relocalizeBaseIso (n + 1)).hom =
     (L.relocalizeBaseIso n).hom ≫ ((schemeSpaceFunctor B S hS).map (transition n).left).hom :=
@@ -321,7 +323,7 @@ abbrev stageSpace (n : ℕ) : AlgebraicSpaces B (limitBase L.R) L.contains_limit
 /-- **`X_T` read over `Spec (lim R_n)` extends back to `X_T`**: the identification
 `Λ X_T' ≅ X_T` of Stacks 04SG. -/
 def limitSpaceRelocalizeIso :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj L.limitSpaceOver.left.obj ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj L.limitSpaceOver.left.obj ≅
       (D.space L.T).obj :=
   relocalizeSpaceOverSmallerBaseIso B (limitBase L.R) S L.contains_limitBase hS L.limitBaseHom
     (D.space L.T) (L.spaceToLimitBase (𝟙 L.T))
@@ -338,10 +340,10 @@ theorem spaceToLimitBase_id_comp :
 /-- The structure morphism of `X_T` read over `Spec (lim R_n)`, extended to `S`, is the
 projection `X_T ⟶ T`. -/
 theorem relocalize_limitSpaceOver_hom :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map L.limitSpaceOver.hom.hom ≫
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map L.limitSpaceOver.hom.hom ≫
         L.relocalizeLimitIso.hom =
       L.limitSpaceRelocalizeIso.hom ≫ (D.projection L.T).hom :=
-  calc _ = OverShriek.relocalizeToYoneda L.limitBaseHom
+  calc _ = CategoryTheory.OverShriek.relocalizeToYoneda L.limitBaseHom
           (spaceOverSmallerBase B (limitBase L.R) S L.contains_limitBase hS L.limitBaseHom
             (D.space L.T) (L.spaceToLimitBase (𝟙 L.T))).obj ≫
         yoneda.map L.limitTestSchemeIso.inv :=
@@ -358,19 +360,19 @@ theorem relocalize_limitSpaceOver_hom :
 extended bases with `T_n` and `T` and of the extended `X_T'` with `X_T`. -/
 theorem isPullback_relocalize_stageSpace (n : ℕ) :
     IsPullback
-      ((OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
           (spaceBaseProjection L.R B L.contains_limitBase L.contains_baseAt
             L.limitSpaceOver n).hom ≫ (L.relocalizeBaseIso n).hom)
-      ((OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
           (spaceProjection L.R B L.contains_limitBase L.contains_baseAt
             L.limitSpaceOver n).hom ≫ L.limitSpaceRelocalizeIso.hom)
       ((schemeSpaceFunctor B S hS).map (L.toLimit n).left).hom (D.projection L.T).hom := by
   have _ : PreservesLimitsOfShape WalkingCospan
-      (OverShriek.relocalizePresheafFunctor L.limitBaseHom) :=
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom) :=
     relocalizePresheaf_preservesConnectedLimits L.limitBaseHom
   exact ((AlgebraicSpaces.isPullback_hom B _ _ (isPullback_spaceAt L.R B L.contains_limitBase
       L.contains_baseAt L.limitSpaceOver n)).map
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom)).of_iso (Iso.refl _)
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom)).of_iso (Iso.refl _)
     (L.relocalizeBaseIso n) L.limitSpaceRelocalizeIso L.relocalizeLimitIso
     (by simp) (by simp) (L.relocalize_baseSpaceProjection n) L.relocalize_limitSpaceOver_hom
 
@@ -383,7 +385,7 @@ theorem isPullback_space_level (n : ℕ) :
 /-- **B2: the infinitesimal base change `X_n` of Situation 0DIK, extended to `S`, is `X_{T_n}`.**
 Both are fibre products of `X_T ⟶ T ⟵ T_n`. -/
 def stageSpaceRelocalizeIso (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj (L.stageSpace n).obj ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).obj (L.stageSpace n).obj ≅
       (D.space (level n)).obj :=
   (L.isPullback_relocalize_stageSpace n).isoIsPullback _ _ (L.isPullback_space_level n)
 
@@ -391,7 +393,7 @@ def stageSpaceRelocalizeIso (n : ℕ) :
 @[reassoc]
 theorem stageSpaceRelocalizeIso_hom_projection (n : ℕ) :
     (L.stageSpaceRelocalizeIso n).hom ≫ (D.projection (level n)).hom =
-      (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
           (spaceBaseProjection L.R B L.contains_limitBase L.contains_baseAt
             L.limitSpaceOver n).hom ≫ (L.relocalizeBaseIso n).hom :=
   IsPullback.isoIsPullback_hom_fst _ _ _ _
@@ -401,7 +403,7 @@ of Situation 0DIK's `spaceProjection` and the base change of `T_n ⟶ T`. -/
 @[reassoc]
 theorem stageSpaceRelocalizeIso_hom_relativeMap_toLimit (n : ℕ) :
     (L.stageSpaceRelocalizeIso n).hom ≫ (D.relativeMap (L.toLimit n)).hom =
-      (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
           (spaceProjection L.R B L.contains_limitBase L.contains_baseAt
             L.limitSpaceOver n).hom ≫ L.limitSpaceRelocalizeIso.hom :=
   IsPullback.isoIsPullback_hom_snd _ _ _ _
@@ -416,7 +418,7 @@ private theorem relativeMap_transition_comp_toLimit (n : ℕ) :
 the square of Situation 0DIK's `transitionSpace` and the base change of `T_n ⟶ T_{n+1}`. -/
 theorem stageSpaceRelocalizeIso_hom_relativeMap_transition (n : ℕ) :
     (L.stageSpaceRelocalizeIso n).hom ≫ (D.relativeMap (transition n)).hom =
-      (OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor L.limitBaseHom).map
           (transitionSpace L.R B L.contains_limitBase L.contains_baseAt
             L.limitSpaceOver n).hom ≫ (L.stageSpaceRelocalizeIso (n + 1)).hom := by
   refine (L.isPullback_space_level (n + 1)).hom_ext ?_ ?_
@@ -485,35 +487,35 @@ Stacks 0DIQ uses:
 They are all proved, and
 `AlgebraicGeometry.Space.ComplexesSituation.smallerBaseDerivedComparison` fills the structure
 from them. -/
-structure SmallerBaseDerivedComparison (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure SmallerBaseDerivedComparison (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) where
   /-- `D(𝒪_Y) ≌ D(𝒪_Z)` (B3). -/
-  equivalence {W : Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
+  equivalence {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
     {Z : AlgebraicSpaces B W hW} {Y : AlgebraicSpaces B S hS}
-    (ε : (OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj) :
+    (ε : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj) :
     toposDerived Y ≌ toposDerived Z
   /-- The equivalence commutes with derived pullback (B4). -/
-  pullbackIso {W : Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
+  pullbackIso {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
     {Z₁ Z₂ : AlgebraicSpaces B W hW} {Y₁ Y₂ : AlgebraicSpaces B S hS}
-    (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-    (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj) (f : Z₁ ⟶ Z₂) (g : Y₁ ⟶ Y₂)
-    (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+    (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+    (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj) (f : Z₁ ⟶ Z₂) (g : Y₁ ⟶ Y₂)
+    (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom) :
     smallEtaleDerivedModulePullback B S hS g ⋙ (equivalence h ε₁).functor ≅
       (equivalence h ε₂).functor ⋙ smallEtaleDerivedModulePullback B W hW f
   /-- The commutation with derived pullback is compatible with composition (B4). -/
-  pullbackIso_comp {W : Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
+  pullbackIso_comp {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
     {Z₁ Z₂ Z₃ : AlgebraicSpaces B W hW} {Y₁ Y₂ Y₃ : AlgebraicSpaces B S hS}
-    (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-    (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
-    (ε₃ : (OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
+    (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+    (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+    (ε₃ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
     (f : Z₁ ⟶ Z₂) (g : Y₁ ⟶ Y₂) (f' : Z₂ ⟶ Z₃) (g' : Y₂ ⟶ Y₃)
-    (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+    (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
-    (hfg' : ε₂.hom ≫ g'.hom = (OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
+    (hfg' : ε₂.hom ≫ g'.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
     (hf' : yoneda.relativelyRepresentable f'.hom) (hg' : yoneda.relativelyRepresentable g'.hom)
     (hfg'' : ε₁.hom ≫ (g ≫ g').hom =
-      (OverShriek.relocalizePresheafFunctor h).map (f ≫ f').hom ≫ ε₃.hom)
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (f ≫ f').hom ≫ ε₃.hom)
     (hf'' : yoneda.relativelyRepresentable (f ≫ f').hom)
     (hg'' : yoneda.relativelyRepresentable (g ≫ g').hom) (K : toposDerived Y₃) :
     (equivalence h ε₁).functor.map
@@ -526,9 +528,9 @@ structure SmallerBaseDerivedComparison (B : BigFppfSite.{u}) (S : Scheme.{u})
       (smallEtaleDerivedModulePullbackCompIso B W hW f f').hom.app
         ((equivalence h ε₃).functor.obj K)
   /-- The equivalence preserves and reflects pseudo-coherence (B5). -/
-  isPseudoCoherent_iff {W : Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
+  isPseudoCoherent_iff {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} (h : B.obj hW ⟶ B.obj hS)
     {Z : AlgebraicSpaces B W hW} {Y : AlgebraicSpaces B S hS}
-    (ε : (OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj) (K : toposDerived Y) :
+    (ε : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj) (K : toposDerived Y) :
     (smallEtaleRingedSite B W hW Z.obj
         Z.property).IsPseudoCoherent ((equivalence h ε).functor.obj K) ↔
       (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent K
@@ -539,12 +541,12 @@ structure SmallerBaseDerivedComparison (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 namespace SmallerBaseDerivedComparison
 
-variable (P : SmallerBaseDerivedComparison B S hS) {W : Scheme.{u}} {hW : B.Contains W}
+variable (P : SmallerBaseDerivedComparison B S hS) {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W}
   (h : B.obj hW ⟶ B.obj hS) {Z₁ Z₂ Z₃ : AlgebraicSpaces B W hW}
   {Y₁ Y₂ Y₃ : AlgebraicSpaces B S hS}
-  {ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj}
-  {ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj}
-  {ε₃ : (OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj}
+  {ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj}
+  {ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj}
+  {ε₃ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj}
 
 include P in
 /-- The comparison `L(g₁ ≫ g₂)^* ≅ Lg₂^* ⋙ Lg₁^*` of the pullback datum, at a composite
@@ -555,7 +557,7 @@ theorem triangle_hom_app_eq {X₁ X₂ X₃ : AlgebraicSpaces B S hS} {g₁ : X�
       eqToHom (congrArg (fun m => ((smallEtaleDerivedPullbackData B S hS).pull m).obj E)
         hk.symm) ≫ (smallEtaleDerivedModulePullbackCompIso B S hS g₁ g₂).inv.app E := by
   subst hk
-  rw [PullbackData.triangle_eq, Iso.trans_hom, NatTrans.comp_app, eqToIso_refl, Iso.refl_hom,
+  rw [CategoryTheory.PullbackData.triangle_eq, Iso.trans_hom, NatTrans.comp_app, eqToIso_refl, Iso.refl_hom,
     NatTrans.id_app, P.compIso_eq]
   rfl
 
@@ -573,11 +575,11 @@ theorem fibreComp_triangle_eq_of {X₁ X₂ X₃ : AlgebraicSpaces B S hS} {g₁
         (smallEtaleDerivedModulePullback B S hS g₁).map a ≫ b =
       eqToHom (congrArg (fun m => (smallEtaleDerivedModulePullback B S hS m).obj E)
         (hk.trans he)) ≫ c) :
-    Functor.fibreComp ((smallEtaleDerivedPullbackData B S hS).triangle hk) b a =
+    CategoryTheory.Functor.fibreComp ((smallEtaleDerivedPullbackData B S hS).triangle hk) b a =
       eqToHom (congrArg (fun m => ((smallEtaleDerivedPullbackData B S hS).pull m).obj E) he) ≫
         c := by
   subst he hk
-  rw [Functor.fibreComp, P.triangle_hom_app_eq, eqToHom_refl, Category.id_comp]
+  rw [CategoryTheory.Functor.fibreComp, P.triangle_hom_app_eq, eqToHom_refl, Category.id_comp]
   refine Eq.trans ?_ (h.trans ((congrArg (· ≫ c) (eqToHom_refl _ _)).trans (Category.id_comp c)))
   exact congrArg (· ≫ _) (Category.id_comp _)
 
@@ -595,13 +597,13 @@ as `hcc` as it stands: the kernel then compares the two definitions as isomorphi
 components at an object, which exhausts it. -/
 theorem compIso_inv_comp_map_eq {f₁ : Z₁ ⟶ Z₂} {f₂ : Z₂ ⟶ Z₃} {f₃ : Z₁ ⟶ Z₃}
     (hf : f₁ ≫ f₂ = f₃) {g₁ : Y₁ ⟶ Y₂} {g₂ : Y₂ ⟶ Y₃} {g₃ : Y₁ ⟶ Y₃} (hk : g₁ ≫ g₂ = g₃)
-    (hfg₁ : ε₁.hom ≫ g₁.hom = (OverShriek.relocalizePresheafFunctor h).map f₁.hom ≫ ε₂.hom)
+    (hfg₁ : ε₁.hom ≫ g₁.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f₁.hom ≫ ε₂.hom)
     (hf₁ : yoneda.relativelyRepresentable f₁.hom)
     (hg₁ : yoneda.relativelyRepresentable g₁.hom)
-    (hfg₂ : ε₂.hom ≫ g₂.hom = (OverShriek.relocalizePresheafFunctor h).map f₂.hom ≫ ε₃.hom)
+    (hfg₂ : ε₂.hom ≫ g₂.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f₂.hom ≫ ε₃.hom)
     (hf₂ : yoneda.relativelyRepresentable f₂.hom)
     (hg₂ : yoneda.relativelyRepresentable g₂.hom)
-    (hfg₃ : ε₁.hom ≫ g₃.hom = (OverShriek.relocalizePresheafFunctor h).map f₃.hom ≫ ε₃.hom)
+    (hfg₃ : ε₁.hom ≫ g₃.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f₃.hom ≫ ε₃.hom)
     (hf₃ : yoneda.relativelyRepresentable f₃.hom)
     (hg₃ : yoneda.relativelyRepresentable g₃.hom)
     {E : toposDerived Y₃} {A : toposDerived Y₂} {B' : toposDerived Y₁} {K'' : toposDerived Z₃}
@@ -678,7 +680,7 @@ theorem fibreComp_compComparison_eq (P : SmallerBaseDerivedComparison B S hS)
           (D.relativeMap k')).inv.app E ≫
         (smallEtaleDerivedModulePullback B S hS (D.relativeMap k)).map a ≫ b =
       eqToHom (congrArg (fun m => (smallEtaleDerivedModulePullback B S hS m).obj E) hk) ≫ c) :
-    Functor.fibreComp (D.compComparison k k') b a =
+    CategoryTheory.Functor.fibreComp (D.compComparison k k') b a =
       (D.relativeMapComparison e).hom.app E ≫ c := by
   subst e
   refine (P.fibreComp_triangle_eq_of (baseChangeMap_comp D.f k k').symm rfl a b c h).trans ?_
@@ -803,7 +805,7 @@ theorem exists_restriction_of_derivedExistence
       (smallEtaleRingedSite B S hS (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
       ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B S hS).pull
         (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-        ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+        ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
             (ψ (n + 1)) =
           (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n := by
   obtain ⟨K', ψ', hpc, hc⟩ := h0DIQ (L.derivedExistenceSystem P K hK φ hφ)
@@ -917,7 +919,7 @@ theorem isStronglyFormallyEffective_complexes_of_derivedExistence
           (transitionDerivedPullback DS.system DS.B DS.containsLimitBase DS.containsBaseAt DS.X
             n).map (ψ (n + 1)).hom ≫ DS.φ n)
     (P : SmallerBaseDerivedComparison B S hS) (h0DLC : ExistsNegativeExtLocus B S hS)
-    [IsLocallyNoetherian S] (hY : IsTerminal D.Y) :
+    [AlgebraicGeometry.IsLocallyNoetherian S] (hY : IsTerminal D.Y) :
     IsStronglyFormallyEffective B S hS (complexesFunctor D)
       (complexesFunctor_isFiberedInGroupoids D) :=
   D.isStronglyFormallyEffective_complexes_of
@@ -928,3 +930,4 @@ end Formal
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

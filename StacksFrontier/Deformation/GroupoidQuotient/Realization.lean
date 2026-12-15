@@ -95,12 +95,13 @@ exactly that reason.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Uniqueness of a factorization through an adic truncation -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -168,7 +169,7 @@ end
 /-! ### The data of the realisation argument -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -197,11 +198,11 @@ theorem ofFibreHom_comp_quotientPtHom
     (G : GroupoidInFunctors.{_, max v w, max v w} (ArtinianLocalAlgCat.{u, max v w, w} Λ k))
     {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (f : A ⟶ B)
     {x y : G.Evaluation A} (g : x ⟶ y) :
-    Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := A) g ≫ G.quotientPtHom f y =
-      G.quotientPtHom f x ≫ Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B)
+    CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := A) g ≫ G.quotientPtHom f y =
+      G.quotientPtHom f x ≫ CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B)
         ((evaluationMap G f).map g) := by
   unfold quotientPtHom
-  rw [Grothendieck.ofFibreHom_comp_mk, Grothendieck.mk_comp_ofFibreHom]
+  rw [CategoryTheory.Grothendieck.ofFibreHom_comp_mk, CategoryTheory.Grothendieck.mk_comp_ofFibreHom]
   exact congrArg (fun m => (⟨f, m⟩ :
     (⟨A, x⟩ : Grothendieck (evaluationFunctor G)) ⟶ ⟨B, G.objects.map f y⟩))
     ((Category.comp_id _).trans (Category.id_comp _).symm)
@@ -213,10 +214,10 @@ theorem quotientPtHom_comp_ofFibreHom
     {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (f : A ⟶ B) (x : G.Evaluation A)
     (y : G.Evaluation B) (u : (evaluationMap G f).obj x ⟶ y) :
     G.quotientPtHom f x ≫
-        Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u =
+        CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u =
       (⟨f, u⟩ : (⟨A, x⟩ : Grothendieck (evaluationFunctor G)) ⟶ ⟨B, y⟩) := by
   unfold quotientPtHom
-  rw [Grothendieck.mk_comp_ofFibreHom]
+  rw [CategoryTheory.Grothendieck.mk_comp_ofFibreHom]
   exact congrArg (fun m => (⟨f, m⟩ :
     (⟨A, x⟩ : Grothendieck (evaluationFunctor G)) ⟶ ⟨B, y⟩)) (Category.id_comp u)
 
@@ -373,7 +374,7 @@ theorem baseObj (X : Grothendieck (evaluationFunctor G)) : (D.functor.obj X).bas
 theorem baseMap {X Y : Grothendieck (evaluationFunctor G)} (φ : X ⟶ Y) :
     (D.functor.map φ).base =
       eqToHom (D.baseObj X) ≫ φ.base ≫ eqToHom (D.baseObj Y).symm :=
-  Grothendieck.baseMap_eq D.functor D.comp_forget φ
+  CategoryTheory.Grothendieck.baseMap_eq D.functor D.comp_forget φ
 
 /-- The morphism of quotient objects over a transition of the tower of truncations. -/
 noncomputable def towerHom (n : ℕ) :
@@ -397,13 +398,13 @@ noncomputable def factHom {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k} {n : �
 transported into the fibre over the base object. -/
 noncomputable def fib {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (x : G.Evaluation A) :
     H.Evaluation A :=
-  Grothendieck.fibreObj D.functor D.comp_forget (⟨A, x⟩ : Grothendieck (evaluationFunctor G))
+  CategoryTheory.Grothendieck.fibreObj D.functor D.comp_forget (⟨A, x⟩ : Grothendieck (evaluationFunctor G))
 
 /-- The canonical isomorphism between the value of the given functor at a point of the object
 functor and its transported fibre component, included in the fibre over the base object. -/
 noncomputable def fibIso {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (x : G.Evaluation A) :
     (⟨A, D.fib x⟩ : Grothendieck (evaluationFunctor H)) ≅ D.functor.obj ⟨A, x⟩ :=
-  Grothendieck.fibreObjIso D.functor D.comp_forget ⟨A, x⟩
+  CategoryTheory.Grothendieck.fibreObjIso D.functor D.comp_forget ⟨A, x⟩
 
 /-- The base component of the forward morphism of
 `Deformation.GroupoidInFunctors.Realization.fibIso x`. -/
@@ -447,7 +448,7 @@ noncomputable def Realization.Tower.groth {D : Realization.{u, v, w} G H} {n : �
     (t : D.Tower n) :
     (⟨D.trunc n, t.pt⟩ : Grothendieck (evaluationFunctor H)) ≅
       D.functor.obj ⟨D.trunc n, D.pt n⟩ :=
-  Grothendieck.ofFibreIso t.iso ≪≫ D.rawIso n
+  CategoryTheory.Grothendieck.ofFibreIso t.iso ≪≫ D.rawIso n
 
 /-- A step of the rectification: the next stage of the tower, strictly compatible with the
 present one and commuting with the value of the given functor on the transition. -/
@@ -481,7 +482,7 @@ noncomputable def towerCompare {n : ℕ} (t : D.Tower n) :
 theorem towerCompare_base {n : ℕ} (t : D.Tower n) : (D.towerCompare t).base = D.step n := by
   rw [towerCompare]
   simp only [Grothendieck.comp_base, D.fibIso_hom_base, D.baseMap, Tower.groth, Iso.trans_inv,
-    Grothendieck.ofFibreIso_inv, Grothendieck.ofFibreHom_base, D.fibIso_inv_base]
+    CategoryTheory.Grothendieck.ofFibreIso_inv, CategoryTheory.Grothendieck.ofFibreHom_base, D.fibIso_inv_base]
   simp
 
 /-- The comparison morphism over a transition, followed by the isomorphism of the present stage,
@@ -499,21 +500,21 @@ noncomputable def towerStepOfLift (n : ℕ) (t : D.Tower n)
     (zB : H.Evaluation (D.trunc (n + 1)))
     (hz : (evaluationMap H (D.step n)).obj zB = t.pt) (μ : D.raw (n + 1) ⟶ zB)
     (hμ : (evaluationMap H (D.step n)).map μ ≫ eqToHom hz =
-      Grothendieck.baseHom (D.towerCompare t) (D.towerCompare_base t)) :
+      CategoryTheory.Grothendieck.baseHom (D.towerCompare t) (D.towerCompare_base t)) :
     D.TowerStep n t where
   next := ⟨zB, (asIso μ).symm⟩
   compat := hz
   comm := by
     have hfib : (evaluationMap H (D.step n)).map (inv μ) ≫
-        Grothendieck.baseHom (D.towerCompare t) (D.towerCompare_base t) = eqToHom hz := by
+        CategoryTheory.Grothendieck.baseHom (D.towerCompare t) (D.towerCompare_base t) = eqToHom hz := by
       rw [← hμ, ← Category.assoc, ← CategoryTheory.Functor.map_comp, IsIso.inv_hom_id,
         CategoryTheory.Functor.map_id, Category.id_comp]
     have hkey : (⟨D.step n, eqToHom hz⟩ :
           (⟨D.trunc (n + 1), zB⟩ : Grothendieck (evaluationFunctor H)) ⟶
             ⟨D.trunc n, t.pt⟩) =
-        Grothendieck.ofFibreHom (inv μ) ≫ D.towerCompare t := by
-      rw [← Grothendieck.mk_baseHom (D.towerCompare t) (D.towerCompare_base t),
-        Grothendieck.ofFibreHom_comp_mk]
+        CategoryTheory.Grothendieck.ofFibreHom (inv μ) ≫ D.towerCompare t := by
+      rw [← CategoryTheory.Grothendieck.mk_baseHom (D.towerCompare t) (D.towerCompare_base t),
+        CategoryTheory.Grothendieck.ofFibreHom_comp_mk]
       exact congrArg (fun m => (⟨D.step n, m⟩ :
         (⟨D.trunc (n + 1), zB⟩ : Grothendieck (evaluationFunctor H)) ⟶
           ⟨D.trunc n, t.pt⟩)) hfib.symm
@@ -528,7 +529,7 @@ noncomputable def towerStep (n : ℕ) (t : D.Tower n) : D.TowerStep n t :=
     (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
       (exists_lift_hom_of_isSmooth D.smooth (D.step n)
         (surjective_adicTruncation_transition_hom D.ring n) (D.raw (n + 1)) t.pt
-        (Grothendieck.baseHom (D.towerCompare t) (D.towerCompare_base t))))))
+        (CategoryTheory.Grothendieck.baseHom (D.towerCompare t) (D.towerCompare_base t))))))
 
 /-- The rectified tower: a strictly compatible system of points of the evaluated groupoids of
 `H`, each identified with the fibre component of the value of the given functor. -/
@@ -623,14 +624,14 @@ theorem factCompare_base {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     (ha : G.objects.map a (D.pt n) = x) : (D.factCompare a ha).base = a := by
   rw [factCompare]
   simp only [Grothendieck.comp_base, D.fibIso_hom_base, D.baseMap, Tower.groth, Iso.trans_hom,
-    Grothendieck.ofFibreIso_hom, Grothendieck.ofFibreHom_base, D.fibIso_inv_base, factHom]
+    CategoryTheory.Grothendieck.ofFibreIso_hom, CategoryTheory.Grothendieck.ofFibreHom_base, D.fibIso_inv_base, factHom]
   simp
 
 /-- The comparison morphism identifying the point attached to a point of the object functor
 with the fibre component of the value of the given functor there. -/
 noncomputable def compare {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (x : G.Evaluation A) :
     D.objMap x ⟶ D.fib x :=
-  Grothendieck.baseHom (D.factCompare (D.fact x) (D.map_fact_pt x))
+  CategoryTheory.Grothendieck.baseHom (D.factCompare (D.fact x) (D.map_fact_pt x))
     (D.factCompare_base (D.fact x) (D.map_fact_pt x))
 
 /-- The comparison isomorphism between the quotient object built from the rectified tower and
@@ -639,7 +640,7 @@ comparison morphism is invertible. -/
 noncomputable def compareIso {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     (x : G.Evaluation A) :
     (⟨A, D.objMap x⟩ : Grothendieck (evaluationFunctor H)) ≅ D.functor.obj ⟨A, x⟩ :=
-  Grothendieck.ofFibreIso (asIso (D.compare x)) ≪≫ D.fibIso x
+  CategoryTheory.Grothendieck.ofFibreIso (asIso (D.compare x)) ≪≫ D.fibIso x
 
 /-- The base component of the forward morphism of
 `Deformation.GroupoidInFunctors.Realization.compareIso x`. -/
@@ -680,7 +681,7 @@ theorem towerFactHom_step {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     (ha' : G.objects.map (D.step N ≫ a) (D.pt (N + 1)) = x) :
     D.towerFactHom (D.step N ≫ a) ha' = D.towerStepHom N ≫ D.towerFactHom a ha := by
   unfold towerFactHom towerStepHom
-  exact (Grothendieck.mk_eqToHom_comp_mk_eqToHom
+  exact (CategoryTheory.Grothendieck.mk_eqToHom_comp_mk_eqToHom
     (X := (⟨D.trunc (N + 1), (D.tower (N + 1)).pt⟩ : Grothendieck (evaluationFunctor H)))
     (Y := (⟨D.trunc N, (D.tower N).pt⟩ : Grothendieck (evaluationFunctor H)))
     (Z := (⟨A, D.objMap x⟩ : Grothendieck (evaluationFunctor H)))
@@ -696,7 +697,7 @@ theorem factHom_step {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     (ha' : G.objects.map (D.step N ≫ a) (D.pt (N + 1)) = x) :
     D.factHom (D.step N ≫ a) ha' = D.towerHom N ≫ D.factHom a ha := by
   unfold factHom towerHom
-  exact (Grothendieck.mk_eqToHom_comp_mk_eqToHom
+  exact (CategoryTheory.Grothendieck.mk_eqToHom_comp_mk_eqToHom
     (X := (⟨D.trunc (N + 1), D.pt (N + 1)⟩ : Grothendieck (evaluationFunctor G)))
     (Y := (⟨D.trunc N, D.pt N⟩ : Grothendieck (evaluationFunctor G)))
     (Z := (⟨A, x⟩ : Grothendieck (evaluationFunctor G)))
@@ -722,20 +723,20 @@ theorem towerFactHom_comp_compare {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     {x : G.Evaluation A} :
     ∀ N, level.{u, v, w} A ≤ N → ∀ (a : D.trunc N ⟶ A)
       (ha : G.objects.map a (D.pt N) = x),
-      D.towerFactHom a ha ≫ Grothendieck.ofFibreHom (D.compare x) = D.factCompare a ha := by
+      D.towerFactHom a ha ≫ CategoryTheory.Grothendieck.ofFibreHom (D.compare x) = D.factCompare a ha := by
   intro N hN
   induction N, hN using Nat.le_induction with
   | base =>
       intro a ha
       have hfa : a = D.fact x := D.factor_unique (by rw [ha, D.map_fact_pt])
       subst hfa
-      rw [towerFactHom, Grothendieck.mk_comp_ofFibreHom,
-        ← Grothendieck.mk_baseHom (D.factCompare (D.fact x) ha)
+      rw [towerFactHom, CategoryTheory.Grothendieck.mk_comp_ofFibreHom,
+        ← CategoryTheory.Grothendieck.mk_baseHom (D.factCompare (D.fact x) ha)
           (D.factCompare_base (D.fact x) ha)]
       exact congrArg (fun m => (⟨D.fact x, m⟩ :
         (⟨D.trunc (level.{u, v, w} A), (D.tower (level.{u, v, w} A)).pt⟩ :
           Grothendieck (evaluationFunctor H)) ⟶ ⟨A, D.fib x⟩))
-        (eqToHom_comp_of_refl _ _)
+        (CategoryTheory.eqToHom_comp_of_refl _ _)
   | succ N hN ih =>
       intro a ha
       obtain ⟨a', ha', -⟩ := D.exists_raise (D.fact x) (D.map_fact_pt x) N hN
@@ -764,7 +765,7 @@ theorem towerFactHom_comp_objMapHom {A B : ArtinianLocalAlgCat.{u, max v w, w} �
     (hb : G.objects.map (a ≫ f) (D.pt N) = G.objects.map f x) :
     D.towerFactHom a ha ≫ D.objMapHom f x = D.towerFactHom (a ≫ f) hb := by
   unfold towerFactHom objMapHom
-  exact Grothendieck.mk_eqToHom_comp_mk_eqToHom
+  exact CategoryTheory.Grothendieck.mk_eqToHom_comp_mk_eqToHom
     (X := (⟨D.trunc N, (D.tower N).pt⟩ : Grothendieck (evaluationFunctor H)))
     (Y := (⟨A, D.objMap x⟩ : Grothendieck (evaluationFunctor H)))
     (Z := (⟨B, D.objMap (G.objects.map f x)⟩ : Grothendieck (evaluationFunctor H)))
@@ -778,7 +779,7 @@ theorem factHom_comp_quotientPtHom {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ
     (hb : G.objects.map (a ≫ f) (D.pt N) = G.objects.map f x) :
     D.factHom a ha ≫ G.quotientPtHom f x = D.factHom (a ≫ f) hb := by
   unfold factHom quotientPtHom
-  exact Grothendieck.mk_eqToHom_comp_mk_eqToHom
+  exact CategoryTheory.Grothendieck.mk_eqToHom_comp_mk_eqToHom
     (X := (⟨D.trunc N, D.pt N⟩ : Grothendieck (evaluationFunctor G)))
     (Y := (⟨A, x⟩ : Grothendieck (evaluationFunctor G)))
     (Z := (⟨B, G.objects.map f x⟩ : Grothendieck (evaluationFunctor G)))
@@ -792,7 +793,7 @@ theorem towerFactHom_comp_compareIso {A : ArtinianLocalAlgCat.{u, max v w, w} Λ
     (ha : G.objects.map a (D.pt N) = x) :
     D.towerFactHom a ha ≫ (D.compareIso x).hom =
       (D.tower N).groth.hom ≫ D.functor.map (D.factHom a ha) := by
-  rw [compareIso, Iso.trans_hom, Grothendieck.ofFibreIso_hom, asIso_hom, ← Category.assoc,
+  rw [compareIso, Iso.trans_hom, CategoryTheory.Grothendieck.ofFibreIso_hom, asIso_hom, ← Category.assoc,
     D.towerFactHom_comp_compare N hN a ha]
   simp only [factCompare, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
@@ -807,7 +808,7 @@ theorem objMapHom_comp_compareIso {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ 
   obtain ⟨a, ha, -⟩ := D.exists_raise (D.fact x) (D.map_fact_pt x)
     (max (level.{u, v, w} A) (level.{u, v, w} B)) (le_max_left _ _)
   have hb := D.map_comp_pt ha f
-  refine Grothendieck.hom_ext_of_fiber_isIso (D.towerFactHom a ha) ?_ ?_
+  refine CategoryTheory.Grothendieck.hom_ext_of_fiber_isIso (D.towerFactHom a ha) ?_ ?_
   · simp only [Grothendieck.comp_base, objMapHom, D.compareIso_hom_base, D.baseMap,
       quotientPtHom_base]
     simp
@@ -845,30 +846,30 @@ induces, rectified by the comparison isomorphism. -/
 noncomputable def evalFunctor (A : ArtinianLocalAlgCat.{u, max v w, w} Λ k) :
     G.Evaluation A ⥤ H.Evaluation A where
   obj x := D.objMap x
-  map {x y} c := Grothendieck.fibreHom
-    ((D.compareIso x).hom ≫ D.functor.map (Grothendieck.ofFibreHom c) ≫
+  map {x y} c := CategoryTheory.Grothendieck.fibreHom
+    ((D.compareIso x).hom ≫ D.functor.map (CategoryTheory.Grothendieck.ofFibreHom c) ≫
       (D.compareIso y).inv) (by
     simp only [Grothendieck.comp_base, D.compareIso_hom_base, D.compareIso_inv_base, D.baseMap,
-      Grothendieck.ofFibreHom_base]
+      CategoryTheory.Grothendieck.ofFibreHom_base]
     simp)
   map_id x := by
-    refine Eq.trans (Grothendieck.fibreHom_congr (ψ :=
+    refine Eq.trans (CategoryTheory.Grothendieck.fibreHom_congr (ψ :=
       𝟙 (⟨A, D.objMap x⟩ : Grothendieck (evaluationFunctor H))) ?_ _ (by simp)) ?_
-    · rw [Grothendieck.ofFibreHom_id, CategoryTheory.Functor.map_id, Category.id_comp,
+    · rw [CategoryTheory.Grothendieck.ofFibreHom_id, CategoryTheory.Functor.map_id, Category.id_comp,
         Iso.hom_inv_id]
-    · exact Grothendieck.fibreHom_id _
+    · exact CategoryTheory.Grothendieck.fibreHom_id _
   map_comp {x y z} c c' := by
-    refine Eq.trans (Grothendieck.fibreHom_congr (ψ :=
-      ((D.compareIso x).hom ≫ D.functor.map (Grothendieck.ofFibreHom c) ≫
+    refine Eq.trans (CategoryTheory.Grothendieck.fibreHom_congr (ψ :=
+      ((D.compareIso x).hom ≫ D.functor.map (CategoryTheory.Grothendieck.ofFibreHom c) ≫
           (D.compareIso y).inv) ≫
-        ((D.compareIso y).hom ≫ D.functor.map (Grothendieck.ofFibreHom c') ≫
+        ((D.compareIso y).hom ≫ D.functor.map (CategoryTheory.Grothendieck.ofFibreHom c') ≫
           (D.compareIso z).inv)) ?_ _ ?_) ?_
-    · rw [← Grothendieck.ofFibreHom_comp, CategoryTheory.Functor.map_comp]
+    · rw [← CategoryTheory.Grothendieck.ofFibreHom_comp, CategoryTheory.Functor.map_comp]
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
     · simp only [Grothendieck.comp_base, D.compareIso_hom_base, D.compareIso_inv_base, D.baseMap,
-        Grothendieck.ofFibreHom_base]
+        CategoryTheory.Grothendieck.ofFibreHom_base]
       simp
-    · exact Grothendieck.fibreHom_comp _ _ _ _ _
+    · exact CategoryTheory.Grothendieck.fibreHom_comp _ _ _ _ _
 
 /-- The rectified functor of evaluated groupoids sends a point to its attached point. -/
 @[simp]
@@ -879,10 +880,10 @@ theorem evalFunctor_obj (A : ArtinianLocalAlgCat.{u, max v w, w} Λ k) (x : G.Ev
 value of the given functor on it, conjugated by the comparison isomorphisms. -/
 theorem evalFunctor_map (A : ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     {x y : G.Evaluation A} (c : x ⟶ y)
-    (h : ((D.compareIso x).hom ≫ D.functor.map (Grothendieck.ofFibreHom c) ≫
+    (h : ((D.compareIso x).hom ≫ D.functor.map (CategoryTheory.Grothendieck.ofFibreHom c) ≫
       (D.compareIso y).inv).base = 𝟙 A) :
-    (D.evalFunctor A).map c = Grothendieck.fibreHom
-      ((D.compareIso x).hom ≫ D.functor.map (Grothendieck.ofFibreHom c) ≫
+    (D.evalFunctor A).map c = CategoryTheory.Grothendieck.fibreHom
+      ((D.compareIso x).hom ≫ D.functor.map (CategoryTheory.Grothendieck.ofFibreHom c) ≫
         (D.compareIso y).inv) h := rfl
 
 /-- Included in the quotient category, the image of an arrow under the rectified functor of
@@ -890,23 +891,23 @@ evaluated groupoids is the value of the given functor on it, conjugated by the c
 isomorphisms. -/
 theorem ofFibreHom_evalFunctor_map {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     {x y : G.Evaluation A} (c : x ⟶ y) :
-    Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := A)
+    CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := A)
         (x := D.objMap x) (y := D.objMap y) ((D.evalFunctor A).map c) =
-      (D.compareIso x).hom ≫ D.functor.map (Grothendieck.ofFibreHom c) ≫
+      (D.compareIso x).hom ≫ D.functor.map (CategoryTheory.Grothendieck.ofFibreHom c) ≫
         (D.compareIso y).inv := by
   rw [D.evalFunctor_map A c (by
     simp only [Grothendieck.comp_base, D.compareIso_hom_base, D.compareIso_inv_base, D.baseMap,
-      Grothendieck.ofFibreHom_base]
-    simp), Grothendieck.ofFibreHom_fibreHom]
+      CategoryTheory.Grothendieck.ofFibreHom_base]
+    simp), CategoryTheory.Grothendieck.ofFibreHom_fibreHom]
 
 /-- Transport along a morphism of the base commutes with the functors of evaluated groupoids:
 the statement of the naturality, read in the quotient category. -/
 theorem objMapHom_naturality {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (f : A ⟶ B)
     {x y : G.Evaluation A} (c : x ⟶ y) :
-    D.objMapHom f x ≫ Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := B)
+    D.objMapHom f x ≫ CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := B)
           (x := D.objMap (G.objects.map f x)) (y := D.objMap (G.objects.map f y))
           ((D.evalFunctor B).map ((evaluationMap G f).map c)) =
-      Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := A)
+      CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := A)
           (x := D.objMap x) (y := D.objMap y) ((D.evalFunctor A).map c) ≫
         D.objMapHom f y := by
   rw [D.ofFibreHom_evalFunctor_map c,
@@ -917,7 +918,7 @@ theorem objMapHom_naturality {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (f
     D.compareIso_inv_comp_objMapHom f y,
     ← Category.assoc (D.functor.map (G.quotientPtHom f x)),
     ← Category.assoc (D.functor.map
-      (Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := A) c)),
+      (CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := A) c)),
     ← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp,
     ofFibreHom_comp_quotientPtHom G f c]
 
@@ -927,7 +928,7 @@ theorem evalFunctor_naturality {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ k} 
     evaluationMap G f ⋙ D.evalFunctor B = D.evalFunctor A ⋙ evaluationMap H f := by
   refine CategoryTheory.Functor.ext (fun x => (D.objMap_naturality f x).symm) ?_
   intro x y c
-  refine Grothendieck.eq_of_transport_square (F := evaluationFunctor H) f
+  refine CategoryTheory.Grothendieck.eq_of_transport_square (F := evaluationFunctor H) f
     ((D.evalFunctor A).map c) (x' := D.objMap (G.objects.map f x))
     (y' := D.objMap (G.objects.map f y)) (D.objMap_naturality f x) (D.objMap_naturality f y)
     ((D.evalFunctor B).map ((evaluationMap G f).map c)) ?_
@@ -956,14 +957,14 @@ theorem hom_evaluation_map {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     {x y : G.Evaluation A} (u : x ⟶ y) :
     (Hom.evaluation D.hom A).map u = (D.evalFunctor A).map u :=
   (CategoryTheory.Functor.congr_hom (D.hom_evaluation A) u).trans
-    ((eqToHom_comp_of_refl _ _).trans (comp_eqToHom_of_refl _ _))
+    ((CategoryTheory.eqToHom_comp_of_refl _ _).trans (CategoryTheory.comp_eqToHom_of_refl _ _))
 
 /-- The functor of quotients induced by the realising morphism acts on a morphism of a single
 fibre as the rectified functor of evaluated groupoids. -/
 theorem quotientMap_hom_map_ofFibreHom {A : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     {x y : G.Evaluation A} (u : x ⟶ y) :
-    (quotientMap D.hom).map (Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := A) u) =
-      Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := A)
+    (quotientMap D.hom).map (CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := A) u) =
+      CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := A)
         (x := D.objMap x) (y := D.objMap y) ((D.evalFunctor A).map u) := by
   refine Eq.trans (quotientMap_map_ι D.hom A u) ?_
   rw [D.hom_evaluation_map u]
@@ -978,7 +979,7 @@ theorem quotientMap_hom_map_quotientPtHom {A B : ArtinianLocalAlgCat.{u, max v w
   refine Grothendieck.ext _ _ rfl ?_
   simp only [quotientMap, Grothendieck.map, quotientPtHom, objMapHom,
     CategoryTheory.Functor.map_id, Cat.eqToHom_app]
-  exact Grothendieck.eqToHom₂_comp_id_eq (E := H.Evaluation B) _ _ _
+  exact CategoryTheory.Grothendieck.eqToHom₂_comp_id_eq (E := H.Evaluation B) _ _ _
 
 /-- The comparison isomorphism is natural: it is an isomorphism between the functor of
 quotients induced by the realising morphism of groupoids in functors and the given one. -/
@@ -992,23 +993,23 @@ theorem compareIso_naturality {A B : ArtinianLocalAlgCat.{u, max v w, w} Λ k} (
   have h1 : (quotientMap D.hom).map
         (⟨f, u⟩ : (⟨A, x⟩ : Grothendieck (evaluationFunctor G)) ⟶ ⟨B, y⟩) ≫
           (D.compareIso y).hom =
-      D.objMapHom f x ≫ Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := B)
+      D.objMapHom f x ≫ CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := B)
           (x := D.objMap (G.objects.map f x)) (y := D.objMap y)
           ((D.evalFunctor B).map u) ≫ (D.compareIso y).hom := by
     rw [← quotientPtHom_comp_ofFibreHom G f x y u, CategoryTheory.Functor.map_comp,
       D.quotientMap_hom_map_quotientPtHom f x, D.quotientMap_hom_map_ofFibreHom u]
     exact Category.assoc _ _ _
-  have h2 : Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := B)
+  have h2 : CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor H) (c := B)
         (x := D.objMap (G.objects.map f x)) (y := D.objMap y) ((D.evalFunctor B).map u) ≫
         (D.compareIso y).hom =
       (D.compareIso (G.objects.map f x)).hom ≫ D.functor.map
-        (Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u) := by
+        (CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u) := by
     rw [D.ofFibreHom_evalFunctor_map (A := B) (x := G.objects.map f x) (y := y) u,
       Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   have h3 : D.objMapHom f x ≫ (D.compareIso (G.objects.map f x)).hom ≫ D.functor.map
-        (Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u) =
+        (CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u) =
       (D.compareIso x).hom ≫ D.functor.map (G.quotientPtHom f x) ≫ D.functor.map
-        (Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u) := by
+        (CategoryTheory.Grothendieck.ofFibreHom (F := evaluationFunctor G) (c := B) u) := by
     rw [← Category.assoc (D.objMapHom f x), D.objMapHom_comp_compareIso f x, Category.assoc]
   rw [h1, h2, h3, ← CategoryTheory.Functor.map_comp,
     quotientPtHom_comp_ofFibreHom G f x y u]
@@ -1048,3 +1049,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

@@ -124,7 +124,7 @@ theorem isZero_homologyFunctor_derivedPushforwardOverRing_iff
         ((AlgebraicGeometry.AnyModel.derivedPushforward.{w} f).obj E)) :=
   (isZero_scalarRestriction_obj_iff f _).symm.trans
     (Iso.isZero_iff
-      ((((scalarRestriction f).mapDerivedCategoryCompHomologyFunctorIso i).app
+      ((((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (scalarRestriction f) i)).app
             ((derivedPushforwardOverRing.{w} f).obj E)).symm ≪≫
         (DerivedCategory.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf) i).mapIso
           ((derivedPushforwardOverRingCompRestrictScalarsIso.{w} f).app E).symm))

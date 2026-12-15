@@ -65,7 +65,7 @@ forces the two kernels to agree.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Conormal.AffineCotangent.Sections
 
 universe u
@@ -220,9 +220,9 @@ private theorem exists_module_extension {X : Scheme.{u}} [CompactSpace X]
     (SheafOfModules.isQuasicoherent W.toScheme.ringCatSheaf).prop_of_iso
       (Subobject.underlyingIso m).symm inferInstance
   have : ((Subobject.mk m : Subobject (F.restrict W.ι)) : W.toScheme.Modules).IsFiniteType :=
-    isFiniteType_of_iso_modules (Subobject.underlyingIso m) inferInstance
+    AlgebraicGeometry.isFiniteType_of_iso_modules (Subobject.underlyingIso m) inferInstance
   obtain ⟨G', hqc, hft, eG, heG⟩ :=
-    exists_finiteTypeQuasicoherentSubobject_extension F W hW (Subobject.mk m)
+    AlgebraicGeometry.exists_finiteTypeQuasicoherentSubobject_extension F W hW (Subobject.mk m)
   refine ⟨_, G'.arrow, inferInstance, hqc, hft, eG ≪≫ Subobject.underlyingIso m, ?_⟩
   rw [heG, Iso.trans_hom, Category.assoc, Subobject.underlyingIso_hom_comp_eq_mk m]
 
@@ -274,8 +274,8 @@ extension isomorphism identifies the two ideals on `W`. -/
 private theorem exists_idealSheafData_comap_eq_ker {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (W : X.Opens) (hW : IsCompact (W : Set X))
     {Z' : Scheme.{u}} (k : Z' ⟶ W.toScheme) [IsClosedImmersion k]
-    (hfp : FinitePresentation k) :
-    ∃ J : X.IdealSheafData, FinitePresentation J.subschemeι ∧ J.comap W.ι = k.ker := by
+    (hfp : AlgebraicGeometry.FinitePresentation k) :
+    ∃ J : X.IdealSheafData, AlgebraicGeometry.FinitePresentation J.subschemeι ∧ J.comap W.ι = k.ker := by
   classical
   have hm : Mono (kernel.ι (SheafOfModules.unitToPushforwardObjUnit
       (structureSheafHom k.toLRSHom.toShHom)) ≫ (Scheme.Modules.restrictUnitIso W.ι).inv) :=
@@ -284,14 +284,14 @@ private theorem exists_idealSheafData_comap_eq_ker {X : Scheme.{u}} [CompactSpac
     exists_module_extension (SheafOfModules.unit X.ringCatSheaf : X.Modules) inferInstance W hW
       (Stacks.ClosedImmersion.idealSheaf k.toLRSHom.toShHom : W.toScheme.Modules)
       (Stacks.AlgebraicGeometry.ClosedImmersionTFAE.isQuasicoherent_idealSheaf k)
-      ((finitePresentation_iff_isFiniteType_idealSheaf k).mp hfp) _ hm
+      ((AlgebraicGeometry.finitePresentation_iff_isFiniteType_idealSheaf k).mp hfp) _ hm
   obtain ⟨Z, i, hicl, eD, hD⟩ := exists_closedImmersion_idealSheaf_iso N j hmono hft
   have := hicl
-  have hfpi : FinitePresentation i :=
-    (finitePresentation_iff_isFiniteType_idealSheaf i).mpr
-      (isFiniteType_of_iso_modules eD.symm hft)
-  refine ⟨i.ker, (finitePresentation_subschemeι_iff_isFiniteType i.ker).mpr
-    (isFiniteType_ker_of_finitePresentation i hfpi), ?_⟩
+  have hfpi : AlgebraicGeometry.FinitePresentation i :=
+    (AlgebraicGeometry.finitePresentation_iff_isFiniteType_idealSheaf i).mpr
+      (AlgebraicGeometry.isFiniteType_of_iso_modules eD.symm hft)
+  refine ⟨i.ker, (AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType i.ker).mpr
+    (AlgebraicGeometry.isFiniteType_ker_of_finitePresentation i hfpi), ?_⟩
   have hcancelE : ∀ (Q : W.toScheme.Opens) (w),
       e.hom.val.app (.op Q) (e.inv.val.app (.op Q) w) = w :=
     fun Q w => val_app_apply_congr e.inv_hom_id Q w
@@ -340,9 +340,9 @@ immersion `V(I) ⟶ U ∪ V`, and that ideal extends to `X` by [Stacks, Tag 01PF
 public theorem exists_idealSheafData_comap_eq {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (U V : X.Opens) (hU : IsCompact (U : Set X))
     (hV : IsCompact (V : Set X)) (I : V.toScheme.IdealSheafData)
-    (hfp : FinitePresentation I.subschemeι)
+    (hfp : AlgebraicGeometry.FinitePresentation I.subschemeι)
     (hdisj : Disjoint (V.ι ⁻¹ᵁ U : Set V) (I.support : Set V)) :
-    ∃ J : X.IdealSheafData, FinitePresentation J.subschemeι ∧
+    ∃ J : X.IdealSheafData, AlgebraicGeometry.FinitePresentation J.subschemeι ∧
       Disjoint (U : Set X) (J.support : Set X) ∧ J.comap V.ι = I := by
   have hW : IsCompact ((U ⊔ V : X.Opens) : Set X) := hU.union hV
   have hVcs : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hV
@@ -354,7 +354,7 @@ public theorem exists_idealSheafData_comap_eq {X : Scheme.{u}} [CompactSpace X]
   have h3 : QuasiSeparated I.subschemeι := hfp.2.2
   have hcl : IsClosedImmersion (I.subschemeι ≫ X.homOfLE (le_sup_right : V ≤ U ⊔ V)) :=
     IsClosedImmersion.of_isPreimmersion _ (isClosed_range_subschemeι_homOfLE U V I hdisj)
-  have hfpW : FinitePresentation (I.subschemeι ≫ X.homOfLE (le_sup_right : V ≤ U ⊔ V)) :=
+  have hfpW : AlgebraicGeometry.FinitePresentation (I.subschemeι ≫ X.homOfLE (le_sup_right : V ≤ U ⊔ V)) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨J, hJfp, hJker⟩ :=
     exists_idealSheafData_comap_eq_ker (U ⊔ V : X.Opens) hW

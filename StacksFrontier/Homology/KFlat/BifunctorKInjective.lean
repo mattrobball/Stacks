@@ -27,10 +27,12 @@ K-injective.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
-open ComplexShape HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
+open ComplexShape _root_.HomologicalComplex
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Preadditive A] [Preadditive B] [HasZeroObject B] [HasBinaryBiproducts B] [Abelian D]
@@ -205,3 +207,4 @@ theorem isKInjective_totalComplex_of_isStrictlyLE_of_isStrictlyGE (a : ℤ) [L.I
 end Bounded
 
 end CochainComplex.KFlatBifunctor
+end Stacks

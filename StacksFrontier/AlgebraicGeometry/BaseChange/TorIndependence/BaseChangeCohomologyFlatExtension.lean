@@ -89,15 +89,17 @@ which the regular module is a compact generator and at which `ModuleCat.{u}` has
 * [The Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### A composition isomorphism for `mapDerivedCategory` -/
 
@@ -1221,3 +1223,4 @@ end Main
 end RingTheory.TorIndependence
 
 end
+end Stacks

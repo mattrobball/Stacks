@@ -58,6 +58,7 @@ resulting bijection as `F.CorepresentableBy X`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
@@ -140,7 +141,7 @@ lemma lift_compatible_element_inhabited
     rintro j j' h
     match h with
     | WalkingParallelFamily.Hom.id j =>
-        rw [WalkingParallelFamily.hom_id, Functor.map_id, types_id_apply]
+        rw [WalkingParallelFamily.hom_id, CategoryTheory.Functor.map_id, types_id_apply]
     | WalkingParallelFamily.Hom.line j =>
         rw [Functor.comp_map, parallelFamily_map_left]
         exact hfix j
@@ -280,3 +281,4 @@ theorem isCorepresentable_of_solutionSet
   exact ⟨X, ⟨corepresentableBy_of_bijective F X fX hS hI⟩⟩
 
 end CategoryTheory
+end Stacks

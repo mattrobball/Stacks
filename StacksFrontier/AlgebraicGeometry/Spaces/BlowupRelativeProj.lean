@@ -140,15 +140,15 @@ end Stacks.Blowup
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### The legs of an étale presentation -/
 
 /-- The source leg of the relation of an étale presentation is an étale morphism of
 schemes. -/
-theorem etale_toScheme_map_presentation_source (P : Presentation B S hS X.obj X.property) :
-    Etale ((BigFppfOver.toScheme B S hS).map P.source) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.etale_toScheme_map_presentation_source (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property) :
+    Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.source) := by
   have h := P.isEtaleEquivalenceRelation.etale_source
   have e : Stacks.Groupoids.PreRelation.source
       (Limits.prod.lift ((Over.post B.inclusion).map P.target)
@@ -158,8 +158,8 @@ theorem etale_toScheme_map_presentation_source (P : Presentation B S hS X.obj X.
 
 /-- The target leg of the relation of an étale presentation is an étale morphism of
 schemes. -/
-theorem etale_toScheme_map_presentation_target (P : Presentation B S hS X.obj X.property) :
-    Etale ((BigFppfOver.toScheme B S hS).map P.target) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.etale_toScheme_map_presentation_target (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property) :
+    Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.target) := by
   have h := P.isEtaleEquivalenceRelation.etale_target
   have e : Stacks.Groupoids.PreRelation.target
       (Limits.prod.lift ((Over.post B.inclusion).map P.target)
@@ -168,116 +168,116 @@ theorem etale_toScheme_map_presentation_target (P : Presentation B S hS X.obj X.
   rwa [e] at h
 
 /-- The source leg of the relation of an étale presentation is flat. -/
-theorem flat_toScheme_map_presentation_source (P : Presentation B S hS X.obj X.property) :
-    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map P.source) :=
-  have := etale_toScheme_map_presentation_source P
+theorem _root_.Stacks.AlgebraicGeometry.Space.flat_toScheme_map_presentation_source (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property) :
+    AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.source) :=
+  have := Stacks.AlgebraicGeometry.Space.etale_toScheme_map_presentation_source P
   inferInstance
 
 /-- The target leg of the relation of an étale presentation is flat. -/
-theorem flat_toScheme_map_presentation_target (P : Presentation B S hS X.obj X.property) :
-    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map P.target) :=
-  have := etale_toScheme_map_presentation_target P
+theorem _root_.Stacks.AlgebraicGeometry.Space.flat_toScheme_map_presentation_target (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property) :
+    AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.target) :=
+  have := Stacks.AlgebraicGeometry.Space.etale_toScheme_map_presentation_target P
   inferInstance
 
-variable (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-  (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
-  (P : Presentation B S hS X.obj X.property)
+variable (N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+  (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N.toSheafOfModules)
+  (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property)
 
 /-- The presenting scheme of an étale presentation, read as an étale chart of the algebraic
 space through the atlas. -/
-def presentationChart : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk P.toSpace, P.etale⟩
+def _root_.Stacks.AlgebraicGeometry.Space.presentationChart : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk P.toSpace, P.etale⟩
 
 /-- The relation scheme of an étale presentation, read as an étale chart of the algebraic space
 through the source leg followed by the atlas. -/
-def presentationRelationChart : SmallEtale B S hS X.obj :=
+def _root_.Stacks.AlgebraicGeometry.Space.presentationRelationChart : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj :=
   ⟨CostructuredArrow.mk (yoneda.map P.source ≫ P.toSpace),
-    etale_comp_of_scheme B S hS P.source P.toSpace
-      (etale_toScheme_map_presentation_source P) P.etale⟩
+    Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS P.source P.toSpace
+      (Stacks.AlgebraicGeometry.Space.etale_toScheme_map_presentation_source P) P.etale⟩
 
 /-- The source leg of the relation, as a morphism of étale charts. -/
-def presentationRelationSourceHom : presentationRelationChart P ⟶ presentationChart P :=
+def _root_.Stacks.AlgebraicGeometry.Space.presentationRelationSourceHom : Stacks.AlgebraicGeometry.Space.presentationRelationChart P ⟶ Stacks.AlgebraicGeometry.Space.presentationChart P :=
   ObjectProperty.homMk (CostructuredArrow.homMk P.source rfl)
 
 /-- The target leg of the relation, as a morphism of étale charts. -/
-def presentationRelationTargetHom : presentationRelationChart P ⟶ presentationChart P :=
+def _root_.Stacks.AlgebraicGeometry.Space.presentationRelationTargetHom : Stacks.AlgebraicGeometry.Space.presentationRelationChart P ⟶ Stacks.AlgebraicGeometry.Space.presentationChart P :=
   ObjectProperty.homMk (CostructuredArrow.homMk P.target P.isPullback.w)
 
 /-! ### The Rees algebras on the presenting scheme and on the relation scheme -/
 
 /-- The sheaf of ideals that a quasi-coherent sheaf of ideals of `𝒪_X` induces on the
 presenting scheme of an étale presentation. -/
-abbrev reesChartIdeal : ((BigFppfOver.toScheme B S hS).obj P.U).IdealSheafData :=
-  idealSheafDataOfChart B S hS X N hN (presentationChart P)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.reesChartIdeal : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U).IdealSheafData :=
+  Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X N hN (Stacks.AlgebraicGeometry.Space.presentationChart P)
 
 /-- The sheaf of ideals that a quasi-coherent sheaf of ideals of `𝒪_X` induces on the relation
 scheme of an étale presentation. -/
-abbrev reesRelationIdeal : ((BigFppfOver.toScheme B S hS).obj P.R).IdealSheafData :=
-  idealSheafDataOfChart B S hS X N hN (presentationRelationChart P)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.reesRelationIdeal : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.R).IdealSheafData :=
+  Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X N hN (Stacks.AlgebraicGeometry.Space.presentationRelationChart P)
 
 /-- The Rees algebra `⨁_{n ≥ 0} (ℐ|_U)ⁿ` on the presenting scheme, as a relative Proj
 situation. -/
-abbrev reesChartSituation : Stacks.RelativeProj.Situation.{u} :=
-  Stacks.Blowup.reesSituation (reesChartIdeal N hN P)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.reesChartSituation : Stacks.RelativeProj.Situation.{u} :=
+  Stacks.Blowup.reesSituation (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P)
 
 /-- The Rees algebra `⨁_{n ≥ 0} (ℐ|_R)ⁿ` on the relation scheme, as a relative Proj
 situation. -/
-abbrev reesRelationSituation : Stacks.RelativeProj.Situation.{u} :=
-  Stacks.Blowup.reesSituation (reesRelationIdeal N hN P)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.reesRelationSituation : Stacks.RelativeProj.Situation.{u} :=
+  Stacks.Blowup.reesSituation (Stacks.AlgebraicGeometry.Space.reesRelationIdeal N hN P)
 
 /-- The source leg of the relation carries `ℐ|_U` to `ℐ|_R`. -/
-theorem comap_reesChartIdeal_source :
-    (reesChartIdeal N hN P).comap ((BigFppfOver.toScheme B S hS).map P.source) =
-      reesRelationIdeal N hN P :=
-  comap_idealSheafDataOfChart B S hS X N hN (presentationRelationSourceHom P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_source :
+    (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P).comap ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.source) =
+      Stacks.AlgebraicGeometry.Space.reesRelationIdeal N hN P :=
+  Stacks.AlgebraicGeometry.Space.comap_idealSheafDataOfChart B S hS X N hN (Stacks.AlgebraicGeometry.Space.presentationRelationSourceHom P)
 
 /-- The target leg of the relation carries `ℐ|_U` to `ℐ|_R`. -/
-theorem comap_reesChartIdeal_target :
-    (reesChartIdeal N hN P).comap ((BigFppfOver.toScheme B S hS).map P.target) =
-      reesRelationIdeal N hN P :=
-  comap_idealSheafDataOfChart B S hS X N hN (presentationRelationTargetHom P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_target :
+    (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P).comap ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.target) =
+      Stacks.AlgebraicGeometry.Space.reesRelationIdeal N hN P :=
+  Stacks.AlgebraicGeometry.Space.comap_idealSheafDataOfChart B S hS X N hN (Stacks.AlgebraicGeometry.Space.presentationRelationTargetHom P)
 
 /-! ### The two relative Projs as objects of the site -/
 
-variable (hcU : B.Contains (reesChartSituation N hN P).relativeProj)
-  (hcR : B.Contains (reesRelationSituation N hN P).relativeProj)
+variable (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation N hN P).relativeProj)
+  (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation N hN P).relativeProj)
 
 /-- `P_U`, the relative Proj of the Rees algebra on the presenting scheme, as an object of the
 big fppf site over `S`. -/
-def reesProjChart : BigFppfOver B S hS :=
-  BigFppfOver.mk B S hS hcU
-    ((reesChartSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.U.hom)
+def _root_.Stacks.AlgebraicGeometry.Space.reesProjChart : Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
+  Stacks.AlgebraicGeometry.BigFppfOver.mk B S hS hcU
+    ((Stacks.AlgebraicGeometry.Space.reesChartSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.U.hom)
 
 /-- `P_R`, the relative Proj of the Rees algebra on the relation scheme, as an object of the
 big fppf site over `S`. -/
-def reesProjRelation : BigFppfOver B S hS :=
-  BigFppfOver.mk B S hS hcR
-    ((reesRelationSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.R.hom)
+def _root_.Stacks.AlgebraicGeometry.Space.reesProjRelation : Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
+  Stacks.AlgebraicGeometry.BigFppfOver.mk B S hS hcR
+    ((Stacks.AlgebraicGeometry.Space.reesRelationSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.R.hom)
 
 /-- The structure morphism `P_U ⟶ U`. -/
-def reesProjChartHom : reesProjChart N hN P hcU ⟶ P.U :=
-  Over.homMk (ObjectProperty.homMk (reesChartSituation N hN P).relativeProjToBase)
+def _root_.Stacks.AlgebraicGeometry.Space.reesProjChartHom : Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU ⟶ P.U :=
+  Over.homMk (ObjectProperty.homMk (Stacks.AlgebraicGeometry.Space.reesChartSituation N hN P).relativeProjToBase)
     (ObjectProperty.hom_ext _ rfl)
 
 /-- The structure morphism `P_R ⟶ R`. -/
-def reesProjRelationHom : reesProjRelation N hN P hcR ⟶ P.R :=
-  Over.homMk (ObjectProperty.homMk (reesRelationSituation N hN P).relativeProjToBase)
+def _root_.Stacks.AlgebraicGeometry.Space.reesProjRelationHom : Stacks.AlgebraicGeometry.Space.reesProjRelation N hN P hcR ⟶ P.R :=
+  Over.homMk (ObjectProperty.homMk (Stacks.AlgebraicGeometry.Space.reesRelationSituation N hN P).relativeProjToBase)
     (ObjectProperty.hom_ext _ rfl)
 
 /-- A comparison morphism `P_R ⟶ P_U` over a leg of the relation is a morphism over `S`. -/
-theorem reesSituationBaseChange_comp_structureMap {g : P.R ⟶ P.U}
-    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)]
-    (h : (reesChartIdeal N hN P).comap ((BigFppfOver.toScheme B S hS).map g) =
-      reesRelationIdeal N hN P) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.reesSituationBaseChange_comp_structureMap {g : P.R ⟶ P.U}
+    [AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)]
+    (h : (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P).comap ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) =
+      Stacks.AlgebraicGeometry.Space.reesRelationIdeal N hN P) :
     (ObjectProperty.homMk (Stacks.Blowup.reesSituationBaseChange
-          ((BigFppfOver.toScheme B S hS).map g) (reesChartIdeal N hN P) h) :
-        (reesProjRelation N hN P hcR).left ⟶ (reesProjChart N hN P hcU).left) ≫
-        (reesProjChart N hN P hcU).hom =
-      (reesProjRelation N hN P hcR).hom := by
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P) h) :
+        (Stacks.AlgebraicGeometry.Space.reesProjRelation N hN P hcR).left ⟶ (Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU).left) ≫
+        (Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU).hom =
+      (Stacks.AlgebraicGeometry.Space.reesProjRelation N hN P hcR).hom := by
   refine ObjectProperty.hom_ext _ ?_
-  change Stacks.Blowup.reesSituationBaseChange _ (reesChartIdeal N hN P) h ≫
-      (reesChartSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.U.hom =
-    (reesRelationSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.R.hom
-  have hw : (BigFppfOver.toScheme B S hS).map g ≫ B.inclusion.map P.U.hom =
+  change Stacks.Blowup.reesSituationBaseChange _ (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P) h ≫
+      (Stacks.AlgebraicGeometry.Space.reesChartSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.U.hom =
+    (Stacks.AlgebraicGeometry.Space.reesRelationSituation N hN P).relativeProjToBase ≫ B.inclusion.map P.R.hom
+  have hw : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g ≫ B.inclusion.map P.U.hom =
       B.inclusion.map P.R.hom :=
     (Functor.map_comp _ _ _).symm.trans (congrArg B.inclusion.map (Over.w g))
   exact ((reassoc_of% (Stacks.Blowup.reesSituationBaseChange_comp_relativeProjToBase _ _ h))
@@ -285,150 +285,150 @@ theorem reesSituationBaseChange_comp_structureMap {g : P.R ⟶ P.U}
 
 /-- The source projection `P_R ⟶ P_U`, the comparison morphism of relative Projs over the
 source leg of the relation. -/
-def reesProjSource : reesProjRelation N hN P hcR ⟶ reesProjChart N hN P hcU :=
-  haveI := flat_toScheme_map_presentation_source P
+def _root_.Stacks.AlgebraicGeometry.Space.reesProjSource : Stacks.AlgebraicGeometry.Space.reesProjRelation N hN P hcR ⟶ Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU :=
+  haveI := Stacks.AlgebraicGeometry.Space.flat_toScheme_map_presentation_source P
   Over.homMk (ObjectProperty.homMk (Stacks.Blowup.reesSituationBaseChange
-      ((BigFppfOver.toScheme B S hS).map P.source) (reesChartIdeal N hN P)
-      (comap_reesChartIdeal_source N hN P)))
-    (reesSituationBaseChange_comp_structureMap N hN P hcU hcR (comap_reesChartIdeal_source N hN P))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.source) (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P)
+      (Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_source N hN P)))
+    (Stacks.AlgebraicGeometry.Space.reesSituationBaseChange_comp_structureMap N hN P hcU hcR (Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_source N hN P))
 
 /-- The target projection `P_R ⟶ P_U`, the comparison morphism of relative Projs over the
 target leg of the relation. -/
-def reesProjTarget : reesProjRelation N hN P hcR ⟶ reesProjChart N hN P hcU :=
-  haveI := flat_toScheme_map_presentation_target P
+def _root_.Stacks.AlgebraicGeometry.Space.reesProjTarget : Stacks.AlgebraicGeometry.Space.reesProjRelation N hN P hcR ⟶ Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU :=
+  haveI := Stacks.AlgebraicGeometry.Space.flat_toScheme_map_presentation_target P
   Over.homMk (ObjectProperty.homMk (Stacks.Blowup.reesSituationBaseChange
-      ((BigFppfOver.toScheme B S hS).map P.target) (reesChartIdeal N hN P)
-      (comap_reesChartIdeal_target N hN P)))
-    (reesSituationBaseChange_comp_structureMap N hN P hcU hcR (comap_reesChartIdeal_target N hN P))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.target) (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P)
+      (Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_target N hN P)))
+    (Stacks.AlgebraicGeometry.Space.reesSituationBaseChange_comp_structureMap N hN P hcU hcR (Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_target N hN P))
 
 /-- `P_R` is the base change of `P_U` along a flat leg `g` of the relation carrying `ℐ|_U` to
 `ℐ|_R`. -/
-private theorem isPullback_reesProj_of_comap {g : P.R ⟶ P.U}
-    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)]
-    (h : (reesChartIdeal N hN P).comap ((BigFppfOver.toScheme B S hS).map g) =
-      reesRelationIdeal N hN P) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_reesProj_of_comap {g : P.R ⟶ P.U}
+    [AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)]
+    (h : (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P).comap ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) =
+      Stacks.AlgebraicGeometry.Space.reesRelationIdeal N hN P) :
     IsPullback
       (Over.homMk (ObjectProperty.homMk (Stacks.Blowup.reesSituationBaseChange
-        ((BigFppfOver.toScheme B S hS).map g) (reesChartIdeal N hN P) h))
-        (reesSituationBaseChange_comp_structureMap N hN P hcU hcR h) :
-        reesProjRelation N hN P hcR ⟶ reesProjChart N hN P hcU)
-      (reesProjRelationHom N hN P hcR) (reesProjChartHom N hN P hcU) g :=
-  IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P) h))
+        (Stacks.AlgebraicGeometry.Space.reesSituationBaseChange_comp_structureMap N hN P hcU hcR h) :
+        Stacks.AlgebraicGeometry.Space.reesProjRelation N hN P hcR ⟶ Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU)
+      (Stacks.AlgebraicGeometry.Space.reesProjRelationHom N hN P hcR) (Stacks.AlgebraicGeometry.Space.reesProjChartHom N hN P hcU) g :=
+  IsPullback.of_map_of_faithful (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
     (Stacks.Blowup.isPullback_reesSituationBaseChange _ _ h)
 
 /-- `P_R` is the base change of `P_U` along the source leg of the relation. -/
-theorem isPullback_reesProjSource :
-    IsPullback (reesProjSource N hN P hcU hcR) (reesProjRelationHom N hN P hcR)
-      (reesProjChartHom N hN P hcU) P.source :=
-  have := flat_toScheme_map_presentation_source P
-  isPullback_reesProj_of_comap N hN P hcU hcR (comap_reesChartIdeal_source N hN P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_reesProjSource :
+    IsPullback (Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR) (Stacks.AlgebraicGeometry.Space.reesProjRelationHom N hN P hcR)
+      (Stacks.AlgebraicGeometry.Space.reesProjChartHom N hN P hcU) P.source :=
+  have := Stacks.AlgebraicGeometry.Space.flat_toScheme_map_presentation_source P
+  Stacks.AlgebraicGeometry.Space.isPullback_reesProj_of_comap N hN P hcU hcR (Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_source N hN P)
 
 /-- `P_R` is the base change of `P_U` along the target leg of the relation. -/
-theorem isPullback_reesProjTarget :
-    IsPullback (reesProjTarget N hN P hcU hcR) (reesProjRelationHom N hN P hcR)
-      (reesProjChartHom N hN P hcU) P.target :=
-  have := flat_toScheme_map_presentation_target P
-  isPullback_reesProj_of_comap N hN P hcU hcR (comap_reesChartIdeal_target N hN P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_reesProjTarget :
+    IsPullback (Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR) (Stacks.AlgebraicGeometry.Space.reesProjRelationHom N hN P hcR)
+      (Stacks.AlgebraicGeometry.Space.reesProjChartHom N hN P hcU) P.target :=
+  have := Stacks.AlgebraicGeometry.Space.flat_toScheme_map_presentation_target P
+  Stacks.AlgebraicGeometry.Space.isPullback_reesProj_of_comap N hN P hcU hcR (Stacks.AlgebraicGeometry.Space.comap_reesChartIdeal_target N hN P)
 
 /-! ### The glueing datum and the blowup -/
 
 /-- The glueing datum of the relative Proj of the Rees algebra of a quasi-coherent sheaf of ideals
 on an algebraic space, given that the two projections `P_R ⇉ P_U` form an equivalence relation. -/
-def reesGlueingData
+def _root_.Stacks.AlgebraicGeometry.Space.reesGlueingData
     (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget N hN P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource N hN P hcU hcR))) :
-    RelativeProjGlueingData B S hS X.obj X.property where
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR))) :
+    Stacks.AlgebraicGeometry.Space.RelativeProjGlueingData B S hS X.obj X.property where
   presentation := P
-  chartSituation := reesChartSituation N hN P
-  relationSituation := reesRelationSituation N hN P
+  chartSituation := Stacks.AlgebraicGeometry.Space.reesChartSituation N hN P
+  relationSituation := Stacks.AlgebraicGeometry.Space.reesRelationSituation N hN P
   chartBaseIso := Iso.refl _
   relationBaseIso := Iso.refl _
-  projChart := reesProjChart N hN P hcU
+  projChart := Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU
   projChartIso := Iso.refl _
-  projChartHom := reesProjChartHom N hN P hcU
+  projChartHom := Stacks.AlgebraicGeometry.Space.reesProjChartHom N hN P hcU
   projChartHom_comp := (Category.comp_id _).trans (Category.id_comp _).symm
-  projRelation := reesProjRelation N hN P hcR
+  projRelation := Stacks.AlgebraicGeometry.Space.reesProjRelation N hN P hcR
   projRelationIso := Iso.refl _
-  projRelationHom := reesProjRelationHom N hN P hcR
+  projRelationHom := Stacks.AlgebraicGeometry.Space.reesProjRelationHom N hN P hcR
   projRelationHom_comp := (Category.comp_id _).trans (Category.id_comp _).symm
-  projTarget := reesProjTarget N hN P hcU hcR
-  projSource := reesProjSource N hN P hcU hcR
-  isPullback_projTarget := isPullback_reesProjTarget N hN P hcU hcR
-  isPullback_projSource := isPullback_reesProjSource N hN P hcU hcR
+  projTarget := Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR
+  projSource := Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR
+  isPullback_projTarget := Stacks.AlgebraicGeometry.Space.isPullback_reesProjTarget N hN P hcU hcR
+  isPullback_projSource := Stacks.AlgebraicGeometry.Space.isPullback_reesProjSource N hN P hcU hcR
   projIsEquivalenceRelation := heq
 
-variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+variable [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
 
 /-- The blowup of an algebraic space in the closed subspace cut out by a quasi-coherent sheaf of
 ideals `ℐ`: the relative Proj `Proj_X(⨁_{n ≥ 0} ℐⁿ)` of the Rees algebra of `ℐ`, glued from the
 relative Proj of the Rees algebra on an étale chart. -/
-def blowUp
+def _root_.Stacks.AlgebraicGeometry.Space.blowUp
     (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget N hN P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource N hN P hcU hcR))) :
-    (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  (reesGlueingData N hN P hcU hcR heq).relativeProj
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR))) :
+    (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
+  (Stacks.AlgebraicGeometry.Space.reesGlueingData N hN P hcU hcR heq).relativeProj
 
 /-- The blowup is an algebraic space over `S`. -/
-theorem isAlgebraicSpace_blowUp
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_blowUp
     (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget N hN P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource N hN P hcU hcR))) :
-    IsAlgebraicSpace B S hS (blowUp N hN P hcU hcR heq) :=
-  (reesGlueingData N hN P hcU hcR heq).isAlgebraicSpace_relativeProj
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR))) :
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (Stacks.AlgebraicGeometry.Space.blowUp N hN P hcU hcR heq) :=
+  (Stacks.AlgebraicGeometry.Space.reesGlueingData N hN P hcU hcR heq).isAlgebraicSpace_relativeProj
 
 /-- The structure morphism `b` of the blowup, the descent of `P_U ⟶ U ⟶ X`. -/
-def blowUpToBase
+def _root_.Stacks.AlgebraicGeometry.Space.blowUpToBase
     (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget N hN P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource N hN P hcU hcR))) :
-    blowUp N hN P hcU hcR heq ⟶ X.obj :=
-  (reesGlueingData N hN P hcU hcR heq).toBase
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR))) :
+    Stacks.AlgebraicGeometry.Space.blowUp N hN P hcU hcR heq ⟶ X.obj :=
+  (Stacks.AlgebraicGeometry.Space.reesGlueingData N hN P hcU hcR heq).toBase
 
 /-- The blowup, as an object of the category of algebraic spaces over `S`. -/
-def blowUpSpace
+def _root_.Stacks.AlgebraicGeometry.Space.blowUpSpace
     (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget N hN P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource N hN P hcU hcR))) :
-    AlgebraicSpaces B S hS :=
-  ⟨blowUp N hN P hcU hcR heq, isAlgebraicSpace_blowUp N hN P hcU hcR heq⟩
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR))) :
+    Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS :=
+  ⟨Stacks.AlgebraicGeometry.Space.blowUp N hN P hcU hcR heq, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_blowUp N hN P hcU hcR heq⟩
 
 /-- The structure morphism of the blowup, as a morphism of algebraic spaces over `S`. -/
-def blowUpHom
+def _root_.Stacks.AlgebraicGeometry.Space.blowUpHom
     (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget N hN P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource N hN P hcU hcR))) :
-    blowUpSpace N hN P hcU hcR heq ⟶ X :=
-  ObjectProperty.homMk (blowUpToBase N hN P hcU hcR heq)
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget N hN P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource N hN P hcU hcR))) :
+    Stacks.AlgebraicGeometry.Space.blowUpSpace N hN P hcU hcR heq ⟶ X :=
+  ObjectProperty.homMk (Stacks.AlgebraicGeometry.Space.blowUpToBase N hN P hcU hcR heq)
 
 /-! ### The blowup along a closed subspace, and its exceptional divisor -/
 
 section Centre
 
-variable (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property)
+variable (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property)
 
 /-- The defining ideal sheaf `𝓘_Z ⊆ 𝒪_X` of a closed subspace, which is the sheaf of ideals
 whose Rees algebra the blowup along that subspace is the relative Proj of. -/
-abbrev centreIdeal : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule :=
-  definingIdealSheaf B S hS X Z
+abbrev _root_.Stacks.AlgebraicGeometry.Space.centreIdeal : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule :=
+  Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z
 
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- The defining ideal sheaf of a closed subspace is cartesian on affine charts. -/
-theorem isCartesianOnAffineCharts_centreIdeal :
-    IsCartesianOnAffineCharts (centreIdeal Z).toSheafOfModules :=
-  definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.centreIdeal Z).toSheafOfModules :=
+  Stacks.AlgebraicGeometry.Space.definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z
 
 variable
-  (hcU : B.Contains (reesChartSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
-  (hcR : B.Contains (reesRelationSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+  (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+  (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
   (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR)))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR)))
 
 /-- The blowing up of an algebraic space `X` along a closed subspace `Z ⊆ X`: the relative Proj
 `Proj_X(⨁_{n ≥ 0} 𝓘_Zⁿ)` of the Rees algebra of the defining ideal sheaf of `Z`, as an algebraic
@@ -436,21 +436,21 @@ space over `S`. The subspace `Z` is the centre. -/
 @[stacks 085Q "the blowup as the relative Proj of the Rees algebra, with the descent datum's \
 equivalence-relation field carried as a parameter; Φ and its invertibility and both pullback \
 squares are supplied from the Rees comparison"]
-def blowUpAlong : AlgebraicSpaces B S hS :=
-  blowUpSpace (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR heq
+def _root_.Stacks.AlgebraicGeometry.Space.blowUpAlong : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS :=
+  Stacks.AlgebraicGeometry.Space.blowUpSpace (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR heq
 
 /-- The blowing up `b : Proj_X(⨁_{n ≥ 0} 𝓘_Zⁿ) ⟶ X` of an algebraic space `X` along a closed
 subspace `Z ⊆ X`, as a morphism of algebraic spaces over `S`. -/
 @[stacks 085Q "the morphism b of the blowup, with the descent datum's equivalence-relation \
 field carried as a parameter"]
-def blowUpAlongHom : blowUpAlong Z P hcU hcR heq ⟶ X :=
-  blowUpHom (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR heq
+def _root_.Stacks.AlgebraicGeometry.Space.blowUpAlongHom : Stacks.AlgebraicGeometry.Space.blowUpAlong Z P hcU hcR heq ⟶ X :=
+  Stacks.AlgebraicGeometry.Space.blowUpHom (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR heq
 
 /-- The exceptional divisor `b⁻¹(Z)` of the blowing up of `X` along `Z`: the inverse image of the
 centre along the structure morphism of the blowup, as a closed subspace of the blowup. -/
 @[stacks 085Q "the exceptional divisor b⁻¹(Z) of the blowup, and the centre Z"]
-def exceptionalDivisor : ClosedSubspaces B S hS (blowUpAlong Z P hcU hcR heq).obj :=
-  preimageClosedSubspace (blowUpAlongHom Z P hcU hcR heq) Z
+def _root_.Stacks.AlgebraicGeometry.Space.exceptionalDivisor : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.Space.blowUpAlong Z P hcU hcR heq).obj :=
+  Stacks.AlgebraicGeometry.Space.preimageClosedSubspace (Stacks.AlgebraicGeometry.Space.blowUpAlongHom Z P hcU hcR heq) Z
 
 end Centre
 

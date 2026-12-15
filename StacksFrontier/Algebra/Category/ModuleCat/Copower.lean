@@ -43,6 +43,7 @@ automatic. Only the underlying `R`-semilinear map matters here, and that does no
 This mirrors `AddCommGrpCat.copower`, the copower of an abelian group.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -50,6 +51,7 @@ open CategoryTheory Opposite
 universe w r
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type r} [Ring R]
 
@@ -59,20 +61,20 @@ variable {R : Type r} [Ring R]
 At `M = ModuleCat.of R (ULift.{w} R)` this is the free module functor, with the universe of the
 ring free where `ModuleCat.free R` ties it to the module universe. -/
 public def copower (M : ModuleCat.{w} R) : Type w ⥤ ModuleCat.{w} R where
-  obj E := of R (E →₀ M)
-  map f := ofHom (Finsupp.lmapDomain M R f)
+  obj E := _root_.ModuleCat.of R (E →₀ M)
+  map f := _root_.ModuleCat.ofHom (Finsupp.lmapDomain M R f)
   map_id E := by ext x; simp [Finsupp.lmapDomain]
   map_comp f g := by ext x; simp [Finsupp.lmapDomain]
 
 /-- The inclusion of the summand of `ModuleCat.copower M` at an index `e`. -/
 public def copowerMk {M : ModuleCat.{w} R} {E : Type w} (e : E) : M ⟶ (copower M).obj E :=
-  ofHom (Finsupp.lsingle e)
+  _root_.ModuleCat.ofHom (Finsupp.lsingle e)
 
 /-- The morphism out of `ModuleCat.copower M` at `E` determined by a family, indexed by `E`, of
 morphisms out of `M`. -/
 public def copowerDesc {M : ModuleCat.{w} R} {E : Type w} {A : ModuleCat.{w} R}
     (f : E → (M ⟶ A)) : (copower M).obj E ⟶ A :=
-  ofHom (Finsupp.lsum ℕ fun e => (f e).hom)
+  _root_.ModuleCat.ofHom (Finsupp.lsum ℕ fun e => (f e).hom)
 
 /-- The morphism `ModuleCat.copowerDesc f` restricts to `f e` on the summand at `e`. -/
 @[simp]
@@ -94,8 +96,8 @@ public theorem copowerMk_comp_map {M : ModuleCat.{w} R} {E E' : Type w} (f : E �
 /-- Two morphisms out of `ModuleCat.copower M` at `E` agreeing on every summand agree. -/
 public theorem copower_hom_ext {M : ModuleCat.{w} R} {E : Type w} {A : ModuleCat.{w} R}
     {f g : (copower M).obj E ⟶ A} (h : ∀ e : E, copowerMk e ≫ f = copowerMk e ≫ g) : f = g := by
-  refine hom_ext (Finsupp.lhom_ext' fun e => ?_)
-  exact congrArg Hom.hom (h e)
+  refine _root_.ModuleCat.hom_ext (Finsupp.lhom_ext' fun e => ?_)
+  exact congrArg _root_.ModuleCat.Hom.hom (h e)
 
 /-- **Morphisms out of the copower of `M` by `E` are families of morphisms out of `M` indexed by
 `E`.** -/
@@ -145,3 +147,4 @@ public theorem moduleFinite_copower_obj (M : ModuleCat.{w} R) [Module.Finite R M
 end ModuleCat
 
 end
+end Stacks

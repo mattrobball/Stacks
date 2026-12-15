@@ -40,7 +40,7 @@ the derived category (`HasDerivedCategory.standard`), whence the local instance.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory AlgebraicGeometry
-open AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
+open AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
 
 universe u
 
@@ -61,22 +61,22 @@ local instance isMonoidal_W_etaleModules_representationCurveRational (Λ : Type)
     (S : Scheme.{u}) : (S.smallEtaleTopology.W (A := ModuleCat.{u + 1} Λ)).IsMonoidal :=
   isMonoidal_W_etaleModules (Λ := Λ) S
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime] [ConnectedSpace X.obj] (x : GeometricPoint X.obj) {r : ℕ}
-  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ}
+  (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -87,14 +87,14 @@ intertwiner `A` of `ρ₀`: `εₙ(ℱ_A x, y) = εₙ(x, ℱ_{Aᵀ} y)` for the
 coefficient pairing `Stacks.EtaleCohomology.LAdicSheaf.representationCurveLevelPairing`, any traces
 `t`. -/
 theorem LAdicSheaf.representationCurveLevelPairing_balanced [Finite k]
-    (t : ∀ n : ℕ, Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+    (t : ∀ n : ℕ, Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk j.toBase) kbar)))
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) 2 →+ ZMod (ℓ ^ (n + 1)))
     (hflat : ∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk j.toBase) kbar),
       Module.Flat (ZMod (ℓ ^ (n + 1)))
-        ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
@@ -157,11 +157,11 @@ families of endomorphisms `φᵢ` of `F` and `ψᵢ` of `F'` give a perfect pair
 `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` and `H^{i'}_c(X_k̄, F' ⊗ ℚ_ℓ)` into `ℚ_ℓ`, scaled by `c` under the Frobenius
 and balanced for `φᵢ`, `ψᵢ`. -/
 theorem LAdicSheaf.exists_isPerfPair_of_levelPairing_balanced (F F' : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n))))
-    (hF' : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n))
+    (hF' : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n))
     (hP' : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F' n))))
@@ -250,7 +250,7 @@ local terms of `ℱ_{ρ₀}` at the boundary are killed by `ℓ ^ K`, there is a
 `B(π^* v, π^* w) = q B(v, w)`, `q = p ^ q'`, and `B(ℱ_{Aᵢ} v, w) = B(v, ℱ_{Aᵢᵀ} w)` for every
 family of matrices `Aᵢ` commuting with `ρ₀`. -/
 theorem LAdicSheaf.exists_isPerfPair_representationCurve [Algebra.IsAlgebraic k kbar]
-    [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
+    [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Smooth (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Nonempty X.obj] (hℓp : ℓ ≠ p) {K : ℕ}
     (hF : LAdicSheaf.LocalTermsKilledBy B X ℓ f j kbar (representationLAdicSheaf B X x

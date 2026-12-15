@@ -107,14 +107,16 @@ an instance in Mathlib, and so a local instance, for no gain.
 * [Stacks Project, Tag 01JY](https://stacks.math.columbia.edu/tag/01JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SymGraded Stacks.RelativeProj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tag 01O3 for the sheaf symmetric algebra -/
 
@@ -128,11 +130,11 @@ This is Tag 01O3 for the sheaf symmetric algebra, named as a `Prop` because it i
 several bases and modules inside one proof;
 `AlgebraicGeometry.projectiveBundleBaseChangeComparison` proves it. -/
 def ProjectiveBundleBaseChangeComparison : Prop :=
-  ∀ {S S' : Scheme.{u}} (g : S' ⟶ S) (E : S.Modules) [E.IsQuasicoherent]
+  ∀ {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (E : S.Modules) [E.IsQuasicoherent]
       (hqc : IsQuasicoherentPieces E) (E' : S'.Modules) [E'.IsQuasicoherent]
-      (hqc' : IsQuasicoherentPieces E'), (E' ≅ (Scheme.Modules.pullback g).obj E) →
+      (hqc' : IsQuasicoherentPieces E'), (E' ≅ (AlgebraicGeometry.Scheme.Modules.pullback g).obj E) →
     ∃ e : (schemeProjectiveBundle E' hqc').scheme ≅
-        pullback g (schemeProjectiveBundle E hqc).toBase,
+        Limits.pullback g (schemeProjectiveBundle E hqc).toBase,
       e.hom ≫ pullback.fst g (schemeProjectiveBundle E hqc).toBase =
         (schemeProjectiveBundle E' hqc').toBase
 
@@ -143,7 +145,7 @@ glueing the affine `Proj` of the graded rings of sections of `Sym ℰ` read as a
 `Stacks.RelativeProj.projectiveBundle`, by glueing those of a `Stacks.RelativeProj.Situation`.
 This is the assertion that the two are isomorphic as schemes over `S`. -/
 def ProjectiveBundlePresentationsAgree : Prop :=
-  ∀ {S : Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent] (hqc : IsQuasicoherentPieces E),
+  ∀ {S : AlgebraicGeometry.Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent] (hqc : IsQuasicoherentPieces E),
     ∃ b : (schemeProjectiveBundle E hqc).scheme ≅ Stacks.RelativeProj.projectiveBundle S E,
       b.hom ≫ Stacks.RelativeProj.projectiveBundleToBase S E =
         (schemeProjectiveBundle E hqc).toBase
@@ -208,23 +210,23 @@ theorem projectiveBundleBaseChangeComparison : ProjectiveBundleBaseChangeCompari
 
 /-- **Projectivity is preserved by precomposition with an isomorphism.** A closed immersion into
 a projective bundle over the base, precomposed with an isomorphism, is again one. -/
-theorem IsProjective.comp_iso {A B S : Scheme.{u}} (e : A ≅ B) {h : B ⟶ S}
+theorem IsProjective.comp_iso {A B S : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) {h : B ⟶ S}
     (hh : IsProjective h) : IsProjective (e.hom ≫ h) := by
   obtain ⟨E, hq, hft, hqc, i, hi, rfl⟩ := hh
   exact ⟨E, hq, hft, hqc, e.hom ≫ i, inferInstance, Category.assoc _ _ _⟩
 
 /-- A closed immersion into the base change of a projective bundle gives a projective morphism
 after composing with the first projection. -/
-private theorem isProjective_comp_fst_of_isClosedImmersion {X S S' : Scheme.{u}} (g : S' ⟶ S)
+private theorem isProjective_comp_fst_of_isClosedImmersion {X S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S)
     (E : S.Modules) [E.IsQuasicoherent] [E.IsFiniteType] (hqc : IsQuasicoherentPieces E)
-    {j : X ⟶ pullback g (schemeProjectiveBundle E hqc).toBase} [IsClosedImmersion j] :
+    {j : X ⟶ Limits.pullback g (schemeProjectiveBundle E hqc).toBase} [AlgebraicGeometry.IsClosedImmersion j] :
     IsProjective (j ≫ pullback.fst g (schemeProjectiveBundle E hqc).toBase) := by
-  have : ((Scheme.Modules.pullback g).obj E).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback g E
-  have : ((Scheme.Modules.pullback g).obj E).IsFiniteType :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E).IsFiniteType :=
     AlgebraicGeometry.SheafOfModules.pullback_isFiniteType g.toLRSHom.toShHom E
   obtain ⟨e, he⟩ := projectiveBundleBaseChangeComparison g E hqc
-    ((Scheme.Modules.pullback g).obj E)
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E)
     (isQuasicoherentPieces_of_isQuasicoherent _) (Iso.refl _)
   refine ⟨_, inferInstance, inferInstance, isQuasicoherentPieces_of_isQuasicoherent _,
     j ≫ e.inv, inferInstance, ?_⟩
@@ -234,7 +236,7 @@ private theorem isProjective_comp_fst_of_isClosedImmersion {X S S' : Scheme.{u}}
 `g : S' ⟶ S` arbitrary, the first projection `S' ×_S X ⟶ S'` is projective. -/
 @[stacks 02V6 "projective"]
 theorem IsProjective.pullback_fst
-    {X S S' : Scheme.{u}} {f : X ⟶ S} (g : S' ⟶ S) (hf : IsProjective f) :
+    {X S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (g : S' ⟶ S) (hf : IsProjective f) :
     IsProjective (pullback.fst g f) := by
   obtain ⟨E, hq, hft, hqc, i, hi, hfac⟩ := hf
   have hcond : pullback.fst g f ≫ g =
@@ -254,9 +256,9 @@ theorem IsProjective.pullback_fst
       (IsPullback.of_hasPullback g (schemeProjectiveBundle E hqc).toBase).flip
     rw [hjfst, hfac]
     exact (IsPullback.of_hasPullback g f).flip
-  have hj : IsClosedImmersion
+  have hj : AlgebraicGeometry.IsClosedImmersion
       (pullback.lift (pullback.fst g f) (pullback.snd g f ≫ i) hcond) :=
-    IsClosedImmersion.isStableUnderBaseChange.of_isPullback hsq hi
+    AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange.of_isPullback hsq hi
   have := isProjective_comp_fst_of_isClosedImmersion g E hqc
     (j := pullback.lift (pullback.fst g f) (pullback.snd g f ≫ i) hcond)
   rwa [hjfst] at this
@@ -266,7 +268,7 @@ exhibit their source as the fibre product of `g` and `f`, and `f` is projective,
 This is `AlgebraicGeometry.IsProjective.pullback_fst` carried along
 `CategoryTheory.IsPullback.isoPullback` by `AlgebraicGeometry.IsProjective.comp_iso`. -/
 theorem IsProjective.of_isPullback
-    {T X S S' : Scheme.{u}}
+    {T X S S' : AlgebraicGeometry.Scheme.{u}}
     {p : T ⟶ S'} {q : T ⟶ X} {g : S' ⟶ S} {f : X ⟶ S}
     (sq : IsPullback p q g f) (hf : IsProjective f) : IsProjective p := by
   have h := IsProjective.comp_iso sq.isoPullback (IsProjective.pullback_fst g hf)
@@ -287,19 +289,19 @@ form, clause (2), is `AlgebraicGeometry.IsProjectiveMorphism.of_comp`. -/
 @[stacks 0C4Q "projective case: closed immersion over the base into the projective bundle 𝐏(ℰ) \
 of a quasi-coherent module of finite type, i.e. clause (1) of Definition 01W8; no hypothesis \
 beyond the separatedness of `g` that the source states"]
-theorem IsProjective.of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsSeparated g]
+theorem IsProjective.of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsSeparated g]
     (h : IsProjective (f ≫ g)) : IsProjective f := by
   obtain ⟨E, hq, hft, hqc, i, hi, hfac⟩ := h
-  have hsep : IsSeparated (pullback.snd g (schemeProjectiveBundle E hqc).toBase) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsSeparated)
-      (IsPullback.of_hasPullback g (schemeProjectiveBundle E hqc).toBase) ‹IsSeparated g›
-  have hk : IsClosedImmersion (pullback.lift f i hfac.symm) := by
-    have : IsClosedImmersion
+  have hsep : AlgebraicGeometry.IsSeparated (pullback.snd g (schemeProjectiveBundle E hqc).toBase) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsSeparated)
+      (IsPullback.of_hasPullback g (schemeProjectiveBundle E hqc).toBase) ‹AlgebraicGeometry.IsSeparated g›
+  have hk : AlgebraicGeometry.IsClosedImmersion (pullback.lift f i hfac.symm) := by
+    have : AlgebraicGeometry.IsClosedImmersion
         (pullback.lift f i hfac.symm ≫
           pullback.snd g (schemeProjectiveBundle E hqc).toBase) := by
       rw [pullback.lift_snd]
       infer_instance
-    exact IsClosedImmersion.of_comp _ (pullback.snd g (schemeProjectiveBundle E hqc).toBase)
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp _ (pullback.snd g (schemeProjectiveBundle E hqc).toBase)
   have := isProjective_comp_fst_of_isClosedImmersion g E hqc (j := pullback.lift f i hfac.symm)
   rwa [pullback.lift_fst] at this
 
@@ -308,10 +310,10 @@ theorem IsProjective.of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [I
 /-- **A projective morphism is locally projective**, the implication from clause (1) of Definition
 01W8 to clause (3). The covering of the base is its one-member covering by itself, and the
 restriction `f ∣_ ⊤` is a base change of `f`, hence projective. -/
-theorem IsProjective.isLocallyProjective {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsProjective f) :
+theorem IsProjective.isLocallyProjective {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hf : IsProjective f) :
     IsLocallyProjective f :=
   ⟨PUnit.{u + 1}, fun _ => ⊤, by simp, fun _ =>
-    IsProjective.of_isPullback (isPullback_morphismRestrict f ⊤) hf⟩
+    IsProjective.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f ⊤) hf⟩
 
 /-- **A base change of a locally projective morphism is locally projective.** For
 `f : X ⟶ S` locally projective and `g : S' ⟶ S` arbitrary, the first projection
@@ -322,15 +324,16 @@ projective: over `g ⁻¹ᵁ U i` the restriction of the base change is a base c
 restriction of `f` over `U i`. -/
 @[stacks 02V6 "locally projective"]
 theorem IsLocallyProjective.pullback_fst
-    {X S S' : Scheme.{u}} {f : X ⟶ S} (g : S' ⟶ S) (hf : IsLocallyProjective f) :
+    {X S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (g : S' ⟶ S) (hf : IsLocallyProjective f) :
     IsLocallyProjective (pullback.fst g f) := by
   obtain ⟨I, U, hU, hproj⟩ := hf
   refine ⟨I, fun k => g ⁻¹ᵁ U k, g.iSup_preimage_eq_top hU, fun k => ?_⟩
-  have sq := (isPullback_morphismRestrict (pullback.fst g f) (g ⁻¹ᵁ U k)).paste_vert
+  have sq := (AlgebraicGeometry.isPullback_morphismRestrict (pullback.fst g f) (g ⁻¹ᵁ U k)).paste_vert
     (IsPullback.of_hasPullback g f)
-  rw [← morphismRestrict_ι g (U k)] at sq
-  exact IsProjective.of_isPullback (sq.of_bot' (isPullback_morphismRestrict f (U k))) (hproj k)
+  rw [← AlgebraicGeometry.morphismRestrict_ι g (U k)] at sq
+  exact IsProjective.of_isPullback (sq.of_bot' (AlgebraicGeometry.isPullback_morphismRestrict f (U k))) (hproj k)
 
 end AlgebraicGeometry
 
 end
+end Stacks

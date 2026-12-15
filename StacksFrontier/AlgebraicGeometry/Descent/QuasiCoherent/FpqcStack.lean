@@ -53,7 +53,7 @@ variable {S : Scheme.{u}} (M N : quasicoherentProperty.{u}.Obj (.mk (op S)))
 presheaf of the pseudofunctor of all sheaves of modules, read at the underlying modules. -/
 noncomputable def presheafHomIso :
     qcohPseudofunctor.presheafHom M N ≅
-      modulePullbackPseudofunctor.presheafHom M.obj N.obj :=
+      AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M.obj N.obj :=
   NatIso.ofComponents
     (fun _ ↦ Equiv.toIso
       { toFun := fun φ ↦ φ.hom
@@ -71,7 +71,7 @@ instance isPrestack_qcohPseudofunctor_fpqc :
   isSheaf M N :=
     haveI : M.obj.IsQuasicoherent := M.property
     haveI : N.obj.IsQuasicoherent := N.property
-    (Presheaf.isSheaf_of_iso_iff (presheafHomIso M N)).2 (isSheaf_presheafHom' M.obj N.obj)
+    (Presheaf.isSheaf_of_iso_iff (presheafHomIso M N)).2 (AlgebraicGeometry.isSheaf_presheafHom' M.obj N.obj)
 
 end Prestack
 
@@ -85,7 +85,7 @@ variable {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} {f : ∀ i, X i �
 `CategoryTheory.Pseudofunctor.IsStackFor` holds for the presieve it generates. -/
 theorem isStackFor_of_forall_isEffective
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S)
-    (h : ∀ D : QuasicoherentDescentData f, D.IsEffective) :
+    (h : ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective) :
     qcohPseudofunctor.IsStackFor (Presieve.ofArrows X f) := by
   rw [Pseudofunctor.isStackFor_ofArrows_iff]
   have hff := qcohPseudofunctor.fullyFaithfulToDescentData f
@@ -104,7 +104,7 @@ descent datum for every fpqc covering family is effective. -/
 theorem isStack_qcohPseudofunctor_of_forall_isEffective
     (h : ∀ {S : Scheme.{u}} {I : Type (u + 1)} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S),
       Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S →
-        ∀ D : QuasicoherentDescentData f, D.IsEffective) :
+        ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective) :
     qcohPseudofunctor.{u}.IsStack Scheme.fpqcTopology.{u} :=
   Pseudofunctor.IsStack.of_precoverage (J := Scheme.fpqcPrecoverage.{u}) fun _ R hR ↦ by
     obtain ⟨_, _, f, rfl⟩ := R.exists_eq_ofArrows
@@ -114,11 +114,11 @@ theorem isStack_qcohPseudofunctor_of_forall_isEffective
 `AlgebraicGeometry.QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes`, the pseudofunctor of
 quasi-coherent modules is a stack for the fpqc topology. -/
 theorem isStack_qcohPseudofunctor_fpqc
-    (hess : QuasicoherentDescentData.StandardSigmaEssSurj.{u})
-    (hglob : QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes.{u + 1, u}) :
+    (hess : AlgebraicGeometry.QuasicoherentDescentData.StandardSigmaEssSurj.{u})
+    (hglob : AlgebraicGeometry.QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes.{u + 1, u}) :
     qcohPseudofunctor.{u}.IsStack Scheme.fpqcTopology.{u} :=
   isStack_qcohPseudofunctor_of_forall_isEffective fun f hf D ↦
-    QuasicoherentDescentData.isEffective_of_mem_fpqcPrecoverage hess hglob ⟨_, _, f⟩ hf D
+    AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_mem_fpqcPrecoverage hess hglob ⟨_, _, f⟩ hf D
 
 /-- Quasi-coherent modules form a stack for the fpqc topology if and only if every quasi-coherent
 descent datum along every fpqc covering family is effective. -/
@@ -126,7 +126,7 @@ theorem isStack_qcohPseudofunctor_iff :
     qcohPseudofunctor.{u}.IsStack Scheme.fpqcTopology.{u} ↔
       ∀ {S : Scheme.{u}} {I : Type (u + 1)} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S),
         Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S →
-          ∀ D : QuasicoherentDescentData f, D.IsEffective :=
+          ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective :=
   ⟨fun _ _ _ _ _ hf D ↦ isEffective_of_isStack hf D,
     isStack_qcohPseudofunctor_of_forall_isEffective⟩
 

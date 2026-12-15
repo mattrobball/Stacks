@@ -68,13 +68,13 @@ abelian inverse image: the cohomology criterion for 0D7L is read off the transit
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.Sites
 
 universe u
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-variable (S : SimplicialSiteSituation.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u})
 
 end CategoryTheory.SimplicialSiteSituation
 

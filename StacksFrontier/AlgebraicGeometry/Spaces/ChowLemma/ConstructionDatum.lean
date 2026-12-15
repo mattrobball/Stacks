@@ -103,9 +103,10 @@ discharged. Nor is the minimal fibre degree chosen here, nor the induction on it
 * [Stacks Project, Tag 03XG](https://stacks.math.columbia.edu/tag/03XG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -257,3 +258,4 @@ theorem exists_chowConstructionDatum (X : AlgebraicSpaces B (Spec A) hA)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

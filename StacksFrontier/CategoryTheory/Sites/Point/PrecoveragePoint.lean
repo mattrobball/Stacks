@@ -67,11 +67,13 @@ composite of left exact functors.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe w' w'' u
 
 namespace CategoryTheory.Precoverage
+open scoped _root_.CategoryTheory.Precoverage
 
 variable {C : Type u} [SmallCategory C] (K : Precoverage C) [K.HasPullbacks]
 
@@ -108,7 +110,7 @@ structure Point where
 
 namespace Point
 
-variable {K} (p : K.Point)
+variable {K} (p : (Point K))
 
 /-- The stalk functor `F ↦ F_p` on presheaves of sets at a point `p` (Stacks 04EH): the colimit
 of the sections of `F` over the opposite of the category of elements of `p.fiber`. -/
@@ -246,3 +248,4 @@ theorem presheafStalk_exact_preservesColimits :
 end Point
 
 end CategoryTheory.Precoverage
+end Stacks

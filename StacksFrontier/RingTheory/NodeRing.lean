@@ -52,6 +52,7 @@ Stacks, Example 10.55.5 (tag `00JG`) computes the Grothendieck groups of this ri
 @[expose] public section
 
 
+namespace Stacks
 open Polynomial
 
 /-- The "node" ring `R = {f ∈ k[x] ∣ f(0) = f(1)}`, the subring of polynomials
@@ -83,3 +84,4 @@ lemma X_mul_X_sub_one_mem_nodeRing (k : Type*) [Field k] :
     Polynomial.X * (Polynomial.X - 1) ∈ nodeRing k := by
   simp [mem_nodeRing_iff]
 
+end Stacks

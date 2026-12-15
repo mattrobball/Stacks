@@ -68,17 +68,19 @@ range of a monomorphism of sheaves is a subsheaf.
 * [Stacks Project, Tag 0H2X](https://stacks.math.columbia.edu/tag/0H2X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Preliminaries -/
 
@@ -118,10 +120,10 @@ reduced, being the spectrum of a field. -/
 private theorem hasEtaleLocalProperty_isReduced_yoneda_siteObject
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : FieldValuedPoint B S hS X) :
     HasEtaleLocalProperty B S hS (yoneda.obj (p.siteObject B S hS X))
-      (fun W : Scheme.{u} => IsReduced W) := by
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) := by
   refine hasEtaleLocalProperty_of_representable B S hS _
-    (fun W : Scheme.{u} => IsReduced W) (p.siteObject B S hS X) (Iso.refl _) ?_
-  change IsReduced (Spec (.of p.carrier))
+    (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) (p.siteObject B S hS X) (Iso.refl _) ?_
+  change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of p.carrier))
   infer_instance
 
 /-- **Stacks 0H1M in the site.** A morphism of the big fppf site over `S` out of an object with
@@ -133,7 +135,7 @@ inclusion of the site in schemes is fully faithful, the compatibility with the s
 morphisms being read off the one of the target. -/
 private theorem exists_comp_siteHom_schemePointRepresentative
     {P A : BigFppfOver B S hS} (h : A ⟶ P)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj A)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj A)]
     (y : (BigFppfOver.toScheme B S hS).obj P)
     (hrange : Set.range ((BigFppfOver.toScheme B S hS).map h).base ⊆ {y}) :
     ∃ a : A ⟶ (schemePointRepresentative B S hS P y).siteObject B S hS (yoneda.obj P),
@@ -183,7 +185,7 @@ for the fppf topology and the range of a monomorphism of sheaves is a subsheaf. 
 private theorem exists_comp_fieldMorphism_eq_of_yoneda_factorization
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hred : HasEtaleLocalProperty B S hS Y (fun W : Scheme.{u} => IsReduced W))
+    (hred : HasEtaleLocalProperty B S hS Y (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (f : Y ⟶ X) (x : points B S hS X) (hf : Set.range (pointsMap B S hS Y f) ⊆ {x})
     (p : FieldValuedPoint B S hS X) (hpx : p.class B S hS X = x)
     (hmono : Mono (fieldMorphism B S hS X p))
@@ -218,8 +220,8 @@ private theorem exists_comp_fieldMorphism_eq_of_yoneda_factorization
   -- A surjective étale chart of `Y`, and the morphism of schemes it gives to `P`.
   obtain ⟨A, aY, haSurj, haEtale⟩ := hY.exists_atlas
   obtain ⟨fObj, hfObj⟩ := yoneda.map_surjective (aY ≫ gP)
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj A) :=
-    (exists_atlas_iff_forall_etale B S hS Y (fun W : Scheme.{u} => IsReduced W) hY).mp hred
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj A) :=
+    (exists_atlas_iff_forall_etale B S hS Y (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) hY).mp hred
       A aY haEtale
   set xP := pointsToScheme B S hS P (qP.class B S hS (yoneda.obj P)) with hxP
   have hrange : Set.range ((BigFppfOver.toScheme B S hS).map fObj).base ⊆ {xP} := by
@@ -314,8 +316,8 @@ theorem isResidualSpaceAt_fieldMorphism_of_mono
     hsub, fun z => ?_⟩
   · exact hasEtaleLocalProperty_isReduced_yoneda_siteObject B S hS p
   · refine hasEtaleLocalProperty_of_representable B S hS _
-      (fun W : Scheme.{u} => IsLocallyNoetherian W) (p.siteObject B S hS X) (Iso.refl _) ?_
-    change IsLocallyNoetherian (Spec (.of p.carrier))
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) (p.siteObject B S hS X) (Iso.refl _) ?_
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of p.carrier))
     infer_instance
   · rw [Subsingleton.elim z ((p.tautologicalPoint B S hS X).class B S hS
       (yoneda.obj (p.siteObject B S hS X))), pointsMap_fieldMorphism_tautologicalPoint]
@@ -341,7 +343,7 @@ theorem exists_comp_fieldMorphism_eq_of_range_pointsMap_subset_singleton
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : Y ⟶ X) (x : points B S hS X)
     (hf : Set.range (pointsMap B S hS Y f) ⊆ {x})
-    (hred : HasEtaleLocalProperty B S hS Y (fun W : Scheme.{u} => IsReduced W))
+    (hred : HasEtaleLocalProperty B S hS Y (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (p : FieldValuedPoint B S hS X) (hpx : p.class B S hS X = x)
     (hmono : Mono (fieldMorphism B S hS X p))
     (hqc : IsQuasiCompact B S hS (fieldMorphism B S hS X p)) :
@@ -476,7 +478,7 @@ theorem exists_isResidualSpaceAt_comp_fieldMorphism_eq_of_isDecentSpace
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : Y ⟶ X) (x : points B S hS X)
     (hf : Set.range (pointsMap B S hS Y f) ⊆ {x})
-    (hred : HasEtaleLocalProperty B S hS Y (fun W : Scheme.{u} => IsReduced W))
+    (hred : HasEtaleLocalProperty B S hS Y (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (hdecent : IsDecentSpace B S hS X) :
     ∃ p : FieldValuedPoint B S hS X,
       IsResidualSpaceAt B S hS X x (fieldMorphism B S hS X p) ∧
@@ -490,3 +492,4 @@ theorem exists_isResidualSpaceAt_comp_fieldMorphism_eq_of_isDecentSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

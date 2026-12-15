@@ -7,6 +7,7 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGraded
 public import StacksFrontier.CategoryTheory.Triangulated.DerivedLimitCompatibleFamily
 
 /- Keep the admissible-sequence convention previously supplied by the global instance. -/
+namespace Stacks
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 /-!
@@ -54,11 +55,12 @@ sections of `ℬ` jointly detect zero objects
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Pretriangulated
+open _root_.CategoryTheory Opposite Limits Pretriangulated
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule.Chaotic
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 
@@ -72,14 +74,14 @@ theorem isZero_derivedClass_of_forall_isZero_sectionClass (M : DifferentialGrade
     (h : ∀ U : Cᵒᵖ, IsZero (sectionClass M U)) : IsZero (derivedClass A M) := by
   have hq : QuasiIso (0 : M ⟶ M).toHomologicalComplex :=
     quasiIso_of_forall_isIso_derivedSections_map A 0 fun U =>
-      _root_.DifferentialGradedModule.isIso_of_isZero_endo
+      DifferentialGradedModule.isIso_of_isZero_endo
         ((h U).of_iso (derivedSectionsIsoSectionClass A U M)) _
   have hW : quasiIsomorphisms.{u, u, u} A ((HomotopyCategory.quotient A).map (0 : M ⟶ M)) :=
     (quasiIsomorphisms_quotient_map_iff 0).2 hq
   have hiso : IsIso ((toDerivedCategory.{u, u, u} A).map
       ((HomotopyCategory.quotient A).map (0 : M ⟶ M))) :=
     Localization.inverts _ (quasiIsomorphisms.{u, u, u} A) _ hW
-  refine _root_.DifferentialGradedModule.isZero_of_isIso_zero ?_ hiso
+  refine DifferentialGradedModule.isZero_of_isIso_zero ?_ hiso
   rw [Functor.map_zero, Functor.map_zero]
 
 end SheafOfModules.DifferentialGradedModule.Chaotic
@@ -128,11 +130,11 @@ theorem isZero_sectionClass_of_isZero_liftedPowSectionTower_obj_zero {t : ℕ} (
   have hι : ∀ c, ι.toAlgebraHom c = c := fun c =>
     AlgHom.congr_fun (powTransition_self_toAlgebraHom f ht) c
   have hX₀ := isIso_derivedTensorFunctorCounit_app_of_leftOrthogonal
-    (flip (liftedPowSectionModule f ht 𝓜 0)) _ (leftOrthogonal_restrictedRegularOpp ι hι)
+    (Bimodule.flip (liftedPowSectionModule f ht 𝓜 0)) _ (leftOrthogonal_restrictedRegularOpp ι hι)
   have h1 : IsZero ((quasiIsomorphisms' (degreeZero R R)).Q.obj
       ((toHomotopyCategory (degreeZero R R)).obj
         (restrictScalars (baseHom (powAlgebra f (t + 0))) (liftedPowSectionModule f ht 𝓜 0)))) :=
-    (h.of_iso (derivedTensorPlainIso (flip (liftedPowSectionModule f ht 𝓜 0))
+    (h.of_iso (derivedTensorPlainIso (Bimodule.flip (liftedPowSectionModule f ht 𝓜 0))
       (restrictedRegularOpp ι) hX₀).symm).of_iso
       ((quasiIsomorphisms' (degreeZero R R)).Q.mapIso ((toHomotopyCategory (degreeZero R R)).mapIso
         (flipRestrictedRegularSelfIso ι hι (liftedPowSectionModule f ht 𝓜 0)))).symm
@@ -164,7 +166,7 @@ theorem isZero_of_qc_of_isZero_derivedGlobalSections_of_baseTower
           ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj 𝓜))) →
       ∀ [HasProduct fun n : ℕ => (liftedPowBaseTensorTower f ht 𝓜).obj (op n)]
         (K' : derivedCategory' (degreeZero R R)),
-        IsDerivedLimit (liftedPowBaseTensorTower f ht 𝓜) K' → IsZero K')
+        CategoryTheory.Pretriangulated.IsDerivedLimit (liftedPowBaseTensorTower f ht 𝓜) K' → IsZero K')
     {M : SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u}
       (liftedPowSheafAlgebra.{u} f)}
     (hM : SheafOfModules.DifferentialGradedModule.Chaotic.QC _ M)
@@ -176,8 +178,8 @@ theorem isZero_of_qc_of_isZero_derivedGlobalSections_of_baseTower
   refine isZero_derivedClass_of_forall_isZero_sectionClass _ 𝓜 fun U => ?_
   obtain ⟨⟨m⟩⟩ := U
   have ht : 1 ≤ m + 1 := Nat.le_add_left 1 m
-  obtain ⟨K, hK⟩ := exists_isDerivedLimit (liftedPowSectionTower f ht 𝓜)
-  obtain ⟨K', hK'⟩ := exists_isDerivedLimit (liftedPowBaseTensorTower f ht 𝓜)
+  obtain ⟨K, hK⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (liftedPowSectionTower f ht 𝓜)
+  obtain ⟨K', hK'⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (liftedPowBaseTensorTower f ht 𝓜)
   obtain ⟨e⟩ := nonempty_iso_of_isDerivedLimit_powKoszulTensorBalance_of_strict f ht
     (liftedPowSectionBimoduleSystem f ht 𝓜) K K' hK hK'
   have hK0 : IsZero K := (hT2 ht 𝓜 h K' hK').of_iso e
@@ -187,3 +189,4 @@ theorem isZero_of_qc_of_isZero_derivedGlobalSections_of_baseTower
 end Koszul
 
 end
+end Stacks

@@ -44,11 +44,13 @@ extension itself and once to the given sheaf. The transport is
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
@@ -78,7 +80,7 @@ theorem exists_map_eq_of_iso (R : C ⥤ D) {H₁ H₂ G₁ G₂ : C} (ε₁ : H�
 
 end Transport
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The extension of a limit preserving sheaf on the site -/
 
@@ -160,8 +162,8 @@ theorem full_limitPreservingRestriction (τ : CoveringTopology) {P : ObjectPrope
 
 /-- **Fullness of the restriction functor of Stacks 0GE3** for the locally Noetherian subcategory
 of a locally Noetherian base. -/
-theorem full_limitPreservingRestriction_noetherian (τ : CoveringTopology) {S : Scheme.{u}}
-    [IsLocallyNoetherian S] :
+theorem full_limitPreservingRestriction_noetherian (τ : CoveringTopology) {S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian S] :
     (limitPreservingRestriction (P := IsLocallyNoetherianOver (S := S)) τ
       (hasCoveringPullbacks_isLocallyNoetherianOver τ)).Full :=
   full_limitPreservingRestriction τ hasAffineOpens_isLocallyNoetherianOver
@@ -180,7 +182,7 @@ existence statement of Stacks 0EUW together with the sheaf property of the exten
 Stacks 0GDW, and fullness is the functoriality of that extension. -/
 @[stacks 0GE3]
 theorem isEquivalence_limitPreservingRestriction_noetherian (τ : CoveringTopology)
-    {S : Scheme.{u}} [IsLocallyNoetherian S] :
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] :
     (limitPreservingRestriction (P := IsLocallyNoetherianOver (S := S)) τ
       (hasCoveringPullbacks_isLocallyNoetherianOver τ)).IsEquivalence where
   faithful := faithful_limitPreservingRestriction_noetherian τ
@@ -190,3 +192,4 @@ theorem isEquivalence_limitPreservingRestriction_noetherian (τ : CoveringTopolo
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

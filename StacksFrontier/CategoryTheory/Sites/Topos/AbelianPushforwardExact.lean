@@ -105,7 +105,7 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 /-- A functor out of a category in which every epimorphism is regular which commutes with
 coequalizers preserves epimorphisms: an epimorphism is the coequalizer of a pair, and its image
 is then the coequalizer of the image of that pair, hence an epimorphism. -/
-theorem preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair
+theorem _root_.Stacks.CategoryTheory.Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair
     [IsRegularEpiCategory A] [PreservesColimitsOfShape WalkingParallelPair F] :
     F.PreservesEpimorphisms where
   preserves {X Y} f hf := by
@@ -118,7 +118,7 @@ theorem preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair
 /-- A functor commuting with pushouts preserves epimorphisms: `f` is an epimorphism exactly when
 the square with both legs `f` and both coprojections the identity is a pushout square, and that
 description is preserved. -/
-theorem preservesEpimorphisms_of_preservesColimitsOfShape_walkingSpan
+theorem _root_.Stacks.CategoryTheory.Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingSpan
     [PreservesColimitsOfShape WalkingSpan F] : F.PreservesEpimorphisms where
   preserves {X Y} f hf := by
     let : Epi f := hf
@@ -146,7 +146,7 @@ group operations, apply the geometric direct image, and read the resulting opera
 sections again. -/
 noncomputable def abelianPushforward :
     Sheaf J AddCommGrpCat.{w} ⥤ Sheaf K AddCommGrpCat.{w'} :=
-  Sites.AbelianSheaf.internalSheaf J ⋙ commGrpPushforward J f ⋙ Sites.AbelianSheaf.externalSheaf K
+  CategoryTheory.Sites.AbelianSheaf.internalSheaf J ⋙ commGrpPushforward J f ⋙ CategoryTheory.Sites.AbelianSheaf.externalSheaf K
 
 /-- **Stacks 00YR for abelian sheaves, direct-image form.** Forgetting the abelian-group
 operations recovers the geometric direct image, naturally in the sheaf. As for the inverse
@@ -159,9 +159,9 @@ noncomputable def abelianPushforward_forgetIso :
 functors induced on commutative group objects by the geometric adjunction `f⁻¹ ⊣ f_*`, read
 through the identification of abelian sheaves with commutative group objects. -/
 noncomputable def abelianInverseImageAdjPushforward :
-    Sites.abelianInverseImage f ⊣ abelianPushforward J f :=
-  ((Sites.AbelianSheaf.equivalence K).toAdjunction.comp (commGrpAdjunction J f)).comp
-    (Sites.AbelianSheaf.equivalence J).symm.toAdjunction
+    CategoryTheory.Sites.abelianInverseImage f ⊣ abelianPushforward J f :=
+  ((CategoryTheory.Sites.AbelianSheaf.equivalence K).toAdjunction.comp (commGrpAdjunction J f)).comp
+    (CategoryTheory.Sites.AbelianSheaf.equivalence J).symm.toAdjunction
 
 /-- The direct image of abelian sheaves preserves all limits, being a right adjoint; in
 particular it is left exact. This needs none of the four alternatives of Stacks 04DB. -/
@@ -264,8 +264,8 @@ theorem abelianPushforward_exact [HasSheafify J (Type w)]
   · exact preservesEpimorphisms_abelianPushforward J f h
   · exact h
   all_goals refine preservesEpimorphisms_abelianPushforward J f ?_
-  · exact Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair _
-  · exact Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingSpan _
+  · exact CategoryTheory.Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingParallelPair _
+  · exact CategoryTheory.Functor.preservesEpimorphisms_of_preservesColimitsOfShape_walkingSpan _
 
 end Exactness
 

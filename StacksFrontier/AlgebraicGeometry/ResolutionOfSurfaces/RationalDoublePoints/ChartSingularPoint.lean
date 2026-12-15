@@ -34,13 +34,15 @@ elements, so that `A'_{𝔪'}`, of dimension two, would be regular.
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An element `f = a p + b q` of a maximal ideal `I = (p, q)` with `a ∉ I` generates `I` together
 with `q`, modulo `I²`. -/
@@ -296,3 +298,4 @@ end Chart
 end AlgebraicGeometry
 
 end
+end Stacks

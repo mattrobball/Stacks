@@ -66,10 +66,11 @@ of the single ring `C` at `(W, K_{A/R} ⊗ᴸ_A C, C')`.  The latter is
 * [Stacks Project, Tag 0DHV](https://stacks.math.columbia.edu/tag/0DHV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -189,3 +190,4 @@ end
 end Dualizing
 
 end
+end Stacks

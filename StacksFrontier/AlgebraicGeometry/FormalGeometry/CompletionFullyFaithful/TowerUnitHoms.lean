@@ -144,10 +144,10 @@ public def unitSection {A : Scheme.{u}} (g : A ⟶ Z) :
 /-- The unit section is the pullback of the unit of `Γ(Z, ⊤)` on global sections. -/
 public theorem unitSection_eq {A : Scheme.{u}} (g : A ⟶ Z) :
     unitSection g =
-      pullbackGlobalSections g (SheafOfModules.unit Z.ringCatSheaf)
+      AlgebraicGeometry.pullbackGlobalSections g (SheafOfModules.unit Z.ringCatSheaf)
         (1 : Γ(Z, (⊤ : Z.Opens))) :=
   (ConcreteCategory.congr_hom
-    (pullbackGlobalSections_eq_unit g (SheafOfModules.unit Z.ringCatSheaf)) _).symm
+    (AlgebraicGeometry.pullbackGlobalSections_eq_unit g (SheafOfModules.unit Z.ringCatSheaf)) _).symm
 
 /-- The global section a morphism out of the pulled-back structure sheaf names is its value at
 the unit section. -/
@@ -164,11 +164,11 @@ public theorem pullbackObjFactorIso_pullbackGlobalSections (M : Z.Modules)
     {A B : Scheme.{u}} {a : A ⟶ Z} {b : B ⟶ Z} (g : A ⟶ B) (hg : g ≫ b = a)
     (y : Γ(M, (⊤ : Z.Opens))) :
     (pullbackObjFactorIso M g hg).hom.app ⊤
-        (pullbackGlobalSections g ((Scheme.Modules.pullback b).obj M)
-          (pullbackGlobalSections b M y)) =
-      pullbackGlobalSections a M y := by
+        (AlgebraicGeometry.pullbackGlobalSections g ((Scheme.Modules.pullback b).obj M)
+          (AlgebraicGeometry.pullbackGlobalSections b M y)) =
+      AlgebraicGeometry.pullbackGlobalSections a M y := by
   subst hg
-  have h := ConcreteCategory.congr_hom (pullbackGlobalSections_comp_hom g b M) y
+  have h := ConcreteCategory.congr_hom (AlgebraicGeometry.pullbackGlobalSections_comp_hom g b M) y
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
@@ -178,30 +178,30 @@ the previous lemma at the structure sheaf and the unit section. -/
 public theorem unitSection_pullbackObjFactorIso {A B : Scheme.{u}} {a : A ⟶ Z} {b : B ⟶ Z}
     (g : A ⟶ B) (hg : g ≫ b = a) :
     (pullbackObjFactorIso (SheafOfModules.unit Z.ringCatSheaf) g hg).inv.app ⊤ (unitSection a) =
-      pullbackGlobalSections g
+      AlgebraicGeometry.pullbackGlobalSections g
         ((Scheme.Modules.pullback b).obj (SheafOfModules.unit Z.ringCatSheaf))
         (unitSection b) := by
   have h1 : (pullbackObjFactorIso (SheafOfModules.unit Z.ringCatSheaf) g hg).hom.app ⊤
-        (pullbackGlobalSections g
+        (AlgebraicGeometry.pullbackGlobalSections g
           ((Scheme.Modules.pullback b).obj (SheafOfModules.unit Z.ringCatSheaf))
           (unitSection b)) =
       unitSection a :=
     (congrArg (fun y => (pullbackObjFactorIso (SheafOfModules.unit Z.ringCatSheaf) g hg).hom.app ⊤
-        (pullbackGlobalSections g
+        (AlgebraicGeometry.pullbackGlobalSections g
           ((Scheme.Modules.pullback b).obj (SheafOfModules.unit Z.ringCatSheaf)) y))
       (unitSection_eq b)).trans
       ((pullbackObjFactorIso_pullbackGlobalSections (SheafOfModules.unit Z.ringCatSheaf) g hg
         (1 : Γ(Z, (⊤ : Z.Opens)))).trans (unitSection_eq a).symm)
   have h2 : (pullbackObjFactorIso (SheafOfModules.unit Z.ringCatSheaf) g hg).inv.app ⊤
         ((pullbackObjFactorIso (SheafOfModules.unit Z.ringCatSheaf) g hg).hom.app ⊤
-          (pullbackGlobalSections g
+          (AlgebraicGeometry.pullbackGlobalSections g
             ((Scheme.Modules.pullback b).obj (SheafOfModules.unit Z.ringCatSheaf))
             (unitSection b))) =
-      pullbackGlobalSections g
+      AlgebraicGeometry.pullbackGlobalSections g
         ((Scheme.Modules.pullback b).obj (SheafOfModules.unit Z.ringCatSheaf))
         (unitSection b) :=
     congrArg (fun χ => Scheme.Modules.Hom.app χ ⊤
-        (pullbackGlobalSections g
+        (AlgebraicGeometry.pullbackGlobalSections g
           ((Scheme.Modules.pullback b).obj (SheafOfModules.unit Z.ringCatSheaf))
           (unitSection b)))
       (pullbackObjFactorIso (SheafOfModules.unit Z.ringCatSheaf) g hg).hom_inv_id
@@ -220,13 +220,13 @@ public theorem unitPullbackHomEquiv_pullbackHomMap (E : Z.Modules)
     unitPullbackHomEquiv a ((Scheme.Modules.pullback a).obj E)
         (pullbackHomMap (SheafOfModules.unit Z.ringCatSheaf) E g hg φ) =
       (pullbackObjFactorIso E g hg).hom.app ⊤
-        (pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E)
+        (AlgebraicGeometry.pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E)
           (unitPullbackHomEquiv b ((Scheme.Modules.pullback b).obj E) φ)) :=
   (congrArg (fun z => Scheme.Modules.Hom.app (pullbackObjFactorIso E g hg).hom ⊤
         (Scheme.Modules.Hom.app ((Scheme.Modules.pullback g).map φ) ⊤ z))
       (unitSection_pullbackObjFactorIso g hg)).trans
     (congrArg (fun z => Scheme.Modules.Hom.app (pullbackObjFactorIso E g hg).hom ⊤ z)
-      (pullbackGlobalSections_natural g φ (unitSection b)).symm)
+      (AlgebraicGeometry.pullbackGlobalSections_natural g φ (unitSection b)).symm)
 
 /-! ### The comparison map on global sections against restriction -/
 
@@ -250,10 +250,10 @@ pullbacks. -/
 public theorem pullbackSectionsMap_eq_pullbackGlobalSections {S : Scheme.{u}} (F : S.Modules)
     {X Y : Over S} (g : X ⟶ Y)
     (x : Γ((Scheme.Modules.pullback Y.hom).obj F, (⊤ : Y.left.Opens))) :
-    pullbackSectionsMap F g x =
+    AlgebraicGeometry.pullbackSectionsMap F g x =
       (pullbackObjFactorIso F g.left (Over.w g)).hom.app ⊤
-        (pullbackGlobalSections g.left ((Scheme.Modules.pullback Y.hom).obj F) x) := by
-  have hdef : pullbackSectionsMap F g =
+        (AlgebraicGeometry.pullbackGlobalSections g.left ((Scheme.Modules.pullback Y.hom).obj F) x) := by
+  have hdef : AlgebraicGeometry.pullbackSectionsMap F g =
       ((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
             ((Scheme.Modules.pullback Y.hom).obj F) ≫
           (Scheme.Modules.pushforward g.left).map
@@ -261,7 +261,7 @@ public theorem pullbackSectionsMap_eq_pullbackGlobalSections {S : Scheme.{u}} (F
         ((Scheme.Modules.pullback X.hom).obj F).presheaf.map
           (eqToHom (show (⊤ : X.left.Opens) = g.left ⁻¹ᵁ (⊤ : Y.left.Opens) by simp)).op := rfl
   have hid := pullback_presheaf_mapTop_id X.hom F
-  have hstep : pullbackSectionsMap F g =
+  have hstep : AlgebraicGeometry.pullbackSectionsMap F g =
       ((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
           ((Scheme.Modules.pullback Y.hom).obj F) ≫
         (Scheme.Modules.pushforward g.left).map
@@ -275,7 +275,7 @@ public theorem pullbackSectionsMap_eq_pullbackGlobalSections {S : Scheme.{u}} (F
   exact (ConcreteCategory.congr_hom hstep x).trans
     (congrArg (fun y => Scheme.Modules.Hom.app (pullbackObjFactorIso F g.left (Over.w g)).hom ⊤ y)
       (ConcreteCategory.congr_hom
-        (pullbackGlobalSections_eq_unit g.left ((Scheme.Modules.pullback Y.hom).obj F)) x).symm)
+        (AlgebraicGeometry.pullbackGlobalSections_eq_unit g.left ((Scheme.Modules.pullback Y.hom).obj F)) x).symm)
 
 /-- A morphism `ψ : a^* 𝒪_Z ⟶ a^* ℰ` is the `pullbackHomMap` of `φ` along a factorization
 `g ≫ b = a` as soon as its global section is the transport of that of `φ`. -/
@@ -289,11 +289,11 @@ private theorem eq_pullbackHomMap_of_apply (E : Z.Modules)
     (hs : unitPullbackHomEquiv b ((Scheme.Modules.pullback b).obj E) φ = s)
     (hψ : unitPullbackHomEquiv a ((Scheme.Modules.pullback a).obj E) ψ =
       (pullbackObjFactorIso E g hg).hom.app ⊤
-        (pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E) s)) :
+        (AlgebraicGeometry.pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E) s)) :
     ψ = pullbackHomMap (SheafOfModules.unit Z.ringCatSheaf) E g hg φ :=
   (unitPullbackHomEquiv a ((Scheme.Modules.pullback a).obj E)).injective
     (hψ.trans ((congrArg (fun y => (pullbackObjFactorIso E g hg).hom.app ⊤
-      (pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E) y)) hs).symm.trans
+      (AlgebraicGeometry.pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E) y)) hs).symm.trans
       (unitPullbackHomEquiv_pullbackHomMap E g hg φ).symm))
 
 namespace InfinitesimalTower
@@ -309,7 +309,7 @@ public def unitHomOn (W : Z.Opens) (t : Γ(E, W)) :
     (Scheme.Modules.pullback W.ι).obj (SheafOfModules.unit Z.ringCatSheaf) ⟶
       (Scheme.Modules.pullback W.ι).obj E :=
   (unitPullbackHomEquiv W.ι ((Scheme.Modules.pullback W.ι).obj E)).symm
-    (pullbackSectionsAt W.ι E W.ι_preimage_self t)
+    (AlgebraicGeometry.pullbackSectionsAt W.ι E W.ι_preimage_self t)
 
 /-- **The limit-side identification.** A global section of the pullback of `ℰ` to the `n`-th term
 of the tower is a morphism from the pullback of the structure sheaf to it. -/
@@ -342,7 +342,7 @@ public theorem unitHomAt_sectionsAt {W : Z.Opens} (hW : T.support ⊆ W) (n : �
     Equiv.apply_symm_apply _ _
   exact eq_pullbackHomMap_of_apply E (T.homToOpen hW n) (T.homToOpen_ι hW n) _ _ _
     (Equiv.apply_symm_apply _ _)
-    (h1.trans (pullbackSectionsAt_factor E (T.homToOpen hW n) (T.homToOpen_ι hW n)
+    (h1.trans (AlgebraicGeometry.pullbackSectionsAt_factor E (T.homToOpen hW n) (T.homToOpen_ι hW n)
       W.ι_preimage_self (T.preimage_eq_top hW n) t).symm)
 
 /-- **The colimit-side identification does not see a shrinking of the open.** The morphism named
@@ -355,23 +355,23 @@ public theorem unitHomOn_restrict {W W' : Z.Opens} (h : W' ≤ W) (t : Γ(E, W))
       (leOfHom ((Opens.map W'.ι.base).map (homOfLE h))))
   have h1 : unitPullbackHomEquiv W'.ι ((Scheme.Modules.pullback W'.ι).obj E)
         (unitHomOn E W' (E.presheaf.map (homOfLE h).op t)) =
-      pullbackSectionsAt W'.ι E W'.ι_preimage_self (E.presheaf.map (homOfLE h).op t) :=
+      AlgebraicGeometry.pullbackSectionsAt W'.ι E W'.ι_preimage_self (E.presheaf.map (homOfLE h).op t) :=
     Equiv.apply_symm_apply _ _
   exact eq_pullbackHomMap_of_apply E (Z.homOfLE h) (Z.homOfLE_ι h) _ _ _
     (Equiv.apply_symm_apply _ _)
-    (h1.trans ((pullbackSectionsAt_restrict W'.ι E h haV W'.ι_preimage_self t).trans
-      (pullbackSectionsAt_factor E (Z.homOfLE h) (Z.homOfLE_ι h) W.ι_preimage_self haV t).symm))
+    (h1.trans ((AlgebraicGeometry.pullbackSectionsAt_restrict W'.ι E h haV W'.ι_preimage_self t).trans
+      (AlgebraicGeometry.pullbackSectionsAt_factor E (Z.homOfLE h) (Z.homOfLE_ι h) W.ι_preimage_self haV t).symm))
 
 /-- **The limit-side identification commutes with the transition maps.** The morphism named by the
 restriction of a global section from the `m`-th to the `n`-th term of the tower is the restriction
 of the morphism it names. -/
 public theorem unitHomAt_trans (n m : ℕ) (hnm : n ≤ m)
     (x : Γ((Scheme.Modules.pullback (T.obj m).hom).obj E, ⊤)) :
-    T.unitHomAt E n (pullbackSectionsMap E (T.trans n m hnm) x) =
+    T.unitHomAt E n (AlgebraicGeometry.pullbackSectionsMap E (T.trans n m hnm) x) =
       T.homTrans (SheafOfModules.unit Z.ringCatSheaf) E n m hnm (T.unitHomAt E m x) := by
   have h1 : unitPullbackHomEquiv (T.obj n).hom ((Scheme.Modules.pullback (T.obj n).hom).obj E)
-      (T.unitHomAt E n (pullbackSectionsMap E (T.trans n m hnm) x)) =
-      pullbackSectionsMap E (T.trans n m hnm) x := Equiv.apply_symm_apply _ _
+      (T.unitHomAt E n (AlgebraicGeometry.pullbackSectionsMap E (T.trans n m hnm) x)) =
+      AlgebraicGeometry.pullbackSectionsMap E (T.trans n m hnm) x := Equiv.apply_symm_apply _ _
   exact eq_pullbackHomMap_of_apply E (T.trans n m hnm).left (Over.w (T.trans n m hnm)) _ _ _
     (Equiv.apply_symm_apply _ _)
     (h1.trans (pullbackSectionsMap_eq_pullbackGlobalSections E (T.trans n m hnm) x))

@@ -525,7 +525,7 @@ private theorem krullDim_localization_quotient_eq
 
 section ExtendScalars
 
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 /-- Extension of scalars to a localization agrees with the localized-module functor. -/
 private noncomputable def extendScalarsLocalizedIso {R : Type u} [CommRing R]
@@ -575,7 +575,7 @@ private theorem isGE_derivedSectionsWithSupportInPlus
     ((derivedSectionsWithSupportInPlus.{u, v} A T).obj K).IsGE 0 := by
   have : EnoughInjectives (ModuleCat.{max u v} A) := ModuleCat.enoughInjectives A
   change ((sectionsWithSupportInFunctor.{u, v} A T).rightDerivedFunctorPlus.obj K).IsGE 0
-  exact Functor.isGE_rightDerivedFunctorPlus_obj _ K 0
+  exact CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ K 0
 
 /-- The derived depth is infinite when the local cohomology vanishes in every degree. -/
 private theorem plusDepth_eq_top_of_isZero

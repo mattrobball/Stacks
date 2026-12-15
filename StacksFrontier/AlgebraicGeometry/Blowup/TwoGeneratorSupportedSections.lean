@@ -97,7 +97,7 @@ variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A
 comparison of chart rings is bijective.** Over `D₊(s)` the morphism `Proj.map f` is, up to the
 two chart identifications, `Spec` of the induced map `A_(s) ⟶ B_(f s)` of degree-zero
 localizations. -/
-theorem isIso_map_restrict_basicOpen_of_bijective_awayMap (f : 𝒜 →+*ᵍ ℬ)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isIso_map_restrict_basicOpen_of_bijective_awayMap (f : 𝒜 →+*ᵍ ℬ)
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f) {i : ℕ}
     (hi : 0 < i) (s : A) (hs : s ∈ 𝒜 i)
     (hbij : Function.Bijective (HomogeneousLocalization.Away.map f s)) :
@@ -318,7 +318,7 @@ theorem bijective_awayMap_chartElt (i : Fin 2) :
     Function.Bijective (HomogeneousLocalization.Away.map (reesQuotPresentation A f₁ f₂)
       (chartElt A f₁ f₂ i)) :=
   ⟨injective_awayMap_chartElt A f₁ f₂ i,
-    Proj.away_map_surjective_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂)
+    AlgebraicGeometry.Proj.away_map_surjective_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂)
       (chartElt_mem A f₁ f₂ i)⟩
 
 end Graded
@@ -331,7 +331,7 @@ theorem isIso_blowUpSpecToModification_restrict_basicOpen (i : Fin 2) :
     IsIso (blowUpSpecToModification A f₁ f₂ ∣_
       Proj.basicOpen (modificationGrading A f₁ f₂) (chartElt A f₁ f₂ i)) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
-  exact Proj.isIso_map_restrict_basicOpen_of_bijective_awayMap (reesQuotPresentation A f₁ f₂) _
+  exact AlgebraicGeometry.Proj.isIso_map_restrict_basicOpen_of_bijective_awayMap (reesQuotPresentation A f₁ f₂) _
     Nat.one_pos _ (chartElt_mem A f₁ f₂ i) (bijective_awayMap_chartElt A f₁ f₂ i)
 
 /-! ### The two charts cover the complement of the exceptional subscheme -/
@@ -396,7 +396,7 @@ theorem modificationToBase_preimage_basicOpen (a : A) :
       Proj.toSpecZero (modificationGrading A f₁ f₂) ⁻¹ᵁ
         (Spec.map (CommRingCat.ofHom (twoGeneratorSquare A f₁ f₂).baseMap) ⁻¹ᵁ
           PrimeSpectrum.basicOpen a) := rfl
-  rw [hcomp, SpecMap_preimage_basicOpen, Proj.toSpecZero_preimage_basicOpen]
+  rw [hcomp, SpecMap_preimage_basicOpen, AlgebraicGeometry.Proj.toSpecZero_preimage_basicOpen]
   exact congrArg _ ((twoGeneratorSquare A f₁ f₂).baseMap_apply a)
 
 /-- The support of the ideal sheaf of the centre is the zero locus of `(f₁,f₂)`. -/
@@ -438,7 +438,7 @@ theorem isIso_morphismRestrict_of_le {Y Z : Scheme.{u}} (g : Y ⟶ Z) {W W' : Z.
 theorem isIso_morphismRestrict_of_le_sup {Y Z : Scheme.{u}} (g : Y ⟶ Z) {W W₀ W₁ : Z.Opens}
     (hle : (W : Set Z) ⊆ (W₀ : Set Z) ∪ (W₁ : Set Z)) (h0 : IsIso (g ∣_ W₀))
     (h1 : IsIso (g ∣_ W₁)) : IsIso (g ∣_ W) := by
-  refine isIso_morphismRestrict_of_iSup g W
+  refine AlgebraicGeometry.isIso_morphismRestrict_of_iSup g W
     (fun j : ULift.{u} (Fin 2) => W.ι ⁻¹ᵁ ![W₀, W₁] j.down) ?_ ?_
   · rw [eq_top_iff]
     intro y _
@@ -526,7 +526,7 @@ pushforward of that of the blowup; and the blowup has no sections supported on i
 subscheme, that being an effective Cartier divisor. -/
 theorem supportedSectionsIdeal_eq_ker_blowUpSpecToModification :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    supportedSectionsIdeal
+    AlgebraicGeometry.supportedSectionsIdeal
         (((centerIdealSheaf A f₁ f₂).comap (modificationToBase A f₁ f₂)).support :
           Set (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂))) =
       (blowUpSpecToModification A f₁ f₂).ker := by
@@ -548,10 +548,10 @@ theorem supportedSectionsIdeal_eq_ker_blowUpSpecToModification :
         Set (Stacks.Blowup.blowUpSpec (centerIdeal A f₁ f₂))) := by
     conv_rhs => rw [← hcomap, Scheme.IdealSheafData.support_comap,
       TopologicalSpace.Closeds.coe_preimage]
-  rw [← supportedSectionsIdeal_map_of_restrict_isIso (blowUpSpecToModification A f₁ f₂) _
+  rw [← AlgebraicGeometry.supportedSectionsIdeal_map_of_restrict_isIso (blowUpSpecToModification A f₁ f₂) _
       ((centerIdealSheaf A f₁ f₂).comap (modificationToBase A f₁ f₂)).support.isClosed
       (isIso_blowUpSpecToModification_restrict_compl_support A f₁ f₂),
-    hpre, supportedSectionsIdeal_eq_bot_of_isEffectiveCartierDivisor _ hEff,
+    hpre, AlgebraicGeometry.supportedSectionsIdeal_eq_bot_of_isEffectiveCartierDivisor _ hEff,
     Scheme.IdealSheafData.map_bot]
 
 /-- **Condition (4) in the definition of an almost blowup square, for the two-generator square.**
@@ -560,7 +560,7 @@ supported on the exceptional subscheme leaves the blowup of `Spec A` in `(f₁,f
 over `Spec A`. -/
 theorem nonempty_over_iso_supportedSectionsIdeal :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    Nonempty (Over.mk ((supportedSectionsIdeal
+    Nonempty (Over.mk ((AlgebraicGeometry.supportedSectionsIdeal
           (((centerIdealSheaf A f₁ f₂).comap (modificationToBase A f₁ f₂)).support :
             Set (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)))).subschemeι ≫
         modificationToBase A f₁ f₂) ≅
@@ -622,7 +622,7 @@ theorem isAlmostBlowUpSquare_twoGeneratorSquare :
   have : IsClosedImmersion (centerToBase A f₁ f₂) :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have hker : (centerToBase A f₁ f₂).ker = centerIdealSheaf A f₁ f₂ :=
-    ker_Spec_map_quotient_mk (centerIdeal A f₁ f₂)
+    AlgebraicGeometry.ker_Spec_map_quotient_mk (centerIdeal A f₁ f₂)
   rw [← hker]
   exact ⟨Over.isoMk (asIso (centerToBase A f₁ f₂).toImage) (by simp)⟩
 

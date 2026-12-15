@@ -41,19 +41,21 @@ rings; that is the form in which the ideals `ℐ(V)` of an
 * [Stacks Project, Tag 01YB](https://stacks.math.columbia.edu/tag/01YB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Algebraization (mem_submodule_of_affine)
 open Stacks.AlgebraicGeometry.IdealPowerSmul
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Morphisms of modules preserve ideal multiples of sections -/
 
@@ -64,7 +66,7 @@ theorem mem_smul_top_app {F C : X.Modules} (π : F ⟶ C) (V : X.Opens)
     (hx : x ∈ I • (⊤ : Submodule Γ(X, V) Γ(F, V))) :
     π.app V x ∈ I • (⊤ : Submodule Γ(X, V) Γ(C, V)) := by
   refine Submodule.smul_induction_on hx (fun a ha z _ => ?_) (fun z w hz hw => ?_)
-  · rw [Scheme.Modules.Hom.app_smul]
+  · rw [AlgebraicGeometry.Scheme.Modules.Hom.app_smul]
     exact Submodule.smul_mem_smul ha Submodule.mem_top
   · rw [map_add]
     exact Submodule.add_mem _ hz hw
@@ -125,3 +127,4 @@ lemma idealPowSmulMap_comp_ι (J : X.IdealSheafData) (n : ℕ) {A F : X.Modules}
 end AlgebraicGeometry
 
 end
+end Stacks

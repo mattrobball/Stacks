@@ -75,15 +75,17 @@ representable by algebraic spaces is Deligne–Mumford.
 * [Stacks Project, Tag 0CIA](https://stacks.math.columbia.edu/tag/0CIA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space over `S`, read as an algebraic stack over `S`, is Deligne–Mumford over
 `S`.** Its structure 1-morphism goes from something representable by an algebraic space into an
@@ -100,7 +102,7 @@ theorem isDMOver_algebraicSpaceStack (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
       (Stack.structureMorphism.{u, w} B S hS
         (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ)).hom)
 
-variable (hT : B.Contains (⊤_ Scheme.{u}))
+variable (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An algebraic space over `S`, read as an algebraic stack over `S`, is Deligne–Mumford.**
 The absolute form of `AlgebraicGeometry.Stack.AlgebraicStacks.isDMOver_algebraicSpaceStack`,
@@ -183,3 +185,4 @@ theorem isDeligneMumfordStack_twoFibreProduct_algebraicSpace
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

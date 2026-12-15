@@ -86,7 +86,7 @@ degrees `0 ≤ j < c` the source names, because the negative ones are
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.Perfect.GysinLocalCohomology
@@ -95,7 +95,7 @@ namespace Stacks.DeRham.CohomologicalGysin
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance high]
@@ -109,7 +109,7 @@ local instance moduleSheavesHasDerivedCategoryConormal (X : RingedSpace.{u, u}) 
 
 section Conormal
 
-open AlgebraicGeometry.Scheme.Hom Stacks.Gysin
+open _root_.AlgebraicGeometry.Scheme.Hom Stacks.Gysin
 open scoped AlgebraicGeometry
 
 variable {Z X S : Scheme.{u}}
@@ -181,9 +181,9 @@ def conormalGysinTargetIso (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c
         (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
           i.isClosedEmbedding.isClosed_range (c : ℤ)
           ((singleFunctor _ (0 : ℤ)).obj
-            (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) :=
   (supportCohomologySheafFunctorIso (isClosed_range_base i) (c : ℤ)).app
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
 
 /-! ### Tag 0G8A at the Gysin map of Tag 0G86 -/
 
@@ -245,11 +245,11 @@ def gysinHodgeFormsMapOfConormalRank (i : Z ⟶ X) [IsClosedImmersion i]
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
     (q : ℕ) :
-    Hgroup Z.ringCatSheaf ⊤ q (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+    Hgroup Z.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
       Hgroup X.ringCatSheaf ⊤ (q + c)
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
   gysinHodgeFormsMap i π c p hvan
     (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q
 

@@ -39,9 +39,10 @@ is bijective (Stacks 08JJ, the form of Stacks 08DQ at a ringed site). Combined w
 * [Stacks Project, Lemma 20.50.9 (Tag 09JC)](https://stacks.math.columbia.edu/tag/09JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
@@ -150,3 +151,4 @@ theorem derivedDualHomFromStructureSheafEquiv_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

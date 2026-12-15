@@ -61,9 +61,10 @@ isomorphisms, and `Deformation.Artin.fiberSquareComparison` is where it is assem
 * [Stacks Project, Tag 07Y8](https://stacks.math.columbia.edu/tag/07Y8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -77,7 +78,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Limits.CategoricalPullback.π₂
 
 variable {C : Type u} [Category.{v} C] {X : Type w} [Category X]
-variable (q : X ⥤ C) (c : q.ChoiceOfPullbacks)
+variable (q : X ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
 variable (h : f ≫ i = g ≫ j)
 
@@ -138,3 +139,4 @@ public theorem full_fiberSquareComparison_of_exists_homMap
 end Deformation.Artin
 
 end
+end Stacks

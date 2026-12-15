@@ -56,13 +56,15 @@ for the statements of `CurveAffineOrHProjective.Basic`.
 * [Stacks Project, Tag 0A23](https://stacks.math.columbia.edu/tag/0A23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -73,14 +75,14 @@ polynomial ring in one variable is an algebra of finite type over the field, and
 `AlgebraicGeometry.LocallyOfFiniteType` is the ring-hom property `RingHom.FiniteType` read on
 `Spec`. -/
 public theorem locallyOfFiniteType_specPolynomial :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr inferInstance
 
 /-- **The affine line over a field has dimension one.** The topological Krull dimension of the
 spectrum of a ring is the ring's Krull dimension, and `dim k[T] = dim k + 1 = 1`. -/
 public theorem topologicalKrullDim_specPolynomial :
-    topologicalKrullDim (Spec (CommRingCat.of (Polynomial k))) = 1 := by
+    topologicalKrullDim (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))) = 1 := by
   change topologicalKrullDim (PrimeSpectrum (Polynomial k)) = 1
   rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
     Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
@@ -94,7 +96,7 @@ dimension one by `topologicalKrullDim_specPolynomial`.
 This is the first inhabitant of `AlgebraicGeometry.IsCurve` ([Stacks, Tag 0A23]) in this
 repository, and so the first evidence that any statement quantified over curves says anything. -/
 public theorem isCurve_specPolynomial :
-    IsCurve k (Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) := by
+    IsCurve k (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) := by
   have := locallyOfFiniteType_specPolynomial k
   refine (isCurve_iff k _).mpr ⟨⟨⟩, ?_⟩
   exact topologicalKrullDim_specPolynomial k
@@ -104,9 +106,9 @@ public theorem isCurve_specPolynomial :
 /-- **Relative projective space is H-projective over its base**, by the identity closed
 immersion. This is the cheapest witness that the right-hand alternative of [Stacks, Tag 0A27] is
 satisfiable at all: the existential it asserts is not empty. -/
-public theorem exists_isClosedImmersion_projectiveSpaceOver_self (n : ℕ) (S : Scheme.{u}) :
+public theorem exists_isClosedImmersion_projectiveSpaceOver_self (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     ∃ (m : ℕ) (i : projectiveSpaceOver n S ⟶ projectiveSpaceOver m S),
-      IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver m S ↘ S)
+      AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver m S ↘ S)
         = (projectiveSpaceOver n S ↘ S) :=
   ⟨n, 𝟙 _, inferInstance, by simp⟩
 
@@ -118,10 +120,10 @@ preceding [Stacks, Tag 0A27]).
 So the left-hand alternative of [Stacks, Tag 0A27] holds here and the right-hand one fails:
 the disjunction is not secretly forced to its projective side. -/
 public theorem not_exists_isClosedImmersion_projectiveSpaceOver_specPolynomial :
-    ¬ ∃ (n : ℕ) (i : Spec (CommRingCat.of (Polynomial k)) ⟶
-          projectiveSpaceOver n (Spec (CommRingCat.of k))),
-        IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
-          Spec (CommRingCat.of k)) = Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) :=
+    ¬ ∃ (n : ℕ) (i : AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k)) ⟶
+          projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of k))),
+        AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) ↘
+          AlgebraicGeometry.Spec (CommRingCat.of k)) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) :=
   fun ⟨_, i, hi, h⟩ =>
     have := isCurve_specPolynomial k
     have := hi
@@ -168,18 +170,18 @@ So that step is not vacuous: its hypothesis set has a model, exhibited here rath
 for. The affineness in the conclusion is obtained *through* that theorem, not from the basic open
 being affine, which is what makes this a real test of it. -/
 public theorem isAffine_toScheme_of_notMem_originPolynomial
-    (V : (Spec (CommRingCat.of (Polynomial k))).Opens) (hV : originPolynomial k ∉ V)
-    (U : (Spec (CommRingCat.of (Polynomial k))).Opens)
-    (hU : (U : Set (Spec (CommRingCat.of (Polynomial k))))
+    (V : (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).Opens) (hV : originPolynomial k ∉ V)
+    (U : (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).Opens)
+    (hU : (U : Set (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))))
       = ({originPolynomial k} : Set (PrimeSpectrum (Polynomial k)))ᶜ)
-    (hUaff : IsAffineOpen U) : IsAffine V.toScheme := by
+    (hUaff : AlgebraicGeometry.IsAffineOpen U) : AlgebraicGeometry.IsAffine V.toScheme := by
   have := isCurve_specPolynomial k
   have : CompactSpace V.toScheme :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact _)
   refine isAffine_of_isOpenImmersion_of_isAffineOpen_compl_singleton k
-    (g := Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) V.ι
+    (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) V.ι
     (x := originPolynomial k) ?_ hU hUaff
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   exact hV
 
 /-- **The hypotheses of `isAffine_of_isOpenImmersion_of_isAffineOpen_compl_singleton` have a
@@ -192,10 +194,10 @@ Compactness of `V` comes from the spectrum of a Noetherian ring being a Noetheri
 from `V` being a basic open and hence affine, so the affineness in the conclusion is genuinely
 produced by the theorem rather than assumed. -/
 public theorem exists_isAffine_compl_originPolynomial :
-    ∃ U V : (Spec (CommRingCat.of (Polynomial k))).Opens,
-      (U : Set (Spec (CommRingCat.of (Polynomial k))))
+    ∃ U V : (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).Opens,
+      (U : Set (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))))
           = ({originPolynomial k} : Set (PrimeSpectrum (Polynomial k)))ᶜ ∧
-        IsAffineOpen U ∧ V < U ∧ originPolynomial k ∉ V ∧ IsAffine V.toScheme := by
+        AlgebraicGeometry.IsAffineOpen U ∧ V < U ∧ originPolynomial k ∉ V ∧ AlgebraicGeometry.IsAffine V.toScheme := by
   -- the point `T = 1` lies in `U` and not in `V`, so the inclusion is strict
   have hone : ((Polynomial.X : Polynomial k) - 1) ∣ ((Polynomial.X : Polynomial k)) → False := by
     intro hdvd
@@ -209,14 +211,14 @@ public theorem exists_isAffine_compl_originPolynomial :
       (by simpa [Polynomial.C_1] using Polynomial.irreducible_X_sub_C (1 : k))).isPrime
   have hnot : originPolynomial k ∉
       (PrimeSpectrum.basicOpen ((Polynomial.X : Polynomial k) * (Polynomial.X - 1)) :
-        (Spec (CommRingCat.of (Polynomial k))).Opens) := by
+        (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).Opens) := by
     rw [PrimeSpectrum.mem_basicOpen]
     exact not_not.mpr (Ideal.mul_mem_right _ _ (Ideal.subset_span rfl))
   refine ⟨PrimeSpectrum.basicOpen (Polynomial.X : Polynomial k),
     PrimeSpectrum.basicOpen ((Polynomial.X : Polynomial k) * (Polynomial.X - 1)),
-    basicOpen_X_eq_compl_singleton k, IsAffineOpen.Spec_basicOpen _, ?_, hnot,
+    basicOpen_X_eq_compl_singleton k, AlgebraicGeometry.IsAffineOpen.Spec_basicOpen _, ?_, hnot,
     isAffine_toScheme_of_notMem_originPolynomial k _ hnot _
-      (basicOpen_X_eq_compl_singleton k) (IsAffineOpen.Spec_basicOpen _)⟩
+      (basicOpen_X_eq_compl_singleton k) (AlgebraicGeometry.IsAffineOpen.Spec_basicOpen _)⟩
   refine lt_of_le_of_ne (by rw [PrimeSpectrum.basicOpen_mul]; exact inf_le_left) fun heq => ?_
   have hmem : (⟨Ideal.span {(Polynomial.X : Polynomial k) - 1}, hprime⟩ :
       PrimeSpectrum (Polynomial k)) ∈
@@ -229,3 +231,4 @@ public theorem exists_isAffine_compl_originPolynomial :
 end AlgebraicGeometry
 
 end
+end Stacks

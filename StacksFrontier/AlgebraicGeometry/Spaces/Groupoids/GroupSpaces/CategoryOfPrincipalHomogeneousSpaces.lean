@@ -64,21 +64,23 @@ in groupoids, the first of the three conditions of Stacks 02ZI, is proved in the
 * [Stacks Project, Tag 077B](https://stacks.math.columbia.edu/tag/077B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Being an fpqc covering of the target, as a property of families of morphisms. -/
-abbrev CoveringPredicate.fpqc (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) :
+abbrev CoveringPredicate.fpqc (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) :
     CoveringPredicate 𝒞 S hS :=
   fun _ _ _ f => IsFpqcCovering 𝒞 S hS f
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 variable (hB : IsAlgebraicSpace 𝒞 S hS B) (G : GroupAlgebraicSpace 𝒞 S hS B hB)
@@ -114,3 +116,4 @@ abbrev PrincipalHomogeneousSpaces.projection :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

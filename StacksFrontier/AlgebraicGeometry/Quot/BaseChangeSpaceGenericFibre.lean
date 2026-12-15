@@ -44,13 +44,15 @@ spectrum of a field, `X_T` is separated, Noetherian and regular — the hypothes
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The square defining the base change `X_T = X ×_Y T` of `f : X ⟶ Y` along a test scheme `T`
 is cartesian as a square of presheaves on the big fppf site of `S`. -/
@@ -70,7 +72,7 @@ theorem isSmooth_baseChangeInclusion {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y
 /-- The base change `X_U ⟶ X_T` along a flat morphism `U ⟶ T` of test schemes is flat. -/
 theorem isFlat_baseChangeMap {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {U T : SchemesOver Y} (g : U ⟶ T)
-    (hg : Flat ((BigFppfOver.toScheme B S hS).map g.left)) :
+    (hg : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g.left)) :
     IsFlat B S hS (baseChangeMap f g).hom :=
   isFlat_of_isPullback_of_isAlgebraicSpace B S hS
     (AlgebraicSpaces.isPullback_hom B S hS (isPullback_baseChangeMap f g))
@@ -84,11 +86,11 @@ hypotheses of Stacks 0DMM. -/
 theorem baseChangeSpace_separated_noetherian_regular {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hfp : IsFinitePresentation B S hS f.hom) (hproper : IsProper B S hS f.hom)
     (hsmooth : IsSmooth B S hS f.hom) {K : Type u} [Field K] (T : SchemesOver Y)
-    (hT : (BigFppfOver.toScheme B S hS).obj T.left = Spec (.of K)) :
+    (hT : (BigFppfOver.toScheme B S hS).obj T.left = AlgebraicGeometry.Spec (.of K)) :
     IsAbsolutelySeparated B S hS B.contains_terminal (baseChangeSpace f T).obj ∧
       IsNoetherian B S hS B.contains_terminal (baseChangeSpace f T).obj ∧
       HasEtaleLocalProperty B S hS (baseChangeSpace f T).obj
-        (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsRegular V) := by
+        (fun V : AlgebraicGeometry.Scheme.{u} => IsRegular V) := by
   have sq := isPullback_baseChange_hom f T
   have hXT := (baseChangeSpace f T).property
   have hTsp := ((schemeSpaceFunctor B S hS).obj T.left).property
@@ -96,7 +98,7 @@ theorem baseChangeSpace_separated_noetherian_regular {X Y : AlgebraicSpaces B S 
     isProper_of_isPullback B S hS hXT X.property hTsp Y.property sq hproper
   have hfp' : IsFinitePresentation B S hS (baseChangeInclusion f T).hom :=
     isFinitePresentation_of_isPullback B S hS hXT X.property hTsp Y.property sq hfp
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT ▸ inferInstance
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT ▸ inferInstance
   have hsep : IsAbsolutelySeparated B S hS B.contains_terminal (baseChangeSpace f T).obj :=
     isAbsolutelySeparated_of_isSeparated_to_affine B S hS B.contains_terminal T.left haff
       (baseChangeInclusion f T).hom hpr.1
@@ -112,3 +114,4 @@ theorem baseChangeSpace_separated_noetherian_regular {X Y : AlgebraicSpaces B S 
       (isSmooth_baseChangeInclusion f hsmooth T)
 
 end AlgebraicGeometry.Space
+end Stacks

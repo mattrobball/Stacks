@@ -41,7 +41,7 @@ universe u
 
 namespace Stacks.Curves
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
   [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
 /-- **Descending a vector field from the normalization of an at-worst-nodal curve.** For `k`
@@ -59,16 +59,16 @@ theorem existsUnique_descend_normalization_of_hasAtWorstNodalSingularities
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    (D' : SheafDerivationOf (Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))))
+    (D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))))
     (h : ∀ x : X, IsNode k X x →
-      letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-      letI := directImageStalkFieldAlgebra (Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
-      ∀ ε : (((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
-        NodalVectorFields.Fixes ε (stalkDerivation (Scheme.normalization X hfin) D' x)) :
+      letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+      letI := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
+      ∀ ε : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
+        NodalVectorFields.Fixes ε (stalkDerivation (AlgebraicGeometry.Scheme.normalization X hfin) D' x)) :
     ∃! D : SheafDerivationOf (X ↘ Spec (.of k)), ∀ (U : X.Opens) (s : Γ(X, U)),
-      ((Scheme.normalization X hfin).app U).hom (D.onSections s) =
-        D'.onSections (((Scheme.normalization X hfin).app U).hom s) := by
+      ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s) =
+        D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s) := by
   refine existsUnique_descend_normalization_of_isRegular_or_isNode k X hfin hdim D' fun x => ?_
   rcases isRegularLocalRing_stalk_or_isNode_of_hasAtWorstNodalSingularities k X hdim hnodal x with
     hreg | hnode

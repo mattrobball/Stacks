@@ -24,23 +24,25 @@ applied in the Mayer–Vietoris step of the proof of Stacks 09RI.
 * `AlgebraicGeometry.Space.DescentSituation.perfectHomsDescend_of_isStagesColimit`
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] HasDerivedCategory.standard
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Full faithfulness at the stages as a filtered colimit**: if morphisms of perfect objects
@@ -142,3 +144,4 @@ theorem perfectHomsDescend_of_isStagesColimit
 end AlgebraicGeometry.Space.DescentSituation
 
 end
+end Stacks

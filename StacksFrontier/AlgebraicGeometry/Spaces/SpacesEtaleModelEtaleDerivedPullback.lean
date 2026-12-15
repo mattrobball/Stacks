@@ -27,6 +27,7 @@ categories.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostcomp_ringedTopos
@@ -34,14 +35,15 @@ attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostco
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (j : X ⟶ Y) (hj : IsEtale B S hS j.hom)
 
 attribute [local instance] HasDerivedCategory.standard RingedSite.hasSheafCompose_forget₂_ringCat
@@ -89,3 +91,4 @@ def spacesEtaleModelDerivedPullbackIsoOfEtale :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

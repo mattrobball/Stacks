@@ -76,15 +76,17 @@ constant sheaf.
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u r
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
@@ -104,7 +106,7 @@ private abbrev constructibleModuleSheaves (X : B.Scheme) :
 
 /-- The constructible sheaves of `Λ`-modules form a weak Serre subcategory: Stacks 03RZ (3). -/
 private instance isWeakSerreClass_constructibleModuleSheaves (X : B.Scheme) :
-    (constructibleModuleSheaves B Λ X).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (constructibleModuleSheaves B Λ X)) :=
   SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r, r} B X Λ
 
 /-- A weak Serre subcategory is closed under finite coproducts: a binary coproduct is a binary
@@ -147,7 +149,7 @@ public theorem isConstructibleModuleSheaf_moduleExtensionByZero_moduleShriekCons
     IsConstructibleModuleSheaf B X Λ
       ((moduleExtensionByZero.{u, r} B X.obj X.property U Λ).obj
         (moduleShriekConstant.{u, r, r} B U.obj.left Λ W)) := by
-  have hA : IsAffine ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj W) := hW
+  have hA : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj W) := hW
   have hc : CompactSpace
       (smallEtaleCompObject B X.obj X.property U W).obj.left.obj :=
     inferInstanceAs
@@ -230,8 +232,8 @@ quasi-separated, and so is `U_Y`, the structure morphism of `U` being quasi-comp
 quasi-separated, while the restriction of `F` stays constructible by Stacks 095G. -/
 public theorem isConstructibleModuleSheaf_moduleExtensionByZero
     (X : B.Scheme) (U : SmallEtale B X.obj X.property)
-    (hqc : QuasiCompact (B.inclusion.map U.obj.hom))
-    (hqs : QuasiSeparated (B.inclusion.map U.obj.hom))
+    (hqc : AlgebraicGeometry.QuasiCompact (B.inclusion.map U.obj.hom))
+    (hqs : AlgebraicGeometry.QuasiSeparated (B.inclusion.map U.obj.hom))
     (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       (ModuleCat.{max (u + 1) r} Λ))
     (hF : IsConstructibleModuleSheaf B U.obj.left Λ F) :
@@ -239,21 +241,21 @@ public theorem isConstructibleModuleSheaf_moduleExtensionByZero
       ((moduleExtensionByZero.{u, r} B X.obj X.property U Λ).obj F) := by
   obtain ⟨I, Y, j, hj, hYaff, hcover⟩ := exists_affine_openCover_of_bigEtaleSite B X
   refine isConstructibleModuleSheaf_of_openCover B Λ X _ Y j hj hcover fun k => ?_
-  have hA : IsAffine (Y k).obj := hYaff k
-  have hYc : CompactSpace (Y k).obj := Scheme.compactSpace_of_isAffine _
-  have hYq : QuasiSeparatedSpace (Y k).obj := quasiSeparatedSpace_of_isAffine _
-  have hVqc : QuasiCompact
+  have hA : AlgebraicGeometry.IsAffine (Y k).obj := hYaff k
+  have hYc : CompactSpace (Y k).obj := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+  have hYq : QuasiSeparatedSpace (Y k).obj := AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _
+  have hVqc : AlgebraicGeometry.QuasiCompact
       (B.inclusion.map ((smallEtaleBaseChange B (j k)).obj U).obj.hom) :=
     MorphismProperty.of_isPullback (isPullback_smallEtaleBaseChange B (j k) U) hqc
-  have hVqs : QuasiSeparated
+  have hVqs : AlgebraicGeometry.QuasiSeparated
       (B.inclusion.map ((smallEtaleBaseChange B (j k)).obj U).obj.hom) :=
     MorphismProperty.of_isPullback (isPullback_smallEtaleBaseChange B (j k) U) hqs
   have hYc' : CompactSpace (B.inclusion.obj (Y k)) := hYc
   have hYq' : QuasiSeparatedSpace (B.inclusion.obj (Y k)) := hYq
   have : CompactSpace ((smallEtaleBaseChange B (j k)).obj U).obj.left.obj :=
-    @QuasiCompact.compactSpace_of_compactSpace _ _ _ hVqc hYc'
+    @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ _ hVqc hYc'
   have : QuasiSeparatedSpace ((smallEtaleBaseChange B (j k)).obj U).obj.left.obj :=
-    @quasiSeparatedSpace_of_quasiSeparated _ _ _ hYq' hVqs
+    @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ _ hYq' hVqs
   have hpull := isConstructibleModuleSheaf_pullback B Λ
     (baseChangedEtaleProjection B (j k) U) F hF
   exact (constructibleModuleSheaves B Λ (Y k)).prop_of_iso
@@ -268,10 +270,11 @@ end
 /-! ### Further declarations -/
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u r
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
@@ -285,10 +288,11 @@ end AlgebraicGeometry
 end
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u r
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
@@ -302,10 +306,11 @@ end AlgebraicGeometry
 end
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u r
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
@@ -317,3 +322,4 @@ variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ
 
 end AlgebraicGeometry
 end
+end Stacks

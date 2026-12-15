@@ -45,7 +45,7 @@ open Opposite MonoidalCategory AlgebraicGeometry
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.AlgebraicGeometry.RelativeExtCharacterization
 
@@ -74,7 +74,7 @@ theorem exists_unique_relativeExt_representative_spec [IsProper f] [Flat f]
     (hK : IsPseudoCoherentStd K) :
     ∃ L : DStd (Spec R), IsPseudoCoherentStd L ∧
       Nonempty ((pushStd f).obj (rhom K E) ≅ rhom L (unitObj (Spec R))) ∧
-      ∃ θ : ShiftedHom.NaturalHomIdentification (𝟭 (DStd (Spec R))) (tensorPull f E) L K
+      ∃ θ : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd (Spec R))) (tensorPull f E) L K
           (boundedBelowQCoh (Spec R)),
         (∀ {F F' : (Spec R).Modules} (hF : F.IsQuasicoherent) (hF' : F'.IsQuasicoherent)
             (g : F ⟶ F') (i : ℤ)
@@ -89,7 +89,7 @@ theorem exists_unique_relativeExt_representative_spec [IsProper f] [Flat f]
             (extEquiv θ T.X₃ h₃ i x).comp (ShiftedHom.map (singleδStd hT) (tensorPull f E))
               hij) ∧
         (∀ (L' : DStd (Spec R)), IsPseudoCoherentStd L' →
-          ∀ θ' : ShiftedHom.NaturalHomIdentification (𝟭 (DStd (Spec R))) (tensorPull f E) L' K
+          ∀ θ' : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd (Spec R))) (tensorPull f E) L' K
             (boundedBelowQCoh (Spec R)),
           ∃ φ : L' ≅ L, ∀ (N : DStd (Spec R)) (hN : boundedBelowQCoh (Spec R) N) (x : L ⟶ N),
             θ'.equiv N hN (φ.hom ≫ x) = θ.equiv N hN x) ∧

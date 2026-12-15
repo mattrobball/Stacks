@@ -28,21 +28,23 @@ particular it carries left duals to left duals.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
@@ -60,7 +62,7 @@ def derivedMonoidalModelComparison :
     letI := standardDerivedMonoidal X
     letI := canonicalDerivedMonoidal X
     (StacksDraft.DerivedModel.schemeModulesComparison X).functor.Monoidal :=
-  @reseatFunctorMonoidal _ _
+  @CategoryTheory.MonoidalCategory.reseatFunctorMonoidal _ _
     (@Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal _ _ _ X.sheaf _ _
       (HasDerivedCategory.standard _)) _ _ _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf) _ _
@@ -88,8 +90,9 @@ def exactPairingOfStandard (K N : @DerivedCategory X.Modules _ _ (HasDerivedCate
   letI := standardDerivedMonoidal X
   letI := canonicalDerivedMonoidal X
   letI := derivedMonoidalModelComparison X
-  ExactPairing.map _ K N
+  CategoryTheory.ExactPairing.map _ K N
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -64,16 +64,18 @@ not unfold `AlgebraicGeometry.Space.indexOfChartDiagram`, exactly as in
   clause the recovered morphism is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### Clause 1 of the lifting condition over an arbitrary base -/
@@ -99,7 +101,7 @@ theorem comp_eq_of_thickeningLiftChartSiteHom_of_hasAffineChartDiagram
         (structureSharpThroughThickening B S hS Z c).hom.app (op V)
           ((structureSharpRingInverseImage B S hS qb).hom.app (op V) s))
     (V : SmallEtale B S hS W.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
     (hV : HasAffineChartDiagram B S hS qb V)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
     (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
@@ -108,10 +110,10 @@ theorem comp_eq_of_thickeningLiftChartSiteHom_of_hasAffineChartDiagram
     (yoneda.map ψ ≫ V.obj.hom) ≫ qb.hom = j.right.unop.obj.hom ≫ p.hom := by
   obtain ⟨-, V', q, hq, hV'aff⟩ := hV
   let D : ChartDiagram B S hS W.obj Bas.obj qb.hom := ⟨V, V', q, hq.symm⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Bas.obj).obj V')) := hV'aff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj
-      (indexOfChartDiagram B S hS qb D).right.unop)) := ‹IsAffine _›
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj
+      (indexOfChartDiagram B S hS qb D).right.unop)) := ‹AlgebraicGeometry.IsAffine _›
   have hph : c.hom ≫ qb.hom = p.hom := congrArg (fun n : X ⟶ Bas ↦ n.hom) hp
   refine (yoneda_map_comp_chart_hom_comp_eq B S hS Z hZ c a qb V'
     (indexOfChartDiagram B S hS qb D) j (fun s ↦ hbase _ s) ψ hψ).trans ?_
@@ -138,7 +140,7 @@ theorem isChartLift_thickeningLiftChartSiteHom
         (structureSharpThroughThickening B S hS Z c).hom.app (op V)
           ((structureSharpRingInverseImage B S hS qb).hom.app (op V) s))
     (V : SmallEtale B S hS W.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
     (hV : HasAffineChartDiagram B S hS qb V)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
     (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
@@ -176,7 +178,7 @@ theorem exists_hom_of_thickeningLiftRingSheaf
           ((structureSharpRingInverseImage B S hS qb).hom.app (op V) s)) :
     ∃ ε : X.obj ⟶ W.obj, ε ≫ qb.hom = p.hom ∧ Z.val.ι ≫ ε = Z.val.ι ≫ c.hom ∧
       ∀ (V : SmallEtale B S hS W.obj)
-        [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+        [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
         (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
         (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
           (SmallEtale.toOver B S hS W.obj).obj V),
@@ -189,3 +191,4 @@ theorem exists_hom_of_thickeningLiftRingSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

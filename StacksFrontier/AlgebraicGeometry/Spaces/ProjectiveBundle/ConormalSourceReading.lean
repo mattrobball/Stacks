@@ -44,22 +44,24 @@ inverse of `R_T(x^*ℒ)`.  Together: the Zariski reading of `x^*(Ker(q) ⊗ ℒ^
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Quasicoherence
 
@@ -68,8 +70,8 @@ variable (Z : AlgebraicSpaces B S hS)
 /-- **The kernel of a map of quasi-coherent modules on an algebraic space is quasi-coherent**
 (Stacks 03M1). -/
 theorem isQuasicoherentOnSite_kernel_of_isQuasicoherentOnSite
-    {M N : Modules.{u, u} B S hS Z.obj Z.property} (q : M ⟶ N) (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) : (kernel q).IsQuasicoherentOnSite :=
+    {M N : Modules.{u, u} B S hS Z.obj Z.property} (q : M ⟶ N) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) : (SheafOfModules.IsQuasicoherentOnSite (kernel q)) :=
   let := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS Z.obj Z.property
   ObjectProperty.prop_kernel _ q hM hN
 
@@ -78,8 +80,8 @@ quasi-coherent.** -/
 theorem isQuasicoherentOnSite_invertibleTensorPower (L : Modules.{u, u} B S hS Z.obj Z.property)
     [hL : IsInvertible (structureCommRings B S hS Z) (structureRingSheaf B S hS Z).property L]
     (n : ℤ) :
-    (Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS Z)
-      (structureRingSheaf B S hS Z).property L n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS Z)
+      (structureRingSheaf B S hS Z).property L n)) :=
   have := (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hL
   isQuasicoherentOnSite_of_isInvertible B S hS Z _
     ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
@@ -88,10 +90,10 @@ theorem isQuasicoherentOnSite_invertibleTensorPower (L : Modules.{u, u} B S hS Z
 /-- **`Ker(q) ⊗ ℒ^{⊗ -1}` is quasi-coherent** for a map `q : ℰ ⟶ ℒ` from a quasi-coherent
 module to an invertible one. -/
 theorem isQuasicoherentOnSite_kernel_tensor_tensorPower_neg_one
-    {M L : Modules.{u, u} B S hS Z.obj Z.property} (q : M ⟶ L) (hM : M.IsQuasicoherentOnSite)
+    {M L : Modules.{u, u} B S hS Z.obj Z.property} (q : M ⟶ L) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     [hL : IsInvertible (structureCommRings B S hS Z) (structureRingSheaf B S hS Z).property L] :
-    (kernel q ⊗ Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS Z)
-      (structureRingSheaf B S hS Z).property L (-1)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (kernel q ⊗ Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS Z)
+      (structureRingSheaf B S hS Z).property L (-1))) :=
   @isQuasicoherentOnSite_tensorObj B S hS Z.obj Z.property _ _
     (isQuasicoherentOnSite_kernel_of_isQuasicoherentOnSite Z q hM
       (isQuasicoherentOnSite_of_isInvertible B S hS Z L hL))
@@ -118,7 +120,7 @@ def zariskiReadingKernelIso
 the readings**, for the tensor product sheaf on the scheme. -/
 def zariskiReadingTensorObjIso
     (M N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (zariskiReadingFunctor T).obj
         (M ⊗ N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) ≅
       ((zariskiReadingFunctor T).obj M ⊗ (zariskiReadingFunctor T).obj N :
@@ -184,7 +186,7 @@ def zariskiReadingTensorPowerNegOneIso
 quasi-coherent module to an invertible one on the represented algebraic space. -/
 def zariskiReadingKernelTensorInverseIso
     {M L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)} (q : M ⟶ L)
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     [hL : IsInvertible (structureCommRings B S hS (yonedaSpace B S hS T))
       (structureRingSheaf B S hS (yonedaSpace B S hS T)).property L] :
     haveI := isInvertible_zariskiReading T L
@@ -213,7 +215,7 @@ end Reading
 section Point
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (Q : InvertibleQuotient X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (Q : InvertibleQuotient X E)
   (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj)
 
 /-- The kernel of `x^*q` is the kernel of the quotient map of the base change of `Q` along `x`
@@ -262,3 +264,4 @@ end Point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

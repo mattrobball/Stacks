@@ -106,7 +106,7 @@ between the restriction of the homogeneous piece to the chart and the absolute t
 public def chartData (algebra : RelativeProjTwists.SchemeGradedAlgebra (relativeProj A).scheme)
     (e : ∀ (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ),
       Scheme.Modules.restrict (algebra.piece n) ((relativeProj A).chart U hU) ≅
-        twistingSheaf (A.grading U) n) :
+        ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :
     RelativeProjTwists.ChartData A algebra where
   chart_isOpenImmersion U hU := isOpenImmersion_chart (relativeProj A) U hU
   chart_range U hU := chart_image_top (relativeProj A) U hU

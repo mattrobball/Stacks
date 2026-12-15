@@ -36,15 +36,17 @@ there is an element `x ∈ F(Spec R)` restricting to every `ξ_n`.
 * [Stacks Project, Tag 0GE6](https://stacks.math.columbia.edu/tag/0GE6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Deformation.Artin
+open _root_.CategoryTheory Opposite Deformation.Artin
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `n`-th infinitesimal thickening `Spec(R/𝔪ⁿ⁺¹)` of a formal base whose thickenings lie in
 the site, as an object of the locally Noetherian site of `S`. -/
@@ -52,7 +54,7 @@ def truncationObj (A : FormalBase S) (hA : ∀ n, B.Contains (A.truncation n)) (
     LocallyNoetherianOver B S hS :=
   ⟨truncationOver B S hS A hA n, by
     have := A.noetherian
-    change IsLocallyNoetherian (Spec (.of (A.R ⧸ IsLocalRing.maximalIdeal A.R ^ (n + 1))))
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (A.R ⧸ IsLocalRing.maximalIdeal A.R ^ (n + 1))))
     infer_instance⟩
 
 /-- The complete base `Spec R` of a formal base whose thickenings lie in the site, as an object of
@@ -61,7 +63,7 @@ def baseObj (A : FormalBase S) (hA : ∀ n, B.Contains (A.truncation n)) :
     LocallyNoetherianOver B S hS :=
   ⟨baseOver B S hS A (A.contains_spec_of_contains_truncation hA), by
     have := A.noetherian
-    change IsLocallyNoetherian (Spec (.of A.R))
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A.R))
     infer_instance⟩
 
 /-- The closed immersion `Spec(R/𝔪ⁿ⁺¹) ⟶ Spec(R/𝔪ⁿ⁺²)` in the locally Noetherian site. -/
@@ -99,3 +101,4 @@ def HasEffectiveFormalObjects (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type
 end AlgebraicGeometry.LocallyNoetherianOver
 
 end
+end Stacks

@@ -1125,7 +1125,7 @@ instance symmetricCategory : SymmetricCategory (CorrespondenceCategory k) where
 /-- The monoidal structure of the category of correspondences is graded: the tensor product of
 correspondences of degrees `r` and `s` has degree `r + s`, and the associativity and unit
 constraints have degree `0`. -/
-instance isGradedMonoidal : GradedCategory.IsGradedMonoidal ℚ (CorrespondenceCategory k) where
+instance isGradedMonoidal : CategoryTheory.GradedCategory.IsGradedMonoidal ℚ (CorrespondenceCategory k) where
   tensorHom_mem hf hg := tensorHom_mem_grade hf hg
   associator_hom_mem X Y Z := graphIso_hom_mem_grade (α_ X.as Y.as Z.as)
   associator_inv_mem X Y Z := graphIso_inv_mem_grade (α_ X.as Y.as Z.as)
@@ -1135,7 +1135,7 @@ instance isGradedMonoidal : GradedCategory.IsGradedMonoidal ℚ (CorrespondenceC
   rightUnitor_inv_mem X := graphIso_inv_mem_grade (ρ_ X.as)
 
 /-- The commutativity constraint of the category of correspondences has degree `0`. -/
-instance isGradedBraided : GradedCategory.IsGradedBraided ℚ (CorrespondenceCategory k) where
+instance isGradedBraided : CategoryTheory.GradedCategory.IsGradedBraided ℚ (CorrespondenceCategory k) where
   braiding_hom_mem X Y := graphIso_hom_mem_grade (β_ X.as Y.as)
   braiding_inv_mem X Y := graphIso_inv_mem_grade (β_ X.as Y.as)
 

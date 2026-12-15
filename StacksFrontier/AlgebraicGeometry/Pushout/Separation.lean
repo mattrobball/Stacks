@@ -47,6 +47,7 @@ revision and is fed as a term built from the affine-property instance, as in
 * [Stacks Project, Tag 09MQ](https://stacks.math.columbia.edu/tag/09MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -54,6 +55,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0E26.** If both schemes being glued are separated, then the pushout
 along a closed immersion and an integral morphism is separated. -/
@@ -63,13 +65,13 @@ instance pushoutScheme_isSeparated
     [s.X.IsSeparated] [s.Y.IsSeparated] :
     (pushoutScheme s).IsSeparated := by
   have : (s.Y ⨿ s.X).IsSeparated := by
-    let fY : s.Y ⟶ (⊤_ Scheme.{u}) := terminal.from s.Y
-    let fX : s.X ⟶ (⊤_ Scheme.{u}) := terminal.from s.X
-    let codiag : (⊤_ Scheme.{u}) ⨿ (⊤_ Scheme.{u}) ⟶ (⊤_ Scheme.{u}) := coprod.desc (𝟙 _) (𝟙 _)
-    have := IsSeparated.of_isAffineHom codiag
-    have : IsSeparated (coprod.map fY fX) :=
-      IsZariskiLocalAtTarget.coprodMap fY fX inferInstance inferInstance
-    apply Scheme.IsSeparated.mk
+    let fY : s.Y ⟶ (⊤_ AlgebraicGeometry.Scheme.{u}) := terminal.from s.Y
+    let fX : s.X ⟶ (⊤_ AlgebraicGeometry.Scheme.{u}) := terminal.from s.X
+    let codiag : (⊤_ AlgebraicGeometry.Scheme.{u}) ⨿ (⊤_ AlgebraicGeometry.Scheme.{u}) ⟶ (⊤_ AlgebraicGeometry.Scheme.{u}) := coprod.desc (𝟙 _) (𝟙 _)
+    have := AlgebraicGeometry.IsSeparated.of_isAffineHom codiag
+    have : AlgebraicGeometry.IsSeparated (coprod.map fY fX) :=
+      AlgebraicGeometry.IsZariskiLocalAtTarget.coprodMap fY fX inferInstance inferInstance
+    apply AlgebraicGeometry.Scheme.IsSeparated.mk
     rw [show terminal.from (s.Y ⨿ s.X) = coprod.map fY fX ≫ codiag from
       terminalIsTerminal.hom_ext _ _]
     infer_instance
@@ -80,23 +82,23 @@ the pushout along a closed immersion and an integral morphism is separated over 
 @[stacks 0E26 "separated_over_s"]
 instance pushoutToBase_isSeparated
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    [IsSeparated s.pX] [IsSeparated s.pY] :
-    IsSeparated (pushoutToBase s) := by
+    [AlgebraicGeometry.IsSeparated s.pX] [AlgebraicGeometry.IsSeparated s.pY] :
+    AlgebraicGeometry.IsSeparated (pushoutToBase s) := by
   let q : s.Y ⨿ s.X ⟶ s.S := coprod.desc s.pY s.pX
-  have hq : IsSeparated q := by
+  have hq : AlgebraicGeometry.IsSeparated q := by
     let codiag : s.S ⨿ s.S ⟶ s.S := coprod.desc (𝟙 s.S) (𝟙 s.S)
-    have := IsSeparated.of_isAffineHom codiag
-    have : IsSeparated (coprod.map s.pY s.pX) :=
-      IsZariskiLocalAtTarget.coprodMap s.pY s.pX inferInstance inferInstance
+    have := AlgebraicGeometry.IsSeparated.of_isAffineHom codiag
+    have : AlgebraicGeometry.IsSeparated (coprod.map s.pY s.pX) :=
+      AlgebraicGeometry.IsZariskiLocalAtTarget.coprodMap s.pY s.pX inferInstance inferInstance
     rw [show q = coprod.map s.pY s.pX ≫ codiag by apply coprod.hom_ext <;> simp [q, codiag]]
     infer_instance
   let src : Over s.S := Over.mk q
   let tgt : Over s.S := Over.mk (pushoutToBase s)
   let f : src ⟶ tgt := Over.homMk (pushoutCoprodDesc s) (by
     apply coprod.hom_ext <;> simp [src, tgt, q, pushoutToBase])
-  have : Surjective f.left := inferInstanceAs (Surjective (pushoutCoprodDesc s))
-  have : UniversallyClosed f.left := inferInstanceAs (UniversallyClosed (pushoutCoprodDesc s))
-  have : IsSeparated src.hom := hq
+  have : AlgebraicGeometry.Surjective f.left := inferInstanceAs (AlgebraicGeometry.Surjective (pushoutCoprodDesc s))
+  have : AlgebraicGeometry.UniversallyClosed f.left := inferInstanceAs (AlgebraicGeometry.UniversallyClosed (pushoutCoprodDesc s))
+  have : AlgebraicGeometry.IsSeparated src.hom := hq
   exact isSeparated_of_surjective_universallyClosed f
 
 private theorem quasiSeparatedSpace_sum {α β : Type u} [TopologicalSpace α]
@@ -119,7 +121,7 @@ instance pushoutScheme_quasiSeparatedSpace
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
     [QuasiSeparatedSpace s.X] [QuasiSeparatedSpace s.Y] :
     QuasiSeparatedSpace (pushoutScheme s) := by
-  have : QuasiSeparatedSpace (s.Y ⨿ s.X : Scheme.{u}) :=
+  have : QuasiSeparatedSpace (s.Y ⨿ s.X : AlgebraicGeometry.Scheme.{u}) :=
     (quasiSeparatedSpace_congr (AlgebraicGeometry.coprodMk s.Y s.X)).mp
       (quasiSeparatedSpace_sum (α := s.Y) (β := s.X))
   exact quasiSeparatedSpace_of_surjective_universallyClosed (pushoutCoprodDesc s)
@@ -130,26 +132,27 @@ over the base. -/
 @[stacks 0E26 "quasi_separated_over_s"]
 instance pushoutToBase_quasiSeparated
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    [QuasiSeparated s.pX] [QuasiSeparated s.pY] :
-    QuasiSeparated (pushoutToBase s) := by
+    [AlgebraicGeometry.QuasiSeparated s.pX] [AlgebraicGeometry.QuasiSeparated s.pY] :
+    AlgebraicGeometry.QuasiSeparated (pushoutToBase s) := by
   let codiag : s.S ⨿ s.S ⟶ s.S := coprod.desc (𝟙 s.S) (𝟙 s.S)
-  have : IsZariskiLocalAtTarget @QuasiSeparated :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-      instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
-  have : QuasiSeparated (coprod.map s.pY s.pX) :=
-    IsZariskiLocalAtTarget.coprodMap s.pY s.pX inferInstance inferInstance
-  have hsource : QuasiSeparated (coprod.desc s.pY s.pX) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.QuasiSeparated :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+      AlgebraicGeometry.instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
+  have : AlgebraicGeometry.QuasiSeparated (coprod.map s.pY s.pX) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.coprodMap s.pY s.pX inferInstance inferInstance
+  have hsource : AlgebraicGeometry.QuasiSeparated (coprod.desc s.pY s.pX) := by
     rw [show coprod.desc s.pY s.pX = coprod.map s.pY s.pX ≫ codiag by
       apply coprod.hom_ext <;> simp [codiag]]
     infer_instance
   let src : Over s.S := Over.mk (coprod.desc s.pY s.pX)
   let tgt : Over s.S := Over.mk (pushoutToBase s)
   let f : src ⟶ tgt := Over.homMk (pushoutCoprodDesc s) (by simp [src, tgt, pushoutToBase])
-  have : QuasiSeparated src.hom := hsource
-  have : Surjective f.left := inferInstanceAs (Surjective (pushoutCoprodDesc s))
-  have : UniversallyClosed f.left := inferInstanceAs (UniversallyClosed (pushoutCoprodDesc s))
+  have : AlgebraicGeometry.QuasiSeparated src.hom := hsource
+  have : AlgebraicGeometry.Surjective f.left := inferInstanceAs (AlgebraicGeometry.Surjective (pushoutCoprodDesc s))
+  have : AlgebraicGeometry.UniversallyClosed f.left := inferInstanceAs (AlgebraicGeometry.UniversallyClosed (pushoutCoprodDesc s))
   exact quasiSeparated_of_surjective_universallyClosed f
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,34 +32,36 @@ they cover it in the pro-étale topology.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The summands of a finite disjoint union of schemes form a Zariski covering of it. -/
 theorem Scheme.ofArrows_mem_zariskiPrecoverage_of_isColimit {ι : Type w} [Finite ι]
-    {Y : ι → Scheme.{u}} (c : Cofan Y) (hc : IsColimit c) :
-    Presieve.ofArrows Y c.inj ∈ Scheme.zariskiPrecoverage c.pt := by
+    {Y : ι → AlgebraicGeometry.Scheme.{u}} (c : Cofan Y) (hc : IsColimit c) :
+    Presieve.ofArrows Y c.inj ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage c.pt := by
   let e : (∐ Y) ≅ c.pt := (coproductIsCoproduct Y).coconePointUniqueUpToIso hc
-  have h := ((sigmaOpenCover Y).pushforwardIso e.hom).mem₀
+  have h := ((AlgebraicGeometry.sigmaOpenCover Y).pushforwardIso e.hom).mem₀
   have he (j : ι) : Sigma.ι Y j ≫ e.hom = c.inj j :=
     (coproductIsCoproduct Y).comp_coconePointUniqueUpToIso_hom hc ⟨j⟩
   change Presieve.ofArrows Y (fun j ↦ Sigma.ι Y j ≫ e.hom) ∈
-    Scheme.zariskiPrecoverage c.pt at h
+    AlgebraicGeometry.Scheme.zariskiPrecoverage c.pt at h
   simpa only [he] using h
 
 namespace ProEtale
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SmallProetale
 
 /-- A finite disjoint union of schemes in a chosen big pro-étale site lies in it. -/
-theorem contains_sigma {ι : Type} [Finite ι] (Y : ι → Scheme.{u})
+theorem contains_sigma {ι : Type} [Finite ι] (Y : ι → AlgebraicGeometry.Scheme.{u})
     (hY : ∀ i, B.Contains (Y i)) : B.Contains (∐ Y) := by
-  change (∐ Y).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (∐ Y)) < B.cutoff
   rw [← Scheme.size_congr (Sigma.reindex (Equiv.ulift : ULift.{u} ι ≃ ι) Y)]
   exact Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
     Cardinal.mk_le_aleph0 _ (fun i ↦ hY i.down)
@@ -71,8 +73,8 @@ def sigmaCofan {ι : Type} [Finite ι] (X : ι → SmallProetale B S hS) : Cofan
   let Z : B.Scheme := ⟨∐ Y, contains_sigma B Y (fun i ↦ (X i).obj.left.property)⟩
   let g : Z ⟶ ⟨S, hS⟩ :=
     ObjectProperty.homMk (Limits.Sigma.desc fun i ↦ B.inclusion.map (X i).obj.hom)
-  have hg : WeaklyEtale (B.inclusion.map g) :=
-    IsZariskiLocalAtSource.sigmaDesc (fun i ↦ (X i).property)
+  have hg : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g) :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (fun i ↦ (X i).property)
   refine Cofan.mk ⟨Over.mk g, hg⟩ (fun i ↦ ObjectProperty.homMk (Over.homMk
     (ObjectProperty.homMk (Sigma.ι Y i)) ?_))
   apply B.inclusion.map_injective
@@ -154,3 +156,4 @@ end SmallProetale
 end ProEtale
 
 end AlgebraicGeometry
+end Stacks

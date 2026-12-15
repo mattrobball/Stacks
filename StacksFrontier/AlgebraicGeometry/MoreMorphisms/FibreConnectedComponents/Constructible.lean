@@ -33,33 +33,35 @@ constructible. Tag 055F and Tag 054I carry the conclusion back.
 * [Stacks Project, Tag 055I](https://stacks.math.columbia.edu/tag/055I)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-open TopologicalSpace Limits
+open _root_.TopologicalSpace Limits
 
 noncomputable section
 
-private theorem numGeometricConnectedComponents_eq_of_over_iso {Y : Scheme.{u}}
+private theorem numGeometricConnectedComponents_eq_of_over_iso {Y : AlgebraicGeometry.Scheme.{u}}
     {X X' : Over Y} (e : X ≅ X') :
     numGeometricConnectedComponents X.hom = numGeometricConnectedComponents X'.hom := by
   funext y
   let K := SeparableClosure (Y.residueField y)
   let e₁ := (Over.pullback (Y.fromSpecResidueField y)).mapIso e
-  let e₂ := (Over.pullback (Spec.map (CommRingCat.ofHom
+  let e₂ := (Over.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (Y.residueField y) K)))).mapIso e₁
   let e₃ : geometricFiber X.hom y K ≅ geometricFiber X'.hom y K :=
     (Over.forget _).mapIso e₂
   exact enatCard_connectedComponents_iso e₃
 
 @[ega "IV 9.7.9" "special case"]
-private theorem isLocallyConstructible_numGeometricConnectedComponents_spec {X : Scheme.{u}}
-    (R : CommRingCat.{u}) (f : X ⟶ Spec R) (hf : AlgebraicGeometry.FinitePresentation f)
+private theorem isLocallyConstructible_numGeometricConnectedComponents_spec {X : AlgebraicGeometry.Scheme.{u}}
+    (R : CommRingCat.{u}) (f : X ⟶ AlgebraicGeometry.Spec R) (hf : AlgebraicGeometry.FinitePresentation f)
     (n : ℕ∞) :
     IsLocallyConstructible {y | numGeometricConnectedComponents f y = n} := by
   obtain ⟨Y₀, X₀, g, f₀, hY₀, hf₀, ⟨e⟩⟩ := exists_noetherian_model R f hf
@@ -78,7 +80,7 @@ private theorem isLocallyConstructible_numGeometricConnectedComponents_spec {X :
 /-- **Stacks Project, Tag 055I.** Every level set of the number of geometrically connected
 components of the fibres of a morphism of finite presentation is locally constructible. -/
 @[stacks 055I, ega "IV 9.7.9" "n'(s) (connected)"]
-theorem isLocallyConstructible_numGeometricConnectedComponents {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isLocallyConstructible_numGeometricConnectedComponents {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : AlgebraicGeometry.FinitePresentation f) (n : ℕ∞) :
     IsLocallyConstructible {y : Y | numGeometricConnectedComponents f y = n} := by
   let := hf.1; let := hf.2.1; let := hf.2.2
@@ -107,7 +109,7 @@ theorem isLocallyConstructible_numGeometricConnectedComponents {X Y : Scheme.{u}
     (numGeometricConnectedComponents f
       ((Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y)) = n)
   have he := congrArg (fun k : (Y.affineCover.f i).opensRange.toScheme ⟶ Y => k y)
-    (Scheme.Hom.isoOpensRange_inv_comp (Y.affineCover.f i))
+    (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp (Y.affineCover.f i))
   have hpt : (Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y) = y.val := he
   rw [hpt]
 
@@ -116,3 +118,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

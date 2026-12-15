@@ -33,6 +33,7 @@ monomorphisms, off the diagonal because the pairwise intersections are initial a
 an object covered by the empty sieve to a terminal type.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -40,6 +41,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [J.Subcanonical]
 
@@ -85,3 +87,4 @@ def isColimitCofanMkUliftYoneda {ι : Type*} (X : ι → C) {c : Cofan X}
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

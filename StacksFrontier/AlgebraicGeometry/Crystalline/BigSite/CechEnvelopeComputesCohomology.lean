@@ -59,6 +59,7 @@ The derived global sections of the comparison,
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -71,7 +72,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.CategoryTheory.Abelian
 
 universe v₂ v₃ u
 
@@ -99,7 +100,7 @@ instance preservesFiniteLimits_sheafSections_obj_thickening (T : Thickening S) :
 
 /-- The free abelian presheaf on the representable at `T`, at the coefficient universe `u + 1`. -/
 abbrev freeRepresentable (T : Thickening S) : (Thickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
-  Presheaf.freeAbelian.obj (uliftYoneda.{u + 1}.obj T)
+  CategoryTheory.Presheaf.freeAbelian.obj (uliftYoneda.{u + 1}.obj T)
 
 /-- The free abelian presheaf on a representable is sectionwise torsion free. -/
 theorem isTorsionFree_freeRepresentable (T : Thickening S) (A : (Thickening S)ᵒᵖ) :
@@ -122,7 +123,7 @@ theorem isZero_rightDerived_evaluation_of_isZero (T : Thickening S) (M : BigModu
     (q : ℕ)
     (hM : IsZero ((((sheafSections (topology S) AddCommGrpCat.{u + 1}).obj (op T)).rightDerived
       (q + 1)).obj ((bigToAbelianSheaf S).obj M))) :
-    IsZero (((SheafOfModules.evaluation (crystallineStructureSheaf S) (op T)).rightDerived
+    IsZero (((_root_.SheafOfModules.evaluation (crystallineStructureSheaf S) (op T)).rightDerived
       (q + 1)).obj M) := by
   let G := (sheafSections (topology S) AddCommGrpCat.{u + 1}).obj (op T)
   let P := freeRepresentable S T
@@ -134,7 +135,7 @@ theorem isZero_rightDerived_evaluation_of_isZero (T : Thickening S) (M : BigModu
   let β := Stacks.SheafOfModules.tensorSheafHomIso.{u + 1, u, u, u + 1} (topology S)
     (crystallineStructureSheaf S) P
   have h : ∀ (I : BigModuleSheaf S) [Injective I] (n : ℕ)
-      (e : Ext.{u + 1} X ((bigToAbelianSheaf S).obj I) (n + 1)), e = 0 :=
+      (e : Abelian.Ext.{u + 1} X ((bigToAbelianSheaf S).obj I) (n + 1)), e = 0 :=
     fun I _ n e ↦ Stacks.SheafOfModules.ext_eq_zero_of_isTorsionFree.{u + 1, u + 1, u, u, u + 1}
       (topology S) (crystallineStructureSheaf S) I X
       (ModuleSheafCohomology.isTorsionFree_sheafify (topology S) P
@@ -149,7 +150,7 @@ theorem isZero_rightDerived_evaluation_of_isZero (T : Thickening S) (M : BigModu
   rw [← HomologicalComplex.exactAt_iff_isZero_homology,
     HomologicalComplex.exactAt_iff' _ q (q + 1) (q + 2) (by simp) (by simp),
     ShortComplex.ab_exact_iff] at h2
-  let E := SheafOfModules.evaluation (crystallineStructureSheaf S) (op T)
+  let E := _root_.SheafOfModules.evaluation (crystallineStructureSheaf S) (op T)
   have hex : ((E.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).ExactAt (q + 1) := by
     rw [HomologicalComplex.exactAt_iff' _ q (q + 1) (q + 2) (by simp) (by simp),
       ShortComplex.moduleCat_exact_iff]
@@ -192,9 +193,9 @@ theorem interIsoEnvelopeObject_hom_proj {n : ℕ} (x : Fin (n + 1) → ι) (a : 
 The abelian vanishing `isZero_bigRightDerivedSections_pi` transported along 03FD over an
 object. -/
 theorem isZero_rightDerived_evaluation_inter
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (n : ℕ) (x : Fin (n + 1) → ι) (m : ℕ) (hm : 0 < m) :
-    IsZero (((SheafOfModules.evaluation (crystallineStructureSheaf S)
+    IsZero (((_root_.SheafOfModules.evaluation (crystallineStructureSheaf S)
       (op (Stacks.CechSite.FinalCover.inter (cechObjects hp L) x))).rightDerived m).obj
         ((bigModuleULift S).obj N)) := by
   obtain ⟨q, rfl⟩ : ∃ q, m = q + 1 := ⟨m - 1, by lia⟩
@@ -238,7 +239,7 @@ def cechEnvelopeToDerived :
 
 /-- **The Čech comparison is an isomorphism at a quasi-coherent module.** -/
 theorem isIso_cechEnvelopeToDerived_app
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite) :
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     IsIso ((cechEnvelopeToDerived hp hU L).app ((bigModuleULift S).obj N)) :=
   Stacks.CechSite.FinalCover.isIso_cechToDerivedGlobalSections_app _ _ _ _ _
     (isZero_rightDerived_evaluation_inter hp L N hN)
@@ -248,7 +249,7 @@ quasi-coherent `𝒪_{X/S}`-module `N`, `Č(D, N) ≅ RΓ(CRIS(X/S), N)` in the 
 category of `A`-modules, `A = Γ(S, 𝒪_S)`; it is the component at `N` of the natural comparison
 `cechEnvelopeToDerived`. -/
 def cechEnvelopeDerivedIso
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite) :
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     (Stacks.CechSite.FinalCover.cechDerivedFunctor (crystallineStructureSheaf S)
         (bigBaseRingHom S) (cechObjects hp L)).obj ((bigModuleULift S).obj N) ≅
       (derivedBigModuleGlobalSections S).obj ((bigModuleULift S).obj N) :=
@@ -258,7 +259,7 @@ def cechEnvelopeDerivedIso
 /-- `cechEnvelopeDerivedIso` is the component of the natural comparison. -/
 @[simp]
 theorem cechEnvelopeDerivedIso_hom
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite) :
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     (cechEnvelopeDerivedIso hp hU L N hN).hom =
       (cechEnvelopeToDerived hp hU L).app ((bigModuleULift S).obj N) :=
   rfl
@@ -266,7 +267,7 @@ theorem cechEnvelopeDerivedIso_hom
 /-- **The cohomology of the Čech complex of the smooth-lift objects is crystalline cohomology**:
 `H^j(Č(D, N)) ≅ H^j(CRIS(X/S), N)` as `A`-modules, for `N` quasi-coherent and every `j : ℤ`. -/
 def cechEnvelopeHomologyIso
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (j : ℤ) :
     (DerivedCategory.Plus.homologyFunctor _ j).obj
         ((Stacks.CechSite.FinalCover.cechDerivedFunctor (crystallineStructureSheaf S)
@@ -281,7 +282,7 @@ quasi-coherent and `j : ℕ`, the `j`-th cohomology `A`-module of the Čech comp
 `H^j(CRIS(X/S), N)`. The Čech complex is read in `D⁺(A)` through its extension by zero to
 integer degrees, which does not change its cohomology. -/
 def cechEnvelopeComplexHomologyIso
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (j : ℕ) :
     ((Stacks.CechSite.FinalCover.cechFunctor (crystallineStructureSheaf S) (bigBaseRingHom S)
         (cechObjects hp L)).obj ((bigModuleULift S).obj N)).homology j ≅
@@ -297,3 +298,4 @@ end Comparison
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
 
 end
+end Stacks

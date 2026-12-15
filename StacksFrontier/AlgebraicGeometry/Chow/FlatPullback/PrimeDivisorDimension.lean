@@ -65,9 +65,9 @@ closure of its generic point has codimension one in `X`. This is the definition 
 divisor, read through the presentation of an integral closed subscheme by its ideal sheaf. -/
 @[stacks 02RK "prime_divisor_iff_delta_dimension"]
 theorem exists_primeDivisor_iff_codimension_one {X : Scheme.{u}} (I : X.IdealSheafData)
-    (hI : IsIntegral I.subscheme) :
+    (hI : AlgebraicGeometry.IsIntegral I.subscheme) :
     (∃ D : AlgebraicGeometry.PrimeDivisor X, D.idealSheaf = I) ↔
-      codimension (IrreducibleCloseds.closureSingleton (genericPointOf I hI)) = 1 := by
+      codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (genericPointOf I hI)) = 1 := by
   refine ⟨?_, fun h ↦ ⟨⟨I, hI, h⟩, rfl⟩⟩
   rintro ⟨D, rfl⟩
   exact D.codimension_one
@@ -76,7 +76,7 @@ theorem exists_primeDivisor_iff_codimension_one {X : Scheme.{u}} (I : X.IdealShe
 the base is the relative dimension of its generic point, read on the ambient scheme. -/
 theorem schemeDeltaDimension_subschemeι_comp (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (I : X.IdealSheafData)
-    (hI : IsIntegral I.subscheme) :
+    (hI : AlgebraicGeometry.IsIntegral I.subscheme) :
     schemeDeltaDimension C (I.subschemeι ≫ f) =
       ((relativeDimension C.dimensionFunction f (genericPointOf I hI) : ℤ) : EInt) := by
   let _ := hI
@@ -86,7 +86,7 @@ theorem schemeDeltaDimension_subschemeι_comp (C : ChowSituation.{u}) {X : Schem
 /-- On an integral scheme, one less than the delta-dimension is the relative dimension of the
 generic point minus one. -/
 private theorem schemeDeltaDimension_add_neg_one_eq (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsIntegral X] :
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] :
     schemeDeltaDimension C f + (-1 : ℤ) =
       ((relativeDimension C.dimensionFunction f (genericPoint X) - 1 : ℤ) : EInt) := by
   rw [schemeDeltaDimension_eq_genericPoint C f, ← coe_add_coe_eq_coe_add, sub_eq_add_neg]
@@ -96,9 +96,9 @@ type over the base has codimension one exactly when its delta-dimension is one l
 of `X`. -/
 @[stacks 02RK "prime_divisor_iff_delta_dimension"]
 theorem codimension_one_iff_schemeDeltaDimension (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsIntegral X] (I : X.IdealSheafData)
-    (hI : IsIntegral I.subscheme) :
-    codimension (IrreducibleCloseds.closureSingleton (genericPointOf I hI)) = 1 ↔
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] (I : X.IdealSheafData)
+    (hI : AlgebraicGeometry.IsIntegral I.subscheme) :
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (genericPointOf I hI)) = 1 ↔
       schemeDeltaDimension C (I.subschemeι ≫ f) = schemeDeltaDimension C f + (-1 : ℤ) := by
   rw [← AlgebraicGeometry.coheight_eq_codimension_closureSingleton,
     schemeDeltaDimension_subschemeι_comp C f I hI, schemeDeltaDimension_add_neg_one_eq C f,
@@ -114,7 +114,7 @@ Combined with the fact that the generic point of an irreducible component of an 
 Cartier divisor has ambient local ring of Krull dimension one, this is the second half of
 Stacks 02RK. -/
 theorem deltaDimension_irreducibleComponent_of_coheight_eq_one (C : ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsIntegral X]
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X]
     (D : X.IdealSheafData) (Z : irreducibleComponents D.subscheme)
     (hZ : coheight (D.subschemeι.base Z.property.1.genericPoint) = 1) :
     (deltaDimension C (D.subschemeι ≫ f)
@@ -140,7 +140,7 @@ coheight one, which is exactly the hypothesis of
 `Stacks.Chow.deltaDimension_irreducibleComponent_of_coheight_eq_one`. -/
 @[stacks 02RK "cartier_component_delta_dimension"]
 theorem deltaDimension_irreducibleComponent_isEffectiveCartierDivisor (C : ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsIntegral X]
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X]
     (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (Z : irreducibleComponents D.subscheme) :
     (deltaDimension C (D.subschemeι ≫ f)
@@ -151,7 +151,7 @@ theorem deltaDimension_irreducibleComponent_isEffectiveCartierDivisor (C : ChowS
   refine deltaDimension_irreducibleComponent_of_coheight_eq_one C f D Z ?_
   exact_mod_cast
     (ringKrullDim_stalk_eq_coheight (D.subschemeι.base Z.property.1.genericPoint)).symm.trans
-      (ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor D hD Z.property.1.genericPoint
+      (AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor D hD Z.property.1.genericPoint
         ⟨Z, Z.property.1.isGenericPoint_genericPoint
           (isClosed_of_mem_irreducibleComponents (Z : Set D.subscheme) Z.property)⟩)
 

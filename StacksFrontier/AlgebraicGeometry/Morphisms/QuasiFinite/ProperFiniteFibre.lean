@@ -60,6 +60,7 @@ finite.
 * [Stacks Project, Tag 02LS](https://stacks.math.columbia.edu/tag/02LS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -67,6 +68,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 02LS], condition (1) ⟺ condition (2).** A morphism of schemes is finite
 exactly when it is proper and all of its fibres are finite.
@@ -83,11 +85,11 @@ therefore quasi-compactness, so the source's finite-type requirement is met.",
   ega "III 4.4.11" "more general",
   ega "III 4.4.2" "more general",
   ega "IV 18.12.4"]
-theorem isFinite_iff_isProper_and_forall_finite_preimage_singleton {X S : Scheme.{u}}
+theorem isFinite_iff_isProper_and_forall_finite_preimage_singleton {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) :
-    IsFinite f ↔ IsProper f ∧ ∀ s : S, (f ⁻¹' {s}).Finite := by
-  rw [IsFinite.iff_isProper_and_locallyQuasiFinite f]
-  exact and_congr_right fun _ ↦ locallyQuasiFinite_iff_finite_preimage_singleton
+    AlgebraicGeometry.IsFinite f ↔ AlgebraicGeometry.IsProper f ∧ ∀ s : S, (f ⁻¹' {s}).Finite := by
+  rw [AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite f]
+  exact and_congr_right fun _ ↦ AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton
 
 /-- **[Stacks, Tag 02LS], condition (1) ⟺ condition (4).** A morphism of schemes is finite
 exactly when it is separated, universally closed, locally of finite type and has finite fibres.
@@ -98,23 +100,23 @@ is separated, universally closed, locally of finite type and has finite fibres. 
 from condition (1) <=> condition (2) by unfolding Mathlib's IsProper into its three parents.",
   ega "III 4.4.2" "more general"]
 theorem isFinite_iff_isSeparated_universallyClosed_locallyOfFiniteType_and_finite_fibres
-    {X S : Scheme.{u}} (f : X ⟶ S) :
-    IsFinite f ↔ (IsSeparated f ∧ UniversallyClosed f ∧ LocallyOfFiniteType f) ∧
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.IsFinite f ↔ (AlgebraicGeometry.IsSeparated f ∧ AlgebraicGeometry.UniversallyClosed f ∧ AlgebraicGeometry.LocallyOfFiniteType f) ∧
       ∀ s : S, (f ⁻¹' {s}).Finite := by
-  rw [isFinite_iff_isProper_and_forall_finite_preimage_singleton f, isProper_iff]
+  rw [isFinite_iff_isProper_and_forall_finite_preimage_singleton f, AlgebraicGeometry.isProper_iff]
 
 /-- A fibre of topological Krull dimension at most `0` of a quasi-compact morphism locally of
 finite type is finite. The fibre is locally Noetherian, hence locally Artinian by the dimension
 bound, hence discrete; it is compact because `f` is quasi-compact, and a compact discrete space
 is finite. -/
 @[ega "0 14.1.9" "necessity, special case"]
-theorem finite_preimage_singleton_of_topologicalKrullDim_fiber_le_zero {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (s : S)
+theorem finite_preimage_singleton_of_topologicalKrullDim_fiber_le_zero {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (s : S)
     (hdim : topologicalKrullDim (f.fiber s) ≤ ((0 : ℕ) : WithBot ℕ∞)) :
     (f ⁻¹' {s}).Finite := by
-  have : IsLocallyNoetherian (f.fiber s) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f s
-  have : IsLocallyArtinian (f.fiber s) :=
-    IsLocallyArtinian.of_topologicalKrullDim_le_zero (by simpa using hdim)
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f s
+  have : AlgebraicGeometry.IsLocallyArtinian (f.fiber s) :=
+    AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero (by simpa using hdim)
   have : Finite (f.fiber s) := finite_of_compact_of_discrete
   have : Finite (f ⁻¹' {s} : Set X) := Finite.of_equiv _ (f.fiberHomeo s).toEquiv
   exact Set.toFinite _
@@ -122,3 +124,4 @@ theorem finite_preimage_singleton_of_topologicalKrullDim_fiber_le_zero {X S : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

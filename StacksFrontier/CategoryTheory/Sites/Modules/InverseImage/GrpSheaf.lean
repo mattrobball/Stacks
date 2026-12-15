@@ -49,14 +49,16 @@ multiplicative group of sections, and the components of `internalExternalIso` an
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- Internal algebraic objects in sheaves of sets are taken for the `⨯` products.
 open scoped Stacks.SheafLimitsProd
 
 namespace CategoryTheory.Sites
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
 
 universe v u v' u' w w'
@@ -65,7 +67,7 @@ variable {C : Type u} [Category.{v} C]
 
 namespace GrpSheaf
 
-open AbelianSheaf (evaluationGrpObj isMonHom_pullGrpObj)
+open _root_.Stacks.CategoryTheory.Sites.AbelianSheaf (evaluationGrpObj isMonHom_pullGrpObj)
 
 /-- The multiplicative operations of a presheaf of groups, regarded as internal group
 operations. -/
@@ -323,3 +325,4 @@ noncomputable def grpInverseImage_forgetIso :
 end CategoryTheory.Sites
 
 end
+end Stacks

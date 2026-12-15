@@ -41,15 +41,17 @@ living over a surjective morphism to the test object.
 * [Stacks Project, Tag 05YD](https://stacks.math.columbia.edu/tag/05YD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -91,7 +93,7 @@ theorem isSurjective_projection_restrictionOfScalars {ZU W : AlgebraicSpaces B S
   -- Over the affine object `T₀` the finite morphism `ζ` is represented by an object `V`.
   obtain ⟨V, pV, i, -, hπ, hVpb⟩ := hζ T₀ hT₀ a
   -- The base change of `w` along that representative is again surjective étale.
-  have hWV : IsAlgebraicSpace B S hS (pullback w.hom i) :=
+  have hWV : IsAlgebraicSpace B S hS (Limits.pullback w.hom i) :=
     isAlgebraicSpace_pullback B S hS w.hom i W.property
       (isAlgebraicSpace_yoneda B S hS V) ZU.property
   have hwV_surjective : IsSurjective B S hS (pullback.snd w.hom i) :=
@@ -102,7 +104,7 @@ theorem isSurjective_projection_restrictionOfScalars {ZU W : AlgebraicSpaces B S
       w.hom i hw_etale
   -- Stacks 05XQ over the base object `T₀`.
   obtain ⟨T, r, hr_surjective, -, σ, hσ⟩ :=
-    exists_surjective_etale_sectionOverBase B S hS T₀ V pV hπ (pullback w.hom i)
+    exists_surjective_etale_sectionOverBase B S hS T₀ V pV hπ (Limits.pullback w.hom i)
       (pullback.snd w.hom i) hWV hwV_surjective hwV_etale
   -- `T ×_{T₀} V` is a base change of `Z_U` along `r` followed by the given point of `U`.
   have hpaste : IsPullback (pullback.fst (yoneda.map r) (yoneda.map pV))
@@ -126,7 +128,7 @@ theorem isSurjective_projection_restrictionOfScalars {ZU W : AlgebraicSpaces B S
   obtain ⟨t, ht⟩ := isSurjective_yoneda_map B S hS r hr_surjective y
   refine ⟨pointsMap B S hS (yoneda.obj T)
     (pullback.lift p.point (yoneda.map r) hpt) t, ?_⟩
-  have hcomp : pointsMap B S hS (pullback (restrictionOfScalars B S hS w ζ).projection a)
+  have hcomp : pointsMap B S hS (Limits.pullback (restrictionOfScalars B S hS w ζ).projection a)
         (pullback.snd (restrictionOfScalars B S hS w ζ).projection a)
         (pointsMap B S hS (yoneda.obj T) (pullback.lift p.point (yoneda.map r) hpt) t) =
       pointsMap B S hS (yoneda.obj T)
@@ -139,3 +141,4 @@ theorem isSurjective_projection_restrictionOfScalars {ZU W : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

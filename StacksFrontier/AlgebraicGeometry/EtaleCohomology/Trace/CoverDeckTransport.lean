@@ -33,12 +33,12 @@ multiplication by `g⁻¹` (`Stacks.EtaleCohomology.etaleModuleRestrictScalarsCo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
@@ -92,12 +92,12 @@ end Generic
 section Transport
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U : Scheme.{u}} {H : Type} [Group H]
-  [Fintype H] {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU] (Y : Over (Spec (.of k)))
+  [Fintype H] {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU] (Y : Over (Spec (.of k)))
   [IsProper Y.hom] {jU : U ⟶ Y.left} [IsOpenImmersion jU] (hjU : jU ≫ Y.hom = pU)
-  (G : EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
+  (G : AlgebraicGeometry.EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
   [hconn : ConnectedSpace G.cover.left]
   [ConnectedSpace ((𝟭 Scheme).obj G.cover.left)]
-  (C : CoverCompactification k Y.hom jU (G.cover.hom : G.cover.left ⟶ U)) (g : H) (A : Type)
+  (C : AlgebraicGeometry.CoverCompactification k Y.hom jU (G.cover.hom : G.cover.left ⟶ U)) (g : H) (A : Type)
   [CommRing A]
 
 /-- The action of `g ∈ H` on the covering, as an automorphism. -/
@@ -147,7 +147,7 @@ private lemma transportChase {D : Type*} [Category* D] {P Q R S : D} (i₁ : P �
     rw [Iso.comp_inv_eq, Category.assoc, h₃, Iso.inv_hom_id_assoc]
   rw [reassoc_of% h₁, reassoc_of% h₂, h₄, Category.assoc, Category.assoc]
 
-omit hconn [Fintype k] [PerfectField k] [IsCurve k pU] [Smooth pU] [IsOpenImmersion jU]
+omit hconn [Fintype k] [PerfectField k] [AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsOpenImmersion jU]
   [IsFinite (G.cover.hom : G.cover.left ⟶ U)] in
 include hjU in
 /-- **The deck transformation `g` on `f_* j^{-1} A_{V̄}[0]` is multiplication by `g⁻¹` on
@@ -195,7 +195,7 @@ theorem openDeck_comp_coverDescentComplexIso_hom :
 variable (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
-omit hconn [Fintype H] [IsCurve k pU] [Smooth pU] [IsFinite (G.cover.hom : G.cover.left ⟶ U)] in
+omit hconn [Fintype H] [AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsFinite (G.cover.hom : G.cover.left ⟶ U)] in
 include hjU in
 /-- For `A = ℤ/ℓⁿ`, granted perfectness, the twisted Frobenius trace with multiplication by
 `g⁻¹` on `RΓ(Y_k̄, j_!((D(A[H])|_A)[0]))` vanishes. -/
@@ -237,7 +237,7 @@ theorem perfectDerivedTrace_groupElementAction_regularDescent_eq_zero
     (hΓ : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2}
       (DerivedCategory.Q.obj (baseSectionsComplex (ZMod (ℓ ^ n))
         (etaleModuleConstantComplex (ZMod (ℓ ^ n)) kbar (zmodSingleComplex.{u} ℓ n)).obj))) :
-    perfectDerivedTrace (ZMod (ℓ ^ n)) ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace (ZMod (ℓ ^ n)) ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ n))
           (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ n)) (pullback.snd Y.hom (specAlgebraMap k kbar)))
@@ -301,14 +301,14 @@ theorem perfectDerivedTrace_groupElementAction_regularDescent_eq_zero
     (etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ n)) (fieldBaseChangeProj Y kbar))
     (etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ n)) (geometricFrobeniusBaseChange Y kbar p q hcard))
     (frobeniusBaseChangeTwist.{u, 0} (ZMod (ℓ ^ n)) Y kbar p q hcard) e _ _ hδ
-  have hY₀ := (Functor.isPerfect_iff_of_iso (DerivedCategory.Plus.ι.mapIso
+  have hY₀ := (CategoryTheory.Functor.isPerfect_iff_of_iso (DerivedCategory.Plus.ι.mapIso
     ((etaleModuleGlobalSections.{u, 0} (ZMod (ℓ ^ n))
         (Spec (.of kbar))).rightDerivedFunctorPlus.mapIso
       ((etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ n))
         (pullback.snd Y.hom (specAlgebraMap k kbar))).rightDerivedFunctorPlus.mapIso
         (DerivedCategory.Plus.Q.mapIso ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ n))
           (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.mapIso e)))))).2 hY
-  rw [← Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso.{0, u + 1, u + 2, u + 1} _ _ _ _
+  rw [← CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso.{0, u + 1, u + 2, u + 1} _ _ _ _
     ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ n))
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.mapIso e)
     _ _ hτ hY₀ hY]

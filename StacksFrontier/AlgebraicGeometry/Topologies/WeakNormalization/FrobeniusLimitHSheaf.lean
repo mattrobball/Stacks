@@ -87,13 +87,15 @@ centre and so admits a section over it.
 * [Stacks Project, Tag 0EU5](https://stacks.math.columbia.edu/tag/0EU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- The Frobenius limit `lim_F G` of a presheaf of commutative rings: the presheaf of sets whose
 sections over `X` are the sequences `(a_n)` of sections of `G` over `X` with `a_n = a_{n+1} ^ p`,
@@ -153,6 +155,7 @@ public theorem isSheafFor_frobeniusLimit {C : Type*} [Category* C] {X : C} (p : 
 end CategoryTheory.Presheaf
 
 namespace Perfection
+open scoped _root_.Perfection
 
 /-- **The Frobenius limit of a nilpotent thickening.** A surjection of commutative rings in which
 the prime `p` vanishes, whose kernel is annihilated by a fixed power, induces a bijection on
@@ -214,6 +217,7 @@ public theorem bijective_mapMonoidHom_of_surjective_of_pow_eq_zero {p : ℕ} (hp
 end Perfection
 
 namespace CategoryTheory.Limits.Types
+open scoped _root_.CategoryTheory.Limits.Types
 
 /-- A commuting square of types whose left edge is bijective and whose right edge is injective is
 cartesian. -/
@@ -232,6 +236,7 @@ public theorem isPullback_of_bijective_snd_of_injective_fst {P X Y Z : Type u}
 end CategoryTheory.Limits.Types
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A pushout of rings with nilpotent kernel intersection is a pullback of Frobenius limits.**
 If a square of commutative rings is a pushout, the two maps out of the corner are surjective, the
@@ -331,12 +336,12 @@ public theorem isPullback_mapMonoidHom_of_isPushout (p : ℕ) (hp : p.Prime)
 /-! ### The Frobenius limit of global functions on schemes -/
 
 /-- The presheaf `lim_F Γ(-, 𝒪)` on the category of all schemes. -/
-public abbrev frobeniusLimitGlobalSections (p : ℕ) : Scheme.{u}ᵒᵖ ⥤ Type u :=
-  Presheaf.frobeniusLimit Scheme.Γ.{u} p
+public abbrev frobeniusLimitGlobalSections (p : ℕ) : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u :=
+  CategoryTheory.Presheaf.frobeniusLimit AlgebraicGeometry.Scheme.Γ.{u} p
 
 /-- A prime vanishing in the global functions of a scheme vanishes in the global functions of
 every scheme over it. -/
-public theorem natCast_eq_zero_appTop_of_hom {p : ℕ} {T T' : Scheme.{u}} (h : T ⟶ T')
+public theorem natCast_eq_zero_appTop_of_hom {p : ℕ} {T T' : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ T')
     (hT' : (p : Γ(T', ⊤)) = 0) : (p : Γ(T, ⊤)) = 0 := by
   simpa only [map_natCast, map_zero] using congrArg (fun a : Γ(T', ⊤) => h.appTop.hom a) hT'
 
@@ -345,13 +350,13 @@ restriction of global functions along `f : X ⟶ Y` is surjective with kernel of
 the prime `p` vanishes on `Y`, then `f` induces a bijection of Frobenius limits of global
 functions. -/
 public theorem bijective_frobeniusLimit_of_surjective_of_ker_sq_eq_bot
-    (p : ℕ) (hp : p.Prime) {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (p : ℕ) (hp : p.Prime) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hChar : (p : Γ(Y, ⊤)) = 0)
-    (hsurj : Function.Surjective (Scheme.Γ.map f.op).hom)
-    (hker : RingHom.ker (Scheme.Γ.map f.op).hom ^ 2 = ⊥) :
-    Function.Bijective (Perfection.mapMonoidHom p (Scheme.Γ.map f.op).hom.toMonoidHom) := by
+    (hsurj : Function.Surjective (AlgebraicGeometry.Scheme.Γ.map f.op).hom)
+    (hker : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map f.op).hom ^ 2 = ⊥) :
+    Function.Bijective (Perfection.mapMonoidHom p (AlgebraicGeometry.Scheme.Γ.map f.op).hom.toMonoidHom) := by
   refine Perfection.bijective_mapMonoidHom_of_surjective_of_pow_eq_zero hp
-    (Scheme.Γ.map f.op).hom hsurj hChar ⟨2, fun x hx => ?_⟩
+    (AlgebraicGeometry.Scheme.Γ.map f.op).hom hsurj hChar ⟨2, fun x hx => ?_⟩
   simpa only [hker, Ideal.mem_bot] using Ideal.pow_mem_pow (RingHom.mem_ker.mpr hx) 2
 
 /-- Cartesianness of the square of sections attached to a pair of morphisms with a common
@@ -362,8 +367,8 @@ pair itself.
 Nothing about the Frobenius is used: the statement holds for an arbitrary presheaf of sets on
 schemes, and both `AlgebraicGeometry.isPullback_frobeniusLimit_twoGeneratorModel` and the
 corresponding Frobenius *colimit* statement consume it at their own presheaf. -/
-public theorem isPullback_map_op_of_modelPair (F : Scheme.{u}ᵒᵖ ⥤ Type u)
-    {X X' Z E Xm X'm Zm : Scheme.{u}}
+public theorem isPullback_map_op_of_modelPair (F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u)
+    {X X' Z E Xm X'm Zm : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (bm : X'm ⟶ Xm) (zm : Zm ⟶ Xm)
     (hpb : IsPullback e d z b)
@@ -390,23 +395,23 @@ public theorem isPullback_map_op_of_modelPair (F : Scheme.{u}ᵒᵖ ⥤ Type u)
 injective along the exceptional corner of the centre has cartesian square of sections.
 
 Nothing about the Frobenius is used; the presheaf of sets is arbitrary. -/
-public theorem isPullback_map_op_of_bijective_of_injective (F : Scheme.{u}ᵒᵖ ⥤ Type u)
-    {Xm X'm Zm E : Scheme.{u}} (bm : X'm ⟶ Xm) (zm : Zm ⟶ Xm) (dm : E ⟶ X'm) (em : E ⟶ Zm)
+public theorem isPullback_map_op_of_bijective_of_injective (F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u)
+    {Xm X'm Zm E : AlgebraicGeometry.Scheme.{u}} (bm : X'm ⟶ Xm) (zm : Zm ⟶ Xm) (dm : E ⟶ X'm) (em : E ⟶ Zm)
     (hw : em ≫ zm = dm ≫ bm)
     (hbij : Function.Bijective (F.map bm.op))
     (hinj : Function.Injective (F.map em.op)) :
     IsPullback (F.map zm.op) (F.map bm.op) (F.map em.op) (F.map dm.op) := by
   have hcomm := congrArg F.map (congrArg Quiver.Hom.op hw)
   simp only [op_comp, Functor.map_comp] at hcomm
-  exact Limits.Types.isPullback_of_bijective_snd_of_injective_fst _ _ _ _
+  exact CategoryTheory.Limits.Types.isPullback_of_bijective_snd_of_injective_fst _ _ _ _
     (fun x => ConcreteCategory.congr_hom hcomm x) hbij hinj
 
 /-- If a cartesian square of schemes has a second cartesian square over the same cospan whose
 second leg has a section, then the second leg of the first square is injective on sections.
 
 Nothing about the Frobenius is used; the presheaf of sets is arbitrary. -/
-public theorem injective_map_op_of_isPullback_of_section (F : Scheme.{u}ᵒᵖ ⥤ Type u)
-    {E W Z X X' : Scheme.{u}} {em : E ⟶ Z} {dm : E ⟶ X'} {zm : Z ⟶ X} {bm : X' ⟶ X}
+public theorem injective_map_op_of_isPullback_of_section (F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u)
+    {E W Z X X' : AlgebraicGeometry.Scheme.{u}} {em : E ⟶ Z} {dm : E ⟶ X'} {zm : Z ⟶ X} {bm : X' ⟶ X}
     (hm : IsPullback dm em bm zm)
     {w₁ : W ⟶ X'} {w₂ : W ⟶ Z} (hw : IsPullback w₁ w₂ bm zm)
     (s : Z ⟶ W) (hs : s ≫ w₂ = 𝟙 Z) :
@@ -451,47 +456,47 @@ public theorem Ideal.map_inf_of_bijective {R T : Type*} [CommRing R] [CommRing T
 
 /-- On an affine scheme the kernel of the restriction of global functions to the closed
 subscheme cut out by an ideal of global functions is that ideal. -/
-public theorem ker_subschemeι_appTop_ofIdealTop {X : Scheme.{u}} [IsAffine X]
+public theorem ker_subschemeι_appTop_ofIdealTop {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (I : Ideal Γ(X, ⊤)) :
-    RingHom.ker ((Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop).hom = I := by
+    RingHom.ker ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop).hom = I := by
   have hid (J : Ideal Γ(X, ⊤)) :
-      (Scheme.IdealSheafData.ofIdealTop J).ideal ⟨⊤, isAffineOpen_top X⟩ = J :=
-    (Scheme.IdealSheafData.equivOfIsAffine (X := X)).apply_symm_apply J
-  have h := (Scheme.ker_of_isAffine
-      (Scheme.IdealSheafData.ofIdealTop I).subschemeι).symm.trans
-    (Scheme.IdealSheafData.ker_subschemeι (Scheme.IdealSheafData.ofIdealTop I))
-  have h2 := congrArg (fun D : X.IdealSheafData => D.ideal ⟨⊤, isAffineOpen_top X⟩) h
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop J).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = J :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := X)).apply_symm_apply J
+  have h := (AlgebraicGeometry.Scheme.ker_of_isAffine
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι).symm.trans
+    (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I))
+  have h2 := congrArg (fun D : X.IdealSheafData => D.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩) h
   rwa [hid, hid] at h2
 
 /-- The kernel of the restriction of global functions along the closed immersion of the spectrum
 of a quotient ring is the image of the ideal under the canonical identification of the global
 functions of a spectrum with the ring. -/
 public theorem ker_quotientSpec_appTop (A : Type u) [CommRing A] (I : Ideal A) :
-    RingHom.ker (Scheme.Hom.appTop
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).hom =
-      Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom I := by
-  have hnat (x : Γ(Spec (.of A), ⊤)) :
-      (Scheme.ΓSpecIso (.of (A ⧸ I))).hom.hom
-        ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop.hom x) =
-      Ideal.Quotient.mk I ((Scheme.ΓSpecIso (.of A)).hom.hom x) :=
+    RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).hom =
+      Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom I := by
+  have hnat (x : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) :
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ I))).hom.hom
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop.hom x) =
+      Ideal.Quotient.mk I ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom x) :=
     ConcreteCategory.congr_hom
-      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk I))) x
-  have hhi (x : Γ(Spec (.of A), ⊤)) :
-      (Scheme.ΓSpecIso (.of A)).inv.hom ((Scheme.ΓSpecIso (.of A)).hom.hom x) = x :=
-    ConcreteCategory.congr_hom (Scheme.ΓSpecIso (.of A)).hom_inv_id x
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk I))) x
+  have hhi (x : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) :
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom x) = x :=
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom_inv_id x
   have hih (a : A) :
-      (Scheme.ΓSpecIso (.of A)).hom.hom ((Scheme.ΓSpecIso (.of A)).inv.hom a) = a :=
-    ConcreteCategory.congr_hom (Scheme.ΓSpecIso (.of A)).inv_hom_id a
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a) = a :=
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv_hom_id a
   ext x
   rw [RingHom.mem_ker, Ideal.mem_map_iff_of_surjective _
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv).2]
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv).2]
   constructor
   · intro hx
-    refine ⟨(Scheme.ΓSpecIso (.of A)).hom.hom x, ?_, hhi x⟩
+    refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom x, ?_, hhi x⟩
     apply Ideal.Quotient.eq_zero_iff_mem.mp
     rw [← hnat x, hx, map_zero]
   · rintro ⟨a, ha, rfl⟩
-    apply (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of (A ⧸ I))).hom).1
+    apply (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ I))).hom).1
     rw [hnat, hih a, Ideal.Quotient.eq_zero_iff_mem.mpr ha, map_zero]
 
 /-! ### The exceptional projective line of the two-generator square -/
@@ -502,35 +507,35 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 exceptional corner is the projective line over the centre, and the point `[1 : 1]` is a section
 of it. -/
 public theorem exists_section_exceptionalToCenter (A : Type u) [CommRing A] (f₁ f₂ : A) :
-    ∃ s : Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂)) ⟶
-      Proj (Stacks.AlmostBlowUp.exceptionalGrading A f₁ f₂),
+    ∃ s : AlgebraicGeometry.Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂)) ⟶
+      AlgebraicGeometry.Proj (Stacks.AlmostBlowUp.exceptionalGrading A f₁ f₂),
       s ≫ Stacks.AlmostBlowUp.exceptionalToCenter A f₁ f₂ = 𝟙 _ := by
   let grading := Stacks.AlmostBlowUp.exceptionalGrading A f₁ f₂
   let ev : MvPolynomial (Fin 2) (Stacks.AlmostBlowUp.centerRing A f₁ f₂) →+*
-      Γ(Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂)), ⊤) :=
+      Γ(AlgebraicGeometry.Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂)), ⊤) :=
     MvPolynomial.eval₂Hom
-      (Scheme.ΓSpecIso (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))).inv.hom (fun _ => 1)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))).inv.hom (fun _ => 1)
   have hevX : ev (MvPolynomial.X (0 : Fin 2)) = 1 := by simp [ev]
   have hev : (HomogeneousIdeal.irrelevant grading).toIdeal.map ev = ⊤ := by
     have hx : MvPolynomial.X (0 : Fin 2) ∈ (HomogeneousIdeal.irrelevant grading).toIdeal :=
       HomogeneousIdeal.mem_irrelevant_of_mem grading Nat.one_pos
         (MvPolynomial.isHomogeneous_X (Stacks.AlmostBlowUp.centerRing A f₁ f₂) 0)
     exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem ev hx) (hevX ▸ isUnit_one)
-  refine ⟨Proj.fromOfGlobalSections grading ev hev, ?_⟩
+  refine ⟨AlgebraicGeometry.Proj.fromOfGlobalSections grading ev hev, ?_⟩
   have hcomp : (ev.comp (algebraMap (grading 0)
         (MvPolynomial (Fin 2) (Stacks.AlmostBlowUp.centerRing A f₁ f₂)))).comp
       (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).centerMap =
-      (Scheme.ΓSpecIso (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))).inv.hom := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))).inv.hom := by
     ext a
     change ev ((Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).centerMap a) = _
     rw [(Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).centerMap_apply]
     exact MvPolynomial.eval₂_C _ _ _
-  change Proj.fromOfGlobalSections grading ev hev ≫
-    Proj.toSpecZero grading ≫
-      Spec.map (CommRingCat.ofHom
+  change AlgebraicGeometry.Proj.fromOfGlobalSections grading ev hev ≫
+    AlgebraicGeometry.Proj.toSpecZero grading ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).centerMap) = 𝟙 _
-  rw [← Category.assoc, Proj.fromOfGlobalSections_toSpecZero, Category.assoc, ← Spec.map_comp,
-    ← CommRingCat.ofHom_comp, hcomp, ← SpecMap_ΓSpecIso_hom, ← Spec.map_comp]
+  rw [← Category.assoc, AlgebraicGeometry.Proj.fromOfGlobalSections_toSpecZero, Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
+    ← CommRingCat.ofHom_comp, hcomp, ← AlgebraicGeometry.SpecMap_ΓSpecIso_hom, ← AlgebraicGeometry.Spec.map_comp]
   simp
 
 /-- **The Frobenius limit square of the model square of Example 0EVH is cartesian.**
@@ -542,10 +547,10 @@ and restriction to the exceptional corner is injective on Frobenius limits becau
 is the projective line over the centre, which has a section. -/
 public theorem isPullback_frobeniusLimit_twoGeneratorModel (p : ℕ) (hp : p.Prime)
     (A : Type u) [CommRing A] (f₁ f₂ : A)
-    (hcast : (p : Γ(Spec (.of A), ⊤)) = 0) (E : Scheme.{u}) :
+    (hcast : (p : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) = 0) (E : AlgebraicGeometry.Scheme.{u}) :
     letI := (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).modificationGraded
-    ∀ (dm : E ⟶ Proj (Stacks.AlmostBlowUp.modificationGrading A f₁ f₂))
-      (em : E ⟶ Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))),
+    ∀ (dm : E ⟶ AlgebraicGeometry.Proj (Stacks.AlmostBlowUp.modificationGrading A f₁ f₂))
+      (em : E ⟶ AlgebraicGeometry.Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))),
       IsPullback em dm (Stacks.AlmostBlowUp.centerToBase A f₁ f₂)
           (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂) →
         IsPullback
@@ -570,17 +575,17 @@ public theorem isPullback_frobeniusLimit_twoGeneratorModel (p : ℕ) (hp : p.Pri
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf `lim_F Γ(-, 𝒪)` on the big h category over `S`: the Frobenius limit of the
 presheaf of rings of global functions. -/
 public abbrev frobeniusLimitSections (p : ℕ) : (BigHOver B S hS)ᵒᵖ ⥤ Type u :=
-  Presheaf.frobeniusLimit (sectionsRingPresheaf B S hS) p
+  CategoryTheory.Presheaf.frobeniusLimit (sectionsRingPresheaf B S hS) p
 
 /-- The model-pair reduction of `isPullback_map_op_of_modelPair`, for the Frobenius limit sections
 on the big h category over `S`. -/
 private theorem isPullback_frobeniusLimitSections_of_modelPair (p : ℕ)
-    {X X' Z E : BigHOver B S hS} {Xm X'm Zm : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X)
+    {X X' Z E : BigHOver B S hS} {Xm X'm Zm : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X)
     (d : E ⟶ X') (e : E ⟶ Z) (bm : X'm ⟶ Xm) (zm : Zm ⟶ Xm)
     (hpb : IsPullback ((BigHOver.toScheme B S hS).map e) ((BigHOver.toScheme B S hS).map d)
       ((BigHOver.toScheme B S hS).map z) ((BigHOver.toScheme B S hS).map b))
@@ -606,12 +611,12 @@ global functions are the points of the affine line over `ℤ`, and the fpqc topo
 subcanonical. -/
 public theorem isSheafFor_globalFunctions_of_fpqc {X : BigHOver B S hS} (R : Presieve X)
     (hR : Sieve.generate (R.map (BigHOver.toScheme B S hS)) ∈
-      Scheme.fpqcTopology ((BigHOver.toScheme B S hS).obj X)) :
+      AlgebraicGeometry.Scheme.fpqcTopology ((BigHOver.toScheme B S hS).obj X)) :
     Presieve.IsSheafFor (globalFunctions B S hS) R := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
   have _ : PreservesLimitsOfShape WalkingCospan (BigHOver.toScheme B S hS) := inferInstance
   rw [show globalFunctions B S hS =
-    (BigHOver.toScheme B S hS).op ⋙ (Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u}) from
+    (BigHOver.toScheme B S hS).op ⋙ (AlgebraicGeometry.Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u}) from
       rfl, Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks]
   exact Stacks.Sites.isSheaf_fpqcTopology_globalSections.isSheafFor _ hR
 
@@ -620,11 +625,11 @@ public theorem isSheafFor_globalFunctions_of_fpqc {X : BigHOver B S hS} (R : Pre
 public theorem isZariskiSheaf_frobeniusLimitSections (p : ℕ) :
     BigHOver.IsZariskiSheaf B S hS (frobeniusLimitSections B S hS p) := by
   intro X E hE
-  refine Presheaf.isSheafFor_frobeniusLimit p (sectionsRingPresheaf B S hS) _ ?_
+  refine CategoryTheory.Presheaf.isSheafFor_frobeniusLimit p (sectionsRingPresheaf B S hS) _ ?_
   refine isSheafFor_globalFunctions_of_fpqc B S hS E.presieve₀ ?_
   rw [← PreZeroHypercover.presieve₀_map]
   exact Precoverage.generate_mem_toGrothendieck
-    (Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hE)
+    (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hE)
 
 /-- **Condition (2) of Stacks 0EVI for the Frobenius limit of global functions.** The presheaf
 `lim_F Γ(-, 𝒪)` on the big h category over `S` satisfies the sheaf condition for a morphism of
@@ -633,15 +638,15 @@ public theorem isAffineFlatProperFinitePresentationSheaf_frobeniusLimitSections 
     BigHOver.IsAffineFlatProperFinitePresentationSheaf B S hS
       (frobeniusLimitSections B S hS p) := by
   intro X Y f _ hflat hproper hsurj hfp
-  refine Presheaf.isSheafFor_frobeniusLimit p (sectionsRingPresheaf B S hS) _ ?_
+  refine CategoryTheory.Presheaf.isSheafFor_frobeniusLimit p (sectionsRingPresheaf B S hS) _ ?_
   let g := (BigHOver.toScheme B S hS).map f
-  have _ : Flat g := hflat
-  have _ : Surjective g := hsurj
-  have _ : LocallyOfFinitePresentation g := hfp.1
+  have _ : AlgebraicGeometry.Flat g := hflat
+  have _ : AlgebraicGeometry.Surjective g := hsurj
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation g := hfp.1
   refine isSheafFor_globalFunctions_of_fpqc B S hS (Presieve.singleton f) ?_
   rw [Presieve.map_singleton]
   exact Precoverage.generate_mem_toGrothendieck
-    (Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (Scheme.Hom.singleton_mem_fppfPrecoverage g))
+    (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage g))
 
 /-- **Condition (3) of Stacks 0EVI for the Frobenius limit of global functions.** The presheaf
 `lim_F Γ(-, 𝒪)` on the big h category over a scheme in characteristic `p` sends an almost blowup
@@ -656,27 +661,27 @@ public theorem isOneGeneratorAlmostBlowUpSheaf_frobeniusLimitSections (p : ℕ) 
   obtain ⟨A, hA, hex⟩ := hmodel
   let := hA
   obtain ⟨f, J, hJ, hann, iX, iX', iZ, hb, hz⟩ := hex
-  let D := Scheme.IdealSheafData.ofIdealTop
-    (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))
+  let D := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))
   apply isPullback_frobeniusLimitSections_of_modelPair B S hS p b z d e
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) D.subschemeι hpb iX iX' iZ hb hz
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) D.subschemeι hpb iX iX' iZ hb hz
   intro dm em hm
-  have : IsAffine D.subscheme :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine D.subschemeι).1
-  have hsurjD := (IsClosedImmersion.isAffine_surjective_of_isAffine D.subschemeι).2
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  have hsurjJ := (IsClosedImmersion.isAffine_surjective_of_isAffine
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))).2
-  have hcast : (p : Γ(Spec (.of A), ⊤)) = 0 :=
+  have : AlgebraicGeometry.IsAffine D.subscheme :=
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine D.subschemeι).1
+  have hsurjD := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine D.subschemeι).2
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have hsurjJ := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))).2
+  have hcast : (p : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) = 0 :=
     natCast_eq_zero_appTop_of_hom iX.inv (natCast_eq_zero_of_isInCharacteristic hChar X)
   apply IsPullback.flip
   apply isPullback_mapMonoidHom_of_isPushout p hp
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop D.subschemeι.appTop
-    dm.appTop em.appTop (isPushout_appTop_of_isPullback hm.flip) hsurjJ hsurjD hcast
-  rw [ker_quotientSpec_appTop, ker_subschemeι_appTop_ofIdealTop (X := Spec (.of A)),
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop D.subschemeι.appTop
+    dm.appTop em.appTop (AlgebraicGeometry.isPushout_appTop_of_isPullback hm.flip) hsurjJ hsurjD hcast
+  rw [ker_quotientSpec_appTop, ker_subschemeι_appTop_ofIdealTop (X := AlgebraicGeometry.Spec (.of A)),
     ← Ideal.map_inf_of_bijective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv)]
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv)]
   obtain ⟨power, hpower⟩ := isNilpotent_principal_inf_of_pow_mul_eq_zero f J hann
   exact ⟨power, by rw [← Ideal.map_pow, inf_comm J, hpower]; exact Ideal.map_bot⟩
 
@@ -735,3 +740,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

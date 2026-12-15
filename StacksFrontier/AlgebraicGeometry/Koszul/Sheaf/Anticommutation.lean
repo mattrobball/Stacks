@@ -60,11 +60,12 @@ no lemma for its negation. The remaining negation is moved across the sheafifica
 * [Stacks Project, Tag 0622](https://stacks.math.columbia.edu/tag/0622)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite PresheafOfModules Stacks Stacks.GradedAlgebra
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.PresheafOfModules Stacks Stacks.GradedAlgebra
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 /-! ## The exterior algebra of a module -/
 
@@ -102,7 +103,7 @@ theorem exteriorKoszulD_comp_exteriorKoszulD_comm
     (φ ψ : ExteriorFunctional.{v, u, w, a} F) (n : ℤ) :
     exteriorKoszulD F ψ (n + 1) ≫ exteriorKoszulD F φ n =
       -(exteriorKoszulD F φ (n + 1) ≫ exteriorKoszulD F ψ n) := by
-  refine hom_ext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
+  refine PresheafOfModules.hom_ext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   refine exteriorAlgebraPieceVal_injective n F X ?_
   change Koszul.contraction (φ.dual X) (Koszul.contraction (ψ.dual X)
       (exteriorAlgebraPieceVal (n + 1 + 1) F X x)) = _
@@ -127,6 +128,7 @@ end PresheafOfModules
 /-! ## The exterior algebra of a sheaf of modules -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe v u w
 
@@ -134,7 +136,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (φ ψ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val)
 
 /-- **The Koszul differentials of two functionals on the exterior algebra `⋀(F)` of a sheaf of
@@ -143,21 +145,22 @@ of degree `r`, and the identity is checked on the unit images of sectionwise ext
 determine a morphism out of a degreewise sheafification. -/
 theorem koszulD_comp_koszulD_comm {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     koszulD J F ψ h ≫ koszulD J F φ h' = -(koszulD J F φ h ≫ koszulD J F ψ h') := by
-  refine sheafification_hom_ext_apply (𝟙 (toRingCat J Osharp).obj) fun X s => ?_
+  refine PresheafOfModules.sheafification_hom_ext_apply (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) fun X s => ?_
   have key : ∀ a b : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val,
       (koszulD J F a h').val.app X ((koszulD J F b h).val.app X (exteriorUnit J F p X s)) =
-        exteriorUnit J F r X (Hom.app (PresheafOfModules.exteriorKoszulDOf b h ≫
+        exteriorUnit J F r X (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf b h ≫
           PresheafOfModules.exteriorKoszulDOf a h') X s) := fun a b => by
     rw [koszulD_exteriorUnit, koszulD_exteriorUnit, ← PresheafOfModules.comp_app_apply]
   change (koszulD J F φ h').val.app X ((koszulD J F ψ h).val.app X (exteriorUnit J F p X s)) =
     -((koszulD J F ψ h').val.app X ((koszulD J F φ h).val.app X (exteriorUnit J F p X s)))
   rw [key, key, PresheafOfModules.exteriorKoszulDOf_comp_exteriorKoszulDOf_comm φ ψ h h',
-    show Hom.app (-(PresheafOfModules.exteriorKoszulDOf φ h ≫
+    show PresheafOfModules.Hom.app (-(PresheafOfModules.exteriorKoszulDOf φ h ≫
           PresheafOfModules.exteriorKoszulDOf ψ h')) X s =
-        -(Hom.app (PresheafOfModules.exteriorKoszulDOf φ h ≫
+        -(PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ h ≫
           PresheafOfModules.exteriorKoszulDOf ψ h') X s) from rfl]
   exact map_neg _ _
 
 end SheafOfModules
 
 end
+end Stacks

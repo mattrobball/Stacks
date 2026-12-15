@@ -45,13 +45,15 @@ latter there; the projective source is asserted to exist rather than constructed
 * [Stacks Project, Tag 08Y0](https://stacks.math.columbia.edu/tag/08Y0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace Module
+open scoped _root_.Module
 
 section Defs
 
@@ -179,3 +181,4 @@ lemma exists_projectiveCover_of_finite
 end Module
 
 end
+end Stacks

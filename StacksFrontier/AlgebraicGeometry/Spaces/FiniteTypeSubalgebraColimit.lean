@@ -53,15 +53,17 @@ jointly surjective on the sections over affine charts is a colimit
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.AlgebraSheaf.sectionsModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **A subring generated over a ring by finitely many elements is of finite type.**
 
@@ -90,8 +92,9 @@ theorem finiteType_of_forall_mem_closure {R Aa : Type*} [CommRing R] [CommRing A
 end RingHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 namespace AlgebraSheaf
@@ -121,8 +124,8 @@ theorem map_mem_chartSubmoduleSet {V W : SmallEtale B S hS F} (g : V ⟶ W)
 chart lie in the span of the restrictions of its sections over the larger one. -/
 theorem chartSubmoduleSet_subset_span (hA : IsCartesianOnAffineCharts A.underlyingModule)
     {W V : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (g : V ⟶ W) :
     chartSubmoduleSet D V ⊆ Submodule.span (chartRing B S hS F hF V)
       ((fun y => A.right.obj.map g.op y) '' chartSubmoduleSet D W) := by
@@ -135,7 +138,7 @@ theorem chartSubmoduleSet_subset_span (hA : IsCartesianOnAffineCharts A.underlyi
 them. -/
 theorem exists_finset_span_eq (hA : IsCartesianOnAffineCharts A.underlyingModule)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     ∃ t : Finset (A.right.obj.obj (op W)),
       (↑t : Set (A.right.obj.obj (op W))) ⊆ chartSubmoduleSet D W ∧
         chartSubmoduleSet D W ⊆
@@ -193,8 +196,8 @@ restrictions of the monomials over the larger one**, provided the module underly
 cartesian on affine charts. -/
 theorem monomials_subset_span (hA : IsCartesianOnAffineCharts A.underlyingModule)
     {W V : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (g : V ⟶ W) :
     (monomials D V : Set (A.right.obj.obj (op V))) ⊆
       (Submodule.span (chartRing B S hS F hF V)
@@ -251,9 +254,9 @@ type of those finitely many finite families is one finite family, which is desce
 theorem mem_span_of_forall_restrict_of_subset_span
     (hA : IsCartesianOnAffineCharts A.underlyingModule)
     (P : ∀ V : SmallEtale B S hS F, Set (A.right.obj.obj (op V))) {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ W)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat)
     (hP : ∀ i, P (z i) ⊆ Submodule.span (chartRing B S hS F hF (z i))
@@ -360,7 +363,7 @@ a covering sieve of an affine chart contains a finite jointly faithfully flat fa
 charts, and membership in the span of the monomials descends along such a family. -/
 theorem mem_adjoinSubpresheaf_iff_mem_span (hA : IsCartesianOnAffineCharts A.underlyingModule)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (y : A.right.obj.obj (op W)) :
     y ∈ (adjoinSubpresheaf D).obj (op W) ↔
       y ∈ Submodule.span (chartRing B S hS F hF W) (monomials D W : Set _) := by
@@ -445,10 +448,10 @@ algebra over an affine étale chart is a section of a finite type quasi-coherent
 The section lies in a finite type quasi-coherent submodule of the underlying module, by the
 chart form of Stacks 0829 (`AlgebraicGeometry.Space.chartExtensionProperty_id`), and the
 subalgebra that submodule generates is quasi-coherent and of finite type. -/
-theorem exists_finiteTypeSubalgebra_section (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteTypeSubalgebra_section (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS F) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
     (A : AlgebraSheaf.{u, u} B S hS F hF) (hA : A.IsQuasicoherent) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (x : A.right.obj.obj (op U)) :
     ∃ (E : FiniteTypeSubalgebra B S hS F hF A)
       (y : (E.obj : AlgebraSheaf.{u, u} B S hS F hF).right.obj.obj (op U)),
@@ -479,7 +482,7 @@ colimit because its legs are injective on sections and, by
 `AlgebraicGeometry.Space.exists_finiteTypeSubalgebra_section`, jointly surjective on the
 sections over affine étale charts. -/
 @[stacks 082B]
-theorem isFiltered_and_isColimit_finiteTypeSubalgebraCocone (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isFiltered_and_isColimit_finiteTypeSubalgebraCocone (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (A : AlgebraSheaf.{u, u} B S hS X.obj
         X.property)
@@ -495,3 +498,4 @@ theorem isFiltered_and_isColimit_finiteTypeSubalgebraCocone (hZ : B.Contains (�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

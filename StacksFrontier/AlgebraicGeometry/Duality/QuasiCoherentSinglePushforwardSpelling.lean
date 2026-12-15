@@ -83,7 +83,7 @@ category carries a computation from one to the other.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -200,22 +200,22 @@ def derivedPushforwardSingleFunctorLocallySmallIso (F : X.Modules) (G : Y.Module
         ((@DerivedCategory.singleFunctor X.Modules _ _
           (HasDerivedCategory.standard _) n).obj F) ≅
       (@DerivedCategory.singleFunctor Y.Modules _ _ (HasDerivedCategory.standard _) n).obj G) :
-    (@derivedPushforward X Y f (Scheme.Modules.hasDerivedCategory X)
-        (Scheme.Modules.hasDerivedCategory Y)).obj
+    (@derivedPushforward X Y f (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y)).obj
       ((@DerivedCategory.singleFunctor X.Modules _ _
-        (Scheme.Modules.hasDerivedCategory X) n).obj F) ≅
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) n).obj F) ≅
       (@DerivedCategory.singleFunctor Y.Modules _ _
-        (Scheme.Modules.hasDerivedCategory Y) n).obj G :=
-  ((@derivedPushforward X Y f (Scheme.Modules.hasDerivedCategory X)
-        (Scheme.Modules.hasDerivedCategory Y)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) n).obj G :=
+  ((@derivedPushforward X Y f (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y)).mapIso
       ((StacksDraft.DerivedModel.modelSingleFunctorIso (HasDerivedCategory.standard X.Modules)
-        (Scheme.Modules.hasDerivedCategory X) n).app F).symm) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) n).app F).symm) ≪≫
     ((StacksDraft.DerivedModel.schemeDerivedPushforwardStandardIso f).app
       ((@DerivedCategory.singleFunctor X.Modules _ _
         (HasDerivedCategory.standard _) n).obj F)).symm ≪≫
-    (Scheme.Modules.derivedModelEquiv Y).functor.mapIso e ≪≫
+    (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv Y).functor.mapIso e ≪≫
     (StacksDraft.DerivedModel.modelSingleFunctorIso (HasDerivedCategory.standard Y.Modules)
-      (Scheme.Modules.hasDerivedCategory Y) n).app G
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) n).app G
 
 /-- **The object-level bridge between the two spellings of `Rf_*` of a module in one degree.**
 A computation `Rf_*(F[-n]) ≅ G[-n]` carried out at the standard model with the plain derived

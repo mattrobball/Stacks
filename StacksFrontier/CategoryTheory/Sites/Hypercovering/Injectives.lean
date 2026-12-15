@@ -135,7 +135,7 @@ two extensions compatible with their counits.  Then `G` carries `η₀` to `η`.
 
 This is the statement that a functor preserving the right Kan extension defining a coskeleton
 carries the unit of that coskeleton to the unit of the coskeleton of the image. -/
-lemma whiskerRight_eq_of_isRightKanExtension
+lemma _root_.Stacks.CategoryTheory.Functor.whiskerRight_eq_of_isRightKanExtension
     {A : Type*} {B : Type*} {D : Type*} {E : Type*}
     [Category A] [Category B] [Category D] [Category E]
     (L : A ⥤ D) (Y : D ⥤ B) (X : D ⥤ B) (G : B ⥤ E)
@@ -175,7 +175,7 @@ morphisms `incl(K) ⟶ X` of semi-representable objects, up to one universe lift
 The codomain is written as the comparison functor applied to `X` rather than as a bare `ULift`
 because `uliftFunctor.obj` is only equal to `ULift` at default transparency, and the naturality
 proof of `uliftYonedaCompEvaluationIso` needs the two spellings to agree syntactically. -/
-noncomputable def uliftYonedaObjObjIso (K : Cᵒᵖ) (X : FormalCoproduct.{w} C) :
+noncomputable def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.uliftYonedaObjObjIso (K : Cᵒᵖ) (X : FormalCoproduct.{w} C) :
     (∐ fun i : X.I => uliftYoneda.{w}.obj (X.obj i)).obj K ≅
       (coyoneda.obj (op ((FormalCoproduct.incl C).obj K.unop)) ⋙
         uliftFunctor.{w, max w v}).obj X :=
@@ -197,16 +197,16 @@ noncomputable def uliftYonedaObjObjIso (K : Cᵒᵖ) (X : FormalCoproduct.{w} C)
 
 /-- Each evaluation of the semi-representable Yoneda embedding is corepresented by the image of
 the object of evaluation under `FormalCoproduct.incl`, up to one universe lift. -/
-noncomputable def uliftYonedaCompEvaluationIso (K : Cᵒᵖ) :
+noncomputable def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.uliftYonedaCompEvaluationIso (K : Cᵒᵖ) :
     FormalCoproduct.uliftYoneda.{w} (C := C) ⋙
         (evaluation Cᵒᵖ (Type (max w v))).obj K ≅
       coyoneda.obj (op ((FormalCoproduct.incl C).obj K.unop)) ⋙
         uliftFunctor.{w, max w v} :=
-  NatIso.ofComponents (fun X => uliftYonedaObjObjIso.{w} K X) (fun {X Y} f => by
+  NatIso.ofComponents (fun X => Stacks.CategoryTheory.Limits.FormalCoproduct.uliftYonedaObjObjIso.{w} K X) (fun {X Y} f => by
     change (Sigma.desc fun j : X.I => uliftYoneda.{w}.map (f.φ j) ≫
           Sigma.ι (fun i : Y.I => uliftYoneda.{w}.obj (Y.obj i)) (f.f j)).app K ≫
-            (uliftYonedaObjObjIso.{w} K Y).hom =
-        (uliftYonedaObjObjIso.{w} K X).hom ≫
+            (Stacks.CategoryTheory.Limits.FormalCoproduct.uliftYonedaObjObjIso.{w} K Y).hom =
+        (Stacks.CategoryTheory.Limits.FormalCoproduct.uliftYonedaObjObjIso.{w} K X).hom ≫
           uliftFunctor.{w, max w v}.map
             ((coyoneda.obj (op ((FormalCoproduct.incl C).obj K.unop))).map f)
     apply (cancel_epi (sigmaObjIso (fun i : X.I => uliftYoneda.{w}.obj (X.obj i)) K).inv).1
@@ -214,7 +214,7 @@ noncomputable def uliftYonedaCompEvaluationIso (K : Cᵒᵖ) :
     intro i
     rw [ι_comp_sigmaObjIso_inv_assoc, ← Category.assoc, ← NatTrans.comp_app, Sigma.ι_comp_desc,
       NatTrans.comp_app, Category.assoc]
-    simp only [uliftYonedaObjObjIso, Iso.trans_hom, Category.assoc, Iso.inv_hom_id_assoc,
+    simp only [Stacks.CategoryTheory.Limits.FormalCoproduct.uliftYonedaObjObjIso, Iso.trans_hom, Category.assoc, Iso.inv_hom_id_assoc,
       ι_comp_sigmaObjIso_hom_assoc]
     ext g
     simp [FormalCoproduct.inclHomEquiv, FormalCoproduct.Hom.fromIncl,
@@ -223,18 +223,18 @@ noncomputable def uliftYonedaCompEvaluationIso (K : Cᵒᵖ) :
 
 /-- The semi-representable Yoneda embedding preserves all limits: limits of presheaves are
 computed pointwise and each of its evaluations is corepresentable. -/
-noncomputable instance preservesLimitsOfSize_uliftYoneda :
+noncomputable instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesLimitsOfSize_uliftYoneda :
     PreservesLimitsOfSize (FormalCoproduct.uliftYoneda.{w} (C := C)) := by
   apply preservesLimits_of_evaluation
   intro K
   exact (preservesLimitsOfSize_iff_of_natIso
-    (uliftYonedaCompEvaluationIso.{w} (C := C) K)).2 inferInstance
+    (Stacks.CategoryTheory.Limits.FormalCoproduct.uliftYonedaCompEvaluationIso.{w} (C := C) K)).2 inferInstance
 
 end CategoryTheory.Limits.FormalCoproduct
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.Stacks.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 variable {C : Type u} [Category.{v} C] [HasEqualizers C] [HasPullbacks C]
 

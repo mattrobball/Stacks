@@ -64,11 +64,13 @@ such a local ring as `1` from a single nonzero element of the maximal ideal.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IrreducibleClosedsCodim
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace IrreducibleClosedsCodim
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-! ### Cohen–Macaulay rings are universally catenary -/
 
@@ -170,8 +172,8 @@ private theorem isCohenMacaulayRing_of_isDomain_of_ringKrullDim_eq_one (A : Type
 
 /-! ### The local criterion -/
 
-private theorem isUniversallyCatenary_of_forall_exists_affineOpen (S : Scheme.{u})
-    [IsLocallyNoetherian S]
+private theorem isUniversallyCatenary_of_forall_exists_affineOpen (S : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian S]
     (hS : ∀ x : S, ∃ U : S.affineOpens, x ∈ U.val ∧ Ring.IsUniversallyCatenary Γ(S, U.val)) :
     IsUniversallyCatenary S := by
   rw [isUniversallyCatenary_iff]
@@ -183,7 +185,7 @@ private theorem isUniversallyCatenary_of_forall_exists_affineOpen (S : Scheme.{u
       (show x ∈ f ⁻¹ᵁ (U.val : S.Opens) from hxU) (f ⁻¹ᵁ (U.val : S.Opens)).isOpen
     let _ : Algebra Γ(S, U.val) Γ(X, V) := (f.appLE U.val V hVU).hom.toAlgebra
     have : Algebra.FiniteType Γ(S, U.val) Γ(X, V) :=
-      HasRingHomProperty.appLE @LocallyOfFiniteType f hf U ⟨V, hV⟩ hVU
+      AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType f hf U ⟨V, hV⟩ hVU
     exact ⟨⟨V, hV⟩, hxV, hU Γ(X, V)⟩
   choose V hxV hVcat using key
   have htfae := (isCatenarySpace_tfae X).out 1 4
@@ -195,28 +197,28 @@ private theorem isUniversallyCatenary_of_forall_exists_affineOpen (S : Scheme.{u
 /-- The spectrum of a Noetherian universally catenary ring is a universally catenary scheme. -/
 @[ega "IV 5.6.3" "(ii)"]
 theorem isUniversallyCatenary_spec (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (hA : Ring.IsUniversallyCatenary A) : IsUniversallyCatenary (Spec (.of A)) := by
+    (hA : Ring.IsUniversallyCatenary A) : IsUniversallyCatenary (AlgebraicGeometry.Spec (.of A)) := by
   refine isUniversallyCatenary_of_forall_exists_affineOpen _ fun x => ?_
-  refine ⟨⟨⊤, isAffineOpen_top (Spec (.of A))⟩, by simp, ?_⟩
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))⟩, by simp, ?_⟩
   exact Ring.IsUniversallyCatenary.of_surjective
-    (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective hA
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective hA
 
 /-- A scheme locally of finite type over the spectrum of a Noetherian universally catenary ring
 is universally catenary. This is the general form of which the families listed in Stacks Project
 Tag 02JB are instances. -/
 @[ega "IV 10.6.1" "(i), special case", ega "IV 5.6.3" "(ii)"]
 theorem isUniversallyCatenary_of_locallyOfFiniteType_over_spec (A : Type u) [CommRing A]
-    [IsNoetherianRing A] (hA : Ring.IsUniversallyCatenary A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] :
-    @IsUniversallyCatenary X (LocallyOfFiniteType.isLocallyNoetherian f) :=
+    [IsNoetherianRing A] (hA : Ring.IsUniversallyCatenary A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    @IsUniversallyCatenary X (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) :=
   isUniversallyCatenary_of_locallyOfFiniteType f (isUniversallyCatenary_spec A hA)
 
 /-- **Stacks Project, Tag 02JB, part (1).** A scheme locally of finite type over a field is
 universally catenary. -/
 @[stacks 02JB "part (1)", ega "IV 10.7.1" "2° over a field"]
 theorem isUniversallyCatenary_of_locallyOfFiniteType_over_field (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
-    @IsUniversallyCatenary X (LocallyOfFiniteType.isLocallyNoetherian f) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    @IsUniversallyCatenary X (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) :=
   isUniversallyCatenary_of_locallyOfFiniteType_over_spec k
     ((isExcellent_of_standard_classes_and_finiteType.{u, u}).1 k).2 f
 
@@ -226,9 +228,9 @@ Noetherian Cohen–Macaulay scheme is universally catenary. -/
   ega "IV 10.6.1" "(i), special case",
   ega "IV 10.7.1" "more general",
   ega "IV 5.2.5" "more general", sga "6 X 1.5" "more general"]
-theorem isUniversallyCatenary_of_locallyOfFiniteType_over_isCohenMacaulay {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian S] (hS : IsCohenMacaulay S) :
-    @IsUniversallyCatenary X (LocallyOfFiniteType.isLocallyNoetherian f) := by
+theorem isUniversallyCatenary_of_locallyOfFiniteType_over_isCohenMacaulay {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian S] (hS : IsCohenMacaulay S) :
+    @IsUniversallyCatenary X (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) := by
   refine isUniversallyCatenary_of_locallyOfFiniteType f
     (isUniversallyCatenary_of_forall_exists_affineOpen S fun x => ?_)
   obtain ⟨U, hxU, hN, hCM⟩ := hS.exists_affineOpen x
@@ -246,9 +248,9 @@ private theorem isUniversallyCatenary_uliftInt :
 universally catenary. The base is `Spec (ULift ℤ)`, the terminal scheme of the ambient universe,
 so this is the statement for a scheme in an arbitrary universe. -/
 @[stacks 02JB "part (3)", ega "IV 10.6.1" "(i), special case", ega "IV 10.7.1" "2° over Z"]
-theorem isUniversallyCatenary_of_locallyOfFiniteType_over_int {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of (ULift.{u} ℤ))) [LocallyOfFiniteType f] :
-    @IsUniversallyCatenary X (LocallyOfFiniteType.isLocallyNoetherian f) :=
+theorem isUniversallyCatenary_of_locallyOfFiniteType_over_int {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    @IsUniversallyCatenary X (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) :=
   isUniversallyCatenary_of_locallyOfFiniteType_over_spec (ULift.{u} ℤ)
     isUniversallyCatenary_uliftInt f
 
@@ -256,11 +258,12 @@ theorem isUniversallyCatenary_of_locallyOfFiniteType_over_int {X : Scheme.{u}}
 one-dimensional Noetherian domain is universally catenary. -/
 @[stacks 02JB "part (4)"]
 theorem isUniversallyCatenary_of_locallyOfFiniteType_over_dimOneDomain (A : Type u) [CommRing A]
-    [IsNoetherianRing A] [IsDomain A] (hA : ringKrullDim A = 1) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] :
-    @IsUniversallyCatenary X (LocallyOfFiniteType.isLocallyNoetherian f) :=
+    [IsNoetherianRing A] [IsDomain A] (hA : ringKrullDim A = 1) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    @IsUniversallyCatenary X (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) :=
   isUniversallyCatenary_of_locallyOfFiniteType_over_spec A
     (isUniversallyCatenary_of_isCohenMacaulayRing A
       (isCohenMacaulayRing_of_isDomain_of_ringKrullDim_eq_one A hA)) f
 
 end AlgebraicGeometry.Scheme
+end Stacks

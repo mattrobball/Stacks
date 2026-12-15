@@ -34,15 +34,17 @@ which the multiplicative sheaf is an abelian sheaf and therefore has cohomology 
 * [Stacks Project, Tag 03QV](https://stacks.math.columbia.edu/tag/03QV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasSheafify (SmallEtale.topology B S hS) AddCommGrpCat.{u}]
   [HasExt.{w} (Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u})]
 
@@ -54,9 +56,10 @@ def etaleH0UnitsAddEquiv :
     Sheaf.H.{w, u}
       (unitsSheaf (SmallEtale.topology B S hS) (SmallEtale.toScheme B S hS)
         (unitsPresheaf_isSheaf_smallEtale B S hS)) 0 ≃+
-      Additive (Scheme.Γ.obj (op S))ˣ :=
+      Additive (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ :=
   Sheaf.H.equiv₀ _ (SmallEtale.finalIsTerminal B S hS)
 
 end AlgebraicGeometry
 
 end
+end Stacks

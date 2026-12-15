@@ -57,6 +57,7 @@ submodule of a finite `R`-module and for a map of finite `R`-modules, and descri
 
 @[expose] public section
 
+namespace Stacks
 /-- **Artin–Rees lemma.** For a Noetherian ring `R`, an ideal `I ⊆ R` and a submodule `N` of a
 finite `R`-module `M`, there is a constant `c > 0` with `I^n M ⊓ N = I^(n-c) • (I^c M ⊓ N)` for
 every `n ≥ c`. -/
@@ -230,3 +231,5 @@ theorem krullIntersection_eq_bot_of_le_jacobson
     krullIntersection M I = ⊥ :=
   Ideal.iInf_pow_smul_eq_bot_of_le_jacobson I (hI.trans_eq Ideal.jacobson_bot)
 
+end
+end Stacks

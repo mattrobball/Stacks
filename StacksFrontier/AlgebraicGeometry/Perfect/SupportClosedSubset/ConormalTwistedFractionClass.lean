@@ -106,7 +106,7 @@ the untwisted maps, after composing with the canonical epimorphism out of `ℱ`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport
 open Stacks.Perfect.ExtendedAlternatingCech

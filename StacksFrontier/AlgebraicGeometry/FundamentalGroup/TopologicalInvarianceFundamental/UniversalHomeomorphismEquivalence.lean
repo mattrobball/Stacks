@@ -55,40 +55,42 @@ applied to this equivalence, so it is the canonical map
 * [Stacks Project, Tag 04DZ](https://stacks.math.columbia.edu/tag/04DZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Finiteness descends along a universal homeomorphism for étale morphisms.** Let
 `f : X ⟶ Y` be a universal homeomorphism and `g : V ⟶ Y` étale. If the base change
 `V ×_Y X ⟶ X` is finite then `g` is finite: `g` is quasi-compact, universally closed and
 separated because `V ×_Y X ⟶ V` is surjective and universally closed with finite composite to
 `Y`, and a proper étale morphism is finite. -/
-theorem isFinite_of_isFinite_pullback_snd_of_universalHomeomorphism {V : Scheme.{u}}
-    (f : X ⟶ Y) [UniversalHomeomorphism f] (g : V ⟶ Y) [Etale g]
-    [IsFinite (pullback.snd g f)] : IsFinite g := by
+theorem isFinite_of_isFinite_pullback_snd_of_universalHomeomorphism {V : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [UniversalHomeomorphism f] (g : V ⟶ Y) [AlgebraicGeometry.Etale g]
+    [AlgebraicGeometry.IsFinite (pullback.snd g f)] : AlgebraicGeometry.IsFinite g := by
   obtain ⟨_, _, _⟩ := (universalHomeomorphism_iff_integral_universallyInjective_surjective
     f).mp inferInstance
-  have hcomp : IsIntegralHom (pullback.fst g f ≫ g) := by
+  have hcomp : AlgebraicGeometry.IsIntegralHom (pullback.fst g f ≫ g) := by
     rw [pullback.condition]
     infer_instance
-  have _ : QuasiCompact g := quasiCompact_of_comp_of_surjective (pullback.fst g f) g
-  have _ : UniversallyClosed g := UniversallyClosed.of_comp_surjective (pullback.fst g f) g
-  have _ : IsSeparated g := by
+  have _ : AlgebraicGeometry.QuasiCompact g := quasiCompact_of_comp_of_surjective (pullback.fst g f) g
+  have _ : AlgebraicGeometry.UniversallyClosed g := AlgebraicGeometry.UniversallyClosed.of_comp_surjective (pullback.fst g f) g
+  have _ : AlgebraicGeometry.IsSeparated g := by
     let A : Over Y := Over.mk (pullback.fst g f ≫ g)
     let φ : A ⟶ Over.mk g := Over.homMk (pullback.fst g f) rfl
-    have : Surjective φ.left := inferInstanceAs (Surjective (pullback.fst g f))
-    have : UniversallyClosed φ.left := inferInstanceAs (UniversallyClosed (pullback.fst g f))
-    have : IsSeparated A.hom := inferInstanceAs (IsSeparated (pullback.fst g f ≫ g))
+    have : AlgebraicGeometry.Surjective φ.left := inferInstanceAs (AlgebraicGeometry.Surjective (pullback.fst g f))
+    have : AlgebraicGeometry.UniversallyClosed φ.left := inferInstanceAs (AlgebraicGeometry.UniversallyClosed (pullback.fst g f))
+    have : AlgebraicGeometry.IsSeparated A.hom := inferInstanceAs (AlgebraicGeometry.IsSeparated (pullback.fst g f ≫ g))
     exact isSeparated_of_surjective_universallyClosed φ
-  have _ : IsProper g := ⟨⟩
-  exact IsFinite.of_isProper_of_locallyQuasiFinite g
+  have _ : AlgebraicGeometry.IsProper g := ⟨⟩
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite g
 
 /-- **Topological invariance of finite étale covers.** Let `f : X ⟶ Y` be a universal
 homeomorphism of schemes. Then base change `FÉt_Y ⥤ FÉt_X`, `V ↦ V ×_Y X`, is an equivalence of
@@ -108,11 +110,11 @@ theorem finiteEtaleBaseChange_isEquivalence_of_universalHomeomorphism (f : X ⟶
     [UniversalHomeomorphism f] : (finiteEtaleBaseChange f).IsEquivalence := by
   obtain ⟨_, _, _⟩ := (universalHomeomorphism_iff_integral_universallyInjective_surjective
     f).mp inferInstance
-  let _ : MorphismProperty.HasPullbacksAlong (@Etale : MorphismProperty Scheme.{u}) f :=
+  let _ : MorphismProperty.HasPullbacksAlong (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
     ⟨fun _ _ ↦ inferInstance⟩
-  let _ : MorphismProperty.IsStableUnderBaseChangeAlong (@Etale : MorphismProperty Scheme.{u}) f :=
+  let _ : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
     ⟨fun pb hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback pb hg⟩
-  let E : Y.Etale ⥤ X.Etale := MorphismProperty.Over.pullback (@Etale) ⊤ f
+  let E : Y.Etale ⥤ X.Etale := MorphismProperty.Over.pullback (@AlgebraicGeometry.Etale) ⊤ f
   have _ : E.IsEquivalence := Stacks.Etale.etalePullback_isEquivalence f
   let F := finiteEtaleBaseChange f
   let G := finiteEtaleToEtale X
@@ -137,12 +139,12 @@ theorem finiteEtaleBaseChange_isEquivalence_of_universalHomeomorphism (f : X ⟶
     obtain ⟨B, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := E) (G.obj A)
     have _ : IsIso e.hom.left :=
       ⟨e.inv.left, congrArg (fun k ↦ k.left) e.hom_inv_id, congrArg (fun k ↦ k.left) e.inv_hom_id⟩
-    have _ : IsFinite (G.obj A).hom := A.prop.1
-    have _ : IsFinite (E.obj B).hom := by
+    have _ : AlgebraicGeometry.IsFinite (G.obj A).hom := A.prop.1
+    have _ : AlgebraicGeometry.IsFinite (E.obj B).hom := by
       rw [← MorphismProperty.Over.w e.hom]
       infer_instance
-    have _ : Etale B.hom := B.prop
-    have _ : IsFinite (pullback.snd B.hom f) := ‹IsFinite (E.obj B).hom›
+    have _ : AlgebraicGeometry.Etale B.hom := B.prop
+    have _ : AlgebraicGeometry.IsFinite (pullback.snd B.hom f) := ‹AlgebraicGeometry.IsFinite (E.obj B).hom›
     let B' : FiniteEtaleOver Y := MorphismProperty.Over.mk ⊤ B.hom
       ⟨isFinite_of_isFinite_pullback_snd_of_universalHomeomorphism f B.hom, B.prop⟩
     have eB : G'.obj B' ≅ B := MorphismProperty.Over.isoMk (Iso.refl B.left) (Category.id_comp _)
@@ -179,16 +181,17 @@ equivalence `FÉt_Y ⥤ FÉt_{Y_K}`: the projection is a base change of the univ
 homeomorphism `Spec K ⟶ Spec k`. -/
 @[sga "1 IX 6.8" "special case"]
 theorem finiteEtaleBaseChange_pullbackFst_specMap_algebraMap_isEquivalence (k K : Type u)
-    [Field k] [Field K] [Algebra k K] [IsPurelyInseparable k K] (g : Y ⟶ Spec (.of k)) :
+    [Field k] [Field K] [Algebra k K] [IsPurelyInseparable k K] (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) :
     (finiteEtaleBaseChange
-      (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap k K))))).IsEquivalence :=
+      (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))).IsEquivalence :=
   have : UniversalHomeomorphism
-      (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+      (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
     ⟨(MorphismProperty.universally_isStableUnderBaseChange
-        (topologically @IsHomeomorph)).of_isPullback (IsPullback.of_hasPullback g _).flip
+        (AlgebraicGeometry.topologically @IsHomeomorph)).of_isPullback (IsPullback.of_hasPullback g _).flip
       (universalHomeomorphism_specMap_algebraMap k K).universally_isHomeomorph⟩
   finiteEtaleBaseChange_isEquivalence_of_universalHomeomorphism _
 
 end AlgebraicGeometry
 
 end
+end Stacks

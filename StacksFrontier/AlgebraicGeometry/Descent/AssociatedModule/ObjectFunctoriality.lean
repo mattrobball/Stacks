@@ -171,7 +171,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-! ### Restriction to an object of the big site -/
 
@@ -183,8 +183,8 @@ modules, along `CategoryTheory.Over.forget` and along
 `CategoryTheory.Over.iteratedSliceBackward`, whose composite is `CategoryTheory.Over.map` of the
 structure morphism of `T`.  So the composite is the pushforward along that one functor, on the
 nose. -/
-public theorem objRestrict_eq_overMap :
-    objRestrict B S hS T = SheafOfModules.overMap.{u} B.structureSheaf T.hom :=
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T = SheafOfModules.overMap.{u} B.structureSheaf T.hom :=
   Stacks.SheafOfModules.overFunctor_comp_sliceBackward.{u} B.structureSheaf T.hom
 
 /-- **Restriction to an object of the big fppf site is functorial in the object.**  For
@@ -196,11 +196,11 @@ This is *not* an equality.  The two composites are the pushforwards along
 `Over.map g.left ⋙ Over.map T.hom` and along `Over.map T'.hom`, and the comparison of those two
 functors of slice categories is `CategoryTheory.Over.mapComp` followed by the identification
 `g.left ≫ T.hom = T'.hom`, which is `CategoryTheory.Over.w` for `g`. -/
-public noncomputable def objRestrictComp {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    objRestrict B S hS T ⋙
-        objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left) ≅
-      objRestrict B S hS T' := by
-  rw [objRestrict_eq_overMap, objRestrict_eq_overMap, objRestrict_eq_overMap]
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T ⋙
+        Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left) ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T' := by
+  rw [Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap, Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap, Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap]
   exact Stacks.SheafOfModules.overMapCompIso.{u} B.structureSheaf T.hom g.left ≪≫
     eqToIso (congrArg (fun k : T'.left ⟶ B.obj hS =>
       SheafOfModules.overMap.{u} B.structureSheaf k) (Over.w g))
@@ -218,37 +218,37 @@ structure sheaves of the localization at `T` is literally
 pullback factors as the associated-module functor of `X` followed by the pullback along that
 identity; and the pullback along the identity is inverse to the reindexing, which is an
 equivalence of module categories by `Stacks.SheafOfModules.reindexEquivalence`. -/
-public noncomputable def associatedModuleObjRestrictIso :
-    SheafOfModules.pullback.{u} (objSliceStructureMap B S hS T) ⋙ objRestrictFunctor B S hS T ≅
-      associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T) := by
-  haveI := isContinuous_iteratedSliceBackward B S hS T
-  haveI := isContinuous_objToBig B S hS T
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictIso :
+    SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objSliceStructureMap B S hS T) ⋙ Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) := by
+  haveI := Stacks.AlgebraicGeometry.BigFppfOver.isContinuous_iteratedSliceBackward B S hS T
+  haveI := Stacks.AlgebraicGeometry.BigFppfOver.isContinuous_objToBig B S hS T
   let e := Stacks.SheafOfModules.reindexEquivalence
-    (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
-    (objEquiv B S hS T) ((structureSheaf B S hS).over T)
-  let ψ : structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T) ⟶
+    (J' := Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+    (Stacks.AlgebraicGeometry.BigFppfOver.objEquiv B S hS T) ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T)
+  let ψ : Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) ⟶
       ((Over.iteratedSliceBackward T).sheafPushforwardContinuous RingCat.{u}
-        (topology B (objScheme B S hS T) (contains_objScheme B S hS T))
-        ((topology B S hS).over T)).obj ((structureSheaf B S hS).over T) := 𝟙 _
+        (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).over T)).obj ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T) := 𝟙 _
   haveI : (SheafOfModules.pushforward.{u} ψ).IsRightAdjoint :=
     e.symm.toAdjunction.isRightAdjoint
-  have hEq : objSliceStructureMap B S hS T =
-      structureMap B (objScheme B S hS T) (contains_objScheme B S hS T) ≫
-      ((opensToBig B (objScheme B S hS T) (contains_objScheme B S hS T)
+  have hEq : Stacks.AlgebraicGeometry.BigFppfOver.objSliceStructureMap B S hS T =
+      Stacks.AlgebraicGeometry.BigFppfOver.structureMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) ≫
+      ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
         ).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥(objScheme B S hS T))
-        (topology B (objScheme B S hS T) (contains_objScheme B S hS T))).map ψ :=
-    ((congrArg (fun k => structureMap B (objScheme B S hS T) (contains_objScheme B S hS T) ≫ k)
-      (((opensToBig B (objScheme B S hS T) (contains_objScheme B S hS T)
+        (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T))
+        (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))).map ψ :=
+    ((congrArg (fun k => Stacks.AlgebraicGeometry.BigFppfOver.structureMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) ≫ k)
+      (((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
         ).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥(objScheme B S hS T))
-        (topology B (objScheme B S hS T) (contains_objScheme B S hS T))).map_id _)).trans
+        (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T))
+        (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))).map_id _)).trans
       (Category.comp_id _)).symm
-  have key : ∀ χ : (objScheme B S hS T).ringCatSheaf ⟶
-      ((objToBig B S hS T).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥(objScheme B S hS T))
-        ((topology B S hS).over T)).obj ((structureSheaf B S hS).over T),
-      objSliceStructureMap B S hS T = χ →
+  have key : ∀ χ : (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T).ringCatSheaf ⟶
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objToBig B S hS T).sheafPushforwardContinuous RingCat.{u}
+        (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).over T)).obj ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T),
+      Stacks.AlgebraicGeometry.BigFppfOver.objSliceStructureMap B S hS T = χ →
         (SheafOfModules.pushforward.{u} χ).IsRightAdjoint := by
     rintro χ rfl
     infer_instance
@@ -256,8 +256,8 @@ public noncomputable def associatedModuleObjRestrictIso :
   exact Functor.isoWhiskerRight
       (Stacks.SheafOfModules.pullbackCongr hEq ≪≫
         (SheafOfModules.pullbackComp.{u}
-          (structureMap B (objScheme B S hS T) (contains_objScheme B S hS T)) ψ).symm)
-      (objRestrictFunctor B S hS T) ≪≫
+          (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) ψ).symm)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight
       (Adjunction.leftAdjointUniq (SheafOfModules.pullbackPushforwardAdjunction.{u} ψ)
@@ -277,14 +277,14 @@ naturally in `𝓕`.  This is
 localization `(Sch/S)_fppf / T` to the big fppf site of `X` by
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictIso`, which is the form in which the
 proof of Stacks 03DX (1) uses it. -/
-public noncomputable def associatedModuleObjRestrictNatIso :
-    Scheme.Modules.pullback (objHom B S hS T) ⋙
-        associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T) ≅
-      associatedModule B S hS ⋙ objRestrict B S hS T :=
-  (Functor.isoWhiskerLeft (Scheme.Modules.pullback (objHom B S hS T))
-      (associatedModuleObjRestrictIso B S hS T)).symm ≪≫
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso :
+    Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T) ⋙
+        Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS ⋙ Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T :=
+  (Functor.isoWhiskerLeft (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T))
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictIso B S hS T)).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (associatedModuleObjIso B S hS T) (objRestrictFunctor B S hS T) ≪≫
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjIso B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T) ≪≫
     Functor.associator _ _ _
 
 /-! ### Transporting the local datum of Stacks 03DX (1) -/
@@ -300,17 +300,17 @@ The isomorphism is the one Stacks 03DV supplies — functoriality in the object,
 fppf category over the scheme of `T` — followed by the restriction of the given isomorphism and
 the functoriality of restriction,
 `AlgebraicGeometry.BigFppfOver.objRestrictComp`.  Unconditional. -/
-public theorem hasLocalAssociatedModule_of_hom
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
-    (h : HasLocalAssociatedModule B S hS G T) : HasLocalAssociatedModule B S hS G T' := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.hasLocalAssociatedModule_of_hom
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)) {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T)
+    (h : Stacks.AlgebraicGeometry.BigFppfOver.HasLocalAssociatedModule B S hS G T) : Stacks.AlgebraicGeometry.BigFppfOver.HasLocalAssociatedModule B S hS G T' := by
   obtain ⟨M, hM, ⟨e⟩⟩ := h
-  refine ⟨(Scheme.Modules.pullback (objHom B (objScheme B S hS T)
-      (contains_objScheme B S hS T) (Over.mk g.left))).obj M,
+  refine ⟨(Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left))).obj M,
     Stacks.Modules.isQuasicoherent_pullback _ M hM, ⟨?_⟩⟩
-  exact (associatedModuleObjRestrictNatIso B (objScheme B S hS T) (contains_objScheme B S hS T)
+  exact (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
       (Over.mk g.left)).app M ≪≫
-    (objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T)
-      (Over.mk g.left)).mapIso e ≪≫ (objRestrictComp B S hS g).app G
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
+      (Over.mk g.left)).mapIso e ≪≫ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g).app G
 
 /-- **The local datum of Stacks 03DX (1) transports along a refinement of a covering family.**
 If every member of a family `X` carries the datum and every member of a family `Y` admits a
@@ -321,27 +321,27 @@ by `AlgebraicGeometry.BigFppfOver.exists_coversTop_fpqc_refinement`, whose struc
 are an fpqc covering family of `S`, comes only with morphisms into the members of the original
 family, and `AlgebraicGeometry.BigFppfOver.AssociatedModuleDatumOfRefinement` receives the datum
 on the original family. -/
-public theorem hasLocalAssociatedModule_of_refinement
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) {I : Type u₃} {I' : Type u₄}
-    {X : I → BigFppfOver B S hS} {Y : I' → BigFppfOver B S hS}
-    (hX : ∀ i, HasLocalAssociatedModule B S hS G (X i))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.hasLocalAssociatedModule_of_refinement
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)) {I : Type u₃} {I' : Type u₄}
+    {X : I → Stacks.AlgebraicGeometry.BigFppfOver B S hS} {Y : I' → Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hX : ∀ i, Stacks.AlgebraicGeometry.BigFppfOver.HasLocalAssociatedModule B S hS G (X i))
     (hre : ∀ j, ∃ i, Nonempty (Y j ⟶ X i)) (j : I') :
-    HasLocalAssociatedModule B S hS G (Y j) := by
+    Stacks.AlgebraicGeometry.BigFppfOver.HasLocalAssociatedModule B S hS G (Y j) := by
   obtain ⟨i, ⟨g⟩⟩ := hre j
-  exact hasLocalAssociatedModule_of_hom B S hS G g (hX i)
+  exact Stacks.AlgebraicGeometry.BigFppfOver.hasLocalAssociatedModule_of_hom B S hS G g (hX i)
 
 /-! ### Stacks 03LC (1): the equivalences are compatible with pullback -/
 
 /-- Base change along the structure morphism of `T` is continuous for the two localized fppf
 topologies.  This is Mathlib's instance for `CategoryTheory.Over.pullback`, restated at
 `AlgebraicGeometry.BigFppfOver.topology`, in which form instance search does not find it. -/
-public theorem isContinuous_objBaseChange :
-    (Over.pullback T.hom).IsContinuous (topology B S hS)
-      (topology B (objScheme B S hS T) (contains_objScheme B S hS T)) :=
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isContinuous_objBaseChange :
+    (Over.pullback T.hom).IsContinuous (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+      (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :=
   inferInstanceAs ((Over.pullback T.hom).IsContinuous (B.topology.over (B.obj hS))
     (B.topology.over T.left))
 
-attribute [local instance] isContinuous_objBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfOver.isContinuous_objBaseChange
 
 /-- **The comparison of structure sheaves of the morphism of ringed big fppf sites attached to
 `T`.**  A global function on the scheme of an object `Z` of the big fppf site of `S` restricts
@@ -354,11 +354,11 @@ Stacks 04IR, so
 `StacksFrontier/AlgebraicGeometry/Descent/AssociatedModule/BigSiteStarPullback.lean` states
 `AlgebraicGeometry.BigFppfOver.comparisonComp_objStarPullbackIso` against this declaration
 rather than against a second copy of it. -/
-public noncomputable def objBaseChangeSharp :
-    structureSheaf B S hS ⟶
-      ((Over.pullback T.hom).sheafPushforwardContinuous RingCat.{u} (topology B S hS)
-        (topology B (objScheme B S hS T) (contains_objScheme B S hS T))).obj
-        (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)) :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objBaseChangeSharp :
+    Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS ⟶
+      ((Over.pullback T.hom).sheafPushforwardContinuous RingCat.{u} (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+        (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))).obj
+        (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :=
   Sheaf.toPushforwardOverPullback B.structureSheaf T.hom
 
 /-- **Pushforward along the morphism of ringed sites attached to `T` is
@@ -366,15 +366,15 @@ public noncomputable def objBaseChangeSharp :
 sheaves of base change being
 `AlgebraicGeometry.BigFppfOver.objBaseChangeSharp` on one side and
 `CategoryTheory.Sheaf.toPushforwardOverPullback` on the other. -/
-public theorem pushforward_objBaseChangeSharp_eq :
-    SheafOfModules.pushforward.{u} (objBaseChangeSharp B S hS T) =
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.pushforward_objBaseChangeSharp_eq :
+    SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objBaseChangeSharp B S hS T) =
       SheafOfModules.overPullback.{u} B.structureSheaf T.hom := rfl
 
 /-- Pushforward of sheaves of modules along the morphism of ringed sites attached to `T` has a
 left adjoint: it is `SheafOfModules.overPullback` of the structure morphism `f : X ⟶ S` of `T`,
 right adjoint to restriction along postcomposition by `f`. -/
-public instance isRightAdjoint_pushforward_objBaseChangeSharp :
-    (SheafOfModules.pushforward.{u} (objBaseChangeSharp B S hS T)).IsRightAdjoint :=
+public instance _root_.Stacks.AlgebraicGeometry.BigFppfOver.isRightAdjoint_pushforward_objBaseChangeSharp :
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objBaseChangeSharp B S hS T)).IsRightAdjoint :=
   (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom).isRightAdjoint
 
 /-- **The inverse image of sheaves of modules along the morphism of ringed big fppf sites
@@ -386,12 +386,12 @@ along the structure morphism `f : X ⟶ S` of `T` together with the comparison
 postcomposition, and that restriction is `AlgebraicGeometry.BigFppfOver.objRestrict` by
 `AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap`.  So the inverse image `f_big^*` exists
 and agrees with restriction to the big fppf site of `X`, by uniqueness of left adjoints. -/
-public noncomputable def objInverseImageIso :
-    SheafOfModules.pullback.{u} (objBaseChangeSharp B S hS T) ≅ objRestrict B S hS T :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objInverseImageIso :
+    SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objBaseChangeSharp B S hS T) ≅ Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T :=
   Adjunction.leftAdjointUniq
-      (SheafOfModules.pullbackPushforwardAdjunction.{u} (objBaseChangeSharp B S hS T))
+      (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objBaseChangeSharp B S hS T))
       (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom) ≪≫
-    eqToIso (objRestrict_eq_overMap B S hS T).symm
+    eqToIso (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T).symm
 
 /-- **Stacks Project, Tag 03LC part (1), at `τ = fppf`.**  The equivalence of Stacks 03DX is
 compatible with pullback: for `f : X ⟶ S` the structure morphism of an object `T` of the big fppf
@@ -412,12 +412,12 @@ at all five `τ` rather than at `fppf` alone, is
 declaration adds over it is the identification of `f_big^*` with restriction to the big fppf site
 of the scheme of `T`, which is what the proof of Stacks 03DX (1) consumes. -/
 @[stacks 03LC "part (1) at τ = fppf"]
-public noncomputable def associatedModuleBaseChangeIso :
-    associatedModule B S hS ⋙ SheafOfModules.pullback.{u} (objBaseChangeSharp B S hS T) ≅
-      Scheme.Modules.pullback (objHom B S hS T) ⋙
-        associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T) :=
-  Functor.isoWhiskerLeft (associatedModule B S hS) (objInverseImageIso B S hS T) ≪≫
-    (associatedModuleObjRestrictNatIso B S hS T).symm
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleBaseChangeIso :
+    Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS ⋙ SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objBaseChangeSharp B S hS T) ≅
+      Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T) ⋙
+        Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) :=
+  Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS) (Stacks.AlgebraicGeometry.BigFppfOver.objInverseImageIso B S hS T) ≪≫
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).symm
 
 end AlgebraicGeometry.BigFppfOver
 
@@ -454,6 +454,6 @@ tagged.
 heading rather than on the registration. -/
 
 add_to_stacks 03LC "part (3), ordinary pushforward preserves quasi-coherence"
-  AlgebraicGeometry.pushforward_isQuasicoherent
+  Stacks.AlgebraicGeometry.pushforward_isQuasicoherent
 
 end

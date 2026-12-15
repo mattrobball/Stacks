@@ -82,7 +82,7 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -97,7 +97,7 @@ def conormalComplexXZeroIso :
 
 /-- In cohomological degree `0` the cotangent complex is `Ω_{P₀/A} ⊗_{P₀} B`. -/
 def cotangentComplexXZeroIso :
-    (cotangentComplex A B).X 0 ≅ cotangentTerm A B (op ⦋0⦌) :=
+    (CommAlgCat.cotangentComplex A B).X 0 ≅ CommAlgCat.cotangentTerm A B (op ⦋0⦌) :=
   HomologicalComplex.extendXIso _ (ComplexShape.embeddingUpIntLE (0 : ℤ)) (i := 0) (by simp)
 
 /-- In cohomological degree `0` the map `𝒥/𝒥² ⟶ Ω` is `d`. -/
@@ -118,7 +118,7 @@ theorem conormalComplex_d_zero_one : (conormalComplex A B).d 0 1 = 0 :=
 theorem isZero_cotangentCone_X_one : IsZero ((cotangentCone A B).X 1) := by
   rw [CochainComplex.mappingCone.isZero_X_iff]
   exact ⟨isZero_conormalComplex_X_pos A B 2 (by norm_num),
-    cotangentComplex_isZero_pos A B 1 one_pos⟩
+    CommAlgCat.cotangentComplex_isZero_pos A B 1 one_pos⟩
 
 /-! ### The evaluation of the two-term complex at an object of `C_{B/A}` -/
 
@@ -134,7 +134,7 @@ def evalCotangent : ModuleCat.of ↥B E.Cotangent ⟶ conormalTerm A B (op ⦋0�
 
 /-- The map `Ω_{P/A} ⊗_P B ⟶ Ω_{P₀/A} ⊗_{P₀} B` induced by a morphism of `U` into the
 degree-zero term of the standard resolution: the degree `0` part of the evaluation at `U`. -/
-def evalCotangentSpace : ModuleCat.of ↥B E.CotangentSpace ⟶ cotangentTerm A B (op ⦋0⦌) := by
+def evalCotangentSpace : ModuleCat.of ↥B E.CotangentSpace ⟶ CommAlgCat.cotangentTerm A B (op ⦋0⦌) := by
   change ModuleCat.of ↥B E.CotangentSpace ⟶
     ModuleCat.of ↥B ((conormalExtension A B (op ⦋0⦌)).CotangentSpace)
   exact ModuleCat.ofHom (Algebra.Extension.CotangentSpace.map hom)
@@ -237,7 +237,7 @@ two-term complex, followed by the truncation and by the identification
 def comparisonOfHom :
     DerivedCategory.Q.obj (Algebra.Extension.naiveComplex E) ⟶
       (DerivedCategory.TStructure.t.truncGE (-1)).obj
-        (DerivedCategory.Q.obj (cotangentComplex A B)) :=
+        (DerivedCategory.Q.obj (CommAlgCat.cotangentComplex A B)) :=
   DerivedCategory.Q.map (evalCone A B E hom) ≫
     (DerivedCategory.TStructure.t.truncGEπ (-1)).app
       (DerivedCategory.Q.obj (cotangentCone A B)) ≫
@@ -265,23 +265,23 @@ def toResolutionZero (E : Algebra.Extension.{max u v} A ↥B)
     (hP : Algebra.IsPolynomialAlgebra A E.Ring) :
     E.Hom (conormalExtension A B (op ⦋0⦌)) := by
   refine Algebra.Extension.Hom.ofAlgHom
-    ((MvPolynomial.aeval (fun i : hP.choose => standardResolutionVarZero A B
+    ((MvPolynomial.aeval (fun i : hP.choose => CommAlgCat.standardResolutionVarZero A B
         (algebraMap E.Ring ↥B (hP.choose_spec.some (MvPolynomial.X i))))).comp
       hP.choose_spec.some.symm.toAlgHom) ?_
   have key : ((IsScalarTower.toAlgHom A (conormalExtension A B (op ⦋0⦌)).Ring ↥B).comp
-        ((MvPolynomial.aeval (fun i : hP.choose => standardResolutionVarZero A B
+        ((MvPolynomial.aeval (fun i : hP.choose => CommAlgCat.standardResolutionVarZero A B
             (algebraMap E.Ring ↥B (hP.choose_spec.some (MvPolynomial.X i))))).comp
           hP.choose_spec.some.symm.toAlgHom)).comp hP.choose_spec.some.toAlgHom =
       (((IsScalarTower.toAlgHom A ↥B ↥B).comp
         (IsScalarTower.toAlgHom A E.Ring ↥B))).comp hP.choose_spec.some.toAlgHom := by
     refine MvPolynomial.algHom_ext fun i => ?_
     change algebraMap (conormalExtension A B (op ⦋0⦌)).Ring ↥B
-        ((MvPolynomial.aeval (fun i : hP.choose => standardResolutionVarZero A B
+        ((MvPolynomial.aeval (fun i : hP.choose => CommAlgCat.standardResolutionVarZero A B
             (algebraMap E.Ring ↥B (hP.choose_spec.some (MvPolynomial.X i)))))
           (hP.choose_spec.some.symm (hP.choose_spec.some (MvPolynomial.X i)))) =
       algebraMap E.Ring ↥B (hP.choose_spec.some (MvPolynomial.X i))
     rw [AlgEquiv.symm_apply_apply, MvPolynomial.aeval_X]
-    exact standardResolution_augmentation_varZero A B _
+    exact CommAlgCat.standardResolution_augmentation_varZero A B _
   refine AlgHom.ext fun x => ?_
   obtain ⟨q, rfl⟩ := hP.choose_spec.some.surjective x
   exact AlgHom.congr_fun key q
@@ -302,7 +302,7 @@ def comparison (E : Algebra.Extension.{max u v} A ↥B)
     (hP : Algebra.IsPolynomialAlgebra A E.Ring) :
     DerivedCategory.Q.obj (Algebra.Extension.naiveComplex E) ⟶
       (DerivedCategory.TStructure.t.truncGE (-1)).obj
-        (DerivedCategory.Q.obj (cotangentComplex A B)) :=
+        (DerivedCategory.Q.obj (CommAlgCat.cotangentComplex A B)) :=
   comparisonOfHom A B E (toResolutionZero A B E hP)
 
 /-- The comparison map is `Stacks.Cotangent.comparisonOfHom` at the morphism
@@ -322,7 +322,7 @@ def comparisonAtNaive :
     DerivedCategory.Q.obj
         (Algebra.Extension.naiveComplex (conormalExtension A B (op ⦋0⦌))) ⟶
       (DerivedCategory.TStructure.t.truncGE (-1)).obj
-        (DerivedCategory.Q.obj (cotangentComplex A B)) :=
+        (DerivedCategory.Q.obj (CommAlgCat.cotangentComplex A B)) :=
   comparison A B (conormalExtension A B (op ⦋0⦌))
     (isPolynomialAlgebra_conormalExtension_ring A B (op ⦋0⦌))
 

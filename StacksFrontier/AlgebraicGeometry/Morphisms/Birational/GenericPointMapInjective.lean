@@ -35,6 +35,7 @@ point. Agreeing on a dense open is equality of rational maps.
 * [Stacks Project, Lemma 29.49.9 (Tag 0BX8)](https://stacks.math.columbia.edu/tag/0BX8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -42,12 +43,13 @@ universe u
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GenericPointMapContext
 
 
 
-private lemma eq_of_heq_stalk_hom {Y : Scheme.{u}} {x y : Y}
+private lemma eq_of_heq_stalk_hom {Y : AlgebraicGeometry.Scheme.{u}} {x y : Y}
     {R : CommRingCat} {f : Y.presheaf.stalk x ⟶ R} {g : Y.presheaf.stalk y ⟶ R}
     (h : x = y) (H : HEq f g) :
     f = (Y.presheaf.stalkCongr (Inseparable.of_eq h)).hom ≫ g := by
@@ -62,9 +64,9 @@ private lemma restrict_partialMap_spec (C : GenericPointMapContext.{u})
     {D : C.X.Opens} (hD : Dense (D : Set C.X)) (hle : D ≤ a.domain) :
     (⟨D, hD, C.X.homOfLE hle ≫ a.hom⟩ : C.X.PartialMap C.Y).toRationalMap = f ∧
       (C.X.homOfLE hle ≫ a.hom) ≫ C.toBaseTarget = D.ι ≫ C.toBaseSource := by
-  refine ⟨?_, by rw [Category.assoc, haBase, Scheme.homOfLE_ι_assoc]⟩
-  rw [← ha, Scheme.PartialMap.toRationalMap_eq_iff]
-  exact ⟨D, hD, le_rfl, hle, by simp [Scheme.PartialMap.restrict]⟩
+  refine ⟨?_, by rw [Category.assoc, haBase, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]⟩
+  rw [← ha, AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff]
+  exact ⟨D, hD, le_rfl, hle, by simp [AlgebraicGeometry.Scheme.PartialMap.restrict]⟩
 
 /-- A rational map over the base is determined by its values and induced local
 maps at the generic points of the irreducible components when the target is
@@ -74,13 +76,13 @@ locally of finite type over the base. -/
   ega "IV 20.3.7" "injectivity",
   ega "I 7.1.11" "injectivity"]
 public theorem genericPointMapForRationalMaps_injective
-    (C : GenericPointMapContext.{u}) [LocallyOfFiniteType C.toBaseTarget] :
+    (C : GenericPointMapContext.{u}) [AlgebraicGeometry.LocallyOfFiniteType C.toBaseTarget] :
     Function.Injective C.genericPointMapForRationalMaps := by
   intro f g hfg
   have hfOver : f.val.IsOver C.toBaseSource C.toBaseTarget :=
-    Scheme.RationalMap.isOver_iff.mpr f.property
+    AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mpr f.property
   have hgOver : g.val.IsOver C.toBaseSource C.toBaseTarget :=
-    Scheme.RationalMap.isOver_iff.mpr g.property
+    AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mpr g.property
   obtain ⟨a, haOver, ha⟩ := f.val.exists_partialMap_over C.toBaseSource C.toBaseTarget
   obtain ⟨b, hbOver, hb⟩ := g.val.exists_partialMap_over C.toBaseSource C.toBaseTarget
   have haBase : a.hom ≫ C.toBaseTarget = a.domain.ι ≫ C.toBaseSource := haOver.over
@@ -154,20 +156,21 @@ public theorem genericPointMapForRationalMaps_injective
     exact ⟨⟨C.genericPoint i, memD i⟩,
       TopologicalSpace.Opens.mem_iSup.mpr ⟨i, (Classical.choose_spec (hloc i)).1⟩, rfl⟩
   have hW : Dense (W : Set C.X) := dense_of_generic_points_mem_open C W hWpt
-  have hWD : W ≤ D := Scheme.Opens.ι_image_le D V
+  have hWD : W ≤ D := AlgebraicGeometry.Scheme.Opens.ι_image_le D V
   have hVeq : V.ι ≫ aD.hom = V.ι ≫ bD.hom := by
-    refine (Scheme.Opens.iSupOpenCover U).hom_ext
+    refine (AlgebraicGeometry.Scheme.Opens.iSupOpenCover U).hom_ext
       (V.ι ≫ aD.hom) (V.ι ≫ bD.hom) fun i => ?_
-    simpa only [Scheme.Opens.iSupOpenCover, V, Scheme.homOfLE_ι_assoc] using hUeq i
+    simpa only [AlgebraicGeometry.Scheme.Opens.iSupOpenCover, V, AlgebraicGeometry.Scheme.homOfLE_ι_assoc] using hUeq i
   have hWrestr : (aD.restrict W hW hWD).hom = (bD.restrict W hW hWD).hom := by
-    dsimp [Scheme.PartialMap.restrict]
-    rw [← Scheme.Opens.isoImage_ι_inv_ι D V]
+    dsimp [AlgebraicGeometry.Scheme.PartialMap.restrict]
+    rw [← AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι D V]
     simpa [Category.assoc] using congrArg (fun k => (D.ι.isoImage V).inv ≫ k) hVeq
   exact Subtype.ext <| haD.symm.trans <|
-    (Scheme.PartialMap.toRationalMap_eq_iff.mpr ⟨W, hW, hWD, hWD, hWrestr⟩).trans hbD
+    (AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff.mpr ⟨W, hW, hWD, hWD, hWrestr⟩).trans hbD
 
 end GenericPointMapContext
 
 end AlgebraicGeometry
 
 end
+end Stacks

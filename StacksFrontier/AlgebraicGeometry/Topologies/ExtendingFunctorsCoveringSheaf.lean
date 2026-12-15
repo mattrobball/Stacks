@@ -125,22 +125,24 @@ of the stages — is carried out in
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u v
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Open immersions are coverings for each of the five topologies -/
 
 /-- An open immersion has the property of morphisms defining each of the five topologies: it is
 étale, hence smooth, syntomic, and flat and locally of finite presentation. -/
-lemma coveringMorphismProperty_of_isOpenImmersion (τ : CoveringTopology) {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsOpenImmersion f] : coveringMorphismProperty τ f := by
+lemma coveringMorphismProperty_of_isOpenImmersion (τ : CoveringTopology) {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] : coveringMorphismProperty τ f := by
   cases τ with
   | fppf => exact ⟨inferInstance, inferInstance⟩
   | syntomic => exact syntomic_of_etale f
@@ -151,7 +153,7 @@ lemma coveringMorphismProperty_of_isOpenImmersion (τ : CoveringTopology) {X Y :
 /-- A jointly surjective family of open immersions of `Sch/S` is a `τ`-covering. -/
 lemma ofArrows_mem_coveringPrecoverage_of_isOpenImmersion (τ : CoveringTopology) {X : Over S}
     {ι : Type v} (Y : ι → Over S) (f : ∀ i, Y i ⟶ X)
-    (hf : ∀ i, IsOpenImmersion (f i).left)
+    (hf : ∀ i, AlgebraicGeometry.IsOpenImmersion (f i).left)
     (hcov : ⨆ i, (f i).left.opensRange = ⊤) :
     Presieve.ofArrows Y f ∈ coveringPrecoverage S τ X := by
   rw [ofArrows_mem_coveringPrecoverage_iff]
@@ -189,7 +191,7 @@ of objects of the subcategory are equal. -/
 lemma ext_of_isCoveringSheafOnSubcategory {τ : CoveringTopology}
     {F : P.FullSubcategoryᵒᵖ ⥤ Type w} (hF : IsCoveringSheafOnSubcategory.{w, u, v} τ P F)
     {X : P.FullSubcategory} {ι : Type v} (Y : ι → P.FullSubcategory) (f : ∀ i, Y i ⟶ X)
-    (hfopen : ∀ i, IsOpenImmersion (P.ι.map (f i)).left)
+    (hfopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (P.ι.map (f i)).left)
     (hfcov : ⨆ i, (P.ι.map (f i)).left.opensRange = ⊤)
     (t t' : F.obj (op X)) (h : ∀ i, F.map (f i).op t = F.map (f i).op t') : t = t' := by
   refine (hF X Y f (ofArrows_mem_coveringPrecoverage_of_isOpenImmersion τ _ _
@@ -202,22 +204,22 @@ lemma ext_of_isCoveringSheafOnSubcategory {τ : CoveringTopology}
 /-- A morphism of the subcategory whose image lies in the image of an open immersion of the
 subcategory factors through it. -/
 private noncomputable def subLift {A B C : P.FullSubcategory} (j : B ⟶ C)
-    [IsOpenImmersion (P.ι.map j).left] (g : A ⟶ C)
+    [AlgebraicGeometry.IsOpenImmersion (P.ι.map j).left] (g : A ⟶ C)
     (h : Set.range (P.ι.map g).left.base ⊆ Set.range (P.ι.map j).left.base) : A ⟶ B :=
   ObjectProperty.homMk (Over.homMk
-    (IsOpenImmersion.lift (P.ι.map j).left (P.ι.map g).left h)
+    (AlgebraicGeometry.IsOpenImmersion.lift (P.ι.map j).left (P.ι.map g).left h)
     (by
       have h1 : (P.ι.map j).left ≫ C.obj.hom = B.obj.hom := Over.w (P.ι.map j)
       have h2 : (P.ι.map g).left ≫ C.obj.hom = A.obj.hom := Over.w (P.ι.map g)
-      rw [← h1, IsOpenImmersion.lift_fac_assoc, h2]))
+      rw [← h1, AlgebraicGeometry.IsOpenImmersion.lift_fac_assoc, h2]))
 
 private lemma subLift_fac {A B C : P.FullSubcategory} (j : B ⟶ C)
-    [IsOpenImmersion (P.ι.map j).left] (g : A ⟶ C)
+    [AlgebraicGeometry.IsOpenImmersion (P.ι.map j).left] (g : A ⟶ C)
     (h : Set.range (P.ι.map g).left.base ⊆ Set.range (P.ι.map j).left.base) :
     subLift j g h ≫ j = g := by
   refine P.ι.map_injective (Over.OverMorphism.ext ?_)
   rw [Functor.map_comp, Over.comp_left]
-  exact IsOpenImmersion.lift_fac _ _ _
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- An equation between composites in the subcategory gives one between the underlying schemes. -/
 private lemma left_comp_eq_left_comp {A B C D : P.FullSubcategory} {α : A ⟶ B} {β : A ⟶ C}
@@ -249,7 +251,7 @@ theorem isZariskiSheafOnSubcategory_of_isCoveringSheafOnSubcategory (τ : Coveri
     intro i j A α β hαβ
     have hαβ' := left_comp_eq_left_comp hαβ
     have key : ∀ z : A.obj.left, ∃ (k : K i j) (V : A.obj.left.Opens),
-        IsAffineOpen V ∧ z ∈ V ∧
+        AlgebraicGeometry.IsAffineOpen V ∧ z ∈ V ∧
           V ≤ (P.ι.map α).left ⁻¹ᵁ (P.ι.map (a i j k)).left.opensRange := by
       intro z
       have hpt : (P.ι.map (f i)).left.base ((P.ι.map α).left.base z)
@@ -348,8 +350,8 @@ lemma ofArrows_mem_coveringPrecoverage_of_iso (τ : CoveringTopology) {X X' : Ov
   refine ⟨fun x => ?_, fun i => ?_⟩
   · obtain ⟨i, y, hy⟩ := hsurj (e.inv.left x)
     refine ⟨i, (d i).hom.left y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Over.comp_left, hd i, Over.comp_left,
-      Scheme.Hom.comp_apply, hy, ← Scheme.Hom.comp_apply, ← Over.comp_left, e.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, hd i, Over.comp_left,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, e.inv_hom_id]
     simp
   · have hiso₁ : IsIso ((d i).inv.left) :=
       inferInstanceAs (IsIso ((Over.forget S).map (d i).inv))
@@ -501,7 +503,7 @@ theorem isSheafFor_extension_of_memUpToIso (τ : CoveringTopology)
 
 /-- The source of an open immersion of `Sch/S`, identified with the open subobject of the target
 which is its image. -/
-noncomputable def overOpenIso {A B : Over S} (g : A ⟶ B) [IsOpenImmersion g.left] :
+noncomputable def overOpenIso {A B : Over S} (g : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion g.left] :
     A ≅ overOpen B g.left.opensRange :=
   Over.isoMk g.left.isoOpensRange (by
     have h : g.left.isoOpensRange.hom ≫ g.left.opensRange.ι = g.left := by simp
@@ -511,7 +513,7 @@ noncomputable def overOpenIso {A B : Over S} (g : A ⟶ B) [IsOpenImmersion g.le
 /-- The inverse of `overOpenIso g` followed by `g` is the inclusion of the open subobject
 `g.left.opensRange` into `B`. -/
 @[simp]
-lemma overOpenIso_inv_comp {A B : Over S} (g : A ⟶ B) [IsOpenImmersion g.left] :
+lemma overOpenIso_inv_comp {A B : Over S} (g : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion g.left] :
     (overOpenIso g).inv ≫ g = overOpenι B g.left.opensRange := by
   refine Over.OverMorphism.ext ?_
   rw [Over.comp_left, overOpenι_left]
@@ -533,7 +535,7 @@ the given section are two restrictions of the compatible family along morphisms 
 which agree over the target. -/
 theorem isSheafFor_ofArrows_of_isZariskiSheaf {G : (Over S)ᵒᵖ ⥤ Type w}
     (haG : IsZariskiSheaf G) {X : Over S} {ι : Type v} (Yc : ι → Over S) (f : ∀ i, Yc i ⟶ X)
-    (hfopen : ∀ i, IsOpenImmersion (f i).left)
+    (hfopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (f i).left)
     (hfcov : ⨆ i, (f i).left.opensRange = ⊤) :
     (Presieve.ofArrows Yc f).IsSheafFor G := by
   classical
@@ -565,7 +567,7 @@ theorem isSheafFor_ofArrows_of_isZariskiSheaf {G : (Over S)ᵒᵖ ⥤ Type w}
     obtain ⟨i⟩ := hh
     refine zariskiSheaf_ext haG (fun z : X.left => (f i).left ⁻¹ᵁ (f (iz z)).left.opensRange)
       ?_ _ _ fun z => ?_
-    · rw [← Scheme.Hom.preimage_iSup, hVcov, Scheme.Hom.preimage_top]
+    · rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVcov, AlgebraicGeometry.Scheme.Hom.preimage_top]
     · have hr : Set.range (⇑(overOpenι (Yc i) ((f i).left ⁻¹ᵁ (f (iz z)).left.opensRange)
           ≫ f i).left) ⊆ (((f (iz z)).left.opensRange : X.left.Opens) : Set X.left) := by
         rintro _ ⟨y, rfl⟩
@@ -647,3 +649,4 @@ theorem isCoveringSheaf_extension_of_isCoveringSheafOnSubcategory (τ : Covering
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

@@ -50,6 +50,7 @@ first projection.
 * [Stacks Project, Tag 06JY](https://stacks.math.columbia.edu/tag/06JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -57,7 +58,7 @@ namespace Deformation
 /-! ### Pushforward along the second projection of a fibre square -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe v₁ v₂ u₁ u₂
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C] {p : F ⥤ C}
@@ -289,7 +290,7 @@ end
 /-! ### The fibre square supplied by condition (RS) -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -334,3 +335,4 @@ end
 end Deformation
 
 end
+end Stacks

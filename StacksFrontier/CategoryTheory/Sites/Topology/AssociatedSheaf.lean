@@ -23,6 +23,7 @@ instantiated at `J.toPlus F`.
 
 /- The object `F^# = L L F`, the canonical map into it and the fact that it is a sheaf are all
 in Mathlib, the first two by definition. -/
+namespace Stacks
 add_to_stacks 00ZL "the sheaf F^# = L L F"
   CategoryTheory.GrothendieckTopology.sheafify
 add_to_sga "3 IV 4.3.14" CategoryTheory.GrothendieckTopology.sheafify
@@ -45,10 +46,11 @@ add_to_stacks 00ZL "the canonical map F → F^# is the composite of the two unit
   CategoryTheory.GrothendieckTopology.toPlus_naturality
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
 
 /-- The universal property of the sheaf `F^# = L L F` associated to a presheaf of sets `F`:
 every map `φ : F ⟶ G` into a sheaf of sets `G` factors uniquely through the canonical map
@@ -59,9 +61,10 @@ twice, and `J.toSheafify F` is the canonical map; the factorization is Mathlib's
 `GrothendieckTopology.sheafifyLift`, with `toSheafify_sheafifyLift` and `sheafifyLift_unique`. -/
 @[stacks 00ZM]
 theorem existsUnique_toSheafify_comp_eq {F G : Cᵒᵖ ⥤ Type (max u v)}
-    (hG : Presheaf.IsSheaf J G) (φ : F ⟶ G) :
+    (hG : CategoryTheory.Presheaf.IsSheaf J G) (φ : F ⟶ G) :
     ∃! ψ : J.sheafify F ⟶ G, J.toSheafify F ≫ ψ = φ :=
   ⟨J.sheafifyLift φ hG, J.toSheafify_sheafifyLift φ hG,
     fun ψ hψ => J.sheafifyLift_unique φ hG ψ hψ⟩
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

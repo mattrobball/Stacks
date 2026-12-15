@@ -129,7 +129,7 @@ of no assumed rank and every `p ≥ 0`,
 
 in `A^*(X) ⊗ 𝐐`. This is `Stacks.Chow.modulePowerSumArbitraryRank_tensorObj` divided by `p!`. -/
 theorem chernCharacterComponentArbitraryRank_tensorObj (p : ℕ) :
-    chernCharacterComponentArbitraryRank C sX (Scheme.Modules.tensorObj E₁ E₂) p
+    chernCharacterComponentArbitraryRank C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           chernCharacterComponentArbitraryRank C sX E₁ q.1 *
             chernCharacterComponentArbitraryRank C sX E₂ q.2 := by
@@ -184,7 +184,7 @@ dividing by p!: the binomial coefficient disappears because C(p, p_1)/p! = 1/(p_
 p_1 + p_2 = p, which is Nat.add_choose_mul_factorial_mul_factorial.  The rank decomposition and \
 the splitting principle are PERFORMED by the cited theorem, not supposed; see its note"]
 theorem totalChernCharacterArbitraryRank_tensorObj :
-    totalChernCharacterArbitraryRank C sX (Scheme.Modules.tensorObj E₁ E₂)
+    totalChernCharacterArbitraryRank C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂)
       = totalChernCharacterArbitraryRank C sX E₁ * totalChernCharacterArbitraryRank C sX E₂ := by
   refine PowerSeries.ext fun p => ?_
   rw [PowerSeries.coeff_mul, coeff_totalChernCharacterArbitraryRank]

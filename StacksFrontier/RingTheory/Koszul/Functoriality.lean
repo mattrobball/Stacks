@@ -41,6 +41,7 @@ A sequence of length `r` is a function `Fin r → R`, and the sequence whose `i`
 * [Stacks Project, Tag 0626](https://stacks.math.columbia.edu/tag/0626)
 -/
 
+namespace Stacks
 open scoped TensorProduct
 
 variable {R : Type*} [CommRing R]
@@ -152,3 +153,4 @@ public theorem seqComplex_mulVec_iso {R : Type u} [CommRing R] {r : ℕ}
 end Koszul
 
 end MulVec
+end Stacks

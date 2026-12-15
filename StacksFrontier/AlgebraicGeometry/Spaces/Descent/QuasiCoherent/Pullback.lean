@@ -53,15 +53,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 04W5](https://stacks.math.columbia.edu/tag/04W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The canonical comparison of the two inverse images of a module `M` on `A` along two
 morphisms `a : P ⟶ Q` and `b : P ⟶ R` out of one space whose composites to `A` agree: the two
@@ -128,3 +130,4 @@ theorem modulePullback_mapIso_compIso (hassoc : ModulePullbackCompIsoAssoc B S h
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

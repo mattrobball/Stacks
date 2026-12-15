@@ -98,11 +98,11 @@ latter spelling. `asModules` names the sheaf of modules underlying a submodule a
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace
 open Stacks.Algebraization Stacks.Cohomology.FormalFunctions Stacks.ReesAlgebra
 open scoped AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules.Submodule (asModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule (asModules)
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 

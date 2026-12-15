@@ -38,6 +38,7 @@ function, so `A` is catenary (Stacks 02IA), and applied to minimal primes that `
 equidimensional.
 -/
 
+namespace Stacks
 /-- `Spec(R)` is *equidimensional*: all minimal primes give quotient rings of equal
 Krull dimension. -/
 @[ega "0 16.1.4", ega "IV 5.1.12" "partial", ega "IV 7.1.2"]
@@ -54,7 +55,7 @@ lemma coheight_eq_ringKrullDim_quotient {R : Type*} [CommRing R] (P : PrimeSpect
 
 namespace FlatLocalCatenary
 
-open Order TopologicalSpace
+open Order _root_.TopologicalSpace
 
 variable {B : Type*} [CommRing B]
 
@@ -113,7 +114,7 @@ lemma coheight_covBy_of_isCatenarySpace [IsNoetherianRing B] [IsLocalRing B]
   rw [h1, ← h2]; push_cast; rw [sylen]
 
 /-- Coheight of a prime is the dimension of the quotient, as an `ℕ∞` equation. -/
-lemma coheight_eq_of_quot {B : Type*} [CommRing B] (I : Ideal B) (Q : PrimeSpectrum B)
+lemma coheight_eq_of_quot {B : Type*} [CommRing B] (I : _root_.Ideal B) (Q : PrimeSpectrum B)
     (hIQ : I ≤ Q.asIdeal) (Q' : PrimeSpectrum (B ⧸ I))
     (hQ' : Q'.asIdeal = Q.asIdeal.map (Ideal.Quotient.mk I)) :
     coheight Q' = coheight Q := by
@@ -143,7 +144,7 @@ lemma wf_instances [IsNoetherianRing B] [IsLocalRing B] :
     WellFoundedLT (PrimeSpectrum B) ∧ WellFoundedGT (PrimeSpectrum B) := by
   have hgt : WellFoundedGT (PrimeSpectrum B) := by
     apply WellFounded.onFun (f := PrimeSpectrum.asIdeal) (r := (· > ·))
-    exact (wellFounded_gt : WellFounded (· > · : Ideal B → Ideal B → Prop))
+    exact (wellFounded_gt : WellFounded (· > · : _root_.Ideal B → _root_.Ideal B → Prop))
   exact ⟨FiniteDimensionalOrder.wellFoundedLT _, hgt⟩
 
 /-- A covering chain between any two comparable primes of a Noetherian local ring. -/
@@ -173,7 +174,7 @@ lemma coheight_minimal_eq (heq : SpecEquidimensional B) (q q' : PrimeSpectrum B)
 
 lemma exists_minimal_le (x : PrimeSpectrum B) :
     ∃ q : PrimeSpectrum B, q.asIdeal ∈ minimalPrimes B ∧ q ≤ x := by
-  obtain ⟨q, hq, hqx⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal B)) (J := x.asIdeal)
+  obtain ⟨q, hq, hqx⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : _root_.Ideal B)) (J := x.asIdeal)
     bot_le
   exact ⟨⟨q, hq.1.1⟩, hq, hqx⟩
 
@@ -211,7 +212,7 @@ section flat
 variable {A : Type*} [CommRing A] [Algebra A B]
 
 /-- A prime minimal over `pB` lies over `p` (going down for flat maps). -/
-lemma liesOver_of_mem_minimalPrimes [Module.Flat A B] (p : Ideal A) [p.IsPrime] (Q : Ideal B)
+lemma liesOver_of_mem_minimalPrimes [Module.Flat A B] (p : _root_.Ideal A) [p.IsPrime] (Q : _root_.Ideal B)
     (hQ : Q ∈ (p.map (algebraMap A B)).minimalPrimes) : Q.LiesOver p := by
   have hQp : Q.IsPrime := hQ.1.1
   have hle : p ≤ Q.under A := Ideal.map_le_iff_le_comap.mp hQ.1.2
@@ -226,7 +227,7 @@ lemma liesOver_of_mem_minimalPrimes [Module.Flat A B] (p : Ideal A) [p.IsPrime] 
   subst this
   exact hne hPo.over
 
-lemma map_mem_minimalPrimes_quot (I Q : Ideal B) (hQ : Q ∈ I.minimalPrimes) :
+lemma map_mem_minimalPrimes_quot (I Q : _root_.Ideal B) (hQ : Q ∈ I.minimalPrimes) :
     Q.map (Ideal.Quotient.mk I) ∈ minimalPrimes (B ⧸ I) := by
   rw [Ideal.minimalPrimes_eq_comap] at hQ
   obtain ⟨P, hP, rfl⟩ := hQ
@@ -234,7 +235,7 @@ lemma map_mem_minimalPrimes_quot (I Q : Ideal B) (hQ : Q ∈ I.minimalPrimes) :
 
 /-- A prime minimal over `pB` has the height of `p`. -/
 lemma height_eq_of_mem_minimalPrimes [IsNoetherianRing A] [IsNoetherianRing B] [Module.Flat A B]
-    (p : Ideal A) [p.IsPrime] (Q : Ideal B)
+    (p : _root_.Ideal A) [p.IsPrime] (Q : _root_.Ideal B)
     (hQ : Q ∈ (p.map (algebraMap A B)).minimalPrimes) : Q.height = p.height := by
   have : Q.IsPrime := hQ.1.1
   have := liesOver_of_mem_minimalPrimes p Q hQ
@@ -249,31 +250,31 @@ end flat
 variable {B : Type*} [CommRing B]
 
 /-- Primes of `B ⧸ I` pulled back to `B`. -/
-abbrev pb (I : Ideal B) (x : PrimeSpectrum (B ⧸ I)) : PrimeSpectrum B :=
+abbrev pb (I : _root_.Ideal B) (x : PrimeSpectrum (B ⧸ I)) : PrimeSpectrum B :=
   ⟨x.asIdeal.comap (Ideal.Quotient.mk I), Ideal.comap_isPrime _ _⟩
 
-lemma pb_le_iff (I : Ideal B) {x y : PrimeSpectrum (B ⧸ I)} : pb I x ≤ pb I y ↔ x ≤ y := by
+lemma pb_le_iff (I : _root_.Ideal B) {x y : PrimeSpectrum (B ⧸ I)} : pb I x ≤ pb I y ↔ x ≤ y := by
   change x.asIdeal.comap _ ≤ y.asIdeal.comap _ ↔ x.asIdeal ≤ y.asIdeal
   exact Ideal.comap_le_comap_iff_of_surjective _ Ideal.Quotient.mk_surjective _ _
 
-lemma pb_lt_iff (I : Ideal B) {x y : PrimeSpectrum (B ⧸ I)} : pb I x < pb I y ↔ x < y := by
+lemma pb_lt_iff (I : _root_.Ideal B) {x y : PrimeSpectrum (B ⧸ I)} : pb I x < pb I y ↔ x < y := by
   rw [lt_iff_le_not_ge, lt_iff_le_not_ge, pb_le_iff, pb_le_iff]
 
-lemma map_pb (I : Ideal B) (x : PrimeSpectrum (B ⧸ I)) :
+lemma map_pb (I : _root_.Ideal B) (x : PrimeSpectrum (B ⧸ I)) :
     (pb I x).asIdeal.map (Ideal.Quotient.mk I) = x.asIdeal :=
   Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective _
 
-lemma le_pb (I : Ideal B) (x : PrimeSpectrum (B ⧸ I)) : I ≤ (pb I x).asIdeal := by
+lemma le_pb (I : _root_.Ideal B) (x : PrimeSpectrum (B ⧸ I)) : I ≤ (pb I x).asIdeal := by
   intro a ha
   change Ideal.Quotient.mk I a ∈ x.asIdeal
   rw [Ideal.Quotient.eq_zero_iff_mem.mpr ha]; exact zero_mem _
 
-lemma coheight_pb (I : Ideal B) (x : PrimeSpectrum (B ⧸ I)) :
+lemma coheight_pb (I : _root_.Ideal B) (x : PrimeSpectrum (B ⧸ I)) :
     coheight x = coheight (pb I x) :=
   coheight_eq_of_quot I (pb I x) (le_pb I x) x (map_pb I x).symm
 
 /-- **C.** Cover-additivity of coheight passes to quotients. -/
-lemma hcov_quot (I : Ideal B)
+lemma hcov_quot (I : _root_.Ideal B)
     (hcov : ∀ x y : PrimeSpectrum B, x ⋖ y → coheight x = coheight y + 1) :
     ∀ x y : PrimeSpectrum (B ⧸ I), x ⋖ y → coheight x = coheight y + 1 := by
   intro x y hxy
@@ -295,7 +296,7 @@ variable {A : Type*} [CommRing A] [Algebra A B]
 
 /-- Finiteness of the height of a prime of a Noetherian local ring. -/
 @[ega "IV 5.1.6" "partial"]
-lemma ideal_height_ne_top [IsNoetherianRing A] [IsLocalRing A] (p : Ideal A) [p.IsPrime] :
+lemma ideal_height_ne_top [IsNoetherianRing A] [IsLocalRing A] (p : _root_.Ideal A) [p.IsPrime] :
     p.height ≠ ⊤ := by
   have h1 : (p.height : WithBot ℕ∞) ≤ ringKrullDim A := Ideal.height_le_ringKrullDim_of_isPrime
   intro h
@@ -307,15 +308,15 @@ lemma ideal_height_ne_top [IsNoetherianRing A] [IsLocalRing A] (p : Ideal A) [p.
 lemma height_add_coheight_of_mem_minimalPrimes [IsNoetherianRing A] [IsNoetherianRing B]
     [IsLocalRing B] [Module.Flat A B]
     (hcov : ∀ x y : PrimeSpectrum B, x ⋖ y → coheight x = coheight y + 1)
-    (hequi : SpecEquidimensional B) (p : Ideal A) [p.IsPrime] (q0 : PrimeSpectrum B)
-    (hq0 : q0.asIdeal ∈ minimalPrimes B) (Q : Ideal B)
+    (hequi : SpecEquidimensional B) (p : _root_.Ideal A) [p.IsPrime] (q0 : PrimeSpectrum B)
+    (hq0 : q0.asIdeal ∈ minimalPrimes B) (Q : _root_.Ideal B)
     (hQ : Q ∈ (p.map (algebraMap A B)).minimalPrimes) :
     p.height + coheight (⟨Q, hQ.1.1⟩ : PrimeSpectrum B) = coheight q0 := by
   have h := height_add_coheight_eq hcov hequi ⟨Q, hQ.1.1⟩ q0 hq0
   rwa [← PrimeSpectrum.height_eq_orderHeight, height_eq_of_mem_minimalPrimes p Q hQ] at h
 
 /-- The dimension of `(B ⧸ I) ⧸ P` is the coheight of the pulled-back prime. -/
-lemma ringKrullDim_quot_quot (I : Ideal B) (P : Ideal (B ⧸ I)) (hP : P ∈ minimalPrimes (B ⧸ I)) :
+lemma ringKrullDim_quot_quot (I : _root_.Ideal B) (P : _root_.Ideal (B ⧸ I)) (hP : P ∈ minimalPrimes (B ⧸ I)) :
     ∃ hQ : P.comap (Ideal.Quotient.mk I) ∈ I.minimalPrimes,
       ringKrullDim ((B ⧸ I) ⧸ P) =
         coheight (⟨P.comap (Ideal.Quotient.mk I), hQ.1.1⟩ : PrimeSpectrum B) := by
@@ -330,7 +331,7 @@ lemma ringKrullDim_quot_quot (I : Ideal B) (P : Ideal (B ⧸ I)) (hP : P ∈ min
 lemma equidim_fibre [IsNoetherianRing A] [IsNoetherianRing B] [IsLocalRing A] [IsLocalRing B]
     [Module.Flat A B]
     (hcov : ∀ x y : PrimeSpectrum B, x ⋖ y → coheight x = coheight y + 1)
-    (hequi : SpecEquidimensional B) (p : Ideal A) [p.IsPrime] :
+    (hequi : SpecEquidimensional B) (p : _root_.Ideal A) [p.IsPrime] :
     SpecEquidimensional (B ⧸ p.map (algebraMap A B)) := by
   obtain ⟨q0, hq0, -⟩ := exists_minimal_le (⊤ : PrimeSpectrum B)
   intro P1 hP1 P2 hP2
@@ -347,18 +348,18 @@ section L2
 open IsLocalRing
 
 /-- The image of the maximal ideal in a quotient of a local ring is its maximal ideal. -/
-lemma map_maximalIdeal_quot [IsLocalRing B] (J : Ideal B) [IsLocalRing (B ⧸ J)] :
+lemma map_maximalIdeal_quot [IsLocalRing B] (J : _root_.Ideal B) [IsLocalRing (B ⧸ J)] :
     (maximalIdeal B).map (Ideal.Quotient.mk J) = maximalIdeal (B ⧸ J) := by
   have h : (maximalIdeal (B ⧸ J)).comap (Ideal.Quotient.mk J) = maximalIdeal B :=
     eq_maximalIdeal (Ideal.comap_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective)
   rw [← h, Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective]
 
-lemma quot_nontrivial_of_le [IsLocalRing B] {J : Ideal B} (hJ : J ≤ maximalIdeal B) :
+lemma quot_nontrivial_of_le [IsLocalRing B] {J : _root_.Ideal B} (hJ : J ≤ maximalIdeal B) :
     Nontrivial (B ⧸ J) :=
   Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal B).ne_top hJ)
 
 /-- The quotient of a local ring by an ideal inside the maximal ideal is local. -/
-private lemma isLocalRing_quot_of_le [IsLocalRing B] {J : Ideal B} (hJ : J ≤ maximalIdeal B) :
+private lemma isLocalRing_quot_of_le [IsLocalRing B] {J : _root_.Ideal B} (hJ : J ≤ maximalIdeal B) :
     IsLocalRing (B ⧸ J) :=
   have := quot_nontrivial_of_le hJ
   IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
@@ -375,18 +376,18 @@ lemma height_top_eq_add [IsNoetherianRing A] [IsNoetherianRing B] [IsLocalRing A
 
 
 /-- The fibre term, as the dimension of the closed fibre. -/
-lemma fibre_height_eq [IsLocalRing B] (K : Ideal B) (hK : K ≤ maximalIdeal B) :
+lemma fibre_height_eq [IsLocalRing B] (K : _root_.Ideal B) (hK : K ≤ maximalIdeal B) :
     (((maximalIdeal B).map (Ideal.Quotient.mk K)).height : WithBot ℕ∞) = ringKrullDim (B ⧸ K) := by
   have := isLocalRing_quot_of_le hK
   rw [map_maximalIdeal_quot, IsLocalRing.maximalIdeal_height_eq_ringKrullDim]
 
-lemma algebraMap_quot_comp (p : Ideal A) :
+lemma algebraMap_quot_comp (p : _root_.Ideal A) :
     (algebraMap (A ⧸ p) (B ⧸ p.map (algebraMap A B))).comp (Ideal.Quotient.mk p) =
       (Ideal.Quotient.mk (p.map (algebraMap A B))).comp (algebraMap A B) :=
   RingHom.ext Ideal.Quotient.algebraMap_quotient_map_quotient
 
 /-- Flatness passes to the quotient `A ⧸ p → B ⧸ pB`. -/
-lemma flat_quot [Module.Flat A B] (p : Ideal A) :
+lemma flat_quot [Module.Flat A B] (p : _root_.Ideal A) :
     Module.Flat (A ⧸ p) (B ⧸ p.map (algebraMap A B)) := by
   have := Module.Flat.baseChange A (A ⧸ p) B
   exact Module.Flat.of_linearEquiv
@@ -394,7 +395,7 @@ lemma flat_quot [Module.Flat A B] (p : Ideal A) :
 
 /-- The quotient map `A ⧸ p → B ⧸ pB` of a local map is local on maximal ideals. -/
 lemma comap_maximalIdeal_quot [IsLocalRing A] [IsLocalRing B]
-    (hlo : (maximalIdeal B).comap (algebraMap A B) = maximalIdeal A) (p : Ideal A)
+    (hlo : (maximalIdeal B).comap (algebraMap A B) = maximalIdeal A) (p : _root_.Ideal A)
     [IsLocalRing (A ⧸ p)] [IsLocalRing (B ⧸ p.map (algebraMap A B))] :
     (maximalIdeal (B ⧸ p.map (algebraMap A B))).comap
       (algebraMap (A ⧸ p) (B ⧸ p.map (algebraMap A B))) = maximalIdeal (A ⧸ p) := by
@@ -551,7 +552,7 @@ theorem flat_local_catenary_equidim_fibre (A B : Type*) [CommRing A] [CommRing B
     [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
     (hcat : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum B))
     (hequi : SpecEquidimensional B)
-    (p : Ideal A) [p.IsPrime] :
+    (p : _root_.Ideal A) [p.IsPrime] :
     SpecEquidimensional (B ⧸ p.map (algebraMap A B)) := by
   exact equidim_fibre (coheight_covBy_of_isCatenarySpace hcat) hequi p
 
@@ -589,12 +590,12 @@ theorem flat_local_catenary_equidim_base (A B : Type*) [CommRing A] [CommRing B]
 
 section EquidimensionalBridge
 
-open TopologicalSpace PrimeSpectrum
+open _root_.TopologicalSpace PrimeSpectrum
 
 
 
 /-- The dimension of the closed subset `V(I) ⊆ Spec R` is the Krull dimension of `R ⧸ I`. -/
-theorem topologicalKrullDim_zeroLocus {R : Type*} [CommRing R] (I : Ideal R) :
+theorem topologicalKrullDim_zeroLocus {R : Type*} [CommRing R] (I : _root_.Ideal R) :
     topologicalKrullDim (PrimeSpectrum.zeroLocus (I : Set R)) = ringKrullDim (R ⧸ I) := by
   have hrange : Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)) =
       PrimeSpectrum.zeroLocus (I : Set R) := by
@@ -607,7 +608,7 @@ theorem topologicalKrullDim_zeroLocus {R : Type*} [CommRing R] (I : Ideal R) :
 
 /-- `SpecEquidimensional R` is exactly topological equidimensionality of `Spec R`. -/
 theorem specEquidimensional_iff_equidimensional {R : Type*} [CommRing R] :
-    SpecEquidimensional R ↔ Equidimensional (PrimeSpectrum R) := by
+    SpecEquidimensional R ↔ TopologicalSpace.Equidimensional (PrimeSpectrum R) := by
   constructor
   · intro h Z hZ W hW
     rw [← PrimeSpectrum.zeroLocus_minimalPrimes R] at hZ hW
@@ -637,11 +638,11 @@ theorem specEquidimensional_quotients_and_isCatenary_of_flat_local
     [IsNoetherianRing A] [IsNoetherianRing B] [IsLocalRing A] [IsLocalRing B]
     [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
     (hcat : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum B))
-    (hequi : Equidimensional (PrimeSpectrum B)) :
-    (∀ p : Ideal A, p.IsPrime →
-      Equidimensional (PrimeSpectrum (B ⧸ p.map (algebraMap A B)))) ∧
+    (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum B)) :
+    (∀ p : _root_.Ideal A, p.IsPrime →
+      TopologicalSpace.Equidimensional (PrimeSpectrum (B ⧸ p.map (algebraMap A B)))) ∧
       IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum A) ∧
-      Equidimensional (PrimeSpectrum A) := by
+      TopologicalSpace.Equidimensional (PrimeSpectrum A) := by
   have hspec : SpecEquidimensional B := specEquidimensional_iff_equidimensional.mpr hequi
   obtain ⟨hcatA, hequiA⟩ := flat_local_catenary_equidim_base A B hcat hspec
   refine ⟨fun p hp => ?_, hcatA, specEquidimensional_iff_equidimensional.mp hequiA⟩
@@ -650,3 +651,4 @@ theorem specEquidimensional_quotients_and_isCatenary_of_flat_local
     (flat_local_catenary_equidim_fibre A B hcat hspec p)
 
 end EquidimensionalBridge
+end Stacks

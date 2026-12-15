@@ -43,13 +43,15 @@ killed by `m` by one killed by `ℓ`, and the long exact sequence finishes the i
 * [Stacks Project, Tag 0DV9](https://stacks.math.columbia.edu/tag/0DV9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite IntermediateField
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -164,3 +166,4 @@ theorem isTorsionVanishingBound_spec_fractionRing_of_isDiscreteValuationRing {n 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

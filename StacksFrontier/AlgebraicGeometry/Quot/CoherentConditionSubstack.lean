@@ -93,6 +93,7 @@ because the morphisms of `Coh_{X/Y}` lie in universe `u + 1`.
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -100,7 +101,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w v₁ u₁ v₂ u₂
 
@@ -116,7 +117,7 @@ functor is fibred; its fibres are groupoids because they embed fully faithfully 
 ambient category. -/
 theorem isFiberedInGroupoids_fullSubcategoryBased (𝒳 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞)
     {P : ObjectProperty 𝒳.val.obj} (hP : ∀ {a b : 𝒳.val.obj}, (a ⟶ b) → P b → P a) :
-    (fullSubcategoryBased 𝒳 P).p.IsFiberedInGroupoids := by
+    (Functor.IsFiberedInGroupoids (fullSubcategoryBased 𝒳 P).p) := by
   set p := 𝒳.val.p
   have : p.IsFibered := 𝒳.property.isFibered
   have hclosed : Functor.ClosedUnderStronglyCartesian p P := fun _ φ _ hx =>
@@ -161,11 +162,12 @@ end CategoryTheory.CatFiberedInGroupoids
 /-! ### Flat 1-morphisms of categories fibred in groupoids -/
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section FiberedInGroupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces *is flat* when every algebraic space representing its base
@@ -179,16 +181,16 @@ abbrev IsFlat (f : 𝒳 ⟶ 𝒴) : Prop :=
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsFlat B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
 
 end FiberedInGroupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space over `U` isomorphic to a flat subscheme of `U` has flat structural
 morphism over `S`.**  This is the structural morphism of Stacks 04SG, the one the flatness
@@ -197,7 +199,7 @@ theorem isFlat_algebraicSpaceMap_of_iso_yoneda (U : BigFppfOver B S hS)
     (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hP : IsAlgebraicSpace B U.left.obj U.left.property P)
     (V : BigFppfOver B U.left.obj U.left.property) (e : P ≅ yoneda.obj V)
-    (hV : Flat V.hom.hom) :
+    (hV : AlgebraicGeometry.Flat V.hom.hom) :
     Space.IsFlat B S hS
       (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -206,19 +208,19 @@ theorem isFlat_algebraicSpaceMap_of_iso_yoneda (U : BigFppfOver B S hS)
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine (prop_algebraicSpaceMap_iff B S hS (Space.flatProperty B S hS) U P hP).mpr ?_
   let k : (Over.map U.hom).obj V ⟶ Over.mk U.hom := Over.homMk V.hom rfl
-  let j : (OverShriek.relocalizePresheafFunctor U.hom).obj P ≅
+  let j : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj P ≅
       yoneda.obj ((Over.map U.hom).obj V) :=
-    (OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
-      (OverShriek.relocalizeYonedaIso U.hom).app V
-  have hj : j.hom ≫ yoneda.map k = OverShriek.relocalizeToYoneda U.hom P := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
+      (CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).app V
+  have hj : j.hom ≫ yoneda.map k = CategoryTheory.OverShriek.relocalizeToYoneda U.hom P := by
     dsimp only [j, Iso.trans_hom, Functor.mapIso_hom]
     rw [Category.assoc, relocalizeToYoneda_yoneda, relocalizeToYoneda_comp_map]
-  let jA : (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj P,
+  let jA : (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj P,
       isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom P hP⟩ : AlgebraicSpaces
           B S hS) ≅
       ⟨yoneda.obj ((Over.map U.hom).obj V), isAlgebraicSpace_yoneda B S hS _⟩ :=
     ObjectProperty.isoMk _ j
-  change Space.IsFlat B S hS (OverShriek.relocalizeToYoneda U.hom P)
+  change Space.IsFlat B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom P)
   rw [← hj]
   exact ((Space.flatProperty B S hS).cancel_left_of_respectsIso jA.hom
     (ObjectProperty.homMk (yoneda.map k) :
@@ -242,20 +244,20 @@ theorem nonempty_iso_yoneda_of_equivalenceOver_of_locus (G : 𝒞 ⥤ᵇ 𝒟)
     (hV : _root_.AlgebraicGeometry.IsClosedImmersion V.hom.hom)
     (hVlocus : ∀ T : BigFppfOver B U.left.obj U.left.property,
       Nonempty (T ⟶ V) ↔
-        ∃ a, (TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor).obj a = T)
+        ∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor).obj a = T)
     (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     Nonempty (P ≅ yoneda.obj V) := by
   have hfst := (fullyFaithfulTwoFibreProductFst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor hy G.w
     (Functor.FullyFaithful.ofFullyFaithful G.toFunctor)).full
   obtain ⟨hrange, hfullP⟩ := range_obj_eq_and_full_of_equivalenceOver e hfst
   have hsubP : ∀ X, Subsingleton (P.obj X) := by
     refine fun X => ⟨fun a b => ?_⟩
-    let A' : (presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk a⟩
-    let D' : (presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk b⟩
-    obtain ⟨m, hm⟩ := (presheafOfCategories (P ⋙ typeToCat)).p.map_surjective
+    let A' : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk a⟩
+    let D' : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk b⟩
+    obtain ⟨m, hm⟩ := (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p.map_surjective
       (X := A') (Y := D') (𝟙 X.unop)
     have he : a = P.map m.base.op b := Discrete.eq_of_hom m.fiber
     change m.base = 𝟙 X.unop at hm
@@ -276,18 +278,18 @@ groupoids whose image is cut out, on the base of every scheme-valued point of th
 flat closed subscheme is flat in the sense of Stacks 04XB: every algebraic space representing one
 of its base changes is that flat closed subscheme. -/
 theorem isFlat_of_flatClosedLocus
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor f).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor f).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful)
     (hlocus : ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj),
       y ⋙ 𝒴.val.p = Over.map U.hom →
       ∃ V : BigFppfOver B U.left.obj U.left.property,
-        _root_.AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧ Flat V.hom.hom ∧
+        _root_.AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧ AlgebraicGeometry.Flat V.hom.hom ∧
         ∀ T : BigFppfOver B U.left.obj U.left.property,
           Nonempty (T ⟶ V) ↔
-            ∃ a, (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-              (CatFiberedInGroupoids.homFunctor f)).obj a = T) :
+            ∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).obj a = T) :
     IsFlat B S hS f := by
   intro U y hy P hP ⟨e⟩
   obtain ⟨V, hVcl, hVfl, hV⟩ := hlocus U y hy
@@ -302,35 +304,36 @@ end AlgebraicGeometry.Stack
 /-! ### Substacks of `Coh_{X/Y}` -/
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- **The substack `Coh^Q_{X/Y} ⊆ Coh_{X/Y}`** cut out by a condition `Q` on the objects which is
 inherited along the morphisms of `Coh_{X/Y}`: the full subcategory of the objects satisfying `Q`,
 as a category fibred in groupoids over the big fppf site of `S`. -/
 def conditionCFG (Q : CoherentObject D → Prop)
     (hQ : ∀ {A' A : CoherentObject D}, CoherentHom A' A → Q A → Q A') :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.fullSubcategory (coherentCFG D) Q (fun φ h => hQ φ h)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.fullSubcategory (coherentCFG D) Q (fun φ h => hQ φ h)
 
 /-- **The inclusion `Coh^Q_{X/Y} ⟶ Coh_{X/Y}`**, a 1-morphism of categories fibred in
 groupoids. -/
 def conditionι (Q : CoherentObject D → Prop)
     (hQ : ∀ {A' A : CoherentObject D}, CoherentHom A' A → Q A → Q A') :
     D.conditionCFG Q hQ ⟶ coherentCFG D :=
-  CatFiberedInGroupoids.fullSubcategoryι (coherentCFG D) Q (fun φ h => hQ φ h)
+  CategoryTheory.CatFiberedInGroupoids.fullSubcategoryι (coherentCFG D) Q (fun φ h => hQ φ h)
 
 variable {D} {Q : CoherentObject D → Prop}
   (hQ : ∀ {A' A : CoherentObject D}, CoherentHom A' A → Q A → Q A')
 
 /-- The inclusion of `Coh^Q_{X/Y}` is fully faithful. -/
-theorem conditionι_full : (CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ)).Full :=
+theorem conditionι_full : (CategoryTheory.CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ)).Full :=
   ObjectProperty.full_ι (C := (coherentCFG D).val.obj) Q
 
 /-- The inclusion of `Coh^Q_{X/Y}` is faithful. -/
-theorem conditionι_faithful : (CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ)).Faithful :=
+theorem conditionι_faithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ)).Faithful :=
   ObjectProperty.faithful_ι (C := (coherentCFG D).val.obj) Q
 
 /-- **The image of the 2-fibre product with `Coh^Q_{X/Y}`.**  For a scheme-valued point `y` of
@@ -340,8 +343,8 @@ theorem exists_twoFibreProductFst_conditionι_iff (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ (coherentCFG D).val.obj)
     (hy : y ⋙ (coherentCFG D).val.p =
         Over.map U.hom) (T : BigFppfOver B U.left.obj U.left.property) :
-    (∃ a, (TwoFibreProductOver.fst (Over.map U.hom) (D.conditionCFG Q hQ).val.p
-        (coherentCFG D).val.p y (CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ))).obj a =
+    (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (D.conditionCFG Q hQ).val.p
+        (coherentCFG D).val.p y (CategoryTheory.CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ))).obj a =
           T) ↔ Q (y.obj T) := by
   constructor
   · rintro ⟨a, rfl⟩
@@ -402,12 +405,12 @@ theorem exists_flatClosedLocus_conditionι (U : BigFppfOver B S hS)
           (Over.map U.hom).map (Over.homMk T.hom (Category.comp_id _)) ≫ eqToHom hA.symm)) ⊆
           Z) :
     ∃ V : BigFppfOver B U.left.obj U.left.property,
-      _root_.AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧ Flat V.hom.hom ∧
+      _root_.AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧ AlgebraicGeometry.Flat V.hom.hom ∧
       (IsOpen Z → _root_.AlgebraicGeometry.IsOpenImmersion V.hom.hom) ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property,
         Nonempty (T ⟶ V) ↔
-          ∃ a, (TwoFibreProductOver.fst (Over.map U.hom) (D.conditionCFG Q hQ).val.p
-            (coherentCFG D).val.p y (CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ))).obj a =
+          ∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (D.conditionCFG Q hQ).val.p
+            (coherentCFG D).val.p y (CategoryTheory.CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ))).obj a =
               T := by
   obtain ⟨V₀, s, hscl, hsfl, hsop, hfac⟩ :=
     Space.exists_flat_closedImmersion_factors_iff B S hS A.T.left Z hZ hgen
@@ -419,7 +422,7 @@ theorem exists_flatClosedLocus_conditionι (U : BigFppfOver B S hS)
   · change _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map s')
     rw [hs']
     infer_instance
-  · change Flat ((BigFppfOver.toScheme B S hS).map s')
+  · change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map s')
     rw [hs']
     infer_instance
   · have := hsop hop
@@ -445,13 +448,13 @@ private theorem conditionι_isFlatClosedImmersion_of_isCutOutOnTestSchemes
       (y : BigFppfOver B U.left.obj U.left.property ⥤ (coherentCFG D).val.obj),
       y ⋙ (coherentCFG D).val.p = Over.map U.hom →
       ∃ V : BigFppfOver B U.left.obj U.left.property,
-        _root_.AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧ Flat V.hom.hom ∧
+        _root_.AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧ AlgebraicGeometry.Flat V.hom.hom ∧
         ((∀ A Z, p A Z → IsOpen Z) → _root_.AlgebraicGeometry.IsOpenImmersion V.hom.hom) ∧
         ∀ T : BigFppfOver B U.left.obj U.left.property,
           Nonempty (T ⟶ V) ↔
-            ∃ a, (TwoFibreProductOver.fst (Over.map U.hom) (D.conditionCFG Q hQ).val.p
+            ∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (D.conditionCFG Q hQ).val.p
               (coherentCFG D).val.p y
-                (CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ))).obj a = T := by
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor (D.conditionι Q hQ))).obj a = T := by
     intro U y hy
     obtain ⟨A, hA, Z, hZ, hQZ⟩ := exists_locus_of_isCutOutOnTestSchemes hcut U y hy
     obtain ⟨V, h₁, h₂, h₃, h₄⟩ := exists_flatClosedLocus_conditionι hQ U y hy A hA Z
@@ -507,10 +510,11 @@ end AlgebraicGeometry.Space.CoherentSituation
 /-! ### The substack `Coh^P_{X/B}` of Situation 0DNC -/
 
 namespace AlgebraicGeometry.Space.NumericalSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} (N : NumericalSituation.{u, v, u} B S hS D)
   (hQ : ∀ {A' A : CoherentObject D}, CoherentHom A' A →
     N.HasNumericalInvariants A → N.HasNumericalInvariants A')
@@ -571,7 +575,7 @@ theorem conditionι_hasNumericalInvariants_isOpenAndClosedImmersion_of_noetheria
     (hlc : ∀ A i, IsLocallyConstant (N.numericalEuler A i))
     (hloc : ∀ (A : CoherentObject D) (t : A.testScheme), ∃ (A' A₀ : CoherentObject D)
       (p : CoherentHom A' A) (_ : CoherentHom A' A₀) (t' : A'.testScheme),
-        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ IsLocallyNoetherian A₀.testScheme) :
+        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ AlgebraicGeometry.IsLocallyNoetherian A₀.testScheme) :
     Stack.IsRepresentableByAlgebraicSpaces B S hS (D.conditionι N.HasNumericalInvariants hQ).hom ∧
       Stack.IsOpenImmersion B S hS (D.conditionι N.HasNumericalInvariants hQ) ∧
       Stack.IsClosedImmersion B S hS (D.conditionι N.HasNumericalInvariants hQ) :=
@@ -581,3 +585,4 @@ theorem conditionι_hasNumericalInvariants_isOpenAndClosedImmersion_of_noetheria
 end AlgebraicGeometry.Space.NumericalSituation
 
 end
+end Stacks

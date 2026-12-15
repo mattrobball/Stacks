@@ -29,18 +29,20 @@ over `k`.
 * [Stacks Project, Tag 02NY](https://stacks.math.columbia.edu/tag/02NY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An isomorphism of integral schemes has degree one**: the extension of function fields it
 induces is bijective. -/
-public theorem degreeOver_eq_one_of_isIso {Y X : Scheme.{u}} (g : Y ⟶ X) [IsIntegral Y]
-    [IsIntegral X] [IsIso g] [LocallyOfFiniteType g] [IsDominant g] :
+public theorem degreeOver_eq_one_of_isIso {Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegral X] [IsIso g] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsDominant g] :
     degreeOver g = 1 := by
   let : Algebra X.functionField Y.functionField := (dominantFunctionFieldMap g).toAlgebra
   rw [degreeOver_eq_finrank g rfl]
@@ -57,25 +59,25 @@ let `Y` be integral of dimension `d` and let `𝓛_1, …, 𝓛_d` be invertible
 
 This is [Stacks, Tag 0BET] for the isomorphism `g`: the scheme-theoretic image of `Y` is the
 whole of `X`, and the degree of `g` is one by `AlgebraicGeometry.degreeOver_eq_one_of_isIso`. -/
-public theorem intersectionNumber_pullback_of_isIso (k : Type u) [Field k] {Y X : Scheme.{u}}
-    (pY : Y ⟶ Spec (.of k)) (pX : X ⟶ Spec (.of k)) [IsProper pY] [IsProper pX]
-    (g : Y ⟶ X) [IsIso g] (hg : g ≫ pX = pY) [IsIntegral Y] (d : ℕ)
+public theorem intersectionNumber_pullback_of_isIso (k : Type u) [Field k] {Y X : AlgebraicGeometry.Scheme.{u}}
+    (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.IsProper pX]
+    (g : Y ⟶ X) [IsIso g] (hg : g ≫ pX = pY) [AlgebraicGeometry.IsIntegral Y] (d : ℕ)
     (hY : topologicalKrullDim Y = (d : WithBot ℕ∞)) (hX : topologicalKrullDim X ≤ d)
     (L : Fin d → X.Modules) [∀ j,
         SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] :
-    intersectionNumber k pY (𝟙 Y) d hY.le (fun j => (Scheme.Modules.pullback g).obj (L j)) =
+    intersectionNumber k pY (𝟙 Y) d hY.le (fun j => (AlgebraicGeometry.Scheme.Modules.pullback g).obj (L j)) =
       intersectionNumber k pX (𝟙 X) d hX L := by
-  have : IsIntegral X := IsIntegral.of_isIso g
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsDominant g := (isDominant_iff g).mpr
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsIntegral.of_isIso g
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsDominant g := (AlgebraicGeometry.isDominant_iff g).mpr
     (Function.Surjective.denseRange g.homeomorph.surjective)
-  have : Surjective (𝟙 Y ≫ g) := by
+  have : AlgebraicGeometry.Surjective (𝟙 Y ≫ g) := by
     rw [Category.id_comp]; exact ⟨g.homeomorph.surjective⟩
-  have : Surjective (𝟙 Y ≫ g).imageι := surjective_imageι (𝟙 Y ≫ g)
+  have : AlgebraicGeometry.Surjective (𝟙 Y ≫ g).imageι := surjective_imageι (𝟙 Y ≫ g)
   have : IsIso (𝟙 Y ≫ g).imageι :=
-    isIso_of_isClosedImmersion_of_surjective (𝟙 Y ≫ g).imageι
-  have : IsIntegral (𝟙 Y ≫ g).image := Stacks.Chow.isIntegral_image (𝟙 Y ≫ g)
-  have : IsProper (𝟙 Y ≫ g).toImage := Stacks.Chow.isProper_toImage (𝟙 Y ≫ g)
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective (𝟙 Y ≫ g).imageι
+  have : AlgebraicGeometry.IsIntegral (𝟙 Y ≫ g).image := Stacks.Chow.isIntegral_image (𝟙 Y ≫ g)
+  have : AlgebraicGeometry.IsProper (𝟙 Y ≫ g).toImage := Stacks.Chow.isProper_toImage (𝟙 Y ≫ g)
   have hXd : topologicalKrullDim X = (d : WithBot ℕ∞) :=
     (IsHomeomorph.topologicalKrullDim_eq g (g.homeomorph.isHomeomorph)).symm.trans hY
   have hIm : topologicalKrullDim (𝟙 Y ≫ g).image = (d : WithBot ℕ∞) :=
@@ -95,3 +97,4 @@ public theorem intersectionNumber_pullback_of_isIso (k : Type u) [Field k] {Y X 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,6 +31,7 @@ of `r` and `g u_s` is its source.
 * [Stacks Project, Tag 02VB](https://stacks.math.columbia.edu/tag/02VB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -105,3 +106,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

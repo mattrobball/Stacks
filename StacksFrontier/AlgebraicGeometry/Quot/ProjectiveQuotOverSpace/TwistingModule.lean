@@ -45,21 +45,21 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
 
-open ProjectiveQuot
+open _root_.Stacks.AlgebraicGeometry.ProjectiveQuot
 
 universe u
 
-variable (B : BigFppfSite.{u}) (n : ℕ)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (n : ℕ)
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- **`𝒪(1)` on the algebraic space `h_{ℙⁿ_ℤ}`**: the twisting sheaf of `ℙⁿ_ℤ`, carried to the
 small étale site of the algebraic space it represents. -/
-def twistingModuleBase : Space.Modules.{u, u} B integerBase B.contains_integerBase
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
     (quotSituation B n 0).X.obj (quotSituation B n 0).X.property :=
-  (Space.representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
+  (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
       (projectiveSiteBase B n)).functor.obj
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       ((𝒯).obj (projectiveSiteBase B n)) (projectiveSiteBase B n).left.property).obj
         (_root_.Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n
           ((𝒯).obj (siteBase B))))
@@ -67,38 +67,38 @@ def twistingModuleBase : Space.Modules.{u, u} B integerBase B.contains_integerBa
 /-- **`𝒪(1)` on `h_{ℙⁿ_ℤ}` is invertible**: the twisting sheaf of `ℙⁿ_ℤ` is
 (`Stacks.TwistInvertibleOverBase.isInvertibleModule_projectiveSpaceTwistingSheaf`), and the
 functor of Stacks 03DX preserves invertible modules. -/
-theorem isInvertible_twistingModuleBase :
-    Stacks.SheafOfModules.IsInvertible (Space.structurePresheaf B integerBase
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase :
+    Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B Stacks.AlgebraicGeometry.integerBase
       B.contains_integerBase (quotSituation B n 0).X.obj)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B integerBase
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B Stacks.AlgebraicGeometry.integerBase
         B.contains_integerBase (quotSituation B n 0).X.obj
             (quotSituation B n 0).X.property).O)).property
-      (twistingModuleBase B n) :=
-  Space.isInvertible_representedSmallEtaleModuleEquivalence_functor_obj_associatedModule B
-    integerBase B.contains_integerBase (projectiveSiteBase B n) _
+      (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n) :=
+  Stacks.AlgebraicGeometry.Space.isInvertible_representedSmallEtaleModuleEquivalence_functor_obj_associatedModule B
+    Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (projectiveSiteBase B n) _
     (_root_.Stacks.TwistInvertibleOverBase.isInvertibleModule_projectiveSpaceTwistingSheaf n
       ((𝒯).obj (siteBase B)))
 
-attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase
+attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase
 
-variable {B n} {D : Space.QuotSituation B integerBase B.contains_integerBase}
+variable {B n} {D : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
 
 /-- **The pullback `𝓛` of `𝒪(1)` to `X`** along the projection `X ⟶ ℙⁿ_ℤ` of a projective frame
 `X = B × ℙⁿ_ℤ`. -/
-def twistingModule (E : ProjectiveFrame B n D) :
-    Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.obj D.X.property :=
-  (Space.modulePullback B integerBase B.contains_integerBase E.toProjective).obj
-    (twistingModuleBase B n)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule (E : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase D.X.obj D.X.property :=
+  (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase E.toProjective).obj
+    (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)
 
 /-- **`𝓛` is invertible** (Stacks 0B8P). -/
-theorem isInvertible_twistingModule (E : ProjectiveFrame B n D) :
-    Stacks.SheafOfModules.IsInvertible (Space.structurePresheaf B integerBase
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule (E : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D) :
+    Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B Stacks.AlgebraicGeometry.integerBase
       B.contains_integerBase D.X.obj)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B integerBase
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B Stacks.AlgebraicGeometry.integerBase
         B.contains_integerBase D.X.obj D.X.property).O)).property
-      (twistingModule E) :=
-  Space.stacksIsInvertible_modulePullback_obj B integerBase B.contains_integerBase
-    E.toProjective (twistingModuleBase B n)
+      (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E) :=
+  Stacks.AlgebraicGeometry.Space.stacksIsInvertible_modulePullback_obj B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+    E.toProjective (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)
 
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 

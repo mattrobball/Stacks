@@ -89,9 +89,10 @@ hypothesis `h03JU`.
 * [Stacks Project, Tag 02GL](https://stacks.math.columbia.edu/tag/02GL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u v w
 
@@ -214,7 +215,7 @@ private theorem exists_mono_quotientSheafDesc (B : BigFppfSite.{u}) (S : Scheme.
       Mono d.hom ∧
       toQuotientSheaf (BigFppfOver.topology B S hS)
           (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t) ≫ d.hom =
-        ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).inv ≫ f := by
+        ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).inv ≫ f := by
   let J := BigFppfOver.topology B S hS
   let G : BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
   let j := relation B S hS s t
@@ -224,8 +225,8 @@ private theorem exists_mono_quotientSheafDesc (B : BigFppfSite.{u}) (S : Scheme.
   let _ : G.Faithful := by
     change (Over.post (X := B.obj hS) B.inclusion).Faithful
     infer_instance
-  let eU := G.yonedaMapIso U
-  let eR := G.yonedaMapIso R
+  let eU := (CategoryTheory.Functor.yonedaMapIso G U)
+  let eR := (CategoryTheory.Functor.yonedaMapIso G R)
   let k : Stacks.Groupoids.points G (G.obj U) ⟶ F := eU.inv ≫ f
   have hs : yoneda.map s ≫ eU.hom = eR.hom ≫ Stacks.Groupoids.sourceMap G j := by
     ext A a
@@ -372,8 +373,8 @@ private theorem hasMonomorphicFieldRepresentative_of_quotient
   let _ : G.Faithful := by
     change (Over.post (X := B.obj hS) B.inclusion).Faithful
     infer_instance
-  let eU : yoneda.obj U ≅ Stacks.Groupoids.points G (G.obj U) := G.yonedaMapIso U
-  let eU' : yoneda.obj U' ≅ Stacks.Groupoids.points G (Over.mk b') := G.yonedaMapIso U'
+  let eU : yoneda.obj U ≅ Stacks.Groupoids.points G (G.obj U) := (CategoryTheory.Functor.yonedaMapIso G U)
+  let eU' : yoneda.obj U' ≅ Stacks.Groupoids.points G (Over.mk b') := (CategoryTheory.Functor.yonedaMapIso G U')
   let gpre : yoneda.obj U' ⟶ F := eU'.hom ≫ inv w.hom ≫ d.hom
   have _ : Mono gpre := by
     change Mono (eU'.hom ≫ inv w.hom ≫ d.hom)
@@ -481,3 +482,4 @@ theorem hasEtaleQuasiCompactFieldRepresentative_iff (hF : IsAlgebraicSpace B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

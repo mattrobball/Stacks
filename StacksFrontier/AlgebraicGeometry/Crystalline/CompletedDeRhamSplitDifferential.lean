@@ -114,6 +114,7 @@ existing differentials, taken at the two parts of `d`.
 * [Stacks Project, Tag 07JD](https://stacks.math.columbia.edu/tag/07JD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -123,8 +124,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -149,22 +150,22 @@ Unlike `Crystalline.CompletedDeRham.differential` this *is* an `AdicCompletion.m
 `D`-linearity and no connection enters. -/
 public def relDifferential (i : ℕ) :
     CompletedTensor p D (Om i) M →ₗ[D] CompletedTensor p D (Om (i + 1)) M :=
-  (AdicCompletion.map (pAdicIdeal (A := D) p)
+  (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
     (LinearMap.lTensor M (drel i))).restrictScalars D
 
 /-- The relative part at the level `pⁿ`, which is how it is compared with the differential of the
 complex: both are determined by their values at the levels. -/
 public theorem relDifferential_val (i n : ℕ) (x : CompletedTensor p D (Om i) M) :
     (relDifferential p D Om drel M i x).val n =
-      (LinearMap.lTensor M (drel i)).reduceModIdeal ((pAdicIdeal (A := D) p) ^ n) (x.val n) :=
+      (LinearMap.lTensor M (drel i)).reduceModIdeal ((DividedPowers.pAdicIdeal (A := D) p) ^ n) (x.val n) :=
   rfl
 
 /-- **`D_rel (m ⊗ ω) = m ⊗ d_{D'/D} ω`**: the relative part leaves the coefficient alone. -/
 public theorem relDifferential_of_tmul (i : ℕ) (m : M) (ω : Om i) :
     relDifferential p D Om drel M i (toCompletedTensor p D (Om i) M (m ⊗ₜ[D] ω)) =
       toCompletedTensor p D (Om (i + 1)) M (m ⊗ₜ[D] drel i ω) := by
-  change AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M (drel i))
-      (AdicCompletion.of (pAdicIdeal (A := D) p) (M ⊗[D] Om i) (m ⊗ₜ[D] ω)) = _
+  change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M (drel i))
+      (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Om i) (m ⊗ₜ[D] ω)) = _
   rw [AdicCompletion.map_of, LinearMap.lTensor_tmul]
 
 /-- **`D_rel² = 0`**, from `d_{D'/D}² = 0` and nothing else: the relative part is the completion of
@@ -174,8 +175,8 @@ public theorem relDifferential_relDifferential
     (hdrel : ∀ i : ℕ, (drel (i + 1)).comp (drel i) = 0) (i : ℕ)
     (x : CompletedTensor p D (Om i) M) :
     relDifferential p D Om drel M (i + 1) (relDifferential p D Om drel M i x) = 0 := by
-  change AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M (drel (i + 1)))
-      (AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M (drel i)) x) = 0
+  change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M (drel (i + 1)))
+      (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M (drel i)) x) = 0
   rw [AdicCompletion.map_comp_apply, ← LinearMap.lTensor_comp, hdrel i, LinearMap.lTensor_zero,
     AdicCompletion.map_zero]
   rfl
@@ -384,3 +385,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

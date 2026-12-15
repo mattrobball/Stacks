@@ -84,15 +84,17 @@ Section 04XB notion, not the stack-level `...AlgebraicStacks.IsLocallyQuasiFinit
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (2) of Stacks 06MF.** An algebraic stack `𝒳` *has a quasi-DM presentation* when
 there is a scheme `W` of the site and a 1-morphism `schemeStack W ⟶ 𝒳` which is surjective,
@@ -109,7 +111,7 @@ abbrev HasQuasiDMPresentation (𝒳 : AlgebraicStacks.{u, w} B S hS) : Prop :=
     AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f ∧
     IsLocallyQuasiFinite B S hS f.hom
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The implication (1) ⟹ (2) of Stacks 06N3, as a statement.** That a DM algebraic stack is
 Deligne–Mumford, i.e. admits a surjective étale presentation by a scheme.
@@ -171,3 +173,4 @@ abbrev IsAbsolutelyQuasiDMOfHasQuasiDMPresentation : Prop :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

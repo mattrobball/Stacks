@@ -37,11 +37,13 @@ This is the exact sequence `0 → lim Iₙ → lim Rₙ → R₁ → 0` of the b
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {Λ : Type u} [CommRing Λ] (R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ)
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
@@ -206,3 +208,4 @@ def isLimitTowerKernelCone : IsLimit (towerKernelCone hsurj hsq cR hcR) := by
         rfl }
 
 end CommAlgCat
+end Stacks

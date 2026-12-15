@@ -26,11 +26,13 @@ remains is the identity of ring maps `ℬ_{(φ a)} → ℬ_{(φ' a)}`, which is 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory HomogeneousLocalization
 
 universe u
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   [CommRing B] [SetLike τ B] [AddSubgroupClass τ B]
@@ -54,13 +56,13 @@ private lemma awayMap_comp_awayMap {i : ℕ} (a : A) (ha : a ∈ 𝒜 i) (hwi : 
 
 private lemma chart_eq (hw0 : w ∈ ℬ 0) {i : ℕ} (hi : 0 < i) (a : A) (ha : a ∈ 𝒜 i)
     (h : ∀ (d : ℕ), ∀ a ∈ 𝒜 d, φ' a = φ a * w ^ d) :
-    awayι ℬ (φ' a) (φ'.map_mem ha) hi ≫ map φ hφ = awayι ℬ (φ' a) (φ'.map_mem
-        ha) hi ≫ map φ' hφ' := by
+    AlgebraicGeometry.Proj.awayι ℬ (φ' a) (φ'.map_mem ha) hi ≫ AlgebraicGeometry.Proj.map φ hφ = AlgebraicGeometry.Proj.awayι ℬ (φ' a) (φ'.map_mem
+        ha) hi ≫ AlgebraicGeometry.Proj.map φ' hφ' := by
   have hwi : w ^ i ∈ ℬ 0 := by
     simpa using SetLike.pow_mem_graded i hw0
   have hx : φ' a = φ a * w ^ i := h i a ha
-  rw [awayι_comp_map φ' hφ' hi a ha, ← SpecMap_awayMap_awayι ℬ (f := φ a) (φ.map_mem ha) hi hwi hx,
-    Category.assoc, awayι_comp_map φ hφ hi a ha, ← Category.assoc, ← Spec.map_comp,
+  rw [AlgebraicGeometry.Proj.awayι_comp_map φ' hφ' hi a ha, ← AlgebraicGeometry.Proj.SpecMap_awayMap_awayι ℬ (f := φ a) (φ.map_mem ha) hi hwi hx,
+    Category.assoc, AlgebraicGeometry.Proj.awayι_comp_map φ hφ hi a ha, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp, awayMap_comp_awayMap φ φ' w a ha hwi hx h]
 
 /-- **Rescaling by a unit of degree zero does not change the morphism on `Proj`.** If
@@ -68,8 +70,9 @@ private lemma chart_eq (hw0 : w ∈ ℬ 0) {i : ℕ} (hi : 0 < i) (a : A) (ha : 
 `Proj.map φ = Proj.map φ'`. (That `w` is a unit is forced by the irrelevant-ideal hypotheses and
 is not needed in the proof.) -/
 theorem map_eq_of_eq_mul_pow (hw0 : w ∈ ℬ 0) (h : ∀ (d : ℕ), ∀ a ∈ 𝒜 d, φ' a = φ a * w ^ d) :
-    map φ hφ = map φ' hφ' :=
-  (mapAffineOpenCover φ' hφ').openCover.hom_ext _ _ fun s ↦
+    AlgebraicGeometry.Proj.map φ hφ = AlgebraicGeometry.Proj.map φ' hφ' :=
+  (AlgebraicGeometry.Proj.mapAffineOpenCover φ' hφ').openCover.hom_ext _ _ fun s ↦
     chart_eq φ φ' hφ hφ' w hw0 s.1.property s.2 s.2.property h
 
 end AlgebraicGeometry.Proj
+end Stacks

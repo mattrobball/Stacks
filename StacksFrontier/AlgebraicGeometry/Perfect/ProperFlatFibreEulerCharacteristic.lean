@@ -99,15 +99,17 @@ every such proof `hpc`, `hpc'` on the two sides (they exist, by perfection of `R
 * [Stacks Project, Tag 0DJ9](https://stacks.math.columbia.edu/tag/0DJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -115,7 +117,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- **The object `Rf_*ℱ` of `D(𝒪_S)`**, for an `𝒪_X`-module `ℱ`: the derived pushforward along
 `f` of `ℱ` placed in degree zero. This is the object `K` of the proof of [Stacks, Tag 0B9T]. -/
-public abbrev derivedPushforwardModule {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) :
+public abbrev derivedPushforwardModule {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) :
     DerivedCategory S.Modules :=
   (derivedPushforward f.toLRSHom.toShHom).obj
     ((DerivedCategory.singleFunctor X.Modules 0).obj F)
@@ -129,7 +131,7 @@ presentation, flat over `S`, the object `Rf_*ℱ` of `D(𝒪_S)` is perfect.
 It is proved as `perfectDerivedPushforward`, and, written out, as
 `isPerfect_derivedPushforward_singleFunctor_of_isProper`. -/
 public def PerfectDerivedPushforward : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S), FinitePresentation f → IsProper f →
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S), FinitePresentation f → AlgebraicGeometry.IsProper f →
     ∀ F : X.Modules, F.IsFinitePresentation → IsFlatOver f.toLRSHom.toShHom F →
       RingedSpace.IsPerfect.{u, u + 1} (X := S.toRingedSpace) (derivedPushforwardModule f F)
 
@@ -151,11 +153,11 @@ pullback of `ℱ`, as the source's boldface demands.
 It is proved as `baseChangeDerivedPushforward`, and, written out, follows from
 `nonempty_derivedPullback_derivedPushforward_singleFunctor_iso`. -/
 public def BaseChangeDerivedPushforward : Prop :=
-  ∀ {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
-    IsPullback g' f' f g → FinitePresentation f → IsProper f →
+  ∀ {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+    IsPullback g' f' f g → FinitePresentation f → AlgebraicGeometry.IsProper f →
     ∀ F : X.Modules, F.IsFinitePresentation → IsFlatOver f.toLRSHom.toShHom F →
       Nonempty ((derivedPullback g.toLRSHom.toShHom).obj (derivedPushforwardModule f F) ≅
-        derivedPushforwardModule f' ((Scheme.Modules.pullback g').obj F))
+        derivedPushforwardModule f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F))
 
 /-! ### The fibre Euler characteristic -/
 
@@ -166,7 +168,7 @@ public def BaseChangeDerivedPushforward : Prop :=
 on `S`. This is the function the proof of [Stacks, Tag 0B9T] works with; the source states its
 conclusion for `s ↦ χ(X_s, ℱ_s)`, and the implementation notes of this file say where the two
 are identified. -/
-public abbrev chiFibre {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+public abbrev chiFibre {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (h : RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (derivedPushforwardModule f F)) :
     S → ℤ :=
   DerivedFibreBetti.chiDerivedFibre S (derivedPushforwardModule f F) h
@@ -185,7 +187,7 @@ the conclusion is Tag 0BDJ at Rf_*F. The identification with s |-> chi(X_s, F_s)
 statement in that form are in ProperFlatFibreEulerCharacteristicUnconditional.lean \
 (isLocallyConstant_fibreEulerCharacteristic). The base-change conclusion is chiFibre_baseChange"]
 public theorem isLocallyConstant_chiFibre
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation)
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     IsLocallyConstant (chiFibre f F
@@ -225,16 +227,16 @@ built from, and the equality holds for all of them. The statement for s |-> chi(
 is fibreEulerCharacteristic_baseChange in ProperFlatFibreEulerCharacteristicUnconditional.lean. \
 The local constancy conclusion is isLocallyConstant_chiFibre"]
 public theorem chiFibre_baseChange
-    {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hf : FinitePresentation f) (hproper : IsProper f)
+    {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation)
     (hflat : IsFlatOver f.toLRSHom.toShHom F)
     (hpc : RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (derivedPushforwardModule f F))
     (hpc' : RingedSpace.IsPseudoCoherent (X := S'.toRingedSpace)
-      (derivedPushforwardModule f' ((Scheme.Modules.pullback g').obj F))) :
-    chiFibre f' ((Scheme.Modules.pullback g').obj F) hpc' =
+      (derivedPushforwardModule f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F))) :
+    chiFibre f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) hpc' =
       chiFibre f F hpc ∘ g.base := by
-  have : QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
   have := hproper
   have := hfp
   obtain ⟨e⟩ := nonempty_derivedPullback_derivedPushforward_singleFunctor_iso hsq F
@@ -247,3 +249,4 @@ public theorem chiFibre_baseChange
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

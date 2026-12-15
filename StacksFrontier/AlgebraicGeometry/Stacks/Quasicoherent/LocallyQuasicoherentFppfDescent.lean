@@ -101,9 +101,10 @@ sites is read, is available at that universe.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules
 
 universe u v w
 
@@ -120,18 +121,18 @@ the index functor of **Stacks 06W1** at `y'` of a morphism of affine objects of 
 site below `y'`, along which the quasi-coherent restriction is cartesian by Descent,
 Proposition 03DX. -/
 theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_target
-    {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (G : PresheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hG : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) G.presheaf)
     {y y' : 𝒳} (f : y ⟶ y') (hf : Etale (B.inclusion.map (p.map f).left))
     (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)))
     (hy' : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y')))
-    (hqc : (⟨restrictModuleToSmallEtale B E h S hS p hp y' (etaleTopology B)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp y' (etaleTopology B)
         (etaleTopology_le_topology B) G,
         restrictModuleToSmallEtale_isSheaf B E h S hS p hp y' G hG⟩ :
       SheafOfModules (SmallEtale.structureSheaf E (p.obj y').left.obj
-        (contains_base B E h S hS p y'))).IsQuasicoherentOnSite) :
+        (contains_base B E h S hS p y'))))) :
     IsIso (restrictionBaseChange.{v, w, u, u}
       (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
       G f.op) := by
@@ -162,37 +163,37 @@ theorem isQuasicoherentOnSite_restrictModuleToSmallEtale_of_hom_image
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hlqc : IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS g).obj F))
     {y : 𝒳.val.val.obj} {z : 𝒵.val.val.obj}
-    (ψ : y ⟶ (CatFiberedInGroupoids.homFunctor g.hom).obj z) :
-    (⟨restrictModuleToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids y
+    (ψ : y ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj z) :
+    (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids y
         (etaleTopology B) (etaleTopology_le_topology B) F,
       restrictModuleToSmallEtale_isSheaf B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids y
         F hF⟩ :
       SheafOfModules (SmallEtale.structureSheaf E (𝒳.val.val.p.obj y).left.obj
-        (contains_base B E h S hS 𝒳.val.val.p y))).IsQuasicoherentOnSite := by
+        (contains_base B E h S hS 𝒳.val.val.p y)))) := by
   classical
   have hp := 𝒳.val.isFiberedInGroupoids
-  have hw : CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p = 𝒵.val.val.p := g.hom.hom.w
+  have hw : CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p = 𝒵.val.val.p := g.hom.hom.w
   have hzbase : 𝒵.val.val.p.obj z =
-      𝒳.val.val.p.obj ((CatFiberedInGroupoids.homFunctor g.hom).obj z) :=
+      𝒳.val.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj z) :=
     (Functor.congr_obj hw z).symm
   obtain ⟨z', ρ, hρ⟩ :=
     𝒵.val.isFiberedInGroupoids.exists_lift (𝒳.val.val.p.map ψ) z hzbase
   have : 𝒳.val.val.p.IsHomLift (𝒳.val.val.p.map ψ)
-      ((CatFiberedInGroupoids.homFunctor g.hom).map ρ) :=
-    PresheafOfCategories.isHomLift_map_of_comp hw (𝒳.val.val.p.map ψ) ρ hρ
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map ρ) :=
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw (𝒳.val.val.p.map ψ) ρ hρ
   have := hp.isStronglyCartesian ψ
-  let χ : (CatFiberedInGroupoids.homFunctor g.hom).obj z' ⟶ y :=
+  let χ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj z' ⟶ y :=
     Functor.IsStronglyCartesian.map 𝒳.val.val.p (𝒳.val.val.p.map ψ) ψ
-      (g := 𝟙 _) (Category.id_comp _).symm ((CatFiberedInGroupoids.homFunctor g.hom).map ρ)
+      (g := 𝟙 _) (Category.id_comp _).symm ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map ρ)
   have hχ : 𝒳.val.val.p.IsHomLift (𝟙 (𝒳.val.val.p.obj y)) χ :=
     Functor.IsStronglyCartesian.map_isHomLift _ _ _ _ _
   refine isQuasicoherentOnSite_restrictModuleToSmallEtale_of_etaleCover B E h S hS
     𝒳.val.val.p hp y F hF (I := PUnit.{u + 2})
-    (fun _ => (CatFiberedInGroupoids.homFunctor g.hom).obj z') (fun _ => χ) (fun _ => ?_)
+    (fun _ => (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj z') (fun _ => χ) (fun _ => ?_)
     (fun t => ⟨PUnit.unit, ?_⟩) (fun _ => ?_)
   · refine morphismProperty_map_left_of_isHomLift B S hS 𝒳.val.val.p @Etale inferInstance
       (𝟙 (𝒳.val.val.p.obj y)) ?_ χ hχ
@@ -201,7 +202,7 @@ theorem isQuasicoherentOnSite_restrictModuleToSmallEtale_of_hom_image
   · exact range_map_left_of_isHomLift B S hS 𝒳.val.val.p (k := 𝟙 (𝒳.val.val.p.obj y)) χ hχ
       ⟨t, by simp⟩
   · exact isQuasicoherentOnSite_restrictModuleToSmallEtale_image.{u, u + 1, u, u + 1, u, u}
-      B E h S hS 𝒳.val.val.p hp (CatFiberedInGroupoids.homFunctor g.hom)
+      B E h S hS 𝒳.val.val.p hp (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
       (isFibredOneMorphism_homFunctor_comp B S hS g.hom) F hF hlqc z'
 
@@ -262,7 +263,7 @@ theorem isIso_restrictionBaseChange_of_isFlat_isLfp_jointlySurjective {J : Type 
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p B.topology) F.presheaf)
     (hlqc : ∀ j, IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F))
     {y y' : 𝒳.val.val.obj} (φ : y ⟶ y')
@@ -284,7 +285,7 @@ theorem isIso_restrictionBaseChange_of_isFlat_isLfp_jointlySurjective {J : Type 
     exists_finite_affine_flat_family_of_mem_topology B S hS hy' hR₀
   choose jj zz α hα using fun i => hlift (hvR i)
   let W : I → 𝒳.val.val.obj := fun i =>
-    (CatFiberedInGroupoids.homFunctor (f (jj i)).hom).obj (zz i)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (jj i)).hom).obj (zz i)
   -- the underlying schemes
   have := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS 𝒳.val.val.p hp
   have hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
@@ -307,9 +308,9 @@ theorem isIso_restrictionBaseChange_of_isFlat_isLfp_jointlySurjective {J : Type 
     fun _ h => h
   have hφ' : Etale (Φ.map φ) := hφ
   have hpbaff : ∀ {X : 𝒳.val.val.obj} (a : X ⟶ y') [IsAffine (Φ.obj X)] (i : I),
-      IsAffine (Φ.obj (pullback a (α i))) := fun a _ i =>
+      IsAffine (Φ.obj (Limits.pullback a (α i))) := fun a _ i =>
     IsAffine.of_isPullback (hΦ (IsPullback.of_hasPullback a (α i)))
-  have hWWaff : ∀ c : I × I, IsAffine (Φ.obj (pullback (α c.1) (α c.2))) := fun c =>
+  have hWWaff : ∀ c : I × I, IsAffine (Φ.obj (Limits.pullback (α c.1) (α c.2))) := fun c =>
     hpbaff (α c.1) c.2
   -- the family covers for the fppf topology
   have hWflat : ∀ i, Flat (Φ.map (α i)) := fun i =>
@@ -330,14 +331,14 @@ theorem isIso_restrictionBaseChange_of_isFlat_isLfp_jointlySurjective {J : Type 
       (BigFppfOver.sieve_generate_ofArrows_mem_topology _ _
         ((Scheme.ofArrows_mem_precoverage_iff _).2
           ⟨hWcov, fun i => ⟨hWflat i, hWlfp i⟩⟩))
-  have hcovU : Sieve.ofArrows (fun i => pullback φ (α i)) (fun i => pullback.fst φ (α i)) ∈
+  have hcovU : Sieve.ofArrows (fun i => Limits.pullback φ (α i)) (fun i => pullback.fst φ (α i)) ∈
       associatedTopology B S hS 𝒳.val.val.p B.topology y := by
     refine GrothendieckTopology.superset_covering _ ?_
       (GrothendieckTopology.pullback_stable _ φ hcovV)
     rintro Z k ⟨Y', g₁, g₂, ⟨i⟩, hgg⟩
-    have hmem := (Sieve.ofArrows (fun i => pullback φ (α i))
+    have hmem := (Sieve.ofArrows (fun i => Limits.pullback φ (α i))
         (fun i => pullback.fst φ (α i))).downward_closed
-      (Sieve.ofArrows_mk (fun i => pullback φ (α i)) (fun i => pullback.fst φ (α i)) i)
+      (Sieve.ofArrows_mk (fun i => Limits.pullback φ (α i)) (fun i => pullback.fst φ (α i)) i)
       (pullback.lift k g₁ hgg.symm)
     rwa [Limits.pullback.lift_fst k g₁ hgg.symm] at hmem
   have hsT := Stacks.SheafOfModules.ChangeOfRings.isSheafOfTypes_of_isSheaf F.presheaf hF
@@ -362,7 +363,7 @@ theorem isIso_restrictionBaseChange_of_isFlat_isLfp_jointlySurjective {J : Type 
     ((Presieve.isSheafFor_iff_generate _).mpr (hsT _ hcovU))
     (fun i => isPushout_appTop_of_isPullback (hΦ (IsPullback.of_hasPullback φ (α i))))
     (fun c => isPushout_appTop_of_isPullback (X := Φ.obj y)
-      (Y := Φ.obj (pullback (α c.1) (α c.2))) (Z := Φ.obj y')
+      (Y := Φ.obj (Limits.pullback (α c.1) (α c.2))) (Z := Φ.obj y')
       (hΦ (IsPullback.of_hasPullback φ (pullback.fst (α c.1) (α c.2) ≫ α c.1))))
     (fun i => hiso (α i) i (𝟙 _) (hWaff i))
     (fun c => hiso (pullback.fst (α c.1) (α c.2) ≫ α c.1) c.1 (pullback.fst (α c.1) (α c.2))
@@ -393,7 +394,7 @@ theorem isLocallyQuasicoherent_of_isFlat_isLfp_jointlySurjective {J : Type v}
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p B.topology) F.presheaf)
     (hlqc : ∀ j, IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F)) :
     IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F := by
@@ -415,3 +416,4 @@ theorem isLocallyQuasicoherent_of_isFlat_isLfp_jointlySurjective {J : Type v}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

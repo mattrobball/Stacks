@@ -146,13 +146,15 @@ small étale ringed topoi that is not induced by any morphism over `S`.
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u v' u'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {O₁ O₂ O₃ : Sheaf J CommRingCat.{w}}
@@ -160,12 +162,12 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The map of units subsheaves induced by the identity is the identity. -/
 theorem unitsMapOf_id (O : Sheaf J CommRingCat.{w}) :
     unitsMapOf (𝟙 O) = 𝟙 (unitsOf O) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ Units.ext rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ Units.ext rfl
 
 /-- The map of units subsheaves induced by a composite is the composite of the induced maps. -/
 theorem unitsMapOf_comp (φ : O₁ ⟶ O₂) (ψ : O₂ ⟶ O₃) :
     unitsMapOf (φ ≫ ψ) = unitsMapOf φ ≫ unitsMapOf ψ :=
-  Sheaf.hom_ext_sections fun _ _ ↦ Units.ext rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ Units.ext rfl
 
 /-- **An isomorphism of sheaves of commutative rings induces an isomorphism of their units
 subsheaves.** The inverse is the map induced by the inverse. -/
@@ -284,6 +286,7 @@ end NilpotentSub
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -462,8 +465,9 @@ theorem isLocallyRinged_of_sq_eq_zero_sub_sections_family [LocallySmall.{w} X.C]
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **An isomorphism of small étale ringed topoi is a morphism of locally ringed topoi.** An
@@ -518,7 +522,7 @@ theorem isLocallyRinged_of_isNilpotent_sub_sections_smallEtale
     g.IsLocallyRinged :=
   RingedToposHom.isLocallyRinged_of_isNilpotent_sub_sections_family g
     (fun x ↦ etaleSitePoint B S hS X.obj x X.property) φ hφ hnil
-    fun θ h ↦ (GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff _).1
+    fun θ h ↦ (CategoryTheory.GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff _).1
       (isConservativeFamilyOfPoints_etaleSitePoint B S hS X.obj X.property) θ h
 
 /-! ### The inverse of an isomorphism of small étale ringed topoi -/
@@ -652,15 +656,15 @@ Stacks 04KL applied to the inverse of `(g, g♯)` and to the inverse of that giv
 and `AlgebraicGeometry.Space.isIso_of_twoIso_of_inverse` shows that `f` is invertible. -/
 @[stacks 05YZ]
 theorem existsUnique_spaceHom_twoIso_of_smallEtaleRingedToposIso (B : BigFppfSite.{u})
-    (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
-    {X Y : AlgebraicSpaces B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
-    (g : RingedToposHom (smallEtaleRingedTopos B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ X)
-      (smallEtaleRingedTopos B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ Y))
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
+    {X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
+    (g : RingedToposHom (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ X)
+      (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ Y))
     [g.toToposHom.pushforward.IsEquivalence] [IsIso g.fSharp] :
     (∃! f : X ⟶ Y, Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} g
-      (smallEtaleRingedToposHom B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ f))) ∧
+      (smallEtaleRingedToposHom B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ f))) ∧
     ∀ f : X ⟶ Y, Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} g
-      (smallEtaleRingedToposHom B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ f)) → IsIso f := by
+      (smallEtaleRingedToposHom B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ f)) → IsIso f := by
   obtain ⟨f', ⟨s'⟩, -⟩ := existsUnique_spaceHom_twoIso_of_isLocallyRinged B hZ g.inverse
     (isLocallyRinged_of_smallEtaleRingedToposIso B _ hZ g.inverse)
   obtain ⟨f'', ⟨s''⟩, -⟩ := existsUnique_spaceHom_twoIso_of_isLocallyRinged B hZ g.inverse.inverse
@@ -672,3 +676,4 @@ theorem existsUnique_spaceHom_twoIso_of_smallEtaleRingedToposIso (B : BigFppfSit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -106,7 +106,7 @@ theorem isZero_sheafOver_of_isZero_sections_overImage
     (J : GrothendieckTopology D) [G.IsCoverDense J] (X : D)
     {𝒜 : Type*} [Category* 𝒜] [HasZeroMorphisms 𝒜] (M : Sheaf (J.over X) 𝒜)
     (hM : ∀ (V : C) (f : G.obj V ⟶ X), IsZero (M.obj.obj (op (Over.mk f)))) : IsZero M := by
-  refine Sheaf.isZero_of_isCoveringFamily M
+  refine CategoryTheory.Sheaf.isZero_of_isCoveringFamily M
     (P := fun W ↦ ∃ (V : C) (f : G.obj V ⟶ X), W = Over.mk f) (fun U ↦ ?_) ?_
   · refine ⟨Presieve.ofArrows (fun i : Σ V : C, G.obj V ⟶ U.left ↦ Over.mk (i.2 ≫ U.hom))
       (fun i ↦ Over.homMk i.2), ?_, ?_⟩
@@ -187,8 +187,8 @@ theorem torsionSheafProperty_abelianInverseImage
     [HasSheafify J (Type w)] [HasSheafify J AddCommGrpCat.{w}] [HasSheafify K AddCommGrpCat.{w'}]
     (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
     (F : Sheaf K AddCommGrpCat.{w'}) (hF : torsionSheafProperty K F) :
-    torsionSheafProperty J ((Sites.abelianInverseImage f).obj F) := by
-  let L := Sites.abelianInverseImage f
+    torsionSheafProperty J ((CategoryTheory.Sites.abelianInverseImage f).obj F) := by
+  let L := CategoryTheory.Sites.abelianInverseImage f
   have : L.Additive := Functor.additive_of_preserves_binary_products L
   let M := L.obj F
   let U := sheafCompose J (forget AddCommGrpCat.{w})
@@ -204,7 +204,7 @@ theorem torsionSheafProperty_abelianInverseImage
     (isSheaf_iff_isSheaf_of_type J _).mpr
       (A.sheafify_isSheaf ((isSheaf_iff_isSheaf_of_type J _).mp (U.obj M).property))⟩
   let j : T ⟶ U.obj M := ⟨(A.sheafify J).ι⟩
-  let e : U.obj M ≅ f.inverseImage.obj (V.obj F) := (Sites.abelianInverseImage_forgetIso f).app F
+  let e : U.obj M ≅ f.inverseImage.obj (V.obj F) := (CategoryTheory.Sites.abelianInverseImage_forgetIso f).app F
   have hm (n : ℕ) (hn : 0 < n) :
       ∃ l : f.inverseImage.obj (V.obj (kernel (n • 𝟙 F))) ⟶ T,
         l ≫ j ≫ e.hom = f.inverseImage.map (V.map (kernel.ι (n • 𝟙 F))) := by

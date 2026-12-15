@@ -50,6 +50,7 @@ variables are the `y_a`. The generic point is represented by the kernel of the r
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.PolynomialRetract
@@ -422,3 +423,4 @@ theorem genericLocalizationEquiv_map (b : extensionRing k) :
 end Field
 
 end AlgebraicGeometry.PolynomialRetract
+end Stacks

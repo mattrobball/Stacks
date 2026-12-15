@@ -58,26 +58,28 @@ needed to reduce to one pattern.
 * [Stacks Project, Tag 03HW](https://stacks.math.columbia.edu/tag/03HW)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits Topology PrimeSpectrum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.PrimeSpectrum
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A weighting of a finite morphism which is injective on points and has trivial separable
 residue degrees is locally constant: the weighting condition for the identity base change
 identifies `w` with the pullback of its own weighted fibre sum. -/
 private theorem isLocallyConstant_of_isFinite_of_injective_of_finSepDegree_eq_one
-    {X Y : Scheme.{u}} {f : X ⟶ Y} [IsFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.IsFinite f]
     {w : X → ℤ} (hw : IsWeighting f w)
     (hinj : Function.Injective (fun x : X => f x))
     (hdegree : ∀ x : X,
       @Field.finSepDegree (Y.residueField (f x)) (X.residueField x)
         inferInstance inferInstance ((f.residueFieldMap x).hom.toAlgebra) = 1) :
     IsLocallyConstant w := by
-  let P := pullback f (𝟙 Y)
+  let P := Limits.pullback f (𝟙 Y)
   let h : P ⟶ X := pullback.fst f (𝟙 Y)
   let π : P ⟶ Y := pullback.snd f (𝟙 Y)
   have hsquare : IsPullback h π f (𝟙 Y) := IsPullback.of_hasPullback f (𝟙 Y)
@@ -213,26 +215,26 @@ private theorem exists_finitePresentation_comap_range
 which is locally of finite presentation. -/
 @[ega "IV 1.8.3" "affine target X"]
 private theorem exists_affine_finitePresentation_range
-    {Y : Scheme.{u}} [IsAffine Y] {C : Set Y} (hC : IsConstructible C) :
-    ∃ (V : Scheme.{u}) (_ : IsAffine V) (g : V ⟶ Y),
-      LocallyOfFinitePresentation g ∧ Set.range g = C := by
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] {C : Set Y} (hC : IsConstructible C) :
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine V) (g : V ⟶ Y),
+      AlgebraicGeometry.LocallyOfFinitePresentation g ∧ Set.range g = C := by
   let e := Y.isoSpec
   have hC' : IsConstructible (e.inv ⁻¹' C) := e.inv.isConstructible_preimage hC
   obtain ⟨S, hS, φ, hφ, hrange⟩ := exists_finitePresentation_comap_range hC'
   let := hS
-  let g := Spec.map (CommRingCat.ofHom φ) ≫ e.inv
-  have : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom φ)) :=
-    (LocallyOfFinitePresentation.SpecMap_iff _).mpr hφ
-  refine ⟨Spec (.of S), inferInstance, g, inferInstance, ?_⟩
-  change Set.range (e.inv ∘ (Spec.map (CommRingCat.ofHom φ))) = C
-  change Set.range (Spec.map (CommRingCat.ofHom φ)) = e.inv ⁻¹' C at hrange
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ e.inv
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :=
+    (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff _).mpr hφ
+  refine ⟨AlgebraicGeometry.Spec (.of S), inferInstance, g, inferInstance, ?_⟩
+  change Set.range (e.inv ∘ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) = C
+  change Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) = e.inv ⁻¹' C at hrange
   rw [Set.range_comp, hrange, Set.image_preimage_eq _ e.inv.surjective]
 
 /-- Local constructibility descends along a surjective quasi-compact morphism locally of finite
 presentation. -/
 theorem isLocallyConstructible_of_surjective_finitePresentation
-    {X Y : Scheme.{u}} (g : X ⟶ Y) [Surjective g]
-    [LocallyOfFinitePresentation g] [QuasiCompact g] {C : Set Y}
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Surjective g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.QuasiCompact g] {C : Set Y}
     (hC : IsLocallyConstructible (g ⁻¹' C)) : IsLocallyConstructible C := by
   simpa only [Set.image_preimage_eq _ g.surjective] using g.isLocallyConstructible_image hC
 
@@ -240,12 +242,12 @@ theorem isLocallyConstructible_of_surjective_finitePresentation
 constructible it suffices to check it after base change along affine morphisms locally of finite
 presentation realizing the members of a finite constructible cover of `Y`. -/
 private theorem isLocallyConstructible_of_finitePresentation_cover
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y]
     {ι : Type*} [Finite ι] (C : ι → Set Y)
     (hC : ∀ i, IsConstructible (C i)) (hcover : ⋃ i, C i = Set.univ)
     {E : Set X}
-    (hE : ∀ (V : Scheme.{u}) [IsAffine V] (g : V ⟶ Y),
-      LocallyOfFinitePresentation g →
+    (hE : ∀ (V : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine V] (g : V ⟶ Y),
+      AlgebraicGeometry.LocallyOfFinitePresentation g →
       (∃ i, Set.range g = C i) →
       IsLocallyConstructible (pullback.fst f g ⁻¹' E)) :
     IsLocallyConstructible E := by
@@ -254,7 +256,7 @@ private theorem isLocallyConstructible_of_finitePresentation_cover
   have hpart (i : ι) : IsLocallyConstructible (E ∩ f ⁻¹' C i) := by
     let := hV i
     let := hfp i
-    have : QuasiCompact (g i) := inferInstance
+    have : AlgebraicGeometry.QuasiCompact (g i) := inferInstance
     have himage := (pullback.fst f (g i)).isLocallyConstructible_image
       (hE (V i) (g i) (hfp i) ⟨i, hrange i⟩)
     rwa [Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Pullback.range_fst,
@@ -268,7 +270,7 @@ private theorem isLocallyConstructible_of_finitePresentation_cover
 /-- A morphism whose residue field map at a point is an isomorphism has separable residue degree
 one at that point. -/
 theorem finSepDegree_eq_one_of_isIso_residueFieldMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (hres : IsIso (f.residueFieldMap x)) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (hres : IsIso (f.residueFieldMap x)) :
     let : Algebra (Y.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
     Field.finSepDegree (Y.residueField (f x)) (X.residueField x) = 1 := by
@@ -285,12 +287,12 @@ theorem finSepDegree_eq_one_of_isIso_residueFieldMap
 
 /-- A section `s` of `p` satisfies `p (s y) = y`. -/
 private theorem apply_section_of_comp_eq_id
-    {Y Z : Scheme.{u}} (s : Y ⟶ Z) (p : Z ⟶ Y) (hs : s ≫ p = 𝟙 Y) (y : Y) : p (s y) = y := by
+    {Y Z : AlgebraicGeometry.Scheme.{u}} (s : Y ⟶ Z) (p : Z ⟶ Y) (hs : s ≫ p = 𝟙 Y) (y : Y) : p (s y) = y := by
   simpa using congrArg (fun g : Y ⟶ Y => g y) hs
 
 /-- A section of a morphism induces an isomorphism on residue fields. -/
 private theorem isIso_residueFieldMap_of_section
-    {Y Z : Scheme.{u}} (s : Y ⟶ Z) (p : Z ⟶ Y) (hs : s ≫ p = 𝟙 Y) (y : Y) :
+    {Y Z : AlgebraicGeometry.Scheme.{u}} (s : Y ⟶ Z) (p : Z ⟶ Y) (hs : s ≫ p = 𝟙 Y) (y : Y) :
     IsIso (s.residueFieldMap y) := by
   refine (ConcreteCategory.isIso_iff_bijective (s.residueFieldMap y)).2 ?_
   constructor
@@ -299,8 +301,8 @@ private theorem isIso_residueFieldMap_of_section
     have hp := apply_section_of_comp_eq_id s p hs y
     let e := Y.residueFieldCongr hp
     have h' : p.residueFieldMap (s y) ≫ s.residueFieldMap y = e.hom := by
-      have h := Scheme.Hom.residueFieldMap_congr hs y
-      rw [Scheme.residueFieldMap_comp, Scheme.residueFieldMap_id] at h
+      have h := AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr hs y
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_id] at h
       change p.residueFieldMap (s y) ≫ s.residueFieldMap y = e.hom at h
       exact h
     refine ⟨p.residueFieldMap (s y) (e.inv a), ?_⟩
@@ -312,8 +314,8 @@ private theorem isIso_residueFieldMap_of_section
 /-- A weighting of a morphism which factors as an immersion followed by a finite morphism that is
 a homeomorphism, with trivial residue field extensions, is locally constant. -/
 private theorem isLocallyConstant_of_isImmersion_of_isFinite_of_isHomeomorph
-    {X Z Y : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y)
-    [IsImmersion j] [IsFinite p] (hp : IsHomeomorph p)
+    {X Z Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y)
+    [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.IsFinite p] (hp : IsHomeomorph p)
     {w : X → ℤ} (hw : IsWeighting (j ≫ p) w)
     (hres : ∀ x, IsIso ((j ≫ p).residueFieldMap x)) : IsLocallyConstant w := by
   let O := j.coborderRange
@@ -321,14 +323,14 @@ private theorem isLocallyConstant_of_isImmersion_of_isFinite_of_isHomeomorph
   have hOV : O ≤ p ⁻¹ᵁ V := fun z hz => ⟨z, hz, rfl⟩
   let q : O.toScheme ⟶ V.toScheme := p.resLE V O hOV
   have hsq : IsPullback O.ι q p V.ι := by
-    apply (IsOpenImmersion.isPullback q O.ι V.ι p ?_ ?_).flip
+    apply (AlgebraicGeometry.IsOpenImmersion.isPullback q O.ι V.ι p ?_ ?_).flip
     · simp [q]
-    · simp only [Scheme.Opens.opensRange_ι]
+    · simp only [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       ext z
       change p z ∈ p '' (O : Set Z) ↔ z ∈ O
       symm
       exact ⟨fun hz => ⟨z, hz, rfl⟩, fun ⟨z', hz', heq⟩ => hp.injective heq ▸ hz'⟩
-  have : IsFinite q := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.IsFinite q := MorphismProperty.of_isPullback hsq inferInstance
   let k := j.liftCoborder ≫ q
   have hk : k ≫ V.ι = j ≫ p := by simp [k, q, O]
   have hbase : IsPullback (𝟙 X) k (j ≫ p) V.ι :=
@@ -338,35 +340,35 @@ private theorem isLocallyConstant_of_isImmersion_of_isFinite_of_isHomeomorph
   · intro x x' hxx'
     apply j.isEmbedding.injective
     apply hp.injective
-    simpa only [← Scheme.Hom.comp_apply, hk] using congrArg V.ι hxx'
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hk] using congrArg V.ι hxx'
   · intro x
     apply finSepDegree_eq_one_of_isIso_residueFieldMap k x
     have : IsIso ((k ≫ V.ι).residueFieldMap x) := by
       rw [hk]
       exact hres x
     have : IsIso (V.ι.residueFieldMap (k x) ≫ k.residueFieldMap x) := by
-      rwa [Scheme.residueFieldMap_comp] at this
+      rwa [AlgebraicGeometry.Scheme.residueFieldMap_comp] at this
     exact IsIso.of_isIso_comp_left (V.ι.residueFieldMap (k x)) (k.residueFieldMap x)
 
 /-- The base change of a section of `p : Z ⟶ Y` along `g : V ⟶ Y`, as a section of the projection
 `pullback.snd p g`. -/
 private noncomputable def sectionBaseChange
-    {Y Z V : Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
-    V ⟶ pullback p g :=
+    {Y Z V : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
+    V ⟶ Limits.pullback p g :=
   pullback.lift (g ≫ s) (𝟙 V) (by simp [Category.assoc, hs])
 
 private theorem sectionBaseChange_fst
-    {Y Z V : Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
+    {Y Z V : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
     sectionBaseChange p g s hs ≫ pullback.fst p g = g ≫ s :=
   pullback.lift_fst _ _ _
 
 private theorem sectionBaseChange_snd
-    {Y Z V : Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
+    {Y Z V : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
     sectionBaseChange p g s hs ≫ pullback.snd p g = 𝟙 V :=
   pullback.lift_snd _ _ _
 
 private theorem isPullback_sectionBaseChange
-    {Y Z V : Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
+    {Y Z V : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
     IsPullback g (sectionBaseChange p g s hs) s (pullback.fst p g) := by
   have hfst (c : PullbackCone s (pullback.fst p g)) :
       (c.snd ≫ pullback.snd p g) ≫ g = c.fst := by
@@ -385,9 +387,9 @@ private theorem isPullback_sectionBaseChange
     simp [Category.assoc, sectionBaseChange_snd]
 
 private theorem range_sectionBaseChange
-    {Y Z V : Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
+    {Y Z V : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y) (s : Y ⟶ Z) (hs : s ≫ p = 𝟙 Y) :
     Set.range (sectionBaseChange p g s hs) = pullback.fst p g ⁻¹' Set.range s := by
-  simpa using Scheme.image_preimage_eq_of_isPullback
+  simpa using AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback
     (isPullback_sectionBaseChange p g s hs) Set.univ
 
 /-- A member of a finite closed cover whose members are pairwise either equal or disjoint is
@@ -415,8 +417,8 @@ private theorem isClopen_of_finite_closed_cover_eq_or_disjoint
 /-- A weighting of a morphism which factors as an immersion into a scheme covered by the clopen
 ranges of sections of a finite morphism is locally constant. -/
 private theorem isLocallyConstant_of_clopen_sections
-    {X Z Y : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y)
-    [IsImmersion j] [IsFinite p]
+    {X Z Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y)
+    [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.IsFinite p]
     {ι : Type*} (s : ι → (Y ⟶ Z)) (hs : ∀ i, s i ≫ p = 𝟙 Y)
     (hclopen : ∀ i, IsClopen (Set.range (s i)))
     (hcover : ∀ z : Z, ∃ i, z ∈ Set.range (s i))
@@ -424,9 +426,9 @@ private theorem isLocallyConstant_of_clopen_sections
     IsLocallyConstant w := by
   let O (i : ι) : Z.Opens := ⟨Set.range (s i), (hclopen i).isOpen⟩
   have hlocal (i : ι) : IsLocallyConstant (w ∘ (j ⁻¹ᵁ O i).ι) := by
-    have : IsClosedImmersion (O i).ι :=
-      IsClosedImmersion.of_isPreimmersion _ (by
-        rw [Scheme.Opens.range_ι]
+    have : AlgebraicGeometry.IsClosedImmersion (O i).ι :=
+      AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
+        rw [AlgebraicGeometry.Scheme.Opens.range_ι]
         change IsClosed (Set.range (s i))
         exact (hclopen i).isClosed)
     let q := (O i).ι ≫ p
@@ -446,7 +448,7 @@ private theorem isLocallyConstant_of_clopen_sections
       isHomeomorph_iff_continuous_isClosedMap_bijective.mpr
         ⟨q.continuous, q.isClosedMap, hbij⟩
     have hcomp : (j ∣_ O i) ≫ q = (j ⁻¹ᵁ O i).ι ≫ (j ≫ p) := by
-      simp only [q, ← Category.assoc, morphismRestrict_ι]
+      simp only [q, ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
     have hwi : IsWeighting ((j ∣_ O i) ≫ q) (w ∘ (j ⁻¹ᵁ O i).ι) := by
       rw [hcomp]
       exact IsWeighting.comp_isOpenImmersion _ hw
@@ -457,9 +459,9 @@ private theorem isLocallyConstant_of_clopen_sections
       have hp : IsIso (p.residueFieldMap z.val) := by
         rw [← hy]
         exact isIso_residueFieldMap_of_mem_range_section p (s i) (hs i) y
-      rw [Scheme.residueFieldMap_comp]
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
       exact IsIso.comp_isIso' hp (isIso_residueFieldMap_of_isPreimmersion (O i).ι z)
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' (hqres _)
       (isIso_residueFieldMap_of_isPreimmersion (j ∣_ O i) x)
   rw [IsLocallyConstant.iff_exists_open]
@@ -473,27 +475,27 @@ private theorem isLocallyConstant_of_clopen_sections
 
 /-- The morphism between base changes induced by a factorization `j ≫ p`. -/
 noncomputable def baseChangeFactor
-    {X Z Y V : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
-    pullback (j ≫ p) g ⟶ pullback p g :=
+    {X Z Y V : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
+    Limits.pullback (j ≫ p) g ⟶ Limits.pullback p g :=
   pullback.lift (pullback.fst (j ≫ p) g ≫ j) (pullback.snd (j ≫ p) g)
     (by rw [Category.assoc, pullback.condition])
 
 private theorem baseChangeFactor_fst
-    {X Z Y V : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
+    {X Z Y V : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
     baseChangeFactor j p g ≫ pullback.fst p g = pullback.fst (j ≫ p) g ≫ j :=
   pullback.lift_fst _ _ _
 
 /-- The morphism between base changes induced by a factorization is compatible with the
 projections to the base. -/
 theorem baseChangeFactor_snd
-    {X Z Y V : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
+    {X Z Y V : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
     baseChangeFactor j p g ≫ pullback.snd p g = pullback.snd (j ≫ p) g :=
   pullback.lift_snd _ _ _
 
 /-- The morphism between base changes induced by a factorization `j ≫ p` is itself a base
 change of `j`, along the first projection of `pullback p g`. -/
 theorem isPullback_baseChangeFactor
-    {X Z Y V : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
+    {X Z Y V : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) :
     IsPullback (pullback.fst (j ≫ p) g) (baseChangeFactor j p g) j (pullback.fst p g) := by
   have H : IsPullback (baseChangeFactor j p g ≫ pullback.snd p g)
       (pullback.fst (j ≫ p) g) g (j ≫ p) := by
@@ -502,15 +504,15 @@ theorem isPullback_baseChangeFactor
   exact (H.of_right (baseChangeFactor_fst j p g) (IsPullback.of_hasPullback p g).flip).flip
 
 private instance isImmersion_baseChangeFactor
-    {X Z Y V : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) [IsImmersion j] :
-    IsImmersion (baseChangeFactor j p g) :=
+    {X Z Y V : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y) [AlgebraicGeometry.IsImmersion j] :
+    AlgebraicGeometry.IsImmersion (baseChangeFactor j p g) :=
   MorphismProperty.of_isPullback (isPullback_baseChangeFactor j p g) inferInstance
 
 /-- A weighting of `j ≫ p` pulls back to a weighting of `baseChangeFactor j p g ≫ pullback.snd p g`.
 -/
 private theorem isWeighting_baseChangeFactor_snd
-    {X Z Y V : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y)
-    [LocallyOfFiniteType (j ≫ p)] [LocallyQuasiFinite (j ≫ p)] {w : X → ℤ}
+    {X Z Y V : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y) (g : V ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType (j ≫ p)] [AlgebraicGeometry.LocallyQuasiFinite (j ≫ p)] {w : X → ℤ}
     (hw : IsWeighting (j ≫ p) w) :
     IsWeighting (baseChangeFactor j p g ≫ pullback.snd p g) (w ∘ pullback.fst (j ≫ p) g) := by
   rw [baseChangeFactor_snd]
@@ -519,9 +521,9 @@ private theorem isWeighting_baseChangeFactor_snd
 /-- Over a base on which the finitely many sections of `p` have pairwise prescribed incidence,
 the base-changed sections have clopen ranges. -/
 private theorem isClopen_range_sectionBaseChange
-    {Y Z V : Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y)
+    {Y Z V : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) (g : V ⟶ Y)
     {ι : Type*} [Finite ι] (s : ι → (Y ⟶ Z))
-    (hs : ∀ i, s i ≫ p = 𝟙 Y) (hc : ∀ i, IsClosedImmersion (s i))
+    (hs : ∀ i, s i ≫ p = 𝟙 Y) (hc : ∀ i, AlgebraicGeometry.IsClosedImmersion (s i))
     (hcover : ∀ z : Z, ∃ i, z ∈ Set.range (s i))
     (b : ι × ι → Bool)
     (hb : ∀ y : V, ∀ i j, (s i (g y) ∈ Set.range (s j)) ↔ b (i, j) = true) :
@@ -546,7 +548,7 @@ private theorem isClopen_range_sectionBaseChange
     have hmem : t i y ∈ Set.range (t j) ↔ s i (g y) ∈ Set.range (s j) := by
       rw [htrange]
       change pullback.fst p g (t i y) ∈ Set.range (s j) ↔ _
-      rw [← Scheme.Hom.comp_apply, sectionBaseChange_fst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sectionBaseChange_fst]
       rfl
     rw [← hb y i j, ← hmem]
     refine ⟨fun h => ⟨y, h.symm⟩, ?_⟩
@@ -566,16 +568,16 @@ private theorem isClopen_range_sectionBaseChange
 /-- The level sets of a weighting of `j ≫ p` are locally constructible when `Y` is affine and
 `p` is a finite morphism covered set-theoretically by finitely many closed sections. -/
 private theorem isLocallyConstructible_weighting_levelSet_of_finite_sections
-    {X Z Y : Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y)
-    [IsAffine Y] [IsImmersion j] [IsFinite p]
+    {X Z Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (p : Z ⟶ Y)
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.IsFinite p]
     {ι : Type*} [Finite ι] (s : ι → (Y ⟶ Z))
-    (hs : ∀ i, s i ≫ p = 𝟙 Y) (hc : ∀ i, IsClosedImmersion (s i))
+    (hs : ∀ i, s i ≫ p = 𝟙 Y) (hc : ∀ i, AlgebraicGeometry.IsClosedImmersion (s i))
     (hcover : ∀ z : Z, ∃ i, z ∈ Set.range (s i))
     {w : X → ℤ} (hw : IsWeighting (j ≫ p) w) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} := by
-  have : IsAffine Z := isAffine_of_isAffineHom p
-  have hfp (i : ι) : LocallyOfFinitePresentation (s i) := by
-    have : LocallyOfFinitePresentation (s i ≫ p) := by rw [hs]; infer_instance
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom p
+  have hfp (i : ι) : AlgebraicGeometry.LocallyOfFinitePresentation (s i) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (s i ≫ p) := by rw [hs]; infer_instance
     exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp (s i) p
   let C (a : ι × ι) : Set Y := s a.1 ⁻¹' Set.range (s a.2)
   have hC (a : ι × ι) : IsConstructible (C a) := by
@@ -595,7 +597,7 @@ private theorem isLocallyConstructible_weighting_levelSet_of_finite_sections
       intro y i k
       have hy : g y ∈ membershipPattern C b := hb ▸ Set.mem_range_self y
       exact hy (i, k))
-  have htcover : ∀ z : ↥(pullback p g), ∃ i, z ∈ Set.range (t i) := by
+  have htcover : ∀ z : ↥(Limits.pullback p g), ∃ i, z ∈ Set.range (t i) := by
     intro z
     obtain ⟨i, hi⟩ := hcover (pullback.fst p g z)
     refine ⟨i, ?_⟩
@@ -607,8 +609,8 @@ private theorem isLocallyConstructible_weighting_levelSet_of_finite_sections
 /-- The level sets of a weighting of a morphism to an affine scheme that factors as an immersion
 followed by a finite morphism are locally constructible. -/
 private theorem isLocallyConstructible_weighting_levelSet_of_isImmersion_isFinite
-    {X T Y : Scheme.{u}} (j : X ⟶ T) (p : T ⟶ Y)
-    [IsAffine Y] [IsImmersion j] [IsFinite p]
+    {X T Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ T) (p : T ⟶ Y)
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.IsFinite p]
     {w : X → ℤ} (hw : IsWeighting (j ≫ p) w) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} := by
   obtain ⟨V, g, hgs, hgf, _, _, Z, q, i, hi, hiq, hqf, m, s, hs, hcov⟩ :=
@@ -618,7 +620,7 @@ private theorem isLocallyConstructible_weighting_levelSet_of_isImmersion_isFinit
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp hgf
   have := hgfin
   have := hgfp
-  have : IsAffine V := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine V := AlgebraicGeometry.isAffine_of_isAffineHom g
   have := hi
   obtain ⟨hqfin, _, _⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation q).mp hqf
@@ -636,8 +638,8 @@ private theorem isLocallyConstructible_weighting_levelSet_of_isImmersion_isFinit
 
 /-- The affine case of the constructibility of the level sets of a weighting. -/
 private theorem isLocallyConstructible_weighting_levelSet_of_isAffine
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    {f : X ⟶ Y} [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    {f : X ⟶ Y} [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} := by
   obtain ⟨T, j, p, hj, _, hp, heq⟩ :=
@@ -655,27 +657,28 @@ with `AlgebraicGeometry.LocallyOfFiniteType`, which is Stacks 01TD's pointwise c
 of a locally quasi-finite morphism. -/
 @[stacks 0F3G]
 theorem isLocallyConstructible_weighting_levelSet
-    {X Y : Scheme.{u}} {f : X ⟶ Y} [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} := by
   intro x
   obtain ⟨U, hU, hxU, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := Y) (x := f x) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := f x) (U := ⊤) trivial
   obtain ⟨V, hV, hxV, hVU⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (U := f ⁻¹ᵁ U) hxU
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (U := f ⁻¹ᵁ U) hxU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let k := f.resLE U V hVU
   have hcomp : k ≫ U.ι = V.ι ≫ f := f.resLE_comp_ι hVU
   have hsq : IsPullback (𝟙 V.toScheme) k (V.ι ≫ f) U.ι :=
     IsPullback.of_horiz_isIso_mono ⟨by simpa using hcomp.symm⟩
   have hwk : IsWeighting k (w ∘ V.ι) :=
     IsWeighting.comp_of_isPullback (IsWeighting.comp_isOpenImmersion V.ι hw) hsq
-  have : LocallyOfFiniteType k := MorphismProperty.of_isPullback hsq inferInstance
-  have : LocallyQuasiFinite k := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType k := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite k := MorphismProperty.of_isPullback hsq inferInstance
   exact ⟨V, V.isOpen.mem_nhds hxV, V.isOpen,
     (isLocallyConstructible_weighting_levelSet_of_isAffine hwk n).isConstructible⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

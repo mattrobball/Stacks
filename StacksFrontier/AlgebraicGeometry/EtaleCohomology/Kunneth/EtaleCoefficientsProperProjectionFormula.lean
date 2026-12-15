@@ -51,8 +51,8 @@ attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_
 attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -72,7 +72,7 @@ attribute [local instance] HasDerivedCategory.standard
 its objects. -/
 local instance (priority := high) hasSheafify_etaleRingedSite_type (Λ : Type) [CommRing Λ]
     (Z : Scheme.{u}) :
-    HasSheafify (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ Z)).J
+    HasSheafify (AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ Z)).J
       (Type (u + 1)) :=
   instHasSheafifyType.{u + 1, u + 1} _
 

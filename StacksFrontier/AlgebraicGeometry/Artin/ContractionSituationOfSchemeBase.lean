@@ -50,15 +50,17 @@ so they may be read on schemes through
 * [Stacks Project, Tag 07PX](https://stacks.math.columbia.edu/tag/07PX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure morphism of the sheaf represented by an object of the site is the Yoneda image
 of the morphism to the terminal object of the site followed by the comparison of the represented
@@ -81,7 +83,7 @@ is locally of finite type is locally of finite type over `S`, its structure morp
 the terminal sheaf. -/
 theorem isLocallyOfFiniteType_terminal_from_yoneda_of_structureMap
     (Zo : BigFppfOver B S hS)
-    (hZ : LocallyOfFiniteType (B.inclusion.map Zo.hom)) :
+    (hZ : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map Zo.hom)) :
     IsLocallyOfFiniteType B S hS (terminal.from (yoneda.obj Zo)) := by
   let P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     fun _ _ f => IsLocallyOfFiniteType B S hS f
@@ -110,14 +112,15 @@ theorem isSeparated_terminal_from_yoneda (Zo : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local rings of an algebra of finite type over a field are G-rings.** Let `R` be an
 algebra of finite type over a field `k`. Then for every point `p` of `Spec R` the local ring
 `𝒪_{Spec R, p}` is a G-ring: `k` is a G-ring and an algebra of finite type over a G-ring is one
 (Stacks 07PX), and a localization of a G-ring is one (Stacks 07PV). -/
 theorem isGRing_stalk_spec_of_finiteType (k : Type u) [Field k] (R : Type u) [CommRing R]
-    [Algebra k R] [Algebra.FiniteType k R] (p : Spec (CommRingCat.of R)) :
-    IsGRing ((Spec (CommRingCat.of R)).presheaf.stalk p) :=
+    [Algebra k R] [Algebra.FiniteType k R] (p : AlgebraicGeometry.Spec (CommRingCat.of R)) :
+    IsGRing ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk p) :=
   StacksDraft.ArtinApproximation.isGRing_stalk_spec R
     (isGRing_basic_examples.{u, u}.2.2.2.2 k R (isGRing_basic_examples.{u, u}.1 k)) p
 
@@ -126,10 +129,11 @@ field: the local ring at every finite type point is a G-ring (in fact at every p
 `AlgebraicGeometry.isGRing_stalk_spec_of_finiteType`). -/
 theorem isGRing_stalk_of_isFiniteTypePoint_spec (k : Type u) [Field k] (R : Type u)
     [CommRing R] [Algebra k R] [Algebra.FiniteType k R] :
-    ∀ s : Spec (CommRingCat.of R), IsFiniteTypePoint s →
-      IsGRing ((Spec (CommRingCat.of R)).presheaf.stalk s) :=
+    ∀ s : AlgebraicGeometry.Spec (CommRingCat.of R), IsFiniteTypePoint s →
+      IsGRing ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk s) :=
   fun s _ ↦ isGRing_stalk_spec_of_finiteType k R s
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,15 +42,17 @@ well-nigh affine (Stacks 0DUL).
 * [Stacks Project, Tag 0DUL](https://stacks.math.columbia.edu/tag/0DUL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace FlatChart
 
@@ -94,7 +96,7 @@ theorem mem_restrict (z : (schemeStack.{u, w} B S hS (restrictObj Q)).val.val.ob
     change (BigFppfOver.toScheme B S hS).map (z.hom ≫ restrictHom Q) = _
     rw [Functor.map_comp, Space.openSubHom_toScheme]
   rintro _ ⟨y, rfl⟩
-  rw [e, Scheme.Hom.comp_apply, ← Q.range_ι]
+  rw [e, AlgebraicGeometry.Scheme.Hom.comp_apply, ← Q.range_ι]
   exact Set.mem_range_self _
 
 /-- The restricted chart `𝒮_Q ⟶ 𝒰`: the composite `𝒮_Q ⟶ 𝒮_W ⟶ 𝒳` factored through `𝒰`. -/
@@ -104,7 +106,7 @@ noncomputable abbrev restrictChart :
 
 /-- The 2-commutative square formed by the restricted chart, the inclusion of `𝒰`, the
 inclusion `𝒮_Q ⟶ 𝒮_W` and `f`; it commutes on the nose. -/
-noncomputable def restrictSquare : Bicategory.TwoCommSq (𝒰.inclusion B S hS).hom f.hom where
+noncomputable def restrictSquare : CategoryTheory.Bicategory.TwoCommSq (𝒰.inclusion B S hS).hom f.hom where
   pt := (schemeStack.{u, w} B S hS (restrictObj Q)).val
   fst := (restrictChart f 𝒰 Q h𝒰).hom
   snd := (schemeStackMap.{u, w} B S hS (restrictHom Q)).hom
@@ -115,29 +117,29 @@ noncomputable abbrev restrictLift :
     schemeStack.{u, w} B S hS (restrictObj Q) ⟶
       (twoFibreProductSquareAlgebraicStacks B S hS (𝒰.inclusion B S hS) f).pt :=
   Bicategory.InducedBicategory.mkHom
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
       (𝒰.inclusion B S hS).hom f.hom (restrictSquare f 𝒰 Q h𝒰))
 
 /-- `𝒮_Q` is the 2-fibre product `𝒰 ×_𝒳 𝒮_W`: the mediating 1-morphism `restrictLift` is an
 equivalence. -/
 theorem isEquivalence_restrictLift :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom) := by
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom) := by
   have := Space.mono_openSubHom B S hS W Q
   have := 𝒰.strictlyFull
-  have hfaith : (CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).Faithful :=
+  have hfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).Faithful :=
     ⟨fun e => (faithful_overMap (restrictHom Q)).map_injective
-      (congrArg TwoFibreProductOver.Hom.b e)⟩
-  have hfull : (CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).Full := by
+      (congrArg CategoryTheory.TwoFibreProductOver.Hom.b e)⟩
+  have hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).Full := by
     refine ⟨fun {z₁ z₂} Φ => ?_⟩
     obtain ⟨g, hg⟩ := (full_overMap_of_mono (restrictHom Q)).map_surjective Φ.b
-    refine ⟨g, TwoFibreProductOver.Hom.ext' ?_ hg⟩
+    refine ⟨g, CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ hg⟩
     apply ObjectProperty.hom_ext
     have hw := Φ.w
     change Φ.a.hom ≫ 𝟙 _ = 𝟙 _ ≫ f.hom.hom.toFunctor.map Φ.b at hw
     rw [Category.comp_id, Category.id_comp] at hw
     rw [hw, ← hg]
     rfl
-  have hess : (CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).EssSurj := by
+  have hess : (CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).EssSurj := by
     refine ⟨fun P => ?_⟩
     have hPy : 𝒰.property (f.hom.hom.obj P.y) := 𝒰.property.prop_of_iso P.iso P.x.property
     let a := Space.openSubObjLift B S hS W Q P.y.hom ((h𝒰 P.y).1 hPy)
@@ -149,19 +151,19 @@ theorem isEquivalence_restrictLift :
     have hb : (schemeStack.{u, w} B S hS W).val.val.p.IsHomLift (eqToHom P.hy) b :=
       IsHomLift.of_fac' _ _ _ rfl P.hy (by simp [b]; rfl)
     have hfb : 𝒳.val.val.p.IsHomLift (eqToHom P.hy) (f.hom.hom.toFunctor.map b) :=
-      Functor.isHomLift_map_of_comp_eq f.hom.hom.w _ b
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.hom.w _ b
     have hv : 𝒳.val.val.p.IsHomLift (𝟙 P.base) P.iso.inv :=
       @IsHomLift.lift_id_inv _ _ _ _ _ _ _ _ P.iso P.vertical
     have hcomp : 𝒳.val.val.p.IsHomLift (eqToHom P.hy)
         (f.hom.hom.toFunctor.map b ≫ P.iso.inv) := by
       simpa using (inferInstance : 𝒳.val.val.p.IsHomLift (eqToHom P.hy ≫ 𝟙 P.base)
         (f.hom.hom.toFunctor.map b ≫ P.iso.inv))
-    let Φ : (CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).obj z' ⟶ P :=
+    let Φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).obj z' ⟶ P :=
       { hbase := eqToHom P.hy
         a := ObjectProperty.homMk (f.hom.hom.toFunctor.map b ≫ P.iso.inv)
         b := b
         ha := IsHomLift.of_fac' _ _ _
-          ((CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).obj z').hx P.hx
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictLift f 𝒰 Q h𝒰).hom).obj z').hx P.hx
           (IsHomLift.fac' 𝒳.val.val.p (eqToHom P.hy) (f.hom.hom.toFunctor.map b ≫ P.iso.inv))
         hb := hb
         w := by
@@ -199,7 +201,7 @@ theorem restrictChart_properties (hsurj : IsSurjective B S hS f)
 include h𝒰 in
 /-- An open substack cut out by an affine open of a surjective, flat, finite and finitely
 presented chart is well-nigh affine (Stacks 0DUL). -/
-theorem isWellNighAffine_of_isAffineOpen (hQ : IsAffineOpen Q) (hsurj : IsSurjective B S hS f)
+theorem isWellNighAffine_of_isAffineOpen (hQ : AlgebraicGeometry.IsAffineOpen Q) (hsurj : IsSurjective B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hfin : AlgebraicStacks.IsFinite B S hS f)
     (hfp : AlgebraicStacks.IsRelativelyFinitePresentation B S hS f) :
     IsWellNighAffine.{u, w} B S hS 𝒰.toAlgebraicStack :=
@@ -211,3 +213,4 @@ end FlatChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

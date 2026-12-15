@@ -52,6 +52,7 @@ the comparison `AlgebraicGeometry.Scheme.Opens.topIso` of the two rings of funct
 `openSectionsLinearMap` absorbs that comparison into a restriction of scalars.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -59,8 +60,9 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y : Scheme.{u}} (M : Y.Modules) (V : Y.Opens)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) (V : Y.Opens)
 
 /-- The two scalar actions on the global sections of a restriction agree: a function on the open
 subscheme `V` acts on the global sections of `M.restrict V.ι` as the same function on `Y`, read
@@ -68,15 +70,15 @@ on `V.ι ''ᵁ ⊤`, acts on the sections of `M` there. -/
 theorem smul_restrictAppIso_top_hom (r : Γ(↑V, ⊤)) (x : Γ(M.restrict V.ι, ⊤)) :
     (M.restrictAppIso V.ι ⊤).hom (r • x) =
       (show Γ(Y, V.ι ''ᵁ ⊤) from r) • (M.restrictAppIso V.ι ⊤).hom x := by
-  rw [Scheme.Modules.smul_restrictAppIso_hom_apply, Scheme.Opens.ι_appIso]
+  rw [AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply, AlgebraicGeometry.Scheme.Opens.ι_appIso]
   rfl
 
 /-- Evaluating a sheaf of modules at the top open adds nothing to the module structure that
 `AlgebraicGeometry.Scheme.Modules.restrictFunctor` produces: the two are the same object of the
 same category of modules, by `rfl`. -/
 theorem evaluation_top_restrictFunctor_obj :
-    (SheafOfModules.evaluation (↑V : Scheme).ringCatSheaf (op ⊤)).obj
-        ((Scheme.Modules.restrictFunctor V.ι).obj M) =
+    (SheafOfModules.evaluation (↑V : AlgebraicGeometry.Scheme).ringCatSheaf (op ⊤)).obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M) =
       ModuleCat.of Γ(↑V, ⊤) Γ(M.restrict V.ι, ⊤) :=
   rfl
 
@@ -97,21 +99,21 @@ theorem openSectionsIso_hom_apply (x : Γ(M.restrict V.ι, ⊤)) :
 of rings is the transport along the equality `V.ι ''ᵁ ⊤ = V` of opens. -/
 theorem openSectionsIso_hom_smul (r : Γ(↑V, ⊤)) (x : Γ(M.restrict V.ι, ⊤)) :
     (openSectionsIso M V).hom (r • x) =
-      (Scheme.Opens.topIso V).hom r • (openSectionsIso M V).hom x := by
+      (AlgebraicGeometry.Scheme.Opens.topIso V).hom r • (openSectionsIso M V).hom x := by
   rw [openSectionsIso_hom_apply, openSectionsIso_hom_apply, smul_restrictAppIso_top_hom,
     M.map_smul]
   rfl
 
 /-- `AlgebraicGeometry.Scheme.Opens.topIso` is an isomorphism, read on elements. -/
 theorem topIso_hom_inv_apply (r : Γ(Y, V)) :
-    (Scheme.Opens.topIso V).hom ((Scheme.Opens.topIso V).inv r) = r := by
-  rw [← CommRingCat.comp_apply, (Scheme.Opens.topIso V).inv_hom_id, CommRingCat.id_apply]
+    (AlgebraicGeometry.Scheme.Opens.topIso V).hom ((AlgebraicGeometry.Scheme.Opens.topIso V).inv r) = r := by
+  rw [← CommRingCat.comp_apply, (AlgebraicGeometry.Scheme.Opens.topIso V).inv_hom_id, CommRingCat.id_apply]
 
 /-- A `Γ(Y, V)`-linear map out of the global sections of a restriction: the global sections of
 `M.restrict V.ι`, with their scalars restricted along `AlgebraicGeometry.Scheme.Opens.topIso`,
 map `Γ(Y, V)`-linearly onto the sections of `M` over `V`. -/
 def openSectionsLinearMap :
-    (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).obj
+    (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.Opens.topIso V).inv.hom).obj
         (ModuleCat.of Γ(↑V, ⊤) Γ(M.restrict V.ι, ⊤)) →ₗ[Γ(Y, V)] Γ(M, V) where
   toFun := ConcreteCategory.hom (openSectionsIso M V).hom
   map_add' := map_add (ConcreteCategory.hom (openSectionsIso M V).hom)
@@ -130,11 +132,11 @@ theorem openSectionsLinearMap_apply (x : Γ(M.restrict V.ι, ⊤)) :
 sections of `M.restrict V.ι`, with their scalars restricted along
 `AlgebraicGeometry.Scheme.Opens.topIso`, are the sections of `M` over `V`. -/
 def openSectionsModuleIso :
-    (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).obj
+    (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.Opens.topIso V).inv.hom).obj
         (ModuleCat.of Γ(↑V, ⊤) Γ(M.restrict V.ι, ⊤)) ≅
       ModuleCat.of Γ(Y, V) Γ(M, V) :=
   LinearEquiv.toModuleIso
-    (X₁ := (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).obj
+    (X₁ := (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.Opens.topIso V).inv.hom).obj
       (ModuleCat.of Γ(↑V, ⊤) Γ(M.restrict V.ι, ⊤)))
     (X₂ := ModuleCat.of Γ(Y, V) Γ(M, V))
     (LinearEquiv.ofBijective (openSectionsLinearMap M V)
@@ -150,3 +152,4 @@ theorem openSectionsModuleIso_hom_apply (x : Γ(M.restrict V.ι, ⊤)) :
 end AlgebraicGeometry
 
 end
+end Stacks

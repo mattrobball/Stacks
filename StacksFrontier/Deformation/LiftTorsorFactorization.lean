@@ -70,9 +70,10 @@ needs no `LiftDiagram`.
 * [Stacks Project, Tag 0CK2](https://stacks.math.columbia.edu/tag/0CK2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe w w' v u v' u'
 
@@ -154,3 +155,4 @@ end Factorization
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

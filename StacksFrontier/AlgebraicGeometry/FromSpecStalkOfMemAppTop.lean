@@ -20,6 +20,7 @@ on the canonical morphisms `AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem`.
   many functions, with one neighbourhood for all of them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -27,8 +28,9 @@ open CategoryTheory Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} (x : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (x : X)
 
 /-- Restricting a regular function from `V` to a smaller neighbourhood `V'` of `x` does not change
 its pullback to `Spec 𝒪_{X,x}`. -/
@@ -37,33 +39,33 @@ theorem fromSpecStalkOfMem_appTop_homOfLE {V V' : X.Opens} (h : V' ≤ V) (hx : 
     (V'.fromSpecStalkOfMem x hx).appTop ((X.homOfLE h).appTop a) =
       (V.fromSpecStalkOfMem x (h hx)).appTop a := by
   have e : V'.fromSpecStalkOfMem x hx ≫ X.homOfLE h = V.fromSpecStalkOfMem x (h hx) := by
-    rw [← cancel_mono V.ι, Category.assoc, Scheme.homOfLE_ι, Opens.fromSpecStalkOfMem_ι,
-      Opens.fromSpecStalkOfMem_ι]
-  rw [← e, Scheme.Hom.comp_appTop]
+    rw [← cancel_mono V.ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι,
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
+  rw [← e, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- **A regular function on `Spec 𝒪_{X,x}` comes from a neighbourhood of `x` inside `W`.** -/
 theorem exists_le_fromSpecStalkOfMem_appTop_eq {W : X.Opens} (hW : x ∈ W)
-    (c : Γ(Spec (X.presheaf.stalk x), ⊤)) :
+    (c : Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), ⊤)) :
     ∃ (V : X.Opens) (_ : V ≤ W) (hx : x ∈ V) (a : Γ(V, ⊤)),
       (V.fromSpecStalkOfMem x hx).appTop a = c := by
   obtain ⟨V, hVW, hx, s, hs⟩ := X.presheaf.exists_le_germ_eq
-    ((ΓSpecIso (X.presheaf.stalk x)).hom c) hW
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (X.presheaf.stalk x)).hom c) hW
   change X.Opens at V
-  refine ⟨V, hVW, hx, (Scheme.Opens.toSpecΓ V).appTop ((ΓSpecIso Γ(X, V)).inv s), ?_⟩
-  have h₁ := congrArg (fun φ => (Hom.appTop φ).hom ((ΓSpecIso Γ(X, V)).inv s))
-    (Opens.fromSpecStalkOfMem_toSpecΓ V x hx)
+  refine ⟨V, hVW, hx, (AlgebraicGeometry.Scheme.Opens.toSpecΓ V).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv s), ?_⟩
+  have h₁ := congrArg (fun φ => (AlgebraicGeometry.Scheme.Hom.appTop φ).hom ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv s))
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_toSpecΓ V x hx)
   have h₂ := congrArg (fun φ => φ.hom s)
-    (ΓSpecIso_inv_naturality (X.presheaf.germ V x hx))
-  simp only [Hom.comp_appTop, CommRingCat.comp_apply] at h₁ h₂
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (X.presheaf.germ V x hx))
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h₁ h₂
   refine h₁.trans (h₂.symm.trans ?_)
   rw [hs]
-  exact (ΓSpecIso (X.presheaf.stalk x)).hom_inv_id_apply c
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso (X.presheaf.stalk x)).hom_inv_id_apply c
 
 /-- **Finitely many regular functions on `Spec 𝒪_{X,x}` come from one neighbourhood of `x`
 inside `W`.** -/
 theorem exists_le_forall_fromSpecStalkOfMem_appTop_eq {W : X.Opens} (hW : x ∈ W) {ι : Type*}
-    (s : Finset ι) (c : ι → Γ(Spec (X.presheaf.stalk x), ⊤)) :
+    (s : Finset ι) (c : ι → Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), ⊤)) :
     ∃ (V : X.Opens) (_ : V ≤ W) (hx : x ∈ V) (a : ι → Γ(V, ⊤)),
       ∀ i ∈ s, (V.fromSpecStalkOfMem x hx).appTop (a i) = c i := by
   classical
@@ -83,3 +85,4 @@ theorem exists_le_forall_fromSpecStalkOfMem_appTop_eq {W : X.Opens} (hW : x ∈ 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

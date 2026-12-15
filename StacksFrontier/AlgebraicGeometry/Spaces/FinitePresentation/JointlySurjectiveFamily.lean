@@ -27,17 +27,19 @@ locally on its domain, in the image of one of the `fᵢ`. If every `Fᵢ` and ev
 * [Stacks Project, Tag 049O](https://stacks.math.columbia.edu/tag/049O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w' z z'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable {C : Type z} [Category.{z'} C] (toScheme : C ⥤ Scheme.{u})
+variable {C : Type z} [Category.{z'} C] (toScheme : C ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- Let `fᵢ : Fᵢ ⟶ G` be morphisms of presheaves of sets with every `Fᵢ` limit preserving.
 Suppose that whenever `V = lim Vₖ` is a cofiltered limit of affines and the restriction to `V`
@@ -47,8 +49,8 @@ sections in the image of one of the `fᵢ` is limit preserving. -/
 theorem limitPreserving_jointRange {ι : Type*} {G : Cᵒᵖ ⥤ Type v} {F : ι → Cᵒᵖ ⥤ Type v}
     (f : ∀ i, F i ⟶ G) (hF : ∀ i, LimitPreserving.{u, v, w, w', z, z'} toScheme (F i))
     (hlift : ∀ (i j : ι) (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] (D : I ⥤ C)
-      (c : Cone D), IsLimit (toScheme.mapCone c) → (∀ k, IsAffine (toScheme.obj (D.obj k))) →
-      IsAffine (toScheme.obj c.pt) → ∀ (k : I) (x : (F i).obj (op c.pt))
+      (c : Cone D), IsLimit (toScheme.mapCone c) → (∀ k, AlgebraicGeometry.IsAffine (toScheme.obj (D.obj k))) →
+      AlgebraicGeometry.IsAffine (toScheme.obj c.pt) → ∀ (k : I) (x : (F i).obj (op c.pt))
       (x' : (F j).obj (op (D.obj k))),
       (f i).app _ x = G.map (c.π.app k).op ((f j).app _ x') →
       ∃ (l : I) (g : l ⟶ k) (y : (F i).obj (op (D.obj l))),
@@ -93,8 +95,8 @@ theorem exists_lift_of_isPullback {G Fi Fj P : Cᵒᵖ ⥤ Type v} {fi : Fi ⟶ 
     (hFj : LimitPreserving.{u, v, w, w', z, z'} toScheme Fj)
     (hPl : LimitPreserving.{u, v, w, w', z, z'} toScheme P)
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I] (D : I ⥤ C) (c : Cone D)
-    (hc : IsLimit (toScheme.mapCone c)) (hD : ∀ k, IsAffine (toScheme.obj (D.obj k)))
-    (hC : IsAffine (toScheme.obj c.pt)) (k : I) (x : Fi.obj (op c.pt))
+    (hc : IsLimit (toScheme.mapCone c)) (hD : ∀ k, AlgebraicGeometry.IsAffine (toScheme.obj (D.obj k)))
+    (hC : AlgebraicGeometry.IsAffine (toScheme.obj c.pt)) (k : I) (x : Fi.obj (op c.pt))
     (x' : Fj.obj (op (D.obj k))) (hx : fi.app _ x = G.map (c.π.app k).op (fj.app _ x')) :
     ∃ (l : I) (g : l ⟶ k) (y : Fi.obj (op (D.obj l))),
       Fi.map (c.π.app l).op y = x ∧ fi.app _ y = G.map (D.map g).op (fj.app _ x') := by
@@ -122,7 +124,7 @@ theorem exists_lift_of_isPullback {G Fi Fj P : Cᵒᵖ ⥤ Type v} {fi : Fi ⟶ 
 
 end General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `G` be an fppf sheaf of sets on the big fppf site of `S` and let `fᵢ : Fᵢ ⟶ G` be a
 family of morphisms of presheaves such that every section of `G` lies, after restriction along
@@ -140,8 +142,8 @@ theorem limitPreserving_of_jointlyLocallySurjective [UnivLE.{max w w', u}] {ι :
     (hlift : ∀ (i j : ι) (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I]
       (D : I ⥤ BigFppfOver B S hS) (c : Cone D),
       IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj k))) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) → ∀ (k : I) (x : (F i).obj (op c.pt))
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj k))) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) → ∀ (k : I) (x : (F i).obj (op c.pt))
       (x' : (F j).obj (op (D.obj k))),
       (f i).app _ x = G.map (c.π.app k).op ((f j).app _ x') →
       ∃ (l : I) (g : l ⟶ k) (y : (F i).obj (op (D.obj l))),
@@ -183,3 +185,4 @@ theorem limitPreserving_of_jointlyLocallySurjective_of_isPullback [UnivLE.{max w
 end AlgebraicGeometry
 
 end
+end Stacks

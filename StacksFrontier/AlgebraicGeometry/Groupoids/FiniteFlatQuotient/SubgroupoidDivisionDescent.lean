@@ -82,7 +82,8 @@ arrows is full faithfulness on generalized points.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u
 
@@ -368,7 +369,7 @@ private lemma quotient_universal_of_kernelPair {S : Scheme.{u}}
       p₁ ≫ f = p₂ ≫ f → F.obj.map p₁.op x = F.obj.map p₂.op x := by
     intro Z p₁ p₂ hp
     let : IsIso (pullback.lift r₁ r₂ hf) := hkernel
-    let e : R ≅ pullback f f := asIso (pullback.lift r₁ r₂ hf)
+    let e : R ≅ Limits.pullback f f := asIso (pullback.lift r₁ r₂ hf)
     have hfst : e.hom ≫ pullback.fst f f = r₁ := by
       simp [e]
     have hsnd : e.hom ≫ pullback.snd f f = r₂ := by
@@ -1238,3 +1239,4 @@ theorem Division.isOpenImmersion_descended_identity {S : Scheme.{u}}
     D.descend i D.descend_fullyFaithful D.descend_isPullback_identity
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

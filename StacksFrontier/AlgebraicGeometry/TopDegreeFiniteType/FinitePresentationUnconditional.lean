@@ -69,13 +69,13 @@ theorem isFinitePresentation_rightDerived_affineBase_of_baseChange
     (hdim : ∀ y : Y, topologicalKrullDim (g.fiber y) ≤ (d : WithBot ℕ∞))
     (G : X.Modules) [G.IsFinitePresentation]
     (hvan : ∀ (X₀ S₀ : Scheme.{u}) (g₀ : X₀ ⟶ S₀), IsProper g₀ → IsAffine S₀ →
-      IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
+      AlgebraicGeometry.IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ j : ℤ, (d : ℤ) < j → ∀ G' : X₀.Modules, G'.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus j).obj G'))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) j)).obj G'))
     (hbc : ∀ (X₀ S₀ X' Y' : Scheme.{u}) (g₀ : X₀ ⟶ S₀), IsProper g₀ → IsAffine S₀ →
-      IsNoetherian S₀ → ∀ G₀ : X₀.Modules, G₀.IsFinitePresentation →
+      AlgebraicGeometry.IsNoetherian S₀ → ∀ G₀ : X₀.Modules, G₀.IsFinitePresentation →
       (∀ j : ℤ, (d : ℤ) < j → ∀ G' : X₀.Modules, G'.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus j).obj G')) →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) j)).obj G')) →
       ∀ (g' : X' ⟶ Y') (p : X' ⟶ X₀) (v : Y' ⟶ S₀), IsAffine Y' → IsPullback p g' g₀ v →
         (((Scheme.Modules.pushforward g').rightDerived d).obj
           ((Scheme.Modules.pullback p).obj G₀)).IsFinitePresentation) :
@@ -101,13 +101,13 @@ theorem isFinitePresentation_rightDerived_of_baseChange
     (d : ℕ) (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsFinitePresentation]
     (hvan : ∀ (X₀ S₀ : Scheme.{u}) (g₀ : X₀ ⟶ S₀), IsProper g₀ → IsAffine S₀ →
-      IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
+      AlgebraicGeometry.IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ j : ℤ, (d : ℤ) < j → ∀ G' : X₀.Modules, G'.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus j).obj G'))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) j)).obj G'))
     (hbc : ∀ (X₀ S₀ X' Y' : Scheme.{u}) (g₀ : X₀ ⟶ S₀), IsProper g₀ → IsAffine S₀ →
-      IsNoetherian S₀ → ∀ G₀ : X₀.Modules, G₀.IsFinitePresentation →
+      AlgebraicGeometry.IsNoetherian S₀ → ∀ G₀ : X₀.Modules, G₀.IsFinitePresentation →
       (∀ j : ℤ, (d : ℤ) < j → ∀ G' : X₀.Modules, G'.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus j).obj G')) →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) j)).obj G')) →
       ∀ (g' : X' ⟶ Y') (p : X' ⟶ X₀) (v : Y' ⟶ S₀), IsAffine Y' → IsPullback p g' g₀ v →
         (((Scheme.Modules.pushforward g').rightDerived d).obj
           ((Scheme.Modules.pullback p).obj G₀)).IsFinitePresentation) :

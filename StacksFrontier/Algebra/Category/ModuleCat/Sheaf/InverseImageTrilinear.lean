@@ -283,16 +283,16 @@ the iterated product comparison of `f⁻¹`, which is an isomorphism because `f�
 and transpose across the adjunction `f⁻¹ ⊣ f_*`. The three-variable form of
 `Stacks.SheafOfModules.inverseImagePairingEquiv`. -/
 def inverseImagePairingEquiv₃ :
-    ((f.inverseImage.obj (moduleSheaf O F) ⨯ f.inverseImage.obj (moduleSheaf O G)) ⨯
-        f.inverseImage.obj (moduleSheaf O H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) ≃
-      ((moduleSheaf O F ⨯ moduleSheaf O G) ⨯ moduleSheaf O H ⟶
-        moduleSheaf O ((directImageModules f O).obj N)) where
+    ((f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O F) ⨯ f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O G)) ⨯
+        f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) ≃
+      ((CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G) ⨯ CategoryTheory.Sheaf.moduleSheaf O H ⟶
+        CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj N)) where
   toFun q := f.adj.homEquiv _ _
-    (prodComparison₃ f.inverseImage (moduleSheaf O F) (moduleSheaf O G)
-      (moduleSheaf O H) ≫ q)
-  invFun p := inv (prodComparison₃ f.inverseImage (moduleSheaf O F) (moduleSheaf O G)
-      (moduleSheaf O H)) ≫ (f.adj.homEquiv _ _).symm p
+    (prodComparison₃ f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)
+      (CategoryTheory.Sheaf.moduleSheaf O H) ≫ q)
+  invFun p := inv (prodComparison₃ f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)
+      (CategoryTheory.Sheaf.moduleSheaf O H)) ≫ (f.adj.homEquiv _ _).symm p
   left_inv _ := by
     simp only [Equiv.symm_apply_apply]
     exact IsIso.inv_hom_id_assoc _ _
@@ -305,29 +305,29 @@ images to the transpose across `f⁻¹ ⊣ f_*` of its composite with the iterat
 comparison of `f⁻¹`. -/
 @[simp]
 lemma inverseImagePairingEquiv₃_apply
-    (q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) :
+    (q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :
     inverseImagePairingEquiv₃ f O F G H N q =
       f.adj.homEquiv _ _
-        (prodComparison₃ f.inverseImage (moduleSheaf O F) (moduleSheaf O G)
-          (moduleSheaf O H) ≫ q) := rfl
+        (prodComparison₃ f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)
+          (CategoryTheory.Sheaf.moduleSheaf O H) ≫ q) := rfl
 
 /-- Transport of an additivity square with values in `N` across the adjunction `f⁻¹ ⊣ f_*`. -/
 private lemma add_square_transport_iff {Y A A₁ A₂ : Sheaf K (Type w')} {P : Sheaf J (Type w)}
     (γ : f.inverseImage.obj Y ⟶ P) [IsIso γ]
-    (L D₁ D₂ : P ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
-    (a : f.inverseImage.obj A ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
-    (a₁ : f.inverseImage.obj A₁ ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
-    (a₂ : f.inverseImage.obj A₂ ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
+    (L D₁ D₂ : P ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
+    (a : f.inverseImage.obj A ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
+    (a₁ : f.inverseImage.obj A₁ ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
+    (a₂ : f.inverseImage.obj A₂ ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
     (m : Y ⟶ A) (d₁ : Y ⟶ A₁) (d₂ : Y ⟶ A₂)
     (hL : γ ≫ L = f.inverseImage.map m ≫ a) (h₁ : γ ≫ D₁ = f.inverseImage.map d₁ ≫ a₁)
     (h₂ : γ ≫ D₂ = f.inverseImage.map d₂ ≫ a₂) :
-    L = prod.lift D₁ D₂ ≫ moduleAddHom (inverseImageRingSheaf f O) N ↔
+    L = prod.lift D₁ D₂ ≫ CategoryTheory.Sheaf.moduleAddHom (inverseImageRingSheaf f O) N ↔
       m ≫ f.adj.homEquiv A _ a =
         prod.lift (d₁ ≫ f.adj.homEquiv A₁ _ a₁) (d₂ ≫ f.adj.homEquiv A₂ _ a₂) ≫
-          moduleAddHom O ((directImageModules f O).obj N) :=
+          CategoryTheory.Sheaf.moduleAddHom O ((directImageModules f O).obj N) :=
   square_transport_iff f.adj γ L D₁ D₂ a a₁ a₂ m d₁ d₂ _ _
     (moduleAdd_map_aux' K f.pushforward (inverseImageRingSheaf f O) N).symm hL h₁ h₂
 
@@ -335,21 +335,21 @@ private lemma add_square_transport_iff {Y A A₁ A₂ : Sheaf K (Type w')} {P : 
 `f⁻¹ ⊣ f_*`, the scalars on the direct-image side acting through the unit `O ⟶ f_*f⁻¹O`. -/
 private lemma smul_square_transport_iff {Y A A₂ : Sheaf K (Type w')} {P : Sheaf J (Type w)}
     (γ : f.inverseImage.obj Y ⟶ P) [IsIso γ]
-    (L : P ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
-    (D₁ : P ⟶ Sheaf.ringSheaf (inverseImageRingSheaf f O))
-    (D₂ : P ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
-    (a : f.inverseImage.obj A ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
-    (a₂ : f.inverseImage.obj A₂ ⟶ moduleSheaf (inverseImageRingSheaf f O) N)
-    (m : Y ⟶ A) (d₁ : Y ⟶ Sheaf.ringSheaf O) (d₂ : Y ⟶ A₂)
+    (L : P ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
+    (D₁ : P ⟶ CategoryTheory.Sheaf.ringSheaf (inverseImageRingSheaf f O))
+    (D₂ : P ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
+    (a : f.inverseImage.obj A ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
+    (a₂ : f.inverseImage.obj A₂ ⟶ CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)
+    (m : Y ⟶ A) (d₁ : Y ⟶ CategoryTheory.Sheaf.ringSheaf O) (d₂ : Y ⟶ A₂)
     (hL : γ ≫ L = f.inverseImage.map m ≫ a)
     (h₁ : γ ≫ D₁ = f.inverseImage.map d₁ ≫
-      (𝟙 (Sheaf.ringSheaf (inverseImageRingSheaf f O)) :
-        f.inverseImage.obj (Sheaf.ringSheaf O) ⟶ _))
+      (𝟙 (CategoryTheory.Sheaf.ringSheaf (inverseImageRingSheaf f O)) :
+        f.inverseImage.obj (CategoryTheory.Sheaf.ringSheaf O) ⟶ _))
     (h₂ : γ ≫ D₂ = f.inverseImage.map d₂ ≫ a₂) :
-    L = prod.lift D₁ D₂ ≫ moduleSMulHom (inverseImageRingSheaf f O) N ↔
+    L = prod.lift D₁ D₂ ≫ CategoryTheory.Sheaf.moduleSMulHom (inverseImageRingSheaf f O) N ↔
       m ≫ f.adj.homEquiv A _ a =
         prod.lift d₁ (d₂ ≫ f.adj.homEquiv A₂ _ a₂) ≫
-          moduleSMulHom O ((directImageModules f O).obj N) := by
+          CategoryTheory.Sheaf.moduleSMulHom O ((directImageModules f O).obj N) := by
   refine (square_transport_iff f.adj γ L D₁ D₂ a _ a₂ m d₁ d₂ _ _
     (moduleSMul_map_aux' K f.pushforward (inverseImageRingSheaf f O) N).symm hL h₁ h₂).trans
     (Eq.congr rfl ?_)
@@ -358,18 +358,18 @@ private lemma smul_square_transport_iff {Y A A₂ : Sheaf K (Type w')} {P : Shea
 /-- Additivity in the first argument of a triple pairing transports across the adjunction
 `f⁻¹ ⊣ f_*`. -/
 lemma inverseImage_addLeftSquare₃_iff
-    (q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) :
+    (q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :
     addLeftSquare₃ (inverseImageRingSheaf f O) q ↔
       addLeftSquare₃ O (inverseImagePairingEquiv₃ f O F G H N q) := by
   rw [addLeftSquare₃, addLeftSquare₃, inverseImagePairingEquiv₃_apply]
   exact add_square_transport_iff f O N
-    (prodComparison₄ f.inverseImage (moduleSheaf O F) (moduleSheaf O F) (moduleSheaf O G)
-      (moduleSheaf O H))
+    (prodComparison₄ f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)
+      (CategoryTheory.Sheaf.moduleSheaf O H))
     _ _ _ _ _ _
-    (prod.map (prod.map (moduleAddHom O F) (𝟙 (moduleSheaf O G))) (𝟙 (moduleSheaf O H)))
+    (prod.map (prod.map (CategoryTheory.Sheaf.moduleAddHom O F) (𝟙 (CategoryTheory.Sheaf.moduleSheaf O G))) (𝟙 (CategoryTheory.Sheaf.moduleSheaf O H)))
     (prod.lift (prod.lift (prod.fst ≫ prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd)) prod.snd)
     (prod.lift (prod.lift (prod.fst ≫ prod.fst ≫ prod.snd) (prod.fst ≫ prod.snd)) prod.snd)
     (comp_assoc_eq q (prodComparison₄_comp_prodMap _ _
@@ -380,18 +380,18 @@ lemma inverseImage_addLeftSquare₃_iff
 /-- Additivity in the second argument of a triple pairing transports across the adjunction
 `f⁻¹ ⊣ f_*`. -/
 lemma inverseImage_addMidSquare₃_iff
-    (q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) :
+    (q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :
     addMidSquare₃ (inverseImageRingSheaf f O) q ↔
       addMidSquare₃ O (inverseImagePairingEquiv₃ f O F G H N q) := by
   rw [addMidSquare₃, addMidSquare₃, inverseImagePairingEquiv₃_apply]
   exact add_square_transport_iff f O N
-    (prodComparison₄' f.inverseImage (moduleSheaf O F) (moduleSheaf O G) (moduleSheaf O G)
-      (moduleSheaf O H))
+    (prodComparison₄' f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G) (CategoryTheory.Sheaf.moduleSheaf O G)
+      (CategoryTheory.Sheaf.moduleSheaf O H))
     _ _ _ _ _ _
-    (prod.map (prod.map (𝟙 (moduleSheaf O F)) (moduleAddHom O G)) (𝟙 (moduleSheaf O H)))
+    (prod.map (prod.map (𝟙 (CategoryTheory.Sheaf.moduleSheaf O F)) (CategoryTheory.Sheaf.moduleAddHom O G)) (𝟙 (CategoryTheory.Sheaf.moduleSheaf O H)))
     (prod.lift (prod.lift (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd ≫ prod.fst)) prod.snd)
     (prod.lift (prod.lift (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd ≫ prod.snd)) prod.snd)
     (comp_assoc_eq q (prodComparison₄'_comp_prodMap _ _
@@ -402,18 +402,18 @@ lemma inverseImage_addMidSquare₃_iff
 /-- Additivity in the third argument of a triple pairing transports across the adjunction
 `f⁻¹ ⊣ f_*`. -/
 lemma inverseImage_addRightSquare₃_iff
-    (q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) :
+    (q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :
     addRightSquare₃ (inverseImageRingSheaf f O) q ↔
       addRightSquare₃ O (inverseImagePairingEquiv₃ f O F G H N q) := by
   rw [addRightSquare₃, addRightSquare₃, inverseImagePairingEquiv₃_apply]
   exact add_square_transport_iff f O N
-    (prodComparison₄'' f.inverseImage (moduleSheaf O F) (moduleSheaf O G) (moduleSheaf O H)
-      (moduleSheaf O H))
+    (prodComparison₄'' f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G) (CategoryTheory.Sheaf.moduleSheaf O H)
+      (CategoryTheory.Sheaf.moduleSheaf O H))
     _ _ _ _ _ _
-    (prod.map (𝟙 (moduleSheaf O F ⨯ moduleSheaf O G)) (moduleAddHom O H))
+    (prod.map (𝟙 (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G)) (CategoryTheory.Sheaf.moduleAddHom O H))
     (prod.lift (prod.lift (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd)) (prod.snd ≫ prod.fst))
     (prod.lift (prod.lift (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd)) (prod.snd ≫ prod.snd))
     (comp_assoc_eq q (prodComparison₄''_comp_prodMap _ _
@@ -425,18 +425,18 @@ lemma inverseImage_addRightSquare₃_iff
 adjunction `f⁻¹ ⊣ f_*`, the scalars on the direct-image side acting through the unit
 `O ⟶ f_*f⁻¹O`. -/
 lemma inverseImage_smulLeftSquare₃_iff
-    (q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) :
+    (q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :
     smulLeftSquare₃ (inverseImageRingSheaf f O) q ↔
       smulLeftSquare₃ O (inverseImagePairingEquiv₃ f O F G H N q) := by
   rw [smulLeftSquare₃, smulLeftSquare₃, inverseImagePairingEquiv₃_apply]
   exact smul_square_transport_iff f O N
-    (prodComparison₄ f.inverseImage (Sheaf.ringSheaf O) (moduleSheaf O F) (moduleSheaf O G)
-      (moduleSheaf O H))
+    (prodComparison₄ f.inverseImage (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)
+      (CategoryTheory.Sheaf.moduleSheaf O H))
     _ _ _ _ _
-    (prod.map (prod.map (moduleSMulHom O F) (𝟙 (moduleSheaf O G))) (𝟙 (moduleSheaf O H)))
+    (prod.map (prod.map (CategoryTheory.Sheaf.moduleSMulHom O F) (𝟙 (CategoryTheory.Sheaf.moduleSheaf O G))) (𝟙 (CategoryTheory.Sheaf.moduleSheaf O H)))
     (prod.fst ≫ prod.fst ≫ prod.fst)
     (prod.lift (prod.lift (prod.fst ≫ prod.fst ≫ prod.snd) (prod.fst ≫ prod.snd)) prod.snd)
     (comp_assoc_eq q (prodComparison₄_comp_prodMap _ _
@@ -448,18 +448,18 @@ lemma inverseImage_smulLeftSquare₃_iff
 adjunction `f⁻¹ ⊣ f_*`, the scalars on the direct-image side acting through the unit
 `O ⟶ f_*f⁻¹O`. -/
 lemma inverseImage_smulMidSquare₃_iff
-    (q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) :
+    (q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :
     smulMidSquare₃ (inverseImageRingSheaf f O) q ↔
       smulMidSquare₃ O (inverseImagePairingEquiv₃ f O F G H N q) := by
   rw [smulMidSquare₃, smulMidSquare₃, inverseImagePairingEquiv₃_apply]
   exact smul_square_transport_iff f O N
-    (prodComparison₄' f.inverseImage (moduleSheaf O F) (Sheaf.ringSheaf O) (moduleSheaf O G)
-      (moduleSheaf O H))
+    (prodComparison₄' f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.moduleSheaf O G)
+      (CategoryTheory.Sheaf.moduleSheaf O H))
     _ _ _ _ _
-    (prod.map (prod.map (𝟙 (moduleSheaf O F)) (moduleSMulHom O G)) (𝟙 (moduleSheaf O H)))
+    (prod.map (prod.map (𝟙 (CategoryTheory.Sheaf.moduleSheaf O F)) (CategoryTheory.Sheaf.moduleSMulHom O G)) (𝟙 (CategoryTheory.Sheaf.moduleSheaf O H)))
     (prod.fst ≫ prod.snd ≫ prod.fst)
     (prod.lift (prod.lift (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd ≫ prod.snd)) prod.snd)
     (comp_assoc_eq q (prodComparison₄'_comp_prodMap _ _
@@ -471,18 +471,18 @@ lemma inverseImage_smulMidSquare₃_iff
 adjunction `f⁻¹ ⊣ f_*`, the scalars on the direct-image side acting through the unit
 `O ⟶ f_*f⁻¹O`. -/
 lemma inverseImage_smulRightSquare₃_iff
-    (q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) :
+    (q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :
     smulRightSquare₃ (inverseImageRingSheaf f O) q ↔
       smulRightSquare₃ O (inverseImagePairingEquiv₃ f O F G H N q) := by
   rw [smulRightSquare₃, smulRightSquare₃, inverseImagePairingEquiv₃_apply]
   exact smul_square_transport_iff f O N
-    (prodComparison₄'' f.inverseImage (moduleSheaf O F) (moduleSheaf O G) (Sheaf.ringSheaf O)
-      (moduleSheaf O H))
+    (prodComparison₄'' f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G) (CategoryTheory.Sheaf.ringSheaf O)
+      (CategoryTheory.Sheaf.moduleSheaf O H))
     _ _ _ _ _
-    (prod.map (𝟙 (moduleSheaf O F ⨯ moduleSheaf O G)) (moduleSMulHom O H))
+    (prod.map (𝟙 (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G)) (CategoryTheory.Sheaf.moduleSMulHom O H))
     (prod.snd ≫ prod.fst)
     (prod.lift (prod.lift (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd)) (prod.snd ≫ prod.snd))
     (comp_assoc_eq q (prodComparison₄''_comp_prodMap _ _
@@ -494,13 +494,13 @@ lemma inverseImage_smulRightSquare₃_iff
 image**: `Trilin_{f⁻¹O}(f⁻¹F × f⁻¹G × f⁻¹H, N) = Trilin_O(F × G × H, f_*N)`. The three-variable
 form of `Stacks.SheafOfModules.inverseImageBilinearEquiv`. -/
 def inverseImageTrilinearEquiv :
-    { q : (moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
-          moduleSheaf (inverseImageRingSheaf f O) N //
+    { q : (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G)) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj H) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N //
       IsTrilinearPairing (inverseImageRingSheaf f O) q } ≃
-      { p : (moduleSheaf O F ⨯ moduleSheaf O G) ⨯ moduleSheaf O H ⟶
-          moduleSheaf O ((directImageModules f O).obj N) // IsTrilinearPairing O p } :=
+      { p : (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G) ⨯ CategoryTheory.Sheaf.moduleSheaf O H ⟶
+          CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj N) // IsTrilinearPairing O p } :=
   Equiv.subtypeEquiv (inverseImagePairingEquiv₃ f O F G H N) fun q ↦ by
     rw [isTrilinearPairing_iff_squares, isTrilinearPairing_iff_squares,
       inverseImage_addLeftSquare₃_iff, inverseImage_addMidSquare₃_iff,

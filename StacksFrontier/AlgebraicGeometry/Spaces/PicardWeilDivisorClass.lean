@@ -185,13 +185,15 @@ vanishing and no arithmetic at all.
 * [Stacks Project, Tag 01CX](https://stacks.math.columbia.edu/tag/01CX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -203,7 +205,7 @@ private theorem mk_eq_mk_of_sub_mem {G : Type*} [AddCommGroup G] (s : AddSubgrou
   have h' := s.neg_mem h
   rwa [neg_sub, sub_eq_neg_add] at h'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (hdec : IsDecentSpace B S hS X)
 variable (E : GenericFractionEmbedding B S hS hX hdec)
@@ -311,7 +313,7 @@ structure PicardDivisorData where
   the library uses. It is an input of
   `AlgebraicGeometry.Space.locallyFinite_divisorCoefficients_ne_zero`. -/
   isLocallyNoetherian :
-    HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y)
+    HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y)
   /-- `|X|` is irreducible: the part of `X` being integral that
   `AlgebraicGeometry.Space.locallyFinite_divisorCoefficients_ne_zero` uses. -/
   irreducibleSpace : IrreducibleSpace (points B S hS X)
@@ -662,3 +664,4 @@ end PicardDivisorData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

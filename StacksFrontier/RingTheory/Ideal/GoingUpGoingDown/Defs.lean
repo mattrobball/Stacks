@@ -58,9 +58,11 @@ file records the source's literal conditions as characterisations of those class
 
 @[expose] public section
 
+namespace Stacks
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks 00HV (1)**, as stated in the source: `R → S` satisfies *going up* if for all primes
 `p ⊆ p'` of `R` and every prime `q` of `S` lying over `p` (that is,
@@ -68,7 +70,7 @@ namespace Algebra
 `p'`. This is Mathlib's `Algebra.HasGoingUp R S`. -/
 @[stacks 00HV "(1): the source's going up, as an iff for Mathlib's `Algebra.HasGoingUp`"]
 theorem hasGoingUp_iff_exists_ge_comap_eq :
-    HasGoingUp R S ↔ ∀ (p p' : Ideal R), p.IsPrime → p'.IsPrime → p ≤ p' →
+    Algebra.HasGoingUp R S ↔ ∀ (p p' : Ideal R), p.IsPrime → p'.IsPrime → p ≤ p' →
       ∀ (q : Ideal S), q.IsPrime → q.comap (algebraMap R S) = p →
         ∃ q' : Ideal S, q'.IsPrime ∧ q ≤ q' ∧ q'.comap (algebraMap R S) = p' := by
   refine ⟨fun _ p p' _ _ hpp' q _ hq ↦ ?_, fun h ↦ ⟨fun {p'} _ q _ hlt ↦ ?_⟩⟩
@@ -85,7 +87,7 @@ theorem hasGoingUp_iff_exists_ge_comap_eq :
 `p`. This is Mathlib's `Algebra.HasGoingDown R S`. -/
 @[stacks 00HV "(2): the source's going down, as an iff for Mathlib's `Algebra.HasGoingDown`"]
 theorem hasGoingDown_iff_exists_le_comap_eq :
-    HasGoingDown R S ↔ ∀ (p p' : Ideal R), p.IsPrime → p'.IsPrime → p ≤ p' →
+    Algebra.HasGoingDown R S ↔ ∀ (p p' : Ideal R), p.IsPrime → p'.IsPrime → p ≤ p' →
       ∀ (q' : Ideal S), q'.IsPrime → q'.comap (algebraMap R S) = p' →
         ∃ q : Ideal S, q.IsPrime ∧ q ≤ q' ∧ q.comap (algebraMap R S) = p := by
   refine ⟨fun _ p p' _ _ hpp' q' _ hq' ↦ ?_, fun h ↦ ⟨fun {p} _ q' _ hlt ↦ ?_⟩⟩
@@ -97,3 +99,4 @@ theorem hasGoingDown_iff_exists_le_comap_eq :
     exact ⟨q, hqq', hq, ⟨hqp.symm⟩⟩
 
 end Algebra
+end Stacks

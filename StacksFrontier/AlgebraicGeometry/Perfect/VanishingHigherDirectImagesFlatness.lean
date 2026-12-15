@@ -73,7 +73,7 @@ open Stacks.Cohomology.RelativeMayerVietoris
 open Stacks.Cohomology.DerivedBaseChange (compact_open_immersion_induction_on)
 open Stacks.AlgebraicGeometry.PerfectProperDirectImage
   (hasTorAmplitude_restrictModules_iff_restrictFunctor)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -372,7 +372,7 @@ public theorem isFlat_of_nonempty_iso {X S : Scheme.{u}} (f : X ⟶ S)
     (hN : Nonempty ((Scheme.Modules.pushforward f).rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor X.Modules 0).obj F) ≅
       (DerivedCategory.Plus.singleFunctor S.Modules 0).obj N)) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := S.sheaf) N :=
+    SheafOfModules.IsFlat.{u, u, u, u} (O := S.sheaf) N :=
   FlatOpcycles.isFlat_of_hasTorAmplitude_single.{u, u + 1} (X := S.toRingedSpace) N 0 0
     (hasTorAmplitude_singleFunctor_of_nonempty_iso f hf F hflat N hN)
 
@@ -413,8 +413,8 @@ public theorem isFiniteLocallyFree_pushforward_of_isZero_higherDirectImage
     (hsupp : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       ∃ Z : Closeds X, IsProperOver f Z ∧ SheafOfModules.supp F ⊆ (Z : Set X))
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := S.ringCatSheaf) ((Scheme.Modules.pushforward f).obj F) :=
   ((Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae
       ((Scheme.Modules.pushforward f).obj F)).out 1 4).mp

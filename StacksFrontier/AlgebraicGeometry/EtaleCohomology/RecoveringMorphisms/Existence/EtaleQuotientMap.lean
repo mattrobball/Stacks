@@ -21,23 +21,25 @@ stalk ring of the target at a point, where Stacks 04GX needs the presented algeb
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {R A : Type*} [CommRing R] [CommRing A] {σ ι : Type*}
 
 /-- **Étaleness of a presented algebra is stable under base change of the coefficients.** -/
 theorem etale_quotient_map (f : R →+* A) (P : ι → MvPolynomial σ R)
     [Algebra.Etale R (MvPolynomial σ R ⧸ Ideal.span (Set.range P))] :
-    Algebra.Etale A (MvPolynomial σ A ⧸ Ideal.span (Set.range (fun i => map f (P i)))) := by
+    Algebra.Etale A (MvPolynomial σ A ⧸ Ideal.span (Set.range (fun i => _root_.MvPolynomial.map f (P i)))) := by
   let := f.toAlgebra
   let I := Ideal.span (Set.range P)
   let e₁ := Algebra.TensorProduct.tensorQuotientEquiv (R := R) A (MvPolynomial σ R) A I
   let e₂ := MvPolynomial.algebraTensorAlgEquiv (σ := σ) R A
   have hI : (I.map (Algebra.TensorProduct.includeRight (A := A) (R := R))).map
       (e₂ : A ⊗[R] MvPolynomial σ R →+* MvPolynomial σ A) =
-      Ideal.span (Set.range (fun i => map f (P i))) := by
+      Ideal.span (Set.range (fun i => _root_.MvPolynomial.map f (P i))) := by
     rw [Ideal.map_span, Ideal.map_span, ← Set.range_comp, ← Set.range_comp]
     congr 1
     ext i
@@ -45,3 +47,4 @@ theorem etale_quotient_map (f : R →+* A) (P : ι → MvPolynomial σ R)
   exact Algebra.Etale.of_equiv (e₁.trans (Ideal.quotientEquivAlg _ _ e₂ hI.symm))
 
 end MvPolynomial
+end Stacks

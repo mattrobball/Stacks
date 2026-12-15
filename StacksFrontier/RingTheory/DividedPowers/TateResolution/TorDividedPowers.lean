@@ -73,9 +73,11 @@ In the main theorem the resolution is existentially quantified and pinned by an 
 * [Stacks Project, Tag 09PL](https://stacks.math.columbia.edu/tag/09PL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open TensorProduct
 
@@ -558,3 +560,4 @@ end TorAlgebra
 end DividedPowers.TateResolution
 
 end
+end Stacks

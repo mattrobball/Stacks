@@ -36,7 +36,7 @@ the tag.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 universe u
 

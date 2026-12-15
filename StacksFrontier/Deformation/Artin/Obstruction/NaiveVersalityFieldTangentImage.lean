@@ -61,7 +61,8 @@ only available once that instance is.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -76,11 +77,11 @@ public theorem under_hom_comp_eqToHom {T : Type*} [Category T] {Z : T} {a b : Un
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
@@ -107,14 +108,14 @@ class is then computed by
 public theorem exists_canonicalTangentMap_eq_of_extends [Mono baseMap] :
     letI : p.IsFibered := hp.isFibered
     ∀ (w : (Under.post p).Fiber (Under.mk (eqToHom
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                   ⟨x, hx⟩).property ≫
         squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
           (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B))))
       (b : w.val.right ⟶ x),
-      w.val.hom ≫ b = (Functor.chosenPullbacks p).map
+      w.val.hom ≫ b = (CategoryTheory.Functor.chosenPullbacks p).map
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩ →
         ∃ θ : Ω[A⁄Λ] →ₗ[A] k,
@@ -126,7 +127,7 @@ public theorem exists_canonicalTangentMap_eq_of_extends [Mono baseMap] :
             Quotient.mk _ w := by
   let : p.IsFibered := hp.isFibered
   intro w b hfac
-  have hx₀ := (((Functor.chosenPullbacks p).pullbackFunctor
+  have hx₀ := (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
     (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
       (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property
   have hright : p.obj w.val.right =
@@ -156,10 +157,10 @@ public theorem exists_canonicalTangentMap_eq_of_extends [Mono baseMap] :
   have hηlift : p.IsHomLift
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
-      ((Functor.chosenPullbacks p).map
+      ((CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩) :=
-    ((Functor.chosenPullbacks p).isStronglyCartesian
+    ((CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
       ⟨x, hx⟩).toIsHomLift
@@ -182,17 +183,17 @@ public theorem exists_canonicalTangentMap_eq_of_extends [Mono baseMap] :
           (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
               (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B) ≫
             (eqToHom hright.symm ≫ p.map b ≫ eqToHom hx))
-          ((Functor.chosenPullbacks p).map
+          ((CategoryTheory.Functor.chosenPullbacks p).map
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩) :=
         hfac ▸ (inferInstance : p.IsHomLift
           (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
               (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B) ≫
             (eqToHom hright.symm ≫ p.map b ≫ eqToHom hx)) (w.val.hom ≫ b))
-      exact (IsHomLift.fac p _ ((Functor.chosenPullbacks p).map
+      exact (IsHomLift.fac p _ ((CategoryTheory.Functor.chosenPullbacks p).map
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)).trans
-        (IsHomLift.fac p _ ((Functor.chosenPullbacks p).map
+        (IsHomLift.fac p _ ((CategoryTheory.Functor.chosenPullbacks p).map
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)).symm
   -- The tangent vector attached to that arrow.
@@ -208,3 +209,4 @@ public theorem exists_canonicalTangentMap_eq_of_extends [Mono baseMap] :
   exact Subtype.ext rfl
 
 end Deformation.Artin
+end Stacks

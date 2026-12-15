@@ -27,4 +27,4 @@ therefore only records which declaration carries the source's statement.
 * [Stacks Project, Tag 09L9](https://stacks.math.columbia.edu/tag/09L9)
 -/
 
-add_to_stacks 09L9 "composition_leibniz" DGCategory.leibniz
+add_to_stacks 09L9 "composition_leibniz" Stacks.DGCategory.leibniz

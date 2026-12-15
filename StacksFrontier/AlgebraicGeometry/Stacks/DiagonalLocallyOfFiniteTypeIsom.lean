@@ -24,15 +24,17 @@ Stacks 0CXI this holds for every limit preserving `𝒳` with representable diag
 * [Stacks Project, Tag 0CXI](https://stacks.math.columbia.edu/tag/0CXI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local finite type of the diagonal, on isomorphism sheaves, for a limit preserving
 category.** Let `𝒳` be a limit preserving category fibred in groupoids over the big fppf site of
@@ -40,7 +42,7 @@ category.** Let `𝒳` be a limit preserving category fibred in groupoids over t
 every algebraic space over `T` isomorphic to `Isom(a, b)` is locally of finite type over `T`.
 This is Stacks 0CXI read through Stacks 045G. -/
 theorem isLocallyOfFiniteType_isom_of_isLimitPreserving
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (hΔ : HasRepresentableDiagonal B S hS 𝒳)
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
@@ -48,7 +50,7 @@ theorem isLocallyOfFiniteType_isom_of_isLimitPreserving
       (G : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
       IsAlgebraicSpace B T.left.obj T.left.property G →
       Nonempty (G ⋙ uliftFunctor.{u, u} ≅
-        ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+        ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
           uliftFunctor.{u, u}) →
       Space.IsLocallyOfFiniteType B T.left.obj T.left.property
         (terminal.from G : G ⟶ ⊤_ ((BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)) :=
@@ -58,3 +60,4 @@ theorem isLocallyOfFiniteType_isom_of_isLimitPreserving
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

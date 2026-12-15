@@ -75,19 +75,21 @@ point: as `ξ` is the generic point of `Z`, such a `U` meets `Z` in a dense open
 * [Stacks Project, Tag 0B8X](https://stacks.math.columbia.edu/tag/0B8X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Smoothness near a point whose local ring is regular -/
 
 /-- The local ring of the closed subscheme cut out by an ideal sheaf is regular as soon as the
 quotient of the ambient local ring by the stalk of the ideal sheaf is regular. -/
-theorem isRegularLocalRing_stalk_subscheme_of_isRegularLocalRing_quotient {X : Scheme.{u}}
+theorem isRegularLocalRing_stalk_subscheme_of_isRegularLocalRing_quotient {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (z : I.subscheme)
     (h : IsRegularLocalRing (X.presheaf.stalk (I.subschemeι z) ⧸
       IdealSheafData.stalk I (I.subschemeι z))) :
@@ -102,7 +104,7 @@ of the closed subscheme cut out by `I`, then that subscheme is smooth over `k` a
 points lying over some open neighbourhood of `x` in `X`. -/
 @[sga "1 II 5.4" "more general", sga "7 XVI 1.3" "more general"]
 theorem exists_isOpen_smoothAt_of_isRegularLocalRing_quotient_stalk (k : Type u) [Field k]
-    [PerfectField k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+    [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (I : X.IdealSheafData) (z : I.subscheme)
     (h : IsRegularLocalRing (X.presheaf.stalk (I.subschemeι z) ⧸
       IdealSheafData.stalk I (I.subschemeι z))) :
@@ -121,7 +123,7 @@ theorem exists_isOpen_smoothAt_of_isRegularLocalRing_quotient_stalk (k : Type u)
 
 /-- The multiplicity of an irreducible component of the closed subscheme cut out by an ideal
 sheaf is the colength of the stalk of that ideal sheaf at the component's generic point. -/
-theorem componentMultiplicity_subschemeι_eq_toNat_length_quotient_stalk {X : Scheme.{u}}
+theorem componentMultiplicity_subschemeι_eq_toNat_length_quotient_stalk {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (ζ : genericPoints I.subscheme) :
     Stacks.Chow.componentMultiplicity I.subschemeι ζ =
       ((Module.length (X.presheaf.stalk (I.subschemeι ζ.val))
@@ -138,8 +140,8 @@ At a point `x` of both closed subschemes at which the local ring of `X` is regul
 ideals have residue field as common quotient and the intersection is proper, the intersection
 multiplicity at `x` is one and both subschemes are smooth over `k` on a neighbourhood of `x`. -/
 theorem intersectionMultiplicity_eq_one_and_exists_isOpen_smoothAt_of_length_quotient_sup_eq_one
-    (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] (IV IW : X.IdealSheafData) (x : X)
+    (k : Type u) [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] (IV IW : X.IdealSheafData) (x : X)
     (hX : IsRegularLocalRing (X.presheaf.stalk x))
     (hxV : x ∈ IV.support) (hxW : x ∈ IW.support)
     (hlen : Module.length (X.presheaf.stalk x)
@@ -179,7 +181,7 @@ neighbourhood of `ξ` in `X` over which both `V` and `W` are smooth: `V` and `W`
 general point of `Z`. -/
 @[stacks 0B1I "both conclusions, at the generic point of the component"]
 theorem intersectionMultiplicity_eq_one_and_exists_isOpen_smoothAt (k : Type u) [Field k]
-    [PerfectField k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+    [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (IV IW : X.IdealSheafData) (ζ : genericPoints (IV ⊔ IW).subscheme)
     (hX : IsRegularLocalRing (X.presheaf.stalk ((IV ⊔ IW).subschemeι ζ.val)))
     (hproper : ringKrullDim (X.presheaf.stalk ((IV ⊔ IW).subschemeι ζ.val)) ≤
@@ -200,10 +202,11 @@ theorem intersectionMultiplicity_eq_one_and_exists_isOpen_smoothAt (k : Type u) 
   have hlen := (ENat.toNat_eq_iff one_ne_zero).1
     (Nat.cast_injective (R := ℤ) (by simpa using hcm.symm))
   have hsupp : (IV ⊔ IW).subschemeι ζ.val ∈ (IV ⊔ IW).support := ζ.val.property
-  rw [Scheme.IdealSheafData.support_sup] at hsupp
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_sup] at hsupp
   exact intersectionMultiplicity_eq_one_and_exists_isOpen_smoothAt_of_length_quotient_sup_eq_one
     k p IV IW _ hX hsupp.1 hsupp.2 hlen hproper
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,15 +35,16 @@ equivalence of `R`-linear triangulated categories.
 * [Stacks Project, Remark 24.35.5 (Tag 0H1E)](https://stacks.math.columbia.edu/tag/0H1E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
 
 universe u
 
 namespace Koszul
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
@@ -67,14 +68,14 @@ equivalence of `R`-linear triangulated categories**: the restriction of the adju
 given that the derived global sections kill no nonzero quasi-coherent object, for the shift,
 triangulated and `R`-linear structures of the derived extension of scalars `F'`. -/
 def derivedCompleteQCLinearTriangulatedEquivalenceOfKernel :
-    LinearTriangulatedEquivalence R (derivedComplete f).FullSubcategory
+    CategoryTheory.LinearTriangulatedEquivalence R (derivedComplete f).FullSubcategory
       (Chaotic.QC (liftedPowSheafAlgebra f)).FullSubcategory :=
-  (derivedExtendAdjunction (extendInvertsQuasiIso f)).restrictLinearTriangulatedEquivalence R
+  (CategoryTheory.Adjunction.restrictLinearTriangulatedEquivalence (adj := (derivedExtendAdjunction (extendInvertsQuasiIso f))) R
     (P := derivedComplete f) (Q := Chaotic.QC (liftedPowSheafAlgebra f))
     (fun X _ => qc_derivedExtend_obj (extendInvertsQuasiIso f) X)
     (fun Y _ => isDerivedComplete_derivedGlobalSections f Y)
     (fun X hX => isIso_derivedExtendAdjunction_unit_app (extendInvertsQuasiIso f) X hX)
-    (fun _ _ g hY hY' hg => isIso_of_isIso_derivedGlobalSections_map_of_kernel R _ hker hY hY' g hg)
+    (fun _ _ g hY hY' hg => isIso_of_isIso_derivedGlobalSections_map_of_kernel R _ hker hY hY' g hg))
 
 /-- The underlying equivalence of `derivedCompleteQCLinearTriangulatedEquivalenceOfKernel` is
 `derivedCompleteQCEquivalenceOfKernel`. -/
@@ -86,3 +87,4 @@ theorem derivedCompleteQCLinearTriangulatedEquivalenceOfKernel_equivalence :
 end Koszul
 
 end
+end Stacks

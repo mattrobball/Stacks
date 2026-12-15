@@ -33,6 +33,7 @@ which holds for an arbitrary fibred category over a site with a fibrewise point 
 * [Stacks Project, Tag 08Q9](https://stacks.math.columbia.edu/tag/08Q9)
 -/
 
+namespace Stacks
 attribute [local instance]
   Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyBaseTopology
 attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyTopology
@@ -44,16 +45,17 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology.DerivedLowerShriek
+open _root_.CategoryTheory Stacks.Cohomology.DerivedLowerShriek
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -103,3 +105,5 @@ theorem standardResolutionChart_computes_derivedModuleLowerShriek
       (exists_homotopyEquivalences_standardResolutionChart Λ X structureMap) M n⟩
 
 end AlgebraicGeometry.PolynomialChart
+end
+end Stacks

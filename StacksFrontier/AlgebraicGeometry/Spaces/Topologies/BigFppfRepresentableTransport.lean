@@ -33,15 +33,17 @@ exact and preserves injective objects; for the étale topologies it preserves co
 * [Stacks Project, Tag 0DFV](https://stacks.math.columbia.edu/tag/0DFV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
   (A : BigFppfOver B S hS) (s : (schemeSpaceFunctor B S hS).obj A ⟶ X)
 
 /-- The functor `Ψ_s : (Sch/A) ⥤ (Spaces/X)` attached to a morphism `s : h_A ⟶ X` from the
@@ -52,7 +54,7 @@ abbrev schemeSliceToSpaceSlice : Over A.left ⥤ Over X :=
 
 section Fppf
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) {X : T.Spaces} (A : T.Schemes)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) {X : T.Spaces} (A : T.Schemes)
   (s : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A ⟶ X)
 
 /-- The inclusion of schemes over `S` into algebraic spaces over `S` is a dense subsite for the
@@ -109,7 +111,7 @@ private theorem preservesInjectiveObjects_of_iso {𝒜 ℬ : Type*} [Category �
     {F G : 𝒜 ⥤ ℬ} (e : F ≅ G) [F.PreservesInjectiveObjects] : G.PreservesInjectiveObjects where
   injective_obj {X} _ := Injective.of_iso (e.app X) inferInstance
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) {X : T.Spaces} (A : T.Schemes)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) {X : T.Spaces} (A : T.Schemes)
   (s : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A ⟶ X)
 
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
@@ -214,7 +216,7 @@ end Fppf
 
 section Etale
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S) {X : E.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S) {X : E.Spaces}
   (A : BigEtaleOver (associatedBigEtaleSite E.fppfSite) S E.fppf_mem)
   (s : (BigEtaleSpaceSite.schemeInclusion E).obj A ⟶ X)
 
@@ -286,3 +288,4 @@ end Etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

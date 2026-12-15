@@ -50,35 +50,37 @@ in the neighbourhood filter.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ T)
+variable {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ T)
 
-private lemma mem_propQCPrecoverage_ofArrows_iff (P : MorphismProperty Scheme.{u}) :
-    Presieve.ofArrows X f ∈ Scheme.propQCPrecoverage P T ↔
-      (Presieve.ofArrows X f ∈ Scheme.qcPrecoverage T ∧
+private lemma mem_propQCPrecoverage_ofArrows_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.propQCPrecoverage P T ↔
+      (Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧
         ((∀ x : T, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, P (f i))) := by
-  change (Presieve.ofArrows X f ∈ Scheme.qcPrecoverage T ∧
-    Presieve.ofArrows X f ∈ Scheme.precoverage P T) ↔ _
-  rw [Scheme.ofArrows_mem_precoverage_iff]
+  change (Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.precoverage P T) ↔ _
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
 
 /-- Weakly étale members are flat, so flatness may be dropped from a conjunction with them. -/
 private lemma weaklyEtale_and_flat_and_iff {Q : Prop} :
-    ((∀ i, WeaklyEtale (f i)) ∧ (∀ i, Flat (f i)) ∧ Q) ↔ ((∀ i, WeaklyEtale (f i)) ∧ Q) :=
+    ((∀ i, AlgebraicGeometry.WeaklyEtale (f i)) ∧ (∀ i, AlgebraicGeometry.Flat (f i)) ∧ Q) ↔ ((∀ i, AlgebraicGeometry.WeaklyEtale (f i)) ∧ Q) :=
   ⟨fun ⟨hwe, _, hQ⟩ => ⟨hwe, hQ⟩, fun ⟨hwe, hQ⟩ => ⟨hwe, fun i => (hwe i).flat, hQ⟩⟩
 
 /-- **Stacks 098A, conditions (1) and (2).** A family is a pro-étale covering if and only if
 every member is weakly étale and the family is an fpqc covering. -/
 @[stacks 098A "conditions (1) and (2)"]
 public lemma mem_proetalePrecoverage_iff_weaklyEtale_and_mem_fpqcPrecoverage :
-    Presieve.ofArrows X f ∈ Scheme.proetalePrecoverage T ↔
-      ((∀ i, WeaklyEtale (f i)) ∧ Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T) := by
-  refine (mem_propQCPrecoverage_ofArrows_iff f @WeaklyEtale).trans <|
-    Iff.trans ?_ (and_congr_right' (mem_propQCPrecoverage_ofArrows_iff f @Flat).symm)
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.proetalePrecoverage T ↔
+      ((∀ i, AlgebraicGeometry.WeaklyEtale (f i)) ∧ Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) := by
+  refine (mem_propQCPrecoverage_ofArrows_iff f @AlgebraicGeometry.WeaklyEtale).trans <|
+    Iff.trans ?_ (and_congr_right' (mem_propQCPrecoverage_ofArrows_iff f @AlgebraicGeometry.Flat).symm)
   exact ⟨fun ⟨hqc, hsurj, hwe⟩ => ⟨hwe, hqc, hsurj, fun i => (hwe i).flat⟩,
     fun ⟨hwe, hqc, hsurj, _⟩ => ⟨hqc, hsurj, hwe⟩⟩
 
@@ -87,9 +89,9 @@ every member is weakly étale and every affine open of the target is the union o
 quasi-compact opens in the sources, all but finitely many of which are empty. -/
 @[stacks 098A "conditions (1) and (3)"]
 public lemma mem_proetalePrecoverage_iff_affine_finite_support :
-    Presieve.ofArrows X f ∈ Scheme.proetalePrecoverage T ↔
-      ((∀ i, WeaklyEtale (f i)) ∧
-        (∀ U : T.Opens, IsAffineOpen U →
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.proetalePrecoverage T ↔
+      ((∀ i, AlgebraicGeometry.WeaklyEtale (f i)) ∧
+        (∀ U : T.Opens, AlgebraicGeometry.IsAffineOpen U →
             ∃ V : ∀ i, (X i).Opens,
               ((∀ i, IsCompact (V i : Set (X i))) ∧
                 ({i | V i ≠ ⊥} : Set I).Finite ∧
@@ -103,10 +105,10 @@ its members are weakly étale and some affine open covering of the target is, me
 the union of images of finitely many quasi-compact opens in the sources. -/
 @[stacks 098A "conditions (1) and (4)"]
 public lemma mem_proetalePrecoverage_iff_exists_affine_open_cover :
-    Presieve.ofArrows X f ∈ Scheme.proetalePrecoverage T ↔
-      ((∀ i, WeaklyEtale (f i)) ∧
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.proetalePrecoverage T ↔
+      ((∀ i, AlgebraicGeometry.WeaklyEtale (f i)) ∧
         ∃ (A : Type u) (U : A → T.Opens),
-          ((∀ a, IsAffineOpen (U a)) ∧
+          ((∀ a, AlgebraicGeometry.IsAffineOpen (U a)) ∧
             (⋃ a, (U a : Set T)) = Set.univ ∧
             ∀ a, ∃ (n : ℕ) (i : Fin n → I) (V : ∀ j, (X (i j)).Opens),
               ((∀ j, IsCompact (V j : Set (X (i j)))) ∧
@@ -122,8 +124,8 @@ sources. The neighbourhood itself is not required to be open. -/
 @[stacks 098A "conditions (1) and (5)"]
 public lemma mem_proetalePrecoverage_iff_pointwise_compact_open_neighborhood
     [QuasiSeparatedSpace T] :
-    Presieve.ofArrows X f ∈ Scheme.proetalePrecoverage T ↔
-      ((∀ i, WeaklyEtale (f i)) ∧
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.proetalePrecoverage T ↔
+      ((∀ i, AlgebraicGeometry.WeaklyEtale (f i)) ∧
         ∀ t : T, ∃ (n : ℕ) (i : Fin n → I) (V : ∀ j, (X (i j)).Opens),
           ((∀ j, IsCompact (V j : Set (X (i j)))) ∧
             (⋃ j, f (i j) '' (V j : Set (X (i j)))) ∈ nhds t)) := by
@@ -132,3 +134,4 @@ public lemma mem_proetalePrecoverage_iff_pointwise_compact_open_neighborhood
   exact weaklyEtale_and_flat_and_iff f
 
 end AlgebraicGeometry
+end Stacks

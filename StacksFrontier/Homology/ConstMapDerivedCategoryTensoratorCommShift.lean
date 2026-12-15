@@ -95,9 +95,10 @@ K-flat localization is the naturality of
 * [Stacks Project, Tag 08QC](https://stacks.math.columbia.edu/tag/08QC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v u v₁ u₁ v₂ u₂
@@ -718,3 +719,4 @@ end Derived
 end CategoryTheory
 
 end
+end Stacks

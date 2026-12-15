@@ -56,15 +56,17 @@ where relocalization reflecting isomorphisms is used.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Bounded charts are unchanged by relocalization to a larger base scheme.** The presheaf
 level lower shriek along `k : S ⟶ S'` leaves the underlying schemes of the site alone — it only
@@ -81,34 +83,34 @@ change over `S`.
 The two cardinality conditions are about the index category only, which is unchanged. -/
 theorem ChartsBounded.relocalize {I : Type u} [Category.{u} I]
     {Dsys : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : ChartsBounded B S hS Dsys)
-    {S' : Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS') :
-    ChartsBounded B S' hS' (Dsys ⋙ OverShriek.relocalizePresheafFunctor k) where
+    {S' : AlgebraicGeometry.Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS') :
+    ChartsBounded B S' hS' (Dsys ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor k) where
   mk_lt := h.mk_lt
   mk_over_lt := h.mk_over_lt
   bound := by
     intro i₀ U₀ f₀
-    obtain ⟨ψ, hψ, σ, hf₀⟩ := OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k f₀
-    have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk ψ)) := U₀.property
+    obtain ⟨ψ, hψ, σ, hf₀⟩ := CategoryTheory.OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k f₀
+    have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk ψ)) := U₀.property
     obtain ⟨mu, hmu, hb⟩ := h.bound i₀ ⟨Over.mk ψ, haff⟩ σ
     refine ⟨mu, hmu, fun j a W e => ?_⟩
     have hsq : IsPullback
-        ((OverShriek.relocalizePresheafFunctor k).map (pullback.fst (Dsys.map a) σ))
-        ((OverShriek.relocalizePresheafFunctor k).map (pullback.snd (Dsys.map a) σ) ≫
-          (OverShriek.relocalizeYonedaFactorIso k hψ).inv)
-        ((OverShriek.relocalizePresheafFunctor k).map (Dsys.map a)) f₀ :=
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (pullback.fst (Dsys.map a) σ))
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (pullback.snd (Dsys.map a) σ) ≫
+          (CategoryTheory.OverShriek.relocalizeYonedaFactorIso k hψ).inv)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (Dsys.map a)) f₀ :=
       ((IsPullback.of_hasPullback (Dsys.map a) σ).map
-          (OverShriek.relocalizePresheafFunctor k)).of_iso (Iso.refl _) (Iso.refl _)
-        (OverShriek.relocalizeYonedaFactorIso k hψ).symm (Iso.refl _)
+          (CategoryTheory.OverShriek.relocalizePresheafFunctor k)).of_iso (Iso.refl _) (Iso.refl _)
+        (CategoryTheory.OverShriek.relocalizeYonedaFactorIso k hψ).symm (Iso.refl _)
         (by simp) (by simp) (by simp) (by simp [hf₀])
     obtain ⟨χ, hχ, τ, hτ⟩ :=
-      OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k (e ≪≫ hsq.isoPullback.symm).hom
-    have hmap : (OverShriek.relocalizeYonedaFactorIso k hχ).inv ≫
+      CategoryTheory.OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k (e ≪≫ hsq.isoPullback.symm).hom
+    have hmap : (CategoryTheory.OverShriek.relocalizeYonedaFactorIso k hχ).inv ≫
         (e ≪≫ hsq.isoPullback.symm).hom =
-          (OverShriek.relocalizePresheafFunctor k).map τ := by
+          (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map τ := by
       rw [hτ, Iso.inv_hom_id_assoc]
-    have : IsIso ((OverShriek.relocalizePresheafFunctor k).map τ) := by
+    have : IsIso ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map τ) := by
       rw [← hmap]; infer_instance
-    have : IsIso τ := OverShriek.isIso_of_isIso_map_relocalizePresheafFunctor k τ
+    have : IsIso τ := CategoryTheory.OverShriek.isIso_of_isIso_map_relocalizePresheafFunctor k τ
     exact hb j a (Over.mk χ) (asIso τ)
 
 /-- **Bounded charts are unchanged by viewing the system over the terminal scheme.** This is
@@ -117,11 +119,12 @@ theorem ChartsBounded.relocalize {I : Type u} [Category.{u} I]
 reduced to the same statement over an affine base. -/
 theorem ChartsBounded.viewOverIntegers {I : Type u} [Category.{u} I]
     {Dsys : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : ChartsBounded B S hS Dsys)
-    (hZ : B.Contains (⊤_ Scheme.{u})) :
-    ChartsBounded B (⊤_ Scheme.{u}) hZ (Dsys ⋙ OverShriek.relocalizePresheafFunctor
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    ChartsBounded B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Dsys ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)) :=
   h.relocalize hZ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

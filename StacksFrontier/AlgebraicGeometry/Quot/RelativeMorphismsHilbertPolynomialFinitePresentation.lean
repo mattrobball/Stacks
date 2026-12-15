@@ -41,11 +41,11 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
 
 local notation "ℤS" => B.contains_integerBase
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase ℤS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase ℤS
 
 /-- Let `Q` be an algebraic space over `Spec ℤ`, `z : Z ⟶ Q` flat, proper and of finite
 presentation, `x : X ⟶ Q` separated and of finite presentation, `N` an invertible module ample on
@@ -54,89 +54,89 @@ Then for `ℳ = pr₁^*N ⊗ pr₂^*L` on `Z ×_Q X` (`AlgebraicGeometry.Space.g
 `Mor^{P, ℳ}_Q(Z, X)` (`AlgebraicGeometry.Space.relativeHomHilbertPolynomial`) is an algebraic
 space and its morphism to `Q` is separated and of finite presentation. -/
 @[stacks 0DPR]
-theorem isSeparated_and_isFinitePresentation_relativeHomHilbertPolynomial
-    {Z X Q : (BigFppfOver B integerBase ℤS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
-    (hZ : IsAlgebraicSpace B integerBase ℤS Z) (hX : IsAlgebraicSpace B integerBase ℤS X)
-    (hQ : IsAlgebraicSpace B integerBase ℤS Q)
-    (hsep : IsSeparated B integerBase ℤS x) (hxfp : IsFinitePresentation B integerBase ℤS x)
-    (hfp : IsFinitePresentation B integerBase ℤS z) (hflat : IsFlat B integerBase ℤS z)
-    (hproper : IsProper B integerBase ℤS z)
-    (N : Modules.{u, u} B integerBase ℤS Z hZ)
-    [hNi : Stacks.SheafOfModules.IsInvertible (structurePresheaf B integerBase ℤS Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_and_isFinitePresentation_relativeHomHilbertPolynomial
+    {Z X Q : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
+    (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase ℤS Z) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase ℤS X)
+    (hQ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase ℤS Q)
+    (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B Stacks.AlgebraicGeometry.integerBase ℤS x) (hxfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase ℤS x)
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase ℤS z) (hflat : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase ℤS z)
+    (hproper : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase ℤS z)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase ℤS Z hZ)
+    [hNi : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B Stacks.AlgebraicGeometry.integerBase ℤS Z)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B integerBase ℤS Z hZ).O)).property N]
-    (L : Modules.{u, u} B integerBase ℤS X hX)
-    [hLi : Stacks.SheafOfModules.IsInvertible (structurePresheaf B integerBase ℤS X)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B Stacks.AlgebraicGeometry.integerBase ℤS Z hZ).O)).property N]
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase ℤS X hX)
+    [hLi : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B Stacks.AlgebraicGeometry.integerBase ℤS X)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B integerBase ℤS X hX).O)).property L]
-    (hN : IsRelativelyAmple B integerBase ℤS
-      (ObjectProperty.homMk z : (⟨Z, hZ⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩) N)
-    (hL : IsRelativelyAmple B integerBase ℤS
-      (ObjectProperty.homMk x : (⟨X, hX⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩) L)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B Stacks.AlgebraicGeometry.integerBase ℤS X hX).O)).property L]
+    (hN : Stacks.AlgebraicGeometry.Space.IsRelativelyAmple B Stacks.AlgebraicGeometry.integerBase ℤS
+      (ObjectProperty.homMk z : (⟨Z, hZ⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩) N)
+    (hL : Stacks.AlgebraicGeometry.Space.IsRelativelyAmple B Stacks.AlgebraicGeometry.integerBase ℤS
+      (ObjectProperty.homMk x : (⟨X, hX⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩) L)
     {P : ℤ → ℤ} {p : Polynomial ℚ} (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) :
-    IsAlgebraicSpace B integerBase ℤS (relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp hflat
-        hproper (graphAmbientTensor z x hZ hX hQ N L) P).toFunctor ∧
-      IsSeparated B integerBase ℤS ((relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp hflat
-        hproper (graphAmbientTensor z x hZ hX hQ N L) P).ι ≫
-          relativeHomProjection B integerBase ℤS Z X Q z x hZ hX hQ) ∧
-      IsFinitePresentation B integerBase ℤS ((relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp
-        hflat hproper (graphAmbientTensor z x hZ hX hQ N L) P).ι ≫
-          relativeHomProjection B integerBase ℤS Z X Q z x hZ hX hQ) := by
-  have hMa := isRelativelyAmple_graphAmbientTensor N L hN hL
-  set M := graphAmbientTensor z x hZ hX hQ N L
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.Space.relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp hflat
+        hproper (Stacks.AlgebraicGeometry.Space.graphAmbientTensor z x hZ hX hQ N L) P).toFunctor ∧
+      Stacks.AlgebraicGeometry.Space.IsSeparated B Stacks.AlgebraicGeometry.integerBase ℤS ((Stacks.AlgebraicGeometry.Space.relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp hflat
+        hproper (Stacks.AlgebraicGeometry.Space.graphAmbientTensor z x hZ hX hQ N L) P).ι ≫
+          Stacks.AlgebraicGeometry.Space.relativeHomProjection B Stacks.AlgebraicGeometry.integerBase ℤS Z X Q z x hZ hX hQ) ∧
+      Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase ℤS ((Stacks.AlgebraicGeometry.Space.relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp
+        hflat hproper (Stacks.AlgebraicGeometry.Space.graphAmbientTensor z x hZ hX hQ N L) P).ι ≫
+          Stacks.AlgebraicGeometry.Space.relativeHomProjection B Stacks.AlgebraicGeometry.integerBase ℤS Z X Q z x hZ hX hQ) := by
+  have hMa := Stacks.AlgebraicGeometry.Space.isRelativelyAmple_graphAmbientTensor N L hN hL
+  set M := Stacks.AlgebraicGeometry.Space.graphAmbientTensor z x hZ hX hQ N L
   have hzr : yoneda.relativelyRepresentable z := hN.1
   have hxr : yoneda.relativelyRepresentable x := hL.1
-  have hsepF := isSeparated_relativeHomHilbertPolynomial_comp hZ hX hQ hsep hxfp hfp hflat hproper
+  have hsepF := Stacks.AlgebraicGeometry.Space.isSeparated_relativeHomHilbertPolynomial_comp hZ hX hQ hsep hxfp hfp hflat hproper
     M P
-  have hlfpF := isLocallyOfFinitePresentation_relativeHomHilbertPolynomial_comp hZ hX hQ hsep hxfp
+  have hlfpF := Stacks.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_relativeHomHilbertPolynomial_comp hZ hX hQ hsep hxfp
     hfp hflat hproper M P
-  obtain ⟨halg, hqc⟩ := isAlgebraicSpace_isQuasiCompact_of_isAffine B integerBase ℤS
-    (isSheaf_relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp hflat hproper M P) hQ _
+  obtain ⟨halg, hqc⟩ := Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_isQuasiCompact_of_isAffine B Stacks.AlgebraicGeometry.integerBase ℤS
+    (Stacks.AlgebraicGeometry.Space.isSheaf_relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp hflat hproper M P) hQ _
     (fun W ξ hW => by
       have : IsAffine ((𝒯).obj W) := hW
-      let hW' := isAlgebraicSpace_yoneda B integerBase ℤS W
+      let hW' := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase ℤS W
       let z' := pullback.fst ξ z
       let x' := pullback.fst ξ x
-      have hZ' := isAlgebraicSpace_pullback B integerBase ℤS ξ z hW' hZ hQ
-      have hX' := isAlgebraicSpace_pullback B integerBase ℤS ξ x hW' hX hQ
-      have hsep' : IsSeparated B integerBase ℤS x' :=
-        isSeparated_pullbackFst B integerBase ℤS ξ hsep
-      have hxfp' : IsFinitePresentation B integerBase ℤS x' :=
-        (isFinitePresentation_isStableUnderBaseChange B integerBase ℤS).of_isPullback
-          (AlgebraicSpaces.isPullback_fiberProduct B integerBase ℤS
-            (ObjectProperty.homMk ξ : (⟨_, hW'⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩)
-            (ObjectProperty.homMk x : (⟨X, hX⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩)).flip
+      have hZ' := Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B Stacks.AlgebraicGeometry.integerBase ℤS ξ z hW' hZ hQ
+      have hX' := Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B Stacks.AlgebraicGeometry.integerBase ℤS ξ x hW' hX hQ
+      have hsep' : Stacks.AlgebraicGeometry.Space.IsSeparated B Stacks.AlgebraicGeometry.integerBase ℤS x' :=
+        Stacks.AlgebraicGeometry.Space.isSeparated_pullbackFst B Stacks.AlgebraicGeometry.integerBase ℤS ξ hsep
+      have hxfp' : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase ℤS x' :=
+        (Stacks.AlgebraicGeometry.Space.isFinitePresentation_isStableUnderBaseChange B Stacks.AlgebraicGeometry.integerBase ℤS).of_isPullback
+          (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B Stacks.AlgebraicGeometry.integerBase ℤS
+            (ObjectProperty.homMk ξ : (⟨_, hW'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩)
+            (ObjectProperty.homMk x : (⟨X, hX⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩)).flip
           hxfp
-      have hfp' : IsFinitePresentation B integerBase ℤS z' :=
-        (isFinitePresentation_isStableUnderBaseChange B integerBase ℤS).of_isPullback
-          (AlgebraicSpaces.isPullback_fiberProduct B integerBase ℤS
-            (ObjectProperty.homMk ξ : (⟨_, hW'⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩)
-            (ObjectProperty.homMk z : (⟨Z, hZ⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩)).flip
+      have hfp' : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase ℤS z' :=
+        (Stacks.AlgebraicGeometry.Space.isFinitePresentation_isStableUnderBaseChange B Stacks.AlgebraicGeometry.integerBase ℤS).of_isPullback
+          (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B Stacks.AlgebraicGeometry.integerBase ℤS
+            (ObjectProperty.homMk ξ : (⟨_, hW'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩)
+            (ObjectProperty.homMk z : (⟨Z, hZ⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩)).flip
           hfp
-      have hflat' : IsFlat B integerBase ℤS z' :=
-        (isFlat_isStableUnderBaseChange B integerBase ℤS).of_isPullback
-          (AlgebraicSpaces.isPullback_fiberProduct B integerBase ℤS
-            (ObjectProperty.homMk ξ : (⟨_, hW'⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩)
-            (ObjectProperty.homMk z : (⟨Z, hZ⟩ : AlgebraicSpaces B integerBase ℤS) ⟶ ⟨Q, hQ⟩)).flip
+      have hflat' : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase ℤS z' :=
+        (Stacks.AlgebraicGeometry.Space.isFlat_isStableUnderBaseChange B Stacks.AlgebraicGeometry.integerBase ℤS).of_isPullback
+          (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B Stacks.AlgebraicGeometry.integerBase ℤS
+            (ObjectProperty.homMk ξ : (⟨_, hW'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩)
+            (ObjectProperty.homMk z : (⟨Z, hZ⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) ⟶ ⟨Q, hQ⟩)).flip
           hflat
-      have hproper' : IsProper B integerBase ℤS z' :=
-        isProper_pullback_fst B integerBase ℤS hZ hQ hW' z ξ hproper
+      have hproper' : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase ℤS z' :=
+        Stacks.AlgebraicGeometry.Space.isProper_pullback_fst B Stacks.AlgebraicGeometry.integerBase ℤS hZ hQ hW' z ξ hproper
       have hzr' : yoneda.relativelyRepresentable z' := MorphismProperty.pullback_fst ξ z hzr
       have hxr' : yoneda.relativelyRepresentable x' := MorphismProperty.pullback_fst ξ x hxr
-      have hMa' := isRelativelyAmple_baseChange
-        (isPullback_graphAmbientBaseChangeHom hZ hX hQ ξ hZ' hX' hW') M hMa
-      have := stacksIsInvertible_modulePullback_obj B integerBase ℤS
-        (graphAmbientBaseChangeHom hZ hX hQ ξ hZ' hX' hW') M
-      obtain ⟨t, ht⟩ := exists_isPullback_relativeHomHilbertPolynomial_baseChange hZ hX hQ hsep
+      have hMa' := Stacks.AlgebraicGeometry.Space.isRelativelyAmple_baseChange
+        (Stacks.AlgebraicGeometry.Space.isPullback_graphAmbientBaseChangeHom hZ hX hQ ξ hZ' hX' hW') M hMa
+      have := Stacks.AlgebraicGeometry.Space.stacksIsInvertible_modulePullback_obj B Stacks.AlgebraicGeometry.integerBase ℤS
+        (Stacks.AlgebraicGeometry.Space.graphAmbientBaseChangeHom hZ hX hQ ξ hZ' hX' hW') M
+      obtain ⟨t, ht⟩ := Stacks.AlgebraicGeometry.Space.exists_isPullback_relativeHomHilbertPolynomial_baseChange hZ hX hQ hsep
         hxfp hfp hflat hproper ξ hZ' hX' hW' hsep' hxfp' hfp' hflat' hproper' M P
-      obtain ⟨Y, s, q, hs, hq⟩ := exists_isPullback_relativeHomHilbertPolynomial_of_isAffine W
+      obtain ⟨Y, s, q, hs, hq⟩ := Stacks.AlgebraicGeometry.Space.exists_isPullback_relativeHomHilbertPolynomial_of_isAffine W
         hZ' hX' hW' hsep' hxfp' hfp' hflat' hproper' hzr' hxr'
-        ((modulePullback B integerBase ℤS (graphAmbientBaseChangeHom hZ hX hQ ξ hZ' hX' hW')).obj M)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.Space.graphAmbientBaseChangeHom hZ hX hQ ξ hZ' hX' hW')).obj M)
         hMa' hP
       refine ⟨Y, s ≫ t, q, ?_, hq⟩
       have h := hs.paste_horiz ht
       rwa [Category.id_comp] at h)
-  exact ⟨halg, hsepF, hlfpF, hqc, isQuasiSeparated_of_isSeparated B integerBase ℤS hsepF⟩
+  exact ⟨halg, hsepF, hlfpF, hqc, Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_isSeparated B Stacks.AlgebraicGeometry.integerBase ℤS hsepF⟩
 
 end AlgebraicGeometry.Space
 

@@ -53,17 +53,19 @@ of the pulled-back module are deduced from its finite presentation.
 * [Stacks Project, Tag 09WW](https://stacks.math.columbia.edu/tag/09WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -128,7 +130,7 @@ theorem coherentProjection_isFiberedInGroupoids_schemesOver'
     (hc : ModulePushforwardCoherence B S hS) {D : CoherentSituation B S hS}
     (cd : CoherentCategoryData hc D) :
     letI : Category.{u + 1} (CoherentObject D) := cd.category
-    cd.projection.IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids cd.projection) := by
   let _ : Category.{u + 1} (CoherentObject D) := cd.category
   have hst := modulePullbackStabilityOfFinitePresentation B S hS
   have key : ∀ {A A' : CoherentObject D} (m : A ⟶ A'),
@@ -184,14 +186,15 @@ theorem coherentProjection_isFiberedInGroupoids'
     (hc : ModulePushforwardCoherence B S hS) {D : CoherentSituation B S hS}
     (cd : CoherentCategoryData hc D) :
     letI : Category.{u + 1} (CoherentObject D) := cd.category
-    Functor.IsFiberedInGroupoids
+    CategoryTheory.Functor.IsFiberedInGroupoids
       (cd.projection ⋙ CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y) :=
   let : Category.{u + 1} (CoherentObject D) := cd.category
-  Functor.IsFiberedInGroupoids.comp cd.projection
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp cd.projection
     (CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y)
     (coherentProjection_isFiberedInGroupoids_schemesOver' hc cd)
-    (Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) D.Y)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) D.Y)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

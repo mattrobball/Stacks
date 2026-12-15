@@ -104,8 +104,8 @@ With `Stacks.Divisors.injective_sumKernelMap_appTop` this identifies `Γ(X, 𝒪
 kernel of the restriction. -/
 theorem exists_sumKernelMap_appTop_eq (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D)
-    (x : Γ(closedSubschemeStructureSheaf (C * D), (⊤ : X.Opens)))
-    (hx : (closedSubschemeRestriction hsub).app ⊤ x = 0) :
+    (x : Γ(AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D), (⊤ : X.Opens)))
+    (hx : (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub).app ⊤ x = 0) :
     ∃ a : Γ((Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)), (⊤ : X.Opens)),
       (sumKernelMap D C hD).app ⊤ a = x :=
@@ -119,13 +119,13 @@ divisor meets the sequence. The two spellings agree by
 `AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_appTop`. -/
 theorem exists_sumKernelMap_appTop_eq_of_inclusion_appTop_eq_zero (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D)
-    (x : Γ(closedSubschemeStructureSheaf (C * D), (⊤ : X.Opens)))
-    (hx : (inclusion hsub).appTop x = 0) :
+    (x : Γ(AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D), (⊤ : X.Opens)))
+    (hx : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hsub).appTop x = 0) :
     ∃ a : Γ((Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)), (⊤ : X.Opens)),
       (sumKernelMap D C hD).app ⊤ a = x :=
   exists_sumKernelMap_appTop_eq D C hD hsub x
-    ((closedSubschemeRestriction_appTop hsub x).trans hx)
+    ((AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_appTop hsub x).trans hx)
 
 /-! ### The sequence at a sum presented under another name
 
@@ -151,8 +151,8 @@ public noncomputable def sumKernelMapOf (D C D' : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsum : C * D = D') :
     (Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)) ⟶
-      closedSubschemeStructureSheaf D' :=
-  sumKernelMap D C hD ≫ eqToHom (congrArg closedSubschemeStructureSheaf hsum)
+      AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D' :=
+  sumKernelMap D C hD ≫ eqToHom (congrArg AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf hsum)
 
 /-- At the sum as the sequence itself spells it, the renaming is the identity. -/
 public theorem sumKernelMapOf_rfl (D C : X.IdealSheafData)
@@ -174,8 +174,8 @@ public theorem injective_sumKernelMapOf_appTop (D C D' : X.IdealSheafData)
 the sum presented under any name equal to `C · D`. -/
 public theorem exists_sumKernelMapOf_appTop_eq (D C D' : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsum : C * D = D') (hsub : D' ≤ D)
-    (x : Γ(closedSubschemeStructureSheaf D', (⊤ : X.Opens)))
-    (hx : (inclusion hsub).appTop x = 0) :
+    (x : Γ(AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D', (⊤ : X.Opens)))
+    (hx : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hsub).appTop x = 0) :
     ∃ a : Γ((Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)), (⊤ : X.Opens)),
       (sumKernelMapOf D C D' hD hsum).app ⊤ a = x := by
@@ -197,7 +197,7 @@ public noncomputable def thickeningKernelMap (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] (n : ℕ) :
     (Scheme.Modules.pushforward D.subschemeι).obj
         ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) ⟶
-      closedSubschemeStructureSheaf (D ^ (n + 2)) :=
+      AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (D ^ (n + 2)) :=
   sumKernelMapOf (D ^ (n + 1)) D (D ^ (n + 2)) inferInstance (mul_pow_succ_eq D n)
 
 /-- The thickening kernel inclusion is the sequence's, at `D ^ (n + 1)` and `D`. -/
@@ -216,7 +216,7 @@ public theorem injective_thickeningKernelMap_appTop (D : X.IdealSheafData)
         (⊤ : X.Opens)) => (thickeningKernelMap D n).app ⊤ m := by
   rw [thickeningKernelMap_eq]
   exact injective_sumKernelMapOf_appTop (D ^ (n + 1)) D (D ^ (n + 2)) inferInstance
-    (mul_pow_succ_eq D n) (pow_succ_le_pow_succ D (Nat.le_succ n))
+    (mul_pow_succ_eq D n) (AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_le_pow_succ D (Nat.le_succ n))
 
 /-- **The kernel of restriction between successive thickenings is the global sections of the
 twisted ideal sheaf.** A global function on the `(n + 2)`-nd infinitesimal thickening of `D`
@@ -229,14 +229,14 @@ of the formal neighbourhood of `D`, the object whose multiplicative structure ac
 degrees is what [Stacks, Tag 0C2K] computes with. -/
 public theorem exists_thickeningKernelMap_appTop_eq (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] (n : ℕ)
-    (x : Γ(thickening D (n + 1), (⊤ : (thickening D (n + 1)).Opens)))
-    (hx : thickeningRestriction D n x = 0) :
+    (x : Γ(AlgebraicGeometry.Scheme.IdealSheafData.thickening D (n + 1), (⊤ : (AlgebraicGeometry.Scheme.IdealSheafData.thickening D (n + 1)).Opens)))
+    (hx : AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestriction D n x = 0) :
     ∃ a : Γ((Scheme.Modules.pushforward D.subschemeι).obj
         ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))),
       (⊤ : X.Opens)), (thickeningKernelMap D n).app ⊤ a = x := by
   rw [thickeningKernelMap_eq]
   exact exists_sumKernelMapOf_appTop_eq (D ^ (n + 1)) D (D ^ (n + 2)) inferInstance
-    (mul_pow_succ_eq D n) (pow_succ_le_pow_succ D (Nat.le_succ n)) x hx
+    (mul_pow_succ_eq D n) (AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_le_pow_succ D (Nat.le_succ n)) x hx
 
 end Stacks.Divisors
 
@@ -285,20 +285,20 @@ variable {X : Scheme.{u}}
 
 /-- Restricting a section of a pushed-forward module is restricting it as a section of the
 module. -/
-private lemma pushforward_presheaf_map_apply {Y : Scheme.{u}} (i : Y ⟶ X) (P : Y.Modules)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pushforward_presheaf_map_apply {Y : Scheme.{u}} (i : Y ⟶ X) (P : Y.Modules)
     {U V : X.Opens} (hVU : V ≤ U) (m : Γ(P, i ⁻¹ᵁ U)) :
     ((Scheme.Modules.pushforward i).obj P).presheaf.map (homOfLE hVU).op m =
       P.presheaf.map (homOfLE (show i ⁻¹ᵁ V ≤ i ⁻¹ᵁ U from fun _ hz => hVU hz)).op m := rfl
 
 /-- A function on the ambient scheme acts on a section of a pushed-forward module through the
 structure-sheaf map of the morphism. -/
-private lemma pushforward_smul_apply {Y : Scheme.{u}} (i : Y ⟶ X) (P : Y.Modules) (U : X.Opens)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pushforward_smul_apply {Y : Scheme.{u}} (i : Y ⟶ X) (P : Y.Modules) (U : X.Opens)
     (a : Γ(X, U)) (m : Γ((Scheme.Modules.pushforward i).obj P, U)) (m' : Γ(P, i ⁻¹ᵁ U))
     (hm : m = m') : a • m = i.app U a • m' := by
   subst hm; rfl
 
 /-- Restricting a section of a pushed-forward structure sheaf is restricting the function. -/
-private lemma unit_pushforward_presheaf_map_apply {Z : Scheme.{u}} (i : Z ⟶ X) {U V : X.Opens}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unit_pushforward_presheaf_map_apply {Z : Scheme.{u}} (i : Z ⟶ X) {U V : X.Opens}
     (hVU : V ≤ U) (z : Γ(Z, i ⁻¹ᵁ U)) :
     ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)).presheaf.map
         (homOfLE hVU).op z =
@@ -306,14 +306,14 @@ private lemma unit_pushforward_presheaf_map_apply {Z : Scheme.{u}} (i : Z ⟶ X)
 
 /-- A function on the ambient scheme acts on a pushed-forward structure sheaf by multiplication
 by its image under the structure-sheaf map of the morphism. -/
-private lemma unit_pushforward_smul_apply {Z : Scheme.{u}} (i : Z ⟶ X) (U : X.Opens)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unit_pushforward_smul_apply {Z : Scheme.{u}} (i : Z ⟶ X) (U : X.Opens)
     (a : Γ(X, U))
     (z : Γ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf), U))
     (z' : Γ(Z, i ⁻¹ᵁ U)) (hz : z = z') : a • z = i.app U a * z' := by
   subst hz; rfl
 
 /-- A morphism of `𝒪_X`-modules commutes with the restriction maps, on sections. -/
-private lemma map_app_apply {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (hVU : V ≤ U)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.map_app_apply {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (hVU : V ≤ U)
     (m : Γ(M, U)) :
     N.presheaf.map (homOfLE hVU).op (φ.app U m) =
       φ.app V (M.presheaf.map (homOfLE hVU).op m) := by
@@ -322,7 +322,7 @@ private lemma map_app_apply {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (hV
     ConcreteCategory.comp_apply] at hnat
   exact hnat.symm
 
-private lemma unitToPushforward_app_apply' {Y Z : Scheme.{u}} (r : Y ⟶ Z) (U : Z.Opens)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unitToPushforward_app_apply' {Y Z : Scheme.{u}} (r : Y ⟶ Z) (U : Z.Opens)
     (a : Γ(Z, U)) :
     Scheme.Modules.Hom.app (M := SheafOfModules.unit Z.ringCatSheaf)
       (N := (Scheme.Modules.pushforward r).obj (SheafOfModules.unit Y.ringCatSheaf))
@@ -339,17 +339,17 @@ written with `AlgebraicGeometry.Scheme.IdealSheafData.inclusion` on the right, b
 `inclusion h ≫ I.subschemeι` and `J.subschemeι` take different preimages of `U` and the two
 sides would not be of the same type; through the structure-sheaf maps the preimages agree and the
 equality of the two composites is what is being used. -/
-theorem closedSubschemeRestriction_app_subschemeι_app {I J : X.IdealSheafData} (h : I ≤ J)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_app_subschemeι_app {I J : X.IdealSheafData} (h : I ≤ J)
     (U : X.Opens) (a : Γ(X, U)) :
-    (closedSubschemeRestriction h).app U (I.subschemeι.app U a) = J.subschemeι.app U a := by
-  rw [closedSubschemeRestriction]
-  refine Eq.trans (comp_app_apply _ _ U _) ?_
-  refine Eq.trans (comp_app_apply _ _ U _) ?_
-  refine eqToHom_app_heq _ U _ _ ?_
-  refine HEq.trans (heq_of_eq ?_) (heq_scheme_app (inclusion_subschemeι h) U a)
-  refine Eq.trans (pushforwardComp_app_apply _ _ _ U _) ?_
-  refine Eq.trans (pushforward_map_app_apply _ _ U _) ?_
-  refine Eq.trans (unitToPushforward_app_apply' (inclusion h) (I.subschemeι ⁻¹ᵁ U) _) ?_
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction h).app U (I.subschemeι.app U a) = J.subschemeι.app U a := by
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction]
+  refine Eq.trans (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comp_app_apply _ _ U _) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comp_app_apply _ _ U _) ?_
+  refine Stacks.AlgebraicGeometry.Scheme.IdealSheafData.eqToHom_app_heq _ U _ _ ?_
+  refine HEq.trans (heq_of_eq ?_) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.heq_scheme_app (inclusion_subschemeι h) U a)
+  refine Eq.trans (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pushforwardComp_app_apply _ _ _ U _) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pushforward_map_app_apply _ _ U _) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unitToPushforward_app_apply' (inclusion h) (I.subschemeι ⁻¹ᵁ U) _) ?_
   exact (ConcreteCategory.congr_hom (Scheme.Hom.comp_app (inclusion h) I.subschemeι U) a).symm
 
 /-- **A morphism of `𝒪_X`-modules into the direct image of the structure sheaf of a closed
@@ -367,7 +367,7 @@ enough.
 
 The value `ψ.app U w` is taken as a variable `x` with the equation `hx` defining it; see the
 section introduction for why the product cannot be written with that value in place. -/
-theorem app_smul_eq_mul_of_app_eq {Y Z : Scheme.{u}} (iY : Y ⟶ X) (iZ : Z ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.app_smul_eq_mul_of_app_eq {Y Z : Scheme.{u}} (iY : Y ⟶ X) (iZ : Z ⟶ X)
     [IsClosedImmersion iZ]
     (ρ : (Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf) ⟶
       (Scheme.Modules.pushforward iY).obj (SheafOfModules.unit Y.ringCatSheaf))
@@ -390,33 +390,33 @@ theorem app_smul_eq_mul_of_app_eq {Y Z : Scheme.{u}} (iY : Y ⟶ X) (iZ : Z ⟶ 
       iY.app V a :=
     (congrArg (fun r => Y.presheaf.map
           (homOfLE (hle iY)).op r) hs).symm.trans
-      ((unit_pushforward_presheaf_map_apply iY hVU _).symm.trans
-        ((map_app_apply ρ hVU t).trans
+      ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unit_pushforward_presheaf_map_apply iY hVU _).symm.trans
+        ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.map_app_apply ρ hVU t).trans
           ((congrArg (fun z => ρ.app V z)
-              ((unit_pushforward_presheaf_map_apply iZ hVU t).trans ha.symm)).trans
+              ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unit_pushforward_presheaf_map_apply iZ hVU t).trans ha.symm)).trans
             (hρ V a))))
   have hres : ψ.app V (((Scheme.Modules.pushforward iY).obj P).presheaf.map (homOfLE hVU).op w) =
       Z.presheaf.map (homOfLE (hle iZ)).op x :=
-    (map_app_apply ψ hVU w).symm.trans
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.map_app_apply ψ hVU w).symm.trans
       ((congrArg (fun z => ((Scheme.Modules.pushforward iZ).obj
             (SheafOfModules.unit Z.ringCatSheaf)).presheaf.map (homOfLE hVU).op z) hx).trans
-        (unit_pushforward_presheaf_map_apply iZ hVU x))
+        (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unit_pushforward_presheaf_map_apply iZ hVU x))
   have hfinal : a •
         ψ.app V (((Scheme.Modules.pushforward iY).obj P).presheaf.map (homOfLE hVU).op w) =
       ((Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf)).presheaf.map
         (homOfLE hVU).op (t * x) :=
-    (unit_pushforward_smul_apply iZ V a _ _ hres).trans
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unit_pushforward_smul_apply iZ V a _ _ hres).trans
       (((congrArg (fun r => r * Z.presheaf.map
               (homOfLE (hle iZ)).op x) ha).trans
           ((Z.presheaf.map (homOfLE (hle iZ)).op).hom.map_mul t x).symm).trans
-        (unit_pushforward_presheaf_map_apply iZ hVU (t * x)).symm)
+        (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unit_pushforward_presheaf_map_apply iZ hVU (t * x)).symm)
   refine Eq.trans ?_ hfinal
   calc ((Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf)).presheaf.map
           (homOfLE hVU).op (ψ.app U (s • w))
       = ψ.app V (((Scheme.Modules.pushforward iY).obj P).presheaf.map
-          (homOfLE hVU).op (s • w)) := map_app_apply ψ hVU _
+          (homOfLE hVU).op (s • w)) := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.map_app_apply ψ hVU _
     _ = ψ.app V (P.presheaf.map (homOfLE (hle iY)).op (s • w)) :=
-        congrArg (fun z => ψ.app V z) (pushforward_presheaf_map_apply iY P hVU (s • w))
+        congrArg (fun z => ψ.app V z) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pushforward_presheaf_map_apply iY P hVU (s • w))
     _ = ψ.app V ((Y.presheaf.map (homOfLE (hle iY)).op s) •
           (P.presheaf.map (homOfLE (hle iY)).op w)) :=
         congrArg (fun z => ψ.app V z)
@@ -430,7 +430,7 @@ theorem app_smul_eq_mul_of_app_eq {Y Z : Scheme.{u}} (iY : Y ⟶ X) (iZ : Z ⟶ 
     _ = ψ.app V (a • (((Scheme.Modules.pushforward iY).obj P).presheaf.map
           (homOfLE hVU).op w)) :=
         congrArg (fun z => ψ.app V z)
-          (pushforward_smul_apply iY P V a _ _ (pushforward_presheaf_map_apply iY P hVU w)).symm
+          (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pushforward_smul_apply iY P V a _ _ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pushforward_presheaf_map_apply iY P hVU w)).symm
     _ = a • ψ.app V (((Scheme.Modules.pushforward iY).obj P).presheaf.map (homOfLE hVU).op w) :=
         Scheme.Modules.Hom.app_smul ψ a _
 
@@ -440,16 +440,16 @@ of `𝒪_X`-modules out of a module pushed forward from the smaller one. This is
 of subschemes and at `AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction`, whose
 compatibility with the structure-sheaf maps is
 `AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_app_subschemeι_app`. -/
-theorem app_smul_eq_mul_of_closedSubschemeRestriction_app {I J : X.IdealSheafData} (h : I ≤ J)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.app_smul_eq_mul_of_closedSubschemeRestriction_app {I J : X.IdealSheafData} (h : I ≤ J)
     (P : J.subscheme.Modules)
-    (ψ : (Scheme.Modules.pushforward J.subschemeι).obj P ⟶ closedSubschemeStructureSheaf I)
+    (ψ : (Scheme.Modules.pushforward J.subschemeι).obj P ⟶ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I)
     (U : X.Opens) (t : Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U))
     (s : Γ(J.subscheme, J.subschemeι ⁻¹ᵁ U))
-    (hs : (closedSubschemeRestriction h).app U t = s) (w : Γ(P, J.subschemeι ⁻¹ᵁ U))
+    (hs : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction h).app U t = s) (w : Γ(P, J.subschemeι ⁻¹ᵁ U))
     {x : Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U)} (hx : ψ.app U w = x) :
     ψ.app U (s • w) = t * x :=
-  app_smul_eq_mul_of_app_eq J.subschemeι I.subschemeι (closedSubschemeRestriction h)
-    (closedSubschemeRestriction_app_subschemeι_app h) P ψ U t s hs w hx
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.app_smul_eq_mul_of_app_eq J.subschemeι I.subschemeι (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction h)
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_app_subschemeι_app h) P ψ U t s hs w hx
 
 /-- **Semilinearity on global sections, with the restriction of scalars written as the
 structure-sheaf map of the inclusion of subschemes.** For `I ≤ J` and a morphism `ψ` of
@@ -462,14 +462,14 @@ This is the spelling in which the statement meets
 `AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestriction`, which is defined as
 `(inclusion h).appTop`; the two forms of the restriction of scalars agree by
 `AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_appTop`. -/
-theorem appTop_smul_eq_mul_of_appTop_inclusion {I J : X.IdealSheafData} (h : I ≤ J)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.appTop_smul_eq_mul_of_appTop_inclusion {I J : X.IdealSheafData} (h : I ≤ J)
     (P : J.subscheme.Modules)
-    (ψ : (Scheme.Modules.pushforward J.subschemeι).obj P ⟶ closedSubschemeStructureSheaf I)
+    (ψ : (Scheme.Modules.pushforward J.subschemeι).obj P ⟶ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I)
     (t : Γ(I.subscheme, (⊤ : I.subscheme.Opens))) (w : Γ(P, (⊤ : J.subscheme.Opens)))
     {x : Γ(I.subscheme, (⊤ : I.subscheme.Opens))} (hx : ψ.app ⊤ w = x) :
     ψ.app ⊤ ((inclusion h).appTop t • w) = t * x :=
-  app_smul_eq_mul_of_closedSubschemeRestriction_app h P ψ ⊤ t ((inclusion h).appTop t)
-    (closedSubschemeRestriction_appTop h t) w hx
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.app_smul_eq_mul_of_closedSubschemeRestriction_app h P ψ ⊤ t ((inclusion h).appTop t)
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_appTop h t) w hx
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
@@ -503,8 +503,8 @@ theorem appTop_sumKernelMap_smul_eq_mul (D C : X.IdealSheafData)
       (⊤ : C.subscheme.Opens)))
     {x : Γ((C * D).subscheme, (⊤ : (C * D).subscheme.Opens))}
     (hx : (sumKernelMap D C hD).app ⊤ w = x) :
-    (sumKernelMap D C hD).app ⊤ ((inclusion (mul_le_left C D)).appTop t • w) = t * x :=
-  appTop_smul_eq_mul_of_appTop_inclusion (mul_le_left C D) _ (sumKernelMap D C hD) t w hx
+    (sumKernelMap D C hD).app ⊤ ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion (AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left C D)).appTop t • w) = t * x :=
+  AlgebraicGeometry.Scheme.IdealSheafData.appTop_smul_eq_mul_of_appTop_inclusion (AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left C D) _ (sumKernelMap D C hD) t w hx
 
 end Stacks.Divisors
 

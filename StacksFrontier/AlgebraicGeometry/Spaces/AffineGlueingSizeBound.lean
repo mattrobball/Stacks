@@ -30,15 +30,17 @@ of size at least the cutoff. With it, every chart has size `max ℵ₀ #Γ(W i, 
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Glueing affine base changes under a uniform bound on their rings.** A sheaf `F` over an
 object `T` of the big fppf site whose base change to each member of an affine open covering of
@@ -54,8 +56,8 @@ theorem exists_representing_affine_over_of_openCover_of_mk_le
     (hucov : ∀ y : (BigFppfOver.toScheme B S hS).obj T,
       ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (u i)))
     (hpb : ∀ i, IsPullback (q i) (yoneda.map (p i)) π (yoneda.map (u i)))
-    (hV : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i)))
-    (hW : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i)))
+    (hV : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i)))
+    (hW : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i)))
     {κ : Cardinal.{u}} (hκ : κ < B.cutoff)
     (hΓ : ∀ i, #Γ((BigFppfOver.toScheme B S hS).obj (W i), ⊤) ≤ κ) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (P : Y ⟶ T),
@@ -71,3 +73,4 @@ theorem exists_representing_affine_over_of_openCover_of_mk_le
 end AlgebraicGeometry.Space
 
 end
+end Stacks

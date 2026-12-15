@@ -44,6 +44,7 @@ algebras, where the witnessing set is the set of standard presentations
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -203,3 +204,4 @@ public theorem etaleUnder_finitelyPresentable (A : Type u) [CommRing A]
   exact CommRingCat.isFinitelyPresentable_under (CommRingCat.of A) X.obj hfp
 
 end AlgebraicGeometry.ProEtale
+end Stacks

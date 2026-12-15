@@ -44,7 +44,7 @@ site of opens, the notion of [Stacks, Tag 08G5], through
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.ModuleSections
 
 universe u

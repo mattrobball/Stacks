@@ -40,7 +40,7 @@ that the complexes `RΓ_c(X_k̄, F'ₙ)` of the levels of the model are perfect.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Stacks.InverseSystem
 
 universe u
@@ -49,33 +49,33 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- **The levels of the torsion-free model are flat**, read on Mathlib's small étale site. -/
 theorem LAdicSheaf.powExact_etaleLevel_torsionFreeModel (F : LAdicSheaf B X ℓ) {N : ℕ}
     (hN : LAdicSheaf.torsionBound F ≤ N) (n : ℕ) :
-    PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ (LAdicSheaf.torsionFreeModel F N) n) := by
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
+    CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ (LAdicSheaf.torsionFreeModel F N) n) := by
+  let e := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
   have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   exact (LAdicSheaf.powExact_torsionFreeModel_level F hN n).map e.functor
-    (zmodSheaf_nsmul_id (SmallEtale.topology B X.obj X.property) (ℓ ^ (n + 1)) _)
+    (zmodSheaf_nsmul_id (topology B X.obj X.property) (ℓ ^ (n + 1)) _)
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **The isomorphism `Hⁱ_c(X_k̄, F ⊗ Q_ℓ) ≅ Hⁱ_c(X_k̄, G ⊗ Q_ℓ)` induced by an isogeny** `φ`, `ψ`
 with `φ ≫ ψ` and `ψ ≫ φ` multiplication by `ℓᴺ`. -/

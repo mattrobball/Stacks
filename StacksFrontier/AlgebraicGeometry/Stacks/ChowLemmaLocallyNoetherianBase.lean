@@ -42,24 +42,26 @@ proper over `Y`, hence locally Noetherian, so Stacks 0CQ7 over a locally Noether
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The swap of the pasting of two canonical 2-fibre products `(a, g)` and `(k, fst)` is a
 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_swap_pasteFst_twoFibreProductSquare
     {A C Z T : AlgebraicStacks.{u, w} B S hS} (a : A ⟶ Z) (g : C ⟶ Z) (k : T ⟶ A) :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       ((twoFibreProductSquare B S hS a g).pasteFst
         (twoFibreProductSquare B S hS k (twoFibreProductSquare B S hS a g).fst)).swap :=
-  Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_pasteFst _
+  CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst _
     (isTwoFibreProduct_twoFibreProductSquare B S hS a g) _
     (isTwoFibreProduct_twoFibreProductSquare B S hS k _))
 
@@ -94,10 +96,10 @@ private theorem isGerbeOver_fst_fullSubcategory_of_isGerbeOver
   -- `(𝒳 ×_Y Y')_{V'} ⟶ V'` is a gerbe: two pastings of 2-fibre products over `V' ⟶ Y`.
   let GV := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f
   let W := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hV'.1 hV.1 c) GV.fst
-  have hW : Bicategory.IsTwoFibreProduct W :=
+  have hW : CategoryTheory.Bicategory.IsTwoFibreProduct W :=
     isTwoFibreProduct_twoFibreProductSquare B S hS _ GV.fst
   have hWg : IsGerbeOver B S hS W.fst :=
-    isGerbeOver_of_isTwoFibreProduct B S hS W.swap (Bicategory.isTwoFibreProduct_swap hW) hG
+    isGerbeOver_of_isTwoFibreProduct B S hS W.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hW) hG
   let T :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hV'.1 Y'.property V'.ι)
       Q.fst
@@ -108,7 +110,7 @@ private theorem isGerbeOver_fst_fullSubcategory_of_isGerbeOver
     rw [← algebraicSpaceStackMap_comp, ← algebraicSpaceStackMap_comp, hcι]
   have hTg : IsGerbeOver B S hS T.fst :=
     isGerbeOver_snd_of_isGerbeOver_snd B S hS
-      (Bicategory.isTwoFibreProduct_reindexSnd (eqToIso heq)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd (eqToIso heq)
         (isTwoFibreProduct_swap_pasteFst_twoFibreProductSquare B S hS _ f _))
       (isTwoFibreProduct_swap_pasteFst_twoFibreProductSquare B S hS _ f _) hWg
   -- Every object of `(𝒳 ×_Y Y')_{V'}` lies in `𝒳'`, so `𝒳'_{V'} ⟶ V'` is a gerbe too.
@@ -123,7 +125,7 @@ private theorem isGerbeOver_fst_fullSubcategory_of_isGerbeOver
   let R :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hV'.1 Y'.property V'.ι)
       (fullSubcategoryInclusion Q.pt P hP ≫ Q.fst)
-  let E := TwoFibreProductOver.fullSubcategorySndEquivalence P hTP
+  let E := CategoryTheory.TwoFibreProductOver.fullSubcategorySndEquivalence P hTP
   let u : T.pt ⟶ R.pt := Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom ⟨E.functor, rfl⟩)
   exact isGerbeOver_of_isEquivalence_comp B S hS u R.fst T.fst E.isEquivalence_functor
@@ -155,7 +157,7 @@ theorem hasProperCompactifiableCover_of_flat_case_of_noetherian
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
     (hYqc : Space.IsQuasiCompactSpace B S hS Y)
     (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
-    (hYN : Space.HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hYN : Space.HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hVqc : Space.IsQuasiCompactSpace B S hS V.toFunctor)
     (hG : IsGerbeOver B S hS (twoFibreProductSquareAlgebraicStacks B S hS
       (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f).fst) :
@@ -169,7 +171,7 @@ theorem hasProperCompactifiableCover_of_flat_case_of_noetherian
   obtain ⟨-, hP, hci⟩ := hPc
   let Q :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let ι := fullSubcategoryInclusion Q.pt P hP
   let f' : fullSubcategoryAlgebraicStack Q.pt P hP ⟶
     algebraicSpaceStack.{u, w} B S hS Y'.obj Y'.property := ι ≫ Q.fst
@@ -177,7 +179,7 @@ theorem hasProperCompactifiableCover_of_flat_case_of_noetherian
   have hbp : Space.IsProper B S hS b.hom := Space.IsAdmissibleBlowup.isProper B S hS hb
   have hQsnd : IsProper B S hS Q.snd :=
     isProper_baseChange B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
       ((isProper_algebraicSpaceStackMap_iff.{u, w} B S hS Y'.property hY b.hom).2 hbp)
   have ha : IsProper B S hS (ι ≫ Q.snd) :=
     isProper_comp B S hS ι Q.snd (isProper_of_isClosedImmersion B S hS ι hci) hQsnd
@@ -185,7 +187,7 @@ theorem hasProperCompactifiableCover_of_flat_case_of_noetherian
   have hf'sep : IsSeparated B S hS f' :=
     isSeparated_comp B S hS ι Q.fst (isSeparated_of_isClosedImmersion B S hS ι hci)
       (isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ Q.swap
-        (Bicategory.isTwoFibreProduct_swap hQ) hsep)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hsep)
   obtain ⟨hf'fl, hf'fp⟩ := hPfl hP
   have hf'ft : IsFiniteType B S hS f' := isFiniteType_of_isFinitePresentation B S hS f' hf'fp
   -- `Y'` is quasi-compact and quasi-separated, being proper over `Y`.
@@ -232,7 +234,7 @@ theorem hasProperCompactifiableCover_of_isGerbeOver_of_noetherian
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
     (hYqc : Space.IsQuasiCompactSpace B S hS Y)
     (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
-    (hYN : Space.HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hYN : Space.HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hVqc : Space.IsQuasiCompactSpace B S hS V.toFunctor)
     (hG : IsGerbeOver B S hS (twoFibreProductSquareAlgebraicStacks B S hS
       (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f).fst) :
@@ -268,7 +270,7 @@ theorem hasChowCover_of_isNoetherian_of_isReducedStack_of_noetherian
       (isQuasiCompactMorphism_inertiaProjectionAlgebraicStacks_of_isQuasiSeparated B S hS hY
         hYN.2.1 f (isQuasiSeparated_of_isSeparated B S hS hsep))
   have hY'N : Space.HasEtaleLocalProperty B S hS Y'
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hY' hY q' hq'.2.1.1 hYN.2.2
   exact HasChowCover.of_proper B S hS hY hY' f f' q' hq' b hb hbs e
     (HasChowCover.of_hasProperCompactifiableCover B S hS hY' f' V hV hG hdense
@@ -278,3 +280,4 @@ theorem hasChowCover_of_isNoetherian_of_isReducedStack_of_noetherian
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

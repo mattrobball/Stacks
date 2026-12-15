@@ -180,7 +180,7 @@ the constant-rank hypothesis by the rank decomposition. -/
 theorem powerSumChernElem_tensorObj (E₁ E₂ : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s] (p : ℕ) :
-    powerSumChernElem C sX (Scheme.Modules.tensorObj E₁ E₂) (r * s) p
+    powerSumChernElem C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) (r * s) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           (p.choose q.1 : GradedCapFamily (chowGroup C sX)) *
             (powerSumChernElem C sX E₁ r q.1 * powerSumChernElem C sX E₂ s q.2) := by
@@ -216,15 +216,15 @@ theorem powerSumChernElem_tensorObj (E₁ E₂ : X.Modules) (r s : ℕ)
   have hr2 := hasChernRoots_of_hasQuotients C T.sP s
     ((Scheme.Modules.pullback T.π).obj E₂) N hN
   have hcc : (fun i : ℕ+ => chernClassSub C T.sP
-        ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E₁ E₂)) (r * s) (i : ℕ))
+        ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂)) (r * s) (i : ℕ))
       = fun i : ℕ+ => chernClassSub C T.sP
-        (Scheme.Modules.tensorObj ((Scheme.Modules.pullback T.π).obj E₁)
+        (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback T.π).obj E₁)
           ((Scheme.Modules.pullback T.π).obj E₂)) (r * s) (i : ℕ) := by
     funext i
     exact chernClassSub_congr C T.sP (pullbackTensorObjIso T.π E₁ E₂) rfl (i : ℕ)
   have hrT : AlgebraicGeometry.HasChernRoots (r * s)
       (fun i : ℕ+ => chernClassSub C T.sP
-        ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E₁ E₂)) (r * s) (i : ℕ))
+        ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂)) (r * s) (i : ℕ))
       (fun ij : Fin r × Fin s =>
         firstChernSub C T.sP (L ij.1) + firstChernSub C T.sP (N ij.2)) := by
     rw [hcc]
@@ -233,7 +233,7 @@ theorem powerSumChernElem_tensorObj (E₁ E₂ : X.Modules) (r s : ℕ)
   -- The identity upstairs, in the commutative subring and then in the ambient ring.
   have hup := AlgebraicGeometry.powerSumOfChernClasses_tensor_of_hasChernRoots hrT hr1 hr2 p
   have hupamb : powerSumChernElem C T.sP
-        ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E₁ E₂)) (r * s) p
+        ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂)) (r * s) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           (p.choose q.1 : GradedCapFamily (chowGroup C T.sP)) *
             (powerSumChernElem C T.sP ((Scheme.Modules.pullback T.π).obj E₁) r q.1 *
@@ -252,7 +252,7 @@ theorem powerSumChernElem_tensorObj (E₁ E₂ : X.Modules) (r s : ℕ)
   -- Descent along `π^*`, which is injective by clause (1) of Stacks 02UL.
   refine eq_of_intertwines T.pullbackChow T.injective_pullbackChow
     (intertwines_powerSumChernElem C sX T.sP T.pullbackChow
-      (Scheme.Modules.tensorObj E₁ E₂) _ (r * s) (hint _ _) p)
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) _ (r * s) (hint _ _) p)
     (Intertwines.sum _ fun q _ => (Intertwines.natCast _).mul
       ((intertwines_powerSumChernElem C sX T.sP T.pullbackChow E₁ _ r (hint _ _) q.1).mul
         (intertwines_powerSumChernElem C sX T.sP T.pullbackChow E₂ _ s (hint _ _) q.2))) hupamb
@@ -267,7 +267,7 @@ theorem powerSumChernElem_tensorObj_apply (E₁ E₂ : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s] (p : ℕ) (n : ℤ)
     (α : chowGroup C sX n) :
-    powerSumChernElem C sX (Scheme.Modules.tensorObj E₁ E₂) (r * s) p n p α
+    powerSumChernElem C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) (r * s) p n p α
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           ((p.choose q.1 : GradedCapFamily (chowGroup C sX)) *
             (powerSumChernElem C sX E₁ r q.1 * powerSumChernElem C sX E₂ s q.2)) n p α := by
@@ -339,7 +339,7 @@ equivalent. -/
 theorem powerSumChernSub_tensorObj (E₁ E₂ : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s] (p : ℕ) :
-    powerSumChernSub C sX (Scheme.Modules.tensorObj E₁ E₂) (r * s) p
+    powerSumChernSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) (r * s) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           (p.choose q.1 : chernSubring C sX) *
             (powerSumChernSub C sX E₁ r q.1 * powerSumChernSub C sX E₂ s q.2) := by
@@ -362,7 +362,7 @@ which is `Nat.add_choose_mul_factorial_mul_factorial`: from `C(p, p₁) · p₂!
 theorem rationalChernCharacter_tensorObj (E₁ E₂ : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s] (p : ℕ) :
-    rationalChernCharacter C sX (Scheme.Modules.tensorObj E₁ E₂) (r * s) p
+    rationalChernCharacter C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) (r * s) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           rationalChernCharacter C sX E₁ r q.1 * rationalChernCharacter C sX E₂ s q.2 := by
   have hns : ∀ (k : ℕ) (a : ℚ) (x : chernSubring C sX),
@@ -402,7 +402,7 @@ in `A^*(X) ⊗ 𝐐` and assumes no rank. -/
 theorem totalRationalChernCharacter_tensorObj (E₁ E₂ : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s] :
-    totalRationalChernCharacter C sX (Scheme.Modules.tensorObj E₁ E₂) (r * s)
+    totalRationalChernCharacter C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) (r * s)
       = totalRationalChernCharacter C sX E₁ r * totalRationalChernCharacter C sX E₂ s := by
   refine PowerSeries.ext fun p => ?_
   rw [PowerSeries.coeff_mul, coeff_totalRationalChernCharacter]

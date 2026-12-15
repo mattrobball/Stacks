@@ -44,6 +44,7 @@ morphism is unchanged (Stacks 0D2U).
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -51,13 +52,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentObject
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (A : CoherentObject D) (Z : ClosedSubspaces B S hS (D.space A.T).obj) (t : A.testScheme)
 
 /-- **The fibre `W_t ⊆ X_t` of a closed subspace `W ⊆ X_T` over a point `t`**: the inverse image
@@ -80,7 +82,7 @@ theorem isPullback_closedFibre :
       (closedSubspaceInclusion B S hS (D.space A.T) Z) (D.relativeMap (A.pointTestHom t)) :=
   IsPullback.of_map_of_faithful
     (F := ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
-    (Subfunctor.isPullback_preimage _ _)
+    (CategoryTheory.Subfunctor.isPullback_preimage _ _)
 
 /-- The inclusion `W ⟶ X` of a closed subspace is an affine morphism. -/
 theorem isAffineHom_closedSubspaceInclusion {X : AlgebraicSpaces B S hS}
@@ -122,14 +124,14 @@ theorem twistedEuler_eq_of_closedSubspace (L : Modules.{u, u} B S hS D.X.obj D.X
             (fibreTwist L A t n))) := by
   have hiso := isIso_moduleBaseChangeMap_app_of_isAffineHom (A.isPullback_closedFibre Z t)
     (isAffineHom_closedSubspaceInclusion Z) (SheafOfModules.unit _)
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   let e1 := @asIso _ _ _ _ _ hiso
   let e2 := (modulePushforward B S hS
       (closedSubspaceInclusion B S hS (A.fibreSpace t) (A.closedFibre Z t))).mapIso
     (modulePullbackUnitIso B S hS (A.closedFibreToSubspace Z t)).symm
   let e3 := (modulePullback B S hS (D.relativeMap (A.pointTestHom t))).mapIso eZ.symm
   exact twistedEuler_eq_eulerCharacteristicAlong_closedSubspace L A t (A.closedFibre Z t) _
-    (SheafOfModules.isQuasicoherentOnSite_unit _) (e2 ≪≫ e1.symm ≪≫ e3) n
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) (e2 ≪≫ e1.symm ≪≫ e3) n
 
 /-- The projection `W ⟶ T` of a closed subspace `W ⊆ X_T`. -/
 abbrev closedSubspaceProjection :
@@ -158,10 +160,11 @@ private theorem closedFibreToSubspace_comp_projection :
 end AlgebraicGeometry.Space.CoherentObject
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open CoherentObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D D' : QuotSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D D' : QuotSituation B S hS}
   {T : BigFppfOver B S hS}
   {a : (schemeSpaceFunctor B S hS).obj T ⟶ D.Y} {a' : (schemeSpaceFunctor B S hS).obj T ⟶ D'.Y}
   {K : Subobject (D.baseChangeModule (CostructuredArrow.mk a))}
@@ -288,11 +291,11 @@ theorem twistedEuler_cohObject_eq_of_iso (L : Modules.{u, u} B S hS D.X.obj D.X.
       (smallEtaleRingedSite B S hS Zt.obj Zt.property).O).mapIso
         (modulePullbackUnitIso B S hS E.hom).symm).app _ ≪≫
     (modulePullbackSheafTensorIso B S hS E.hom _ _).symm
-  have hM : Mm.IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite Mm) :=
     @Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite.{u + 1, u, u}
       _ _ (smallEtaleRingedSite B S hS Z't.obj Z't.property).J _ _ _
       (smallEtaleRingedSite B S hS Z't.obj
-          Z't.property).O _ _ (SheafOfModules.isQuasicoherentOnSite_unit _)
+          Z't.property).O _ _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
       (isQuasicoherentOnSite_modulePullback_of_isInvertible i' _ hinv')
   -- the ring maps from `κ(t)` are compatible with `E`
   have hproj : E.inv.hom ≫ (i.hom ≫ A.fibreProjection t) = i'.hom ≫ A'.fibreProjection t :=
@@ -300,12 +303,12 @@ theorem twistedEuler_cohObject_eq_of_iso (L : Modules.{u, u} B S hS D.X.obj D.X.
   have hc : GlobalSectionRingHomsCompatible B S hS E.inv
       (relativelyRepresentable_of_isAffineHom B S hS E.inv (isAffineHom_of_isIso E.inv.hom))
       ((globalSectionsRingHom B S hS Zt.obj Zt.property (i.hom ≫ A.fibreProjection t)).comp
-        (Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom)
       ((globalSectionsRingHom B S hS Z't.obj Z't.property (i'.hom ≫ A'.fibreProjection t)).comp
-        (Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom) := by
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom) := by
     rw [← hproj]
     exact globalSectionRingHomsCompatible_globalSectionsRingHom B S hS E.inv _
-      (i.hom ≫ A.fibreProjection t) (Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom
+      (i.hom ≫ A.fibreProjection t) (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom
   let : Field ↑(A.testScheme.residueField t) :=
     inferInstanceAs (Field ↑(((BigFppfOver.toScheme B S hS).obj T).residueField t))
   refine (A.twistedEuler_eq_of_closedSubspace Z t L eZ n).trans (Eq.trans ?_
@@ -316,8 +319,9 @@ theorem twistedEuler_cohObject_eq_of_iso (L : Modules.{u, u} B S hS D.X.obj D.X.
 end AlgebraicGeometry.Space.QuotSituation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
   (f' : X' ⟶ Y') (hf' : IsFinitePresentation B S hS f'.hom) {T : BigFppfOver B S hS}
   (x : HilbertFamilyOver f T) (x' : HilbertFamilyOver f' T)
@@ -376,8 +380,9 @@ theorem twistedEuler_hilbertCohObject_eq_of_iso
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An isomorphism of the inverse images of two invertible modules gives isomorphisms of the
 inverse images of all their tensor powers.** -/
@@ -402,3 +407,4 @@ def modulePullbackInvertibleTensorPowerCongr {W X X' : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

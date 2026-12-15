@@ -151,7 +151,7 @@ def restrictComplexMonoidal (W : C) :
   letI : @Functor.Monoidal _ _ instSrc _ _ instTgt
       (SliceRestriction.overFunctor R.obj (isSheaf_ringSheaf R) W) :=
     SliceRestriction.overFunctorStrictMonoidal R.obj (isSheaf_ringSheaf R) W
-  exact Functor.mapHomologicalComplexMonoidal
+  exact CategoryTheory.Functor.mapHomologicalComplexMonoidal
     (C := ModSS R) (D := ModSlice R W) (c := ComplexShape.up ℤ)
     (SliceRestriction.overFunctor R.obj (isSheaf_ringSheaf R) W)
 

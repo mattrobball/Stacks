@@ -94,13 +94,15 @@ the global-sections description of that algebra structure.
 * [Stacks Project, Tag 0380](https://stacks.math.columbia.edu/tag/0380)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite type of the structure morphism of the reduced base change -/
 
@@ -110,12 +112,12 @@ morphism, a closed immersion and hence proper, followed by the base change of `s
 Recorded as an instance so that the normalization of `(X_K)_red` can be named without properness
 of `sX`: typeclass inference does not reach finite type of a closed immersion on its own. -/
 public instance locallyOfFiniteType_reducedBaseChangeStructureMap
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [LocallyOfFiniteType sX] :
-    LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) := by
-  have hLi : LocallyOfFiniteType
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
-    IsProper.toLocallyOfFiniteType
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sX] :
+    AlgebraicGeometry.LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) := by
+  have hLi : AlgebraicGeometry.LocallyOfFiniteType
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   infer_instance
 
 /-! ### A nonsingular projective model depends only on the function field -/
@@ -123,9 +125,9 @@ public instance locallyOfFiniteType_reducedBaseChangeStructureMap
 /-- A dominant morphism of curves over `k` induces a map of function fields which is a map of
 `k`-algebras: both structure maps are the germ at the generic point of the global sections of the
 structure morphism, and the morphism is over `k`. -/
-public theorem functionFieldMap_algebraMap_of_isCurve (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [IsCurve k sX] [IsCurve k sY]
-    (g : X ⟶ Y) [IsDominant g] (hg : g ≫ sY = sX) (a : k) :
+public theorem functionFieldMap_algebraMap_of_isCurve (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [IsCurve k sY]
+    (g : X ⟶ Y) [AlgebraicGeometry.IsDominant g] (hg : g ≫ sY = sX) (a : k) :
     letI : Algebra k X.functionField := functionFieldAlgebra k sX
     letI : Algebra k Y.functionField := functionFieldAlgebra k sY
     (Scheme.Hom.functionFieldMap g).hom (algebraMap k Y.functionField a) =
@@ -142,9 +144,9 @@ public theorem functionFieldMap_algebraMap_of_isCurve (k : Type u) [Field k] {X 
 
 /-- The isomorphism of function fields induced by a dominant open immersion of curves over `k`,
 as an isomorphism of `k`-algebras. -/
-public def functionFieldAlgEquivOfIsOpenImmersion (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [IsCurve k sX] [IsCurve k sY]
-    (g : X ⟶ Y) [IsOpenImmersion g] [IsDominant g] (hg : g ≫ sY = sX) :
+public def functionFieldAlgEquivOfIsOpenImmersion (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [IsCurve k sY]
+    (g : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsDominant g] (hg : g ≫ sY = sX) :
     letI : Algebra k X.functionField := functionFieldAlgebra k sX
     letI : Algebra k Y.functionField := functionFieldAlgebra k sY
     Y.functionField ≃ₐ[k] X.functionField := by
@@ -162,7 +164,7 @@ over `k` whose function field is `k`-isomorphic to that of `X'`: the model's com
 function fields is composed with the given isomorphism, and the regular projective curve
 carrying it is unchanged. -/
 public def NonsingularProjectiveModel.ofFunctionFieldAlgEquiv (k : Type u) [Field k]
-    {X X' : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sX' : X' ⟶ Spec (.of k))
+    {X X' : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sX' : X' ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k sX] [IsCurve k sX'] (M : NonsingularProjectiveModel k X' sX')
     (e : letI : Algebra k X.functionField := functionFieldAlgebra k sX
       letI : Algebra k X'.functionField := functionFieldAlgebra k sX'
@@ -183,7 +185,7 @@ public def NonsingularProjectiveModel.ofFunctionFieldAlgEquiv (k : Type u) [Fiel
 /-- The structure morphism of the transported model is that of the original. -/
 @[simp]
 public theorem NonsingularProjectiveModel.ofFunctionFieldAlgEquiv_structureMap (k : Type u)
-    [Field k] {X X' : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sX' : X' ⟶ Spec (.of k))
+    [Field k] {X X' : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sX' : X' ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k sX] [IsCurve k sX'] (M : NonsingularProjectiveModel k X' sX')
     (e : letI : Algebra k X.functionField := functionFieldAlgebra k sX
       letI : Algebra k X'.functionField := functionFieldAlgebra k sX'
@@ -196,17 +198,17 @@ public theorem NonsingularProjectiveModel.ofFunctionFieldAlgEquiv_structureMap (
 /-- The morphism `(X_K)_red ⟶ (Y_K)_red` induced by a morphism `X ⟶ Y` of schemes over `k`: the
 base change of the morphism along `K/k`, read on the reductions. -/
 public def reducedBaseChangeMap (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) (g : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (g : X ⟶ Y)
     (hg : g ≫ sY = sX) :
     reducedBaseChange k K sX ⟶ reducedBaseChange k K sY :=
-  Scheme.reductionMap' (pullback.map sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-    sY (Spec.map (CommRingCat.ofHom (algebraMap k K))) g (𝟙 _) (𝟙 _)
+  Scheme.reductionMap' (pullback.map sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    sY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) g (𝟙 _) (𝟙 _)
     ((Category.comp_id _).trans hg.symm)
     ((Category.comp_id _).trans (Category.id_comp _).symm))
 
 /-- `AlgebraicGeometry.reducedBaseChangeMap` is a morphism over the extension field. -/
 public theorem reducedBaseChangeMap_comp_structureMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
+    [Algebra k K] {X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (g : X ⟶ Y) (hg : g ≫ sY = sX) :
     reducedBaseChangeMap k K sX sY g hg ≫ reducedBaseChangeStructureMap k K sY =
       reducedBaseChangeStructureMap k K sX := by
@@ -217,14 +219,14 @@ public theorem reducedBaseChangeMap_comp_structureMap (k K : Type u) [Field k] [
 /-- The reduced base change of an open immersion is an open immersion: an open immersion is
 stable under base change, and the reduction of an open immersion is an open immersion. -/
 public theorem isOpenImmersion_reducedBaseChangeMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    (g : X ⟶ Y) [IsOpenImmersion g] (hg : g ≫ sY = sX) :
-    IsOpenImmersion (reducedBaseChangeMap k K sX sY g hg) := by
-  let _ : IsOpenImmersion (pullback.map sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-      sY (Spec.map (CommRingCat.ofHom (algebraMap k K))) g (𝟙 _) (𝟙 _)
+    [Algebra k K] {X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    (g : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion g] (hg : g ≫ sY = sX) :
+    AlgebraicGeometry.IsOpenImmersion (reducedBaseChangeMap k K sX sY g hg) := by
+  let _ : AlgebraicGeometry.IsOpenImmersion (pullback.map sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+      sY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) g (𝟙 _) (𝟙 _)
       ((Category.comp_id _).trans hg.symm)
       ((Category.comp_id _).trans (Category.id_comp _).symm)) :=
-    MorphismProperty.pullbackMap (P := @IsOpenImmersion) inferInstance inferInstance
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsOpenImmersion) inferInstance inferInstance
       hg.symm (Category.id_comp _).symm
   exact Scheme.reductionMap'_isOpenImmersion _
 
@@ -246,8 +248,8 @@ identifies the normalization of a scheme with that of its reduction. The resulti
 normalizations over `Spec K` carries geometric normality across. -/
 @[ega "IV 17.15.14.2" "partial"]
 public theorem exists_isPurelyInseparable_isGeometricallyNormal_normalization_reducedBaseChange
-    (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType sX] [QuasiCompact sX] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.QuasiCompact sX] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : Module.Finite k K)
       (_ : IsPurelyInseparable k K),
       IsGeometricallyNormal (normalizationOverField K (reducedBaseChangeStructureMap k K sX) ≫
@@ -258,42 +260,42 @@ public theorem exists_isPurelyInseparable_isGeometricallyNormal_normalization_re
   have hgn' : IsGeometricallyNormal
       (normalizationOverField k' (pullback.fst (spectrumMap k k') sX) ≫
         pullback.fst (spectrumMap k k') sX) := hgn
-  have hLi' : LocallyOfFiniteType (pullback (spectrumMap k k') sX).nilradical.subschemeι :=
-    IsProper.toLocallyOfFiniteType
-  have hLi : LocallyOfFiniteType (pullback sX (spectrumMap k k')).nilradical.subschemeι :=
-    IsProper.toLocallyOfFiniteType
-  have hRed : IsReduced (pullback (spectrumMap k k') sX).nilradical.subscheme :=
+  have hLi' : AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
+  have hLi : AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
+  have hRed : AlgebraicGeometry.IsReduced (Limits.pullback (spectrumMap k k') sX).nilradical.subscheme :=
     Scheme.isReduced_reduction _
   have hIsoRed : IsIso (Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom) :=
     inferInstance
   have hτ : (asIso (Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom)).hom ≫
-      ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+      ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
         pullback.snd sX (spectrumMap k k')) =
-      (pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
+      (Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
         pullback.fst (spectrumMap k k') sX := by
     change Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom ≫
-      ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+      ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
         pullback.snd sX (spectrumMap k k')) = _
     rw [Scheme.reductionMap'_comp_subschemeι_assoc, pullbackSymmetry_hom_comp_snd]
   obtain ⟨ε, hε⟩ := exists_iso_normalizationSchemeOverField_of_iso k'
-    ((pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
+    ((Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
       pullback.fst (spectrumMap k k') sX)
-    ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+    ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
       pullback.snd sX (spectrumMap k k'))
     (asIso (Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom)) hτ
   obtain ⟨e', he'⟩ := Scheme.exists_normalizationScheme_iso_reduction
-    (pullback (spectrumMap k k') sX)
+    (Limits.pullback (spectrumMap k k') sX)
     (finite_irreducibleComponents_of_locallyOfFiniteType k' (pullback.fst (spectrumMap k k') sX))
   have he'' : e'.hom ≫ normalizationOverField k'
-        ((pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
+        ((Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
           pullback.fst (spectrumMap k k') sX) ≫
-        (pullback (spectrumMap k k') sX).nilradical.subschemeι =
+        (Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι =
       normalizationOverField k' (pullback.fst (spectrumMap k k') sX) := he'
   have hchain : (e' ≪≫ ε).hom ≫
       normalizationOverField k'
-          ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+          ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
             pullback.snd sX (spectrumMap k k')) ≫
-        ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+        ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
           pullback.snd sX (spectrumMap k k')) =
       normalizationOverField k' (pullback.fst (spectrumMap k k') sX) ≫
         pullback.fst (spectrumMap k k') sX := by
@@ -301,9 +303,9 @@ public theorem exists_isPurelyInseparable_isGeometricallyNormal_normalization_re
     simp only [Category.assoc]
   have hgnZ : IsGeometricallyNormal
       (normalizationOverField k'
-          ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+          ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
             pullback.snd sX (spectrumMap k k')) ≫
-        ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+        ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
           pullback.snd sX (spectrumMap k k'))) :=
     isGeometricallyNormal_of_iso k' (e' ≪≫ ε).symm
       (normalizationOverField k' (pullback.fst (spectrumMap k k') sX) ≫
@@ -336,31 +338,31 @@ carried out with the compactification behind \
 `AlgebraicGeometry.NonsingularProjectiveModel.ofFunctionFieldAlgEquiv`, that a nonsingular \
 projective model depends only on the function field"]
 public theorem exists_isPurelyInseparable_smooth_nonsingularProjectiveModel_of_isCurve
-    (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [GeometricallyIrreducible sX] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : Module.Finite k K)
       (_ : IsPurelyInseparable k K),
       ∃ M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
           (reducedBaseChangeStructureMap k K sX),
-        Smooth M.structureMap := by
+        AlgebraicGeometry.Smooth M.structureMap := by
   obtain ⟨Y, q, j, hj, hdom, hjq, hCq, hprojq⟩ :=
     exists_isCurve_isProjectiveMorphism_isOpenImmersion k sX
-  have hPq : IsProper q := isProper_of_isProjectiveMorphism q hprojq
-  have hGjq : GeometricallyIrreducible (j ≫ q) := by
+  have hPq : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hprojq
+  have hGjq : AlgebraicGeometry.GeometricallyIrreducible (j ≫ q) := by
     rw [hjq]
     infer_instance
-  have _ : GeometricallyIrreducible q :=
+  have _ : AlgebraicGeometry.GeometricallyIrreducible q :=
     geometricallyIrreducible_of_dense_isOpenImmersion j q hdom.denseRange hGjq
   obtain ⟨K, _, _, hfin, hpi, M, hsm⟩ :=
     exists_isPurelyInseparable_smooth_nonsingularProjectiveModel' k q
   refine ⟨K, inferInstance, inferInstance, hfin, hpi, ?_⟩
   have hVX : IsVariety K (reducedBaseChangeStructureMap k K sX) := inferInstance
-  have _ : IsIntegral (reducedBaseChange k K sX) := hVX.toIsIntegral
+  have _ : AlgebraicGeometry.IsIntegral (reducedBaseChange k K sX) := hVX.toIsIntegral
   have hVq : IsVariety K (reducedBaseChangeStructureMap k K q) := inferInstance
-  have _ : IsIntegral (reducedBaseChange k K q) := hVq.toIsIntegral
-  have _ : IsOpenImmersion (reducedBaseChangeMap k K sX q j hjq) :=
+  have _ : AlgebraicGeometry.IsIntegral (reducedBaseChange k K q) := hVq.toIsIntegral
+  have _ : AlgebraicGeometry.IsOpenImmersion (reducedBaseChangeMap k K sX q j hjq) :=
     isOpenImmersion_reducedBaseChangeMap k K sX q j hjq
-  have _ : IsDominant (reducedBaseChangeMap k K sX q j hjq) :=
+  have _ : AlgebraicGeometry.IsDominant (reducedBaseChangeMap k K sX q j hjq) :=
     ⟨IsOpenMap.denseRange_of_isPreirreducibleSpace _
       (reducedBaseChangeMap k K sX q j hjq).isOpenEmbedding.isOpenMap⟩
   let _ : Algebra K (reducedBaseChange k K sX).functionField :=
@@ -376,3 +378,4 @@ public theorem exists_isPurelyInseparable_smooth_nonsingularProjectiveModel_of_i
 end AlgebraicGeometry
 
 end
+end Stacks

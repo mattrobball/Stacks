@@ -58,13 +58,15 @@ represents.
 * [Stacks Project, Tag 07S4](https://stacks.math.columbia.edu/tag/07S4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big fppf site is contained in one of arbitrarily large cofinality.** -/
 theorem BigFppfSite.exists_isContained_lt_cof (B : BigFppfSite.{u}) (lam : Cardinal.{u}) :
@@ -76,7 +78,7 @@ theorem BigFppfSite.exists_isContained_lt_cof (B : BigFppfSite.{u}) (lam : Cardi
 
 section Transport
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **A surjective étale atlas transports to the enlarged site.** The inverse image of an
@@ -85,15 +87,15 @@ larger site, a surjective étale morphism whose kernel pair is represented by th
 `R` with the same two projections, `R` being the kernel pair of the given atlas. -/
 theorem changeBigSite_atlas (X : AlgebraicSpaces B S hS) {U : BigFppfOver B S hS}
     (q : yoneda.obj U ⟶ X.obj)
-    (hqs : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hqs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqe : (MorphismProperty.inverseImage (@Etale.{u})
+    (hqe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     ∃ (R : BigFppfOver B S hS) (s t : R ⟶ U)
       (q' : yoneda.obj ((inclusionOver h S hS).obj U) ⟶ ((changeBigSite B B' h S hS).obj X).obj),
-      (MorphismProperty.inverseImage (@Surjective.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         (BigFppfOver.toScheme B' S (largerContains h hS))).presheaf q' ∧
-      (MorphismProperty.inverseImage (@Etale.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B' S (largerContains h hS))).presheaf q' ∧
       IsPullback (yoneda.map ((inclusionOver h S hS).map s))
         (yoneda.map ((inclusionOver h S hS).map t)) q' q' ∧
@@ -102,8 +104,8 @@ theorem changeBigSite_atlas (X : AlgebraicSpaces B S hS) {U : BigFppfOver B S hS
     Space.etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
   have _h₂ :=
     Space.surjective_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
-  have _h₃ : IsZariskiLocalAtTarget (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+  have _h₃ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
   have : HasFiniteLimits (siteCategory (τ := .fppf) B') :=
     hasFiniteLimits_siteCategory (τ := .fppf) B'
   have : HasFiniteLimits (Over (base (τ := .fppf) B' S (largerContains h hS))) := inferInstance
@@ -143,11 +145,11 @@ theorem changeBigSite_isAbsolutelyQuasiSeparated (X : AlgebraicSpaces B S hS)
   have hUc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
   have hRc : CompactSpace ((BigFppfOver.toScheme B S hS).obj R) :=
     Space.compactSpace_of_isAbsolutelyQuasiSeparated B S hS B.contains_terminal hqs hker hUc hUc
-  have ht : QuasiCompact ((BigFppfOver.toScheme B S hS).map t) :=
+  have ht : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map t) :=
     quasiCompact_of_compactSpace_of_isAffine _ hU hRc
-  have hUqs : QuasiSeparated (B'.inclusion.map ((inclusionOver h S hS).obj U).hom ≫
+  have hUqs : AlgebraicGeometry.QuasiSeparated (B'.inclusion.map ((inclusionOver h S hS).obj U).hom ≫
       terminal.from S) := by
-    have hq := (quasiSeparatedSpace_iff_quasiSeparated
+    have hq := (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated
       ((BigFppfOver.toScheme B S hS).obj U)).mp inferInstance
     rwa [terminal.hom_ext (terminal.from ((BigFppfOver.toScheme B S hS).obj U))
       (B'.inclusion.map ((inclusionOver h S hS).obj U).hom ≫ terminal.from S)] at hq
@@ -178,8 +180,8 @@ theorem isRepresentable_of_isRepresentable_changeBigSite (X : AlgebraicSpaces B 
   let g : (inclusionOver h S hS).obj U ⟶ T' := yoneda.preimage (f ≫ eY.inv)
   have hg : Presheaf.IsLocallySurjective (BigFppfOver.topology B' S (largerContains h hS))
       (yoneda.map g) :=
-    Presheaf.isLocallySurjective_yoneda_map_preimage_comp_iso _ f hls eY.symm
-  have hsize : T'.left.obj.size < B.cutoff :=
+    CategoryTheory.Presheaf.isLocallySurjective_yoneda_map_preimage_comp_iso _ f hls eY.symm
+  have hsize : (Scheme.size T'.left.obj) < B.cutoff :=
     (Space.size_le_of_isLocallySurjective B' S (largerContains h hS) g hg).trans_lt
       U.left.property
   let T : BigFppfOver B S hS :=
@@ -255,3 +257,4 @@ end Transport
 end AlgebraicGeometry
 
 end
+end Stacks

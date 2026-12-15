@@ -6,6 +6,7 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Extend
 public import StacksFrontier.Algebra.Homology.Resolution.Existence
 public import StacksFrontier.Homology.KFlat.Flat
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -30,13 +31,14 @@ and free modules are flat, so this complex is a K-flat resolution of `M`.
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 noncomputable section
 
 universe u
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R] {M : ModuleCat.{u} R}
 
@@ -116,7 +118,7 @@ complex of free `R`-modules concentrated in cohomological degrees `≤ 0`: a fre
 theorem exists_free_kFlat_resolution {R : Type u} [CommRing R] (M : ModuleCat.{u} R) :
     ∃ (P : CochainComplex (ModuleCat.{u} R) ℤ)
       (f : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M),
-      P.KFlat ∧ P.IsStrictlyLE 0 ∧ (∀ n : ℤ, Module.Free R (P.X n)) ∧ QuasiIso f := by
+      (KFlat P) ∧ P.IsStrictlyLE 0 ∧ (∀ n : ℤ, Module.Free R (P.X n)) ∧ QuasiIso f := by
   obtain ⟨D, hD, hFree⟩ := exists_free_resolution R (M : Type u)
   let Q := freeProjectiveResolution D hD hFree
   have hfree : ∀ n : ℤ, Module.Free R (Q.cochainComplex.X n) :=
@@ -132,3 +134,4 @@ end CochainComplex.KFlat
 end
 
 end
+end Stacks

@@ -28,16 +28,18 @@ proves that this identification is natural in `E`, so that every class is the im
 * [Stacks Project, Tag 0FLQ](https://stacks.math.columbia.edu/tag/0FLQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase)
 open Stacks.AlgebraicGeometry.ProperSupportCoherent (homologyZeroForgetIso homologyZeroForgetNatIso)
@@ -46,14 +48,14 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
 section OneScheme
 
-variable (k : Type u) [Field k] (X : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- The map `H⁰RΓ(X, E) ⟶ H⁰RΓ(X, E')` over `k` induced by a morphism `g : E ⟶ E'`. -/
 abbrev degreeZeroSectionsFieldMap {E E' : DerivedCategory X.left.Modules} (g : E ⟶ E') :
     degreeZeroSectionsField k X.hom E ⟶ degreeZeroSectionsField k X.hom E' :=
   (gammaRestrict k).map
     ((DerivedCategory.homologyFunctor
-        (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+        (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
       ((sectionsOverBase X.hom.toLRSHom.toShHom).map g))
 
 /-- **The class of a morphism out of the structure sheaf is natural in the target.** For
@@ -118,10 +120,10 @@ end OneScheme
 
 section TwoSchemes
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- `W = X ×_k Y` as a scheme over `Spec k`, through the first projection. -/
-abbrev fibreProductOver : Over (Spec (.of k)) :=
+abbrev fibreProductOver : Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk (Limits.pullback.fst X.hom Y.hom ≫ X.hom)
 
 /-- `Lp^*u ⊗ Lq^*v : Lp^*A ⊗^𝐋 Lq^*B ⟶ Lp^*A' ⊗^𝐋 Lq^*B'`, in the form of
@@ -144,7 +146,7 @@ def degreeZeroKunnethUnit :
   (degreeZeroClassAddEquiv k (fibreProductOver k X Y)
       (boxDerived k X.hom Y.hom (structureSheafObj k X) (structureSheafObj k Y))).symm
     ((degreeZeroKunnethMap k X.hom Y.hom (structureSheafObj k X) (structureSheafObj k Y)).hom
-      (degreeZeroUnitClass k X ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace] degreeZeroUnitClass k Y))
+      (degreeZeroUnitClass k X ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace] degreeZeroUnitClass k Y))
 
 /-- **The degree-zero Künneth map on classes.** For `s : 𝒪_X ⟶ A` and `t : 𝒪_Y ⟶ B`, the
 degree-zero Künneth product of the classes of `s` and `t` is the class of
@@ -154,13 +156,13 @@ theorem degreeZeroKunnethMap_classes {A : DerivedCategory X.left.Modules}
     {B : DerivedCategory Y.left.Modules} (s : structureSheafObj k X ⟶ A)
     (t : structureSheafObj k Y ⟶ B) :
     (degreeZeroKunnethMap k X.hom Y.hom A B).hom
-        (degreeZeroClassAddEquiv k X A s ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace]
+        (degreeZeroClassAddEquiv k X A s ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace]
           degreeZeroClassAddEquiv k Y B t) =
       degreeZeroClassAddEquiv k (fibreProductOver k X Y) (boxDerived k X.hom Y.hom A B)
         (degreeZeroKunnethUnit k X Y ≫ boxDerivedMap k X Y s t) := by
   rw [degreeZeroClassAddEquiv_eq_map_unit k X s, degreeZeroClassAddEquiv_eq_map_unit k Y t]
   refine (ConcreteCategory.congr_hom (degreeZeroKunnethMap_naturality k X.hom Y.hom s t)
-    (degreeZeroUnitClass k X ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace]
+    (degreeZeroUnitClass k X ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace]
       degreeZeroUnitClass k Y)).trans ?_
   have hc := degreeZeroClassAddEquiv_comp k (fibreProductOver k X Y)
     (degreeZeroKunnethUnit k X Y) (boxDerivedMap k X Y s t)
@@ -168,7 +170,7 @@ theorem degreeZeroKunnethMap_classes {A : DerivedCategory X.left.Modules}
       (boxDerived k X.hom Y.hom (structureSheafObj k X) (structureSheafObj k Y))
       (degreeZeroKunnethUnit k X Y) =
     (degreeZeroKunnethMap k X.hom Y.hom (structureSheafObj k X) (structureSheafObj k Y)).hom
-      (degreeZeroUnitClass k X ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace] degreeZeroUnitClass k Y) :=
+      (degreeZeroUnitClass k X ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace] degreeZeroUnitClass k Y) :=
     AddEquiv.apply_symm_apply _ _
   rw [hu] at hc
   exact hc.symm
@@ -178,3 +180,4 @@ end TwoSchemes
 end AlgebraicGeometry
 
 end
+end Stacks

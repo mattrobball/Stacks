@@ -52,18 +52,20 @@ scheme is assumed to be an object of the site (`hZ`).
 * [Stacks Project, Tag 0ADC](https://stacks.math.columbia.edu/tag/0ADC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 include hZ
 
@@ -145,3 +147,4 @@ theorem localRingDimension_eq_zero_iff_mem_genericPoints_of_quasiSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,8 +52,8 @@ stated at the standard model.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.RingedSpace.PseudoCoherence (restrictModules)
-open StrictlyPerfect (OXMod IsStrictlyPerfect)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence (restrictModules)
+open _root_.Stacks.StrictlyPerfect (OXMod IsStrictlyPerfect)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 

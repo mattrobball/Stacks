@@ -61,15 +61,17 @@ along `U ×_{X'} U ⟶ U` identifying its two components;
 * [Stacks Project, Tag 0GCE](https://stacks.math.columbia.edu/tag/0GCE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Base
 
@@ -97,9 +99,9 @@ theorem isAffine_and_isNoetherian_pullback_charts (hA : TopologicalRing.IsAdic A
     (hq : IsLocallyOfFiniteType B S hS q) {a : U ⟶ X'} {b : V ⟶ X'}
     (hU : IsAffineFormalAlgebraicSpace B S hS U) (hV : IsAffineFormalAlgebraicSpace B S hS V)
     (ha : IsRepresentableEtale B S hS a) (hb : IsRepresentableEtale B S hS b) :
-    IsAffineFormalAlgebraicSpace B S hS (pullback (a ≫ q) (b ≫ q)) ∧
-      IsLocallyNoetherian B S hS (pullback (a ≫ q) (b ≫ q)) ∧
-        IsNoetherian B S hS (pullback (a ≫ q) (b ≫ q)) := by
+    IsAffineFormalAlgebraicSpace B S hS (Limits.pullback (a ≫ q) (b ≫ q)) ∧
+      IsLocallyNoetherian B S hS (Limits.pullback (a ≫ q) (b ≫ q)) ∧
+        IsNoetherian B S hS (Limits.pullback (a ≫ q) (b ≫ q)) := by
   have hSpf := isAffineFormalAlgebraicSpace_of_iso_formalSpectrum_of_isAdic B S hS hA D
     (Iso.refl _)
   have haff := isAffineFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS
@@ -214,7 +216,7 @@ theorem formalSpectrum_hom_eq_of_formallyEtale {X Y : FppfSheaf B S hS} (f : X �
   let g : ∀ n, OrderDual.toDual (adicStage hadic n) ⟶ OrderDual.toDual (adicStage hadic (n + 1)) :=
     fun n => homOfLE (adicStage_le_succ hadic n)
   have hg : ∀ n, (formalSpectrumDiagram D).map (g n) =
-      (Sheaf.sheafifiedYoneda Jt).map (adicTowerMap D hadic n) := fun n => rfl
+      (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map (adicTowerMap D hadic n) := fun n => rfl
   have hι : ∀ n, (formalSpectrumDiagram D).map (g n) ≫ ι (n + 1) = ι n := fun n =>
     colimit.w (formalSpectrumDiagram D) (g n)
   have key : ∀ n, ι n ≫ z₁ = ι n ≫ z₂ := by
@@ -223,39 +225,39 @@ theorem formalSpectrum_hom_eq_of_formallyEtale {X Y : FppfSheaf B S hS} (f : X �
     | zero => exact h₀
     | succ n ih =>
       have hlift : ∀ z : formalSpectrum D ⟶ X,
-          Space.IsLift f.hom (adicTowerMap D hadic n) (Sheaf.sectionEquiv Jt (ι n ≫ z))
-            (Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z ≫ f))
-            (Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z)) := by
+          Space.IsLift f.hom (adicTowerMap D hadic n) (CategoryTheory.Sheaf.sectionEquiv Jt (ι n ≫ z))
+            (CategoryTheory.Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z ≫ f))
+            (CategoryTheory.Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z)) := by
         intro z
         refine ⟨?_, ?_⟩
-        · exact (Sheaf.sectionEquiv_map_comp Jt (adicTowerMap D hadic n) (ι (n + 1) ≫ z)).symm.trans
-            (congrArg (Sheaf.sectionEquiv Jt)
+        · exact (CategoryTheory.Sheaf.sectionEquiv_map_comp Jt (adicTowerMap D hadic n) (ι (n + 1) ≫ z)).symm.trans
+            (congrArg (CategoryTheory.Sheaf.sectionEquiv Jt)
               ((Category.assoc _ _ _).symm.trans (congrArg (fun c => c ≫ z) (hι n))))
-        · exact (Sheaf.sectionEquiv_comp Jt (ι (n + 1) ≫ z) f).symm.trans
-            (congrArg (Sheaf.sectionEquiv Jt) (Category.assoc _ _ _))
-      have hy : f.hom.app _ (Sheaf.sectionEquiv Jt (ι n ≫ z₂)) =
-          Y.obj.map (adicTowerMap D hadic n).op (Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₂ ≫ f)) := by
-        refine (Sheaf.sectionEquiv_comp Jt (ι n ≫ z₂) f).symm.trans ?_
-        refine Eq.trans ?_ (Sheaf.sectionEquiv_map_comp Jt (adicTowerMap D hadic n)
+        · exact (CategoryTheory.Sheaf.sectionEquiv_comp Jt (ι (n + 1) ≫ z) f).symm.trans
+            (congrArg (CategoryTheory.Sheaf.sectionEquiv Jt) (Category.assoc _ _ _))
+      have hy : f.hom.app _ (CategoryTheory.Sheaf.sectionEquiv Jt (ι n ≫ z₂)) =
+          Y.obj.map (adicTowerMap D hadic n).op (CategoryTheory.Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₂ ≫ f)) := by
+        refine (CategoryTheory.Sheaf.sectionEquiv_comp Jt (ι n ≫ z₂) f).symm.trans ?_
+        refine Eq.trans ?_ (CategoryTheory.Sheaf.sectionEquiv_map_comp Jt (adicTowerMap D hadic n)
           (ι (n + 1) ≫ z₂ ≫ f))
-        refine congrArg (Sheaf.sectionEquiv Jt) ?_
+        refine congrArg (CategoryTheory.Sheaf.sectionEquiv Jt) ?_
         refine (Category.assoc _ _ _).trans ?_
         refine Eq.trans ?_ (Category.assoc _ _ _)
         exact congrArg (fun c => c ≫ z₂ ≫ f) (hι n).symm
       have huniq := hf _ _ (isAffine_stageObj D (adicStage hadic n))
         (isAffine_stageObj D (adicStage hadic (n + 1))) (adicTowerMap D hadic n)
         (isSquareZeroClosedImmersion_adicTowerMap D hadic n) _ _ hy
-      have h₁ : Space.IsLift f.hom (adicTowerMap D hadic n) (Sheaf.sectionEquiv Jt (ι n ≫ z₂))
-          (Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₂ ≫ f))
-          (Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₁)) := by
+      have h₁ : Space.IsLift f.hom (adicTowerMap D hadic n) (CategoryTheory.Sheaf.sectionEquiv Jt (ι n ≫ z₂))
+          (CategoryTheory.Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₂ ≫ f))
+          (CategoryTheory.Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₁)) := by
         have h' := hlift z₁
-        have e1 : Sheaf.sectionEquiv Jt (ι n ≫ z₁) = Sheaf.sectionEquiv Jt (ι n ≫ z₂) :=
+        have e1 : CategoryTheory.Sheaf.sectionEquiv Jt (ι n ≫ z₁) = CategoryTheory.Sheaf.sectionEquiv Jt (ι n ≫ z₂) :=
           congrArg _ ih
-        have e2 : Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₁ ≫ f) =
-            Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₂ ≫ f) := congrArg (fun c => Sheaf.sectionEquiv Jt
+        have e2 : CategoryTheory.Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₁ ≫ f) =
+            CategoryTheory.Sheaf.sectionEquiv Jt (ι (n + 1) ≫ z₂ ≫ f) := congrArg (fun c => CategoryTheory.Sheaf.sectionEquiv Jt
               (ι (n + 1) ≫ c)) h
         exact ⟨h'.1.trans e1, h'.2.trans e2⟩
-      exact (Sheaf.sectionEquiv Jt).injective (huniq.unique h₁ (hlift z₂))
+      exact (CategoryTheory.Sheaf.sectionEquiv Jt).injective (huniq.unique h₁ (hlift z₂))
   exact formalSpectrum_hom_ext_of_cofinal D (adicStage hadic) (exists_adicStage_le hadic) key
 
 end EtaleUniqueness
@@ -271,9 +273,9 @@ theorem isRepresentableEtale_pullback_map {X Y Z X' Y' : FppfSheaf B S hS} (f : 
     (hb : IsRepresentableEtale B S hS b) :
     IsRepresentableEtale B S hS
       (pullback.map (a ≫ f) (b ≫ g) f g a b (𝟙 Z) (by simp) (by simp)) := by
-  let m₁ : pullback (a ≫ f) (b ≫ g) ⟶ pullback f (b ≫ g) :=
+  let m₁ : Limits.pullback (a ≫ f) (b ≫ g) ⟶ Limits.pullback f (b ≫ g) :=
     pullback.map (a ≫ f) (b ≫ g) f (b ≫ g) a (𝟙 _) (𝟙 Z) (by simp) (by simp)
-  let m₂ : pullback f (b ≫ g) ⟶ pullback f g :=
+  let m₂ : Limits.pullback f (b ≫ g) ⟶ Limits.pullback f g :=
     pullback.map f (b ≫ g) f g (𝟙 _) b (𝟙 Z) (by simp) (by simp)
   have hm : pullback.map (a ≫ f) (b ≫ g) f g a b (𝟙 Z) (by simp) (by simp) = m₁ ≫ m₂ :=
     pullback.hom_ext (by simp [m₁, m₂]) (by simp [m₁, m₂])
@@ -318,9 +320,9 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 private theorem comp_eq_id_of_formalSpectrumMap_diagonal {Z U : FppfSheaf B S hS} (f : U ⟶ Z)
     (hBu : TopologicalRing.IsWeaklyAdmissible Bu) (hR : TopologicalRing.IsWeaklyAdmissible R)
     {EU : QuotientSystem B S hS Bu} {EP : QuotientSystem B S hS R} (eU : U ≅ formalSpectrum EU)
-    (eP : pullback f f ≅ formalSpectrum EP) (μ : ContinuousHom EP EU)
+    (eP : Limits.pullback f f ≅ formalSpectrum EP) (μ : ContinuousHom EP EU)
     (hμ : formalSpectrumMap hR μ = eU.inv ≫ pullback.diagonal f ≫ eP.hom)
-    (ρ : ContinuousHom EU EP) (pr : pullback f f ⟶ U) (hpr : pullback.diagonal f ≫ pr = 𝟙 U)
+    (ρ : ContinuousHom EU EP) (pr : Limits.pullback f f ⟶ U) (hpr : pullback.diagonal f ≫ pr = 𝟙 U)
     (hρ : formalSpectrumMap hBu ρ = eP.inv ≫ pr ≫ eU.hom) :
     μ.toRingHom.comp ρ.toRingHom = RingHom.id Bu := by
   have hcomp : formalSpectrumMap hBu (ContinuousHom.comp hR hBu μ ρ) =
@@ -351,7 +353,7 @@ theorem map_eq_zero_of_mem_ker_of_isRigSurjective_diagonal {X' U : FppfSheaf B S
     (hdiag : IsRigSurjective B S hS (pullback.diagonal q))
     (hBu : TopologicalRing.IsWeaklyAdmissible Bu) (hR : TopologicalRing.IsWeaklyAdmissible R)
     {EU : QuotientSystem B S hS Bu} {EP : QuotientSystem B S hS R}
-    (eU : U ≅ formalSpectrum EU) (eP : pullback (a ≫ q) (a ≫ q) ≅ formalSpectrum EP)
+    (eU : U ≅ formalSpectrum EU) (eP : Limits.pullback (a ≫ q) (a ≫ q) ≅ formalSpectrum EP)
     (μ : ContinuousHom EP EU)
     (hμ : formalSpectrumMap hR μ = eU.inv ≫ pullback.diagonal (a ≫ q) ≫ eP.hom)
     (ρ₁ ρ₂ : ContinuousHom EU EP)
@@ -369,7 +371,7 @@ theorem map_eq_zero_of_mem_ker_of_isRigSurjective_diagonal {X' U : FppfSheaf B S
     ∀ x ∈ RingHom.ker μ.toRingHom, χ.toRingHom x = 0 := by
   classical
   -- the chart `U ×_{Spf A} U ⟶ X' ×_{Spf A} X'` and the adic point of `X' ×_{Spf A} X'`
-  obtain ⟨bm, hbmdef⟩ : ∃ bm : pullback (a ≫ q) (a ≫ q) ⟶ pullback q q,
+  obtain ⟨bm, hbmdef⟩ : ∃ bm : Limits.pullback (a ≫ q) (a ≫ q) ⟶ Limits.pullback q q,
       bm = pullback.map (a ≫ q) (a ≫ q) q q a a (𝟙 _) (by simp) (by simp) := ⟨_, rfl⟩
   have hbm : IsRepresentableEtale B S hS bm := by
     rw [hbmdef]; exact isRepresentableEtale_pullback_map B S hS q q ha ha
@@ -377,7 +379,7 @@ theorem map_eq_zero_of_mem_ker_of_isRigSurjective_diagonal {X' U : FppfSheaf B S
     rw [hbmdef]; exact pullback.lift_fst _ _ _
   have hbm₂ : bm ≫ pullback.snd q q = pullback.snd (a ≫ q) (a ≫ q) ≫ a := by
     rw [hbmdef]; exact pullback.lift_snd _ _ _
-  obtain ⟨pt, hptdef⟩ : ∃ pt : formalSpectrum DW ⟶ pullback (a ≫ q) (a ≫ q),
+  obtain ⟨pt, hptdef⟩ : ∃ pt : formalSpectrum DW ⟶ Limits.pullback (a ≫ q) (a ≫ q),
       pt = formalSpectrumMap hR χ ≫ eP.inv := ⟨_, rfl⟩
   have hptrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (pt ≫ bm).hom := by
     rw [hptdef]
@@ -592,7 +594,7 @@ theorem flat_of_isPullback_charts (hA : TopologicalRing.IsAdic A) {X' U V : Fppf
     (hb : IsRepresentableEtale B S hS b) {R : Type u} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [IsLinearTopology R R] [IsNoetherianRing R]
     (hR : TopologicalRing.IsAdic R) (EP : QuotientSystem B S hS R)
-    (eP : pullback (a ≫ q) (b ≫ q) ≅ formalSpectrum EP) (c : ContinuousHom D EP)
+    (eP : Limits.pullback (a ≫ q) (b ≫ q) ≅ formalSpectrum EP) (c : ContinuousHom D EP)
     (hc : formalSpectrumMap hA.isWeaklyAdmissible c =
       eP.inv ≫ pullback.snd (a ≫ q) (b ≫ q) ≫ b ≫ q) :
     c.toRingHom.Flat := by
@@ -655,7 +657,7 @@ theorem isIdempotentElem_ker_of_isRigEtale_of_isRigSurjective_diagonal
     [IsLinearTopology R R] (hBu : TopologicalRing.IsNoetherianAdic Bu)
     (hR : TopologicalRing.IsNoetherianAdic R)
     {EU : QuotientSystem B S hS Bu} {EP : QuotientSystem B S hS R}
-    (eU : U ≅ formalSpectrum EU) (eP : pullback (a ≫ q) (a ≫ q) ≅ formalSpectrum EP)
+    (eU : U ≅ formalSpectrum EU) (eP : Limits.pullback (a ≫ q) (a ≫ q) ≅ formalSpectrum EP)
     (μ : ContinuousHom EP EU)
     (hμ : formalSpectrumMap hR.1.isWeaklyAdmissible μ =
       eU.inv ≫ pullback.diagonal (a ≫ q) ≫ eP.hom)
@@ -700,7 +702,7 @@ theorem isIdempotentElem_ker_of_isRigEtale_of_isRigSurjective_diagonal
         Ideal.mem_span_singleton_self ϖ) N
     simpa [hπdef, map_pow] using hN hmem
   -- the chart square of the diagonal
-  obtain ⟨bm, hbmdef⟩ : ∃ bm : pullback (a ≫ q) (a ≫ q) ⟶ pullback q q,
+  obtain ⟨bm, hbmdef⟩ : ∃ bm : Limits.pullback (a ≫ q) (a ≫ q) ⟶ Limits.pullback q q,
       bm = pullback.map (a ≫ q) (a ≫ q) q q a a (𝟙 _) (by simp) (by simp) := ⟨_, rfl⟩
   have hbm : IsRepresentableEtale B S hS bm := by
     rw [hbmdef]; exact isRepresentableEtale_pullback_map B S hS q q ha ha
@@ -709,7 +711,7 @@ theorem isIdempotentElem_ker_of_isRigEtale_of_isRigSurjective_diagonal
     refine pullback.hom_ext ?_ ?_ <;> simp
   obtain ⟨hPaff, -, -⟩ := isAffine_and_isNoetherian_pullback_charts B S hS D hAN q hX' hq hU hU
     ha ha
-  have hre := hdiagE U (pullback (a ≫ q) (a ≫ q)) hU hPaff a bm (pullback.diagonal (a ≫ q))
+  have hre := hdiagE U (Limits.pullback (a ≫ q) (a ≫ q)) hU hPaff a bm (pullback.diagonal (a ≫ q))
     ha.1 hbm.1 ha.2 hbm.2 hsq R Bu hR.1 hBu.1 hRw EP EU eU eP μ (by rw [hμ]; simp)
   -- `μ` is split by `ρ₁`, hence surjective
   have hμρ₁ := comp_eq_id_of_formalSpectrumMap_diagonal B S hS (a ≫ q) hBuw hRw eU eP μ hμ ρ₁ _
@@ -743,3 +745,4 @@ end IdempotentKernel
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

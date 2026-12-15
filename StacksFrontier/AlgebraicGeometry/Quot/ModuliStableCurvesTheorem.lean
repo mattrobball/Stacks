@@ -26,11 +26,13 @@ substack of it.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -69,3 +71,4 @@ theorem moduliStableCurvesOfGenus_isDeligneMumford_proper_smooth (g : ℕ) (_hg 
   ⟨hDM, hproper, isSmoothOverIntegers_stableOfGenus_of_nodal B hZ h g hP hnodal, hdense⟩
 
 end AlgebraicGeometry
+end Stacks

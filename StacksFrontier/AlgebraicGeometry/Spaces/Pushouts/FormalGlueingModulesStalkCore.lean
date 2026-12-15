@@ -42,14 +42,16 @@ the triple enter through variables equal to them, so that no comparison has to u
 * [Stacks Project, Tag 0AF0](https://stacks.math.columbia.edu/tag/0AF0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped ChangeOfRings TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped ChangeOfRings _root_.TensorProduct
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -91,7 +93,7 @@ theorem homEquiv_symm_r_comp_eq_squareTranspose
   subst hr
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Comma.natTrans_app, Functor.comp_obj, Comma.fst_obj, Comma.snd_obj, Category.assoc,
-    homEquiv_unit, Functor.map_comp]
+    Adjunction.homEquiv_unit, Functor.map_comp]
   have hn := pFmid.hom.naturality X.hom
   simp only [Functor.comp_map] at hn
   rw [reassoc_of% hn]
@@ -219,6 +221,7 @@ theorem exists_isPullback_paste_squareTranspose [HasPullbacks E] {E' : Type*} [C
 end CategoryTheory.Adjunction
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- A pullback square of modules whose left and right maps are composites, elementwise. -/
 theorem isPullback_comp_elem {R : Type*} {_ : Ring R} {A B C C' D D' : ModuleCat R} {t : A ⟶ B}
@@ -234,8 +237,9 @@ theorem isPullback_comp_elem {R : Type*} {_ : Ring R} {A B C C' D D' : ModuleCat
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The fibre of a transpose along `f^* ⊣ f_*`, on a pure tensor.**  For `k : K ⟶ f_*M` the
 fibre at `ȳ` of the transpose `f^*K ⟶ M`, at the element `e⁻¹(1 ⊗ v)` of `(f^*K)_ȳ`, is the
@@ -322,7 +326,7 @@ variable (D : FormalGlueingSituation B S hS)
 
 /-- The map of a glueing triple, spelled as the square transpose. -/
 theorem overlapTranspose_eq_squareTranspose (t : D.moduleGlueingComma) :
-    D.overlapTranspose t = Adjunction.squareTranspose
+    D.overlapTranspose t = CategoryTheory.Adjunction.squareTranspose
       (modulePullbackAdjunction B S hS D.openImmersion)
       (modulePullbackAdjunction B S hS D.overlapRestriction)
       (modulePullbackAdjunction B S hS D.ambientMorphism)
@@ -406,9 +410,9 @@ theorem glueingCounitRight_tmul_fiberStalkAddEquiv' (t : D.moduleGlueingData)
           ((Stacks.sheafModuleFiberOfCommRing
             (etaleSitePoint B S hS D.spaceX.obj (geometricPointMap D.ambientMorphism.hom y)
               D.spaceX.property) (smallEtaleRingedTopos B S hS D.spaceX).O).map
-            (Adjunction.commaSndMap D.glueingKernelSnd t.obj) k)) :=
+            (CategoryTheory.Adjunction.commaSndMap D.glueingKernelSnd t.obj) k)) :=
   geometricModuleStalkMap_homEquiv_symm_tmul D.ambientMorphism y
-    (Adjunction.commaSndMap D.glueingKernelSnd t.obj) k
+    (CategoryTheory.Adjunction.commaSndMap D.glueingKernelSnd t.obj) k
 
 /-- `β` on the geometric stalk at `ȳ`, on a pure tensor of a fibre element of the module of
 Stacks 0AEX. -/
@@ -424,14 +428,14 @@ theorem glueingCounitRight_tmul_fiberStalkAddEquiv (t : D.moduleGlueingData)
           ((Stacks.sheafModuleFiberOfCommRing
             (etaleSitePoint B S hS D.spaceX.obj (geometricPointMap D.ambientMorphism.hom y)
               D.spaceX.property) (smallEtaleRingedTopos B S hS D.spaceX).O).map
-            (Adjunction.commaSndMap D.glueingKernelSnd t.obj) k)) :=
+            (CategoryTheory.Adjunction.commaSndMap D.glueingKernelSnd t.obj) k)) :=
   (D.glueingCounitRightStalk_apply y t _).trans
     (D.glueingCounitRight_tmul_fiberStalkAddEquiv' y t k)
 
 /-- The fibre map of `J` at a morphism of the comma setting, read in the `ringFiber`
 spelling of the category of modules over the stalk ring. -/
 theorem commaFiberMap_apply (t : D.moduleGlueingComma)
-    (g : Adjunction.commaTransposeHom (modulePushforward B S hS D.openImmersion)
+    (g : CategoryTheory.Adjunction.commaTransposeHom (modulePushforward B S hS D.openImmersion)
       (modulePushforward B S hS D.ambientMorphism) (modulePushforward B S hS D.openImmersionOver) t)
     (n : (Stacks.sheafModuleFiberOfCommRing
         (etaleSitePoint B S hS D.spaceX.obj (geometricPointMap D.ambientMorphism.hom y)
@@ -441,7 +445,7 @@ theorem commaFiberMap_apply (t : D.moduleGlueingComma)
     ConcreteCategory.hom (C := (ModuleCat.{u} (Stacks.ringFiber (etaleSitePoint B S hS D.spaceX.obj
           (geometricPointMap D.ambientMorphism.hom y) D.spaceX.property)
           (smallEtaleRingedTopos B S hS D.spaceX).O.obj)))
-            (Adjunction.commaFiberMap
+            (CategoryTheory.Adjunction.commaFiberMap
               (E' := (ModuleCat.{u} (Stacks.ringFiber (etaleSitePoint B S hS D.spaceX.obj
           (geometricPointMap D.ambientMorphism.hom y) D.spaceX.property)
           (smallEtaleRingedTopos B S hS D.spaceX).O.obj)))
@@ -514,7 +518,7 @@ transpose is the map of the triple. -/
 theorem localA_tmul_fiberStalkAddEquiv_of (t : D.moduleGlueingComma)
     (θ' : type_of% (directImageFiberMap B S hS D.ambientMorphism y))
     (hθ : θ' = directImageFiberMap B S hS D.ambientMorphism y)
-    (g : Adjunction.commaTransposeHom (modulePushforward B S hS D.openImmersion)
+    (g : CategoryTheory.Adjunction.commaTransposeHom (modulePushforward B S hS D.openImmersion)
       (modulePushforward B S hS D.ambientMorphism) (modulePushforward B S hS D.openImmersionOver) t)
     (hg : ((modulePullbackAdjunction B S hS D.ambientMorphism).homEquiv _ _).symm g =
       D.overlapTranspose t)
@@ -552,7 +556,7 @@ theorem localA_tmul_fiberStalkAddEquiv_of (t : D.moduleGlueingComma)
             (C := (ModuleCat.{u} (Stacks.ringFiber (etaleSitePoint B S hS D.spaceX.obj
           (geometricPointMap D.ambientMorphism.hom y) D.spaceX.property)
           (smallEtaleRingedTopos B S hS D.spaceX).O.obj)))
-            (Adjunction.commaFiberMap
+            (CategoryTheory.Adjunction.commaFiberMap
               (E' := (ModuleCat.{u} (Stacks.ringFiber (etaleSitePoint B S hS D.spaceX.obj
           (geometricPointMap D.ambientMorphism.hom y) D.spaceX.property)
           (smallEtaleRingedTopos B S hS D.spaceX).O.obj)))
@@ -574,7 +578,7 @@ theorem kernelFst_fiberStalkAddEquiv (t : D.moduleGlueingData)
             D.spaceX.property)
         (smallEtaleRingedTopos B S hS D.spaceX).O).obj (D.glueingKernelDiagram.obj t.obj)) :
     geometricModuleStalkLinearMap B S hS D.spaceX (geometricPointMap D.ambientMorphism.hom y)
-        (Adjunction.commaFstMap D.glueingKernelFst t.obj)
+        (CategoryTheory.Adjunction.commaFstMap D.glueingKernelFst t.obj)
         (fiberStalkAddEquiv B S hS D.spaceX (geometricPointMap D.ambientMorphism.hom y) _ k) =
       fiberStalkAddEquiv B S hS D.spaceX (geometricPointMap D.ambientMorphism.hom y)
         ((modulePushforward B S hS D.openImmersion).obj t.obj.left)
@@ -586,9 +590,9 @@ theorem kernelFst_fiberStalkAddEquiv (t : D.moduleGlueingData)
         (etaleSitePoint B S hS D.spaceX.obj (geometricPointMap D.ambientMorphism.hom y)
             D.spaceX.property)
         (smallEtaleRingedTopos B S hS D.spaceX).O).map
-          (Adjunction.commaFstMap D.glueingKernelFst t.obj)) k) :=
+          (CategoryTheory.Adjunction.commaFstMap D.glueingKernelFst t.obj)) k) :=
   (fiberStalkAddEquiv_naturality B S hS D.spaceX _
-    (Adjunction.commaFstMap D.glueingKernelFst t.obj) k).symm
+    (CategoryTheory.Adjunction.commaFstMap D.glueingKernelFst t.obj) k).symm
 
 /-- `β` on a pure tensor, with the fibre maps read in the category of modules over the
 `ringFiber` spelling of the stalk ring. -/
@@ -615,7 +619,7 @@ theorem glueingCounitRightStalk_tmul_fiberStalkAddEquiv (t : D.moduleGlueingData
         (etaleSitePoint B S hS D.spaceX.obj (geometricPointMap D.ambientMorphism.hom y)
             D.spaceX.property)
         (smallEtaleRingedTopos B S hS D.spaceX).O).map
-          (Adjunction.commaSndMap D.glueingKernelSnd t.obj)) k)) := by
+          (CategoryTheory.Adjunction.commaSndMap D.glueingKernelSnd t.obj)) k)) := by
   subst hθ
   exact D.glueingCounitRight_tmul_fiberStalkAddEquiv y t k
 
@@ -634,15 +638,15 @@ theorem exists_isPullback_glueingKernel_fiber {E' : Type*} [Category* E']
         ((modulePullback B S hS D.openImmersionOver).obj X.right))) ⟶ Y₂} {v : Y₁ ⟶ Y₂}
     (hH : IsPullback θ (J.map ((modulePushforward B S hS D.ambientMorphism).map
       ((modulePullbackAdjunction B S hS D.openImmersionOver).unit.app X.right))) v w) :
-    ∃ q : Adjunction.commaTransposeHom (modulePushforward B S hS D.openImmersion)
+    ∃ q : CategoryTheory.Adjunction.commaTransposeHom (modulePushforward B S hS D.openImmersion)
         (modulePushforward B S hS D.ambientMorphism)
         (modulePushforward B S hS D.openImmersionOver) X,
       ((modulePullbackAdjunction B S hS D.ambientMorphism).homEquiv _ _).symm q =
         D.overlapTranspose X ∧
-      IsPullback (J.map (Adjunction.commaFstMap D.glueingKernelFst X))
-        (J.map (Adjunction.commaSndMap D.glueingKernelSnd X) ≫ θ)
-        (Adjunction.commaFiberMap J q ≫ w) v :=
-  Adjunction.exists_isPullback_paste_squareTranspose
+      IsPullback (J.map (CategoryTheory.Adjunction.commaFstMap D.glueingKernelFst X))
+        (J.map (CategoryTheory.Adjunction.commaSndMap D.glueingKernelSnd X) ≫ θ)
+        (CategoryTheory.Adjunction.commaFiberMap J q ≫ w) v :=
+  CategoryTheory.Adjunction.exists_isPullback_paste_squareTranspose
     (modulePullbackAdjunction B S hS D.openImmersion)
     (modulePullbackAdjunction B S hS D.ambientMorphism)
     (modulePullbackAdjunction B S hS D.overlapRestriction)
@@ -703,7 +707,7 @@ theorem bijective_glueingCounitRight_of_isPullback (t : D.moduleGlueingData)
     refine FormalGlueing.bijective_of_isFibreProduct_transport (D.localRingY y)
       (D.localN y t.obj) (D.localP y t.obj) (D.localQ y t.obj) (D.localA y t.obj) (D.localB y t.obj)
       (geometricModuleStalkLinearMap B S hS D.spaceX (geometricPointMap D.ambientMorphism.hom y)
-        (Adjunction.commaFstMap D.glueingKernelFst t.obj))
+        (CategoryTheory.Adjunction.commaFstMap D.glueingKernelFst t.obj))
       (D.glueingCounitRightStalk y t).hom
       (fiberStalkAddEquiv B S hS D.spaceX (geometricPointMap D.ambientMorphism.hom y) _)
       (fiberStalkAddEquiv B S hS D.spaceX (geometricPointMap D.ambientMorphism.hom y) _)
@@ -734,3 +738,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

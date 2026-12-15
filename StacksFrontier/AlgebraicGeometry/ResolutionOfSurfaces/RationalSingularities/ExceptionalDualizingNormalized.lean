@@ -124,15 +124,17 @@ of [Stacks, Tag 0B5H].
 * [Stacks Project, Tag 0E32](https://stacks.math.columbia.edu/tag/0E32)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor cohomologyDeltaFunctor_functor)
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -143,7 +145,7 @@ This is `isZero_firstCohomology_dualizingTwist_of_exceptionalDualizingIso` with 
 `IsDualizingModule` hypothesis replaced by the normalization `N`. -/
 public theorem isZero_firstCohomology_dualizingTwist_of_dualizingNormalization
     (ωA : ModuleCat.{u} S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX)
     (ecan : exceptionalDualizingModule S.A ωX ≅
@@ -153,7 +155,7 @@ public theorem isZero_firstCohomology_dualizingTwist_of_dualizingNormalization
     (n : ℕ) :
     IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor 1).obj
       (schemeTwist S.A ωX n)) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   exact isZero_firstCohomology_dualizingTwist_of_exceptionalDualizingIso S ωX N.isDualizing ecan n
 
@@ -170,14 +172,14 @@ public theorem epi_dualizingPullbackMap_of_dualizingNormalization
     (hnot : ¬ IsRegularLocalRing S.A) (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX)
     (ecan : exceptionalDualizingModule S.A ωX ≅
       Stacks.Duality.dualizingSheafOverField
         (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
         (cohenMacaulayCurveSituationExceptionalDivisor S).f)
-    (e0E32 : (Scheme.Modules.pullback
+    (e0E32 : (AlgebraicGeometry.Scheme.Modules.pullback
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosureProj).obj
           (Stacks.Duality.dualizingSheafOverField
             (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
@@ -185,13 +187,13 @@ public theorem epi_dualizingPullbackMap_of_dualizingNormalization
         Stacks.Duality.dualizingSheafOverField
           (X := (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.X)
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.f) :
-    letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
       isLocallyNoetherian_blowUpScheme S.A
     Epi ((rationalSingularitySituationBlowUp S).dualizingPullbackMap ωA hωA ωX N.isDualizing
       ((rationalSingularitySituationBlowUp S).dualizingTraceSequenceOfNormalized
         (RationalSingularitySituation.DualizingNormalization.normalizedDualizingModule
           (rationalSingularitySituationBlowUp S) N))) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   exact epi_dualizingPullbackMap_of_isoDualizingSheaf S hnot ωA hωA ωX
     (RationalSingularitySituation.DualizingNormalization.normalizedDualizingModule
@@ -200,3 +202,4 @@ public theorem epi_dualizingPullbackMap_of_dualizingNormalization
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

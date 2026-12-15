@@ -47,17 +47,19 @@ of rank zero agree (`isRankZero_iff_isRankZeroOn`).
 * [Stacks Project, Section 15.124 (Tag 0FJI)](https://stacks.math.columbia.edu/tag/0FJI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory TopologicalSpace Opposite TwoTermDeterminant
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite TwoTermDeterminant
 open AlgebraicGeometry.StandardModel
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The transition isomorphisms agree -/
 
@@ -80,12 +82,12 @@ theorem sourceComplexRestrictionIso_eq_symm_transitionIso (L : PerfectTwoTermAmp
       (transitionIso L (affineRestriction X h) W.property.fromSpec V.property.fromSpec
         (W.property.map_fromSpec V.property (homOfLE (AffineOpensGlue.coe_le_coe h)).op)).symm := by
   have hh := W.property.map_fromSpec V.property (homOfLE (AffineOpensGlue.coe_le_coe h)).op
-  have hs : (tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory.map
+  have hs : (AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory.map
       (sourceComplexRestrictionIso V.property W.property (AffineOpensGlue.coe_le_coe h) L).hom =
         (localComplexIso L V.property.fromSpec).hom ≫
-          (fac (Spec.map (affineRestriction X h)) W.property.fromSpec V.property.fromSpec hh
+          (fac (AlgebraicGeometry.Spec.map (affineRestriction X h)) W.property.fromSpec V.property.fromSpec hh
               L.obj).inv ≫
-          (dpb (Spec.map (affineRestriction X h))).map (localComplexIso L W.property.fromSpec).inv ≫
+          (dpb (AlgebraicGeometry.Spec.map (affineRestriction X h))).map (localComplexIso L W.property.fromSpec).inv ≫
           StandardModel.cmp (affineRestriction X h) (localComplex L W.property.fromSpec).obj :=
     (mapDerivedCategoryFullyFaithful Γ(X, (V.val : X.Opens))).map_preimage _
   refine Iso.ext ((Iso.comp_hom_eq_id _).mp ?_)
@@ -96,8 +98,8 @@ theorem sourceComplexRestrictionIso_eq_symm_transitionIso (L : PerfectTwoTermAmp
   refine Eq.trans (congrArg₂ (fun a b => a ≫ b) hs ht) ?_
   refine Eq.trans ?_ (CategoryTheory.Functor.map_id _ _).symm
   exact comp_inv_cancel (localComplexIso L V.property.fromSpec)
-    (fac (Spec.map (affineRestriction X h)) W.property.fromSpec V.property.fromSpec hh L.obj)
-    ((dpb (Spec.map (affineRestriction X h))).mapIso (localComplexIso L W.property.fromSpec))
+    (fac (AlgebraicGeometry.Spec.map (affineRestriction X h)) W.property.fromSpec V.property.fromSpec hh L.obj)
+    ((dpb (AlgebraicGeometry.Spec.map (affineRestriction X h))).mapIso (localComplexIso L W.property.fromSpec))
     (StandardModel.cmp (affineRestriction X h) (localComplex L W.property.fromSpec).obj)
 
 /-! ### Elements of the determinant module as sections of the glued determinant -/
@@ -105,20 +107,20 @@ theorem sourceComplexRestrictionIso_eq_symm_transitionIso (L : PerfectTwoTermAmp
 /-- A function on an affine open `U`, read as a global function on `U` and transported to
 `Spec Γ(X, U)` along `isoSpec`, is the corresponding global function on `Spec Γ(X, U)`, restricted
 to the image of `U`. -/
-theorem appIso_inv_topIso_inv {U : X.Opens} (hU : IsAffineOpen U) (r : Γ(X, U)) :
+theorem appIso_inv_topIso_inv {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (r : Γ(X, U)) :
     (hU.isoSpec.hom.appIso ⊤).inv (U.topIso.inv r) =
-      (Spec Γ(X, U)).presheaf.map (homOfLE (le_top : hU.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)).op
-        ((Scheme.ΓSpecIso Γ(X, U)).inv r) := by
-  have h1 := ConcreteCategory.congr_hom (Scheme.Hom.app_appIso_inv hU.isoSpec.hom ⊤)
-    ((Scheme.ΓSpecIso Γ(X, U)).inv r)
-  have h2 := ConcreteCategory.congr_hom (IsAffineOpen.isoSpec_hom_appTop hU)
-    ((Scheme.ΓSpecIso Γ(X, U)).inv r)
+      (AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (homOfLE (le_top : hU.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)).op
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv r) := by
+  have h1 := ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Hom.app_appIso_inv hU.isoSpec.hom ⊤)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv r)
+  have h2 := ConcreteCategory.congr_hom (AlgebraicGeometry.IsAffineOpen.isoSpec_hom_appTop hU)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv r)
   simp only [ConcreteCategory.comp_apply, Iso.inv_hom_id_apply] at h1 h2
   rw [← h2]
   exact h1
 
 /-- Two restriction maps of the structure sheaf compose to a restriction map. -/
-theorem presheaf_map_apply_eq {Y : Scheme.{u}} {U V W : Y.Opens} (a : op U ⟶ op W)
+theorem presheaf_map_apply_eq {Y : AlgebraicGeometry.Scheme.{u}} {U V W : Y.Opens} (a : op U ⟶ op W)
     (c : op U ⟶ op V) (b : op V ⟶ op W) (r : Γ(Y, U)) :
     Y.presheaf.map a r = Y.presheaf.map b (Y.presheaf.map c r) := by
   obtain rfl : a = c ≫ b := Subsingleton.elim _ _
@@ -128,9 +130,9 @@ theorem presheaf_map_apply_eq {Y : Scheme.{u}} {U V W : Y.Opens} (a : op U ⟶ o
 groups. -/
 theorem chartTop_eq (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
     (x : chartDetModule L V) :
-    chartTop L V x = Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
+    chartTop L V x = AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
       ((chartDetSpec L V).presheaf.map (homOfLE (le_top : V.property.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)).op
-        ((tilde.toOpen (chartDetModule L V) ⊤).hom x)) :=
+        ((AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom x)) :=
   rfl
 
 /-- `chartSection`, written with the restriction maps of the underlying presheaves of abelian
@@ -147,40 +149,40 @@ theorem chartTop_smul (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
     (r : Γ(X, (V.val : X.Opens))) (x : chartDetModule L V) :
     chartTop L V (r • x) = (V.val : X.Opens).topIso.inv r • chartTop L V x := by
   have hc' := (appIso_inv_topIso_inv V.property r).symm
-  have e1 : (show Γ(chartDetSpec L V, ⊤) from (tilde.toOpen (chartDetModule L V) ⊤).hom (r • x)) =
-      (Scheme.ΓSpecIso Γ(X, (V.val : X.Opens))).inv r •
-        (show Γ(chartDetSpec L V, ⊤) from (tilde.toOpen (chartDetModule L V) ⊤).hom x) := by
-    refine ((tilde.toOpen (chartDetModule L V) ⊤).hom.map_smul r x).trans ?_
-    refine (Scheme.Modules.smul_Spec_def (M := chartDetSpec L V) (U := ⊤) r
-      ((tilde.toOpen (chartDetModule L V) ⊤).hom x)).trans ?_
+  have e1 : (show Γ(chartDetSpec L V, ⊤) from (AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom (r • x)) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, (V.val : X.Opens))).inv r •
+        (show Γ(chartDetSpec L V, ⊤) from (AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom x) := by
+    refine ((AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom.map_smul r x).trans ?_
+    refine (AlgebraicGeometry.Scheme.Modules.smul_Spec_def (M := chartDetSpec L V) (U := ⊤) r
+      ((AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom x)).trans ?_
     simp only [Opens.leTop, homOfLE_refl, op_id, CategoryTheory.Functor.map_id,
       CategoryTheory.id_apply]
   rw [chartTop_eq, chartTop_eq]
-  refine (congrArg (fun z => Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
+  refine (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
     ((chartDetSpec L V).presheaf.map (homOfLE (le_top : V.property.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)).op z))
     e1).trans ?_
-  refine (congrArg (fun z => Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤ z)
-    (Scheme.Modules.map_smul (chartDetSpec L V)
+  refine (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤ z)
+    (AlgebraicGeometry.Scheme.Modules.map_smul (chartDetSpec L V)
       (homOfLE (le_top : V.property.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)) _ _)).trans ?_
-  refine (congrArg (fun c => Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
+  refine (congrArg (fun c => AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
     (c • (chartDetSpec L V).presheaf.map (homOfLE (le_top : V.property.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)).op
-      (show Γ(chartDetSpec L V, ⊤) from (tilde.toOpen (chartDetModule L V) ⊤).hom x))) hc').trans ?_
-  exact Scheme.Modules.Hom.app_smul (chartDetSpecRestrictIso L V).hom _ _
+      (show Γ(chartDetSpec L V, ⊤) from (AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom x))) hc').trans ?_
+  exact AlgebraicGeometry.Scheme.Modules.Hom.app_smul (chartDetSpecRestrictIso L V).hom _ _
 
 /-- The section of `x` on the chart of `V` is linear in `x`. -/
 theorem chartSection_smul (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
     (r : Γ(X, (V.val : X.Opens))) (x : chartDetModule L V) :
-    (show Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+    (show Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) from chartSection L V (r • x)) =
-      r • (show Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+      r • (show Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) from chartSection L V x) := by
   have hι : (AffineOpensGlue.chart X V).app (V.val : X.Opens) r =
-      ((V.val : X.Opens) : Scheme.{u}).presheaf.map
+      ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).presheaf.map
         (homOfLE (le_top : (V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens) ≤ ⊤)).op
         ((V.val : X.Opens).topIso.inv r) := by
-    simp only [Scheme.Opens.ι_app, Scheme.Opens.topIso_inv, Scheme.Opens.toScheme_presheaf_map]
+    simp only [AlgebraicGeometry.Scheme.Opens.ι_app, AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_map]
     exact presheaf_map_apply_eq _ _ _ r
-  have e1 := Scheme.Modules.map_smul (chartDet L V)
+  have e1 := AlgebraicGeometry.Scheme.Modules.map_smul (chartDet L V)
     (homOfLE (le_top : (V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens) ≤ ⊤))
     ((V.val : X.Opens).topIso.inv r) (chartTop L V x)
   refine (congrArg (fun z => (chartDet L V).presheaf.map
@@ -192,35 +194,35 @@ theorem chartSection_smul (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
 /-- The section of `x` on the chart of `V` is additive in `x`. -/
 theorem chartSection_add (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
     (x y : chartDetModule L V) :
-    (show Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+    (show Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) from chartSection L V (x + y)) =
-      (show Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+      (show Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) from chartSection L V x) +
-      (show Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+      (show Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) from chartSection L V y) := by
   simp only [chartSection_eq, chartTop_eq, map_add]
   exact (congrArg (fun z => ConcreteCategory.hom ((chartDet L V).presheaf.map
       (homOfLE (le_top : (V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens) ≤ ⊤)).op)
-      (ConcreteCategory.hom (Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤) z))
+      (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤) z))
       (map_add (ConcreteCategory.hom ((chartDetSpec L V).presheaf.map
         (homOfLE (le_top : V.property.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)).op)) _ _)).trans
     ((congrArg (fun z => ConcreteCategory.hom ((chartDet L V).presheaf.map
       (homOfLE (le_top : (V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens) ≤ ⊤)).op) z)
       (map_add (ConcreteCategory.hom
-        (Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤)) _ _)).trans
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤)) _ _)).trans
       (map_add (ConcreteCategory.hom ((chartDet L V).presheaf.map
         (homOfLE (le_top : (V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens) ≤ ⊤)).op)) _ _))
 
 /-- The sections map of an isomorphism of sheaves of modules is bijective. -/
-theorem bijective_app_hom_of_iso {Y : Scheme.{u}} {A B : Y.Modules} (e : A ≅ B) (U : Y.Opens) :
-    Function.Bijective (Scheme.Modules.Hom.app e.hom U) := by
+theorem bijective_app_hom_of_iso {Y : AlgebraicGeometry.Scheme.{u}} {A B : Y.Modules} (e : A ≅ B) (U : Y.Opens) :
+    Function.Bijective (AlgebraicGeometry.Scheme.Modules.Hom.app e.hom U) := by
   refine Function.bijective_iff_has_inverse.mpr
-    ⟨Scheme.Modules.Hom.app e.inv U, fun s => ?_, fun s => ?_⟩
+    ⟨AlgebraicGeometry.Scheme.Modules.Hom.app e.inv U, fun s => ?_, fun s => ?_⟩
   · exact (comp_app_apply e.hom e.inv U s).symm.trans (by rw [e.hom_inv_id]; rfl)
   · exact (comp_app_apply e.inv e.hom U s).symm.trans (by rw [e.inv_hom_id]; rfl)
 
 /-- The restriction map of a sheaf of modules between two equal opens is bijective. -/
-theorem bijective_presheaf_map_of_eq {Y : Scheme.{u}} (M : Y.Modules) {U U' : Y.Opens}
+theorem bijective_presheaf_map_of_eq {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) {U U' : Y.Opens}
     (h : U' ≤ U) (e : U' = U) : Function.Bijective (M.presheaf.map (homOfLE h).op) := by
   subst e
   rw [show homOfLE h = 𝟙 U' from Subsingleton.elim _ _, op_id, CategoryTheory.Functor.map_id]
@@ -229,12 +231,12 @@ theorem bijective_presheaf_map_of_eq {Y : Scheme.{u}} (M : Y.Modules) {U U' : Y.
 /-- **Reading an element of the determinant module as a section on the chart is bijective.** -/
 theorem bijective_chartSection (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) :
     Function.Bijective (chartSection L V) := by
-  have b1 : Function.Bijective (tilde.toOpen (chartDetModule L V) ⊤).hom :=
-    ConcreteCategory.bijective_of_isIso (tilde.toOpen (chartDetModule L V) ⊤)
+  have b1 : Function.Bijective (AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom :=
+    ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤)
   have b2 := bijective_presheaf_map_of_eq (chartDetSpec L V)
     (le_top : V.property.isoSpec.hom ''ᵁ ⊤ ≤ ⊤)
     ((V.property.isoSpec.hom.image_top_eq_opensRange).trans
-      (Scheme.Hom.opensRange_of_isIso V.property.isoSpec.hom))
+      (AlgebraicGeometry.Scheme.Hom.opensRange_of_isIso V.property.isoSpec.hom))
   have b3 := bijective_app_hom_of_iso (chartDetSpecRestrictIso L V) ⊤
   have b4 := bijective_presheaf_map_of_eq (chartDet L V)
     (le_top : (V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens) ≤ ⊤) (V.val : X.Opens).ι_preimage_self
@@ -244,14 +246,14 @@ theorem bijective_chartSection (L : PerfectTwoTermAmplitude X) (V : X.affineOpen
 equivalence onto the sections over `V` of the pushforward of the determinant on `V`. -/
 def chartSectionEquiv (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) :
     chartDetModule L V ≃ₗ[Γ(X, (V.val : X.Opens))]
-      Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) :=
   LinearEquiv.ofBijective
     ({ toFun := fun x => chartSection L V x
        map_add' := chartSection_add L V
        map_smul' := chartSection_smul L V } :
       chartDetModule L V →ₗ[Γ(X, (V.val : X.Opens))]
-        Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+        Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
           (V.val : X.Opens)))
     (bijective_chartSection L V)
 
@@ -264,12 +266,12 @@ theorem chartSectionEquiv_apply (L : PerfectTwoTermAmplitude X) (V : X.affineOpe
 the sections map of the transposed chart isomorphism. -/
 def chartSecₗ (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) :
     Γ((globalDet L).obj, (V.val : X.Opens)) →ₗ[Γ(X, (V.val : X.Opens))]
-      Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) where
-  toFun t := Scheme.Modules.Hom.app ((chartComparison L).chartHom V) (V.val : X.Opens) t
+  toFun t := AlgebraicGeometry.Scheme.Modules.Hom.app ((chartComparison L).chartHom V) (V.val : X.Opens) t
   map_add' s t := map_add (ConcreteCategory.hom
-    (Scheme.Modules.Hom.app ((chartComparison L).chartHom V) (V.val : X.Opens))) s t
-  map_smul' r t := Scheme.Modules.Hom.app_smul ((chartComparison L).chartHom V) r t
+    (AlgebraicGeometry.Scheme.Modules.Hom.app ((chartComparison L).chartHom V) (V.val : X.Opens))) s t
+  map_smul' r t := AlgebraicGeometry.Scheme.Modules.Hom.app_smul ((chartComparison L).chartHom V) r t
 
 /-- `chartSecₗ` is `chartSec`. -/
 theorem chartSecₗ_apply (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
@@ -281,7 +283,7 @@ theorem chartSecₗ_apply (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
 equivalence. -/
 def chartSecEquiv (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) :
     Γ((globalDet L).obj, (V.val : X.Opens)) ≃ₗ[Γ(X, (V.val : X.Opens))]
-      Γ((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj (chartDet L V),
         (V.val : X.Opens)) :=
   LinearEquiv.ofBijective (chartSecₗ L V)
     ⟨fun _ _ hst => (chartComparison L).chartSec_injective V le_rfl hst, fun y =>
@@ -304,7 +306,7 @@ theorem chartSec_globalDetSectionsEquiv (L : PerfectTwoTermAmplitude X) (V : X.a
 
 /-- `localAppFun` of an isomorphism is injective. -/
 theorem localAppFun_injective_of_iso {A B : X.Modules} {P : X.Opens}
-    (φ : Scheme.Modules.restrict A P.ι ≅ Scheme.Modules.restrict B P.ι) {O : X.Opens}
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A P.ι ≅ AlgebraicGeometry.Scheme.Modules.restrict B P.ι) {O : X.Opens}
     (hO : O ≤ P) : Function.Injective (localAppFun φ.hom O hO) := fun s t hst => by
   have hs := localAppFun_comp φ.hom φ.inv O hO s
   have ht := localAppFun_comp φ.hom φ.inv O hO t
@@ -343,7 +345,7 @@ theorem chartRestrictDet_eq_localDetMap (L : PerfectTwoTermAmplitude X) {V W : X
   let : Algebra Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
     (affineRestriction X h).hom.toAlgebra
   have hflat : Module.Flat Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
-    V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h)
+    (AlgebraicGeometry.IsAffineOpen.moduleFlat_presheaf_map V.property W.property (AffineOpensGlue.coe_le_coe h))
   have he := (congrArg Iso.symm (sourceComplexRestrictionIso_eq_symm_transitionIso L h)).trans
     (Iso.symm_symm_eq _)
   refine Eq.trans ?_ (baseChangeMap_eq_detIsoEquiv_detBaseChange (affineRestriction X h).hom hflat
@@ -413,3 +415,4 @@ theorem detModuleIso_hom_deltaSection (L : PerfectTwoTermAmplitude X) (hL : IsRa
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

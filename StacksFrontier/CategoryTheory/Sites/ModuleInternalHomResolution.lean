@@ -67,11 +67,11 @@ theorem extVanishes_of_isFinitePresentationLocallyConstant (G : Sheaf K (ModuleC
     (hG : IsFinitePresentationLocallyConstantModuleSheaf K A G)
     (hω : IsLocallyConstantInjective K A ω) : ExtVanishes K A J G := by
   intro n hn
-  refine Sheaf.isZero_of_forall_isZero_sections _ fun U => ?_
+  refine CategoryTheory.Sheaf.isZero_of_forall_isZero_sections _ fun U => ?_
   obtain ⟨I, V, f, hf, hV⟩ := hG U
   obtain ⟨I', W, g, hg, hW⟩ := hω U
   obtain ⟨Kk, Z, p, hp⟩ := (Sieve.ofArrows V f ⊓ Sieve.ofArrows W g).exists_eq_ofArrows
-  refine Sheaf.isZero_sections_of_isZero_sections_of_covering _ (Presieve.ofArrows Z p)
+  refine CategoryTheory.Sheaf.isZero_sections_of_isZero_sections_of_covering _ (Presieve.ofArrows Z p)
     (by change Sieve.ofArrows Z p ∈ K U; rw [← hp]; exact K.intersection_covering hf hg) ?_
   rintro _ _ ⟨k⟩
   have hk : (Sieve.ofArrows V f ⊓ Sieve.ofArrows W g) (p k) := by

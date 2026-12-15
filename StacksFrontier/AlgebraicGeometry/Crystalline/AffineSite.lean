@@ -73,9 +73,10 @@ homomorphism.
 * [Stacks Project, Tag 07HN](https://stacks.math.columbia.edu/tag/07HN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -90,7 +91,7 @@ is nilpotent in `C`. -/
   /-- The primality hypothesis on `p`. -/
   [prime : Fact p.Prime]
   /-- The divided power ring `(A, I, γ)`. -/
-  A : _root_.DividedPowerRing.{u}
+  A : DividedPowerRing.{u}
   /-- The target of the fixed ring map from `A`. -/
   C : Type v
   /-- The commutative ring structure on `C`. -/
@@ -112,7 +113,7 @@ crystalline situation. -/
 @[stacks 07HM "divided power thickenings and CRIS(C/A)"]
 public structure DividedPowerThickening (S : AffineCrystallineSituation.{u, v}) where
   /-- The divided power ring `(B, J, δ)`. -/
-  ring : _root_.DividedPowerRing.{w}
+  ring : DividedPowerRing.{w}
   /-- The divided power morphism `(A, I, γ) → (B, J, δ)`. -/
   fromBase : DividedPowers.DPMorphism S.A.dividedPowers ring.dividedPowers
   /-- The fixed prime is nilpotent in `B`. -/
@@ -281,7 +282,7 @@ private lemma quotientPiRingEquiv_mk {ι : Type*} {R : ι → Type*}
 
 /-- The product of the underlying divided power rings of a family of thickenings. -/
 private noncomputable def piRing {ι : Type w} {S : AffineCrystallineSituation.{u, v}}
-    (X : ι → DividedPowerThickening.{u, v, w} S) : _root_.DividedPowerRing.{w} where
+    (X : ι → DividedPowerThickening.{u, v, w} S) : DividedPowerRing.{w} where
   carrier := ∀ i, (X i).ring
   ideal := Ideal.pi (fun i => (X i).ring.ideal)
   dividedPowers := piDividedPowers (fun i => (X i).ring.ideal)
@@ -289,7 +290,7 @@ private noncomputable def piRing {ι : Type w} {S : AffineCrystallineSituation.{
 
 /-- The divided power map into a product induced by a family of maps into the factors. -/
 private noncomputable def piLiftRing {ι : Type w} {S : AffineCrystallineSituation.{u, v}}
-    {X : ι → DividedPowerThickening.{u, v, w} S} {A : _root_.DividedPowerRing}
+    {X : ι → DividedPowerThickening.{u, v, w} S} {A : DividedPowerRing}
     (g : ∀ i, _root_.DividedPowers.DPMorphism A.dividedPowers (X i).ring.dividedPowers) :
     _root_.DividedPowers.DPMorphism A.dividedPowers (piRing X).dividedPowers := by
   classical
@@ -554,3 +555,4 @@ end DividedPowerThickening
 end Crystalline
 
 end
+end Stacks

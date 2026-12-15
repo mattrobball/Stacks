@@ -54,6 +54,7 @@ the comparison of de Rham complexes of sections needs.  No tag attribute is plac
 * [Stacks Project, Lemma 60.5.6, Tag 07HP](https://stacks.math.columbia.edu/tag/07HP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,12 +65,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite DividedPowers Simplicial
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.DividedPowers Simplicial
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (T : Situation07MW S) [IsAffine T.Y]
@@ -122,7 +124,7 @@ abbrev levelRingHom (e : ℕ) :
 def levelEnvelopeRingHom (e : ℕ) (he : T.levelBound ≤ e) :
     (presTowerFormsData (affineSituation S T.primeNilpotentX)
         (wholeSpacePresentation S T.primeNilpotentX) 0).ring →+*
-      AdicCompletion (pAdicIdeal (A :=
+      AdicCompletion (DividedPowers.pAdicIdeal (A :=
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object)
         T.affineCrystallineSituation.p)
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object :=
@@ -142,14 +144,14 @@ theorem levelEnvelopeRingHom_of (e : ℕ) (he : T.levelBound ≤ e)
 theorem levelEnvelopeRingHom_algebraMap (e : ℕ) (he : T.levelBound ≤ e)
     (a : (T.affineCrystallineSituation.A : Type u)) :
     T.levelEnvelopeRingHom e he (algebraMap _ (AdicCompletion
-      (pAdicIdeal (A := (wsEnvelope T.primeNilpotentX 0 : Type u)) S.p)
+      (DividedPowers.pAdicIdeal (A := (wsEnvelope T.primeNilpotentX 0 : Type u)) S.p)
       (wsEnvelope T.primeNilpotentX 0)) a) =
-      algebraMap _ (AdicCompletion (pAdicIdeal (A :=
+      algebraMap _ (AdicCompletion (DividedPowers.pAdicIdeal (A :=
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object)
         T.affineCrystallineSituation.p)
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object) a := by
   have h0 : algebraMap (T.affineCrystallineSituation.A : Type u) (AdicCompletion
-      (pAdicIdeal (A := (wsEnvelope T.primeNilpotentX 0 : Type u)) S.p)
+      (DividedPowers.pAdicIdeal (A := (wsEnvelope T.primeNilpotentX 0 : Type u)) S.p)
       (wsEnvelope T.primeNilpotentX 0)) a =
       AdicCompletion.of _ _ (algebraMap (T.affineCrystallineSituation.A : Type u)
         (wsEnvelope T.primeNilpotentX 0) a) := by
@@ -173,13 +175,13 @@ theorem levelEnvelopeRingHom_algebraMap (e : ℕ) (he : T.levelBound ≤ e)
 /-- **The envelope map `a : D → D'` of `ψ`**, as a morphism of `A`-algebras. -/
 def levelEnvelopeMap (e : ℕ) (he : T.levelBound ≤ e) :
     AdicCompletion
-        (pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S T.primeNilpotentX)
+        (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S T.primeNilpotentX)
           (wholeSpacePresentation S T.primeNilpotentX) 0).object)
           (affineSituation S T.primeNilpotentX).p)
         (tensorPowerEnvelope (affineSituation S T.primeNilpotentX)
           (wholeSpacePresentation S T.primeNilpotentX) 0).object →ₐ[
         (affineSituation S T.primeNilpotentX).A]
-      AdicCompletion (pAdicIdeal (A :=
+      AdicCompletion (DividedPowers.pAdicIdeal (A :=
         (presentationEnvelope (affineSituation S T.primeNilpotentX) T.liftingPresentation).object)
         (affineSituation S T.primeNilpotentX).p)
         (presentationEnvelope (affineSituation S T.primeNilpotentX) T.liftingPresentation).object :=
@@ -188,7 +190,7 @@ def levelEnvelopeMap (e : ℕ) (he : T.levelBound ≤ e) :
 
 /-- The envelope map is the ring map `levelEnvelopeRingHom`. -/
 theorem levelEnvelopeMap_apply (e : ℕ) (he : T.levelBound ≤ e)
-    (x : AdicCompletion (pAdicIdeal (A := (wsEnvelope T.primeNilpotentX 0 : Type u)) S.p)
+    (x : AdicCompletion (DividedPowers.pAdicIdeal (A := (wsEnvelope T.primeNilpotentX 0 : Type u)) S.p)
       (wsEnvelope T.primeNilpotentX 0)) :
     T.levelEnvelopeMap e he x = T.levelEnvelopeRingHom e he x :=
   rfl
@@ -207,7 +209,7 @@ theorem isDPMorphism_levelEnvelopeMap (e : ℕ) (he : T.levelBound ≤ e) :
           T.surjective_liftingPresentation))
       (T.levelEnvelopeMap e he).toRingHom := by
   have hsymm : T.completedEnvelopeEquiv.symm.toRingEquiv.toRingHom =
-      (completionDPMorphism _
+      (DividedPowers.completionDPMorphism _
         (presentationEnvelope T.affineCrystallineSituation
           T.liftingPresentation).object.dividedPowers
         T.affineCrystallineSituation.p (presentationEnvelope_prime_nilpotent
@@ -225,7 +227,7 @@ theorem isDPMorphism_levelEnvelopeMap (e : ℕ) (he : T.levelBound ≤ e) :
       T.completedEnvelopeEquiv.symm.toRingEquiv.toRingHom.comp
         ((T.levelSectionsMap e he).comp (T.levelRingHom e)) := rfl
   rw [h, hsymm]
-  exact ((completionDPMorphism _ _ _ _).isDPMorphism.comp _
+  exact ((DividedPowers.completionDPMorphism _ _ _ _).isDPMorphism.comp _
     T.isDPMorphism_envelopeEquiv_symm).comp _
     ((T.isDPMorphism_levelSectionsMap e he).comp _ hred)
 
@@ -319,3 +321,4 @@ theorem quasiIso_baseChangeHom_levelEnvelopeMap (Fc : QuasiCoherentCrystal S) (e
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 
 end
+end Stacks

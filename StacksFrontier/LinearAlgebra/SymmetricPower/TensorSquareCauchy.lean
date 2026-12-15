@@ -39,6 +39,7 @@ when `E` and `F` are free. No hypothesis on `2` is made.
 * [Stacks Project, Tag 0FEJ](https://stacks.math.columbia.edu/tag/0FEJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -528,3 +529,4 @@ theorem cauchyα_injective [Module.Free S E] [Module.Free S F] :
 end SymPow
 
 end
+end Stacks

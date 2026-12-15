@@ -29,15 +29,17 @@ for the degree of an invertible sheaf.
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The alternating sum of the dimensions of cohomology vanishing above degree one.** If
 `Hᵐ(X, ℱ) = 0` for every `m ≥ 2` then `∑ₘ (-1)ᵐ dim Hᵐ(X, ℱ) = dim H⁰(X, ℱ) - dim H¹(X, ℱ)`. -/
@@ -59,7 +61,7 @@ theorem finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero (F : X.M
     simp [hz m hn] at hm
 
 /-- **The Euler characteristic of a sheaf with cohomology only in degrees zero and one.** -/
-theorem eulerCharacteristic_eq_sub_of_isZero [IsProper f] (F : X.Modules) [F.IsCoherent]
+theorem eulerCharacteristic_eq_sub_of_isZero [AlgebraicGeometry.IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hvan : ∀ m, 2 ≤ m → IsZero (cohomologyOverField k f F m)) :
     eulerCharacteristic k f F =
       (Module.finrank k (cohomologyOverField k f F 0) : ℤ) -
@@ -68,14 +70,14 @@ theorem eulerCharacteristic_eq_sub_of_isZero [IsProper f] (F : X.Modules) [F.IsC
 
 /-- **The Euler characteristic is at most the dimension of `H⁰`** when the cohomology vanishes
 above degree one. -/
-theorem eulerCharacteristic_le_finrank_cohomologyOverField_zero [IsProper f] (F : X.Modules)
-    [F.IsCoherent] (hvan : ∀ m, 2 ≤ m → IsZero (cohomologyOverField k f F m)) :
+theorem eulerCharacteristic_le_finrank_cohomologyOverField_zero [AlgebraicGeometry.IsProper f] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (hvan : ∀ m, 2 ≤ m → IsZero (cohomologyOverField k f F m)) :
     eulerCharacteristic k f F ≤ (Module.finrank k (cohomologyOverField k f F 0) : ℤ) := by
   rw [eulerCharacteristic_eq_sub_of_isZero k f F hvan]
   simp
 
 /-- **The degree of an invertible sheaf on a curve in terms of `h⁰` and `h¹`.** -/
-theorem invertibleCurveDegree_eq_sub_of_isZero [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem invertibleCurveDegree_eq_sub_of_isZero [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hvanL : ∀ m, 2 ≤ m → IsZero (cohomologyOverField k f L m))
     (hvanO : ∀ m, 2 ≤ m →
@@ -94,3 +96,4 @@ theorem invertibleCurveDegree_eq_sub_of_isZero [IsProper f] (hdim : topologicalK
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -134,9 +134,10 @@ of `StacksFrontier.AlgebraicGeometry.Intersection.Projections.MovingLemmaFixedPo
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -202,7 +203,7 @@ public theorem exists_isOpen_forall_closedPoint_line_moving_of_codimension [Nont
             (X : Set (projectiveSpaceOfModule k V)) →
         (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈ B)
     (hBid : identityParameterPoint k V ∉ B)
-    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (BT : ι → Set (projectiveSpaceOfModule k (ParameterModule k V)))
     (hBT : ∀ i, IsClosed (BT i)) (hBTne : ∀ i, BT i ≠ Set.univ)
     (hBTbad : ∀ (i) (p : ClosedPoints k (ParameterModule k V)),
@@ -265,3 +266,4 @@ public theorem exists_isOpen_forall_closedPoint_line_moving_of_codimension [Nont
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

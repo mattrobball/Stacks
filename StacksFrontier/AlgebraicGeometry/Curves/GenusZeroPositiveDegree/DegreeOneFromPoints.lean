@@ -44,40 +44,42 @@ subgroup of `ℤ` (degree is additive in tensor products and negated by inverses
 * [Stacks Project, Tag 0AYX](https://stacks.math.columbia.edu/tag/0AYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Invertible (tensorPowerModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The reduced closed point `{x}` has `dim_k Γ({x}, 𝒪) = [κ(x) : k]`.** The reduced closed
 subscheme on a closed point is integral with a single point, so its global sections are its
 residue field there, which the closed immersion identifies with `κ(x)`. Both `k`-structures
 come from the structure morphism. -/
 theorem finrank_globalSections_vanishingIdeal_singleton {x : X} (hx : IsClosed ({x} : Set X)) :
-    letI : Algebra k Γ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subscheme,
-        ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫
-          ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subschemeι ≫
+    letI : Algebra k Γ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subscheme,
+        ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+          ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subschemeι ≫
             f).appTop).hom.toAlgebra
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-    Module.finrank k Γ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subscheme,
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    Module.finrank k Γ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subscheme,
         ⊤) = Module.finrank k (X.residueField x) := by
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hIdef
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hIdef
   set ι := I.subschemeι with hιdef
   have hcl : (⟨{x}, hx⟩ : Closeds X) = Closeds.closure ({x} : Set X) :=
     Closeds.ext hx.closure_eq.symm
-  have : IsIntegral I.subscheme := by
+  have : AlgebraicGeometry.IsIntegral I.subscheme := by
     rw [hIdef, hcl]
     infer_instance
   have hrange : Set.range ι = {x} := by
-    rw [hιdef, Scheme.IdealSheafData.range_subschemeι, hIdef,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [hιdef, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hIdef,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have : Subsingleton I.subscheme := ⟨fun a b => by
     have ha : ι a ∈ Set.range ι := ⟨a, rfl⟩
@@ -88,9 +90,9 @@ theorem finrank_globalSections_vanishingIdeal_singleton {x : X} (hx : IsClosed (
   have : IsIso (I.subscheme.Γevaluation z) :=
     Stacks.Chow.isIso_Γevaluation_of_isIntegral_of_subsingleton z
   let algΓ : Algebra k Γ(I.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (ι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (ι ≫ f).appTop).hom.toAlgebra
   let algZ : Algebra k (I.subscheme.residueField z) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (ι ≫ f).appTop ≫ I.subscheme.Γevaluation z).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (ι ≫ f).appTop ≫ I.subscheme.Γevaluation z).hom.toAlgebra
   -- `Γ(Z, 𝒪) ≅ κ(z)`, `k`-linearly
   have h1 : Module.finrank k Γ(I.subscheme, ⊤) =
       Module.finrank k (I.subscheme.residueField z) := by
@@ -101,24 +103,24 @@ theorem finrank_globalSections_vanishingIdeal_singleton {x : X} (hx : IsClosed (
   -- `κ(x) ≅ κ(z)` along the closed immersion, `k`-linearly
   have key : ∀ (y : X) (hy : ι z = y),
       let : Algebra k (X.residueField y) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation y).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation y).hom.toAlgebra
       Module.finrank k (X.residueField y) = Module.finrank k (I.subscheme.residueField z) := by
     rintro y rfl
     let : Algebra k (X.residueField (ι z)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (ι z)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (ι z)).hom.toAlgebra
     let e : X.residueField (ι z) ≃ₐ[k] I.subscheme.residueField z :=
       AlgEquiv.ofCommutes (RingEquiv.ofBijective (ι.residueFieldMap z).hom
         (Stacks.Chow.bijective_residueFieldMap_of_isClosedImmersion ι z))
         fun c => by
           change (ι.residueFieldMap z).hom (X.Γevaluation (ι z)
-              (f.appTop ((Scheme.ΓSpecIso (.of k)).inv c))) =
-            I.subscheme.Γevaluation z ((ι ≫ f).appTop ((Scheme.ΓSpecIso (.of k)).inv c))
-          rw [Scheme.Γevaluation_naturality_apply, Scheme.Hom.comp_appTop]
+              (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c))) =
+            I.subscheme.Γevaluation z ((ι ≫ f).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c))
+          rw [AlgebraicGeometry.Scheme.Γevaluation_naturality_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop]
           rfl
     exact e.toLinearEquiv.finrank_eq
   exact h1.trans (key x hz).symm
 
-variable [IsCurve k f] [IsProper f]
+variable [IsCurve k f] [AlgebraicGeometry.IsProper f]
 
 /-- **`deg 𝒪_X(x) = [κ(x) : k]`** for a closed point `x` of a proper curve which is an effective
 Cartier divisor: the canonical section of `𝒪_X(x)` is regular with zero scheme the reduced point
@@ -126,17 +128,17 @@ Cartier divisor: the canonical section of `𝒪_X(x)` is regular with zero schem
 theorem invertibleCurveDegree_modulesInvertibleSheaf_vanishingIdeal_singleton
     (hdim : topologicalKrullDim X ≤ 1) {x : X} (hx : IsClosed ({x} : Set X))
     [Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))] :
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))] :
     letI : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
         (Stacks.Divisors.modulesInvertibleSheaf
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))) :=
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))) :=
       Stacks.Divisors.isInvertible_invertibleSheaf _
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     invertibleCurveDegree k f hdim (Stacks.Divisors.modulesInvertibleSheaf
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))) =
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))) =
       Module.finrank k (X.residueField x) := by
-  set D := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hDdef
+  set D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hDdef
   set L := Stacks.Divisors.modulesInvertibleSheaf D
   set s := Stacks.Divisors.canonicalSections D
   have : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
@@ -158,10 +160,10 @@ theorem invertibleCurveDegree_modulesInvertibleSheaf_vanishingIdeal_singleton
   have hz : zeroScheme X L (s.eval (op ⊤)) = D := Stacks.Divisors.zeroScheme_canonicalSections D
   have key : ∀ I : X.IdealSheafData, I = D →
       (let : Algebra k Γ(I.subscheme, ⊤) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ f).appTop).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ f).appTop).hom.toAlgebra
       Module.finrank k Γ(I.subscheme, ⊤)) =
       let : Algebra k (X.residueField x) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Module.finrank k (X.residueField x) := by
     rintro I rfl
     exact finrank_globalSections_vanishingIdeal_singleton f hx
@@ -208,18 +210,18 @@ theorem exists_invertibleCurveDegree_eq_one_of_gcd (hdim : topologicalKrullDim X
     (x : Fin n → X) (hx : ∀ i, IsClosed ({x i} : Set X))
     (hnorm : ∀ i, IsIntegrallyClosed (X.presheaf.stalk (x i)))
     (hgcd : Finset.univ.gcd (fun i => letI : Algebra k (X.residueField (x i)) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
       Module.finrank k (X.residueField (x i))) = 1) :
     ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
       invertibleCurveDegree k f hdim L = 1 := by
   set d : Fin n → ℕ := fun i => let : Algebra k (X.residueField (x i)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
     Module.finrank k (X.residueField (x i)) with hd
   let H := invertibleCurveDegreeSubgroup f hdim
   have hmem : ∀ i, (d i : ℤ) ∈ H := by
     intro i
     have : Stacks.Divisors.IsEffectiveCartierDivisor
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x i}, hx i⟩ : Closeds X)) :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x i}, hx i⟩ : Closeds X)) :=
       ((isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f (hx i)).out 2 4).mp
         (IsNormalRing.of_isIntegrallyClosed _)
     exact ⟨_, Stacks.Divisors.isInvertible_invertibleSheaf _,
@@ -240,3 +242,4 @@ theorem exists_invertibleCurveDegree_eq_one_of_gcd (hdim : topologicalKrullDim X
 end AlgebraicGeometry
 
 end
+end Stacks

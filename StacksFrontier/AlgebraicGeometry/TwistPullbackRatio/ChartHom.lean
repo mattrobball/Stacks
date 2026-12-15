@@ -42,12 +42,12 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 /-- Pulling a section back is semilinear: the pullback of `r • a` is `f.appLE U V h r` times the
 pullback of `a`. -/
-public theorem pullbackSection_smul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_smul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
     (U : X.Opens) (V : Y.Opens) (h : V ≤ f ⁻¹ᵁ U) (r : Γ(X, U)) (a : Γ(F, U)) :
-    pullbackSection f F U V h (r • a) =
+    Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F U V h (r • a) =
       (((Scheme.Modules.pullback f).obj F).smul (f.appLE U V h r)).asHom.hom
-        (pullbackSection f F U V h a) := by
-  have hps : ∀ b : Γ(F, U), pullbackSection f F U V h b =
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F U V h a) := by
+  have hps : ∀ b : Γ(F, U), Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F U V h b =
       ((Scheme.Modules.pullback f).obj F).presheaf.map (homOfLE h).op
         (Stacks.TwistPullbackRatio.pbSec f F U b) := fun _ ↦ rfl
   rw [hps, hps, Stacks.TwistPullbackRatio.pbSec_smul, Scheme.Modules.map_smul,
@@ -56,10 +56,10 @@ public theorem pullbackSection_smul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modu
 
 /-- A section over `U` restricted to a smaller open `U'` and then pulled back to `V ≤ f⁻¹U'` is
 the pullback of the original section to `V`. -/
-public theorem pullbackSection_res {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_res {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
     {U U' : X.Opens} (hU : U' ≤ U) (V : Y.Opens) (h : V ≤ f ⁻¹ᵁ U') (a : Γ(F, U)) :
-    pullbackSection f F U' V h (F.presheaf.map (homOfLE hU).op a) =
-      pullbackSection f F U V (h.trans ((Opens.map f.base).map (homOfLE hU)).le) a := by
+    Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F U' V h (F.presheaf.map (homOfLE hU).op a) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F U V (h.trans ((Opens.map f.base).map (homOfLE hU)).le) a := by
   have hnat : ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U')
         (F.presheaf.map (homOfLE hU).op a) =
       ((Scheme.Modules.pullback f).obj F).presheaf.map
@@ -104,23 +104,23 @@ times the pullback of the degree-one section of `q`. -/
 theorem pullbackSection_degreeSection_eq_smul {Y : Scheme.{u}} {p q : S} (hp : p ∈ 𝒮 1)
     (hq : q ∈ 𝒮 1) (g : Y ⟶ AlgebraicGeometry.Proj 𝒮)
     (hg : g ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒮 q = ⊤) :
-    Scheme.Modules.pullbackSection g (O1 𝒮) (AlgebraicGeometry.Proj.basicOpen 𝒮 q) ⊤ hg.ge
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g (O1 𝒮) (AlgebraicGeometry.Proj.basicOpen 𝒮 q) ⊤ hg.ge
         ((O1 𝒮).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (degreeSection 𝒮 1 ⟨p, hp⟩)) =
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨p, hp⟩)) =
       (((Scheme.Modules.pullback g).obj (O1 𝒮)).smul
             ((Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv 𝒮 hq Nat.one_pos Y
               ⟨g, hg⟩).hom (Away.mk 𝒮 hq 1 p (by simpa using hp)))).asHom.hom
-        (Scheme.Modules.pullbackSection g (O1 𝒮) (AlgebraicGeometry.Proj.basicOpen 𝒮 q) ⊤ hg.ge
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (O1 𝒮) (AlgebraicGeometry.Proj.basicOpen 𝒮 q) ⊤ hg.ge
           ((O1 𝒮).presheaf.map
             (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-            (degreeSection 𝒮 1 ⟨q, hq⟩))) := by
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨q, hq⟩))) := by
   have hscal := congrArg
     (fun φ : CommRingCat.of (HomogeneousLocalization.Away 𝒮 q) ⟶ Γ(Y, ⊤) ↦
       φ.hom (Away.mk 𝒮 hq 1 p (by simpa using hp)))
     (Stacks.AlgebraicGeometry.ProjAwayChartFactor.chartHomEquiv_apply 𝒮 hq Nat.one_pos hg)
   dsimp only at hscal
-  rw [degreeSection_res_eq 𝒮 hp hq, Scheme.Modules.pullbackSection_smul, hscal]
+  rw [degreeSection_res_eq 𝒮 hp hq, AlgebraicGeometry.Scheme.Modules.pullbackSection_smul, hscal]
   rfl
 
 end Stacks.TwistPullbackRatio

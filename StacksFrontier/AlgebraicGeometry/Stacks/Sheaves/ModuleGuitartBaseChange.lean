@@ -39,11 +39,13 @@ This is the degree-zero part of **Stacks 075H**, in the generality of a Guitart 
   isomorphism `g⁻¹ Rⁱf_* ℱ ≅ Rⁱb_* a⁻¹ℱ` on higher direct images.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [Abelian C] [Abelian D] [Abelian E]
@@ -65,6 +67,7 @@ noncomputable def rightDerivedObjIsoOfComp [EnoughInjectives C] [EnoughInjective
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w m v' w'
 
@@ -130,13 +133,13 @@ end Presheaf
 
 section Sheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒵 𝒳 𝒴' 𝒴 : Type (u + 1)} [Category.{u} 𝒵] [Category.{u} 𝒳] [Category.{u} 𝒴']
   [Category.{u} 𝒴]
   (pZ : 𝒵 ⥤ BigFppfOver B S hS) (pX : 𝒳 ⥤ BigFppfOver B S hS)
   (pY' : 𝒴' ⥤ BigFppfOver B S hS) (pY : 𝒴 ⥤ BigFppfOver B S hS)
-  (hpZ : pZ.IsFiberedInGroupoids) (hpX : pX.IsFiberedInGroupoids)
-  (hpY' : pY'.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
+  (hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ)) (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX))
+  (hpY' : (CategoryTheory.Functor.IsFiberedInGroupoids pY')) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
   (a : 𝒵 ⥤ 𝒳) (b : 𝒵 ⥤ 𝒴') (f : 𝒳 ⥤ 𝒴) (g : 𝒴' ⥤ 𝒴)
   (ha : a ⋙ pX = pZ) (hb : b ⋙ pY' = pZ) (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pY')
   (w : TwoSquare a b f g)
@@ -297,11 +300,11 @@ noncomputable def moduleHigherDirectImageGuitartBaseChangeIso [a.Faithful] [HasE
   let Pb := moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS pZ pY' hpZ hpY' b hb τ hτ
   let Lg := modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS pY' pY hpY' hpY g hg τ hτ
   let La := modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS pZ pX hpZ hpX a ha τ hτ
-  exact ((Functor.rightDerivedCompIso Pf Lg i).app F).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso
+  exact ((CategoryTheory.Functor.rightDerivedCompIso Pf Lg i).app F).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (moduleSheafGuitartBaseChangeIso B S hS pZ pX pY' pY hpZ hpX hpY' hpY a b f g ha hb hf hg w
         τ hτ hw) i).app F ≪≫
-    (Functor.rightDerivedObjIsoOfComp La Pb (La ⋙ Pb)
+    (CategoryTheory.Functor.rightDerivedObjIsoOfComp La Pb (La ⋙ Pb)
       (fun I hI => injective_modulePullback_obj_succ B S hS pZ pX hpZ hpX a ha τ hτ I hI)
       (Iso.refl _) F i).symm
 
@@ -310,3 +313,4 @@ end Sheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

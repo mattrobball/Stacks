@@ -77,7 +77,9 @@ abbrev topDirectImageTensorFunctor : Y.Modules ⥤ Y.Modules :=
   Scheme.Modules.pullback f ⋙
     (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F ⋙
-      (Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)
+      (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+        inferInstance inferInstance inferInstance (Scheme.Modules.pushforward f)
+        (inferInstanceAs (Scheme.Modules.pushforward f).Additive) inferInstance (n : ℤ))
 
 /-- The source functor takes `G` to the tensor sheaf of [Stacks, Tag 01CB]. -/
 theorem topDirectImageTensorLeftFunctor_obj (G : Y.Modules) :
@@ -102,7 +104,9 @@ theorem higherDirectImageTensorNatTrans_naturality {G G' : Y.Modules} (ψ : G �
       ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj (topDirectImage f F n)).map ψ) ≫
       higherDirectImageTensorMap f F G' n =
     higherDirectImageTensorMap f F G n ≫
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+      (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+        inferInstance inferInstance inferInstance (Scheme.Modules.pushforward f)
+        (inferInstanceAs (Scheme.Modules.pushforward f).Additive) inferInstance (n : ℤ)).map
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).map
             ((Scheme.Modules.pullback f).map ψ)))
@@ -143,13 +147,17 @@ which quantifies over the module on the base; it is the one value of that module
 conclusion holds with no hypothesis whatever, and it is the base case the source's
 Eilenberg-Watts argument propagates from. -/
 def topDirectImageTensorComparisonUnitModule :
-    { e : ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    { e : (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+        inferInstance inferInstance inferInstance (Scheme.Modules.pushforward f)
+        (inferInstanceAs (Scheme.Modules.pushforward f).Additive) inferInstance (n : ℤ)).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
             ((Scheme.Modules.pullback f).obj (Scheme.unitModule Y)))) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)).obj
+          ((@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+            inferInstance inferInstance inferInstance (Scheme.Modules.pushforward f)
+            (inferInstanceAs (Scheme.Modules.pushforward f).Additive) inferInstance (n : ℤ)).obj F)).obj
             (Scheme.unitModule Y)) //
       IsHigherDirectImageTensorMap f F (Scheme.unitModule Y) n e.inv } :=
   topDirectImageTensorComparisonOfIsIso' f F (Scheme.unitModule Y) n

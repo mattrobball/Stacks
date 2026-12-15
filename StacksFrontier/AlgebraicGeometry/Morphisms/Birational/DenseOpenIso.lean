@@ -37,17 +37,19 @@ the same hypotheses yields a partial isomorphism over the base. The final assert
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 private lemma exists_pairwise_disjoint_generic_opens (T : Type*) [TopologicalSpace T]
     [T0Space T] [Finite (irreducibleComponents T)] :
     ∃ V : genericPoints T → Opens T,
-      (∀ x, x.val ∈ V x) ∧ Pairwise (fun x y ↦ Disjoint (V x) (V y)) := by
+      (∀ x, x.val ∈ V x) ∧ _root_.Pairwise (fun x y ↦ Disjoint (V x) (V y)) := by
   classical
   let C := irreducibleComponents T
   have hC : C.Finite := Set.toFinite _
@@ -78,10 +80,10 @@ private lemma exists_pairwise_disjoint_generic_opens (T : Type*) [TopologicalSpa
         fun e ↦ hxy (genericPoints.component_injective (Subtype.ext e.symm))⟩, hV y hz'⟩)
 
 private lemma exists_dense_opens_of_isOpenImmersion_at_genericPoints
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Finite (irreducibleComponents Y)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [Finite (irreducibleComponents Y)]
     (hf : Set.BijOn f (genericPoints X) (genericPoints Y))
     (hlocal : ∀ x : genericPoints X,
-      ∃ U : X.Opens, x.val ∈ U ∧ IsOpenImmersion (U.ι ≫ f)) :
+      ∃ U : X.Opens, x.val ∈ U ∧ AlgebraicGeometry.IsOpenImmersion (U.ι ≫ f)) :
     ∃ (U : X.Opens) (V : Y.Opens) (hUV : U ≤ f ⁻¹ᵁ V),
       Dense (U : Set X) ∧ Dense (V : Set Y) ∧ IsIso (f.resLE V U hUV) := by
   classical
@@ -91,10 +93,10 @@ private lemma exists_dense_opens_of_isOpenImmersion_at_genericPoints
   let W : genericPoints X → X.Opens := fun x ↦ A x ⊓ f ⁻¹ᵁ V (j x)
   let U : X.Opens := ⨆ x, W x
   have hWU (x) : W x ≤ U := le_iSup W x
-  have hd (T : Scheme.{u}) : Dense (genericPoints T) :=
+  have hd (T : AlgebraicGeometry.Scheme.{u}) : Dense (genericPoints T) :=
     dense_iff_closure_eq.mpr genericPoints.closure
   have hW (x) : x.val ∈ W x := ⟨hA x, hV (j x)⟩
-  have hWf (x) : IsOpenImmersion ((W x).ι ≫ f) := by
+  have hWf (x) : AlgebraicGeometry.IsOpenImmersion ((W x).ι ≫ f) := by
     have he : (W x).ι ≫ f = X.homOfLE (show W x ≤ A x from inf_le_left) ≫
         ((A x).ι ≫ f) := by simp
     rw [he]; infer_instance
@@ -111,8 +113,8 @@ private lemma exists_dense_opens_of_isOpenImmersion_at_genericPoints
     obtain rfl : i = k := Subtype.ext (hf.injOn i.property k.property (congrArg Subtype.val hj))
     exact Subtype.ext <| congrArg (W i).ι (((W i).ι ≫ f).isOpenEmbedding.injective
       (show ((W i).ι ≫ f) ⟨a.val, hi⟩ = ((W i).ι ≫ f) ⟨b.val, hk⟩ from hab))
-  have hopen : IsOpenImmersion (U.ι ≫ f) := by
-    apply IsOpenImmersion.of_forall_source_exists _ hfU
+  have hopen : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ f) := by
+    apply AlgebraicGeometry.IsOpenImmersion.of_forall_source_exists _ hfU
     intro a
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp a.property
     refine ⟨(W i).toScheme, X.homOfLE (hWU i), inferInstance, ?_, ?_⟩
@@ -127,9 +129,9 @@ private lemma exists_dense_opens_of_isOpenImmersion_at_genericPoints
     intro y hy
     obtain ⟨x, hx, rfl⟩ := hf.surjOn hy
     exact ⟨⟨x, hWU ⟨x, hx⟩ (hW ⟨x, hx⟩)⟩, rfl⟩
-  · have : IsOpenImmersion (f.resLE V' U hUV ≫ V'.ι) := by simpa
-    have : IsOpenImmersion (f.resLE V' U hUV) := IsOpenImmersion.of_comp _ V'.ι
-    apply isIso_of_isOpenImmersion_of_opensRange_eq_top
+  · have : AlgebraicGeometry.IsOpenImmersion (f.resLE V' U hUV ≫ V'.ι) := by simpa
+    have : AlgebraicGeometry.IsOpenImmersion (f.resLE V' U hUV) := AlgebraicGeometry.IsOpenImmersion.of_comp _ V'.ι
+    apply AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top
     apply top_unique
     intro y _
     obtain ⟨x, hx⟩ := y.property
@@ -140,10 +142,10 @@ isomorphism between dense open subschemes, provided that it is locally of finite
 target or locally of finite presentation. -/
 @[stacks 0BAC "dense open isomorphism"]
 public theorem exists_dense_opens_isIso_resLE_of_isBirational
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [Finite (irreducibleComponents X)] [Finite (irreducibleComponents Y)]
     (hf : IsBirational f)
-    (hfin : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f) :
+    (hfin : (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.IsReduced Y) ∨ AlgebraicGeometry.LocallyOfFinitePresentation f) :
     ∃ (U : X.Opens) (V : Y.Opens) (hUV : U ≤ f ⁻¹ᵁ V),
       Dense (U : Set X) ∧ Dense (V : Set Y) ∧ IsIso (f.resLE V U hUV) := by
   apply exists_dense_opens_of_isOpenImmersion_at_genericPoints f hf.bijOn
@@ -158,7 +160,7 @@ public theorem exists_dense_opens_isIso_resLE_of_isBirational
     eqToHom (congrArg (fun z : Y ↦ Y.presheaf.stalk z) hys).symm ≫ f.stalkMap x.val
   let psi : CommRingCat.of (Y.presheaf.stalk s) ⟶ CommRingCat.of (Y.presheaf.stalk y) :=
     eqToHom (congrArg (fun z : Y ↦ Y.presheaf.stalk z) hxs).symm ≫
-      Scheme.Hom.stalkMap (𝟙 Y) y
+      AlgebraicGeometry.Scheme.Hom.stalkMap (𝟙 Y) y
   have : IsIso theta := by
     dsimp [theta]
     infer_instance
@@ -169,12 +171,12 @@ public theorem exists_dense_opens_isIso_resLE_of_isBirational
   have hphiS : phi.comp
       ((f.stalkMap x.val).hom.comp
         (eqToHom (congrArg (fun z : Y ↦ Y.presheaf.stalk z) hys).symm).hom) =
-      (Scheme.Hom.stalkMap (𝟙 Y) y).hom.comp
+      (AlgebraicGeometry.Scheme.Hom.stalkMap (𝟙 Y) y).hom.comp
         (eqToHom (congrArg (fun z : Y ↦ Y.presheaf.stalk z) hxs).symm).hom := by
     change (inv theta ≫ psi).hom.comp theta.hom = psi.hom
     rw [← CommRingCat.hom_comp]
     simp
-  have hext : ∃ (U : Y.Opens) (hyU : y ∈ U) (g : (U : Scheme) ⟶ X)
+  have hext : ∃ (U : Y.Opens) (hyU : y ∈ U) (g : (U : AlgebraicGeometry.Scheme) ⟶ X)
       (_ : g ≫ f = U.ι) (hgx : g ⟨y, hyU⟩ = x.val),
       ((U.stalkIso ⟨y, hyU⟩).hom.hom.comp
           ((g.stalkMap ⟨y, hyU⟩).hom.comp
@@ -192,20 +194,20 @@ public theorem exists_dense_opens_isIso_resLE_of_isBirational
   let k : D.toScheme ⟶ X := a ≫ g
   have hkbase : k ≫ f = D.ι ≫ f := by
     dsimp [k, a]
-    rw [Category.assoc, hgf, Scheme.Hom.resLE_comp_ι]
+    rw [Category.assoc, hgf, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have hfx : D.ι z = x.val := rfl
   have hgx' : k z = x.val := by
     change g (a z) = x.val
     have haz : a z = ⟨y, hyU⟩ := by
       apply Subtype.ext
-      change ((Scheme.Hom.resLE f U D le_rfl) z).val = y
-      rw [Scheme.Hom.coe_resLE_apply]
+      change ((AlgebraicGeometry.Scheme.Hom.resLE f U D le_rfl) z).val = y
+      rw [AlgebraicGeometry.Scheme.Hom.coe_resLE_apply]
     rw [haz, hgx]
   obtain ⟨W, hzW, hW⟩ := exists_open_eq_of_stalkMap_eq
     (D.ι ≫ f) f D.ι k rfl hkbase y z x.val hxy hxy hfx hgx' (by
       have hpt : D.ι z = k z := hfx.trans hgx'.symm
-      have hs := Scheme.Hom.stalkMap_congr (D.ι ≫ f) (k ≫ f) hkbase.symm z z rfl
-      rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at hs
+      have hs := AlgebraicGeometry.Scheme.Hom.stalkMap_congr (D.ι ≫ f) (k ≫ f) hkbase.symm z z rfl
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hs
       have hcompPt : (D.ι ≫ f) z = (k ≫ f) z := hkbase.symm ▸ rfl
       have hs' : f.stalkMap (D.ι z) ≫ D.ι.stalkMap z =
           (Y.presheaf.stalkCongr (.of_eq hcompPt)).hom ≫
@@ -234,11 +236,11 @@ public theorem exists_dense_opens_isIso_resLE_of_isBirational
     dsimp [j, q, k] at hW ⊢
     simpa only [Category.assoc] using hW
   have hjq : j ≫ f = q ≫ U.ι := by rw [hj, Category.assoc, hgf]
-  have : IsOpenImmersion j := by
+  have : AlgebraicGeometry.IsOpenImmersion j := by
     dsimp [j]
     infer_instance
   have hqInj : Function.Injective q := fun v w hvw ↦ j.isOpenEmbedding.injective <| by
-    simpa [hj, Scheme.Hom.comp_apply] using congrArg g hvw
+    simpa [hj, AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg g hvw
   have hqOpen : IsOpenMap q := by
     intro T hT
     have himage : q '' T = g ⁻¹' (j '' T) := by
@@ -250,9 +252,9 @@ public theorem exists_dense_opens_isIso_resLE_of_isBirational
         refine ⟨v, hvT, ?_⟩
         apply U.ι.isOpenEmbedding.injective
         calc
-          U.ι (q v) = f (j v) := by simp only [← Scheme.Hom.comp_apply, hjq]
+          U.ι (q v) = f (j v) := by simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hjq]
           _ = f (g u) := congrArg f hgv
-          _ = U.ι u := by simp only [← Scheme.Hom.comp_apply, hgf]
+          _ = U.ι u := by simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hgf]
     rw [himage]
     exact (j.isOpenEmbedding.isOpenMap T hT).preimage g.continuous
   have hqEmbedding : IsOpenEmbedding q :=
@@ -263,22 +265,22 @@ public theorem exists_dense_opens_isIso_resLE_of_isBirational
       have hi : IsIso ((g ≫ f).stalkMap u) := by
         rw [hgf]
         infer_instance
-      rwa [Scheme.Hom.stalkMap_comp] at hi
+      rwa [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hi
     have hright : IsIso (g.stalkMap u ≫ q.stalkMap v) := by
       have hi : IsIso (j.stalkMap v) := inferInstance
-      rwa [hj, Scheme.Hom.stalkMap_comp] at hi
+      rwa [hj, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hi
     have : IsIso (g.stalkMap u) :=
       isIso_of_isIso_comp_left_and_right (f.stalkMap (g u))
         (g.stalkMap u) (q.stalkMap v)
     exact IsIso.of_isIso_comp_left (g.stalkMap u) (q.stalkMap v)
-  have : IsOpenImmersion q :=
-    IsOpenImmersion.iff_isIso_stalkMap.mpr ⟨hqEmbedding, hqStalk⟩
-  have : IsOpenImmersion ((W.ι ≫ D.ι) ≫ f) := by
+  have : AlgebraicGeometry.IsOpenImmersion q :=
+    AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mpr ⟨hqEmbedding, hqStalk⟩
+  have : AlgebraicGeometry.IsOpenImmersion ((W.ι ≫ D.ι) ≫ f) := by
     rw [hjq]
     infer_instance
   let e : W.toScheme ≅ O.toScheme := D.ι.isoImage W
-  have he : e.hom ≫ O.ι = W.ι ≫ D.ι := Scheme.Hom.isoImage_hom_ι D.ι W
-  convert (inferInstance : IsOpenImmersion (e.inv ≫ ((W.ι ≫ D.ι) ≫ f))) using 1
+  have he : e.hom ≫ O.ι = W.ι ≫ D.ι := AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι D.ι W
+  convert (inferInstance : AlgebraicGeometry.IsOpenImmersion (e.inv ≫ ((W.ι ≫ D.ι) ≫ f))) using 1
   rw [← he]
   simp only [← Category.assoc, Iso.inv_hom_id, Category.id_comp]
   rfl
@@ -289,16 +291,17 @@ compatible with the structure morphisms, i.e. a partial isomorphism over the bas
 (`Scheme.BirationalOver`). The final assertion of [Stacks, Tag 0BAC], phrased with dominant
 rational maps as in [Stacks, Tag 0A20], is `Scheme.dominantBirationalOver_of_isBirational`. -/
 public theorem birationalOver_of_isBirational
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) (f : X ⟶ Y)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) (f : X ⟶ Y)
     [Finite (irreducibleComponents X)] [Finite (irreducibleComponents Y)]
     (hf : IsBirational f) (hfS : f ≫ sY = sX)
-    (hfin : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f) :
-    Scheme.BirationalOver sX sY := by
+    (hfin : (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.IsReduced Y) ∨ AlgebraicGeometry.LocallyOfFinitePresentation f) :
+    AlgebraicGeometry.Scheme.BirationalOver sX sY := by
   obtain ⟨U, V, hUV, hU, hV, hiso⟩ :=
     exists_dense_opens_isIso_resLE_of_isBirational f hf hfin
   let e : U.toScheme ≅ V.toScheme := asIso (f.resLE V U hUV)
   refine ⟨⟨U, hU, V, hV, e⟩, ?_⟩
-  dsimp [Scheme.PartialIso.IsOver, e]
-  rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hfS]
+  dsimp [AlgebraicGeometry.Scheme.PartialIso.IsOver, e]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, hfS]
 
 end AlgebraicGeometry
+end Stacks

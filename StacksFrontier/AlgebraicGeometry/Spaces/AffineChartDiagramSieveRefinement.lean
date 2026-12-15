@@ -26,15 +26,17 @@ of a commuting square over `f` whose chart of `Y` is affine and lies in `T`.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Let `d` be a commuting square of étale scheme charts over `f : X ⟶ Y` whose two charts are
@@ -44,16 +46,16 @@ over `f` whose chart of `Y` is affine and is the source of a member of `T`, and 
 as a square. -/
 theorem exists_affine_chartDiagram_cover_of_sieve (f : X ⟶ Y)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj d.U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj d.V)))
     {T : Sieve d.V} (hT : T ∈ SmallEtale.topology B S hS Y.obj d.V) :
     ∃ (n : ℕ) (d' : Fin n → ChartDiagram B S hS X.obj Y.obj f.hom)
       (a : ∀ i, (d' i).U ⟶ d.U) (k : ∀ i, (d' i).V ⟶ d.V),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj (d' i).U))) ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS Y.obj).obj (d' i).V))) ∧
       (∀ i, T (k i)) ∧
       (∀ i, (SmallEtale.toOver B S hS X.obj).map (a i) ≫ d.g =
@@ -66,16 +68,16 @@ theorem exists_affine_chartDiagram_cover_of_sieve (f : X ⟶ Y)
     comp_preservesLimitsOfShape _ _
   have hgj : chartBaseChangeMap B S hS f d.V (indexOfChartDiagram B S hS f d) = d.g :=
     chartBaseChangeMap_indexOfChartDiagram B S hS f d
-  have hUj : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUj : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj (indexOfChartDiagram B S hS f d).right.unop)) := hU
   refine ⟨n, fun i ↦ pullbackChartDiagram B S hS f (indexOfChartDiagram B S hS f d) (φ i),
     fun i ↦ pullbackIndexChartHom B S hS f (indexOfChartDiagram B S hS f d) (φ i), φ,
     fun i ↦ ?_, hzaff, hzT, fun i ↦ ?_, ?_⟩
-  · have hVi : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  · have hVi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj (z i))) := hzaff i
-    have hVd : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have hVd : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj d.V)) := hV
-    exact IsAffine.of_isPullback
+    exact AlgebraicGeometry.IsAffine.of_isPullback
       (isPullback_pullbackIndexChart B S hS f (indexOfChartDiagram B S hS f d) (φ i))
   · have hfst : (SmallEtale.toOver B S hS X.obj).map (pullbackIndexChartHom B S hS f
           (indexOfChartDiagram B S hS f d) (φ i)) =
@@ -92,7 +94,7 @@ theorem exists_affine_chartDiagram_cover_of_sieve (f : X ⟶ Y)
     refine ⟨fun x ↦ ?_, fun i ↦ etale_toScheme_toOver_map B S hS X.obj _⟩
     obtain ⟨i, v, hv⟩ := (Scheme.ofArrows_mem_etalePrecoverage_iff.mp hzpre).1
       (((BigFppfOver.toScheme B S hS).map d.g).base x)
-    obtain ⟨p, -, hp⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨p, -, hp⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       (isPullback_pullbackIndexChart B S hS f (indexOfChartDiagram B S hS f d) (φ i)) v x
       (by rwa [hgj])
     exact ⟨i, p, hp⟩
@@ -100,3 +102,4 @@ theorem exists_affine_chartDiagram_cover_of_sieve (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

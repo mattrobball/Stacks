@@ -95,15 +95,17 @@ so only colimits are at stake.
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u m
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The restrictions to the slices at the affine étale charts jointly reflect isomorphisms.**
 For an arbitrary sheaf of rings `R` on the small étale site of an algebraic space `F`, a morphism
@@ -120,7 +122,7 @@ theorem isIso_of_isIso_over_affineCharts {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     (R : Sheaf (SmallEtale.topology B S hS F) RingCat.{u})
     {M N : SheafOfModules.{m} R} (φ : M ⟶ N)
     (hφ : ∀ V : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
         IsIso ((SheafOfModules.overFunctor.{m} R V).map φ)) :
     IsIso φ :=
   Stacks.SheafOfModules.isIso_of_isIso_overFunctor_map
@@ -141,9 +143,9 @@ at the structure sheaf, and the quasi-coherence of the module after restriction 
 theorem hasGlobalPresentation_over_affine_chart_directImageAlgebra (f : Y ⟶ X)
     (hf : IsAffineHom B S hS f.hom)
     (G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f))
-    (hG : G.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
-    (SheafOfModules.over G V).HasGlobalPresentation :=
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (V : SmallEtale B S hS X.obj)
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (SheafOfModules.over G V)) :=
   hasGlobalPresentation_over_affine_chart B S hS (structureSharp B S hS f)
     (isQuasicoherentOnSite_restrictScalars_structureRingSheafDirectImage B S hS f hf) G
     ((isQuasicoherentOnSite_restrictScalars_structureSharp_iff B S hS f hf G).2 hG) V hV
@@ -163,14 +165,14 @@ invertibility hypotheses are the conclusions of
 theorem affineDirectImageEquivalence_of_isIso_over_affineCharts (f : Y ⟶ X)
     (hf : IsAffineHom B S hS f.hom)
     (hunit : ∀ G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f),
-      G.IsQuasicoherentOnSite → ∀ V : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → ∀ V : SmallEtale B S hS X.obj,
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
           IsIso ((SheafOfModules.overFunctor.{u}
               (structureRingSheafDirectImage B S hS f) V).map
             ((directImageAlgebraPullbackAdjunction B S hS f).unit.app G)))
-    (hcounit : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, M.IsQuasicoherentOnSite →
+    (hcounit : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, (Stacks.SheafOfModules.IsQuasicoherentOnSite M) →
       ∀ W : SmallEtale B S hS Y.obj,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
           IsIso ((SheafOfModules.overFunctor.{u} (structureRingSheaf B S hS Y) W).map
             ((directImageAlgebraPullbackAdjunction B S hS f).counit.app M))) :
     AffineDirectImageEquivalence B S hS f :=
@@ -184,3 +186,4 @@ theorem affineDirectImageEquivalence_of_isIso_over_affineCharts (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

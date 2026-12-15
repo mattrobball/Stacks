@@ -69,7 +69,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w�
 
 /-- The action of an exact functor on the bounded below derived category: the restriction of
 its action on the unbounded derived category, which preserves boundedness below. -/
-def mapDerivedCategoryPlus : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B :=
+def _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B :=
   DerivedCategory.TStructure.t.plus.lift (DerivedCategory.Plus.ι ⋙ F.mapDerivedCategory) (by
     intro K
     let M := DerivedCategory.Plus.Qh.objPreimage K
@@ -80,18 +80,18 @@ def mapDerivedCategoryPlus : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B :
       (DerivedCategory.Plus.Qh.obj (F.mapHomotopyCategoryPlus.obj M)).property)
 
 /-- The bounded below derived action of an exact functor is induced degreewise. -/
-def mapDerivedCategoryPlusFactorsh :
-    DerivedCategory.Plus.Qh ⋙ F.mapDerivedCategoryPlus ≅
+def _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh :
+    DerivedCategory.Plus.Qh ⋙ (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus F) ≅
       F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh :=
   NatIso.ofComponents (fun K ↦ ObjectProperty.isoMk _ (F.mapDerivedCategoryFactorsh.app K.obj))
     (by intro K L f; ext; exact F.mapDerivedCategoryFactorsh.hom.naturality f.hom)
 
 /-- `mapDerivedCategoryPlusFactorsh` presents the bounded below derived action as a lift of the
 degreewise action along the localization functor. -/
-instance mapDerivedCategoryPlusLifting :
+instance _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusLifting :
     Localization.Lifting DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)
-      (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) F.mapDerivedCategoryPlus :=
-  ⟨F.mapDerivedCategoryPlusFactorsh⟩
+      (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus F) :=
+  ⟨(Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F)⟩
 
 end Exact
 
@@ -102,7 +102,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w�
 
 /-- The unit of the total right derived functor on bounded below derived categories is
 invertible for a functor which preserves homology. -/
-lemma isIso_rightDerivedFunctorPlusUnit_of_preservesHomology [EnoughInjectives A]
+lemma _root_.Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] [F.PreservesHomology] : IsIso F.rightDerivedFunctorPlusUnith := by
   apply Functor.isIso_of_isRightDerivedFunctor_of_inverts
     F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith
@@ -131,7 +131,7 @@ lemma isIso_rightDerivedFunctorPlusUnit_of_preservesHomology [EnoughInjectives A
 /-- Right derivation on bounded below derived categories is compatible with postcomposition by an
 arbitrary functor `G`: `F.rightDerivedFunctorPlus ⋙ G`, with the unit whiskered by `G`, is a right
 derived functor of `F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⋙ G`. -/
-instance isRightDerivedFunctor_postcomp {E : Type*} [Category* E] [EnoughInjectives A]
+instance _root_.Stacks.CategoryTheory.Functor.isRightDerivedFunctor_postcomp {E : Type*} [Category* E] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] (G : DerivedCategory.Plus B ⥤ E) :
     (F.rightDerivedFunctorPlus ⋙ G).IsRightDerivedFunctor
       (Functor.whiskerRight F.rightDerivedFunctorPlusUnith G)
@@ -151,7 +151,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Preadditive A]
 
 /-- The action on bounded below homotopy categories of a natural transformation of additive
 functors. -/
-def mapHomotopyCategoryPlusNatTrans {F G : A ⥤ B} [F.Additive] [G.Additive] (α : F ⟶ G) :
+def _root_.Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans {F G : A ⥤ B} [F.Additive] [G.Additive] (α : F ⟶ G) :
     F.mapHomotopyCategoryPlus ⟶ G.mapHomotopyCategoryPlus where
   app K := ObjectProperty.homMk ((NatTrans.mapHomotopyCategory α (.up ℤ)).app K.obj)
   naturality K L f := by
@@ -160,7 +160,7 @@ def mapHomotopyCategoryPlusNatTrans {F G : A ⥤ B} [F.Additive] [G.Additive] (�
 
 /-- The functor induced on a bounded below homotopy category by the identity functor is
 canonically the identity. -/
-def mapHomotopyCategoryPlusIdComparison (A : Type u₁) [Category.{v₁} A] [Preadditive A] :
+def _root_.Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison (A : Type u₁) [Category.{v₁} A] [Preadditive A] :
     𝟭 (HomotopyCategory.Plus A) ⟶ (𝟭 A).mapHomotopyCategoryPlus := by
   let e : (𝟭 A).mapHomotopyCategory (ComplexShape.up ℤ) ≅
       𝟭 (HomotopyCategory A (ComplexShape.up ℤ)) :=
@@ -188,9 +188,9 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A]
 
 /-- The degreewise adjunction on homotopy categories, restricted to the bounded below full
 subcategories. -/
-def mapHomotopyCategoryPlus [L.Additive] [R.Additive] (adj : L ⊣ R) :
+def _root_.Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus [L.Additive] [R.Additive] (adj : L ⊣ R) :
     L.mapHomotopyCategoryPlus ⊣ R.mapHomotopyCategoryPlus :=
-  (adj.mapHomotopyCategory (ComplexShape.up ℤ)).restrictFullyFaithful
+  ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).restrictFullyFaithful
     (HomotopyCategory.Plus.fullyFaithfulι A) (HomotopyCategory.Plus.fullyFaithfulι B)
     (Iso.refl _) (Iso.refl _)
 
@@ -198,11 +198,11 @@ def mapHomotopyCategoryPlus [L.Additive] [R.Additive] (adj : L ⊣ R) :
 provided the left adjoint preserves homology:
 `L.rightDerivedFunctorPlus ⊣ R.rightDerivedFunctorPlus`. -/
 @[sga "4 V 2.2" "more general"]
-def rightDerivedFunctorPlus [HasDerivedCategory.{w₁} A] [HasDerivedCategory.{w₂} B]
+def _root_.Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlus [HasDerivedCategory.{w₁} A] [HasDerivedCategory.{w₂} B]
     [EnoughInjectives A] [EnoughInjectives B] [L.Additive] [R.Additive] (adj : L ⊣ R)
     [L.PreservesHomology] :
     L.rightDerivedFunctorPlus ⊣ R.rightDerivedFunctorPlus := by
-  letI := L.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+  letI := (Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology L)
   have hα : L.rightDerivedFunctorPlus.IsLeftDerivedFunctor
       (asIso L.rightDerivedFunctorPlusUnith).inv (HomotopyCategory.Plus.quasiIso A) :=
     Functor.isLeftDerivedFunctor_of_inverts _ _ (asIso L.rightDerivedFunctorPlusUnith).symm
@@ -220,7 +220,7 @@ def rightDerivedFunctorPlus [HasDerivedCategory.{w₁} A] [HasDerivedCategory.{w
     intro K
     dsimp
     infer_instance
-  exact adj.mapHomotopyCategoryPlus.derived
+  exact (Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derived
     (HomotopyCategory.Plus.quasiIso A) (HomotopyCategory.Plus.quasiIso B)
     (asIso L.rightDerivedFunctorPlusUnith).inv R.rightDerivedFunctorPlusUnith
 

@@ -30,9 +30,10 @@ This is the local content of [Stacks, Tag 0BQY].
 * [Stacks Project, Tag 0G26](https://stacks.math.columbia.edu/tag/0G26)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CochainComplex HomComplex
 open scoped ExteriorAlgebra
 
 universe u v
@@ -40,6 +41,7 @@ universe u v
 /-! ### Composition of cocycles and Yoneda composition -/
 
 namespace CochainComplex.HomComplex.Cocycle
+open scoped _root_.CochainComplex.HomComplex.Cocycle
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -47,13 +49,14 @@ variable {C : Type*} [Category* C] [Preadditive C]
 shifted morphisms. -/
 theorem equivHomShift_symm_comp {K L M : CochainComplex C ℤ} {a b c : ℤ}
     (x : Cocycle K L a) (y : Cocycle L M b) (h : a + b = c) :
-    equivHomShift.symm (x.comp y h) =
-      ShiftedHom.comp (equivHomShift.symm x) (equivHomShift.symm y) (by omega : b + a = c) := by
-  rw [shiftedHomComp_equivHomShift_symm, AddEquiv.apply_symm_apply]
+    HomComplex.Cocycle.equivHomShift.symm (x.comp y h) =
+      ShiftedHom.comp (HomComplex.Cocycle.equivHomShift.symm x) (HomComplex.Cocycle.equivHomShift.symm y) (by omega : b + a = c) := by
+  rw [HomComplex.Cocycle.shiftedHomComp_equivHomShift_symm, AddEquiv.apply_symm_apply]
 
 end CochainComplex.HomComplex.Cocycle
 
 namespace CategoryTheory.ProjectiveResolution
+open scoped _root_.CategoryTheory.ProjectiveResolution
 
 variable {C : Type*} [Category* C] [Abelian C] [HasExt C]
 
@@ -71,7 +74,7 @@ theorem extEquivCohomologyClass_symm_comp {M N : C} (P : ProjectiveResolution M)
   let := HasDerivedCategory.standard C
   apply Abelian.Ext.homEquiv.injective
   simp only [Abelian.Ext.comp_hom, ProjectiveResolution.extEquivCohomologyClass_symm_mk_hom,
-    Cocycle.equivHomShift_symm_comp, Cocycle.equivHomShift_symm_postcomp]
+    Stacks.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_comp, Cocycle.equivHomShift_symm_postcomp]
   simp only [DerivedCategory.singleFunctorIsoCompQ, Iso.refl_hom, Iso.refl_inv,
     NatTrans.id_app, Category.id_comp]
   rw [ShiftedHom.comp_mk₀_id (C := DerivedCategory C)
@@ -116,7 +119,7 @@ identifications of the terms of `P.cochainComplex` with those of `P.complex`. -/
 theorem degreeOneCochain_v {M : C} (P : ProjectiveResolution M)
     (c : ∀ n, P.complex.X (n + 1) ⟶ P.complex.X n)
     (p q : ℤ) (hpq : p + 1 = q) (n : ℕ) (hq : -(n : ℤ) = q) :
-    (P.degreeOneCochain c).v p q hpq =
+    ((CategoryTheory.ProjectiveResolution.degreeOneCochain P c)).v p q hpq =
       (P.cochainComplexXIso p (n + 1) (by omega)).hom ≫ c n ≫
         (P.cochainComplexXIso q n hq).inv := by
   have hq0 : q ≤ 0 := by omega
@@ -131,15 +134,15 @@ def degreeOneCocycle {M : C} (P : ProjectiveResolution M)
     (c : ∀ n, P.complex.X (n + 1) ⟶ P.complex.X n)
     (hc : ∀ n, c (n + 1) ≫ P.complex.d (n + 1) n + P.complex.d (n + 2) (n + 1) ≫ c n = 0) :
     Cocycle P.cochainComplex P.cochainComplex 1 :=
-  Cocycle.mk (P.degreeOneCochain c) 2 rfl (by
+  Cocycle.mk ((CategoryTheory.ProjectiveResolution.degreeOneCochain P c)) 2 rfl (by
     ext p q hpq
     by_cases hq : q ≤ 0
     · obtain ⟨n, rfl⟩ := Int.exists_eq_neg_ofNat hq
       have hp : p = -((n + 2 : ℕ) : ℤ) := by omega
       subst p
       rw [δ_v 1 2 rfl _ _ _ hpq (-(n + 1)) (-(n + 1)) (by omega) (by omega)]
-      rw [P.degreeOneCochain_v c _ _ _ (n + 1) (by omega),
-        P.degreeOneCochain_v c _ _ _ n rfl,
+      rw [(CategoryTheory.ProjectiveResolution.degreeOneCochain_v P c _ _ _ (n + 1) (by omega)),
+        (CategoryTheory.ProjectiveResolution.degreeOneCochain_v P c _ _ _ n rfl),
         P.cochainComplex_d (-(n + 1)) (-n) (n + 1) n (by omega) rfl,
         P.cochainComplex_d (-((n + 2 : ℕ) : ℤ)) (-(n + 1)) (n + 2) (n + 1) rfl (by omega)]
       simp only [Category.assoc, Iso.inv_hom_id_assoc, Cochain.zero_v]
@@ -157,16 +160,16 @@ theorem degreeOneCocycle_comp_extMk {M N : C} (P : ProjectiveResolution M)
     (hc : ∀ n, c (n + 1) ≫ P.complex.d (n + 1) n + P.complex.d (n + 2) (n + 1) ≫ c n = 0)
     (n : ℕ) (g : P.complex.X n ⟶ N) (hg : P.complex.d (n + 1) n ≫ g = 0)
     (hg' : P.complex.d (n + 2) (n + 1) ≫ c n ≫ g = 0) :
-    (P.extEquivCohomologyClass.symm (.mk ((P.degreeOneCocycle c hc).postcomp P.π'))).comp
+    (P.extEquivCohomologyClass.symm (.mk (((CategoryTheory.ProjectiveResolution.degreeOneCocycle P c hc)).postcomp P.π'))).comp
       (P.extMk g (n + 1) rfl hg) (by omega : 1 + n = n + 1) =
     P.extMk (c n ≫ g) (n + 2) rfl hg' := by
   unfold ProjectiveResolution.extMk
-  rw [P.extEquivCohomologyClass_symm_comp 1 n (by omega)]
+  rw [(CategoryTheory.ProjectiveResolution.extEquivCohomologyClass_symm_comp P 1 n (by omega))]
   congr 2
   apply Cocycle.ext
   apply (Cochain.toSingleEquiv (show -((n + 1 : ℕ) : ℤ) + ((n + 1 : ℕ) : ℤ) = 0 by omega)).injective
   simp only [Cocycle.toSingleMk_coe, Cochain.toSingleEquiv_toSingleMk]
-  change ((P.degreeOneCochain c).comp
+  change (((CategoryTheory.ProjectiveResolution.degreeOneCochain P c)).comp
     (Cochain.toSingleMk ((P.cochainComplexXIso (-n) n rfl).hom ≫ g)
       (show -(n : ℤ) + n = 0 by omega))
       (show (1 : ℤ) + n = ((n + 1 : ℕ) : ℤ) by omega)).v
@@ -174,7 +177,7 @@ theorem degreeOneCocycle_comp_extMk {M N : C} (P : ProjectiveResolution M)
       (HomologicalComplex.singleObjXSelf (.up ℤ) 0 N).hom =
     (P.cochainComplexXIso (-((n + 1 : ℕ) : ℤ)) (n + 1) rfl).hom ≫ c n ≫ g
   rw [Cochain.comp_v _ _ _ _ (-n) _ (by omega) (by omega)]
-  rw [P.degreeOneCochain_v c _ _ _ n rfl]
+  rw [(CategoryTheory.ProjectiveResolution.degreeOneCochain_v P c _ _ _ n rfl)]
   simp [Cochain.toSingleMk_v, Category.assoc]
 
 end CategoryTheory.ProjectiveResolution
@@ -350,9 +353,9 @@ theorem closure_range_ext_comp_eq_top (f : Fin r → R) (hf : IsKoszulRegular f)
       simp only [c, P, seqProjectiveResolution_complex, seqComplex_d]
       exact ofHom_d_comp_ofHom_d_add φ (seqDual f) m
     let β := P.extEquivCohomologyClass.symm
-      (.mk ((P.degreeOneCocycle c hc).postcomp P.π'))
+      (.mk (((CategoryTheory.ProjectiveResolution.degreeOneCocycle P c hc)).postcomp P.π'))
     refine AddSubgroup.subset_closure ⟨⟨β, L n g⟩, ?_⟩
-    apply P.degreeOneCocycle_comp_extMk c hc n (ModuleCat.ofHom g)
+    apply (CategoryTheory.ProjectiveResolution.degreeOneCocycle_comp_extMk P c hc n (ModuleCat.ofHom g))
     · exact seqComplex_d_comp_ofHom_eq_zero f J hfJ n g
     · exact seqComplex_d_comp_ofHom_eq_zero f J hfJ (n + 1) (g.comp (d φ n))
   | zero => simp
@@ -377,3 +380,4 @@ theorem IsRegularLocalRing.closure_range_ext_comp_residueField_eq_top (R : Type 
   exact Koszul.closure_range_ext_comp_eq_top f hreg n rfl
 
 end
+end Stacks

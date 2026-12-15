@@ -106,20 +106,22 @@ model the stalkwise criterion of Stacks 09U9 is stated at.
 * [Stacks Project, Lemma 15.85.9 (Tag 0DJH)](https://stacks.math.columbia.edu/tag/0DJH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-! ### The factorisation of the coefficient map -/
 
@@ -402,3 +404,4 @@ public theorem hasTorAmplitudeCanonical_derivedStalk_relative_iff
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -189,48 +189,48 @@ namespace AlgebraicGeometry.SmallEtale
 
 universe u v r
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] {X Y : B.Scheme} (f : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] {X Y : B.Scheme} (f : X ⟶ Y)
   [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The scalar action on the `Λ`-linear finite-support direct image, read on the underlying
 abelian presheaf, is the action of `f_{p!}` on multiplication by that scalar. -/
-public theorem whiskerRight_presheafModuleSmul_modFiniteSupportPresheaf
-    (F : ModuleSheaf.{u, v, r} B X Λ) (a : Λ) :
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.whiskerRight_presheafModuleSmul_modFiniteSupportPresheaf
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) (a : Λ) :
     Functor.whiskerRight
         (Stacks.ModuleCatLift.presheafModuleSmul.{max (u + 1) v r} Λ
-          ((modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) a)
+          ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) a)
         (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}) =
-      (finiteSupportPushforward.{u, max (u + 1) v r} B f (fun _ => inferInstance)).val.map
+      (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportPushforward.{u, max (u + 1) v r} B f (fun _ => inferInstance)).val.map
         (Stacks.ModuleCatLift.sheafScalarEnd Λ
-          (SmallEtale.topology B X.obj X.property) F a).asHom :=
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F a).asHom :=
   NatTrans.ext (funext fun V => by
-    exact congrArg End.asHom (modFiniteSupportPresheaf_obj_smul.{u, v, r} B Λ f F V a))
+    exact congrArg End.asHom (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf_obj_smul.{u, v, r} B Λ f F V a))
 
 /-- **The direct image with compact support of sheaves of `Λ`-modules is the sheafification of
 the finite-support direct image of sheaves of `Λ`-modules.** The `f_!` of Stacks 0F6R is the
 sheafification of the `f_{p!}` of Stacks 0F6M by definition, and the same holds after lifting
 both to sheaves of `Λ`-modules: the underlying abelian sheaves agree on the nose, and the
 comparison of sheafification with the forgetful functor is `Λ`-linear. -/
-public def fShriekModSheafifyIso (F : ModuleSheaf.{u, v, r} B X Λ) :
-    (fShriekMod.{u, v, r} B Λ f).obj F ≅
-      (presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.fShriekModSheafifyIso (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f).obj F ≅
+      (presheafToSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
           (ModuleCat.{max (u + 1) v r} Λ)).obj
-        ((modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) := by
-  have := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v r} B Y.obj Y.property
-  letI := preservesSheafification_forgetModuleCat.{u, v, r} B Y Λ
+        ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) := by
+  have := Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v r} B Y.obj Y.property
+  letI := Stacks.AlgebraicGeometry.SmallEtale.preservesSheafification_forgetModuleCat.{u, v, r} B Y Λ
   refine Stacks.ModuleCatLift.isoOfScalarEnd.{max (u + 1) v r} Λ
-    (SmallEtale.topology B Y.obj Y.property)
-    (F := (fShriekMod.{u, v, r} B Λ f).obj F)
-    (G := (presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
-      (ModuleCat.{max (u + 1) v r} Λ)).obj ((modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F))
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+    (F := (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f).obj F)
+    (G := (presheafToSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (ModuleCat.{max (u + 1) v r} Λ)).obj ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F))
     (Stacks.ModuleCatLift.sheafifyForgetIso.{max (u + 1) v r} Λ
-      (SmallEtale.topology B Y.obj Y.property)
-      ((modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F)) ?_
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F)) ?_
   intro a V
   have h := Stacks.ModuleCatLift.sheafifyForgetIso_smul.{max (u + 1) v r} Λ
-    (SmallEtale.topology B Y.obj Y.property)
-    ((modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) a
-  rw [whiskerRight_presheafModuleSmul_modFiniteSupportPresheaf.{u, v, r} B Λ f F a] at h
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+    ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) a
+  rw [Stacks.AlgebraicGeometry.SmallEtale.whiskerRight_presheafModuleSmul_modFiniteSupportPresheaf.{u, v, r} B Λ f F a] at h
   exact (congrArg (fun m => m.hom.app V) h).symm
 
 end AlgebraicGeometry.SmallEtale

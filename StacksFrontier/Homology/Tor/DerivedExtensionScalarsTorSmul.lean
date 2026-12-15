@@ -28,15 +28,17 @@ of `Tor_i^R(·, M)` in its *first* variable, at multiplication by `r` on `R'`, a
   carries the ambient `R'`-action to functoriality of `Tor` in its first variable.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Base
 
@@ -115,8 +117,8 @@ theorem leftDerivedHomologyIso_inv_smul_id {R : Type*} [Semiring R] [Linear R D]
         (HomologicalComplex.homologyFunctor D (ComplexShape.down ℕ) i).map
           (r • 𝟙 ((F.mapHomologicalComplex (ComplexShape.down ℕ)).obj P.complex)) := by
   have h := leftDerivedHomologyIso_inv_natTrans (r • 𝟙 F) P i
-  rw [NatTrans.leftDerived_smul_id, NatTrans.app_smul, NatTrans.id_app,
-    NatTrans.mapHomologicalComplex_smul, NatTrans.mapHomologicalComplex_id,
+  rw [CategoryTheory.NatTrans.leftDerived_smul_id, NatTrans.app_smul, NatTrans.id_app,
+    CategoryTheory.NatTrans.mapHomologicalComplex_smul, NatTrans.mapHomologicalComplex_id,
     NatTrans.app_smul, NatTrans.id_app] at h
   exact h
 
@@ -261,3 +263,4 @@ end Chain
 end RingTheory.TorIndependence
 
 end
+end Stacks

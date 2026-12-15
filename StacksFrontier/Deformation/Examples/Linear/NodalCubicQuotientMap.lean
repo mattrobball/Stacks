@@ -46,6 +46,7 @@ localization step, with `hquot` itself, by `bijective_quotientMap_omegaP` (layer
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -93,3 +94,4 @@ theorem surjective_qOneToQuotOmega : Function.Surjective qOneToQuotOmega := by
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

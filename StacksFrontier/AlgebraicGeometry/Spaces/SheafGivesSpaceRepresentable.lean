@@ -66,11 +66,13 @@ Subcanonicity is proved from Stacks 04P2: a covering family of the spaces-étale
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v u₁ u₂
 
@@ -113,7 +115,7 @@ noncomputable def yonedaCorepEquiv (U : C) (H : Sheaf K (Type v)) :
 target site. -/
 theorem yonedaEquiv_yonedaCorepEquiv (U : C) {H : Sheaf K (Type v)}
     (f : F.obj (J.yoneda.obj U) ⟶ H) :
-    K.yonedaEquiv (adj.yonedaCorepEquiv U H f) =
+    K.yonedaEquiv ((Adjunction.yonedaCorepEquiv adj U H f)) =
       pushforwardYonedaEquiv U H (adj.homEquiv _ _ f) := by
   simp only [yonedaCorepEquiv, Equiv.trans_apply]
   exact K.yonedaEquiv.apply_symm_apply _
@@ -121,67 +123,68 @@ theorem yonedaEquiv_yonedaCorepEquiv (U : C) {H : Sheaf K (Type v)}
 /-- `CategoryTheory.Adjunction.yonedaCorepEquiv` is natural in the test sheaf. -/
 theorem yonedaCorepEquiv_comp (U : C) {H H' : Sheaf K (Type v)}
     (f : F.obj (J.yoneda.obj U) ⟶ H) (α : H ⟶ H') :
-    adj.yonedaCorepEquiv U H' (f ≫ α) = adj.yonedaCorepEquiv U H f ≫ α := by
+    (Adjunction.yonedaCorepEquiv adj U H' (f ≫ α)) = (Adjunction.yonedaCorepEquiv adj U H f) ≫ α := by
   apply K.yonedaEquiv.injective
   rw [K.yonedaEquiv_comp, yonedaEquiv_yonedaCorepEquiv, yonedaEquiv_yonedaCorepEquiv,
-    homEquiv_naturality_right, pushforwardYonedaEquiv_comp]
+    Adjunction.homEquiv_naturality_right, pushforwardYonedaEquiv_comp]
 
 /-- **The inverse image of a representable sheaf is representable** (Stacks 04D3 for
 subcanonical sites): a left adjoint `F` of the pushforward along a continuous functor `u`
 carries the sheaf represented by `U` to the sheaf represented by `u(U)`. -/
 noncomputable def yonedaIso (U : C) : F.obj (J.yoneda.obj U) ≅ K.yoneda.obj (u.obj U) where
-  hom := (adj.yonedaCorepEquiv U _).symm (𝟙 _)
-  inv := adj.yonedaCorepEquiv U _ (𝟙 _)
+  hom := ((Adjunction.yonedaCorepEquiv adj U _)).symm (𝟙 _)
+  inv := (Adjunction.yonedaCorepEquiv adj U _ (𝟙 _))
   hom_inv_id := by
-    apply (adj.yonedaCorepEquiv U _).injective
+    apply ((Adjunction.yonedaCorepEquiv adj U _)).injective
     rw [yonedaCorepEquiv_comp, Equiv.apply_symm_apply, Category.id_comp]
   inv_hom_id := by
-    have h := (adj.yonedaCorepEquiv_comp U (𝟙 _) ((adj.yonedaCorepEquiv U _).symm (𝟙 _))).symm
+    have h := ((Adjunction.yonedaCorepEquiv_comp adj U (𝟙 _) (((Adjunction.yonedaCorepEquiv adj U _)).symm (𝟙 _)))).symm
     rwa [Category.id_comp, Equiv.apply_symm_apply] at h
 
 /-- The defining property of `CategoryTheory.Adjunction.yonedaIso`: precomposing with it turns
 the bijection of `CategoryTheory.Adjunction.yonedaCorepEquiv` into the identity. -/
 theorem yonedaCorepEquiv_yonedaIso_hom_comp (U : C) {H : Sheaf K (Type v)}
     (k : K.yoneda.obj (u.obj U) ⟶ H) :
-    adj.yonedaCorepEquiv U H ((adj.yonedaIso U).hom ≫ k) = k := by
+    (Adjunction.yonedaCorepEquiv adj U H (((Adjunction.yonedaIso adj U)).hom ≫ k)) = k := by
   rw [yonedaCorepEquiv_comp]
-  change (adj.yonedaCorepEquiv U _) ((adj.yonedaCorepEquiv U _).symm (𝟙 _)) ≫ k = k
+  change ((Adjunction.yonedaCorepEquiv adj U _)) (((Adjunction.yonedaCorepEquiv adj U _)).symm (𝟙 _)) ≫ k = k
   rw [Equiv.apply_symm_apply, Category.id_comp]
 
 /-- The transpose of `CategoryTheory.Adjunction.yonedaIso` followed by a morphism `k` out of
 `h_{u(U)}` is, on sections over `U`, the element of `k` given by the Yoneda lemma. -/
 theorem pushforwardYonedaEquiv_homEquiv_yonedaIso_hom_comp (U : C) {H : Sheaf K (Type v)}
     (k : K.yoneda.obj (u.obj U) ⟶ H) :
-    pushforwardYonedaEquiv U H (adj.homEquiv _ _ ((adj.yonedaIso U).hom ≫ k)) =
+    pushforwardYonedaEquiv U H (adj.homEquiv _ _ (((Adjunction.yonedaIso adj U)).hom ≫ k)) =
       K.yonedaEquiv k := by
   rw [← yonedaEquiv_yonedaCorepEquiv, yonedaCorepEquiv_yonedaIso_hom_comp]
 
 /-- The transpose of `CategoryTheory.Adjunction.yonedaIso` is, on sections over `U`, the
 tautological section of `h_{u(U)}`. -/
 theorem pushforwardYonedaEquiv_homEquiv_yonedaIso_hom (U : C) :
-    pushforwardYonedaEquiv U _ (adj.homEquiv _ _ (adj.yonedaIso U).hom) = 𝟙 (u.obj U) := by
-  rw [← Category.comp_id (adj.yonedaIso U).hom, pushforwardYonedaEquiv_homEquiv_yonedaIso_hom_comp]
+    pushforwardYonedaEquiv U _ (adj.homEquiv _ _ ((Adjunction.yonedaIso adj U)).hom) = 𝟙 (u.obj U) := by
+  rw [← Category.comp_id ((Adjunction.yonedaIso adj U)).hom, pushforwardYonedaEquiv_homEquiv_yonedaIso_hom_comp]
   rfl
 
 /-- `CategoryTheory.Adjunction.yonedaIso` is natural in the object. -/
 @[reassoc]
 theorem map_yoneda_map_comp_yonedaIso_hom {U U' : C} (g : U ⟶ U') :
-    F.map (J.yoneda.map g) ≫ (adj.yonedaIso U').hom =
-      (adj.yonedaIso U).hom ≫ K.yoneda.map (u.map g) := by
-  apply (adj.yonedaCorepEquiv U _).injective
+    F.map (J.yoneda.map g) ≫ ((Adjunction.yonedaIso adj U')).hom =
+      ((Adjunction.yonedaIso adj U)).hom ≫ K.yoneda.map (u.map g) := by
+  apply ((Adjunction.yonedaCorepEquiv adj U _)).injective
   rw [yonedaCorepEquiv_yonedaIso_hom_comp]
   apply K.yonedaEquiv.injective
-  rw [yonedaEquiv_yonedaCorepEquiv, homEquiv_naturality_left,
+  rw [yonedaEquiv_yonedaCorepEquiv, Adjunction.homEquiv_naturality_left,
     pushforwardYonedaEquiv_yoneda_map_comp, ← yonedaEquiv_yonedaCorepEquiv,
-    ← Category.comp_id (adj.yonedaIso U').hom, yonedaCorepEquiv_yonedaIso_hom_comp,
+    ← Category.comp_id ((Adjunction.yonedaIso adj U')).hom, yonedaCorepEquiv_yonedaIso_hom_comp,
     K.yonedaEquiv_yoneda_map]
   exact Category.comp_id (u.map g)
 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -280,7 +283,7 @@ theorem isSheaf_yoneda_obj (A : SpacesEtale B S hS X) :
   obtain ⟨i, y, hy⟩ := hE (pointsMap B S hS _ ((toSpaces B S hS X).map f).hom pt)
   obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS
     ((IsPullback.of_hasPullback f (E.f i)).map (toSpaces B S hS X))) pt y hy.symm
-  exact ⟨pullback f (E.f i), pullback.fst _ _,
+  exact ⟨Limits.pullback f (E.f i), pullback.fst _ _,
     ⟨_, pullback.snd _ _, E.f i, Presieve.ofArrows.mk i, pullback.condition.symm⟩, w, hw⟩
 
 /-- The spaces-étale topology of an algebraic space is subcanonical. -/
@@ -299,21 +302,21 @@ natural. -/
 theorem pullSection_comp_map {G G' : spacesEtaleSheafCat B S hS Y} (α : G ⟶ G')
     {T' T : AlgebraicSpaces B S hS} (g : T' ⟶ T) (y : T ⟶ Y)
     (s : terminalSpacesEtaleSheaf B S hS T ⟶ (spacesEtaleInverseImage B S hS y).obj G) :
-    LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
+    CategoryTheory.LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
         (fun {_ _} f => spacesEtaleInverseImage B S hS f)
         (fun X => terminalSpacesEtaleSheaf B S hS X)
         (fun X => terminalSpacesEtaleSheaf_isTerminal B S hS X)
         (fun {_ _} f {_} hA => spacesEtaleInverseImage_isTerminal_obj B S hS f hA)
         (fun {_ _ _} f g => spacesEtaleInverseImage_comp B S hS f g) G' g y
         (s ≫ (spacesEtaleInverseImage B S hS y).map α) =
-      LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
+      CategoryTheory.LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
           (fun {_ _} f => spacesEtaleInverseImage B S hS f)
           (fun X => terminalSpacesEtaleSheaf B S hS X)
           (fun X => terminalSpacesEtaleSheaf_isTerminal B S hS X)
           (fun {_ _} f {_} hA => spacesEtaleInverseImage_isTerminal_obj B S hS f hA)
           (fun {_ _ _} f g => spacesEtaleInverseImage_comp B S hS f g) G g y s ≫
         (spacesEtaleInverseImage B S hS (g ≫ y)).map α := by
-  simp only [LocallyDiscrete.pullSection, Functor.map_comp, Category.assoc]
+  simp only [CategoryTheory.LocallyDiscrete.pullSection, Functor.map_comp, Category.assoc]
   congr 2
   exact (spacesEtaleInverseImage_comp B S hS g y).inv.naturality α
 
@@ -397,7 +400,7 @@ noncomputable abbrev baseChangeYonedaIso {T Z : AlgebraicSpaces B S hS} (y : T �
     (V : SpacesEtale B S hS Z) :
     (spacesEtaleInverseImage B S hS y).obj ((SpacesEtale.topology B S hS Z).yoneda.obj V) ≅
       (SpacesEtale.topology B S hS T).yoneda.obj ((spacesBaseChange B S hS y).functor.obj V) :=
-  (spacesEtaleAdjunction B S hS y).yonedaIso V
+  (CategoryTheory.Adjunction.yonedaIso (spacesEtaleAdjunction B S hS y) V)
 
 /-- **The isomorphism of Stacks 04D3 is compatible with the composition comparison of the
 inverse images**: identifying `(k ≫ y)⁻¹ h_V` with `h_{T' ×_Z V}` directly, or through
@@ -432,20 +435,20 @@ theorem spacesEtaleInverseImage_comp_inv_app_comp_baseChangeYonedaIso_hom
   rw [hmate, Adjunction.comp_homEquiv]
   simp only [Equiv.trans_apply]
   rw [Adjunction.homEquiv_naturality_left]
-  apply (Adjunction.pushforwardYonedaEquiv V _).injective
-  rw [← Adjunction.yonedaEquiv_yonedaCorepEquiv, Adjunction.yonedaCorepEquiv_yonedaIso_hom_comp]
+  apply (CategoryTheory.Adjunction.pushforwardYonedaEquiv V _).injective
+  rw [← CategoryTheory.Adjunction.yonedaEquiv_yonedaCorepEquiv, CategoryTheory.Adjunction.yonedaCorepEquiv_yonedaIso_hom_comp]
   change (spacesBaseChange_comp B S hS k y).hom.app V ≫
-      Adjunction.pushforwardYonedaEquiv (u := (spacesBaseChange B S hS (k ≫ y)).functor) V _
+      CategoryTheory.Adjunction.pushforwardYonedaEquiv (u := (spacesBaseChange B S hS (k ≫ y)).functor) V _
         ((spacesEtaleAdjunction B S hS (k ≫ y)).homEquiv _ _
           (baseChangeYonedaIso B S hS (k ≫ y) V).hom) =
-    Adjunction.pushforwardYonedaEquiv (u := (spacesBaseChange B S hS k).functor)
+    CategoryTheory.Adjunction.pushforwardYonedaEquiv (u := (spacesBaseChange B S hS k).functor)
       ((spacesBaseChange B S hS y).functor.obj V) _
       ((spacesEtaleAdjunction B S hS k).homEquiv _ _
         ((baseChangeYonedaIso B S hS k ((spacesBaseChange B S hS y).functor.obj V)).hom ≫
           (SpacesEtale.topology B S hS T').yoneda.map
             ((spacesBaseChange_comp B S hS k y).hom.app V)))
-  rw [Adjunction.pushforwardYonedaEquiv_homEquiv_yonedaIso_hom,
-    Adjunction.pushforwardYonedaEquiv_homEquiv_yonedaIso_hom_comp,
+  rw [CategoryTheory.Adjunction.pushforwardYonedaEquiv_homEquiv_yonedaIso_hom,
+    CategoryTheory.Adjunction.pushforwardYonedaEquiv_homEquiv_yonedaIso_hom_comp,
     GrothendieckTopology.yonedaEquiv_yoneda_map, Category.comp_id]
 
 end Coherence
@@ -559,7 +562,7 @@ theorem baseChangeSectionEquiv_comp {T' T : AlgebraicSpaces B S hS} (k : T' ⟶ 
 the section of `(k ≫ y)⁻¹ h_W` attached to `k ≫ g`. -/
 theorem pullSection_representableSectionEquiv {T' T : AlgebraicSpaces B S hS} (k : T' ⟶ T)
     (y : T ⟶ Y) (g : T ⟶ W.obj.left) (hg : g ≫ W.obj.hom = y) :
-    LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
+    CategoryTheory.LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
         (fun {_ _} f => spacesEtaleInverseImage B S hS f)
         (fun X => terminalSpacesEtaleSheaf B S hS X)
         (fun X => terminalSpacesEtaleSheaf_isTerminal B S hS X)
@@ -571,10 +574,10 @@ theorem pullSection_representableSectionEquiv {T' T : AlgebraicSpaces B S hS} (k
   rw [← cancel_mono (baseChangeYonedaIso B S hS (k ≫ y) W).hom,
     representableSectionEquiv_apply, representableSectionEquiv_apply,
     ← baseChangeSectionEquiv_comp B S hS W k y g hg]
-  simp only [LocallyDiscrete.pullSection, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  simp only [CategoryTheory.LocallyDiscrete.pullSection, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rw [spacesEtaleInverseImage_comp_inv_app_comp_baseChangeYonedaIso_hom]
   simp only [CategoryTheory.Functor.map_comp, Category.assoc, Iso.inv_hom_id_map_assoc]
-  rw [Adjunction.map_yoneda_map_comp_yonedaIso_hom_assoc (spacesEtaleAdjunction B S hS k)]
+  rw [CategoryTheory.Adjunction.map_yoneda_map_comp_yonedaIso_hom_assoc (spacesEtaleAdjunction B S hS k)]
   have hterm : (spacesEtaleInverseImage_isTerminal_obj B S hS k
       (terminalSpacesEtaleSheaf_isTerminal B S hS T)).from (terminalSpacesEtaleSheaf B S hS T') ≫
         (spacesEtaleInverseImage B S hS k).map (terminalSheafIsoYoneda B S hS T).hom ≫
@@ -601,7 +604,7 @@ theorem representablePairsEquiv_naturality {T' T : AlgebraicSpaces B S hS} (k : 
     (sheafPairsPresheaf B S hS ((SpacesEtale.topology B S hS Y).yoneda.obj W)).map k.op
         (representablePairsEquiv B S hS W T g) =
       representablePairsEquiv B S hS W T' (k ≫ g) := by
-  change (⟨k ≫ g ≫ W.obj.hom, LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
+  change (⟨k ≫ g ≫ W.obj.hom, CategoryTheory.LocallyDiscrete.pullSection (spacesEtaleSheafCat B S hS)
         (fun {_ _} f => spacesEtaleInverseImage B S hS f)
         (fun X => terminalSpacesEtaleSheaf B S hS X)
         (fun X => terminalSpacesEtaleSheaf_isTerminal B S hS X)
@@ -659,3 +662,4 @@ theorem sheafPairsPresheafRepresentableIso_hom_comp (W : SpacesEtale B S hS Y) :
 
 
 end AlgebraicGeometry.Space
+end Stacks

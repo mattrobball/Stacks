@@ -40,15 +40,17 @@ No `@[stacks]` attribute is attached: the statement is the affine finite-order c
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite-order thickening of an affine algebraic space is affine.** If `G ⊆ X` is a
 finite-order thickening of algebraic spaces over `S` and `G` is affine, then `X` is affine. -/
@@ -71,3 +73,4 @@ theorem isAffineSpace_of_isFiniteOrderThickening {X : AlgebraicSpaces B S hS} {G
 end AlgebraicGeometry.Space
 
 end
+end Stacks

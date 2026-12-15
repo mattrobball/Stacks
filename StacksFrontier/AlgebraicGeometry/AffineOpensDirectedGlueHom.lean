@@ -88,16 +88,18 @@ module then propagates the agreement to `O`.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.AffineOpensGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Sections maps of a restricted global morphism -/
 
@@ -116,16 +118,16 @@ modules on `X` is the component of that morphism at `O`.**
 `W.ι ''ᵁ U`; for an arbitrary `O ≤ W` the two restriction maps in `AlgebraicGeometry.localApp`
 cancel against each other by the naturality of the morphism. -/
 theorem localApp_restrictFunctor_map {A B : X.Modules} {O W : X.Opens} (g : A ⟶ B) (hO : O ≤ W) :
-    localApp ((Scheme.Modules.restrictFunctor W.ι).map g) O hO = g.app O := by
+    localApp ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map g) O hO = g.app O := by
   rw [localApp, restrictFunctor_map_app]
-  simp only [Scheme.Modules.restrictAppIso, Iso.refl_inv, Iso.refl_hom]
+  simp only [AlgebraicGeometry.Scheme.Modules.restrictAppIso, Iso.refl_inv, Iso.refl_hom]
   exact app_conj_eq g _ _
 
 /-- `AlgebraicGeometry.AffineOpensGlue.localApp_restrictFunctor_map`, read on an individual
 section. -/
 theorem localAppFun_restrictFunctor_map {A B : X.Modules} {O W : X.Opens} (g : A ⟶ B)
     (hO : O ≤ W) (s : ToType (A.val.obj (op O))) :
-    localAppFun ((Scheme.Modules.restrictFunctor W.ι).map g) O hO s = g.app O s :=
+    localAppFun ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map g) O hO s = g.app O s :=
   congrFun (congrArg (fun f => (ConcreteCategory.hom f : _ → _))
     (localApp_restrictFunctor_map g hO)) s
 
@@ -154,49 +156,49 @@ that chart, restricted to an open `O` of `X`.** This is the shape in which a mor
 is composed with the comparison isomorphisms of a chart comparison, which live on the restrictions
 of the pushforwards. -/
 abbrev pushRes (O : X.Opens) (W : X.affineOpens)
-    {M N : ((W.val : X.Opens) : Scheme.{u}).Modules} (α : M ⟶ N) :
-    Scheme.Modules.restrict ((Scheme.Modules.pushforward (chart X W)).obj M) O.ι ⟶
-      Scheme.Modules.restrict ((Scheme.Modules.pushforward (chart X W)).obj N) O.ι :=
-  (Scheme.Modules.restrictFunctor O.ι).map ((Scheme.Modules.pushforward (chart X W)).map α)
+    {M N : ((W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules} (α : M ⟶ N) :
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj M) O.ι ⟶
+      AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj N) O.ι :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).map ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).map α)
 
 /-- `AlgebraicGeometry.AffineOpensGlue.pushRes` is unital. -/
 theorem pushRes_id (O : X.Opens) (W : X.affineOpens)
-    (M : ((W.val : X.Opens) : Scheme.{u}).Modules) : pushRes O W (𝟙 M) = 𝟙 _ := by
+    (M : ((W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules) : pushRes O W (𝟙 M) = 𝟙 _ := by
   simp only [pushRes, CategoryTheory.Functor.map_id]
 
 /-- `AlgebraicGeometry.AffineOpensGlue.pushRes` is multiplicative. -/
 theorem pushRes_comp (O : X.Opens) (W : X.affineOpens)
-    {M N P : ((W.val : X.Opens) : Scheme.{u}).Modules} (α : M ⟶ N) (β : N ⟶ P) :
+    {M N P : ((W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules} (α : M ⟶ N) (β : N ⟶ P) :
     pushRes O W (α ≫ β) = pushRes O W α ≫ pushRes O W β := by
   simp only [pushRes, Functor.map_comp]
 
 /-- `AlgebraicGeometry.AffineOpensGlue.pushRes` carries an isomorphism of sheaves of modules on a
 chart to an isomorphism. -/
 theorem pushRes_hom_inv_id (O : X.Opens) (W : X.affineOpens)
-    {M N : ((W.val : X.Opens) : Scheme.{u}).Modules} (e : M ≅ N) :
+    {M N : ((W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules} (e : M ≅ N) :
     pushRes O W e.hom ≫ pushRes O W e.inv = 𝟙 _ := by
   rw [← pushRes_comp, e.hom_inv_id, pushRes_id]
 
 /-- `AlgebraicGeometry.AffineOpensGlue.pushRes_hom_inv_id` in the other order. -/
 theorem pushRes_inv_hom_id (O : X.Opens) (W : X.affineOpens)
-    {M N : ((W.val : X.Opens) : Scheme.{u}).Modules} (e : M ≅ N) :
+    {M N : ((W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules} (e : M ≅ N) :
     pushRes O W e.inv ≫ pushRes O W e.hom = 𝟙 _ := by
   rw [← pushRes_comp, e.inv_hom_id, pushRes_id]
 
 /-- The sections map over an open `O` of `X` of the pushforward along the chart of `W` of a
 morphism of sheaves of modules on that chart. -/
-def pushSec (W : X.affineOpens) {M N : ((W.val : X.Opens) : Scheme.{u}).Modules} (α : M ⟶ N)
+def pushSec (W : X.affineOpens) {M N : ((W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules} (α : M ⟶ N)
     (O : X.Opens)
-    (s : ToType (((Scheme.Modules.pushforward (chart X W)).obj M).val.obj (op O))) :
-    ToType (((Scheme.Modules.pushforward (chart X W)).obj N).val.obj (op O)) :=
-  ((Scheme.Modules.pushforward (chart X W)).map α).app O s
+    (s : ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj M).val.obj (op O))) :
+    ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj N).val.obj (op O)) :=
+  ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).map α).app O s
 
 /-- The sections map of `AlgebraicGeometry.AffineOpensGlue.pushRes` over any open contained in the
 open it was restricted to is `AlgebraicGeometry.AffineOpensGlue.pushSec`: it does not depend on
 that open. -/
 theorem localAppFun_pushRes {O P : X.Opens} (W : X.affineOpens)
-    {M N : ((W.val : X.Opens) : Scheme.{u}).Modules} (α : M ⟶ N) (hO : O ≤ P)
-    (s : ToType (((Scheme.Modules.pushforward (chart X W)).obj M).val.obj (op O))) :
+    {M N : ((W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules} (α : M ⟶ N) (hO : O ≤ P)
+    (s : ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj M).val.obj (op O))) :
     localAppFun (pushRes P W α) O hO s = pushSec W α O s :=
   localAppFun_restrictFunctor_map _ hO s
 
@@ -212,16 +214,16 @@ morphism on `X`, its sections maps are plain components, which is why every comp
 through it rather than through
 `AlgebraicGeometry.AffineOpensGlue.ChartComparison.chartIso` directly. -/
 def chartHom (V : X.affineOpens) :
-    D.glued ⟶ (Scheme.Modules.pushforward (chart X V)).obj (D.mod V) :=
+    D.glued ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (D.mod V) :=
   D.toGlueData.toModulesGlueData.chartAdjunct V
 
 /-- The restriction to the chart of `V` of
 `AlgebraicGeometry.AffineOpensGlue.ChartComparison.chartHom` is the chart isomorphism followed by
 the inverse of the counit of the restriction adjunction. In particular it is an isomorphism. -/
 theorem restrictFunctor_map_chartHom (V : X.affineOpens) :
-    (Scheme.Modules.restrictFunctor (chart X V)).map (D.chartHom V) =
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map (D.chartHom V) =
       (D.chartIso V).hom ≫
-        ((Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D.mod V)).inv := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D.mod V)).inv := by
   refine (Iso.eq_comp_inv _).mpr ?_
   exact D.toGlueData.toModulesGlueData.restrictFunctor_map_chartAdjunct V
 
@@ -229,21 +231,21 @@ theorem restrictFunctor_map_chartHom (V : X.affineOpens) :
 `AlgebraicGeometry.AffineOpensGlue.ChartComparison.chartHom`, as an isomorphism of the restriction
 of the glued module with the restriction of the pushforward of the member of the family. -/
 def chartHomIso (V : X.affineOpens) :
-    Scheme.Modules.restrict D.glued (chart X V) ≅
-      Scheme.Modules.restrict ((Scheme.Modules.pushforward (chart X V)).obj (D.mod V))
+    AlgebraicGeometry.Scheme.Modules.restrict D.glued (chart X V) ≅
+      AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (D.mod V))
         (chart X V) :=
   D.chartIso V ≪≫
-    ((Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D.mod V)).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D.mod V)).symm
 
 /-- `AlgebraicGeometry.AffineOpensGlue.ChartComparison.chartHomIso` is the restriction of
 `AlgebraicGeometry.AffineOpensGlue.ChartComparison.chartHom`. -/
 theorem chartHomIso_hom (V : X.affineOpens) :
-    (D.chartHomIso V).hom = (Scheme.Modules.restrictFunctor (chart X V)).map (D.chartHom V) :=
+    (D.chartHomIso V).hom = (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map (D.chartHom V) :=
   (D.restrictFunctor_map_chartHom V).symm
 
 /-- **Reading a section of the glued module over an open `O` on the chart of `V`.** -/
 def chartSec (V : X.affineOpens) (O : X.Opens) (x : ToType (D.glued.val.obj (op O))) :
-    ToType (((Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.obj (op O)) :=
+    ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.obj (op O)) :=
   (D.chartHom V).app O x
 
 /-- The sections map of `AlgebraicGeometry.AffineOpensGlue.ChartComparison.chartHomIso` is
@@ -267,7 +269,7 @@ theorem localAppFun_chartHomIso_inv_chartSec (V : X.affineOpens) {O : X.Opens}
 the other order. -/
 theorem chartSec_localAppFun_chartHomIso_inv (V : X.affineOpens) {O : X.Opens}
     (hO : O ≤ (V.val : X.Opens))
-    (y : ToType (((Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.obj (op O))) :
+    (y : ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.obj (op O))) :
     D.chartSec V O (localAppFun (D.chartHomIso V).inv O hO y) = y := by
   rw [← D.localAppFun_chartHomIso_hom V hO, ← localAppFun_comp, (D.chartHomIso V).inv_hom_id,
     localAppFun_id]
@@ -325,8 +327,8 @@ variable (D D')
 /-- The morphism of the restrictions of the two glued modules to the chart of `V` that the member
 of the family at `V` defines, read through the chart isomorphisms. -/
 def localHom (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (V : X.affineOpens) :
-    Scheme.Modules.restrict D.glued (chart X V) ⟶
-      Scheme.Modules.restrict D'.glued (chart X V) :=
+    AlgebraicGeometry.Scheme.Modules.restrict D.glued (chart X V) ⟶
+      AlgebraicGeometry.Scheme.Modules.restrict D'.glued (chart X V) :=
   (D.chartIso V).hom ≫ α V ≫ (D'.chartIso V).inv
 
 /-- `AlgebraicGeometry.AffineOpensGlue.ChartComparison.localHom`, read through the transposed
@@ -336,9 +338,9 @@ theorem localHom_eq (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (V : X.af
     D.localHom D' α V =
       (D.chartHomIso V).hom ≫ pushRes (V.val : X.Opens) V (α V) ≫ (D'.chartHomIso V).inv := by
   have hnat : pushRes (V.val : X.Opens) V (α V) ≫
-      ((Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D'.mod V)).hom =
-      ((Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D.mod V)).hom ≫ α V :=
-    (Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).hom.naturality (α V)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D'.mod V)).hom =
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).app (D.mod V)).hom ≫ α V :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso (chart X V)).hom.naturality (α V)
   rw [localHom, chartHomIso, chartHomIso]
   simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, Category.assoc]
   rw [← Category.assoc (pushRes (V.val : X.Opens) V (α V)), hnat, Category.assoc,
@@ -458,7 +460,7 @@ theorem localApp_localHom_eq {α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V}
 affine opens come from a morphism of the glued modules. -/
 theorem exists_glueHom (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (hα : IsCompatible α) :
     ∃ ψ : D.glued ⟶ D'.glued, ∀ V : X.affineOpens,
-      (Scheme.Modules.restrictFunctor (chart X V)).map ψ = D.localHom D' α V :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map ψ = D.localHom D' α V :=
   exists_hom_of_localHoms (AlgebraicGeometry.iSup_affineOpens_eq_top X) (D.localHom D' α)
     (localApp_localHom_eq D D' hα)
 
@@ -471,7 +473,7 @@ def glueHom (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (hα : IsCompatib
 /-- The glued morphism restricts on each chart to the local morphism there. -/
 theorem restrictFunctor_map_glueHom (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V)
     (hα : IsCompatible α) (V : X.affineOpens) :
-    (Scheme.Modules.restrictFunctor (chart X V)).map (D.glueHom D' α hα)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map (D.glueHom D' α hα)
       = D.localHom D' α V :=
   (D.exists_glueHom D' α hα).choose_spec V
 
@@ -479,7 +481,7 @@ theorem restrictFunctor_map_glueHom (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.
 member of the family there, read through the chart isomorphisms. -/
 theorem glueHom_chartIso (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (hα : IsCompatible α)
     (V : X.affineOpens) :
-    (D.chartIso V).inv ≫ (Scheme.Modules.restrictFunctor (chart X V)).map (D.glueHom D' α hα)
+    (D.chartIso V).inv ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map (D.glueHom D' α hα)
         ≫ (D'.chartIso V).hom = α V := by
   rw [D.restrictFunctor_map_glueHom D' α hα V, localHom]
   simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
@@ -489,9 +491,9 @@ theorem glueHom_chartIso (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (hα
 local morphism there. -/
 theorem restrictFunctor_map_eq_localHom {α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V}
     (ψ : D.glued ⟶ D'.glued) (V : X.affineOpens)
-    (h : (D.chartIso V).inv ≫ (Scheme.Modules.restrictFunctor (chart X V)).map ψ
+    (h : (D.chartIso V).inv ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map ψ
       ≫ (D'.chartIso V).hom = α V) :
-    (Scheme.Modules.restrictFunctor (chart X V)).map ψ = D.localHom D' α V := by
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map ψ = D.localHom D' α V := by
   rw [localHom, ← h]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id, Category.comp_id]
 
@@ -501,7 +503,7 @@ modules is local and the affine opens cover `X`. -/
 theorem eq_glueHom (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (hα : IsCompatible α)
     (ψ : D.glued ⟶ D'.glued)
     (hψ : ∀ V : X.affineOpens, (D.chartIso V).inv ≫
-      (Scheme.Modules.restrictFunctor (chart X V)).map ψ ≫ (D'.chartIso V).hom = α V) :
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chart X V)).map ψ ≫ (D'.chartIso V).hom = α V) :
     ψ = D.glueHom D' α hα :=
   Stacks.AlgebraicGeometry.ModuleLimits.hom_ext_of_restrict_cover
     (fun V : X.affineOpens => (V.val : X.Opens)) exists_mem_affineOpens fun V =>
@@ -599,3 +601,4 @@ end ChartComparison
 end AlgebraicGeometry.AffineOpensGlue
 
 end
+end Stacks

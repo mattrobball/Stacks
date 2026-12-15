@@ -68,13 +68,15 @@ missing is the same material for the small étale site.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -84,7 +86,7 @@ the binder shape in which the closure theorems of
 `Stacks.SheafOfModules.hasGlobalPresentation_overMap`. -/
 private theorem hasGlobalPresentation_over (R : Sheaf J RingCat.{r}) :
     ∀ (M : SheafOfModules.{m} R) {X Y : C}, (X ⟶ Y) →
-      (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation :=
+      (HasGlobalPresentation (M.over Y)) → (HasGlobalPresentation (M.over X)) :=
   fun M _ _ f h ↦ Stacks.SheafOfModules.hasGlobalPresentation_overMap M f h
 
 /-- Quasi-coherence of sheaves of modules on a site is closed under binary products. -/
@@ -109,18 +111,19 @@ variable {R : Sheaf J RingCat.{r}}
 
 /-- A binary biproduct of quasi-coherent sheaves of modules is quasi-coherent. -/
 theorem isQuasicoherentOnSite_biprod {M N : SheafOfModules.{m} R} [HasBinaryBiproduct M N]
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (M ⊞ N).IsQuasicoherentOnSite :=
+    (hM : (IsQuasicoherentOnSite M)) (hN : (IsQuasicoherentOnSite N)) :
+    (IsQuasicoherentOnSite (M ⊞ N)) :=
   IsQuasicoherentOnSite.biprod (hasGlobalPresentation_over R) hM hN
 
 /-- The direct sum of two quasi-coherent sheaves of modules is quasi-coherent.  This is the
 binary case of the direct-sum clause of Stacks 03M1. -/
 @[ega "0 5.1.3" "special case", ega "I 4.1.1" "Direct sums: binary case"]
 theorem isQuasicoherentOnSite_coprod (M N : SheafOfModules.{m} R) [HasBinaryCoproduct M N]
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (M ⨿ N).IsQuasicoherentOnSite :=
+    (hM : (IsQuasicoherentOnSite M)) (hN : (IsQuasicoherentOnSite N)) :
+    (IsQuasicoherentOnSite (M ⨿ N)) :=
   IsQuasicoherentOnSite.coprod (hasGlobalPresentation_over R) M N hM hN
 
 end SheafOfModules
 
 end
+end Stacks

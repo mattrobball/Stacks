@@ -72,13 +72,15 @@ scheme by Stacks 03BX.
 * [Stacks Project, Tag 0H2X](https://stacks.math.columbia.edu/tag/0H2X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -128,7 +130,7 @@ theorem isInducing_of_isInducing_of_isOpenMap_comm {A A' C D : Type*} [Topologic
 
 variable (B : BigFppfSite.{u})
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every point of a represented presheaf on the big fppf site of `S` is presented by a
 field-valued point whose presenting morphism is a preimmersion after every represented base
@@ -138,13 +140,13 @@ theorem exists_fieldValuedPoint_presheafPreimmersion (V : BigFppfOver B S hS)
     ∃ q : FieldValuedPoint B S hS (yoneda.obj V),
       q.class B S hS (yoneda.obj V) = v ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsPreimmersion.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsPreimmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf
           (fieldMorphism B S hS (yoneda.obj V) q) := by
-  have hκ : B.Contains (Spec (.of ↥(((BigFppfOver.toScheme B S hS).obj V).residueField
+  have hκ : B.Contains (AlgebraicGeometry.Spec (.of ↥(((BigFppfOver.toScheme B S hS).obj V).residueField
       (pointsToScheme B S hS V v)))) :=
     B.residueField_spec_contains V.left.property (pointsToScheme B S hS V v)
-  let fr : Spec (.of ↥(((BigFppfOver.toScheme B S hS).obj V).residueField
+  let fr : AlgebraicGeometry.Spec (.of ↥(((BigFppfOver.toScheme B S hS).obj V).residueField
       (pointsToScheme B S hS V v))) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
     ((BigFppfOver.toScheme B S hS).obj V).fromSpecResidueField (pointsToScheme B S hS V v)
   let m : (Over.mk (⟨fr ≫ V.hom.hom⟩ : B.obj hκ ⟶ B.obj hS) : BigFppfOver B S hS) ⟶ V :=
@@ -220,7 +222,7 @@ theorem isInducing_pointsMap_of_isInducing_snd (hX : IsAlgebraicSpace B S hS X) 
 inducing map on points. -/
 private theorem isInducing_pointsMap_of_presheaf_isPreimmersion (hX : IsAlgebraicSpace B S hS X)
     {i : Z ⟶ X} (hi : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsPreimmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsPreimmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i) :
     Topology.IsInducing (pointsMap B S hS Z i) := by
   refine isInducing_pointsMap_of_isInducing_snd B S hS hX hi.rep fun _ h ↦ ?_
@@ -234,8 +236,8 @@ private theorem isInducing_pointsMap_of_presheaf_isPreimmersion (hX : IsAlgebrai
 `X ×_Y Z` above the fibre of `|f|` over `y` are exactly the points above `v`. -/
 private theorem preimage_pointsMap_fst_eq_of_preimage_eq_singleton (f : X ⟶ Y) (ψ : Z ⟶ Y)
     {y : points B S hS Y} {v : points B S hS Z} (hψ : pointsMap B S hS Z ψ ⁻¹' {y} = {v}) :
-    pointsMap B S hS (pullback f ψ) (pullback.fst f ψ) ⁻¹' {x | pointsMap B S hS X f x = y} =
-      {z | pointsMap B S hS (pullback f ψ) (pullback.snd f ψ) z = v} := by
+    pointsMap B S hS (Limits.pullback f ψ) (pullback.fst f ψ) ⁻¹' {x | pointsMap B S hS X f x = y} =
+      {z | pointsMap B S hS (Limits.pullback f ψ) (pullback.snd f ψ) z = v} := by
   ext z
   have hz := pointsMap_apply_comm B S hS (pullback.condition (f := f) (g := ψ)) z
   simp only [Set.mem_preimage, Set.mem_ofPred_eq, hz]
@@ -266,8 +268,8 @@ private theorem exists_surjective_pointsMap_fibre_hom (hY : IsAlgebraicSpace B S
     (p : FieldValuedPoint B S hS Y) (hmono : Mono (fieldMorphism B S hS Y p)) (ψ : Z ⟶ Y)
     (q : FieldValuedPoint B S hS Z)
     (h : pointsMap B S hS Z ψ (q.class B S hS Z) = p.class B S hS Y) :
-    ∃ t : pullback (pullback.snd f ψ) (fieldMorphism B S hS Z q) ⟶
-        pullback f (fieldMorphism B S hS Y p),
+    ∃ t : Limits.pullback (pullback.snd f ψ) (fieldMorphism B S hS Z q) ⟶
+        Limits.pullback f (fieldMorphism B S hS Y p),
       Function.Surjective (pointsMap B S hS _ t) ∧
         t ≫ pullback.fst f (fieldMorphism B S hS Y p) =
           pullback.fst (pullback.snd f ψ) (fieldMorphism B S hS Z q) ≫ pullback.fst f ψ := by
@@ -281,13 +283,13 @@ private theorem exists_surjective_pointsMap_fibre_hom (hY : IsAlgebraicSpace B S
         (g := fieldMorphism B S hS Z q), Category.assoc, hw]
   have hfst := pullback.lift_fst _ _ hcond
   refine ⟨pullback.lift _ _ hcond, fun x ↦ ?_, hfst⟩
-  have hx : pointsMap B S hS X f (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+  have hx : pointsMap B S hS X f (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
       (pullback.fst f (fieldMorphism B S hS Y p)) x) = p.class B S hS Y :=
     (Set.ext_iff.mp (range_pointsMap_fibre_fieldMorphism B S hS f p) _).mp ⟨x, rfl⟩
   obtain ⟨z, hz₁, hz₂⟩ := exists_points_of_isPullback B S hS
     (IsPullback.of_hasPullback f ψ) _ _ (hx.trans h.symm)
   obtain ⟨u, rfl⟩ : z ∈ Set.range (pointsMap B S hS
-      (pullback (pullback.snd f ψ) (fieldMorphism B S hS Z q))
+      (Limits.pullback (pullback.snd f ψ) (fieldMorphism B S hS Z q))
       (pullback.fst (pullback.snd f ψ) (fieldMorphism B S hS Z q))) := by
     rw [range_pointsMap_fibre_fieldMorphism B S hS (pullback.snd f ψ) q]
     exact hz₂
@@ -304,7 +306,7 @@ theorem isInducing_pointsMap_fibre_fieldMorphism (hX : IsAlgebraicSpace B S hS X
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y)
     (hmono : Mono (fieldMorphism B S hS Y p))
     (hqc : IsQuasiCompact B S hS (fieldMorphism B S hS Y p)) :
-    Topology.IsInducing (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+    Topology.IsInducing (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
       (pullback.fst f (fieldMorphism B S hS Y p))) := by
   classical
   -- An étale chart of `Y` with exactly one point `v` above the point presented by `p`.
@@ -315,20 +317,20 @@ theorem isInducing_pointsMap_fibre_fieldMorphism (hX : IsAlgebraicSpace B S hS X
   -- The base change of the chart is open on points.
   have hetaleBC : MorphismProperty.IsStableUnderBaseChange
       ((MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have hgopen : IsOpenMap (pointsMap B S hS (pullback f ψ) (pullback.fst f ψ)) :=
+  have hgopen : IsOpenMap (pointsMap B S hS (Limits.pullback f ψ) (pullback.fst f ψ)) :=
     isOpenMap_pointsMap_of_presheafEtale B S hS (pullback.fst f ψ)
       (MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback f ψ).flip hψ)
-  have hXV : IsAlgebraicSpace B S hS (pullback f ψ) :=
+  have hXV : IsAlgebraicSpace B S hS (Limits.pullback f ψ) :=
     isAlgebraicSpace_pullback B S hS f ψ hX (isAlgebraicSpace_yoneda B S hS V) hY
   -- The residue field at `v`, and the fibre of the base change over it.
   obtain ⟨q, hqv, hqpre⟩ := exists_fieldValuedPoint_presheafPreimmersion B S hS V v
   have hpreBC : MorphismProperty.IsStableUnderBaseChange
       ((MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsPreimmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsPreimmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hrpre := MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -360,7 +362,7 @@ theorem isEmbedding_pointsMap_fibre_fieldMorphism (hX : IsAlgebraicSpace B S hS 
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y)
     (hmono : Mono (fieldMorphism B S hS Y p))
     (hqc : IsQuasiCompact B S hS (fieldMorphism B S hS Y p)) :
-    Topology.IsEmbedding (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+    Topology.IsEmbedding (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
       (pullback.fst f (fieldMorphism B S hS Y p))) :=
   ⟨isInducing_pointsMap_fibre_fieldMorphism B S hS hX hY f p hmono hqc,
     injective_pointsMap_fibre_fieldMorphism B S hS f p hmono⟩
@@ -374,7 +376,7 @@ noncomputable def fibreHomeomorph (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y)
     (hmono : Mono (fieldMorphism B S hS Y p))
     (hqc : IsQuasiCompact B S hS (fieldMorphism B S hS Y p)) :
-    points B S hS (pullback f (fieldMorphism B S hS Y p)) ≃ₜ
+    points B S hS (Limits.pullback f (fieldMorphism B S hS Y p)) ≃ₜ
       (pointsMap B S hS X f ⁻¹' {p.class B S hS Y}) :=
   (isEmbedding_pointsMap_fibre_fieldMorphism B S hS hX hY f p hmono hqc).toHomeomorph.trans
     (Homeomorph.setCongr (range_pointsMap_fibre_fieldMorphism B S hS f p))
@@ -382,3 +384,4 @@ noncomputable def fibreHomeomorph (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

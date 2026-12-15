@@ -35,13 +35,15 @@ of-postcomposition property is equivalent to the property passing to relative di
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Functor.relativelyRepresentable
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.relativelyRepresentable
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D)
 
@@ -84,8 +86,9 @@ theorem diagonal [F.Full] [F.Faithful] [HasPullbacks C] [HasPullbacks D]
 end CategoryTheory.Functor.relativelyRepresentable
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05L9.** The relative diagonal of a representable morphism of presheaves on the
 big fppf site over `S` is representable. -/
@@ -93,8 +96,9 @@ theorem relativelyRepresentable_diagonal_of_representable
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : yoneda.relativelyRepresentable a) :
     yoneda.relativelyRepresentable (pullback.diagonal a) :=
-  ha.diagonal
+  (CategoryTheory.Functor.relativelyRepresentable.diagonal (hf := ha))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

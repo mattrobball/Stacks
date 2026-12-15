@@ -35,25 +35,27 @@ dimension `⊥`.
 * [Stacks Project, Tag 0BEP](https://stacks.math.columbia.edu/tag/0BEP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The structure sheaf is supported everywhere.** Its stalk at a point is the local ring
 there, which is not the zero ring. -/
-public theorem supp_unit_eq_univ (Z : Scheme.{u}) :
-    _root_.SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf) = Set.univ :=
+public theorem supp_unit_eq_univ (Z : AlgebraicGeometry.Scheme.{u}) :
+    SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf) = Set.univ :=
   Set.eq_univ_of_forall fun x =>
-    (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mpr
+    (SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mpr
       (Stacks.Ample.unitStalkEquiv Z x).symm.injective.nontrivial
 
 /-- The support of the structure sheaf has the Krull dimension of the scheme. -/
-public theorem topologicalKrullDim_supp_unit (Z : Scheme.{u}) :
-    topologicalKrullDim (_root_.SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) =
+public theorem topologicalKrullDim_supp_unit (Z : AlgebraicGeometry.Scheme.{u}) :
+    topologicalKrullDim (SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) =
       topologicalKrullDim Z := by
   rw [supp_unit_eq_univ]
   exact IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ Z).isHomeomorph
@@ -62,12 +64,12 @@ public theorem topologicalKrullDim_supp_unit (Z : Scheme.{u}) :
 `k`-vector space.** Degree-zero cohomology is global sections
 (`AlgebraicGeometry.cohomologyOverFieldZeroEquivSections`), and the global sections of a nonempty
 scheme form a nonzero ring. -/
-public theorem finrank_cohomologyOverField_unit_zero_pos (k : Type u) [Field k] {Z : Scheme.{u}}
-    (g : Z ⟶ Spec (.of k)) [IsProper g] [Nonempty Z] :
+public theorem finrank_cohomologyOverField_unit_zero_pos (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] [Nonempty Z] :
     0 < Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) 0) := by
   have : Nonempty (⊤ : Z.Opens) := ⟨⟨Classical.arbitrary Z, trivial⟩⟩
   have : Nontrivial Γ(SheafOfModules.unit Z.ringCatSheaf, ⊤) := Z.component_nontrivial ⊤
-  have : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k g
   have : FiniteDimensional k
       (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) 0) :=
@@ -80,13 +82,13 @@ public theorem finrank_cohomologyOverField_unit_zero_pos (k : Type u) [Field k] 
 proper over a field, is positive.** The higher cohomology vanishes by [Stacks, Tag 0AYT] (3), so
 the alternating sum is `dim_k Γ(Z, 𝒪_Z) > 0`. -/
 public theorem eulerCharacteristic_unit_pos_of_topologicalKrullDim_le_zero (k : Type u) [Field k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [IsProper g] [Nonempty Z]
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] [Nonempty Z]
     (hdim : topologicalKrullDim Z ≤ 0)
-    (hcoh : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :
+    (hcoh : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :
     0 < @eulerCharacteristic k _ Z g _ (SheafOfModules.unit Z.ringCatSheaf) hcoh := by
-  have : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent := hcoh
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) := hcoh
   have hsupp : topologicalKrullDim
-      (_root_.SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ 0 :=
+      (SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ 0 :=
     (topologicalKrullDim_supp_unit Z).le.trans hdim
   have hz : ∀ m : ℕ, 1 ≤ m →
       Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) m) = 0 :=
@@ -115,7 +117,7 @@ zero-dimensional closed subscheme `Z ⊂ X` of a scheme proper over a field is p
 `χ(Z, 𝒪_Z)` by `AlgebraicGeometry.intersectionNumber_zero`, and `Z` is nonempty because the empty
 scheme has Krull dimension `⊥`. -/
 public theorem intersectionNumber_pos_of_topologicalKrullDim_eq_zero (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (hdim : topologicalKrullDim Z = ((0 : ℕ) : WithBot ℕ∞)) (L : Fin 0 → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] :
     0 < intersectionNumber k f i 0 hdim.le L := by
@@ -130,3 +132,4 @@ public theorem intersectionNumber_pos_of_topologicalKrullDim_eq_zero (k : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

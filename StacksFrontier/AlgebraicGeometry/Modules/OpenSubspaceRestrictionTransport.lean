@@ -69,15 +69,17 @@ the exactness that the cokernel has to cross.
 * [Stacks Project, Section 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.PushforwardSheafification
 open Stacks.SheafOfModules (openSubspaceEquiv openSubspaceEquiv_functor)
 
 universe u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- **A splitting of a short complex transports along an isomorphism of the functors it is
 mapped by.** `CategoryTheory.ShortComplex.Splitting.map` carries a splitting along one additive
@@ -164,6 +166,7 @@ end MapImageSubobject
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section RingedSpace
 
@@ -322,3 +325,4 @@ end Scheme
 end SheafOfModules
 
 end
+end Stacks

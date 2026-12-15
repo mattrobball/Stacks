@@ -74,7 +74,7 @@ generation need exactly the same comparison.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules
 

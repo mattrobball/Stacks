@@ -200,9 +200,9 @@ theorem coeffQuasiIso_mixedTensor_map
   have hQb : IsIso (DerivedCategory.Q.map b) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 hb
   have hp : IsIso (DerivedCategory.Q.map
-      ((pullbackComplex (RingedToposSiteHom.coefficientChange.{u, u, u} J α)).map b)) :=
+      ((pullbackComplex (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)).map b)) :=
     isIso_of_square _ _ (flatPullbackIso_naturality
-      (RingedToposSiteHom.coefficientChange.{u, u, u} J α) (Functor.isMorphismOfSites_id J) b
+      (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α) (CategoryTheory.Functor.isMorphismOfSites_id J) b
       hN.1 hN'.1 hN.2 hN'.2)
   have he : IsIso (DerivedCategory.Q.map
       ((Stacks.Cohomology.CoefficientChange.extendScalarsComplex α).map b)) :=

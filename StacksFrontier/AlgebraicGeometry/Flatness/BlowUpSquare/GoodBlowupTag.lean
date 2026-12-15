@@ -50,15 +50,17 @@ two charts with the same domain give blowups with the same two conditions over t
 * [Stacks Project, Tag 0F8S](https://stacks.math.columbia.edu/tag/0F8S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ComplexAndDivisorSituation.{u, d})
 
@@ -85,8 +87,8 @@ pullback of `D` is defined and makes the pulled-back triple good, through which 
 to `X` with defined pullback of `D` and good pulled-back triple factors uniquely, and any two \
 such morphisms are identified by a unique isomorphism over `X`"]
 theorem existsUnique_isGoodBlowup :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ S.X), S.IsGoodBlowup b ∧
-      ∀ (X'' : Scheme.{u}) (b' : X'' ⟶ S.X), S.IsGoodBlowup b' →
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ S.X), S.IsGoodBlowup b ∧
+      ∀ (X'' : AlgebraicGeometry.Scheme.{u}) (b' : X'' ⟶ S.X), S.IsGoodBlowup b' →
         ∃! e : X'' ≅ X', e.hom ≫ b = b' :=
   ⟨S.goodBlowup, S.goodBlowupToBase, S.isGoodBlowup_goodBlowupToBase,
     fun _ _ hb' => hb'.existsUnique_iso S.isGoodBlowup_goodBlowupToBase⟩
@@ -120,8 +122,8 @@ theorem existsUnique_iso_preimage_blowUp (C : AffineChart S) :
     · rw [show C.chartBlowupToBase =
           AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf ≫
             (C.U : S.X.Opens).ι from rfl,
-        ← Category.assoc, h, morphismRestrict_ι]
-    · rwa [morphismRestrict_ι, Category.assoc]
+        ← Category.assoc, h, AlgebraicGeometry.morphismRestrict_ι]
+    · rwa [AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   obtain ⟨e, he, huniq⟩ := (((S.isGoodBlowupOver_top_iff S.goodBlowupToBase).mpr
     S.isGoodBlowup_goodBlowupToBase).restrict
       (le_top : (C.U : S.X.Opens) ≤ ⊤)).existsUnique_iso
@@ -133,3 +135,4 @@ end AffineChart
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

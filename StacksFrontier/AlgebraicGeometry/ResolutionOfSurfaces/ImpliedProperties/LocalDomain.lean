@@ -98,10 +98,11 @@ and is unconditional for the same reason.
 * [Stacks Project, Tag 0357](https://stacks.math.columbia.edu/tag/0357)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct nonZeroDivisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct nonZeroDivisors
 
 universe u
 
@@ -203,12 +204,13 @@ private theorem isNormalRing_adicCompletion_of_tensorProduct
   IsNormalRing.congr (ofTensorProductAlgEquiv I D).toRingEquiv h
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Geometric preliminaries -/
 
 /-- Regularity of schemes transports along an isomorphism: the preimage of an affine open is an
 affine open with isomorphic ring of sections. -/
-theorem IsRegular.of_iso {X Y : Scheme.{u}} (e : X ≅ Y) (hY : IsRegular Y) :
+theorem IsRegular.of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) (hY : IsRegular Y) :
     IsRegular X := by
   intro x
   obtain ⟨U, hxU, hreg⟩ := hY (e.hom.base x)
@@ -219,41 +221,41 @@ theorem IsRegular.of_iso {X Y : Scheme.{u}} (e : X ≅ Y) (hY : IsRegular Y) :
 
 /-- If `Spec S` is a regular scheme then `S` is a regular ring, `S` being the global sections. -/
 private theorem isRegularRing_of_isRegular_spec (S : Type u) [CommRing S]
-    (h : IsRegular (Spec (.of S))) : IsRegularRing S :=
-  have : IsRegularRing Γ(Spec (.of S), ⊤) :=
-    ((isRegular_tfae_cover (Spec (.of S))).out 1 2 rfl rfl).mp h ⟨⊤, isAffineOpen_top _⟩
-  IsRegularRing.of_ringEquiv (Scheme.ΓSpecIso (.of S)).commRingCatIsoToRingEquiv
+    (h : IsRegular (AlgebraicGeometry.Spec (.of S))) : IsRegularRing S :=
+  have : IsRegularRing Γ(AlgebraicGeometry.Spec (.of S), ⊤) :=
+    ((isRegular_tfae_cover (AlgebraicGeometry.Spec (.of S))).out 1 2 rfl rfl).mp h ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  IsRegularRing.of_ringEquiv (AlgebraicGeometry.Scheme.ΓSpecIso (.of S)).commRingCatIsoToRingEquiv
 
 /-- On a locally Noetherian scheme every quasi-compact open has finitely many irreducible
 components, being a Noetherian space. -/
 @[ega "0 2.2.5" "special case", ega "I 7.3.3" "special case"]
-private theorem finite_irreducibleComponents_of_isLocallyNoetherian {X : Scheme.{u}}
-    (hX : IsLocallyNoetherian X) (U : X.Opens) (hU : IsCompact (U : Set X)) :
+private theorem finite_irreducibleComponents_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : AlgebraicGeometry.IsLocallyNoetherian X) (U : X.Opens) (hU : IsCompact (U : Set X)) :
     (irreducibleComponents U).Finite := by
   have : CompactSpace U := isCompact_iff_compactSpace.mp hU
   have : NoetherianSpace U := noetherianSpace_of_isLocallyNoetherianSpace U
-    (IsLocallyNoetherianSpace.subtype
+    (TopologicalSpace.IsLocallyNoetherianSpace.subtype
       (isLocallyNoetherianSpace_of_isLocallyNoetherian X) U)
   exact NoetherianSpace.finite_irreducibleComponents
 
 /-- **A regular open subscheme of `Spec A` contains a nonempty basic open.** If some open of
 `Spec A` with a point is regular, then `A_a` is regular for some `a ≠ 0`. -/
 theorem exists_isRegularRing_localizationAway_of_isRegular_opens
-    (A : Type u) [CommRing A] [IsDomain A] (V : (Spec (.of A)).Opens)
+    (A : Type u) [CommRing A] [IsDomain A] (V : (AlgebraicGeometry.Spec (.of A)).Opens)
     (hV : IsRegular V.toScheme) (x : V) :
     ∃ a : A, a ≠ 0 ∧ IsRegularRing (Localization.Away a) := by
   obtain ⟨_, ⟨a, rfl⟩, ha, hsub⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open
-      (show (x : Spec (.of A)) ∈ (V : Set (Spec (.of A))) from x.property) V.is_open'
+      (show (x : AlgebraicGeometry.Spec (.of A)) ∈ (V : Set (AlgebraicGeometry.Spec (.of A))) from x.property) V.is_open'
   have hane : a ≠ 0 := fun h => ha (h ▸ Ideal.zero_mem _)
-  let d : Spec (.of (Localization.Away a)) ⟶ Spec (.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away a)))
+  let d : AlgebraicGeometry.Spec (.of (Localization.Away a)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away a)))
   have hd : Set.range d.base ⊆ Set.range V.ι.base := by
     rw [V.range_ι]
-    exact le_trans (Scheme.Hom.opensRange_localizationAway (R := .of A) a).le hsub
-  let l := IsOpenImmersion.lift V.ι d hd
-  have hreg : IsRegular (Spec (.of (Localization.Away a))) :=
-    IsRegular.of_iso (IsOpenImmersion.isoOfRangeEq l l.opensRange.ι (by simp))
+    exact le_trans (AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway (R := .of A) a).le hsub
+  let l := AlgebraicGeometry.IsOpenImmersion.lift V.ι d hd
+  have hreg : IsRegular (AlgebraicGeometry.Spec (.of (Localization.Away a))) :=
+    IsRegular.of_iso (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq l l.opensRange.ι (by simp))
       (hV.restrict l.opensRange)
   exact ⟨a, hane, isRegularRing_of_isRegular_spec _ hreg⟩
 
@@ -261,7 +263,7 @@ theorem exists_isRegularRing_localizationAway_of_isRegular_opens
 contained in the nilradical, which is zero. -/
 private theorem injective_of_isDominant_specMap
     {A R : Type u} [CommRing A] [IsDomain A] [CommRing R]
-    (φ : CommRingCat.of A ⟶ CommRingCat.of R) (h : IsDominant (Spec.map φ)) :
+    (φ : CommRingCat.of A ⟶ CommRingCat.of R) (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map φ)) :
     Function.Injective φ.hom := by
   refine (RingHom.injective_iff_ker_eq_bot φ.hom).mpr (le_antisymm ?_ bot_le)
   simpa [nilradical_eq_zero] using
@@ -270,36 +272,36 @@ private theorem injective_of_isDominant_specMap
 /-- For a dominant morphism from an integral quasi-compact scheme to an affine scheme, the map of
 global sections is injective: its kernel is contained in the nilradical, which is zero. -/
 private theorem globalSections_algebraMap_injective_of_isDominant
-    (A : Type u) [CommRing A] [IsDomain A] (X : Scheme.{u}) [IsIntegral X]
-    [CompactSpace X] (f : X ⟶ Spec (.of A)) (hf : IsDominant f) :
-    Function.Injective (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) := by
-  let ψ := (Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop
-  have hcomp : X.toSpecΓ ≫ Spec.map ψ = f := by
+    (A : Type u) [CommRing A] [IsDomain A] (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [CompactSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : AlgebraicGeometry.IsDominant f) :
+    Function.Injective (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) := by
+  let ψ := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop
+  have hcomp : X.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ = f := by
     dsimp only [ψ]
-    rw [Spec.map_comp]
+    rw [AlgebraicGeometry.Spec.map_comp]
     calc
-      X.toSpecΓ ≫ Spec.map f.appTop ≫ Spec.map (Scheme.ΓSpecIso (.of A)).inv =
-          (X.toSpecΓ ≫ Spec.map f.appTop) ≫ Spec.map (Scheme.ΓSpecIso (.of A)).inv := by
+      X.toSpecΓ ≫ AlgebraicGeometry.Spec.map f.appTop ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv =
+          (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map f.appTop) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv := by
             simp [Category.assoc]
-      _ = (f ≫ (Spec (.of A)).toSpecΓ) ≫ Spec.map (Scheme.ΓSpecIso (.of A)).inv := by
-            rw [← Scheme.toSpecΓ_naturality f]
+      _ = (f ≫ (AlgebraicGeometry.Spec (.of A)).toSpecΓ) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv := by
+            rw [← AlgebraicGeometry.Scheme.toSpecΓ_naturality f]
       _ = f := by simp
-  have : IsDominant (X.toSpecΓ ≫ Spec.map ψ) := by rwa [hcomp]
-  exact injective_of_isDominant_specMap ψ (IsDominant.of_comp X.toSpecΓ (Spec.map ψ))
+  have : AlgebraicGeometry.IsDominant (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) := by rwa [hcomp]
+  exact injective_of_isDominant_specMap ψ (AlgebraicGeometry.IsDominant.of_comp X.toSpecΓ (AlgebraicGeometry.Spec.map ψ))
 
 /-- The global sections of a finite coproduct of normal integral schemes form a normal ring,
 being the product of the rings of global sections of the parts. -/
 private theorem isNormalRing_globalSections_of_iso_coproduct
-    {X : Scheme.{u}} {ι : Type u} (Y : ι → Scheme.{u}) [Finite ι]
-    (e : X ≅ ∐ Y) (hYnormal : ∀ i, IsNormal (Y i)) (hYintegral : ∀ i, IsIntegral (Y i)) :
+    {X : AlgebraicGeometry.Scheme.{u}} {ι : Type u} (Y : ι → AlgebraicGeometry.Scheme.{u}) [Finite ι]
+    (e : X ≅ ∐ Y) (hYnormal : ∀ i, IsNormal (Y i)) (hYintegral : ∀ i, AlgebraicGeometry.IsIntegral (Y i)) :
     IsNormalRing Γ(X, ⊤) := by
   classical
-  let hΓ : IsColimit (Cofan.mk (Scheme.Γ.rightOp.obj (∐ Y))
-      (fun i => Scheme.Γ.rightOp.map (Sigma.ι Y i))) :=
-    isColimitCofanMkObjOfIsColimit Scheme.Γ.rightOp Y (Sigma.ι Y) (coproductIsCoproduct Y)
-  let cPi : Cofan (fun i => Scheme.Γ.rightOp.obj (Y i)) :=
+  let hΓ : IsColimit (Cofan.mk (AlgebraicGeometry.Scheme.Γ.rightOp.obj (∐ Y))
+      (fun i => AlgebraicGeometry.Scheme.Γ.rightOp.map (Sigma.ι Y i))) :=
+    isColimitCofanMkObjOfIsColimit AlgebraicGeometry.Scheme.Γ.rightOp Y (Sigma.ι Y) (coproductIsCoproduct Y)
+  let cPi : Cofan (fun i => AlgebraicGeometry.Scheme.Γ.rightOp.obj (Y i)) :=
     Cofan.mk (Opposite.op (CommRingCat.of (∀ i, Γ(Y i, ⊤))))
-      (fun i => show Scheme.Γ.rightOp.obj (Y i) ⟶
+      (fun i => show AlgebraicGeometry.Scheme.Γ.rightOp.obj (Y i) ⟶
           Opposite.op (CommRingCat.of (∀ i, Γ(Y i, ⊤))) from
         (CommRingCat.ofHom (Pi.evalRingHom (fun i => Γ(Y i, ⊤)) i)).op)
   let hPi : IsColimit cPi := by
@@ -318,17 +320,17 @@ private theorem isNormalRing_globalSections_of_iso_coproduct
     refine IsNormalRing.congr
       ((hΓ.coconePointUniqueUpToIso hPi).symm.unop).commRingCatIsoToRingEquiv.symm ?_
     refine isNormalRing_pi fun i => ?_
-    have : IsIntegral (Y i) := hYintegral i
+    have : AlgebraicGeometry.IsIntegral (Y i) := hYintegral i
     have : IsNormal (Y i) := hYnormal i
     have : IsIntegrallyClosed Γ(Y i, ⊤) := normal_globalSections (Y i)
     exact IsNormalRing.of_isIntegrallyClosed Γ(Y i, ⊤)
-  exact IsNormalRing.congr (Scheme.Γ.mapIso e.op).symm.commRingCatIsoToRingEquiv.symm hSum
+  exact IsNormalRing.congr (AlgebraicGeometry.Scheme.Γ.mapIso e.op).symm.commRingCatIsoToRingEquiv.symm hSum
 
 /-- A coproduct of nonempty schemes which is quasi-compact has a finite index type. -/
 private theorem finite_index_of_compactSpace_coproduct
-    {ι : Type u} (Y : ι → Scheme.{u}) [CompactSpace (∐ Y : Scheme.{u})]
+    {ι : Type u} (Y : ι → AlgebraicGeometry.Scheme.{u}) [CompactSpace (∐ Y : AlgebraicGeometry.Scheme.{u})]
     (hY : ∀ i, Nonempty (Y i)) : Finite ι := by
-  have : CompactSpace (Σ i, Y i) := (sigmaMk Y).symm.compactSpace
+  have : CompactSpace (Σ i, Y i) := (AlgebraicGeometry.sigmaMk Y).symm.compactSpace
   obtain ⟨s, t, hs, _, heq⟩ :=
     (isCompact_univ : IsCompact (Set.univ : Set (Σ i, Y i))).sigma_exists_finite_sigma_eq Set.univ
   refine Set.finite_univ_iff.mp (hs.subset fun i _ => ?_)
@@ -339,14 +341,14 @@ private theorem finite_index_of_compactSpace_coproduct
 ring.** By [Stacks, Tag 0357] the scheme is a coproduct of normal integral schemes, and
 quasi-compactness makes the coproduct finite. -/
 private theorem isNormalRing_globalSections_of_isNormal
-    {X : Scheme.{u}} [CompactSpace X] (hX : IsNormal X) (hN : IsLocallyNoetherian X) :
+    {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] (hX : IsNormal X) (hN : AlgebraicGeometry.IsLocallyNoetherian X) :
     IsNormalRing Γ(X, ⊤) := by
   obtain ⟨ι, Y, hYnormal, hYintegral, ⟨e⟩⟩ :=
     (isNormal_iff_exists_iso_coproduct
       (finite_irreducibleComponents_of_isLocallyNoetherian hN)).mp hX
-  have : CompactSpace (∐ Y : Scheme.{u}) := e.hom.homeomorph.compactSpace
+  have : CompactSpace (∐ Y : AlgebraicGeometry.Scheme.{u}) := e.hom.homeomorph.compactSpace
   have : Finite ι := finite_index_of_compactSpace_coproduct Y fun i => by
-    have : IsIntegral (Y i) := hYintegral i
+    have : AlgebraicGeometry.IsIntegral (Y i) := hYintegral i
     infer_instance
   exact isNormalRing_globalSections_of_iso_coproduct Y e hYnormal hYintegral
 
@@ -356,25 +358,25 @@ ring `D ⊗[A] Γ(X, 𝒪_X)` is normal: it is the ring of global sections of th
 quasi-compact, normal and locally Noetherian. -/
 private theorem isNormalRing_tensorProduct_globalSections_of_isRegular_pullback
     (A D : Type u) [CommRing A] [CommRing D] [Algebra A D]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) [IsProper f]
-    [Flat (Spec.map (CommRingCat.ofHom (algebraMap A D)))]
-    (h : IsRegular (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A D))) : Scheme.{u})) :
-    let : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A D)))]
+    (h : IsRegular (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A D))) : AlgebraicGeometry.Scheme.{u})) :
+    let : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
     IsNormalRing (D ⊗[A] Γ(X, ⊤)) := by
-  let : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
-  let g : Spec (.of D) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A D))
-  let Y : Scheme.{u} := pullback f g
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := (quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace (pullback.snd f g)
+  let : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+  let g : AlgebraicGeometry.Spec (.of D) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A D))
+  let Y : AlgebraicGeometry.Scheme.{u} := Limits.pullback f g
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd f g)
   have hY : IsNormalRing Γ(Y, ⊤) :=
     isNormalRing_globalSections_of_isNormal (isNormal_of_isRegular Y h)
       (isLocallyNoetherian_of_isRegular h)
   have hpush₀ : IsPushout f.appTop g.appTop
       (pullback.fst f g).appTop (pullback.snd f g).appTop :=
     isPushout_appTop_of_flat (IsPullback.of_hasPullback f g)
-  let α := Scheme.ΓSpecIso (.of A)
-  let β := Scheme.ΓSpecIso (.of D)
+  let α := AlgebraicGeometry.Scheme.ΓSpecIso (.of A)
+  let β := AlgebraicGeometry.Scheme.ΓSpecIso (.of D)
   have hpush : IsPushout
       (CommRingCat.ofHom (algebraMap A Γ(X, ⊤)))
       (CommRingCat.ofHom (algebraMap A D))
@@ -396,16 +398,16 @@ domain, finite over `A` by the degree-zero case of [Stacks, Tag 02O6], with `A` 
 injectively. -/
 private theorem globalSections_of_regular_alteration
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
-    let : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
+    let : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
     Module.Finite A Γ(X, ⊤) ∧ IsDomain Γ(X, ⊤) ∧ IsIntegrallyClosed Γ(X, ⊤) ∧
       Function.Injective (algebraMap A Γ(X, ⊤)) := by
-  let : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
-  have : IsIntegral X := hf.2.2.1
-  have : IsProper f := hf.1
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  let : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsIntegral X := hf.2.2.1
+  have : AlgebraicGeometry.IsProper f := hf.1
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   have : Nonempty (⊤ : X.Opens) := ⟨⟨Classical.choice (inferInstance : Nonempty X), trivial⟩⟩
-  have : IsDomain Γ(X, ⊤) := IsIntegral.component_integral (⊤ : X.Opens)
+  have : IsDomain Γ(X, ⊤) := AlgebraicGeometry.IsIntegral.component_integral (⊤ : X.Opens)
   have : IsNormal X := isNormal_of_isRegular X hX
   refine ⟨module_finite_globalSections f (finiteGlobalSectionsOfProper A inferInstance f hf.1),
     inferInstance, normal_globalSections X, ?_⟩
@@ -420,9 +422,9 @@ of [Stacks, Tag 0BGG] contains a nonempty basic open `D(a)` of `Spec A`, and `Γ
 @[stacks 0BGI "part (1)"]
 theorem exists_isRegularRing_localizationAway_of_regular_alteration
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
     ∃ a : A, a ≠ 0 ∧ IsRegularRing (Localization.Away a) := by
-  obtain ⟨V, hVdense, hVreg⟩ := exists_dense_open_isRegular (Spec (.of A)) X f hf hX
+  obtain ⟨V, hVdense, hVreg⟩ := exists_dense_open_isRegular (AlgebraicGeometry.Spec (.of A)) X f hf hX
   obtain ⟨x, hx⟩ := hVdense.nonempty
   exact exists_isRegularRing_localizationAway_of_isRegular_opens A V hVreg ⟨x, hx⟩
 
@@ -435,9 +437,9 @@ submodule of a finite module over the Noetherian ring `A`. -/
 @[stacks 0BGI "part (2)"]
 theorem module_finite_integralClosure_of_regular_alteration
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
     Module.Finite A ↥(integralClosure A (FractionRing A)) := by
-  let : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
   obtain ⟨hfin, hdom, hclosed, hinj⟩ := globalSections_of_regular_alteration A X f hf hX
   have := hfin
   have := hdom
@@ -455,14 +457,14 @@ of `Bˆ`. -/
 @[stacks 0BGI "part (3)"]
 theorem isNormalRing_adicCompletion_integralClosure_of_regular_alteration
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
     IsNormalRing
       (AdicCompletion
         ((IsLocalRing.maximalIdeal A).map
           (algebraMap A ↥(integralClosure A (FractionRing A))))
         ↥(integralClosure A (FractionRing A))) := by
-  let : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
-  have : IsProper f := hf.1
+  let : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsProper f := hf.1
   obtain ⟨hfin, hdom, hclosed, hinj⟩ := globalSections_of_regular_alteration A X f hf hX
   have := hfin
   have := hdom
@@ -478,9 +480,9 @@ theorem isNormalRing_adicCompletion_integralClosure_of_regular_alteration
   have : Module.Finite A ↥(integralClosure A (FractionRing A)) :=
     module_finite_integralClosure_of_regular_alteration A X f hf hX
   -- The completion of `Γ(X, ⊤)` is normal, by regularity of the base change to `Spec Aˆ`.
-  have : Flat (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A)))) :=
-    Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
   have hCD : IsNormalRing
       (TensorProduct A (AdicCompletion (IsLocalRing.maximalIdeal A) A) Γ(X, ⊤)) :=
     isNormalRing_tensorProduct_globalSections_of_isRegular_pullback A
@@ -500,45 +502,45 @@ fibre is recovered by inverting `A ∖ {0}` and descending along the faithfully 
 @[stacks 0BGI "part (4)", ega "IV 7.9.3" "domain case"]
 theorem isRegularRing_genericFormalFibre_of_regular_alteration
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsAlteration f) (hX : IsRegular X) :
     IsRegularRing ((AdicCompletion (IsLocalRing.maximalIdeal A) A) ⊗[A] (FractionRing A)) := by
   let C := AdicCompletion (IsLocalRing.maximalIdeal A) A
-  have : IsIntegral X := hf.2.2.1
-  have : IsProper f := hf.1
+  have : AlgebraicGeometry.IsIntegral X := hf.2.2.1
+  have : AlgebraicGeometry.IsProper f := hf.1
   -- An affine open `U` of `X` around the generic point, with `R = Γ(X, U)`.
   obtain ⟨_, ⟨W, hW, rfl⟩, hηW, _⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (genericPoint X)) isOpen_univ
   let U : X.affineOpens := ⟨W, hW⟩
   let R := Γ(X, U.val)
   let v : (U.val).toScheme ⟶ X := U.val.ι
-  let q : Spec (.of R) ⟶ Spec (.of A) := U.property.isoSpec.symm.hom ≫ v ≫ f
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective q
+  let q : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of A) := U.property.isoSpec.symm.hom ≫ v ≫ f
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective q
   let : Algebra A R := φ.hom.toAlgebra
   -- `A → R` is injective, `U` being dense in `X` and `f` dominant.
-  have hq : IsDominant q := by
-    have : IsDominant v := Opens.isDominant_ι
+  have hq : AlgebraicGeometry.IsDominant q := by
+    have : AlgebraicGeometry.IsDominant v := AlgebraicGeometry.Opens.isDominant_ι
       ((dense_iff_closure_eq.mpr (genericPoint_spec X).def).mono
         (Set.singleton_subset_iff.mpr hηW))
-    have : IsDominant f := hf.2.1
+    have : AlgebraicGeometry.IsDominant f := hf.2.1
     infer_instance
   have hφinj : Function.Injective (algebraMap A R) :=
     injective_of_isDominant_specMap φ (hφ ▸ hq)
   -- `R ⊗[A] Aˆ` is regular, being an open subscheme of the regular `X ×_{Spec A} Spec Aˆ`.
-  let g : Spec (.of C) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A C))
-  have hXhat : IsRegular (pullback f g : Scheme.{u}) :=
+  let g : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))
+  have hXhat : IsRegular (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
     (isRegular_pullback_completion_iff A X f).mp hX
-  let w : Spec (.of R) ⟶ X := U.property.isoSpec.symm.hom ≫ v
-  have : IsOpenImmersion w := inferInstance
-  have hV : IsRegular (pullback w (pullback.fst f g) : Scheme.{u}) :=
+  let w : AlgebraicGeometry.Spec (.of R) ⟶ X := U.property.isoSpec.symm.hom ≫ v
+  have : AlgebraicGeometry.IsOpenImmersion w := inferInstance
+  have hV : IsRegular (Limits.pullback w (pullback.fst f g) : AlgebraicGeometry.Scheme.{u}) :=
     IsRegular.of_iso
-      (IsOpenImmersion.isoOfRangeEq (pullback.snd w (pullback.fst f g))
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (pullback.snd w (pullback.fst f g))
         (pullback.snd w (pullback.fst f g)).opensRange.ι (by simp))
       (hXhat.restrict (pullback.snd w (pullback.fst f g)).opensRange)
-  have hQ : IsRegular (pullback q g : Scheme.{u}) :=
+  have hQ : IsRegular (Limits.pullback q g : AlgebraicGeometry.Scheme.{u}) :=
     IsRegular.of_iso (pullbackRightPullbackFstIso f g w).symm hV
-  have hTensorSpec : IsRegular (Spec (.of (R ⊗[A] C))) :=
+  have hTensorSpec : IsRegular (AlgebraicGeometry.Spec (.of (R ⊗[A] C))) :=
     IsRegular.of_iso
-      ((pullback.congrHom hφ.symm rfl) ≪≫ pullbackSpecIso A R C).symm hQ
+      ((pullback.congrHom hφ.symm rfl) ≪≫ AlgebraicGeometry.pullbackSpecIso A R C).symm hQ
   have : IsRegularRing (R ⊗[A] C) := isRegularRing_of_isRegular_spec _ hTensorSpec
   have : IsRegularRing (C ⊗[A] R) :=
     IsRegularRing.of_ringEquiv (Algebra.TensorProduct.comm A R C).toRingEquiv
@@ -548,3 +550,4 @@ theorem isRegularRing_genericFormalFibre_of_regular_alteration
 end AlgebraicGeometry
 
 end
+end Stacks

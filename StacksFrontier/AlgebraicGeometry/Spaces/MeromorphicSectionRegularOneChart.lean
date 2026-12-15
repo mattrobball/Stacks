@@ -22,15 +22,17 @@ then it is injective on meromorphic functions over `V`.
 * [Stacks Project, Tag 0EN5](https://stacks.math.columbia.edu/tag/0EN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Multiplication by a meromorphic section `s` is injective on the meromorphic functions over
 an étale scheme chart `V` as soon as it is injective over the members of a covering family of
@@ -61,3 +63,4 @@ theorem injective_smul_eval_of_cover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

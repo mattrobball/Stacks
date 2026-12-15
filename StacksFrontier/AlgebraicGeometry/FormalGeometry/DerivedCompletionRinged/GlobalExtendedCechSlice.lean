@@ -35,15 +35,17 @@ on the slices involved have two spellings each, which a rewrite does not identif
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.additive_sliceTransport
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -183,3 +185,4 @@ theorem isGlobalExtendedCech_restrict [HasWeakSheafify X.J CommRingCat.{u}]
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

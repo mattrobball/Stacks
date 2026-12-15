@@ -84,7 +84,7 @@ No tag is attached here. These are two steps of the proof of Tag 0B0W, not that 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 universe u
@@ -101,7 +101,7 @@ variable {X : Scheme.{u}}
 there, whether or not the point lies in the support: off the support the multiplicity is zero
 too. -/
 private theorem sheafCycleCoeff_eq_sheafMultiplicity (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ) {z : X}
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ) {z : X}
     (hz : relativeDimension C.dimensionFunction f z = k) :
     sheafCycleCoeff C f F k z = sheafMultiplicity F z := by
   classical
@@ -111,7 +111,7 @@ private theorem sheafCycleCoeff_eq_sheafMultiplicity (C : ChowSituation.{u}) (f 
 
 /-- At a point whose relative dimension is not `k` the coefficient of `[ℱ]_k` vanishes. -/
 private theorem sheafCycleCoeff_eq_zero_of_relativeDimension_ne (C : ChowSituation.{u})
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ) {z : X}
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ) {z : X}
     (hz : relativeDimension C.dimensionFunction f z ≠ k) :
     sheafCycleCoeff C f F k z = 0 := by
   classical
@@ -121,8 +121,8 @@ private theorem sheafCycleCoeff_eq_zero_of_relativeDimension_ne (C : ChowSituati
 private theorem subsingleton_stalk_of_isZero (F : X.Modules) (h : IsZero F) (z : X) :
     Subsingleton (F.presheaf.stalk z) := by
   have hz : z ∉ SheafOfModules.supp F :=
-    (Scheme.Modules.notMem_supp_iff_isZero_stalk F z).mpr
-      (Functor.map_isZero (Scheme.Modules.stalkFunctor X z) h)
+    (AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk F z).mpr
+      (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.stalkFunctor X z) h)
   exact not_nontrivial_iff_subsingleton.mp fun hn ↦
     hz ((SheafOfModules.mem_supp_iff_nontrivial_stalk F z).mpr hn)
 
@@ -138,12 +138,12 @@ point of relative dimension `k`,
 This is the long exact sequence of `Tor` sheaves, read on stalks at `z`, fed to the
 additivity of the Euler characteristic of a long exact sequence. -/
 theorem sum_range_alternating_sheafMultiplicity_torSheaf_add (C : ChowSituation.{u})
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X)
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : AlgebraicGeometry.IsRegular X)
     (S : ShortComplex X.Modules) (hS : S.ShortExact) (G : X.Modules)
-    (h₁ : _root_.SheafOfModules.IsCoherent S.X₁)
-    (h₂ : _root_.SheafOfModules.IsCoherent S.X₂)
-    (h₃ : _root_.SheafOfModules.IsCoherent S.X₃)
-    (hG : _root_.SheafOfModules.IsCoherent G) (k : ℤ)
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁)
+    (h₂ : Root.SheafOfModules.IsCoherent S.X₂)
+    (h₃ : Root.SheafOfModules.IsCoherent S.X₃)
+    (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hk₁ : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX S.X₁ G h₁ hG i
       schemeDeltaDimension C ((reducedSupport (torSheaf X S.X₁ G i)).subschemeι ≫ f)
@@ -205,12 +205,12 @@ length, and that is the proof: the identity holds coefficient by coefficient, by
 `sum_range_alternating_sheafMultiplicity_torSheaf_add` at the points of relative dimension `k`
 and trivially elsewhere. -/
 theorem intersectionProductCycle_add_left (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (hX : IsRegular X)
+    [LocallyOfFiniteType f] (hX : AlgebraicGeometry.IsRegular X)
     (S : ShortComplex X.Modules) (hS : S.ShortExact) (G : X.Modules)
-    (h₁ : _root_.SheafOfModules.IsCoherent S.X₁)
-    (h₂ : _root_.SheafOfModules.IsCoherent S.X₂)
-    (h₃ : _root_.SheafOfModules.IsCoherent S.X₃)
-    (hG : _root_.SheafOfModules.IsCoherent G) (k : ℤ)
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁)
+    (h₂ : Root.SheafOfModules.IsCoherent S.X₂)
+    (h₃ : Root.SheafOfModules.IsCoherent S.X₃)
+    (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hk₁ : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX S.X₁ G h₁ hG i
       schemeDeltaDimension C ((reducedSupport (torSheaf X S.X₁ G i)).subschemeι ≫ f)
@@ -237,7 +237,7 @@ theorem intersectionProductCycle_add_left (C : ChowSituation.{u}) (f : X ⟶ C.S
     intersectionProductCycle_apply C f hX S.X₁ G h₁ hG k hk₁ hreg d hd z,
     intersectionProductCycle_apply C f hX S.X₃ G h₃ hG k hk₃ hreg d hd z]
   by_cases hz : relativeDimension C.dimensionFunction f z = k
-  · have hcoeff : ∀ (F : X.Modules) (_ : _root_.SheafOfModules.IsCoherent F) (i : ℕ),
+  · have hcoeff : ∀ (F : X.Modules) (_ : Root.SheafOfModules.IsCoherent F) (i : ℕ),
         have := isCoherent_torSheaf_of_isRegular X hX F G ‹_› hG i
         sheafCycleCoeff C f (torSheaf X F G i) k z = sheafMultiplicity (torSheaf X F G i) z :=
       fun F hF i ↦
@@ -246,7 +246,7 @@ theorem intersectionProductCycle_add_left (C : ChowSituation.{u}) (f : X ⟶ C.S
     simp only [hcoeff S.X₁ h₁, hcoeff S.X₂ h₂, hcoeff S.X₃ h₃]
     exact sum_range_alternating_sheafMultiplicity_torSheaf_add C f hX S hS G h₁ h₂ h₃ hG k
       hk₁ hk₂ hk₃ d hd hz
-  · have hcoeff : ∀ (F : X.Modules) (_ : _root_.SheafOfModules.IsCoherent F) (i : ℕ),
+  · have hcoeff : ∀ (F : X.Modules) (_ : Root.SheafOfModules.IsCoherent F) (i : ℕ),
         have := isCoherent_torSheaf_of_isRegular X hX F G ‹_› hG i
         sheafCycleCoeff C f (torSheaf X F G i) k z = 0 :=
       fun F hF i ↦
@@ -261,8 +261,8 @@ theorem intersectionProductCycle_add_left (C : ChowSituation.{u}) (f : X ⟶ C.S
 either order.** The two `Tor` sheaves of a pair of coherent modules have the same support, hence
 the same reduced support, so a bound for one order is a bound for the other. -/
 theorem torSheafDeltaDimension_le_comm (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (hX : IsRegular X) (F G : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (hG : _root_.SheafOfModules.IsCoherent G) (k : ℤ)
+    [LocallyOfFiniteType f] (hX : AlgebraicGeometry.IsRegular X) (F G : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       schemeDeltaDimension C ((reducedSupport (torSheaf X F G i)).subschemeι ≫ f)
@@ -286,12 +286,12 @@ Only the first variable has a long exact sequence of `Tor` *sheaves* here, so th
 variable's additivity read through the symmetry of the alternating sum,
 `AlgebraicGeometry.TorFormula.intersectionProductCycle_comm`. -/
 theorem intersectionProductCycle_add_right (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (hX : IsRegular X)
+    [LocallyOfFiniteType f] (hX : AlgebraicGeometry.IsRegular X)
     (S : ShortComplex X.Modules) (hS : S.ShortExact) (F : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F)
-    (h₁ : _root_.SheafOfModules.IsCoherent S.X₁)
-    (h₂ : _root_.SheafOfModules.IsCoherent S.X₂)
-    (h₃ : _root_.SheafOfModules.IsCoherent S.X₃) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F)
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁)
+    (h₂ : Root.SheafOfModules.IsCoherent S.X₂)
+    (h₃ : Root.SheafOfModules.IsCoherent S.X₃) (k : ℤ)
     (hk₁ : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F S.X₁ hF h₁ i
       schemeDeltaDimension C ((reducedSupport (torSheaf X F S.X₁ i)).subschemeι ≫ f)

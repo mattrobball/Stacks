@@ -29,11 +29,12 @@ larger open they cover.
 * [Stacks Project, Tag 04FH](https://stacks.math.columbia.edu/tag/04FH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction 
-open AlgebraicGeometry AlgebraicGeometry.RingedSpace
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -113,7 +114,7 @@ theorem modulePullback_map_injective_of_opensCover {Zs : Scheme.{u}} {J : Type*}
   have hk := h k
   rw [hg k] at hk
   exact (modulePullback (e k).hom.toLRSHom.toShHom).map_injective
-    (map_eq_of_iso (modulePullbackComp (e k).hom.toLRSHom.toShHom (O k).ι.toLRSHom.toShHom) hk)
+    (AlgebraicGeometry.RingedSpace.map_eq_of_iso (modulePullbackComp (e k).hom.toLRSHom.toShHom (O k).ι.toLRSHom.toShHom) hk)
 
 /-- For opens `A k ≤ B` of a scheme `X` covering `B`, two morphisms of sheaves of modules on `B`
 whose pullbacks along the inclusions `A k ⟶ B` agree are equal. -/
@@ -135,3 +136,4 @@ theorem modulePullback_homOfLE_map_injective {X : Scheme.{u}} {B : X.Opens} {J :
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

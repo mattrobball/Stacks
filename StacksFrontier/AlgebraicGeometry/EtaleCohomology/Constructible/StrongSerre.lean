@@ -85,13 +85,15 @@ sub-closure puts it in the class, and cokernel-closure then puts the target in t
 * [Stacks Project, Tag 0A5C](https://stacks.math.columbia.edu/tag/0A5C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (P : ObjectProperty C)
 
@@ -100,7 +102,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] (P : ObjectProperty C)
 An epimorphism is the cokernel of its own kernel. The kernel is a subobject of the source, so it
 belongs to the class, and a weak Serre class is closed under cokernels of morphisms between its
 members. -/
-public theorem isClosedUnderQuotients_of_isClosedUnderSubobjects [P.IsWeakSerreClass]
+public theorem isClosedUnderQuotients_of_isClosedUnderSubobjects [(IsWeakSerreClass P)]
     [P.IsClosedUnderSubobjects] : P.IsClosedUnderQuotients where
   prop_of_epi f _ hX :=
     P.prop_of_isColimit_cokernelCofork
@@ -111,22 +113,23 @@ public theorem isClosedUnderQuotients_of_isClosedUnderSubobjects [P.IsWeakSerreC
 /-- **A weak Serre class closed under subobjects is a Serre class.** The two conditions of
 `CategoryTheory.ObjectProperty.IsSerreClass` which a weak Serre class does not already have are
 closure under subobjects and under quotients, and the first implies the second. -/
-public theorem isSerreClass_of_isClosedUnderSubobjects [P.IsWeakSerreClass]
+public theorem isSerreClass_of_isClosedUnderSubobjects [(IsWeakSerreClass P)]
     [P.IsClosedUnderSubobjects] : P.IsSerreClass :=
-  have := P.isClosedUnderQuotients_of_isClosedUnderSubobjects
+  have := (isClosedUnderQuotients_of_isClosedUnderSubobjects P)
   { }
 
 /-- For a weak Serre class, being a Serre class is exactly closure under subobjects.
 
 This is the precise sense in which the content of Stacks 09BH (2) over Stacks 03RZ (2) is the
 single assertion that a subsheaf of a constructible abelian sheaf is constructible. -/
-public theorem isSerreClass_iff_isClosedUnderSubobjects [P.IsWeakSerreClass] :
+public theorem isSerreClass_iff_isClosedUnderSubobjects [(IsWeakSerreClass P)] :
     P.IsSerreClass ↔ P.IsClosedUnderSubobjects :=
-  ⟨fun _ => inferInstance, fun _ => P.isSerreClass_of_isClosedUnderSubobjects⟩
+  ⟨fun _ => inferInstance, fun _ => (isSerreClass_of_isClosedUnderSubobjects P)⟩
 
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -156,11 +159,12 @@ statement with it discharged. The second is the geometric content of Stacks 09BH
 `AddCommGrpCat.{u + 1}`. The Noetherian hypothesis on `X` that 09BH carries is not needed for this
 reduction; it is needed for that input. -/
 public theorem isSerreClass_isConstructibleAbelianSheaf_of_isClosedUnderSubobjects
-    [(isConstructibleAbelianSheafProperty B X).IsWeakSerreClass]
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass (isConstructibleAbelianSheafProperty B X))]
     [(isConstructibleAbelianSheafProperty B X).IsClosedUnderSubobjects] :
     (isConstructibleAbelianSheafProperty B X).IsSerreClass :=
-  (isConstructibleAbelianSheafProperty B X).isSerreClass_of_isClosedUnderSubobjects
+  (CategoryTheory.ObjectProperty.isSerreClass_of_isClosedUnderSubobjects (isConstructibleAbelianSheafProperty B X))
 
 end AlgebraicGeometry
 
 end
+end Stacks

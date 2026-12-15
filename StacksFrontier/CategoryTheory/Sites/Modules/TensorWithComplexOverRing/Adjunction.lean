@@ -41,16 +41,18 @@ morphisms, differential and composition of the `ℤ`-linear one.
 * [Stacks Project, Tag 0CS6](https://stacks.math.columbia.edu/tag/0CS6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 universe i u v w t s o
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (B : Type u) [Category.{v} B] [Preadditive B] (R : Type o) [CommRing R] [Linear R B]
 
@@ -192,7 +194,7 @@ Tag 079P. -/
 theorem homWithComplexToDerivedCategory_hasRightDerivedFunctorOver :
     (homWithComplexToDerivedCategoryOver.{u, v, w, t, s, o} X R K).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ)) := by
-  have := Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
+  have := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
     (L := DerivedCategory.Qh)
     (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ))
     (homWithComplexToDerivedCategoryOver.{u, v, w, t, s, o} X R K)
@@ -268,7 +270,7 @@ def tensorWithComplexDerived_adj_derivedHomWithComplexOver :
         derivedHomWithComplexUnitOver.{u, v, w, t, s, o} X R K)
       (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ)) :=
     derivedHomWithComplex_isRightDerivedFunctorOver.{u, v, w, t, s, o} X R K
-  have hleft := Functor.isLeftDerivedFunctor_comp_of_resolutions
+  have hleft := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions
     (L := (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q)
     (W := quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
     (show (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q ⋙
@@ -277,7 +279,7 @@ def tensorWithComplexDerived_adj_derivedHomWithComplexOver :
       tensorWithComplexDerivedCounit.{u, v, w, t, s, o} X R K)
     (derivedHomWithComplexOver.{u, v, w, t, s, o} X R K)
     (exists_resolution_q_map_bijective_rep.{u, v, w, t, s, o} X R K)
-  have hright := Functor.isRightDerivedFunctor_comp_of_coresolutions
+  have hright := CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions
     (L := DerivedCategory.Qh)
     (W := HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ))
     (show homWithComplexHomotopyOver.{u, v, w, t, s, o} X R K ⋙
@@ -316,3 +318,4 @@ instance tensorWithComplexDerivedPreservesCoproductsOver (I : Type i) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

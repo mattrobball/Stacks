@@ -132,13 +132,13 @@ theorem isZero_rightDerived_of_isZero_rightDerived_component_aux (d : ℕ)
         zero_comp]
       exact hw N
     have hSES : ∀ X : D, Injective X →
-        (NatTrans.appShortComplex ε (toCyclesComponent Φ k) hiq X).ShortExact := by
+        (CategoryTheory.NatTrans.appShortComplex ε (toCyclesComponent Φ k) hiq X).ShortExact := by
       intro X hX
       have := hmono X
       have hep : Epi ((Φ.obj X).toCycles k (k + 1)) :=
         epi_toCycles_of_exactAt (Φ.obj X) k (hinj X hX (k + 1) (by omega))
       refine ShortComplex.ShortExact.mk' ?_ this hep
-      let φ : NatTrans.appShortComplex ε (toCyclesComponent Φ k) hiq X ⟶
+      let φ : CategoryTheory.NatTrans.appShortComplex ε (toCyclesComponent Φ k) hiq X ⟶
           ShortComplex.mk _ _ (hw X) :=
         { τ₁ := 𝟙 _
           τ₂ := 𝟙 _

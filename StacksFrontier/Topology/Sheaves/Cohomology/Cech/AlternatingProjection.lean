@@ -53,6 +53,7 @@ intersection induce the *same* restriction map; in particular repeated-index ide
 hold faithfully (this is the key correctness requirement for the Cech identities).
 -/
 
+namespace Stacks
 open TopologicalSpace
 
 -- Main Definition(s)
@@ -730,3 +731,4 @@ theorem cechProjAlt_comp_cechDiffAlt (F : AbelianPresheaf X) (U : I → Opens X)
       = (cechDiffOrd F U p).comp (cechProjAlt F U p) := by
   ext s t
   rfl
+end Stacks

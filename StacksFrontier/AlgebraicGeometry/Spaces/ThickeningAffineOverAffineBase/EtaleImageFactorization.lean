@@ -27,16 +27,18 @@ morphism of the site whose image lies in the image of `ψ`.
   `surjective_etaleImageLift`, `etaleOpenImageFactor_comp_ι`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Y Y' : BigFppfOver B S hS} (ψ : Y' ⟶ Y) [Etale ((BigFppfOver.toScheme B S hS).map ψ)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Y Y' : BigFppfOver B S hS} (ψ : Y' ⟶ Y) [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ψ)]
 
 /-- The open image of an étale morphism of the site, as an open subset of the target. -/
 def etaleOpenImageOpens : ((BigFppfOver.toScheme B S hS).obj Y).Opens :=
@@ -50,7 +52,7 @@ instance isOpenImmersion_etaleImageOpens_ι :
 
 /-- The open image of `ψ`, as a scheme, lies in the big fppf site `B`. -/
 theorem contains_etaleImage :
-    B.Contains (etaleOpenImageOpens B S hS ψ : Scheme.{u}) :=
+    B.Contains (etaleOpenImageOpens B S hS ψ : AlgebraicGeometry.Scheme.{u}) :=
   Scheme.size_lt_of_isOpenImmersion (etaleOpenImageOpens B S hS ψ).ι Y.left.property
 
 /-- The open image of an étale morphism of the site, as an object of the site. -/
@@ -85,7 +87,7 @@ def etaleOpenImageFactor {V : BigFppfOver B S hS} (a : V ⟶ Y)
   BigFppfOver.homMk B S hS (contains_etaleImage B S hS ψ) _
     (_root_.AlgebraicGeometry.IsOpenImmersion.lift
       (H := isOpenImmersion_etaleImageOpens_ι B S hS ψ) (etaleOpenImageOpens B S hS ψ).ι
-      ((BigFppfOver.toScheme B S hS).map a) (by rwa [Scheme.Opens.range_ι])) (by
+      ((BigFppfOver.toScheme B S hS).map a) (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])) (by
       rw [← Category.assoc, _root_.AlgebraicGeometry.IsOpenImmersion.lift_fac
         (H := isOpenImmersion_etaleImageOpens_ι B S hS ψ)]
       exact congrArg (fun k ↦ k.hom) (Over.w a))
@@ -119,23 +121,24 @@ private theorem map_etaleOpenImageLift_comp_map_ι :
 
 /-- The underlying morphism of schemes of `etaleOpenImageLift ψ` is étale. -/
 theorem etale_etaleImageLift :
-    Etale ((BigFppfOver.toScheme B S hS).map (etaleOpenImageLift B S hS ψ)) := by
-  have : Etale ((BigFppfOver.toScheme B S hS).map (etaleOpenImageLift B S hS ψ) ≫
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (etaleOpenImageLift B S hS ψ)) := by
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (etaleOpenImageLift B S hS ψ) ≫
       (BigFppfOver.toScheme B S hS).map (etaleOpenImageι B S hS ψ)) := by
     rw [map_etaleOpenImageLift_comp_map_ι]
     infer_instance
-  exact Etale.of_comp _ ((BigFppfOver.toScheme B S hS).map (etaleOpenImageι B S hS ψ))
+  exact AlgebraicGeometry.Etale.of_comp _ ((BigFppfOver.toScheme B S hS).map (etaleOpenImageι B S hS ψ))
 
 /-- The underlying morphism of schemes of `etaleOpenImageLift ψ` is surjective. -/
 theorem surjective_etaleImageLift :
-    Surjective ((BigFppfOver.toScheme B S hS).map (etaleOpenImageLift B S hS ψ)) := by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (etaleOpenImageLift B S hS ψ)) := by
   refine ⟨fun y => ?_⟩
   obtain ⟨y', hy'⟩ : (etaleOpenImageOpens B S hS ψ).ι y ∈
       Set.range ((BigFppfOver.toScheme B S hS).map ψ) :=
-    (Scheme.Opens.range_ι (etaleOpenImageOpens B S hS ψ)).subset (Set.mem_range_self y)
+    (AlgebraicGeometry.Scheme.Opens.range_ι (etaleOpenImageOpens B S hS ψ)).subset (Set.mem_range_self y)
   refine ⟨y', (etaleOpenImageOpens B S hS ψ).ι.isOpenEmbedding.injective ?_⟩
   exact congr($(map_etaleOpenImageLift_comp_map_ι B S hS ψ) y').trans hy'
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

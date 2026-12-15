@@ -40,6 +40,7 @@ elaborator.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Pretriangulated
 
@@ -289,3 +290,4 @@ noncomputable def homDoubleComplex (K : HomDoubleComplexSetup (C := C)) :
   comm := d₂_comp_d₁ K
 
 end AlgebraicGeometry.HomDoubleComplexSetup
+end Stacks

@@ -40,12 +40,13 @@ Morphisms need nothing new: `e.fullyFaithfulFunctor.homEquiv` compares `K ⟶ L`
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 universe u v w z w'
 
@@ -155,6 +156,7 @@ end DerivedHom
 end StacksDraft.DerivedModel
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft.DerivedModel
 
@@ -228,13 +230,16 @@ def derivedSheafHomBifunctorStandardIso (X : RingedSite.{u, u, u}) :
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open StacksDraft.DerivedModel
 
 /-- `RSheafHom(-, -)` on `D(𝒪_X)` for a scheme `X`, at the standard model and at the locally
 small model `Scheme.Modules.hasDerivedCategory`, compared by `Scheme.Modules.derivedModelEquiv`. -/
-def derivedSheafHomBifunctorStandardIso (X : Scheme.{u}) :=
+def derivedSheafHomBifunctorStandardIso (X : AlgebraicGeometry.Scheme.{u}) :=
   RingedSite.derivedSheafHomBifunctorModelEquivIso (Stacks.SheafOfModules.ringedSite X.sheaf)
     (HasDerivedCategory.standard X.Modules) (Modules.hasDerivedCategory X)
 
 end AlgebraicGeometry.Scheme
+end
+end Stacks

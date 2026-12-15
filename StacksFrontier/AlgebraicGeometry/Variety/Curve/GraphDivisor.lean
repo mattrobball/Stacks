@@ -36,18 +36,20 @@ of the diagonal with the closed curve `Γ_φ`.
   endomorphism of a smooth separated curve is an effective Cartier divisor on `C ×_k C`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.CurveGraph
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The graph** `Γ_φ = (𝟙, φ) : C ⟶ C ×_k C` of a morphism `φ : C ⟶ C` over `k`. -/
-def graph (φ : C ⟶ C) (w : φ ≫ f = f) : C ⟶ pullback f f :=
+def graph (φ : C ⟶ C) (w : φ ≫ f = f) : C ⟶ Limits.pullback f f :=
   pullback.lift (𝟙 C) φ (by rw [Category.id_comp, w])
 
 /-- The first coordinate of the graph is the identity. -/
@@ -62,24 +64,24 @@ theorem graph_snd (φ : C ⟶ C) (w : φ ≫ f = f) : graph f φ w ≫ pullback.
 
 /-- **The graph of a morphism into a separated scheme is a closed immersion.** -/
 @[ega "I 5.3.11" "special case"]
-instance isClosedImmersion_graph [IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
-    IsClosedImmersion (graph f φ w) := by
-  have : IsClosedImmersion (graph f φ w ≫ pullback.fst f f) := by
+instance isClosedImmersion_graph [AlgebraicGeometry.IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
+    AlgebraicGeometry.IsClosedImmersion (graph f φ w) := by
+  have : AlgebraicGeometry.IsClosedImmersion (graph f φ w ≫ pullback.fst f f) := by
     rw [graph_fst]
     infer_instance
-  exact IsClosedImmersion.of_comp (graph f φ w) (pullback.fst f f)
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp (graph f φ w) (pullback.fst f f)
 
 /-- **The image of the graph**, as a closed subscheme of `C ×_k C`. -/
-def graphDivisor (φ : C ⟶ C) (w : φ ≫ f = f) : (pullback f f).IdealSheafData :=
+def graphDivisor (φ : C ⟶ C) (w : φ ≫ f = f) : (Limits.pullback f f).IdealSheafData :=
   (graph f φ w).ker
 
 /-- The image of the graph maps isomorphically onto `C` by the first projection. -/
-theorem isIso_graphDivisor_subschemeι_fst [IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
+theorem isIso_graphDivisor_subschemeι_fst [AlgebraicGeometry.IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
     IsIso ((graphDivisor f φ w).subschemeι ≫ pullback.fst f f) := by
   let g := graph f φ w
   have hiso : IsIso g.toImage :=
-    IsClosedImmersion.isIso_of_ker_eq g g.imageι g.toImage g.toImage_imageι
-      (Scheme.IdealSheafData.ker_subschemeι g.ker).symm
+    AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq g g.imageι g.toImage g.toImage_imageι
+      (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι g.ker).symm
   have h : g.imageι ≫ pullback.fst f f = inv g.toImage := by
     rw [← cancel_epi g.toImage, IsIso.hom_inv_id, ← Category.assoc, g.toImage_imageι]
     exact graph_fst f φ w
@@ -89,12 +91,12 @@ theorem isIso_graphDivisor_subschemeι_fst [IsSeparated f] (φ : C ⟶ C) (w : �
 
 /-- **The graph of an endomorphism of a smooth separated curve is an effective Cartier divisor
 on `C ×_k C`.** -/
-theorem isEffectiveCartierDivisor_graphDivisor [IsCurve k f] [Smooth f]
+theorem isEffectiveCartierDivisor_graphDivisor [IsCurve k f] [AlgebraicGeometry.Smooth f]
     (φ : C ⟶ C) (w : φ ≫ f = f) :
     Stacks.Divisors.IsEffectiveCartierDivisor (graphDivisor f φ w) := by
-  have hf : SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_one_of_isCurve k f
-  have : SmoothOfRelativeDimension 1 (pullback.fst f f) :=
-    (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
+  have hf : AlgebraicGeometry.SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_one_of_isCurve k f
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 (pullback.fst f f) :=
+    (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback f f).flip hf
   have := isIso_graphDivisor_subschemeι_fst f φ w
   have := Stacks.Morphisms.isFiniteLocallyFree_of_isIso
@@ -103,17 +105,17 @@ theorem isEffectiveCartierDivisor_graphDivisor [IsCurve k f] [Smooth f]
     (graphDivisor f φ w)).1
 
 /-- **The diagonal** `Δ_C ⊆ C ×_k C`, the graph of the identity. -/
-abbrev diagonalDivisor : (pullback f f).IdealSheafData :=
+abbrev diagonalDivisor : (Limits.pullback f f).IdealSheafData :=
   graphDivisor f (𝟙 C) (Category.id_comp f)
 
 /-- The diagonal of a smooth separated curve is an effective Cartier divisor on `C ×_k C`. -/
-instance isEffectiveCartierDivisor_diagonalDivisor [IsCurve k f] [Smooth f] :
+instance isEffectiveCartierDivisor_diagonalDivisor [IsCurve k f] [AlgebraicGeometry.Smooth f] :
     Stacks.Divisors.IsEffectiveCartierDivisor (diagonalDivisor f) :=
   isEffectiveCartierDivisor_graphDivisor f (𝟙 C) (Category.id_comp f)
 
 /-- The module `𝒪(Δ_C)` of the diagonal is invertible. -/
-instance isInvertible_diagonalDivisorSheaf [IsCurve k f] [Smooth f] :
-    SheafOfModules.IsInvertible (pullback f f).presheaf (pullback f f).ringCatSheaf.property
+instance isInvertible_diagonalDivisorSheaf [IsCurve k f] [AlgebraicGeometry.Smooth f] :
+    SheafOfModules.IsInvertible (Limits.pullback f f).presheaf (Limits.pullback f f).ringCatSheaf.property
       (divisorSheaf (diagonalDivisor f)) :=
   Stacks.Divisors.isInvertible_divisorSheaf (diagonalDivisor f)
 
@@ -121,7 +123,7 @@ instance isInvertible_diagonalDivisorSheaf [IsCurve k f] [Smooth f] :
 intersection number `(𝒪(Δ_C) · Γ_φ)` of [Stacks, Tag 0BEP] of the invertible module of the
 diagonal with the graph of `φ`, a closed curve on the proper surface `C ×_k C`. -/
 @[sga "4½ Rapport 5.3"]
-def fixedPointIntersection [IsCurve k f] [Smooth f] [IsProper f]
+def fixedPointIntersection [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f) : ℤ :=
   intersectionNumber k (pullback.fst f f ≫ f) (graph f φ w) 1 (by simpa using hdim)
     (fun _ => divisorSheaf (diagonalDivisor f))
@@ -129,3 +131,4 @@ def fixedPointIntersection [IsCurve k f] [Smooth f] [IsProper f]
 end AlgebraicGeometry.CurveGraph
 
 end
+end Stacks

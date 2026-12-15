@@ -31,8 +31,9 @@ back along the target map is an invariant function.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -224,3 +225,4 @@ theorem norm_targetMap_mem_invariantRing {S : Scheme.{u}} (G : GroupoidScheme S)
 end AlgebraicGeometry
 
 end
+end Stacks

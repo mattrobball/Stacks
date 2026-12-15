@@ -52,9 +52,10 @@ algebra on the `SheafGradedAlgebra` substrate, while part (3) of [Stacks, Tag 02
 * [Stacks Project, Tag 0B8N](https://stacks.math.columbia.edu/tag/0B8N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -83,3 +84,4 @@ def exceptionalInvertibleSheafIsoBlowUpTwistNegOne :
 end AlgebraicGeometry
 
 end
+end Stacks

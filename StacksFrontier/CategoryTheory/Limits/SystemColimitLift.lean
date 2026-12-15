@@ -51,9 +51,11 @@ cocycle condition only, such as the systems of sheaves of [Stacks, Tag 0EZL].
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -190,12 +192,12 @@ lemma map_tr_apply_eq_zero.{t} (G' : 𝒞 ⥤ AddCommGrpCat.{t}) {x y : SystemLi
   by_cases hlt : x.lvl < y.lvl
   · rwa [map_of_lt A T h hlt] at hz
   · obtain rfl := eq_of_le_of_not_lt h hlt
-    rw [map_self, Functor.map_id] at hz
+    rw [map_self, CategoryTheory.Functor.map_id] at hz
     rw [show z = 0 from hz, map_zero]
 
 /-- The cocone attached to a family of maps compatible with the transition maps. -/
 def cocone {B : 𝒞} (ψ : ∀ i, A i ⟶ B) (hψ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ψ i = ψ j) :
-    Cocone (functor A T hT) where
+    Limits.Cocone (functor A T hT) where
   pt := B
   ι :=
     { app x := ψ (Opposite.op x.idx)
@@ -214,7 +216,7 @@ def cocone {B : 𝒞} (ψ : ∀ i, A i ⟶ B) (hψ : ∀ {i j : Iᵒᵖ} (a : i 
     (cocone hT ψ hψ).ι.app x = ψ (Opposite.op x.idx) := rfl
 
 /-- A cocone over the functor attached to a system has the same leg at every level. -/
-lemma ι_app_eq (s : Cocone (functor A T hT)) (i : I) (n : ℕ) :
+lemma ι_app_eq (s : Limits.Cocone (functor A T hT)) (i : I) (n : ℕ) :
     s.ι.app (mk i n) = s.ι.app (mk i 0) := by
   have e₁ : mk i n ≤ mk i (n + 1) := mk_le_mk (le_refl i) (Nat.lt_succ_self n)
   have e₂ : mk i 0 ≤ mk i (n + 1) := mk_le_mk (le_refl i) (Nat.succ_pos n)
@@ -225,11 +227,11 @@ lemma ι_app_eq (s : Cocone (functor A T hT)) (i : I) (n : ℕ) :
   exact h₁.symm.trans h₂
 
 /-- The family of maps underlying a cocone over the functor attached to a system. -/
-def legs (s : Cocone (functor A T hT)) (i : Iᵒᵖ) : A i ⟶ s.pt := s.ι.app (mk i.unop 0)
+def legs (s : Limits.Cocone (functor A T hT)) (i : Iᵒᵖ) : A i ⟶ s.pt := s.ι.app (mk i.unop 0)
 
 /-- The family of maps underlying a cocone over the functor attached to a system is compatible with
 the transition maps. -/
-lemma ι_app_compatible (s : Cocone (functor A T hT)) {i j : Iᵒᵖ} (a : i ⟶ j) :
+lemma ι_app_compatible (s : Limits.Cocone (functor A T hT)) {i j : Iᵒᵖ} (a : i ⟶ j) :
     T a ≫ legs hT s i = legs hT s j := by
   have e : mk j.unop 0 ≤ mk i.unop 1 := mk_le_mk (leOfHom a.unop) Nat.zero_lt_one
   have h := s.w (homOfLE e)
@@ -240,7 +242,7 @@ lemma ι_app_compatible (s : Cocone (functor A T hT)) {i j : Iᵒᵖ} (a : i ⟶
 /-- **The colimits of a system are the colimits of the attached functor.** -/
 theorem isSystemColimit_iff {B : 𝒞} (ψ : ∀ i, A i ⟶ B)
     (hψ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ψ i = ψ j) :
-    IsSystemColimit A T B ψ ↔ Nonempty (IsColimit (cocone hT ψ hψ)) := by
+    IsSystemColimit A T B ψ ↔ Nonempty (Limits.IsColimit (cocone hT ψ hψ)) := by
   refine ⟨fun h => ⟨{ desc := fun s => h.desc (legs hT s) (ι_app_compatible hT s)
                       fac := fun s x => ?_
                       uniq := fun s m hm => h.hom_ext hψ fun i =>
@@ -249,7 +251,7 @@ theorem isSystemColimit_iff {B : 𝒞} (ψ : ∀ i, A i ⟶ B)
   · change ψ (Opposite.op x.idx) ≫ _ = _
     rw [h.fac]
     exact (ι_app_eq hT s x.idx x.lvl).symm
-  · let s : Cocone (functor A T hT) := cocone hT τ hτ
+  · let s : Limits.Cocone (functor A T hT) := cocone hT τ hτ
     exact ⟨hc.desc s, fun i => hc.fac s (mk i.unop 0),
       fun χ hχ => hc.uniq s χ fun x => hχ (Opposite.op x.idx)⟩
 
@@ -269,9 +271,9 @@ omit [IsDirected I (· ≤ ·)] [Nonempty I] in
 /-- The forgetful functor of abelian groups preserves the filtered colimits indexed by
 `SystemLift I`. -/
 lemma preservesColimitsOfShape_forget [IsDirected I (· ≤ ·)] [Nonempty I] :
-    PreservesColimitsOfShape (SystemLift I) (forget AddCommGrpCat.{v}) :=
-  have : PreservesFilteredColimitsOfSize.{w, w} (forget AddCommGrpCat.{v}) :=
-    preservesFilteredColimitsOfSize_of_univLE.{v, v, w, w} _
+    Limits.PreservesColimitsOfShape (SystemLift I) (forget AddCommGrpCat.{v}) :=
+  have : Limits.PreservesFilteredColimitsOfSize.{w, w} (forget AddCommGrpCat.{v}) :=
+    Limits.preservesFilteredColimitsOfSize_of_univLE.{v, v, w, w} _
   inferInstance
 
 attribute [local instance] preservesColimitsOfShape_forget
@@ -280,7 +282,7 @@ include hT hψ in
 /-- **Every element of a colimit of a system of abelian groups comes from a stage.** -/
 theorem exists_eq (h : IsSystemColimit A T B ψ) (b : B) : ∃ (i : Iᵒᵖ) (x : A i), ψ i x = b := by
   obtain ⟨hc⟩ := (SystemLift.isSystemColimit_iff hT ψ hψ).mp h
-  obtain ⟨x, y, hy⟩ := Concrete.isColimit_exists_rep _ hc b
+  obtain ⟨x, y, hy⟩ := Limits.Concrete.isColimit_exists_rep _ hc b
   exact ⟨Opposite.op x.idx, y, hy⟩
 
 include hT hψ in
@@ -292,7 +294,7 @@ theorem exists_eq_zero (h : IsSystemColimit A T B ψ) {i : Iᵒᵖ} (x : A i) (h
   have hx' : (SystemLift.cocone hT ψ hψ).ι.app (SystemLift.mk i.unop 0) x =
       (SystemLift.cocone hT ψ hψ).ι.app (SystemLift.mk i.unop 0) 0 := by
     rwa [map_zero]
-  obtain ⟨k, f, g, hfg⟩ := (Concrete.isColimit_rep_eq_iff_exists _ hc
+  obtain ⟨k, f, g, hfg⟩ := (Limits.Concrete.isColimit_rep_eq_iff_exists _ hc
     (i := SystemLift.mk i.unop 0) (j := SystemLift.mk i.unop 0) x 0).mp hx'
   rw [map_zero] at hfg
   exact ⟨_, _, SystemLift.map_tr_apply_eq_zero (𝟭 _) (leOfHom f) (z := x) hfg⟩
@@ -357,7 +359,7 @@ theorem of_isColimit_mapCocone {𝒞 : Type*} [Category* 𝒞] {A : Iᵒᵖ → 
     {T : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A j ⟶ A i)}
     (hT : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T (a ≫ b) = T b ≫ T a) {B : 𝒞}
     {ψ : ∀ i, A i ⟶ B} (hψ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ψ i = ψ j)
-    (G' : 𝒞 ⥤ AddCommGrpCat.{v}) (hc : IsColimit (G'.mapCocone (SystemLift.cocone hT ψ hψ))) :
+    (G' : 𝒞 ⥤ AddCommGrpCat.{v}) (hc : Limits.IsColimit (G'.mapCocone (SystemLift.cocone hT ψ hψ))) :
     IsSystemColimit (fun i => G'.obj (A i)) (fun a => G'.map (T a)) (G'.obj B)
       (fun i => G'.map (ψ i)) := by
   have hT' : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k),
@@ -365,12 +367,12 @@ theorem of_isColimit_mapCocone {𝒞 : Type*} [Category* 𝒞] {A : Iᵒᵖ → 
   have hψ' : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), G'.map (T a) ≫ G'.map (ψ i) = G'.map (ψ j) :=
     fun a => by rw [← G'.map_comp, hψ]
   refine of_forall_exists hT' hψ' (fun b => ?_) (fun i y hy => ?_)
-  · obtain ⟨x, y, hy⟩ := Concrete.isColimit_exists_rep _ hc b
+  · obtain ⟨x, y, hy⟩ := Limits.Concrete.isColimit_exists_rep _ hc b
     exact ⟨Opposite.op x.idx, y, hy⟩
   · have hy' : (G'.mapCocone (SystemLift.cocone hT ψ hψ)).ι.app (SystemLift.mk i.unop 0) y =
         (G'.mapCocone (SystemLift.cocone hT ψ hψ)).ι.app (SystemLift.mk i.unop 0) 0 := by
       rwa [map_zero]
-    obtain ⟨k, f, g, hfg⟩ := (Concrete.isColimit_rep_eq_iff_exists _ hc
+    obtain ⟨k, f, g, hfg⟩ := (Limits.Concrete.isColimit_rep_eq_iff_exists _ hc
       (i := SystemLift.mk i.unop 0) (j := SystemLift.mk i.unop 0) y 0).mp hy'
     rw [map_zero] at hfg
     exact ⟨_, _, SystemLift.map_tr_apply_eq_zero G' (leOfHom f) hfg⟩
@@ -556,3 +558,4 @@ theorem of_exact [Nonempty I] [UnivLE.{w, v}] {A₁ A₂ A₃ A₄ A₅ : Iᵒ�
 end IsSystemColimit
 
 end CategoryTheory.Limits
+end Stacks

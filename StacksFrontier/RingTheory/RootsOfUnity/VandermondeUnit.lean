@@ -65,6 +65,7 @@ because `ξᵖ = 1`, each left-hand side is a unit, hence so is each product
 and therefore any product of such differences, in particular `Δ_d`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
@@ -161,7 +162,7 @@ theorem xi_sub_one_isUnit : IsUnit ((xi p) - 1) := by
       :=
     X_sub_C_dvd_sub_C_eval
   rw [heval] at hdvd
-  have hmap := map_dvd (aeval (xi p)) hdvd
+  have hmap := _root_.map_dvd (aeval (xi p)) hdvd
   have hlhs : (aeval (xi p)) (X - C (1 : ZinvP p)) = xi p - 1 := by
     simp
   have hrhs : (aeval (xi p)) (cyclotomicPhi p - C ((p : ZinvP p))) = -(p : R' p) := by
@@ -253,3 +254,4 @@ theorem vandermondeProd_isUnit (d : ℕ) (hd : d < p) : IsUnit (vandermondeProd 
   exact fun j hj i hi => alpha_sub_isUnit p i j hi (hj.trans hd)
 
 end
+end Stacks

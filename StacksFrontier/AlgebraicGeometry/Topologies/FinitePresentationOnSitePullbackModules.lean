@@ -32,7 +32,7 @@ end SheafOfModules
 
 namespace Stacks.Sheaves.FinitePresentation
 
-open AlgebraicGeometry Stacks.Sheaves.PresentationTransport
+open _root_.AlgebraicGeometry Stacks.Sheaves.PresentationTransport
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 
 universe v' u' w
@@ -43,7 +43,7 @@ the sense of Mathlib is of finite presentation on the site, Stacks 03DL(7): the 
 produces a covering of each object of the source site on whose members `f⁻¹F` has a finite
 presentation, and extension of scalars carries those presentations across `f⁻¹O_D ⟶ O_C`. -/
 theorem pullbackModules_isFinitePresentationOnSite_of_isFinitePresentation
-    {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+    {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -59,7 +59,7 @@ theorem pullbackModules_isFinitePresentationOnSite_of_isFinitePresentation
     [∀ Z : Y.C, (Y.J.over Z).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (f : RingedToposHom X Y) (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     [F.IsFinitePresentation] :
-    ((f.pullbackModules).obj F).IsFinitePresentationOnSite := by
+    (SheafOfModules.IsFinitePresentationOnSite ((f.pullbackModules).obj F)) := by
   refine ⟨fun V => ?_⟩
   obtain ⟨T, hT⟩ := exists_cover_isFinite_presentation_inverseImage f.toToposHom
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)

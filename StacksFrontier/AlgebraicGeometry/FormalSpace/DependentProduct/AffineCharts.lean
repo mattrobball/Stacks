@@ -29,15 +29,17 @@ Let `S` be a scheme contained in a big fppf site `B`.
 * [Stacks Project, Tag 03XY](https://stacks.math.columbia.edu/tag/03XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The relative product of two points of a sheaf whose diagonal is representable by
 algebraic spaces is an algebraic space.** It is a base change of the diagonal along a morphism
@@ -47,7 +49,7 @@ theorem isAlgebraicSpaceULift_pullback_of_representableDiagonal {Z : FppfSheaf B
     {a b : BigFppfOver B S hS}
     (g : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj a ⟶ Z)
     (h : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj b ⟶ Z) :
-    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g h).obj := by
+    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback g h).obj := by
   let : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   let J := BigFppfOver.topology B S hS
@@ -63,7 +65,7 @@ theorem isAlgebraicSpaceULift_pullback_of_representableDiagonal {Z : FppfSheaf B
       (prod.lift (pullback.fst ξa ξb) (pullback.snd ξa ξb)) (diag Z.obj)
       (prod.map ξa ξb) :=
     Stacks.Spaces.isPullback_diag_prodMap (IsPullback.of_hasPullback ξa ξb)
-  have halg1 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξa ξb) :=
+  have halg1 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξa ξb) :=
     Space.isAlgebraicSpaceULift_of_iso B S hS hdsq.flip.isoPullback.symm
       (Space.isAlgebraicSpaceULift_pullback_of_isRepresentableULift B S hS
         (diag Z.obj) (prod.map ξa ξb) hZ hprod)
@@ -76,8 +78,8 @@ theorem exists_affine_etale_charts {G : FppfSheaf B S hS}
     (hG : Space.IsAlgebraicSpaceULift.{u + 1} B S hS G.obj) :
     ∃ (ι : Type u) (W : ι → BigFppfOver B S hS)
       (c : ∀ i, (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj (W i) ⟶ G),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (c i).hom) ∧
       ∀ (T : BigFppfOver B S hS)
         (x : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T ⟶ G)
@@ -91,8 +93,8 @@ theorem exists_affine_etale_charts {G : FppfSheaf B S hS}
   set F := BigFppfOver.toScheme B S hS with hF
   set J := BigFppfOver.topology B S hS with hJ
   obtain ⟨U, f, hfS, hfE⟩ := hG.exists_atlas
-  set Uc : Scheme.{u} := F.obj U with hUc
-  let hU (i : Uc.affineOpens) : B.Contains (i.val : Scheme.{u}) :=
+  set Uc : AlgebraicGeometry.Scheme.{u} := F.obj U with hUc
+  let hU (i : Uc.affineOpens) : B.Contains (i.val : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion i.val.ι U.left.property
   let fO (i : Uc.affineOpens) : B.obj (hU i) ⟶ U.left :=
     B.inclusion.preimage
@@ -100,18 +102,18 @@ theorem exists_affine_etale_charts {G : FppfSheaf B S hS}
   let W (i : Uc.affineOpens) : BigFppfOver B S hS := Over.mk (fO i ≫ U.hom)
   let gW (i : Uc.affineOpens) : W i ⟶ U := Over.homMk (fO i) rfl
   have hgW (i : Uc.affineOpens) : F.map (gW i) = i.val.ι := B.inclusion.map_preimage _
-  have hgWopen (i : Uc.affineOpens) : IsOpenImmersion (F.map (gW i)) := by
+  have hgWopen (i : Uc.affineOpens) : AlgebraicGeometry.IsOpenImmersion (F.map (gW i)) := by
     rw [hgW i]; infer_instance
   let c (i : Uc.affineOpens) : J.uliftYoneda.{u + 1}.obj (W i) ⟶ G :=
     ⟨uliftYoneda.{u + 1}.map (gW i) ≫ f⟩
   have := Space.inverseImage_isStableUnderBaseChange B S hS
     (inferInstance : MorphismProperty.IsStableUnderBaseChange
-      (@Etale.{u} : MorphismProperty Scheme.{u}))
-  have hEc (i : Uc.affineOpens) : (MorphismProperty.inverseImage (@Etale.{u} :
-      MorphismProperty Scheme.{u}) F).relative uliftYoneda.{u + 1} (c i).hom := by
-    have h1 := Space.relative_uliftYoneda_map B S hS (@Etale.{u}) (gW i)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+  have hEc (i : Uc.affineOpens) : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) F).relative uliftYoneda.{u + 1} (c i).hom := by
+    have h1 := Space.relative_uliftYoneda_map B S hS (@AlgebraicGeometry.Etale.{u}) (gW i)
       (by have := hgWopen i; infer_instance)
-    have : ((MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have : ((MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         F).relative (uliftYoneda.{u + 1} (C := BigFppfOver B S hS))).IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition _
     exact MorphismProperty.comp_mem _ _ _ h1 hfE
@@ -126,12 +128,12 @@ theorem exists_affine_etale_charts {G : FppfSheaf B S hS}
   have hP : IsPullback p₂ (uliftYoneda.{u + 1}.map p₁) f x.hom := hfE.1.isPullback x.hom
   set fst' : P ⟶ U := (uliftYoneda.{u + 1}).preimage p₂
   have hfst' : uliftYoneda.{u + 1}.map fst' = p₂ := (uliftYoneda.{u + 1}).map_preimage p₂
-  have hsurj : Surjective (F.map p₁) := hfS.2 x.hom p₂ p₁ hP
+  have hsurj : AlgebraicGeometry.Surjective (F.map p₁) := hfS.2 x.hom p₂ p₁ hP
   obtain ⟨w, hw⟩ := hsurj.surj t
   -- the affine open of the atlas containing the image of `w`
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    ((iSup_affineOpens_eq_top Uc).ge (Set.mem_univ (F.map fst' w)))
-  set L₀ := pullback fst' (gW i)
+    ((AlgebraicGeometry.iSup_affineOpens_eq_top Uc).ge (Set.mem_univ (F.map fst' w)))
+  set L₀ := Limits.pullback fst' (gW i)
   refine ⟨i, L₀, pullback.fst fst' (gW i) ≫ p₁,
     J.uliftYoneda.{u + 1}.map (pullback.snd fst' (gW i)), ?_, ?_⟩
   · have hA : IsPullback (J.uliftYoneda.{u + 1}.map (pullback.snd fst' (gW i)))
@@ -149,15 +151,16 @@ theorem exists_affine_etale_charts {G : FppfSheaf B S hS}
   · -- a point of the fibre product over `w` and over a point of the affine open
     obtain ⟨y', hy'⟩ : F.map fst' w ∈ Set.range (F.map (gW i)) := by
       rw [hgW i]; exact ⟨⟨_, hi⟩, rfl⟩
-    obtain ⟨z, hz₁, -⟩ := Scheme.Pullback.exists_preimage_pullback w y' hy'.symm
+    obtain ⟨z, hz₁, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback w y' hy'.symm
     set e := PreservesPullback.iso F fst' (gW i)
     refine ⟨e.inv z, ?_⟩
     have h1 : e.inv ≫ F.map (pullback.fst fst' (gW i)) = pullback.fst (F.map fst') (F.map (gW i)) :=
       PreservesPullback.iso_inv_fst F fst' (gW i)
     have h2 : F.map (pullback.fst fst' (gW i)) (e.inv z) = w := by
-      rw [← Scheme.Hom.comp_apply, h1, hz₁]
-    rw [F.map_comp, Scheme.Hom.comp_apply, h2, hw]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h1, hz₁]
+    rw [F.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, h2, hw]
 
 end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
+end Stacks

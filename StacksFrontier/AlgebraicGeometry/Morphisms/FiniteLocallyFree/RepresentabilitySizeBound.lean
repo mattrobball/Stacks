@@ -61,19 +61,19 @@ it represents the same functor as the affine scheme of bounded size given by Sta
 the chart. -/
 private lemma affineChartRepresentingData_size_le {S Z X : Scheme.{u}}
     (f : Z ⟶ S) (g : X ⟶ S) [IsFiniteLocallyFree f] (i : AffineChartIndex f g) :
-    (affineChartRepresentingData f g i).1.size ≤ max S.size X.size := by
+    (AlgebraicGeometry.Scheme.size (affineChartRepresentingData f g i).1) ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X) := by
   have : IsFiniteLocallyFree (pullback.fst i.V.ι f) := isFiniteLocallyFree_pullback_fst f i.V.ι
   have : IsAffine i.V.toScheme := i.hV
   have : IsAffine i.U.toScheme := i.hU
-  have : IsAffine (pullback i.V.ι f) := isAffine_of_isAffineHom (pullback.fst i.V.ι f)
+  have : IsAffine (Limits.pullback i.V.ι f) := isAffine_of_isAffineHom (pullback.fst i.V.ι f)
   obtain ⟨W, -, hW, ⟨r⟩⟩ :=
     AlgebraicGeometry.RelativeHomAffineTarget.relativeHom_representableBy_affine_size_le
-      i.V.toScheme (pullback i.V.ι f) i.U.toScheme (pullback.fst i.V.ι f)
+      i.V.toScheme (Limits.pullback i.V.ι f) i.U.toScheme (pullback.fst i.V.ι f)
       (affineChartMapToBase i) i.hfinite i.hfree
   let e := (affineChartRepresentingData f g i).2.uniqueUpToIso
     (totalRepresentableBy (r.ofIso (pullbackHomIso _ _)))
-  rw [Scheme.size_congr e]
-  exact hW.trans (max_le_max (Scheme.size_coe_opens_le S i.V) (Scheme.size_coe_opens_le X i.U))
+  rw [AlgebraicGeometry.Scheme.size_congr e]
+  exact hW.trans (max_le_max (AlgebraicGeometry.Scheme.size_coe_opens_le S i.V) (AlgebraicGeometry.Scheme.size_coe_opens_le X i.U))
 
 /-- **Stacks Project, Tag 0BL4, with the size of the representing scheme.** If `Z` is finite
 locally free over `S` and every finite set of points in a fibre of `X` lies in an affine open of
@@ -90,7 +90,7 @@ theorem homFromFiniteLocallyFree_representableBy_size_le
     (hX : ∀ (s : S) (t : Set X), t.Finite →
       (∀ x ∈ t, g.base x = s) →
       ∃ U : X.Opens, IsAffineOpen U ∧ t ⊆ U) :
-    ∃ M : Over S, M.left.size ≤ max Cardinal.aleph0 (max S.size X.size) ∧
+    ∃ M : Over S, (AlgebraicGeometry.Scheme.size M.left) ≤ max Cardinal.aleph0 (max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X)) ∧
       Nonempty
         (((prod.functor.obj (Over.mk f)).op ⋙ yoneda.obj (Over.mk g)).RepresentableBy M) := by
   let H := totalPresheaf (pullbackHom f g)
@@ -102,24 +102,24 @@ theorem homFromFiniteLocallyFree_representableBy_size_le
   have : (pullbackHom f g).IsRepresentable := representable_of_totalRepresentable R
   let rep := (pullbackHom f g).representableBy
   refine ⟨(pullbackHom f g).reprX, ?_, ⟨rep.ofIso (pullbackHomIso f g).symm⟩⟩
-  rw [Scheme.size_congr ((totalRepresentableBy rep).uniqueUpToIso R)]
+  rw [AlgebraicGeometry.Scheme.size_congr ((totalRepresentableBy rep).uniqueUpToIso R)]
   let D := Scheme.LocalRepresentability.glueData (F := F) (f := affineChartToTotal f g) hf
-  let κ := max Cardinal.aleph0 (max S.size X.size)
+  let κ := max Cardinal.aleph0 (max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X))
   have hκ : Cardinal.aleph0 ≤ κ := le_max_left _ _
   -- the charts are of size at most `κ`
-  have hchart : ∀ i, (D.U i).size ≤ κ := fun i ↦
+  have hchart : ∀ i, (AlgebraicGeometry.Scheme.size (D.U i)) ≤ κ := fun i ↦
     (affineChartRepresentingData_size_le f g i).trans (le_max_right _ _)
   -- there are at most `κ` of them
   have hindex : Cardinal.mk (AffineChartIndex f g) ≤ κ := by
     refine (Cardinal.mk_le_of_injective (affineChartIndex_injective f g)).trans ?_
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
     refine (Cardinal.mul_le_max _ _).trans (max_le (max_le ?_ ?_) hκ)
-    · exact S.mk_affineOpens_le_size.trans (le_max_of_le_right (le_max_left _ _))
-    · exact X.mk_affineOpens_le_size.trans (le_max_of_le_right (le_max_right _ _))
+    · exact (AlgebraicGeometry.Scheme.mk_affineOpens_le_size S).trans (le_max_of_le_right (le_max_left _ _))
+    · exact (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X).trans (le_max_of_le_right (le_max_right _ _))
   rcases isEmpty_or_nonempty (AffineChartIndex f g) with hI | hI
-  · exact (size_le_aleph0_of_isEmpty _ ⟨fun x ↦ hI.false (D.openCover.idx x)⟩).trans hκ
+  · exact (AlgebraicGeometry.size_le_aleph0_of_isEmpty _ ⟨fun x ↦ hI.false (D.openCover.idx x)⟩).trans hκ
   · have : Nonempty D.J := hI
-    exact (scheme_glueData_size_le D).trans (max_le hindex (ciSup_le' hchart))
+    exact (AlgebraicGeometry.scheme_glueData_size_le D).trans (max_le hindex (ciSup_le' hchart))
 
 end Stacks.Morphisms
 

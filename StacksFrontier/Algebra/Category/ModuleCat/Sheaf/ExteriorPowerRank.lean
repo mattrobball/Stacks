@@ -103,7 +103,7 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{u}]
-  {F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The degree-`n` exterior power of a sheaf of modules, restricted to an object `U` over which
 the module becomes free on an index type `γ`, is free on the `n`-element subsets of `γ`.
@@ -114,14 +114,14 @@ exterior power computed on `(C, J)` to the one computed on the slice site over `
 free module. The exterior algebra on the slice site is taken to be the chosen one,
 `SheafOfModules.algebras`, so no second package has to be supplied by the caller. -/
 noncomputable def exteriorPowerOverFreeIsoOfIsoFree
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (U : C) (n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (U : C) (n : ℕ)
     (γ : Type u) [LinearOrder γ]
-    (e : F.over U ≅ _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over U) γ) :
+    (e : F.over U ≅ _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over U) γ) :
     (A.exteriorPower n).over U ≅
-      _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over U)
+      _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over U)
         ↥(Set.powersetCard γ n) :=
-  let B := _root_.SheafOfModules.algebras (Osharp := Osharp.over U) (J.over U)
-    (show _root_.SheafOfModules.{u} (Sheaf.toRingCat (J.over U) (Osharp.over U)) from F.over U)
+  let B := algebras (Osharp := Osharp.over U) (J.over U)
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)) from F.over U)
   (exteriorPowerOverIso F U n A.exterior A.exteriorGenerator A.exterior_isExteriorAlgebra
       B.exterior B.exteriorGenerator B.exterior_isExteriorAlgebra).trans
     (exteriorPowerFreeIsoOfIsoAnyIndex (J.over U) γ n B e)
@@ -133,7 +133,7 @@ A trivializing covering for `F` with index types `γ i ≃ Fin r` is a trivializ
 `⋀ⁿ F` with index types the `n`-element subsets of `γ i`, of which there are `binom(r, n)`. -/
 @[ega "0 5.5.4" "more general", sga "6 X 6.1" "special case"]
 theorem isFiniteLocallyFreeOfRank_exteriorPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (r n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (r n : ℕ)
     [hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, v, u₁} F r] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, v, u₁}
       (A.exteriorPower n) (r.choose n) := by
@@ -142,7 +142,7 @@ theorem isFiniteLocallyFreeOfRank_exteriorPower
   let : ∀ i : q.I, LinearOrder ((q.generators i).I) :=
     fun _ => IsWellOrder.linearOrder WellOrderingRel
   have E : ∀ i : q.I, _root_.SheafOfModules.free
-      (R := (Sheaf.toRingCat J Osharp).over (q.X i)) ↥(Set.powersetCard ((q.generators i).I) n) ≅
+      (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i)) ↥(Set.powersetCard ((q.generators i).I) n) ≅
       (A.exteriorPower n).over (q.X i) := fun i =>
     (exteriorPowerOverFreeIsoOfIsoFree A (q.X i) n ((q.generators i).I)
       (asIso (q.generators i).π).symm).symm
@@ -169,27 +169,27 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **The degree-`n` exterior power of a sheaf of modules on a scheme that is finite locally free
 of rank `r` is finite locally free of rank `binom(r, n)`.** -/
 @[ega "0 5.5.4" "special case"]
-theorem isFiniteLocallyFreeOfRank_exteriorPower {X : Scheme.{u}} (F : X.Modules) (r n : ℕ)
-    [hF : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.exteriorPower F n) (r.choose n) :=
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F r := hF
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower {X : Scheme.{u}} (F : X.Modules) (r n : ℕ)
+    [hF : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F n) (r.choose n) :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F r := hF
   Stacks.SheafOfModules.isFiniteLocallyFreeOfRank_exteriorPower
     (J := _root_.Opens.grothendieckTopology X) (Osharp := X.sheaf)
-    (_root_.SheafOfModules.algebras _ F) r n
+    (Stacks.SheafOfModules.algebras _ F) r n
 
 /-- **The determinant line bundle.** The top exterior power `⋀^r F` of a sheaf of modules on a
 scheme that is finite locally free of rank `r` is invertible: its rank is `binom(r, r) = 1`, and a
 sheaf of modules of rank one on a ringed space is invertible by clause 1 of Tag 0B8M. -/
 @[ega "0 5.5.4" "Case p=n", sga "6 X 5.1" "special case", sga "6 X 6.2" "special case"]
-theorem isInvertible_exteriorPower_self {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] :
-    Stacks.SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property
-      (Scheme.Modules.exteriorPower F r) :=
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.exteriorPower F r) 1 := by
-    simpa only [Nat.choose_self] using isFiniteLocallyFreeOfRank_exteriorPower F r r
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_exteriorPower_self {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] :
+    Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Stacks.structureSheaf X.sheaf).property
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F r) :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F r) 1 := by
+    simpa only [Nat.choose_self] using Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower F r r
   Stacks.RingedSpace.isInvertible_of_isFiniteLocallyFreeOfRank_one X.toRingedSpace _
 
 end AlgebraicGeometry.Scheme.Modules

@@ -165,7 +165,7 @@ theorem GlobalSectionsFieldDecomposition.factor_isSeparable
     (i : Fin D.numFactors) : Algebra.IsSeparable k (D.factor i) := by
   classical
   let algA : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  have hXred : IsReduced X := self_of_isIntegral_of_geometrically (P := IsReduced)
+  have hXred : AlgebraicGeometry.IsReduced X := self_of_isIntegral_of_geometrically (P := AlgebraicGeometry.IsReduced)
     (inferInstance : GeometricallyReduced f).geometrically_isReduced
   let factorField : Field (D.factor i) := (D.factorIsField i).toField
   have hfinite : Module.Finite k (D.factor i) := D.factorModuleFinite i

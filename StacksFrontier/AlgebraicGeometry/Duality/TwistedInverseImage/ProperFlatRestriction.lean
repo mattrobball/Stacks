@@ -26,8 +26,8 @@ of [Stacks, Tag 0A9L] is invertible on `D^+_QCoh(𝒪_Y)` ([Stacks, Tag 0A9P] (1
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -46,22 +46,22 @@ variable {U X V Y : Scheme.{u}} (j' : U ⟶ X) (f' : U ⟶ V) (f : X ⟶ Y) (j :
 /-- **`Rf_*` of a compact object is perfect** for `f` proper, flat and of finite presentation
 over a quasi-compact quasi-separated scheme. -/
 theorem isPerfect_derivedPushforward_of_isCompactObject_of_flat
-    (c : quasiCoherentDerivedCategory X) (hc : IsCompactObject.{u} c) :
+    (c : quasiCoherentDerivedCategory X) (hc : CategoryTheory.IsCompactObject.{u} c) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace)
       ((derivedPushforward f).obj c.obj) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  have hP := (PerfectApproximation.isPerfect_standard_iff c.obj).2
+  have hP := (AlgebraicGeometry.PerfectApproximation.isPerfect_standard_iff c.obj).2
     (isPerfect_of_isCompactObject c hc)
-  have hrel := @Scheme.Hom.isPerfectRelativeTo_canonical_of_isPerfect X Y f _ _ c.obj hP
+  have hrel := @AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonical_of_isPerfect X Y f _ _ c.obj hP
   exact (isPerfect_derivedPushforward_iff_standard f c.obj).1
     (isPerfect_derivedPushforward_of_isPerfectRelativeTo_of_flat f c.obj hrel)
 
 /-- **`Rf_*` of a compact object is pseudo-coherent** for `f` proper, flat and of finite
 presentation over a quasi-compact quasi-separated scheme. -/
 theorem isPseudoCoherent_derivedPushforward_of_isCompactObject_of_flat
-    (c : quasiCoherentDerivedCategory X) (hc : IsCompactObject.{u} c) :
-    RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj) :=
+    (c : quasiCoherentDerivedCategory X) (hc : CategoryTheory.IsCompactObject.{u} c) :
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj) :=
   Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect _
     (isPerfect_derivedPushforward_of_isCompactObject_of_flat f c hc)
 

@@ -69,6 +69,7 @@ do not depend on the pin.  Nothing is registered.
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -82,13 +83,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The condition -/
 
@@ -148,11 +150,11 @@ section FieldObjects
 spectrum over `S`.** -/
 theorem exists_specFppfOver_iso_of_isFieldObject {U : BigFppfOver B S hS}
     (hU : Stack.IsFieldObject B S hS U) :
-    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (Spec (CommRingCat.of k)))
+    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
       (gk : B.obj hk ⟶ B.obj hS), Nonempty (specFppfOver B S hS hk gk ≅ U) := by
   obtain ⟨k, hk, ⟨e⟩⟩ := hU
   let := hk
-  have hk' : B.Contains (Spec (CommRingCat.of k)) :=
+  have hk' : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) U.left.property
   exact ⟨k, hk, hk', ObjectProperty.homMk e.inv ≫ U.hom,
     ⟨Over.isoMk (B.inclusion.preimageIso e.symm) (B.inclusion.map_injective (by
@@ -162,17 +164,17 @@ theorem exists_specFppfOver_iso_of_isFieldObject {U : BigFppfOver B S hS}
 /-- A morphism of the site between two spectra over `S` is the spectrum of a ring map: with the
 algebra structure of that ring map, it is `AlgebraicGeometry.Space.specFppfOverMap`. -/
 theorem exists_eq_specFppfOverMap {A k : Type u} [CommRing A] [CommRing k]
-    {hA : B.Contains (Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
-    {hk : B.Contains (Spec (CommRingCat.of k))} {gk : B.obj hk ⟶ B.obj hS}
+    {hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
+    {hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))} {gk : B.obj hk ⟶ B.obj hS}
     (h : specFppfOver B S hS hk gk ⟶ specFppfOver B S hS hA gA) :
     ∃ (φ : A →+* k), letI := φ.toAlgebra; ∃ w, specFppfOverMap B S hS hA gA hk gk w = h := by
-  let φ : A →+* k := (Spec.preimage h.left.hom).hom
+  let φ : A →+* k := (AlgebraicGeometry.Spec.preimage h.left.hom).hom
   let := φ.toAlgebra
-  have hleft : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A k))) :
+  have hleft : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A k))) :
       B.obj hk ⟶ B.obj hA) = h.left := by
     refine ObjectProperty.hom_ext _ ?_
-    change Spec.map (CommRingCat.ofHom φ) = h.left.hom
-    rw [show CommRingCat.ofHom φ = Spec.preimage h.left.hom from rfl, Spec.map_preimage]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = h.left.hom
+    rw [show CommRingCat.ofHom φ = AlgebraicGeometry.Spec.preimage h.left.hom from rfl, AlgebraicGeometry.Spec.map_preimage]
   exact ⟨φ, hleft ▸ Over.w h, Over.OverMorphism.ext hleft⟩
 
 end FieldObjects
@@ -258,7 +260,7 @@ on which `L ∈ D(𝒪_Y)` is modelled by a bounded above complex `P` of finite 
 `Ext^i(L_y, 𝒪_y) = 0` for all `i < 0` at the composite `y : Spec(k) ⟶ Y` exactly when
 `H^j(P ⊗_A k) = 0` for all `j > 0`. -/
 theorem hasNoNegativeDualExt_chartPoint_iff_isZero (L : derivedModules B S hS Y)
-    {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (gA : B.obj hA ⟶ B.obj hS)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ Y)
@@ -266,9 +268,9 @@ theorem hasNoNegativeDualExt_chartPoint_iff_isZero (L : derivedModules B S hS Y)
     (hP : StacksDraft.PseudoCoherence.IsBoundedAboveFiniteFree P)
     (eP : ((smallEtaleDerivedPullbackData B S hS).pull φ).obj L ≅
       (chartModelFunctor B S hS hA gA).obj (DerivedCategory.Q.obj P))
-    {k : Type u} [Field k] [Algebra A k] (hk : B.Contains (Spec (CommRingCat.of k)))
+    {k : Type u} [Field k] [Algebra A k] (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
     (gk : B.obj hk ⟶ B.obj hS)
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A k))) :
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A k))) :
       B.obj hk ⟶ B.obj hA) ≫ gA = gk) :
     HasNoNegativeDualExt L
         (representedSpaceMap B S hS (specFppfOverMap B S hS hA gA hk gk w) ≫ φ) ↔
@@ -345,16 +347,16 @@ theorem hasNoNegativeDualExt_chartPoint_iff_isZero (L : derivedModules B S hS Y)
     have hM : ((chartModelFunctor B S hS hk gk).obj (DerivedCategory.Q.obj K)).IsLE 0 := by
       have := hKLE
       have := Stacks.Homology.isLE_mapDerivedCategory_obj
-        (tilde.functor (CommRingCat.of k) ⋙
-          Scheme.Modules.restrictFunctor
+        (AlgebraicGeometry.tilde.functor (CommRingCat.of k) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hk gk))).hom)
         (DerivedCategory.Q.obj K) 0
       exact Stacks.Homology.isLE_mapDerivedCategory_obj (representedAssociatedModule B S hS
         (specFppfOver B S hS hk gk) (isAlgebraicSpace_yoneda B S hS _)) _ 0
     have hLE : (((smallEtaleDerivedPullbackData B S hS).pull (rg ≫ φ)).obj L).IsLE 0 := by
       have : ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hk gk)).obj
-          ((tilde.functor (CommRingCat.of k) ⋙
-            Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of k) ⋙
+            AlgebraicGeometry.Scheme.Modules.restrictFunctor
               (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hk gk))).hom
               ).mapDerivedCategory.obj (DerivedCategory.Q.obj K))).IsLE 0 := hM
       exact DerivedCategory.TStructure.t.isLE_of_iso E.symm 0
@@ -373,7 +375,7 @@ numbers.**  In the situation of
 `Spec(k) ⟶ Spec(A) ⟶ Y` holds exactly when the derived fibre Betti numbers
 `dim_{κ(p)} H^j(P ⊗^L κ(p))`, `j > 0`, of `P` vanish at the image `p` of the point. -/
 theorem hasNoNegativeDualExt_chartPoint_iff (L : derivedModules B S hS Y)
-    {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (gA : B.obj hA ⟶ B.obj hS)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ Y)
@@ -381,9 +383,9 @@ theorem hasNoNegativeDualExt_chartPoint_iff (L : derivedModules B S hS Y)
     (hP : StacksDraft.PseudoCoherence.IsBoundedAboveFiniteFree P)
     (eP : ((smallEtaleDerivedPullbackData B S hS).pull φ).obj L ≅
       (chartModelFunctor B S hS hA gA).obj (DerivedCategory.Q.obj P))
-    {k : Type u} [Field k] [Algebra A k] (hk : B.Contains (Spec (CommRingCat.of k)))
+    {k : Type u} [Field k] [Algebra A k] (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
     (gk : B.obj hk ⟶ B.obj hS)
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A k))) :
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A k))) :
       B.obj hk ⟶ B.obj hA) ≫ gA = gk) (x : PrimeSpectrum k) :
     HasNoNegativeDualExt L
         (representedSpaceMap B S hS (specFppfOverMap B S hS hA gA hk gk w) ≫ φ) ↔
@@ -438,7 +440,7 @@ let `T` be a test scheme over `Spec(A)` with values in a field.  Then the condit
 `T ⟶ Spec(A) ⟶ Y` holds exactly when the derived fibre Betti numbers of `P` in positive degrees
 vanish at the prime of `A` through which `T` passes. -/
 theorem hasNoNegativeDualExt_comp_chart_iff (L : derivedModules B S hS Y)
-    {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (gA : B.obj hA ⟶ B.obj hS)
     (φ : schemeSpace (specFppfOver B S hS hA gA) ⟶ Y)
     (P : CochainComplex (ModuleCat.{u} A) ℤ)
@@ -472,7 +474,7 @@ theorem hasNoNegativeDualExt_comp_chart_iff (L : derivedModules B S hS Y)
     have : (BigFppfOver.toScheme B S hS).map t = (BigFppfOver.toScheme B S hS).map σ.inv ≫
         (BigFppfOver.toScheme B S hS).map (σ.hom ≫ t) := by
       rw [← Functor.map_comp, ← Category.assoc, σ.inv_hom_id, Category.id_comp]
-    rw [this, Scheme.Hom.comp_apply, ← hh]
+    rw [this, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hh]
     rfl
   exact (hasNoNegativeDualExt_iff_of_iso L Φ hq).trans
     ((hasNoNegativeDualExt_chartPoint_iff L hA gA φ P hP eP hk gk w'
@@ -485,7 +487,7 @@ pseudo-coherent `L`, there is an open set of points of `Spec(A)` through which a
 `T ⟶ Spec(A) ⟶ Y`. -/
 theorem exists_isOpen_chart_hasNoNegativeDualExt_iff (L : derivedModules B S hS Y)
     (hL : (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent L)
-    {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (gA : B.obj hA ⟶ B.obj hS) (φ : schemeSpace (specFppfOver B S hS hA gA) ⟶ Y)
     (hφ : IsEtale B S hS φ.hom) :
     ∃ Wc : Set (points B S hS (yoneda.obj (specFppfOver B S hS hA gA))),
@@ -590,3 +592,4 @@ end Locus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

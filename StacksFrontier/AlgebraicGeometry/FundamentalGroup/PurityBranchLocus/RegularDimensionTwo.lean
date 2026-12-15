@@ -63,7 +63,7 @@ domain. -/
 private lemma isIntegrallyClosed_quotient_minimalPrime
     [IsNoetherianRing B] (hB : IsNormalRing B) {r : Ideal B} (hr : r ∈ minimalPrimes B) :
     IsIntegrallyClosed (B ⧸ r) := by
-  have : IsReduced B := hB.isReduced
+  have : _root_.IsReduced B := hB.isReduced
   have htfae := isIntegrallyClosed_tfae_of_finite_minimalPrimes (R := B)
     (minimalPrimes.finite_of_isNoetherianRing B)
   have h4 := (htfae.out 1 4).mp (isNormalRing_iff.mp hB)
@@ -355,7 +355,7 @@ private lemma etale_specMap_of_isNormalRing_of_ringKrullDim_eq_two
       Stacks.puncturedSpectrum A)) :
     Etale (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
   let : IsDomain A := IsRegularLocalRing.isDomain A
-  have : IsNoetherianRing B := isNoetherian_of_tower A (inferInstance : IsNoetherian A B)
+  have : IsNoetherianRing B := isNoetherian_of_tower A (inferInstance : _root_.IsNoetherian A B)
   let : Algebra.IsIntegral A B := Algebra.IsIntegral.of_finite A B
   set f : Spec (.of B) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A B)) with hf
   have : IsFinite f := (IsFinite.SpecMap_iff (CommRingCat.ofHom (algebraMap A B))).2
@@ -368,13 +368,13 @@ private lemma etale_specMap_of_isNormalRing_of_ringKrullDim_eq_two
     rw [hW, ← morphismRestrict_ι f U]
     let := hetale
     infer_instance
-  have hunrU : ∀ y : Spec (.of B), f.base y ∈ (U : Set (Spec (.of A))) → UnramifiedAt f y := by
+  have hunrU : ∀ y : Spec (.of B), f.base y ∈ (U : Set (Spec (.of A))) → AlgebraicGeometry.UnramifiedAt f y := by
     intro y hy
     have hyW : y ∈ (W : Set (Spec (.of B))) := hy
-    have hEtAt : EtaleAt (W.ι ≫ f) (⟨y, hyW⟩ : W.toScheme) :=
-      (etale_iff_forall_etaleAt (W.ι ≫ f)).mp hEtComp _
-    have := ((etaleAt_iff_smoothAt_and_unramifiedAt (W.ι ≫ f) _).mp hEtAt).2
-    exact (unramifiedAt_comp_ι_iff f W ⟨y, hyW⟩).mp this
+    have hEtAt : AlgebraicGeometry.EtaleAt (W.ι ≫ f) (⟨y, hyW⟩ : W.toScheme) :=
+      (AlgebraicGeometry.etale_iff_forall_etaleAt (W.ι ≫ f)).mp hEtComp _
+    have := ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt (W.ι ≫ f) _).mp hEtAt).2
+    exact (AlgebraicGeometry.unramifiedAt_comp_ι_iff f W ⟨y, hyW⟩).mp this
   have hheight : ∀ y : Spec (.of B), f.base y = IsLocalRing.closedPoint A →
       (y.asIdeal.height : WithBot ℕ∞) = 2 := by
     intro y hy
@@ -383,15 +383,15 @@ private lemma etale_specMap_of_isNormalRing_of_ringKrullDim_eq_two
       change (f.base y).asIdeal = IsLocalRing.maximalIdeal A
       rw [hy]; rfl
     exact (height_eq_ringKrullDim_of_liesOver_maximalIdeal A B hB y.asIdeal hunder).trans hdimA
-  have hunr : ∀ y : Spec (.of B), UnramifiedAt f y := by
+  have hunr : ∀ y : Spec (.of B), AlgebraicGeometry.UnramifiedAt f y := by
     intro y
     by_cases hy : f.base y ∈ (U : Set (Spec (.of A)))
     · exact hunrU y hy
     have hyc : f.base y = IsLocalRing.closedPoint A := by
       have : f.base y ∈ ({IsLocalRing.closedPoint A} : Set (PrimeSpectrum A)) := not_not.mp hy
       exact Set.mem_singleton_iff.mp this
-    have hqf : quasiFiniteAt f y :=
-      (forall_quasiFiniteAt_iff f).mpr ⟨inferInstance, inferInstance⟩ y
+    have hqf : AlgebraicGeometry.quasiFiniteAt f y :=
+      (AlgebraicGeometry.forall_quasiFiniteAt_iff f).mpr ⟨inferInstance, inferInstance⟩ y
     have hgen : y ∉ genericPoints (Spec (.of B)) := by
       intro hmem
       let : y.asIdeal.IsPrime := y.isPrime
@@ -406,18 +406,18 @@ private lemma etale_specMap_of_isNormalRing_of_ringKrullDim_eq_two
         rw [← hreq]; exact Ideal.height_eq_zero_iff.2 hrmin
       simpa [hzero] using hheight y hyc
     have hcodim : ∀ y' : Spec (.of B), y' ⤳ y →
-        ringKrullDim ((Spec (.of B)).presheaf.stalk y') = 1 → UnramifiedAt f y' := by
+        ringKrullDim ((Spec (.of B)).presheaf.stalk y') = 1 → AlgebraicGeometry.UnramifiedAt f y' := by
       intro y' _ hdim'
       refine hunrU y' ?_
       change f.base y' ∉ ({IsLocalRing.closedPoint A} : Set (PrimeSpectrum A))
       intro hmem'
       have hy'c : f.base y' = IsLocalRing.closedPoint A := Set.mem_singleton_iff.mp hmem'
-      rw [ringKrullDim_stalk_spec (CommRingCat.of B) y', hheight y' hy'c] at hdim'
+      rw [AlgebraicGeometry.ringKrullDim_stalk_spec (CommRingCat.of B) y', hheight y' hy'c] at hdim'
       simp at hdim'
-    exact ((etaleAt_iff_smoothAt_and_unramifiedAt f y).mp
-      (etaleAt_of_flat_of_unramifiedAt_codimensionOne f y hqf hgen hcodim)).2
-  exact (etale_iff_forall_etaleAt f).mpr fun y => (etaleAt_iff_isFlatAt_and_gUnramifiedAt f y).mpr
-    ⟨(Flat.iff_flat_stalkMap f).mp inferInstance y, gUnramifiedAt_of_unramifiedAt f y (hunr y)⟩
+    exact ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt f y).mp
+      (AlgebraicGeometry.etaleAt_of_flat_of_unramifiedAt_codimensionOne f y hqf hgen hcodim)).2
+  exact (AlgebraicGeometry.etale_iff_forall_etaleAt f).mpr fun y => (AlgebraicGeometry.etaleAt_iff_isFlatAt_and_gUnramifiedAt f y).mpr
+    ⟨(Flat.iff_flat_stalkMap f).mp inferInstance y, AlgebraicGeometry.gUnramifiedAt_of_unramifiedAt f y (hunr y)⟩
 
 /-- Let `A` be a regular local ring of Krull dimension `2`, and let `B` be a finite `A`-algebra
 which is a normal ring and torsion-free over `A`, such that the induced morphism on punctured

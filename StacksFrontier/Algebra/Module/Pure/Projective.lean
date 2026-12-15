@@ -21,9 +21,11 @@ surjection.
 * [Stacks Project, Tag 06ZZ](https://stacks.math.columbia.edu/tag/06ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 section
 
@@ -45,7 +47,7 @@ public theorem pureProjective_of_directSum_retract
   intro K M N _ _ _ _ _ _ f g hInj hSurj hRange hUni
   let _ : Small.{max u v} A := small_max.{max u v, u} A
   have hExact : Function.Exact f g := LinearMap.exact_iff.mpr hRange.symm
-  have hTFAE := (hExact.universallyExact_tfae hInj hSurj)
+  have hTFAE := ((Function.Exact.universallyExact_tfae hExact hInj hSurj))
   have hLiftSummand : ∀ i, Function.Surjective
       (LinearMap.compRight (M := Q i) A g) := by
     intro i
@@ -209,7 +211,7 @@ public theorem exists_finitelyPresented_directedSystem_universallyInjective_ker
     LinearMap.exact_subtype_ker_map p'
   have hinj' : Function.Injective p'.ker.subtype := Subtype.val_injective
   have : Small.{max u v} R := small_max.{max u v, u} R
-  have hcriterion := (hexact'.universallyExact_tfae hinj' hp').out 5 1
+  have hcriterion := ((Function.Exact.universallyExact_tfae hexact' hinj' hp')).out 5 1
   have hcondition : ∀ (Q : Type (max u v)) [AddCommGroup Q] [Module R Q]
       [Module.FinitePresentation R Q],
       Function.Surjective (LinearMap.compRight (M := Q) R p') := by
@@ -320,3 +322,4 @@ end
 end Module
 
 end
+end Stacks

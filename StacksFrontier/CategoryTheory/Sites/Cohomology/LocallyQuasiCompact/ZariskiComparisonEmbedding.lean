@@ -283,7 +283,7 @@ private theorem comparisonDirectImage_leftAdjoint_full_and_faithful
   let _ : (S.opensToSlice X).val.Faithful := inferInstance
   let _ : ((S.opensToSlice X).val.sheafPushforwardContinuous A (Opens.grothendieckTopology X.obj)
       (S.zariskiTopology.over X)).IsRightAdjoint := ‹(S.comparisonDirectImage X A).IsRightAdjoint›
-  exact Functor.full_and_faithful_sheafPullback (S.opensToSlice X).val A _ _
+  exact CategoryTheory.Functor.full_and_faithful_sheafPullback (S.opensToSlice X).val A _ _
 
 /-- **Stacks 0DCU, the unit clause.** The unit of the Zariski comparison adjunction on abelian
 sheaves is an isomorphism: the inverse image `π_X^{-1}` is fully faithful, because

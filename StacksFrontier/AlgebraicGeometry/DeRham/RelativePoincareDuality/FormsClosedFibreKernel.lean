@@ -33,13 +33,13 @@ is computed on `U`, the Čech complex of `g_*Ω^p_{X'/A'}` for `U` is that of `�
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRham.GysinCohomologyBaseChange
 
 universe u
 
@@ -150,7 +150,7 @@ variable {A A' : Type u} [CommRing A] [CommRing A'] (φ : A →+* A') {X X' : Sc
   {I : Type u} [Finite I] [LinearOrder I] [IsSeparated f] (U : I → X.Opens)
   (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
 
-attribute [local instance] Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 omit [Finite I] [LinearOrder I] [IsSeparated f] in
 /-- The alternating Čech differential on the underlying cochains. -/
@@ -165,9 +165,9 @@ omit [LinearOrder I] in
 /-- Transporting along `g` the image of a Čech cochain `t` of `Ω^p_{X/A}` under the base change
 of forms gives the cochain `1 ⊗ t` under `formsCechBaseChangeIso`. -/
 theorem cochainPushforward_formsBaseChangeHom (p n : ℕ)
-    (t : alternatingCechModuleObj f U (f.relativeDifferentialForms (p : ℤ)) n) :
+    (t : alternatingCechModuleObj f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) n) :
     cochainPushforward g U (fun i => g ⁻¹ᵁ U i) (fun _ => rfl)
-        (f'.relativeDifferentialForms (p : ℤ)) n
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ))) n
         ((alternatingCechModuleComplexMap f U
           (Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w
             (p : ℤ))).f n t).val =
@@ -175,7 +175,7 @@ theorem cochainPushforward_formsBaseChangeHom (p n : ℕ)
   funext i
   rw [formsCechBaseChangeIso_hom_one_tmul]
   exact Stacks.Cohomology.CechOne.restr_app (Scheme.Modules.Hom.mapPresheaf
-    (Scheme.Hom.relativeDifferentialFormsMap g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w
       (p : ℤ))) _ _
 
 include hU hUaff in
@@ -183,39 +183,39 @@ include hU hUaff in
 coboundary after base change to `A'`.** -/
 theorem exists_extendScalars_d_eq_one_tmul_of_pullbackHgroup_eq_zero
     [Fact (Topology.IsClosedEmbedding g.toLRSHom.toShHom.hom.base)] (p q : ℕ)
-    [(pushforwardModule g (f'.relativeDifferentialForms (p : ℤ))).IsQuasicoherent]
-    (y : (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).X (q + 1))
-    (hy : (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).d (q + 1)
+    [(pushforwardModule g ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))).IsQuasicoherent]
+    (y : (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).X (q + 1))
+    (hy : (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).d (q + 1)
       (q + 1 + 1) y = 0)
     (h : (pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) 0
         ((q + 1 : ℕ) : ℤ) (q + 1) (by simp)
         (Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w
           (p : ℤ))).hom
         ((hgroupIsoAlternatingCechModuleHomology f U hU (fun _ s => inter_isAffineOpen f U hUaff s)
-          (f.relativeDifferentialForms (p : ℤ)) (q + 1)).inv
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) (q + 1)).inv
           (homologyClassOf _ q y hy)) = 0) :
     ∃ w : (ModuleCat.extendScalars φ).obj
-        ((alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).X q),
+        ((alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).X q),
       (ModuleCat.extendScalars φ).map
-          ((alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).d q (q + 1)) w =
+          ((alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).d q (q + 1)) w =
         Stacks.FlatComplexTopDegree.toRingModule φ 1 ⊗ₜ[A] y := by
   classical
   set φF := Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w (p : ℤ)
   set haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)) :=
     fun _ s => inter_isAffineOpen f U hUaff s
   set ŷ := (hgroupIsoAlternatingCechModuleHomology f U hU haff
-    (f.relativeDifferentialForms (p : ℤ)) (q + 1)).inv (homologyClassOf _ q y hy)
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) (q + 1)).inv (homologyClassOf _ q y hy)
   have h₁ : ((Hfunctor X.ringCatSheaf ⊤ (q + 1)).map φF).hom ŷ = 0 := by
     have hfac := congrArg (fun k => k.hom ŷ) (pullbackHgroup_eq_map_comp
       (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) 0 ((q + 1 : ℕ) : ℤ) (q + 1)
       (by simp) φF)
     have := isIso_pullbackHgroup_canonical_id g.toLRSHom.toShHom 0 ((q + 1 : ℕ) : ℤ) (q + 1)
-      (by simp) (f'.relativeDifferentialForms (p : ℤ))
+      (by simp) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))
     have hinj := (ConcreteCategory.bijective_of_isIso
       (pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) 0
         ((q + 1 : ℕ) : ℤ) (q + 1) _
         (𝟙 ((modulePushforward g.toLRSHom.toShHom).obj
-          (f'.relativeDifferentialForms (p : ℤ)))))).1
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ))))))).1
     exact hinj ((hfac.symm.trans h).trans (map_zero _).symm)
   have h₂ : (HomologicalComplex.homologyMap (alternatingCechModuleComplexMap f U φF) (q + 1)).hom
       (homologyClassOf _ q y hy) = 0 := by
@@ -231,12 +231,12 @@ theorem exists_extendScalars_d_eq_one_tmul_of_pullbackHgroup_eq_zero
   obtain ⟨v, hv⟩ := h₂
   set e := formsCechBaseChangeIso φ f f' g hsq U hUaff p
   let v' : (alternatingCechModuleComplex f' (fun i => g ⁻¹ᵁ U i)
-      (f'.relativeDifferentialForms (p : ℤ))).X q :=
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))).X q :=
     ⟨cochainPushforward g U (fun i => g ⁻¹ᵁ U i) (fun _ => rfl)
-      (f'.relativeDifferentialForms (p : ℤ)) q v.val,
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ))) q v.val,
       cochainPushforward_isAlternating g U _ (fun _ => rfl) _ q v.val v.property⟩
   have hdv' : (alternatingCechModuleComplex f' (fun i => g ⁻¹ᵁ U i)
-      (f'.relativeDifferentialForms (p : ℤ))).d q (q + 1) v' =
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))).d q (q + 1) v' =
         (e.hom.f (q + 1)) ((1 : A') ⊗ₜ[A] y) := by
     refine Subtype.ext ?_
     rw [alternatingCechModuleComplex_d_apply_val]
@@ -244,7 +244,7 @@ theorem exists_extendScalars_d_eq_one_tmul_of_pullbackHgroup_eq_zero
     refine Eq.trans ?_ (cochainPushforward_formsBaseChangeHom φ f f' g hsq U hUaff p (q + 1) y)
     congr 1
     exact (alternatingCechModuleComplex_d_apply_val f U
-      (pushforwardModule g (f'.relativeDifferentialForms (p : ℤ))) q v).symm.trans
+      (pushforwardModule g ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))) q v).symm.trans
       (congrArg Subtype.val hv)
   exact ⟨e.inv.f q v', d_inv_f_apply_of_d_eq e q _ v' hdv'⟩
 

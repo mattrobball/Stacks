@@ -277,7 +277,7 @@ theorem kernelTautologicalMap_unitSection (W : X.Opens) (k : Γ(kernel Q.q, W)) 
       (unitSection (bundle E).toBase (kernel Q.q) W k)).trans
     (congrArg ((tautologicalMap E (symPieces E)).val.app
         (op ((bundle E).toBase ⁻¹ᵁ W)))
-      (Scheme.Modules.unit_app_val_app_naturality (bundle E).toBase (kernel.ι Q.q) W k))
+      (AlgebraicGeometry.Scheme.Modules.unit_app_val_app_naturality (bundle E).toBase (kernel.ι Q.q) W k))
 
 /-- `Stacks.ProjectiveBundleConormal.kernelTautologicalMap_unitSection` restricted to an open `V`
 of `𝐏(ℰ)` below `π⁻¹W`, which is where the chart computation of clause 3 reads it: `𝒪(-1)` has no
@@ -375,26 +375,26 @@ theorem appLE_eq_zero_of_tautologicalSectionOver_eq_smul
             (tautologicalSectionOver E W s))) :
     σ.appLE V W hWV g = 0 := by
   have hres : ∀ m : Γ(E, W),
-      Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E)) V W hWV
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E)) V W hWV
           ((tautologicalTwist E (symPieces E)).presheaf.map (homOfLE hV).op
             (tautologicalSectionOver E W m)) =
-        Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+        AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
           ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
           (tautologicalSectionOver E W m) := fun m =>
-    Scheme.Modules.pullbackSection_res σ (tautologicalTwist E (symPieces E)) hV W hWV
+    AlgebraicGeometry.Scheme.Modules.pullbackSection_res σ (tautologicalTwist E (symPieces E)) hV W hWV
       (tautologicalSectionOver E W m)
-  have hA : Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+  have hA : AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
         ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
         (tautologicalSectionOver E W ((kernel.ι Q.q).val.app (op W) k)) =
       (((Scheme.Modules.pullback σ).obj (tautologicalTwist E (symPieces E))).smul
           (σ.appLE V W hWV g)).asHom.hom
-        (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
           ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
           (tautologicalSectionOver E W s)) :=
     (hres ((kernel.ι Q.q).val.app (op W) k)).symm.trans
-      (((congrArg (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+      (((congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
               V W hWV) hg).trans
-          (Scheme.Modules.pullbackSection_smul σ (tautologicalTwist E (symPieces E)) V W hWV g
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection_smul σ (tautologicalTwist E (symPieces E)) V W hWV g
             ((tautologicalTwist E (symPieces E)).presheaf.map (homOfLE hV).op
               (tautologicalSectionOver E W s)))).trans
         (congrArg (fun y : Γ((Scheme.Modules.pullback σ).obj
@@ -516,22 +516,22 @@ a variable; the consumer applies it at `𝒪(1)`. -/
 theorem pullbackSection_smul_appLE_toBase (M : (bundle E).scheme.Modules) (W : X.Opens)
     (V : (bundle E).scheme.Opens) (hV : V ≤ (bundle E).toBase ⁻¹ᵁ W) (hWV : W ≤ σ ⁻¹ᵁ V)
     (a : Γ(X, W)) (b : Γ(M, V)) :
-    Scheme.Modules.pullbackSection σ M V W hWV
+    AlgebraicGeometry.Scheme.Modules.pullbackSection σ M V W hWV
         ((M.smul ((bundle E).toBase.appLE W V hV a)).asHom.hom b) =
       (((Scheme.Modules.pullback σ).obj M).smul a).asHom.hom
-        (Scheme.Modules.pullbackSection σ M V W hWV b) :=
-  (Scheme.Modules.pullbackSection_smul σ M V W hWV
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ M V W hWV b) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackSection_smul σ M V W hWV
       ((bundle E).toBase.appLE W V hV a) b).trans
     (congrArg (fun r : Γ(X, W) =>
         (((Scheme.Modules.pullback σ).obj M).smul r).asHom.hom
-          (Scheme.Modules.pullbackSection σ M V W hWV b))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ M V W hWV b))
       (appLE_appLE_toBase E hσ W V hV hWV a))
 
 /-! ### A unit multiple of a generator is a generator -/
 
 section Generator
 
-open Stacks.SheafOfModules.TensorStalkRingedSpace IsLocalRing TopologicalSpace
+open Stacks.SheafOfModules.TensorStalkRingedSpace _root_.IsLocalRing _root_.TopologicalSpace
 
 /-- **A unit multiple of a section generating at every point of an open generates there too.**
 If the germ of `t` at every point of `V ≤ U` escapes `𝔪_y M_y` and `r` is a unit on `V`, then the

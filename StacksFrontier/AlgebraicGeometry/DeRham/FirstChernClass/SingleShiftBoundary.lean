@@ -22,15 +22,17 @@ which is the identification `H¹(X, F) ≅ H²(X, F[-1])` the de Rham first Cher
   `Hⁿ(F(X[s])) ≅ Hⁿ⁺ˢ(F X)` of `D⁺` compose, and are the identity at `s = 0`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.RealizationShift (shiftHomologyIso shiftHomologyIsoU)
 
@@ -162,3 +164,4 @@ end Generic
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

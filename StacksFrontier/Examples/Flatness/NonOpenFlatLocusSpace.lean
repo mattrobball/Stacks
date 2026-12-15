@@ -127,10 +127,10 @@ theorem mk_A_le : Cardinal.mk A ≤ ℵ₀ := by
   simp
 
 /-- `Spec A` lies in every big fppf site containing `Spec ℚ`. -/
-theorem contains_src (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℚ))) :
+theorem contains_src (B : AlgebraicGeometry.BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℚ))) :
     B.Contains (src).left := by
-  change (Spec (CommRingCat.of A)).size < B.cutoff
-  refine Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hS ?_
+  change (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff
+  refine AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hS ?_
   exact mk_A_le.trans (le_max_left _ _)
 
 /-! ### The shift as an automorphism -/
@@ -209,19 +209,19 @@ def coord : Γ((src).left, ⊤) := (Scheme.ΓSpecIso (CommRingCat.of A)).inv t
 theorem shiftAut_appTop_coord (n : ℤ) :
     (shiftAut n).asIso.hom.left.appTop (coord) = coord - (n : Γ((src).left, ⊤)) := by
   simp only [coord, shiftAut_hom_left]
-  rw [Scheme.specMap_appTop_ΓSpecIso_inv]
+  rw [AlgebraicGeometry.Scheme.specMap_appTop_ΓSpecIso_inv]
   change (Scheme.ΓSpecIso (CommRingCat.of A)).inv (shift n t) = _
   rw [shift_t, map_sub, map_intCast]
 
 /-- **The action is free on residue fields.** No nonzero shift fixes a point of `Spec A`
 together with its residue field. -/
 theorem shiftAction_residueFieldFaithful :
-    Space.ActsNontriviallyOnFixedResidueFields (src) (Multiplicative ℤ) (shiftAction) := by
+    AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields (src) (Multiplicative ℤ) (shiftAction) := by
   intro g x hx hne hres
   have hn : g.toAdd ≠ 0 := fun hzero ↦ hne (by simpa [hzero] using (ofAdd_toAdd g).symm)
   have hnat := (Scheme.Γevaluation_naturality_apply
     (shiftAction g).asIso.hom.left x (coord)).symm
-  rw [hres, Scheme.residueFieldCongr_Γevaluation_apply hx] at hnat
+  rw [hres, AlgebraicGeometry.Scheme.residueFieldCongr_Γevaluation_apply hx] at hnat
   rw [show (shiftAction g) = shiftAut g.toAdd from rfl, shiftAut_appTop_coord, map_sub,
     map_intCast] at hnat
   have hzero : ((g.toAdd : ℤ) : (src).left.residueField x) = 0 := sub_eq_self.mp hnat
@@ -236,10 +236,10 @@ theorem shiftAction_residueFieldFaithful :
 
 section Site
 
-variable (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℚ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℚ)))
 
 /-- `Spec A` as an object of a big fppf site over `Spec ℚ`. -/
-def chart : BigFppfOver B (Spec (.of ℚ)) hS :=
+def chart : AlgebraicGeometry.BigFppfOver B (Spec (.of ℚ)) hS :=
   Over.mk (ObjectProperty.homMk (src).hom : B.obj (contains_src B hS) ⟶ B.obj hS)
 
 /-- The object of the site underlies `Spec A` over `Spec ℚ`, definitionally. -/
@@ -247,102 +247,102 @@ def chart : BigFppfOver B (Spec (.of ℚ)) hS :=
 theorem chart_post : (Over.post B.inclusion).obj (chart B hS) = src := rfl
 
 /-- The integer action, read at the underlying object of the site. -/
-abbrev chartAction : Multiplicative ℤ →* Aut (Space.underlyingOver B hS (chart B hS)) :=
+abbrev chartAction : Multiplicative ℤ →* Aut (AlgebraicGeometry.Space.underlyingOver B hS (chart B hS)) :=
   shiftAction
 
 /-- The freeness of the action, read at the object of the site. -/
 theorem chartAction_residueFieldFaithful :
-    Space.ActsNontriviallyOnFixedResidueFields (Space.underlyingOver B hS (chart B hS))
+    AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields (AlgebraicGeometry.Space.underlyingOver B hS (chart B hS))
       (Multiplicative ℤ) (chartAction B hS) :=
   shiftAction_residueFieldFaithful
 
 /-- **The relation scheme `∐_{n ∈ ℤ} Spec A` lies in the site**, by Stacks 02Z3. -/
 theorem contains_relationScheme :
-    B.Contains (Space.actionRelationScheme
-      (Space.underlyingOver B hS (chart B hS)) (Multiplicative ℤ)).left :=
-  Space.contains_actionRelationScheme (Multiplicative ℤ) B hS (chart B hS)
+    B.Contains (AlgebraicGeometry.Space.actionRelationScheme
+      (AlgebraicGeometry.Space.underlyingOver B hS (chart B hS)) (Multiplicative ℤ)).left :=
+  AlgebraicGeometry.Space.contains_actionRelationScheme (Multiplicative ℤ) B hS (chart B hS)
     (chartAction B hS) (chartAction_residueFieldFaithful B hS)
 
 /-- The source map of the graph relation of the action: the identity on each copy. -/
 abbrev relSource :
-    Space.siteActionRelationScheme (Multiplicative ℤ) B hS (chart B hS)
+    AlgebraicGeometry.Space.siteActionRelationScheme (Multiplicative ℤ) B hS (chart B hS)
       (contains_relationScheme B hS) ⟶ chart B hS :=
-  Space.siteActionRelationSource (Multiplicative ℤ) B hS (chart B hS)
+  AlgebraicGeometry.Space.siteActionRelationSource (Multiplicative ℤ) B hS (chart B hS)
     (contains_relationScheme B hS)
 
 /-- The target map of the graph relation of the action: the shift by the indexing integer. -/
 abbrev relTarget :
-    Space.siteActionRelationScheme (Multiplicative ℤ) B hS (chart B hS)
+    AlgebraicGeometry.Space.siteActionRelationScheme (Multiplicative ℤ) B hS (chart B hS)
       (contains_relationScheme B hS) ⟶ chart B hS :=
-  Space.siteActionRelationTarget (Multiplicative ℤ) B hS (chart B hS)
+  AlgebraicGeometry.Space.siteActionRelationTarget (Multiplicative ℤ) B hS (chart B hS)
     (contains_relationScheme B hS) (chartAction B hS)
 
 /-- The relation of the two maps is the graph relation of the action, definitionally. -/
 theorem relation_eq :
-    Space.relation B (Spec (.of ℚ)) hS (relSource B hS) (relTarget B hS) =
-      Space.actionRelation (Space.underlyingOver B hS (chart B hS))
+    AlgebraicGeometry.Space.relation B (Spec (.of ℚ)) hS (relSource B hS) (relTarget B hS) =
+      AlgebraicGeometry.Space.actionRelation (AlgebraicGeometry.Space.underlyingOver B hS (chart B hS))
         (Multiplicative ℤ) (chartAction B hS) := rfl
 
 /-- **Stacks 02Z2.** The graph relation of the shift is an étale equivalence relation. -/
 instance isEtaleEquivalenceRelation_rel :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
-      (Space.relation B (Spec (.of ℚ)) hS (relSource B hS) (relTarget B hS)) := by
+      (AlgebraicGeometry.Space.relation B (Spec (.of ℚ)) hS (relSource B hS) (relTarget B hS)) := by
   rw [relation_eq]
-  exact Space.actionRelation_isEtaleEquivalenceRelation _ (Multiplicative ℤ)
+  exact AlgebraicGeometry.Space.actionRelation_isEtaleEquivalenceRelation _ (Multiplicative ℤ)
     (chartAction B hS) (chartAction_residueFieldFaithful B hS)
 
 /-- **The quotient `Y = Spec A / ℤ` is an algebraic space**, by Stacks 02WW. -/
 theorem isAlgebraicSpace_quot :
-    IsAlgebraicSpace B (Spec (.of ℚ)) hS
-      (Space.actionQuotient (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)) :=
-  Space.isAlgebraicSpace_quotient_unconditional B (Spec (.of ℚ)) hS
+    AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of ℚ)) hS
+      (AlgebraicGeometry.Space.actionQuotient (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)) :=
+  AlgebraicGeometry.Space.isAlgebraicSpace_quotient_unconditional B (Spec (.of ℚ)) hS
     (relSource B hS) (relTarget B hS)
 
 /-- The source algebraic space `X = Spec A`. -/
-abbrev Xsp : AlgebraicSpaces B (Spec (.of ℚ)) hS :=
-  ⟨yoneda.obj (chart B hS), isAlgebraicSpace_yoneda B (Spec (.of ℚ)) hS (chart B hS)⟩
+abbrev Xsp : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of ℚ)) hS :=
+  ⟨yoneda.obj (chart B hS), AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of ℚ)) hS (chart B hS)⟩
 
 /-- The target algebraic space `Y = Spec A / ℤ`. -/
-abbrev Ysp : AlgebraicSpaces B (Spec (.of ℚ)) hS :=
-  ⟨Space.actionQuotient (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS),
+abbrev Ysp : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of ℚ)) hS :=
+  ⟨AlgebraicGeometry.Space.actionQuotient (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS),
     isAlgebraicSpace_quot B hS⟩
 
 /-- The quotient morphism `f : X ⟶ Y`, surjective and étale. -/
 abbrev fmap : Xsp B hS ⟶ Ysp B hS :=
   ObjectProperty.homMk
-    (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
+    (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
 
 /-- `f` is the projection onto the quotient. -/
 theorem fmap_hom :
     (fmap B hS).hom =
-      Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS) := rfl
+      AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS) := rfl
 
 /-- The quotient morphism `f` is étale as a morphism of presheaves on the site. -/
 private theorem presheaf_etale_fmap :
     (MorphismProperty.inverseImage (@Etale.{0} : MorphismProperty Scheme.{0})
-      (BigFppfOver.toScheme B (Spec (.of ℚ)) hS)).presheaf (fmap B hS).hom := by
-  rw [fmap_hom, ← Space.quotientMap_eq_actionProjection (Multiplicative ℤ) B hS (chart B hS)
+      (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of ℚ)) hS)).presheaf (fmap B hS).hom := by
+  rw [fmap_hom, ← AlgebraicGeometry.Space.quotientMap_eq_actionProjection (Multiplicative ℤ) B hS (chart B hS)
     (chartAction B hS) (contains_relationScheme B hS)]
-  exact Space.quotientMap_etale_unconditional B (Spec (.of ℚ)) hS
+  exact AlgebraicGeometry.Space.quotientMap_etale_unconditional B (Spec (.of ℚ)) hS
     (relSource B hS) (relTarget B hS)
 
 /-- **`f` is locally of finite type**, being étale. -/
 theorem isLocallyOfFiniteType_fmap :
-    Space.IsLocallyOfFiniteType B (Spec (.of ℚ)) hS (fmap B hS).hom :=
-  Space.isLocallyOfFiniteType_of_isEtale' B (Spec (.of ℚ)) hS _
-    (Space.isEtale_of_presheaf_etale B (Spec (.of ℚ)) hS (presheaf_etale_fmap B hS))
+    AlgebraicGeometry.Space.IsLocallyOfFiniteType B (Spec (.of ℚ)) hS (fmap B hS).hom :=
+  AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale' B (Spec (.of ℚ)) hS _
+    (AlgebraicGeometry.Space.isEtale_of_presheaf_etale B (Spec (.of ℚ)) hS (presheaf_etale_fmap B hS))
 
 /-! ### The fibre over the image of `p_0` is the orbit `{p_m}` -/
 
 /-- The point of the chart cut out by `p_m`. -/
-def ptPoint (m : ℤ) : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) :=
-  (Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).symm (pt m)
+def ptPoint (m : ℤ) : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) :=
+  (AlgebraicGeometry.Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).symm (pt m)
 
 /-- The point `p_m` of the chart lies over the prime `p_m` of `A`. -/
 @[simp]
 theorem pointsToScheme_ptPoint (m : ℤ) :
-    Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (ptPoint B hS m) = pt m :=
-  (Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).apply_symm_apply _
+    AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (ptPoint B hS m) = pt m :=
+  (AlgebraicGeometry.Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).apply_symm_apply _
 
 /-- Distinct integers give distinct points of the chart. -/
 theorem ptPoint_injective : Function.Injective (ptPoint B hS) := fun a b h ↦
@@ -350,61 +350,61 @@ theorem ptPoint_injective : Function.Injective (ptPoint B hS) := fun a b h ↦
 
 /-- The morphism of schemes realizing the action of `n` on the chart. -/
 theorem toScheme_map_siteActionHom_eq (n : ℤ) :
-    (BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map
-        (Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map
+        (AlgebraicGeometry.Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)
           (Multiplicative.ofAdd n)) =
       (shiftAut n).asIso.hom.left :=
-  congrArg Over.Hom.left (Space.post_map_siteActionHom (Multiplicative ℤ) B hS (chart B hS)
+  congrArg Over.Hom.left (AlgebraicGeometry.Space.post_map_siteActionHom (Multiplicative ℤ) B hS (chart B hS)
     (chartAction B hS) (Multiplicative.ofAdd n))
 
 /-- **The `n`-th shift carries `p_m` to `p_{m - n}`** on the points of the chart. -/
 theorem pointsMap_siteActionHom_ptPoint (n m : ℤ) :
-    Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-        (yoneda.map (Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS)
+    AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+        (yoneda.map (AlgebraicGeometry.Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS)
           (chartAction B hS) (Multiplicative.ofAdd n))) (ptPoint B hS m) =
       ptPoint B hS (m - n) := by
-  refine Space.injective_pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ?_
-  rw [Space.pointsToScheme_pointsMap_yoneda, pointsToScheme_ptPoint,
+  refine AlgebraicGeometry.Space.injective_pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ?_
+  rw [AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, pointsToScheme_ptPoint,
     pointsToScheme_ptPoint, toScheme_map_siteActionHom_eq, shiftAut_hom_left]
   change (Spec.map (CommRingCat.ofHom (shift n).toRingHom)).base (pt m) = _
   rw [Spec.map_base]
   exact comap_shift_pt m n
 
 /-- The chosen point `y` of the quotient: the image of `p_0`. -/
-def ybase : Space.points B (Spec (.of ℚ)) hS
-    (Space.actionQuotient (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)) :=
-  Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-    (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
+def ybase : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS
+    (AlgebraicGeometry.Space.actionQuotient (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)) :=
+  AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+    (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
     (ptPoint B hS 0)
 
 /-- Every `p_m` lies in the fibre over `y`. -/
 theorem pointsMap_proj_ptPoint (m : ℤ) :
-    Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-        (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
+    AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+        (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
         (ptPoint B hS m) = ybase B hS := by
   have hm : ptPoint B hS m =
-      Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-        (yoneda.map (Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS)
+      AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+        (yoneda.map (AlgebraicGeometry.Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS)
           (chartAction B hS) (Multiplicative.ofAdd (-m)))) (ptPoint B hS 0) := by
     rw [pointsMap_siteActionHom_ptPoint]
     congr 1
     omega
-  have hcomp := Space.pointsMap_comp_apply B (Spec (.of ℚ)) hS
-    (yoneda.map (Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)
+  have hcomp := AlgebraicGeometry.Space.pointsMap_comp_apply B (Spec (.of ℚ)) hS
+    (yoneda.map (AlgebraicGeometry.Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)
       (Multiplicative.ofAdd (-m))))
-    (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
+    (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
     (ptPoint B hS 0)
-  rw [Space.siteActionHom_comp_actionProjection] at hcomp
+  rw [AlgebraicGeometry.Space.siteActionHom_comp_actionProjection] at hcomp
   rw [ybase, hm, ← hcomp]
 
 /-- Conversely every point of the fibre over `y` is one of the `p_m`. -/
 theorem exists_eq_ptPoint_of_pointsMap_proj_eq
-    (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)))
-    (hx : Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-      (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)) x =
+    (x : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)))
+    (hx : AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+      (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)) x =
         ybase B hS) :
     ∃ m : ℤ, x = ptPoint B hS m := by
-  obtain ⟨g, hg⟩ := Space.exists_smul_of_pointsMap_actionProjection_eq (Multiplicative ℤ) B hS
+  obtain ⟨g, hg⟩ := AlgebraicGeometry.Space.exists_smul_of_pointsMap_actionProjection_eq (Multiplicative ℤ) B hS
     (chart B hS) (chartAction B hS) (chartAction_residueFieldFaithful B hS) x (ptPoint B hS 0)
     (by rw [hx, ybase])
   refine ⟨-g.toAdd, ?_⟩
@@ -414,8 +414,8 @@ theorem exists_eq_ptPoint_of_pointsMap_proj_eq
 
 /-- **The set-theoretic fibre of `f` over `y` is the orbit `{p_m : m : ℤ}`.** -/
 theorem fibre_eq_range_ptPoint :
-    Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-        (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS)
+    AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+        (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS)
           (chartAction B hS)) ⁻¹' {ybase B hS} = Set.range (ptPoint B hS) := by
   refine Set.Subset.antisymm (fun x hx ↦ ?_) (fun x hx ↦ ?_)
   · obtain ⟨m, hm⟩ := exists_eq_ptPoint_of_pointsMap_proj_eq B hS x hx
@@ -425,9 +425,9 @@ theorem fibre_eq_range_ptPoint :
 
 /-- The fibre, read as a set of primes of `A`, is exactly `ptSet`. -/
 theorem image_fibre_eq_ptSet :
-    Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ''
-        (Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-          (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS)
+    AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ''
+        (AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+          (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS)
             (chartAction B hS)) ⁻¹' {ybase B hS}) = ptSet := by
   rw [fibre_eq_range_ptPoint, ← Set.range_comp]
   exact congrArg Set.range (funext fun m ↦ pointsToScheme_ptPoint B hS m)
@@ -435,54 +435,54 @@ theorem image_fibre_eq_ptSet :
 /-! ### Transporting non-openness along the comparison homeomorphism -/
 
 /-- The set-theoretic fibre of `f` over `y`. -/
-abbrev fibreSet : Set (Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) :=
-  Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom ⁻¹'
+abbrev fibreSet : Set (AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) :=
+  AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom ⁻¹'
     {ybase B hS}
 
 /-- A point of the chart lies in the fibre over `y` exactly when its prime of `A` is one of
 the `p_m`. -/
-theorem mem_fibreSet_iff (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) :
+theorem mem_fibreSet_iff (x : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) :
     x ∈ fibreSet B hS ↔
-      Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x ∈ ptSet := by
+      AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x ∈ ptSet := by
   have hfib : x ∈ fibreSet B hS ↔ ∃ m : ℤ, x = ptPoint B hS m := by
-    change x ∈ Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-      (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS)
+    change x ∈ AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+      (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS)
         (chartAction B hS)) ⁻¹' {ybase B hS} ↔ _
     rw [fibre_eq_range_ptPoint]
     exact ⟨fun ⟨m, hm⟩ ↦ ⟨m, hm.symm⟩, fun ⟨m, hm⟩ ↦ ⟨m, hm.symm⟩⟩
   rw [hfib]
   refine ⟨fun ⟨m, hm⟩ ↦ ⟨m, by rw [hm, pointsToScheme_ptPoint]⟩, fun ⟨m, hm⟩ ↦ ⟨m, ?_⟩⟩
-  refine Space.injective_pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ?_
+  refine AlgebraicGeometry.Space.injective_pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ?_
   rw [pointsToScheme_ptPoint, hm]
 
 /-- **The fibre of `f` over `y` is homeomorphic to the subspace `{p_m : m : ℤ}` of
 `Spec A`**, by the comparison homeomorphism of Stacks 03BX for the represented chart. -/
 def fibreHomeo : (fibreSet B hS) ≃ₜ ptSet :=
-  (Space.schemePointsHomeomorph B (Spec (.of ℚ)) hS (chart B hS)).subtype
+  (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of ℚ)) hS (chart B hS)).subtype
     (mem_fibreSet_iff B hS)
 
 /-- The comparison homeomorphism of the fibre is the comparison map on points. -/
 @[simp]
 theorem fibreHomeo_coe (x : fibreSet B hS) :
     ((fibreHomeo B hS x : ptSet) : PrimeSpectrum A) =
-      Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (x : _) := rfl
+      AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (x : _) := rfl
 
 /-- If membership of the flat locus on the fibre is flatness of `F` at the corresponding prime of
 `A`, then the flat locus is not open in the fibre. -/
 theorem not_isOpen_setOf_mem_of_bridge
-    (Fm : Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).obj (Xsp B hS).property)
+    (Fm : AlgebraicGeometry.Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).obj (Xsp B hS).property)
     (hbridge : ∀ x : fibreSet B hS,
-      ((x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-          Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm) ↔
-        IsFlatAt (Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (x : _))) :
+      ((x : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
+          AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm) ↔
+        IsFlatAt (AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (x : _))) :
     ¬ IsOpen {x : fibreSet B hS |
-      (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm} := by
+      (x : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
+        AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm} := by
   intro hopen
   refine not_isOpen_flatLocus ?_
   have hset : {x : fibreSet B hS |
-      (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm} =
+      (x : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
+        AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm} =
       (fibreHomeo B hS) ⁻¹' {z : ptSet | IsFlatAt z.val} := by
     ext x
     exact (hbridge x).trans (by rw [← fibreHomeo_coe B hS x]; exact Iff.rfl)
@@ -491,19 +491,19 @@ theorem not_isOpen_setOf_mem_of_bridge
 
 /-- `f : X ⟶ Y` is an étale chart of `Y`. -/
 theorem isEtaleChart_fmap :
-    Space.IsEtaleChart B (Spec (.of ℚ)) hS (Ysp B hS).obj
+    AlgebraicGeometry.Space.IsEtaleChart B (Spec (.of ℚ)) hS (Ysp B hS).obj
       (CostructuredArrow.mk (fmap B hS).hom) :=
   presheaf_etale_fmap B hS
 
 /-- `Spec A ⟶ Y` as an object of the small étale site of `Y`. -/
-abbrev targetChart : Space.SmallEtale B (Spec (.of ℚ)) hS (Ysp B hS).obj :=
+abbrev targetChart : AlgebraicGeometry.Space.SmallEtale B (Spec (.of ℚ)) hS (Ysp B hS).obj :=
   ⟨CostructuredArrow.mk (fmap B hS).hom, isEtaleChart_fmap B hS⟩
 
 /-- The commuting square of étale scheme charts with both charts `Spec A` and the identity
 as its vertical map. -/
-def diag : Space.ChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).obj (Ysp B hS).obj (fmap B
+def diag : AlgebraicGeometry.Space.ChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).obj (Ysp B hS).obj (fmap B
     hS).hom where
-  U := Space.selfChart B (Spec (.of ℚ)) hS (chart B hS)
+  U := AlgebraicGeometry.Space.selfChart B (Spec (.of ℚ)) hS (chart B hS)
   V := targetChart B hS
   g := 𝟙 (chart B hS)
   comm := by simp only; rfl
@@ -516,49 +516,49 @@ abbrev Mt : SheafOfModules.{0} (Spec (CommRingCat.of A)).ringCatSheaf :=
   AlgebraicGeometry.tilde (R := CommRingCat.of A) (ModuleCat.of A F)
 
 /-- `F = A ⧸ I` as a quasi-coherent module of finite type on the small étale site of `X`. -/
-def Fm : Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).obj (Xsp B hS).property :=
-  ((Space.representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS (chart B hS)).functor.obj
+def Fm : AlgebraicGeometry.Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).obj (Xsp B hS).property :=
+  ((AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS (chart B hS)).functor.obj
     ⟨Mt, inferInstanceAs (SheafOfModules.IsQuasicoherent Mt)⟩).obj
 
 /-- `Fm` is quasi-coherent on the small étale site. -/
-theorem isQuasicoherentOnSite_Fm : (Fm B hS).IsQuasicoherentOnSite :=
-  ((Space.representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
+theorem isQuasicoherentOnSite_Fm : (SheafOfModules.IsQuasicoherentOnSite (Fm B hS)) :=
+  ((AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
     (chart B hS)).functor.obj ⟨Mt, inferInstanceAs (SheafOfModules.IsQuasicoherent Mt)⟩).property
 
 attribute [local instance] Stacks.Examples.NonOpenFlatLocusSpace.isQuasicoherentOnSite_Fm
 
 /-- **`Fm` is of finite type on charts.** -/
 theorem isFiniteTypeOnCharts_Fm :
-    Space.IsFiniteTypeOnCharts B (Spec (.of ℚ)) hS (Xsp B hS).property (Fm B hS) :=
-  Space.isFiniteTypeOnCharts_representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
+    AlgebraicGeometry.Space.IsFiniteTypeOnCharts B (Spec (.of ℚ)) hS (Xsp B hS).property (Fm B hS) :=
+  AlgebraicGeometry.Space.isFiniteTypeOnCharts_representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
     (chart B hS) Mt (inferInstanceAs (SheafOfModules.IsQuasicoherent Mt))
     (inferInstanceAs (SheafOfModules.IsFiniteType Mt))
 
 /-- The vertical map of the square of charts is the identity of `Spec A`. -/
 theorem toScheme_map_diag_g :
-    (BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map (diag B hS).g =
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map (diag B hS).g =
       Spec.map (𝟙 (CommRingCat.of A)) := by
-  change (BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map (𝟙 (chart B hS)) = _
+  change (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map (𝟙 (chart B hS)) = _
   rw [CategoryTheory.Functor.map_id, AlgebraicGeometry.Spec.map_id]
   rfl
 
 /-- **Membership of the flat locus, at a point of the chart, is flatness of `F` at that prime
 of `A`.** -/
 theorem mem_flatLocus_iff_isFlatAt (u : PrimeSpectrum A) :
-    Space.pointOfEtaleChart B (Spec (.of ℚ)) hS
-        (Space.selfChart B (Spec (.of ℚ)) hS (chart B hS)) u ∈
-      Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
+    AlgebraicGeometry.Space.pointOfEtaleChart B (Spec (.of ℚ)) hS
+        (AlgebraicGeometry.Space.selfChart B (Spec (.of ℚ)) hS (chart B hS)) u ∈
+      AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
     IsFlatAt u := by
-  refine (Space.isFlatOverAtOnChartDiagram_iff_mem_flatLocus B (Spec (.of ℚ)) hS
+  refine (AlgebraicGeometry.Space.isFlatOverAtOnChartDiagram_iff_mem_flatLocus B (Spec (.of ℚ)) hS
     (fmap B hS) (Fm B hS) (diag B hS) u).symm.trans ?_
-  have h1 : Space.IsFlatOverAtOnChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).property (Fm B hS)
+  have h1 : AlgebraicGeometry.Space.IsFlatOverAtOnChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).property (Fm B hS)
       (diag B hS) u ↔
       AlgebraicGeometry.IsFlatOverAt
         (LocallyRingedSpace.forgetToSheafedSpace.map
-          ((BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map (diag B hS).g).toLRSHom)
+          ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of ℚ)) hS).map (diag B hS).g).toLRSHom)
         Mt u :=
     AlgebraicGeometry.isFlatOverAt_iff_of_moduleIso _
-      (Space.restrictToChart_selfChart_representedQuasicoherentIso B (Spec (.of ℚ)) hS
+      (AlgebraicGeometry.Space.restrictToChart_selfChart_representedQuasicoherentIso B (Spec (.of ℚ)) hS
         (chart B hS) Mt (inferInstanceAs (SheafOfModules.IsQuasicoherent Mt))) u
   rw [h1, toScheme_map_diag_g]
   refine (AlgebraicGeometry.isFlatOverAt_spec_tilde_iff_flat_localizedModule
@@ -569,55 +569,55 @@ theorem mem_flatLocus_iff_isFlatAt (u : PrimeSpectrum A) :
 /-- A point of the represented algebraic space `X = Spec A` lies in the relative flat locus of `Fm`
 over `Y` exactly when `F` is flat at the corresponding prime of `A`. -/
 theorem mem_flatLocus_iff_isFlatAt_pointsToScheme
-    (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) :
-    x ∈ Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
-      IsFlatAt (Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x) := by
-  have hx : Space.pointOfEtaleChart B (Spec (.of ℚ)) hS
-      (Space.selfChart B (Spec (.of ℚ)) hS (chart B hS))
-      (Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x) = x := by
-    rw [Space.pointOfEtaleChart_selfChart]
-    exact (Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).symm_apply_apply x
+    (x : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) :
+    x ∈ AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
+      IsFlatAt (AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x) := by
+  have hx : AlgebraicGeometry.Space.pointOfEtaleChart B (Spec (.of ℚ)) hS
+      (AlgebraicGeometry.Space.selfChart B (Spec (.of ℚ)) hS (chart B hS))
+      (AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x) = x := by
+    rw [AlgebraicGeometry.Space.pointOfEtaleChart_selfChart]
+    exact (AlgebraicGeometry.Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).symm_apply_apply x
   refine Iff.trans ?_ (mem_flatLocus_iff_isFlatAt B hS
-    (Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x))
+    (AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x))
   rw [hx]
 
 /-- The point `p_m` lies in the relative flat locus of `Fm` over `Y` exactly when `F` is flat at
 the prime `p_m` of `A`. -/
 theorem mem_flatLocus_ptPoint_iff (m : ℤ) :
     ptPoint B hS m ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
+        AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
       IsFlatAt (pt m) := by
   rw [mem_flatLocus_iff_isFlatAt_pointsToScheme, pointsToScheme_ptPoint]
 
 /-- **The relative flat locus of `Fm` is not open in the fibre of `f` over `y`.** -/
 theorem not_isOpen_setOf_mem_flatLocus :
     ¬ IsOpen {x : fibreSet B hS |
-      (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS)} :=
+      (x : AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
+        AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS)} :=
   not_isOpen_setOf_mem_of_bridge B hS (Fm B hS) fun x ↦
     mem_flatLocus_iff_isFlatAt_pointsToScheme B hS (x : _)
 
 /-- **The point `y` has no quasi-compact field-valued representative**, which is the hypothesis
 of `AlgebraicGeometry.Space.isOpen_flatLocus_setFibre` that the counterexample violates. -/
 theorem not_hasQuasiCompactFieldRepresentative_ybase :
-    ¬ Space.HasQuasiCompactFieldRepresentative B (Spec (.of ℚ)) hS (Ysp B hS).obj
+    ¬ AlgebraicGeometry.Space.HasQuasiCompactFieldRepresentative B (Spec (.of ℚ)) hS (Ysp B hS).obj
       (ybase B hS) := fun hy ↦
   not_isOpen_setOf_mem_flatLocus B hS
-    (Space.isOpen_flatLocus_setFibre B (Spec (.of ℚ)) hS (fmap B hS) (Fm B hS)
+    (AlgebraicGeometry.Space.isOpen_flatLocus_setFibre B (Spec (.of ℚ)) hS (fmap B hS) (Fm B hS)
       (isLocallyOfFiniteType_fmap B hS) (isFiniteTypeOnCharts_Fm B hS) (ybase B hS) hy)
 
 /-- **Stacks 0CWK is false as stated.** -/
 theorem not_isOpen_flatLocus_setFibre_of_free_shift :
-    ∃ (B : BigFppfSite.{0}) (S : Scheme.{0}) (hS : B.Contains S)
-      (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y)
-      (Fm : Space.Modules.{0, 0} B S hS X.obj X.property) (_ : Fm.IsQuasicoherentOnSite)
-      (_ : Space.IsLocallyOfFiniteType B S hS f.hom)
-      (_ : Space.IsFiniteTypeOnCharts B S hS X.property Fm)
-      (y : Space.points B S hS Y.obj),
-      ¬ IsOpen {x : (Space.pointsMap B S hS X.obj f.hom ⁻¹' {y} :
-          Set (Space.points B S hS X.obj)) |
-        (x : Space.points B S hS X.obj) ∈ Space.flatLocus B S hS X.property f.hom Fm} := by
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({Spec (CommRingCat.of ℚ)} : Set Scheme.{0})
+    ∃ (B : AlgebraicGeometry.BigFppfSite.{0}) (S : Scheme.{0}) (hS : B.Contains S)
+      (X Y : AlgebraicGeometry.AlgebraicSpaces B S hS) (f : X ⟶ Y)
+      (Fm : AlgebraicGeometry.Space.Modules.{0, 0} B S hS X.obj X.property) (_ : (SheafOfModules.IsQuasicoherentOnSite Fm))
+      (_ : AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS f.hom)
+      (_ : AlgebraicGeometry.Space.IsFiniteTypeOnCharts B S hS X.property Fm)
+      (y : AlgebraicGeometry.Space.points B S hS Y.obj),
+      ¬ IsOpen {x : (AlgebraicGeometry.Space.pointsMap B S hS X.obj f.hom ⁻¹' {y} :
+          Set (AlgebraicGeometry.Space.points B S hS X.obj)) |
+        (x : AlgebraicGeometry.Space.points B S hS X.obj) ∈ AlgebraicGeometry.Space.flatLocus B S hS X.property f.hom Fm} := by
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigFppfSite.exists_containing ({Spec (CommRingCat.of ℚ)} : Set Scheme.{0})
   have hS : B.Contains (Spec (.of ℚ)) := hB _ (by simp)
   exact ⟨B, Spec (.of ℚ), hS, Xsp B hS, Ysp B hS, fmap B hS, Fm B hS, inferInstance,
     isLocallyOfFiniteType_fmap B hS, isFiniteTypeOnCharts_Fm B hS, ybase B hS,

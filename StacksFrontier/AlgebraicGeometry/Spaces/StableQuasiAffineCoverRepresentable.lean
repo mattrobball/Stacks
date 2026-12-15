@@ -46,17 +46,19 @@ these representable open subspaces cover the points of `G`, which makes `G` repr
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space covered by stable quasi-affine opens of a chart over an affine base is a
 scheme.** For a chart `g : yoneda U ⟶ G` presenting `yoneda U` as the base change of a surjective
@@ -66,14 +68,14 @@ scheme.** For a chart `g : yoneda U ⟶ G` presenting `yoneda U` as the base cha
 theorem isRepresentable_of_forall_mem_stable_isQuasiAffine
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hG : IsAlgebraicSpace B S hS G)
     {a c : BigFppfOver B S hS} (π : G ⟶ yoneda.obj a) (q : c ⟶ a)
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ G} {ρ : yoneda.obj U ⟶ yoneda.obj c}
     (sqg : IsPullback g ρ π (yoneda.map q))
     {D : BigFppfOver B S hS} {π₁ π₂ : D ⟶ U}
     (sqD : IsPullback (yoneda.map π₁) (yoneda.map π₂) g g)
-    (hπ₁ : QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁))
+    (hπ₁ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁))
     (H : ∀ y : (BigFppfOver.toScheme B S hS).obj U,
       ∃ T : ((BigFppfOver.toScheme B S hS).obj U).Opens, y ∈ T ∧
         (BigFppfOver.toScheme B S hS).map π₂ ''
@@ -112,11 +114,11 @@ theorem isRepresentable_of_forall_mem_stable_isQuasiAffine
       ⟨hi.base_open.isEmbedding.isCompact_iff.2 (by rwa [Set.image_univ])⟩
     have _ := hTqa
     have hrange' : Set.range ((BigFppfOver.toScheme B S hS).map i) ⊆ Set.range T.ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact hsub
     have hbqa : ((BigFppfOver.toScheme B S hS).obj b).IsQuasiAffine :=
-      Scheme.IsQuasiAffine.of_isImmersion
-        (IsOpenImmersion.lift T.ι ((BigFppfOver.toScheme B S hS).map i) hrange')
+      AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion
+        (AlgebraicGeometry.IsOpenImmersion.lift T.ι ((BigFppfOver.toScheme B S hS).map i) hrange')
     have _ := hc
     exact isRepresentable_openSubspaceOfPoints_of_isQuasiAffineHom_chart hG.isSheaf π q hqs hqe
       sqg hsqb ((isQuasiAffineHom_iff_isQuasiAffine _).2 hbqa)
@@ -130,7 +132,7 @@ theorem isRepresentable_of_forall_mem_stable_isQuasiAffine
   obtain ⟨μ, hμ, hbound⟩ := exists_lt_cutoff_size_le_of_isOpenSubspace B S hS hG
   have hι : Cardinal.mk ι < B.cutoff :=
     (Cardinal.mk_subtype_le _).trans_lt
-      (((BigFppfOver.toScheme B S hS).obj U).mk_affineOpens_le_size.trans_lt U.left.property)
+      ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj U)).trans_lt U.left.property)
   -- the affine pieces cover the chart
   have hcovU : ⋃ A : ι, (A.val.val : Set ((BigFppfOver.toScheme B S hS).obj U)) = Set.univ := by
     refine Set.eq_univ_of_forall fun y => ?_
@@ -156,3 +158,4 @@ theorem isRepresentable_of_forall_mem_stable_isQuasiAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -94,8 +94,8 @@ section Punctual
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Finite k] {X Z V : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
-  [IsAlgClosure k kbar] (iZ : Z ⟶ X) [IsClosedImmersion iZ] [IsReduced Z] [IsFinite (iZ ≫ f)]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  [IsAlgClosure k kbar] (iZ : Z ⟶ X) [IsClosedImmersion iZ] [AlgebraicGeometry.IsReduced Z] [IsFinite (iZ ≫ f)]
   (jV : V ⟶ X) [IsOpenImmersion jV] (hij : Set.range jV.base = (Set.range iZ.base)ᶜ)
   (y : X) (hy : y ∈ Set.range iZ.base) [Finite (X.residueField y)]
 

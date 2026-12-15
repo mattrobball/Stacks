@@ -46,25 +46,27 @@ is surjective.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of schemes surjective on stalks induces an isomorphism of residue fields. -/
-private theorem isIso_residueFieldMap_of_surjective_stalkMap {T Q : Scheme.{u}} (g : T ⟶ Q)
+private theorem isIso_residueFieldMap_of_surjective_stalkMap {T Q : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ Q)
     (hg : ∀ t, Function.Surjective (g.stalkMap t)) (t : T) :
     IsIso (g.residueFieldMap t) := by
   refine (ConcreteCategory.isIso_iff_bijective _).mpr
     ⟨(g.residueFieldMap t).hom.injective, ?_⟩
   refine Function.Surjective.of_comp (g := (Q.residue (g t)).hom) ?_
   change Function.Surjective (Q.residue (g t) ≫ g.residueFieldMap t).hom
-  rw [Scheme.residue_residueFieldMap]
+  rw [AlgebraicGeometry.Scheme.residue_residueFieldMap]
   exact IsLocalRing.residue_surjective.comp (hg t)
 
 /-- The morphism of residue-field objects of the site induced by a morphism surjective on
@@ -73,14 +75,14 @@ private theorem isIso_pointedResidueFieldMap_of_surjective_stalkMap
     {V W : BigFppfOver B S hS} (g : V ⟶ W)
     (hg : ∀ v, Function.Surjective (g.left.hom.stalkMap v))
     (v : V.left.obj) (w : W.left.obj) (hgv : g.left.hom v = w)
-    (hv : B.Contains (Spec (.of (V.left.obj.residueField v))))
-    (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) :
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v))))
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) :
     IsIso (pointedResidueFieldMap B S hS g v w hgv hv hw) := by
   have : IsIso (g.left.hom.residueFieldMap v) :=
     isIso_residueFieldMap_of_surjective_stalkMap g.left.hom hg v
   have : IsIso (B.inclusion.map ((Over.forget (B.obj hS)).map
       (pointedResidueFieldMap B S hS g v w hgv hv hw))) := by
-    change IsIso (Spec.map
+    change IsIso (AlgebraicGeometry.Spec.map
       ((W.left.obj.residueFieldCongr hgv).inv ≫ g.left.hom.residueFieldMap v))
     infer_instance
   have : IsIso ((Over.forget (B.obj hS)).map
@@ -93,7 +95,7 @@ private theorem toScheme_map_comp_apply {T Q R : BigFppfOver B S hS} (a : T ⟶ 
     (z : T.left.obj) : (a ≫ b).left.hom z = b.left.hom (a.left.hom z) := by
   change ((BigFppfOver.toScheme B S hS).map (a ≫ b)) z = _
   rw [Functor.map_comp]
-  exact Scheme.Hom.comp_apply _ _ z
+  exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z
 
 /-- The projection `V ×_X X' ⟶ V` of the base change of an elementary étale neighborhood along
 a closed immersion is a closed immersion of schemes, hence surjective on Zariski stalks. -/
@@ -120,7 +122,7 @@ theorem mono_residueFieldMap_comp_rep_fst {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤
   let p : W ⟶ V.scheme := hf.rep.snd V.toSpace
   let q : yoneda.obj W ⟶ X' := hf.rep.fst V.toSpace
   have hwsq : q ≫ f = yoneda.map p ≫ V.toSpace := hf.rep.w V.toSpace
-  have hwcont : B.Contains (Spec (.of (W.left.obj.residueField w))) :=
+  have hwcont : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w))) :=
     B.residueField_spec_contains W.left.property w
   let ν := pointedResidueFieldMap B S hS p w V.point hpw hwcont V.residueField_contained
   have hν : ν ≫ residueFieldMap B S hS V.scheme V.point V.residueField_contained =
@@ -230,3 +232,4 @@ theorem exists_elementaryEtaleNeighborhood_surjective_stalkMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

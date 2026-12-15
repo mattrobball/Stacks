@@ -46,15 +46,17 @@ affine chart only the finitely many `η` in the image contribute.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The sections of a product of sheaves of modules -/
 
@@ -65,9 +67,9 @@ theorem bijective_pi_val_app.{m, r, v', u'}
     {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
     {ι : Type m} (M : ι → SheafOfModules.{m} R) [HasProduct M] (U : Cᵒᵖ)
     [PreservesLimitsOfShape (Discrete ι)
-      (SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))] :
+      (_root_.SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))] :
     Function.Bijective fun t : (∏ᶜ M).val.obj U => fun i => (Pi.π M i).val.app U t := by
-  let E := SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U))
+  let E := _root_.SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U))
   let q := piComparison E M ≫ (Types.productIso fun i => E.obj (M i)).hom
   have hqbij : Function.Bijective q := ConcreteCategory.bijective_of_isIso q
   have hval : ∀ (t : (∏ᶜ M).val.obj U) (i : ι), q t i = (Pi.π M i).val.app U t := by
@@ -87,7 +89,7 @@ theorem bijective_app_of_bijective_pi.{m, r, v', u'}
     {ι : Type m} (M : ι → SheafOfModules.{m} R) [HasProduct M]
     {A : PresheafOfModules.{m} R.obj} (f : A ⟶ (∏ᶜ M).val) (U : Cᵒᵖ)
     [PreservesLimitsOfShape (Discrete ι)
-      (SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))]
+      (_root_.SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))]
     (h : Function.Bijective fun z : A.obj U =>
       fun i => (Pi.π M i).val.app U (PresheafOfModules.Hom.app f U z)) :
     Function.Bijective (PresheafOfModules.Hom.app f U) :=
@@ -95,7 +97,7 @@ theorem bijective_app_of_bijective_pi.{m, r, v', u'}
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj) {x : points B S hS X.obj}
     (hx : localRingDimension B S hS x = 0)
 
@@ -137,7 +139,7 @@ of modules receiving a locally bijective morphism from a presheaf is its sheafif
 theorem isIso_meromorphicSectionGenericPointComparisonPi
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso (P.meromorphicSectionGenericPointComparisonPi F) := by
   let : HasWeakSheafify (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1} :=
     moduleHasWeakSheafify.{u, u} B S hS X.obj
@@ -203,7 +205,7 @@ theorem isIso_meromorphicSectionGenericPointComparisonPi
         (P.genericPointMeromorphicModule ξ.property F)).val =>
       fun y => PresheafOfModules.Hom.app m (op W) y) h3) z
   -- the composite is bijective on the sections over an affine étale chart
-  have hgbij : ∀ W : SmallEtale B S hS X.obj, IsAffine (smallEtaleScheme B S hS X.obj W) →
+  have hgbij : ∀ W : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj W) →
       Function.Bijective (PresheafOfModules.Hom.app
         (eta ≫ (P.meromorphicSectionGenericPointComparisonPi F).val) (op W)) := by
     intro W hW
@@ -279,7 +281,7 @@ theorem isLocallyInjective_sigmaPiComparison_genericPointMeromorphicModule
     letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
     letI := P.hasCoproduct_genericPointMeromorphicModule F
     PresheafOfModules.IsLocallyInjective (meromorphicRingedSite B S hS X.obj X.property).J
-      (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+      (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
         SheafOfModules.uliftObj.{_, _, _, _, u + 1}
           (P.genericPointMeromorphicModule η.property F)).val := by
   let : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
@@ -289,9 +291,9 @@ theorem isLocallyInjective_sigmaPiComparison_genericPointMeromorphicModule
   exact Stacks.SheafOfModules.isLocallyInjective_of_comparison
     (fun η : CodimensionZeroPoints B S hS X.obj =>
       SheafOfModules.uliftObj.{_, _, _, _, u + 1} (P.genericPointMeromorphicModule η.property F))
-    (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
       SheafOfModules.uliftObj.{_, _, _, _, u + 1} (P.genericPointMeromorphicModule η.property F))
-    fun i j => ι_comp_sigmaPiComparison_comp_π _ i j
+    fun i j => CategoryTheory.Limits.ι_comp_sigmaPiComparison_comp_π _ i j
 
 /-- The comparison from the direct sum of the direct images to their product is surjective on
 the sections over an affine étale chart: only finitely many of the direct images have nonzero
@@ -302,7 +304,7 @@ theorem surjective_sigmaPiComparison_genericPointMeromorphicModule_app
     (F : Modules.{u, u} B S hS X.obj X.property) (A : AffineEtale B S hS X.obj) :
     letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
     letI := P.hasCoproduct_genericPointMeromorphicModule F
-    Function.Surjective ((sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    Function.Surjective ((CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
       SheafOfModules.uliftObj.{_, _, _, _, u + 1}
         (P.genericPointMeromorphicModule η.property F)).val.app
       (op ((AffineEtale.inclusion B S hS X.obj).obj A))) := by
@@ -312,9 +314,9 @@ theorem surjective_sigmaPiComparison_genericPointMeromorphicModule_app
   refine Stacks.SheafOfModules.exists_preimage_of_finite_support
     (fun η : CodimensionZeroPoints B S hS X.obj =>
       SheafOfModules.uliftObj.{_, _, _, _, u + 1} (P.genericPointMeromorphicModule η.property F))
-    (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
       SheafOfModules.uliftObj.{_, _, _, _, u + 1} (P.genericPointMeromorphicModule η.property F))
-    (fun i j => ι_comp_sigmaPiComparison_comp_π _ i j)
+    (fun i j => CategoryTheory.Limits.ι_comp_sigmaPiComparison_comp_π _ i j)
     (op ((AffineEtale.inclusion B S hS X.obj).obj A)) b
     (finite_codimensionZeroPoints_mem_range (X := X) hfin
       ((AffineEtale.inclusion B S hS X.obj).obj A) A.property).toFinset fun η hη => ?_
@@ -338,14 +340,14 @@ theorem isIso_sigmaPiComparison_genericPointMeromorphicModule
     (F : Modules.{u, u} B S hS X.obj X.property) :
     letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
     letI := P.hasCoproduct_genericPointMeromorphicModule F
-    IsIso (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    IsIso (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
       SheafOfModules.uliftObj.{_, _, _, _, u + 1}
         (P.genericPointMeromorphicModule η.property F)) := by
   let : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
   let := P.hasCoproduct_genericPointMeromorphicModule F
   have := P.isLocallyInjective_sigmaPiComparison_genericPointMeromorphicModule F
   have : PresheafOfModules.IsLocallySurjective (meromorphicRingedSite B S hS X.obj X.property).J
-      (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+      (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
         SheafOfModules.uliftObj.{_, _, _, _, u + 1}
           (P.genericPointMeromorphicModule η.property F)).val :=
     Stacks.PresheafOfModules.isLocallySurjective_of_surjective_of_isCoverDense _
@@ -387,11 +389,11 @@ theorem exists_codimensionZeroPresentation_isIso_meromorphicSectionComparison
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (hmono : HasMonomorphicCodimensionZeroPoints B S hS X.obj) :
     ∃ P : CodimensionZeroPresentation B S hS X.obj,
-      ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
+      ∀ F : Modules.{u, u} B S hS X.obj X.property, (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
         IsIso (P.meromorphicSectionGenericPointComparisonPi F) ∧
           letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
           letI := P.hasCoproduct_genericPointMeromorphicModule F
-          IsIso (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+          IsIso (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
             SheafOfModules.uliftObj.{_, _, _, _, u + 1}
               (P.genericPointMeromorphicModule η.property F)) := by
   obtain ⟨P⟩ := exists_codimensionZeroPresentation B S hS X.property hfin hmono
@@ -403,3 +405,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

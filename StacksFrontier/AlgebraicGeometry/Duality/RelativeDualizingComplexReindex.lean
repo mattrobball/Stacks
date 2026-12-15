@@ -34,22 +34,24 @@ is one of `a` with the same open, the same diagonal and the same first projectio
   projection as `D`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X T T₂ : Scheme.{u}} {h : X ⟶ T}
+variable {X T T₂ : AlgebraicGeometry.Scheme.{u}} {h : X ⟶ T}
 
 /-- The diagonal open `(W, ι₂, Δ)` of `h₂` built from a diagonal open `(W, ι, Δ)` of `h` and an
 open immersion `ι₂ : W ⟶ X ×_{T₂} X` with `Δ ≫ ι₂` the relative diagonal of `h₂`. -/
 abbrev withIota (D : DiagonalOpen h) {h₂ : X ⟶ T₂} (ι₂ : D.W ⟶ pullback h₂ h₂)
-    [IsOpenImmersion ι₂] (fac₂ : D.diag ≫ ι₂ = pullback.diagonal h₂) : DiagonalOpen h₂ where
+    [AlgebraicGeometry.IsOpenImmersion ι₂] (fac₂ : D.diag ≫ ι₂ = pullback.diagonal h₂) : DiagonalOpen h₂ where
   W := D.W
   ι := ι₂
   isOpenImmersion := inferInstance
@@ -76,7 +78,7 @@ theorem isIso_diagonalAction_iff_of_proj_eq (D : DiagonalOpen h)
   unfold diagonalAction
   constructor <;> intro h' <;> convert h' using 2
 
-variable {V : Scheme.{u}}
+variable {V : AlgebraicGeometry.Scheme.{u}}
 
 /-- `X ×_T X ≅ X ×_V X` for `h = a ≫ j` with `j : V ⟶ T` a monomorphism. -/
 def pullbackFactorIso (a : X ⟶ V) (j : V ⟶ T) [Mono j] (e : h = a ≫ j) :
@@ -116,3 +118,4 @@ theorem reindex_proj (D : DiagonalOpen h) (a : X ⟶ V) (j : V ⟶ T) [Mono j] (
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

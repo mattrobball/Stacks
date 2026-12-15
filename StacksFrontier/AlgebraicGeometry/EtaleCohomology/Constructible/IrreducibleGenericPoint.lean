@@ -45,21 +45,23 @@ defining property on an irreducible scheme.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The generic point of an irreducible scheme lies in the image of every universally open
 morphism with nonempty source.** The image is open because the morphism is, it is nonempty because
 the source is, and a nonempty open subset of an irreducible sober space contains its generic
 point. -/
 @[ega "I 7.1.10" "partial"]
-public theorem genericPoint_mem_range_of_universallyOpen {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [UniversallyOpen f] [IrreducibleSpace X] [Nonempty Y] :
+public theorem genericPoint_mem_range_of_universallyOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.UniversallyOpen f] [IrreducibleSpace X] [Nonempty Y] :
     genericPoint X ∈ Set.range f.base := by
   refine ((genericPoint_spec X).mem_open_set_iff f.isOpenMap.isOpen_range).2 ?_
   obtain ⟨y⟩ := ‹Nonempty Y›
@@ -71,8 +73,8 @@ of the source of a universally open morphism to it.**
 This is the form Stacks 09BG uses: a section of a subsheaf of a constant sheaf over an étale
 neighbourhood is locally constant, and the argument is run on the open subset of that neighbourhood
 where the section takes a prescribed value. -/
-public theorem genericPoint_mem_image_of_universallyOpen {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [UniversallyOpen f] [IrreducibleSpace X] (W : Y.Opens) (hW : (W : Set Y).Nonempty) :
+public theorem genericPoint_mem_image_of_universallyOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.UniversallyOpen f] [IrreducibleSpace X] (W : Y.Opens) (hW : (W : Set Y).Nonempty) :
     genericPoint X ∈ f.base '' (W : Set Y) := by
   refine ((genericPoint_spec X).mem_open_set_iff (f.isOpenMap _ W.is_open')).2 ?_
   obtain ⟨y, hy⟩ := hW
@@ -80,7 +82,7 @@ public theorem genericPoint_mem_image_of_universallyOpen {X Y : Scheme.{u}} (f :
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IrreducibleSpace S]
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [IrreducibleSpace S]
 
 /-- **Every nonempty object of the small étale site of an irreducible scheme covers the generic
 point.** The structure morphism of an object of the small étale site is étale, hence universally
@@ -108,3 +110,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

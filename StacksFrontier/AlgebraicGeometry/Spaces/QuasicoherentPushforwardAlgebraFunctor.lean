@@ -34,16 +34,18 @@ algebras.
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Functor
 
@@ -71,7 +73,7 @@ noncomputable def quasicoherentPushforwardAlgebraFunctor :
       exact isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS Z.hom
         (isQuasiCompact_of_isAffineHom' B S hS Z.hom.hom Z.left.property X.property hZ)
         (isQuasiSeparated_of_isAffineHom B S hS Z.hom.hom Z.left.property X.property hZ) _
-        (_root_.SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Z.left))
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Z.left))
 
 /-- Composed with the inclusion of the quasi-coherent algebras into all algebra sheaves,
 `AlgebraicGeometry.Space.quasicoherentPushforwardAlgebraFunctor` is
@@ -86,3 +88,4 @@ end Functor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

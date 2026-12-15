@@ -121,13 +121,13 @@ public theorem subsingleton_ext_succ_kernel (L : C) {X Y : C} (f : X ⟶ Y)
 
 end DimensionShift
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The module-valued functors on the `A`-algebras of the site, at the universe `u` of the site:
 the target of the affine-section functor `Stacks.Adequate.affineSectionsFunctor`. -/
 public abbrev siteModuleFunctors : Type (u + 1) :=
   AdequateFunctor.ModuleValuedFunctorOn.{u}
-    (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+    (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
 
 /-- **`R^p A(𝓕) = 0` from extension vanishing along a separating family.** For `U = Spec A`
 affine, an adequate `𝒪`-module `𝓕` and `p > 0`, the `p`-th right derived functor of the
@@ -175,17 +175,17 @@ public theorem isLinearlyAdequate_affineSections_of_adequateSeparatingFamily
     {L : (adequate.{u, u} B).FullSubcategory}
     (hL : adequateSeparatingFamily.{u, u} B (adequateComparisonEquivalence B) L) :
     AdequateFunctor.IsLinearlyAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       ((affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))).obj L.obj) := by
   obtain ⟨X, ⟨d⟩⟩ := hL
   let E := adequateComparisonEquivalence B
   let e : (affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))).obj (E.inverse.obj
       (AdequateFunctor.ofLinearPresentationSite_large.{u, u} (A : Type u) B.cutoff d)).obj ≅
       (AdequateFunctor.ofLinearPresentationSite_large.{u, u} (A : Type u) B.cutoff d).obj :=
-    (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι.mapIso (E.counitIso.app _)
+    (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι.mapIso (E.counitIso.app _)
   refine AdequateFunctor.IsLinearlyAdequate.of_iso ?_ e
   exact ⟨d.1, d.2.1, (AdequateFunctor.moduleExtensionFunctorOn.{u, u}
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).map d.2.2,
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map d.2.2,
     ⟨AdequateFunctor.presheafOfModulesUliftIso.{u, u} _ _⟩⟩
 
 /-- **`R^p A(𝓕) = 0` from extension vanishing on the algebras of the site.** For `U = Spec A`
@@ -197,9 +197,9 @@ public theorem isZero_rightDerived_affineAdequator_of_site
     [HasExt.{w} (siteModuleFunctors B)]
     (hS : ∀ X Y : siteModuleFunctors B,
       AdequateFunctor.IsLinearlyAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) X →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) X →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) Y →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) Y →
       ∀ p : ℕ, 0 < p → Subsingleton (Abelian.Ext.{w} (C := siteModuleFunctors B) X Y p))
     (F : (adequate.{u, u} B).FullSubcategory) (p : ℕ) (hp : 0 < p) :
     letI := adequate_isClosedUnderKernels.{u, u} B
@@ -219,17 +219,17 @@ into an adequate one vanishes: a class is the class of an extension, and the ext
 public theorem subsingleton_ext_one_siteModuleFunctors [HasExt.{w} (siteModuleFunctors B)]
     (X Y : siteModuleFunctors B)
     (hX : AdequateFunctor.IsLinearlyAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) X)
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) X)
     (hY : AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) Y) :
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) Y) :
     Subsingleton (Abelian.Ext.{w} (C := siteModuleFunctors B) X Y 1) := by
   have hsplit : AdequateFunctor.LinearlyAdequateSplitting.{u, u}
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) :=
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
     AdequateFunctor.linearlyAdequateSplitting_site.{u}
     (BigSite.aleph0_lt_cutoff_of_affine B) B.cutoff_isStrongPrelimit (A : Type u) B.base_mem
   refine subsingleton_of_forall_eq 0 fun x => ?_
   obtain ⟨E, i, p, hw, hS, rfl⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum (siteModuleFunctors B) X Y).1 x
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum (siteModuleFunctors B) X Y).1 x
   obtain ⟨r, hr⟩ := hsplit i p hw hS hY hX
   calc hS.extClass = hS.extClass.comp (Abelian.Ext.mk₀ (𝟙 Y)) (add_zero 1) := by simp
     _ = hS.extClass.comp (Abelian.Ext.mk₀ (i ≫ r)) (add_zero 1) := by rw [hr]
@@ -242,7 +242,7 @@ exact: it is extension of scalars to all algebras followed by restriction to the
 preserve finite colimits. -/
 public instance preservesFiniteColimits_moduleExtensionFunctorOn_site :
     PreservesFiniteColimits (AdequateFunctor.moduleExtensionFunctorOn.{u, u}
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))) :=
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))) :=
   comp_preservesFiniteColimits _ _
 
 /-- **Positive-degree `Ext` on the algebras of the site, from the module extensions.** In the
@@ -257,16 +257,16 @@ public theorem subsingleton_ext_siteModuleFunctors_of_moduleExtension
     [HasExt.{w} (siteModuleFunctors B)]
     (X : siteModuleFunctors B)
     (hX : AdequateFunctor.IsLinearlyAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) X)
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) X)
     (hcore : ∀ (M : ModuleCat.{u} A) (q : ℕ),
       Subsingleton (Abelian.Ext.{w} (C := siteModuleFunctors B) X
         ((AdequateFunctor.moduleExtensionFunctorOn.{u, u}
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj M) (q + 1)))
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M) (q + 1)))
     (Y : siteModuleFunctors B)
     (hY : AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) Y) (q : ℕ) :
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) Y) (q : ℕ) :
     Subsingleton (Abelian.Ext.{w} (C := siteModuleFunctors B) X Y (q + 1)) := by
-  let ι := AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff)
+  let ι := AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)
   let E := AdequateFunctor.moduleExtensionFunctorOn.{u, u} ι
   obtain ⟨M, N, f, ⟨e⟩⟩ := hY
   let eY : Y ≅ kernel (E.map f) :=

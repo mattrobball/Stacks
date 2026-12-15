@@ -40,7 +40,7 @@ compatibly with the two inclusions into `ℱ|_U`, and likewise for a complex of 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.SupportedSections
 open scoped AlgebraicGeometry
 

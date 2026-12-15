@@ -37,12 +37,14 @@ are affine and cover the new total space, and
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.TensorPowerTrivialize Stacks.GradedSections
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -56,7 +58,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 /-- **A section of a power of an invertible module pulls back**, along any morphism of schemes,
 to a section of the same power of the pulled back module, with nonvanishing locus the preimage
 (Stacks 0H78). -/
-theorem exists_powSections_pullback {Y Z : Scheme.{u}} (i : Y ⟶ Z) (L : Z.Modules)
+theorem exists_powSections_pullback {Y Z : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ Z) (L : Z.Modules)
     [Stacks.Ample.IsInvertibleModule Z L] {n : ℕ} (σ : powSections L n) :
     ∃ σ' : powSections (Stacks.AmpleLocallyClosed.pullbackModule i L) n,
       Stacks.AmpleFiniteAvoidance.nvOpen _ σ' = i ⁻¹ᵁ Stacks.AmpleFiniteAvoidance.nvOpen L σ := by
@@ -107,9 +109,9 @@ theorem exists_restrict_chart (X : CurveFamily B hZ) {T' Z : BigFppfOver B integ
     (W : ((BigFppfOver.toScheme B integerBase hZ).obj T').Opens) :
     ∃ (T'' Z'' : BigFppfOver B integerBase hZ) (π : T'' ⟶ T') (q'' : Z'' ⟶ T'') (g : Z'' ⟶ Z)
       (p'' : schemeSpace Z'' ⟶ X.total),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
       Set.range ((BigFppfOver.toScheme B integerBase hZ).map π) = W ∧
-      (IsAffineOpen W → IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T'')) ∧
+      (AlgebraicGeometry.IsAffineOpen W → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T'')) ∧
       IsPullback p'' (schemeSpaceMap q'') X.toBase (schemeSpaceMap (π ≫ φ)) ∧
       IsPullback ((BigFppfOver.toScheme B integerBase hZ).map g)
         ((BigFppfOver.toScheme B integerBase hZ).map q'')
@@ -127,8 +129,8 @@ theorem exists_restrict_chart (X : CurveFamily B hZ) {T' Z : BigFppfOver B integ
       (schemeSpaceMap (pullback.snd q π)) X.toBase (schemeSpaceMap (π ≫ φ)) := by
     rw [schemeSpaceMap_comp]
     exact (isPullback_schemeSpaceMap hsite).paste_horiz hpb
-  refine ⟨T'', pullback q π, π, pullback.snd q π, pullback.fst q π, _,
-    inferInstanceAs (IsOpenImmersion W.ι), Scheme.Opens.range_ι W, fun hW => hW, hsq,
+  refine ⟨T'', Limits.pullback q π, π, pullback.snd q π, pullback.fst q π, _,
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.ι), AlgebraicGeometry.Scheme.Opens.range_ι W, fun hW => hW, hsq,
     hsite.map T⟩
 
 end Charts
@@ -142,18 +144,18 @@ theorem hasTwoChartEtaleCovers : HasTwoChartEtaleCovers B hZ := by
   intro X hSa hSn s
   let T := BigFppfOver.toScheme B integerBase hZ
   obtain ⟨T', φ, het, ⟨u, rfl⟩, Z, p, q, hpb, L, hL, hamp⟩ := hasPolarizedChartAt B hZ X s
-  have : IsLocallyNoetherian (T.obj T') := LocallyOfFiniteType.isLocallyNoetherian (T.map φ)
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj T') := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map φ)
   -- restrict to an affine open around `u`
   obtain ⟨_, ⟨W₀, hW₀, rfl⟩, huW₀, -⟩ :=
     (T.obj T').isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ u) isOpen_univ
   obtain ⟨T₁, Z₁, π₁, q₁, g₁, p₁, hπ₁, hrange₁, haff₁, hpb₁, hsq₁⟩ :=
     exists_restrict_chart X φ q p hpb W₀
-  have : IsAffine (T.obj T₁) := haff₁ hW₀
-  have : Etale (T.map (π₁ ≫ φ)) := by rw [Functor.map_comp]; infer_instance
-  have : IsLocallyNoetherian (T.obj T₁) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map (π₁ ≫ φ))
-  have : IsProper (T.map q₁) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap hpb₁
-  have : Flat (T.map q₁) := X.flat_toScheme_map_of_isPullback hpb₁
+  have : AlgebraicGeometry.IsAffine (T.obj T₁) := haff₁ hW₀
+  have : AlgebraicGeometry.Etale (T.map (π₁ ≫ φ)) := by rw [Functor.map_comp]; infer_instance
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj T₁) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map (π₁ ≫ φ))
+  have : AlgebraicGeometry.IsProper (T.map q₁) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap hpb₁
+  have : AlgebraicGeometry.Flat (T.map q₁) := X.flat_toScheme_map_of_isPullback hpb₁
   obtain ⟨u₁, hu₁⟩ : u ∈ Set.range (T.map π₁) := by rw [hrange₁]; exact huW₀
   let L₁ := Stacks.AmpleLocallyClosed.pullbackModule (T.map g₁) L
   have hamp₁ : Stacks.RelativeAmple.IsRelativelyAmple (T.map q₁) L₁ :=
@@ -167,15 +169,15 @@ theorem hasTwoChartEtaleCovers : HasTwoChartEtaleCovers B hZ := by
   -- restrict to the basic open `D(f)`
   obtain ⟨T₂, Z₂, π₂, q₂, g₂, p₂, hπ₂, hrange₂, haff₂, hpb₂, hsq₂⟩ :=
     exists_restrict_chart X (π₁ ≫ φ) q₁ p₁ hpb₁ ((T.obj T₁).basicOpen f)
-  have : IsAffine (T.obj T₂) := haff₂ ((isAffineOpen_top _).basicOpen f)
-  have : Etale (T.map (π₂ ≫ π₁ ≫ φ)) := by rw [Functor.map_comp]; infer_instance
-  have : IsLocallyNoetherian (T.obj T₂) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map (π₂ ≫ π₁ ≫ φ))
-  have : IsProper (T.map q₂) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap hpb₂
-  have : Flat (T.map q₂) := X.flat_toScheme_map_of_isPullback hpb₂
+  have : AlgebraicGeometry.IsAffine (T.obj T₂) := haff₂ ((AlgebraicGeometry.isAffineOpen_top _).basicOpen f)
+  have : AlgebraicGeometry.Etale (T.map (π₂ ≫ π₁ ≫ φ)) := by rw [Functor.map_comp]; infer_instance
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj T₂) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map (π₂ ≫ π₁ ≫ φ))
+  have : AlgebraicGeometry.IsProper (T.map q₂) := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap hpb₂
+  have : AlgebraicGeometry.Flat (T.map q₂) := X.flat_toScheme_map_of_isPullback hpb₂
   obtain ⟨u₂, hu₂⟩ : u₁ ∈ Set.range (T.map π₂) := by rw [hrange₂]; exact huf
   -- the pulled back module and sections
-  have : IsOpenImmersion (T.map g₂) := MorphismProperty.of_isPullback hsq₂.flip hπ₂
+  have : AlgebraicGeometry.IsOpenImmersion (T.map g₂) := MorphismProperty.of_isPullback hsq₂.flip hπ₂
   let M := Stacks.AmpleLocallyClosed.pullbackModule (T.map g₂) L₁
   have hM : Stacks.Ample.IsAmple (T.obj Z₂) M :=
     (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple (T.map q₂) M).1
@@ -186,25 +188,26 @@ theorem hasTwoChartEtaleCovers : HasTwoChartEtaleCovers B hZ := by
     refine Opens.ext (Set.ext fun z => ⟨?_, fun hz => ?_⟩)
     · rintro ⟨y, rfl⟩
       change (T.map g₂ ≫ T.map q₁) y ∈ ((T.obj T₁).basicOpen f : Set (T.obj T₁))
-      rw [hsq₂.w, Scheme.Hom.comp_apply, ← hrange₂]
+      rw [hsq₂.w, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hrange₂]
       exact ⟨_, rfl⟩
     · obtain ⟨w, rfl⟩ : z ∈ Set.range (pullback.fst (T.map q₁) (T.map π₂)) := by
-        rw [Scheme.Pullback.range_fst, hrange₂]
+        rw [AlgebraicGeometry.Scheme.Pullback.range_fst, hrange₂]
         exact hz
       refine ⟨hsq₂.isoPullback.inv w, ?_⟩
-      rw [← hsq₂.isoPullback_inv_fst, Scheme.Hom.comp_apply]
-  have haffine : ∀ {V : (T.obj Z₁).Opens}, IsAffineOpen V → IsAffineOpen ((T.map g₂) ⁻¹ᵁ V) := by
+      rw [← hsq₂.isoPullback_inv_fst, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  have haffine : ∀ {V : (T.obj Z₁).Opens}, AlgebraicGeometry.IsAffineOpen V → AlgebraicGeometry.IsAffineOpen ((T.map g₂) ⁻¹ᵁ V) := by
     intro V hV
     rw [← (T.map g₂).isAffineOpen_iff_of_isOpenImmersion,
-      Scheme.Hom.image_preimage_eq_opensRange_inf, hrangeg, Scheme.preimage_basicOpen_top,
-      inf_comm, ← Scheme.basicOpen_res _ _ (homOfLE le_top).op]
+      AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, hrangeg, AlgebraicGeometry.Scheme.preimage_basicOpen_top,
+      inf_comm, ← AlgebraicGeometry.Scheme.basicOpen_res _ _ (homOfLE le_top).op]
     exact hV.basicOpen _
   refine ⟨T₂, Z₂, π₂ ≫ π₁ ≫ φ, q₂, p₂, inferInstance, ⟨u₂, ?_⟩, inferInstance, hpb₂, ?_⟩
-  · rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hu₂,
+  · rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hu₂,
       hu₁]
   refine exists_isGood_twoChartDatum (T.map q₂) M hM hn σ' τ' (hσ' ▸ haffine hσ)
     (hτ' ▸ haffine hτ) ?_
-  rw [hσ', hτ', ← Scheme.Hom.preimage_sup, eq_top_iff]
+  rw [hσ', hτ', ← AlgebraicGeometry.Scheme.Hom.preimage_sup, eq_top_iff]
   exact fun z _ => hcov (hrangeg.le ⟨z, rfl⟩)
 
 end AlgebraicGeometry.C1590Private
+end Stacks

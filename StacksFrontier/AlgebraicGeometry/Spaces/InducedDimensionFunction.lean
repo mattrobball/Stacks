@@ -41,25 +41,27 @@ on that chart. It descends to `|X|` along the generalizing surjection `|A| ⟶ |
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_InducedDimensionFunction
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_InducedDimensionFunction
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_InducedDimensionFunction B S hS).has_limit _
@@ -69,18 +71,18 @@ space and `δ` a dimension function on `|Y|`. If `X` is a decent algebraic space
 is locally of finite type, then `δ_X`, the value of `δ` at the image of a point plus the
 transcendence degree of the point over its image, is a dimension function on `|X|`. -/
 @[stacks 0EDN]
-theorem exists_dimensionFunction_inducedDimensionValue (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_dimensionFunction_inducedDimensionValue (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hYdec : IsDecentSpace B S hS Y)
-    (hYN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
-    (hYcat : IsUniversallyCatenary B S hS Y) (δ : DimensionFunction (points B S hS Y))
+    (hYN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
+    (hYcat : IsUniversallyCatenary B S hS Y) (δ : TopologicalSpace.DimensionFunction (points B S hS Y))
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f) :
-    ∃ d : DimensionFunction (points B S hS X), ∀ x : points B S hS X,
+    ∃ d : TopologicalSpace.DimensionFunction (points B S hS X), ∀ x : points B S hS X,
       d x = inducedDimensionValue B S hS δ f x := by
   classical
   obtain ⟨U, φ, hφs, hφe, hUN⟩ := hYN
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUN
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUN
   obtain ⟨dU, hdU⟩ := exists_dimensionFunction_comp_chart B S hS hφs hφe hY hYdec hYcat δ hUN
   have hUcat := isUniversallyCatenary_chart_of_isUniversallyCatenary B S hS hY hYcat U φ
     (isEtale_of_presheaf_etale B S hS hφe)
@@ -90,7 +92,7 @@ theorem exists_dimensionFunction_inducedDimensionValue (B : BigFppfSite.{u}) (S 
   obtain ⟨A, α, hαs, hαe⟩ := hX'.exists_atlas
   have := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have := isMultiplicative_presheaf_etale B S hS
   have hfst := MorphismProperty.of_isPullback (IsPullback.of_hasPullback f φ).flip hφe
@@ -100,7 +102,7 @@ theorem exists_dimensionFunction_inducedDimensionValue (B : BigFppfSite.{u}) (S 
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
   have hcomm : yoneda.map τ ≫ φ = a ≫ f := by
     rw [hτ, Category.assoc, ← pullback.condition, ← Category.assoc]
-  have hτlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map τ) :=
+  have hτlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map τ) :=
     hf A U a φ τ hae hφe hcomm
   /- Stacks 02JW on the chart. -/
   obtain ⟨dA, hdA⟩ := Stacks.Chow.relativeDimension_isDimensionFunction hUcat dU
@@ -110,7 +112,7 @@ theorem exists_dimensionFunction_inducedDimensionValue (B : BigFppfSite.{u}) (S 
     (surjective_iff_surjective_pointsMap B S hS _ hX' A α).mp hαs
   have hφsurj : Function.Surjective (pointsMap B S hS (yoneda.obj U) φ) :=
     (surjective_iff_surjective_pointsMap B S hS Y hY U φ).mp hφs
-  have hfstsurj : Function.Surjective (pointsMap B S hS (pullback f φ) (pullback.fst f φ)) := by
+  have hfstsurj : Function.Surjective (pointsMap B S hS (Limits.pullback f φ) (pullback.fst f φ)) := by
     intro z
     obtain ⟨v, hv⟩ := hφsurj (pointsMap B S hS X f z)
     obtain ⟨w, hw, -⟩ := exists_point_of_isPullback_presheaf B S hS
@@ -119,7 +121,7 @@ theorem exists_dimensionFunction_inducedDimensionValue (B : BigFppfSite.{u}) (S 
   have hasurj : Function.Surjective (pointsMap B S hS (yoneda.obj A) a) := by
     rw [ha, pointsMap_comp]
     exact hfstsurj.comp hαsurj
-  refine exists_dimensionFunction_of_generalizingMap
+  refine TopologicalSpace.exists_dimensionFunction_of_generalizingMap
     ((continuous_pointsMap B S hS a).comp (schemePointsHomeomorph B S hS A).symm.continuous)
     (hasurj.comp (schemePointsHomeomorph B S hS A).symm.surjective)
     (((schemePointsHomeomorph B S hS A).symm.isOpenEmbedding.generalizingMap).comp
@@ -150,3 +152,4 @@ theorem exists_dimensionFunction_inducedDimensionValue (B : BigFppfSite.{u}) (S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

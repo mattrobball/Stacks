@@ -47,11 +47,11 @@ namespace AlgebraicGeometry.Scheme.Modules
 sheaf.** The canonical comparison map `𝒪_Y ⟶ f_*𝒪_X` of
 `AlgebraicGeometry.structureSheafToPushforward` is invertible as soon as `f` is, because on
 sections it is `f.app U` pushed along the forgetful functor to abelian groups. -/
-noncomputable def pushforwardUnitIsoOfIsIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitIsoOfIsIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
     SheafOfModules.unit.{u} Y.ringCatSheaf ≅
       (pushforward f).obj (SheafOfModules.unit.{u} X.ringCatSheaf) :=
-  @asIso _ _ _ _ (structureSheafToPushforward f)
-    (isIso_structureSheafToPushforward_of_isIso f)
+  @asIso _ _ _ _ (Stacks.AlgebraicGeometry.structureSheafToPushforward f)
+    (Stacks.AlgebraicGeometry.isIso_structureSheafToPushforward_of_isIso f)
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -77,7 +77,7 @@ noncomputable def pushforwardStructureSheafIsoOfOpensRangeEq {X W₁ W₂ : Sche
     ((Scheme.Modules.pushforwardComp
       (IsOpenImmersion.isoOfRangeEq j₂ j₁ (by simpa using hcoe)).hom j₁).app _).symm ≪≫
     (Scheme.Modules.pushforward j₁).mapIso
-      (Scheme.Modules.pushforwardUnitIsoOfIsIso
+      (AlgebraicGeometry.Scheme.Modules.pushforwardUnitIsoOfIsIso
         (IsOpenImmersion.isoOfRangeEq j₂ j₁ (by simpa using hcoe)).hom).symm
 
 /-- **Coherence of the direct image of a structure sheaf along an open immersion depends only on
@@ -92,10 +92,10 @@ have the same image, and coherence transports along
 theorem isCoherent_pushforward_structureSheaf_of_opensRange_eq {X W₁ W₂ : Scheme.{u}}
     (j₁ : W₁ ⟶ X) [IsOpenImmersion j₁] (j₂ : W₂ ⟶ X) [IsOpenImmersion j₂]
     (hr : j₁.opensRange = j₂.opensRange)
-    (h : ((Scheme.Modules.pushforward j₁).obj
-      (SheafOfModules.unit.{u} W₁.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward j₂).obj
-      (SheafOfModules.unit.{u} W₂.ringCatSheaf)).IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j₁).obj
+      (SheafOfModules.unit.{u} W₁.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j₂).obj
+      (SheafOfModules.unit.{u} W₂.ringCatSheaf))) :=
   have := h
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
     (pushforwardStructureSheafIsoOfOpensRangeEq j₁ j₂ hr)

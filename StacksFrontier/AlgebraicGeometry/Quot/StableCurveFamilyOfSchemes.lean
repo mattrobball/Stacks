@@ -55,54 +55,54 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains Stacks.AlgebraicGeometry.integerBase)
 
 /-- A morphism of schemes `p : X ⟶ S`, with `S` in the big fppf site, is a family of curves with
 the property `P` when it is flat, proper, locally of finite presentation, with fibres of local
 dimension at most one at every point, and the family of curves it defines has `P`. -/
-def IsCurveFamilyOfSchemesWith (P : ObjectProperty (CurveFamily B hZ)) {X S : Scheme.{u}}
+def _root_.Stacks.AlgebraicGeometry.IsCurveFamilyOfSchemesWith (P : ObjectProperty (Stacks.AlgebraicGeometry.CurveFamily B hZ)) {X S : Scheme.{u}}
     (p : X ⟶ S) (hS : B.Contains S) : Prop :=
   ∃ (hflat : Flat p) (hproper : IsProper p) (hlfp : LocallyOfFinitePresentation p)
-    (hfib : ∀ x, topologicalKrullDimAt (p.fiber (p x)) (p.asFiber x) ≤ 1),
-    P (curveFamilyOfFiberDimensionLE B hZ
-      (integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hS) hS p)
+    (hfib : ∀ x, Stacks.topologicalKrullDimAt (p.fiber (p x)) (p.asFiber x) ≤ 1),
+    P (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ
+      (Stacks.AlgebraicGeometry.integerSiteMap B hZ (Stacks.AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hS) hS p)
       hflat hproper hlfp hfib)
 
 /-- A stable family of curves given by a morphism of schemes (Stacks 0E75): a morphism of
 schemes to a scheme of the big fppf site whose family of curves is stable. -/
-abbrev IsStableFamilyOfSchemes {X S : Scheme.{u}} (p : X ⟶ S) (hS : B.Contains S) : Prop :=
-  IsCurveFamilyOfSchemesWith B hZ (IsStableCurveFamily B hZ) p hS
+abbrev _root_.Stacks.AlgebraicGeometry.IsStableFamilyOfSchemes {X S : Scheme.{u}} (p : X ⟶ S) (hS : B.Contains S) : Prop :=
+  Stacks.AlgebraicGeometry.IsCurveFamilyOfSchemesWith B hZ (Stacks.AlgebraicGeometry.IsStableCurveFamily B hZ) p hS
 
 /-- A stable family of curves of genus `g` given by a morphism of schemes: a morphism of
 schemes to a scheme of the big fppf site whose family of curves `f` is stable with `R¹f_*𝒪_X`
 locally free of rank `g`. -/
-abbrev IsStableFamilyOfSchemesOfGenus (g : ℕ) {X S : Scheme.{u}} (p : X ⟶ S)
+abbrev _root_.Stacks.AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus (g : ℕ) {X S : Scheme.{u}} (p : X ⟶ S)
     (hS : B.Contains S) : Prop :=
-  IsCurveFamilyOfSchemesWith B hZ (IsStableCurveFamilyOfGenus B hZ g) p hS
+  Stacks.AlgebraicGeometry.IsCurveFamilyOfSchemesWith B hZ (Stacks.AlgebraicGeometry.IsStableCurveFamilyOfGenus B hZ g) p hS
 
 variable {B hZ}
 
 /-- A family of curves given by a morphism of schemes is proper. -/
-theorem IsCurveFamilyOfSchemesWith.isProper {P : ObjectProperty (CurveFamily B hZ)}
+theorem _root_.Stacks.AlgebraicGeometry.IsCurveFamilyOfSchemesWith.isProper {P : ObjectProperty (Stacks.AlgebraicGeometry.CurveFamily B hZ)}
     {X S : Scheme.{u}} {p : X ⟶ S} {hS : B.Contains S}
-    (h : IsCurveFamilyOfSchemesWith B hZ P p hS) : IsProper p :=
+    (h : Stacks.AlgebraicGeometry.IsCurveFamilyOfSchemesWith B hZ P p hS) : IsProper p :=
   h.2.1
 
 /-- A prestable family of curves given by a morphism of schemes is at-worst-nodal of relative
 dimension one. -/
-theorem IsCurveFamilyOfSchemesWith.isAtWorstNodalOfRelativeDimensionOne
-    {P : ObjectProperty (CurveFamily B hZ)} (hP : ∀ F, P F → IsPrestableCurveFamily B hZ F)
+theorem _root_.Stacks.AlgebraicGeometry.IsCurveFamilyOfSchemesWith.isAtWorstNodalOfRelativeDimensionOne
+    {P : ObjectProperty (Stacks.AlgebraicGeometry.CurveFamily B hZ)} (hP : ∀ F, P F → Stacks.AlgebraicGeometry.IsPrestableCurveFamily B hZ F)
     {X S : Scheme.{u}} {p : X ⟶ S} {hS : B.Contains S}
-    (h : IsCurveFamilyOfSchemesWith B hZ P p hS) : IsAtWorstNodalOfRelativeDimensionOne p := by
+    (h : Stacks.AlgebraicGeometry.IsCurveFamilyOfSchemesWith B hZ P p hS) : Stacks.AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p := by
   obtain ⟨_, _, _, _, hst⟩ := h
-  exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
-    isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget _).1 (hP _ hst).1
+  exact (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B Stacks.AlgebraicGeometry.integerBase hZ
+    Stacks.AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget _).1 (hP _ hst).1
 
 /-- A stable family of curves of genus `g` given by a morphism of schemes is a stable family of
 curves. -/
-theorem IsStableFamilyOfSchemesOfGenus.isStableFamilyOfSchemes {g : ℕ} {X S : Scheme.{u}}
-    {p : X ⟶ S} {hS : B.Contains S} (h : IsStableFamilyOfSchemesOfGenus B hZ g p hS) :
-    IsStableFamilyOfSchemes B hZ p hS := by
+theorem _root_.Stacks.AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus.isStableFamilyOfSchemes {g : ℕ} {X S : Scheme.{u}}
+    {p : X ⟶ S} {hS : B.Contains S} (h : Stacks.AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ g p hS) :
+    Stacks.AlgebraicGeometry.IsStableFamilyOfSchemes B hZ p hS := by
   obtain ⟨h₁, h₂, h₃, h₄, hst⟩ := h
   exact ⟨h₁, h₂, h₃, h₄, hst.1⟩
 
@@ -119,13 +119,13 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 /-- Let `C` be a smooth projective curve over the fraction field `K` of a discrete valuation ring
 `R` with `K = H⁰(C, 𝒪_C)`. If `C` is the generic fibre of a model `X ⟶ Spec R` which is a stable
 family of curves, then `C` has semistable reduction. -/
-theorem hasSemistableReduction_of_isStableFamilyOfSchemes (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (C_to_K : C ⟶ Spec (.of K)) [IsCurve K C_to_K] [Smooth C_to_K] (hC : IsProjective C_to_K)
+theorem hasSemistableReduction_of_isStableFamilyOfSchemes (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (C_to_K : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K C_to_K] [Smooth C_to_K] (hC : AlgebraicGeometry.IsProjective C_to_K)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop)]
     (h : ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsModel C_to_K p e ∧ IsStableFamilyOfSchemes B hZ p hR) :
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsModel C_to_K p e ∧ AlgebraicGeometry.IsStableFamilyOfSchemes B hZ p hR) :
     HasSemistableReduction R C_to_K hC := by
   obtain ⟨X, p, e, hmod, hst⟩ := h
   exact ⟨X, p, e, hmod, hst.isProper,

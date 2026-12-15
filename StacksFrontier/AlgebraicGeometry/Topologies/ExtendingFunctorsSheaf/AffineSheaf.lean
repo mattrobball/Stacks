@@ -17,15 +17,17 @@ of an affine object by affine opens (`isSheafForOpens_affineExtension`).
 * [Stacks Project, Tag 01Z4](https://stacks.math.columbia.edu/tag/01Z4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 variable {P : ObjectProperty (Over S)}
 
@@ -135,7 +137,7 @@ variable [Nonempty Λ] [IsDirectedOrder Λ]
 /-- **Every section of the extension over the limit of a presentation comes from a stage.** -/
 theorem exists_affineExtensionι_eq_of_isLimit
     (π : (Functor.const Λᵒᵖ).obj Y ⟶ D ⋙ (lfpPart P).ι) (hπ : IsLimit (Cone.mk Y π))
-    (haff : ∀ l, IsAffine (D.obj l).obj.left) (x : (affineExtension P F).obj (op Y)) :
+    (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) (x : (affineExtension P F).obj (op Y)) :
     ∃ (l : Λ) (y : (lfpRestriction P F).obj (op (D.obj (op l)))),
       affineExtensionι P F (D.obj (op l)) (π.app (op l)) y = x := by
   obtain ⟨l, y, hy⟩ := exists_affineExtensionι_eq (Cone.mk Y π) hπ (Iso.refl Y) haff x
@@ -148,7 +150,7 @@ theorem exists_affineExtensionι_eq_of_isLimit
 later stage.** -/
 theorem exists_map_eq_of_affineExtensionι_eq_of_isLimit
     (π : (Functor.const Λᵒᵖ).obj Y ⟶ D ⋙ (lfpPart P).ι) (hπ : IsLimit (Cone.mk Y π))
-    (haff : ∀ l, IsAffine (D.obj l).obj.left) {l : Λ}
+    (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) {l : Λ}
     (y y' : (lfpRestriction P F).obj (op (D.obj (op l))))
     (h : affineExtensionι P F (D.obj (op l)) (π.app (op l)) y
       = affineExtensionι P F (D.obj (op l)) (π.app (op l)) y') :
@@ -173,25 +175,25 @@ This is the application of Stacks 01Z4 in the proof of Stacks 0EUW: a finite aff
 of a directed inverse limit of affine schemes already comes from a finite stage. -/
 theorem exists_lfpPresentation_covering (hP2 : HasFinitePresentationAffines P)
     (X : Over S) (hX : IsAffineOverAffineOpen X) {ι : Type u} [Finite ι]
-    (V : ι → X.left.Opens) (hV : ⨆ i, V i = ⊤) (hVaff : ∀ i, IsAffineOpen (V i)) :
+    (V : ι → X.left.Opens) (hV : ⨆ i, V i = ⊤) (hVaff : ∀ i, AlgebraicGeometry.IsAffineOpen (V i)) :
     ∃ (Λ : Type u) (_ : PartialOrder Λ) (_ : OrderBot Λ) (_ : IsDirectedOrder Λ)
       (D : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory)
       (π : (Functor.const Λᵒᵖ).obj X ⟶ D ⋙ (lfpPart P).ι) (_ : IsLimit (Cone.mk X π))
-      (_ : ∀ l, IsAffine (D.obj l).obj.left)
+      (_ : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left)
       (W : ι → (D.obj (op (⊥ : Λ))).obj.left.Opens),
-      (⨆ i, W i = ⊤) ∧ (∀ i, IsAffineOpen (W i)) ∧
+      (⨆ i, W i = ⊤) ∧ (∀ i, AlgebraicGeometry.IsAffineOpen (W i)) ∧
         ∀ i, V i = (π.app (op (⊥ : Λ))).left ⁻¹ᵁ W i := by
   classical
   obtain ⟨Λ₀, _, _, _, D₀, c₀, hc₀, ci₀, haff₀⟩ := exists_lfpPresentation hP2 X hX
   have hcX : IsLimit (c₀.extend ci₀.inv) :=
     hc₀.ofIsoLimit (Cone.ext ci₀ (fun j => (Iso.hom_inv_id_assoc ci₀ (c₀.π.app j)).symm))
-  have hDaff₀ : ∀ l, IsAffine (((D₀ ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haff₀
+  have hDaff₀ : ∀ l, AlgebraicGeometry.IsAffine (((D₀ ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haff₀
   have hAffHom₀ : ∀ {i j : Λ₀ᵒᵖ} (f : i ⟶ j),
-      IsAffineHom (((D₀ ⋙ (lfpPart P).ι) ⋙ Over.forget S).map f) := by
+      AlgebraicGeometry.IsAffineHom (((D₀ ⋙ (lfpPart P).ι) ⋙ Over.forget S).map f) := by
     intro i j f
     have := hDaff₀ i
     have := hDaff₀ j
-    exact isAffineHom_of_isAffine _
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
   have hCS₀ : ∀ i : Λ₀ᵒᵖ, CompactSpace (((D₀ ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj i) := by
     intro i
     have := hDaff₀ i
@@ -203,7 +205,7 @@ theorem exists_lfpPresentation_covering (hP2 : HasFinitePresentationAffines P)
     infer_instance
   have hcsch : IsLimit ((Over.forget S).mapCone (c₀.extend ci₀.inv)) :=
     isLimitOfPreserves (Over.forget S) hcX
-  obtain ⟨l₀, W₀, hW₀cov, hW₀⟩ := Scheme.exists_isOpenCover_and_isAffine_of_finite
+  obtain ⟨l₀, W₀, hW₀cov, hW₀⟩ := AlgebraicGeometry.Scheme.exists_isOpenCover_and_isAffine_of_finite
     ((D₀ ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone (c₀.extend ci₀.inv))
     hcsch V hV hVaff
   have hdir : IsDirectedOrder ↥(Set.Ici l₀.unop) := isDirectedOrder_Ici l₀.unop
@@ -251,7 +253,7 @@ variable {F : P.FullSubcategoryᵒᵖ ⥤ Type (max w (u + 1))} {Λ : Type u} [P
 later stage**, with the later stage given by an inequality of indices. -/
 theorem exists_le_map_eq_of_affineExtensionι_eq
     (π : (Functor.const Λᵒᵖ).obj Y ⟶ D ⋙ (lfpPart P).ι) (hπ : IsLimit (Cone.mk Y π))
-    (haff : ∀ l, IsAffine (D.obj l).obj.left) {l : Λ}
+    (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) {l : Λ}
     (y y' : (lfpRestriction P F).obj (op (D.obj (op l))))
     (h : affineExtensionι P F (D.obj (op l)) (π.app (op l)) y
       = affineExtensionι P F (D.obj (op l)) (π.app (op l)) y') :
@@ -277,14 +279,14 @@ theorem isSheafForOpens_affineExtension (hP1 : HasAffineOpens P)
     (hP2 : HasFinitePresentationAffines P) {F : P.FullSubcategoryᵒᵖ ⥤ Type (max w (u + 1))}
     (haF : IsZariskiSheafOnSubcategory P F) (X : Over S) (hX : IsAffineOverAffineOpen X)
     {ι : Type u} [Finite ι] (V : ι → X.left.Opens) (hV : ⨆ i, V i = ⊤)
-    (hVaff : ∀ i, IsAffineOpen (V i)) :
+    (hVaff : ∀ i, AlgebraicGeometry.IsAffineOpen (V i)) :
     IsSheafForOpens (affineExtension P F) X V := by
   classical
   obtain ⟨Λ, _, _, _, D, π, hπ, haff, W, hWcov, hWaff, hVW⟩ :=
     exists_lfpPresentation_covering hP2 X hX V hV hVaff
   have hVeq : V = fun i => (π.app (op (⊥ : Λ))).left ⁻¹ᵁ W i := funext hVW
   subst hVeq
-  have hbot : ∀ l : Λᵒᵖ, IsAffine (D.obj l).obj.left := haff
+  have hbot : ∀ l : Λᵒᵖ, AlgebraicGeometry.IsAffine (D.obj l).obj.left := haff
   choose Dj rj πj hπj haffj ej hrj1 hrj2 using fun i =>
     exists_openPresentation hP1 (Cone.mk X π) hπ haff (W i) (hWaff i)
   choose Djk rjk πjk hπjk haffjk ejk hrjk1 hrjk2 using fun (i k : ι) =>
@@ -318,7 +320,7 @@ theorem isSheafForOpens_affineExtension (hP1 : HasAffineOpens P)
     have h : ⨆ i, openAt (W i) l.unop
         = ((D ⋙ (lfpPart P).ι).map
             (homOfLE (bot_le : (⊥ : Λ) ≤ l.unop)).op).left ⁻¹ᵁ (⨆ i, W i) :=
-      (Scheme.Hom.preimage_iSup _ _).symm
+      (AlgebraicGeometry.Scheme.Hom.preimage_iSup _ _).symm
     rw [h, hWcov]
     simp
   have hstage : ∀ (l : Λᵒᵖ) (y : ∀ i, (lfpRestriction P F).obj (op ((Dj i).obj l))),
@@ -340,7 +342,7 @@ theorem isSheafForOpens_affineExtension (hP1 : HasAffineOpens P)
       (A₂ := fun i k => (lfpIncl P).obj ((Djk i k).obj l)) (fun i k => ejk i k l)
       (fun i k => hle i k l) (fun i k => hle' i k l)
       (fun i k => by
-        rw [hinf i k l, Scheme.Hom.preimage_inf, Scheme.Opens.ι_preimage_self, top_inf_eq])
+        rw [hinf i k l, AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Opens.ι_preimage_self, top_inf_eq])
       y (fun i k => hy i k)
     exact ⟨z, fun i => (hconv z i).trans (hz i),
       fun z' hz' => hzu z' (fun i => (hconv z' i).symm.trans (hz' i))⟩
@@ -517,3 +519,4 @@ theorem isSheafForOpens_affineExtension (hP1 : HasAffineOpens P)
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

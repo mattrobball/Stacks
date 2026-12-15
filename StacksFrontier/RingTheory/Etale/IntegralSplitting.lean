@@ -37,12 +37,14 @@ separable subextension is finiteness of `separableClosure`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u u₁ v w
 
 
 namespace Algebra
+open scoped _root_.Algebra
 
 
 private lemma maximal_fiber_prime
@@ -1455,3 +1457,4 @@ public theorem exists_etale_completeOrthogonalIdempotents_integral_isPurelyInsep
       rw [← hdlast1]
       exact hnoLast Q)
 end Algebra
+end Stacks

@@ -44,6 +44,7 @@ constant arrow at the point of the other factor.
 * [Stacks Project, Tag 0BEB](https://stacks.math.columbia.edu/tag/0BEB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,15 +52,16 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `f` induces an isomorphism of residue fields at the image of `z` in `X`, then the second
 projection of `pullback f g` induces an isomorphism of residue fields at `z`. -/
-lemma snd_residueFieldMap_isIso_of_fst {X Y S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ S) (z : (pullback f g : Scheme).carrier)
+lemma snd_residueFieldMap_isIso_of_fst {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ S) (z : (pullback f g : AlgebraicGeometry.Scheme).carrier)
     (hfx : IsIso (f.residueFieldMap (pullback.fst f g z))) :
     IsIso ((pullback.snd f g).residueFieldMap z) := by
-  let T : Scheme.Pullback.Triplet f g := Scheme.Pullback.Triplet.ofPoint z
-  let p := Scheme.Pullback.SpecOfPoint z
+  let T : AlgebraicGeometry.Scheme.Pullback.Triplet f g := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint z
+  let p := AlgebraicGeometry.Scheme.Pullback.SpecOfPoint z
   have : IsIso (f.residueFieldMap T.x) := hfx
   have : IsIso ((S.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x) := by infer_instance
   have : IsIso T.tensorInr := by
@@ -70,82 +72,82 @@ lemma snd_residueFieldMap_isIso_of_fst {X Y S : Scheme.{u}}
   let : Field T.tensor :=
     (MulEquiv.isField (Field.toIsField (Y.residueField T.y))
       (asIso T.tensorInr).symm.commRingCatIsoToRingEquiv.toMulEquiv).toField
-  have : IsOpenImmersion (Spec.map T.tensorInr) := by infer_instance
+  have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map T.tensorInr) := by infer_instance
   let q := T.SpecTensorTo
   have := Scheme.Pullback.isIso_residueFieldMap_specTensorTo_comp_residueFieldIso T p
   have : IsIso (q.residueFieldMap p) :=
-    IsIso.of_isIso_comp_right _ (Scheme.Spec.residueFieldIso T.tensor p).hom
+    IsIso.of_isIso_comp_right _ (AlgebraicGeometry.Scheme.Spec.residueFieldIso T.tensor p).hom
   have hptComp : (q ≫ pullback.snd f g) p =
-      (Spec.map T.tensorInr ≫ Y.fromSpecResidueField T.y) p := by
+      (AlgebraicGeometry.Spec.map T.tensorInr ≫ Y.fromSpecResidueField T.y) p := by
     rw [T.specTensorTo_snd]
   have hcomp : IsIso ((pullback.snd f g).residueFieldMap (q p) ≫ q.residueFieldMap p) := by
-    rw [← Scheme.residueFieldMap_comp, Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p,
-      Scheme.residueFieldMap_comp]
+    rw [← AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p,
+      AlgebraicGeometry.Scheme.residueFieldMap_comp]
     change IsIso ((Y.residueFieldCongr hptComp).hom ≫
-      (Y.fromSpecResidueField T.y).residueFieldMap ((Spec.map T.tensorInr) p) ≫
-      (Spec.map T.tensorInr).residueFieldMap p)
+      (Y.fromSpecResidueField T.y).residueFieldMap ((AlgebraicGeometry.Spec.map T.tensorInr) p) ≫
+      (AlgebraicGeometry.Spec.map T.tensorInr).residueFieldMap p)
     exact IsIso.comp_isIso' (Y.residueFieldCongr hptComp).isIso_hom
       (IsIso.comp_isIso' (isIso_residueFieldMap_fromSpecResidueField Y T.y
-        (Spec.map T.tensorInr p)) inferInstance)
+        (AlgebraicGeometry.Spec.map T.tensorInr p)) inferInstance)
   have := IsIso.of_isIso_comp_right ((pullback.snd f g).residueFieldMap (q p)) (q.residueFieldMap p)
-  rwa [Scheme.Pullback.SpecTensorTo_SpecOfPoint z] at this
+  rwa [AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint z] at this
 
 /-- If `g` induces an isomorphism of residue fields at the image of `z` in `Y`, then the first
 projection of `pullback f g` induces an isomorphism of residue fields at `z`. -/
-lemma fst_residueFieldMap_isIso_of_snd {X Y S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ S) (z : (pullback f g : Scheme).carrier)
+lemma fst_residueFieldMap_isIso_of_snd {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ S) (z : (pullback f g : AlgebraicGeometry.Scheme).carrier)
     (hgy : IsIso (g.residueFieldMap (pullback.snd f g z))) :
     IsIso ((pullback.fst f g).residueFieldMap z) := by
   have hpoint : pullback.fst g f ((pullbackSymmetry f g).hom z) = pullback.snd f g z :=
     congrArg (fun k : pullback f g ⟶ Y => k z) (pullbackSymmetry_hom_comp_fst f g)
   have hg' : IsIso (g.residueFieldMap (pullback.fst g f ((pullbackSymmetry f g).hom z))) := by
     rwa [hpoint]
-  rw [← pullbackSymmetry_hom_comp_snd f g, Scheme.residueFieldMap_comp]
+  rw [← pullbackSymmetry_hom_comp_snd f g, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' (snd_residueFieldMap_isIso_of_fst g f _ hg') inferInstance
 
 /-- Transport a tangent arrow on the first factor to the residue field of a
 point of the fibre product. -/
-noncomputable def firstFactorArrow {X Y S : Scheme.{u}}
+noncomputable def firstFactorArrow {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.fst f g).residueFieldMap z)]
     (v : DottedTangentArrow f (pullback.fst f g z)) :
-    Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ X :=
-  Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ X :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (dualNumberCongr
       (asIso ((pullback.fst f g).residueFieldMap z)).commRingCatIsoToRingEquiv).toRingHom) ≫ v.val
 
 /-- The constant arrow at the second point, over the residue field of the
 fibre-product point. -/
-noncomputable def secondConstantArrow {X Y S : Scheme.{u}}
+noncomputable def secondConstantArrow {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) :
-    Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ Y :=
+    AlgebraicGeometry.Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ Y :=
   dualNumberToBase ((pullback f g).residueField z) ≫
-    Spec.map ((pullback.snd f g).residueFieldMap z) ≫
+    AlgebraicGeometry.Spec.map ((pullback.snd f g).residueFieldMap z) ≫
       Y.fromSpecResidueField (pullback.snd f g z)
 
 /-- The constant arrow at the first point, over the residue field of the
 fibre-product point. -/
-noncomputable def firstConstantArrow {X Y S : Scheme.{u}}
+noncomputable def firstConstantArrow {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) :
-    Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ X :=
+    AlgebraicGeometry.Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ X :=
   dualNumberToBase ((pullback f g).residueField z) ≫
-    Spec.map ((pullback.fst f g).residueFieldMap z) ≫
+    AlgebraicGeometry.Spec.map ((pullback.fst f g).residueFieldMap z) ≫
       X.fromSpecResidueField (pullback.fst f g z)
 
 /-- Transport a tangent arrow on the second factor to the residue field of a
 point of the fibre product. -/
-noncomputable def secondFactorArrow {X Y S : Scheme.{u}}
+noncomputable def secondFactorArrow {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.snd f g).residueFieldMap z)]
     (v : DottedTangentArrow g (pullback.snd f g z)) :
-    Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ Y :=
-  Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (.of (DualNumber ((pullback f g).residueField z))) ⟶ Y :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (dualNumberCongr
       (asIso ((pullback.snd f g).residueFieldMap z)).commRingCatIsoToRingEquiv).toRingHom) ≫ v.val
 
 /-- The canonical linear product decomposition of tangent spaces, characterized by its
 two projection maps. -/
-structure TangentSpaceProductEquiv {X Y S : Scheme.{u}}
+structure TangentSpaceProductEquiv {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) where
   /-- The first projection induces an isomorphism of residue fields at `z`. -/
   fst_residueField_isIso : IsIso ((pullback.fst f g).residueFieldMap z)
@@ -218,14 +220,14 @@ structure TangentSpaceProductEquiv {X Y S : Scheme.{u}}
 `R ≃+* K`. -/
 lemma dualNumberToBase_natural {R K : Type u} [CommRing R] [CommRing K]
     (e : R ≃+* K) :
-    (Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) :
-        Spec (.of (DualNumber K)) ⟶ Spec (.of (DualNumber R))) ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap R (DualNumber R))) :
-          Spec (.of (DualNumber R)) ⟶ Spec (.of R)) =
-      (Spec.map (CommRingCat.ofHom (algebraMap K (DualNumber K))) :
-          Spec (.of (DualNumber K)) ⟶ Spec (.of K)) ≫
-        (Spec.map (CommRingCat.ofHom e.toRingHom) : Spec (.of K) ⟶ Spec (.of R)) := by
-  simp only [← Spec.map_comp]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) :
+        AlgebraicGeometry.Spec (.of (DualNumber K)) ⟶ AlgebraicGeometry.Spec (.of (DualNumber R))) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (DualNumber R))) :
+          AlgebraicGeometry.Spec (.of (DualNumber R)) ⟶ AlgebraicGeometry.Spec (.of R)) =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (DualNumber K))) :
+          AlgebraicGeometry.Spec (.of (DualNumber K)) ⟶ AlgebraicGeometry.Spec (.of K)) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of R)) := by
+  simp only [← AlgebraicGeometry.Spec.map_comp]
   have hRing : CommRingCat.ofHom (algebraMap R (DualNumber R)) ≫
       CommRingCat.ofHom (dualNumberCongr e).toRingHom =
       CommRingCat.ofHom e.toRingHom ≫
@@ -233,7 +235,7 @@ lemma dualNumberToBase_natural {R K : Type u} [CommRing R] [CommRing K]
     ext x
     · rfl
     · exact map_zero e
-  simpa only [Spec.map_comp] using congrArg Spec.map hRing
+  simpa only [AlgebraicGeometry.Spec.map_comp] using congrArg AlgebraicGeometry.Spec.map hRing
 
 /-- The first-component maps `R[ε] → R` are natural with respect to a ring isomorphism
 `R ≃+* K`. -/
@@ -246,7 +248,7 @@ private lemma dualNumberFstHom_natural {R K : Type u} [CommRing R] [CommRing K] 
 
 /-- The transported tangent arrow on the first factor lies over the base point of the fibre
 product in `S`. -/
-lemma firstFactorArrow_basePoint {X Y S : Scheme.{u}}
+lemma firstFactorArrow_basePoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.fst f g).residueFieldMap z)]
     (v : DottedTangentArrow f (pullback.fst f g z)) :
@@ -264,17 +266,17 @@ lemma firstFactorArrow_basePoint {X Y S : Scheme.{u}}
 
 /-- The canonical morphism from the residue field of a point of `pullback f g` to `S` through the
 second factor agrees with the one through the base. -/
-private lemma fromSpecResidueField_pullback_snd_comp {X Y S : Scheme.{u}}
+private lemma fromSpecResidueField_pullback_snd_comp {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) :
     (pullback f g).fromSpecResidueField z ≫ pullback.snd f g ≫ g =
-      Spec.map ((pullback.fst f g ≫ f).residueFieldMap z) ≫
+      AlgebraicGeometry.Spec.map ((pullback.fst f g ≫ f).residueFieldMap z) ≫
         S.fromSpecResidueField ((pullback.fst f g ≫ f) z) := by
   rw [← pullback.condition]
-  exact (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (pullback.fst f g ≫ f) z).symm
+  exact (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (pullback.fst f g ≫ f) z).symm
 
 /-- The transported tangent arrow on the second factor lies over the base point of the fibre
 product in `S`. -/
-lemma secondFactorArrow_basePoint {X Y S : Scheme.{u}}
+lemma secondFactorArrow_basePoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.snd f g).residueFieldMap z)]
     (v : DottedTangentArrow g (pullback.snd f g z)) :
@@ -289,17 +291,17 @@ lemma secondFactorArrow_basePoint {X Y S : Scheme.{u}}
   rw [← Category.assoc]
   simp only [hNat]
   have hProj :
-      Spec.map ((pullback.snd f g).residueFieldMap z) ≫
-          Spec.map (g.residueFieldMap (pullback.snd f g z)) ≫
+      AlgebraicGeometry.Spec.map ((pullback.snd f g).residueFieldMap z) ≫
+          AlgebraicGeometry.Spec.map (g.residueFieldMap (pullback.snd f g z)) ≫
           S.fromSpecResidueField (g (pullback.snd f g z)) =
         (pullback f g).fromSpecResidueField z ≫ pullback.snd f g ≫ g := by
-    rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g (pullback.snd f g z),
-      Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc (pullback.snd f g) z]
+    rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g (pullback.snd f g z),
+      AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc (pullback.snd f g) z]
   exact congrArg (fun k => dualNumberToBase ((pullback f g).residueField z) ≫ k)
     (hProj.trans (fromSpecResidueField_pullback_snd_comp f g z))
 
 /-- The constant arrow at the first point lies over the base point of the fibre product in `S`. -/
-lemma firstConstantArrow_basePoint {X Y S : Scheme.{u}}
+lemma firstConstantArrow_basePoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) :
     firstConstantArrow f g z ≫ f =
       dualNumberBasePoint (pullback.fst f g ≫ f) z := by
@@ -307,7 +309,7 @@ lemma firstConstantArrow_basePoint {X Y S : Scheme.{u}}
   simp
 
 /-- The constant arrow at the second point lies over the base point of the fibre product in `S`. -/
-lemma secondConstantArrow_basePoint {X Y S : Scheme.{u}}
+lemma secondConstantArrow_basePoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) :
     secondConstantArrow f g z ≫ g =
       dualNumberBasePoint (pullback.fst f g ≫ f) z := by
@@ -318,7 +320,7 @@ lemma secondConstantArrow_basePoint {X Y S : Scheme.{u}}
 
 /-- The transported tangent arrow on the first factor restricts on the closed point to the
 canonical morphism from the residue field of `z` composed with the first projection. -/
-lemma firstFactorArrow_closedPoint {X Y S : Scheme.{u}}
+lemma firstFactorArrow_closedPoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.fst f g).residueFieldMap z)]
     (v : DottedTangentArrow f (pullback.fst f g z)) :
@@ -327,20 +329,20 @@ lemma firstFactorArrow_closedPoint {X Y S : Scheme.{u}}
       (pullback f g).fromSpecResidueField z ≫ pullback.fst f g := by
   let e := (asIso ((pullback.fst f g).residueFieldMap z)).commRingCatIsoToRingEquiv
   have hClosed : dualNumberClosedPoint (pullback f g) z ≫
-      Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) =
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         dualNumberClosedPoint X (pullback.fst f g z) := by
     dsimp [dualNumberClosedPoint]
     simpa only [AlgHom.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe,
-      Spec.map_comp] using congrArg Spec.map (dualNumberFstHom_natural e)
+      AlgebraicGeometry.Spec.map_comp] using congrArg AlgebraicGeometry.Spec.map (dualNumberFstHom_natural e)
   calc
     _ = (dualNumberClosedPoint (pullback f g) z ≫
-        Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ v.val := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ v.val := by
           simp [firstFactorArrow]
-    _ = (Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         dualNumberClosedPoint X (pullback.fst f g z)) ≫ v.val := by
           rw [hClosed]
-    _ = Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         X.fromSpecResidueField (pullback.fst f g z) := by
           simp [v.property.1]
     _ = (pullback f g).fromSpecResidueField z ≫ pullback.fst f g := by
@@ -348,7 +350,7 @@ lemma firstFactorArrow_closedPoint {X Y S : Scheme.{u}}
 
 /-- The transported tangent arrow on the second factor restricts on the closed point to the
 canonical morphism from the residue field of `z` composed with the second projection. -/
-lemma secondFactorArrow_closedPoint {X Y S : Scheme.{u}}
+lemma secondFactorArrow_closedPoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.snd f g).residueFieldMap z)]
     (v : DottedTangentArrow g (pullback.snd f g z)) :
@@ -357,20 +359,20 @@ lemma secondFactorArrow_closedPoint {X Y S : Scheme.{u}}
       (pullback f g).fromSpecResidueField z ≫ pullback.snd f g := by
   let e := (asIso ((pullback.snd f g).residueFieldMap z)).commRingCatIsoToRingEquiv
   have hClosed : dualNumberClosedPoint (pullback f g) z ≫
-      Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) =
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         dualNumberClosedPoint Y (pullback.snd f g z) := by
     dsimp [dualNumberClosedPoint]
     simpa only [AlgHom.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe,
-      Spec.map_comp] using congrArg Spec.map (dualNumberFstHom_natural e)
+      AlgebraicGeometry.Spec.map_comp] using congrArg AlgebraicGeometry.Spec.map (dualNumberFstHom_natural e)
   calc
     _ = (dualNumberClosedPoint (pullback f g) z ≫
-        Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ v.val := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ v.val := by
           simp [secondFactorArrow]
-    _ = (Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         dualNumberClosedPoint Y (pullback.snd f g z)) ≫ v.val := by
           rw [hClosed]
-    _ = Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         Y.fromSpecResidueField (pullback.snd f g z) := by
           simp [v.property.1]
     _ = (pullback f g).fromSpecResidueField z ≫ pullback.snd f g := by
@@ -378,7 +380,7 @@ lemma secondFactorArrow_closedPoint {X Y S : Scheme.{u}}
 
 /-- The tangent arrow of the fibre product at `z` obtained by lifting the transported tangent
 arrows `v` and `w` of the two factors through the pullback. -/
-noncomputable def liftTangentPair {X Y S : Scheme.{u}}
+noncomputable def liftTangentPair {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.fst f g).residueFieldMap z)]
     [IsIso ((pullback.snd f g).residueFieldMap z)]
@@ -401,7 +403,7 @@ noncomputable def liftTangentPair {X Y S : Scheme.{u}}
     exact firstFactorArrow_basePoint f g z v
 
 /-- The tangent map of the first projection sends `liftTangentPair f g z v w` to `v`. -/
-lemma tangentMap_fst_liftTangentPair {X Y S : Scheme.{u}}
+lemma tangentMap_fst_liftTangentPair {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.fst f g).residueFieldMap z)]
     [IsIso ((pullback.snd f g).residueFieldMap z)]
@@ -412,20 +414,20 @@ lemma tangentMap_fst_liftTangentPair {X Y S : Scheme.{u}}
   apply Subtype.ext
   let e := (asIso ((pullback.fst f g).residueFieldMap z)).commRingCatIsoToRingEquiv
   let α := (dualNumberCongr e.symm).toRingHom
-  have hMap : Spec.map (CommRingCat.ofHom α) ≫
-      Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) = 𝟙 _ :=
+  have hMap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) = 𝟙 _ :=
     specMap_dualNumberCongr_symm_comp e
   rw [tangentMap_apply (pullback.fst f g)
     (pullback.fst f g ≫ f) f rfl z (liftTangentPair f g z v w) α
     (fun ⟨_, _⟩ => rfl) (fun ⟨_, _⟩ => rfl)]
   calc
-    _ = (Spec.map (CommRingCat.ofHom α) ≫
-          Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ v.val := by
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ v.val := by
             simp [liftTangentPair, firstFactorArrow, α]
     _ = v.val := by rw [hMap, Category.id_comp]
 
 /-- The tangent map of the second projection sends `liftTangentPair f g z v w` to `w`. -/
-lemma tangentMap_snd_liftTangentPair {X Y S : Scheme.{u}}
+lemma tangentMap_snd_liftTangentPair {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.fst f g).residueFieldMap z)]
     [IsIso ((pullback.snd f g).residueFieldMap z)]
@@ -436,21 +438,21 @@ lemma tangentMap_snd_liftTangentPair {X Y S : Scheme.{u}}
   apply Subtype.ext
   let e := (asIso ((pullback.snd f g).residueFieldMap z)).commRingCatIsoToRingEquiv
   let α := (dualNumberCongr e.symm).toRingHom
-  have hMap : Spec.map (CommRingCat.ofHom α) ≫
-      Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) = 𝟙 _ :=
+  have hMap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) = 𝟙 _ :=
     specMap_dualNumberCongr_symm_comp e
   rw [tangentMap_apply (pullback.snd f g)
     (pullback.fst f g ≫ f) g (pullback.condition).symm z (liftTangentPair f g z v w) α
     (fun ⟨_, _⟩ => rfl) (fun ⟨_, _⟩ => rfl)]
   calc
-    _ = (Spec.map (CommRingCat.ofHom α) ≫
-          Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ w.val := by
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) ≫ w.val := by
             simp [liftTangentPair, secondFactorArrow, α]
     _ = w.val := by rw [hMap, Category.id_comp]
 
 /-- The transport of the zero tangent arrow on the second factor is the constant arrow at the
 second point. -/
-lemma secondFactorArrow_zero {X Y S : Scheme.{u}}
+lemma secondFactorArrow_zero {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.snd f g).residueFieldMap z)] :
     secondFactorArrow f g z (0 : DottedTangentArrow g (pullback.snd f g z)) =
@@ -466,7 +468,7 @@ lemma secondFactorArrow_zero {X Y S : Scheme.{u}}
 
 /-- The transport of the zero tangent arrow on the first factor is the constant arrow at the
 first point. -/
-lemma firstFactorArrow_zero {X Y S : Scheme.{u}}
+lemma firstFactorArrow_zero {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso ((pullback.fst f g).residueFieldMap z)] :
     firstFactorArrow f g z (0 : DottedTangentArrow f (pullback.fst f g z)) =
@@ -483,66 +485,66 @@ lemma firstFactorArrow_zero {X Y S : Scheme.{u}}
 /-- The closed point `Spec K ⟶ Spec K[ε]` followed by the structure morphism
 `Spec K[ε] ⟶ Spec K` is the identity. -/
 lemma dualNumberClosedPoint_dualNumberToBase_spec (K : Type u) [CommRing K] :
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (TrivSqZeroExt.fstHom K K K).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap K (DualNumber K))) = 𝟙 (Spec (.of K)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (DualNumber K))) = 𝟙 (AlgebraicGeometry.Spec (.of K)) := by
   have hRing : CommRingCat.ofHom (algebraMap K (DualNumber K)) ≫
       CommRingCat.ofHom (TrivSqZeroExt.fstHom K K K).toRingHom =
       𝟙 (CommRingCat.of K) := by
     apply CommRingCat.hom_ext
     ext x
     simp
-  simpa only [Spec.map_comp, Spec.map_id] using congrArg Spec.map hRing
+  simpa only [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_id] using congrArg AlgebraicGeometry.Spec.map hRing
 
 /-- The constant arrow at the first point restricts on the closed point to the canonical
 morphism from the residue field of `z` composed with the first projection. -/
-lemma firstConstantArrow_closedPoint {X Y S : Scheme.{u}}
+lemma firstConstantArrow_closedPoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) :
     dualNumberClosedPoint (pullback f g) z ≫ firstConstantArrow f g z =
       (pullback f g).fromSpecResidueField z ≫ pullback.fst f g := by
   dsimp [firstConstantArrow, dualNumberClosedPoint,
     dualNumberToBase]
   calc
-    _ = (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom
           ((pullback f g).residueField z) ((pullback f g).residueField z)
           ((pullback f g).residueField z)).toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap ((pullback f g).residueField z)
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ((pullback f g).residueField z)
             (DualNumber ((pullback f g).residueField z))))) ≫
-          Spec.map ((pullback.fst f g).residueFieldMap z) ≫
+          AlgebraicGeometry.Spec.map ((pullback.fst f g).residueFieldMap z) ≫
           X.fromSpecResidueField (pullback.fst f g z) := by simp
-    _ = Spec.map ((pullback.fst f g).residueFieldMap z) ≫
+    _ = AlgebraicGeometry.Spec.map ((pullback.fst f g).residueFieldMap z) ≫
           X.fromSpecResidueField (pullback.fst f g z) := by
             rw [dualNumberClosedPoint_dualNumberToBase_spec, Category.id_comp]
-    _ = _ := Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
+    _ = _ := AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
       (pullback.fst f g) z
 
 /-- The constant arrow at the second point restricts on the closed point to the canonical
 morphism from the residue field of `z` composed with the second projection. -/
-lemma secondConstantArrow_closedPoint {X Y S : Scheme.{u}}
+lemma secondConstantArrow_closedPoint {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g)) :
     dualNumberClosedPoint (pullback f g) z ≫ secondConstantArrow f g z =
       (pullback f g).fromSpecResidueField z ≫ pullback.snd f g := by
   dsimp [secondConstantArrow, dualNumberClosedPoint,
     dualNumberToBase]
   calc
-    _ = (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom
           ((pullback f g).residueField z) ((pullback f g).residueField z)
           ((pullback f g).residueField z)).toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap ((pullback f g).residueField z)
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ((pullback f g).residueField z)
             (DualNumber ((pullback f g).residueField z))))) ≫
-          Spec.map ((pullback.snd f g).residueFieldMap z) ≫
+          AlgebraicGeometry.Spec.map ((pullback.snd f g).residueFieldMap z) ≫
           Y.fromSpecResidueField (pullback.snd f g z) := by simp
-    _ = Spec.map ((pullback.snd f g).residueFieldMap z) ≫
+    _ = AlgebraicGeometry.Spec.map ((pullback.snd f g).residueFieldMap z) ≫
           Y.fromSpecResidueField (pullback.snd f g z) := by
             rw [dualNumberClosedPoint_dualNumberToBase_spec, Category.id_comp]
-    _ = _ := Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
+    _ = _ := AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
       (pullback.snd f g) z
 
 /-- The tangent space of a fibre product at a pair of points rational over the same base point
 is the direct sum of the tangent spaces of the factors. The equivalence is induced by the
 projections. -/
 @[stacks 0BEB]
-noncomputable def tangentSpaceProductEquiv {X Y S : Scheme.{u}}
+noncomputable def tangentSpaceProductEquiv {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (z : ↑(pullback f g))
     [IsIso (f.residueFieldMap (pullback.fst f g z))]
     [IsIso (g.residueFieldMap (pullback.snd f g z))] :
@@ -586,8 +588,8 @@ noncomputable def tangentSpaceProductEquiv {X Y S : Scheme.{u}}
         have : IsIso (CommRingCat.ofHom α) := by
           rw [ConcreteCategory.isIso_iff_bijective]
           exact (dualNumberCongr e.symm).bijective
-        have : IsIso (Spec.map (CommRingCat.ofHom α)) := by infer_instance
-        exact (cancel_epi (Spec.map (CommRingCat.ofHom α))).1 hxy'
+        have : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α)) := by infer_instance
+        exact (cancel_epi (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α))).1 hxy'
       · let e := (asIso ((pullback.snd f g).residueFieldMap z)).commRingCatIsoToRingEquiv
         let α := (dualNumberCongr e.symm).toRingHom
         have hxy' : (T₂ x).val = (T₂ y).val := congrArg (fun p : B × C => p.2.val) hxy
@@ -603,8 +605,8 @@ noncomputable def tangentSpaceProductEquiv {X Y S : Scheme.{u}}
         have : IsIso (CommRingCat.ofHom α) := by
           rw [ConcreteCategory.isIso_iff_bijective]
           exact (dualNumberCongr e.symm).bijective
-        have : IsIso (Spec.map (CommRingCat.ofHom α)) := by infer_instance
-        exact (cancel_epi (Spec.map (CommRingCat.ofHom α))).1 hxy'
+        have : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α)) := by infer_instance
+        exact (cancel_epi (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α))).1 hxy'
     · intro p
       rcases p with ⟨v, w⟩
       refine ⟨liftTangentPair f g z v w, ?_⟩
@@ -640,3 +642,4 @@ noncomputable def tangentSpaceProductEquiv {X Y S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -93,10 +93,10 @@ variable {X}
 site of `V` to `V`. -/
 def smallEtaleComposeEtaleSiteTerminalIso (V : X.Etale) :
     letI : Etale V.hom := V.prop
-    (Scheme.Etale.smallEtaleCompose V.hom).obj (etaleSiteTerminal V.left) ≅ V :=
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose V.hom).obj (etaleSiteTerminal V.left) ≅ V :=
   letI : Etale V.hom := V.prop
   MorphismProperty.Over.isoMk (Iso.refl _) (by
-    rw [Scheme.Etale.smallEtaleCompose_obj_hom]
+    rw [AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_obj_hom]
     change 𝟙 _ ≫ V.hom = 𝟙 _ ≫ V.hom
     rfl)
 

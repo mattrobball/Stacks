@@ -24,8 +24,8 @@ This is the fourth part of `StacksFrontier.RingTheory.Smoothing.InseparableResid
 
 namespace Stacks.Smoothing
 
-open IsLocalRing MvPolynomial
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -619,7 +619,7 @@ theorem isEssentiallySmooth_quotient_of_flat {k A L : Type u} [Field k] [CommRin
     (hI : I = maximalIdeal A ^ n) (hJ : J = maximalIdeal L ^ n) :
     ∃ u : (A ⧸ I) →+* (L ⧸ J),
       (∀ a, u (Ideal.Quotient.mk I a) = Ideal.Quotient.mk J (algebraMap A L a)) ∧
-      u.IsEssentiallySmooth := by
+      (RingHom.IsEssentiallySmooth u) := by
   classical
   obtain ⟨u, hu, hflatu, hlocR, hlocQ, hmaxu, hlocu⟩ :=
     exists_quotient_flat_map_maximalIdeal_eq hmax hn hI hJ

@@ -49,9 +49,10 @@ algebraic spaces, and not an assertion of Stacks 02WW.
 * [Stacks Project, Tag 046P](https://stacks.math.columbia.edu/tag/046P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -144,7 +145,7 @@ theorem exists_etaleSiteRelation_of_chart (j : PreRelation R U)
   have hp' : IsPullback p₁ p₂ a₂ d₁ :=
     IsPullback.of_map_of_faithful (Over.forget Z) hR
   have hfin : IsPullback (prod.lift (p₁ ≫ a₁) (p₂ ≫ d₂)) (p₁ ≫ a₂) (prod.map g g) j := by
-    have h := isPullback_prodLift_of_isPullback ha' hd' hp'
+    have h := CategoryTheory.Limits.isPullback_prodLift_of_isPullback ha' hd' hp'
     have hj : (prod.lift j.target j.source : R ⟶ U ⨯ U) = j :=
       prod.hom_ext (by simp) (by simp)
     rwa [hj] at h
@@ -210,3 +211,4 @@ theorem exists_etaleSiteRelation_of_isAlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

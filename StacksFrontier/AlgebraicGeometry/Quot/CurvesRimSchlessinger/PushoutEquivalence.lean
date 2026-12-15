@@ -32,13 +32,15 @@ equivalence property deduced from that of Stacks 0D1J, the overlap comparisons, 
 `AlgebraicGeometry.curvePushoutEquivalence`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -56,8 +58,8 @@ private def categoricalPullbackMap_preimageIso
     (n : ∀ {X Y}, (N.obj X ≅ N.obj Y) → (X ≅ Y))
     (hn : ∀ {X Y} (e : N.obj X ≅ N.obj Y), N.map (n e).hom = e.hom)
     {X Y : CategoricalPullback F G}
-    (e : (CategoricalPullback.map F G L N M F' G' b.symm a).obj X ≅
-      (CategoricalPullback.map F G L N M F' G' b.symm a).obj Y) :
+    (e : (CategoryTheory.Limits.CategoricalPullback.map F G L N M F' G' b.symm a).obj X ≅
+      (CategoryTheory.Limits.CategoricalPullback.map F G L N M F' G' b.symm a).obj Y) :
     X ≅ Y := by
   let el : L.obj X.fst ≅ L.obj Y.fst := (CategoricalPullback.π₁ _ _).mapIso e
   let er : N.obj X.snd ≅ N.obj Y.snd := (CategoricalPullback.π₂ _ _).mapIso e
@@ -247,7 +249,7 @@ private def curvePullbackToProper
     (d : Space.ProperPushoutEquivalenceData B integerBase hZ
       (siteLiftMap B hZ i) (siteLiftMap B hZ f)
       (siteLiftMap B hZ g) (siteLiftMap B hZ h)) :=
-  CategoricalPullback.map _ _ (curveFiberToProper B hZ S) (curveFiberToProper B hZ T')
+  CategoryTheory.Limits.CategoricalPullback.map _ _ (curveFiberToProper B hZ S) (curveFiberToProper B hZ T')
     (curveFiberToProper B hZ T) _ _
     (curveBaseChangeProperIso B hZ i d.toOverlapFromT').symm
     (curveBaseChangeProperIso B hZ f d.toOverlapFromS)
@@ -515,14 +517,14 @@ private noncomputable def properPushoutData
     {T T' S S' : B.Schemes}
     (i : T ⟶ T') (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S')
     (hi : Stacks.Thickenings.IsThickening (B.inclusion.map i))
-    [IsAffineHom (B.inclusion.map f)]
+    [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)]
     (hsq : IsPushout (B.inclusion.map i) (B.inclusion.map f)
       (B.inclusion.map g) (B.inclusion.map h)) :
     Space.ProperPushoutEquivalenceData B integerBase hZ
       (siteLiftMap B hZ i) (siteLiftMap B hZ f)
       (siteLiftMap B hZ g) (siteLiftMap B hZ h) :=
   rs (siteLiftMap B hZ i) (siteLiftMap B hZ f) (siteLiftMap B hZ g) (siteLiftMap B hZ h)
-    hi (by change IsAffineHom (B.inclusion.map f); infer_instance) hsq
+    hi (by change AlgebraicGeometry.IsAffineHom (B.inclusion.map f); infer_instance) hsq
 
 /-- **Stacks 0D56 from Stacks 0D1J.** For a pushout of schemes along a thickening
 `i : T ⟶ T'` and an affine morphism `f : T ⟶ S`, the canonical restriction functor from the
@@ -535,7 +537,7 @@ noncomputable def curvePushoutEquivalence
     {T T' S S' : B.Schemes}
     (i : T ⟶ T') (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S')
     (hi : Stacks.Thickenings.IsThickening (B.inclusion.map i))
-    [IsAffineHom (B.inclusion.map f)]
+    [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)]
     (hsq : IsPushout (B.inclusion.map i) (B.inclusion.map f)
       (B.inclusion.map g) (B.inclusion.map h)) :
     CurvePushoutEquivalenceData B hZ i f g h := by
@@ -564,3 +566,4 @@ noncomputable def curvePushoutEquivalence
 end AlgebraicGeometry
 
 end
+end Stacks

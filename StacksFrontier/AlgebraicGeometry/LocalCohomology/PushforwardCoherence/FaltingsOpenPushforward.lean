@@ -139,12 +139,12 @@ Push the hypothesis forward along `b.inv`, which is an isomorphism and hence a f
 `g_* ℱ`. -/
 public theorem isCoherent_pushforward_of_transport (g : W ⟶ T) (g' : W' ⟶ T') (a : W ≅ W')
     (b : T ≅ T') (h : a.hom ≫ g' = g ≫ b.hom) (F : W.Modules) [IsLocallyNoetherian T]
-    (hF : ((Scheme.Modules.pushforward g').obj
-      ((Scheme.Modules.pushforward a.hom).obj F)).IsCoherent) :
-    ((Scheme.Modules.pushforward g).obj F).IsCoherent := by
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward g').obj
+      ((Scheme.Modules.pushforward a.hom).obj F)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward g).obj F)) := by
   have := hF
-  have h1 : ((Scheme.Modules.pushforward b.inv).obj ((Scheme.Modules.pushforward g').obj
-      ((Scheme.Modules.pushforward a.hom).obj F))).IsCoherent :=
+  have h1 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward b.inv).obj ((Scheme.Modules.pushforward g').obj
+      ((Scheme.Modules.pushforward a.hom).obj F)))) :=
     isCoherent_pushforward_of_isFinite b.inv _
   have := h1
   exact isCoherent_of_iso
@@ -171,18 +171,18 @@ at the primes outside `V(I)` as described in this module's documentation. -/
 public theorem isCoherent_pushforward_of_depth_immediate_spec {A : CommRingCat.{u}}
     [IsNoetherianRing A] (omega : DerivedCategory (ModuleCat.{u} A))
     (homega : Dualizing.IsDualizingComplex omega) (V : (Spec A).Opens)
-    (G : V.toScheme.Modules) [G.IsCoherent]
+    (G : V.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hdepth : ∀ (x : V.toScheme) (z : Spec A), z ∉ V →
-      IsImmediateSpecialization (V.ι.base x) z →
+      TopologicalSpace.IsImmediateSpecialization (V.ι.base x) z →
       (1 : ℕ∞) ≤ Module.depth (V.toScheme.presheaf.stalk x)
         (maximalIdeal (V.toScheme.presheaf.stalk x)) (G.presheaf.stalk x)) :
-    ((Scheme.Modules.pushforward V.ι).obj G).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj G)) := by
   obtain ⟨I, hIV, M, hMfin, ⟨e⟩⟩ := exists_ideal_eq_finiteModule_tilde_restrict_iso V G
   subst hIV
   have := hMfin
   have hdepth' : ∀ p q : PrimeSpectrum (ToType A),
       p ∉ PrimeSpectrum.zeroLocus (I : Set (ToType A)) →
-      q ∈ PrimeSpectrum.zeroLocus (I : Set (ToType A)) → IsImmediateSpecialization p q →
+      q ∈ PrimeSpectrum.zeroLocus (I : Set (ToType A)) → TopologicalSpace.IsImmediateSpecialization p q →
       (1 : ℕ∞) ≤ Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl (ToType M)) := by
@@ -205,8 +205,8 @@ public theorem isCoherent_pushforward_of_depth_immediate_spec {A : CommRingCat.{
         I.fg_of_isNoetherianRing M 1).toLinearEquiv
   have hcoh := (Stacks.LocalCohomology.finite_localCohomologyModule_one_iff_isCoherent_pushforward
     (ToType A) I M).mp hfin2
-  have : ((Scheme.Modules.pushforward (zeroLocusCompl I).ι).obj
-      ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent := hcoh
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (zeroLocusCompl I).ι).obj
+      ((tilde M).restrict (zeroLocusCompl I).ι))) := hcoh
   exact isCoherent_of_iso ((Scheme.Modules.pushforward (zeroLocusCompl I).ι).mapIso e.symm)
 
 /-! ### Faltings' criterion along an open immersion into an affine scheme -/
@@ -233,19 +233,19 @@ because an isomorphism is a finite morphism, so [Stacks, Tag 01Y6] applies to it
 public theorem isCoherent_pushforward_of_depth_immediate_isoSpec {A : CommRingCat.{u}}
     [IsNoetherianRing A] [IsLocallyNoetherian T] (g : W ⟶ T) [IsOpenImmersion g]
     (b : T ≅ Spec A) (omega : DerivedCategory (ModuleCat.{u} A))
-    (homega : Dualizing.IsDualizingComplex omega) (F : W.Modules) [F.IsCoherent]
+    (homega : Dualizing.IsDualizingComplex omega) (F : W.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdepth : ∀ (x : W) (z : T), z ∉ Set.range g.base →
-      IsImmediateSpecialization (g.base x) z →
+      TopologicalSpace.IsImmediateSpecialization (g.base x) z →
       (1 : ℕ∞) ≤ Module.depth (W.presheaf.stalk x) (maximalIdeal (W.presheaf.stalk x))
         (F.presheaf.stalk x)) :
-    ((Scheme.Modules.pushforward g).obj F).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward g).obj F)) := by
   have hsq : (Scheme.Hom.isoOpensRange (g ≫ b.hom)).hom ≫
       (Scheme.Hom.opensRange (g ≫ b.hom)).ι = g ≫ b.hom :=
     Scheme.Hom.isoOpensRange_hom_ι (g ≫ b.hom)
   refine isCoherent_pushforward_of_transport g (Scheme.Hom.opensRange (g ≫ b.hom)).ι
     (Scheme.Hom.isoOpensRange (g ≫ b.hom)) b hsq F ?_
-  have hGcoh : ((Scheme.Modules.pushforward
-      (Scheme.Hom.isoOpensRange (g ≫ b.hom)).hom).obj F).IsCoherent :=
+  have hGcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
+      (Scheme.Hom.isoOpensRange (g ≫ b.hom)).hom).obj F)) :=
     isCoherent_pushforward_of_isFinite (Scheme.Hom.isoOpensRange (g ≫ b.hom)).hom F
   have := hGcoh
   refine isCoherent_pushforward_of_depth_immediate_spec omega homega

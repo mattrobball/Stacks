@@ -55,18 +55,20 @@ site between it and the quotient stack of the realization.
 * [Stacks Project, Tag 0DTW](https://stacks.math.columbia.edu/tag/0DTW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Groupoids
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open EtaleLocalStructure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DU4.** Let `𝒳` be an algebraic stack over `S` which is quasi-DM (Stacks 050D) with
 separated diagonal `Δ_{𝒳/S}` (Stacks 04XB), and let `x ∈ |𝒳|` be a point at which the automorphism
@@ -95,23 +97,23 @@ theorem exists_etale_quotientStack_inducesIsomorphismAt (𝒳 : AlgebraicStacks.
       (∃ v, AlgebraicStacks.pointsMap B S hS g v = x ∧ InducesIsomorphismAt B S hS g v) ∧
       (IsRepresentableByAlgebraicSpaces B S hS g.hom.hom ∧ IsEtale B S hS g) ∧
       ∃ (G : GroupoidScheme S) (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-        (hP : B.Contains (pullback G.source G.target).left),
-        IsAffine G.objects.left ∧ IsAffine G.arrows.left ∧
-        IsFinite G.source.left ∧ Flat G.source.left ∧ LocallyOfFinitePresentation G.source.left ∧
-        IsFinite G.target.left ∧ Flat G.target.left ∧ LocallyOfFinitePresentation G.target.left ∧
+        (hP : B.Contains (Limits.pullback G.source G.target).left),
+        AlgebraicGeometry.IsAffine G.objects.left ∧ AlgebraicGeometry.IsAffine G.arrows.left ∧
+        AlgebraicGeometry.IsFinite G.source.left ∧ AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧
+        AlgebraicGeometry.IsFinite G.target.left ∧ AlgebraicGeometry.Flat G.target.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (quotientStack (G.realization B hS hU hR hP)).p 𝒰.val.val.p) := by
   obtain ⟨K, z, hz⟩ := exists_chartGroupoid 𝒳 hQ hΔ x
-  have : IsAffine K.groupoid.objects.left := K.isAffine_U
-  have : Flat K.groupoid.source.left := K.flat_s
-  have : Flat K.groupoid.target.left := K.flat_t
-  have : LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
-  have : LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
+  have : AlgebraicGeometry.IsAffine K.groupoid.objects.left := K.isAffine_U
+  have : AlgebraicGeometry.Flat K.groupoid.source.left := K.flat_s
+  have : AlgebraicGeometry.Flat K.groupoid.target.left := K.flat_t
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
   have : _root_.AlgebraicGeometry.IsSeparated K.groupoid.source.left := K.separated_s
   have : _root_.AlgebraicGeometry.IsSeparated K.groupoid.target.left := K.separated_t
-  have : LocallyOfFiniteType K.groupoid.source.left := K.lft_s
-  have : LocallyOfFiniteType K.groupoid.target.left := K.lft_t
-  have : LocallyQuasiFinite K.groupoid.source.left := K.lqf_s
+  have : AlgebraicGeometry.LocallyOfFiniteType K.groupoid.source.left := K.lft_s
+  have : AlgebraicGeometry.LocallyOfFiniteType K.groupoid.target.left := K.lft_t
+  have : AlgebraicGeometry.LocallyQuasiFinite K.groupoid.source.left := K.lqf_s
   have hfin := K.finite_stabilizer z (hz ▸ hAut)
   have hqf : ∀ r, quasiFiniteAt K.groupoid.source.left r :=
     (AlgebraicGeometry.forall_quasiFiniteAt_iff K.groupoid.source.left).mpr ⟨K.lft_s, K.lqf_s⟩
@@ -125,8 +127,8 @@ theorem exists_etale_quotientStack_inducesIsomorphismAt (𝒳 : AlgebraicStacks.
     GroupoidScheme.exists_isAffine_isSplitAt D B hS K.contains_objects K.contains_arrows
       K.contains_pullback (BigFppfSite.residueField_spec_contains B K.contains_objects D.u)
   let g : U'' ⟶ K.groupoid.objects := j ≫ R'.hom.mapObjects
-  have : Etale g.left := het
-  have : IsAffine U''.left := haff
+  have : AlgebraicGeometry.Etale g.left := het
+  have : AlgebraicGeometry.IsAffine U''.left := haff
   have hU'' : B.Contains U''.left :=
     BigFppfSite.contains_of_locallyOfFinitePresentation B g.left K.contains_objects
   let R := AlgebraicGeometry.GroupoidScheme.restrict K.groupoid g
@@ -170,13 +172,13 @@ theorem exists_etale_quotientStack_inducesIsomorphismAt (𝒳 : AlgebraicStacks.
     have hu : (eqToHom P'.objects_eq.symm).left.base
         ((eqToHom R.objects_eq.symm).left.base u'') =
           (eqToHom (P'.objects_eq.trans R.objects_eq).symm).left.base u'' := by
-      rw [← Scheme.Hom.comp_apply, ← Over.comp_left, eqToHom_trans]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, eqToHom_trans]
     have hx : GroupoidScheme.Hom.IsOverPoint B hS hPU hPR hPP
         ((eqToHom P'.objects_eq.symm).left.base ((eqToHom R.objects_eq.symm).left.base u''))
         p.base q.value := by
       intro τ
       have : Subsingleton ((Space.siteToOver B hS).obj p.base).left :=
-        inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
+        inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
       rw [hu, ← hz'', hz₀, Subsingleton.elim τ (IsLocalRing.closedPoint q.carrier)]
       rfl
     exact inducesIsomorphismAt_of_quotientStackMap_realization B S hS P'.inclusion hPU hPR hPP
@@ -187,3 +189,4 @@ theorem exists_etale_quotientStack_inducesIsomorphismAt (𝒳 : AlgebraicStacks.
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

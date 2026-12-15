@@ -111,7 +111,7 @@ so lives in `Type 0`.  It is obtained from `PreservesColimits` on the sheaf leve
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 

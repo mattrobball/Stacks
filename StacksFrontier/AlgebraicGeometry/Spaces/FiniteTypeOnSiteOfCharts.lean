@@ -34,15 +34,17 @@ each chart by its affine opens, which is
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The sections of a module of finite type on a chart over the étale charts cut out by the
 affine opens of that chart are finite.**  If the restriction of a quasi-coherent `𝒪_X`-module `M`
@@ -51,7 +53,7 @@ affine open `O` of that scheme the sections of `M` form a finite module over the
 chart: they are the sections of the restriction over `O`, which form a finite module by
 Stacks 01PB, the scalars of the two readings differing by `TopologicalSpace.Opens.topIso`. -/
 theorem moduleFinite_chartOpens_of_isFiniteType_restrictToChart
-    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : M.IsQuasicoherentOnSite) (A : SmallEtale B S
+    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S
         hS X.obj)
     (hA : (restrictToChart B S hS X.property M A).IsFiniteType) (O : (chartScheme A).affineOpens) :
     Module.Finite (chartRing B S hS X.obj X.property ((chartOpens B S hS A).obj O.val))
@@ -78,7 +80,7 @@ the sections of the module form a finite module, by
 `AlgebraicGeometry.Space.moduleFinite_chartOpens_of_isFiniteType_restrictToChart`, so the module
 is generated there by finitely many sections. -/
 theorem isFiniteTypeOnSite_of_isFiniteTypeOnCharts (M : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : M.IsQuasicoherentOnSite) (hft : IsFiniteTypeOnCharts B S hS X.property M) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite M)) (hft : IsFiniteTypeOnCharts B S hS X.property M) :
     SheafOfModules.IsFiniteTypeOnSite M := by
   refine ⟨fun U => ⟨ULift.{u + 1} ((chartScheme U).affineOpens),
     fun O => openChart B S hS X.obj U O.down.val,
@@ -94,7 +96,7 @@ theorem isFiniteTypeOnSite_of_isFiniteTypeOnCharts (M : Modules.{u, u} B S hS X.
 /-- **For a quasi-coherent module, finite type on the small étale site is finite type on
 charts.** -/
 theorem isFiniteTypeOnSite_iff_isFiniteTypeOnCharts (M : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : M.IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite M)) :
     SheafOfModules.IsFiniteTypeOnSite M ↔ IsFiniteTypeOnCharts B S hS X.property M :=
   ⟨isFiniteTypeOnCharts_of_isFiniteTypeOnSite B S hS X M hqc,
     isFiniteTypeOnSite_of_isFiniteTypeOnCharts B S hS X M hqc⟩
@@ -102,3 +104,4 @@ theorem isFiniteTypeOnSite_iff_isFiniteTypeOnCharts (M : Modules.{u, u} B S hS X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

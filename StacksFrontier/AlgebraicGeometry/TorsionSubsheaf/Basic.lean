@@ -91,7 +91,7 @@ lemma germ_smul (F : X.Modules) {U : X.Opens} (x : X) (hx : x ∈ U) (r : Γ(X, 
 at every point of its domain is a torsion element over the local ring there. This is
 condition (2) of [Stacks, Tag 0AXR] and the notion of [Stacks, Tag 0AVR]. -/
 @[ega "I 7.4.1" "partial"]
-def IsTorsionSection [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+def IsTorsionSection [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
     (s : Γ(F, U)) : Prop :=
   ∀ (x : X) (hx : x ∈ U), IsTorsionElement (R := X.presheaf.stalk x)
     (M := F.presheaf.stalk x) (F.presheaf.germ U x hx s)
@@ -99,7 +99,7 @@ def IsTorsionSection [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] {U : X.O
 /-- The torsion sections of `F` over an open `U` form a `Γ(X, U)`-submodule of `Γ(F, U)`: the
 product of two nonzero annihilators is a nonzero annihilator of the sum because the local rings
 of an integral scheme are domains. -/
-noncomputable def torsionSections [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+noncomputable def torsionSections [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (U : X.Opens) : Submodule Γ(X, U) Γ(F, U) where
   carrier := {s | IsTorsionSection F s}
   add_mem' := by
@@ -120,7 +120,7 @@ noncomputable def torsionSections [IsIntegral X] (F : X.Modules) [F.IsQuasicoher
 /-- A section of `F` over `U` lies in `torsionSections F U` exactly when it is a torsion
 section. -/
 @[simp]
-lemma mem_torsionSections_iff [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+lemma mem_torsionSections_iff [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     {U : X.Opens} (s : Γ(F, U)) :
     s ∈ torsionSections F U ↔ IsTorsionSection F s :=
   Iff.rfl
@@ -128,7 +128,7 @@ lemma mem_torsionSections_iff [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
 /-- The torsion sections of `F`, as a submodule of the underlying presheaf of modules of `F`:
 restricting a section does not change its germs, so torsion sections restrict to torsion
 sections. -/
-noncomputable def torsionPresheafSubmodule [IsIntegral X] (F : X.Modules)
+noncomputable def torsionPresheafSubmodule [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [F.IsQuasicoherent] : F.val.Submodule where
   obj U := torsionSections F U.unop
   map {_ Z} f := by
@@ -140,7 +140,7 @@ noncomputable def torsionPresheafSubmodule [IsIntegral X] (F : X.Modules)
 /-- **The torsion sections of `F` form a submodule sheaf of `F`.** Being torsion is a local
 condition: a germ at a point `x` of `U` is computed on any neighbourhood of `x` inside `U`, and
 a sieve covering `U` contains one. -/
-noncomputable def torsionSubsheaf [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
+noncomputable def torsionSubsheaf [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
     F.Submodule where
   toSubmodule := torsionPresheafSubmodule F
   isSheaf {Y} s hs := by
@@ -156,14 +156,14 @@ noncomputable def torsionSubsheaf [IsIntegral X] (F : X.Modules) [F.IsQuasicoher
 /-- The sections of the torsion subsheaf `torsionSubsheaf F` over an open `U` are precisely the
 torsion sections of `F` over `U`. -/
 @[simp]
-lemma mem_torsionSubsheaf_iff [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+lemma mem_torsionSubsheaf_iff [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (U : X.Opens) (s : Γ(F, U)) :
     s ∈ (torsionSubsheaf F).toSubmodule.obj (op U) ↔ IsTorsionSection F s :=
   Iff.rfl
 
 /-- The largest submodule sheaf of `F` all of whose sections are torsion, defined as the
 supremum of all of them. -/
-noncomputable def torsionSubmodule [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
+noncomputable def torsionSubmodule [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
     F.Submodule :=
   letI : CompleteLattice F.Submodule :=
     SheafOfModules.Submodule.instCompleteLattice
@@ -172,7 +172,7 @@ noncomputable def torsionSubmodule [IsIntegral X] (F : X.Modules) [F.IsQuasicohe
 
 /-- The supremum of the submodule sheaves of `F` with torsion sections is the submodule sheaf
 of torsion sections: the latter is both a member of that family and an upper bound for it. -/
-theorem torsionSubmodule_eq_torsionSubsheaf [IsIntegral X] (F : X.Modules)
+theorem torsionSubmodule_eq_torsionSubsheaf [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [F.IsQuasicoherent] : torsionSubmodule F = torsionSubsheaf F := by
   let _ : CompleteLattice F.Submodule :=
     SheafOfModules.Submodule.instCompleteLattice
@@ -183,7 +183,7 @@ theorem torsionSubmodule_eq_torsionSubsheaf [IsIntegral X] (F : X.Modules)
 
 /-- **The sections of the torsion submodule sheaf are precisely the torsion sections.** This is
 the sections description of [Stacks, Tag 0AXT]'s torsion subsheaf `F_tors ⊆ F`. -/
-theorem mem_torsionSubmodule_iff [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+theorem mem_torsionSubmodule_iff [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (U : X.Opens) (s : Γ(F, U)) :
     s ∈ (torsionSubmodule F).toSubmodule.obj (op U) ↔ IsTorsionSection F s := by
   rw [torsionSubmodule_eq_torsionSubsheaf]

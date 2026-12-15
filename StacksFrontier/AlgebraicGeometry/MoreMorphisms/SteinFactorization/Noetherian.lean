@@ -161,7 +161,7 @@ scheme is coherent.**  This is [Stacks, Tag 02O5] applied to `𝒪_X`, which is 
   ega "III 6.2.5" "special case",
   ega "III 6.7.9" "special case"]
 public theorem isCoherent_pushforward_structureSheaf :
-    ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))) :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _
 

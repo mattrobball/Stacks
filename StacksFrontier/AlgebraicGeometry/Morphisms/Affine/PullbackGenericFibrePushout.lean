@@ -125,7 +125,7 @@ square to be a pushout in `CommRingCat`, read as a pushout of algebras through
 `AlgebraicGeometry.tensorProductΓEquivOfIsPullback`; this form is the one a consumer needs when
 it has to compose the square with another one, since `Algebra.IsPushout.comp_iff` is stated for
 `Algebra.IsPushout`. -/
-theorem algebraIsPushout_appTop_of_isPullback (h : IsPullback fst snd b q) :
+theorem _root_.Stacks.AlgebraicGeometry.algebraIsPushout_appTop_of_isPullback (h : IsPullback fst snd b q) :
     letI : Algebra Γ(Y, ⊤) Γ(V, ⊤) := b.appTop.hom.toAlgebra
     letI : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
     letI : Algebra Γ(V, ⊤) Γ(U, ⊤) := fst.appTop.hom.toAlgebra

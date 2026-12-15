@@ -94,9 +94,9 @@ def comapNormalizationMap :
     LocallyOfFiniteType.isLocallyNoetherian D.subschemeι
   letI : IsLocallyNoetherian (D.comap f).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (D.comap f).subschemeι
-  normalizationSchemeMap (comapSubschemeMap f D)
-    (finite_irreducibleComponents_of_isCompact (D.comap f).subscheme)
-    (finite_irreducibleComponents_of_isCompact D.subscheme)
+  AlgebraicGeometry.normalizationSchemeMap (comapSubschemeMap f D)
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact (D.comap f).subscheme)
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact D.subscheme)
 
 /-- **Normalization commutes with étale localization of a divisor.** The normalization of the
 pullback of `D` along an étale chart is the fibre product of the normalization of `D` with the
@@ -108,8 +108,8 @@ theorem isPullback_comapNormalizationMap :
     LocallyOfFiniteType.isLocallyNoetherian D.subschemeι
   let : IsLocallyNoetherian (D.comap f).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (D.comap f).subschemeι
-  isPullback_normalizationSchemeMap_of_etale (comapSubschemeMap f D)
-    (finite_irreducibleComponents_of_isCompact D.subscheme)
+  AlgebraicGeometry.isPullback_normalizationSchemeMap_of_etale (comapSubschemeMap f D)
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact D.subscheme)
 
 end Stacks.Divisors
 

@@ -29,20 +29,22 @@ formally smooth, which is `AlgebraicGeometry.Space.formallySmooth_of_isSmooth_un
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Cardinal Limits Stacks.ChartedFunctor
+open _root_.CategoryTheory Opposite _root_.Cardinal Limits Stacks.ChartedFunctor
 
 universe u
 
 namespace AlgebraicGeometry.Space.OverAffine
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A ring map whose spectrum is étale and surjective is faithfully flat. -/
 lemma faithfullyFlat_of_etale_of_surjective {R A : CommRingCat.{u}} (φ : R ⟶ A)
-    (he : Etale (Spec.map φ)) (hs : Surjective (Spec.map φ)) : φ.hom.FaithfullyFlat :=
-  (flat_and_surjective_SpecMap_iff φ).1 ⟨inferInstance, hs⟩
+    (he : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map φ)) (hs : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ)) : φ.hom.FaithfullyFlat :=
+  (AlgebraicGeometry.flat_and_surjective_SpecMap_iff φ).1 ⟨inferInstance, hs⟩
 
 /-- **Lifting for the functors attached to smooth morphisms to affine objects.** Let `T'` be an
 affine object of the site, `X` an algebraic space and `p : X ⟶ h_{T'}` smooth. Every section of
@@ -55,7 +57,7 @@ formal smoothness of the chart; the functor satisfies descent and is separated a
 extensions because `X` is an fppf sheaf, and the torsor of lifts is trivialised by the exactness
 of the Čech complex of the tangent (`Stacks.ChartedFunctor.exists_lift_of_faithfullyFlat`). -/
 theorem chartedFunctor_exists_lift (T' : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (p : X ⟶ yoneda.obj T') (hp : IsSmooth B S hS p) (J : Ideal (baseAlg T').obj) (hJ : J ^ 2 = ⊥)
     (x : (chartedFunctor T' X p).obj (Stacks.ChartedFunctor.quot (baseAlg T') J)) :
@@ -91,3 +93,4 @@ theorem chartedFunctor_exists_lift (T' : BigFppfOver B S hS)
 end AlgebraicGeometry.Space.OverAffine
 
 end
+end Stacks

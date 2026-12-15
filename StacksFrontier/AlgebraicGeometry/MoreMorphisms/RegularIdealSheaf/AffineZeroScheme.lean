@@ -80,7 +80,7 @@ private theorem ker_subschemeι_app_comap_ofIdealTop_top (b : List Γ(Z, ⊤)) (
 immersion.** -/
 theorem isQuasiRegularImmersion_comap_ofIdealTop_of_isQuasiRegular (b : List Γ(Z, ⊤))
     (V : Z.Opens) (hV : IsAffineOpen V)
-    (h : IsQuasiRegular Γ(V.toScheme, ⊤) (b.map V.ι.appTop.hom)) :
+    (h : RingTheory.Sequence.IsQuasiRegular Γ(V.toScheme, ⊤) (b.map V.ι.appTop.hom)) :
     IsQuasiRegularImmersion
       ((Scheme.IdealSheafData.ofIdealTop (Ideal.ofList b)).comap V.ι).subschemeι := by
   have hVtop : IsAffineOpen (⊤ : V.toScheme.Opens) := @isAffineOpen_top V.toScheme hV

@@ -58,17 +58,19 @@ of an algebraic space are the supremum over points of their local values.
 * [Stacks Project, Tag 0AC9](https://stacks.math.columbia.edu/tag/0AC9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03K2**, packaged as a lifting property of the map on points. If every point of an
@@ -78,7 +80,7 @@ theorem generalizingMap_pointsMap_of_hasFiniteChartFibers (hX : IsAlgebraicSpace
     (hfib : HasFiniteChartFibersAtEveryPoint B S hS X) (U : BigFppfOver B S hS)
     (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ) :
     GeneralizingMap (pointsMap B S hS (yoneda.obj U) φ) := by
   intro u y huy
@@ -133,11 +135,12 @@ space over `S` agrees with the dimension of the space, as defined by étale sche
 theorem topologicalKrullDim_points_eq_dimension_of_isDecentSpace
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X) :
     topologicalKrullDim (points B S hS X) = dimension B S hS X hX := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim, dimension]
-  simp_rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim, dimension]
+  simp_rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   exact iSup_congr fun x ↦
     topologicalKrullDimAt_points_eq_dimensionAtPoint_of_isDecentSpace B S hS hX hdec x
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

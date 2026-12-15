@@ -67,9 +67,9 @@ def fgAddSubgroupCocone : Cocone (fgAddSubgroupDiagram M) where
 
 /-- An abelian group is the filtered colimit of its finitely generated subgroups. -/
 def isColimitFGAddSubgroupCocone : IsColimit (fgAddSubgroupCocone M) := by
-  have : ReflectsColimitsOfShape (FGAddSubgroup M) (forget AddCommGrpCat.{u + 1}) :=
+  have : ReflectsColimitsOfShape (FGAddSubgroup M) (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     reflectsColimitsOfShape_of_reflectsIsomorphisms
-  refine isColimitOfReflects (forget AddCommGrpCat.{u + 1})
+  refine isColimitOfReflects (CategoryTheory.forget AddCommGrpCat.{u + 1})
     (Types.FilteredColimit.isColimitOf _ _ (fun x ↦ ?_) (fun i j xi xj hij ↦ ?_))
   · let y : M := x
     refine ⟨⟨AddSubgroup.zmultiples y, (AddSubgroup.fg_iff _).2

@@ -54,6 +54,7 @@ it is Kolmogorov, and the unique point of an irreducible closed subset is its ge
 
 @[expose] public section
 
+namespace Stacks
 /-- A space is Hausdorff exactly when any two distinct points are separated by disjoint
 open sets. -/
 theorem t2Space_iff_stacks (X : Type*) [TopologicalSpace X] :
@@ -92,3 +93,4 @@ theorem sober_of_t2 (X : Type*) [TopologicalSpace X] [T2Space X] :
     T0Space X ∧ QuasiSober X :=
   ⟨inferInstance, quasiSober_of_t2 X⟩
 
+end Stacks

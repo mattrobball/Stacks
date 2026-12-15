@@ -57,44 +57,47 @@ essential surjectivity of one half of an equivalence of categories.
 * [Stacks Project, Tag 03L6](https://stacks.math.columbia.edu/tag/03L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u v' u' v'' u''
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-  (A : Type u') [Category.{v'} A]
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
+  (A : Type u') [CategoryTheory.Category.{v'} A]
 
 /-- **`HasSheafify` descends the tower of slice sites.** The iterated slice equivalence
 identifies the site `(J.over Y).over Z` with the site `J.over Z.left`, which is one level
 lower. -/
-theorem hasSheafify_over_over {Y : C} (Z : Over Y) [HasSheafify (J.over Z.left) A] :
-    HasSheafify ((J.over Y).over Z) A :=
-  Equivalence.hasSheafify ((J.over Y).over Z) (J.over Z.left) Z.iteratedSliceEquiv A
+theorem hasSheafify_over_over {Y : C} (Z : CategoryTheory.Over Y) [CategoryTheory.HasSheafify (J.over Z.left) A] :
+    CategoryTheory.HasSheafify ((J.over Y).over Z) A :=
+  CategoryTheory.Equivalence.hasSheafify ((J.over Y).over Z) (J.over Z.left) Z.iteratedSliceEquiv A
 
 /-- **`HasSheafCompose` descends the tower of slice sites.** -/
-theorem hasSheafCompose_over_over {B : Type u''} [Category.{v''} B] (F : A ⥤ B) {Y : C}
-    (Z : Over Y) [(J.over Z.left).HasSheafCompose F] :
+theorem hasSheafCompose_over_over {B : Type u''} [CategoryTheory.Category.{v''} B] (F : A ⥤ B) {Y : C}
+    (Z : CategoryTheory.Over Y) [(J.over Z.left).HasSheafCompose F] :
     ((J.over Y).over Z).HasSheafCompose F :=
-  Equivalence.hasSheafCompose ((J.over Y).over Z) (J.over Z.left) Z.iteratedSliceEquiv F
+  CategoryTheory.Equivalence.hasSheafCompose ((J.over Y).over Z) (J.over Z.left) Z.iteratedSliceEquiv F
 
 /-- **`WEqualsLocallyBijective` descends the tower of slice sites.** -/
 theorem wEqualsLocallyBijective_over_over {FA : A → A → Type*} {CA : A → Type*}
-    [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA] {Y : C} (Z : Over Y)
+    [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [CategoryTheory.ConcreteCategory A FA] {Y : C} (Z : CategoryTheory.Over Y)
     [(J.over Z.left).WEqualsLocallyBijective A] :
     ((J.over Y).over Z).WEqualsLocallyBijective A :=
   have : (Z.iteratedSliceEquiv.inverse.sheafPushforwardContinuous A
       (J.over Z.left) ((J.over Y).over Z)).EssSurj :=
-    inferInstanceAs (Functor.EssSurj (Equivalence.sheafCongr ((J.over Y).over Z)
+    inferInstanceAs (CategoryTheory.Functor.EssSurj (CategoryTheory.Equivalence.sheafCongr ((J.over Y).over Z)
       (J.over Z.left) Z.iteratedSliceEquiv A).functor)
-  GrothendieckTopology.WEqualsLocallyBijective.transport ((J.over Y).over Z) (J.over Z.left)
+  CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective.transport ((J.over Y).over Z) (J.over Z.left)
     Z.iteratedSliceEquiv.inverse
-    (Functor.IsDenseSubsite.coverPreserving (J.over Z.left) ((J.over Y).over Z)
+    (CategoryTheory.Functor.IsDenseSubsite.coverPreserving (J.over Z.left) ((J.over Y).over Z)
       Z.iteratedSliceEquiv.inverse)
 
 end CategoryTheory
 
 end
+end Stacks

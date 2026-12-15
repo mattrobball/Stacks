@@ -29,19 +29,21 @@ of `ε^*T` on the slice over `V` with this target.
   variables.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- The ring map `A ⟶ 𝒪(⊤)` along which `A` acts on global sections. -/
 def ρtop : A →+* ((O A B hX).obj.obj (op (top A B hX)) : RingCat) :=
-  ((SmallEtale.structureMap B (Spec A) hX).hom.app (op ⊤)).hom.comp (Scheme.ΓSpecIso A).inv.hom
+  ((SmallEtale.structureMap B (AlgebraicGeometry.Spec A) hX).hom.app (op ⊤)).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso A).inv.hom
 
 /-- The ring map `A ⟶ 𝒪(V)`: the ring map to `𝒪(⊤)` followed by restriction to `V`. -/
 def ρV (V : Site A B hX) : A →+* ((O A B hX).obj.obj (op V) : RingCat) :=
@@ -49,7 +51,7 @@ def ρV (V : Site A B hX) : A →+* ((O A B hX).obj.obj (op V) : RingCat) :=
 
 /-- The sections over `V` of an `𝒪_étale`-module, as an `A`-module along `ρ_V`. -/
 abbrev secA (V : Site A B hX) : Mod A B hX ⥤ ModuleCat.{u} A :=
-  SheafOfModules.evaluation (O A B hX) (op V) ⋙ ModuleCat.restrictScalars (ρV A B hX V)
+  _root_.SheafOfModules.evaluation (O A B hX) (op V) ⋙ ModuleCat.restrictScalars (ρV A B hX V)
 
 /-- On `secA V`, the element `a : A` acts on a section by `ρV a`. -/
 lemma secA_smul (V : Site A B hX) (H : Mod A B hX) (a : A) (x : (secA A B hX V).obj H) :
@@ -176,3 +178,4 @@ lemma sliceHomEquivA_comp_left {M M' : ModuleCat.{u} A} (H : Mod A B hX) (V : Si
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

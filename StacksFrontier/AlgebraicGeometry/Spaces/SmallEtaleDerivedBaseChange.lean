@@ -77,12 +77,14 @@ for algebraic spaces.
 * [Stacks Project, Tag 0DKH](https://stacks.math.columbia.edu/tag/0DKH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -102,7 +104,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheaves of modules on the small étale ringed topos of an algebraic space form a Grothendieck
 abelian category at the universe of the structure rings, in the spelling the derived direct
@@ -234,3 +236,4 @@ theorem smallEtaleDerivedBaseChangeMap_naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -170,7 +170,7 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 omit [HasDerivedCategory C] in
 /-- For `M` in degree zero and `k ≠ 0`, there are no nonzero maps `M[k] ⟶ M` in the homotopy
 category, for degree reasons. -/
-private theorem _root_.HomotopyCategory.subsingleton_singleFunctor_shift_hom (M : C) {k : ℤ}
+private theorem _root_.Stacks.HomotopyCategory.subsingleton_singleFunctor_shift_hom (M : C) {k : ℤ}
     (hk : k ≠ 0) :
     Subsingleton (((HomotopyCategory.singleFunctor C 0).obj M)⟦k⟧ ⟶
       (HomotopyCategory.singleFunctor C 0).obj M) := by
@@ -192,7 +192,7 @@ private theorem _root_.HomotopyCategory.subsingleton_singleFunctor_shift_hom (M 
 
 /-- The functor `K(C) ⥤ D(C)` is bijective on `Hom_{K(C)}(M[0], M)` for `M` in degree zero:
 both groups are `Hom(M, M)`. -/
-private theorem bijective_Qh_map_singleFunctor_shift_zero (M : C) :
+private theorem _root_.Stacks.DerivedCategory.bijective_Qh_map_singleFunctor_shift_zero (M : C) :
     Function.Bijective (Qh.map :
       (((HomotopyCategory.singleFunctor C 0).obj M)⟦(0 : ℤ)⟧ ⟶
         (HomotopyCategory.singleFunctor C 0).obj M) → _) := by
@@ -223,15 +223,15 @@ private theorem bijective_Qh_map_singleFunctor_shift_zero (M : C) :
 /-- The functor `K(C) ⥤ D(C)` is bijective on `Hom_{K(C)}(M[k], M)` for `M` in degree zero, as
 soon as `Hom_{D(C)}(M[k], M)` vanishes for `k ≠ 0`: in degree zero both groups are `Hom(M, M)`,
 and away from it the source vanishes for degree reasons. -/
-theorem bijective_Qh_map_singleFunctor_shift (M : C) (k : ℤ)
+theorem _root_.Stacks.DerivedCategory.bijective_Qh_map_singleFunctor_shift (M : C) (k : ℤ)
     (hk : k ≠ 0 → Subsingleton (((singleFunctor C 0).obj M)⟦k⟧ ⟶ (singleFunctor C 0).obj M)) :
     Function.Bijective (Qh.map :
       (((HomotopyCategory.singleFunctor C 0).obj M)⟦k⟧ ⟶
         (HomotopyCategory.singleFunctor C 0).obj M) → _) := by
   set Zh := (HomotopyCategory.singleFunctor C 0).obj M
   rcases eq_or_ne k 0 with rfl | h0
-  · exact bijective_Qh_map_singleFunctor_shift_zero M
-  · have := HomotopyCategory.subsingleton_singleFunctor_shift_hom M h0
+  · exact Stacks.DerivedCategory.bijective_Qh_map_singleFunctor_shift_zero M
+  · have := Stacks.HomotopyCategory.subsingleton_singleFunctor_shift_hom M h0
     have htgt : Subsingleton (Qh.obj (Zh⟦k⟧) ⟶ Qh.obj Zh) := by
       let e₁ : Qh.obj (Zh⟦k⟧) ≅ ((singleFunctor C 0).obj M)⟦k⟧ :=
         (Qh.commShiftIso k).app Zh ≪≫

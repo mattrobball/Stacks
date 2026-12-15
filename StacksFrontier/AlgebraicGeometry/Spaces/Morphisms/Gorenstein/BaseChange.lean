@@ -72,39 +72,41 @@ same for the chart morphism `V' ⟶ V` directly from the chart definition of Tag
 * [Stacks Project, Tag 0CUW](https://stacks.math.columbia.edu/tag/0CUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-level transfer along an étale square -/
 
 /-- Gorensteinness of a morphism of schemes with locally Noetherian fibres at a point of its
 source is flatness there together with the fibre local ring condition on the induced morphism of
 germs. -/
-theorem schemeIsGorensteinAt_iff_germ {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x : X) :
+theorem schemeIsGorensteinAt_iff_germ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x : X) :
     Scheme.Hom.IsGorensteinAt f hf x ↔
       IsFlatAt f.toLRSHom.toShHom x ∧
         HasGorensteinFiberLocalRing (MorphismOfGerms.ofSchemeHom f x) := by
-  have : IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
   rw [hasGorensteinFiberLocalRing_ofSchemeHom_iff_of_isNoetherianRing]
 
 /-- Gorensteinness of a morphism of schemes at a point transfers across a commuting square with
 étale verticals. -/
 private theorem schemeIsGorensteinAt_iff_of_etale_square
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V)
-    (ha : Etale a) (hb : Etale b) (hcomm : a ≫ h = h' ≫ b) (x' : U')
-    (hf' : ∀ y, IsLocallyNoetherian (h'.fiber y))
-    (hf : ∀ y, IsLocallyNoetherian (h.fiber y)) :
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V)
+    (ha : AlgebraicGeometry.Etale a) (hb : AlgebraicGeometry.Etale b) (hcomm : a ≫ h = h' ≫ b) (x' : U')
+    (hf' : ∀ y, AlgebraicGeometry.IsLocallyNoetherian (h'.fiber y))
+    (hf : ∀ y, AlgebraicGeometry.IsLocallyNoetherian (h.fiber y)) :
     Scheme.Hom.IsGorensteinAt h' hf' x' ↔ Scheme.Hom.IsGorensteinAt h hf (a x') := by
   have hb' : b (h' x') = h (a x') := by
-    calc b (h' x') = (h' ≫ b) x' := (Scheme.Hom.comp_apply h' b x').symm
+    calc b (h' x') = (h' ≫ b) x' := (AlgebraicGeometry.Scheme.Hom.comp_apply h' b x').symm
       _ = (a ≫ h) x' := by rw [hcomm]
-      _ = h (a x') := Scheme.Hom.comp_apply a h x'
+      _ = h (a x') := AlgebraicGeometry.Scheme.Hom.comp_apply a h x'
   have key : ∀ (Q : ∀ {X Y : GermOfScheme.{u}}, MorphismOfGerms X Y → Prop),
       MorphismOfGerms.IsEtaleLocalOnSourceAndTarget Q →
       (Q (MorphismOfGerms.ofSchemeHom h (a x')) ↔
@@ -129,14 +131,14 @@ private theorem schemeIsGorensteinAt_iff_of_etale_square
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Gorensteinness of a morphism of algebraic spaces at a point of its source, read off a
 pointed étale chart whose chart morphism has locally Noetherian fibres. -/
 theorem isGorensteinAt_iff_chart
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (x : points B S hS X)
     (c : EtaleChartAtPoint B S hS f x)
-    (hc : ∀ y, IsLocallyNoetherian
+    (hc : ∀ y, AlgebraicGeometry.IsLocallyNoetherian
       (((BigFppfOver.toScheme B S hS).map c.h).fiber y)) :
     IsGorensteinAt B S hS f x ↔
       Scheme.Hom.IsGorensteinAt ((BigFppfOver.toScheme B S hS).map c.h) hc
@@ -170,8 +172,8 @@ section Statements
 morphisms. -/
 private theorem isGorensteinAt_pull_iff_of_chartData
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x')
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.q)] :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x')
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.q)] :
     IsGorensteinAt B S hS (pullback.snd f g) x' ↔
       Scheme.Hom.IsGorensteinAt
         (pullback.snd ((BigFppfOver.toScheme B S hS).map C.p)
@@ -197,7 +199,7 @@ private theorem isGorensteinAt_pull_iff_of_chartData
 point of the base change to the chart point of the source. -/
 private theorem fst_iso_hom_sourcePoint
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
     (pullback.fst ((BigFppfOver.toScheme B S hS).map C.p)
       ((BigFppfOver.toScheme B S hS).map C.q))
       ((PreservesPullback.iso (BigFppfOver.toScheme B S hS) C.p C.q).hom
@@ -210,8 +212,8 @@ private theorem fst_iso_hom_sourcePoint
 /-- Gorensteinness of the original morphism at the image point, read on the chart morphism. -/
 private theorem isGorensteinAt_source_iff_of_chartData
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
-    IsGorensteinAt B S hS f (pointsMap B S hS (pullback f g) (pullback.fst f g) x') ↔
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    IsGorensteinAt B S hS f (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x') ↔
       Scheme.Hom.IsGorensteinAt ((BigFppfOver.toScheme B S hS).map C.p) C.pFiber
         ((pullback.fst ((BigFppfOver.toScheme B S hS).map C.p)
           ((BigFppfOver.toScheme B S hS).map C.q))
@@ -229,14 +231,14 @@ theorem isGorensteinAt_pullback_snd
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
-    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (pullback f g))
+    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (Limits.pullback f g))
     (hgor : IsGorensteinAt B S hS f
-      (pointsMap B S hS (pullback f g) (pullback.fst f g) x')) :
+      (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x')) :
     IsGorensteinAt B S hS (pullback.snd f g) x' := by
   obtain ⟨C⟩ := exists_baseChangeChartData B S hS hX hY hY' f g hf hg x'
   have := C.qLft
   exact (isGorensteinAt_pull_iff_of_chartData B S hS C).mpr
-    (_root_.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_pullback _ _ C.pFiber _
+    (AlgebraicGeometry.Scheme.Hom.isGorensteinAt_pullback _ _ C.pFiber _
       ((isGorensteinAt_source_iff_of_chartData B S hS C).mp hgor))
 
 /-- **Stacks 0E18, part (2).** Gorensteinness descends from the base change when the original
@@ -247,11 +249,11 @@ theorem isGorensteinAt_of_pullback_snd_of_isFlatAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
-    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (pullback f g))
-    (hflat : IsFlatAt B S hS f (pointsMap B S hS (pullback f g) (pullback.fst f g) x'))
+    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (Limits.pullback f g))
+    (hflat : IsFlatAt B S hS f (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x'))
     (hgor : IsGorensteinAt B S hS (pullback.snd f g) x') :
     IsGorensteinAt B S hS f
-      (pointsMap B S hS (pullback f g) (pullback.fst f g) x') := by
+      (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x') := by
   obtain ⟨C⟩ := exists_baseChangeChartData B S hS hX hY hY' f g hf hg x'
   have := C.qLft
   have hflatScheme := (MorphismOfGerms.isFlat_ofSchemeHom_iff
@@ -259,7 +261,7 @@ theorem isGorensteinAt_of_pullback_snd_of_isFlatAt
       (hflat C.chartSource)
   rw [← fst_iso_hom_sourcePoint B S hS C] at hflatScheme
   exact (isGorensteinAt_source_iff_of_chartData B S hS C).mpr
-    (_root_.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_of_pullback_of_flat _ _ C.pFiber _
+    (AlgebraicGeometry.Scheme.Hom.isGorensteinAt_of_pullback_of_flat _ _ C.pFiber _
       hflatScheme ((isGorensteinAt_pull_iff_of_chartData B S hS C).mp hgor))
 
 /-- **Stacks 0E18, part (3).** Gorensteinness descends from the base change when the base
@@ -270,11 +272,11 @@ theorem isGorensteinAt_of_pullback_snd_of_isFlatAt_base
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
-    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (pullback f g))
-    (hflat : IsFlatAt B S hS g (pointsMap B S hS (pullback f g) (pullback.snd f g) x'))
+    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (Limits.pullback f g))
+    (hflat : IsFlatAt B S hS g (pointsMap B S hS (Limits.pullback f g) (pullback.snd f g) x'))
     (hgor : IsGorensteinAt B S hS (pullback.snd f g) x') :
     IsGorensteinAt B S hS f
-      (pointsMap B S hS (pullback f g) (pullback.fst f g) x') := by
+      (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x') := by
   obtain ⟨C⟩ := exists_baseChangeChartData B S hS hX hY hY' f g hf hg x'
   have := C.qLft
   have hsnd : (pullback.snd ((BigFppfOver.toScheme B S hS).map C.p)
@@ -290,7 +292,7 @@ theorem isGorensteinAt_of_pullback_snd_of_isFlatAt_base
       (hflat C.chartBase)
   rw [← hsnd] at hflatScheme
   exact (isGorensteinAt_source_iff_of_chartData B S hS C).mpr
-    (_root_.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_of_pullback_of_flat_base _ _
+    (AlgebraicGeometry.Scheme.Hom.isGorensteinAt_of_pullback_of_flat_base _ _
       C.pFiber _ hflatScheme ((isGorensteinAt_pull_iff_of_chartData B S hS C).mp hgor))
 
 end Statements
@@ -300,3 +302,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

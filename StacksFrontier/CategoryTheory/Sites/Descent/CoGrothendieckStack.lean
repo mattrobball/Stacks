@@ -79,11 +79,13 @@ projection, so the naturality equation of the cartesian lifts stays type-correct
 * [Stacks Project, Tag 02XO](https://stacks.math.columbia.edu/tag/02XO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Functor.IsFibered Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsFibered Opposite
 open scoped CategoryTheory.Bicategory
 
 universe v₁ u₁ v₂ u₂
@@ -101,8 +103,8 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] (F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂})
 
 /-- The fibre of the Grothendieck construction over `S`, identified with `F S`. -/
-abbrev fiberFunctor (S : 𝒮) : F.obj ⟨op S⟩ ⥤ (CoGrothendieck.forget F).Fiber S :=
-  Fiber.inducedFunctor (CoGrothendieck.comp_const F S)
+abbrev fiberFunctor (S : 𝒮) : F.obj ⟨op S⟩ ⥤ (Pseudofunctor.CoGrothendieck.forget F).Fiber S :=
+  Fiber.inducedFunctor (Pseudofunctor.CoGrothendieck.comp_const F S)
 
 /-- The vertical morphism of `∫ᶜ F` attached to a morphism of a fibre of `F`, spelled out as a
 morphism of `∫ᶜ F` between structure literals rather than through
@@ -117,20 +119,20 @@ abbrev vertHom (S : 𝒮) {X Y : F.obj ⟨op S⟩} (α : X ⟶ Y) : (⟨S, X⟩ 
 /-- `CategoryTheory.Pseudofunctor.CoGrothendieck.ι` is the inclusion of a fibre by
 `CategoryTheory.Pseudofunctor.CoGrothendieck.vertHom`. -/
 lemma ι_map_eq_vertHom (S : 𝒮) {X Y : F.obj ⟨op S⟩} (α : X ⟶ Y) :
-    (CoGrothendieck.ι F S).map α = vertHom F S α := rfl
+    (Pseudofunctor.CoGrothendieck.ι F S).map α = vertHom F S α := rfl
 
 /-- **The cartesian lifts of the Grothendieck construction are natural in the fibre object**, in
 the literal spelling of `CategoryTheory.Pseudofunctor.CoGrothendieck.vertHom`. -/
 lemma vertHom_comp_cartesianLift {V W : 𝒮} (f : W ⟶ V) {X Y : F.obj ⟨op V⟩} (α : X ⟶ Y) :
-    vertHom F W ((F.map f.op.toLoc).toFunctor.map α) ≫ CoGrothendieck.cartesianLift Y f =
-      CoGrothendieck.cartesianLift X f ≫ vertHom F V α := by
-  refine CoGrothendieck.Hom.ext _ _ ?_ ?_
+    vertHom F W ((F.map f.op.toLoc).toFunctor.map α) ≫ Pseudofunctor.CoGrothendieck.cartesianLift Y f =
+      Pseudofunctor.CoGrothendieck.cartesianLift X f ≫ vertHom F V α := by
+  refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ ?_ ?_
   · change 𝟙 W ≫ f = f ≫ 𝟙 V
     exact (Category.id_comp f).trans (Category.comp_id f).symm
-  · simp only [CoGrothendieck.categoryStruct_comp_fiber, vertHom, op_id, Quiver.Hom.id_toLoc,
+  · simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, vertHom, op_id, Quiver.Hom.id_toLoc,
       Cat.Hom.id_toFunctor, Category.assoc, map_comp]
     rw [F.whiskerRight_mapId_inv_app, F.whiskerLeft_mapId_inv_app]
-    simp only [categoryStruct_comp_base, op_comp, op_id, Quiver.Hom.comp_toLoc, Quiver.Hom.id_toLoc,
+    simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_base, op_comp, op_id, Quiver.Hom.comp_toLoc, Quiver.Hom.id_toLoc,
       Bicategory.Strict.rightUnitor_eqToIso, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
       Cat.Hom₂.eqToHom_toNatTrans, eqToHom_app, map_id, Category.id_comp, Category.assoc,
       Cat.Hom.hom_inv_id_toNatTrans_app, Category.comp_id, Bicategory.Strict.leftUnitor_eqToIso]
@@ -154,16 +156,16 @@ lemma cartesianLift_of_comp {U V W : 𝒮} (f : V ⟶ U) (g : W ⟶ V) (X : F.ob
     (θ : (F.map (g ≫ f).op.toLoc).toFunctor.obj X ⟶
       (F.map g.op.toLoc).toFunctor.obj ((F.map f.op.toLoc).toFunctor.obj X))
     (hθ : θ = (F.mapComp f.op.toLoc g.op.toLoc).hom.toNatTrans.app X) :
-    CoGrothendieck.cartesianLift X (g ≫ f) =
-      vertHom F W θ ≫ CoGrothendieck.cartesianLift
+    Pseudofunctor.CoGrothendieck.cartesianLift X (g ≫ f) =
+      vertHom F W θ ≫ Pseudofunctor.CoGrothendieck.cartesianLift
           ((F.map f.op.toLoc).toFunctor.obj X) g ≫
-        CoGrothendieck.cartesianLift X f := by
-  refine CoGrothendieck.Hom.ext _ _ ?_ ?_
+        Pseudofunctor.CoGrothendieck.cartesianLift X f := by
+  refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ ?_ ?_
   · simp
   · subst hθ
     simp only [op_comp, Quiver.Hom.comp_toLoc, Cat.Hom.comp_toFunctor,
-      CoGrothendieck.categoryStruct_comp_base, op_id, Quiver.Hom.id_toLoc,
-      CoGrothendieck.categoryStruct_comp_fiber, Cat.Hom.id_toFunctor,
+      Pseudofunctor.CoGrothendieck.categoryStruct_comp_base, op_id, Quiver.Hom.id_toLoc,
+      Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, Cat.Hom.id_toFunctor,
       CategoryTheory.Functor.map_id, Category.id_comp, F.mapComp_id_right_inv_app,
       CategoryTheory.Functor.id_obj, Bicategory.Strict.rightUnitor_eqToIso, eqToIso.inv,
       PrelaxFunctor.map₂_eqToHom, Cat.Hom₂.eqToHom_toNatTrans, CategoryTheory.eqToHom_app,
@@ -180,12 +182,12 @@ projection over `f` to the same object of `∫ᶜ F` — the tautological lift o
 construction and the chosen cartesian lift — so they are canonically isomorphic. -/
 abbrev pullbackCmp {a b : LocallyDiscrete 𝒮ᵒᵖ} (φ : a ⟶ b) (X : F.obj a) :
     (fiberFunctor F b.as.unop).obj ((F.map φ).toFunctor.obj X) ≅
-      (fiberPullback φ.as.unop).obj ((fiberFunctor F a.as.unop).obj X) :=
-  letI := CoGrothendieck.isStronglyCartesian_homCartesianLift X φ.as.unop
-  Functor.fiberIsoOfCartesian φ.as.unop (CoGrothendieck.cartesianLift X φ.as.unop)
+      (Functor.IsFibered.fiberPullback φ.as.unop).obj ((fiberFunctor F a.as.unop).obj X) :=
+  letI := Pseudofunctor.CoGrothendieck.isStronglyCartesian_homCartesianLift X φ.as.unop
+  Functor.fiberIsoOfCartesian φ.as.unop (Pseudofunctor.CoGrothendieck.cartesianLift X φ.as.unop)
     (IsPreFibered.pullbackMap ((fiberFunctor F a.as.unop).obj X).property φ.as.unop)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian
-      (CoGrothendieck.forget F) φ.as.unop (CoGrothendieck.cartesianLift X φ.as.unop))
+      (Pseudofunctor.CoGrothendieck.forget F) φ.as.unop (Pseudofunctor.CoGrothendieck.cartesianLift X φ.as.unop))
     (IsPreFibered.pullbackMap.IsCartesian ((fiberFunctor F a.as.unop).obj X).property φ.as.unop)
 
 /-- The defining triangle of `CategoryTheory.Pseudofunctor.CoGrothendieck.pullbackCmp`: it carries
@@ -194,16 +196,16 @@ the tautological cartesian lift to the chosen one. -/
 lemma pullbackCmp_hom_fac {a b : LocallyDiscrete 𝒮ᵒᵖ} (φ : a ⟶ b) (X : F.obj a) :
     Fiber.fiberInclusion.map (pullbackCmp F φ X).hom ≫
         IsPreFibered.pullbackMap ((fiberFunctor F a.as.unop).obj X).property φ.as.unop =
-      CoGrothendieck.cartesianLift X φ.as.unop :=
-  letI := CoGrothendieck.isStronglyCartesian_homCartesianLift X φ.as.unop
-  Functor.fiberIsoOfCartesian_hom_fac (p := CoGrothendieck.forget F) φ.as.unop _ _ _ _
+      Pseudofunctor.CoGrothendieck.cartesianLift X φ.as.unop :=
+  letI := Pseudofunctor.CoGrothendieck.isStronglyCartesian_homCartesianLift X φ.as.unop
+  Functor.fiberIsoOfCartesian_hom_fac (p := Pseudofunctor.CoGrothendieck.forget F) φ.as.unop _ _ _ _
 
 /-- **The transition functor of `F` along `f` is the chosen pullback functor along `f`**, under the
 identification of the fibres of `∫ᶜ F` with the values of `F`. This is the strong naturality
 constraint of the comparison of `F` with the pullback pseudofunctor of `∫ᶜ F`. -/
 def pullbackCmpIso {a b : LocallyDiscrete 𝒮ᵒᵖ} (φ : a ⟶ b) :
     (F.map φ).toFunctor ⋙ fiberFunctor F b.as.unop ≅
-      fiberFunctor F a.as.unop ⋙ fiberPullback φ.as.unop :=
+      fiberFunctor F a.as.unop ⋙ Functor.IsFibered.fiberPullback φ.as.unop :=
   NatIso.ofComponents (pullbackCmp F φ) (by
     intro X Y α
     refine Functor.fiber_hom_ext_of_cartesian φ.as.unop
@@ -214,14 +216,15 @@ def pullbackCmpIso {a b : LocallyDiscrete 𝒮ᵒᵖ} (φ : a ⟶ b) :
       pullbackCmp_hom_fac]
     change Fiber.fiberInclusion.map
           ((fiberFunctor F b.as.unop).map ((F.map φ).toFunctor.map α)) ≫
-        CoGrothendieck.cartesianLift Y φ.as.unop =
+        Pseudofunctor.CoGrothendieck.cartesianLift Y φ.as.unop =
       Fiber.fiberInclusion.map (pullbackCmp F φ X).hom ≫
         Fiber.fiberInclusion.map
-          (fiberPullbackMap φ.as.unop ((fiberFunctor F a.as.unop).map α)) ≫
+          (Functor.IsFibered.fiberPullbackMap φ.as.unop ((fiberFunctor F a.as.unop).map α)) ≫
           IsPreFibered.pullbackMap ((fiberFunctor F a.as.unop).obj Y).property φ.as.unop
-    rw [fiberPullbackMap_comm, ← Category.assoc, pullbackCmp_hom_fac]
+    rw [Functor.IsFibered.fiberPullbackMap_comm, ← Category.assoc, pullbackCmp_hom_fac]
     exact vertHom_comp_cartesianLift F φ.as.unop α)
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

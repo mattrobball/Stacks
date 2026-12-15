@@ -43,15 +43,17 @@ In the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A locally quasi-finite morphism locally of finite type has relative dimension zero. -/
 private theorem hasRelativeDimension_zero_of_isLocallyQuasiFinite
@@ -70,9 +72,9 @@ theorem le_dimensionAtPoint_of_isLocallyQuasiFinite_isSmooth
     {T W P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hT : IsAlgebraicSpace B S hS T) (hW : IsAlgebraicSpace B S hS W)
     (hP : IsAlgebraicSpace B S hS P)
-    (hNT : HasEtaleLocalProperty B S hS T (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hNW : HasEtaleLocalProperty B S hS W (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hNP : HasEtaleLocalProperty B S hS P (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNT : HasEtaleLocalProperty B S hS T (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hNW : HasEtaleLocalProperty B S hS W (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hNP : HasEtaleLocalProperty B S hS P (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (πT : P ⟶ T) (πW : P ⟶ W)
     (hflat : IsFlat B S hS πT) (hlft : IsLocallyOfFiniteType B S hS πT)
     (hqf : IsLocallyQuasiFinite B S hS πT) (hsm : IsSmooth B S hS πW)
@@ -95,9 +97,9 @@ theorem le_dimensionAtPoint_natCast_of_isLocallyQuasiFinite_isSmooth
     {T W P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hT : IsAlgebraicSpace B S hS T) (hW : IsAlgebraicSpace B S hS W)
     (hP : IsAlgebraicSpace B S hS P)
-    (hNT : HasEtaleLocalProperty B S hS T (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hNW : HasEtaleLocalProperty B S hS W (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hNP : HasEtaleLocalProperty B S hS P (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNT : HasEtaleLocalProperty B S hS T (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hNW : HasEtaleLocalProperty B S hS W (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hNP : HasEtaleLocalProperty B S hS P (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (πT : P ⟶ T) (πW : P ⟶ W)
     (hflat : IsFlat B S hS πT) (hlft : IsLocallyOfFiniteType B S hS πT)
     (hqf : IsLocallyQuasiFinite B S hS πT) (hsm : IsSmooth B S hS πW)
@@ -142,3 +144,4 @@ theorem dimensionAtPoint_le_dimensionAtPoint_of_isLocallyQuasiFinite_fieldTarget
 end AlgebraicGeometry.Space
 
 end
+end Stacks

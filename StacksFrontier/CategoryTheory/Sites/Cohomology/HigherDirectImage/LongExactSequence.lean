@@ -131,7 +131,7 @@ cohomological δ-functor** `Sh(𝒞, 𝒜) ⥤ Sh(𝒟, 𝒜)`. Attached to a sh
 `R^q f_* X₃ ⟶ R^(q+1) f_* X₁`, natural in the sequence, for which
 `0 ⟶ R⁰f_* X₁ ⟶ R⁰f_* X₂ ⟶ R⁰f_* X₃ ⟶ R¹f_* X₁ ⟶ ⋯` is exact. -/
 @[ega "0 12.2.1" "partial"]
-def higherDirectImageDeltaFunctor : DeltaFunctor (Sheaf K A) (Sheaf J A) :=
+def higherDirectImageDeltaFunctor : CategoryTheory.DeltaFunctor (Sheaf K A) (Sheaf J A) :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
     (u.sheafPushforwardContinuous A J K)
 
@@ -202,7 +202,7 @@ follows from `isZero_higherDirectImage_succ_injective`. -/
 @[ega "0 12.2.1" "more general"]
 theorem isUniversal_higherDirectImageDeltaFunctor :
     (higherDirectImageDeltaFunctor J K A u).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
     isZero_higherDirectImage_succ_injective J K A u q I
 
 /-- Universality of the δ-functor of higher direct images, as an instance, so that results about

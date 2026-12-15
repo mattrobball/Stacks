@@ -57,7 +57,7 @@ theorem relativeDimension_eq_of_cycleGroup_apply_ne_zero (C : ChowSituation.{u})
 /-- A non-generic point of an integral scheme has strictly smaller relative dimension than the
 generic point. -/
 private theorem relativeDimension_lt_genericPoint {C : ChowSituation.{u}} {X : Scheme.{u}}
-    (s : X ⟶ C.S) [LocallyOfFiniteType s] [IsIntegral X] {x : X} (hx : x ≠ genericPoint X) :
+    (s : X ⟶ C.S) [LocallyOfFiniteType s] [AlgebraicGeometry.IsIntegral X] {x : X} (hx : x ≠ genericPoint X) :
     relativeDimension C.dimensionFunction s x <
       relativeDimension C.dimensionFunction s (genericPoint X) := by
   simpa only [deltaDimensionFunction_apply] using
@@ -66,7 +66,7 @@ private theorem relativeDimension_lt_genericPoint {C : ChowSituation.{u}} {X : S
 /-- A `k`-cycle on an integral scheme whose delta-dimension is strictly less than `k` is
 zero. -/
 theorem eq_zero_of_schemeDeltaDimension_lt (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (s : X ⟶ C.S) [LocallyOfFiniteType s] [IsIntegral X] (k : ℤ)
+    (s : X ⟶ C.S) [LocallyOfFiniteType s] [AlgebraicGeometry.IsIntegral X] (k : ℤ)
     (hlt : schemeDeltaDimension C s < (k : EInt)) (c : CycleGroup C s k) : c = 0 := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
   by_contra hx
@@ -106,10 +106,10 @@ theorem properPushforward_apply_of_relativeDimension_eq (C : ChowSituation.{u})
 @[ega "IV 4.1.2" "(i), special case"]
 theorem schemeDeltaDimension_le_of_isDominant (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] (p : X ⟶ Y) [LocallyOfFiniteType p] [IsDominant p]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (p : X ⟶ Y) [LocallyOfFiniteType p] [IsDominant p]
     (hp : p ≫ sY = sX) : schemeDeltaDimension C sY ≤ schemeDeltaDimension C sX := by
   have hgen : p.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
   have hstep := relativeDimension_comp_eq_add_trdeg C.dimensionFunction sY p (genericPoint X)
   rw [hp, hgen] at hstep
   rw [schemeDeltaDimension_eq_genericPoint C sX, schemeDeltaDimension_eq_genericPoint C sY]
@@ -122,7 +122,7 @@ source of delta-dimension `n` vanishes at every point of the target other than i
 point. -/
 theorem properPushforward_principalDivisorCycle_apply_eq_zero_of_ne_genericPoint
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y] {n : ℤ}
+    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = ((n - 1 : ℤ) : EInt))
     (p : X ⟶ Y) [IsProper p] (hp : p ≫ sY = sX) (g : X.functionField)

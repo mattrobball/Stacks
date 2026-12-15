@@ -27,7 +27,8 @@ Flatness at a point is the stalkwise predicate `AlgebraicGeometry.IsFlatOverAt`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -41,7 +42,7 @@ namespace AlgebraicGeometry
   sga "3 VIB 13.1" "(i) U open", sga "3 VIB 2.5" "special case"]
 theorem isOpen_setOf_coherent_flatOverAt
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] :
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsOpen {x : X | IsFlatOverAt f.toLRSHom.toShHom F x} := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : F.IsQuasicoherent :=
@@ -51,3 +52,4 @@ theorem isOpen_setOf_coherent_flatOverAt
   exact isOpen_setOf_flatOverAt f F
 
 end AlgebraicGeometry
+end Stacks

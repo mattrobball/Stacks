@@ -292,23 +292,23 @@ This is [Stacks, Tag 03FJ] for the base change of a module of arbitrary universe
 theorem isZero_cechCohomology_singleton_bigBaseChange
     (N : ModuleCat.{max t u} ((overRings S).obj (op (Over.mk (𝟙 S))))) (U : Over S)
     [IsAffine U.left] {W : Over S} (f : W ⟶ U) [IsAffine W.left]
-    (hff : letI := overAffineSliceAlgebra U f
+    (hff : letI := AlgebraicGeometry.overAffineSliceAlgebra U f
       Module.FaithfullyFlat (Γ(U.left, ⊤) : Type u) (Γ(W.left, ⊤) : Type u)) (p : ℕ) :
     IsZero (cechCohomology (PreZeroHypercover.singleton.{max t u} f)
       (bigBaseChange.{t} S N).presheaf (p + 1)) := by
-  let _halg := overAffineSliceAlgebra U f
+  let _halg := AlgebraicGeometry.overAffineSliceAlgebra U f
   have := hff
   refine Stacks.CechSite.isZero_cechCohomology_singleton_of_iso.{max t u} f
-    ((overAffineAlgSpec U).obj (op (overAffineAlgObj U (Γ(W.left, ⊤) : Type u)))).hom
-    (mkIsoMkSpecOverAffineAlgObj U f) (bigBaseChange.{t} S N).presheaf (p + 1) ?_
-  exact isZero_cechCohomology_singleton_succ_overAffine U (Γ(W.left, ⊤) : Type u)
+    ((AlgebraicGeometry.overAffineAlgSpec U).obj (op (AlgebraicGeometry.overAffineAlgObj U (Γ(W.left, ⊤) : Type u)))).hom
+    (AlgebraicGeometry.mkIsoMkSpecOverAffineAlgObj U f) (bigBaseChange.{t} S N).presheaf (p + 1) ?_
+  exact AlgebraicGeometry.isZero_cechCohomology_singleton_succ_overAffine U (Γ(W.left, ⊤) : Type u)
     ((bigBaseChange.{t} S N).obj (op U)) (bigBaseChange.{t} S N).presheaf
     (gammaAlg S (𝟭 (Over S)) U ⋙
         Stacks.Descent.amitsurCoefficients.{u, u, max t u} (Γ(U.left, ⊤) : Type u)
           ((bigBaseChange.{t} S N).obj (op U)))
-    (bigBaseChangeSliceIso.{t} N U) (overAffineAlgObj U (Γ(W.left, ⊤) : Type u))
-    (powerSectionsAmitsurCoefficientsIso U _ ((bigBaseChange.{t} S N).obj (op U)))
-    (sectionsTerminalArrowIsoAlgebraMapArrow U (Γ(W.left, ⊤) : Type u)) p
+    (bigBaseChangeSliceIso.{t} N U) (AlgebraicGeometry.overAffineAlgObj U (Γ(W.left, ⊤) : Type u))
+    (AlgebraicGeometry.powerSectionsAmitsurCoefficientsIso U _ ((bigBaseChange.{t} S N).obj (op U)))
+    (AlgebraicGeometry.sectionsTerminalArrowIsoAlgebraMapArrow U (Γ(W.left, ⊤) : Type u)) p
 
 /-- **Čech vanishing in positive degrees for the base-change presheaf and a finite flat
 covering of an affine object of `Over S` by affine objects.** -/
@@ -325,19 +325,19 @@ theorem isZero_cechCohomology_bigBaseChange
   have e : (∐ fun i ↦ (E.X i).left) ≅ (∐ E.X).left :=
     (coproductIsCoproduct (fun i ↦ (E.X i).left)).coconePointUniqueUpToIso hc
   have : IsAffine (∐ E.X).left := IsAffine.of_isIso e.inv
-  have hflat' : Flat (Sigma.desc E.f).left := by
-    rw [← left_sigmaDesc_eq E.X E.f]
+  have hflat' : Flat (Limits.Sigma.desc E.f).left := by
+    rw [← AlgebraicGeometry.left_sigmaDesc_eq E.X E.f]
     infer_instance
-  have hsurj' : Surjective (Sigma.desc E.f).left := by
-    rw [← left_sigmaDesc_eq E.X E.f]
-    have : Surjective (Sigma.desc (fun i ↦ (E.f i).left)) :=
+  have hsurj' : Surjective (Limits.Sigma.desc E.f).left := by
+    rw [← AlgebraicGeometry.left_sigmaDesc_eq E.X E.f]
+    have : Surjective (Limits.Sigma.desc (fun i ↦ (E.f i).left)) :=
       Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_iff_forall.mpr fun x =>
         Set.mem_iUnion.mpr (hsurj x))
     infer_instance
-  have hff : ((Sigma.desc E.f).left).appTop.hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine ((Sigma.desc E.f).left)).1
+  have hff : ((Limits.Sigma.desc E.f).left).appTop.hom.FaithfullyFlat :=
+    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine ((Limits.Sigma.desc E.f).left)).1
       ⟨hflat', hsurj'⟩
-  refine (isZero_cechCohomology_singleton_bigBaseChange.{t} N T (Sigma.desc E.f) hff q).of_iso
+  refine (isZero_cechCohomology_singleton_bigBaseChange.{t} N T (Limits.Sigma.desc E.f) hff q).of_iso
     ((HomologicalComplex.homologyFunctor AddCommGrpCat.{max t u} (ComplexShape.up ℕ)
       (q + 1)).mapIso (cechComplexIsoCoproduct E (bigBaseChange.{t} S N).presheaf)).symm
 

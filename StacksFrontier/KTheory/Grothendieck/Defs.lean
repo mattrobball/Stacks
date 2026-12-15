@@ -62,6 +62,7 @@ map `K_0(R) → ℤ` is an isomorphism.
 * `K0.rank_isIso`: over a local ring, the rank map `K_0(R) → ℤ` is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -583,3 +584,4 @@ lemma K0.equivSes_mk {R : Type u} [CommRing R] (M : FGProj R) :
   rfl
 
 end
+end Stacks

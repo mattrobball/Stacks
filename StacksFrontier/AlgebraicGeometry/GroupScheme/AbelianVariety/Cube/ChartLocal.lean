@@ -67,9 +67,9 @@ structure ChartHyp : Prop where
   /-- The restriction of `N` to the chart is quasi-coherent. -/
   qcoh : (chartModule N V).IsQuasicoherent
   /-- The restriction of `N` to the chart is coherent. -/
-  coh : (chartModule N V).IsCoherent
+  coh : (Root.SheafOfModules.IsCoherent (chartModule N V))
   /-- The restriction of `N` to the chart is flat over the ring of functions of `V`. -/
-  flat : IsFlatOver (chartMap hV).toLRSHom.toShHom (chartModule N V)
+  flat : AlgebraicGeometry.IsFlatOver (chartMap hV).toLRSHom.toShHom (chartModule N V)
   /-- Every member of the induced cover of the chart is affine. -/
   aff : ∀ ab, IsAffineOpen (chartCover U V ab)
   /-- The members of the induced cover cover the chart. -/

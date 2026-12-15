@@ -28,11 +28,13 @@ the prescription is itself alternating in the index tuple.
   exterior power is indexed by commutes with an order embedding of the index type.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Module
 
 namespace Set.powersetCard
+open scoped _root_.Set _root_.Set.powersetCard
 
 /-- **The increasing enumeration of a subset commutes with an order embedding.**  Pushing the
 enumeration of a `n`-element subset `s` of `I` forward along `e : I ↪o J` enumerates the image
@@ -60,6 +62,7 @@ theorem ofFinEmbEquiv_symm_map {I J : Type*} [LinearOrder I] [LinearOrder J] {n 
 end Set.powersetCard
 
 namespace Module.Basis
+open scoped _root_.Module.Basis
 
 /-- Sorting an injective tuple by a permutation gives the increasing enumeration of its image, and
 the wedge of the sorted tuple of basis vectors is the corresponding basis vector. -/
@@ -129,3 +132,4 @@ theorem exteriorPower_ιMulti_eq_zsmul {R M ι : Type*} [CommRing R] [AddCommGro
 end Module.Basis
 
 end
+end Stacks

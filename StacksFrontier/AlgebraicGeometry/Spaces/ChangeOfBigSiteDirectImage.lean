@@ -36,15 +36,17 @@ the two base changes are the same scheme, the transport of a cartesian square be
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Enlarging the big fppf site, on algebraic spaces affine over `X`.** -/
@@ -87,10 +89,10 @@ def changeBigSiteBaseChangeIso (U : SmallEtale B S hS X.obj) :
     ((changeBigSiteAffineOverRep B B' h S hS Y).isPullback _))
 
 /-- The `appTop` of a functor to schemes turns a factorization into the reversed factorization. -/
-private theorem appTop_map_comp_eq {C : Type*} [Category C] (K : C ⥤ Scheme.{u}) {P Q R : C}
+private theorem appTop_map_comp_eq {C : Type*} [Category C] (K : C ⥤ AlgebraicGeometry.Scheme.{u}) {P Q R : C}
     (p : P ⟶ Q) (q : Q ⟶ R) {r : P ⟶ R} (h : p ≫ q = r) :
     (K.map q).appTop ≫ (K.map p).appTop = (K.map r).appTop := by
-  rw [← h, K.map_comp, Scheme.Hom.comp_appTop]
+  rw [← h, K.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
 
 /-- The identification `changeBigSiteBaseChangeIso` commutes with the projections to the chart. -/
 theorem changeBigSiteBaseChangeIso_hom_snd (U : SmallEtale B S hS X.obj) :
@@ -123,7 +125,7 @@ def changeBigSitePushforwardSectionsIso (U : SmallEtale B S hS X.obj) :
       (pushforwardAlgebra B S hS Y.obj).right.obj.obj (op U) :=
   pushforwardAlgebraSectionsIso B' S (BigFppfSite.contains_of_isContained h hS) _
       (changeBigSiteAffineOverRep B B' h S hS Y) _ ≪≫
-    Scheme.Γ.mapIso ((BigFppfOver.toScheme B' S (BigFppfSite.contains_of_isContained h hS)).mapIso
+    AlgebraicGeometry.Scheme.Γ.mapIso ((BigFppfOver.toScheme B' S (BigFppfSite.contains_of_isContained h hS)).mapIso
       (changeBigSiteBaseChangeIso B B' h S hS Y U)).op ≪≫
     (pushforwardAlgebraSectionsIso B S hS Y.obj (affineOverRep B S hS Y) U).symm
 
@@ -249,3 +251,4 @@ def changeBigSitePushforwardAlgebraIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,14 +61,16 @@ conclusion `pr_1 ∘ s = 𝟙 X` under the hypotheses of Tag 0G0E together with 
 * [Stacks Project, Tag 056S](https://stacks.math.columbia.edu/tag/056S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -83,7 +85,7 @@ point of `X`.
 This is the topological half of the second step of step 4 of the proof of [Stacks, Tag 0G0E]; see
 the implementation notes of this file for what separates it from `pr_1 ∘ s = 𝟙`. -/
 theorem base_comp_fst_eq_self_of_representsIdentityOnPerfect
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [IsProper f]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
     (K : DerivedCategory (Limits.pullback f f).Modules)
     (hΦ : Stacks.Duality.RepresentsIdentityOnPerfect f K)
     (s : X ⟶ Limits.pullback f f) (hsnd : s ≫ Limits.pullback.snd f f = 𝟙 X)
@@ -91,9 +93,9 @@ theorem base_comp_fst_eq_self_of_representsIdentityOnPerfect
     (s ≫ Limits.pullback.fst f f).base x = x := by
   obtain ⟨_, ⟨eid⟩⟩ := hΦ
   have hreg : IsRegular X := isRegular_of_smooth_over_field f
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
-    isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   refine Stacks.Duality.base_eq_self_of_forall_iso_derivedPullback_single
     (s ≫ Limits.pullback.fst f f) (fun F hF => ?_) x
   have := hF
@@ -111,3 +113,4 @@ theorem base_comp_fst_eq_self_of_representsIdentityOnPerfect
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -124,13 +124,15 @@ product goes to `X`, and quasi-compactness of *that* morphism does not imply par
 * [Stacks Project, Tag 040W](https://stacks.math.columbia.edu/tag/040W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An open surjection onto a quasi-compact scheme is surjective already on a quasi-compact
 open of its source.** If `t : T ⟶ U` is a morphism of schemes whose underlying map is open and
@@ -140,7 +142,7 @@ surjective and whose target is quasi-compact, then some quasi-compact open `W` o
 The affine opens of `T` cover it, so their open images cover `U`; finitely many of them already
 do, and the union of those finitely many affine opens is quasi-compact. Openness is used only
 to make the images open, and no hypothesis is placed on `T`. -/
-theorem exists_isCompact_opens_image_eq_univ {T U : Scheme.{u}} (t : T ⟶ U)
+theorem exists_isCompact_opens_image_eq_univ {T U : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ U)
     [CompactSpace U] (hopen : IsOpenMap t.base) (hsurj : Function.Surjective t.base) :
     ∃ W : T.Opens, IsCompact (W : Set T) ∧ t.base '' (W : Set T) = Set.univ := by
   classical
@@ -157,13 +159,13 @@ theorem exists_isCompact_opens_image_eq_univ {T U : Scheme.{u}} (t : T ⟶ U)
   refine ⟨⨆ i ∈ s, (T.affineCover.f i).opensRange, ?_, ?_⟩
   · rw [hset]
     refine s.finite_toSet.isCompact_biUnion fun i _ => ?_
-    exact isCompact_range (Scheme.Hom.continuous (T.affineCover.f i))
+    exact isCompact_range (AlgebraicGeometry.Scheme.Hom.continuous (T.affineCover.f i))
   · rw [hset, Set.image_iUnion₂]
     exact Set.eq_univ_of_univ_subset hs
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A test object for quasi-compactness may be replaced by a surjective base change of
 it.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S`, let `g : Z ⟶ Y` be a test
@@ -223,17 +225,17 @@ theorem exists_compactSpace_factoring_of_isSurjective_isEtale
   have hmulS := isMultiplicative_presheaf_surjective B S hS
   have hmulE := isMultiplicative_presheaf_etale B S hS
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  have _ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
-  have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   -- The chart `φ` in represented form.
-  have hφS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hφS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS Y hY V φ).mpr hsurj
-  have hφE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hφE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ := by
     simpa using hφ V (𝟙 (yoneda.obj V)) (MorphismProperty.id_mem _ _)
   -- Its base change along the test object.
@@ -242,10 +244,10 @@ theorem exists_compactSpace_factoring_of_isSurjective_isEtale
     isAlgebraicSpace_pullback B S hS g φ (isAlgebraicSpace_yoneda B S hS U)
       (isAlgebraicSpace_yoneda B S hS V) hY
   have hdS := (MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sqD.flip hφS
   have hdE := (MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sqD.flip hφE
   -- An atlas of the base change, and the morphism of the site it induces.
   obtain ⟨T, p, hpS, hpE⟩ := hD.exists_atlas
@@ -253,17 +255,17 @@ theorem exists_compactSpace_factoring_of_isSurjective_isEtale
   have htE := MorphismProperty.comp_mem _ p (pullback.fst g φ) hpE hdE
   obtain ⟨τ, hτ⟩ : ∃ τ : T ⟶ U, yoneda.map τ = p ≫ pullback.fst g φ :=
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
-  have hτS' : MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hτS' : MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) τ :=
     MorphismProperty.of_relative_map (F := yoneda) (by rw [hτ]; exact htS)
-  have hτE' : MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hτE' : MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) τ :=
     MorphismProperty.of_relative_map (F := yoneda) (by rw [hτ]; exact htE)
-  have hτS : Surjective ((BigFppfOver.toScheme B S hS).map τ) := hτS'
-  have hτE : Etale ((BigFppfOver.toScheme B S hS).map τ) := hτE'
+  have hτS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map τ) := hτS'
+  have hτE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) := hτE'
   -- A quasi-compact open of `T` still surjecting onto `U`.
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := hU
-  have : Etale ((BigFppfOver.toScheme B S hS).map τ) := hτE
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) := hτE
   obtain ⟨W, hWcpt, hWimg⟩ := exists_isCompact_opens_image_eq_univ
     ((BigFppfOver.toScheme B S hS).map τ)
     ((BigFppfOver.toScheme B S hS).map τ).isOpenMap hτS.surj
@@ -272,7 +274,7 @@ theorem exists_compactSpace_factoring_of_isSurjective_isEtale
   have hAcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj A) := by
     rw [← isCompact_univ_iff]
     have hemb : Topology.IsEmbedding ((BigFppfOver.toScheme B S hS).map ι).base :=
-      (Scheme.Hom.isOpenEmbedding ((BigFppfOver.toScheme B S hS).map ι)).isEmbedding
+      (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding ((BigFppfOver.toScheme B S hS).map ι)).isEmbedding
     rw [hemb.isCompact_iff, Set.image_univ, hιrange]
     exact hWcpt
   have hαsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map (ι ≫ τ)) := by
@@ -283,12 +285,12 @@ theorem exists_compactSpace_factoring_of_isSurjective_isEtale
     rw [← hιrange] at hxW
     obtain ⟨a, ha⟩ := hxW
     refine ⟨a, ?_⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, ha]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ha]
     exact hxy
-  have hαrel : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hαrel : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (ι ≫ τ)) :=
     MorphismProperty.relative_map (F := yoneda)
-      (show MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (show MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) (ι ≫ τ) from ⟨hαsurj⟩)
   refine ⟨A, ι ≫ τ, yoneda.map ι ≫ p ≫ pullback.snd g φ, hAcpt,
     isSurjective_of_presheafSurjective B S hS _ hαrel, ?_⟩
@@ -338,10 +340,10 @@ theorem isQuasiCompactSpace_pullback_of_isQuasiCompact_pullback_snd
     (h : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
       IsQuasiCompact B S hS (pullback.snd f g))
     (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y)
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) :
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) :
     IsQuasiCompactSpace B S hS (pullback f g) := by
   have hZcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj Z) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
     infer_instance
   exact isQuasiCompactSpace_source_of_isQuasiCompact B S hS
     (isAlgebraicSpace_yoneda B S hS Z) (isQuasiCompactSpace_yoneda_obj B S hS hZcpt) (h Z g)
@@ -363,7 +365,7 @@ theorem isQuasiCompact_of_isQuasiCompactSpace_pullback_affine'
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (h : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
         IsQuasiCompactSpace B S hS (pullback f g)) :
     IsQuasiCompact B S hS f := by
   intro Z hZ hZqc g
@@ -396,7 +398,7 @@ theorem isQuasiCompact_of_surjectiveEtale_atlas
   refine isQuasiCompact_of_isQuasiCompactSpace_pullback_affine' B S hS f hX hY
     fun U g hUaff => ?_
   have hUcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
     infer_instance
   obtain ⟨A, α, w, hAcpt, hαsurj, hcomm⟩ :=
     exists_compactSpace_factoring_of_isSurjective_isEtale B S hS hY U V hUcpt g φ hsurj hφ
@@ -481,3 +483,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

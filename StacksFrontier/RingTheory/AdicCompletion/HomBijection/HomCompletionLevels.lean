@@ -28,9 +28,11 @@ input of the Stacks 0882 computation on an affine chart.
 * [Stacks Project, Tag 00MB](https://stacks.math.columbia.edu/tag/00MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion.C1573
+open scoped _root_.AdicCompletion
 
 universe u
 
@@ -79,10 +81,10 @@ theorem homCompletionEquiv_apply_val (w : AdicCompletion I (P →ₗ[A] Q)) (p :
     (homCompletionEquiv I w p).val n = homQuotientMap I n (w.val n) p := by
   have : IsHausdorff I (Q ⧸ (I ^ n • ⊤ : Submodule A Q)) := isHausdorff_quotient_pow_smul_top I n
   have h := linearMap_ext_of (I.fg_of_isNoetherianRing)
-    ((eval I Q n).comp ((LinearMap.applyₗ p).comp (homCompletionEquiv I).toLinearMap))
-    ((LinearMap.applyₗ p).comp ((homQuotientMap I n).comp (eval I (P →ₗ[A] Q) n)))
+    ((_root_.AdicCompletion.eval I Q n).comp ((LinearMap.applyₗ p).comp (homCompletionEquiv I).toLinearMap))
+    ((LinearMap.applyₗ p).comp ((homQuotientMap I n).comp (_root_.AdicCompletion.eval I (P →ₗ[A] Q) n)))
     (fun f => by
-      change (homCompletionEquiv I (of I _ f) p).val n = homQuotientMap I n ((of I _ f).val n) p
+      change (homCompletionEquiv I (_root_.AdicCompletion.of I _ f) p).val n = homQuotientMap I n ((_root_.AdicCompletion.of I _ f).val n) p
       rw [homCompletionEquiv_of_apply]
       rfl)
   exact LinearMap.congr_fun h w
@@ -91,10 +93,10 @@ theorem homCompletionEquiv_apply_val (w : AdicCompletion I (P →ₗ[A] Q)) (p :
 of `Hom_A(P, Q)`.** -/
 theorem existsUnique_homQuotientMap_eq
     (c : ∀ n : ℕ, P →ₗ[A] Q ⧸ (I ^ n • ⊤ : Submodule A Q))
-    (hc : ∀ {m n : ℕ} (hle : m ≤ n), transitionMap I Q hle ∘ₗ c n = c m) :
+    (hc : ∀ {m n : ℕ} (hle : m ≤ n), _root_.AdicCompletion.transitionMap I Q hle ∘ₗ c n = c m) :
     ∃! w : AdicCompletion I (P →ₗ[A] Q), ∀ n, homQuotientMap I n (w.val n) = c n := by
-  refine ⟨(homCompletionEquiv I).symm (lift I c hc), fun n => LinearMap.ext fun p => ?_,
-    fun w hw => (homCompletionEquiv I).injective (LinearMap.ext fun p => ext fun n => ?_)⟩
+  refine ⟨(homCompletionEquiv I).symm (_root_.AdicCompletion.lift I c hc), fun n => LinearMap.ext fun p => ?_,
+    fun w hw => (homCompletionEquiv I).injective (LinearMap.ext fun p => _root_.AdicCompletion.ext fun n => ?_)⟩
   · rw [← homCompletionEquiv_apply_val, LinearEquiv.apply_symm_apply]
     rfl
   · rw [homCompletionEquiv_apply_val, hw n, LinearEquiv.apply_symm_apply]
@@ -104,14 +106,14 @@ theorem existsUnique_homQuotientMap_eq
 of `Hom_A(P, Q)` is determined by the maps `P ⟶ Q / Iⁿ Q` it induces on the levels. -/
 theorem eq_of_homQuotientMap_eq {w w' : AdicCompletion I (P →ₗ[A] Q)}
     (h : ∀ n, homQuotientMap I n (w.val n) = homQuotientMap I n (w'.val n)) : w = w' :=
-  (homCompletionEquiv I).injective (LinearMap.ext fun p => ext fun n => by
+  (homCompletionEquiv I).injective (LinearMap.ext fun p => _root_.AdicCompletion.ext fun n => by
     rw [homCompletionEquiv_apply_val, homCompletionEquiv_apply_val, h n])
 
 omit [IsNoetherianRing A] [Module.Finite A P] [Module.Finite A Q] in
 /-- The transition maps of the levels compose. -/
 theorem transitionMap_trans_apply {M : Type*} [AddCommGroup M] [Module A M] {k m n : ℕ}
     (hkm : k ≤ m) (hmn : m ≤ n) (z : M ⧸ (I ^ n • ⊤ : Submodule A M)) :
-    transitionMap I M (hkm.trans hmn) z = transitionMap I M hkm (transitionMap I M hmn z) := by
+    _root_.AdicCompletion.transitionMap I M (hkm.trans hmn) z = _root_.AdicCompletion.transitionMap I M hkm (_root_.AdicCompletion.transitionMap I M hmn z) := by
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ z
   rfl
 
@@ -119,8 +121,8 @@ omit [IsNoetherianRing A] [Module.Finite A P] [Module.Finite A Q] in
 /-- A family of maps into the levels which is compatible with the successive transition maps
 is compatible with all of them. -/
 theorem transitionMap_comp_of_succ (c : ∀ n : ℕ, P →ₗ[A] Q ⧸ (I ^ n • ⊤ : Submodule A Q))
-    (hc : ∀ n, transitionMap I Q (Nat.le_succ n) ∘ₗ c (n + 1) = c n) {m n : ℕ} (hle : m ≤ n) :
-    transitionMap I Q hle ∘ₗ c n = c m := by
+    (hc : ∀ n, _root_.AdicCompletion.transitionMap I Q (Nat.le_succ n) ∘ₗ c (n + 1) = c n) {m n : ℕ} (hle : m ≤ n) :
+    _root_.AdicCompletion.transitionMap I Q hle ∘ₗ c n = c m := by
   induction n, hle using Nat.le_induction with
   | base =>
     refine LinearMap.ext fun p => ?_
@@ -160,7 +162,7 @@ theorem bijective_limit_of_homQuotient {H : Type*} [AddCommGroup H] [Module A H]
     {Y : ℕ → Type*} (trY : ∀ n, Y (n + 1) → Y n)
     (ψ : ∀ n, Y n → (P →ₗ[A] Q ⧸ (I ^ (n + 1) • ⊤ : Submodule A Q)))
     (hψ : ∀ n, Function.Injective (ψ n))
-    (hψtr : ∀ n y, ψ n (trY n y) = transitionMap I Q (Nat.le_succ (n + 1)) ∘ₗ ψ (n + 1) y)
+    (hψtr : ∀ n y, ψ n (trY n y) = _root_.AdicCompletion.transitionMap I Q (Nat.le_succ (n + 1)) ∘ₗ ψ (n + 1) y)
     (c : ∀ n, X n → Y n)
     (hc : ∀ n h, ψ n (c n (π n h)) = (Submodule.mkQ _) ∘ₗ ε h)
     (Φ : { t : ∀ n, X n // ∀ n, trX n (t (n + 1)) = t n } →
@@ -184,7 +186,7 @@ theorem bijective_limit_of_homQuotient {H : Type*} [AddCommGroup H] [Module A H]
     rw [← hK, ← hπtr, hh, hh, t.property n]
   let mkC : (t : { t : ∀ n, X n // ∀ n, trX n (t (n + 1)) = t n }) → (h : ℕ → H) →
       (∀ n, π n (h n) = t.val n) → AdicCompletion I (P →ₗ[A] Q) := fun t h hh =>
-    AdicCompletion.mk I _ (AdicCauchySequence.mk I _ (fun n => ε (h n)) fun n =>
+    AdicCompletion.mk I _ (_root_.AdicCompletion.AdicCauchySequence.mk I _ (fun n => ε (h n)) fun n =>
       (SModEq.mono (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_succ n)))
         (hcauchy t h hh n)).symm)
   have hmkC : ∀ t h hh (n : ℕ), homQuotientMap I n ((mkC t h hh).val n) =
@@ -199,15 +201,15 @@ theorem bijective_limit_of_homQuotient {H : Type*} [AddCommGroup H] [Module A H]
     have hw := eq_of_homQuotientMap_eq I (w := mkC t h hh) (w' := mkC t' h' hh') fun m => by
         rw [hmkC t h hh, hmkC t' h' hh']
         refine LinearMap.ext fun p => ?_
-        exact congrArg (transitionMap I Q (Nat.le_succ m)) (LinearMap.congr_fun (hagree m) p)
+        exact congrArg (_root_.AdicCompletion.transitionMap I Q (Nat.le_succ m)) (LinearMap.congr_fun (hagree m) p)
     refine Subtype.ext (funext fun n => ?_)
     rw [← hh, ← hh', hK]
     have h1 := congrArg (fun w : AdicCompletion I (P →ₗ[A] Q) => w.val (n + 1)) hw
     exact ((hcauchy t h hh n).symm.trans h1).trans (hcauchy t' h' hh' n)
   · let cc : ∀ n : ℕ, P →ₗ[A] Q ⧸ (I ^ n • ⊤ : Submodule A Q)
-      | 0 => transitionMap I Q (Nat.zero_le 1) ∘ₗ ψ 0 (y.val 0)
+      | 0 => _root_.AdicCompletion.transitionMap I Q (Nat.zero_le 1) ∘ₗ ψ 0 (y.val 0)
       | n + 1 => ψ n (y.val n)
-    have hsucc : ∀ n, transitionMap I Q (Nat.le_succ n) ∘ₗ cc (n + 1) = cc n := by
+    have hsucc : ∀ n, _root_.AdicCompletion.transitionMap I Q (Nat.le_succ n) ∘ₗ cc (n + 1) = cc n := by
       intro n
       cases n with
       | zero => rfl
@@ -236,3 +238,4 @@ theorem bijective_limit_of_homQuotient {H : Type*} [AddCommGroup H] [Module A H]
 end AdicCompletion.C1573
 
 end
+end Stacks

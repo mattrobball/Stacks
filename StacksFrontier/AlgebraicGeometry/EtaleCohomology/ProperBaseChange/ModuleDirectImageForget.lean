@@ -46,11 +46,11 @@ image** ([Stacks, Tag 03FD]): through the equivalence with sheaves of modules ov
 sheaf of rings `Λ̲`, its higher direct images vanish. -/
 theorem rightAcyclic_etaleAbelianDirectImage_etaleModuleForgetUniv_obj {X Y : Scheme.{u}}
     (f : X ⟶ Y) (I : EtaleModules.{u, r} Λ X) [Injective I] :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
-    (etaleAbelianDirectImage.{u, r} f).rightAcyclic ((etaleModuleForgetAb.{u, r} Λ X).obj I) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+    (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, r} f) ((etaleModuleForgetAb.{u, r} Λ X).obj I)) :=
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
   by
   refine (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived _ _).2 fun p hp => ?_
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩

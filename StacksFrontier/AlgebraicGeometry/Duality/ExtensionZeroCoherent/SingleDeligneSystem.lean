@@ -18,21 +18,23 @@ modules `𝓘^n𝓕` placed in degree `p`, with the inclusions `𝓘^(n+1)𝓕 �
   system `(𝓘^n𝓕)` placed in degree `p`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The Deligne system `(𝓘^n𝓕[-p])` of a coherent module `𝓕` placed in degree `p`. -/
-public abbrev singleDeligneSystem [IsNoetherian X] (W : X.Opens) (I : X.IdealSheafData)
-    (hI : (I.support : Set X) = (Set.range W.ι.base)ᶜ) (F : X.Modules) [F.IsCoherent] (p : ℤ) :
+public abbrev singleDeligneSystem [AlgebraicGeometry.IsNoetherian X] (W : X.Opens) (I : X.IdealSheafData)
+    (hI : (I.support : Set X) = (Set.range W.ι.base)ᶜ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) :
     DeligneSystem W.ι :=
   DeligneTriangle.deligneSystemOfComplex W.ι I hI
     ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) p).obj F)
@@ -241,8 +243,8 @@ open SingleDeligneSystem in
 `𝒪_X`-module `𝓕`, the Deligne system `(𝓘^n𝓕[-p])` is, as an inverse system of `D(𝒪_X)`, the
 inverse system `(𝓘^n𝓕)` of ideal-power multiples, with the inclusions as transitions, placed in
 degree `p`. -/
-public def singleDeligneSystemIso [IsNoetherian X] (W : X.Opens) (I : X.IdealSheafData)
-    (hI : (I.support : Set X) = (Set.range W.ι.base)ᶜ) (F : X.Modules) [F.IsCoherent] (p : ℤ) :
+public def singleDeligneSystemIso [AlgebraicGeometry.IsNoetherian X] (W : X.Opens) (I : X.IdealSheafData)
+    (hI : (I.support : Set X) = (Set.range W.ι.base)ᶜ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) :
     (singleDeligneSystem W I hI F p).system ⋙ (boundedCoherentDerived X).ι ≅
       Stacks.Duality.idealPowerSystem I F ⋙ DerivedCategory.singleFunctor X.Modules p :=
   (singleDeligneSystem W I hI F p).representation ≪≫
@@ -252,3 +254,4 @@ public def singleDeligneSystemIso [IsNoetherian X] (W : X.Opens) (I : X.IdealShe
 end AlgebraicGeometry
 
 end
+end Stacks

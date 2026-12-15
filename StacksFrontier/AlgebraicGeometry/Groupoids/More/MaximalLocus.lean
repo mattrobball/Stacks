@@ -38,7 +38,8 @@ does not depend on the chosen implementation of a fibre product.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -245,3 +246,4 @@ public theorem exists_open_with_preimage_maximal_locus
   simpa only [h, r] using hV
 
 end AlgebraicGeometry
+end Stacks

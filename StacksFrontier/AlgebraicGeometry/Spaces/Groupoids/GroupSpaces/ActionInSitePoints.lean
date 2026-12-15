@@ -68,15 +68,17 @@ does not.
 * [Stacks Project, Tag 044Q](https://stacks.math.columbia.edu/tag/044Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u v w
 
 namespace CategoryTheory.Functor.LaxMonoidal
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.LaxMonoidal
 
 /-- **The action morphism of a transported module structure.** It is the lax monoidal comparison
 of the functor followed by the image of the original action morphism. This is the defining
@@ -169,7 +171,7 @@ theorem smul_objectOverStar :
     γ[groupOverStar 𝒞 S hS Bo F, objectOverStar 𝒞 S hS Bo P] =
       Functor.LaxMonoidal.μ (overStar 𝒞 S hS Bo) (F ⋙ forget GrpCat) P ≫
         (overStar 𝒞 S hS Bo).map γ[F ⋙ forget GrpCat, P] :=
-  Functor.LaxMonoidal.modObj_smul (overStar 𝒞 S hS Bo) _ rfl rfl
+  CategoryTheory.Functor.LaxMonoidal.modObj_smul (overStar 𝒞 S hS Bo) _ rfl rfl
 
 /-- The underlying morphism of presheaves of the transported action. -/
 theorem smul_objectOverStar_left :
@@ -223,3 +225,4 @@ theorem terminalSpaceProdIso_hom (Q : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

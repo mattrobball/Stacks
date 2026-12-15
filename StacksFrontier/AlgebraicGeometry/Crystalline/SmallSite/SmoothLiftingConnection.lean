@@ -57,6 +57,7 @@ restricted to `Y` rather than against `ambientD`.
 * [Stacks Project, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,8 +70,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite AlgebraicGeometry.Scheme.Hom
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry Opposite _root_.AlgebraicGeometry.Scheme.Hom
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -79,11 +80,11 @@ noncomputable section
 namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 
 variable {S : GlobalCrystallineSituation.{u}} (T : Situation07MW S)
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The canonical connection on `F_Y`** relative to `Y ⟶ S`: `connectionApp`, with its Leibniz
 rule `connectionApp_smul`. -/
-def moduleConnection : ModuleConnection T.toBase (T.liftingModule F) where
+def moduleConnection : AlgebraicGeometry.Scheme.Hom.ModuleConnection T.toBase (T.liftingModule F) where
   d U := AddMonoidHom.mk' (T.connectionApp hF U) (T.connectionApp_add hF U)
   d_restrict k s := T.connectionApp_restrict hF k s
   leibniz U b s := T.connectionApp_smul hF U b s
@@ -91,8 +92,8 @@ def moduleConnection : ModuleConnection T.toBase (T.liftingModule F) where
 /-- The twisted de Rham differential `F_Y ⊗ Ω^q_{Y/S} ⟶ F_Y ⊗ Ω^{q+1}_{Y/S}` in degree `q`, as a
 morphism of sheaves of `f^{-1}𝒪_S`-modules (`twistedDifferentialApp_baseScalar_smul`). -/
 def twistedDifferential (q : ℕ) :
-    twistedTerm T.toBase (T.liftingModule F) q ⟶
-      twistedTerm T.toBase (T.liftingModule F) (q + 1) where
+    AlgebraicGeometry.Scheme.Hom.twistedTerm T.toBase (T.liftingModule F) q ⟶
+      AlgebraicGeometry.Scheme.Hom.twistedTerm T.toBase (T.liftingModule F) (q + 1) where
   val := PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (T.twistedDifferentialApp hF q U)
       naturality U V k := by
@@ -102,19 +103,19 @@ def twistedDifferential (q : ℕ) :
 
 /-- `twistedDifferential` on sections is `twistedDifferentialApp`. -/
 theorem twistedDifferential_val_app (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
-    (x : (twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
+    (x : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
     (T.twistedDifferential hF q).val.app U x = T.twistedDifferentialApp hF q U x :=
   rfl
 
 /-- **The twisted de Rham differential of the canonical connection on `F_Y`**: the wedge pairing is
 `twistedFormsWedgeSection` and the differential is `twistedDifferential`, with the Leibniz rule
 `twistedDifferentialApp_twistedTmul`. -/
-def twistedDeRhamDifferential : TwistedDeRhamDifferential (T.moduleConnection hF) where
-  wedge q U η ω := twistedFormsWedgeSection T.toBase (T.liftingModule F) q U η ω
-  wedge_add q U η η' ω := twistedFormsWedgeSection_add T.toBase (T.liftingModule F) q U η η' ω
-  wedge_restrict q _ _ k η ω := twistedFormsWedgeSection_restrict T.toBase (T.liftingModule F) q k
+def twistedDeRhamDifferential : AlgebraicGeometry.Scheme.Hom.TwistedDeRhamDifferential (T.moduleConnection hF) where
+  wedge q U η ω := AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) q U η ω
+  wedge_add q U η η' ω := AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_add T.toBase (T.liftingModule F) q U η η' ω
+  wedge_restrict q _ _ k η ω := AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_restrict T.toBase (T.liftingModule F) q k
       η ω
-  wedge_tmul q U s α ω := twistedFormsWedgeSection_tmul T.toBase (T.liftingModule F) q U s α ω
+  wedge_tmul q U s α ω := AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_tmul T.toBase (T.liftingModule F) q U s α ω
   d q := T.twistedDifferential hF q
   d_tmul q U s ω := T.twistedDifferentialApp_twistedTmul hF q U s ω
 
@@ -135,7 +136,7 @@ That the connection is the canonical one of [Stacks, Tag 07J6] is
 @[stacks 07MW "(2): the restriction F_Y of a crystal F in quasi-coherent O_{X/S}-modules comes \
 endowed with a canonical integrable connection F_Y ⟶ F_Y ⊗ Ω_{Y/S}, the restriction of the 07J6 \
 connection, with its twisted de Rham complex"]
-def moduleWithConnection : ModuleWithConnection T.toBase where
+def moduleWithConnection : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase where
   module := T.liftingModule F
   connection := T.moduleConnection hF
   differential := T.twistedDeRhamDifferential hF
@@ -155,7 +156,7 @@ theorem moduleWithConnection_connection_d (U : (T.Y.Opens)ᵒᵖ) (s : (T.liftin
           ((crystalDeRhamDifferential hF 0).hom.app
             (op (T.crystallineThickening.restrictOpen U.unop))
             ((T.twistedFormsRestrictionIso F 0).inv.app U
-              (ULift.up (twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne U)))))).down :=
+              (ULift.up (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne U)))))).down :=
   rfl
 
 /-- **For a crystal, the connection is the canonical connection `crystalConnectionCris` of
@@ -169,7 +170,7 @@ theorem moduleWithConnection_connection_d_eq_crystalConnectionCris (hC : IsSheaf
             ((tensorDifferentialFormsSheafZeroIso S F).hom.hom.app
               (op (T.crystallineThickening.restrictOpen U.unop))
               ((T.twistedFormsRestrictionIso F 0).inv.app U
-                (ULift.up (twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne U))))))).down
+                (ULift.up (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne U))))))).down
                     := by
   rw [moduleWithConnection_connection_d, crystalDeRhamDifferential_zero_eq hF hC]
   rfl
@@ -189,7 +190,7 @@ theorem moduleWithConnection_connection_d_eq_canonical
               (op (T.crystallineThickening.restrictOpen U.unop))
               ((T.twistedFormsRestrictionIso F 0).inv.app U
                 (ULift.up
-                  (twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne U))))))).down :=
+                  (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne U))))))).down :=
   T.moduleWithConnection_connection_d_eq_crystalConnectionCris hF
     (isSheafCrystal_of_isQuasicoherentOnSite F hF) U s
 
@@ -214,7 +215,7 @@ theorem moduleWithConnection_connection_d_affine {W : T.Y.Opens} (hW : IsAffineO
 /-- **The twisted de Rham differential is the differential of [Stacks, Tag 07LM], restricted to
 `Y`.** -/
 theorem moduleWithConnection_differential_d (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
-    (x : (twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
+    (x : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
     ((T.moduleWithConnection hF).differential.d q).val.app U x =
       ((T.twistedFormsRestrictionIso F (q + 1)).hom.app U
         ((crystalDeRhamDifferential hF q).hom.app
@@ -223,3 +224,6 @@ theorem moduleWithConnection_differential_d (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
   rfl
 
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+end
+end
+end Stacks

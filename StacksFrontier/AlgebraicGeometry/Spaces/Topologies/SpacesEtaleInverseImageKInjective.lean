@@ -29,9 +29,10 @@ postcomposition with `h`, and it carries K-injective complexes to K-injective co
 * [Stacks Project, Tag 04BH](https://stacks.math.columbia.edu/tag/04BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 -- The slice-category smallness instances `CategoryTheory.small_over` and
 -- `CategoryTheory.locallySmall_over` send the searches for the sheaf pullback's left Kan
@@ -41,10 +42,11 @@ attribute [-instance] CategoryTheory.small_over CategoryTheory.locallySmall_over
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Postcomposition preserves equalizers of spaces-étale sites: they are computed on the
 underlying algebraic spaces, which postcomposition leaves unchanged. -/
-instance preservesEqualizers_spacesEtalePostcomp (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance preservesEqualizers_spacesEtalePostcomp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom) :
     PreservesLimitsOfShape WalkingParallelPair (spacesEtalePostcomp B S hS f hf) :=
   have : ReflectsLimitsOfShape WalkingParallelPair (SpacesEtale.toSpaces B S hS Y) :=
@@ -58,8 +60,9 @@ instance preservesEqualizers_spacesEtalePostcomp (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] smallEtaleAbelianInverseImage_additive
 
@@ -111,3 +114,4 @@ theorem isKInjective_smallEtaleAbelianInverseImage_of_isEtale {U V : T.Spaces} (
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

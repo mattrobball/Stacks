@@ -152,7 +152,7 @@ namespace CategoryTheory.ObjectProperty
 universe v u
 
 /-- Two equal object properties have equivalent full subcategories. -/
-public def equivalenceOfEq {A : Type u} [Category.{v} A] {P Q : ObjectProperty A} (h : P = Q) :
+public def _root_.Stacks.CategoryTheory.ObjectProperty.equivalenceOfEq {A : Type u} [Category.{v} A] {P Q : ObjectProperty A} (h : P = Q) :
     P.FullSubcategory ≌ Q.FullSubcategory := by
   subst h; exact Equivalence.refl
 
@@ -166,33 +166,33 @@ universe u m d
 
 /-- A coarser topology on the underlying category of a chosen big `τ`-site over `S`, which is
 itself the topology of a chosen big `τ'`-site over `S`. -/
-public structure BigSite.Coarsening {τ : CoveringTopology} {S : Scheme.{u}}
-    (B : BigSite τ S) (τ' : CoveringTopology) where
+public structure BigSite.Coarsening {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
+    (B : BigSite τ S) (τ' : AlgebraicGeometry.CoveringTopology) where
   /-- The coarser Grothendieck topology, on the same underlying category. -/
   topology : GrothendieckTopology B.category
   /-- The coarser topology is contained in the finer one: `τ` is stronger than `τ'`. -/
   le : topology ≤ B.topology
   /-- The coarser topology is the one of the corresponding accepted big-site construction. -/
   chosen :
-    (τ' = .zariski ∧ ∃ C : BigZariskiSite.{u},
+    (τ' = .zariski ∧ ∃ C : AlgebraicGeometry.BigZariskiSite.{u},
       ∃ hS : C.Contains S, ∃ _e : C.schemeCardinal = B.cutoff,
-        HEq topology (BigZariskiOver.topology C S hS)) ∨
-    (τ' = .etale ∧ ∃ C : BigEtaleSite.{u},
+        HEq topology (AlgebraicGeometry.BigZariskiOver.topology C S hS)) ∨
+    (τ' = .etale ∧ ∃ C : AlgebraicGeometry.BigEtaleSite.{u},
       ∃ hS : C.Contains S, ∃ _e : C.cutoff = B.cutoff,
-        HEq topology (BigEtaleOver.topology C S hS)) ∨
-    (τ' = .fppf ∧ ∃ C : BigFppfSite.{u},
+        HEq topology (AlgebraicGeometry.BigEtaleOver.topology C S hS)) ∨
+    (τ' = .fppf ∧ ∃ C : AlgebraicGeometry.BigFppfSite.{u},
       ∃ hS : C.Contains S, ∃ _e : C.cutoff = B.cutoff,
-        HEq topology (BigFppfOver.topology C S hS)) ∨
-    (τ' = .smooth ∧ ∃ C : BigSmoothSite.{u},
-      ∃ hS : S.size < C.cutoff, ∃ _e : C.cutoff = B.cutoff,
-        HEq topology (BigSmoothOver.topology C S hS)) ∨
-    (τ' = .syntomic ∧ ∃ C : BigSyntomicSite.{u},
+        HEq topology (AlgebraicGeometry.BigFppfOver.topology C S hS)) ∨
+    (τ' = .smooth ∧ ∃ C : AlgebraicGeometry.BigSmoothSite.{u},
+      ∃ hS : (AlgebraicGeometry.Scheme.size S) < C.cutoff, ∃ _e : C.cutoff = B.cutoff,
+        HEq topology (AlgebraicGeometry.BigSmoothOver.topology C S hS)) ∨
+    (τ' = .syntomic ∧ ∃ C : AlgebraicGeometry.BigSyntomicSite.{u},
       ∃ hS : C.Contains S, ∃ _e : C.cutoff = B.cutoff,
-        HEq topology (BigSyntomicOver.topology C S hS))
+        HEq topology (AlgebraicGeometry.BigSyntomicOver.topology C S hS))
 
 namespace BigSite.Coarsening
 
-variable {τ τ' : CoveringTopology} {S : Scheme.{u}} {B : BigSite τ S} (c : B.Coarsening τ')
+variable {τ τ' : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} {B : BigSite τ S} (c : B.Coarsening τ')
 
 /-- The chosen big `τ'`-site determined by a coarsening: the same cutoff, the same base scheme
 and the same underlying category, with the coarser topology. -/
@@ -283,13 +283,13 @@ public def adequateEquivalence (hfine : AdequateIsFineSheaf.{u, m} c) :
           B.structureSheaf)
       (fun M => Stacks.Cohomology.CompareTopologies.imageOfLE_pushforward_obj.{u + 1, u, u,
         max u m} c.le B.structureSheaf (adequate.{u, max u m} B) M.property))).trans
-    (ObjectProperty.equivalenceOfEq (c.adequate_site_eq_imageOfLE hfine))
+    (CategoryTheory.ObjectProperty.equivalenceOfEq (c.adequate_site_eq_imageOfLE hfine))
 
 end BigSite.Coarsening
 
 /-! ### The adequate modules are a weak Serre subcategory -/
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-- The step of the source's proof of [Stacks, Tag 06VQ] (3) read for every short exact
 sequence whose outer terms are adequate: the induced sequences of affine-section functors are
@@ -299,14 +299,14 @@ vanishing of `H¹` on affines of [Stacks, Tag 06VM] by
 public abbrev AdequateSectionsShortExact : Prop :=
   ∀ T : ShortComplex (SheafOfModules.{max u m} B.structureSheaf), T.ShortExact →
     IsAdequate B T.X₁ → IsAdequate B T.X₃ →
-    ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), schemeSizeBelow B.cutoff (Spec A) →
+    ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
       (T.map (affineSectionsFunctor.{u, max u m} B A f)).ShortExact
 
 /-- **[Stacks, Tag 06VQ] in the packaging of [Stacks, Tag 0754].** The adequate `𝒪`-modules on
 a chosen big `τ`-site over `S` form a weak Serre subcategory of all `𝒪`-modules on the site:
 they contain the zero module and are closed under isomorphisms, kernels, cokernels and
 extensions. These are clauses (1)–(3) of [Stacks, Tag 06VQ]. -/
-public theorem adequate_isWeakSerreClass : (adequate.{u, u} B).IsWeakSerreClass :=
+public theorem adequate_isWeakSerreClass : (CategoryTheory.ObjectProperty.IsWeakSerreClass (adequate.{u, u} B)) :=
   let := adequate_isClosedUnderKernels.{u, u} B
   let := adequate_isClosedUnderCokernels.{u, u} B
   let := adequate_isClosedUnderExtensions B
@@ -330,7 +330,7 @@ end Sheafify
 
 namespace BigSite.Coarsening
 
-variable {τ τ' : CoveringTopology} {S : Scheme.{u}} {B : BigSite τ S} (c : B.Coarsening τ')
+variable {τ τ' : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} {B : BigSite τ S} (c : B.Coarsening τ')
 
 /-- **[Stacks, Tag 070V].** Let `S` be a scheme and let `τ` and `τ'` be two of the five
 topologies `Zar`, `étale`, `smooth`, `syntomic`, `fppf`, with `τ` stronger than `τ'`, and
@@ -369,8 +369,8 @@ public def derivedAdequateEquivalence
       [J'.WEqualsLocallyBijective AddCommGrpCat.{u}]
       [EnoughInjectives (Sheaf J AddCommGrpCat.{u})]
       [HasDerivedCategory.{d} (SheafOfModules.{u} R)]
-      [HasDerivedCategory.{d} (SheafOfModules.{u} (R.ofLE h))]
-      (A : ObjectProperty (SheafOfModules.{u} R)) (ℬ : Set C), A.IsWeakSerreClass →
+      [HasDerivedCategory.{d} (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := R) h)))]
+      (A : ObjectProperty (SheafOfModules.{u} R)) (ℬ : Set C), (CategoryTheory.ObjectProperty.IsWeakSerreClass A) →
         (∀ U : C, ∃ 𝒰 : PreZeroHypercover.{u + 1} U, 𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ ℬ) →
         (∀ U ∈ ℬ, ∀ p : ℕ, 0 < p → ∀ F, A F →
           IsZero ((((sheafSections J AddCommGrpCat.{u}).obj (op U)).rightDerived p).obj
@@ -382,14 +382,14 @@ public def derivedAdequateEquivalence
     (hfine : AdequateIsFineSheaf.{u, u} c) (hcover : AffineCoarseCovering.{u} c) :
     (BigSite.derivedAdequate.{u, u, d} B).FullSubcategory ≌
       (BigSite.derivedAdequate.{u, u, d} c.site).FullSubcategory :=
-  letI : HasDerivedCategory.{d} (SheafOfModules.{u} (B.structureSheaf.ofLE c.le)) :=
+  letI : HasDerivedCategory.{d} (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := B.structureSheaf) c.le))) :=
     (inferInstance : HasDerivedCategory.{d} (SheafOfModules.{u} c.site.structureSheaf))
   (comparison c.le B.structureSheaf (adequate.{u, u} B) B.affineObjects
       (adequate_isWeakSerreClass B) hcover
       (fun U hU p hp F hF =>
         haveI : IsAffine U.left.obj := hU
         B.isZero_rightDerived_sections_of_isAdequate.{u, u} F hF U p hp)).trans
-    (ObjectProperty.equivalenceOfEq
+    (CategoryTheory.ObjectProperty.equivalenceOfEq
       (congrArg DerivedCategoryB.derivedCategoryB
         (c.adequate_site_eq_imageOfLE hfine)))
 

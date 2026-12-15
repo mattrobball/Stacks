@@ -37,10 +37,11 @@ through a whiskering.
 * [Stacks Project, Tag 01SG](https://stacks.math.columbia.edu/tag/01SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,7 +67,7 @@ theorem quasicoherentPushforward_eq_comp {S : Scheme.{u}} {X U U' : Over S} (j :
 source. -/
 def sourceChangeKernelCompIso (R : Type u) [CommRing R] (U U' U'' Y : Over (Spec (.of R)))
     (j' : U' ⟶ U) (j'' : U'' ⟶ U')
-    (K : Scheme.QuasicoherentModules (pullback U.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback U.hom Y.hom)) :
     sourceChangeKernel R U U'' Y (j'' ≫ j') K ≅
       sourceChangeKernel R U' U'' Y j'' (sourceChangeKernel R U U' Y j' K) :=
   ObjectProperty.isoMk _
@@ -77,3 +78,4 @@ def sourceChangeKernelCompIso (R : Type u) [CommRing R] (U U' U'' Y : Over (Spec
 end AlgebraicGeometry
 
 end
+end Stacks

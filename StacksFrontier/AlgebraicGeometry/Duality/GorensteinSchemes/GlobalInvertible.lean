@@ -133,14 +133,14 @@ This is `AlgebraicGeometry.derivedStalkSpellingFunctorIso` with the `RingCat`-st
 functor; the point of the rewriting is that the latter is declared with the model of `D(𝒪_X)`
 baked in at `HasDerivedCategory.standard`, so a statement mentioning it cannot leave that model a
 free instance argument, while this one can. The proof is the shared bridge's, unchanged. -/
-public def derivedStalkSpellingFunctorIsoAnyModel :
-    AlgebraicGeometry.derivedStalkFunctor x ≅
-      (modulesRingCatStalkFunctor x).mapDerivedCategory ⋙
+public def _root_.Stacks.AlgebraicGeometry.derivedStalkSpellingFunctorIsoAnyModel :
+    Stacks.AlgebraicGeometry.derivedStalkFunctor x ≅
+      (Stacks.AlgebraicGeometry.modulesRingCatStalkFunctor x).mapDerivedCategory ⋙
         (ModuleCat.restrictScalars.{u, u, u}
-          (ringCatStalkRingEquiv x).symm.toRingHom).mapDerivedCategory :=
-  (mapDerivedCategoryIsoOfNatIso _ _ (modulesRingCatStalkFunctorIso x)).symm ≪≫
-    mapDerivedCategoryCompIso (modulesRingCatStalkFunctor x)
-      (ModuleCat.restrictScalars.{u, u, u} (ringCatStalkRingEquiv x).symm.toRingHom)
+          (Stacks.AlgebraicGeometry.ringCatStalkRingEquiv x).symm.toRingHom).mapDerivedCategory :=
+  (mapDerivedCategoryIsoOfNatIso _ _ (Stacks.AlgebraicGeometry.modulesRingCatStalkFunctorIso x)).symm ≪≫
+    mapDerivedCategoryCompIso (Stacks.AlgebraicGeometry.modulesRingCatStalkFunctor x)
+      (ModuleCat.restrictScalars.{u, u, u} (Stacks.AlgebraicGeometry.ringCatStalkRingEquiv x).symm.toRingHom)
 
 end AlgebraicGeometry
 
@@ -160,17 +160,17 @@ of being a shifted copy of the ring, which transports along a ring isomorphism b
 `Dualizing.restrictScalarsEquivSingleIso`. -/
 public theorem isInvertible_derivedStalkFunctor_of_isInvertible (x : X)
     (K : DerivedCategory X.Modules)
-    (hK : letI := Scheme.Modules.derivedMonoidal X
+    (hK : letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
       CategoryTheory.MonoidalCategory.IsInvertible K) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
       (X.presheaf.stalk x)).choose
-    CategoryTheory.MonoidalCategory.IsInvertible ((derivedStalkFunctor x).obj K) := by
+    CategoryTheory.MonoidalCategory.IsInvertible ((AlgebraicGeometry.derivedStalkFunctor x).obj K) := by
   let : HasDerivedCategory.{u + 1} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) :=
     inferInstanceAs (HasDerivedCategory.{u + 1} X.Modules)
   let : CommRing (stalkRing X.sheaf x : Type u) :=
     StacksDraft.StalkTensor.commRing_stalk_ringSheaf X.sheaf x
   let : IsLocalRing (stalkRing X.sheaf x : Type u) :=
-    (ringCatStalkRingEquiv (X := X) x).symm.isLocalRing
+    (AlgebraicGeometry.ringCatStalkRingEquiv (X := X) x).symm.isLocalRing
   -- Invertibility of the derived stalk at the `RingCat` spelling of the stalk ring, read as
   -- "the derived stalk is a shifted copy of the stalk ring".
   obtain ⟨n, ⟨e⟩⟩ := (Dualizing.isInvertible_iff_exists_iso_single
@@ -178,11 +178,11 @@ public theorem isInvertible_derivedStalkFunctor_of_isInvertible (x : X)
       (Stacks.SheafOfModules.DerivedTensorStalk.isInvertible_derivedStalk X.sheaf x K hK)
   -- The same, over the local ring, is invertibility there.
   refine (Dualizing.isInvertible_iff_exists_iso_single
-    (B := ToType (X.presheaf.stalk x)) ((derivedStalkFunctor x).obj K)).mpr ⟨n, ⟨?_⟩⟩
-  refine (derivedStalkSpellingFunctorIsoAnyModel x).app K ≪≫ ?_
+    (B := ToType (X.presheaf.stalk x)) ((AlgebraicGeometry.derivedStalkFunctor x).obj K)).mpr ⟨n, ⟨?_⟩⟩
+  refine (AlgebraicGeometry.derivedStalkSpellingFunctorIsoAnyModel x).app K ≪≫ ?_
   refine (ModuleCat.restrictScalars
-    (ringCatStalkRingEquiv (X := X) x).symm.toRingHom).mapDerivedCategory.mapIso e ≪≫ ?_
-  exact Dualizing.restrictScalarsEquivSingleIso (ringCatStalkRingEquiv (X := X) x).symm n
+    (AlgebraicGeometry.ringCatStalkRingEquiv (X := X) x).symm.toRingHom).mapDerivedCategory.mapIso e ≪≫ ?_
+  exact Dualizing.restrictScalarsEquivSingleIso (AlgebraicGeometry.ringCatStalkRingEquiv (X := X) x).symm n
 
 /-- **Stacks Project, Tag 0BFQ, clause (1)(a), the direction "invertible ⟹ Gorenstein".** A
 locally Noetherian scheme carrying a dualizing complex which is an invertible object of `D(𝒪_X)`
@@ -193,7 +193,7 @@ The converse, and the whole of clause (1)(a) as an equivalence, is
 `StacksFrontier/AlgebraicGeometry/Duality/GorensteinSchemes/DualizingInvertible.lean`. -/
 public theorem isGorenstein_of_isInvertible_dualizingComplex [IsLocallyNoetherian X]
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
-    (hinv : letI := Scheme.Modules.derivedMonoidal X
+    (hinv : letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
       CategoryTheory.MonoidalCategory.IsInvertible K) :
     AlgebraicGeometry.IsGorenstein X where
   isGorensteinLocalRing x :=

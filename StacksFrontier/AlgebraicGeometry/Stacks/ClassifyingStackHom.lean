@@ -72,16 +72,18 @@ first model equivalence.
 * [Stacks Project, Tag 04TK](https://stacks.math.columbia.edu/tag/04TK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w v₀ u₀ v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-! ### The trivial action groupoid and the classifying stack -/
 
@@ -139,7 +141,7 @@ section GroupoidHom
 
 /-- **An element of a fibre product of presheaves is determined by its two projections.** -/
 theorem pullback_app_ext {F G H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H)
-    (g : G ⟶ H) {T : BigFppfOver C S hS} {y₁ y₂ : (pullback f g).obj (Opposite.op T)}
+    (g : G ⟶ H) {T : BigFppfOver C S hS} {y₁ y₂ : (Limits.pullback f g).obj (Opposite.op T)}
     (h₁ : (pullback.fst f g).app (Opposite.op T) y₁ = (pullback.fst f g).app (Opposite.op T) y₂)
     (h₂ : (pullback.snd f g).app (Opposite.op T) y₁ = (pullback.snd f g).app (Opposite.op T) y₂) :
     y₁ = y₂ := by
@@ -623,3 +625,4 @@ end Fppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -1144,7 +1144,7 @@ theorem nonempty_generatingSections_pullback_F :
       F).GeneratingSections := by
   set p := pullback.fst toBase.{u} (Spec.map φ)
   set q := pullback.snd toBase.{u} (Spec.map φ)
-  let E : Γ(pullback toBase.{u} (Spec.map φ), ⊤) := q.appTop ((Scheme.ΓSpecIso _).inv e₁)
+  let E : Γ(Limits.pullback toBase.{u} (Spec.map φ), ⊤) := q.appTop ((Scheme.ΓSpecIso _).inv e₁)
   have hE₃ : E = 3 * q.appTop ((Scheme.ΓSpecIso _).inv (Pi.single (M := factor.{u}) true
       (IsLocalization.Away.invSelf (cond true (3 : ULift.{u} ℤ) 2)))) := by
     rw [← map_ofNat q.appTop.hom, ← map_mul, ← map_ofNat (Scheme.ΓSpecIso _).inv.hom, ← map_mul,
@@ -1153,7 +1153,7 @@ theorem nonempty_generatingSections_pullback_F :
       (IsLocalization.Away.invSelf (cond false (3 : ULift.{u} ℤ) 2)))) := by
     rw [← map_ofNat q.appTop.hom, ← map_mul, ← map_ofNat (Scheme.ΓSpecIso _).inv.hom, ← map_mul,
       ← one_sub_e₁_eq, map_sub, map_one, map_sub, map_one]
-  let Y := pullback toBase.{u} (Spec.map φ)
+  let Y := Limits.pullback toBase.{u} (Spec.map φ)
   have hinf : Y.basicOpen E ⊓ Y.basicOpen (1 - E) = ⊥ := by
     rw [← Scheme.basicOpen_mul, mul_sub, mul_one, ← map_mul, ← map_mul, e₁_mul_e₁, sub_self,
       Scheme.basicOpen_zero]

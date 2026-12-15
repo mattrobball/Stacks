@@ -36,27 +36,29 @@ over `B`.
 * [Stacks Project, Tag 08JT](https://stacks.math.columbia.edu/tag/08JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 open CoherentSituation
 
 variable {B : BigFppfSite.{u}}
 
-variable {S : Scheme.{u}} {hS : B.Contains S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- In Situation 08JT let `f : X ⟶ B` be of finite presentation and let `G` be an `𝒪_X`-module of
 finite presentation, flat over `B`, with support proper over `B`.  If `F` is of finite
 presentation, then `Hom(F, G)` is an algebraic space affine and of finite presentation over `B`. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_isFinitePresentation
     (s : HomSituation B S hS)
-    (hf : IsFinitePresentation B S hS s.f.hom) (hF : s.F.IsFinitePresentationOnSite)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
+    (hf : IsFinitePresentation B S hS s.f.hom) (hF : (SheafOfModules.IsFinitePresentationOnSite s.F))
+    (hG : (SheafOfModules.IsFinitePresentationOnSite s.G)) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G) :
     s.IsAffineFinitePresentationAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS) :=
   isAffineFinitePresentationAlgebraicSpaceOverBase_of_stages_of_isFinitePresentation
@@ -78,7 +80,7 @@ of the site. -/
 theorem isAffineAlgebraicSpaceOverBase_of_isFinitePresentation
     (s : HomSituation B S hS)
     (hf : IsFinitePresentation B S hS s.f.hom)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite s.G)) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G)
     (hF : ∃ μ < B.cutoff, IsEtaleLocallyGeneratedBelow B S hS μ s.F) :
     s.IsAffineAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS) :=
@@ -103,11 +105,11 @@ quasi-coherent F), and affine of finite presentation over B for F of finite pres
 theorem isAffineAlgebraicSpaceOverBase_and_finitePresentation
     (s : HomSituation B S hS)
     (hf : IsFinitePresentation B S hS s.f.hom)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite s.G)) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G) :
     ((∃ μ < B.cutoff, IsEtaleLocallyGeneratedBelow B S hS μ s.F) →
         s.IsAffineAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS)) ∧
-      (s.F.IsFinitePresentationOnSite →
+      ((SheafOfModules.IsFinitePresentationOnSite s.F) →
         s.IsAffineFinitePresentationAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS)) :=
   ⟨fun hF => s.isAffineAlgebraicSpaceOverBase_of_isFinitePresentation hf hG hflat hproper hF,
     fun hF => s.isAffineFinitePresentationAlgebraicSpaceOverBase_of_isFinitePresentation hf hF hG
@@ -116,3 +118,4 @@ theorem isAffineAlgebraicSpaceOverBase_and_finitePresentation
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

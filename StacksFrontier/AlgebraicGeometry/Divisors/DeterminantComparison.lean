@@ -64,17 +64,19 @@ nor bounds the multiple.
 * [Stacks Project, Tag 0AVU](https://stacks.math.columbia.edu/tag/0AVU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules (reflexiveHull doubleDualMap doubleDualMap_id
   doubleDualMap_comp)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F F' F'' : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F F' F'' : X.Modules}
 
 /-- **The comparison map of determinant modules** attached to a morphism `f : F ⟶ F'`: the
 reflexive hull of the `r`-th exterior power of `f`. This is the map `σ` of [Stacks, Tag
@@ -103,10 +105,11 @@ instance isIso_detMap (f : F ⟶ F') [IsIso f] (r : ℤ) : IsIso (detMap f r) :=
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.SheafOfModules Scheme.Modules
+open Stacks.SheafOfModules Scheme.Modules _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} [IsIntegral X] {F F' : X.Modules} (r : ℤ)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {F F' : X.Modules} (r : ℤ)
 
 /-- **A nonzero comparison map of invertible determinant modules is a twist by an effective
 Cartier divisor.** With `L = (⋀^r F)^∨∨` and `L' = (⋀^r F')^∨∨` invertible on an integral
@@ -132,3 +135,4 @@ theorem exists_isEffectiveCartierDivisor_tensorIso_detMap (f : F ⟶ F')
 end AlgebraicGeometry
 
 end
+end Stacks

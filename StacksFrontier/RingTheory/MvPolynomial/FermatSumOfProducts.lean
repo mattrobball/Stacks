@@ -26,18 +26,20 @@ characteristic this forces `x = 0`, so no such decomposition exists.
   whose total degrees sum to less than the number of variables.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {K : Type*} [Field K] [Finite K] {ι : Type*} {n : ℕ}
 
 /-- A finite family of polynomials without constant term in `n` variables over a finite field,
 whose total degrees sum to less than `n`, has a common zero other than the origin. -/
 theorem exists_ne_zero_forall_eval_eq_zero {s : Finset ι} (f : ι → MvPolynomial (Fin n) K)
-    (hf : ∀ i ∈ s, constantCoeff (f i) = 0)
+    (hf : ∀ i ∈ s, MvPolynomial.constantCoeff (f i) = 0)
     (hdeg : ∑ i ∈ s, (f i).totalDegree < n) :
-    ∃ x : Fin n → K, x ≠ 0 ∧ ∀ i ∈ s, eval x (f i) = 0 := by
+    ∃ x : Fin n → K, x ≠ 0 ∧ ∀ i ∈ s, MvPolynomial.eval x (f i) = 0 := by
   have := Fintype.ofFinite K
   have : DecidableEq K := Classical.decEq K
   have : CharP K (ringChar K) := ringChar.charP K
@@ -45,18 +47,18 @@ theorem exists_ne_zero_forall_eval_eq_zero {s : Finset ι} (f : ι → MvPolynom
   have hdeg' : ∑ i ∈ s, (f i).totalDegree < Fintype.card (Fin n) := by rwa [Fintype.card_fin]
   have hdvd := char_dvd_card_solutions_of_sum_lt (K := K) (σ := Fin n) (ι := ι)
     (s := s) (f := f) (ringChar K) hdeg'
-  have hzero : ∀ i ∈ s, eval (0 : Fin n → K) (f i) = 0 := by
+  have hzero : ∀ i ∈ s, MvPolynomial.eval (0 : Fin n → K) (f i) = 0 := by
     intro i hi
-    rw [eval_zero]
+    rw [MvPolynomial.eval_zero]
     exact hf i hi
-  have hpos : 0 < Fintype.card { x : Fin n → K // ∀ i ∈ s, eval x (f i) = 0 } :=
+  have hpos : 0 < Fintype.card { x : Fin n → K // ∀ i ∈ s, MvPolynomial.eval x (f i) = 0 } :=
     Fintype.card_pos_iff.mpr ⟨⟨0, hzero⟩⟩
-  have hne : Fintype.card { x : Fin n → K // ∀ i ∈ s, eval x (f i) = 0 } ≠ 1 := by
+  have hne : Fintype.card { x : Fin n → K // ∀ i ∈ s, MvPolynomial.eval x (f i) = 0 } ≠ 1 := by
     intro h
     rw [h] at hdvd
     exact (Fact.out : (ringChar K).Prime).one_lt.ne' (Nat.dvd_one.mp hdvd)
   obtain ⟨y, hy⟩ := Fintype.exists_ne_of_one_lt_card (by omega) (⟨0, hzero⟩ :
-    { x : Fin n → K // ∀ i ∈ s, eval x (f i) = 0 })
+    { x : Fin n → K // ∀ i ∈ s, MvPolynomial.eval x (f i) = 0 })
   exact ⟨y.val, fun h => hy (Subtype.ext h), y.property⟩
 
 /-- Over a finite field the Fermat polynomial `∑ⱼ Xⱼ ^ d` in `n` variables, with `d` prime to the
@@ -64,9 +66,9 @@ characteristic, is not a sum `∑ᵢ uᵢ vᵢ` of products of polynomials witho
 total degrees sum to less than `n`. -/
 theorem sum_X_pow_ne_sum_mul {d : ℕ} {s : Finset ι} (u v : ι → MvPolynomial (Fin n) K)
     (hd : (d : K) ≠ 0) (hd2 : 2 ≤ d)
-    (hu : ∀ i ∈ s, constantCoeff (u i) = 0) (hv : ∀ i ∈ s, constantCoeff (v i) = 0)
+    (hu : ∀ i ∈ s, MvPolynomial.constantCoeff (u i) = 0) (hv : ∀ i ∈ s, MvPolynomial.constantCoeff (v i) = 0)
     (hdeg : ∑ i ∈ s, ((u i).totalDegree + (v i).totalDegree) < n) :
-    ∑ j : Fin n, (X j : MvPolynomial (Fin n) K) ^ d ≠ ∑ i ∈ s, u i * v i := by
+    ∑ j : Fin n, (MvPolynomial.X j : MvPolynomial (Fin n) K) ^ d ≠ ∑ i ∈ s, u i * v i := by
   classical
   intro heq
   obtain ⟨x, hx0, hx⟩ := exists_ne_zero_forall_eval_eq_zero
@@ -82,25 +84,25 @@ theorem sum_X_pow_ne_sum_mul {d : ℕ} {s : Finset ι} (u v : ι → MvPolynomia
         intro i _
         rw [Fintype.sum_bool]
         simp)
-  have hxu : ∀ i ∈ s, eval x (u i) = 0 := fun i hi => hx (i, true) (by simp [hi])
-  have hxv : ∀ i ∈ s, eval x (v i) = 0 := fun i hi => hx (i, false) (by simp [hi])
+  have hxu : ∀ i ∈ s, MvPolynomial.eval x (u i) = 0 := fun i hi => hx (i, true) (by simp [hi])
+  have hxv : ∀ i ∈ s, MvPolynomial.eval x (v i) = 0 := fun i hi => hx (i, false) (by simp [hi])
   obtain ⟨j, hj⟩ : ∃ j, x j ≠ 0 := by
     by_contra h
     exact hx0 (funext fun j => by simpa using not_not.mp (not_exists.mp h j))
-  have hL : pderiv j (∑ j' : Fin n, (X j' : MvPolynomial (Fin n) K) ^ d) =
-      (d : MvPolynomial (Fin n) K) * X j ^ (d - 1) := by
+  have hL : MvPolynomial.pderiv j (∑ j' : Fin n, (MvPolynomial.X j' : MvPolynomial (Fin n) K) ^ d) =
+      (d : MvPolynomial (Fin n) K) * MvPolynomial.X j ^ (d - 1) := by
     rw [map_sum, Finset.sum_eq_single j]
-    · rw [pderiv_pow, pderiv_X_self, mul_one]
+    · rw [MvPolynomial.pderiv_pow, MvPolynomial.pderiv_X_self, mul_one]
     · intro b _ hb
-      rw [pderiv_pow, pderiv_X_of_ne hb, mul_zero]
+      rw [MvPolynomial.pderiv_pow, MvPolynomial.pderiv_X_of_ne hb, mul_zero]
     · simp
-  have hR : eval x (pderiv j (∑ i ∈ s, u i * v i)) = 0 := by
+  have hR : MvPolynomial.eval x (MvPolynomial.pderiv j (∑ i ∈ s, u i * v i)) = 0 := by
     rw [map_sum, map_sum]
     refine Finset.sum_eq_zero fun i hi => ?_
-    rw [pderiv_mul, map_add, map_mul, map_mul, hxu i hi, hxv i hi, zero_mul, mul_zero, add_zero]
+    rw [MvPolynomial.pderiv_mul, map_add, map_mul, map_mul, hxu i hi, hxv i hi, zero_mul, mul_zero, add_zero]
   have hcalc : (d : K) * x j ^ (d - 1) = 0 := by
-    have := congrArg (fun P => eval x (pderiv j P)) heq
-    simp only [hL, hR, map_mul, map_pow, eval_X, map_natCast] at this
+    have := congrArg (fun P => MvPolynomial.eval x (MvPolynomial.pderiv j P)) heq
+    simp only [hL, hR, map_mul, map_pow, MvPolynomial.eval_X, map_natCast] at this
     exact this
   rcases mul_eq_zero.mp hcalc with h | h
   · exact hd h
@@ -109,3 +111,4 @@ theorem sum_X_pow_ne_sum_mul {d : ℕ} {s : Finset ι} (u v : ι → MvPolynomia
 end MvPolynomial
 
 end
+end Stacks

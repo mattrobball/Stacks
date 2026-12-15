@@ -174,7 +174,7 @@ For `L` ample the source is all of `X` (`Stacks.SectionRingProjMorphism.projHomO
 general `⋃ X_a` is the largest open on which the construction makes sense, and that is where the
 Stacks project's statement puts it as well. -/
 @[stacks 01PZ]
-public noncomputable def projHom : (nvUnion L).toScheme ⟶ Proj (grading L) :=
+public noncomputable def projHom : (nvUnion L).toScheme ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) :=
   (nvCover L).glueMorphisms
     (fun c ↦ (Stacks.SectionRingChartOpen.chartHomOn L c.val c.deg_pos
       (le_refl (nvOpen L c.val))).val)
@@ -214,7 +214,7 @@ The identity is checked on the cover: on the piece `X_b` the composite is the ch
 as `X_b ∩ X_a`, which is also what the right-hand side restricts to. -/
 @[stacks 01PZ "the preimage of a basic open"]
 public theorem projHom_preimage_projBasicOpen {d : ℕ} (a : powSections L d) (hd : 0 < d) :
-    projHom L ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)
+    projHom L ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)
       = (nvUnion L).ι ⁻¹ᵁ nvOpen L a := by
   refine opens_ext_of_preimage_homOfLE fun c ↦ ?_
   rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, Scheme.homOfLE_ι]
@@ -230,7 +230,7 @@ takes. -/
 @[stacks 01PZ "the preimage of a basic open, as an open of X"]
 public theorem image_projHom_preimage_projBasicOpen {d : ℕ} (a : powSections L d) (hd : 0 < d) :
     (nvUnion L).ι ''ᵁ
-        (projHom L ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a))
+        (projHom L ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a))
       = nvOpen L a := by
   rw [projHom_preimage_projBasicOpen L a hd, Scheme.Hom.image_preimage_eq_opensRange_inf,
     Scheme.Opens.opensRange_ι]
@@ -260,13 +260,13 @@ that is, the open `⋃ X_a` of `Stacks.SectionRingProjMorphism.projHom` is the w
 nothing more. Ampleness is not needed:
 `Stacks.SectionRingProjMorphism.projHomOfIsAmple` is this morphism at the proof
 `Stacks.SectionRingProjMorphism.nvUnion_eq_top_of_isAmple` of that hypothesis. -/
-public noncomputable def projHomOfCovers (h : nvUnion L = ⊤) : X ⟶ Proj (grading L) :=
+public noncomputable def projHomOfCovers (h : nvUnion L = ⊤) : X ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) :=
   (Scheme.topIso X).inv ≫ (X.isoOfEq h).inv ≫ projHom L
 
 /-- **Clause (1) of Stacks Tag 01PZ on all of `X`, under clause (a) of that tag alone.** -/
 public theorem projHomOfCovers_preimage_projBasicOpen (h : nvUnion L = ⊤) {d : ℕ}
     (a : powSections L d) (hd : 0 < d) :
-    projHomOfCovers L h ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)
+    projHomOfCovers L h ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)
       = nvOpen L a := by
   rw [projHomOfCovers, Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage,
     projHom_preimage_projBasicOpen L a hd, ← Scheme.Hom.comp_preimage,
@@ -276,13 +276,13 @@ public theorem projHomOfCovers_preimage_projBasicOpen (h : nvUnion L = ⊤) {d :
 /-- **The canonical morphism `X ⟶ Proj Γ_*(X, L)` for `L` ample.** Ampleness is exactly what makes
 the open `⋃ X_a` of `Stacks.SectionRingProjMorphism.projHom` the whole of `X`. -/
 public noncomputable def projHomOfIsAmple (hL : Stacks.Ample.IsAmple X L) :
-    X ⟶ Proj (grading L) :=
+    X ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) :=
   projHomOfCovers L (nvUnion_eq_top_of_isAmple L hL)
 
 /-- **Clause (1) of Stacks Tag 01PZ on all of `X`, for `L` ample.** -/
 public theorem projHomOfIsAmple_preimage_projBasicOpen (hL : Stacks.Ample.IsAmple X L) {d : ℕ}
     (a : powSections L d) (hd : 0 < d) :
-    projHomOfIsAmple L hL ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)
+    projHomOfIsAmple L hL ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)
       = nvOpen L a :=
   projHomOfCovers_preimage_projBasicOpen L (nvUnion_eq_top_of_isAmple L hL) a hd
 

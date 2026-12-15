@@ -29,9 +29,10 @@ a prime of that ring computes both.
   over a nonempty affine chart is the rank of the module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
@@ -46,16 +47,17 @@ theorem Module.IsFiniteLocallyFreeOfRank.eq_of_nontrivial {R : Type u} [CommRing
     (rankAtStalk_eq_of_isFiniteLocallyFreeOfRank r hr p)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The sections over an affine chart `T` of a module cartesian on affine charts are the base
 change of its sections over an affine chart `W` below which `T` lies, so they inherit a rank. -/
 theorem isFiniteLocallyFreeOfRank_sections_of_hom (G : Modules.{u, u} B S hS F hF)
     (hcart : IsCartesianOnAffineCharts G) {W T : SmallEtale B S hS F} (f : T ⟶ W)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hT : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T)) {d : ℕ}
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hT : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T)) {d : ℕ}
     (h : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF W) (G.val.obj (op W)) d) :
     Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF T) (G.val.obj (op T)) d := by
   let := chartAlgebra (hF := hF) f
@@ -70,7 +72,7 @@ theorem eq_of_isFiniteLocallyFreeOfRank_sections (G : Modules.{u, u} B S hS F hF
     (hcart : IsCartesianOnAffineCharts G) {m r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) G r)
     (A : SmallEtale B S hS F)
-    (hA : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
     (hm : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF A) (G.val.obj (op A)) m)
     (z : (BigFppfOver.toScheme B S hS).obj A.obj.left) : m = r := by
   obtain ⟨V₁, g₁, hg₁, z₁, -⟩ := exists_mem_sieve_scheme_point B S hS F A
@@ -87,3 +89,4 @@ theorem eq_of_isFiniteLocallyFreeOfRank_sections (G : Modules.{u, u} B S hS F hF
 end AlgebraicGeometry.Space
 
 end
+end Stacks

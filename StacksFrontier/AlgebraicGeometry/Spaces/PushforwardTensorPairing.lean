@@ -58,20 +58,22 @@ sections of `ℐⁿ𝒬` are `ℐ(U)ⁿ · 𝒬(U)`
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The tensor product of `𝒪_X`-modules**, as the sheafification of the objectwise tensor
 product (`Stacks.SheafOfModules.Tensor.sheafTensor`). -/
@@ -189,7 +191,7 @@ the images of pure tensors under the unit of sheafification; so `d` vanishes on 
 the affine charts, which cover every chart, and the target of `d` is separated. -/
 theorem epi_pushforwardTensorPairing
     (hspan : ∀ V : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
         ∀ z : M₃.val.obj (op ((smallBaseChange B S hS π hrep).obj V)),
           z ∈ AddSubmonoid.closure {w | ∃ x y, w = β (op ((smallBaseChange B S hS π hrep).obj V))
             x y}) :
@@ -208,7 +210,7 @@ theorem epi_pushforwardTensorPairing
     exact h2
   -- `d` vanishes on the sections over affine charts
   have haff : ∀ (V : SmallEtale B S hS X.obj),
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
         ∀ z : (bcPushforward B S hS π hrep M₃).val.obj (op V), (d.val.app (op V)).hom z = 0 := by
     intro V hV z
     have hmem := hspan V hV (bcSection B S hS π hrep z)
@@ -252,8 +254,8 @@ variable (I : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
 /-- The sections of `ℐⁿ` over an affine chart are the `n`-th power of the ideal of sections of
 `ℐ`, for a quasi-coherent sheaf of ideals `ℐ`. -/
 theorem idealSheafPow_obj_eq_pow_smul_top_of_isAffine
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (n : ℕ) {W : SmallEtale B S hS Y.obj} (hW : IsAffine (chartScheme W)) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (n : ℕ) {W : SmallEtale B S hS Y.obj} (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     (SheafOfModules.idealSheafPow I n).obj (op W) =
       chartSectionIdeal B S hS Y.obj Y.property I W ^ n •
         (⊤ : Submodule (chartRing B S hS Y.obj Y.property W) ((SheafOfModules.unit
@@ -269,7 +271,7 @@ theorem idealSheafPow_obj_eq_pow_smul_top_of_isAffine
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS Y.obj Y.property).O))
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _ hI) n hW
 
 
@@ -361,12 +363,12 @@ def idealPowSmulPairing (a : ℕ) (Q : Modules.{u, u} B S hS Y.obj Y.property) :
 quasi-coherent sheaf of ideals `ℐ` and a quasi-coherent `𝒬`: over an affine chart the sections of
 `ℐᵃ𝒬` are `ℐ(U)ᵃ · 𝒬(U)`. -/
 theorem epi_idealPowSmulPairing (hπ : IsAffineHom B S hS π.hom)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (a : ℕ) (Q : Modules.{u, u} B S hS Y.obj
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (a : ℕ) (Q : Modules.{u, u} B S hS Y.obj
         Y.property)
-    (hQ : Q.IsQuasicoherentOnSite) :
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)) :
     Epi (idealPowSmulPairing B S hS π hrep I a Q) := by
   refine epi_pushforwardTensorPairing B S hS π hrep _ _ _ _ _ _ _ _ _ fun V hV z => ?_
-  have hV' : IsAffine (chartScheme ((smallBaseChange B S hS π hrep).obj V)) :=
+  have hV' : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS π hrep).obj V)) :=
     isAffine_smallBaseChange_obj B S hS π hrep hπ V hV
   have h2 := chartSubmodule_idealPowSubmodule_eq_of_isAffine B S hS Y.obj Y.property I Q
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _ hQ)
@@ -436,11 +438,11 @@ def idealSheafPowMulPairing (n m : ℕ) :
 /-- **The product `π_*ℐⁿ ⊗ π_*ℐᵐ ⟶ π_*ℐⁿ⁺ᵐ` is an epimorphism** for an affine `π` and a
 quasi-coherent `ℐ`: over an affine chart the sections of `ℐᵏ` are `ℐ(U)ᵏ`. -/
 theorem epi_idealSheafPowMulPairing (hπ : IsAffineHom B S hS π.hom)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (n m : ℕ) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (n m : ℕ) :
     Epi (idealSheafPowMulPairing B S hS π hrep I n m) := by
   refine epi_pushforwardTensorPairing B S hS π hrep _ _ _ (idealSheafPowMulSection B S hS I n m)
     _ _ _ _ _ fun V hV z => ?_
-  have hV' : IsAffine (chartScheme ((smallBaseChange B S hS π hrep).obj V)) :=
+  have hV' : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS π hrep).obj V)) :=
     isAffine_smallBaseChange_obj B S hS π hrep hπ V hV
   have hmem : ∀ k (w : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS Y.obj Y.property).O)).val.obj
@@ -513,7 +515,7 @@ theorem epi_idealSheafPowMulPairing (hπ : IsAffineHom B S hS π.hom)
 Stacks 0GV0 by which `ℰ^{⊗ n}` surjects onto `π_*ℐⁿ`, the surjection
 `π_*ℐⁿ ⊗ π_*ℐ ⟶ π_*ℐⁿ⁺¹` being `AlgebraicGeometry.Space.epi_idealSheafPowMulPairing`. -/
 theorem exists_isFiniteLocallyFreeOnSite_epi_bcPushforward_idealSheafPow
-    (hπ : IsAffineHom B S hS π.hom) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hπ : IsAffineHom B S hS π.hom) (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (e : E ⟶ bcPushforward B S hS π hrep I.toSheafOfModules) (he : Epi e) (n : ℕ) :
     ∃ (P : Modules.{u, u} B S hS X.obj X.property) (_ : SheafOfModules.IsFiniteLocallyFreeOnSite P)
@@ -645,3 +647,4 @@ end PureTensors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

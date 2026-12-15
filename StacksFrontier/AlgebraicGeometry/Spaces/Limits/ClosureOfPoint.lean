@@ -79,13 +79,15 @@ source instead invokes Stacks 0CUH and the uniqueness of the reduced induced str
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -108,7 +110,7 @@ private theorem exists_stage_nbhd_of_eq_iInf {ι : Type*} [Nonempty ι] {X : Typ
   obtain ⟨V', hV'V, hV'open, hxV'⟩ := mem_nhds_iff.1 hV
   exact ⟨i, V', hV'open, hxV', fun y hy ↦ hVW (hV'V hy)⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
@@ -269,7 +271,7 @@ private theorem reducedClosedSubspace_spec {X : (BigFppfOver B S hS)ᵒᵖ ⥤ T
       Set.range (pointsMap B S hS (reducedClosedSubspace B S hS X hX T hT).toFunctor
         (reducedClosedSubspace B S hS X hX T hT).ι) = T ∧
       HasEtaleLocalProperty B S hS (reducedClosedSubspace B S hS X hX T hT).toFunctor
-        (fun Y : Scheme.{u} ↦ IsReduced Y) :=
+        (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) :=
   ⟨isClosedSubspace_reducedClosedSubspace B S hS X hX T hT,
     range_pointsMap_ι_reducedClosedSubspace B S hS X hX T hT,
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X hX T hT⟩
@@ -309,9 +311,9 @@ theorem exists_iso_limit_reducedClosure_of_limitReduced
       (∀ i, IsAlgebraicSpace B S hS (E.obj i)) →
       (∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (E.map f)) →
       (∀ i, Mono (η.app i)) →
-      (∀ i, HasEtaleLocalProperty B S hS (E.obj i) (fun Y : Scheme.{u} ↦ IsReduced Y)) →
+      (∀ i, HasEtaleLocalProperty B S hS (E.obj i) (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y)) →
       IsAlgebraicSpace B S hS (limit E) ∧
-        HasEtaleLocalProperty B S hS (limit E) (fun Y : Scheme.{u} ↦ IsReduced Y)) :
+        HasEtaleLocalProperty B S hS (limit E) (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y)) :
     ∃ (E : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (η : E ⟶ D)
       (e : (reducedClosedSubspace B S hS (limit D)
           hLim
@@ -323,7 +325,7 @@ theorem exists_iso_limit_reducedClosure_of_limitReduced
             = η.app i) ∧
         (∀ i, IsAlgebraicSpace B S hS (E.obj i)) ∧
         (∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (E.map f)) ∧
-        HasEtaleLocalProperty B S hS (limit E) (fun Y : Scheme.{u} ↦ IsReduced Y) ∧
+        HasEtaleLocalProperty B S hS (limit E) (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) ∧
         e.hom ≫ limMap η = (reducedClosedSubspace B S hS (limit D)
           hLim
           (closure {x}) isClosed_closure).ι := by
@@ -338,7 +340,7 @@ theorem exists_iso_limit_reducedClosure_of_limitReduced
   have hAr : ∀ i : I, Set.range (pointsMap B S hS (A i).toFunctor (A i).ι) =
       closure {pointsMap B S hS (limit D) (limit.π D i) x} := fun i ↦ (hA i).2.1
   have hAred : ∀ i, HasEtaleLocalProperty B S hS (A i).toFunctor
-      (fun Y : Scheme.{u} ↦ IsReduced Y) := fun i ↦ (hA i).2.2
+      (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) := fun i ↦ (hA i).2.2
   -- they form an inverse system over `D`
   have hlift : ∀ {i j : I} (f : i ⟶ j), ∃ g : (A i).toFunctor ⟶ (A j).toFunctor,
       g ≫ (A j).ι = (A i).ι ≫ D.map f := fun {i j} f ↦
@@ -442,7 +444,7 @@ theorem exists_iso_limit_reducedClosure (hSize : #I < B.cutoff.ord.cof)
             = η.app i) ∧
         (∀ i, IsAlgebraicSpace B S hS (E.obj i)) ∧
         (∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (E.map f)) ∧
-        HasEtaleLocalProperty B S hS (limit E) (fun Y : Scheme.{u} ↦ IsReduced Y) ∧
+        HasEtaleLocalProperty B S hS (limit E) (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) ∧
         e.hom ≫ limMap η = (reducedClosedSubspace B S hS (limit D)
           (isAlgebraicSpace_limit B S hS D hSize hHomSize hD hAffine)
           (closure {x}) isClosed_closure).ι :=
@@ -476,7 +478,7 @@ theorem exists_iso_limit_reducedClosure_of_mono {ν : Cardinal.{u}} (hSize : #I 
             = η.app i) ∧
         (∀ i, IsAlgebraicSpace B S hS (E.obj i)) ∧
         (∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (E.map f)) ∧
-        HasEtaleLocalProperty B S hS (limit E) (fun Y : Scheme.{u} ↦ IsReduced Y) ∧
+        HasEtaleLocalProperty B S hS (limit E) (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) ∧
         e.hom ≫ limMap η = (reducedClosedSubspace B S hS (limit D)
           (isAlgebraicSpace_limit_of_mono B S hS D hSize hν hHomSize hD hAffine hMono)
           (closure {x}) isClosed_closure).ι :=
@@ -496,3 +498,4 @@ theorem exists_iso_limit_reducedClosure_of_mono {ν : Cardinal.{u}} (hSize : #I 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,9 +69,9 @@ def overEtaleFunctor : Over W ⥤ W.left.Etale where
 /-- An étale `W`-scheme `V`, as the étale `X`-scheme `V ⟶ W ⟶ X` over `W`. Composed with
 `Over.forget W` it is `Scheme.Etale.smallEtaleCompose W.hom`. -/
 def overEtaleInverse : W.left.Etale ⥤ Over W where
-  obj V := Over.mk (X := W) (Y := (Scheme.Etale.smallEtaleCompose W.hom).obj V)
+  obj V := Over.mk (X := W) (Y := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).obj V)
     (MorphismProperty.Over.homMk V.hom rfl)
-  map {V V'} g := Over.homMk ((Scheme.Etale.smallEtaleCompose W.hom).map g) (by
+  map {V V'} g := Over.homMk ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).map g) (by
     apply MorphismProperty.Over.Hom.ext
     change g.left ≫ V'.hom = V.hom
     exact MorphismProperty.Over.w g)
@@ -240,7 +240,7 @@ end Component
 
 section Cochains
 
-open CochainComplex.HomComplex Stacks.AbelianInternalHom
+open _root_.CochainComplex.HomComplex Stacks.AbelianInternalHom
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 

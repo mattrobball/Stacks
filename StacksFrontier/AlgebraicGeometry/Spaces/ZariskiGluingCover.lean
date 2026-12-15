@@ -38,17 +38,19 @@ comes with the covering of it induced by the charts. From this, the glueing step
 * [Stacks Project, Tag 000Q](https://stacks.math.columbia.edu/tag/000Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section GlueData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} {X : I → BigFppfOver B S hS}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : ∀ i, yoneda.obj (X i) ⟶ F}
 
@@ -63,8 +65,8 @@ noncomputable def createsColimit_openChartGlueData_of_contains
   have _ : HasColimit ((openChartGlueData hf).diagram.multispan ⋙
     BigFppfOver.toScheme B S hS) := hasColimit_openChartGlueData_comp hf
   refine createsColimit_toScheme _ ?_
-  change (colimit ((openChartGlueData hf).diagram.multispan ⋙
-    BigFppfOver.toScheme B S hS)).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (colimit ((openChartGlueData hf).diagram.multispan ⋙
+    BigFppfOver.toScheme B S hS))) < B.cutoff
   rw [Scheme.size_congr (@HasColimit.isoOfNatIso _ _ _ _ _ _
     (hasColimit_openChartGlueData_comp hf) (hasMulticoequalizer_mapGlueData_toScheme hf)
     ((openChartGlueData hf).diagramIso (BigFppfOver.toScheme B S hS)))]
@@ -124,11 +126,11 @@ theorem ofArrows_mem_topology_openChartGlueData_of_contains
     fun i => (openChartGlueData hf).ι_gluedIso_hom (BigFppfOver.toScheme B S hS) i
   refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS (openChartGlueData hf).ι
     (fun i => ?_) (fun x => ?_)
-  · have h₁ : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ((openChartGlueData hf).ι i) ≫
+  · have h₁ : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ((openChartGlueData hf).ι i) ≫
         ((openChartGlueData hf).gluedIso (BigFppfOver.toScheme B S hS)).hom) := by
       rw [hcomp i]
-      exact Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i
-    exact IsOpenImmersion.of_comp _
+      exact AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _
       ((openChartGlueData hf).gluedIso (BigFppfOver.toScheme B S hS)).hom
   · obtain ⟨i, y, hy⟩ := (openChartSchemeGlueData hf).ι_jointly_surjective
       (((openChartGlueData hf).gluedIso (BigFppfOver.toScheme B S hS)).hom x)
@@ -164,7 +166,7 @@ theorem exists_representing_cover_of_openCharts
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
       (∀ i, (BigFppfOver.toScheme B S hS).map (g i) ≫ ε.hom =
         (openChartSchemeGlueData hf).ι i) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) := by
   classical
@@ -176,7 +178,7 @@ theorem exists_representing_cover_of_openCharts
     ofArrows_mem_topology_openChartGlueData_of_contains hf hglued
   let hlim : ∀ i j, IsLimit (D.vPullbackCone i j) := fun i j =>
     isLimit_vPullbackCone_openChartGlueData_of_contains hf hglued i j
-  let E := D.oneHypercover (J := BigFppfOver.topology B S hS) hcov hlim
+  let E := (CategoryTheory.GlueData.oneHypercover D (J := BigFppfOver.topology B S hS) hcov hlim)
   have hcompat : ∀ i j : I, H.obj.map (D.f i j).op (yonedaEquiv (f i)) =
       H.obj.map (D.t i j ≫ D.f j i).op (yonedaEquiv (f j)) := by
     intro i j
@@ -279,11 +281,11 @@ theorem exists_representing_cover_of_openCharts
     D.gluedIso (BigFppfOver.toScheme B S hS), fun i => ?_,
     fun i => D.ι_gluedIso_hom (BigFppfOver.toScheme B S hS) i, fun i => ?_, fun y => ?_⟩
   · exact (Iso.comp_inv_eq (asIso η)).mpr (hηfac i).symm
-  · have h₁ : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (D.ι i) ≫
+  · have h₁ : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (D.ι i) ≫
         (D.gluedIso (BigFppfOver.toScheme B S hS)).hom) := by
       rw [D.ι_gluedIso_hom (BigFppfOver.toScheme B S hS) i]
-      exact Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i
-    exact IsOpenImmersion.of_comp ((BigFppfOver.toScheme B S hS).map (D.ι i))
+      exact AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp ((BigFppfOver.toScheme B S hS).map (D.ι i))
       (D.gluedIso (BigFppfOver.toScheme B S hS)).hom
   · obtain ⟨i, z, hz⟩ := (openChartSchemeGlueData hf).ι_jointly_surjective
       ((D.gluedIso (BigFppfOver.toScheme B S hS)).hom y)
@@ -303,10 +305,10 @@ theorem exists_representing_cover_of_openCharts_of_size_le
     (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i))
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f))
     (hI : #I < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (g : ∀ i, X i ⟶ Y),
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) := by
   obtain ⟨Y, e, g, -, hfg, -, hgopen, hgcov⟩ := exists_representing_cover_of_openCharts hF hf hsurj
@@ -317,7 +319,7 @@ end GlueData
 
 section Gluing
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf category over `S`, read as a morphism of schemes, commutes with
 the structure morphisms to `S`. -/
@@ -350,7 +352,7 @@ theorem hasZariskiGluing : HasZariskiGluing B S hS := by
     Multicoequalizer.desc (openChartSchemeGlueData hf).diagram S
       (fun i => B.inclusion.map (X i).hom) hw,
     (openChartSchemeGlueData hf).ι,
-    fun i => Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i,
+    fun i => AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i,
     fun i => Multicoequalizer.π_desc (openChartSchemeGlueData hf).diagram S
       (fun i => B.inclusion.map (X i).hom) hw i,
     fun y => (openChartSchemeGlueData hf).ι_jointly_surjective y, fun hY => ?_⟩
@@ -395,3 +397,4 @@ end Gluing
 end AlgebraicGeometry
 
 end
+end Stacks

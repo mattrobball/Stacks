@@ -47,19 +47,21 @@ with Stacks' `SheafHom`, which is Mathlib's `CategoryTheory.sheafHom`, so
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
-open Limits MonoidalCategory MonoidalClosed
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.MonoidalClosed
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
 
 /-- For any site `C`, the category of sheaves of sets on `C` is monoidal closed for the
 cartesian monoidal structure — i.e. cartesian closed — with no further hypotheses. -/
 @[instance_reducible]
 noncomputable def monoidalClosed_sheaf_type :
-    MonoidalClosed (Sheaf J (Type (max u v))) :=
+    CategoryTheory.MonoidalClosed (CategoryTheory.Sheaf J (Type (max u v))) :=
   inferInstance
 
 /-- For sheaves `F`, `G`, `H` on a site `C` there is a bijection
@@ -68,11 +70,12 @@ noncomputable def monoidalClosed_sheaf_type :
 `- ⊗ G ⊣ ihom G` (with a braiding swap), so it holds by construction of the instance and does not
 identify `ihom G H` with the explicit sheaf `SheafHom(G, H)` of Stacks 0BWQ. Stacks 0BWQ itself,
 with Mathlib's `sheafHom`, is `CategoryTheory.SheafHomAdj.prodHomEquivSheafHom`. -/
-noncomputable def tensorHomEquivIhom {A : Type*} [Category.{max u v} A]
-    [CartesianMonoidalCategory A] [MonoidalClosed (Cᵒᵖ ⥤ A)] [HasSheafify J A]
-    (F G H : Sheaf J A) :
-    (F ⊗ G ⟶ H) ≃ (F ⟶ (ihom G).obj H) :=
-  letI : BraidedCategory (Sheaf J A) := .ofCartesianMonoidalCategory
-  (Iso.homCongr (β_ F G) (Iso.refl H)).trans ((ihom.adjunction G).homEquiv F H)
+noncomputable def tensorHomEquivIhom {A : Type*} [CategoryTheory.Category.{max u v} A]
+    [CategoryTheory.CartesianMonoidalCategory A] [CategoryTheory.MonoidalClosed (Cᵒᵖ ⥤ A)] [CategoryTheory.HasSheafify J A]
+    (F G H : CategoryTheory.Sheaf J A) :
+    (F ⊗ G ⟶ H) ≃ (F ⟶ (CategoryTheory.ihom G).obj H) :=
+  letI : CategoryTheory.BraidedCategory (CategoryTheory.Sheaf J A) := .ofCartesianMonoidalCategory
+  (CategoryTheory.Iso.homCongr (β_ F G) (CategoryTheory.Iso.refl H)).trans ((CategoryTheory.ihom.adjunction G).homEquiv F H)
 
 end CategoryTheory.Sheaf
+end Stacks

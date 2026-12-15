@@ -56,11 +56,12 @@ difference of the two morphisms, which is exactly `d[b] ↦ [φ(b)] - b`.
   part (2) supplies the homotopy.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃
 
-open Algebra MvPolynomial
+open _root_.Algebra MvPolynomial
 
 namespace NaiveCotangent
 
@@ -273,3 +274,4 @@ end Tower
 end NaiveCotangent
 
 end
+end Stacks

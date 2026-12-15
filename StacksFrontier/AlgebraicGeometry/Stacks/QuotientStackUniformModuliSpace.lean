@@ -99,15 +99,17 @@ over the flat `Y' ⟶ Y` with `Y'` in it; for such `Y'` the base-changed spaces 
 * [Stacks Project, Tag 0DUI](https://stacks.math.columbia.edu/tag/0DUI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The objects of the 2-category of stacks in groupoids -/
@@ -116,14 +118,14 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 big fppf site** (Stacks 02ZK): its category fibred in sets of Stacks 0458, with the morphism
 universe enlarged to that of the ambient bicategory. -/
 abbrev spaceAsStack (X : AlgebraicSpaces C S hS) :
-    StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)
+    CategoryTheory.StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)
       (BigFppfOver.topology C S hS) :=
   ⟨liftedFibredCategory X, isStackInGroupoids_liftedFibredCategory X⟩
 
 /-- **The quotient stack of Stacks 044Q, as an object of the 2-category of stacks in groupoids on
 the big fppf site** (Stacks 02ZK). -/
 abbrev quotientStackAsStack (G : GroupoidInAlgebraicSpaces C S hS B) :
-    StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)
+    CategoryTheory.StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)
       (BigFppfOver.topology C S hS) :=
   ⟨quotientStack G, isStackInGroupoids_quotientStack G⟩
 
@@ -131,15 +133,15 @@ abbrev quotientStackAsStack (G : GroupoidInAlgebraicSpaces C S hS B) :
 
 section Transfer
 
-variable {𝒳 𝒬 𝒮 : StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)
+variable {𝒳 𝒬 𝒮 : CategoryTheory.StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)
     (BigFppfOver.topology C S hS)}
   {F : 𝒬 ⟶ 𝒮} {A : 𝒳 ⟶ 𝒮}
 
 /-- The second projection of a 2-commutative square, composed with a 1-morphism into a category
 fibred in sets, factors through the comparison 1-morphism of a pre-morphism of squares: the
 comparison 2-morphism of Stacks 003O becomes an equality there. -/
-private theorem comp_snd_eq_of_preHom {T Q : Bicategory.TwoCommSq F A}
-    (N : Bicategory.TwoCommSq.PreHom T Q)
+private theorem comp_snd_eq_of_preHom {T Q : CategoryTheory.Bicategory.TwoCommSq F A}
+    (N : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q)
     {E : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (K : 𝒳.toBasedCategory ⥤ᵇ (fibredCategory C S hS E).val) :
     BasedFunctor.comp T.snd.hom K =
@@ -150,8 +152,8 @@ private theorem comp_snd_eq_of_preHom {T Q : Bicategory.TwoCommSq F A}
 the chosen 2-fibre product**, against the test objects selected by any predicate `Pr`. -/
 private theorem forall_existsUnique_snd_of_isTwoFibreProduct {Y : AlgebraicSpaces C S hS}
     (D : 𝒳.toBasedCategory ⥤ᵇ (fibredCategory C S hS Y.obj).val)
-    {P Q : Bicategory.TwoCommSq F A}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {P Q : CategoryTheory.Bicategory.TwoCommSq F A}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (Pr : AlgebraicSpaces C S hS → Prop)
     (hQ' : ∀ (W : AlgebraicSpaces C S hS), Pr W →
       ∀ g : Q.pt.toBasedCategory ⥤ᵇ (fibredCategory C S hS W.obj).val,
@@ -165,30 +167,30 @@ private theorem forall_existsUnique_snd_of_isTwoFibreProduct {Y : AlgebraicSpace
             (associatedMap C S hS h.hom).val.hom = g := by
   classical
   intro W hW g
-  obtain ⟨e, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hP
-    ((Bicategory.twoFibreProductPreHom hQ P).comp (Bicategory.twoFibreProductPreHom hP Q))
+  obtain ⟨e, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hP
+    ((CategoryTheory.Bicategory.twoFibreProductPreHom hQ P).comp (CategoryTheory.Bicategory.twoFibreProductPreHom hP Q))
     (.id P)
   obtain ⟨h, hh, hu⟩ := hQ' W hW
-    (BasedFunctor.comp (Bicategory.twoFibreProductPreHom hP Q).hom.hom g)
+    (BasedFunctor.comp (CategoryTheory.Bicategory.twoFibreProductPreHom hP Q).hom.hom g)
   refine ⟨h, ?_, fun h' hh' => hu h' ?_⟩
-  · refine Eq.trans (comp_snd_eq_of_preHom (Bicategory.twoFibreProductPreHom hQ P)
+  · refine Eq.trans (comp_snd_eq_of_preHom (CategoryTheory.Bicategory.twoFibreProductPreHom hQ P)
       (BasedFunctor.comp D (associatedMap C S hS h.hom).val.hom)) ?_
     refine Eq.trans (congrArg
       (fun k : Q.pt.toBasedCategory ⥤ᵇ (fibredCategory C S hS W.obj).val =>
-        BasedFunctor.comp (Bicategory.twoFibreProductPreHom hQ P).hom.hom k) hh) ?_
+        BasedFunctor.comp (CategoryTheory.Bicategory.twoFibreProductPreHom hQ P).hom.hom k) hh) ?_
     exact (comp_eq_of_basedNatTrans e.hom.hom g).trans (BasedFunctor.id_comp g)
-  · refine Eq.trans (comp_snd_eq_of_preHom (Bicategory.twoFibreProductPreHom hP Q)
+  · refine Eq.trans (comp_snd_eq_of_preHom (CategoryTheory.Bicategory.twoFibreProductPreHom hP Q)
       (BasedFunctor.comp D (associatedMap C S hS h'.hom).val.hom)) ?_
     exact congrArg
       (fun k : P.pt.toBasedCategory ⥤ᵇ (fibredCategory C S hS W.obj).val =>
-        BasedFunctor.comp (Bicategory.twoFibreProductPreHom hP Q).hom.hom k) hh'
+        BasedFunctor.comp (CategoryTheory.Bicategory.twoFibreProductPreHom hP Q).hom.hom k) hh'
 
 /-- **The moduli-space property of the second projection of a 2-fibre product does not depend on
 the chosen 2-fibre product.** -/
 theorem isBasedCategoricalModuliSpace_snd_of_isTwoFibreProduct {Y : AlgebraicSpaces C S hS}
     (D : 𝒳.toBasedCategory ⥤ᵇ (fibredCategory C S hS Y.obj).val)
-    {P Q : Bicategory.TwoCommSq F A}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {P Q : CategoryTheory.Bicategory.TwoCommSq F A}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQ' : IsBasedCategoricalModuliSpace Y (BasedFunctor.comp Q.snd.hom D)) :
     IsBasedCategoricalModuliSpace Y (BasedFunctor.comp P.snd.hom D) :=
   fun W g => forall_existsUnique_snd_of_isTwoFibreProduct D hP hQ (fun _ => True)
@@ -198,8 +200,8 @@ theorem isBasedCategoricalModuliSpace_snd_of_isTwoFibreProduct {Y : AlgebraicSpa
 product does not depend on the chosen 2-fibre product.** -/
 theorem isBasedCategoricalModuliSpaceIn_snd_of_isTwoFibreProduct {Y : AlgebraicSpaces C S hS}
     (D : 𝒳.toBasedCategory ⥤ᵇ (fibredCategory C S hS Y.obj).val)
-    {P Q : Bicategory.TwoCommSq F A}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {P Q : CategoryTheory.Bicategory.TwoCommSq F A}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (Pr : AlgebraicSpaces C S hS → Prop)
     (hQ' : IsBasedCategoricalModuliSpaceIn Pr Y (BasedFunctor.comp Q.snd.hom D)) :
     IsBasedCategoricalModuliSpaceIn Pr Y (BasedFunctor.comp P.snd.hom D) :=
@@ -292,7 +294,7 @@ abbrev baseChangeSituationSquare {Y' : AlgebraicSpaces C S hS} (a : Y' ⟶ Y) :=
 `AlgebraicGeometry.Stack.baseChangeSituationSquare` is a 2-fibre product, so the base change of
 the situation of Stacks 0DUH is the situation of the base-changed groupoid. -/
 def isTwoFibreProduct_baseChangeSituationSquare {Y' : AlgebraicSpaces C S hS} (a : Y' ⟶ Y) :
-    Bicategory.IsTwoFibreProduct (baseChangeSituationSquare hB G φ hφ a) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (baseChangeSituationSquare hB G φ hφ a) :=
   baseChangeQuotientStackSquare_isTwoFibreProduct.{u, u} G (hB.from Y) (hB.from Y') a
     (hB.hom_ext _ _) φ (hB.hom_ext _ _) hφ
 
@@ -335,11 +337,11 @@ include hF in
 Stacks 0DTG square**, as far as the factorization property against any class of test objects is
 concerned. -/
 private theorem forall_existsUnique_snd_iff
-    (P : Bicategory.TwoCommSq
+    (P : CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom F : quotientStackAsStack G ⟶ spaceAsStack Y)
       (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
         spaceAsStack Y' ⟶ spaceAsStack Y))
-    (hP : Bicategory.IsTwoFibreProduct P) (Pr : AlgebraicSpaces C S hS → Prop) :
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (Pr : AlgebraicSpaces C S hS → Prop) :
     (∀ (W : AlgebraicSpaces C S hS), Pr W →
         ∀ g : P.pt.toBasedCategory ⥤ᵇ (fibredCategory C S hS W.obj).val,
           ∃! h : Y' ⟶ W,
@@ -366,11 +368,11 @@ change `Y' ×_Y [U/R] ⟶ Y'`, presented by any 2-fibre product of the cospan, i
 moduli space exactly when the base-changed quotient map `U' ⟶ Y'` is a categorical quotient of the
 base-changed pre-relation `(t', s')`. -/
 theorem isBasedCategoricalModuliSpace_snd_iff_isCategoricalQuotient
-    (P : Bicategory.TwoCommSq
+    (P : CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom F : quotientStackAsStack G ⟶ spaceAsStack Y)
       (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
         spaceAsStack Y' ⟶ spaceAsStack Y))
-    (hP : Bicategory.IsTwoFibreProduct P) :
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     IsBasedCategoricalModuliSpace Y'
         (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y')) ↔
       Space.IsCategoricalQuotient (baseChangeSituationPreRelation hB G φ hφ a)
@@ -394,11 +396,11 @@ theorem isBasedCategoricalModuliSpaceIn_snd_iff_isCategoricalQuotientIn
     (Pr : AlgebraicSpaces C S hS → Prop)
     (hR : Pr (baseChangeSituationGroupoid hB G φ hφ a).arrows)
     (hU : Pr (baseChangeSituationGroupoid hB G φ hφ a).objects)
-    (P : Bicategory.TwoCommSq
+    (P : CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom F : quotientStackAsStack G ⟶ spaceAsStack Y)
       (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
         spaceAsStack Y' ⟶ spaceAsStack Y))
-    (hP : Bicategory.IsTwoFibreProduct P) :
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     IsBasedCategoricalModuliSpaceIn Pr Y'
         (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y')) ↔
       Space.IsCategoricalQuotientIn (fun Z : Over B => Pr Z.left)
@@ -465,11 +467,11 @@ include hF in
 /-- The uniform equivalence with the cospan carried as `F`. -/
 private theorem forall_isBasedCategoricalModuliSpace_iff :
     (∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
-        ∀ P : Bicategory.TwoCommSq
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq
             (Bicategory.InducedBicategory.mkHom F : quotientStackAsStack G ⟶ spaceAsStack Y)
             (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
               spaceAsStack Y' ⟶ spaceAsStack Y),
-          Bicategory.IsTwoFibreProduct P →
+          CategoryTheory.Bicategory.IsTwoFibreProduct P →
             IsBasedCategoricalModuliSpace Y'
               (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y'))) ↔
       ∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
@@ -489,11 +491,11 @@ private theorem forall_isBasedCategoricalModuliSpaceIn_iff
     (hU : ∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y),
       Pr (baseChangeSituationGroupoid hB G φ hφ a).objects) :
     (∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
-        ∀ P : Bicategory.TwoCommSq
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq
             (Bicategory.InducedBicategory.mkHom F : quotientStackAsStack G ⟶ spaceAsStack Y)
             (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
               spaceAsStack Y' ⟶ spaceAsStack Y),
-          Bicategory.IsTwoFibreProduct P →
+          CategoryTheory.Bicategory.IsTwoFibreProduct P →
             IsBasedCategoricalModuliSpaceIn Pr Y'
               (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y'))) ↔
       ∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
@@ -513,11 +515,11 @@ private theorem isUniformIn_iff_of_isClosedUnderLimitsOfShape
     (Pr : ObjectProperty (AlgebraicSpaces C S hS)) [Pr.IsClosedUnderLimitsOfShape WalkingCospan]
     (hR : Pr G.arrows) (hU : Pr G.objects) :
     (Pr Y ∧ ∀ (Y' : AlgebraicSpaces C S hS), Pr Y' → ∀ (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
-        ∀ P : Bicategory.TwoCommSq
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq
             (Bicategory.InducedBicategory.mkHom F : quotientStackAsStack G ⟶ spaceAsStack Y)
             (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
               spaceAsStack Y' ⟶ spaceAsStack Y),
-          Bicategory.IsTwoFibreProduct P →
+          CategoryTheory.Bicategory.IsTwoFibreProduct P →
             IsBasedCategoricalModuliSpaceIn Pr Y'
               (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y'))) ↔
       Pr G.arrows ∧ Pr G.objects ∧ Pr Y ∧
@@ -557,12 +559,12 @@ groupoids of Stacks 02ZK. -/
 @[stacks 0DUI "the uniform case, for a groupoid over the terminal base as in the source"]
 theorem quotientStack_isUniformCategoricalModuliSpace_iff_isUniformCategoricalQuotient :
     (∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
-        ∀ P : Bicategory.TwoCommSq
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq
             (Bicategory.InducedBicategory.mkHom (BasedFunctor.comp f (liftedFibredCategoryUp Y)) :
               quotientStackAsStack G ⟶ spaceAsStack Y)
             (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
               spaceAsStack Y' ⟶ spaceAsStack Y),
-          Bicategory.IsTwoFibreProduct P →
+          CategoryTheory.Bicategory.IsTwoFibreProduct P →
             IsBasedCategoricalModuliSpace Y'
               (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y'))) ↔
       ∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
@@ -594,12 +596,12 @@ theorem quotientStack_isUniformCategoricalModuliSpaceIn_iff_isUniformCategorical
       Pr (baseChangeSituationGroupoid hB G (restrictedMorphism G f)
         (restrictedMorphism_isInvariant G f) a).objects) :
     (∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
-        ∀ P : Bicategory.TwoCommSq
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq
             (Bicategory.InducedBicategory.mkHom (BasedFunctor.comp f (liftedFibredCategoryUp Y)) :
               quotientStackAsStack G ⟶ spaceAsStack Y)
             (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
               spaceAsStack Y' ⟶ spaceAsStack Y),
-          Bicategory.IsTwoFibreProduct P →
+          CategoryTheory.Bicategory.IsTwoFibreProduct P →
             IsBasedCategoricalModuliSpaceIn Pr Y'
               (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y'))) ↔
       ∀ (Y' : AlgebraicSpaces C S hS) (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
@@ -627,12 +629,12 @@ theorem quotientStack_isUniformModuliSpaceIn_iff_isUniformQuotientIn_of_isClosed
     (Pr : ObjectProperty (AlgebraicSpaces C S hS)) [Pr.IsClosedUnderLimitsOfShape WalkingCospan]
     (hR : Pr G.arrows) (hU : Pr G.objects) :
     (Pr Y ∧ ∀ (Y' : AlgebraicSpaces C S hS), Pr Y' → ∀ (a : Y' ⟶ Y), Space.IsFlat C S hS a.hom →
-        ∀ P : Bicategory.TwoCommSq
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq
             (Bicategory.InducedBicategory.mkHom (BasedFunctor.comp f (liftedFibredCategoryUp Y)) :
               quotientStackAsStack G ⟶ spaceAsStack Y)
             (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap a) :
               spaceAsStack Y' ⟶ spaceAsStack Y),
-          Bicategory.IsTwoFibreProduct P →
+          CategoryTheory.Bicategory.IsTwoFibreProduct P →
             IsBasedCategoricalModuliSpaceIn Pr Y'
               (BasedFunctor.comp P.snd.hom (liftedFibredCategoryDown Y'))) ↔
       Pr G.arrows ∧ Pr G.objects ∧ Pr Y ∧
@@ -651,3 +653,4 @@ end Uniform
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

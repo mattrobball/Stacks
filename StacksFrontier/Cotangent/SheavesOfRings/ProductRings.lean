@@ -72,15 +72,17 @@ The site-object and site-morphism universes are independent of the universe of s
 * [Stacks Project, Tag 08SS](https://stacks.math.columbia.edu/tag/08SS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w t
 
@@ -313,3 +315,4 @@ lemma prodCotangentComparisonDerived_snd
 end CategoryTheory.Sheaf
 
 end
+end Stacks

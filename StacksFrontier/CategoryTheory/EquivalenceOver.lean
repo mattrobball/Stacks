@@ -20,6 +20,7 @@ rewritten.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -80,3 +81,4 @@ structure IsFibredEquivalence {𝒞 : Type*} [Category 𝒞]
       (∃ ε : F ⋙ G ≅ 𝟭 𝒮, NatTrans.IsOver p ε.hom)
 
 end CategoryTheory
+end Stacks

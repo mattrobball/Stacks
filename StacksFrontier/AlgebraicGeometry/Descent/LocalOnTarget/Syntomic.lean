@@ -40,26 +40,28 @@ why instance search cannot apply it on its own.
 * [Stacks Project, Tag 02VK](https://stacks.math.columbia.edu/tag/02VK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MorphismProperty
+open _root_.CategoryTheory Limits MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- If the base change of `f` along a surjective, flat, quasi-compact morphism `g` is syntomic,
 then so is `f`. -/
-private lemma syntomic_of_pullbackSnd {S S' X : Scheme.{u}} (g : S' ⟶ S)
-    [Surjective g] [Flat g] [QuasiCompact g] (f : X ⟶ S)
+private lemma syntomic_of_pullbackSnd {S S' X : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S)
+    [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.QuasiCompact g] (f : X ⟶ S)
     (hsnd : Syntomic (pullback.snd f g)) : Syntomic f := by
-  let 𝒰 : Precoverage.ZeroHypercover.{0} Scheme.fpqcPrecoverage S :=
+  let 𝒰 : Precoverage.ZeroHypercover.{0} AlgebraicGeometry.Scheme.fpqcPrecoverage S :=
     .singleton g g.singleton_mem_fpqcPrecoverage
-  have _ : Flat f :=
-    MorphismProperty.IsLocalAtTarget.of_zeroHypercover (P := @Flat) 𝒰
+  have _ : AlgebraicGeometry.Flat f :=
+    MorphismProperty.IsLocalAtTarget.of_zeroHypercover (P := @AlgebraicGeometry.Flat) 𝒰
       fun i ↦ by cases i; exact AlgebraicGeometry.flat hsnd
-  have _ : LocallyOfFinitePresentation f :=
-    MorphismProperty.IsLocalAtTarget.of_zeroHypercover (P := @LocallyOfFinitePresentation) 𝒰
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f :=
+    MorphismProperty.IsLocalAtTarget.of_zeroHypercover (P := @AlgebraicGeometry.LocallyOfFinitePresentation) 𝒰
       fun i ↦ by cases i; exact AlgebraicGeometry.locallyOfFinitePresentation hsnd
   have hloc := syntomicLocus_eq_preimage (pullback.fst f g) (pullback.snd f g) f g
     (IsPullback.of_hasPullback f g)
@@ -70,14 +72,14 @@ private lemma syntomic_of_pullbackSnd {S S' X : Scheme.{u}} (g : S' ⟶ S)
 /-- Syntomicity of morphisms of schemes descends along surjective flat quasi-compact morphisms:
 if the base change of `f` along such a morphism is syntomic, then so is `f`. -/
 instance syntomic_descendsAlong_surjective_inf_flat_inf_quasiCompact :
-    MorphismProperty.DescendsAlong (@Syntomic : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) where
+    MorphismProperty.DescendsAlong (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) where
   of_isPullback {_ _ _ _ _ _ g f} h hg hfst := by
     obtain ⟨⟨hsurj, hflat⟩, hqc⟩ := hg
-    have _ : Surjective g := hsurj
-    have _ : Flat g := hflat
-    have _ : QuasiCompact g := hqc
-    have _ : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty Scheme.{u}) :=
+    have _ : AlgebraicGeometry.Surjective g := hsurj
+    have _ : AlgebraicGeometry.Flat g := hflat
+    have _ : AlgebraicGeometry.QuasiCompact g := hqc
+    have _ : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     refine syntomic_of_pullbackSnd g f ?_
     rw [← MorphismProperty.cancel_left_of_respectsIso (P := @Syntomic)
@@ -88,12 +90,13 @@ instance syntomic_descendsAlong_surjective_inf_flat_inf_quasiCompact :
 base. -/
 @[stacks 02VK]
 instance syntomic_isLocalAtTarget :
-    MorphismProperty.IsLocalAtTarget (@Syntomic : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@Syntomic : MorphismProperty Scheme.{u})
+    (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 end AlgebraicGeometry
 
 end
+end Stacks

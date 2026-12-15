@@ -63,26 +63,28 @@ classifying morphism itself mentions them and a rewrite in the goal would be cir
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable (d : ℕ) [NeZero d]
 
 /-- The affine scheme of pairs `(g, m)` consisting of a unit-fixing matrix and a free
 `d`-dimensional algebra structure: the product of the unit-fixing group scheme with the scheme of
 structure constants over the integers. -/
-noncomputable abbrev pairScheme : Scheme.{u} :=
-  pullback (specULiftZIsTerminal.from (unitFixingScheme.{u} d))
-    (specULiftZIsTerminal.from (scheme.{u} d))
+noncomputable abbrev pairScheme : AlgebraicGeometry.Scheme.{u} :=
+  pullback (AlgebraicGeometry.specULiftZIsTerminal.from (unitFixingScheme.{u} d))
+    (AlgebraicGeometry.specULiftZIsTerminal.from (scheme.{u} d))
 
 /-- The scheme of pairs is affine: it is the fibre product of two affine schemes over the
 terminal affine scheme `Spec ℤ`. -/
-instance : IsAffine (pairScheme.{u} d) := inferInstance
+instance : AlgebraicGeometry.IsAffine (pairScheme.{u} d) := inferInstance
 
 /-- The projection of the scheme of pairs to the unit-fixing group scheme. -/
 noncomputable abbrev pairMatrix : pairScheme.{u} d ⟶ unitFixingScheme.{u} d := pullback.fst _ _
@@ -96,19 +98,19 @@ noncomputable abbrev pairUniversalMatrix : UnitFixingMatrix Γ(pairScheme.{u} d,
 
 /-- The morphism to the scheme of pairs classifying a unit-fixing matrix over the global
 sections of a scheme together with a point of the scheme of structure constants. -/
-noncomputable abbrev pairClassify {T : Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d)
+noncomputable abbrev pairClassify {T : AlgebraicGeometry.Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d)
     (x : T ⟶ scheme.{u} d) : T ⟶ pairScheme.{u} d :=
   pullback.lift ((unitFixingSchemeHomEquiv d T).symm g) x
-    (IsTerminal.hom_ext specULiftZIsTerminal _ _)
+    (IsTerminal.hom_ext AlgebraicGeometry.specULiftZIsTerminal _ _)
 
 /-- The classifying morphism of a pair pulls the tautological point back to the given point. -/
-theorem pairClassify_comp_pairPoint {T : Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d)
+theorem pairClassify_comp_pairPoint {T : AlgebraicGeometry.Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d)
     (x : T ⟶ scheme.{u} d) : pairClassify d g x ≫ pairPoint.{u} d = x :=
   pullback.lift_snd _ _ _
 
 /-- The classifying morphism of a pair pulls the tautological unit-fixing matrix back to the
 given matrix. -/
-theorem map_pairUniversalMatrix {T : Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d)
+theorem map_pairUniversalMatrix {T : AlgebraicGeometry.Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d)
     (x : T ⟶ scheme.{u} d) :
     UnitFixingMatrix.map (pairClassify d g x).appTop.hom (pairUniversalMatrix.{u} d) = g := by
   refine (unitFixingSchemeHomEquiv_comp d (pairClassify d g x) (pairMatrix.{u} d)).symm.trans ?_
@@ -125,7 +127,7 @@ noncomputable abbrev pairAction (laws : ConjugationPreservesAlgebraLaws.{u} d) :
 /-- The classifying morphism of a pair pulls the tautological conjugated point back to the
 conjugate of the given point. -/
 theorem pairClassify_comp_pairAction (laws : ConjugationPreservesAlgebraLaws.{u} d)
-    {T : Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d) (x : T ⟶ scheme.{u} d) :
+    {T : AlgebraicGeometry.Scheme.{u}} (g : UnitFixingMatrix Γ(T, ⊤) d) (x : T ⟶ scheme.{u} d) :
     pairClassify d g x ≫ pairAction.{u} d laws = conjugationOnPoints laws T g x := by
   have h := conjugationOnPoints_naturality laws (pairClassify d g x)
     (pairUniversalMatrix.{u} d) (pairPoint.{u} d)
@@ -134,7 +136,7 @@ theorem pairClassify_comp_pairAction (laws : ConjugationPreservesAlgebraLaws.{u}
 
 /-- An isomorphism over the base between the degree-`d` covers attached to two points of the
 scheme of structure constants transports along base change. -/
-theorem exists_iso_pullback_universalCoverHom_of_comp_eq {T W : Scheme.{u}} (u : T ⟶ W)
+theorem exists_iso_pullback_universalCoverHom_of_comp_eq {T W : AlgebraicGeometry.Scheme.{u}} (u : T ⟶ W)
     (y₁ y₂ : W ⟶ scheme.{u} d)
     (e : pullback (universalCoverHom.{u} d) y₁ ≅ pullback (universalCoverHom.{u} d) y₂)
     (he : e.hom ≫ pullback.snd (universalCoverHom.{u} d) y₂ =
@@ -160,7 +162,7 @@ the degree-`d` cover attached to a point `x` of the scheme of structure constant
 attached to its image under the conjugation action of a unit-fixing matrix over the global
 sections of the base are isomorphic as schemes over the base. -/
 theorem exists_iso_pullback_universalCoverHom_conjugation'
-    (laws : ConjugationPreservesAlgebraLaws.{u} d) {T : Scheme.{u}}
+    (laws : ConjugationPreservesAlgebraLaws.{u} d) {T : AlgebraicGeometry.Scheme.{u}}
     (g : UnitFixingMatrix Γ(T, ⊤) d) (x : T ⟶ scheme.{u} d) :
     ∃ e : pullback (universalCoverHom.{u} d) x ≅
         pullback (universalCoverHom.{u} d) (conjugationOnPoints laws T g x),
@@ -175,3 +177,4 @@ theorem exists_iso_pullback_universalCoverHom_conjugation'
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

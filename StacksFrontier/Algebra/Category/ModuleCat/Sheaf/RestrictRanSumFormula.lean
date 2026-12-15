@@ -174,7 +174,7 @@ family. -/
 def ranComparisonAb :
     vm.op.ran ⋙ (whiskeringLeft Cnᵒᵖ Eᵒᵖ AddCommGrpCat.{v}).obj vn.op ⟶
       (whiskeringLeft Cnᵒᵖ Cmᵒᵖ AddCommGrpCat.{v}).obj t.op :=
-  Functor.ranRestrictComparison AddCommGrpCat.{v} vn vm (fun _ : Unit => t) (fun _ => τ) ()
+  CategoryTheory.Functor.ranRestrictComparison AddCommGrpCat.{v} vn vm (fun _ : Unit => t) (fun _ => τ) ()
 
 /-- The index of the comma category attached to an object `U` of `C_n` and the transformation
 `τ`: the object `t U` of `C_m` together with the arrow `τ_U : v_m (t U) ⟶ v_n U`. -/
@@ -283,7 +283,7 @@ def pullbackCompRestrictIsoCoproductOfRan
         (ringComparisonSheaf vn vm Jn Jm L O (t i) (τ i))) ≅
       _root_.SheafOfModules.pullback.{v} (F := vn) (𝟙 (ringSheaf vn Jn L O)) ⋙
         _root_.SheafOfModules.pushforward.{v} (F := vm) (𝟙 (ringSheaf vm Jm L O)) :=
-  Adjunction.coproductIsoOfIsLimitFan
+  CategoryTheory.Adjunction.coproductIsoOfIsLimitFan
     ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
         (F := vn) (𝟙 (ringSheaf vn Jn L O))).comp
       (sheafAdjunction.{v} vm Jm L O))

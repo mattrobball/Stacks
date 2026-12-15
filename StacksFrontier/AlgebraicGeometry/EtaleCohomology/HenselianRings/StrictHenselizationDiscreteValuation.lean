@@ -21,13 +21,15 @@ ring property ascends to strict henselizations (Stacks 0AP3,
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- **The étale local ring at a point with discrete valuation local ring is a discrete valuation
 ring** (Stacks 0AP3 read on the strict henselization of Stacks 04HX). -/
@@ -51,8 +53,9 @@ theorem isDomain_and_isDiscreteValuationRing_etaleLocalRing
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The map from the local ring at the image of a geometric point to the étale local ring is
 injective: the strict henselization is faithfully flat over the local ring. -/
@@ -60,7 +63,7 @@ theorem structureSheafStalkFromLocalRing_injective :
     Function.Injective (structureSheafStalkFromLocalRing B S hS s) := by
   let T := geometricHenselizationTower S s
   have : Module.FaithfullyFlat ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))
-      T.strictHenselization := IsHenselization.faithfullyFlat
+      T.strictHenselization := IsLocalRing.IsHenselization.faithfullyFlat
         (L := separableClosure
           (ResidueField ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField))))
           s.residueField)
@@ -83,21 +86,22 @@ theorem strictHenselizationToBase_bot_mem [IrreducibleSpace S]
   have hinj := structureSheafStalkFromLocalRing_injective B S hS s
   have : IsDomain ↥(S.presheaf.stalk x) := hinj.isDomain _
   -- the generic point of `Spec 𝒪^{sh}` maps to the generic point of `Spec 𝒪_{S,x}`
-  have h1 : Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s))
+  have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s))
       (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum _) =
         (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum ↥(S.presheaf.stalk x)) :=
     PrimeSpectrum.ext (Ideal.comap_bot_of_injective _ hinj)
   obtain ⟨w, hw⟩ : genericPoint S ∈ Set.range (S.fromSpecStalk x) := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact (genericPoint_spec S).specializes (Set.mem_univ x)
   have hsp : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum ↥(S.presheaf.stalk x)) ⤳ w :=
     (PrimeSpectrum.le_iff_specializes _ _).1 bot_le
   have hsp' := hw ▸ hsp.map (S.fromSpecStalk x).continuous
   have hηU : genericPoint S ∈ U :=
     ((genericPoint_spec S).mem_open_set_iff U.isOpen).2 (by simpa using hU)
-  change S.fromSpecStalk x (Spec.map (CommRingCat.ofHom
+  change S.fromSpecStalk x (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (structureSheafStalkFromLocalRing B S hS s)) _) ∈ U
   rw [h1]
   exact hsp'.mem_open U.isOpen hηU
 
 end AlgebraicGeometry
+end Stacks

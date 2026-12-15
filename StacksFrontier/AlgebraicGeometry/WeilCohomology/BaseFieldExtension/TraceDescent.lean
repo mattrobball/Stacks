@@ -82,7 +82,7 @@ variable (Φ : FieldExtensionComparison 𝔇 𝔇')
 (H')^*(Y_{k'})`. -/
 def tensorIso (X Y : (SmoothProjectiveScheme k).FullSubcategory) :
     F' ⊗[F] (𝔇.H X ⊗[F] 𝔇.H Y) ≃ₗ[F']
-      𝔇'.H ((baseChange k k').obj X) ⊗[F'] 𝔇'.H ((baseChange k k').obj Y) :=
+      𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ⊗[F'] 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj Y) :=
   (TensorProduct.AlgebraTensorModule.distribBaseChange F F' (𝔇.H X) (𝔇.H Y)).trans
     (TensorProduct.congr (Φ.iso X).toLinearEquiv (Φ.iso Y).toLinearEquiv)
 
@@ -96,9 +96,9 @@ theorem tensorIso_tmul (X Y : (SmoothProjectiveScheme k).FullSubcategory) (a : �
 theorem pull_kunnethMap_tensorIso (X Y : (SmoothProjectiveScheme k).FullSubcategory)
     (t : 𝔇.H X ⊗[F] 𝔇.H Y) :
     𝔇'.pull (baseChangeProdIso X Y).hom
-        (𝔇'.kunnethMap ((baseChange k k').obj X) ((baseChange k k').obj Y)
+        (𝔇'.kunnethMap ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj Y)
           (Φ.tensorIso X Y (1 ⊗ₜ t))) =
-      Φ.ρ (prod X Y) (𝔇.kunnethMap X Y t) := by
+      Φ.ρ (WeilCohomology.SmoothProjectiveScheme.prod X Y) (𝔇.kunnethMap X Y t) := by
   induction t using TensorProduct.inductionOn with
   | tmul a b => rw [tensorIso_tmul, Φ.iso_kunnethMap]
   | add x y hx hy =>
@@ -108,9 +108,9 @@ theorem pull_kunnethMap_tensorIso (X Y : (SmoothProjectiveScheme k).FullSubcateg
 `(H')^*((X × Y)_{k'})` is `c` times the image of `η ∈ H^*(X × Y)`, then the Künneth
 decomposition of `η'` is `c` times the image of that of `η`. -/
 theorem kunnethEquiv_symm_eq (hA5 : 𝔇.KunnethAxiom) (hA5' : 𝔇'.KunnethAxiom)
-    (X Y : (SmoothProjectiveScheme k).FullSubcategory) (η : 𝔇.H (prod X Y))
-    (η' : 𝔇'.H (prod ((baseChange k k').obj X) ((baseChange k k').obj Y))) (c : F')
-    (h : 𝔇'.pull (baseChangeProdIso X Y).hom η' = c • Φ.ρ (prod X Y) η) :
+    (X Y : (SmoothProjectiveScheme k).FullSubcategory) (η : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y))
+    (η' : 𝔇'.H (WeilCohomology.SmoothProjectiveScheme.prod ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj Y))) (c : F')
+    (h : 𝔇'.pull (baseChangeProdIso X Y).hom η' = c • Φ.ρ (WeilCohomology.SmoothProjectiveScheme.prod X Y) η) :
     (𝔇'.kunnethEquiv hA5' _ _).symm η' =
       c • Φ.tensorIso X Y (1 ⊗ₜ (𝔇.kunnethEquiv hA5 X Y).symm η) := by
   rw [LinearEquiv.symm_apply_eq]
@@ -123,18 +123,18 @@ theorem kunnethEquiv_symm_eq (hA5 : 𝔇.KunnethAxiom) (hA5' : 𝔇'.KunnethAxio
 
 /-- `b ↦ L'(ρ(b))`, an `F`-linear map `H^*(X) → F'`. -/
 def restrictTrace (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L' : 𝔇'.H ((baseChange k k').obj X) →ₗ[F'] F') : 𝔇.H X →ₗ[F] F' :=
+    (L' : 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) →ₗ[F'] F') : 𝔇.H X →ₗ[F] F' :=
   (L' ∘ₗ (Φ.iso X).toLinearMap).restrictScalars F ∘ₗ TensorProduct.mk F F' (𝔇.H X) 1
 
 /-- `restrictTrace X L'` sends `b` to `L'(ρ(b))`. -/
 theorem restrictTrace_apply (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L' : 𝔇'.H ((baseChange k k').obj X) →ₗ[F'] F') (b : 𝔇.H X) :
+    (L' : 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) →ₗ[F'] F') (b : 𝔇.H X) :
     Φ.restrictTrace X L' b = L' (Φ.ρ X b) :=
   rfl
 
 /-- `a ⊗ b ↦ L'(ρ(b)) ⊗ a`. -/
 def contractAux (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L' : 𝔇'.H ((baseChange k k').obj X) →ₗ[F'] F') :
+    (L' : 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) →ₗ[F'] F') :
     𝔇.H X ⊗[F] 𝔇.H X →ₗ[F] F' ⊗[F] 𝔇.H X :=
   (TensorProduct.comm F (𝔇.H X) F').toLinearMap ∘ₗ
     LinearMap.lTensor (𝔇.H X) (Φ.restrictTrace X L')
@@ -142,14 +142,14 @@ def contractAux (X : (SmoothProjectiveScheme k).FullSubcategory)
 /-- `contractAux X L'` sends `a ⊗ b` to `L'(ρ(b)) ⊗ a`. -/
 @[simp]
 theorem contractAux_tmul (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L' : 𝔇'.H ((baseChange k k').obj X) →ₗ[F'] F') (a b : 𝔇.H X) :
+    (L' : 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) →ₗ[F'] F') (a b : 𝔇.H X) :
     Φ.contractAux X L' (a ⊗ₜ b) = L' (Φ.ρ X b) ⊗ₜ a :=
   rfl
 
 /-- The image of `contractAux X L' t` under the comparison isomorphism is the contraction of the
 image of `t` against `L'`. -/
 theorem iso_contractAux (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L' : 𝔇'.H ((baseChange k k').obj X) →ₗ[F'] F') (t : 𝔇.H X ⊗[F] 𝔇.H X) :
+    (L' : 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) →ₗ[F'] F') (t : 𝔇.H X ⊗[F] 𝔇.H X) :
     Φ.iso X (Φ.contractAux X L' t) =
       DiagonalExpansion.contractRight L' (Φ.tensorIso X X (1 ⊗ₜ t)) := by
   induction t using TensorProduct.inductionOn with
@@ -161,7 +161,7 @@ theorem iso_contractAux (X : (SmoothProjectiveScheme k).FullSubcategory)
 /-- Applying an `F`-linear `π : F' → F` to the first factor of `contractAux X L' t` gives the
 contraction of `t` against `π ∘ restrictTrace X L'`. -/
 theorem lid_rTensor_contractAux (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L' : 𝔇'.H ((baseChange k k').obj X) →ₗ[F'] F') (π : F' →ₗ[F] F)
+    (L' : 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) →ₗ[F'] F') (π : F' →ₗ[F] F)
     (t : 𝔇.H X ⊗[F] 𝔇.H X) :
     TensorProduct.lid F (𝔇.H X) (LinearMap.rTensor (𝔇.H X) π (Φ.contractAux X L' t)) =
       DiagonalExpansion.contractRight (π ∘ₗ Φ.restrictTrace X L') t := by
@@ -172,7 +172,7 @@ theorem lid_rTensor_contractAux (X : (SmoothProjectiveScheme k).FullSubcategory)
 /-- If `L'(ρ(b)) = c · L(b)` for all `b`, then `contractAux X L' t` is `c • (1 ⊗ t')`, where `t'`
 is the contraction of `t` against `L`. -/
 theorem contractAux_of_eq (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L' : 𝔇'.H ((baseChange k k').obj X) →ₗ[F'] F') (L : 𝔇.H X →ₗ[F] F) (c : F')
+    (L' : 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) →ₗ[F'] F') (L : 𝔇.H X →ₗ[F] F) (c : F')
     (hL : ∀ b, L' (Φ.ρ X b) = c * algebraMap F F' (L b)) (t : 𝔇.H X ⊗[F] 𝔇.H X) :
     Φ.contractAux X L' t = c • (1 ⊗ₜ DiagonalExpansion.contractRight L t) := by
   induction t using TensorProduct.inductionOn with
@@ -183,7 +183,7 @@ theorem contractAux_of_eq (X : (SmoothProjectiveScheme k).FullSubcategory)
 
 /-- The image of a class of `H^n(X)` lies in `(H')^n(X_{k'})`. -/
 def ρGrade (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ) (x : 𝔇.grade X n) :
-    𝔇'.grade ((baseChange k k').obj X) n :=
+    𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) n :=
   ⟨Φ.ρ X x, Φ.iso_grade X n x x.property⟩
 
 /-- `ρGrade X n x` is the image of `1 ⊗ x` under `gradeEquiv X n`. -/
@@ -204,7 +204,7 @@ theorem projGrade_ρ (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ) 
 /-- `untwistTrace` of `ρ` of the projection of `b` onto `H^{2d}(X)` equals `untwistTrace` of
 `ρ(b)`. -/
 theorem untwistTrace_ρ_projGrade (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
-    (lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F')
+    (lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F')
     (b : 𝔇.H X) :
     𝔇'.untwistTrace _ d lam' (Φ.ρ X (𝔇.projGrade X (2 * (d : ℤ)) b)) =
       𝔇'.untwistTrace _ d lam' (Φ.ρ X b) := by
@@ -217,12 +217,12 @@ theorem untwistTrace_ρ_projGrade (X : (SmoothProjectiveScheme k).FullSubcategor
 decomposition of `g`. -/
 private theorem traceContract_eq_contractRight_smul (hA5 : 𝔇.KunnethAxiom)
     (hA5' : 𝔇'.KunnethAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
-    (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d)
+    (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d)
     (g' : tateTwist F' 𝔇'.tate
-      (𝔇'.H (prod ((baseChange k k').obj X) ((baseChange k k').obj X))) d)
+      (𝔇'.H (WeilCohomology.SmoothProjectiveScheme.prod ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X))) d)
     (hg : 𝔇'.pull (baseChangeProdIso X X).hom (𝔇'.κ _ d g') =
-      Φ.tateUnit ^ (d : ℤ) • Φ.ρ (prod X X) (𝔇.κ _ d g))
-    (lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F') :
+      Φ.tateUnit ^ (d : ℤ) • Φ.ρ (WeilCohomology.SmoothProjectiveScheme.prod X X) (𝔇.κ _ d g))
+    (lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F') :
     𝔇'.traceContract hA5' _ d lam' g' =
       DiagonalExpansion.contractRight (𝔇'.untwistTrace _ d lam')
         (Φ.tateUnit ^ (d : ℤ) •
@@ -236,12 +236,12 @@ scalar `u^d` comparing the coordinates of the twists. If `(1 ⊗ λ')g' = 1` for
 `λ'`, then `(1 ⊗ λ)g = 1` for an `F`-linear `λ`. -/
 theorem exists_traceContract_eq_one (hA5 : 𝔇.KunnethAxiom) (hA5' : 𝔇'.KunnethAxiom)
     (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
-    (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d)
+    (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d)
     (g' : tateTwist F' 𝔇'.tate
-      (𝔇'.H (prod ((baseChange k k').obj X) ((baseChange k k').obj X))) d)
+      (𝔇'.H (WeilCohomology.SmoothProjectiveScheme.prod ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X))) d)
     (hg : 𝔇'.pull (baseChangeProdIso X X).hom (𝔇'.κ _ d g') =
-      Φ.tateUnit ^ (d : ℤ) • Φ.ρ (prod X X) (𝔇.κ _ d g))
-    (lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F')
+      Φ.tateUnit ^ (d : ℤ) • Φ.ρ (WeilCohomology.SmoothProjectiveScheme.prod X X) (𝔇.κ _ d g))
+    (lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F')
     (hlam' : 𝔇'.traceContract hA5' _ d lam' g' = 1) :
     ∃ lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F,
       𝔇.traceContract hA5 X d lam g = 1 := by
@@ -279,21 +279,21 @@ theorem exists_traceContract_eq_one (hA5 : 𝔇.KunnethAxiom) (hA5' : 𝔇'.Kunn
 `(1 ⊗ λ')g' = 1`, and `λ'(b') = u^{-d} λ(b)` for the image `b'` of `b ∈ H^*(X)`. -/
 theorem exists_traceContract_eq_one_extend (hA5 : 𝔇.KunnethAxiom) (hA5' : 𝔇'.KunnethAxiom)
     (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
-    (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d)
+    (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d)
     (g' : tateTwist F' 𝔇'.tate
-      (𝔇'.H (prod ((baseChange k k').obj X) ((baseChange k k').obj X))) d)
+      (𝔇'.H (WeilCohomology.SmoothProjectiveScheme.prod ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X))) d)
     (hg : 𝔇'.pull (baseChangeProdIso X X).hom (𝔇'.κ _ d g') =
-      Φ.tateUnit ^ (d : ℤ) • Φ.ρ (prod X X) (𝔇.κ _ d g))
+      Φ.tateUnit ^ (d : ℤ) • Φ.ρ (WeilCohomology.SmoothProjectiveScheme.prod X X) (𝔇.κ _ d g))
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (hlam : 𝔇.traceContract hA5 X d lam g = 1) :
-    ∃ lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F',
+    ∃ lam' : tateTwist F' 𝔇'.tate (𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) (2 * (d : ℤ))) d →ₗ[F'] F',
       𝔇'.traceContract hA5' _ d lam' g' = 1 ∧
         ∀ b : 𝔇.H X, 𝔇'.untwistTrace _ d lam' (Φ.ρ X b) =
           (Φ.tateUnit ^ (d : ℤ))⁻¹ * algebraMap F F' (𝔇.untwistTrace X d lam b) := by
   set c : F' := Φ.tateUnit ^ (d : ℤ)
   have hc : c ≠ 0 := zpow_ne_zero _ Φ.tateUnit_ne_zero
   set ℓ := lam ∘ₗ (tateTwistCoordinates 𝔇.coord (d : ℤ)).symm.toLinearMap
-  let ℓ' : 𝔇'.grade ((baseChange k k').obj X) (2 * (d : ℤ)) →ₗ[F'] F' :=
+  let ℓ' : 𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) (2 * (d : ℤ)) →ₗ[F'] F' :=
     c⁻¹ • ((TensorProduct.AlgebraTensorModule.rid F F' F').toLinearMap ∘ₗ ℓ.baseChange F') ∘ₗ
       (Φ.gradeEquiv X (2 * (d : ℤ))).symm.toLinearMap
   have hL : ∀ b : 𝔇.H X, 𝔇'.untwistTrace _ d

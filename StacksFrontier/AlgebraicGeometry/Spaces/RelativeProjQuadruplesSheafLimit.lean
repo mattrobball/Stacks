@@ -46,11 +46,12 @@ quasi-compact opens of a test object cover it.
 * [Stacks Project, Tag 084A](https://stacks.math.columbia.edu/tag/084A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open AlgebraicGeometry Stacks.RingedSpace
+open _root_.AlgebraicGeometry Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe v u
@@ -129,14 +130,14 @@ end SiteQcExtension
 
 /-- The open subscheme of a quasi-compact open is quasi-compact. -/
 theorem compactSpace_opensObject (Y : BigFppfOver B S hS)
-    (V : ((BigFppfOver.toScheme B S hS).obj Y).CompactOpens) :
+    (V : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj Y))) :
     CompactSpace ((BigFppfOver.toScheme B S hS).obj (opensObject B S hS Y V.val)) :=
   isCompact_iff_compactSpace.mp V.property
 
 /-- **The quasi-compact opens of a test object generate a covering sieve** of the big fppf site:
 they are open immersions and every point lies in an affine, hence quasi-compact, open. -/
 theorem sieve_compactOpens_mem (Y : BigFppfOver B S hS) :
-    Sieve.ofArrows (fun V : ((BigFppfOver.toScheme B S hS).obj Y).CompactOpens =>
+    Sieve.ofArrows (fun V : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj Y)) =>
         opensObject B S hS Y V.val) (fun V => opensObjectι B S hS Y V.val) ∈
       BigFppfOver.topology B S hS Y := by
   refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS _
@@ -156,7 +157,7 @@ include hX in
 /-- **A point of a sheaf over a test object is determined by its restrictions to the
 quasi-compact opens.** -/
 theorem eq_of_compactOpens {Y : BigFppfOver B S hS} {a b : yoneda.obj Y ⟶ X}
-    (h : ∀ V : ((BigFppfOver.toScheme B S hS).obj Y).CompactOpens,
+    (h : ∀ V : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj Y)),
       yoneda.map (opensObjectι B S hS Y V.val) ≫ a = yoneda.map (opensObjectι B S hS Y V.val) ≫ b) :
     a = b := by
   apply yonedaEquiv.injective
@@ -195,7 +196,7 @@ theorem map_comp_eq_of_forall_compactOpens {T : BigFppfOver B S hS}
       (hW' : CompactSpace ((BigFppfOver.toScheme B S hS).obj W')) (h : W' ⟶ W) (w : W ⟶ T),
       p W' hW' (h ≫ w) = yoneda.map h ≫ p W hW w)
     (t : yoneda.obj T ⟶ X)
-    (ht : ∀ V : ((BigFppfOver.toScheme B S hS).obj T).CompactOpens,
+    (ht : ∀ V : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj T)),
       yoneda.map (opensObjectι B S hS T V.val) ≫ t =
         p _ (compactSpace_opensObject T V) (opensObjectι B S hS T V.val))
     (W : BigFppfOver B S hS) (hW : CompactSpace ((BigFppfOver.toScheme B S hS).obj W))
@@ -321,3 +322,4 @@ end GradedAlgebraRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

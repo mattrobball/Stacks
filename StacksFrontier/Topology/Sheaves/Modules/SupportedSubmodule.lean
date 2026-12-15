@@ -48,6 +48,7 @@ term proof, which is checked at default transparency, goes through directly.
 * [Stacks Project, Tag 084L](https://stacks.math.columbia.edu/tag/084L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace TopCat
@@ -55,6 +56,7 @@ open CategoryTheory Opposite TopologicalSpace TopCat
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}} {R : CategoryTheory.Sheaf (Opens.grothendieckTopology ↥X) RingCat.{u}}
 
@@ -124,3 +126,4 @@ public lemma mem_supportedSectionsSubmodule_iff_mem_supportedSections (Z : Set X
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -36,20 +36,22 @@ No `@[stacks]` attribute: this is a step of a proof, not a numbered statement of
 * [Stacks Project, Tag 0BK0](https://stacks.math.columbia.edu/tag/0BK0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Coherent extension with associated points in the open.** On a Noetherian scheme `X`, a
 coherent module `F` on an open `W` is the restriction of a coherent module `F'` on `X` whose
 associated points all lie in `W`. -/
-theorem exists_isCoherent_extension_associatedPoints_subset {X : Scheme.{u}} [IsNoetherian X]
-    (W : X.Opens) (F : W.toScheme.Modules) [F.IsCoherent] :
-    ∃ (F' : X.Modules) (_ : F'.IsCoherent), Nonempty (F'.restrict W.ι ≅ F) ∧
+theorem exists_isCoherent_extension_associatedPoints_subset {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (W : X.Opens) (F : W.toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    ∃ (F' : X.Modules) (_ : (Root.SheafOfModules.IsCoherent F')), Nonempty (F'.restrict W.ι ≅ F) ∧
       Stacks.Divisors.associatedPoints F' ⊆ (W : Set X) := by
   obtain ⟨F₀, _, ⟨e⟩⟩ := exists_isCoherent_restrict_iso W
     (NoetherianSpace.isCompact (W : Set X)) F
@@ -58,13 +60,13 @@ theorem exists_isCoherent_extension_associatedPoints_subset {X : Scheme.{u}} [Is
   have hspec := depthOneQuotient_spec X T hT F₀
   let G := depthOneQuotient X T hT F₀
   let g : F₀ ⟶ G := toDepthOneQuotient X T hT F₀
-  have hGc : G.IsCoherent := hspec.1
+  have hGc : (Root.SheafOfModules.IsCoherent G) := hspec.1
   refine ⟨G, hGc, ⟨?_⟩, ?_⟩
-  · have : IsIso ((Scheme.Modules.restrictFunctor W.ι).map g) := by
+  · have : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map g) := by
       refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk _ fun w => ?_
-      exact (NatIso.isIso_map_iff (Scheme.Modules.restrictStalkNatIso W.ι w) g).mpr
+      exact (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso W.ι w) g).mpr
         (hspec.2.2.1 (W.ι w) fun hw => hw w.property)
-    exact (asIso ((Scheme.Modules.restrictFunctor W.ι).map g)).symm ≪≫ e
+    exact (asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map g)).symm ≪≫ e
   · intro x hx
     by_contra hxW
     rw [Stacks.Divisors.mem_associatedPoints_iff] at hx
@@ -80,3 +82,4 @@ theorem exists_isCoherent_extension_associatedPoints_subset {X : Scheme.{u}} [Is
 end AlgebraicGeometry
 
 end
+end Stacks

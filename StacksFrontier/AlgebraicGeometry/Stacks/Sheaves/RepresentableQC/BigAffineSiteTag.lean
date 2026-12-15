@@ -19,4 +19,4 @@ This file registers the tag on that proof. It declares nothing of its own.
 -/
 
 add_to_stacks 0H07 "the equivalence QC((Aff/X), 𝒪) ≌ D_QCoh(𝒪_X), on the proof of Stacks 0H0K"
-  AlgebraicGeometry.Stack.representableQuasiCoherentDerivedEquivalence
+  Stacks.AlgebraicGeometry.Stack.representableQuasiCoherentDerivedEquivalence

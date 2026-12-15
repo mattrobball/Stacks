@@ -47,9 +47,10 @@ The file also records the section of `El F` over a slice `𝒞/A` attached to a 
 * [Stacks Project, Tag 02XV](https://stacks.math.columbia.edu/tag/02XV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace StacksRepresentableCFG
 
@@ -194,3 +195,4 @@ theorem sliceSectionOfHom_map {A G : C} (i : G ⟶ A) (m : yoneda.obj A ⟶ F) :
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

@@ -117,7 +117,7 @@ variable {S X X' Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (f' : X' ⟶ S) (h 
 /-- The morphism `h × 1_Y : X' ×_S Y ⟶ X ×_S Y` induced by `h : X' ⟶ X` over `S`: the unique
 morphism whose first projection is `h` after the first projection of `X' ×_S Y` and whose second
 projection is the second projection of `X' ×_S Y`. -/
-def exteriorProductFstMap : (pullback f' g : Scheme.{u}) ⟶ (pullback f g : Scheme.{u}) :=
+def exteriorProductFstMap : (Limits.pullback f' g : Scheme.{u}) ⟶ (Limits.pullback f g : Scheme.{u}) :=
   pullback.lift (pullback.fst f' g ≫ h) (pullback.snd f' g)
     (by rw [Category.assoc, hh]; exact pullback.condition)
 
@@ -136,7 +136,7 @@ theorem exteriorProductFstMap_snd :
 /-- On points, the first projection of the image of `w` under `h × 1_Y` is `h` of the first
 projection of `w`. -/
 @[simp]
-theorem exteriorProductFstMap_base_fst (w : (pullback f' g : Scheme.{u})) :
+theorem exteriorProductFstMap_base_fst (w : (Limits.pullback f' g : Scheme.{u})) :
     (pullback.fst f g).base ((exteriorProductFstMap f g f' h hh).base w) =
       h.base ((pullback.fst f' g).base w) := by
   rw [← Scheme.Hom.comp_apply, exteriorProductFstMap_fst, Scheme.Hom.comp_apply]
@@ -144,7 +144,7 @@ theorem exteriorProductFstMap_base_fst (w : (pullback f' g : Scheme.{u})) :
 /-- On points, the second projection of the image of `w` under `h × 1_Y` is the second
 projection of `w`. -/
 @[simp]
-theorem exteriorProductFstMap_base_snd (w : (pullback f' g : Scheme.{u})) :
+theorem exteriorProductFstMap_base_snd (w : (Limits.pullback f' g : Scheme.{u})) :
     (pullback.snd f g).base ((exteriorProductFstMap f g f' h hh).base w) =
       (pullback.snd f' g).base w := by
   rw [← Scheme.Hom.comp_apply, exteriorProductFstMap_snd]
@@ -211,7 +211,7 @@ theorem exteriorProductFstMap_congr {h' : X' ⟶ X} (e : h = h') (hh' : h' ≫ f
 /-- Over a morphism `π` that is surjective on stalks, a point of `X' ×_S Y` is determined by its
 image in `X ×_S Y` and its first projection. -/
 theorem exteriorProductFstMap_injective_of_fst_eq [SurjectiveOnStalks h]
-    {w w' : (pullback f' g : Scheme.{u})}
+    {w w' : (Limits.pullback f' g : Scheme.{u})}
     (himg : (exteriorProductFstMap f g f' h hh).base w =
       (exteriorProductFstMap f g f' h hh).base w')
     (hfst : (pullback.fst f' g).base w = (pullback.fst f' g).base w') : w = w' := by
@@ -229,9 +229,9 @@ theorem exteriorProductFstMap_injective_of_fst_eq [SurjectiveOnStalks h]
 
 /-- A point of `X ×_S Y` and a point of `X'` over the same point of `X` come from a point of
 `X' ×_S Y`. -/
-theorem exists_exteriorProductFstMap_eq (z : (pullback f g : Scheme.{u})) (x' : X')
+theorem exists_exteriorProductFstMap_eq (z : (Limits.pullback f g : Scheme.{u})) (x' : X')
     (hz : (pullback.fst f g).base z = h.base x') :
-    ∃ w : (pullback f' g : Scheme.{u}), (exteriorProductFstMap f g f' h hh).base w = z ∧
+    ∃ w : (Limits.pullback f' g : Scheme.{u}), (exteriorProductFstMap f g f' h hh).base w = z ∧
       (pullback.fst f' g).base w = x' := by
   have hsq := isPullback_exteriorProductFstMap f g f' h hh
   obtain ⟨t, ht1, ht2⟩ := Scheme.Pullback.exists_preimage_pullback z x' hz
@@ -269,7 +269,7 @@ theorem exteriorProductWeight_fstMap_of_isOpenImmersion (C : ChowSituation.{u})
     {X X' Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (f' : X' ⟶ C.S) [LocallyOfFiniteType f'] (m : X' ⟶ X)
     [IsOpenImmersion m] (hm : m ≫ f = f') (j : ℤ) (x' : X') (y : Y)
-    (w : (pullback f' g : Scheme.{u})) :
+    (w : (Limits.pullback f' g : Scheme.{u})) :
     exteriorProductWeight C f g j (m.base x') y ((exteriorProductFstMap f g f' m hm).base w) =
       exteriorProductWeight C f' g j x' y w := by
   have hideal := comap_exteriorProductIdeal_fstMap f g f' m hm x' y
@@ -285,7 +285,7 @@ reduced closure of the point. -/
 theorem comap_integralComponentAt_of_isClosedImmersion {A B : Scheme.{u}} (j : A ⟶ B)
     [IsClosedImmersion j] (a : A) :
     (integralComponentAt (j.base a)).comap j = integralComponentAt a := by
-  rw [← map_integralComponentAt, Scheme.IdealSheafData.comap_map_of_isClosedImmersion]
+  rw [← map_integralComponentAt, AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isClosedImmersion]
 
 /-- **The exterior product multiplicity along the base change of a closed immersion.** For a
 closed immersion `v : X' ⟶ X` over the base, the multiplicity of a point of `X' ×_S Y` in the
@@ -296,7 +296,7 @@ theorem exteriorProductWeight_fstMap_of_isClosedImmersion (C : ChowSituation.{u}
     {X X' Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (f' : X' ⟶ C.S) [LocallyOfFiniteType f'] (v : X' ⟶ X)
     [IsClosedImmersion v] (hv : v ≫ f = f') (j : ℤ) (x' : X') (y : Y)
-    (w : (pullback f' g : Scheme.{u})) :
+    (w : (Limits.pullback f' g : Scheme.{u})) :
     exteriorProductWeight C f g j (v.base x') y ((exteriorProductFstMap f g f' v hv).base w) =
       exteriorProductWeight C f' g j x' y w := by
   have hideal := comap_exteriorProductIdeal_fstMap f g f' v hv x' y
@@ -314,7 +314,7 @@ theorem exteriorProductWeight_fstMap_of_isClosedImmersion (C : ChowSituation.{u}
     exact closure_mono (Set.singleton_subset_iff.mpr ⟨x', rfl⟩)
   unfold exteriorProductWeight
   rw [← closedSubschemeCycleCoeff_congr C (pullback.fst f' g ≫ f') hideal j w]
-  have key : ∀ (q : (pullback f' g : Scheme.{u}) ⟶ C.S) [LocallyOfFiniteType q],
+  have key : ∀ (q : (Limits.pullback f' g : Scheme.{u}) ⟶ C.S) [LocallyOfFiniteType q],
       q = exteriorProductFstMap f g f' v hv ≫ pullback.fst f g ≫ f →
       closedSubschemeCycleCoeff C q ((exteriorProductIdeal f g (v.base x') y).comap
           (exteriorProductFstMap f g f' v hv)).subschemeι j w =
@@ -333,18 +333,18 @@ subschemes.** For closed immersions `vᵢ : Zᵢ ⟶ X`, the multiplicities of t
 theorem exteriorProductWeight_sigmaDesc (C : ChowSituation.{u}) {X Y : Scheme.{u}} {I : Type u}
     (Z : I → Scheme.{u}) (v : ∀ i, Z i ⟶ X) [∀ i, IsClosedImmersion (v i)] (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sW : (∐ Z : Scheme.{u}) ⟶ C.S) [LocallyOfFiniteType sW]
-    (hπ : Sigma.desc v ≫ sX = sW) (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (j : ℤ)
-    (z : (pullback sW sY : Scheme.{u})) :
+    (hπ : Limits.Sigma.desc v ≫ sX = sW) (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (j : ℤ)
+    (z : (Limits.pullback sW sY : Scheme.{u})) :
     exteriorProductWeight C sW sY j ((pullback.fst sW sY).base z) ((pullback.snd sW sY).base z)
         z =
-      exteriorProductWeight C sX sY j ((Sigma.desc v).base ((pullback.fst sW sY).base z))
+      exteriorProductWeight C sX sY j ((Limits.Sigma.desc v).base ((pullback.fst sW sY).base z))
         ((pullback.snd sW sY).base z)
-        ((exteriorProductFstMap sX sY sW (Sigma.desc v) hπ).base z) := by
+        ((exteriorProductFstMap sX sY sW (Limits.Sigma.desc v) hπ).base z) := by
   obtain ⟨i, t0, ht0⟩ := exists_mem_range_sigmaι Z ((pullback.fst sW sY).base z)
   have hv : v i ≫ sX = Sigma.ι Z i ≫ sW := by rw [← hπ, ← Category.assoc, Sigma.ι_comp_desc]
   obtain ⟨t, rfl, htfst⟩ := exists_exteriorProductFstMap_eq sW sY (Sigma.ι Z i ≫ sW) (Sigma.ι Z i)
     rfl z t0 ht0.symm
-  have hcomp : (exteriorProductFstMap sX sY sW (Sigma.desc v) hπ).base
+  have hcomp : (exteriorProductFstMap sX sY sW (Limits.Sigma.desc v) hπ).base
       ((exteriorProductFstMap sW sY (Sigma.ι Z i ≫ sW) (Sigma.ι Z i) rfl).base t) =
       (exteriorProductFstMap sX sY (Sigma.ι Z i ≫ sW) (v i) hv).base t := by
     rw [← Scheme.Hom.comp_apply, exteriorProductFstMap_comp,
@@ -370,7 +370,7 @@ theorem properPushforward_exteriorProduct_fstMap (C : ChowSituation.{u}) {X W Y 
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sW : W ⟶ C.S) [LocallyOfFiniteType sW]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (π : W ⟶ X) [IsProper π] [SurjectiveOnStalks π]
     (hπ : π ≫ sX = sW) (n m : ℤ)
-    (hweight : ∀ z : (pullback sW sY : Scheme.{u}),
+    (hweight : ∀ z : (Limits.pullback sW sY : Scheme.{u}),
       exteriorProductWeight C sW sY (n + m) ((pullback.fst sW sY).base z)
           ((pullback.snd sW sY).base z) z =
         exteriorProductWeight C sX sY (n + m) (π.base ((pullback.fst sW sY).base z))
@@ -387,7 +387,7 @@ theorem properPushforward_exteriorProduct_fstMap (C : ChowSituation.{u}) {X W Y 
   classical
   set F := exteriorProductFstMap sX sY sW π hπ with hF
   -- the coefficient identity at a point over the support of `a'`
-  have hcoef : ∀ (z : (pullback sW sY : Scheme.{u})) (i : ↥(Function.support (a.val : X → ℤ))),
+  have hcoef : ∀ (z : (Limits.pullback sW sY : Scheme.{u})) (i : ↥(Function.support (a.val : X → ℤ))),
       (pullback.fst sW sY).base z = e i →
         (exteriorProduct C sW sY n m a' c).val z =
           (exteriorProduct C sX sY n m a c).val (F.base z) := by
@@ -395,18 +395,18 @@ theorem properPushforward_exteriorProduct_fstMap (C : ChowSituation.{u}) {X W Y 
     rw [exteriorProduct_apply, exteriorProduct_apply, hweight z, hF,
       exteriorProductFstMap_base_fst, exteriorProductFstMap_base_snd, hz, ha', he]
   have hlift : ∀ w : ↥(Function.support ((exteriorProduct C sX sY n m a c).val :
-      ↥(pullback sX sY) → ℤ)), (pullback.fst sX sY).base (w : _) ∈
+      ↥(Limits.pullback sX sY) → ℤ)), (pullback.fst sX sY).base (w : _) ∈
         Function.support (a.val : X → ℤ) := by
     intro w
     have hw : (exteriorProduct C sX sY n m a c).val (w : _) ≠ 0 := w.property
     rw [exteriorProduct_apply] at hw
     exact (mul_ne_zero_iff.1 (mul_ne_zero_iff.1 hw).1).1
   have hex : ∀ w : ↥(Function.support ((exteriorProduct C sX sY n m a c).val :
-      ↥(pullback sX sY) → ℤ)), ∃ z : (pullback sW sY : Scheme.{u}),
+      ↥(Limits.pullback sX sY) → ℤ)), ∃ z : (Limits.pullback sW sY : Scheme.{u}),
         F.base z = (w : _) ∧ (pullback.fst sW sY).base z = e ⟨_, hlift w⟩ := fun w ↦
     exists_exteriorProductFstMap_eq sX sY sW π hπ (w : _) (e ⟨_, hlift w⟩) (he ⟨_, hlift w⟩).symm
   choose E hE1 hE2 using hex
-  have hres : ∀ x : (pullback sW sY : Scheme.{u}), Function.Bijective ((F.residueFieldMap x).hom) :=
+  have hres : ∀ x : (Limits.pullback sW sY : Scheme.{u}), Function.Bijective ((F.residueFieldMap x).hom) :=
     fun x ↦ bijective_residueFieldMap_of_surjective_stalkMap F x (F.stalkMap_surjective x)
   refine properPushforward_eq_of_support_section C (pullback.fst sX sY ≫ sX)
     (pullback.fst sW sY ≫ sW) F _ (n + m) hres _ _ E hE1 (fun w ↦ ?_) (fun z hz ↦ ?_)
@@ -448,7 +448,7 @@ theorem cycleGroupRestrict_exteriorProduct (C : ChowSituation.{u}) {X U Y : Sche
 /-- **The exterior product on Chow groups commutes with restriction to an open subscheme in its
 first variable.** -/
 theorem chowGroupRestrict_chowExteriorProduct (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X U Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sU : U ⟶ C.S)
     [LocallyOfFiniteType sU] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (j : U ⟶ X)
@@ -472,14 +472,14 @@ theorem chowGroupRestrict_chowExteriorProduct (C : ChowSituation.{u}) [Subsingle
 
 section Transport
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   (G : GysinSystem C) {X W Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
   (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (u : Y ⟶ Z) [LocallyOfFiniteType u]
   (hu : u ≫ sZ = sY) (p : ℤ) (c : BivariantClass C G sY sZ u hu p)
 
-omit [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S] [LocallyOfFiniteType sX]
+omit [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S] [LocallyOfFiniteType sX]
   [LocallyOfFiniteType sW] [LocallyOfFiniteType sY] [LocallyOfFiniteType sZ]
   [LocallyOfFiniteType u] in
 /-- The base change `h × 1_Y` and the identifications `Y ×_Z (- ×_S Z) ≅ - ×_S Y` of
@@ -640,7 +640,7 @@ theorem commutesExteriorProductCapAt_of_isOpenImmersion_cover {I : Type u}
     {V : I → Scheme.{u}} (sV : ∀ i, V i ⟶ C.S) [∀ i, LocallyOfFiniteType (sV i)]
     (j : ∀ i, V i ⟶ W) [∀ i, IsOpenImmersion (j i)] (hj : ∀ i, j i ≫ sW = sV i)
     (hcover : ∀ x : W, ∃ i, x ∈ Set.range (j i).base)
-    (hdisjoint : Pairwise fun i l ↦ Disjoint (Set.range (j i).base) (Set.range (j l).base))
+    (hdisjoint : _root_.Pairwise fun i l ↦ Disjoint (Set.range (j i).base) (Set.range (j l).base))
     (n m : ℤ) (α : chowGroup C sW n)
     (h : ∀ i, CommutesExteriorProductCapAt C hδ G (sV i) sY sZ u hu p c n m
       (chowGroupRestrict C sW (sV i) (j i) (hj i) n α)) :
@@ -673,13 +673,13 @@ end Transport
 under the hypotheses of `Stacks.Chow.properPushforward_exteriorProduct_fstMap`: this is that
 identity of cycles read modulo rational equivalence in the second variable. -/
 theorem chowExteriorProduct_mk_eq_properChowPushforward (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X W : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sW : W ⟶ C.S)
     [LocallyOfFiniteType sW] (π : W ⟶ X) [IsProper π] [SurjectiveOnStalks π]
     (hπ : π ≫ sX = sW) (n : ℤ)
     (hweight : ∀ {T : Scheme.{u}} (sT : T ⟶ C.S) [LocallyOfFiniteType sT] (j : ℤ)
-      (z : (pullback sW sT : Scheme.{u})),
+      (z : (Limits.pullback sW sT : Scheme.{u})),
       exteriorProductWeight C sW sT j ((pullback.fst sW sT).base z)
           ((pullback.snd sW sT).base z) z =
         exteriorProductWeight C sX sT j (π.base ((pullback.fst sW sT).base z))
@@ -708,7 +708,7 @@ theorem chowExteriorProduct_mk_eq_properChowPushforward (C : ChowSituation.{u})
 
 section Linearity
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
@@ -748,7 +748,7 @@ finite type over the field: such a scheme is flat over the field of relative dim
 dimension, so `Stacks.Chow.commutesExteriorProductCapAt_fundamentalChowClass_of_invertible`
 applies. -/
 theorem commutesExteriorProductCapAt_zsmul_fundamentalChowClass {V : Scheme.{u}}
-    (sV : V ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sV] [IsIntegral V] (d : ℕ)
+    (sV : V ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sV] [AlgebraicGeometry.IsIntegral V] (d : ℕ)
     (hd : relativeDimension (fieldChowSituation k).dimensionFunction sV (genericPoint V) = d)
     (m l : ℤ) :
     CommutesExteriorProductCapAt (fieldChowSituation k) (fun _ _ ↦ rfl)
@@ -777,7 +777,7 @@ class of the integral scheme `Zᵢ`, flat over the field of relative dimension i
 equation is `Stacks.Chow.commutesExteriorProductCapAt_fundamentalChowClass_of_invertible`. -/
 theorem commutesExteriorProductCapAt_mk_of_integralPresentation (n m : ℤ)
     (a : CycleGroup (fieldChowSituation k) sX n)
-    (Zs : ↥(Function.support (a.val : X → ℤ)) → Scheme.{u}) [∀ i, IsIntegral (Zs i)]
+    (Zs : ↥(Function.support (a.val : X → ℤ)) → Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (Zs i)]
     (v : ∀ i, Zs i ⟶ X) [∀ i, IsClosedImmersion (v i)]
     (hv : ∀ i, (v i).base (genericPoint (Zs i)) = (i : X))
     (hlf : LocallyFinite fun i ↦ Set.range (v i)) :
@@ -785,29 +785,29 @@ theorem commutesExteriorProductCapAt_mk_of_integralPresentation (n m : ℤ)
       (gysinSystemOfInvertible (fieldChowSituation k)) sX sY sZ u hu p c n m
       (QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) sX n) a) := by
   classical
-  have : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
-  have : SurjectiveOnStalks (Sigma.desc v) := surjectiveOnStalks_sigmaDesc Zs v
-  have hti : ∀ i, Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX) = v i ≫ sX := fun i ↦ by
+  have : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have : SurjectiveOnStalks (Limits.Sigma.desc v) := surjectiveOnStalks_sigmaDesc Zs v
+  have hti : ∀ i, Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX) = v i ≫ sX := fun i ↦ by
     rw [← Category.assoc, Sigma.ι_comp_desc]
   have hdim : ∀ i, relativeDimension (fieldChowSituation k).dimensionFunction
-      (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (genericPoint (Zs i)) = n := fun i ↦ by
+      (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (genericPoint (Zs i)) = n := fun i ↦ by
     rw [hti i, relativeDimension_comp_closedImmersion, hv i]
     exact (mem_cyclesOfDimension_iff_forall_point _ sX n a.val).1 a.property _ i.property
   have hcoeff : ∀ i, ∀ z : Zs i,
       (a.val (i : X) • fundamentalCycle (fieldChowSituation k)
-        (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) n).val z =
+        (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) n).val z =
         if z = genericPoint (Zs i) then a.val (i : X) else 0 := fun i z ↦ by
     change a.val (i : X) • (fundamentalCycle (fieldChowSituation k)
-      (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) n).val z = _
-    rw [fundamentalCycle_eq_single (fieldChowSituation k) (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX))
+      (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) n).val z = _
+    rw [fundamentalCycle_eq_single (fieldChowSituation k) (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX))
       genericPoints_eq_singleton (hdim i) (Field.toIsField _)]
     simp [Function.locallyFinsuppWithin.single_apply]
   -- the cycle `∑ a(i) [Zᵢ]` on the coproduct
-  obtain ⟨a', ha'⟩ := exists_cycleGroup_of_sigma (fieldChowSituation k) Zs (Sigma.desc v ≫ sX)
-    (fun i ↦ Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (fun i ↦ rfl) n
+  obtain ⟨a', ha'⟩ := exists_cycleGroup_of_sigma (fieldChowSituation k) Zs (Limits.Sigma.desc v ≫ sX)
+    (fun i ↦ Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (fun i ↦ rfl) n
     (fun i ↦ a.val (i : X) • fundamentalCycle (fieldChowSituation k)
-      (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) n)
-  have he : ∀ i, (Sigma.desc v).base (Sigma.ι Zs i (genericPoint (Zs i))) = (i : X) := fun i ↦ by
+      (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) n)
+  have he : ∀ i, (Limits.Sigma.desc v).base (Sigma.ι Zs i (genericPoint (Zs i))) = (i : X) := fun i ↦ by
     rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
     exact hv i
   have hae : ∀ i, a'.val (Sigma.ι Zs i (genericPoint (Zs i))) = a.val (i : X) := fun i ↦ by
@@ -823,30 +823,30 @@ theorem commutesExteriorProductCapAt_mk_of_integralPresentation (n m : ℤ)
     · simp [hz] at hx
   -- reduce to the coproduct, then to its summands
   refine commutesExteriorProductCapAt_of_properChowPushforward (fieldChowSituation k)
-    (fun _ _ ↦ rfl) _ sX (Sigma.desc v ≫ sX) sY sZ u hu p c (Sigma.desc v) rfl n m _
-    (QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) (Sigma.desc v ≫ sX) n) a')
+    (fun _ _ ↦ rfl) _ sX (Limits.Sigma.desc v ≫ sX) sY sZ u hu p c (Limits.Sigma.desc v) rfl n m _
+    (QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) (Limits.Sigma.desc v ≫ sX) n) a')
     (fun sT _ l δ ↦ chowExteriorProduct_mk_eq_properChowPushforward (fieldChowSituation k)
-      (fun _ _ ↦ rfl) sX (Sigma.desc v ≫ sX) (Sigma.desc v) rfl n
+      (fun _ _ ↦ rfl) sX (Limits.Sigma.desc v ≫ sX) (Limits.Sigma.desc v) rfl n
       (fun sT _ j z ↦ exteriorProductWeight_sigmaDesc (fieldChowSituation k) Zs v sX
-        (Sigma.desc v ≫ sX) rfl sT j z) a a' _ he hae hsupp sT l δ) ?_
+        (Limits.Sigma.desc v ≫ sX) rfl sT j z) a a' _ he hae hsupp sT l δ) ?_
   refine commutesExteriorProductCapAt_of_isOpenImmersion_cover (fieldChowSituation k)
-    (fun _ _ ↦ rfl) _ (Sigma.desc v ≫ sX) sY sZ u hu p c
-    (fun i ↦ Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (Sigma.ι Zs) (fun i ↦ rfl)
+    (fun _ _ ↦ rfl) _ (Limits.Sigma.desc v ≫ sX) sY sZ u hu p c
+    (fun i ↦ Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (Sigma.ι Zs) (fun i ↦ rfl)
     (exists_mem_range_sigmaι Zs) (pairwise_disjoint_range_sigmaι Zs) n m _ fun i ↦ ?_
   -- the summand `Zᵢ`
   have hn : 0 ≤ n := hdim i ▸ relativeDimension_fieldChowSituation_nonneg k _ _
   obtain ⟨d, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-  have hres : chowGroupRestrict (fieldChowSituation k) (Sigma.desc v ≫ sX)
-      (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (Sigma.ι Zs i) rfl (d : ℤ)
-      (QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) (Sigma.desc v ≫ sX)
+  have hres : chowGroupRestrict (fieldChowSituation k) (Limits.Sigma.desc v ≫ sX)
+      (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (Sigma.ι Zs i) rfl (d : ℤ)
+      (QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) (Limits.Sigma.desc v ≫ sX)
         (d : ℤ)) a') =
       QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k)
-        (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (d : ℤ)) (a.val (i : X) • fundamentalCycle
-          (fieldChowSituation k) (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (d : ℤ)) := by
-    have hcyc : cycleGroupRestrict (fieldChowSituation k) (Sigma.desc v ≫ sX)
-        (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (Sigma.ι Zs i) rfl (d : ℤ) a' =
+        (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (d : ℤ)) (a.val (i : X) • fundamentalCycle
+          (fieldChowSituation k) (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (d : ℤ)) := by
+    have hcyc : cycleGroupRestrict (fieldChowSituation k) (Limits.Sigma.desc v ≫ sX)
+        (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (Sigma.ι Zs i) rfl (d : ℤ) a' =
         a.val (i : X) • fundamentalCycle (fieldChowSituation k)
-          (Sigma.ι Zs i ≫ (Sigma.desc v ≫ sX)) (d : ℤ) := by
+          (Sigma.ι Zs i ≫ (Limits.Sigma.desc v ≫ sX)) (d : ℤ) := by
       refine Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ ?_)
       rw [cycleGroupRestrict_apply]
       exact ha' i z
@@ -870,7 +870,7 @@ theorem commutesExteriorProductCapAt_of_field (n m : ℤ)
   induction α using QuotientAddGroup.induction_on with
   | H a =>
     have : ∀ i : ↥(Function.support (a.val : X → ℤ)),
-        IsIntegral (integralComponentAt (i : X)).subscheme := fun i ↦
+        AlgebraicGeometry.IsIntegral (integralComponentAt (i : X)).subscheme := fun i ↦
       isIntegral_integralComponentAt (i : X)
     exact commutesExteriorProductCapAt_mk_of_integralPresentation k sX sY sZ u hu p c n m a
       (fun i ↦ (integralComponentAt (i : X)).subscheme)
@@ -902,7 +902,7 @@ scheme on the left is where the cap operation of a bivariant class for `u`, take
 morphism `pr_Z : Z ×_S X ⟶ Z`, lands. -/
 def exteriorCapFstIso {S X Y Z : Scheme.{u}} (sX : X ⟶ S) (sZ : Z ⟶ S) {sY : Y ⟶ S}
     (u : Y ⟶ Z) (hu : u ≫ sZ = sY) :
-    (pullback u (pullback.fst sZ sX) : Scheme.{u}) ≅ (pullback sY sX : Scheme.{u}) :=
+    (Limits.pullback u (pullback.fst sZ sX) : Scheme.{u}) ≅ (Limits.pullback sY sX : Scheme.{u}) :=
   pullbackRightPullbackFstIso sZ sX u ≪≫ pullback.congrHom hu rfl
 
 /-- The first projection of the identification `Y ×_Z (Z ×_S X) ≅ Y ×_S X`. -/
@@ -928,7 +928,7 @@ theorem exteriorCapFstIso_hom_comp_structureMorphism {S X Y Z : Scheme.{u}} (sX 
       pullback.fst u (pullback.fst sZ sX) ≫ sY := by
   rw [exteriorCapFstIso_hom_fst_assoc]
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]

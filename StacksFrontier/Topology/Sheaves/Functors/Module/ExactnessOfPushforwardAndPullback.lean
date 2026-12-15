@@ -27,9 +27,10 @@ For a continuous map of spaces, the inverse image of sheaves of abelian groups i
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,3 +56,4 @@ end RingedSpaceModuleAdjunction
 add_to_stacks 01AJ "(2)" RingedSpaceModuleAdjunction.preservesColimits_modulePullback
 
 end
+end Stacks

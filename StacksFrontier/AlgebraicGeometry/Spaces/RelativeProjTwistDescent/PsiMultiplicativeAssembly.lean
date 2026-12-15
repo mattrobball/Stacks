@@ -57,13 +57,15 @@ compared.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -146,7 +148,7 @@ section Descent
 
 attribute [local irreducible] CategoryTheory.yoneda
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
   {Mi Mj Mk : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P.U).ringCatSheaf).FullSubcategory}
@@ -258,7 +260,7 @@ theorem presentationDescendedIntoHom_unit
       representedUnitChartHom B S hS ν) :
     e ≫ presentationDescendedIntoHom P τk hck huk Y φ hφ =
       presentationDescendedUnit P τk hck huk ν hbt hbs hm :=
-  @presentationAtlas_map_injective _ _ _ _ P _ _ (SheafOfModules.isQuasicoherentOnSite_unit _)
+  @presentationAtlas_map_injective _ _ _ _ P _ _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
     (isQuasicoherentOnSite_presentationDescendedModule P Mk τk hck huk) _ _
     (map_comp_eq_map_of_chart (modulePullback B S hS (presentationAtlas P)) e _ _
       (presentationDescendedModuleChartIso P Mk τk hck huk) φ
@@ -273,7 +275,7 @@ section SpacesUnit
 /- The sheafification instances of the small étale site at the universe of the modules. -/
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The unit of the pullback of a sheaf of graded algebras is the pulled-back unit** (Stacks
 03LU for a morphism of algebraic spaces): for `f : X ⟶ Y` and a sheaf of graded algebras `𝒜` on
@@ -305,7 +307,7 @@ end SpacesUnit
 
 /-- The attached multiplication `M^a ⊗ N^a ⟶ K^a` of a morphism `m : M ⊗ N ⟶ K` is, by
 definition, the inverse of the tensor identification of Stacks 03DX (2) followed by `m^a`. -/
-theorem representedTensorChartMul_eq {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem representedTensorChartMul_eq {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U : BigFppfOver B S hS}
     {M N K : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory}
@@ -317,7 +319,7 @@ theorem representedTensorChartMul_eq {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
 
 section ChartMul
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
 
 /-- **The module attached by Stacks 03DX (2) to a multiplicative square is a multiplicative
 square**: if `m ≫ a_k = (a_i ⊗ a_j) ≫ n` for morphisms of quasi-coherent modules on the scheme of
@@ -377,7 +379,7 @@ section ZariskiUnit
 /- The sheafification instances of the small étale site at the universe of the modules. -/
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **The identification `u^*𝒜_0 ≅ (Z_0)^a` carries the pulled-back unit to the unit of the
 Zariski reading**: for a sheaf of graded algebras `𝒜` on `X` with quasi-coherent pieces and a
@@ -388,7 +390,7 @@ readings carries `𝒪 ≅ u^*𝒪 ⟶ u^*𝒜_0` to the unit of the Zariski rea
 the pulled-back unit (`AlgebraicGeometry.Space.oneHom_etalePointAlgebra`). -/
 theorem zariskiReadingIsoOneCompat_modulePullbackUnitIso_inv_comp_map_oneHom
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite) (T : BigFppfOver B S hS)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (T : BigFppfOver B S hS)
     (f : yoneda.obj T ⟶ X.obj) :
     ZariskiReadingIsoOneCompat B S hS T (etalePointAlgebra A T f)
       (isQuasicoherentOnSite_etalePointAlgebra_piece A hA f 0)
@@ -643,3 +645,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

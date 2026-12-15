@@ -31,8 +31,8 @@ adjoints) correspond, and so do the induced identifications `H^n(Lj^*E) ≅ j^*H
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -99,23 +99,23 @@ theorem mapDerivedCategoryHomologyIso_models (n : ℤ)
     (Stacks.Duality.homologyFunctorModelIso U.Modules n).hom.app
         ((@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard X.Modules) _ _ _
           (HasDerivedCategory.standard U.Modules) F _ _ _).obj E) ≫
-      (@Functor.mapDerivedCategoryHomologyIso _ _ _ _ _ _ F _ _ _
+      (@CategoryTheory.Functor.mapDerivedCategoryHomologyIso _ _ _ _ _ _ F _ _ _
         (HasDerivedCategory.standard X.Modules) (HasDerivedCategory.standard U.Modules)
         n).hom.app E =
     (DerivedCategory.homologyFunctor U.Modules n).map ((mapDerivedCategoryModelsIso F).hom.app E) ≫
-      (F.mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app
         ((grothendieckModelEquiv.{u} X.Modules).functor.obj E) ≫
       F.map ((Stacks.Duality.homologyFunctorModelIso X.Modules n).hom.app E) := by
   have key : Functor.whiskerLeft (@Functor.mapDerivedCategory _ _ _
         (HasDerivedCategory.standard X.Modules) _ _ _ (HasDerivedCategory.standard U.Modules)
         F _ _ _)
         (Stacks.Duality.homologyFunctorModelIso U.Modules n).hom ≫
-      (@Functor.mapDerivedCategoryHomologyIso _ _ _ _ _ _ F _ _ _
+      (@CategoryTheory.Functor.mapDerivedCategoryHomologyIso _ _ _ _ _ _ F _ _ _
         (HasDerivedCategory.standard X.Modules) (HasDerivedCategory.standard U.Modules) n).hom =
       Functor.whiskerRight (mapDerivedCategoryModelsIso F).hom
           (DerivedCategory.homologyFunctor U.Modules n) ≫
         Functor.whiskerLeft (grothendieckModelEquiv.{u} X.Modules).functor
-          (F.mapDerivedCategoryHomologyIso n).hom ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom ≫
         Functor.whiskerRight (Stacks.Duality.homologyFunctorModelIso X.Modules n).hom F := by
     refine Localization.natTrans_ext
       (@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard X.Modules))
@@ -135,7 +135,7 @@ theorem mapDerivedCategoryHomologyIso_models (n : ℤ)
         n).hom.app ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
       ((@DerivedCategory.homologyFunctorFactors _ _ _ (HasDerivedCategory.standard U.Modules)
         n).inv.app ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
-      ((F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K)
+      (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K)
       (F.map ((@DerivedCategory.homologyFunctorFactors _ _ _
         (HasDerivedCategory.standard X.Modules) n).inv.app K))
       ((DerivedCategory.homologyFunctor U.Modules n).map (F.mapDerivedCategoryFactors.inv.app K))
@@ -255,9 +255,9 @@ section Standard
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- `Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Qh` on the image of a complex. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Q
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Q
     (K : CochainComplex X.Modules ℤ) :
-    (Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app (DerivedCategory.Q.obj K) ≫
+    (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app (DerivedCategory.Q.obj K) ≫
       (Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.hom.app K =
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback j.toLRSHom.toShHom).map
         ((DerivedCategory.quotientCompQhIso X.Modules).inv.app K) ≫
@@ -270,9 +270,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullbac
       DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex
         (Scheme.Modules.restrictFunctorIsoPullback j).symm.hom (ComplexShape.up ℤ)).app K) := by
   exact inv_app_Q_of_inv_app_Qh (Scheme.Modules.restrictFunctorIsoPullback j).symm
-    (Scheme.Modules.derivedRestrictIsoDerivedPullback j)
+    (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j)
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison
-      j.toLRSHom.toShHom).app (Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Qh j) K
+      j.toLRSHom.toShHom).app (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Qh j) K
 
 end Standard
 
@@ -302,12 +302,12 @@ theorem derivedRestrictAdjointIso_inv_app_models
     (derivedRestrictAdjointIso j).inv.app ((grothendieckModelEquiv.{u} X.Modules).functor.obj E) =
       (StacksDraft.DerivedModel.derivedPullbackModelIso j.toLRSHom.toShHom).inv.app E ≫
         (grothendieckModelEquiv.{u} U.Modules).functor.map
-          ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app E) ≫
+          ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app E) ≫
         (mapDerivedCategoryModelsIso (Scheme.Modules.restrictFunctor j)).hom.app E := by
   have key : Functor.whiskerLeft (grothendieckModelEquiv.{u} X.Modules).functor
       (derivedRestrictAdjointIso j).inv =
       (StacksDraft.DerivedModel.derivedPullbackModelIso j.toLRSHom.toShHom).inv ≫
-        Functor.whiskerRight (Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv
+        Functor.whiskerRight (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv
           (grothendieckModelEquiv.{u} U.Modules).functor ≫
         (mapDerivedCategoryModelsIso (Scheme.Modules.restrictFunctor j)).hom := by
     refine Localization.natTrans_ext
@@ -318,7 +318,7 @@ theorem derivedRestrictAdjointIso_inv_app_models
       ((StacksDraft.DerivedModel.derivedPullbackModelIso j.toLRSHom.toShHom).app
         ((@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard X.Modules)).obj K))
       ((grothendieckModelEquiv.{u} U.Modules).functor.map
-          ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app
+          ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app
             ((@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard X.Modules)).obj K)))
       ((grothendieckModelEquiv.{u} U.Modules).functor.map
           ((@Functor.mapDerivedCategoryFactors _ _ _ (HasDerivedCategory.standard X.Modules) _ _ _
@@ -331,7 +331,7 @@ theorem derivedRestrictAdjointIso_inv_app_models
         (mapDerivedCategoryModelsIso_hom_app_Q (Scheme.Modules.restrictFunctor j) K)
     · exact ((grothendieckModelEquiv.{u} U.Modules).functor.map_comp _ _).symm.trans
         ((congrArg (grothendieckModelEquiv.{u} U.Modules).functor.map
-          ((Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Q j K).trans
+          ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Q j K).trans
             (comp₅_eq_assoc _ _ _ _ _))).trans
           ((grothendieckModelEquiv.{u} U.Modules).functor.map_comp _ _))
   exact NatTrans.congr_app key E
@@ -360,8 +360,8 @@ theorem homology_derivedRestrictIsoDerivedPullback_models (n : ℤ)
           (HasDerivedCategory.standard _) (HasDerivedCategory.standard _) inferInstance).obj E)
         n).hom ≫
       (@DerivedCategory.homologyFunctor _ _ _ (HasDerivedCategory.standard U.Modules) n).map
-        ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app E) ≫
-      (@Functor.mapDerivedCategoryHomologyIso _ _ _ _ _ _ (Scheme.Modules.restrictFunctor j) _ _ _
+        ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app E) ≫
+      (@CategoryTheory.Functor.mapDerivedCategoryHomologyIso _ _ _ _ _ _ (Scheme.Modules.restrictFunctor j) _ _ _
         (HasDerivedCategory.standard X.Modules) (HasDerivedCategory.standard U.Modules)
         n).hom.app E =
     (DerivedCategory.homologyFunctor U.Modules n).map
@@ -369,14 +369,14 @@ theorem homology_derivedRestrictIsoDerivedPullback_models (n : ℤ)
       (DerivedCategory.homologyFunctor U.Modules n).map
         ((derivedRestrictAdjointIso j).inv.app
           ((grothendieckModelEquiv.{u} X.Modules).functor.obj E)) ≫
-      ((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor j) n)).hom.app
         ((grothendieckModelEquiv.{u} X.Modules).functor.obj E) ≫
       (Scheme.Modules.restrictFunctor j).map
         (AlgebraicGeometry.PerfectApproximation.homologyStandardIso E n).hom := by
   refine homology_models_chase _ _ _
     ((DerivedCategory.homologyFunctor U.Modules n).map
       ((grothendieckModelEquiv.{u} U.Modules).functor.map
-        ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app E)))
+        ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app E)))
     (AlgebraicGeometry.PerfectApproximation.homologyStandardIso
       ((@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard X.Modules) _ _ _
         (HasDerivedCategory.standard U.Modules) (Scheme.Modules.restrictFunctor j) _ _ _).obj E)

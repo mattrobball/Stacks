@@ -22,25 +22,27 @@ and any two charts admit a common refinement.
 See `StacksFrontier.AlgebraicGeometry.Spaces.BirationalMorphism` for the overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private theorem etalePresheaf_of_openImmersion_local
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (hf : IsOpenImmersion B S hS f) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   let QO := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  let QE := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let QE := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hmono : QO ≤ QE := by
     intro A C g hg
@@ -48,19 +50,19 @@ private theorem etalePresheaf_of_openImmersion_local
       ((BigFppfOver.toScheme B S hS).map g) at hg
     let : AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map g) := hg
-    change Etale ((BigFppfOver.toScheme B S hS).map g)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)
     infer_instance
   change QO.presheaf f at hf
   exact MorphismProperty.relative_monotone hmono _ hf
 
 private theorem isRepresentable_of_openImmersion_to_yoneda_local
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (i : F ⟶ yoneda.obj U)
     (hi : IsOpenImmersion B S hS i) : F.IsRepresentable := by
   let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-    MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   have ht : (MorphismProperty.presheaf Q) i := hi
   let W := ht.rep.pullback (𝟙 (yoneda.obj U))
   have hWiso : IsIso (ht.rep.fst (𝟙 (yoneda.obj U))) :=
@@ -69,17 +71,17 @@ private theorem isRepresentable_of_openImmersion_to_yoneda_local
   exact isRepresentable_of_natIso (yoneda.obj W) e
 
 private theorem openImmersion_comp_local
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (g : G ⟶ H)
     (hf : IsOpenImmersion B S hS f)
     (hg : IsOpenImmersion B S hS g) :
     IsOpenImmersion B S hS (f ≫ g) := by
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     infer_instance
   let : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage
@@ -89,11 +91,11 @@ private theorem openImmersion_comp_local
   exact MorphismProperty.comp_mem P.presheaf f g hf hg
 
 private theorem openImmersion_of_iso_local
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) :
     IsOpenImmersion B S hS e.hom := by
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   let Q := P.presheaf
@@ -102,7 +104,7 @@ private theorem openImmersion_of_iso_local
   exact MorphismProperty.isomorphisms_le_of_containsIdentities Q e.hom (by infer_instance)
 
 private lemma pointsRange_preimage_iff_local
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (V : Subfunctor G) (x : points B S hS F) :
     x ∈ Set.range (pointsMap B S hS (V.preimage f).toFunctor
@@ -235,7 +237,7 @@ theorem chartFactorHom_fac
 
 private theorem isStableUnderBaseChange_openImmersion_local :
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
   constructor
   intro A C C' D f g f' g' hpb hg
   change AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map g')
@@ -250,7 +252,7 @@ private theorem chartFactorHom_isOpenImmersion
     IsOpenImmersion B S hS
       (yoneda.map (chartFactorHom B S hS hF c)) := by
   let P := MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-    MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   let Q := P.presheaf
   let : P.IsStableUnderBaseChange := isStableUnderBaseChange_openImmersion_local B S hS
   let : Q.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange P
@@ -302,12 +304,12 @@ private theorem schemePoint_eq_of_dominates_local
       IsLocalRing.closedPoint q.carrier := by
     let : Field q.carrier := q.field
     let : Subsingleton (B.inclusion.obj (Over.left q.siteObject)) := by
-      change Subsingleton (Spec (.of q.carrier))
+      change Subsingleton (AlgebraicGeometry.Spec (.of q.carrier))
       infer_instance
     change (B.inclusion.map f.left) (IsLocalRing.closedPoint p.carrier) =
       IsLocalRing.closedPoint q.carrier
     exact Subsingleton.elim _ _
-  simp only [Functor.map_comp, Scheme.Hom.comp_apply] at hAt
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at hAt
   rw [hclosed] at hAt
   change (BigFppfOver.toScheme B S hS).map pmap
       (IsLocalRing.closedPoint p.carrier) =
@@ -370,7 +372,7 @@ theorem chartFactorHom_isOpenImmersion_scheme
       ((BigFppfOver.toScheme B S hS).map
         (chartFactorHom B S hS hF c)) := by
   let P := MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-    MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   let : P.IsStableUnderBaseChange := isStableUnderBaseChange_openImmersion_local B S hS
   apply (MorphismProperty.relative_map_iff (F := yoneda) (P := P)).1
   exact chartFactorHom_isOpenImmersion B S hS hF c
@@ -630,3 +632,4 @@ theorem exists_commonGenericChartRefinement_local
 end AlgebraicGeometry.Space
 
 end
+end Stacks

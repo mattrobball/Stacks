@@ -35,13 +35,15 @@ appears in this file: it is the stratification step of Tag 03UZ, not a numbered 
 * [Stacks Project, Tag 03UZ](https://stacks.math.columbia.edu/tag/03UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
@@ -65,20 +67,20 @@ constant with finite projective values
 and the condition passes to the refinement by inverse image
 (`AlgebraicGeometry.prop_strata_of_refines`). -/
 public theorem exists_smooth_stratification_of_isConstructibleFlatModuleSheaf {k : Type u}
-    [Field k] [PerfectField k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    [QuasiCompact f] {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
+    [Field k] [PerfectField k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
     (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
     ∃ s : ConstructibleStratification B X ⊤, (∀ i, IrreducibleSpace (s.piece i).obj) ∧
-      (∀ i, Smooth (B.inclusion.map (s.inclusion i) ≫ f)) ∧
+      (∀ i, AlgebraicGeometry.Smooth (B.inclusion.map (s.inclusion i) ≫ f)) ∧
       (∀ i, Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
         (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
         (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{w} Λ)
           (SmallEtale.topology B X.obj X.property)
           (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)) ∧
       Nonempty s.ClosedFiltration := by
-  have : IsLocallyNoetherian X.obj := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X.obj := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian X.obj := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X.obj := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X.obj := {}
   let P : ∀ T : B.Scheme, Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ) →
       Prop := fun T G =>
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
@@ -100,3 +102,4 @@ public theorem exists_smooth_stratification_of_isConstructibleFlatModuleSheaf {k
 end AlgebraicGeometry
 
 end
+end Stacks

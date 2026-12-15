@@ -105,7 +105,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
 placed in degree `0`. -/
 theorem nonempty_iso_singleFunctor_pushforward
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :
     Nonempty ((Scheme.Modules.pushforward f).rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor X.Modules 0).obj F) ≅
       (DerivedCategory.Plus.singleFunctor S.Modules 0).obj
@@ -135,7 +135,7 @@ public def FlatFinitePresentationOfSingleDirectImage : Prop :=
       Nonempty ((Scheme.Modules.pushforward f).rightDerivedFunctorPlus.obj
           ((DerivedCategory.Plus.singleFunctor X.Modules 0).obj F) ≅
         (DerivedCategory.Plus.singleFunctor S.Modules 0).obj N) →
-      _root_.AlgebraicGeometry.SheafOfModules.IsFlat (C := Opens S.toTopCat)
+      SheafOfModules.IsFlat (C := Opens S.toTopCat)
           (J := Opens.grothendieckTopology S.toTopCat) (O := S.sheaf) N ∧
         N.IsFinitePresentation
 
@@ -156,7 +156,7 @@ public def OrdinaryBaseChangeOfTensorFlatBaseChange : Prop :=
     ∀ F : X.Modules, F.IsFinitePresentation → IsFlatOver f.toLRSHom.toShHom F →
       (∃ Z : Closeds X, IsProperOver f Z ∧ SheafOfModules.supp F ⊆ (Z : Set X)) →
       (∀ i : ℤ, 0 < i →
-        IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) →
       (∀ (E : DerivedCategory X.Modules) (G : CochainComplex X.Modules ℤ),
         (∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsQuasicoherent) →
         FlatProperSupportFinitelyPresented f G →

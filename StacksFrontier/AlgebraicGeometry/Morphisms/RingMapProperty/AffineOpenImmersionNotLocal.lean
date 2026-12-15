@@ -58,9 +58,11 @@ isomorphism property `Algebra.IsLocalIso`, and `RingHom.stacksPropertyIsLocal_is
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Localizing away from a unit does not change the ring. -/
 private theorem bijective_algebraMap_of_isUnit {T C : Type u} [CommRing T] [CommRing C]
@@ -88,7 +90,7 @@ private theorem away_one_of_bijective {R T : Type u} [CommRing R] [CommRing T]
 /-- A bijective homomorphism of commutative rings satisfies the affine open-immersion
 criterion. -/
 theorem isOpenImmersion_of_bijective {R T : Type u} [CommRing R] [CommRing T]
-    (θ : R →+* T) (hθ : Function.Bijective θ) : θ.IsOpenImmersion := by
+    (θ : R →+* T) (hθ : Function.Bijective θ) : (IsOpenImmersion θ) := by
   intro q hq
   exact ⟨1, by simpa using hq.one_notMem, away_one_of_bijective θ hθ _⟩
 
@@ -107,7 +109,7 @@ private theorem away_of_bijective_algebraMap {R S T : Type u} [CommRing R] [Comm
 /-- A principal localization map of commutative rings satisfies the affine open-immersion
 criterion, the localized element itself being the witness at every prime. -/
 theorem isOpenImmersion_algebraMap_away {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-    (r : R) [IsLocalization.Away r S] : (algebraMap R S).IsOpenImmersion := by
+    (r : R) [IsLocalization.Away r S] : (IsOpenImmersion (algebraMap R S)) := by
   intro q hq
   refine ⟨r, Ideal.notMem_of_isUnit q (IsLocalization.Away.algebraMap_isUnit r), ?_⟩
   exact away_of_bijective_algebraMap r
@@ -119,7 +121,7 @@ simultaneous principal localization. This is base change along `R → R_r`. -/
 for the criterion R_f → A_f, which is preserved by simultaneous principal localization"]
 theorem isOpenImmersion_localizationAwayPreserves :
     RingHom.LocalizationAwayPreserves
-      (fun {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) ↦ φ.IsOpenImmersion) :=
+      (fun {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) ↦ (IsOpenImmersion φ)) :=
   isOpenImmersion_isStableUnderBaseChange.localizationPreserves.away
 
 /-- Locality condition (1)(b): if `R_f → A` satisfies the affine open-immersion criterion then
@@ -129,8 +131,8 @@ for the criterion R_f → A_f, `P (R_f → A) ⟹ P (R → A_a)`"]
 theorem isOpenImmersion_compPrincipalLocalizations
     {R A Rf Aa : Type u} [CommRing R] [CommRing A] [CommRing Rf] [CommRing Aa] (f : R) (a : A)
     [Algebra R Rf] [IsLocalization.Away f Rf] [Algebra A Aa] [IsLocalization.Away a Aa]
-    (g : Rf →+* A) (hg : g.IsOpenImmersion) :
-    ((algebraMap A Aa).comp (g.comp (algebraMap R Rf))).IsOpenImmersion :=
+    (g : Rf →+* A) (hg : (IsOpenImmersion g)) :
+    (IsOpenImmersion ((algebraMap A Aa).comp (g.comp (algebraMap R Rf)))) :=
   isOpenImmersion_stableUnderComposition _ _
     (isOpenImmersion_stableUnderComposition _ _ (isOpenImmersion_algebraMap_away f) hg)
     (isOpenImmersion_algebraMap_away a)
@@ -185,8 +187,8 @@ private lemma span_pair_eq_top (k : Type u) [CommRing k] :
 commutative ring satisfy the affine open-immersion criterion. -/
 private lemma isOpenImmersion_diag_of_ofLocalizationFiniteSpanTarget (k : Type u) [CommRing k]
     (h : RingHom.OfLocalizationFiniteSpanTarget
-      (fun {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) ↦ φ.IsOpenImmersion)) :
-    (diag k).IsOpenImmersion := by
+      (fun {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) ↦ (IsOpenImmersion φ))) :
+    (IsOpenImmersion (diag k)) := by
   classical
   refine h (diag k) {((1 : k), (0 : k)), ((0 : k), (1 : k))} ?_ ?_
   · simpa using span_pair_eq_top k
@@ -197,7 +199,7 @@ private lemma isOpenImmersion_diag_of_ofLocalizationFiniteSpanTarget (k : Type u
     · exact isOpenImmersion_of_bijective _ bijective_awayDiag_snd
 
 /-- The diagonal of a field does not satisfy the affine open-immersion criterion. -/
-private lemma not_isOpenImmersion_diag (k : Type u) [Field k] : ¬ (diag k).IsOpenImmersion := by
+private lemma not_isOpenImmersion_diag (k : Type u) [Field k] : ¬ (IsOpenImmersion (diag k)) := by
   intro h
   have : ((⊥ : Ideal k).comap (RingHom.fst k k)).IsPrime := Ideal.IsPrime.comap _
   obtain ⟨f, hf, hloc⟩ := h ((⊥ : Ideal k).comap (RingHom.fst k k))
@@ -231,7 +233,7 @@ localizations at the coordinate idempotents are bijective while the diagonal its
 principal localization"]
 theorem not_ofLocalizationFiniteSpanTarget_isOpenImmersion :
     ¬ RingHom.OfLocalizationFiniteSpanTarget
-      (fun {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) ↦ φ.IsOpenImmersion) :=
+      (fun {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) ↦ (IsOpenImmersion φ)) :=
   fun h => not_isOpenImmersion_diag (ULift.{u} (ZMod 2))
     (isOpenImmersion_diag_of_ofLocalizationFiniteSpanTarget (ULift.{u} (ZMod 2)) h)
 
@@ -245,7 +247,8 @@ R_f → A_a for some a ∉ 𝔮, is local: stacksPropertyIsLocal_isLocalIso. Par
 and (5) are carried in LocalRingIso, ReducedFibers, FiberDimension and NoetherianTarget"]
 theorem not_stacksPropertyIsLocal_isOpenImmersion :
     ¬ RingHom.StacksPropertyIsLocal
-      (fun {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) ↦ φ.IsOpenImmersion) :=
+      (fun {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) ↦ (IsOpenImmersion φ)) :=
   fun h => not_ofLocalizationFiniteSpanTarget_isOpenImmersion h.ofLocalizationFiniteSpanTarget
 
 end RingHom
+end Stacks

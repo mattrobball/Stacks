@@ -33,11 +33,13 @@ exponent.
 
 noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -126,3 +128,4 @@ theorem moduleSymbol_unit_left_ring
   rfl
 
 end AlgebraicGeometry
+end Stacks

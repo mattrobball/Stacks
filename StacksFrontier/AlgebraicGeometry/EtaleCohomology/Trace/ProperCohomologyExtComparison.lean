@@ -39,8 +39,8 @@ namespace AlgebraicGeometry
 
 /-- **A proper scheme is its own compactification**: the identity of `X` is an open immersion and
 the structure morphism `f : X ⟶ Y` is proper. -/
-def CompactificationOf.ofProper {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] :
-    CompactificationOf (Over.mk f) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.ofProper {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] :
+    Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   ⟨StructuredArrow.mk (𝟙 (Over.mk f)), ⟨inferInstanceAs (IsOpenImmersion (𝟙 X)),
     inferInstanceAs (IsProper f)⟩⟩
 
@@ -77,7 +77,7 @@ def singlePlusFunctorCompMapCochainComplexPlusIso {A B : Type*} [Category A] [Ca
 compactified by itself, on sheaves of `Λ`-modules on `X_étale` placed in degree zero. -/
 def compactSupportCohomologyExtNatIso (i : ℕ) :
     Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ X) 0 ⋙
-        compactSupportFrobeniusFunctor.{u, 0} Λ f (CompactificationOf.ofProper f) kbar ⋙
+        compactSupportFrobeniusFunctor.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar ⋙
         DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i ⋙
         forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1} ≅
       etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk f) kbar) ⋙
@@ -97,7 +97,7 @@ def compactSupportCohomologyExtNatIso (i : ℕ) :
     (EtaleModules.{u, 0} Λ (fieldBaseChange (Over.mk f) kbar)) 0
   let D := DerivedCategory.Plus.Q ⋙ etaleModuleDerivedDirectImage.{u, 0} Λ π ⋙
     etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar)) ⋙ H
-  let c₀ : SX ⋙ compactSupportFrobeniusFunctor.{u, 0} Λ f (CompactificationOf.ofProper f) kbar ⋙
+  let c₀ : SX ⋙ compactSupportFrobeniusFunctor.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar ⋙
       DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i ⋙
         forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1} ≅
       (SX ⋙ E.mapCochainComplexPlus) ⋙ I.mapCochainComplexPlus ⋙ D := Iso.refl _
@@ -107,12 +107,12 @@ def compactSupportCohomologyExtNatIso (i : ℕ) :
   let c₂ : E ⋙ (SX ⋙ I.mapCochainComplexPlus) ⋙ D ≅ E ⋙ I ⋙ SY ⋙ D :=
     Functor.isoWhiskerLeft E (Functor.isoWhiskerRight
       (singlePlusFunctorCompMapCochainComplexPlusIso I) D)
-  let c₃ : SY ⋙ D ≅ (etaleModuleGlobalSections.{u, 0} Λ
-        (fieldBaseChange (Over.mk f) kbar)).rightDerivedPlus (i : ℤ) ⋙
+  let c₃ : SY ⋙ D ≅ (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+        (fieldBaseChange (Over.mk f) kbar)) (i : ℤ)) ⋙
           forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1} :=
     Functor.isoWhiskerLeft (SY ⋙ DerivedCategory.Plus.Q) (Functor.isoWhiskerRight e₂.symm H)
-  let c₄ : ((etaleModuleGlobalSections.{u, 0} Λ
-        (fieldBaseChange (Over.mk f) kbar)).rightDerivedPlus (i : ℤ) ⋙
+  let c₄ : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+        (fieldBaseChange (Over.mk f) kbar)) (i : ℤ)) ⋙
           forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) ≅
       extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) i :=
@@ -131,7 +131,7 @@ def compactSupportCohomologyExtNatIso (i : ℕ) :
 itself, and a sheaf of `Λ`-modules `K` on `X_étale` placed in degree zero. -/
 def extConstantAddEquivCompactSupportCohomology (K : EtaleModules.{u, 0} Λ X) (i : ℕ) :
     (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).obj
-        ((compactSupportFrobeniusFunctor.{u, 0} Λ f (CompactificationOf.ofProper f) kbar).obj
+        ((compactSupportFrobeniusFunctor.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar).obj
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj K)) ≃+
       (extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) i).obj
@@ -143,11 +143,11 @@ on the right by composition with the restriction of `φ` to `X_k̄`. -/
 theorem extConstantAddEquivCompactSupportCohomology_map {K K' : EtaleModules.{u, 0} Λ X}
     (φ : K ⟶ K') (i : ℕ)
     (x : (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).obj
-        ((compactSupportFrobeniusFunctor.{u, 0} Λ f (CompactificationOf.ofProper f) kbar).obj
+        ((compactSupportFrobeniusFunctor.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar).obj
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj K))) :
     extConstantAddEquivCompactSupportCohomology Λ f kbar K' i
         ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).map
-          ((compactSupportFrobeniusFunctor.{u, 0} Λ f (CompactificationOf.ofProper f) kbar).map
+          ((compactSupportFrobeniusFunctor.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar).map
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map φ)) x) =
       (extConstantAddEquivCompactSupportCohomology Λ f kbar K i x).comp
         (Ext.mk₀ ((etaleModuleInverseImage.{u, 0} Λ

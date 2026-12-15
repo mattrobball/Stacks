@@ -46,15 +46,17 @@ that as a 1-morphism of algebraic stacks.
 * [Stacks Project, Tag 06QC](https://stacks.math.columbia.edu/tag/06QC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (s : PicardSituation B S hS) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q : F ⟶ s.base.obj)
   (e : ∀ T : s.SchemesOver, s.picardFunctor.obj (op T) ≃
     {x : F.obj (op T.left) //
@@ -116,7 +118,7 @@ instance full_picardFunctorToModelFunctor :
 /-- Every object `(U, x)` of the category attached to the model is, by an identity over `U`, the
 image of the element of `Pic_{X/B}` over the test scheme `(U, q(x))` that `x` names. -/
 theorem hasVerticalPreimages_picardFunctorToModelFunctor :
-    Functor.HasVerticalPreimages s.picardFunctorBasedCategory.p
+    CategoryTheory.Functor.HasVerticalPreimages s.picardFunctorBasedCategory.p
       (Stack.fibredCategory B S hS F).val.p (s.picardFunctorToModelFunctor F q e he) := by
   rintro ⟨U, ⟨x⟩⟩
   let T := pointTestScheme (Y := s.base) U (q.app _ x)
@@ -132,19 +134,19 @@ theorem hasVerticalPreimages_picardFunctorToModelFunctor :
 /-- The comparison from the category attached to `Pic_{X/B}` to the category attached to its
 model is an equivalence over the big fppf site of `S`. -/
 noncomputable def picardFunctorToModelIsEquivalenceOver :
-    Functor.IsEquivalenceOver s.picardFunctorBasedCategory.p
+    CategoryTheory.Functor.IsEquivalenceOver s.picardFunctorBasedCategory.p
       (Stack.fibredCategory B S hS F).val.p (s.picardFunctorToModelFunctor F q e he) :=
-  Functor.isEquivalenceOver_of_exists_vertical_iso rfl
+  CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso rfl
     (s.hasVerticalPreimages_picardFunctorToModelFunctor F q e he)
 
 /-- **The Picard stack is a gerbe over a model of the Picard functor.** The morphism
 `Picardstack_{X/B} ⟶ Pic_{X/B}`, followed by the identification of `Pic_{X/B}` with the category
 attached to the model `F`, makes the Picard stack a gerbe over `F`. -/
 theorem isGerbeOver_toPicardFunctorBased_comp_model :
-    IsGerbeOver (BigFppfOver.topology B S hS) (Stack.fibredCategory B S hS F).val.p
+    CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) (Stack.fibredCategory B S hS F).val.p
       (s.toPicardFunctorBased.toFunctor ⋙ s.picardFunctorToModelFunctor F q e he) :=
-  IsGerbeOver.comp s.isGerbeOver_toPicardFunctorBased
-    (isGerbeOver_of_isEquivalenceOver _ rfl (s.picardFunctorToModelIsEquivalenceOver F q e he)
+  CategoryTheory.IsGerbeOver.comp s.isGerbeOver_toPicardFunctorBased
+    (CategoryTheory.isGerbeOver_of_isEquivalenceOver _ rfl (s.picardFunctorToModelIsEquivalenceOver F q e he)
       (Stack.fibredCategory B S hS F).isFiberedInGroupoids)
 
 /-! ### The Picard stack as an algebraic stack -/
@@ -180,14 +182,14 @@ theorem isGerbeOver_picardToModelAlgebraic
     Stack.AlgebraicStacks.IsGerbeOver B S hS (s.picardToModelAlgebraic F q e he h hF) := by
   let : LocallySmall.{u} (picardBasedCategory (modulePushforwardCoherence B S hS) s).obj :=
     Stack.locallySmall_of_isAlgebraicStack B S hS h
-  refine IsGerbeOver.of_isEquivalenceOver_base
+  refine CategoryTheory.IsGerbeOver.of_isEquivalenceOver_base
     (a := ShrinkHoms.functor.{u} (picardBasedCategory (modulePushforwardCoherence B S hS) s).obj)
     (F := s.toPicardFunctorBased.toFunctor ⋙ s.picardFunctorToModelFunctor F q e he) ?_
-    (BasedCategory.shrinkHomsIsEquivalenceOver _)
+    (CategoryTheory.BasedCategory.shrinkHomsIsEquivalenceOver _)
     (s.isGerbeOver_toPicardFunctorBased_comp_model F q e he)
   exact (Functor.assoc _ _ _).symm.trans
     ((congrArg (· ⋙ (s.toPicardFunctorBased.toFunctor ⋙ s.picardFunctorToModelFunctor F q e he))
-      (BasedCategory.shrinkHoms_functor_comp_inverse
+      (CategoryTheory.BasedCategory.shrinkHoms_functor_comp_inverse
         (picardBasedCategory (modulePushforwardCoherence B S hS) s))).trans (Functor.id_comp _))
 
 end Algebraic
@@ -195,3 +197,4 @@ end Algebraic
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

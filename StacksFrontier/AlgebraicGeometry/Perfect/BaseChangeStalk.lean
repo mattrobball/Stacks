@@ -37,8 +37,9 @@ the three spectra is an isomorphism on stalks because it is a flat pre-immersion
 * [Stacks Project, *Duality for Schemes*, Lemma "local rings in the base change square"]
 -/
 
+namespace Stacks
 open CategoryTheory Limits
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -319,3 +320,4 @@ public theorem pullback_stalk_isLocalization
           IsLocalization.isLocalization_of_algEquiv p.asIdeal.primeCompl ae⟩
 
 end AlgebraicGeometry.BaseChangeStalk
+end Stacks

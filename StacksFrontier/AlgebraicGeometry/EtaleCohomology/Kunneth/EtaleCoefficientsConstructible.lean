@@ -200,11 +200,11 @@ instance isNoetherianRing_uliftZModEtale : IsNoetherianRing (ULift.{u + 1} (ZMod
   isNoetherianRing_of_ringEquiv (ZMod ℓ) ULift.ringEquiv.symm
 
 /-- The big étale site of Stacks 021B on which constructibility on `X` is read. -/
-abbrev constructibilitySite : BigEtaleSite.{u} := BigEtaleSite.containing X
+abbrev constructibilitySite : AlgebraicGeometry.BigEtaleSite.{u} := AlgebraicGeometry.BigEtaleSite.containing X
 
 /-- `X` as an object of `constructibilitySite X`. -/
 abbrev constructibilityScheme : (constructibilitySite X).Scheme :=
-  (constructibilitySite X).obj X (BigEtaleSite.contains_containing X)
+  (constructibilitySite X).obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
 
 /-- **A constructible sheaf of `ℤ/ℓ̲`-modules on `X_étale`** (Stacks 03RW (3) for `Λ = ℤ/ℓ`), on
 the model of `D(X_étale, ℤ/ℓ)`: its underlying abelian sheaf is the transport to Mathlib's small
@@ -212,11 +212,11 @@ the model of `D(X_étale, ℤ/ℓ)`: its underlying abelian sheaf is the transpo
 `ℤ/ℓ`-modules on the bounded small étale site of `X`. -/
 def IsConstructibleEtaleModule
     (M : SheafOfModules.{u + 1} (etaleRing (ULift.{u + 1} (ZMod ℓ)) X)) : Prop :=
-  ∃ G : Sheaf (SmallEtale.topology (constructibilitySite X) (constructibilityScheme X).obj
+  ∃ G : Sheaf (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X) (constructibilityScheme X).obj
       (constructibilityScheme X).property) (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))),
-    IsConstructibleModuleSheaf (constructibilitySite X) (constructibilityScheme X)
+    AlgebraicGeometry.IsConstructibleModuleSheaf (constructibilitySite X) (constructibilityScheme X)
       (ULift.{u + 1} (ZMod ℓ)) G ∧
-    Nonempty ((SmallEtale.moduleSheafToEtale (constructibilitySite X) (constructibilityScheme X)
+    Nonempty ((AlgebraicGeometry.SmallEtale.moduleSheafToEtale (constructibilitySite X) (constructibilityScheme X)
       (ULift.{u + 1} (ZMod ℓ))).obj G ≅ (etaleToSheaf (ULift.{u + 1} (ZMod ℓ)) X).obj M)
 
 /-- `X` as an object of the constructibility site is quasi-compact if `X` is. -/
@@ -289,30 +289,30 @@ theorem exists_shortExact_of_isConstructibleEtaleModule [CompactSpace X] [QuasiS
               (unit (ULift.{u + 1} (ZMod ℓ)) (Z k))) := by
   classical
   have hsh : ∀ T : (constructibilitySite X).Scheme,
-      HasSheafify (SmallEtale.topology (constructibilitySite X) T.obj T.property)
+      HasSheafify (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X) T.obj T.property)
         (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))) := fun T =>
-    SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} _ T _
+    AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} _ T _
   obtain ⟨G, hG, ⟨eG⟩⟩ := hM
   obtain ⟨n, Y, f, hf, hfp, Mk, hMk, φ, hφ⟩ :=
     AlgebraicGeometry.exists_mono_biproduct_pushforward_constantSheaf_of_isConstructibleModuleSheaf
       (constructibilitySite X) (ULift.{u + 1} (ZMod ℓ)) (constructibilityScheme X) G hG
   have hcont : ∀ k, (AlgebraicGeometry.smallEtaleBaseChange (constructibilitySite X)
       (f k)).IsContinuous
-      (SmallEtale.topology (constructibilitySite X) (constructibilityScheme X).obj
+      (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X) (constructibilityScheme X).obj
         (constructibilityScheme X).property)
-      (SmallEtale.topology (constructibilitySite X) (Y k).obj (Y k).property) := fun k =>
+      (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X) (Y k).obj (Y k).property) := fun k =>
     AlgebraicGeometry.smallEtaleBaseChange_isContinuous _ (f k)
-  let T := SmallEtale.moduleSheafToEtale (constructibilitySite X) (constructibilityScheme X)
+  let T := AlgebraicGeometry.SmallEtale.moduleSheafToEtale (constructibilitySite X) (constructibilityScheme X)
     (ULift.{u + 1} (ZMod ℓ))
   let F := etaleToSheaf (ULift.{u + 1} (ZMod ℓ)) X
   have h₁ : PreservesColimitsOfSize.{u + 1, u + 1} T :=
-    SmallEtale.moduleSheafToEtale_preservesColimits (constructibilitySite X)
+    AlgebraicGeometry.SmallEtale.moduleSheafToEtale_preservesColimits (constructibilitySite X)
       (constructibilityScheme X) (ULift.{u + 1} (ZMod ℓ))
   have : PreservesColimitsOfSize.{0, 0} T := preservesColimitsOfSize_shrink T
-  have : T.IsLeftAdjoint := SmallEtale.moduleSheafToEtale_isLeftAdjoint (constructibilitySite X)
+  have : T.IsLeftAdjoint := AlgebraicGeometry.SmallEtale.moduleSheafToEtale_isLeftAdjoint (constructibilitySite X)
     (constructibilityScheme X) (ULift.{u + 1} (ZMod ℓ))
   have : T.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_isLeftAdjoint T
-  have hTb : ∀ G' : Fin n → Sheaf (SmallEtale.topology (constructibilitySite X)
+  have hTb : ∀ G' : Fin n → Sheaf (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X)
       (constructibilityScheme X).obj (constructibilityScheme X).property)
       (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))), PreservesBiproduct G' T := fun G' =>
     preservesBiproduct_of_preservesCoproduct T
@@ -345,7 +345,7 @@ theorem exists_shortExact_of_isConstructibleEtaleModule [CompactSpace X] [QuasiS
       (SheafOfModules.unit _)
   let E :=
     T.mapBiproduct _ ≪≫
-      biproduct.mapIso (fun k => SmallEtale.moduleSheafToEtaleDirectImageConstantIso
+      biproduct.mapIso (fun k => AlgebraicGeometry.SmallEtale.moduleSheafToEtaleDirectImageConstantIso
         (constructibilitySite X) (ULift.{u + 1} (ZMod ℓ)) (f k) (Mk k)) ≪≫
       biproduct.mapIso (fun k => (C k ⋙ D k).mapIso (er k).some ≪≫
         (C k ⋙ D k).mapBiproduct _) ≪≫
@@ -371,31 +371,31 @@ theorem exists_shortExact_of_isConstructibleEtaleModule [CompactSpace X] [QuasiS
       epi_g := inferInstanceAs (Epi (cokernel.π ψ)) }
   refine ⟨S, hS, Iso.refl _, ?_, ?_⟩
   · -- the cokernel is constructible
-    have := SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1}
+    have := AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1}
       (constructibilitySite X) (constructibilityScheme X) (ULift.{u + 1} (ZMod ℓ))
-    have hconst : ∀ k, IsConstructibleModuleSheaf (constructibilitySite X) (Y k)
+    have hconst : ∀ k, AlgebraicGeometry.IsConstructibleModuleSheaf (constructibilitySite X) (Y k)
         (ULift.{u + 1} (ZMod ℓ))
-        ((constantSheaf (SmallEtale.topology (constructibilitySite X) (Y k).obj (Y k).property)
+        ((constantSheaf (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X) (Y k).obj (Y k).property)
           (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ)))).obj (Mk k)) := fun k => by
       have : LocallyOfFinitePresentation ((constructibilitySite X).inclusion.map (f k)) :=
         (hfp k).1
-      exact isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant (constructibilitySite X)
+      exact AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant (constructibilitySite X)
         (Y k) _ _ (Stacks.ConstantSheaf.isFiniteTypeLocallyConstantModuleSheaf_of_constant.{u,
           u + 1, u + 1} _ _ (hMk k) (Iso.refl _))
-    have hpush : ∀ k, IsConstructibleModuleSheaf (constructibilitySite X)
+    have hpush : ∀ k, AlgebraicGeometry.IsConstructibleModuleSheaf (constructibilitySite X)
         (constructibilityScheme X) (ULift.{u + 1} (ZMod ℓ))
         (((constructibilitySite X).smallPushforward (f k)
           (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ)))).obj
-          ((constantSheaf (SmallEtale.topology (constructibilitySite X) (Y k).obj (Y k).property)
+          ((constantSheaf (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X) (Y k).obj (Y k).property)
             (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ)))).obj (Mk k))) := fun k => by
       have := hf k
-      exact isConstructibleModuleSheaf_pushforward_of_isFinite_of_finitePresentation _ _ (f k)
+      exact AlgebraicGeometry.isConstructibleModuleSheaf_pushforward_of_isFinite_of_finitePresentation _ _ (f k)
         (hfp k) _ (hconst k)
-    have := ObjectProperty.isClosedUnderFiniteProducts_of_isWeakSerreClass
-      (fun F' : Sheaf (SmallEtale.topology (constructibilitySite X)
+    have := CategoryTheory.ObjectProperty.isClosedUnderFiniteProducts_of_isWeakSerreClass
+      (fun F' : Sheaf (AlgebraicGeometry.SmallEtale.topology (constructibilitySite X)
         (constructibilityScheme X).obj (constructibilityScheme X).property)
         (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))) =>
-          IsConstructibleModuleSheaf (constructibilitySite X) (constructibilityScheme X)
+          AlgebraicGeometry.IsConstructibleModuleSheaf (constructibilitySite X) (constructibilityScheme X)
             (ULift.{u + 1} (ZMod ℓ)) F')
     have hI := ObjectProperty.prop_of_iso _ (biproduct.isoProduct _).symm
       (ObjectProperty.prop_product _ (fun k => hpush k))
@@ -439,16 +439,16 @@ theorem exists_isColimit_isConstructibleEtaleModule [CompactSpace X] [QuasiSepar
         (ringedTopos (ULift.{u + 1} (ZMod ℓ)) X).O))
       (ι : D ⟶ (Functor.const I).obj M), Nonempty (IsColimit (Cocone.mk M ι)) ∧
         ∀ i, IsConstructibleEtaleModule ℓ X (D.obj i) := by
-  have := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} (constructibilitySite X)
+  have := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} (constructibilitySite X)
     (constructibilityScheme X) (ULift.{u + 1} (ZMod ℓ))
   let F := etaleToSheaf (ULift.{u + 1} (ZMod ℓ)) X
-  let T := SmallEtale.moduleSheafToEtale (constructibilitySite X) (constructibilityScheme X)
+  let T := AlgebraicGeometry.SmallEtale.moduleSheafToEtale (constructibilitySite X) (constructibilityScheme X)
     (ULift.{u + 1} (ZMod ℓ))
   have hM : ((ℓ : ℤ) • 𝟙 (F.obj M)) = 0 := by
     rw [natCast_zsmul]
     exact (mem_essImage_etaleToSheaf_iff ℓ X _).1 (F.obj_mem_essImage M)
   obtain ⟨I, _, _, D₀, ι₀, ⟨hc⟩, hD⟩ :=
-    SmallEtale.exists_isColimit_moduleSheafToEtale_isConstructible (constructibilitySite X)
+    AlgebraicGeometry.SmallEtale.exists_isColimit_moduleSheafToEtale_isConstructible (constructibilitySite X)
       (constructibilityScheme X) ℓ (F.obj M) hM
   have hG : ∀ i, F.essImage ((D₀ ⋙ T).obj i) := fun i => by
     refine (mem_essImage_etaleToSheaf_iff ℓ X _).2 ?_

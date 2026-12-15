@@ -75,13 +75,15 @@ is re-seated by hand like the limits, from the universe-free
 * [Stacks Project, Tag 03TR](https://stacks.math.columbia.edu/tag/03TR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -187,3 +189,4 @@ theorem exists_etaleCover_constantFiniteProjectiveComplex
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,13 +48,15 @@ coefficient rings.
 * [Stacks Project, Tag 0857](https://stacks.math.columbia.edu/tag/0857)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of the structure sheaf of a ringed site commute, in the shape the
 general-site annihilator construction takes as a hypothesis.  Sheaves of modules are indexed
@@ -68,7 +70,7 @@ theorem RingedSite.mul_comm_ringSheaf (X : RingedSite.{u, v, w}) (U : (X.C)ᵒ�
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The subsheaf of sections annihilated by an ideal sheaf on an algebraic space**, the
@@ -133,3 +135,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

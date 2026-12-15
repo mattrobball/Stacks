@@ -58,7 +58,7 @@ but the last is an isomorphism, and so is the composite, so the last one is too.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.Thickenings
 
@@ -75,7 +75,7 @@ theorem isIso_immersionConormalSheafMap_ι (i : Z ⟶ X) [IsImmersion i] (V : X.
     IsIso (immersionConormalSheafMap (i ∣_ V) i (i ⁻¹ᵁ V).ι V.ι
       (toShHom_square (morphismRestrict_ι i V))) := by
   rw [← modulePullbackRestrictIso_comp_conormalSheafSelfRestrictIso i V]
-  exact (asIso ((modulePullbackRestrictIso Z.toSheafedSpace (i ⁻¹ᵁ V)).hom.app
+  exact (asIso ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace (i ⁻¹ᵁ V)).hom.app
     (immersionConormalSheaf i)) ≪≫ conormalSheafSelfRestrictIso i V ≪≫
     conormalSheafSelfIso (i ∣_ V)).isIso_hom
 

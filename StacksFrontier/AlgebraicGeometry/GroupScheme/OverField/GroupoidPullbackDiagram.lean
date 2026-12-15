@@ -55,18 +55,20 @@ the cartesian ones, and their commutativity comes with their cartesianness.
 * [Stacks Project, Tag 04LG](https://stacks.math.columbia.edu/tag/04LG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- For two arrows with the same target, form the composite of the inverse of the first
 arrow with the second arrow. -/
 @[implicit_reducible]
-noncomputable def inverseCompSnd {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
+noncomputable def inverseCompSnd {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
     pullback G.target G.target ⟶ G.arrows :=
   pullback.lift (pullback.fst G.target G.target ≫ G.inverse)
       (pullback.snd G.target G.target)
@@ -78,7 +80,7 @@ targets to the composable pair `(α, α⁻¹ ∘ β)`. -/
 @[stacks 03C6 "the vertical comparison",
   implicit_reducible,
   stacks 04LG "the vertical map `(pr₀, c ∘ (i, 1))` of the displayed diagram"]
-noncomputable def targetPullbackToComposable {S : Scheme.{u}}
+noncomputable def targetPullbackToComposable {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) :
     pullback G.target G.target ⟶ pullback G.source G.target :=
   pullback.lift (pullback.fst G.target G.target) (inverseCompSnd G)
@@ -97,7 +99,7 @@ composable pairs is by definition the fibre product of the source and the target
 @[stacks 03C6 "the lower projection square",
   stacks 04LG "cartesianness: the lower of the two lower left squares, the one taken with \
 the first projection on top and the target along the bottom"]
-theorem fst_source_isPullback {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
+theorem fst_source_isPullback {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
     IsPullback (pullback.fst G.source G.target) (pullback.snd G.source G.target)
       G.source G.target :=
   IsPullback.of_hasPullback _ _
@@ -108,7 +110,7 @@ horizontal maps are the target map. -/
 @[stacks 03C6 "commutativity of the upper right square",
   stacks 04LG "commutativity: the right-hand square between the two top rows, whose vertical \
 maps are the identities"]
-theorem id_target_comm {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
+theorem id_target_comm {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
     𝟙 G.arrows ≫ G.target = G.target ≫ 𝟙 G.objects := by
   rw [Category.id_comp, Category.comp_id]
 
@@ -117,14 +119,14 @@ commutative triangles in the top left of the diagram. -/
 @[stacks 03C6 "commutativity with the first projection",
   stacks 04LG "commutativity: the left square between the two top rows taken with the first \
 projections"]
-theorem targetPullbackToComposable_fst {S : Scheme.{u}}
+theorem targetPullbackToComposable_fst {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) :
     targetPullbackToComposable G ≫ pullback.fst G.source G.target =
       pullback.fst G.target G.target :=
   pullback.lift_fst _ _ _
 
 /-- Composing `x` with `b` is `b` when `x` is the identity over the target of `b`. -/
-private theorem lift_comp_eq_of_eq_target_identity {S : Scheme.{u}}
+private theorem lift_comp_eq_of_eq_target_identity {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) {T : Over S} (x b : T ⟶ G.arrows)
     (w : x ≫ G.source = b ≫ G.target) (hx : x = b ≫ G.target ≫ G.identity) :
     pullback.lift x b w ≫ G.comp = b := by
@@ -136,7 +138,7 @@ the upper of the two commutative triangles in the top left of the diagram. -/
 @[stacks 03C6 "commutativity with composition",
   stacks 04LG "commutativity: the left square between the two top rows taken with the second \
 projection on top and the composition along the bottom"]
-theorem targetPullbackToComposable_comp {S : Scheme.{u}}
+theorem targetPullbackToComposable_comp {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) :
     targetPullbackToComposable G ≫ G.comp = pullback.snd G.target G.target := by
   simp only [targetPullbackToComposable, inverseCompSnd]
@@ -161,7 +163,7 @@ theorem targetPullbackToComposable_comp {S : Scheme.{u}}
 
 /-- Composing a composable pair and then changing coordinates back recovers its second
 member. -/
-private theorem inverse_comp_comp {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
+private theorem inverse_comp_comp {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
     pullback.lift (pullback.fst G.source G.target) G.comp
           (by simp only [G.target_comp]) ≫
         inverseCompSnd G =
@@ -207,7 +209,7 @@ private theorem inverse_comp_comp {S : Scheme.{u}} (G : Stacks.Groupoids.Groupoi
 isomorphism. -/
 @[stacks 03C6 "the top rows are isomorphic",
   stacks 04LG "the two top rows are isomorphic via the vertical maps given"]
-theorem targetPullbackToComposable_isIso {S : Scheme.{u}}
+theorem targetPullbackToComposable_isIso {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) :
     IsIso (targetPullbackToComposable G) := by
   let inv : pullback G.source G.target ⟶ pullback G.target G.target :=
@@ -244,7 +246,7 @@ squares, again one for each of the two parallel arrows, are cartesian; the commu
 those two squares is part of the same assertions. -/
 @[stacks 04LG "the whole diagram: it is commutative, its two top rows are isomorphic via the \
 vertical maps given, and its two lower left squares are cartesian"]
-theorem diagram_pull {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
+theorem diagram_pull {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
     targetPullbackToComposable G ≫ G.comp =
           pullback.snd G.target G.target ≫ 𝟙 G.arrows ∧
       targetPullbackToComposable G ≫ pullback.fst G.source G.target =
@@ -264,3 +266,4 @@ theorem diagram_pull {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) :
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

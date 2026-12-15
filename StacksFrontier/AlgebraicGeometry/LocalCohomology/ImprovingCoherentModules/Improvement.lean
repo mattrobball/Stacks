@@ -92,27 +92,29 @@ upstairs.
 * [Stacks Project, Tag 0DX3](https://stacks.math.columbia.edu/tag/0DX3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of `Z` is *reached from outside* `Z` for `F` when some associated point of `F`
 lying outside `Z` specializes to it immediately. These are the points at which an improvement
 of `F` along `Z` is required to have depth exactly one. -/
-public def ReachedFromOutside {X : Scheme.{u}} (Z : Set X) (F : X.Modules) (x : X) : Prop :=
+public def ReachedFromOutside {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) (F : X.Modules) (x : X) : Prop :=
   ∃ x' : X, x' ∉ Z ∧ x' ∈ Stacks.Divisors.associatedPoints F ∧
-    IsImmediateSpecialization x' x
+    TopologicalSpace.IsImmediateSpecialization x' x
 
 /-- The three local conditions defining an improvement of a coherent module `F` along a closed
 subset `Z`: an isomorphism on stalks outside `Z`, surjective on stalks with target of depth
 exactly one at the points of `Z` reached from outside `Z`, and target of depth at least two at
 the remaining points of `Z`. -/
-public def IsImprovement {X : Scheme.{u}} (Z : Set X) {F G : X.Modules} (f : F ⟶ G) : Prop :=
-  G.IsCoherent ∧
+public def IsImprovement {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) {F G : X.Modules} (f : F ⟶ G) : Prop :=
+  (Root.SheafOfModules.IsCoherent G) ∧
     (∀ x : X, x ∉ Z →
       IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map f.mapPresheaf)) ∧
     (∀ x : X, x ∈ Z → ReachedFromOutside Z F x →
@@ -135,7 +137,7 @@ public def IsImprovement {X : Scheme.{u}} (Z : Set X) {F G : X.Modules} (f : F �
 
 /-- The target of an improvement along `Z` has depth at least one at every point of `Z`: depth
 exactly one at the points reached from outside `Z`, and at least two at the others. -/
-public theorem one_le_depth_stalk_of_isImprovement {X : Scheme.{u}} {Z : Set X}
+public theorem one_le_depth_stalk_of_isImprovement {X : AlgebraicGeometry.Scheme.{u}} {Z : Set X}
     {F G : X.Modules} {f : F ⟶ G} (h : IsImprovement Z f) (x : X) (hx : x ∈ Z) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) :=
@@ -151,8 +153,8 @@ public theorem one_le_depth_stalk_of_isImprovement {X : Scheme.{u}} {Z : Set X}
 /-- An improvement of `F` along a closed subset `Z` factors uniquely through the depth-one
 quotient of `F` along `Z`: the target has depth at least one along `Z`, which is exactly the
 universal property of that quotient. -/
-public theorem existsUnique_lift_depthOneQuotient_of_isImprovement {X : Scheme.{u}}
-    [IsNoetherian X] {Z : Set X} (hZ : IsClosed Z) (F : X.Modules) [F.IsCoherent]
+public theorem existsUnique_lift_depthOneQuotient_of_isImprovement {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] {Z : Set X} (hZ : IsClosed Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     {G : X.Modules} (f : F ⟶ G) (h : IsImprovement Z f) :
     ∃! l : depthOneQuotient X Z hZ.stableUnderSpecialization F ⟶ G,
       toDepthOneQuotient X Z hZ.stableUnderSpecialization F ≫ l = f := by
@@ -164,9 +166,9 @@ public theorem existsUnique_lift_depthOneQuotient_of_isImprovement {X : Scheme.{
 source is again coherent. -/
 @[stacks 0DX5 "coherence of the target of the pullback, in the assertion about the pullback \
 along a Cohen-Macaulay morphism"]
-public theorem isCoherent_pullback_of_isImprovement {X Y : Scheme.{u}} [IsLocallyNoetherian Y]
+public theorem isCoherent_pullback_of_isImprovement {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y]
     (f : Y ⟶ X) {Z : Set X} {F G : X.Modules} (φ : F ⟶ G) (h : IsImprovement Z φ) :
-    ((Scheme.Modules.pullback f).obj G).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) :=
   have := h.1
   isCoherent_pullback f G
 
@@ -174,11 +176,11 @@ public theorem isCoherent_pullback_of_isImprovement {X Y : Scheme.{u}} [IsLocall
 every point outside the inverse image of the closed subset. -/
 @[stacks 0DX5 "the isomorphism away from the inverse image of the closed subscheme, in the \
 assertion about the pullback along a Cohen-Macaulay morphism"]
-public theorem isIso_stalk_pullback_map_of_isImprovement {X Y : Scheme.{u}} (f : Y ⟶ X)
+public theorem isIso_stalk_pullback_map_of_isImprovement {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {Z : Set X} {F G : X.Modules} (φ : F ⟶ G) (h : IsImprovement Z φ)
     (y : Y) (hy : y ∉ f.base ⁻¹' Z) :
     IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-      ((Scheme.Modules.pullback f).map φ).mapPresheaf) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf) := by
   have hbij : Function.Bijective
       (stalkMapLinear (R := X.presheaf) F.val G.val φ.val (f.base y)) := by
     have hq := (ConcreteCategory.isIso_iff_bijective _).mp (h.2.1 (f.base y) hy)
@@ -199,23 +201,24 @@ public theorem isIso_stalk_pullback_map_of_isImprovement {X Y : Scheme.{u}} (f :
 
 /-- The pullback of an improvement along a flat morphism has depth at least two on its stalk at
 every point whose image is a point of the closed subset not reached from outside it. -/
-public theorem two_le_depth_stalk_pullback_of_isImprovement {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : Y ⟶ X) [Flat f]
+public theorem two_le_depth_stalk_pullback_of_isImprovement {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : Y ⟶ X) [AlgebraicGeometry.Flat f]
     {Z : Set X} {F G : X.Modules} (φ : F ⟶ G) (h : IsImprovement Z φ)
     (y : Y) (hy : f.base y ∈ Z) (hr : ¬ ReachedFromOutside Z F (f.base y)) :
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf y) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) := by
   have := h.1
-  have : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   exact two_le_depth_stalk_pullback_of_flat f G y (h.2.2.2 (f.base y) hy hr)
 
 end AlgebraicGeometry
 
 end
+end Stacks

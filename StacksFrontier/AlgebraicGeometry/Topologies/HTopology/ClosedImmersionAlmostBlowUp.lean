@@ -50,13 +50,15 @@ inverse-image centre is the inverse image of the complement of the support of th
 * [Stacks Project, Tag 0EVB](https://stacks.math.columbia.edu/tag/0EVB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed immersion of finite presentation over an affine base which is an isomorphism away
 from a principal centre is the modification of an almost blowup square with that centre.**
@@ -64,10 +66,10 @@ from a principal centre is the modification of an almost blowup square with that
 This is the recognition criterion the induction of Stacks 0EVI uses: by
 `AlgebraicGeometry.isOneGeneratorAlmostBlowUpModel_of_restrict_isIso` such a morphism has the
 shape of Example 0EVG, and Stacks 0EVG makes the model square an almost blowup square. -/
-public theorem isAlmostBlowUpSquare_of_restrict_isIso {X X' : Scheme.{u}} [IsAffine X]
-    (I : X.IdealSheafData) (b : X' ⟶ X) [IsClosedImmersion b] (hfp : FinitePresentation b)
+public theorem isAlmostBlowUpSquare_of_restrict_isIso {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (I : X.IdealSheafData) (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b] (hfp : FinitePresentation b)
     (hiso : IsIso (b ∣_ (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : X.Opens)))
-    (t : Γ(X, ⊤)) (ht : I.ideal ⟨⊤, isAffineOpen_top X⟩ = Ideal.span {t}) :
+    (t : Γ(X, ⊤)) (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = Ideal.span {t}) :
     IsAlmostBlowUpSquare I b := by
   obtain ⟨I', hb', hcen⟩ := exists_isAlmostBlowUpSquare_of_isPrincipalCenterModelPair b
     I.subschemeι
@@ -79,21 +81,21 @@ public theorem isAlmostBlowUpSquare_of_restrict_isIso {X X' : Scheme.{u}} [IsAff
   exact hb'
 
 /-- Restricting to an open is invariant under an isomorphism over the target. -/
-public theorem isIso_restrict_of_over_iso {X X' Y : Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ Y)
+public theorem isIso_restrict_of_over_iso {X X' Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ Y)
     (e : Over.mk f ≅ Over.mk g) (U : Y.Opens) (hfU : IsIso (f ∣_ U)) : IsIso (g ∣_ U) := by
   have := hfU
   let h : X' ⟶ X := e.inv.left
   have : IsIso h := inferInstanceAs (IsIso ((Over.forget Y).map e.inv))
   have hh : h ≫ f = g := e.inv.w
-  rw [← hh, morphismRestrict_comp]
+  rw [← hh, AlgebraicGeometry.morphismRestrict_comp]
   exact IsIso.comp_isIso' (inferInstance : IsIso (h ∣_ f ⁻¹ᵁ U))
     (inferInstance : IsIso (f ∣_ U))
 
 /-- **Being an isomorphism away from the centre passes to a base change.** If a closed immersion
 is an isomorphism over the complement of the support of `I`, then its base change along any
 morphism is an isomorphism over the complement of the support of the inverse image of `I`. -/
-public theorem isIso_restrict_compl_support_comap {X X' Y : Scheme.{u}}
-    (I : X.IdealSheafData) (b : X' ⟶ X) [IsClosedImmersion b] [QuasiCompact b] (g : Y ⟶ X)
+public theorem isIso_restrict_compl_support_comap {X X' Y : AlgebraicGeometry.Scheme.{u}}
+    (I : X.IdealSheafData) (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b] [AlgebraicGeometry.QuasiCompact b] (g : Y ⟶ X)
     (hiso : IsIso (b ∣_ (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : X.Opens))) :
     IsIso (pullback.fst g b ∣_
       (⟨(I.comap g).supportᶜ, (I.comap g).support.isClosed.isOpen_compl⟩ : Y.Opens)) := by
@@ -103,15 +105,16 @@ public theorem isIso_restrict_compl_support_comap {X X' Y : Scheme.{u}}
       g ⁻¹ᵁ V := by
     refine TopologicalSpace.Opens.ext ?_
     change ((I.comap g).support : Set Y)ᶜ = g ⁻¹' ((I.support : Set X)ᶜ)
-    rw [Set.preimage_compl, Scheme.IdealSheafData.support_comap]
+    rw [Set.preimage_compl, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     rfl
-  rw [hVV', IsClosedImmersion.isIso_iff_ker_eq_bot,
+  rw [hVV', AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot,
     ker_morphismRestrict_eq_comap (pullback.fst g b) (g ⁻¹ᵁ V),
-    Scheme.IdealSheafData.ker_fst_of_isClosedImmersion b g,
-    ← Scheme.IdealSheafData.comap_comp, ← morphismRestrict_ι g V,
-    Scheme.IdealSheafData.comap_comp, ← ker_morphismRestrict_eq_comap b V,
-    Scheme.Hom.ker_eq_bot_of_isIso, Scheme.IdealSheafData.comap_bot]
+    AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion b g,
+    ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← AlgebraicGeometry.morphismRestrict_ι g V,
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← ker_morphismRestrict_eq_comap b V,
+    AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 end AlgebraicGeometry
 
 end
+end Stacks

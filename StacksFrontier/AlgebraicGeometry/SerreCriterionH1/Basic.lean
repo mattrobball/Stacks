@@ -76,7 +76,7 @@ private theorem epi_evaluation_map_of_isZero_rightDerived_kernel
     (h : IsZero (((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
       (kernel q))) :
     Epi ((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).map q) :=
-  Functor.epi_map_g _ (ShortComplex.shortExact_mk_kernel_ι q)
+  CategoryTheory.Functor.epi_map_g _ (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι q)
     (h.of_iso (CategoryTheory.rightDerivedPlusObjIso _ (kernel q) 1))
 
 /-- A quasi-coherent source of a monomorphism into `M` has vanishing `R¹` if all quasi-coherent
@@ -102,7 +102,7 @@ private theorem isZero_evaluation_rightDerived1_middle_of_endpoints
     IsZero (((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
       S.X₂) := by
   let E := SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)
-  exact (Functor.isZero_rightDerivedPlus_X₂ E hS 1
+  exact (CategoryTheory.Functor.isZero_rightDerivedPlus_X₂ E hS 1
     (h₁.of_iso (CategoryTheory.rightDerivedPlusObjIso E S.X₁ 1))
     (h₃.of_iso (CategoryTheory.rightDerivedPlusObjIso E S.X₃ 1))).of_iso
     (CategoryTheory.rightDerivedPlusObjIso E S.X₂ 1).symm
@@ -198,7 +198,7 @@ private theorem isZero_rightDerived1_subobject_biprod
   let q := factorThruImageSubobject p
   let S : ShortComplex (SheafOfModules X.ringCatSheaf) :=
     ShortComplex.mk (kernel.ι q) q (kernel.condition q)
-  have hS : S.ShortExact := ShortComplex.shortExact_mk_kernel_ι q
+  have hS : S.ShortExact := CategoryTheory.ShortComplex.shortExact_mk_kernel_ι q
   let u := kernel.ι q ≫ I.arrow ≫ biprod.fst
   have hu : Mono u := by
     rw [Preadditive.mono_iff_cancel_zero]

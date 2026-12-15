@@ -129,7 +129,7 @@ theorem topologicalKrullDim_fibreSubscheme_le (Z : S.X.IdealSheafData)
 of the special fibre. -/
 @[ega "III 2.5.1" "special case"]
 abbrev fibreEuler (Z : S.X.IdealSheafData) (h : S.specialFiberIdeal ≤ Z) : ℤ :=
-  @eulerCharacteristic S.k _ Z.subscheme (S.fibreSubschemeToSpec Z h) _
+  @AlgebraicGeometry.eulerCharacteristic S.k _ Z.subscheme (S.fibreSubschemeToSpec Z h) _
     (SheafOfModules.unit Z.subscheme.ringCatSheaf)
     (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k (S.fibreSubschemeToSpec Z h))
 
@@ -169,7 +169,7 @@ theorem specialFiberIdeal_le_reducedSpecialFibre_pow
     S.specialFiberIdeal ≤ reducedSpecialFibre s C m ^ r := by
   have hEq := reducedSpecialFibre_pow_gcd_eq S s C m hdec
   rw [← hEq, ← Nat.add_sub_cancel' hr, pow_add]
-  exact Scheme.IdealSheafData.mul_le_left _ _
+  exact AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left _ _
 
 /-- The Euler characteristic of the structure sheaf of a closed subscheme of the special fibre
 depends only on the subscheme. -/
@@ -205,7 +205,7 @@ proper of dimension one over `K` and its global functions are `K` itself, so the
 `h⁰ - h¹` is `1 - g_C`. -/
 theorem one_sub_genus_curve_eq_eulerCharacteristic :
     (1 : ℤ) - (AlgebraicGeometry.genus S.C_to_K : ℤ) =
-      @eulerCharacteristic S.K _ _ S.C_to_K (isProper_curveToFractionField S)
+      @AlgebraicGeometry.eulerCharacteristic S.K _ _ S.C_to_K (isProper_curveToFractionField S)
         (SheafOfModules.unit S.C.ringCatSheaf)
         (@Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.K _ _ S.C_to_K
           (isProper_curveToFractionField S)) := by
@@ -239,15 +239,15 @@ theorem eulerCharacteristic_add_of_shortExact_pushforward
     (e₁ : T.X₁ ≅ (Scheme.Modules.pushforward Z₁.subschemeι).obj G₁)
     (e₂ : T.X₂ ≅ (Scheme.Modules.pushforward Z₂.subschemeι).obj G₂)
     (e₃ : T.X₃ ≅ (Scheme.Modules.pushforward Z₃.subschemeι).obj G₃)
-    (hc₁ : G₁.IsCoherent) (hc₂ : G₂.IsCoherent) (hc₃ : G₃.IsCoherent) :
-    @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z₂ h₂) _ G₂ hc₂ =
-      @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z₁ h₁) _ G₁ hc₁ +
-        @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z₃ h₃) _ G₃ hc₃ := by
+    (hc₁ : (Root.SheafOfModules.IsCoherent G₁)) (hc₂ : (Root.SheafOfModules.IsCoherent G₂)) (hc₃ : (Root.SheafOfModules.IsCoherent G₃)) :
+    @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z₂ h₂) _ G₂ hc₂ =
+      @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z₁ h₁) _ G₁ hc₁ +
+        @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z₃ h₃) _ G₃ hc₃ := by
   have : IsLocallyNoetherian S.specialFiber :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isLocallyNoetherian_of_isProper_over_field
       S.k S.specialFiberToSpec
   have hcoh : ∀ {Z : S.X.IdealSheafData} (h : S.specialFiberIdeal ≤ Z) (G : Z.subscheme.Modules),
-      G.IsCoherent → ((Scheme.Modules.pushforward (S.fibreSubschemeι Z h)).obj G).IsCoherent :=
+      (Root.SheafOfModules.IsCoherent G) → (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (S.fibreSubschemeι Z h)).obj G)) :=
     fun _ G hG => have := hG; AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion _ G
   -- Step 1: each term of `T` is the direct image along `p` of a module on the special fibre.
   have u₁ := e₁ ≪≫ (fibrePushforwardIso S Z₁ h₁ G₁).symm
@@ -268,7 +268,7 @@ theorem eulerCharacteristic_add_of_shortExact_pushforward
     simp
   -- the descended complex is short exact.
   have hTW : (ShortComplex.mk v w hvw).ShortExact := by
-    refine ShortComplex.shortExact_of_shortExact_map
+    refine CategoryTheory.ShortComplex.shortExact_of_shortExact_map
       (Scheme.Modules.pushforward S.specialFiberι) ?_
     refine ShortComplex.shortExact_of_iso (ShortComplex.isoMk u₁ u₂ u₃ ?_ ?_) hT
     · change u₁.hom ≫ (Scheme.Modules.pushforward S.specialFiberι).map v = T.f ≫ u₂.hom
@@ -279,9 +279,9 @@ theorem eulerCharacteristic_add_of_shortExact_pushforward
       simp
   -- Step 3: move each Euler characteristic back onto the subscheme it came from.
   have s : ∀ {Z : S.X.IdealSheafData} (h : S.specialFiberIdeal ≤ Z) (G : Z.subscheme.Modules)
-      (hG : G.IsCoherent), @eulerCharacteristic S.k _ _ S.specialFiberToSpec _
+      (hG : (Root.SheafOfModules.IsCoherent G)), @AlgebraicGeometry.eulerCharacteristic S.k _ _ S.specialFiberToSpec _
         ((Scheme.Modules.pushforward (S.fibreSubschemeι Z h)).obj G) (hcoh h G hG) =
-      @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z h) _ G hG :=
+      @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec Z h) _ G hG :=
     fun h G hG => AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion S.k
       (S.fibreSubschemeι _ h) S.specialFiberToSpec G hG (hcoh h G hG)
   -- Step 4: additivity on the special fibre, which is proper over the residue field.
@@ -336,9 +336,9 @@ theorem eulerCharacteristic_pullback_negativeTwist_pow_eq
     (hC : ∀ i ∈ s, IsEffectiveCartierDivisor (C i))
     (hm : ∀ i ∈ s, 0 < m i) (hsne : s.Nonempty)
     (hdec : S.specialFiberIdeal = ∏ i ∈ s, C i ^ m i) (r : ℕ)
-    (hcoh : ((Scheme.Modules.pullback (reducedSpecialFibre s C m).subschemeι).obj
-      (negativeTwist (reducedSpecialFibre s C m ^ r))).IsCoherent) :
-    @eulerCharacteristic S.k _ _
+    (hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (reducedSpecialFibre s C m).subschemeι).obj
+      (negativeTwist (reducedSpecialFibre s C m ^ r))))) :
+    @AlgebraicGeometry.eulerCharacteristic S.k _ _
         (S.fibreSubschemeToSpec (reducedSpecialFibre s C m)
           (specialFiberIdeal_le_reducedSpecialFibre S s C m hdec)) _
         ((Scheme.Modules.pullback (reducedSpecialFibre s C m).subschemeι).obj
@@ -456,7 +456,7 @@ theorem fibreEuler_reducedSpecialFibre_pow_succ
   have hsum : reducedSpecialFibre s C m ^ (r + 1) =
       reducedSpecialFibre s C m ^ r * reducedSpecialFibre s C m := pow_succ _ r
   have hsub : reducedSpecialFibre s C m ^ (r + 1) ≤ reducedSpecialFibre s C m ^ r :=
-    hsum ▸ Scheme.IdealSheafData.mul_le_left _ _
+    hsum ▸ AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left _ _
   obtain ⟨f, hz, hex⟩ := addEffectiveCartierDivisor_shortExact
     (reducedSpecialFibre s C m ^ r) (reducedSpecialFibre s C m ^ (r + 1))
     (reducedSpecialFibre s C m) hEr hsub hsum
@@ -471,12 +471,12 @@ theorem fibreEuler_reducedSpecialFibre_pow_succ
         (negativeTwist (reducedSpecialFibre s C m ^ r))) :=
     isInvertible_restrict (reducedSpecialFibre s C m) (negativeTwist' _)
       (isTensorInvertible_negativeTwist _)
-  have hctw : ((Scheme.Modules.pullback (reducedSpecialFibre s C m).subschemeι).obj
-      (negativeTwist (reducedSpecialFibre s C m ^ r))).IsCoherent :=
+  have hctw : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (reducedSpecialFibre s C m).subschemeι).obj
+      (negativeTwist (reducedSpecialFibre s C m ^ r)))) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k
       (S.fibreSubschemeToSpec (reducedSpecialFibre s C m) hsfi) _ 1
   have key := eulerCharacteristic_add_of_shortExact_pushforward S hsfi h₁ h₂
-    (T := ShortComplex.mk f (Scheme.IdealSheafData.closedSubschemeRestriction hsub) hz)
+    (T := ShortComplex.mk f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub) hz)
     hex (Iso.refl _) (Iso.refl _) (Iso.refl _) hctw
     (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
       (S.fibreSubschemeToSpec (reducedSpecialFibre s C m ^ (r + 1)) h₁))
@@ -582,7 +582,7 @@ theorem one_sub_genus_eq_gcd_mul_finrank_mul_one_sub_genus_reducedSpecialFibre
     (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
   -- the Euler characteristic comparison, with its right-hand side read at `fibreEuler`, which `rw`
   -- needs
-  have hchifibre : eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
+  have hchifibre : AlgebraicGeometry.eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
       fibreEuler S S.specialFiberIdeal le_rfl :=
     S.eulerCharacteristic_unit_eq_eulerCharacteristic_unit_specialFibre
   refine ⟨hκ, hfin, ?_⟩

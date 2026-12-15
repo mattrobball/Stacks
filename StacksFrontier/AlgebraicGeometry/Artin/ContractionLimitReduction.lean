@@ -42,17 +42,19 @@ This is the input that makes the equalizer of the two morphisms a closed immersi
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
   {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ LocallyNoetherianOver B S hS}
   {κ : Cone D}
@@ -66,10 +68,10 @@ the base change of the limit is again a limit
 theorem exists_map_eq_of_isLimit_baseChange (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v)
     (hG : LimitPreserving.{u, v, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G)
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-    (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) (i : I)
     {N : BigFppfOver B S hS} (q : N ⟶ (D.obj i).obj)
-    (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N))
+    (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N))
     (w₁ w₂ : G.obj (op N))
     (h : G.map (pullback.snd (κ.π.app i).hom q).op w₁ =
       G.map (pullback.snd (κ.π.app i).hom q).op w₂) :
@@ -78,29 +80,29 @@ theorem exists_map_eq_of_isLimit_baseChange (G : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   let E := D ⋙ ObjectProperty.ι _
   let κ' := (ObjectProperty.ι _).mapCone κ
   have hκ' : IsLimit ((BigFppfOver.toScheme B S hS).mapCone κ') := hκ
-  have hlim := isLimitMapOverBaseChangeCone E κ' i q (BigFppfOver.toScheme B S hS) hκ'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)) := hD i
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj N) := hN
-  have hstage : ∀ k : Over i, IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((overBaseChangeDiagram E i q).obj k)) := fun k => by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj k.left)) := hD k.left
-    exact IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
+  have hlim := CategoryTheory.Limits.isLimitMapOverBaseChangeCone E κ' i q (BigFppfOver.toScheme B S hS) hκ'
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)) := hD i
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N) := hN
+  have hstage : ∀ k : Over i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
+      ((CategoryTheory.Limits.overBaseChangeDiagram E i q).obj k)) := fun k => by
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj k.left)) := hD k.left
+    exact AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
       (E.map k.hom) q).hom
-  have hvert : IsAffine ((BigFppfOver.toScheme B S hS).obj (overBaseChangeCone E κ' i q).pt) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj κ'.pt) := hpt
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (((Functor.const I).obj κ'.pt).obj i)) :=
+  have hvert : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (CategoryTheory.Limits.overBaseChangeCone E κ' i q).pt) := by
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ'.pt) := hpt
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (((Functor.const I).obj κ'.pt).obj i)) :=
       hpt
-    have : IsAffineHom ((BigFppfOver.toScheme B S hS).map (κ'.π.app i)) :=
-      isAffineHom_of_isAffine _
-    exact IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
+    have : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (κ'.π.app i)) :=
+      AlgebraicGeometry.isAffineHom_of_isAffine _
+    exact AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
       (κ'.π.app i) q).hom
-  obtain ⟨hcol⟩ := hG (Over i) (overBaseChangeDiagram E i q)
-    (overBaseChangeCone E κ' i q) hlim hstage hvert
-  obtain ⟨k, g, hg⟩ := eventually_eq_of_isColimit_mapCocone G (overBaseChangeDiagram E i q)
-    (overBaseChangeCone E κ' i q) hcol (Over.mk (𝟙 i))
+  obtain ⟨hcol⟩ := hG (Over i) (CategoryTheory.Limits.overBaseChangeDiagram E i q)
+    (CategoryTheory.Limits.overBaseChangeCone E κ' i q) hlim hstage hvert
+  obtain ⟨k, g, hg⟩ := eventually_eq_of_isColimit_mapCocone G (CategoryTheory.Limits.overBaseChangeDiagram E i q)
+    (CategoryTheory.Limits.overBaseChangeCone E κ' i q) hcol (Over.mk (𝟙 i))
     (G.map (pullback.snd (E.map (𝟙 i)) q).op w₁)
     (G.map (pullback.snd (E.map (𝟙 i)) q).op w₂) (by
-      have e1 : (overBaseChangeCone E κ' i q).π.app (Over.mk (𝟙 i)) ≫
+      have e1 : (CategoryTheory.Limits.overBaseChangeCone E κ' i q).π.app (Over.mk (𝟙 i)) ≫
           pullback.snd (E.map (𝟙 i)) q = pullback.snd (κ'.π.app i) q := pullback.lift_snd _ _ _
       rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, e1]
       exact h)
@@ -112,7 +114,7 @@ theorem exists_map_eq_of_isLimit_baseChange (G : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 /-- Every point of the vanishing locus of an ideal `I` of the ring of global sections of an affine
 object `V` of the site lies in the image of the closed subscheme `Spec (A / Iⁿ)`, `n ≥ 1`. -/
 theorem exists_toScheme_map_adicCompletionQuotientObjHom_eq (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {n : ℕ} (hn : n ≠ 0)
     {y : (BigFppfOver.toScheme B S hS).obj V}
     (hy : y ∈ ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
@@ -125,15 +127,15 @@ theorem exists_toScheme_map_adicCompletionQuotientObjHom_eq (V : BigFppfOver B S
     change (X.isoSpec.hom ≫ X.isoSpec.inv) y = y
     simp
   have hp : p ∈ PrimeSpectrum.zeroLocus (I : Set Γ(X, ⊤)) :=
-    (Set.ext_iff.mp (Scheme.isoSpec_inv_preimage_zeroLocus X (I : Set Γ(X, ⊤))) p).mp
+    (Set.ext_iff.mp (AlgebraicGeometry.Scheme.isoSpec_inv_preimage_zeroLocus X (I : Set Γ(X, ⊤))) p).mp
       (show X.isoSpec.inv p ∈ X.zeroLocus (I : Set Γ(X, ⊤)) from hyp ▸ hy)
   have hpn : I ^ n ≤ p.asIdeal :=
     (Ideal.pow_le_self hn).trans ((PrimeSpectrum.mem_zeroLocus _ _).mp hp)
   obtain ⟨q, hq⟩ : p ∈ Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk (I ^ n))) := by
     rwa [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
   refine ⟨q, ?_⟩
-  have h1 : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n))) q = p := hq
-  exact (Scheme.Hom.comp_apply (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n))))
+  have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n))) q = p := hq
+  exact (AlgebraicGeometry.Scheme.Hom.comp_apply (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n))))
     X.isoSpec.inv q).trans ((congrArg X.isoSpec.inv h1).trans hyp)
 
 /-- **A closed subset of an affine object of the site is the image of a closed subscheme.**
@@ -141,11 +143,11 @@ For `Z ⊆ |V|` closed, with `V` affine, there is an affine closed subscheme `q 
 (namely `Spec (A / I)` for an ideal `I` cutting out `Z`) whose sections have point-set image in
 `Z` and whose image contains every point of `Z`. -/
 theorem exists_isClosedImmersion_of_isClosed (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z) :
-    ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ V), IsAffine ((BigFppfOver.toScheme B S hS).obj Q) ∧
+    ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ V), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) ∧
       Space.HasImageIn B S hS (yoneda.obj V) Z Q q ∧
-      IsClosedImmersion ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map q) ∧
       ∀ x ∈ Z, ∃ z, (BigFppfOver.toScheme B S hS).map q z = Space.pointsToScheme B S hS V x := by
   obtain ⟨Iid, hI⟩ := Space.exists_ideal_mem_iff_mem_zeroLocus B S hS V hZ
   refine ⟨Space.adicCompletionQuotientObj B S hS V Iid 1,
@@ -153,9 +155,9 @@ theorem exists_isClosedImmersion_of_isClosed (V : BigFppfOver B S hS)
     Space.hasImageIn_adicCompletionQuotientObjHom B S hS V Iid hI 1, ?_,
     fun x hx => exists_toScheme_map_adicCompletionQuotientObjHom_eq V Iid one_ne_zero
       ((hI x).mp hx)⟩
-  · change IsAffine (Spec _)
+  · change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)
     infer_instance
-  · change IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Iid ^ 1))) ≫
+  · change AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Iid ^ 1))) ≫
       ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv)
     infer_instance
 
@@ -168,9 +170,9 @@ theorem exists_toScheme_map_pullback_fst_eq {V' V Q : BigFppfOver B S hS} (φ : 
     ∃ w, (BigFppfOver.toScheme B S hS).map (pullback.fst φ q) w = y := by
   let L := BigFppfOver.toScheme B S hS
   obtain ⟨w₀, hw₀⟩ : y ∈ Set.range (pullback.fst (L.map φ) (L.map q)) := by
-    rw [Scheme.Pullback.range_fst]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
     exact ⟨z, hyz.symm⟩
-  exact ⟨(PreservesPullback.iso L φ q).inv w₀, (Scheme.Hom.comp_apply _ _ w₀).symm.trans
+  exact ⟨(PreservesPullback.iso L φ q).inv w₀, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ w₀).symm.trans
     ((congrArg (fun k => k w₀) (PreservesPullback.iso_inv_fst L φ q)).trans hw₀)⟩
 
 /-- **Two morphisms `V_{i,/Z} ⟶ W` agreeing in the limit agree on the reduction at a later
@@ -182,8 +184,8 @@ the step "agreement of `x̂_{λ,i}|_{Z_λ}`" of the injectivity half of the proo
 closed subscheme `Spec (Aᵢ / I)` cut out by `Z`. -/
 theorem exists_reduction_comp_eq_of_isLimit
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-    (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) (i : I)
     {Z : Set (Space.points B S hS (yoneda.obj (D.obj i).obj))} (hZ : IsClosed Z)
     (x₁ x₂ : Space.completionSheaf B S hS (yoneda.obj (D.obj i).obj) Z ⟶ c.W)
     (h : Space.completionSheafMap B S hS (yoneda.map (κ.π.app i).hom) Z ≫ x₁ =
@@ -199,7 +201,7 @@ theorem exists_reduction_comp_eq_of_isLimit
           (Space.pointsMap B S hS _ (yoneda.map (D.map f).hom) ⁻¹' Z)
           (hZ.preimage (Space.continuous_pointsMap B S hS _)) ≫
         Space.completionSheafMap B S hS (yoneda.map (D.map f).hom) Z ≫ x₂ := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) := hD i
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) := hD i
   obtain ⟨Q, q, hQ, hq, hqci, hqZ⟩ := exists_isClosedImmersion_of_isClosed (D.obj i).obj hZ
   -- the values of a morphism out of `V_{i,/Z}` on sections factoring through `Q`
   have hnat : ∀ (xx : Space.completionSheaf B S hS (yoneda.obj (D.obj i).obj) Z ⟶ c.W)
@@ -247,10 +249,10 @@ theorem exists_reduction_comp_eq_of_isLimit
   -- agreement over the vertex
   let φinf := (κ.π.app i).hom
   have hP : Space.HasImageIn B S hS (yoneda.obj κ.pt.obj)
-      (Space.pointsMap B S hS _ (yoneda.map φinf) ⁻¹' Z) (pullback φinf q)
+      (Space.pointsMap B S hS _ (yoneda.map φinf) ⁻¹' Z) (Limits.pullback φinf q)
       (pullback.fst φinf q) := by
     refine (FormalSpace.hasImageIn_preimage_pointsMap_iff B S hS (yoneda.map φinf) Z _ _).2 ?_
-    have : (yoneda.map φinf).app (op (pullback φinf q)) (pullback.fst φinf q) =
+    have : (yoneda.map φinf).app (op (Limits.pullback φinf q)) (pullback.fst φinf q) =
         (yoneda.obj (D.obj i).obj).map (pullback.snd φinf q).op q :=
       pullback.condition (f := φinf) (g := q)
     rw [this]
@@ -272,7 +274,7 @@ theorem exists_reduction_comp_eq_of_isLimit
   have hZj : IsClosed (Space.pointsMap B S hS _ (yoneda.map φ) ⁻¹' Z) :=
     hZ.preimage (Space.continuous_pointsMap B S hS _)
   have := hqci
-  have hci : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (pullback.fst φ q)) := by
+  have hci : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (pullback.fst φ q)) := by
     rw [← PreservesPullback.iso_hom_fst (BigFppfOver.toScheme B S hS) φ q]
     infer_instance
   have hR := Space.isClosedSubspace_range_yoneda_map B S hS (pullback.fst φ q) hci
@@ -318,3 +320,4 @@ theorem exists_reduction_comp_eq_of_isLimit
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

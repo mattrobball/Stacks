@@ -193,35 +193,35 @@ isomorphic to a perfect object `K`, which is represented by a bounded complex `�
 locally free modules (Stacks 0F8F); the class of `ℱ` in `K'_0(X)` corresponds to
 `∑_n (-1)^n [ℰ^n]` in `K_0(Vect(X))`. -/
 theorem exists_regularVectorBundleKZeroAddEquiv_symm_mk (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
+    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : AlgebraicGeometry.IsRegular X)
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
     ∃ (K : PerfectDerivedCategory X) (E : CochainComplex X.Modules ℤ),
       Nonempty (K.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj F.obj) ∧
       boundedFiniteLocallyFreeComplex X E ∧ Nonempty (DerivedCategory.Q.obj E ≅ K.obj) ∧
-      (regularVectorBundleKZeroAddEquiv X hX).symm
-          (@KZero.mk _ _ (coherentModulesAbelian X) F) =
+      (AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm
+          (@KZero.mk _ _ (AlgebraicGeometry.coherentModulesAbelian X) F) =
         eulerCharComplex X E := by
-  have := isLocallyNoetherian_of_isRegular hX
-  have : IsNoetherian X := ⟨⟩
+  have := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have := AlgebraicGeometry.IsRegular.hasResolutionProperty X hX
-  obtain ⟨K, ⟨eK⟩⟩ := (exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose_spec.1 F
+  obtain ⟨K, ⟨eK⟩⟩ := (AlgebraicGeometry.exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose_spec.1 F
   obtain ⟨E, hE, ⟨eE⟩⟩ :=
     exists_boundedFiniteLocallyFree_iso_of_hasResolutionProperty X K.obj K.property
   refine ⟨K, E, ⟨eK⟩, hE, ⟨eE⟩, ?_⟩
-  have h2 : (regularVectorBundleKZeroAddEquiv X hX).symm (KZero.mk _ F) =
-      (vectorBundleKZeroAddEquiv X).symm (Pretriangulated.K0.cls K) := by
+  have h2 : (AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm (KZero.mk _ F) =
+      (vectorBundleKZeroAddEquiv X).symm (CategoryTheory.Pretriangulated.K0.cls K) := by
     rw [AddEquiv.symm_apply_eq]
-    change _ = (exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose
+    change _ = (AlgebraicGeometry.exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose
       (vectorBundleKZeroAddEquiv X ((vectorBundleKZeroAddEquiv X).symm
-        (Pretriangulated.K0.cls K)))
+        (CategoryTheory.Pretriangulated.K0.cls K)))
     rw [AddEquiv.apply_symm_apply,
-      (exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose_spec.2.1 F K eK]
+      (AlgebraicGeometry.exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose_spec.2.1 F K eK]
   rw [h2]
   have h3 := inverseAddHom_comparisonAddHom X
     (exists_boundedFiniteLocallyFree_iso_of_hasResolutionProperty X)
     (exists_boundedFiniteLocallyFree_roof_of_hasResolutionProperty X)
     (forall_isFiniteLocallyFree_cycles X)
-    ((vectorBundleKZeroAddEquiv X).symm (Pretriangulated.K0.cls K))
+    ((vectorBundleKZeroAddEquiv X).symm (CategoryTheory.Pretriangulated.K0.cls K))
   rw [← vectorBundleKZeroAddEquiv_apply, AddEquiv.apply_symm_apply, inverseAddHom_cls] at h3
   rw [← h3]
   exact eulerCharPerfect_eq X _ (exists_boundedFiniteLocallyFree_roof_of_hasResolutionProperty X)
@@ -278,7 +278,7 @@ local notation "CHQ" => DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX
 /-- **`ch(α) ∩ -` does not raise degrees beyond `j`** as soon as no `P_p(α) ∩ -` reaches a degree
 above `j`: if `P_p(α) ∩ β = 0` for all `β ∈ CH_k(X)` with `k - p > j`, then `ch(α) ∩ v` has no
 component in degree `j' > j`, for every `v ∈ CH_*(X) ⊗ 𝐐`. -/
-theorem chernCharacterCap_apply_eq_zero (a : VectorBundleKZero X) (j : ℤ)
+theorem chernCharacterCap_apply_eq_zero (a : AlgebraicGeometry.VectorBundleKZero X) (j : ℤ)
     (h : ∀ (p : ℕ) (k : ℤ) (α : chowGroup C sX k), j < k - p →
       chowCohomologyCap C (gysinSystemOfInvertible C) sX p (powerSumKHom C sX p a p) k α = 0)
     (v : CHQ) {j' : ℤ} (hj : j < j') : chernCharacterCap C sX a v j' = 0 := by
@@ -301,11 +301,11 @@ theorem chernCharacterCap_apply_eq_zero (a : VectorBundleKZero X) (j : ℤ)
       rw [hzero, map_zero, DirectSum.zero_apply]
     · exact DirectSum.of_eq_of_ne _ _ _ (Ne.symm hk)
 
-variable [IsNoetherian X]
+variable [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The map `α ↦ ch(α) ∩ [X]` of Stacks 0FEY**, `K_0(Vect(X)) ⟶ CH_*(X) ⊗ 𝐐`, for a Noetherian
 `X`: the Chern character of Remark 0FEM followed by capping the fundamental class. -/
-def chernCharacterCapFundamentalClass : VectorBundleKZero X →+ CHQ where
+def chernCharacterCapFundamentalClass : AlgebraicGeometry.VectorBundleKZero X →+ CHQ where
   toFun a := chernCharacterCap C sX a (rationalFundamentalClass C sX)
   map_zero' := by
     rw [← chernCharacterCapHom_apply, map_zero, LinearMap.zero_apply]
@@ -313,7 +313,7 @@ def chernCharacterCapFundamentalClass : VectorBundleKZero X →+ CHQ where
     simp only [← chernCharacterCapHom_apply, map_add, LinearMap.add_apply]
 
 /-- The map `α ↦ ch(α) ∩ [X]` evaluates to `ch(α) ∩ [X]`. -/
-theorem chernCharacterCapFundamentalClass_apply (a : VectorBundleKZero X) :
+theorem chernCharacterCapFundamentalClass_apply (a : AlgebraicGeometry.VectorBundleKZero X) :
     chernCharacterCapFundamentalClass C sX a =
       chernCharacterCap C sX a (rationalFundamentalClass C sX) :=
   rfl
@@ -322,7 +322,7 @@ theorem chernCharacterCapFundamentalClass_apply (a : VectorBundleKZero X) :
 product of `ch(ℰ) = (ch_0(ℰ), ch_1(ℰ), …)`. -/
 theorem chernCharacterCapFundamentalClass_classOf (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
-    chernCharacterCapFundamentalClass C sX (VectorBundleKZero.classOf X E) =
+    chernCharacterCapFundamentalClass C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) =
       totalRationalChowCap C (gysinSystemOfInvertible C) sX
         (fun p => chernCharacterOfFiniteLocallyFree C sX E p) (rationalFundamentalClass C sX) := by
   rw [chernCharacterCapFundamentalClass_apply, chernCharacterCap]
@@ -334,7 +334,7 @@ summand is the map `c ↦ c ∩ [X]` of Stacks 0FEW (`Stacks.Chow.rationalCapFun
 theorem chernCharacterCapFundamentalClass_eq_sum (lo : ℤ)
     (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x) (N : ℕ)
     (hN : ∀ x : X, relativeDimension C.dimensionFunction sX x - lo ≤ N)
-    (a : VectorBundleKZero X) :
+    (a : AlgebraicGeometry.VectorBundleKZero X) :
     chernCharacterCapFundamentalClass C sX a =
       ∑ p ∈ Finset.range (N + 1), rationalCapFundamentalClass C (gysinSystemOfInvertible C) sX
         sX (𝟙 X) (Category.id_comp sX) p (chernCharacterVectorBundle C sX a p) := by
@@ -354,18 +354,18 @@ theorem chernCharacterCapFundamentalClass_eq_sum (lo : ℤ)
 
 /-- **The map of Stacks 0FEY**, `K_0(Vect(X)) ⊗ 𝐐 ⟶ CH_*(X) ⊗ 𝐐`, `α ↦ ch(α) ∩ [X]`: the
 `𝐐`-linear extension of `Stacks.Chow.chernCharacterCapFundamentalClass`. -/
-def rationalChernCharacterCapFundamentalClass : ℚ ⊗[ℤ] VectorBundleKZero X →ₗ[ℚ] CHQ :=
+def rationalChernCharacterCapFundamentalClass : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X →ₗ[ℚ] CHQ :=
   (chernCharacterCapFundamentalClass C sX).toIntLinearMap.liftBaseChange ℚ
 
 /-- `r ⊗ α ↦ r (ch(α) ∩ [X])`. -/
-theorem rationalChernCharacterCapFundamentalClass_tmul (r : ℚ) (a : VectorBundleKZero X) :
+theorem rationalChernCharacterCapFundamentalClass_tmul (r : ℚ) (a : AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterCapFundamentalClass C sX (r ⊗ₜ[ℤ] a) =
       r • chernCharacterCapFundamentalClass C sX a :=
   LinearMap.liftBaseChange_tmul _ _ _ _
 
 /-- The map of Stacks 0FEY is `α ↦ ch(α) ∩ [X]` with `ch(α) ∩ -` the operator
 `Stacks.Chow.rationalChernCharacterCap` of `α ∈ K_0(Vect(X)) ⊗ 𝐐`. -/
-theorem rationalChernCharacterCapFundamentalClass_apply (x : ℚ ⊗[ℤ] VectorBundleKZero X) :
+theorem rationalChernCharacterCapFundamentalClass_apply (x : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterCapFundamentalClass C sX x =
       rationalChernCharacterCap C sX x (rationalFundamentalClass C sX) := by
   induction x using TensorProduct.inductionOn with
@@ -374,25 +374,25 @@ theorem rationalChernCharacterCapFundamentalClass_apply (x : ℚ ⊗[ℤ] Vector
     rw [rationalChernCharacterCapFundamentalClass_tmul, rationalChernCharacterCap_tmul,
       LinearMap.smul_apply, chernCharacterCapFundamentalClass_apply]
 
-variable [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
+variable [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : AlgebraicGeometry.IsRegular X)
 
 /-- **The map `α ↦ ch(α) ∩ [X]` on `K'_0(X)`**, for `X` regular Noetherian with affine diagonal:
 `Stacks.Chow.chernCharacterCapFundamentalClass` read through the identification
 `K'_0(X) = K_0(Vect(X))` of `AlgebraicGeometry.regularVectorBundleKZeroAddEquiv`. -/
-def coherentChernCharacterCapFundamentalClass : CoherentKZero X →+ CHQ :=
+def coherentChernCharacterCapFundamentalClass : AlgebraicGeometry.CoherentKZero X →+ CHQ :=
   (chernCharacterCapFundamentalClass C sX).comp
-    (regularVectorBundleKZeroAddEquiv X hX).symm.toAddMonoidHom
+    (AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm.toAddMonoidHom
 
 /-- On the class of a finite locally free module the map on `K'_0(X)` is `[ℰ] ↦ ch(ℰ) ∩ [X]`. -/
 theorem coherentChernCharacterCapFundamentalClass_classOf (E : X.Modules)
     (hE : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
     coherentChernCharacterCapFundamentalClass C sX hX
-        (@KZero.mk _ _ (coherentModulesAbelian X)
-          ⟨E, @isCoherent_of_isFiniteLocallyFree_of_isLocallyNoetherian X
-            (isLocallyNoetherian_of_isRegular hX) E hE⟩) =
-      chernCharacterCapFundamentalClass C sX (VectorBundleKZero.classOf X E) := by
-  change chernCharacterCapFundamentalClass C sX ((regularVectorBundleKZeroAddEquiv X hX).symm _) = _
-  rw [← regularVectorBundleKZeroAddEquiv_classOf' X hX E hE, AddEquiv.symm_apply_apply]
+        (@KZero.mk _ _ (AlgebraicGeometry.coherentModulesAbelian X)
+          ⟨E, @AlgebraicGeometry.isCoherent_of_isFiniteLocallyFree_of_isLocallyNoetherian X
+            (AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX) E hE⟩) =
+      chernCharacterCapFundamentalClass C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) := by
+  change chernCharacterCapFundamentalClass C sX ((AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm _) = _
+  rw [← AlgebraicGeometry.regularVectorBundleKZeroAddEquiv_classOf' X hX E hE, AddEquiv.symm_apply_apply]
 
 /-- **Bijectivity on `K'_0(X) ⊗ 𝐐` is bijectivity on `K_0(Vect(X)) ⊗ 𝐐`**: the `𝐐`-linear
 extension of the map on `K'_0(X)` is that of `α ↦ ch(α) ∩ [X]` precomposed with the base change of
@@ -402,8 +402,8 @@ theorem bijective_liftBaseChange_coherentChernCharacterCapFundamentalClass_iff :
     Function.Bijective
         ((coherentChernCharacterCapFundamentalClass C sX hX).toIntLinearMap.liftBaseChange ℚ) ↔
       Function.Bijective (rationalChernCharacterCapFundamentalClass C sX) := by
-  let e := ((regularVectorBundleKZeroAddEquiv X hX).symm.toIntLinearEquiv).baseChange ℤ ℚ
-    (CoherentKZero X) (VectorBundleKZero X)
+  let e := ((AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm.toIntLinearEquiv).baseChange ℤ ℚ
+    (AlgebraicGeometry.CoherentKZero X) (AlgebraicGeometry.VectorBundleKZero X)
   have h : (coherentChernCharacterCapFundamentalClass C sX hX).toIntLinearMap.liftBaseChange ℚ =
       rationalChernCharacterCapFundamentalClass C sX ∘ₗ e.toLinearMap := by
     refine LinearMap.ext fun x => ?_
@@ -430,13 +430,13 @@ theorem isDimensionTriangular_coherentChernCharacterCapFundamentalClass :
     IsDimensionTriangular C sX (coherentChernCharacterCapFundamentalClass C sX hX) := by
   intro j j' F hjj'
   obtain ⟨K, E, ⟨eK⟩, hE, ⟨eE⟩, heq⟩ := exists_regularVectorBundleKZeroAddEquiv_symm_mk X hX F.obj
-  have heq' : (regularVectorBundleKZeroAddEquiv X hX).symm (KZero.mk _ F.obj) =
+  have heq' : (AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm (KZero.mk _ F.obj) =
       eulerCharComplex X E := heq
-  change chernCharacterCap C sX ((regularVectorBundleKZeroAddEquiv X hX).symm
+  change chernCharacterCap C sX ((AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm
     (KZero.mk _ F.obj)) (rationalFundamentalClass C sX) j' = 0
   rw [heq']
   refine chernCharacterCap_apply_eq_zero C sX _ j (fun p k α hk => ?_) _ hjj'
-  have : _root_.SheafOfModules.IsCoherent F.obj.obj :=
+  have : Root.SheafOfModules.IsCoherent F.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.property
   set I := reducedSupport F.obj.obj
   have hrange : Set.range I.subschemeι.base = SheafOfModules.supp F.obj.obj := by

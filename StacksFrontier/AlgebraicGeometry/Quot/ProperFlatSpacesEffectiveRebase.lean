@@ -51,30 +51,32 @@ used there are stated for an algebraic space over `Spec R` with its system of ad
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Space Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The thickenings over `Spec R` and over `S` -/
 
 /-- The structure morphism `Spec R ⟶ S` of a complete local base, as a morphism of the big fppf
 site. The complete local base `Spec R` over `S` is `Over.mk (formalBaseHom hS A hA)`, which is
 `Deformation.Artin.baseOver`. -/
-abbrev formalBaseHom (hS : B.Contains S) (A : FormalBase S) (hA : B.Contains (Spec (.of A.R))) :
+abbrev formalBaseHom (hS : B.Contains S) (A : FormalBase S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A.R))) :
     B.obj hA ⟶ B.obj hS :=
   ObjectProperty.homMk A.toS
 
 section Thickenings
 
-variable (A : FormalBase S) (hA : B.Contains (Spec (.of A.R)))
+variable (A : FormalBase S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A.R)))
 
 /-- The complete local base, as an object of the big fppf site over `S`, is the object attached
 to `AlgebraicGeometry.formalBaseHom`. -/
@@ -113,7 +115,7 @@ def relocalizeAdicThickeningIso (n : ℕ) :
         (schemeSpace (adicThickeningObject A.R (maximalIdeal A.R) B hA
           (contains_adicThickening _ _ B hA) n)) ≅
       schemeSpace (truncationOver B S hS A contains n) :=
-  ObjectProperty.isoMk _ ((OverShriek.relocalizeYonedaIso (formalBaseHom hS A hA)).app
+  ObjectProperty.isoMk _ ((CategoryTheory.OverShriek.relocalizeYonedaIso (formalBaseHom hS A hA)).app
     (adicThickeningObject A.R (maximalIdeal A.R) B hA (contains_adicThickening _ _ B hA) n))
 
 /-- Under `AlgebraicGeometry.relocalizeAdicThickeningIso`, the extension of the map from a
@@ -140,7 +142,7 @@ theorem relocalizeHom_adicThickeningSuccMap_comp_relocalizeAdicThickeningIso (n 
       (relocalizeAdicThickeningIso A hA contains n).hom ≫
         schemeSpaceMap (truncationOverSucc B S hS A contains n) :=
   ObjectProperty.hom_ext _
-    ((OverShriek.relocalizeYonedaIso (formalBaseHom hS A hA)).hom.naturality
+    ((CategoryTheory.OverShriek.relocalizeYonedaIso (formalBaseHom hS A hA)).hom.naturality
       (adicThickeningSuccMap A.R (maximalIdeal A.R) B hA (contains_adicThickening _ _ B hA) n))
 
 end Thickenings
@@ -206,7 +208,7 @@ end Levels
 section Rebase
 
 variable {ξ : FormalObject B S hS (cartesianProperFlatProjection B S hS)}
-  {hA : B.Contains (Spec (.of ξ.base.R))} {x : CartesianProperFlatSpaces B S hS}
+  {hA : B.Contains (AlgebraicGeometry.Spec (.of ξ.base.R))} {x : CartesianProperFlatSpaces B S hS}
 
 /-- The structure morphism of a family of `Spaces'_{fp, flat, proper}` lying over the complete
 local base `Spec R`, to `Spec R` regarded over `S`. -/
@@ -256,7 +258,7 @@ theorem isPullback_realization (n : ℕ) :
     rfl
   · exact (yoneda.map_comp _ _).symm.trans ((congrArg yoneda.map key).trans (yoneda.map_comp _ _))
 
-variable {X : AlgebraicSpaces B (Spec (.of ξ.base.R)) hA}
+variable {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA}
   {eQ : Space.relocalizeSpace B hA hS (formalBaseHom hS ξ.base hA) X ≅ x.obj.obj.left}
   (heQ : eQ.hom ≫ realizingStructure hx =
     Space.relocalizeHom B hA hS (formalBaseHom hS ξ.base hA) (Space.toFinalHom B hA X) ≫
@@ -268,10 +270,10 @@ include heQ in
 thickening `Spec(R / 𝔪 ^ (n + 1)) ⟶ Spec R` to the inclusion of the `n`-th truncation. -/
 theorem isPullback_relocalize_adicFibre (n : ℕ) :
     IsPullback
-      ((OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)).map
           (adicFibreInclusion ξ.base.R (maximalIdeal ξ.base.R) B hA X
             (Space.toFinalHom B hA X) n).hom ≫ eQ.hom.hom)
-      ((OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)).map
           (adicFibreProjection ξ.base.R (maximalIdeal ξ.base.R) B hA X
             (Space.toFinalHom B hA X) n).hom ≫
         (relocalizeAdicThickeningIso ξ.base hA ξ.contains n).hom.hom)
@@ -280,7 +282,7 @@ theorem isPullback_relocalize_adicFibre (n : ℕ) :
   have h := (IsPullback.of_hasPullback (Space.toFinalHom B hA X).hom
     (yoneda.map (adicThickeningMap ξ.base.R (maximalIdeal ξ.base.R) B hA
       (contains_adicThickening _ _ B hA) n))).map
-    (OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA))
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA))
   refine h.of_iso (Iso.refl _) ((ObjectProperty.ι _).mapIso eQ)
     ((ObjectProperty.ι _).mapIso (relocalizeAdicThickeningIso ξ.base hA ξ.contains n))
     ((ObjectProperty.ι _).mapIso
@@ -303,7 +305,7 @@ def relocalizeAdicFibreLevelIso (n : ℕ) :
 realizing family. -/
 theorem relocalizeAdicFibreLevelIso_hom_comp_realization (n : ℕ) :
     (relocalizeAdicFibreLevelIso Rz heQ n).hom.hom ≫ (Rz.r n).hom.hom.left.hom =
-      (OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)).map
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)).map
           (adicFibreInclusion ξ.base.R (maximalIdeal ξ.base.R) B hA X
             (Space.toFinalHom B hA X) n).hom ≫ eQ.hom.hom :=
   (isPullback_relocalize_adicFibre heQ n).isoIsPullback_hom_fst _ _ (isPullback_realization Rz n)
@@ -327,7 +329,7 @@ theorem relocalizeHom_adicFibreSuccMap_comp_relocalizeAdicFibreLevelIso (n : ℕ
         (adicFibreSuccMap (maximalIdeal ξ.base.R) X (Space.toFinalHom B hA X) n) ≫
         (relocalizeAdicFibreLevelIso Rz heQ (n + 1)).hom =
       (relocalizeAdicFibreLevelIso Rz heQ n).hom ≫ (ξ.transition n).hom.hom.left := by
-  let Λ := OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)
+  let Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor (formalBaseHom hS ξ.base hA)
   let ι := ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F)
   let succ := (adicFibreSuccMap (maximalIdeal ξ.base.R) X (Space.toFinalHom B hA X) n).hom
   let E₀ := (relocalizeAdicFibreLevelIso Rz heQ n).hom.hom
@@ -425,12 +427,12 @@ theorem exists_relocalizeSpace_adicFibreSpaceOf_iso_of_isEffective
     (ξ : FormalObject B S hS (cartesianProperFlatProjection B S hS))
     (hξ : FormalObject.IsEffective B S hS (cartesianProperFlatProjection B S hS)
       (cartesianProperFlatProjection_isFiberedInGroupoids B S hS) ξ)
-    (hA : B.Contains (Spec (.of ξ.base.R))) :
-    ∃ (X : AlgebraicSpaces B (Spec (.of ξ.base.R)) hA)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of ξ.base.R))) :
+    ∃ (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA)
       (f : X ⟶ schemeSpace (baseObject ξ.base.R B hA)),
-      Space.IsFinitePresentation B (Spec (.of ξ.base.R)) hA f.hom ∧
-      Space.IsFlat B (Spec (.of ξ.base.R)) hA f.hom ∧
-      Space.IsProper B (Spec (.of ξ.base.R)) hA f.hom ∧
+      Space.IsFinitePresentation B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA f.hom ∧
+      Space.IsFlat B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA f.hom ∧
+      Space.IsProper B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA f.hom ∧
       ∃ e : ∀ n, Space.relocalizeSpace B hA hS (formalBaseHom hS ξ.base hA)
           (adicFibreSpaceOf ξ.base.R (maximalIdeal ξ.base.R) B hA X f n) ≅
             (ξ.level n).obj.obj.left,
@@ -451,7 +453,7 @@ theorem exists_relocalizeSpace_adicFibreSpaceOf_iso_of_isEffective
     inferInstanceAs (IsIso ((ObjectProperty.ι _).map
       (Space.relocalizeBaseHom B hA hS (formalBaseHom hS ξ.base hA))))
   have : IsIso eQ.hom.hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).map eQ.hom))
-  have hproper : Space.IsProper B (Spec (.of ξ.base.R)) hA (Space.toFinalHom B hA X).hom := by
+  have hproper : Space.IsProper B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA (Space.toFinalHom B hA X).hom := by
     have h1 : Space.IsProper B S hS (eQ.hom.hom ≫ (realizingStructure hx').hom) :=
       (isProper_isIso_comp_iff B S hS _ _).2 hprop.2.2
     have h2 : eQ.hom.hom ≫ (realizingStructure hx').hom =
@@ -472,3 +474,4 @@ theorem exists_relocalizeSpace_adicFibreSpaceOf_iso_of_isEffective
 end AlgebraicGeometry
 
 end
+end Stacks

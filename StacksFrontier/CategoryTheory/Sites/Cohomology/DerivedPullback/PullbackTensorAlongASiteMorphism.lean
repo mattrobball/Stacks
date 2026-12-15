@@ -172,7 +172,7 @@ universe u
 
 open Stacks.Sheaves.DerivedPullback.KFlatPullback
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -187,23 +187,23 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- The morphism of ringed topoi in the four-field presentation of Stacks 03D6 attached to a
 site-presented morphism of ringed topoi whose underlying continuous functor is a morphism of
 sites. -/
-def modulesHomOfSiteHom (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def modulesHomOfSiteHom (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     Stacks.Sheaves.RingedToposModules.RingedToposHom X Y :=
-  (RingedSite.Hom.ofRingedToposSiteHom f hmos).ringedToposHom.toRingedToposModulesHom
+  (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmos).ringedToposHom.toRingedToposModulesHom
 
 /-- The pullback of sheaves of modules along `modulesHomOfSiteHom f hmos` is the pullback along
 the site-presented morphism `f`: both are left adjoints of the two pushforwards, which agree. -/
-def pullbackModulesSiteIso (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def pullbackModulesSiteIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     (modulesHomOfSiteHom f hmos).pullbackModules ≅ f.pullbackTopos :=
-  (RingedSite.Hom.ofRingedToposSiteHom f hmos).pullbackModulesToposIso
+  (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmos).pullbackModulesToposIso
 
 /-- The identification of the two pullbacks, read degreewise on cochain complexes. -/
-def pullbackComplexSiteIso (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def pullbackComplexSiteIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     pullbackComplexFunctor (modulesHomOfSiteHom f hmos) ≅ pullbackComplex f :=
   NatIso.mapHomologicalComplex (pullbackModulesSiteIso f hmos) (ComplexShape.up ℤ)
 
@@ -213,7 +213,7 @@ pullback**, for unbounded cochain complexes `K`, `L` of `O'`-modules.
 It is the comparison of `pullbackTensorTotalIso`, whose component on the summand of bidegree
 `(p, q)` is Stacks 03EL, transported along the identification of the two pullbacks of sheaves
 of modules. -/
-def pullbackToposTensorTotalIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def pullbackToposTensorTotalIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     (pullbackComplex f).obj (HomologicalComplex.mapBifunctor K L
@@ -230,7 +230,7 @@ def pullbackToposTensorTotalIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
 natural in the pair of complexes: the comparison of Stacks 03EL for the four-field pullback,
 followed by the identification of the two pullbacks in each tensor factor. -/
 private lemma pullbackToposTensorTotalIso_hom_naturality_aux
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     {K K' L L' : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ}
     (a : K ⟶ K') (b : L ⟶ L') :
@@ -260,7 +260,7 @@ private lemma pullbackToposTensorTotalIso_hom_naturality_aux
 
 /-- **The comparison of total tensor complexes for the site-presented pullback is natural in
 the pair of complexes.** -/
-lemma pullbackToposTensorTotalIso_hom_naturality (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma pullbackToposTensorTotalIso_hom_naturality (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     {K K' L L' : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ}
     (a : K ⟶ K') (b : L ⟶ L') :

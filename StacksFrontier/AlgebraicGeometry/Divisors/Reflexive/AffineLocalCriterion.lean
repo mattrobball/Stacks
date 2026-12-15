@@ -26,9 +26,10 @@ of sections over every affine open is a reflexive module over the ring of functi
 * [Stacks Project, Tag 0AY0](https://stacks.math.columbia.edu/tag/0AY0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.AssociatedPointPrime
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
@@ -57,14 +58,15 @@ theorem Module.isReflexive_congr_ringEquiv {R S N : Type*} [CommRing R] [CommRin
         map_add' := fun _ _ => rfl, map_smul' := hsymm }⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- At a point `x` of an affine open `U`, the localization of `Γ(F, U)` at the prime of `x` is a
 reflexive module over the localization of `Γ(X, U)` there exactly when the stalk `F_x` is a
 reflexive `𝒪_{X,x}`-module. -/
 theorem isReflexive_localizedModule_iff_isReflexive_stalk
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U)
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {x : X} (hx : x ∈ U) :
     Module.IsReflexive (Localization.AtPrime (hU.primeIdealOf ⟨x, hx⟩).asIdeal)
         (LocalizedModule (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl Γ(F, U)) ↔
@@ -102,13 +104,13 @@ theorem isReflexive_localizedModule_iff_isReflexive_stalk
 
 /-- The sections of a coherent module over an affine open of a locally Noetherian scheme form a
 reflexive module exactly when the stalk at every point of that open is reflexive. -/
-theorem isReflexive_sections_iff_forall_isReflexive_stalk [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] {U : X.Opens} (hU : IsAffineOpen U) :
+theorem isReflexive_sections_iff_forall_isReflexive_stalk [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Module.IsReflexive Γ(X, U) Γ(F, U) ↔
       ∀ x : X, x ∈ U → Module.IsReflexive (X.presheaf.stalk x) (F.presheaf.stalk x) := by
-  let : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  let : F.IsFiniteType := _root_.IsCoherent.toIsFiniteType F
-  let : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  let : F.IsFiniteType := IsCoherent.toIsFiniteType F
+  let : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let : Module.Finite Γ(X, U) Γ(F, U) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F hU
   have hlocal : Module.IsReflexive Γ(X, U) Γ(F, U) ↔
@@ -128,12 +130,12 @@ theorem isReflexive_sections_iff_forall_isReflexive_stalk [IsLocallyNoetherian X
 /-- A coherent module on an integral locally Noetherian scheme is reflexive if and only if its
 module of sections over every affine open is reflexive. -/
 @[stacks 0AY0]
-theorem isReflexive_iff_sections_isReflexive (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] :
-    IsReflexive F ↔ ∀ (U : X.Opens), IsAffineOpen U → Module.IsReflexive Γ(X, U) Γ(F, U) := by
-  let : F.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent F
-  let : _root_.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
-  let : (dualSheaf F).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
+theorem isReflexive_iff_sections_isReflexive (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
+    IsReflexive F ↔ ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → Module.IsReflexive Γ(X, U) Γ(F, U) := by
+  let : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
+  let : Root.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
+  let : (dualSheaf F).IsFinitePresentation := isFinitePresentation_of_isCoherent _
   refine ⟨fun hF U hU => (isReflexive_sections_iff_forall_isReflexive_stalk F hU).mpr
     fun x _ => isReflexive_stalk_of_isReflexive F hF x,
     fun hsections => isReflexive_of_forall_isReflexive_stalk F fun x => ?_⟩
@@ -144,3 +146,4 @@ theorem isReflexive_iff_sections_isReflexive (X : Scheme.{u}) [IsIntegral X]
 end AlgebraicGeometry
 
 end
+end Stacks

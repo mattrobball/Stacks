@@ -47,18 +47,18 @@ morphism `ξ'` of Tag 0FU7 attached to the de Rham first Chern class `ξ = c₁^
   zero section of a line bundle is the map of 0FU7 for its de Rham first Chern class"]
 theorem Situation.residueShiftedSequence_boundary_eq_deRhamClassMorphism (D : Situation.{u}) :
     D.residueShiftedSequence.boundary =
-      AlgebraicGeometry.SheafOfModules.deRhamClassMorphism (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) 2
+      AlgebraicGeometry.SheafOfModules.deRhamClassMorphism (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) 2
         (AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass (X := D.X.toRingedSpace)
-          (Scheme.Hom.deRhamAlgebras D.f)
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) D.L
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) D.L
           (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ D.L D.invertible)) := by
   obtain ⟨t, I, Ui, hUi, e, z, ω, he, hωz, hω, hz, hone⟩ := D.exists_residueCechData
   exact AlgebraicGeometry.SheafOfModules.eq_deRhamClassMorphism _ _ 2 _
     D.exists_deRhamForgetHom_eq_residueShiftedSequence_boundary
     (D.deRhamEvalOne_residueBoundary_eq_of_cech
       (Stacks.SheafOfModules.Picard.classOf D.X.toRingedSpace.sheaf.obj
-        (_root_.structureSheaf D.X.toRingedSpace.sheaf).property D.L
+        (structureSheaf D.X.toRingedSpace.sheaf).property D.L
         (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ D.L D.invertible))
       t Ui hUi e he z ω hωz hω hz (D.realizationIsoAt_imageCycleClass t hone))
 

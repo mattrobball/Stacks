@@ -97,7 +97,7 @@ morphism of modules by naturality.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction PresheafOfModules Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction PresheafOfModules Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.AffinePushforward
 open scoped TensorProduct
 open scoped CategoryTheory.Prod
@@ -178,7 +178,7 @@ lemma tensorSheafUnit_val_map {Z : RingedSpace.{u, u}}
     (congrArg (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
           ⟨Z.presheaf, Z.IsSheaf⟩).unit.app
         (PresheafOfModules.tensorObj (O := Z.presheaf) A.val B.val)) U')
-        (tensorObj_restrictₛₗ_tmul g a b))
+        (PresheafOfModules.tensorObj_restrictₛₗ_tmul g a b))
 
 /-! ### The unit of the restriction adjunction -/
 

@@ -55,6 +55,7 @@ along `V ⊆ U` given by precomposition with the inclusion, and asserts that it 
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite Limits
@@ -137,3 +138,4 @@ theorem presheafC0_isSheaf (X : TopCat.{0}) :
 
 
 end
+end Stacks

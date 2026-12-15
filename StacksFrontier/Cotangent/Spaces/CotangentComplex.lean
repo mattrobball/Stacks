@@ -65,15 +65,17 @@ choice of localization and not a further condition on `f`, and it is the hypothe
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian groups with sections in the universe of the small étale site of an algebraic space
 admit sheafification on that site. -/
@@ -138,3 +140,4 @@ theorem cotangentComplex_isZero_pos (f : X ⟶ Y) (m : ℤ) (hm : 0 < m) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

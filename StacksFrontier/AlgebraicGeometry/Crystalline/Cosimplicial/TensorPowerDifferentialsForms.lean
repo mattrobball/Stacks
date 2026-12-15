@@ -28,6 +28,7 @@ universal differential of the second.
   `Crystalline.tensorPowerDerivation` to `Crystalline.CosimplicialDPAlgebra.differential`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,7 +38,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u v w
 
@@ -57,7 +58,7 @@ noncomputable def tensorPowerDifferentialsFormsEquiv (n : ℕ) :
         (tensorPowerEnvelope s f n).object.dividedPowers 1 :=
   letI : Algebra (s.A : Type u) (tensorPowerEnvelope s f n).object :=
     (tensorPowerEnvelope s f n).structureMap.toRingHom.toAlgebra
-  AdicCompletion.congr (pAdicIdeal (A := (tensorPowerEnvelope s f n).object) s.p)
+  AdicCompletion.congr (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s f n).object) s.p)
     (exteriorPower.oneEquiv (tensorPowerEnvelope s f n).object
       (dividedPowerDifferentials (A := (s.A : Type u))
         (tensorPowerEnvelope s f n).object.dividedPowers)).symm
@@ -86,12 +87,12 @@ theorem tensorPowerDifferentialsFormsEquiv_tensorPowerDerivation (n : ℕ)
     (tensorPowerEnvelope s f n).structureMap.toRingHom.toAlgebra
   let E := (tensorPowerEnvelope s f n).object
   let Y := dividedPowerDifferentialForms (A := (s.A : Type u)) E.dividedPowers 1
-  let F : AdicCompletion (pAdicIdeal (A := (E : Type (max u w))) s.p) (E : Type (max u w)) →+
-      AdicCompletion (pAdicIdeal (A := (E : Type (max u w))) s.p) Y :=
+  let F : AdicCompletion (DividedPowers.pAdicIdeal (A := (E : Type (max u w))) s.p) (E : Type (max u w)) →+
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (E : Type (max u w))) s.p) Y :=
     (tensorPowerDifferentialsFormsEquiv s f hf n).toLinearMap.toAddMonoidHom.comp
       (tensorPowerDerivation s f hf n).toDerivation.toLinearMap.toAddMonoidHom
-  let G : AdicCompletion (pAdicIdeal (A := (E : Type (max u w))) s.p) (E : Type (max u w)) →+
-      AdicCompletion (pAdicIdeal (A := (E : Type (max u w))) s.p) Y :=
+  let G : AdicCompletion (DividedPowers.pAdicIdeal (A := (E : Type (max u w))) s.p) (E : Type (max u w)) →+
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (E : Type (max u w))) s.p) Y :=
     PAdicCompletion.mapAddHom s.p _ _ (dividedPowerOneForm (s.A : Type u) E.dividedPowers)
   have hFG : F = G := by
     refine adicCompletion_addMonoidHom_ext_of_of s.p fun b => ?_
@@ -104,3 +105,4 @@ theorem tensorPowerDifferentialsFormsEquiv_tensorPowerDerivation (n : ℕ)
 end Crystalline
 
 end
+end Stacks

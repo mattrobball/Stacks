@@ -23,16 +23,18 @@ surjective and smooth.
   smoothness of its base change along every slice point.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An isomorphism of presheaves is surjective as a morphism of algebraic spaces. -/
 lemma Space.isSurjective_of_isIso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : X ⟶ Y) [IsIso e] :
@@ -41,7 +43,7 @@ lemma Space.isSurjective_of_isIso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
   refine ⟨Space.pointsMap B S hS Y (inv e) y, ?_⟩
   rw [← Space.pointsMap_comp_apply, IsIso.inv_hom_id, Space.pointsMap_id_apply]
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- The presheaf on the slice `𝒮/V` of sections of the base change of a 1-morphism
 `g : 𝒮/P ⥤ 𝒳` along a slice point `X : 𝒮/V ⥤ 𝒳`. -/
@@ -70,11 +72,11 @@ whose structural morphism to `V` is surjective and smooth. -/
 theorem exists_slicePresentation (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     ∃ (P : BigFppfOver B S hS) (g : Over P ⥤ 𝒳.val.obj) (hg : g ⋙ 𝒳.val.p = Over.forget P),
       ∀ (V : BigFppfOver B S hS) (X : Over V ⥤ 𝒳.val.obj) (hX : X ⋙ 𝒳.val.p = Over.forget V),
-        IsAlgebraicSpace B S hS (OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)) ∧
+        IsAlgebraicSpace B S hS (CategoryTheory.OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)) ∧
         Space.IsSurjective B S hS
-          (OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX)) ∧
+          (CategoryTheory.OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX)) ∧
         Space.IsSmooth B S hS
-          (OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX)) := by
+          (CategoryTheory.OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX)) := by
   have hp := 𝒳.isFiberedInGroupoids
   obtain ⟨hgp, -, -, P, f, hrep, hsm⟩ := h𝒳
   obtain ⟨g, hgdef⟩ : ∃ g : Over P ⥤ 𝒳.val.obj, g = f.toFunctor := ⟨_, rfl⟩
@@ -84,16 +86,16 @@ theorem exists_slicePresentation (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.va
   refine ⟨P, g, hg, fun V X hX => ?_⟩
   have hy := backward_comp_of_comp 𝒳 V hX
   obtain ⟨E⟩ := SliceSourceFibre.nonempty_equivalenceOver hp hy hg
-    (PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of (a := V.hom)
-      (Functor.IsFiberedInGroupoids.over_forget P) hp hy hg)
+    (CategoryTheory.PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of (a := V.hom)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget P) hp hy hg)
   obtain ⟨F₀, hF₀, ⟨E₀⟩⟩ := hrep V _ hy
   have E₀' : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (Over.forget P) 𝒳.val.p
+      (fst (Over.map V.hom) (Over.forget P) 𝒳.val.p
         (Over.iteratedSliceBackward V ⋙ X) g)
-      (presheafOfCategories (F₀ ⋙ typeToCat)).p := by
+      (CategoryTheory.presheafOfCategories (F₀ ⋙ typeToCat)).p := by
     subst hgdef
     exact E₀
-  obtain ⟨i⟩ := (PresheafOfCategories.nonempty_equivalenceOver_iff _ F₀).1 ⟨E.symm.trans E₀'⟩
+  obtain ⟨i⟩ := (CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff _ F₀).1 ⟨E.symm.trans E₀'⟩
   have hpres : IsAlgebraicSpace B V.left.obj V.left.property
       (SliceSourceFibre.presheaf hp hy hg) :=
     isAlgebraicSpace_of_iso B V.left.obj V.left.property
@@ -103,20 +105,20 @@ theorem exists_slicePresentation (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.va
     exact ⟨E⟩)
   let L := (spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj
     ⟨SliceSourceFibre.presheaf hp hy hg, hpres⟩
-  let J : L.obj.left ≅ OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX) :=
-    (OverShriek.presheafFunctorToOver ⋙ Over.forget _).mapIso
+  let J : L.obj.left ≅ CategoryTheory.OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX) :=
+    (CategoryTheory.OverShriek.presheafFunctorToOver ⋙ Over.forget _).mapIso
       (Functor.isoWhiskerLeft (Over.iteratedSliceForward (Over.mk V.hom)).op
         (slicePresentationBackwardIso 𝒳 hg hX)) ≪≫
       overShriekRoundTripIso V (slicePresentationPresheaf 𝒳 hg hX)
-  have hJ : J.hom ≫ OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX) =
+  have hJ : J.hom ≫ CategoryTheory.OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX) =
       L.obj.hom := by
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (_ ≫ ·) (overShriekRoundTripIso_hom_comp V _)).trans ?_
-    exact Over.w ((OverShriek.presheafFunctorToOver).map
+    exact Over.w ((CategoryTheory.OverShriek.presheafFunctorToOver).map
       (Functor.isoWhiskerLeft (Over.iteratedSliceForward (Over.mk V.hom)).op
         (slicePresentationBackwardIso 𝒳 hg hX)).hom)
   have hLsp : IsAlgebraicSpace B S hS L.obj.left := L.property
-  have hAsp : IsAlgebraicSpace B S hS (OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)) :=
+  have hAsp : IsAlgebraicSpace B S hS (CategoryTheory.OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)) :=
     isAlgebraicSpace_of_iso B S hS J.symm hLsp
   rw [(Iso.eq_inv_comp J).2 hJ]
   exact ⟨hAsp, Space.isSurjective_comp B S hS (Space.isSurjective_of_isIso J.inv) hsurj,
@@ -126,3 +128,4 @@ theorem exists_slicePresentation (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.va
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

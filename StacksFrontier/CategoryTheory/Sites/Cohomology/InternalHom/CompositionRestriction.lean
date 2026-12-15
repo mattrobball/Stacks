@@ -101,14 +101,16 @@ compatibility of the K-injective model comparison of Stacks 0A97 with
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 open Stacks.SheafOfModules.Tensor Stacks.SheafOfModules.UliftTensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.Tensor.tensorComplex
@@ -280,3 +282,4 @@ theorem compositionMap_restrict_square_hom :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

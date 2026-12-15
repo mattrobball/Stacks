@@ -41,13 +41,15 @@ map of Stacks 0DJ7, in both directions.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open scoped _root_.TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars StacksDraft.DerivedExtensionScalarsComp
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -162,7 +164,7 @@ theorem isIso_ringBaseChangeCohomologyMap_target_iff
   have := hε
   let ζ : Z ⟶ ((ModuleCat.restrictScalars (algebraMap A' A'₂)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj Z₂ :=
-    (Adjunction.mapHomologicalComplexAdjunction
+    (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (ModuleCat.extendRestrictScalarsAdj (algebraMap A' A'₂)) (ComplexShape.up ℤ)).unit.app Z
   have : IsIso ζ := isIso_extendScalars_unit hτ Z
   have hinv : ∀ i (m : N.X i), ((inv τN).f i).hom ((1 : A'₂) ⊗ₜ[A, algebraMap A A'₂] m) =
@@ -215,20 +217,21 @@ theorem isIso_ringBaseChangeCohomologyMap_target_iff
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open RingTheory.TorIndependence
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.DerivedPullback.Composition
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Condition (1) of Stacks 0DJ8 along an open immersion into `X'`.**  For an open immersion
 `j : Z' ⟶ X'`, the map of Stacks 0DJ7 of the square `Z' → X → S ← S'` at
 `L(j ≫ g')^*K ≅ Lj^*L(g')^*K ⟶ Lj^*K'` is invertible at `z'` exactly when that of the original
 square is invertible at `j z'`. -/
 theorem isIso_baseChangeCohomologyMap_comp_left_iff (hpb : IsPullback g' f' f g)
-    {Z' : Scheme.{u}} (j : Z' ⟶ X') [IsOpenImmersion j] (K : DerivedCategory X.Modules)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (j : Z' ⟶ X') [AlgebraicGeometry.IsOpenImmersion j] (K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules) (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (z' : Z') (n : ℤ) :
     IsIso (baseChangeCohomologyMap f g f' g' hpb.w K K' φ (j z') n) ↔
@@ -292,7 +295,7 @@ theorem isIso_baseChangeCohomologyMap_comp_left_iff (hpb : IsPullback g' f' f g)
     ((derivedPullbackStalkCompIso j g' z').inv.app K) ?_ hW1
   exact Category.assoc _ _ _
 
-variable {X₂ S₂ S₂' Y : Scheme.{u}}
+variable {X₂ S₂ S₂' Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Condition (1) of Stacks 0DJ8 along open immersions into `X`, `S` and `S'`.**
 Let `Y → X₂ → S₂ ← S₂'` be a commutative square mapping to `X → S ← S'` by open immersions
@@ -302,7 +305,7 @@ is invertible at `y` exactly when that of the second square at the datum
 theorem isIso_baseChangeCohomologyMap_restrict_source_iff (f : X ⟶ S) (g : S' ⟶ S)
     {f₂ : X₂ ⟶ S₂} {g₂ : S₂' ⟶ S₂} {f₂' : Y ⟶ S₂'} {g₂' : Y ⟶ X₂}
     (w₂ : g₂' ≫ f₂ = f₂' ≫ g₂) (iX : X₂ ⟶ X) (iS : S₂ ⟶ S) (iS' : S₂' ⟶ S')
-    [IsOpenImmersion iX] [IsOpenImmersion iS] [IsOpenImmersion iS']
+    [AlgebraicGeometry.IsOpenImmersion iX] [AlgebraicGeometry.IsOpenImmersion iS] [AlgebraicGeometry.IsOpenImmersion iS']
     (hf : f₂ ≫ iS = iX ≫ f) (hg : g₂ ≫ iS = iS' ≫ g) (w : (g₂' ≫ iX) ≫ f = (f₂' ≫ iS') ≫ g)
     (K : DerivedCategory X.Modules) (E' : DerivedCategory Y.Modules)
     (ψ : (derivedPullback (g₂' ≫ iX).toLRSHom.toShHom).obj K ⟶ E') (y : Y) (n : ℤ)
@@ -370,17 +373,17 @@ theorem isIso_baseChangeCohomologyMap_restrict_source_iff (f : X ⟶ S) (g : S' 
   have : IsScalarTower (S.presheaf.stalk (f ((g₂' ≫ iX) y))) (S₂.presheaf.stalk (f₂ (g₂' y)))
       (X₂.presheaf.stalk (g₂' y)) := by
     refine IsScalarTower.of_algebraMap_eq' ?_
-    have e := Scheme.Hom.stalkMap_congr_hom (iX ≫ f) (f₂ ≫ iS) hf.symm (g₂' y)
-    rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at e
+    have e := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (iX ≫ f) (f₂ ≫ iS) hf.symm (g₂' y)
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at e
     exact congrArg CommRingCat.Hom.hom (e.trans (Category.assoc _ _ _).symm)
   have : IsScalarTower (S.presheaf.stalk (f ((g₂' ≫ iX) y))) (S'.presheaf.stalk ((f₂' ≫ iS') y))
       (S₂'.presheaf.stalk (f₂' y)) := by
     refine IsScalarTower.of_algebraMap_eq' ?_
     have hpt₂ : f₂ (g₂' y) = g₂ (f₂' y) := congrArg (fun k : Y ⟶ S₂ => k y) w₂
     have hpt₅ : f (iX (g₂' y)) = g (iS' (f₂' y)) := congrArg (fun k : Y ⟶ S => k y) w
-    have e1 := Scheme.Hom.stalkMap_congr_point iS (f₂ (g₂' y)) (g₂ (f₂' y)) hpt₂
-    have e2 := Scheme.Hom.stalkMap_congr_hom (iS' ≫ g) (g₂ ≫ iS) hg.symm (f₂' y)
-    rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at e2
+    have e1 := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point iS (f₂ (g₂' y)) (g₂ (f₂' y)) hpt₂
+    have e2 := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (iS' ≫ g) (g₂ ≫ iS) hg.symm (f₂' y)
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at e2
     have key : ((S.presheaf.stalkCongr (.of_eq hpt.symm)).hom ≫ iS.stalkMap (f₂ (g₂' y))) ≫
         (S₂.presheaf.stalkCongr (.of_eq hpt₂)).hom ≫ g₂.stalkMap (f₂' y) =
         ((S.presheaf.stalkCongr (.of_eq hpt₅)).hom ≫
@@ -429,7 +432,7 @@ datum pulled back along the morphism of squares is invertible at `y`. -/
 theorem isIso_baseChangeCohomologyMap_pullDatum_iff (sq : IsPullback g' f' f g)
     {f₂ : X₂ ⟶ S₂} {g₂ : S₂' ⟶ S₂} {f₂' : Y ⟶ S₂'} {g₂' : Y ⟶ X₂}
     (sq₂ : IsPullback g₂' f₂' f₂ g₂) (iX : X₂ ⟶ X) (iY : Y ⟶ X') (iS : S₂ ⟶ S) (iS' : S₂' ⟶ S')
-    [IsOpenImmersion iX] [IsOpenImmersion iY] [IsOpenImmersion iS] [IsOpenImmersion iS']
+    [AlgebraicGeometry.IsOpenImmersion iX] [AlgebraicGeometry.IsOpenImmersion iY] [AlgebraicGeometry.IsOpenImmersion iS] [AlgebraicGeometry.IsOpenImmersion iS']
     (hg : g₂' ≫ iX = iY ≫ g') (hf : f₂ ≫ iS = iX ≫ f) (hf' : f₂' ≫ iS' = iY ≫ f')
     (hgS : g₂ ≫ iS = iS' ≫ g)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)))
@@ -469,7 +472,7 @@ first square at `φ` at the image of `y`. -/
 theorem isIso_baseChangeCohomologyMap_of_pullDatum (sq : IsPullback g' f' f g)
     {f₂ : X₂ ⟶ S₂} {g₂ : S₂' ⟶ S₂} {f₂' : Y ⟶ S₂'} {g₂' : Y ⟶ X₂}
     (sq₂ : IsPullback g₂' f₂' f₂ g₂) (iX : X₂ ⟶ X) (iY : Y ⟶ X') (iS : S₂ ⟶ S) (iS' : S₂' ⟶ S')
-    [IsOpenImmersion iX] [IsOpenImmersion iY] [IsOpenImmersion iS] [IsOpenImmersion iS']
+    [AlgebraicGeometry.IsOpenImmersion iX] [AlgebraicGeometry.IsOpenImmersion iY] [AlgebraicGeometry.IsOpenImmersion iS] [AlgebraicGeometry.IsOpenImmersion iS']
     (hg : g₂' ≫ iX = iY ≫ g') (hf : f₂ ≫ iS = iX ≫ f) (hf' : f₂' ≫ iS' = iY ≫ f')
     (hgS : g₂ ≫ iS = iS' ≫ g)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)))
@@ -491,16 +494,17 @@ theorem isIso_baseChangeCohomologyMap_of_restrict (hpb : IsPullback g' f' f g) (
     (K' : DerivedCategory (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace)))
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') (y : g' ⁻¹ᵁ U) (n : ℤ)
     (h : IsIso (baseChangeCohomologyMap (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U)
-      ((isPullback_morphismRestrict g' U).paste_vert hpb).w
+      ((AlgebraicGeometry.isPullback_morphismRestrict g' U).paste_vert hpb).w
       ((derivedPullback U.ι.toLRSHom.toShHom).obj K)
       ((derivedPullback (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom).obj K')
       (Stacks.Cohomology.BaseChangeCover.pullDatum (g' ∣_ U).toLRSHom.toShHom
         (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom
-        (comp_toShHom_of_comm (morphismRestrict_ι g' U)) K K' φ) y n)) :
+        (comp_toShHom_of_comm (AlgebraicGeometry.morphismRestrict_ι g' U)) K K' φ) y n)) :
     IsIso (baseChangeCohomologyMap f g f' g' hpb.w K K' φ ((g' ⁻¹ᵁ U).ι y) n) :=
   isIso_baseChangeCohomologyMap_of_pullDatum hpb
-    ((isPullback_morphismRestrict g' U).paste_vert hpb) U.ι (g' ⁻¹ᵁ U).ι (𝟙 S) (𝟙 S')
-    (morphismRestrict_ι g' U) (Category.comp_id _) (Category.comp_id _)
+    ((AlgebraicGeometry.isPullback_morphismRestrict g' U).paste_vert hpb) U.ι (g' ⁻¹ᵁ U).ι (𝟙 S) (𝟙 S')
+    (AlgebraicGeometry.morphismRestrict_ι g' U) (Category.comp_id _) (Category.comp_id _)
     (by rw [Category.comp_id, Category.id_comp]) K K' φ y n h
 
 end AlgebraicGeometry
+end Stacks

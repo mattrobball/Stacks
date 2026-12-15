@@ -11,6 +11,7 @@ Besides the Stacks attributions, this file has four small lemmas on `biprod.lift
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0101 CategoryTheory.Limits.biprodIso
 add_to_stacks 0102 CategoryTheory.Limits.biprod
 add_to_stacks 0102 CategoryTheory.Limits.biprod.inl_fst
@@ -21,8 +22,9 @@ add_to_stacks 09QG CategoryTheory.Limits.kernelBiprodFstIso
 add_to_stacks 09QG CategoryTheory.Limits.cokernelBiproductιIso
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 
@@ -58,3 +60,4 @@ theorem biprod.desc_comp {V W X Y : C} [HasBinaryBiproduct X Y] (f : X ⟶ W) (g
 end Limits
 
 end CategoryTheory
+end Stacks

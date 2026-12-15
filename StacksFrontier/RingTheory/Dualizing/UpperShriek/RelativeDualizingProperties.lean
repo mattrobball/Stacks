@@ -41,9 +41,10 @@ properties involved being invariant under isomorphism.
 * [Stacks Project, Tag 07VI](https://stacks.math.columbia.edu/tag/07VI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -67,7 +68,7 @@ which upper shriek is formed (`StacksDraft.Perfect.isPerfectModule_ulift`), and 
 [Stacks, Tag 07VI].  Noetherianity of `A` is not needed by the proof. -/
 @[stacks 0BZW "(1)(c)"]
 theorem upperShriekFunctor_unit_isIso_derivedHomothety_of_perfect [IsNoetherianRing R]
-    (p : PolynomialPresentation f) (hf : f.Perfect) :
+    (p : PolynomialPresentation f) (hf : (RingHom.Perfect f)) :
     IsIso (derivedHomothety (StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v} A)
       (StacksDraft.DerivedHom.derivedTensorUnit.{u, v} A)
       (StacksDraft.DerivedHom.derivedTensorUnitLeft.{u, v} A)
@@ -129,3 +130,4 @@ theorem isDualizingComplex_derivedExtensionScalars_relativeDualizing_of_flat
 end Dualizing
 
 end
+end Stacks

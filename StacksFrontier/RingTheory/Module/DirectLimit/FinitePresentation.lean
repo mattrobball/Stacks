@@ -292,7 +292,7 @@ ring `A` and with the finiteness hypotheses of 05LI (3) and (1), of which they a
 source's form being `A = R_λ` and the system restricted to `μ ≥ λ`; `φ = φ_μ ⊗ 1_R` is the
 commuting square with the canonical maps `LinearMap.rTensor M (algebraMap (S j) R)`. See the
 module docstring.", ega "IV 8.5.3" "affine case"]
-public theorem exists_finitePresentation_and_baseChange_eq_of_lift_bijective
+public theorem _root_.Stacks.Module.exists_finitePresentation_and_baseChange_eq_of_lift_bijective
     {J : Type w} [Preorder J] [Nonempty J] [IsDirectedOrder J] {A : Type u} [CommRing A]
     {S : J → Type v} [∀ j, CommRing (S j)] [∀ j, Algebra A (S j)]
     (f : ∀ i j, i ≤ j → S i →ₐ[A] S j) [DirectedSystem S fun i j h ↦ ⇑(f i j h)]

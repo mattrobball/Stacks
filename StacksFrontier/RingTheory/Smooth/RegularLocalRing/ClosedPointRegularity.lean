@@ -96,7 +96,7 @@ it.
 
 namespace Stacks.Smooth.ClosedPointRegularity
 
-open TensorProduct IsLocalRing
+open _root_.TensorProduct _root_.IsLocalRing
 
 /-- A `φ`-semilinear additive isomorphism between a `κ`-module and a `κ'`-vector space, along a
 bijection `φ : κ → κ'`, matches their dimensions.
@@ -716,7 +716,7 @@ See the module docstring.",
   sga "1 II 5.3" "alg. closed k, max ideal",
   sga "1 II 5.5" "alg closed k, closed pt",
   sga "1 II 5.9" "k alg closed, closed pt"]
-public theorem Algebra.isSmoothAt_tfae_of_isAlgClosed {k S : Type*} [Field k] [IsAlgClosed k]
+public theorem _root_.Stacks.Algebra.isSmoothAt_tfae_of_isAlgClosed {k S : Type*} [Field k] [IsAlgClosed k]
     [CommRing S] [Algebra k S] [Algebra.FiniteType k S] (𝔪 : Ideal S) [𝔪.IsMaximal]
     (Sₘ : Type*) [CommRing Sₘ] [Algebra S Sₘ] [IsLocalization.AtPrime Sₘ 𝔪] :
     List.TFAE

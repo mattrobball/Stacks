@@ -85,15 +85,17 @@ registered at `AlgebraicGeometry.BlowUpDualizing.nonempty_dualizingSheafOverFiel
 * [Stacks Project, Tag 0B4R](https://stacks.math.columbia.edu/tag/0B4R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -103,7 +105,7 @@ tensor inverse of the conormal sheaf is `conormalTensorTwistNegOneIso_unconditio
 isomorphism `ω_E ≅ ω_X|_E(-1)` is the only remaining field. -/
 def exceptionalAdjunctionOfIso (ωX : (blowUpScheme A).Modules)
     (ωE : (exceptionalCurve A).Modules)
-    (e : ωE ≅ curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) :
+    (e : ωE ≅ curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) :
     ExceptionalAdjunction A ωX ωE where
   normal := curveTwistSheaf A (-1)
   isInvertible := inferInstance
@@ -117,7 +119,7 @@ theorem nonempty_exceptionalAdjunction_iff (ωX : (blowUpScheme A).Modules)
     (ωE : (exceptionalCurve A).Modules) :
     Nonempty (ExceptionalAdjunction A ωX ωE) ↔
       Nonempty (ωE ≅ curveTwist A
-        ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) := by
   constructor
   · rintro ⟨D⟩
     have := D.isInvertible
@@ -141,3 +143,4 @@ theorem nonempty_iso_of_exceptionalAdjunction (ωX : (blowUpScheme A).Modules)
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

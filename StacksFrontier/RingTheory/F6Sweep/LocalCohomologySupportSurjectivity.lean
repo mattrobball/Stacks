@@ -57,7 +57,7 @@ transformation, which is `smallLocalizationNatTrans` here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open Dualizing.Coreflection
+open _root_.Stacks.Dualizing.Coreflection
 open scoped TensorProduct ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -276,7 +276,7 @@ end SmallLocalization
 section CoreflectionTransport
 
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 private lemma fiber_hom_bijective
     {C : Type*} [Category C] [Preadditive C] [HasZeroObject C]
@@ -959,7 +959,7 @@ private theorem localized_localCohomology_subsingleton
 section EnlargeSupport
 
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] smallLocalizationUnit_isLocalizedModule
   smallLocalizationFunctor_additive smallLocalizationFunctor_preservesFiniteLimits

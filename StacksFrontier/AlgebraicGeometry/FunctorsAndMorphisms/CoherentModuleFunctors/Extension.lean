@@ -59,39 +59,41 @@ preservation is stated explicitly for filtered diagrams in that universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 
 universe u
 
 namespace AlgebraicGeometry.CoherentModuleFunctors
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inclusion of the coherent modules -/
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` of the coherent `𝒪_X`-modules into the quasi-coherent
 ones, available because a coherent module is quasi-coherent. -/
-def coherentToQuasicoherent (X : Scheme.{u}) :
+def coherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     CoherentModules X.ringCatSheaf ⥤
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
   ObjectProperty.ιOfLE fun M hM =>
-    have : M.IsCoherent := hM
+    have : (Root.SheafOfModules.IsCoherent M) := hM
     isQuasicoherent_of_isCoherent M
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` is full. -/
-instance full_coherentToQuasicoherent (X : Scheme.{u}) :
+instance full_coherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     (coherentToQuasicoherent X).Full :=
   ObjectProperty.full_ιOfLE _
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` is faithful. -/
-instance faithful_coherentToQuasicoherent (X : Scheme.{u}) :
+instance faithful_coherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     (coherentToQuasicoherent X).Faithful :=
   ObjectProperty.faithful_ιOfLE _
 
 /-- Coherence, read as a property of objects of the category `QCoh(𝒪_X)` of quasi-coherent
 `𝒪_X`-modules. -/
-abbrev coherentProperty (X : Scheme.{u}) :
+abbrev coherentProperty (X : AlgebraicGeometry.Scheme.{u}) :
     ObjectProperty (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
-  fun M => M.obj.IsCoherent
+  fun M => (Root.SheafOfModules.IsCoherent M.obj)
 
 /-! ### Finite presentability of the coherent modules -/
 
@@ -118,7 +120,7 @@ private lemma isFinitelyPresentable_fullSubcategory {C : Type (u + 1)} [Category
 
 /-- The inclusion of the quasi-coherent `𝒪_X`-modules into all `𝒪_X`-modules commutes with
 filtered colimits, being a left adjoint. -/
-lemma preservesFilteredColimitsOfSize_quasicoherentι (X : Scheme.{u}) :
+lemma preservesFilteredColimitsOfSize_quasicoherentι (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFilteredColimitsOfSize.{u, u}
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι := by
   have := quasicoherentInclusion_isLeftAdjoint X
@@ -126,16 +128,16 @@ lemma preservesFilteredColimitsOfSize_quasicoherentι (X : Scheme.{u}) :
 
 /-- On a Noetherian scheme every open has a cofinal system of finite open coverings with
 quasi-compact pairwise intersections. -/
-private lemma hasFiniteCompactCofinalCovers_top (X : Scheme.{u}) [IsNoetherian X] :
+private lemma hasFiniteCompactCofinalCovers_top (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     DirectedColimitOfSheaves.HasFiniteCompactCofinalCovers (X := (X : TopCat.{u})) ⊤ :=
   hasFiniteCompactCofinalCovers_of_isCompact ⊤
-    (inferInstance : IsNoetherian X).toCompactSpace.isCompact_univ
+    (inferInstance : AlgebraicGeometry.IsNoetherian X).toCompactSpace.isCompact_univ
 
 /-- On a Noetherian scheme a coherent `𝒪_X`-module is a finitely presentable object of all
 `𝒪_X`-modules: it is of finite presentation, and morphisms out of a module of finite
 presentation commute with filtered colimits. -/
-lemma isFinitelyPresentable_of_isCoherent_obj (X : Scheme.{u}) [IsNoetherian X]
-    (M : SheafOfModules.{u} X.ringCatSheaf) (hM : M.IsCoherent) :
+lemma isFinitelyPresentable_of_isCoherent_obj (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (M : SheafOfModules.{u} X.ringCatSheaf) (hM : (Root.SheafOfModules.IsCoherent M)) :
     IsFinitelyPresentable.{u} M := by
   have : M.IsFinitePresentation := isFinitePresentation_of_isCoherent M
   refine isFinitelyPresentable_iff_preservesFilteredColimitsOfSize.mpr ⟨fun J _ _ => ?_⟩
@@ -144,9 +146,9 @@ lemma isFinitelyPresentable_of_isCoherent_obj (X : Scheme.{u}) [IsNoetherian X]
 
 /-- **On a Noetherian scheme a coherent module is a finitely presentable object of
 `QCoh(𝒪_X)`.** -/
-lemma isFinitelyPresentable_of_isCoherent (X : Scheme.{u}) [IsNoetherian X]
+lemma isFinitelyPresentable_of_isCoherent (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (M : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
-    (hM : M.obj.IsCoherent) : IsFinitelyPresentable.{u} M :=
+    (hM : (Root.SheafOfModules.IsCoherent M.obj)) : IsFinitelyPresentable.{u} M :=
   have := preservesFilteredColimitsOfSize_quasicoherentι X
   isFinitelyPresentable_fullSubcategory M (isFinitelyPresentable_of_isCoherent_obj X M.obj hM)
 
@@ -154,7 +156,7 @@ lemma isFinitelyPresentable_of_isCoherent (X : Scheme.{u}) [IsNoetherian X]
 
 /-- The coherent objects of `QCoh(𝒪_X)` are the coherent `𝒪_X`-modules: both sides are the
 coherent `𝒪_X`-modules with all `𝒪_X`-module morphisms between them. -/
-def coherentSubcategoryEquivalence (X : Scheme.{u}) :
+def coherentSubcategoryEquivalence (X : AlgebraicGeometry.Scheme.{u}) :
     (coherentProperty X).FullSubcategory ≌
       CoherentModules X.ringCatSheaf where
   functor :=
@@ -171,7 +173,7 @@ def coherentSubcategoryEquivalence (X : Scheme.{u}) :
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` is the inclusion of the coherent objects of
 `QCoh(𝒪_X)` read through `coherentSubcategoryEquivalence`. -/
-def coherentSubcategoryInclusionIso (X : Scheme.{u}) :
+def coherentSubcategoryInclusionIso (X : AlgebraicGeometry.Scheme.{u}) :
     coherentToQuasicoherent X ≅
       (coherentSubcategoryEquivalence X).inverse ⋙ (coherentProperty X).ι :=
   NatIso.ofComponents
@@ -181,7 +183,7 @@ def coherentSubcategoryInclusionIso (X : Scheme.{u}) :
 
 /-- The inclusion of the coherent objects of `QCoh(𝒪_X)` is the inclusion
 `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` read through `coherentSubcategoryEquivalence`. -/
-def coherentSubcategoryForwardIso (X : Scheme.{u}) :
+def coherentSubcategoryForwardIso (X : AlgebraicGeometry.Scheme.{u}) :
     (coherentSubcategoryEquivalence X).functor ⋙ coherentToQuasicoherent X ≅
       (coherentProperty X).ι :=
   NatIso.ofComponents
@@ -193,24 +195,24 @@ def coherentSubcategoryForwardIso (X : Scheme.{u}) :
 /-- On a locally Noetherian scheme the coherent objects of `QCoh(𝒪_X)` form an essentially small
 category: a coherent module is of finite type, and the modules of finite type on a ringed space
 have only a set of isomorphism classes. -/
-lemma essentiallySmall_coherentProperty (X : Scheme.{u}) [IsLocallyNoetherian X] :
+lemma essentiallySmall_coherentProperty (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     EssentiallySmall.{u} (coherentProperty X).FullSubcategory := by
   have hft : ObjectProperty.EssentiallySmall.{u}
       (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsFiniteType) :=
     Stacks.SheafOfModules.essentiallySmall_isFiniteType
       X.toLocallyRingedSpace.toRingedSpace
-  have hle : (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent) ≤
+  have hle : (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) ≤
       fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsFiniteType := by
     intro M hM
     have h := ((Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae X M).out 1 2).mp hM
     exact h.2
   have hcoh : ObjectProperty.EssentiallySmall.{u}
-      (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent) :=
+      (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) :=
     ObjectProperty.EssentiallySmall.of_le hle
   have hCoh : EssentiallySmall.{u} (CoherentModules X.ringCatSheaf) := by
     change EssentiallySmall.{u}
       (ObjectProperty.FullSubcategory
-        (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent))
+        (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)))
     infer_instance
   exact (essentiallySmall_congr (coherentSubcategoryEquivalence X)).2 hCoh
 
@@ -219,7 +221,7 @@ lemma essentiallySmall_coherentProperty (X : Scheme.{u}) [IsLocallyNoetherian X]
 /-- **On a Noetherian scheme every quasi-coherent module is a filtered colimit of coherent
 modules**: it is the filtered colimit of its quasi-coherent submodules of finite type, and on a
 Noetherian scheme those are coherent. -/
-lemma coherentProperty_ind (X : Scheme.{u}) [IsNoetherian X]
+lemma coherentProperty_ind (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (M : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (coherentProperty X).ind.{u} M := by
   let M₀ : X.Modules := M.obj
@@ -240,7 +242,7 @@ lemma coherentProperty_ind (X : Scheme.{u}) [IsNoetherian X]
   let D : J ⥤ (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).lift D₀
       fun j => (e.inverse.obj j).property.1
-  have hcoh (j : J) : (D.obj j).obj.IsCoherent :=
+  have hcoh (j : J) : (Root.SheafOfModules.IsCoherent (D.obj j).obj) :=
     ((Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae X (D₀.obj j)).out 2 1).mp
       (e.inverse.obj j).property
   let c : Cocone D :=
@@ -259,7 +261,7 @@ lemma coherentProperty_ind (X : Scheme.{u}) [IsNoetherian X]
 
 /-- A filtered-colimit-preserving extension to the quasi-coherent modules of a functor between
 categories of coherent modules. -/
-structure FilteredColimitExtension (X Y : Scheme.{u})
+structure FilteredColimitExtension (X Y : AlgebraicGeometry.Scheme.{u})
     (F : CoherentModules X.ringCatSheaf ⥤
       CoherentModules Y.ringCatSheaf) where
   /-- The extended functor on quasi-coherent modules. -/
@@ -272,7 +274,7 @@ structure FilteredColimitExtension (X Y : Scheme.{u})
   iso : coherentToQuasicoherent X ⋙ functor ≅ F ⋙ coherentToQuasicoherent Y
 
 /-- The functor underlying an extension preserves filtered colimits. -/
-instance FilteredColimitExtension.instPreservesFilteredColimitsOfSize {X Y : Scheme.{u}}
+instance FilteredColimitExtension.instPreservesFilteredColimitsOfSize {X Y : AlgebraicGeometry.Scheme.{u}}
     {F : CoherentModules X.ringCatSheaf ⥤
       CoherentModules Y.ringCatSheaf}
     (E : FilteredColimitExtension X Y F) :
@@ -281,7 +283,7 @@ instance FilteredColimitExtension.instPreservesFilteredColimitsOfSize {X Y : Sch
 
 section Uniqueness
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
   {F : CoherentModules X.ringCatSheaf ⥤
     CoherentModules Y.ringCatSheaf}
 
@@ -317,7 +319,7 @@ private lemma natTrans_app_eq_of_iso {C D : Type*} [Category C] [Category D]
 
 /-- The identification of a coherent module, included into `QCoh(𝒪_X)`, with the corresponding
 coherent object of `QCoh(𝒪_X)`. -/
-private def coherentCounitIso (X : Scheme.{u}) (M : CoherentModules X.ringCatSheaf) :
+private def coherentCounitIso (X : AlgebraicGeometry.Scheme.{u}) (M : CoherentModules X.ringCatSheaf) :
     (coherentProperty X).ι.obj ((coherentSubcategoryEquivalence X).inverse.obj M) ≅
       (coherentToQuasicoherent X).obj M :=
   ((coherentSubcategoryForwardIso X).app
@@ -386,7 +388,7 @@ end Uniqueness
 the coherent modules on a scheme extends to a functor on quasi-coherent modules which commutes
 with filtered colimits. -/
 @[stacks 0FZL "extension"]
-noncomputable def filteredColimitExtension (X Y : Scheme.{u}) [IsNoetherian X]
+noncomputable def filteredColimitExtension (X Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (F : CoherentModules X.ringCatSheaf ⥤
       CoherentModules Y.ringCatSheaf) :
     FilteredColimitExtension X Y F := by
@@ -396,7 +398,7 @@ noncomputable def filteredColimitExtension (X Y : Scheme.{u}) [IsNoetherian X]
       ObjectProperty.isFinitelyPresentable.{u}
         (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
     fun M hM => isFinitelyPresentable_of_isCoherent X M hM
-  have hExt := ObjectProperty.exists_extension_of_preservesFilteredColimits
+  have hExt := CategoryTheory.ObjectProperty.exists_extension_of_preservesFilteredColimits
     (coherentProperty X) hcompact (coherentProperty_ind X)
     ((coherentSubcategoryEquivalence X).functor ⋙ (F ⋙ coherentToQuasicoherent Y))
   exact ⟨Classical.choose hExt, (Classical.choose_spec hExt).1,
@@ -413,7 +415,7 @@ noncomputable def filteredColimitExtension (X Y : Scheme.{u}) [IsNoetherian X]
 unique natural isomorphism compatible with their specified identifications on the coherent
 modules. -/
 @[stacks 0FZL "extension"]
-theorem FilteredColimitExtension.existsUnique_iso {X Y : Scheme.{u}} [IsNoetherian X]
+theorem FilteredColimitExtension.existsUnique_iso {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {F : CoherentModules X.ringCatSheaf ⥤
       CoherentModules Y.ringCatSheaf}
     (E₁ E₂ : FilteredColimitExtension X Y F) :
@@ -427,10 +429,11 @@ theorem FilteredColimitExtension.existsUnique_iso {X Y : Scheme.{u}} [IsNoetheri
         (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
     fun M hM => isFinitelyPresentable_of_isCoherent X M hM
   obtain ⟨e, he, hu⟩ :=
-    ObjectProperty.existsUnique_iso_of_preservesFilteredColimits
+    CategoryTheory.ObjectProperty.existsUnique_iso_of_preservesFilteredColimits
       (coherentProperty X) hcompact (coherentProperty_ind X)
       E₁.functor E₂.functor (restrictionIso E₁) (restrictionIso E₂)
   exact ⟨e, whiskerLeft_coherentToQuasicoherent_of_whiskerLeft_ι E₁ E₂ e he, fun e' he' =>
     hu e' (whiskerLeft_ι_of_whiskerLeft_coherentToQuasicoherent E₁ E₂ e' he')⟩
 
 end AlgebraicGeometry.CoherentModuleFunctors
+end Stacks

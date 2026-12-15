@@ -96,7 +96,7 @@ theorem topologicalKrullDim_ne_bot_and_ne_top {K : Type u} [Field K] {Y : Scheme
     (sY : Y ⟶ Spec (.of K)) [LocallyOfFiniteType sY] [QuasiCompact sY] (y : Y) :
     topologicalKrullDim Y ≠ ⊥ ∧ topologicalKrullDim Y ≠ ⊤ := by
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace sY
-  refine ⟨fun h => ?_, topologicalKrullDim_ne_top_of_locallyOfFiniteType K sY⟩
+  refine ⟨fun h => ?_, AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType K sY⟩
   exact ((topologicalKrullDim_eq_bot_iff_isEmpty _).1 h).false y
 
 /-- An open immersion `U ⟶ X` of schemes of finite type over a field is quasi-compact: `X` is
@@ -107,7 +107,7 @@ theorem quasiCompact_of_finiteType {K : Type u} [Field K] {X U : Scheme.{u}}
     [LocallyOfFiniteType sX] [QuasiCompact sX] [QuasiCompact sU] : QuasiCompact j := by
   have := LocallyOfFiniteType.isLocallyNoetherian sX
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : QuasiCompact (j ≫ sX) := hj ▸ inferInstance
   exact QuasiCompact.of_comp j sX
 
@@ -129,7 +129,7 @@ theorem trdeg_residueField_pos_of_not_isClosed (k : Type u) [Field k] (X : Schem
   let : Algebra k (X.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   refine pos_iff_ne_zero.2 fun h0 =>
-    hx (isClosed_singleton_of_natTrdegResidueField_eq_zero k X f x ?_)
+    hx (AlgebraicGeometry.isClosed_singleton_of_natTrdegResidueField_eq_zero k X f x ?_)
   change Cardinal.toNat (Algebra.trdeg k (X.residueField x)) = 0
   rw [h0]
   simp
@@ -169,8 +169,8 @@ theorem isIso_higherBaseChangeMapAb_of_isPullback_of_productSquare {L : Type u} 
     (H : IsIso ((higherBaseChangeMapAb (q sX₁ sY₁) j₁ (h sX₁ sU₁ sY₁ j₁ hj₁) (p sU₁ sY₁)
       (h_comp_q sX₁ sU₁ sY₁ j₁ hj₁) i).app G)) :
     IsIso ((higherBaseChangeMapAb fP j₁ hQP eQ w i).app G) := by
-  let φ : P ≅ pullback sY₁ sX₁ := hP.flip.isoPullback
-  let ψ : Q ≅ pullback sY₁ sU₁ := hQ.flip.isoPullback
+  let φ : P ≅ Limits.pullback sY₁ sX₁ := hP.flip.isoPullback
+  let ψ : Q ≅ Limits.pullback sY₁ sU₁ := hQ.flip.isoPullback
   have hφψ : hQP ≫ φ.hom = ψ.hom ≫ h sX₁ sU₁ sY₁ j₁ hj₁ := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, IsPullback.isoPullback_hom_fst, hr, Category.assoc, h_comp_fst,
@@ -185,7 +185,7 @@ theorem isIso_higherBaseChangeMapAb_of_isPullback_of_productSquare {L : Type u} 
 /-- If the image of a geometric point `z̄` in `S` is not closed, neither is the image of the
 closed point of the residue field of `z̄ ⟶ W ⟶ S`. -/
 private theorem not_isClosed_closedPoint_map_of_not_isClosed {W S : Scheme.{u}} (g : W ⟶ S)
-    (z : GeometricPoint W) (hz : ¬ IsClosed ({g (z.hom default)} : Set S)) :
+    (z : AlgebraicGeometry.GeometricPoint W) (hz : ¬ IsClosed ({g (z.hom default)} : Set S)) :
     ¬ IsClosed ({(z.map g).hom (IsLocalRing.closedPoint (z.map g).residueField)} : Set S) := by
   have e : (z.map g).hom (IsLocalRing.closedPoint (z.map g).residueField) =
       g (z.hom default) :=
@@ -235,23 +235,23 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_snd_of_lt
     (hd : topologicalKrullDim X + topologicalKrullDim Y ≤ d) {n : ℤ} (hn : IsUnit (n : K))
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0) (i : ℕ)
-    (z : GeometricPoint (pullback sY sX))
+    (z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX))
     (hz : ¬ IsClosed ({pullback.snd sY sX (z.hom default)} : Set X)) :
     IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
       (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)) := by
   have : QuasiCompact j := quasiCompact_of_finiteType sX sU j hj
   have : QuasiSeparated j := quasiSeparated_of_isOpenImmersion j
-  obtain ⟨B, hS⟩ := BigEtaleSite.exists_contains X
+  obtain ⟨B, hS⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains X
   have hz' := not_isClosed_closedPoint_map_of_not_isClosed _ z hz
   obtain ⟨L, _, _, _, I, _, _, _, D, π, gL, pc, ⟨hlim⟩, hπ, haffD, haffmap, hft, hcompat, hdim⟩ :=
-    exists_isLimit_strictHenselization_of_topologicalKrullDim_lt B hS sX (z.map (q sX sY))
+    AlgebraicGeometry.exists_isLimit_strictHenselization_of_topologicalKrullDim_lt B hS sX (z.map (q sX sY))
       (trdeg_residueField_pos_of_not_isClosed K X sX _ hz')
   have : ∀ {i i' : Iᵒᵖ} (a : i ⟶ i'), IsAffineHom (D.map a) := fun a => haffmap a
-  set x' := strictHenselizationToBase B X hS (z.map (q sX sY)) with hx'
+  set x' := AlgebraicGeometry.strictHenselizationToBase B X hS (z.map (q sX sY)) with hx'
   have hYd := topologicalKrullDim_ne_bot_and_ne_top sY (pullback.fst sY sX (z.hom default))
-  have hYL : topologicalKrullDim (pullback (extensionMap K L) sY : Scheme.{u}) =
+  have hYL : topologicalKrullDim (Limits.pullback (extensionMap K L) sY : Scheme.{u}) =
       topologicalKrullDim Y :=
-    topologicalKrullDim_baseChange K L (pullback.snd (extensionMap K L) sY)
+    AlgebraicGeometry.topologicalKrullDim_baseChange K L (pullback.snd (extensionMap K L) sY)
       (pullback.fst (extensionMap K L) sY) sY (IsPullback.of_hasPullback _ sY).flip
   have hnL : IsUnit (n : L) := by simpa using hn.map (algebraMap K L)
   refine isIso_stalk_higherBaseChangeMapAb_of_strictHenselization_right sX sU sY j hj B hS i hn
@@ -285,9 +285,9 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_snd_of_lt
         sY := by
     rw [Category.assoc, Category.assoc, hcompat i']
     exact pullback.condition
-  let rP : (productLevels D π sX sY).obj i' ⟶ pullback (extensionMap K L) sY :=
+  let rP : (productLevels D π sX sY).obj i' ⟶ Limits.pullback (extensionMap K L) sY :=
     pullback.lift _ _ hc₁
-  let rQ : (openProductLevels D π j sX sY).obj i' ⟶ pullback (extensionMap K L) sY :=
+  let rQ : (openProductLevels D π j sX sY).obj i' ⟶ Limits.pullback (extensionMap K L) sY :=
     pullback.lift _ _ hc₂
   have sP : IsPullback (rP ≫ pullback.snd (extensionMap K L) sY)
       ((productLevelsProjection D π sX sY).app i') sY (gL.app i' ≫ extensionMap K L) := by
@@ -320,7 +320,7 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_snd_of_lt
   refine isIso_higherBaseChangeMapAb_of_isPullback_of_productSquare (gL.app i')
     (j₁ ≫ gL.app i') (pullback.fst (extensionMap K L) sY) j₁ rfl _ rP hP _ rQ hQ' _
     (isPullback_level D π j sX sY i').w hr i _ ?_
-  refine IH L (D.obj i') _ (pullback (extensionMap K L) sY) (gL.app i') (j₁ ≫ gL.app i')
+  refine IH L (D.obj i') _ (Limits.pullback (extensionMap K L) sY) (gL.app i') (j₁ ≫ gL.app i')
     (pullback.fst (extensionMap K L) sY) j₁ rfl ?_ n hnL _
     (zsmul_etaleAbelianInverseImage_eq_zero _ 𝓕 n h𝓕) i
   rw [hYL]
@@ -346,23 +346,23 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_fst_of_lt
     (hd : topologicalKrullDim X + topologicalKrullDim Y ≤ d) {n : ℤ} (hn : IsUnit (n : K))
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0) (i : ℕ)
-    (z : GeometricPoint (pullback sY sX))
+    (z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX))
     (hz : ¬ IsClosed ({pullback.fst sY sX (z.hom default)} : Set Y)) :
     IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
       (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)) := by
   have : QuasiCompact j := quasiCompact_of_finiteType sX sU j hj
   have : QuasiSeparated j := quasiSeparated_of_isOpenImmersion j
-  obtain ⟨B, hS⟩ := BigEtaleSite.exists_contains Y
+  obtain ⟨B, hS⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains Y
   have hz' := not_isClosed_closedPoint_map_of_not_isClosed _ z hz
   obtain ⟨L, _, _, _, I, _, _, _, D, π, gL, pc, ⟨hlim⟩, hπ, haffD, haffmap, hft, hcompat, hdim⟩ :=
-    exists_isLimit_strictHenselization_of_topologicalKrullDim_lt B hS sY
+    AlgebraicGeometry.exists_isLimit_strictHenselization_of_topologicalKrullDim_lt B hS sY
       (z.map (pullback.fst sY sX)) (trdeg_residueField_pos_of_not_isClosed K Y sY _ hz')
   have : ∀ {i i' : Iᵒᵖ} (a : i ⟶ i'), IsAffineHom (D.map a) := fun a => haffmap a
-  set b := strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) with hb
+  set b := AlgebraicGeometry.strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) with hb
   have hXd := topologicalKrullDim_ne_bot_and_ne_top sX (pullback.snd sY sX (z.hom default))
-  have hXL : topologicalKrullDim (pullback (extensionMap K L) sX : Scheme.{u}) =
+  have hXL : topologicalKrullDim (Limits.pullback (extensionMap K L) sX : Scheme.{u}) =
       topologicalKrullDim X :=
-    topologicalKrullDim_baseChange K L (pullback.snd (extensionMap K L) sX)
+    AlgebraicGeometry.topologicalKrullDim_baseChange K L (pullback.snd (extensionMap K L) sX)
       (pullback.fst (extensionMap K L) sX) sX (IsPullback.of_hasPullback _ sX).flip
   have hnL : IsUnit (n : L) := by simpa using hn.map (algebraMap K L)
   refine isIso_stalk_higherBaseChangeMapAb_of_strictHenselization_left sX sU sY j hj B hS i hn
@@ -378,7 +378,7 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_fst_of_lt
     quasiSeparated_of_isOpenImmersion _
   -- the structure morphism `Y' ⟶ Spec L`
   let i₀ : Iᵒᵖ := op (Classical.arbitrary I)
-  let gY : strictHenselization B Y hS (z.map (pullback.fst sY sX)) ⟶ Spec (.of L) :=
+  let gY : AlgebraicGeometry.strictHenselization B Y hS (z.map (pullback.fst sY sX)) ⟶ Spec (.of L) :=
     pc.app i₀ ≫ gL.app i₀
   have hkey : ∀ {k i' : Iᵒᵖ} (f : k ⟶ i'), pc.app i' ≫ gL.app i' = pc.app k ≫ gL.app k :=
     fun {k i'} f => by
@@ -396,8 +396,8 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_fst_of_lt
       (extensionOpen K L sX sU j hj ≫ pullback.fst (extensionMap K L) sX) := by
     rw [extensionOpen_fst]
     exact IsPullback.of_hasPullback _ _
-  let hL : pullback gY (pullback.fst (extensionMap K L) sU) ⟶
-      pullback gY (pullback.fst (extensionMap K L) sX) :=
+  let hL : Limits.pullback gY (pullback.fst (extensionMap K L) sU) ⟶
+      Limits.pullback gY (pullback.fst (extensionMap K L) sX) :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ extensionOpen K L sX sU j hj) (by
       rw [Category.assoc, extensionOpen_fst]
       exact pullback.condition)
@@ -410,8 +410,8 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_fst_of_lt
     (pullback.fst gY _) (pullback.snd gY _) hQ hL (pullback.lift_fst _ _ _) hhLr i
     ((smallEtalePullbackAb (pullback.snd (extensionMap K L) sU)).obj 𝓕) fun i' => by
       -- every object and morphism of the level is spelled as the level spells it
-      let XL₁ := ((Functor.const Iᵒᵖ).obj (pullback (extensionMap K L) sX)).obj i'
-      let UL₁ := ((Functor.const Iᵒᵖ).obj (pullback (extensionMap K L) sU)).obj i'
+      let XL₁ := ((Functor.const Iᵒᵖ).obj (Limits.pullback (extensionMap K L) sX)).obj i'
+      let UL₁ := ((Functor.const Iᵒᵖ).obj (Limits.pullback (extensionMap K L) sU)).obj i'
       let sXL₁ : XL₁ ⟶ Spec (.of L) := pullback.fst (extensionMap K L) sX
       let sUL₁ : UL₁ ⟶ Spec (.of L) := pullback.fst (extensionMap K L) sU
       let jL₁ := ((Functor.const Iᵒᵖ).map (extensionOpen K L sX sU j hj)).app i'
@@ -449,7 +449,7 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_fst_of_lt
           (pullback.fst (extensionMap K L) sX) i') i _ ?_
       refine IH L XL₁ UL₁ (D.obj i') sXL₁ sUL₁ (gL.app i') jL₁ hj₁ ?_ n hnL _
         (SmoothBaseChange.zsmul_pullbackAb_eq_zero _ 𝓕 n h𝓕) i
-      change topologicalKrullDim (pullback (extensionMap K L) sX : Scheme.{u}) +
+      change topologicalKrullDim (Limits.pullback (extensionMap K L) sX : Scheme.{u}) +
         topologicalKrullDim (D.obj i') < d
       rw [hXL, add_comm]
       exact (withBotENat_add_lt_add_right (hdim i') hXd.1 hXd.2).trans_le
@@ -505,7 +505,7 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_not_isClosed_of_lt
     (hd : topologicalKrullDim X + topologicalKrullDim Y ≤ d) {n : ℤ} (hn : IsUnit (n : K))
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0) (i : ℕ)
-    (z : GeometricPoint (pullback sY sX)) (hz : ¬ IsClosed ({z.hom default} : Set _)) :
+    (z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX)) (hz : ¬ IsClosed ({z.hom default} : Set _)) :
     IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
       (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)) :=
   isIso_stalk_higherBaseChangeMapAb_of_not_isClosed sX sU sY j hj i 𝓕

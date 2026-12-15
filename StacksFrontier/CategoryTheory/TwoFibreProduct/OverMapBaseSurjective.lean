@@ -31,11 +31,13 @@ over a point `u` of `U` when `P` contains every arrow of `R` with source and tar
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -114,3 +116,4 @@ theorem isEquivalence_mapBase_of_surjective {G : T ⥤ ℬ} {F : 𝒜 ⥤ ℬ} {
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

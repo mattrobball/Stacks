@@ -43,32 +43,35 @@ namespace: `X.IsJ2` reads, and there is no clash with the root-level ring condit
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A locally Noetherian scheme `X` is **J-2** if the regular locus of every scheme locally of
 finite type over `X` is open. -/
-@[stacks 07R3] public def IsJ2 (X : Scheme.{u}) [IsLocallyNoetherian X] : Prop :=
-  ∀ (Y : Scheme.{u}) (f : Y ⟶ X) [LocallyOfFiniteType f], IsOpen (regularLocus Y)
+@[stacks 07R3] public def IsJ2 (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] : Prop :=
+  ∀ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f], IsOpen (regularLocus Y)
 
 /-- The defining universal property of a J-2 scheme. -/
-public theorem isJ2_iff (X : Scheme.{u}) [IsLocallyNoetherian X] :
+public theorem isJ2_iff (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     IsJ2 X ↔
-      ∀ (Y : Scheme.{u}) (f : Y ⟶ X) [LocallyOfFiniteType f], IsOpen (regularLocus Y) :=
+      ∀ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f], IsOpen (regularLocus Y) :=
   Iff.rfl
 
 /-- Introduce the J-2 condition by proving that all locally finite type schemes over the base
 have open regular locus. -/
-public theorem IsJ2.mk {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (h : ∀ (Y : Scheme.{u}) (f : Y ⟶ X) [LocallyOfFiniteType f], IsOpen (regularLocus Y)) :
+public theorem IsJ2.mk {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (h : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f], IsOpen (regularLocus Y)) :
     IsJ2 X := h
 
 /-- The regular locus of a scheme locally of finite type over a J-2 scheme is open. -/
-public theorem IsJ2.isOpen_regularLocus {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    (hX : IsJ2 X) (f : Y ⟶ X) [LocallyOfFiniteType f] : IsOpen (regularLocus Y) :=
+public theorem IsJ2.isOpen_regularLocus {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (hX : IsJ2 X) (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] : IsOpen (regularLocus Y) :=
   hX Y f
 
 end AlgebraicGeometry.Scheme
+end Stacks

@@ -52,13 +52,15 @@ No `@[stacks]` attribute is carried: these are tools.
 * [Stacks Project, Tag 00DV](https://stacks.math.columbia.edu/tag/00DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 
@@ -105,6 +107,7 @@ theorem moduleCat_f_eq_zero_of_projective_homology (S : ShortComplex (ModuleCat.
 end CategoryTheory.ShortComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 
@@ -140,11 +143,12 @@ theorem moduleCat_d_eq_zero_of_projective_homology (F : CochainComplex (ModuleCa
         Projective.of_iso (F.homologyIsoSc' i (i + 1) (i + 1 + 1) (by simp) (by simp))
           inferInstance
       have : Module.Finite A S.X₂ := inferInstanceAs (Module.Finite A (F.X (i + 1)))
-      exact S.moduleCat_f_eq_zero_of_projective_homology (ih (i + 1) (by omega)) (hmin i (i + 1))
+      exact (CategoryTheory.ShortComplex.moduleCat_f_eq_zero_of_projective_homology S (ih (i + 1) (by omega)) (hmin i (i + 1)))
 
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category.{v} C] [Abelian C]
 
@@ -158,7 +162,7 @@ noncomputable abbrev zeroDifferentialHomology (K : CochainComplex C ℤ) : Cocha
 /-- Given a section `s_i` of `Z^i(K) ⟶ H^i(K)` in every degree, the chain map
 `(H^i(K), 0) ⟶ K` choosing the cycles `s_i`. -/
 noncomputable def toOfHomologySections (K : CochainComplex C ℤ)
-    (s : ∀ i, K.homology i ⟶ K.cycles i) : K.zeroDifferentialHomology ⟶ K where
+    (s : ∀ i, K.homology i ⟶ K.cycles i) : (Stacks.CochainComplex.zeroDifferentialHomology K) ⟶ K where
   f i := s i ≫ K.iCycles i
   comm' i j _ := by
     rw [Category.assoc, HomologicalComplex.iCycles_d, comp_zero]
@@ -166,36 +170,37 @@ noncomputable def toOfHomologySections (K : CochainComplex C ℤ)
 
 /-- The degree-`i` component of `toOfHomologySections K s` is `s i ≫ K.iCycles i`. -/
 theorem toOfHomologySections_f (K : CochainComplex C ℤ) (s : ∀ i, K.homology i ⟶ K.cycles i)
-    (i : ℤ) : (K.toOfHomologySections s).f i = s i ≫ K.iCycles i :=
+    (i : ℤ) : ((Stacks.CochainComplex.toOfHomologySections K s)).f i = s i ≫ K.iCycles i :=
   rfl
 
 /-- **A choice of cycle representatives of the cohomology is a quasi-isomorphism**
 `(H^•(K), 0) ⟶ K`. -/
 theorem quasiIso_toOfHomologySections (K : CochainComplex C ℤ)
     (s : ∀ i, K.homology i ⟶ K.cycles i) (hs : ∀ i, s i ≫ K.homologyπ i = 𝟙 _) :
-    QuasiIso (K.toOfHomologySections s) := by
+    QuasiIso ((Stacks.CochainComplex.toOfHomologySections K s)) := by
   rw [quasiIso_iff]
   intro i
   rw [quasiIsoAt_iff_isIso_homologyMap]
-  let H := K.zeroDifferentialHomology
+  let H := (Stacks.CochainComplex.zeroDifferentialHomology K)
   have hπ : IsIso (H.homologyπ i) := H.isIso_homologyπ (i - 1) i (by simp) rfl
   have hι : IsIso (H.iCycles i) := H.isIso_iCycles i (i + 1) (by simp) rfl
-  have hc : HomologicalComplex.cyclesMap (K.toOfHomologySections s) i = H.iCycles i ≫ s i := by
+  have hc : HomologicalComplex.cyclesMap ((Stacks.CochainComplex.toOfHomologySections K s)) i = H.iCycles i ≫ s i := by
     rw [← cancel_mono (K.iCycles i), HomologicalComplex.cyclesMap_i, toOfHomologySections_f,
       Category.assoc]
-  have hcomp : H.homologyπ i ≫ HomologicalComplex.homologyMap (K.toOfHomologySections s) i =
+  have hcomp : H.homologyπ i ≫ HomologicalComplex.homologyMap ((Stacks.CochainComplex.toOfHomologySections K s)) i =
       H.iCycles i := by
     rw [HomologicalComplex.homologyπ_naturality, hc]
     simp only [Category.assoc, hs]
     exact Category.comp_id _
   have : IsIso (H.homologyπ i ≫
-      HomologicalComplex.homologyMap (K.toOfHomologySections s) i) := by
+      HomologicalComplex.homologyMap ((Stacks.CochainComplex.toOfHomologySections K s)) i) := by
     rwa [hcomp]
   exact IsIso.of_isIso_comp_left (H.homologyπ i) _
 
 end CochainComplex
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open scoped ChangeOfRings
 
@@ -288,7 +293,7 @@ theorem exists_minimal_free_complex_iso [IsLocalRing A] [HasDerivedCategory.{w} 
     Module.Finite.equiv (hκX i).some.toLinearEquiv.symm
   have hfinH : ∀ i, Module.Finite (IsLocalRing.ResidueField A)
       ((FibreCycleLift.fibreComplex κ F).homology i) := fun i => by
-    have hle := (FibreCycleLift.fibreComplex κ F).moduleCat_length_homology_le i
+    have hle := (HomologicalComplex.moduleCat_length_homology_le (FibreCycleLift.fibreComplex κ F) i)
     have : IsFiniteLength (IsLocalRing.ResidueField A)
         ((FibreCycleLift.fibreComplex κ F).homology i) := by
       refine Module.length_ne_top_iff.1 (ne_top_of_le_ne_top ?_ hle)
@@ -299,12 +304,12 @@ theorem exists_minimal_free_complex_iso [IsLocalRing A] [HasDerivedCategory.{w} 
       ((isFiniteLength_iff_isNoetherian_isArtinian).1 this).1
     infer_instance
   have hdκ : ∀ i j, (FibreCycleLift.fibreComplex κ F).d i j = 0 :=
-    (FibreCycleLift.fibreComplex κ F).moduleCat_d_eq_zero_of_forall_length_homology_eq
+    (HomologicalComplex.moduleCat_d_eq_zero_of_forall_length_homology_eq (FibreCycleLift.fibreComplex κ F)
       (fun i => by
         rw [Module.length_eq_finrank, Module.length_eq_finrank, hr i,
           (hκX i).some.toLinearEquiv.finrank_eq, ULift.moduleEquiv.finrank_eq,
           Module.finrank_fin_fun])
-      (fun i => by rw [Module.length_eq_finrank]; exact ENat.natCast_ne_top _)
+      (fun i => by rw [Module.length_eq_finrank]; exact ENat.natCast_ne_top _))
   refine ⟨F, b, r, hF, hX, fun i j => ?_, ⟨eM ≪≫ ?_⟩⟩
   · exact LinearMap.range_le_smul_top_of_extendScalars_map_eq_zero (F.d i j)
       (IsLocalRing.maximalIdeal A) (hdκ i j)
@@ -345,10 +350,10 @@ theorem free_finite_homology_of_projective [IsLocalRing A]
   let eH := homologyIsoOfIsoQ eM
   have : ∀ i, Projective (F.homology i) := fun i =>
     Projective.of_iso (eH i).symm inferInstance
-  have hd : ∀ i j, F.d i j = 0 := F.moduleCat_d_eq_zero_of_projective_homology b hmin
+  have hd : ∀ i j, F.d i j = 0 := (Stacks.CochainComplex.moduleCat_d_eq_zero_of_projective_homology F b hmin)
   let e : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj M ≅
       ModuleCat.of A (ULift.{u} (Fin (r i) → A)) :=
-    (eH i).symm ≪≫ F.moduleCatHomologyIsoXOfDEqZero hd i ≪≫ (hX i).some
+    (eH i).symm ≪≫ (Stacks.CochainComplex.moduleCatHomologyIsoXOfDEqZero F hd i) ≪≫ (hX i).some
   exact free_and_finite_of_iso e
 
 /-- **The cohomology of a perfect object over a Noetherian ring is finite**: it is a subquotient
@@ -415,20 +420,22 @@ theorem nonempty_homology_totalDerivedExtensionScalars_iso_of_projective
     Projective.of_iso (eH i).symm inferInstance
   let s : ∀ i, P.homology i ⟶ P.cycles i := fun i => Projective.factorThru (𝟙 _) (P.homologyπ i)
   have hs : ∀ i, s i ≫ P.homologyπ i = 𝟙 _ := fun i => Projective.factorThru_comp _ _
-  let H := P.zeroDifferentialHomology
-  have := P.quasiIso_toOfHomologySections s hs
+  let H := (Stacks.CochainComplex.zeroDifferentialHomology P)
+  have := (Stacks.CochainComplex.quasiIso_toOfHomologySections P s hs)
   have : H.IsStrictlyLE b := (H.isStrictlyLE_iff b).2 fun j hj =>
     ShortComplex.isZero_homology_of_isZero_X₂ _ (P.isZero_of_isStrictlyLE b j hj)
   have : ∀ j, Projective (H.X j) := fun j => inferInstanceAs (Projective (P.homology j))
-  have hdB : ∀ j k, (FibreCycleLift.fibreComplex φ H).d j k = 0 := fun j k => by
-    change (ModuleCat.extendScalars φ).map (H.d j k) = 0
+  let HB : CochainComplex (ModuleCat.{u} B) ℤ := FibreCycleLift.fibreComplex φ H
+  have hdB : ∀ j k, HB.d j k = 0 := fun j k => by
+    change (ModuleCat.extendScalars.{u, u, u} φ).map (H.d j k) = 0
     exact Functor.map_zero _ _ _
+  have eHB : HB.homology i ≅ HB.X i :=
+    Stacks.CochainComplex.moduleCatHomologyIsoXOfDEqZero HB hdB i
   exact ⟨(DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).mapIso
       (D.functor.mapIso
-        (eM ≪≫ (asIso (DerivedCategory.Q.map (P.toOfHomologySections s))).symm)) ≪≫
+        (eM ≪≫ (asIso (DerivedCategory.Q.map ((Stacks.CochainComplex.toOfHomologySections P s)))).symm)) ≪≫
     homologyTotalDerivedExtensionScalarsQIso φ D H b i ≪≫
-    (FibreCycleLift.fibreComplex φ H).moduleCatHomologyIsoXOfDEqZero hdB i ≪≫
-    (ModuleCat.extendScalars φ).mapIso (eH i)⟩
+    eHB ≪≫ (ModuleCat.extendScalars.{u, u, u} φ).mapIso (eH i)⟩
 
 /-- **Projective cohomology stays projective under derived base change.** -/
 theorem projective_homology_totalDerivedExtensionScalars_of_projective
@@ -487,7 +494,7 @@ theorem free_homology_totalDerivedExtensionScalars_of_projective [IsLocalRing A]
   let e' : (DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj (D.functor.obj M) ≅
       (ModuleCat.extendScalars φ).obj (ModuleCat.of A (ULift.{u} (Fin (r i) → A))) :=
     e ≪≫ (ModuleCat.extendScalars φ).mapIso ((eH i).symm ≪≫
-      F.moduleCatHomologyIsoXOfDEqZero (F.moduleCat_d_eq_zero_of_projective_homology b hmin) i ≪≫
+      (Stacks.CochainComplex.moduleCatHomologyIsoXOfDEqZero F ((Stacks.CochainComplex.moduleCat_d_eq_zero_of_projective_homology F b hmin)) i) ≪≫
         (hX i).some)
   let e'' := e' ≪≫ (extendScalars_standard_free_iso.{u, u} φ (r i)).some
   exact free_and_finite_of_iso e''
@@ -511,7 +518,7 @@ theorem nonempty_homology_totalDerivedExtensionScalars_iso_of_flat (hφ : φ.Fla
   have : (ModuleCat.extendScalars.{u, u, u} φ).PreservesHomology := inferInstance
   exact ⟨(DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).mapIso (D.functor.mapIso eM) ≪≫
     homologyTotalDerivedExtensionScalarsQIso φ D P b i ≪≫
-    ((ModuleCat.extendScalars φ).mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) i).app P ≪≫
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (ModuleCat.extendScalars φ) (ComplexShape.up ℤ) i)).app P ≪≫
     (ModuleCat.extendScalars φ).mapIso
       (homologyIsoOfIsoQ eM i)⟩
 
@@ -608,10 +615,10 @@ theorem free_homology_of_forall_quotient_pow
         exact Projective.of_iso
           ((DerivedCategory.homologyFunctor _ i).mapIso ((D k).functor.mapIso eM) ≪≫
             homologyTotalDerivedExtensionScalarsQIso _ (D k) F b i) inferInstance
-      exact Fk.moduleCat_d_eq_zero_of_projective_homology b hminK i j
+      exact (Stacks.CochainComplex.moduleCat_d_eq_zero_of_projective_homology Fk b hminK i j)
   let e : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj M ≅
       ModuleCat.of A (ULift.{u} (Fin (r i) → A)) :=
-    (homologyIsoOfIsoQ eM i).symm ≪≫ F.moduleCatHomologyIsoXOfDEqZero hd i ≪≫ (hX i).some
+    (homologyIsoOfIsoQ eM i).symm ≪≫ (Stacks.CochainComplex.moduleCatHomologyIsoXOfDEqZero F hd i) ≪≫ (hX i).some
   exact free_and_finite_of_iso e
 
 end Noetherian
@@ -619,3 +626,4 @@ end Noetherian
 end StacksDraft.Perfect
 
 end
+end Stacks

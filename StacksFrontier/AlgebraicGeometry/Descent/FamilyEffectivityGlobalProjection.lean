@@ -43,6 +43,7 @@ with the inclusions between those preimages; since the preimages of the affine o
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -50,12 +51,13 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits MorphismOfSchemeFamilies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismOfSchemeFamilies
 
 namespace DescentData
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 section Preimage
 
@@ -86,7 +88,7 @@ lemma restrictBaseObjIso_hom_snd (𝒰 : PreZeroHypercover.{u} S) (D : DescentDa
     (U : S.Opens) (i : 𝒰.I₀) :
     (restrictBaseObjIso 𝒰 D U i).hom ≫ pullback.snd (D.obj i).hom (((𝒰.f i) ⁻¹ᵁ U).ι) =
       (D.obj i).hom ∣_ ((𝒰.f i) ⁻¹ᵁ U) :=
-  (isPullback_morphismRestrict (D.obj i).hom ((𝒰.f i) ⁻¹ᵁ U)).flip.isoPullback_hom_snd
+  (AlgebraicGeometry.isPullback_morphismRestrict (D.obj i).hom ((𝒰.f i) ⁻¹ᵁ U)).flip.isoPullback_hom_snd
 
 /-- The identification of the components with the parts of the datum lying over the opens of the
 base carries the inclusions of those parts to the canonical maps between the components. -/
@@ -96,11 +98,11 @@ lemma homOfLE_comp_restrictBaseObjIso (𝒰 : PreZeroHypercover.{u} S) (D : Desc
         (restrictBaseObjIso 𝒰 D U i).hom =
       (restrictBaseObjIso 𝒰 D V i).hom ≫ restrictBaseObjMap 𝒰 D h i := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, restrictBaseObjIso_hom_fst, Scheme.homOfLE_ι, Category.assoc,
+  · rw [Category.assoc, restrictBaseObjIso_hom_fst, AlgebraicGeometry.Scheme.homOfLE_ι, Category.assoc,
       restrictBaseObjMap_fst, restrictBaseObjIso_hom_fst]
   · rw [Category.assoc, restrictBaseObjIso_hom_snd, Category.assoc, restrictBaseObjMap_snd,
       restrictBaseObjIso_hom_snd_assoc]
-    exact (morphismRestrict_homOfLE (D.obj i).hom ((𝒰.f i) ⁻¹ᵁ V) ((𝒰.f i) ⁻¹ᵁ U)
+    exact (AlgebraicGeometry.morphismRestrict_homOfLE (D.obj i).hom ((𝒰.f i) ⁻¹ᵁ V) ((𝒰.f i) ⁻¹ᵁ U)
       ((𝒰.f i).preimage_mono h)).symm
 
 end Preimage
@@ -111,10 +113,10 @@ attribute [local implicit_reducible] MorphismOfSchemeFamilies.ofRestrictBase
   MorphismOfSchemeFamilies.pulledBackDatum
 
 variable {𝒰 : PreZeroHypercover.{u} S}
-  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
+  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
   (hD : ∀ U : S.affineOpens, ((MorphismOfSchemeFamilies.pullbackFunctor
     (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U.val)).functor.obj D).IsFamilyEffective)
-  {X : Scheme.{u}}
+  {X : AlgebraicGeometry.Scheme.{u}}
   (c : ∀ U : S.affineOpens, (affineChart D hD U).base.left ⟶ X)
   (hcres : ∀ {V U : S.affineOpens} (h : V.val ≤ U.val), res h𝒰 D hD h ≫ c U = c V)
 
@@ -145,3 +147,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

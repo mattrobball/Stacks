@@ -92,7 +92,7 @@ namespace AlgebraicGeometry
 
 /-- Equal morphisms of schemes have the same map on sections over an open, after the transport
 along the equality of the two preimages of that open. -/
-theorem app_comp_eqToHom_of_eq {A B : Scheme.{u}} {f g : A ⟶ B} (h : f = g) (U : B.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.app_comp_eqToHom_of_eq {A B : Scheme.{u}} {f g : A ⟶ B} (h : f = g) (U : B.Opens) :
     f.app U ≫ eqToHom (congrArg (fun V : A.Opens ↦ Γ(A, V))
         (congrArg (fun φ : A ⟶ B ↦ φ ⁻¹ᵁ U) h)) =
       g.app U := by
@@ -101,7 +101,7 @@ theorem app_comp_eqToHom_of_eq {A B : Scheme.{u}} {f g : A ⟶ B} (h : f = g) (U
 
 /-- The map on sections of a morphism of schemes commutes with the transport along an equality
 of opens of its target. -/
-theorem eqToHom_comp_app {A B : Scheme.{u}} (f : A ⟶ B) {V W : B.Opens} (e : V = W) :
+theorem _root_.Stacks.AlgebraicGeometry.eqToHom_comp_app {A B : Scheme.{u}} (f : A ⟶ B) {V W : B.Opens} (e : V = W) :
     eqToHom (congrArg (fun T : B.Opens ↦ Γ(B, T)) e) ≫ f.app W =
       f.app V ≫ eqToHom (congrArg (fun T : B.Opens ↦ Γ(A, f ⁻¹ᵁ T)) e) := by
   subst e
@@ -111,10 +111,10 @@ theorem eqToHom_comp_app {A B : Scheme.{u}} (f : A ⟶ B) {V W : B.Opens} (e : V
 
 /-- For a quasi-compact quasi-separated scheme the canonical morphism to the spectrum of its
 global functions is an isomorphism on the sections over every open. -/
-theorem isIso_app_toSpecΓ (Z : Scheme.{u}) [CompactSpace Z] [QuasiSeparatedSpace Z]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_app_toSpecΓ (Z : Scheme.{u}) [CompactSpace Z] [QuasiSeparatedSpace Z]
     (V : (Spec Γ(Z, ⊤)).Opens) : IsIso (Z.toSpecΓ.app V) := by
-  have h := isIso_hom_app_of_isIso_sheafHom
-    (isIso_toRingCatSheafHom_toSpecΓ (Z := Z)) (op V)
+  have h := Stacks.AlgebraicGeometry.isIso_hom_app_of_isIso_sheafHom
+    (Stacks.AlgebraicGeometry.isIso_toRingCatSheafHom_toSpecΓ (Z := Z)) (op V)
   have : (forget₂ CommRingCat.{u} RingCat.{u}).ReflectsIsomorphisms :=
     CategoryTheory.reflectsIsomorphisms_forget₂ _ _
   exact (isIso_iff_of_reflects_iso (Z.toSpecΓ.app V)
@@ -123,9 +123,9 @@ theorem isIso_app_toSpecΓ (Z : Scheme.{u}) [CompactSpace Z] [QuasiSeparatedSpac
 /-- A morphism of schemes which is an isomorphism on the sections over every open of its target
 has invertible comparison map from the structure sheaf of the target to the direct image of the
 structure sheaf of the source. -/
-theorem isIso_structureSheafToPushforward_of_forall_isIso_app {X P : Scheme.{u}} (f : X ⟶ P)
-    (h : ∀ U : P.Opens, IsIso (f.app U)) : IsIso (structureSheafToPushforward f) := by
-  refine isIso_unitToPushforwardObjUnit_of_forall_isIso_app f fun U ↦ ?_
+theorem _root_.Stacks.AlgebraicGeometry.isIso_structureSheafToPushforward_of_forall_isIso_app {X P : Scheme.{u}} (f : X ⟶ P)
+    (h : ∀ U : P.Opens, IsIso (f.app U)) : IsIso (Stacks.AlgebraicGeometry.structureSheafToPushforward f) := by
+  refine Stacks.AlgebraicGeometry.isIso_unitToPushforwardObjUnit_of_forall_isIso_app f fun U ↦ ?_
   have := h U.unop
   exact inferInstanceAs (IsIso ((forget₂ CommRingCat.{u} RingCat.{u}).map (f.app U.unop)))
 
@@ -140,7 +140,7 @@ is an isomorphism on the sections over every open of `T`.
 Both squares present a ring of sections as a fibre product by [Stacks, Tag 0E25],
 `AlgebraicGeometry.structureSheaf_isPullback_of_isPushout`, over the same cospan up to the
 identification of the `K`-corner supplied by `q`. -/
-theorem isIso_app_of_isPushout_of_isPushout
+theorem _root_.Stacks.AlgebraicGeometry.isIso_app_of_isPushout_of_isPushout
     {Z A B S K T : Scheme.{u}}
     {i : Z ⟶ A} {j : Z ⟶ B} {p : A ⟶ S} {r : B ⟶ S} {q : B ⟶ K} {b : K ⟶ T} {c : S ⟶ T}
     [IsClosedImmersion i] [IsIntegralHom j] [IsAffineHom p] [IsIntegralHom (j ≫ q)]
@@ -159,12 +159,12 @@ theorem isIso_app_of_isPushout_of_isPushout
       (q.app (b ⁻¹ᵁ U) ≫ j.app (q ⁻¹ᵁ (b ⁻¹ᵁ U)))
       (i.app (p ⁻¹ᵁ (c ⁻¹ᵁ U)) ≫
         eqToHom (congrArg (fun V : Z.Opens ↦ Γ(Z, V)) w)) :=
-    structureSheaf_isPullback_of_isPushout hpush hAffine U
+    Stacks.AlgebraicGeometry.structureSheaf_isPullback_of_isPushout hpush hAffine U
   have hS : IsPullback (r.app (c ⁻¹ᵁ U)) (p.app (c ⁻¹ᵁ U)) (j.app (r ⁻¹ᵁ (c ⁻¹ᵁ U)))
       (i.app (p ⁻¹ᵁ (c ⁻¹ᵁ U)) ≫
         eqToHom (congrArg (fun V : Z.Opens ↦ Γ(Z, V)) w')) :=
-    structureSheaf_isPullback_of_isPushout_of_isAffineHom hunion (c ⁻¹ᵁ U)
-  refine isIso_of_isPullback_comparison hT hS
+    Stacks.AlgebraicGeometry.structureSheaf_isPullback_of_isPushout_of_isAffineHom hunion (c ⁻¹ᵁ U)
+  refine Stacks.AlgebraicGeometry.isIso_of_isPullback_comparison hT hS
     (asIso (q.app (b ⁻¹ᵁ U)) ≪≫ eqToIso (congrArg (fun V : B.Opens ↦ Γ(B, V)) e))
     (Iso.refl _) (eqToIso (congrArg (fun V : B.Opens ↦ Γ(Z, j ⁻¹ᵁ V)) e))
     ?_ ?_ (c.app U) ?_ ?_
@@ -172,7 +172,7 @@ theorem isIso_app_of_isPushout_of_isPushout
         j.app (r ⁻¹ᵁ (c ⁻¹ᵁ U)) =
       (q.app (b ⁻¹ᵁ U) ≫ j.app (q ⁻¹ᵁ (b ⁻¹ᵁ U))) ≫
         eqToHom (congrArg (fun V : B.Opens ↦ Γ(Z, j ⁻¹ᵁ V)) e)
-    rw [Category.assoc, Category.assoc, eqToHom_comp_app j e]
+    rw [Category.assoc, Category.assoc, Stacks.AlgebraicGeometry.eqToHom_comp_app j e]
   · change 𝟙 _ ≫ i.app (p ⁻¹ᵁ (c ⁻¹ᵁ U)) ≫
         eqToHom (congrArg (fun V : Z.Opens ↦ Γ(Z, V)) w') =
       (i.app (p ⁻¹ᵁ (c ⁻¹ᵁ U)) ≫ eqToHom (congrArg (fun V : Z.Opens ↦ Γ(Z, V)) w)) ≫
@@ -181,7 +181,7 @@ theorem isIso_app_of_isPushout_of_isPushout
   · have h : c.app U ≫ r.app (c ⁻¹ᵁ U) =
         (b.app U ≫ q.app (b ⁻¹ᵁ U)) ≫
           eqToHom (congrArg (fun V : B.Opens ↦ Γ(B, V)) e) :=
-      (app_comp_eqToHom_of_eq hrc.symm U).symm
+      (Stacks.AlgebraicGeometry.app_comp_eqToHom_of_eq hrc.symm U).symm
     change c.app U ≫ r.app (c ⁻¹ᵁ U) =
       b.app U ≫ q.app (b ⁻¹ᵁ U) ≫ eqToHom (congrArg (fun V : B.Opens ↦ Γ(B, V)) e)
     rw [h, Category.assoc]
@@ -205,29 +205,29 @@ bridge contributing through `Γ(k', b ⁻¹ᵁ U) ≅ Γ(C, …)`. -/
 theorem isIso_app_of_isContractionOfRationalBridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (U : Y.Opens) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (U : Y.Opens) :
     IsIso (c.app U) := by
   obtain ⟨hbot, a, b, hpush, hac, hbc⟩ := hc
   subst hac
   have : IsIntegralHom (Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
     isIntegralHom_intersection_toSpec_bridgeSections hdim hnodal hC
   have : CompactSpace C.subscheme :=
     (quasiCompact_iff_compactSpace (C.subschemeι ≫ (X ↘ Spec (.of k)))).mp inferInstance
   have : QuasiSeparatedSpace C.subscheme :=
     (quasiSeparated_iff_quasiSeparatedSpace (C.subschemeι ≫ (X ↘ Spec (.of k)))).mp inferInstance
-  exact isIso_app_of_isPushout_of_isPushout
-    (isPushout_subscheme_of_inf_eq_bot C (complementaryCurveIdeal C) hbot) hpush
+  exact AlgebraicGeometry.isIso_app_of_isPushout_of_isPushout
+    (AlgebraicGeometry.isPushout_subscheme_of_inf_eq_bot C (AlgebraicGeometry.complementaryCurveIdeal C) hbot) hpush
     (fiber_preimage_subset_affine_bridge hdim hnodal hC)
-    (fun V ↦ isIso_app_toSpecΓ C.subscheme V) hbc U
+    (fun V ↦ AlgebraicGeometry.isIso_app_toSpecΓ C.subscheme V) hbc U
 
 /-- A contraction of a rational bridge is an isomorphism on global functions. -/
 theorem isIso_appTop_of_isContractionOfRationalBridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) : IsIso c.appTop :=
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) : IsIso c.appTop :=
   isIso_app_of_isContractionOfRationalBridge hdim hnodal hc ⊤
 
 /-- **`c_* 𝒪_X = 𝒪_Y` for a contraction `c : X ⟶ Y` of a rational bridge.** Invertibility of a
@@ -236,10 +236,10 @@ morphism of sheaves of modules is sectionwise, so this is
 theorem isIso_structureSheafToPushforward_contraction_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
-    IsIso (structureSheafToPushforward c) :=
-  isIso_structureSheafToPushforward_of_forall_isIso_app c
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
+    IsIso (AlgebraicGeometry.structureSheafToPushforward c) :=
+  AlgebraicGeometry.isIso_structureSheafToPushforward_of_forall_isIso_app c
     (isIso_app_of_isContractionOfRationalBridge hdim hnodal hc)
 
 /-- **The direct images of `𝒪_X` along a contraction of a rational bridge**: the canonical map
@@ -252,10 +252,10 @@ theorem isIso_structureSheafToPushforward_and_isZero_rightDerived_one_contractio
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C)
-    {Y : Scheme.{u}} (c : X ⟶ Y) (hc : IsContractionOfRationalBridge hC c) :
-    IsIso (structureSheafToPushforward c) ∧
-      IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj (structureSheafModule X)) :=
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    {Y : Scheme.{u}} (c : X ⟶ Y) (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
+    IsIso (AlgebraicGeometry.structureSheafToPushforward c) ∧
+      IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj (AlgebraicGeometry.structureSheafModule X)) :=
   ⟨isIso_structureSheafToPushforward_contraction_bridge hdim hnodal hc,
     isZero_rightDerived_one_pushforward_ambientStructureSheaf_bridge hdim hnodal hc⟩
 

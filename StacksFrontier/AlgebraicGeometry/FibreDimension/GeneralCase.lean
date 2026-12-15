@@ -98,23 +98,23 @@ has the same dimension as its local dimension at any one of its points: it is ir
 because the generic point of the source lies in it and specializes to all of its points, and it
 is locally of finite type over the residue field at the generic point of the target, so Stacks
 0A21 applies. -/
-public theorem topologicalKrullDim_fiber_genericPoint_eq_topologicalKrullDimAt {X S : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_genericPoint_eq_topologicalKrullDimAt {X S : Scheme.{u}}
     (f : X ⟶ S) [IrreducibleSpace X] [IrreducibleSpace S] [IsDominant f]
     [LocallyOfFiniteType f] (x : f.fiber (genericPoint S)) :
     topologicalKrullDim (f.fiber (genericPoint S)) =
-      topologicalKrullDimAt (f.fiber (genericPoint S)) x := by
+      Stacks.topologicalKrullDimAt (f.fiber (genericPoint S)) x := by
   have : IrreducibleSpace (f.fiber (genericPoint S)) := by
-    rw [← apply_genericPoint_eq_genericPoint f]
-    exact irreducibleSpace_fiber_apply_genericPoint f
+    rw [← Stacks.AlgebraicGeometry.apply_genericPoint_eq_genericPoint f]
+    exact Stacks.AlgebraicGeometry.irreducibleSpace_fiber_apply_genericPoint f
   have : LocallyOfFiniteType (f.fiberToSpecResidueField (genericPoint S)) :=
     (inferInstance : LocallyOfFiniteType
       (Limits.pullback.snd f (S.fromSpecResidueField (genericPoint S))))
-  exact topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
+  exact Stacks.AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
     (S.residueField (genericPoint S)) _ (f.fiberToSpecResidueField (genericPoint S)) x
 
 /-- A morphism from an irreducible scheme sending the generic point to the generic point of an
 irreducible target is dominant. -/
-private theorem isDominant_of_apply_genericPoint_eq {X S : Scheme.{u}} [IrreducibleSpace X]
+private theorem _root_.Stacks.AlgebraicGeometry.isDominant_of_apply_genericPoint_eq {X S : Scheme.{u}} [IrreducibleSpace X]
     [IrreducibleSpace S] (f : X ⟶ S) (h : f (genericPoint X) = genericPoint S) : IsDominant f := by
   refine ⟨denseRange_iff_closure_range.mpr (Set.eq_univ_of_univ_subset ?_)⟩
   rw [← genericPoint_spec S]
@@ -124,22 +124,22 @@ private theorem isDominant_of_apply_genericPoint_eq {X S : Scheme.{u}} [Irreduci
 schemes along an open immersion with irreducible source leaves the dimension of the generic fibre
 unchanged: both are local dimensions at corresponding points of the two generic fibres, and the
 comparison map of fibres is an open embedding. -/
-public theorem topologicalKrullDim_fiber_genericPoint_comp_eq_of_isOpenImmersion
+public theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_genericPoint_comp_eq_of_isOpenImmersion
     {X Y S : Scheme.{u}} (f : X ⟶ S) (i : Y ⟶ X) [IrreducibleSpace X] [IrreducibleSpace Y]
     [IrreducibleSpace S] [IsDominant f] [LocallyOfFiniteType f] [IsOpenImmersion i] :
     topologicalKrullDim ((i ≫ f).fiber (genericPoint S)) =
       topologicalKrullDim (f.fiber (genericPoint S)) := by
   have hgen : (i ≫ f) (genericPoint Y) = genericPoint S := by
     rw [Scheme.Hom.comp_apply, genericPoint_eq_of_isOpenImmersion,
-      apply_genericPoint_eq_genericPoint]
-  have : IsDominant (i ≫ f) := isDominant_of_apply_genericPoint_eq _ hgen
+      Stacks.AlgebraicGeometry.apply_genericPoint_eq_genericPoint]
+  have : IsDominant (i ≫ f) := Stacks.AlgebraicGeometry.isDominant_of_apply_genericPoint_eq _ hgen
   have hpoint : ((i ≫ f).fiber (genericPoint S)) :=
     ((i ≫ f).fiberHomeo (genericPoint S)).symm
-      ⟨genericPoint Y, apply_genericPoint_eq_genericPoint (i ≫ f)⟩
-  rw [topologicalKrullDim_fiber_genericPoint_eq_topologicalKrullDimAt (i ≫ f) hpoint,
-    topologicalKrullDim_fiber_genericPoint_eq_topologicalKrullDimAt f
-      (f.fiberMap i (genericPoint S) hpoint)]
-  exact ((f.fiberMap i (genericPoint S)).isOpenEmbedding.topologicalKrullDimAt_eq hpoint).symm
+      ⟨genericPoint Y, Stacks.AlgebraicGeometry.apply_genericPoint_eq_genericPoint (i ≫ f)⟩
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_genericPoint_eq_topologicalKrullDimAt (i ≫ f) hpoint,
+    Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_genericPoint_eq_topologicalKrullDimAt f
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.fiberMap f i (genericPoint S) hpoint))]
+  exact ((Stacks.Topology.IsOpenEmbedding.topologicalKrullDimAt_eq ((Stacks.AlgebraicGeometry.Scheme.Hom.fiberMap f i (genericPoint S))).isOpenEmbedding hpoint)).symm
 
 /-! ### Units in the generic fibre of an affine morphism -/
 
@@ -147,7 +147,7 @@ public theorem topologicalKrullDim_fiber_genericPoint_comp_eq_of_isOpenImmersion
 `(⊥ : PrimeSpectrum A).asIdeal.Fiber B = Frac A ⊗[A] B` as soon as no prime of `B` containing `g`
 contracts to the zero ideal of `A`: the primes of the generic fibre are exactly the primes of `B`
 contracting to the zero ideal, so the zero locus of `g` there is empty. -/
-public theorem isUnit_algebraMap_fiber_bot {A B : Type u} [CommRing A] [CommRing B] [IsDomain A]
+public theorem _root_.Stacks.AlgebraicGeometry.isUnit_algebraMap_fiber_bot {A B : Type u} [CommRing A] [CommRing B] [IsDomain A]
     [Algebra A B] (g : B)
     (hgeneric : ∀ q : PrimeSpectrum B, g ∈ q.asIdeal →
       PrimeSpectrum.comap (algebraMap A B) q ≠ (⊥ : PrimeSpectrum A)) :
@@ -166,7 +166,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Divisors
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **The chart step of Stacks 053R.** Let `f : X ⟶ S` be a dominant morphism locally of finite
 type between integral schemes, `I` an ideal sheaf on `X` whose closed subscheme misses the generic
@@ -180,8 +180,8 @@ This is the affine statement `haffine` applied to the finite type extension of d
 and `Γ(S, V)` is reduced, the generator of `I` on `U` becomes a unit in the generic fibre because
 the closed subscheme misses the generic fibre of `f`, and the two dimension hypotheses match
 because `V ⟶ S` and `U ⟶ X` are open immersions. -/
-public theorem fiber_support_eq_union_affineChart {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegral X]
-    [IsIntegral S] [IsDominant f] [LocallyOfFiniteType f]
+public theorem fiber_support_eq_union_affineChart {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral S] [IsDominant f] [LocallyOfFiniteType f]
     (haffine : ∀ (A B : Type u) [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
       [Algebra A B] [FaithfulSMul A B] [Algebra.FiniteType A B] (g : B) (p : PrimeSpectrum A),
       IsUnit (algebraMap B ((⊥ : PrimeSpectrum A).asIdeal.Fiber B) g) →
@@ -222,8 +222,8 @@ public theorem fiber_support_eq_union_affineChart {X S : Scheme.{u}} (f : X ⟶ 
     apply hV.fromSpec.isEmbedding.injective
     rw [← Scheme.Hom.comp_apply morphism hV.fromSpec, hnat,
       Scheme.Hom.comp_apply hU.fromSpec f, genericPoint_eq_of_isOpenImmersion,
-      apply_genericPoint_eq_genericPoint, genericPoint_eq_of_isOpenImmersion]
-  have hdominant : IsDominant morphism := isDominant_of_apply_genericPoint_eq _ hgenericMap
+      AlgebraicGeometry.apply_genericPoint_eq_genericPoint, genericPoint_eq_of_isOpenImmersion]
+  have hdominant : IsDominant morphism := AlgebraicGeometry.isDominant_of_apply_genericPoint_eq _ hgenericMap
   -- The chart extension is a finite type extension of domains, and it is injective.
   have hfinite : Algebra.FiniteType Γ(S, V) Γ(X, U) := f.finiteType_appLE hV hU hsubset
   have hinjective : Function.Injective (algebraMap Γ(S, V) Γ(X, U)) := by
@@ -248,7 +248,7 @@ public theorem fiber_support_eq_union_affineChart {X S : Scheme.{u}} (f : X ⟶ 
   -- The generator is a unit in the generic fibre of the chart extension.
   have hunit : IsUnit (algebraMap Γ(X, U)
       ((⊥ : PrimeSpectrum Γ(S, V)).asIdeal.Fiber Γ(X, U)) element) := by
-    refine isUnit_algebraMap_fiber_bot (A := Γ(S, V)) (B := Γ(X, U)) element
+    refine AlgebraicGeometry.isUnit_algebraMap_fiber_bot (A := Γ(S, V)) (B := Γ(X, U)) element
       fun q hmem heq => ?_
     have hmemSupport : hU.fromSpec q ∈ (I.support : Set X) :=
       (Set.ext_iff.mp hsupport q).mpr (Set.singleton_subset_iff.mpr hmem)
@@ -262,19 +262,19 @@ public theorem fiber_support_eq_union_affineChart {X S : Scheme.{u}} (f : X ⟶ 
         (hstep.trans ((Scheme.Hom.comp_apply morphism hV.fromSpec q).trans
           ((congrArg (fun z => hV.fromSpec z) heq').trans
             (genericPoint_eq_of_isOpenImmersion hV.fromSpec))))
-    exact (I.isEmpty_fiber_comp_iff f (genericPoint S)).mp hgeneric _ hmemSupport hfgen
+    exact ((AlgebraicGeometry.Scheme.IdealSheafData.isEmpty_fiber_comp_iff I f (genericPoint S))).mp hgeneric _ hmemSupport hfgen
   -- The dimension hypothesis descends to the chart.
   have hdimension : topologicalKrullDim (morphism.fiber basePrime) ≤
       topologicalKrullDim (morphism.fiber (genericPoint (Spec Γ(S, V)))) := by
-    have hleft := (fiberCompHomeo morphism hV.fromSpec
+    have hleft := (AlgebraicGeometry.fiberCompHomeo morphism hV.fromSpec
       basePrime).isHomeomorph.topologicalKrullDim_eq
-    have hright := (fiberCompHomeo morphism hV.fromSpec
+    have hright := (AlgebraicGeometry.fiberCompHomeo morphism hV.fromSpec
       (genericPoint (Spec Γ(S, V)))).isHomeomorph.topologicalKrullDim_eq
     rw [hnat, hbasePrime] at hleft
     rw [hnat, genericPoint_eq_of_isOpenImmersion] at hright
     rw [hleft, hright,
-      topologicalKrullDim_fiber_genericPoint_comp_eq_of_isOpenImmersion f hU.fromSpec]
-    exact (f.fiberMap hU.fromSpec s).isEmbedding.isInducing.topologicalKrullDim_le.trans hdim
+      AlgebraicGeometry.topologicalKrullDim_fiber_genericPoint_comp_eq_of_isOpenImmersion f hU.fromSpec]
+    exact ((AlgebraicGeometry.Scheme.Hom.fiberMap f hU.fromSpec s)).isEmbedding.isInducing.topologicalKrullDim_le.trans hdim
   -- The affine statement, read on the chart.
   have hcomponents : morphism.fiberι basePrime ⁻¹' (hU.fromSpec.base ⁻¹' (I.support : Set X)) =
       ⋃₀ {C : Set (morphism.fiber basePrime) |
@@ -282,7 +282,7 @@ public theorem fiber_support_eq_union_affineChart {X S : Scheme.{u}} (f : X ⟶ 
         C ⊆ morphism.fiberι basePrime ⁻¹' (hU.fromSpec.base ⁻¹' (I.support : Set X))} := by
     rw [hsupport, hmorphism]
     exact haffine Γ(S, V) Γ(X, U) element basePrime hunit hdimension
-  have hresult := eq_sUnion_irreducibleComponents_fiber_comp morphism hV.fromSpec basePrime
+  have hresult := AlgebraicGeometry.eq_sUnion_irreducibleComponents_fiber_comp morphism hV.fromSpec basePrime
     (hU.fromSpec.base ⁻¹' (I.support : Set X))
     (I.support.isClosed.preimage hU.fromSpec.continuous) hcomponents
   rwa [hnat, hbasePrime] at hresult
@@ -298,7 +298,7 @@ the support inside `X_s`, which is `Stacks.Divisors.fiber_support_eq_union_affin
 each point of the support one picks an affine open on which `I` is principal and which `f` carries
 into an affine open neighbourhood of `s`. -/
 public theorem fiber_support_eq_union_irreducibleComponents_integral {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsIntegral X] [IsIntegral S] [IsDominant f] [LocallyOfFiniteType f]
+    (f : X ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [IsDominant f] [LocallyOfFiniteType f]
     (haffine : ∀ (A B : Type u) [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
       [Algebra A B] [FaithfulSMul A B] [Algebra.FiniteType A B] (g : B) (p : PrimeSpectrum A),
       IsUnit (algebraMap B ((⊥ : PrimeSpectrum A).asIdeal.Fiber B) g) →
@@ -317,7 +317,7 @@ public theorem fiber_support_eq_union_irreducibleComponents_integral {X S : Sche
     (f.fiberι s) ⁻¹' (I.support : Set X) =
       ⋃₀ {C : Set (f.fiber s) | C ∈ irreducibleComponents (f.fiber s) ∧
         C ⊆ (f.fiberι s) ⁻¹' (I.support : Set X)} := by
-  refine fiber_preimage_eq_sUnion_irreducibleComponents_of_openCharts f I s fun x hx => ?_
+  refine AlgebraicGeometry.fiber_preimage_eq_sUnion_irreducibleComponents_of_openCharts f I s fun x hx => ?_
   have hambient : f (f.fiberι s x) = s := (f.range_fiberι s).le ⟨x, rfl⟩
   obtain ⟨V, hV, hmemV, -⟩ :=
     exists_isAffineOpen_mem_and_subset (show s ∈ (⊤ : S.Opens) from trivial)

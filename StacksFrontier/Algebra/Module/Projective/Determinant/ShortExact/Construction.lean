@@ -44,6 +44,7 @@ ones the construction consumes.
 * [Stacks Project, Tag 0FJC](https://stacks.math.columbia.edu/tag/0FJC)
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 section
@@ -417,3 +418,4 @@ public theorem determinantTensorDeterminantEquiv_naturality
 end
 
 end ProjectiveDeterminant
+end Stacks

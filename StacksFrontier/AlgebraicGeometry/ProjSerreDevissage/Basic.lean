@@ -176,7 +176,7 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 large enough. -/
 def HasEventuallyAcyclicTwists (U : Opens (ProjectiveSpectrum.top 𝒜)) : Prop :=
   ∀ n : ℤ, ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-    IsZero (Hgroup (projRingSheaf 𝒜) U m (twistSheafOfModules 𝒜 (twistingSheaf 𝒜 n) d))
+    IsZero (Hgroup (projRingSheaf 𝒜) U m (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) d))
 
 /-- **A finite direct sum of twisting sheaves inherits Serre vanishing from its summands**, with
 one degree `d₀` serving every positive cohomological degree at once.
@@ -187,10 +187,10 @@ is the `Finset.sup`-style collapse below, which is available because the family 
 second is additivity of `Hᵐ(U, (-)(d))`. -/
 theorem exists_isZero_hgroup_twist_of_isBilimit
     (U : Opens (ProjectiveSpectrum.top 𝒜)) (hvan : HasEventuallyAcyclicTwists 𝒜 U)
-    {r : ℕ} (dj : Fin r → ℤ) {b : Bicone fun j : Fin r => twistingSheaf 𝒜 (dj j)}
+    {r : ℕ} (dj : Fin r → ℤ) {b : Limits.Bicone fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (dj j)}
     (hb : b.IsBilimit) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-      IsZero (Hgroup (projRingSheaf 𝒜) U m (twistSheafOfModules 𝒜 b.pt d)) := by
+      IsZero (Hgroup (projRingSheaf 𝒜) U m (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 b.pt d)) := by
   choose f hf using fun j : Fin r => hvan (dj j)
   refine ⟨∑ j : Fin r, max (f j) 0, fun d hd m hm => ?_⟩
   have hdj : ∀ j : Fin r, f j ≤ d := by
@@ -212,8 +212,8 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 /-- **[Stacks, Tag 0B5Q] assertion (1).** Every coherent `𝒪_{Proj 𝒜}`-module is the target of an
 epimorphism from a finite direct sum `⨁_{j = 1, …, r} 𝒪(d_j)` of twisting sheaves. -/
 def HasTwistQuotients : Prop :=
-  ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), _root_.SheafOfModules.IsCoherent F →
-    ∃ (r : ℕ) (dj : Fin r → ℤ) (b : Bicone fun j : Fin r => twistingSheaf 𝒜 (dj j))
+  ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), Root.SheafOfModules.IsCoherent F →
+    ∃ (r : ℕ) (dj : Fin r → ℤ) (b : Limits.Bicone fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (dj j))
       (_ : b.IsBilimit) (φ : b.pt ⟶ F), Epi φ
 
 /-- **[Stacks, Tag 0B5Q] assertion (1), packaged as the dévissage sequence.** The short exact
@@ -221,10 +221,10 @@ sequence `0 ⟶ ℱ' ⟶ ⨁_j 𝒪(d_j) ⟶ ℱ ⟶ 0` with `ℱ'` again cohere
 dévissage consumes, and the `Proj` analogue of
 `Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists`. -/
 def HasCoherentTwistPresentation : Prop :=
-  ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), _root_.SheafOfModules.IsCoherent F →
+  ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), Root.SheafOfModules.IsCoherent F →
     ∃ (T : ShortComplex (SheafOfModules.{u} (projRingSheaf 𝒜))) (r : ℕ) (dj : Fin r → ℤ)
-      (b : Bicone fun j : Fin r => twistingSheaf 𝒜 (dj j)) (_ : b.IsBilimit) (_ : T.X₂ ≅ b.pt),
-      T.ShortExact ∧ T.X₃ = F ∧ _root_.SheafOfModules.IsCoherent T.X₁
+      (b : Limits.Bicone fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (dj j)) (_ : b.IsBilimit) (_ : T.X₂ ≅ b.pt),
+      T.ShortExact ∧ T.X₃ = F ∧ Root.SheafOfModules.IsCoherent T.X₁
 
 /-- **A finite direct sum of coherent modules is coherent**, for the root coherence predicate and
 for a direct sum presented by a bicone rather than by `⨁`.
@@ -233,9 +233,9 @@ Transported across `AlgebraicGeometry.CoherentAbelian.isCoherent_iff_stacksIsCoh
 `Stacks.SheafOfModules.isCoherent_sigma`, which is where the finite-coproduct closure is proved;
 the root predicate carries the weak Serre package but no coproduct instance of its own. -/
 theorem isCoherent_of_isBilimit {ι : Type} [Finite ι]
-    {f : ι → SheafOfModules.{u} (projRingSheaf 𝒜)} {b : Bicone f} (hb : b.IsBilimit)
-    (hf : ∀ i, _root_.SheafOfModules.IsCoherent (f i)) :
-    _root_.SheafOfModules.IsCoherent b.pt := by
+    {f : ι → SheafOfModules.{u} (projRingSheaf 𝒜)} {b : Limits.Bicone f} (hb : b.IsBilimit)
+    (hf : ∀ i, Root.SheafOfModules.IsCoherent (f i)) :
+    Root.SheafOfModules.IsCoherent b.pt := by
   have : HasBiproduct f := HasBiproduct.mk ⟨b, hb⟩
   have hsig : Stacks.SheafOfModules.IsCoherent (∐ f) :=
     Stacks.SheafOfModules.isCoherent_sigma f fun i =>
@@ -251,15 +251,15 @@ coherent modules over a ringed space is coherent
 (`AlgebraicGeometry.CoherentAbelian.isCoherent_kernel`), so no further hypothesis is needed. -/
 theorem hasCoherentTwistPresentation_of_hasTwistQuotients
     (hquot : HasTwistQuotients 𝒜)
-    (hcoh : ∀ n : ℤ, _root_.SheafOfModules.IsCoherent (twistingSheaf 𝒜 n)) :
+    (hcoh : ∀ n : ℤ, Root.SheafOfModules.IsCoherent (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) :
     HasCoherentTwistPresentation 𝒜 := by
   intro F hF
   obtain ⟨r, dj, b, hb, φ, hφ⟩ := hquot F hF
-  have hpt : _root_.SheafOfModules.IsCoherent b.pt :=
+  have hpt : Root.SheafOfModules.IsCoherent b.pt :=
     isCoherent_of_isBilimit 𝒜 hb fun j => hcoh (dj j)
-  have hFc : _root_.SheafOfModules.IsCoherent F := hF
+  have hFc : Root.SheafOfModules.IsCoherent F := hF
   refine ⟨ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ), r, dj, b, hb, Iso.refl _,
-    ShortComplex.shortExact_mk_kernel_ι φ, rfl, ?_⟩
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι φ, rfl, ?_⟩
   exact AlgebraicGeometry.CoherentAbelian.isCoherent_kernel φ
 
 end Presentation
@@ -276,11 +276,11 @@ hypothesis of
 `Stacks.AlgebraicGeometry.TwistFlatness.exists_isZero_hgroup_twist_of_descending_devissage`. -/
 theorem step_of_hasCoherentTwistPresentation (U : Opens (ProjectiveSpectrum.top 𝒜))
     (hpres : HasCoherentTwistPresentation 𝒜) (hvan : HasEventuallyAcyclicTwists 𝒜 U) :
-    ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), _root_.SheafOfModules.IsCoherent F →
+    ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), Root.SheafOfModules.IsCoherent F →
       ∃ T : ShortComplex (SheafOfModules.{u} (projRingSheaf 𝒜)), T.X₃ = F ∧
-        _root_.SheafOfModules.IsCoherent T.X₁ ∧ T.ShortExact ∧
+        Root.SheafOfModules.IsCoherent T.X₁ ∧ T.ShortExact ∧
         ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-          IsZero (Hgroup (projRingSheaf 𝒜) U m (twistSheafOfModules 𝒜 T.X₂ d)) := by
+          IsZero (Hgroup (projRingSheaf 𝒜) U m (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 T.X₂ d)) := by
   intro F hF
   obtain ⟨T, r, dj, b, hb, e, hse, hX₃, hX₁⟩ := hpres F hF
   obtain ⟨d₀, hd₀⟩ := exists_isZero_hgroup_twist_of_isBilimit 𝒜 U hvan dj hb
@@ -300,12 +300,12 @@ monomorphisms. -/
 theorem step_twisted_of_hasCoherentTwistPresentation (U : Opens (ProjectiveSpectrum.top 𝒜))
     (hflat : ∀ d : ℤ, (twistFunctor 𝒜 d).PreservesMonomorphisms)
     (hpres : HasCoherentTwistPresentation 𝒜) (hvan : HasEventuallyAcyclicTwists 𝒜 U) :
-    ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), _root_.SheafOfModules.IsCoherent F →
+    ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), Root.SheafOfModules.IsCoherent F →
       ∃ T : ShortComplex (SheafOfModules.{u} (projRingSheaf 𝒜)), T.X₃ = F ∧
-        _root_.SheafOfModules.IsCoherent T.X₁ ∧
+        Root.SheafOfModules.IsCoherent T.X₁ ∧
         (∀ d : ℤ, (T.map (twistFunctor 𝒜 d)).ShortExact) ∧
         ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-          IsZero (Hgroup (projRingSheaf 𝒜) U m (twistSheafOfModules 𝒜 T.X₂ d)) := by
+          IsZero (Hgroup (projRingSheaf 𝒜) U m (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 T.X₂ d)) := by
   intro F hF
   obtain ⟨T, hX₃, hX₁, hse, hacyc⟩ := step_of_hasCoherentTwistPresentation 𝒜 U hpres hvan F hF
   refine ⟨T, hX₃, hX₁, fun d => ?_, hacyc⟩
@@ -331,11 +331,11 @@ theorem exists_isZero_hgroup_twist_of_presentation
     (hflat : ∀ d : ℤ, (twistFunctor 𝒜 d).PreservesMonomorphisms)
     (hpres : HasCoherentTwistPresentation 𝒜) (hvan : HasEventuallyAcyclicTwists 𝒜 ⊤)
     (p : ℕ) (hp : 0 < p) (F : SheafOfModules.{u} (projRingSheaf 𝒜))
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F d)) :=
+      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)) :=
   LerayAffineBase.exists_isZero_hgroup_twist_of_step 𝒜
-    (fun G => _root_.SheafOfModules.IsCoherent G)
+    (fun G => Root.SheafOfModules.IsCoherent G)
     (fun G hG => have := hG; isQuasicoherent_of_isCoherent G)
     (step_twisted_of_hasCoherentTwistPresentation 𝒜 ⊤ hflat hpres hvan) p hp F hF
 
@@ -348,9 +348,9 @@ theorem exists_isZero_hgroup_twist_of_presentation_of_adjoin_degree_one
     (hgen : Algebra.adjoin (𝒜 0) (Set.range fun f : 𝒜 1 => (f : A)) = ⊤)
     (hpres : HasCoherentTwistPresentation 𝒜) (hvan : HasEventuallyAcyclicTwists 𝒜 ⊤)
     (p : ℕ) (hp : 0 < p) (F : SheafOfModules.{u} (projRingSheaf 𝒜))
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F d)) :=
+      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)) :=
   exists_isZero_hgroup_twist_of_presentation 𝒜
     (fun d => TwistFlatness.preservesMonomorphisms_twistFunctor_of_adjoin_degree_one 𝒜 hgen d)
     hpres hvan p hp F hF

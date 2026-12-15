@@ -81,9 +81,10 @@ identity by construction and identifying it would need its own argument.
 * [Stacks Project, Tag 0A5X](https://stacks.math.columbia.edu/tag/0A5X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
@@ -216,7 +217,7 @@ theorem toHom_mk_comp_shiftFunctorZero {C : Type*} [Category C] [Abelian C]
           ((CategoryTheory.shiftFunctorZero (CochainComplex C ℤ) ℤ).app L).hom =
       (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map (Cocycle.homOf z) := by
   rw [CohomologyClass.toHom_mk, Cocycle.equivHomShift_symm_apply,
-    ← CategoryTheory.Functor.map_comp, homOf_rightShift_zero]
+    ← CategoryTheory.Functor.map_comp, Stacks.CochainComplex.HomComplex.homOf_rightShift_zero]
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -408,3 +409,4 @@ theorem sheafHomSectionHomotopyCategoryHom_globalSectionsComplexRestriction
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

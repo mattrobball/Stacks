@@ -39,7 +39,7 @@ hypothesis of Stacks 0FBL (`Stacks.Chow.dualMap_comp_surjection_eq_baseChange_su
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
@@ -49,8 +49,8 @@ namespace Stacks.Chow
 variable (C : ChowSituation.{u}) {Z X X' : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i] (hi : i ≫ sX = sZ)
   (f : X' ⟶ X) [LocallyOfFiniteType f] (N : VirtualNormalBundle i)
-  (𝒩' : VirtualNormalBundle (pullback.snd i f)) (Eb : (pullback i f).Modules)
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eb]
+  (𝒩' : VirtualNormalBundle (pullback.snd i f)) (Eb : (Limits.pullback i f).Modules)
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eb]
   (inc : 𝒩'.bundle ⟶ (modulePullback (pullback.fst i f).toLRSHom.toShHom).obj N.bundle)
   (pr : (modulePullback (pullback.fst i f).toLRSHom.toShHom).obj N.bundle ⟶ Eb)
 
@@ -80,7 +80,7 @@ theorem completedVirtualNormalGysinRestriction_eq_of_isTopChernComposition
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-    haveI : IsLocallyNoetherian (pullback i f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback i f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
     completedBivariantRestrictionViaSequence C sZ sX i hi f
         (completedVirtualNormalGysinClass C sZ sX i hi N) =
@@ -95,7 +95,7 @@ theorem completedVirtualNormalGysinRestriction_eq_of_isTopChernComposition
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-  have : IsLocallyNoetherian (pullback i f) :=
+  have : IsLocallyNoetherian (Limits.pullback i f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
   rw [completedBivariantRestriction_completedVirtualNormalGysinClass C sZ sX i hi f N]
   exact completedVirtualNormalGysinClass_eq_of_isTopChernComposition C (pullback.fst i f ≫ sZ)

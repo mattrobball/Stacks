@@ -75,15 +75,17 @@ of the sites of [Stacks, Tag 03P2], under a hypothesis that Lemma 03FJ does not 
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : SmallEtale B S hS F)
 
 /- The slice of the small étale site at a chart has finite limits, as an instance local to this
@@ -105,9 +107,9 @@ members is part (2) of [Stacks, Tag 03EC] in the form
 pointwise criterion for the covering sieves of the small étale site,
 `AlgebraicGeometry.Space.SmallEtale.mem_topology_iff_exists_mem_range`, together with the fact
 that an arrow of `CategoryTheory.Sieve.ofArrows` factors through a member of the family. -/
-theorem isStandardCovering_sliceImageFamily' [IsAffine (chartScheme W)]
+theorem isStandardCovering_sliceImageFamily' [AlgebraicGeometry.IsAffine (chartScheme W)]
     (E : PreZeroHypercover.{u + 1} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W) :
     IsStandardCovering .etale
       (Stacks.CechSite.sliceImageFamily E (sliceToOver B S hS F W)).X
@@ -142,9 +144,9 @@ at the terminal object, then the Čech comparison along the slice projection
 `AlgebraicGeometry.Space.SmallEtale.sliceToOver`, which preserves the iterated fibre products of
 the family.  Only the coefficients differ, and the vanishing they are fed is
 `AlgebraicGeometry.isZero_cechCohomology_succ_baseChange`. -/
-theorem isZero_sliceCechCohomology_baseChange [IsAffine (chartScheme W)]
+theorem isZero_sliceCechCohomology_baseChange [AlgebraicGeometry.IsAffine (chartScheme W)]
     (E : PreZeroHypercover.{u + 1} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W)
     [hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -185,9 +187,9 @@ products of the covering family.**
 This is the form the geometry supplies: quasi-coherence identifies the sections of a module with
 a base change over the affine objects, the iterated fibre products of a finite affine covering
 family of an affine chart are affine charts, and nothing is asked anywhere else. -/
-theorem isZero_cechCohomology_of_isoAtFibreProducts_baseChange [IsAffine (chartScheme W)]
+theorem isZero_cechCohomology_of_isoAtFibreProducts_baseChange [AlgebraicGeometry.IsAffine (chartScheme W)]
     (E : PreZeroHypercover.{u + 1} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W)
     [hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -207,3 +209,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -98,13 +98,15 @@ the sheaf of ideals: the statements of the tag are untouched by it.
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard additive_overFunctor
 
@@ -159,3 +161,4 @@ theorem exists_coversTop_isGlobalExtendedCech_overIdeal_of_isFiniteType
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

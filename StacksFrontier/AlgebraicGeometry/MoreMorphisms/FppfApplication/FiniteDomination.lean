@@ -86,13 +86,15 @@ indexed by a type in the universe of the schemes.
 * [Stacks Project, Tag 0817](https://stacks.math.columbia.edu/tag/0817)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A Zariski covering of `S'` whose members factor through a family `f` of morphisms to `S`
 over `g : S' ⟶ S` gives a family of *opens* of `S'` with supremum `⊤` whose inclusions factor
@@ -102,23 +104,23 @@ This is the change of presentation between the Zariski covering produced by the 
 and the open covering `S' = ⋃ U'_α` in which [Stacks, Tag 0CP0] and [Stacks, Tag 0CNZ] are
 stated. -/
 theorem exists_opens_iSup_eq_top_factorization_of_zariskiPrecoverage {I : Type v}
-    {S S' : Scheme.{u}} (g : S' ⟶ S) {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    {J : Type u} {U : J → Scheme.{u}} {ι : ∀ c, U c ⟶ S'}
-    (hcover : Presieve.ofArrows U ι ∈ Scheme.zariskiPrecoverage S')
+    {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    {J : Type u} {U : J → AlgebraicGeometry.Scheme.{u}} {ι : ∀ c, U c ⟶ S'}
+    (hcover : Presieve.ofArrows U ι ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S')
     (hfac : ∀ c, ∃ i, ∃ t : U c ⟶ X i, ι c ≫ g = t ≫ f i) :
     ∃ (K : Type u) (V : K → S'.Opens), (⨆ c, V c) = ⊤ ∧
       ∀ c, ∃ i, ∃ t : (V c).toScheme ⟶ X i, (V c).ι ≫ g = t ≫ f i := by
-  obtain ⟨hsurj, hopen⟩ := (Scheme.ofArrows_mem_precoverage_iff (P := @IsOpenImmersion)).mp hcover
+  obtain ⟨hsurj, hopen⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)).mp hcover
   refine ⟨J, fun c => (ι c).opensRange, ?_, ?_⟩
   · refine Opens.ext (Set.eq_univ_of_forall fun z => ?_)
     rw [Opens.coe_iSup]
     obtain ⟨c, hc⟩ := hsurj z
     exact Set.mem_iUnion.mpr ⟨c, hc⟩
   · intro c
-    have : IsOpenImmersion (ι c) := hopen c
+    have : AlgebraicGeometry.IsOpenImmersion (ι c) := hopen c
     obtain ⟨i, t, ht⟩ := hfac c
     have hinv : (ι c).isoOpensRange.inv ≫ ι c = (ι c).opensRange.ι :=
-      (Iso.inv_comp_eq _).mpr (Scheme.Hom.isoOpensRange_hom_ι (ι c)).symm
+      (Iso.inv_comp_eq _).mpr (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι (ι c)).symm
     refine ⟨i, (ι c).isoOpensRange.inv ≫ t, ?_⟩
     rw [← hinv, Category.assoc, ht, Category.assoc]
 
@@ -131,17 +133,17 @@ morphism `g : S' ⟶ S` of finite presentation and an open covering of `S'` such
 The hypothesis `H` is [Stacks, Tag 09YZ] restricted to the base `S` at hand, which is all the
 argument uses. -/
 theorem exists_finite_surjective_openCover_factorization_of_integralLimitPresentation
-    {I : Type v} {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S)
-    (H : ∀ (Y : Scheme.{u}) (p : Y ⟶ S), IsIntegralHom p →
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S)
+    (H : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S), AlgebraicGeometry.IsIntegralHom p →
       Nonempty (IntegralLimitPresentation p)) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsFinite g ∧ Surjective g ∧ FinitePresentation g ∧
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧ FinitePresentation g ∧
       ∃ (J : Type u) (U : J → S'.Opens), (⨆ c, U c) = ⊤ ∧
         ∀ c, ∃ i, ∃ t : (U c).toScheme ⟶ X i, (U c).ι ≫ g = t ≫ f i := by
-  have hfp : ∀ i, LocallyOfFinitePresentation (f i) := fun i =>
-    (((Scheme.ofArrows_mem_precoverage_iff
-      (P := @Flat ⊓ @LocallyOfFinitePresentation)).mp hf).2 i).2
+  have hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i) := fun i =>
+    (((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mp hf).2 i).2
   obtain ⟨Y, q, hqint, hqsurj, J, W, w, hwcover, hwfac⟩ :=
     exists_integral_surjective_refinement_of_mem_fppfPrecoverage hasQuasiFiniteSlices X f hf
   obtain ⟨p⟩ := H Y q hqint
@@ -163,10 +165,10 @@ The second input of the source proof, [Stacks, Tag 09YZ], is supplied by
 at exactly the quasi-compactness and quasi-separatedness assumed here. -/
 @[stacks 0CP0]
 theorem exists_finite_surjective_openCover_factorization_of_mem_fppfPrecoverage
-    {I : Type v} {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsFinite g ∧ Surjective g ∧ FinitePresentation g ∧
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧ FinitePresentation g ∧
       ∃ (J : Type u) (U : J → S'.Opens), (⨆ c, U c) = ⊤ ∧
         ∀ c, ∃ i, ∃ t : (U c).toScheme ⟶ X i, (U c).ι ≫ g = t ≫ f i :=
   exists_finite_surjective_openCover_factorization_of_integralLimitPresentation X f hf
@@ -185,9 +187,9 @@ not here. What this special case offers is the route through the affine-base for
 [Stacks, Tag 09YZ], `AlgebraicGeometry.nonempty_integralLimitPresentation_of_isAffine`, which
 is purely ring-theoretic. -/
 theorem exists_finite_surjective_openCover_factorization_of_isAffine {I : Type v}
-    {S : Scheme.{u}} [IsAffine S] (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsFinite g ∧ Surjective g ∧ FinitePresentation g ∧
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧ FinitePresentation g ∧
       ∃ (J : Type u) (U : J → S'.Opens), (⨆ c, U c) = ⊤ ∧
         ∀ c, ∃ i, ∃ t : (U c).toScheme ⟶ X i, (U c).ι ≫ g = t ≫ f i :=
   exists_finite_surjective_openCover_factorization_of_integralLimitPresentation X f hf
@@ -202,9 +204,9 @@ some member of `𝒮`.
 The tag sits on
 `AlgebraicGeometry.exists_finite_surjective_openCover_factorization_of_mem_fppfPrecoverage`, of
 which this is a restatement. -/
-theorem Scheme.Cover.exists_finite_surjective_openCover_factorization {S : Scheme.{u}}
-    [CompactSpace S] [QuasiSeparatedSpace S] (𝒮 : S.Cover.{v} Scheme.fppfPrecoverage) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsFinite g ∧ Surjective g ∧ FinitePresentation g ∧
+theorem Scheme.Cover.exists_finite_surjective_openCover_factorization {S : AlgebraicGeometry.Scheme.{u}}
+    [CompactSpace S] [QuasiSeparatedSpace S] (𝒮 : S.Cover.{v} AlgebraicGeometry.Scheme.fppfPrecoverage) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧ FinitePresentation g ∧
       ∃ (J : Type u) (U : J → S'.Opens), (⨆ c, U c) = ⊤ ∧
         ∀ c, ∃ i, ∃ t : (U c).toScheme ⟶ 𝒮.X i, (U c).ι ≫ g = t ≫ 𝒮.f i :=
   exists_finite_surjective_openCover_factorization_of_mem_fppfPrecoverage 𝒮.X 𝒮.f 𝒮.mem₀
@@ -212,3 +214,4 @@ theorem Scheme.Cover.exists_finite_surjective_openCover_factorization {S : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

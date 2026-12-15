@@ -28,8 +28,8 @@ assertion about all algebraic spaces, and is not formalized here.
 
 @[expose] public section
 
-add_to_stacks 03JG "the schematic locus" AlgebraicGeometry.Space.schematicLocus
+add_to_stacks 03JG "the schematic locus" Stacks.AlgebraicGeometry.Space.schematicLocus
 add_to_stacks 03JG "a largest open subspace which is a scheme"
-  AlgebraicGeometry.Space.exists_isGreatest_isOpenSubspace_isRepresentable
+  Stacks.AlgebraicGeometry.Space.exists_isGreatest_isOpenSubspace_isRepresentable
 add_to_stacks 03JG "density of the schematic locus for quasi-separated spaces"
-  AlgebraicGeometry.Space.denseRange_schematicLocus_of_isZariskiLocallyQuasiSeparatedOver
+  Stacks.AlgebraicGeometry.Space.denseRange_schematicLocus_of_isZariskiLocallyQuasiSeparatedOver

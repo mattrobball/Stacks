@@ -46,12 +46,12 @@ exhibiting every member of the tower as its base change. This is false; see
 def FormalCurveAlgebraizationWithoutProperness : Prop :=
   ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsAdicComplete (maximalIdeal A) A] (Xn : ℕ → Scheme.{u})
-    (q : ∀ n, Xn n ⟶ adicThickening A (maximalIdeal A) n) (i : ∀ n, Xn n ⟶ Xn (n + 1)),
-    (∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A (maximalIdeal A) n)) →
+    (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A (maximalIdeal A) n) (i : ∀ n, Xn n ⟶ Xn (n + 1)),
+    (∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A (maximalIdeal A) n)) →
     topologicalKrullDim (Xn 0 : Type u) ≤ 1 →
-    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProjective fX ∧
+    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjective fX ∧
       ∃ k : ∀ n, Xn n ⟶ X, (∀ n, i n ≫ k (n + 1) = k n) ∧
-        ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A (maximalIdeal A) n)
+        ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A (maximalIdeal A) n)
 
 section Counterexample
 
@@ -89,7 +89,7 @@ lemma bijective_factorPow (n : ℕ) :
 /-- For a field `k`, the closed immersions between consecutive thickenings
 `Spec (k / 𝔪 ^ (n + 1)) ⟶ Spec (k / 𝔪 ^ (n + 2))` are isomorphisms. -/
 instance isIso_adicThickeningSucc_field (n : ℕ) :
-    IsIso (adicThickeningSucc k (maximalIdeal k) n) := by
+    IsIso (AlgebraicGeometry.adicThickeningSucc k (maximalIdeal k) n) := by
   have : IsIso (CommRingCat.ofHom
       (Ideal.Quotient.factorPow (maximalIdeal k) (Nat.le_succ (n + 1)))) :=
     (RingEquiv.ofBijective _ (bijective_factorPow k n)).toCommRingCatIso.isIso_hom
@@ -99,16 +99,16 @@ instance isIso_adicThickeningSucc_field (n : ℕ) :
 abbrev lineTower : Scheme.{u} := Spec (.of (Polynomial k))
 
 /-- Its structure maps. -/
-def lineTowerHom (n : ℕ) : lineTower k ⟶ adicThickening k (maximalIdeal k) n :=
+def lineTowerHom (n : ℕ) : lineTower k ⟶ AlgebraicGeometry.adicThickening k (maximalIdeal k) n :=
   Spec.map (CommRingCat.ofHom (lineStructureMap k n))
 
 /-- The constant tower of affine lines is cartesian: each square formed by the identity of
 `lineTower k`, the structure morphisms and `adicThickeningSucc` is a pullback. -/
 lemma isPullback_lineTower (n : ℕ) :
     IsPullback (𝟙 (lineTower k)) (lineTowerHom k n) (lineTowerHom k (n + 1))
-      (adicThickeningSucc k (maximalIdeal k) n) := by
+      (AlgebraicGeometry.adicThickeningSucc k (maximalIdeal k) n) := by
   refine IsPullback.of_horiz_isIso ⟨?_⟩
-  rw [Category.id_comp, lineTowerHom, lineTowerHom, adicThickeningSucc, ← Spec.map_comp,
+  rw [Category.id_comp, lineTowerHom, lineTowerHom, AlgebraicGeometry.adicThickeningSucc, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp, lineStructureMap_comp]
 
 /-- The affine line `lineTower k` over a field has dimension at most one. -/

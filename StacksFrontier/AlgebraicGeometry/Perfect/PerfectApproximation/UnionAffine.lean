@@ -74,10 +74,11 @@ quasi-separated — scheme `V`.
 * [Stacks Project, Tag 09IM](https://stacks.math.columbia.edu/tag/09IM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.CategoryTheory.Pretriangulated
 open Stacks.Duality.OpenImmersion (derivedRestrict)
 
 universe u
@@ -296,3 +297,4 @@ theorem hasApproximationByPerfectComplexes_sup_affine (X : Scheme.{u}) (U V : X.
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

@@ -47,6 +47,7 @@ canonical one, the existence of which is the easy inclusion of the tag.
 * [Stacks Project, Tag 0H3K](https://stacks.math.columbia.edu/tag/0H3K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -54,6 +55,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B Af Bf : Type u} [CommRing A] [CommRing B] [CommRing Af] [CommRing Bf]
   [Algebra A B] [Algebra A Af] [Algebra Af Bf] [Algebra A Bf] [Algebra B Bf]
@@ -64,7 +66,7 @@ normalization of a localization `Af` of `A` in the corresponding localization `B
 existence is the easy inclusion of Stacks 0H3K. -/
 def relativeWeakNormalizationToLocalization (r : A) [IsLocalization.Away r Af]
     [IsLocalization.Away (algebraMap A B r) Bf]
-    (hdom : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     relativeWeakNormalization A B →+* relativeWeakNormalization Af Bf where
   toFun b := ⟨algebraMap B Bf (b : B), algebraMap_mem_relativeWeakNormalization r hdom b⟩
   map_one' := Subtype.ext (by simp)
@@ -78,7 +80,7 @@ localization away from `r` of the relative weak normalization of `A` in `B`. The
 arbitrary multiplicative subset is `AlgebraicGeometry.relativeWeakNormalization_localization`. -/
 theorem isLocalizationAway_relativeWeakNormalization (r : A) [IsLocalization.Away r Af]
     [IsLocalization.Away (algebraMap A B r) Bf]
-    (hdom : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     [Algebra (relativeWeakNormalization A B) (relativeWeakNormalization Af Bf)]
     (hmap : ∀ b : relativeWeakNormalization A B,
       ((algebraMap (relativeWeakNormalization A B) (relativeWeakNormalization Af Bf) b :
@@ -105,7 +107,7 @@ theorem isLocalizationAway_relativeWeakNormalization (r : A) [IsLocalization.Awa
 `AlgebraicGeometry.relativeWeakNormalizationToLocalization`. -/
 theorem isLocalizationAway_relativeWeakNormalization' (r : A) [IsLocalization.Away r Af]
     [IsLocalization.Away (algebraMap A B r) Bf]
-    (hdom : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     letI : Algebra (relativeWeakNormalization A B) (relativeWeakNormalization Af Bf) :=
       (relativeWeakNormalizationToLocalization r hdom).toAlgebra
     IsLocalization.Away (algebraMap A (relativeWeakNormalization A B) r)
@@ -117,3 +119,4 @@ theorem isLocalizationAway_relativeWeakNormalization' (r : A) [IsLocalization.Aw
 end AlgebraicGeometry
 
 end
+end Stacks

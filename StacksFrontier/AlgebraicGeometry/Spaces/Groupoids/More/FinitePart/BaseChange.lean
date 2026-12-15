@@ -54,13 +54,15 @@ base-change property of a module map.
 * [Stacks Project, Tag 04PD](https://stacks.math.columbia.edu/tag/04PD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FiniteOpenSubspace
 
@@ -68,7 +70,7 @@ namespace FiniteOpenSubspace
 `h : T' ⟶ T`: the morphisms to the target agree after composing with `h`, and the open
 subspace of `q` is cartesian over that of `p` along `h`, compatibly with the two morphisms
 to `X`. -/
-def IsBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def IsBaseChange (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
     (p : FiniteOpenSubspace B S hS f (schemeSpace T))
@@ -87,13 +89,13 @@ end FiniteOpenSubspace
 /-- The canonical morphism from the ambient fibre product after changing the base from `T` to
 `T'` to the original ambient fibre product: `h` on the base component and the identity on
 the `X` component. -/
-noncomputable def baseChangeAmbientMap (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def baseChangeAmbientMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} {T T' : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (a : T ⟶ Y) (h : T' ⟶ T) :
     pullback (h ≫ a).hom f.hom ⟶ pullback a.hom f.hom :=
   pullback.map (h ≫ a).hom f.hom a.hom f.hom h.hom (𝟙 _) (𝟙 _) (by simp) (by simp)
 
-private lemma baseChangeAmbientMap_fst (B : BigFppfSite.{u}) (S : Scheme.{u})
+private lemma baseChangeAmbientMap_fst (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} {T T' : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (a : T ⟶ Y) (h : T' ⟶ T) :
     baseChangeAmbientMap B S hS f a h ≫ pullback.fst a.hom f.hom =
@@ -101,7 +103,7 @@ private lemma baseChangeAmbientMap_fst (B : BigFppfSite.{u}) (S : Scheme.{u})
   dsimp [baseChangeAmbientMap]
   rw [pullback.lift_fst]
 
-private lemma baseChangeAmbientMap_snd (B : BigFppfSite.{u}) (S : Scheme.{u})
+private lemma baseChangeAmbientMap_snd (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} {T T' : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (a : T ⟶ Y) (h : T' ⟶ T) :
     baseChangeAmbientMap B S hS f a h ≫ pullback.snd a.hom f.hom =
@@ -112,7 +114,7 @@ private lemma baseChangeAmbientMap_snd (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- The canonical morphism of ambient fibre products is cartesian over the morphism of the
 bases: changing the base of `T ×_Y X` from `T` to `T'` is the same as taking its fibre product
 with `T'` over `T`. -/
-theorem isPullback_baseChangeAmbientMap (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isPullback_baseChangeAmbientMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} {T T' : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (a : T ⟶ Y) (h : T' ⟶ T) :
     IsPullback (baseChangeAmbientMap B S hS f a h)
@@ -147,7 +149,7 @@ private lemma preimage_eqToHom_comp_heq {D : Type*} [Category D] {F G H : D ⥤ 
 
 /-- The canonical morphisms of ambient fibre products compose along a composite of base
 morphisms, up to the comparison of the two fibre products over `k ≫ h ≫ a` and `m ≫ a`. -/
-private theorem congrHom_hom_comp_baseChangeAmbientMap (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem congrHom_hom_comp_baseChangeAmbientMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} {T T' T'' : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (a : T ⟶ Y) (h : T' ⟶ T) (k : T'' ⟶ T') (m : T'' ⟶ T) (hm : m = k ≫ h)
     (he : (k ≫ h ≫ a).hom = (m ≫ a).hom) :
@@ -158,7 +160,7 @@ private theorem congrHom_hom_comp_baseChangeAmbientMap (B : BigFppfSite.{u}) (S 
 
 /-- The canonical morphism of ambient fibre products along an identity is the comparison of the
 two fibre products. -/
-private theorem baseChangeAmbientMap_eq_congrHom (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem baseChangeAmbientMap_eq_congrHom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} {T : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (a : T ⟶ Y) (h : T ⟶ T) (hh : h = 𝟙 T) (he : (h ≫ a).hom = a.hom) :
     baseChangeAmbientMap B S hS f a h = (pullback.congrHom he (rfl : f.hom = f.hom)).hom := by
@@ -168,7 +170,7 @@ private theorem baseChangeAmbientMap_eq_congrHom (B : BigFppfSite.{u}) (S : Sche
 /-- The base change of a pair of Stacks 04PC along `h : T' ⟶ T`: its open subspace is the
 preimage of the given one under the canonical morphism of ambient fibre products, which is
 simultaneously the base change of the open subspace and of its finite projection. -/
-noncomputable def restrictFinitePair (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def restrictFinitePair (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
     (p : FiniteOpenSubspace B S hS f (schemeSpace T)) :
@@ -184,12 +186,12 @@ noncomputable def restrictFinitePair (B : BigFppfSite.{u}) (S : Scheme.{u})
       (schemeSpace T').property X.property Y.property
   have hZ := isOpenSubspace_preimage B S hS κ p.subspace hOld hNew p.isOpen
   exact ⟨qbase, Z, hZ, isFinite_of_isPullback B S hS
-    ((Subfunctor.isPullback_preimage κ p.subspace).paste_vert
+    ((CategoryTheory.Subfunctor.isPullback_preimage κ p.subspace).paste_vert
       (isPullback_baseChangeAmbientMap B S hS f p.toBase (schemeSpaceMap h)))
     p.finite_projection⟩
 
 /-- The restricted pair really is a base change of the original one. -/
-theorem restrictFinitePair_isBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem restrictFinitePair_isBaseChange (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
     (p : FiniteOpenSubspace B S hS f (schemeSpace T)) :
@@ -200,13 +202,13 @@ theorem restrictFinitePair_isBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u})
   change (qbase.hom = yoneda.map h ≫ p.toBase.hom) ∧ _
   refine ⟨rfl, p.subspace.fromPreimage κ, ?_, ?_⟩
   · simpa [qbase, κ, restrictFinitePair, schemeSpaceMap, schemeSpace] using
-      ((Subfunctor.isPullback_preimage κ p.subspace).paste_vert
+      ((CategoryTheory.Subfunctor.isPullback_preimage κ p.subspace).paste_vert
         (isPullback_baseChangeAmbientMap B S hS f p.toBase (schemeSpaceMap h))).flip
   · rw [← Category.assoc, Subfunctor.fromPreimage_ι, Category.assoc,
       baseChangeAmbientMap_snd]
 
 /-- Restriction along the identity is the identity. -/
-theorem restrictFinitePair_id (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem restrictFinitePair_id (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : BigFppfOver B S hS}
     (p : FiniteOpenSubspace B S hS f (schemeSpace T)) :
     restrictFinitePair B S hS f (𝟙 T) p = p := by
@@ -233,7 +235,7 @@ theorem restrictFinitePair_id (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
   rfl
 
 /-- Restriction is compatible with composition. -/
-theorem restrictFinitePair_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem restrictFinitePair_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T T' T'' : BigFppfOver B S hS}
     (h : T' ⟶ T) (k : T'' ⟶ T')
     (p : FiniteOpenSubspace B S hS f (schemeSpace T)) :
@@ -265,3 +267,4 @@ theorem restrictFinitePair_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 end AlgebraicGeometry.Space
 
 end
+end Stacks

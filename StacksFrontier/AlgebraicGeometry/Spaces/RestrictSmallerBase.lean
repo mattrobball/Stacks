@@ -86,9 +86,10 @@ base change of the underlying morphism of schemes
 * [Stacks Project, Tag 03I4](https://stacks.math.columbia.edu/tag/03I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.OverShriek
 
@@ -320,7 +321,7 @@ theorem restrictYonedaUnit_eq (V : Over X) :
   rw [show ((Over.mapPullbackAdj g).homEquiv V ((Over.map g).obj V)).symm
       ((Over.mapPullbackAdj g).unit.app V) = 𝟙 ((Over.map g).obj V) from
     (Equiv.symm_apply_eq _).2 (by
-      rw [(Over.mapPullbackAdj g).homEquiv_unit, Functor.map_id]
+      rw [(Over.mapPullbackAdj g).homEquiv_unit, CategoryTheory.Functor.map_id]
       exact (Category.comp_id _).symm)]
   rw [Category.comp_id]
 
@@ -381,10 +382,11 @@ theorem eq_restrictYonedaUnit_comp {V : Over X} {G : (Over Y)ᵒᵖ ⥤ Type v}
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w
 
-variable (B : BigFppfSite.{w}) (S S' : Scheme.{w}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{w}) (S S' : AlgebraicGeometry.Scheme.{w}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- Restriction along `CategoryTheory.Over.map g` carries sheaves on the big fppf site of `S'` to
@@ -392,28 +394,28 @@ sheaves on the big fppf site of `S`: the localization functor is continuous. -/
 theorem isSheaf_relocalizeRestrict (F' : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type w)
     (hF' : Presheaf.IsSheaf (BigFppfOver.topology B S' hS') F') :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS)
-      ((OverShriek.relocalizeRestrict g).obj F') :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F') :=
   (((Over.map g).sheafPushforwardContinuous (Type w)
     (BigFppfOver.topology B S hS) (BigFppfOver.topology B S' hS')).obj ⟨F', hF'⟩).property
 
 /-- Reindexing a scheme over `S'` equipped with a morphism to `j V` into a scheme over `S` does
 not change the underlying morphism of schemes, so every property of morphisms of schemes is
 inherited. -/
-theorem inverseImage_restrictReindexSnd (Q : MorphismProperty Scheme.{w})
+theorem inverseImage_restrictReindexSnd (Q : MorphismProperty AlgebraicGeometry.Scheme.{w})
     {V : BigFppfOver B S hS} {b : BigFppfOver B S' hS'} (s : b ⟶ (Over.map g).obj V)
     (hs : MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S' hS') s) :
     MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)
-      (OverShriek.restrictReindexSnd g s) := hs
+      (CategoryTheory.OverShriek.restrictReindexSnd g s) := hs
 
 /-- Étaleness of morphisms of schemes is invariant under pre- and post-composition with
 isomorphisms. -/
-private theorem etale_scheme_respectsIso : MorphismProperty.RespectsIso (@Etale.{w}) :=
+private theorem etale_scheme_respectsIso : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{w}) :=
   MorphismProperty.RespectsIso.mk _ (fun e f hf => by
-    let _ : Etale e.hom := inferInstance
-    let _ : Etale f := hf
+    let _ : AlgebraicGeometry.Etale e.hom := inferInstance
+    let _ : AlgebraicGeometry.Etale f := hf
     infer_instance) (fun e f hf => by
-    let _ : Etale e.hom := inferInstance
-    let _ : Etale f := hf
+    let _ : AlgebraicGeometry.Etale e.hom := inferInstance
+    let _ : AlgebraicGeometry.Etale f := hf
     infer_instance)
 
 /-- **Stacks 03I5, part (1), algebraicity.** The restriction of an algebraic space over `S'` along
@@ -421,7 +423,7 @@ a morphism `g : S ⟶ S'` of a big fppf site is an algebraic space over `S`. -/
 @[stacks 03I5 "part (1), algebraicity"]
 theorem isAlgebraicSpace_relocalizeRestrict
     (F' : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type w) (hF' : IsAlgebraicSpace B S' hS' F') :
-    IsAlgebraicSpace B S hS ((OverShriek.relocalizeRestrict g).obj F') := by
+    IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F') := by
   have _ : HasPullbacks B.Schemes := inferInstance
   have _ : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have _ : HasPullbacks (BigFppfOver B S' hS') := inferInstance
@@ -429,31 +431,31 @@ theorem isAlgebraicSpace_relocalizeRestrict
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   have _ : HasBinaryProducts (BigFppfOver B S' hS') :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have _ : (MorphismProperty.inverseImage (@Surjective.{w})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{w})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  have _ : (MorphismProperty.inverseImage (@Etale.{w})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{w})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     have := etale_scheme_respectsIso.{w}
     MorphismProperty.RespectsIso.inverseImage _ _
   refine ⟨isSheaf_relocalizeRestrict B S S' hS hS' g F' hF'.isSheaf, ?_, ?_⟩
   · apply Functor.relativelyRepresentable.diag_of_map_from_obj
     intro V e
-    rw [OverShriek.eq_restrictYonedaUnit_comp g e, OverShriek.restrictYonedaUnit_eq]
+    rw [CategoryTheory.OverShriek.eq_restrictYonedaUnit_comp g e, CategoryTheory.OverShriek.restrictYonedaUnit_eq]
     refine MorphismProperty.comp_mem _ _ _ ?_
-      (OverShriek.relativelyRepresentable_relocalizeRestrict_map g
+      (CategoryTheory.OverShriek.relativelyRepresentable_relocalizeRestrict_map g
         (Functor.relativelyRepresentable.of_diag hF'.diagonal_representable _))
     exact MorphismProperty.RespectsIso.postcomp _ _ _
       (Functor.relativelyRepresentable.map yoneda _)
   · obtain ⟨U, q, hqS, hqE⟩ := hF'.exists_atlas
     refine ⟨(Over.pullback g).obj U,
-      (OverShriek.restrictYonedaIso g U).hom ≫ (OverShriek.relocalizeRestrict g).map q, ?_, ?_⟩
+      (CategoryTheory.OverShriek.restrictYonedaIso g U).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map q, ?_, ?_⟩
     · exact MorphismProperty.RespectsIso.precomp _ _ _
-        (OverShriek.relative_relocalizeRestrict_map g
-          (inverseImage_restrictReindexSnd B S S' hS hS' g (@Surjective.{w})) hqS)
+        (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
+          (inverseImage_restrictReindexSnd B S S' hS hS' g (@AlgebraicGeometry.Surjective.{w})) hqS)
     · exact MorphismProperty.RespectsIso.precomp _ _ _
-        (OverShriek.relative_relocalizeRestrict_map g
-          (inverseImage_restrictReindexSnd B S S' hS hS' g (@Etale.{w})) hqE)
+        (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
+          (inverseImage_restrictReindexSnd B S S' hS hS' g (@AlgebraicGeometry.Etale.{w})) hqE)
 
 add_to_stacks 03I4 "restriction_algebraic_space, algebraicity"
   isAlgebraicSpace_relocalizeRestrict
@@ -468,7 +470,7 @@ of the original ones, and atlas the restriction of the original atlas read throu
 noncomputable def baseChangePresentation
     {F' : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type w} {hF' : IsAlgebraicSpace B S' hS' F'}
     (P' : Space.Presentation B S' hS' F' hF') :
-    Space.Presentation B S hS ((OverShriek.relocalizeRestrict g).obj F')
+    Space.Presentation B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F')
       (isAlgebraicSpace_relocalizeRestrict B S S' hS hS' g F' hF') := by
   have _ : HasPullbacks B.Schemes := inferInstance
   have _ : HasPullbacks (BigFppfOver B S hS) := inferInstance
@@ -477,42 +479,42 @@ noncomputable def baseChangePresentation
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   have _ : HasBinaryProducts (BigFppfOver B S' hS') :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have _ : (MorphismProperty.inverseImage (@Surjective.{w})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{w})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  have _ : (MorphismProperty.inverseImage (@Etale.{w})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{w})
       (BigFppfOver.toScheme B S hS)).RespectsIso := by
-    have _ : MorphismProperty.RespectsIso (@Etale.{w}) :=
+    have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{w}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     exact MorphismProperty.RespectsIso.inverseImage _ _
   set targetC := (Over.pullback g).map P'.target with htargetC
   set sourceC := (Over.pullback g).map P'.source with hsourceC
-  set toSpaceC := (OverShriek.restrictYonedaIso g P'.U).hom ≫
-    (OverShriek.relocalizeRestrict g).map P'.toSpace with htoSpaceC
+  set toSpaceC := (CategoryTheory.OverShriek.restrictYonedaIso g P'.U).hom ≫
+    (CategoryTheory.OverShriek.relocalizeRestrict g).map P'.toSpace with htoSpaceC
   have hpbC : IsPullback (yoneda.map targetC) (yoneda.map sourceC) toSpaceC toSpaceC := by
-    apply (P'.isPullback.map (OverShriek.relocalizeRestrict g)).of_iso'
-      (OverShriek.restrictYonedaIso g P'.R) (OverShriek.restrictYonedaIso g P'.U)
-      (OverShriek.restrictYonedaIso g P'.U) (Iso.refl _)
-    · exact (OverShriek.restrictYonedaIso_naturality g P'.target).symm
-    · exact (OverShriek.restrictYonedaIso_naturality g P'.source).symm
+    apply (P'.isPullback.map (CategoryTheory.OverShriek.relocalizeRestrict g)).of_iso'
+      (CategoryTheory.OverShriek.restrictYonedaIso g P'.R) (CategoryTheory.OverShriek.restrictYonedaIso g P'.U)
+      (CategoryTheory.OverShriek.restrictYonedaIso g P'.U) (Iso.refl _)
+    · exact (CategoryTheory.OverShriek.restrictYonedaIso_naturality g P'.target).symm
+    · exact (CategoryTheory.OverShriek.restrictYonedaIso_naturality g P'.source).symm
     · simp [toSpaceC]
     · simp [toSpaceC]
   have hEq : IsEquivalenceRelation
       ((Over.post B.inclusion).map targetC) ((Over.post B.inclusion).map sourceC) :=
     Space.isEquivalenceRelation_of_isPullback B S hS toSpaceC targetC sourceC hpbC
-  have hEs' : Etale ((Over.post B.inclusion).map P'.source).left := by
+  have hEs' : AlgebraicGeometry.Etale ((Over.post B.inclusion).map P'.source).left := by
     have h := P'.isEtaleEquivalenceRelation.etale_source
     simp only [Stacks.Groupoids.PreRelation.source, prod.lift_snd] at h
     exact h
-  have hEt' : Etale ((Over.post B.inclusion).map P'.target).left := by
+  have hEt' : AlgebraicGeometry.Etale ((Over.post B.inclusion).map P'.target).left := by
     have h := P'.isEtaleEquivalenceRelation.etale_target
     simp only [Stacks.Groupoids.PreRelation.target, prod.lift_fst] at h
     exact h
-  have hEsC : Etale ((Over.post B.inclusion).map sourceC).left := by
-    have sq := (OverShriek.isPullback_pullback_map g P'.source).map B.inclusion
+  have hEsC : AlgebraicGeometry.Etale ((Over.post B.inclusion).map sourceC).left := by
+    have sq := (CategoryTheory.OverShriek.isPullback_pullback_map g P'.source).map B.inclusion
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip hEs'
-  have hEtC : Etale ((Over.post B.inclusion).map targetC).left := by
-    have sq := (OverShriek.isPullback_pullback_map g P'.target).map B.inclusion
+  have hEtC : AlgebraicGeometry.Etale ((Over.post B.inclusion).map targetC).left := by
+    have sq := (CategoryTheory.OverShriek.isPullback_pullback_map g P'.target).map B.inclusion
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip hEt'
   refine
     { U := (Over.pullback g).obj P'.U
@@ -533,12 +535,13 @@ noncomputable def baseChangePresentation
     · simp only [Stacks.Groupoids.PreRelation.target, prod.lift_fst]
       exact hEtC
   · exact MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.relative_relocalizeRestrict_map g
-        (inverseImage_restrictReindexSnd B S S' hS hS' g (@Surjective.{w})) P'.surjective)
+      (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
+        (inverseImage_restrictReindexSnd B S S' hS hS' g (@AlgebraicGeometry.Surjective.{w})) P'.surjective)
   · exact MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.relative_relocalizeRestrict_map g
-        (inverseImage_restrictReindexSnd B S S' hS hS' g (@Etale.{w})) P'.etale)
+      (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
+        (inverseImage_restrictReindexSnd B S S' hS hS' g (@AlgebraicGeometry.Etale.{w})) P'.etale)
 
 end AlgebraicGeometry
 
 end
+end Stacks

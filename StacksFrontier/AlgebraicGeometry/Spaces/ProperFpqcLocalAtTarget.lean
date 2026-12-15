@@ -44,15 +44,17 @@ conjunctive decomposition of properness are stated.
 * [Stacks Project, Tag 0422](https://stacks.math.columbia.edu/tag/0422)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0422.** Properness of morphisms of algebraic spaces over `S` is local on the base
 for the fpqc topology: a morphism is proper exactly when its base change to every member of some
@@ -83,3 +85,4 @@ instance proper_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

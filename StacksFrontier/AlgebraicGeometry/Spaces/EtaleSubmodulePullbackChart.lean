@@ -148,9 +148,9 @@ theorem pushforward_comp_ulift_comp_pushforward_eq {T : Type*} [Category T]
     (ρ : RC ⟶ (F ⋙ G).op ⋙ R.obj) (Q : PresheafOfModules.{max w'' v} RC ⥤ T) :
     _root_.SheafOfModules.pushforward.{v}
         (𝟙 ((G.sheafPushforwardContinuous RingCat.{w} K L).obj R)) ⋙
-      (_root_.SheafOfModules.uliftForPresentationFunctor.{u₂, v₂, w, v, w''} ⋙
+      (uliftForPresentationFunctor.{u₂, v₂, w, v, w''} ⋙
         _root_.SheafOfModules.forget _ ⋙ PresheafOfModules.pushforward (F := F) ρ ⋙ Q) =
-      _root_.SheafOfModules.uliftForPresentationFunctor.{u₃, v₃, w, v, w''} ⋙
+      uliftForPresentationFunctor.{u₃, v₃, w, v, w''} ⋙
         _root_.SheafOfModules.forget _ ⋙ PresheafOfModules.pushforward (F := F ⋙ G) ρ ⋙ Q :=
   rfl
 
@@ -160,8 +160,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### Finite type along an étale morphism -/
 
@@ -169,23 +169,23 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `f : Y ⟶ X` the étale pullback is isomorphic to the pullback of modules of Stacks 03LU
 (`AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback`, Stacks 03LW), which preserves
 finite type (`AlgebraicGeometry.Space.isFiniteTypeOnSite_modulePullback`). -/
-theorem isFiniteTypeOnSite_etaleModulePullback (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : SheafOfModules.IsFiniteTypeOnSite M) :
-    ((etaleModulePullback B S hS f hf).obj M).IsFiniteTypeOnSite := by
-  let e := (modulePullbackIsoEtaleModulePullback B S hS f hf).app M
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_etaleModulePullback (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hM : Stacks.SheafOfModules.IsFiniteTypeOnSite M) :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj M)) := by
+  let e := (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).app M
   -- instance search for `Epi e.hom` gets stuck on a universe constraint
-  exact @isFiniteTypeOnSite_of_epi B S hS Y.obj Y.property _ _ e.hom
+  exact @Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_of_epi B S hS Y.obj Y.property _ _ e.hom
     ⟨fun g h w => by rw [← e.inv_hom_id_assoc g, w, e.inv_hom_id_assoc]⟩
-    (isFiniteTypeOnSite_modulePullback B S hS f M hM)
+    (Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_modulePullback B S hS f M hM)
 
 /-! ### The étale pullback of a submodule -/
 
 /-- **`f^*` of the inclusion of `N` is the inclusion of `f^*N` after the comparison**
 `AlgebraicGeometry.Space.etaleSubmoduleRestrictIso`: both are the identity on sections. -/
-theorem etaleSubmoduleRestrictIso_inv_comp_ι (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    {M : Modules.{u, u} B S hS X.obj X.property} (N : M.Submodule) :
-    (etaleSubmoduleRestrictIso B S hS f hf N).inv ≫ (etaleSubmoduleRestrict B S hS f hf N).ι =
-      (etaleModulePullback B S hS f hf).map N.ι := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleSubmoduleRestrictIso_inv_comp_ι (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (N : M.Submodule) :
+    (Stacks.AlgebraicGeometry.Space.etaleSubmoduleRestrictIso B S hS f hf N).inv ≫ (Stacks.AlgebraicGeometry.Space.etaleSubmoduleRestrict B S hS f hf N).ι =
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).map N.ι := by
   ext V x
   rfl
 
@@ -193,87 +193,87 @@ theorem etaleSubmoduleRestrictIso_inv_comp_ι (f : Y ⟶ X) (hf : IsEtale B S hS
 
 /-- **`AlgebraicGeometry.Space.restrictSubmoduleToChart` is the image of the submodule under the
 chart restriction functor**, `Stacks.SheafOfModules.mapSubmodule`; this holds by definition. -/
-theorem restrictSubmoduleToChart_eq_mapSubmodule (M : Modules.{u, u} B S hS X.obj X.property)
-    (N : M.Submodule) (V : SmallEtale B S hS X.obj) :
-    restrictSubmoduleToChart M N V =
-      Stacks.SheafOfModules.mapSubmodule (restrictToChartSchemeFunctor B S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_eq_mapSubmodule (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (N : M.Submodule) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M N V =
+      Stacks.SheafOfModules.mapSubmodule (Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS X.obj
           X.property V) N :=
   rfl
 
 /-- The étale pullback followed by the chart restriction along `V` is the chart restriction
 along the composite chart. -/
-private theorem etaleModulePullback_comp_restrictToChartSchemeFunctor_aux (f : Y ⟶ X)
-    (hf : IsEtale B S hS f.hom) (V : SmallEtale B S hS Y.obj) :
-    etaleModulePullback.{u, m} B S hS f hf ⋙
-        restrictToChartSchemeFunctor.{u, m} B S hS Y.obj Y.property V =
-      restrictToChartSchemeFunctor.{u, m} B S hS X.obj X.property
-        ((smallEtalePostcomp B S hS f hf).obj V) := by
-  let : HasSheafify (Opens.grothendieckTopology (chartScheme V)) AddCommGrpCat.{max u m} :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullback_comp_restrictToChartSchemeFunctor_aux (f : Y ⟶ X)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, m} B S hS f hf ⋙
+        Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor.{u, m} B S hS Y.obj Y.property V =
+      Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor.{u, m} B S hS X.obj X.property
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V) := by
+  let : HasSheafify (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme V)) AddCommGrpCat.{max u m} :=
     hasSheafifyEssentiallySmallSite _ _
-  let : (Opens.grothendieckTopology (chartScheme V)).WEqualsLocallyBijective
+  let : (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme V)).WEqualsLocallyBijective
       AddCommGrpCat.{max u m} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-  let Q : PresheafOfModules.{max u m} (chartScheme V).ringCatSheaf.obj ⥤
-      _root_.SheafOfModules.{max u m} (chartScheme V).ringCatSheaf :=
-    PresheafOfModules.sheafification (𝟙 (chartScheme V).ringCatSheaf.obj)
+  let Q : PresheafOfModules.{max u m} (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf.obj ⥤
+      _root_.SheafOfModules.{max u m} (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf :=
+    PresheafOfModules.sheafification (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf.obj)
   exact Stacks.SheafOfModules.pushforward_comp_ulift_comp_pushforward_eq
-    (F := openChartFunctor B S hS Y.obj V)
-    (G := smallEtalePostcomp B S hS f hf)
-    (K := (smallEtaleRingedSite B S hS Y.obj Y.property).J)
-    (L := (smallEtaleRingedSite B S hS X.obj X.property).J)
-    (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
-    (hcont := smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS f hf)
-    (chartSchemeRestrictionRingHom B S hS X.obj ((smallEtalePostcomp B S hS f hf).obj V)) Q
+    (F := Stacks.AlgebraicGeometry.Space.openChartFunctor B S hS Y.obj V)
+    (G := Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf)
+    (K := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).J)
+    (L := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J)
+    (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))
+    (hcont := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS f hf)
+    (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V)) Q
 
 /-- **The chart restriction of an étale pullback along a chart of the source is the chart
 restriction of the module along the composite chart.** For an étale `f : Y ⟶ X`, a module `M`
 on `X` and an étale chart `V` of `Y`, the two modules on the Zariski site of the chart scheme
 are equal, not merely isomorphic. -/
-theorem restrictToChartScheme_etaleModulePullback (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, m} B S hS X.obj X.property) (V : SmallEtale B S hS Y.obj) :
-    restrictToChartScheme B S hS Y.obj Y.property ((etaleModulePullback B S hS f hf).obj M) V
-      = restrictToChartScheme B S hS X.obj X.property M ((smallEtalePostcomp B S hS f hf).obj V) :=
-  congrArg (·.obj M) (etaleModulePullback_comp_restrictToChartSchemeFunctor_aux B S hS f hf V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictToChartScheme_etaleModulePullback (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS Y.obj Y.property ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj M) V
+      = Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V) :=
+  congrArg (·.obj M) (Stacks.AlgebraicGeometry.Space.etaleModulePullback_comp_restrictToChartSchemeFunctor_aux B S hS f hf V)
 
 /-- **The chart restriction of the étale pullback of a submodule is the image of the submodule
 under the composite of the étale pullback and the chart restriction.** -/
-theorem restrictSubmoduleToChart_etaleSubmoduleRestrict (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) (N : M.Submodule) (V : SmallEtale B S hS Y.obj) :
-    restrictSubmoduleToChart ((etaleModulePullback B S hS f hf).obj M)
-        (etaleSubmoduleRestrict B S hS f hf N) V =
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_etaleSubmoduleRestrict (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (N : M.Submodule) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj M)
+        (Stacks.AlgebraicGeometry.Space.etaleSubmoduleRestrict B S hS f hf N) V =
       Stacks.SheafOfModules.mapSubmodule
-        (etaleModulePullback B S hS f hf ⋙ restrictToChartSchemeFunctor B S hS Y.obj
+        (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf ⋙ Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS Y.obj
             Y.property V) N :=
   Stacks.SheafOfModules.mapSubmodule_eq_mapSubmodule_comp_of_iso
-    (etaleModulePullback B S hS f hf) (restrictToChartSchemeFunctor B S hS Y.obj Y.property V) N
-    (etaleSubmoduleRestrictIso B S hS f hf N).symm
-    (etaleSubmoduleRestrictIso_inv_comp_ι B S hS f hf N)
+    (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf) (Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS Y.obj Y.property V) N
+    (Stacks.AlgebraicGeometry.Space.etaleSubmoduleRestrictIso B S hS f hf N).symm
+    (Stacks.AlgebraicGeometry.Space.etaleSubmoduleRestrictIso_inv_comp_ι B S hS f hf N)
 
 /-- **The étale pullback followed by the chart restriction along a chart of the source is the
 chart restriction along the composite chart**, as functors of the module: the functor-level form
 of `AlgebraicGeometry.Space.restrictToChartScheme_etaleModulePullback`. -/
-theorem etaleModulePullback_comp_restrictToChartSchemeFunctor (f : Y ⟶ X)
-    (hf : IsEtale B S hS f.hom) (V : SmallEtale B S hS Y.obj) :
-    etaleModulePullback.{u, m} B S hS f hf ⋙
-        restrictToChartSchemeFunctor.{u, m} B S hS Y.obj Y.property V =
-      restrictToChartSchemeFunctor.{u, m} B S hS X.obj X.property
-        ((smallEtalePostcomp B S hS f hf).obj V) :=
-  etaleModulePullback_comp_restrictToChartSchemeFunctor_aux B S hS f hf V
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullback_comp_restrictToChartSchemeFunctor (f : Y ⟶ X)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, m} B S hS f hf ⋙
+        Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor.{u, m} B S hS Y.obj Y.property V =
+      Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor.{u, m} B S hS X.obj X.property
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V) :=
+  Stacks.AlgebraicGeometry.Space.etaleModulePullback_comp_restrictToChartSchemeFunctor_aux B S hS f hf V
 
 /-- **The chart restriction of the étale pullback of a submodule along a chart `V` of `Y` is the
 chart restriction of the submodule along the composite chart of `X`.** The two submodules live
 in the chart restrictions of `f^*M` along `V` and of `M` along the composite chart, which are
 equal (`AlgebraicGeometry.Space.restrictToChartScheme_etaleModulePullback`) but not
 syntactically, so the identification is a heterogeneous equality. -/
-theorem restrictSubmoduleToChart_etaleSubmoduleRestrict_heq (f : Y ⟶ X)
-    (hf : IsEtale B S hS f.hom) (M : Modules.{u, u} B S hS X.obj X.property) (N : M.Submodule)
-    (V : SmallEtale B S hS Y.obj) :
-    restrictSubmoduleToChart ((etaleModulePullback B S hS f hf).obj M)
-        (etaleSubmoduleRestrict B S hS f hf N) V ≍
-      restrictSubmoduleToChart M N ((smallEtalePostcomp B S hS f hf).obj V) :=
-  (heq_of_eq (restrictSubmoduleToChart_etaleSubmoduleRestrict B S hS f hf M N V)).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_etaleSubmoduleRestrict_heq (f : Y ⟶ X)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (N : M.Submodule)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj M)
+        (Stacks.AlgebraicGeometry.Space.etaleSubmoduleRestrict B S hS f hf N) V ≍
+      Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M N ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V) :=
+  (heq_of_eq (Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_etaleSubmoduleRestrict B S hS f hf M N V)).trans
     (Stacks.SheafOfModules.mapSubmodule_heq_of_eq
-      (etaleModulePullback_comp_restrictToChartSchemeFunctor B S hS f hf V) N)
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback_comp_restrictToChartSchemeFunctor B S hS f hf V) N)
 
 end AlgebraicGeometry.Space
 

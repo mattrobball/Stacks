@@ -112,7 +112,7 @@ private theorem exists_closedImmersion_chart (i : Z ⟶ X) [IsImmersion i] (V : 
     ∃ U : X.affineOpens, x ∈ i ⁻¹ᵁ U.val ∧ i ⁻¹ᵁ U.val ≤ V ∧
       IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl) := by
   obtain ⟨U, hxU, hUV, hUcob⟩ := exists_affineChart_mem i V x hx
-  exact ⟨U, hxU, hUV, isClosedImmersion_resLE_of_le_coborderRange i U.val hUcob⟩
+  exact ⟨U, hxU, hUV, AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val hUcob⟩
 
 /-! ### Graded commutativity of the conormal algebra -/
 
@@ -230,7 +230,7 @@ theorem pairwiseCommutes_conormalAlgebra (i : Z ⟶ X) [IsImmersion i] :
 /-- `Sym*(𝒞_{Z/X})`, the symmetric algebra of the conormal sheaf of an immersion. -/
 abbrev conormalSymmetricAlgebra (i : Z ⟶ X) [IsImmersion i] :
     SheafOfModules.GradedAlgebra.{u, u} Z.ringCatSheaf :=
-  Scheme.Modules.symmetricAlgebra Z ((conormalAlgebra i).algebra.piece 1)
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z ((conormalAlgebra i).algebra.piece 1)
 
 /-- **Stacks Project, Tag 0632.** The canonical map `Sym*(𝒞_{Z/X}) ⟶ 𝒞_{Z/X,*}` of graded
 `𝒪_Z`-algebras, the unital homomorphism which is the identity on degree-one generators. -/
@@ -241,16 +241,16 @@ abbrev conormalSymmetricAlgebra (i : Z ⟶ X) [IsImmersion i] :
 def conormalSymmetricHom (i : Z ⟶ X) [IsImmersion i] :
     SheafOfModules.GradedAlgebra.UnitalHom (conormalSymmetricAlgebra i)
       (conormalAlgebra i).algebra :=
-  (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z
       ((conormalAlgebra i).algebra.piece 1)).isUniversal.desc
     (conormalAlgebra i).algebra (𝟙 _) (pairwiseCommutes_conormalAlgebra i)
 
 /-- The canonical map is the identity on the degree-one generators of the symmetric algebra. -/
 theorem conormalSymmetricHom_gen (i : Z ⟶ X) [IsImmersion i] :
-    Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1) ≫
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1) ≫
         (conormalSymmetricHom i).app 1 =
       𝟙 ((conormalAlgebra i).algebra.piece 1) :=
-  (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z
       ((conormalAlgebra i).algebra.piece 1)).isUniversal.desc_extends
     (conormalAlgebra i).algebra (𝟙 _) (pairwiseCommutes_conormalAlgebra i)
 
@@ -260,10 +260,10 @@ generators is the canonical map, so the canonical map is well defined. -/
 theorem conormalSymmetricHom_unique (i : Z ⟶ X) [IsImmersion i]
     {g : SheafOfModules.GradedAlgebra.UnitalHom (conormalSymmetricAlgebra i)
       (conormalAlgebra i).algebra}
-    (hg : Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1) ≫
+    (hg : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1) ≫
       g.app 1 = 𝟙 ((conormalAlgebra i).algebra.piece 1)) :
     g = conormalSymmetricHom i :=
-  (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z
       ((conormalAlgebra i).algebra.piece 1)).isUniversal.desc_unique
     (conormalAlgebra i).algebra (𝟙 _) (pairwiseCommutes_conormalAlgebra i) hg
 
@@ -275,8 +275,8 @@ and the canonical map is the identity on it. -/
 @[stacks 0632 "the canonical map Sym*(C_{Z/X}) → C_{Z/X,*} is an isomorphism in degree 1"]
 theorem isIso_conormalSymmetricHom_app_one (i : Z ⟶ X) [IsImmersion i] :
     IsIso ((conormalSymmetricHom i).app 1) :=
-  have : IsIso (Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1)) :=
-    Scheme.Modules.isIso_symmetricAlgebraGen Z _
+  have : IsIso (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1)) :=
+    AlgebraicGeometry.Scheme.Modules.isIso_symmetricAlgebraGen Z _
   IsIso.of_isIso_fac_left (conormalSymmetricHom_gen i)
 
 /-! ### Degree zero of the conormal algebra -/
@@ -312,7 +312,7 @@ private theorem ConormalAlgebraData.eq_zero_of_smul_one_chart {i : Z ⟶ X} [IsI
     (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
     (s : Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)))
     (hs : s • D.algebra.one.eval (op (i ⁻¹ᵁ U.val)) = 0) : s = 0 := by
-  obtain ⟨r, hr⟩ := app_surjective_of_closedRestriction i U hU s
+  obtain ⟨r, hr⟩ := AlgebraicGeometry.app_surjective_of_closedRestriction i U hU s
   have h0 : D.localMap U hU 0 ⟨r, by simp⟩ = 0 := by
     rw [D.localMap_zero_eq_smul_one U hU ⟨r, by simp⟩]
     rw [show (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)) from (i.app U).hom r) = s from hr]
@@ -369,9 +369,9 @@ private theorem injective_conormalSymmetricHom_app_zero (i : Z ⟶ X) [IsImmersi
     Function.Injective
       (PresheafOfModules.Hom.app ((conormalSymmetricHom i).app 0).val (op V)) := by
   intro y y' h
-  obtain ⟨r, hr⟩ := (Scheme.Modules.bijective_smul_one_symmetricAlgebra Z
+  obtain ⟨r, hr⟩ := (AlgebraicGeometry.Scheme.Modules.bijective_smul_one_symmetricAlgebra Z
     ((conormalAlgebra i).algebra.piece 1) V).2 y
-  obtain ⟨r', hr'⟩ := (Scheme.Modules.bijective_smul_one_symmetricAlgebra Z
+  obtain ⟨r', hr'⟩ := (AlgebraicGeometry.Scheme.Modules.bijective_smul_one_symmetricAlgebra Z
     ((conormalAlgebra i).algebra.piece 1) V).2 y'
   replace hr : r • (conormalSymmetricAlgebra i).one.eval (op V) = y := hr
   replace hr' : r' • (conormalSymmetricAlgebra i).one.eval (op V) = y' := hr'
@@ -423,7 +423,7 @@ noncomputable def conormalPieceZeroIso (i : Z ⟶ X) [IsImmersion i] :
     (conormalAlgebra i).algebra.piece 0 ≅ SheafOfModules.unit Z.ringCatSheaf :=
   haveI := isIso_conormalSymmetricHom_app_zero i
   (asIso ((conormalSymmetricHom i).app 0)).symm ≪≫
-    Scheme.Modules.symmetricAlgebraPieceZeroIso Z ((conormalAlgebra i).algebra.piece 1)
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso Z ((conormalAlgebra i).algebra.piece 1)
 
 /-! ### Surjectivity -/
 
@@ -434,7 +434,7 @@ private theorem conormalSymmetricHom_app_one_gen (i : Z ⟶ X) [IsImmersion i] (
     (x : ((conormalAlgebra i).algebra.piece 1).val.obj (op V)) :
     PresheafOfModules.Hom.app ((conormalSymmetricHom i).app 1).val (op V)
         (PresheafOfModules.Hom.app
-          (Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1)).val
+          (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1)).val
           (op V) x) =
       x :=
   congrArg
@@ -482,7 +482,7 @@ theorem exists_conormalSymmetricHom_app_eq_localMap (i : Z ⟶ X) [IsImmersion i
         obtain ⟨s, hs⟩ := ih ⟨b, hb⟩
         refine ⟨((conormalSymmetricAlgebra i).mul (n : ℤ) 1).app (op (i ⁻¹ᵁ U.val)) s
           (PresheafOfModules.Hom.app
-            (Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1)).val
+            (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z ((conormalAlgebra i).algebra.piece 1)).val
             (op (i ⁻¹ᵁ U.val)) ((conormalAlgebra i).localMap U hU 1 ⟨c, hc1⟩)), ?_⟩
         rw [(conormalSymmetricHom i).map_mul (n : ℤ) 1 (op (i ⁻¹ᵁ U.val)), hs,
           conormalSymmetricHom_app_one_gen]

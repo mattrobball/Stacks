@@ -44,7 +44,7 @@ open Stacks.AlgebraicGeometry.ProjChartGradedVeronese (ratioOf_iso)
 open Stacks.AlgebraicGeometry.ProjChartGradedPullback
   (ratioOf_den_congr resLE_glued coveringOpen_eq)
 open Stacks.AlgebraicGeometry.ProjChartRatioPullback (pullSection)
-open AlgebraicGeometry (pullbackSectionHom)
+open _root_.Stacks.AlgebraicGeometry (pullbackSectionHom)
 open Stacks.AlgebraicGeometry.ProjChartCocycle (ratioOf)
 open Stacks.MorphismToProj (HomogeneousRatios)
 open Stacks.NonvanishingOpen (nonvanishingOpen)

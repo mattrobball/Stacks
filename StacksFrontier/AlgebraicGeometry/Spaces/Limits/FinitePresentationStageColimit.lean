@@ -36,13 +36,15 @@ Base change is only pseudofunctorial, so germs are restricted through the compar
   performed nor on the representatives of the two germs.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two elementary lemmas -/
 
@@ -62,7 +64,7 @@ theorem iso_hom_comp_inv_comp_inv {C : Type*} [Category C] {P Q R T : C} (α : P
 
 section Shift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Conjugating a morphism of base changes by the comparison isomorphisms of a factorisation.**
 Out of a morphism between the base changes of two objects along `e₁` and `e₂` it produces one
@@ -200,7 +202,7 @@ end Cofiltered
 
 section Defs
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {I : Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type u}
   [Category.{u} I] (Z : I ⥤ BigFppfOver B S hS)
 
 /-- **An object of the filtered `2`-colimit of the categories `FP_{Z i}`**: a stage of the system
@@ -215,7 +217,7 @@ end Defs
 
 namespace StageColimit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {I : Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {I : Type u}
   [Category.{u} I] {Z : I ⥤ BigFppfOver B S hS}
 
 /-! ### Restriction of a morphism over a stage to an earlier stage -/
@@ -595,7 +597,7 @@ theorem rel_assoc (r : Rep X Y) (r' : Rep Y W) (r'' : Rep W V) :
 the stages of a cofiltered system**: an object is a space over a stage, and a morphism is a germ
 of morphisms over the stages below. -/
 noncomputable instance instCategory : Category (StageColimit B S hS Z) where
-  Hom X Y := Quotient (setoid X Y)
+  Hom X Y := _root_.Quotient (setoid X Y)
   id X := Quotient.mk _ (idRep X)
   comp f g := Quotient.map₂ compRep (fun _ _ hr _ _ hr' ↦ rel_compRep hr hr') f g
   id_comp f := Quotient.inductionOn f fun r ↦ Quotient.sound (rel_id_comp r)
@@ -626,3 +628,4 @@ end StageColimit
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

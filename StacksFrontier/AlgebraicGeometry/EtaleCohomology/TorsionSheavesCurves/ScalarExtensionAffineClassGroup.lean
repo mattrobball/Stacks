@@ -34,7 +34,7 @@ namespace Stacks.EtaleCohomology
 
 /-- A smooth curve over `k`, extended to `k'`, has a Noetherian underlying space. -/
 instance noetherianSpace_scalarExtension {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k']
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k']
     [IsAlgClosed k'] : NoetherianSpace (scalarExtension k k' g) :=
   (isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve
     (scalarExtensionSnd k k' g)).2.2.1
@@ -80,7 +80,7 @@ end Map
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (q : Y ⟶ Spec (.of k))
-  (j : X ⟶ Y) [IsOpenImmersion j] [IsCurve k q] [Smooth q] [IsCurve k (j ≫ q)] [Smooth (j ≫ q)]
+  (j : X ⟶ Y) [IsOpenImmersion j] [AlgebraicGeometry.IsCurve k q] [Smooth q] [AlgebraicGeometry.IsCurve k (j ≫ q)] [Smooth (j ≫ q)]
   (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
 
 omit [Smooth (j ≫ q)] [IsAlgClosed k'] in
@@ -101,7 +101,7 @@ theorem closedPointsMapOfOpenImmersion_scalarExtensionClosedPoint (x : closedPoi
       scalarExtensionClosedPoint q k' (closedPointsMapOfOpenImmersion (j ≫ q) q j x) :=
   Subtype.ext (scalarExtensionMap_scalarExtensionClosedPoint q j k' x)
 
-omit [IsOpenImmersion j] [IsCurve k q] [IsCurve k (j ≫ q)] [Smooth (j ≫ q)] [IsAlgClosed k'] in
+omit [IsOpenImmersion j] [AlgebraicGeometry.IsCurve k q] [AlgebraicGeometry.IsCurve k (j ≫ q)] [Smooth (j ≫ q)] [IsAlgClosed k'] in
 /-- The closed point over `y` lies in `X_{k'}` exactly when `y` lies in `X`. -/
 theorem scalarExtensionClosedPoint_mem_range_iff (y : closedPoints Y) :
     (scalarExtensionClosedPoint q k' y).val ∈ Set.range (scalarExtensionMap q j k').base ↔
@@ -118,13 +118,13 @@ theorem exists_scalarExtensionClosedPoint_eq_of_notMem_range
     ∃ y : closedPoints Y, y.val ∉ Set.range j.base ∧ scalarExtensionClosedPoint q k' y = y' := by
   rw [range_scalarExtensionMap, Set.mem_preimage] at hy'
   have hη : j.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral j).out 1 2).mp
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral j).out 1 2).mp
       (isDominant_of_isOpenImmersion_of_isCurve j)
   have hne : (scalarExtensionFst k k' q).base y'.val ≠ genericPoint Y := fun h =>
     hy' ⟨genericPoint X, hη.trans h.symm⟩
   let y : closedPoints Y :=
     ⟨_, Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint Y
-      (IsCurve.topologicalKrullDim_eq_one q) hne⟩
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one q) hne⟩
   exact ⟨y, hy', Subtype.ext (eq_scalarExtensionClosedPoint q k' y rfl).symm⟩
 
 variable [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [NoetherianSpace X] [NoetherianSpace Y]
@@ -160,7 +160,7 @@ theorem closedPointDivisorRestriction_mapDomain_scalarExtensionClosedPoint
 
 /-- **The class group map on divisor classes** is `σ_*` on divisors. -/
 theorem curveClassGroupScalarExtensionMap_mk {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
-    [IsCurve k g] [Smooth g] (d : closedPoints Z →₀ ℤ) :
+    [AlgebraicGeometry.IsCurve k g] [Smooth g] (d : closedPoints Z →₀ ℤ) :
     curveClassGroupScalarExtensionMap g k' (QuotientAddGroup.mk d : curveClassGroup g) =
       (QuotientAddGroup.mk (Finsupp.mapDomain (scalarExtensionClosedPoint g k') d) :
         curveClassGroup (scalarExtensionSnd k k' g)) := by

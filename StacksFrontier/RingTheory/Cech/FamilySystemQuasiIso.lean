@@ -143,7 +143,7 @@ private theorem quasiIso_of_cechZeroIso_comp {r s : ℕ} {f : Fin r → R.obj V}
     (hfg : PrimeSpectrum.zeroLocus ((Ideal.span (Set.range f) : Ideal (R.obj V)) :
         Set (R.obj V)) =
       PrimeSpectrum.zeroLocus ((Ideal.span (Set.range g) : Ideal (R.obj V)) : Set (R.obj V)))
-    (u : Cech.cechComplex f (R.obj V) ⟶ Cech.cechComplex g (R.obj V))
+    (u : Root.Cech.cechComplex f (R.obj V) ⟶ Root.Cech.cechComplex g (R.obj V))
     (hu : u.f 0 ≫ (LocalCohomology.cechZeroIso g (ModuleCat.of (R.obj V) (R.obj V))).hom =
       (LocalCohomology.cechZeroIso f (ModuleCat.of (R.obj V) (R.obj V))).hom) :
     QuasiIso u := by

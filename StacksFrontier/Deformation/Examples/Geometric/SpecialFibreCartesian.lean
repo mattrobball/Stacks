@@ -41,9 +41,10 @@ arbitrary scheme over the spectrum of an object of `𝒞_Λ`.
 * [Stacks Project, Tag 0DY7](https://stacks.math.columbia.edu/tag/0DY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -94,3 +95,4 @@ theorem isPullback_of_ker_eq_baseIdeal_of_eq {A : ArtinianLocalAlgCat.{u, u, u} 
 end Deformation.Examples
 
 end
+end Stacks

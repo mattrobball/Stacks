@@ -71,17 +71,19 @@ one throughout.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w m
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A sheaf of modules on the associated fppf site of a category fibred in groupoids, read as a
 sheaf of modules on one of the five associated sites.  Neither the underlying presheaf of
@@ -149,3 +151,4 @@ public theorem internalHomSheaf_restrictSiteModules_eq (τ : SiteKind)
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

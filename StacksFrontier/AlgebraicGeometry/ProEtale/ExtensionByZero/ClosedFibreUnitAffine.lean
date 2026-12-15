@@ -60,16 +60,18 @@ of a clopen decomposition of `X`, and a sheaf sends a clopen decomposition to a 
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The site `S_app` is essentially small relative to any universe containing its objects. -/
-instance AppSmallProetale.essentiallySmall (S : Scheme.{u}) :
+instance AppSmallProetale.essentiallySmall (S : AlgebraicGeometry.Scheme.{u}) :
     EssentiallySmall.{max (u + 1) v} (AppSmallProetale S) :=
   essentiallySmall_of_small_of_locallySmall _
 
@@ -81,19 +83,19 @@ construction
 not reach the coefficient universe `max (u + 1) v`, as it needs the forgetful functor of
 `AddCommGrpCat` to preserve filtered colimits of a smaller size, which Mathlib does not provide.
 The declarations below that need it name it, with its universes written. -/
-theorem AppSmallProetale.hasSheafify_addCommGrp (S : Scheme.{u}) :
+theorem AppSmallProetale.hasSheafify_addCommGrp (S : AlgebraicGeometry.Scheme.{u}) :
     HasSheafify (AppSmallProetale.inducedTopology S) AddCommGrpCat.{max (u + 1) v} :=
   hasSheafifyEssentiallySmallSite _ _
 
 /-- Sheafification of abelian presheaves on `S_app` inverts exactly the locally bijective
 morphisms. -/
-instance AppSmallProetale.wEqualsLocallyBijective_addCommGrp (S : Scheme.{u}) :
+instance AppSmallProetale.wEqualsLocallyBijective_addCommGrp (S : AlgebraicGeometry.Scheme.{u}) :
     (AppSmallProetale.inducedTopology S).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
 
 section Adjunction
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsAffine X] [IsAffine Z]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z]
 variable (A : Type*) [Category A] [HasWeakSheafify (AppSmallProetale.inducedTopology Z) A]
 
 /-- The inverse image along the closed immersion `i` on the sites `S_app`: a sheaf `G` on
@@ -113,7 +115,7 @@ def appSheafAdjunction :
       (appProetaleBaseChange i).sheafPushforwardContinuous A
         (AppSmallProetale.inducedTopology X) (AppSmallProetale.inducedTopology Z) :=
   Adjunction.restrictFullyFaithful
-    ((Functor.whiskeringLeftAdjunctionOfAdjunction A
+    ((CategoryTheory.Functor.whiskeringLeftAdjunctionOfAdjunction A
       (appProetaleLiftAdjunction i)).comp (sheafificationAdjunction _ _))
     (fullyFaithfulSheafToPresheaf _ _) (Functor.FullyFaithful.id _)
     (Functor.rightUnitor _).symm
@@ -130,7 +132,7 @@ theorem appSheafAdjunction_unit_app_hom_app (G : Sheaf (AppSmallProetale.induced
         (toSheafify (AppSmallProetale.inducedTopology Z) ((appProetaleLift i).op ⋙ G.obj)).app
           (op ((appProetaleBaseChange i).obj U)) := by
   simp only [appSheafAdjunction, Adjunction.restrictFullyFaithful,
-    Functor.whiskeringLeftAdjunctionOfAdjunction]
+    CategoryTheory.Functor.whiskeringLeftAdjunctionOfAdjunction]
   simp only [Functor.id_obj, Functor.comp_obj, ObjectProperty.ι_obj, Functor.whiskeringLeft_obj_obj,
     Functor.FullyFaithful.homEquiv, Iso.symm_symm_eq, Equiv.trans_def, NatIso.trans_app,
     Equiv.symm_mk, Adjunction.mkOfHomEquiv_unit_app, Equiv.trans_apply, Equiv.coe_fn_mk,
@@ -150,28 +152,28 @@ end Adjunction
 
 section Transport
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsAffine X] [IsAffine Z]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z]
 
 /-- Restriction to `S_app` carries the direct image of abelian pro-étale sheaves along `i` to
 the direct image along base change `u` on the sites `S_app`. -/
 def appRestrictionDirectImageIso :
     (AppSmallProetale.inclusion Z).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-        (AppSmallProetale.inducedTopology Z) (Scheme.ProEt.topology Z) ⋙
+        (AppSmallProetale.inducedTopology Z) (AlgebraicGeometry.Scheme.ProEt.topology Z) ⋙
       (appProetaleBaseChange i).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
         (AppSmallProetale.inducedTopology X) (AppSmallProetale.inducedTopology Z) ≅
     Abelian.proetaleDirectImage.{u, v} i ⋙
       (AppSmallProetale.inclusion X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-        (AppSmallProetale.inducedTopology X) (Scheme.ProEt.topology X) := by
+        (AppSmallProetale.inducedTopology X) (AlgebraicGeometry.Scheme.ProEt.topology X) := by
   have hc : (AppSmallProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).IsContinuous
-      (AppSmallProetale.inducedTopology X) (Scheme.ProEt.topology Z) :=
-    Functor.isContinuous_comp _ _ _ (Scheme.ProEt.topology X) _
+      (AppSmallProetale.inducedTopology X) (AlgebraicGeometry.Scheme.ProEt.topology Z) :=
+    Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.ProEt.topology X) _
   exact Functor.sheafPushforwardContinuousComp'
       (eFG := eqToIso (appProetaleBaseChange_comp_inclusion i))
       (A := AddCommGrpCat.{max (u + 1) v}) (J := AppSmallProetale.inducedTopology X)
-      (K := AppSmallProetale.inducedTopology Z) (L := Scheme.ProEt.topology Z) ≪≫
+      (K := AppSmallProetale.inducedTopology Z) (L := AlgebraicGeometry.Scheme.ProEt.topology Z) ≪≫
     (Functor.sheafPushforwardContinuousComp' (eFG := Iso.refl _)
       (A := AddCommGrpCat.{max (u + 1) v}) (J := AppSmallProetale.inducedTopology X)
-      (K := Scheme.ProEt.topology X) (L := Scheme.ProEt.topology Z)).symm
+      (K := AlgebraicGeometry.Scheme.ProEt.topology X) (L := AlgebraicGeometry.Scheme.ProEt.topology Z)).symm
 
 /-- **Transport of the unit to the sites `S_app`.** The unit `F ⟶ i_* i^{-1} F` of the abelian
 pro-étale adjunction is invertible on sections over an object `U` of `X_app` as soon as the
@@ -182,11 +184,11 @@ by `appSheafPullback`, are left adjoint to the same functor up to the isomorphis
 `appRestrictionDirectImageIso`, and the two restrictions are equivalences (Stacks 098X); the
 isomorphism between the two left adjoints that this produces intertwines the units. -/
 theorem isIso_proetaleUnit_app_of_isIso_appSheafAdjunction_unit
-    (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) (U : AppSmallProetale X)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) (U : AppSmallProetale X)
     (h : haveI := AppSmallProetale.hasSheafify_addCommGrp.{u, v} Z
       IsIso (((appSheafAdjunction i AddCommGrpCat.{max (u + 1) v}).unit.app
       (((AppSmallProetale.inclusion X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-        (AppSmallProetale.inducedTopology X) (Scheme.ProEt.topology X)).obj F)).hom.app
+        (AppSmallProetale.inducedTopology X) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F)).hom.app
           (op U))) :
     IsIso (((Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).unit.app F).hom.app
       (op ((AppSmallProetale.inclusion X).obj U))) :=
@@ -194,9 +196,9 @@ theorem isIso_proetaleUnit_app_of_isIso_appSheafAdjunction_unit
   by
   let A := AddCommGrpCat.{max (u + 1) v}
   let RX := (AppSmallProetale.inclusion X).sheafPushforwardContinuous A
-    (AppSmallProetale.inducedTopology X) (Scheme.ProEt.topology X)
+    (AppSmallProetale.inducedTopology X) (AlgebraicGeometry.Scheme.ProEt.topology X)
   let RZ := (AppSmallProetale.inclusion Z).sheafPushforwardContinuous A
-    (AppSmallProetale.inducedTopology Z) (Scheme.ProEt.topology Z)
+    (AppSmallProetale.inducedTopology Z) (AlgebraicGeometry.Scheme.ProEt.topology Z)
   let Su := (appProetaleBaseChange i).sheafPushforwardContinuous A
     (AppSmallProetale.inducedTopology X) (AppSmallProetale.inducedTopology Z)
   let D := Abelian.proetaleDirectImage.{u, v} i
@@ -247,23 +249,23 @@ section Top
 
 /-- An affine object of the small pro-étale site of an affine scheme whose structure morphism
 is étale is an object of `S_app`. -/
-theorem isAppSmall_of_etale {S : Scheme.{u}} [IsAffine S] (V : S.ProEt) [IsAffine V.left]
-    [Etale V.hom] : IsAppSmall S V := by
-  refine ⟨‹IsAffine V.left›, ?_⟩
-  have : IsAffine ((𝟭 Scheme).obj V.left) := ‹IsAffine V.left›
-  have : IsAffine ((Functor.fromPUnit S).obj V.right) := ‹IsAffine S›
+theorem isAppSmall_of_etale {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (V : S.ProEt) [AlgebraicGeometry.IsAffine V.left]
+    [AlgebraicGeometry.Etale V.hom] : IsAppSmall S V := by
+  refine ⟨‹AlgebraicGeometry.IsAffine V.left›, ?_⟩
+  have : AlgebraicGeometry.IsAffine ((𝟭 AlgebraicGeometry.Scheme).obj V.left) := ‹AlgebraicGeometry.IsAffine V.left›
+  have : AlgebraicGeometry.IsAffine ((Functor.fromPUnit S).obj V.right) := ‹AlgebraicGeometry.IsAffine S›
   let : Algebra Γ(S, ⊤) Γ(V.left, ⊤) := V.hom.appTop.hom.toAlgebra
   exact indEtale_of_etale
-    (HasRingHomProperty.appTop (P := @Etale) V.hom inferInstance).toAlgebra
+    (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) V.hom inferInstance).toAlgebra
 
 /-- The final object of `S_app`: the scheme `S` itself. -/
-def AppSmallProetale.top (S : Scheme.{u}) [IsAffine S] : AppSmallProetale S :=
-  haveI : IsAffine (Scheme.ProEt.mk (𝟙 S)).left := ‹IsAffine S›
-  haveI : Etale (Scheme.ProEt.mk (𝟙 S)).hom := inferInstanceAs (Etale (𝟙 S))
-  ⟨Scheme.ProEt.mk (𝟙 S), isAppSmall_of_etale (Scheme.ProEt.mk (𝟙 S))⟩
+def AppSmallProetale.top (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] : AppSmallProetale S :=
+  haveI : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 S)).left := ‹AlgebraicGeometry.IsAffine S›
+  haveI : AlgebraicGeometry.Etale (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 S)).hom := inferInstanceAs (AlgebraicGeometry.Etale (𝟙 S))
+  ⟨AlgebraicGeometry.Scheme.ProEt.mk (𝟙 S), isAppSmall_of_etale (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 S))⟩
 
 /-- `S` is a final object of `S_app`. -/
-def AppSmallProetale.isTerminalTop (S : Scheme.{u}) [IsAffine S] :
+def AppSmallProetale.isTerminalTop (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
     IsTerminal (AppSmallProetale.top S) :=
   IsTerminal.ofUniqueHom
     (fun U ↦ ObjectProperty.homMk (MorphismProperty.Over.homMk U.obj.hom (Category.comp_id _)))
@@ -274,7 +276,7 @@ end Top
 
 section Sheafification
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsAffine X] [IsAffine Z]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z]
 
 /-- A clopen piece `U` of `X` is an object of `X_app` at which the counit of `v ⊣ u` is
 invertible, provided `Γ(X, ⊤)` is w-contractible and the ideal of `Z` lies in its Jacobson
@@ -283,15 +285,15 @@ w-contractible, and the image of the Jacobson radical lies in the Jacobson radic
 theorem isIso_counit_app_of_isOpenImmersion_of_isClosed
     (hA : ProetaleWContractible.IsWContractible.{u, u} Γ(X, ⊤))
     (hI : appTopKer i ≤ Ring.jacobson Γ(X, ⊤))
-    (U : AppSmallProetale X) [IsOpenImmersion U.obj.hom]
+    (U : AppSmallProetale X) [AlgebraicGeometry.IsOpenImmersion U.obj.hom]
     (hU : IsClosed (Set.range U.obj.hom.base)) :
     IsIso ((appProetaleLiftAdjunction i).counit.app U) := by
-  have _ : IsClosedImmersion U.obj.hom := IsClosedImmersion.of_isPreimmersion _ hU
-  have _ : IsAffine U.obj.left := U.property.1
-  have _ : IsAffine ((Functor.fromPUnit X).obj U.obj.right) := ‹IsAffine X›
+  have _ : AlgebraicGeometry.IsClosedImmersion U.obj.hom := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ hU
+  have _ : AlgebraicGeometry.IsAffine U.obj.left := U.property.1
+  have _ : AlgebraicGeometry.IsAffine ((Functor.fromPUnit X).obj U.obj.right) := ‹AlgebraicGeometry.IsAffine X›
   have hsurj : Function.Surjective U.obj.hom.appTop.hom := surjective_appTop_hom U.obj.hom
   have hfp : U.obj.hom.appTop.hom.FinitePresentation :=
-    HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) U.obj.hom inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFinitePresentation) U.obj.hom inferInstance
   let : Algebra Γ(X, ⊤) Γ(U.obj.left, ⊤) := U.obj.hom.appTop.hom.toAlgebra
   have : Algebra.FinitePresentation Γ(X, ⊤) Γ(U.obj.left, ⊤) := hfp
   have hker : (RingHom.ker U.obj.hom.appTop.hom).FG :=
@@ -309,8 +311,8 @@ private theorem isIso_counit_app_top
     (hA : ProetaleWContractible.IsWContractible.{u, u} Γ(X, ⊤))
     (hI : appTopKer i ≤ Ring.jacobson Γ(X, ⊤)) :
     IsIso ((appProetaleLiftAdjunction i).counit.app (AppSmallProetale.top X)) := by
-  have _ : IsOpenImmersion (AppSmallProetale.top X).obj.hom :=
-    inferInstanceAs (IsOpenImmersion (𝟙 X))
+  have _ : AlgebraicGeometry.IsOpenImmersion (AppSmallProetale.top X).obj.hom :=
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 X))
   refine isIso_counit_app_of_isOpenImmersion_of_isClosed i hA hI _ ?_
   have : Set.range (AppSmallProetale.top X).obj.hom.base = Set.univ :=
     Set.eq_univ_of_forall fun x ↦ ⟨x, rfl⟩
@@ -359,12 +361,12 @@ theorem isIso_toSheafify_app_appProetaleBaseChange_top
   have hQ : Presheaf.IsSheaf JZ (sheafify JZ P ⋙ forget AddCommGrpCat.{max (u + 1) v}) :=
     ((sheafCompose JZ (forget AddCommGrpCat.{max (u + 1) v})).obj
       ((presheafToSheaf JZ _).obj P)).property
-  refine GrothendieckTopology.bijective_app_of_isLocallyBijective_of_splitRefinements JZ
+  refine CategoryTheory.GrothendieckTopology.bijective_app_of_isLocallyBijective_of_splitRefinements JZ
     (toSheafify JZ P) hQ T (fun S hS ↦ ?_)
   have hspecX : ∀ x : X, ∃ z : Z, x ⤳ i.base z :=
     exists_specializes_of_ker_appTop_le_ringJacobson i hI
   -- the closed fibre `u(X)` is affine and weakly contractible
-  have _ : IsAffine (ιZ.obj T).left := T.property.1
+  have _ : AlgebraicGeometry.IsAffine (ιZ.obj T).left := T.property.1
   have hpt (z : Z) : ∃ t : (ιZ.obj T).left,
       (pullback.fst (𝟙 X) i).base t = i.base z ∧ (ιZ.obj T).hom.base t = z := by
     have hcond : i ≫ 𝟙 X = 𝟙 Z ≫ i := (Category.comp_id _).trans (Category.id_comp _).symm
@@ -372,18 +374,18 @@ theorem isIso_toSheafify_app_appProetaleBaseChange_top
       congrArg (fun f : Z ⟶ X ↦ f.base z) (pullback.lift_fst i (𝟙 Z) hcond),
       congrArg (fun f : Z ⟶ Z ↦ f.base z) (pullback.lift_snd i (𝟙 Z) hcond)⟩
   have hTwc : ProetaleWContractible.IsWContractible.{u, u} Γ((ιZ.obj T).left, ⊤) := by
-    have hj : IsClosedImmersion (pullback.fst (𝟙 X) i) :=
+    have hj : AlgebraicGeometry.IsClosedImmersion (pullback.fst (𝟙 X) i) :=
       MorphismProperty.of_isPullback (IsPullback.of_hasPullback (𝟙 X) i).flip ‹_›
-    have hpa : IsAffine (pullback (𝟙 X) i) := ‹IsAffine (ιZ.obj T).left›
+    have hpa : AlgebraicGeometry.IsAffine (pullback (𝟙 X) i) := ‹AlgebraicGeometry.IsAffine (ιZ.obj T).left›
     refine @isWContractible_appTop_of_specializes _ _ (pullback.fst (𝟙 X) i) _ hpa hj hA
       (fun x ↦ ?_)
     obtain ⟨z, hz⟩ := hspecX x
     obtain ⟨t, ht, -⟩ := hpt z
     exact ⟨t, ht ▸ hz⟩
-  have hTw : (Scheme.ProEt.topology Z).IsWeaklyContractible (ιZ.obj T) :=
+  have hTw : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AlgebraicGeometry.Scheme.ProEt.topology Z) (ιZ.obj T)) :=
     isWeaklyContractible_of_isWContractible _ hTwc
-  have hS' : S.functorPushforward ιZ ∈ Scheme.ProEt.topology Z (ιZ.obj T) :=
-    (ιZ.functorPushforward_mem_iff JZ (Scheme.ProEt.topology Z)).mpr hS
+  have hS' : S.functorPushforward ιZ ∈ AlgebraicGeometry.Scheme.ProEt.topology Z (ιZ.obj T) :=
+    (ιZ.functorPushforward_mem_iff JZ (AlgebraicGeometry.Scheme.ProEt.topology Z)).mpr hS
   obtain ⟨nZ, UZ, fZ, hdecZ, hfZ, hmemZ⟩ :=
     Scheme.ProEt.exists_clopenDecomposition_of_isWeaklyContractible _ hTw _ hS'
   choose Y b c hb hfac using fun k ↦ (hmemZ k)
@@ -393,16 +395,16 @@ theorem isIso_toSheafify_app_appProetaleBaseChange_top
     fun k ↦ ιX.map ((AppSmallProetale.isTerminalTop X).from _)
   have ha (k : Fin nZ) : (a k).hom.left = (V k).hom :=
     (Category.comp_id _).symm.trans (MorphismProperty.Over.w (a k))
-  have hcovX : Sieve.ofArrows V a ∈ Scheme.ProEt.topology X (ιX.obj top) := by
+  have hcovX : Sieve.ofArrows V a ∈ AlgebraicGeometry.Scheme.ProEt.topology X (ιX.obj top) := by
     refine sieve_ofArrows_mem_proetaleTopology V a (fun k ↦ ?_) (fun k ↦ ?_) (fun x ↦ ?_)
     · rw [ha]
       exact (V k).prop
     · rw [ha]
-      have : IsAffine (V k).left := (vf.obj (Y k)).property.1
-      have : CompactSpace ((𝟭 Scheme).obj (V k).left) :=
+      have : AlgebraicGeometry.IsAffine (V k).left := (vf.obj (Y k)).property.1
+      have : CompactSpace ((𝟭 AlgebraicGeometry.Scheme).obj (V k).left) :=
         inferInstanceAs (CompactSpace (V k).left)
       have : QuasiSeparatedSpace (ιX.obj top).left := inferInstanceAs (QuasiSeparatedSpace X)
-      exact quasiCompact_of_compactSpace _
+      exact AlgebraicGeometry.quasiCompact_of_compactSpace _
     · obtain ⟨z, hz⟩ := hspecX x
       obtain ⟨t, -, htz⟩ := hpt z
       have ht : t ∈ ⋃ k, Set.range (fZ k).base := by
@@ -434,24 +436,24 @@ theorem isIso_toSheafify_app_appProetaleBaseChange_top
               rw [pullback.condition]
           _ = i.base ((η.hom.left ≫ pullback.snd W.obj.hom i).base y0) := rfl
           _ = i.base z := by rw [← e2, hz0]
-      obtain ⟨y, -, hy⟩ := Flat.generalizingMap W.obj.hom (hp0 ▸ hz)
+      obtain ⟨y, -, hy⟩ := AlgebraicGeometry.Flat.generalizingMap W.obj.hom (hp0 ▸ hz)
       refine ⟨k, y, ?_⟩
       rw [ha]
       exact hy
   -- a clopen decomposition of `X` refining that covering
-  have _ : IsAffine (ιX.obj top).left := ‹IsAffine X›
-  have hTopW : (Scheme.ProEt.topology X).IsWeaklyContractible (ιX.obj top) :=
+  have _ : AlgebraicGeometry.IsAffine (ιX.obj top).left := ‹AlgebraicGeometry.IsAffine X›
+  have hTopW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AlgebraicGeometry.Scheme.ProEt.topology X) (ιX.obj top)) :=
     isWeaklyContractible_of_isWContractible _ hA
   obtain ⟨n, U, g, hdec, hg, hmemX⟩ :=
     Scheme.ProEt.exists_clopenDecomposition_of_isWeaklyContractible _ hTopW _ hcovX
-  have hpiece (m : Fin n) : IsAppSmall X ((ιX.obj top).clopenDecompositionObj g hg m) := by
+  have hpiece (m : Fin n) : IsAppSmall X ((AlgebraicGeometry.Scheme.ProEt.clopenDecompositionObj (ιX.obj top) g hg m)) := by
     have _ := hdec.openImmersion m
     have _ := hg m
     exact isAppSmall_of_isOpenImmersion_of_isClosed top.property (g m) (hdec.clopen m).isClosed
   let piece : Fin n → AppSmallProetale X := fun m ↦ ⟨_, hpiece m⟩
   let tm : (m : Fin n) → piece m ⟶ top := fun m ↦ (AppSmallProetale.isTerminalTop X).from _
-  have htm (m : Fin n) : ιX.map (tm m) = (ιX.obj top).clopenDecompositionHom g hg m := by
-    refine (Scheme.ProEt.forgetFullyFaithful X).map_injective ?_
+  have htm (m : Fin n) : ιX.map (tm m) = (AlgebraicGeometry.Scheme.ProEt.clopenDecompositionHom (ιX.obj top) g hg m) := by
+    refine (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective ?_
     ext
     have h := MorphismProperty.Over.w (ιX.map (tm m))
     exact (Category.comp_id _).symm.trans (h.trans (Category.comp_id _))
@@ -464,14 +466,14 @@ theorem isIso_toSheafify_app_appProetaleBaseChange_top
   have hεtop : IsIso (adj.counit.app top) := isIso_counit_app_top i hA hI
   have hεpiece (m : Fin n) : IsIso (adj.counit.app (piece m)) := by
     have e : (piece m).obj.hom = g m := Category.comp_id _
-    have _ : IsOpenImmersion (piece m).obj.hom := e ▸ hdec.openImmersion m
+    have _ : AlgebraicGeometry.IsOpenImmersion (piece m).obj.hom := e ▸ hdec.openImmersion m
     refine isIso_counit_app_of_isOpenImmersion_of_isClosed i hA hI (piece m) ?_
     rw [e]
     exact (hdec.clopen m).isClosed
   -- the split family
   have hcovJX : Sieve.ofArrows piece tm ∈ JX top := by
-    refine (ιX.functorPushforward_mem_iff JX (Scheme.ProEt.topology X)).mp ?_
-    refine (Scheme.ProEt.topology X).superset_covering ?_
+    refine (ιX.functorPushforward_mem_iff JX (AlgebraicGeometry.Scheme.ProEt.topology X)).mp ?_
+    refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_
       (Scheme.ProEt.sieve_ofArrows_clopenDecomposition_mem_topology _ g hdec hg)
     rintro T' f hf
     obtain ⟨m, a', rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hf
@@ -531,7 +533,7 @@ small pro-étale sites by `isIso_proetaleUnit_app_of_isIso_appSheafAdjunction_un
 theorem isIso_proetaleUnit_app_top
     (hA : ProetaleWContractible.IsWContractible.{u, u} Γ(X, ⊤))
     (hI : appTopKer i ≤ Ring.jacobson Γ(X, ⊤))
-    (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     IsIso (((Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).unit.app F).hom.app
       (op ((AppSmallProetale.inclusion X).obj (AppSmallProetale.top X)))) :=
   haveI := AppSmallProetale.hasSheafify_addCommGrp.{u, v} Z
@@ -541,10 +543,10 @@ theorem isIso_proetaleUnit_app_top
   have := isIso_counit_app_top i hA hI
   have hs := isIso_toSheafify_app_appProetaleBaseChange_top.{u, v} i hA hI
     (((AppSmallProetale.inclusion X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      (AppSmallProetale.inducedTopology X) (Scheme.ProEt.topology X)).obj F)
+      (AppSmallProetale.inducedTopology X) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F)
   have hm : IsIso ((((AppSmallProetale.inclusion X).sheafPushforwardContinuous
       AddCommGrpCat.{max (u + 1) v} (AppSmallProetale.inducedTopology X)
-      (Scheme.ProEt.topology X)).obj F).obj.map
+      (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.map
         ((appProetaleLiftAdjunction i).counit.app (AppSmallProetale.top X)).op) :=
     Functor.map_isIso _ _
   exact IsIso.comp_isIso' hm hs
@@ -554,3 +556,4 @@ end Sheafification
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

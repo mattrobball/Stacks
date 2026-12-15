@@ -35,15 +35,17 @@ quasi-compact algebraic space.
 * [Stacks Project, Tag 03KG](https://stacks.math.columbia.edu/tag/03KG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the big fppf category over `S` whose underlying morphism of schemes is affine
 is quasi-compact as a morphism of algebraic spaces over `S`** (**Stacks 03HE** for an affine
@@ -55,7 +57,7 @@ base change is then the representable presheaf of `T ×_V U`, because the site h
 and Yoneda preserves them, and the underlying scheme of that fibre product is affine since the
 projection to `T` is a base change of `g`. -/
 theorem isQuasiCompact_yoneda_map_of_isAffineHom {U V : BigFppfOver B S hS} (g : U ⟶ V)
-    (haff : IsAffineHom ((BigFppfOver.toScheme B S hS).map g)) :
+    (haff : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map g)) :
     IsQuasiCompact B S hS (yoneda.map g) := by
   have hps : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     preservesLimitsOfShape_walkingCospan_toScheme B S hS
@@ -67,12 +69,12 @@ theorem isQuasiCompact_yoneda_map_of_isAffineHom {U V : BigFppfOver B S hS} (g :
   subst hh
   have hsq : IsPullback (pullback.fst h₀ g) (pullback.snd h₀ g) h₀ g :=
     IsPullback.of_hasPullback _ _
-  have hafffst : IsAffineHom ((BigFppfOver.toScheme B S hS).map (pullback.fst h₀ g)) :=
+  have hafffst : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (pullback.fst h₀ g)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (hsq.map (BigFppfOver.toScheme B S hS)).flip haff
-  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
-  have haffP : IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback h₀ g)) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (pullback.fst h₀ g))
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
+  have haffP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback h₀ g)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (pullback.fst h₀ g))
   exact isQuasiCompactSpace_of_iso B S hS
     ((hsq.map yoneda).isoIsPullback _ _
       (IsPullback.of_hasPullback (yoneda.map h₀) (yoneda.map g)))
@@ -81,3 +83,4 @@ theorem isQuasiCompact_yoneda_map_of_isAffineHom {U V : BigFppfOver B S hS} (g :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

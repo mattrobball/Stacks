@@ -24,17 +24,19 @@ chart sections, so this is checked there.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v v' v'' w w' w''
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two morphisms out of an inverse image of modules which agree on the chart sections are
 equal.** -/
-theorem modulePullback_hom_ext_of_chartSection (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem modulePullback_hom_ext_of_chartSection (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
     (g : X ⟶
         Y) (M : Modules.{u, u} B S hS Y.obj Y.property) (N : Modules.{u, u} B S hS X.obj X.property)
@@ -53,25 +55,25 @@ theorem modulePullback_hom_ext_of_chartSection (B : BigFppfSite.{u}) (S : Scheme
   exact congrArg (fun w ↦ v.val.app (op e.U) w)
     (modulePullbackUnitSection_eq_modulePullbackChartSection B S hS g M e s).symm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type v''} [Category.{w''} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS)
   (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (a a' : 𝒰 ⥤ 𝒱) (f : 𝒰 ⥤ 𝒳) (g : 𝒱 ⥤ 𝒳)
-  (hf : p.IsFibredOneMorphism r f) (hg : q.IsFibredOneMorphism r g)
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
   (φ : a ⋙ g ≅ f) (φ' : a' ⋙ g ≅ f) (aSpace aSpace' : U ⟶ V)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
   (ha' : schemeChartFunctor B S hS U.obj p eU ⋙ a' ≅
     CostructuredArrow.map aSpace'.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (hφ : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f.obj X))) (φ.inv.app X))
   (hφ' : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f.obj X))) (φ'.inv.app X))
   (hab : ∀ Z : CostructuredArrow yoneda U.obj,
@@ -132,3 +134,4 @@ theorem pullbackTransport_comp_comparisonAlgebraicSpacesModules (h : aSpace = aS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

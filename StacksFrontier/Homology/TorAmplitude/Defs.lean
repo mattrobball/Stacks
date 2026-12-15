@@ -41,6 +41,7 @@ functor. Vanishing of a cohomology module is expressed categorically by `IsZero`
 * [Stacks Project, Tag 0652](https://stacks.math.columbia.edu/tag/0652)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 namespace StacksDraft.TorAmplitude
@@ -220,3 +221,4 @@ public theorem CertifiedDerivedTensoring.hasTorAmplitudeIn_iff {R : Type u} [Com
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

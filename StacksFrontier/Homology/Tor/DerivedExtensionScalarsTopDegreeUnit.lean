@@ -20,9 +20,10 @@ surjective, it is therefore surjective with kernel `I • H⁰(M)`.
 * `StacksDraft.TopDegreeExtendScalars.ker_homology_unit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -39,7 +40,7 @@ of scalars on `H⁰` followed by the restriction of the top-degree comparison. -
 theorem homology_unit_comp_eq :
     (DerivedCategory.homologyFunctor _ 0).map
         ((RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction f).unit.app M) ≫
-      ((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso 0).hom.app _ =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) 0)).hom.app _ =
     (ModuleCat.extendRestrictScalarsAdj f).unit.app _ ≫
       (ModuleCat.restrictScalars f).map (topDegreeComparison f M 0) :=
   (((ModuleCat.extendRestrictScalarsAdj f).homEquiv _ _).apply_symm_apply _).symm.trans
@@ -55,7 +56,7 @@ theorem surjective_homology_unit (hf : Function.Surjective f) :
   let : Algebra R R₀ := f.toAlgebra
   have := isIso_topDegreeComparison f M 0
   have hι := ConcreteCategory.bijective_of_isIso
-    (((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso 0).hom.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) 0)).hom.app
       ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         f).functor.obj M))
   have hc := ConcreteCategory.bijective_of_isIso
@@ -76,8 +77,8 @@ theorem surjective_homology_unit (hf : Function.Surjective f) :
   have hu : Function.Surjective ((ModuleCat.extendRestrictScalarsAdj f).unit.app
       ((DerivedCategory.homologyFunctor _ 0).obj M)) := hu₀
   intro y
-  obtain ⟨z, hz⟩ := (hc.2.comp hu) (((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso
-    0).hom.app _ y)
+  obtain ⟨z, hz⟩ := (hc.2.comp hu) (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f)
+    0)).hom.app _ y)
   refine ⟨z, hι.1 ?_⟩
   have := congrArg (fun φ => φ z) (congrArg (fun φ => (ConcreteCategory.hom φ : _ → _))
     (homology_unit_comp_eq f M))
@@ -93,7 +94,7 @@ theorem ker_homology_unit (hf : Function.Surjective f) :
   let : Algebra R R₀ := f.toAlgebra
   have := isIso_topDegreeComparison f M 0
   have hι := ConcreteCategory.bijective_of_isIso
-    (((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso 0).hom.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) 0)).hom.app
       ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         f).functor.obj M))
   have hc := ConcreteCategory.bijective_of_isIso
@@ -106,7 +107,7 @@ theorem ker_homology_unit (hf : Function.Surjective f) :
   simp only [ConcreteCategory.comp_apply] at this
   refine ⟨fun hx => (hc.1.eq_iff' (map_zero _)).mp <| this.symm.trans <|
       (congrArg (ConcreteCategory.hom
-        (((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso 0).hom.app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) 0)).hom.app
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
             f).functor.obj M))) hx).trans (map_zero _),
     fun hx => (hι.1.eq_iff' (map_zero _)).mp <| this.trans <|
@@ -116,3 +117,4 @@ theorem ker_homology_unit (hf : Function.Surjective f) :
 end StacksDraft.TopDegreeExtendScalars
 
 end
+end Stacks

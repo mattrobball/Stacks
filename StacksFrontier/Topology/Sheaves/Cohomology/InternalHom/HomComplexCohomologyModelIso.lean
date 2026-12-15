@@ -144,10 +144,10 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   monoidalPreadditiveSpace' monoidalClosedSpace' preservesColimitTensorRightSpace'
   preservesFiniteColimitsTensorRight' preservesFiniteColimitsTensorLeft'
 
-attribute [local instance] RingedSite.ringSheafSectionsCommRing
-  RingedSite.presheafOfModulesMonoidalCategory
-  RingedSite.curriedTensorPreservesZeroMorphisms
-  RingedSite.curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
+  AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms
+  AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
@@ -165,8 +165,8 @@ theorem homologyMul_castHom_left {i i' : ℤ} (h : i = i') (j : ℤ) (V : (Opens
     (x : ((homComplex Rc F G).homology i).val.obj V)
     (y : ((homComplex Rc E F).homology j).val.obj V) :
     (homologyMul Rc E F G i' j).app V
-        (_root_.SheafOfModules.castHom (fun d => (homComplex Rc F G).homology d) h V x) y =
-      _root_.SheafOfModules.castHom (fun d => (homComplex Rc E G).homology d)
+        (castHom (fun d => (homComplex Rc F G).homology d) h V x) y =
+      castHom (fun d => (homComplex Rc E G).homology d)
         (by rw [h] : i + j = i' + j) V ((homologyMul Rc E F G i j).app V x y) := by
   subst h
   rfl
@@ -177,8 +177,8 @@ theorem homologyMul_castHom_right (i : ℤ) {j j' : ℤ} (h : j = j') (V : (Open
     (x : ((homComplex Rc F G).homology i).val.obj V)
     (y : ((homComplex Rc E F).homology j).val.obj V) :
     (homologyMul Rc E F G i j').app V x
-        (_root_.SheafOfModules.castHom (fun d => (homComplex Rc E F).homology d) h V y) =
-      _root_.SheafOfModules.castHom (fun d => (homComplex Rc E G).homology d)
+        (castHom (fun d => (homComplex Rc E F).homology d) h V y) =
+      castHom (fun d => (homComplex Rc E G).homology d)
         (by rw [h] : i + j = i + j') V ((homologyMul Rc E F G i j).app V x y) := by
   subst h
   rfl
@@ -217,10 +217,10 @@ theorem homologyMul_homologyMap_targetComparison (i j : ℤ) (V : (Opens ↥X)�
     ← homologyClassOfHom_homologyMul Rc K I κ j V z,
     homologyMul_castHom_left Rc K K I (add_zero i) j V,
     homologyMul_castHom_right Rc K I I i (zero_add j) V]
-  refine eq_of_heq ((_root_.SheafOfModules.heq_castHom
+  refine eq_of_heq ((heq_castHom
       (fun d => (homComplex Rc K I).homology d) _ V _).trans (HEq.trans ?_
-    (_root_.SheafOfModules.heq_castHom (fun d => (homComplex Rc K I).homology d) _ V _).symm))
-  exact (_root_.SheafOfModules.heq_castHom (fun d => (homComplex Rc K I).homology d)
+    (heq_castHom (fun d => (homComplex Rc K I).homology d) _ V _).symm))
+  exact (heq_castHom (fun d => (homComplex Rc K I).homology d)
       (add_assoc i 0 j) V _).symm.trans
     (heq_of_eq (homologyMul_assoc Rc K K I I i 0 j V x
       ((homologyClassOfHom Rc K I κ).val V) z))
@@ -254,7 +254,7 @@ private theorem modelComparisonApp_eq_of_targetComparison_eq (n : ℤ) (U : (Ope
       (HomologicalComplex.homologyMap (sourceComparison Rc K I κ) n).val.app U x) :
     (modelComparisonApp Rc K I κ n).val.app U x = w := by
   rw [modelComparisonApp_val_app, ← h]
-  exact _root_.SheafOfModules.inv_val_app_val_app _ U _
+  exact inv_val_app_val_app _ U _
 
 /-- **The comparison of the two models is multiplicative.** Write `s` and `t` for the maps on
 cohomology sheaves induced by precomposition and by postcomposition with `κ`, so that the
@@ -271,8 +271,8 @@ theorem modelComparisonApp_homologyMul (i j : ℤ) (U : (Opens ↥X)ᵒᵖ)
         ((modelComparisonApp Rc K I κ j).val.app U y) := by
   refine modelComparisonApp_eq_of_targetComparison_eq Rc K I κ _ U _ _ ?_
   rw [modelComparisonApp_val_app, modelComparisonApp_val_app,
-    homologyMap_targetComparison_homologyMul, _root_.SheafOfModules.val_app_inv_val_app,
-    homologyMul_homologyMap_targetComparison, _root_.SheafOfModules.val_app_inv_val_app,
+    homologyMap_targetComparison_homologyMul, val_app_inv_val_app,
+    homologyMul_homologyMap_targetComparison, val_app_inv_val_app,
     homologyMap_sourceComparison_homologyMul]
 
 /-- **The comparison of the two models is unital:** both comparison maps send the class of the
@@ -294,7 +294,7 @@ Multiplicativity is `modelComparisonApp_homologyMul` and unitality
 asked of `I` here; quasi-isomorphy of `κ` and K-injectivity of `I` enter in
 `isIso_modelComparison_app`. -/
 def modelComparison :
-    _root_.SheafOfModules.GradedAlgebra.UnitalHom
+    GradedAlgebra.UnitalHom
       (homologyGradedAlgebra Rc I) (homologyGradedAlgebra Rc K) where
   app n := modelComparisonApp Rc K I κ n
   map_mul i j U x y := modelComparisonApp_homologyMul Rc K I κ i j U x y
@@ -324,10 +324,10 @@ def modelComparisonIso [QuasiIso κ] [I.IsKInjective] :
   hom := (modelComparison Rc K I κ).toHom
   inv := (modelComparison Rc K I κ).inverse.toHom
   hom_inv_id := by
-    refine _root_.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    refine GradedAlgebra.Hom.ext fun n => ?_
     simpa using IsIso.hom_inv_id ((modelComparison Rc K I κ).app n)
   inv_hom_id := by
-    refine _root_.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    refine GradedAlgebra.Hom.ext fun n => ?_
     simpa using IsIso.inv_hom_id ((modelComparison Rc K I κ).app n)
 
 end Model
@@ -339,7 +339,7 @@ on cohomology sheaves in every degree. This is the hypothesis the comparison of 
 runs on, and it is Stacks 08JH read at `E = K`. -/
 theorem isIso_homologyMap_targetComparison [QuasiIso κ]
     (hbdd : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-    (hterm : ∀ i, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i)) (n : ℤ) :
+    (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i)) (n : ℤ) :
     IsIso (HomologicalComplex.homologyMap (targetComparison Rc K I κ) n) :=
   haveI := quasiIso_targetComparison Rc K I κ hbdd hterm
   inferInstance
@@ -361,9 +361,9 @@ sheaves of `SheafHom^•(K, K)`: first the transport back onto `H^*(SheafHom^•
 isomorphism of graded algebras by
 `SheafOfModules.GradedAlgebra.ofPieceIsoUnitalHom`, then `modelComparison`. -/
 def extSelfComparison :
-    _root_.SheafOfModules.GradedAlgebra.UnitalHom
+    GradedAlgebra.UnitalHom
       (extSelfGradedAlgebra Rc I A ε) (homologyGradedAlgebra Rc K) :=
-  (_root_.SheafOfModules.GradedAlgebra.ofPieceIsoUnitalHom (homologyGradedAlgebra Rc I)
+  (GradedAlgebra.ofPieceIsoUnitalHom (homologyGradedAlgebra Rc I)
     (derivedSheafExtIsoEndComplexHomology Rc I A ε)).comp (modelComparison Rc K I κ)
 
 /-- **The comparison of the self-Ext algebra with the strictly perfect model is an isomorphism in
@@ -371,10 +371,10 @@ every degree.** -/
 instance isIso_extSelfComparison_app (n : ℤ) :
     IsIso ((extSelfComparison Rc K I κ A ε).app n) :=
   haveI := isIso_modelComparison_app Rc K I κ n
-  haveI := _root_.SheafOfModules.GradedAlgebra.isIso_ofPieceIsoUnitalHom_app
+  haveI := GradedAlgebra.isIso_ofPieceIsoUnitalHom_app
     (homologyGradedAlgebra Rc I) (derivedSheafExtIsoEndComplexHomology Rc I A ε) n
-  _root_.SheafOfModules.GradedAlgebra.UnitalHom.isIso_comp_app
-    (_root_.SheafOfModules.GradedAlgebra.ofPieceIsoUnitalHom (homologyGradedAlgebra Rc I)
+  GradedAlgebra.UnitalHom.isIso_comp_app
+    (GradedAlgebra.ofPieceIsoUnitalHom (homologyGradedAlgebra Rc I)
       (derivedSheafExtIsoEndComplexHomology Rc I A ε)) (modelComparison Rc K I κ) n
 
 /-- **The self-Ext algebra of an object of `D(O_X)` presented by a K-injective complex is
@@ -386,10 +386,10 @@ def extSelfComparisonIso : extSelfGradedAlgebra Rc I A ε ≅ homologyGradedAlge
   hom := (extSelfComparison Rc K I κ A ε).toHom
   inv := (extSelfComparison Rc K I κ A ε).inverse.toHom
   hom_inv_id := by
-    refine _root_.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    refine GradedAlgebra.Hom.ext fun n => ?_
     simp
   inv_hom_id := by
-    refine _root_.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    refine GradedAlgebra.Hom.ext fun n => ?_
     simp
 
 end ExtSelf
@@ -400,7 +400,7 @@ section OfStrictlyPerfect
 
 variable (K I : CochainComplex (StructureSheafModules Rc) ℤ) [I.IsKInjective] (κ : K ⟶ I)
   [QuasiIso κ] (hbdd : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-  (hterm : ∀ i, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i))
+  (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i))
 
 /-- **The two models of the self-Ext algebra are isomorphic as sheaves of graded algebras**, for
 `κ : K ⟶ I` a quasi-isomorphism from a strictly perfect complex into a K-injective one.

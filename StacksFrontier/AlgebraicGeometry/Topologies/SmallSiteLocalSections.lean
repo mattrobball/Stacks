@@ -25,13 +25,15 @@ adjunction unit of a section of `F` over an object `U` of the small site.
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section of `π_S⁻¹F` over a scheme over `S` in a big Zariski site is, after restriction
 along a covering family for the big site, the restriction of the image under the adjunction unit
@@ -48,17 +50,17 @@ public theorem exists_locally_unit_section_smallZariski
           (t : F.obj.obj (op U)),
           ((smallZariskiProjection B S).inverseImage.obj F).obj.map k.op s =
             ((smallZariskiProjection B S).inverseImage.obj F).obj.map h.op
-              (Functor.unitSection (SmallZariski.inclusion B S.obj S.property)
+              (CategoryTheory.Functor.unitSection (SmallZariski.inclusion B S.obj S.property)
                 (SmallZariski.topology B S.obj S.property)
                 (BigZariskiOver.topology B S.obj S.property)
                 (smallZariskiProjection B S).adj F U t) :=
-  Functor.exists_locally_unit_section _ _ _ (smallZariskiProjection B S).adj F X s
+  CategoryTheory.Functor.exists_locally_unit_section _ _ _ (smallZariskiProjection B S).adj F X s
 
 /-- A section of `π_S⁻¹F` over a scheme over `S` in a big étale site is, after restriction
 along a covering family for the big site, the restriction of the image under the adjunction unit
 of a section of `F` over an object of the small étale site of `S`. -/
 public theorem exists_locally_unit_section_smallEtale
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1)))
     (X : BigEtaleOver B S hS)
     (s : ((bigEtaleToSmallEtaleMorphism B S hS).inverseImage.obj F).obj.obj (op X)) :
@@ -68,12 +70,13 @@ public theorem exists_locally_unit_section_smallEtale
           (t : F.obj.obj (op U)),
           ((bigEtaleToSmallEtaleMorphism B S hS).inverseImage.obj F).obj.map k.op s =
             ((bigEtaleToSmallEtaleMorphism B S hS).inverseImage.obj F).obj.map h.op
-              (Functor.unitSection (SmallEtale.inclusion B S hS)
+              (CategoryTheory.Functor.unitSection (SmallEtale.inclusion B S hS)
                 (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS)
                 (bigEtaleToSmallEtaleMorphism B S hS).adj F U t) :=
   have := (smallEtaleInclusion_isMorphismOfSites B S hS).toIsContinuous
-  Functor.exists_locally_unit_section _ _ _ (bigEtaleToSmallEtaleMorphism B S hS).adj F X s
+  CategoryTheory.Functor.exists_locally_unit_section _ _ _ (bigEtaleToSmallEtaleMorphism B S hS).adj F X s
 
 end AlgebraicGeometry
 
 end
+end Stacks

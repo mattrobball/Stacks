@@ -41,10 +41,12 @@ bijectivity of the underlying point map is stable under base change for morphism
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A map to a subsingleton out of a two-element type is not injective. -/
 private theorem not_injective_of_card_two {α β : Type*} [Subsingleton β]
@@ -108,7 +110,7 @@ private noncomputable def complexTensorSplitEquiv :
 
 /-- A scheme `Spec R` with `R ≃+* ℂ × ℂ` has exactly two points. -/
 private theorem card_spec_eq_two_of_ringEquiv {R : Type*} [CommRing R] (e : R ≃+* ℂ × ℂ) :
-    Nat.card (Spec (.of R)) = 2 := by
+    Nat.card (AlgebraicGeometry.Spec (.of R)) = 2 := by
   change Nat.card (PrimeSpectrum R) = 2
   rw [Nat.card_congr ((PrimeSpectrum.comapEquiv e).toEquiv.trans
     (PrimeSpectrum.primeSpectrumProd ℂ ℂ))]
@@ -128,14 +130,14 @@ universe u
 
 /-- The universe-polymorphic form of `complexSpecMap`. -/
 private noncomputable def liftedComplexSpecMap :
-    Spec (.of (ULift.{u} ℂ)) ⟶ Spec (.of (ULift.{u} ℝ)) :=
-  Scheme.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℝ) (ULift.{u} ℂ))).op
+    AlgebraicGeometry.Spec (.of (ULift.{u} ℂ)) ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℝ)) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℝ) (ULift.{u} ℂ))).op
 
 /-- The universe-polymorphic form of `complexTensorSpecMap`. -/
 private noncomputable def liftedComplexTensorSpecMap :
-    Spec (.of (ULift.{u} ℂ ⊗[ULift.{u} ℝ] ULift.{u} ℂ)) ⟶
-      Spec (.of (ULift.{u} ℂ)) :=
-  Scheme.Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (.of (ULift.{u} ℂ ⊗[ULift.{u} ℝ] ULift.{u} ℂ)) ⟶
+      AlgebraicGeometry.Spec (.of (ULift.{u} ℂ)) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight : ULift.{u} ℂ →ₐ[ULift.{u} ℝ]
       ULift.{u} ℂ ⊗[ULift.{u} ℝ] ULift.{u} ℂ).toRingHom).op
 
@@ -156,12 +158,12 @@ private theorem liftedComplexSpecMap_bijective :
 /-- The lifted tensor-square square is a pullback. -/
 private theorem liftedComplexTensorSpec_isPullback :
     IsPullback
-      (Scheme.Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         ((Algebra.TensorProduct.includeLeft : ULift.{u} ℂ →ₐ[ULift.{u} ℝ]
           ULift.{u} ℂ ⊗[ULift.{u} ℝ] ULift.{u} ℂ).toRingHom)).op)
       (liftedComplexTensorSpecMap.{u})
       (liftedComplexSpecMap.{u}) (liftedComplexSpecMap.{u}) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct (ULift.{u} ℝ) (ULift.{u} ℂ) (ULift.{u} ℂ))
 
 /-- The lifted tensor square is isomorphic to `ℂ × ℂ` as a ring. -/
@@ -172,13 +174,13 @@ private noncomputable def liftedTensorRingEquiv :
 
 /-- The lifted tensor square has a two-point spectrum. -/
 private theorem liftedComplexTensorSpec_two_points :
-    Nat.card (Spec (.of (ULift.{u} ℂ ⊗[ULift.{u} ℝ] ULift.{u} ℂ))) = 2 := by
+    Nat.card (AlgebraicGeometry.Spec (.of (ULift.{u} ℂ ⊗[ULift.{u} ℝ] ULift.{u} ℂ))) = 2 := by
   exact card_spec_eq_two_of_ringEquiv liftedTensorRingEquiv.{u}
 
 /-- The lifted base-changed morphism is not injective on points. -/
 private theorem liftedComplexTensorSpecMap_not_injective :
     ¬ Function.Injective (liftedComplexTensorSpecMap.{u}).base := by
-  have : Subsingleton (Spec (.of (ULift.{u} ℂ))) := by
+  have : Subsingleton (AlgebraicGeometry.Spec (.of (ULift.{u} ℂ))) := by
     change Subsingleton (PrimeSpectrum (ULift.{u} ℂ))
     exact uliftPrimeSpectrum_subsingleton
   exact not_injective_of_card_two _ liftedComplexTensorSpec_two_points
@@ -186,13 +188,13 @@ private theorem liftedComplexTensorSpecMap_not_injective :
 end
 
 /-- The map on spectra induced by the inclusion of the reals into the complexes. -/
-public noncomputable abbrev complexSpecMap : Spec (.of ℂ) ⟶ Spec (.of ℝ) :=
-  Scheme.Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ)).op
+public noncomputable abbrev complexSpecMap : AlgebraicGeometry.Spec (.of ℂ) ⟶ AlgebraicGeometry.Spec (.of ℝ) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ)).op
 
 /-- The projection from the spectrum of the tensor square induced by its right factor. -/
 public noncomputable abbrev complexTensorSpecMap :
-    Spec (.of (ℂ ⊗[ℝ] ℂ)) ⟶ Spec (.of ℂ) :=
-  Scheme.Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (.of (ℂ ⊗[ℝ] ℂ)) ⟶ AlgebraicGeometry.Spec (.of ℂ) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight : ℂ →ₐ[ℝ] ℂ ⊗[ℝ] ℂ).toRingHom).op
 
 /-- `Spec ℂ ⟶ Spec ℝ` is a bijection on points. -/
@@ -205,10 +207,10 @@ along itself. -/
 @[stacks 0496 "the base-change square"]
 public theorem complexTensorSpec_isPullback :
     IsPullback
-      (Scheme.Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeft : ℂ →ₐ[ℝ] ℂ ⊗[ℝ] ℂ).toRingHom).op)
       complexTensorSpecMap complexSpecMap complexSpecMap :=
-  isPullback_SpecMap_of_isPushout _ _ _ _
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct ℝ ℂ ℂ)
 
 /-- The tensor square of `ℂ` over `ℝ` splits into two copies of `ℂ`, with the
@@ -227,14 +229,14 @@ public theorem complexTensor_ringEquiv_prod :
 /-- The spectrum of the tensor square has exactly two points. -/
 @[stacks 0496 "two points after base change"]
 public theorem complexTensorSpec_two_points :
-    Nat.card (Spec (.of (ℂ ⊗[ℝ] ℂ))) = 2 := by
+    Nat.card (AlgebraicGeometry.Spec (.of (ℂ ⊗[ℝ] ℂ))) = 2 := by
   exact card_spec_eq_two_of_ringEquiv complexTensorSplitEquiv.toRingEquiv
 
 /-- The base-changed map is not injective on points. -/
 @[stacks 0496 "noninjectivity after base change"]
 public theorem complexTensorSpecMap_not_injective :
     ¬ Function.Injective complexTensorSpecMap.base := by
-  have : Subsingleton (Spec (.of ℂ)) := inferInstance
+  have : Subsingleton (AlgebraicGeometry.Spec (.of ℂ)) := inferInstance
   exact not_injective_of_card_two _ complexTensorSpec_two_points
 
 /-- Injectivity of the underlying point map is not stable under base change
@@ -242,11 +244,11 @@ for scheme morphisms. -/
 @[stacks 0496 "injectivity is not stable"]
 public theorem injective_not_stableUnderBaseChange :
     ¬ CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-      (P := fun ⦃X Y : Scheme⦄ (f : X ⟶ Y) => Function.Injective f.base) := by
+      (P := fun ⦃X Y : AlgebraicGeometry.Scheme⦄ (f : X ⟶ Y) => Function.Injective f.base) := by
   intro hstable
   exact liftedComplexTensorSpecMap_not_injective
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun ⦃X Y : Scheme⦄ (f : X ⟶ Y) => Function.Injective f.base)
+      (P := fun ⦃X Y : AlgebraicGeometry.Scheme⦄ (f : X ⟶ Y) => Function.Injective f.base)
       liftedComplexTensorSpec_isPullback liftedComplexSpecMap_bijective.1)
 
 /-- Bijectivity of the underlying point map is not stable under base change
@@ -254,11 +256,12 @@ for scheme morphisms. -/
 @[stacks 0496 "bijectivity is not stable"]
 public theorem bijective_not_stableUnderBaseChange :
     ¬ CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-      (P := fun ⦃X Y : Scheme⦄ (f : X ⟶ Y) => Function.Bijective f.base) := by
+      (P := fun ⦃X Y : AlgebraicGeometry.Scheme⦄ (f : X ⟶ Y) => Function.Bijective f.base) := by
   intro hstable
   apply liftedComplexTensorSpecMap_not_injective
   exact (MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := fun ⦃X Y : Scheme⦄ (f : X ⟶ Y) => Function.Bijective f.base)
+    (P := fun ⦃X Y : AlgebraicGeometry.Scheme⦄ (f : X ⟶ Y) => Function.Bijective f.base)
     liftedComplexTensorSpec_isPullback liftedComplexSpecMap_bijective).1
 
 end AlgebraicGeometry
+end Stacks

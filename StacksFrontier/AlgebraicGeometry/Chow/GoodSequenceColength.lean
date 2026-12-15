@@ -51,7 +51,9 @@ nonzero scalar is expressed by `Ring.ordFrac`.
 
 noncomputable section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w
 
@@ -437,3 +439,4 @@ public theorem injective_iff_bijective_and_length_quotient_range_eq_order
     (isFiniteLength_quotient_range_of_prime_filtrations q hdim l x y hx hxf hy hyf φ hφ), hord⟩
 
 end Module.FiniteLength
+end Stacks

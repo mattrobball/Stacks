@@ -25,6 +25,7 @@ those same elements generate `M`. This is the Jacobson counterpart of part (12),
 
 @[expose] public section
 
+namespace Stacks
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- **Stacks 00DV (8)**: if `M` is finite, `I ≤ rad(R)`, and the image of `s` spans `M ⧸ I • ⊤`,
@@ -56,3 +57,4 @@ theorem Submodule.span_range_eq_top_of_span_range_mkQ_eq_top_of_le_jacobson
     Submodule.span R (Set.range x) = ⊤ :=
   Submodule.span_eq_top_of_span_image_mkQ_eq_top_of_le_jacobson I hI _ <| by
     rwa [← Set.range_comp]
+end Stacks

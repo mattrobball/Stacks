@@ -71,40 +71,42 @@ groupoids over the site admitting a presentation.
 * [Stacks Project, Tag 06R5](https://stacks.math.columbia.edu/tag/06R5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Inertia
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- The forgetful 1-morphism `ℐ_𝒳 ⟶ 𝒳`, `(x, α) ↦ x`, of the inertia of a category fibred in
 groupoids over the big fppf site of `S`, read in the 2-category of categories fibred in groupoids.
 Its underlying based functor is `CategoryTheory.RelativeInertia.basedProjection`. -/
 abbrev inertiaCatProjection : inertia B S hS 𝒳 ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom
-    (RelativeInertia.basedProjection (𝒴 := BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
+    (CategoryTheory.RelativeInertia.basedProjection (𝒴 := BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
       ⟨𝒳.val.p, Functor.comp_id 𝒳.val.p⟩)
 
 end Inertia
 
 section FullyFaithful
 
-variable {𝒬 𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒬 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
   (f : 𝒬 ⟶ 𝒳)
 
 /-- The canonical 2-commutative square of the cospan `ℐ_𝒳 ⟶ 𝒳 ⟵ 𝒬`, whose apex is the explicit
 2-fibre product `ℐ_𝒳 ×_𝒳 𝒬` of Stacks 0040. -/
 abbrev inertiaFullyFaithfulModel :
-    Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳) f :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳) f :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
     (inertiaCatProjection B S hS 𝒳) f
 
 /-- The canonical comparison `ℐ_𝒬 ⟶ ℐ_𝒳 ×_𝒳 𝒬` of Stacks 06R5, as a 1-morphism of categories fibred
@@ -113,8 +115,8 @@ in groupoids over the big fppf site. It is `CategoryTheory.inertiaPullbackCompar
 noncomputable def inertiaFullyFaithfulComparison (hf : f.hom.toFunctor.FullyFaithful) :
     inertia B S hS 𝒬 ⟶ (inertiaFullyFaithfulModel B S hS f).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := inertiaPullbackComparison 𝒬.val.p 𝒳.val.p f.hom.toFunctor f.hom.w
-      w := (inertiaPullbackComparison_isEquivalenceOver 𝒬.val.p 𝒳.val.p f.hom.toFunctor
+    { toFunctor := CategoryTheory.inertiaPullbackComparison 𝒬.val.p 𝒳.val.p f.hom.toFunctor f.hom.w
+      w := (CategoryTheory.inertiaPullbackComparison_isEquivalenceOver 𝒬.val.p 𝒳.val.p f.hom.toFunctor
         f.hom.w hf).elim (fun e => e.functor_over) }
 
 /-- The inertia square of Stacks 06R5: for a 1-morphism `f : 𝒬 ⟶ 𝒳` of categories fibred in
@@ -130,7 +132,7 @@ groupoids over the big fppf site, the 2-commutative square
 with apex `ℐ_𝒬`, obtained by reindexing the canonical 2-fibre product square of the cospan
 `(ℐ_𝒳 ⟶ 𝒳, f)` along the comparison 1-morphism of Stacks 06R5. -/
 noncomputable def inertiaFullyFaithfulSquare (hf : f.hom.toFunctor.FullyFaithful) :
-    Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳) f :=
+    CategoryTheory.Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳) f :=
   (inertiaFullyFaithfulModel B S hS f).precompose
     (inertiaFullyFaithfulComparison B S hS f hf)
 
@@ -156,11 +158,11 @@ base change of the inertia of `𝒳` along `f`, i.e. the square
 is 2-cartesian. -/
 noncomputable def isTwoFibreProduct_inertiaFullyFaithfulSquare
     (hf : f.hom.toFunctor.FullyFaithful) :
-    Bicategory.IsTwoFibreProduct (inertiaFullyFaithfulSquare B S hS f hf) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-    (Bicategory.TwoCommSq.PreHom.ofPrecompose _ _)
-    ((inertiaPullbackComparison_isEquivalenceOver 𝒬.val.p 𝒳.val.p f.hom.toFunctor
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaFullyFaithfulSquare B S hS f hf) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecompose _ _)
+    ((CategoryTheory.inertiaPullbackComparison_isEquivalenceOver 𝒬.val.p 𝒳.val.p f.hom.toFunctor
       f.hom.w hf).elim (fun e => e.isEquivalence))
 
 end FullyFaithful
@@ -175,7 +177,7 @@ private theorem compat_of_filler_app_eq {D : Type*} [Category D] {E₁ E₂ : Ty
   subst h
   simp
 
-variable {𝒜 𝒜' ℬ 𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒜 𝒜' ℬ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
   (f : 𝒜 ⟶ 𝒳) (g : ℬ ⟶ 𝒳) (c : 𝒜' ⟶ 𝒜)
 
 /-- Changing the first factor of the canonical 2-fibre product of Stacks 003Q along a 1-morphism
@@ -185,34 +187,34 @@ groupoids over the big fppf site. It is strictly compatible with both projection
 the first it is the first projection followed by `c`, and composed with the second it is the second
 projection, both on the nose. -/
 noncomputable def precomposeFstMor :
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} (c ≫ f) g).pt ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g).pt :=
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} (c ≫ f) g).pt ⟶
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.precomposeFst 𝒜'.val.p 𝒜.val.p ℬ.val.p 𝒳.val.p
+    { toFunctor := CategoryTheory.TwoFibreProductOver.precomposeFst 𝒜'.val.p 𝒜.val.p ℬ.val.p 𝒳.val.p
         f.hom.toFunctor g.hom.toFunctor c.hom.toFunctor c.hom.w
-      w := TwoFibreProductOver.precomposeFst_comp_structureFunctor .. }
+      w := CategoryTheory.TwoFibreProductOver.precomposeFst_comp_structureFunctor .. }
 
 /-- A 2-commutative square `P` over the cospan `(c ≫ f, g)`, read over the cospan `(f, g)`: its
 apex and second leg are those of `P` and its first leg is the first leg of `P` followed by `c`; the
 filler is the filler of the canonical 2-fibre product square of `(f, g)` read through the composite
 of the canonical comparison of `P` with `AlgebraicGeometry.Stack.precomposeFstMor`. -/
-noncomputable def precomposeFstSquare (P : Bicategory.TwoCommSq (c ≫ f) g) :
-    Bicategory.TwoCommSq f g where
+noncomputable def precomposeFstSquare (P : CategoryTheory.Bicategory.TwoCommSq (c ≫ f) g) :
+    CategoryTheory.Bicategory.TwoCommSq f g where
   pt := P.pt
   fst := P.fst ≫ c
   snd := P.snd
   iso := Bicategory.whiskerLeftIso
-    ((CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1} (c ≫ f) g P).hom ≫
+    ((CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1} (c ≫ f) g P).hom ≫
       precomposeFstMor B S hS f g c)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g).iso
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g).iso
 
 /-- The comparison of `AlgebraicGeometry.Stack.precomposeFstSquare` with the canonical 2-fibre
 product square of the cospan `(f, g)`, as a pre-morphism of 2-commutative squares. Both comparison
 2-cells are identities. -/
-noncomputable def precomposeFstPreHom (P : Bicategory.TwoCommSq (c ≫ f) g) :
-    Bicategory.TwoCommSq.PreHom (precomposeFstSquare B S hS f g c P)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g) where
-  hom := (CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1} (c ≫ f) g P).hom ≫
+noncomputable def precomposeFstPreHom (P : CategoryTheory.Bicategory.TwoCommSq (c ≫ f) g) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (precomposeFstSquare B S hS f g c P)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g) where
+  hom := (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1} (c ≫ f) g P).hom ≫
     precomposeFstMor B S hS f g c
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
@@ -226,48 +228,48 @@ noncomputable def precomposeFstPreHom (P : Bicategory.TwoCommSq (c ≫ f) g) :
 `c : 𝒜' ⟶ 𝒜` is an equivalence, then `P` with its first leg followed by `c` is a 2-fibre product of
 the cospan `(f, g)`. -/
 noncomputable def isTwoFibreProduct_precomposeFstSquare (hc : c.hom.toFunctor.IsEquivalence)
-    (P : Bicategory.TwoCommSq (c ≫ f) g) (hP : Bicategory.IsTwoFibreProduct P) :
-    Bicategory.IsTwoFibreProduct (precomposeFstSquare B S hS f g c P) := by
-  have hcan : (CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1}
+    (P : CategoryTheory.Bicategory.TwoCommSq (c ≫ f) g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (precomposeFstSquare B S hS f g c P) := by
+  have hcan : (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1}
       (c ≫ f) g P).hom.hom.toFunctor.IsEquivalence :=
-    Bicategory.isEquivalence_of_isTwoFibreProduct hP
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1} (c ≫ f) g P)
+    CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hP
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1} (c ≫ f) g P)
   have hmor : (precomposeFstMor B S hS f g c).hom.toFunctor.IsEquivalence :=
-    TwoFibreProductOver.isEquivalence_precomposeFst 𝒜'.val.p 𝒜.val.p ℬ.val.p 𝒳.val.p
+    CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst 𝒜'.val.p 𝒜.val.p ℬ.val.p 𝒳.val.p
       f.hom.toFunctor g.hom.toFunctor c.hom.toFunctor c.hom.w
       ℬ.isFiberedInGroupoids 𝒜'.isFiberedInGroupoids 𝒜.isFiberedInGroupoids hc f.hom.w
-  refine Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g)
+  refine CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} f g)
     (precomposeFstPreHom B S hS f g c P) ?_
-  exact inferInstanceAs (((CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1}
+  exact inferInstanceAs (((CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u + 1, u + 1, u + 1}
     (c ≫ f) g P).hom.hom.toFunctor ⋙ (precomposeFstMor B S hS f g c).hom.toFunctor).IsEquivalence)
 
 end CospanTransport
 
 section Presentation
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
   (P : GroupoidPresentation B S hS 𝒳.val)
 
 /-- The quotient stack `[U/R]` of the presenting groupoid of a presentation, as an object of the
 2-category of categories fibred in groupoids over the big fppf site. -/
 noncomputable abbrev presentationQuotientStack :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (quotientStack P.groupoid)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (quotientStack P.groupoid)
     (isFiberedInGroupoids_quotientStack P.groupoid)
 
 /-- The stack `𝒮_U` of the object space of the presenting groupoid of a presentation. -/
 noncomputable abbrev presentationObjectStack :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (liftedFibredCategory P.groupoid.objects)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (liftedFibredCategory P.groupoid.objects)
     (isStackInGroupoids_liftedFibredCategory.{u, 0} P.groupoid.objects).isFiberedInGroupoids
 
 /-- The stack `𝒮_G` of the stabilizer group algebraic space of Stacks 0448 of the presenting
 groupoid of a presentation. -/
 noncomputable abbrev presentationStabilizerStack :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (liftedFibredCategory (GroupoidInAlgebraicSpaces.stabilizerOverBase P.groupoid))
     (isStackInGroupoids_liftedFibredCategory.{u, 0}
       (GroupoidInAlgebraicSpaces.stabilizerOverBase P.groupoid)).isFiberedInGroupoids
@@ -301,8 +303,8 @@ noncomputable abbrev presentationStabilizerProjection :
 the presenting groupoid of a presentation, as an object of the 2-category of categories fibred in
 groupoids over the big fppf site. -/
 noncomputable abbrev presentationInertiaGroupoidStack :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (quotientStack (GroupoidInAlgebraicSpaces.inertiaGroupoid P.groupoid))
     (isFiberedInGroupoids_quotientStack (GroupoidInAlgebraicSpaces.inertiaGroupoid P.groupoid))
 
@@ -340,8 +342,8 @@ structure InertiaQuotientStackInput where
   commutes : toInertiaGroupoid ≫ presentationInertiaGroupoidMorphism B S hS P ≅
     presentationStabilizerProjection B S hS P ≫ presentationObjectProjection B S hS P
   /-- Stacks 06PC: that diagram is 2-cartesian. -/
-  cartesian : Bicategory.IsTwoFibreProduct
-    (Bicategory.TwoCommSq.mk (presentationStabilizerStack B S hS P) toInertiaGroupoid
+  cartesian : CategoryTheory.Bicategory.IsTwoFibreProduct
+    (CategoryTheory.Bicategory.TwoCommSq.mk (presentationStabilizerStack B S hS P) toInertiaGroupoid
       (presentationStabilizerProjection B S hS P) commutes)
   /-- Stacks 06PB part 2: the comparison 1-morphism `[G/R'] ⟶ ℐ_{[U/R]}`. -/
   compare : presentationInertiaGroupoidStack B S hS P ⟶
@@ -359,16 +361,16 @@ variable {B S hS} {P}
 /-- The diagram of Stacks 06PC, as a 2-commutative square over the cospan
 `[G/R'] ⟶ [U/R] ⟵ 𝒮_U`. -/
 noncomputable def groupoidSquare (Z : InertiaQuotientStackInput B S hS P) :
-    Bicategory.TwoCommSq (presentationInertiaGroupoidMorphism B S hS P)
+    CategoryTheory.Bicategory.TwoCommSq (presentationInertiaGroupoidMorphism B S hS P)
       (presentationObjectProjection B S hS P) :=
-  Bicategory.TwoCommSq.mk (presentationStabilizerStack B S hS P) Z.toInertiaGroupoid
+  CategoryTheory.Bicategory.TwoCommSq.mk (presentationStabilizerStack B S hS P) Z.toInertiaGroupoid
     (presentationStabilizerProjection B S hS P) Z.commutes
 
 /-- The diagram of Stacks 06PC, read over the cospan whose first leg is the composite of the
 comparison of Stacks 06PB part 2 with the forgetful 1-morphism of the inertia of `[U/R]`, with the
 same apex and legs. -/
 noncomputable def reindexedSquare (Z : InertiaQuotientStackInput B S hS P) :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Z.compare ≫ inertiaCatProjection B S hS (presentationQuotientStack B S hS P))
       (presentationObjectProjection B S hS P) :=
   Z.groupoidSquare.reindexFst Z.compare_over.symm
@@ -378,7 +380,7 @@ is the stack of the stabilizer, its second leg is the 1-morphism `𝒮_G ⟶ �
 and its first leg is the composite `𝒮_G ⟶ [G/R'] ⟶ ℐ_{[U/R]}` of the left arrow of the diagram of
 Stacks 06PC with the comparison of Stacks 06PB part 2. -/
 noncomputable def square (Z : InertiaQuotientStackInput B S hS P) :
-    Bicategory.TwoCommSq (inertiaCatProjection B S hS (presentationQuotientStack B S hS P))
+    CategoryTheory.Bicategory.TwoCommSq (inertiaCatProjection B S hS (presentationQuotientStack B S hS P))
       (presentationObjectProjection B S hS P) :=
   precomposeFstSquare B S hS
     (inertiaCatProjection B S hS (presentationQuotientStack B S hS P))
@@ -387,12 +389,12 @@ noncomputable def square (Z : InertiaQuotientStackInput B S hS P) :
 /-- The diagram of Stacks 06PC with the inertia stack of `[U/R]` in its lower-left corner is
 2-cartesian. -/
 noncomputable def isTwoFibreProduct_square (Z : InertiaQuotientStackInput B S hS P) :
-    Bicategory.IsTwoFibreProduct Z.square :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct Z.square :=
   isTwoFibreProduct_precomposeFstSquare B S hS
     (inertiaCatProjection B S hS (presentationQuotientStack B S hS P))
     (presentationObjectProjection B S hS P) Z.compare Z.compare_isEquivalence
     Z.reindexedSquare
-    (Bicategory.isTwoFibreProduct_reindexFst Z.compare_over.symm Z.cartesian)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst Z.compare_over.symm Z.cartesian)
 
 end InertiaQuotientStackInput
 
@@ -416,7 +418,7 @@ functoriality 1-morphism of the inertia along the presentation.
 It is the diagram of Stacks 06PC pasted onto the inertia square of Stacks 06R5 for the
 presentation, along their common edge `ℐ_{[U/R]} ⟶ [U/R]`. -/
 noncomputable def inertiaPresentationSquare (Z : InertiaQuotientStackInput B S hS P) :
-    Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳)
+    CategoryTheory.Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳)
       (presentationObjectProjection B S hS P ≫ presentationMorphism B S hS P) :=
   (inertiaFullyFaithfulSquare B S hS (presentationMorphism B S hS P)
     (fullyFaithful_presentationMorphism B S hS P)).paste Z.square
@@ -455,8 +457,8 @@ Spaces, Lemma 06PC and the second assertion of Stacks 06PB as the hypothesis `Z`
 @[stacks 06PR "the diagram is 2-cartesian, given Stacks 06PC and Stacks 06PB part 2"]
 noncomputable def isTwoFibreProduct_inertiaPresentationSquare
     (Z : InertiaQuotientStackInput B S hS P) :
-    Bicategory.IsTwoFibreProduct (inertiaPresentationSquare B S hS P Z) :=
-  Bicategory.isTwoFibreProduct_paste
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaPresentationSquare B S hS P Z) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_paste
     (isTwoFibreProduct_inertiaFullyFaithfulSquare B S hS (presentationMorphism B S hS P)
       (fullyFaithful_presentationMorphism B S hS P))
     Z.isTwoFibreProduct_square
@@ -467,7 +469,7 @@ inertia stack of `[U/R]` in its lower-left corner. -/
 @[stacks 06PR "the diagram is a fibre product diagram"]
 theorem nonempty_isTwoFibreProduct_inertiaPresentationSquare
     (Z : InertiaQuotientStackInput B S hS P) :
-    Nonempty (Bicategory.IsTwoFibreProduct (inertiaPresentationSquare B S hS P Z)) :=
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaPresentationSquare B S hS P Z)) :=
   ⟨isTwoFibreProduct_inertiaPresentationSquare B S hS P Z⟩
 
 end Presentation
@@ -475,3 +477,4 @@ end Presentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

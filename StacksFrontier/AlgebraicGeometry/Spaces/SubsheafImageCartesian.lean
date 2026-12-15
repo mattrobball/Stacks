@@ -29,13 +29,15 @@ of `q ≫ p`, the section `y` must itself be locally in the image of `q`. That i
 * `CategoryTheory.Sheaf.isPullback_toImage_of_sieveOfSection_le`: the criterion described above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Opposite CategoryTheory CategoryTheory.Limits
+open Opposite _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -99,3 +101,4 @@ theorem isPullback_toImage_of_sieveOfSection_le {A F' F : Sheaf J (Type w)}
 end CategoryTheory.Sheaf
 
 end
+end Stacks

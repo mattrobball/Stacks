@@ -168,8 +168,8 @@ public theorem injective_closedFibreMap_of_pushforward (A : Type u) [CommRing A]
     (hP : P.F' = (Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj T.F)
     (hdepth : 2 ≤ Module.depth A (maximalIdeal A) A) :
     Function.Injective P.closedFibreMap := by
-  have hcP : _root_.SheafOfModules.IsCoherent P.F' := P.coherent
-  have hftP : P.F'.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hcP : Root.SheafOfModules.IsCoherent P.F' := P.coherent
+  have hftP : P.F'.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
       (Stacks.Divisors.puncturedSpectrum A).ι).unit.app P.F') :=
     ((Scheme.Modules.pullbackPushforwardAdjunction
@@ -195,7 +195,7 @@ public theorem isTrivial_of_bijective_closedFibreMap (A : Type u) [CommRing A] [
     Stacks.SheafOfModules.IsTrivial (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
       (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F := by
   have := isLocalRing_quotient_span_singleton_of_mem_maximalIdeal hf
-  have hcP : _root_.SheafOfModules.IsCoherent P.F' := P.coherent
+  have hcP : Root.SheafOfModules.IsCoherent P.F' := P.coherent
   have hqcP : P.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent P.F'
   have hfin : Module.Finite A ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj P.F') :=
     finite_globalSections_of_isCoherent P.F' P.coherent
@@ -253,12 +253,12 @@ public theorem isIso_closedFibreMap_of_isTrivial (A : Type u) [CommRing A] [IsLo
   obtain ⟨eT⟩ := hT
   let eP : P.F' ≅ O := eqToIso hP ≪≫
     (Scheme.Modules.pushforward U.ι).mapIso (eT ≪≫ eU.symm) ≪≫ (asIso (adj.unit.app O)).symm
-  have hcP : _root_.SheafOfModules.IsCoherent P.F' := P.coherent
+  have hcP : Root.SheafOfModules.IsCoherent P.F' := P.coherent
   have hqcP : P.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent P.F'
   let eM := ((moduleSpecΓFunctor (R := CommRingCat.of A)).mapIso eP).toLinearEquiv.trans
     (unitSpecSectionsEquiv A)
   let G := (Scheme.Modules.pullback (closedImmersion A f)).obj P.F'
-  have hcG : _root_.SheafOfModules.IsCoherent G :=
+  have hcG : Root.SheafOfModules.IsCoherent G :=
     AlgebraicGeometry.isCoherent_pullback (closedImmersion A f) P.F'
   have hqcG : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   let : Module A ((moduleSpecΓFunctor (R := CommRingCat.of (A ⧸ Ideal.span {f}))).obj G) :=

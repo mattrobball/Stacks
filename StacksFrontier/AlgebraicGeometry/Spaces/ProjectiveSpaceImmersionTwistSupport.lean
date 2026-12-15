@@ -45,6 +45,7 @@ quasi-compact, then for `d ≫ 0` the support of `q_* ((𝒪_Z ⊗ ℒ^{⊗ d})^
 * [Stacks Project, Tag 071Z](https://stacks.math.columbia.edu/tag/071Z)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -52,14 +53,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The associated module of an invertible module has full support.**  For an invertible
 module `M` on the scheme underlying an object `T` of the site, the support of `M^a` on `h_T` is
@@ -84,7 +86,7 @@ theorem supportOfSheaf_representedAssociatedModule_eq_univ (T : BigFppfOver B S 
   let q : W' ⟶ T := chartOpenOverι B S hS Ac (Uo z)
   have hTq : (BigFppfOver.toScheme B S hS).map q = (Uo z).ι := rfl
   have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map q) :=
-    hTq ▸ Scheme.Opens.instIsOpenImmersionι (U := Uo z)
+    hTq ▸ AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι (U := Uo z)
   have hqφ : IsEtale B S hS (representedSpaceMap B S hS q).hom :=
     isEtale_schemeSpaceMap B S hS _ q inferInstance
   let y' : (BigFppfOver.toScheme B S hS).obj W' := ⟨y, hz⟩
@@ -104,7 +106,7 @@ theorem supportOfSheaf_representedAssociatedModule_eq_univ (T : BigFppfOver B S 
       structureSheafModule B S hS ⟨yoneda.obj W', isAlgebraicSpace_yoneda B S hS W'⟩ :=
     (representedAssociatedModuleEtalePullbackIso B S hS q hqφ).app M ≪≫
       (representedAssociatedModule B S hS W' (isAlgebraicSpace_yoneda B S hS W')).mapIso
-        ((Scheme.Modules.restrictFunctorIsoPullback ((BigFppfOver.toScheme B S hS).map q)).symm.app
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback ((BigFppfOver.toScheme B S hS).map q)).symm.app
           M ≪≫ e) ≪≫
       representedAssociatedModuleObjUnitIso B S hS W' (isAlgebraicSpace_yoneda B S hS W')
   have h1 : x' ∈ supportOfSheaf B S hS (yoneda.obj W') ((SheafOfModules.toSheaf _).obj
@@ -202,11 +204,11 @@ theorem exists_range_subset_supportOfSheaf_twistPow
   obtain ⟨U, f, hU, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
   let V : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk f, isEtaleChart_of_isEtale B S hS f het⟩
-  have : IsAffine (T.obj V.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine (T.obj V.obj.left) := hU
   obtain ⟨π, hπ, hproj, hample⟩ := exists_chart_isRelativelyAmple D k hk V
   let ψ := hq.snd V.obj.hom
   let W := hq.pullback V.obj.hom
-  let L' := (Scheme.Modules.pullback (T.map π)).obj (schemeTwist k)
+  let L' := (AlgebraicGeometry.Scheme.Modules.pullback (T.map π)).obj (schemeTwist k)
   have hamp : IsAmple (T.obj W) L' :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple (T.obj W) L').1
       (Scheme.Modules.isAmple_of_isRelativelyAmple (T.map ψ) L' hample)
@@ -280,3 +282,4 @@ end ProjectiveSpaceImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

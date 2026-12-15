@@ -75,15 +75,15 @@ theorem universalFamilyMap_comp_over :
 /-- The projection `Σ → X` of the non-smooth locus of the universal family to the ambient
 scheme: the closed immersion of `Σ` into `H_univ`, the closed immersion of `H_univ` into
 `𝔸^r_X`, and the projection `𝔸^r_X = 𝔸^r_k ×_k X → X`. -/
-def nonSmoothToX [Smooth D.toBase] : D.universalFamilyMap.nonSmoothSubscheme ⟶ D.X :=
-  D.universalFamilyMap.nonSmoothSubschemeι ≫ D.universalDivisor.subschemeι ≫
+def nonSmoothToX [Smooth D.toBase] : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme D.universalFamilyMap) ⟶ D.X :=
+  (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι D.universalFamilyMap) ≫ D.universalDivisor.subschemeι ≫
     D.parameterProjection
 
 /-- The projection `Σ → X` lies over `Spec k`: its composite with the structure morphism of `X`
 is the inclusion of `Σ` followed by the structure morphism `H_univ → Spec k`. -/
 theorem nonSmoothToX_comp_toBase [Smooth D.toBase] :
     D.nonSmoothToX ≫ D.toBase =
-      D.universalFamilyMap.nonSmoothSubschemeι ≫ D.universalDivisorToBase := by
+      (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι D.universalFamilyMap) ≫ D.universalDivisorToBase := by
   rw [nonSmoothToX, universalDivisorToBase, Category.assoc, Category.assoc]
 
 /-- With `r` the dimension of the linear system, suppose `dim X ≤ n`, suppose `n + 1 ≤ r`, and
@@ -95,7 +95,7 @@ theorem exists_nonempty_opens_subset_smoothLocus_of_fiber_le [Smooth D.toBase]
     [LocallyOfFiniteType D.toBase] [NoetherianSpace D.universalDivisorScheme] {n : ℕ}
     (hnr : n + 1 ≤ Nat.card D.basisIndex)
     (hX : topologicalKrullDim D.X ≤ (n : WithBot ℕ∞))
-    (hfib : ∀ z : D.universalFamilyMap.nonSmoothSubscheme,
+    (hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme D.universalFamilyMap),
       topologicalKrullDimAt (D.nonSmoothToX.fiber (D.nonSmoothToX z)) (D.nonSmoothToX.asFiber z) ≤
         ((Nat.card D.basisIndex - (n + 1) : ℕ) : WithBot ℕ∞)) :
     ∃ U : D.parameterBase.Opens, (U : Set D.parameterBase).Nonempty ∧
@@ -115,7 +115,7 @@ theorem smooth_specializedDivisor_forGeneral_of_fiber_le [Smooth D.toBase]
     [LocallyOfFiniteType D.toBase] [NoetherianSpace D.universalDivisorScheme] {n : ℕ}
     (hnr : n + 1 ≤ Nat.card D.basisIndex)
     (hX : topologicalKrullDim D.X ≤ (n : WithBot ℕ∞))
-    (hfib : ∀ z : D.universalFamilyMap.nonSmoothSubscheme,
+    (hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme D.universalFamilyMap),
       topologicalKrullDimAt (D.nonSmoothToX.fiber (D.nonSmoothToX z)) (D.nonSmoothToX.asFiber z) ≤
         ((Nat.card D.basisIndex - (n + 1) : ℕ) : WithBot ℕ∞)) :
     D.ForGeneral (fun K _ _ w =>

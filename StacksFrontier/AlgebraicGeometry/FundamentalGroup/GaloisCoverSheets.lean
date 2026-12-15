@@ -54,26 +54,28 @@ freeness of the action of `Aut A` on the fibres of a fibre functor apply to the 
 * [Stacks Project, Tag 0BNB](https://stacks.math.columbia.edu/tag/0BNB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The locus where two morphisms into an unramified scheme agree -/
 
 section AgreeLocus
 
-variable {X W A : Scheme.{u}} (f : A ⟶ X) [FormallyUnramified f] [LocallyOfFiniteType f]
+variable {X W A : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ X) [AlgebraicGeometry.FormallyUnramified f] [AlgebraicGeometry.LocallyOfFiniteType f]
   (a b : W ⟶ A) (h : a ≫ f = b ≫ f)
 
 /-- The open subscheme of `W` on which two morphisms `a b : W ⟶ A` with `a ≫ f = b ≫ f` agree,
 for `f` unramified: the preimage of the diagonal of `f`, which is an open immersion. -/
 def Scheme.Hom.agreeLocus : W.Opens :=
   ⟨(pullback.lift a b h).base ⁻¹' Set.range (pullback.diagonal f).base,
-    (IsOpenImmersion.isOpen_range (pullback.diagonal f)).preimage
+    (AlgebraicGeometry.IsOpenImmersion.isOpen_range (pullback.diagonal f)).preimage
       (pullback.lift a b h).base.hom.continuous⟩
 
 /-- A point lies in the agreement locus of `a` and `b` exactly when its image under
@@ -89,7 +91,7 @@ theorem Scheme.Hom.agreeLocus_ι_comp :
   have hsub : Set.range ((Scheme.Hom.agreeLocus f a b h).ι ≫ pullback.lift a b h).base ⊆
       Set.range (pullback.diagonal f).base :=
     Set.range_subset_iff.mpr fun w => w.property
-  have hl := IsOpenImmersion.lift_fac (pullback.diagonal f) _ hsub
+  have hl := AlgebraicGeometry.IsOpenImmersion.lift_fac (pullback.diagonal f) _ hsub
   have h1 := congrArg (· ≫ pullback.fst f f) hl
   have h2 := congrArg (· ≫ pullback.snd f f) hl
   simp only [Category.assoc, pullback.diagonal_fst, pullback.diagonal_snd, Category.comp_id,
@@ -98,7 +100,7 @@ theorem Scheme.Hom.agreeLocus_ι_comp :
 
 /-- **A point lies in the agreement locus as soon as a morphism through which it factors
 equalizes the two morphisms.** -/
-theorem Scheme.Hom.mem_agreeLocus_of_comp_eq {T : Scheme.{u}} (g : T ⟶ W) (hg : g ≫ a = g ≫ b)
+theorem Scheme.Hom.mem_agreeLocus_of_comp_eq {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ W) (hg : g ≫ a = g ≫ b)
     (t : T) : g.base t ∈ Scheme.Hom.agreeLocus f a b h := by
   have hfac : g ≫ pullback.lift a b h = (g ≫ a) ≫ pullback.diagonal f :=
     pullback.hom_ext (by simp) (by simp [hg])
@@ -112,45 +114,45 @@ end AgreeLocus
 section Galois
 
 /-- The structure morphism of a finite étale cover is étale. -/
-instance etale_hom_finiteEtaleOver {X : Scheme.{u}} (A : FiniteEtaleOver X) : Etale A.hom :=
+instance etale_hom_finiteEtaleOver {X : AlgebraicGeometry.Scheme.{u}} (A : FiniteEtaleOver X) : AlgebraicGeometry.Etale A.hom :=
   A.prop.2
 
 /-- The structure morphism of a finite étale cover is finite. -/
-instance isFinite_hom_finiteEtaleOver {X : Scheme.{u}} (A : FiniteEtaleOver X) :
-    IsFinite A.hom :=
+instance isFinite_hom_finiteEtaleOver {X : AlgebraicGeometry.Scheme.{u}} (A : FiniteEtaleOver X) :
+    AlgebraicGeometry.IsFinite A.hom :=
   A.prop.1
 
-variable {X : Scheme.{u}} [ConnectedSpace X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
 
 /-- The finite étale covers of a connected scheme form a Galois category. The structure is
 obtained from the fibre functor at any geometric point; being a proposition, it does not depend
 on that choice. -/
 instance galoisCategory_finiteEtaleOver : GaloisCategory (FiniteEtaleOver X) :=
-  IsGaloisCategory.toGaloisCategory
-    (finiteEtaleFiberFunctor (X.algClosedPoint (Classical.arbitrary X)))
+  CategoryTheory.IsGaloisCategory.toGaloisCategory
+    (finiteEtaleFiberFunctor ((AlgebraicGeometry.Scheme.algClosedPoint X (Classical.arbitrary X))))
 
 /-- The geometric fibre functor at any geometric point of a connected scheme is a fibre functor of
 the Galois category of its finite étale covers. -/
 @[sga "1 V 3.7" "more general"]
 instance fiberFunctor_finiteEtaleFiberFintypeFunctor (x : GeometricPoint X) :
     FiberFunctor (finiteEtaleFiberFintypeFunctor X x) :=
-  letI : IsGaloisCategory (finiteEtaleFiberFintypeFunctor X x ⋙ FintypeCat.incl) :=
-    inferInstanceAs (IsGaloisCategory (finiteEtaleFiberFunctor x))
-  IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor X x)
+  letI : CategoryTheory.IsGaloisCategory (finiteEtaleFiberFintypeFunctor X x ⋙ FintypeCat.incl) :=
+    inferInstanceAs (CategoryTheory.IsGaloisCategory (finiteEtaleFiberFunctor x))
+  CategoryTheory.IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor X x)
 
 /-- The element of the geometric fibre of a finite étale cover `A` at the geometric point
 `W.algClosedPoint w ≫ p` given by a morphism `c : W ⟶ A` over `p`. -/
-def fiberPointOfComp {W : Scheme.{u}} (w : W) {A : FiniteEtaleOver X} (c : W ⟶ A.left) :
-    (finiteEtaleFiberFintypeFunctor X ((W.algClosedPoint w).map (c ≫ A.hom))).obj A :=
-  (⟨(W.algClosedPoint w).hom ≫ c, Category.assoc _ _ _⟩ :
-    finiteEtaleFiber ((W.algClosedPoint w).map (c ≫ A.hom)) A)
+def fiberPointOfComp {W : AlgebraicGeometry.Scheme.{u}} (w : W) {A : FiniteEtaleOver X} (c : W ⟶ A.left) :
+    (finiteEtaleFiberFintypeFunctor X (((AlgebraicGeometry.Scheme.algClosedPoint W w)).map (c ≫ A.hom))).obj A :=
+  (⟨((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ c, Category.assoc _ _ _⟩ :
+    finiteEtaleFiber (((AlgebraicGeometry.Scheme.algClosedPoint W w)).map (c ≫ A.hom)) A)
 
 /-- Automorphisms of a finite étale cover act on fibre points of the form `fiberPointOfComp` by
 composition. -/
-theorem finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp {W : Scheme.{u}} (w : W)
+theorem finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp {W : AlgebraicGeometry.Scheme.{u}} (w : W)
     {A : FiniteEtaleOver X} (c : W ⟶ A.left) (τ : A ⟶ A) :
-    ((finiteEtaleFiberFintypeFunctor X ((W.algClosedPoint w).map (c ≫ A.hom))).map τ
-        (fiberPointOfComp w c)).val = (W.algClosedPoint w).hom ≫ c ≫ τ.left :=
+    ((finiteEtaleFiberFintypeFunctor X (((AlgebraicGeometry.Scheme.algClosedPoint W w)).map (c ≫ A.hom))).map τ
+        (fiberPointOfComp w c)).val = ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ c ≫ τ.left :=
   Category.assoc _ _ _
 
 /-- **An automorphism of a connected finite étale cover is determined by one composite.** If `A`
@@ -158,11 +160,11 @@ is connected, `V` is a nonempty scheme and `c : V ⟶ A` satisfies `c ≫ τ = c
 automorphisms of `A` over `X`, then `τ = τ'`: the element of the geometric fibre given by `c` at
 a geometric point of `V` is fixed by `τ⁻¹ τ'`, and `Aut A` acts freely on the fibres of a
 connected object. -/
-theorem aut_eq_of_comp_eq {A : FiniteEtaleOver X} [IsConnected A] {V : Scheme.{u}} [Nonempty V]
+theorem aut_eq_of_comp_eq {A : FiniteEtaleOver X} [PreGaloisCategory.IsConnected A] {V : AlgebraicGeometry.Scheme.{u}} [Nonempty V]
     (c : V ⟶ A.left) {τ τ' : Aut A} (h : c ≫ τ.asIso.hom.left = c ≫ τ'.asIso.hom.left) :
     τ = τ' := by
   let v : V := Classical.arbitrary V
-  let x' := (V.algClosedPoint v).map (c ≫ A.hom)
+  let x' := ((AlgebraicGeometry.Scheme.algClosedPoint V v)).map (c ≫ A.hom)
   refine evaluation_aut_injective_of_isConnected (finiteEtaleFiberFintypeFunctor X x') A
     (fiberPointOfComp v c) ?_
   apply Subtype.ext
@@ -176,18 +178,18 @@ a Galois object of `FÉt_X` and let `a b : W ⟶ A` be morphisms with `a ≫ A.h
 point `w` of `W` lies in the agreement locus of `a ≫ τ` and `b` for some automorphism `τ` of `A`:
 at the geometric point of `W` at `w`, the composites with `a` and `b` are two elements of one
 geometric fibre of `A`, on which `Aut A` acts transitively. -/
-theorem exists_aut_mem_agreeLocus {A : FiniteEtaleOver X} [IsGalois A] {W : Scheme.{u}}
+theorem exists_aut_mem_agreeLocus {A : FiniteEtaleOver X} [PreGaloisCategory.IsGalois A] {W : AlgebraicGeometry.Scheme.{u}}
     (a b : W ⟶ A.left) (hab : a ≫ A.hom = b ≫ A.hom) (w : W) :
     ∃ (τ : Aut A) (h : (a ≫ τ.asIso.hom.left) ≫ A.hom = b ≫ A.hom),
       w ∈ Scheme.Hom.agreeLocus A.hom (a ≫ τ.asIso.hom.left) b h := by
-  let x' := (W.algClosedPoint w).map (a ≫ A.hom)
+  let x' := ((AlgebraicGeometry.Scheme.algClosedPoint W w)).map (a ≫ A.hom)
   let F := finiteEtaleFiberFintypeFunctor X x'
   let ea : F.obj A := fiberPointOfComp w a
-  let eb : F.obj A := (⟨(W.algClosedPoint w).hom ≫ b, by
+  let eb : F.obj A := (⟨((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b, by
       rw [Category.assoc, ← hab]
       rfl⟩ : finiteEtaleFiber x' A)
   obtain ⟨τ, hτ⟩ := MulAction.exists_smul_eq (Aut A) ea eb
-  have hτ' : (W.algClosedPoint w).hom ≫ a ≫ τ.asIso.hom.left = (W.algClosedPoint w).hom ≫ b := by
+  have hτ' : ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ a ≫ τ.asIso.hom.left = ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b := by
     rw [← finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp]
     exact congrArg Subtype.val hτ
   have hw : (a ≫ τ.asIso.hom.left) ≫ A.hom = b ≫ A.hom := by
@@ -201,3 +203,4 @@ end Galois
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,13 +22,15 @@ is the module of parameters.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -41,7 +43,7 @@ variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
   (θ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-      (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf ξ ξ ⋙
+      (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ ξ) ⋙
         uliftFunctor.{u + 1, u + 1})
   (h₁ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -63,37 +65,37 @@ isomorphism of groups. -/
 def bandParam (U : Space.SpacesEtale B S hS W)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :
     Additive (𝒢.obj.obj (op U)) ≃+ LiftsActingGroup hι₁ ζ.val where
-  toFun a := paramOf hι₁ (Functor.bandFrame θ U ζ a.toMul)
-  invFun t := Additive.ofMul ((Functor.bandFrame θ U ζ).symm (ofParam hι₁ ζ t))
+  toFun a := paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ a.toMul)
+  invFun t := Additive.ofMul ((CategoryTheory.Functor.bandFrame θ U ζ).symm (ofParam hι₁ ζ t))
   left_inv a := by
-    change Additive.ofMul ((Functor.bandFrame θ U ζ).symm
-      (ofParam hι₁ ζ (paramOf hι₁ (Functor.bandFrame θ U ζ a.toMul)))) = a
+    change Additive.ofMul ((CategoryTheory.Functor.bandFrame θ U ζ).symm
+      (ofParam hι₁ ζ (paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ a.toMul)))) = a
     rw [ofParam_paramOf, Equiv.symm_apply_apply]
     rfl
   right_inv t := by
-    change paramOf hι₁ (Functor.bandFrame θ U ζ ((Functor.bandFrame θ U ζ).symm
+    change paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ ((CategoryTheory.Functor.bandFrame θ U ζ).symm
       (ofParam hι₁ ζ t))) = t
     rw [Equiv.apply_symm_apply, paramOf_ofParam]
   map_add' a b := by
-    change paramOf hι₁ (Functor.bandFrame θ U ζ (a.toMul * b.toMul)) =
-      paramOf hι₁ (Functor.bandFrame θ U ζ a.toMul) + paramOf hι₁ (Functor.bandFrame θ U ζ b.toMul)
-    rw [Functor.bandFrame_mul θ h₁, paramOf_comp]
+    change paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ (a.toMul * b.toMul)) =
+      paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ a.toMul) + paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ b.toMul)
+    rw [CategoryTheory.Functor.bandFrame_mul θ h₁, paramOf_comp]
 
 /-- `bandParam hι₁ θ h₁ U ζ` sends a section `a` of the band to the parameter of the automorphism
 `Functor.bandFrame θ U ζ a` of `ζ`. -/
 theorem bandParam_apply (U : Space.SpacesEtale B S hS W)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U)
     (a : Additive (𝒢.obj.obj (op U))) :
-    bandParam hι₁ θ h₁ U ζ a = paramOf hι₁ (Functor.bandFrame θ U ζ a.toMul) :=
+    bandParam hι₁ θ h₁ U ζ a = paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ a.toMul) :=
   rfl
 
 /-- **The band module, read at a frame, is the module of parameters**: the descended product by a
 function `r` on `U` is carried to multiplication by `r` on `𝒞_{U/U'}`. -/
 theorem bandParam_bandSmul
-    (hne : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyNonempty
-      (Space.SpacesEtale.topology B S hS W))
-    (hlc : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyConnected
-      (Space.SpacesEtale.topology B S hS W)) (h₂ h₃)
+    (hne : (CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)))
+    (hlc : (CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W))) (h₂ h₃)
     (U : Space.SpacesEtale B S hS W)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U)
     (r : (bandRing B S hS W).obj (op U)) (a : 𝒢.obj.obj (op U)) :
@@ -102,9 +104,10 @@ theorem bandParam_bandSmul
   have h := bandFrame_bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U U (𝟙 U) ζ r a
   simp only [op_id, CategoryTheory.Functor.map_id] at h
   rw [bandParam_apply, bandParam_apply]
-  change paramOf hι₁ (Functor.bandFrame θ U ζ (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U r a)) = _
-  rw [show Functor.bandFrame θ U ζ (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U r a) =
-      frameSmul hι₁ ζ r (Functor.bandFrame θ U ζ a) from h, paramOf_frameSmul]
+  change paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U r a)) = _
+  rw [show CategoryTheory.Functor.bandFrame θ U ζ (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U r a) =
+      frameSmul hι₁ ζ r (CategoryTheory.Functor.bandFrame θ U ζ a) from h, paramOf_frameSmul]
   rfl
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

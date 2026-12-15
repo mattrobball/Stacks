@@ -54,15 +54,17 @@ sheaf category diverge, so it is deliberately absent.
 * [Stacks Project, Tag 00WT](https://stacks.math.columbia.edu/tag/00WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
 /-! ### Conditions (a) and (c) of Stacks 0GMS case (2) from site-level data -/
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe v u
 
@@ -92,7 +94,7 @@ image of the corresponding morphism under `CategoryTheory.Sheaf.sectionEquiv` fo
 coprojection; and the condition to be a preimage is vacuous, the target being terminal. -/
 theorem isLocallySurjective_terminal_from_sigma_sheafifiedYoneda {ι : Type max u v} (U : ι → C)
     (hU : J.CoversTop U) :
-    IsLocallySurjective (terminal.from (∐ fun i => (sheafifiedYoneda J).obj (U i))) := by
+    Sheaf.IsLocallySurjective (terminal.from (∐ fun i => (sheafifiedYoneda J).obj (U i))) := by
   refine ⟨fun {W} _ => J.superset_covering (fun V g hg => ?_) (hU W)⟩
   obtain ⟨i, ⟨b⟩⟩ := (Sieve.mem_ofObjects_iff U g).1 hg
   exact ⟨sectionEquiv J ((sheafifiedYoneda J).map b ≫
@@ -133,18 +135,18 @@ sections over these by restriction. So `∐_{(U, s)} h_U^# ⟶ *` is surjective
 already surjective, its coproduct `K` lies in `S`, and the sections `s` give `K ⟶ G`. -/
 @[stacks 0GMS "case (3)"]
 theorem forall_exists_mem_coveringSetOfObjects_and_isQuasiCompact_prod_self_of_isQuasiCompactTopos
-    (ha : J.IsQuasiCompactTopos)
+    (ha : (GrothendieckTopology.IsQuasiCompactTopos J))
     (hb : ∀ W : C, ∃ 𝒰 : PreZeroHypercover.{max u v} W,
-      𝒰.sieve₀ ∈ J W ∧ ∀ i, J.IsQuasiCompactObject (𝒰.X i))
-    (hc : ∀ U U' : C, J.IsQuasiCompactObject U → J.IsQuasiCompactObject U' →
+      𝒰.sieve₀ ∈ J W ∧ ∀ i, (GrothendieckTopology.IsQuasiCompactObject J (𝒰.X i)))
+    (hc : ∀ U U' : C, (GrothendieckTopology.IsQuasiCompactObject J U) → (GrothendieckTopology.IsQuasiCompactObject J U') →
       IsQuasiCompact ((sheafifiedYoneda J).obj U ⨯ (sheafifiedYoneda J).obj U')) :
-    (∀ G : Sheaf J (Type max u v), IsLocallySurjective (terminal.from G) →
-        ∃ K ∈ coveringSetOfObjects J {U | J.IsQuasiCompactObject U}, Nonempty (K ⟶ G) ∧
-          IsLocallySurjective (terminal.from K)) ∧
-      ∀ K ∈ coveringSetOfObjects J {U | J.IsQuasiCompactObject U}, IsQuasiCompact (K ⨯ K) := by
+    (∀ G : Sheaf J (Type max u v), Sheaf.IsLocallySurjective (terminal.from G) →
+        ∃ K ∈ coveringSetOfObjects J {U | (GrothendieckTopology.IsQuasiCompactObject J U)}, Nonempty (K ⟶ G) ∧
+          Sheaf.IsLocallySurjective (terminal.from K)) ∧
+      ∀ K ∈ coveringSetOfObjects J {U | (GrothendieckTopology.IsQuasiCompactObject J U)}, IsQuasiCompact (K ⨯ K) := by
   refine ⟨fun G hG => ?_, fun K hK =>
     isQuasiCompact_prod_self_of_mem_coveringSetOfObjects (fun W hW W' hW' => hc W W' hW hW') hK⟩
-  let Y : (Σ U : {U : C // J.IsQuasiCompactObject U}, G.obj.obj (op U.val)) → C := fun p => p.1.val
+  let Y : (Σ U : {U : C // (GrothendieckTopology.IsQuasiCompactObject J) U}, G.obj.obj (op U.val)) → C := fun p => p.1.val
   have hY : J.CoversTop Y := by
     intro W
     obtain ⟨T, hT, hTsec⟩ := exists_covering_nonempty_section hG W
@@ -190,7 +192,7 @@ a surjection by Stacks 00WT. -/
 theorem isLocallySurjective_sigmaDesc_prodLift_of_mem {ι : Type max u v}
     {U U' W : C} (p : W ⟶ U ⨯ U')
     (hp : Sieve.ofArrows (fun _ : ι => W) (fun _ => p) ∈ J (U ⨯ U')) :
-    IsLocallySurjective (Sigma.desc fun _ : ι =>
+    Sheaf.IsLocallySurjective (Sigma.desc fun _ : ι =>
       prod.lift ((sheafifiedYoneda J).map (p ≫ prod.fst))
         ((sheafifiedYoneda J).map (p ≫ prod.snd))) := by
   have hfac : (Sigma.desc fun _ : ι => (sheafifiedYoneda J).map p) ≫
@@ -201,7 +203,7 @@ theorem isLocallySurjective_sigmaDesc_prodLift_of_mem {ι : Type max u v}
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [← Category.assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc, prodComparison, prod.comp_lift,
       ← Functor.map_comp, ← Functor.map_comp]
-  have _ : IsLocallySurjective (Sigma.desc fun _ : ι => (sheafifiedYoneda J).map p) :=
+  have _ : Sheaf.IsLocallySurjective (Sigma.desc fun _ : ι => (sheafifiedYoneda J).map p) :=
     (Stacks.Sites.QuasiCompactCriterion.isLocallySurjective_sigmaDesc_sheafifiedYoneda_map_iff
       (J := J) (fun _ : ι => p)).2 hp
   have _ := isIso_prodComparison_sheafifiedYoneda J U U'
@@ -212,3 +214,4 @@ end Sheaf
 end CategoryTheory
 
 end
+end Stacks

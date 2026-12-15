@@ -30,6 +30,7 @@ The section is converted into a ring map by `Spec.fullyFaithful.preimage`, and t
 * [Stacks Project, Tag 0EUI](https://stacks.math.columbia.edu/tag/0EUI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -37,13 +38,14 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A reduced ring all of whose square-cube extensions admit a section on spectra is
 seminormal. -/
 theorem isSeminormalRing_of_squareCube_sections (R : Type u) [CommRing R]
     [_root_.IsReduced R]
     (hsection : ∀ x y : R, x ^ 3 = y ^ 2 →
-      ∃ s : Spec (.of R) ⟶ Spec (.of (SquareCubeAlgebra R x y)),
+      ∃ s : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of (SquareCubeAlgebra R x y)),
         s ≫ squareCubeSpecMap R x y = 𝟙 _) :
     IsSeminormalRing R := by
   intro x y hxy
@@ -53,10 +55,10 @@ theorem isSeminormalRing_of_squareCube_sections (R : Type u) [CommRing R]
     ({Polynomial.X ^ 2 - Polynomial.C x, Polynomial.X ^ 3 - Polynomial.C y} :
       Set (Polynomial R))
   let root : S := Ideal.Quotient.mk relations Polynomial.X
-  let φ : CommRingCat.of S ⟶ CommRingCat.of R := (Spec.fullyFaithful.preimage s).unop
+  let φ : CommRingCat.of S ⟶ CommRingCat.of R := (AlgebraicGeometry.Spec.fullyFaithful.preimage s).unop
   have hφ : CommRingCat.ofHom (algebraMap R S) ≫ φ = 𝟙 (CommRingCat.of R) := by
     apply Quiver.Hom.op_inj
-    apply Scheme.Spec.map_injective
+    apply AlgebraicGeometry.Scheme.Spec.map_injective
     simpa [φ, Functor.map_comp] using hs
   have hrestrict (r : R) : φ.hom (algebraMap R S r) = r :=
     congrArg (fun k : CommRingCat.of R ⟶ CommRingCat.of R => k.hom r) hφ
@@ -78,3 +80,4 @@ theorem isSeminormalRing_of_squareCube_sections (R : Type u) [CommRing R]
 end AlgebraicGeometry
 
 end
+end Stacks

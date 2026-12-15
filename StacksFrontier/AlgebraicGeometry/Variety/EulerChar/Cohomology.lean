@@ -33,9 +33,11 @@ on sections supplies the `k`-module structure.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -43,16 +45,17 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- Evaluating a sheaf of modules on the whole space is an additive functor: the global sections
 of a sum of two maps of modules is the sum of their global sections. -/
-public instance evaluationAdditive (X : Scheme.{u}) :
+public instance evaluationAdditive (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).Additive := by
   unfold SheafOfModules.evaluation
   infer_instance
 
 /-- Cohomology of a module on a scheme over `k`, with its canonical `k`-module structure. -/
-public noncomputable def cohomologyOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F : X.Modules) (n : ℕ) : ModuleCat.{u} k :=
+public noncomputable def cohomologyOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (n : ℕ) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).obj
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).obj
     ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n |>.obj F)
 
 end AlgebraicGeometry
+end Stacks

@@ -41,8 +41,8 @@ derived direct images of the two de Rham complexes, and the argument of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -137,8 +137,8 @@ theorem isIso_deRhamGlobalKunnethMap_cupProductOnSpace [IsAffine S]
     (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules
       (pullback.fst a b ≫ a)).mapHomologicalComplex
       (ComplexShape.up ℤ)).mapIso (deRhamBoxTotalKunnethIso a b))
-  have hrel : IsIso (relativeBoxKunnethMap a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-      (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0) :=
+  have hrel : IsIso (relativeBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0) :=
     @IsIso.of_isIso_comp_right _ _ _ _ _ _
       ((derivedPushforward (inverseImageBaseProjection (pullback.fst a b ≫ a))).map E.hom)
       ((derivedPushforward (inverseImageBaseProjection (pullback.fst a b ≫ a))).mapIso
@@ -147,7 +147,7 @@ theorem isIso_deRhamGlobalKunnethMap_cupProductOnSpace [IsAffine S]
     (isQuasicoherent_homology_derivedPushforward_leftComplex a)
     (isQuasicoherent_homology_derivedPushforward_leftComplex b)
   have hmap := isIso_globalBoxKunnethMap_of_isIso_relative a b
-    (Scheme.Hom.deRhamDiffOpCochainComplex a) (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 _ hκ
+    (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 _ hκ
     hrel
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hmap
     ((sectionsOverBase (inverseImageBaseProjection (pullback.fst a b ≫ a))).mapIso E).isIso_hom

@@ -93,7 +93,8 @@ universe `u`, the comparison of (1) and (2) is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology
 open Stacks.ModulesOnACategory.ChaoticComparison
@@ -102,8 +103,9 @@ open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange (baseChangeDataOf
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The étale side: cartesian versus quasi-coherent on the affine charts -/
@@ -117,7 +119,7 @@ theorem isCartesianPresheaf_affineEtaleRestrictionEquivalence_iff_isQuasicoheren
     (G : Modules.{u, max (u + 1) w} B S hS F hF) :
     IsCartesianPresheaf
         ((affineEtaleRestrictionEquivalence.{u, max (u + 1) w} B S hS F hF).functor.obj G).val ↔
-      G.IsQuasicoherentOnSite := by
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) := by
   refine (isCartesianPresheaf_affineEtaleRestrictionEquivalence_iff.{u, max (u + 1) w}
     B S hS F hF G).trans ?_
   refine Iff.trans ?_
@@ -146,13 +148,13 @@ quasi-coherence of the restriction
 (`AlgebraicGeometry.Space.isQuasicoherentOnSite_affineEtaleModulePushforward_iff`). -/
 theorem isCartesianPresheaf_iff_isQuasicoherentOnSite_affineEtale
     (N : SheafOfModules.{max (u + 1) w} (affineEtaleRingRestriction B S hS F hF)) :
-    IsCartesianPresheaf N.val ↔ N.IsQuasicoherentOnSite := by
+    IsCartesianPresheaf N.val ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite N) := by
   let E := affineEtaleRestrictionEquivalence.{u, max (u + 1) w} B S hS F hF
   let e : E.functor.obj (E.inverse.obj N) ≅ N := E.counitIso.app N
   have hG := isCartesianPresheaf_affineEtaleRestrictionEquivalence_iff_isQuasicoherentOnSite.{u, w}
     B S hS F hF (E.inverse.obj N)
-  have hq : (E.functor.obj (E.inverse.obj N)).IsQuasicoherentOnSite ↔
-      (E.inverse.obj N).IsQuasicoherentOnSite :=
+  have hq : (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.functor.obj (E.inverse.obj N))) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj N)) :=
     isQuasicoherentOnSite_affineEtaleModulePushforward_iff.{u, max (u + 1) w} B S hS F hF _
   exact ⟨fun h => SheafOfModules.IsQuasicoherentOnSite.of_iso e
       (hq.2 (hG.1 (IsCartesianPresheaf.of_iso ((SheafOfModules.forget _).mapIso e.symm) h))),
@@ -176,7 +178,7 @@ filtered colimits of a smaller size, which Mathlib does not provide; at `u + 1` 
 and an instance here would compete with it there. The declarations below name it. -/
 theorem AffineEtale.hasSheafify_over_max (X : AffineEtale B S hS F) :
     HasSheafify ((AffineEtale.topology B S hS F).over X) AddCommGrpCat.{max (u + 1) w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) w, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) w, u, u + 1} _
 
 /-- On a slice of the affine étale site, the morphisms of abelian presheaves with sections in
 `max (u + 1) w` inverted by sheafification are the locally bijective ones.
@@ -196,7 +198,7 @@ Not an instance, for the reason given at `AlgebraicGeometry.Space.AffineEtale.ha
 The declarations below name it. -/
 theorem AffineEtale.hasSheafify_max :
     HasSheafify (AffineEtale.topology B S hS F) AddCommGrpCat.{max (u + 1) w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) w, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) w, u, u + 1} _
 
 /-- On the affine étale site, the morphisms of abelian presheaves with sections in
 `max (u + 1) w` inverted by sheafification are the locally bijective ones.
@@ -322,7 +324,7 @@ theorem isZero_rightDerived_evaluation_of_isCartesianPresheaf_affineEtale
       (affineEtaleRingRestriction B S hS F hF)
     haveI := AffineEtale.hasSheafify_max.{u, w} B S hS F
     haveI := AffineEtale.wEqualsLocallyBijective_max.{u, w} B S hS F
-    IsZero (((SheafOfModules.evaluation (affineEtaleRingRestriction B S hS F hF)
+    IsZero (((_root_.SheafOfModules.evaluation (affineEtaleRingRestriction B S hS F hF)
       (op U)).rightDerived p).obj G) := by
   let := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{u + 1, u, u, w}
     (affineEtaleRingRestriction B S hS F hF)
@@ -629,3 +631,4 @@ noncomputable def quasicoherentDerivedAffineEtaleChain :
     affineEtaleChartChaoticQuasicoherentQCEquivalence.{u, w} B S hS F hF⟩
 
 end AlgebraicGeometry.Space
+end Stacks

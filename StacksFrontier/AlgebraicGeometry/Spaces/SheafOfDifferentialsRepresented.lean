@@ -147,7 +147,7 @@ restriction are those of the given derivation; the vanishing on the new base is 
 The restriction is `PresheafOfModules.pushforward` along the identity comparison of the
 coefficient rings, which is the shape in which a transport along an equivalence of sites that
 matches the two structure sheaves appears. -/
-noncomputable def Derivation.pushforwardOfId (d : PresheafOfModulesOfCommRing.Derivation' M φ₀)
+noncomputable def _root_.Stacks.PresheafOfModules.Derivation.pushforwardOfId (d : PresheafOfModulesOfCommRing.Derivation' M φ₀)
     {Base : Cᵒᵖ ⥤ CommRingCat.{u}} (φ : Base ⟶ F.op ⋙ R)
     (hφ : ∀ (X : Cᵒᵖ) (a : Base.obj X),
       d.d (X := F.op.obj X) ((φ.app X).hom a) = 0) :
@@ -162,32 +162,32 @@ end PresheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The equivalence of module categories of a represented algebraic space -/
 
 /-- The first coherence identity of the two structure-sheaf comparisons of the equivalence of
 small étale sites: both comparisons are identities and the counit of the equivalence does not
 move the underlying scheme of an object. -/
-theorem representedStructureMap_counit_coherence (C : BigFppfOver B S hS) :
-    Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS C).counit)
-        (AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj =
-      (representedStructureMapInverse B S hS C).hom ≫
-        (representedSmallEtaleEquivalence B S hS C).inverse.op.whiskerLeft
-          (representedStructureMap B S hS C).hom := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedStructureMap_counit_coherence (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    Functor.whiskerRight (NatTrans.op (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).counit)
+        (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) C.left.property).obj =
+      (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS C).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).inverse.op.whiskerLeft
+          (Stacks.AlgebraicGeometry.Space.representedStructureMap B S hS C).hom := by
   ext : 2
   exact rfl
 
 /-- The second coherence identity of the two structure-sheaf comparisons of the equivalence of
 small étale sites. -/
-theorem representedStructureMap_unit_coherence (C : BigFppfOver B S hS) :
-    (representedStructureMap B S hS C).hom ≫
-        (representedSmallEtaleEquivalence B S hS C).functor.op.whiskerLeft
-          (representedStructureMapInverse B S hS C).hom ≫
-        Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS C).unit)
-          (ringStructureSheaf B S hS (yoneda.obj C)).obj =
-      𝟙 (ringStructureSheaf B S hS (yoneda.obj C)).obj := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedStructureMap_unit_coherence (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap B S hS C).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).functor.op.whiskerLeft
+          (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS C).hom ≫
+        Functor.whiskerRight (NatTrans.op (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).unit)
+          (Stacks.AlgebraicGeometry.Space.ringStructureSheaf B S hS (yoneda.obj C)).obj =
+      𝟙 (Stacks.AlgebraicGeometry.Space.ringStructureSheaf B S hS (yoneda.obj C)).obj := by
   ext : 2
   exact rfl
 
@@ -196,52 +196,52 @@ the small étale site of the representing scheme.**  The equivalence of sites ma
 structure sheaves on the nose, so the two transports of modules along it,
 `AlgebraicGeometry.Space.representedModulePushforward` and
 `AlgebraicGeometry.Space.representedModuleRestriction`, are mutually inverse. -/
-noncomputable def representedModuleSiteEquivalence (C : BigFppfOver B S hS) :
-    SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf
-        (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj C) C.left.property) ≌
-      SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj C)) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf
+        (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) C.left.property) ≌
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringStructureSheaf B S hS (yoneda.obj C)) :=
   SheafOfModules.pushforwardPushforwardEquivalence
-    (representedSmallEtaleEquivalence B S hS C)
-    (representedStructureMap B S hS C) (representedStructureMapInverse B S hS C)
-    (representedStructureMap_counit_coherence B S hS C)
-    (representedStructureMap_unit_coherence B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap B S hS C) (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap_counit_coherence B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap_unit_coherence B S hS C)
 
 /-- The functor of `AlgebraicGeometry.Space.representedModuleSiteEquivalence` is
 `AlgebraicGeometry.Space.representedModulePushforward`. -/
-theorem representedModuleSiteEquivalence_functor (C : BigFppfOver B S hS) :
-    (representedModuleSiteEquivalence B S hS C).functor =
-      representedModulePushforward B S hS C :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence_functor (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS C).functor =
+      Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS C :=
   rfl
 
 /-- The inverse of `AlgebraicGeometry.Space.representedModuleSiteEquivalence` is
 `AlgebraicGeometry.Space.representedModuleRestriction`. -/
-theorem representedModuleSiteEquivalence_inverse (C : BigFppfOver B S hS) :
-    (representedModuleSiteEquivalence B S hS C).inverse =
-      representedModuleRestriction B S hS C :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence_inverse (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS C).inverse =
+      Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS C :=
   rfl
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### The two descriptions of a relative derivation -/
 
 /-- A chart projection of the structure map followed by a direct image is the morphism applied
 to the chartwise pullback of regular functions. -/
-theorem moduleChartProjection_app_structureSharpSet (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
-    {E : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)}
-    (δ : structureSetSheaf B S hS X ⟶ E)
-    (b : (structureSetSheaf B S hS Y).obj.obj (op V))
-    (x : (smallEtaleDirectImage B S hS f ⋙
-      sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
-        (structureSetSheaf B S hS X))
-    (hx : (moduleChartProjection B S hS f V j).app (structureSetSheaf B S hS X) x =
-      chartPullback B S hS f V j b) :
-    (moduleChartProjection B S hS f V j).app E
-        ((smallEtaleDirectImage B S hS f ⋙
-            sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map δ x) =
-      δ.hom.app j.right (chartPullback B S hS f V j b) :=
-  Eq.trans (Stacks.Sites.natTrans_app_apply (moduleChartProjection B S hS f V j) δ x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharpSet (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op)
+    {E : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)}
+    (δ : Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X ⟶ E)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V))
+    (x : (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f ⋙
+      Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (op V)).obj
+        (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X))
+    (hx : (Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS f V j).app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) x =
+      Stacks.AlgebraicGeometry.Space.chartPullback B S hS f V j b) :
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS f V j).app E
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f ⋙
+            Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (op V)).map δ x) =
+      δ.hom.app j.right (Stacks.AlgebraicGeometry.Space.chartPullback B S hS f V j b) :=
+  Eq.trans (Stacks.Sites.natTrans_app_apply (Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS f V j) δ x)
     (congrArg (δ.hom.app j.right) hx)
 
 /-- **Two morphisms out of `𝒪_X` agree after `f♯ : f^{-1}𝒪_Y ⟶ 𝒪_X` as soon as they agree on
@@ -253,93 +253,93 @@ functions along the induced morphism of charts; so the hypothesis gives the iden
 direct-image form of the structure map, which
 `AlgebraicGeometry.Space.structureSharpInverseImage_of_structureSharpSetComp` carries back to
 the inverse-image form. -/
-theorem structureSharpInverseImageSet_comp_eq_of_chartPullback (f : X ⟶ Y)
-    {E : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)}
-    (δ ε : structureSetSheaf B S hS X ⟶ E)
-    (h : ∀ (V : SmallEtale B S hS Y.obj)
-      (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
-      (b : (structureSetSheaf B S hS Y).obj.obj (op V)),
-      δ.hom.app j.right (chartPullback B S hS f V j b) =
-        ε.hom.app j.right (chartPullback B S hS f V j b)) :
-    structureSharpInverseImageSet B S hS f ≫ δ =
-      structureSharpInverseImageSet B S hS f ≫ ε := by
-  refine structureSharpInverseImage_of_structureSharpSetComp B S hS f δ ε ?_
-  refine hom_ext_sections (fun W b ↦ ?_)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet_comp_eq_of_chartPullback (f : X ⟶ Y)
+    {E : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)}
+    (δ ε : Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X ⟶ E)
+    (h : ∀ (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+      (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op)
+      (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)),
+      δ.hom.app j.right (Stacks.AlgebraicGeometry.Space.chartPullback B S hS f V j b) =
+        ε.hom.app j.right (Stacks.AlgebraicGeometry.Space.chartPullback B S hS f V j b)) :
+    Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet B S hS f ≫ δ =
+      Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet B S hS f ≫ ε := by
+  refine Stacks.AlgebraicGeometry.Space.structureSharpInverseImage_of_structureSharpSetComp B S hS f δ ε ?_
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_sections (fun W b ↦ ?_)
   obtain ⟨V⟩ := W
-  refine moduleChartProjection_ext B S hS f V E (fun j ↦ ?_)
-  refine Eq.trans (moduleChartProjection_app_structureSharpSet B S hS f V j δ b _
-    (moduleChartProjection_app_structureSharp B S hS f V j b)) ?_
-  exact Eq.trans (h V j b) (moduleChartProjection_app_structureSharpSet B S hS f V j ε b _
-    (moduleChartProjection_app_structureSharp B S hS f V j b)).symm
+  refine Stacks.AlgebraicGeometry.Space.moduleChartProjection_ext B S hS f V E (fun j ↦ ?_)
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharpSet B S hS f V j δ b _
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharp B S hS f V j b)) ?_
+  exact Eq.trans (h V j b) (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharpSet B S hS f V j ε b _
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharp B S hS f V j b)).symm
 
 /-- **Two morphisms out of `𝒪_X` which agree after `f♯ : f^{-1}𝒪_Y ⟶ 𝒪_X` agree on every
 chartwise pullback of a regular function.**  This is the converse of
 `AlgebraicGeometry.Space.structureSharpInverseImageSet_comp_eq_of_chartPullback`, obtained from
 the same two computations read in the other direction. -/
-theorem chartPullback_eq_of_structureSharpInverseImageSet_comp_eq (f : X ⟶ Y)
-    {E : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)}
-    (δ ε : structureSetSheaf B S hS X ⟶ E)
-    (h : structureSharpInverseImageSet B S hS f ≫ δ =
-      structureSharpInverseImageSet B S hS f ≫ ε)
-    (V : SmallEtale B S hS Y.obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
-    (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
-    δ.hom.app j.right (chartPullback B S hS f V j b) =
-      ε.hom.app j.right (chartPullback B S hS f V j b) := by
-  have hdi := structureSharpSetComp_of_structureSharpInverseImage B S hS f δ ε h
-  have hb : (smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map δ
-        ((structureSharpSet B S hS f).hom.app (op V) b) =
-      (smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map ε
-        ((structureSharpSet B S hS f).hom.app (op V) b) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartPullback_eq_of_structureSharpInverseImageSet_comp_eq (f : X ⟶ Y)
+    {E : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)}
+    (δ ε : Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X ⟶ E)
+    (h : Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet B S hS f ≫ δ =
+      Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet B S hS f ≫ ε)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)) :
+    δ.hom.app j.right (Stacks.AlgebraicGeometry.Space.chartPullback B S hS f V j b) =
+      ε.hom.app j.right (Stacks.AlgebraicGeometry.Space.chartPullback B S hS f V j b) := by
+  have hdi := Stacks.AlgebraicGeometry.Space.structureSharpSetComp_of_structureSharpInverseImage B S hS f δ ε h
+  have hb : (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f ⋙
+        Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (op V)).map δ
+        ((Stacks.AlgebraicGeometry.Space.structureSharpSet B S hS f).hom.app (op V) b) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f ⋙
+        Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (op V)).map ε
+        ((Stacks.AlgebraicGeometry.Space.structureSharpSet B S hS f).hom.app (op V) b) :=
     Stacks.Sites.sheafHom_congr_app hdi (op V) b
-  refine Eq.trans (moduleChartProjection_app_structureSharpSet B S hS f V j δ b _
-    (moduleChartProjection_app_structureSharp B S hS f V j b)).symm ?_
-  exact Eq.trans (congrArg ((moduleChartProjection B S hS f V j).app E) hb)
-    (moduleChartProjection_app_structureSharpSet B S hS f V j ε b _
-      (moduleChartProjection_app_structureSharp B S hS f V j b))
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharpSet B S hS f V j δ b _
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharp B S hS f V j b)).symm ?_
+  exact Eq.trans (congrArg ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS f V j).app E) hb)
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharpSet B S hS f V j ε b _
+      (Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_structureSharp B S hS f V j b))
 
 /-! ### Charts of a represented algebraic space -/
 
 /-- The structure morphism of an étale chart of a represented algebraic space, read as a
 morphism of the big fppf site over `S`. -/
-noncomputable def representedChartBase (C : BigFppfOver B S hS)
-    (V : SmallEtale B S hS (schemeSpace C).obj) :
-    (SmallEtale.toOver B S hS (schemeSpace C).obj).obj V ⟶ C :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedChartBase (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj).obj V ⟶ C :=
   yonedaEquiv V.obj.hom
 
 /-- The Yoneda morphism of the structure morphism of a chart is the chart itself. -/
-theorem yoneda_map_representedChartBase (C : BigFppfOver B S hS)
-    (V : SmallEtale B S hS (schemeSpace C).obj) :
-    yoneda.map (representedChartBase B S hS C V) = V.obj.hom :=
-  CategoryTheory.yoneda_map_yonedaEquiv V.obj.hom
+theorem _root_.Stacks.AlgebraicGeometry.Space.yoneda_map_representedChartBase (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj) :
+    yoneda.map (Stacks.AlgebraicGeometry.Space.representedChartBase B S hS C V) = V.obj.hom :=
+  Stacks.CategoryTheory.yoneda_map_yonedaEquiv V.obj.hom
 
 /-- The structure morphism of a chart of a represented algebraic space is étale on underlying
 schemes: the chart is an object of the small étale site of the representing scheme, under
 `AlgebraicGeometry.Space.representedSmallEtaleEquivalence`. -/
-instance etale_toScheme_representedChartBase (C : BigFppfOver B S hS)
-    (V : SmallEtale B S hS (schemeSpace C).obj) :
-    Etale ((BigFppfOver.toScheme B S hS).map (representedChartBase B S hS C V)) :=
-  AlgebraicGeometry.SmallEtale.etale_objHom (associatedBigEtaleSite B)
-    C.left.property ((representedSmallEtaleEquivalence B S hS C).functor.obj V)
+instance _root_.Stacks.AlgebraicGeometry.Space.etale_toScheme_representedChartBase (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj) :
+    Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.representedChartBase B S hS C V)) :=
+  Stacks.AlgebraicGeometry.SmallEtale.etale_objHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+    C.left.property ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).functor.obj V)
 
-variable {U' V' : BigFppfOver B S hS} (α : U' ⟶ V')
+variable {U' V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (α : U' ⟶ V')
 
 /-- **The square of a chart index over a morphism of represented algebraic spaces commutes in
 the big fppf site.**  Over a represented algebraic space a chart and its structure morphism are
 a morphism of the big fppf site, and the commuting triangle of
 `AlgebraicGeometry.Space.chartDiagramOfIndex` is the Yoneda image of this square. -/
-theorem chartBaseChangeMap_comp_representedChartBase
-    (V : SmallEtale B S hS (schemeSpace V').obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS (schemeSpaceMap α) V))
-      (comparisonFunctor B S hS (schemeSpace U')).op) :
-    chartBaseChangeMap B S hS (schemeSpaceMap α) V j ≫ representedChartBase B S hS V' V =
-      representedChartBase B S hS U' j.right.unop ≫ α := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartBaseChangeMap_comp_representedChartBase
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace V').obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) V))
+      (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS (Stacks.AlgebraicGeometry.schemeSpace U')).op) :
+    Stacks.AlgebraicGeometry.Space.chartBaseChangeMap B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) V j ≫ Stacks.AlgebraicGeometry.Space.representedChartBase B S hS V' V =
+      Stacks.AlgebraicGeometry.Space.representedChartBase B S hS U' j.right.unop ≫ α := by
   refine yoneda.map_injective ?_
-  rw [Functor.map_comp, Functor.map_comp, yoneda_map_representedChartBase,
-    yoneda_map_representedChartBase]
-  exact ((chartDiagramOfIndex B S hS (schemeSpaceMap α) V j).comm).symm
+  rw [Functor.map_comp, Functor.map_comp, Stacks.AlgebraicGeometry.Space.yoneda_map_representedChartBase,
+    Stacks.AlgebraicGeometry.Space.yoneda_map_representedChartBase]
+  exact ((Stacks.AlgebraicGeometry.Space.chartDiagramOfIndex B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) V j).comm).symm
 
 /-- **The canonical derivation `d^a` of Stacks 04CS annihilates every chartwise pullback of a
 regular function from the target.**
@@ -350,25 +350,25 @@ with the two structure morphisms to the scheme underlying `V'`
 (`AlgebraicGeometry.Space.chartBaseChangeMap_comp_representedChartBase`).  The chart `V` is
 étale over that scheme, so this is
 `AlgebraicGeometry.SmallEtale.associatedDerivation_etaleBase_eq_zero`. -/
-theorem associatedDerivation_chartPullback
-    (V : SmallEtale B S hS (schemeSpace V').obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS (schemeSpaceMap α) V))
-      (comparisonFunctor B S hS (schemeSpace U')).op)
-    (b : (structureSetSheaf B S hS (schemeSpace V')).obj.obj (op V)) :
-    (AlgebraicGeometry.SmallEtale.associatedDerivation (associatedBigEtaleSite B)
-        U'.left.property ((BigFppfOver.toScheme B S hS).map α)).d
-        (X := op ((representedSmallEtaleEquivalence B S hS U').functor.obj j.right.unop))
-      (chartPullback B S hS (schemeSpaceMap α) V j b) = 0 :=
-  AlgebraicGeometry.SmallEtale.associatedDerivation_etaleBase_eq_zero (associatedBigEtaleSite B)
-    U'.left.property ((BigFppfOver.toScheme B S hS).map α)
-    ((BigFppfOver.toScheme B S hS).map (representedChartBase B S hS V' V))
-    (op ((representedSmallEtaleEquivalence B S hS U').functor.obj j.right.unop))
-    ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS (schemeSpaceMap α) V j))
+theorem _root_.Stacks.AlgebraicGeometry.Space.associatedDerivation_chartPullback
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace V').obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) V))
+      (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS (Stacks.AlgebraicGeometry.schemeSpace U')).op)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace V')).obj.obj (op V)) :
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedDerivation (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        U'.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α)).d
+        (X := op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.obj j.right.unop))
+      (Stacks.AlgebraicGeometry.Space.chartPullback B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) V j b) = 0 :=
+  Stacks.AlgebraicGeometry.SmallEtale.associatedDerivation_etaleBase_eq_zero (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+    U'.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.representedChartBase B S hS V' V))
+    (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.obj j.right.unop))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.chartBaseChangeMap B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) V j))
     (Eq.trans
-      (Eq.trans ((BigFppfOver.toScheme B S hS).map_comp _ _).symm
-        (congrArg (BigFppfOver.toScheme B S hS).map
-          (chartBaseChangeMap_comp_representedChartBase B S hS α V j)))
-      ((BigFppfOver.toScheme B S hS).map_comp _ _))
+      (Eq.trans ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _).symm
+        (congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+          (Stacks.AlgebraicGeometry.Space.chartBaseChangeMap_comp_representedChartBase B S hS α V j)))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _))
     b
 
 
@@ -377,36 +377,36 @@ theorem associatedDerivation_chartPullback
 /-- The small-étale module associated to the Zariski sheaf of relative differentials of the
 morphism of schemes underlying `α`, read on the small étale site of the represented algebraic
 space `yoneda.obj U`. -/
-noncomputable abbrev representedRelativeDifferentials :
-    SheafOfModules.{u} (structureRingSheaf B S hS (schemeSpace U')) :=
-  (representedAssociatedModule B S hS U' (schemeSpace U').property).obj
-    (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map α))
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U')) :=
+  (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U' (Stacks.AlgebraicGeometry.schemeSpace U').property).obj
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α))
 
 /-- The canonical derivation `d^a` of Stacks 04CS on the small étale site of the scheme
 underlying `U`. -/
-noncomputable abbrev representedAssociatedDerivation :=
-  AlgebraicGeometry.SmallEtale.associatedDerivation (associatedBigEtaleSite B)
-    U'.left.property ((BigFppfOver.toScheme B S hS).map α)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation :=
+  Stacks.AlgebraicGeometry.SmallEtale.associatedDerivation (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+    U'.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α)
 
 /-- **The canonical derivation `d^a`, read on the small étale site of the represented algebraic
 space, as a morphism of the underlying sheaves of sets.** -/
-noncomputable def representedAssociatedDerivationHom :
-    structureSetSheaf B S hS (schemeSpace U') ⟶
-      moduleSetSheaf B S hS (schemeSpace U')
-        (representedRelativeDifferentials B S hS α) :=
-  unaryOpHom
-    (fun Z a ↦ (representedAssociatedDerivation B S hS α).d
-      (X := op ((representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop)) a)
-    (fun {_Z _W} g a ↦ ((representedAssociatedDerivation B S hS α).d_map
-      ((representedSmallEtaleEquivalence B S hS U').functor.map g.unop).op a).symm)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedAssociatedDerivationHom :
+    Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U') ⟶
+      Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U')
+        (Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS α) :=
+  Stacks.CategoryTheory.Sheaf.unaryOpHom
+    (fun Z a ↦ (Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS α).d
+      (X := op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop)) a)
+    (fun {_Z _W} g a ↦ ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS α).d_map
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.map g.unop).op a).symm)
 
 /-- The value of `AlgebraicGeometry.Space.representedAssociatedDerivationHom` on a section. -/
-theorem representedAssociatedDerivationHom_app
-    (Z : (SmallEtale B S hS (schemeSpace U').obj)ᵒᵖ)
-    (a : (structureSetSheaf B S hS (schemeSpace U')).obj.obj Z) :
-    (representedAssociatedDerivationHom B S hS α).hom.app Z a =
-      (representedAssociatedDerivation B S hS α).d
-        (X := op ((representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop)) a :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAssociatedDerivationHom_app
+    (Z : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj)ᵒᵖ)
+    (a : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U')).obj.obj Z) :
+    (Stacks.AlgebraicGeometry.Space.representedAssociatedDerivationHom B S hS α).hom.app Z a =
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS α).d
+        (X := op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop)) a :=
   rfl
 
 /-- **The canonical derivation `d^a` annihilates the image of `ψ♯ : ψ^{-1}𝒪 ⟶ 𝒪`, in the form
@@ -414,44 +414,44 @@ of an identity of morphisms of sheaves of sets.**  By
 `AlgebraicGeometry.Space.structureSharpInverseImageSet_comp_eq_of_chartPullback` it is enough
 that it annihilate every chartwise pullback of a regular function, which is
 `AlgebraicGeometry.Space.associatedDerivation_chartPullback`. -/
-theorem structureSharpInverseImageSet_comp_representedAssociatedDerivationHom :
-    structureSharpInverseImageSet B S hS (schemeSpaceMap α) ≫
-        representedAssociatedDerivationHom B S hS α =
-      structureSharpInverseImageSet B S hS (schemeSpaceMap α) ≫
-        zeroDerivationHom (structureRingSheaf B S hS (schemeSpace U'))
-          (representedRelativeDifferentials B S hS α) :=
-  structureSharpInverseImageSet_comp_eq_of_chartPullback B S hS (schemeSpaceMap α) _ _
-    (fun V j b ↦ associatedDerivation_chartPullback B S hS α V j b)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet_comp_representedAssociatedDerivationHom :
+    Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) ≫
+        Stacks.AlgebraicGeometry.Space.representedAssociatedDerivationHom B S hS α =
+      Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) ≫
+        Stacks.AlgebraicGeometry.Space.zeroDerivationHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U'))
+          (Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS α) :=
+  Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet_comp_eq_of_chartPullback B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) _ _
+    (fun V j b ↦ Stacks.AlgebraicGeometry.Space.associatedDerivation_chartPullback B S hS α V j b)
 
 /-- **The canonical derivation `d^a` annihilates the image of `ψ♯ : ψ^{-1}𝒪 ⟶ 𝒪`.** -/
-theorem representedAssociatedDerivation_structureSharpInverseImage
-    (Z : (SmallEtale B S hS (schemeSpace U').obj)ᵒᵖ)
-    (a : (inverseImageStructureSheaf B S hS (schemeSpaceMap α)).obj.obj Z) :
-    (representedAssociatedDerivation B S hS α).d
-        (X := op ((representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop))
-      (((structureSharpInverseImage B S hS (schemeSpaceMap α)).hom.app Z).hom a) = 0 :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation_structureSharpInverseImage
+    (Z : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj)ᵒᵖ)
+    (a : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α)).obj.obj Z) :
+    (Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS α).d
+        (X := op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop))
+      (((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α)).hom.app Z).hom a) = 0 :=
   Stacks.Sites.sheafHom_congr_app
-    (structureSharpInverseImageSet_comp_representedAssociatedDerivationHom B S hS α) Z a
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet_comp_representedAssociatedDerivationHom B S hS α) Z a
 
 /-- **The canonical derivation `d^a` of Stacks 04CS is a `ψ`-derivation of the structure sheaf
 of the small étale site of the represented algebraic space.** -/
-noncomputable def representedUniversalDerivation :
-    PresheafOfModulesOfCommRing.Derivation' (representedRelativeDifferentials B S hS α).val
-      (structureSharpInverseImage B S hS (schemeSpaceMap α)).hom :=
-  PresheafOfModules.Derivation.pushforwardOfId
-    (representedSmallEtaleEquivalence B S hS U').functor
-    (representedAssociatedDerivation B S hS α)
-    (structureSharpInverseImage B S hS (schemeSpaceMap α)).hom
-    (representedAssociatedDerivation_structureSharpInverseImage B S hS α)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedUniversalDerivation :
+    PresheafOfModulesOfCommRing.Derivation' (Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS α).val
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α)).hom :=
+  Stacks.PresheafOfModules.Derivation.pushforwardOfId
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor
+    (Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS α)
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α)).hom
+    (Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation_structureSharpInverseImage B S hS α)
 
 /-- The value of the `ψ`-derivation of
 `AlgebraicGeometry.Space.representedUniversalDerivation` is the value of `d^a`. -/
-theorem representedUniversalDerivation_d
-    (Z : (SmallEtale B S hS (schemeSpace U').obj)ᵒᵖ)
-    (a : (structureSetSheaf B S hS (schemeSpace U')).obj.obj Z) :
-    (representedUniversalDerivation B S hS α).d a =
-      (representedAssociatedDerivation B S hS α).d
-        (X := op ((representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop)) a :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedUniversalDerivation_d
+    (Z : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj)ᵒᵖ)
+    (a : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U')).obj.obj Z) :
+    (Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS α).d a =
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS α).d
+        (X := op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.obj Z.unop)) a :=
   rfl
 
 /-! ### Chart diagrams over a morphism of represented algebraic spaces -/
@@ -459,19 +459,19 @@ theorem representedUniversalDerivation_d
 /-- **A square in the big fppf site over `S` is a diagram of étale scheme charts over the
 morphism of represented algebraic spaces it induces.**  This is the converse of
 `AlgebraicGeometry.Space.chartBaseChangeMap_comp_representedChartBase`. -/
-noncomputable def representedChartDiagram
-    (Z : SmallEtale B S hS (schemeSpace U').obj) (V : SmallEtale B S hS (schemeSpace V').obj)
-    (g : (SmallEtale.toOver B S hS (schemeSpace U').obj).obj Z ⟶
-      (SmallEtale.toOver B S hS (schemeSpace V').obj).obj V)
-    (hg : representedChartBase B S hS U' Z ≫ α = g ≫ representedChartBase B S hS V' V) :
-    ChartDiagram B S hS (schemeSpace U').obj (schemeSpace V').obj (schemeSpaceMap α).hom where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedChartDiagram
+    (Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace V').obj)
+    (g : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj).obj Z ⟶
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS (Stacks.AlgebraicGeometry.schemeSpace V').obj).obj V)
+    (hg : Stacks.AlgebraicGeometry.Space.representedChartBase B S hS U' Z ≫ α = g ≫ Stacks.AlgebraicGeometry.Space.representedChartBase B S hS V' V) :
+    Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace V').obj (Stacks.AlgebraicGeometry.schemeSpaceMap α).hom where
   U := Z
   V := V
   g := g
   comm := by
-    rw [← yoneda_map_representedChartBase B S hS U' Z,
-      ← yoneda_map_representedChartBase B S hS V' V,
-      show (schemeSpaceMap α).hom = yoneda.map α from rfl]
+    rw [← Stacks.AlgebraicGeometry.Space.yoneda_map_representedChartBase B S hS U' Z,
+      ← Stacks.AlgebraicGeometry.Space.yoneda_map_representedChartBase B S hS V' V,
+      show (Stacks.AlgebraicGeometry.schemeSpaceMap α).hom = yoneda.map α from rfl]
     exact Eq.trans (yoneda.map_comp _ _).symm
       (Eq.trans (congrArg yoneda.map hg) (yoneda.map_comp _ _))
 
@@ -479,77 +479,77 @@ noncomputable def representedChartDiagram
 
 /-- An open of the scheme underlying an object `C` of the big fppf site, read as an étale chart
 of the represented algebraic space `yoneda.obj C`. -/
-noncomputable def representedOpenChart (C : BigFppfOver B S hS)
-    (W : ((BigFppfOver.toScheme B S hS).obj C).Opens) :
-    SmallEtale B S hS (schemeSpace C).obj :=
-  (representedSmallEtaleEquivalence B S hS C).inverse.obj
-    ((AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj W)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedOpenChart (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C).Opens) :
+    Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj :=
+  (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).inverse.obj
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) C.left.property).obj W)
 
 /-- The structure morphism to `S` of the chart attached to an open is the open immersion
 followed by the structure morphism of `C`. -/
-theorem inclusion_map_representedOpenChart_hom (C : BigFppfOver B S hS)
-    (W : ((BigFppfOver.toScheme B S hS).obj C).Opens) :
-    B.inclusion.map ((SmallEtale.toOver B S hS (schemeSpace C).obj).obj
-        (representedOpenChart B S hS C W)).hom =
+theorem _root_.Stacks.AlgebraicGeometry.Space.inclusion_map_representedOpenChart_hom (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C).Opens) :
+    B.inclusion.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj).obj
+        (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS C W)).hom =
       W.ι ≫ B.inclusion.map C.hom :=
   rfl
 
 /-- The structure morphism of the chart attached to an open is the open immersion. -/
-theorem toScheme_representedChartBase_representedOpenChart (C : BigFppfOver B S hS)
-    (W : ((BigFppfOver.toScheme B S hS).obj C).Opens) :
-    (BigFppfOver.toScheme B S hS).map
-        (representedChartBase B S hS C (representedOpenChart B S hS C W)) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_representedChartBase_representedOpenChart (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C).Opens) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.representedChartBase B S hS C (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS C W)) =
       W.ι := by
-  have h : representedChartBase B S hS C (representedOpenChart B S hS C W) =
+  have h : Stacks.AlgebraicGeometry.Space.representedChartBase B S hS C (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS C W) =
       Over.homMk (ObjectProperty.homMk W.ι) rfl := yonedaEquiv_yoneda_map _
   rw [h]
   rfl
 
 /-- A morphism of the big fppf site over `S` is compatible with the structure morphisms to
 `S`. -/
-theorem toScheme_map_comp_inclusion_map_hom :
-    (BigFppfOver.toScheme B S hS).map α ≫ B.inclusion.map V'.hom =
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_map_comp_inclusion_map_hom :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ≫ B.inclusion.map V'.hom =
       B.inclusion.map U'.hom :=
   congrArg B.inclusion.map (Over.w α)
 
 /-- **The restriction of `α` to the preimage of an open is compatible with the structure
 morphisms to `S`.** -/
-theorem resLE_comp_open_ι_comp (W : ((BigFppfOver.toScheme B S hS).obj V').Opens) :
-    ((BigFppfOver.toScheme B S hS).map α).resLE W
-          ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.resLE_comp_open_ι_comp (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V').Opens) :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α).resLE W
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl ≫
         (W.ι ≫ B.inclusion.map V'.hom) =
-      ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W).ι ≫ B.inclusion.map U'.hom := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W).ι ≫ B.inclusion.map U'.hom := by
   rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc,
-    toScheme_map_comp_inclusion_map_hom]
+    Stacks.AlgebraicGeometry.Space.toScheme_map_comp_inclusion_map_hom]
 
 /-- The restriction of `α` to the preimage of an open, as a morphism of the big fppf site over
 `S` between the charts the two opens define. -/
-noncomputable def representedOpenChartMap
-    (W : ((BigFppfOver.toScheme B S hS).obj V').Opens) :
-    (SmallEtale.toOver B S hS (schemeSpace U').obj).obj
-        (representedOpenChart B S hS U'
-          ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W)) ⟶
-      (SmallEtale.toOver B S hS (schemeSpace V').obj).obj (representedOpenChart B S hS V' W) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedOpenChartMap
+    (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V').Opens) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj).obj
+        (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS U'
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W)) ⟶
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS (Stacks.AlgebraicGeometry.schemeSpace V').obj).obj (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS V' W) :=
   Over.homMk (ObjectProperty.homMk
-      (((BigFppfOver.toScheme B S hS).map α).resLE W
-        ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl))
+      (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α).resLE W
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl))
     (B.inclusion.map_injective
-      (Eq.trans (Functor.map_comp _ _ _) (resLE_comp_open_ι_comp B S hS α W)))
+      (Eq.trans (Functor.map_comp _ _ _) (Stacks.AlgebraicGeometry.Space.resLE_comp_open_ι_comp B S hS α W)))
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.representedOpenChartMap` is the
 restriction of `α` to the preimage of the open. -/
-theorem toScheme_representedOpenChartMap
-    (W : ((BigFppfOver.toScheme B S hS).obj V').Opens) :
-    (BigFppfOver.toScheme B S hS).map (representedOpenChartMap B S hS α W) =
-      ((BigFppfOver.toScheme B S hS).map α).resLE W
-        ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_representedOpenChartMap
+    (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V').Opens) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.representedOpenChartMap B S hS α W) =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α).resLE W
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl :=
   rfl
 /-! ### The Zariski restriction of the universal `ψ`-derivation -/
 
 /-- **A function pulled back along the restriction of a morphism of schemes to the preimage of
 an open is the pullback of the function along the morphism, read on the open subscheme.** -/
-theorem resLE_appTop_topIso_inv {X₀ Y₀ : Scheme.{u}} (f : X₀ ⟶ Y₀) (W : Y₀.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Space.resLE_appTop_topIso_inv {X₀ Y₀ : Scheme.{u}} (f : X₀ ⟶ Y₀) (W : Y₀.Opens)
     (b : Γ(Y₀, W)) :
     ((f.resLE W (f ⁻¹ᵁ W) le_rfl).appTop).hom ((W.topIso.inv).hom b) =
       (((f ⁻¹ᵁ W).topIso.inv).hom ((f.app W).hom b)) := by
@@ -570,33 +570,33 @@ determined by `W` alone.  It is not an instance of
 diagram out of an open of the scheme of an *arbitrary* chart `W` of the source together with a
 morphism `w` presenting that chart; that construction lives in a module importing this one, so
 it is not available here. -/
-noncomputable def representedOpenChartDiagram (W : ((BigFppfOver.toScheme B S hS).obj V').Opens) :
-    ChartDiagram B S hS (schemeSpace U').obj (schemeSpace V').obj (schemeSpaceMap α).hom :=
-  representedChartDiagram B S hS α
-    (representedOpenChart B S hS U' ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W))
-    (representedOpenChart B S hS V' W) (representedOpenChartMap B S hS α W)
-    ((BigFppfOver.toScheme B S hS).map_injective
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedOpenChartDiagram (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V').Opens) :
+    Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace V').obj (Stacks.AlgebraicGeometry.schemeSpaceMap α).hom :=
+  Stacks.AlgebraicGeometry.Space.representedChartDiagram B S hS α
+    (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS U' ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W))
+    (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS V' W) (Stacks.AlgebraicGeometry.Space.representedOpenChartMap B S hS α W)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
       (Eq.trans (Functor.map_comp _ _ _)
         (Eq.trans
-          (congrArg (fun m ↦ m ≫ (BigFppfOver.toScheme B S hS).map α)
-            (toScheme_representedChartBase_representedOpenChart B S hS U'
-              ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W)))
+          (congrArg (fun m ↦ m ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α)
+            (Stacks.AlgebraicGeometry.Space.toScheme_representedChartBase_representedOpenChart B S hS U'
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W)))
           (Eq.trans (Scheme.Hom.resLE_comp_ι _ _).symm
             (Eq.trans
-              (congrArg (fun m ↦ (BigFppfOver.toScheme B S hS).map
-                  (representedOpenChartMap B S hS α W) ≫ m)
-                (toScheme_representedChartBase_representedOpenChart B S hS V' W).symm)
+              (congrArg (fun m ↦ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+                  (Stacks.AlgebraicGeometry.Space.representedOpenChartMap B S hS α W) ≫ m)
+                (Stacks.AlgebraicGeometry.Space.toScheme_representedChartBase_representedOpenChart B S hS V' W).symm)
               (Functor.map_comp _ _ _).symm)))))
 
 /-- The chartwise pullback of a regular function along the diagram of
 `AlgebraicGeometry.Space.representedOpenChartDiagram` is pullback along the restriction of `α`. -/
-theorem chartDiagramPullback_representedOpenChartDiagram
-    (W : ((BigFppfOver.toScheme B S hS).obj V').Opens)
-    (b : ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (schemeSpace V').obj
-      (schemeSpace V').property).O)).obj.obj (op (representedOpenChart B S hS V' W))) :
-    chartDiagramPullback B S hS (schemeSpaceMap α) (representedOpenChartDiagram B S hS α W) b =
-      ((((BigFppfOver.toScheme B S hS).map α).resLE W
-        ((BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl).appTop).hom b :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartDiagramPullback_representedOpenChartDiagram
+    (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V').Opens)
+    (b : ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.schemeSpace V').obj
+      (Stacks.AlgebraicGeometry.schemeSpace V').property).O)).obj.obj (op (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS V' W))) :
+    Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap α) (Stacks.AlgebraicGeometry.Space.representedOpenChartDiagram B S hS α W) b =
+      ((((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α).resLE W
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α ⁻¹ᵁ W) le_rfl).appTop).hom b :=
   rfl
 section ZeroHom
 
@@ -606,99 +606,99 @@ variable {C₀ : Type u₁} [Category.{v₁} C₀] {J₀ : GrothendieckTopology 
 
 /-- The zero morphism from the sheaf of sets underlying a sheaf of rings to the one underlying a
 module vanishes on sections. -/
-theorem zeroDerivationHom_hom_app (Z : C₀ᵒᵖ) (x : (ringSheaf R₀).obj.obj Z) :
-    (zeroDerivationHom R₀ G₀).hom.app Z x = (0 : G₀.val.obj Z) :=
-  Eq.trans (map_zeroDerivationHom R₀ G₀ (sectionsFunctor J₀ Z) x)
-    (sectionsFunctor_map_moduleZeroHom R₀ G₀ Z default)
+theorem _root_.Stacks.AlgebraicGeometry.Space.zeroDerivationHom_hom_app (Z : C₀ᵒᵖ) (x : (Stacks.CategoryTheory.Sheaf.ringSheaf R₀).obj.obj Z) :
+    (Stacks.AlgebraicGeometry.Space.zeroDerivationHom R₀ G₀).hom.app Z x = (0 : G₀.val.obj Z) :=
+  Eq.trans (Stacks.AlgebraicGeometry.Space.map_zeroDerivationHom R₀ G₀ (Stacks.CategoryTheory.Sheaf.sectionsFunctor J₀ Z) x)
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_moduleZeroHom R₀ G₀ Z default)
 
 end ZeroHom
 
-variable {U'' V'' : BigFppfOver B S hS} (β : U'' ⟶ V'')
+variable {U'' V'' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (β : U'' ⟶ V'')
 
 /-- The universal `Y`-derivation, as a morphism of the underlying sheaves of sets, on a
 section. -/
-theorem universalDerivationHom_hom_app {X₁ Y₁ : AlgebraicSpaces B S hS} (p : X₁ ⟶ Y₁)
-    (Z : (SmallEtale B S hS X₁.obj)ᵒᵖ)
-    (x : (structureSetSheaf B S hS X₁).obj.obj Z) :
-    (universalDerivationHom B S hS p).hom.app Z x = (universalDerivation B S hS p).d x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.universalDerivationHom_hom_app {X₁ Y₁ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (p : X₁ ⟶ Y₁)
+    (Z : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X₁.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X₁).obj.obj Z) :
+    (Stacks.AlgebraicGeometry.Space.universalDerivationHom B S hS p).hom.app Z x = (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS p).d x :=
   rfl
 
 /-- **The universal `ψ`-derivation annihilates every chartwise pullback of a regular function
 from the target.**  This is the vanishing clause of `d_{ψ}` read through
 `AlgebraicGeometry.Space.chartPullback_eq_of_structureSharpInverseImageSet_comp_eq`. -/
-theorem universalDerivation_chartPullback
-    (V : SmallEtale B S hS (schemeSpace V'').obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS (schemeSpaceMap β) V))
-      (comparisonFunctor B S hS (schemeSpace U'')).op)
-    (b : (structureSetSheaf B S hS (schemeSpace V'')).obj.obj (op V)) :
-    (universalDerivation B S hS (schemeSpaceMap β)).d (X := j.right)
-        (chartPullback B S hS (schemeSpaceMap β) V j b) = 0 := by
-  refine Eq.trans (universalDerivationHom_hom_app B S hS (schemeSpaceMap β) j.right
-    (chartPullback B S hS (schemeSpaceMap β) V j b)).symm ?_
-  refine Eq.trans (chartPullback_eq_of_structureSharpInverseImageSet_comp_eq B S hS
-    (schemeSpaceMap β) (universalDerivationHom B S hS (schemeSpaceMap β))
-    (zeroDerivationHom (structureRingSheaf B S hS (schemeSpace U''))
-      (sheafOfDifferentials B S hS (schemeSpaceMap β)))
-    (structureSharpInverseImageSet_comp_universalDerivationHom B S hS (schemeSpaceMap β))
+theorem _root_.Stacks.AlgebraicGeometry.Space.universalDerivation_chartPullback
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace V'').obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) V))
+      (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS (Stacks.AlgebraicGeometry.schemeSpace U'')).op)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace V'')).obj.obj (op V)) :
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).d (X := j.right)
+        (Stacks.AlgebraicGeometry.Space.chartPullback B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) V j b) = 0 := by
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.universalDerivationHom_hom_app B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) j.right
+    (Stacks.AlgebraicGeometry.Space.chartPullback B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) V j b)).symm ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.chartPullback_eq_of_structureSharpInverseImageSet_comp_eq B S hS
+    (Stacks.AlgebraicGeometry.schemeSpaceMap β) (Stacks.AlgebraicGeometry.Space.universalDerivationHom B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β))
+    (Stacks.AlgebraicGeometry.Space.zeroDerivationHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U''))
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)))
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImageSet_comp_universalDerivationHom B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β))
     V j b) ?_
-  exact zeroDerivationHom_hom_app (R₀ := structureRingSheaf B S hS (schemeSpace U''))
-    (G₀ := sheafOfDifferentials B S hS (schemeSpaceMap β)) j.right
-    (chartPullback B S hS (schemeSpaceMap β) V j b)
+  exact Stacks.AlgebraicGeometry.Space.zeroDerivationHom_hom_app (R₀ := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U''))
+    (G₀ := Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)) j.right
+    (Stacks.AlgebraicGeometry.Space.chartPullback B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) V j b)
 
 /-- **The universal `ψ`-derivation of `Ω_{ψ}`, read on the small étale site of the scheme
 underlying `U'`.**  Its value over an object of that site is the value of `d_{ψ}` over the chart
 of the represented algebraic space that the object defines. -/
-noncomputable def restrictedUniversalDerivation :=
-  PresheafOfModules.Derivation.pushforwardOfId
-    (representedSmallEtaleEquivalence B S hS U'').inverse
-    (universalDerivation B S hS (schemeSpaceMap β))
-    (Functor.whiskerLeft (representedSmallEtaleEquivalence B S hS U'').inverse.op
-      (structureSharpInverseImage B S hS (schemeSpaceMap β)).hom)
-    (fun _T a ↦ (universalDerivation B S hS (schemeSpaceMap β)).d_app a)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation :=
+  Stacks.PresheafOfModules.Derivation.pushforwardOfId
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').inverse
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β))
+    (Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').inverse.op
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).hom)
+    (fun _T a ↦ (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).d_app a)
 
 /-- **The Zariski restriction of the universal `ψ`-derivation annihilates every function pulled
 back from an open of the scheme underlying `V'`.**  The open and its preimage make up a diagram
 of étale scheme charts over `ψ`, and the chartwise pullback of regular functions along that
 diagram is exactly the function pulled back along the restriction of `α`. -/
-theorem restrictedUniversalDerivation_d
-    (T : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property)
-    (x : (AlgebraicGeometry.SmallEtale.commRingStructurePresheaf (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj (op T)) :
-    (restrictedUniversalDerivation B S hS β).d (X := op T) x =
-      (universalDerivation B S hS (schemeSpaceMap β)).d
-        (X := op ((representedSmallEtaleEquivalence B S hS U'').inverse.obj T)) x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation_d
+    (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property)
+    (x : (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj (op T)) :
+    (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation B S hS β).d (X := op T) x =
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).d
+        (X := op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').inverse.obj T)) x :=
   rfl
 
 /-- **The Zariski restriction of the universal `ψ`-derivation annihilates every function pulled
 back from an open of the scheme underlying `V'`.**  The open and its preimage make up a diagram
 of étale scheme charts over `ψ`, and the chartwise pullback of regular functions along that
 diagram is exactly the function pulled back along the restriction of `α`. -/
-theorem restrictedUniversalDerivation_pullbackSection
-    (W : ((BigFppfOver.toScheme B S hS).obj V'').Opens)
-    (b : Γ((BigFppfOver.toScheme B S hS).obj V'', W)) :
-    (restrictedUniversalDerivation B S hS β).d
-      (AlgebraicGeometry.SmallEtale.pullbackSection (associatedBigEtaleSite B)
-        U''.left.property ((BigFppfOver.toScheme B S hS).map β) W b) = 0 := by
-  have hb : chartPullback B S hS (schemeSpaceMap β) (representedOpenChart B S hS V'' W)
-        (indexOfChartDiagram B S hS (schemeSpaceMap β) (representedOpenChartDiagram B S hS β W))
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation_pullbackSection
+    (W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V'').Opens)
+    (b : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V'', W)) :
+    (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation B S hS β).d
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackSection (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) W b) = 0 := by
+  have hb : Stacks.AlgebraicGeometry.Space.chartPullback B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS V'' W)
+        (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) (Stacks.AlgebraicGeometry.Space.representedOpenChartDiagram B S hS β W))
         ((W.topIso.inv).hom b) =
-      AlgebraicGeometry.SmallEtale.pullbackSection (associatedBigEtaleSite B)
-        U''.left.property ((BigFppfOver.toScheme B S hS).map β) W b :=
-    Eq.trans (chartPullback_indexOfChartDiagram B S hS (schemeSpaceMap β)
-        (representedOpenChartDiagram B S hS β W) _)
-      (Eq.trans (chartDiagramPullback_representedOpenChartDiagram B S hS β W _)
-        (resLE_appTop_topIso_inv ((BigFppfOver.toScheme B S hS).map β) W b))
-  refine Eq.trans (restrictedUniversalDerivation_d B S hS β _ _) ?_
+      Stacks.AlgebraicGeometry.SmallEtale.pullbackSection (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) W b :=
+    Eq.trans (Stacks.AlgebraicGeometry.Space.chartPullback_indexOfChartDiagram B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)
+        (Stacks.AlgebraicGeometry.Space.representedOpenChartDiagram B S hS β W) _)
+      (Eq.trans (Stacks.AlgebraicGeometry.Space.chartDiagramPullback_representedOpenChartDiagram B S hS β W _)
+        (Stacks.AlgebraicGeometry.Space.resLE_appTop_topIso_inv ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) W b))
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation_d B S hS β _ _) ?_
   refine Eq.trans (congrArg
-    (f := fun z : (structureSetSheaf B S hS (schemeSpace U'')).obj.obj
-        (op (representedOpenChart B S hS U''
-          ((BigFppfOver.toScheme B S hS).map β ⁻¹ᵁ W))) ↦
-      (universalDerivation B S hS (schemeSpaceMap β)).d
-        (X := op (representedOpenChart B S hS U''
-          ((BigFppfOver.toScheme B S hS).map β ⁻¹ᵁ W))) z) hb).symm ?_
-  exact universalDerivation_chartPullback B S hS β (representedOpenChart B S hS V'' W)
-    (indexOfChartDiagram B S hS (schemeSpaceMap β) (representedOpenChartDiagram B S hS β W))
+    (f := fun z : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U'')).obj.obj
+        (op (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS U''
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β ⁻¹ᵁ W))) ↦
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).d
+        (X := op (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS U''
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β ⁻¹ᵁ W))) z) hb).symm ?_
+  exact Stacks.AlgebraicGeometry.Space.universalDerivation_chartPullback B S hS β (Stacks.AlgebraicGeometry.Space.representedOpenChart B S hS V'' W)
+    (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) (Stacks.AlgebraicGeometry.Space.representedOpenChartDiagram B S hS β W))
     ((W.topIso.inv).hom b)
 /-! ### The comparison isomorphism -/
 
@@ -714,58 +714,58 @@ This is the form in which the scheme-level development of Stacks 04CS consumes a
 `ψ♯` of the morphism of small étale ringed topoi.  Only the base differs; the values, and hence
 `AlgebraicGeometry.SmallEtale.differentialsComparison`, are unchanged, so the two readings are
 interchangeable wherever the vanishing condition over `ψ♯` is not itself used. -/
-noncomputable def restrictedUniversalIntDerivation :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.restrictedUniversalIntDerivation :
     PresheafOfModulesOfCommRing.Derivation'
-      (R := (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj)
-      ((representedModuleRestriction B S hS U'').obj
-        (sheafOfDifferentials B S hS (schemeSpaceMap β))).val
-      (AlgebraicGeometry.SmallEtale.siteConstIntMap (associatedBigEtaleSite B)
+      (R := (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj)
+      ((Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U'').obj
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β))).val
+      (Stacks.AlgebraicGeometry.SmallEtale.siteConstIntMap (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         U''.left.property _) where
-  d := (restrictedUniversalDerivation B S hS β).d
-  d_mul := (restrictedUniversalDerivation B S hS β).d_mul
-  d_map := (restrictedUniversalDerivation B S hS β).d_map
+  d := (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation B S hS β).d
+  d_mul := (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation B S hS β).d_mul
+  d_map := (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation B S hS β).d_map
   d_app {V} a :=
-    AlgebraicGeometry.SmallEtale.siteConstIntMap_app_eq_zero
-      (P := (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj)
-      (associatedBigEtaleSite B) U''.left.property
-      (restrictedUniversalDerivation B S hS β).d
-      ((restrictedUniversalDerivation B S hS β).d_one V) a
+    Stacks.AlgebraicGeometry.SmallEtale.siteConstIntMap_app_eq_zero
+      (P := (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj)
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U''.left.property
+      (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation B S hS β).d
+      ((Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation B S hS β).d_one V) a
 
 /-- **The comparison map of Stacks 04CS at `Ω_{ψ}`, on the small étale site of the scheme
 underlying `U'`.** -/
-noncomputable def schemeDifferentialsComparison :
-    AlgebraicGeometry.SmallEtale.associatedRelativeDifferentials (associatedBigEtaleSite B)
-        U''.left.property ((BigFppfOver.toScheme B S hS).map β) ⟶
-      (representedModuleRestriction B S hS U'').obj
-        (sheafOfDifferentials B S hS (schemeSpaceMap β)) :=
-  AlgebraicGeometry.SmallEtale.differentialsComparison (associatedBigEtaleSite B)
-    U''.left.property ((BigFppfOver.toScheme B S hS).map β)
-    (F := (representedModuleRestriction B S hS U'').obj
-      (sheafOfDifferentials B S hS (schemeSpaceMap β)))
-    (restrictedUniversalIntDerivation B S hS β)
-    (restrictedUniversalDerivation_pullbackSection B S hS β)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.schemeDifferentialsComparison :
+    Stacks.AlgebraicGeometry.SmallEtale.associatedRelativeDifferentials (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) ⟶
+      (Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U'').obj
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)) :=
+  Stacks.AlgebraicGeometry.SmallEtale.differentialsComparison (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+    U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β)
+    (F := (Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U'').obj
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)))
+    (Stacks.AlgebraicGeometry.Space.restrictedUniversalIntDerivation B S hS β)
+    (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation_pullbackSection B S hS β)
 
 /-- **The comparison map `(Ω_{U/V})^a ⟶ Ω_{ψ}` on the small étale site of the represented
 algebraic space.** -/
-noncomputable def representedDifferentialsComparison :
-    representedRelativeDifferentials B S hS β ⟶
-      sheafOfDifferentials B S hS (schemeSpaceMap β) :=
-  (representedModulePushforward B S hS U'').map (schemeDifferentialsComparison B S hS β) ≫
-    (representedModuleSiteEquivalence B S hS U'').counit.app
-      (sheafOfDifferentials B S hS (schemeSpaceMap β))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison :
+    Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS β ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) :=
+  (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U'').map (Stacks.AlgebraicGeometry.Space.schemeDifferentialsComparison B S hS β) ≫
+    (Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS U'').counit.app
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β))
 /-- The comparison map on sections: the scheme-level comparison at the corresponding object of
 the small étale site of the scheme, followed by the counit of the equivalence of module
 categories. -/
-theorem representedDifferentialsComparison_val_app
-    (Z : (SmallEtale B S hS (schemeSpace U'').obj)ᵒᵖ)
-    (y : (representedRelativeDifferentials B S hS β).val.obj Z) :
-    (representedDifferentialsComparison B S hS β).val.app Z y =
-      (sheafOfDifferentials B S hS (schemeSpaceMap β)).val.map
-          ((representedSmallEtaleEquivalence B S hS U'').unit.app Z.unop).op
-        ((schemeDifferentialsComparison B S hS β).val.app
-          (op ((representedSmallEtaleEquivalence B S hS U'').functor.obj Z.unop)) y) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison_val_app
+    (Z : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U'').obj)ᵒᵖ)
+    (y : (Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS β).val.obj Z) :
+    (Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison B S hS β).val.app Z y =
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).val.map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').unit.app Z.unop).op
+        ((Stacks.AlgebraicGeometry.Space.schemeDifferentialsComparison B S hS β).val.app
+          (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').functor.obj Z.unop)) y) :=
   rfl
 
 /-- **The comparison map carries the canonical derivation `d^a` to the universal
@@ -775,36 +775,36 @@ is the scheme-level statement
 Stacks 04CS, read on a section, and the counit of the equivalence of module categories is
 restriction along the unit of the equivalence of sites, which does not move a regular
 function. -/
-theorem representedDifferentialsComparison_representedUniversalDerivation
-    (Z : (SmallEtale B S hS (schemeSpace U'').obj)ᵒᵖ)
-    (x : (structureSetSheaf B S hS (schemeSpace U'')).obj.obj Z) :
-    (representedDifferentialsComparison B S hS β).val.app Z
-        ((representedUniversalDerivation B S hS β).d x) =
-      (universalDerivation B S hS (schemeSpaceMap β)).d x := by
-  refine Eq.trans (representedDifferentialsComparison_val_app B S hS β Z _) ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison_representedUniversalDerivation
+    (Z : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U'').obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U'')).obj.obj Z) :
+    (Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison B S hS β).val.app Z
+        ((Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS β).d x) =
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).d x := by
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison_val_app B S hS β Z _) ?_
   refine Eq.trans (congrArg (fun z ↦
-      (sheafOfDifferentials B S hS (schemeSpaceMap β)).val.map
-        ((representedSmallEtaleEquivalence B S hS U'').unit.app Z.unop).op z)
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).val.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').unit.app Z.unop).op z)
     (Eq.trans
       (PresheafOfModulesOfCommRing.Derivation.congr_d
-        (X := op ((representedSmallEtaleEquivalence B S hS U'').functor.obj Z.unop))
-        (AlgebraicGeometry.SmallEtale.associatedDerivation_postcomp_differentialsComparison
-          (associatedBigEtaleSite B) U''.left.property
-          ((BigFppfOver.toScheme B S hS).map β)
-          (F := (representedModuleRestriction B S hS U'').obj
-            (sheafOfDifferentials B S hS (schemeSpaceMap β)))
-          (restrictedUniversalIntDerivation B S hS β)
-          (restrictedUniversalDerivation_pullbackSection B S hS β)) x)
-      (restrictedUniversalDerivation_d B S hS β
-        ((representedSmallEtaleEquivalence B S hS U'').functor.obj Z.unop) x))) ?_
-  exact ((universalDerivation B S hS (schemeSpaceMap β)).d_map
-    ((representedSmallEtaleEquivalence B S hS U'').unit.app Z.unop).op x).symm
+        (X := op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').functor.obj Z.unop))
+        (Stacks.AlgebraicGeometry.SmallEtale.associatedDerivation_postcomp_differentialsComparison
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U''.left.property
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β)
+          (F := (Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U'').obj
+            (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)))
+          (Stacks.AlgebraicGeometry.Space.restrictedUniversalIntDerivation B S hS β)
+          (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation_pullbackSection B S hS β)) x)
+      (Stacks.AlgebraicGeometry.Space.restrictedUniversalDerivation_d B S hS β
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').functor.obj Z.unop) x))) ?_
+  exact ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).d_map
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').unit.app Z.unop).op x).symm
 /-! ### The comparison map is an isomorphism -/
 
 section Injective
 
 /-- Restriction along an isomorphism of a presheaf of modules is injective on sections. -/
-theorem _root_.PresheafOfModules.map_injective_of_isIso {C : Type u₁} [Category.{v₁} C]
+theorem _root_.Stacks.PresheafOfModules.map_injective_of_isIso {C : Type u₁} [Category.{v₁} C]
     {R : Cᵒᵖ ⥤ RingCat.{u}} (P : PresheafOfModules.{u} R) {Z₁ Z₂ : Cᵒᵖ} (g : Z₁ ⟶ Z₂)
     [IsIso g] {a b : P.obj Z₁} (h : P.map g a = P.map g b) : a = b :=
   (ConcreteCategory.bijective_of_isIso
@@ -813,17 +813,17 @@ theorem _root_.PresheafOfModules.map_injective_of_isIso {C : Type u₁} [Categor
 end Injective
 
 /-- Transport of modules along the equivalence of small étale sites is full. -/
-instance full_representedModulePushforward (C : BigFppfOver B S hS) :
-    (representedModulePushforward B S hS C).Full :=
-  inferInstanceAs ((representedModuleSiteEquivalence B S hS C).functor).Full
+instance _root_.Stacks.AlgebraicGeometry.Space.full_representedModulePushforward (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS C).Full :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS C).functor).Full
 
 /-- Transport of modules along the equivalence of small étale sites is faithful. -/
-instance faithful_representedModulePushforward (C : BigFppfOver B S hS) :
-    (representedModulePushforward B S hS C).Faithful :=
-  inferInstanceAs ((representedModuleSiteEquivalence B S hS C).functor).Faithful
+instance _root_.Stacks.AlgebraicGeometry.Space.faithful_representedModulePushforward (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS C).Faithful :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS C).functor).Faithful
 
 /-- Two derivations of a presheaf of modules are equal when their values agree on sections. -/
-private theorem derivation_ext_of_d_eq {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.derivation_ext_of_d_eq {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {F : C ⥤ D} {R : Dᵒᵖ ⥤ CommRingCat.{u}} {S₀ : Cᵒᵖ ⥤ CommRingCat.{u}}
     {M : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat)} {φ : S₀ ⟶ F.op ⋙ R}
     {d d' : PresheafOfModulesOfCommRing.Derivation M φ}
@@ -834,67 +834,67 @@ private theorem derivation_ext_of_d_eq {C : Type u₁} [Category.{v₁} C] {D : 
 over the objects of the small étale site coming from charts of the represented algebraic
 space.**  Every object of that site is isomorphic to one of them, by the counit of the
 equivalence of sites, and restriction along an isomorphism is injective on sections. -/
-theorem eq_of_representedAssociatedDerivation
-    {P : SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf
-      (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property)}
-    (u₁ u₂ : AlgebraicGeometry.SmallEtale.associatedRelativeDifferentials
-      (associatedBigEtaleSite B) U''.left.property
-      ((BigFppfOver.toScheme B S hS).map β) ⟶ P)
-    (h : ∀ (Z : SmallEtale B S hS (schemeSpace U'').obj)
-      (x : (AlgebraicGeometry.SmallEtale.commRingStructurePresheaf (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj
-          (op ((representedSmallEtaleEquivalence B S hS U'').functor.obj Z))),
-      u₁.val.app (op ((representedSmallEtaleEquivalence B S hS U'').functor.obj Z))
-          ((representedAssociatedDerivation B S hS β).d x) =
-        u₂.val.app (op ((representedSmallEtaleEquivalence B S hS U'').functor.obj Z))
-          ((representedAssociatedDerivation B S hS β).d x)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_representedAssociatedDerivation
+    {P : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property)}
+    (u₁ u₂ : Stacks.AlgebraicGeometry.SmallEtale.associatedRelativeDifferentials
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U''.left.property
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) ⟶ P)
+    (h : ∀ (Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U'').obj)
+      (x : (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj
+          (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').functor.obj Z))),
+      u₁.val.app (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').functor.obj Z))
+          ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d x) =
+        u₂.val.app (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').functor.obj Z))
+          ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d x)) :
     u₁ = u₂ := by
-  have hall : ∀ (T : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property)
-      (x : (AlgebraicGeometry.SmallEtale.commRingStructurePresheaf (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj (op T)),
-      u₁.val.app (op T) ((representedAssociatedDerivation B S hS β).d x) =
-        u₂.val.app (op T) ((representedAssociatedDerivation B S hS β).d x) := by
+  have hall : ∀ (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property)
+      (x : (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'') U''.left.property).obj (op T)),
+      u₁.val.app (op T) ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d x) =
+        u₂.val.app (op T) ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d x) := by
     intro T x
-    have key : ∀ (u : AlgebraicGeometry.SmallEtale.associatedRelativeDifferentials
-          (associatedBigEtaleSite B) U''.left.property
-          ((BigFppfOver.toScheme B S hS).map β) ⟶ P),
-        P.val.map ((representedSmallEtaleEquivalence B S hS U'').counit.app T).op
-            (u.val.app (op T) ((representedAssociatedDerivation B S hS β).d x)) =
-          u.val.app (op ((representedSmallEtaleEquivalence B S hS U'').functor.obj
-              ((representedSmallEtaleEquivalence B S hS U'').inverse.obj T)))
-            ((representedAssociatedDerivation B S hS β).d
-              ((AlgebraicGeometry.SmallEtale.commRingStructurePresheaf
-                (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U'')
+    have key : ∀ (u : Stacks.AlgebraicGeometry.SmallEtale.associatedRelativeDifferentials
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U''.left.property
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) ⟶ P),
+        P.val.map ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').counit.app T).op
+            (u.val.app (op T) ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d x)) =
+          u.val.app (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').functor.obj
+              ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').inverse.obj T)))
+            ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d
+              ((Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf
+                (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'')
                 U''.left.property).map
-                ((representedSmallEtaleEquivalence B S hS U'').counit.app T).op x)) := by
+                ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').counit.app T).op x)) := by
       intro u
       refine Eq.trans (PresheafOfModules.naturality_apply u.val
-        ((representedSmallEtaleEquivalence B S hS U'').counit.app T).op
-        ((representedAssociatedDerivation B S hS β).d x)).symm ?_
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').counit.app T).op
+        ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d x)).symm ?_
       exact congrArg (u.val.app _)
-        ((representedAssociatedDerivation B S hS β).d_map
-          ((representedSmallEtaleEquivalence B S hS U'').counit.app T).op x).symm
-    let : IsIso ((representedSmallEtaleEquivalence B S hS U'').counit.app T) :=
-      ((representedSmallEtaleEquivalence B S hS U'').counitIso.app T).isIso_hom
-    refine P.val.map_injective_of_isIso
-      ((representedSmallEtaleEquivalence B S hS U'').counit.app T).op ?_
+        ((Stacks.AlgebraicGeometry.Space.representedAssociatedDerivation B S hS β).d_map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').counit.app T).op x).symm
+    let : IsIso ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').counit.app T) :=
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').counitIso.app T).isIso_hom
+    refine (Stacks.PresheafOfModules.map_injective_of_isIso P.val
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').counit.app T).op) ?_
     exact Eq.trans (key u₁)
-      (Eq.trans (h ((representedSmallEtaleEquivalence B S hS U'').inverse.obj T) _)
+      (Eq.trans (h ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U'').inverse.obj T) _)
         (key u₂).symm)
-  have hDa := AlgebraicGeometry.SmallEtale.associatedDerivation_pullbackSection_eq_zero
-    (associatedBigEtaleSite B) U''.left.property ((BigFppfOver.toScheme B S hS).map β)
+  have hDa := Stacks.AlgebraicGeometry.SmallEtale.associatedDerivation_pullbackSection_eq_zero
+    (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β)
   obtain ⟨_g, -, huniq⟩ :=
-    AlgebraicGeometry.SmallEtale.existsUnique_postcomp_associatedDerivation
-      (associatedBigEtaleSite B) U''.left.property ((BigFppfOver.toScheme B S hS).map β) (F := P)
-      ((AlgebraicGeometry.SmallEtale.associatedDerivation (associatedBigEtaleSite B)
-        U''.left.property ((BigFppfOver.toScheme B S hS).map β)).postcomp u₁.val)
-      (AlgebraicGeometry.SmallEtale.postcomp_pullbackSection_eq_zero (associatedBigEtaleSite B)
-        U''.left.property ((BigFppfOver.toScheme B S hS).map β) _ hDa u₁)
-  exact Eq.trans (huniq u₁ rfl) (huniq u₂ (derivation_ext_of_d_eq
+    Stacks.AlgebraicGeometry.SmallEtale.existsUnique_postcomp_associatedDerivation
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) (F := P)
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedDerivation (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β)).postcomp u₁.val)
+      (Stacks.AlgebraicGeometry.SmallEtale.postcomp_pullbackSection_eq_zero (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        U''.left.property ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) _ hDa u₁)
+  exact Eq.trans (huniq u₁ rfl) (huniq u₂ (Stacks.AlgebraicGeometry.Space.derivation_ext_of_d_eq
     fun Z x ↦ (hall Z.unop x).symm)).symm
 /-- An isomorphism may be cancelled on the right. -/
-private theorem eq_of_comp_inv_eq {C₁ : Type u₁} [Category.{v₁} C₁] {A T₁ T₂ : C₁}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_comp_inv_eq {C₁ : Type u₁} [Category.{v₁} C₁] {A T₁ T₂ : C₁}
     {u v : A ⟶ T₂} (e : T₁ ≅ T₂) (h : u ≫ e.inv = v ≫ e.inv) : u = v := by
   rw [← Category.comp_id u, ← e.inv_hom_id, ← Category.assoc, h, Category.assoc,
     e.inv_hom_id, Category.comp_id]
@@ -903,29 +903,29 @@ private theorem eq_of_comp_inv_eq {C₁ : Type u₁} [Category.{v₁} C₁] {A T
 canonical derivation.**  The target is the image under the equivalence of module categories of
 its own reading on the small étale site of the scheme, and there this is
 `AlgebraicGeometry.Space.eq_of_representedAssociatedDerivation`. -/
-theorem eq_of_representedUniversalDerivation
-    {G : SheafOfModules.{u} (structureRingSheaf B S hS (schemeSpace U''))}
-    (u₁ u₂ : representedRelativeDifferentials B S hS β ⟶ G)
-    (h : ∀ (Z : SmallEtale B S hS (schemeSpace U'').obj)
-      (x : (structureSetSheaf B S hS (schemeSpace U'')).obj.obj (op Z)),
-      u₁.val.app (op Z) ((representedUniversalDerivation B S hS β).d x) =
-        u₂.val.app (op Z) ((representedUniversalDerivation B S hS β).d x)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_representedUniversalDerivation
+    {G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U''))}
+    (u₁ u₂ : Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS β ⟶ G)
+    (h : ∀ (Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U'').obj)
+      (x : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U'')).obj.obj (op Z)),
+      u₁.val.app (op Z) ((Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS β).d x) =
+        u₂.val.app (op Z) ((Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS β).d x)) :
     u₁ = u₂ := by
-  set i := (representedModuleSiteEquivalence B S hS U'').counitIso.app G
-  have hm : ∀ u : representedRelativeDifferentials B S hS β ⟶ G,
-      (representedModulePushforward B S hS U'').map
-        ((representedModulePushforward B S hS U'').preimage (u ≫ i.inv)) = u ≫ i.inv :=
-    fun _ ↦ (representedModulePushforward B S hS U'').map_preimage _
-  have hkey : (representedModulePushforward B S hS U'').preimage (u₁ ≫ i.inv) =
-      (representedModulePushforward B S hS U'').preimage (u₂ ≫ i.inv) := by
-    refine eq_of_representedAssociatedDerivation B S hS β _ _ (fun Z x ↦ ?_)
+  set i := (Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS U'').counitIso.app G
+  have hm : ∀ u : Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS β ⟶ G,
+      (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U'').map
+        ((Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U'').preimage (u ≫ i.inv)) = u ≫ i.inv :=
+    fun _ ↦ (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U'').map_preimage _
+  have hkey : (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U'').preimage (u₁ ≫ i.inv) =
+      (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U'').preimage (u₂ ≫ i.inv) := by
+    refine Stacks.AlgebraicGeometry.Space.eq_of_representedAssociatedDerivation B S hS β _ _ (fun Z x ↦ ?_)
     refine Eq.trans (congrArg (fun m ↦ m.val.app (op Z)
-      ((representedUniversalDerivation B S hS β).d x)) (hm u₁)) ?_
+      ((Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS β).d x)) (hm u₁)) ?_
     refine Eq.trans ?_ (congrArg (fun m ↦ m.val.app (op Z)
-      ((representedUniversalDerivation B S hS β).d x)) (hm u₂)).symm
+      ((Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS β).d x)) (hm u₂)).symm
     exact congrArg (i.inv.val.app (op Z)) (h Z x)
-  exact eq_of_comp_inv_eq i
-    (Eq.trans (hm u₁).symm (Eq.trans (congrArg (representedModulePushforward B S hS U'').map hkey)
+  exact Stacks.AlgebraicGeometry.Space.eq_of_comp_inv_eq i
+    (Eq.trans (hm u₁).symm (Eq.trans (congrArg (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U'').map hkey)
       (hm u₂)))
 
 /-! ### Stacks 04CS for a morphism of represented algebraic spaces -/
@@ -940,39 +940,39 @@ derivation `d^a` is a `ψ`-derivation
 annihilates the pulled-back functions
 (`AlgebraicGeometry.Space.restrictedUniversalDerivation_pullbackSection`), so the two
 corepresented classes agree and the two comparison maps are mutually inverse. -/
-theorem isIso_representedDifferentialsComparison :
-    IsIso (representedDifferentialsComparison B S hS β) := by
-  obtain ⟨c, hc, -⟩ := universalDerivation_isUniversal B S hS (schemeSpaceMap β)
-    (representedRelativeDifferentials B S hS β) (representedUniversalDerivation B S hS β)
-  have hcd : ∀ (Z : (SmallEtale B S hS (schemeSpace U'').obj)ᵒᵖ)
-      (x : (structureSetSheaf B S hS (schemeSpace U'')).obj.obj Z),
-      c.val.app Z ((universalDerivation B S hS (schemeSpaceMap β)).d x) =
-        (representedUniversalDerivation B S hS β).d x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedDifferentialsComparison :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison B S hS β) := by
+  obtain ⟨c, hc, -⟩ := Stacks.AlgebraicGeometry.Space.universalDerivation_isUniversal B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)
+    (Stacks.AlgebraicGeometry.Space.representedRelativeDifferentials B S hS β) (Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS β)
+  have hcd : ∀ (Z : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U'').obj)ᵒᵖ)
+      (x : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U'')).obj.obj Z),
+      c.val.app Z ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)).d x) =
+        (Stacks.AlgebraicGeometry.Space.representedUniversalDerivation B S hS β).d x :=
     fun _Z x ↦ PresheafOfModulesOfCommRing.Derivation.congr_d hc x
   refine ⟨c, ?_, ?_⟩
-  · refine eq_of_representedUniversalDerivation B S hS β _ _ (fun Z x ↦ ?_)
+  · refine Stacks.AlgebraicGeometry.Space.eq_of_representedUniversalDerivation B S hS β _ _ (fun Z x ↦ ?_)
     refine Eq.trans (congrArg (c.val.app (op Z))
-      (representedDifferentialsComparison_representedUniversalDerivation B S hS β
+      (Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison_representedUniversalDerivation B S hS β
         (op Z) x)) ?_
     exact hcd (op Z) x
-  · obtain ⟨_g, -, hu⟩ := universalDerivation_isUniversal B S hS (schemeSpaceMap β)
-      (sheafOfDifferentials B S hS (schemeSpaceMap β))
-      (universalDerivation B S hS (schemeSpaceMap β))
-    refine Eq.trans (hu _ ?_) (hu _ (derivation_ext_of_d_eq fun _ _ ↦ rfl)).symm
-    refine derivation_ext_of_d_eq fun Z x ↦ ?_
+  · obtain ⟨_g, -, hu⟩ := Stacks.AlgebraicGeometry.Space.universalDerivation_isUniversal B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β)
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β))
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β))
+    refine Eq.trans (hu _ ?_) (hu _ (Stacks.AlgebraicGeometry.Space.derivation_ext_of_d_eq fun _ _ ↦ rfl)).symm
+    refine Stacks.AlgebraicGeometry.Space.derivation_ext_of_d_eq fun Z x ↦ ?_
     refine Eq.trans (congrArg
-      ((representedDifferentialsComparison B S hS β).val.app Z) (hcd Z x)) ?_
-    exact representedDifferentialsComparison_representedUniversalDerivation B S hS β Z x
+      ((Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison B S hS β).val.app Z) (hcd Z x)) ?_
+    exact Stacks.AlgebraicGeometry.Space.representedDifferentialsComparison_representedUniversalDerivation B S hS β Z x
 
 /-- **Stacks 04CS for a morphism of represented algebraic spaces.**  The sheaf of differentials
 of the morphism of algebraic spaces represented by a morphism `α : U ⟶ V` of the big fppf site
 over `S` is the small-étale module associated to the Zariski sheaf of relative differentials of
 the morphism of schemes underlying `α`. -/
-noncomputable def sheafOfDifferentialsRepresentedIso :
-    sheafOfDifferentials B S hS (schemeSpaceMap β) ≅
-      (representedAssociatedModule B S hS U'' (schemeSpace U'').property).obj
-        (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map β)) :=
-  (@asIso _ _ _ _ _ (isIso_representedDifferentialsComparison B S hS β)).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.sheafOfDifferentialsRepresentedIso :
+    Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap β) ≅
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U'' (Stacks.AlgebraicGeometry.schemeSpace U'').property).obj
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β)) :=
+  (@asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.isIso_representedDifferentialsComparison B S hS β)).symm
 /-! ### Zero objects and the comparison functor -/
 
 /-- **The comparison functor to the small étale site of a represented algebraic space detects
@@ -980,18 +980,18 @@ the zero object** at a quasi-coherent module.  It preserves the zero object beca
 additive, and it reflects it because the associated-module functor of the small étale site of a
 scheme does at a quasi-coherent module (Stacks 08H8) and because transport along the
 equivalence of sites is an equivalence of module categories. -/
-theorem isZero_representedAssociatedModule_iff (C : BigFppfOver B S hS)
-    (N : ((BigFppfOver.toScheme B S hS).obj C).Modules) [N.IsQuasicoherent] :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_representedAssociatedModule_iff (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (N : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C).Modules) [N.IsQuasicoherent] :
     CategoryTheory.Limits.IsZero
-        ((representedAssociatedModule B S hS C (schemeSpace C).property).obj N) ↔
+        ((Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS C (Stacks.AlgebraicGeometry.schemeSpace C).property).obj N) ↔
       CategoryTheory.Limits.IsZero N := by
-  have := additive_representedAssociatedModule B S hS C (schemeSpace C).property
+  have := Stacks.AlgebraicGeometry.Space.additive_representedAssociatedModule B S hS C (Stacks.AlgebraicGeometry.schemeSpace C).property
   refine ⟨fun h ↦ ?_, fun h ↦ Functor.map_isZero _ h⟩
-  refine AlgebraicGeometry.SmallEtale.isZero_of_isZero_associatedModule
-    (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj C) C.left.property N ?_
+  refine Stacks.AlgebraicGeometry.SmallEtale.isZero_of_isZero_associatedModule
+    (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) C.left.property N ?_
   exact CategoryTheory.Limits.IsZero.of_iso
-    (Functor.map_isZero (representedModuleRestriction B S hS C) h)
-    ((representedModuleSiteEquivalence B S hS C).unitIso.app _)
+    (Functor.map_isZero (Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS C) h)
+    ((Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS C).unitIso.app _)
 
 end AlgebraicGeometry.Space
 

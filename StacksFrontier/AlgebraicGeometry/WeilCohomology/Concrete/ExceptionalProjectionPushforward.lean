@@ -135,8 +135,8 @@ variable {k : Type u} [Field k] {Z X : (SmoothProjectiveScheme k).FullSubcategor
 projective schemes over `k`: for `X`, `Z` equidimensional of dimensions `n > e`, there are a
 module `𝒞` on `Z`, finite locally free of rank `n - e`, and mutually inverse morphisms
 `E ⇄ 𝐏(𝒞)` over `Z`. -/
-theorem exists_iso_bundle_exceptionalObj {n e : ℕ} (hX : RelativeDimension X.obj.hom n)
-    (hZ : RelativeDimension Z.obj.hom e) (he : e < n) :
+theorem exists_iso_bundle_exceptionalObj {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) (he : e < n) :
     ∃ (M : Z.obj.left.Modules)
       (_ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M
         (n - e - 1 + 1))
@@ -147,8 +147,8 @@ theorem exists_iso_bundle_exceptionalObj {n e : ℕ} (hX : RelativeDimension X.o
   have : Smooth (i.hom.left ≫ X.obj.hom) := by rw [Over.w i.hom]; infer_instance
   have hinv := Stacks.AlgebraicGeometry.inv_toImage_comp_eq_subschemeι i.hom.left
   have := Stacks.AlgebraicGeometry.smooth_subschemeι_comp X.obj.hom i.hom.left
-  have hV : RelativeDimension (i.hom.left.ker.subschemeι ≫ X.obj.hom) e := by
-    have h := RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso
+  have hV : AlgebraicGeometry.RelativeDimension (i.hom.left.ker.subschemeι ≫ X.obj.hom) e := by
+    have h := AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso
       (fst := inv i.hom.left.toImage) (g := 𝟙 (Spec (.of k)))
       (snd := i.hom.left.ker.subschemeι ≫ X.obj.hom) (f := Z.obj.hom)
       ⟨by rw [Category.comp_id, ← hinv, Category.assoc, Over.w i.hom]⟩) hZ
@@ -214,8 +214,8 @@ of the blowing up of `X` in `Z`, for `X`, `Z` equidimensional of dimensions `n >
 projective bundle of a module of rank `n - e` up to isomorphism over `Z` (Tag 0FUT), and `γ`
 commutes with pushforward along projective bundles (Lemma 0FIN) and along isomorphisms. -/
 theorem pushforwardCompatible_exceptionalProj {Z X : (SmoothProjectiveScheme k).FullSubcategory}
-    (i : Z ⟶ X) [IsClosedImmersion i.hom.left] {n e : ℕ} (hX : RelativeDimension X.obj.hom n)
-    (hZ : RelativeDimension Z.obj.hom e) (he : e < n) :
+    (i : Z ⟶ X) [IsClosedImmersion i.hom.left] {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) (he : e < n) :
     𝔚.toWeilData.PushforwardCompatible 𝔚.perfectPairing (exceptionalProj i) := by
   obtain ⟨M, hM, φ, ψ, hφψ, hψφ, hφp⟩ := exists_iso_bundle_exceptionalObj i hX hZ he
   rw [← hφp]

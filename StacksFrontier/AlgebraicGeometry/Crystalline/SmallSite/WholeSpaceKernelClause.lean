@@ -64,6 +64,7 @@ coefficient sheaf.  The others are untouched.
 * [Stacks Project, Lemma 60.14.2, Tag 07IT](https://stacks.math.columbia.edu/tag/07IT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -73,7 +74,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -164,8 +165,8 @@ the single coefficient sheaf `𝒪_{X/S}` and carries no hypothesis at all, this
 quasi-coherent `ℱ` and costs `h07IT`. -/
 theorem hker_of_h07IT
     (h07IT : ∀ G : SheafOfModules.{u} (structureSheaf S),
-      G.IsQuasicoherentOnSite → IsSheafCrystal G) :
-    ∀ (G : SheafOfModules.{u} (structureSheaf S)) (_hG : G.IsQuasicoherentOnSite) (n e : ℕ)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → IsSheafCrystal G) :
+    ∀ (G : SheafOfModules.{u} (structureSheaf S)) (_hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (n e : ℕ)
       (x : (abelianSheaf G).obj.obj
         (op (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).obj (e + 1)))),
       levelMap (wholeSpaceSystem S hp) (abelianSheaf G).obj n e x = 0 →
@@ -178,3 +179,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

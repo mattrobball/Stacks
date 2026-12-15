@@ -51,13 +51,15 @@ identifies the two scalar actions. Both sides of the required equation are rewri
 * [Stacks Project, Tag 056M](https://stacks.math.columbia.edu/tag/056M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A weakly associated prime maps to a weakly associated prime along an additive bijection of
 modules which is semilinear over a ring isomorphism. -/
@@ -91,7 +93,7 @@ theorem isWeaklyAssociatedPrime_iff_of_semilinearEquiv {R S M N : Type*} [CommRi
   rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe, Ideal.map_of_equiv] at h
 
 /-- Weak association of a point is invariant under an isomorphism of `𝒪_X`-modules. -/
-theorem isWeaklyAssociatedPoint_iff_of_iso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G)
+theorem isWeaklyAssociatedPoint_iff_of_iso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G)
     (x : X) :
     Stacks.Divisors.IsWeaklyAssociatedPoint F x ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint G x := by
@@ -111,27 +113,27 @@ theorem isWeaklyAssociatedPoint_iff_of_iso {X : Scheme.{u}} {F G : X.Modules} (e
 
 /-- The inverse of the stalk map of an open immersion sends a germ over `U` to the germ over
 `j ''ᵁ U` of the corresponding section. -/
-private theorem commRingCatIsoToRingEquiv_asIso_stalkMap_symm_germ {X Y : Scheme.{u}} (j : X ⟶ Y)
-    [IsOpenImmersion j] {x : X} (U : X.Opens) (hx : x ∈ U) (a : Γ(X, U)) :
+private theorem commRingCatIsoToRingEquiv_asIso_stalkMap_symm_germ {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] {x : X} (U : X.Opens) (hx : x ∈ U) (a : Γ(X, U)) :
     (asIso (j.stalkMap x)).symm.commRingCatIsoToRingEquiv (X.presheaf.germ U x hx a) =
       Y.presheaf.germ (j ''ᵁ U) (j.base x) (by simpa) ((j.appIso U).inv a) := by
   apply (asIso (j.stalkMap x)).symm.commRingCatIsoToRingEquiv.symm.injective
   simp only [RingEquiv.symm_apply_apply]
   change X.presheaf.germ U x hx a =
     j.stalkMap x (Y.presheaf.germ (j ''ᵁ U) (j.base x) (by simpa) ((j.appIso U).inv a))
-  rw [j.germ_stalkMap_apply, Scheme.Hom.appIso_inv_app_apply]
+  rw [j.germ_stalkMap_apply, AlgebraicGeometry.Scheme.Hom.appIso_inv_app_apply]
   exact (X.presheaf.germ_res_apply _ _ _ _).symm
 
 /-- Weak association of a point of an open subscheme to the restriction of a module is weak
 association of its image to the module. -/
-theorem isWeaklyAssociatedPoint_restrict_iff {X Y : Scheme.{u}} (j : X ⟶ Y)
-    [IsOpenImmersion j] (G : Y.Modules) (x : X) :
-    Stacks.Divisors.IsWeaklyAssociatedPoint (Scheme.Modules.restrict G j) x ↔
+theorem isWeaklyAssociatedPoint_restrict_iff {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] (G : Y.Modules) (x : X) :
+    Stacks.Divisors.IsWeaklyAssociatedPoint (AlgebraicGeometry.Scheme.Modules.restrict G j) x ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint G (j.base x) := by
   let e : (X.presheaf.stalk x) ≃+* (Y.presheaf.stalk (j.base x)) :=
     (asIso (j.stalkMap x)).symm.commRingCatIsoToRingEquiv
-  let f : OXModule.stalk (Scheme.Modules.restrict G j) x ≃+ OXModule.stalk G (j.base x) :=
-    ((Scheme.Modules.restrictStalkNatIso j x).app G).addCommGroupIsoToAddEquiv
+  let f : OXModule.stalk (AlgebraicGeometry.Scheme.Modules.restrict G j) x ≃+ OXModule.stalk G (j.base x) :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x).app G).addCommGroupIsoToAddEquiv
   have he (U : X.Opens) (hx : x ∈ U) (a : Γ(X, U)) :
       e (X.presheaf.germ U x hx a) =
         Y.presheaf.germ (j ''ᵁ U) (j.base x) (by simpa) ((j.appIso U).inv a) :=
@@ -140,26 +142,26 @@ theorem isWeaklyAssociatedPoint_restrict_iff {X Y : Scheme.{u}} (j : X ⟶ Y)
     intro r m
     obtain ⟨U₁, hx₁, a, ha⟩ := TopCat.Presheaf.exists_germ_eq X.presheaf r
     obtain ⟨U₂, hx₂, t, ht⟩ :=
-      TopCat.Presheaf.exists_germ_eq (Scheme.Modules.restrict G j).presheaf m
+      TopCat.Presheaf.exists_germ_eq (AlgebraicGeometry.Scheme.Modules.restrict G j).presheaf m
     let U := U₁ ⊓ U₂
     let a' := X.presheaf.map (homOfLE (inf_le_left : U ≤ U₁)).op a
-    let t' := (Scheme.Modules.restrict G j).presheaf.map
+    let t' := (AlgebraicGeometry.Scheme.Modules.restrict G j).presheaf.map
       (homOfLE (inf_le_right : U ≤ U₂)).op t
     have hx : x ∈ U := ⟨hx₁, hx₂⟩
     have ha' : X.presheaf.germ U x hx a' = r := by rwa [TopCat.Presheaf.germ_res_apply]
-    have ht' : (Scheme.Modules.restrict G j).presheaf.germ U x hx t' = m := by
+    have ht' : (AlgebraicGeometry.Scheme.Modules.restrict G j).presheaf.germ U x hx t' = m := by
       rwa [TopCat.Presheaf.germ_res_apply]
-    have hfm (s : Γ(Scheme.Modules.restrict G j, U)) :
-        f ((Scheme.Modules.restrict G j).presheaf.germ U x hx s) =
+    have hfm (s : Γ(AlgebraicGeometry.Scheme.Modules.restrict G j, U)) :
+        f ((AlgebraicGeometry.Scheme.Modules.restrict G j).presheaf.germ U x hx s) =
           G.presheaf.germ (j ''ᵁ U) (j.base x) (by simpa) s :=
       ConcreteCategory.congr_hom
-        (Scheme.Modules.germ_restrictStalkNatIso_hom_app j x G hx) s
+        (AlgebraicGeometry.Scheme.Modules.germ_restrictStalkNatIso_hom_app j x G hx) s
     rw [← ha', ← ht']
     refine (congrArg f
-      (PresheafOfModules.germ_smul (Scheme.Modules.restrict G j).val x U hx a' t').symm).trans ?_
+      (PresheafOfModules.germ_smul (AlgebraicGeometry.Scheme.Modules.restrict G j).val x U hx a' t').symm).trans ?_
     refine (hfm (a' • t')).trans ?_
     rw [he, hfm]
-    have hs := Scheme.Modules.smul_restrictAppIso_hom_apply j G U a' t'
+    have hs := AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply j G U a' t'
     change a' • t' = (G.smul ((j.appIso U).inv a')).asHom.hom t' at hs
     rw [hs]
     let z : Γ(G, j ''ᵁ U) := t'
@@ -170,41 +172,41 @@ theorem isWeaklyAssociatedPoint_restrict_iff {X Y : Scheme.{u}} (j : X ⟶ Y)
       (((j.appIso U).inv a') • z) = _
     exact PresheafOfModules.germ_smul G.val (j.base x) (j ''ᵁ U) (by simpa)
       ((j.appIso U).inv a') z
-  change IsWeaklyAssociatedPrime _ (OXModule.stalk (Scheme.Modules.restrict G j) x) _ ↔
+  change IsWeaklyAssociatedPrime _ (OXModule.stalk (AlgebraicGeometry.Scheme.Modules.restrict G j) x) _ ↔
     IsWeaklyAssociatedPrime _ (OXModule.stalk G (j.base x)) _
   rw [← IsLocalRing.map_ringEquiv_maximalIdeal e]
   exact isWeaklyAssociatedPrime_iff_of_semilinearEquiv e f hf _
 
 /-- Weak association of a point of an open subscheme to the pullback of a module is weak
 association of its image to the module. -/
-theorem isWeaklyAssociatedPoint_pullback_iff_of_isOpenImmersion {X Y : Scheme.{u}} (j : X ⟶ Y)
-    [IsOpenImmersion j] (G : Y.Modules) (x : X) :
-    Stacks.Divisors.IsWeaklyAssociatedPoint ((Scheme.Modules.pullback j).obj G) x ↔
+theorem isWeaklyAssociatedPoint_pullback_iff_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] (G : Y.Modules) (x : X) :
+    Stacks.Divisors.IsWeaklyAssociatedPoint ((AlgebraicGeometry.Scheme.Modules.pullback j).obj G) x ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint G (j.base x) :=
   (isWeaklyAssociatedPoint_iff_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback j).app G) x).symm.trans
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app G) x).symm.trans
     (isWeaklyAssociatedPoint_restrict_iff j G x)
 
 /-- On an affine scheme, weak association of a point to a quasi-coherent module is weak
 association of the corresponding prime to the module of global sections. -/
 theorem isWeaklyAssociatedPoint_Spec_iff (R : Type u) [CommRing R]
-    (G : (Spec (.of R)).Modules) [G.IsQuasicoherent] (x : Spec (.of R)) :
+    (G : (AlgebraicGeometry.Spec (.of R)).Modules) [G.IsQuasicoherent] (x : AlgebraicGeometry.Spec (.of R)) :
     Stacks.Divisors.IsWeaklyAssociatedPoint G x ↔
-      IsWeaklyAssociatedPrime R ((moduleSpecΓFunctor (R := .of R)).obj G) x.asIdeal := by
-  let hU := isAffineOpen_top (Spec (.of R))
-  let q : Ideal Γ(Spec (.of R), ⊤) := (hU.primeIdealOf ⟨x, trivial⟩).asIdeal
-  let e : Γ(Spec (.of R), ⊤) ≃+* R := (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
-  let f : Γ(G, ⊤) ≃+ ↑((moduleSpecΓFunctor (R := .of R)).obj G) := AddEquiv.refl _
+      IsWeaklyAssociatedPrime R ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of R)).obj G) x.asIdeal := by
+  let hU := AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))
+  let q : Ideal Γ(AlgebraicGeometry.Spec (.of R), ⊤) := (hU.primeIdealOf ⟨x, trivial⟩).asIdeal
+  let e : Γ(AlgebraicGeometry.Spec (.of R), ⊤) ≃+* R := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
+  let f : Γ(G, ⊤) ≃+ ↑((AlgebraicGeometry.moduleSpecΓFunctor (R := .of R)).obj G) := AddEquiv.refl _
   have hf : ∀ r m, f (r • m) = e r • f m := by
     intro r m
-    have he : (Scheme.ΓSpecIso (.of R)).inv.hom (e r) = r := e.symm_apply_apply r
-    change r • m = (Scheme.ΓSpecIso (.of R)).inv.hom (e r) • m
+    have he : (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom (e r) = r := e.symm_apply_apply r
+    change r • m = (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom (e r) • m
     rw [he]
   have hqeq : q = PrimeSpectrum.comap e.toRingHom x := by
     dsimp [q]
     apply congrArg PrimeSpectrum.asIdeal
     change hU.isoSpec.hom ⟨x, trivial⟩ = PrimeSpectrum.comap e.toRingHom x
-    rw [IsAffineOpen.isoSpec_hom, Scheme.Opens.toSpecΓ_top, ← SpecMap_ΓSpecIso_hom]
+    rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.Scheme.Opens.toSpecΓ_top, ← AlgebraicGeometry.SpecMap_ΓSpecIso_hom]
     rfl
   have hmap : q.map e.toRingHom = x.asIdeal := by
     rw [hqeq]
@@ -215,3 +217,4 @@ theorem isWeaklyAssociatedPoint_Spec_iff (R : Type u) [CommRing R]
 end AlgebraicGeometry
 
 end
+end Stacks

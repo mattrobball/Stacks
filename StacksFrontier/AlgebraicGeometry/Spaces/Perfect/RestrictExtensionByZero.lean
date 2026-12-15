@@ -94,9 +94,10 @@ map is determined by the map of modules.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ v₁ v₂ v₃ u₁ u₂ u₃ u
 
@@ -140,8 +141,9 @@ noncomputable def Functor.mapDerivedCategoryComp (F : C₁ ⥤ C₂) (G : C₂ �
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction of modules along an étale morphism `f : X ⟶ Y` of algebraic spaces is left
 adjoint to the direct image: it is the adjunction of Stacks 03LU, read through the
@@ -238,9 +240,9 @@ noncomputable def derivedRestrictExtensionByZeroMap :
           jWShriek.mapDerivedCategory ⟶
       jShriek.mapDerivedCategory ⋙
         (etaleModulePullback.{u, u} B S hS jV hjV).mapDerivedCategory :=
-  (Functor.mapDerivedCategoryComp _ jWShriek).inv ≫
+  (CategoryTheory.Functor.mapDerivedCategoryComp _ jWShriek).inv ≫
     NatTrans.mapDerivedCategory (restrictExtensionByZeroMap B S hS sq hj hjV adj adjW) ≫
-      (Functor.mapDerivedCategoryComp jShriek _).hom
+      (CategoryTheory.Functor.mapDerivedCategoryComp jShriek _).hom
 
 /-- **Stacks 08HA.**  Let `j : U ⟶ X` and `j_V : V ⟶ X` be étale morphisms of algebraic spaces,
 let `W = V ×_X U` with projections `j_W : W ⟶ V` and `p : W ⟶ U`, and let `E` be an object of
@@ -260,3 +262,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

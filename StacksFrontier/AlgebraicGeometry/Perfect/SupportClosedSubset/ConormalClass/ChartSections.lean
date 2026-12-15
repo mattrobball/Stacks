@@ -78,7 +78,7 @@ section ChartSec
 variable {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (c : ℕ) (F : X.Modules)
 
 /-- **The determinant line `ℒ = ⋀^c 𝒞_{Z/X}`** of the conormal sheaf. -/
-abbrev line : Z.Modules := Scheme.Modules.exteriorPower (conormal i) c
+abbrev line : Z.Modules := AlgebraicGeometry.Scheme.Modules.exteriorPower (conormal i) c
 
 /-- **The source `i_*(ℒ^∨ ⊗_{𝒪_Z} i^*ℱ)` of the canonical map of Stacks 0G7T.** -/
 abbrev twistSource : X.Modules :=

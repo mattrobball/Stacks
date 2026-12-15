@@ -37,11 +37,13 @@ sets commute with such precompositions by naturality of the identifications
 * [Stacks Project, Tag 0DKV](https://stacks.math.columbia.edu/tag/0DKV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroObject C] [HasZeroObject D]
   [HasShift C ℤ] [HasShift D ℤ] [Preadditive C] [Preadditive D]
@@ -71,7 +73,7 @@ triangle. -/
 theorem exists_map_shift_mor₁_comp_eq (T : Triangle C) (hT : T ∈ distTriang C) {M : D}
     (φ : F.obj (T.obj₁⟦(1 : ℤ)⟧) ⟶ M) (hφ : F.map T.mor₃ ≫ φ = 0) :
     ∃ β : F.obj (T.obj₂⟦(1 : ℤ)⟧) ⟶ M, F.map (T.mor₁⟦(1 : ℤ)⟧') ≫ β = φ := by
-  obtain ⟨β, hβ⟩ := F.exists_map_mor₃_comp_eq T.rotate (rot_of_distTriang _ hT) φ hφ
+  obtain ⟨β, hβ⟩ := (Functor.exists_map_mor₃_comp_eq F T.rotate (rot_of_distTriang _ hT) φ hφ)
   refine ⟨-β, ?_⟩
   rw [← hβ]
   dsimp [Triangle.rotate]
@@ -99,6 +101,7 @@ theorem map_mor₃_comp_map_shift_mor₁ [F.PreservesZeroMorphisms] (T : Triangl
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -108,7 +111,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DerivedPullbackComposition
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (P : DerivedPullbackComposition B S hS)
 
 /-- The map induced by a factorisation commutes with precomposition. -/
@@ -147,8 +150,8 @@ end DerivedPullbackComposition
 
 namespace RelativeDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I) (P : DerivedPullbackComposition B S hS)
 
 /-- The pullback along `D.stageToInitial i` has a left derived functor. -/
@@ -285,7 +288,7 @@ theorem exists_stage_mor₃_comp_eq (i : D.LaterIndex) (T : Triangle D.InitialDe
     ∃ ε : (smallEtaleDerivedModulePullback B S hS (D.stageToInitial i)).obj
         (T.obj₁⟦(1 : ℤ)⟧) ⟶ M,
       (smallEtaleDerivedModulePullback B S hS (D.stageToInitial i)).map T.mor₃ ≫ ε = φ :=
-  Functor.exists_map_mor₃_comp_eq _ T hT φ hφ
+  CategoryTheory.Functor.exists_map_mor₃_comp_eq _ T hT φ hφ
 
 /-- The transition maps of the system of derived homomorphism sets compose. -/
 theorem homTransition_homTransition' (A L : D.InitialDerived) {i j k : D.LaterIndex}
@@ -312,17 +315,17 @@ theorem homDescent_obj₃_surjective (T : Triangle D.InitialDerived)
   have h0 : D.homComparison P T.obj₁ L i
       ((smallEtaleDerivedModulePullback B S hS (D.stageToInitial i)).map T.mor₁ ≫ φB) = 0 := by
     rw [homComparison_precomp, hφB, ← Category.assoc,
-      Functor.map_mor₁_comp_map_mor₂ (smallEtaleDerivedModulePullback B S hS D.limitToInitial) T hT,
+      CategoryTheory.Functor.map_mor₁_comp_map_mor₂ (smallEtaleDerivedModulePullback B S hS D.limitToInitial) T hT,
       zero_comp]
   obtain ⟨j, hij, hj⟩ := HomDescent.exists_homTransition_eq_zero P hA _ h0
   rw [homTransition_precomp] at hj
-  obtain ⟨χ, hχ⟩ := Functor.exists_map_mor₂_comp_eq
+  obtain ⟨χ, hχ⟩ := CategoryTheory.Functor.exists_map_mor₂_comp_eq
     (smallEtaleDerivedModulePullback B S hS (D.stageToInitial j)) T hT _ hj
   have hd : (smallEtaleDerivedModulePullback B S hS D.limitToInitial).map T.mor₂ ≫
       (ψ - D.homComparison P T.obj₃ L j χ) = 0 := by
     rw [Preadditive.comp_sub, ← homComparison_precomp, hχ,
       homComparison_homTransition' P T.obj₂ L hij, hφB, sub_self]
-  obtain ⟨ε, hε⟩ := Functor.exists_map_mor₃_comp_eq
+  obtain ⟨ε, hε⟩ := CategoryTheory.Functor.exists_map_mor₃_comp_eq
     (smallEtaleDerivedModulePullback B S hS D.limitToInitial) T hT _ hd
   obtain ⟨k, εk, hεk⟩ := hA₁.1 ε
   obtain ⟨m, hjm, hkm⟩ := D.isDirected_laterIndex.directed j k
@@ -360,7 +363,7 @@ theorem homDescent_obj₃_injective (T : Triangle D.InitialDerived)
   have hε0 : (smallEtaleDerivedModulePullback B S hS D.limitToInitial).map T.mor₃ ≫
       D.homComparison P (T.obj₁⟦(1 : ℤ)⟧ : D.InitialDerived) L j ε = 0 := by
     rw [← homComparison_precomp, hε, homComparison_homTransition' P T.obj₃ L hij, hz]
-  obtain ⟨β, hβ⟩ := Functor.exists_map_shift_mor₁_comp_eq
+  obtain ⟨β, hβ⟩ := CategoryTheory.Functor.exists_map_shift_mor₁_comp_eq
     (smallEtaleDerivedModulePullback B S hS D.limitToInitial) T hT _ hε0
   obtain ⟨k, βk, hβk⟩ := hB₁.1 β
   obtain ⟨m, hjm, hkm⟩ := D.isDirected_laterIndex.directed j k
@@ -377,7 +380,7 @@ theorem homDescent_obj₃_injective (T : Triangle D.InitialDerived)
   refine ⟨n, hij.trans (hjm.trans hmn), ?_⟩
   have e1 := (homTransition_homTransition' P T.obj₃ L hij (hjm.trans hmn) (φ - φ')).symm
   have e2 := homTransition_homTransition' P (T.obj₁⟦(1 : ℤ)⟧ : D.InitialDerived) L hjm hmn ε
-  have h31n := Functor.map_mor₃_comp_map_shift_mor₁
+  have h31n := CategoryTheory.Functor.map_mor₃_comp_map_shift_mor₁
     (smallEtaleDerivedModulePullback B S hS (D.stageToInitial n)) T hT
   rw [← sub_eq_zero, ← homTransition_sub, e1]
   rw [← hε]
@@ -479,3 +482,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

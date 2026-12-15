@@ -46,7 +46,8 @@ sheaf. The abelian structure on coherent modules comes from the general ringed-s
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open CategoryTheory.Limits
 open scoped ZeroObject
 
@@ -227,3 +228,4 @@ instance supportedCoherentIsSerreClass {X Z : Scheme.{u}}
   exact ObjectProperty.IsSerreClass.mk (toIsClosedUnderExtensions := hExt)
 
 end AlgebraicGeometry
+end Stacks

@@ -113,15 +113,17 @@ and the identifications as hypotheses keeps every morphism at the spelling a con
 * [Stacks Project, Tag 08AA](https://stacks.math.columbia.edu/tag/08AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules (dualSheaf tensorSheafBraiding)
 open Stacks.SheafOfModules.Invertible (mulNegOneIso tensorPowerModule tensorProductIso)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The dual of the inverse of an invertible module -/
 
@@ -130,7 +132,7 @@ namespace AlgebraicGeometry
 The multiplication `ℒ^{⊗ -1} ⊗ ℒ ≅ 𝒪_X` exhibits `ℒ` as a tensor inverse of `ℒ^{⊗ -1}`, and a
 tensor inverse is the dual sheaf by the last clause of [Stacks, Tag 0B8K]. -/
 @[sga "6 VIII 3.5" "Sheaf-level clause"]
-public def isoDualSheafTensorPowerModuleNegOne (X : Scheme.{u}) (L : X.Modules)
+public def isoDualSheafTensorPowerModuleNegOne (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     L ≅ dualSheaf X.presheaf X.ringCatSheaf.property (tensorPowerModule L (-1)) :=
   Stacks.SheafOfModules.Invertible.tensorInverseIsoDualSheaf X.presheaf
@@ -141,7 +143,7 @@ public def isoDualSheafTensorPowerModuleNegOne (X : Scheme.{u}) (L : X.Modules)
 /-- **`(ℒ^{⊗ -1})^∨ ⊗ ℳ ≅ ℳ ⊗ ℒ`** for an invertible `ℒ` and an arbitrary `𝒪_X`-module `ℳ`:
 the dual of `ℒ^{⊗ -1}` is `ℒ` by `AlgebraicGeometry.isoDualSheafTensorPowerModuleNegOne`, and the
 braiding of the tensor product sheaf exchanges the two factors. -/
-public def tensorSheafDualSheafTensorPowerModuleNegOneIso (X : Scheme.{u}) (L M : X.Modules)
+public def tensorSheafDualSheafTensorPowerModuleNegOneIso (X : AlgebraicGeometry.Scheme.{u}) (L M : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
           Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
@@ -166,7 +168,7 @@ read at the vector bundle `ℒ^{⊗ -1}` — which is finite locally free of ran
 twist `(ℒ^{⊗ -1})^∨ ⊗ ω_X` identified with `ω_X ⊗ ℒ` by
 `AlgebraicGeometry.tensorSheafDualSheafTensorPowerModuleNegOneIso`. -/
 public theorem finrank_cohomologyOverField_zero_tensorSheaf_dualizing_eq_one_tensorPowerModule
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     Module.finrank k (cohomologyOverField k f
@@ -187,7 +189,7 @@ public theorem finrank_cohomologyOverField_zero_tensorSheaf_dualizing_eq_one_ten
 /-- **`deg(ℒ^{⊗ -1}) = -deg(ℒ)`** for an invertible module `ℒ` on a proper scheme of dimension at
 most one over a field, with no `AlgebraicGeometry.IsCurve` hypothesis. -/
 public theorem invertibleCurveDegree_tensorPowerModule_neg_one_of_topologicalKrullDim_le_one
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     invertibleCurveDegree k f hdim (tensorPowerModule L (-1)) =
@@ -220,7 +222,7 @@ public theorem invertibleCurveDegree_tensorPowerModule_neg_one_of_topologicalKru
 space by `AlgebraicGeometry.cohomologyOverFieldZeroLinearEquivGlobalSectionsOver`, and a
 subsingleton module has dimension zero. -/
 public theorem finrank_cohomologyOverField_zero_eq_zero_of_subsingleton_sections
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (M : X.Modules) (hM : Subsingleton Γ(M, (⊤ : X.Opens))) :
     Module.finrank k (cohomologyOverField k f M 0) = 0 :=
   have : Subsingleton ((globalSectionsOver f).obj M) := hM
@@ -247,8 +249,8 @@ invertible module is its Euler characteristic minus that of `𝒪_X`, and
 public theorem eulerCharacteristic_tensorSheaf_dualizing_sub_eq_invertibleCurveDegree
     {S : CohenMacaulayCurveSituation.{u}} (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
-    [(Stacks.Duality.dualizingSheafOverField S.f).IsCoherent]
-    (F : S.X.Modules) [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f))]
+    (F : S.X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : F = (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
           (S.X.ringCatSheaf.property)⟩).obj
@@ -263,9 +265,9 @@ public theorem eulerCharacteristic_tensorSheaf_dualizing_sub_eq_invertibleCurveD
       IsZero (cohomologyOverField S.k S.f M m) := fun M m hm =>
     isZero_cohomologyOverField_of_topologicalKrullDim_le S.k S.f M (d := 1)
       (le_of_eq S.dimension_one) (by omega)
-  have hunit : (SheafOfModules.unit S.X.ringCatSheaf).IsCoherent :=
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k S.f
-  have hNcoh : (tensorPowerModule L (-1)).IsCoherent :=
+  have hNcoh : (Root.SheafOfModules.IsCoherent (tensorPowerModule L (-1))) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k S.f
       (tensorPowerModule L (-1)) 1
   have htwist := eulerCharacteristic_eq_sub_of_isZero S.k S.f
@@ -323,7 +325,7 @@ the first two with `ω_X` and with `ω_X ⊗ ℒ`; see the module documentation 
 public theorem finrank_cohomologyOverField_zero_eq_invertibleCurveDegree
     {S : CohenMacaulayCurveSituation.{u}} (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
-    (W F Q : S.X.Modules) [W.IsCoherent] [F.IsCoherent] [Q.IsCoherent]
+    (W F Q : S.X.Modules) [(Root.SheafOfModules.IsCoherent W)] [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent Q)]
     (i : W ⟶ F) (p : F ⟶ Q) (hzero : i ≫ p = 0)
     (hT : (ShortComplex.mk i p hzero).ShortExact)
     (hsupp : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
@@ -350,20 +352,23 @@ This is
 monomorphism and its cokernel form (`CategoryTheory.ShortComplex.shortExact_mk_cokernel_π`). -/
 public theorem finrank_cohomologyOverField_zero_cokernel_eq_invertibleCurveDegree
     {S : CohenMacaulayCurveSituation.{u}} (L : S.X.Modules)
-    [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
-    [(Stacks.Duality.dualizingSheafOverField S.f).IsCoherent] (F : S.X.Modules) [F.IsCoherent]
+    [hL : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
+    [hω : Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)]
+    (F : S.X.Modules) [hFc : Root.SheafOfModules.IsCoherent F]
     (hF : F = (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
           (S.X.ringCatSheaf.property)⟩).obj
       ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L)))
-    (α : Stacks.Duality.dualizingSheafOverField S.f ⟶ F) [Mono α] [(cokernel α).IsCoherent]
+    (α : Stacks.Duality.dualizingSheafOverField S.f ⟶ F) [Mono α]
+    [hQc : Root.SheafOfModules.IsCoherent (cokernel α)]
     (hsupp : topologicalKrullDim (SheafOfModules.supp (cokernel α)) ≤ 0)
     (hinv : Subsingleton Γ(tensorPowerModule L (-1), (⊤ : S.X.Opens)))
     (hvan : IsZero (cohomologyOverField S.k S.f F 1)) :
     (Module.finrank S.k (cohomologyOverField S.k S.f (cokernel α) 0) : ℤ) =
       invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L :=
-  finrank_cohomologyOverField_zero_eq_invertibleCurveDegree L _ F (cokernel α) α
-    (cokernel.π α) (cokernel.condition α) (ShortComplex.shortExact_mk_cokernel_π α) hsupp rfl
+  @finrank_cohomologyOverField_zero_eq_invertibleCurveDegree S L hL
+    (Stacks.Duality.dualizingSheafOverField S.f) F (cokernel α) hω hFc hQc α
+    (cokernel.π α) (cokernel.condition α) (CategoryTheory.ShortComplex.shortExact_mk_cokernel_π α) hsupp rfl
     hF hinv hvan
 
 end CohenMacaulayCurveSituation
@@ -371,3 +376,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

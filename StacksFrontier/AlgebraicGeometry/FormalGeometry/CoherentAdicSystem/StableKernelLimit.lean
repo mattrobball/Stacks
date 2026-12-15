@@ -127,11 +127,11 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
 
 /-! ### The completions of the stable kernel images -/
 
@@ -510,7 +510,7 @@ sections of the completion, which Tag 087W identifies with the completed module 
 completion. Under that identification the projection becomes
 `Stacks.Coherent.affineLevelProjection`, whose kernel and surjectivity are known. -/
 public theorem affineCompletionProjection_ker_surjective (Y : Scheme.{u}) [IsAffine Y]
-    [IsNoetherian Y] [IsNoetherianRing Γ(Y, ⊤)] (J : Ideal Γ(Y, ⊤))
+    [AlgebraicGeometry.IsNoetherian Y] [IsNoetherianRing Γ(Y, ⊤)] (J : Ideal Γ(Y, ⊤))
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) (b : ℕ)
     (hb : Stacks.Algebraization.idealPowerMultiple
       (Scheme.IdealSheafData.ofIdealTop J) (b + 1) M.obj = ⊥) (n : ℕ) :
@@ -551,7 +551,7 @@ public theorem affineCompletionProjection_ker_surjective (Y : Scheme.{u}) [IsAff
 quasi-coherent ideal sheaf rather than for an ideal of global sections. On an affine scheme the
 two are the same datum, by `AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine`. -/
 public theorem affineCompletionProjection_ker_surjective_of_idealSheaf (Y : Scheme.{u})
-    [IsAffine Y] [IsNoetherian Y] [IsNoetherianRing Γ(Y, ⊤)] (J : Y.IdealSheafData)
+    [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y] [IsNoetherianRing Γ(Y, ⊤)] (J : Y.IdealSheafData)
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) (b : ℕ)
     (hb : Stacks.Algebraization.idealPowerMultiple J (b + 1) M.obj = ⊥) (n : ℕ) :
     LinearMap.ker (completionSectionsProjection J M n).hom =
@@ -669,7 +669,7 @@ end Stacks.AdicCompletion
 
 namespace Stacks.Coherent
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
 
 /-! ### The affine case of the second stabilization -/
 
@@ -687,7 +687,7 @@ the stable kernel image onto the `(n+1)`-st term of its completion has kernel `J
 everything by `Stacks.Coherent.affineCompletionProjection_ker_surjective`, so
 `Stacks.AdicCompletion.linearMap_bijective_of_quotient_images` applies. -/
 public theorem affineStableKernelImageQuotientMap_bijective (Y : Scheme.{u}) [IsAffine Y]
-    [IsNoetherian Y] [IsNoetherianRing Γ(Y, ⊤)] (J : Ideal Γ(Y, ⊤))
+    [AlgebraicGeometry.IsNoetherian Y] [IsNoetherianRing Γ(Y, ⊤)] (J : Ideal Γ(Y, ⊤))
     {H K : CoherentAdicSystems (Scheme.IdealSheafData.ofIdealTop J)} (α : H ⟶ K) (n : ℕ) :
     ∃ c : ℕ, ∀ m : ℕ, n + c ≤ m → ∀ l : ℕ, ∀ hml : m ≤ l,
       Function.Bijective ((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).map
@@ -798,7 +798,7 @@ public theorem kernelImageAt_restrictIso {Y Z : Scheme.{u}} [IsLocallyNoetherian
   have heK : eK.hom ≫ b = T.map a := by
     dsimp only [eK, b, a]
     rw [← Category.assoc, PreservesKernel.iso_hom, kernelComparison_comp_ι, T.map_comp]
-  obtain ⟨e, he⟩ := imageIsoOfMutualFactors (T.map a) b ⟨eK.hom, heK⟩
+  obtain ⟨e, he⟩ := CategoryTheory.Limits.imageIsoOfMutualFactors (T.map a) b ⟨eK.hom, heK⟩
     ⟨eK.inv, by rw [← heK, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]⟩
   obtain ⟨g, hg⟩ := exists_restrictImageIso r a
   refine ⟨g ≪≫ e, ?_⟩
@@ -808,8 +808,8 @@ public theorem kernelImageAt_restrictIso {Y Z : Scheme.{u}} [IsLocallyNoetherian
 /-- **The stabilized kernel images commute with restriction**, canonically over the restricted
 term of `F`. Both sides are a kernel image computed from a level above both stabilization levels,
 and `Stacks.Coherent.stableKernelImageIso` identifies each with the kernel image there. -/
-public theorem stableKernelImage_restrictIso {Y Z : Scheme.{u}} [IsNoetherian Y]
-    [IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
+public theorem stableKernelImage_restrictIso {Y Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
     {H K : CoherentAdicSystems J} (α : H ⟶ K) (m : ℕ) :
     ∃ e : (Scheme.Modules.restrictFunctor r).obj (stableKernelImage J α m) ≅
         stableKernelImage (J.comap r) ((restrictFunctor J r).map α) m,
@@ -904,8 +904,8 @@ public theorem completion_iso {Y : Scheme.{u}} [IsLocallyNoetherian Y] (J : Y.Id
 
 /-- **The completion of the stabilized kernel image commutes with restriction**, compatibly with
 both the inclusion into the term of `F` and the canonical projection onto the adic quotient. -/
-public theorem stableKernelImageCompletion_restrictIso {Y Z : Scheme.{u}} [IsNoetherian Y]
-    [IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
+public theorem stableKernelImageCompletion_restrictIso {Y Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
     {H K : CoherentAdicSystems J} (α : H ⟶ K) (n m : ℕ) :
     ∃ (s : (Scheme.Modules.restrictFunctor r).obj (stableKernelImage J α m) ≅
         stableKernelImage (J.comap r) ((restrictFunctor J r).map α) m)
@@ -950,8 +950,8 @@ The two are conjugate: the identifications of
 checked after the projections out of the stable kernel images — epimorphisms, preserved by
 restriction — and, for the stable kernel images themselves, before their inclusions into the
 terms of `F`, which are monomorphisms. -/
-public theorem stableKernelImageCompletion_restrictMap_isIso {Y Z : Scheme.{u}} [IsNoetherian Y]
-    [IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
+public theorem stableKernelImageCompletion_restrictMap_isIso {Y Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
     {H K : CoherentAdicSystems J} (α : H ⟶ K) (n m l : ℕ) (hml : m ≤ l)
     (h : IsIso ((stableKernelImageCompletion_project (J.comap r) ((restrictFunctor J r).map α)
       m l hml).hom.app (op n))) :
@@ -1040,8 +1040,8 @@ public theorem specStableKernelImageQuotientMap_isIso (R : CommRingCat.{u}) [IsN
   refine ⟨c, fun m hm l hml => ?_⟩
   change IsIso ((stableKernelImageCompletion_project (Scheme.IdealSheafData.ofIdealTop J)
     α m l hml).hom.app (op n))
-  have hcoh : ∀ k : ℕ, ((stableKernelImageCompletion (Scheme.IdealSheafData.ofIdealTop J)
-      α k).obj.obj (op n)).IsCoherent := fun k =>
+  have hcoh : ∀ k : ℕ, (Root.SheafOfModules.IsCoherent ((stableKernelImageCompletion (Scheme.IdealSheafData.ofIdealTop J)
+      α k).obj.obj (op n))) := fun k =>
     (stableKernelImageCompletion (Scheme.IdealSheafData.ofIdealTop J) α k).property.isCoherent n
   have hqc : ∀ k : ℕ, ((stableKernelImageCompletion (Scheme.IdealSheafData.ofIdealTop J)
       α k).obj.obj (op n)).IsQuasicoherent := fun k =>
@@ -1077,8 +1077,8 @@ public theorem stableKernelImageQuotientMap_eventually_isIso (α : F ⟶ G) (n :
     have hA : IsNoetherianRing A :=
       isLocallyNoetherian_Spec.mp (show IsLocallyNoetherian (V.X i) from inferInstance)
     have hoiV : IsOpenImmersion (V.f i) := V.map_prop i
-    have hN : IsNoetherian (show Scheme.{u} from Spec A) := inferInstance
-    have hNV : IsNoetherian (V.X i) := hN
+    have hN : AlgebraicGeometry.IsNoetherian (show Scheme.{u} from Spec A) := inferInstance
+    have hNV : AlgebraicGeometry.IsNoetherian (V.X i) := hN
     obtain ⟨c, hc⟩ := specStableKernelImageQuotientMap_isIso A (I.comap (V.f i))
       ((restrictFunctor I (V.f i)).map α) n
     exact ⟨c, fun m hm l hml =>

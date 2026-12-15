@@ -47,7 +47,7 @@ counit `f^*f_*M ⟶ M` of [Stacks, Tag 0096] placed in degree `d`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.Stacks.RingedSpaceModuleAdjunction HomologicalComplex
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 /-! ### The formal core of the counit identification -/
@@ -118,7 +118,7 @@ end Stacks.SingleComparison
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 universe u
 
@@ -158,11 +158,11 @@ theorem singleMapHomologicalComplex_counit {A B : Type*} [Category A] [Category 
 `HomotopyCategory.quotient` of the inverse of `singleMapHomologicalComplex T _ n` at `M`. -/
 theorem mapHomotopyCategorySingleFunctor_inv_app_eq {C₁ C₂ : Type*} [Category C₁] [Category C₂]
     [Abelian C₁] [Abelian C₂] (T : C₁ ⥤ C₂) [T.Additive] (n : ℤ) (M : C₁) :
-    (T.mapHomotopyCategorySingleFunctor n).inv.app M =
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T n)).inv.app M =
       (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map
         ((singleMapHomologicalComplex T (ComplexShape.up ℤ) n).inv.app M) := by
   have hhom := mapHomotopyCategorySingleFunctor_hom_app_eq T n M
-  have key : (T.mapHomotopyCategorySingleFunctor n).hom.app M ≫
+  have key : ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T n)).hom.app M ≫
       (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map
         ((singleMapHomologicalComplex T (ComplexShape.up ℤ) n).inv.app M) = 𝟙 _ := by
     rw [hhom]
@@ -170,9 +170,9 @@ theorem mapHomotopyCategorySingleFunctor_inv_app_eq {C₁ C₂ : Type*} [Categor
       (congrArg (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map
         (Iso.hom_inv_id_app (singleMapHomologicalComplex T (ComplexShape.up ℤ) n) M))).trans
       ((HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map_id _)
-  have hiso : (T.mapHomotopyCategorySingleFunctor n).inv.app M =
-      CategoryTheory.inv ((T.mapHomotopyCategorySingleFunctor n).hom.app M) :=
-    (CategoryTheory.IsIso.Iso.inv_hom ((T.mapHomotopyCategorySingleFunctor n).app M)).symm
+  have hiso : ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T n)).inv.app M =
+      CategoryTheory.inv (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T n)).hom.app M) :=
+    (CategoryTheory.IsIso.Iso.inv_hom (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T n)).app M)).symm
   rw [hiso]
   exact CategoryTheory.IsIso.inv_eq_of_hom_inv_id key
 
@@ -185,11 +185,11 @@ through `CategoryTheory.Functor.mapHomotopyCategorySingleFunctor`, has the ordin
 theorem mapHomotopyCategorySingleFunctor_counit (f : X ⟶ Y) (d : ℤ)
     (M : SheafOfModules.{u} (structureSheafRing X)) :
     ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
-          ((Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) d).inv.app M) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) d).inv.app M) ≫
         (homotopyPullbackPushforwardAdjunction f).counit.app
           ((HomotopyCategory.singleFunctor
             (SheafOfModules.{u} (structureSheafRing X)) d).obj M) =
-      (Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app
+      (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app
           ((modulePushforward f).obj M) ≫
         (HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
           ((modulePullbackPushforwardAdjunction f).counit.app M) := by
@@ -223,7 +223,7 @@ abbrev singlePushforwardComparison
     (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing Y)) d)
     (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing X)) d)
     (derivedPushforwardUnit f)
-    (Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) d) M
+    (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) d) M
 
 /-- The comparison `(f_*M)[-d] ⟶ Rf_*(M[-d])` is invertible as soon as the comparison
 `f_* ⟶ Rf_*` is invertible at the single complex on `M`. -/
@@ -259,8 +259,8 @@ theorem derivedCounit_singlePushforwardComparison (f : X ⟶ Y) (d : ℤ)
     (derivedAdjunction f)
     (derivedPullbackComparison f)
     (derivedPushforwardUnit f)
-    (Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d)
-    (Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) d)
+    (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d)
+    (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) d)
     (derivedAdjunction_counit_fac f)
     (mapHomotopyCategorySingleFunctor_counit f d) M
 

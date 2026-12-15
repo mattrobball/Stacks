@@ -62,11 +62,12 @@ The two extensions `P` and `P'` are taken with rings in one universe, as in
   module of differentials of a formally smooth algebra.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-!
 ## A quasi-isomorphism onto a complex with projective degree-`0` term
@@ -207,7 +208,7 @@ end BaseChange
 
 section Extension
 
-open Algebra
+open _root_.Algebra _root_.TensorProduct.Algebra
 
 universe w u v
 
@@ -255,3 +256,4 @@ end Extension
 end NaiveCotangent
 
 end
+end Stacks

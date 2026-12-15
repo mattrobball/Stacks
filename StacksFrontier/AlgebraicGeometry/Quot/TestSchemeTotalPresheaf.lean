@@ -33,28 +33,30 @@ representability statements of the `Quot` chapter are phrased
   of the total presheaf along `V ⟶ Y`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {Y : AlgebraicSpaces B S hS}
 
 /-- Two composites of maps of a functor to types agree on an element when the composites of the
 morphisms agree. -/
-theorem _root_.CategoryTheory.FunctorToTypes.map_map_eq_of_comp_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.FunctorToTypes.map_map_eq_of_comp_eq {C : Type*} [Category* C]
     (F : C ⥤ Type w) {X X' X'' Z : C} {a : X ⟶ X'} {b : X' ⟶ X''} {c : X ⟶ Z} {d : Z ⟶ X''}
     (h : a ≫ b = c ≫ d) (x : F.obj X) : F.map b (F.map a x) = F.map d (F.map c x) := by
   rw [← Functor.map_comp_apply, h, Functor.map_comp_apply]
 
 /-- A composite of two maps of a functor to types is the identity on an element when the
 composite of the morphisms is the identity. -/
-theorem _root_.CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id {C : Type*}
+theorem _root_.Stacks.CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id {C : Type*}
     [Category* C] (F : C ⥤ Type w) {X X' : C} {a : X ⟶ X'} {b : X' ⟶ X} (h : a ≫ b = 𝟙 X)
     (x : F.obj X) : F.map b (F.map a x) = x := by
   rw [← Functor.map_comp_apply, h, Functor.map_id_apply]
@@ -283,7 +285,7 @@ def spacePointsOverTotalProjIso (hR : IsAlgebraicSpace B S hS (totalPresheaf R))
         change y = testPoint T.unop at hy
         subst hy
         refine Subtype.ext (Sigma.ext rfl (heq_of_eq ?_))
-        exact FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+        exact CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
           (by
             apply Quiver.Hom.unop_inj
             exact CostructuredArrow.hom_ext _ _ (by
@@ -291,7 +293,7 @@ def spacePointsOverTotalProjIso (hR : IsAlgebraicSpace B S hS (totalPresheaf R))
               simp)) r
       right_inv := by
         intro r
-        exact FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+        exact CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
           (by
             apply Quiver.Hom.unop_inj
             exact CostructuredArrow.hom_ext _ _ (by
@@ -303,7 +305,7 @@ def spacePointsOverTotalProjIso (hR : IsAlgebraicSpace B S hS (totalPresheaf R))
       obtain ⟨⟨y, r⟩, hy⟩ := x
       change y = testPoint T.unop at hy
       subst hy
-      exact FunctorToTypes.map_map_eq_of_comp_eq R (by
+      exact CategoryTheory.FunctorToTypes.map_map_eq_of_comp_eq R (by
         apply Quiver.Hom.unop_inj
         exact CostructuredArrow.hom_ext _ _ (by
               change ((𝟙 _ : _ ⟶ _) ≫ 𝟙 _) ≫ g.unop.left = g.unop.left ≫ 𝟙 _ ≫ 𝟙 _
@@ -416,15 +418,15 @@ theorem isPullback_totalPresheafRestrict :
     have h₃ := eq_of_heq (Sigma.mk.inj_iff.1 h₁).2
     refine Sigma.ext rfl (heq_of_eq ?_)
     have h₄ := congrArg (R.map (pointTestSchemeMapIso V T.unop v₁).inv.op) h₃
-    exact (FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+    exact (CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
         (pointTestSchemeMapIso V T.unop v₁).op.hom_inv_id r₁).symm.trans
-      (h₄.trans (FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+      (h₄.trans (CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
         (pointTestSchemeMapIso V T.unop v₁).op.hom_inv_id r₂))
   · rintro ⟨y, r⟩ v h
     change y = V.hom.hom.app T v at h
     subst h
     refine ⟨⟨v, R.map (pointTestSchemeMapIso V T.unop v).inv.op r⟩, ?_, rfl⟩
-    exact Sigma.ext rfl (heq_of_eq (FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+    exact Sigma.ext rfl (heq_of_eq (CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
       (pointTestSchemeMapIso V T.unop v).op.inv_hom_id r))
 
 end Restrict
@@ -432,3 +434,4 @@ end Restrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

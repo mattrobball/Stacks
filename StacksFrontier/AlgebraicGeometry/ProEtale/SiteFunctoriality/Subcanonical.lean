@@ -45,13 +45,15 @@ For the affine small site the dense-subsite property does the work directly.
 * [Stacks Project, Tag 098Z](https://stacks.math.columbia.edu/tag/098Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 098Z "small pro-étale site"
   AlgebraicGeometry.Scheme.ProEt.instSubcanonicalTopology
@@ -63,24 +65,24 @@ add_to_sga "3 IV 4.5.3" CategoryTheory.GrothendieckTopology.subcanonical_over
 @[stacks 098Z "big pro-étale site"]
 public instance bigProetale_subcanonical (B : BigProetaleSite.{u}) :
     B.topology.Subcanonical := by
-  let Q := Scheme.proetalePrecoverage.comap B.inclusion
+  let Q := AlgebraicGeometry.Scheme.proetalePrecoverage.comap B.inclusion
   let : Q.PullbacksPreservedBy B.inclusion := by
     dsimp [Q]; infer_instance
-  let : B.inclusion.IsContinuous B.topology Scheme.proetaleTopology := by
+  let : B.inclusion.IsContinuous B.topology AlgebraicGeometry.Scheme.proetaleTopology := by
     have htop : B.topology = Q.toGrothendieck := by
       change B.precoverage.toGrothendieck = _
       rw [B.precoverage_eq_comap]
     rw [htop]
     exact Functor.isContinuous_toGrothendieck_of_pullbacksPreservedBy
-      (F := B.inclusion) (J := Q) (K := Scheme.proetalePrecoverage)
+      (F := B.inclusion) (J := Q) (K := AlgebraicGeometry.Scheme.proetalePrecoverage)
       (by intro X R hR; exact hR)
   exact GrothendieckTopology.subcanonical_of_full_of_faithful B.inclusion
-    B.topology Scheme.proetaleTopology
+    B.topology AlgebraicGeometry.Scheme.proetaleTopology
 
 /-- A covering family of a subcategory of the slice generates a covering sieve of the slice:
 the family's image under the forgetful functor to schemes is a covering of the chosen big site,
 and covering sieves of the slice are exactly those whose image is one. -/
-private theorem sieve_generate_map_mem_topology {B : BigProetaleSite.{u}} {S : Scheme.{u}}
+private theorem sieve_generate_map_mem_topology {B : BigProetaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {A : Type*} [Category A] (F : A ⥤ BigProetaleOver B S hS) {U : A}
     (E : PreZeroHypercover.{u + 1} U)
     (hC : B.covering ⟨(F.obj U).left, (E.map F).map (BigProetaleOver.forget B S hS)⟩) :
@@ -103,7 +105,7 @@ private theorem sieve_generate_map_mem_topology {B : BigProetaleSite.{u}} {S : S
 carrying its coverings to covering sieves of the slice, has subcanonical generated topology:
 the slice is subcanonical, the two generation steps preserve that, and the comparison with the
 comapped topology is an inequality in the one direction that `Subcanonical.of_le` needs. -/
-private theorem subcanonical_of_fullyFaithful_over {B : BigProetaleSite.{u}} {S : Scheme.{u}}
+private theorem subcanonical_of_fullyFaithful_over {B : BigProetaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {A : Type*} [Category A] [HasPullbacks A]
     (F : A ⥤ BigProetaleOver B S hS) [F.Full] [F.Faithful]
     [PreservesLimitsOfShape WalkingCospan (F ⋙ BigProetaleOver.toScheme B S hS)]
@@ -143,7 +145,7 @@ private theorem subcanonical_of_fullyFaithful_over {B : BigProetaleSite.{u}} {S 
 /-- The small pro-étale site inside a chosen big site is subcanonical. -/
 @[stacks 098Z "small pro-étale site in a chosen big site"]
 public instance smallProetale_subcanonical (B : BigProetaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (SmallProetale.topology B S hS).Subcanonical := by
   let : HasPullbacks (SmallProetale B S hS) := smallProetale_hasPullbacks B S hS
   let : PreservesLimitsOfShape WalkingCospan
@@ -158,11 +160,11 @@ public instance smallProetale_subcanonical (B : BigProetaleSite.{u})
 
 /-- The affine small pro-étale site is subcanonical. -/
 @[stacks 098Z "affine small pro-étale site"]
-public instance smallAffineProetale_subcanonical (S : Scheme.{u}) :
+public instance smallAffineProetale_subcanonical (S : AlgebraicGeometry.Scheme.{u}) :
     (AffineProetale.topology S).Subcanonical := by
   let F := AffineProetale.inclusion S
   let J := AffineProetale.topology S
-  let K := Scheme.ProEt.topology S
+  let K := AlgebraicGeometry.Scheme.ProEt.topology S
   let : F.IsDenseSubsite J K := affineInclusion_isDenseSubsite S
   exact GrothendieckTopology.subcanonical_of_full_of_faithful F J K
 
@@ -170,7 +172,7 @@ public instance smallAffineProetale_subcanonical (S : Scheme.{u}) :
 subcanonical site. -/
 @[stacks 098Z "affine big pro-étale site over a scheme"]
 public instance bigAffineProetale_subcanonical (B : BigProetaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigAffineProetale.topology B S hS).Subcanonical := by
   let : HasPullbacks (BigAffineProetale B S hS) := bigAffineProetale_hasPullbacks B S hS
   let : PreservesLimitsOfShape WalkingCospan
@@ -186,3 +188,4 @@ public instance bigAffineProetale_subcanonical (B : BigProetaleSite.{u})
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

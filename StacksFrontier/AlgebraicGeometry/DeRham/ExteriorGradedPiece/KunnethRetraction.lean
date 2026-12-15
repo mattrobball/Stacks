@@ -10,9 +10,10 @@ summand, its descent to `⋀ⁿT.X₂/F^{k+1}⋀ⁿT.X₂`, and the consequence 
 the graded piece is an isomorphism as soon as the sequence splits.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 attribute [local instance] SheafOfModules.monoidalSheaves
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
@@ -21,11 +22,12 @@ attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open MonoidalCategory
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
   (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
@@ -33,7 +35,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 section Splitting
 
 variable {T : ShortComplex
-    (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
+    (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
   (AF₁ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₁)
   (AG₃ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₃)
   (A₂ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₂)
@@ -47,14 +49,14 @@ abelian file. With `Stacks.Nat.finite_subtype_add_eq` this is what makes the Kü
 indexed by the antidiagonal, a biproduct — and so gives it projections. -/
 local instance hasFiniteBiproductsSheaves :
     HasFiniteBiproducts
-      (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+      (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   Limits.HasFiniteBiproducts.of_hasFiniteProducts
 
 /-- **The Künneth decomposition of `⋀ⁿT.X₂` along a splitting**, as an isomorphism out of the
 coproduct of the summands `⋀^pT.X₁ ⊗ ⋀^qT.X₃`. -/
 noncomputable def exteriorPowerProdIsoOfSplitting (sp : T.Splitting) (n : ℕ) :
     (∐ exteriorPowerProdSummand AF₁ AG₃ n) ≅ A₂.exteriorPower n :=
-  haveI := _root_.SheafOfModules.isIso_exteriorPowerProdHom AF₁ AG₃ A₂ T.f sp.r sp.s T.g
+  haveI := isIso_exteriorPowerProdHom AF₁ AG₃ A₂ T.f sp.r sp.s T.g
     sp.f_r sp.s_g T.zero sp.s_r sp.id n
   asIso (exteriorPowerProdHom AF₁ AG₃ A₂ T.f sp.s n)
 
@@ -182,8 +184,8 @@ by the map induced in degree `d'`. This is what reconciles the two spellings `((
 and `((1 + m : ℕ) : ℤ)` of the complementary degree, the first being the one
 [Stacks, Tag 01CJ] is stated at and the second the one the wedge filtration is. -/
 theorem pieceMap_comp_eqToHom
-    {M N : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-    {B D : GradedAlgebra.{u, u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {M N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {B D : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     {ιB : M ⟶ B.piece 1} {ιD : N ⟶ D.piece 1} (hB : GradedAlgebra.IsExteriorAlgebra B ιB)
     (hD : GradedAlgebra.IsExteriorAlgebra D ιD) (f : M ⟶ N) (d d' : ℤ) (hd : d = d') :
     hB.pieceMap hD f d ≫ eqToHom (congrArg D.piece hd) =
@@ -197,7 +199,7 @@ indexed by the lifted antidiagonal — is. The generic instance is instantiated 
 the concrete site the search for it does not succeed in this import closure; the same is done in
 `Stacks.SheafOfModules.TopWedge.preservesColimit_parallelPair_tensorLeftFunctor`. -/
 local instance preservesColimit_discrete_tensorLeftFunctor (r : ℕ) {I : Type u}
-    (Q : I → SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+    (Q : I → SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
     PreservesColimit (Discrete.functor Q)
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (AF₁.exteriorPower r)) := by
   have : Limits.PreservesColimitsOfSize.{u, u}
@@ -483,3 +485,4 @@ end Splitting
 end SheafOfModules
 
 end
+end Stacks

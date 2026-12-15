@@ -62,6 +62,7 @@ intermediate step of a proof is not a statement of the source.
   `StacksFrontier.AlgebraicGeometry.MoreMorphisms.GenericFibre.ClearDenominators`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPolynomial
@@ -139,3 +140,4 @@ theorem not_forall_isPrime_span_of_map_eq_C_mul :
 end AlgebraicGeometry.GenericFibre
 
 end
+end Stacks

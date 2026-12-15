@@ -43,9 +43,10 @@ of the target linear-Hom module by the range of precomposition with this differe
 * [Stacks Project, Tag 0GPU](https://stacks.math.columbia.edu/tag/0GPU)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -64,7 +65,7 @@ private theorem extOneComparisonAux
     {A : Type uA} {B : Type uB} {ι : Type uι} {N : Type uN}
     [CommRing A] [CommRing B] [Algebra A B]
     (P : Algebra.Generators A B ι) [AddCommGroup N] [Module B N] :
-    Nonempty (DerivedCategory.Ext
+    Nonempty (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.Q :
             CochainComplex (ModuleCat.{max uA uB uι uN} B) ℤ ⥤ _).obj
           (CochainComplex.mappingCone
@@ -88,7 +89,7 @@ public theorem extOneComparisonAux_exists
     {A : Type uA} {B : Type uB} {ι : Type uι} {N : Type uN}
     [CommRing A] [CommRing B] [Algebra A B]
     (P : Algebra.Generators A B ι) [AddCommGroup N] [Module B N] : Nonempty (
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.Q :
             CochainComplex (ModuleCat.{max uA uB uι uN} B) ℤ ⥤ _).obj
           (CochainComplex.mappingCone
@@ -121,7 +122,7 @@ public noncomputable def extOne_naiveCotangentComplex_addEquiv_cokernel
     {A : Type uA} {B : Type uB} {ι : Type uι} {N : Type uN}
     [CommRing A] [CommRing B] [Algebra A B]
     (P : Algebra.Generators A B ι) [AddCommGroup N] [Module B N] :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.Q :
             CochainComplex (ModuleCat.{max uA uB uι uN} B) ℤ ⥤ _).obj
           (CochainComplex.mappingCone
@@ -146,7 +147,7 @@ public noncomputable def conormalHomExtClass
     [CommRing A] [CommRing B] [Algebra A B]
     (P : Algebra.Generators A B ι) [AddCommGroup N] [Module B N]
     (f : P.toExtension.Cotangent →ₗ[B] N) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.Q :
             CochainComplex (ModuleCat.{max uA uB uι uN} B) ℤ ⥤ _).obj
           (CochainComplex.mappingCone
@@ -259,3 +260,4 @@ end
 
 end NaiveCotangent
 end
+end Stacks

@@ -117,8 +117,8 @@ namespace AlgebraicGeometry
 regular: on an affine open of the source the sections form a smooth algebra over the global
 sections of the base, which is a regular ring, and a smooth algebra over a regular ring is
 regular. -/
-theorem isRegular_of_smooth_over_regular {R : Type u} [CommRing R] [IsRegularRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [Smooth f] : IsRegular X := by
+theorem _root_.Stacks.AlgebraicGeometry.isRegular_of_smooth_over_regular {R : Type u} [CommRing R] [IsRegularRing R]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [Smooth f] : Stacks.AlgebraicGeometry.IsRegular X := by
   intro x
   obtain ⟨U, hxU⟩ : ∃ U : X.affineOpens, x ∈ U.val := by
     rw [← Opens.mem_iSup, iSup_affineOpens_eq_top]
@@ -130,17 +130,17 @@ theorem isRegular_of_smooth_over_regular {R : Type u} [CommRing R] [IsRegularRin
   let : Algebra Γ(Spec (.of R), ⊤) Γ(X, U.val) := φ.toAlgebra
   let : Algebra.Smooth Γ(Spec (.of R), ⊤) Γ(X, U.val) :=
     (f.smooth_appLE (isAffineOpen_top _) U.property le_top).toAlgebra
-  exact Algebra.isRegularRing_of_smooth Γ(Spec (.of R), ⊤) Γ(X, U.val)
+  exact Stacks.Algebra.isRegularRing_of_smooth Γ(Spec (.of R), ⊤) Γ(X, U.val)
 
 /-- **Stacks Project, Tag 0B9D.** A scheme smooth of relative dimension `n` over a field has
 topological Krull dimension `n` at every point: the structure morphism has a single fibre,
 which is the scheme itself, and the fibre dimension of a morphism smooth of relative dimension
 `n` is `n` at every point. -/
-theorem topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field
     {k : Type u} [Field k] {Y : Scheme.{u}} (n : ℕ) (p : Y ⟶ Spec (.of k))
     [SmoothOfRelativeDimension n p] (y : Y) :
-    topologicalKrullDimAt Y y = (n : WithBot ℕ∞) := by
-  have hfiber := fiberDimensionAt_eq_of_smoothOfRelativeDimension p n y
+    Stacks.topologicalKrullDimAt Y y = (n : WithBot ℕ∞) := by
+  have hfiber := Stacks.AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension p n y
   have hpre : p ⁻¹' {p y} = Set.univ := by
     ext z
     change p z = p y ↔ True
@@ -150,20 +150,20 @@ theorem topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field
   have he : e (p.asFiber y) = y := by
     simp [e, Scheme.Hom.asFiber]
     rfl
-  have hdim : topologicalKrullDimAt (p.fiber (p y)) (p.asFiber y) =
-      topologicalKrullDimAt Y y := by
-    simpa only [he] using topologicalKrullDimAt_eq_of_homeomorph e (p.asFiber y)
+  have hdim : Stacks.topologicalKrullDimAt (p.fiber (p y)) (p.asFiber y) =
+      Stacks.topologicalKrullDimAt Y y := by
+    simpa only [he] using Stacks.topologicalKrullDimAt_eq_of_homeomorph e (p.asFiber y)
   rw [← hdim, hfiber]
 
 /-- A nonempty scheme smooth of relative dimension `n` over a field has topological Krull
 dimension `n`: its dimension at every point is `n`. -/
-theorem topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
     {k : Type u} [Field k] {Y : Scheme.{u}} [Nonempty Y] (n : ℕ) (p : Y ⟶ Spec (.of k))
     [SmoothOfRelativeDimension n p] : topologicalKrullDim Y = (n : WithBot ℕ∞) := by
-  have hloc (y : Y) : localKrullDim Y y = (n : WithBot ℕ∞) := by
-    rw [← topologicalKrullDimAt_eq_localKrullDim]
-    exact topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field n p y
-  rw [topologicalKrullDim_eq_iSup_localKrullDim, iSup_congr hloc, iSup_const]
+  have hloc (y : Y) : Stacks.TopologicalSpace.localKrullDim Y y = (n : WithBot ℕ∞) := by
+    rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
+    exact Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field n p y
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim, iSup_congr hloc, iSup_const]
 
 end AlgebraicGeometry
 
@@ -196,7 +196,7 @@ theorem relativeDimension_genericPoint_of_smoothOfRelativeDimension {k : Type u}
     relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint Y) = (n : ℤ) :=
   let : Smooth p := SmoothOfRelativeDimension.smooth n p
   relativeDimension_fieldChowSituation_genericPoint p
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field n p)
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field n p)
 
 /-- The dimension of the generic point of an integral scheme-theoretic fibre of a morphism
 smooth of relative dimension `r` is `r`: the fibre is smooth of relative dimension `r` over the
@@ -216,10 +216,10 @@ theorem fiberPointDimension_genericPoint_of_smoothOfRelativeDimension {X S : Sch
 scheme is a coproduct of integral schemes, and connectedness forces the index set of that
 coproduct to be a singleton. -/
 theorem isIntegral_of_connectedSpace_of_isNormal {Y : Scheme.{u}} [IsLocallyNoetherian Y]
-    [IsNormal Y] [ConnectedSpace Y] : IsIntegral Y := by
+    [AlgebraicGeometry.IsNormal Y] [ConnectedSpace Y] : AlgebraicGeometry.IsIntegral Y := by
   classical
-  obtain ⟨ι, Z, -, hZint, ⟨e⟩⟩ := (isNormal_iff_exists_iso_coproduct_integral_normal Y).mp
-    (inferInstance : IsNormal Y)
+  obtain ⟨ι, Z, -, hZint, ⟨e⟩⟩ := (AlgebraicGeometry.isNormal_iff_exists_iso_coproduct_integral_normal Y).mp
+    (inferInstance : AlgebraicGeometry.IsNormal Y)
   let h : Y ≃ₜ (Σ i, Z i) := e.hom.homeomorph.trans (sigmaMk Z).symm
   have huniv (i : ι) (x : Z i) : (h ⁻¹' Set.range (Sigma.mk i) : Set Y) = Set.univ :=
     (isClopen_iff.mp ⟨isClopen_range_sigmaMk.1.preimage h.continuous,
@@ -250,8 +250,8 @@ Noetherian space is locally connected. -/
   sga "3 X 6.2" "partial"]
 theorem isOpen_connectedComponent_of_isLocallyNoetherian {Y : Scheme.{u}}
     [IsLocallyNoetherian Y] (y : Y) : IsOpen (connectedComponent y) :=
-  let _ : LocallyConnectedSpace Y := IsLocallyNoetherianSpace.locallyConnectedSpace _
-    (isLocallyNoetherianSpace_of_isLocallyNoetherian Y)
+  let _ : LocallyConnectedSpace Y := TopologicalSpace.IsLocallyNoetherianSpace.locallyConnectedSpace _
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian Y)
   isOpen_connectedComponent
 
 /-- On a locally Noetherian scheme all of whose open subschemes supported on connected
@@ -262,7 +262,7 @@ component is irreducible and so cannot properly contain an irreducible component
 theorem irreducibleComponent_eq_connectedComponent_of_isIntegral {Y : Scheme.{u}}
     [IsLocallyNoetherian Y] (y : Y)
     (hint : ∀ hopen : IsOpen (connectedComponent y),
-      IsIntegral ((⟨connectedComponent y, hopen⟩ : Y.Opens) : Scheme.{u})) :
+      AlgebraicGeometry.IsIntegral ((⟨connectedComponent y, hopen⟩ : Y.Opens) : Scheme.{u})) :
     irreducibleComponent y = connectedComponent y := by
   have hopen : IsOpen (connectedComponent y) :=
     isOpen_connectedComponent_of_isLocallyNoetherian y
@@ -353,8 +353,8 @@ private theorem mem_supportOfFamily_iff_of_isIntegral_over_dvr {R : Type u} [Com
   let : IsLocallyNoetherian (q.fiber (genericPoint (Spec (.of R)))) :=
     @LocallyOfFiniteType.isLocallyNoetherian _ _
       (q.fiberToSpecResidueField (genericPoint (Spec (.of R)))) hlft inferInstance
-  let : IsNormal (q.fiber (genericPoint (Spec (.of R)))) := isNormal_of_isRegular _
-    (@isRegular_of_smooth_over_field _ inferInstance _
+  let : AlgebraicGeometry.IsNormal (q.fiber (genericPoint (Spec (.of R)))) := AlgebraicGeometry.isNormal_of_isRegular _
+    (@AlgebraicGeometry.isRegular_of_smooth_over_field _ inferInstance _
       (q.fiberToSpecResidueField (genericPoint (Spec (.of R)))) hsm)
   let : AlgebraicGeometry.IsIntegral (q.fiber (genericPoint (Spec (.of R)))) :=
     isIntegral_of_connectedSpace_of_isNormal
@@ -511,8 +511,8 @@ private theorem mem_supportOfFamily_iff_of_specializes_over_dvr {R : Type u} [Co
   let : LocallyOfFiniteType (V.ι ≫ p) := inferInstance
   let : IsLocallyNoetherian (V : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (V.ι ≫ p)
-  let : IsNormal (V : Scheme.{u}) :=
-    isNormal_of_isRegular _ (isRegular_of_smooth_over_regular (V.ι ≫ p))
+  let : AlgebraicGeometry.IsNormal (V : Scheme.{u}) :=
+    AlgebraicGeometry.isNormal_of_isRegular _ (AlgebraicGeometry.isRegular_of_smooth_over_regular (V.ι ≫ p))
   let : AlgebraicGeometry.IsIntegral (V : Scheme.{u}) :=
     isIntegral_of_connectedSpace_of_isNormal
   have hbV : b ∈ Set.range (V.ι : (V : Scheme.{u}) ⟶ Y).base := by
@@ -550,7 +550,7 @@ theorem isClopen_supportOfFamily_of_smoothOfRelativeDimension {X S : Scheme.{u}}
   have hcomm : h ≫ f =
       (𝟙 (Spec (.of R) : Scheme.{u}) : (Spec (.of R) : Scheme.{u}) ⟶ _) ≫ g := by
     rw [hgf, Category.id_comp]
-  obtain ⟨l, hl₁, hl₂⟩ : ∃ l : (Spec (.of R) : Scheme.{u}) ⟶ (pullback f g : Scheme.{u}),
+  obtain ⟨l, hl₁, hl₂⟩ : ∃ l : (Spec (.of R) : Scheme.{u}) ⟶ (Limits.pullback f g : Scheme.{u}),
       (∀ t, pullback.fst f g (l t) = h t) ∧ ∀ t, pullback.snd f g (l t) = t := by
     refine ⟨pullback.lift h (𝟙 _) hcomm, fun t ↦ ?_, fun t ↦ ?_⟩
     · rw [← Scheme.Hom.comp_apply, pullback.lift_fst]

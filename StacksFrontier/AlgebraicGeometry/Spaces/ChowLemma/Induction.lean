@@ -91,9 +91,10 @@ properness of the cover itself.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Morphisms
 
 universe u
@@ -126,7 +127,7 @@ theorem hasChowSchemeCover_of_isEmpty_points
   have hui : UniversallyInjective B (Spec A) hA c := by
     intro Y' _ g a _ _
     exact hWempty.elim
-      (pointsMap B (Spec A) hA (pullback g c) (pullback.snd g c) a)
+      (pointsMap B (Spec A) hA (Limits.pullback g c) (pullback.snd g c) a)
   have hiso : IsIso c :=
     isIso_of_isEtale_of_universallyInjective_of_isSurjective B (Spec A) hA
       (isAlgebraicSpace_yoneda B (Spec A) hA Wch) X.property c hc hui hcs
@@ -325,3 +326,4 @@ theorem chowLemmaForSpaces (B : BigFppfSite.{u}) : ChowLemmaForSpaces B :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -25,6 +25,7 @@ respectively trivial and the corresponding properties of `P` and `α`.
 * `AlgebraicGeometry.Space.approximationHolds_of_eds`: the statement of Stacks 08HL.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -35,11 +36,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -49,12 +51,12 @@ attribute [local instance] etaleModulePullback_additive
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance (priority := high) hasPullback_presheaf_ApproximationQcqsSquare
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
@@ -120,8 +122,8 @@ theorem approximationHolds_of_eds (T : Set (points B S hS W.obj))
     (isEtale_edsOpenHom B S hS hsq)
   let LV := etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
     (isEtale_edsEtaleHom B S hS hsq)
-  let adjS := (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-    (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
+  let adjS := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+    (isEtale_edsEtaleHom B S hS hsq)))
   let Q := (edsDerivedShriekEtale B S hS hsq).obj P
   have hunit : IsIso (adjS.unit.app P) := isIso_derivedUnit_edsEtale_of_isZero_restrict B S hS hsq
     P ((forall_isZero_restrict_homology_iff B S hS hsq P).2 hP0)
@@ -137,13 +139,13 @@ theorem approximationHolds_of_eds (T : Set (points B S hS W.obj))
     fun i hi => isZero_restrictOpen_of_supportOfSheaf_subset B S hS hsq T hT _ (hsupp i hi)
   have hQUi : ∀ i : ℤ, IsZero (LU.obj ((DerivedCategory.homologyFunctor _ i).obj Q)) := fun i =>
     ((DerivedCategory.homologyFunctor _ i).map_isZero hQU).of_iso
-      ((LU.mapDerivedCategoryHomologyIso i).app Q).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso LU i)).app Q).symm
   have hVmap : ∀ i : ℤ, LV.map ((DerivedCategory.homologyFunctor _ i).map β) =
-      ((LV.mapDerivedCategoryHomologyIso i).app Q).inv ≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso LV i)).app Q).inv ≫
         (DerivedCategory.homologyFunctor _ i).map (eV.inv ≫ α') ≫
-          ((LV.mapDerivedCategoryHomologyIso i).app E.obj).hom := fun i => by
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso LV i)).app E.obj).hom := fun i => by
     rw [← hβ, Iso.inv_hom_id_assoc]
-    exact (NatIso.naturality_1 (LV.mapDerivedCategoryHomologyIso i) β).symm
+    exact (NatIso.naturality_1 ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso LV i)) β).symm
   refine ⟨Q, ?_, fun i => ?_, β, fun i hi => ?_, ?_⟩
   · refine isPerfect_of_forall_isPerfect_etaleRestrict B S hS
       (fun b : Bool => if b then edsOpen B S hS hsq else edsEtale B S hS hsq)
@@ -167,7 +169,7 @@ theorem approximationHolds_of_eds (T : Set (points B S hS W.obj))
       exact Set.empty_subset _
     · let e : LV.obj ((DerivedCategory.homologyFunctor _ i).obj Q) ≅
           (DerivedCategory.homologyFunctor _ i).obj P :=
-        ((LV.mapDerivedCategoryHomologyIso i).app Q).symm ≪≫
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso LV i)).app Q).symm ≪≫
           (DerivedCategory.homologyFunctor _ i).mapIso eV.symm
       have key : ∀ {F G : Sheaf (SmallEtale.topology B S hS V) AddCommGrpCat.{u}} (e : F ≅ G),
           supportOfSheaf B S hS V F ⊆ supportOfSheaf B S hS V G := fun e =>
@@ -186,3 +188,4 @@ theorem approximationHolds_of_eds (T : Set (points B S hS W.obj))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

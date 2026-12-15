@@ -370,7 +370,7 @@ of `Rf_* ⋙ Rπ_{G,*}` as a right derived functor, shown invertible by
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.preservesFiniteColimits_pushforwardModules_projectionRingedToposHom
+  Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_pushforwardModules_projectionRingedToposHom
 
 @[expose] public noncomputable section
 
@@ -411,8 +411,8 @@ universe w w' w₂ w₃ v u v' u' v₂ u₂ v₃ u₃ dX dY dY₂ dZ
 
 section Composite
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u₃, v₃, w₃}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u₃, v₃, w₃}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w₃})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -428,11 +428,11 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w₃}]
   [HasDerivedCategory.{dX} X.Modules] [HasDerivedCategory.{dY} Y.Modules]
   [HasDerivedCategory.{dZ} Z.Modules]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z)
   (Rf : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
   (Rg : DerivedCategory Y.Modules ⥤ DerivedCategory Z.Modules)
-  (αf : pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
-  (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
+  (αf : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
+  (αg : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
 
 /-- **Stacks 093Y as a property of a morphism of ringed topoi**: degreewise direct image of
 complexes of sheaves of modules along `f` carries K-injective complexes of `𝒪_C`-modules to
@@ -444,10 +444,10 @@ also pins the additivity instance that `CategoryTheory.Functor.mapHomologicalCom
 `AlgebraicGeometry.RingedToposHom.pushforwardModules_additive` is found by instance search here,
 where the two ringed topoi are variables, but not at every concrete pair of ringed topoi, and
 `CategoryTheory.Functor.Additive` is a `Prop`, so pinning it loses nothing. -/
-def PreservesKInjectiveModules (f : RingedToposHom X Y) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.PreservesKInjectiveModules (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) : Prop :=
   ∀ I : CochainComplex X.Modules ℤ, I.IsKInjective →
     CochainComplex.IsKInjective
-      (((pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
+      (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
 
 /-- **The condition the composition criterion actually uses**: the unit of `Rg` is invertible
 at the degreewise direct image along `f` of every K-injective complex of `𝒪_C`-modules.
@@ -460,11 +460,11 @@ the unit of `Rg` is an isomorphism — in particular when `g` has exact degreewi
 and `Rg` is `derivedPushforwardOfExact g`. Splitting the two off from the criterion is what
 lets the second leg of a square with an exact second morphism carry no hypothesis on its
 first. -/
-def PushforwardComputesDerived (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z)
     (Rg : DerivedCategory Y.Modules ⥤ DerivedCategory Z.Modules)
-    (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg) : Prop :=
+    (αg : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg) : Prop :=
   ∀ I : CochainComplex X.Modules ℤ, I.IsKInjective →
-    IsIso (αg.app (((pushforwardModules f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+    IsIso (αg.app (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)))
 
 omit [Z.J.HasSheafCompose (forget AddCommGrpCat.{w₃})] [HasDerivedCategory.{dX} X.Modules] in
@@ -472,21 +472,21 @@ omit [Z.J.HasSheafCompose (forget AddCommGrpCat.{w₃})] [HasDerivedCategory.{dX
 K-injectivity, then the unit of any right derived functor `Rg` is invertible at the direct
 image of a K-injective complex, by
 `Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective`. -/
-theorem pushforwardComputesDerived_of_preservesKInjectiveModules
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardComputesDerived_of_preservesKInjectiveModules
     [IsGrothendieckAbelian.{w'} Y.Modules]
     [Rg.IsRightDerivedFunctor αg (HomotopyCategory.quasiIso Y.Modules (ComplexShape.up ℤ))]
-    (hf : PreservesKInjectiveModules f) :
-    PushforwardComputesDerived f g Rg αg := fun I hI ↦
+    (hf : Stacks.AlgebraicGeometry.RingedToposHom.PreservesKInjectiveModules f) :
+    Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f g Rg αg := fun I hI ↦
   Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective
-    (pushforwardToDerivedCategory g) DerivedCategory.Qh Rg αg _ (hf I hI)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g) DerivedCategory.Qh Rg αg _ (hf I hI)
 
 omit [Z.J.HasSheafCompose (forget AddCommGrpCat.{w₃})] [HasDerivedCategory.{dX} X.Modules] in
 /-- **An invertible unit supplies the condition, with no hypothesis on `f`.** This is the case
 of an exact degreewise direct image along `g`, where
 `isIso_derivedPushforwardOfExactUnit` makes the unit of `derivedPushforwardOfExact g` an
 isomorphism everywhere, so in particular at the direct images of K-injective complexes. -/
-theorem pushforwardComputesDerived_of_isIso [IsIso αg] :
-    PushforwardComputesDerived f g Rg αg := fun _ _ ↦ inferInstance
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardComputesDerived_of_isIso [IsIso αg] :
+    Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f g Rg αg := fun _ _ ↦ inferInstance
 
 /-- `isRightDerivedFunctor_derivedPushforwardCompUnit` with Grothendieck abelianness of the two
 categories of modules supplied as a hypothesis instead of deduced from `UnivLE` between the site
@@ -500,22 +500,22 @@ small étale ringed topos of an algebraic space is
 `Type u` — so `UnivLE` between its site and section universes is false, while its modules are
 Grothendieck abelian all the same, by essential smallness of the site
 (`AlgebraicGeometry.Space.isGrothendieckAbelian_modules`). -/
-theorem isRightDerivedFunctor_comp_of_isGrothendieckAbelian
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_comp_of_isGrothendieckAbelian
     [IsGrothendieckAbelian.{w} X.Modules] [IsGrothendieckAbelian.{w'} Y.Modules]
     [Rf.IsRightDerivedFunctor αf (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
     [Rg.IsRightDerivedFunctor αg (HomotopyCategory.quasiIso Y.Modules (ComplexShape.up ℤ))]
-    (hf : PushforwardComputesDerived f g Rg αg) :
-    (Rf ⋙ Rg).IsRightDerivedFunctor (derivedPushforwardCompUnit f g Rf Rg αf αg)
+    (hf : Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f g Rg αg) :
+    (Rf ⋙ Rg).IsRightDerivedFunctor (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f g Rf Rg αf αg)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) := by
   refine Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_of_isIso_app_isKInjective
     _ _ _ _ fun I hI ↦ ?_
-  have h₂ : IsIso (αg.app (((pushforwardModules f).mapHomotopyCategory
+  have h₂ : IsIso (αg.app (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomotopyCategory
       (ComplexShape.up ℤ)).obj
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) := hf I hI
   have h₃ : IsIso (αf.app ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)) :=
     Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective
-      (pushforwardToDerivedCategory f) DerivedCategory.Qh Rf αf I hI
-  simp only [derivedPushforwardCompUnit, NatTrans.comp_app, Functor.whiskerRight_app,
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f) DerivedCategory.Qh Rf αf I hI
+  simp only [Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app]
   infer_instance
 
@@ -533,28 +533,28 @@ A `def` rather than an `abbrev`: it exists so that the additivity instance that
 topoi are variables, rather than at each concrete pair of ringed topoi, where
 `AlgebraicGeometry.RingedToposHom.pushforwardModules_additive` is not found by instance search.
 See the implementation notes of this file. -/
-def derivedPushforwardOfExact (f : RingedToposHom X Y)
-    [PreservesFiniteColimits (pushforwardModules f)] :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
+    [PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f)] :
     DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules :=
-  have := pushforwardModules_preservesFiniteLimits f
-  (pushforwardModules f).mapDerivedCategory
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_preservesFiniteLimits f
+  (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapDerivedCategory
 
 /-- The canonical unit of `derivedPushforwardOfExact`: the factorization isomorphism of
 `CategoryTheory.Functor.mapDerivedCategory` through the homotopy category, read as a
 transformation out of the degreewise direct image. It is an isomorphism. -/
-def derivedPushforwardOfExactUnit (f : RingedToposHom X Y)
-    [PreservesFiniteColimits (pushforwardModules f)] :
-    pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ derivedPushforwardOfExact f :=
-  have := pushforwardModules_preservesFiniteLimits f
-  (pushforwardModules f).mapDerivedCategoryFactorsh.inv
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExactUnit (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
+    [PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f)] :
+    Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact f :=
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_preservesFiniteLimits f
+  (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapDerivedCategoryFactorsh.inv
 
 /-- The unit of an exact degreewise direct image is invertible: it is the inverse of the
 factorization isomorphism of `mapDerivedCategory`. -/
-private theorem isIso_derivedPushforwardOfExactUnit_aux (f : RingedToposHom X Y)
-    [PreservesFiniteColimits (pushforwardModules f)] :
-    IsIso (derivedPushforwardOfExactUnit f) :=
-  have := pushforwardModules_preservesFiniteLimits f
-  inferInstanceAs (IsIso (pushforwardModules f).mapDerivedCategoryFactorsh.inv)
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPushforwardOfExactUnit_aux (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
+    [PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f)] :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExactUnit f) :=
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_preservesFiniteLimits f
+  inferInstanceAs (IsIso (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapDerivedCategoryFactorsh.inv)
 
 /-- **An exact direct image is its own total right derived functor.** If degreewise direct image
 of sheaves of modules along `f` is exact, then the functor it induces on unbounded derived
@@ -566,12 +566,12 @@ isomorphism outright, hence an isomorphism at every K-injective complex, which b
 `Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_of_isIso_app_isKInjective` is all
 that has to be checked. It is what lets a right derived direct image along an exact morphism be
 read as the degreewise one. -/
-theorem isRightDerivedFunctor_derivedPushforwardOfExactUnit (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_derivedPushforwardOfExactUnit (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [IsGrothendieckAbelian.{w} X.Modules]
-    [PreservesFiniteColimits (pushforwardModules f)] :
-    (derivedPushforwardOfExact f).IsRightDerivedFunctor (derivedPushforwardOfExactUnit f)
+    [PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f)] :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact f).IsRightDerivedFunctor (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExactUnit f)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
-  have := isIso_derivedPushforwardOfExactUnit_aux f
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPushforwardOfExactUnit_aux f
   Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_of_isIso_app_isKInjective
     _ _ _ _ fun _ _ ↦ inferInstance
 
@@ -581,14 +581,14 @@ inverse of the factorization isomorphism of `CategoryTheory.Functor.mapDerivedCa
 Recorded before `derivedPushforwardOfExact` and `derivedPushforwardOfExactUnit` are made
 irreducible, since after that the identification is no longer available to unification. It is
 what `pushforwardComputesDerived_of_isIso` consumes. -/
-theorem isIso_derivedPushforwardOfExactUnit (f : RingedToposHom X Y)
-    [PreservesFiniteColimits (pushforwardModules f)] :
-    IsIso (derivedPushforwardOfExactUnit f) :=
-  isIso_derivedPushforwardOfExactUnit_aux f
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPushforwardOfExactUnit (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
+    [PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f)] :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExactUnit f) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPushforwardOfExactUnit_aux f
 
-attribute [instance] isIso_derivedPushforwardOfExactUnit
+attribute [instance] Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPushforwardOfExactUnit
 
-attribute [irreducible] derivedPushforwardOfExact derivedPushforwardOfExactUnit
+attribute [irreducible] Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExactUnit
 
 end Composite
 
@@ -596,8 +596,8 @@ end Composite
 
 section TwoLegs
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Y₂ : RingedSite.{u₂, v₂, w₂}} {Z : RingedSite.{u₃, v₃, w₃}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Y₂ : Stacks.AlgebraicGeometry.RingedSite.{u₂, v₂, w₂}} {Z : Stacks.AlgebraicGeometry.RingedSite.{u₃, v₃, w₃}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Y₂.J.HasSheafCompose (forget RingCat.{w₂})] [Z.J.HasSheafCompose (forget RingCat.{w₃})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -623,8 +623,8 @@ complexes of modules on the unbounded homotopy category, followed by localizatio
 This is `AlgebraicGeometry.RingedToposHom.TwoIso.pushforwardModulesIso` carried along
 `CategoryTheory.NatTrans.mapHomotopyCategory` and whiskered with the localization
 `DerivedCategory.Qh`. -/
-def TwoIso.pushforwardToDerivedCategoryIso {h h' : RingedToposHom X Z} (t : TwoIso h h') :
-    pushforwardToDerivedCategory h ≅ pushforwardToDerivedCategory h' :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pushforwardToDerivedCategoryIso {h h' : Stacks.AlgebraicGeometry.RingedToposHom X Z} (t : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso h h') :
+    Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory h ≅ Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory h' :=
   Functor.isoWhiskerRight
     { hom := NatTrans.mapHomotopyCategory t.pushforwardModulesIso.hom (ComplexShape.up ℤ)
       inv := NatTrans.mapHomotopyCategory t.pushforwardModulesIso.inv (ComplexShape.up ℤ)
@@ -636,24 +636,24 @@ def TwoIso.pushforwardToDerivedCategoryIso {h h' : RingedToposHom X Z} (t : TwoI
           NatTrans.mapHomotopyCategory_id] }
     DerivedCategory.Qh
 
-variable (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
-  (f' : RingedToposHom X Y₂) (g' : RingedToposHom Y₂ Z)
+variable (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z)
+  (f' : Stacks.AlgebraicGeometry.RingedToposHom X Y₂) (g' : Stacks.AlgebraicGeometry.RingedToposHom Y₂ Z)
   (Rf : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
   (Rg : DerivedCategory Y.Modules ⥤ DerivedCategory Z.Modules)
   (Rf' : DerivedCategory X.Modules ⥤ DerivedCategory Y₂.Modules)
   (Rg' : DerivedCategory Y₂.Modules ⥤ DerivedCategory Z.Modules)
-  (αf : pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
-  (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
-  (αf' : pushforwardToDerivedCategory f' ⟶ DerivedCategory.Qh ⋙ Rf')
-  (αg' : pushforwardToDerivedCategory g' ⟶ DerivedCategory.Qh ⋙ Rg')
-  (t : TwoIso (g.comp f) (g'.comp f'))
+  (αf : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
+  (αg : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
+  (αf' : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f' ⟶ DerivedCategory.Qh ⋙ Rf')
+  (αg' : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g' ⟶ DerivedCategory.Qh ⋙ Rg')
+  (t : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f) (g'.comp f'))
 
 /-- The unit of the second composite `Rf'_* ⋙ Rg'_*`, read as a transformation out of the
 degreewise direct image along the *first* composite through the 2-isomorphism of the two
 composites. -/
-def twoLegsUnit :
-    pushforwardToDerivedCategory (g.comp f) ⟶ DerivedCategory.Qh ⋙ (Rf' ⋙ Rg') :=
-  t.pushforwardToDerivedCategoryIso.hom ≫ derivedPushforwardCompUnit f' g' Rf' Rg' αf' αg'
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.twoLegsUnit :
+    Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory (g.comp f) ⟶ DerivedCategory.Qh ⋙ (Rf' ⋙ Rg') :=
+  t.pushforwardToDerivedCategoryIso.hom ≫ Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f' g' Rf' Rg' αf' αg'
 
 variable [IsGrothendieckAbelian.{w} X.Modules] [IsGrothendieckAbelian.{w'} Y.Modules]
   [IsGrothendieckAbelian.{w₂} Y₂.Modules]
@@ -666,13 +666,13 @@ variable [IsGrothendieckAbelian.{w} X.Modules] [IsGrothendieckAbelian.{w'} Y.Mod
 commutative square-shaped diagram of ringed topoi, induced by the universal property of the
 first as a right derived functor of degreewise `(g ∘ f)_*`. The hypothesis is the one of
 `isRightDerivedFunctor_comp_of_isGrothendieckAbelian`, namely `PushforwardComputesDerived`. -/
-def twoLegsComparison (hf : PushforwardComputesDerived f g Rg αg) :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.twoLegsComparison (hf : Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f g Rg αg) :
     (Rf ⋙ Rg) ⟶ (Rf' ⋙ Rg') :=
-  haveI := isRightDerivedFunctor_comp_of_isGrothendieckAbelian
+  haveI := Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_comp_of_isGrothendieckAbelian
     f g Rf Rg αf αg hf
-  (Rf ⋙ Rg).rightDerivedDesc (derivedPushforwardCompUnit f g Rf Rg αf αg)
+  (Rf ⋙ Rg).rightDerivedDesc (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f g Rf Rg αf αg)
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) (Rf' ⋙ Rg')
-    (twoLegsUnit f g f' g' Rf' Rg' αf' αg' t)
+    (Stacks.AlgebraicGeometry.RingedToposHom.twoLegsUnit f g f' g' Rf' Rg' αf' αg' t)
 
 /-- **The two derived composites of a 2-commutative square of ringed topoi agree.** If
 `g ∘ f` and `g' ∘ f'` are 2-isomorphic morphisms of ringed topoi, and if the units of `Rg` and
@@ -689,29 +689,29 @@ composite, by `isRightDerivedFunctor_comp_of_isGrothendieckAbelian`; the
 `Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_comp_of_isIso` they are right
 derived functors of one and the same functor, and the comparison between two right derived
 functors of one functor is invertible. -/
-theorem isIso_twoLegsComparison
-    (hf : PushforwardComputesDerived f g Rg αg)
-    (hf' : PushforwardComputesDerived f' g' Rg' αg') :
-    IsIso (twoLegsComparison f g f' g' Rf Rg Rf' Rg' αf αg αf' αg' t hf) := by
-  have := isRightDerivedFunctor_comp_of_isGrothendieckAbelian
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_twoLegsComparison
+    (hf : Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f g Rg αg)
+    (hf' : Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f' g' Rg' αg') :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.twoLegsComparison f g f' g' Rf Rg Rf' Rg' αf αg αf' αg' t hf) := by
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_comp_of_isGrothendieckAbelian
     f g Rf Rg αf αg hf
-  have := isRightDerivedFunctor_comp_of_isGrothendieckAbelian
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_comp_of_isGrothendieckAbelian
     f' g' Rf' Rg' αf' αg' hf'
   have := Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_comp_of_isIso
     t.pushforwardToDerivedCategoryIso.hom DerivedCategory.Qh (Rf' ⋙ Rg')
-    (derivedPushforwardCompUnit f' g' Rf' Rg' αf' αg')
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f' g' Rf' Rg' αf' αg')
   exact (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc (Rf ⋙ Rg)
-    (derivedPushforwardCompUnit f g Rf Rg αf αg)
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f g Rf Rg αf αg)
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) (Rf' ⋙ Rg')
-    (twoLegsUnit f g f' g' Rf' Rg' αf' αg' t)).mp this
+    (Stacks.AlgebraicGeometry.RingedToposHom.twoLegsUnit f g f' g' Rf' Rg' αf' αg' t)).mp this
 
 /-- **The two derived composites of a 2-commutative square of ringed topoi are isomorphic**,
 by the invertible comparison `twoLegsComparison`. -/
-def twoLegsIso (hf : PushforwardComputesDerived f g Rg αg)
-    (hf' : PushforwardComputesDerived f' g' Rg' αg') :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.twoLegsIso (hf : Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f g Rg αg)
+    (hf' : Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived f' g' Rg' αg') :
     (Rf ⋙ Rg) ≅ (Rf' ⋙ Rg') :=
-  have := isIso_twoLegsComparison f g f' g' Rf Rg Rf' Rg' αf αg αf' αg' t hf hf'
-  asIso (twoLegsComparison f g f' g' Rf Rg Rf' Rg' αf αg αf' αg' t hf)
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isIso_twoLegsComparison f g f' g' Rf Rg Rf' Rg' αf αg αf' αg' t hf hf'
+  asIso (Stacks.AlgebraicGeometry.RingedToposHom.twoLegsComparison f g f' g' Rf Rg Rf' Rg' αf αg αf' αg' t hf)
 
 end TwoLegs
 
@@ -725,20 +725,20 @@ universe u v w v' w' dX dY dF dG
 
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
-attribute [local instance] hasSheafCompose_forget_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
-  (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
-  (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (fStack : 𝒳 ⥤ 𝒴) (hfStack : p.IsFibredOneMorphism q fStack)
+  (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒴 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) (hG : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS G)
+  (eF : Stacks.StacksRepresentableCFG.EquivalenceOver p
+    (Stacks.CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+  (eG : Stacks.StacksRepresentableCFG.EquivalenceOver q
+    (Stacks.CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (fStack : 𝒳 ⥤ 𝒴) (hfStack : (Stacks.CategoryTheory.Functor.IsFibredOneMorphism p q fStack))
 
 /-- **The morphism of algebraic spaces induced by the 1-morphism**, at the spelling in which the
 statement of Stacks 075N below needs it: `AlgebraicGeometry.Space.inducedSpacesHom` for the
@@ -758,8 +758,8 @@ identifies that recipe with the bijection of Stacks 04SW.
 It is named only so that the binders of the statement below — the derived direct image
 `RfSpace`, its unit `αfSpace`, and the square `sq` — can be written through the name rather than
 through the unfolded `ObjectProperty.homMk (natTransOfBasedFunctor …)`. -/
-def inducedAlgebraicSpacesHom : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩ :=
-  inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG fStack hfStack.comp_eq
+def _root_.Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom : (⟨F, hF⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩ :=
+  Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG fStack hfStack.comp_eq
 
 section TwoIso
 
@@ -781,71 +781,71 @@ pushforward formula of Stacks 06W6, the chart correspondence of Stacks 03G8 and 
 of Properties of Spaces 03H7. Its hypotheses are exactly those of Stacks 075N itself — `S`,
 the 1-morphism and the two presentations — together with the right Kan extensions that compute
 the direct image along the 1-morphism. -/
-noncomputable def restrictionRingedSquareInducedAlgebraicSpaces :
-    RingedToposHom.TwoIso
-      (A := FibredSite.associatedRingedTopos B S hS p hp .etale)
-      (B := smallEtaleRingedTopos B S hS ⟨G, hG⟩)
-      (restrictionSquareFibredLeg B S hS G p q hp hq hG eG fStack hfStack)
-      (restrictionSquareSpaceLeg B S hS F G p hp hF hG eF
-        (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)) :=
-  restrictionRingedSquareOfInduced B S hS F G p q hp hq hF hG eF eG fStack hfStack
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.restrictionRingedSquareInducedAlgebraicSpaces :
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso
+      (A := Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale)
+      (B := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩)
+      (Stacks.AlgebraicGeometry.Space.restrictionSquareFibredLeg B S hS G p q hp hq hG eG fStack hfStack)
+      (Stacks.AlgebraicGeometry.Space.restrictionSquareSpaceLeg B S hS F G p hp hF hG eF
+        (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)) :=
+  Stacks.AlgebraicGeometry.Space.restrictionRingedSquareOfInduced B S hS F G p q hp hq hF hG eF eG fStack hfStack
 
 end TwoIso
 
 variable [∀ P : 𝒳ᵒᵖ ⥤ Type u, fStack.op.HasPointwiseRightKanExtension P]
-  [(FibredSite.associatedRingedTopos B S hS p hp .etale).J.HasSheafCompose
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J.HasSheafCompose
     (forget AddCommGrpCat.{u})]
-  [(FibredSite.associatedRingedTopos B S hS q hq .etale).J.HasSheafCompose
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J.HasSheafCompose
     (forget AddCommGrpCat.{u})]
-  [(smallEtaleRingedTopos B S hS ⟨F, hF⟩).J.HasSheafCompose (forget AddCommGrpCat.{u})]
-  [(smallEtaleRingedTopos B S hS ⟨G, hG⟩).J.HasSheafCompose (forget AddCommGrpCat.{u})]
-  [HasSheafify (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}]
-  [HasSheafify (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}]
-  [HasSheafify (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}]
-  [HasSheafify (smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}]
-  [(FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
+  [(Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J.HasSheafCompose (forget AddCommGrpCat.{u})]
+  [(Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J.HasSheafCompose (forget AddCommGrpCat.{u})]
+  [HasSheafify (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}]
+  [HasSheafify (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}]
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
     AddCommGrpCat.{u}]
-  [(FibredSite.associatedRingedTopos B S hS q hq .etale).J.WEqualsLocallyBijective
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J.WEqualsLocallyBijective
     AddCommGrpCat.{u}]
-  [(smallEtaleRingedTopos B S hS ⟨F, hF⟩).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [(smallEtaleRingedTopos B S hS ⟨G, hG⟩).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{dX} (FibredSite.associatedRingedTopos B S hS p hp .etale).Modules]
-  [HasDerivedCategory.{dY} (FibredSite.associatedRingedTopos B S hS q hq .etale).Modules]
-  [HasDerivedCategory.{dF} (smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules]
-  [HasDerivedCategory.{dG} (smallEtaleRingedTopos B S hS ⟨G, hG⟩).Modules]
-  [IsGrothendieckAbelian.{u} (FibredSite.associatedRingedTopos B S hS p hp .etale).Modules]
-  [IsGrothendieckAbelian.{u} (FibredSite.associatedRingedTopos B S hS q hq .etale).Modules]
-  [IsGrothendieckAbelian.{u} (smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules]
-  (Rf : DerivedCategory (FibredSite.associatedRingedTopos B S hS p hp .etale).Modules ⥤
-    DerivedCategory (FibredSite.associatedRingedTopos B S hS q hq .etale).Modules)
-  (RprojG : DerivedCategory (FibredSite.associatedRingedTopos B S hS q hq .etale).Modules ⥤
-    DerivedCategory (smallEtaleRingedTopos B S hS ⟨G, hG⟩).Modules)
-  (RprojF : DerivedCategory (FibredSite.associatedRingedTopos B S hS p hp .etale).Modules ⥤
-    DerivedCategory (smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules)
-  (RfSpace : DerivedCategory (smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules ⥤
-    DerivedCategory (smallEtaleRingedTopos B S hS ⟨G, hG⟩).Modules)
-  (αf : RingedToposHom.pushforwardToDerivedCategory
-      (FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale) ⟶
+  [(Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [(Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [HasDerivedCategory.{dX} (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).Modules]
+  [HasDerivedCategory.{dY} (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).Modules]
+  [HasDerivedCategory.{dF} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules]
+  [HasDerivedCategory.{dG} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).Modules]
+  [IsGrothendieckAbelian.{u} (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).Modules]
+  [IsGrothendieckAbelian.{u} (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).Modules]
+  [IsGrothendieckAbelian.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules]
+  (Rf : DerivedCategory (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).Modules ⥤
+    DerivedCategory (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).Modules)
+  (RprojG : DerivedCategory (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).Modules ⥤
+    DerivedCategory (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).Modules)
+  (RprojF : DerivedCategory (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).Modules ⥤
+    DerivedCategory (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules)
+  (RfSpace : DerivedCategory (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules ⥤
+    DerivedCategory (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).Modules)
+  (αf : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory
+      (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale) ⟶
     DerivedCategory.Qh ⋙ Rf)
-  (αprojG : RingedToposHom.pushforwardToDerivedCategory
-      (projectionRingedToposHom B S hS G q hq hG eG) ⟶ DerivedCategory.Qh ⋙ RprojG)
-  (αprojF : RingedToposHom.pushforwardToDerivedCategory
-      (projectionRingedToposHom B S hS F p hp hF eF) ⟶ DerivedCategory.Qh ⋙ RprojF)
-  (αfSpace : RingedToposHom.pushforwardToDerivedCategory
-      (smallEtaleRingedToposHom B S hS
-        (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)) ⟶
+  (αprojG : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG) ⟶ DerivedCategory.Qh ⋙ RprojG)
+  (αprojF : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF) ⟶ DerivedCategory.Qh ⋙ RprojF)
+  (αfSpace : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+        (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)) ⟶
     DerivedCategory.Qh ⋙ RfSpace)
   [Rf.IsRightDerivedFunctor αf (HomotopyCategory.quasiIso
-    (FibredSite.associatedRingedTopos B S hS p hp .etale).Modules (ComplexShape.up ℤ))]
+    (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).Modules (ComplexShape.up ℤ))]
   [RprojG.IsRightDerivedFunctor αprojG (HomotopyCategory.quasiIso
-    (FibredSite.associatedRingedTopos B S hS q hq .etale).Modules (ComplexShape.up ℤ))]
+    (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).Modules (ComplexShape.up ℤ))]
   [RprojF.IsRightDerivedFunctor αprojF (HomotopyCategory.quasiIso
-    (FibredSite.associatedRingedTopos B S hS p hp .etale).Modules (ComplexShape.up ℤ))]
+    (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).Modules (ComplexShape.up ℤ))]
   [RfSpace.IsRightDerivedFunctor αfSpace (HomotopyCategory.quasiIso
-    (smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules (ComplexShape.up ℤ))]
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules (ComplexShape.up ℤ))]
 
 omit [∀ P : 𝒳ᵒᵖ ⥤ Type u, fStack.op.HasPointwiseRightKanExtension P]
-  [HasDerivedCategory.{dX} (FibredSite.associatedRingedTopos B S hS p hp .etale).Modules] in
+  [HasDerivedCategory.{dX} (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).Modules] in
 open Stacks.Cohomology.DerivedPushforwardCompositionOfToposHom
   (isIso_app_pushforwardMapHomotopy_of_isKInjective) in
 /-- **The condition the composition criterion consumes, discharged at the second leg of the
@@ -865,20 +865,20 @@ the universe of the sections is not Mathlib's size-restricted instance but
 essentially small outright, and `𝒳` is essentially small because it is representable, which is
 `AlgebraicGeometry.Space.essentiallySmall_of_equivalenceOver` — the same step
 `AlgebraicGeometry.Space.projectionRingedToposHom` itself takes. -/
-theorem pushforwardComputesDerived_smallEtaleRingedToposHom :
-    RingedToposHom.PushforwardComputesDerived
-      (projectionRingedToposHom B S hS F p hp hF eF)
-      (smallEtaleRingedToposHom B S hS
-        (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack))
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardComputesDerived_smallEtaleRingedToposHom :
+    Stacks.AlgebraicGeometry.RingedToposHom.PushforwardComputesDerived
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+        (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack))
       RfSpace αfSpace := by
-  let : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS F p eF
-  let : EssentiallySmall.{u} (FibredSite.associatedRingedTopos B S hS p hp .etale).C :=
-    essentiallySmall_of_equivalenceOver B S hS F p eF
-  let : HasSheafify (FibredSite.associatedRingedTopos B S hS p hp .etale).J (Type u) :=
+  let : EssentiallySmall.{u} 𝒳 := Stacks.AlgebraicGeometry.Space.essentiallySmall_of_equivalenceOver B S hS F p eF
+  let : EssentiallySmall.{u} (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).C :=
+    Stacks.AlgebraicGeometry.Space.essentiallySmall_of_equivalenceOver B S hS F p eF
+  let : HasSheafify (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J (Type u) :=
     hasSheafifyEssentiallySmallSite.{_, _, _, _, u} _ _
-  let : HasSheafify (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J (Type u) :=
+  let : HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J (Type u) :=
     hasSheafifyEssentiallySmallSite.{_, _, _, _, u} _ _
-  let : HasSheafify (smallEtaleRingedTopos B S hS ⟨G, hG⟩).J (Type u) :=
+  let : HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J (Type u) :=
     hasSheafifyEssentiallySmallSite.{_, _, _, _, u} _ _
   exact isIso_app_pushforwardMapHomotopy_of_isKInjective _ _ RfSpace αfSpace
 
@@ -905,25 +905,25 @@ stands in for that on the first leg. It does not survive into
 condition is free and the second leg's is
 `pushforwardComputesDerived_smallEtaleRingedToposHom`. See the implementation notes of this
 file. -/
-theorem isIso_restrictedDerivedDirectImageComparison
-    (hf : RingedToposHom.PreservesKInjectiveModules
-      (FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale)) :
-    IsIso (RingedToposHom.twoLegsComparison
-      (FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale)
-      (projectionRingedToposHom B S hS G q hq hG eG)
-      (projectionRingedToposHom B S hS F p hp hF eF)
-      (smallEtaleRingedToposHom B S hS
-        (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_restrictedDerivedDirectImageComparison
+    (hf : Stacks.AlgebraicGeometry.RingedToposHom.PreservesKInjectiveModules
+      (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale)) :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.twoLegsComparison
+      (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale)
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG)
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+        (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack))
       Rf RprojG RprojF RfSpace αf αprojG αprojF αfSpace
-      (restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
+      (Stacks.AlgebraicGeometry.Space.restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
         fStack hfStack)
-      (RingedToposHom.pushforwardComputesDerived_of_preservesKInjectiveModules _ _ _ _ hf)) :=
-  RingedToposHom.isIso_twoLegsComparison _ _ _ _ Rf RprojG RprojF RfSpace
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardComputesDerived_of_preservesKInjectiveModules _ _ _ _ hf)) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.isIso_twoLegsComparison _ _ _ _ Rf RprojG RprojF RfSpace
     αf αprojG αprojF αfSpace
-    (restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
       fStack hfStack)
-    (RingedToposHom.pushforwardComputesDerived_of_preservesKInjectiveModules _ _ _ _ hf)
-    (pushforwardComputesDerived_smallEtaleRingedToposHom B S hS F G p q hp hF hG eF eG
+    (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardComputesDerived_of_preservesKInjectiveModules _ _ _ _ hf)
+    (Stacks.AlgebraicGeometry.Space.pushforwardComputesDerived_smallEtaleRingedToposHom B S hS F G p q hp hF hG eF eG
       fStack hfStack RfSpace αfSpace)
 
 /-- **Stacks 075N, clause (2).** For a complex `ℱ` of `𝒪_𝒳`-modules, the restriction of `Rf_*ℱ`
@@ -955,37 +955,37 @@ Clause (1), for abelian sheaves, is
 `AlgebraicGeometry.Space.restrictedAbelianDerivedDirectImageIso`, and the two clauses together
 are `AlgebraicGeometry.Space.restrictedTotalDerivedDirectImageIsoClauses`, which carries the
 tag. -/
-def restrictedDerivedDirectImageIso :
-    Rf ⋙ RingedToposHom.derivedPushforwardOfExact
-        (projectionRingedToposHom B S hS G q hq hG eG) ≅
-      RingedToposHom.derivedPushforwardOfExact
-        (projectionRingedToposHom B S hS F p hp hF eF) ⋙ RfSpace :=
-  have := RingedToposHom.isRightDerivedFunctor_derivedPushforwardOfExactUnit
-    (projectionRingedToposHom B S hS G q hq hG eG)
-  have := RingedToposHom.isRightDerivedFunctor_derivedPushforwardOfExactUnit
-    (projectionRingedToposHom B S hS F p hp hF eF)
-  have := RingedToposHom.isIso_derivedPushforwardOfExactUnit
-    (projectionRingedToposHom B S hS G q hq hG eG)
-  RingedToposHom.twoLegsIso
-    (FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale)
-    (projectionRingedToposHom B S hS G q hq hG eG)
-    (projectionRingedToposHom B S hS F p hp hF eF)
-    (smallEtaleRingedToposHom B S hS
-      (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)) Rf
-    (RingedToposHom.derivedPushforwardOfExact
-      (projectionRingedToposHom B S hS G q hq hG eG))
-    (RingedToposHom.derivedPushforwardOfExact
-      (projectionRingedToposHom B S hS F p hp hF eF))
+def _root_.Stacks.AlgebraicGeometry.Space.restrictedDerivedDirectImageIso :
+    Rf ⋙ Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact
+        (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG) ≅
+      Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact
+        (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF) ⋙ RfSpace :=
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_derivedPushforwardOfExactUnit
+    (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG)
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_derivedPushforwardOfExactUnit
+    (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF)
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPushforwardOfExactUnit
+    (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG)
+  Stacks.AlgebraicGeometry.RingedToposHom.twoLegsIso
+    (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale)
+    (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG)
+    (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)) Rf
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG))
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF))
     RfSpace αf
-    (RingedToposHom.derivedPushforwardOfExactUnit
-      (projectionRingedToposHom B S hS G q hq hG eG))
-    (RingedToposHom.derivedPushforwardOfExactUnit
-      (projectionRingedToposHom B S hS F p hp hF eF))
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExactUnit
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG))
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExactUnit
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF))
     αfSpace
-    (restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
       fStack hfStack)
-    (RingedToposHom.pushforwardComputesDerived_of_isIso _ _ _ _)
-    (pushforwardComputesDerived_smallEtaleRingedToposHom B S hS F G p q hp hF hG eF eG
+    (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardComputesDerived_of_isIso _ _ _ _)
+    (Stacks.AlgebraicGeometry.Space.pushforwardComputesDerived_smallEtaleRingedToposHom B S hS F G p q hp hF hG eF eG
       fStack hfStack RfSpace αfSpace)
 
 end AlgebraicGeometry.Space

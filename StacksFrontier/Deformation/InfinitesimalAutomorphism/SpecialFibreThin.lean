@@ -38,6 +38,7 @@ infinitesimal.
   infinitesimal automorphisms of a pushforward are all of its automorphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -45,7 +46,7 @@ namespace Deformation
 /-! ### The residue field under the base at an arbitrary carrier universe -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -123,7 +124,7 @@ end
 /-! ### Automorphisms over the residue field under the base -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -169,3 +170,4 @@ end
 end Deformation
 
 end
+end Stacks

@@ -71,14 +71,16 @@ same complex, but `simp` cannot prove the statement in the second, where it can 
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 open Stacks.SheafOfModules.Tensor Stacks.SheafOfModules.UliftTensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.Tensor.tensorComplex
@@ -341,3 +343,4 @@ end Right
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

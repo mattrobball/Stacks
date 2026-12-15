@@ -56,6 +56,7 @@ The components through the point are indexed by the subtype of the set of them r
 finite because a Noetherian space has finitely many irreducible components.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Set TopologicalSpace
@@ -223,7 +224,7 @@ theorem closure_image_mem_irreducibleComponents_of_isOpen
     obtain ⟨w, hw⟩ := hD.1.nonempty
     exact ⟨(w : X), hsub (subset_closure ⟨w, hw, rfl⟩), w.property⟩
   have hirrZN : IsIrreducible (Subtype.val ⁻¹' Z : Set N) := by
-    have h₁ : IsIrreducible (Z ∩ N) := ⟨hZN, hZ.isPreirreducible.inter_of_isOpen hN⟩
+    have h₁ : IsIrreducible (Z ∩ N) := ⟨hZN, (IsPreirreducible.inter_of_isOpen hZ.isPreirreducible hN)⟩
     rw [← Subtype.preimage_coe_inter_self N Z]
     exact isIrreducible_preimage_subtypeVal h₁ fun _ h => h.2
   have hDsub : D ⊆ (Subtype.val ⁻¹' Z : Set N) := fun w hw =>
@@ -278,7 +279,7 @@ theorem topologicalKrullDimAt_closure_image_eq_of_isOpen
   calc topologicalKrullDimAt ↥(closure (Subtype.val '' D))
           ⟨(w : X), subset_closure ⟨w, hwD, rfl⟩⟩
       = topologicalKrullDimAt (Subtype.val '' D : Set X) ⟨(w : X), ⟨w, hwD, rfl⟩⟩ :=
-        hopen.topologicalKrullDimAt_eq ⟨(w : X), ⟨w, hwD, rfl⟩⟩
+        (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hopen ⟨(w : X), ⟨w, hwD, rfl⟩⟩)
     _ = topologicalKrullDimAt ↥D ⟨w, hwD⟩ := by
         rw [topologicalKrullDimAt_eq_of_homeomorph
           (hN.isOpenEmbedding_subtypeVal.isEmbedding.homeomorphImage D) ⟨w, hwD⟩, hpt]
@@ -306,6 +307,7 @@ theorem exists_mem_irreducibleComponents_topologicalKrullDimAt_eq
   refine ⟨closure (Subtype.val '' D), closure_image_mem_irreducibleComponents_of_isOpen hN hD,
     subset_closure ⟨⟨x, hxN⟩, hxD, rfl⟩, ?_⟩
   rw [topologicalKrullDimAt_closure_image_eq_of_isOpen hN hD hxD, hDdim]
-  exact (hN.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq ⟨x, hxN⟩).symm
+  exact ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hN.isOpenEmbedding_subtypeVal ⟨x, hxN⟩)).symm
 
 end
+end Stacks

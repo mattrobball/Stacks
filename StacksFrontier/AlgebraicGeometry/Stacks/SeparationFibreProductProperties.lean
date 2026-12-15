@@ -74,11 +74,13 @@ this library does not have. So **Stacks 050H is PARTIAL here, at parts (2)–(7)
 * [Stacks Project, Tag 050H](https://stacks.math.columbia.edu/tag/050H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -92,22 +94,22 @@ This is `AlgebraicGeometry.Stack.hasRelativeProperty_baseChange` with the condit
 are stated at properties of morphisms of algebraic spaces for which the stability and locality
 instances that `AlgebraicGeometry.Stack.HasRelativeProperty` asks for are not available. -/
 theorem prop_baseChange_of_isTwoFibreProduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f)
-    (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hPf : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
       (_hy : y ⋙ 𝒴.val.p = Over.map U.hom)
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -116,22 +118,22 @@ theorem prop_baseChange_of_isTwoFibreProduct
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) R.pt.val.p 𝒵.val.p z
-            (CatFiberedInGroupoids.homFunctor R.fst))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) R.pt.val.p 𝒵.val.p z
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor R.fst))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)) := by
   intro U z hz F hF he
-  refine hPf U (z ⋙ CatFiberedInGroupoids.homFunctor g)
-    (by rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p, hz]) F hF ?_
+  refine hPf U (z ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g)
+    (by rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p, hz]) F hF ?_
   obtain ⟨e⟩ := he
   obtain ⟨E⟩ := nonempty_baseChangeEquivalenceOver.{u, v, w} B S hS 𝒳 𝒴 𝒵 f g R hR U z hz
   exact ⟨E.symm.trans e⟩
 
 namespace AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒵 𝒯 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒯)
 
 /-- **The transfer of a condition of Stacks 04XB from `Δ_{𝒵/𝒯}` to the comparison 1-morphism.**
@@ -147,11 +149,11 @@ theorem prop_mapBase_of_prop_relativeDiagonal
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒵.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒵.val.val.p
             (twoFibreProduct B S hS h h).val.val.p y
-            (CatFiberedInGroupoids.homFunctor
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
               (relativeDiagonal.{u, u, u + 1} B S hS 𝒵.val 𝒯.val h.hom)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -161,11 +163,11 @@ theorem prop_mapBase_of_prop_relativeDiagonal
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (twoFibreProduct B S hS f g).val.val.p
             (twoFibreProduct B S hS (f ≫ h) (g ≫ h)).val.val.p z
-            (CatFiberedInGroupoids.homFunctor (mapBase B S hS f g h).hom))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (mapBase B S hS f g h).hom))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   prop_baseChange_of_isTwoFibreProduct.{u, u, u} B S hS P 𝒵.val
@@ -205,11 +207,11 @@ theorem isUnramified_mapBase_of_isDM (hh : Stack.IsDM B S hS h) :
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (twoFibreProduct B S hS f g).val.val.p
             (twoFibreProduct B S hS (f ≫ h) (g ≫ h)).val.val.p z
-            (CatFiberedInGroupoids.homFunctor (mapBase B S hS f g h).hom))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (mapBase B S hS f g h).hom))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsUnramified B S hS
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -250,3 +252,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

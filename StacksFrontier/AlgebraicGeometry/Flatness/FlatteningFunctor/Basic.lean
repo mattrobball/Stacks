@@ -49,20 +49,22 @@ comparison isomorphism `AlgebraicGeometry.schemeModulePullbackCompIso`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes together with a quasi-coherent module on its source. -/
 @[stacks 05MW "the situation"]
 public structure FlatnessSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The source scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The scheme morphism. -/
   f : X ⟶ S
   /-- The module whose base changes are tested for flatness. -/
@@ -76,8 +78,8 @@ attribute [instance] isQuasicoherent
 /-- The fibre product `X ×_S T`. -/
 @[stacks 05MW "the base-changed scheme"]
 public noncomputable abbrev baseChange (D : FlatnessSituation.{u})
-    (T : Over D.S) : Scheme.{u} :=
-  pullback D.f T.hom
+    (T : Over D.S) : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback D.f T.hom
 
 /-- The pullback of the module to `X ×_S T`. -/
 @[stacks 05MW "the base-changed module"]
@@ -95,7 +97,7 @@ public abbrev IsFlatAfterBaseChange (D : FlatnessSituation.{u})
 /-- Flatness over the base of the pullback of a quasi-coherent module to a fibre product is
 inherited by the fibre product over a scheme mapping to the base. -/
 private theorem isFlatOver_schemeBaseChange
-    {X S T T' : Scheme.{u}} (f : X ⟶ S) (t : T ⟶ S) (t' : T' ⟶ S)
+    {X S T T' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (t : T ⟶ S) (t' : T' ⟶ S)
     (g : T' ⟶ T) (hg : g ≫ t = t')
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
     (h : IsFlatOver (pullback.snd f t).toLRSHom.toShHom
@@ -107,7 +109,7 @@ private theorem isFlatOver_schemeBaseChange
   let p1' := pullback.fst f t'
   let p2' := pullback.snd f t'
   have hright : IsPullback p1 p2 f t := IsPullback.of_hasPullback _ _
-  let g' : pullback f t' ⟶ pullback f t := hright.lift p1' (p2' ≫ g) (by
+  let g' : Limits.pullback f t' ⟶ Limits.pullback f t := hright.lift p1' (p2' ≫ g) (by
     rw [Category.assoc, hg]
     exact pullback.condition)
   have houter : IsPullback p1' p2' f (g ≫ t) := by
@@ -174,3 +176,4 @@ public instance flatFunctor_obj_subsingleton (D : FlatnessSituation.{u})
 end FlatnessSituation
 
 end AlgebraicGeometry
+end Stacks

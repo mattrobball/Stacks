@@ -99,7 +99,7 @@ both sides being `⊤`.
 
 namespace Stacks.AdicCompletion.CompletionCriterion
 
-open Submodule _root_.AdicCompletion
+open Submodule _root_.AdicCompletion _root_.Stacks.AdicCompletion
 
 section Filtration
 
@@ -335,7 +335,7 @@ Write `Kₙ = Ker(M^∧ → M/IⁿM)` for the kernel of the `n`-th projection ou
 completion `M^∧` of `M`. Then `M^∧` is `I`-adically complete if and only if `Kₙ = IⁿM^∧` for all
 `n ≥ 1`. -/
 @[stacks 0318 "The criterion of Lenstra and de Smit; no hypothesis on `I` or `R`."]
-public theorem isAdicComplete_iff_pow_smul_top_eq_ker_eval
+public theorem _root_.Stacks.AdicCompletion.isAdicComplete_iff_pow_smul_top_eq_ker_eval
     {R : Type*} [CommRing R] (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M] :
     IsAdicComplete I (AdicCompletion I M) ↔
       ∀ n : ℕ, 1 ≤ n →

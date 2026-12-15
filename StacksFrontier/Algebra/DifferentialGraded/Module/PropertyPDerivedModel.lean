@@ -72,9 +72,10 @@ of `StacksFrontier.Algebra.DifferentialGraded.Module.LeftOrthogonalAcyclicGenera
 * [Stacks Project, Tag 0BYW](https://stacks.math.columbia.edu/tag/0BYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -182,3 +183,4 @@ def propertyPModelExtEquiv (M N : derivedCategory.{u, v, max v w} A) (n : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -72,14 +72,16 @@ cohomology vanishes in every degree by `isZero_Hgroup_bot`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Abelian _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Cohomology.UniformVanishing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Cohomology over the empty open -/
 
@@ -103,7 +105,7 @@ theorem isZero_Hgroup_bot (F : X.Modules) (p : ℕ) :
   | succ n =>
       have : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
         hasExt_of_enoughInjectives _
-      exact (isZero_sheafCohomology_bot F.toAbelianSheaf (n + 1)).of_iso
+      exact (isZero_sheafCohomology_bot (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) (n + 1)).of_iso
         (hgroupIsoSheafCohomology F ⊥ n)
 
 /-! ### Finite intersections of affine opens -/
@@ -111,10 +113,10 @@ theorem isZero_Hgroup_bot (F : X.Modules) (p : ℕ) :
 /-- A nonempty finite intersection of affine opens contained in a region where intersections of
 two affine opens are affine is itself affine. -/
 theorem isAffineOpen_finsetInf {W : X.Opens}
-    (hinf : ∀ A B : X.Opens, A ≤ W → B ≤ W → IsAffineOpen A → IsAffineOpen B →
-      IsAffineOpen (A ⊓ B))
-    {ι : Type*} (V : ι → X.Opens) (hV : ∀ i, IsAffineOpen (V i)) (hVW : ∀ i, V i ≤ W)
-    {s : Finset ι} (hs : s.Nonempty) : IsAffineOpen (s.inf V) := by
+    (hinf : ∀ A B : X.Opens, A ≤ W → B ≤ W → AlgebraicGeometry.IsAffineOpen A → AlgebraicGeometry.IsAffineOpen B →
+      AlgebraicGeometry.IsAffineOpen (A ⊓ B))
+    {ι : Type*} (V : ι → X.Opens) (hV : ∀ i, AlgebraicGeometry.IsAffineOpen (V i)) (hVW : ∀ i, V i ≤ W)
+    {s : Finset ι} (hs : s.Nonempty) : AlgebraicGeometry.IsAffineOpen (s.inf V) := by
   classical
   have hle : ∀ {t : Finset ι}, t.Nonempty → t.inf V ≤ W := by
     intro t ht
@@ -131,14 +133,14 @@ This is the condition of [Stacks, Tag 0BDX] for the open subscheme `W`, read bac
 the ambient scheme: a hypothesis on `W` alone, satisfied in particular when `W` is separated or
 affine. -/
 theorem isAffineOpen_inf_of_le (W : X.Opens)
-    [IsAffineHom (pullback.diagonal (terminal.from W.toScheme))]
-    {A B : X.Opens} (hA : IsAffineOpen A) (hB : IsAffineOpen B) (hAW : A ≤ W) (hBW : B ≤ W) :
-    IsAffineOpen (A ⊓ B) := by
-  have hA' : IsAffineOpen (W.ι ⁻¹ᵁ A) := hA.preimage_of_isOpenImmersion W.ι (by simpa using hAW)
-  have hB' : IsAffineOpen (W.ι ⁻¹ᵁ B) := hB.preimage_of_isOpenImmersion W.ι (by simpa using hBW)
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from W.toScheme))]
+    {A B : X.Opens} (hA : AlgebraicGeometry.IsAffineOpen A) (hB : AlgebraicGeometry.IsAffineOpen B) (hAW : A ≤ W) (hBW : B ≤ W) :
+    AlgebraicGeometry.IsAffineOpen (A ⊓ B) := by
+  have hA' : AlgebraicGeometry.IsAffineOpen (W.ι ⁻¹ᵁ A) := hA.preimage_of_isOpenImmersion W.ι (by simpa using hAW)
+  have hB' : AlgebraicGeometry.IsAffineOpen (W.ι ⁻¹ᵁ B) := hB.preimage_of_isOpenImmersion W.ι (by simpa using hBW)
   have himg : W.ι ''ᵁ (W.ι ⁻¹ᵁ A ⊓ W.ι ⁻¹ᵁ B) = A ⊓ B := by
     rw [show W.ι ⁻¹ᵁ A ⊓ W.ι ⁻¹ᵁ B = W.ι ⁻¹ᵁ (A ⊓ B) from rfl,
-      Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right]
+      AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right]
     simpa using inf_le_left.trans hAW
   rw [← himg]
   exact (hA'.inf hB').image_of_isOpenImmersion W.ι
@@ -153,7 +155,7 @@ variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 functors of `Γ(U, -)`; in degree `0` the open must be empty, and then the cohomology vanishes
 anyway. -/
 private theorem isZero_Hgroup_of_isZero_sheafCohomology (F : X.Modules) (W : X.Opens) (p : ℕ)
-    (hbot : p = 0 → W = ⊥) (h : IsZero (Sheaf.H' F.toAbelianSheaf p W)) :
+    (hbot : p = 0 → W = ⊥) (h : IsZero (Sheaf.H' (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) p W)) :
     IsZero (Hgroup X.ringCatSheaf W p F) := by
   cases p with
   | zero =>
@@ -166,12 +168,12 @@ private theorem isZero_Hgroup_of_isZero_sheafCohomology (F : X.Modules) (W : X.O
 private theorem isZero_sheafCohomology_of_iSup_eq (F : X.Modules) {ι : Type*} [Finite ι]
     (V : ι → X.Opens) (W : X.Opens) (hW : ⨆ i, V i = W) (τ : Finset ι → ℕ) (d : ℕ)
     (h₁ : ∀ s : Finset ι, s.Nonempty → ∀ p : ℕ, τ s ≤ p →
-      IsZero (Sheaf.H' F.toAbelianSheaf p (s.inf V)))
+      IsZero (Sheaf.H' (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) p (s.inf V)))
     (h₂ : ∀ s : Finset ι, s.Nonempty → s.card + τ s - 1 ≤ d) (p : ℕ) (hp : d ≤ p) :
-    IsZero (Sheaf.H' F.toAbelianSheaf p W) := by
+    IsZero (Sheaf.H' (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) p W) := by
   have := Fintype.ofFinite ι
   rw [← hW, ← Finset.sup_univ_eq_iSup]
-  exact isZero_sheafCohomology_finsetSup F.toAbelianSheaf Finset.univ V τ d h₁
+  exact isZero_sheafCohomology_finsetSup (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) Finset.univ V τ d h₁
     (fun s _ => h₂ s) p hp
 
 /-- [Stacks, Tag 01XI] for the `Ext`-theoretic sheaf cohomology of the underlying abelian sheaf:
@@ -179,14 +181,14 @@ over a quasi-compact open in which intersections of affine opens are affine, the
 quasi-coherent module vanishes in degrees at least the affine covering number. -/
 private theorem isZero_sheafCohomology_of_affineCoverNum_le (F : X.Modules) [F.IsQuasicoherent]
     (W : X.Opens) (hW : IsCompact (W : Set X))
-    (hinf : ∀ A B : X.Opens, A ≤ W → B ≤ W → IsAffineOpen A → IsAffineOpen B →
-      IsAffineOpen (A ⊓ B))
-    (p : ℕ) (hp : X.affineCoverNum W ≤ p) :
-    IsZero (Sheaf.H' F.toAbelianSheaf p W) := by
+    (hinf : ∀ A B : X.Opens, A ≤ W → B ≤ W → AlgebraicGeometry.IsAffineOpen A → AlgebraicGeometry.IsAffineOpen B →
+      AlgebraicGeometry.IsAffineOpen (A ⊓ B))
+    (p : ℕ) (hp : (AlgebraicGeometry.Scheme.affineCoverNum X W) ≤ p) :
+    IsZero (Sheaf.H' (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) p W) := by
   classical
   obtain ⟨V, hVaff, hVcov⟩ := Scheme.exists_affineCover_affineCoverNum W hW
   have hVW : ∀ i, V i ≤ W := fun i => hVcov ▸ le_iSup V i
-  refine isZero_sheafCohomology_of_iSup_eq F V W hVcov (fun _ => 1) (X.affineCoverNum W) ?_ ?_ p hp
+  refine isZero_sheafCohomology_of_iSup_eq F V W hVcov (fun _ => 1) ((AlgebraicGeometry.Scheme.affineCoverNum X W)) ?_ ?_ p hp
   · intro s hs pp hpp
     obtain ⟨m, rfl⟩ : ∃ m, pp = m + 1 := ⟨pp - 1, by omega⟩
     exact (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X F (s.inf V)
@@ -203,9 +205,9 @@ separated, or affine. Then the cohomology of a quasi-coherent module over `W` va
 degree at least the affine covering number `t(W)`. -/
 theorem isZero_cohomology_of_affineCoverNum_le_of_isCompact (F : X.Modules) [F.IsQuasicoherent]
     (W : X.Opens) (hW : IsCompact (W : Set X))
-    (hinf : ∀ A B : X.Opens, A ≤ W → B ≤ W → IsAffineOpen A → IsAffineOpen B →
-      IsAffineOpen (A ⊓ B))
-    (p : ℕ) (hp : X.affineCoverNum W ≤ p) :
+    (hinf : ∀ A B : X.Opens, A ≤ W → B ≤ W → AlgebraicGeometry.IsAffineOpen A → AlgebraicGeometry.IsAffineOpen B →
+      AlgebraicGeometry.IsAffineOpen (A ⊓ B))
+    (p : ℕ) (hp : (AlgebraicGeometry.Scheme.affineCoverNum X W) ≤ p) :
     IsZero (Hgroup X.ringCatSheaf W p F) := by
   have : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     hasExt_of_enoughInjectives _
@@ -217,9 +219,9 @@ theorem isZero_cohomology_of_affineCoverNum_le_of_isCompact (F : X.Modules) [F.I
 instance a separated scheme — and let `t = t(X)` be the minimal number of affine opens needed to
 cover `X`. Then `H^p(X, F) = 0` for every `p ≥ t` and every quasi-coherent `𝒪_X`-module `F`. -/
 @[stacks 01XI]
-theorem isZero_cohomology_of_affineCoverNum_le (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (F : X.Modules) [F.IsQuasicoherent]
-    (p : ℕ) (hp : X.affineCoverNum ⊤ ≤ p) :
+theorem isZero_cohomology_of_affineCoverNum_le (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (F : X.Modules) [F.IsQuasicoherent]
+    (p : ℕ) (hp : (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤ ≤ p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) :=
   isZero_cohomology_of_affineCoverNum_le_of_isCompact F ⊤
     (by simpa using isCompact_univ (X := (X : Type u)))
@@ -230,16 +232,16 @@ theorem isZero_cohomology_of_affineCoverNum_le (X : Scheme.{u}) [CompactSpace X]
 /-- **The degree bound of [Stacks, Tag 071L]** for a finite family of opens `U` of a scheme:
 the maximum of `|I| + t(⋂_{i ∈ I} U i) - 1` over the nonempty index sets `I`, where `t` is the
 affine covering number `AlgebraicGeometry.Scheme.affineCoverNum`. -/
-noncomputable def Scheme.coverDegreeBound (X : Scheme.{u}) {n : ℕ} (U : Fin n → X.Opens) : ℕ :=
+noncomputable def Scheme.coverDegreeBound (X : AlgebraicGeometry.Scheme.{u}) {n : ℕ} (U : Fin n → X.Opens) : ℕ :=
   ((Finset.univ : Finset (Finset (Fin n))).erase ∅).sup
-    fun s => s.card + X.affineCoverNum (s.inf U) - 1
+    fun s => s.card + (affineCoverNum X (s.inf U)) - 1
 
 /-- The defining property of `AlgebraicGeometry.Scheme.coverDegreeBound`: it dominates
 `|I| + t(⋂_{i ∈ I} U i) - 1` for every nonempty `I`. -/
-theorem Scheme.le_coverDegreeBound (X : Scheme.{u}) {n : ℕ} (U : Fin n → X.Opens)
+theorem Scheme.le_coverDegreeBound (X : AlgebraicGeometry.Scheme.{u}) {n : ℕ} (U : Fin n → X.Opens)
     {s : Finset (Fin n)} (hs : s.Nonempty) :
-    s.card + X.affineCoverNum (s.inf U) - 1 ≤ X.coverDegreeBound U :=
-  Finset.le_sup (f := fun s => s.card + X.affineCoverNum (s.inf U) - 1)
+    s.card + (affineCoverNum X (s.inf U)) - 1 ≤ (coverDegreeBound X U) :=
+  Finset.le_sup (f := fun s => s.card + (affineCoverNum X (s.inf U)) - 1)
     (Finset.mem_erase.2 ⟨hs.ne_empty, Finset.mem_univ s⟩)
 
 /-- **[Stacks, Tag 071L] with an arbitrary dominating bound.** Under the hypotheses of
@@ -248,22 +250,22 @@ degree at least `d`, for any `d` dominating all the numbers `|I| + t(⋂_{i ∈ 
 theorem isZero_cohomology_of_cover_bound [CompactSpace X] [QuasiSeparatedSpace X]
     (F : X.Modules) [F.IsQuasicoherent] {n : ℕ} (U : Fin n → X.Opens) (hcov : ⨆ i, U i = ⊤)
     (hUc : ∀ i, IsCompact (U i : Set X))
-    (hUinf : ∀ (i : Fin n) (A B : X.Opens), A ≤ U i → B ≤ U i → IsAffineOpen A →
-      IsAffineOpen B → IsAffineOpen (A ⊓ B))
+    (hUinf : ∀ (i : Fin n) (A B : X.Opens), A ≤ U i → B ≤ U i → AlgebraicGeometry.IsAffineOpen A →
+      AlgebraicGeometry.IsAffineOpen B → AlgebraicGeometry.IsAffineOpen (A ⊓ B))
     (d : ℕ) (hd : ∀ s : Finset (Fin n), s.Nonempty →
-      s.card + X.affineCoverNum (s.inf U) - 1 ≤ d)
+      s.card + (AlgebraicGeometry.Scheme.affineCoverNum X (s.inf U)) - 1 ≤ d)
     (p : ℕ) (hp : d ≤ p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) := by
   classical
   have : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     hasExt_of_enoughInjectives _
   have hinf : ∀ s : Finset (Fin n), s.Nonempty → ∀ A B : X.Opens, A ≤ s.inf U → B ≤ s.inf U →
-      IsAffineOpen A → IsAffineOpen B → IsAffineOpen (A ⊓ B) := by
+      AlgebraicGeometry.IsAffineOpen A → AlgebraicGeometry.IsAffineOpen B → AlgebraicGeometry.IsAffineOpen (A ⊓ B) := by
     intro s hs A B hA hB hAaff hBaff
     obtain ⟨i, hi⟩ := hs
     exact hUinf i A B (hA.trans (Finset.inf_le hi)) (hB.trans (Finset.inf_le hi)) hAaff hBaff
-  have hH : IsZero (Sheaf.H' F.toAbelianSheaf p (⊤ : X.Opens)) :=
-    isZero_sheafCohomology_of_iSup_eq F U ⊤ hcov (fun s => X.affineCoverNum (s.inf U)) d
+  have hH : IsZero (Sheaf.H' (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) p (⊤ : X.Opens)) :=
+    isZero_sheafCohomology_of_iSup_eq F U ⊤ hcov (fun s => (AlgebraicGeometry.Scheme.affineCoverNum X (s.inf U))) d
       (fun s hs pp hpp => isZero_sheafCohomology_of_affineCoverNum_le F (s.inf U)
         (isCompact_finsetInf U hUc hs) (hinf s hs) pp hpp) hd p hp
   refine isZero_Hgroup_of_isZero_sheafCohomology F ⊤ p (fun hp0 => ?_) hH
@@ -290,12 +292,12 @@ quasi-coherent `𝒪_X`-module `F`. -/
 theorem isZero_cohomology_of_coverDegreeBound_le [CompactSpace X] [QuasiSeparatedSpace X]
     (F : X.Modules) [F.IsQuasicoherent] {n : ℕ} (U : Fin n → X.Opens) (hcov : ⨆ i, U i = ⊤)
     (hUc : ∀ i, IsCompact (U i : Set X))
-    (hUinf : ∀ (i : Fin n) (A B : X.Opens), A ≤ U i → B ≤ U i → IsAffineOpen A →
-      IsAffineOpen B → IsAffineOpen (A ⊓ B))
-    (p : ℕ) (hp : X.coverDegreeBound U ≤ p) :
+    (hUinf : ∀ (i : Fin n) (A B : X.Opens), A ≤ U i → B ≤ U i → AlgebraicGeometry.IsAffineOpen A →
+      AlgebraicGeometry.IsAffineOpen B → AlgebraicGeometry.IsAffineOpen (A ⊓ B))
+    (p : ℕ) (hp : (AlgebraicGeometry.Scheme.coverDegreeBound X U) ≤ p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) :=
-  isZero_cohomology_of_cover_bound F U hcov hUc hUinf (X.coverDegreeBound U)
-    (fun _ hs => X.le_coverDegreeBound U hs) p hp
+  isZero_cohomology_of_cover_bound F U hcov hUc hUinf ((AlgebraicGeometry.Scheme.coverDegreeBound X U))
+    (fun _ hs => (AlgebraicGeometry.Scheme.le_coverDegreeBound X U hs)) p hp
 
 /-- **Stacks Project, Tag 071L**, with the covering hypothesis in the source's form: each `U i`
 is quasi-compact and separated. -/
@@ -304,7 +306,7 @@ theorem isZero_cohomology_of_coverDegreeBound_le_of_isSeparated [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules) [F.IsQuasicoherent] {n : ℕ} (U : Fin n → X.Opens)
     (hcov : ⨆ i, U i = ⊤) (hUc : ∀ i, IsCompact (U i : Set X))
     (hUsep : ∀ i, (U i).toScheme.IsSeparated)
-    (p : ℕ) (hp : X.coverDegreeBound U ≤ p) :
+    (p : ℕ) (hp : (AlgebraicGeometry.Scheme.coverDegreeBound X U) ≤ p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) := by
   refine isZero_cohomology_of_coverDegreeBound_le F U hcov hUc
     (fun i A B hAW hBW hA hB => ?_) p hp
@@ -312,3 +314,4 @@ theorem isZero_cohomology_of_coverDegreeBound_le_of_isSeparated [CompactSpace X]
   exact isAffineOpen_inf_of_le (U i) hA hB hAW hBW
 
 end AlgebraicGeometry
+end Stacks

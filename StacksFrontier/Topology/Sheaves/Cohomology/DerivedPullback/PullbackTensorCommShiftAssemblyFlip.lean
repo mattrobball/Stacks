@@ -122,7 +122,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -147,9 +147,9 @@ flips of the two isomorphisms that pin the spellings, so its components are thos
 compatibility is read at. -/
 def derivedToTensorPinnedFlipApp :
     (curriedComplexesDerivedTensor Z).flip.obj L ⟶ (curriedComplexesTotal Z).flip.obj L :=
-  ((Functor.CommShift₂.flipIso (curryComplexesDerivedTensorIso Z)).app L).hom ≫
+  ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesDerivedTensorIso Z)).app L).hom ≫
     (Functor.curry.map (derivedToTensorNatTrans Z)).flipApp L ≫
-      ((Functor.CommShift₂.flipIso (curryComplexesTotalIso Z)).app L).inv
+      ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalIso Z)).app L).inv
 
 /-- **The components of `derivedToTensorPinnedFlipApp` are those of `derivedToTensorNatTrans`.**
 Each component of the flip of an isomorphism of bifunctors is a component of that isomorphism, and
@@ -177,12 +177,12 @@ theorem derivedToTensorPinnedFlipAppTail_commShift (h : DerivedToTensorCommShift
     (letI := curriedComplexesTotal_commShift₂Int Z
     letI := curryComplexesDerivedTensor_commShift₂Int Z
     NatTrans.CommShift ((Functor.curry.map (derivedToTensorNatTrans Z)).flipApp L ≫
-      ((Functor.CommShift₂.flipIso (curryComplexesTotalIso Z)).app L).inv) ℤ) := by
+      ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalIso Z)).app L).inv) ℤ) := by
   let := curriedComplexesTotal_commShift₂Int Z
   let := curryComplexesDerivedTensor_commShift₂Int Z
   let := curryComplexesTotal_commShift₂Int Z
   let := Functor.CommShift.ofIso_compatibility
-    ((Functor.CommShift₂.flipIso (curryComplexesTotalIso Z)).app L) ℤ
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalIso Z)).app L) ℤ
   let := (h : NatTrans.CommShift₂Int
     (Functor.curry.map (derivedToTensorNatTrans Z))).commShift_flipApp L
   infer_instance
@@ -198,7 +198,7 @@ theorem derivedToTensorPinnedFlipApp_commShift (h : DerivedToTensorCommShift₂ 
   let := curriedComplexesTotal_commShift₂Int Z
   let := curryComplexesDerivedTensor_commShift₂Int Z
   let := Functor.CommShift.ofIso_compatibility
-    ((Functor.CommShift₂.flipIso (curryComplexesDerivedTensorIso Z)).app L) ℤ
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesDerivedTensorIso Z)).app L) ℤ
   let := derivedToTensorPinnedFlipAppTail_commShift Z L h
   unfold derivedToTensorPinnedFlipApp
   infer_instance
@@ -256,7 +256,7 @@ theorem leftComparisonPinnedFlipApp_commShift (h : DerivedToTensorCommShift₂ Y
     (inferInstance : (tensorComplexBifunctor (Y := Y)).CommShift₂Int).commShiftFlipObj L
   let := curriedComplexesDerivedTensor_commShift₂Int Y
   let := curriedComplexesTotal_commShift₂Int Y
-  exact NatTrans.commShift_assocChain DerivedCategory.Q
+  exact CategoryTheory.NatTrans.commShift_assocChain DerivedCategory.Q
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf).flip.obj
       (DerivedCategory.Q.obj L)) (derivedPullback f)
     ((tensorComplexBifunctor (Y := Y)).flip.obj L) DerivedCategory.Q
@@ -281,9 +281,9 @@ This is a step of the proof of `LeftComparisonCommShift₂`, not a clause of any
 no tag attribute. -/
 theorem leftComparisonPinnedFlipApp_eq_curryFlipApp :
     leftComparisonPinnedFlipApp f L =
-      ((Functor.CommShift₂.flipIso (curryComplexesPullbackOfTensorIso f)).app L).hom ≫
+      ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesPullbackOfTensorIso f)).app L).hom ≫
         (Functor.curry.map (leftComparison f)).flipApp L ≫
-          ((Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L).inv := by
+          ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L).inv := by
   ext K
   exact id_id_paste
     ((derivedPullbackNatTrans f).app (((tensorComplexBifunctor (Y := Y)).flip.obj L).obj K))
@@ -307,14 +307,14 @@ theorem leftComparisonCurryFlipApp_commShift (h : DerivedToTensorCommShift₂ Y)
   let := curriedComplexesPullbackOfTensor_commShift₂Int f
   let := curriedComplexesTotalPullback_commShift₂Int f
   let := Functor.CommShift.ofIso_compatibility
-    ((Functor.CommShift₂.flipIso (curryComplexesPullbackOfTensorIso f)).app L) ℤ
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesPullbackOfTensorIso f)).app L) ℤ
   let := Functor.CommShift.ofIso_compatibility
-    ((Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L) ℤ
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L) ℤ
   let := leftComparisonPinnedFlipApp_commShift f L h
-  exact NatTrans.commShift_of_eq
+  exact CategoryTheory.NatTrans.commShift_of_eq
     (eq_inv_comp_comp_hom
-      ((Functor.CommShift₂.flipIso (curryComplexesPullbackOfTensorIso f)).app L)
-      ((Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L)
+      ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesPullbackOfTensorIso f)).app L)
+      ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L)
       (leftComparisonPinnedFlipApp_eq_curryFlipApp f L))
 
 /-- **`LeftComparisonCommShiftFlipApp f` holds**, granted the one obligation

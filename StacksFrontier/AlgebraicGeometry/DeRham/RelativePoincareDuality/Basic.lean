@@ -25,7 +25,8 @@ of one fixed dimension.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -63,3 +64,4 @@ attribute [instance] compactSpace quasiSeparatedSpace isProper smooth
 end RelativeDualitySituation
 
 end AlgebraicGeometry
+end Stacks

@@ -90,7 +90,7 @@ its instantiation at the augmentation is a single application and never unfolds 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
 
@@ -101,68 +101,68 @@ namespace SymmetricAlgebra
 variable (R : Type u) (M : Type v) [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- **The augmentation is surjective**: it is a retraction of `algebraMap R (Sym_R M)`. -/
-theorem algebraMapInv_surjective :
+theorem _root_.Stacks.SymmetricAlgebra.algebraMapInv_surjective :
     Function.Surjective (algebraMapInv (R := R) (M := M)) :=
   (algebraMap_leftInverse M).surjective
 
 /-- **The quotient of `Sym_R(M)` by its augmentation ideal is `R`**, through the augmentation. -/
-def augIdeal_quotientEquiv : (SymmetricAlgebra R M ⧸ augIdeal R M) ≃ₐ[R] R :=
-  Ideal.quotientKerAlgEquivOfSurjective (algebraMapInv_surjective R M)
+def _root_.Stacks.SymmetricAlgebra.augIdeal_quotientEquiv : (SymmetricAlgebra R M ⧸ Stacks.SymmetricAlgebra.augIdeal R M) ≃ₐ[R] R :=
+  Ideal.quotientKerAlgEquivOfSurjective (Stacks.SymmetricAlgebra.algebraMapInv_surjective R M)
 
 variable {R M}
 
 /-- `SymmetricAlgebra.augIdeal_quotientEquiv` is the augmentation on classes of elements. -/
-theorem augIdeal_quotientEquiv_mk (x : SymmetricAlgebra R M) :
-    augIdeal_quotientEquiv R M (Ideal.Quotient.mk (augIdeal R M) x) = algebraMapInv x := rfl
+theorem _root_.Stacks.SymmetricAlgebra.augIdeal_quotientEquiv_mk (x : SymmetricAlgebra R M) :
+    Stacks.SymmetricAlgebra.augIdeal_quotientEquiv R M (Ideal.Quotient.mk (Stacks.SymmetricAlgebra.augIdeal R M) x) = algebraMapInv x := rfl
 
 /-- The inverse of `SymmetricAlgebra.augIdeal_quotientEquiv` is the class of the structure
 map. -/
-theorem augIdeal_quotientEquiv_symm_apply (r : R) :
-    (augIdeal_quotientEquiv R M).symm r
-      = Ideal.Quotient.mk (augIdeal R M) (algebraMap R (SymmetricAlgebra R M) r) :=
-  (((augIdeal_quotientEquiv R M).eq_symm_apply).2
-    ((augIdeal_quotientEquiv_mk _).trans (algebraMap_leftInverse M r))).symm
+theorem _root_.Stacks.SymmetricAlgebra.augIdeal_quotientEquiv_symm_apply (r : R) :
+    (Stacks.SymmetricAlgebra.augIdeal_quotientEquiv R M).symm r
+      = Ideal.Quotient.mk (Stacks.SymmetricAlgebra.augIdeal R M) (algebraMap R (SymmetricAlgebra R M) r) :=
+  (((Stacks.SymmetricAlgebra.augIdeal_quotientEquiv R M).eq_symm_apply).2
+    ((Stacks.SymmetricAlgebra.augIdeal_quotientEquiv_mk _).trans (algebraMap_leftInverse M r))).symm
 
 /-- **The `R`-module structure on the cotangent module read through
 `SymmetricAlgebra.augIdeal_quotientEquiv`.** The cotangent module `I/I²` of the augmentation
 ideal is a module over `Sym_R(M) ⧸ I`, and that action, transported along the identification of
 `Sym_R(M) ⧸ I` with `R`, is the `R`-action it already carries. -/
-theorem augIdeal_quotientEquiv_symm_smul (r : R) (c : (augIdeal R M).Cotangent) :
-    (augIdeal_quotientEquiv R M).symm r • c = r • c := by
-  have h1 : Ideal.Quotient.mk (augIdeal R M) (algebraMap R (SymmetricAlgebra R M) r) • c
+theorem _root_.Stacks.SymmetricAlgebra.augIdeal_quotientEquiv_symm_smul (r : R) (c : (Stacks.SymmetricAlgebra.augIdeal R M).Cotangent) :
+    (Stacks.SymmetricAlgebra.augIdeal_quotientEquiv R M).symm r • c = r • c := by
+  have h1 : Ideal.Quotient.mk (Stacks.SymmetricAlgebra.augIdeal R M) (algebraMap R (SymmetricAlgebra R M) r) • c
       = algebraMap R (SymmetricAlgebra R M) r • c :=
-    algebraMap_smul (SymmetricAlgebra R M ⧸ augIdeal R M) _ c
-  rw [augIdeal_quotientEquiv_symm_apply, h1, algebraMap_smul]
+    algebraMap_smul (SymmetricAlgebra R M ⧸ Stacks.SymmetricAlgebra.augIdeal R M) _ c
+  rw [Stacks.SymmetricAlgebra.augIdeal_quotientEquiv_symm_apply, h1, algebraMap_smul]
 
 /-- **The Leibniz rule for the derivative at the origin, on the augmentation ideal.** For `y` in
 the augmentation ideal the derivative of `c * y` is the derivative of `y` scaled by the value of
 the augmentation at `c`. -/
-theorem augDeriv_mul_of_mem (c : SymmetricAlgebra R M) {y : SymmetricAlgebra R M}
-    (hy : y ∈ augIdeal R M) : augDeriv (c * y) = algebraMapInv c • augDeriv y := by
+theorem _root_.Stacks.SymmetricAlgebra.augDeriv_mul_of_mem (c : SymmetricAlgebra R M) {y : SymmetricAlgebra R M}
+    (hy : y ∈ Stacks.SymmetricAlgebra.augIdeal R M) : Stacks.SymmetricAlgebra.augDeriv (c * y) = algebraMapInv c • Stacks.SymmetricAlgebra.augDeriv y := by
   let : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   have : IsCentralScalar R M := ⟨fun _ _ => rfl⟩
   set ψ : SymmetricAlgebra R M →ₐ[R] TrivSqZeroExt R M :=
     SymmetricAlgebra.lift (TrivSqZeroExt.inrHom R M) with hψ
-  have hsnd : ∀ z : SymmetricAlgebra R M, augDeriv z = (ψ z).snd := fun _ => rfl
+  have hsnd : ∀ z : SymmetricAlgebra R M, Stacks.SymmetricAlgebra.augDeriv z = (ψ z).snd := fun _ => rfl
   have hfst : ∀ z : SymmetricAlgebra R M, (ψ z).fst = algebraMapInv z := by
     have key : (TrivSqZeroExt.fstHom R R M).comp ψ = algebraMapInv := by
       refine algHom_ext (LinearMap.ext fun m => ?_)
       simp [hψ, algebraMapInv_ι]
     exact fun z => congr($key z)
-  rw [hsnd, map_mul, TrivSqZeroExt.snd_mul, hfst c, hfst y, mem_augIdeal_iff.mp hy, ← hsnd y]
+  rw [hsnd, map_mul, TrivSqZeroExt.snd_mul, hfst c, hfst y, Stacks.SymmetricAlgebra.mem_augIdeal_iff.mp hy, ← hsnd y]
   simp
 
 /-- **Every element of the augmentation ideal is `ι` of its derivative, modulo `I²`.** -/
-theorem sub_ι_augDeriv_mem_sq {y : SymmetricAlgebra R M} (hy : y ∈ augIdeal R M) :
-    y - ι R M (augDeriv y) ∈ augIdeal R M ^ 2 := by
+theorem _root_.Stacks.SymmetricAlgebra.sub_ι_augDeriv_mem_sq {y : SymmetricAlgebra R M} (hy : y ∈ Stacks.SymmetricAlgebra.augIdeal R M) :
+    y - ι R M (Stacks.SymmetricAlgebra.augDeriv y) ∈ Stacks.SymmetricAlgebra.augIdeal R M ^ 2 := by
   obtain ⟨m, hm⟩ :=
-    augToCotangent_surjective (R := R) (M := M) ((augIdeal R M).toCotangent ⟨y, hy⟩)
-  have h2 : (ι R M m - y : SymmetricAlgebra R M) ∈ augIdeal R M ^ 2 := by
-    simpa using (Ideal.toCotangent_eq (augIdeal R M)).mp
-      ((augToCotangent_apply (R := R) (M := M) m).symm.trans hm)
-  have h3 : augDeriv (R := R) (M := M) y = m := by
-    have h4 := augDeriv_eq_zero_of_mem_sq h2
-    rw [map_sub, augDeriv_ι, sub_eq_zero] at h4
+    Stacks.SymmetricAlgebra.augToCotangent_surjective (R := R) (M := M) ((Stacks.SymmetricAlgebra.augIdeal R M).toCotangent ⟨y, hy⟩)
+  have h2 : (ι R M m - y : SymmetricAlgebra R M) ∈ Stacks.SymmetricAlgebra.augIdeal R M ^ 2 := by
+    simpa using (Ideal.toCotangent_eq (Stacks.SymmetricAlgebra.augIdeal R M)).mp
+      ((Stacks.SymmetricAlgebra.augToCotangent_apply (R := R) (M := M) m).symm.trans hm)
+  have h3 : Stacks.SymmetricAlgebra.augDeriv (R := R) (M := M) y = m := by
+    have h4 := Stacks.SymmetricAlgebra.augDeriv_eq_zero_of_mem_sq h2
+    rw [map_sub, Stacks.SymmetricAlgebra.augDeriv_ι, sub_eq_zero] at h4
     exact h4.symm
   rw [h3, ← neg_sub (ι R M m) y]
   exact neg_mem h2
@@ -207,7 +207,7 @@ theorem specMap_eq_specQuotKerIso_comp :
 ringed spaces. -/
 theorem specMap_toShHom_eq :
     (Spec.map φ).toLRSHom.toShHom
-      = (RingedSpace.ringedSpaceIso (specQuotKerIso φ hφ)).hom ≫
+      = (AlgebraicGeometry.RingedSpace.ringedSpaceIso (specQuotKerIso φ hφ)).hom ≫
         (quotImmersion R (RingHom.ker φ.hom)).toLRSHom.toShHom :=
   congrArg (fun g : Spec S ⟶ Spec R => g.toLRSHom.toShHom)
     (specMap_eq_specQuotKerIso_comp φ hφ)
@@ -216,7 +216,7 @@ theorem specMap_toShHom_eq :
 def idealSheafQuotIso :
     idealSheaf (quotImmersion R (RingHom.ker φ.hom)).toLRSHom.toShHom ≅
       idealSheaf (Spec.map φ).toLRSHom.toShHom :=
-  (idealSheafCompIsoOfIso (RingedSpace.ringedSpaceIso (specQuotKerIso φ hφ))
+  (idealSheafCompIsoOfIso (AlgebraicGeometry.RingedSpace.ringedSpaceIso (specQuotKerIso φ hφ))
       (quotImmersion R (RingHom.ker φ.hom)).toLRSHom.toShHom).symm ≪≫
     (eqToIso (congrArg idealSheaf (specMap_toShHom_eq φ hφ))).symm
 
@@ -229,7 +229,7 @@ theorem exists_surjIdealSheafIso :
       Φ.hom ≫ idealSheafι (Spec.map φ).toLRSHom.toShHom =
         tilde.map (ModuleCat.ofHom (RingHom.ker φ.hom).subtype) ≫ tildeSelf.hom := by
   obtain ⟨Φ, hΦ⟩ := Stacks.ClosedImmersion.exists_idealSheafIso_hom_comp_ι
-    (RingedSpace.ringedSpaceIso (specQuotKerIso φ hφ))
+    (AlgebraicGeometry.RingedSpace.ringedSpaceIso (specQuotKerIso φ hφ))
     (quotImmersion R (RingHom.ker φ.hom)).toLRSHom.toShHom
     (Spec.map φ).toLRSHom.toShHom (specMap_toShHom_eq φ hφ)
   refine ⟨tildeIdealSheafIso R (RingHom.ker φ.hom) ≪≫ Φ, ?_⟩
@@ -259,13 +259,13 @@ def surjConormalBaseChangeIso :
     conormalSheaf (Spec.map φ).toLRSHom.toShHom ≅
       tilde ((ModuleCat.extendScalars φ.hom).obj (ModuleCat.of R (RingHom.ker φ.hom))) :=
   (Scheme.Modules.pullback (Spec.map φ)).mapIso (surjIdealSheafIso φ hφ).symm ≪≫
-    (pullbackTildeIso R S φ).app (ModuleCat.of R (RingHom.ker φ.hom))
+    (AlgebraicGeometry.pullbackTildeIso R S φ).app (ModuleCat.of R (RingHom.ker φ.hom))
 
 end Stacks.ClosedImmersion.AffineConormal
 
 namespace Stacks.ProjectiveBundleConormal
 
-open SymmetricAlgebra
+open _root_.SymmetricAlgebra
 open scoped ChangeOfRings
 
 variable (A K : Type u) [CommRing A] [AddCommGroup K] [Module A K]
@@ -280,7 +280,7 @@ abbrev augRingHom : symRing A K ⟶ CommRingCat.of A :=
   CommRingCat.ofHom (algebraMapInv (R := A) (M := K)).toRingHom
 
 /-- The augmentation ideal, as an ideal of `Stacks.ProjectiveBundleConormal.symRing`. -/
-abbrev augIdealOf : Ideal (symRing A K) := augIdeal A K
+abbrev augIdealOf : Ideal (symRing A K) := Stacks.SymmetricAlgebra.augIdeal A K
 
 /-- The augmentation ideal as a `Sym_A(K)`-module. -/
 abbrev augIdealModule : ModuleCat.{u} (symRing A K) :=
@@ -293,9 +293,9 @@ def augDerivRestrict :
       (ModuleCat.restrictScalars (augRingHom A K).hom).obj (ModuleCat.of (CommRingCat.of A) K) :=
   ModuleCat.ofHom (X := augIdealModule A K)
     (Y := (ModuleCat.restrictScalars (augRingHom A K).hom).obj (ModuleCat.of (CommRingCat.of A) K))
-    { toFun := fun x => augDeriv (x : SymmetricAlgebra A K)
-      map_add' := fun _ _ => map_add augDeriv _ _
-      map_smul' := fun c x => augDeriv_mul_of_mem c x.property }
+    { toFun := fun x => Stacks.SymmetricAlgebra.augDeriv (x : SymmetricAlgebra A K)
+      map_add' := fun _ _ => map_add Stacks.SymmetricAlgebra.augDeriv _ _
+      map_smul' := fun c x => Stacks.SymmetricAlgebra.augDeriv_mul_of_mem c x.property }
 
 /-- **The `A`-linear map `K ⟶ A ⊗_{Sym_A(K)} I` sending `k` to `1 ⊗ ι k`.** -/
 def augTmul :
@@ -303,16 +303,16 @@ def augTmul :
       (ModuleCat.extendScalars (augRingHom A K).hom).obj (augIdealModule A K) :=
   ConcreteCategory.ofHom (C := ModuleCat.{u} (CommRingCat.of A))
     { toFun := fun k => (1 : A) ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom]
-        (⟨ι A K k, ι_mem_augIdeal k⟩ : augIdealOf A K)
+        (⟨ι A K k, Stacks.SymmetricAlgebra.ι_mem_augIdeal k⟩ : augIdealOf A K)
       map_add' := fun k k' => by
-        rw [show (⟨ι A K (k + k'), ι_mem_augIdeal _⟩ : augIdealOf A K)
-            = ⟨ι A K k, ι_mem_augIdeal k⟩ + ⟨ι A K k', ι_mem_augIdeal k'⟩ from
+        rw [show (⟨ι A K (k + k'), Stacks.SymmetricAlgebra.ι_mem_augIdeal _⟩ : augIdealOf A K)
+            = ⟨ι A K k, Stacks.SymmetricAlgebra.ι_mem_augIdeal k⟩ + ⟨ι A K k', Stacks.SymmetricAlgebra.ι_mem_augIdeal k'⟩ from
           Subtype.ext (map_add (ι A K) k k')]
         exact TensorProduct.tmul_add _ _ _
       map_smul' := fun a k => by
         let : Module (SymmetricAlgebra A K) A := Module.compHom A (augRingHom A K).hom
-        have h : (⟨ι A K (a • k), ι_mem_augIdeal _⟩ : augIdealOf A K)
-            = algebraMap A (SymmetricAlgebra A K) a • ⟨ι A K k, ι_mem_augIdeal k⟩ :=
+        have h : (⟨ι A K (a • k), Stacks.SymmetricAlgebra.ι_mem_augIdeal _⟩ : augIdealOf A K)
+            = algebraMap A (SymmetricAlgebra A K) a • ⟨ι A K k, Stacks.SymmetricAlgebra.ι_mem_augIdeal k⟩ :=
           Subtype.ext (by simp [Algebra.smul_def])
         have hscal : (algebraMap A (SymmetricAlgebra A K) a) • (1 : A) = a * 1 := by
           change algebraMapInv (algebraMap A (SymmetricAlgebra A K) a) * (1 : A) = a * 1
@@ -321,7 +321,7 @@ def augTmul :
               (1 : A) ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom] z) h).trans
             (TensorProduct.smul_tmul _ _ _).symm).trans
           (congrArg (fun s : A => s ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom]
-            (⟨ι A K k, ι_mem_augIdeal k⟩ : augIdealOf A K)) hscal) }
+            (⟨ι A K k, Stacks.SymmetricAlgebra.ι_mem_augIdeal k⟩ : augIdealOf A K)) hscal) }
 
 /-- **The `A`-linear map `A ⊗_{Sym_A(K)} I ⟶ K` extending the derivative at the origin**, the
 transpose of `Stacks.ProjectiveBundleConormal.augDerivRestrict` under extension-restriction of
@@ -336,7 +336,7 @@ def augExtendHom :
 of `z` at the origin. -/
 theorem augExtendHom_one_tmul (z : augIdealOf A K) :
     (augExtendHom A K).hom ((1 : A) ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom] z)
-      = augDeriv (z : SymmetricAlgebra A K) := by
+      = Stacks.SymmetricAlgebra.augDeriv (z : SymmetricAlgebra A K) := by
   have h := ModuleCat.extendRestrictScalarsAdj_homEquiv_apply (augExtendHom A K) z
   rw [augExtendHom, Equiv.apply_symm_apply] at h
   exact h.symm
@@ -344,7 +344,7 @@ theorem augExtendHom_one_tmul (z : augIdealOf A K) :
 /-- **The base change kills `I²`**: `1 ⊗ z = 0` for `z` in the augmentation ideal lying in
 `I²`. -/
 theorem one_tmul_eq_zero_of_mem_sq (z : augIdealOf A K)
-    (hz : (z : SymmetricAlgebra A K) ∈ augIdeal A K ^ 2) :
+    (hz : (z : SymmetricAlgebra A K) ∈ Stacks.SymmetricAlgebra.augIdeal A K ^ 2) :
     (1 : A) ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom] z = 0 := by
   let : Module (SymmetricAlgebra A K) A := Module.compHom A (augRingHom A K).hom
   have hz' : z ∈ (augIdealOf A K) • (⊤ : Submodule (symRing A K) (augIdealOf A K)) :=
@@ -353,7 +353,7 @@ theorem one_tmul_eq_zero_of_mem_sq (z : augIdealOf A K)
   refine Submodule.smul_induction_on hz' (fun c hc x _ => ?_) (fun x y hx hy => ?_)
   · have hc0 : c • (1 : A) = 0 := by
       change algebraMapInv c * (1 : A) = 0
-      rw [mem_augIdeal_iff.mp hc, zero_mul]
+      rw [Stacks.SymmetricAlgebra.mem_augIdeal_iff.mp hc, zero_mul]
     exact ((TensorProduct.smul_tmul c (1 : A) x).symm.trans
         (congrArg (fun s : A => s ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom] x) hc0)).trans
       (TensorProduct.zero_tmul _ _)
@@ -362,12 +362,12 @@ theorem one_tmul_eq_zero_of_mem_sq (z : augIdealOf A K)
 /-- Every generator `1 ⊗ z` of the base change is `1 ⊗ ι (augDeriv z)`. -/
 theorem one_tmul_ι_augDeriv (z : augIdealOf A K) :
     (1 : A) ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom]
-        (⟨ι A K (augDeriv (z : SymmetricAlgebra A K)), ι_mem_augIdeal _⟩ : augIdealOf A K)
+        (⟨ι A K (Stacks.SymmetricAlgebra.augDeriv (z : SymmetricAlgebra A K)), Stacks.SymmetricAlgebra.ι_mem_augIdeal _⟩ : augIdealOf A K)
       = (1 : A) ⊗ₜ[SymmetricAlgebra A K, (augRingHom A K).hom] z := by
   let : Module (SymmetricAlgebra A K) A := Module.compHom A (augRingHom A K).hom
-  have hsq : (((⟨ι A K (augDeriv (z : SymmetricAlgebra A K)), ι_mem_augIdeal _⟩ :
-      augIdealOf A K) - z : augIdealOf A K) : SymmetricAlgebra A K) ∈ augIdeal A K ^ 2 := by
-    simpa using neg_mem (sub_ι_augDeriv_mem_sq (R := A) (M := K) z.property)
+  have hsq : (((⟨ι A K (Stacks.SymmetricAlgebra.augDeriv (z : SymmetricAlgebra A K)), Stacks.SymmetricAlgebra.ι_mem_augIdeal _⟩ :
+      augIdealOf A K) - z : augIdealOf A K) : SymmetricAlgebra A K) ∈ Stacks.SymmetricAlgebra.augIdeal A K ^ 2 := by
+    simpa using neg_mem (Stacks.SymmetricAlgebra.sub_ι_augDeriv_mem_sq (R := A) (M := K) z.property)
   have h0 := one_tmul_eq_zero_of_mem_sq A K _ hsq
   exact sub_eq_zero.mp ((TensorProduct.tmul_sub _ _ _).symm.trans h0)
 
@@ -382,7 +382,7 @@ def augExtendScalarsIso :
     (congrArg (fun k : K => (augTmul A K).hom k) (augExtendHom_one_tmul A K z)).trans
       (one_tmul_ι_augDeriv A K z)
   inv_hom_id := ModuleCat.hom_ext (LinearMap.ext fun k =>
-    (augExtendHom_one_tmul A K _).trans (augDeriv_ι k))
+    (augExtendHom_one_tmul A K _).trans (Stacks.SymmetricAlgebra.augDeriv_ι k))
 
 /-! ### The zero section of the affine bundle -/
 
@@ -391,8 +391,8 @@ the spectrum of the augmentation. -/
 abbrev zeroSection : Spec (CommRingCat.of A) ⟶ Spec (symRing A K) := Spec.map (augRingHom A K)
 
 /-- **The zero section is a closed immersion.** -/
-instance isClosedImmersion_zeroSection : IsClosedImmersion (zeroSection A K) :=
-  IsClosedImmersion.spec_of_surjective _ (algebraMapInv_surjective A K)
+instance isClosedImmersion_zeroSection : AlgebraicGeometry.IsClosedImmersion (zeroSection A K) :=
+  IsClosedImmersion.spec_of_surjective _ (Stacks.SymmetricAlgebra.algebraMapInv_surjective A K)
 
 /-- The kernel of the augmentation is the augmentation ideal, on the nose. -/
 theorem ker_augRingHom : RingHom.ker (augRingHom A K).hom = augIdealOf A K := rfl
@@ -401,7 +401,7 @@ theorem ker_augRingHom : RingHom.ker (augRingHom A K).hom = augIdealOf A K := rf
 @[ega "II 8.9.3" "affine case"]
 def zeroSectionIdealSheafIso :
     tilde (augIdealModule A K) ≅ idealSheaf (zeroSection A K).toLRSHom.toShHom :=
-  surjIdealSheafIso (augRingHom A K) (algebraMapInv_surjective A K)
+  surjIdealSheafIso (augRingHom A K) (Stacks.SymmetricAlgebra.algebraMapInv_surjective A K)
 
 /-- **The normalisation of `Stacks.ProjectiveBundleConormal.zeroSectionIdealSheafIso` against the
 inclusion of the ideal sheaf into the structure sheaf of `𝐀(K)`**: it carries that inclusion to
@@ -410,14 +410,14 @@ the sheafification of the inclusion `I ⟶ Sym_A(K)` of the augmentation ideal. 
 theorem zeroSectionIdealSheafIso_hom_comp_idealSheafι :
     (zeroSectionIdealSheafIso A K).hom ≫ idealSheafι (zeroSection A K).toLRSHom.toShHom =
       tilde.map (ModuleCat.ofHom (augIdealOf A K).subtype) ≫ tildeSelf.hom :=
-  surjIdealSheafIso_hom_comp_idealSheafι (augRingHom A K) (algebraMapInv_surjective A K)
+  surjIdealSheafIso_hom_comp_idealSheafι (augRingHom A K) (Stacks.SymmetricAlgebra.algebraMapInv_surjective A K)
 
 /-- **The conormal sheaf of the zero section, in base-change form**: the sheaf on `Spec A`
 associated to `A ⊗_{Sym_A K} I`. -/
 def conormalZeroSectionBaseChangeIso :
     conormalSheaf (zeroSection A K).toLRSHom.toShHom ≅
       tilde ((ModuleCat.extendScalars (augRingHom A K).hom).obj (augIdealModule A K)) :=
-  surjConormalBaseChangeIso (augRingHom A K) (algebraMapInv_surjective A K)
+  surjConormalBaseChangeIso (augRingHom A K) (Stacks.SymmetricAlgebra.algebraMapInv_surjective A K)
 
 /-- **The conormal sheaf of the zero section of the affine bundle `𝐀(K)` is `K`**, stated for the
 ringed-space conormal sheaf of the zero section. -/

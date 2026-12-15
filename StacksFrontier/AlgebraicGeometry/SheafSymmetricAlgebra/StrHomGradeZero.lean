@@ -114,7 +114,7 @@ theorem bijective_smul_one (U : X.Opens) :
     Function.Bijective
       (fun r : Γ(X, U) => r • (schemeSheafGradedAlgebra E hqc).one U) :=
   SheafOfModules.GradedAlgebra.bijective_smul_one_of_pieceZeroIsoUnit
-    (Scheme.Modules.symmetricAlgebra X E) (pieceZeroIso E) (pieceZeroIso_hom_one E) (op U)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E) (pieceZeroIso E) (pieceZeroIso_hom_one E) (op U)
 
 end Stacks.SymGraded
 

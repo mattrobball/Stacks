@@ -15,6 +15,7 @@ so it lives here, below every development that needs it.
   injectivity from the base.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A ring map out of a localization `S` of `R` that is compatible with `R → T` is injective as
@@ -33,3 +34,4 @@ theorem injective_of_isLocalization_of_injective {R S T : Type*} [CommRing R]
   simp [hx0]
 
 end
+end Stacks

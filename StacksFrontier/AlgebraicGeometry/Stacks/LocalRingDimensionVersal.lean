@@ -65,9 +65,10 @@ dimension `dim 𝒪_{W,w} = dim 𝒪_{R,e(ν)}`. This is exactly the integer of 
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Deformation.Artin.SliceTangent
 
 namespace AlgebraicGeometry.Stack
@@ -81,10 +82,10 @@ as a pre-morphism of `2`-commutative squares: the mediating 1-morphism of the ca
 `2`-fibre product, with identity comparisons. -/
 def selfIntersectionDiagonalPreHom {𝒳 : AlgebraicStacks.{u, w} B S hS} (V : BigFppfOver B S hS)
     (g : schemeStack.{u, w} B S hS V ⟶ 𝒳) :
-    Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g)
       (twoFibreProductSquareAlgebraicStacks B S hS g g) :=
-  Bicategory.TwoCommSq.PreHom.ofUnderlying
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} g.hom g.hom
+  CategoryTheory.Bicategory.TwoCommSq.PreHom.ofUnderlying
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} g.hom g.hom
       (selfIntersectionDiagonalSquare B S hS V g).underlying)
 
 /-- A smooth 1-morphism from the algebraic stack of a scheme to an algebraic stack is relatively
@@ -116,19 +117,19 @@ theorem isRelativelySmooth_of_isSmooth_schemeStack {𝒳 : AlgebraicStacks.{u, w
 /-- The section of a represented presheaf named by an object of the slice is its structure
 morphism, so a 1-morphism from `(Sch/W)` sends it to the section named by its image. -/
 theorem representingMap_app_hom
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (eQ : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
+    (eQ : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (W : BigFppfOver B S hS) (k : schemeFibredCategory B S hS W ⟶ 𝒴) (u : Over W) :
     (representingMap B S hS (schemeFibredCategory B S hS W) 𝒴 (yoneda.obj W) Q
-        (PresheafOfCategories.sliceElementsEquivalenceOver W) eQ k).app (op u.left) u.hom =
-      PresheafOfCategories.sectionOfObj eQ ((CatFiberedInGroupoids.homFunctor k).obj u)
-        (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p k) u) := by
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eQ k).app (op u.left) u.hom =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eQ ((CategoryTheory.CatFiberedInGroupoids.homFunctor k).obj u)
+        (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k) u) := by
   have h := morphismSpaceEquiv_app_sectionOfObj B S hS (schemeFibredCategory B S hS W) 𝒴
-    (yoneda.obj W) Q (PresheafOfCategories.sliceElementsEquivalenceOver W) eQ
-    ⟨CatFiberedInGroupoids.homFunctor k, CatFiberedInGroupoids.homFunctor_comp_p k⟩ u
+    (yoneda.obj W) Q (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eQ
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor k, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k⟩ u
     (W := u.left) rfl
-  have hs : PresheafOfCategories.sectionOfObj (PresheafOfCategories.sliceElementsEquivalenceOver W)
+  have hs : CategoryTheory.PresheafOfCategories.sectionOfObj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
       u (rfl : (Over.forget W).obj u = u.left) = u.hom := by
     simpa using sectionOfObj_sliceElementsEquivalenceOver u rfl
   exact (congrArg _ hs.symm).trans h
@@ -197,9 +198,9 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
     (hu₀ : (Over.forget V ⋙ Over.post D.B.inclusion).obj u₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
     (hxₗ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj
-        ((CatFiberedInGroupoids.homFunctor g.hom).obj u₀) =
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
-    (η : (CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x₀)
+    (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x₀)
     (hη : eqToHom (congrArg Over.left hxₗ).symm ≫
         ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).map η).left ≫
       eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap k l)))
@@ -209,7 +210,7 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
     (Q : (BigFppfOver D.B D.S D.hS)ᵒᵖ ⥤ Type u)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks D.B D.S D.hS g g).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (W : BigFppfOver D.B D.S D.hS) [LocallyOfFiniteType (D.B.inclusion.map W.hom)]
     (a : yoneda.obj W ⟶ Q)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
@@ -223,7 +224,7 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
     (hπa : yoneda.map w₀.hom ≫ a = yoneda.map π ≫ yoneda.map u₀.hom ≫
       selfIntersectionDiagonalMap D.B D.S D.hS V g
         (twoFibreProductSquareAlgebraicStacks D.B D.S D.hS g g) Q
-        (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
         (selfIntersectionDiagonalPreHom D.B D.S D.hS V g)) :
     ∃ a b a' b' : ℕ, ringKrullDim ξ.base = a ∧ ringKrullDim Bv = b ∧
       ringKrullDim ((D.B.inclusion.obj V.left).presheaf.stalk
@@ -252,8 +253,8 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
   let uL : Over V := Over.mk (π ≫ u₀.hom)
   have huL : (Over.forget V ⋙ Over.post D.B.inclusion).obj uL =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ L)) ≫ iΛ) := hw₀
-  let Φ := CatFiberedInGroupoids.homFunctor g.hom
-  have hΦ : Φ ⋙ D.𝒳.val.val.p = Over.forget V := CatFiberedInGroupoids.homFunctor_comp_p g.hom
+  let Φ := CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom
+  have hΦ : Φ ⋙ D.𝒳.val.val.p = Over.forget V := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom
   have hF : Φ ⋙ D.𝒳.val.val.p ⋙ Over.post D.B.inclusion = Over.forget V ⋙ Over.post D.B.inclusion :=
     congrArg (fun H => H ⋙ Over.post D.B.inclusion) hΦ
   let xL := Φ.obj uL
@@ -316,12 +317,12 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
   obtain ⟨AV, ⟨eV⟩, hAV⟩ := exists_sliceEquivalence_of_isSeparable cL hfinL.1 hfinL.2 hlV
   -- the chart of `W`, over that of `V`
   let T := twoFibreProductSquareAlgebraicStacks D.B D.S D.hS g g
-  let eV₀ := PresheafOfCategories.sliceElementsEquivalenceOver V
+  let eV₀ := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V
   let δ := selfIntersectionDiagonalPreHom D.B D.S D.hS V g
   let sQ := selfIntersectionSourceMap D.B D.S D.hS V g T Q eV₀ eQ
   let hWV : W ⟶ V := yoneda.preimage (a ≫ sQ)
   have hes : selfIntersectionDiagonalMap D.B D.S D.hS V g T Q
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ ≫ sQ = 𝟙 _ :=
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ ≫ sQ = 𝟙 _ :=
     selfIntersectionDiagonalMap_comp_sourceMap D.B D.S D.hS V g T Q eV₀ eQ δ
   have hcompat : w₀.hom ≫ hWV = π ≫ u₀.hom := by
     apply yoneda.map_injective
@@ -355,11 +356,11 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
   -- the étale chart step
   obtain ⟨kW, hkW⟩ := exists_oneMorphism_representingMap_eq' D.B D.S D.hS
     (schemeFibredCategory D.B D.S D.hS W) T.pt.val (yoneda.obj W) Q
-    (PresheafOfCategories.sliceElementsEquivalenceOver W) eQ a
-  let K := CatFiberedInGroupoids.homFunctor kW
-  have hK : K ⋙ T.pt.val.val.p = Over.forget W := CatFiberedInGroupoids.homFunctor_comp_p kW
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eQ a
+  let K := CategoryTheory.CatFiberedInGroupoids.homFunctor kW
+  have hK : K ⋙ T.pt.val.val.p = Over.forget W := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p kW
   have hKa : ∀ u : Over W, a.app (op u.left) u.hom =
-      PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u) := by
+      CategoryTheory.PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u) := by
     intro u
     rw [← hkW]
     exact representingMap_app_hom D.B D.S D.hS T.pt.val Q eQ W kW u
@@ -367,14 +368,14 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
     Φ hΦ uL
   have hr₀ := Deformation.Artin.selfIntersectionPoint_base D.B D.S D.hS (Over.forget V)
     D.𝒳.val.val.p Φ hΦ iΛ uL huL
-  have hsec : PresheafOfCategories.sectionOfObj eQ r₀ (rfl : T.pt.val.val.p.obj r₀ = w₀.left) =
-      PresheafOfCategories.sectionOfObj eQ (K.obj w₀) (Functor.congr_obj hK w₀) := by
+  have hsec : CategoryTheory.PresheafOfCategories.sectionOfObj eQ r₀ (rfl : T.pt.val.val.p.obj r₀ = w₀.left) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eQ (K.obj w₀) (Functor.congr_obj hK w₀) := by
     rw [← hKa]
     have h1 := representingMap_app_hom D.B D.S D.hS T.pt.val Q eQ V δ.hom.hom uL
     have h2 := congrArg (fun t : yoneda.obj w₀.left ⟶ Q => t.app (op w₀.left) (𝟙 w₀.left)) hπa
     simp only [NatTrans.comp_app_apply, yoneda_map_app] at h2
     exact h1.symm.trans h2.symm
-  let eψ := PresheafOfCategories.fiberIsoOfSectionOfObj_eq eQ
+  let eψ := CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eQ
     (rfl : T.pt.val.val.p.obj r₀ = w₀.left) (Functor.congr_obj hK w₀) hsec
   let r₀' : T.pt.val.val.obj := r₀
   let ψ : r₀' ⟶ K.obj w₀ := eψ.hom.val
@@ -393,7 +394,7 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
     hK a T.pt.val.property (Space.formallyEtale_of_etale D.B D.S D.hS a ha) hKa w₀ hw₀ r₀ hr₀ ψ hψ
   -- Stacks 07WL at the diagonal point
   let L07 := Deformation.Artin.selfIntersectionPredeformationEquivalence D.B D.S D.hS
-    (Over.forget V) D.𝒳.val.val.p Φ hΦ iΛ uL huL (Functor.IsFiberedInGroupoids.over_forget V)
+    (Over.forget V) D.𝒳.val.val.p Φ hΦ iΛ uL huL (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V)
     D.𝒳.val.property (Deformation.Artin.satisfiesRS_over_forget D.B D.S D.hS V) hRS hfinL.1 hfinL.2
   let := (Deformation.Artin.predeformationCategory iΛ
     (T.pt.val.val.p ⋙ Over.post D.B.inclusion) r₀ hr₀).category
@@ -451,7 +452,7 @@ surjective, lies over a finite type point. -/
 theorem isFiniteTypePoint_of_surjective_residueFieldMap {Y : Scheme.{u}} {K : Type u} [Field K]
     (pt : Spec (.of K) ⟶ Y) [LocallyOfFiniteType pt]
     (hres : Function.Surjective (Scheme.SpecToEquivOfField K Y pt).2) :
-    _root_.AlgebraicGeometry.IsFiniteTypePoint ((Scheme.SpecToEquivOfField K Y pt).1) := by
+    AlgebraicGeometry.IsFiniteTypePoint ((Scheme.SpecToEquivOfField K Y pt).1) := by
   set xf := Scheme.SpecToEquivOfField K Y pt with hxf
   have hfac : pt = Spec.map xf.2 ≫ Y.fromSpecResidueField xf.1 :=
     ((Scheme.SpecToEquivOfField K Y).left_inv pt).symm
@@ -522,7 +523,7 @@ theorem pointsMap_chartFieldPoint {𝒳 : AlgebraicStacks.{u, w} B S hS} {V : Bi
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) (u : Over V)
     (hu : (Over.forget V ⋙ Over.post B.inclusion).obj u =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ L)) ≫ iΛ))
-    (η : (CatFiberedInGroupoids.homFunctor g.hom).obj u ⟶ x₀) :
+    (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u ⟶ x₀) :
     pointsMap B S hS (schemeFibredCategory B S hS V).val (schemeFibredCategory B S hS V).property
         𝒳.val.property g.hom.hom
         (representedChartPointMap B S hS V ((chartFieldPoint iΛ u hu).class B S hS _)) =
@@ -620,11 +621,11 @@ theorem exists_canonicalChart_hasRelationLocalRingDimension_of_isVersal (D : Ver
         (Deformation.versalGroupoid C.projection hp ξ).arrows),
       ∃ m n : ℕ, ringKrullDim ξ.base = m ∧ ringKrullDim Bv = n ∧
         ∃ (V : BigFppfOver D.B D.S D.hS) (g : schemeStack.{u, w} D.B D.S D.hS V ⟶ D.𝒳)
-          (T : Bicategory.TwoCommSq g g) (_hT : Bicategory.IsTwoFibreProduct T)
+          (T : CategoryTheory.Bicategory.TwoCommSq g g) (_hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
           (Q : (BigFppfOver D.B D.S D.hS)ᵒᵖ ⥤ Type u) (_hQ : IsAlgebraicSpace D.B D.S D.hS Q)
           (eQ : StacksRepresentableCFG.EquivalenceOver
-            T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
-          (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare D.B D.S D.hS V g) T)
+            T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
+          (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare D.B D.S D.hS V g) T)
           (ν : Space.points D.B D.S D.hS (yoneda.obj V)),
           AlgebraicStacks.IsSmooth D.B D.S D.hS g ∧
             AlgebraicGeometry.IsFiniteTypePoint (Space.pointsToScheme D.B D.S D.hS V ν) ∧
@@ -633,10 +634,10 @@ theorem exists_canonicalChart_hasRelationLocalRingDimension_of_isVersal (D : Ver
                   (representedChartPointMap D.B D.S D.hS V ν) =
                 objectPoint D.B D.S D.hS iΛ x₀ hx₀ ∧
                 HasRelationLocalRingDimension D.B D.S D.hS V g T Q
-                  (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
+                  (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
                   (Space.pointsMap D.B D.S D.hS (yoneda.obj V)
                     (selfIntersectionDiagonalMap D.B D.S D.hS V g T Q
-                      (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν)
+                      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν)
                   (2 * (m : ℤ) - (n : ℤ)) := by
   intro C hp ξ hξ Bv e
   have : _root_.AlgebraicGeometry.IsOpenImmersion iΛ := hiΛ
@@ -652,12 +653,12 @@ theorem exists_canonicalChart_hasRelationLocalRingDimension_of_isVersal (D : Ver
       (isRepresentableByAlgebraicSpace_schemeFibredCategory D.B D.S D.hS V) _
   obtain ⟨Q, hQ, ⟨eQ⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u}
     D.B D.S D.hS (schemeFibredCategory D.B D.S D.hS V) D.𝒳.val (schemeFibredCategory D.B D.S D.hS V)
-    g.hom g.hom (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom g.hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    g.hom g.hom (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom g.hom) hrep (isRepresentableByAlgebraicSpace_schemeFibredCategory D.B D.S D.hS V)
   let eQ' : StacksRepresentableCFG.EquivalenceOver T.pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p := eQ
-  let eV₀ := PresheafOfCategories.sliceElementsEquivalenceOver V
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p := eQ
+  let eV₀ := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V
   let δ := selfIntersectionDiagonalPreHom D.B D.S D.hS V g
   obtain ⟨W, a, -, ha, L, _, _, _, _, hlL, hsepL, w₀, hw₀, π, hπ, hπa, -⟩ :=
     exists_etaleChart_point_isSeparable_selfIntersection D.B D.S D.hS V g T Q hQ eV₀ eQ' δ
@@ -694,7 +695,7 @@ theorem exists_canonicalChart_hasRelationLocalRingDimension_of_isVersal (D : Ver
   have hes : eδ ≫ sQ = 𝟙 _ := selfIntersectionDiagonalMap_comp_sourceMap D.B D.S D.hS V g T Q
     eV₀ eQ' δ
   obtain ⟨hptL, hpt⟩ := pointMap_comp_algebraMap_eq D.B D.S D.hS π hu₀ hw₀ huL hπ
-  let ηL := (CatFiberedInGroupoids.homFunctor g.hom).map (Over.homMk π rfl : uL ⟶ u₀) ≫ η
+  let ηL := (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map (Over.homMk π rfl : uL ⟶ u₀) ≫ η
   refine ⟨a₁, b₁, h1, h2, V, g, T, hT, Q, hQ, eQ', δ, pν.class D.B D.S D.hS _, hg, ?_,
     pointsMap_chartFieldPoint g iΛ x₀ hx₀ uL huL ηL, ?_⟩
   · rw [Space.pointsToScheme_class, schemePoint_chartFieldPoint, hpt]
@@ -856,3 +857,4 @@ theorem hasLocalRingDimension_of_versalCogroupoid (D : VersalSituation.{u, w})
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

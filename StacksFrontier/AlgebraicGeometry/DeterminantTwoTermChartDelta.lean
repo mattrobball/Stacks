@@ -42,18 +42,20 @@ transport is needed between them.
 * [Stacks Project, Lemma 15.124.4 (Tag 0FJM)](https://stacks.math.columbia.edu/tag/0FJM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
-open scoped TensorProduct
+open _root_.CategoryTheory TwoTermDeterminant
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The determinant of an isomorphism of perfect two-term objects carries the canonical element
 of a rank-zero object to the canonical element of the isomorphic one. -/
@@ -76,7 +78,7 @@ theorem chartDetModuleIso_one_tmul_delta {L : PerfectTwoTermAmplitude X} (hL : I
   let : Algebra Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
     (affineRestriction X h).hom.toAlgebra
   have hflat : Module.Flat Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
-    V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h)
+    (IsAffineOpen.moduleFlat_presheaf_map V.property W.property (AffineOpensGlue.coe_le_coe h))
   have hbc := detBaseChange_one_tmul_delta (affineRestriction X h).hom hflat
     (chartComplex L W) (hL W)
   change detLinearEquivOfIso
@@ -89,3 +91,4 @@ theorem chartDetModuleIso_one_tmul_delta {L : PerfectTwoTermAmplitude X} (hL : I
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

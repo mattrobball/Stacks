@@ -65,9 +65,10 @@ cohomology of `E` is finite over `A`, is not part of that data.
 * [Stacks Project, Tag 07VI](https://stacks.math.columbia.edu/tag/07VI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -89,9 +90,9 @@ public lemma minus_of_isPerfect {A : Type u} [CommRing A]
 /-! ### The boundary condition and the input of openness of versality -/
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 
 /-- For a short exact sequence of deformation situations and a lift of `x` over the middle
@@ -113,7 +114,7 @@ public def ObstructionBoundaryCondition : Prop :=
       (_hψfst : ∀ y : A₂, (ψ y).fst = D₂.q y)
       (_hψsnd : ∀ y : A₂, ((ψ y).snd).val = g₂₁.ringHom y - s (D₂.q y)),
       letI M₁ : SiteModule A B := ⟨D₁.kernel, hmem⟩
-      ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : BigFppfOver B S hS))
+      ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : AlgebraicGeometry.BigFppfOver B S hS))
         (lift₁ : (Under.post p).Fiber
           (Under.mk (eqToHom sit.hx ≫ squareZeroArrow A B S hS toS hA M₁)))
         (φ : lift₁.val.right ⟶ lift₂.val.right),
@@ -147,7 +148,7 @@ public structure OpennessInput
   tangentMap : ∀ M : SiteModule A B,
     ((tangentFunctor A B S hS toS hA p sit.x sit.hx sit.fibered sit.rsStar).functor.obj M :
         Type (max (u + 1) v w)) →
-      DerivedCategory.Ext E
+      CategoryTheory.DerivedCategory.Ext E
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M.obj) 0
   /-- Assumption (ii): the transformation is additive. -/
   tangentMap_add : ∀ (M : SiteModule A B)
@@ -192,3 +193,4 @@ public lemma isNoetherianRing_of_dualDeformationSituation : IsNoetherianRing A :
 end Deformation.Artin.DualNotion
 
 end
+end Stacks

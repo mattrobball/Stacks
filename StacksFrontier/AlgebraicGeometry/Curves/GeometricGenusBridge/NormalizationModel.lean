@@ -46,13 +46,15 @@ model, [Stacks, Tag 0BY1]). The genus is invariant under extension of the ground
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **For a proper curve over an algebraically closed field, the genus of its normalization is
 its geometric genus in the sense of [Stacks, Tag 0BYF].** Let `K` be algebraically closed, `C` a
@@ -64,32 +66,32 @@ The curve `C` is geometrically irreducible over `K`, being irreducible over a se
 field (`AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed`); this is
 the instance the definition of `geometricGenusOfModel` asks for. -/
 theorem genus_normalizationOverField_eq_geometricGenusOfModel (K : Type u) [Field K]
-    [IsAlgClosed K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [IsProper c]
+    [IsAlgClosed K] {C : AlgebraicGeometry.Scheme.{u}} (c : C ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K c] [AlgebraicGeometry.IsProper c]
     (L : Type u) [Field L] [Algebra K L] :
-    haveI : GeometricallyIrreducible c :=
+    haveI : AlgebraicGeometry.GeometricallyIrreducible c :=
       geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed K C c
     ∀ M : NonsingularProjectiveModel L (reducedBaseChange K L c)
         (reducedBaseChangeStructureMap K L c),
       genus (normalizationOverField K c ≫ c) = geometricGenusOfModel K L c M := by
-  have : GeometricallyIrreducible c :=
+  have : AlgebraicGeometry.GeometricallyIrreducible c :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed K C c
   intro M
   -- the model over `K` given by the normalization of `C_K`
   obtain ⟨M₀, e₀, he₀⟩ :=
     exists_nonsingularProjectiveModel_iso_normalization_reducedBaseChange' K K c
   have : IsCurve K M₀.structureMap := M₀.isCurve
-  have : IsProper M₀.structureMap := M₀.isProper_structureMap
-  have hsm : Smooth M₀.structureMap :=
+  have : AlgebraicGeometry.IsProper M₀.structureMap := M₀.isProper_structureMap
+  have hsm : AlgebraicGeometry.Smooth M₀.structureMap :=
     smooth_of_isRegular_over_perfectField M₀.structureMap M₀.isRegular
   -- the genus of `M₀` is the genus of the normalization of `C`
-  have hs : Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 (Spec (.of K)) := by simp
-  have : IsIso (Spec.map (CommRingCat.ofHom (algebraMap K K))) := by rw [hs]; infer_instance
+  have hs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 (AlgebraicGeometry.Spec (.of K)) := by simp
+  have : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K))) := by rw [hs]; infer_instance
   have hC : genus (normalizationOverField K
-      (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K)))) ≫
-        pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K)))) =
+      (pullback.snd c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K)))) ≫
+        pullback.snd c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K)))) =
       genus (normalizationOverField K c ≫ c) :=
     genus_normalizationOverField_eq_of_isIso _ c
-      (pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap K K))))
+      (pullback.fst c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K))))
       (by rw [pullback.condition, hs, Category.comp_id])
   have h₀ : genus M₀.structureMap = genus (normalizationOverField K c ≫ c) := by
     rw [← hC, he₀, genus_comp_iso_eq K M₀.structureMap e₀]
@@ -101,3 +103,4 @@ theorem genus_normalizationOverField_eq_geometricGenusOfModel (K : Type u) [Fiel
 end AlgebraicGeometry
 
 end
+end Stacks

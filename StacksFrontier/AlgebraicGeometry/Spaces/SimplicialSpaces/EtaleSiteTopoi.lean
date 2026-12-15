@@ -32,15 +32,17 @@ inverse image `a⁻¹G` of a sheaf `G` on `X_{spaces, étale}`: they are the pul
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 
@@ -48,7 +50,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 of an augmented simplicial algebraic space: case (A), the transitions being the base-change
 morphisms of sites. Its total site is the site `X_{spaces, étale}` of Lemma 09WC and its topos is
 the small étale topos of the simplicial algebraic space. -/
-abbrev etaleSituation : SimplicialSiteSituation.{u + 1} :=
+abbrev etaleSituation : CategoryTheory.SimplicialSiteSituation.{u + 1} :=
   ⟨Sum.inl (etaleSimplicialSite A)⟩
 
 
@@ -81,11 +83,11 @@ def etaleAugmentationRestrictInverseImageIso (n : SimplexCategory) :
     (etaleAugmentationMorphism A).inverseImage ⋙ (etaleSituation A).restrict n ≅
       (spacesBaseChange_isMorphismOfSites B S hS (A.hom.app (op n))).morphismOfTopoi.inverseImage ⋙
         (sheafEquiv (A := A) n (Type (u + 1))).inverse :=
-  SimplicialSiteSituation.Augmentation.restrictCompInverseImageIso (etaleSituation A)
+  CategoryTheory.SimplicialSiteSituation.Augmentation.restrictCompInverseImageIso (etaleSituation A)
       (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
       (etaleAugmentation A) n ≪≫
     Adjunction.leftAdjointUniq
-      (SimplicialSiteSituation.Augmentation.componentAugmentation (etaleSituation A)
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation (etaleSituation A)
         (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
         (etaleAugmentation A) n).adj
       (((spacesBaseChange_isMorphismOfSites B S hS (A.hom.app (op n))).morphismOfTopoi.adj.comp
@@ -99,3 +101,4 @@ def etaleAugmentationRestrictInverseImageIso (n : SimplexCategory) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

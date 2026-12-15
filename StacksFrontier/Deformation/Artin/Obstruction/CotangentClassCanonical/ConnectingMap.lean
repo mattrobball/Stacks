@@ -13,10 +13,11 @@ exact sequence of a short exact sequence of modules after tensoring with a compl
 connecting map of such a sequence read on a two-term complex.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -46,7 +47,7 @@ public theorem exists_of_boundaryMap_eq_zero (A : Type u) [CommRing A]
 
 section ConnectingTwoTerm
 
-open CategoryTheory.Limits HomologicalComplex CochainComplex
+open _root_.CategoryTheory.Limits _root_.HomologicalComplex _root_.CochainComplex
 
 variable {A : Type u} [CommRing A]
 
@@ -307,3 +308,4 @@ end ConnectingTwoTerm
 end Deformation.Artin
 
 end
+end Stacks

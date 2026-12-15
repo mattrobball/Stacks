@@ -41,7 +41,7 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D] [Enou
 
 /-- The higher right derived functors as a δ-functor, in the models `I`, `J`. -/
 def rightDerivedDeltaOfModel (I : HasDerivedCategory C) (J : HasDerivedCategory D) :
-    DeltaFunctor C D :=
+    CategoryTheory.DeltaFunctor C D :=
   letI := I
   letI := J
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives F
@@ -67,11 +67,11 @@ def rightDerivedZeroIsoOfModel (I : HasDerivedCategory C) (J : HasDerivedCategor
 /-- The δ-functor `rightDerivedDeltaOfModel F I J` is effaceable. -/
 instance effaceable_rightDerivedDeltaOfModel (I : HasDerivedCategory C)
     (J : HasDerivedCategory D) : (rightDerivedDeltaOfModel F I J).Effaceable :=
-  DeltaFunctor.Effaceable.of_isZero_injective _ fun n X _ ↦
+  CategoryTheory.DeltaFunctor.Effaceable.of_isZero_injective _ fun n X _ ↦
     F.isZero_rightDerived_obj_injective_succ n X
 
 /-- A δ-functor, as a δ-family. -/
-def deltaFamilyOfDeltaFunctor (H : DeltaFunctor C D) : DeltaFunctor.DeltaFamily C D where
+def deltaFamilyOfDeltaFunctor (H : CategoryTheory.DeltaFunctor C D) : CategoryTheory.DeltaFunctor.DeltaFamily C D where
   functor := H.functor
   δ hS n := H.δ hS n
   map_g_δ hS n := H.map_g_δ hS n

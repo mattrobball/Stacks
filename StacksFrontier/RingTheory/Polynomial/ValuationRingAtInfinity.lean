@@ -35,6 +35,7 @@ infinity is also introduced as a type `Polynomial.AtInfinity k` of its own.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace Polynomial
@@ -418,3 +419,4 @@ theorem exists_derivation_eq {L : Type*} [Field L] [Algebra (FractionRing k[X]) 
 end AtInfinity
 
 end Polynomial
+end Stacks

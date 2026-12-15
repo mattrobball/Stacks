@@ -77,11 +77,12 @@ nilpotence of `I` is expressed by the inclusion `I ≤ nilradical R`.
 * [The Stacks Project, Tag 0CER](https://stacks.math.columbia.edu/tag/0CER)
 -/
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 namespace Koszul
 
-open RingTheory.Sequence TensorProduct
+open _root_.RingTheory.Sequence _root_.TensorProduct
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {r : ℕ} (f : Fin r → B)
@@ -580,8 +581,8 @@ private theorem bijective_of_isBaseChange_square
 private theorem quasiRegular_baseChange_of_quotient_flat
     (f : Fin r → B)
     (hflat : Module.Flat A (B ⧸ Ideal.span (Set.range f)))
-    (hf : IsQuasiRegular B (List.ofFn f)) :
-    IsQuasiRegular (B ⊗[A] A')
+    (hf : RingTheory.Sequence.IsQuasiRegular B (List.ofFn f)) :
+    RingTheory.Sequence.IsQuasiRegular (B ⊗[A] A')
       (List.ofFn (KoszulH1.fp (A := A) (A' := A') f)) := by
   have hφ : Function.Bijective (quasiRegularCanonicalMap (M := B) f) := by
     change Function.Bijective (quasiRegularCanonicalMap (M := B)
@@ -641,8 +642,8 @@ public theorem quasiRegular_and_h1Regular_baseChange_of_quotient_flat
     {A B A' : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [CommRing A'] [Algebra A A'] {r : ℕ} (f : Fin r → B)
     (hflat : Module.Flat A (B ⧸ Ideal.span (Set.range f))) :
-    (IsQuasiRegular B (List.ofFn f) →
-      IsQuasiRegular (B ⊗[A] A')
+    (RingTheory.Sequence.IsQuasiRegular B (List.ofFn f) →
+      RingTheory.Sequence.IsQuasiRegular (B ⊗[A] A')
         (List.ofFn (KoszulH1.fp (A := A) (A' := A') f))) ∧
     (Koszul.IsH1Regular f →
       Koszul.IsH1Regular (KoszulH1.fp (A := A) (A' := A') f)) :=
@@ -702,7 +703,7 @@ public lemma quotientBaseChangeEquiv_tmul
 map. -/
 public lemma isQuasiRegular_map_of_flat
     {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.Flat)
-    {l : List R} (hl : IsQuasiRegular R l) : IsQuasiRegular S (l.map φ) := by
+    {l : List R} (hl : RingTheory.Sequence.IsQuasiRegular R l) : RingTheory.Sequence.IsQuasiRegular S (l.map φ) := by
   let := φ.toAlgebra
   have : Module.Flat R S := hφ
   exact hl.of_flat_of_isBaseChange (IsBaseChange.linearMap R S)
@@ -716,12 +717,12 @@ public lemma isQuasiRegular_baseChange
     [Module.Flat S T] (I : Ideal R) (K : Type*) [CommRing K] [Algebra R K]
     [Algebra (R ⧸ I) K] [IsScalarTower R (R ⧸ I) K]
     {r : ℕ} (f : Fin r → S)
-    (hqr : IsQuasiRegular (S ⧸ I.map (algebraMap R S))
+    (hqr : RingTheory.Sequence.IsQuasiRegular (S ⧸ I.map (algebraMap R S))
       (List.ofFn (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R S)) (f i))))
     (hflat : Module.Flat (R ⧸ I)
       ((S ⧸ I.map (algebraMap R S)) ⧸
         Ideal.span (Set.range (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R S)) (f i))))) :
-    IsQuasiRegular (K ⊗[R] T) (List.ofFn (fun i ↦ (1 : K) ⊗ₜ[R] algebraMap S T (f i))) := by
+    RingTheory.Sequence.IsQuasiRegular (K ⊗[R] T) (List.ofFn (fun i ↦ (1 : K) ⊗ₜ[R] algebraMap S T (f i))) := by
   have h := (quasiRegular_and_h1Regular_baseChange_of_quotient_flat
     (A' := K) _ hflat).1 hqr
   let e := quotientBaseChangeEquiv (S := S) I K
@@ -775,12 +776,12 @@ public lemma isRegular_fiber
     (U : Submonoid R) [IsLocalization U P]
     (I : Ideal R) (hI : I ≤ (IsLocalRing.maximalIdeal P).comap (algebraMap R P))
     {r : ℕ} (f : Fin r → S) (hf : ∀ i, algebraMap S T (f i) ∈ IsLocalRing.maximalIdeal T)
-    (hqr : IsQuasiRegular (S ⧸ I.map (algebraMap R S))
+    (hqr : RingTheory.Sequence.IsQuasiRegular (S ⧸ I.map (algebraMap R S))
       (List.ofFn (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R S)) (f i))))
     (hflat : Module.Flat (R ⧸ I)
       ((S ⧸ I.map (algebraMap R S)) ⧸
         Ideal.span (Set.range (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R S)) (f i))))) :
-    IsRegular (T ⧸ (IsLocalRing.maximalIdeal P).map (algebraMap P T))
+    RingTheory.Sequence.IsRegular (T ⧸ (IsLocalRing.maximalIdeal P).map (algebraMap P T))
       (List.ofFn (fun i ↦ algebraMap S T (f i))) := by
   let m := IsLocalRing.maximalIdeal P
   let K := P ⧸ m
@@ -792,10 +793,10 @@ public lemma isRegular_fiber
   let e := localizationFiberEquiv (T := T) U m
   have h' := isQuasiRegular_map_of_flat e.symm.toRingHom
     (RingHom.Flat.of_bijective e.symm.bijective) h
-  have hqrD : IsQuasiRegular D (List.ofFn (fun i ↦ Ideal.Quotient.mk (m.map (algebraMap P T))
+  have hqrD : RingTheory.Sequence.IsQuasiRegular D (List.ofFn (fun i ↦ Ideal.Quotient.mk (m.map (algebraMap P T))
       (algebraMap S T (f i)))) := by
     rw [List.map_ofFn] at h'
-    change IsQuasiRegular D (List.ofFn (fun i ↦
+    change RingTheory.Sequence.IsQuasiRegular D (List.ofFn (fun i ↦
       e.symm ((1 : K) ⊗ₜ[R] algebraMap S T (f i)))) at h'
     simpa only [e, localizationFiberEquiv_symm_tmul_one] using h'
   have : IsNoetherianRing (K ⊗[R] T) := Algebra.EssFiniteType.isNoetherianRing K _
@@ -837,7 +838,7 @@ public lemma essentiallyOfFinitePresentation_localization
     [IsScalarTower R S T] [IsScalarTower R P T] [Algebra.FinitePresentation R S]
     (M : Submonoid R) (N : Submonoid S) [IsLocalization M P] [IsLocalization N T]
     (hMN : Algebra.algebraMapSubmonoid S M ≤ N) :
-    (algebraMap P T).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) := by
   rw [RingHom.EssentiallyOfFinitePresentation, toAlgebra_algebraMap]
   let A := P ⊗[R] S
   let ψ : A →ₐ[P] T := Algebra.TensorProduct.lift (Algebra.ofId P T)
@@ -867,7 +868,7 @@ public theorem flat_quotient_span_of_isQuasiRegular_of_locallyNilpotent
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [Module.Flat R S] [Algebra.FinitePresentation R S]
     (I : Ideal R) (hI : I ≤ nilradical R) {r : ℕ} (f : Fin r → S)
-    (hqr : IsQuasiRegular (S ⧸ I.map (algebraMap R S))
+    (hqr : RingTheory.Sequence.IsQuasiRegular (S ⧸ I.map (algebraMap R S))
       (List.ofFn (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R S)) (f i))))
     (hflat : Module.Flat (R ⧸ I)
       ((S ⧸ I.map (algebraMap R S)) ⧸
@@ -893,10 +894,10 @@ public theorem flat_quotient_span_of_isQuasiRegular_of_locallyNilpotent
     have hreg := isRegular_fiber (P := P) (T := T) p.primeCompl I hI' f
       (fun i ↦ (IsLocalization.AtPrime.to_map_mem_maximal_iff T Q (f i)).mpr (hf i))
       hqr hflat
-    have hess : (algebraMap P T).EssentiallyOfFinitePresentation :=
+    have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) :=
       essentiallyOfFinitePresentation_localization (S := S) p.primeCompl Q.primeCompl
         (by rintro _ ⟨x, hx, rfl⟩; exact hx)
-    have hreg' : IsRegular
+    have hreg' : RingTheory.Sequence.IsRegular
         (T ⧸ ((IsLocalRing.maximalIdeal P).map (algebraMap P T) • (⊤ : Submodule T T)))
         (List.ofFn (fun i ↦ algebraMap S T (f i))) := by
       rw [Ideal.smul_eq_mul, Ideal.mul_top]
@@ -951,7 +952,7 @@ public theorem smooth_quotient_span_of_isQuasiRegular_of_locallyNilpotent
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [Module.Flat R S] [Algebra.FinitePresentation R S]
     (I : Ideal R) (hI : I ≤ nilradical R) {r : ℕ} (f : Fin r → S)
-    (hqr : IsQuasiRegular (S ⧸ I.map (algebraMap R S))
+    (hqr : RingTheory.Sequence.IsQuasiRegular (S ⧸ I.map (algebraMap R S))
       (List.ofFn (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R S)) (f i))))
     (hsmooth : Algebra.Smooth (R ⧸ I)
       ((S ⧸ I.map (algebraMap R S)) ⧸
@@ -994,3 +995,4 @@ public theorem smooth_quotient_span_of_isQuasiRegular_of_locallyNilpotent
 end LocallyNilpotent
 
 end Koszul
+end Stacks

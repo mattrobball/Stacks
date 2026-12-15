@@ -38,9 +38,11 @@ numbers are stated explicitly; no condition is imposed on the others.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 /-- **Stacks Project, Tag 0C8N.** If a numerical type has more than eight
 components, it has no eight distinct minus-two indices forming a seven-vertex
@@ -99,3 +101,4 @@ public lemma not_exists_branched_chain_of_eight_minus_two_indices
     (by intro r; fin_cases r <;> norm_num [c]) hzero
 
 end AlgebraicGeometry.NumericalType
+end Stacks

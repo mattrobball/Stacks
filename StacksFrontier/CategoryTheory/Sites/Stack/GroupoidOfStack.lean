@@ -70,13 +70,15 @@ through a strongly cartesian morphism is again one (`IsStronglyCartesian.of_comp
 * [StacksProject 03YI](https://stacks.math.columbia.edu/tag/03YI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
 
@@ -387,7 +389,7 @@ cartesian lift is a morphism of `𝒮'`; fill-ins exist and are unique because t
 being lifted against is strongly cartesian for `p`, and the fill-in it produces is a factor of a
 strongly cartesian morphism through a strongly cartesian one, hence a morphism of `𝒮'`. -/
 theorem isFiberedInGroupoids (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
-    [(stronglyCartesianOver p).IsMultiplicative] : (res p).IsFiberedInGroupoids where
+    [(stronglyCartesianOver p).IsMultiplicative] : (IsFiberedInGroupoids (res p)) where
   exists_lift := by
     intro V U f X hX
     obtain ⟨W, a, ha⟩ :=
@@ -423,7 +425,7 @@ fibred in groupoids. -/
 theorem isFiberedInGroupoids_stronglyCartesianOver (p : 𝒮 ⥤ 𝒞) [p.IsFibered] :
     haveI : (stronglyCartesianOver p).IsMultiplicative :=
       stronglyCartesianOver_isMultiplicative p
-    (wideSubcategoryInclusion (stronglyCartesianOver p) ⋙ p).IsFiberedInGroupoids :=
+    (IsFiberedInGroupoids (wideSubcategoryInclusion (stronglyCartesianOver p) ⋙ p)) :=
   haveI : (stronglyCartesianOver p).IsMultiplicative :=
     stronglyCartesianOver_isMultiplicative p
   StronglyCartesianWide.isFiberedInGroupoids p
@@ -437,7 +439,7 @@ of `p`. Then
 are sheaves, and every descent datum relative to a covering family of `J` is effective. -/
 @[stacks 03YI]
 public theorem IsStack.isStackInGroupoids_stronglyCartesianOver
-    {p : 𝒮 ⥤ 𝒞} {J : GrothendieckTopology 𝒞} (hp : p.IsStack J) :
+    {p : 𝒮 ⥤ 𝒞} {J : GrothendieckTopology 𝒞} (hp : (IsStack p J)) :
     haveI : p.IsFibered := hp.isFibered
     haveI : (stronglyCartesianOver p).IsMultiplicative :=
       stronglyCartesianOver_isMultiplicative p
@@ -500,3 +502,4 @@ public theorem IsStack.isStackInGroupoids_stronglyCartesianOver
 end CategoryTheory.Functor
 
 end
+end Stacks

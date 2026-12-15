@@ -52,42 +52,42 @@ theorem isUnit_natCast_of_ringChar_eq_zero_or_coprime {K : Type*} [Field K] {n :
     omega
   · exact CharP.ringChar_ne_one (Nat.Coprime.eq_one_of_dvd h.symm hd)
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **An integer invertible at a geometric point is invertible on the strict henselization
 there**: if `n > 0` is invertible in the residue field of the geometric point `s`, then `n` is a
 unit in the global sections of the strict henselization of `S` at `s`. -/
 theorem isUnit_intCast_globalSections_strictHenselization {S : Scheme.{u}} (hS : B.Contains S)
-    (s : GeometricPoint S) {n : ℕ} (hn : 0 < n)
+    (s : AlgebraicGeometry.GeometricPoint S) {n : ℕ} (hn : 0 < n)
     (h : ringChar s.residueField = 0 ∨ n.Coprime (ringChar s.residueField)) :
-    IsUnit (((n : ℤ) : Γ(strictHenselization B S hS s, ⊤))) := by
-  have := structureSheafStalkToGeometricField_isLocalHom B S hS s
-  have hR : IsUnit ((n : ℤ) : ↥(etaleLocalRing B S hS s)) := by
-    refine isUnit_of_map_unit (structureSheafStalkToGeometricField B S hS s) _ ?_
+    IsUnit (((n : ℤ) : Γ(AlgebraicGeometry.strictHenselization B S hS s, ⊤))) := by
+  have := AlgebraicGeometry.structureSheafStalkToGeometricField_isLocalHom B S hS s
+  have hR : IsUnit ((n : ℤ) : ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) := by
+    refine isUnit_of_map_unit (AlgebraicGeometry.structureSheafStalkToGeometricField B S hS s) _ ?_
     rw [map_intCast, Int.cast_natCast]
     exact isUnit_natCast_of_ringChar_eq_zero_or_coprime hn h
-  simpa only [map_intCast] using hR.map (Scheme.ΓSpecIso (.of ↥(etaleLocalRing B S hS s))).inv.hom
+  simpa only [map_intCast] using hR.map (Scheme.ΓSpecIso (.of ↥(AlgebraicGeometry.etaleLocalRing B S hS s))).inv.hom
 
 variable {B}
 
 /-- The geometric point of `X ×_S Spec 𝒪^{sh}_{S,f(x)}` determined by `x` lies over `x`. -/
 theorem strictHenselizationBaseChangePoint_map_fst {X S : Scheme.{u}} (hS : B.Contains S)
-    (f : X ⟶ S) (x : GeometricPoint X) :
+    (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X) :
     (strictHenselizationBaseChangePoint B hS f x).map (pullback.fst _ _) = x :=
-  congrArg (fun m : Spec (.of x.residueField) ⟶ X => GeometricPoint.mk x.residueField m)
+  congrArg (fun m : Spec (.of x.residueField) ⟶ X => AlgebraicGeometry.GeometricPoint.mk x.residueField m)
     (pullback.lift_fst _ _ _)
 
 /-- The structure morphism of the strict henselization of `Spec 𝒪^{sh}_{S,f(x)}` at the image of
 the geometric point of `X ×_S Spec 𝒪^{sh}_{S,f(x)}` determined by `x` is an isomorphism. -/
 theorem isIso_strictHenselizationToBase_strictHenselizationBaseChangePoint {X S : Scheme.{u}}
-    (hS : B.Contains S) (f : X ⟶ S) (x : GeometricPoint X) :
-    IsIso (strictHenselizationToBase B _ (contains_strictHenselization B S hS (x.map f))
+    (hS : B.Contains S) (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X) :
+    IsIso (AlgebraicGeometry.strictHenselizationToBase B _ (AlgebraicGeometry.contains_strictHenselization B S hS (x.map f))
       ((strictHenselizationBaseChangePoint B hS f x).map (pullback.snd _ _))) := by
-  refine isIso_strictHenselizationToBase_of_strictlyHenselian B _ _ _ ?_
-  change (pullback.lift x.hom (geometricPointToStrictHenselization B S hS (x.map f)) _ ≫
+  refine AlgebraicGeometry.isIso_strictHenselizationToBase_of_strictlyHenselian B _ _ _ ?_
+  change (pullback.lift x.hom (AlgebraicGeometry.geometricPointToStrictHenselization B S hS (x.map f)) _ ≫
     pullback.snd _ _) default = _
   rw [pullback.lift_snd]
-  exact geometricPointToStrictHenselization_base_default B S hS (x.map f)
+  exact AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS (x.map f)
 
 /-- **A smooth morphism is locally acyclic**, given the inputs `h0EYS`, `h0EZR`, `h0EZS`,
 `h0F08`, `h03SC2`, `h03SC6` and `h0EYD` of the smooth base change theorem
@@ -101,10 +101,10 @@ theorem isLocallyAcyclic_of_smooth
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (pullback.fst S.g S.U.ι)
         S.pulledBackCover)
     {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) [Smooth f] :
-    IsLocallyAcyclic B hX hS f := by
+    AlgebraicGeometry.IsLocallyAcyclic B hX hS f := by
   intro x n hn hchar
-  let π := strictHenselizationToBase B S hS (x.map f)
-  let hS₁ := contains_strictHenselization B S hS (x.map f)
+  let π := AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)
+  let hS₁ := AlgebraicGeometry.contains_strictHenselization B S hS (x.map f)
   let hX₁ := contains_strictHenselizationBaseChange B hX hS f x
   let x₁ := strictHenselizationBaseChangePoint B hS f x
   let A : Ab.{u + 1} := AddCommGrpCat.of (ULift.{u + 1} (ZMod n))
@@ -113,7 +113,7 @@ theorem isLocallyAcyclic_of_smooth
   have h₁ := isLocallyAcyclicAt_of_smooth_of_isIso_strictHenselizationToBase h0EYS h0EZR h0EZS
     h0F08 h03SC2 h03SC6 h0EYD hX₁ hS₁ (pullback.snd f π) x₁ n hn
     (isUnit_intCast_globalSections_strictHenselization B hS (x.map f) hn hchar)
-  have h₂ : IsLocallyAcyclicAt B hX₁ hS₁ (pullback.snd f π)
+  have h₂ : AlgebraicGeometry.IsLocallyAcyclicAt B hX₁ hS₁ (pullback.snd f π)
       ((smallEtaleDerivedPullbackAb (pullback.fst f π)).obj (smallEtaleConstantZModComplex X n))
       x₁ := fun t =>
     (NatTrans.isIso_app_iff_of_iso _
@@ -142,7 +142,7 @@ theorem isUniversallyLocallyAcyclic_of_smooth
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (pullback.fst S.g S.U.ι)
         S.pulledBackCover)
     {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] :
-    IsUniversallyLocallyAcyclic f :=
+    AlgebraicGeometry.IsUniversallyLocallyAcyclic f :=
   fun _ g _ hX' hS' =>
     isLocallyAcyclic_of_smooth h0EYS h0EZR h0EZS h0F08 h03SC2 h03SC6 h0EYD hX' hS'
       (pullback.snd f g)

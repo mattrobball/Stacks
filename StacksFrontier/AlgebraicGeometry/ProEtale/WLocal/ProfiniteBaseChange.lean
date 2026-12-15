@@ -51,6 +51,7 @@ instances.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
@@ -127,8 +128,8 @@ instance spectralSpace_pullback (S : ProfiniteBaseChangeOfComponentMap) :
   have hprod : SpectralSpace (S.X × S.T) := prod_spectralSpace S.X S.T
   have hfib : SpectralSpace (fibreProduct f g) :=
     spectralSpace_of_isClosed_constructibleTopology _
-      ((fibreProduct_isClosed S.componentMap.hom.continuous
-        S.toConnectedComponents.hom.continuous).isClosed_constructibleTopology)
+      ((IsClosed.isClosed_constructibleTopology (fibreProduct_isClosed S.componentMap.hom.continuous
+        S.toConnectedComponents.hom.continuous)))
   let e : S.Y ≃ₜ fibreProduct f g :=
     TopCat.homeoOfIso (TopCat.pullbackIsoProdSubtype S.componentMap S.toConnectedComponents)
   have hcompact : CompactSpace S.Y := e.symm.compactSpace
@@ -136,7 +137,7 @@ instance spectralSpace_pullback (S : ProfiniteBaseChangeOfComponentMap) :
 
 /-- The fibre of the projection `Y → T` over a point is connected. -/
 private theorem projectionFiber_isConnected (S : ProfiniteBaseChangeOfComponentMap.{u})
-    (t : S.T) : IsConnected {y : S.Y | S.toT y = t} := by
+    (t : S.T) : _root_.IsConnected {y : S.Y | S.toT y = t} := by
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (S.toConnectedComponents t)
   have hset : {x' : S.X | S.componentMap x' = S.toConnectedComponents t} =
       connectedComponent x := by
@@ -145,7 +146,7 @@ private theorem projectionFiber_isConnected (S : ProfiniteBaseChangeOfComponentM
       x' ∈ connectedComponent x
     rw [← hx]
     exact ConnectedComponents.coe_eq_coe'
-  have hX : IsConnected {x' : S.X | S.componentMap x' = S.toConnectedComponents t} := by
+  have hX : _root_.IsConnected {x' : S.X | S.componentMap x' = S.toConnectedComponents t} := by
     simpa only [hset] using (isConnected_connectedComponent (x := x))
   exact isConnected_iff_connectedSpace.mpr
     ((fiber_pullback_snd_homeomorphic_fiber S.componentMap
@@ -173,3 +174,4 @@ theorem isHomeomorph_connectedComponentsLift_toT
     exact ⟨ConnectedComponents.mk (e.symm ⟨x, hx⟩).val, (e.symm ⟨x, hx⟩).property⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

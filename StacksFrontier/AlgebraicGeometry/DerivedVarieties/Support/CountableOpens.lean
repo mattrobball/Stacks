@@ -34,6 +34,7 @@ that morphisms over the base are homomorphisms in the corresponding over categor
 * [Stacks Project, Tag 0G0U](https://stacks.math.columbia.edu/tag/0G0U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -41,6 +42,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a countable ring, a finite-type algebra has only countably many algebra maps into a
 countable algebra: such a map is determined by its values on a finite generating set. -/
@@ -57,29 +59,29 @@ private lemma countable_algHom_of_finiteType
 subschemes, and countably many sections over each of them. -/
 private lemma countable_sections_and_opens
     {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X : Over (Spec (.of R))) [IsAffine X.left]
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] :
-    Countable X.left.Opens ∧ ∀ U : X.left.Opens, Countable Γ((↑U : Scheme.{u}), ⊤) := by
-  have hft := LocallyOfFiniteType.finiteType_appLE X.hom
-    (isAffineOpen_top (Spec (.of R))) (isAffineOpen_top X.left) le_top
-  let : Algebra Γ(Spec (.of R), ⊤) Γ(X.left, ⊤) :=
+    (X : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left]
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] :
+    Countable X.left.Opens ∧ ∀ U : X.left.Opens, Countable Γ((↑U : AlgebraicGeometry.Scheme.{u}), ⊤) := by
+  have hft := AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE X.hom
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))) (AlgebraicGeometry.isAffineOpen_top X.left) le_top
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ(X.left, ⊤) :=
     (X.hom.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  have : Algebra.FiniteType Γ(Spec (.of R), ⊤) Γ(X.left, ⊤) := hft
-  have hbase : Cardinal.mk Γ(Spec (.of R), ⊤) ≤ Cardinal.aleph0 := by
-    rw [Cardinal.mk_congr (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv.toEquiv]
+  have : Algebra.FiniteType Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ(X.left, ⊤) := hft
+  have hbase : Cardinal.mk Γ(AlgebraicGeometry.Spec (.of R), ⊤) ≤ Cardinal.aleph0 := by
+    rw [Cardinal.mk_congr (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv.toEquiv]
     exact Cardinal.mk_le_aleph0
   have hΓ : Cardinal.mk Γ(X.left, ⊤) ≤ Cardinal.aleph0 :=
-    (Cardinal.mk_le_of_algebra_finiteType Γ(Spec (.of R), ⊤) Γ(X.left, ⊤)).trans <| by
+    (Cardinal.mk_le_of_algebra_finiteType Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ(X.left, ⊤)).trans <| by
       simpa using hbase
-  have hsize : X.left.size ≤ Cardinal.aleph0 := by
+  have hsize : (Scheme.size X.left) ≤ Cardinal.aleph0 := by
     rw [Scheme.size_of_isAffine X.left]
     exact max_le le_rfl hΓ
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have : IsNoetherian X.left := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := ⟨⟩
   have key (U : X.left.Opens) : ∃ s : Finset X.left.affineOpens, U = ⨆ W ∈ s, W.val := by
     obtain ⟨s, hs, hU⟩ :=
-      (isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X.left)).mp
+      (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X.left)).mp
         (TopologicalSpace.NoetherianSpace.isCompact (U : Set X.left))
     exact ⟨hs.toFinset, by rw [hU]; simp⟩
   constructor
@@ -93,8 +95,8 @@ private lemma countable_sections_and_opens
     have (W : s) : Countable Γ(X.left, W.val.val) :=
       Cardinal.mk_le_aleph0_iff.mp ((Scheme.mk_sections_le_size X.left W.val).trans hsize)
     have : Countable Γ(X.left, U) :=
-      (X.left.sections_restrict_injective_of_iSup s (·.val) U hU').countable
-    exact (Scheme.restrictFunctorΓ.app
+      ((Scheme.sections_restrict_injective_of_iSup X.left s (·.val) U hU')).countable
+    exact (AlgebraicGeometry.Scheme.restrictFunctorΓ.app
       (Opposite.op U)).commRingCatIsoToRingEquiv.toEquiv.injective.countable
 
 /-- The two countability statements for a pair of affine schemes of finite type over a countable
@@ -102,54 +104,54 @@ Noetherian ring, proved together so that the sections of the opens of the source
 when counting morphisms. -/
 private lemma countable_both
     {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X Y : Over (Spec (.of R))) [IsAffine X.left] [IsAffine Y.left]
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom] :
+    (X Y : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left]
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom] :
     Countable X.left.Opens ∧ ∀ (U : X.left.Opens) (V : Y.left.Opens),
       Countable
-        ((Over.mk (U.ι ≫ X.hom) : Over (Spec (.of R))) ⟶
-          (Over.mk (V.ι ≫ Y.hom) : Over (Spec (.of R)))) := by
+        ((Over.mk (U.ι ≫ X.hom) : Over (AlgebraicGeometry.Spec (.of R))) ⟶
+          (Over.mk (V.ι ≫ Y.hom) : Over (AlgebraicGeometry.Spec (.of R)))) := by
   obtain ⟨hopens, hsections⟩ := countable_sections_and_opens X
   refine ⟨hopens, fun U V => ?_⟩
-  have : Countable Γ((↑U : Scheme.{u}), ⊤) := hsections U
-  let : Algebra Γ(Spec (.of R), ⊤) Γ(Y.left, ⊤) := Y.hom.appTop.hom.toAlgebra
-  let : Algebra Γ(Spec (.of R), ⊤) Γ((↑U : Scheme.{u}), ⊤) :=
+  have : Countable Γ((↑U : AlgebraicGeometry.Scheme.{u}), ⊤) := hsections U
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ(Y.left, ⊤) := Y.hom.appTop.hom.toAlgebra
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ((↑U : AlgebraicGeometry.Scheme.{u}), ⊤) :=
     (U.ι ≫ X.hom).appTop.hom.toAlgebra
-  have : Algebra.FiniteType Γ(Spec (.of R), ⊤) Γ(Y.left, ⊤) := by
+  have : Algebra.FiniteType Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ(Y.left, ⊤) := by
     rw [← RingHom.finiteType_algebraMap, RingHom.algebraMap_toAlgebra]
-    simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-      LocallyOfFiniteType.finiteType_appLE Y.hom
-        (isAffineOpen_top (Spec (.of R))) (isAffineOpen_top Y.left) le_top
+    simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+      AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE Y.hom
+        (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))) (AlgebraicGeometry.isAffineOpen_top Y.left) le_top
   let code :
-      ((Over.mk (U.ι ≫ X.hom) : Over (Spec (.of R))) ⟶
-        (Over.mk (V.ι ≫ Y.hom) : Over (Spec (.of R)))) →
-        (Γ(Y.left, ⊤) →ₐ[Γ(Spec (.of R), ⊤)] Γ((↑U : Scheme.{u}), ⊤)) := fun f =>
+      ((Over.mk (U.ι ≫ X.hom) : Over (AlgebraicGeometry.Spec (.of R))) ⟶
+        (Over.mk (V.ι ≫ Y.hom) : Over (AlgebraicGeometry.Spec (.of R)))) →
+        (Γ(Y.left, ⊤) →ₐ[Γ(AlgebraicGeometry.Spec (.of R), ⊤)] Γ((↑U : AlgebraicGeometry.Scheme.{u}), ⊤)) := fun f =>
     { (f.left ≫ V.ι).appTop.hom with
       commutes' := fun r => by
         change (Y.hom.appTop ≫ (f.left ≫ V.ι).appTop).hom r =
           (U.ι ≫ X.hom).appTop.hom r
-        rw [← Scheme.Hom.comp_appTop]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
         have hw : (f.left ≫ V.ι) ≫ Y.hom = U.ι ≫ X.hom := by
           have hw' := f.w
           change f.left ≫ (V.ι ≫ Y.hom) = U.ι ≫ X.hom at hw'
           simpa only [Category.assoc] using hw'
         rw [hw] }
   have : Countable
-      (Γ(Y.left, ⊤) →ₐ[Γ(Spec (.of R), ⊤)] Γ((↑U : Scheme.{u}), ⊤)) :=
+      (Γ(Y.left, ⊤) →ₐ[Γ(AlgebraicGeometry.Spec (.of R), ⊤)] Γ((↑U : AlgebraicGeometry.Scheme.{u}), ⊤)) :=
     countable_algHom_of_finiteType
   refine Function.Injective.countable (f := code) fun f g h => ?_
   apply Over.OverMorphism.ext
   apply (cancel_mono V.ι).mp
-  apply ext_of_isAffine
-  exact congrArg (fun q : Γ(Y.left, ⊤) →ₐ[Γ(Spec (.of R), ⊤)]
-    Γ((↑U : Scheme.{u}), ⊤) => CommRingCat.ofHom q.toRingHom) h
+  apply AlgebraicGeometry.ext_of_isAffine
+  exact congrArg (fun q : Γ(Y.left, ⊤) →ₐ[Γ(AlgebraicGeometry.Spec (.of R), ⊤)]
+    Γ((↑U : AlgebraicGeometry.Scheme.{u}), ⊤) => CommRingCat.ofHom q.toRingHom) h
 
 /-- An affine scheme of finite type over a countable Noetherian ring has countably many open
 subschemes. -/
 public theorem countable_opens_of_affine_finiteType
     {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X : Over (Spec (.of R))) [IsAffine X.left]
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] :
+    (X : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left]
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] :
     Countable X.left.Opens :=
   (countable_both X X).1
 
@@ -157,15 +159,16 @@ public theorem countable_opens_of_affine_finiteType
 morphisms over the base between any two of their open subschemes is countable. -/
 public theorem countable_open_hom_of_affine_finiteType
     {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X Y : Over (Spec (.of R))) [IsAffine X.left] [IsAffine Y.left]
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom]
+    (X Y : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left]
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom]
     (U : X.left.Opens) (V : Y.left.Opens) :
     Countable
-      ((Over.mk (U.ι ≫ X.hom) : Over (Spec (.of R))) ⟶
-        (Over.mk (V.ι ≫ Y.hom) : Over (Spec (.of R)))) :=
+      ((Over.mk (U.ι ≫ X.hom) : Over (AlgebraicGeometry.Spec (.of R))) ⟶
+        (Over.mk (V.ι ≫ Y.hom) : Over (AlgebraicGeometry.Spec (.of R)))) :=
   (countable_both X Y).2 U V
 
 end AlgebraicGeometry
 
 end
+end Stacks

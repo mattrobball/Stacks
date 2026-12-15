@@ -36,18 +36,20 @@ the `IsPullback` field directly.
 * [Stacks Project, Tag 0263](https://stacks.math.columbia.edu/tag/0263)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0263.** An étale presentation of an algebraic space by a scheme over `S` together
 with an étale equivalence relation on it. -/
 @[stacks 0263]
-structure Presentation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure Presentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hF : IsAlgebraicSpace B S hS F) where
   /-- The presenting scheme over `S`. -/
   U : BigFppfOver B S hS
@@ -64,13 +66,14 @@ structure Presentation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S
   toSpace : yoneda.obj U ⟶ F
   /-- The atlas is surjective after every representable base change. -/
   surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) toSpace
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) toSpace
   /-- The atlas is étale after every representable base change. -/
   etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) toSpace
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) toSpace
   /-- The relation is the fibre product `U ×_F U`. -/
   isPullback : IsPullback (yoneda.map target) (yoneda.map source) toSpace toSpace
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

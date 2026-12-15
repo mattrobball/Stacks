@@ -177,7 +177,7 @@ out of `(f)ᵏ G`, with the precomposition `smulPowToIdealPowSmul`.
 The open `W` is a variable constrained by `hW` rather than the complement itself because `θ` is
 stated over it. -/
 theorem exists_hom_app_eq_overApp_smul_pow [AlgebraicGeometry.IsNoetherian X]
-    (f : Γ(X, ⊤)) (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent]
+    (f : Γ(X, ⊤)) (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent]
     {W : X.Opens} (hW : (principalIdealSheaf f).support.compl = W)
     (θ : G.over W ⟶ F.over W) :
     ∃ (k : ℕ) (ψ : G ⟶ F), ∀ {V : X.Opens} (hV : V ≤ W) (g : Γ(G, V)),
@@ -196,7 +196,7 @@ theorem exists_hom_app_eq_overApp_smul_pow [AlgebraicGeometry.IsNoetherian X]
 /-- **A morphism defined on `D(f)` extends to `X` after multiplication by a power of `f`**, in
 the form that names the principal open. See `exists_hom_app_eq_overApp_smul_pow`. -/
 theorem exists_hom_app_eq_overApp_smul_pow_basicOpen [AlgebraicGeometry.IsNoetherian X]
-    (f : Γ(X, ⊤)) (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent]
+    (f : Γ(X, ⊤)) (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent]
     (θ : G.over (X.basicOpen f) ⟶ F.over (X.basicOpen f)) :
     ∃ (k : ℕ) (ψ : G ⟶ F), ∀ {V : X.Opens} (hV : V ≤ X.basicOpen f) (g : Γ(G, V)),
       ψ.app V g = overApp θ hV (restrictTop f V ^ k • g) :=

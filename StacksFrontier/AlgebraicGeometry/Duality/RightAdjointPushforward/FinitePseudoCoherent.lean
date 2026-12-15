@@ -26,8 +26,9 @@ of Tag 0BV0 with the t-exact functor of restriction of scalars.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -82,7 +83,7 @@ theorem derivedCategoryBPlus_derivedHomSheaf_obj [IsFinite f] [PseudoCoherent f]
             ((DerivedCategory.homologyFunctor
                 (SheafOfModules.{u} (pushforwardRingCatSheaf f)) n).obj
               ((derivedHomSheaf f).obj K)) :=
-      ((SheafOfModules.restrictScalars f.toRingCatSheafHom).mapDerivedCategoryHomologyIso n).app _
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.restrictScalars f.toRingCatSheafHom) n)).app _
     refine (Stacks.AlgebraicGeometry.QcohLimits.affine_isQuasicoherent_restrictScalars_iff f
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (pushforwardRingCatSheaf f)) n).obj
         ((derivedHomSheaf f).obj K))).1 ?_
@@ -91,3 +92,4 @@ theorem derivedCategoryBPlus_derivedHomSheaf_obj [IsFinite f] [PseudoCoherent f]
         (e.app K ≪≫ derivedInternalHomPushforwardObjIso f K)).symm ≪≫ e') hq
 
 end AlgebraicGeometry
+end Stacks

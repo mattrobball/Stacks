@@ -59,16 +59,18 @@ affine, and no hypothesis on `𝒳`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.monoidalCategoryQuasicoherentModules
   AlgebraicStacks.quasicoherentSymmetricCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   {R : Type u} [CommRing R]
   (F : AlgebraicStacks.quasicoherentModules B S hS 𝒳 ⥤ ModuleCat.{u} R) [F.LaxBraided]
@@ -144,8 +146,8 @@ diagonal of the view of `𝒳` over the terminal scheme `Spec ℤ`
 (Stacks 0GQE over `Spec ℤ`). -/
 @[stacks 0GRK]
 theorem exists_ringHom_tensorFunctor_comp_quasicoherentPushforward
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (hUaff : IsAffineOver B S hS U) (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) :
     ∃ hg : AlgebraicStacks.IsAffineHom B S hS g,
@@ -163,3 +165,4 @@ theorem exists_ringHom_tensorFunctor_comp_quasicoherentPushforward
     ⟨affineTensorFunctorGlobalSectionsIso g hg F hUaff⟩⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

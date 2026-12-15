@@ -91,7 +91,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- A morphism of the underlying category is a morphism of the Karoubi envelope exactly when it
 factors through the two idempotents: `Hom((X, p), (Y, q)) = q ∘ Hom(X, Y) ∘ p`. -/
-theorem comm_iff_exists {P Q : Karoubi C} (f : P.X ⟶ Q.X) :
+theorem _root_.Stacks.CategoryTheory.Idempotents.Karoubi.comm_iff_exists {P Q : Karoubi C} (f : P.X ⟶ Q.X) :
     P.p ≫ f ≫ Q.p = f ↔ ∃ c : P.X ⟶ Q.X, f = P.p ≫ c ≫ Q.p := by
   refine ⟨fun h => ⟨f, h.symm⟩, fun h => ?_⟩
   obtain ⟨c, rfl⟩ := h
@@ -105,21 +105,21 @@ variable {R : Type*} [Semiring R] {C : Type u} [Category.{v} C] [Preadditive C] 
 
 /-- Scalar multiplication on a morphism module of the Karoubi envelope of an `R`-linear
 category: the two idempotents absorb it because composition is `R`-bilinear. -/
-local instance instSMul {P Q : Karoubi C} : SMul R (P ⟶ Q) where
+local instance _root_.Stacks.CategoryTheory.Idempotents.Karoubi.instSMul {P Q : Karoubi C} : SMul R (P ⟶ Q) where
   smul r f := ⟨r • f.f, by rw [Linear.smul_comp, Linear.comp_smul, f.comm]⟩
 
 @[simp]
-theorem smul_f {P Q : Karoubi C} (r : R) (f : P ⟶ Q) : (r • f).f = r • f.f :=
+theorem _root_.Stacks.CategoryTheory.Idempotents.Karoubi.smul_f {P Q : Karoubi C} (r : R) (f : P ⟶ Q) : (r • f).f = r • f.f :=
   rfl
 
 /-- The morphisms of the Karoubi envelope of an `R`-linear category form an `R`-module, the
 structure being inherited from the morphisms of the underlying category. -/
-local instance instModule {P Q : Karoubi C} : Module R (P ⟶ Q) :=
+local instance _root_.Stacks.CategoryTheory.Idempotents.Karoubi.instModule {P Q : Karoubi C} : Module R (P ⟶ Q) :=
   Function.Injective.module R (inclusionHom P Q) (fun _ _ h => hom_ext _ _ h) fun _ _ => rfl
 
 /-- The Karoubi envelope of an `R`-linear category is `R`-linear. -/
-local instance linear : Linear R (Karoubi C) where
-  homModule _ _ := instModule
+local instance _root_.Stacks.CategoryTheory.Idempotents.Karoubi.linear : Linear R (Karoubi C) where
+  homModule _ _ := Stacks.CategoryTheory.Idempotents.Karoubi.instModule
   smul_comp _ _ _ _ _ _ := hom_ext _ _ (by simp)
   comp_smul _ _ _ _ _ _ := hom_ext _ _ (by simp)
 
@@ -150,8 +150,8 @@ theorem hom_motive_iff (S : CorrespondenceStructure.{v, u, w} D) {M N : S.Motive
     (∃ f : M ⟶ N, f.f = c) ↔ ∃ c₀ : M.X ⟶ N.X, c = M.p ≫ c₀ ≫ N.p := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · obtain ⟨f, rfl⟩ := h
-    exact (Karoubi.comm_iff_exists f.f).1 f.comm
-  · exact ⟨⟨c, (Karoubi.comm_iff_exists c).2 h⟩, rfl⟩
+    exact (CategoryTheory.Idempotents.Karoubi.comm_iff_exists f.f).1 f.comm
+  · exact ⟨⟨c, (CategoryTheory.Idempotents.Karoubi.comm_iff_exists c).2 h⟩, rfl⟩
 
 /-- The graph functor into the category of correspondences: the identity on objects, and
 `f ↦ [Γ_f]` on morphisms. -/
@@ -200,7 +200,7 @@ Karoubi envelope. -/
   instance_reducible]
 def linear (S : CorrespondenceStructure.{v, u, w} D) [Preadditive S.Obj] [Linear ℚ S.Obj] :
     Linear ℚ S.Motive :=
-  Karoubi.linear
+  CategoryTheory.Idempotents.Karoubi.linear
 
 end CorrespondenceStructure
 

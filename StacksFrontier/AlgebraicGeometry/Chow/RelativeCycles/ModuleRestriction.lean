@@ -136,12 +136,12 @@ theorem supp_pullback_fiberι_restrict {X S U V : Scheme.{u}} (f : X ⟶ S) (fU 
     [F.IsFiniteType] (t : V) :
     SheafOfModules.supp ((Scheme.Modules.pullback (fU.fiberι t)).obj
         ((Scheme.Modules.pullback j).obj F)) =
-      (restrictedFiberMap f fU j i h t) ⁻¹'
+      (AlgebraicGeometry.restrictedFiberMap f fU j i h t) ⁻¹'
         SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (i t))).obj F) := by
   have hpoint : ∀ y : fU.fiber t,
-      f.fiberι (i t) (restrictedFiberMap f fU j i h t y) = j (fU.fiberι t y) := fun y => by
+      f.fiberι (i t) (AlgebraicGeometry.restrictedFiberMap f fU j i h t y) = j (fU.fiberι t y) := fun y => by
     simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun q : fU.fiber t ⟶ X => q y) (restrictedFiberMap_fiberι f fU j i h t)
+      congrArg (fun q : fU.fiber t ⟶ X => q y) (AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i h t)
   rw [SheafOfModules.supp_pullback, SheafOfModules.supp_pullback, SheafOfModules.supp_pullback]
   ext y
   simp only [Set.mem_preimage, hpoint]
@@ -149,8 +149,8 @@ theorem supp_pullback_fiberι_restrict {X S U V : Scheme.{u}} (f : X ⟶ S) (fU 
 /-- The fibre map of a square of open immersions is an open immersion, as an instance. -/
 private instance isOpenImmersion_restrictedFiberMap {X S U V : Scheme.{u}} (f : X ⟶ S)
     (fU : U ⟶ V) (j : U ⟶ X) [IsOpenImmersion j] (i : V ⟶ S) [IsOpenImmersion i]
-    (h : j ≫ f = fU ≫ i) (t : V) : IsOpenImmersion (restrictedFiberMap f fU j i h t) :=
-  restrictedFiberMap_isOpenImmersion f fU j i h t
+    (h : j ≫ f = fU ≫ i) (t : V) : IsOpenImmersion (AlgebraicGeometry.restrictedFiberMap f fU j i h t) :=
+  AlgebraicGeometry.restrictedFiberMap_isOpenImmersion f fU j i h t
 
 /-- Comparison of the two ways of pulling a module back to the fibre of the restricted morphism
 over `t`: restricting to `U` and then pulling back to the fibre of `fU`, or pulling back to the
@@ -158,11 +158,11 @@ fibre of `f` over `i t` and then along the canonical map of fibres. -/
 private def fiberPullbackIso {X S U V : Scheme.{u}} (f : X ⟶ S) (fU : U ⟶ V) (j : U ⟶ X)
     (i : V ⟶ S) (h : j ≫ f = fU ≫ i) (F : X.Modules) (t : V) :
     (Scheme.Modules.pullback (fU.fiberι t)).obj ((Scheme.Modules.pullback j).obj F) ≅
-      (Scheme.Modules.pullback (restrictedFiberMap f fU j i h t)).obj
+      (Scheme.Modules.pullback (AlgebraicGeometry.restrictedFiberMap f fU j i h t)).obj
         ((Scheme.Modules.pullback (f.fiberι (i t))).obj F) :=
   (Scheme.Modules.pullbackComp (fU.fiberι t) j).app F ≪≫
-    (Scheme.Modules.pullbackCongr (restrictedFiberMap_fiberι f fU j i h t).symm).app F ≪≫
-      ((Scheme.Modules.pullbackComp (restrictedFiberMap f fU j i h t)
+    (Scheme.Modules.pullbackCongr (AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i h t).symm).app F ≪≫
+      ((Scheme.Modules.pullbackComp (AlgebraicGeometry.restrictedFiberMap f fU j i h t)
         (f.fiberι (i t))).app F).symm
 
 /-- The multiplicity of the restricted module at a point of a fibre of `fU` is the multiplicity
@@ -173,9 +173,9 @@ theorem sheafMultiplicity_pullback_fiberι_restrict {X S U V : Scheme.{u}} (f : 
     sheafMultiplicity ((Scheme.Modules.pullback (fU.fiberι t)).obj
           ((Scheme.Modules.pullback j).obj F)) x =
       sheafMultiplicity ((Scheme.Modules.pullback (f.fiberι (i t))).obj F)
-        (restrictedFiberMap f fU j i h t x) :=
+        (AlgebraicGeometry.restrictedFiberMap f fU j i h t x) :=
   (sheafMultiplicity_eq_of_iso (fiberPullbackIso f fU j i h F t) x).trans
-    (sheafMultiplicity_pullback_of_isOpenImmersion (restrictedFiberMap f fU j i h t) _ x)
+    (sheafMultiplicity_pullback_of_isOpenImmersion (AlgebraicGeometry.restrictedFiberMap f fU j i h t) _ x)
 
 /-! ### Restriction of the associated family -/
 
@@ -196,7 +196,7 @@ theorem supportDimension_le_of_openRestriction {X S U V : Scheme.{u}} (f : X ⟶
   intro t
   rw [supp_pullback_fiberι_restrict f fU j i h F t]
   exact (topologicalKrullDim_preimage_le
-    (restrictedFiberMap f fU j i h t).isEmbedding.isInducing _).trans (hdim (i t))
+    (AlgebraicGeometry.restrictedFiberMap f fU j i h t).isEmbedding.isInducing _).trans (hdim (i t))
 
 /-- **Stacks Project, Tag 0H4R.** The restriction to `U/V` of the family of cycles associated to
 a quasi-coherent module of finite type is the family associated to the module restricted to `U`.
@@ -222,7 +222,7 @@ theorem familyAssociatedToModule_openRestriction {X S U V : Scheme.{u}} (f : X �
       (IsOpenImmersion.iff_isIso_stalkMap.mp (inferInstance : IsOpenImmersion i)).2 t
     exact (IsLocalRing.ResidueField.mapEquiv
       (asIso (i.stalkMap t)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom
-  let g := restrictedFiberMap f fU j i h t
+  let g := AlgebraicGeometry.restrictedFiberMap f fU j i h t
   let sX := fU.fiberToSpecResidueField t
   let sY := f.fiberToSpecResidueField (i t)
   let Cx := fieldChowSituation (V.residueField t)
@@ -236,7 +236,7 @@ theorem familyAssociatedToModule_openRestriction {X S U V : Scheme.{u}} (f : X �
     rw [fieldChowSituation_dimensionFunction_eq_zero,
       fieldChowSituation_dimensionFunction_eq_zero]
   have hdimRel := relativeDimension_eq_of_openImmersion_over_iso g sX sY eRes
-    (restrictedFiberMap_comp_fiberToSpecResidueField f fU j i h t).symm
+    (AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField f fU j i h t).symm
     Cx.dimensionFunction Cy.dimensionFunction hδ x
   have hsupp : x ∈ SheafOfModules.supp N ↔ g x ∈ SheafOfModules.supp M := by
     rw [supp_pullback_fiberι_restrict f fU j i h F t]

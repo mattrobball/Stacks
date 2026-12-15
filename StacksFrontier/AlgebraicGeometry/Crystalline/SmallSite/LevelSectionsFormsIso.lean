@@ -107,6 +107,7 @@ used or assumed, and no flatness or finiteness hypothesis appears.  The hypothes
 * [Stacks Project, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -116,7 +117,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -185,8 +186,8 @@ theorem levelTensorFormsTop_eq :
 `...SmallSite.wholeSpaceEnvelopeRing`.  It is the ring the comparison of [Stacks, Tag 07KK] and
 the cosimplicial module `Ω_{D(*)}` of [Stacks, Tag 07L1] are built from. -/
 abbrev wholeSpaceLevelEnvelope (m : ℕ) :=
-  (_root_.Crystalline.tensorPowerEnvelope (affineSituation S hp)
-    (_root_.Crystalline.canonicalPresentation (affineSituation S hp)) m).object
+  (tensorPowerEnvelope (affineSituation S hp)
+    (canonicalPresentation (affineSituation S hp)) m).object
 
 omit [IsAffine S.X] [IsAffine S.S.scheme] in
 /-- **`p` is nilpotent modulo the divided power ideal of `E(n)`**, so that the completed divided
@@ -195,9 +196,9 @@ powers of [Stacks, Tag 07KD] and the comparison of [Stacks, Tag 07KK] exist ther
 theorem wholeSpaceLevelEnvelope_prime_nilpotent (m : ℕ) :
     IsNilpotent (Ideal.Quotient.mk (wholeSpaceLevelEnvelope hp m).ideal
       ((affineSituation S hp).p : (wholeSpaceLevelEnvelope hp m))) :=
-  _root_.Crystalline.polynomialDividedPowerEnvelope_prime_nilpotent (affineSituation S hp)
-    (_root_.Crystalline.tensorPowerPresentation (affineSituation S hp)
-      (_root_.Crystalline.canonicalPresentation (affineSituation S hp)) m)
+  polynomialDividedPowerEnvelope_prime_nilpotent (affineSituation S hp)
+    (tensorPowerPresentation (affineSituation S hp)
+      (canonicalPresentation (affineSituation S hp)) m)
 
 /-- **`E(n)` as a `Γ(S, ⊤)`-algebra**, through its own structure map.  This is the instance the
 comparison `...SmallSite.wholeSpaceLevelComparison` carries in its type, and it is supplied here
@@ -205,16 +206,16 @@ rather than declared globally for the reason
 `...SmallSite.wholeSpaceEnvelopeFromBase` records. -/
 abbrev wholeSpaceLevelEnvelopeAlgebra (m : ℕ) :
     Algebra (Γ(S.S.scheme, ⊤) : Type u) (wholeSpaceLevelEnvelope hp m) :=
-  (_root_.Crystalline.tensorPowerEnvelope (affineSituation S hp)
-    (_root_.Crystalline.canonicalPresentation (affineSituation S hp))
+  (tensorPowerEnvelope (affineSituation S hp)
+    (canonicalPresentation (affineSituation S hp))
     m).structureMap.toRingHom.toAlgebra
 
 /-- **[Stacks, Tag 07KK] at `E(n)`**: the comparison of the three inverse limits of divided power
 differentials, whose cutoff fixes the levels at which the two shapes of `Ω_{D(n)}` agree.  This is
 `Crystalline.tensorPowerEnvelopeCompletionComparison`. -/
 abbrev wholeSpaceLevelComparison (m : ℕ) :=
-  _root_.Crystalline.tensorPowerEnvelopeCompletionComparison (affineSituation S hp)
-    (_root_.Crystalline.canonicalPresentation (affineSituation S hp)) m
+  tensorPowerEnvelopeCompletionComparison (affineSituation S hp)
+    (canonicalPresentation (affineSituation S hp)) m
 
 /-! ### The degreewise isomorphism -/
 
@@ -273,7 +274,7 @@ def levelTensorFormsCrossingEquiv :
     (wholeSpaceLevelEnvelope hp n.len).ideal (wholeSpaceLevelEnvelope hp n.len).dividedPowers
     (affineSituation S hp).p (wholeSpaceLevelEnvelope_prime_nilpotent hp n.len)
     (wholeSpaceLevelComparison hp n.len)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+    (uniformLevel (affineSituation S hp) + e)
     (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n.len e).1
     (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n.len e).2
     _ (crysDividedPowers S (wholeSpaceLevelObj hp e n).obj)
@@ -284,7 +285,7 @@ def levelTensorFormsCrossingEquiv :
       _ _ (wholeSpaceEnvelopeRingLevelEquiv hp n.len e)
       (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv hp n.len e)
       (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv_symm hp n.len e))
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) _ rfl
+    (uniformLevel (affineSituation S hp) + e) _ rfl
     (levelSectionsModuleTop hp F e n : Type u) _ _
     (levelSectionsModule hp F n e) (levelSectionsModuleAtLevel hp F n e)
     (levelSectionsIsScalarTowerAtLevel hp F n e)
@@ -344,3 +345,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

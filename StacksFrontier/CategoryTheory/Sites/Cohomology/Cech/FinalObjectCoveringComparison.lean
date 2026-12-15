@@ -278,8 +278,8 @@ variable {M : SheafOfModules.{u} O} (R : InjectiveResolution M)
 complex of the resolved module. -/
 def cechRowAugmentation :
     (cechFunctorZ U O ρ).obj M ⟶ rowZero (cechBicomplex U O ρ R.cochainComplex).flip where
-  f p := ((cechFunctorZ U O ρ).map R.inclusionZero).f p
-  comm' p p' _ := ((cechFunctorZ U O ρ).map R.inclusionZero).comm p p'
+  f p := ((cechFunctorZ U O ρ).map (CategoryTheory.InjectiveResolution.inclusionZero R)).f p
+  comm' p p' _ := ((cechFunctorZ U O ρ).map (CategoryTheory.InjectiveResolution.inclusionZero R)).comm p p'
 
 /-- The flipped Čech bicomplex of an injective resolution has finitely many nonzero terms on each
 antidiagonal. -/
@@ -315,11 +315,11 @@ theorem hypotheses_cechRowAugmentation
       exact (exactAt_cechTermFunctor_mapHomologicalComplex U O ρ m R q (hM m q hq)).of_iso
         (cechBicomplexFlipXIso U O ρ R m).symm
   inducesIsoKernel p := by
-    have hz : ((cechFunctorZ U O ρ).map R.inclusionZero).f p ≫
+    have hz : ((cechFunctorZ U O ρ).map (CategoryTheory.InjectiveResolution.inclusionZero R)).f p ≫
         ((cechBicomplex U O ρ R.cochainComplex).flip.X p).d 0 1 = 0 := by
-      change ((cechFunctorZ U O ρ).map R.inclusionZero).f p ≫
+      change ((cechFunctorZ U O ρ).map (CategoryTheory.InjectiveResolution.inclusionZero R)).f p ≫
         ((cechFunctorZ U O ρ).map (R.cochainComplex.d 0 1)).f p = 0
-      rw [← HomologicalComplex.comp_f, ← Functor.map_comp, R.inclusionZero_comp_d,
+      rw [← HomologicalComplex.comp_f, ← Functor.map_comp, (CategoryTheory.InjectiveResolution.inclusionZero_comp_d R),
         Functor.map_zero, HomologicalComplex.zero_f]
     refine ⟨hz, ?_⟩
     rcases lt_or_ge p 0 with hp | hp
@@ -331,22 +331,22 @@ theorem hypotheses_cechRowAugmentation
       let e := cechFunctorZEvalIso U O ρ m
       let := HasDerivedCategory.standard (SheafOfModules.{u} O)
       have hS := Stacks.CechSite.Acyclic.exact_inclusionZero R
-      have hmono : Mono R.inclusionZero := Stacks.CechSite.Acyclic.mono_inclusionZero R
+      have hmono : Mono (CategoryTheory.InjectiveResolution.inclusionZero R) := Stacks.CechSite.Acyclic.mono_inclusionZero R
       have hSG := hS.map_of_mono_of_preservesKernel G hmono inferInstance
-      have eS : (ShortComplex.mk R.inclusionZero (R.cochainComplex.d 0 1)
-          R.inclusionZero_comp_d).map G ≅ ShortComplex.mk
-            (((cechFunctorZ U O ρ).map R.inclusionZero).f (m : ℤ))
+      have eS : (ShortComplex.mk (CategoryTheory.InjectiveResolution.inclusionZero R) (R.cochainComplex.d 0 1)
+          (CategoryTheory.InjectiveResolution.inclusionZero_comp_d R)).map G ≅ ShortComplex.mk
+            (((cechFunctorZ U O ρ).map (CategoryTheory.InjectiveResolution.inclusionZero R)).f (m : ℤ))
             (((cechBicomplex U O ρ R.cochainComplex).flip.X (m : ℤ)).d 0 1) hz :=
         ShortComplex.isoMk (e.app M).symm (e.app (R.cochainComplex.X 0)).symm
           (e.app (R.cochainComplex.X 1)).symm
-          (e.inv.naturality R.inclusionZero).symm (e.inv.naturality (R.cochainComplex.d 0 1)).symm
-      have hmonoG : Mono (G.map R.inclusionZero) := inferInstance
-      have : Mono (((cechFunctorZ U O ρ).map R.inclusionZero).f (m : ℤ)) := by
-        have h := e.inv.naturality R.inclusionZero
-        have h2 : ((cechFunctorZ U O ρ).map R.inclusionZero).f (m : ℤ) =
-            (e.app M).hom ≫ G.map R.inclusionZero ≫ (e.app (R.cochainComplex.X 0)).inv := by
-          have h3 := e.hom.naturality R.inclusionZero
-          change _ = (e.hom.app M ≫ G.map R.inclusionZero) ≫ e.inv.app _
+          (e.inv.naturality (CategoryTheory.InjectiveResolution.inclusionZero R)).symm (e.inv.naturality (R.cochainComplex.d 0 1)).symm
+      have hmonoG : Mono (G.map (CategoryTheory.InjectiveResolution.inclusionZero R)) := inferInstance
+      have : Mono (((cechFunctorZ U O ρ).map (CategoryTheory.InjectiveResolution.inclusionZero R)).f (m : ℤ)) := by
+        have h := e.inv.naturality (CategoryTheory.InjectiveResolution.inclusionZero R)
+        have h2 : ((cechFunctorZ U O ρ).map (CategoryTheory.InjectiveResolution.inclusionZero R)).f (m : ℤ) =
+            (e.app M).hom ≫ G.map (CategoryTheory.InjectiveResolution.inclusionZero R) ≫ (e.app (R.cochainComplex.X 0)).inv := by
+          have h3 := e.hom.naturality (CategoryTheory.InjectiveResolution.inclusionZero R)
+          change _ = (e.hom.app M ≫ G.map (CategoryTheory.InjectiveResolution.inclusionZero R)) ≫ e.inv.app _
           rw [← h3, Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
           rfl
         rw [h2]

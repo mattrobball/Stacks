@@ -31,9 +31,10 @@ arrow of `R` is the composition in `R`.
 * [Stacks Project, Tag 04MN](https://stacks.math.columbia.edu/tag/04MN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 noncomputable section
@@ -85,3 +86,4 @@ end AlgebraicGeometry.GroupoidScheme.Restriction
 end
 
 end
+end Stacks

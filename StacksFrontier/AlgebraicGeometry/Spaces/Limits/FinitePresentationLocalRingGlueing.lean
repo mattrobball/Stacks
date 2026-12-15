@@ -142,13 +142,15 @@ comparison functor, and the rewriting of the associativity of composition does n
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C]
 
@@ -173,8 +175,9 @@ theorem pullbackSquareObjIso_factor {Zi Zj U' M' N' : C} {jUi : U' ⟶ Zi} {jMi 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison isomorphisms of a square over two bases are compatible with the
 comparisons of the factorisations of its two legs**, read in the categories of algebraic spaces
@@ -191,7 +194,7 @@ theorem baseChangeSquareIso_factor {Zi Zj U' M' N' : BigFppfOver B S hS} {jUi : 
   refine (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS N')).map_injective ?_
   simp only [Functor.map_comp, baseChangeSquareIso_hom_app_left, ι_map_baseChange_map,
     baseChangeFactorIso_hom_app_left]
-  exact Over.pullbackSquareObjIso_factor (by rw [← Functor.map_comp, ← Functor.map_comp, wi])
+  exact CategoryTheory.Over.pullbackSquareObjIso_factor (by rw [← Functor.map_comp, ← Functor.map_comp, wi])
     (by rw [← Functor.map_comp, ← Functor.map_comp, wj]) (by rw [← Functor.map_comp, hU])
     (by rw [← Functor.map_comp, hM]) A.obj
 
@@ -378,7 +381,7 @@ structure IsGlueingColimitEquivalence {I : Type u} [Category.{u} I] [IsCofiltere
     (hjM : ∀ {i j : I} (e : j ⟶ i), jM j ≫ Z.map e = jM i) : Prop where
   /-- Every object of the `2`-fibre product is, up to isomorphism, the image of an algebraic
   space of finite presentation over a stage. -/
-  essSurj : ∀ T : IsoComma (baseChange B S hS iU) (baseChange B S hS iM),
+  essSurj : ∀ T : CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iM),
     ∃ (i : I) (X : FinitePresentationSpacesOver B S hS (Z.obj i)),
       Nonempty ((glueingFunctor B S hS (w i)).obj X ≅ T)
   /-- A morphism between the images of two algebraic spaces of finite presentation over a stage
@@ -514,7 +517,7 @@ two colimit identifications; the glueing datum so obtained over the stage `Z j` 
 an algebraic space of finite presentation over `Z j` by Stacks 0E8Z, and that space has the
 given object as its image, because the comparison of the datum is the one induced by the
 comparison at the stage. -/
-theorem essSurj_glueingColimit (T : IsoComma (baseChange B S hS iU) (baseChange B S hS iM)) :
+theorem essSurj_glueingColimit (T : CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iM)) :
     ∃ (i : I) (X : FinitePresentationSpacesOver B S hS (Z.obj i)),
       Nonempty ((glueingFunctor B S hS (w i)).obj X ≅ T) := by
   have hT : IsIso T.obj.hom := T.property
@@ -547,12 +550,12 @@ theorem essSurj_glueingColimit (T : IsoComma (baseChange B S hS iU) (baseChange 
   have hequiv := hstage j
   obtain ⟨X, ⟨Ξ⟩⟩ := Functor.EssSurj.mem_essImage (F := glueingFunctor B S hS (hsqW j).w)
     (⟨⟨T.obj.left, (baseChange B S hS (W.map e)).obj Bi, φj.hom⟩, inferInstance⟩ :
-      IsoComma (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j)))
+      CategoryTheory.IsoComma (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j)))
   refine ⟨j, X, ⟨ObjectProperty.isoMk _ (Comma.isoMk
-    ((IsoComma.fst (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ)
+    ((CategoryTheory.IsoComma.fst (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ)
     (Iso.app (baseChangeFactorIso B S hS (hjMW j)) X ≪≫
       (baseChange B S hS (pM j)).mapIso
-        ((IsoComma.snd (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ) ≪≫ χ)
+        ((CategoryTheory.IsoComma.snd (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ) ≪≫ χ)
     ?_)⟩⟩
   simp only [Functor.mapIso_hom]
   exact squareCondition_of_stage B S hS (w j) (hsqW j).w (hpNU j) (hpNW j) (hjMW j) hrel
@@ -592,3 +595,4 @@ end Colimit
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

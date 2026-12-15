@@ -53,9 +53,10 @@ that section.
 * [Stacks Project, Tag 0EKJ](https://stacks.math.columbia.edu/tag/0EKJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory
 open Stacks.Groupoids
 open scoped DirectSum CategoryTheory.MonObj
@@ -642,3 +643,4 @@ end Graded
 end AlgebraicGeometry.GmEquivariant
 
 end
+end Stacks

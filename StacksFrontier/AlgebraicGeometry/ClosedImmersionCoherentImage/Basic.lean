@@ -76,10 +76,11 @@ axes.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -112,7 +113,7 @@ theorem isQuasicoherent_pushforward_unit [IsAffineHom i] :
 scheme is coherent.** It is a quasi-coherent quotient of `𝒪_X`, which is coherent by
 [Stacks, Tag 01XZ], so [Stacks, Tag 01Y1] applies. -/
 theorem isCoherent_pushforward_unit [IsLocallyNoetherian X] [IsClosedImmersion i] :
-    ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf))) :=
   have : Epi (unitToPushforwardUnit i) := epi_unitToPushforwardUnit i
   @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi X _ _ _
     (Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X)
@@ -129,9 +130,9 @@ submodules finishes. -/
 theorem isCoherent_pushforward_submodule_unit [IsLocallyNoetherian X] [IsClosedImmersion i]
     (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
     (hI : I.toSheafOfModules.IsQuasicoherent) :
-    ((Scheme.Modules.pushforward i).obj I.toSheafOfModules).IsCoherent := by
-  have hamb : ((Scheme.Modules.pushforward i).obj
-      (SheafOfModules.unit W.ringCatSheaf)).IsCoherent := isCoherent_pushforward_unit i
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) := by
+  have hamb : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+      (SheafOfModules.unit W.ringCatSheaf))) := isCoherent_pushforward_unit i
   have hmono : @Mono W.Modules _ _ _ I.ι := inferInstanceAs (Mono I.ι)
   have hq : ((Scheme.Modules.pushforward i).obj I.toSheafOfModules).IsQuasicoherent :=
     @Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom
@@ -151,10 +152,10 @@ coherence conjunct `(i_* I).IsCoherent` **deleted**. This is what the constructi
 [Stacks, Tag 01YE] actually has to deliver. -/
 def HasKilledIdealCoproductSubOf (X : Scheme.{u}) : Prop :=
   ∀ Z : Closeds X, IsIrreducible (Z : Set X) →
-    ∀ Q : X.Modules, Q.IsQuasicoherent → Q.IsCoherent →
+    ∀ Q : X.Modules, Q.IsQuasicoherent → (Root.SheafOfModules.IsCoherent Q) →
       (∀ U : X.affineOpens, (Stacks.AlgebraicGeometry.IdealPowerSmul.closedIdeal Z).ideal U •
           (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
-      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : IsIntegral W) (r : ℕ)
+      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : AlgebraicGeometry.IsIntegral W) (r : ℕ)
         (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
         I.toSheafOfModules.IsQuasicoherent ∧
           ∃ φ : (Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ Q,
@@ -177,3 +178,4 @@ theorem hasKilledIdealCoproductSub_of_sub (X : Scheme.{u}) [IsLocallyNoetherian 
 end AlgebraicGeometry.ClosedImmersionCoherentImage
 
 end
+end Stacks

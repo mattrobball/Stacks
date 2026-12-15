@@ -37,9 +37,10 @@ bounded below.
 * [Stacks Project, Tag 0E1X](https://stacks.math.columbia.edu/tag/0E1X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -189,3 +190,4 @@ theorem isIso_derivedHomBaseChange_app_of_flat_of_mateSquare
 end Dualizing
 
 end
+end Stacks

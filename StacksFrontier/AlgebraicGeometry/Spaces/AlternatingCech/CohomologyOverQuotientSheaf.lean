@@ -78,9 +78,10 @@ quotient `U_p` as an object of the spaces-étale site of `X`,
 * [Stacks Project, Tag 0726](https://stacks.math.columbia.edu/tag/0726)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SheafOfSets
 
 universe u
@@ -88,8 +89,9 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **[Stacks, Tag 07A0] on the spaces-étale site of an algebraic space, as an additive
@@ -108,10 +110,10 @@ crossed here additively and not merely as a bijection.  The remaining step is
 def zExtFreeAbelianSheafOnAddEquiv
     (K : Sheaf (topology B S hS X) (Type (u + 1)))
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (p : ℕ) :
-    Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ) ≃+
+    CategoryTheory.Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ) ≃+
       Sheaf.H.{u + 1, u + 1} ((inverseImage (topology B S hS X) K).obj F) p :=
   let e1 : Abelian.Ext.{u + 2} (freeAbelianSheafOn (topology B S hS X) K) F p ≃+
-      Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ) :=
+      CategoryTheory.Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ) :=
     Abelian.Ext.homAddEquiv
   let e2 : Abelian.Ext.{u + 2} (freeAbelianSheafOn (topology B S hS X) K) F p ≃+
       Abelian.Ext.{u + 1} (freeAbelianSheafOn (topology B S hS X) K) F p :=
@@ -136,12 +138,13 @@ theorem isZero_zExt_freeAbelianSheafOn_of_subsingleton_sheafH
     (h : Subsingleton
       (Sheaf.H.{u + 1, u + 1} ((inverseImage (topology B S hS X) K).obj F) p)) :
     IsZero (AddCommGrpCat.of
-      (Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ))) := by
+      (CategoryTheory.Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ))) := by
   have : Subsingleton
-      (Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ)) :=
+      (CategoryTheory.Abelian.zExt (freeAbelianSheafOn (topology B S hS X) K) F (p : ℤ)) :=
     (zExtFreeAbelianSheafOnAddEquiv B S hS X K F p).toEquiv.subsingleton_congr.mpr h
   exact AddCommGrpCat.isZero_of_subsingleton _
 
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

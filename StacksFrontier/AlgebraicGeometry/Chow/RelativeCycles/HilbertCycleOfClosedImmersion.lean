@@ -70,7 +70,7 @@ immersion such that `W ⟶ S` is flat, locally of finite presentation, quasi-com
 relative dimension at most `r`. The closed subscheme it cuts out, recorded by the kernel ideal
 sheaf of `w`, is a member of `Hilb(X/S, r)`. -/
 def ofClosedImmersion [Flat (w ≫ f)] [LocallyOfFinitePresentation (w ≫ f)]
-    [QuasiCompact (w ≫ f)] (hdim : RelativeDimensionLE (w ≫ f) r) : HilbertCycleDatum f r where
+    [QuasiCompact (w ≫ f)] (hdim : AlgebraicGeometry.RelativeDimensionLE (w ≫ f) r) : HilbertCycleDatum f r where
   ideal := w.ker
   flat := by
     rw [ker_subschemeι_comp]
@@ -84,12 +84,12 @@ def ofClosedImmersion [Flat (w ≫ f)] [LocallyOfFinitePresentation (w ≫ f)]
   relativeDimensionLE := by
     have hsq : IsPullback (kerSubschemeIso w).inv (w.ker.subschemeι ≫ f) (w ≫ f) (𝟙 S) :=
       IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, ker_subschemeι_comp]⟩
-    exact RelativeDimensionLE.of_isPullback hsq hdim
+    exact AlgebraicGeometry.RelativeDimensionLE.of_isPullback hsq hdim
 
 /-- The ideal sheaf of `ofClosedImmersion f r w hdim` is the kernel of `w`. -/
 @[simp]
 theorem ofClosedImmersion_ideal [Flat (w ≫ f)] [LocallyOfFinitePresentation (w ≫ f)]
-    [QuasiCompact (w ≫ f)] (hdim : RelativeDimensionLE (w ≫ f) r) :
+    [QuasiCompact (w ≫ f)] (hdim : AlgebraicGeometry.RelativeDimensionLE (w ≫ f) r) :
     (ofClosedImmersion f r w hdim).ideal = w.ker :=
   rfl
 
@@ -97,7 +97,7 @@ theorem ofClosedImmersion_ideal [Flat (w ≫ f)] [LocallyOfFinitePresentation (w
 family `[W/X/S]_r` of Example 0H4S. -/
 theorem cycleFamily_ofClosedImmersion [LocallyOfFinitePresentation f] [Flat (w ≫ f)]
     [LocallyOfFinitePresentation (w ≫ f)] [QuasiCompact (w ≫ f)]
-    (hdim : RelativeDimensionLE (w ≫ f) r) :
+    (hdim : AlgebraicGeometry.RelativeDimensionLE (w ≫ f) r) :
     (ofClosedImmersion f r w hdim).cycleFamily f = familyAssociatedToClosedSubscheme f w r := by
   rw [cycleFamily_eq_familyAssociatedToClosedSubscheme]
   exact familyAssociatedToClosedSubscheme_eq_of_iso f w.ker.subschemeι w

@@ -19,15 +19,17 @@ image is the one of Stacks 03G2 through the spaces-étale sites.
   right Kan extension form `AlgebraicGeometry.Space.smallEtaleDirectImageRan`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- Restriction of sheaves of sets on the small étale site of `Λ X` along the equivalence of
@@ -105,3 +107,4 @@ def relocalizeDirectImageRanIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

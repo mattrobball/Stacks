@@ -87,17 +87,19 @@ therefore stronger than Stacks 0ENH, which assumes all of these.
 * [Stacks Project, Tag 09G9](https://stacks.math.columbia.edu/tag/09G9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The residue field extension at a point -/
@@ -169,7 +171,7 @@ private theorem residueFieldHom_comp (hY : IsAlgebraicSpace B S hS Y)
       (residueFieldHom_spec B S hS X Z hZ hDX hDZ (f ≫ g) (p.class B S hS X))
       ⟨mf ≫ mg, ?_, ?_⟩
   · change B.inclusion.map (mf.left ≫ mg.left) = _
-    rw [Functor.map_comp, hmfSpec, hmgSpec, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [Functor.map_comp, hmfSpec, hmgSpec, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
   · change yoneda.map (mf ≫ mg) ≫
       residueFieldMorphism B S hS Z hDZ
@@ -288,3 +290,4 @@ theorem degree_comp (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -152,15 +152,15 @@ theorem exists_mem_generatingLocus_restrictₛₗ_pullbackMeromorphicMul_eq
         algebraMap (X.presheaf.stalk x) X.functionField u) :
     ∃ (A : Y.Opens) (V : X.Opens) (hVA : (V : Opens X.toRingedSpace.carrier) ≤
         ((f ⁻¹ᵁ A : X.Opens) : Opens X.toRingedSpace.carrier))
-      (q : (totalQuotientSheafAsModule Y).val.obj (op A)) (t : L.val.obj (op V)),
+      (q : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op A)) (t : L.val.obj (op V)),
       x ∈ V ∧ x ∈ generatingLocus L t ∧
-        (meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE hVA).op
-            ((pullbackMeromorphicMul f L (meromorphicSectionOfGenericStalk X L m)).val.app
+        (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE hVA).op
+            ((pullbackMeromorphicMul f L (AlgebraicGeometry.meromorphicSectionOfGenericStalk X L m)).val.app
               (op A) q)
-          = (toMeromorphicSectionSheafAsModule X L).val.app (op V) t := by
+          = (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V) t := by
   classical
   obtain ⟨A, hfxA, hAaff, g', r', q, hg'germ, hr'germ, hg'nzd, hq⟩ :=
-    exists_isAffineOpen_nhds_mul_toTotalQuotientSheaf_eq Y g r hg
+    AlgebraicGeometry.exists_isAffineOpen_nhds_mul_toTotalQuotientSheaf_eq Y g r hg
   obtain ⟨U₀, hxU₀, u', hu'⟩ := X.presheaf.exists_germ_eq u
   obtain ⟨V, hVU, hVU₀, hVA, hxV⟩ : ∃ V : X.Opens,
       V ≤ U ∧ V ≤ U₀ ∧ V ≤ (f ⁻¹ᵁ A : X.Opens) ∧ x ∈ V :=
@@ -173,11 +173,11 @@ theorem exists_mem_generatingLocus_restrictₛₗ_pullbackMeromorphicMul_eq
       Y.presheaf.germ A (f x) hfxA a = b →
       X.presheaf.germ V (genericPoint X) hξV ((f.appLE A V hVA).hom a)
         = algebraMap (X.presheaf.stalk x) X.functionField ((f.stalkMap x).hom b) :=
-    fun a b h => (germ_genericPoint_appLE f hVA hxV hξV a).trans (by rw [h])
+    fun a b h => (AlgebraicGeometry.germ_genericPoint_appLE f hVA hxV hξV a).trans (by rw [h])
   have hgval := hval g' g hg'germ
   have hrval := hval r' r hr'germ
   have hgne : X.presheaf.germ V (genericPoint X) hξV ((f.appLE A V hVA).hom g') ≠ 0 :=
-    germ_genericPoint_appLE_ne_zero f hVA hxV hξV (by rwa [hg'germ])
+    AlgebraicGeometry.germ_genericPoint_appLE_ne_zero f hVA hxV hξV (by rwa [hg'germ])
   have hĝ : algebraMap (X.presheaf.stalk x) X.functionField ((f.stalkMap x).hom g) ≠ 0 :=
     hgval ▸ hgne
   have hρ : algebraMap (X.presheaf.stalk x) X.functionField ((f.stalkMap x).hom r)
@@ -205,12 +205,12 @@ theorem exists_mem_generatingLocus_restrictₛₗ_pullbackMeromorphicMul_eq
       rw [germ_genericPoint_smul_restrict_eq L hVU hVU₀ hxV hξU hξV genU u' hu', hm, smul_smul,
         hρc]
     refine (restrict_pullbackMeromorphicMul_val_app f L
-      (meromorphicSectionOfGenericStalk X L m) A hVA q).trans ?_
-    refine (eq_toMeromorphicSectionSheafAsModule_iff_eq_germ X L hξV _ _
-      (meromorphicSectionSheafIsoConstant_smul X L _ _ ?_
-        (meromorphicSectionSheafIsoConstant_meromorphicSectionOfGenericStalk_eval X L V m))).mpr
+      (AlgebraicGeometry.meromorphicSectionOfGenericStalk X L m) A hVA q).trans ?_
+    refine (AlgebraicGeometry.eq_toMeromorphicSectionSheafAsModule_iff_eq_germ X L hξV _ _
+      (AlgebraicGeometry.meromorphicSectionSheafIsoConstant_smul X L _ _ ?_
+        (AlgebraicGeometry.meromorphicSectionSheafIsoConstant_meromorphicSectionOfGenericStalk_eval X L V m))).mpr
       hgermt
-    exact totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat f hVA hξV q g' r' hq _
+    exact AlgebraicGeometry.totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat f hVA hξV q g' r' hq _
       hgne hρ
 
 end Stacks.InvertiblePullback

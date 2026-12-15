@@ -34,11 +34,13 @@ hypotheses of `CategoryTheory.HasExactColimitsOfShape.domain_of_functor`.
 * [Stacks Project, Tag 0FRJ](https://stacks.math.columbia.edu/tag/0FRJ)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 universe s s' m' a t v u
 
@@ -82,7 +84,7 @@ instance filteredColimits_exact (A : DifferentialGradedAlgebra.{t, a} R)
     AB5OfSize.{s, s'} (DifferentialGradedModule.{t, a, max u m'} A) :=
   have : Abelian (DifferentialGradedModule.{t, a, max u m'} A) :=
     DifferentialGradedModule.abelian (A := A)
-  ab5OfSize_of_exactSmallFilteredColimits
+  CategoryTheory.ab5OfSize_of_exactSmallFilteredColimits
     (fun K => exactColimitsOnSmallFilteredShape A K)
 
 end
@@ -90,3 +92,4 @@ end
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

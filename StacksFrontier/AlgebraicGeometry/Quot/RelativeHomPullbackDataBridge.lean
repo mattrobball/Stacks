@@ -23,9 +23,11 @@ base changes `X_T ⟶ X`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -33,15 +35,15 @@ universe u
 -- change functor while checking them only makes the unifier explore the small étale topoi.
 attribute [local irreducible] modulePullback baseChangeOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Restriction in a relative Hom functor is conjugation by the comparison of the datum. -/
-theorem _root_.CategoryTheory.PullbackData.relHomFunctor_map_eq_ofHom {A : Type*} [Category* A]
-    {D : A → Type*} [∀ a, Category* (D a)] (P : PullbackData A D) (hP : P.IsCoherent)
-    {I : Type*} [Category* I] {π : I ⥤ A} {a₀ : A} (κ : PullbackData.ConeTo π a₀) (M N : D a₀)
+theorem _root_.Stacks.CategoryTheory.PullbackData.relHomFunctor_map_eq_ofHom {A : Type*} [Category* A]
+    {D : A → Type*} [∀ a, Category* (D a)] (P : CategoryTheory.PullbackData A D) (hP : P.IsCoherent)
+    {I : Type*} [Category* I] {π : I ⥤ A} {a₀ : A} (κ : CategoryTheory.PullbackData.ConeTo π a₀) (M N : D a₀)
     {i j : Iᵒᵖ} (g : i ⟶ j) :
     (P.relHomFunctor hP κ M N).map g =
-      TypeCat.ofHom (Functor.conjHom (P.triangle (κ.w g.unop))) :=
+      TypeCat.ofHom (CategoryTheory.Functor.conjHom (P.triangle (κ.w g.unop))) :=
   rfl
 
 /-- The base changes `X_T` of `f`, spelled as the relative Hom functor of Stacks 08JT reads
@@ -56,7 +58,7 @@ abbrev homTestBaseChanges {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
 /-- The projections `X_T ⟶ X`, spelled as the relative Hom functor of Stacks 08JT reads them, as
 a cone of test objects over `X`. -/
 abbrev homTestBaseChangeCone {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
-    PullbackData.ConeTo (homTestBaseChanges f) X where
+    CategoryTheory.PullbackData.ConeTo (homTestBaseChanges f) X where
   leg T := ((baseChangeOver f).op.obj (op T)).unop.hom
   w g := Over.w ((baseChangeOver f).op.map g.op).unop
 
@@ -64,7 +66,7 @@ abbrev homTestBaseChangeCone {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
 comparison of the inverse image of modules along the base change `X_T' ⟶ X_T`. -/
 theorem HomSituation.homFunctor_map_eq_ofHom (s : HomSituation B S hS)
     (hc : ModulePushforwardCoherence B S hS) {T T' : (s.SchemesOver)ᵒᵖ} (g : T ⟶ T') :
-    (s.homFunctor hc).map g = TypeCat.ofHom (Functor.conjHom
+    (s.homFunctor hc).map g = TypeCat.ofHom (CategoryTheory.Functor.conjHom
       (modulePullbackTriangle B S hS (Over.w ((baseChangeOver s.f).op.map g).unop))) :=
   rfl
 
@@ -74,7 +76,7 @@ theorem HomSituation.homFunctor_map_eq_relHomFunctor_map (s : HomSituation B S h
     (hc : ModulePushforwardCoherence B S hS) {T T' : (s.SchemesOver)ᵒᵖ} (g : T ⟶ T') :
     (s.homFunctor hc).map g = ((modulePullbackData B S hS).relHomFunctor
       (modulePullbackData_isCoherent B S hS) (homTestBaseChangeCone s.f) s.F s.G).map g := by
-  rw [s.homFunctor_map_eq_ofHom hc g, PullbackData.relHomFunctor_map_eq_ofHom,
+  rw [s.homFunctor_map_eq_ofHom hc g, CategoryTheory.PullbackData.relHomFunctor_map_eq_ofHom,
     modulePullbackData_triangle]
   rfl
 
@@ -103,9 +105,9 @@ theorem toposModulePullbackData_relHomFunctor_map {X Y : AlgebraicSpaces B S hS}
         (homTestBaseChangeCone f) F G).map g =
       ((modulePullbackData B S hS).relHomFunctor (modulePullbackData_isCoherent B S hS)
         (homTestBaseChangeCone f) F G).map g := by
-  rw [PullbackData.relHomFunctor_map_eq_ofHom (modulePullbackData B S hS),
+  rw [CategoryTheory.PullbackData.relHomFunctor_map_eq_ofHom (modulePullbackData B S hS),
     modulePullbackData_triangle]
-  refine (PullbackData.relHomFunctor_map_eq_ofHom (toposModulePullbackData B S hS)
+  refine (CategoryTheory.PullbackData.relHomFunctor_map_eq_ofHom (toposModulePullbackData B S hS)
     (toposModulePullbackData_isCoherent B S hS) (homTestBaseChangeCone f)
     (show toposModules B S hS X from F) (show toposModules B S hS X from G) g).trans ?_
   rw [toposModulePullbackData_triangle]
@@ -124,3 +126,4 @@ def toposModulePullbackDataRelHomIso {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y
     exact (Category.comp_id _).trans (Category.id_comp _).symm)
 
 end AlgebraicGeometry.Space
+end Stacks

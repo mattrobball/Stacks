@@ -51,13 +51,13 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}} (L : X.Modules)
 
 /-- The germ map of an `𝒪_X`-module is semilinear over the germ map of the structure sheaf. -/
-theorem germ_smul {U : X.Opens} {y : X} (hy : y ∈ U) (r : Γ(X, U)) (t : Γ(L, U)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.germ_smul {U : X.Opens} {y : X} (hy : y ∈ U) (r : Γ(X, U)) (t : Γ(L, U)) :
     L.presheaf.germ U y hy (r • t) = X.presheaf.germ U y hy r • L.presheaf.germ U y hy t :=
   PresheafOfModules.germ_smul L.val y U hy r t
 
 /-- The specialization map on the stalks of an `𝒪_X`-module is semilinear over the
 specialization map on the stalks of the structure sheaf. -/
-theorem stalkSpecializes_smul {x y : X} (h : x ⤳ y) (r : X.presheaf.stalk y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.stalkSpecializes_smul {x y : X} (h : x ⤳ y) (r : X.presheaf.stalk y)
     (m : L.presheaf.stalk y) :
     L.presheaf.stalkSpecializes h (r • m) =
       X.presheaf.stalkSpecializes h r • L.presheaf.stalkSpecializes h m := by
@@ -65,9 +65,9 @@ theorem stalkSpecializes_smul {x y : X} (h : x ⤳ y) (r : X.presheaf.stalk y)
   obtain ⟨V, hVU, hyV, t, ht⟩ := L.presheaf.exists_le_germ_eq m hyU
   have hρ' : X.presheaf.germ V y hyV (X.presheaf.map (homOfLE hVU).op ρ) = r := by
     rw [← hρ]; exact X.presheaf.germ_res_apply _ y hyV ρ
-  rw [← ht, ← hρ', ← germ_smul L hyV, TopCat.Presheaf.germ_stalkSpecializes_apply,
+  rw [← ht, ← hρ', ← Stacks.AlgebraicGeometry.Scheme.Modules.germ_smul L hyV, TopCat.Presheaf.germ_stalkSpecializes_apply,
     TopCat.Presheaf.germ_stalkSpecializes_apply, TopCat.Presheaf.germ_stalkSpecializes_apply,
-    germ_smul L]
+    Stacks.AlgebraicGeometry.Scheme.Modules.germ_smul L]
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -137,7 +137,7 @@ theorem isStalkBasis_germ_of_bijective_smul {W : X.Opens} (e : Γ(L, W))
       rw [hd, X.presheaf.germ_res_apply _ y hyV c]; exact hc
     have key : L.presheaf.germ V y hyV (d • L.presheaf.map (homOfLE hVW).op e) =
         L.presheaf.germ V y hyV (d' • L.presheaf.map (homOfLE hVW).op e) := by
-      rw [Scheme.Modules.germ_smul L hyV, Scheme.Modules.germ_smul L hyV,
+      rw [AlgebraicGeometry.Scheme.Modules.germ_smul L hyV, AlgebraicGeometry.Scheme.Modules.germ_smul L hyV,
         L.presheaf.germ_res_apply _ y hyV e, hdr, hd']
       exact hrr'
     obtain ⟨V', hyV', iV, iV', hV'⟩ := L.presheaf.germ_eq y hyV hyV _ _ key
@@ -158,7 +158,7 @@ theorem isStalkBasis_germ_of_bijective_smul {W : X.Opens} (e : Γ(L, W))
     replace hc : c • L.presheaf.map (homOfLE hVW).op e = g := hc
     refine ⟨X.presheaf.germ V y hyV c, ?_⟩
     change X.presheaf.germ V y hyV c • L.presheaf.germ W y hy e = m
-    rw [← L.presheaf.germ_res_apply (homOfLE hVW) y hyV e, ← Scheme.Modules.germ_smul L hyV, hc,
+    rw [← L.presheaf.germ_res_apply (homOfLE hVW) y hyV e, ← AlgebraicGeometry.Scheme.Modules.germ_smul L hyV, hc,
       hg]
 
 /-- A section by which multiplication is bijective on sections over every smaller open

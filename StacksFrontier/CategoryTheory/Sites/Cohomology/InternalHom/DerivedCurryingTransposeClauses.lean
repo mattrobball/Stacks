@@ -23,12 +23,14 @@ of types, which is the shape in which a transpose construction consumes them.
 * `AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_toEquiv_naturality_target`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped CategoryTheory.Prod
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,3 +85,4 @@ theorem derivedCurryHomEquiv_toEquiv_naturality_target
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

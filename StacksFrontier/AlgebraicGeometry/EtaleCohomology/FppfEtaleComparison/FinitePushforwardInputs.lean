@@ -40,11 +40,13 @@ Stacks 0DDS (1).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -53,16 +55,16 @@ conjugated by the identifications of `CategoryTheory.sheafEquivOfTopologyEq`. -/
 def fppfEtaleOverMapPushforwardConjugateIso {X Y : B.Schemes} (f : X ⟶ Y) :
     (Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         ((associatedBigEtaleSite B).topology.over X) ((associatedBigEtaleSite B).topology.over Y) ≅
-      (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+      (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
           AddCommGrpCat.{u + 1}).inverse ⋙
         ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
           (BigEtaleOver.topology (associatedBigEtaleSite B) Y.obj Y.property)
           (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property) ⋙
-        (sheafEquivOfTopologyEq
+        (CategoryTheory.sheafEquivOfTopologyEq
             (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
           AddCommGrpCat.{u + 1}).functor) :=
   (Functor.leftUnitor _).symm ≪≫
-    Functor.isoWhiskerRight (sheafEquivOfTopologyEq
+    Functor.isoWhiskerRight (CategoryTheory.sheafEquivOfTopologyEq
       (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
         AddCommGrpCat.{u + 1}).counitIso.symm _ ≪≫
     Functor.associator _ _ _ ≪≫
@@ -77,7 +79,7 @@ theorem fppfEtaleOverMapPushforward_preservesFiniteColimits_of_finite ⦃X Y : B
     PreservesFiniteColimits ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       ((associatedBigEtaleSite B).topology.over X)
       ((associatedBigEtaleSite B).topology.over Y)) := by
-  have : IsFinite ((associatedBigEtaleSite B).inclusion.map f) := hf
+  have : AlgebraicGeometry.IsFinite ((associatedBigEtaleSite B).inclusion.map f) := hf
   have := bigEtaleAbelianPushforward_preservesFiniteColimits_of_isFinite
     (associatedBigEtaleSite B) f
   exact preservesFiniteColimits_of_natIso (fppfEtaleOverMapPushforwardConjugateIso f).symm
@@ -94,10 +96,10 @@ theorem fppfEtaleWeakSerre_overMapPushforward_of_finite ⦃X Y : B.Schemes⦄ (f
         ((associatedBigEtaleSite B).topology.over X)
         ((associatedBigEtaleSite B).topology.over Y)).obj
           ((fppfEtaleProjectionPullback B X).obj A)) := by
-  have : IsFinite ((associatedBigEtaleSite B).inclusion.map f) := hf
+  have : AlgebraicGeometry.IsFinite ((associatedBigEtaleSite B).inclusion.map f) := hf
   have := isIso_bigSmallEtaleBaseChange_abelian_of_isFinite (associatedBigEtaleSite B) f
   exact ⟨((associatedBigEtaleSite B).smallPushforward f AddCommGrpCat.{u + 1}).obj A,
-    ⟨(sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
+    ⟨(CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
         AddCommGrpCat.{u + 1}).functor.mapIso
         (asIso ((bigSmallEtaleBaseChange (associatedBigEtaleSite B) AddCommGrpCat.{u + 1} f
           (bigEtaleAbelianProjectionAdjunction (associatedBigEtaleSite B) X)
@@ -129,3 +131,4 @@ theorem isZero_fppfBigEtaleAbelianPushforward_rightDerived_fppfSmallEtaleAbelian
     fppfEtaleWeakSerre_overMapPushforward_of_finite F i hi
 
 end AlgebraicGeometry
+end Stacks

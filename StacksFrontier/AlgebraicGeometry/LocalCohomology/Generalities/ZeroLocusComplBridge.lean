@@ -29,11 +29,13 @@ works at reducible transparency and therefore does not see these equalities, so 
 as `F.IsCoherent` must be passed explicitly when moving between the two spellings.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
@@ -47,12 +49,12 @@ theorem zeroLocusCompl_eq_complementZeroLocus :
 so a module over either one is a module over the other. -/
 theorem zeroLocusCompl_toScheme_eq_complementZeroLocus :
     (zeroLocusCompl (A := CommRingCat.of R) I).toScheme =
-      (Stacks.LocalCohomology.complementZeroLocus R I : Scheme) :=
+      (Stacks.LocalCohomology.complementZeroLocus R I : AlgebraicGeometry.Scheme) :=
   rfl
 
 /-- Restricting a module on `Spec R` to `Spec R ∖ V(I)` along the open immersion of either
 construction of that open gives the same module. -/
-theorem restrict_zeroLocusCompl_ι_eq (G : (Spec (CommRingCat.of R)).Modules) :
+theorem restrict_zeroLocusCompl_ι_eq (G : (AlgebraicGeometry.Spec (CommRingCat.of R)).Modules) :
     G.restrict (zeroLocusCompl (A := CommRingCat.of R) I).ι =
       G.restrict (Stacks.LocalCohomology.complementZeroLocus R I).ι :=
   rfl
@@ -60,3 +62,4 @@ theorem restrict_zeroLocusCompl_ι_eq (G : (Spec (CommRingCat.of R)).Modules) :
 end AlgebraicGeometry
 
 end
+end Stacks

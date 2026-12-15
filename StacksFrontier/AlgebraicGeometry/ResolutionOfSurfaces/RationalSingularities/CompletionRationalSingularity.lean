@@ -41,13 +41,15 @@ development and enters as the hypothesis `h081S`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tag 080Y over the spectrum of a Noetherian local ring -/
 
@@ -56,8 +58,8 @@ the punctured spectrum becomes the complement of an effective Cartier divisor af
 admissible blowup. -/
 public theorem cartierBoundaryReduction_puncturedSpectrum (A : Type u) [CommRing A]
     [IsLocalRing A] [IsNoetherianRing A] :
-    CartierBoundaryReduction (Spec (.of A)) (Stacks.puncturedSpectrum A) := by
-  have hnoeth : NoetherianSpace (Spec (CommRingCat.of A)) :=
+    CartierBoundaryReduction (AlgebraicGeometry.Spec (.of A)) (Stacks.puncturedSpectrum A) := by
+  have hnoeth : NoetherianSpace (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
     inferInstanceAs (NoetherianSpace (PrimeSpectrum A))
   exact cartierBoundaryReduction _ (NoetherianSpace.isCompact _)
 
@@ -72,23 +74,23 @@ spectrum of `A`, and a cartesian square exhibiting a scheme `Y'` as the base cha
 public theorem exists_isAdmissibleBlowup_isPullback_dominating_adicCompletion
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsNormalDomain (AdicCompletion (maximalIdeal A) A)] (hdim : ringKrullDim A = 2)
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A)))
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))
     (hq : IsModification q)
     (h081S : StrictTransformOpenImmersion q
       (Stacks.puncturedSpectrum (AdicCompletion (maximalIdeal A) A))) :
-    ∃ (X Y' : Scheme.{u}) (f : X ⟶ Spec (.of A)) (c : Y' ⟶ X)
-        (b : Y' ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))) (g : Y' ⟶ Y),
+    ∃ (X Y' : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (c : Y' ⟶ X)
+        (b : Y' ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) (g : Y' ⟶ Y),
       Stacks.Blowup.IsAdmissibleBlowup (Stacks.puncturedSpectrum A) f ∧
         IsPullback c b f
-          (Spec.map (CommRingCat.ofHom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap A (AdicCompletion (maximalIdeal A) A)))) ∧
         g ≫ q = b := by
   have hdim' : ringKrullDim (AdicCompletion (maximalIdeal A) A) = 2 :=
-    (_root_.ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm.trans hdim
-  have hproper : IsProper q := hq.isProper
-  let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
-  let : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace q
-  let : IsNoetherian Y := AlgebraicGeometry.IsNoetherian.mk
+    (ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm.trans hdim
+  have hproper : AlgebraicGeometry.IsProper q := hq.isProper
+  let : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+  let : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
+  let : AlgebraicGeometry.IsNoetherian Y := AlgebraicGeometry.IsNoetherian.mk
   let : NoetherianSpace
       (q.fiber (closedPoint (AdicCompletion (maximalIdeal A) A))) :=
     (q.fiberHomeo _).isEmbedding.noetherianSpace
@@ -116,3 +118,4 @@ public theorem exists_isAdmissibleBlowup_isPullback_dominating_adicCompletion
 end AlgebraicGeometry
 
 end
+end Stacks

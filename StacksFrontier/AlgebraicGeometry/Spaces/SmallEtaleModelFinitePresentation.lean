@@ -54,9 +54,9 @@ the model equivalence.
 * [Stacks Project, Tag 07U7](https://stacks.math.columbia.edu/tag/07U7)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
@@ -131,22 +131,22 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The model of the small étale site has fibre products, transported from the small étale
 site along the model equivalence. -/
-instance smallEtaleModel_hasPullbacks : HasPullbacks (SmallEtaleModel B S hS F) :=
-  Adjunction.hasLimitsOfShape_of_equivalence (smallEtaleModelEquivalence B S hS F).functor
+instance _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModel_hasPullbacks : HasPullbacks (Stacks.AlgebraicGeometry.Space.SmallEtaleModel B S hS F) :=
+  Adjunction.hasLimitsOfShape_of_equivalence (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor
 
 /-- The model equivalence exhibits the model site as a dense subsite of the small étale site:
 the topology of the model is the one induced along it. -/
-instance smallEtaleModelEquivalence_functor_isDenseSubsite :
-    (smallEtaleModelEquivalence B S hS F).functor.IsDenseSubsite
-      (smallEtaleModelTopology B S hS F) (SmallEtale.topology B S hS F) :=
-  inferInstanceAs ((equivSmallModel.{u} (SmallEtale B S hS F)).inverse.IsDenseSubsite
-    ((equivSmallModel.{u} (SmallEtale B S hS F)).inverse.inducedTopology
-      (SmallEtale.topology B S hS F)) (SmallEtale.topology B S hS F))
+instance _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_functor_isDenseSubsite :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.IsDenseSubsite
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) :=
+  inferInstanceAs ((equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).inverse.IsDenseSubsite
+    ((equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).inverse.inducedTopology
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F))
 
 /-- **Finite presentation is carried to the equi-universe model.**  If an `𝒪_F`-module is of
 finite presentation, so is the sheaf of modules it becomes on
@@ -154,15 +154,15 @@ finite presentation, so is the sheaf of modules it becomes on
 proof of Stacks 07U7 in
 `AlgebraicGeometry.Space.preservesColimitsOfShape_coyoneda_of_isFinitePresentation_model`
 carries as a hypothesis. -/
-theorem isFinitePresentation_modulesEquivModelModules (hF : IsAlgebraicSpace B S hS F)
-    (G : Modules.{u, u} B S hS F hF) [G.IsFinitePresentation] :
-    ((modulesEquivModelModules B S hS F hF).functor.obj G).IsFinitePresentation :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentation_modulesEquivModelModules (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) [G.IsFinitePresentation] :
+    ((Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj G).IsFinitePresentation :=
   Stacks.SheafOfModules.ModelFinitePresentation.isFinitePresentation_pushforward
-    (hsheafify := smallEtaleRingedSite_hasSheafify_over B S hS F hF)
-    (hlocBij := smallEtaleRingedSite_wEqualsLocallyBijective_over B S hS F hF)
-    (hdense := smallEtaleModelEquivalence_functor_isDenseSubsite B S hS F)
-    (hpull := SmallEtale.instHasPullbacks B S hS F)
-    (J' := smallEtaleModelTopology B S hS F) (smallEtaleModelEquivalence B S hS F)
+    (hsheafify := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over B S hS F hF)
+    (hlocBij := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over B S hS F hF)
+    (hdense := Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_functor_isDenseSubsite B S hS F)
+    (hpull := Stacks.AlgebraicGeometry.Space.SmallEtale.instHasPullbacks B S hS F)
+    (J' := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F)
     (𝟙 _) (Iso.refl _) G
 
 end AlgebraicGeometry.Space

@@ -26,7 +26,7 @@ of an invertible sheaf.
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory Limits Opposite AlgebraicGeometry TopologicalSpace DirectSum
+open CategoryTheory Limits Opposite _root_.AlgebraicGeometry _root_.TopologicalSpace DirectSum
 open scoped _root_.Stacks.SheafOfModules.TensorProduct
 
 universe u

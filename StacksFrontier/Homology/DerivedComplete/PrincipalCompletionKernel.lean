@@ -45,9 +45,10 @@ universe of the module.
 * [The Stacks Project, Tag 0G3G](https://stacks.math.columbia.edu/tag/0G3G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -214,3 +215,4 @@ end PrincipalCompletionKernel
 end
 
 end
+end Stacks

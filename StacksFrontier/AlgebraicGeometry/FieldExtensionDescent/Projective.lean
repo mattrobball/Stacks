@@ -84,13 +84,15 @@ the fibre product appears.
 * [Stacks Project, Tag 01VZ](https://stacks.math.columbia.edu/tag/01VZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Clause (1) of Tag 0BCL over an affine base -/
 
@@ -104,8 +106,8 @@ H-quasi-projectivity, by Tags 01WB and 01VZ, and the equivalence in the H-forms 
 the same tag. The source states clause (1) over a quasi-compact quasi-separated base; an affine
 scheme is both, so this is a special case of it. -/
 @[ega "II 5.5.3" "special case"]
-public theorem isProjective_iff_isQuasiProjective_and_isProper_of_isAffine {Y S : Scheme.{u}}
-    (g : Y ⟶ S) [IsAffine S] : IsProjective g ↔ IsQuasiProjective g ∧ IsProper g := by
+public theorem isProjective_iff_isQuasiProjective_and_isProper_of_isAffine {Y S : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ S) [AlgebraicGeometry.IsAffine S] : IsProjective g ↔ IsQuasiProjective g ∧ AlgebraicGeometry.IsProper g := by
   rw [isProjective_iff_isProjectiveMorphism_of_isAffine,
     isProjectiveMorphism_iff_isHQuasiProjective_and_isProper,
     isQuasiProjective_iff_isHQuasiProjective_of_isAffine]
@@ -120,8 +122,8 @@ unavailable. It is proved by
 `AlgebraicGeometry.projectiveIffQuasiProjectiveAndProperOverAffine`; the quasi-compact
 quasi-separated form is `AlgebraicGeometry.isProjective_iff_isQuasiProjective_and_isProper`. -/
 public def ProjectiveIffQuasiProjectiveAndProperOverAffine : Prop :=
-  ∀ (Y S : Scheme.{u}) (_ : IsAffine S) (g : Y ⟶ S),
-    IsProjective g ↔ IsQuasiProjective g ∧ IsProper g
+  ∀ (Y S : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine S) (g : Y ⟶ S),
+    IsProjective g ↔ IsQuasiProjective g ∧ AlgebraicGeometry.IsProper g
 
 /-- **Clause (1) of [Stacks Project, Tag 0BCL] holds over every affine base.** -/
 public theorem projectiveIffQuasiProjectiveAndProperOverAffine :
@@ -132,8 +134,8 @@ public theorem projectiveIffQuasiProjectiveAndProperOverAffine :
 
 /-! ### Descent along a field extension -/
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The descent half of [Stacks Project, Tag 0BDG].** Let `k` be a field and `X` a scheme over
 `k`. If the base change `X_K` is quasi-projective and proper over `K` for some field extension
@@ -143,9 +145,9 @@ The two halves are [Stacks Project, Tag 0BDE] and [Stacks Project, Tag 0BDF], na
 `AlgebraicGeometry.isQuasiProjective_of_fieldExtension` and
 `AlgebraicGeometry.isProper_of_fieldExtension`. -/
 public theorem isQuasiProjective_and_isProper_of_fieldExtension
-    (h : IsQuasiProjective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-      IsProper (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    IsQuasiProjective f ∧ IsProper f :=
+    (h : IsQuasiProjective (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+      AlgebraicGeometry.IsProper (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    IsQuasiProjective f ∧ AlgebraicGeometry.IsProper f :=
   ⟨isQuasiProjective_of_fieldExtension k K f h.1, isProper_of_fieldExtension k K f h.2⟩
 
 /-- **[Stacks Project, Tag 0BDG].** Let `k` be a field and `X` a scheme over `k`. If `X_K` is
@@ -159,7 +161,7 @@ with the conjunction is clause (1) of [Stacks Project, Tag 0BCL], applied at the
 `AlgebraicGeometry.isProjective_iff_isQuasiProjective_and_isProper_of_isAffine`. -/
 @[stacks 0BDG]
 public theorem isProjective_of_fieldExtension
-    (h : IsProjective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (h : IsProjective (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     IsProjective f :=
   (isProjective_iff_isQuasiProjective_and_isProper_of_isAffine f).mpr
     (isQuasiProjective_and_isProper_of_fieldExtension k K f
@@ -171,3 +173,4 @@ add_to_ega "IV 9.1.5" "projective case" isProjective_of_fieldExtension
 end AlgebraicGeometry
 
 end
+end Stacks

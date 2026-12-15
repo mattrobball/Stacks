@@ -40,6 +40,7 @@ map `g^*f_*𝒢 ⟶ f'_*(g')^*𝒢` of `AlgebraicGeometry.Space.moduleBaseChange
 * [Stacks Project, Tag 0E6Y](https://stacks.math.columbia.edu/tag/0E6Y)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 attribute [local instance]
@@ -56,12 +57,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward pushforwardOnHomotopy sourceQuasiIso)
 
 universe u
 
 namespace AlgebraicGeometry.C1764Prereq
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
@@ -101,7 +103,7 @@ theorem isIso_homology_zero_unit_app_single {A : Type u₀} [Category.{v₀} A] 
 
 end Unit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A functor `L` of derived categories isomorphic to the functor `F.mapDerivedCategory` of an
 exact functor `F` inverts a morphism `φ : A ⟶ E` with invertible `H⁰` as soon as `A` and `L(E)`
@@ -123,7 +125,7 @@ theorem isIso_map_of_isIso_homology_zero_of_iso_mapDerivedCategory {C D : Type*}
     infer_instance
   rw [DerivedCategory.isIso_iff]
   intro n
-  let i := F.mapDerivedCategoryHomologyIso n
+  let i := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)
   have nat : (DerivedCategory.homologyFunctor D n).map (F.mapDerivedCategory.map φ) =
       i.hom.app A ≫ F.map ((DerivedCategory.homologyFunctor C n).map φ) ≫ i.inv.app E := by
     have := i.hom.naturality φ
@@ -429,3 +431,4 @@ end Square
 end AlgebraicGeometry.C1764Prereq
 
 end
+end Stacks

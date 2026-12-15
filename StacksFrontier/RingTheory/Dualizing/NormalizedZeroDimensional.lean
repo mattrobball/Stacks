@@ -40,9 +40,10 @@ monomorphism out of the residue field, and the conclusion applies to any such ch
 * [Stacks Project, Tag 0A7R](https://stacks.math.columbia.edu/tag/0A7R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -111,3 +112,4 @@ theorem exists_shift_iso_single_injectiveHull_of_ringKrullDim_eq_zero
 end Dualizing
 
 end
+end Stacks

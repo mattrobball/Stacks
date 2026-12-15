@@ -173,7 +173,7 @@ theorem bijective_etaleCohomologyRestrictionMap_directImage_of_cellSet
       q) := by
   let 𝔟 : Ideal C := (Ideal.span {b | b ∈ B}).radical
   let D := C ⧸ 𝔟
-  have : IsReduced D := (Ideal.isRadical_iff_quotient_reduced 𝔟).mp (Ideal.radical_isRadical _)
+  have : _root_.IsReduced D := (Ideal.isRadical_iff_quotient_reduced 𝔟).mp (Ideal.radical_isRadical _)
   let t : Spec (.of D) ⟶ Spec (.of C) := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔟))
   have : IsClosedImmersion t := IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have e₁ : IsIso ((etaleAbelianInverseImageDirectImageAdj.{u, 0} t).unit.app H) :=

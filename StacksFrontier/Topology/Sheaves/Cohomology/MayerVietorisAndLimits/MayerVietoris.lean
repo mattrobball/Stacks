@@ -85,7 +85,7 @@ comparison for the middle term, `resolutionCoverMiddleIso`, and the theorem that
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.RestrictionCover
 
 universe u

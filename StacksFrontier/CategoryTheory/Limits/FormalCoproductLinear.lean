@@ -43,6 +43,7 @@ instance search does not unfold them to the composites or the degreewise descrip
 defined as, and a consumer writing either name needs an instance headed by that name.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ u₁ v u
@@ -50,48 +51,51 @@ universe w v₁ u₁ v u
 open Opposite
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- **Precomposition with a fixed functor is `R`-linear.** A scalar acts on a natural
 transformation componentwise, and precomposition only reindexes the components. -/
 instance Functor.whiskeringLeft_obj_linear {R : Type*} [Semiring R] {D D' A : Type*}
-    [Category* D] [Category* D'] [Category* A] [Preadditive A]
+    [Category* D] [Category* D'] [Category* A] [CategoryTheory.Preadditive A]
     [_root_.CategoryTheory.Linear R A] (G : D ⥤ D') :
-    Functor.Linear R ((Functor.whiskeringLeft D D' A).obj G) where
-  map_smul _ _ := NatTrans.ext (funext fun _ ↦ rfl)
+    CategoryTheory.Functor.Linear R ((CategoryTheory.Functor.whiskeringLeft D D' A).obj G) where
+  map_smul _ _ := CategoryTheory.NatTrans.ext (funext fun _ ↦ rfl)
 
 end CategoryTheory
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 /-- **The alternating coface map complex is an `R`-linear functor of the cosimplicial object.**
 A scalar acts degreewise on both sides, and the complex is formed degreewise. -/
 instance alternatingCofaceMapComplex_linear {R : Type*} [Semiring R] (A : Type u₁)
     [Category.{v₁} A] [Preadditive A] [Linear R A] :
-    Functor.Linear R (alternatingCofaceMapComplex A) where
+    Functor.Linear R (AlgebraicTopology.alternatingCofaceMapComplex A) where
   map_smul _ _ := HomologicalComplex.hom_ext _ _ (fun _ ↦ rfl)
 
 end AlgebraicTopology
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- `Pi.map` commutes with multiplying the family of component morphisms by a scalar: the
 product of a family scaled pointwise is the scalar multiple of the product. -/
-theorem Pi.map_smul {R : Type*} [Semiring R] {A : Type u₁} [Category.{v₁} A] [Preadditive A]
-    [Linear R A] {β : Type w} {f g : β → A} [HasProduct f] [HasProduct g] (a : R)
+theorem Pi.map_smul {R : Type*} [Semiring R] {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Preadditive A]
+    [CategoryTheory.Linear R A] {β : Type w} {f g : β → A} [CategoryTheory.Limits.HasProduct f] [CategoryTheory.Limits.HasProduct g] (a : R)
     (p : ∀ b, f b ⟶ g b) :
-    Limits.Pi.map (fun b ↦ a • p b) = a • Limits.Pi.map p := by
-  refine Limits.Pi.hom_ext _ _ (fun b ↦ ?_)
-  rw [Limits.Pi.map_π, Linear.smul_comp, Limits.Pi.map_π, Linear.comp_smul]
+    CategoryTheory.Limits.Pi.map (fun b ↦ a • p b) = a • CategoryTheory.Limits.Pi.map p := by
+  refine CategoryTheory.Limits.Pi.hom_ext _ _ (fun b ↦ ?_)
+  rw [CategoryTheory.Limits.Pi.map_π, CategoryTheory.Linear.smul_comp, CategoryTheory.Limits.Pi.map_π, CategoryTheory.Linear.comp_smul]
 
-variable {R : Type*} [Semiring R] {C : Type u} [Category.{v} C] (A : Type u₁) [Category.{v₁} A]
-  [Preadditive A] [Linear R A] [HasProducts.{w} A]
+variable {R : Type*} [Semiring R] {C : Type u} [CategoryTheory.Category.{v} C] (A : Type u₁) [CategoryTheory.Category.{v₁} A]
+  [CategoryTheory.Preadditive A] [CategoryTheory.Linear R A] [CategoryTheory.Limits.HasProducts.{w} A]
 
 /-- **Extension of presheaves to formal coproducts is `R`-linear**: it acts on a morphism of
 presheaves by taking the product of its components, and `Pi.map` commutes with scalars. -/
 instance FormalCoproduct.evalOp_linear :
-    Functor.Linear R (FormalCoproduct.evalOp.{w} C A) where
+    CategoryTheory.Functor.Linear R (CategoryTheory.Limits.FormalCoproduct.evalOp.{w} C A) where
   map_smul := by
     intro P Q α a
     ext X : 2
@@ -100,22 +104,23 @@ instance FormalCoproduct.evalOp_linear :
       (g := fun i : (unop X).I ↦ Q.obj (op ((unop X).obj i)))
       a (fun i ↦ α.app _)
 
-variable (E : SimplicialObject (FormalCoproduct.{w} C))
+variable (E : CategoryTheory.SimplicialObject (CategoryTheory.Limits.FormalCoproduct.{w} C))
 
 /-- Evaluating a presheaf degreewise on a simplicial semi-representable object is `R`-linear in
 the presheaf. -/
 instance FormalCoproduct.cosimplicialObjectFunctor_linear :
-    Functor.Linear R (FormalCoproduct.cosimplicialObjectFunctor (A := A) E) :=
-  inferInstanceAs (Functor.Linear R (FormalCoproduct.evalOp.{w} C A ⋙
-    (Functor.whiskeringLeft _ _ _).obj E.rightOp))
+    CategoryTheory.Functor.Linear R (CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor (A := A) E) :=
+  inferInstanceAs (CategoryTheory.Functor.Linear R (CategoryTheory.Limits.FormalCoproduct.evalOp.{w} C A ⋙
+    (CategoryTheory.Functor.whiskeringLeft _ _ _).obj E.rightOp))
 
 /-- **The Čech-style cochain complex of a simplicial semi-representable object is `R`-linear in
 the coefficient presheaf.** -/
 instance FormalCoproduct.cochainComplexFunctor_linear :
-    Functor.Linear R (FormalCoproduct.cochainComplexFunctor (A := A) E) :=
-  inferInstanceAs (Functor.Linear R (FormalCoproduct.cosimplicialObjectFunctor (A := A) E ⋙
+    CategoryTheory.Functor.Linear R (CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor (A := A) E) :=
+  inferInstanceAs (CategoryTheory.Functor.Linear R (CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor (A := A) E ⋙
     AlgebraicTopology.alternatingCofaceMapComplex A))
 
 end CategoryTheory.Limits
 
 end
+end Stacks

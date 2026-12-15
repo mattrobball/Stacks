@@ -87,14 +87,14 @@ so a point outside `Z(s)` lies in the basic open of `a`; there the germ of `a` i
 germ of `s` is that unit times the germ of the frame, which avoids `𝔪ₓ · Lₓ`. -/
 theorem mem_nonvanishingOpen_of_notMem_support_zeroScheme {X : Scheme.{u}} (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) {x : X}
-    (hx : x ∉ ((zeroScheme X L s).support : Set X)) :
+    (hx : x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X)) :
     x ∈ Stacks.NonvanishingOpen.nonvanishingOpen X L s := by
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  obtain ⟨g, hxg, -, ⟨e⟩⟩ := exists_basicOpen_linearEquiv L U x hxU
-  have hx' : x ∉ (zeroScheme X L s).supportSet := fun h => hx h
+  obtain ⟨g, hxg, -, ⟨e⟩⟩ := AlgebraicGeometry.exists_basicOpen_linearEquiv L U x hxU
+  have hx' : x ∉ (AlgebraicGeometry.zeroScheme X L s).supportSet := fun h => hx h
   rw [Scheme.IdealSheafData.mem_supportSet_iff_of_mem
       (U := ⟨X.basicOpen g, U.property.basicOpen g⟩) hxg,
-    zeroScheme_ideal_of_trivialization X L s ⟨X.basicOpen g, U.property.basicOpen g⟩ e _ rfl,
+    AlgebraicGeometry.zeroScheme_ideal_of_trivialization X L s ⟨X.basicOpen g, U.property.basicOpen g⟩ e _ rfl,
     Scheme.zeroLocus_span, Scheme.zeroLocus_singleton, Set.mem_compl_iff, not_not] at hx'
   set a : Γ(X, X.basicOpen g) := e (L.presheaf.map (homOfLE le_top).op s)
   have hunit := (X.mem_basicOpen a x hxg).mp hx'
@@ -155,7 +155,7 @@ affine because `L` is ample and `X` is proper over a field ([Stacks, Tag 0EKE]).
 theorem closure_singleton_eq_of_notMem_of_support_zeroScheme_subset (k : Type u) [Field k]
     {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
-    {V : X.Opens} (hV : ((zeroScheme X L s).support : Set X) ⊆ V) {x : X}
+    {V : X.Opens} (hV : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ V) {x : X}
     (hx : x ∉ (V : Set X)) :
     closure ({x} : Set X) = {x} := by
   have haff := Stacks.AmpleNonvanishingUniversallyClosed.isAffineOpen_nonvanishingOpen_of_isAmple
@@ -197,9 +197,9 @@ theorem two_le_sheafDepthAt_of_notMem (k : Type u) [Field k]
     {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
     (F : X.Modules)
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt))
-    {V : X.Opens} (hV : ((zeroScheme X L s).support : Set X) ⊆ V) {x : X}
+    {V : X.Opens} (hV : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ V) {x : X}
     (hx : x ∉ (V : Set X)) :
     2 ≤ sheafDepthAt F x :=
   two_le_sheafDepthAt_of_dimClosureAt_eq_zero F
@@ -215,13 +215,13 @@ bijective.** The stalks of `𝓕` have depth at least two at every point outside
 theorem bijective_presheaf_map_of_depthAddDim_gt (k : Type u) [Field k]
     {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
-    (F : X.Modules) [F.IsCoherent]
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt))
-    {V : X.Opens} (hV : ((zeroScheme X L s).support : Set X) ⊆ V) :
+    {V : X.Opens} (hV : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ V) :
     Function.Bijective (F.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
-  exact restriction_bijective_of_depth_ge_two X F V fun x hx =>
+  exact AlgebraicGeometry.restriction_bijective_of_depth_ge_two X F V fun x hx =>
     two_le_sheafDepthAt_of_notMem k fX L hL s F hdepth hV hx
 
 /-- Restriction of degree-zero cohomology is invertible as soon as restriction of sections is
@@ -246,10 +246,10 @@ degree-zero cohomology spelling of sections. -/
 theorem isIso_Hrestrict_zero_of_depthAddDim_gt (k : Type u) [Field k]
     {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
-    (F : X.Modules) [F.IsCoherent]
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt))
-    {V : X.Opens} (hV : ((zeroScheme X L s).support : Set X) ⊆ V) :
+    {V : X.Opens} (hV : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ V) :
     IsIso (Hrestrict X.ringCatSheaf (le_top : V ≤ ⊤) 0 F) :=
   isIso_Hrestrict_zero_of_bijective _ F
     (bijective_presheaf_map_of_depthAddDim_gt k fX L hL s F hdepth hV)
@@ -353,7 +353,7 @@ end IdealTower
 (the `0`-th one being empty). -/
 theorem support_zeroSchemeTowerIdeal_subset {X : Scheme.{u}} (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) (n : ℕ) :
-    ((zeroSchemeTowerIdeal X L s n).support : Set X) ⊆ (zeroScheme X L s).support := by
+    ((zeroSchemeTowerIdeal X L s n).support : Set X) ⊆ (AlgebraicGeometry.zeroScheme X L s).support := by
   cases n with
   | zero => simp [zeroSchemeTowerIdeal]
   | succ n => rw [zeroSchemeTowerIdeal, Scheme.IdealSheafData.support_pow_succ]
@@ -378,10 +378,10 @@ Gamma is degree-zero cohomology and Y_n is cut out by the n-th power of the idea
 theorem isIso_openComparison_of_depthAddDim_gt (k : Type u) [Field k] {X : Scheme.{u}}
     (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
-    (F : X.Modules) [F.IsCoherent]
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt))
-    (V : X.Opens) (hV : ((zeroScheme X L s).support : Set X) ⊆ V) :
+    (V : X.Opens) (hV : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ V) :
     haveI : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
     IsIso (IdealTower.openComparison (zeroSchemeTowerIdeal X L s)
       (zeroSchemeTowerIdeal_succ_le X L s) F

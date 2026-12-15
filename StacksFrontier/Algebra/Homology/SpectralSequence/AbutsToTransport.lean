@@ -72,13 +72,15 @@ that iso; naming the square records the general statement the iso rests on.
 * [Stacks Project, Tag 015N](https://stacks.math.columbia.edu/tag/015N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory.Subobject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -103,14 +105,15 @@ witnessing inequalities, which is what a construction depending on `ofLE` -- a s
 @[reassoc]
 lemma ofLE_map_comp_mapObjIso_hom {Y A : C} (n : Y ⟶ A) [Mono n] {X₁ X₂ : Subobject Y}
     (h : X₁ ≤ X₂) :
-    ofLE _ _ ((map n).monotone h) ≫ (mapObjIso n X₂).hom =
-      (mapObjIso n X₁).hom ≫ ofLE X₁ X₂ h := by
-  rw [← cancel_mono (X₂.arrow ≫ n), Category.assoc, Category.assoc, ofLE_arrow_assoc,
-    mapObjIso_hom_arrow, mapObjIso_hom_arrow, ofLE_arrow]
+    Subobject.ofLE _ _ ((Subobject.map n).monotone h) ≫ (mapObjIso n X₂).hom =
+      (mapObjIso n X₁).hom ≫ Subobject.ofLE X₁ X₂ h := by
+  rw [← cancel_mono (X₂.arrow ≫ n), Category.assoc, Category.assoc, Subobject.ofLE_arrow_assoc,
+    mapObjIso_hom_arrow, mapObjIso_hom_arrow, Subobject.ofLE_arrow]
 
 end CategoryTheory.Subobject
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -157,14 +160,14 @@ given one.  The graded pieces are then the same subquotients of `H n` as before,
 pages are identified by
 `CategoryTheory.SpectralSequence.truncationRenumber_pageInfinityIso`. -/
 theorem AbutsTo.truncationRenumber {E : CohomologicalSpectralSequence C 1} {H : ℤ → C}
-    (hE : AbutsTo E H) : AbutsTo E.truncationRenumber H := by
+    (hE : AbutsTo E H) : AbutsTo (SpectralSequence.truncationRenumber E) H := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
-  have hinf' : ∀ i j : ℤ, E.truncationRenumber.HasPageInfinityAt (i, j) := by
+  have hinf' : ∀ i j : ℤ, (HasPageInfinityAt (SpectralSequence.truncationRenumber E) (i, j)) := by
     intro i j
     have := hinf (-j) (i + 2 * j)
     exact truncationRenumber_hasPageInfinityAt E i j
   have hgr' : ∀ (p q n a b : ℤ) (_ : n = p + q) (ha : a = p + 1) (hb : b = p),
-      Nonempty (E.pageInfinity (p, q) ≅
+      Nonempty ((pageInfinity E (p, q)) ≅
         cokernel (Subobject.ofLE (F n a) (F n b) (hF n (by omega)))) := by
     intro p q n a b hn ha hb
     subst hn
@@ -185,7 +188,7 @@ theorem AbutsTo.truncationRenumber {E : CohomologicalSpectralSequence C 1} {H : 
 equal, so this is `CategoryTheory.SpectralSequence.AbutsTo.shiftStart` read on the spelling that
 `CategoryTheory.SpectralSequence.truncationRenumber` consumes. -/
 theorem AbutsTo.restrictPages {r₀ r₁ : ℤ} {E : CohomologicalSpectralSequence C r₀} {H : ℤ → C}
-    (hE : AbutsTo E H) (h : r₀ ≤ r₁) : AbutsTo (E.restrictPages r₁ h) H :=
+    (hE : AbutsTo E H) (h : r₀ ≤ r₁) : AbutsTo ((SpectralSequence.restrictPages E r₁ h)) H :=
   hE.shiftStart h
 
 /-- **Abutment transports along the truncation renumbering of a sequence read from its first
@@ -194,9 +197,10 @@ shape taken by the renumbering of the spectral sequence of a filtered complex --
 page zero, while the renumbering is of the sequence read from page one. -/
 theorem AbutsTo.truncationRenumberRestrictPages {r₀ : ℤ} {E : CohomologicalSpectralSequence C r₀}
     {H : ℤ → C} (hE : AbutsTo E H) (h : r₀ ≤ 1) :
-    AbutsTo (E.restrictPages 1 h).truncationRenumber H :=
+    AbutsTo (SpectralSequence.truncationRenumber ((SpectralSequence.restrictPages E 1 h))) H :=
   (hE.restrictPages h).truncationRenumber
 
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

@@ -102,10 +102,11 @@ same ideal.
 * [Stacks Project, Tag 0DZ3](https://stacks.math.columbia.edu/tag/0DZ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1072,3 +1073,4 @@ end AbstractTarget
 end Deformation
 
 end
+end Stacks

@@ -215,7 +215,7 @@ public lemma mono_submoduleInclusion (h : N₃ ≤ N₂) : Mono (submoduleInclus
 the monomorphism `N.ι`. -/
 public lemma submoduleInclusion_refl (N : SheafOfModules.Submodule F) :
     submoduleInclusion (le_refl N) = 𝟙 (N.toSheafOfModules : Y.Modules) :=
-  (Scheme.Modules.mono_submodule_ι N).right_cancellation _ _
+  (AlgebraicGeometry.Scheme.Modules.mono_submodule_ι N).right_cancellation _ _
     ((submoduleInclusion_comp_ι (le_refl N)).trans (Category.id_comp _).symm)
 
 /-- The inclusion of a subsheaf into itself is an epimorphism. -/
@@ -659,7 +659,7 @@ public theorem surjective_adicCohomologyProj_twoGenerator [IsNoetherianRing A]
     Function.Surjective (adicCohomologyProj A (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂)
       (Stacks.AlmostBlowUp.centerIdeal A f₁ f₂) M 0 n) := by
   let := (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).modificationGraded
-  let : _root_.SheafOfModules.IsCoherent M := ⟨hM.isFiniteType, hM.kernel_isFiniteType⟩
+  let : Root.SheafOfModules.IsCoherent M := ⟨hM.isFiniteType, hM.kernel_isFiniteType⟩
   let : M.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).1
   have hker : (Stacks.AlmostBlowUp.exceptionalToModification A f₁ f₂).ker =

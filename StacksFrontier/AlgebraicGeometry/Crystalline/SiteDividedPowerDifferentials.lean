@@ -85,7 +85,8 @@ structure morphism `(X/S)_cris ⟶ Sh(S_Zar)`, giving `Ω_{X/S}` and `d_{X/S}` o
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.Differentials
 
 universe w v u₁ v₁ u
@@ -484,3 +485,4 @@ theorem existsUnique_siteDPQuotient_desc (F : SheafOfModules.{u} (ringSheaf B))
 end Comparison
 
 end Crystalline
+end Stacks

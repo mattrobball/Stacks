@@ -88,19 +88,21 @@ presheaf of rings.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf AlgebraicGeometry
-open TopologicalSpace PresheafOfModules Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.AlgebraicGeometry
+open _root_.TopologicalSpace _root_.PresheafOfModules Opposite
 open Stacks.Cohomology.HigherDirectImage (moduleRestriction restrictToOpen)
 open Stacks.SheafOfModules.TensorPower (restrictTensorSheafIso ringedSpaceIsSheaf)
 open Stacks.SheafOfModules (openSubspaceSiteFunctor)
 open Stacks.SheafOfModules.PushforwardSheafification (pushforwardRingSheaf)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### Morphisms of sheaves of modules on a local section -/
 
@@ -113,15 +115,15 @@ section TensorDesc
 variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {Osharp : Sheaf J CommRingCat.{u}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-  {F G Q : SheafOfModules.{u} (toRingCat J Osharp)}
+  {F G Q : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **A morphism out of a tensor product sheaf is the descent of a morphism out of the objectwise
 tensor product as soon as the two agree on the sheafification unit of a pure tensor.** -/
 theorem eq_tensorSheafDesc_of_unit_eq
     {ψ : ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G ⟶ Q}
-    (φ : tensorObj F.val G.val ⟶ Q.val)
+    (φ : PresheafOfModules.tensorObj F.val G.val ⟶ Q.val)
     (h : ∀ (V : Cᵒᵖ) (x : F.val.obj V) (y : G.val.obj V),
-      ψ.val.app V ((tensorSheafUnit F G).app V (x ⊗ₜ y)) =
+      ψ.val.app V ((PresheafOfModules.tensorSheafUnit F G).app V (x ⊗ₜ y)) =
         PresheafOfModules.Hom.app φ V (x ⊗ₜ y)) :
     ψ = PresheafOfModules.tensorSheafDesc φ :=
   PresheafOfModules.tensorSheaf_hom_ext fun V x y =>
@@ -130,22 +132,22 @@ theorem eq_tensorSheafDesc_of_unit_eq
 /-- **The descent of a morphism out of the objectwise tensor product, read on the sheafification
 unit of an arbitrary local section**: `PresheafOfModules.tensorSheafDesc φ` sends the unit of `z`
 to the value of `φ` on `z`. -/
-theorem tensorSheafDesc_val_app_tensorSheafUnit (φ : tensorObj F.val G.val ⟶ Q.val) (V : Cᵒᵖ)
-    (z : (tensorObj F.val G.val).obj V) :
-    (PresheafOfModules.tensorSheafDesc φ).val.app V ((tensorSheafUnit F G).app V z) =
+theorem tensorSheafDesc_val_app_tensorSheafUnit (φ : PresheafOfModules.tensorObj F.val G.val ⟶ Q.val) (V : Cᵒᵖ)
+    (z : (PresheafOfModules.tensorObj F.val G.val).obj V) :
+    (PresheafOfModules.tensorSheafDesc φ).val.app V ((PresheafOfModules.tensorSheafUnit F G).app V z) =
       PresheafOfModules.Hom.app φ V z :=
   (PresheafOfModules.tensorSheafificationHomEquiv_app_apply
       (PresheafOfModules.tensorSheafDesc φ) V z).symm.trans
-    (congrArg (fun h : tensorObj F.val G.val ⟶ Q.val => PresheafOfModules.Hom.app h V z)
+    (congrArg (fun h : PresheafOfModules.tensorObj F.val G.val ⟶ Q.val => PresheafOfModules.Hom.app h V z)
       (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).homEquiv
-        (tensorObj F.val G.val) Q).apply_symm_apply φ))
+        (PresheafOfModules.tensorObj F.val G.val) Q).apply_symm_apply φ))
 
 /-- **The sheafification bijection carries the multiplication of a sheaf of graded algebras back
 to the bilinear multiplication it descends from.** -/
 theorem GradedAlgebra.sheafificationHomEquiv_mulSheaf
-    (A : GradedAlgebra.{u, u} (toRingCat J Osharp)) (i j : ℤ) :
+    (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)) (i j : ℤ) :
     (Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).homEquiv
-        (tensorObj (A.piece i).val (A.piece j).val) (A.piece (i + j))
+        (PresheafOfModules.tensorObj (A.piece i).val (A.piece j).val) (A.piece (i + j))
         (GradedAlgebra.mulSheaf A i j) = GradedAlgebra.mulPresheaf A i j :=
   ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).homEquiv _ _).apply_symm_apply _
 
@@ -177,7 +179,7 @@ sheafification unit of the `SheafOfModules.openSubspaceRestriction` spelling**, 
 local section of the objectwise tensor product. -/
 theorem tensorSheafMap_openSubspaceComparison_inv_val_app_tensorSheafUnit
     (M L : SheafOfModules.{u} (structureSheafRing X)) (V : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj (O := (restrictToOpen X U).presheaf)
+    (z : (PresheafOfModules.tensorObj (O := (restrictToOpen X U).presheaf)
       ((moduleRestriction X U).obj M).val ((moduleRestriction X U).obj L).val).obj V) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(restrictToOpen X U).presheaf, (restrictToOpen X U).IsSheaf⟩).map
@@ -187,15 +189,15 @@ theorem tensorSheafMap_openSubspaceComparison_inv_val_app_tensorSheafUnit
           ⟨(restrictToOpen X U).presheaf, (restrictToOpen X U).IsSheaf⟩).obj
           ((openSubspaceRestriction U).obj M)).map
         ((openSubspaceRestrictionIsoModuleRestriction U).inv.app L)).val.app V
-        ((tensorSheafUnit
+        ((PresheafOfModules.tensorSheafUnit
           (Osharp := ⟨(restrictToOpen X U).presheaf, (restrictToOpen X U).IsSheaf⟩)
           ((moduleRestriction X U).obj M) ((moduleRestriction X U).obj L)).app V z) =
-      (tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+      (PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
         ((openSubspaceRestriction U).obj M) ((openSubspaceRestriction U).obj L)).app V z  :=
   (val_app_congr_fun (sheafTensorMap_openSubspaceComparison_inv_eq U M L) V _).trans
     ((Stacks.SheafOfModules.Tensor.unit_naturality_apply
         (R := ⟨(restrictToOpen X U).presheaf, (restrictToOpen X U).IsSheaf⟩) _ V z).trans
-      (congrArg (fun w => (tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+      (congrArg (fun w => (PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
           ((openSubspaceRestriction U).obj M) ((openSubspaceRestriction U).obj L)).app V w)
         (congrArg (fun φ => PresheafOfModules.Hom.app φ V z)
           (tensorHom_openSubspaceComparison_inv_eq_id U M L))))
@@ -262,15 +264,15 @@ the sheafification unit over `V`**, on an arbitrary local section of the objectw
 product. -/
 theorem openSubspaceTensorIso_hom_val_app_tensorSheafUnit
     (M L : SheafOfModules.{u} (structureSheafRing X)) (V : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj (O := X.presheaf) M.val L.val).obj
+    (z : (PresheafOfModules.tensorObj (O := X.presheaf) M.val L.val).obj
       (op (U.isOpenEmbedding.functor.obj V.unop))) :
     (openSubspaceTensorIso U M L).hom.val.app V
-        ((tensorSheafUnit M L).app (op (U.isOpenEmbedding.functor.obj V.unop)) z :
+        ((PresheafOfModules.tensorSheafUnit M L).app (op (U.isOpenEmbedding.functor.obj V.unop)) z :
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ⟨X.presheaf, X.IsSheaf⟩).obj
             M).obj L).val.obj (openSubspaceSiteImage U V)) =
-      (tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+      (PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
         ((openSubspaceRestriction U).obj M) ((openSubspaceRestriction U).obj L)).app V
-        (z : (tensorObj (O := X.presheaf) M.val L.val).obj (openSubspaceSiteImage U V)) :=
+        (z : (PresheafOfModules.tensorObj (O := X.presheaf) M.val L.val).obj (openSubspaceSiteImage U V)) :=
   tripleCompImageSection U _ _ _ (openSubspaceTensorIso_hom U M L) V
     (openSubspaceRestrictionIsoModuleRestriction_hom_app_val_app_image U _ V _)
     (Stacks.SheafOfModules.TensorPower.restrictTensorSheafIso_hom_val_app_tensorSheafUnit
@@ -282,14 +284,14 @@ theorem openSubspaceTensorIso_hom_val_app_tensorSheafUnit
 `PresheafOfModules.tensorSheafBifunctor` spelling. -/
 theorem openSubspaceTensorBifunctorIso_inv_val_app_tensorSheafUnit
     (M L : SheafOfModules.{u} (structureSheafRing X)) (V : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj (O := X.presheaf) M.val L.val).obj
+    (z : (PresheafOfModules.tensorObj (O := X.presheaf) M.val L.val).obj
       (op (U.isOpenEmbedding.functor.obj V.unop))) :
     Eq
       ((openSubspaceTensorBifunctorIso U M L).inv.val.app V
-        ((tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+        ((PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
           ((openSubspaceRestriction U).obj M) ((openSubspaceRestriction U).obj L)).app V
-          (z : (tensorObj (O := X.presheaf) M.val L.val).obj (openSubspaceSiteImage U V))))
-      ((tensorSheafUnit M L).app (op (U.isOpenEmbedding.functor.obj V.unop)) z :
+          (z : (PresheafOfModules.tensorObj (O := X.presheaf) M.val L.val).obj (openSubspaceSiteImage U V))))
+      ((PresheafOfModules.tensorSheafUnit M L).app (op (U.isOpenEmbedding.functor.obj V.unop)) z :
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ⟨X.presheaf, X.IsSheaf⟩).obj
           M).obj L).val.obj (openSubspaceSiteImage U V)) :=
   invImageSection U (openSubspaceTensorBifunctorIso U M L) V
@@ -302,14 +304,14 @@ theorem openSubspaceTensorBifunctorIso_inv_comp_map_val_app_tensorSheafUnit
     (M L N : SheafOfModules.{u} (structureSheafRing X))
     (φ : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf)).obj (M, L) ⟶ N) (V
         : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj (O := X.presheaf) M.val L.val).obj
+    (z : (PresheafOfModules.tensorObj (O := X.presheaf) M.val L.val).obj
       (op (U.isOpenEmbedding.functor.obj V.unop))) :
     ((openSubspaceTensorBifunctorIso U M L).inv ≫ (openSubspaceRestriction U).map φ).val.app V
-        ((tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+        ((PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
           ((openSubspaceRestriction U).obj M) ((openSubspaceRestriction U).obj L)).app V
-          (z : (tensorObj (O := X.presheaf) M.val L.val).obj (openSubspaceSiteImage U V))) =
+          (z : (PresheafOfModules.tensorObj (O := X.presheaf) M.val L.val).obj (openSubspaceSiteImage U V))) =
       φ.val.app (op (U.isOpenEmbedding.functor.obj V.unop))
-        ((tensorSheafUnit M L).app (op (U.isOpenEmbedding.functor.obj V.unop)) z) :=
+        ((PresheafOfModules.tensorSheafUnit M L).app (op (U.isOpenEmbedding.functor.obj V.unop)) z) :=
   compMapImageSection U _ φ V (openSubspaceTensorBifunctorIso_inv_val_app_tensorSheafUnit U M L V z)
 
 /-- **The restriction to `U` of a morphism out of a tensor product, precomposed with the
@@ -321,14 +323,14 @@ theorem openSubspaceTensorBifunctorIso_inv_comp_map_val_app_sheafificationHomEqu
     (M L N : SheafOfModules.{u} (structureSheafRing X))
     (φ : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf)).obj (M, L) ⟶ N) (V
         : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj (O := X.presheaf) M.val L.val).obj
+    (z : (PresheafOfModules.tensorObj (O := X.presheaf) M.val L.val).obj
       (op (U.isOpenEmbedding.functor.obj V.unop))) :
     ((openSubspaceTensorBifunctorIso U M L).inv ≫ (openSubspaceRestriction U).map φ).val.app V
-        ((tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+        ((PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
           ((openSubspaceRestriction U).obj M) ((openSubspaceRestriction U).obj L)).app V z) =
       PresheafOfModules.Hom.app
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).homEquiv
-          (tensorObj M.val L.val) N φ)
+          (PresheafOfModules.tensorObj M.val L.val) N φ)
         (op (U.isOpenEmbedding.functor.obj V.unop)) z :=
   (openSubspaceTensorBifunctorIso_inv_comp_map_val_app_tensorSheafUnit U M L N φ V z).trans
     (PresheafOfModules.tensorSheafificationHomEquiv_app_apply φ _ z).symm
@@ -359,9 +361,9 @@ pieces.** The two spellings `(SheafOfModules.openSubspaceAlg A U).piece n` and
 carried inside a `PresheafOfModules.tensorSheafUnit`. -/
 theorem tensorSheafUnit_openSubspaceAlg_piece
     (A : GradedAlgebra.{u, u} (structureSheafRing X)) (i j : ℤ) :
-    tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+    PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
         ((openSubspaceAlg A U).piece i) ((openSubspaceAlg A U).piece j) =
-      tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
+      PresheafOfModules.tensorSheafUnit (Osharp := (restrictToOpen X U).sheaf)
         ((openSubspaceRestriction U).obj (A.piece i))
         ((openSubspaceRestriction U).obj (A.piece j)) :=
   rfl
@@ -371,3 +373,4 @@ end RingedSpace
 end SheafOfModules
 
 end
+end Stacks

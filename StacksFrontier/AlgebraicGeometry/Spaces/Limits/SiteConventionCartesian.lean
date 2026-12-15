@@ -48,13 +48,15 @@ cartesian-square criterion, through
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inclusion of the tail of a preorder above `i₀`, as a functor between the opposite
 categories. -/
@@ -79,7 +81,7 @@ instance initial_post_limitTailForget {I : Type u} [Preorder I] [IsDirected I (�
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Cartesian
 
@@ -208,14 +210,15 @@ theorem SiteContainsBaseChangeLimits.preimageDiagram {I J : Type u} [Category.{u
     (τ : G ⋙ D ⟶ (Functor.const J).obj T) (V : Subfunctor T)
     (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
     (hconv : SiteContainsBaseChangeLimits B S hS D) :
-    SiteContainsBaseChangeLimits B S hS (Subfunctor.preimageDiagram τ V) :=
+    SiteContainsBaseChangeLimits B S hS (CategoryTheory.Subfunctor.preimageDiagram τ V) :=
   SiteContainsBaseChangeLimits.of_isPullback G
     { app := fun j => (V.preimage (τ.app j)).ι
-      naturality := fun {j k} f => by simp [Subfunctor.preimageDiagram] }
-    (fun f => Subfunctor.isPullback_preimageDiagram_map τ V f) hAffine hconv
+      naturality := fun {j k} f => by simp [CategoryTheory.Subfunctor.preimageDiagram] }
+    (fun f => CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V f) hAffine hconv
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

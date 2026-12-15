@@ -170,7 +170,7 @@ instance chart_isOpenImmersion (U : s.base.affineOpens) : IsOpenImmersion (X.cha
 open subscheme `π⁻¹(U)`. -/
 noncomputable def chartIsoPreimage (U : s.base.affineOpens) :
     Spec (s.algebra.sections U.val) ≅ (X.toBase ⁻¹ᵁ U.val).toScheme :=
-  X.chartIso U ≪≫ (Scheme.preimageIsoPullback X.toBase U.val).symm
+  X.chartIso U ≪≫ (AlgebraicGeometry.Scheme.preimageIsoPullback X.toBase U.val).symm
 
 /-- The identification `chartIsoPreimage`, followed by the inclusion of `π⁻¹(U)`, is the
 chart. -/
@@ -178,7 +178,7 @@ chart. -/
 lemma chartIsoPreimage_hom_ι (U : s.base.affineOpens) :
     (X.chartIsoPreimage U).hom ≫ (X.toBase ⁻¹ᵁ U.val).ι = X.chart U := by
   rw [chartIsoPreimage, Iso.trans_hom, Iso.symm_hom, Category.assoc,
-    Scheme.preimageIsoPullback_inv_comp_ι, chartIso_hom_fst]
+    AlgebraicGeometry.Scheme.preimageIsoPullback_inv_comp_ι, chartIso_hom_fst]
 
 /-- **A chart, read as the inverse image of its affine open, lies over that open as the spectrum
 of the structure map of the algebra**: the identification of `Spec A(U)` with `π⁻¹(U)`, followed
@@ -224,17 +224,17 @@ private lemma compare_compatible :
 /-- The comparison morphism between two schemes carrying the chart data, glued over the cover
 of the source by the inverse images of the affine opens of the base. -/
 private noncomputable def compare : X.scheme ⟶ Y.scheme :=
-  Scheme.glueOverAffinePullbacks X.toBase (fun U => (X.chartIso U).inv ≫ Y.chart U)
+  AlgebraicGeometry.Scheme.glueOverAffinePullbacks X.toBase (fun U => (X.chartIso U).inv ≫ Y.chart U)
     (X.compare_compatible Y)
 
 private lemma chart_comp_compare (U : s.base.affineOpens) :
     X.chart U ≫ X.compare Y = Y.chart U := by
   rw [← X.chartIso_hom_fst U, Category.assoc, compare,
-    Scheme.fst_comp_glueOverAffinePullbacks, Iso.hom_inv_id_assoc]
+    AlgebraicGeometry.Scheme.fst_comp_glueOverAffinePullbacks, Iso.hom_inv_id_assoc]
 
 private lemma hom_ext {Z : Scheme.{u}} {f g : X.scheme ⟶ Z}
     (h : ∀ U, X.chart U ≫ f = X.chart U ≫ g) : f = g := by
-  refine Scheme.hom_ext_of_affinePullbacks X.toBase fun U => ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_affinePullbacks X.toBase fun U => ?_
   rw [← X.chartIso_inv_comp_chart U, Category.assoc, Category.assoc, h]
 
 private lemma compare_comp_compare : X.compare Y ≫ Y.compare X = 𝟙 X.scheme :=

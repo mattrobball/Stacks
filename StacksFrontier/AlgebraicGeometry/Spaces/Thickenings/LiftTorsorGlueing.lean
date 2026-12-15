@@ -187,15 +187,15 @@ end Stacks.CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-variable {Bb X' Y : AlgebraicSpaces C S hS}
+variable (C : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable {Bb X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-! ### The étaleness hypothesis of a chart presentation -/
 
 namespace ChartLiftPresentation
 
-variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : ClosedSubspaces C S hS X'.obj}
-  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y}
+variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj}
+  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y}
 
 /-- **The two charts of `q` of a chart presentation are étale.**  This is the hypothesis which
 every chart-level statement about the action of
@@ -203,36 +203,36 @@ every chart-level statement about the action of
 statement quantifying over chart presentations can name it once.  It is exactly what
 [Stacks Project, Tag 04CU] needs, and it is satisfied by every presentation that
 `AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows` produces. -/
-def IsEtaleChartSquare {U' : SmallEtale C S hS X'.obj}
-    (P : ChartLiftPresentation C S hS p q a.hom U') : Prop :=
+def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.IsEtaleChartSquare {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U') : Prop :=
   (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart ∧
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart ∧
     (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.bseChart
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.bseChart
 
-variable {U' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a.hom U')
+variable {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
 
 /-- The identification of the sections of the acting sheaf at the presented chart with the acting
 group of the presentation carries the zero section to the zero linear map: it is additive. -/
-theorem actionSectionEquiv_zero (hP : P.IsEtaleChartSquare C S hS) :
-    actionSectionEquiv C S hS P hP.1 hP.2 0 = 0 :=
-  map_zero (actionSectionAddEquiv C S hS P hP.1 hP.2)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv_zero (hP : P.IsEtaleChartSquare C S hS) :
+    Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv C S hS P hP.1 hP.2 0 = 0 :=
+  map_zero (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionAddEquiv C S hS P hP.1 hP.2)
 
 /-- The identification of the sections of the transported acting sheaf over the chart of `X'`
 with the acting group of a chart presentation there carries the zero section to the zero linear
 map. -/
-theorem transportActionSectionEquiv_zero (hG : IsThickening C S hS X' Z.val)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.transportActionSectionEquiv_zero (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
     (hP : P.IsEtaleChartSquare C S hS) :
     P.transportActionSectionEquiv C S hS hG hP.1 hP.2 0 = 0 := by
-  have h0 : (liftActionSheafTypeSheaf C S hS Z q a).obj.map
+  have h0 : (Stacks.AlgebraicGeometry.Space.liftActionSheafTypeSheaf C S hS Z q a).obj.map
         (P.subEtaleChartIso C S hS hG).op.hom
-        (0 : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) =
-      (0 : (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart)) :=
-    map_zero ((liftActionSheaf C S hS Z q a).val.presheaf.map
+        (0 : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) =
+      (0 : (Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart)) :=
+    map_zero ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.presheaf.map
       (P.subEtaleChartIso C S hS hG).op.hom).hom
-  exact (congrArg (⇑(actionSectionEquiv C S hS P hP.1 hP.2)) h0).trans
+  exact (congrArg (⇑(Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv C S hS P hP.1 hP.2)) h0).trans
     (P.actionSectionEquiv_zero C S hS hP)
 
 /-- The identification of the sections of the transported acting sheaf over the chart of `X'`
@@ -247,75 +247,75 @@ factor is handled exactly as in
 `AlgebraicGeometry.Space.ChartLiftPresentation.transportActionSectionEquiv_zero`: the
 restriction map of the transported sheaf is `map_add` of the morphism of abelian groups on the
 acting sheaf's side, which is the spelling the elaborator can unify. -/
-theorem transportActionSectionEquiv_add (hG : IsThickening C S hS X' Z.val)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.transportActionSectionEquiv_add (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
     (hP : P.IsEtaleChartSquare C S hS)
-    (θ η : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+    (θ η : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
     P.transportActionSectionEquiv C S hS hG hP.1 hP.2 (θ + η) =
       P.transportActionSectionEquiv C S hS hG hP.1 hP.2 θ +
         P.transportActionSectionEquiv C S hS hG hP.1 hP.2 η := by
-  have hadd := map_add ((liftActionSheaf C S hS Z q a).val.presheaf.map
+  have hadd := map_add ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.presheaf.map
     (P.subEtaleChartIso C S hS hG).op.hom).hom θ η
-  exact (congrArg (⇑(actionSectionEquiv C S hS P hP.1 hP.2)) hadd).trans
-    (actionSectionEquiv_add C S hS P hP.1 hP.2 _ _)
+  exact (congrArg (⇑(Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv C S hS P hP.1 hP.2)) hadd).trans
+    (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv_add C S hS P hP.1 hP.2 _ _)
 
 /-- The derivation attached to the zero section of the acting sheaf is the zero derivation. -/
-theorem derivOfActionSection_zero : P.derivOfActionSection 0 = 0 :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.derivOfActionSection_zero : P.derivOfActionSection 0 = 0 :=
   rfl
 
 /-- **The derivation attached to a section of the acting sheaf at the chart is additive in the
 section.**  Both sides are the composite of the section with the pullback of the universal
 differential, and the addition of acting sections and of derivations are both pointwise. -/
-theorem derivOfActionSection_add (θ η : P.ActionSection) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.derivOfActionSection_add (θ η : P.ActionSection) :
     P.derivOfActionSection (θ + η) = P.derivOfActionSection θ + P.derivOfActionSection η :=
   rfl
 
 /-- **The zero section of the acting sheaf fixes the presented lift.**  The translate of the
 presented lift by the zero section of the transported acting sheaf is the presented lift. -/
-theorem translateTransportSection_zero (hG : IsThickening C S hS X' Z.val)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_zero (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
     (hP : P.IsEtaleChartSquare C S hS) :
     P.translateTransportSection C S hS hG hP.1 hP.2 0 = P.liftSection := by
-  rw [translateTransportSection, P.transportActionSectionEquiv_zero C S hS hG hP,
-    translateActionSection, P.derivOfActionSection_zero, P.translateSection_zero]
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection, P.transportActionSectionEquiv_zero C S hS hG hP,
+    Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateActionSection, P.derivOfActionSection_zero, P.translateSection_zero]
 
 end ChartLiftPresentation
 
 /-! ### Restriction and the sheaf conditions of the two sheaves -/
 
-variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : ClosedSubspaces C S hS X'.obj}
-  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y}
+variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj}
+  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y}
 
 /-- Restricting a lift along a composite of morphisms of charts is restricting twice. -/
-theorem liftsSubfunctor_map_comp_apply (p : X' ⟶ Bb) (q : Y ⟶ Bb) {X : Subfunctor X'.obj}
-    (a : X.toFunctor ⟶ Y.obj) {U' V' W' : SmallEtale C S hS X'.obj} (m : W' ⟶ V') (n : V' ⟶ U')
-    (x : (liftsSubfunctor C S hS p q a).toFunctor.obj (op U')) :
-    (liftsSubfunctor C S hS p q a).toFunctor.map (m ≫ n).op x =
-      (liftsSubfunctor C S hS p q a).toFunctor.map m.op
-        ((liftsSubfunctor C S hS p q a).toFunctor.map n.op x) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply (p : X' ⟶ Bb) (q : Y ⟶ Bb) {X : Subfunctor X'.obj}
+    (a : X.toFunctor ⟶ Y.obj) {U' V' W' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (m : W' ⟶ V') (n : V' ⟶ U')
+    (x : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.map (m ≫ n).op x =
+      (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.map m.op
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.map n.op x) := by
   rw [op_comp, Functor.map_comp_apply]
 
 /-- Restricting a section of the transported acting sheaf along a composite of morphisms of
 charts is restricting twice. -/
-theorem liftActionSheafTransport_map_comp_apply (Z : ClosedSubspaces C S hS X'.obj)
-    (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y)
-    {U' V' W' : SmallEtale C S hS X'.obj} (m : W' ⟶ V') (n : V' ⟶ U')
-    (x : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
-    (liftActionSheafTransport C S hS Z hG q a).obj.map (m ≫ n).op x =
-      (liftActionSheafTransport C S hS Z hG q a).obj.map m.op
-        ((liftActionSheafTransport C S hS Z hG q a).obj.map n.op x) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_comp_apply (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y)
+    {U' V' W' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (m : W' ⟶ V') (n : V' ⟶ U')
+    (x : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map (m ≫ n).op x =
+      (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map m.op
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map n.op x) := by
   rw [op_comp, Functor.map_comp_apply]
 
 /-- **The restriction maps of the transported acting sheaf carry the zero section to the zero
 section**: by `AlgebraicGeometry.Space.liftActionSheafTransport_map_apply` they are the maps
 underlying morphisms of abelian groups. -/
-theorem liftActionSheafTransport_map_zero (Z : ClosedSubspaces C S hS X'.obj)
-    (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y)
-    {U' V' : SmallEtale C S hS X'.obj} (m : V' ⟶ U') :
-    (liftActionSheafTransport C S hS Z hG q a).obj.map m.op
-        (0 : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) =
-      (0 : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op V')) := by
-  rw [liftActionSheafTransport_map_apply]
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_zero (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y)
+    {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (m : V' ⟶ U') :
+    (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map m.op
+        (0 : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) =
+      (0 : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op V')) := by
+  rw [Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_apply]
   exact map_zero _
 
 /-- **A restriction map of the transported acting sheaf is a restriction map of the acting sheaf
@@ -323,68 +323,68 @@ along base change of charts**, in the module spelling.  This is
 `AlgebraicGeometry.Space.liftActionSheafTransport_map_apply` with the target read as a module
 rather than as an abelian group, which is the spelling the chart-level identification of the
 acting group uses. -/
-theorem liftActionSheafTransport_map_eq (Z : ClosedSubspaces C S hS X'.obj)
-    (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y)
-    {U' V' : SmallEtale C S hS X'.obj} (m : V' ⟶ U')
-    (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
-    (liftActionSheafTransport C S hS Z hG q a).obj.map m.op θ =
-      (liftActionSheaf C S hS Z q a).val.map
-        ((thickeningChartBaseChange C S hS hG).map m).op θ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_eq (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y)
+    {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (m : V' ⟶ U')
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map m.op θ =
+      (Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map
+        ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map m).op θ :=
   -- It holds by `rfl`, but it is read off the morphism-level `liftActionSheafTransport_map`, as
   -- `liftActionSheafTransport_map_apply` is: checked as one equation of sections, the unifier
   -- unfolds the sealed sections of the acting sheaf again and again.
-  (congrArg (fun k : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U') ⟶
-      (liftActionSheafTransport C S hS Z hG q a).obj.obj (op V') ↦ k θ)
-    (liftActionSheafTransport_map C S hS Z hG q a m)).trans rfl
+  (congrArg (fun k : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U') ⟶
+      (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op V') ↦ k θ)
+    (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map C S hS Z hG q a m)).trans rfl
 
 /-- **The bijection of sections of the acting sheaf of sets along an isomorphism of charts is the
 restriction map of the acting sheaf**, in the module spelling.  Stated on a variable
 isomorphism and a variable section. -/
-theorem liftActionSheafTypeSheaf_mapIso_toEquiv_apply (Z : ClosedSubspaces C S hS X'.obj)
-    (q : Y ⟶ Bb) (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y)
-    {V W : (SmallEtale C S hS Z.val.toFunctor)ᵒᵖ} (e : V ≅ W)
-    (x : (liftActionSheafTypeSheaf C S hS Z q a).obj.obj V) :
-    ((liftActionSheafTypeSheaf C S hS Z q a).obj.mapIso e).toEquiv x =
-      (liftActionSheaf C S hS Z q a).val.map e.hom x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafTypeSheaf_mapIso_toEquiv_apply (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (q : Y ⟶ Bb) (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y)
+    {V W : (Stacks.AlgebraicGeometry.Space.SmallEtale C S hS Z.val.toFunctor)ᵒᵖ} (e : V ≅ W)
+    (x : (Stacks.AlgebraicGeometry.Space.liftActionSheafTypeSheaf C S hS Z q a).obj.obj V) :
+    ((Stacks.AlgebraicGeometry.Space.liftActionSheafTypeSheaf C S hS Z q a).obj.mapIso e).toEquiv x =
+      (Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map e.hom x :=
   -- `rfl` is cheap here; at a concrete isomorphism and a section of the transported acting sheaf
   -- the same `rfl` unfolds the sealed sections of the acting sheaf again and again.
   rfl
 
 /-- The sheaf of lifts is a sheaf for every covering sieve of the small étale site of `X'`, in
 the presieve form which amalgamates a compatible family. -/
-theorem isSheafFor_liftsSubfunctor (p : X' ⟶ Bb) (q : Y ⟶ Bb) {X : Subfunctor X'.obj}
-    (a : X.toFunctor ⟶ Y.obj) {U' : SmallEtale C S hS X'.obj} {R : Sieve U'}
-    (hR : R ∈ SmallEtale.topology C S hS X'.obj U') :
-    Presieve.IsSheafFor (liftsSubfunctor C S hS p q a).toFunctor (R : Presieve U') :=
-  (isSheaf_iff_isSheaf_of_type _ _).1 (isSheaf_liftsSubfunctor C S hS p q a) R hR
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheafFor_liftsSubfunctor (p : X' ⟶ Bb) (q : Y ⟶ Bb) {X : Subfunctor X'.obj}
+    (a : X.toFunctor ⟶ Y.obj) {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} {R : Sieve U'}
+    (hR : R ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj U') :
+    Presieve.IsSheafFor (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor (R : Presieve U') :=
+  (isSheaf_iff_isSheaf_of_type _ _).1 (Stacks.AlgebraicGeometry.Space.isSheaf_liftsSubfunctor C S hS p q a) R hR
 
 /-- The sheaf of lifts is separated for every covering sieve of the small étale site of `X'`. -/
-theorem isSeparatedFor_liftsSubfunctor (p : X' ⟶ Bb) (q : Y ⟶ Bb) {X : Subfunctor X'.obj}
-    (a : X.toFunctor ⟶ Y.obj) {U' : SmallEtale C S hS X'.obj} {R : Sieve U'}
-    (hR : R ∈ SmallEtale.topology C S hS X'.obj U') :
-    Presieve.IsSeparatedFor (liftsSubfunctor C S hS p q a).toFunctor (R : Presieve U') :=
-  (isSheafFor_liftsSubfunctor C S hS p q a hR).isSeparatedFor
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparatedFor_liftsSubfunctor (p : X' ⟶ Bb) (q : Y ⟶ Bb) {X : Subfunctor X'.obj}
+    (a : X.toFunctor ⟶ Y.obj) {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} {R : Sieve U'}
+    (hR : R ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj U') :
+    Presieve.IsSeparatedFor (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor (R : Presieve U') :=
+  (Stacks.AlgebraicGeometry.Space.isSheafFor_liftsSubfunctor C S hS p q a hR).isSeparatedFor
 
 /-- The transported acting sheaf is a sheaf for every covering sieve of the small étale site of
 `X'`. -/
-theorem isSheafFor_liftActionSheafTransport (Z : ClosedSubspaces C S hS X'.obj)
-    (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y)
-    {U' : SmallEtale C S hS X'.obj} {R : Sieve U'}
-    (hR : R ∈ SmallEtale.topology C S hS X'.obj U') :
-    Presieve.IsSheafFor (liftActionSheafTransport C S hS Z hG q a).obj (R : Presieve U') :=
-  (isSheaf_iff_isSheaf_of_type _ _).1 (liftActionSheafTransport C S hS Z hG q a).property R hR
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheafFor_liftActionSheafTransport (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} {R : Sieve U'}
+    (hR : R ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj U') :
+    Presieve.IsSheafFor (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj (R : Presieve U') :=
+  (isSheaf_iff_isSheaf_of_type _ _).1 (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).property R hR
 
 /-- The transported acting sheaf is separated for every covering sieve of the small étale site of
 `X'`. -/
-theorem isSeparatedFor_liftActionSheafTransport (Z : ClosedSubspaces C S hS X'.obj)
-    (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y)
-    {U' : SmallEtale C S hS X'.obj} {R : Sieve U'}
-    (hR : R ∈ SmallEtale.topology C S hS X'.obj U') :
-    Presieve.IsSeparatedFor (liftActionSheafTransport C S hS Z hG q a).obj (R : Presieve U') :=
-  (isSheafFor_liftActionSheafTransport C S hS Z hG q a hR).isSeparatedFor
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparatedFor_liftActionSheafTransport (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} {R : Sieve U'}
+    (hR : R ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj U') :
+    Presieve.IsSeparatedFor (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj (R : Presieve U') :=
+  (Stacks.AlgebraicGeometry.Space.isSheafFor_liftActionSheafTransport C S hS Z hG q a hR).isSeparatedFor
 
 /-! ### The translation relation -/
 
@@ -400,77 +400,77 @@ stable under restriction
 (`AlgebraicGeometry.Space.IsTranslateBy.restrict`) and it determines `γ` uniquely
 (`AlgebraicGeometry.Space.eq_of_isTranslateBy`), the latter because chart presentations exist on
 a covering family. -/
-def IsTranslateBy (hG : IsThickening C S hS X' Z.val) {U' : SmallEtale C S hS X'.obj}
-    (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
-    (β γ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) : Prop :=
-  ∀ ⦃V' : SmallEtale C S hS X'.obj⦄ (m : V' ⟶ U')
-    (Q : ChartLiftPresentation C S hS p q a.hom V')
+def _root_.Stacks.AlgebraicGeometry.Space.IsTranslateBy (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
+    (β γ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) : Prop :=
+  ∀ ⦃V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj⦄ (m : V' ⟶ U')
+    (Q : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom V')
     (hQ : Q.IsEtaleChartSquare C S hS),
-    Q.liftSection = (liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op β →
-      (liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op γ =
+    Q.liftSection = (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op β →
+      (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op γ =
         Q.translateTransportSection C S hS hG hQ.1 hQ.2
-          ((liftActionSheafTransport C S hS Z hG q a).obj.map m.op θ)
+          ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map m.op θ)
 
 /-- **The translation relation is stable under restriction to a smaller chart.**  This holds by
 the shape of `AlgebraicGeometry.Space.IsTranslateBy`, which quantifies over all chart
 presentations below the chart. -/
-theorem IsTranslateBy.restrict {hG : IsThickening C S hS X' Z.val}
-    {U' : SmallEtale C S hS X'.obj}
-    {θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')}
-    {β γ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
-    (h : IsTranslateBy C S hS hG θ β γ) {V' : SmallEtale C S hS X'.obj} (n : V' ⟶ U') :
-    IsTranslateBy C S hS hG
-      ((liftActionSheafTransport C S hS Z hG q a).obj.map n.op θ)
-      ((liftsSubfunctor C S hS p q a.hom).toFunctor.map n.op β)
-      ((liftsSubfunctor C S hS p q a.hom).toFunctor.map n.op γ) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsTranslateBy.restrict {hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val}
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    {θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')}
+    {β γ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
+    (h : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hG θ β γ) {V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (n : V' ⟶ U') :
+    Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hG
+      ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map n.op θ)
+      ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map n.op β)
+      ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map n.op γ) := by
   intro W' m Q hQ hbase
-  rw [← liftsSubfunctor_map_comp_apply, ← liftActionSheafTransport_map_comp_apply]
-  exact h (m ≫ n) Q hQ (hbase.trans (liftsSubfunctor_map_comp_apply C S hS p q a.hom m n β).symm)
+  rw [← Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, ← Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_comp_apply]
+  exact h (m ≫ n) Q hQ (hbase.trans (Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply C S hS p q a.hom m n β).symm)
 
 /-- **The translate is unique.**  Two lifts which `θ` carries `β` to are equal: on a covering
 family of charts carrying a chart presentation with presented lift the restriction of `β` — which
 `AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows` supplies — both
 restrict to the chartwise translate, and the sheaf of lifts is separated. -/
-theorem eq_of_isTranslateBy (hX : IsFirstOrderThickening C S hS X' Z.val)
-    {U' : SmallEtale C S hS X'.obj}
-    {θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
-    {β γ₁ γ₂ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
-    (h₁ : IsTranslateBy C S hS hX.isThickening θ β γ₁)
-    (h₂ : IsTranslateBy C S hS hX.isThickening θ β γ₂) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_isTranslateBy (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    {θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
+    {β γ₁ γ₂ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
+    (h₁ : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β γ₁)
+    (h₂ : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β γ₂) :
     γ₁ = γ₂ := by
   obtain ⟨I, W, r, P, hval, hw, hv, hcov⟩ :=
-    exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
+    Stacks.AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
   refine Stacks.CategoryTheory.eq_of_map_ofArrows_eq
-    (isSeparatedFor_liftsSubfunctor C S hS p q a.hom hcov) fun i => ?_
+    (Stacks.AlgebraicGeometry.Space.isSeparatedFor_liftsSubfunctor C S hS p q a.hom hcov) fun i => ?_
   rw [h₁ (r i) (P i) ⟨hw i, hv i⟩ (hval i), h₂ (r i) (P i) ⟨hw i, hv i⟩ (hval i)]
 
 /-- **The translating section is unique.**  Two sections of the acting sheaf which carry `β` to
 the same lift are equal: this is the freeness of the chartwise action
 (`AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_bijective`) together
 with the sheaf condition of the acting sheaf. -/
-theorem eq_of_isTranslateBy_left (hX : IsFirstOrderThickening C S hS X' Z.val)
-    {U' : SmallEtale C S hS X'.obj}
-    {θ θ' : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
-    {β γ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
-    (h₁ : IsTranslateBy C S hS hX.isThickening θ β γ)
-    (h₂ : IsTranslateBy C S hS hX.isThickening θ' β γ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_isTranslateBy_left (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    {θ θ' : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
+    {β γ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
+    (h₁ : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β γ)
+    (h₂ : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ' β γ) :
     θ = θ' := by
   obtain ⟨I, W, r, P, hval, hw, hv, hcov⟩ :=
-    exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
+    Stacks.AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
   refine Stacks.CategoryTheory.eq_of_map_ofArrows_eq
-    (isSeparatedFor_liftActionSheafTransport C S hS Z hX.isThickening q a hcov) fun i => ?_
+    (Stacks.AlgebraicGeometry.Space.isSeparatedFor_liftActionSheafTransport C S hS Z hX.isThickening q a hcov) fun i => ?_
   refine ((P i).translateTransportSection_bijective C S hS hX.isThickening (hw i) (hv i)).1 ?_
   rw [← h₁ (r i) (P i) ⟨hw i, hv i⟩ (hval i), ← h₂ (r i) (P i) ⟨hw i, hv i⟩ (hval i)]
 
 /-- **The zero section of the acting sheaf carries every lift to itself.**  Chartwise this is
 `AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_zero`. -/
-theorem isTranslateBy_zero (hG : IsThickening C S hS X' Z.val)
-    {U' : SmallEtale C S hS X'.obj}
-    (β : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    IsTranslateBy C S hS hG (0 : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isTranslateBy_zero (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hG (0 : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
       β β := by
   intro V' m Q hQ hbase
-  rw [liftActionSheafTransport_map_zero, Q.translateTransportSection_zero C S hS hG hQ]
+  rw [Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_zero, Q.translateTransportSection_zero C S hS hG hQ]
   exact hbase.symm
 
 /-- **The chartwise action is free**, read in the form the conclusion of
@@ -480,10 +480,10 @@ lift have the same translate after adding `θ`.  This is the freeness of the cha
 `AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_bijective`, and it
 makes the instance of that predicate at `Q = P`, `m = 𝟙` hold — so what the predicate asserts
 is not contradictory. -/
-theorem translateTransportSection_add_of_eq {hG : IsThickening C S hS X' Z.val}
-    {U' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a.hom U')
+theorem _root_.Stacks.AlgebraicGeometry.Space.translateTransportSection_add_of_eq {hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val}
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
     (hP : P.IsEtaleChartSquare C S hS)
-    (θ η ζ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
+    (θ η ζ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
     (h : P.translateTransportSection C S hS hG hP.1 hP.2 η =
       P.translateTransportSection C S hS hG hP.1 hP.2 ζ) :
     P.translateTransportSection C S hS hG hP.1 hP.2 (θ + η) =
@@ -521,37 +521,37 @@ group:
 At `Q = P` and `m = 𝟙` it holds trivially, and chart presentations exist on a covering family of
 charts (`AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows`), so what it
 asserts is not empty. -/
-def IsChartTranslationCompatible (p : X' ⟶ Bb) (Z : ClosedSubspaces C S hS X'.obj)
-    (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y) : Prop :=
-  ∀ ⦃U' V' : SmallEtale C S hS X'.obj⦄ (m : V' ⟶ U')
-    (P : ChartLiftPresentation C S hS p q a.hom U')
+def _root_.Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible (p : X' ⟶ Bb) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y) : Prop :=
+  ∀ ⦃U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj⦄ (m : V' ⟶ U')
+    (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
     (hP : P.IsEtaleChartSquare C S hS)
-    (Q : ChartLiftPresentation C S hS p q a.hom V')
+    (Q : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom V')
     (hQ : Q.IsEtaleChartSquare C S hS)
-    (θ η : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
-    (ζ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op V')),
-    (liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
+    (θ η : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U'))
+    (ζ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op V')),
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
         (P.translateTransportSection C S hS hG hP.1 hP.2 η) =
       Q.translateTransportSection C S hS hG hQ.1 hQ.2 ζ →
-    (liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
         (P.translateTransportSection C S hS hG hP.1 hP.2 (θ + η)) =
       Q.translateTransportSection C S hS hG hQ.1 hQ.2
-        ((liftActionSheafTransport C S hS Z hG q a).obj.map m.op θ + ζ)
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map m.op θ + ζ)
 
 /-- **The chartwise translate is a translate in the sense of
 `AlgebraicGeometry.Space.IsTranslateBy`**, granted the compatibility of the chartwise
 translations: the translate of the presented lift of a chart presentation by `θ` is what `θ`
 carries that presented lift to. -/
-theorem isTranslateBy_translateTransportSection {hG : IsThickening C S hS X' Z.val}
-    (hH : IsChartTranslationCompatible C S hS p Z hG q a)
-    {U' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a.hom U')
+theorem _root_.Stacks.AlgebraicGeometry.Space.isTranslateBy_translateTransportSection {hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val}
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hG q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
     (hP : P.IsEtaleChartSquare C S hS)
-    (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
-    IsTranslateBy C S hS hG θ P.liftSection
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hG θ P.liftSection
       (P.translateTransportSection C S hS hG hP.1 hP.2 θ) := by
   intro V' m Q hQ hbase
-  have hbase' : (liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
+  have hbase' : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
         (P.translateTransportSection C S hS hG hP.1 hP.2 0) =
       Q.translateTransportSection C S hS hG hQ.1 hQ.2 0 := by
     rw [P.translateTransportSection_zero C S hS hG hP,
@@ -571,52 +571,52 @@ candidate translates agree there by
 `AlgebraicGeometry.Space.isTranslateBy_translateTransportSection`, and
 `Stacks.CategoryTheory.eq_of_locally_locally_eq` assembles that into an equality over the
 chart. -/
-theorem isTranslateBy_of_sieve (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    {θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
-    {β γ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
-    {R : Sieve U'} (hR : R ∈ SmallEtale.topology C S hS X'.obj U')
-    (h : ∀ ⦃V' : SmallEtale C S hS X'.obj⦄ (f : V' ⟶ U'), R f →
-      IsTranslateBy C S hS hX.isThickening
-        ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map f.op θ)
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op β)
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op γ)) :
-    IsTranslateBy C S hS hX.isThickening θ β γ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isTranslateBy_of_sieve (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    {θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
+    {β γ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
+    {R : Sieve U'} (hR : R ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj U')
+    (h : ∀ ⦃V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj⦄ (f : V' ⟶ U'), R f →
+      Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map f.op θ)
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op β)
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op γ)) :
+    Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β γ := by
   intro W' m Q hQ hbase
   set tr := Q.translateTransportSection C S hS hX.isThickening hQ.1 hQ.2
-    ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ) with htr
-  have hQtr := isTranslateBy_translateTransportSection C S hS hH Q hQ
-    ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
+    ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ) with htr
+  have hQtr := Stacks.AlgebraicGeometry.Space.isTranslateBy_translateTransportSection C S hS hH Q hQ
+    ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
   rw [hbase, ← htr] at hQtr
   refine Stacks.CategoryTheory.eq_of_locally_locally_eq
-    ((isSheaf_iff_isSheaf_of_type _ _).1 (isSheaf_liftsSubfunctor C S hS p q a.hom))
-    ((SmallEtale.topology C S hS X'.obj).pullback_stable m hR) ?_
+    ((isSheaf_iff_isSheaf_of_type _ _).1 (Stacks.AlgebraicGeometry.Space.isSheaf_liftsSubfunctor C S hS p q a.hom))
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj).pullback_stable m hR) ?_
   intro T n hn
   obtain ⟨I, W, r, P, hval, hw, hv, hcov⟩ :=
-    exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX T
-      ((liftsSubfunctor C S hS p q a.hom).toFunctor.map (n ≫ m).op β)
-  have key : ∀ i, (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ n).op
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op γ) =
-      (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ n).op tr := by
+    Stacks.AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX T
+      ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (n ≫ m).op β)
+  have key : ∀ i, (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ n).op
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op γ) =
+      (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ n).op tr := by
     intro i
     have hbaseP : (P i).liftSection =
-        (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ n).op
-          ((liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op β) := by
-      rw [← liftsSubfunctor_map_comp_apply, Category.assoc, liftsSubfunctor_map_comp_apply]
+        (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ n).op
+          ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op β) := by
+      rw [← Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, Category.assoc, Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply]
       exact hval i
     have e2 := hQtr (r i ≫ n) (P i) ⟨hw i, hv i⟩ hbaseP
     have e1 := h (n ≫ m) hn (r i) (P i) ⟨hw i, hv i⟩ (hval i)
-    rw [e2, ← liftsSubfunctor_map_comp_apply, Category.assoc,
-      liftsSubfunctor_map_comp_apply, e1]
+    rw [e2, ← Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, Category.assoc,
+      Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, e1]
     refine congrArg _ ?_
-    rw [← liftActionSheafTransport_map_comp_apply, ← liftActionSheafTransport_map_comp_apply,
+    rw [← Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_comp_apply, ← Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_comp_apply,
       Category.assoc]
   refine ⟨Sieve.ofArrows W r, hcov, ?_⟩
   intro T₀ k hk
   obtain ⟨i, g, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hk
-  rw [Category.assoc, liftsSubfunctor_map_comp_apply C S hS p q a.hom g (r i ≫ n),
-    liftsSubfunctor_map_comp_apply C S hS p q a.hom g (r i ≫ n), key i]
+  rw [Category.assoc, Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply C S hS p q a.hom g (r i ≫ n),
+    Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply C S hS p q a.hom g (r i ≫ n), key i]
 
 /-! ### Existence of the translate and of the translating section -/
 
@@ -628,40 +628,40 @@ of `β` the translate is the chartwise one; those local translates agree whereve
 the family are compared, because each of them is a translate in the sense of
 `AlgebraicGeometry.Space.IsTranslateBy` and the translate is unique; and the sheaf of lifts
 amalgamates them. -/
-theorem exists_isTranslateBy (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    (θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    ∃ γ, IsTranslateBy C S hS hX.isThickening θ β γ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isTranslateBy (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    ∃ γ, Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β γ := by
   obtain ⟨I, W, r, P, hval, hw, hv, hcov⟩ :=
-    exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
-  have claim : ∀ ⦃V' : SmallEtale C S hS X'.obj⦄ (f : V' ⟶ U') (i : I) (g : V' ⟶ W i),
+    Stacks.AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
+  have claim : ∀ ⦃V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj⦄ (f : V' ⟶ U') (i : I) (g : V' ⟶ W i),
       g ≫ r i = f →
-      IsTranslateBy C S hS hX.isThickening
-        ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map f.op θ)
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op β)
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map g.op
+      Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map f.op θ)
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op β)
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map g.op
           ((P i).translateTransportSection C S hS hX.isThickening (hw i) (hv i)
-            ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map (r i).op θ))) := by
+            ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map (r i).op θ))) := by
     intro V' f i g hg
-    have hb := isTranslateBy_translateTransportSection C S hS hH (P i) ⟨hw i, hv i⟩
-      ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map (r i).op θ)
+    have hb := Stacks.AlgebraicGeometry.Space.isTranslateBy_translateTransportSection C S hS hH (P i) ⟨hw i, hv i⟩
+      ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map (r i).op θ)
     rw [hval i] at hb
     have hres := hb.restrict C S hS g
-    rwa [← liftActionSheafTransport_map_comp_apply, ← liftsSubfunctor_map_comp_apply, hg] at hres
+    rwa [← Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_comp_apply, ← Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, hg] at hres
   obtain ⟨γ, hγ⟩ := Stacks.CategoryTheory.exists_map_ofArrows_eq
-    (isSheafFor_liftsSubfunctor C S hS p q a.hom hcov)
+    (Stacks.AlgebraicGeometry.Space.isSheafFor_liftsSubfunctor C S hS p q a.hom hcov)
     (fun i => (P i).translateTransportSection C S hS hX.isThickening (hw i) (hv i)
-      ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map (r i).op θ))
+      ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map (r i).op θ))
     (by
       intro i j T gi gj hsq
-      exact eq_of_isTranslateBy C S hS hX (claim (gi ≫ r i) i gi rfl)
+      exact Stacks.AlgebraicGeometry.Space.eq_of_isTranslateBy C S hS hX (claim (gi ≫ r i) i gi rfl)
         (claim (gi ≫ r i) j gj hsq.symm))
-  refine ⟨γ, isTranslateBy_of_sieve C S hS hX hH hcov ?_⟩
+  refine ⟨γ, Stacks.AlgebraicGeometry.Space.isTranslateBy_of_sieve C S hS hX hH hcov ?_⟩
   intro V' f hf
   obtain ⟨i, g, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hf
-  rw [liftsSubfunctor_map_comp_apply C S hS p q a.hom g (r i) γ, hγ i]
+  rw [Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply C S hS p q a.hom g (r i) γ, hγ i]
   exact claim (g ≫ r i) i g rfl
 
 /-- **The translating section exists.**  For any two lifts `β` and `γ` over `U'` there is a
@@ -672,38 +672,38 @@ Chartwise this is the transitivity of the chartwise action,
 `AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_bijective`; the local
 sections agree wherever two members of the covering family are compared, because the translating
 section is unique, and the acting sheaf amalgamates them. -/
-theorem exists_isTranslateBy_left (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    (β γ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    ∃ θ, IsTranslateBy C S hS hX.isThickening θ β γ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isTranslateBy_left (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (β γ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    ∃ θ, Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β γ := by
   obtain ⟨I, W, r, P, hval, hw, hv, hcov⟩ :=
-    exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
+    Stacks.AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX U' β
   have hsurj : ∀ i, ∃ θ', (P i).translateTransportSection C S hS hX.isThickening (hw i) (hv i)
-      θ' = (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op γ := fun i =>
+      θ' = (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op γ := fun i =>
     ((P i).translateTransportSection_bijective C S hS hX.isThickening (hw i) (hv i)).2 _
   choose θ' hθ' using hsurj
-  have claim : ∀ ⦃V' : SmallEtale C S hS X'.obj⦄ (f : V' ⟶ U') (i : I) (g : V' ⟶ W i),
+  have claim : ∀ ⦃V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj⦄ (f : V' ⟶ U') (i : I) (g : V' ⟶ W i),
       g ≫ r i = f →
-      IsTranslateBy C S hS hX.isThickening
-        ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map g.op (θ' i))
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op β)
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op γ) := by
+      Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map g.op (θ' i))
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op β)
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map f.op γ) := by
     intro V' f i g hg
-    have hb := isTranslateBy_translateTransportSection C S hS hH (P i) ⟨hw i, hv i⟩ (θ' i)
+    have hb := Stacks.AlgebraicGeometry.Space.isTranslateBy_translateTransportSection C S hS hH (P i) ⟨hw i, hv i⟩ (θ' i)
     rw [hval i, hθ' i] at hb
     have hres := hb.restrict C S hS g
-    rwa [← liftsSubfunctor_map_comp_apply, ← liftsSubfunctor_map_comp_apply, hg] at hres
+    rwa [← Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, ← Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, hg] at hres
   obtain ⟨θ, hθ⟩ := Stacks.CategoryTheory.exists_map_ofArrows_eq
-    (isSheafFor_liftActionSheafTransport C S hS Z hX.isThickening q a hcov)
+    (Stacks.AlgebraicGeometry.Space.isSheafFor_liftActionSheafTransport C S hS Z hX.isThickening q a hcov)
     θ' (by
       intro i j T gi gj hsq
-      exact eq_of_isTranslateBy_left C S hS hX (claim (gi ≫ r i) i gi rfl)
+      exact Stacks.AlgebraicGeometry.Space.eq_of_isTranslateBy_left C S hS hX (claim (gi ≫ r i) i gi rfl)
         (claim (gi ≫ r i) j gj hsq.symm))
-  refine ⟨θ, isTranslateBy_of_sieve C S hS hX hH hcov ?_⟩
+  refine ⟨θ, Stacks.AlgebraicGeometry.Space.isTranslateBy_of_sieve C S hS hX hH hcov ?_⟩
   intro V' f hf
   obtain ⟨i, g, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hf
-  rw [liftActionSheafTransport_map_comp_apply C S hS Z hX.isThickening q a g (r i) θ, hθ i]
+  rw [Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_comp_apply C S hS Z hX.isThickening q a g (r i) θ, hθ i]
   exact claim (g ≫ r i) i g rfl
 
 /-! ### The sum of two translations -/
@@ -718,43 +718,43 @@ compatibility of the chartwise translations states it: over a chart presentation
 presented lift is the restriction of `γ`, the translate of `β` by `θ + η` and the translate of
 `γ` by `θ` are the same, and chart presentations with that presented lift exist on a covering
 family. -/
-theorem IsTranslateBy.add (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    {θ η : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
-    {β γ δ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
-    (h₁ : IsTranslateBy C S hS hX.isThickening η β γ)
-    (h₂ : IsTranslateBy C S hS hX.isThickening θ γ δ) :
-    IsTranslateBy C S hS hX.isThickening (θ + η) β δ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsTranslateBy.add (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    {θ η : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
+    {β γ δ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
+    (h₁ : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening η β γ)
+    (h₂ : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ γ δ) :
+    Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening (θ + η) β δ := by
   intro V' m P hP hbase
   have hγ := h₁ m P hP hbase
   obtain ⟨I, W, r, Q, hval, hw, hv, hcov⟩ :=
-    exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX V'
-      ((liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op γ)
-  have key : ∀ i, (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op δ) =
-      (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op
+    Stacks.AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows C S hS p q a.hom hX V'
+      ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op γ)
+  have key : ∀ i, (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op δ) =
+      (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op
         (P.translateTransportSection C S hS hX.isThickening hP.1 hP.2
-          ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op (θ + η))) := by
+          ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op (θ + η))) := by
     intro i
     have hQi : (Q i).IsEtaleChartSquare C S hS := ⟨hw i, hv i⟩
     have hbQ : (Q i).liftSection =
-        (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ m).op γ := by
-      rw [liftsSubfunctor_map_comp_apply]
+        (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i ≫ m).op γ := by
+      rw [Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply]
       exact hval i
     have e2 := h₂ (r i ≫ m) (Q i) hQi hbQ
-    have hhyp : (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op
+    have hhyp : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op
           (P.translateTransportSection C S hS hX.isThickening hP.1 hP.2
-            ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op η)) =
+            ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op η)) =
         (Q i).translateTransportSection C S hS hX.isThickening hQi.1 hQi.2 0 := by
       rw [(Q i).translateTransportSection_zero C S hS hX.isThickening hQi, hval i, hγ]
     have e3 := hH (r i) P hP (Q i) hQi
-      ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
-      ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op η) 0 hhyp
-    rw [← liftsSubfunctor_map_comp_apply, e2, liftActionSheafTransport_map_add, e3, add_zero,
-      ← liftActionSheafTransport_map_comp_apply]
+      ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
+      ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op η) 0 hhyp
+    rw [← Stacks.AlgebraicGeometry.Space.liftsSubfunctor_map_comp_apply, e2, Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_add, e3, add_zero,
+      ← Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_comp_apply]
   exact Stacks.CategoryTheory.eq_of_map_ofArrows_eq
-    (isSeparatedFor_liftsSubfunctor C S hS p q a.hom hcov) key
+    (Stacks.AlgebraicGeometry.Space.isSeparatedFor_liftsSubfunctor C S hS p q a.hom hcov) key
 
 /-! ### The global action on the sheaf of lifts -/
 
@@ -766,90 +766,90 @@ Over a chart carrying a chart presentation with presented lift `β` it is the ch
 `AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection`
 (`AlgebraicGeometry.Space.eq_translateGlobalSection` at that presentation), but no such
 presentation exists over an arbitrary chart, which is why the action is obtained by glueing. -/
-noncomputable def translateGlobalSection (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    (θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U') :=
-  (exists_isTranslateBy C S hS hX hH θ β).choose
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.translateGlobalSection (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U') :=
+  (Stacks.AlgebraicGeometry.Space.exists_isTranslateBy C S hS hX hH θ β).choose
 
 /-- `AlgebraicGeometry.Space.translateGlobalSection` is what `θ` carries `β` to. -/
-theorem isTranslateBy_translateGlobalSection (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    (θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    IsTranslateBy C S hS hX.isThickening θ β (translateGlobalSection C S hS hX hH θ β) :=
-  (exists_isTranslateBy C S hS hX hH θ β).choose_spec
+theorem _root_.Stacks.AlgebraicGeometry.Space.isTranslateBy_translateGlobalSection (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β (Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH θ β) :=
+  (Stacks.AlgebraicGeometry.Space.exists_isTranslateBy C S hS hX hH θ β).choose_spec
 
 /-- **The global action is the only translate**: any lift that `θ` carries `β` to is
 `AlgebraicGeometry.Space.translateGlobalSection`.  In particular it is the chartwise translate
 over a chart presentation with presented lift `β`. -/
-theorem eq_translateGlobalSection (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    {θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
-    {β γ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
-    (h : IsTranslateBy C S hS hX.isThickening θ β γ) :
-    γ = translateGlobalSection C S hS hX hH θ β :=
-  eq_of_isTranslateBy C S hS hX h (isTranslateBy_translateGlobalSection C S hS hX hH θ β)
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_translateGlobalSection (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    {θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')}
+    {β γ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')}
+    (h : Stacks.AlgebraicGeometry.Space.IsTranslateBy C S hS hX.isThickening θ β γ) :
+    γ = Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH θ β :=
+  Stacks.AlgebraicGeometry.Space.eq_of_isTranslateBy C S hS hX h (Stacks.AlgebraicGeometry.Space.isTranslateBy_translateGlobalSection C S hS hX hH θ β)
 
 /-- **The zero section acts trivially.** -/
-theorem translateGlobalSection_zero (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    (β : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    translateGlobalSection C S hS hX hH
-        (0 : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')) β = β :=
-  (eq_translateGlobalSection C S hS hX hH
-    (isTranslateBy_zero C S hS hX.isThickening β)).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.translateGlobalSection_zero (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH
+        (0 : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')) β = β :=
+  (Stacks.AlgebraicGeometry.Space.eq_translateGlobalSection C S hS hX hH
+    (Stacks.AlgebraicGeometry.Space.isTranslateBy_zero C S hS hX.isThickening β)).symm
 
 /-- **The action law**: translating by a sum is translating twice. -/
-theorem translateGlobalSection_add (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    (θ η : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    translateGlobalSection C S hS hX hH (θ + η) β =
-      translateGlobalSection C S hS hX hH θ (translateGlobalSection C S hS hX hH η β) :=
-  (eq_translateGlobalSection C S hS hX hH
-    ((isTranslateBy_translateGlobalSection C S hS hX hH η β).add C S hS hX hH
-      (isTranslateBy_translateGlobalSection C S hS hX hH θ
-        (translateGlobalSection C S hS hX hH η β)))).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.translateGlobalSection_add (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (θ η : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH (θ + η) β =
+      Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH θ (Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH η β) :=
+  (Stacks.AlgebraicGeometry.Space.eq_translateGlobalSection C S hS hX hH
+    ((Stacks.AlgebraicGeometry.Space.isTranslateBy_translateGlobalSection C S hS hX hH η β).add C S hS hX hH
+      (Stacks.AlgebraicGeometry.Space.isTranslateBy_translateGlobalSection C S hS hX hH θ
+        (Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH η β)))).symm
 
 /-- **The action is natural in the chart**: it commutes with the restriction maps of the two
 sheaves.  This is the restriction-stability of the translation relation,
 `AlgebraicGeometry.Space.IsTranslateBy.restrict`, together with the uniqueness of the
 translate. -/
-theorem translateGlobalSection_map (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' V' : SmallEtale C S hS X'.obj} (m : V' ⟶ U')
-    (θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    (liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
-        (translateGlobalSection C S hS hX hH θ β) =
-      translateGlobalSection C S hS hX hH
-        ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
-        ((liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op β) :=
-  eq_translateGlobalSection C S hS hX hH
-    ((isTranslateBy_translateGlobalSection C S hS hX hH θ β).restrict C S hS m)
+theorem _root_.Stacks.AlgebraicGeometry.Space.translateGlobalSection_map (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (m : V' ⟶ U')
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op
+        (Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH θ β) =
+      Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map m.op β) :=
+  Stacks.AlgebraicGeometry.Space.eq_translateGlobalSection C S hS hX hH
+    ((Stacks.AlgebraicGeometry.Space.isTranslateBy_translateGlobalSection C S hS hX hH θ β).restrict C S hS m)
 
 /-- **The action is simply transitive at every object of the small étale site of `X'`**: for any
 two lifts over `U'` there is a unique section of the acting sheaf carrying the first to the
 second.  This is [Stacks Project, Tag 061C] with the covering family of chart presentations
 eliminated. -/
-theorem existsUnique_translateGlobalSection (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' : SmallEtale C S hS X'.obj}
-    (β γ : (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
-    ∃! θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'),
-      translateGlobalSection C S hS hX hH θ β = γ := by
-  obtain ⟨θ, hθ⟩ := exists_isTranslateBy_left C S hS hX hH β γ
-  refine ⟨θ, (eq_translateGlobalSection C S hS hX hH hθ).symm, fun θ' hθ' => ?_⟩
-  refine eq_of_isTranslateBy_left C S hS hX ?_ hθ
+theorem _root_.Stacks.AlgebraicGeometry.Space.existsUnique_translateGlobalSection (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (β γ : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U')) :
+    ∃! θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'),
+      Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH θ β = γ := by
+  obtain ⟨θ, hθ⟩ := Stacks.AlgebraicGeometry.Space.exists_isTranslateBy_left C S hS hX hH β γ
+  refine ⟨θ, (Stacks.AlgebraicGeometry.Space.eq_translateGlobalSection C S hS hX hH hθ).symm, fun θ' hθ' => ?_⟩
+  refine Stacks.AlgebraicGeometry.Space.eq_of_isTranslateBy_left C S hS hX ?_ hθ
   rw [← hθ']
-  exact isTranslateBy_translateGlobalSection C S hS hX hH θ' β
+  exact Stacks.AlgebraicGeometry.Space.isTranslateBy_translateGlobalSection C S hS hX hH θ' β
 
 /-! ### The pseudo-torsor -/
 
@@ -857,83 +857,83 @@ theorem existsUnique_translateGlobalSection (hX : IsFirstOrderThickening C S hS 
 `PseudoTorsor` asks for it: on the universe lift of the sheaf of lifts, which is where the two
 sheaves have sections in one universe.  It is
 `AlgebraicGeometry.Space.translateGlobalSection` read through that universe lift. -/
-noncomputable def liftTorsorAct (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    (U' : SmallEtale C S hS X'.obj)
-    (θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
-    (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U') :=
-  ULift.up (translateGlobalSection C S hS hX hH θ β.down)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftTorsorAct (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U') :=
+  ULift.up (Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH θ β.down)
 
 /-- `AlgebraicGeometry.Space.liftTorsorAct` is the universe lift of
 `AlgebraicGeometry.Space.translateGlobalSection`, by `rfl`. -/
-theorem liftTorsorAct_eq (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    (U' : SmallEtale C S hS X'.obj)
-    (θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
-    liftTorsorAct C S hS hX hH U' θ β =
-      ULift.up (translateGlobalSection C S hS hX hH θ β.down) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' θ β =
+      ULift.up (Stacks.AlgebraicGeometry.Space.translateGlobalSection C S hS hX hH θ β.down) :=
   rfl
 
 /-- **The identity section acts trivially**, which is the `one_act` field of `PseudoTorsor`: the
 unit of the group law of `AlgebraicGeometry.Space.liftActionSheafOfGroups` is the zero section of
 the acting sheaf (`AlgebraicGeometry.Space.liftActionSheafTransport_one_eq_zero`). -/
-theorem liftTorsorAct_one (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    (U' : SmallEtale C S hS X'.obj)
-    (β : (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
-    liftTorsorAct C S hS hX hH U' 1 β = β := by
-  rw [liftTorsorAct_eq, liftActionSheafTransport_one_eq_zero,
-    translateGlobalSection_zero C S hS hX hH β.down]
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftTorsorAct_one (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' 1 β = β := by
+  rw [Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq, Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_one_eq_zero,
+    Stacks.AlgebraicGeometry.Space.translateGlobalSection_zero C S hS hX hH β.down]
   rfl
 
 /-- **The action is compatible with multiplication in the acting sheaf of groups**, which is the
 `mul_act` field of `PseudoTorsor`: the group law is the addition of the acting sheaf's sections
 (`AlgebraicGeometry.Space.liftActionSheafTransport_mul_eq_add`) and
 `AlgebraicGeometry.Space.translateGlobalSection_add` is the action law for that addition. -/
-theorem liftTorsorAct_mul (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    (U' : SmallEtale C S hS X'.obj)
-    (θ η : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
-    liftTorsorAct C S hS hX hH U' (θ * η) β =
-      liftTorsorAct C S hS hX hH U' θ (liftTorsorAct C S hS hX hH U' η β) := by
-  rw [liftTorsorAct_eq, liftTorsorAct_eq, liftTorsorAct_eq,
-    liftActionSheafTransport_mul_eq_add]
-  exact congrArg ULift.up (translateGlobalSection_add C S hS hX hH θ η β.down)
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftTorsorAct_mul (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
+    (θ η : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
+    Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' (θ * η) β =
+      Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' θ (Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' η β) := by
+  rw [Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq, Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq, Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq,
+    Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_mul_eq_add]
+  exact congrArg ULift.up (Stacks.AlgebraicGeometry.Space.translateGlobalSection_add C S hS hX hH θ η β.down)
 
 /-- **The action is natural with respect to the restriction maps**, which is the `naturality`
 field of `PseudoTorsor`.  The restriction maps of the universe lift of the sheaf of lifts are
 those of the sheaf of lifts (`AlgebraicGeometry.Space.liftsSubfunctorULift_map_up`), so this is
 `AlgebraicGeometry.Space.translateGlobalSection_map`. -/
-theorem liftTorsorAct_map (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    {U' V' : SmallEtale C S hS X'.obj} (m : V' ⟶ U')
-    (θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
-    (β : (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
-    (liftsSubfunctorULift C S hS p q a.hom).obj.map m.op
-        (liftTorsorAct C S hS hX hH U' θ β) =
-      liftTorsorAct C S hS hX hH V'
-        ((liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
-        ((liftsSubfunctorULift C S hS p q a.hom).obj.map m.op β) := by
-  rw [liftTorsorAct_eq, liftsSubfunctorULift_map_up, liftTorsorAct_eq]
-  exact congrArg ULift.up (translateGlobalSection_map C S hS hX hH m θ β.down)
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftTorsorAct_map (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (m : V' ⟶ U')
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'))
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.map m.op
+        (Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' θ β) =
+      Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH V'
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.map m.op θ)
+        ((Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.map m.op β) := by
+  rw [Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq, Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift_map_up, Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq]
+  exact congrArg ULift.up (Stacks.AlgebraicGeometry.Space.translateGlobalSection_map C S hS hX hH m θ β.down)
 
 /-- **The action is simply transitive on every set of sections**, which is the
 `simplyTransitive` field of `PseudoTorsor` — and it holds at every object, with no nonemptiness
 hypothesis, since the two sections are given.  This is
 `AlgebraicGeometry.Space.existsUnique_translateGlobalSection`. -/
-theorem existsUnique_liftTorsorAct (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
-    (U' : SmallEtale C S hS X'.obj)
-    (s t : (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
-    ∃! θ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'),
-      liftTorsorAct C S hS hX hH U' θ s = t := by
-  obtain ⟨θ, hθ, huniq⟩ := existsUnique_translateGlobalSection C S hS hX hH s.down t.down
+theorem _root_.Stacks.AlgebraicGeometry.Space.existsUnique_liftTorsorAct (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a)
+    (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
+    (s t : (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
+    ∃! θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U'),
+      Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' θ s = t := by
+  obtain ⟨θ, hθ, huniq⟩ := Stacks.AlgebraicGeometry.Space.existsUnique_translateGlobalSection C S hS hX hH s.down t.down
   refine ⟨θ, ?_, fun θ' hθ' => huniq θ' (congrArg ULift.down hθ')⟩
-  change liftTorsorAct C S hS hX hH U' θ s = t
-  rw [liftTorsorAct_eq, hθ]
+  change Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U' θ s = t
+  rw [Stacks.AlgebraicGeometry.Space.liftTorsorAct_eq, hθ]
   rfl
 
 /-- **[Stacks Project, Tag 061C] for a first-order thickening: the sheaf of lifts is a pseudo
@@ -955,40 +955,40 @@ in particular the uniqueness of the translate and of the translating section
 (`AlgebraicGeometry.Space.eq_of_isTranslateBy` and
 `AlgebraicGeometry.Space.eq_of_isTranslateBy_left`), the locality of the translation relation
 and the zero law carry nothing beyond the first-order thickening. -/
-noncomputable def liftPseudoTorsor (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hH : IsChartTranslationCompatible C S hS p Z hX.isThickening q a) :
-    PseudoTorsor (liftActionSheafOfGroups C S hS Z hX.isThickening q a) where
-  presheaf := (liftsSubfunctorULift C S hS p q a.hom).obj
-  isSheaf := (liftsSubfunctorULift C S hS p q a.hom).property
-  act U θ β := liftTorsorAct C S hS hX hH U.unop θ β
-  one_act U s := liftTorsorAct_one C S hS hX hH U.unop s
-  mul_act U θ η s := liftTorsorAct_mul C S hS hX hH U.unop θ η s
-  naturality f θ s := liftTorsorAct_map C S hS hX hH f.unop θ s
-  simplyTransitive U _ s t := existsUnique_liftTorsorAct C S hS hX hH U.unop s t
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftPseudoTorsor (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hH : Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a) :
+    Stacks.PseudoTorsor (Stacks.AlgebraicGeometry.Space.liftActionSheafOfGroups C S hS Z hX.isThickening q a) where
+  presheaf := (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).obj
+  isSheaf := (Stacks.AlgebraicGeometry.Space.liftsSubfunctorULift C S hS p q a.hom).property
+  act U θ β := Stacks.AlgebraicGeometry.Space.liftTorsorAct C S hS hX hH U.unop θ β
+  one_act U s := Stacks.AlgebraicGeometry.Space.liftTorsorAct_one C S hS hX hH U.unop s
+  mul_act U θ η s := Stacks.AlgebraicGeometry.Space.liftTorsorAct_mul C S hS hX hH U.unop θ η s
+  naturality f θ s := Stacks.AlgebraicGeometry.Space.liftTorsorAct_map C S hS hX hH f.unop θ s
+  simplyTransitive U _ s t := Stacks.AlgebraicGeometry.Space.existsUnique_liftTorsorAct C S hS hX hH U.unop s t
 
 /-! ### The presented chart against the base-changed chart, naturally in the chart -/
 
 namespace ChartLiftPresentation
 
-variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : ClosedSubspaces C S hS X'.obj}
-  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y}
-  {U' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a.hom U')
+variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj}
+  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y}
+  {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
 
 /-- The morphism of presheaves underlying
 `AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartIso` is the comparison of the two
 pullbacks that it is built from. -/
-theorem yoneda_map_subEtaleChartIso_hom (hG : IsThickening C S hS X' Z.val) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.yoneda_map_subEtaleChartIso_hom (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) :
     yoneda.map ((P.subEtaleChartIso C S hS hG).hom.hom.left) =
       (P.isPullback.flip.isoIsPullback _ _
-        ((isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.isPullback U'.obj.hom)).hom :=
+        ((Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.isPullback U'.obj.hom)).hom :=
   yoneda.map_preimage _
 
 /-- The chart morphism of `AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartIso`: the
 comparison of the presented chart with the base-changed chart commutes with the two chart
 morphisms into the closed subspace. -/
-theorem subEtaleChartIso_hom_comp_fst (hG : IsThickening C S hS X' Z.val) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartIso_hom_comp_fst (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) :
     yoneda.map ((P.subEtaleChartIso C S hS hG).hom.hom.left) ≫
-        (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
+        (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
       P.subChart := by
   rw [P.yoneda_map_subEtaleChartIso_hom C S hS hG]
   exact IsPullback.isoIsPullback_hom_fst _ _ _ _
@@ -996,9 +996,9 @@ theorem subEtaleChartIso_hom_comp_fst (hG : IsThickening C S hS X' Z.val) :
 /-- The ambient morphism of `AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartIso`:
 the comparison of the presented chart with the base-changed chart commutes with the two
 inclusions into the ambient chart. -/
-theorem subEtaleChartIso_hom_comp_snd (hG : IsThickening C S hS X' Z.val) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartIso_hom_comp_snd (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) :
     (P.subEtaleChartIso C S hS hG).hom.hom.left ≫
-        (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.snd U'.obj.hom =
+        (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.snd U'.obj.hom =
       P.incl :=
   yoneda.map_injective ((yoneda.map_comp _ _).trans (by
     rw [P.yoneda_map_subEtaleChartIso_hom C S hS hG]
@@ -1017,31 +1017,31 @@ square is checked on its two projections: on the chart morphism into the closed 
 of a morphism of charts, and on the inclusion into the ambient chart by
 `AlgebraicGeometry.Space.ChartLiftPresentation.Restriction.subMap_comp_incl` and
 `AlgebraicGeometry.Space.smallBaseChange_map_snd`. -/
-theorem subEtaleChartMap_comp_subEtaleChartIso_hom (hG : IsThickening C S hS X' Z.val)
-    {V' : SmallEtale C S hS X'.obj} (R : P.Restriction V') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartMap_comp_subEtaleChartIso_hom (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
+    {V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (R : P.Restriction V') :
     R.subEtaleChartMap (Z := Z) (a := a) ≫ (P.subEtaleChartIso C S hS hG).hom =
       (R.presentation.subEtaleChartIso C S hS hG).hom ≫
-        (thickeningChartBaseChange C S hS hG).map R.chartMap := by
-  have hw : yoneda.map (((thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫
-        (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
-      (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst V'.obj.hom :=
+        (Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap := by
+  have hw : yoneda.map (((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫
+        (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
+      (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst V'.obj.hom :=
     CostructuredArrow.w _
   refine ObjectProperty.hom_ext _ (CostructuredArrow.hom_ext _ _ ?_)
-  refine (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.hom_ext ?_ ?_
+  refine (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.hom_ext ?_ ?_
   · change yoneda.map (R.subMap ≫ (P.subEtaleChartIso C S hS hG).hom.hom.left) ≫ _ =
       yoneda.map ((R.presentation.subEtaleChartIso C S hS hG).hom.hom.left ≫
-        ((thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫ _
+        ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫ _
     rw [Functor.map_comp, Functor.map_comp]
     have e1 : (yoneda.map R.subMap ≫
           yoneda.map ((P.subEtaleChartIso C S hS hG).hom.hom.left)) ≫
-        (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
+        (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
       R.subChart :=
       (Category.assoc _ _ _).trans
         ((congrArg (fun z => yoneda.map R.subMap ≫ z)
           (P.subEtaleChartIso_hom_comp_fst C S hS hG)).trans R.subMap_comp_subChart)
     have e2 : (yoneda.map ((R.presentation.subEtaleChartIso C S hS hG).hom.hom.left) ≫
-          yoneda.map (((thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left)) ≫
-        (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
+          yoneda.map (((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left)) ≫
+        (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.fst U'.obj.hom =
       R.subChart :=
       (Category.assoc _ _ _).trans
         ((congrArg (fun z =>
@@ -1050,21 +1050,21 @@ theorem subEtaleChartMap_comp_subEtaleChartIso_hom (hG : IsThickening C S hS X' 
     exact e1.trans e2.symm
   · change (R.subMap ≫ (P.subEtaleChartIso C S hS hG).hom.hom.left) ≫ _ =
       ((R.presentation.subEtaleChartIso C S hS hG).hom.hom.left ≫
-        ((thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫ _
+        ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫ _
     have f1 : (R.subMap ≫ (P.subEtaleChartIso C S hS hG).hom.hom.left) ≫
-        (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.snd U'.obj.hom =
+        (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.snd U'.obj.hom =
       R.incl ≫ R.ambientMap :=
       (Category.assoc _ _ _).trans
         ((congrArg (fun z => R.subMap ≫ z) (P.subEtaleChartIso_hom_comp_snd C S hS hG)).trans
           R.subMap_comp_incl)
     have f2 : ((R.presentation.subEtaleChartIso C S hS hG).hom.hom.left ≫
-          ((thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫
-        (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.snd U'.obj.hom =
+          ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap).hom.left) ≫
+        (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep.snd U'.obj.hom =
       R.incl ≫ R.ambientMap :=
       (Category.assoc _ _ _).trans
         (((congrArg (fun z => (R.presentation.subEtaleChartIso C S hS hG).hom.hom.left ≫ z)
-              (smallBaseChange_map_snd C S hS (IsThickening.inclusion C S hS hG)
-                (isClosedImmersion_inclusion_of_isThickening C S hS hG).rep R.chartMap)).trans
+              (Stacks.AlgebraicGeometry.Space.smallBaseChange_map_snd C S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion C S hS hG)
+                (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening C S hS hG).rep R.chartMap)).trans
             (Category.assoc _ _ _).symm).trans
           (congrArg (fun z => z ≫ R.chartMap.hom.left)
             (R.presentation.subEtaleChartIso_hom_comp_snd C S hS hG)))
@@ -1074,14 +1074,14 @@ theorem subEtaleChartMap_comp_subEtaleChartIso_hom (hG : IsThickening C S hS X' 
 identification attaches to a section of the transported acting sheaf, by `rfl`.  It is named
 because `rw` cannot unfold a definition and every statement below has to be brought to this
 spelling syntactically. -/
-theorem translateTransportSection_eq (hG : IsThickening C S hS X' Z.val)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_eq (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
-    (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
     P.translateTransportSection C S hS hG hw hv θ =
       P.translateActionSection (P.transportActionSectionEquiv C S hS hG hw hv θ) :=
   rfl
@@ -1089,25 +1089,25 @@ theorem translateTransportSection_eq (hG : IsThickening C S hS X' Z.val)
 /-- The transported identification of the acting group is the identification at the presented
 chart composed with the restriction map of the acting sheaf along the comparison
 `AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartIso`. -/
-theorem transportActionSectionEquiv_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.transportActionSectionEquiv_eq
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
-    (hG : IsThickening C S hS X' Z.val)
-    (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
     P.transportActionSectionEquiv C S hS hG hw hv θ =
-      actionSectionEquiv C S hS P hw hv
-        ((liftActionSheaf C S hS Z q a).val.map
+      Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv C S hS P hw hv
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map
           (P.subEtaleChartIso C S hS hG).hom.op θ) :=
   -- It holds by `rfl`, but the composite is unfolded with `Equiv.trans_apply` and its first
   -- factor read with `liftActionSheafTypeSheaf_mapIso_toEquiv_apply`: the `rfl` at the section
   -- of the transported acting sheaf unfolds the sealed sections of the acting sheaf again and
   -- again.
-  (Equiv.trans_apply _ _ θ).trans (congrArg (actionSectionEquiv C S hS P hw hv)
-    (liftActionSheafTypeSheaf_mapIso_toEquiv_apply C S hS Z q a
+  (Equiv.trans_apply _ _ θ).trans (congrArg (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv C S hS P hw hv)
+    (Stacks.AlgebraicGeometry.Space.liftActionSheafTypeSheaf_mapIso_toEquiv_apply C S hS Z q a
       (Iso.op (P.subEtaleChartIso C S hS hG)) θ))
 
 end ChartLiftPresentation
@@ -1120,10 +1120,10 @@ presentation and every restriction datum.**  This is the ∀-form of the predica
 the ∀ adds nothing to it, since that predicate carries no
 hypothesis beyond the presentation, its restriction datum and the étaleness of the two charts of
 `q`. -/
-def IsActionSectionRestrictionNaturalEverywhere (p : X' ⟶ Bb)
-    (Z : ClosedSubspaces C S hS X'.obj) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y) : Prop :=
-  ∀ ⦃U' V' : SmallEtale C S hS X'.obj⦄ (P : ChartLiftPresentation C S hS p q a.hom U')
+def _root_.Stacks.AlgebraicGeometry.Space.IsActionSectionRestrictionNaturalEverywhere (p : X' ⟶ Bb)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y) : Prop :=
+  ∀ ⦃U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj⦄ (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
     (hP : P.IsEtaleChartSquare C S hS) (R : P.Restriction V'),
     R.IsActionSectionRestrictionNatural (Z := Z) (a := a) hP.1 hP.2
 
@@ -1146,13 +1146,13 @@ chart — [Stacks Project, Tag 04M0] with Equation [Stacks Project, Tag 03LW], t
 [Stacks Project, Tag 04CU] after [Stacks Project, Tag 04CS], and the target square of
 [Stacks Project, Tag 03LU], [Stacks Project, Tag 04CO] and [Stacks Project, Tag 04G2] (1) — but
 along a morphism of chart squares of `q` rather than along a morphism of charts of `X'`. -/
-def IsChartActionPresentationIndependent (p : X' ⟶ Bb) (Z : ClosedSubspaces C S hS X'.obj)
-    (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y) : Prop :=
-  ∀ ⦃V' : SmallEtale C S hS X'.obj⦄
-    (P₁ : ChartLiftPresentation C S hS p q a.hom V') (hP₁ : P₁.IsEtaleChartSquare C S hS)
-    (P₂ : ChartLiftPresentation C S hS p q a.hom V') (hP₂ : P₂.IsEtaleChartSquare C S hS)
-    (θ η ζ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op V')),
+def _root_.Stacks.AlgebraicGeometry.Space.IsChartActionPresentationIndependent (p : X' ⟶ Bb) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y) : Prop :=
+  ∀ ⦃V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj⦄
+    (P₁ : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom V') (hP₁ : P₁.IsEtaleChartSquare C S hS)
+    (P₂ : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom V') (hP₂ : P₂.IsEtaleChartSquare C S hS)
+    (θ η ζ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op V')),
     P₁.translateTransportSection C S hS hG hP₁.1 hP₁.2 η =
         P₂.translateTransportSection C S hS hG hP₂.1 hP₂.2 ζ →
       P₁.translateTransportSection C S hS hG hP₁.1 hP₁.2 (θ + η) =
@@ -1161,11 +1161,11 @@ def IsChartActionPresentationIndependent (p : X' ⟶ Bb) (Z : ClosedSubspaces C 
 /-- The naturality square of
 `AlgebraicGeometry.Space.ChartLiftPresentation.subEtaleChartMap_comp_subEtaleChartIso_hom`, read
 in the opposite category, which is where a restriction map of the acting sheaf is indexed. -/
-theorem subEtaleChartIso_hom_op_naturality (hG : IsThickening C S hS X' Z.val)
-    {U' V' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a.hom U')
+theorem _root_.Stacks.AlgebraicGeometry.Space.subEtaleChartIso_hom_op_naturality (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
+    {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
     (R : P.Restriction V') :
     (P.subEtaleChartIso C S hS hG).hom.op ≫ (R.subEtaleChartMap (Z := Z) (a := a)).op =
-      ((thickeningChartBaseChange C S hS hG).map R.chartMap).op ≫
+      ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap).op ≫
         (R.presentation.subEtaleChartIso C S hS hG).hom.op :=
   op_comp.symm.trans ((congrArg Quiver.Hom.op
     (P.subEtaleChartMap_comp_subEtaleChartIso_hom C S hS hG R)).trans op_comp)
@@ -1176,27 +1176,27 @@ with the base-changed chart.**  This is
 functoriality of the acting sheaf and nothing else, followed by
 `AlgebraicGeometry.Space.liftActionSheafTransport_map_eq` to read the restriction along the
 base-changed chart morphism as a restriction of the transported acting sheaf. -/
-theorem liftActionSheaf_map_subEtaleChartIso_naturality (hG : IsThickening C S hS X' Z.val)
-    {U' V' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a.hom U')
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftActionSheaf_map_subEtaleChartIso_naturality (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val)
+    {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
     (R : P.Restriction V')
-    (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
-    (liftActionSheaf C S hS Z q a).val.map (R.subEtaleChartMap (Z := Z) (a := a)).op
-        ((liftActionSheaf C S hS Z q a).val.map (P.subEtaleChartIso C S hS hG).hom.op θ) =
-      (liftActionSheaf C S hS Z q a).val.map (R.presentation.subEtaleChartIso C S hS hG).hom.op
-        ((liftActionSheafTransport C S hS Z hG q a).obj.map R.chartMap.op θ) :=
-  ((((liftActionSheaf C S hS Z q a).val.map_comp_apply
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map (R.subEtaleChartMap (Z := Z) (a := a)).op
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map (P.subEtaleChartIso C S hS hG).hom.op θ) =
+      (Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map (R.presentation.subEtaleChartIso C S hS hG).hom.op
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map R.chartMap.op θ) :=
+  ((((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map_comp_apply
         (P.subEtaleChartIso C S hS hG).hom.op
         (R.subEtaleChartMap (Z := Z) (a := a)).op θ).symm.trans
-      ((liftActionSheaf C S hS Z q a).val.congr_map_apply
-        (subEtaleChartIso_hom_op_naturality C S hS hG P R) θ)).trans
-    ((liftActionSheaf C S hS Z q a).val.map_comp_apply
-      ((thickeningChartBaseChange C S hS hG).map R.chartMap).op
+      ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.congr_map_apply
+        (Stacks.AlgebraicGeometry.Space.subEtaleChartIso_hom_op_naturality C S hS hG P R) θ)).trans
+    ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map_comp_apply
+      ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).map R.chartMap).op
       (R.presentation.subEtaleChartIso C S hS hG).hom.op θ)).trans
     -- the last step is written out: left to unification, it unfolds the sealed sections of the
     -- acting sheaf again and again
-    (congrArg ((liftActionSheaf C S hS Z q a).val.map
+    (congrArg ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.map
         (R.presentation.subEtaleChartIso C S hS hG).hom.op)
-      (liftActionSheafTransport_map_eq C S hS Z hG q a R.chartMap θ).symm)
+      (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_eq C S hS Z hG q a R.chartMap θ).symm)
 
 /-! ### Reducing the compatibility to those two
 
@@ -1234,21 +1234,21 @@ This is
 `AlgebraicGeometry.Space`
 read at the transported acting sheaf, which is the sheaf the glueing acts by: both sides are
 indexed by charts of `X'` rather than by the charts of `X` the presentations present. -/
-theorem map_translateTransportSection_of_isActionSectionRestrictionNatural
-    {hG : IsThickening C S hS X' Z.val} {U' V' : SmallEtale C S hS X'.obj}
-    (P : ChartLiftPresentation C S hS p q a.hom U') (hP : P.IsEtaleChartSquare C S hS)
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_translateTransportSection_of_isActionSectionRestrictionNatural
+    {hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' Z.val} {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U') (hP : P.IsEtaleChartSquare C S hS)
     (R : P.Restriction V')
     (hnat : R.IsActionSectionRestrictionNatural (Z := Z) (a := a) hP.1 hP.2)
-    (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
-    (liftsSubfunctor C S hS p q a.hom).toFunctor.map R.chartMap.op
+    (θ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a.hom).toFunctor.map R.chartMap.op
         (P.translateTransportSection C S hS hG hP.1 hP.2 θ) =
       R.presentation.translateTransportSection C S hS hG hP.1 hP.2
-        ((liftActionSheafTransport C S hS Z hG q a).obj.map R.chartMap.op θ) := by
-  rw [ChartLiftPresentation.translateTransportSection_eq,
-    ChartLiftPresentation.translateTransportSection_eq,
-    ChartLiftPresentation.transportActionSectionEquiv_eq,
-    ChartLiftPresentation.transportActionSectionEquiv_eq,
-    ← liftActionSheaf_map_subEtaleChartIso_naturality C S hS hG P R θ]
+        ((Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hG q a).obj.map R.chartMap.op θ) := by
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_eq,
+    Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateTransportSection_eq,
+    Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.transportActionSectionEquiv_eq,
+    Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.transportActionSectionEquiv_eq,
+    ← Stacks.AlgebraicGeometry.Space.liftActionSheaf_map_subEtaleChartIso_naturality C S hS hG P R θ]
   exact R.map_translateActionSection_actionSectionEquiv hP.1 hP.2 hnat _
 
 /-- **The compatibility of the chartwise translations follows from the naturality in the chart of
@@ -1265,25 +1265,25 @@ the independence then compares the restricted presentation with `Q` over `V'`, b
 now living over one chart. Additivity of the restriction maps of the acting sheaf,
 `AlgebraicGeometry.Space.liftActionSheafTransport_map_add_op`, matches the two spellings of the
 translating section. -/
-theorem isChartTranslationCompatible_of_natural_of_presentationIndependent
-    (hX : IsFirstOrderThickening C S hS X' Z.val)
-    (hnat : IsActionSectionRestrictionNaturalEverywhere C S hS p Z q a)
-    (hindep : IsChartActionPresentationIndependent C S hS p Z hX.isThickening q a) :
-    IsChartTranslationCompatible C S hS p Z hX.isThickening q a := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isChartTranslationCompatible_of_natural_of_presentationIndependent
+    (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' Z.val)
+    (hnat : Stacks.AlgebraicGeometry.Space.IsActionSectionRestrictionNaturalEverywhere C S hS p Z q a)
+    (hindep : Stacks.AlgebraicGeometry.Space.IsChartActionPresentationIndependent C S hS p Z hX.isThickening q a) :
+    Stacks.AlgebraicGeometry.Space.IsChartTranslationCompatible C S hS p Z hX.isThickening q a := by
   intro U' V' m P hP Q hQ θ η ζ h
   obtain ⟨R, hR⟩ :=
-    ChartLiftPresentation.Restriction.exists_of_isFirstOrderThickening P hX m
+    Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.Restriction.exists_of_isFirstOrderThickening P hX m
       Q.isAffineAmbient
   subst hR
-  have key := fun (σ : (liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')) =>
-    map_translateTransportSection_of_isActionSectionRestrictionNatural C S hS P hP R
+  have key := fun (σ : (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport C S hS Z hX.isThickening q a).obj.obj (op U')) =>
+    Stacks.AlgebraicGeometry.Space.map_translateTransportSection_of_isActionSectionRestrictionNatural C S hS P hP R
       (hnat P hP R) σ
   -- The three steps are chained as one term.  Rewriting the goal with them and closing it with
   -- the independence instead makes the final `exact` compare the rewritten goal with the
   -- conclusion of the independence by unfolding the sealed sections of the acting sheaf, at
   -- several times the heartbeat budget.
   exact (key (θ + η)).trans ((congrArg (R.presentation.translateTransportSection C S hS
-      hX.isThickening hP.1 hP.2) (liftActionSheafTransport_map_add_op C S hS Z hX.isThickening
+      hX.isThickening hP.1 hP.2) (Stacks.AlgebraicGeometry.Space.liftActionSheafTransport_map_add_op C S hS Z hX.isThickening
         q a R.chartMap.op θ η)).trans
     (hindep R.presentation hP Q hQ _ _ ζ ((key η).symm.trans h)))
 

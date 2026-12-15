@@ -37,7 +37,7 @@ invertible module.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
 
@@ -113,10 +113,10 @@ private theorem nonempty_Q_obj_iso_singleFunctor_homology {C : Type*} [Category 
 invertible module**: `M ≅ ℒ[-m]` for an integer `m` and an invertible `𝒪_X`-module `ℒ`. -/
 theorem exists_isInvertibleModule_iso_singleFunctor [ConnectedSpace X.carrier]
     (hloc : ∀ x : X.carrier, IsLocalRing (X.presheaf.stalk x))
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M : DerivedModules X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M : DerivedModules X.sheaf)
     (hM : IsInvertibleObject M) :
-    ∃ (m : ℤ) (ℒ : Mod X.sheaf), Stacks.SheafOfModules.Tensor.IsInvertibleModule X.sheaf ℒ ∧
-      Nonempty (M ≅ (DerivedCategory.singleFunctor (Mod X.sheaf) m).obj ℒ) := by
+    ∃ (m : ℤ) (ℒ : SheafOfModules.DerivedMonoidal.Mod X.sheaf), Stacks.SheafOfModules.Tensor.IsInvertibleModule X.sheaf ℒ ∧
+      Nonempty (M ≅ (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) m).obj ℒ) := by
   classical
   obtain ⟨E, ⟨I, U, hU, hdata⟩, ⟨eM⟩⟩ :=
     hasLocalInvertibleDegree_of_hasInvertibleModuleDecomposition M
@@ -129,18 +129,18 @@ theorem exists_isInvertibleModule_iso_singleFunctor [ConnectedSpace X.carrier]
   obtain ⟨m, hm⟩ := exists_deg_eq_of_connected U hcov deg hdisj
   choose ι hι using hcov
   have hz : ∀ k, k ≠ m →
-      IsZero ((HomologicalComplex.homologyFunctor (Mod X.sheaf) (ComplexShape.up ℤ) k).obj E) :=
+      IsZero ((HomologicalComplex.homologyFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) (ComplexShape.up ℤ) k).obj E) :=
     fun k hk => AlgebraicGeometry.RingedSpace.isZero_of_restrictModules X _ (fun x => U (ι x))
       (fun x => ⟨x, hι x⟩) fun x =>
         @isZero_restrictModules_homology_of_ne X E (U (ι x)) (deg (ι x)) (L (ι x)) (f (ι x))
           (hf (ι x)) k (by rwa [hm (ι x) x (hι x)])
   have hinv : Stacks.SheafOfModules.Tensor.IsInvertibleModule X.sheaf
-      ((HomologicalComplex.homologyFunctor (Mod X.sheaf) (ComplexShape.up ℤ) m).obj E) := by
+      ((HomologicalComplex.homologyFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) (ComplexShape.up ℤ) m).obj E) := by
     have key : ∀ x : X.carrier, ∃ W : Opens X.carrier, x ∈ W ∧
-        ∃ s : ((HomologicalComplex.homologyFunctor (Mod X.sheaf) (ComplexShape.up ℤ) m).obj
+        ∃ s : ((HomologicalComplex.homologyFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) (ComplexShape.up ℤ) m).obj
           E).val.obj (op W), ∀ (W' : Opens X.carrier) (h : W' ≤ W),
           Function.Bijective fun c : X.presheaf.obj (op W') =>
-            ringSec (U := op W') c • ((HomologicalComplex.homologyFunctor (Mod X.sheaf)
+            ringSec (U := op W') c • ((HomologicalComplex.homologyFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf)
               (ComplexShape.up ℤ) m).obj E).val.map (homOfLE h).op s := by
       intro x
       have hφ := @nonempty_restrictModules_homology_iso X E (U (ι x)) (deg (ι x)) (L (ι x))

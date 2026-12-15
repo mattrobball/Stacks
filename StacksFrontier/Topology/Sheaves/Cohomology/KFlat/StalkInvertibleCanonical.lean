@@ -81,7 +81,7 @@ below can seat it in its own statement.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace MonoidalCategory
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 

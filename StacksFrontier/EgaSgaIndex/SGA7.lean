@@ -442,7 +442,7 @@ add_to_sga "7 VII 3.7.5" "Exactness at Ext^{n+1}(P"
 add_to_sga "7 VII 3.7.5" "partial" CategoryTheory.Abelian.Ext.covariant_sequence_exact₂
 add_to_sga "7 VII 3.7.5" "Exactness at Ext^n(P"
   CategoryTheory.Abelian.Ext.covariant_sequence_exact₃'
-add_to_sga "7 VII 3.7.5" CategoryTheory.DeltaFunctor
+add_to_sga "7 VII 3.7.5" Stacks.CategoryTheory.DeltaFunctor
 add_to_sga "7 VII 3.7.6" "partial" Module.Flat.iff_lTensor_exact'
 add_to_sga "7 VII 3.7.6" "partial" Module.Flat.iff_lTensor_preserves_shortComplex_exact
 add_to_sga "7 VII 3.7.6" "partial" Module.Flat.iff_rTensor_exact

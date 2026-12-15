@@ -57,7 +57,7 @@ morphism `φ : Y ⟶ U_d`.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry HomogeneousLocalization
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.TensorPowerTrivialize (resTop trivEquiv)
 open Stacks.NonvanishingOpen (nonvanishingOpen)

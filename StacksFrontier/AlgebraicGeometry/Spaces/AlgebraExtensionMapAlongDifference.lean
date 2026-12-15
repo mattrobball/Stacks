@@ -53,9 +53,10 @@ extension, and the difference with the identity is the class in `Hom(Ω_{X/k}, �
 * [Stacks Project, Tag 0618](https://stacks.math.columbia.edu/tag/0618)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -185,10 +186,11 @@ end AlgebraExtension.MapAlong
 end Deformation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.AlgebraExtension
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Y T : AlgebraicSpaces B S hS} (b : Y ⟶ T)
   {M N : Modules.{u, u} B S hS Y.obj Y.property} {φ : M ⟶ N}
   {P : AlgebraExtension.{u, u + 1, u} (J := SmallEtale.topology B S hS Y.obj)
@@ -352,3 +354,4 @@ theorem comp_mapAlongDifferentialsHom_comp {M' : Modules.{u, u} B S hS Y.obj Y.p
 end AlgebraicGeometry.Space
 
 end
+end Stacks

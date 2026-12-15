@@ -92,16 +92,18 @@ space with no universe lift, which is the source of `atlasMap`; see the implemen
 * [Stacks Project, Tag 04TI](https://stacks.math.columbia.edu/tag/04TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 -- The universe lift of an algebraic space's fibred category is reached under two names which
 -- agree definitionally but not reducibly; instance search has to see through them, exactly as in
@@ -114,32 +116,32 @@ variable (P : GroupoidPresentation B S hS 𝒳.val)
 self-intersection of the presenting 1-morphism `𝒮_U^+ ⟶ 𝒳` of a presentation, with the
 universe-enlarged object space on both factors. -/
 noncomputable abbrev atlasRelationBaseProjection :=
-  TwoFibreProductOver.structureFunctor (liftedFibredCategory P.groupoid.objects).p
+  CategoryTheory.TwoFibreProductOver.structureFunctor (liftedFibredCategory P.groupoid.objects).p
     (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
     ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
     ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
 
 /-- The universe-enlarged object space of a presentation is fibred in groupoids over the site. -/
 theorem isFiberedInGroupoids_liftedObjects :
-    (liftedFibredCategory P.groupoid.objects).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (liftedFibredCategory P.groupoid.objects).p) :=
   isFiberedInGroupoids_uliftHom _ (fibredCategory B S hS P.groupoid.objects.obj).property
 
 /-- The universe-enlarged arrow space of a presentation is fibred in groupoids over the site. -/
 theorem isFiberedInGroupoids_liftedArrows :
-    (liftedFibredCategory P.groupoid.arrows).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (liftedFibredCategory P.groupoid.arrows).p) :=
   isFiberedInGroupoids_uliftHom _ (fibredCategory B S hS P.groupoid.arrows.obj).property
 
 /-- The apex of the comparison span is fibred in groupoids over the site. -/
 theorem isFiberedInGroupoids_atlasRelationBaseProjection :
-    (atlasRelationBaseProjection P).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (atlasRelationBaseProjection P)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     (isFiberedInGroupoids_liftedObjects P) (isFiberedInGroupoids_liftedObjects P)
     𝒳.isFiberedInGroupoids P.presentingMap.w P.presentingMap.w
 
 /-- The structure functor of the mixed product `𝒮_U^+ ×_𝒳 𝒮_U`, the intermediate step in which
 only the second factor has been brought down to the morphism universe of `𝒳`. -/
 noncomputable abbrev atlasRelationMixedProjection :=
-  TwoFibreProductOver.structureFunctor (liftedFibredCategory P.groupoid.objects).p
+  CategoryTheory.TwoFibreProductOver.structureFunctor (liftedFibredCategory P.groupoid.objects).p
     (objectStack P).val.p 𝒳.val.p
     ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
     ((liftedFibredCategoryUp P.groupoid.objects).toFunctor ⋙
@@ -147,8 +149,8 @@ noncomputable abbrev atlasRelationMixedProjection :=
 
 /-- The mixed product is fibred in groupoids over the site. -/
 theorem isFiberedInGroupoids_atlasRelationMixedProjection :
-    (atlasRelationMixedProjection P).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (atlasRelationMixedProjection P)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     (isFiberedInGroupoids_liftedObjects P) (objectStack P).isFiberedInGroupoids
     𝒳.isFiberedInGroupoids P.presentingMap.w (atlasMap P).hom.w
 
@@ -158,12 +160,12 @@ the target: an arrow `r` of the groupoid over a test object goes to the triple c
 source, its target, and the image in `𝒳` of the 2-arrow of Stacks 044S at `r`. -/
 noncomputable def arrowToAtlasRelationBase :
     (liftedFibredCategory P.groupoid.arrows).obj ⥤
-      TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
+      CategoryTheory.TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
         (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor) :=
   arrowToRelativeProduct P.groupoid ⋙
-    TwoFibreProductOver.mapBase _ _ P.basedFunctor.toFunctor P.basedFunctor.w
+    CategoryTheory.TwoFibreProductOver.mapBase _ _ P.basedFunctor.toFunctor P.basedFunctor.w
 
 /-- Composing `F ⋙ G` with `K` is `p` once `G ⋙ K = q` and `F ⋙ q = p`. -/
 private theorem comp_comp_eq_of_comp_eq {C D E E' : Type*} [Category C] [Category D] [Category E]
@@ -177,7 +179,7 @@ theorem arrowToAtlasRelationBase_comp_projection :
     arrowToAtlasRelationBase P ⋙ atlasRelationBaseProjection P =
       (liftedFibredCategory P.groupoid.arrows).p :=
   comp_comp_eq_of_comp_eq _ _ _
-    (TwoFibreProductOver.mapBase_comp_structureFunctor _ _ _ _)
+    (CategoryTheory.TwoFibreProductOver.mapBase_comp_structureFunctor _ _ _ _)
     (arrowToRelativeProduct_comp_relativeProjection P.groupoid)
 
 /-- **The comparison out of the arrow space is an equivalence.** Stacks 04M9 at `π` is one
@@ -187,13 +189,13 @@ theorem isEquivalence_arrowToAtlasRelationBase :
     (arrowToAtlasRelationBase P).IsEquivalence := by
   have := isEquivalence_basedFunctor P
   have := isEquivalence_arrowToRelativeProduct P.groupoid
-  have := TwoFibreProductOver.isEquivalence_mapBase
+  have := CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase
     (pT := (liftedFibredCategory P.groupoid.objects).p)
     (p𝒜 := (liftedFibredCategory P.groupoid.objects).p)
     (G := (liftedQuotientStackProjection P.groupoid).toFunctor)
     (F := (liftedQuotientStackProjection P.groupoid).toFunctor) P.basedFunctor.w
   exact inferInstanceAs ((arrowToRelativeProduct P.groupoid ⋙
-    TwoFibreProductOver.mapBase _ _ P.basedFunctor.toFunctor
+    CategoryTheory.TwoFibreProductOver.mapBase _ _ P.basedFunctor.toFunctor
       P.basedFunctor.w).IsEquivalence)
 
 /-- The first component of the comparison out of the arrow space at an arrow `r` is the source of
@@ -216,12 +218,12 @@ theorem arrowToAtlasRelationBase_obj_y (T : BigFppfOver B S hS)
 morphism universe of the *first* factor. -/
 noncomputable def atlasRelationLift :
     (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.obj ⥤
-      TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
+      CategoryTheory.TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
         (objectStack P).val.p 𝒳.val.p
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
         ((liftedFibredCategoryUp P.groupoid.objects).toFunctor ⋙
           ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)) :=
-  TwoFibreProductOver.precomposeFst (objectStack P).val.p
+  CategoryTheory.TwoFibreProductOver.precomposeFst (objectStack P).val.p
     (liftedFibredCategory P.groupoid.objects).p (objectStack P).val.p 𝒳.val.p
     ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
     ((liftedFibredCategoryUp P.groupoid.objects).toFunctor ⋙
@@ -232,16 +234,16 @@ noncomputable def atlasRelationLift :
 /-- **The second half of the comparison out of the relation of the atlas**: enlarging the
 morphism universe of the *second* factor. -/
 noncomputable def atlasRelationBaseLift :
-    TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
+    CategoryTheory.TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
         (objectStack P).val.p 𝒳.val.p
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
         ((liftedFibredCategoryUp P.groupoid.objects).toFunctor ⋙
           ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)) ⥤
-      TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
+      CategoryTheory.TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
         (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor) :=
-  TwoFibreProductOver.precomposeSnd
+  CategoryTheory.TwoFibreProductOver.precomposeSnd
     (pT := (liftedFibredCategory P.groupoid.objects).p)
     (p𝒜' := (objectStack P).val.p)
     (p𝒜 := (liftedFibredCategory P.groupoid.objects).p) (pℬ := 𝒳.val.p)
@@ -255,7 +257,7 @@ to that of the presenting 1-morphism by enlarging the morphism universe of the t
 comparison isomorphism of an object is unchanged. -/
 noncomputable def atlasRelationToBase :
     (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.obj ⥤
-      TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
+      CategoryTheory.TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
         (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor) :=
@@ -266,8 +268,8 @@ theorem atlasRelationToBase_comp_projection :
     atlasRelationToBase P ⋙ atlasRelationBaseProjection P =
       (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p :=
   comp_comp_eq_of_comp_eq _ _ _
-    (TwoFibreProductOver.precomposeSnd_comp_structureFunctor _ _ _ _)
-    (TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
+    (CategoryTheory.TwoFibreProductOver.precomposeSnd_comp_structureFunctor _ _ _ _)
+    (CategoryTheory.TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
 
 /-- **The comparison out of the relation of the atlas is an equivalence.** Changing a factor of a
 2-fibre product along an equivalence over the site is one, and the universe lift of the fibred
@@ -276,7 +278,7 @@ theorem isEquivalence_atlasRelationToBase :
     (atlasRelationToBase P).IsEquivalence := by
   have := isEquivalence_liftedFibredCategoryUp P.groupoid.objects
   have : (atlasRelationLift P).IsEquivalence :=
-    TwoFibreProductOver.isEquivalence_precomposeFst (objectStack P).val.p
+    CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst (objectStack P).val.p
       (liftedFibredCategory P.groupoid.objects).p (objectStack P).val.p 𝒳.val.p
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
       ((liftedFibredCategoryUp P.groupoid.objects).toFunctor ⋙
@@ -286,7 +288,7 @@ theorem isEquivalence_atlasRelationToBase :
       (objectStack P).isFiberedInGroupoids (objectStack P).isFiberedInGroupoids
       (isFiberedInGroupoids_liftedObjects P) inferInstance P.presentingMap.w
   have : (atlasRelationBaseLift P).IsEquivalence :=
-    TwoFibreProductOver.isEquivalence_precomposeSnd
+    CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd
       (pT := (liftedFibredCategory P.groupoid.objects).p) (pℬ := 𝒳.val.p)
       (G := (liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
       (F := (liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
@@ -322,7 +324,7 @@ self-intersection can be taken to be `R` itself. -/
 theorem nonempty_equivalenceOver_relation_atlasMap :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p
-      (presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p) := by
+      (CategoryTheory.presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p) := by
   obtain ⟨eDown⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     (isFiberedInGroupoids_liftedArrows P)
     (fibredCategory B S hS P.groupoid.arrows.obj).property
@@ -343,3 +345,4 @@ theorem nonempty_equivalenceOver_relation_atlasMap :
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

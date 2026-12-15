@@ -156,6 +156,7 @@ the two results below, and a caller can discharge it with that lemma.
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -165,11 +166,11 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -316,7 +317,7 @@ variable {A : DividedPowerRing.{u}} {ι : Type u} {J : Ideal (MvPolynomial ι A)
   {hJ : A.ideal.map (algebraMap A (MvPolynomial ι A)) ≤ J}
   (E : DividedPowerEnvelope A (algebraMap A (MvPolynomial ι A)) J hJ) (p : ℕ)
   (hp : IsNilpotent (Ideal.Quotient.mk E.object.ideal (p : E.object)))
-  [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)]
+  [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
   (rho : DPMorphism (envelopeCompletion E p hp).dividedPowers
     (envelopeCompletion E p hp).dividedPowers)
   (hrhoaug : IsAugmentationCompatible rho)
@@ -578,7 +579,7 @@ variable {A : DividedPowerRing.{u}} {ι : Type u} {J : Ideal (MvPolynomial ι A)
   {hJ : A.ideal.map (algebraMap A (MvPolynomial ι A)) ≤ J}
   (E : DividedPowerEnvelope A (algebraMap A (MvPolynomial ι A)) J hJ) (p : ℕ)
   (hp : IsNilpotent (Ideal.Quotient.mk E.object.ideal (p : E.object)))
-  [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)]
+  [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
 
 /-- **`D⟨ξ_i⟩^∧` carrying `σ` as its algebra structure over `D`.**
 
@@ -614,7 +615,7 @@ public abbrev envelopeCompletionSigmaTargetFormsWedge (i : ℕ) :
         envelopeCompletionVariableForms E p hp (i + 1) :=
   envelopeCompletionVariableFormsWedge E p hp i
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)] in
 /-- The Leibniz rule for the forms of `D⟨ξ_i⟩^∧`, read over the copy. -/
 public theorem isGradedLeibniz_envelopeCompletionSigmaTargetForms :
     CompletedDeRham.IsGradedLeibniz (envelopeCompletionSigmaTarget E p hp)
@@ -1029,3 +1030,4 @@ end SigmaTarget
 end Crystalline
 
 end
+end Stacks

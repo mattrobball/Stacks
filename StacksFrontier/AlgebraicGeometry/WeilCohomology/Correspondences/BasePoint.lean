@@ -90,7 +90,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 /-- The first projection `X ×_{Spec k} Spec k ≅ X`: the base change of the identity of the base
 along `sX` is an isomorphism. The companion isomorphism `Spec k ×_{Spec k} X ≅ X` is
 `Stacks.Chow.identityBaseChangeIso sX`, whose forward map is the second projection. -/
-abbrev baseUnitRightIso : pullback sX (𝟙 C.S) ≅ X :=
+abbrev baseUnitRightIso : Limits.pullback sX (𝟙 C.S) ≅ X :=
   asIso (pullback.fst sX (𝟙 C.S))
 
 /-- Transport of Chow groups along the first projection `X ×_{Spec k} Spec k ≅ X`. -/

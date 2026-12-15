@@ -67,17 +67,19 @@ faithful functors — the forgetful functor to abelian groups and restriction of
 * [Stacks Project, Tag 0D66](https://stacks.math.columbia.edu/tag/0D66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AffineCover
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Affine opens of the source over an affine open of the target -/
 
@@ -88,58 +90,58 @@ an affine open. Then `W ⊓ f⁻¹V` is affine.
 The morphism `W ⟶ B` induced by `f` is a morphism of affine schemes, hence an affine morphism, so
 the inverse image in `W` of the affine open `V ⊆ B` is affine; its image under the open immersion
 `W ⟶ X` is `W ⊓ f⁻¹V`. -/
-theorem IsAffineOpen.inf_preimage (f : X ⟶ S) {W : X.Opens} (hW : IsAffineOpen W)
-    {B V : S.Opens} (hB : IsAffineOpen B) (hV : IsAffineOpen V)
-    (hWB : W ≤ f ⁻¹ᵁ B) (hVB : V ≤ B) : IsAffineOpen (W ⊓ f ⁻¹ᵁ V) := by
-  have : IsAffine (W : Scheme) := hW
-  have : IsAffine (B : Scheme) := hB
+theorem IsAffineOpen.inf_preimage (f : X ⟶ S) {W : X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W)
+    {B V : S.Opens} (hB : AlgebraicGeometry.IsAffineOpen B) (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hWB : W ≤ f ⁻¹ᵁ B) (hVB : V ≤ B) : AlgebraicGeometry.IsAffineOpen (W ⊓ f ⁻¹ᵁ V) := by
+  have : AlgebraicGeometry.IsAffine (W : AlgebraicGeometry.Scheme) := hW
+  have : AlgebraicGeometry.IsAffine (B : AlgebraicGeometry.Scheme) := hB
   have hrange : Set.range (W.ι ≫ f).base ⊆ Set.range B.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro y ⟨x, rfl⟩
     exact hWB x.property
-  let l : (W : Scheme) ⟶ (B : Scheme) := IsOpenImmersion.lift B.ι (W.ι ≫ f) hrange
-  have hfac : l ≫ B.ι = W.ι ≫ f := IsOpenImmersion.lift_fac _ _ _
-  have hV' : IsAffineOpen (B.ι ⁻¹ᵁ V) :=
-    hV.preimage_of_isOpenImmersion B.ι (by rw [Scheme.Opens.opensRange_ι]; exact hVB)
-  have hpre : IsAffineOpen (l ⁻¹ᵁ (B.ι ⁻¹ᵁ V)) := IsAffineHom.isAffine_preimage _ hV'
+  let l : (W : AlgebraicGeometry.Scheme) ⟶ (B : AlgebraicGeometry.Scheme) := AlgebraicGeometry.IsOpenImmersion.lift B.ι (W.ι ≫ f) hrange
+  have hfac : l ≫ B.ι = W.ι ≫ f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have hV' : AlgebraicGeometry.IsAffineOpen (B.ι ⁻¹ᵁ V) :=
+    hV.preimage_of_isOpenImmersion B.ι (by rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]; exact hVB)
+  have hpre : AlgebraicGeometry.IsAffineOpen (l ⁻¹ᵁ (B.ι ⁻¹ᵁ V)) := AlgebraicGeometry.IsAffineHom.isAffine_preimage _ hV'
   rw [show l ⁻¹ᵁ (B.ι ⁻¹ᵁ V) = W.ι ⁻¹ᵁ (f ⁻¹ᵁ V) by
-    rw [← Scheme.Hom.comp_preimage, hfac, Scheme.Hom.comp_preimage]] at hpre
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hfac, AlgebraicGeometry.Scheme.Hom.comp_preimage]] at hpre
   have himg := hpre.image_of_isOpenImmersion W.ι
-  rwa [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι] at himg
+  rwa [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι] at himg
 
 /-! ### Compactness and covering numbers inside a quasi-separated open -/
 
 /-- A finite intersection of opens that meet a quasi-compact quasi-separated open `Y ⊆ X` in
 affine opens again meets `Y` in a quasi-compact open: the intersection may be computed inside `Y`,
 where it is a finite intersection of quasi-compact opens. -/
-theorem isCompact_inf_finsetInf (Y : X.Opens) [CompactSpace (Y : Scheme)]
-    [QuasiSeparatedSpace (Y : Scheme)] {ι : Type*} (U : ι → X.Opens)
-    (hU : ∀ i, IsAffineOpen (Y ⊓ U i)) (J : Finset ι) :
+theorem isCompact_inf_finsetInf (Y : X.Opens) [CompactSpace (Y : AlgebraicGeometry.Scheme)]
+    [QuasiSeparatedSpace (Y : AlgebraicGeometry.Scheme)] {ι : Type*} (U : ι → X.Opens)
+    (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (Y ⊓ U i)) (J : Finset ι) :
     IsCompact ((Y ⊓ J.inf U : X.Opens) : Set X) := by
   classical
-  have hUc : ∀ i, IsCompact ((Y.ι ⁻¹ᵁ U i : (Y : Scheme).Opens) : Set (Y : Scheme)) := by
+  have hUc : ∀ i, IsCompact ((Y.ι ⁻¹ᵁ U i : (Y : AlgebraicGeometry.Scheme).Opens) : Set (Y : AlgebraicGeometry.Scheme)) := by
     intro i
     have h := ((hU i).preimage_of_isOpenImmersion Y.ι
-      (by rw [Scheme.Opens.opensRange_ι]; exact inf_le_left)).isCompact
-    rwa [Scheme.Hom.preimage_inf, Scheme.Opens.ι_preimage_self, top_inf_eq] at h
+      (by rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]; exact inf_le_left)).isCompact
+    rwa [AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Opens.ι_preimage_self, top_inf_eq] at h
   have hinf : ∀ K : Finset ι,
-      IsCompact ((K.inf fun i ↦ Y.ι ⁻¹ᵁ U i : (Y : Scheme).Opens) : Set (Y : Scheme)) := by
+      IsCompact ((K.inf fun i ↦ Y.ι ⁻¹ᵁ U i : (Y : AlgebraicGeometry.Scheme).Opens) : Set (Y : AlgebraicGeometry.Scheme)) := by
     intro K
     induction K using Finset.induction_on with
     | empty =>
-      simpa using (CompactSpace.isCompact_univ : IsCompact (Set.univ : Set (Y : Scheme)))
+      simpa using (CompactSpace.isCompact_univ : IsCompact (Set.univ : Set (Y : AlgebraicGeometry.Scheme)))
     | @insert a K _ ih =>
       simpa [Finset.inf_insert] using QuasiSeparatedSpace.inter_isCompact
-        ((Y.ι ⁻¹ᵁ U a : (Y : Scheme).Opens) : Set (Y : Scheme))
-        ((K.inf fun i ↦ Y.ι ⁻¹ᵁ U i : (Y : Scheme).Opens) : Set (Y : Scheme))
+        ((Y.ι ⁻¹ᵁ U a : (Y : AlgebraicGeometry.Scheme).Opens) : Set (Y : AlgebraicGeometry.Scheme))
+        ((K.inf fun i ↦ Y.ι ⁻¹ᵁ U i : (Y : AlgebraicGeometry.Scheme).Opens) : Set (Y : AlgebraicGeometry.Scheme))
         (Y.ι ⁻¹ᵁ U a).is_open' (hUc a) (K.inf fun i ↦ Y.ι ⁻¹ᵁ U i).is_open' ih
   have hpre : ∀ K : Finset ι, Y.ι ⁻¹ᵁ K.inf U = K.inf fun i ↦ Y.ι ⁻¹ᵁ U i := by
     intro K
     induction K using Finset.induction_on with
     | empty => simp
-    | @insert a K _ ih => simp [Finset.inf_insert, Scheme.Hom.preimage_inf, ih]
+    | @insert a K _ ih => simp [Finset.inf_insert, AlgebraicGeometry.Scheme.Hom.preimage_inf, ih]
   have himage : Y.ι ''ᵁ (Y.ι ⁻¹ᵁ J.inf U) = Y ⊓ J.inf U := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   rw [← himage]
   exact ((hpre J) ▸ hinf J).image Y.ι.continuous
 
@@ -147,7 +149,7 @@ theorem isCompact_inf_finsetInf (Y : X.Opens) [CompactSpace (Y : Scheme)]
 affine open of the larger one meets the smaller one in an affine open. -/
 theorem minimalAffineCoverCardinality_inf_le {T Y Q : X.Opens} (hTY : T ≤ Y)
     (hQ : IsCompact ((Y ⊓ Q : X.Opens) : Set X))
-    (haff : ∀ A : X.Opens, IsAffineOpen A → A ≤ Y → IsAffineOpen (A ⊓ T)) :
+    (haff : ∀ A : X.Opens, AlgebraicGeometry.IsAffineOpen A → A ≤ Y → AlgebraicGeometry.IsAffineOpen (A ⊓ T)) :
     minimalAffineCoverCardinality (T ⊓ Q) ≤ minimalAffineCoverCardinality (Y ⊓ Q) := by
   obtain ⟨A, hA, hAcover⟩ := exists_affine_cover_card_eq (Y ⊓ Q) hQ
   refine Nat.sInf_le ⟨fun k ↦ A k ⊓ T, fun k ↦ haff _ (hA k) ?_, ?_⟩
@@ -172,9 +174,9 @@ number. For `V ∈ ℬ` contained in `S_j` the opens `A ⊓ f⁻¹V` are affine 
 `A ≤ f⁻¹(S_j)`, so intersecting with `f⁻¹V` does not raise any of those covering numbers, and the
 Mayer--Vietoris estimate of [Stacks, Tag 071L] over `f⁻¹V` with the cover `U_{ji}` gives the
 bound. -/
-theorem exists_isZero_hgroup_preimage_isBasis (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+theorem exists_isZero_hgroup_preimage_isBasis (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     [CompactSpace S] :
-    ∃ (ℬ : Set S.Opens) (N : ℕ), Opens.IsBasis ℬ ∧ (∀ V ∈ ℬ, IsAffineOpen V) ∧
+    ∃ (ℬ : Set S.Opens) (N : ℕ), Opens.IsBasis ℬ ∧ (∀ V ∈ ℬ, AlgebraicGeometry.IsAffineOpen V) ∧
       ∀ V ∈ ℬ, ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℕ, N ≤ p →
         IsZero (Hgroup X.ringCatSheaf (f ⁻¹ᵁ V) p M) := by
   classical
@@ -183,7 +185,7 @@ theorem exists_isZero_hgroup_preimage_isBasis (f : X ⟶ S) [QuasiCompact f] [Qu
   obtain ⟨m, Bo, hBo, hBocover⟩ := exists_fin_affine_cover_of_isCompact (⊤ : S.Opens) htop
   choose n Uo hUo hUocover using fun j : Fin m ↦
     exists_fin_affine_cover_of_isCompact (f ⁻¹ᵁ Bo j) (f.isCompact_preimage (hBo j).isCompact)
-  refine ⟨{V : S.Opens | IsAffineOpen V ∧ ∃ j, V ≤ Bo j},
+  refine ⟨{V : S.Opens | AlgebraicGeometry.IsAffineOpen V ∧ ∃ j, V ≤ Bo j},
     Finset.univ.sup fun j : Fin m ↦ Finset.univ.sup fun J : Finset (Fin (n j)) ↦
       J.card + minimalAffineCoverCardinality ((f ⁻¹ᵁ Bo j) ⊓ J.inf (Uo j)),
     ?_, fun V hV ↦ hV.1, ?_⟩
@@ -196,22 +198,22 @@ theorem exists_isZero_hgroup_preimage_isBasis (f : X ⟶ S) [QuasiCompact f] [Qu
     exact ⟨V, ⟨hVmem, j, hVle.trans inf_le_right⟩, hxV, hVle.trans inf_le_left⟩
   · rintro V ⟨hVaff, j, hVB⟩ M hM p hp
     have : M.IsQuasicoherent := hM
-    have hfin : ∀ B : S.Opens, IsAffineOpen B →
-        CompactSpace ((f ⁻¹ᵁ B : X.Opens) : Scheme) ∧
-          QuasiSeparatedSpace ((f ⁻¹ᵁ B : X.Opens) : Scheme) := fun B hB ↦ by
-      have : IsAffine (B : Scheme) := hB
-      have : CompactSpace (B : Scheme) := Scheme.compactSpace_of_isAffine _
-      exact ⟨QuasiCompact.compactSpace_of_compactSpace (f ∣_ B),
-        quasiSeparatedSpace_of_quasiSeparated (f ∣_ B)⟩
+    have hfin : ∀ B : S.Opens, AlgebraicGeometry.IsAffineOpen B →
+        CompactSpace ((f ⁻¹ᵁ B : X.Opens) : AlgebraicGeometry.Scheme) ∧
+          QuasiSeparatedSpace ((f ⁻¹ᵁ B : X.Opens) : AlgebraicGeometry.Scheme) := fun B hB ↦ by
+      have : AlgebraicGeometry.IsAffine (B : AlgebraicGeometry.Scheme) := hB
+      have : CompactSpace (B : AlgebraicGeometry.Scheme) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+      exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (f ∣_ B),
+        AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (f ∣_ B)⟩
     obtain ⟨_, _⟩ := hfin V hVaff
     obtain ⟨_, _⟩ := hfin _ (hBo j)
     have hVpre : (f ⁻¹ᵁ V : X.Opens) ≤ f ⁻¹ᵁ Bo j := fun x hx ↦ hVB hx
     have hUle : ∀ i, Uo j i ≤ f ⁻¹ᵁ Bo j := fun i ↦ (hUocover j) ▸ le_iSup (Uo j) i
-    have haffV : ∀ i, IsAffineOpen ((f ⁻¹ᵁ V : X.Opens) ⊓ Uo j i) := by
+    have haffV : ∀ i, AlgebraicGeometry.IsAffineOpen ((f ⁻¹ᵁ V : X.Opens) ⊓ Uo j i) := by
       intro i
       rw [inf_comm]
       exact IsAffineOpen.inf_preimage f (hUo j i) (hBo j) hVaff (hUle i) hVB
-    have haffB : ∀ i, IsAffineOpen ((f ⁻¹ᵁ Bo j : X.Opens) ⊓ Uo j i) := by
+    have haffB : ∀ i, AlgebraicGeometry.IsAffineOpen ((f ⁻¹ᵁ Bo j : X.Opens) ⊓ Uo j i) := by
       intro i
       rw [inf_eq_right.mpr (hUle i)]
       exact hUo j i
@@ -219,7 +221,7 @@ theorem exists_isZero_hgroup_preimage_isBasis (f : X ⟶ S) [QuasiCompact f] [Qu
     rw [show (f ⁻¹ᵁ V : X.Opens) = (f ⁻¹ᵁ V : X.Opens) ⊓ Finset.univ.sup (Uo j) by
       rw [Finset.sup_univ_eq_iSup, hUocover j, inf_eq_left.mpr hVpre]]
     refine isZero_cohomologyPresheaf_of_finset_separated_cover (Uo j)
-      (fun i ↦ have : IsAffine (Uo j i : Scheme) := hUo j i; inferInstance) M (f ⁻¹ᵁ V)
+      (fun i ↦ have : AlgebraicGeometry.IsAffine (Uo j i : AlgebraicGeometry.Scheme) := hUo j i; inferInstance) M (f ⁻¹ᵁ V)
       Finset.univ _ (fun J ↦ isCompact_inf_finsetInf _ (Uo j) haffV J) (fun J _ ↦ ?_) p hp
     have hmon : minimalAffineCoverCardinality ((f ⁻¹ᵁ V : X.Opens) ⊓ J.inf (Uo j)) ≤
         minimalAffineCoverCardinality ((f ⁻¹ᵁ Bo j : X.Opens) ⊓ J.inf (Uo j)) :=
@@ -351,7 +353,7 @@ conclusion from a uniform vanishing hypothesis over all quasi-coherent modules a
 above a bound. -/
 theorem isZero_rightDerivedPlus_preimageSections_of_isZero_hgroup' (M : X.Modules) (q : ℤ)
     (h : ∀ k : ℕ, q = (k : ℤ) → IsZero (Hgroup X.ringCatSheaf (f ⁻¹ᵁ V) k M)) :
-    IsZero (((preimageSectionsOver f V).rightDerivedPlus q).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (preimageSectionsOver f V) q)).obj M) := by
   by_cases hq : 0 ≤ q
   · obtain ⟨k, rfl⟩ : ∃ k : ℕ, q = (k : ℤ) := ⟨q.toNat, by omega⟩
     rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ rfl]
@@ -395,8 +397,8 @@ of a basis does ([Stacks, Tag 0D66], resting on [Stacks, Tag 0D5X]).
 This is the form [Stacks, Tag 08D5] part (1) consumes: there the bound is applied to the
 truncations `τ_{≤ -n-1}E`, whose upper bound tends to `-∞`. Part (2) of the source is the case
 `b = 0`. -/
-theorem exists_isZero_homology_derivedPushforward (f : X ⟶ S) [QuasiCompact f]
-    [QuasiSeparated f] [CompactSpace S] :
+theorem exists_isZero_homology_derivedPushforward (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] [CompactSpace S] :
     ∃ N : ℤ, ∀ E : DerivedCategory X.Modules,
       (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent) →
       ∀ b : ℤ, E.IsLE b → ∀ m : ℤ, b + N ≤ m →
@@ -421,8 +423,8 @@ alone, such that every object `E` of `D_QCoh(𝒪_X)` with `H^m(E) = 0` for `m >
 
 This is `AlgebraicGeometry.exists_isZero_homology_derivedPushforward` at `b = 0`. -/
 @[stacks 08D5 "part (2)"]
-theorem exists_isZero_homology_derivedPushforward_of_isLE (f : X ⟶ S) [QuasiCompact f]
-    [QuasiSeparated f] [CompactSpace S] :
+theorem exists_isZero_homology_derivedPushforward_of_isLE (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] [CompactSpace S] :
     ∃ N : ℤ, ∀ E : QuasicoherentDerivedCategory X, E.obj.IsLE 0 → ∀ m : ℤ, N ≤ m →
       IsZero ((DerivedCategory.homologyFunctor S.Modules m).obj
         ((RingedSpace.derivedPushforward f.toLRSHom.toShHom).obj E.obj)) := by
@@ -434,3 +436,4 @@ end Clause2
 end AlgebraicGeometry
 
 end
+end Stacks

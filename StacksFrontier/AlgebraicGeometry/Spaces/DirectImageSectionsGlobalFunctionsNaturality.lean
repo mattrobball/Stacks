@@ -51,16 +51,18 @@ global functions (`AlgebraicGeometry.Space.globalFunctionsMap_apply_chart`).
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X A₁ A₂ : AlgebraicSpaces B S hS}
 
 /-- The morphism `A₁ ×_X V ⟶ A₂ ×_X V` induced by a morphism `a : A₁ ⟶ A₂` over `X`. -/
@@ -196,7 +198,7 @@ theorem directImageSectionsToGlobalFunctions_pushforwardAlgebraMap {p₁ : A₁ 
   let i₂ : chartSpace B S hS P₂ c₂ ⟶ P₂ := chartToSpace B S hS P₂ c₂
   have hpb : IsPullback (pullback.fst m i₂) (pullback.snd m i₂) m i₂ :=
     IsPullback.of_hasPullback m i₂
-  obtain ⟨T₁, a₁, hs₁, he₁⟩ := (pullback m i₂).property.exists_atlas
+  obtain ⟨T₁, a₁, hs₁, he₁⟩ := (Limits.pullback m i₂).property.exists_atlas
   let a₁' : yoneda.obj T₁ ⟶ P₁.obj := a₁ ≫ (pullback.fst m i₂).hom
   have he₁' : IsEtale B S hS a₁' :=
     isEtale_comp B S hS (isEtale_of_presheaf_etale B S hS he₁)
@@ -204,16 +206,16 @@ theorem directImageSectionsToGlobalFunctions_pushforwardAlgebraMap {p₁ : A₁ 
   let c₁ : SmallEtale B S hS P₁.obj :=
     ⟨CostructuredArrow.mk a₁', presheaf_etale_of_isEtale B S hS he₁'⟩
   have hsurj₁ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) c₁.obj.hom := by
     refine (surjective_iff_surjective_pointsMap B S hS P₁.obj P₁.property T₁ a₁').2 ?_
     refine isSurjective_comp B S hS
-      ((surjective_iff_surjective_pointsMap B S hS _ (pullback m i₂).property T₁ a₁).1 hs₁) ?_
+      ((surjective_iff_surjective_pointsMap B S hS _ (Limits.pullback m i₂).property T₁ a₁).1 hs₁) ?_
     refine isSurjective_of_isPullback B S hS hpb.flip ?_
     exact (surjective_iff_surjective_pointsMap B S hS P₂.obj P₂.property T₂ a₂).1 hs₂
   refine globalFunctions_ext_of_surjective B S hS P₁ c₁ hsurj₁ ?_
   have h1 : (pullback.snd m i₂).hom ≫ i₂.hom = (pullback.fst m i₂).hom ≫ m.hom :=
-    congrArg (fun k : pullback m i₂ ⟶ P₂ => k.hom) (pullback.condition (f := m) (g := i₂)).symm
+    congrArg (fun k : Limits.pullback m i₂ ⟶ P₂ => k.hom) (pullback.condition (f := m) (g := i₂)).symm
   have hℓ : (a₁ ≫ (pullback.snd m i₂).hom) ≫ j'.right.unop.obj.hom =
       (a₁' ≫ (chartBaseChangeInclusion B S hS p₁ V).hom) ≫ a.hom := by
     have h2 : m.hom ≫ (chartBaseChangeInclusion B S hS p₂ V).hom =
@@ -289,3 +291,4 @@ theorem directImageSectionsToGlobalFunctions_algebraMap_eq {p : A₁ ⟶ X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

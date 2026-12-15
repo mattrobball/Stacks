@@ -74,7 +74,7 @@ namespace Module.Descent
 `Cc` — through `B` and directly.  Given their additivity and their agreement on pure tensors,
 the composite `g ∘ (Cc ⊗ θ)` is `h` read through
 `TensorProduct.AlgebraTensorModule.cancelBaseChange`. -/
-theorem lTensor_eq_of_cancellation
+theorem _root_.Stacks.Module.Descent.lTensor_eq_of_cancellation
     {A B Cc : Type*} [CommRing A] [CommRing B] [CommRing Cc] [Algebra A B] [Algebra B Cc]
     [Algebra A Cc] [IsScalarTower A B Cc]
     {P : Type*} [AddCommGroup P] [Module A P]
@@ -97,7 +97,7 @@ theorem lTensor_eq_of_cancellation
 /-- **Base change along a tower: the comparison at the composite is bijective.**  With the data
 of `Module.Descent.lTensor_eq_of_cancellation`, if `θ` and `g` are bijective then so is `h`,
 which is their composite read through a linear equivalence. -/
-theorem bijective_comp_of_cancellation
+theorem _root_.Stacks.Module.Descent.bijective_comp_of_cancellation
     {A B Cc : Type*} [CommRing A] [CommRing B] [CommRing Cc] [Algebra A B] [Algebra B Cc]
     [Algebra A Cc] [IsScalarTower A B Cc]
     {P : Type*} [AddCommGroup P] [Module A P]
@@ -110,7 +110,7 @@ theorem bijective_comp_of_cancellation
     (hgh : ∀ (c : Cc) (b : B) (p : P), g (c ⊗ₜ[B] θ (b ⊗ₜ[A] p)) = h ((b • c) ⊗ₜ[A] p)) :
     Function.Bijective h := by
   set κ := TensorProduct.AlgebraTensorModule.cancelBaseChange A B B Cc P with hκ
-  have key := lTensor_eq_of_cancellation θ g hgadd h hhadd hgh
+  have key := Stacks.Module.Descent.lTensor_eq_of_cancellation θ g hgadd h hhadd hgh
   have hLbij : Function.Bijective (θ.lTensor Cc) :=
     (TensorProduct.congr (LinearEquiv.refl B Cc) (LinearEquiv.ofBijective θ hθ)).bijective
   have hfun : (h : Cc ⊗[A] P → MT) = (g ∘ (θ.lTensor Cc)) ∘ κ.symm := by
@@ -122,7 +122,7 @@ theorem bijective_comp_of_cancellation
 /-- **The base change of `θ` to one member of the family is bijective.**  With the data of
 `Module.Descent.lTensor_eq_of_cancellation`, if `g` is injective and `h` bijective then
 `Cc ⊗ θ` is bijective. -/
-theorem lTensor_bijective_of_cancellation
+theorem _root_.Stacks.Module.Descent.lTensor_bijective_of_cancellation
     {A B Cc : Type*} [CommRing A] [CommRing B] [CommRing Cc] [Algebra A B] [Algebra B Cc]
     [Algebra A Cc] [IsScalarTower A B Cc]
     {P : Type*} [AddCommGroup P] [Module A P]
@@ -138,14 +138,14 @@ theorem lTensor_bijective_of_cancellation
   let κ : (Cc ⊗[B] (B ⊗[A] P)) ≃ₗ[B] (Cc ⊗[A] P) :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange A B B Cc P
   have key : ∀ x, g (θ.lTensor Cc x) = h (κ x) :=
-    lTensor_eq_of_cancellation θ g hgadd h hhadd hgh
+    Stacks.Module.Descent.lTensor_eq_of_cancellation θ g hgadd h hhadd hgh
   refine ⟨fun x y hxy => κ.injective (hh.1 ?_), fun y => ?_⟩
   · rw [← key, ← key, hxy]
   · obtain ⟨z, hz⟩ := hh.2 (g y)
     exact ⟨κ.symm z, hg (by rw [key, κ.apply_symm_apply, hz])⟩
 
 /-- **Base change to a finite product is bijective if it is bijective on each factor.** -/
-theorem lTensor_pi_bijective {R : Type*} [CommSemiring R] {ι : Type*} [Finite ι]
+theorem _root_.Stacks.Module.Descent.lTensor_pi_bijective {R : Type*} [CommSemiring R] {ι : Type*} [Finite ι]
     {Cs : ι → Type*} [∀ i, AddCommMonoid (Cs i)] [∀ i, Module R (Cs i)]
     {M N : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     (f : M →ₗ[R] N) (hf : ∀ i, Function.Bijective (f.lTensor (Cs i))) :
@@ -175,7 +175,7 @@ form a finite family of `B`-algebras, each an `A`-algebra compatibly, whose prod
 faithfully flat over `B`.  The maps `g i` and `h i` present the two ways of base-changing to
 `Cs i` — through `B` and directly — and agree on pure tensors by `hgh`.  Then `θ` is bijective
 as soon as each `h i` is bijective and each `g i` injective. -/
-theorem bijective_of_cancellation
+theorem _root_.Stacks.Module.Descent.bijective_of_cancellation
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     {ι : Type*} [Finite ι]
     {Cs : ι → Type*} [∀ i, CommRing (Cs i)] [∀ i, Algebra B (Cs i)] [∀ i, Algebra A (Cs i)]
@@ -194,8 +194,8 @@ theorem bijective_of_cancellation
       g i (c ⊗ₜ[B] θ (b ⊗ₜ[A] p)) = h i ((b • c) ⊗ₜ[A] p)) :
     Function.Bijective θ :=
   (Module.FaithfullyFlat.lTensor_bijective_iff_bijective B (∀ i, Cs i) θ).mp <|
-    lTensor_pi_bijective θ fun i =>
-      lTensor_bijective_of_cancellation θ (g i) (hgadd i) (hg i) (h i) (hhadd i) (hh i) (hgh i)
+    Stacks.Module.Descent.lTensor_pi_bijective θ fun i =>
+      Stacks.Module.Descent.lTensor_bijective_of_cancellation θ (g i) (hgadd i) (hg i) (h i) (hhadd i) (hh i) (hgh i)
 
 end Module.Descent
 

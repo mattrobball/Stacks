@@ -84,9 +84,10 @@ hypotheses; the module docstring of the file above records why and what its proo
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 open Stacks.Monoidal (PowerSystem)
 
 universe u
@@ -94,12 +95,14 @@ universe u
 attribute [local instance] Stacks.PullbackSheafTensor.monoidalModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
   (e : projectiveLineProj k ≅ D.subscheme) [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
 /-- **The successor comparison of the system on the curve is the canonical multiplication of
@@ -159,3 +162,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

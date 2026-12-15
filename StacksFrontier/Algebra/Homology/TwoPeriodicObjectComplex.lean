@@ -50,6 +50,7 @@ are discharged once.
 * [Stacks Project, Tag 02MX](https://stacks.math.columbia.edu/tag/02MX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -118,3 +119,4 @@ def twoPeriodicObjectComplexHomologyIsoOne :
 end CategoryTheory
 
 end
+end Stacks

@@ -37,7 +37,7 @@ a hypothesis.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -68,9 +68,9 @@ theorem isDerivedLimit_map_derivedPushforward
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ Rf.obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))) _ _ _ _ _ _
         (K ⋙ Rf) h (Rf.obj L) := by
   obtain ⟨p, δ, hT⟩ := hL
   have _ : PreservesLimitsOfSize.{0, 0} Rf :=

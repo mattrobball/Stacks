@@ -36,7 +36,7 @@ variable (s : FibredCategorySituation.{uD, vD, uC, vC, w})
   (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
     ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-      SimplicialObject.homotopyEquivalences (Type vC) f)
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 /-- **The sheafification of `V ↦ H_0(G(A_{•,V}))` is `π_!` of the sheafification of `G`.** Both
 are left adjoint to `π⁻¹` followed by the forgetful functor to presheaves. -/

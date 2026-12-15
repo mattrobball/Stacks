@@ -28,16 +28,18 @@ commutativity constraints.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -45,7 +47,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For `g : X' ⟶ X` and `A, A' ∈ D(𝒪_X)`, the two isomorphisms
 `Lg^*(A ⊗^L A') ≅ Lg^*A' ⊗^L Lg^*A` built from `smallEtaleDerivedPullbackTensorIso` and the
@@ -98,3 +100,4 @@ theorem affineChartwiseBaseChange_tensor_right (w : g' ≫ f = f' ≫ g)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

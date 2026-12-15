@@ -50,11 +50,13 @@ The source's functor `u` is `CategoryTheory.Over.map f` and its functor `v` is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The bounded category underlying a big smooth site has pullbacks. -/
 public instance schemeCutoff_hasPullbacks (B : BigSmoothSite.{u}) :
@@ -69,3 +71,4 @@ add_to_stacks 04HC "cocontinuity"
   CategoryTheory.GrothendieckTopology.instIsCocontinuousOverMapOver
 
 end AlgebraicGeometry
+end Stacks

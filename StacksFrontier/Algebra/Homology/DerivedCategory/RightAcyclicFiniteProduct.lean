@@ -54,11 +54,12 @@ it is one `eqToHom`, discharged immediately by `Pi.lift_comp_π`, and not a chai
 * [Stacks, Tag 015C](https://stacks.math.columbia.edu/tag/015C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -143,8 +144,8 @@ variable [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
 
 /-- **Right acyclicity transported along an isomorphism of functors.** -/
 theorem Functor.rightAcyclic_of_iso {F G : C ⥤ D} [F.Additive] [G.Additive]
-    [PreservesFiniteLimits F] (e : F ≅ G) (M : C) (hF : F.rightAcyclic M) :
-    G.rightAcyclic M := by
+    [PreservesFiniteLimits F] (e : F ≅ G) (M : C) (hF : (Functor.rightAcyclic F M)) :
+    (Functor.rightAcyclic G M) := by
   have : PreservesFiniteLimits G := preservesFiniteLimits_of_natIso e
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
   intro n hn
@@ -158,8 +159,8 @@ theorem Functor.rightAcyclic_of_sum_comp_id {ι : Type*} (s : Finset ι)
     (F : ι → (C ⥤ D)) [∀ i, (F i).Additive] [∀ i, PreservesFiniteLimits (F i)]
     (p : ∀ i, W ⟶ F i) (q : ∀ i, F i ⟶ W)
     (htot : ∑ i ∈ s, p i ≫ q i = 𝟙 W)
-    (M : C) (h : ∀ i ∈ s, (F i).rightAcyclic M) :
-    W.rightAcyclic M := by
+    (M : C) (h : ∀ i ∈ s, (Functor.rightAcyclic (F i) M)) :
+    (Functor.rightAcyclic W M) := by
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
   intro n hn
   exact Functor.isZero_rightDerived_obj_of_sum_comp_id s W F p q htot M n
@@ -172,8 +173,8 @@ acyclic at `M` as soon as every factor is.**  The splitting identity of the prod
 theorem Functor.rightAcyclic_of_isoPi {ι : Type*} [Finite ι]
     (W : C ⥤ D) [W.Additive] [PreservesFiniteLimits W]
     (F : ι → (C ⥤ D)) [∀ i, (F i).Additive] [∀ i, PreservesFiniteLimits (F i)]
-    [HasProduct F] (e : W ≅ ∏ᶜ F) (M : C) (h : ∀ i, (F i).rightAcyclic M) :
-    W.rightAcyclic M := by
+    [HasProduct F] (e : W ≅ ∏ᶜ F) (M : C) (h : ∀ i, (Functor.rightAcyclic (F i) M)) :
+    (Functor.rightAcyclic W M) := by
   classical
   have := Fintype.ofFinite ι
   refine Functor.rightAcyclic_of_sum_comp_id Finset.univ W F
@@ -194,3 +195,4 @@ end Acyclic
 end CategoryTheory
 
 end
+end Stacks

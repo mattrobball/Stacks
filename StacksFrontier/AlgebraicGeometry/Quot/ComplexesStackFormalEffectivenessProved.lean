@@ -29,6 +29,7 @@ surjective transition maps whose kernels are locally nilpotent, is effective ove
 * [Stacks Project, Tag 0DIQ](https://stacks.math.columbia.edu/tag/0DIQ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -39,11 +40,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory complexesCategory
 
@@ -53,7 +55,7 @@ variable {B : BigFppfSite.{u}}
 of `f : X ⟶ Y` is terminal over `S`, with `S` locally Noetherian, the functor
 `p : Complexes_{X/S} ⟶ (Sch/S)_fppf` is strongly formally effective. -/
 @[stacks 0DLM]
-theorem isStronglyFormallyEffective_complexes_proved {S : Scheme.{u}} {hS : B.Contains S}
+theorem isStronglyFormallyEffective_complexes_proved {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : ComplexesSituation B S hS) [_root_.AlgebraicGeometry.IsLocallyNoetherian S]
     (hY : IsTerminal D.Y) :
     IsStronglyFormallyEffective B S hS (complexesFunctor D)
@@ -64,3 +66,4 @@ theorem isStronglyFormallyEffective_complexes_proved {S : Scheme.{u}} {hS : B.Co
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

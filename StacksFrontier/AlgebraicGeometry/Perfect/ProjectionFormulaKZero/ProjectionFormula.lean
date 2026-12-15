@@ -50,25 +50,27 @@ Both sides are biadditive, so it suffices to take `α = [ℱ]` for a coherent `�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ParityEulerClass
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The product of `[P]` with a parity Euler class**: for a perfect object `P` and `M` with
 locally bounded coherent cohomology, `[P] · χ(M) = χ(P ⊗^𝐋 M)`. This is the dévissage of the
 parity Euler class along the exact functor `P ⊗^𝐋 -`, which commutes with direct sums. -/
-theorem perfectCoherentSMul_parityEulerClass [IsLocallyNoetherian Y]
+theorem perfectCoherentSMul_parityEulerClass [AlgebraicGeometry.IsLocallyNoetherian Y]
     (P : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory Y)
     (M : DerivedCategory Y.Modules) (hM : IsLocallyBoundedCoherent M) :
-    perfectCoherentSMul Y (Pretriangulated.K0.cls P) (parityEulerClass M) =
+    perfectCoherentSMul Y (CategoryTheory.Pretriangulated.K0.cls P) (parityEulerClass M) =
       parityEulerClass (((TorFormula.derivedTensor Y).obj P.obj).obj M) := by
   let : ((TorFormula.derivedTensor Y).obj P.obj).CommShift ℤ :=
     (derivedTensorStructureAtScheme Y).commShiftRight P.obj
@@ -91,27 +93,27 @@ theorem perfectCoherentSMul_parityEulerClass [IsLocallyNoetherian Y]
     perfectCoherentSMul_cls_mk P (parityObject M hM 1)]
   rfl
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The projection formula on generators**: `f_*([ℱ] · f^*[P]) = f_*[ℱ] · [P]` for a coherent
 `𝒪_X`-module `ℱ` and a perfect object `P` of `D(𝒪_Y)`. -/
-theorem properPushforward_perfectCoherentSMul_cls_mk (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [IsProper f]
+theorem properPushforward_perfectCoherentSMul_cls_mk (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (P : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory Y)
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
     ProperPushforwardKZero.properPushforward f (perfectCoherentSMul X
-        (RingedSpace.perfectPullbackKZero f.toLRSHom.toShHom (Pretriangulated.K0.cls P))
+        (RingedSpace.perfectPullbackKZero f.toLRSHom.toShHom (CategoryTheory.Pretriangulated.K0.cls P))
         (KZero.mk _ F)) =
-      perfectCoherentSMul Y (Pretriangulated.K0.cls P)
+      perfectCoherentSMul Y (CategoryTheory.Pretriangulated.K0.cls P)
         (ProperPushforwardKZero.properPushforward f (KZero.mk _ F)) := by
-  have hF : F.obj.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+  have hF : (Root.SheafOfModules.IsCoherent F.obj) := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   let LP : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X :=
     ⟨(Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         f.toLRSHom.toShHom).obj P.obj,
       RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback f.toLRSHom.toShHom P.obj
         P.property⟩
-  have hpull : RingedSpace.perfectPullbackKZero f.toLRSHom.toShHom (Pretriangulated.K0.cls P) =
-      Pretriangulated.K0.cls LP :=
+  have hpull : RingedSpace.perfectPullbackKZero f.toLRSHom.toShHom (CategoryTheory.Pretriangulated.K0.cls P) =
+      CategoryTheory.Pretriangulated.K0.cls LP :=
     RingedSpace.perfectPullbackKZero_cls f.toLRSHom.toShHom P
   have hiso := Stacks.Cohomology.ProjectionFormulaPerfect.isIso_projectionFormulaMap_of_isPerfect
     f.toLRSHom.toShHom ((DerivedCategory.singleFunctor X.Modules 0).obj F.obj) P.obj P.property
@@ -150,8 +152,8 @@ projection formula `Rf_*(ℱ ⊗^𝐋 Lf^*P) ≅ Rf_*ℱ ⊗^𝐋 P` of [Stacks,
 object `P` where it is [Stacks, Tag 0B54], read through the identification `f_*[ℱ] = [Rf_*ℱ]` of
 Remark 0FDL and the definition of the product in Remark 0FDK. -/
 @[stacks 0FDM]
-theorem properPushforward_perfectCoherentSMul_perfectPullbackKZero {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsProper f]
+theorem properPushforward_perfectCoherentSMul_perfectPullbackKZero {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (α : CoherentKZero X) (β : PerfectKZero Y) :
     ProperPushforwardKZero.properPushforward f
         (perfectCoherentSMul X (RingedSpace.perfectPullbackKZero f.toLRSHom.toShHom β) α) =
@@ -171,3 +173,4 @@ theorem properPushforward_perfectCoherentSMul_perfectPullbackKZero {X Y : Scheme
   exact DFunLike.congr_fun h₂ α
 
 end AlgebraicGeometry
+end Stacks

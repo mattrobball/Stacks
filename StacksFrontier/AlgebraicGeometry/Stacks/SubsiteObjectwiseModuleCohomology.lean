@@ -56,16 +56,18 @@ proof at the larger universe.
 * [Stacks Project, Tag 0GR0](https://stacks.math.columbia.edu/tag/0GR0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian
 open Stacks.Cohomology.BiggerSiteModules Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
   (τ : GrothendieckTopology B.Schemes) (P : ObjectProperty X)
 
@@ -75,7 +77,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 containing the site.** This is `AlgebraicGeometry.Stack.subsiteSliceCohomology_eq_zero` with the
 coefficients in `max v w t` rather than `max v w`; the proof is the same, the library's form of
 Stacks 0D6X having its coefficient universe free. -/
-theorem subsiteSliceCohomology_eq_zero_of_le (hp : p.IsFiberedInGroupoids)
+theorem subsiteSliceCohomology_eq_zero_of_le (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [P.ι.IsContinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
     (x : P.FullSubcategory)
     [HasSheafify ((subsiteTopology B S hS p τ P).over x) AddCommGrpCat.{max v w t}]
@@ -85,7 +87,7 @@ theorem subsiteSliceCohomology_eq_zero_of_le (hp : p.IsFiberedInGroupoids)
       (Over.post (X := x) P.ι)]
     (I : Sheaf ((associatedTopology B S hS p τ).over (P.ι.obj x)) AddCommGrpCat.{max v w t})
     [Injective I] (n : ℕ) :
-    haveI := Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
+    haveI := CategoryTheory.Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
       (associatedTopology B S hS p τ) P.ι x
     ∀ a : Sheaf.H (((Over.post (X := x) P.ι).sheafPushforwardContinuous
         AddCommGrpCat.{max v w t} ((subsiteTopology B S hS p τ P).over x)
@@ -95,8 +97,8 @@ theorem subsiteSliceCohomology_eq_zero_of_le (hp : p.IsFiberedInGroupoids)
   have : p.IsFibered := hp.isFibered
   have : HasPullbacks X :=
     @hasPullbacks_of_hasLimit_cospan _ _ fun {_ _ _} {f g} =>
-      p.hasPullback_of_forall_isStronglyCartesian hcart f g
-  have := Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
+      (CategoryTheory.Functor.hasPullback_of_forall_isStronglyCartesian p hcart f g)
+  have := CategoryTheory.Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
     (associatedTopology B S hS p τ) P.ι x
   intro a
   set J := (subsiteTopology B S hS p τ P).over x with hJ
@@ -149,7 +151,7 @@ the underlying abelian sheaves, by Stacks 03FD
 from acyclicity (`Stacks.Cohomology.BiggerSiteGlobal.sheafCohomologyIsoOfAcyclic`) for the slice
 functor, with the acyclicity supplied by Stacks 0D6X,
 `AlgebraicGeometry.Stack.subsiteSliceCohomology_eq_zero_of_le`. -/
-def subsiteSliceModuleCohomologyIso (hp : p.IsFiberedInGroupoids)
+def subsiteSliceModuleCohomologyIso (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [P.ι.IsContinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
     [P.ι.IsCocontinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
     (x : P.FullSubcategory)
@@ -161,7 +163,7 @@ def subsiteSliceModuleCohomologyIso (hp : p.IsFiberedInGroupoids)
           (subsiteSliceRing.{u, v, w, t} B S hS p τ P x O) q ≅
       moduleFunctorH.{t, w, max v w}
         ((associatedTopology B S hS p τ).over (P.ι.obj x)) O q :=
-  haveI := Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
+  haveI := CategoryTheory.Functor.isContinuous_overPost (subsiteTopology B S hS p τ P)
     (associatedTopology B S hS p τ) P.ι x
   haveI : HasSheafify ((subsiteTopology B S hS p τ P).over x) AddCommGrpCat.{max v w t} :=
     Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{max v w, w, t}
@@ -293,3 +295,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -76,15 +76,17 @@ moves its perfectness.  This is why the pulled-back triple lands in universe `u 
 * [Stacks Project, Tag 0F7V](https://stacks.math.columbia.edu/tag/0F7V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- An **affine chart** `(U, A, f, M^•)` for a triple `(X, D, M)` as in Situation 0F8S: an
 affine open `U ⊂ X` with coordinate ring `A = Γ(X, U)`, a nonzerodivisor `f ∈ A` cutting out
@@ -110,11 +112,11 @@ structure AffineChart (S : ComplexAndDivisorSituation.{u, d}) where
         HasDerivedCategory.standard _
       Nonempty
         (DerivedCategory.Q.obj
-          (((Scheme.Modules.restrictFunctor U.val.ι).mapHomologicalComplex
+          (((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj E) ≅
           DerivedCategory.Q.obj
-            (((tilde.functor Γ(S.X, U) ⋙
-              Scheme.Modules.restrictFunctor U.property.isoSpec.hom).mapHomologicalComplex
+            (((AlgebraicGeometry.tilde.functor Γ(S.X, U) ⋙
+              AlgebraicGeometry.Scheme.Modules.restrictFunctor U.property.isoSpec.hom).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj complex.toCochainComplex))
 
 namespace AffineChart
@@ -216,7 +218,7 @@ theorem isGoodTriple_of_isEmpty_supportSet (S : ComplexAndDivisorSituation.{u, d
 formed in the standard model of the derived category of `𝒪_Y`-modules.  The object `M` is first
 carried from the situation's own model to the standard one by the canonical equivalence of two
 localizations at the quasi-isomorphisms. -/
-def derivedPullbackObject (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}}
+def derivedPullbackObject (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}}
     (h : Y ⟶ S.X) : DerivedCategory (OXMod.{u, u} Y.toRingedSpace) :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       h.toLRSHom.toShHom).obj
@@ -233,7 +235,7 @@ carried from the situation's model of the derived category to the standard one b
 preserved by derived pullback. -/
 @[sga "6 I 4.19.1" "a), special case", sga "6 IV 2.7" "2.7 a), special case"]
 theorem isPerfect_derivedPullbackObject (S : ComplexAndDivisorSituation.{u, d})
-    {Y : Scheme.{u}} (h : Y ⟶ S.X) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X) :
     RingedSpace.IsPerfect (X := Y.toRingedSpace) (S.derivedPullbackObject h) :=
   RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback h.toLRSHom.toShHom _
     (RingedSpace.KFlatDerivedPullback.isPerfect_uniqFunctor_obj
@@ -242,7 +244,7 @@ theorem isPerfect_derivedPullbackObject (S : ComplexAndDivisorSituation.{u, d})
 
 /-- The triple `(Y, h⁻¹D, Lh^*M)` pulled back along a morphism `h : Y ⟶ X` for which the
 pullback `h⁻¹D` of the effective Cartier divisor is defined. -/
-def pullback (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h : Y ⟶ S.X)
+def pullback (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined h S.D) :
     ComplexAndDivisorSituation.{u, u + 1} where
   X := Y
@@ -254,20 +256,20 @@ def pullback (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h : Y ⟶
 
 /-- The scheme of the pulled-back triple is the source `Y` of `h`. -/
 @[simp]
-theorem pullback_X (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem pullback_X (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined h S.D) : (S.pullback h hD).X = Y :=
   rfl
 
 /-- The divisor of the pulled-back triple is the pullback `h⁻¹D` of the divisor. -/
 @[simp]
-theorem pullback_D (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem pullback_D (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined h S.D) :
     (S.pullback h hD).D = S.D.comap h :=
   rfl
 
 /-- The perfect object of the pulled-back triple is the derived pullback `Lh^*M`. -/
 @[simp]
-theorem pullback_M (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem pullback_M (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined h S.D) :
     (S.pullback h hD).M = S.derivedPullbackObject h :=
   rfl
@@ -275,3 +277,4 @@ theorem pullback_M (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

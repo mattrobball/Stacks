@@ -159,7 +159,7 @@ theorem restrictBase_topDegreeFunctorObjSelfIso_inv_eq :
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F').IsQuasicoherent)⟩).inv =
       (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map
-        (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+        (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
           (geometricFactorFormulaObjSelfIso Γ((V : Scheme), ⊤)
             ((S.restrictBase V).affineBaseOver)
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')).inv) :=
@@ -182,7 +182,7 @@ theorem restrictBase_topDegreeFunctor_map_eq {M N : ModuleCat.{u} Γ((V : Scheme
               F').IsQuasicoherent)⟩).map g =
       (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map
-        (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+        (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
                 (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).map
@@ -248,7 +248,7 @@ theorem topDegreeFunctorObjSelfIso_inv_comp_map_comp_cohomologyUpstairs
               (ModuleCat.of Γ(Y'', W) Γ(Y'', W)))) ≫
         (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
             Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map
-          (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+          (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
               ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
                     (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).map
@@ -262,11 +262,11 @@ theorem topDegreeFunctorObjSelfIso_inv_comp_map_comp_cohomologyUpstairs
                 (preimage_le_preimage_of_isPullback hsq hWV) F' S.d).inv) := rfl
   refine comp₃_congr (restrictBase_topDegreeFunctorObjSelfIso_inv_eq S F' (V := V))
     (restrictBase_topDegreeFunctor_map_eq S F' (V := V) ψ)
-    (hwritten.trans (eqToHom_comp_of_refl _ _)) ?_
+    (hwritten.trans (CategoryTheory.eqToHom_comp_of_refl _ _)) ?_
   exact map_comp₃_of_map_comp₅_eq
     (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
       Γ((((S.restrictBase V).affineBaseOver)).left, ⊤)))
-    ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d)
+    ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d)
     (restrictBase_geometricFactorFormulaObjSelfIso_inv_eq S F' (V := V)) _ _ _ _ hcoh
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange

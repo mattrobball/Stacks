@@ -95,7 +95,7 @@ attribute [local instance] Classical.decEq
 section SheafLevel
 
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
 open Stacks.SheafOfModules.TensorColimits
   (tensorCommIso tensorSheafificationIsoGeneral tensorLeft_preservesColimits)
 
@@ -141,9 +141,9 @@ end SheafLevel
 
 section Flat
 
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
 
 variable (X : RingedSite.{u, u, u}) (U : X.C)
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

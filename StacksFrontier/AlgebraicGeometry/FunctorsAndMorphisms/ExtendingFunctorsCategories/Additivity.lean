@@ -31,11 +31,13 @@ its finite submodules.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (A : Type u) [CommRing A]
 variable (B : Type w) [CommRing B]
@@ -53,3 +55,4 @@ instance fgFilteredColimitExtension_additive
   exact additive_of_finiteModuleRestriction A E.functor
 
 end ModuleCat
+end Stacks

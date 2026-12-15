@@ -44,6 +44,7 @@ The genus of a numerical type is determined by its numerical data and so is not 
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
@@ -129,3 +130,4 @@ public abbrev IsMinusTwoIndex (T : NumericalType) (i : Fin T.componentCount) : P
 end NumericalType
 
 end AlgebraicGeometry
+end Stacks

@@ -69,9 +69,10 @@ and invariance of the degree is [Stacks, Tag 0B59]
 * [Stacks Project, Tag 02G1](https://stacks.math.columbia.edu/tag/02G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 
 universe u
@@ -79,6 +80,7 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.ProjectiveLineCriterion
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHodge in
 /-- On the polynomial model `𝐏¹_k = Proj k[T₀, T₁]`, `dim_k Hⁿ(𝐏¹_k, Ωᵖ)` is `1` when `n = p` and
@@ -99,8 +101,8 @@ theorem finrank_cohomologyOverField_forms (k : Type u) [Field k] (p : ℕ) (hp :
 /-- **The sheaf of relative differentials of a morphism smooth of relative dimension one is
 invertible**: it is finite locally free of rank one (Tag 02G1), and a module of rank one is
 invertible (Tag 0B8M). -/
-instance isInvertible_relativeDifferentials {X S : Scheme.{u}} (f : X ⟶ S)
-    [SmoothOfRelativeDimension 1 f] :
+instance isInvertible_relativeDifferentials {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] :
     SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Scheme.Hom.relativeDifferentials f) :=
   have := Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials f
@@ -110,7 +112,7 @@ instance isInvertible_relativeDifferentials {X S : Scheme.{u}} (f : X ⟶ S)
 and `0` otherwise. -/
 theorem finrank_cohomologyOverField_unit_projToSpecCoeff (k : Type u) [Field k] (n : ℕ) :
     Module.finrank k (cohomologyOverField k (projToSpecCoeff k 1)
-      (SheafOfModules.unit (Proj (polyGrading k 1)).ringCatSheaf) n) = if n = 0 then 1 else 0 := by
+      (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading k 1)).ringCatSheaf) n) = if n = 0 then 1 else 0 := by
   rw [← finrank_cohomologyOverField_eq_of_iso k (projToSpecCoeff k 1)
     (Scheme.Hom.relativeDifferentialFormsZeroIso (projToSpecCoeff k 1)) n]
   exact finrank_cohomologyOverField_forms k 0 zero_le_one n
@@ -135,7 +137,7 @@ theorem finsum_neg_one_pow_mul_ite (p : ℕ) :
 /-- **The sheaf of differentials of `𝐏¹_k = Proj k[T₀, T₁]` over `k` has degree `-2`**:
 `H⁰(𝐏¹, Ω) = 0` and `H¹(𝐏¹, Ω) = k` by Tag 0FUK, while `H⁰(𝐏¹, 𝒪) = k` and `H¹(𝐏¹, 𝒪) = 0`. -/
 theorem invertibleCurveDegree_relativeDifferentials_projToSpecCoeff (k : Type u) [Field k]
-    (hdim : topologicalKrullDim (Proj (polyGrading k 1)) ≤ 1) :
+    (hdim : topologicalKrullDim (AlgebraicGeometry.Proj (polyGrading k 1)) ≤ 1) :
     haveI := Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff k 1
     haveI := Stacks.AlgebraicGeometry.ProjPolyChart.smoothOfRelativeDimension_projToSpecCoeff k 1
     invertibleCurveDegree k (projToSpecCoeff k 1) hdim
@@ -151,15 +153,15 @@ one over `k`, the degree of `Ω_{X'/k'}` over `k'` is the degree of `Ω_{X/k}` o
 differentials of `X'` are the inverse image of those of `X` (Tag 01V0), and the degree of an
 invertible module does not change under extension of the ground field (Tag 0B59). -/
 theorem invertibleCurveDegree_relativeDifferentials_baseChange (k k' : Type u) [Field k]
-    [Field k'] [Algebra k k'] {X' X : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ Spec (.of k')}
-    {f : X ⟶ Spec (.of k)} (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-    [IsProper f] [IsProper f'] [SmoothOfRelativeDimension 1 f] [SmoothOfRelativeDimension 1 f']
+    [Field k'] [Algebra k k'] {X' X : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ AlgebraicGeometry.Spec (.of k')}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of k)} (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper f'] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f']
     (hdim : topologicalKrullDim X ≤ 1) (hdim' : topologicalKrullDim X' ≤ 1) :
     invertibleCurveDegree k' f' hdim' (Scheme.Hom.relativeDifferentials f') =
       invertibleCurveDegree k f hdim (Scheme.Hom.relativeDifferentials f) := by
   have := Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback g' f' f _ h
   have : SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
-      ((Scheme.Modules.pullback g').obj (Scheme.Hom.relativeDifferentials f)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Scheme.Hom.relativeDifferentials f)) :=
     Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry g'.toLRSHom.toShHom _
       inferInstance
   rw [← invertibleCurveDegree_eq_of_iso k' f' hdim'
@@ -168,27 +170,27 @@ theorem invertibleCurveDegree_relativeDifferentials_baseChange (k k' : Type u) [
 
 /-- **The degree of the sheaf of differentials is invariant under isomorphism over the field.** -/
 theorem invertibleCurveDegree_relativeDifferentials_of_iso (k : Type u) [Field k]
-    {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)} {g : Y ⟶ Spec (.of k)} (e : X ⟶ Y) [IsIso e]
-    (w : e ≫ g = f) [IsProper f] [IsProper g] [SmoothOfRelativeDimension 1 f]
-    [SmoothOfRelativeDimension 1 g] (hdimX : topologicalKrullDim X ≤ 1)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)} {g : Y ⟶ AlgebraicGeometry.Spec (.of k)} (e : X ⟶ Y) [IsIso e]
+    (w : e ≫ g = f) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 g] (hdimX : topologicalKrullDim X ≤ 1)
     (hdimY : topologicalKrullDim Y ≤ 1) :
     invertibleCurveDegree k f hdimX (Scheme.Hom.relativeDifferentials f) =
       invertibleCurveDegree k g hdimY (Scheme.Hom.relativeDifferentials g) := by
-  have h : IsPullback e f g (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
-    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
+  have h : IsPullback e f g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
+    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
     exact IsPullback.of_horiz_isIso ⟨by rw [w, Category.comp_id]⟩
   exact invertibleCurveDegree_relativeDifferentials_baseChange k k h hdimY hdimX
 
 /-- **A scheme isomorphic over `k` to the projective line has differentials of degree `-2`.**
 If `X ≅ 𝐏¹_k` over `k`, then `deg Ω_{X/k} = -2`. -/
 theorem invertibleCurveDegree_relativeDifferentials_eq_neg_two_of_iso (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [SmoothOfRelativeDimension 1 f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (hdim : topologicalKrullDim X ≤ 1)
-    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :
+    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))) :
     invertibleCurveDegree k f hdim (Scheme.Hom.relativeDifferentials f) = -2 := by
   have := Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff k 1
   have := Stacks.AlgebraicGeometry.ProjPolyChart.smoothOfRelativeDimension_projToSpecCoeff k 1
-  let φ : X ⟶ Proj (polyGrading k 1) :=
+  let φ : X ⟶ AlgebraicGeometry.Proj (polyGrading k 1) :=
     e.hom.left ≫ (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison k 1).iso.hom
   have : IsIso φ := inferInstance
   have hw : φ ≫ projToSpecCoeff k 1 = f := by
@@ -197,16 +199,16 @@ theorem invertibleCurveDegree_relativeDifferentials_eq_neg_two_of_iso (k : Type 
     simp only [φ, Category.assoc]
     exact (congrArg (e.hom.left ≫ ·)
       (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison k 1).toBase).trans h2
-  have hdimP : topologicalKrullDim (Proj (polyGrading k 1)) ≤ 1 := by
-    rwa [← IsHomeomorph.topologicalKrullDim_eq φ (Scheme.homeoOfIso (asIso φ)).isHomeomorph]
+  have hdimP : topologicalKrullDim (AlgebraicGeometry.Proj (polyGrading k 1)) ≤ 1 := by
+    rwa [← IsHomeomorph.topologicalKrullDim_eq φ (AlgebraicGeometry.Scheme.homeoOfIso (asIso φ)).isHomeomorph]
   rw [invertibleCurveDegree_relativeDifferentials_of_iso k φ hw hdim hdimP]
   exact invertibleCurveDegree_relativeDifferentials_projToSpecCoeff k hdimP
 
 /-- **The sheaf of differentials of the projective line `𝐏¹_k` over `k` has degree `-2`.** -/
 theorem invertibleCurveDegree_relativeDifferentials_projectiveLine (k : Type u) [Field k]
-    (hdim : topologicalKrullDim (projectiveSpaceOver 1 (Spec (.of k))) ≤ 1) :
-    invertibleCurveDegree k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) hdim
-      (Scheme.Hom.relativeDifferentials (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) =
+    (hdim : topologicalKrullDim (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))) ≤ 1) :
+    invertibleCurveDegree k (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) hdim
+      (Scheme.Hom.relativeDifferentials (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))) =
       -2 :=
   invertibleCurveDegree_relativeDifferentials_eq_neg_two_of_iso k _ hdim (Iso.refl _)
 
@@ -214,17 +216,17 @@ theorem invertibleCurveDegree_relativeDifferentials_projectiveLine (k : Type u) 
 differentials of degree `-2`.** Let `X` be proper and smooth of relative dimension one over `k`
 and let `K/k` be a field extension with `X_K ≅ 𝐏¹_K` over `K`. Then `deg Ω_{X/k} = -2`. -/
 theorem invertibleCurveDegree_relativeDifferentials_eq_neg_two (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [SmoothOfRelativeDimension 1 f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (hdim : topologicalKrullDim X ≤ 1) (K : Type u) [Field K] [Algebra k K]
-    (e : Over.mk (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅
-      Over.mk (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K))) :
+    (e : Over.mk (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅
+      Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K))) :
     invertibleCurveDegree k f hdim (Scheme.Hom.relativeDifferentials f) = -2 := by
-  have h := IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  have : IsProper (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
-    MorphismProperty.of_isPullback (P := @IsProper) h inferInstance
-  have : SmoothOfRelativeDimension 1
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
-    (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback h inferInstance
+  have h := IsPullback.of_hasPullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  have : AlgebraicGeometry.IsProper (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) h inferInstance
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+    (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback h inferInstance
   have hdim' := (topologicalKrullDim_baseChange k K _ _ f h).trans_le hdim
   rw [← invertibleCurveDegree_relativeDifferentials_baseChange k K h hdim hdim']
   exact invertibleCurveDegree_relativeDifferentials_eq_neg_two_of_iso K _ hdim' e
@@ -233,11 +235,11 @@ theorem invertibleCurveDegree_relativeDifferentials_eq_neg_two (k : Type u) [Fie
 invertible modules of degrees `-2` and `2`.** Let `X` be a smooth proper curve over `k` and let
 `K/k` be a field extension with `X_K ≅ 𝐏¹_K` over `K`. Then `Ω_{X/k}` is an invertible module of
 degree `-2`, and its inverse is an invertible module of degree `2`. -/
-theorem exists_invertible_degree_neg_two_and_two (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] (K : Type u) [Field K]
+theorem exists_invertible_degree_neg_two_and_two (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] (K : Type u) [Field K]
     [Algebra k K]
-    (e : Over.mk (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅
-      Over.mk (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K))) :
+    (e : Over.mk (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅
+      Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K))) :
     (∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
       invertibleCurveDegree k f (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le L = -2) ∧
     (∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
@@ -255,3 +257,4 @@ theorem exists_invertible_degree_neg_two_and_two (k : Type u) [Field k] {X : Sch
 end AlgebraicGeometry.ProjectiveLineCriterion
 
 end
+end Stacks

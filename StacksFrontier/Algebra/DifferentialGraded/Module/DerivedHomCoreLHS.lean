@@ -59,9 +59,10 @@ set or a definition to be made reducible:
   equation belongs to.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u r
 
@@ -131,6 +132,7 @@ theorem endDerivedForgetGradedCohomologyIso_hom (M : (rightModuleCategory.{v} C)
 end DGCategory.RightModule
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe u'
 
@@ -207,7 +209,7 @@ theorem coreLHS_step1 (n : ℤ) (Y : HomotopyCategory A (ComplexShape.up ℤ)) :
                   ((yonedaHomotopyFunctor A).obj Y)) PUnit.unit n).hom := by
   rw [homologyMap_homDerivedLiftForgetIso_inv_app,
     DGCategory.RightModule.endDerivedForgetGradedCohomologyIso_hom]
-  exact comp_cancel_mid _ _ _
+  exact CategoryTheory.comp_cancel_mid _ _ _
     (((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map_comp _ _).symm.trans
       ((congrArg (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
           ((DGCategory.RightModule.derivedEvaluationForgetCompIso
@@ -217,3 +219,4 @@ theorem coreLHS_step1 (n : ℤ) (Y : HomotopyCategory A (ComplexShape.up ℤ)) :
 end CochainComplex
 
 end
+end Stacks

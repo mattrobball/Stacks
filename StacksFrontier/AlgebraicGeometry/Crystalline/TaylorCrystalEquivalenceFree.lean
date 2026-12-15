@@ -49,6 +49,7 @@ module documentation of
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,13 +59,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 attribute [local instance low] setIndexedDividedPowerPolynomialCommRing
   coefficientDividedPowerRingAlgebra setIndexedDividedPowerPolynomialAlgebra'
@@ -76,22 +78,22 @@ attribute [local implicit_reducible] coefficientDividedPowerRing
 section Free
 
 variable (A : Type u) [CommRing A] (W : Type u)
-  [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [Module (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))ᵐᵒᵖ
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)]
-  [IsCentralScalar (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [IsCentralScalar (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)]
-  {g : A →+* ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  {g : A →+* ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W)}
   (d : DividedPowerDerivation A
-    (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers))
   (p : ℕ)
 
@@ -116,9 +118,9 @@ ask for; the general statement's docstring says why that hypothesis cannot be dr
 theorem taylorCrystalsToPairs_isEquivalence_dividedPowerDifferentials [Finite W] :
     Functor.IsEquivalence
       (taylorCrystalsToPairs.{u, u, u, u, u} A
-        (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
         (dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowerRing
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
             (coefficientDividedPowerRing A) W).dividedPowers) d p
         (fun w ↦ dividedPowerDifferentialsBasis A W w) (dividedPowerDifferentialsBasis A W)
         fun _ ↦ rfl) :=
@@ -129,3 +131,4 @@ end Free
 end Crystalline
 
 end
+end Stacks

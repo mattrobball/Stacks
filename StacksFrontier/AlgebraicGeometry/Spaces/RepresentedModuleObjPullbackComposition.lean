@@ -118,15 +118,17 @@ assertion of 03LU, 070R or 04G2 itself.
 * [Stacks Project, Tag 04G2](https://stacks.math.columbia.edu/tag/04G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T₁ T₂ T₃ : BigFppfOver B S hS} (p : T₁ ⟶ T₂) (q : T₂ ⟶ T₃)
 
 /-- **The conjugate of the schemes-side composition comparison of pullbacks of sheaves of
@@ -143,7 +145,7 @@ theorem conjugateEquiv_smallEtalePullbackCompIso_representedScheme :
             (representedSchemeStructureMapRing B S hS q)).comp
           (SheafOfModules.pullbackPushforwardAdjunction.{u}
             (representedSchemeStructureMapRing B S hS p)))
-        (_root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso
+        (SmallEtale.smallEtalePullbackCompIso
           (associatedBigEtaleSite B) p.left q.left).hom =
       (representedSchemeModulePushforwardFactoredCompIso B S hS p q (p ≫ q) rfl).hom := by
   refine (Iso.inv_eq_inv
@@ -154,10 +156,10 @@ theorem conjugateEquiv_smallEtalePullbackCompIso_representedScheme :
           (representedSchemeStructureMapRing B S hS q)).comp
         (SheafOfModules.pullbackPushforwardAdjunction.{u}
           (representedSchemeStructureMapRing B S hS p)))
-      (_root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso
+      (SmallEtale.smallEtalePullbackCompIso
         (associatedBigEtaleSite B) p.left q.left))
     (representedSchemeModulePushforwardFactoredCompIso B S hS p q (p ≫ q) rfl)).mp ?_
-  have key := _root_.AlgebraicGeometry.SmallEtale.conjugateEquiv_smallEtalePullbackCompIso_inv
+  have key := SmallEtale.conjugateEquiv_smallEtalePullbackCompIso_inv
     (associatedBigEtaleSite B) p.left q.left
   exact key.trans rfl
 
@@ -238,7 +240,7 @@ theorem representedModuleObjPullbackIso_comp
             ((SheafOfModules.pullback.{u}
               (representedSchemeStructureMapRing B S hS q)).obj M)).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS T₁).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso
+            ((SmallEtale.smallEtalePullbackCompIso
               (associatedBigEtaleSite B) p.left q.left).hom.app M) =
       (modulePullbackCompIso B S hS (representedSpaceMap B S hS p)
             (representedSpaceMap B S hS q)).hom.app
@@ -270,7 +272,7 @@ theorem representedModuleObjPullbackIso_comp
     (representedSchemeModulePushforwardFactoredCompIso B S hS p q (p ≫ q) rfl)
     (modulePullbackCompIso B S hS (representedSpaceMap B S hS p)
       (representedSpaceMap B S hS q))
-    (_root_.AlgebraicGeometry.SmallEtale.smallEtalePullbackCompIso
+    (SmallEtale.smallEtalePullbackCompIso
       (associatedBigEtaleSite B) p.left q.left)
     (conjugateEquiv_modulePullbackCompIso_representedSpaceMap B S hS p q)
     (conjugateEquiv_smallEtalePullbackCompIso_representedScheme B S hS p q)
@@ -287,16 +289,16 @@ theorem representedAssociatedModulePullbackIso_comp
     (modulePullback B S hS (representedSpaceMap B S hS p)).map
           (representedAssociatedModulePullbackIso B S hS q hq 𝓕).hom ≫
         (representedAssociatedModulePullbackIso B S hS p hp
-          ((Scheme.Modules.pullback (B.inclusion.map q.left)).obj 𝓕)).hom ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map q.left)).obj 𝓕)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T₁).functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T₁) T₁.left.property).map
-            ((Scheme.Modules.pullbackComp (B.inclusion.map p.left)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map p.left)
               (B.inclusion.map q.left)).hom.app 𝓕)) =
       (modulePullbackCompIso B S hS (representedSpaceMap B S hS p)
             (representedSpaceMap B S hS q)).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T₃).functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T₃) T₃.left.property).obj 𝓕)) ≫
         (representedAssociatedModulePullbackIso B S hS (p ≫ q) hpq 𝓕).hom :=
   representedAssociatedModulePullbackIso_comp_of_objComp B S hS p q hp hq hpq 𝓕
@@ -307,3 +309,4 @@ end Law
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -67,15 +67,18 @@ rather than `Functor.LaxMonoidal` because the comparison morphisms are isomorphi
 braided structure needs them to be.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Functor
+open _root_.CategoryTheory MonoidalCategory Category Functor
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Idempotents
+open scoped _root_.CategoryTheory.Idempotents
 
 namespace Karoubi
+open scoped _root_.CategoryTheory.Idempotents.Karoubi
 
 section Whiskering
 
@@ -83,28 +86,28 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
 /-- An intertwining morphism, tensored on the right with the identity of a formal direct factor,
 intertwines. -/
-theorem comm_whiskerRight {P Q : Karoubi C} {g : P.X ⟶ Q.X} (h : P.p ≫ g = g ≫ Q.p)
-    (R : Karoubi C) : (P ⊗ R).p ≫ (g ⊗ₘ 𝟙 R.X) = (g ⊗ₘ 𝟙 R.X) ≫ (Q ⊗ R).p :=
+theorem comm_whiskerRight {P Q : Idempotents.Karoubi C} {g : P.X ⟶ Q.X} (h : P.p ≫ g = g ≫ Q.p)
+    (R : Idempotents.Karoubi C) : (P ⊗ R).p ≫ (g ⊗ₘ 𝟙 R.X) = (g ⊗ₘ 𝟙 R.X) ≫ (Q ⊗ R).p :=
   comm_tensor h (by simp)
 
 /-- An intertwining morphism, tensored on the left with the identity of a formal direct factor,
 intertwines. -/
-theorem comm_whiskerLeft (R : Karoubi C) {P Q : Karoubi C} {g : P.X ⟶ Q.X}
+theorem comm_whiskerLeft (R : Idempotents.Karoubi C) {P Q : Idempotents.Karoubi C} {g : P.X ⟶ Q.X}
     (h : P.p ≫ g = g ≫ Q.p) :
     (R ⊗ P).p ≫ (𝟙 R.X ⊗ₘ g) = (𝟙 R.X ⊗ₘ g) ≫ (R ⊗ Q).p :=
   comm_tensor (by simp) h
 
 /-- Whiskering `ofComm g h` on the right by `R` is the morphism induced by `g ⊗ₘ 𝟙 R.X`. -/
-theorem ofComm_whiskerRight {P Q : Karoubi C} (g : P.X ⟶ Q.X) (h : P.p ≫ g = g ≫ Q.p)
-    (R : Karoubi C) : ofComm g h ▷ R = ofComm (g ⊗ₘ 𝟙 R.X) (comm_whiskerRight h R) := by
-  apply Karoubi.hom_ext
+theorem ofComm_whiskerRight {P Q : Idempotents.Karoubi C} (g : P.X ⟶ Q.X) (h : P.p ≫ g = g ≫ Q.p)
+    (R : Idempotents.Karoubi C) : ofComm g h ▷ R = ofComm (g ⊗ₘ 𝟙 R.X) (comm_whiskerRight h R) := by
+  apply Idempotents.Karoubi.hom_ext
   simp only [whiskerRight_f, ofComm_f, tensorObj_p, MonoidalCategory.tensorHom_comp_tensorHom,
     comp_id]
 
 /-- Whiskering `ofComm g h` on the left by `R` is the morphism induced by `𝟙 R.X ⊗ₘ g`. -/
-theorem ofComm_whiskerLeft (R : Karoubi C) {P Q : Karoubi C} (g : P.X ⟶ Q.X)
+theorem ofComm_whiskerLeft (R : Idempotents.Karoubi C) {P Q : Idempotents.Karoubi C} (g : P.X ⟶ Q.X)
     (h : P.p ≫ g = g ≫ Q.p) : R ◁ ofComm g h = ofComm (𝟙 R.X ⊗ₘ g) (comm_whiskerLeft R h) := by
-  apply Karoubi.hom_ext
+  apply Idempotents.Karoubi.hom_ext
   simp only [whiskerLeft_f, ofComm_f, tensorObj_p, MonoidalCategory.tensorHom_comp_tensorHom,
     comp_id]
 
@@ -116,7 +119,7 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 direct factor of `X` cut out by an idempotent `p` to the formal direct factor of `F.obj X` cut
 out by `F.map p`. -/
 @[sga "4 I 8.7.8"]
-abbrev mapFunctor (F : A ⥤ B) : Karoubi A ⥤ Karoubi B where
+abbrev mapFunctor (F : A ⥤ B) : Idempotents.Karoubi A ⥤ Idempotents.Karoubi B where
   obj P := ⟨F.obj P.X, F.map P.p, by rw [← F.map_comp, P.idem]⟩
   map {P Q} f := ⟨F.map f.f, by
     change F.map P.p ≫ F.map f.f ≫ F.map Q.p = F.map f.f
@@ -125,44 +128,44 @@ abbrev mapFunctor (F : A ⥤ B) : Karoubi A ⥤ Karoubi B where
 /-- `mapFunctor F` is the extension of `F` to the Karoubi envelopes constructed by Mathlib's
 `functorExtension₂`. -/
 theorem mapFunctor_eq_functorExtension₂ (F : A ⥤ B) :
-    mapFunctor F = (functorExtension₂ A B).obj F :=
+    mapFunctor F = (Idempotents.functorExtension₂ A B).obj F :=
   rfl
 
 /-- `mapFunctor F` does not change the underlying object. -/
-@[simp] theorem mapFunctor_obj_X (F : A ⥤ B) (P : Karoubi A) :
+@[simp] theorem mapFunctor_obj_X (F : A ⥤ B) (P : Idempotents.Karoubi A) :
     ((mapFunctor F).obj P).X = F.obj P.X :=
   rfl
 
 /-- `mapFunctor F` applies `F` to the idempotent cutting out a formal direct factor. -/
-@[simp] theorem mapFunctor_obj_p (F : A ⥤ B) (P : Karoubi A) :
+@[simp] theorem mapFunctor_obj_p (F : A ⥤ B) (P : Idempotents.Karoubi A) :
     ((mapFunctor F).obj P).p = F.map P.p :=
   rfl
 
 /-- `mapFunctor F` applies `F` to the underlying morphism. -/
-@[simp] theorem mapFunctor_map_f (F : A ⥤ B) {P Q : Karoubi A} (f : P ⟶ Q) :
+@[simp] theorem mapFunctor_map_f (F : A ⥤ B) {P Q : Idempotents.Karoubi A} (f : P ⟶ Q) :
     ((mapFunctor F).map f).f = F.map f.f :=
   rfl
 
 /-- The image under `F` of a morphism intertwining two idempotents intertwines their images. -/
-theorem comm_map (F : A ⥤ B) {P Q : Karoubi A} {g : P.X ⟶ Q.X} (h : P.p ≫ g = g ≫ Q.p) :
+theorem comm_map (F : A ⥤ B) {P Q : Idempotents.Karoubi A} {g : P.X ⟶ Q.X} (h : P.p ≫ g = g ≫ Q.p) :
     ((mapFunctor F).obj P).p ≫ F.map g = F.map g ≫ ((mapFunctor F).obj Q).p := by
   change F.map P.p ≫ F.map g = F.map g ≫ F.map Q.p
   rw [← F.map_comp, h, F.map_comp]
 
 /-- `mapFunctor F` sends the morphism of formal direct factors induced by an intertwining
 morphism `g` to the one induced by `F.map g`. -/
-theorem mapFunctor_map_ofComm (F : A ⥤ B) {P Q : Karoubi A} (g : P.X ⟶ Q.X)
+theorem mapFunctor_map_ofComm (F : A ⥤ B) {P Q : Idempotents.Karoubi A} (g : P.X ⟶ Q.X)
     (h : P.p ≫ g = g ≫ Q.p) :
     (mapFunctor F).map (ofComm g h) = ofComm (F.map g) (comm_map F h) := by
-  apply Karoubi.hom_ext
+  apply Idempotents.Karoubi.hom_ext
   change F.map (P.p ≫ g) = F.map P.p ≫ F.map g
   rw [F.map_comp]
 
 /-- `mapFunctor F` extends `F`: on the formal direct factors cut out by identities it is `F`, up
 to the isomorphism identifying `F.map (𝟙 X)` with `𝟙 (F.obj X)`. -/
-def toKaroubiCompMapFunctorIso (F : A ⥤ B) : toKaroubi A ⋙ mapFunctor F ≅ F ⋙ toKaroubi B :=
+def toKaroubiCompMapFunctorIso (F : A ⥤ B) : Idempotents.toKaroubi A ⋙ mapFunctor F ≅ F ⋙ Idempotents.toKaroubi B :=
   NatIso.ofComponents (fun X => isoOfIso (Iso.refl (F.obj X)) (by simp))
-    (fun f => by apply Karoubi.hom_ext; simp [ofComm_f])
+    (fun f => by apply Idempotents.Karoubi.hom_ext; simp [ofComm_f])
 
 section Monoidal
 
@@ -170,14 +173,14 @@ variable [MonoidalCategory A] [MonoidalCategory B] (F : A ⥤ B) [F.Monoidal]
 
 /-- The unit comparison morphism of `F` intertwines the idempotents of the units. -/
 theorem comm_mapε :
-    (𝟙_ (Karoubi B)).p ≫ LaxMonoidal.ε F =
-      LaxMonoidal.ε F ≫ ((mapFunctor F).obj (𝟙_ (Karoubi A))).p := by
+    (𝟙_ (Idempotents.Karoubi B)).p ≫ LaxMonoidal.ε F =
+      LaxMonoidal.ε F ≫ ((mapFunctor F).obj (𝟙_ (Idempotents.Karoubi A))).p := by
   change 𝟙 (𝟙_ B) ≫ LaxMonoidal.ε F = LaxMonoidal.ε F ≫ F.map (𝟙 (𝟙_ A))
   rw [id_comp, F.map_id, comp_id]
 
 /-- The tensor comparison morphism of `F` intertwines the tensor products of the idempotents;
 this is the naturality of `LaxMonoidal.μ F`, applied to the idempotents. -/
-theorem comm_mapμ (P Q : Karoubi A) :
+theorem comm_mapμ (P Q : Idempotents.Karoubi A) :
     ((mapFunctor F).obj P ⊗ (mapFunctor F).obj Q).p ≫ LaxMonoidal.μ F P.X Q.X =
       LaxMonoidal.μ F P.X Q.X ≫ ((mapFunctor F).obj (P ⊗ Q)).p := by
   change (F.map P.p ⊗ₘ F.map Q.p) ≫ LaxMonoidal.μ F P.X Q.X =
@@ -186,12 +189,12 @@ theorem comm_mapμ (P Q : Karoubi A) :
 
 /-- The unit comparison isomorphism of `mapFunctor F`: that of `F`, cut down by the idempotents
 of the units, which are identities. -/
-def mapεIso : 𝟙_ (Karoubi B) ≅ (mapFunctor F).obj (𝟙_ (Karoubi A)) :=
+def mapεIso : 𝟙_ (Idempotents.Karoubi B) ≅ (mapFunctor F).obj (𝟙_ (Idempotents.Karoubi A)) :=
   isoOfIso (Monoidal.εIso F) (comm_mapε F)
 
 /-- The tensor comparison isomorphism of `mapFunctor F`: that of `F`, cut down by the
 idempotents. -/
-def mapμIso (P Q : Karoubi A) :
+def mapμIso (P Q : Idempotents.Karoubi A) :
     (mapFunctor F).obj P ⊗ (mapFunctor F).obj Q ≅ (mapFunctor F).obj (P ⊗ Q) :=
   isoOfIso (Monoidal.μIso F P.X Q.X) (comm_mapμ F P Q)
 
@@ -200,7 +203,7 @@ theorem mapεIso_hom : (mapεIso F).hom = ofComm (LaxMonoidal.ε F) (comm_mapε 
   rfl
 
 /-- `mapμIso F P Q` is induced by the tensor comparison morphism of `F`. -/
-theorem mapμIso_hom (P Q : Karoubi A) :
+theorem mapμIso_hom (P Q : Idempotents.Karoubi A) :
     (mapμIso F P Q).hom = ofComm (LaxMonoidal.μ F P.X Q.X) (comm_mapμ F P Q) :=
   rfl
 
@@ -250,7 +253,7 @@ theorem mapFunctor_ε : LaxMonoidal.ε (mapFunctor F) = (mapεIso F).hom :=
   rfl
 
 /-- The tensor comparison morphism of `mapFunctor F` is `mapμIso F`. -/
-theorem mapFunctor_μ (P Q : Karoubi A) :
+theorem mapFunctor_μ (P Q : Idempotents.Karoubi A) :
     LaxMonoidal.μ (mapFunctor F) P Q = (mapμIso F P Q).hom :=
   rfl
 
@@ -259,10 +262,10 @@ extends `F` as a monoidal functor. -/
 instance toKaroubiCompMapFunctorIso_isMonoidal :
     NatTrans.IsMonoidal (toKaroubiCompMapFunctorIso F).hom where
   unit := by
-    apply Karoubi.hom_ext
+    apply Idempotents.Karoubi.hom_ext
     simp [toKaroubiCompMapFunctorIso, ofComm_f, mapFunctor_ε, mapεIso_hom]
   tensor X Y := by
-    apply Karoubi.hom_ext
+    apply Idempotents.Karoubi.hom_ext
     simp [toKaroubiCompMapFunctorIso, ofComm_f, mapFunctor_μ, mapμIso_hom]
 
 end Monoidal
@@ -294,3 +297,4 @@ end Karoubi
 end CategoryTheory.Idempotents
 
 end
+end Stacks

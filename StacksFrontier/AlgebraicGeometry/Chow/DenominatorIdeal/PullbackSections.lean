@@ -38,11 +38,13 @@ neither the sections nor the function between them.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
 
@@ -85,3 +87,4 @@ theorem exists_pullback_fst_eq_iff {M N P : SheafOfModules.{u} R} (f : M ⟶ P) 
     (ConcreteCategory.congr_hom (hpb.lift_fst _ _ hsq) 1).trans (one_smul _ a)⟩
 
 end SheafOfModules
+end Stacks

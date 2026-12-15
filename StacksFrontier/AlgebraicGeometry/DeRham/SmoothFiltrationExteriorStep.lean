@@ -105,7 +105,7 @@ descent of `relativeDifferentialsMap ≫ exteriorGenerator`, and
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -118,28 +118,28 @@ transitivity sequence `0 ⟶ f^*Ω_{Y/S} ⟶ Ω_{X/S} ⟶ Ω_{X/Y} ⟶ 0`. Its e
 `⋀^k(f^*Ω_{Y/S})` are the sheaves whose images in `Ω^n_{X/S}` cut out the filtration of
 [Stacks, Section 0FMK]. -/
 abbrev pulledBackDifferentialsAlgebras :
-    _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier)
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁ :=
-  _root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-    (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁ :=
+  SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁
 
 /-- **The comparison `f^*(⋀^nΩ_{Y/S}) ≅ ⋀^n(f^*Ω_{Y/S})` of [Stacks, Tag 01CI]** at the
 relative differentials of `g`, in degree `n`. It is given a name of its own because the
 statements below mention it inside the goals that identify the two filtrations, where the
 inlined comparison is large enough to exhaust the default heartbeat budget in `whnf`. -/
 def pulledBackFormsIso (n : ℕ) :
-    (Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (n : ℤ)) ≅
+    (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (n : ℤ)) ≅
       (pulledBackDifferentialsAlgebras f g).exteriorPower n :=
   (Stacks.PullbackExteriorAlgebra.exteriorAlgebraPullbackIso f.toLRSHom.toShHom
-    (Scheme.Hom.relativeDifferentialFormsAlgebra g)
-    (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials g))
-    (Scheme.Modules.exteriorAlgebra
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials g)))
-    (Scheme.Modules.exteriorGenerator
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials g)))
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Scheme.Hom.relativeDifferentials g))
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)).app (n : ℤ)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra g)
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))
+    (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)))
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)).app (n : ℤ)
 
 /-- **The factorization of the de Rham pullback map through the exterior powers of
 `f^*Ω_{Y/S}`**: the comparison `f^{-1}Ω^n_{Y/S} ⟶ f^*Ω^n_{Y/S}` of
@@ -157,7 +157,7 @@ def pulledBackFormsComparison (n : ℕ) :
           (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).obj
         ((pulledBackDifferentialsAlgebras f g).exteriorPower n) :=
   Stacks.DeRhamDirectImage.relativeInverseImageToPullback f g
-      (Scheme.Hom.relativeDifferentialForms g (n : ℤ)) ≫
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (n : ℤ)) ≫
     (_root_.SheafOfModules.restrictScalars.{u}
       (AlgebraicGeometry.SheafOfModules.underlyingRingHom
         (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).map
@@ -169,11 +169,11 @@ sequence.** Both are the unique unital homomorphism `⋀(f^*Ω_{Y/S}) ⟶ ⋀(Ω
 canonical map `f^*Ω_{Y/S} ⟶ Ω_{X/S}` on differentials, and both are spelled as that universal
 descent, so they agree by definition. -/
 theorem relativeDifferentialFormsComparison_eq_exteriorMap :
-    Scheme.Hom.relativeDifferentialFormsComparison f g (f ≫ g) (𝟙 S)
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsComparison f g (f ≫ g) (𝟙 S)
         (Category.comp_id (f ≫ g)).symm =
       (pulledBackDifferentialsAlgebras f g).exterior_isExteriorAlgebra.map
-        (Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
-        (Scheme.Hom.relativeDifferentialsShortComplex f g).f :=
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f :=
   rfl
 
 /-- **The degree-`n` component of the de Rham pullback map factors through `⋀^n(f^*Ω_{Y/S})`,
@@ -195,20 +195,20 @@ theorem deRhamPullbackChain_f_eq_pulledBackFormsComparison_comp (n : ℕ) :
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom
             (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).map
           (((pulledBackDifferentialsAlgebras f g).exterior_isExteriorAlgebra.map
-            (Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
-            (Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (n : ℤ)) := by
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (n : ℤ)) := by
   refine Eq.trans (Stacks.DeRhamPullback.deRhamPullbackChain_f_exteriorPowerPullback f g n) ?_
   refine Eq.trans (congrArg
     (fun t => Stacks.DeRhamDirectImage.relativeInverseImageToPullback f g
-      (Scheme.Hom.relativeDifferentialForms g (n : ℤ)) ≫ t)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (n : ℤ)) ≫ t)
     (_root_.CategoryTheory.Functor.map_comp
       (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom
           (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g))))
       (pulledBackFormsIso f g n).hom
       (((pulledBackDifferentialsAlgebras f g).exterior_isExteriorAlgebra.map
-        (Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
-        (Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (n : ℤ)))) ?_
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (n : ℤ)))) ?_
   exact (Category.assoc _ _ _).symm
 
 /-! The abelian structures of the two categories of sheaves of modules, named rather than
@@ -232,39 +232,39 @@ theorem mapSubobjects_wedgeFiltrationStep_eq_exteriorFiltration
     (hepi : Epi (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
         (pulledBackFormsComparison f g k)).app
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (f ≫ g)))).X (m - k)) ≫
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).X (m - k)) ≫
       Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf) X.sheaf
         (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
         ((pulledBackDifferentialsAlgebras f g).exteriorPower k)
-        ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower (m - k)))) :
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower (m - k)))) :
     (mapSubobjects (HomologicalComplex.eval _ (ComplexShape.up ℤ) (m : ℤ))
           (AlgebraicGeometry.SheafOfModules.deRhamComplexInt
-            (Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (f ≫ g))))).obj
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))).obj
         (AlgebraicGeometry.SheafOfModules.wedgeFiltrationStep
-          (Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
           (pulledBackDeRhamComplex f g)
           (Stacks.DeRhamPullback.deRhamPullbackChain f g) (k : ℤ)) =
       (_root_.CategoryTheory.Subobject.map
             ((AlgebraicGeometry.SheafOfModules.deRhamComplex
-                (Scheme.Hom.deRhamAlgebras (f ≫ g))
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
                 (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                  (Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
+                  (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
               ComplexShape.embeddingUpNat (i := m) (i' := (m : ℤ)) rfl).inv).obj
         ((AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction
-            (Scheme.Hom.deRhamAlgebras (f ≫ g)) m).obj
-          (Scheme.Hom.relativeDifferentialsExteriorFiltration f g m k)) :=
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)) m).obj
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g m k)) :=
   AlgebraicGeometry.SheafOfModules.mapSubobjects_wedgeFiltrationStep_eq_exteriorImageFiltration
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
     (pulledBackDifferentialsAlgebras f g)
-    (Scheme.Hom.relativeDifferentialsShortComplex f g).f
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f
     (pulledBackDeRhamComplex f g) (Stacks.DeRhamPullback.deRhamPullbackChain f g)
     (pulledBackFormsComparison f g) (deRhamPullbackChain_f_eq_pulledBackFormsComparison_comp f g)
     k m hk0 hk hepi

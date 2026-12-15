@@ -107,9 +107,9 @@ second spelling causes.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -162,11 +162,11 @@ theorem isZero_of_forall_hom_koszulObject_empty_eq_zero (f : Fin 0 → A)
   let P := DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
     (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)
   let Z : P.FullSubcategory := ⟨M, hM⟩
-  let N := (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj Z
+  let N := (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj Z
   have hcounit :=
     AlgebraicGeometry.isIso_derivedTildeQuasicoherentAdjunction_counit_app (CommRingCat.of A) Z
-  let eZ : P.ι.obj ((derivedTilde (CommRingCat.of A)).obj N) ≅ Z.obj :=
-    P.ι.mapIso (asIso ((derivedTildeQuasicoherentAdjunction (CommRingCat.of A)).counit.app Z))
+  let eZ : P.ι.obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj N) ≅ Z.obj :=
+    P.ι.mapIso (asIso ((AlgebraicGeometry.derivedTildeQuasicoherentAdjunction (CommRingCat.of A)).counit.app Z))
   have hN : ∀ (n : ℤ) (g : (Stacks.Koszul.Truncation.derivedKoszul f)⟦n⟧ ⟶ N), g = 0 :=
     fun n g => AlgebraicGeometry.hom_eq_zero_of_hom_mapHomologicalComplex_eq_zero
       (CommRingCat.of A) ((Koszul.seqComplex f).extend ComplexShape.embeddingDownNat) N Z eZ n
@@ -261,8 +261,8 @@ It is the base case of the induction of [Stacks, Tag 09IS], in the shape the ind
 `Stacks.Duality.OpenImmersion.isWeakTriangulatedGenerator_biprod_of_openImmersion` takes its
 hypothesis `hP`. -/
 theorem isWeakTriangulatedGenerator_structureSheaf :
-    (ObjectProperty.singleton
-      (structureSheafQuasiCoherent (A := A))).IsWeakTriangulatedGenerator := by
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+      (structureSheafQuasiCoherent (A := A)))) := by
   have : (derivedQuasiCoherent.{u, u} (Spec (CommRingCat.of A))).IsStableUnderShift ℤ :=
     DerivedCategoryB.derivedCategoryB_isStableUnderShift _
       (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre
@@ -270,8 +270,8 @@ theorem isWeakTriangulatedGenerator_structureSheaf :
   exact fun E hE =>
     isZero_of_isZero_ι_obj _ E
       (isZero_of_forall_hom_structureSheaf_eq_zero E.obj E.property fun n g =>
-        (Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff _ _).1
-          (rightOrthogonal_shiftClosure_singleton_ι _ hE) () n g)
+        (CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff _ _).1
+          (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_ι _ hE) () n g)
 
 end Affine
 

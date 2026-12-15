@@ -40,12 +40,12 @@ universe w v v' u u'
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
 /-- The image of a representative of a strict pro-morphism under a functor. -/
-def StrictProHomRep.map (F : C ⥤ D) {X Y : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y) :
+def StrictProHomRep.map (F : C ⥤ D) {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y) :
     StrictProHomRep (X ⋙ F) (Y ⋙ F) :=
   ⟨f.shift, Functor.whiskerRight f.hom F⟩
 
 /-- If `g ∘ f` is equivalent to the identity, so is its image under a functor. -/
-theorem StrictProHomRep.comp_map_equivalent_id (F : C ⥤ D) {X Y : Functor ℕᵒᵖ C}
+theorem StrictProHomRep.comp_map_equivalent_id (F : C ⥤ D) {X Y : CategoryTheory.Functor ℕᵒᵖ C}
     (f : StrictProHomRep X Y) (g : StrictProHomRep Y X)
     (h : (f.comp g).Equivalent (StrictProHomRep.id X)) :
     ((f.map F).comp (g.map F)).Equivalent (StrictProHomRep.id (X ⋙ F)) := by
@@ -57,7 +57,7 @@ theorem StrictProHomRep.comp_map_equivalent_id (F : C ⥤ D) {X Y : Functor ℕ�
   simpa only [Functor.map_comp, Functor.map_id, Category.comp_id] using this
 
 /-- **A functor preserves isomorphism in the strict pro-category.** -/
-theorem nonempty_iso_proObj_comp (F : C ⥤ D) {X Y : Functor ℕᵒᵖ C}
+theorem nonempty_iso_proObj_comp (F : C ⥤ D) {X Y : CategoryTheory.Functor ℕᵒᵖ C}
     (h : Nonempty (proObj X ≅ proObj Y)) : Nonempty (proObj (X ⋙ F) ≅ proObj (Y ⋙ F)) := by
   obtain ⟨f, g, hfg, hgf⟩ := nonempty_iso_iff_exists_rep.1 h
   exact nonempty_iso_iff_exists_rep.2 ⟨f.map F, g.map F,
@@ -65,7 +65,7 @@ theorem nonempty_iso_proObj_comp (F : C ⥤ D) {X Y : Functor ℕᵒᵖ C}
     StrictProHomRep.comp_map_equivalent_id F g f hgf⟩
 
 /-- **Isomorphic inverse sequences are isomorphic in the strict pro-category.** -/
-theorem nonempty_iso_proObj_of_iso {X Y : Functor ℕᵒᵖ C} (e : X ≅ Y) :
+theorem nonempty_iso_proObj_of_iso {X Y : CategoryTheory.Functor ℕᵒᵖ C} (e : X ≅ Y) :
     Nonempty (proObj X ≅ proObj Y) := by
   have := isIso_proHom_of_hasUniformInverses e.hom
     (CategoryTheory.InverseSequence.HasUniformInverses.of_isIso e.hom)
@@ -73,7 +73,7 @@ theorem nonempty_iso_proObj_of_iso {X Y : Functor ℕᵒᵖ C} (e : X ≅ Y) :
 
 namespace UniformityII
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 variable {A : Type u} [CommRing A] [HasDerivedCategory.{w} (ModuleCat.{u} A)]
 
@@ -121,16 +121,16 @@ theorem not_nonempty_iso_proObj_derived_monomial {r : ℕ}
     [HasDerivedCategory.{w} (ModuleCat.{0} (MvPolynomial (Fin r) ℤ))] (hr : 2 ≤ r) :
     ¬ Nonempty
       (proObj (AdicCompletionTor.idealPowerQuotientModuleSystem
-          (Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ))) ⋙
+          (Ideal.span (Set.range fun i : Fin r => (_root_.MvPolynomial.X i : MvPolynomial (Fin r) ℤ))) ⋙
           DerivedCategory.singleFunctor (ModuleCat.{0} (MvPolynomial (Fin r) ℤ)) 0) ≅
-        proObj (Koszul.powDerivedSystem fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ))) := by
+        proObj (Koszul.powDerivedSystem fun i : Fin r => (_root_.MvPolynomial.X i : MvPolynomial (Fin r) ℤ))) := by
   intro h
   have h₀ := nonempty_iso_proObj_comp (DerivedCategory.homologyFunctor _ 0) h
   obtain ⟨e₀⟩ := h₀
   obtain ⟨e₁⟩ := nonempty_iso_proObj_of_iso (homologyZeroIdealPowerSystemIso
-    (Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ))))
+    (Ideal.span (Set.range fun i : Fin r => (_root_.MvPolynomial.X i : MvPolynomial (Fin r) ℤ))))
   obtain ⟨e₂⟩ := nonempty_iso_proObj_of_iso (homologyZeroKoszulSystemIso
-    (fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ)))
+    (fun i : Fin r => (_root_.MvPolynomial.X i : MvPolynomial (Fin r) ℤ)))
   exact not_nonempty_iso_proObj_monomial r hr ⟨e₁.symm ≪≫ e₀ ≪≫ e₂⟩
 
 end UniformityII

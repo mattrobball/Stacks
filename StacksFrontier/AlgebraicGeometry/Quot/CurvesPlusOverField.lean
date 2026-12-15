@@ -57,19 +57,21 @@ closed subspace of a proper family, hence finite by Stacks 0A4X.
 * [Stacks Project, Tag 0ACK](https://stacks.math.columbia.edu/tag/0ACK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `g` of schemes of the site is smooth, as a morphism of algebraic spaces, at the
 point of `|h_U|` corresponding to a point `x` of `U` exactly when `g` is smooth at `x`. -/
@@ -78,7 +80,7 @@ theorem isSmoothAt_yoneda_map_iff_smoothAt {U W : BigFppfOver B S hS} (g : U ⟶
     IsSmoothAt B S hS (yoneda.map g) ((pointsEquivScheme B S hS U).symm x) ↔
       InfinitesimalLifting.SmoothAt ((BigFppfOver.toScheme B S hS).map g) x := by
   have hmul := isMultiplicative_presheaf_etale B S hS
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj U)) := MorphismProperty.id_mem _ _
   refine ⟨fun h => ?_, fun h => ?_⟩
   · classical
@@ -113,7 +115,7 @@ theorem isSmoothAt_yoneda_map_iff_smoothAt {U W : BigFppfOver B S hS} (g : U ⟶
 morphism of algebraic spaces is smooth at the point corresponding to `x` exactly when `x` lies
 in the smooth locus of `g`. -/
 theorem isSmoothAt_yoneda_map_iff_mem_smoothLocus {U W : BigFppfOver B S hS} (g : U ⟶ W)
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     IsSmoothAt B S hS (yoneda.map g) ((pointsEquivScheme B S hS U).symm x) ↔
       x ∈ ((BigFppfOver.toScheme B S hS).map g).smoothLocus :=
@@ -124,7 +126,7 @@ theorem isSmoothAt_yoneda_map_iff_mem_smoothLocus {U W : BigFppfOver B S hS} (g 
 morphism of algebraic spaces is non-smooth at finitely many points exactly when the complement
 of the smooth locus of `g` is finite. -/
 theorem finite_setOf_not_isSmoothAt_yoneda_map_iff {U W : BigFppfOver B S hS} (g : U ⟶ W)
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)] :
     {p : points B S hS (yoneda.obj U) | ¬ IsSmoothAt B S hS (yoneda.map g) p}.Finite ↔
       (((BigFppfOver.toScheme B S hS).map g).smoothLocus :
         Set ((BigFppfOver.toScheme B S hS).obj U))ᶜ.Finite := by
@@ -150,15 +152,15 @@ one, the reduced non-smooth locus is finite over the base exactly when the morph
 is smooth except at finitely many points. -/
 theorem isFiniteNonSmoothLocus_curveFamilyOfSchemeMorphism_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k)) :
+    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k)) :
     IsFiniteNonSmoothLocus B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
       (((BigFppfOver.toScheme B integerBase hZ).map g).smoothLocus :
@@ -175,7 +177,7 @@ theorem isFiniteNonSmoothLocus_curveFamilyOfSchemeMorphism_iff
       Set.range (Space.pointsMap B integerBase hZ Z.toFunctor Z.ι) =
         {x | ¬ Space.IsSmoothAt B integerBase hZ f x} ∧
       Space.HasEtaleLocalProperty B integerBase hZ Z.toFunctor
-        (fun Y : Scheme.{u} => IsReduced Y) ∧
+        (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
       Space.IsFinite B integerBase hZ (Z.ι ≫ f)) ↔ _
   constructor
   · rintro ⟨Z, hZcl, hrange, -, hfin⟩
@@ -184,9 +186,9 @@ theorem isFiniteNonSmoothLocus_curveFamilyOfSchemeMorphism_iff
       _ hfin).2
     have hlft : Space.IsLocallyOfFiniteType B integerBase hZ (Z.ι ≫ f) :=
       Space.holdsOnEveryEtaleChart_mono B integerBase hZ (fun _ h => h.1) hlqf
-    have : QuasiCompact (Tsch.map g) := inferInstance
+    have : AlgebraicGeometry.QuasiCompact (Tsch.map g) := inferInstance
     have : CompactSpace (Tsch.obj W) := by rw [hk]; infer_instance
-    have : CompactSpace (Tsch.obj T) := QuasiCompact.compactSpace_of_compactSpace (Tsch.map g)
+    have : CompactSpace (Tsch.obj T) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (Tsch.map g)
     have hZqc := Space.isQuasiCompactSpace_of_isClosedImmersion B integerBase hZ
       (Space.isQuasiCompactSpace_yoneda B integerBase hZ T this) Z.ι hZcl.2
     have hsub : Subsingleton (Tsch.obj W) := by rw [hk]; infer_instance
@@ -228,3 +230,4 @@ theorem isFiniteNonSmoothLocus_curveFamilyOfSchemeMorphism_iff
 end AlgebraicGeometry
 
 end
+end Stacks

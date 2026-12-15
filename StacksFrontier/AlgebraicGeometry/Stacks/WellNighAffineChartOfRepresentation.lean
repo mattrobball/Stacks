@@ -30,15 +30,17 @@ Stacks 04WY), and the chart is locally essentially surjective on fibres.
 * `AlgebraicGeometry.Stack.WellNighAffineChart.locallyEssSurjOnFibers_chart`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace WellNighAffineChart
 
@@ -76,16 +78,16 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {U : BigFppfOver B S hS}
   (hrfp : AlgebraicStacks.IsRelativelyFinitePresentation B S hS f)
   {V : BigFppfOver B S hS}
   (eR : StacksRepresentableCFG.EquivalenceOver (ChartBaseChange.rel f).val.p
-    (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
   (s t : V ⟶ U)
   (hs : yoneda.map s = SelfIntersection.relationSourceMap
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
   (ht : yoneda.map t = SelfIntersection.relationTargetMap
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
 
 /-- A chart is relatively surjective, flat and locally of finite presentation. -/
 private theorem hasRelativeProperty_of_chart (hsurj : IsSurjective B S hS f)
@@ -107,8 +109,8 @@ private theorem hasRelativeProperty_of_chart (hsurj : IsSurjective B S hS f)
 include hsurj hflat hfin hrfp in
 /-- **A chart is locally essentially surjective on fibres.** -/
 theorem locallyEssSurjOnFibers_chart :
-    Functor.LocallyEssSurjOnFibers 𝒳.val.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒳.val.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (BigFppfOver.topology B S hS) := by
   obtain ⟨hsurjP, hflatP, hlfpP⟩ := hasRelativeProperty_of_chart f hsurj hflat hfin hrfp
   exact
     AlgebraicStacks.locallyEssSurjOnFibers_of_isSurjective_isFlat_isLocallyOfFinitePresentation
@@ -140,17 +142,17 @@ theorem ofRepresentation_props :
       BasedFunctor.comp f.hom.hom D₁ = BasedFunctor.comp f.hom.hom D₂ → D₁ = D₂) := by
   classical
   obtain ⟨hrep, hfinR⟩ := hfin
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     (schemeStack.{u, w} B S hS U).val
   let F : 𝒰 ⟶ 𝒳.val := f.hom
   let Uₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let Rₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      𝒰.val.p (CategoryTheory.presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   let eR' : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p := eR
+      (CategoryTheory.presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p := eR
   have hfinP : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.finiteMorphismProperty B S hS) F hrep := hfinR
   obtain ⟨hsurjP, hflatP, hlfpP⟩ := hasRelativeProperty_of_chart f hsurj hflat ⟨hrep, hfinR⟩ hrfp
@@ -170,8 +172,8 @@ theorem ofRepresentation_props :
   have hsG : P.groupoid.source.hom = yoneda.map s := hs.symm
   have htG : P.groupoid.target.hom = yoneda.map t := ht.symm
   have hset : ∀ W : AlgebraicSpaces B S hS,
-      (fibredCategory B S hS W.obj).val.p.IsFiberedInSets := fun W =>
-    inferInstanceAs (PresheafOfCategories.discreteProjection W.obj).IsFiberedInSets
+      (CategoryTheory.Functor.IsFiberedInSets (fibredCategory B S hS W.obj).val.p) := fun W =>
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection W.obj))
   have hinv : ∀ z, 𝒳.val.val.p.IsHomLift (𝟙 z.left) (P.extends_f.val.inv.app z) := fun z => by
     have : 𝒳.val.val.p.IsHomLift (𝟙 z.left) (P.extends_f.val.app z).hom := P.extends_f.property z
     exact IsHomLift.lift_id_inv 𝒳.val.val.p z.left (P.extends_f.val.app z)
@@ -211,7 +213,7 @@ theorem ofRepresentation_props :
           ((Stack.quotientStackProjection P.groupoid).toFunctor.map (eqToHom h)) := fun h hr =>
       have := IsHomLift.eqToHom_domain_lift_id
         (p := (fibredCategory B S hS P.groupoid.objects.obj).val.p) h (R := r.left) hr
-      Functor.isHomLift_map_of_comp_eq (Stack.quotientStackProjection P.groupoid).w (𝟙 r.left)
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (Stack.quotientStackProjection P.groupoid).w (𝟙 r.left)
         (eqToHom h)
     have hq₂ : (Stack.quotientStack P.groupoid).p.IsHomLift (𝟙 r.left)
         ((quotientStackTwoArrow P.groupoid).app a) :=
@@ -228,7 +230,7 @@ theorem ofRepresentation_props :
         ((Stack.quotientStackProjection P.groupoid).toFunctor.map (eqToHom h₁) ≫
           (quotientStackTwoArrow P.groupoid).app a ≫
           (Stack.quotientStackProjection P.groupoid).toFunctor.map (eqToHom h₂))) :=
-      Functor.isHomLift_map_of_comp_eq P.canonicalMap.w (𝟙 r.left) _
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq P.canonicalMap.w (𝟙 r.left) _
     change 𝒳.val.val.p.IsHomLift (𝟙 r.left) _
     exact @IsHomLift.comp_of_lift_id _ _ _ _ 𝒳.val.val.p r.left _ _ _ _ _ hv₁
       (@IsHomLift.comp_of_lift_id _ _ _ _ 𝒳.val.val.p r.left _ _ _ _ _ hc hv₃)
@@ -243,8 +245,8 @@ theorem ofRepresentation_props :
     let D := quotientStackOfInvariant P.groupoid φ' hφ'
     refine ⟨BasedFunctor.comp ⟨E.inv, E.inv_over⟩ D, ?_⟩
     have := hset W
-    refine BasedCategory.BasedFunctor.ext' ?_
-    refine Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
+    refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+    refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
       (BasedFunctor.comp f.hom.hom (BasedFunctor.comp ⟨E.inv, E.inv_over⟩ D)).w
       (BasedFunctor.comp (sliceElementsComparison B S hS U)
         (associatedMap B S hS φ).val.hom).w (fun z => ?_)
@@ -258,7 +260,7 @@ theorem ofRepresentation_props :
     have hv := hinv z
     have h₁ : (Stack.quotientStack P.groupoid).p.IsHomLift (𝟙 z.left)
         (E.inv.map (P.extends_f.val.inv.app z)) :=
-      Functor.isHomLift_map_of_comp_eq E.inv_over (𝟙 z.left) _
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq E.inv_over (𝟙 z.left) _
     have hx : (Stack.quotientStack P.groupoid).p.obj
         ((P.canonicalMap.toFunctor ⋙ E.inv).obj y) = z.left := by
       change ((P.canonicalMap.toFunctor ⋙ E.inv) ⋙ (Stack.quotientStack P.groupoid).p).obj y = _
@@ -276,8 +278,8 @@ theorem ofRepresentation_props :
     have := hset W
     have hL : BasedFunctor.comp P.canonicalMap D₁ = BasedFunctor.comp P.canonicalMap D₂ := by
       refine restriction_injective P.groupoid _ _ ?_
-      refine BasedCategory.BasedFunctor.ext' ?_
-      refine Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
+      refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+      refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
         (BasedFunctor.comp (Stack.quotientStackProjection P.groupoid)
           (BasedFunctor.comp P.canonicalMap D₁)).w
         (BasedFunctor.comp (Stack.quotientStackProjection P.groupoid)
@@ -290,8 +292,8 @@ theorem ofRepresentation_props :
               (P.sourcePresentation.hom.functor.obj o))) = D.obj (f.hom.hom.obj o) := fun D =>
         obj_eq_of_isHomLift_id_fibredCategory D (P.extends_f.val.hom.app o) (P.extends_f.property o)
       exact (e D₁).trans ((congrArg (fun L => L.obj o) hD).trans (e D₂).symm)
-    refine BasedCategory.BasedFunctor.ext' ?_
-    refine Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _ D₁.w D₂.w (fun a => ?_)
+    refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+    refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _ D₁.w D₂.w (fun a => ?_)
     have e : ∀ D : 𝒳.val.val ⥤ᵇ (fibredCategory B S hS W.obj).val,
         D.obj (P.canonicalMap.toFunctor.obj (E.inv.obj a)) = D.obj a := fun D =>
       obj_eq_of_isHomLift_id_fibredCategory D (E.counitIso.hom.app a) (E.counit_vertical a)
@@ -303,7 +305,7 @@ noncomputable def relSourceMap : yoneda.obj V ⟶ yoneda.obj U :=
     (𝒰 := (schemeStack.{u, w} B S hS U).val) (𝒳 := 𝒳.val) (f := f.hom.hom)
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR
 
 /-- The target of the self-intersection, on representing presheaves. -/
 noncomputable def relTargetMap : yoneda.obj V ⟶ yoneda.obj U :=
@@ -311,7 +313,7 @@ noncomputable def relTargetMap : yoneda.obj V ⟶ yoneda.obj U :=
     (𝒰 := (schemeStack.{u, w} B S hS U).val) (𝒳 := 𝒳.val) (f := f.hom.hom)
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR
 
 /-- The composition law of the self-intersection (Stacks 04T4 (3)), on representing presheaves. -/
 noncomputable def relCompositionLaw :
@@ -321,10 +323,10 @@ noncomputable def relCompositionLaw :
     (𝒰 := (schemeStack.{u, w} B S hS U).val) (𝒳 := 𝒳.val) (f := f.hom.hom)
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR
     (SelfIntersection.isFiberedInSetoids_source (𝒰 := (schemeStack.{u, w} B S hS U).val)
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U))
 
 /-- For every object `T`, the source map, target map and composition law of the
 self-intersection, evaluated at `T`, form a groupoid. -/
@@ -335,17 +337,17 @@ theorem relCompositionLaw_pointwise : ∀ T, Nonempty (Deformation.PointwiseGrou
     (𝒰 := (schemeStack.{u, w} B S hS U).val) (𝒳 := 𝒳.val) (f := f.hom.hom)
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR
     (SelfIntersection.isFiberedInSetoids_source (𝒰 := (schemeStack.{u, w} B S hS U).val)
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U))
 
 include hsurj hflat hfin hrfp hs ht in
 /-- **The well-nigh affine chart `(U, V, s, t, x)`** attached to a chart `x` and an affine
 representing object `V` of its self-intersection, with the composition law of the
 self-intersection. -/
-noncomputable def ofRepresentation (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+noncomputable def ofRepresentation (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     WellNighAffineChart.{u, w} B S hS 𝒳 where
   U := U
   isAffine_U := hU
@@ -368,8 +370,8 @@ noncomputable def ofRepresentation (hU : IsAffine ((BigFppfOver.toScheme B S hS)
   descend := (ofRepresentation_props f hsurj hflat hfin hrfp eR s t hs ht).2.2.2.1
 
 /-- The composition law of `ofRepresentation` is that of the self-intersection. -/
-theorem ofRepresentation_c_app (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (T : (BigFppfOver B S hS)ᵒᵖ)
+theorem ofRepresentation_c_app (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (T : (BigFppfOver B S hS)ᵒᵖ)
     (q : (Deformation.composableArrows (yoneda.obj U) (yoneda.obj V) (yoneda.map s)
       (yoneda.map t)).obj T) :
     (ofRepresentation f hsurj hflat hfin hrfp eR s t hs ht hU hV).c.app T q =
@@ -389,3 +391,4 @@ end WellNighAffineChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

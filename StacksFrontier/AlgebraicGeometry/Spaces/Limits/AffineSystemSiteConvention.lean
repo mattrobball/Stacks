@@ -35,25 +35,27 @@ the limit is no larger than `Z ×_{Tᵢ} T`, which is in the site by Stacks 000R
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {J : Type u} [Category.{u} J] [IsCofiltered J]
 
 /-- A monomorphism of affine schemes into a fibre product of affine schemes of size below `κ`
 has source of size below `κ`. -/
-theorem size_lt_of_mono_pullback {κ : Cardinal.{u}} {X P Q R : Scheme.{u}} [IsAffine X]
-    [IsAffine P] [IsAffine Q] [IsAffine R] (f : P ⟶ R) (g : Q ⟶ R) (m : X ⟶ pullback f g)
-    [Mono m] (hP : P.size < κ) (hQ : Q.size < κ) : X.size < κ := by
-  have : _root_.AlgebraicGeometry.IsAffineHom g := isAffineHom_of_isAffine g
-  have : IsAffine (pullback f g) := IsAffine.of_isPullback (IsPullback.of_hasPullback f g)
-  have : _root_.AlgebraicGeometry.IsAffineHom m := isAffineHom_of_isAffine m
+theorem size_lt_of_mono_pullback {κ : Cardinal.{u}} {X P Q R : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine P] [AlgebraicGeometry.IsAffine Q] [AlgebraicGeometry.IsAffine R] (f : P ⟶ R) (g : Q ⟶ R) (m : X ⟶ pullback f g)
+    [Mono m] (hP : (AlgebraicGeometry.Scheme.size P) < κ) (hQ : (AlgebraicGeometry.Scheme.size Q) < κ) : (AlgebraicGeometry.Scheme.size X) < κ := by
+  have : _root_.AlgebraicGeometry.IsAffineHom g := AlgebraicGeometry.isAffineHom_of_isAffine g
+  have : AlgebraicGeometry.IsAffine (pullback f g) := AlgebraicGeometry.IsAffine.of_isPullback (IsPullback.of_hasPullback f g)
+  have : _root_.AlgebraicGeometry.IsAffineHom m := AlgebraicGeometry.isAffineHom_of_isAffine m
   exact (Scheme.size_le_of_mono_quasiCompact m).trans_lt (Scheme.size_pullback_lt f g hP hQ)
 
 omit [IsCofiltered J] in
@@ -203,10 +205,10 @@ theorem siteContainsBaseChangeLimits_of_isLimit (D : J ⥤ BigAffineFppf B S hS)
   intro i Z g W hiso c' hc'
   obtain ⟨a, b, hpb, hbnat, hanat⟩ := exists_isPullback_baseChange_stage D i Z g W hiso
   obtain ⟨m, hm⟩ := exists_mono_pullback_of_isPullback_stage D hc _ W a b hpb hbnat hanat hc'
-  have : ∀ k, IsAffine ((underlyingDiagram (W ⋙ BigAffineFppf.inclusion B S hS)).obj k) :=
+  have : ∀ k, AlgebraicGeometry.IsAffine ((underlyingDiagram (W ⋙ BigAffineFppf.inclusion B S hS)).obj k) :=
     fun k => (W.obj k).property
-  have : IsAffine c'.pt := Scheme.isAffine_of_isLimit _ hc'
-  have : ∀ X : BigAffineFppf B S hS, IsAffine
+  have : AlgebraicGeometry.IsAffine c'.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit _ hc'
+  have : ∀ X : BigAffineFppf B S hS, AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj X)) :=
     fun X => X.property
   exact size_lt_of_mono_pullback _ _ m ((BigAffineFppf.inclusion B S hS).obj Z).left.property
@@ -215,3 +217,4 @@ theorem siteContainsBaseChangeLimits_of_isLimit (D : J ⥤ BigAffineFppf B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

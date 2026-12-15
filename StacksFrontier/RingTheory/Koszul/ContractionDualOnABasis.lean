@@ -60,6 +60,7 @@ states; `Koszul.bijective_of_listContractionDual_proj` is stated to match it, an
 * [Stacks Project, Tag 0BQY](https://stacks.math.columbia.edu/tag/0BQY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped ExteriorAlgebra
@@ -254,3 +255,4 @@ end Transfer
 end Koszul
 
 end
+end Stacks

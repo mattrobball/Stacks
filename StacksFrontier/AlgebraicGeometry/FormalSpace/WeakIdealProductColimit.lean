@@ -31,11 +31,13 @@ and the coproduct is presented by weak ideals over the product ring `∏ A k`.
   definition of a finite product of weakly admissible rings to those of a factor is final.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,7 +76,7 @@ end Final
 
 section Sigma
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {K : Type u} [Finite K] (A : K → Type u) [∀ k, CommRing (A k)]
   [∀ k, TopologicalSpace (A k)] [∀ k, IsTopologicalRing (A k)]
   [∀ k, IsLinearTopology (A k) (A k)]
@@ -93,7 +95,7 @@ noncomputable def sigmaWeakIdealSheafFamily :
     (Functor.whiskeringRight (WeakIdeals (∀ k, A k)) (BigAffineFppf B S hS)
       (FppfSheaf B S hS)).obj
       (BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
 /-- The member of `AlgebraicGeometry.FormalSpace.sigmaWeakIdealSheafFamily` at `k`, identified
 with the reindexed `k`-th diagram of sheaves; the identification is the identity at every
@@ -101,7 +103,7 @@ stage. -/
 noncomputable def sigmaWeakIdealSheafFamilyObjIso (k : Discrete K) :
     (sigmaWeakIdealSheafFamily B S hS A hA D).obj k ≅
       weakIdealsPiProj A hA k.as ⋙ D k.as ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun _ ↦
     (Category.comp_id _).trans (Category.id_comp _).symm
 
@@ -118,17 +120,17 @@ noncomputable def sigmaWeakIdealStageIsColimit (J : WeakIdeals (∀ k, A k)) :
     IsColimit ((Cocone.precompose (Discrete.natIsoFunctor
         (F := (sigmaWeakIdealSheafFamily B S hS A hA D).flip.obj J)).hom).obj
       (Cofan.mk ((BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           (BigAffineFppf.sigmaObj B S hS
             fun k ↦ (D k).obj ((weakIdealsPiProj A hA k).obj J)))
         fun k ↦ (BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (BigAffineFppf.sigmaIncl B S hS
             (fun k ↦ (D k).obj ((weakIdealsPiProj A hA k).obj J)) k))) :=
   (IsColimit.precomposeHomEquiv _ _).symm
     (Cofan.isColimitMapCoconeEquiv _ _ _
       (isColimitOfPreserves (BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (BigAffineFppf.isColimitSigmaCofan B S hS
           fun k ↦ (D k).obj ((weakIdealsPiProj A hA k).obj J))))
 
@@ -138,7 +140,7 @@ family of the stages of the members. -/
 noncomputable def sigmaWeakIdealStageIso (J : WeakIdeals (∀ k, A k)) :
     colimit ((sigmaWeakIdealSheafFamily B S hS A hA D).flip.obj J) ≅
       (BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         (BigAffineFppf.sigmaObj B S hS
           fun k ↦ (D k).obj ((weakIdealsPiProj A hA k).obj J)) :=
   IsColimit.coconePointUniqueUpToIso (colimit.isColimit _)
@@ -152,7 +154,7 @@ theorem ι_sigmaWeakIdealStageIso_hom (J : WeakIdeals (∀ k, A k)) (k : K) :
     colimit.ι ((sigmaWeakIdealSheafFamily B S hS A hA D).flip.obj J) ⟨k⟩ ≫
         (sigmaWeakIdealStageIso B S hS A hA D J).hom =
       (BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (BigAffineFppf.sigmaIncl B S hS
           (fun k ↦ (D k).obj ((weakIdealsPiProj A hA k).obj J)) k) := by
   have h0 : colimit.ι ((sigmaWeakIdealSheafFamily B S hS A hA D).flip.obj J) ⟨k⟩ ≫
@@ -160,7 +162,7 @@ theorem ι_sigmaWeakIdealStageIso_hom (J : WeakIdeals (∀ k, A k)) (k : K) :
         (Discrete.natIsoFunctor
             (F := (sigmaWeakIdealSheafFamily B S hS A hA D).flip.obj J)).hom.app ⟨k⟩ ≫
           (BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             (BigAffineFppf.sigmaIncl B S hS
               (fun k ↦ (D k).obj ((weakIdealsPiProj A hA k).obj J)) k) :=
     IsColimit.comp_coconePointUniqueUpToIso_hom (colimit.isColimit _)
@@ -174,7 +176,7 @@ colimit over the family of the diagrams of sheaves of the members.** -/
 noncomputable def sigmaWeakIdealSheafFlipIso :
     (sigmaWeakIdealSheafFamily B S hS A hA D).flip ⋙ colim ≅
       sigmaWeakIdealDiagram B S hS A hA D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
   NatIso.ofComponents (sigmaWeakIdealStageIso B S hS A hA D) (by
     intro J J' f
     refine colimit.hom_ext fun ⟨k⟩ ↦ ?_
@@ -183,29 +185,29 @@ noncomputable def sigmaWeakIdealSheafFlipIso :
     refine Eq.trans (whisker_eq _ (ι_sigmaWeakIdealStageIso_hom B S hS A hA D J' k)) ?_
     refine Eq.trans ?_ (ι_sigmaWeakIdealStageIso_hom_assoc B S hS A hA D J k _).symm
     exact ((((BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm.trans
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm.trans
       (congrArg (BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (BigAffineFppf.sigmaIncl_sigmaMap B S hS
           (fun i ↦ (D i).map ((weakIdealsPiProj A hA i).map f)) k))).trans
       ((BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _)).symm)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _)).symm)
 
 /-- **The coproduct of a finite family of fppf sheaves presented by the weak ideals of definition
 of weakly admissible rings is the colimit of the weak-ideal diagram of the product ring.** -/
 noncomputable def sigmaWeakIdealColimitIso (Z : K → FppfSheaf B S hS)
     (hZ : ∀ k, Z k ≅ colimit (D k ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     (∐ Z) ≅ colimit (sigmaWeakIdealDiagram B S hS A hA D ⋙
       BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
   letI : ∀ k, (weakIdealsPiProj A hA k).Final := final_weakIdealsPiProj A hA
   have e3 : sigmaWeakIdealSheafFamily B S hS A hA D ⋙ colim ≅ Discrete.functor Z :=
     Discrete.natIso fun k ↦
       HasColimit.isoOfNatIso (sigmaWeakIdealSheafFamilyObjIso B S hS A hA D k) ≪≫
         Functor.Final.colimitIso (weakIdealsPiProj A hA k.as)
           (D k.as ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≪≫
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≪≫
         (hZ k.as).symm
   (HasColimit.isoOfNatIso e3).symm ≪≫
     (colimitFlipCompColimIsoColimitCompColim (sigmaWeakIdealSheafFamily B S hS A hA D)).symm ≪≫
@@ -227,3 +229,4 @@ end Sigma
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

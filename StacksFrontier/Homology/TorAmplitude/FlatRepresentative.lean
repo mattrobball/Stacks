@@ -63,7 +63,8 @@ This module carries the content of Stacks tag 0653, whose tag is attached to
 another module of the library and not here.
 -/
 
-open CategoryTheory MonoidalCategory Limits
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits
 
 namespace StacksDraft.TorAmplitude
 
@@ -530,3 +531,4 @@ theorem cokernel_flat_of_flat_representative [Small.{v} R]
 end Comparison
 
 end StacksDraft.TorAmplitude
+end Stacks

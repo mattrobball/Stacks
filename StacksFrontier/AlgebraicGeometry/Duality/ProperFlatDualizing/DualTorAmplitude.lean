@@ -120,8 +120,8 @@ open Stacks.SheafOfModules in
 /-- Restriction along an open immersion carries `𝒪_Z` in degree zero to `𝒪_U` in degree zero. -/
 def restrictDerivedStructureSheafIsoStandard {U Z : Scheme.{u}} (j : U ⟶ Z) [IsOpenImmersion j] :
     (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
-        (RingedSite.derivedStructureSheaf (ringedSite Z.sheaf)) ≅
-      RingedSite.derivedStructureSheaf (ringedSite U.sheaf) :=
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Z.sheaf)) ≅
+      AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite U.sheaf) :=
   (Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app _ ≪≫
     DerivedCategory.Q.mapIso
       ((HomologicalComplex.singleMapHomologicalComplex (Scheme.Modules.restrictFunctor j)
@@ -142,9 +142,9 @@ theorem isZero_homology_derivedDual_of_hasTorAmplitude {Z : Scheme.{u}}
         ((Scheme.Modules.restrictFunctor (V : Z.Opens).ι).mapDerivedCategory.obj P) a b)
     (i : ℤ) (hi : -a < i) :
     IsZero ((DerivedCategory.homologyFunctor Z.Modules i).obj (derivedDual Z.sheaf P)) := by
-  refine isZero_of_forall_isZero_stalk _ fun x => ?_
+  refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun x => ?_
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (x := x) (U := ⊤) trivial
-  refine (Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk V _).1 ?_ x hxV
+  refine (AlgebraicGeometry.Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk V _).1 ?_ x hxV
   have : IsAffine V.toScheme := hV
   obtain ⟨b, hb⟩ := h ⟨V, hV⟩
   have := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
@@ -153,15 +153,15 @@ theorem isZero_homology_derivedDual_of_hasTorAmplitude {Z : Scheme.{u}}
     (R := Z.ringCatSheaf) V
   let PV := (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj P
   have hle := isLE_derivedDual_of_hasTorAmplitude PV
-    (ComplexAndDivisorSituation.isPerfect_restrictFunctor_mapDerivedCategory V.ι hP) a b hb
+    (AlgebraicGeometry.ComplexAndDivisorSituation.isPerfect_restrictFunctor_mapDerivedCategory V.ι hP) a b hb
   let c : (Scheme.Modules.restrictFunctor V.ι).obj
         ((DerivedCategory.homologyFunctor Z.Modules i).obj (derivedDual Z.sheaf P)) ≅
       (DerivedCategory.homologyFunctor V.toScheme.Modules i).obj
         (derivedDual V.toScheme.sheaf PV) :=
-    (((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor V.ι) i)).app _).symm ≪≫
       (DerivedCategory.homologyFunctor V.toScheme.Modules i).mapIso
         (derivedSheafHomSchemeRestrictionIso V P _ ≪≫
-          ((RingedSite.derivedSheafHomBifunctor (ringedSite V.toScheme.sheaf)).obj
+          ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite V.toScheme.sheaf)).obj
             (op PV)).mapIso (restrictDerivedStructureSheafIsoStandard V.ι))
   exact (DerivedCategory.isZero_of_isLE _ (-a) i hi (hX := hle)).of_iso c
 

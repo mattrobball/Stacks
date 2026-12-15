@@ -9,21 +9,23 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.Derived
 public import StacksFrontier.Homology.DerivedCategory.KInjectiveProducts
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance] linearCatCenterRingSheaf
 
@@ -369,3 +371,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

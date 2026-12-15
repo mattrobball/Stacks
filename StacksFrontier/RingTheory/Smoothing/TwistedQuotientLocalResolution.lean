@@ -915,7 +915,7 @@ def TwistedQuotientSmoothFactorization : Prop :=
       (_ : IsArtinianRing (primePowerQuotient (Ideal.comap φ.toRingHom q) n))
       (_ : IsLocalRing (primePowerQuotient q n)) (_ : IsArtinianRing (primePowerQuotient q n))
       (_ : IsLocalRing D) (_ : IsArtinianRing D),
-    aD.IsEssentiallySmooth → D.subtype.Flat →
+    (RingHom.IsEssentiallySmooth aD) → D.subtype.Flat →
     ringKrullDim (Localization.AtPrime (Ideal.comap φ.toRingHom q)) = (d : WithBot ℕ∞) →
     (∀ i, π i ∈ Ideal.comap φ.toRingHom q) →
     Ideal.span (Set.range fun i => algebraMap (MvPolynomial (Fin m) k)
@@ -924,7 +924,7 @@ def TwistedQuotientSmoothFactorization : Prop :=
     Ideal.span (Set.range fun i => algebraMap Λ (Localization.AtPrime q) (φ (π i)))
       = IsLocalRing.maximalIdeal (Localization.AtPrime q) →
     ∀ (_ : IsLocalHom cc) (_ : IsLocalHom b'),
-    cc.IsEssentiallySmooth → b'.Flat → b'.comp cc = D.subtype →
+    (RingHom.IsEssentiallySmooth cc) → b'.Flat → b'.comp cc = D.subtype →
     (∀ i, δ i ∈ q.primeCompl) →
     ∀ hrel : ∀ i, (δ i * φ (π i)) ^ (2 * N) = ∑ j, algebraMap A Λ (a j) * lam i j,
     (∀ i j, ∃ w : D', b' w = algebraMap Λ (primePowerQuotient q n) (lam i j)) →

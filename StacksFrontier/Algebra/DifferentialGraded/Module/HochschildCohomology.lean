@@ -98,9 +98,10 @@ noncommutative `A` is not.
 * [Stacks Project, Tag 09KY](https://stacks.math.columbia.edu/tag/09KY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -155,7 +156,7 @@ bimodule to its `i`-fold shift in the derived category of differential graded
 `(A, A)`-bimodules. -/
 abbrev hochschildCohomology (A : DifferentialGradedAlgebra.{u, u} R) (i : ℤ) :=
   diagonalDerived A ⟶
-    (shiftFunctor (derivedCategory' (envelopingAlgebra A)) i).obj (diagonalDerived A)
+    (CategoryTheory.shiftFunctor (derivedCategory' (envelopingAlgebra A)) i).obj (diagonalDerived A)
 
 /-- Degree-zero Hochschild cohomology is the endomorphism group of the diagonal bimodule in the
 derived category of bimodules, by the identification of the zeroth shift with the identity. -/
@@ -478,7 +479,7 @@ end Concentrated
 
 section Localization
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : DifferentialGradedAlgebra.{u, u} R}
 
@@ -741,9 +742,9 @@ on both sides with `DifferentialGraded.Bimodule.centerAlgEquivDiagonalDerivedEnd
 noncomputable def diagonalDerivedEndAlgEquiv [F.IsEquivalence] [F.Additive] [F.Linear R]
     (e : F.obj (diagonalDerived A) ≅ diagonalDerived B) :
     End (diagonalDerived A) ≃ₐ[R] End (diagonalDerived B) :=
-  ((Functor.FullyFaithful.ofFullyFaithful F).algEquivEndOfFullyFaithful (R := R)
-      (diagonalDerived A)).trans
-    (Iso.endAlgEquiv (R := R) e)
+  ((CategoryTheory.Functor.FullyFaithful.algEquivEndOfFullyFaithful (Functor.FullyFaithful.ofFullyFaithful F) (R := R)
+      (diagonalDerived A))).trans
+    (CategoryTheory.Iso.endAlgEquiv (R := R) e)
 
 /-- **The centres of two algebras concentrated in degree zero, compared along a diagonal-matching
 equivalence of their bimodule derived categories.** For differential graded `R`-algebras `A` and
@@ -776,3 +777,4 @@ end DiagonalTransport
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

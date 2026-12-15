@@ -32,15 +32,17 @@ families of maps, and they make the descent data into a category.
 * [Stacks Project, Tag 0ADI](https://stacks.math.columbia.edu/tag/0ADI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : ∀ i, X i ⟶ T)
@@ -69,8 +71,8 @@ public structure DescentData
   /-- The cocycle condition on every triple fibre product. -/
   cocycle (i j k : ι) :
     prod.map (gluing i j).hom.left (𝟙 (Over.mk (f k))) ≫
-        prodMapLastTwo (gluing j k).hom.left =
-      prodMapFirstThird (gluing i k).hom.left
+        CategoryTheory.Limits.prodMapLastTwo (gluing j k).hom.left =
+      CategoryTheory.Limits.prodMapFirstThird (gluing i k).hom.left
 
 namespace DescentData
 
@@ -123,3 +125,4 @@ end DescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

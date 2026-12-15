@@ -45,9 +45,10 @@ thickened structure sheaf, along the identification `(t ≫ ρ)⁻¹ ≅ t⁻¹�
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
@@ -61,6 +62,7 @@ private theorem sheaf_comp_apply_eq {C : Type*} [Category C] {FC : C → C → T
   simpa using ConcreteCategory.congr_hom (congrArg (fun k => k.hom.app U) h) a
 
 namespace SheafOfModules.SameSite
+open scoped _root_.SheafOfModules
 
 /-! ### Ideal lifts and restriction of scalars on a single site
 
@@ -74,7 +76,7 @@ with the inclusions `ι₁` and `ι₀` into `A₁` and `A₀`, with `ι₀` inj
 variable {C : Type*} [Category C] {J : GrothendieckTopology C}
   {A₁ R₁ A₀ R₀ : Sheaf J RingCat.{u}} {π₁ : A₁ ⟶ R₁} {π₀ : A₀ ⟶ R₀}
   {I₁ : SheafOfModules.{u} R₁} {I₀ : SheafOfModules.{u} R₀}
-  {ι₁ : (restrictScalars π₁).obj I₁ ⟶ unit A₁} {ι₀ : (restrictScalars π₀).obj I₀ ⟶ unit A₀}
+  {ι₁ : (_root_.SheafOfModules.restrictScalars π₁).obj I₁ ⟶ _root_.SheafOfModules.unit A₁} {ι₀ : (_root_.SheafOfModules.restrictScalars π₀).obj I₀ ⟶ _root_.SheafOfModules.unit A₀}
   {φA : A₁ ⟶ A₀} (φR : R₁ ⟶ R₀) {e : ∀ U : Cᵒᵖ, I₁.val.obj U → I₀.val.obj U}
   (he : ∀ (U : Cᵒᵖ) (m : I₁.val.obj U),
     (show A₀.obj.obj U from ι₀.val.app U (e U m)) =
@@ -153,10 +155,10 @@ theorem lift_bijective [IsIso φA] [IsIso φR]
 variable (hls : Presheaf.IsLocallySurjective J π₁.hom)
 
 /-- **The lift `I₁ ⟶ φR^*I₀` of a compatible map of ambient sheaves of rings**, sectionwise `e`. -/
-def lift : I₁ ⟶ (restrictScalars φR).obj I₀ :=
+def lift : I₁ ⟶ (_root_.SheafOfModules.restrictScalars φR).obj I₀ :=
   haveI := hls
   ⟨(PresheafOfModules.restrictHomEquivOfIsLocallySurjective (J := J) (α := π₁.hom)
-      ((restrictScalars φR).obj I₀).isSheaf).symm
+      ((_root_.SheafOfModules.restrictScalars φR).obj I₀).isSheaf).symm
     (PresheafOfModules.homMk
       { app U := AddCommGrpCat.ofHom (AddMonoidHom.mk' (e U) fun m m' => by
           apply hinj
@@ -180,12 +182,13 @@ def lift : I₁ ⟶ (restrictScalars φR).obj I₀ :=
 /-- On sections, `lift` is `e`. -/
 theorem lift_val_app (U : Cᵒᵖ) (m : I₁.val.obj U) :
     (lift φR he hinj comm hls).val.app U m =
-      (show ((restrictScalars φR).obj I₀).val.obj U from e U m) :=
+      (show ((_root_.SheafOfModules.restrictScalars φR).obj I₀).val.obj U from e U m) :=
   rfl
 
 end SheafOfModules.SameSite
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R₁ R₀ O : Sheaf J RingCat.{u}}
 
@@ -194,31 +197,31 @@ variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R₁ R₀ O : Sh
 `I₁ ≅ σ^*I₀`, then `d` is universal. -/
 theorem bijective_comp_map_of_val_app_eq (σ : R₁ ⟶ R₀) [IsIso σ] (a : R₀ ⟶ O) (b : R₁ ⟶ O)
     (h : b = σ ≫ a) {I₁ : SheafOfModules.{u} R₁} {I₀ : SheafOfModules.{u} R₀}
-    {G : SheafOfModules.{u} O} (c : I₀ ⟶ (restrictScalars.{u} a).obj G)
+    {G : SheafOfModules.{u} O} (c : I₀ ⟶ (_root_.SheafOfModules.restrictScalars.{u} a).obj G)
     (hc : ∀ M : SheafOfModules.{u} O,
-      Function.Bijective fun k : G ⟶ M => c ≫ (restrictScalars.{u} a).map k)
-    (e : I₁ ≅ (restrictScalars.{u} σ).obj I₀) (d : I₁ ⟶ (restrictScalars.{u} b).obj G)
+      Function.Bijective fun k : G ⟶ M => c ≫ (_root_.SheafOfModules.restrictScalars.{u} a).map k)
+    (e : I₁ ≅ (_root_.SheafOfModules.restrictScalars.{u} σ).obj I₀) (d : I₁ ⟶ (_root_.SheafOfModules.restrictScalars.{u} b).obj G)
     (hd : ∀ (U : Cᵒᵖ) (x : I₁.val.obj U),
       d.val.app U x = c.val.app U (e.hom.val.app U x))
     (M : SheafOfModules.{u} O) :
-    Function.Bijective fun k : G ⟶ M => d ≫ (restrictScalars.{u} b).map k := by
+    Function.Bijective fun k : G ⟶ M => d ≫ (_root_.SheafOfModules.restrictScalars.{u} b).map k := by
   subst h
-  have hd' : d = e.hom ≫ (restrictScalars.{u} σ).map c :=
+  have hd' : d = e.hom ≫ (_root_.SheafOfModules.restrictScalars.{u} σ).map c :=
     SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => by ext x; exact hd U x)
   subst hd'
-  have hΨ : (restrictScalars.{u} σ).FullyFaithful :=
+  have hΨ : (_root_.SheafOfModules.restrictScalars.{u} σ).FullyFaithful :=
     (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso (asIso σ).symm).fullyFaithfulFunctor
-  have he : (fun k : G ⟶ M => ((e.hom ≫ (restrictScalars.{u} σ).map c) ≫
-      (restrictScalars.{u} (σ ≫ a)).map k : I₁ ⟶
-        (restrictScalars.{u} σ).obj ((restrictScalars.{u} a).obj M))) =
-      ((fun y => e.hom ≫ y) ∘ (restrictScalars.{u} σ).map) ∘
-        fun k : G ⟶ M => c ≫ (restrictScalars.{u} a).map k := by
+  have he : (fun k : G ⟶ M => ((e.hom ≫ (_root_.SheafOfModules.restrictScalars.{u} σ).map c) ≫
+      (_root_.SheafOfModules.restrictScalars.{u} (σ ≫ a)).map k : I₁ ⟶
+        (_root_.SheafOfModules.restrictScalars.{u} σ).obj ((_root_.SheafOfModules.restrictScalars.{u} a).obj M))) =
+      ((fun y => e.hom ≫ y) ∘ (_root_.SheafOfModules.restrictScalars.{u} σ).map) ∘
+        fun k : G ⟶ M => c ≫ (_root_.SheafOfModules.restrictScalars.{u} a).map k := by
     funext k
     simp only [Function.comp_apply, Functor.map_comp]
     rfl
-  change Function.Bijective (fun k : G ⟶ M => ((e.hom ≫ (restrictScalars.{u} σ).map c) ≫
-      (restrictScalars.{u} (σ ≫ a)).map k : I₁ ⟶
-        (restrictScalars.{u} σ).obj ((restrictScalars.{u} a).obj M)))
+  change Function.Bijective (fun k : G ⟶ M => ((e.hom ≫ (_root_.SheafOfModules.restrictScalars.{u} σ).map c) ≫
+      (_root_.SheafOfModules.restrictScalars.{u} (σ ≫ a)).map k : I₁ ⟶
+        (_root_.SheafOfModules.restrictScalars.{u} σ).obj ((_root_.SheafOfModules.restrictScalars.{u} a).obj M)))
   rw [he]
   refine Function.Bijective.comp (Function.Bijective.comp ?_ (hΨ.map_bijective _ _)) (hc M)
   exact Function.bijective_iff_has_inverse.2 ⟨fun y => e.inv ≫ y, fun y => by simp,
@@ -227,8 +230,9 @@ theorem bijective_comp_map_of_val_app_eq (σ : R₁ ⟶ R₀) [IsIso σ] (a : R�
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val)
   {Y₀ X : AlgebraicSpaces B S hS} (ρ : Y₀ ≅
@@ -608,7 +612,7 @@ theorem bijective_restrictedIdealMap
     ((sheafCompose (smallEtaleRingedTopos B S hS X).J (forget₂ CommRingCat.{u} RingCat.{u})).map
       (problem (t ≫ ρ.hom) hZ).f.fSharpInverseImage) (forget_fSharp_comp_eq hZ ρ t)
     (restrictedProblem hZ ρ t).c
-    ((extendScalarsFSharpAdjunction B S hS t).bijective_comp_map_unit _)
+    ((CategoryTheory.Adjunction.bijective_comp_map_unit (extendScalarsFSharpAdjunction B S hS t) _))
     (restrictedIdealIso hZ ρ t) (restrictedIdealMap hZ ρ t P)
     (restrictedIdealMap_val_app hZ ρ t P) M
 
@@ -620,8 +624,8 @@ def restrictedKernelMap : (problem (t ≫ ρ.hom) hZ).G ⟶ (restrictedProblem h
 
 /-- `restrictedKernelMap` is an isomorphism. -/
 instance isIso_restrictedKernelMap : IsIso (restrictedKernelMap hZ ρ t P) :=
-  (extendScalarsFSharpAdjunction B S hS (t ≫ ρ.hom)).isIso_homEquiv_symm_of_bijective _
-    (bijective_restrictedIdealMap hZ ρ t P)
+  (CategoryTheory.Adjunction.isIso_homEquiv_symm_of_bijective (extendScalarsFSharpAdjunction B S hS (t ≫ ρ.hom)) _
+    (bijective_restrictedIdealMap hZ ρ t P))
 
 /-- The prescribed map of `problem (t ≫ ρ)` followed by `restrictedKernelMap` is
 `restrictedIdealMap`. -/
@@ -740,3 +744,4 @@ theorem restrictedBase_coherence (j : Y₀ ⟶ Y') (hj : ρ.hom ≫ subspaceIncl
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

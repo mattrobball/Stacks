@@ -33,6 +33,7 @@ finite free case `homTensor_bijective` along a presentation); flatness of `F` al
   derivations.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -425,3 +426,4 @@ end Derivations
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

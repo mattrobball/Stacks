@@ -35,6 +35,7 @@ flat (Stacks 068R).
 * [Stacks Project, Tag 068R](https://stacks.math.columbia.edu/tag/068R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -49,18 +50,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An isomorphism approximates its target from every `m`. -/
-private theorem _root_.DerivedCategory.ApproximatesFrom.of_isIso {C : Type*} [Category* C]
+private theorem _root_.Stacks.DerivedCategory.ApproximatesFrom.of_isIso {C : Type*} [Category* C]
     [Abelian C] [HasDerivedCategory C] {K K' : DerivedCategory C} (f : K ⟶ K') [IsIso f] (m : ℤ) :
     DerivedCategory.ApproximatesFrom f m :=
   ⟨fun _ _ => inferInstance, inferInstance⟩
@@ -71,12 +73,12 @@ degreewise pullback of `P`, again a bounded complex of retracts of finite free m
 theorem exists_approximation_smallEtaleDerivedModulePullback {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
     (m : ℤ) (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
       (P.X j))
     (hb : ∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b)
     (φ : DerivedCategory.Q.obj P ⟶ E) (hφ : DerivedCategory.ApproximatesFrom φ m) :
     ∃ P' : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ,
-      (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X))
+      (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X))
         (P'.X j)) ∧
       (∃ a b : ℤ, P'.IsStrictlyGE a ∧ P'.IsStrictlyLE b) ∧
       ∃ φ' : DerivedCategory.Q.obj P' ⟶ (smallEtaleDerivedModulePullback B S hS f).obj E,
@@ -90,7 +92,7 @@ theorem exists_approximation_smallEtaleDerivedModulePullback {X Y : AlgebraicSpa
   obtain ⟨e'⟩ := nonempty_smallEtaleDerivedModulePullback_obj_Q_iso_modulePullback f P b
     (fun i ↦ isFlat_of_isRetractOfFiniteFree B S hS _ (hP i))
   exact ⟨(G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
-    fun j ↦ IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
+    fun j ↦ CategoryTheory.IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
       (modulePullbackUnitIso B S hS f) (hP j), ⟨a, b, inferInstance, inferInstance⟩,
     e'.inv ≫ (smallEtaleDerivedModulePullback B S hS f).map φ,
     (DerivedCategory.ApproximatesFrom.of_isIso e'.inv m).comp
@@ -99,7 +101,7 @@ theorem exists_approximation_smallEtaleDerivedModulePullback {X Y : AlgebraicSpa
 
 section Affine
 
-variable (B S hS) (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B S hS) (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- **An approximation by a strictly perfect complex on an affine algebraic space.** If
 `Φ(M) ∈ D(𝒪_{yoneda.obj U})` is approximated from `m` by a strictly perfect complex, then
@@ -132,9 +134,9 @@ theorem isPseudoCoherentFrom_of_approximatesFrom_representedAffineDerivedAssocia
   have key : ∀ j : ℤ, Arrow.mk ((DerivedCategory.homologyFunctor _ j).map
       ((representedAffineDerivedAssociated B S hS U).map α)) ≅
       Arrow.mk (Φ₀.map ((DerivedCategory.homologyFunctor _ j).map α)) := fun j =>
-    Arrow.isoMk ((Φ₀.mapDerivedCategoryHomologyIso j).app _)
-      ((Φ₀.mapDerivedCategoryHomologyIso j).app _)
-      ((Φ₀.mapDerivedCategoryHomologyIso j).hom.naturality α).symm
+    Arrow.isoMk (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).hom.naturality α).symm
   have hα : DerivedCategory.ApproximatesFrom α m := by
     refine ⟨fun j hj => ?_, ?_⟩
     · have : IsIso (Φ₀.map ((DerivedCategory.homologyFunctor _ j).map α)) :=
@@ -158,17 +160,17 @@ theorem isPseudoCoherentFrom_extendScalars_representedAffineDerivedSections_of_a
       (isAlgebraicSpace_yoneda B S hS U)))
     (hQ : QcohDerived B S hS (schemeSpace U) E) (m : ℤ) {V : SmallEtale B S hS (yoneda.obj U)}
     (φ : V ⟶ representedAffineFinalChart B S hS U)
-    [hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj V))]
+    [hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj V))]
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (chartSpace B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ V))) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
       (chartSpace B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ V))) (P.X j))
     (a b : ℤ) (ha : P.IsStrictlyGE a) (hb : P.IsStrictlyLE b)
     (ψ : DerivedCategory.Q.obj P ⟶ (smallEtaleDerivedModulePullback B S hS
       (chartToSpace B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ V)).obj E)
     (hψ : DerivedCategory.ApproximatesFrom ψ m) :
     StacksDraft.PseudoCoherence.IsPseudoCoherentFrom (DerivedCategory.Q.obj
-      (((ModuleCat.extendScalars.{u, u, u} (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
+      (((ModuleCat.extendScalars.{u, u, u} (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS _).map φ))).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (DerivedCategory.Q.objPreimage
           ((representedAffineDerivedSections B S hS U).obj E)))) m := by
@@ -176,7 +178,7 @@ theorem isPseudoCoherentFrom_extendScalars_representedAffineDerivedSections_of_a
   let K := (representedAffineDerivedSections B S hS U).obj E
   let K₀ := DerivedCategory.Q.objPreimage K
   let g : (SmallEtale.toOver B S hS _).obj V ⟶ U := (SmallEtale.toOver B S hS _).map φ
-  let f := (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map g)).hom
+  let f := (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map g)).hom
   have hflat : f.Flat := flat_chartRestrict_of_isAffine
     (hF := isAlgebraicSpace_yoneda B S hS U)
     φ (isAffineChart_representedAffineFinalChart B S hS U) hV
@@ -221,13 +223,13 @@ theorem isPseudoCoherentFrom_representedAffineDerivedSections_obj
   let Ui : Fin n → BigFppfOver B S hS := fun i => (SmallEtale.toOver B S hS _).obj (V i)
   let f : ∀ i, Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) →+*
       Γ((BigFppfOver.toScheme B S hS).obj (Ui i), ⊤) := fun i =>
-    (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS _).map (φ i)))).hom
   have hloc : ∀ i, StacksDraft.PseudoCoherence.IsPseudoCoherentFrom (DerivedCategory.Q.obj
       (((ModuleCat.extendScalars.{u, u, u} (f i)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K₀)) m := by
     intro i
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj (V i))) :=
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj (V i))) :=
       haff i
     obtain ⟨W, h, k, hk, -⟩ := hmem i
     obtain ⟨P, hP, hb, ψ, hψi, hψe⟩ := happ k hk
@@ -287,13 +289,13 @@ theorem isPseudoCoherentFrom_iff_forall_isAffineChart (X : AlgebraicSpaces B S h
     (m : ℤ) :
     RingedSite.IsPseudoCoherentFrom (smallEtaleRingedSite B S hS X.obj X.property) E m ↔
       ∀ (W : SmallEtale B S hS X.obj) (hW : IsAffineChart B S hS X.obj W),
-        haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
+        haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS X.obj).obj W)) := hW
         StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
           ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS X.obj).obj W)).obj
             ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X W)).obj E)) m := by
   refine ⟨fun h W hW => ?_, fun h => ?_⟩
-  · have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  · have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj W)) := hW
     exact isPseudoCoherentFrom_representedAffineDerivedSections_obj B S hS _ _
       (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ (chartToSpace B S hS X W) E hE) m
@@ -301,7 +303,7 @@ theorem isPseudoCoherentFrom_iff_forall_isAffineChart (X : AlgebraicSpaces B S h
   · refine isPseudoCoherentFrom_of_chart_approximation E m fun U =>
       ⟨fun W _ => IsAffineChart B S hS X.obj W, generate_isAffineChart_mem_topology B S hS X U,
         fun W g hW => ?_⟩
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj W)) := hW
     exact exists_approximation_of_isPseudoCoherentFrom_representedAffineDerivedSections B S hS _
       _ (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _
@@ -311,3 +313,4 @@ theorem isPseudoCoherentFrom_iff_forall_isAffineChart (X : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

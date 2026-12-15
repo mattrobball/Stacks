@@ -47,22 +47,24 @@ restricted Zariski topology the open subschemes are realised in the site directl
 * [Stacks Project, Tag 03X2](https://stacks.math.columbia.edu/tag/03X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A Zariski covering of an object of a big syntomic site is tautologically equivalent to one
 of the site's own covering families. -/
 @[stacks 03X2 "part (3)"]
 public theorem BigSyntomicSite.exists_isCovering_tautologicallyEquivalent_openCover
-    (B : BigSyntomicSite.{u}) (T : B.category) (𝒰 : Scheme.OpenCover.{w} T.obj) :
+    (B : BigSyntomicSite.{u}) (T : B.category) (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} T.obj) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent 𝒰.toPreZeroHypercover
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰.toPreZeroHypercover
           (V.map B.inclusion) :=
   B.exists_isCovering_tautologicallyEquivalent_of_sources_iso T 𝒰.toPreZeroHypercover
     (isSyntomicCovering_of_mem_zariskiPrecoverage 𝒰.mem₀)
@@ -70,7 +72,7 @@ public theorem BigSyntomicSite.exists_isCovering_tautologicallyEquivalent_openCo
 
 /-- An open cover of a scheme by the members of an open cover of its space, with each member
 mapping into the chosen open. -/
-private theorem exists_openCover_forall_mem (X : Scheme.{u}) (U : X → X.Opens)
+private theorem exists_openCover_forall_mem (X : AlgebraicGeometry.Scheme.{u}) (U : X → X.Opens)
     (hU : TopologicalSpace.IsOpenCover U) :
     ∃ (O : X.OpenCover.{u + 1}) (r : O.I₀ → X), ∀ i (y : O.X i), O.f i y ∈ U (r i) := by
   let U' : ULift.{u + 1, u} X → X.Opens := fun i => U i.down
@@ -81,7 +83,7 @@ private theorem exists_openCover_forall_mem (X : Scheme.{u}) (U : X → X.Opens)
 
 /-- Every open cover of the scheme underlying an object of the big syntomic site of `S` is
 refined by a covering family of that site. -/
-public theorem bigSyntomicOver_openCoverData (B : BigSyntomicSite.{u}) (S : Scheme.{u})
+public theorem bigSyntomicOver_openCoverData (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : BigSyntomicOver B S hS}
       (U : (BigSyntomicOver.toScheme B S hS).obj T →
@@ -115,7 +117,7 @@ public theorem bigSyntomicOver_openCoverData (B : BigSyntomicSite.{u}) (S : Sche
 /-- Every open cover of the scheme underlying an object of the big syntomic site of `S` is
 refined by a family which covers for the Zariski topology restricted from schemes. -/
 public theorem bigSyntomicOver_zariski_openCoverData (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     ∀ {T : BigSyntomicOver B S hS}
       (U : (BigSyntomicOver.toScheme B S hS).obj T →
         ((BigSyntomicOver.toScheme B S hS).obj T).Opens),
@@ -123,7 +125,7 @@ public theorem bigSyntomicOver_zariski_openCoverData (B : BigSyntomicSite.{u})
       ∃ (I : Type (u + 1)) (W : I → BigSyntomicOver B S hS) (a : ∀ i, W i ⟶ T)
         (r : I → (BigSyntomicOver.toScheme B S hS).obj T),
         Sieve.ofArrows W a ∈
-          (BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology T ∧
+          (BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology T ∧
           ∀ i y, (BigSyntomicOver.toScheme B S hS).map (a i) y ∈ U (r i) := by
   intro T U hU
   let F := BigSyntomicOver.toScheme B S hS
@@ -144,7 +146,7 @@ public theorem bigSyntomicOver_zariski_openCoverData (B : BigSyntomicSite.{u})
 
 /-- Locally constant `G`-valued maps form a sheaf on the big syntomic site of `S`. -/
 public theorem locallyConstantMaps_isSheaf_bigSyntomic (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf (BigSyntomicOver.topology B S hS)
       ((BigSyntomicOver.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -154,9 +156,9 @@ public theorem locallyConstantMaps_isSheaf_bigSyntomic (B : BigSyntomicSite.{u})
 /-- Locally constant `G`-valued maps form a sheaf on the big syntomic site of `S` for the
 Zariski topology restricted from schemes. -/
 public theorem locallyConstantMaps_isSheaf_bigSyntomicZariski (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf
-      ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       ((BigSyntomicOver.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) := by
   let F := BigSyntomicOver.toScheme B S hS
@@ -168,7 +170,7 @@ public theorem locallyConstantMaps_isSheaf_bigSyntomicZariski (B : BigSyntomicSi
 /-- Constant sheaves on the chosen big syntomic site have locally constant sections. -/
 @[stacks 03P5 "big syntomic site"]
 public def constantSheafIsoLocallyConstantMaps_bigSyntomic (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf (BigSyntomicOver.topology B S hS) (Type (max (u + 1) v))).obj G).obj ≅
     ((BigSyntomicOver.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -181,17 +183,17 @@ public def constantSheafIsoLocallyConstantMaps_bigSyntomic (B : BigSyntomicSite.
 /-- The Zariski sheafification on a chosen big syntomic site has locally constant sections. -/
 @[stacks 03P5 "Zariski sheafification on the big syntomic site"]
 public def zariskiConstantSheafIsoLocallyConstantMaps_bigSyntomic (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf
-      ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (Type (max (u + 1) v))).obj G).obj ≅
     ((BigSyntomicOver.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
   constantSheafIsoLocallyConstantMapsOn.{u, v} (BigSyntomicOver.toScheme B S hS) G
-    ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigSyntomicOver_zariski_openCoverData B S hS)
     (openCoverData_bottom (BigSyntomicOver.toScheme B S hS)
-      ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigSyntomicOver_zariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigSyntomicZariski B S hS G)
 
@@ -199,7 +201,7 @@ public def zariskiConstantSheafIsoLocallyConstantMaps_bigSyntomic (B : BigSyntom
 sections. -/
 @[stacks 03P5 "tau unit on the big syntomic site"]
 public theorem constantSheafIsoLocallyConstantMaps_bigSyntomic_unit (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigSyntomicOver.toScheme B S hS)
       (BigSyntomicOver.topology B S hS) G
       (constantSheafIsoLocallyConstantMaps_bigSyntomic B S hS G) :=
@@ -213,23 +215,23 @@ public theorem constantSheafIsoLocallyConstantMaps_bigSyntomic_unit (B : BigSynt
 sections. -/
 @[stacks 03P5 "Zariski unit on the big syntomic site"]
 public theorem zariskiConstantSheafIsoLocallyConstantMaps_bigSyntomic_unit
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigSyntomicOver.toScheme B S hS)
-      ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G
+      ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G
       (zariskiConstantSheafIsoLocallyConstantMaps_bigSyntomic B S hS G) :=
   constantSheafIsoLocallyConstantMapsOn_unit.{u, v} (BigSyntomicOver.toScheme B S hS) G
-    ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigSyntomicOver_zariski_openCoverData B S hS)
     (openCoverData_bottom (BigSyntomicOver.toScheme B S hS)
-      ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigSyntomicOver_zariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigSyntomicZariski B S hS G)
 
 /-- Representation of the constant group sheaf on the chosen big syntomic site. -/
 @[stacks 03P5 "group-valued representation on the big syntomic site"]
 public def constantGroupSheafRepresentedByConstantGroupScheme_bigSyntomic
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S (Over.post (X := B.obj S hS) B.inclusion)
       (BigSyntomicOver.topology B S hS) G := by
@@ -249,12 +251,12 @@ public def constantGroupSheafRepresentedByConstantGroupScheme_bigSyntomic
 `G_S`. -/
 @[stacks 03P5 "Zariski group sheaf on the big syntomic site"]
 public def zariskiGroupSheafRepresented_bigSyntomic (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S (Over.post (X := B.obj S hS) B.inclusion)
-      ((BigSyntomicOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G := by
+      ((BigSyntomicOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G := by
   let H := Over.post (X := B.obj S hS) B.inclusion
   let F := BigSyntomicOver.toScheme B S hS
-  let J := F.restrictedTopology Scheme.zariskiTopology
+  let J := F.restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology
   have hSet : Presheaf.IsSheaf J (H.op ⋙ locallyConstantMapsOver G S ⋙ forget GrpCat) :=
     (Presheaf.isSheaf_of_iso_iff (relativeLocallyConstantMapsIsoOnScheme S H G)).mpr
       (locallyConstantMaps_isSheaf_bigSyntomicZariski B S hS G)
@@ -268,3 +270,4 @@ public def zariskiGroupSheafRepresented_bigSyntomic (B : BigSyntomicSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

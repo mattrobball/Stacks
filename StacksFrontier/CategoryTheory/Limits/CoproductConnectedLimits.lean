@@ -40,9 +40,10 @@ the claim would read `∐ᵢ (Aᵢ × Bᵢ) ≅ (∐ᵢ Aᵢ) × (∐ᵢ Bᵢ)`.
 * [Stacks Project, Tag 002Y](https://stacks.math.columbia.edu/tag/002Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -150,3 +151,4 @@ theorem preservesLimitsOfShape_sigma
 end CategoryTheory.Limits
 
 end
+end Stacks

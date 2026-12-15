@@ -178,7 +178,7 @@ private lemma extensionProductIter_inverseImage_of_le {A : ObjectProperty C}
 finite direct sums of objects of the image: `F(add(P)) ⊂ add(F(P))`. -/
 lemma strictMap_binaryProductsClosure_le (P : ObjectProperty C) :
     P.binaryProductsClosure.strictMap F ≤ (P.strictMap F).binaryProductsClosure := by
-  have := isClosedUnderBinaryProducts_inverseImage F (P.strictMap F).binaryProductsClosure
+  have := CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_inverseImage F (P.strictMap F).binaryProductsClosure
   rintro _ ⟨X, hX⟩
   exact limitsClosure_le (Q := (P.strictMap F).binaryProductsClosure.inverseImage F)
     (fun Y hY => le_limitsClosure _ _ _ (.mk Y hY)) X hX
@@ -244,9 +244,9 @@ theorem retractClosure_extensionProductIter_biSup_shift_inverseImage_of_le
       ).retractClosure ≤
       ((((⨆ i ∈ Set.Icc c d, Q.isoClosure.shift i).binaryProductsClosure.extensionProductIter n
         ).retractClosure).inverseImage F) := by
-  have hadd := isClosedUnderBinaryProducts_inverseImage F
+  have hadd := CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_inverseImage F
     (⨆ i ∈ Set.Icc c d, Q.isoClosure.shift i).binaryProductsClosure
-  have hsmd := isStableUnderRetracts_inverseImage
+  have hsmd := CategoryTheory.ObjectProperty.isStableUnderRetracts_inverseImage
     (((⨆ i ∈ Set.Icc c d, Q.isoClosure.shift i).binaryProductsClosure.extensionProductIter n
       ).retractClosure) F
   rw [retractClosure_le_iff]

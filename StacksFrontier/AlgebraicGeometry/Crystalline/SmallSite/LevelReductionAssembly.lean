@@ -112,6 +112,7 @@ Item (07JB) is **not** carried at the system of [Stacks, Tag 07JN]: it is
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -121,8 +122,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -721,7 +722,7 @@ def reduction07JGWholeSpaceOfLevelwise
         ((wholeSpaceLevelScalars hp 0).sections F)}.Finite) :
     Reduction07JG S A (wholeSpaceSystemEnvelope hp 0).ring g Omega d S.p dx hp :=
   (levelReduction07JGOfLevelwise R E
-      (_root_.Crystalline.uniformLevel (affineSituation S hp)) hdx theta thetaPow hfam hco hfin
+      (uniformLevel (affineSituation S hp)) hdx theta thetaPow hfam hco hfin
       (fun F e ↦ pow_smul_eq_zero_wholeSpaceLevelSections hp 0 e F)).toReduction07JG rfl
 
 /-- **The hypothesis bundle of [Stacks, Proposition 60.17.4, Tag 07JH] is inhabited**, from the
@@ -758,3 +759,4 @@ end WholeSpace
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

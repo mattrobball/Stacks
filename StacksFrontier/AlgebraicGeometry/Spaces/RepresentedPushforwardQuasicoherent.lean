@@ -36,15 +36,17 @@ statement about the small étale sites of the two *schemes*.
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 /-- The direct image of modules along a morphism of representable algebraic spaces is the small
@@ -63,10 +65,10 @@ noncomputable def representedModulePushforwardObjIso
 quasi-coherence of the small étale direct image on the underlying schemes. -/
 theorem isQuasicoherentOnSite_modulePushforward_representedSmallEtaleModule_iff
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS T')) :
-    ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
-        (representedSmallEtaleModule B S hS T' M)).IsQuasicoherentOnSite ↔
-      ((SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).obj
-        M).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
+        (representedSmallEtaleModule B S hS T' M))) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).obj
+        M)) := by
   rw [← isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS T]
   exact ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso
       (representedModulePushforwardObjIso B S hS g M).symm,
@@ -80,10 +82,10 @@ corresponding module on the small étale site of the scheme underlying `T'`, rea
 theorem isQuasicoherentOnSite_modulePushforward_representedSpaceMap_iff
     (F : Modules.{u, u} B S hS (yoneda.obj T')
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T')) :
-    ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj F).IsQuasicoherentOnSite ↔
-      ((SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).obj
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj F)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).obj
         ((representedSmallEtaleModuleEquivalence B S hS T').inverse.obj
-          F)).IsQuasicoherentOnSite := by
+          F))) := by
   have e : representedSmallEtaleModule B S hS T'
       ((representedSmallEtaleModuleEquivalence B S hS T').inverse.obj F) ≅ F :=
     (representedSmallEtaleModuleEquivalence B S hS T').counitIso.app F
@@ -96,3 +98,4 @@ theorem isQuasicoherentOnSite_modulePushforward_representedSpaceMap_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

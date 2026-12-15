@@ -35,13 +35,15 @@ Descent, Proposition 03DX (2) at the small étale site); by linearity and natura
 then agree on `N(A)`.  Those charts cover every chart of `Z`, and `M` is separated.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] {L : C ⥤ D} {R : D ⥤ C}
 
@@ -56,8 +58,9 @@ theorem epi_counit_app_of_map_injective (adj : L ⊣ R) (X : D)
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two morphisms out of a quasi-coherent `𝒪_Z`-module which agree on the sections over every
 base-changed chart `V ×_W Z`, `V` an affine étale chart of `W`, of a representable morphism
@@ -65,11 +68,11 @@ base-changed chart `V ×_W Z`, `V` an affine étale chart of `W`, of a represent
 theorem eq_of_forall_smallBaseChange {Z W : AlgebraicSpaces B S hS} (g : Z ⟶ W)
     (hrep : yoneda.relativelyRepresentable g.hom)
     (haff : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf g.hom)
-    {N M : Modules.{u, u} B S hS Z.obj Z.property} (hN : N.IsQuasicoherentOnSite) (φ₁ φ₂ : N ⟶ M)
+    {N M : Modules.{u, u} B S hS Z.obj Z.property} (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ₁ φ₂ : N ⟶ M)
     (h : ∀ V : SmallEtale B S hS W.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
         φ₁.val.app (op ((smallBaseChange B S hS g hrep).obj V)) =
           φ₂.val.app (op ((smallBaseChange B S hS g hrep).obj V))) :
     φ₁ = φ₂ := by
@@ -79,9 +82,9 @@ theorem eq_of_forall_smallBaseChange {Z W : AlgebraicSpaces B S hS} (g : Z ⟶ W
     let A' := (smallBaseChange B S hS g hrep).obj V
     let a : A ⟶ A' := ObjectProperty.homMk (CostructuredArrow.homMk
       (hrep.lift A.obj.hom q hq.symm) (hrep.lift_fst _ _ _))
-    have hA'aff : IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj
+    have hA'aff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj
         A') :=
-      @isAffine_of_isAffineHom _ _ ((BigFppfOver.toScheme B S hS).map (hrep.snd V.obj.hom))
+      @AlgebraicGeometry.isAffine_of_isAffineHom _ _ ((BigFppfOver.toScheme B S hS).map (hrep.snd V.obj.hom))
         (haff.property V.obj.hom _ _ (hrep.isPullback V.obj.hom)) hVaff
     ext x
     obtain ⟨t,
@@ -113,7 +116,7 @@ quasi-coherent module.**  If `g : Z ⟶ W` is an affine morphism of algebraic sp
 quasi-coherent `𝒪_Z`-module and `φ₁ φ₂ : N ⟶ M` have the same direct image, then `φ₁ = φ₂`. -/
 theorem eq_of_modulePushforward_map_eq_of_isAffineHom {Z W : AlgebraicSpaces B S hS}
     (g : Z ⟶ W) (hg : IsAffineHom B S hS g.hom)
-    {N M : Modules.{u, u} B S hS Z.obj Z.property} (hN : N.IsQuasicoherentOnSite) (φ₁ φ₂ : N ⟶ M)
+    {N M : Modules.{u, u} B S hS Z.obj Z.property} (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ₁ φ₂ : N ⟶ M)
     (h : (modulePushforward B S hS g).map φ₁ = (modulePushforward B S hS g).map φ₂) :
     φ₁ = φ₂ := by
   obtain ⟨hrep, haff⟩ :=
@@ -132,11 +135,12 @@ quasi-coherent modules.**  For an affine morphism `g : Z ⟶ W` of algebraic spa
 quasi-coherent `𝒪_Z`-module `N`, the counit `g^*g_*N ⟶ N` is an epimorphism. -/
 theorem epi_counit_modulePullbackAdjunction_app_of_isAffineHom (Z W : AlgebraicSpaces B S hS)
     (g : Z ⟶ W) (hg : IsAffineHom B S hS g.hom) (N : Modules.{u, u} B S hS Z.obj Z.property)
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Epi ((modulePullbackAdjunction B S hS g).counit.app N) :=
-  (modulePullbackAdjunction B S hS g).epi_counit_app_of_map_injective N
+  (CategoryTheory.Adjunction.epi_counit_app_of_map_injective (modulePullbackAdjunction B S hS g) N)
     fun _ => eq_of_modulePushforward_map_eq_of_isAffineHom B S hS g hg hN
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,7 +52,7 @@ origin vanishes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedTensorSpectralSequence
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CochainComplex.DerivedTensorSpectralSequence
 
 universe u
 

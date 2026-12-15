@@ -52,10 +52,11 @@ of `Over X` is the Čech complex of the one morphism out of the family's disjoin
 * [Stacks Project, Tag 03DS](https://stacks.math.columbia.edu/tag/03DS)
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe m w u
 
@@ -63,7 +64,7 @@ universe m w u
 
 namespace CategoryTheory
 
-open AlgebraicTopology
+open _root_.AlgebraicTopology
 
 /-- The forgetful functor of `CommAlgCat` to types carries finite products to products. -/
 public instance preservesFiniteProducts_forget_commAlgCat (R : Type u) [CommRing R] :
@@ -105,27 +106,28 @@ algebras to products.** -/
 public instance preservesFiniteProducts_tensorModuleFunctor (R : Type u) [CommRing R]
     (M : Type m) [AddCommGroup M] [Module R M] :
     PreservesFiniteProducts
-      (tensorModuleFunctor R M : CommAlgCat.{u} R ⥤ ModuleCat.{max u m} R) :=
+      (AlgebraicTopology.tensorModuleFunctor R M : CommAlgCat.{u} R ⥤ ModuleCat.{max u m} R) :=
   letI e : forget₂ (CommAlgCat.{u} R) (AlgCat.{u} R) ⋙
       forget₂ (AlgCat.{u} R) (ModuleCat.{u} R) ⋙
         (tensorRightModuleFunctor R M : ModuleCat.{u} R ⥤ ModuleCat.{max u m} R) ≅
-      (tensorModuleFunctor R M : CommAlgCat.{u} R ⥤ ModuleCat.{max u m} R) :=
+      (AlgebraicTopology.tensorModuleFunctor R M : CommAlgCat.{u} R ⥤ ModuleCat.{max u m} R) :=
     NatIso.ofComponents (fun _ => Iso.refl _) (by intro X Y f; rfl)
   ⟨fun _ => preservesLimitsOfShape_of_natIso e⟩
 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The coordinate rings of the objects of `Over X` -/
 
 /-- The coordinate rings of the objects of `Over X`, as rings under the coordinate ring of `X`. -/
-public def overGammaUnder (X : Scheme.{u}) : (Over X)ᵒᵖ ⥤ Under (Scheme.Γ.obj (op X)) :=
-  (Under.opEquivOpOver X).inverse ⋙ Under.post Scheme.Γ
+public def overGammaUnder (X : AlgebraicGeometry.Scheme.{u}) : (Over X)ᵒᵖ ⥤ Under (AlgebraicGeometry.Scheme.Γ.obj (op X)) :=
+  (Under.opEquivOpOver X).inverse ⋙ Under.post AlgebraicGeometry.Scheme.Γ
 
 /-- **`Stacks.Sites.gammaUnder` is the restriction of `AlgebraicGeometry.overGammaUnder` along
 `CategoryTheory.Over.post`**, by definition. -/
-public theorem gammaUnder_eq_comp_overGammaUnder (S : Scheme.{u}) {C : Type (u + 1)}
+public theorem gammaUnder_eq_comp_overGammaUnder (S : AlgebraicGeometry.Scheme.{u}) {C : Type (u + 1)}
     [Category.{u} C] (toOver : C ⥤ Over S) (T : C) :
     Stacks.Sites.gammaUnder S toOver T =
       (Over.post (toOver ⋙ Over.forget S)).op ⋙
@@ -133,22 +135,22 @@ public theorem gammaUnder_eq_comp_overGammaUnder (S : Scheme.{u}) {C : Type (u +
   rfl
 
 /-- **The coordinate rings of the objects of `Over X` take finite coproducts to products.** -/
-public instance preservesFiniteProducts_overGammaUnder (X : Scheme.{u}) :
+public instance preservesFiniteProducts_overGammaUnder (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteProducts (overGammaUnder X) :=
   inferInstanceAs (PreservesFiniteProducts
-    ((Under.opEquivOpOver X).inverse ⋙ Under.post Scheme.Γ))
+    ((Under.opEquivOpOver X).inverse ⋙ Under.post AlgebraicGeometry.Scheme.Γ))
 
 /-- The coordinate rings of the objects of `Over X`, as algebras over the universe lift of the
 coordinate ring of `X`. -/
-public def overGammaAlg (X : Scheme.{u}) :
-    (Over X)ᵒᵖ ⥤ CommAlgCat.{u} (ULift.{u} (Scheme.Γ.obj (op X))) :=
-  overGammaUnder X ⋙ Under.map (Stacks.Sites.uliftHom (Scheme.Γ.obj (op X))) ⋙
+public def overGammaAlg (X : AlgebraicGeometry.Scheme.{u}) :
+    (Over X)ᵒᵖ ⥤ CommAlgCat.{u} (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op X))) :=
+  overGammaUnder X ⋙ Under.map (Stacks.Sites.uliftHom (AlgebraicGeometry.Scheme.Γ.obj (op X))) ⋙
     (commAlgCatEquivUnder
-      (CommRingCat.of (ULift.{u} (Scheme.Γ.obj (op X))))).inverse
+      (CommRingCat.of (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op X))))).inverse
 
 /-- **`Stacks.Sites.gammaAlg` is the restriction of `AlgebraicGeometry.overGammaAlg` along
 `CategoryTheory.Over.post`**, by definition. -/
-public theorem gammaAlg_eq_comp_overGammaAlg (S : Scheme.{u}) {C : Type (u + 1)}
+public theorem gammaAlg_eq_comp_overGammaAlg (S : AlgebraicGeometry.Scheme.{u}) {C : Type (u + 1)}
     [Category.{u} C] (toOver : C ⥤ Over S) (T : C) :
     Stacks.Sites.gammaAlg S toOver T =
       (Over.post (toOver ⋙ Over.forget S)).op ⋙
@@ -157,17 +159,17 @@ public theorem gammaAlg_eq_comp_overGammaAlg (S : Scheme.{u}) {C : Type (u + 1)}
 
 /-- The carrier of `AlgebraicGeometry.overGammaAlg` at an object of `Over X` is its coordinate
 ring: only the base ring is universe-lifted. -/
-public theorem overGammaAlg_obj_carrier (X : Scheme.{u}) (V : Over X) :
+public theorem overGammaAlg_obj_carrier (X : AlgebraicGeometry.Scheme.{u}) (V : Over X) :
     ((overGammaAlg X).obj (op V) : Type u) = Γ(V.left, ⊤) :=
   rfl
 
 /-- **The coordinate algebras of the objects of `Over X` take finite coproducts to products.** -/
-public instance preservesFiniteProducts_overGammaAlg (X : Scheme.{u}) :
+public instance preservesFiniteProducts_overGammaAlg (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteProducts (overGammaAlg X) :=
   inferInstanceAs (PreservesFiniteProducts
-    (overGammaUnder X ⋙ Under.map (Stacks.Sites.uliftHom (Scheme.Γ.obj (op X))) ⋙
+    (overGammaUnder X ⋙ Under.map (Stacks.Sites.uliftHom (AlgebraicGeometry.Scheme.Γ.obj (op X))) ⋙
       (commAlgCatEquivUnder
-        (CommRingCat.of (ULift.{u} (Scheme.Γ.obj (op X))))).inverse))
+        (CommRingCat.of (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op X))))).inverse))
 
 /-! ### The coefficient presheaf -/
 
@@ -177,37 +179,37 @@ public instance preservesFiniteProducts_overGammaAlg (X : Scheme.{u}) :
 This is `AlgebraicGeometry.overGammaAlg` followed by the coefficient functor
 `Stacks.Descent.amitsurCoefficients` of the Amitsur complex and the forgetful functor to abelian
 groups. -/
-public def overTensorPresheaf (X : Scheme.{u}) (M : Type m) [AddCommGroup M]
-    [Module (Scheme.Γ.obj (op X) : Type u) M] :
+public def overTensorPresheaf (X : AlgebraicGeometry.Scheme.{u}) (M : Type m) [AddCommGroup M]
+    [Module (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M] :
     (Over X)ᵒᵖ ⥤ AddCommGrpCat.{max u m} :=
   overGammaAlg X ⋙
-    Stacks.Descent.amitsurCoefficients.{u, u, m} (Scheme.Γ.obj (op X) : Type u) M ⋙
-      forget₂ (ModuleCat.{max u m} (Scheme.Γ.obj (op X) : Type u)) AddCommGrpCat.{max u m}
+    Stacks.Descent.amitsurCoefficients.{u, u, m} (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M ⋙
+      forget₂ (ModuleCat.{max u m} (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u)) AddCommGrpCat.{max u m}
 
 /-- **The coefficient presheaf carries finite coproducts of schemes over `X` to products.** -/
-public instance preservesFiniteProducts_overTensorPresheaf (X : Scheme.{u}) (M : Type m)
-    [AddCommGroup M] [Module (Scheme.Γ.obj (op X) : Type u) M] :
+public instance preservesFiniteProducts_overTensorPresheaf (X : AlgebraicGeometry.Scheme.{u}) (M : Type m)
+    [AddCommGroup M] [Module (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M] :
     PreservesFiniteProducts (overTensorPresheaf X M) := by
   let : PreservesFiniteProducts
       (ModuleCat.restrictScalars.{max u m}
-        (algebraMap (Scheme.Γ.obj (op X) : Type u)
-          (ULift.{u} (Scheme.Γ.obj (op X) : Type u)))) :=
+        (algebraMap (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u)
+          (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u)))) :=
     Functor.preservesFiniteProductsOfAdditive _
   let : PreservesFiniteProducts
-      (forget₂ (ModuleCat.{max u m} (Scheme.Γ.obj (op X) : Type u)) AddCommGrpCat.{max u m}) :=
+      (forget₂ (ModuleCat.{max u m} (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u)) AddCommGrpCat.{max u m}) :=
     Functor.preservesFiniteProductsOfAdditive _
   exact inferInstanceAs (PreservesFiniteProducts
     (overGammaAlg X ⋙
-      Stacks.Descent.amitsurCoefficients.{u, u, m} (Scheme.Γ.obj (op X) : Type u) M ⋙
-        forget₂ (ModuleCat.{max u m} (Scheme.Γ.obj (op X) : Type u)) AddCommGrpCat.{max u m}))
+      Stacks.Descent.amitsurCoefficients.{u, u, m} (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M ⋙
+        forget₂ (ModuleCat.{max u m} (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u)) AddCommGrpCat.{max u m}))
 
 /-! ### The one-member reduction -/
 
 /-- **[Stacks, Tag 03FI] part (3) for the bare-module coefficient presheaf**: for a finite
 covering family of an object of `Over X`, the canonical refinement by the one morphism out of
 the disjoint union of the family induces an isomorphism of Čech complexes. -/
-public theorem isIso_cechComplexMap_coproductRefinement_overTensorPresheaf (X : Scheme.{u})
-    (M : Type m) [AddCommGroup M] [Module (Scheme.Γ.obj (op X) : Type u) M] {T : Over X}
+public theorem isIso_cechComplexMap_coproductRefinement_overTensorPresheaf (X : AlgebraicGeometry.Scheme.{u})
+    (M : Type m) [AddCommGroup M] [Module (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M] {T : Over X}
     (E : PreZeroHypercover.{max u m} T) [Finite E.I₀] :
     IsIso (Stacks.CechSite.cechComplexMap E
       (PreZeroHypercover.singleton.{max u m} (Limits.Sigma.desc E.f))
@@ -217,3 +219,4 @@ public theorem isIso_cechComplexMap_coproductRefinement_overTensorPresheaf (X : 
 end AlgebraicGeometry
 
 end
+end Stacks

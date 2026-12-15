@@ -56,31 +56,33 @@ about the notion and is not part of the definition.
 * [Stacks Project, Tag 08DI](https://stacks.math.columbia.edu/tag/08DI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
 
 universe d' u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- An open `W ⊆ X ×_S X` through which the relative diagonal `Δ_{X/S} : X ⟶ X ×_S X` factors
 as a closed immersion `Δ : X ⟶ W`. -/
 structure DiagonalOpen where
   /-- The open subscheme `W` of `X ×_S X`. -/
-  W : Scheme.{u}
+  W : AlgebraicGeometry.Scheme.{u}
   /-- The open immersion exhibiting `W` as an open of `X ×_S X`. -/
   ι : W ⟶ Limits.pullback f f
   /-- `ι` is an open immersion. -/
-  isOpenImmersion : IsOpenImmersion ι
+  isOpenImmersion : AlgebraicGeometry.IsOpenImmersion ι
   /-- The factorization `Δ : X ⟶ W` of the relative diagonal. -/
   diag : X ⟶ W
   /-- `Δ` is a closed immersion. -/
-  isClosedImmersion : IsClosedImmersion diag
+  isClosedImmersion : AlgebraicGeometry.IsClosedImmersion diag
   /-- `Δ` followed by the open immersion is the relative diagonal of `f`. -/
   fac : diag ≫ ι = Limits.pullback.diagonal f
 
@@ -153,7 +155,7 @@ than `S`-perfectness (Stacks 0DI0); at the zero certificate it is pseudo-coheren
 family whose underived tensor products are those of sheaves of modules it is Stacks 0E2T, by
 `AlgebraicGeometry.Scheme.Hom.isRelativeDualizingComplex_iff_isRelativeDualizingPair`.
 Stacks 0E2T is `AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingPair`. -/
-structure IsRelativeDualizingComplex [Flat f] [LocallyOfFinitePresentation f]
+structure IsRelativeDualizingComplex [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (Dten : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -168,7 +170,7 @@ structure IsRelativeDualizingComplex [Flat f] [LocallyOfFinitePresentation f]
 
 /-- Characterization of a relative dualizing complex by relative perfectness of `K` and the
 isomorphism condition on the map that `ξ` defines. -/
-theorem isRelativeDualizingComplex_iff [Flat f] [LocallyOfFinitePresentation f]
+theorem isRelativeDualizingComplex_iff [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (Dten : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -182,3 +184,4 @@ theorem isRelativeDualizingComplex_iff [Flat f] [LocallyOfFinitePresentation f]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

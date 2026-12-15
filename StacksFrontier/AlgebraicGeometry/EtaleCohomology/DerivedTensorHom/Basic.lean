@@ -28,8 +28,8 @@ definition the derived category of modules over the ringed site `(X_étale, Λ̲
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -58,7 +58,7 @@ abbrev etaleDerivedHom :
     (DerivedCategory (EtaleModules.{u, r} Λ X))ᵒᵖ ⥤ DerivedCategory (EtaleModules.{u, r} Λ X) ⥤
       DerivedCategory (EtaleModules.{u, r} Λ X) :=
   TensorHomAdjunction.transportHom (etaleDerivedEquivalence.{u, r} Λ X)
-    (RingedSite.derivedSheafHomBifunctor (etaleRingedSite.{u, r} Λ X))
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (etaleRingedSite.{u, r} Λ X))
 
 /-- **The tensor–internal-Hom adjunction of [Stacks, Tag 08J8] on `D(X_étale, Λ)`**, natural in
 the three objects ([Stacks, Tag 08J9]): `Hom(A, RHom_Λ(B, M)) ≃ Hom(A ⊗^L_Λ B, M)`. -/

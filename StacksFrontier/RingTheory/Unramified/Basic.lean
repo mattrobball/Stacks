@@ -202,7 +202,7 @@ only if the module of differentials `Ω_{S/R}` is zero. -/
 `Hom_R(S, A) → Hom_R(S, A/I)` for every `R`-algebra `A` in the universe of `S` and every ideal `I`
 with `I ^ 2 = ⊥`; (2) is `Subsingleton Ω[S⁄R]`. Proved from Mathlib's
 `Algebra.FormallyUnramified.iff_comp_injective`."]
-theorem Algebra.forall_comp_injective_iff_subsingleton_kaehlerDifferential
+theorem _root_.Stacks.Algebra.forall_comp_injective_iff_subsingleton_kaehlerDifferential
     (R : Type*) (S : Type u) [CommRing R] [CommRing S] [Algebra R S] :
     (∀ ⦃A : Type u⦄ [CommRing A] [Algebra R A] (I : Ideal A), I ^ 2 = ⊥ →
       Function.Injective ((Ideal.Quotient.mkₐ R I).comp : (S →ₐ[R] A) → S →ₐ[R] A ⧸ I)) ↔
@@ -288,10 +288,10 @@ equivalence is not an equivalence of two conditions that always hold or always f
 is Mathlib's `Algebra.Etale`, formally étale plus finite presentation, which is the source's
 Definition 00U1 by its Lemma 00UR; flat is `Module.Flat R S`; G-unramified and unramified are
 `Algebra.GUnramified` and `Algebra.Unramified` (Definition 00UT). See the module docstring."]
-public theorem Algebra.Etale.tfae (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] :
+public theorem _root_.Stacks.Algebra.Etale.tfae (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] :
     List.TFAE
       [Algebra.Etale R S,
-       Module.Flat R S ∧ Algebra.GUnramified R S,
+       Module.Flat R S ∧ Stacks.Algebra.GUnramified R S,
        Module.Flat R S ∧ Algebra.Unramified R S ∧ Algebra.FinitePresentation R S] :=
     by apply Stacks.Unramified.EtaleFlatCriterion.solution
 
@@ -307,7 +307,7 @@ unramified is equivalent to all the localized maps `R → S_𝔮` being formally
 unramified, which in turn is equivalent to all the maps `R_𝔭 → S_𝔮` (with
 `𝔭 = R ∩ 𝔮`) being formally unramified. -/
 @[stacks 04E8, ega "IV 17.4.2" "Affine case of a ⇔ e"]
-theorem formally_unramified_local
+theorem _root_.Stacks.formally_unramified_local
     (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] :
     List.TFAE
       [ Algebra.FormallyUnramified R S,
@@ -397,7 +397,7 @@ family of `R`-algebra maps `ιmap i : S i →ₐ[R] T` (every element of `T` is 
 for some `i` and `x`). If every `S i` is formally unramified over `R`, then so is `T`.
 This applies in particular to the directed colimit of formally unramified algebras. -/
 @[ega "0 19.10.3" "more general"]
-theorem Algebra.FormallyUnramified.of_jointly_surjective
+theorem _root_.Stacks.Algebra.FormallyUnramified.of_jointly_surjective
     (hsurj : ∀ s : T, ∃ (i : ι) (x : S i), ιmap i x = s)
     (hunram : ∀ i, Algebra.FormallyUnramified R (S i)) :
     Algebra.FormallyUnramified R T := by
@@ -425,7 +425,7 @@ system of `R`-algebras. The structure map `R → DirectLimit` is
 this is independent of the basepoint, so the structure is the unique one for which
 every `Ring.DirectLimit.of … i` is an `R`-algebra homomorphism (see
 `Ring.DirectLimit.of_commutes`). -/
-@[reducible] noncomputable def directLimitAlgebra :
+@[reducible] noncomputable def _root_.Stacks.directLimitAlgebra :
     Algebra R (Ring.DirectLimit S (fun i j h => (φ i j h : S i → S j))) :=
   ((Ring.DirectLimit.of S (fun i j h => (φ i j h : S i → S j)) (Classical.arbitrary ι)).comp
     (algebraMap R (S (Classical.arbitrary ι)))).toAlgebra
@@ -435,11 +435,11 @@ every `Ring.DirectLimit.of … i` is an `R`-algebra homomorphism (see
 `Ring.DirectLimit.of … i` is an `R`-algebra homomorphism, i.e. it commutes with the
 structure maps from `R`. This is automatic (no hypothesis), so it pins down the
 algebra structure as the correct colimit structure. -/
-theorem Ring.DirectLimit.of_commutes (i : ι) (r : R) :
-    letI := directLimitAlgebra φ
+theorem _root_.Stacks.Ring.DirectLimit.of_commutes (i : ι) (r : R) :
+    letI := Stacks.directLimitAlgebra φ
     (Ring.DirectLimit.of S (fun i j h => (φ i j h : S i → S j)) i) (algebraMap R (S i) r)
       = algebraMap R (Ring.DirectLimit S (fun i j h => (φ i j h : S i → S j))) r := by
-  let := directLimitAlgebra φ
+  let := Stacks.directLimitAlgebra φ
   rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
   obtain ⟨k, hik, hi₀k⟩ := IsDirected.directed (r := (· ≤ ·)) i (Classical.arbitrary ι)
   rw [← Ring.DirectLimit.of_f (f := fun i j h => (φ i j h : S i → S j)) hik,
@@ -453,16 +453,16 @@ over `R`, then so is the direct limit. (No extra compatibility hypothesis is nee
 the canonical maps `Ring.DirectLimit.of … i` are automatically `R`-algebra
 homomorphisms, cf. `Ring.DirectLimit.of_commutes`.) -/
 @[stacks 07QE]
-theorem Algebra.FormallyUnramified.directLimit
+theorem _root_.Stacks.Algebra.FormallyUnramified.directLimit
     [DirectedSystem S (fun i j h => (φ i j h : S i → S j))]
     (hunram : ∀ i, Algebra.FormallyUnramified R (S i)) :
-    letI := directLimitAlgebra φ
+    letI := Stacks.directLimitAlgebra φ
     Algebra.FormallyUnramified R (Ring.DirectLimit S (fun i j h => (φ i j h : S i → S j))) := by
-  let := directLimitAlgebra φ
+  let := Stacks.directLimitAlgebra φ
   let ιmap : (i : ι) → S i →ₐ[R] Ring.DirectLimit S (fun i j h => (φ i j h : S i → S j)) := fun i =>
     { Ring.DirectLimit.of S (fun i j h => (φ i j h : S i → S j)) i with
-      commutes' := Ring.DirectLimit.of_commutes φ i }
-  exact Algebra.FormallyUnramified.of_jointly_surjective ιmap Ring.DirectLimit.exists_of hunram
+      commutes' := Stacks.Ring.DirectLimit.of_commutes φ i }
+  exact Stacks.Algebra.FormallyUnramified.of_jointly_surjective ιmap Ring.DirectLimit.exists_of hunram
 
 end Concrete
 

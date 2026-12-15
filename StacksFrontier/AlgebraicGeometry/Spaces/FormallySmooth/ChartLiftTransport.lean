@@ -43,15 +43,17 @@ Nothing here is specific to formal smoothness, and no hypothesis on `X` is neede
 * [Stacks Project, Tag 04AL](https://stacks.math.columbia.edu/tag/04AL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A section of an étale chart can be rechosen with a prescribed restriction.** Let
 `a : yoneda.obj U ⟶ X` be an étale representable chart, let `i : W₀ ⟶ W` be a square-zero
@@ -67,11 +69,11 @@ theorem exists_chart_hom_of_restrict_app_eq
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {W₀ W : BigFppfOver B S hS}
-    (hW₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj W₀))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hW₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     {i : W₀ ⟶ W} (hi : IsSquareZeroClosedImmersion B S hS i) (p q : W ⟶ U)
     (h : a.app (op W₀) (i ≫ p) = a.app (op W₀) (i ≫ q)) :
     ∃ q' : W ⟶ U, i ≫ q' = i ≫ q ∧ a.app (op W) q' = a.app (op W) p := by
@@ -89,7 +91,7 @@ theorem exists_chart_hom_of_restrict_app_eq
     rw [hρ₀def]; exact ha.rep.lift'_snd _ _ _
   -- The second projection of `R` is étale, hence formally étale.
   have hsnd : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (ha.rep.snd a)) :=
     (presheaf_yoneda_map_etale_iff B S hS (ha.rep.snd a)).2 (ha.property_snd a)
   -- It extends the section of `R` over `W₀` to one over `W` whose second component is `p`.
@@ -108,3 +110,4 @@ theorem exists_chart_hom_of_restrict_app_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

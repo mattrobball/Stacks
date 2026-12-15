@@ -33,7 +33,8 @@ strengthens it to a natural isomorphism, for use downstream.
 
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits
 universe u
 
 namespace CategoryTheory.OverShriek
@@ -158,3 +159,4 @@ noncomputable def prodOverPullbackOverPushforwardAdjunction :
 end Shriek
 
 end CategoryTheory.OverShriek
+end Stacks

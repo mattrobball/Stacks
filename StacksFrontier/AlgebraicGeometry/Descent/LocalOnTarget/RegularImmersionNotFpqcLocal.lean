@@ -68,7 +68,7 @@ namespace AlgebraicGeometry
 
 /-- The coproduct of a family of morphisms, evaluated on a point of a summand, is the image of
 that point under the corresponding member. -/
-theorem sigmaMap_sigmaι_apply {ι : Type v} [Small.{u} ι] {Y X : ι → Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.sigmaMap_sigmaι_apply {ι : Type v} [Small.{u} ι] {Y X : ι → Scheme.{u}}
     (α : ∀ i, Y i ⟶ X i) (j : ι) (z : Y j) :
     Limits.Sigma.map α (Sigma.ι Y j z) = Sigma.ι X j (α j z) := by
   rw [← Scheme.Hom.comp_apply, Sigma.ι_map, Scheme.Hom.comp_apply]
@@ -76,7 +76,7 @@ theorem sigmaMap_sigmaι_apply {ι : Type v} [Small.{u} ι] {Y X : ι → Scheme
 /-- **The van Kampen square of a coproduct of schemes.** The base change of `∐ Y ⟶ ∐ X` along
 the `i`-th coproduct inclusion of the target is the `i`-th member `Y i ⟶ X i`, for an arbitrary
 small index type. -/
-theorem isPullback_sigmaι_sigmaMap {ι : Type v} [Small.{u} ι] {Y X : ι → Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_sigmaι_sigmaMap {ι : Type v} [Small.{u} ι] {Y X : ι → Scheme.{u}}
     (α : ∀ i, Y i ⟶ X i) (i : ι) :
     IsPullback (α i) (Sigma.ι Y i) (Sigma.ι X i) (Limits.Sigma.map α) := by
   apply IsOpenImmersion.isPullback _ _ _ _ (by simp)
@@ -94,7 +94,7 @@ theorem isPullback_sigmaι_sigmaMap {ι : Type v} [Small.{u} ι] {Y X : ι → S
 /-- **A property Zariski local at the target is stable under small disjoint unions.** The
 coproduct inclusions of the target form an open cover, along which the coproduct of the family
 pulls back to its members. -/
-theorem IsZariskiLocalAtTarget.sigmaMap_of_small {P : MorphismProperty Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.IsZariskiLocalAtTarget.sigmaMap_of_small {P : MorphismProperty Scheme.{u}}
     [IsZariskiLocalAtTarget P] {ι : Type v} [Small.{u} ι] {X Y : ι → Scheme.{u}}
     (g : ∀ j, X j ⟶ Y j) (hg : ∀ j, P (g j)) :
     P (Limits.Sigma.map g) := by

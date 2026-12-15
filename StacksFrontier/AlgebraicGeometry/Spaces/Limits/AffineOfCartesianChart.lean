@@ -53,51 +53,53 @@ into the position required.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Over the terminal scheme, a morphism of underlying schemes is a morphism of the site. -/
-def terminalHomMk {X Y : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+def terminalHomMk {X Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
     (φ : (BigFppfOver.toScheme B _ hZ).obj X ⟶ (BigFppfOver.toScheme B _ hZ).obj Y) : X ⟶ Y :=
   Over.homMk (ObjectProperty.homMk φ) (by apply ObjectProperty.hom_ext; exact terminal.hom_ext _ _)
 
 /-- The underlying morphism of schemes of `terminalHomMk φ` is `φ`. -/
-@[simp] theorem toScheme_map_terminalHomMk {X Y : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+@[simp] theorem toScheme_map_terminalHomMk {X Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
     (φ : (BigFppfOver.toScheme B _ hZ).obj X ⟶ (BigFppfOver.toScheme B _ hZ).obj Y) :
     (BigFppfOver.toScheme B _ hZ).map (terminalHomMk B hZ φ) = φ := rfl
 
 /-- Over the terminal scheme, a scheme of the site is an object of the site. -/
-abbrev terminalObj {X : Scheme.{u}} (hX : B.Contains X) : BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+abbrev terminalObj {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
   BigFppfOver.mk B _ hZ hX (terminal.from X)
 
 /-- Pullbacks of presheaves on the big fppf site over the terminal scheme (instance search
 times out without this shortcut). -/
 private instance hasPullbacks_presheaf_AffineOfCartesianChart :
-    HasPullbacks ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) := inferInstance
+    HasPullbacks ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_AffineOfCartesianChart
-    {X Y Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {X Y Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 section Chart
 
-variable {B hZ} {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-  (hF : IsAlgebraicSpace B _ hZ F) {U R : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+variable {B hZ} {F : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+  (hF : IsAlgebraicSpace B _ hZ F) {U R : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
   (f : yoneda.obj U ⟶ F) (t s : R ⟶ U) (hR : IsPullback (yoneda.map t) (yoneda.map s) f f)
   (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B _ hZ))) f)
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B _ hZ))) f)
   (het : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B _ hZ))) f)
-  {SA SP : BigFppfOver B (⊤_ Scheme.{u}) hZ} (π : SP ⟶ SA) (a : U ⟶ SA) (b : U ⟶ SP)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B _ hZ))) f)
+  {SA SP : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (π : SP ⟶ SA) (a : U ⟶ SA) (b : U ⟶ SP)
   (hab : b ≫ π = a) (hsa : s ≫ a = t ≫ a)
 
 include hR hF hsurj het hsa in
@@ -105,7 +107,7 @@ include hR hF hsurj het hsa in
 theorem exists_desc_chart : ∃ g : F ⟶ yoneda.obj SA, f ≫ g = yoneda.map a := by
   obtain ⟨hRsh, hUsh, ⟨hcolim⟩⟩ :=
     isCoequalizer_of_surjectiveEtale B _ hZ f t s hR hF hsurj het
-  let J := BigFppfOver.topology B (⊤_ Scheme.{u}) hZ
+  let J := BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   have hSAsh : Presheaf.IsSheaf J (yoneda.obj SA) := BigFppfOver.isSheaf_yoneda_obj B _ hZ SA
   let G : Sheaf J (Type u) := ⟨yoneda.obj SA, hSAsh⟩
   let k : (⟨yoneda.obj U, hUsh⟩ : Sheaf J (Type u)) ⟶ G := ⟨yoneda.map a⟩
@@ -134,10 +136,10 @@ theorem isPullback_chart_of_isIso_lift (g : F ⟶ yoneda.obj SA) (hg : f ≫ g =
       ((BigFppfOver.toScheme B _ hZ).map t ≫ (BigFppfOver.toScheme B _ hZ).map b)
       (lift_condition hab hsa))) :
     IsPullback f (yoneda.map b) g (yoneda.map π) := by
-  set G := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
+  set G := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   set Θ := pullback.lift (G.map s) (G.map t ≫ G.map b) (lift_condition hab hsa) with hΘ
   have hsq : f ≫ g = yoneda.map b ≫ yoneda.map π := by rw [hg, ← Functor.map_comp, hab]
-  let c : yoneda.obj U ⟶ pullback g (yoneda.map π) := pullback.lift f (yoneda.map b) hsq
+  let c : yoneda.obj U ⟶ Limits.pullback g (yoneda.map π) := pullback.lift f (yoneda.map b) hsq
   have hcfst : c ≫ pullback.fst _ _ = f := pullback.lift_fst _ _ _
   have hcsnd : c ≫ pullback.snd _ _ = yoneda.map b := pullback.lift_snd _ _ _
   -- `c` is a monomorphism
@@ -174,7 +176,7 @@ theorem isPullback_chart_of_isIso_lift (g : F ⟶ yoneda.obj SA) (hg : f ≫ g =
   have hloc : Presheaf.IsLocallySurjective (BigFppfOver.topology B _ hZ) c := by
     constructor
     intro T x
-    let X : yoneda.obj T ⟶ pullback g (yoneda.map π) := yonedaEquiv.symm x
+    let X : yoneda.obj T ⟶ Limits.pullback g (yoneda.map π) := yonedaEquiv.symm x
     let zz : yoneda.obj T ⟶ F := X ≫ pullback.fst _ _
     refine (BigFppfOver.topology B _ hZ).superset_covering ?_
       ((isLocallySurjective_of_surjective_etale B _ hZ f hsurj het).imageSieve_mem
@@ -218,7 +220,7 @@ theorem isPullback_chart_of_isIso_lift (g : F ⟶ yoneda.obj SA) (hg : f ≫ g =
   have : IsIso c :=
     NormalizationGluing.isIso_of_mono_of_isLocallySurjective_of_isSheaf B _ hZ
       (BigFppfOver.isSheaf_yoneda_obj B _ hZ U)
-      (Presheaf.isSheaf_pullback _ g (yoneda.map π) hF.isSheaf
+      (CategoryTheory.Presheaf.isSheaf_pullback _ g (yoneda.map π) hF.isSheaf
         (BigFppfOver.isSheaf_yoneda_obj B _ hZ SP) (BigFppfOver.isSheaf_yoneda_obj B _ hZ SA))
       c hmono hloc
   exact IsPullback.of_iso_pullback ⟨hsq⟩ (asIso c) hcfst hcsnd
@@ -229,10 +231,10 @@ With the data of `AlgebraicGeometry.Space.isPullback_chart_of_isIso_lift`, if `U
 have affine underlying schemes and `SP ⟶ SA` is flat and surjective, then `F` is an affine
 algebraic space. -/
 theorem isAffineSpace_of_isIso_lift
-    (hU : IsAffine ((BigFppfOver.toScheme B _ hZ).obj U))
-    (hSA : IsAffine ((BigFppfOver.toScheme B _ hZ).obj SA))
-    (hSP : IsAffine ((BigFppfOver.toScheme B _ hZ).obj SP))
-    [Flat ((BigFppfOver.toScheme B _ hZ).map π)] [Surjective ((BigFppfOver.toScheme B _ hZ).map π)]
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj U))
+    (hSA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj SA))
+    (hSP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj SP))
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B _ hZ).map π)] [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B _ hZ).map π)]
     (hiso : IsIso (pullback.lift ((BigFppfOver.toScheme B _ hZ).map s)
       ((BigFppfOver.toScheme B _ hZ).map t ≫ (BigFppfOver.toScheme B _ hZ).map b)
       (lift_condition hab hsa))) :
@@ -245,13 +247,13 @@ theorem isAffineSpace_of_isIso_lift
   let π' : SP' ⟶ SA' := ObjectProperty.homMk π
   let 𝒰 : PreZeroHypercover.{u + 1} SA' := PreZeroHypercover.singleton π'
   have hmem : Presieve.map (BigAffineFppf.toScheme B _ hZ) 𝒰.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B _ hZ).obj SA') := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B _ hZ).obj SA') := by
     rw [PreZeroHypercover.presieve₀_singleton, Presieve.map_singleton]
-    have : Flat ((BigAffineFppf.toScheme B _ hZ).map π') :=
-      inferInstanceAs (Flat ((BigFppfOver.toScheme B _ hZ).map π))
-    have : Surjective ((BigAffineFppf.toScheme B _ hZ).map π') :=
-      inferInstanceAs (Surjective ((BigFppfOver.toScheme B _ hZ).map π))
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage _
+    have : AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B _ hZ).map π') :=
+      inferInstanceAs (AlgebraicGeometry.Flat ((BigFppfOver.toScheme B _ hZ).map π))
+    have : AlgebraicGeometry.Surjective ((BigAffineFppf.toScheme B _ hZ).map π') :=
+      inferInstanceAs (AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B _ hZ).map π))
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage _
   obtain ⟨W, p, q, hpq⟩ := isEffectiveAffineDescentAlongFpqc B _ hZ SA' 𝒰
     (inferInstanceAs (Finite PUnit)) hmem hF (isAlgebraicSpace_yoneda B _ hZ SA) g (𝟙 _)
     (fun _ => ⟨U', f, b, by rwa [Category.comp_id]⟩)
@@ -264,7 +266,7 @@ end Chart
 
 section Rings
 
-variable {U R : Scheme.{u}} (s t : R ⟶ U) {A P : Type u} [CommRing A] [CommRing P] [Algebra A P]
+variable {U R : AlgebraicGeometry.Scheme.{u}} (s t : R ⟶ U) {A P : Type u} [CommRing A] [CommRing P] [Algebra A P]
   (α : CommRingCat.of A ⟶ Γ(U, ⊤)) (ψ : CommRingCat.of P ⟶ Γ(U, ⊤))
 
 variable {s t α ψ} in
@@ -273,24 +275,24 @@ variable {s t α ψ} in
 the same map along `s` and `t`, and `ψ` restricts to `α` on `A`. -/
 theorem lift_cond_of_rings (hψ : CommRingCat.ofHom (algebraMap A P) ≫ ψ = α)
     (hst : α ≫ s.appTop = α ≫ t.appTop) :
-    s ≫ U.toSpecΓ ≫ Spec.map α =
-      (t ≫ U.toSpecΓ ≫ Spec.map ψ) ≫ Spec.map (CommRingCat.ofHom (algebraMap A P)) := by
-  have h1 : ∀ f : R ⟶ U, f ≫ U.toSpecΓ ≫ Spec.map α = R.toSpecΓ ≫ Spec.map (α ≫ f.appTop) :=
-    fun f => by rw [Spec.map_comp, Scheme.toSpecΓ_naturality_assoc]
-  rw [h1 s, hst, ← h1 t, ← hψ, Spec.map_comp]
+    s ≫ U.toSpecΓ ≫ AlgebraicGeometry.Spec.map α =
+      (t ≫ U.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A P)) := by
+  have h1 : ∀ f : R ⟶ U, f ≫ U.toSpecΓ ≫ AlgebraicGeometry.Spec.map α = R.toSpecΓ ≫ AlgebraicGeometry.Spec.map (α ≫ f.appTop) :=
+    fun f => by rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc]
+  rw [h1 s, hst, ← h1 t, ← hψ, AlgebraicGeometry.Spec.map_comp]
   simp only [Category.assoc]
 
 /-- **The square of Stacks 084U on affine schemes, from the rings.** If `R → U ×_{Spec A} Spec P`
 is described on rings by a bijection `Γ(U) ⊗_A P ≅ Γ(R)`, `x ⊗ p ↦ s^* x · t^* (ψ p)`, then the
 morphism `(s, t ≫ b)` into the fibre product is an isomorphism. -/
-theorem isIso_lift_of_bijective [IsAffine U] [IsAffine R]
+theorem isIso_lift_of_bijective [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine R]
     (hψ : CommRingCat.ofHom (algebraMap A P) ≫ ψ = α)
     (hst : α ≫ s.appTop = α ≫ t.appTop)
     (hbij : letI := α.hom.toAlgebra
       ∃ h, Function.Bijective (Stacks.AffineStageCore.tensorLift (A := A) s.appTop.hom
         (t.appTop.hom.comp ψ.hom) h)) :
-    IsIso (pullback.lift s (t ≫ U.toSpecΓ ≫ Spec.map ψ) (lift_cond_of_rings hψ hst) :
-      R ⟶ pullback (U.toSpecΓ ≫ Spec.map α) (Spec.map (CommRingCat.ofHom (algebraMap A P)))) := by
+    IsIso (pullback.lift s (t ≫ U.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) (lift_cond_of_rings hψ hst) :
+      R ⟶ Limits.pullback (U.toSpecΓ ≫ AlgebraicGeometry.Spec.map α) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A P)))) := by
   let := α.hom.toAlgebra
   obtain ⟨h, hb⟩ := hbij
   let Θ : Γ(U, ⊤) ⊗[A] P ≃+* Γ(R, ⊤) := RingEquiv.ofBijective
@@ -304,20 +306,20 @@ theorem isIso_lift_of_bijective [IsAffine U] [IsAffine R]
       simp [Θ]
     · ext x
       simp [Θ]
-  have hpb : IsPullback s (t ≫ U.toSpecΓ ≫ Spec.map ψ) (U.toSpecΓ ≫ Spec.map α)
-      (Spec.map (CommRingCat.ofHom (algebraMap A P))) :=
-    (isPullback_SpecMap_of_isPushout _ _ _ _ hpo).of_iso
+  have hpb : IsPullback s (t ≫ U.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) (U.toSpecΓ ≫ AlgebraicGeometry.Spec.map α)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A P))) :=
+    (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpo).of_iso
     (asIso R.toSpecΓ).symm (asIso U.toSpecΓ).symm (Iso.refl _) (Iso.refl _)
     (by
       rw [Iso.symm_hom, Iso.symm_hom, asIso_inv, asIso_inv, IsIso.eq_inv_comp,
-        ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc, IsIso.hom_inv_id,
+        ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc, IsIso.hom_inv_id,
         Category.comp_id])
     (by
       rw [Iso.symm_hom, asIso_inv, IsIso.eq_inv_comp, Iso.refl_hom, Category.comp_id,
-        Spec.map_comp, ← Scheme.toSpecΓ_naturality_assoc])
+        AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc])
     (by simp)
     (by simp)
-  have : pullback.lift s (t ≫ U.toSpecΓ ≫ Spec.map ψ) (lift_cond_of_rings hψ hst) =
+  have : pullback.lift s (t ≫ U.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) (lift_cond_of_rings hψ hst) =
       hpb.isoPullback.hom := by
     apply pullback.hom_ext
     · rw [pullback.lift_fst, IsPullback.isoPullback_hom_fst]
@@ -330,3 +332,4 @@ end Rings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

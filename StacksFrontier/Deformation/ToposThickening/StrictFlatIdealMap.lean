@@ -76,10 +76,11 @@ comparison.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe v u w v' u' w' v'' u'' w'' v''' u''' w'''
@@ -163,3 +164,4 @@ end MorphismOfThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

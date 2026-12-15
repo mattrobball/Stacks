@@ -4,7 +4,8 @@ public import StacksFrontier.NumberTheory.Cyclotomic.OneAddPow.QuotientPolynomia
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 /-! ### Ramification of a mixed-characteristic cyclotomic extension
 
@@ -23,7 +24,7 @@ structure map.
 
 section CyclotomicQuotientRamification
 
-open scoped IntermediateField
+open scoped _root_.IntermediateField
 
 attribute [local instance] FractionRing.liftAlgebra
 attribute [local instance] Ideal.Quotient.field
@@ -247,3 +248,4 @@ theorem cyclotomic_galois_and_degree
   exact ⟨hfin, hg, hdvd⟩
 
 end CyclotomicQuotientRamification
+end Stacks

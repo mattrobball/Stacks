@@ -189,8 +189,8 @@ theorem pullHom_eq_mapComp'_comp {C : Type u} [Category.{v} C]
 `AlgebraicGeometry.modulePullbackPseudofunctor`, as in `Stacks.Descent.galoisMapComp'_inv_app`. -/
 theorem galoisMapComp'_hom_app {X₁ X₂ X₃ : Scheme.{u}} (p : X₂ ⟶ X₃) (q : X₁ ⟶ X₂)
     (r : X₁ ⟶ X₃) (h : q ≫ p = r)
-    (M : modulePullbackPseudofunctor.{u}.obj (.mk (op X₃))) :
-    (modulePullbackPseudofunctor.mapComp' p.op.toLoc q.op.toLoc r.op.toLoc
+    (M : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.obj (.mk (op X₃))) :
+    (AlgebraicGeometry.modulePullbackPseudofunctor.mapComp' p.op.toLoc q.op.toLoc r.op.toLoc
         (by simp [← h])).hom.toNatTrans.app M =
       ((Scheme.Modules.pullbackCongr h).inv ≫ (Scheme.Modules.pullbackComp q p).inv).app M := by
   subst h; rfl
@@ -198,9 +198,9 @@ theorem galoisMapComp'_hom_app {X₁ X₂ X₃ : Scheme.{u}} (p : X₂ ⟶ X₃)
 /-- **`pullHom` for `AlgebraicGeometry.modulePullbackPseudofunctor`, written with
 `AlgebraicGeometry.Scheme.Modules.pullbackComp`.** -/
 theorem pullHom_eq_pullbackComp {X Y Z : Scheme.{u}} {f₁ f₂ : Y ⟶ X} {g : Z ⟶ Y}
-    {gf₁ gf₂ : Z ⟶ X} {M : modulePullbackPseudofunctor.{u}.obj (.mk (op X))}
-    (φ : (modulePullbackPseudofunctor.map f₁.op.toLoc).toFunctor.obj M ⟶
-      (modulePullbackPseudofunctor.map f₂.op.toLoc).toFunctor.obj M)
+    {gf₁ gf₂ : Z ⟶ X} {M : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.obj (.mk (op X))}
+    (φ : (AlgebraicGeometry.modulePullbackPseudofunctor.map f₁.op.toLoc).toFunctor.obj M ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map f₂.op.toLoc).toFunctor.obj M)
     (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) :
     pullHom φ g gf₁ gf₂ hgf₁ hgf₂ =
       (Scheme.Modules.pullbackCongr hgf₁).inv.app M ≫
@@ -504,7 +504,7 @@ theorem pullHom_specTransitionIsoOfDescentData (D : ModuleCat.DescentData.{u, u,
     (hh₂ : ψ.hom.comp (tensorInr R B).hom = χ₂.hom)
     (hc₁ : Spec.map ψ ≫ Spec.map (tensorInl R B) = Spec.map χ₁)
     (hc₂ : Spec.map ψ ≫ Spec.map (tensorInr R B) = Spec.map χ₂) :
-    pullHom (F := modulePullbackPseudofunctor.{u})
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
         (X₁ := Spec (CommRingCat.of B)) (X₂ := Spec (CommRingCat.of B))
         (M₁ := (tilde.functor (CommRingCat.of B)).obj D.module)
         (M₂ := (tilde.functor (CommRingCat.of B)).obj D.module)

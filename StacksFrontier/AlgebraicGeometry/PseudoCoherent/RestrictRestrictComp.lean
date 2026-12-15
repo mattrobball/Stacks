@@ -43,26 +43,28 @@ them to `W`:
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 attribute [local instance] isContinuous_restrictOpensInclusion
 
 /-- **Restriction to an open subspace is a pushforward of sheaves of modules**, along the
 inclusion of the opens of the subspace into the opens of `X` and the identity of `𝒪_{X|U}`. -/
-public theorem restrictModules_eq_pushforward (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+public theorem restrictModules_eq_pushforward (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     restrictModules X U = SheafOfModules.pushforward.{u} (F := restrictOpensInclusion X U)
       (𝟙 (structureSheafOfRings (X.restrict U.isOpenEmbedding))) :=
   rfl
 
 namespace CorrespondingOpens
 
-variable {X : RingedSpace.{u, u}} {U : Opens X.carrier} (D : CorrespondingOpens X U)
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {U : Opens X.carrier} (D : CorrespondingOpens X U)
 
 /-! ### Double restriction as a single pushforward -/
 
@@ -195,3 +197,4 @@ end CorrespondingOpens
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

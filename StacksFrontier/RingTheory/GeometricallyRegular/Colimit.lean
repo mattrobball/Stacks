@@ -38,7 +38,7 @@ namespace Stacks.GeometricallyRegular.FieldColimit
 
 
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A finite set of elements of the supremum of a nonempty directed family of subfields is
 contained in a single member of the family. -/
@@ -168,11 +168,11 @@ geometrically regular over every `t i`, then `A` is geometrically regular over `
   restriction of scalars along `t i ↪ k` (`IsScalarTower ↥(t i) k A`), and geometric regularity \
   is `Algebra.IsGeometricallyRegular` (Definition 0382), which already implies the Noetherianness \
   Definition 0382 assumes. See the module docstring."]
-public theorem IsGeometricallyRegular.of_directed_of_iSup_eq_top {k : Type u} {A : Type v}
+public theorem _root_.Stacks.Algebra.IsGeometricallyRegular.of_directed_of_iSup_eq_top {k : Type u} {A : Type v}
     {ι : Type w} [Nonempty ι] [Field k] [CommRing A] [Algebra k A] (t : ι → Subfield k)
     (dir : Directed (· ≤ ·) t) (htop : ⨆ i, t i = ⊤)
-    [∀ i, IsGeometricallyRegular (t i) A] :
-    IsGeometricallyRegular k A :=
+    [∀ i, Stacks.Algebra.IsGeometricallyRegular (t i) A] :
+    Stacks.Algebra.IsGeometricallyRegular k A :=
   Stacks.GeometricallyRegular.FieldColimit.solution t dir htop
 
 end Algebra

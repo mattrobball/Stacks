@@ -41,11 +41,13 @@ on that choice.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- On the slice over an object `y` with `Over y` essentially small, sheafification of abelian
 presheaves exists and inverts exactly the locally bijective morphisms. -/
@@ -58,7 +60,7 @@ private theorem hasSheafify_and_wEqualsLocallyBijective_over {C : Type (u + 1)} 
 
 namespace FlatFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (y : FlatFppf B S hS 𝒳)
 
 /-- The image under `f'_y` of the terminal object `U/U` of the flat-fppf site of `(Sch/U)` maps to
@@ -66,7 +68,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 def primedSiteFunctorTerminalHom :
     (primedSiteFunctor B S hS (objectStackMap B S hS 𝒳 y.obj) y.property).obj
       ⟨Over.mk (𝟙 (𝒳.val.val.p.obj y.obj)), flatObject_schemeStack_id.{u, w} B S hS _⟩ ⟶ y :=
-  ObjectProperty.homMk (Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+  ObjectProperty.homMk (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (𝒳.val.val.p.obj y.obj) (Functor.Fiber.mk (a := y.obj) rfl) (Over.mk (𝟙 _))).φ
 
 /-- `f'_y` is continuous (Stacks 07AT (2)), as a local instance. -/
@@ -87,8 +89,8 @@ theorem isPresentedByGlobalSections_pushforward_primedSiteFunctor
       y.property).sheafPushforwardContinuous RingCat.{u}
         (topology B S hS (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj)))
         (topology B S hS 𝒳)).obj R) [IsIso χ]
-    {H : SheafOfModules.{u} R} (hH : (H.over y).HasGlobalPresentation) :
-    ((SheafOfModules.pushforward.{u} χ).obj H).IsPresentedByGlobalSections := by
+    {H : SheafOfModules.{u} R} (hH : (Stacks.SheafOfModules.HasGlobalPresentation (H.over y))) :
+    (Stacks.SheafOfModules.IsPresentedByGlobalSections ((SheafOfModules.pushforward.{u} χ).obj H)) := by
   have := isCocontinuous_subsiteFunctor_topology B S hS (objectStackMap B S hS 𝒳 y.obj)
     y.property
   have := hasSheafify_addCommGrpCat B S hS (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj))
@@ -106,7 +108,7 @@ end FlatFppf
 
 namespace LisseEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (y : LisseEtale.{u, w} B S hS 𝒳)
 
 /-- The image under `f'_y` of the terminal object `U/U` of the lisse-étale site of `(Sch/U)` maps
@@ -114,7 +116,7 @@ to `y`, by the chosen cartesian arrow of the 2-Yoneda lemma. -/
 def primedSiteFunctorTerminalHom :
     (primedSiteFunctor.{u, w} B S hS (objectStackMap B S hS 𝒳 y.obj) y.property).obj
       ⟨Over.mk (𝟙 (𝒳.val.val.p.obj y.obj)), smoothObject_schemeStack_id.{u, w} B S hS _⟩ ⟶ y :=
-  ObjectProperty.homMk (Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+  ObjectProperty.homMk (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (𝒳.val.val.p.obj y.obj) (Functor.Fiber.mk (a := y.obj) rfl) (Over.mk (𝟙 _))).φ
 
 /-- `f'_y` is continuous (Stacks 07AT (1)), as a local instance. -/
@@ -137,8 +139,8 @@ theorem isPresentedByGlobalSections_pushforward_primedSiteFunctor
       y.property).sheafPushforwardContinuous RingCat.{u}
         (inclusionTopology.{u, w} B S hS (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj)))
         (inclusionTopology.{u, w} B S hS 𝒳)).obj R) [IsIso χ]
-    {H : SheafOfModules.{u} R} (hH : (H.over y).HasGlobalPresentation) :
-    ((SheafOfModules.pushforward.{u} χ).obj H).IsPresentedByGlobalSections := by
+    {H : SheafOfModules.{u} R} (hH : (Stacks.SheafOfModules.HasGlobalPresentation (H.over y))) :
+    (Stacks.SheafOfModules.IsPresentedByGlobalSections ((SheafOfModules.pushforward.{u} χ).obj H)) := by
   have := isCocontinuous_subsiteFunctor.{u, w} B S hS (objectStackMap B S hS 𝒳 y.obj)
     y.property
   have := hasSheafify_inclusionTopology B S hS
@@ -157,3 +159,4 @@ theorem isPresentedByGlobalSections_pushforward_primedSiteFunctor
 end LisseEtale
 
 end AlgebraicGeometry.Stack
+end Stacks

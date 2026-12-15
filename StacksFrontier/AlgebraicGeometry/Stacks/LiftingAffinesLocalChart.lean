@@ -15,15 +15,17 @@ change along a thickening `𝒳 ⟶ 𝒳'` is an algebraic space `U_w` with a mo
 whose range is a thickening, and a relatively smooth projection to `𝒳`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The 1-morphism of the stack of an étale morphism of representable spaces is smooth.** -/
 theorem isSmooth_map_yoneda_of_etale {U V : BigFppfOver B S hS} (φ : U ⟶ V)
@@ -55,22 +57,22 @@ theorem exists_thickeningChart_square {𝒳 𝒳' : AlgebraicStacks.{u, w} B S h
     ∃ (U : AlgebraicSpaces B S hS) (iU : U ⟶ U')
       (a : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U ⟶ 𝒳)
       (γ : (algebraicSpaceStackFunctor.{u, w} B S hS).map iU ≫ b ≅ a ≫ ι),
-      Nonempty (Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq b ι)) ∧
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq b ι)) ∧
       IsRelativelySmooth.{u, u, u + 1} B S hS a.hom ∧ Mono iU.hom ∧
       Space.IsThickening B S hS U' (Subfunctor.range iU.hom) := by
   have hrep : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom ι.hom).pt :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom ι.hom).pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ ι.hom b.hom _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         b.hom ι.hom) hι.1.1
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS U'.obj U'.property)
   obtain ⟨U, c, a, γ, ⟨hγ⟩⟩ := exists_isTwoFibreProduct_algebraicSpaceStackFunctor_obj b ι hrep
   obtain ⟨iU, rfl⟩ : ∃ iU : U ⟶ U', (algebraicSpaceStackFunctor.{u, w} B S hS).map iU = c :=
     ⟨_, algebraicSpaceStackFunctor_map_homMk_representingMap c⟩
   have hsw' := isTwoFibreProduct_underlying_algebraicStacks B S hS _
-    (Bicategory.isTwoFibreProduct_swap hγ)
-  let Q := (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq b ι).underlying
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hγ)
+  let Q := (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq b ι).underlying
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_underlying_algebraicStacks B S hS _ hγ
   have hth := mono_and_isThickening_range_representingMap_fst B S hS ι.hom b.hom
     (isRelativeThickening_of_isThickening B S hS hι) Q hQ U.obj U'.obj U.property U'.property
@@ -131,3 +133,4 @@ theorem exists_closedSubscheme_of_isThickening {X : BigFppfOver B S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

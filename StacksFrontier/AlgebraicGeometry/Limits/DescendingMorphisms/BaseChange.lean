@@ -77,7 +77,8 @@ theory of cofiltered limits with affine transition morphisms.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
@@ -93,6 +94,7 @@ instance essentiallySmall_over {I : Type v} [Category.{w} I] [EssentiallySmall.{
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical comparison morphism into a pullback out of the corner of a pullback square
 is an isomorphism. -/
@@ -111,7 +113,7 @@ lemma isIso_pullback_lift_of_isPullback {C : Type*} [Category C] {P A B Z : C}
 
 section Comparison
 
-variable {S T T' : Scheme.{u}}
+variable {S T T' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism `T ×_S X ⟶ T ×_S Y` induced by a morphism `f : X ⟶ Y` of schemes over `S`. The
 base-change parameter is the first pullback factor. -/
@@ -167,7 +169,7 @@ arbitrary presentations of the two base changes as cartesian squares. If `m` is 
 the tops of two such squares commuting with the projections to `T` and lying over `f` on the other
 side, then `m` is the base change of `f`. -/
 lemma isoPullback_hom_comp_baseChangeMap (g : T ⟶ S) {X Y : Over S} (f : X ⟶ Y)
-    {P Q : Scheme.{u}} {pX : P ⟶ T} {qX : P ⟶ X.left} (hP : IsPullback pX qX g X.hom)
+    {P Q : AlgebraicGeometry.Scheme.{u}} {pX : P ⟶ T} {qX : P ⟶ X.left} (hP : IsPullback pX qX g X.hom)
     {pY : Q ⟶ T} {qY : Q ⟶ Y.left} (hQ : IsPullback pY qY g Y.hom) (m : P ⟶ Q)
     (h₁ : m ≫ pY = pX) (h₂ : m ≫ qY = qX ≫ f.left) :
     hP.isoPullback.hom ≫ baseChangeMap g X Y f = m ≫ hQ.isoPullback.hom := by
@@ -180,7 +182,7 @@ lemma isoPullback_hom_comp_baseChangeMap (g : T ⟶ S) {X Y : Over S} (f : X ⟶
 /-- `AlgebraicGeometry.isoPullback_hom_comp_baseChangeMap` in the direction in which a cartesian
 square is transported along the two identifications: the base change of `f` becomes `m` itself. -/
 lemma baseChangeMap_comp_isoPullback_inv (g : T ⟶ S) {X Y : Over S} (f : X ⟶ Y)
-    {P Q : Scheme.{u}} {pX : P ⟶ T} {qX : P ⟶ X.left} (hP : IsPullback pX qX g X.hom)
+    {P Q : AlgebraicGeometry.Scheme.{u}} {pX : P ⟶ T} {qX : P ⟶ X.left} (hP : IsPullback pX qX g X.hom)
     {pY : Q ⟶ T} {qY : Q ⟶ Y.left} (hQ : IsPullback pY qY g Y.hom) (m : P ⟶ Q)
     (h₁ : m ≫ pY = pX) (h₂ : m ≫ qY = qX ≫ f.left) :
     baseChangeMap g X Y f ≫ hQ.isoPullback.inv = hP.isoPullback.inv ≫ m := by
@@ -224,7 +226,7 @@ noncomputable def baseChangeMapArrowIso (g : T ⟶ S) (X Y : Over S) (f : X ⟶ 
 /-- A property of morphisms of schemes which respects isomorphisms holds for
 `AlgebraicGeometry.baseChangeMap` exactly when it holds for the morphism
 `CategoryTheory.Over.pullback` produces. -/
-lemma baseChangeMap_prop_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (g : T ⟶ S)
+lemma baseChangeMap_prop_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] (g : T ⟶ S)
     (X Y : Over S) (f : X ⟶ Y) :
     P (baseChangeMap g X Y f) ↔ P ((Over.pullback g).map f).left :=
   (MorphismProperty.arrow_mk_iso_iff P (baseChangeMapArrowIso g X Y f)).symm
@@ -275,23 +277,23 @@ variable {I : Type v} [Category.{w} I]
 
 /-- The diagram of base changes of a scheme `X` over the stage `D.obj i` along the transition
 morphisms of the inverse system: it sends a later stage `j ⟶ i` to `D.obj j ×_{D.obj i} X`. -/
-noncomputable abbrev baseChangeDiagram (D : I ⥤ Scheme.{u}) (i : I) (X : Over (D.obj i)) :
-    Over i ⥤ Scheme.{u} :=
+noncomputable abbrev baseChangeDiagram (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) (X : Over (D.obj i)) :
+    Over i ⥤ AlgebraicGeometry.Scheme.{u} :=
   Over.post D ⋙ Over.pullback X.hom ⋙ Over.forget X.left
 
 /-- The cone on `AlgebraicGeometry.baseChangeDiagram` whose point is the base change of `X` to the
 limit of the inverse system. -/
-noncomputable abbrev baseChangeCone (D : I ⥤ Scheme.{u}) (c : Cone D) (i : I)
+noncomputable abbrev baseChangeCone (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i : I)
     (X : Over (D.obj i)) : Cone (baseChangeDiagram D i X) :=
   (Over.pullback X.hom ⋙ Over.forget X.left).mapCone ((Over.conePost D i).obj c)
 
 /-- The base change of a scheme over a stage to the limit of the inverse system is the limit of
 its base changes to the later stages. -/
-noncomputable def baseChangeConeIsLimit [IsCofiltered I] (D : I ⥤ Scheme.{u}) {c : Cone D}
+noncomputable def baseChangeConeIsLimit [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) {c : Cone D}
     (hc : IsLimit c) (i : I) (X : Over (D.obj i)) : IsLimit (baseChangeCone D c i X) :=
   isLimitOfPreserves (Over.pullback X.hom ⋙ Over.forget X.left) (Over.isLimitConePost i hc)
 
-variable (D : I ⥤ Scheme.{u}) (i : I) (X : Over (D.obj i))
+variable (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) (X : Over (D.obj i))
 
 /-- The stage of the base-change diagram at `a` is `D.obj a.left ×_{D.obj i} X`. -/
 @[simp]
@@ -331,51 +333,51 @@ lemma baseChangeStructureMap_app (a : Over i) :
     (baseChangeStructureMap D i X).app a = pullback.snd (D.map a.hom) X.hom ≫ X.hom :=
   rfl
 
-variable [∀ {a b : I} (g : a ⟶ b), IsAffineHom (D.map g)]
+variable [∀ {a b : I} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g)]
 
 /-- The projection from a stage of the base-change diagram to `X` is affine. -/
 lemma isAffineHom_baseChangeDiagram_snd (a : Over i) :
-    IsAffineHom (pullback.snd (D.map a.hom) X.hom) :=
+    AlgebraicGeometry.IsAffineHom (pullback.snd (D.map a.hom) X.hom) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback (D.map a.hom) X.hom) inferInstance
 
 /-- The transition morphisms of the base-change diagram are affine, being base changes of the
 transition morphisms of the inverse system. -/
 lemma isAffineHom_baseChangeDiagram_map {a b : Over i} (g : a ⟶ b) :
-    IsAffineHom ((baseChangeDiagram D i X).map g) := by
-  have : IsAffineHom ((Over.post D).map g).left := by
-    change IsAffineHom (D.map g.left)
+    AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i X).map g) := by
+  have : AlgebraicGeometry.IsAffineHom ((Over.post D).map g).left := by
+    change AlgebraicGeometry.IsAffineHom (D.map g.left)
     infer_instance
-  exact MorphismProperty.overPullbackMap (P := @IsAffineHom) X.hom ((Over.post D).map g)
+  exact MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) X.hom ((Over.post D).map g)
     inferInstance
 
 /-- Every stage of the base-change diagram of an affine scheme is affine. -/
-lemma isAffine_baseChangeDiagram_obj [IsAffine X.left] (a : Over i) :
-    IsAffine ((baseChangeDiagram D i X).obj a) :=
-  IsAffine.of_isPullback (IsPullback.of_hasPullback (D.map a.hom) X.hom).flip
+lemma isAffine_baseChangeDiagram_obj [AlgebraicGeometry.IsAffine X.left] (a : Over i) :
+    AlgebraicGeometry.IsAffine ((baseChangeDiagram D i X).obj a) :=
+  AlgebraicGeometry.IsAffine.of_isPullback (IsPullback.of_hasPullback (D.map a.hom) X.hom).flip
 
 /-- The projection from a stage of the base-change diagram to `X` is quasi-compact. -/
 lemma quasiCompact_baseChangeDiagram_snd (a : Over i) :
-    QuasiCompact (pullback.snd (D.map a.hom) X.hom) :=
+    AlgebraicGeometry.QuasiCompact (pullback.snd (D.map a.hom) X.hom) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback (D.map a.hom) X.hom) inferInstance
 
 /-- The projection from a stage of the base-change diagram to `X` is quasi-separated. -/
 lemma quasiSeparated_baseChangeDiagram_snd (a : Over i) :
-    QuasiSeparated (pullback.snd (D.map a.hom) X.hom) :=
+    AlgebraicGeometry.QuasiSeparated (pullback.snd (D.map a.hom) X.hom) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback (D.map a.hom) X.hom) inferInstance
 
 /-- Every stage of the base-change diagram of a quasi-compact scheme is quasi-compact. -/
 lemma compactSpace_baseChangeDiagram_obj [CompactSpace X.left] (a : Over i) :
     CompactSpace ((baseChangeDiagram D i X).obj a) :=
-  @QuasiCompact.compactSpace_of_compactSpace _ _ _ (quasiCompact_baseChangeDiagram_snd D i X a)
+  @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ _ (quasiCompact_baseChangeDiagram_snd D i X a)
     inferInstance
 
 /-- Every stage of the base-change diagram of a quasi-separated scheme is quasi-separated. -/
 lemma quasiSeparatedSpace_baseChangeDiagram_obj [QuasiSeparatedSpace X.left] (a : Over i) :
     QuasiSeparatedSpace ((baseChangeDiagram D i X).obj a) :=
-  @quasiSeparatedSpace_of_quasiSeparated _ _ _ inferInstance
+  @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ _ inferInstance
     (quasiSeparated_baseChangeDiagram_snd D i X a)
 
 end Diagram
@@ -384,7 +386,7 @@ end Diagram
 
 section DiagramMap
 
-variable {I : Type v} [Category.{w} I] (D : I ⥤ Scheme.{u}) (i : I) {X Y : Over (D.obj i)}
+variable {I : Type v} [Category.{w} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) {X Y : Over (D.obj i)}
   (f : X ⟶ Y)
 
 /-- A morphism of schemes over a stage induces a morphism of the diagrams of base changes. -/
@@ -425,7 +427,7 @@ end DiagramMap
 
 section Comp
 
-variable (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] {S T U : Scheme.{u}}
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] {S T U : AlgebraicGeometry.Scheme.{u}}
   (g : T ⟶ S) (h : U ⟶ T) {X Y : Over S} (f : X ⟶ Y)
 
 /-- Base change along a composite agrees with iterated base change. -/
@@ -482,8 +484,8 @@ lemma common_stage_of_finite (i : I) {J : Type*} [Finite J] (P : Over i → J �
 
 /-- The specialisation of `AlgebraicGeometry.common_stage_of_finite` to a property of morphisms
 of schemes stable under base change, applied to finitely many morphisms over a fixed stage. -/
-lemma common_stage_of_finite_prop (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    (D : I ⥤ Scheme.{u}) (i : I) {J : Type*} [Finite J] (X Y : J → Over (D.obj i))
+lemma common_stage_of_finite_prop (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) {J : Type*} [Finite J] (X Y : J → Over (D.obj i))
     (f : ∀ j, X j ⟶ Y j)
     (h : ∀ j, ∃ (k : I) (g : k ⟶ i), P ((Over.pullback (D.map g)).map (f j)).left) :
     ∃ (k : I) (g : k ⟶ i), ∀ j, P ((Over.pullback (D.map g)).map (f j)).left := by
@@ -516,77 +518,77 @@ section Charts
 
 /-- A morphism with quasi-compact source admits finitely many affine source charts, each mapping
 into an affine chart of its target. -/
-lemma exists_finite_affine_charts {X Y : Scheme.{u}} [CompactSpace X] (f : X ⟶ Y) :
-    ∃ C : Scheme.OpenCover.{u, u} X, Finite C.I₀ ∧ (∀ j, IsAffine (C.X j)) ∧
-      ∃ (V : C.I₀ → Scheme.{u}) (b : ∀ j, V j ⟶ Y) (p : ∀ j, C.X j ⟶ V j),
-        (∀ j, IsAffine (V j)) ∧ (∀ j, IsOpenImmersion (b j)) ∧ ∀ j, p j ≫ b j = C.f j ≫ f := by
+lemma exists_finite_affine_charts {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] (f : X ⟶ Y) :
+    ∃ C : AlgebraicGeometry.Scheme.OpenCover.{u, u} X, Finite C.I₀ ∧ (∀ j, AlgebraicGeometry.IsAffine (C.X j)) ∧
+      ∃ (V : C.I₀ → AlgebraicGeometry.Scheme.{u}) (b : ∀ j, V j ⟶ Y) (p : ∀ j, C.X j ⟶ V j),
+        (∀ j, AlgebraicGeometry.IsAffine (V j)) ∧ (∀ j, AlgebraicGeometry.IsOpenImmersion (b j)) ∧ ∀ j, p j ≫ b j = C.f j ≫ f := by
   classical
   let V := Y.affineCover
   let C := V.pullback₁ f
-  let U := (Scheme.OpenCover.affineRefinement C).openCover
-  let Ufin := Scheme.OpenCover.finiteSubcover U
+  let U := (AlgebraicGeometry.Scheme.OpenCover.affineRefinement C).openCover
+  let Ufin := AlgebraicGeometry.Scheme.OpenCover.finiteSubcover U
   let k (j : Ufin.I₀) : U.I₀ := U.idx j.val
-  let t (j : Ufin.I₀) : V.I₀ := (Scheme.OpenCover.fromAffineRefinement C).s₀ (k j)
+  let t (j : Ufin.I₀) : V.I₀ := (AlgebraicGeometry.Scheme.OpenCover.fromAffineRefinement C).s₀ (k j)
   let p (j : Ufin.I₀) : Ufin.X j ⟶ V.X (t j) :=
-    (Scheme.OpenCover.fromAffineRefinement C).h₀ (k j) ≫ V.pullbackHom f (t j)
-  have (q : U.I₀) : IsAffine (U.X q) := by
-    change IsAffine ((Scheme.OpenCover.affineRefinement C).openCover.X q)
-    exact Scheme.isAffine_affineOpenCover _ _ q
+    (AlgebraicGeometry.Scheme.OpenCover.fromAffineRefinement C).h₀ (k j) ≫ V.pullbackHom f (t j)
+  have (q : U.I₀) : AlgebraicGeometry.IsAffine (U.X q) := by
+    change AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Scheme.OpenCover.affineRefinement C).openCover.X q)
+    exact AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ q
   refine ⟨Ufin, inferInstance, ?_, fun j ↦ V.X (t j), fun j ↦ V.f (t j), p, ?_, ?_, ?_⟩
   · intro j
-    change IsAffine (U.X (k j))
+    change AlgebraicGeometry.IsAffine (U.X (k j))
     infer_instance
   · intro j
     infer_instance
   · intro j
     exact V.map_prop (t j)
   · intro j
-    change (((Scheme.OpenCover.fromAffineRefinement C).h₀ (k j) ≫
+    change (((AlgebraicGeometry.Scheme.OpenCover.fromAffineRefinement C).h₀ (k j) ≫
       V.pullbackHom f (t j)) ≫ V.f (t j)) = U.f (k j) ≫ f
-    simp only [Category.assoc, Scheme.Cover.pullbackHom_map]
-    rw [← Category.assoc, (Scheme.OpenCover.fromAffineRefinement C).w₀]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.Cover.pullbackHom_map]
+    rw [← Category.assoc, (AlgebraicGeometry.Scheme.OpenCover.fromAffineRefinement C).w₀]
 
 /-- On affine schemes a locally finitely presented morphism has finitely presented map of global
 section rings. -/
-lemma finitePresentation_appTop_of_affine {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (f : X ⟶ Y) [LocallyOfFinitePresentation f] : f.appTop.hom.FinitePresentation :=
-  (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)).mp inferInstance
+lemma finitePresentation_appTop_of_affine {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f] : f.appTop.hom.FinitePresentation :=
+  (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mp inferInstance
 
-variable (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] [IsZariskiLocalAtSource P]
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] [AlgebraicGeometry.IsZariskiLocalAtSource P]
 
 omit [P.IsStableUnderBaseChange] in
 /-- If a property local at the source holds for the base change of a morphism, it holds for the
 base change of its restriction to an open chart of the source mapping into an open chart of the
 target. -/
-lemma prop_overPullback_chart [P.HasOfPostcompProperty @IsOpenImmersion] {S T : Scheme.{u}}
+lemma prop_overPullback_chart [P.HasOfPostcompProperty @AlgebraicGeometry.IsOpenImmersion] {S T : AlgebraicGeometry.Scheme.{u}}
     (g : T ⟶ S) (X Y U V : Over S) (f : X ⟶ Y) (a : U ⟶ X) (b : V ⟶ Y) (p : U ⟶ V)
-    (hp : p ≫ b = a ≫ f) [IsOpenImmersion a.left] [IsOpenImmersion b.left]
+    (hp : p ≫ b = a ≫ f) [AlgebraicGeometry.IsOpenImmersion a.left] [AlgebraicGeometry.IsOpenImmersion b.left]
     (hf : P ((Over.pullback g).map f).left) : P ((Over.pullback g).map p).left := by
-  have hmap {A B : Over S} (q : A ⟶ B) [IsOpenImmersion q.left] :
-      IsOpenImmersion ((Over.pullback g).map q).left :=
-    MorphismProperty.overPullbackMap (P := @IsOpenImmersion) g q inferInstance
+  have hmap {A B : Over S} (q : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion q.left] :
+      AlgebraicGeometry.IsOpenImmersion ((Over.pullback g).map q).left :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsOpenImmersion) g q inferInstance
   have ha := hmap a
   have hcomp : P (((Over.pullback g).map p).left ≫ ((Over.pullback g).map b).left) := by
     rw [← Over.comp_left, ← Functor.map_comp, hp, Functor.map_comp, Over.comp_left]
-    exact IsZariskiLocalAtSource.comp hf _
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.comp hf _
   exact MorphismProperty.HasOfPostcompProperty.of_postcomp ((Over.pullback g).map p).left
     ((Over.pullback g).map b).left (hmap b) hcomp
 
 /-- An open cover of a scheme over `S` induces an open cover of its base change to `T`. -/
-noncomputable def baseChangeMapOpenCover {S T : Scheme.{u}} (g : T ⟶ S) (X : Over S)
-    {J : Type*} (U : J → Over S) (a : ∀ j, U j ⟶ X) [∀ j, IsOpenImmersion (a j).left]
+noncomputable def baseChangeMapOpenCover {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (X : Over S)
+    {J : Type*} (U : J → Over S) (a : ∀ j, U j ⟶ X) [∀ j, AlgebraicGeometry.IsOpenImmersion (a j).left]
     (hcover : ∀ x : X.left, ∃ j y, (a j).left y = x) : (pullback g X.hom).OpenCover :=
-  Scheme.Cover.mkOfCovers J (fun j ↦ pullback g (U j).hom)
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers J (fun j ↦ pullback g (U j).hom)
     (fun j ↦ baseChangeMap g (U j) X (a j))
     (by
       intro x
       obtain ⟨j, y, hy⟩ := hcover ((pullback.snd g X.hom) x)
-      obtain ⟨z, hz, -⟩ := Scheme.exists_preimage_of_isPullback
+      obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
         (baseChangeMap_isPullback g (U j) X (a j)) x y hy.symm
       exact ⟨j, z, hz⟩)
     (by
       intro j
-      have : IsOpenImmersion (a j).left := ‹∀ j, IsOpenImmersion (a j).left› j
+      have : AlgebraicGeometry.IsOpenImmersion (a j).left := ‹∀ j, AlgebraicGeometry.IsOpenImmersion (a j).left› j
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (baseChangeMap_isPullback g (U j) X (a j)).flip inferInstance)
 
@@ -594,20 +596,20 @@ noncomputable def baseChangeMapOpenCover {S T : Scheme.{u}} (g : T ⟶ S) (X : O
 immersion, holds for a base change as soon as it holds for the base change of every member of a
 chart-wise factorisation of the morphism. -/
 lemma prop_overPullback_of_charts [P.IsStableUnderComposition]
-    (hoi : ∀ {A B : Scheme.{u}} (q : A ⟶ B), IsOpenImmersion q → P q) {S T : Scheme.{u}}
+    (hoi : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ B), AlgebraicGeometry.IsOpenImmersion q → P q) {S T : AlgebraicGeometry.Scheme.{u}}
     (g : T ⟶ S) (X Y : Over S) (f : X ⟶ Y) {J : Type*} (U V : J → Over S) (a : ∀ j, U j ⟶ X)
     (b : ∀ j, V j ⟶ Y) (p : ∀ j, U j ⟶ V j) (hp : ∀ j, p j ≫ b j = a j ≫ f)
-    [∀ j, IsOpenImmersion (a j).left] [∀ j, IsOpenImmersion (b j).left]
+    [∀ j, AlgebraicGeometry.IsOpenImmersion (a j).left] [∀ j, AlgebraicGeometry.IsOpenImmersion (b j).left]
     (hcover : ∀ x : X.left, ∃ j y, (a j).left y = x)
     (hchart : ∀ j, P ((Over.pullback g).map (p j)).left) :
     P ((Over.pullback g).map f).left := by
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hglobal : P (baseChangeMap g X Y f) := by
-    apply IsZariskiLocalAtSource.of_openCover (𝒰 := baseChangeMapOpenCover g X U a hcover)
+    apply AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (𝒰 := baseChangeMapOpenCover g X U a hcover)
     intro j
     change P (baseChangeMap g (U j) X (a j) ≫ baseChangeMap g X Y f)
-    have hbj : IsOpenImmersion (b j).left := ‹∀ j, IsOpenImmersion (b j).left› j
-    have hob : IsOpenImmersion (baseChangeMap g (V j) Y (b j)) :=
+    have hbj : AlgebraicGeometry.IsOpenImmersion (b j).left := ‹∀ j, AlgebraicGeometry.IsOpenImmersion (b j).left› j
+    have hob : AlgebraicGeometry.IsOpenImmersion (baseChangeMap g (V j) Y (b j)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (baseChangeMap_isPullback g (V j) Y (b j)).flip inferInstance
     have heq : baseChangeMap g (U j) X (a j) ≫ baseChangeMap g X Y f =
@@ -621,3 +623,4 @@ lemma prop_overPullback_of_charts [P.IsStableUnderComposition]
 end Charts
 
 end AlgebraicGeometry
+end Stacks

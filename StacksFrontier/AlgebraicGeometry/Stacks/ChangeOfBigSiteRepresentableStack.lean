@@ -64,11 +64,13 @@ identity of the inverse image, the inverse image being a functor.
 * [Stacks Project, Tag 04X2](https://stacks.math.columbia.edu/tag/04X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -85,7 +87,7 @@ private def equalityGroupoid (α : Type u) : Groupoid.{u} α where
 
 section Discrete
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **The identity groupoid on an algebraic space over `S`**: the object and arrow spaces are the
 space itself, the source and target maps are the identity, and composition is the first projection
@@ -146,8 +148,8 @@ private lemma discrete_fiber_hom_ext {D : Type v} [Category.{w} D] (F : Dᵒᵖ 
 and target agree to the category of elements of its object presheaf. -/
 private noncomputable def presentationToElements {D : Type v} [Category.{w} D]
     (G : Deformation.GroupoidInFunctors.{v, w, u} Dᵒᵖ) (hst : G.source = G.target) :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G)).obj ⥤
-      (presheafOfCategories (G.objects ⋙ typeToCat)).obj where
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G)).obj ⥤
+      (CategoryTheory.presheafOfCategories (G.objects ⋙ typeToCat)).obj where
   obj x := ⟨x.base, Discrete.mk x.fiber⟩
   map f := ⟨f.base, eqToHom (Discrete.ext (evaluation_eq_of_hom G hst _ f.fiber))⟩
   map_id _ := Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl
@@ -160,8 +162,8 @@ injective. -/
 private noncomputable def elementsToPresentation {D : Type v} [Category.{w} D]
     (G : Deformation.GroupoidInFunctors.{v, w, u} Dᵒᵖ)
     (hs : ∀ T, Function.Injective (G.source.app T)) :
-    (presheafOfCategories (G.objects ⋙ typeToCat)).obj ⥤
-      (presheafOfGroupoids (evaluationGroupoidFunctor G)).obj where
+    (CategoryTheory.presheafOfCategories (G.objects ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G)).obj where
   obj x := ⟨x.base, x.fiber.as⟩
   map f := ⟨f.base, eqToHom (Discrete.eq_of_hom f.fiber)⟩
   map_id _ := Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl (evaluation_hom_ext G hs _ _ _)
@@ -193,10 +195,10 @@ private theorem nonempty_presentationEquivalence {D : Type v} [Category.{w} D]
     (G : Deformation.GroupoidInFunctors.{v, w, u} Dᵒᵖ) (hst : G.source = G.target)
     (hs : ∀ T, Function.Injective (G.source.app T)) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (presheafOfGroupoids (evaluationGroupoidFunctor G)).p
-      (presheafOfCategories (G.objects ⋙ typeToCat)).p) :=
-  Functor.nonempty_equivalenceOver_of_isEquivalence
-    (isFiberedInGroupoids_presheafOfGroupoids (evaluationGroupoidFunctor G)).isFibered
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G)).p
+      (CategoryTheory.presheafOfCategories (G.objects ⋙ typeToCat)).p) :=
+  CategoryTheory.Functor.nonempty_equivalenceOver_of_isEquivalence
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids (evaluationGroupoidFunctor G)).isFibered
     (presentationToElements G hst) (isEquivalence_presentationToElements G hst hs) rfl
 
 /-- **The quotient stack of a groupoid in algebraic spaces whose source and target agree and whose
@@ -208,9 +210,9 @@ of an algebraic space is a stack, so stackifying changes nothing. -/
 theorem nonempty_equivalenceOver_quotientStack_of_discrete {A : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS A) (hst : G.source = G.target) (hiso : IsIso G.source) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver (quotientStack G).p
-      (presheafOfCategories (G.objects.obj ⋙ typeToCat)).p) := by
+      (CategoryTheory.presheafOfCategories (G.objects.obj ⋙ typeToCat)).p) := by
   let E0 : StacksRepresentableCFG.EquivalenceOver
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
       (quotientPrestack G).p :=
     { hom := ⟨(quotientPrestackEquivalence G).functor, quotientPrestackEquivalence_comp G⟩
       inv := ⟨(quotientPrestackEquivalence G).inverse, rfl⟩
@@ -238,7 +240,7 @@ theorem nonempty_equivalenceOver_quotientStack_of_discrete {A : AlgebraicSpaces 
         StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ fun _ => IsHomLift.id rfl
       counit_over :=
         StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ fun _ => IsHomLift.id rfl }
-  exact ⟨(Functor.stageThreeEquivalenceOfEquivalence.{u, u + 1, u + 1, u + 1, u}
+  exact ⟨(CategoryTheory.Functor.stageThreeEquivalenceOfEquivalence.{u, u + 1, u + 1, u + 1, u}
     (BigFppfOver.topology C S hS) (liftedFibredCategory_isStack G.objects)
     (E0.symm.trans (E'.trans EL.symm))).trans EL⟩
 
@@ -253,15 +255,15 @@ site of `S` represented by an algebraic space `F` has inverse image represented 
 image of `F`, that is by `AlgebraicGeometry.changeBigSite` applied to `F`. -/
 @[stacks 04X2 "representability by an algebraic space: the inverse image of a stack represented \
 by an algebraic space is represented by the inverse image of that same algebraic space"]
-theorem pullbackStack_equivalenceOfSpace (S : Scheme.{u}) (hS : B.Contains S)
+theorem pullbackStack_equivalenceOfSpace (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : AlgebraicSpaces B S hS) (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.p
-      (presheafOfCategories (F.obj ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F.obj ⋙ typeToCat)).p) :
     letI : 𝒳.p.IsFibered :=
       (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e
         (fibredCategory B S hS F.obj).property).isFibered
     Nonempty (StacksRepresentableCFG.EquivalenceOver (pullbackStack h S hS 𝒳).p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         (((changeBigSite B B' h S hS).obj F).obj ⋙ typeToCat)).p) := by
   have hfib𝒳 : 𝒳.p.IsFibered :=
     (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e
@@ -286,33 +288,33 @@ represented by a scheme `X` of the smaller site has inverse image represented by
 scheme, read as an object of the larger localized site. -/
 @[stacks 04X2 "representability by a scheme: the inverse image of a stack represented by a scheme \
 of the smaller big fppf site is represented by that same scheme, read in the larger one"]
-theorem pullbackStack_representableBy (S : Scheme.{u}) (hS : B.Contains S)
+theorem pullbackStack_representableBy (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : BigFppfOver B S hS) (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.RepresentableBy 𝒳.p X) :
     letI : 𝒳.p.IsFibered :=
       (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e
-        (Functor.IsFiberedInGroupoids.over_forget X)).isFibered
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X)).isFibered
     Nonempty (StacksRepresentableCFG.RepresentableBy (pullbackStack h S hS 𝒳).p
       ((inclusionOver h S hS).obj X : BigFppfOver B' S (largerContains h hS))) := by
   have hfib𝒳 : 𝒳.p.IsFibered :=
     (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e
-      (Functor.IsFiberedInGroupoids.over_forget X)).isFibered
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X)).isFibered
   obtain ⟨W⟩ := pullbackStack_equivalenceOfSpace h S hS ((schemeSpaceFunctor B S hS).obj X) 𝒳
-    (e.trans (PresheafOfCategories.sliceElementsEquivalenceOver X))
+    (e.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver X))
   have EY : StacksRepresentableCFG.EquivalenceOver
       (Over.forget ((inclusionOver h S hS).obj X : BigFppfOver B' S (largerContains h hS)))
-      (presheafOfCategories (yoneda.obj
+      (CategoryTheory.presheafOfCategories (yoneda.obj
         ((inclusionOver h S hS).obj X : BigFppfOver B' S (largerContains h hS)) ⋙
           typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver _
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _
   have EI : StacksRepresentableCFG.EquivalenceOver
-      (presheafOfCategories (yoneda.obj
+      (CategoryTheory.presheafOfCategories (yoneda.obj
         ((inclusionOver h S hS).obj X : BigFppfOver B' S (largerContains h hS)) ⋙
           typeToCat)).p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         (((changeBigSite B B' h S hS).obj ((schemeSpaceFunctor B S hS).obj X)).obj ⋙
           typeToCat)).p :=
-    PresheafOfCategories.equivalenceOverOfIso (changeBigSiteYonedaIso B B' h S hS X)
+    CategoryTheory.PresheafOfCategories.equivalenceOverOfIso (changeBigSiteYonedaIso B B' h S hS X)
   have EF : StacksRepresentableCFG.EquivalenceOver (pullbackStack h S hS 𝒳).p
       (Over.forget ((inclusionOver h S hS).obj X : BigFppfOver B' S (largerContains h hS))) :=
     W.trans (EI.symm.trans EY.symm)
@@ -323,3 +325,4 @@ end ChangeOfSite
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

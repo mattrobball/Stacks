@@ -53,14 +53,16 @@ unfolded — and `rw` type-checks its motive at a lower transparency, so an elem
 * [Stacks Project, Tag 08QF](https://stacks.math.columbia.edu/tag/08QF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open scoped TensorProduct ChangeOfRings
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -351,3 +353,4 @@ public noncomputable def cotangentComplex_homologyZeroIso :
 end CommAlgCat
 
 end
+end Stacks

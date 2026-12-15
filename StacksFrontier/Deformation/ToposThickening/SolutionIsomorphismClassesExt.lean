@@ -46,15 +46,16 @@ is the setting of the pushout construction of `O'_ξ`.
 * [Stacks Project, Tag 08V5](https://stacks.math.columbia.edu/tag/08V5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceThickening
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening
 
 universe t u v' u' w'
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} {B : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -62,7 +63,7 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   (S : RingedToposExtensionProblem X B)
   [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 namespace CompatibleFirstOrderThickening
 
@@ -125,3 +126,4 @@ end CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

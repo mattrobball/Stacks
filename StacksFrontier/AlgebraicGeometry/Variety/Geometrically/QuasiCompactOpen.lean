@@ -29,32 +29,34 @@ the open.
 
 noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The morphism `Spec L ⟶ Spec k` associated to a `k`-algebra `L`. -/
 public abbrev spectrumMap (k L : Type u) [Field k] [Field L] [Algebra k L] :
-    Spec (CommRingCat.of L) ⟶ Spec (CommRingCat.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k L))
+    AlgebraicGeometry.Spec (CommRingCat.of L) ⟶ AlgebraicGeometry.Spec (CommRingCat.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
 
 /-- The automorphism of the base change induced by a Galois automorphism of the extension. -/
 private noncomputable def galoisActionIso
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (σ : Gal(K/k)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (σ : Gal(K/k)) :
     pullback f (spectrumMap k K) ≅ pullback f (spectrumMap k K) := by
   let e := σ.toRingEquiv.toCommRingCatIso
-  let : IsIso (Spec.map e.hom) := by
-    change IsIso (Scheme.Spec.map e.hom.op)
-    exact Functor.map_isIso Scheme.Spec e.hom.op
+  let : IsIso (AlgebraicGeometry.Spec.map e.hom) := by
+    change IsIso (AlgebraicGeometry.Scheme.Spec.map e.hom.op)
+    exact Functor.map_isIso AlgebraicGeometry.Scheme.Spec e.hom.op
   let m := pullback.map f (spectrumMap k K) f (spectrumMap k K)
-    (𝟙 X) (Spec.map e.hom) (𝟙 _) (by simp)
+    (𝟙 X) (AlgebraicGeometry.Spec.map e.hom) (𝟙 _) (by simp)
     (by
-      rw [Category.comp_id, ← Spec.map_comp]
-      change Spec.map (CommRingCat.ofHom (algebraMap k K)) = _
-      rw [Spec.map_inj]
+      rw [Category.comp_id, ← AlgebraicGeometry.Spec.map_comp]
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) = _
+      rw [AlgebraicGeometry.Spec.map_inj]
       ext x
       exact (σ.commutes x).symm)
   have hm : IsIso m := by
@@ -66,7 +68,7 @@ private noncomputable def galoisActionIso
 @[reassoc (attr := simp)]
 private lemma galoisActionIso_fst
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (σ : Gal(K/k)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (σ : Gal(K/k)) :
     (galoisActionIso f σ).hom ≫ pullback.fst f (spectrumMap k K) =
       pullback.fst f (spectrumMap k K) := by
   simp [galoisActionIso, pullback.map]
@@ -76,29 +78,29 @@ automorphism of the extension. -/
 @[reassoc (attr := simp)]
 private lemma galoisActionIso_snd
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (σ : Gal(K/k)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (σ : Gal(K/k)) :
     (galoisActionIso f σ).hom ≫ pullback.snd f (spectrumMap k K) =
       pullback.snd f (spectrumMap k K) ≫
-        Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) := by
   simp [galoisActionIso, pullback.map]
 
 /-- A Galois automorphism fixing an intermediate field acts trivially on the base change
 descended to that field. -/
 private lemma galoisActionIso_comp_desc
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     (E : IntermediateField k K) [FiniteDimensional k E] (σ : Gal(K/k))
     (hσ : σ ∈ E.fixingSubgroup)
     (p : pullback f (spectrumMap k K) ⟶ pullback f (spectrumMap k E))
     (hp₁ : p ≫ pullback.fst f (spectrumMap k E) = pullback.fst f (spectrumMap k K))
     (hp₂ : p ≫ pullback.snd f (spectrumMap k E) =
-      pullback.snd f (spectrumMap k K) ≫ Spec.map (CommRingCat.ofHom (algebraMap E K))) :
+      pullback.snd f (spectrumMap k K) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K))) :
     (galoisActionIso f σ).hom ≫ p = p := by
   rw [IntermediateField.mem_fixingSubgroup_iff] at hσ
-  have hincl : Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap E K)) =
-        Spec.map (CommRingCat.ofHom (algebraMap E K)) := by
-    rw [← Spec.map_comp, Spec.map_inj]
+  have hincl : AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
     ext x
     exact hσ x.val x.property
   apply pullback.hom_ext
@@ -238,31 +240,31 @@ public noncomputable def fextCoconeIsColimit
 
 /-- The diagram of spectra of the finite subextensions. -/
 public abbrev fextSpecDiagram {k K : Type u} [Field k] [Field K] [Algebra k K] :=
-  (fextDiagram k K).op ⋙ Scheme.Spec
+  (fextDiagram k K).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- The cone of spectra over the finite subextensions. -/
 public noncomputable def fextSpecCone
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K] :
     Cone (fextSpecDiagram (k := k) (K := K)) :=
-  Scheme.Spec.mapCone (fextCocone k K).op
+  AlgebraicGeometry.Scheme.Spec.mapCone (fextCocone k K).op
 
 /-- The spectrum of an algebraic extension is the limit of the spectra of its finite
 subextensions. -/
 public noncomputable def fextSpecConeIsLimit
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K] :
     IsLimit (fextSpecCone (k := k) (K := K)) :=
-  isLimitOfPreserves Scheme.Spec (fextCoconeIsColimit (k := k) (K := K)).op
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (fextCoconeIsColimit (k := k) (K := K)).op
 
 /-- The diagram of finite subextensions, as schemes over `Spec k`. -/
 public def fextOverDiagram
     {k K : Type u} [Field k] [Field K] [Algebra k K] :
-    (FExt k K)ᵒᵖ ⥤ Over (Scheme.Spec.obj (op (CommRingCat.of k))) where
+    (FExt k K)ᵒᵖ ⥤ Over (AlgebraicGeometry.Scheme.Spec.obj (op (CommRingCat.of k))) where
   obj i := Over.mk (spectrumMap k i.unop.val)
   map {i j} f := by
-    refine Over.homMk (Spec.map (CommRingCat.ofHom
+    refine Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (IntermediateField.inclusion (leOfHom f.unop)).toRingHom)) (by
       dsimp [Over.mk, spectrumMap]
-      rw [← Spec.map_comp, Spec.map_inj]
+      rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
       ext x
       rfl)
   map_id i := by
@@ -272,7 +274,7 @@ public def fextOverDiagram
   map_comp f g := by
     ext
     simp only [Over.homMk_left, Over.comp_left]
-    rw [← Spec.map_comp, Spec.map_inj]
+    rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
     ext x
     rfl
 
@@ -283,20 +285,20 @@ public noncomputable def fextOverCone
   pt := Over.mk (spectrumMap k K)
   π.app i := by
     change Over.mk (spectrumMap k K) ⟶ Over.mk (spectrumMap k i.unop.val)
-    refine Over.homMk (Scheme.Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)).op) (by
-      change Scheme.Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)).op ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k i.unop.val)) =
-        Spec.map (CommRingCat.ofHom (algebraMap k K))
-      rw [Scheme.Spec_map]
-      rw [← Spec.map_comp, Spec.map_inj]
+    refine Over.homMk (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)).op) (by
+      change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)).op ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k i.unop.val)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+      rw [AlgebraicGeometry.Scheme.Spec_map]
+      rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
       exact congrArg CommRingCat.ofHom (IsScalarTower.algebraMap_eq k i.unop.val K).symm)
   π.naturality i j f := by
     ext
-    change Spec.map (CommRingCat.ofHom (algebraMap j.unop.val K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)) ≫
-        Spec.map (CommRingCat.ofHom
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap j.unop.val K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (IntermediateField.inclusion (leOfHom f.unop)).toRingHom)
-    rw [← Spec.map_comp, Spec.map_inj]
+    rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
     ext x
     rfl
 
@@ -305,13 +307,13 @@ public noncomputable def fextOverConeIsLimit
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K] :
     IsLimit (fextOverCone (k := k) (K := K)) := by
   have : IsCofiltered ((FExt k K)ᵒᵖ) := inferInstance
-  have : IsConnected ((FExt k K)ᵒᵖ) := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected ((FExt k K)ᵒᵖ) := IsCofiltered.isConnected _
   let e : fextOverDiagram (k := k) (K := K) ⋙ Over.forget _ ≅
       fextSpecDiagram (k := k) (K := K) :=
     NatIso.ofComponents (fun _ ↦ Iso.refl _) (by
       intro i j f
       rfl)
-  let c₁ := (Over.forget (Scheme.Spec.obj (op (CommRingCat.of k)))).mapCone
+  let c₁ := (Over.forget (AlgebraicGeometry.Scheme.Spec.obj (op (CommRingCat.of k)))).mapCone
     (fextOverCone (k := k) (K := K))
   have hc₂ : IsLimit ((Cone.postcompose e.hom).obj c₁) := by
     apply IsLimit.ofIsoLimit (fextSpecConeIsLimit (k := k) (K := K))
@@ -322,14 +324,14 @@ public noncomputable def fextOverConeIsLimit
 /-- The diagram of base changes of `f` to the finite subextensions. -/
 public def fextPullbackDiagram
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Scheme.Spec.obj (op (CommRingCat.of k))) :
-    (FExt k K)ᵒᵖ ⥤ Scheme :=
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Scheme.Spec.obj (op (CommRingCat.of k))) :
+    (FExt k K)ᵒᵖ ⥤ AlgebraicGeometry.Scheme :=
   fextOverDiagram (k := k) (K := K) ⋙ Over.pullback f ⋙ Over.forget X
 
 /-- The cone of base changes of `f` to the finite subextensions. -/
 public noncomputable def fextPullbackCone
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
-    (X : Scheme.{u}) (f : X ⟶ Scheme.Spec.obj (op (CommRingCat.of k))) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Scheme.Spec.obj (op (CommRingCat.of k))) :
     Cone (fextPullbackDiagram (k := k) (K := K) X f) where
   pt := pullback (spectrumMap k K) f
   π.app i := ((Over.pullback f).map
@@ -345,10 +347,10 @@ public noncomputable def fextPullbackCone
 subextensions. -/
 public noncomputable def fextPullbackConeIsLimit
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
-    (X : Scheme.{u}) (f : X ⟶ Scheme.Spec.obj (op (CommRingCat.of k))) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Scheme.Spec.obj (op (CommRingCat.of k))) :
     IsLimit (fextPullbackCone (k := k) (K := K) X f) := by
   have : IsCofiltered ((FExt k K)ᵒᵖ) := inferInstance
-  have : IsConnected ((FExt k K)ᵒᵖ) := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected ((FExt k K)ᵒᵖ) := IsCofiltered.isConnected _
   let cOld := (Over.forget X).mapCone
     ((Over.pullback f).mapCone (fextOverCone (k := k) (K := K)))
   have hcOld : IsLimit cOld := isLimitOfPreserves (Over.forget X)
@@ -361,14 +363,14 @@ public noncomputable def fextPullbackConeIsLimit
 /-- The transition morphisms in the diagram of base changes are affine. -/
 public lemma fextPullbackTransition_isAffineHom
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Scheme.Spec.obj (op (CommRingCat.of k)))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Scheme.Spec.obj (op (CommRingCat.of k)))
     {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
-    IsAffineHom ((fextPullbackDiagram (k := k) (K := K) X f).map g) := by
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) f :=
+    AlgebraicGeometry.IsAffineHom ((fextPullbackDiagram (k := k) (K := K) X f).map g) := by
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) f :=
     ⟨fun sq hg => MorphismProperty.IsStableUnderBaseChange.of_isPullback sq hg⟩
-  change IsAffineHom
+  change AlgebraicGeometry.IsAffineHom
     (((Over.pullback f).map ((fextOverDiagram (k := k) (K := K)).map g)).left)
-  have hp : ∀ l, IsAffineHom
+  have hp : ∀ l, AlgebraicGeometry.IsAffineHom
       (pullback.snd ((fextOverDiagram (k := k) (K := K)).obj l).hom f) := fun l ↦ by
     dsimp [fextOverDiagram]
     apply MorphismProperty.pullback_snd
@@ -379,13 +381,13 @@ public lemma fextPullbackTransition_isAffineHom
       pullback.snd ((fextOverDiagram (k := k) (K := K)).obj i).hom f := by
     simp [Over.pullback_map_left]
   have := hp j
-  have : IsAffineHom (((Over.pullback f).map ((fextOverDiagram (k := k) (K := K)).map g)).left ≫
+  have : AlgebraicGeometry.IsAffineHom (((Over.pullback f).map ((fextOverDiagram (k := k) (K := K)).map g)).left ≫
       pullback.snd ((fextOverDiagram (k := k) (K := K)).obj j).hom f) := heq ▸ hp i
-  exact IsAffineHom.of_comp _ (pullback.snd ((fextOverDiagram (k := k) (K := K)).obj j).hom f)
+  exact AlgebraicGeometry.IsAffineHom.of_comp _ (pullback.snd ((fextOverDiagram (k := k) (K := K)).obj j).hom f)
 
 /-- An isomorphism of schemes pulls quasi-compact opens back to quasi-compact opens. -/
 private lemma compact_preimage_of_schemeIso
-    {A B : Scheme.{u}} (e : A ≅ B) (W : B.Opens)
+    {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) (W : B.Opens)
     (hW : IsCompact W.carrier) : IsCompact (e.hom ⁻¹ᵁ W).carrier :=
   e.hom.homeomorph.isCompact_preimage.mpr hW
 
@@ -393,15 +395,15 @@ private lemma compact_preimage_of_schemeIso
 extension is the one induced by its inclusion. -/
 private lemma specMap_intermediateField_val {k K : Type u} [Field k] [Field K]
     [Algebra k K] (E : IntermediateField k K) :
-    Spec.map (CommRingCat.ofHom (algebraMap E K)) =
-      Spec.map (CommRingCat.ofHom E.val) := rfl
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val) := rfl
 
 /-- A quasi-compact open in the base change of a scheme to an algebraic extension is pulled back
 from a quasi-compact open after a finite intermediate extension. -/
 @[stacks 04KU "part (1)"]
 public theorem exists_finite_subextension_descending_isCompact_open
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     (V : (pullback f (spectrumMap k K)).Opens) (hV : IsCompact V.carrier) :
     ∃ (E : IntermediateField k K) (_ : FiniteDimensional k E)
       (V' : (pullback f (spectrumMap k E)).Opens),
@@ -409,7 +411,7 @@ public theorem exists_finite_subextension_descending_isCompact_open
         ∃ p : pullback f (spectrumMap k K) ⟶ pullback f (spectrumMap k E),
           p ≫ pullback.fst f (spectrumMap k E) = pullback.fst f (spectrumMap k K) ∧
           p ≫ pullback.snd f (spectrumMap k E) =
-            pullback.snd f (spectrumMap k K) ≫ Spec.map (CommRingCat.ofHom E.val) ∧
+            pullback.snd f (spectrumMap k K) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val) ∧
           V = p ⁻¹ᵁ V' := by
   let eK : pullback f (spectrumMap k K) ≅
       (fextPullbackCone (k := k) (K := K) X f).pt :=
@@ -418,7 +420,7 @@ public theorem exists_finite_subextension_descending_isCompact_open
   have hUK : IsCompact (UK : Set (fextPullbackCone (k := k) (K := K) X f).pt) :=
     compact_preimage_of_schemeIso eK.symm V hV
   have : ∀ {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j),
-      IsAffineHom ((fextPullbackDiagram (k := k) (K := K) X f).map g) :=
+      AlgebraicGeometry.IsAffineHom ((fextPullbackDiagram (k := k) (K := K) X f).map g) :=
     fun g ↦ fextPullbackTransition_isAffineHom X f g
   obtain ⟨i, W, hW, hW_eq⟩ := AlgebraicGeometry.exists_preimage_eq
     (fextPullbackDiagram (k := k) (K := K) X f)
@@ -435,7 +437,7 @@ public theorem exists_finite_subextension_descending_isCompact_open
   have hq : (fextPullbackCone (k := k) (K := K) X f).π.app i ≫
       pullback.fst (spectrumMap k E) f =
         pullback.fst (spectrumMap k K) f ≫
-          Spec.map (CommRingCat.ofHom (algebraMap E K)) ∧
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K)) ∧
       (fextPullbackCone (k := k) (K := K) X f).π.app i ≫
       pullback.snd (spectrumMap k E) f = pullback.snd (spectrumMap k K) f := by
     dsimp [fextPullbackCone, fextPullbackDiagram, fextOverCone, fextOverDiagram]
@@ -458,7 +460,7 @@ public theorem exists_finite_subextension_descending_isCompact_open
       rw [hEsnd]
     rw [h1, hqfst]
     exact (Category.assoc _ _ _).symm.trans
-      (congrArg (· ≫ Spec.map (CommRingCat.ofHom (algebraMap E K))) hKfst)
+      (congrArg (· ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K))) hKfst)
   · have hpe : p ≫ eE.hom =
         eK.hom ≫ (fextPullbackCone (k := k) (K := K) X f).π.app i := by
       simp only [p, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -467,16 +469,16 @@ public theorem exists_finite_subextension_descending_isCompact_open
         change V = (eK.hom ≫ eK.inv) ⁻¹ᵁ V
         simp
       _ = (eK.hom ≫ (fextPullbackCone (k := k) (K := K) X f).π.app i) ⁻¹ᵁ W := by
-        rw [Scheme.Hom.comp_preimage, hW_eq]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hW_eq]
       _ = (p ≫ eE.hom) ⁻¹ᵁ W := by rw [hpe]
-      _ = p ⁻¹ᵁ V' := by rw [Scheme.Hom.comp_preimage]
+      _ = p ⁻¹ᵁ V' := by rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
 
 /-- A quasi-compact open in the base change of a scheme to a Galois extension is fixed by an open
 subgroup of the Galois group. -/
 @[stacks 04KU "part (2)"]
 public theorem exists_open_subgroup_fixing_isCompact_open
     {k K : Type u} [Field k] [Field K] [Algebra k K] [IsGalois k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     (V : (pullback f (spectrumMap k K)).Opens) (hV : IsCompact V.carrier) :
     ∃ H : Subgroup Gal(K/k), IsOpen (H : Set Gal(K/k)) ∧
       ∀ σ : Gal(K/k), σ ∈ H →
@@ -484,12 +486,13 @@ public theorem exists_open_subgroup_fixing_isCompact_open
           a.hom ≫ pullback.fst f (spectrumMap k K) = pullback.fst f (spectrumMap k K) ∧
           a.hom ≫ pullback.snd f (spectrumMap k K) =
             pullback.snd f (spectrumMap k K) ≫
-              Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ∧
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ∧
       V = a.hom ⁻¹ᵁ V := by
   obtain ⟨E, hE, V', hV', p, hp₁, hp₂, hV⟩ :=
     exists_finite_subextension_descending_isCompact_open X f V hV
   refine ⟨E.fixingSubgroup, IntermediateField.fixingSubgroup_isOpen E, fun σ hσ ↦
     ⟨galoisActionIso f σ, galoisActionIso_fst f σ, galoisActionIso_snd f σ, ?_⟩⟩
-  rw [hV, ← Scheme.Hom.comp_preimage, galoisActionIso_comp_desc f E σ hσ p hp₁ hp₂]
+  rw [hV, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, galoisActionIso_comp_desc f E σ hσ p hp₁ hp₂]
 
 end AlgebraicGeometry
+end Stacks

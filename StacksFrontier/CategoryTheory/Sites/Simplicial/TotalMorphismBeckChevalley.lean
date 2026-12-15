@@ -27,9 +27,10 @@ of an isomorphism is in general only a morphism; this file proves that this one 
   **the Beck–Chevalley statement**, that the mate of that comparison is invertible.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.TwoSquare Stacks.CategoryTheory
+open _root_.CategoryTheory _root_.CategoryTheory.Functor CategoryTheory.TwoSquare Stacks.CategoryTheory
 open Opposite
 
 universe u
@@ -81,7 +82,7 @@ theorem cocontinuousPushforwardIsoOfEq_inv_app_hom {F G : Cc ⥤ Ee}
 comparison of the two right adjoints of the composite precomposition. -/
 theorem ranOpCompIso_eq_ranCompIsoOfAdjunctions {Aa Bb Dd : Type u} [SmallCategory Aa]
     [SmallCategory Bb] [SmallCategory Dd] (a : Aa ⥤ Bb) (b : Bb ⥤ Dd) :
-    _root_.ranOpCompIso a b = Functor.ranCompIsoOfAdjunctions (Type u) a.op b.op := by
+    ranOpCompIso a b = Functor.ranCompIsoOfAdjunctions (Type u) a.op b.op := by
   rw [ranOpCompIso_def]
   rfl
 
@@ -123,13 +124,13 @@ variable {C C' : CocontinuousSimplicialSite.{u}} (h : Morphism C C') (n : Simple
 /-- The square formed by the two component inclusions of simplicial degree `n`, the degreewise
 functor and the total functor. -/
 abbrev inclusionSquare :
-    TwoSquare (Grothendieck.ι C.underlying (op n)) (h.hom.app (op n)).toFunctor h.totalFunctor
-      (Grothendieck.ι C'.underlying (op n)) :=
-  (Grothendieck.ιCompMap h.hom (op n)).hom
+    TwoSquare (Grothendieck.ι C.underlying (Opposite.op n)) (h.hom.app (Opposite.op n)).toFunctor h.totalFunctor
+      (Grothendieck.ι C'.underlying (Opposite.op n)) :=
+  (Grothendieck.ιCompMap h.hom (Opposite.op n)).hom
 
 /-- The square of component inclusions is Guitart exact. -/
 instance guitartExact_inclusionSquare : (inclusionSquare h n).GuitartExact :=
-  Grothendieck.guitartExact_ιCompMap h.hom (op n)
+  Grothendieck.guitartExact_ιCompMap h.hom (Opposite.op n)
 
 /-- The opposite of the square of component inclusions is Guitart exact. -/
 instance guitartExact_inclusionSquare_op : (inclusionSquare h n).op.GuitartExact :=
@@ -139,9 +140,9 @@ instance guitartExact_inclusionSquare_op : (inclusionSquare h n).op.GuitartExact
 of site functors it comes from. -/
 theorem inclusionSquare_op_natTrans :
     (inclusionSquare h n).op =
-      eqToHom (congrArg Functor.op (h.ι_comp_totalFunctor (op n)).symm) := by
+      eqToHom (congrArg Functor.op (h.ι_comp_totalFunctor (Opposite.op n)).symm) := by
   refine NatTrans.ext (funext fun X => ?_)
-  exact ((eqToHom_app (congrArg Functor.op (h.ι_comp_totalFunctor (op n)).symm) X).trans
+  exact ((eqToHom_app (congrArg Functor.op (h.ι_comp_totalFunctor (Opposite.op n)).symm) X).trans
     (eqToHom_refl _ _)).symm
 
 /-- **On underlying presheaves the comparison of Stacks 0D96 is the comparison of the two
@@ -150,35 +151,35 @@ theorem totalComponentPushforwardIso_inv_app_hom
     (Z : Sheaf ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).componentTopology n) (Type u)) :
     ((h.totalComponentPushforwardIso n).inv.app Z).hom =
       (ranCompSquare (Type u) (inclusionSquare h n).op).app Z.obj := by
-  let iv : ((h.hom.app (op n)).toFunctor).IsCocontinuous
-      (topologyOfCoverings (C.coverage (op n))) (topologyOfCoverings (C'.coverage (op n))) :=
-    h.isCocontinuous (op n)
-  let ii : (Grothendieck.ι C.underlying (op n)).IsCocontinuous
-      (topologyOfCoverings (C.coverage (op n)))
+  let iv : ((h.hom.app (Opposite.op n)).toFunctor).IsCocontinuous
+      (topologyOfCoverings (C.coverage (Opposite.op n))) (topologyOfCoverings (C'.coverage (Opposite.op n))) :=
+    h.isCocontinuous (Opposite.op n)
+  let ii : (Grothendieck.ι C.underlying (Opposite.op n)).IsCocontinuous
+      (topologyOfCoverings (C.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C.underlying C.coverage) :=
     SimplicialSiteSituation.componentFunctor_isCocontinuous
       (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) n
-  let ii' : (Grothendieck.ι C'.underlying (op n)).IsCocontinuous
-      (topologyOfCoverings (C'.coverage (op n)))
+  let ii' : (Grothendieck.ι C'.underlying (Opposite.op n)).IsCocontinuous
+      (topologyOfCoverings (C'.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C'.underlying C'.coverage) :=
     SimplicialSiteSituation.componentFunctor_isCocontinuous
       (⟨Sum.inr C'⟩ : SimplicialSiteSituation.{u}) n
   let iV := h.totalFunctor_isCocontinuous
-  let ivi' : ((h.hom.app (op n)).toFunctor ⋙ Grothendieck.ι C'.underlying (op n)).IsCocontinuous
-      (topologyOfCoverings (C.coverage (op n)))
+  let ivi' : ((h.hom.app (Opposite.op n)).toFunctor ⋙ Grothendieck.ι C'.underlying (Opposite.op n)).IsCocontinuous
+      (topologyOfCoverings (C.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C'.underlying C'.coverage) :=
-    CategoryTheory.isCocontinuous_comp _ _ _ (topologyOfCoverings (C'.coverage (op n)))
-  let iiV : (Grothendieck.ι C.underlying (op n) ⋙ h.totalFunctor).IsCocontinuous
-      (topologyOfCoverings (C.coverage (op n)))
+    CategoryTheory.isCocontinuous_comp _ _ _ (topologyOfCoverings (C'.coverage (Opposite.op n)))
+  let iiV : (Grothendieck.ι C.underlying (Opposite.op n) ⋙ h.totalFunctor).IsCocontinuous
+      (topologyOfCoverings (C.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C'.underlying C'.coverage) :=
     CategoryTheory.isCocontinuous_comp _ _ _
       (SimplicialCoverings.totalTopology C.underlying C.coverage)
   exact compIso_inv_app_hom_eq_ranCompSquare
-    (topologyOfCoverings (C.coverage (op n)))
+    (topologyOfCoverings (C.coverage (Opposite.op n)))
     (SimplicialCoverings.totalTopology C.underlying C.coverage)
-    (topologyOfCoverings (C'.coverage (op n)))
+    (topologyOfCoverings (C'.coverage (Opposite.op n)))
     (SimplicialCoverings.totalTopology C'.underlying C'.coverage)
-    _ _ _ _ (h.ι_comp_totalFunctor (op n)) (inclusionSquare h n)
+    _ _ _ _ (h.ι_comp_totalFunctor (Opposite.op n)) (inclusionSquare h n)
     (inclusionSquare_op_natTrans h n) Z
 
 /-- **Stacks 0D96, the Beck–Chevalley statement for the degreewise square.** The mate of the
@@ -190,52 +191,52 @@ theorem isIso_totalComponentPushforward_mate :
         (SimplicialSiteSituation.componentMorphism
           (⟨Sum.inr C'⟩ : SimplicialSiteSituation.{u}) n).adj).symm
       (TwoSquare.mk _ _ _ _ (h.totalComponentPushforwardIso n).inv)) := by
-  let ic : (Grothendieck.ι C.underlying (op n)).IsContinuous
-      (topologyOfCoverings (C.coverage (op n)))
+  let ic : (Grothendieck.ι C.underlying (Opposite.op n)).IsContinuous
+      (topologyOfCoverings (C.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C.underlying C.coverage) :=
     SimplicialSiteSituation.componentFunctor_isContinuous
       (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) n
-  let icc : (Grothendieck.ι C.underlying (op n)).IsCocontinuous
-      (topologyOfCoverings (C.coverage (op n)))
+  let icc : (Grothendieck.ι C.underlying (Opposite.op n)).IsCocontinuous
+      (topologyOfCoverings (C.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C.underlying C.coverage) :=
     SimplicialSiteSituation.componentFunctor_isCocontinuous
       (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) n
-  let ic' : (Grothendieck.ι C'.underlying (op n)).IsContinuous
-      (topologyOfCoverings (C'.coverage (op n)))
+  let ic' : (Grothendieck.ι C'.underlying (Opposite.op n)).IsContinuous
+      (topologyOfCoverings (C'.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C'.underlying C'.coverage) :=
     SimplicialSiteSituation.componentFunctor_isContinuous
       (⟨Sum.inr C'⟩ : SimplicialSiteSituation.{u}) n
-  let icc' : (Grothendieck.ι C'.underlying (op n)).IsCocontinuous
-      (topologyOfCoverings (C'.coverage (op n)))
+  let icc' : (Grothendieck.ι C'.underlying (Opposite.op n)).IsCocontinuous
+      (topologyOfCoverings (C'.coverage (Opposite.op n)))
       (SimplicialCoverings.totalTopology C'.underlying C'.coverage) :=
     SimplicialSiteSituation.componentFunctor_isCocontinuous
       (⟨Sum.inr C'⟩ : SimplicialSiteSituation.{u}) n
-  let ivr : ((h.hom.app (op n)).toFunctor).IsCocontinuous
-      (topologyOfCoverings (C.coverage (op n)))
-      (topologyOfCoverings (C'.coverage (op n))) := h.isCocontinuous (op n)
+  let ivr : ((h.hom.app (Opposite.op n)).toFunctor).IsCocontinuous
+      (topologyOfCoverings (C.coverage (Opposite.op n)))
+      (topologyOfCoverings (C'.coverage (Opposite.op n))) := h.isCocontinuous (Opposite.op n)
   let iVr : h.totalFunctor.IsCocontinuous
       (SimplicialCoverings.totalTopology C.underlying C.coverage)
       (SimplicialCoverings.totalTopology C'.underlying C'.coverage) :=
     h.totalFunctor_isCocontinuous
   have key : IsIso ((mateEquiv
-      ((Grothendieck.ι C.underlying (op n)).sheafAdjunctionCocontinuous (Type u)
-          (topologyOfCoverings (C.coverage (op n)))
+      ((Grothendieck.ι C.underlying (Opposite.op n)).sheafAdjunctionCocontinuous (Type u)
+          (topologyOfCoverings (C.coverage (Opposite.op n)))
           (SimplicialCoverings.totalTopology C.underlying C.coverage))
-      ((Grothendieck.ι C'.underlying (op n)).sheafAdjunctionCocontinuous (Type u)
-          (topologyOfCoverings (C'.coverage (op n)))
+      ((Grothendieck.ι C'.underlying (Opposite.op n)).sheafAdjunctionCocontinuous (Type u)
+          (topologyOfCoverings (C'.coverage (Opposite.op n)))
           (SimplicialCoverings.totalTopology C'.underlying C'.coverage))).symm
       (TwoSquare.mk
-        ((Grothendieck.ι C.underlying (op n)).sheafPushforwardCocontinuous (Type u)
-          (topologyOfCoverings (C.coverage (op n)))
+        ((Grothendieck.ι C.underlying (Opposite.op n)).sheafPushforwardCocontinuous (Type u)
+          (topologyOfCoverings (C.coverage (Opposite.op n)))
           (SimplicialCoverings.totalTopology C.underlying C.coverage))
-        (((h.hom.app (op n)).toFunctor).sheafPushforwardCocontinuous (Type u)
-          (topologyOfCoverings (C.coverage (op n)))
-          (topologyOfCoverings (C'.coverage (op n))))
+        (((h.hom.app (Opposite.op n)).toFunctor).sheafPushforwardCocontinuous (Type u)
+          (topologyOfCoverings (C.coverage (Opposite.op n)))
+          (topologyOfCoverings (C'.coverage (Opposite.op n))))
         (h.totalFunctor.sheafPushforwardCocontinuous (Type u)
           (SimplicialCoverings.totalTopology C.underlying C.coverage)
           (SimplicialCoverings.totalTopology C'.underlying C'.coverage))
-        ((Grothendieck.ι C'.underlying (op n)).sheafPushforwardCocontinuous (Type u)
-          (topologyOfCoverings (C'.coverage (op n)))
+        ((Grothendieck.ι C'.underlying (Opposite.op n)).sheafPushforwardCocontinuous (Type u)
+          (topologyOfCoverings (C'.coverage (Opposite.op n)))
           (SimplicialCoverings.totalTopology C'.underlying C'.coverage))
         (h.totalComponentPushforwardIso n).inv)) := by
     rw [NatTrans.isIso_iff_isIso_app]
@@ -243,9 +244,9 @@ theorem isIso_totalComponentPushforward_mate :
     refine (isIso_iff_of_reflects_iso _ (sheafToPresheaf _ (Type u))).mp ?_
     rw [ObjectProperty.ι_map]
     rw [@mateEquiv_symm_sheafAdjunctionCocontinuous_app_hom _ _ _ _ _ _ _ _ _ _ _ _
-      (Grothendieck.ι C.underlying (op n)) ic icc
-      (Grothendieck.ι C'.underlying (op n)) ic' icc'
-      (h.hom.app (op n)).toFunctor ivr h.totalFunctor iVr _
+      (Grothendieck.ι C.underlying (Opposite.op n)) ic icc
+      (Grothendieck.ι C'.underlying (Opposite.op n)) ic' icc'
+      (h.hom.app (Opposite.op n)).toFunctor ivr h.totalFunctor iVr _
       (ranCompSquare (Type u) (inclusionSquare h n).op)
       (fun Z => totalComponentPushforwardIso_inv_app_hom h n Z) Y,
       NatTrans.congr_app (mateEquiv_symm_ranCompSquare (H := Type u)
@@ -259,3 +260,4 @@ end CocontinuousSimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

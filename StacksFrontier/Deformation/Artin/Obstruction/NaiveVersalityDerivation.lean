@@ -36,6 +36,7 @@ class with a canonical element of `Ω[A⁄Λ] →ₗ[A] k`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 universe u
@@ -88,3 +89,4 @@ public theorem exists_unique_kaehler_of_fstHom_comp_eq
       (hcompDer.trans D'.liftKaehlerDifferential_comp.symm)
 
 end Deformation.Artin
+end Stacks

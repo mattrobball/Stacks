@@ -32,8 +32,8 @@ isomorphism `Lh₁^* ≅ Lh₂^*` attached to an equality `h₁ = h₂`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,9 +49,9 @@ variable {X Y Z : Scheme.{u}} (f₁ : X ⟶ Y) (f₂ : Y ⟶ Z)
 monoidal structures `Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal`
 of [Stacks, Tag 079U] at the locally small models. -/
 theorem derivedPullbackCompIso_isMonoidal :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
-    letI := Scheme.Modules.canonicalDerivedMonoidal Y
-    letI := Scheme.Modules.canonicalDerivedMonoidal Z
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z
     letI : (derivedPullback f₁).Monoidal :=
       Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal f₁.toLRSHom.toShHom
     letI : (derivedPullback f₂).Monoidal :=
@@ -68,9 +68,9 @@ the monoidal structures `Stacks.Duality.monoidal_quasiCoherentDerivedPullback` o
 [Stacks, Tag 079U]. -/
 instance quasiCoherentDerivedPullbackCompIso_isMonoidal :
     NatTrans.IsMonoidal (quasiCoherentDerivedPullbackCompIso f₁ f₂).hom :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
-  letI := Scheme.Modules.canonicalDerivedMonoidal Y
-  letI := Scheme.Modules.canonicalDerivedMonoidal Z
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z
   letI : (derivedPullback f₁).Monoidal :=
     Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal f₁.toLRSHom.toShHom
   letI : (derivedPullback f₂).Monoidal :=
@@ -79,7 +79,7 @@ instance quasiCoherentDerivedPullbackCompIso_isMonoidal :
     Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
       (f₁ ≫ f₂).toLRSHom.toShHom
   haveI := derivedPullbackCompIso_isMonoidal f₁ f₂
-  ObjectProperty.isMonoidal_lift_comp _ _ _ _ _ _ (derivedPullbackCompIso f₁ f₂).hom _
+  CategoryTheory.ObjectProperty.isMonoidal_lift_comp _ _ _ _ _ _ (derivedPullbackCompIso f₁ f₂).hom _
     (fun _ ↦ rfl)
 
 /-- The isomorphism `Lh₁^* ≅ Lh₂^*` on `D_QCoh` attached to an equality `h₁ = h₂` is the identity

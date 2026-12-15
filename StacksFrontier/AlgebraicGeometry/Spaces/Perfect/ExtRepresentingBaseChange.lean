@@ -39,6 +39,7 @@ stage `n` with `n ≥ i - a + 2` and `n ≥ i - a₀`, where `𝒢^•` vanishes
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -49,16 +50,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- The stage index used in degree `i`: the least `n ≥ 0` with `n ≥ i - a + 2` and `n ≥ i - a₀`. -/
 def baseChangeStageIndex (a a₀ i : ℤ) : ℕ :=
@@ -81,7 +83,7 @@ documentation. For every cartesian square `X' = X ×_Y Y'` there are isomorphism
 theorem exists_baseChange_extAddEquiv_of_stages (f : X ⟶ Y)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
     (a₀ b₀ : ℤ) (hGb : ∀ q : ℤ, q < a₀ ∨ b₀ < q → IsZero (G.X q))
-    (hGq : ∀ q, (G.X q).IsQuasicoherentOnSite) (hGfl : ∀ q,
+    (hGq : ∀ q, (SheafOfModules.IsQuasicoherentOnSite (G.X q))) (hGfl : ∀ q,
         IsFlatOver B S hS X.property f.hom (G.X q))
     (Z : Set (points B S hS X.obj)) (hZ : IsClosed Z)
     (hGZ : ∀ q : ℤ, supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj (G.X q)) ⊆ Z)
@@ -114,15 +116,15 @@ theorem exists_baseChange_extAddEquiv_of_stages (f : X ⟶ Y)
       IsIso ((DerivedCategory.homologyFunctor _ j).map (ι n)))
     {X' Y' : AlgebraicSpaces B S hS} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     (sq : IsPullback g' f' f g) :
-    ∃ Φ : ∀ (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (_ : F'.IsQuasicoherentOnSite) (i : ℤ),
+    ∃ Φ : ∀ (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F')) (i : ℤ),
         (asModulesObj Y' ((smallEtaleDerivedModulePullback B S hS g).obj L) ⟶
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) 0).obj
               F')⟦i⟧) ≃+
         (asModulesObj X' ((smallEtaleDerivedModulePullback B S hS g').obj E) ⟶
           (tensorPullbackComplexDerived f' ((pullbackComplexSmallEtale g').obj G)
             ((CochainComplex.singleFunctor _ 0).obj F'))⟦i⟧),
-      ∀ {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : F'.IsQuasicoherentOnSite)
-        (hF'' : F''.IsQuasicoherentOnSite) (q : F' ⟶ F'') (i : ℤ)
+      ∀ {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : (SheafOfModules.IsQuasicoherentOnSite F'))
+        (hF'' : (SheafOfModules.IsQuasicoherentOnSite F'')) (q : F' ⟶ F'') (i : ℤ)
         (e : asModulesObj Y' ((smallEtaleDerivedModulePullback B S hS g).obj L) ⟶
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) 0).obj F')⟦i⟧),
         Φ F'' hF'' i (e ≫ ((DerivedCategory.singleFunctor _ 0).map q)⟦i⟧') =
@@ -134,7 +136,7 @@ theorem exists_baseChange_extAddEquiv_of_stages (f : X ⟶ Y)
   let GV := (pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G
   have hGbV : ∃ b : ℤ, ∀ i, b < i → IsZero (GV.X i) :=
     ⟨b₀, fun i hi => isZero_smallEtalePullbackModules_obj _ (hGb i (Or.inr hi))⟩
-  have hqV : ∀ n, (GV.X n).IsQuasicoherentOnSite := fun n =>
+  have hqV : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (GV.X n)) := fun n =>
     isQuasicoherentOnSite_smallEtalePullbackModules_obj _ _ (hGq n)
   have hflV : ∀ n, IsFlatOver B S hS (edsEtale B S hS hsq).property (edsEtaleHom B S hS hsq ≫ f).hom
       (GV.X n) := fun n =>
@@ -191,3 +193,4 @@ theorem exists_baseChange_extAddEquiv_of_stages (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -127,11 +127,13 @@ still want the conditional form over an arbitrary category fibred in groupoids.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -141,16 +143,16 @@ underlying morphism of schemes is smooth is a smooth morphism of algebraic space
 This is the smooth sibling of `AlgebraicGeometry.Space.isFlat_yoneda_map`, and like it an
 instantiation of the generic `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map` at a
 property which is étale local on the source and target. -/
-theorem Space.isSmooth_yoneda_map (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem Space.isSmooth_yoneda_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : Smooth ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k)) :
     Space.IsSmooth B S hS (yoneda.map k) :=
   Space.holdsOnEveryEtaleChart_yoneda_map B S hS
     Smooth.isEtaleLocalOnSourceAndTarget k hk
 
 namespace Stack.LisseEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Smoothness of an object of an algebraic stack is inherited along a morphism lying over a
@@ -163,7 +165,7 @@ Stacks 0788 (1) beyond full faithfulness of the inclusion. The source's argument
 1-morphisms being stable under composition; see the module documentation for how that is spelled
 out here. -/
 theorem smoothObject_of_smooth {x y : 𝒳.val.val.obj} (f : x ⟶ y)
-    (hsmooth : Smooth (B.inclusion.map (𝒳.val.val.p.map f).left))
+    (hsmooth : AlgebraicGeometry.Smooth (B.inclusion.map (𝒳.val.val.p.map f).left))
     (hy : smoothObject.{u, w} B S hS 𝒳 y) :
     smoothObject.{u, w} B S hS 𝒳 x := by
   let smoothP : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
@@ -314,8 +316,8 @@ noncomputable abbrev setsShriekAdjunction :
       (smoothObject.{u, w} B S hS 𝒳).ι.sheafPushforwardContinuous (Type (u + 1))
         (topology.{u, w} B S hS 𝒳)
         (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) :=
-  (smoothObject.{u, w} B S hS 𝒳).ι.sheafAdjunctionLowerShriek (Type (u + 1))
-    (topology.{u, w} B S hS 𝒳) (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
+  (CategoryTheory.Functor.sheafAdjunctionLowerShriek (smoothObject.{u, w} B S hS 𝒳).ι (Type (u + 1))
+    (topology.{u, w} B S hS 𝒳) (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)))
 
 /-- **Stacks 0788, part (1)(c), the half about `g_!^{Sh}`.** The canonical map `F ⟶ g⁻¹g_!F` on
 sheaves of sets — the unit of `AlgebraicGeometry.Stack.LisseEtale.setsShriekAdjunction` — is an
@@ -325,7 +327,7 @@ This is **Stacks 00XT** for a fully faithful, continuous and cocontinuous functo
 three of which hold for the inclusion of the smooth objects at this topology. -/
 @[stacks 0788 "part (1)(c): the unit of the sets lower-shriek adjunction is invertible"]
 instance isIso_setsShriekAdjunction_unit : IsIso (setsShriekAdjunction.{u, w} B S hS 𝒳).unit :=
-  Functor.isIso_unit_of_sheafPushforwardContinuous (smoothObject.{u, w} B S hS 𝒳).ι
+  CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous (smoothObject.{u, w} B S hS 𝒳).ι
     (Type (u + 1)) (topology.{u, w} B S hS 𝒳)
     (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
     (setsShriekAdjunction.{u, w} B S hS 𝒳)
@@ -437,3 +439,4 @@ end AlgebraicGeometry
 add_to_stacks 0788 "lisse_inclusion" CategoryTheory.ObjectProperty.fullyFaithfulι
 
 end
+end Stacks

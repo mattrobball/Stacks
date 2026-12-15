@@ -35,9 +35,10 @@ over `t₁` and over `t₂`.
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -280,3 +281,4 @@ theorem prescribedIdealSection_baseChangeIdealMap_comp (f : X ⟶ S) (h' : S₂ 
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -61,7 +61,7 @@ universe a w v u
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) {U : C}
   (E : PreZeroHypercover.{w} U)

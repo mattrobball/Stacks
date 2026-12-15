@@ -10,6 +10,7 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.InvertibleO
 # Restriction to a slice of the equi-universe model is restriction to an étale chart
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -20,13 +21,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- An exact functor carries an isomorphism with a shift to an isomorphism with a shift. -/
 theorem nonempty_mapDerivedCategory_iso_shift {C₁ C₂ : Type*} [Category C₁] [Abelian C₁]
@@ -242,3 +244,5 @@ theorem nonempty_restrictDer_iso_shift_of_over (V : (smallEtaleModelRingedSite B
   exact ⟨ι₁ ≪≫ e' ≪≫ (shiftFunctor _ n).mapIso ι₂.symm⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

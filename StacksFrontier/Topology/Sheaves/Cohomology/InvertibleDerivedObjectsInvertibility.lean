@@ -95,7 +95,7 @@ universe u d
 
 namespace Stacks.Cohomology.MonoidalDerived
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (Mod X.sheaf)]
+variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
 
 /-- **Placing a module in degree zero preserves `ℤ`-indexed direct sums.**  The single functor on
 complexes preserves all colimits and `Q` preserves direct sums indexed by the site's universe
@@ -107,35 +107,35 @@ This is the ringed-space analogue of
 the same for the modules on a scheme and is proved the same way; the two categories of modules
 are not interchangeable by instance search. -/
 public theorem preservesColimitsOfShape_singleFunctor (a : ℤ) :
-    PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.singleFunctor (Mod X.sheaf) a) := by
+    PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) a) := by
   have h₁ : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-      (CochainComplex.singleFunctor (Mod X.sheaf) a) :=
+      (CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) a) :=
     inferInstanceAs (PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-      (HomologicalComplex.single (Mod X.sheaf) (ComplexShape.up ℤ) a))
+      (HomologicalComplex.single (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) (ComplexShape.up ℤ) a))
   have h₂ : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-      (DerivedCategory.Q (C := Mod X.sheaf)) :=
-    Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts (Mod X.sheaf) _
+      (DerivedCategory.Q (C := Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :=
+    Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) _
   have h₃ : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-      (CochainComplex.singleFunctor (Mod X.sheaf) a ⋙ DerivedCategory.Q) :=
+      (CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) a ⋙ DerivedCategory.Q) :=
     comp_preservesColimitsOfShape _ _
   have h₄ : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-      (DerivedCategory.singleFunctor (Mod X.sheaf) a) :=
+      (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) a) :=
     (preservesColimitsOfShape_iff_of_natIso
-      (DerivedCategory.singleFunctorIsoCompQ (Mod X.sheaf) a)).2 h₃
-  exact preservesColimitsOfShape_discrete_shrink.{u} _ _
+      (DerivedCategory.singleFunctorIsoCompQ (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) a)).2 h₃
+  exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
 
 /-- **The direct sum of a family of modules, placed in degree zero**: `⨁_n (G n)[0] ≅ (⨁_n G n)[0]`
 in `D(𝒪_X)`, for a `ℤ`-indexed family of `𝒪_X`-modules.  This is
 `preservesColimitsOfShape_singleFunctor`, read as an isomorphism. -/
-public def sigmaSingleIso (G : ℤ → Mod X.sheaf) [HasCoproduct G] :
+public def sigmaSingleIso (G : ℤ → Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) [HasCoproduct G] :
     letI : HasCoproducts.{u} (DerivedModules X.sheaf) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
-    (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj (∐ G) ≅
-      ∐ fun n : ℤ => (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj (G n) :=
+    (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj (∐ G) ≅
+      ∐ fun n : ℤ => (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj (G n) :=
   letI : HasCoproducts.{u} (DerivedModules X.sheaf) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
   letI := preservesColimitsOfShape_singleFunctor.{u, d} X 0
-  preservesColimitIso (DerivedCategory.singleFunctor (Mod X.sheaf) 0) (Discrete.functor G) ≪≫
+  preservesColimitIso (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0) (Discrete.functor G) ≪≫
     HasColimit.isoOfNatIso (Discrete.natIso fun _ => Iso.refl _)
 
 /-- **The unit of `D(𝒪_X)` is the structure sheaf in degree zero.**  This is the `unitIso` field
@@ -144,11 +144,11 @@ of `symmetricMonoidalDerivedCategory`, read through the identification of
 public def derivedUnitIsoSingle :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     𝟙_ (DerivedModules X.sheaf) ≅
-      (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+      (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) :=
   letI := derivedCategoryMonoidalCategory.{u, d} X
   (symmetricMonoidalDerivedCategory.{u, d} X).unitIso ≪≫
-    ((DerivedCategory.singleFunctorIsoCompQ (Mod X.sheaf) 0).app
+    ((DerivedCategory.singleFunctorIsoCompQ (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))).symm
 
 /-- **`K ⊗^𝐋_{𝒪_X} -` preserves `ℤ`-indexed direct sums.**  This is
@@ -163,7 +163,7 @@ public theorem preservesCoproductsInt_derivedTensorLeft (K : DerivedModules X.sh
   let : HasCoproducts.{u} (DerivedModules X.sheaf) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
   let := preservesCoproducts_derivedTensorLeft.{u, d} X K (ULift.{u} ℤ)
-  exact preservesColimitsOfShape_discrete_shrink.{u} _ _
+  exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
 
 /-- **`- ⊗^𝐋_{𝒪_X} K` preserves `ℤ`-indexed direct sums**, the variable in which the assembly of
 `(2) ⟹ (1)` of Stacks 0FPG distributes over `⨁_n ℋ^n[-n]`. -/
@@ -178,7 +178,7 @@ public theorem preservesCoproductsInt_derivedTensorRight (K : DerivedModules X.s
   let : HasCoproducts.{u} (DerivedModules X.sheaf) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
   let := preservesCoproducts_derivedTensorRight.{u, d} X K (ULift.{u} ℤ)
-  exact preservesColimitsOfShape_discrete_shrink.{u} _ _
+  exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
 
 /-- **Distributing `⊗^𝐋` over a direct sum in the second variable**:
 `K ⊗^𝐋 ⨁_n A n ≅ ⨁_n (K ⊗^𝐋 A n)` in `D(𝒪_X)`. -/
@@ -230,37 +230,37 @@ Both single functors are shifts of the degree-zero one
 (`commShift_derivedTensorLeft` and `commShift_derivedTensorRight`), and a shift of a zero object
 is a zero object.  The off-diagonal terms of the assembly of `(2) ⟹ (1)` of Stacks 0FPG are
 killed in the degrees `a = n`, `b = -m`, while the vanishing available is in degree zero. -/
-public theorem isZero_derivedTensorSingle_shift (A B : Mod X.sheaf) (a b : ℤ)
+public theorem isZero_derivedTensorSingle_shift (A B : Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) (a b : ℤ)
     (hz : letI := derivedCategoryMonoidalCategory.{u, d} X
       IsZero (MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj A)
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj B))) :
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj A)
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj B))) :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) a).obj A)
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) b).obj B)) := by
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) a).obj A)
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) b).obj B)) := by
   let := derivedCategoryMonoidalCategory.{u, d} X
   let := fun K : DerivedModules X.sheaf => commShift_derivedTensorLeft.{u, d} X K
   let := fun K : DerivedModules X.sheaf => commShift_derivedTensorRight.{u, d} X K
   refine IsZero.of_iso (isZero_shift.{u, d} X (isZero_shift.{u, d} X hz (-b)) (-a)) ?_
   refine MonoidalCategory.tensorIso
-      (((DerivedCategory.singleFunctors (Mod X.sheaf)).shiftIso (-a) a 0 (by omega)).app A).symm
-      (((DerivedCategory.singleFunctors (Mod X.sheaf)).shiftIso (-b) b 0 (by omega)).app B).symm ≪≫
+      (((DerivedCategory.singleFunctors (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf)).shiftIso (-a) a 0 (by omega)).app A).symm
+      (((DerivedCategory.singleFunctors (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf)).shiftIso (-b) b 0 (by omega)).app B).symm ≪≫
     ?_
   refine ((MonoidalCategory.tensorRight
       ((shiftFunctor (DerivedModules X.sheaf) (-b)).obj
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj B))).commShiftIso (-a)).app
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj A) ≪≫ ?_
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj B))).commShiftIso (-a)).app
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj A) ≪≫ ?_
   exact (shiftFunctor (DerivedModules X.sheaf) (-a)).mapIso
     (((MonoidalCategory.tensorLeft
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj A)).commShiftIso (-b)).app
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj B))
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj A)).commShiftIso (-b)).app
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj B))
 
 end Stacks.Cohomology.MonoidalDerived
 
 namespace Stacks.Cohomology.InvertibleDerived
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (Mod X.sheaf)]
+variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
 
 /-- **The assembly of the implication `(2) ⟹ (1)` of Stacks 0FPG.**  Let `𝒪_X = ∏_n 𝒪_n` be a
 locally finite direct product decomposition of the structure sheaf of a ringed space, let `L n`
@@ -285,22 +285,22 @@ public theorem isInvertibleObject_sigma_of_diagonalIso (D : ProductDecomposition
     (hdiag : ∀ n : ℤ,
       letI := MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
       Nonempty (MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj (L n)))
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj (L' n))) ≅
-          (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj (L n)))
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj (L' n))) ≅
+          (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))))) :
     letI : HasCoproducts.{u} (DerivedModules X.sheaf) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
     IsInvertibleObject (∐ fun n : ℤ =>
-      (DerivedCategory.singleFunctor (Mod X.sheaf) n).obj ((D.toOXMod n).obj (L n))) := by
+      (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) n).obj ((D.toOXMod n).obj (L n))) := by
   let := MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
   let := MonoidalDerived.derivedCategorySymmetricCategory.{u, d} X
   let : HasCoproducts.{u} (DerivedModules X.sheaf) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
   set S : ℤ → DerivedModules X.sheaf := fun n =>
-    (DerivedCategory.singleFunctor (Mod X.sheaf) n).obj ((D.toOXMod n).obj (L n)) with hS
+    (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) n).obj ((D.toOXMod n).obj (L n)) with hS
   set T : ℤ → DerivedModules X.sheaf := fun m =>
-    (DerivedCategory.singleFunctor (Mod X.sheaf) (-m)).obj ((D.toOXMod m).obj (L' m)) with hT
+    (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) (-m)).obj ((D.toOXMod m).obj (L' m)) with hT
   -- the off-diagonal terms vanish
   have hoff : ∀ n m : ℤ, m ≠ n →
       IsZero (MonoidalCategory.tensorObj (S n) (T m)) := by
@@ -320,10 +320,10 @@ public theorem isInvertibleObject_sigma_of_diagonalIso (D : ProductDecomposition
         (f := fun p : (_ : ℤ) × ℤ => MonoidalCategory.tensorObj (S p.1) (T p.2))
         (g := fun p : ℤ × ℤ => MonoidalCategory.tensorObj (S p.1) (T p.2))
         (Equiv.sigmaEquivProd ℤ ℤ) (fun _ => Iso.refl _) ≪≫
-      sigmaIsoOfIsZeroOffDiagonal
+      CategoryTheory.Limits.sigmaIsoOfIsZeroOffDiagonal
         (fun n m => MonoidalCategory.tensorObj (S n) (T m)) hoff ≪≫
       HasColimit.isoOfNatIso
-        (G := Discrete.functor fun n : ℤ => (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+        (G := Discrete.functor fun n : ℤ => (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
           ((D.toOXMod n).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))))
         (Discrete.natIso fun n =>
@@ -332,7 +332,7 @@ public theorem isInvertibleObject_sigma_of_diagonalIso (D : ProductDecomposition
             (hdiag n.as).some) ≪≫
       (MonoidalDerived.sigmaSingleIso.{u, d} X (fun n : ℤ => (D.toOXMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))).symm ≪≫
-      (DerivedCategory.singleFunctor (Mod X.sheaf) 0).mapIso D.sigmaIsoUnit ≪≫
+      (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).mapIso D.sigmaIsoUnit ≪≫
       (MonoidalDerived.derivedUnitIsoSingle.{u, d} X).symm
   exact ⟨{ inv := ∐ T
            isoLeft := e
@@ -378,14 +378,14 @@ public def ProductDecomposition.derivedTensorIso_toOXMod_unit (D : ProductDecomp
     (n : ℤ) :
     letI := MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))))
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))) ≅
-      (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj
+      (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))) :=
   MonoidalDerived.derivedTensorSingleIso.{u, d} X _ _ (D.isFlat_toOXMod_unit n) ≪≫
-    (DerivedCategory.singleFunctor (Mod X.sheaf) 0).mapIso
+    (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).mapIso
       (D.tensorIso_toOXMod n
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))).symm
 
@@ -405,7 +405,7 @@ are nonzero, no single summand `𝒪_n[-n]` is invertible (see the module docstr
 public theorem isInvertibleObject_sigma_toOXMod_unit (D : ProductDecomposition X) :
     letI : HasCoproducts.{u} (DerivedModules X.sheaf) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
-    IsInvertibleObject (∐ fun n : ℤ => (DerivedCategory.singleFunctor (Mod X.sheaf) n).obj
+    IsInvertibleObject (∐ fun n : ℤ => (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) n).obj
       ((D.toOXMod n).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))) :=
   isInvertibleObject_sigma_of_diagonalIso.{u, d} D
@@ -438,9 +438,9 @@ public theorem isInvertibleObject_of_hasInvertibleModuleDecomposition
       ∃ H' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)),
         letI := MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
         Nonempty (MonoidalCategory.tensorObj
-          ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj H))
-          ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj H')) ≅
-            (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj
+          ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj H))
+          ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj H')) ≅
+            (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj
               (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))))
     (M : DerivedModules X.sheaf) (hM : HasInvertibleModuleDecomposition X M) :
     IsInvertibleObject M := by

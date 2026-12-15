@@ -110,8 +110,8 @@ This is the twist half of the tag, "a similar statement holds for the isomorphis
 public theorem twistMap_gradedSectionRestriction_trans (U U' U'' : s.base.Opens) (hUU' : U ≤ U')
     (hU'U'' : U' ≤ U'') (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (hU'' : IsAffineOpen U'')
     (n : ℤ) (V : Opens (ProjectiveSpectrum.top (s.sectionRingGrading U'')))
-    (a : moduleSections (s.sectionRingGrading U'')
-      (twistGrading (S := s.sectionRing U'') (s.sectionRingGrading U'') n) V)
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading U'')
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := s.sectionRing U'') (s.sectionRingGrading U'') n) V)
     (y : V.comap (ProjectiveSpectrum.comap
       (gradedSectionRestriction s U U'' (hUU'.trans hU'U''))
       (irrelevant_le_map_gradedSectionRestriction s U U'' (hUU'.trans hU'U'') hU hU''))) :
@@ -159,8 +159,8 @@ public theorem projInclusionMap_and_twistMap_trans (U U' U'' : s.base.Opens) (hU
     (projInclusionMap s U U' hUU' hU hU' ≫ projInclusionMap s U' U'' hU'U'' hU' hU'' =
         projInclusionMap s U U'' (hUU'.trans hU'U'') hU hU'') ∧
       ∀ (n : ℤ) (V : Opens (ProjectiveSpectrum.top (s.sectionRingGrading U'')))
-          (a : moduleSections (s.sectionRingGrading U'')
-            (twistGrading (S := s.sectionRing U'') (s.sectionRingGrading U'') n) V)
+          (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading U'')
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := s.sectionRing U'') (s.sectionRingGrading U'') n) V)
           (y : V.comap (ProjectiveSpectrum.comap
             (gradedSectionRestriction s U U'' (hUU'.trans hU'U''))
             (irrelevant_le_map_gradedSectionRestriction s U U'' (hUU'.trans hU'U'') hU hU''))),

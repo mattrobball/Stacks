@@ -58,11 +58,13 @@ unfolding, so no transport along `Category.assoc` appears in the statements belo
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -82,40 +84,41 @@ theorem natTrans_ext {L₁ L₂ : C ⥤ D} {R : D ⥤ C} (adj : L₁ ⊣ R) {τ 
 left adjoint gives the comparison of the two composed adjunctions. -/
 theorem whiskerRight_leftAdjointUniq_hom {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G)
     (adj2 : F' ⊣ G) {L : D ⥤ E} {R : E ⥤ D} (adjL : L ⊣ R) :
-    Functor.whiskerRight (leftAdjointUniq adj1 adj2).hom L =
-      (leftAdjointUniq (adj1.comp adjL) (adj2.comp adjL)).hom := by
+    Functor.whiskerRight (Adjunction.leftAdjointUniq adj1 adj2).hom L =
+      (Adjunction.leftAdjointUniq (adj1.comp adjL) (adj2.comp adjL)).hom := by
   refine natTrans_ext (adj1.comp adjL) fun A ↦ ?_
-  rw [unit_leftAdjointUniq_hom_app]
-  simp only [comp_unit_app, Functor.comp_map, Functor.whiskerRight_app, Category.assoc,
+  rw [Adjunction.unit_leftAdjointUniq_hom_app]
+  simp only [Adjunction.comp_unit_app, Functor.comp_map, Functor.whiskerRight_app, Category.assoc,
     ← Functor.map_comp]
   rw [adjL.unit_naturality]
-  simp only [Functor.map_comp, ← Category.assoc, unit_leftAdjointUniq_hom_app]
+  simp only [Functor.map_comp, ← Category.assoc, Adjunction.unit_leftAdjointUniq_hom_app]
 
 /-- Whiskering the comparison of two left adjoints of one functor on the left by a further
 left adjoint gives the comparison of the two composed adjunctions. -/
 theorem whiskerLeft_leftAdjointUniq_hom {F F' : D ⥤ E} {G : E ⥤ D} (adj1 : F ⊣ G)
     (adj2 : F' ⊣ G) {L : C ⥤ D} {R : D ⥤ C} (adjL : L ⊣ R) :
-    Functor.whiskerLeft L (leftAdjointUniq adj1 adj2).hom =
-      (leftAdjointUniq (adjL.comp adj1) (adjL.comp adj2)).hom := by
+    Functor.whiskerLeft L (Adjunction.leftAdjointUniq adj1 adj2).hom =
+      (Adjunction.leftAdjointUniq (adjL.comp adj1) (adjL.comp adj2)).hom := by
   refine natTrans_ext (adjL.comp adj1) fun A ↦ ?_
-  rw [unit_leftAdjointUniq_hom_app]
-  simp only [comp_unit_app, Functor.comp_map, Functor.whiskerLeft_app, Category.assoc,
-    ← Functor.map_comp, unit_leftAdjointUniq_hom_app]
+  rw [Adjunction.unit_leftAdjointUniq_hom_app]
+  simp only [Adjunction.comp_unit_app, Functor.comp_map, Functor.whiskerLeft_app, Category.assoc,
+    ← Functor.map_comp, Adjunction.unit_leftAdjointUniq_hom_app]
 
 /-- The comparison of two left adjoints of one functor is unchanged when the common right
 adjoint is transported along a natural isomorphism. -/
 theorem leftAdjointUniq_hom_ofNatIsoRight {F F' : C ⥤ D} {G G' : D ⥤ C} (adj1 : F ⊣ G)
     (adj2 : F' ⊣ G) (i : G ≅ G') :
-    (leftAdjointUniq (adj1.ofNatIsoRight i) (adj2.ofNatIsoRight i)).hom =
-      (leftAdjointUniq adj1 adj2).hom := by
+    (Adjunction.leftAdjointUniq (adj1.ofNatIsoRight i) (adj2.ofNatIsoRight i)).hom =
+      (Adjunction.leftAdjointUniq adj1 adj2).hom := by
   refine natTrans_ext (adj1.ofNatIsoRight i) fun A ↦ ?_
-  rw [unit_leftAdjointUniq_hom_app]
-  simp only [ofNatIsoRight_unit, NatTrans.comp_app, Functor.whiskerLeft_app, Category.assoc]
-  rw [← i.hom.naturality, ← Category.assoc, unit_leftAdjointUniq_hom_app]
+  rw [Adjunction.unit_leftAdjointUniq_hom_app]
+  simp only [Adjunction.ofNatIsoRight_unit, NatTrans.comp_app, Functor.whiskerLeft_app, Category.assoc]
+  rw [← i.hom.naturality, ← Category.assoc, Adjunction.unit_leftAdjointUniq_hom_app]
 
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe v u
 
@@ -130,17 +133,18 @@ theorem inv_comp_inv_eq {A B₁ B₂ D : C} (a : A ≅ B₁) (b : B₁ ≅ D) (c
 end CategoryTheory.Iso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {V W X Y Z : AlgebraicSpaces B S hS}
 
 /-- The associativity coherence of the comparison `g^* ∘ f^* ≅ (f ≫ g)^*` of inverse images of
 `𝒪`-modules of Stacks 03LU: for three composable morphisms the two ways of comparing
 `h^* ∘ g^* ∘ f^*` with `(f ≫ g ≫ h)^*` — inwards from `h^* ∘ g^*`, or outwards from
 `g^* ∘ f^*` — agree. -/
-structure ModulePullbackCompIsoAssoc (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure ModulePullbackCompIsoAssoc (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop where
   /-- The two comparisons of `h^* ∘ g^* ∘ f^*` with `(f ≫ g ≫ h)^*` agree. -/
   hom_app : ∀ {W X Y Z : AlgebraicSpaces B S hS} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
@@ -157,7 +161,7 @@ theorem ModulePullbackCompIsoAssoc.inv_app (hassoc : ModulePullbackCompIsoAssoc 
         (modulePullback B S hS f).map ((modulePullbackCompIso B S hS g h).inv.app M) =
       (modulePullbackCompIso B S hS (f ≫ g) h).inv.app M ≫
         (modulePullbackCompIso B S hS f g).inv.app ((modulePullback B S hS h).obj M) :=
-  Iso.inv_comp_inv_eq
+  CategoryTheory.Iso.inv_comp_inv_eq
     ((modulePullback B S hS f).mapIso ((modulePullbackCompIso B S hS g h).app M))
     ((modulePullbackCompIso B S hS f (g ≫ h)).app M)
     ((modulePullbackCompIso B S hS f g).app ((modulePullback B S hS h).obj M))
@@ -294,3 +298,4 @@ theorem ModulePullbackCompIsoAssoc.modulePullbackFlatten_reindex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

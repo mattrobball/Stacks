@@ -21,37 +21,40 @@ sheaves on slice sites (Stacks 04TQ), moved along the same comparisons as
 * [Stacks Project, Tag 04TQ](https://stacks.math.columbia.edu/tag/04TQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
 variable {C : Type*} [Category C] {F G : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat}
   {ι : Type*} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
 
 /-- Full faithfulness of the canonical functor to descent data is invariant under a fibrewise
 equivalence of pseudofunctors. -/
-public def StrongTrans.fullyFaithfulToDescentData (τ : StrongTrans F G)
+public def StrongTrans.fullyFaithfulToDescentData (τ : Pseudofunctor.StrongTrans F G)
     (hτ : ∀ a : LocallyDiscrete Cᵒᵖ, (τ.app a).toFunctor.IsEquivalence)
     (h : (F.toDescentData f).FullyFaithful) : (G.toDescentData f).FullyFaithful :=
   have (a : LocallyDiscrete Cᵒᵖ) : (τ.app a).toFunctor.Full := have := hτ a; inferInstance
   have (a : LocallyDiscrete Cᵒᵖ) : (τ.app a).toFunctor.Faithful := have := hτ a; inferInstance
   have (a : LocallyDiscrete Cᵒᵖ) : (τ.app a).toFunctor.EssSurj := have := hτ a; inferInstance
-  have := τ.isEquivalence_descentDataFunctor f
+  have := (isEquivalence_descentDataFunctor τ f)
   have := hτ (.mk (op S))
   let e := (τ.app (.mk (op S))).toFunctor.asEquivalence
   ((e.fullyFaithfulInverse.comp
-      (h.comp (τ.descentDataFunctor f).asEquivalence.fullyFaithfulFunctor)).ofIso
-    (Functor.isoWhiskerLeft e.inverse (τ.toDescentDataCompDescentDataFunctorIso f) ≪≫
+      (h.comp ((descentDataFunctor τ f)).asEquivalence.fullyFaithfulFunctor)).ofIso
+    (Functor.isoWhiskerLeft e.inverse ((toDescentDataCompDescentDataFunctorIso τ f)) ≪≫
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight e.counitIso (G.toDescentData f) ≪≫ Functor.leftUnitor _))
 
 end CategoryTheory.Pseudofunctor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtaleGluing
 
@@ -74,25 +77,25 @@ public def fullyFaithful_toDescentData
   let g := fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from (V k)
   have : ((SmallEtale.topology B S.obj S.property).pseudofunctorOver A).IsPrestack
       (SmallEtale.topology B S.obj S.property) :=
-    GrothendieckTopology.isPrestack_pseudofunctorOver _ A
+    CategoryTheory.GrothendieckTopology.isPrestack_pseudofunctorOver _ A
   let h0 := ((SmallEtale.topology B S.obj S.property).pseudofunctorOver
       A).fullyFaithfulToDescentData
     g hV
-  let h1 := Pseudofunctor.StrongTrans.fullyFaithfulToDescentData g
-    (((SmallEtale.topology B S.obj S.property).pseudofunctorOver A).transportStrongTrans
-      (fibre B A S) (fibreEquiv B A S))
-    (Pseudofunctor.isEquivalence_transportStrongTrans_app _ _ _) h0
-  let h2 := Pseudofunctor.StrongTrans.fullyFaithfulToDescentData g (strongTrans B A S)
+  let h1 := CategoryTheory.Pseudofunctor.StrongTrans.fullyFaithfulToDescentData g
+    ((CategoryTheory.Pseudofunctor.transportStrongTrans ((SmallEtale.topology B S.obj S.property).pseudofunctorOver A)
+      (fibre B A S) (fibreEquiv B A S)))
+    (CategoryTheory.Pseudofunctor.isEquivalence_transportStrongTrans_app _ _ _) h0
+  let h2 := CategoryTheory.Pseudofunctor.StrongTrans.fullyFaithfulToDescentData g (strongTrans B A S)
     (isEquivalence_strongTrans_app B A S) h1
-  let sq := fun i j => ChosenPullback.ofHasPullback (g i) (g j)
-  have := Pseudofunctor.isEquivalence_restrictDescentData (pseudofunctor B A) (forget B S) sq
+  let sq := fun i j => CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j)
+  have := CategoryTheory.Pseudofunctor.isEquivalence_restrictDescentData (pseudofunctor B A) (forget B S) sq
     (fun i j ↦ (sq i j).isPullback.map (forget B S))
-    (fun _ _ _ ↦ ChosenPullback₃.ofHasPullbacks _ _ _)
-    (fun i j k ↦ (ChosenPullback₃.ofHasPullbacks (sq i j) (sq j k) (sq i k)).isPullback₂.map
+    (fun _ _ _ ↦ CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks _ _ _)
+    (fun i j k ↦ (CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks (sq i j) (sq j k) (sq i k)).isPullback₂.map
       (forget B S))
   have h3 : ((pseudofunctor B A).toDescentData (fun i => (forget B S).map (g i)) ⋙
-      Pseudofunctor.restrictDescentData (pseudofunctor B A) (forget B S) g).FullyFaithful :=
-    h2.ofIso (Pseudofunctor.toDescentDataCompRestrictDescentDataIso (pseudofunctor B A)
+      CategoryTheory.Pseudofunctor.restrictDescentData (pseudofunctor B A) (forget B S) g).FullyFaithful :=
+    h2.ofIso (CategoryTheory.Pseudofunctor.toDescentDataCompRestrictDescentDataIso (pseudofunctor B A)
       (forget B S) g).symm
   exact h3.ofCompFaithful
 
@@ -101,3 +104,4 @@ end SmallEtaleGluing
 end AlgebraicGeometry
 
 end
+end Stacks

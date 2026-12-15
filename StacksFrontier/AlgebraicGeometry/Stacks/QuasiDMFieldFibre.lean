@@ -60,15 +60,17 @@ by the chart's own dimension.
 * [Stacks Project, Tag 0DS5](https://stacks.math.columbia.edu/tag/0DS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -86,7 +88,7 @@ theorem isQuasiDM_fieldFibreStackSquare_fst (f : 𝒯 ⟶ 𝒳)
   AlgebraicStacks.isQuasiDM_baseChange_of_isTwoFibreProduct B S hS f
     (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p)
     (fieldFibreStackSquare B S hS f p).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p) f))
     hf
@@ -117,3 +119,4 @@ theorem isQuasiDMAbs_fieldFibreStackSquare (f : 𝒯 ⟶ 𝒳)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

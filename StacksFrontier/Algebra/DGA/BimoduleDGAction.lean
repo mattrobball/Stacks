@@ -43,6 +43,7 @@ the two notions.
 * [Stacks Project, Tag 0FQI](https://stacks.math.columbia.edu/tag/0FQI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CochainComplex.HomComplex
@@ -66,3 +67,4 @@ def DGActionBimoduleStructure : Type _ :=
 end DifferentialGradedModule
 
 end
+end Stacks

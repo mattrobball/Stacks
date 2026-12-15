@@ -55,9 +55,10 @@ No `@[stacks]` attribute is attached: these are the two constructions inside the
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.SqZeroPushout
 open Stacks.Sites.Conormal (IdealRestriction conormalSheaf conormalDesc
   conormalDesc_toAssociatedModule kernelIdeal)
@@ -76,7 +77,7 @@ section Coefficient
 
 variable {X T : RingedSpace.{u, u}} {g : X ⟶ T}
   {G : SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  {E : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+  {E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
 
 variable (g E) in
@@ -395,3 +396,4 @@ end DeformationSolution
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

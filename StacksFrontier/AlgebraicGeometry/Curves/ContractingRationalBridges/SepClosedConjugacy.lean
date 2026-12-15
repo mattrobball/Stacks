@@ -116,36 +116,36 @@ local dimension of the original scheme at its image, by part (1) of [Stacks, Tag
 equidimensional scheme that is constant. -/
 public theorem equidimensional_pullback_spec_algebraMap (k E : Type u) [Field k] [Field E]
     [Algebra k E] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1) :
-    Equidimensional (pullback (C := Scheme.{u}) f
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1) :
+    TopologicalSpace.Equidimensional (Limits.pullback (C := Scheme.{u}) f
       (Spec.map (CommRingCat.ofHom (algebraMap k E)))) := by
   have hone : topologicalKrullDim X = ((1 : ℕ) : WithBot ℕ∞) := by
     rw [hX_dimension]; simp
-  refine equidimensional_of_topologicalKrullDimAt_eq E _
+  refine AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq E _
     (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k E)))) (d := 1) fun x => ?_
-  rw [← topologicalKrullDimAt_eq_of_isPullback_of_subsingleton
+  rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_of_isPullback_of_subsingleton
     (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap k E)))) x]
-  exact topologicalKrullDimAt_eq_of_equidimensional k X f hX_equidimensional hone _
+  exact AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional k X f hX_equidimensional hone _
 
 /-- The base change `X_E` of a proper equidimensional nodal curve over `k` is proper, Noetherian,
 one-dimensional, equidimensional and nodal over `E`. -/
 private theorem isProper_isNoetherian_and_baseChange_spec_algebraMap
     (k E : Type u) [Field k] [Field E] [Algebra k E]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X) :
-    letI : (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    letI : (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E)))).Over (Spec (.of E)) :=
       ⟨pullback.snd _ _⟩
-    IsProper ((pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    IsProper ((Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E)))) ↘ Spec (.of E)) ∧
-      AlgebraicGeometry.IsNoetherian (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+      AlgebraicGeometry.IsNoetherian (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E)))) ∧
-      topologicalKrullDim (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+      topologicalKrullDim (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E)))) = 1 ∧
-      Equidimensional (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+      TopologicalSpace.Equidimensional (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E)))) ∧
-      HasAtWorstNodalSingularities E (pullback (C := Scheme.{u})
+      HasAtWorstNodalSingularities E (Limits.pullback (C := Scheme.{u})
         (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k E)))) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · change IsProper (pullback.snd (X ↘ Spec (.of k))
@@ -156,7 +156,7 @@ private theorem isProper_isNoetherian_and_baseChange_spec_algebraMap
     have := LocallyOfFiniteType.isLocallyNoetherian (pullback.snd (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E))))
     exact ⟨⟩
-  · exact (topologicalKrullDim_baseChange k E
+  · exact (AlgebraicGeometry.topologicalKrullDim_baseChange k E
       (pullback.fst (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k E))))
       (pullback.snd (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k E))))
       (X ↘ Spec (.of k)) (IsPullback.of_hasPullback _ _)).trans hX_dimension
@@ -170,26 +170,26 @@ component, as `h⁰` of the component is one. -/
 private theorem finrank_sup_complementaryCurveIdeal_eq_finrank_intersection
     {E : Type u} [Field E] [IsSepClosed E] {Y : Scheme.{u}} [Y.Over (Spec (.of E))]
     [IsProper (Y ↘ Spec (.of E))] [AlgebraicGeometry.IsNoetherian Y]
-    (hY_equidimensional : Equidimensional Y) (hY_dimension : topologicalKrullDim Y = 1)
+    (hY_equidimensional : TopologicalSpace.Equidimensional Y) (hY_dimension : topologicalKrullDim Y = 1)
     (hY_nodal : HasAtWorstNodalSingularities E Y) {T : Set Y} (hT : T ∈ irreducibleComponents Y) :
     letI : Algebra Γ((vanishingIdeal (Closeds.closure T)).subscheme, ⊤)
-        Γ((intersectionWithComplementaryCurveIdeal
+        Γ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal
           (vanishingIdeal (Closeds.closure T))).subscheme, ⊤) :=
       (Scheme.IdealSheafData.inclusion (le_sup_left :
         vanishingIdeal (Closeds.closure T) ≤
-          intersectionWithComplementaryCurveIdeal
+          AlgebraicGeometry.intersectionWithComplementaryCurveIdeal
             (vanishingIdeal (Closeds.closure T)))).appTop.hom.toAlgebra
-    Module.finrank E (structureSheafCohomology
+    Module.finrank E (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure T) ⊔
-          complementaryCurveIdeal (vanishingIdeal (Closeds.closure T))).subschemeι ≫
+          AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure T))).subschemeι ≫
             (Y ↘ Spec (.of E))) 0) =
       Module.finrank Γ((vanishingIdeal (Closeds.closure T)).subscheme, ⊤)
-        Γ((intersectionWithComplementaryCurveIdeal
+        Γ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal
           (vanishingIdeal (Closeds.closure T))).subscheme, ⊤) := by
-  have : IsIntegral (vanishingIdeal (Closeds.closure T)).subscheme := by
+  have : AlgebraicGeometry.IsIntegral (vanishingIdeal (Closeds.closure T)).subscheme := by
     rw [← componentIdealSheafData_eq_vanishingIdeal_closure (⟨T, hT⟩ : irreducibleComponents _)]
     exact Stacks.AffineNoProperComponent.isIntegral_componentIdealSheafData _
-  have htower := finrank_structureSheafCohomology_zero_intersection_eq_mul
+  have htower := AlgebraicGeometry.finrank_structureSheafCohomology_zero_intersection_eq_mul
     (Y ↘ Spec (.of E)) (vanishingIdeal (Closeds.closure T))
   rw [finrank_structureSheafCohomology_zero_vanishingIdeal_component_eq_one hY_equidimensional
     hY_dimension hY_nodal hT, one_mul] at htower
@@ -203,29 +203,29 @@ into the absolute one. -/
 private theorem finrank_sup_complementaryCurveIdeal_eq_of_image_eq_of_normal
     (k E : Type u) [Field k] [Field E] [Algebra k E] [IsSepClosed E] [Normal k E]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (T T' : Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (T T' : Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E)))))
-    (hT : T ∈ irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (hT : T ∈ irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E)))))
-    (hT' : T' ∈ irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (hT' : T' ∈ irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E)))))
     (himg : (pullback.fst (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k E)))).base '' T =
         (pullback.fst (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k E)))).base '' T') :
-    Module.finrank E (structureSheafCohomology
+    Module.finrank E (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure T) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure T))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure T))).subschemeι ≫
           pullback.snd (X ↘ Spec (.of k))
             (Spec.map (CommRingCat.ofHom (algebraMap k E)))) 0)
-      = Module.finrank E (structureSheafCohomology
+      = Module.finrank E (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure T') ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure T'))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure T'))).subschemeι ≫
           pullback.snd (X ↘ Spec (.of k))
             (Spec.map (CommRingCat.ofHom (algebraMap k E)))) 0) := by
-  let : (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+  let : (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E)))).Over (Spec (.of E)) :=
     ⟨pullback.snd _ _⟩
   obtain ⟨hproper, hnoeth, hXEdim, hXEeq, hXEnodal⟩ :=
@@ -237,20 +237,20 @@ private theorem finrank_sup_complementaryCurveIdeal_eq_of_image_eq_of_normal
   have htower' := finrank_sup_complementaryCurveIdeal_eq_finrank_intersection hXEeq hXEdim
     hXEnodal hT'
   -- The two components are conjugate, so their relative degrees agree.
-  obtain ⟨σ, hσ⟩ := exists_algEquiv_image_eq_of_irreducibleComponentsBaseChangeMap_eq k E
+  obtain ⟨σ, hσ⟩ := AlgebraicGeometry.exists_algEquiv_image_eq_of_irreducibleComponentsBaseChangeMap_eq k E
     (Over.mk (X ↘ Spec (.of k))) ⟨T, hT⟩ ⟨T', hT'⟩ (Subtype.ext himg)
-  have := isIso_galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ
-  have himage : (galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ).base ''
-      ((Closeds.closure T : Closeds (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+  have := AlgebraicGeometry.isIso_galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ
+  have himage : (AlgebraicGeometry.galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ).base ''
+      ((Closeds.closure T : Closeds (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E))))) : Set _)
-      = ((Closeds.closure T' : Closeds (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+      = ((Closeds.closure T' : Closeds (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E))))) : Set _) := by
-    change (galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ).base '' closure T = closure T'
+    change (AlgebraicGeometry.galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ).base '' closure T = closure T'
     rw [(isClosed_of_mem_irreducibleComponents T hT).closure_eq,
       (isClosed_of_mem_irreducibleComponents T' hT').closure_eq]
     exact hσ
-  have hrel := finrank_intersectionWithComplementaryCurve_vanishingIdeal_eq_of_image_eq
-    (galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ) (Closeds.closure T) (Closeds.closure T')
+  have hrel := AlgebraicGeometry.finrank_intersectionWithComplementaryCurve_vanishingIdeal_eq_of_image_eq
+    (AlgebraicGeometry.galoisBaseChangeMap k E X (X ↘ Spec (.of k)) σ) (Closeds.closure T) (Closeds.closure T')
     himage
   exact htower.trans (hrel.trans htower'.symm)
 
@@ -265,79 +265,79 @@ private theorem finrank_sup_complementaryCurveIdeal_image_baseChangeComparison
     [Algebra k E] [Algebra E Ω] [Algebra k Ω] [IsScalarTower k E Ω]
     (hsc : separableClosure E Ω = ⊥)
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (V : Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (V : Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
-    (hV : V ∈ irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (hV : V ∈ irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))) :
-    Module.finrank Ω (structureSheafCohomology
+    Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure V) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure V))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure V))).subschemeι ≫
           pullback.snd (X ↘ Spec (.of k))
             (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) 0)
-      = Module.finrank E (structureSheafCohomology
+      = Module.finrank E (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure
-              ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V)) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure
-              ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V)))).subschemeι ≫
+              ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V)) ⊔
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure
+              ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V)))).subschemeι ≫
           pullback.snd (X ↘ Spec (.of k))
             (Spec.map (CommRingCat.ofHom (algebraMap k E)))) 0) := by
-  let : (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+  let : (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E)))).Over (Spec (.of E)) :=
     ⟨pullback.snd _ _⟩
   obtain ⟨hproper, hnoeth, hXEdim, hXEeq, hXEnodal⟩ :=
     isProper_isNoetherian_and_baseChange_spec_algebraMap k E X hX_equidimensional hX_dimension
       hX_nodal
   -- The comparison map is a base change of `Spec Ω ⟶ Spec E`, which is geometrically irreducible.
-  have hgi : GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap E Ω))) :=
+  have hgi : AlgebraicGeometry.GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap E Ω))) :=
     (separableClosure.eq_bot_iff_geometricallyIrreducible E Ω).mp hsc
-  have hpb := isPullback_baseChangeComparison k E Ω X (X ↘ Spec (.of k))
-  have : GeometricallyIrreducible (baseChangeComparison k E Ω X (X ↘ Spec (.of k))) :=
-    MorphismProperty.of_isPullback (P := @GeometricallyIrreducible) hpb.flip hgi
-  have : UniversallyOpen (baseChangeComparison k E Ω X (X ↘ Spec (.of k))) :=
+  have hpb := AlgebraicGeometry.isPullback_baseChangeComparison k E Ω X (X ↘ Spec (.of k))
+  have : AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.GeometricallyIrreducible) hpb.flip hgi
+  have : UniversallyOpen (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))) :=
     MorphismProperty.of_isPullback (P := @UniversallyOpen) hpb.flip inferInstance
-  have hTE : (baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V ∈
-      irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+  have hTE : (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V ∈
+      irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E)))) :=
-    (bijOn_image_baseChangeComparison k E Ω hsc X (X ↘ Spec (.of k))).mapsTo hV
-  have hpre : (baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base ⁻¹'
-      ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V) = V :=
+    (AlgebraicGeometry.bijOn_image_baseChangeComparison k E Ω hsc X (X ↘ Spec (.of k))).mapsTo hV
+  have hpre : (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base ⁻¹'
+      ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V) = V :=
     congrArg Subtype.val ((Scheme.Hom.irreducibleComponentsEquiv
-      (baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
-      (baseChangeComparison k E Ω X (X ↘ Spec (.of k))).isOpenMap).symm_apply_apply ⟨V, hV⟩)
+      (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
+      (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).isOpenMap).symm_apply_apply ⟨V, hV⟩)
   -- The inverse image of the component downstairs stays reduced, it being geometrically reduced.
-  have hgr : GeometricallyReduced ((vanishingIdeal (Closeds.closure
-      ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).subschemeι ≫
+  have hgr : AlgebraicGeometry.GeometricallyReduced ((vanishingIdeal (Closeds.closure
+      ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).subschemeι ≫
       pullback.snd (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k E)))) :=
     geometricallyReduced_vanishingIdeal_component hXEeq hXEdim hXEnodal hTE
   have hsqcomap : IsPullback
       ((vanishingIdeal (Closeds.closure
-          ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).comap
-        (baseChangeComparison k E Ω X (X ↘ Spec (.of k)))).subschemeι
-      (Scheme.IdealSheafData.subschemeMap _ _ (baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
+          ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).comap
+        (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k)))).subschemeι
+      (Scheme.IdealSheafData.subschemeMap _ _ (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
         ((vanishingIdeal (Closeds.closure
-          ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).le_map_comap
-          (baseChangeComparison k E Ω X (X ↘ Spec (.of k)))))
-      (baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
+          ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).le_map_comap
+          (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k)))))
+      (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
       (vanishingIdeal (Closeds.closure
-        ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).subschemeι :=
+        ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).subschemeι :=
     IsPullback.of_iso_pullback ⟨(Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _).symm⟩
       ((vanishingIdeal (Closeds.closure
-        ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).comapIso
-        (baseChangeComparison k E Ω X (X ↘ Spec (.of k))))
+        ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).comapIso
+        (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))))
       (Scheme.IdealSheafData.comapIso_hom_fst _ _)
       (Scheme.IdealSheafData.comapIso_hom_snd _ _)
-  have hred : IsReduced ((vanishingIdeal (Closeds.closure
-      ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).comap
-      (baseChangeComparison k E Ω X (X ↘ Spec (.of k)))).subscheme :=
+  have hred : AlgebraicGeometry.IsReduced ((vanishingIdeal (Closeds.closure
+      ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V))).comap
+      (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k)))).subscheme :=
     hgr.geometrically_isReduced (Spec.map (CommRingCat.ofHom (algebraMap E Ω))) _ _
       (hsqcomap.flip.paste_vert hpb)
-  have hmain := finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap E Ω
+  have hmain := AlgebraicGeometry.finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap E Ω
     (pullback.snd (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k E))))
-    (baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
+    (AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k)))
     (pullback.snd (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))
-    hpb ((baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V)
+    hpb ((AlgebraicGeometry.baseChangeComparison k E Ω X (X ↘ Spec (.of k))).base '' V)
     (isClosed_of_mem_irreducibleComponents _ hTE) hred
   rw [hpre] at hmain
   exact hmain
@@ -363,44 +363,44 @@ documentation. -/
 theorem finrank_sup_complementaryCurveIdeal_eq_of_image_eq
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsSepClosed Ω]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (Z W : Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (Z W : Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
-    (hZ : Z ∈ irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (hZ : Z ∈ irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
-    (hW : W ∈ irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (hW : W ∈ irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
     (himg : (pullback.fst (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).base '' Z =
         (pullback.fst (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).base '' W) :
-    Module.finrank Ω (structureSheafCohomology
+    Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure Z) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
           pullback.snd (X ↘ Spec (.of k))
             (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) 0)
-      = Module.finrank Ω (structureSheafCohomology
+      = Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure W) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure W))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure W))).subschemeι ≫
           pullback.snd (X ↘ Spec (.of k))
             (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) 0) := by
   have : IsSepClosed ↥(separableClosure k Ω) :=
     IsSepClosure.sep_closed (k := k) (K := ↥(separableClosure k Ω))
   -- The image of each of the two components in `X` is computed through `X_E`.
-  have hcomp : ∀ U : Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+  have hcomp : ∀ U : Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))),
       (pullback.fst (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom
             (algebraMap k ↥(separableClosure k Ω))))).base ''
-        ((baseChangeComparison k ↥(separableClosure k Ω) Ω X (X ↘ Spec (.of k))).base '' U)
+        ((AlgebraicGeometry.baseChangeComparison k ↥(separableClosure k Ω) Ω X (X ↘ Spec (.of k))).base '' U)
       = (pullback.fst (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).base '' U := by
     intro U
     rw [← Set.image_comp]
     exact congrArg (· '' U) (congrArg (fun g : _ ⟶ X => (g.base : _ → X))
-      (baseChangeComparison_comp_fst k ↥(separableClosure k Ω) Ω X (X ↘ Spec (.of k))))
-  have hbij := bijOn_image_baseChangeComparison k ↥(separableClosure k Ω) Ω
+      (AlgebraicGeometry.baseChangeComparison_comp_fst k ↥(separableClosure k Ω) Ω X (X ↘ Spec (.of k))))
+  have hbij := AlgebraicGeometry.bijOn_image_baseChangeComparison k ↥(separableClosure k Ω) Ω
     (separableClosure.separableClosure_eq_bot k Ω) X (X ↘ Spec (.of k))
   refine (finrank_sup_complementaryCurveIdeal_image_baseChangeComparison k
       ↥(separableClosure k Ω) Ω (separableClosure.separableClosure_eq_bot k Ω) X

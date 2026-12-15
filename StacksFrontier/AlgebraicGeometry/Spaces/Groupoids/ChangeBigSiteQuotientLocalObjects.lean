@@ -67,19 +67,21 @@ the presented objects of a fibre go through
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Presentations
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bs : AlgebraicSpaces C S hS}
 
 /-- **The object of a fibre of the quotient stack presented by a point of the object space.** -/
@@ -92,7 +94,7 @@ presented by that point. -/
 lemma fiberMapObj_prestackPoint
     (G : GroupoidInAlgebraicSpaces C S hS Bs)
     (T : BigFppfOver C S hS) (w : G.objects.obj.obj (op T)) :
-    Functor.fiberMapObj (isFibredOneMorphism_toQuotientStack G).comp_eq T
+    CategoryTheory.Functor.fiberMapObj (isFibredOneMorphism_toQuotientStack G).comp_eq T
         (prestackPoint G T w) = presentedFiber G T w := by
   apply Subtype.ext
   rfl
@@ -101,14 +103,14 @@ lemma fiberMapObj_prestackPoint
 point.** -/
 def presentedFiberPullbackIso (G : GroupoidInAlgebraicSpaces C S hS Bs)
     (T : BigFppfOver C S hS) (w : G.objects.obj.obj (op T)) (V : Over T) :
-    Functor.FiberIso
-      (Functor.pullbackFiber (quotientStack G).p (presentedFiber G T w) V.hom)
+    CategoryTheory.Functor.FiberIso
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p (presentedFiber G T w) V.hom)
       (presentedFiber G V.left (G.objects.obj.map V.hom.op w)) :=
   presentedPullbackIso G T w _ rfl V
 
 end Presentations
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -132,14 +134,14 @@ pullback along `φ` of the image of `x` in `[f⁻¹U/f⁻¹R]`. -/
 theorem changeBigSiteQuotientComparison_fiberObj
     (V : BigFppfOver B' S (largerContains h hS)) (x : (quotientStack G).obj)
     (φ : V ⟶ (inclusionOver h S hS).obj ((quotientStack G).p.obj x)) :
-    Functor.fiberMapObj
+    CategoryTheory.Functor.fiberMapObj
         (isFibredOneMorphism_changeBigSiteQuotientComparison B B' h S hS G).comp_eq V
-        (Comma.fiberObj (quotientStack G).p (inclusionOver h S hS) V x φ) =
-      Functor.pullbackFiber (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
+        (CategoryTheory.Comma.fiberObj (quotientStack G).p (inclusionOver h S hS) V x φ) =
+      CategoryTheory.Functor.pullbackFiber (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
         (changeBigSiteQuotientMapFiber B B' h S hS G x) φ := by
-  refine Subtype.ext (Eq.trans (Functor.fiberMapObj_val _ _ _) ?_)
+  refine Subtype.ext (Eq.trans (CategoryTheory.Functor.fiberMapObj_val _ _ _) ?_)
   refine Eq.trans (congrArg (changeBigSiteQuotientComparison B B' h S hS G).obj
-    (Comma.fiberObj_val (quotientStack G).p (inclusionOver h S hS) V x φ)) ?_
+    (CategoryTheory.Comma.fiberObj_val (quotientStack G).p (inclusionOver h S hS) V x φ)) ?_
   exact changeBigSiteQuotientComparison_obj_localization B B' h S hS G _
 
 /-- **The image of a presented object is the object presented by the transported point**, by an
@@ -148,13 +150,13 @@ restriction of the 1-morphism `[U/R] ⟶ [f⁻¹U/f⁻¹R]` along the stackifica
 the object space. -/
 def changeBigSiteQuotientMapPresentationIso (W : BigFppfOver B S hS)
     (w : G.objects.obj.obj (op W)) :
-    Functor.FiberIso
+    CategoryTheory.Functor.FiberIso
       (changeBigSiteQuotientMapFiber B B' h S hS G
         ((pointwiseToQuotientStack G).obj ⟨W, w⟩))
       (presentedFiber (changeBigSiteGroupoid B B' h S hS G)
         ((inclusionOver h S hS).obj W)
           (changeBigSiteSectionEquiv B B' h S hS G.objects W w)) :=
-  Functor.FiberIso.mk'
+  CategoryTheory.Functor.FiberIso.mk'
     ((changeBigSiteQuotientMapUnit B B' h S hS G).app
       ((quotientPrestackEquivalence G).functor.obj ⟨W, w⟩))
     (isHomLift_changeBigSiteQuotientMapUnit_hom_app B B' h S hS G
@@ -188,24 +190,24 @@ The covering sieve is the composite of the one along which the object is present
 `f⁻¹U` with, over each of its members, the one along which that point is the restriction of a
 transported point of `U`. -/
 theorem essImage_changeBigSiteQuotientComparison :
-    Functor.IsLocallyEssImageOnFibers
+    CategoryTheory.Functor.IsLocallyEssImageOnFibers
         (isPreFibered_changeBigSiteQuotientStack B B' h S hS G)
         (isFibredOneMorphism_changeBigSiteQuotientComparison B B' h S hS G).comp_eq
         (BigFppfOver.topology B' S (largerContains h hS)) := by
-  refine Functor.IsLocallyEssImageOnFibers.mk' ?_
+  refine CategoryTheory.Functor.IsLocallyEssImageOnFibers.mk' ?_
   intro V x
   obtain ⟨R₁, hR₁, hess₁⟩ :=
     essImage_toQuotientStack (changeBigSiteGroupoid B B' h S hS G) V x
   have key : ∀ ⦃W : BigFppfOver B' S (largerContains h hS)⦄ ⦃g : W ⟶ V⦄, R₁.arrows g →
       ∃ w : (changeBigSiteGroupoid B B' h S hS G).objects.obj.obj (op W),
-        Nonempty (Functor.FiberIso
+        Nonempty (CategoryTheory.Functor.FiberIso
           (presentedFiber (changeBigSiteGroupoid B B' h S hS G) W w)
-          (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiber
             (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p x g)) := by
     intro W g hg
     obtain ⟨z, ⟨e⟩⟩ := hess₁ hg
     obtain ⟨w, rfl⟩ := exists_prestackPoint (changeBigSiteGroupoid B B' h S hS G) W z
-    exact ⟨w, ⟨(Functor.FiberIso.ofEq (fiberMapObj_prestackPoint
+    exact ⟨w, ⟨(CategoryTheory.Functor.FiberIso.ofEq (fiberMapObj_prestackPoint
       (changeBigSiteGroupoid B B' h S hS G) W w)).symm.trans e⟩⟩
   refine ⟨Sieve.bind R₁.arrows (fun {W} {g} hg =>
       (exists_covering_sectionEquiv_restrict B B' h S hS G.objects W (key hg).choose).choose),
@@ -219,23 +221,24 @@ theorem essImage_changeBigSiteQuotientComparison :
     obtain ⟨e⟩ := (key hg).choose_spec
     obtain ⟨W₀, w₀, φ, hφ⟩ := (exists_covering_sectionEquiv_restrict B B' h S hS G.objects W₁
       (key hg).choose).choose_spec.2 hg'
-    refine ⟨Comma.fiberObj (quotientStack G).p (inclusionOver h S hS) W
+    refine ⟨CategoryTheory.Comma.fiberObj (quotientStack G).p (inclusionOver h S hS) W
         ((pointwiseToQuotientStack G).obj ⟨W₀, w₀⟩) φ, ⟨?_⟩⟩
     have hFib := isFibered_quotientStack_changeBigSite B B' h S hS G
-    have A₀ := Functor.FiberIso.ofEq (changeBigSiteQuotientComparison_fiberObj B B' h S hS G W
+    have A₀ := CategoryTheory.Functor.FiberIso.ofEq (changeBigSiteQuotientComparison_fiberObj B B' h S hS G W
       ((pointwiseToQuotientStack G).obj ⟨W₀, w₀⟩) φ)
     have A₁ := (changeBigSiteQuotientMapPresentationIso B B' h S hS G W₀ w₀).pullback hFib φ
     have A₂ := presentedFiberPullbackIso (changeBigSiteGroupoid B B' h S hS G)
       ((inclusionOver h S hS).obj W₀)
       (changeBigSiteSectionEquiv B B' h S hS G.objects W₀ w₀) (Over.mk φ)
-    have A₃ := Functor.FiberIso.ofEq (congrArg
+    have A₃ := CategoryTheory.Functor.FiberIso.ofEq (congrArg
       (presentedFiber (changeBigSiteGroupoid B B' h S hS G) W) hφ.symm)
     have A₄ := (presentedFiberPullbackIso (changeBigSiteGroupoid B B' h S hS G) W₁
       (key hg).choose (Over.mk g')).symm
-    have A₅ := Functor.FiberIso.pullback hFib e g'
-    have A₆ := Functor.FiberIso.pullbackComp hFib x g g'
+    have A₅ := CategoryTheory.Functor.FiberIso.pullback hFib e g'
+    have A₆ := CategoryTheory.Functor.FiberIso.pullbackComp hFib x g g'
     exact (A₀.trans (A₁.trans (A₂.trans (A₃.trans (A₄.trans (A₅.trans A₆)))))).iso
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

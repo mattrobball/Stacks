@@ -67,7 +67,7 @@ theorem etaleModuleInverseImageMonoidal_ε {X Y : Scheme.{u}} (g : Y ⟶ X)
           (@Etale : MorphismProperty Scheme.{u})).toContainsIdentities
   let T : X.Etale := MorphismProperty.Over.mk ⊤ (𝟙 X) (by infer_instance)
   let hT : IsTerminal T := MorphismProperty.Over.mkIdTerminal _ _
-  exact Functor.sheafPullbackMonoidal_ε (smallEtaleBaseChange g) (ModuleCat.{u + 1} Λ)
+  exact CategoryTheory.Functor.sheafPullbackMonoidal_ε (smallEtaleBaseChange g) (ModuleCat.{u + 1} Λ)
     X.smallEtaleTopology Y.smallEtaleTopology hT (hT.isTerminalObj (smallEtaleBaseChange g))
 
 section Twist
@@ -85,7 +85,7 @@ On sections over the terminal objects `T = Y ×_S S` and `φ⁻¹ T`, the isomor
 `Γ(Y, φ_* M) ≅ Γ(S, g_* φ_* M) ≅ Γ(S, g_* M) ≅ Γ(Y, M)` built from `φ_* ⋙ g_* ≅ g_*` is the
 identity of `M(φ⁻¹ T) = (φ_* M)(T)`. -/
 theorem twistEdgeIso_hom_app_comp_ΓNatIsoSheafSections (M : EtaleModules.{u, 0} Λ Y) :
-    (Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ) (etaleModuleDirectImage.{u, 0} Λ g)
+    (CategoryTheory.Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ) (etaleModuleDirectImage.{u, 0} Λ g)
         (etaleModuleGlobalSections.{u, 0} Λ S) (etaleModuleGlobalSections.{u, 0} Λ Y)
         (etaleModuleDirectImageComp.{u, 0} Λ φ g g hφ)
         (etaleModuleGlobalSectionsDirectImageIso g Λ)).hom.app M ≫
@@ -116,10 +116,10 @@ theorem twistEdgeIso_hom_app_comp_ΓNatIsoSheafSections (M : EtaleModules.{u, 0}
     have hY0 :
         (Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) hT').hom.app M =
         ΓY.hom.app M ≫ M.obj.map (hT.from _).op :=
-      ((Sheaf.ΓNatIsoSheafSections_hom_app_general hT' M).trans
+      ((CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general hT' M).trans
         (Sheaf.ΓRes_map M (hT.from _).op).symm).trans
         (congrArg (· ≫ M.obj.map (hT.from _).op)
-          (Sheaf.ΓNatIsoSheafSections_hom_app_general hT M).symm)
+          (CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general hT M).symm)
     rw [hY0, Iso.inv_hom_id_app_assoc]
   have hc' : hT.from _ ≫ (smallEtaleBaseChangeComp' φ g g hφ).hom.app (⊤_ S.Etale) = 𝟙 _ :=
     hT'.hom_ext _ _
@@ -150,11 +150,11 @@ theorem twistEdgeIso_hom_app_comp_ΓNatIsoSheafSections (M : EtaleModules.{u, 0}
   have assoc' : ((a ≫ b) ≫ c ≫ (d ≫ e)) ≫ f = (a ≫ b) ≫ c ≫ (d ≫ e) ≫ f :=
     (Category.assoc (a ≫ b) (c ≫ (d ≫ e)) f).trans
       (congrArg ((a ≫ b) ≫ ·) (Category.assoc c (d ≫ e) f))
-  have hT0 : (Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
+  have hT0 : (CategoryTheory.Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
       (etaleModuleDirectImage.{u, 0} Λ g) (etaleModuleGlobalSections.{u, 0} Λ S)
       (etaleModuleGlobalSections.{u, 0} Λ Y) θ
       (etaleModuleGlobalSectionsDirectImageIso g Λ)).hom.app M = (a ≫ b) ≫ c ≫ (d ≫ e) := by
-    rw [Functor.twistEdgeIso_hom_app, he, he']
+    rw [CategoryTheory.Functor.twistEdgeIso_hom_app, he, he']
     rfl
   exact (congrArg (· ≫ f) hT0).trans (assoc'.trans (assoc.trans key))
 
@@ -170,7 +170,7 @@ corepresentation of global sections by `Λ_Y`, is precomposition with the lax un
 theorem twistEdgeIso_whiskerRight_comp_corepresentation
     [(Y.smallEtaleTopology.W (A := ModuleCat.{u + 1} Λ)).IsMonoidal]
     [PreservesFiniteColimits (etaleModuleDirectImage.{u, 0} Λ φ)] :
-    Functor.whiskerRight (Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
+    Functor.whiskerRight (CategoryTheory.Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
           (etaleModuleDirectImage.{u, 0} Λ g) (etaleModuleGlobalSections.{u, 0} Λ S)
           (etaleModuleGlobalSections.{u, 0} Λ Y) (etaleModuleDirectImageComp.{u, 0} Λ φ g g hφ)
           (etaleModuleGlobalSectionsDirectImageIso g Λ)).hom
@@ -195,10 +195,10 @@ theorem twistEdgeIso_whiskerRight_comp_corepresentation
         (etaleModuleInverseImageAdj.{u, 0} Λ φ)).leftAdjointUniq
           (constantSheafAdj Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) hT')).inv.app
         (𝟙_ (ModuleCat.{u + 1} Λ)) :=
-    Functor.sheafPullbackMonoidal_ε (smallEtaleBaseChange φ) (ModuleCat.{u + 1} Λ)
+    CategoryTheory.Functor.sheafPullbackMonoidal_ε (smallEtaleBaseChange φ) (ModuleCat.{u + 1} Λ)
       Y.smallEtaleTopology Y.smallEtaleTopology hT hT'
   ext M s
-  have hL : ((Functor.whiskerRight (Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
+  have hL : ((Functor.whiskerRight (CategoryTheory.Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
           (etaleModuleDirectImage.{u, 0} Λ g) (etaleModuleGlobalSections.{u, 0} Λ S)
           (etaleModuleGlobalSections.{u, 0} Λ Y) (etaleModuleDirectImageComp.{u, 0} Λ φ g g hφ)
           (etaleModuleGlobalSectionsDirectImageIso g Λ)).hom
@@ -206,7 +206,7 @@ theorem twistEdgeIso_whiskerRight_comp_corepresentation
         (Stacks.Cohomology.GlobalSections.moduleGlobalSectionsCorepresentation Λ
           Y.smallEtaleTopology).hom).app M).hom s =
       ((Stacks.Cohomology.GlobalSections.moduleGlobalSectionsCorepresentation Λ
-          Y.smallEtaleTopology).hom.app M).hom ((Functor.twistEdgeIso
+          Y.smallEtaleTopology).hom.app M).hom ((CategoryTheory.Functor.twistEdgeIso
           (etaleModuleDirectImage.{u, 0} Λ φ)
           (etaleModuleDirectImage.{u, 0} Λ g) (etaleModuleGlobalSections.{u, 0} Λ S)
           (etaleModuleGlobalSections.{u, 0} Λ Y) (etaleModuleDirectImageComp.{u, 0} Λ φ g g hφ)
@@ -229,7 +229,7 @@ theorem twistEdgeIso_whiskerRight_comp_corepresentation
   refine hL.trans (Eq.trans ?_ hR.symm)
   have h2 := Stacks.Cohomology.GlobalSections.moduleGlobalSectionsCorepresentation_hom_app_twist
     Λ Y.smallEtaleTopology (smallEtaleBaseChange φ) (etaleModuleInverseImageAdj.{u, 0} Λ φ)
-    (Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
+    (CategoryTheory.Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
       (etaleModuleDirectImage.{u, 0} Λ g) (etaleModuleGlobalSections.{u, 0} Λ S)
       (etaleModuleGlobalSections.{u, 0} Λ Y) (etaleModuleDirectImageComp.{u, 0} Λ φ g g hφ)
       (etaleModuleGlobalSectionsDirectImageIso g Λ)).hom hT hT'

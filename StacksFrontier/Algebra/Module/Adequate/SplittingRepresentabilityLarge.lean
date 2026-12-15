@@ -63,6 +63,7 @@ statement rather than a one-sided universal property.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
@@ -304,3 +305,4 @@ public lemma exists_linearRepresentation_large {A : Type u} [CommRing A]
 end Representation
 
 end AdequateFunctor
+end Stacks

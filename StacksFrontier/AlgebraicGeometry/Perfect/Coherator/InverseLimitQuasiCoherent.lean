@@ -61,7 +61,7 @@ namespace CategoryTheory.Limits
 
 /-- A functor preserving the product of an inverse system of objects of a category makes the
 image system have a product. -/
-theorem hasProduct_comp_of_preservesLimit {D : Type*} [Category* D] {D' : Type*} [Category* D']
+theorem _root_.Stacks.CategoryTheory.Limits.hasProduct_comp_of_preservesLimit {D : Type*} [Category* D] {D' : Type*} [Category* D']
     (G : D ⥤ D') (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ ↦ F.obj (op n)]
     [PreservesLimit (Discrete.functor fun n : ℕ ↦ F.obj (op n)) G] :
     HasProduct fun n : ℕ ↦ (F ⋙ G).obj (op n) :=
@@ -87,12 +87,12 @@ exact, `K = R lim Fₙ`, and `G` preserves the product of the `Fₙ`, then `G K 
 The image under `G` of the distinguished triangle `K ⟶ ∏ Fₙ ⟶ ∏ Fₙ ⟶ K⟦1⟧` is distinguished, and
 transporting its two outer objects along `G(∏ Fₙ) ≅ ∏ G Fₙ` turns its middle map, the image of
 the difference map of the system, into the difference map of the image system. -/
-theorem IsDerivedLimit.map_of_isTriangulated (G : D ⥤ D') [G.CommShift ℤ] [G.IsTriangulated]
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit.map_of_isTriangulated (G : D ⥤ D') [G.CommShift ℤ] [G.IsTriangulated]
     (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ ↦ F.obj (op n)]
     [HasProduct fun n : ℕ ↦ (F ⋙ G).obj (op n)]
     [PreservesLimit (Discrete.functor fun n : ℕ ↦ F.obj (op n)) G]
-    {K : D} (hK : IsDerivedLimit F K) :
-    IsDerivedLimit (F ⋙ G) (G.obj K) := by
+    {K : D} (hK : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
+    Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ G) (G.obj K) := by
   obtain ⟨p, δ, hT⟩ := hK
   have : HasProduct fun n : ℕ ↦ G.obj (F.obj (op n)) :=
     inferInstanceAs (HasProduct fun n : ℕ ↦ (F ⋙ G).obj (op n))
@@ -151,22 +151,22 @@ theorem isDerivedLimit_coherator_obj
     (F : ℕᵒᵖ ⥤ (derivedQuasiCoherent X).FullSubcategory)
     [HasProduct fun n : ℕ ↦ (F ⋙ (derivedQuasiCoherent X).ι).obj (op n)]
     (L : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
-    (hL : IsDerivedLimit (F ⋙ (derivedQuasiCoherent X).ι) L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ (derivedQuasiCoherent X).ι) L) :
     ∃ h : HasProduct fun n : ℕ ↦ F.obj (op n),
       letI := h
-      IsDerivedLimit F (DQ.obj L) := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit F (DQ.obj L) := by
   have : DQ.IsRightAdjoint := adj.isRightAdjoint
   have : HasProduct fun n : ℕ ↦
       ((F ⋙ (derivedQuasiCoherent X).ι) ⋙ DQ).obj (op n) :=
-    hasProduct_comp_of_preservesLimit DQ (F ⋙ (derivedQuasiCoherent X).ι)
+    CategoryTheory.Limits.hasProduct_comp_of_preservesLimit DQ (F ⋙ (derivedQuasiCoherent X).ι)
   let c : (F ⋙ (derivedQuasiCoherent X).ι) ⋙ DQ ≅ F :=
     Functor.associator F (derivedQuasiCoherent X).ι DQ ≪≫
       (Functor.isoWhiskerLeft F (asIso adj.unit)).symm ≪≫ F.rightUnitor
   have hF : HasProduct fun n : ℕ ↦ F.obj (op n) :=
     hasProduct_of_equiv_of_iso (f := fun n : ℕ ↦ ((F ⋙ (derivedQuasiCoherent X).ι) ⋙ DQ).obj (op n))
       _ (Equiv.refl ℕ) fun n ↦ (c.app (op n)).symm
-  exact ⟨hF, IsDerivedLimit.of_natIso c
-    (IsDerivedLimit.map_of_isTriangulated DQ (F ⋙ (derivedQuasiCoherent X).ι) hL)⟩
+  exact ⟨hF, CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso c
+    (CategoryTheory.Pretriangulated.IsDerivedLimit.map_of_isTriangulated DQ (F ⋙ (derivedQuasiCoherent X).ι) hL)⟩
 
 end Stacks.Duality.Coherator
 

@@ -34,16 +34,18 @@ by a closed immersion into `V`.
 * [Stacks Project, Tag 05K5](https://stacks.math.columbia.edu/tag/05K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite free module is of finite presentation. -/
-theorem isFinitePresentation_coproductUnit (Y : Scheme.{u}) (n : ℕ) :
+theorem isFinitePresentation_coproductUnit (Y : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules).IsFinitePresentation :=
   (SheafOfModules.isFinitePresentation Y.ringCatSheaf).prop_of_iso
     (Stacks.StalkFreeBridge.coproductUnitIsoFree n).symm
@@ -53,8 +55,8 @@ theorem isFinitePresentation_coproductUnit (Y : Scheme.{u}) (n : ℕ) :
 /-- **A finite free module over a flat morphism of finite type with geometrically integral fibres
 is universally pure** (Stacks 05K5 for `𝒪_X^{⊕ n}`): an associated point of a fibre of a base
 change of a finite free module is the generic point of that fibre. -/
-theorem universallyPure_coproductUnit {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] [Flat f] [GeometricallyIntegral f] (n : ℕ) :
+theorem universallyPure_coproductUnit {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyIntegral f] (n : ℕ) :
     IsUniversallyPureRelative.{u} f
       (∐ fun _ : Fin n => SheafOfModules.unit X.ringCatSheaf : X.Modules) := by
   rintro s D ⟨hAss, hDisjoint⟩
@@ -65,13 +67,13 @@ theorem universallyPure_coproductUnit {X S : Scheme.{u}} (f : X ⟶ S)
     (Stacks.Divisors.mem_relativeAssassin D.toT (D.pulledBack _) D.xi).mp hAss
   obtain rfl : s' = D.t' :=
     ((base_fiberι s' x').symm.trans (congrArg D.toT.base hxi)).trans D.xi_liesOver
-  have : Flat D.toT := Flat.isStableUnderBaseChange.of_isPullback D.isPullback inferInstance
-  have : GeometricallyIntegral D.toT :=
-    MorphismProperty.of_isPullback (P := @GeometricallyIntegral) D.isPullback inferInstance
-  have fiberIso : (Scheme.Modules.pullback ((D.toT).fiberι D.t')).obj (D.pulledBack _) ≅
+  have : AlgebraicGeometry.Flat D.toT := AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback D.isPullback inferInstance
+  have : AlgebraicGeometry.GeometricallyIntegral D.toT :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.GeometricallyIntegral) D.isPullback inferInstance
+  have fiberIso : (AlgebraicGeometry.Scheme.Modules.pullback ((D.toT).fiberι D.t')).obj (D.pulledBack _) ≅
       (∐ fun _ : Fin n => SheafOfModules.unit ((D.toT).fiber D.t').ringCatSheaf :
         ((D.toT).fiber D.t').Modules) :=
-    (Scheme.Modules.pullbackComp ((D.toT).fiberι D.t') D.toX).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp ((D.toT).fiberι D.t') D.toX).app _ ≪≫
       pullbackCoproductUnitIso ((D.toT).fiberι D.t' ≫ D.toX) n
   have hxWeak := mem_schemeWeaklyAssociatedPoints_of_coproductUnit
     (Stacks.Divisors.associatedPoints_subset _ (associatedPoints_subset_of_mono fiberIso.hom hx'))
@@ -80,7 +82,7 @@ theorem universallyPure_coproductUnit {X S : Scheme.{u}} (f : X ⟶ S)
   let z₀ : (D.toT).fiber D.t := genericPoint ((D.toT).fiber D.t)
   have hspec : D.t' ⤳ D.toT.base ((D.toT).fiberι D.t z₀) := by
     simpa [base_fiberι D.t z₀] using D.specializes
-  obtain ⟨z', hz'z₀, hz't'⟩ := (Flat.generalizingMap D.toT) hspec
+  obtain ⟨z', hz'z₀, hz't'⟩ := (AlgebraicGeometry.Flat.generalizingMap D.toT) hspec
   let y' : (D.toT).fiber D.t' := (D.toT).fiberHomeo D.t' |>.symm ⟨z', hz't'⟩
   have hy' : D.toT.fiberι D.t' y' = z' := by simp [y']
   have hgenSpec : D.xi ⤳ z' := by
@@ -97,10 +99,10 @@ namespace Chart
 variable {D : FreeAtGenericPointsSituation.{u}} (c : D.Chart)
 
 /-- The chart's open `U` of the total space is an affine scheme. -/
-instance : IsAffine c.U.toScheme := c.isAffineOpen_U
+instance : AlgebraicGeometry.IsAffine c.U.toScheme := c.isAffineOpen_U
 
 /-- The chart's open `V` of the base is an affine scheme. -/
-instance : IsAffine c.V.toScheme := c.isAffineOpen_V
+instance : AlgebraicGeometry.IsAffine c.V.toScheme := c.isAffineOpen_V
 
 /-- The isomorphism-locus situation of the chart's surjection, over the chart's base. -/
 noncomputable abbrev isoSituation : Stacks.Flatness.ModuleMapBaseChangeSituation.{u} where
@@ -109,23 +111,23 @@ noncomputable abbrev isoSituation : Stacks.Flatness.ModuleMapBaseChangeSituation
   f := c.g
   F := (∐ fun _ : Fin c.n => SheafOfModules.unit c.U.toScheme.ringCatSheaf :
     c.U.toScheme.Modules)
-  G := (Scheme.Modules.pullback c.U.ι).obj D.F
+  G := (AlgebraicGeometry.Scheme.Modules.pullback c.U.ι).obj D.F
   hom := c.u
   isQuasicoherentG :=
     letI : SheafOfModules.IsQuasicoherent (R := structureSheafRing D.X.toRingedSpace) D.F :=
       inferInstanceAs (SheafOfModules.IsQuasicoherent (R := D.X.ringCatSheaf) D.F)
     @SheafOfModules.modulePullback_isQuasicoherent _ _ c.U.ι.toLRSHom.toShHom D.F inferInstance
 
-variable {T : Scheme.{u}} (a : T ⟶ c.V.toScheme)
+variable {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ c.V.toScheme)
 
 /-- The base change of the chart's surjection, with source the free module. -/
 noncomputable def baseChangeHom :
-    (∐ fun _ : Fin c.n => SheafOfModules.unit (pullback c.g a).ringCatSheaf :
-      (pullback c.g a).Modules) ⟶
-      (Scheme.Modules.pullback (pullback.fst c.g a)).obj
-        ((Scheme.Modules.pullback c.U.ι).obj D.F) :=
+    (∐ fun _ : Fin c.n => SheafOfModules.unit (Limits.pullback c.g a).ringCatSheaf :
+      (Limits.pullback c.g a).Modules) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst c.g a)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback c.U.ι).obj D.F) :=
   (pullbackCoproductUnitIso (pullback.fst c.g a) c.n).inv ≫
-    (Scheme.Modules.pullback (pullback.fst c.g a)).map c.u
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst c.g a)).map c.u
 
 /-- The base change of the chart's surjection is an epimorphism. -/
 instance : Epi (c.baseChangeHom a) := by
@@ -136,7 +138,7 @@ instance : Epi (c.baseChangeHom a) := by
 `baseChangeHom a` is an isomorphism. -/
 theorem isIsomorphismAfterBaseChange_iff :
     c.isoSituation.IsIsomorphismAfterBaseChange (Over.mk a) ↔ IsIso (c.baseChangeHom a) := by
-  change IsIso ((Scheme.Modules.pullback (pullback.fst c.g a)).map c.u) ↔ _
+  change IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst c.g a)).map c.u) ↔ _
   unfold baseChangeHom
   exact ⟨fun _ ↦ inferInstance, fun _ ↦
     IsIso.of_isIso_comp_left (pullbackCoproductUnitIso (pullback.fst c.g a) c.n).inv _⟩
@@ -148,7 +150,7 @@ theorem condition_iff_isIso :
   rw [c.isIsomorphismAfterBaseChange_iff, c.condition_iff]
   refine ⟨isIso_of_forall_exists_freeAtPointOfRank (pullback.snd c.g a) (c.baseChangeHom a),
     fun h t ↦ ?_⟩
-  have : Surjective (pullback.snd c.g a) :=
+  have : AlgebraicGeometry.Surjective (pullback.snd c.g a) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback c.g a)
       c.surjective_g
   obtain ⟨y, hy⟩ := (pullback.snd c.g a).surjective t
@@ -165,9 +167,9 @@ theorem isEmpty_of_condition {q : ℕ} (hq : c.n < q)
 /-- **Theorem 05PF applied on the chart.** Over the chart's base, the generic-rank functor of the
 chart's rank is represented by a closed immersion. -/
 theorem exists_closedImmersion :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ c.V.toScheme), IsClosedImmersion i ∧
-      (D.F.IsFinitePresentation → LocallyOfFinitePresentation i) ∧
-      ∀ (T : Scheme.{u}) (a : T ⟶ c.V.toScheme),
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ c.V.toScheme), AlgebraicGeometry.IsClosedImmersion i ∧
+      (D.F.IsFinitePresentation → AlgebraicGeometry.LocallyOfFinitePresentation i) ∧
+      ∀ (T : AlgebraicGeometry.Scheme.{u}) (a : T ⟶ c.V.toScheme),
         D.Condition c.n (Over.mk (a ≫ c.V.ι)) ↔ ∃ b : T ⟶ Z, b ≫ i = a := by
   have : (∐ fun _ : Fin c.n => SheafOfModules.unit c.U.toScheme.ringCatSheaf :
       c.U.toScheme.Modules).IsFinitePresentation := isFinitePresentation_coproductUnit _ _
@@ -196,3 +198,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

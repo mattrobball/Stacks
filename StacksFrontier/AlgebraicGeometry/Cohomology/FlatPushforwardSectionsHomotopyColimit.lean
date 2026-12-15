@@ -74,26 +74,26 @@ theorem preservesColimitsOfShape_discrete_ι_comp_derivedGlobalSectionsOver {A :
     (I : Type u) :
     PreservesColimitsOfShape (Discrete I)
       ((DerivedCategoryB.derivedCategoryB (A := X.Modules)
-        (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙ derivedGlobalSectionsOver p) := by
+        (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙ AlgebraicGeometry.derivedGlobalSectionsOver p) := by
   have h08DZ : PreservesColimitsOfShape (Discrete I)
       (Stacks.Cohomology.SupportedComplexes.derivedPushforwardQuasicoherent p) :=
     Duality.DerivedPushforward.preservesColimitsOfShape_discrete_qcqsQuasiCoherentDerivedPushforward
       p I
-  have := derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
+  have := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
   have hΓ : PreservesColimitsOfShape (Discrete I)
-      (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)) := inferInstance
+      (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)) := inferInstance
   let RPq : (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
         (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).FullSubcategory :=
     Stacks.Cohomology.SupportedComplexes.derivedPushforwardQuasicoherent p
   have h08DZ' : PreservesColimitsOfShape (Discrete I) RPq := h08DZ
-  let ΓQ := derivedGlobalSectionsQuasicoherent (CommRingCat.of A)
+  let ΓQ := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)
   have hcomp : PreservesColimitsOfShape (Discrete I) (RPq ⋙ ΓQ) := inferInstance
   let e : (DerivedCategoryB.derivedCategoryB (A := X.Modules)
-        (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙ derivedGlobalSectionsOver p ≅
+        (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙ AlgebraicGeometry.derivedGlobalSectionsOver p ≅
       RPq ⋙ ΓQ :=
-    Functor.isoWhiskerLeft _ (derivedGlobalSectionsOverPushforwardIso p)
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso p)
   exact preservesColimitsOfShape_of_natIso e.symm
 
 /-! ### Coprojections of a derived colimit are compatible with the transitions -/
@@ -101,11 +101,11 @@ theorem preservesColimitsOfShape_discrete_ι_comp_derivedGlobalSectionsOver {A :
 /-- The coprojections of a derived colimit are compatible with the transition maps of the
 system: `fₙ ≫ cₙ₊₁ = cₙ`, read off the vanishing of the composite of the first two maps of the
 defining triangle. -/
-theorem _root_.CategoryTheory.Pretriangulated.IsHomotopyColimitWith.map_comp_coprojection
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith.map_comp_coprojection
     {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D} {c : ∀ n, F.obj n ⟶ K}
-    (h : IsHomotopyColimitWith F K c) (n : ℕ) :
+    (h : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (n : ℕ) :
     F.map (homOfLE (Nat.le_succ n)) ≫ c (n + 1) = c n := by
   obtain ⟨p, q, hT, hc⟩ := h
   have h1 := congrArg (fun φ => Limits.Sigma.ι F.obj n ≫ φ) (comp_distTriang_mor_zero₁₂ _ hT)
@@ -123,11 +123,11 @@ theorem preservesColimit_derivedGlobalSectionsOver_of_isQuasicoherent {A : Type 
     {X : Scheme.{u}} (p : X ⟶ Spec (.of A)) [QuasiCompact p] [QuasiSeparated p]
     (K : ℕ → DerivedCategory X.Modules)
     (hK : ∀ n i, ((DerivedCategory.homologyFunctor X.Modules i).obj (K n)).IsQuasicoherent) :
-    PreservesColimit (Discrete.functor K) (derivedGlobalSectionsOver p) := by
+    PreservesColimit (Discrete.functor K) (AlgebraicGeometry.derivedGlobalSectionsOver p) := by
   let P := DerivedCategoryB.derivedCategoryB (A := X.Modules)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)
   have hU := preservesColimitsOfShape_discrete_ι_comp_derivedGlobalSectionsOver p (ULift.{u} ℕ)
-  have hN : PreservesColimitsOfShape (Discrete ℕ) (P.ι ⋙ derivedGlobalSectionsOver p) :=
+  have hN : PreservesColimitsOfShape (Discrete ℕ) (P.ι ⋙ AlgebraicGeometry.derivedGlobalSectionsOver p) :=
     preservesColimitsOfShape_of_equiv (Discrete.equivalence Equiv.ulift) _
   -- the direct sum of the family lies in `D_QCoh(𝒪_X)`
   have hsum : P (∐ K) := fun i =>
@@ -143,7 +143,7 @@ theorem preservesColimit_derivedGlobalSectionsOver_of_isQuasicoherent {A : Type 
     (colimit.isColimit (Discrete.functor K)).ofIsoColimit (Cocone.ext (Iso.refl _) fun n => by
       simp [c])
   exact preservesColimit_of_preserves_colimit_cocone (colimit.isColimit (Discrete.functor K))
-    ((isColimitOfPreserves (P.ι ⋙ derivedGlobalSectionsOver p)
+    ((isColimitOfPreserves (P.ι ⋙ AlgebraicGeometry.derivedGlobalSectionsOver p)
       (isColimitOfReflects P.ι hι)).ofIsoColimit (Cocone.ext (Iso.refl _) fun n => by simp [c]))
 
 /-! ### The comparison `RΓ(X, M ⊗^L Rf_* 𝒪_U) ⟶ RΓ(U, Lf^* M)` -/
@@ -175,12 +175,12 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 `M`. At `HasDerivedCategory.standard`, scoped to this declaration. -/
 def derivedTensorUnitLeftIso (Y : Scheme.{u}) :
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.toRingedSpace.sheaf).obj
-        (derivedUnitObject Y) ≅ 𝟭 _ :=
+        (AlgebraicGeometry.derivedUnitObject Y) ≅ 𝟭 _ :=
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Y.toRingedSpace.sheaf
   have h : Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.toRingedSpace.sheaf =
       MonoidalCategory.curriedTensor _ :=
     (Stacks.SheafOfModules.DerivedMonoidal.curriedTensor_canonicalDerivedMonoidal _).symm
-  have hu : derivedUnitObject Y = MonoidalCategory.tensorUnit
+  have hu : AlgebraicGeometry.derivedUnitObject Y = MonoidalCategory.tensorUnit
       (Stacks.DerivedTensor.RingedSite.DerivedModules Y.toRingedSpace.sheaf) :=
     (Stacks.SheafOfModules.DerivedMonoidal.tensorUnit_canonicalDerivedMonoidal _).symm
   eqToIso (by rw [h, hu]) ≪≫ MonoidalCategory.leftUnitorNatIso
@@ -217,12 +217,12 @@ the identity functor. At `HasDerivedCategory.standard`, scoped to this declarati
 the derived pushforward. -/
 def derivedGlobalSectionsOverLerayIdIso :
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f.toLRSHom.toShHom ⋙
-        derivedGlobalSectionsOver p ≅
-      derivedGlobalSectionsOver (f ≫ p) :=
-  derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso f p (f ≫ p) (RingHom.id A)
+        AlgebraicGeometry.derivedGlobalSectionsOver p ≅
+      AlgebraicGeometry.derivedGlobalSectionsOver (f ≫ p) :=
+  AlgebraicGeometry.derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso f p (f ≫ p) (RingHom.id A)
       (comp_eq_comp_specMap_id p f) ≪≫
-    Functor.isoWhiskerLeft (derivedGlobalSectionsOver (f ≫ p))
-      (restrictScalarsIdDerivedIso (RingHom.id A) rfl).symm ≪≫ Functor.rightUnitor _
+    Functor.isoWhiskerLeft (AlgebraicGeometry.derivedGlobalSectionsOver (f ≫ p))
+      (AlgebraicGeometry.restrictScalarsIdDerivedIso (RingHom.id A) rfl).symm ≪≫ Functor.rightUnitor _
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The comparison `RΓ(X, M ⊗^L Rf_* 𝒪_U) ⟶ RΓ(U, Lf^* M)`, natural in `M`**: the symmetry of
@@ -237,11 +237,11 @@ the Leray isomorphism exist only at that model. -/
 def flatPushforwardSectionsComparison :
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.toRingedSpace.sheaf).flip.obj
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-          f.toLRSHom.toShHom).obj (derivedUnitObject U)) ⋙ derivedGlobalSectionsOver p ⟶
+          f.toLRSHom.toShHom).obj (AlgebraicGeometry.derivedUnitObject U)) ⋙ AlgebraicGeometry.derivedGlobalSectionsOver p ⟶
       Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f.toLRSHom.toShHom ⋙
-        derivedGlobalSectionsOver (f ≫ p) :=
+        AlgebraicGeometry.derivedGlobalSectionsOver (f ≫ p) :=
   Functor.whiskerRight (derivedTensorFlipObjIso X _).hom _ ≫
-    Functor.whiskerRight (projectionFormulaNatTrans f (derivedUnitObject U)) _ ≫
+    Functor.whiskerRight (projectionFormulaNatTrans f (AlgebraicGeometry.derivedUnitObject U)) _ ≫
     Functor.whiskerRight (Functor.whiskerLeft
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f.toLRSHom.toShHom)
       (Functor.whiskerRight (derivedTensorUnitLeftIso U).hom
@@ -259,13 +259,13 @@ theorem isIso_flatPushforwardSectionsComparison_app [QuasiCompact f] [QuasiSepar
     (M : DerivedCategory X.Modules)
     (hM : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj M).IsQuasicoherent) :
     IsIso ((flatPushforwardSectionsComparison p f).app M) := by
-  have hPF : IsIso ((projectionFormulaNatTrans f (derivedUnitObject U)).app M) :=
+  have hPF : IsIso ((projectionFormulaNatTrans f (AlgebraicGeometry.derivedUnitObject U)).app M) :=
     Stacks.Cohomology.ProjectionFormulaQCoh.projectionFormulaMap_isIso_of_isQuasicoherent_homology
       f inferInstance inferInstance _ M (isQuasicoherent_homology_derivedUnitObject U) hM
-  let e := (derivedGlobalSectionsOver p).mapIso ((derivedTensorFlipObjIso X _).app M) ≪≫
-    (derivedGlobalSectionsOver p).mapIso
-      (@asIso _ _ _ _ ((projectionFormulaNatTrans f (derivedUnitObject U)).app M) hPF) ≪≫
-    (derivedGlobalSectionsOver p).mapIso
+  let e := (AlgebraicGeometry.derivedGlobalSectionsOver p).mapIso ((derivedTensorFlipObjIso X _).app M) ≪≫
+    (AlgebraicGeometry.derivedGlobalSectionsOver p).mapIso
+      (@asIso _ _ _ _ ((projectionFormulaNatTrans f (AlgebraicGeometry.derivedUnitObject U)).app M) hPF) ≪≫
+    (AlgebraicGeometry.derivedGlobalSectionsOver p).mapIso
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         f.toLRSHom.toShHom).mapIso ((derivedTensorUnitLeftIso U).app
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -308,19 +308,19 @@ theorem exists_isHomotopyColimitWith_derivedGlobalSectionsOver_derivedTensor
     [Flat f] [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] :
     ∃ (E : ℕ ⥤ DerivedCategory X.Modules)
       (c : ∀ n, (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-          X.toRingedSpace.sheaf).flip.obj (E.obj n) ⋙ derivedGlobalSectionsOver p ⟶
+          X.toRingedSpace.sheaf).flip.obj (E.obj n) ⋙ AlgebraicGeometry.derivedGlobalSectionsOver p ⟶
         Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f.toLRSHom.toShHom ⋙
-          derivedGlobalSectionsOver (f ≫ p)),
+          AlgebraicGeometry.derivedGlobalSectionsOver (f ≫ p)),
       (∀ n, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (E.obj n)) ∧
       (∀ n, Functor.whiskerRight ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
           X.toRingedSpace.sheaf).flip.map (E.map (homOfLE (Nat.le_succ n))))
-          (derivedGlobalSectionsOver p) ≫ c (n + 1) = c n) ∧
+          (AlgebraicGeometry.derivedGlobalSectionsOver p) ≫ c (n + 1) = c n) ∧
       ∀ K : DerivedCategory X.Modules,
         (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent) →
-        IsHomotopyColimitWith
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith
           (E ⋙ (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-            X.toRingedSpace.sheaf).obj K ⋙ derivedGlobalSectionsOver p)
-          ((derivedGlobalSectionsOver (f ≫ p)).obj
+            X.toRingedSpace.sheaf).obj K ⋙ AlgebraicGeometry.derivedGlobalSectionsOver p)
+          ((AlgebraicGeometry.derivedGlobalSectionsOver (f ≫ p)).obj
             ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
               f.toLRSHom.toShHom).obj K))
           (fun n => (c n).app K) := by
@@ -334,8 +334,8 @@ theorem exists_isHomotopyColimitWith_derivedGlobalSectionsOver_derivedTensor
     have h1 : (T.obj M).map (E.map (homOfLE (Nat.le_succ n))) ≫ (T.obj M).map (c₀ (n + 1)) =
         (T.obj M).map (c₀ n) :=
       ((T.obj M).map_comp _ _).symm.trans (congrArg (T.obj M).map (hc.map_comp_coprojection n))
-    exact ((derivedGlobalSectionsOver p).map_comp _ _).symm.trans
-      (congrArg (derivedGlobalSectionsOver p).map h1)
+    exact ((AlgebraicGeometry.derivedGlobalSectionsOver p).map_comp _ _).symm.trans
+      (congrArg (AlgebraicGeometry.derivedGlobalSectionsOver p).map h1)
   · -- `K ⊗^𝐋 -` carries the derived colimit `Rf_* 𝒪_U = hocolim Eₙ` to a derived colimit
     let TK : DerivedCategory X.Modules ⥤ DerivedCategory X.Modules := T.obj K
     let : TK.CommShift ℤ :=
@@ -351,11 +351,11 @@ theorem exists_isHomotopyColimitWith_derivedGlobalSectionsOver_derivedTensor
     have hq : ∀ n i, ((DerivedCategory.homologyFunctor X.Modules i).obj
         (TK.obj (E.obj n))).IsQuasicoherent := fun n i =>
       Stacks.Cohomology.ProjectionFormulaQCohCoproducts.isDQCoh_derivedTensor_obj X K (E.obj n)
-        hK (fun j => PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _ (hEp n) j) i
-    have : PreservesColimit (Discrete.functor (E ⋙ TK).obj) (derivedGlobalSectionsOver p) :=
+        hK (fun j => AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _ (hEp n) j) i
+    have : PreservesColimit (Discrete.functor (E ⋙ TK).obj) (AlgebraicGeometry.derivedGlobalSectionsOver p) :=
       preservesColimit_derivedGlobalSectionsOver_of_isQuasicoherent p _ hq
     have hiso := isIso_flatPushforwardSectionsComparison_app p f K hK
-    exact (((hc.map TK).map (derivedGlobalSectionsOver p)).of_iso
+    exact (((hc.map TK).map (AlgebraicGeometry.derivedGlobalSectionsOver p)).of_iso
       (asIso ((flatPushforwardSectionsComparison p f).app K))).congr_coprojections fun n => rfl
 
 end Tag

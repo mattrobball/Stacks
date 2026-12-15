@@ -38,20 +38,22 @@ Invertibility of `ω_X`, which the latter needs, comes from that of `Ω_{X/k}`
 * [Stacks Project, Tag 0C19](https://stacks.math.columbia.edu/tag/0C19)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX]
-  [Smooth pX] [IsProper pX]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX]
+  [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX]
 
 /-- `Ω_{X/k}` of a smooth curve is invertible, being finite locally free of rank one. -/
-private theorem isInvertible_relativeDifferentials_of_isCurve {Y : Scheme.{u}}
-    (qY : Y ⟶ Spec (.of k)) [IsCurve k qY] [Smooth qY] :
+private theorem isInvertible_relativeDifferentials_of_isCurve {Y : AlgebraicGeometry.Scheme.{u}}
+    (qY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k qY] [AlgebraicGeometry.Smooth qY] :
     SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       (Scheme.Hom.relativeDifferentials qY) := by
   have := smoothOfRelativeDimension_one_of_isCurve k qY
@@ -71,7 +73,7 @@ theorem isInvertible_dualizingSheafOverField_of_isCurve :
 /-- **`dim_k H⁰(X, Ω_{X/k}) = g`** for a smooth proper curve `X` over `k` with
 `H⁰(X, 𝒪_X) = k`: `Ω_{X/k} ≅ ω_X` and `dim_k H⁰(X, ω_X) = g` ([Stacks, Tag 0BY8]). -/
 theorem finrank_cohomologyOverField_zero_relativeDifferentials_eq_genus
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)] :
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)] :
     Module.finrank k (cohomologyOverField k pX (Scheme.Hom.relativeDifferentials pX) 0) =
       genus pX := by
   have := smoothOfRelativeDimension_one_of_isCurve k pX
@@ -83,7 +85,7 @@ theorem finrank_cohomologyOverField_zero_relativeDifferentials_eq_genus
 /-- **`deg(Ω_{X/k}) = 2g - 2`** for a smooth proper curve `X` over `k` with `H⁰(X, 𝒪_X) = k`:
 `Ω_{X/k} ≅ ω_X` and `deg(ω_X) = 2g - 2` ([Stacks, Tag 0C19]). -/
 theorem curveDegree_relativeDifferentials_eq_two_mul_genus_sub_two
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)] :
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)] :
     letI := smoothOfRelativeDimension_one_of_isCurve k pX
     letI := Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials pX
     curveDegree k pX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pX)))
@@ -102,7 +104,7 @@ theorem curveDegree_relativeDifferentials_eq_two_mul_genus_sub_two
 `H⁰(X, 𝒪_X) = k` and genus `g`, `dim_k H⁰(X, Ω_{X/k}) = g` and `deg(Ω_{X/k}) = 2g - 2`. -/
 @[stacks 0C1A]
 theorem finrank_cohomologyOverField_zero_relativeDifferentials_eq_genus_and_curveDegree
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)] :
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)] :
     Module.finrank k (cohomologyOverField k pX (Scheme.Hom.relativeDifferentials pX) 0) =
         genus pX ∧
       letI := smoothOfRelativeDimension_one_of_isCurve k pX
@@ -115,3 +117,4 @@ theorem finrank_cohomologyOverField_zero_relativeDifferentials_eq_genus_and_curv
 end AlgebraicGeometry
 
 end
+end Stacks

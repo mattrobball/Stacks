@@ -28,21 +28,23 @@ finitely generated ideal.  For an `𝒪_Z`-module `M`, the direct image of `M / 
   `i_*(M / J M) ≅ i_*M / J i_*M` is compatible with the transition maps.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
 section Generators
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
   {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing
@@ -113,22 +115,22 @@ end Generators
 
 section Pushforward
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {Z X : AlgebraicSpaces B (Spec (.of A)) hA} (i : Z ⟶ X)
-  (hi : IsClosedImmersion B (Spec (.of A)) hA i.hom)
-  (H : Modules.{u, u} B (Spec (.of A)) hA Z.obj Z.property) {r : ℕ} (g : Fin r → A) {J : Ideal A}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {Z X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} (i : Z ⟶ X)
+  (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA i.hom)
+  (H : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA Z.obj Z.property) {r : ℕ} (g : Fin r → A) {J : Ideal A}
   (hJ : Ideal.span (Set.range g) = J)
 
 /-- The direct image of multiplication by the generators is multiplication by the generators on
 the direct image. -/
 theorem modulePushforward_map_idealGeneratorsHom :
-    haveI := modulePushforward_additive B (Spec (.of A)) hA i
-    (modulePushforward B (Spec (.of A)) hA i).map
+    haveI := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA i
+    (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).map
         (idealGeneratorsHom (baseRingHom A B hA Z.obj Z.property) H g) =
-      ((modulePushforward B (Spec (.of A)) hA i).mapBiproduct _).hom ≫
+      ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).mapBiproduct _).hom ≫
         idealGeneratorsHom (baseRingHom A B hA X.obj X.property)
-          ((modulePushforward B (Spec (.of A)) hA i).obj H) g := by
-  have := modulePushforward_additive B (Spec (.of A)) hA i
+          ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).obj H) g := by
+  have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA i
   rw [idealGeneratorsHom, ← biproduct.mapBiproduct_hom_desc]
   congr 1
   congr 1
@@ -139,13 +141,13 @@ include hi hJ in
 /-- **`i_*(M / J M) ≅ i_*M / J i_*M`** for a closed immersion `i` and a finitely generated
 ideal `J` of the base ring. -/
 def pushforwardIdealQuotientIso :
-    (modulePushforward B (Spec (.of A)) hA i).obj (idealQuotient
+    (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).obj (idealQuotient
         (baseRingHom A B hA Z.obj Z.property) H J) ≅
       idealQuotient (baseRingHom A B hA X.obj X.property)
-        ((modulePushforward B (Spec (.of A)) hA i).obj H) J :=
-  haveI := modulePushforward_additive B (Spec (.of A)) hA i
-  haveI := preservesFiniteColimits_modulePushforward_of_isClosedImmersion B (Spec (.of A)) hA i hi
-  (modulePushforward B (Spec (.of A)) hA i).mapIso
+        ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).obj H) J :=
+  haveI := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA i
+  haveI := preservesFiniteColimits_modulePushforward_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA i hi
+  (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).mapIso
       (idealQuotientIsoCokernelGenerators (baseRingHom A B hA Z.obj Z.property) H g hJ) ≪≫
     PreservesCokernel.iso _ _ ≪≫
     cokernelIsoOfEq (modulePushforward_map_idealGeneratorsHom i H g) ≪≫
@@ -155,13 +157,13 @@ def pushforwardIdealQuotientIso :
 /-- The direct image of the projection `M ⟶ M / J M` followed by `pushforwardIdealQuotientIso` is
 the projection `i_*M ⟶ i_*M / J i_*M`. -/
 theorem pushforward_map_idealQuotientπ_pushforwardIdealQuotientIso_hom :
-    (modulePushforward B (Spec (.of A)) hA i).map
+    (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).map
           (idealQuotientπ (baseRingHom A B hA Z.obj Z.property) H J) ≫
         (pushforwardIdealQuotientIso i hi H g hJ).hom =
       idealQuotientπ (baseRingHom A B hA X.obj X.property)
-        ((modulePushforward B (Spec (.of A)) hA i).obj H) J := by
-  have := modulePushforward_additive B (Spec (.of A)) hA i
-  have := preservesFiniteColimits_modulePushforward_of_isClosedImmersion B (Spec (.of A)) hA i hi
+        ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).obj H) J := by
+  have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA i
+  have := preservesFiniteColimits_modulePushforward_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA i hi
   simp only [pushforwardIdealQuotientIso, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom,
     ← Category.assoc, ← Functor.map_comp, idealQuotientπ_idealQuotientIsoCokernelGenerators_hom]
   rw [PreservesCokernel.π_iso_hom, π_comp_cokernelIsoOfEq_hom, cokernelEpiComp_hom, cokernel.π_desc]
@@ -171,7 +173,7 @@ include hi hJ in
 /-- The direct image of the projection `M ⟶ M / J M` along a closed immersion is an
 epimorphism. -/
 theorem epi_pushforward_map_idealQuotientπ :
-    Epi ((modulePushforward B (Spec (.of A)) hA i).map
+    Epi ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).map
       (idealQuotientπ (baseRingHom A B hA Z.obj Z.property) H J)) := by
   rw [(Iso.eq_comp_inv _).2
     (pushforward_map_idealQuotientπ_pushforwardIdealQuotientIso_hom i hi H g hJ)]
@@ -181,14 +183,14 @@ theorem epi_pushforward_map_idealQuotientπ :
 /-- The identification `i_*(M / J M) ≅ i_*M / J i_*M` is compatible with the transition maps. -/
 theorem pushforwardIdealQuotientIso_naturality {r' : ℕ} (g' : Fin r' → A) {J' : Ideal A}
     (hJ' : Ideal.span (Set.range g') = J') (hJJ' : J ≤ J') :
-    (modulePushforward B (Spec (.of A)) hA i).map
+    (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).map
         (idealQuotientMap (baseRingHom A B hA Z.obj Z.property) H hJJ') ≫
       (pushforwardIdealQuotientIso i hi H g' hJ').hom =
     (pushforwardIdealQuotientIso i hi H g hJ).hom ≫
       idealQuotientMap (baseRingHom A B hA X.obj X.property)
-        ((modulePushforward B (Spec (.of A)) hA i).obj H) hJJ' := by
+        ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).obj H) hJJ' := by
   have := epi_pushforward_map_idealQuotientπ i hi H g hJ
-  refine (cancel_epi ((modulePushforward B (Spec (.of A)) hA i).map
+  refine (cancel_epi ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).map
     (idealQuotientπ (baseRingHom A B hA Z.obj Z.property) H J))).1 ?_
   rw [← Category.assoc, ← Functor.map_comp, idealQuotientπ_idealQuotientMap,
     pushforward_map_idealQuotientπ_pushforwardIdealQuotientIso_hom, ← Category.assoc,
@@ -200,3 +202,4 @@ end Pushforward
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

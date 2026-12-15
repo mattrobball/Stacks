@@ -18,13 +18,15 @@ defines the tame covers `K_m = Spec 𝔽_{m!}[X]_X`, `x ↦ X^{N_m}`, the base p
 * `AlgebraicGeometry.TameMultiplicativeGroup.towerTransition k m`: the transition `T_m`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring map out of `F[X]_X` into a domain is injective as soon as it is injective on `F[X]`. -/
 theorem injective_of_injective_comp_algebraMap {F L : Type*} [Field F] [CommRing L]
@@ -172,3 +174,4 @@ theorem range_towerPoint_mono {m m' : ℕ} (h : m ≤ m') :
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

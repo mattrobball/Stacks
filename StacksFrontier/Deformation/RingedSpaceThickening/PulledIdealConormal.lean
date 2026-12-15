@@ -66,7 +66,8 @@ the germ of a section of `𝒥`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction structureSheafMap inverseImageSheaf)
 open Stacks.Sheaves.RingedSpaceCotangent (baseStructureMap baseStructureMap_comp)
@@ -710,3 +711,4 @@ theorem pulledIdealConormalIso_transpose_baseIdealSection (ht : IsFirstOrderThic
 end Iso
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

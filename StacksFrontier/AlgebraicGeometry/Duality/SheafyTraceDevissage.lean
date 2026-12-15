@@ -33,7 +33,7 @@ is bijective. The family `ψ` is natural and additive in `L`, so the dévissage 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -192,7 +192,7 @@ variable (Z : Scheme.{u})
 the standard model. -/
 instance comparisonInverseLifting :
     Localization.Lifting
-      (@DerivedCategory.Qh Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z))
+      (@DerivedCategory.Qh Z.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z))
       (HomotopyCategory.subcategoryAcyclic Z.Modules).trW
       (@DerivedCategory.Qh Z.Modules _ _ (HasDerivedCategory.standard Z.Modules))
       (StacksDraft.DerivedModel.schemeModulesComparison Z).inverse :=
@@ -206,7 +206,7 @@ instance comparisonInverseLifting :
 def comparisonInverseCommShift :
     (StacksDraft.DerivedModel.schemeModulesComparison Z).inverse.CommShift ℤ :=
   Functor.commShiftOfLocalization
-    (@DerivedCategory.Qh Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z))
+    (@DerivedCategory.Qh Z.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z))
     (HomotopyCategory.subcategoryAcyclic Z.Modules).trW ℤ
     (@DerivedCategory.Qh Z.Modules _ _ (HasDerivedCategory.standard Z.Modules))
     (StacksDraft.DerivedModel.schemeModulesComparison Z).inverse
@@ -222,17 +222,17 @@ private theorem shiftFunctor_additive_derivedCategory {C : Type*} [Category C] [
 /-- The comparison from the locally small model to the standard model is exact. -/
 theorem comparisonInverse_isTriangulated :
     letI : ∀ n : ℤ, (shiftFunctor (@DerivedCategory Z.Modules _ _
-        (Scheme.Modules.hasDerivedCategory Z)) n).Additive := by
-      let := Scheme.Modules.hasDerivedCategory Z; infer_instance
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z)) n).Additive := by
+      let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z; infer_instance
     letI : ∀ n : ℤ, (shiftFunctor (@DerivedCategory Z.Modules _ _
         (HasDerivedCategory.standard Z.Modules)) n).Additive := by
       let := HasDerivedCategory.standard Z.Modules; infer_instance
     (StacksDraft.DerivedModel.schemeModulesComparison Z).inverse.IsTriangulated := by
-  have := shiftFunctor_additive_derivedCategory (Scheme.Modules.hasDerivedCategory Z)
+  have := shiftFunctor_additive_derivedCategory (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z)
   have := shiftFunctor_additive_derivedCategory (HasDerivedCategory.standard Z.Modules)
   exact Functor.isTriangulated_of_precomp_iso
     (Localization.Lifting.iso
-      (@DerivedCategory.Qh Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z))
+      (@DerivedCategory.Qh Z.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z))
       (HomotopyCategory.subcategoryAcyclic Z.Modules).trW
       (@DerivedCategory.Qh Z.Modules _ _ (HasDerivedCategory.standard Z.Modules))
       (StacksDraft.DerivedModel.schemeModulesComparison Z).inverse)
@@ -243,22 +243,22 @@ lift the localization functor of the locally small model. -/
 def comparisonFunctorIsoModelEquiv :
     (StacksDraft.DerivedModel.schemeModulesComparison Z).functor ≅
       (StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard Z.Modules)
-        (Scheme.Modules.hasDerivedCategory Z)).functor :=
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z)).functor :=
   letI : Localization.Lifting (@DerivedCategory.Q Z.Modules _ _ (HasDerivedCategory.standard _))
       (HomologicalComplex.quasiIso Z.Modules (ComplexShape.up ℤ))
-      (@DerivedCategory.Q Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z))
+      (@DerivedCategory.Q Z.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z))
       (StacksDraft.DerivedModel.schemeModulesComparison Z).functor :=
     ⟨Iso.refl _⟩
   letI : Localization.Lifting (@DerivedCategory.Q Z.Modules _ _ (HasDerivedCategory.standard _))
       (HomologicalComplex.quasiIso Z.Modules (ComplexShape.up ℤ))
-      (@DerivedCategory.Q Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z))
+      (@DerivedCategory.Q Z.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z))
       (StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard Z.Modules)
-        (Scheme.Modules.hasDerivedCategory Z)).functor :=
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z)).functor :=
     ⟨StacksDraft.DerivedModel.modelCompQIso _ _⟩
   Localization.liftNatIso (@DerivedCategory.Q Z.Modules _ _ (HasDerivedCategory.standard _))
     (HomologicalComplex.quasiIso Z.Modules (ComplexShape.up ℤ))
-    (@DerivedCategory.Q Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z))
-    (@DerivedCategory.Q Z.Modules _ _ (Scheme.Modules.hasDerivedCategory Z)) _ _ (Iso.refl _)
+    (@DerivedCategory.Q Z.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z))
+    (@DerivedCategory.Q Z.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z)) _ _ (Iso.refl _)
 
 end Comparison
 
@@ -286,7 +286,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace X] [QuasiSeparatedSpace 
 /-- The locally small model of `D_QCoh(𝒪_Z)`, at which direct sums exist and compact generation is
 proved. -/
 abbrev QCohLS (Z : Scheme.{u}) : Type (u + 1) :=
-  @quasiCoherentDerivedCategory Z (Scheme.Modules.hasDerivedCategory Z)
+  @quasiCoherentDerivedCategory Z (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z)
 
 /-- An object of the locally small model of `D_QCoh(𝒪_Z)`, read at the standard model. -/
 def QCohLS.toStd {Z : Scheme.{u}} (L : QCohLS Z) : quasiCoherentDerivedCategory Z :=
@@ -296,16 +296,16 @@ def QCohLS.toStd {Z : Scheme.{u}} (L : QCohLS Z) : quasiCoherentDerivedCategory 
 include adj in
 /-- The sheafy trace map is invertible at every compact object of `D_QCoh(𝒪_X)`, for `f` proper
 between Noetherian schemes and `K` bounded below: compact objects are pseudo-coherent. -/
-theorem isIso_sheafyTrace_of_isCompactObject [IsProper f] [IsNoetherian X] [IsNoetherian Y]
-    (L : QCohLS X) (hL : IsCompactObject.{u} L)
+theorem isIso_sheafyTrace_of_isCompactObject [IsProper f] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (L : QCohLS X) (hL : CategoryTheory.IsCompactObject.{u} L)
     (K : quasiCoherentDerivedCategory Y) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso (sheafyTrace f
       (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf))
       (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite Y.sheaf))
       (StandardModel.isQuasicoherent_homology_derivedPushforward f) adj L.toStd K) := by
-  have hLp : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.toStd.obj :=
+  have hLp : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.toStd.obj :=
     (AlgebraicGeometry.PerfectApproximation.isPseudoCoherent_standard_iff L.obj).2
-      (isPseudoCoherent_of_isCompactObject (h := Scheme.Modules.hasDerivedCategory X) L hL)
+      (isPseudoCoherent_of_isCompactObject (h := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) L hL)
   exact isIso_sheafyTrace_of_isPseudoCoherent f _ _ _ adj (Adjunction.ofIsLeftAdjoint _) _ K
     (isBoundedBelow_rightAdjoint_obj_of_adjunction f adj K)
     (isIso_coherator_map_sheafyTrace_of_adjunction f adj _ K) hK hLp
@@ -318,18 +318,18 @@ theorem preservesColimitsOfShape_comparison_derivedPushforward {X Y : Scheme.{u}
     [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y] (J : Type u) :
     PreservesColimitsOfShape (Discrete J)
       (ObjectProperty.ι (@DerivedCategoryB.derivedCategoryB X.Modules _ _
-          (Scheme.Modules.hasDerivedCategory X) (SheafOfModules.isQuasicoherent X.ringCatSheaf)) ⋙
+          (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (SheafOfModules.isQuasicoherent X.ringCatSheaf)) ⋙
         (StacksDraft.DerivedModel.schemeModulesComparison X).inverse ⋙ derivedPushforward f) := by
   have := Stacks.Duality.DerivedPushforward.derivedQuasicoherent_isClosedUnderCoproducts X J
   have := Stacks.Duality.DerivedPushforward.derivedQuasicoherent_isClosedUnderCoproducts Y J
   let ιX := ObjectProperty.ι (@DerivedCategoryB.derivedCategoryB X.Modules _ _
-    (Scheme.Modules.hasDerivedCategory X) (SheafOfModules.isQuasicoherent X.ringCatSheaf))
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (SheafOfModules.isQuasicoherent X.ringCatSheaf))
   let ιY := ObjectProperty.ι (@DerivedCategoryB.derivedCategoryB Y.Modules _ _
-    (Scheme.Modules.hasDerivedCategory Y) (SheafOfModules.isQuasicoherent Y.ringCatSheaf))
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) (SheafOfModules.isQuasicoherent Y.ringCatSheaf))
   let gX := StacksDraft.DerivedModel.schemeModulesComparison X
   let gY := StacksDraft.DerivedModel.schemeModulesComparison Y
-  let RLS := @derivedPushforward X Y f (Scheme.Modules.hasDerivedCategory X)
-    (Scheme.Modules.hasDerivedCategory Y)
+  let RLS := @derivedPushforward X Y f (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y)
   have h₁ : PreservesColimitsOfShape (Discrete J) (ιX ⋙ RLS) :=
     inferInstanceAs (PreservesColimitsOfShape (Discrete J)
       (Stacks.Duality.DerivedPushforward.qcqsRestrictedDerivedPushforward f ⋙ ιY))
@@ -349,24 +349,24 @@ theorem preservesColimitsOfShape_comparison_derivedPushforward {X Y : Scheme.{u}
 include adj in
 /-- **The dévissage.** For `f` proper between Noetherian schemes, `K ∈ D^+_QCoh(𝒪_Y)` and any
 `M ∈ D(𝒪_Y)`, the map `ψ` is bijective at every object of `D_QCoh(𝒪_X)`. -/
-theorem bijective_traceHomMap_of_isProper [IsProper f] [IsNoetherian X] [IsNoetherian Y]
+theorem bijective_traceHomMap_of_isProper [IsProper f] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (K : quasiCoherentDerivedCategory Y) (hK : DerivedCategoryB.IsBoundedBelow K.obj)
     (M : DerivedCategory Y.Modules) (L : QCohLS X) :
     Function.Bijective (traceHomMap f (StandardModel.isQuasicoherent_homology_derivedPushforward f)
       adj K M L.obj) := by
   obtain ⟨ι', Gen, hGc, hG⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory X
   have := Stacks.Duality.DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory X
-  have := shiftFunctor_additive_derivedCategory (Scheme.Modules.hasDerivedCategory X)
+  have := shiftFunctor_additive_derivedCategory (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
   have : ∀ n : ℤ, (shiftFunctor (QCohLS X) n).Additive := by
-    let := Scheme.Modules.hasDerivedCategory X
+    let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
     infer_instance
-  have : (@DerivedCategoryB.derivedCategoryB X.Modules _ _ (Scheme.Modules.hasDerivedCategory X)
+  have : (@DerivedCategoryB.derivedCategoryB X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)).IsTriangulated := by
-    let := Scheme.Modules.hasDerivedCategory X
+    let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
     exact DerivedCategoryB.derivedCategoryB_isTriangulated _
       (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre X)
-  have : ObjectProperty.IsTriangulated (IsCompactObject.{u, _, _} (C := QCohLS X)) :=
-    (isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
+  have : ObjectProperty.IsTriangulated (CategoryTheory.IsCompactObject.{u, _, _} (C := QCohLS X)) :=
+    (CategoryTheory.isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
       (D := QCohLS X)).2.1
   let TX : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _) ⥤
       DerivedCategory (Stacks.DerivedTensor.RingedSite.Modules X.sheaf) :=
@@ -386,13 +386,13 @@ theorem bijective_traceHomMap_of_isProper [IsProper f] [IsNoetherian X] [IsNoeth
       f.toLRSHom.toShHom
   have := comparisonInverse_isTriangulated X
   let ιX := ObjectProperty.ι (@DerivedCategoryB.derivedCategoryB X.Modules _ _
-    (Scheme.Modules.hasDerivedCategory X) (SheafOfModules.isQuasicoherent X.ringCatSheaf))
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (SheafOfModules.isQuasicoherent X.ringCatSheaf))
   let G := (StacksDraft.DerivedModel.schemeModulesComparison X).inverse
   let hιs : ιX.CommShift ℤ := by
-    let := Scheme.Modules.hasDerivedCategory X
+    let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
     infer_instance
   have hιt : ιX.IsTriangulated := by
-    let := Scheme.Modules.hasDerivedCategory X
+    let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
     infer_instance
   let hGTX : (G ⋙ TX).CommShift ℤ := Functor.CommShift.comp G TX
   let hE : (ιX ⋙ G ⋙ TX).CommShift ℤ := Functor.CommShift.comp ιX (G ⋙ TX)
@@ -407,7 +407,7 @@ theorem bijective_traceHomMap_of_isProper [IsProper f] [IsNoetherian X] [IsNoeth
       Stacks.Cohomology.ProjectionFormulaQCohCoproducts.preservesColimitsOfShape_derivedTensor_obj
         X.toRingedSpace J ((derivedPullbackRS f.toLRSHom.toShHom).obj M)
     have h₁ : PreservesColimitsOfShape (Discrete J) ιX := by
-      let := Scheme.Modules.hasDerivedCategory X
+      let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
       infer_instance
     exact Limits.comp_preservesColimitsOfShape ιX (G ⋙ TX)
   have hFc : ∀ J : Type u, PreservesColimitsOfShape (Discrete J) F := fun J => by
@@ -424,15 +424,15 @@ theorem bijective_traceHomMap_of_isProper [IsProper f] [IsNoetherian X] [IsNoeth
     Gen hGc hG (fun i n => ?_) L
   exact (isIso_sheafyTrace_iff_bijective f _ adj _ _ (QCohLS.toStd ((Gen i)⟦n⟧)) K).1
     (isIso_sheafyTrace_of_isCompactObject f adj _
-      (ObjectProperty.le_shift (IsCompactObject.{u, _, _} (C := QCohLS X)) n _ (hGc i)) K hK) M
+      (ObjectProperty.le_shift (CategoryTheory.IsCompactObject.{u, _, _} (C := QCohLS X)) n _ (hGc i)) K hK) M
 
 include adj in
 /-- **The sheafy trace map of a proper morphism is an isomorphism on all of `D_QCoh`.** Let
 `f : X ⟶ Y` be a proper morphism of Noetherian schemes, `a` any right adjoint of
 `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)`, `L ∈ D_QCoh(𝒪_X)` and `K ∈ D^+_QCoh(𝒪_Y)`. Then the map
 `Rf_*R𝓗om(L, a(K)) ⟶ R𝓗om(Rf_*L, K)` of [Stacks, Tag 0B6H] is an isomorphism. -/
-theorem isIso_sheafyTrace_of_isProper_of_isBoundedBelow [IsProper f] [IsNoetherian X]
-    [IsNoetherian Y] (L : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y)
+theorem isIso_sheafyTrace_of_isProper_of_isBoundedBelow [IsProper f] [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (L : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso (sheafyTrace f
       (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf))

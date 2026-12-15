@@ -33,7 +33,7 @@ bound on `U` enters: only the bound on `𝔸¹_k`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -43,27 +43,27 @@ namespace Stacks.EtaleCohomology
 `Stacks.EtaleCohomology.WeilIICurveBoundOpenAffineLine` for the curves `U` over `k` with an
 isomorphism `e : U ⟶ 𝔸¹_k = Spec k[T]` over `k`. -/
 public def WeilIICurveBoundAffineLine : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj) {r : ℕ} (ρ : EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ])
+    (x : AlgebraicGeometry.GeometricPoint U.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ])
     (hρ : Continuous ρ) (ι : ℚ_[ℓ] →+* ℂ) (w : ℤ),
     IsPointwiseMixedOfWeightLE f x (p ^ n) ι w ρ → IsIotaRealizable f x ι ρ →
     ∀ (i : ℤ) [FiniteDimensional ℚ_[ℓ]
@@ -89,22 +89,22 @@ public theorem weilIICurveBoundOpenAffineLine_of_affineLine
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
   have : Nonempty U.obj := ConnectedSpace.toNonempty
   -- the affine line, an object of `B`
-  have hk : (Spec (.of k)).size < B.cutoff := by
-    rw [Scheme.size_Spec]
+  have hk : (AlgebraicGeometry.Scheme.size (Spec (.of k))) < B.cutoff := by
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
   have hVB : B.Contains (Spec (.of (Polynomial k))) :=
-    Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k
       (Polynomial k) hk
   let V : B.Scheme := B.obj (Spec (.of (Polynomial k))) hVB
   let fV : V.obj ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))
-  have : IsNoetherian V.obj := inferInstanceAs (IsNoetherian (Spec (.of (Polynomial k))))
+  have : AlgebraicGeometry.IsNoetherian V.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial k))))
   have : ConnectedSpace V.obj := inferInstanceAs (ConnectedSpace (PrimeSpectrum (Polynomial k)))
-  have : IsAffine V.obj := inferInstanceAs (IsAffine (Spec (.of (Polynomial k))))
+  have : AlgebraicGeometry.IsAffine V.obj := inferInstanceAs (AlgebraicGeometry.IsAffine (Spec (.of (Polynomial k))))
   have : SmoothOfRelativeDimension 1 fV :=
     Stacks.GenericFiniteEtale.smoothOfRelativeDimension_specMap_polynomial k
   have : Smooth fV := SmoothOfRelativeDimension.smooth 1 fV
-  have : IsCurve k fV := Stacks.GenericFiniteEtale.isCurve_specMap_polynomial k
-  have : ConnectedSpace ↥(pullback fV (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) :=
+  have : AlgebraicGeometry.IsCurve k fV := Stacks.GenericFiniteEtale.isCurve_specMap_polynomial k
+  have : ConnectedSpace ↥(Limits.pullback fV (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) :=
     Stacks.GenericFiniteEtale.connectedSpace_pullback_specMap_polynomial k kbar
   obtain ⟨v⟩ : Nonempty V.obj := inferInstanceAs (Nonempty (PrimeSpectrum _))
   -- the weight bound on the affine line
@@ -121,10 +121,10 @@ public theorem weilIICurveBoundOpenAffineLine_of_affineLine
   have : LocallyOfFiniteType (B.inclusion.map πB ≫ fV) := by rw [hπk']; infer_instance
   have : QuasiCompact (B.inclusion.map πB ≫ fV) := by rw [hπk']; infer_instance
   have : IsSeparated (B.inclusion.map πB ≫ fV) := by rw [hπk']; infer_instance
-  obtain ⟨jV, -⟩ := hasCompactification_of_isNoetherian fV
+  obtain ⟨jV, -⟩ := AlgebraicGeometry.hasCompactification_of_isNoetherian fV
   exact (LAdicSheaf.satisfiesWeightBound_of_finite_etale fV πB jV
     (LAdicSheaf.hasFiniteCompactSupportCohomology_of_topologicalKrullDim_le_one B ℓ kbar p n hcard
-      U _ (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le) hV).congr hπk'
+      U _ (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le) hV).congr hπk'
     j (LAdicSheaf.representationSheaf B U x ρ hρ) w
     (LAdicSheaf.representationSheaf_isLisse B U x ρ hρ)
     ((LAdicSheaf.isPointwiseMixedOfWeightLE_representationSheaf_iff B U ℓ f x ρ hρ _ _ _).2 hmix)
@@ -144,17 +144,17 @@ public theorem weilIICurveBoundAffineLine_of_inputs (hT : CurveTraceFormulaInput
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
   have : Nonempty U.obj := ConnectedSpace.toNonempty
   have hdim : topologicalKrullDim U.obj ≤ 1 :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
-  have hFD : ∀ {N : ℕ} (τ : EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ)
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
+  have hFD : ∀ {N : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ)
       (i' : ℤ), FiniteDimensional ℚ_[ℓ]
         (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j kbar
           (LAdicSheaf.representationSheaf B U x τ hτ) i') := fun τ hτ i' =>
     LAdicSheaf.finite_rationalGeometricCompactlySupportedCohomology_of_topologicalKrullDim_le_one
       B U ℓ f j kbar p n hcard hdim _ i'
-  obtain ⟨φ, hφ⟩ := exists_etaleFundamentalGroupMap_eq_finiteFieldFrobenius_inv p n hcard f x kbar
-  have htf : ∀ (ι₁ : ℚ_[ℓ] →+* ℂ) (m : ℕ) (τ : EtaleFundamentalGroup U.obj x →* GL (Fin m) ℚ_[ℓ]),
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.exists_etaleFundamentalGroupMap_eq_finiteFieldFrobenius_inv p n hcard f x kbar
+  have htf : ∀ (ι₁ : ℚ_[ℓ] →+* ℂ) (m : ℕ) (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) ℚ_[ℓ]),
       Continuous τ → SatisfiesFrobeniusTraceFormula ((p ^ n : ℕ) : ℝ) ι₁
-        (etaleFundamentalGroupMap f x).toMonoidHom.ker φ
+        (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker φ
         (fun y : closedPoints U.obj => geometricFrobeniusFamily f x y)
         (fun y => residueDegree f y.val) τ := by
     intro ι₁ m τ hτ
@@ -162,7 +162,7 @@ public theorem weilIICurveBoundAffineLine_of_inputs (hT : CurveTraceFormulaInput
     have : ∀ i' : ℕ, FiniteDimensional ℚ_[ℓ]
         (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j kbar
           (LAdicSheaf.representationSheaf B U x τ hτ) (i' : ℤ)) := fun i' => hFD τ hτ i'
-    exact satisfiesFrobeniusTraceFormula_of_trace_eq (etaleFundamentalGroupMap f x).toMonoidHom.ker
+    exact satisfiesFrobeniusTraceFormula_of_trace_eq (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
       (p ^ n) (Nat.cast_ne_zero.2 (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)) ι₁ φ
       (fun y : closedPoints U.obj => geometricFrobeniusFamily f x y)
       (fun y => residueDegree f y.val) τ

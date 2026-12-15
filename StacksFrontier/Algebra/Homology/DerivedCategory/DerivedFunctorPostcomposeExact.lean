@@ -126,7 +126,7 @@ theorem isRightDerivedFunctor_postcompose
   let := Stacks.SmallDerivedCategory.isRightDerivedFunctor_comp_of_exists_quasiIso_isKInjective
     hres (w.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) Rw α
     G.mapDerivedCategory
-  Functor.isRightDerivedFunctor_of_iso (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+  CategoryTheory.Functor.isRightDerivedFunctor_of_iso (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
     (Rw ⋙ G.mapDerivedCategory)
     (Functor.whiskerRight α G.mapDerivedCategory ≫ (Functor.associator _ _ _).hom)
     (postcomposeSourceIso w G)

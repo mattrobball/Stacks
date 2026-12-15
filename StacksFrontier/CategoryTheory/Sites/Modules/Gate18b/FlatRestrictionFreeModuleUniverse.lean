@@ -77,7 +77,7 @@ namespace Stacks.SheafOfModules.FlatRestriction.FreeModuleUniverse
 
 universe a w v u
 
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.SheafOfModules.TensorColimits (tensorLeft_preservesColimits)
 open Stacks.Sites.ExtensionByZero.FreeModuleUniverse

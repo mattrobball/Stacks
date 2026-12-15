@@ -243,14 +243,14 @@ end Witnesses
 
 section Cardinal
 
-open Cardinal
+open _root_.Cardinal
 
 /-- A sigma type over an index of cardinality at most an infinite `μ`, with fibres of cardinality
 at most `μ`, has cardinality at most `μ`. -/
 theorem mk_sigma_le_of_le {α : Type u} {β : α → Type u} {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ)
     (hα : #α ≤ μ) (hβ : ∀ a, #(β a) ≤ μ) : #(Σ a, β a) ≤ μ := by
   rw [mk_sigma]
-  calc sum (fun a => #(β a)) ≤ sum (fun _ : α => μ) := sum_le_sum _ _ hβ
+  calc _root_.Cardinal.sum (fun a => #(β a)) ≤ _root_.Cardinal.sum (fun _ : α => μ) := sum_le_sum _ _ hβ
     _ = #α * μ := sum_const' α μ
     _ ≤ μ * μ := mul_le_mul_left hα μ
     _ = μ := mul_eq_self hμ
@@ -303,7 +303,7 @@ end Cardinal
 
 section Closure
 
-open Cardinal
+open _root_.Cardinal
 
 variable (hM : ∀ {X Y : Cᵒᵖ} (g : X ⟶ Y), IsIso (restrictionBaseChange.{u₁, u, u, u} M g))
   {I : Type u} (r : I → Cᵒᵖ)

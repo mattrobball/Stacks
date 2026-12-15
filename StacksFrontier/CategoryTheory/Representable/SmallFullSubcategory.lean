@@ -32,14 +32,16 @@ the resulting subcategory, which is the formal counterpart of "`F(Ob 𝒜)` is a
 
 @[expose] public section
 
+namespace Stacks
 universe v u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] (F : 𝒜 ⥤ Type v)
+variable {𝒜 : Type u₁} [CategoryTheory.Category.{v₁} 𝒜] (F : 𝒜 ⥤ Type v)
 
 /-- The property of a set of being a value of `F` on objects, i.e. of lying in `F(Ob 𝒜)`. -/
-def objRange : ObjectProperty (Type v) := fun X => X ∈ Set.range F.obj
+def objRange : CategoryTheory.ObjectProperty (Type v) := fun X => X ∈ Set.range F.obj
 
 /-- **Stacks 001E.** A functor `F : 𝒜 ⥤ Type v` factors through the full subcategory of `Type v`
 spanned by the values of `F` on objects; `toObjRange_comp_ι` says the factorization is on the
@@ -68,3 +70,4 @@ instance small_objRange_fullSubcategory : Small.{u₁} (objRange F).FullSubcateg
   small_of_surjective (surjective_toObjRange_obj F)
 
 end CategoryTheory.Functor
+end Stacks

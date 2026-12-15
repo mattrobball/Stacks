@@ -46,9 +46,10 @@ space.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u d
 
@@ -65,7 +66,7 @@ omit [(Opens.grothendieckTopology X.carrier).HasSheafCompose
 /-- **The two "direct summand of a finite free module" predicates of Stacks 08FL agree** on a
 ringed space. -/
 public theorem isDirectSummandOfFiniteFree_iff_site (E : OXMod.{u, u} X) :
-    _root_.IsDirectSummandOfFiniteFree (structureSheafOfRings X) E ↔
+    Stacks.IsDirectSummandOfFiniteFree (structureSheafOfRings X) E ↔
       StrictlyPerfect.IsDirectSummandOfFiniteFree E :=
   (AlgebraicGeometry.RingedSpace.PseudoCoherence.isDirectSummandOfFiniteFree_iff X E).symm
 
@@ -74,20 +75,21 @@ omit [(Opens.grothendieckTopology X.carrier).HasSheafCompose
 /-- **The ringed-site and ringed-space strict perfectness of Stacks 08FL agree** on a ringed
 space. -/
 public theorem isStrictlyPerfect_iff_site (E : CochainComplex (OXMod.{u, u} X) ℤ) :
-    _root_.IsStrictlyPerfect (structureSheafOfRings X) E ↔
+    Stacks.IsStrictlyPerfect (structureSheafOfRings X) E ↔
       StrictlyPerfect.IsStrictlyPerfect E :=
   (AlgebraicGeometry.RingedSpace.PseudoCoherence.isStrictlyPerfect_iff X E).symm
 
 end StrictlyPerfect
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Strict perfectness on the small Zariski ringed site of a scheme is strict perfectness on
 its underlying ringed space.** -/
 public theorem isStrictlyPerfect_zariskiRingedSite_iff (S : Scheme.{u})
     (E : CochainComplex
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ℤ) :
-    IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) E ↔
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O)) ℤ) :
+    IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O) E ↔
       StrictlyPerfect.IsStrictlyPerfect (X := S.toRingedSpace) E :=
   StrictlyPerfect.isStrictlyPerfect_iff_site S.toRingedSpace E
 
@@ -96,6 +98,7 @@ end AlgebraicGeometry.Scheme
 /-! ### Crossing the slice equivalence -/
 
 namespace AlgebraicGeometry.RingedSpace.PseudoCoherence
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
 
@@ -104,39 +107,39 @@ the slice site over `U` becomes a strictly perfect complex of `𝒪`-modules on 
 `U`. -/
 public theorem isStrictlyPerfect_equivRestrict_functor
     {P : CochainComplex
-      (SheafOfModules.{u} ((_root_.StrictlyPerfect.structureSheafOfRings X).over U)) ℤ}
-    (hP : _root_.IsStrictlyPerfect
-      ((_root_.StrictlyPerfect.structureSheafOfRings X).over U) P) :
-    _root_.StrictlyPerfect.IsStrictlyPerfect
+      (SheafOfModules.{u} ((StrictlyPerfect.structureSheafOfRings X).over U)) ℤ}
+    (hP : IsStrictlyPerfect
+      ((StrictlyPerfect.structureSheafOfRings X).over U) P) :
+    StrictlyPerfect.IsStrictlyPerfect
       (((sheafOfModulesEquivRestrict.{u} X U).functor.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P) :=
-  (_root_.StrictlyPerfect.isStrictlyPerfect_iff_site (X.restrict U.isOpenEmbedding) _).mp
+  (StrictlyPerfect.isStrictlyPerfect_iff_site (X.restrict U.isOpenEmbedding) _).mp
     (SheafOfModules.isStrictlyPerfect_map (sheafOfModulesEquivRestrict.{u} X U).functor
-      (U.sheafOfModulesEquivOverUnit (_root_.StrictlyPerfect.structureSheafOfRings X)) hP)
+      (U.sheafOfModulesEquivOverUnit (StrictlyPerfect.structureSheafOfRings X)) hP)
 
 /-- **Strict perfectness crosses the slice equivalence backwards.** A strictly perfect complex of
 `𝒪`-modules on the open subspace `U` becomes a strictly perfect complex of modules on the slice
 site over `U`. -/
 public theorem isStrictlyPerfect_equivRestrict_inverse
     {Q : CochainComplex
-      (_root_.StrictlyPerfect.OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ}
-    (hQ : _root_.StrictlyPerfect.IsStrictlyPerfect Q) :
-    _root_.IsStrictlyPerfect ((_root_.StrictlyPerfect.structureSheafOfRings X).over U)
+      (StrictlyPerfect.OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ}
+    (hQ : StrictlyPerfect.IsStrictlyPerfect Q) :
+    IsStrictlyPerfect ((StrictlyPerfect.structureSheafOfRings X).over U)
       (((sheafOfModulesEquivRestrict.{u} X U).inverse.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj Q) :=
   SheafOfModules.isStrictlyPerfect_map (sheafOfModulesEquivRestrict.{u} X U).inverse
-    (U.sheafOfModulesEquivOverInverseUnit (_root_.StrictlyPerfect.structureSheafOfRings X))
-    ((_root_.StrictlyPerfect.isStrictlyPerfect_iff_site
+    (U.sheafOfModulesEquivOverInverseUnit (StrictlyPerfect.structureSheafOfRings X))
+    ((StrictlyPerfect.isStrictlyPerfect_iff_site
       (X.restrict U.isOpenEmbedding) Q).mpr hQ)
 
 /-- **The slice restriction of a complex, pushed across the equivalence, is its restriction to
 the open subspace.** -/
 public theorem mapHomologicalComplex_equivRestrict_overFunctor
-    (K : CochainComplex (_root_.StrictlyPerfect.OXMod.{u, u} X) ℤ) :
+    (K : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ) :
     ((sheafOfModulesEquivRestrict.{u} X U).functor.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
       (((SheafOfModules.overFunctor.{u}
-        (_root_.StrictlyPerfect.structureSheafOfRings X) U).mapHomologicalComplex
+        (StrictlyPerfect.structureSheafOfRings X) U).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) =
       restrictComplex K U :=
   rfl
@@ -144,19 +147,19 @@ public theorem mapHomologicalComplex_equivRestrict_overFunctor
 /-- **The local approximation datum of Stacks 08FT crosses the slice equivalence.** A strictly
 perfect approximation of `K` over the slice site at `U` becomes one over the open subspace `U`. -/
 public theorem exists_restrict_approximation_of_slice
-    (K : CochainComplex (_root_.StrictlyPerfect.OXMod.{u, u} X) ℤ) (m : ℤ)
+    (K : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ) (m : ℤ)
     (P : CochainComplex
-      (SheafOfModules.{u} ((_root_.StrictlyPerfect.structureSheafOfRings X).over U)) ℤ)
-    (hP : _root_.IsStrictlyPerfect
-      ((_root_.StrictlyPerfect.structureSheafOfRings X).over U) P)
+      (SheafOfModules.{u} ((StrictlyPerfect.structureSheafOfRings X).over U)) ℤ)
+    (hP : IsStrictlyPerfect
+      ((StrictlyPerfect.structureSheafOfRings X).over U) P)
     (α : P ⟶ ((SheafOfModules.overFunctor.{u}
-      (_root_.StrictlyPerfect.structureSheafOfRings X) U).mapHomologicalComplex
+      (StrictlyPerfect.structureSheafOfRings X) U).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K)
     (hiso : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j))
     (hepi : Epi (HomologicalComplex.homologyMap α m)) :
     ∃ P' : CochainComplex
-        (_root_.StrictlyPerfect.OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ,
-      _root_.StrictlyPerfect.IsStrictlyPerfect P' ∧
+        (StrictlyPerfect.OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ,
+      StrictlyPerfect.IsStrictlyPerfect P' ∧
       ∃ α' : P' ⟶ restrictComplex K U,
         (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α' j)) ∧
         Epi (HomologicalComplex.homologyMap α' m) := by
@@ -173,13 +176,14 @@ end AlgebraicGeometry.RingedSpace.PseudoCoherence
 /-! ### Pseudo-coherence on the small Zariski site is pseudo-coherence on the space -/
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks 08FT (1) at the small Zariski ringed site of a scheme implies Stacks 08CB (1) on
 its underlying ringed space.** -/
 public theorem isPseudoCoherentComplexFrom_toRingedSpace_of_zariskiRingedSite (S : Scheme.{u})
     (K : CochainComplex
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ℤ) (m : ℤ)
-    (h : S.zariskiRingedSite.IsPseudoCoherentComplexFrom K m) :
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O)) ℤ) (m : ℤ)
+    (h : (zariskiRingedSite S).IsPseudoCoherentComplexFrom K m) :
     AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom
       (X := S.toRingedSpace) K m := by
   intro x
@@ -194,19 +198,19 @@ public theorem isPseudoCoherentComplexFrom_toRingedSpace_of_zariskiRingedSite (S
 given by that of the `𝒪_S`-modules on its small Zariski ringed site. -/
 local instance hasDerivedCategoryToRingedSpace (S : Scheme.{u})
     [HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))] :
-    HasDerivedCategory.{d} (_root_.StrictlyPerfect.OXMod.{u, u} S.toRingedSpace) :=
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O))] :
+    HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} S.toRingedSpace) :=
   inferInstanceAs (HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O)))
 
 /-- **Stacks 08FT (3) at the small Zariski ringed site of a scheme implies Stacks 08CB (3) on
 its underlying ringed space.** -/
 public theorem isPseudoCoherentFrom_toRingedSpace_of_zariskiRingedSite (S : Scheme.{u})
     [HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O))]
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) (m : ℤ)
-    (h : S.zariskiRingedSite.IsPseudoCoherentFrom E m) :
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O))) (m : ℤ)
+    (h : (zariskiRingedSite S).IsPseudoCoherentFrom E m) :
     AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentFrom
       (X := S.toRingedSpace) E m := by
   obtain ⟨K, hK, ⟨e⟩⟩ := h
@@ -217,10 +221,10 @@ underlying ringed space.** Stacks 08FT (3) at `AlgebraicGeometry.Scheme.zariskiR
 Stacks 08CB (3) at `AlgebraicGeometry.Scheme.toRingedSpace` are the same condition. -/
 public theorem isPseudoCoherentFrom_zariskiRingedSite_iff (S : Scheme.{u})
     [HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O))]
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) (m : ℤ) :
-    S.zariskiRingedSite.IsPseudoCoherentFrom E m ↔
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O))) (m : ℤ) :
+    (zariskiRingedSite S).IsPseudoCoherentFrom E m ↔
       AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentFrom
         (X := S.toRingedSpace) E m :=
   ⟨isPseudoCoherentFrom_toRingedSpace_of_zariskiRingedSite S E m,
@@ -230,3 +234,4 @@ public theorem isPseudoCoherentFrom_zariskiRingedSite_iff (S : Scheme.{u})
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

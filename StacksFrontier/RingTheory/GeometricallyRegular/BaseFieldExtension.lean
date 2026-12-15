@@ -47,7 +47,7 @@ namespace Stacks.GeometricallyRegular.SeparableBase
 
 
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The tensor product over `k` of a separable algebraic extension `k'/k` and a purely inseparable
 extension `L/k` is a field. -/
@@ -216,10 +216,10 @@ it is geometrically regular over `k'`. -/
   `Algebra.IsGeometricallyRegular` (Definition 0382), which already implies the Noetherianness \
   Definition 0382 assumes. Named after Mathlib's `Algebra.isSeparable_tower_top_of_isSeparable`, \
   `tower_top` naming the right-hand side. See the module docstring."]
-public theorem isGeometricallyRegular_iff_tower_top_of_isSeparable (k : Type u) (k' : Type v)
+public theorem _root_.Stacks.Algebra.isGeometricallyRegular_iff_tower_top_of_isSeparable (k : Type u) (k' : Type v)
     (A : Type w) [Field k] [Field k'] [CommRing A] [Algebra k k'] [Algebra k A] [Algebra k' A]
     [IsScalarTower k k' A] [Algebra.IsSeparable k k'] :
-    IsGeometricallyRegular k A ↔ IsGeometricallyRegular k' A :=
+    Stacks.Algebra.IsGeometricallyRegular k A ↔ Stacks.Algebra.IsGeometricallyRegular k' A :=
   Stacks.GeometricallyRegular.SeparableBase.solution k k' A
 
 end Algebra

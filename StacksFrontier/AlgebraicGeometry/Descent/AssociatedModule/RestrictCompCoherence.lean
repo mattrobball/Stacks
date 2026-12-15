@@ -220,7 +220,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The functoriality of restriction to an object, computed -/
 
@@ -229,12 +229,12 @@ restricting along the structure morphism of `T` and then along `g`.**  This is
 `AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap` at the two objects involved; it is the
 equality of functors that `AlgebraicGeometry.BigFppfOver.objRestrictComp` is a transport
 along. -/
-public theorem objRestrict_comp_eq_overMap_comp {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    objRestrict B S hS T ⋙
-        objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left) =
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_eq_overMap_comp {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T ⋙
+        Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left) =
       SheafOfModules.overMap.{u} B.structureSheaf T.hom ⋙
         SheafOfModules.overMap.{u} B.structureSheaf g.left := by
-  rw [objRestrict_eq_overMap, objRestrict_eq_overMap]
+  rw [Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap, Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap]
   rfl
 
 /-- **The functoriality of restriction to an object of the big fppf site, up to `HEq`.**
@@ -246,12 +246,12 @@ are written in the two spellings of restriction.
 This is the characterisation the definition does not have: it is built by rewriting along an
 equality of functors, so its value is a `cast`, and `HEq` is what a `cast` can be stripped
 from. -/
-public theorem objRestrictComp_heq {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    HEq (objRestrictComp B S hS g)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_heq {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    HEq (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g)
       (Stacks.SheafOfModules.overMapCompIso.{u} B.structureSheaf T.hom g.left ≪≫
         Stacks.SheafOfModules.overMapCongrIso B.structureSheaf (Over.w g)) := by
   rw [← Stacks.SheafOfModules.overMap_eqToIso]
-  unfold objRestrictComp
+  unfold Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp
   simp only [eq_mpr_eq_cast, cast_cast]
   exact cast_heq _ _
 
@@ -266,14 +266,14 @@ The sections of the two factors on the right are computed by
 `Stacks.SheafOfModules.overMapCompIso_hom_app_val_app` and
 `Stacks.SheafOfModules.overMapCongrIso_hom_app_val_app`, so this is a complete description of
 `objRestrictComp`. -/
-public theorem objRestrictComp_eq {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    objRestrictComp B S hS g =
-      eqToIso (objRestrict_comp_eq_overMap_comp B S hS g) ≪≫
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_eq {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g =
+      eqToIso (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_eq_overMap_comp B S hS g) ≪≫
         (Stacks.SheafOfModules.overMapCompIso.{u} B.structureSheaf T.hom g.left ≪≫
             Stacks.SheafOfModules.overMapCongrIso B.structureSheaf (Over.w g)) ≪≫
-          eqToIso (objRestrict_eq_overMap B S hS T').symm :=
-  Stacks.iso_eq_trans_of_heq (objRestrict_comp_eq_overMap_comp B S hS g)
-    (objRestrict_eq_overMap B S hS T') _ _ (objRestrictComp_heq B S hS g)
+          eqToIso (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T').symm :=
+  Stacks.iso_eq_trans_of_heq (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_eq_overMap_comp B S hS g)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T') _ _ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_heq B S hS g)
 
 end AlgebraicGeometry.BigFppfOver
 

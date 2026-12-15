@@ -88,14 +88,14 @@ variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsImmersion i]
 (Stacks 01CK): `𝒩^∨` is quasi-coherent. So the vector bundle `N = 𝐕(𝒩^∨)` and its projection
 need no hypothesis. -/
 instance VirtualNormalBundle.isQuasicoherent_symmetricAlgebraSheaf (N : VirtualNormalBundle i) :
-    (Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent :=
-  Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf Z (dualSheaf N.bundle)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent :=
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf Z (dualSheaf N.bundle)
 
 /-- The dual `𝒩^∨` of a virtual normal bundle is of finite presentation: it is finite locally free
 (Stacks 0FA7), whatever the ranks of `𝒩` on the components of `Z`. -/
 instance VirtualNormalBundle.isFinitePresentation_dualSheaf (N : VirtualNormalBundle i) :
     (dualSheaf N.bundle).IsFinitePresentation :=
-  SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree (dualSheaf N.bundle)
+  AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree (dualSheaf N.bundle)
     (isFiniteLocallyFree_dualSheaf N.bundle N.isFiniteLocallyFree)
 
 /-- **The projection of the vector bundle of a virtual normal bundle is locally of finite type**:
@@ -106,13 +106,13 @@ instance VirtualNormalBundle.locallyOfFiniteType_projection_of_finitePresentatio
     LocallyOfFiniteType N.projection :=
   haveI := @Stacks.SymAlgSections.locallyOfFinitePresentation_vectorBundleToBase _
     (dualSheaf N.bundle) _ N.isFinitePresentation_dualSheaf
-  show LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase Z (dualSheaf N.bundle)) from
+  show LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (dualSheaf N.bundle)) from
     inferInstance
 
 /-- **The projection of the vector bundle of a virtual normal bundle of rank `r` is flat**: it is
 an affine-space bundle of rank `r`. -/
 theorem VirtualNormalBundle.flat_projection_of_rank (N : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] :
     Flat N.projection :=
   flat_vectorBundleToBase (dualSheaf N.bundle) r
 
@@ -120,8 +120,8 @@ theorem VirtualNormalBundle.flat_projection_of_rank (N : VirtualNormalBundle i) 
 dimension `r`**: it is an affine-space bundle of rank `r`, the dual of `𝒩` having the rank of
 `𝒩`. -/
 theorem VirtualNormalBundle.relativeDimension_projection_of_rank (N : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] :
-    RelativeDimension N.projection r :=
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] :
+    AlgebraicGeometry.RelativeDimension N.projection r :=
   relativeDimension_vectorBundleToBase (dualSheaf N.bundle) r
 
 /-! ### The normal cone inside the vector bundle of a virtual normal bundle -/
@@ -144,21 +144,21 @@ vector bundles over `Z` induced by the surjection `Sym(𝒩^∨) ⟶ Sym(𝒞_{Z
 Its source is `N_ZX = Stacks.Conormal.normalBundle i`, written as the vector bundle it is by
 definition, which is the target of `Stacks.Conormal.normalConeToNormalBundle`. -/
 def VirtualNormalBundle.normalBundleEmbedding (N : VirtualNormalBundle i) :
-    Scheme.Modules.vectorBundle Z (Stacks.Conormal.conormalSheafDegreeOne i) ⟶ N.totalSpace :=
-  (Scheme.Modules.vectorBundleMap Z N.conormalDegreeOneSurjection).left
+    AlgebraicGeometry.Scheme.Modules.vectorBundle Z (Stacks.Conormal.conormalSheafDegreeOne i) ⟶ N.totalSpace :=
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z N.conormalDegreeOneSurjection).left
 
 /-- The canonical morphism `N_ZX ⟶ N` is a closed immersion: `σ` is surjective. -/
 instance VirtualNormalBundle.isClosedImmersion_normalBundleEmbedding (N : VirtualNormalBundle i) :
     IsClosedImmersion N.normalBundleEmbedding :=
-  @Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi Z _ _ _ _ N.conormalDegreeOneSurjection
+  @AlgebraicGeometry.Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi Z _ _ _ _ N.conormalDegreeOneSurjection
     N.epi_conormalDegreeOneSurjection
 
 /-- The canonical morphism `N_ZX ⟶ N` is a morphism over `Z`. -/
 @[reassoc]
 theorem VirtualNormalBundle.normalBundleEmbedding_projection (N : VirtualNormalBundle i) :
     N.normalBundleEmbedding ≫ N.projection =
-      Scheme.Modules.vectorBundleToBase Z (Stacks.Conormal.conormalSheafDegreeOne i) :=
-  Scheme.Modules.vectorBundleMap_left_comp Z N.conormalDegreeOneSurjection
+      AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (Stacks.Conormal.conormalSheafDegreeOne i) :=
+  AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp Z N.conormalDegreeOneSurjection
 
 /-- **The canonical closed immersion `ι : C_ZX ⟶ N` of the normal cone into the vector bundle of
 a virtual normal bundle**: the closed immersion `C_ZX ⟶ N_ZX` of Stacks 0637 followed by the

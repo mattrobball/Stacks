@@ -61,15 +61,17 @@ searched for again.  Pushouts and images need no such care.
 * [Stacks Project, Tag 082B](https://stacks.math.columbia.edu/tag/082B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
 
@@ -293,3 +295,4 @@ theorem algebraSheaf_exists_sup (A : AlgebraSheaf.{u, u} B S hS F hF) (C D : Sub
 end AlgebraicGeometry.Space
 
 end
+end Stacks

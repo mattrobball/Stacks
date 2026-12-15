@@ -46,7 +46,7 @@ universe d u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-- **Adequacy of sheaves of modules is closed under extensions**, given only the affine-side
 closure property, at every value universe `max u m`. Over every affine scheme of the site the
@@ -74,7 +74,7 @@ public theorem adequate_isWeakSerreClass'
     [B.topology.WEqualsLocallyBijective AddCommGrpCat.{max u m}]
     (_hVP : AffineAdequateSheafTopology.{u, m} B)
     (hext : AffineAdequateExtensions.{u, m} B) :
-    (adequate.{u, max u m} B).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (adequate.{u, max u m} B)) :=
   let := adequate_isClosedUnderKernels.{u, m} B
   let := adequate_isClosedUnderCokernels.{u, m} B
   let := adequate_isClosedUnderExtensions'.{u, m} B hext

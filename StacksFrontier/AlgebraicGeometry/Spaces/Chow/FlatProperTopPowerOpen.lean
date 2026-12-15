@@ -27,13 +27,15 @@ holds in `CH_k(U)` for `(π_U, j'^*ℒ)`, then `d = 1`.
 * [Stacks Project, Tag 0EQR](https://stacks.math.columbia.edu/tag/0EQR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -191,3 +193,4 @@ end Open
 end AlgebraicGeometry.Space
 
 end
+end Stacks

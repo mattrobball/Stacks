@@ -101,15 +101,17 @@ readings agree; this one keeps sheaves of modules out of the file.
 * [Stacks Project, Tag 01LX](https://stacks.math.columbia.edu/tag/01LX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec (AlgebraSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Pushforward algebras of finite morphisms -/
 
@@ -117,13 +119,13 @@ namespace AlgebraicGeometry
 algebras: finiteness of a morphism of schemes is module-finiteness of the structural ring map
 over every affine open of the target, which is literally the condition defining
 `Stacks.RelativeSpec.AlgebraSheaf.IsFinite`. -/
-public theorem isFinite_pushforwardAlgebra {W T : Scheme.{u}} (p : W ⟶ T) [IsFinite p] :
+public theorem isFinite_pushforwardAlgebra {W T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ T) [AlgebraicGeometry.IsFinite p] :
     AlgebraSheaf.IsFinite (pushforwardAlgebra p) :=
-  fun U hU => IsFinite.finite_app p U hU
+  fun U hU => AlgebraicGeometry.IsFinite.finite_app p U hU
 
 /-- An isomorphism of schemes over `T` induces an isomorphism of pushed-forward structure
 sheaves, in the opposite direction. -/
-public def pushforwardAlgebraIsoOfOverIso {T : Scheme.{u}} {V W : Over T} (e : V ≅ W) :
+public def pushforwardAlgebraIsoOfOverIso {T : AlgebraicGeometry.Scheme.{u}} {V W : Over T} (e : V ≅ W) :
     pushforwardAlgebra W.hom ≅ pushforwardAlgebra V.hom :=
   (pushforwardAlgebraFunctor T).mapIso e.op
 
@@ -131,30 +133,30 @@ public def pushforwardAlgebraIsoOfOverIso {T : Scheme.{u}} {V W : Over T} (e : V
 algebra of the base change.** For an affine morphism `p : W ⟶ T` and a cartesian square
 exhibiting `V ⟶ T'` as the base change of `p` along `g : T' ⟶ T`, the base-change comparison of
 Stacks 01SA is an isomorphism `g^*(p_* 𝒪_W) ≅ q_* 𝒪_V`. -/
-public def algebraPullback_pushforwardAlgebra_iso_of_isPullback {T T' W V : Scheme.{u}}
-    {p : W ⟶ T} {g : T' ⟶ T} {q : V ⟶ T'} {r : V ⟶ W} [IsAffineHom p]
+public def algebraPullback_pushforwardAlgebra_iso_of_isPullback {T T' W V : AlgebraicGeometry.Scheme.{u}}
+    {p : W ⟶ T} {g : T' ⟶ T} {q : V ⟶ T'} {r : V ⟶ W} [AlgebraicGeometry.IsAffineHom p]
     (h : IsPullback r q p g) :
     (algebraPullback g).obj (pushforwardAlgebra p) ≅ pushforwardAlgebra q :=
-  haveI : IsAffineHom (Over.mk p).hom := inferInstanceAs (IsAffineHom p)
+  haveI : AlgebraicGeometry.IsAffineHom (Over.mk p).hom := inferInstanceAs (AlgebraicGeometry.IsAffineHom p)
   (@asIso _ _ _ _ _ (Stacks.AlgebraPullbackQcoh.isIso_baseChangeAlgebraHom g (Over.mk p))) ≪≫
     pushforwardAlgebraIsoOfOverIso
       (Over.isoMk h.isoPullback h.isoPullback_hom_snd :
         (Over.mk q : Over T') ≅ (Over.pullback g).obj (Over.mk p))
 
 /-- An isomorphism in `Over T` has an invertible underlying morphism of schemes. -/
-private theorem isIso_left_of_overIso {T : Scheme.{u}} {V W : Over T} (e : V ≅ W) :
+private theorem isIso_left_of_overIso {T : AlgebraicGeometry.Scheme.{u}} {V W : Over T} (e : V ≅ W) :
     IsIso e.hom.left :=
   inferInstanceAs (IsIso ((Over.forget T).map e.hom))
 
 /-- Properness over a further base is insensitive to replacing a morphism by an isomorphic one
 over its target. -/
-public theorem isProper_comp_of_overIso {T W W' Z : Scheme.{u}} {p : W ⟶ T} {p' : W' ⟶ T}
-    (e : (Over.mk p : Over T) ≅ Over.mk p') (q : T ⟶ Z) (h : IsProper (p ≫ q)) :
-    IsProper (p' ≫ q) := by
+public theorem isProper_comp_of_overIso {T W W' Z : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ T} {p' : W' ⟶ T}
+    (e : (Over.mk p : Over T) ≅ Over.mk p') (q : T ⟶ Z) (h : AlgebraicGeometry.IsProper (p ≫ q)) :
+    AlgebraicGeometry.IsProper (p' ≫ q) := by
   have hw : e.inv.left ≫ p = p' := Over.w e.inv
   have hiso : IsIso e.inv.left := isIso_left_of_overIso e.symm
   rw [← hw, Category.assoc]
-  exact (MorphismProperty.cancel_left_of_respectsIso @IsProper e.inv.left (p ≫ q)).mpr h
+  exact (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsProper e.inv.left (p ≫ q)).mpr h
 
 /-! ### The input Grothendieck existence provides -/
 
@@ -178,16 +180,16 @@ The two properness clauses are stated through the relative spectrum; for a finit
 that is the same as properness of the support of the underlying coherent module over the base,
 which is how Stacks 088F states them. -/
 public def AdicFiniteAlgebraAlgebraization (A : Type u) [CommRing A] (I : Ideal A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) : Prop :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) : Prop :=
   ∀ (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
     (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n)),
     (∀ n, AlgebraSheaf.IsFinite (B n)) →
     (∀ n, Nonempty ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n)) →
-    IsProper (@relativeSpecToBase _ (B 0) (hqc 0) ≫
+    AlgebraicGeometry.IsProper (@relativeSpecToBase _ (B 0) (hqc 0) ≫
       pullback.snd f (adicThickeningι A I 0)) →
     ∃ (C : AlgebraSheaf X) (hC : AlgebraSheaf.IsQuasicoherent C),
       AlgebraSheaf.IsFinite C ∧
-        IsProper (@relativeSpecToBase _ C hC ≫ f) ∧
+        AlgebraicGeometry.IsProper (@relativeSpecToBase _ C hC ≫ f) ∧
           ∀ n, Nonempty ((algebraPullback (pullback.fst f (adicThickeningι A I n))).obj C ≅ B n)
 
 /-! ### Stacks 09ZT -/
@@ -213,20 +215,20 @@ is `AlgebraicGeometry.exists_finite_algebraization_of_adicFiniteSystem_holds`, w
 tag. -/
 public theorem exists_finite_algebraization_of_adicFiniteSystem
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (halg : AdicFiniteAlgebraAlgebraization A I f)
-    (Y : ℕ → Scheme.{u}) (y : ∀ n, Y n ⟶ adicBaseChange A I f n)
+    (Y : ℕ → AlgebraicGeometry.Scheme.{u}) (y : ∀ n, Y n ⟶ adicBaseChange A I f n)
     (t : ∀ n, Y n ⟶ Y (n + 1))
     (hcart : ∀ n, IsPullback (t n) (y n) (y (n + 1)) (adicBaseChangeSucc A I f n))
-    (hfin : ∀ n, IsFinite (y n))
-    (hproper : IsProper (y 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
-    ∃ (Z : Scheme.{u}) (a : Z ⟶ X), IsFinite a ∧ IsProper (a ≫ f) ∧
+    (hfin : ∀ n, AlgebraicGeometry.IsFinite (y n))
+    (hproper : AlgebraicGeometry.IsProper (y 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (a : Z ⟶ X), AlgebraicGeometry.IsFinite a ∧ AlgebraicGeometry.IsProper (a ≫ f) ∧
       ∃ k : ∀ n, Y n ⟶ Z,
         (∀ n, IsPullback (k n) (y n ≫ pullback.snd f (adicThickeningι A I n)) (a ≫ f)
           (adicThickeningι A I n)) ∧
         ∀ n, k n ≫ a = y n ≫ pullback.fst f (adicThickeningι A I n) := by
-  have hfin' : ∀ n, IsFinite (y n) := hfin
+  have hfin' : ∀ n, AlgebraicGeometry.IsFinite (y n) := hfin
   -- the system of pushforward algebras
   let B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n) := fun n => pushforwardAlgebra (y n)
   have hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n) := fun n =>
@@ -240,7 +242,7 @@ public theorem exists_finite_algebraization_of_adicFiniteSystem
     have := hfin' (n + 1)
     ⟨algebraPullback_pushforwardAlgebra_iso_of_isPullback (hcart n)⟩
   -- properness of the closed member, transported to its relative spectrum
-  have hB0 : IsProper (@relativeSpecToBase _ (B 0) (hqc 0) ≫
+  have hB0 : AlgebraicGeometry.IsProper (@relativeSpecToBase _ (B 0) (hqc 0) ≫
       pullback.snd f (adicThickeningι A I 0)) := by
     have := hfin' 0
     exact isProper_comp_of_overIso (relativeSpecPushforwardAlgebraIso (y 0))
@@ -286,7 +288,7 @@ and `AlgebraicGeometry.adicFiniteAlgebraization_holds` is `AdicFiniteAlgebraizat
 input discharged. -/
 public theorem adicFiniteAlgebraization_of_adicFiniteAlgebraAlgebraization
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    (halg : ∀ {P : Scheme.{u}} (fP : P ⟶ Spec (.of A)),
+    (halg : ∀ {P : AlgebraicGeometry.Scheme.{u}} (fP : P ⟶ AlgebraicGeometry.Spec (.of A)),
       AdicFiniteAlgebraAlgebraization A I fP) :
     AdicFiniteAlgebraization A I := by
   intro P fP hsep hft hqc Zn zToP tr htr hfinite hproper
@@ -301,3 +303,4 @@ public theorem adicFiniteAlgebraization_of_adicFiniteAlgebraAlgebraization
 end AlgebraicGeometry
 
 end
+end Stacks

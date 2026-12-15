@@ -32,11 +32,12 @@ algebras, and its underlying kernel is the ideal represented by the thickening.
 
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor
   pushforwardCommRingCompIso pushforwardCommRingFunctor_isEquivalence)
-open Deformation.RingThickening (PresheafTrivialSquareZeroEquiv)
+open _root_.Stacks.Deformation.RingThickening (PresheafTrivialSquareZeroEquiv)
 
 universe v u w v' u' w'
 
@@ -108,3 +109,4 @@ noncomputable def splittingFromTrivialization (i : RingedToposHom X Y)
     (A := ((pushforwardCommRingFunctor i.toToposHom).obj X.O).obj) split hs h_sq, rfl⟩
 
 end Deformation.ToposThickening
+end Stacks

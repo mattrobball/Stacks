@@ -173,7 +173,7 @@ theorem cycleClass_diagonal_eq_pushforward_one (hA : W.PoincareDuality) (hB : W.
 /-- For `Z` equidimensional of dimension `d`, the class of the closed subscheme `Z ⊆ Z` given
 by an isomorphism `φ : X ⟶ Z` is the fundamental class of `Z`. -/
 theorem closedSubschemeClass_of_isIso {X Z : (SmoothProjectiveScheme k).FullSubcategory} (φ : X ⟶ Z)
-    [IsIso φ.hom.left] {d : ℕ} (hZ : RelativeDimension Z.obj.hom d) :
+    [IsIso φ.hom.left] {d : ℕ} (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom d) :
     closedSubschemeClass Z.obj.hom φ.hom.left 0 = fundamentalClass Z := by
   funext e
   by_cases he : e = d

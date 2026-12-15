@@ -133,7 +133,7 @@ public theorem exists_iso_derivedSections_derivedCompletion_affine_unit :
       AlgebraicGeometry.RingedSite.isDerivedComplete_shiftFunctor_obj _ _ n hL⟩⟩
   have : P.IsStableUnderShift ℤ :=
     ⟨fun n => ⟨fun _ hL => isDerivedComplete_shift (𝓘.ideal U) hL n⟩⟩
-  exact ⟨_, ObjectProperty.unit_comp_isoReflectionMap_hom
+  exact ⟨_, CategoryTheory.ObjectProperty.unit_comp_isoReflectionMap_hom
     (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (opensRingedSite X.sheaf)
       (idealSheafSiteSubmodule 𝓘)) P
     (AlgebraicGeometry.RingedSite.derivedCompletionAdjunction (opensRingedSite X.sheaf)

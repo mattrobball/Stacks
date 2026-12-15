@@ -37,42 +37,45 @@ assembly consumes.
 * [Stacks Project, Tag 0DWG](https://stacks.math.columbia.edu/tag/0DWG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveLineCriterion
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **A scheme smooth over a field is Gorenstein**: it is regular ([Stacks, Tag 056S]) and a
 regular scheme is Gorenstein ([Stacks, Tag 0DWG]). -/
-theorem isGorenstein_of_smooth [Smooth f] : IsGorenstein X :=
+theorem isGorenstein_of_smooth [AlgebraicGeometry.Smooth f] : IsGorenstein X :=
   isGorenstein_of_isRegular X (isRegular_of_smooth_over_field f)
 
 /-- A proper smooth scheme over `k` with `H⁰(X, 𝒪_X) = k` is geometrically irreducible and
 geometrically integral. -/
-private theorem geometricallyIrreducible_and_integral_of_smooth_of_isIso [IsProper f] [Smooth f]
-    [h : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
-    GeometricallyIrreducible f ∧ GeometricallyIntegral f :=
+private theorem geometricallyIrreducible_and_integral_of_smooth_of_isIso [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    [h : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    AlgebraicGeometry.GeometricallyIrreducible f ∧ AlgebraicGeometry.GeometricallyIntegral f :=
   have tfae := isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
     (isGeometricallyNormal_of_smooth f)
   ⟨(tfae.out 1 3).mp h, (tfae.out 1 4).mp h⟩
 
 /-- **A proper smooth scheme over `k` with `H⁰(X, 𝒪_X) = k` is geometrically irreducible**
 ([Stacks, Tag 0FD3]). -/
-theorem geometricallyIrreducible_of_smooth_of_isIso [IsProper f] [Smooth f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] : GeometricallyIrreducible f :=
+theorem geometricallyIrreducible_of_smooth_of_isIso [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] : AlgebraicGeometry.GeometricallyIrreducible f :=
   (geometricallyIrreducible_and_integral_of_smooth_of_isIso f).1
 
 /-- **A proper smooth scheme over `k` with `H⁰(X, 𝒪_X) = k` is geometrically integral**
 ([Stacks, Tag 0FD3]). -/
-theorem geometricallyIntegral_of_smooth_of_isIso [IsProper f] [Smooth f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] : GeometricallyIntegral f :=
+theorem geometricallyIntegral_of_smooth_of_isIso [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] : AlgebraicGeometry.GeometricallyIntegral f :=
   (geometricallyIrreducible_and_integral_of_smooth_of_isIso f).2
 
 end AlgebraicGeometry.ProjectiveLineCriterion
 
 end
+end Stacks

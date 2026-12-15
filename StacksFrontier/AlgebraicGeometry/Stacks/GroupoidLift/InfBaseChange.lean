@@ -15,6 +15,7 @@ with precomposition (`AlgebraicGeometry.Stack.GroupoidLift.derBC_precomp`), so f
 carries the kernel along.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -135,3 +136,4 @@ theorem K2BC_bijective {w₂ : P →ₐ[A'] Y.obj} (hw : φ.bot.hom.hom.comp w =
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

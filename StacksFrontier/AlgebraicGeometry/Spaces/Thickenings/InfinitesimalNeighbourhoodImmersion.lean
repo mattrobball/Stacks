@@ -207,42 +207,42 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A power of a quasi-coherent sheaf of ideals is quasi-coherent -/
 
 section Power
 
-variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **The structure sheaf of an algebraic space is quasi-coherent.** -/
-theorem isQuasicoherentOnSite_unitModule :
-    (unitModule B S hS hF).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_of_isCartesianOnAffineCharts _ isCartesianOnAffineCharts_unit
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_unitModule :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.unitModule B S hS hF)) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts _ Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_unit
 
 /-- **A power of a quasi-coherent sheaf of ideals on an algebraic space is quasi-coherent.**
 This is `AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowSubmodule` at the structure sheaf
 read as a module over itself, where `𝓘 ^ n 𝒪_F` is the sheaf of ideals `𝓘 ^ n`. -/
-theorem isQuasicoherentOnSite_idealPowSubmodule_unit (I : IdealSheaves B S hS F hF)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (n : ℕ) :
-    (idealPowSubmodule I n (unitModule B S hS hF)).toSheafOfModules.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_idealPowSubmodule B S hS F hF I (unitModule B S hS hF)
-    (isQuasicoherentOnSite_unitModule B S hS F hF) hI n
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowSubmodule_unit (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF)
+    (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (n : ℕ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n (Stacks.AlgebraicGeometry.Space.unitModule B S hS hF)).toSheafOfModules) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowSubmodule B S hS F hF I (Stacks.AlgebraicGeometry.Space.unitModule B S hS hF)
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_unitModule B S hS F hF) hI n
 
 /-- **`𝓘 ^ n 𝒪_F` is `𝓘 ^ n`.** The two spellings of the power of a sheaf of ideals — as the
 product of `𝓘 ^ n` with the structure sheaf read as a module over itself, and as the sheaf of
 ideals `Stacks.Sites.idealPow` — agree. -/
-theorem idealPowSubmodule_unit_eq_idealPow (I : IdealSheaves B S hS F hF) (n : ℕ) :
-    idealPowSubmodule I n (unitModule B S hS hF)
-      = Stacks.Sites.idealPow (O := siteStructure B S hS F hF) I n :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_unit_eq_idealPow (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n (Stacks.AlgebraicGeometry.Space.unitModule B S hS hF)
+      = Stacks.Sites.idealPow (O := Stacks.AlgebraicGeometry.Space.siteStructure B S hS F hF) I n :=
   Stacks.Sites.idealPowSmul_top_unit I n
 
 /-- A positive power of a sheaf of ideals is contained in it. -/
-theorem idealPowSubmodule_unit_succ_le_self (I : IdealSheaves B S hS F hF) (n : ℕ) :
-    idealPowSubmodule I (n + 1) (unitModule B S hS hF) ≤ I := by
-  refine le_trans (idealPowSubmodule_antitone I (unitModule B S hS hF)
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_unit_succ_le_self (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I (n + 1) (Stacks.AlgebraicGeometry.Space.unitModule B S hS hF) ≤ I := by
+  refine le_trans (Stacks.AlgebraicGeometry.Space.idealPowSubmodule_antitone I (Stacks.AlgebraicGeometry.Space.unitModule B S hS hF)
     (Nat.succ_le_succ (Nat.zero_le n))) ?_
-  rw [idealPowSubmodule_one]
+  rw [Stacks.AlgebraicGeometry.Space.idealPowSubmodule_one]
   exact Stacks.Sites.idealSmul_top_unit_le I
 
 end Power
@@ -251,46 +251,46 @@ end Power
 
 section Neighbourhood
 
-variable (X : AlgebraicSpaces B S hS)
+variable (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- The defining ideal sheaf of a closed subspace, read as a sheaf of ideals on the small étale
 ringed site of the ambient algebraic space. -/
-def definingIdeals (Z : ClosedSubspaces B S hS X.obj) : IdealSheaves B S hS X.obj X.property :=
-  definingIdealSheaf B S hS X Z
+def _root_.Stacks.AlgebraicGeometry.Space.definingIdeals (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property :=
+  Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z
 
 /-- The sections of the defining ideal sheaf over an étale chart are the defining ideal at that
 chart. -/
-theorem definingIdeals_obj (Z : ClosedSubspaces B S hS X.obj)
-    (V : (SmallEtale B S hS X.obj)ᵒᵖ) :
-    (definingIdeals B S hS X Z).obj V = definingIdealAt B S hS X Z V :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdeals_obj (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z).obj V = Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z V :=
   rfl
 
 /-- The defining ideal sheaf of a closed subspace is quasi-coherent. -/
-theorem isQuasicoherentOnSite_definingIdeals (Z : ClosedSubspaces B S hS X.obj) :
-    (definingIdeals B S hS X Z).toSheafOfModules.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_definingIdealSheaf B S hS X Z
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_definingIdeals (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z).toSheafOfModules) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_definingIdealSheaf B S hS X Z
 
 /-- **Stacks 03MB, surjectivity**, in the spelling of
 `AlgebraicGeometry.Space.IdealSheaves`: every quasi-coherent sheaf of ideals of `𝒪_X` is the
 defining ideal sheaf of a closed subspace of `X`. -/
-theorem exists_definingIdeals_eq (N : IdealSheaves B S hS X.obj X.property)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite) :
-    ∃ Z : ClosedSubspaces B S hS X.obj, definingIdeals B S hS X Z = N := by
-  obtain ⟨Z, hZ⟩ := exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B S hS X N hN
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_definingIdeals_eq (N : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules)) :
+    ∃ Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj, Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z = N := by
+  obtain ⟨Z, hZ⟩ := Stacks.AlgebraicGeometry.Space.exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B S hS X N hN
   exact ⟨Z, hZ⟩
 
 /-- A closed subspace is contained in another if its defining ideal sheaf contains that of the
 other. -/
-private theorem le_of_definingIdeals_le (Z W : ClosedSubspaces B S hS X.obj)
-    (h : definingIdeals B S hS X W ≤ definingIdeals B S hS X Z) : Z.val ≤ W.val :=
-  le_of_forall_definingIdealAt_le B S hS X Z W fun V _ =>
+private theorem _root_.Stacks.AlgebraicGeometry.Space.le_of_definingIdeals_le (Z W : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (h : Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X W ≤ Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) : Z.val ≤ W.val :=
+  Stacks.AlgebraicGeometry.Space.le_of_forall_definingIdealAt_le B S hS X Z W fun V _ =>
     _root_.SheafOfModules.Submodule.le_iff.1 h (op V)
 
 /-- A closed subspace is determined by its defining ideal sheaf. -/
-theorem eq_of_definingIdeals_eq (Z W : ClosedSubspaces B S hS X.obj)
-    (h : definingIdeals B S hS X Z = definingIdeals B S hS X W) : Z = W :=
-  Subtype.ext (le_antisymm (le_of_definingIdeals_le B S hS X Z W h.ge)
-    (le_of_definingIdeals_le B S hS X W Z h.le))
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_definingIdeals_eq (Z W : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (h : Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z = Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X W) : Z = W :=
+  Subtype.ext (le_antisymm (Stacks.AlgebraicGeometry.Space.le_of_definingIdeals_le B S hS X Z W h.ge)
+    (Stacks.AlgebraicGeometry.Space.le_of_definingIdeals_le B S hS X W Z h.le))
 
 /-- **The `n`th order neighbourhood of a closed subspace.** The closed subspace of `X` whose
 defining ideal sheaf is the `(n + 1)`st power of that of `Z`. It exists because that power is a
@@ -302,94 +302,94 @@ Stacks 03MB. -/
   ega "IV 19.4.6" "more general",
   sga "2 XI 3.18" "more general",
   sga "7 IX 5.1" "more general"]
-def nthOrderNeighbourhood (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    ClosedSubspaces B S hS X.obj :=
-  (exists_definingIdeals_eq B S hS X
-    (idealPowSubmodule (definingIdeals B S hS X Z) (n + 1) (unitModule B S hS X.property))
-    (isQuasicoherentOnSite_idealPowSubmodule_unit B S hS X.obj X.property
-      (definingIdeals B S hS X Z) (isQuasicoherentOnSite_definingIdeals B S hS X Z)
+def _root_.Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj :=
+  (Stacks.AlgebraicGeometry.Space.exists_definingIdeals_eq B S hS X
+    (Stacks.AlgebraicGeometry.Space.idealPowSubmodule (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (n + 1) (Stacks.AlgebraicGeometry.Space.unitModule B S hS X.property))
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowSubmodule_unit B S hS X.obj X.property
+      (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_definingIdeals B S hS X Z)
       (n + 1))).choose
 
 /-- **The defining ideal sheaf of the `n`th order neighbourhood is `𝓘 ^ (n + 1)`.** This is the
 defining property of the neighbourhood. -/
-theorem definingIdeals_nthOrderNeighbourhood (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    definingIdeals B S hS X (nthOrderNeighbourhood B S hS X Z n) =
-      idealPowSubmodule (definingIdeals B S hS X Z) (n + 1) (unitModule B S hS X.property) :=
-  (exists_definingIdeals_eq B S hS X
-    (idealPowSubmodule (definingIdeals B S hS X Z) (n + 1) (unitModule B S hS X.property))
-    (isQuasicoherentOnSite_idealPowSubmodule_unit B S hS X.obj X.property
-      (definingIdeals B S hS X Z) (isQuasicoherentOnSite_definingIdeals B S hS X Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n) =
+      Stacks.AlgebraicGeometry.Space.idealPowSubmodule (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (n + 1) (Stacks.AlgebraicGeometry.Space.unitModule B S hS X.property) :=
+  (Stacks.AlgebraicGeometry.Space.exists_definingIdeals_eq B S hS X
+    (Stacks.AlgebraicGeometry.Space.idealPowSubmodule (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (n + 1) (Stacks.AlgebraicGeometry.Space.unitModule B S hS X.property))
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowSubmodule_unit B S hS X.obj X.property
+      (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_definingIdeals B S hS X Z)
       (n + 1))).choose_spec
 
 /-- **The defining ideal sheaf of the `n`th order neighbourhood is the `(n + 1)`st power of
 that of `Z`**, read as a power of sheaves of ideals. -/
-theorem definingIdeals_nthOrderNeighbourhood_eq_idealPow (Z : ClosedSubspaces B S hS X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood_eq_idealPow (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
     (n : ℕ) :
-    definingIdeals B S hS X (nthOrderNeighbourhood B S hS X Z n) =
-      Stacks.Sites.idealPow (O := siteStructure B S hS X.obj X.property)
-        (definingIdeals B S hS X Z) (n + 1) :=
-  (definingIdeals_nthOrderNeighbourhood B S hS X Z n).trans
-    (idealPowSubmodule_unit_eq_idealPow B S hS X.obj X.property (definingIdeals B S hS X Z) (n + 1))
+    Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n) =
+      Stacks.Sites.idealPow (O := Stacks.AlgebraicGeometry.Space.siteStructure B S hS X.obj X.property)
+        (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (n + 1) :=
+  (Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood B S hS X Z n).trans
+    (Stacks.AlgebraicGeometry.Space.idealPowSubmodule_unit_eq_idealPow B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (n + 1))
 
 /-- **The `n`th order neighbourhood is the unique closed subspace cut out by `𝓘 ^ (n + 1)`.**
 The choice made in `AlgebraicGeometry.Space.nthOrderNeighbourhood` is therefore harmless. -/
-theorem nthOrderNeighbourhood_unique (Z W : ClosedSubspaces B S hS X.obj) (n : ℕ)
-    (h : definingIdeals B S hS X W =
-      idealPowSubmodule (definingIdeals B S hS X Z) (n + 1) (unitModule B S hS X.property)) :
-    W = nthOrderNeighbourhood B S hS X Z n :=
-  eq_of_definingIdeals_eq B S hS X W (nthOrderNeighbourhood B S hS X Z n)
-    (h.trans (definingIdeals_nthOrderNeighbourhood B S hS X Z n).symm)
+theorem _root_.Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood_unique (Z W : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ)
+    (h : Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X W =
+      Stacks.AlgebraicGeometry.Space.idealPowSubmodule (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (n + 1) (Stacks.AlgebraicGeometry.Space.unitModule B S hS X.property)) :
+    W = Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n :=
+  Stacks.AlgebraicGeometry.Space.eq_of_definingIdeals_eq B S hS X W (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)
+    (h.trans (Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood B S hS X Z n).symm)
 
 /-- **A closed subspace is contained in each of its neighbourhoods.** A positive power of a
 sheaf of ideals is contained in it, and the correspondence of Stacks 03MB reverses
 inclusions. -/
-theorem le_nthOrderNeighbourhood (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    Z.val ≤ (nthOrderNeighbourhood B S hS X Z n).val := by
-  refine le_of_definingIdeals_le B S hS X Z (nthOrderNeighbourhood B S hS X Z n) ?_
-  rw [definingIdeals_nthOrderNeighbourhood]
-  exact idealPowSubmodule_unit_succ_le_self B S hS X.obj X.property (definingIdeals B S hS X Z) n
+theorem _root_.Stacks.AlgebraicGeometry.Space.le_nthOrderNeighbourhood (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Z.val ≤ (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val := by
+  refine Stacks.AlgebraicGeometry.Space.le_of_definingIdeals_le B S hS X Z (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n) ?_
+  rw [Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood]
+  exact Stacks.AlgebraicGeometry.Space.idealPowSubmodule_unit_succ_le_self B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) n
 
 /-- The defining ideal sheaf of a closed subspace is cartesian on affine charts, read as a
 sheaf of ideals on the small étale ringed site. -/
-theorem isCartesianOnAffineCharts_definingIdeals (Z : ClosedSubspaces B S hS X.obj) :
-    IsCartesianOnAffineCharts (definingIdeals B S hS X Z).toSheafOfModules :=
-  definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_definingIdeals (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z).toSheafOfModules :=
+  Stacks.AlgebraicGeometry.Space.definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z
 
 /-- **The defining ideal of the `n`th order neighbourhood on an affine étale chart is the
 `(n + 1)`st power of the defining ideal of `Z` there.** This is the source's description of
 `Z_n` as the closed subspace cut out by `𝓘 ^ (n + 1)`, read chart by chart; it is the form in
 which the universal property of Stacks 05ZW reads the neighbourhood. -/
-theorem definingIdealAt_nthOrderNeighbourhood_of_isAffine (Z : ClosedSubspaces B S hS X.obj)
-    (n : ℕ) (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V)) :
-    definingIdealAt B S hS X (nthOrderNeighbourhood B S hS X Z n) (op V) =
-      definingIdealAt B S hS X Z (op V) ^ (n + 1) := by
-  have h1 : (definingIdeals B S hS X (nthOrderNeighbourhood B S hS X Z n)).obj (op V) =
-      (idealPowSubmodule (definingIdeals B S hS X Z) (n + 1)
-        (unitModule B S hS X.property)).obj (op V) :=
-    congrArg (fun K : IdealSheaves B S hS X.obj X.property => K.obj (op V))
-      (definingIdeals_nthOrderNeighbourhood B S hS X Z n)
-  have h2 := chartSubmodule_idealPowSubmodule_eq_of_isAffine B S hS X.obj X.property
-    (definingIdeals B S hS X Z) (unitModule B S hS X.property) isCartesianOnAffineCharts_unit
-    (isCartesianOnAffineCharts_definingIdeals B S hS X Z) (n + 1) hV
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdealAt_nthOrderNeighbourhood_of_isAffine (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (n : ℕ) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (hV : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V)) :
+    Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n) (op V) =
+      Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z (op V) ^ (n + 1) := by
+  have h1 : (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)).obj (op V) =
+      (Stacks.AlgebraicGeometry.Space.idealPowSubmodule (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (n + 1)
+        (Stacks.AlgebraicGeometry.Space.unitModule B S hS X.property)).obj (op V) :=
+    congrArg (fun K : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property => K.obj (op V))
+      (Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood B S hS X Z n)
+  have h2 := Stacks.AlgebraicGeometry.Space.chartSubmodule_idealPowSubmodule_eq_of_isAffine B S hS X.obj X.property
+    (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (Stacks.AlgebraicGeometry.Space.unitModule B S hS X.property) Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_unit
+    (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_definingIdeals B S hS X Z) (n + 1) hV
   have h3 := Stacks.Sites.ideal_smul_top
-    (chartSectionIdeal B S hS X.obj X.property (definingIdeals B S hS X Z) V ^ (n + 1))
+    (Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) V ^ (n + 1))
   exact h1.trans (h2.trans h3)
 
 /-- **The neighbourhoods of a closed subspace grow with their order.** A higher power of the
 sheaf of ideals is smaller, so it cuts out a larger closed subspace. -/
-theorem nthOrderNeighbourhood_mono (Z : ClosedSubspaces B S hS X.obj) {m n : ℕ} (h : m ≤ n) :
-    (nthOrderNeighbourhood B S hS X Z m).val ≤ (nthOrderNeighbourhood B S hS X Z n).val := by
-  refine le_of_definingIdeals_le B S hS X (nthOrderNeighbourhood B S hS X Z m)
-    (nthOrderNeighbourhood B S hS X Z n) ?_
-  rw [definingIdeals_nthOrderNeighbourhood, definingIdeals_nthOrderNeighbourhood]
-  exact idealPowSubmodule_antitone (definingIdeals B S hS X Z) (unitModule B S hS X.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood_mono (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) {m n : ℕ} (h : m ≤ n) :
+    (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z m).val ≤ (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val := by
+  refine Stacks.AlgebraicGeometry.Space.le_of_definingIdeals_le B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z m)
+    (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n) ?_
+  rw [Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood, Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood]
+  exact Stacks.AlgebraicGeometry.Space.idealPowSubmodule_antitone (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS X Z) (Stacks.AlgebraicGeometry.Space.unitModule B S hS X.property)
     (Nat.succ_le_succ h)
 
 /-! ### The order of the neighbourhood -/
 
 /-- The extension of an ideal along a ring homomorphism has vanishing `m`th power as soon as the
 `m`th power of the ideal is carried into the kernel. -/
-private theorem map_pow_eq_bot_of_le_ker {R A : Type*} [CommSemiring R] [CommSemiring A]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.map_pow_eq_bot_of_le_ker {R A : Type*} [CommSemiring R] [CommSemiring A]
     (φ : R →+* A) {I K : Ideal R} {m : ℕ} (hIK : I ^ m = K) (hK : K ≤ RingHom.ker φ) :
     Ideal.map φ I ^ m = ⊥ := by
   rw [← Ideal.map_pow, hIK]
@@ -398,57 +398,57 @@ private theorem map_pow_eq_bot_of_le_ker {R A : Type*} [CommSemiring R] [CommSem
 
 /-- The closed immersion of the `n`th order neighbourhood of a closed subspace into the ambient
 algebraic space, read as a morphism of algebraic spaces over `S`. -/
-abbrev nthOrderNeighbourhoodInclusion (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n) ⟶ X :=
-  ObjectProperty.homMk (nthOrderNeighbourhood B S hS X Z n).val.ι
+abbrev _root_.Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhoodInclusion (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n) ⟶ X :=
+  ObjectProperty.homMk (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι
 
 /-- **A chart on which the defining ideal of `Z` is the unit ideal is one on which the defining
 ideal of its `n`th order neighbourhood is too.** On an affine chart the second ideal is the
 `(n + 1)`st power of the first, and a power of the unit ideal is the unit ideal; the unit locus
 is detected on affine charts. -/
-theorem idealUnitLocus_definingIdealSheaf_subset_nthOrderNeighbourhood
-    (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    idealUnitLocus B S hS X (definingIdealSheaf B S hS X Z) ⊆
-      idealUnitLocus B S hS X
-        (definingIdealSheaf B S hS X (nthOrderNeighbourhood B S hS X Z n)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealUnitLocus_definingIdealSheaf_subset_nthOrderNeighbourhood
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS X (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) ⊆
+      Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS X
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)) := by
   intro x hx
   obtain ⟨V, hVaff, hVtop, hxV⟩ :=
-    exists_affine_chart_obj_eq_top_of_mem_idealUnitLocus B S hS X
-      (definingIdealSheaf B S hS X Z) hx
-  have hV : IsAffine (chartScheme V) := hVaff
-  refine (mem_idealUnitLocus_iff B S hS X _ x).2 ⟨V, ?_, hxV⟩
-  change definingIdealAt B S hS X (nthOrderNeighbourhood B S hS X Z n) (op V) = ⊤
-  rw [definingIdealAt_nthOrderNeighbourhood_of_isAffine B S hS X Z n V hV,
-    show definingIdealAt B S hS X Z (op V) = ⊤ from hVtop]
+    Stacks.AlgebraicGeometry.Space.exists_affine_chart_obj_eq_top_of_mem_idealUnitLocus B S hS X
+      (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) hx
+  have hV : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V) := hVaff
+  refine (Stacks.AlgebraicGeometry.Space.mem_idealUnitLocus_iff B S hS X _ x).2 ⟨V, ?_, hxV⟩
+  change Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n) (op V) = ⊤
+  rw [Stacks.AlgebraicGeometry.Space.definingIdealAt_nthOrderNeighbourhood_of_isAffine B S hS X Z n V hV,
+    show Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z (op V) = ⊤ from hVtop]
   exact Ideal.top_pow _ _
 
 /-- **A closed subspace carries every point of its `n`th order neighbourhood.** The point set of
 a closed subspace is the zero locus of its defining ideal sheaf, and the unit locus of the
 defining ideal of `Z` is contained in that of its neighbourhood. -/
-theorem range_pointsMap_ι_nthOrderNeighbourhood_subset (Z : ClosedSubspaces B S hS X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_nthOrderNeighbourhood_subset (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
     (n : ℕ) :
-    Set.range (pointsMap B S hS (nthOrderNeighbourhood B S hS X Z n).val.toFunctor
-        (nthOrderNeighbourhood B S hS X Z n).val.ι) ⊆
-      Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι) := by
-  rw [range_pointsMap_ι_eq_idealZeroLocus, range_pointsMap_ι_eq_idealZeroLocus]
+    Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.toFunctor
+        (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι) ⊆
+      Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.val.toFunctor Z.val.ι) := by
+  rw [Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_eq_idealZeroLocus, Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_eq_idealZeroLocus]
   exact Set.compl_subset_compl.2
-    (idealUnitLocus_definingIdealSheaf_subset_nthOrderNeighbourhood B S hS X Z n)
+    (Stacks.AlgebraicGeometry.Space.idealUnitLocus_definingIdealSheaf_subset_nthOrderNeighbourhood B S hS X Z n)
 
 /-- **A closed subspace is a thickening of each of its neighbourhoods.** The inverse image of
 `Z` along the inclusion of `Z_n` is a closed subspace of `Z_n`, and it is surjective on points
 because `Z` already carries every point of `Z_n` and the inverse image is the fibre product. -/
-theorem isThickening_preimage_nthOrderNeighbourhood (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    IsThickening B S hS
-        (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n))
-      (Z.val.preimage (nthOrderNeighbourhood B S hS X Z n).val.ι) := by
-  refine ⟨isClosedSubspace_preimage B S hS (nthOrderNeighbourhood B S hS X Z n).val.ι Z.val
+theorem _root_.Stacks.AlgebraicGeometry.Space.isThickening_preimage_nthOrderNeighbourhood (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.IsThickening B S hS
+        (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n))
+      (Z.val.preimage (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι) := by
+  refine ⟨Stacks.AlgebraicGeometry.Space.isClosedSubspace_preimage B S hS (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι Z.val
       X.property
-    (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n)).property Z.property,
+    (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)).property Z.property,
         fun y => ?_⟩
-  obtain ⟨z, hz⟩ := range_pointsMap_ι_nthOrderNeighbourhood_subset B S hS X Z n
+  obtain ⟨z, hz⟩ := Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_nthOrderNeighbourhood_subset B S hS X Z n
     (Set.mem_range_self y)
-  obtain ⟨w, -, hw⟩ := exists_points_of_isPullback B S hS
-    (Subfunctor.isPullback_preimage (nthOrderNeighbourhood B S hS X Z n).val.ι Z.val) z y hz
+  obtain ⟨w, -, hw⟩ := Stacks.AlgebraicGeometry.Space.exists_points_of_isPullback B S hS
+    (Stacks.CategoryTheory.Subfunctor.isPullback_preimage (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι Z.val) z y hz
   exact ⟨w, hw⟩
 
 /-- **The defining ideal of `Z` inside its `n`th order neighbourhood has vanishing `(n + 1)`st
@@ -458,65 +458,65 @@ of a defining ideal descends from a covering family. On such a chart the definin
 inverse image of `Z` is the extension of the defining ideal of `Z` at the affine chart of `X`
 below, so its `(n + 1)`st power is the extension of the defining ideal of `Z_n` there, and that
 is killed by pullback of regular functions along a morphism factoring through `Z_n`. -/
-theorem definingIdealAt_pow_succ_preimage_nthOrderNeighbourhood_eq_bot
-    (Z : ClosedSubspaces B S hS X.obj) (n : ℕ)
-    (U : SmallEtale B S hS
-      (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n)).obj) :
-    definingIdealAt B S hS
-        (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n))
-        (⟨Z.val.preimage (nthOrderNeighbourhood B S hS X Z n).val.ι,
-          (isThickening_preimage_nthOrderNeighbourhood B S hS X Z n).1⟩ :
-          ClosedSubspaces B S hS
-            (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n)).obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdealAt_pow_succ_preimage_nthOrderNeighbourhood_eq_bot
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)).obj) :
+    Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS
+        (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n))
+        (⟨Z.val.preimage (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι,
+          (Stacks.AlgebraicGeometry.Space.isThickening_preimage_nthOrderNeighbourhood B S hS X Z n).1⟩ :
+          Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS
+            (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)).obj)
         (op U) ^ (n + 1) = ⊥ := by
   obtain ⟨J, W, a, d, hdU, hWaff, hVaff, hcov⟩ :=
-    exists_affine_chartDiagram_ofArrows B S hS
-      (nthOrderNeighbourhoodInclusion B S hS X Z n) U
-  refine definingIdealAt_pow_eq_bot_of_ofArrows B S hS _ _ n U W a hcov fun i => ?_
-  have hVa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
-  have hUa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
+    Stacks.AlgebraicGeometry.Space.exists_affine_chartDiagram_ofArrows B S hS
+      (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhoodInclusion B S hS X Z n) U
+  refine Stacks.AlgebraicGeometry.Space.definingIdealAt_pow_eq_bot_of_ofArrows B S hS _ _ n U W a hcov fun i => ?_
+  have hVa : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
+  have hUa : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
     rw [hdU i]; exact hWaff i
-  have hkey := definingIdealAt_preimage_eq_map B S hS
-    (nthOrderNeighbourhoodInclusion B S hS X Z n) Z (d i).V (d i).U (d i).g (d i).comm.symm
-  rw [← hdU i, show (⟨Z.val.preimage (nthOrderNeighbourhood B S hS X Z n).val.ι,
-        (isThickening_preimage_nthOrderNeighbourhood B S hS X Z n).1⟩ :
-        ClosedSubspaces B S hS
-          (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n)).obj) =
-      ⟨Z.val.preimage (nthOrderNeighbourhoodInclusion B S hS X Z n).hom,
-        isClosedSubspace_preimage B S hS
-          (nthOrderNeighbourhoodInclusion B S hS X Z n).hom Z.val X.property
-          (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n)).property
+  have hkey := Stacks.AlgebraicGeometry.Space.definingIdealAt_preimage_eq_map B S hS
+    (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhoodInclusion B S hS X Z n) Z (d i).V (d i).U (d i).g (d i).comm.symm
+  rw [← hdU i, show (⟨Z.val.preimage (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι,
+        (Stacks.AlgebraicGeometry.Space.isThickening_preimage_nthOrderNeighbourhood B S hS X Z n).1⟩ :
+        Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS
+          (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)).obj) =
+      ⟨Z.val.preimage (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhoodInclusion B S hS X Z n).hom,
+        Stacks.AlgebraicGeometry.Space.isClosedSubspace_preimage B S hS
+          (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhoodInclusion B S hS X Z n).hom Z.val X.property
+          (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)).property
           Z.property⟩ from rfl,
     hkey]
-  have hle := definingIdealAt_le_ker_of_comp_eq B S hS X
-    (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n))
-    (nthOrderNeighbourhood B S hS X Z n)
-    (nthOrderNeighbourhoodInclusion B S hS X Z n) (𝟙 _) (Category.id_comp _)
+  have hle := Stacks.AlgebraicGeometry.Space.definingIdealAt_le_ker_of_comp_eq B S hS X
+    (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n))
+    (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n)
+    (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhoodInclusion B S hS X Z n) (𝟙 _) (Category.id_comp _)
     (d i).V (d i).g (d i).U.obj.hom (d i).comm.symm
   rw [Scheme.Γ_map_op] at hle
-  exact map_pow_eq_bot_of_le_ker ((BigFppfOver.toScheme B S hS).map (d i).g).appTop.hom
-    (definingIdealAt_nthOrderNeighbourhood_of_isAffine B S hS X Z n (d i).V hVa).symm hle
+  exact Stacks.AlgebraicGeometry.Space.map_pow_eq_bot_of_le_ker ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (d i).g).appTop.hom
+    (Stacks.AlgebraicGeometry.Space.definingIdealAt_nthOrderNeighbourhood_of_isAffine B S hS X Z n (d i).V hVa).symm hle
 
 /-- **The inverse image of `Z` in its `n`th order neighbourhood is an `n`th order
 thickening.** This is `AlgebraicGeometry.Space.isNthOrderThickening_nthOrderNeighbourhood` with
 `Z` read inside `Z_n` as the inverse image `Z ×_X Z_n` of
 `CategoryTheory.Subfunctor.preimage`, the spelling in which the base change of a thickening,
 Stacks 09ZX, is stated. -/
-theorem isNthOrderThickening_preimage_nthOrderNeighbourhood
-    (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    IsNthOrderThickening B S hS n
-        (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n))
-      (Z.val.preimage (nthOrderNeighbourhood B S hS X Z n).val.ι) :=
-  ⟨isThickening_preimage_nthOrderNeighbourhood B S hS X Z n,
-    definingIdealAt_pow_succ_preimage_nthOrderNeighbourhood_eq_bot B S hS X Z n⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isNthOrderThickening_preimage_nthOrderNeighbourhood
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.IsNthOrderThickening B S hS n
+        (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n))
+      (Z.val.preimage (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isThickening_preimage_nthOrderNeighbourhood B S hS X Z n,
+    Stacks.AlgebraicGeometry.Space.definingIdealAt_pow_succ_preimage_nthOrderNeighbourhood_eq_bot B S hS X Z n⟩
 
 /-- **`Z` read inside its `n`th order neighbourhood.** The image of `Z` under the inclusion
 `Z ⟶ Z_n` furnished by `AlgebraicGeometry.Space.le_nthOrderNeighbourhood` is the inverse image
 of `Z` along the closed immersion of `Z_n`: a section of `Z_n` comes from `Z` exactly when it
 lies in `Z`. -/
-theorem range_homOfLe_le_nthOrderNeighbourhood (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    Subfunctor.range (Subfunctor.homOfLe (le_nthOrderNeighbourhood B S hS X Z n)) =
-      Z.val.preimage (nthOrderNeighbourhood B S hS X Z n).val.ι := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_homOfLe_le_nthOrderNeighbourhood (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Subfunctor.range (Subfunctor.homOfLe (Stacks.AlgebraicGeometry.Space.le_nthOrderNeighbourhood B S hS X Z n)) =
+      Z.val.preimage (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n).val.ι := by
   refine Subfunctor.ext (funext fun T => Set.ext fun x => ?_)
   constructor
   · rintro ⟨z, rfl⟩
@@ -531,12 +531,12 @@ vanishing `(n + 1)`st power.
 
 The subspace of `Z_n` is the image of `Z` under the inclusion `Z ⟶ Z_n` of
 `AlgebraicGeometry.Space.le_nthOrderNeighbourhood`, that is, `Z` itself read inside `Z_n`. -/
-theorem isNthOrderThickening_nthOrderNeighbourhood (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    IsNthOrderThickening B S hS n
-        (closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n))
-      (Subfunctor.range (Subfunctor.homOfLe (le_nthOrderNeighbourhood B S hS X Z n))) := by
-  rw [range_homOfLe_le_nthOrderNeighbourhood]
-  exact isNthOrderThickening_preimage_nthOrderNeighbourhood B S hS X Z n
+theorem _root_.Stacks.AlgebraicGeometry.Space.isNthOrderThickening_nthOrderNeighbourhood (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.IsNthOrderThickening B S hS n
+        (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS X (Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS X Z n))
+      (Subfunctor.range (Subfunctor.homOfLe (Stacks.AlgebraicGeometry.Space.le_nthOrderNeighbourhood B S hS X Z n))) := by
+  rw [Stacks.AlgebraicGeometry.Space.range_homOfLe_le_nthOrderNeighbourhood]
+  exact Stacks.AlgebraicGeometry.Space.isNthOrderThickening_preimage_nthOrderNeighbourhood B S hS X Z n
 
 end Neighbourhood
 
@@ -544,37 +544,37 @@ end Neighbourhood
 
 section Immersion
 
-variable {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {Y X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The image of an immersion is a locally closed set of points, so the complement of its
 boundary is an open subspace. -/
-theorem isOpenSubspace_immersionBoundaryComplement (hX : IsAlgebraicSpace B S hS X)
-    (i : Y ⟶ X) (hi : IsImmersion B S hS i) :
-    IsOpenSubspace B S hS
-      (boundaryComplement B S hS X (Set.range (pointsMap B S hS Y i))) :=
-  isOpenSubspace_boundaryComplement B S hS hX
-    (isLocallyClosed_range_pointsMap_of_isImmersion B S hS hX i hi)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isOpenSubspace_immersionBoundaryComplement (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) :
+    Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS
+      (Stacks.AlgebraicGeometry.Space.boundaryComplement B S hS X (Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Y i))) :=
+  Stacks.AlgebraicGeometry.Space.isOpenSubspace_boundaryComplement B S hS hX
+    (Stacks.AlgebraicGeometry.Space.isLocallyClosed_range_pointsMap_of_isImmersion B S hS hX i hi)
 
 /-- **The open subspace in which an immersion is closed**, read as an algebraic space: the
 complement of the boundary of the image of `i`, which is the open subspace `U ⊆ X` chosen by
 Stacks 05ZV. -/
-def immersionAmbientOpen (hX : IsAlgebraicSpace B S hS X) (i : Y ⟶ X)
-    (hi : IsImmersion B S hS i) : AlgebraicSpaces B S hS :=
-  ⟨(boundaryComplement B S hS X (Set.range (pointsMap B S hS Y i))).toFunctor,
-    (isOpenSubspace_immersionBoundaryComplement B S hS hX i hi).1⟩
+def _root_.Stacks.AlgebraicGeometry.Space.immersionAmbientOpen (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (i : Y ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS :=
+  ⟨(Stacks.AlgebraicGeometry.Space.boundaryComplement B S hS X (Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Y i))).toFunctor,
+    (Stacks.AlgebraicGeometry.Space.isOpenSubspace_immersionBoundaryComplement B S hS hX i hi).1⟩
 
 /-- The factorisation of an immersion through the complement of the boundary of its image. -/
-def immersionClosedLift (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (i : Y ⟶ X) (hi : IsImmersion B S hS i) :
-    Y ⟶ (immersionAmbientOpen B S hS hX i hi).obj :=
-  (exists_isClosedImmersion_comp_ι_boundaryComplement B S hS hX hY i hi).choose
+def _root_.Stacks.AlgebraicGeometry.Space.immersionClosedLift (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y)
+    (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) :
+    Y ⟶ (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi).obj :=
+  (Stacks.AlgebraicGeometry.Space.exists_isClosedImmersion_comp_ι_boundaryComplement B S hS hX hY i hi).choose
 
 /-- The factorisation of an immersion through the complement of the boundary of its image is a
 closed immersion. -/
-theorem isClosedImmersion_immersionClosedLift (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : IsImmersion B S hS i) :
-    IsClosedImmersion B S hS (immersionClosedLift B S hS hX hY i hi) :=
-  (exists_isClosedImmersion_comp_ι_boundaryComplement B S hS hX hY i hi).choose_spec.1
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersion_immersionClosedLift (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) :
+    Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS (Stacks.AlgebraicGeometry.Space.immersionClosedLift B S hS hX hY i hi) :=
+  (Stacks.AlgebraicGeometry.Space.exists_isClosedImmersion_comp_ι_boundaryComplement B S hS hX hY i hi).choose_spec.1
 
 /-- The factorisation of an immersion through the complement of the boundary of its image
 recovers the immersion. This is what puts the pair `Z ⊆ Z_n ⊆ U` of Stacks 05ZV *over `X`*: the
@@ -582,21 +582,21 @@ open subspace `U` sits in `X`, and `i` is the composite of the closed immersion 
 with that inclusion. -/
 @[stacks 05ZV "over `X`: the immersion is the closed immersion of `Z` into the open `U ⊆ X` \
 followed by the inclusion of `U`, which is what puts `Z ⊆ Z_n` over `X`"]
-theorem immersionClosedLift_comp_ι (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : IsImmersion B S hS i) :
-    immersionClosedLift B S hS hX hY i hi ≫
-        (boundaryComplement B S hS X (Set.range (pointsMap B S hS Y i))).ι = i :=
-  (exists_isClosedImmersion_comp_ι_boundaryComplement B S hS hX hY i hi).choose_spec.2
+theorem _root_.Stacks.AlgebraicGeometry.Space.immersionClosedLift_comp_ι (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) :
+    Stacks.AlgebraicGeometry.Space.immersionClosedLift B S hS hX hY i hi ≫
+        (Stacks.AlgebraicGeometry.Space.boundaryComplement B S hS X (Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Y i))).ι = i :=
+  (Stacks.AlgebraicGeometry.Space.exists_isClosedImmersion_comp_ι_boundaryComplement B S hS hX hY i hi).choose_spec.2
 
 /-- **The source of an immersion, as a closed subspace of the open subspace in which it is
 closed.** This is the `Z ⊆ U` of Stacks 05ZV. -/
-def immersionSourceSubspace (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : IsImmersion B S hS i) :
-    ClosedSubspaces B S hS (immersionAmbientOpen B S hS hX i hi).obj :=
-  ⟨Subfunctor.range (immersionClosedLift B S hS hX hY i hi),
-    isClosedSubspace_range_of_isClosedImmersion B S hS
-      (immersionClosedLift B S hS hX hY i hi) hY
-      (isClosedImmersion_immersionClosedLift B S hS hX hY i hi)⟩
+def _root_.Stacks.AlgebraicGeometry.Space.immersionSourceSubspace (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) :
+    Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi).obj :=
+  ⟨Subfunctor.range (Stacks.AlgebraicGeometry.Space.immersionClosedLift B S hS hX hY i hi),
+    Stacks.AlgebraicGeometry.Space.isClosedSubspace_range_of_isClosedImmersion B S hS
+      (Stacks.AlgebraicGeometry.Space.immersionClosedLift B S hS hX hY i hi) hY
+      (Stacks.AlgebraicGeometry.Space.isClosedImmersion_immersionClosedLift B S hS hX hY i hi)⟩
 
 /-- **Stacks 05ZV.** The *`n`th order infinitesimal neighbourhood* `Z_n` of an immersion
 `i : Z ⟶ X` of algebraic spaces over `S`: the closed subspace of the open subspace `U ⊆ X` in
@@ -604,42 +604,42 @@ which `Z` is closed which is cut out by the `(n + 1)`st power of the quasi-coher
 ideals of `Z` in `U`. -/
 @[stacks 05ZV "the construction of `Z_n`: the closed subspace of the open `U = X ∖ ∂Z` cut out \
 by `𝓘 ^ (n + 1)`", ega "II 8.10.1" "more general"]
-def nthOrderInfinitesimalNeighbourhoodOfImmersion (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : IsImmersion B S hS i) (n : ℕ) :
-    ClosedSubspaces B S hS (immersionAmbientOpen B S hS hX i hi).obj :=
-  nthOrderNeighbourhood B S hS (immersionAmbientOpen B S hS hX i hi)
-    (immersionSourceSubspace B S hS hX hY i hi) n
+def _root_.Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi).obj :=
+  Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi)
+    (Stacks.AlgebraicGeometry.Space.immersionSourceSubspace B S hS hX hY i hi) n
 
 /-- **Stacks 05ZV, part (1).** The *first order infinitesimal neighbourhood* of an immersion:
 the closed subspace cut out by the square of the sheaf of ideals of its source. -/
 @[stacks 05ZV "part (1): the first order infinitesimal neighbourhood"]
-abbrev firstOrderInfinitesimalNeighbourhoodOfImmersion (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : IsImmersion B S hS i) :
-    ClosedSubspaces B S hS (immersionAmbientOpen B S hS hX i hi).obj :=
-  nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi 1
+abbrev _root_.Stacks.AlgebraicGeometry.Space.firstOrderInfinitesimalNeighbourhoodOfImmersion (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) :
+    Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi).obj :=
+  Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi 1
 
 /-- **The defining ideal sheaf of the `n`th order infinitesimal neighbourhood** is the
 `(n + 1)`st power of the sheaf of ideals of the source. -/
-theorem definingIdeals_nthOrderInfinitesimalNeighbourhoodOfImmersion
-    (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X)
-    (hi : IsImmersion B S hS i) (n : ℕ) :
-    definingIdeals B S hS (immersionAmbientOpen B S hS hX i hi)
-        (nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderInfinitesimalNeighbourhoodOfImmersion
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.definingIdeals B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi)
+        (Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n) =
       Stacks.Sites.idealPow
-        (O := siteStructure B S hS (immersionAmbientOpen B S hS hX i hi).obj
-          (immersionAmbientOpen B S hS hX i hi).property)
-        (definingIdeals B S hS (immersionAmbientOpen B S hS hX i hi)
-          (immersionSourceSubspace B S hS hX hY i hi)) (n + 1) :=
-  definingIdeals_nthOrderNeighbourhood_eq_idealPow B S hS _ _ n
+        (O := Stacks.AlgebraicGeometry.Space.siteStructure B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi).obj
+          (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi).property)
+        (Stacks.AlgebraicGeometry.Space.definingIdeals B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi)
+          (Stacks.AlgebraicGeometry.Space.immersionSourceSubspace B S hS hX hY i hi)) (n + 1) :=
+  Stacks.AlgebraicGeometry.Space.definingIdeals_nthOrderNeighbourhood_eq_idealPow B S hS _ _ n
 
 /-- **The source of an immersion is contained in each of its infinitesimal
 neighbourhoods.** This is the inclusion `Z ⊆ Z_n` of Stacks 05ZV. -/
 @[stacks 05ZV "the inclusion `Z ⊆ Z_n` inside the ambient open `U`"]
-theorem le_nthOrderInfinitesimalNeighbourhoodOfImmersion (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : IsImmersion B S hS i) (n : ℕ) :
-    (immersionSourceSubspace B S hS hX hY i hi).val ≤
-      (nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n).val :=
-  le_nthOrderNeighbourhood B S hS _ _ n
+theorem _root_.Stacks.AlgebraicGeometry.Space.le_nthOrderInfinitesimalNeighbourhoodOfImmersion (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.immersionSourceSubspace B S hS hX hY i hi).val ≤
+      (Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n).val :=
+  Stacks.AlgebraicGeometry.Space.le_nthOrderNeighbourhood B S hS _ _ n
 
 /-- **Stacks 05ZV, the order.** The source of an immersion sits inside its `n`th order
 infinitesimal neighbourhood as an `n`th order thickening: on the small étale site of `Z_n` the
@@ -652,35 +652,35 @@ The subspace of `Z_n` is the image of `Z` under the inclusion `Z ⟶ Z_n` of
 `AlgebraicGeometry.Space.le_nthOrderInfinitesimalNeighbourhoodOfImmersion`, that is, `Z` itself
 read inside `Z_n`. -/
 @[stacks 05ZV "the order: `Z ⊆ Z_n` is an nth order thickening, as the definition asserts"]
-theorem isNthOrderThickening_nthOrderInfinitesimalNeighbourhoodOfImmersion
-    (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X)
-    (hi : IsImmersion B S hS i) (n : ℕ) :
-    IsNthOrderThickening B S hS n
-        (closedSubspaceSpace B S hS (immersionAmbientOpen B S hS hX i hi)
-          (nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isNthOrderThickening_nthOrderInfinitesimalNeighbourhoodOfImmersion
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.IsNthOrderThickening B S hS n
+        (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi)
+          (Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n))
       (Subfunctor.range (Subfunctor.homOfLe
-        (le_nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n))) :=
-  isNthOrderThickening_nthOrderNeighbourhood B S hS _ _ n
+        (Stacks.AlgebraicGeometry.Space.le_nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n))) :=
+  Stacks.AlgebraicGeometry.Space.isNthOrderThickening_nthOrderNeighbourhood B S hS _ _ n
 
 /-- **Stacks 05ZV, part (1), the order.** The source of an immersion sits inside its first order
 infinitesimal neighbourhood as a first order thickening. -/
-theorem isFirstOrderThickening_firstOrderInfinitesimalNeighbourhoodOfImmersion
-    (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X)
-    (hi : IsImmersion B S hS i) :
-    IsFirstOrderThickening B S hS
-        (closedSubspaceSpace B S hS (immersionAmbientOpen B S hS hX i hi)
-          (firstOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFirstOrderThickening_firstOrderInfinitesimalNeighbourhoodOfImmersion
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) :
+    Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS
+        (Stacks.AlgebraicGeometry.Space.closedSubspaceSpace B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientOpen B S hS hX i hi)
+          (Stacks.AlgebraicGeometry.Space.firstOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi))
       (Subfunctor.range (Subfunctor.homOfLe
-        (le_nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi 1))) :=
-  isNthOrderThickening_nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi 1
+        (Stacks.AlgebraicGeometry.Space.le_nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi 1))) :=
+  Stacks.AlgebraicGeometry.Space.isNthOrderThickening_nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi 1
 
 /-- **The infinitesimal neighbourhoods of an immersion grow with their order.** -/
-theorem nthOrderInfinitesimalNeighbourhoodOfImmersion_mono (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : IsImmersion B S hS i) {m n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion_mono (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (i : Y ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) {m n : ℕ}
     (h : m ≤ n) :
-    (nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi m).val ≤
-      (nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n).val :=
-  nthOrderNeighbourhood_mono B S hS _ _ h
+    (Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi m).val ≤
+      (Stacks.AlgebraicGeometry.Space.nthOrderInfinitesimalNeighbourhoodOfImmersion B S hS hX hY i hi n).val :=
+  Stacks.AlgebraicGeometry.Space.nthOrderNeighbourhood_mono B S hS _ _ h
 
 end Immersion
 

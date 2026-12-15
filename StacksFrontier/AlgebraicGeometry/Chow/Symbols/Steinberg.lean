@@ -59,11 +59,13 @@ one-dimensional Noetherian local ring.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -1018,3 +1020,4 @@ theorem moduleSymbol_steinberg_prepare
       (hd₁ q) hdB a b (ha₁ q) (hb₂ q) (hc₁ q))
 
 end AlgebraicGeometry
+end Stacks

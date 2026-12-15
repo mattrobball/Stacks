@@ -68,7 +68,7 @@ with `Q` of the image under `F` of the extension of the resolution, the unit is 
 of the image under `F` of the augmentation `M[0] ⟶ I`. -/
 theorem ι_map_unit_comp_resolutionDerivedComparison_hom {M : A} (I : InjectiveResolution M) :
     DerivedCategory.Plus.ι.map
-        ((Functor.mapCochainComplexPlusDerivedUnit F).app ((singlePlusFunctor A 0).obj M)) ≫
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app ((singlePlusFunctor A 0).obj M)) ≫
       (resolutionDerivedComparison F I).hom =
     DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map
       (resolutionSingleHom I)) := by
@@ -83,7 +83,7 @@ theorem ι_map_unit_comp_resolutionDerivedComparison_hom {M : A} (I : InjectiveR
     exact @comp_eq_of_mono _ _ _ _ _ _ _ _ _ _ (inferInstanceAs (Mono
       ((DerivedCategory.quotientCompQhIso A).app
         (I.cocomplex.extend ComplexShape.embeddingUpNat)).hom)) _ _ h₁ h₂ h₃
-  have hU : (Functor.mapCochainComplexPlusDerivedUnit F).app ((singlePlusFunctor A 0).obj M) ≫
+  have hU : (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app ((singlePlusFunctor A 0).obj M) ≫
       (derivedPlusResolutionIso F I).hom =
       (DerivedCategory.Plus.quotientCompQhIso B).inv.app
           (F.mapCochainComplexPlus.obj ((singlePlusFunctor A 0).obj M)) ≫
@@ -92,7 +92,7 @@ theorem ι_map_unit_comp_resolutionDerivedComparison_hom {M : A} (I : InjectiveR
     have hn := F.rightDerivedFunctorPlusUnith.naturality
       ((HomotopyCategory.Plus.quotient A).map (resolutionSinglePlusHom I))
     simp only [Functor.comp_map] at hn
-    rw [Functor.mapCochainComplexPlusDerivedUnit_app]
+    rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
     change _ ≫ (F.rightDerivedFunctorPlus.map (resolutionDerivedIso I).hom ≫
       inv (F.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.quotient A).obj (resolutionCochainPlus I)))) = _
@@ -197,7 +197,7 @@ theorem toRightDerivedZero_comp_derivedPlusToStandard_inv (M : A) :
       singleCyclesHom F M ≫ HomologicalComplex.homologyπ _ 0 ≫
         (DerivedCategory.homologyFunctorFactors B 0).inv.app _ ≫
         (DerivedCategory.Plus.homologyFunctor B 0).map
-          ((Functor.mapCochainComplexPlusDerivedUnit F).app ((singlePlusFunctor A 0).obj M)) := by
+          ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app ((singlePlusFunctor A 0).obj M)) := by
   let I := injectiveResolution M
   have e₀ : (derivedPlusToStandard F 0).inv.app M =
       (derivedPlusToStandardObjOfResolution F I 0).inv :=

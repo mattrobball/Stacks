@@ -27,13 +27,15 @@ factorization of its unit.
   functors whose units agree after the comparison of a left derived functor are equal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-! ### Uniqueness of an adjunction from the factorization of its unit -/
 
@@ -132,7 +134,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w�
 complex `K`. -/
 private theorem mapDerivedCategoryAdjunction_unit_app_Qh_quotient_obj (adj : F ⊣ G)
     (K : CochainComplex A ℤ) :
-    adj.mapDerivedCategory.unit.app
+    (Adjunction.mapDerivedCategory adj).unit.app
           (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) ≫
         G.mapDerivedCategory.map (F.mapDerivedCategoryFactorsh.hom.app
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) =
@@ -147,7 +149,7 @@ private theorem mapDerivedCategoryAdjunction_unit_app_Qh_quotient_obj (adj : F �
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) =
       DerivedCategory.Qh.map ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app K)) := rfl
-  have hv : adj.mapDerivedCategory.unit.app
+  have hv : (Adjunction.mapDerivedCategory adj).unit.app
           (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) ≫
         G.mapDerivedCategory.map
           (F.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso A).hom.app K)) =
@@ -158,7 +160,7 @@ private theorem mapDerivedCategoryAdjunction_unit_app_Qh_quotient_obj (adj : F �
               ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
             G.mapDerivedCategory.map (F.mapDerivedCategoryFactors.inv.app K) := by
     rw [← mapDerivedCategoryAdjunction_unit_app_Q adj K]
-    exact (adj.mapDerivedCategory.unit.naturality
+    exact ((Adjunction.mapDerivedCategory adj).unit.naturality
       ((DerivedCategory.quotientCompQhIso A).hom.app K)).symm
   rw [← Functor.mapDerivedCategoryFactorsh_hom_app_quotient_obj F K, hunit,
     Functor.Qh_map_quotient_map,
@@ -175,7 +177,7 @@ category.** For an adjunction `adj : F ⊣ G` of exact additive functors, the un
 the adjunction `K(F) ⊣ K(G)` on homotopy categories. -/
 theorem mapDerivedCategoryAdjunction_unit_app_Qh (adj : F ⊣ G)
     (M : HomotopyCategory A (ComplexShape.up ℤ)) :
-    adj.mapDerivedCategory.unit.app (DerivedCategory.Qh.obj M) ≫
+    (Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Qh.obj M) ≫
         G.mapDerivedCategory.map (F.mapDerivedCategoryFactorsh.hom.app M) =
       DerivedCategory.Qh.map
           ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
@@ -188,3 +190,4 @@ end
 end CategoryTheory
 
 end
+end Stacks

@@ -71,7 +71,7 @@ lemma binaryOpHom_hom_app_apply {C : Type u} [Category.{v} C]
     (hop : ∀ {X Y : Cᵒᵖ} (g : X ⟶ Y) (a : A.obj.obj X) (b : B.obj.obj X),
       E.obj.map g (op X a b) = op Y (A.obj.map g a) (B.obj.map g b))
     (X : Cᵒᵖ) (p : (A ⨯ B).obj.obj X) :
-    (Sheaf.binaryOpHom (A := A) (B := B) (E := E) op hop).hom.app X p =
+    (CategoryTheory.Sheaf.binaryOpHom (A := A) (B := B) (E := E) op hop).hom.app X p =
       op X ((prod.fst : A ⨯ B ⟶ A).hom.app X p)
         ((prod.snd : A ⨯ B ⟶ B).hom.app X p) :=
   rfl
@@ -82,7 +82,7 @@ lemma constHom_hom_app_apply {C : Type u} [Category.{v} C]
     (c : ∀ X : Cᵒᵖ, E.obj.obj X)
     (hc : ∀ {X Y : Cᵒᵖ} (g : X ⟶ Y), E.obj.map g (c X) = c Y)
     (X : Cᵒᵖ) (p : (⊤_ (Sheaf J (Type w))).obj.obj X) :
-    (Sheaf.constHom (E := E) c hc).hom.app X p = c X :=
+    (CategoryTheory.Sheaf.constHom (E := E) c hc).hom.app X p = c X :=
   rfl
 
 /-- A morphism of sheaves of types is locally surjective if and only if it is a strong
@@ -491,14 +491,14 @@ theorem map_pair {A B : Type*} [Category A] [Category B]
 sheaf of modules. -/
 def moduleSection {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} [J.HasSheafCompose (forget AddCommGrpCat.{w})]
-    (M : SheafOfModules.{w} R) {U : Cᵒᵖ} (m : (Sheaf.moduleSheaf R M).obj.obj U) :
+    (M : SheafOfModules.{w} R) {U : Cᵒᵖ} (m : (CategoryTheory.Sheaf.moduleSheaf R M).obj.obj U) :
     M.val.obj U := m
 
 /-- A section of the underlying sheaf of sets of a sheaf of rings, read as a section of the
 sheaf of rings. -/
 def ringSection {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     [J.HasSheafCompose (forget RingCat.{w})] (R : Sheaf J RingCat.{w}) {U : Cᵒᵖ}
-    (a : (Sheaf.ringSheaf R).obj.obj U) : R.obj.obj U := a
+    (a : (CategoryTheory.Sheaf.ringSheaf R).obj.obj U) : R.obj.obj U := a
 
 /-- The section of `Sheaf.moduleAddHom` at a pair of maps into the underlying sheaf. -/
 lemma lift_moduleAddHom_app {C : Type u} [Category.{v} C]
@@ -506,14 +506,14 @@ lemma lift_moduleAddHom_app {C : Type u} [Category.{v} C]
     [J.HasSheafCompose (forget RingCat.{w})]
     [J.HasSheafCompose (forget AddCommGrpCat.{w})]
     (M : SheafOfModules.{w} R) {T : Sheaf J (Type w)}
-    (α β : T ⟶ Sheaf.moduleSheaf R M) (U : Cᵒᵖ) (x : T.obj.obj U) :
-    (prod.lift α β ≫ Sheaf.moduleAddHom R M).hom.app U x =
+    (α β : T ⟶ CategoryTheory.Sheaf.moduleSheaf R M) (U : Cᵒᵖ) (x : T.obj.obj U) :
+    (prod.lift α β ≫ CategoryTheory.Sheaf.moduleAddHom R M).hom.app U x =
       moduleSection M (α.hom.app U x) + moduleSection M (β.hom.app U x) := by
-  have h : (prod.lift α β ≫ Sheaf.moduleAddHom R M).hom.app U x =
-      moduleSection M ((prod.fst : Sheaf.moduleSheaf R M ⨯ Sheaf.moduleSheaf R M ⟶
-          Sheaf.moduleSheaf R M).hom.app U ((prod.lift α β).hom.app U x)) +
-        moduleSection M ((prod.snd : Sheaf.moduleSheaf R M ⨯ Sheaf.moduleSheaf R M ⟶
-          Sheaf.moduleSheaf R M).hom.app U ((prod.lift α β).hom.app U x)) :=
+  have h : (prod.lift α β ≫ CategoryTheory.Sheaf.moduleAddHom R M).hom.app U x =
+      moduleSection M ((prod.fst : CategoryTheory.Sheaf.moduleSheaf R M ⨯ CategoryTheory.Sheaf.moduleSheaf R M ⟶
+          CategoryTheory.Sheaf.moduleSheaf R M).hom.app U ((prod.lift α β).hom.app U x)) +
+        moduleSection M ((prod.snd : CategoryTheory.Sheaf.moduleSheaf R M ⨯ CategoryTheory.Sheaf.moduleSheaf R M ⟶
+          CategoryTheory.Sheaf.moduleSheaf R M).hom.app U ((prod.lift α β).hom.app U x)) :=
     rfl
   rw [h, prod_lift_fst_apply, prod_lift_snd_apply]
 
@@ -523,15 +523,15 @@ lemma lift_moduleSMulHom_app {C : Type u} [Category.{v} C]
     [J.HasSheafCompose (forget RingCat.{w})]
     [J.HasSheafCompose (forget AddCommGrpCat.{w})]
     (M : SheafOfModules.{w} R) {T : Sheaf J (Type w)}
-    (α : T ⟶ Sheaf.ringSheaf R) (β : T ⟶ Sheaf.moduleSheaf R M) (U : Cᵒᵖ)
+    (α : T ⟶ CategoryTheory.Sheaf.ringSheaf R) (β : T ⟶ CategoryTheory.Sheaf.moduleSheaf R M) (U : Cᵒᵖ)
     (x : T.obj.obj U) :
-    (prod.lift α β ≫ Sheaf.moduleSMulHom R M).hom.app U x =
+    (prod.lift α β ≫ CategoryTheory.Sheaf.moduleSMulHom R M).hom.app U x =
       ringSection R (α.hom.app U x) • moduleSection M (β.hom.app U x) := by
-  have h : (prod.lift α β ≫ Sheaf.moduleSMulHom R M).hom.app U x =
-      ringSection R ((prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R M ⟶
-          Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) •
-        moduleSection M ((prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R M ⟶
-          Sheaf.moduleSheaf R M).hom.app U ((prod.lift α β).hom.app U x)) :=
+  have h : (prod.lift α β ≫ CategoryTheory.Sheaf.moduleSMulHom R M).hom.app U x =
+      ringSection R ((prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R M ⟶
+          CategoryTheory.Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) •
+        moduleSection M ((prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R M ⟶
+          CategoryTheory.Sheaf.moduleSheaf R M).hom.app U ((prod.lift α β).hom.app U x)) :=
     rfl
   rw [h, prod_lift_fst_apply, prod_lift_snd_apply]
 
@@ -543,7 +543,7 @@ theorem linearCombination_zero {C : Type u} [Category.{v} C]
     (M : SheafOfModules.{w} R) {T : Sheaf J (Type w)}
     (a : Fin 0 → (T ⟶ (sheafCompose J (forget RingCat.{w})).obj R))
     (s : Fin 0 → (T ⟶ moduleUnderlying M)) :
-    linearCombination M a s = terminal.from T ≫ Sheaf.moduleZeroHom _ M := by
+    linearCombination M a s = terminal.from T ≫ CategoryTheory.Sheaf.moduleZeroHom _ M := by
   ext U x
   change combinationValue M (fun i ↦ ringSection R ((a i).hom.app U x))
       (fun i ↦ moduleSection M ((s i).hom.app U x)) = (0 : M.val.obj U)
@@ -559,11 +559,11 @@ theorem linearCombination_succ {C : Type u} [Category.{v} C]
     (a : Fin (r + 1) → (T ⟶ (sheafCompose J (forget RingCat.{w})).obj R))
     (s : Fin (r + 1) → (T ⟶ moduleUnderlying M)) :
     linearCombination M a s =
-      prod.lift (prod.lift (a 0) (s 0) ≫ Sheaf.moduleSMulHom _ M)
+      prod.lift (prod.lift (a 0) (s 0) ≫ CategoryTheory.Sheaf.moduleSMulHom _ M)
         (linearCombination M (fun i => a i.succ) (fun i => s i.succ)) ≫
-          Sheaf.moduleAddHom _ M := by
+          CategoryTheory.Sheaf.moduleAddHom _ M := by
   ext U x
-  have h := lift_moduleAddHom_app M (prod.lift (a 0) (s 0) ≫ Sheaf.moduleSMulHom R M)
+  have h := lift_moduleAddHom_app M (prod.lift (a 0) (s 0) ≫ CategoryTheory.Sheaf.moduleSMulHom R M)
     (linearCombination M (fun i ↦ a i.succ) (fun i ↦ s i.succ)) U x
   rw [lift_moduleSMulHom_app] at h
   refine Eq.trans ?_ h.symm
@@ -608,7 +608,7 @@ theorem map_linearCombination
         prod.lift_map, Functor.map_comp, P.action_map]
       simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
       rw [← Category.assoc, ← Category.assoc, map_pair, prod.lift_map, ih, linearCombination_succ]
-      have ha : P.action M = Sheaf.moduleSMulHom _ (P.moduleFunctor.obj M) := by
+      have ha : P.action M = CategoryTheory.Sheaf.moduleSMulHom _ (P.moduleFunctor.obj M) := by
         ext U x
         exact P.action_apply M U x
       rw [ha]
@@ -1284,8 +1284,8 @@ theorem pullbackModules_isLocallyGeneratedByOnSite
     [∀ U : Y.C, (Y.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (f : RingedToposModules.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (r : ℕ)
-    (hF : F.IsLocallyGeneratedByOnSite r) :
-    ((RingedToposModules.RingedToposHom.pullbackModules f).obj F).IsLocallyGeneratedByOnSite r := by
+    (hF : (Stacks.SheafOfModules.IsLocallyGeneratedByOnSite F r)) :
+    (Stacks.SheafOfModules.IsLocallyGeneratedByOnSite ((RingedToposModules.RingedToposHom.pullbackModules f).obj F) r) := by
   have hP := pullbackModule_locallyGeneratedBy f.toToposHom
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
     (ToposPullback.pullbackModule X.J Y.J f.toToposHom

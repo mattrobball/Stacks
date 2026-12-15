@@ -74,9 +74,10 @@ constructions this library carries.
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Functor
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Functor
 
 universe u
 
@@ -328,3 +329,4 @@ public theorem associatedModuleObjBaseChangeIso_comp (𝓖 : Z.obj.Modules) :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

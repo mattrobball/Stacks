@@ -46,7 +46,7 @@ namespace CategoryTheory.Limits
 
 /-- **An additive functor to abelian groups carries a finite biproduct to the product**, read on a
 morphism into the biproduct: `F(lift g)` is bijective exactly when `x ↦ (F(g j) x)_j` is. -/
-theorem bijective_map_biproduct_lift_iff {C : Type*} [Category* C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.Limits.bijective_map_biproduct_lift_iff {C : Type*} [Category* C] [Preadditive C]
     [HasFiniteBiproducts C] (F : C ⥤ AddCommGrpCat.{u}) [F.Additive] {J : Type} [Finite J]
     {A : C} (B : J → C) (g : ∀ j, A ⟶ B j) :
     Function.Bijective (F.map (biproduct.lift g)) ↔

@@ -25,15 +25,17 @@ for `𝐏(ℰ)`.
 * [Stacks Project, Tag 0ERV](https://stacks.math.columbia.edu/tag/0ERV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ProjectiveBundle
 
@@ -245,3 +247,4 @@ end ProjectiveBundle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

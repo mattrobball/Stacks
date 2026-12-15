@@ -34,13 +34,15 @@ of `AlgebraicGeometry.RingedToposHom.derivedPushforward_isDerivedComplete`.
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -54,19 +56,19 @@ restriction `ℐ|_U`: the composite of the inverse image of `ℐ ⊂ 𝒪` with 
 of `j^♯` factors through `ℐ|_U ⊂ 𝒪_U`. -/
 theorem localization_fSharp_ideal :
     ∃ φ : (X.localizationRingedToposHom U).toToposHom.inverseImage.obj
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos X).O))).obj
           I.toSheafOfModules) ⟶
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos (X.over U)).O))).obj
           (overIdeal I U).toSheafOfModules,
       (X.localizationRingedToposHom U).toToposHom.inverseImage.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos X).O))).map
             I.ι) ≫
         (ringedTopos (X.over U)).forgetRing.map
           (X.localizationRingedToposHom U).fSharpInverseImage =
-      φ ≫ (Sheaf.moduleSheafFunctor
+      φ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos (X.over U)).O))).map
           (overIdeal I U).ι := by
   refine ⟨𝟙 _, ?_⟩
@@ -90,3 +92,4 @@ theorem localizationDerivedPushforward_isDerivedComplete
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

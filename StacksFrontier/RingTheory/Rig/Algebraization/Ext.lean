@@ -53,10 +53,11 @@ the source.
 * [Stacks Project, Section 92.11 (tag 08R6)](https://stacks.math.columbia.edu/tag/08R6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MvPolynomial
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory MvPolynomial
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -472,3 +473,4 @@ public lemma jacobianDet_smul_truncatedPresentation_eq_zero (hm : m ≤ n)
 end Rig
 
 end
+end Stacks

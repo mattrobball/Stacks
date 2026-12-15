@@ -61,11 +61,13 @@ equivalence, whose unit and counit are identities and hence vertical.
 * [Stacks Project, Tag 042X](https://stacks.math.columbia.edu/tag/042X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.BasedCategory
+open scoped _root_.CategoryTheory.BasedCategory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -82,36 +84,36 @@ def ulift (𝒳 : BasedCategory.{v₂, u₂} 𝒞) : BasedCategory.{max v₂ v�
 
 /-- The comparison functor from the universe lift back to the original category: it forgets the
 two `ULift`s. -/
-def uliftDown (𝒳 : BasedCategory.{v₂, u₂} 𝒞) : (𝒳.ulift).obj ⥤ 𝒳.obj :=
+def uliftDown (𝒳 : BasedCategory.{v₂, u₂} 𝒞) : ((CategoryTheory.BasedCategory.ulift 𝒳)).obj ⥤ 𝒳.obj :=
   letI : Category.{v₂} (ULift.{u₃} 𝒳.obj) := uliftCategory _
   (ULiftHomULiftCategory.equiv.{v₃, u₃} 𝒳.obj).inverse
 
 /-- The comparison functor from the original category into its universe lift. -/
-def uliftUp (𝒳 : BasedCategory.{v₂, u₂} 𝒞) : 𝒳.obj ⥤ (𝒳.ulift).obj :=
+def uliftUp (𝒳 : BasedCategory.{v₂, u₂} 𝒞) : 𝒳.obj ⥤ ((CategoryTheory.BasedCategory.ulift 𝒳)).obj :=
   letI : Category.{v₂} (ULift.{u₃} 𝒳.obj) := uliftCategory _
   (ULiftHomULiftCategory.equiv.{v₃, u₃} 𝒳.obj).functor
 
 /-- The structure functor of the universe lift is the comparison functor followed by the original
 structure functor; in particular the comparison is a 1-morphism over `𝒞`. -/
 lemma uliftDown_comp (𝒳 : BasedCategory.{v₂, u₂} 𝒞) :
-    (uliftDown 𝒳 : (𝒳.ulift).obj ⥤ 𝒳.obj) ⋙ 𝒳.p = (𝒳.ulift).p := rfl
+    (uliftDown 𝒳 : ((CategoryTheory.BasedCategory.ulift 𝒳)).obj ⥤ 𝒳.obj) ⋙ 𝒳.p = ((CategoryTheory.BasedCategory.ulift 𝒳)).p := rfl
 
 /-- The other comparison functor is a 1-morphism over `𝒞` as well. -/
 lemma uliftUp_comp (𝒳 : BasedCategory.{v₂, u₂} 𝒞) :
-    (uliftUp 𝒳 : 𝒳.obj ⥤ (𝒳.ulift).obj) ⋙ (𝒳.ulift).p = 𝒳.p := rfl
+    (uliftUp 𝒳 : 𝒳.obj ⥤ ((CategoryTheory.BasedCategory.ulift 𝒳)).obj) ⋙ ((CategoryTheory.BasedCategory.ulift 𝒳)).p = 𝒳.p := rfl
 
 /-- Lifting and then forgetting is the identity, on the nose. -/
 lemma uliftUp_comp_uliftDown (𝒳 : BasedCategory.{v₂, u₂} 𝒞) :
-    (uliftUp 𝒳 : 𝒳.obj ⥤ (𝒳.ulift).obj) ⋙ uliftDown 𝒳 = 𝟭 𝒳.obj := rfl
+    (uliftUp 𝒳 : 𝒳.obj ⥤ ((CategoryTheory.BasedCategory.ulift 𝒳)).obj) ⋙ uliftDown 𝒳 = 𝟭 𝒳.obj := rfl
 
 /-- Forgetting and then lifting is the identity, on the nose. -/
 lemma uliftDown_comp_uliftUp (𝒳 : BasedCategory.{v₂, u₂} 𝒞) :
-    (uliftDown 𝒳 : (𝒳.ulift).obj ⥤ 𝒳.obj) ⋙ uliftUp 𝒳 = 𝟭 (𝒳.ulift).obj := rfl
+    (uliftDown 𝒳 : ((CategoryTheory.BasedCategory.ulift 𝒳)).obj ⥤ 𝒳.obj) ⋙ uliftUp 𝒳 = 𝟭 ((CategoryTheory.BasedCategory.ulift 𝒳)).obj := rfl
 
 /-- **The universe lift is equivalent to the original category over `𝒞`.** Both 1-morphisms are
 strictly over `𝒞` and both 2-cells are identities. -/
 def uliftEquivalenceOver (𝒳 : BasedCategory.{v₂, u₂} 𝒞) :
-    StacksRepresentableCFG.EquivalenceOver (𝒳.ulift).p 𝒳.p where
+    StacksRepresentableCFG.EquivalenceOver ((CategoryTheory.BasedCategory.ulift 𝒳)).p 𝒳.p where
   hom := ⟨uliftDown 𝒳, uliftDown_comp 𝒳⟩
   inv := ⟨uliftUp 𝒳, uliftUp_comp 𝒳⟩
   unitIso := Iso.refl _
@@ -122,7 +124,7 @@ def uliftEquivalenceOver (𝒳 : BasedCategory.{v₂, u₂} 𝒞) :
 /-- **The universe lift of a category fibred in groupoids over `𝒞` is fibred in groupoids over
 `𝒞`.** This is Stacks 042X for the universe-lifting equivalence. -/
 theorem isFiberedInGroupoids_ulift (𝒳 : BasedCategory.{v₂, u₂} 𝒞)
-    (h : 𝒳.p.IsFiberedInGroupoids) : (𝒳.ulift).p.IsFiberedInGroupoids :=
+    (h : (Functor.IsFiberedInGroupoids 𝒳.p)) : (Functor.IsFiberedInGroupoids ((CategoryTheory.BasedCategory.ulift 𝒳)).p) :=
   Functor.IsFiberedInGroupoids.of_isEquivalenceOver (a := uliftUp 𝒳) (uliftUp_comp 𝒳)
     { inv := uliftDown 𝒳
       inv_over := uliftDown_comp 𝒳
@@ -143,15 +145,16 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
 categories fibred in groupoids over `𝒞`. -/
 def ulift (𝒳 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞) :
     CatFiberedInGroupoids.{v₁, max v₂ v₃, u₁, max u₂ u₃} 𝒞 :=
-  CatFiberedInGroupoids.mk (𝒳.val.ulift)
+  CatFiberedInGroupoids.mk ((CategoryTheory.BasedCategory.ulift 𝒳.val))
     (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids)
 
 /-- The based category underlying the universe lift of `𝒳` is the universe lift of the based
 category underlying `𝒳`. -/
 @[simp]
 lemma ulift_val (𝒳 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞) :
-    (𝒳.ulift : CatFiberedInGroupoids.{v₁, max v₂ v₃, u₁, max u₂ u₃} 𝒞).val = 𝒳.val.ulift := rfl
+    (𝒳.ulift : CatFiberedInGroupoids.{v₁, max v₂ v₃, u₁, max u₂ u₃} 𝒞).val = (CategoryTheory.BasedCategory.ulift 𝒳.val) := rfl
 
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

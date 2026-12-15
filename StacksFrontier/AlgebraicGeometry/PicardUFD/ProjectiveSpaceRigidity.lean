@@ -73,14 +73,14 @@ variable (A : Type u) [CommRing A] [IsDomain A] [UniqueFactorizationMonoid A]
 unique factorization domain and `0 < m`, transported from `Proj A[T₀, …, Tₘ]` along
 `Stacks.ProjectiveCohomology.projModelIso`. -/
 def projectiveSpaceOverRingPicardAddEquiv (m : ℕ) (hm : 0 < m) :
-    ℤ ≃+ (projectiveSpaceOverRing m (CommRingCat.of A)).picardGroup :=
+    ℤ ≃+ (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of A))) :=
   (twistPicardAddEquiv A m hm).trans
     (picardGroupAddEquivOfIso (Stacks.ProjectiveCohomology.projModelIso A m))
 
 /-- **The Picard group of `ℙ⁰_A` is trivial** for `A` a unique factorization domain. -/
 @[ega "I 2.4.8"]
 theorem subsingleton_picardGroup_projectiveSpaceOverRing_zero :
-    Subsingleton (projectiveSpaceOverRing 0 (CommRingCat.of A)).picardGroup := by
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceOverRing 0 (CommRingCat.of A))) := by
   have := subsingleton_picardGroup_dim_zero A
   exact (picardGroupAddEquivOfIso
     (Stacks.ProjectiveCohomology.projModelIso A 0)).symm.injective.subsingleton
@@ -89,7 +89,7 @@ end Equiv
 
 /-- A surjective additive endomorphism of `ℤ` is injective. -/
 @[sga "3 X 3.8" "Rank-one free case"]
-theorem _root_.AddMonoidHom.injective_of_surjective_int (h : ℤ →+ ℤ)
+theorem _root_.Stacks.AddMonoidHom.injective_of_surjective_int (h : ℤ →+ ℤ)
     (hs : Function.Surjective h) : Function.Injective h := by
   have hmul : ∀ a : ℤ, h a = a * h 1 := fun a => by
     rw [← smul_eq_mul, ← map_zsmul, smul_eq_mul, mul_one]
@@ -109,23 +109,23 @@ pullback along the induced morphism `ℙᵐ_B ⟶ ℙᵐ_A` is injective on Pica
 theorem injective_pullbackPicardHom_projectiveSpaceOverMap (m : ℕ)
     (r : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of B))
     (p : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A)) (hp : p ≫ r = 𝟙 _) :
-    Function.Injective (pullbackPicardHom (projectiveSpaceOverMap m p)) := by
+    Function.Injective (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p)) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have := subsingleton_picardGroup_projectiveSpaceOverRing_zero A
     exact fun x y _ => Subsingleton.elim x y
-  have hsec : (pullbackPicardHom (projectiveSpaceOverMap m p)).comp
-      (pullbackPicardHom (projectiveSpaceOverMap m r)) = AddMonoidHom.id _ := by
-    rw [← pullbackPicardHom_comp, projectiveSpaceOverMap_comp, hp, projectiveSpaceOverMap_id,
+  have hsec : (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p)).comp
+      (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m r)) = AddMonoidHom.id _ := by
+    rw [← pullbackPicardHom_comp, AlgebraicGeometry.projectiveSpaceOverMap_comp, hp, AlgebraicGeometry.projectiveSpaceOverMap_id,
       pullbackPicardHom_id]
   let α := projectiveSpaceOverRingPicardAddEquiv A m hm
   let β := projectiveSpaceOverRingPicardAddEquiv B m hm
-  have hf : Function.Surjective (pullbackPicardHom (projectiveSpaceOverMap m p)) := fun y =>
+  have hf : Function.Surjective (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p)) := fun y =>
     ⟨_, DFunLike.congr_fun hsec y⟩
   let h : ℤ →+ ℤ := β.symm.toAddMonoidHom.comp
-    ((pullbackPicardHom (projectiveSpaceOverMap m p)).comp α.toAddMonoidHom)
-  have hinj : Function.Injective (pullbackPicardHom (projectiveSpaceOverMap m p) ∘ α) :=
+    ((pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p)).comp α.toAddMonoidHom)
+  have hinj : Function.Injective (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p) ∘ α) :=
     Function.Injective.of_comp (f := β.symm)
-      (h.injective_of_surjective_int (β.symm.surjective.comp (hf.comp α.surjective)))
+      ((AddMonoidHom.injective_of_surjective_int h (β.symm.surjective.comp (hf.comp α.surjective))))
   exact fun x y hxy => α.symm.injective (hinj (by simpa using hxy))
 
 /-- **An invertible module on `ℙᵐ_A` trivial on the fibre over a section is trivial.** Read on
@@ -133,8 +133,8 @@ Picard classes: a class whose pullback to `ℙᵐ_B` along the section vanishes 
 theorem eq_zero_of_pullbackPicardHom_projectiveSpaceOverMap_eq_zero (m : ℕ)
     (r : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of B))
     (p : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A)) (hp : p ≫ r = 𝟙 _)
-    (x : (projectiveSpaceOverRing m (CommRingCat.of A)).picardGroup)
-    (hx : pullbackPicardHom (projectiveSpaceOverMap m p) x = 0) : x = 0 :=
+    (x : (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of A))))
+    (hx : pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p) x = 0) : x = 0 :=
   injective_pullbackPicardHom_projectiveSpaceOverMap m r p hp (hx.trans (map_zero _).symm)
 
 end Stacks.PicardUFD

@@ -29,15 +29,17 @@ the component at an object, rewrite with this equation first.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of the inverse images of `𝒪`-modules on the spaces-étale models and on the
 small étale sites is the adjoint mate of the comparison of the direct images**, by its
@@ -47,7 +49,7 @@ definition: `AlgebraicGeometry.Space.spacesEtaleModelModulesPullbackHom` is
 inverse and the direct image on the models and the one on the small étale sites. -/
 theorem spacesEtaleModelModulesPullbackHom_eq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     spacesEtaleModelModulesPullbackHom B S hS f =
-      Adjunction.mateOfRightIso (spacesEtaleModelHom B S hS f).pullbackPushforwardAdjunctionTopos
+      CategoryTheory.Adjunction.mateOfRightIso (spacesEtaleModelHom B S hS f).pullbackPushforwardAdjunctionTopos
         (smallEtaleModulePullbackModulesAdjunction B S hS f)
         (spacesEtaleModelModulesPushforwardIso B S hS f) :=
   rfl
@@ -55,3 +57,4 @@ theorem spacesEtaleModelModulesPullbackHom_eq {X Y : AlgebraicSpaces B S hS} (f 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -65,20 +65,22 @@ essential-surjectivity statements directly for a finite `f`.
 * [Stacks Project, Tag 09XK](https://stacks.math.columbia.edu/tag/09XK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits TensorProduct
+open _root_.CategoryTheory Limits _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport along an isomorphism -/
 
 /-- Base change along an isomorphism is an equivalence of categories of finite étale covers.
 The quasi-inverse is base change along the inverse isomorphism, and the two unit isomorphisms come
 from `finiteEtaleBaseChangeComp` together with `finiteEtaleBaseChangeId`. -/
-theorem isEquivalence_finiteEtaleBaseChange_of_isIso {Y₁ Y₂ : Scheme.{u}} (θ : Y₁ ⟶ Y₂) [IsIso θ] :
+theorem isEquivalence_finiteEtaleBaseChange_of_isIso {Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (θ : Y₁ ⟶ Y₂) [IsIso θ] :
     (finiteEtaleBaseChange θ).IsEquivalence :=
   (CategoryTheory.Equivalence.mk (finiteEtaleBaseChange θ) (finiteEtaleBaseChange (inv θ))
     (finiteEtaleBaseChangeId.symm.trans
@@ -88,7 +90,7 @@ theorem isEquivalence_finiteEtaleBaseChange_of_isIso {Y₁ Y₂ : Scheme.{u}} (�
 
 /-- The composite of two morphisms along which base change is an equivalence has the same
 property. -/
-private theorem isEquivalence_finiteEtaleBaseChange_comp {Y₁ Y₂ Y₃ : Scheme.{u}} (f : Y₁ ⟶ Y₂)
+private theorem isEquivalence_finiteEtaleBaseChange_comp {Y₁ Y₂ Y₃ : AlgebraicGeometry.Scheme.{u}} (f : Y₁ ⟶ Y₂)
     (g : Y₂ ⟶ Y₃) (hf : (finiteEtaleBaseChange f).IsEquivalence)
     (hg : (finiteEtaleBaseChange g).IsEquivalence) :
     (finiteEtaleBaseChange (f ≫ g)).IsEquivalence :=
@@ -98,14 +100,14 @@ private theorem isEquivalence_finiteEtaleBaseChange_comp {Y₁ Y₂ Y₃ : Schem
 
 /-- Precomposing the base-change morphism with an isomorphism does not change whether base change
 is an equivalence on finite étale covers. -/
-theorem isEquivalence_finiteEtaleBaseChange_isIso_comp {Y₁ Y₂ P : Scheme.{u}} (θ : Y₁ ⟶ Y₂)
+theorem isEquivalence_finiteEtaleBaseChange_isIso_comp {Y₁ Y₂ P : AlgebraicGeometry.Scheme.{u}} (θ : Y₁ ⟶ Y₂)
     [IsIso θ] (g : Y₂ ⟶ P) (h : (finiteEtaleBaseChange g).IsEquivalence) :
     (finiteEtaleBaseChange (θ ≫ g)).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_comp θ g (isEquivalence_finiteEtaleBaseChange_of_isIso θ) h
 
 /-- Postcomposing the base-change morphism with an isomorphism does not change whether base change
 is an equivalence on finite étale covers. -/
-theorem isEquivalence_finiteEtaleBaseChange_comp_isIso {Y₁ Y₂ P : Scheme.{u}} (g : Y₁ ⟶ Y₂)
+theorem isEquivalence_finiteEtaleBaseChange_comp_isIso {Y₁ Y₂ P : AlgebraicGeometry.Scheme.{u}} (g : Y₁ ⟶ Y₂)
     (θ : Y₂ ⟶ P) [IsIso θ] (h : (finiteEtaleBaseChange g).IsEquivalence) :
     (finiteEtaleBaseChange (g ≫ θ)).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_comp g θ h (isEquivalence_finiteEtaleBaseChange_of_isIso θ)
@@ -125,12 +127,12 @@ theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPair
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     (I : Ideal A) (hI : HenselianPair A I) :
     (finiteEtaleBaseChange
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I)))))).IsEquivalence := by
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I)))))).IsEquivalence := by
   have hJhens : HenselianPair B (I.map (algebraMap A B)) :=
     henselianPair_map_of_isIntegral I hI
   have h09ZS : (finiteEtaleBaseChange
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (I.map (algebraMap A B)))))).IsEquivalence :=
     finiteEtaleBaseChange_isEquivalence_of_henselianPair B _ hJhens
   have hfac : (CommRingCat.ofHom (algebraMap B (B ⊗[A] (A ⧸ I)))) =
@@ -146,14 +148,14 @@ theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPair
     Iso.isIso_hom (RingEquiv.toCommRingCatIso
       (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B I).toRingEquiv)
   have hstruct : (finiteEtaleBaseChange
-      (Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] (A ⧸ I)))))).IsEquivalence := by
-    rw [hfac, Spec.map_comp]
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] (A ⧸ I)))))).IsEquivalence := by
+    rw [hfac, AlgebraicGeometry.Spec.map_comp]
     exact isEquivalence_finiteEtaleBaseChange_isIso_comp _ _ h09ZS
-  have hproj : pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I))))
-      = (pullbackSpecIso A B (A ⧸ I)).hom ≫
-          Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] (A ⧸ I)))) := by
-    rw [← pullbackSpecIso_inv_fst' A B (A ⧸ I), Iso.hom_inv_id_assoc]
+  have hproj : pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I))))
+      = (AlgebraicGeometry.pullbackSpecIso A B (A ⧸ I)).hom ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] (A ⧸ I)))) := by
+    rw [← AlgebraicGeometry.pullbackSpecIso_inv_fst' A B (A ⧸ I), Iso.hom_inv_id_assoc]
   rw [hproj]
   exact isEquivalence_finiteEtaleBaseChange_isIso_comp _ _ hstruct
 
@@ -175,51 +177,51 @@ nor Artin approximation — enters. The full statement, for any proper `f`, is
 `isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair`. -/
 theorem isEquivalence_finiteEtaleBaseChange_of_isFinite_of_henselianPair
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsFinite f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsFinite f] :
     (finiteEtaleBaseChange
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence := by
-  have hX : IsAffine X := isAffine_of_isAffineHom f
-  let φ : CommRingCat.of A ⟶ CommRingCat.of Γ(X, ⊤) := Spec.preimage (X.isoSpec.inv ≫ f)
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence := by
+  have hX : AlgebraicGeometry.IsAffine X := AlgebraicGeometry.isAffine_of_isAffineHom f
+  let φ : CommRingCat.of A ⟶ CommRingCat.of Γ(X, ⊤) := AlgebraicGeometry.Spec.preimage (X.isoSpec.inv ≫ f)
   let _ : Algebra A Γ(X, ⊤) := φ.hom.toAlgebra
   have hfin : Module.Finite A Γ(X, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    exact (IsFinite.SpecMap_iff φ).mp (by rw [Spec.map_preimage]; infer_instance)
+    exact (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp (by rw [AlgebraicGeometry.Spec.map_preimage]; infer_instance)
   have hint : Algebra.IsIntegral A Γ(X, ⊤) := Algebra.IsIntegral.of_finite A Γ(X, ⊤)
-  have hf : f = X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))) := by
-    change f = X.isoSpec.hom ≫ Spec.map φ
-    rw [Spec.map_preimage]
+  have hf : f = X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))) := by
+    change f = X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ
+    rw [AlgebraicGeometry.Spec.map_preimage]
     simp
   have hcore : (finiteEtaleBaseChange
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence :=
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence :=
     isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_henselianPair A Γ(X, ⊤) I hI
   rw [hf]
   rw [show pullback.fst (X.isoSpec.hom ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-      = (pullbackRightPullbackFstIso (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-            (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) X.isoSpec.hom).inv ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+      = (pullbackRightPullbackFstIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) X.isoSpec.hom).inv ≫
           pullback.fst X.isoSpec.hom
-            (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-              (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) from by
+            (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) from by
     rw [← pullbackRightPullbackFstIso_hom_fst
-      (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) X.isoSpec.hom,
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) X.isoSpec.hom,
       Iso.inv_hom_id_assoc]]
   refine isEquivalence_finiteEtaleBaseChange_isIso_comp _ _ ?_
   have hiso : IsIso (pullback.snd X.isoSpec.hom
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))) :=
-    (MorphismProperty.isomorphisms Scheme).pullback_snd _ _
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))) :=
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).pullback_snd _ _
       (inferInstanceAs (IsIso X.isoSpec.hom))
   rw [show pullback.fst X.isoSpec.hom
-        (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
+        (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
       = pullback.snd X.isoSpec.hom
-          (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-            (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) ≫
-        (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ≫ X.isoSpec.inv) from by
+          (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) ≫
+        (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X, ⊤))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ≫ X.isoSpec.inv) from by
     rw [← Category.assoc, ← pullback.condition, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]]
   exact @isEquivalence_finiteEtaleBaseChange_isIso_comp _ _ _ _ hiso _
@@ -243,9 +245,9 @@ which no algebraization is needed",
   sga "7 IX 2.2.4" "more general"]
 theorem isEquivalence_finiteEtaleBaseChange_of_isFinite_of_henselianLocalRing
     (A : Type u) [CommRing A] [HenselianLocalRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsFinite f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsFinite f] :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_of_isFinite_of_henselianPair A _
     (henselianPair_maximalIdeal A) f
@@ -259,14 +261,15 @@ Every `P` finite étale over `X` is in particular finite over `X`, so `P.hom ≫
 witness for that hypothesis, so the reduction of Tag 0GS2 it feeds is not vacuous. -/
 theorem finiteEtaleBaseChange_essSurj_of_isFinite_of_henselianPair
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsFinite f] (P : FiniteEtaleOver X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsFinite f] (P : FiniteEtaleOver X) :
     (finiteEtaleBaseChange
       (pullback.fst (P.hom ≫ f)
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).EssSurj :=
-  have : IsFinite P.hom := P.prop.1
-  have : IsFinite (P.hom ≫ f) := inferInstance
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).EssSurj :=
+  have : AlgebraicGeometry.IsFinite P.hom := P.prop.1
+  have : AlgebraicGeometry.IsFinite (P.hom ≫ f) := inferInstance
   (isEquivalence_finiteEtaleBaseChange_of_isFinite_of_henselianPair A I hI (P.hom ≫ f)).essSurj
 
 end AlgebraicGeometry
 
 end
+end Stacks

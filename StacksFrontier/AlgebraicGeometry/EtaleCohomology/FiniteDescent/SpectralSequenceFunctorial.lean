@@ -74,14 +74,14 @@ identifications of [Stacks, Tag 09Z2] natural as well:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open StacksDraft.ExtSpectralSequenceFunctorial
+open _root_.Stacks.StacksDraft.ExtSpectralSequenceFunctorial
 
 universe u
 
@@ -230,7 +230,7 @@ public def firstPageStep₂ (p q : ℕ) :
         HomologicalComplex.eval (Sheaf (smallEtaleTopology Y) Ab.{u + 1})
             (ComplexShape.up ℤ) (p : ℤ) ⋙
           zExtConstZFunctor Y (q : ℤ) ≅
-      (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)).iterate (p + 1) ⋙
+      (CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)) (p + 1)) ⋙
         zExtConstZFunctor Y (q : ℤ) :=
   Functor.isoWhiskerRight (Stacks.Cobar.cobarComplexFunctorXIso (smallEtaleAdjunctionAb f) p)
     (zExtConstZFunctor Y (q : ℤ))
@@ -239,18 +239,18 @@ public def firstPageStep₂ (p q : ℕ) :
 `Stacks.EtaleCohomology.sheafHNatIsoZExt`, the first of the two naturalities the functoriality
 clause of [Stacks, Tag 09Z2] needs. -/
 public def firstPageStep₃ (p q : ℕ) :
-    (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)).iterate (p + 1) ⋙
+    (CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)) (p + 1)) ⋙
         zExtConstZFunctor Y (q : ℤ) ≅
-      (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)).iterate (p + 1) ⋙
+      (CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)) (p + 1)) ⋙
         sheafHFunctor Y q :=
   Functor.isoWhiskerLeft
-    ((Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)).iterate (p + 1))
+    ((CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)) (p + 1)))
     (sheafHNatIsoZExt Y q).symm
 
 /-- The `(p+1)`-st power of the monad is the `p`-th Čech level: this is the isomorphism of
 functors `Stacks.EtaleCohomology.cechSheafIterateIso`. -/
 public def firstPageStep₄ [IsFinite f] (p q : ℕ) :
-    (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)).iterate (p + 1) ⋙
+    (CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)) (p + 1)) ⋙
         sheafHFunctor Y q ≅
       (smallEtalePullbackAb (cechProjection f p) ⋙
         smallEtalePushforwardAb (cechProjection f p)) ⋙ sheafHFunctor Y q :=
@@ -418,7 +418,7 @@ public lemma cechAbutmentFiltration_finite (n : ℕ)
     (cechCobarComplex f F) ⟨0, inferInstance⟩ (n : ℤ)
   refine ⟨s, t, hst, ?_, ?_⟩
   · rw [cechAbutmentFiltration_eq_exists, hs]
-    exact Subobject.exists_obj_top_of_isIso _
+    exact CategoryTheory.Subobject.exists_obj_top_of_isIso _
   · rw [cechAbutmentFiltration_eq_exists, ht, Subobject.exists_eq_imageSubobject,
       Subobject.bot_arrow, zero_comp, imageSubobject_zero]
 

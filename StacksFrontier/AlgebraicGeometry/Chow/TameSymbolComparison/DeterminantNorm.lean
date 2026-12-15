@@ -32,7 +32,7 @@ residue-field determinant of multiplication by `w` is the norm `N_{L/κ}(w)`
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Module.FiniteLength AlgebraicGeometry
+open CategoryTheory IsLocalRing _root_.Stacks.Module.FiniteLength AlgebraicGeometry
 
 universe u v
 
@@ -48,15 +48,15 @@ read `κ`-linearly, the residue-field determinant of Stacks 02PN is the determin
 algebra. -/
 theorem determinantAutomorphism_eq_det (e : M ≃ₗ[R] M) (hM : IsFiniteLength R M)
     (eK : M →ₗ[ResidueField R] M) (he : ∀ x, eK x = e x) :
-    (determinantAutomorphism e hM : ResidueField R) = LinearMap.det eK := by
+    (AlgebraicGeometry.determinantAutomorphism e hM : ResidueField R) = LinearMap.det eK := by
   classical
   let K := ResidueField R
   let DF := determinantFunctor.{u, v} R
   let mObj : FiniteLengthModuleIso.{u, v} R := ⟨⟨ModuleCat.of R M, hM⟩⟩
   let eMor : mObj ⟶ mObj := ⟨ObjectProperty.isoMk _ e.toModuleIso⟩
   let F := DF.mapLinearEquiv eMor
-  have hdet : (determinantAutomorphism e hM : K) = (F.det : K) := rfl
-  have hF := linearEquiv_eq_det_smul_id (finrank_determinant_eq_one hM) F
+  have hdet : (AlgebraicGeometry.determinantAutomorphism e hM : K) = (F.det : K) := rfl
+  have hF := AlgebraicGeometry.linearEquiv_eq_det_smul_id (finrank_determinant_eq_one hM) F
   let Cmp := determinantExteriorPowerComparison R M
   set n := Module.finrank K M with hn
   have hLen : moduleLength R M = n := Cmp.length_eq_finrank
@@ -94,7 +94,7 @@ theorem determinantAutomorphism_eq_norm {L : Type v} [CommRing L] [Algebra R L]
     [Algebra (ResidueField R) L] [IsScalarTower R (ResidueField R) L]
     [Module.Finite (ResidueField R) L] (e : L ≃ₗ[R] L) (hL : IsFiniteLength R L) (w : L)
     (he : ∀ x, e x = w * x) :
-    (determinantAutomorphism e hL : ResidueField R) = Algebra.norm (ResidueField R) w := by
+    (AlgebraicGeometry.determinantAutomorphism e hL : ResidueField R) = Algebra.norm (ResidueField R) w := by
   rw [determinantAutomorphism_eq_det e hL (Algebra.lmul (ResidueField R) L w)
     (fun x ↦ by rw [he]; rfl), Algebra.norm_apply]
 

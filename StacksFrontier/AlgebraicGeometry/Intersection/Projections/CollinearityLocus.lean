@@ -93,9 +93,10 @@ underlying closed subset.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -162,7 +163,7 @@ private instance locallyOfFiniteType_toSpec [FiniteDimensional k V] [Nontrivial 
 
 /-- The product `𝐏(V) ×_k 𝐏(V)`. -/
 public abbrev prodTwo : Scheme.{u} :=
-  pullback (projectiveSpaceOfModuleToSpec k V) (projectiveSpaceOfModuleToSpec k V)
+  Limits.pullback (projectiveSpaceOfModuleToSpec k V) (projectiveSpaceOfModuleToSpec k V)
 
 /-- The structure morphism of `𝐏(V) ×_k 𝐏(V)` over `Spec k`. -/
 public def prodTwoToSpec : prodTwo k V ⟶ Spec (.of k) :=
@@ -171,7 +172,7 @@ public def prodTwoToSpec : prodTwo k V ⟶ Spec (.of k) :=
 
 /-- The product `𝐏(V) ×_k 𝐏(V) ×_k 𝐏(V)`, formed as `(𝐏(V) ×_k 𝐏(V)) ×_k 𝐏(V)`. -/
 public abbrev prodThree : Scheme.{u} :=
-  pullback (prodTwoToSpec k V) (projectiveSpaceOfModuleToSpec k V)
+  Limits.pullback (prodTwoToSpec k V) (projectiveSpaceOfModuleToSpec k V)
 
 /-- The projection of the triple product to the product of the first two factors. -/
 public def prFst : prodThree k V ⟶ prodTwo k V := pullback.fst _ _
@@ -429,7 +430,7 @@ change along that morphism of the projection of the collinearity subscheme to th
 factors. Over `S = Y × Z` its points are the triples `(y, z, p)` with `p` on the line joining
 `y` to `z`. -/
 public def incidenceVariety {S : Scheme.{u}} (f : S ⟶ prodTwo k V) : Scheme.{u} :=
-  pullback (collinearProj k V) f
+  Limits.pullback (collinearProj k V) f
 
 /-- The projection of the incidence variety to its base. -/
 public def incidenceVarietyToBase {S : Scheme.{u}} (f : S ⟶ prodTwo k V) :
@@ -472,7 +473,7 @@ public def closedSubschemeOfToSpec (Y : Set (projectiveSpaceOfModule k V)) (hY :
 /-- The product over `Spec k` of two closed subschemes of `𝐏(V)`. -/
 public def prodOfClosed (Y Z : Set (projectiveSpaceOfModule k V)) (hY : IsClosed Y)
     (hZ : IsClosed Z) : Scheme.{u} :=
-  pullback (closedSubschemeOfToSpec k V Y hY) (closedSubschemeOfToSpec k V Z hZ)
+  Limits.pullback (closedSubschemeOfToSpec k V Y hY) (closedSubschemeOfToSpec k V Z hZ)
 
 /-- The closed immersion of the product of two closed subschemes of `𝐏(V)` into
 `𝐏(V) ×_k 𝐏(V)`. -/
@@ -491,3 +492,4 @@ public def incidenceVarietyOfClosed (Y Z : Set (projectiveSpaceOfModule k V)) (h
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -60,10 +60,11 @@ map on global sections, rather than as sections over the chart `V` alone.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
-open Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
+open _root_.Stacks.Sheaves.ToposPullback
 
 universe w v u u'
 
@@ -93,10 +94,10 @@ of `g_*E` over the terminal object `T'` is the terminal map `h_V ⟶ 1` followed
 theorem yonedaEquiv_symm_map_from_terminal (hT' : IsTerminal T') (E : Sheaf J (Type w)) (V : D)
     (x : (g.pushforward.obj E).obj.obj (op T')) :
     K.yonedaEquiv.symm ((g.pushforward.obj E).obj.map (hT'.from V).op x) =
-      terminal.from (K.yoneda.obj V) ≫ Sheaf.terminalObjHomEquiv hT' (g.pushforward.obj E) x := by
+      terminal.from (K.yoneda.obj V) ≫ CategoryTheory.Sheaf.terminalObjHomEquiv hT' (g.pushforward.obj E) x := by
   apply K.yonedaEquiv.injective
   rw [Equiv.apply_symm_apply, K.yonedaEquiv_comp]
-  exact (Sheaf.sectionsFunctor_map_terminalObjHomEquiv hT' x (op V)
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_terminalObjHomEquiv hT' x (op V)
     (K.yonedaEquiv (terminal.from (K.yoneda.obj V)))).symm
 
 /-- **The transpose of the restriction of a global section is constant.**  The morphism
@@ -108,7 +109,7 @@ theorem homEquiv_symm_yonedaEquiv_symm_map_from_terminal (hT : IsTerminal T) (hT
     (g.adj.homEquiv (K.yoneda.obj V) E).symm
         (K.yonedaEquiv.symm ((g.pushforward.obj E).obj.map (hT'.from V).op x)) =
       terminal.from (g.inverseImage.obj (K.yoneda.obj V)) ≫
-        Sheaf.terminalObjHomEquiv hT E (g.pushforwardTerminalSectionsEquiv hT hT' E x) := by
+        CategoryTheory.Sheaf.terminalObjHomEquiv hT E (g.pushforwardTerminalSectionsEquiv hT hT' E x) := by
   rw [g.yonedaEquiv_symm_map_from_terminal hT' E V x, g.adj.homEquiv_naturality_left_symm,
     g.inverseImage_map_terminal_from (K.yoneda.obj V), Category.assoc,
     pushforwardTerminalSectionsEquiv_apply, Equiv.apply_symm_apply]
@@ -120,13 +121,13 @@ adjunction and Yoneda to the restriction to `V` of a global section `x` of `g_*E
 `x` itself, restricted from the terminal object to `U`. -/
 theorem sectionsFunctor_map_yoneda_from_terminal (hT : IsTerminal T) (hT' : IsTerminal T')
     (E : Sheaf J (Type w)) (V : D) (x : (g.pushforward.obj E).obj.obj (op T')) (U : Cᵒᵖ)
-    (s : (sectionsFunctor J U).obj (g.inverseImage.obj (K.yoneda.obj V))) :
-    (sectionsFunctor J U).map ((g.adj.homEquiv (K.yoneda.obj V) E).symm
+    (s : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (g.inverseImage.obj (K.yoneda.obj V))) :
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map ((g.adj.homEquiv (K.yoneda.obj V) E).symm
         (K.yonedaEquiv.symm ((g.pushforward.obj E).obj.map (hT'.from V).op x))) s =
       E.obj.map (hT.from U.unop).op (g.pushforwardTerminalSectionsEquiv hT hT' E x) := by
   rw [g.homEquiv_symm_yonedaEquiv_symm_map_from_terminal hT hT' E V x,
-    (sectionsFunctor J U).map_comp_apply]
-  exact Sheaf.sectionsFunctor_map_terminalObjHomEquiv hT _ U _
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply]
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_terminalObjHomEquiv hT _ U _
 
 end Sets
 
@@ -144,10 +145,10 @@ bijection followed by the inverse of the adjunction bijection.  The ring isomorp
 from bijectivity rather than from an explicit inverse, so this has to be read off from
 `MorphismOfTopoi.inverseImageYonedaRingHom_apply`. -/
 theorem inverseImageYonedaRingEquiv_symm_apply (V : D)
-    (z : (sectionsFunctor K (op V)).obj
-      (ringSheaf (pullbackRingSheaf K g.pushforward R))) :
+    (z : (CategoryTheory.Sheaf.sectionsFunctor K (op V)).obj
+      (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf K g.pushforward R))) :
     (inverseImageYonedaRingEquiv g R V).symm z =
-      (g.adj.homEquiv (K.yoneda.obj V) (ringSheaf R)).symm (K.yonedaEquiv.symm z) := by
+      (g.adj.homEquiv (K.yoneda.obj V) (CategoryTheory.Sheaf.ringSheaf R)).symm (K.yonedaEquiv.symm z) := by
   apply (inverseImageYonedaRingEquiv g R V).injective
   rw [RingEquiv.apply_symm_apply, inverseImageYonedaRingEquiv_apply,
     inverseImageYonedaRingHom_apply, Equiv.apply_symm_apply]
@@ -165,15 +166,15 @@ transport, as a function pulled back from the source's own global functions, rat
 a section over the chart `V`. -/
 theorem sectionsEvalRingHom_inverseImageYonedaRingEquiv_symm_map_from_terminal
     (hT : IsTerminal T) (hT' : IsTerminal T') (V : D)
-    (x : (g.pushforward.obj (ringSheaf R)).obj.obj (op T')) (U : Cᵒᵖ)
-    (s : (sectionsFunctor J U).obj (g.inverseImage.obj (K.yoneda.obj V))) :
-    sectionsEvalRingHom U s ((inverseImageYonedaRingEquiv g R V).symm
-        ((g.pushforward.obj (ringSheaf R)).obj.map (hT'.from V).op x)) =
-      (ringSheaf R).obj.map (hT.from U.unop).op
-        (g.pushforwardTerminalSectionsEquiv hT hT' (ringSheaf R) x) := by
-  refine (sectionsEvalRingHom_apply U s _).trans
-    (Eq.trans ?_ (g.sectionsFunctor_map_yoneda_from_terminal hT hT' (ringSheaf R) V x U s))
-  exact congrArg (fun m => (sectionsFunctor J U).map m s)
+    (x : (g.pushforward.obj (CategoryTheory.Sheaf.ringSheaf R)).obj.obj (op T')) (U : Cᵒᵖ)
+    (s : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (g.inverseImage.obj (K.yoneda.obj V))) :
+    CategoryTheory.Sheaf.sectionsEvalRingHom U s ((inverseImageYonedaRingEquiv g R V).symm
+        ((g.pushforward.obj (CategoryTheory.Sheaf.ringSheaf R)).obj.map (hT'.from V).op x)) =
+      (CategoryTheory.Sheaf.ringSheaf R).obj.map (hT.from U.unop).op
+        (g.pushforwardTerminalSectionsEquiv hT hT' (CategoryTheory.Sheaf.ringSheaf R) x) := by
+  refine (CategoryTheory.Sheaf.sectionsEvalRingHom_apply U s _).trans
+    (Eq.trans ?_ (g.sectionsFunctor_map_yoneda_from_terminal hT hT' (CategoryTheory.Sheaf.ringSheaf R) V x U s))
+  exact congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J U).map m s)
     (inverseImageYonedaRingEquiv_symm_apply g R V _)
 
 end Rings
@@ -181,3 +182,4 @@ end Rings
 end MorphismOfTopoi
 
 end
+end Stacks

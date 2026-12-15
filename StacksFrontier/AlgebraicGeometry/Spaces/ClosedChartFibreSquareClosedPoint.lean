@@ -30,15 +30,17 @@ point of the scheme `U'`.
 * [Stacks Project, Tag 0DS9](https://stacks.math.columbia.edu/tag/0DS9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chart of a small étale neighbourhood of a geometric point of a represented presheaf is the
 Yoneda image of a morphism of the site whose morphism of schemes is étale. -/
@@ -83,7 +85,7 @@ theorem hasClosedChartFibreSquare_of_isClosed_pointsToScheme
     {W Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U U' : BigFppfOver B S hS}
     (hW : IsAlgebraicSpace B S hS W) (hZ : IsAlgebraicSpace B S hS Z)
     (k : W ⟶ yoneda.obj U) (h : U' ⟶ U)
-    (hh : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h))
+    (hh : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h))
     (π₁ : Z ⟶ W) (π₂ : Z ⟶ yoneda.obj U')
     (hsq₀ : IsPullback π₁ π₂ k (yoneda.map h))
     (a : GeometricPoint B S hS Z)
@@ -115,7 +117,7 @@ theorem hasClosedChartFibreSquare_of_isClosed_pointsToScheme
           (IsLocalRing.closedPoint (chartGeometricPoint M).residueField))))} : Set _) := by
     rw [hgsnd]
     exact isClosed_singleton_asFiber_of_isClosed _ _ hPcl
-  have hghft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map gh) := by
+  have hghft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map gh) := by
     obtain ⟨cP, hcP, _⟩ := exists_yoneda_map_chart_etale B S hS P
     obtain ⟨cQ, hcQ, -⟩ := exists_yoneda_map_chart_etale B S hS Q
     have hsite : cP ≫ h = gh ≫ cQ := by
@@ -125,7 +127,7 @@ theorem hasClosedChartFibreSquare_of_isClosed_pointsToScheme
         (BigFppfOver.toScheme B S hS).map gh ≫ (BigFppfOver.toScheme B S hS).map cQ := by
       rw [← Functor.map_comp, ← Functor.map_comp, hsite]
     let := hh
-    have hleft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map cP ≫
+    have hleft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map cP ≫
         (BigFppfOver.toScheme B S hS).map h) := inferInstance
     rw [hschemes] at hleft
     exact LocallyOfFiniteType.of_comp hleft
@@ -140,3 +142,4 @@ theorem hasClosedChartFibreSquare_of_isClosed_pointsToScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

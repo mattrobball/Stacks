@@ -26,6 +26,7 @@ short exact sequence formed by the kernel.
 * [Stacks Project, Tag 0FJJ](https://stacks.math.columbia.edu/tag/0FJJ)
 -/
 
+namespace Stacks
 namespace TwoTermComplex
 
 /-! ### The canonical element is preserved -/
@@ -227,3 +228,4 @@ public theorem determinantEquivOfSurjectiveQuasiIso_apply_delta
 end
 
 end TwoTermComplex
+end Stacks

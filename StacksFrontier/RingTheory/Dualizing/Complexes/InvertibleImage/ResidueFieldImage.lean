@@ -12,9 +12,10 @@ degree is a brick killed by `m`, and relates the self-extensions `κ ⟶ κ⟦1�
 on `m` with values in `κ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
@@ -336,7 +337,7 @@ public noncomputable def boundedRingToResidueFieldHomLinearEquiv
 
 /-- The residue field has no endomorphisms other than zero and isomorphisms. -/
 public theorem isBrick_residueField_moduleCat (m : Ideal A) [m.IsMaximal] :
-    IsBrick (ModuleCat.of A m.ResidueField) := by
+    CategoryTheory.IsBrick (ModuleCat.of A m.ResidueField) := by
   intro f
   have : Simple (ModuleCat.of A m.ResidueField) :=
     (simple_iff_isSimpleModule' _).2 (isSimpleModule_residueField m)
@@ -344,13 +345,13 @@ public theorem isBrick_residueField_moduleCat (m : Ideal A) [m.IsMaximal] :
 
 /-- The residue field in any degree is a brick of the derived category. -/
 public theorem isBrick_residueObject_obj (m : Ideal A) [m.IsMaximal] (n : ℤ) :
-    IsBrick (residueObject m n).obj :=
+    CategoryTheory.IsBrick (residueObject m n).obj :=
   (isBrick_residueField_moduleCat m).map (DerivedCategory.singleFunctor (ModuleCat.{u} A) n)
 
 /-- The residue field in any degree is a brick of the bounded coherent derived category. -/
 public theorem isBrick_residueObject (m : Ideal A) [m.IsMaximal] (n : ℤ) :
-    IsBrick (residueObject m n) :=
-  IsBrick.of_map (ObjectProperty.ι _) (isBrick_residueObject_obj m n)
+    CategoryTheory.IsBrick (residueObject m n) :=
+  CategoryTheory.IsBrick.of_map (ObjectProperty.ι _) (isBrick_residueObject_obj m n)
 
 /-- The residue field in any degree is a nonzero object of the derived category. -/
 public theorem not_isZero_residueObject_obj (m : Ideal A) [m.IsMaximal] (n : ℤ) :
@@ -523,3 +524,4 @@ public theorem exists_ne_zero_hom_residueObject_shift_one [IsNoetherianRing A] (
 end Dualizing
 
 end
+end Stacks

@@ -19,6 +19,7 @@ bidegree projections and of the relative and base differentials, with the comple
 completed square-zero identity and the completed projection identities.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -28,8 +29,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe uA uB uW uM
 
@@ -65,8 +66,8 @@ variable (A : Type uA) [CommRing A] (B : DividedPowerRing.{uB}) [Algebra A B] (W
 `p`-adic completion of `Crystalline.DividedPowerPolynomial.formsBidegreeProjection`. -/
 def completedFormsBidegreeProjection (n i : ℕ) :
     completedPolynomialForms A B W p n →+ completedPolynomialForms A B W p n :=
-  PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsBidegreeProjection A B W n i).toAddMonoidHom
 
 omit [LinearOrder W] in
@@ -75,8 +76,8 @@ omit [LinearOrder W] in
 lemma. -/
 theorem completedFormsBidegreeProjection_eq (n i : ℕ) :
     completedFormsBidegreeProjection A B W p n i =
-      PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
+      PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (formsBidegreeProjection A B W n i).toAddMonoidHom :=
   rfl
 
@@ -98,16 +99,16 @@ completion `D` of `B` by
 structure of `Ω̂ⁿ_{D'}` is installed. -/
 def completedFormsRelDifferential (n : ℕ) :
     completedPolynomialForms A B W p n →+ completedPolynomialForms A B W p (n + 1) :=
-  PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsRelDifferentialAux A B W n).toAddMonoidHom
 
 omit [LinearOrder W] in
 /-- The completed relative differential, unfolded. -/
 theorem completedFormsRelDifferential_eq (n : ℕ) :
     completedFormsRelDifferential A B W p n =
-      PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
+      PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (formsRelDifferentialAux A B W n).toAddMonoidHom :=
   rfl
 
@@ -123,16 +124,16 @@ omit [LinearOrder W] in
 `Crystalline.DividedPowerPolynomial.formsBaseDifferential`. -/
 def completedFormsBaseDifferential (n : ℕ) :
     completedPolynomialForms A B W p n →+ completedPolynomialForms A B W p (n + 1) :=
-  PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsBaseDifferential A B W n).toAddMonoidHom
 
 omit [LinearOrder W] in
 /-- The completed base differential, unfolded. -/
 theorem completedFormsBaseDifferential_eq (n : ℕ) :
     completedFormsBaseDifferential A B W p n =
-      PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
+      PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (formsBaseDifferential A B W n).toAddMonoidHom :=
   rfl
 
@@ -148,10 +149,10 @@ omit [LinearOrder W] in
 `p`-adic completion, every map in it being the completion of its uncompleted counterpart. -/
 theorem completedDividedPowerDeRham_eq_completedFormsRelDifferential_add (n : ℕ)
     (x : completedPolynomialForms A B W p n) :
-    completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W) n x =
+    completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n x =
       completedFormsRelDifferential A B W p n x + completedFormsBaseDifferential A B W p n x := by
   have huncomp : dividedPowerDeRhamHom (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowers B W) n =
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n =
       (formsRelDifferentialAux A B W n).toAddMonoidHom +
         (formsBaseDifferential A B W n).toAddMonoidHom :=
       by
@@ -160,12 +161,12 @@ theorem completedDividedPowerDeRham_eq_completedFormsRelDifferential_add (n : �
       LinearMap.toAddMonoidHom_coe]
     exact dividedPowerDeRham_eq_formsRelDifferential_add A B W n y
   have hcomp : completedDividedPowerDeRham p A
-        (setIndexedDividedPowerPolynomialDividedPowers B W) n =
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n =
       completedFormsRelDifferential A B W p n + completedFormsBaseDifferential A B W p n := by
     rw [completedFormsRelDifferential_eq, completedFormsBaseDifferential_eq,
       completedDividedPowerDeRham_eq_mapAddHom, huncomp]
-    exact PAdicCompletion.mapAddHom_add p (setIndexedDividedPowerPolynomialAlgebra B W)
-      (setIndexedDividedPowerPolynomialAlgebra B W)
+    exact PAdicCompletion.mapAddHom_add p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
       (formsRelDifferentialAux A B W n).toAddMonoidHom
       (formsBaseDifferential A B W n).toAddMonoidHom
   exact DFunLike.congr_fun hcomp x
@@ -174,9 +175,9 @@ theorem completedDividedPowerDeRham_eq_completedFormsRelDifferential_add (n : �
 theorem completedFormsRelDifferential_comp_completedFormsRelDifferential (n : ℕ) :
     (completedFormsRelDifferential A B W p (n + 1)).comp
       (completedFormsRelDifferential A B W p n) = 0 :=
-  PAdicCompletion.mapAddHom_comp_eq_zero p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom_comp_eq_zero p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsRelDifferentialAux A B W n).toAddMonoidHom
     (formsRelDifferentialAux A B W (n + 1)).toAddMonoidHom _ _
     (completedFormsRelDifferential_eq A B W p n)
@@ -206,8 +207,8 @@ theorem completedFormsBidegreeProjection_sum (n : ℕ)
   have hcomp : (∑ i ∈ Finset.range (n + 1), completedFormsBidegreeProjection A B W p n i) =
       AddMonoidHom.id (completedPolynomialForms A B W p n) := by
     rw [show (∑ i ∈ Finset.range (n + 1), completedFormsBidegreeProjection A B W p n i) =
-        PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-          (setIndexedDividedPowerPolynomialAlgebra B W)
+        PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           (∑ i ∈ Finset.range (n + 1),
             (formsBidegreeProjection A B W n i).toAddMonoidHom) from
       (PAdicCompletion.mapAddHom_sum p _ _ _ _).symm, huncomp,
@@ -231,17 +232,17 @@ theorem completedFormsBidegreeProjection_completedFormsBaseDifferential_eq_zero 
       formsBidegreeProjection_formsBaseDifferential_eq_zero A B W n hli y
   have hinner : (completedFormsBaseDifferential A B W p n).comp
       (completedFormsBidegreeProjection A B W p n i) =
-      PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
+      PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         ((formsBaseDifferential A B W n).toAddMonoidHom.comp
           (formsBidegreeProjection A B W n i).toAddMonoidHom) :=
-    (PAdicCompletion.mapAddHom_comp p (setIndexedDividedPowerPolynomialAlgebra B W)
-      (setIndexedDividedPowerPolynomialAlgebra B W)
-      (setIndexedDividedPowerPolynomialAlgebra B W) _ _).symm
+    (PAdicCompletion.mapAddHom_comp p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _ _).symm
   have hcomp := PAdicCompletion.mapAddHom_comp_eq_zero p
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     ((formsBaseDifferential A B W n).toAddMonoidHom.comp
       (formsBidegreeProjection A B W n i).toAddMonoidHom)
     (formsBidegreeProjection A B W (n + 1) l).toAddMonoidHom _ _ hinner
@@ -276,3 +277,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

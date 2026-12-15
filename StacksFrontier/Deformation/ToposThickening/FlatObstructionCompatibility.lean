@@ -29,10 +29,11 @@ map induced by `f^*𝒥₂ ⟶ f^*𝒥₁`, is in
 * [Stacks Project, Tag 08MJ](https://stacks.math.columbia.edu/tag/08MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v₂ u₂ w₂ vS uS wS vS₁ uS₁ wS₁ vS₂ uS₂ wS₂ e
 
@@ -98,3 +99,4 @@ end MorphismOfFirstOrderThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

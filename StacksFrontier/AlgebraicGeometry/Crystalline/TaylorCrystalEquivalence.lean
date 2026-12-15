@@ -134,6 +134,7 @@ type enters.
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -143,7 +144,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u uI
 
@@ -356,3 +357,4 @@ end Tag
 end Crystalline
 
 end
+end Stacks

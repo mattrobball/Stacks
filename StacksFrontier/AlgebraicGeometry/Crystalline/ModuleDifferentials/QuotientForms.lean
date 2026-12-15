@@ -125,6 +125,7 @@ comparisons.  Only the second is proved here; the naturality of
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v
@@ -690,3 +691,4 @@ end PAdicLevel
 end Crystalline
 
 end
+end Stacks

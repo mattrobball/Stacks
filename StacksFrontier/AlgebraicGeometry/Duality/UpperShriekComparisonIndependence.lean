@@ -35,7 +35,7 @@ uses the base change map of [Stacks, Tag 0A9L] only at the bounded below objects
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -56,14 +56,14 @@ theorem isIso_map_comparisonMap_congr {X Y : Scheme.{u}} [CompactSpace X] [Quasi
         (quasiCoherentDerivedPullbackTensorIso q').hom E K)]
     {E : Type*} [Category E] (H : quasiCoherentDerivedCategory X ⥤ E)
     (K L : quasiCoherentDerivedCategory Y) :
-    IsIso (H.map ((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs q)).comparisonMap
+    IsIso (H.map ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
         (twistedInverseImageAdjunction q (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
-          K L)) ↔
-      IsIso (H.map ((quasiCoherentDerivedAdjunction q'
+          K L))) ↔
+      IsIso (H.map ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction q'
         (isQuasicoherent_homology_derivedPullback' q')
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs q')).comparisonMap
-        (twistedInverseImageAdjunction q' (isQuasicoherent_homology_derivedPushforward_of_qcqs q'))
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs q'))
+        (twistedInverseImageAdjunction q' (isQuasicoherent_homology_derivedPushforward_of_qcqs q')))
           K L)) := by
   subst h; rfl
 
@@ -87,20 +87,20 @@ identification of the twisted inverse images, for invertibility after any functo
 ([Stacks, Tag 0B6R] with the composition formulas for `Lh^*`, `Rh_*` and `a_h`). -/
 theorem isIso_map_comparisonMap_comp_iff {E : Type*} [Category E]
     (H : quasiCoherentDerivedCategory Z ⥤ E) (K L : quasiCoherentDerivedCategory Y) :
-    IsIso (H.map ((quasiCoherentDerivedAdjunction (g ≫ q)
+    IsIso (H.map ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction (g ≫ q)
         (isQuasicoherent_homology_derivedPullback' (g ≫ q))
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ q))).comparisonMap
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ q)))
         (twistedInverseImageAdjunction (g ≫ q)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ q))) K L)) ↔
-      IsIso (H.map (((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ q))) K L))) ↔
+      IsIso (H.map ((CategoryTheory.Adjunction.comparisonMap ((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs q)).comp
         (quasiCoherentDerivedAdjunction g (isQuasicoherent_homology_derivedPullback' g)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs g))).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs g)))
         ((twistedInverseImageAdjunction g
           (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).comp
           (twistedInverseImageAdjunction q
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs q))) K L)) := by
-  rw [Adjunction.isIso_map_comparisonMap_iff_of_iso
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs q))) K L))) := by
+  rw [CategoryTheory.Adjunction.isIso_map_comparisonMap_iff_of_iso
     ((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs q)).comp
       (quasiCoherentDerivedAdjunction g (isQuasicoherent_homology_derivedPullback' g)
@@ -108,7 +108,7 @@ theorem isIso_map_comparisonMap_comp_iff {E : Type*} [Category E]
     (quasiCoherentDerivedAdjunction (g ≫ q) (isQuasicoherent_homology_derivedPullback' (g ≫ q))
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ q)))
     (quasiCoherentDerivedPullbackCompIso g q)
-    (NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso g q).hom),
+    (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso g q).hom),
     H.map_comp, isIso_comp_right_iff]
 
 end Comp
@@ -120,7 +120,7 @@ private theorem isIso_map_pullback_comparisonMap_comp_iff {U V X Y B : Scheme.{u
     [CompactSpace U] [QuasiSeparatedSpace U] [CompactSpace V] [QuasiSeparatedSpace V]
     [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace Y] [CompactSpace B]
     [QuasiSeparatedSpace B] {j' : U ⟶ X} {f' : U ⟶ V} {f : X ⟶ Y} {j : V ⟶ Y}
-    (p : Y ⟶ B) (sq : IsPullback j' f' f j) [IsOpenImmersion j] [IsNoetherian Y]
+    (p : Y ⟶ B) (sq : IsPullback j' f' f j) [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian Y]
     [IsProper f]
     [∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
       IsIso (projectionFormulaMap f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -136,24 +136,24 @@ private theorem isIso_map_pullback_comparisonMap_comp_iff {U V X Y B : Scheme.{u
       IsIso (projectionFormulaMap f' (isQuasicoherent_homology_derivedPushforward_of_qcqs f')
         (quasiCoherentDerivedPullbackTensorIso f').hom E K)]
     [∀ A C : quasiCoherentDerivedCategory V,
-      IsIso ((quasiCoherentDerivedAdjunction f' (isQuasicoherent_homology_derivedPullback' f')
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs f')).comparisonMap
+      IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f' (isQuasicoherent_homology_derivedPullback' f')
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
         (twistedInverseImageAdjunction f'
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs f')) A C)]
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs f')) A C))]
     (K L : quasiCoherentDerivedCategory B) (hL : DerivedCategoryB.IsBoundedBelow L.obj)
     (hKL : DerivedCategoryB.IsBoundedBelow (K ⊗ L).obj) :
     IsIso ((quasiCoherentDerivedPullback' j').map
-        ((quasiCoherentDerivedAdjunction (f ≫ p)
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction (f ≫ p)
           (isQuasicoherent_homology_derivedPullback' (f ≫ p))
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs (f ≫ p))).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs (f ≫ p)))
           (twistedInverseImageAdjunction (f ≫ p)
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs (f ≫ p))) K L)) ↔
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs (f ≫ p))) K L))) ↔
       IsIso ((twistedInverseImage f' (isQuasicoherent_homology_derivedPushforward_of_qcqs f')).map
         ((quasiCoherentDerivedPullback' j).map
-          ((quasiCoherentDerivedAdjunction p (isQuasicoherent_homology_derivedPullback' p)
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs p)).comparisonMap
+          ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction p (isQuasicoherent_homology_derivedPullback' p)
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs p))
             (twistedInverseImageAdjunction p
-              (isQuasicoherent_homology_derivedPushforward_of_qcqs p)) K L))) := by
+              (isQuasicoherent_homology_derivedPushforward_of_qcqs p)) K L)))) := by
   have : IsOpenImmersion j' := MorphismProperty.of_isPullback sq.flip inferInstance
   have := isNoetherian_of_isProper f
   have : IsProper f' := MorphismProperty.of_isPullback sq inferInstance
@@ -190,8 +190,8 @@ private theorem isIso_map_pullback_comparisonMap_comp_iff {U V X Y B : Scheme.{u
     (quasiCoherentDerivedPullbackCompIso f' j)
     (quasiCoherentDerivedPullbackCompIso j' f ≪≫ quasiCoherentDerivedPullbackCongr sq.w)
     (Stacks.CategoryTheory.BaseChange.squareComposite_δ_compat _ _
-      (NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f' j).hom)
-      (NatTrans.IsMonoidal.δ_comp_tensorHom
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f' j).hom)
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
         (quasiCoherentDerivedPullbackCompIso j' f ≪≫ quasiCoherentDerivedPullbackCongr sq.w).hom))
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
     (twistedInverseImageAdjunction f'
@@ -199,8 +199,8 @@ private theorem isIso_map_pullback_comparisonMap_comp_iff {U V X Y B : Scheme.{u
 
 section CompactificationData
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S]
-  {X Y : FTS S} (f : X ⟶ Y) (c₁ c₂ : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S]
+  {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
   (g : c₁.space ⟶ c₂.space) [IsProper g]
   [∀ (E : quasiCoherentDerivedCategory c₁.space) (K : quasiCoherentDerivedCategory Y.left),
     IsIso (projectionFormulaMap c₁.toBase
@@ -232,27 +232,27 @@ theorem isIso_map_comparisonMap_iff_of_compactificationMap (hg : g ≫ c₂.toBa
     (K L : quasiCoherentDerivedCategory Y.left) (hL : DerivedCategoryB.IsBoundedBelow L.obj)
     (hKL : DerivedCategoryB.IsBoundedBelow (K ⊗ L).obj) :
     IsIso ((quasiCoherentDerivedPullback' c₁.immersion).map
-        ((quasiCoherentDerivedAdjunction c₁.toBase
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction c₁.toBase
           (isQuasicoherent_homology_derivedPullback' c₁.toBase)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase)).comparisonMap
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase))
           (twistedInverseImageAdjunction c₁.toBase
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase)) K L)) ↔
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase)) K L))) ↔
       IsIso ((quasiCoherentDerivedPullback' c₂.immersion).map
-        ((quasiCoherentDerivedAdjunction c₂.toBase
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction c₂.toBase
           (isQuasicoherent_homology_derivedPullback' c₂.toBase)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase)).comparisonMap
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase))
           (twistedInverseImageAdjunction c₂.toBase
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase)) K L)) := by
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase)) K L))) := by
   have : (quasiCoherentDerivedPushforward (𝟙 X.left)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))).IsEquivalence :=
     Functor.isEquivalence_of_iso (quasiCoherentDerivedPushforwardIdIso X.left _).symm
   have : ∀ A B : quasiCoherentDerivedCategory X.left,
-      IsIso ((quasiCoherentDerivedAdjunction (𝟙 X.left)
+      IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction (𝟙 X.left)
         (isQuasicoherent_homology_derivedPullback' (𝟙 X.left))
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))).comparisonMap
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)))
         (twistedInverseImageAdjunction (𝟙 X.left)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))) A B) :=
-    fun A B => Adjunction.isIso_comparisonMap_of_isEquivalence _ _ A B
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))) A B)) :=
+    fun A B => CategoryTheory.Adjunction.isIso_comparisonMap_of_isEquivalence _ _ A B
   rw [isIso_map_comparisonMap_congr hg.symm,
     isIso_map_pullback_comparisonMap_comp_iff c₂.toBase sq K L hL hKL]
   exact NatIso.isIso_map_iff (twistedInverseImageIdIso X.left _) _
@@ -261,10 +261,10 @@ end CompactificationData
 
 section ClosedInOpen
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {U V : FTS S} (g : U ⟶ V)
-  {A P : Scheme.{u}} [IsNoetherian P] [CompactSpace A] [QuasiSeparatedSpace A]
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {U V : AlgebraicGeometry.FTS S} (g : U ⟶ V)
+  {A P : Scheme.{u}} [AlgebraicGeometry.IsNoetherian P] [CompactSpace A] [QuasiSeparatedSpace A]
   (π : P ⟶ V.left) [IsProper π] (a : A ⟶ P) [IsOpenImmersion a] (ι : U.left ⟶ A)
   [IsClosedImmersion ι]
   [∀ (E : quasiCoherentDerivedCategory P) (K : quasiCoherentDerivedCategory V.left),
@@ -293,23 +293,23 @@ closed immersion and a projective space, through [Stacks, Tag 0B6R] and [Stacks,
 theorem isIso_map_comparisonMap_of_closedInOpen
     (K L : quasiCoherentDerivedCategory V.left) (hL : DerivedCategoryB.IsBoundedBelow L.obj)
     (hKL : DerivedCategoryB.IsBoundedBelow (K ⊗ L).obj)
-    (hπ : IsIso ((quasiCoherentDerivedAdjunction π (isQuasicoherent_homology_derivedPullback' π)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs π)).comparisonMap
+    (hπ : IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction π (isQuasicoherent_homology_derivedPullback' π)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs π))
       (twistedInverseImageAdjunction π
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs π)) K L))
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs π)) K L)))
     (hι : ∀ B C : quasiCoherentDerivedCategory A,
-      IsIso ((quasiCoherentDerivedAdjunction ι (isQuasicoherent_homology_derivedPullback' ι)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs ι)).comparisonMap
+      IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction ι (isQuasicoherent_homology_derivedPullback' ι)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs ι))
       (twistedInverseImageAdjunction ι
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs ι)) B C)) :
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs ι)) B C))) :
     IsIso ((quasiCoherentDerivedPullback' (closedInOpenImmersion a ι).toImage).map
-      ((quasiCoherentDerivedAdjunction ((closedInOpenImmersion a ι).imageι ≫ π)
+      ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction ((closedInOpenImmersion a ι).imageι ≫ π)
         (isQuasicoherent_homology_derivedPullback' ((closedInOpenImmersion a ι).imageι ≫ π))
       (isQuasicoherent_homology_derivedPushforward_of_qcqs
-        ((closedInOpenImmersion a ι).imageι ≫ π))).comparisonMap
+        ((closedInOpenImmersion a ι).imageι ≫ π)))
         (twistedInverseImageAdjunction ((closedInOpenImmersion a ι).imageι ≫ π)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs
-            ((closedInOpenImmersion a ι).imageι ≫ π))) K L)) := by
+            ((closedInOpenImmersion a ι).imageι ≫ π))) K L))) := by
   exact (isIso_map_pullback_comparisonMap_comp_iff π (isPullback_closedInOpen a ι) K L hL hKL).2
     inferInstance
 

@@ -67,6 +67,7 @@ localization of `S` at `q ∌ g`, is a localization of `S_g` because
 * [Stacks Project, Tag 07BU](https://stacks.math.columbia.edu/tag/07BU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -205,3 +206,4 @@ public theorem exists_smooth_isLocalization_iff_formallySmooth (A : Type u) (B :
 end StacksDraft.Smooth
 
 end
+end Stacks

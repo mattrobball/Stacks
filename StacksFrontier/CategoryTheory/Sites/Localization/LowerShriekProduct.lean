@@ -36,7 +36,8 @@ Tags covered: 03EE.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 universe v u
 
 namespace CategoryTheory.OverShriek
@@ -120,3 +121,4 @@ theorem overShriek_overPullback_iso (F : Sheaf J (Type v)) :
 end
 
 end CategoryTheory.OverShriek
+end Stacks

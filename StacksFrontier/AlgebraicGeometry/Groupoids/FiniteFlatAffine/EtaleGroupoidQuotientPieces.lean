@@ -31,20 +31,22 @@ morphism with cartesian squares rather than for a twisted base change.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {G G' : GroupoidScheme S} (F : GroupoidScheme.Hom G' G)
-  [IsAffine G.objects.left] [IsAffine G.arrows.left]
+variable {S : AlgebraicGeometry.Scheme.{u}} {G G' : GroupoidScheme S} (F : GroupoidScheme.Hom G' G)
+  [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
   (hsource : IsPullback F.mapArrows.left G'.source.left G.source.left F.mapObjects.left)
   (htarget : IsPullback F.mapArrows.left G'.target.left G.target.left F.mapObjects.left)
-  (hsrc : ∀ {T : Scheme.{u}} (r : T ⟶ G'.arrows.left),
+  (hsrc : ∀ {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ G'.arrows.left),
     (r ≫ F.mapArrows.left) ≫ G.source.left = (r ≫ F.mapArrows.left) ≫ G.target.left →
       r ≫ G'.source.left = r ≫ G'.target.left)
   (V : G'.objects.left.Opens) (hV : IsInvariantOpen G' V)
@@ -54,7 +56,7 @@ abbrev invariantOpenCompHom : GroupoidScheme.Hom (restrictInvariantOpen G' V hV)
   GroupoidScheme.Hom.comp (restrictInvariantOpenHom G' V hV) F
 
 include hsource in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left] in
 /-- The square formed by the morphism `G'|_V ⟶ G` on arrows and objects and the source maps is
 cartesian. -/
@@ -65,7 +67,7 @@ theorem isPullback_restrictHom_source :
   (isPullback_restrictInvariantOpenHom_source G' V hV).paste_horiz hsource
 
 include htarget in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left] in
 /-- The square formed by the morphism `G'|_V ⟶ G` on arrows and objects and the target maps is
 cartesian. -/
@@ -76,10 +78,10 @@ theorem isPullback_restrictHom_target :
   (isPullback_restrictInvariantOpenHom_target G' V hV).paste_horiz htarget
 
 include hsrc in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left] in
 /-- The morphism `G'|_V ⟶ G` reflects arrows with equal source and target. -/
-theorem restrictHom_source_eq_target {T : Scheme.{u}}
+theorem restrictHom_source_eq_target {T : AlgebraicGeometry.Scheme.{u}}
     (r : T ⟶ (restrictInvariantOpen G' V hV).arrows.left)
     (hr : (r ≫ (invariantOpenCompHom F V hV).mapArrows.left) ≫ G.source.left =
       (r ≫ (invariantOpenCompHom F V hV).mapArrows.left) ≫ G.target.left) :
@@ -96,60 +98,60 @@ theorem restrictHom_source_eq_target {T : Scheme.{u}}
   simpa only [Category.assoc] using h₁
 
 include hsource in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.target.left] in
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.target.left] in
 /-- The source map of `G'` is finite locally free, being a base change of that of `G`. -/
 theorem isFiniteLocallyFree_source_of_isPullback : IsFiniteLocallyFree G'.source.left :=
   isFiniteLocallyFree_of_isPullback hsource
 
 include htarget in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left] in
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left] in
 /-- The target map of `G'` is finite locally free, being a base change of that of `G`. -/
 theorem isFiniteLocallyFree_target_of_isPullback : IsFiniteLocallyFree G'.target.left :=
   isFiniteLocallyFree_of_isPullback htarget
 
 include hsource in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.target.left] in
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.target.left] in
 /-- The source map of the restriction to an invariant open is finite locally free. -/
 theorem isFiniteLocallyFree_restrict_source :
     IsFiniteLocallyFree (restrictInvariantOpen G' V hV).source.left :=
   isFiniteLocallyFree_of_isPullback (isPullback_restrictHom_source F hsource V hV)
 
 include htarget in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left] in
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left] in
 /-- The target map of the restriction to an invariant open is finite locally free. -/
 theorem isFiniteLocallyFree_restrict_target :
     IsFiniteLocallyFree (restrictInvariantOpen G' V hV).target.left :=
   isFiniteLocallyFree_of_isPullback (isPullback_restrictHom_target F htarget V hV)
 
 include hsource in
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.target.left] in
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.target.left] in
 /-- The arrow scheme of the restriction to an invariant affine open is affine: it is finite over
 the affine object scheme. -/
-theorem isAffine_restrict_arrows (hVa : IsAffineOpen V) :
-    IsAffine (restrictInvariantOpen G' V hV).arrows.left := by
-  have : IsAffine (restrictInvariantOpen G' V hV).objects.left := hVa
+theorem isAffine_restrict_arrows (hVa : AlgebraicGeometry.IsAffineOpen V) :
+    AlgebraicGeometry.IsAffine (restrictInvariantOpen G' V hV).arrows.left := by
+  have : AlgebraicGeometry.IsAffine (restrictInvariantOpen G' V hV).objects.left := hVa
   have := isFiniteLocallyFree_restrict_source F hsource V hV
-  have hsfin : IsFinite (restrictInvariantOpen G' V hV).source.left :=
+  have hsfin : AlgebraicGeometry.IsFinite (restrictInvariantOpen G' V hV).source.left :=
     ((isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).1 inferInstance).1
-  exact isAffine_of_isAffineHom (restrictInvariantOpen G' V hV).source.left
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (restrictInvariantOpen G' V hV).source.left
 
 section ZeroDT9
 
-variable [IsAffine (restrictInvariantOpen G' V hV).objects.left]
-  [IsAffine (restrictInvariantOpen G' V hV).arrows.left]
+variable [AlgebraicGeometry.IsAffine (restrictInvariantOpen G' V hV).objects.left]
+  [AlgebraicGeometry.IsAffine (restrictInvariantOpen G' V hV).arrows.left]
   [IsFiniteLocallyFree (restrictInvariantOpen G' V hV).source.left]
   [IsFiniteLocallyFree (restrictInvariantOpen G' V hV).target.left]
-  [Etale F.mapObjects.left]
+  [AlgebraicGeometry.Etale F.mapObjects.left]
 
 include hsource htarget hsrc in
 /-- **Stacks 0DT9 for the restriction to an invariant affine open, first conclusion:** the
 invariant spectrum of the restriction is étale over that of `G`. -/
 theorem etale_restrictHom_invariantSpectrum :
-    Etale (Spec.map (CommRingCat.ofHom (invariantRingMap (invariantOpenCompHom F V hV)))) := by
-  have : Etale (invariantOpenCompHom F V hV).mapObjects.left := by
-    change Etale (_ ≫ F.mapObjects.left)
+    AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (invariantRingMap (invariantOpenCompHom F V hV)))) := by
+  have : AlgebraicGeometry.Etale (invariantOpenCompHom F V hV).mapObjects.left := by
+    change AlgebraicGeometry.Etale (_ ≫ F.mapObjects.left)
     infer_instance
-  exact HasRingHomProperty.Spec_iff.mpr (etale_invariantRingMap (invariantOpenCompHom F V hV)
+  exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (etale_invariantRingMap (invariantOpenCompHom F V hV)
     (isPullback_restrictHom_source F hsource V hV) (isPullback_restrictHom_target F htarget V hV)
     (isPullback_stabilizerMap (invariantOpenCompHom F V hV)
       (isPullback_restrictHom_target F htarget V hV)
@@ -162,9 +164,9 @@ theorem isPullback_restrictHom :
     IsPullback (invariantOpenCompHom F V hV).mapObjects.left
       (objectsToInvariantSpectrum (restrictInvariantOpen G' V hV))
       (objectsToInvariantSpectrum G)
-      (Spec.map (CommRingCat.ofHom (invariantRingMap (invariantOpenCompHom F V hV)))) := by
-  have : Etale (invariantOpenCompHom F V hV).mapObjects.left := by
-    change Etale (_ ≫ F.mapObjects.left)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (invariantRingMap (invariantOpenCompHom F V hV)))) := by
+  have : AlgebraicGeometry.Etale (invariantOpenCompHom F V hV).mapObjects.left := by
+    change AlgebraicGeometry.Etale (_ ≫ F.mapObjects.left)
     infer_instance
   exact isPullback_mapObjects (invariantOpenCompHom F V hV)
     (isPullback_restrictHom_source F hsource V hV) (isPullback_restrictHom_target F htarget V hV)
@@ -177,3 +179,4 @@ end ZeroDT9
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

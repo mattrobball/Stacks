@@ -53,9 +53,10 @@ the residue field and with the two scalings of the infinitesimal coordinate.
 * [Stacks Project, Tag 06JX](https://stacks.math.columbia.edu/tag/06JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -168,7 +169,7 @@ end DualNumbersUnder
 
 section FiberAut
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -247,7 +248,7 @@ end FiberAut
 
 section ResidueFieldPoints
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -348,3 +349,4 @@ end LocalizedTangent
 end Deformation
 
 end
+end Stacks

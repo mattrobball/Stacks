@@ -63,11 +63,13 @@ and fppf locality of `P` as instance hypotheses, as Stacks 03MJ states them.
 * [Stacks Project, Tag 04R1](https://stacks.math.columbia.edu/tag/04R1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -77,8 +79,8 @@ private theorem map_comp_eq_map_comp {C D : Type*} [Category C] [Category D] (T 
     T.map f ≫ T.map g = T.map h ≫ T.map i := by
   simpa only [Functor.map_comp] using congrArg T.map e
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03MJ**, the equivalence of conditions (1) and (2). A property of morphisms of
@@ -147,7 +149,7 @@ theorem holdsOnEveryEtaleChart_iff_representable
         (yoneda.preimage (F.reprW.hom ≫ f ≫ G.reprW.inv))) := by
   let T := BigFppfOver.toScheme B S hS
   let Q : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let f₀ := yoneda.preimage (F.reprW.hom ≫ f ≫ G.reprW.inv)
   have isoEtaleChart {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (e : X ≅ Y) : Q.presheaf e.hom := by
@@ -188,7 +190,7 @@ every represented base change of the morphism. -/
 theorem holdsOnEveryEtaleChart_iff_relative
     (hP : IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (hf : yoneda.relativelyRepresentable f) :
     HoldsOnEveryEtaleChart B S hS P f ↔
@@ -196,7 +198,7 @@ theorem holdsOnEveryEtaleChart_iff_relative
   let T := BigFppfOver.toScheme B S hS
   let Q := P.inverseImage T
   let E : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   constructor
   · intro hall
     obtain ⟨U, V, a, b, h, ha, hb, haSurj, hab, hPab⟩ :=
@@ -255,3 +257,4 @@ theorem holdsOnEveryEtaleChart_iff_relative
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -71,7 +71,7 @@ composite test morphism. -/
 theorem idRule_perfectPowerSumComponent_derivedPullback_heq {X Y : Scheme.{u}} (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (h : Y ⟶ X)
     [LocallyOfFiniteType h] (hs : h ≫ sX = sY) {E : DerivedCategory X.Modules}
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E)
     (hE' : HasDefinedChernClasses
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback h.toLRSHom.toShHom).obj E))
@@ -82,7 +82,7 @@ theorem idRule_perfectPowerSumComponent_derivedPullback_heq {X Y : Scheme.{u}} (
         α' :=
   idRule_heq_of_res_eq C sX h hs
     (res_perfectPowerSumTotal_derivedPullback C sX h hs perfect hE
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E perfect) hE') p v k α α' hα
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E perfect) hE') p v k α α' hα
 
 end PowerSum
 
@@ -100,15 +100,15 @@ variable (C : ChowSituation.{u}) {X W Z V : Scheme.{u}} (f : X ⟶ C.S) [Locally
   (jZ : Z ⟶ X) [IsClosedImmersion jZ]
   (iV : V ⟶ modificationFibreAtInfinity f b) [IsClosedImmersion iV]
   {Q : DerivedCategory W.Modules} (hQ : HasDefinedChernClasses Q)
-  (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q) (p : ℕ)
+  (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q) (p : ℕ)
 
 omit [LocallyOfFiniteType f] [IsProper b] in
 include perfect in
 /-- `Q|_{W_∞}` is perfect. -/
 theorem isPerfect_restrictionAtInfinity :
-    RingedSpace.IsPerfect.{u, u + 1} (X := (modificationFibreAtInfinity f b).toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := (modificationFibreAtInfinity f b).toRingedSpace)
       (restrictionAtInfinity f b Q) :=
-  RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q perfect
+  AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q perfect
 
 /-- The class `P_p(Q|_{W_∞}) ∈ A^p(W_∞)`. -/
 abbrev powerSumAtInfinity :
@@ -140,7 +140,7 @@ theorem chowCohomologyRestriction_powerSumAtInfinity_preimage :
         (hasDefinedChernClasses_restrictionAtInfinity f b hQ)) p,
     ← TotalChowClass.res_rfl_apply, res_perfectPowerSumTotal_derivedPullback C _ _ rfl
       (isPerfect_restrictionAtInfinity C f b perfect) _
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
         (isPerfect_restrictionAtInfinity C f b perfect))
       (hasDefinedChernClasses_derivedPullback (preimageInclusion f b jZ)
         (hasDefinedChernClasses_restrictionAtInfinity f b hQ))]
@@ -179,7 +179,7 @@ theorem chowCohomologyRestriction_powerSumOnPreimage_eq_zero
         (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
         (powerSumOnPreimage C f b jZ hQ p) = 0 :=
   chowCohomologyRestriction_perfectPowerSumComponent_eq_zero C _
-    (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
       (preimageInclusion f b jZ).toLRSHom.toShHom (restrictionAtInfinity f b Q)
       (isPerfect_restrictionAtInfinity C f b perfect)) _ _
     (isZero_restrictionAtInfinity_intersection C f b jZ iV hzero) p

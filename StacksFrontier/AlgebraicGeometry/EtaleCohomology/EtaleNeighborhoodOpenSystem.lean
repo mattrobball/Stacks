@@ -37,15 +37,17 @@ applies to the strict henselization, for `U = Spec A` affine.
   opposite of a nonempty directed partial order into those neighbourhoods.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
   (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U)
 
 /-- The structure morphism to `S` of an étale neighbourhood of `s`. -/
@@ -66,19 +68,19 @@ theorem exists_etaleNeighborhood_range_subset (W : (geometricPointFiber B S hS s
     rw [h, Subsingleton.elim (default : s.source) (closedPoint s.residueField)]
     exact hU
   obtain ⟨R, j, hj, y, hy, hjU⟩ : ∃ (R : CommRingCat.{u})
-      (j : Spec R ⟶ (SmallEtale.toScheme B S hS).obj W.obj)
-      (_ : IsOpenImmersion j) (y : s.source ⟶ Spec R), y ≫ j = W.val.val ∧
+      (j : AlgebraicGeometry.Spec R ⟶ (SmallEtale.toScheme B S hS).obj W.obj)
+      (_ : AlgebraicGeometry.IsOpenImmersion j) (y : s.source ⟶ AlgebraicGeometry.Spec R), y ≫ j = W.val.val ∧
         Set.range j ⊆ w ⁻¹ᵁ U := by
-    obtain ⟨R, j, _, hj, hjU⟩ := Scheme.exists_affine_mem_range_and_range_subset hx
-    refine ⟨R, j, inferInstance, _, IsOpenImmersion.lift_fac j W.val.val ?_, hjU⟩
+    obtain ⟨R, j, _, hj, hjU⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset hx
+    refine ⟨R, j, inferInstance, _, AlgebraicGeometry.IsOpenImmersion.lift_fac j W.val.val ?_, hjU⟩
     rintro _ ⟨a, rfl⟩
     rwa [Subsingleton.elim a default]
-  have hjf : Etale (j ≫ B.inclusion.map W.obj.obj.hom) := inferInstance
-  have hR : B.Contains (Spec R) :=
+  have hjf : AlgebraicGeometry.Etale (j ≫ B.inclusion.map W.obj.obj.hom) := inferInstance
+  have hR : B.Contains (AlgebraicGeometry.Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType (j ≫ B.inclusion.map W.obj.obj.hom)).trans_lt hS
   let V : SmallEtale B S hS :=
     ⟨Over.mk (ObjectProperty.homMk (j ≫ B.inclusion.map W.obj.obj.hom) :
-      B.obj (Spec R) hR ⟶ B.obj S hS), hjf⟩
+      B.obj (AlgebraicGeometry.Spec R) hR ⟶ B.obj S hS), hjf⟩
   have hyS : y ≫ B.inclusion.map V.obj.hom = s.hom := by
     change y ≫ (j ≫ B.inclusion.map W.obj.obj.hom) = s.hom
     rw [← Category.assoc, hy]
@@ -150,9 +152,9 @@ theorem initial_etaleNeighborhoodOpenInclusion :
 def etaleNeighborhoodToOpen (a : etaleNeighborhoodOpenIndex B S hS s U) :
     (etaleNeighborhoodDiagram B S hS s).obj ((etaleNeighborhoodOpenInclusion B S hS s U).obj a) ⟶
       U :=
-  IsOpenImmersion.lift U.ι (etaleNeighborhoodStructureMap B S hS s
+  AlgebraicGeometry.IsOpenImmersion.lift U.ι (etaleNeighborhoodStructureMap B S hS s
     ((etaleNeighborhoodOpenInclusion B S hS s U).obj
-        a)) (by rw [Scheme.Opens.range_ι]; exact a.property)
+        a)) (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact a.property)
 
 /-- The structure morphism to `U` followed by the inclusion `U.ι` is the structure morphism to
 `S`. -/
@@ -161,12 +163,12 @@ theorem etaleNeighborhoodToOpen_ι (a : etaleNeighborhoodOpenIndex B S hS s U) :
     etaleNeighborhoodToOpen B S hS s U a ≫ U.ι =
       etaleNeighborhoodStructureMap B S hS s
         ((etaleNeighborhoodOpenInclusion B S hS s U).obj a) :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The structure morphisms to `U`, as a natural transformation to the constant functor. -/
 def etaleNeighborhoodOpenStructureMaps :
     etaleNeighborhoodOpenInclusion B S hS s U ⋙ etaleNeighborhoodDiagram B S hS s ⟶
-      (Functor.const (etaleNeighborhoodOpenIndex B S hS s U)).obj (U : Scheme.{u}) where
+      (Functor.const (etaleNeighborhoodOpenIndex B S hS s U)).obj (U : AlgebraicGeometry.Scheme.{u}) where
   app a := etaleNeighborhoodToOpen B S hS s U a
   naturality a b g := by
     rw [← cancel_mono U.ι]
@@ -177,7 +179,7 @@ def etaleNeighborhoodOpenStructureMaps :
 
 /-- **The affine étale neighbourhoods of `s` lying over `U`, as a diagram of schemes over `U`.** -/
 abbrev etaleNeighborhoodOpenOverDiagram :
-    etaleNeighborhoodOpenIndex B S hS s U ⥤ Over (U : Scheme.{u}) :=
+    etaleNeighborhoodOpenIndex B S hS s U ⥤ Over (U : AlgebraicGeometry.Scheme.{u}) :=
   Over.lift (etaleNeighborhoodOpenInclusion B S hS s U ⋙ etaleNeighborhoodDiagram B S hS s)
     (etaleNeighborhoodOpenStructureMaps B S hS s U)
 
@@ -236,3 +238,4 @@ theorem exists_directed_etaleNeighborhoodOpenIndex :
 end AlgebraicGeometry
 
 end
+end Stacks

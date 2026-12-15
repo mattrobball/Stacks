@@ -44,13 +44,15 @@ localization, together with its canonical comparison map `β : K(f_*) ⋙ Q' ⟶
   the right derived functor of `K(f_*) ⋙ Q'` with unit `β`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u' v' a'
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -64,7 +66,7 @@ theorem hasPointwiseRightDerivedFunctor_of_hasKInjectiveResolutions
     (hres : HasKInjectiveResolutions.{u, v, w} A)
     {H : Type*} [Category H] (F : HomotopyCategory.{u, v, max u v w} A ⥤ H) :
     F.HasPointwiseRightDerivedFunctor (quasiIsomorphisms.{u, v, max u v w} A) := by
-  refine Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
+  refine CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
     (L := toDerivedCategory.{u, v, max u v w} A) _ F fun K => ?_
   obtain ⟨I, f, hf, hGI, hKI⟩ := hres K.as
   exact ⟨(HomotopyCategory.quotient A).obj I, (HomotopyCategory.quotient A).map f,
@@ -136,3 +138,4 @@ end DerivedPushforward
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

@@ -12,21 +12,23 @@ and **Stacks 0DTA** `AlgebraicGeometry.Space.baseChange`. Then the source, targe
 of the base change against the two projections of the chosen fibre products.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- A groupoid obtained by base change, together with its projection functor. -/
-structure BaseChange {C : BigFppfSite.{u}} {S : Scheme.{u}}
+structure BaseChange {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) where
   /-- The groupoid over the new base. -/
@@ -69,7 +71,7 @@ structure BaseChange {C : BigFppfSite.{u}} {S : Scheme.{u}}
 
 /-- Pull back a groupoid in algebraic spaces along a morphism of bases. -/
 @[stacks 0DTA]
-noncomputable def baseChange {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def baseChange {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     BaseChange G f := by
@@ -516,7 +518,7 @@ is not type correct.
 -/
 
 /-- The source of a base-changed groupoid covers the first projection. -/
-theorem baseChange_source_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChange_source_comp_fst {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChange G f).groupoid.source.hom ≫ pullback.fst f.hom G.objectsToBase.hom =
@@ -525,7 +527,7 @@ theorem baseChange_source_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
 
 /-- The source of a base-changed groupoid is the source of the original on second
 projections. -/
-theorem baseChange_source_comp_snd {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChange_source_comp_snd {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChange G f).groupoid.source.hom ≫ pullback.snd f.hom G.objectsToBase.hom =
@@ -533,7 +535,7 @@ theorem baseChange_source_comp_snd {C : BigFppfSite.{u}} {S : Scheme.{u}}
   pullbackMapOver_hom_comp_snd f G.objectsToBase G.arrowsToBase G.source G.source_over
 
 /-- The target of a base-changed groupoid covers the first projection. -/
-theorem baseChange_target_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChange_target_comp_fst {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChange G f).groupoid.target.hom ≫ pullback.fst f.hom G.objectsToBase.hom =
@@ -542,7 +544,7 @@ theorem baseChange_target_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
 
 /-- The target of a base-changed groupoid is the target of the original on second
 projections. -/
-theorem baseChange_target_comp_snd {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChange_target_comp_snd {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChange G f).groupoid.target.hom ≫ pullback.snd f.hom G.objectsToBase.hom =
@@ -562,7 +564,7 @@ lift. As in the previous section none of this can be reached by unfolding `baseC
 
 /-- A composite with `ObjectProperty.homMk` in `AlgebraicSpaces` is an equation of the underlying
 morphisms. -/
-private theorem hom_comp_eq_of_comp_homMk {C : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem hom_comp_eq_of_comp_homMk {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {X Y Z : AlgebraicSpaces C S hS} {a : X ⟶ Y} {b : X ⟶ Z}
     {g : Y.obj ⟶ Z.obj} (h : a ≫ ObjectProperty.homMk g = b) : a.hom ≫ g = b.hom :=
   congrArg (·.hom) h
@@ -572,7 +574,7 @@ projections on objects and on arrows of `AlgebraicGeometry.Space.baseChange` car
 the target of the base change to the source and the target of the original groupoid, so by
 `AlgebraicGeometry.Space.mapComposableToOld` they induce a map of the chosen fibre products of the
 source with the target. This is the map the composition of the base change is built from. -/
-noncomputable def baseChangeComposableToOld {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def baseChangeComposableToOld {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     AlgebraicSpaces.fiberProduct C S hS (baseChange G f).groupoid.source
@@ -587,7 +589,7 @@ noncomputable def baseChangeComposableToOld {C : BigFppfSite.{u}} {S : Scheme.{u
 
 /-- The first arrow of a composable pair of a base-changed groupoid is the first arrow of its
 image in the original groupoid. -/
-theorem baseChangeComposableToOld_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChangeComposableToOld_comp_fst {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChangeComposableToOld G f).hom ≫ pullback.fst G.source.hom G.target.hom =
@@ -599,7 +601,7 @@ theorem baseChangeComposableToOld_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}
 
 /-- The second arrow of a composable pair of a base-changed groupoid is the second arrow of its
 image in the original groupoid. -/
-theorem baseChangeComposableToOld_comp_snd {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChangeComposableToOld_comp_snd {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChangeComposableToOld G f).hom ≫ pullback.snd G.source.hom G.target.hom =
@@ -611,7 +613,7 @@ theorem baseChangeComposableToOld_comp_snd {C : BigFppfSite.{u}} {S : Scheme.{u}
 
 /-- The composite of a composable pair of a base-changed groupoid lies over the point of the new
 base carried by the first of the two arrows. -/
-theorem baseChange_comp_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChange_comp_comp_fst {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChange G f).groupoid.comp.hom ≫ pullback.fst f.hom G.arrowsToBase.hom =
@@ -623,7 +625,7 @@ theorem baseChange_comp_comp_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
 
 /-- The old arrow underlying the composite of a composable pair of a base-changed groupoid is the
 composite, in the original groupoid, of the two old arrows underlying the pair. -/
-theorem baseChange_comp_comp_snd {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseChange_comp_comp_snd {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (f : B' ⟶ B) :
     (baseChange G f).groupoid.comp.hom ≫ pullback.snd f.hom G.arrowsToBase.hom =
@@ -636,3 +638,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

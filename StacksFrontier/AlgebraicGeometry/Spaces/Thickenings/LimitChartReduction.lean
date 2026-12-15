@@ -27,15 +27,17 @@ given thickening.
   reduced closed subspace of a representable presheaf kills nilpotent functions.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A point of a reduced closed subspace of a representable presheaf kills nilpotent
 functions.** Let `P` be a closed subspace of the presheaf represented by `V` which is reduced.
@@ -43,7 +45,7 @@ For a point `v : T ⟶ V` lying in `P`, pulling back along `v` kills every nilpo
 an open of `V`: `v` factors through the closed subscheme representing `P`, which is reduced. -/
 theorem app_eq_zero_of_mem_of_hasEtaleLocalProperty_isReduced {V : BigFppfOver B S hS}
     (P : Subfunctor (yoneda.obj V)) (hP : IsClosedSubspace B S hS P)
-    (hred : HasEtaleLocalProperty B S hS P.toFunctor (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS P.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     {T : BigFppfOver B S hS} (v : T ⟶ V) (hv : v ∈ P.obj (op T))
     (U : ((BigFppfOver.toScheme B S hS).obj V).Opens)
     (t : ((BigFppfOver.toScheme B S hS).obj V).presheaf.obj (op U)) (ht : IsNilpotent t) :
@@ -51,19 +53,19 @@ theorem app_eq_zero_of_mem_of_hasEtaleLocalProperty_isReduced {V : BigFppfOver B
   obtain ⟨C, c, i, hci⟩ := hP.2.1 (𝟙 (yoneda.obj V))
   have hiso : IsIso i := hci.isIso_fst_of_isIso
   have : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).ContainsIdentities :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).ContainsIdentities :=
     ⟨fun Y => by
       change _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 Y))
       rw [CategoryTheory.Functor.map_id]
       infer_instance⟩
   have : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hiE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) i :=
-    MorphismProperty.presheaf_of_isIso _ i
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj C) :=
+    CategoryTheory.MorphismProperty.presheaf_of_isIso _ i
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj C) :=
     isReduced_of_hasEtaleLocalProperty_isReduced B S hS hred hiE
   -- `v` factors through `c`
   obtain ⟨l, hl⟩ : ∃ l : T ⟶ C, l ≫ c = v := by
@@ -80,7 +82,7 @@ theorem app_eq_zero_of_mem_of_hasEtaleLocalProperty_isReduced {V : BigFppfOver B
   subst hl
   have key : ((BigFppfOver.toScheme B S hS).map c).app U t = 0 :=
     (ht.map (((BigFppfOver.toScheme B S hS).map c).app U).hom).eq_zero
-  have hcomp := congrArg (fun φ => φ.hom t) (Scheme.Hom.comp_app
+  have hcomp := congrArg (fun φ => φ.hom t) (AlgebraicGeometry.Scheme.Hom.comp_app
     ((BigFppfOver.toScheme B S hS).map l) ((BigFppfOver.toScheme B S hS).map c) U)
   change ((BigFppfOver.toScheme B S hS).map l ≫ (BigFppfOver.toScheme B S hS).map c).app U t = 0
   rw [hcomp]
@@ -104,11 +106,11 @@ theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunct
     (cV : Cone Vs) (hV : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cV))
     (f : yoneda.obj cV.pt ⟶ X.obj)
     (hfS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hfE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hW : ∀ (T : BigFppfOver B S hS) (v : T ⟶ cV.pt), f.app (op T) v ∈ W.obj (op T) →
-      ∀ (j : J) (U : ((BigFppfOver.toScheme B S hS).obj (Vs.obj j)).Opens), IsAffineOpen U →
+      ∀ (j : J) (U : ((BigFppfOver.toScheme B S hS).obj (Vs.obj j)).Opens), AlgebraicGeometry.IsAffineOpen U →
         ∀ t : ((BigFppfOver.toScheme B S hS).obj (Vs.obj j)).presheaf.obj (op U),
           IsNilpotent t → ((BigFppfOver.toScheme B S hS).map (v ≫ cV.π.app j)).app U t = 0) :
     W ≤ G := by
@@ -137,7 +139,7 @@ theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunct
   have hsurjPresheaf :=
     (surjective_iff_surjective_pointsMap B S hS (yoneda.obj cV.pt)
       (isAlgebraicSpace_yoneda B S hS cV.pt) C (yoneda.map c)).2 hsurjPoints
-  have hcSurj : Surjective ((BigFppfOver.toScheme B S hS).map c) :=
+  have hcSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map c) :=
     hsurjPresheaf.property (𝟙 (yoneda.obj cV.pt)) (𝟙 (yoneda.obj C)) c IsPullback.of_id_fst
   -- a point of the chart over `W` lies over `G`
   have hmem : ∀ (T : BigFppfOver B S hS) (v : T ⟶ cV.pt), f.app (op T) v ∈ W.obj (op T) →
@@ -174,10 +176,10 @@ theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunct
   -- descend along the locally surjective chart
   have hfLocal : Presheaf.IsLocallySurjective J' f := by
     have hfFppf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        ((fun _ _ f => Flat f ∧ LocallyOfFinitePresentation f ∧ Surjective f) :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f := by
+        ((fun _ _ f => AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f ∧ AlgebraicGeometry.Surjective f) :
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f := by
       refine ⟨hfE.1, fun A C' k b c' hbc => ?_⟩
-      have : Etale ((BigFppfOver.toScheme B S hS).map c') := hfE.2 k b c' hbc
+      have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c') := hfE.2 k b c' hbc
       exact ⟨inferInstance, inferInstance, hfS.2 k b c' hbc⟩
     exact isLocallySurjective_of_representable_flat_locallyOfFinitePresentation_surjective
       B S hS (F := ⟨yoneda.obj cV.pt, (isAlgebraicSpace_yoneda B S hS cV.pt).isSheaf⟩)
@@ -205,3 +207,4 @@ theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,13 +36,15 @@ isomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable (D : FormalGlueingSituation B S hS)
 
 /-- **The second component of the counit of Stacks 0AEY on fibres at a point of `f⁻¹(Z)`.**  At
@@ -85,3 +87,4 @@ theorem isIso_glueingAdjunction_unit_counit :
   D.isIso_glueingAdjunction_unit_counit_of_fiber D.isIso_fiber_glueingCounitRight
 
 end AlgebraicGeometry.Space.FormalGlueingSituation
+end Stacks

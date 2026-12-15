@@ -71,8 +71,9 @@ The exactness of the augmented complex and the stalkwise homotopy equivalence, c
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
-open SSet Simplicial AlgebraicTopology
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace TopCat Opposite
+open _root_.SSet Simplicial _root_.AlgebraicTopology
 open scoped ZeroObject
 
 universe u
@@ -277,11 +278,11 @@ theorem isFlasque_iterate_modulePullbackPushforward
     {Xdisc X : RingedSpace.{u, u}} (f : Xdisc ⟶ X) [DiscreteTopology Xdisc]
     (n : ℕ) (F : SheafOfModules.{u} (structureSheafRing X)) :
     TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf (structureSheafRing X)).obj
-      (((RingedSpaceModuleAdjunction.modulePullback f ⋙
-        RingedSpaceModuleAdjunction.modulePushforward f).iterate (n + 1)).obj F)) := by
+      (((CategoryTheory.Functor.iterate (RingedSpaceModuleAdjunction.modulePullback f ⋙
+        RingedSpaceModuleAdjunction.modulePushforward f) (n + 1))).obj F)) := by
   let Odisc := structureSheafRing Xdisc
-  let M := (((RingedSpaceModuleAdjunction.modulePullback f ⋙
-    RingedSpaceModuleAdjunction.modulePushforward f).iterate n).obj F)
+  let M := (((CategoryTheory.Functor.iterate (RingedSpaceModuleAdjunction.modulePullback f ⋙
+    RingedSpaceModuleAdjunction.modulePushforward f) n)).obj F)
   have hdisc : TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf Odisc).obj
       ((RingedSpaceModuleAdjunction.modulePullback f).obj M)) :=
     flasque_of_discrete_sheaf _
@@ -294,11 +295,11 @@ theorem isFlasque_iterate_modulePullbackPushforward
 iterating the opposite functor. -/
 lemma unop_iterate {D : Type v} [Category.{w, v} D]
     (F : Dᵒᵖ ⥤ Dᵒᵖ) (n : ℕ) :
-    (F.iterate n).unop = F.unop.iterate n := by
+    ((CategoryTheory.Functor.iterate F n)).unop = (CategoryTheory.Functor.iterate F.unop n) := by
   induction n with
   | zero => rfl
   | succ n ih =>
-      change (F.iterate n).unop ⋙ F.unop = F.unop.iterate n ⋙ F.unop
+      change ((CategoryTheory.Functor.iterate F n)).unop ⋙ F.unop = (CategoryTheory.Functor.iterate F.unop n) ⋙ F.unop
       rw [ih]
 
 /-- The standard resolution of a comonad, read off from [Stacks, Tag 0G5N]: for a comonad
@@ -313,13 +314,13 @@ resolution be named once, by `Exists.choose`, instead of being reintroduced by `
 proof that uses it. -/
 theorem exists_standardResolution {D : Type v} [Category.{w, v} D] (T : Comonad D) :
     ∃ (S : SimplicialObject.Augmented (D ⥤ D))
-      (h : ∀ n : ℕ, S.left.obj (op ⦋n⦌) = (T : D ⥤ D).iterate (n + 1))
+      (h : ∀ n : ℕ, S.left.obj (op ⦋n⦌) = (CategoryTheory.Functor.iterate (T : D ⥤ D) (n + 1)))
       (hS : S.right = 𝟭 D),
       (∀ (n : ℕ) (j : Fin (n + 2)), S.left.δ j =
-        eqToHom (h (n + 1)) ≫ Godement.face T.ε (n + 1) j ≫ eqToHom (h n).symm) ∧
+        eqToHom (h (n + 1)) ≫ CategoryTheory.Godement.face T.ε (n + 1) j ≫ eqToHom (h n).symm) ∧
       (∀ (n : ℕ) (j : Fin (n + 1)), S.left.σ j =
-        eqToHom (h n) ≫ Godement.degeneracy T.δ n j ≫ eqToHom (h (n + 1)).symm) ∧
-      S.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫ Godement.face T.ε 0 0 ≫ eqToHom hS.symm :=
+        eqToHom (h n) ≫ CategoryTheory.Godement.degeneracy T.δ n j ≫ eqToHom (h (n + 1)).symm) ∧
+      S.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫ CategoryTheory.Godement.face T.ε 0 0 ≫ eqToHom hS.symm :=
   CategoryTheory.Godement.exists_augmented_standardResolution T.ε T.δ
     (by ext F; exact T.left_counit F) (by ext F; exact T.right_counit F)
     (by ext F; exact (T.coassoc F).symm)
@@ -428,7 +429,7 @@ noncomputable def godementSimplicial :
 /-- The term of `godementSimplicial X` in degree `n` is the power `((f_* f^*)^{n+1})ᵒᵖ`. -/
 theorem godementSimplicial_left_obj (n : ℕ) :
     (godementSimplicial X).left.obj (op ⦋n⦌) =
-      (godementComonad X : _ ⥤ _).iterate (n + 1) :=
+      (CategoryTheory.Functor.iterate (godementComonad X : _ ⥤ _) (n + 1)) :=
   (exists_standardResolution (godementComonad X)).choose_spec.choose n
 
 /-- The augmentation object of `godementSimplicial X` is the identity functor. -/
@@ -484,8 +485,8 @@ noncomputable def godementComplexEvalIso (n : ℕ) :
         HomologicalComplex.eval
           (SheafOfModules.{u} (structureSheafRing X))
           (ComplexShape.up ℕ) n ≅
-      (RingedSpaceModuleAdjunction.modulePullback (fromDiscrete X) ⋙
-        RingedSpaceModuleAdjunction.modulePushforward (fromDiscrete X)).iterate (n + 1) := by
+      (CategoryTheory.Functor.iterate (RingedSpaceModuleAdjunction.modulePullback (fromDiscrete X) ⋙
+        RingedSpaceModuleAdjunction.modulePushforward (fromDiscrete X)) (n + 1)) := by
   apply eqToIso
   change ((godementSimplicial X).left.obj (op ⦋n⦌)).unop = _
   rw [congrArg (fun T : (SheafOfModules.{u} (structureSheafRing X))ᵒᵖ ⥤
@@ -525,8 +526,8 @@ theorem exists_functorial_flasque_godementComplex (X : RingedSpace.{u, u}) :
         G ⋙ HomologicalComplex.eval
             (SheafOfModules.{u} (structureSheafRing X))
             (ComplexShape.up ℕ) n ≅
-          (RingedSpaceModuleAdjunction.modulePullback (fromDiscrete X) ⋙
-            RingedSpaceModuleAdjunction.modulePushforward (fromDiscrete X)).iterate (n + 1)),
+          (CategoryTheory.Functor.iterate (RingedSpaceModuleAdjunction.modulePullback (fromDiscrete X) ⋙
+            RingedSpaceModuleAdjunction.modulePushforward (fromDiscrete X)) (n + 1))),
       ∀ F n, TopCat.Sheaf.IsFlasque
         ((SheafOfModules.toSheaf (structureSheafRing X)).obj
           ((G.obj F).X n)) :=
@@ -534,3 +535,4 @@ theorem exists_functorial_flasque_godementComplex (X : RingedSpace.{u, u}) :
     isFlasque_godementComplex X⟩
 
 end AlgebraicGeometry.GodementResolution
+end Stacks

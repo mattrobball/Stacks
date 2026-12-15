@@ -35,6 +35,7 @@ hypothesis explicitly rather than hiding it.
 * [Stacks Project, Tag 00XZ](https://stacks.math.columbia.edu/tag/00XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,6 +43,7 @@ open CategoryTheory CategoryTheory.Limits
 universe t t' w' w v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable (A : Type w') [Category.{w} A] (V : C)
@@ -85,3 +87,4 @@ lemma preservesFiniteColimits_overPullback
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

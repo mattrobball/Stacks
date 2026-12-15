@@ -74,7 +74,7 @@ two local reducibility attributes collapsing them where the inputs use the first
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.ClosedEmbeddingPushforward
 open Stacks.Cohomology.ClosedEmbeddingProjectionFormulaComplexes
@@ -100,17 +100,17 @@ of the `(p, q)` summand inclusion of `Tot L`.
 
 Every instance is an explicit binder, which is what lets a consumer whose instances are
 definitionally but not syntactically these ones apply the formula by `exact`. -/
-lemma ι_total_map_comp_totalMap (G : C ⥤ D) [G.Additive]
+lemma _root_.Stacks.ι_total_map_comp_totalMap (G : C ⥤ D) [G.Additive]
     (L : HomologicalComplex₂ C c₁ c₂) [L.HasTotal c₁₂]
     (K : HomologicalComplex₂ D c₁ c₂) [K.HasTotal c₁₂]
-    [(HomologicalComplex₂.TotalMap.mapBicomplex G L).HasTotal c₁₂]
-    (φ : K ⟶ HomologicalComplex₂.TotalMap.mapBicomplex G L)
+    [(Stacks.HomologicalComplex₂.TotalMap.mapBicomplex G L).HasTotal c₁₂]
+    (φ : K ⟶ Stacks.HomologicalComplex₂.TotalMap.mapBicomplex G L)
     (p : I₁) (q : I₂) (n : I₁₂) (hpq : ComplexShape.π c₁ c₂ c₁₂ (p, q) = n) :
     K.ιTotal c₁₂ p q n hpq ≫ (HomologicalComplex₂.total.map φ c₁₂).f n ≫
-        (HomologicalComplex₂.TotalMap.totalMap (c₁₂ := c₁₂) G L).f n =
+        (Stacks.HomologicalComplex₂.TotalMap.totalMap (c₁₂ := c₁₂) G L).f n =
       (φ.f p).f q ≫ G.map (L.ιTotal c₁₂ p q n hpq) := by
   rw [← Category.assoc, HomologicalComplex₂.ιTotal_map, Category.assoc]
-  exact congrArg _ (HomologicalComplex₂.TotalMap.ι_totalMapf G L n p q hpq)
+  exact congrArg _ (Stacks.HomologicalComplex₂.TotalMap.ι_totalMapf G L n p q hpq)
 
 end Abstract
 

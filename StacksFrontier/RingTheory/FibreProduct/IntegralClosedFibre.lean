@@ -112,6 +112,7 @@ its consumers in `TopCat` are not.
 * [Stacks Project, Tag 00IT](https://stacks.math.columbia.edu/tag/00IT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -448,3 +449,4 @@ end Tensor
 end RingFibreProduct
 
 end
+end Stacks

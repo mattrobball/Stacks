@@ -66,57 +66,57 @@ section Chart
 variable {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.affineOpens) (V : Y.affineOpens)
   (hVU : V.val ≤ f ⁻¹ᵁ U.val)
 
-attribute [local instance] Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 /-- `Scheme.Modules.sectionsLinearMap` form of `Scheme.Hom.GarelMaps.app_absoluteFormsMap`:
 maps satisfying (0H9C) and (0H9D) carry the image of a pulled back form `ζ` to `ζ ⊗ δ`. -/
 theorem sectionsLinearMap_garelMaps_absoluteFormsMap {L : Y.Modules} {δ : Γ(L, ⊤)}
-    {c : f.GarelMaps L}
+    {c : (AlgebraicGeometry.Scheme.Hom.GarelMaps f L)}
     (hn : c.IsNormalized δ) (hm : c.IsMultiplicative) (p : ℕ) (W : Y.Opens)
-    (ζ : Γ(f.pullbackForms p, W)) :
-    Scheme.Modules.sectionsLinearMap (c p) W ((f.absoluteFormsMap p).val.app (op W) ζ) =
-      f.twistedPullbackFormsTmul L p W ζ (L.val.map (homOfLE le_top).op δ) :=
-  Scheme.Hom.GarelMaps.app_absoluteFormsMap hn hm p W ζ
+    (ζ : Γ((AlgebraicGeometry.Scheme.Hom.pullbackForms f p), W)) :
+    AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (c p) W (((AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f p)).val.app (op W) ζ) =
+      (AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L p W ζ (L.val.map (homOfLE le_top).op δ)) :=
+  AlgebraicGeometry.Scheme.Hom.GarelMaps.app_absoluteFormsMap hn hm p W ζ
 
 /-- The chart `(U, V)` of `f`, as an element of the chart index of `f`. -/
-abbrev affineChart : f.chartIndex.ι := ⟨(U, V), hVU⟩
+abbrev affineChart : (AlgebraicGeometry.Scheme.Hom.chartIndex f).ι := ⟨(U, V), hVU⟩
 
 /-- **The maps of Lemma 0FLA on an affine chart**: for a locally quasi-finite syntomic
 `f : Y ⟶ X` and affine opens `V ⊆ f⁻¹(U)`, with `A = Γ(X, U)` and `B = Γ(Y, V)`, the sections
 over `V` of the glued maps `Scheme.Hom.chartGarelMaps`, read as `B`-linear maps
 `Ω^p_B → ⋀^p_B(B ⊗_A Ω_A) ⊗_B det(NL_{B/A})`. -/
-def twistedChartMap (hf : Syntomic f) [LocallyQuasiFinite f] (p : ℕ) :=
+def twistedChartMap (hf : AlgebraicGeometry.Syntomic f) [LocallyQuasiFinite f] (p : ℕ) :=
   letI := (f.appLE U V hVU).hom.toAlgebra
-  (TensorProduct.congr (Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p)
-      (f.detNLSectionsEquiv hf (affineChart f U V hVU))).toLinearMap ∘ₗ
-    (f.twistedSectionsEquiv V.property (f.detNL hf) p).toLinearMap ∘ₗ
-      Scheme.Modules.sectionsLinearMap (f.chartGarelMaps hf p) V.val ∘ₗ
-    (Scheme.absoluteFormsSectionsEquiv Y V.property p).symm.toLinearMap
+  (TensorProduct.congr (AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p)
+      ((AlgebraicGeometry.Scheme.Hom.detNLSectionsEquiv f hf (affineChart f U V hVU)))).toLinearMap ∘ₗ
+    ((AlgebraicGeometry.Scheme.Hom.twistedSectionsEquiv f V.property ((AlgebraicGeometry.Scheme.Hom.detNL f hf)) p)).toLinearMap ∘ₗ
+      AlgebraicGeometry.Scheme.Modules.sectionsLinearMap ((AlgebraicGeometry.Scheme.Hom.chartGarelMaps f hf p)) V.val ∘ₗ
+    (AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y V.property p).symm.toLinearMap
 
 /-- `twistedChartMap` carries the image of a pulled back form `ζ` to `ζ ⊗ δ(NL_{B/A})`, read
 through `Γ(f^*Ω^p_{X/ℤ}, V) ≃ ⋀^p_B(B ⊗_A Ω_A)`. -/
-theorem twistedChartMap_pullback (hf : Syntomic f) [LocallyQuasiFinite f] (p : ℕ)
-    (ζ : Γ(f.pullbackForms p, V.val)) :
+theorem twistedChartMap_pullback (hf : AlgebraicGeometry.Syntomic f) [LocallyQuasiFinite f] (p : ℕ)
+    (ζ : Γ((AlgebraicGeometry.Scheme.Hom.pullbackForms f p), V.val)) :
     letI := (f.appLE U V hVU).hom.toAlgebra
     twistedChartMap f U V hVU hf p
         (exteriorPower.map p (KaehlerDifferential.mapBaseChange ℤ Γ(X, U.val) Γ(Y, V.val))
-          (Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p ζ)) =
-      Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p ζ ⊗ₜ
-        f.deltaNLChart hf (affineChart f U V hVU) := by
+          (AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p ζ)) =
+      AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p ζ ⊗ₜ
+        (AlgebraicGeometry.Scheme.Hom.deltaNLChart f) hf (affineChart f U V hVU) := by
   have hA := (LinearEquiv.symm_apply_eq _).mpr
-      (Scheme.absoluteFormsSectionsEquiv_absoluteFormsMap V.property f U.property hVU p ζ).symm
-  have hB := sectionsLinearMap_garelMaps_absoluteFormsMap f (f.chartGarelMaps_isNormalized hf)
-    (f.chartGarelMaps_isMultiplicative hf) p V.val ζ
-  have hC := (congrArg (f.twistedSectionsEquiv V.property (f.detNL hf) p)
-    (f.twistedSectionsEquiv_symm_tmul V.property (f.detNL hf) p ζ
-      ((f.detNL hf).val.map (homOfLE le_top).op (f.deltaNL hf))).symm).trans
-    ((f.twistedSectionsEquiv V.property (f.detNL hf) p).apply_symm_apply _)
+      (AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsMap V.property f U.property hVU p ζ).symm
+  have hB := sectionsLinearMap_garelMaps_absoluteFormsMap f ((AlgebraicGeometry.Scheme.Hom.chartGarelMaps_isNormalized f hf))
+    ((AlgebraicGeometry.Scheme.Hom.chartGarelMaps_isMultiplicative f hf)) p V.val ζ
+  have hC := (congrArg ((AlgebraicGeometry.Scheme.Hom.twistedSectionsEquiv f V.property ((AlgebraicGeometry.Scheme.Hom.detNL f hf)) p))
+    ((AlgebraicGeometry.Scheme.Hom.twistedSectionsEquiv_symm_tmul f V.property ((AlgebraicGeometry.Scheme.Hom.detNL f hf)) p ζ
+      (((AlgebraicGeometry.Scheme.Hom.detNL f hf)).val.map (homOfLE le_top).op ((AlgebraicGeometry.Scheme.Hom.deltaNL f hf))))).symm).trans
+    (((AlgebraicGeometry.Scheme.Hom.twistedSectionsEquiv f V.property ((AlgebraicGeometry.Scheme.Hom.detNL f hf)) p)).apply_symm_apply _)
   have hD :=
-    (TensorProduct.congr_tmul (Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p)
-      (f.detNLSectionsEquiv hf (affineChart f U V hVU)) ζ
-      ((f.detNL hf).val.map (homOfLE le_top).op (f.deltaNL hf))).trans
-    (congrArg (Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p ζ ⊗ₜ ·)
-      (f.detNLSectionsEquiv_deltaNL hf (affineChart f U V hVU)))
+    (TensorProduct.congr_tmul (AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p)
+      ((AlgebraicGeometry.Scheme.Hom.detNLSectionsEquiv f hf (affineChart f U V hVU))) ζ
+      (((AlgebraicGeometry.Scheme.Hom.detNL f hf)).val.map (homOfLE le_top).op ((AlgebraicGeometry.Scheme.Hom.deltaNL f hf)))).trans
+    (congrArg (AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p ζ ⊗ₜ ·)
+      ((AlgebraicGeometry.Scheme.Hom.detNLSectionsEquiv_deltaNL f hf (affineChart f U V hVU))))
   simp only [twistedChartMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   simp only [hA, hB, hC, hD]
 
@@ -136,7 +136,7 @@ theorem chartValue_tateIso_deltaNL
     (F : letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
       Stacks.Discriminant.FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val)) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
-    haveI := algebra_syntomic_appLE hf.2 U V hVU
+    haveI := AlgebraicGeometry.algebra_syntomic_appLE hf.2 U V hVU
     haveI := AlgebraicGeometry.quasiFinite_appLE hf.1 U V hVU
     haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
     haveI : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
@@ -147,7 +147,7 @@ theorem chartValue_tateIso_deltaNL
     chartValue (tateIso f hf) U V hVU F (Stacks.TateMap.deltaNL Γ(X, U.val) Γ(Y, V.val)) =
       Stacks.Discriminant.dualizingModule.traceCandidate F := by
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
-  have := algebra_syntomic_appLE hf.2 U V hVU
+  have := AlgebraicGeometry.algebra_syntomic_appLE hf.2 U V hVU
   have := AlgebraicGeometry.quasiFinite_appLE hf.1 U V hVU
   have := isLocallyNoetherian_source f hf
   have := hf.1
@@ -155,7 +155,7 @@ theorem chartValue_tateIso_deltaNL
   have h1 := (LinearEquiv.symm_apply_eq _).mpr (detNLChartEquiv_deltaNL f hf U V hVU).symm
   have h2 := Stacks.AlgebraicGeometry.ModuleLimits.Hom_app_presheaf_map (tateIso f hf).hom
     (le_top : V.val ≤ ⊤) (deltaNL f hf)
-  simp only [chartValue, LinearEquiv.trans_apply, sectionsLinearEquiv_of_iso_apply]
+  simp only [chartValue, LinearEquiv.trans_apply, AlgebraicGeometry.sectionsLinearEquiv_of_iso_apply]
   rw [h1, ← h2, tateIso_deltaNL f hf]
   exact Stacks.Discriminant.localEquiv_relativeTraceSection (omegaData f hf) U V hVU F
 
@@ -172,13 +172,13 @@ theorem exists_tate_affineChart :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
     haveI := hf.1
     ∀ [Module.Finite Γ(X, U.val) Γ(Y, V.val)] [Module.Projective Γ(X, U.val) Γ(Y, V.val)],
-      ∃ u : f.detNLChart hf.2 (affineChart f U V hVU) →ₗ[Γ(Y, V.val)]
+      ∃ u : (AlgebraicGeometry.Scheme.Hom.detNLChart f hf.2 (affineChart f U V hVU)) →ₗ[Γ(Y, V.val)]
           Module.Dual Γ(X, U.val) Γ(Y, V.val),
-        u (f.deltaNLChart hf.2 (affineChart f U V hVU)) = trace Γ(X, U.val) Γ(Y, V.val) := by
+        u ((AlgebraicGeometry.Scheme.Hom.deltaNLChart f hf.2 (affineChart f U V hVU))) = trace Γ(X, U.val) Γ(Y, V.val) := by
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
   have := hf.1
   intro _ _
-  have := algebra_syntomic_appLE hf.2 U V hVU
+  have := AlgebraicGeometry.algebra_syntomic_appLE hf.2 U V hVU
   have := AlgebraicGeometry.quasiFinite_appLE hf.1 U V hVU
   have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
   have : IsNoetherianRing Γ(Y, V.val) :=
@@ -217,9 +217,9 @@ theorem exists_isFormsTrace_affineChart :
   have := hf.1
   obtain ⟨u, hu⟩ := exists_tate_affineChart f hf U V hVU
   exact @exists_isFormsTrace_of_twisted _ _ _ _ (f.appLE U.val V.val hVU).hom.toAlgebra _ _ _ _ _
-    (twistedChartMap f U V hVU hf.2) (f.deltaNLChart hf.2 (affineChart f U V hVU)) _
-    (fun p => Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p)
-    (fun p => (Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p).surjective)
+    (twistedChartMap f U V hVU hf.2) ((AlgebraicGeometry.Scheme.Hom.deltaNLChart f hf.2 (affineChart f U V hVU))) _
+    (fun p => AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p)
+    (fun p => (AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv V.property f U.property hVU p).surjective)
     (twistedChartMap_pullback f U V hVU hf.2) u hu
 
 end Tate

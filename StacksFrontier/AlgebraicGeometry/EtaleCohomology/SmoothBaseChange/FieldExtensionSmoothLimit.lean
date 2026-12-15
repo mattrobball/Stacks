@@ -154,7 +154,7 @@ def specOverCone : Cone (specOver K L) where
 /-- **`Spec L` is the limit of the `Spec A`**, over `Spec K`, for `L/K` separable and `A` running
 over the smooth `K`-subalgebras of `L`. -/
 def isLimitSpecOverCone [Algebra.IsTranscendentalSeparable K L] : IsLimit (specOverCone K L) :=
-  have : IsConnected (SmoothSubalgebra K L)ᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (SmoothSubalgebra K L)ᵒᵖ := IsCofiltered.isConnected _
   isLimitOfReflects (Over.forget _) (isLimitOfPreserves Scheme.Spec (isColimitRingCocone K L).op)
 
 variable {K L} {S : Scheme.{u}} (sS : S ⟶ Spec (.of K))
@@ -193,7 +193,7 @@ theorem baseChangeCone_π_app_comp (A : (SmoothSubalgebra K L)ᵒᵖ) :
 over the smooth `K`-subalgebras of `L`. -/
 def isLimitBaseChangeCone [Algebra.IsTranscendentalSeparable K L] :
     IsLimit (baseChangeCone (L := L) sS) :=
-  have : IsConnected (SmoothSubalgebra K L)ᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (SmoothSubalgebra K L)ᵒᵖ := IsCofiltered.isConnected _
   isLimitOfPreserves (Over.pullback sS ⋙ Over.forget S) (isLimitSpecOverCone K L)
 
 /-- **The levels are smooth over `S`**: `Spec A ×_K S ⟶ S` is the base change of the smooth

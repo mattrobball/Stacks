@@ -306,9 +306,9 @@ theorem idealLocalCohomology_zero_iso_torsion
   let P : ObjectProperty (ModuleCat.{max u v} A) := fun M => IsIPowerTorsion A M I
   let : P.IsSerreClass := Dualizing.powerTorsionModuleProperty_isSerreClass A I hI
   let : P.ι.Additive := ⟨by intros; rfl⟩
-  let : PreservesFiniteLimits P.ι := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+  let : PreservesFiniteLimits P.ι := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   let : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   obtain ⟨e, he⟩ := exactAdjunction_zero_iso P.ι
     (Dualizing.powerTorsionAdjunction.{u, v} A I)
     (Dualizing.derivedPowerTorsionAdjunction.{u, v} A I hI) M

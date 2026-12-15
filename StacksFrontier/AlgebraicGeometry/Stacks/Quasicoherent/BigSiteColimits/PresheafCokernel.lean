@@ -95,13 +95,15 @@ presheaf of rings rather than for a sheaf of rings.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe w u v r m t
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{r}}
 
@@ -141,9 +143,9 @@ cokernel cofork of modules; the projection onto a cokernel of modules is surject
 the range of the map. -/
 theorem isPresheafCokernel_cokernelπ {M N : PresheafOfModules.{m} R} (f : M ⟶ N) :
     IsPresheafCokernel f (cokernel.π f) := by
-  refine ⟨fun X => surjective_of_epi _ X, fun X => ?_⟩
-  have hc := CokernelCofork.mapIsColimit _ (cokernelIsCokernel f) (evaluation.{m} R X)
-  have hz : (evaluation.{m} R X).map f ≫ (evaluation.{m} R X).map (cokernel.π f) = 0 := by
+  refine ⟨fun X => _root_.PresheafOfModules.surjective_of_epi _ X, fun X => ?_⟩
+  have hc := CokernelCofork.mapIsColimit _ (cokernelIsCokernel f) (_root_.PresheafOfModules.evaluation.{m} R X)
+  have hz : (_root_.PresheafOfModules.evaluation.{m} R X).map f ≫ (_root_.PresheafOfModules.evaluation.{m} R X).map (cokernel.π f) = 0 := by
     rw [← Functor.map_comp, cokernel.condition, Functor.map_zero]
   have hex := (ShortComplex.mk _ _ hz).exact_of_g_is_cokernel hc
   rw [ShortComplex.moduleCat_exact_iff] at hex
@@ -194,16 +196,16 @@ degree-zero Čech differential with the degree-zero Amitsur differential, for wh
 projection. -/
 theorem isSheafFor_ofArrows_of_cechDiff₀ (q₁ q₂ : V ⟶ W) (hq : q₁ ≫ h = q₂ ≫ h)
     (eV : B ⊗[A] (B ⊗[A] N.obj (op T)) →+ N.obj (op V)) (heV : Function.Injective eV)
-    (hd₀ : ∀ x, N.cechDiff₀ q₁ q₂ (eW x) = eV (amitsurDiff₀ A B (N.obj (op T)) x)) :
+    (hd₀ : ∀ x, (cechDiff₀ N q₁ q₂ (eW x)) = eV (amitsurDiff₀ A B (N.obj (op T)) x)) :
     Presieve.IsSheafFor (N.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
       (Presieve.ofArrows (fun _ : Unit => W) fun _ => h) := by
   rw [Presieve.isSheafFor_arrows_iff]
   intro x hx
-  have hcomp : N.cechDiff₀ q₁ q₂ (show N.obj (op W) from x ()) = 0 := by
+  have hcomp : (cechDiff₀ N q₁ q₂ (show N.obj (op W) from x ())) = 0 := by
     rw [cechDiff₀_apply, sub_eq_zero]
     exact hx () () V q₁ q₂ hq
-  obtain ⟨n, hn⟩ := N.exists_restrictₛₗ_eq_of_cechDiff₀_eq_zero A B (N.obj (op T)) h q₁ q₂
-    (AddMonoidHom.id _) eW eV heW.2 heV (fun m => (heWone m).symm) hd₀ hcomp
+  obtain ⟨n, hn⟩ := (exists_restrictₛₗ_eq_of_cechDiff₀_eq_zero N A B (N.obj (op T)) h q₁ q₂
+    (AddMonoidHom.id _) eW eV heW.2 heV (fun m => (heWone m).symm) hd₀ hcomp)
   refine ⟨n, fun _ => hn, fun n' hn' => ?_⟩
   exact injective_restrictₛₗ_of_bijective_baseChange h A B eW heW heWone
     ((hn' ()).trans hn.symm)
@@ -213,6 +215,7 @@ end SingleCovering
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -225,8 +228,8 @@ section Presentation
 
 variable {T W : C} {K I : Type w} {Q P : SheafOfModules.{max t r} R}
   {N : PresheafOfModules.{max t r} R.obj}
-  (κ : ∀ _ : K, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ Q)
-  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ P)
+  (κ : ∀ _ : K, uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R) ⟶ Q)
+  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R) ⟶ P)
   (h : W ⟶ T) (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
   [Module A (Q.val.obj (op T))] [Module A (P.val.obj (op T))] [Module A (N.obj (op T))]
   [Module A (Q.val.obj (op W))] [Module B (Q.val.obj (op W))]
@@ -319,9 +322,9 @@ theorem eq_zero_of_restrict_eq_zero_of_isPresheafCokernel (a : Q ⟶ P) (π : P.
     rw [app_restrictₛₗ]
     exact hn i
   choose q hq using fun i => hπ.mem_range_of_app_eq_zero (op (V i)) (hres i)
-  obtain ⟨q₀, hq₀⟩ := Q.surjective_restrict g hg hmono hdisj q
+  obtain ⟨q₀, hq₀⟩ := (surjective_restrict Q g hg hmono hdisj q)
   have key : p = a.val.app (op W) q₀ := by
-    refine P.injective_restrict g hg (funext fun i => ?_)
+    refine (injective_restrict P g hg (funext fun i => ?_))
     change P.val.restrictₛₗ (g i).op p = P.val.restrictₛₗ (g i).op (a.val.app (op W) q₀)
     rw [← app_restrictₛₗ a.val, show Q.val.restrictₛₗ (g i).op q₀ = q i from congrFun hq₀ i]
     exact (hq i).symm
@@ -354,7 +357,7 @@ theorem bijective_restrict_of_isPresheafCokernel (a : Q ⟶ P) (π : P.val ⟶ N
     exact sub_eq_zero.1
       (eq_zero_of_restrict_eq_zero_of_isPresheafCokernel a π hπ g hg hmono hdisj h0)
   · choose p hp using fun i => hπ.surjective (op (V i)) (y i)
-    obtain ⟨p₀, hp₀⟩ := P.surjective_restrict g hg hmono hdisj p
+    obtain ⟨p₀, hp₀⟩ := (surjective_restrict P g hg hmono hdisj p)
     refine ⟨π.app (op W) p₀, funext fun i => ?_⟩
     change N.restrictₛₗ (g i).op (π.app (op W) p₀) = y i
     rw [← app_restrictₛₗ π, show P.val.restrictₛₗ (g i).op p₀ = p i from congrFun hp₀ i]
@@ -365,3 +368,4 @@ end Disjoint
 end SheafOfModules
 
 end
+end Stacks

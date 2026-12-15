@@ -41,9 +41,10 @@ site mapping to the charts of the family cover the final object.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t s
 
@@ -51,7 +52,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The morphism of the big étale site below an arrow lying over an étale morphism is étale. -/
 theorem etale_smallEtaleBaseMorphism {x y : 𝒳} (φ : x ⟶ y)
@@ -214,7 +215,7 @@ theorem toPresheaf_map_sheafifiedPullbackComparisonAdjunction_homEquiv_val_app {
 
 /-- A morphism of sheaves is an isomorphism as soon as it is an isomorphism on the sections over
 every object admitting a morphism to a member of a family covering the final object. -/
-theorem _root_.CategoryTheory.Sheaf.isIso_of_isIso_app_of_coversTop {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.isIso_of_isIso_app_of_coversTop {C : Type*} [Category C]
     {K : GrothendieckTopology C} {A : Type*} [Category A] {ι : Type*} {X : ι → C}
     (hX : K.CoversTop X) {F G : Sheaf K A} (f : F ⟶ G)
     (h : ∀ (i : ι) (Z : C), (Z ⟶ X i) → IsIso (f.hom.app (op Z))) : IsIso f := by
@@ -225,12 +226,12 @@ theorem _root_.CategoryTheory.Sheaf.isIso_of_isIso_app_of_coversTop {C : Type*} 
 
 /-- A morphism of sheaves of modules is an isomorphism as soon as it is bijective on the sections
 over every object admitting a morphism to a member of a family covering the final object. -/
-theorem _root_.SheafOfModules.isIso_of_bijective_app_of_coversTop {C : Type*} [Category C]
+theorem _root_.Stacks.SheafOfModules.isIso_of_bijective_app_of_coversTop {C : Type*} [Category C]
     {K : GrothendieckTopology C} {R : Sheaf K RingCat.{u}} {ι : Type*} {X : ι → C}
     (hX : K.CoversTop X) {P Q : SheafOfModules.{u} R} (α : P ⟶ Q)
     (h : ∀ (i : ι) (Z : C), (Z ⟶ X i) → Function.Bijective (α.val.app (op Z))) : IsIso α := by
   have hs : IsIso ((SheafOfModules.toSheaf R).map α) :=
-    Sheaf.isIso_of_isIso_app_of_coversTop hX _ fun i Z g =>
+    CategoryTheory.Sheaf.isIso_of_isIso_app_of_coversTop hX _ fun i Z g =>
       (ConcreteCategory.isIso_iff_bijective _).2 (h i Z g)
   have h1 : IsIso ((PresheafOfModules.toPresheaf _).map α.val) :=
     (ObjectProperty.isIso_hom_iff _).2 hs
@@ -297,3 +298,4 @@ theorem isIso_of_isIso_sheafifiedPullbackComparison_map_of_coversTop {z : 𝒳}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

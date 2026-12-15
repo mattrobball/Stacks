@@ -47,7 +47,7 @@ and computes the effect on sections of a morphism that restricts to a chart.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open HomogeneousLocalization
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.TensorPowerTrivialize (resTop)
@@ -100,7 +100,7 @@ theorem lift_isLocalizationElem (R : HomogeneousRatios 𝒜 hf ↥Γ(X, U)) (hd 
 homogeneous ratios, then the ring map `Γ(Proj A, D₊(f)) ⟶ Γ(X, U)` it induces is the chart's ring
 map `A_{(f)} →+* Γ(X, U)`, read through the identification
 `AlgebraicGeometry.Proj.basicOpenIsoAway` of `A_{(f)}` with `Γ(Proj A, D₊(f))`. -/
-theorem appLE_eq_lift (R : HomogeneousRatios 𝒜 hf ↥Γ(X, U)) (hd : 0 < d) {Φ : X ⟶ Proj 𝒜}
+theorem appLE_eq_lift (R : HomogeneousRatios 𝒜 hf ↥Γ(X, U)) (hd : 0 < d) {Φ : X ⟶ AlgebraicGeometry.Proj 𝒜}
     (hΦ : U.ι ≫ Φ = R.chartToProj hd) (hle : U ≤ Φ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f) :
     Φ.appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f) U hle =
       (AlgebraicGeometry.Proj.basicOpenIsoAway 𝒜 f hf hd).inv ≫
@@ -142,7 +142,7 @@ theorem appLE_eq_lift (R : HomogeneousRatios 𝒜 hf ↥Γ(X, U)) (hd : 0 < d) {
 homogeneous ratios, then the value of the induced ring map `Γ(Proj A, D₊(f)) ⟶ Γ(X, U)` on the
 section `AlgebraicGeometry.Proj.awayToSection` of a fraction `a/f^n` is the value of the chart's
 ring map on that fraction. -/
-theorem appLE_awayToSection (R : HomogeneousRatios 𝒜 hf ↥Γ(X, U)) (hd : 0 < d) {Φ : X ⟶ Proj 𝒜}
+theorem appLE_awayToSection (R : HomogeneousRatios 𝒜 hf ↥Γ(X, U)) (hd : 0 < d) {Φ : X ⟶ AlgebraicGeometry.Proj 𝒜}
     (hΦ : U.ι ≫ Φ = R.chartToProj hd) (hle : U ≤ Φ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
     (u : Away 𝒜 f) :
     Φ.appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f) U hle

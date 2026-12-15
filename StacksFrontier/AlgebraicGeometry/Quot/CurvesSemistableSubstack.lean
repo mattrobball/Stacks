@@ -51,14 +51,16 @@ of curves `AlgebraicGeometry.curveFamilyOfScheme X`; `k = H⁰(X, 𝒪_X)` is th
 * [Stacks Project, Tag 0E3L](https://stacks.math.columbia.edu/tag/0E3L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -109,8 +111,8 @@ theorem curvesSemistable_isOpenSubstack_and_factors_iff :
           ObjectProperty.FullSubcategory (IsSemistableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsSemistableCurveFamily B hZ) = y) ↔
         IsSemistableCurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
-    (∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -118,25 +120,25 @@ theorem curvesSemistable_isOpenSubstack_and_factors_iff :
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsSemistableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsSemistableCurveFamily B hZ) = y) ↔
-        letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
+        letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
         Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ 1 ≤ genus X.hom ∧
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ 1 ≤ genus X.hom ∧
             ∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C) ∧
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsSemistableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsSemistableCurveFamily B hZ) = y) ↔
-        letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-        haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+        letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+        haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
         ∃ (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X.left)
           (hdim1 : topologicalKrullDim X.left = 1)
-          (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
-          haveI : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hΓ
-          haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ Spec (.of k))
+          (hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
+          haveI : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hΓ
+          haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ AlgebraicGeometry.Spec (.of k))
           letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X.left
             hdim1 hnodal
           ∀ m : ℕ, 2 ≤ m → SheafOfModules.IsGeneratedByGlobalSections
             (tensorPower X.left.presheaf X.left.ringCatSheaf.property
-              (Stacks.Duality.dualizingSheafOverField (X.left ↘ Spec (.of k))) m))) :=
+              (Stacks.Duality.dualizingSheafOverField (X.left ↘ AlgebraicGeometry.Spec (.of k))) m))) :=
   ⟨curvesSemistable_isOpenSubstack B hZ, fun U y hy => factors_curvesSemistable_iff B hZ U y hy,
     fun _ _ hk X _ hdim U y hy e =>
       ⟨factors_curvesSemistable_over_field_iff X hk hdim U y hy e,
@@ -145,3 +147,4 @@ theorem curvesSemistable_isOpenSubstack_and_factors_iff :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,24 +58,26 @@ the same representation. The canonical morphism from a residue field is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is of finite type at `x` if it induces a finite-type ring map on
 some affine open neighbourhood of `x` mapping into an affine open of the target. -/
 @[stacks 01T1 "part (1)", ega "IV 1.3.2" "finite type at x"]
-def finiteTypeAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : Prop :=
+def finiteTypeAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) : Prop :=
   ∃ (U : Y.affineOpens) (V : X.affineOpens) (_ : x ∈ V.val) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
     (f.appLE U V hVU).hom.FiniteType
 
 /-- A morphism locally of finite type is of finite type at every point: an affine open of the
 target around the image, and an affine open of the source inside its preimage around the point,
 exhibit the finite-type ring map. -/
-theorem finiteTypeAt_of_locallyOfFiniteType {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) : finiteTypeAt f x := by
+theorem finiteTypeAt_of_locallyOfFiniteType {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) : finiteTypeAt f x := by
   obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
@@ -116,10 +118,10 @@ residue field is a closed immersion
 (`AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion`), hence both locally of finite
 type and quasi-compact. -/
 @[stacks 01TB "closed points are finite type points"]
-public theorem isFiniteTypePoint_of_isClosed_singleton {X : Scheme.{u}} {x : X}
+public theorem isFiniteTypePoint_of_isClosed_singleton {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (hx : IsClosed ({x} : Set X)) : IsFiniteTypePoint x := by
-  have : IsClosedImmersion (X.fromSpecResidueField x) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hx
+  have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
   constructor <;> infer_instance
 
 /-- A closed point of an affine scheme is a maximal ideal. This is
@@ -127,8 +129,8 @@ public theorem isFiniteTypePoint_of_isClosed_singleton {X : Scheme.{u}} {x : X}
 `CommRingCat`, which is the shape the deformation-theoretic tags use. -/
 @[ega "I 1.1.7" "closed ⇒ maximal"]
 public theorem isMaximal_asIdeal_of_isClosed_singleton {A : Type u} [CommRing A]
-    {u₀ : Spec (CommRingCat.of A)}
-    (hu₀ : IsClosed ({u₀} : Set (Spec (CommRingCat.of A)))) :
+    {u₀ : AlgebraicGeometry.Spec (CommRingCat.of A)}
+    (hu₀ : IsClosed ({u₀} : Set (AlgebraicGeometry.Spec (CommRingCat.of A)))) :
     u₀.asIdeal.IsMaximal :=
   (PrimeSpectrum.isClosed_singleton_iff_isMaximal u₀).mp hu₀
 
@@ -141,6 +143,7 @@ public theorem Ideal.finiteType_residueField {A : Type u} [CommRing A] (p : Idea
   Module.Finite.finiteType p.ResidueField
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field at a closed point of an affine scheme is of finite type over the ring.
 
@@ -149,12 +152,13 @@ the finiteness hypothesis under which [Stacks, Tag 07YL] builds its square-zero 
 the source notes that the step "fails if `u₀` is not closed". -/
 @[stacks 07YM "the use of closedness: the residue field at the point is of finite type"]
 public theorem finiteType_residueField_of_isClosed_singleton {A : Type u} [CommRing A]
-    {u₀ : Spec (CommRingCat.of A)}
-    (hu₀ : IsClosed ({u₀} : Set (Spec (CommRingCat.of A)))) :
+    {u₀ : AlgebraicGeometry.Spec (CommRingCat.of A)}
+    (hu₀ : IsClosed ({u₀} : Set (AlgebraicGeometry.Spec (CommRingCat.of A)))) :
     letI : u₀.asIdeal.IsPrime := u₀.isPrime
     Algebra.FiniteType A u₀.asIdeal.ResidueField := by
   have : u₀.asIdeal.IsPrime := u₀.isPrime
   have : u₀.asIdeal.IsMaximal := isMaximal_asIdeal_of_isClosed_singleton hu₀
-  exact u₀.asIdeal.finiteType_residueField
+  exact (Ideal.finiteType_residueField u₀.asIdeal)
 
 end AlgebraicGeometry
+end Stacks

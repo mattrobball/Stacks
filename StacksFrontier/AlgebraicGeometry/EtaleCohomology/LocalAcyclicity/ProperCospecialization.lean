@@ -55,10 +55,11 @@ The closing step, once Tag 095T is in the library as
 * [Stacks Project, Tag 095T](https://stacks.math.columbia.edu/tag/095T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -148,8 +149,8 @@ exact, and an unbounded right derived functor is left t-exact. -/
 theorem isGE_pushforward_cospecializationFibre (m : ℤ) (hK : K.IsGE m) :
     ((smallEtaleDerivedPushforwardAb (cospecializationFibreToBaseChange B hS f s t)).obj
       ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K)).IsGE m := by
-  have := (smallEtalePullbackAb
-    (cospecializationFibreToSource B hS f s t)).isGE_obj_mapDerivedCategory K m hK
+  have := (CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb
+    (cospecializationFibreToSource B hS f s t)) K m hK)
   exact Stacks.DerivedFunctor.isGE_totalRightDerived_obj
     (smallEtalePushforwardAb (cospecializationFibreToBaseChange B hS f s t)) _ m
 
@@ -167,8 +168,8 @@ theorem torsionCohomologyProperty_pushforward_cospecializationFibre (m : ℤ) (h
       ((smallEtaleDerivedPushforwardAb (cospecializationFibreToBaseChange B hS f s t)).obj
         ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K)) :=
   torsionCohomologyProperty_smallEtaleDerivedPushforwardAb _ _ m
-    ((smallEtalePullbackAb (cospecializationFibreToSource B hS f s t)).isGE_obj_mapDerivedCategory
-      K m hK)
+    ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb (cospecializationFibreToSource B hS f s t))
+      K m hK))
     (torsionCohomologyProperty_smallEtaleDerivedPullbackAb _ K hKt)
 
 /-- **The cospecialization map of a proper morphism is an isomorphism** (the cospecialization
@@ -217,8 +218,8 @@ theorem isIso_globalSections_map_cospecializationUnit (hX : B.Contains X)
     K m hK hla
   have hpbc := hasClosedGeometricFibreRestrictionIso_of_cohomologyCommutesWithBaseChange B h095T
   have := hpbc hS f s _ m
-    ((smallEtalePullbackAb
-      (strictHenselizationBaseChangeToSource B hS f s)).isGE_obj_mapDerivedCategory K m hK)
+    ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb
+      (strictHenselizationBaseChangeToSource B hS f s)) K m hK))
     (torsionCohomologyProperty_smallEtaleDerivedPullbackAb _ K hKt)
   have := hpbc hS f s _ m (isGE_pushforward_cospecializationFibre B hS f s t K m hK)
     (torsionCohomologyProperty_pushforward_cospecializationFibre B hS f s t K m hK hKt)
@@ -231,3 +232,4 @@ theorem isIso_globalSections_map_cospecializationUnit (hX : B.Contains X)
 end AlgebraicGeometry
 
 end
+end Stacks

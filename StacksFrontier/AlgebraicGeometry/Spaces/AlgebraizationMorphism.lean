@@ -33,19 +33,21 @@ The results here take Stacks 08BG as an explicit hypothesis.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
 section Situation
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
 
 /-- **Algebraization of a compatible system of morphisms into a space separated and locally of
@@ -83,7 +85,7 @@ theorem thickeningMapsAlgebraize_of_closedSubspaceTowerAlgebraizes
 
 /-- `Spec (A / Iⁿ)` is isomorphic to its image in `V`. -/
 theorem isIso_toRange_yoneda_map_adicCompletionQuotientObjHom (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) (n : ℕ) :
     IsIso (Subfunctor.toRange (yoneda.map (adicCompletionQuotientObjHom B S hS V I n))) := by
   have : Mono (adicCompletionQuotientObjHom B S hS V I n) :=
@@ -94,7 +96,7 @@ theorem isIso_toRange_yoneda_map_adicCompletionQuotientObjHom (V : BigFppfOver B
 
 /-- The closed subspace `Spec (A / Iⁿ) ⊆ V`, identified with `Spec (A / Iⁿ)`. -/
 def adicQuotientSubspaceIso (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) (n : ℕ) :
     (adicQuotientSubspace V I n).val.toFunctor ≅
       yoneda.obj (adicCompletionQuotientObj B S hS V I n) :=
@@ -104,7 +106,7 @@ def adicQuotientSubspaceIso (V : BigFppfOver B S hS)
 /-- The identification `adicQuotientSubspaceIso`, followed by `Spec (A / Iⁿ) → V`, is the inclusion
 of the closed subspace. -/
 theorem adicQuotientSubspaceIso_hom_comp (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) (n : ℕ) :
     (adicQuotientSubspaceIso V I n).hom ≫ yoneda.map (adicCompletionQuotientObjHom B S hS V I n) =
       (adicQuotientSubspace V I n).val.ι := by
@@ -119,7 +121,7 @@ theorem isPullback_fibreInclusion {Y : AlgebraicSpaces B S hS} (p : Y ⟶ scheme
     IsPullback (fibreInclusion V I p n).hom
       ((adicQuotientSubspace V I n).val.fromPreimage p.hom ≫ (adicQuotientSubspaceIso V I n).hom)
       p.hom (yoneda.map (adicCompletionQuotientObjHom B S hS V I n)) := by
-  refine (Subfunctor.isPullback_preimage p.hom (adicQuotientSubspace V I n).val).flip.of_iso
+  refine (CategoryTheory.Subfunctor.isPullback_preimage p.hom (adicQuotientSubspace V I n).val).flip.of_iso
     (Iso.refl _) (Iso.refl _) (adicQuotientSubspaceIso V I n) (Iso.refl _) ?_ ?_ ?_ ?_
   · simp
   · exact (Category.id_comp _).symm
@@ -130,7 +132,7 @@ theorem isPullback_fibreInclusion {Y : AlgebraicSpaces B S hS} (p : Y ⟶ scheme
 /-- The infinitesimal fibre and the fibre product, identified. -/
 def fibreSpaceIsoPullback {Y : AlgebraicSpaces B S hS} (p : Y ⟶ schemeSpace V) (n : ℕ) :
     (fibreSpace V I p n).obj ≅
-      pullback p.hom (yoneda.map (adicCompletionQuotientObjHom B S hS V I n)) :=
+      Limits.pullback p.hom (yoneda.map (adicCompletionQuotientObjHom B S hS V I n)) :=
   (isPullback_fibreInclusion (I := I) p n).isoPullback
 
 /-- `fibreSpaceIsoPullback`, followed by the first projection, is the inclusion of the
@@ -157,7 +159,7 @@ def fibreSpaceIsoPullbackOfHom {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (p : Y ⟶ yoneda.obj V) (n : ℕ) :
     (fibreSpace V I
         (ObjectProperty.homMk p : (⟨Y, hY⟩ : AlgebraicSpaces B S hS) ⟶ schemeSpace V) n).obj ≅
-      pullback p (yoneda.map (adicCompletionQuotientObjHom B S hS V I n)) :=
+      Limits.pullback p (yoneda.map (adicCompletionQuotientObjHom B S hS V I n)) :=
   (isPullback_fibreInclusion_of_hom (I := I) hY p n).isoPullback
 
 /-- `fibreSpaceIsoPullbackOfHom`, followed by the first projection, is the inclusion of the
@@ -209,7 +211,7 @@ and `Y ⟶ V` separated of finite type. A compatible system of morphisms `gₙ :
 (`n ≥ 1`, indexed here by `n + 1`) comes from a unique morphism `g : X ⟶ Y` over `V` whose base
 change to every `Sₙ` is `gₙ`. -/
 theorem existsUnique_algebraization_fibreMaps_of_closedSubspaceTowerAlgebraizes
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     [IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
@@ -225,7 +227,7 @@ theorem existsUnique_algebraization_fibreMaps_of_closedSubspaceTowerAlgebraizes
     ∃! g' : X ⟶ Y, g' ≫ q = p ∧
       ∀ n, fibreInclusion V I p (n + 1) ≫ g' = g n ≫ fibreInclusion V I q (n + 1) := by
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
   let g' : ∀ n, fibreSpace V I p n ⟶ Y := fun n => match n with
     | 0 => fibreTransition V I p (Nat.le_succ 0) ≫ g 0 ≫ fibreInclusion V I q (0 + 1)
     | m + 1 => g m ≫ fibreInclusion V I q (m + 1)
@@ -258,7 +260,7 @@ compatible system of morphisms from the thickenings `Y ×_V Spec (A / Iⁿ⁺¹)
 algebraic space `X` separated and locally of finite type over `S`, comes from a morphism
 `Y ⟶ X`. -/
 theorem exists_comp_eq_of_properThickeningTransition (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     [IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
@@ -269,7 +271,7 @@ theorem exists_comp_eq_of_properThickeningTransition (V : BigFppfOver B S hS)
     (hlft : IsLocallyOfFiniteType B S hS (terminal.from X))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (p : Y ⟶ yoneda.obj V) (hp : IsProper B S hS p)
-    (g : ∀ n : ℕ, pullback p (yoneda.map (adicCompletionQuotientObjHom B S hS V I (n + 1))) ⟶ X)
+    (g : ∀ n : ℕ, Limits.pullback p (yoneda.map (adicCompletionQuotientObjHom B S hS V I (n + 1))) ⟶ X)
     (hg : ∀ n, properThickeningTransition I p n ≫ g (n + 1) = g n) :
     ∃ y : Y ⟶ X, ∀ n, pullback.fst _ _ ≫ y = g n := by
   let Ys : AlgebraicSpaces B S hS := ⟨Y, hY⟩
@@ -310,7 +312,7 @@ theorem exists_comp_eq_of_properThickeningTransition (V : BigFppfOver B S hS)
 space `X` separated and locally of finite type over `S` has the algebraization property
 `AlgebraicGeometry.Space.HasProperTowerAlgebraization`. -/
 theorem hasProperTowerAlgebraization_of_closedSubspaceTowerAlgebraizes
-    (h08BG : ∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (h08BG : ∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
       [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
       (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) (W : AlgebraicSpaces B S hS)
       (f : W ⟶ schemeSpace V), ClosedSubspaceTowerAlgebraizes V I f)
@@ -321,8 +323,9 @@ theorem hasProperTowerAlgebraization_of_closedSubspaceTowerAlgebraizes
   intro V _ I hN hcomp Y hY p hp g hg
   have := hN
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
   have := hcomp
   exact exists_comp_eq_of_properThickeningTransition V I (h08BG V I) hX hsep hlft hY p hp g hg
 
 end AlgebraicGeometry.Space
+end Stacks

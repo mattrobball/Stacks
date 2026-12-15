@@ -36,10 +36,11 @@ it is K-flat with flat terms and the derived pullback is computed by the degreew
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -66,8 +67,8 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 include hg in
@@ -149,3 +150,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

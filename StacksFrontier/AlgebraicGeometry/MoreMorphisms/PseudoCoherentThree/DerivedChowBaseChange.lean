@@ -36,25 +36,27 @@ Tor independence of [Stacks, Tag 0CTA] in the form needed for Tor-independent ba
 * [Stacks Project, Tag 0CTA](https://stacks.math.columbia.edu/tag/0CTA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restricting a pullback square to an open -/
 
 section Restrict
 
-variable {A B C D : Scheme.{u}} {t : A ⟶ B} {l : A ⟶ C} {r : B ⟶ D} {bo : C ⟶ D}
+variable {A B C D : AlgebraicGeometry.Scheme.{u}} {t : A ⟶ B} {l : A ⟶ C} {r : B ⟶ D} {bo : C ⟶ D}
 
 /-- The part of the top left corner of a commutative square lying over an open `O` of the bottom
 right corner maps into the part of the top right corner lying over `O`. -/
 theorem preimage_le_preimage_of_comm_square (h : t ≫ r = l ≫ bo) (O : D.Opens) :
     l ⁻¹ᵁ (bo ⁻¹ᵁ O) ≤ t ⁻¹ᵁ (r ⁻¹ᵁ O) := by
-  rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, h]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, h]
 
 /-- **A pullback square restricts to a pullback square over an open.** If
 `A = B ×_D C` and `O ⊆ D` is open, then the part of `A` over `O` is the fibre product of the
@@ -62,16 +64,16 @@ parts of `B` and `C` over `O`. -/
 theorem isPullback_resLE_morphismRestrict (h : IsPullback t l r bo) (O : D.Opens) :
     IsPullback (t.resLE (r ⁻¹ᵁ O) (l ⁻¹ᵁ (bo ⁻¹ᵁ O)) (preimage_le_preimage_of_comm_square h.w O))
       (l ∣_ (bo ⁻¹ᵁ O)) (r ∣_ O) (bo ∣_ O) := by
-  refine IsPullback.of_right ?_ ?_ (isPullback_morphismRestrict r O).flip
-  · rw [Scheme.Hom.resLE_comp_ι, morphismRestrict_ι]
-    exact (isPullback_morphismRestrict l (bo ⁻¹ᵁ O)).flip.paste_horiz h
+  refine IsPullback.of_right ?_ ?_ (AlgebraicGeometry.isPullback_morphismRestrict r O).flip
+  · rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.morphismRestrict_ι]
+    exact (AlgebraicGeometry.isPullback_morphismRestrict l (bo ⁻¹ᵁ O)).flip.paste_horiz h
   · rw [← cancel_mono O.ι]
-    simp only [Category.assoc, morphismRestrict_ι, Scheme.Hom.resLE_comp_ι_assoc]
-    rw [h.w, morphismRestrict_ι_assoc]
+    simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc]
+    rw [h.w, AlgebraicGeometry.morphismRestrict_ι_assoc]
 
 /-- A property of morphisms stable under base change passes from the right edge of a pullback
 square, restricted over an open, to the left edge restricted over the preimage of that open. -/
-theorem of_isPullback_morphismRestrict (Q : MorphismProperty Scheme.{u})
+theorem of_isPullback_morphismRestrict (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.IsStableUnderBaseChange] (h : IsPullback t l r bo) (O : D.Opens) (hr : Q (r ∣_ O)) :
     Q (l ∣_ (bo ⁻¹ᵁ O)) :=
   Q.of_isPullback (isPullback_resLE_morphismRestrict h O) hr
@@ -82,7 +84,7 @@ end Restrict
 
 section BaseChange
 
-variable {S S' X X' P P' : Scheme.{u}} {s : S ⟶ S'} {f : X ⟶ S} {f' : X' ⟶ S'} {g : P ⟶ S}
+variable {S S' X X' P P' : AlgebraicGeometry.Scheme.{u}} {s : S ⟶ S'} {f : X ⟶ S} {f' : X' ⟶ S'} {g : P ⟶ S}
   {g' : P' ⟶ S'} {φ : X ⟶ X'} {ψ : P ⟶ P'}
 
 /-- The morphism `X ×_S P ⟶ X' ×_{S'} P'` induced by the two base-change squares. -/
@@ -132,22 +134,22 @@ end BaseChange
 
 section TorIndependence
 
-variable {S S' X X' P P' Z' : Scheme.{u}} {s : S ⟶ S'} {f : X ⟶ S} {f' : X' ⟶ S'} {g : P ⟶ S}
+variable {S S' X X' P P' Z' : AlgebraicGeometry.Scheme.{u}} {s : S ⟶ S'} {f : X ⟶ S} {f' : X' ⟶ S'} {g : P ⟶ S}
   {g' : P' ⟶ S'} {φ : X ⟶ X'} {ψ : P ⟶ P'}
 
 /-- Applying the underlying maps of both sides of a commutative square to a point. -/
-private theorem base_apply_eq_of_comp_eq {A B C D : Scheme.{u}} {a : A ⟶ B} {b : B ⟶ D}
+private theorem base_apply_eq_of_comp_eq {A B C D : AlgebraicGeometry.Scheme.{u}} {a : A ⟶ B} {b : B ⟶ D}
     {c : A ⟶ C} {d : C ⟶ D} (h : a ≫ b = c ≫ d) (x : A) :
     b.base (a.base x) = d.base (c.base x) := by
-  simp only [← Scheme.Hom.comp_apply, h]
+  simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]
 
 /-- **[Stacks, Tag 0CTA] as used in [Stacks, Tag 0CSJ].** In the base-change situation, let
 `iZ' : Z' ⟶ X' ×_{S'} P'` be a morphism and `V' ⊆ P'` an open; write `O'` for the part of
 `X' ×_{S'} P'` over `V'` and `W'` for the part of `Z'` over `O'`. If `g'` is flat and `W'` is
 flat over `X'`, then `W'` and the part of `X ×_S P` over `O'` are Tor independent over `O'`. -/
 theorem torIndependent_morphismRestrict_chowBaseChangeMap (hX : IsPullback φ f f' s)
-    (hP : IsPullback ψ g g' s) (iZ' : Z' ⟶ pullback f' g') (V' : P'.Opens) [Flat g']
-    (hflat : Flat ((iZ' ⁻¹ᵁ (pullback.snd f' g' ⁻¹ᵁ V')).ι ≫ iZ' ≫ pullback.fst f' g')) :
+    (hP : IsPullback ψ g g' s) (iZ' : Z' ⟶ pullback f' g') (V' : P'.Opens) [AlgebraicGeometry.Flat g']
+    (hflat : AlgebraicGeometry.Flat ((iZ' ⁻¹ᵁ (pullback.snd f' g' ⁻¹ᵁ V')).ι ≫ iZ' ≫ pullback.fst f' g')) :
     TorIndependent (iZ' ∣_ (pullback.snd f' g' ⁻¹ᵁ V'))
       (chowBaseChangeMap hX hP ∣_ (pullback.snd f' g' ⁻¹ᵁ V')) := by
   let O' := pullback.snd f' g' ⁻¹ᵁ V'
@@ -155,7 +157,7 @@ theorem torIndependent_morphismRestrict_chowBaseChangeMap (hX : IsPullback φ f 
   let zx := W'.ι ≫ iZ' ≫ pullback.fst f' g'
   let zy := W'.ι ≫ iZ' ≫ pullback.snd f' g'
   have hz : zx ≫ f' = zy ≫ g' := by simp only [zx, zy, Category.assoc, pullback.condition]
-  have : Flat zx := hflat
+  have : AlgebraicGeometry.Flat zx := hflat
   have H0 : TorIndependent
       (pullback.lift
           (pullback.fst (pullback.snd f' s) (pullback.snd g' s) ≫ pullback.fst f' s)
@@ -172,9 +174,9 @@ theorem torIndependent_morphismRestrict_chowBaseChangeMap (hX : IsPullback φ f 
         (pullback.snd (pullback.snd f' s) (pullback.snd g' s) ≫ pullback.fst g' s)
         (by simp only [Category.assoc, pullback.condition, pullback.condition_assoc]) =
       (chowBaseChangeMap hX hP ∣_ O') ≫ O'.ι := by
-    simp only [a, Category.assoc, chowBaseChangeMapIso_hom_comp, morphismRestrict_ι]
+    simp only [a, Category.assoc, chowBaseChangeMapIso_hom_comp, AlgebraicGeometry.morphismRestrict_ι]
   have hb : 𝟙 W'.toScheme ≫ pullback.lift zx zy hz = (iZ' ∣_ O') ≫ O'.ι := by
-    rw [Category.id_comp, hzl, morphismRestrict_ι]
+    rw [Category.id_comp, hzl, AlgebraicGeometry.morphismRestrict_ι]
   refine torIndependentAt_symm _
     ((torIndependentAt_iff_of_isIso_stalkMap a (𝟙 W'.toScheme) O'.ι ha hb h.symm
       ?hpt).1 (H0 _ _ ?hpt))
@@ -185,33 +187,33 @@ theorem torIndependent_morphismRestrict_chowBaseChangeMap (hX : IsPullback φ f 
 theorem chowBaseChangeMap_preimage (hX : IsPullback φ f f' s) (hP : IsPullback ψ g g' s)
     (V' : P'.Opens) :
     chowBaseChangeMap hX hP ⁻¹ᵁ (pullback.snd f' g' ⁻¹ᵁ V') = pullback.snd f g ⁻¹ᵁ (ψ ⁻¹ᵁ V') := by
-  rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, pullback.lift_snd]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.lift_snd]
 
 /-- **[Stacks, Tag 0CTA] as used in [Stacks, Tag 0CSJ], globally on `Z'`.** In the situation of
 `AlgebraicGeometry.torIndependent_morphismRestrict_chowBaseChangeMap`, `Z'` itself and the part of
 `X ×_S P` over the preimage of `V'` in `P` are Tor independent over `X' ×_{S'} P'`. -/
 theorem torIndependent_ι_chowBaseChangeMap (hX : IsPullback φ f f' s) (hP : IsPullback ψ g g' s)
-    (iZ' : Z' ⟶ pullback f' g') (V' : P'.Opens) [Flat g']
-    (hflat : Flat ((iZ' ⁻¹ᵁ (pullback.snd f' g' ⁻¹ᵁ V')).ι ≫ iZ' ≫ pullback.fst f' g')) :
+    (iZ' : Z' ⟶ pullback f' g') (V' : P'.Opens) [AlgebraicGeometry.Flat g']
+    (hflat : AlgebraicGeometry.Flat ((iZ' ⁻¹ᵁ (pullback.snd f' g' ⁻¹ᵁ V')).ι ≫ iZ' ≫ pullback.fst f' g')) :
     TorIndependent iZ' ((pullback.snd f g ⁻¹ᵁ (ψ ⁻¹ᵁ V')).ι ≫ chowBaseChangeMap hX hP) := by
   let O' := pullback.snd f' g' ⁻¹ᵁ V'
   have hTV := chowBaseChangeMap_preimage hX hP V'
   let b := ((pullback f g).isoOfEq hTV).hom
   have hb : b ≫ (pullback.snd f g ⁻¹ᵁ (ψ ⁻¹ᵁ V')).ι ≫ chowBaseChangeMap hX hP =
       (chowBaseChangeMap hX hP ∣_ O') ≫ O'.ι := by
-    rw [morphismRestrict_ι, ← Category.assoc, Scheme.isoOfEq_hom_ι]
-  have ha : (iZ' ⁻¹ᵁ O').ι ≫ iZ' = (iZ' ∣_ O') ≫ O'.ι := (morphismRestrict_ι _ _).symm
+    rw [AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
+  have ha : (iZ' ⁻¹ᵁ O').ι ≫ iZ' = (iZ' ∣_ O') ≫ O'.ι := (AlgebraicGeometry.morphismRestrict_ι _ _).symm
   intro z t hzt
   have hz : z ∈ iZ' ⁻¹ᵁ O' := by
     change iZ'.base z ∈ O'
-    rw [hzt, Scheme.Hom.comp_apply]
+    rw [hzt, AlgebraicGeometry.Scheme.Hom.comp_apply]
     change ((pullback.snd f g ⁻¹ᵁ (ψ ⁻¹ᵁ V')).ι).base t ∈ chowBaseChangeMap hX hP ⁻¹ᵁ O'
     rw [hTV]
     exact t.property
-  obtain ⟨w, rfl⟩ : z ∈ Set.range (iZ' ⁻¹ᵁ O').ι := by rwa [Scheme.Opens.range_ι]
+  obtain ⟨w, rfl⟩ : z ∈ Set.range (iZ' ⁻¹ᵁ O').ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   obtain ⟨t', rfl⟩ : ∃ t', b.base t' = t :=
     ⟨((pullback f g).isoOfEq hTV).inv.base t, by
-      rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]
       rfl⟩
   have h₀ : (iZ' ∣_ O').base w = (chowBaseChangeMap hX hP ∣_ O').base t' := by
     apply O'.ι.isOpenEmbedding.injective
@@ -224,3 +226,4 @@ end TorIndependence
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,11 +58,13 @@ by `Rig.adicFiniteTypeAlgebra`, so Tag 0GB1 applies to it directly.
 * [Stacks Project, Tag 0GD0](https://stacks.math.columbia.edu/tag/0GD0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -70,7 +72,7 @@ universe u v
 morphism between affine, representable, étale charts of its source and target is induced by a
 rig-étale continuous homomorphism of adic Noetherian topological rings. -/
 @[stacks 0AQM]
-abbrev IsRigEtale (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsRigEtale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∀ (U V : FppfSheaf B S hS)
     (_hU : IsAffineFormalAlgebraicSpace B S hS U)
@@ -115,7 +117,7 @@ private theorem exists_isRigSmooth_adicFiniteTypeAlgebra_of_isRigEtale
 
 /-- **Stacks 0GD0.** A rig-étale morphism of formal algebraic spaces is rig-smooth. -/
 @[stacks 0GD0]
-theorem isRigSmooth_of_isRigEtale (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isRigSmooth_of_isRigEtale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hf : IsRigEtale B S hS f) :
     IsRigSmooth B S hS f := by
   intro U V hU hV a b t ha hb hae hbe hcomm A C _ _ _ _ _ _ _ _ _ _ hAdicA hAdicC hwA D E eU eV g hg
@@ -125,3 +127,4 @@ theorem isRigSmooth_of_isRigEtale (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

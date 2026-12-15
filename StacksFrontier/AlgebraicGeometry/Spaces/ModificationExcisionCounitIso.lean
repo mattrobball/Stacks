@@ -58,15 +58,17 @@ that can be checked locally, and locality for sections of `V` is separatedness o
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Presheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Presheaf Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -85,7 +87,7 @@ theorem existsUnique_depProdValue (f : V ⟶ W) (T : Subfunctor W) (Y : Over V)
     (hY : IsIso (((openComplement B S hS T).preimage f).fromPreimage Y.hom))
     (hVsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) V)
     (hYsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left)
-    (C : Subfunctor (pullback f f))
+    (C : Subfunctor (Limits.pullback f f))
     (hC : C ≤ (openComplement B S hS T).preimage (pullback.fst f f ≫ f))
     (hcov : (C ⊔ Subfunctor.range (pullback.diagonal f)).sheafify
       (BigFppfOver.topology B S hS) = ⊤)
@@ -107,34 +109,34 @@ theorem existsUnique_depProdValue (f : V ⟶ W) (T : Subfunctor W) (Y : Over V)
   obtain ⟨s, hs₁, hs₂⟩ := Types.exists_of_isPullback (hVsq (op A'))
     (V.map g.op v) u hu.symm
   have hrfst : ∀ (A'' : BigFppfOver B S hS) (k : A'' ⟶ A'),
-      (pullback.fst f f).app (op A'') ((pullback f f).map k.op s)
+      (pullback.fst f f).app (op A'') ((Limits.pullback f f).map k.op s)
         = V.map (k ≫ g).op v := by
     intro A'' k
     rw [NatTrans.naturality_apply, hs₁, ← Functor.map_comp_apply, ← op_comp]
   have hrsnd : ∀ (A'' : BigFppfOver B S hS) (k : A'' ⟶ A'),
-      (pullback.snd f f).app (op A'') ((pullback f f).map k.op s) = V.map k.op u := by
+      (pullback.snd f f).app (op A'') ((Limits.pullback f f).map k.op s) = V.map k.op u := by
     intro A'' k
     rw [NatTrans.naturality_apply, hs₂]
   -- Lying in the range of the diagonal is having equal projections.
   have hdiagIff : ∀ (A'' : BigFppfOver B S hS) (k : A'' ⟶ A'),
-      (pullback f f).map k.op s
+      (Limits.pullback f f).map k.op s
           ∈ (Subfunctor.range (pullback.diagonal f)).obj (op A'') ↔
         V.map k.op u = V.map (k ≫ g).op v := by
     intro A'' k
     constructor
     · intro hk
       obtain ⟨t, ht⟩ := hk
-      have hd₁ : (pullback.fst f f).app (op A'') ((pullback f f).map k.op s) = t := by
+      have hd₁ : (pullback.fst f f).app (op A'') ((Limits.pullback f f).map k.op s) = t := by
         rw [← ht]
         exact ConcreteCategory.congr_hom
           (NatTrans.congr_app (pullback.diagonal_fst f) (op A'')) t
-      have hd₂ : (pullback.snd f f).app (op A'') ((pullback f f).map k.op s) = t := by
+      have hd₂ : (pullback.snd f f).app (op A'') ((Limits.pullback f f).map k.op s) = t := by
         rw [← ht]
         exact ConcreteCategory.congr_hom
           (NatTrans.congr_app (pullback.diagonal_snd f) (op A'')) t
       rw [← hrsnd A'' k, ← hrfst A'' k, hd₁, hd₂]
     · intro hk
-      refine ⟨(pullback.fst f f).app (op A'') ((pullback f f).map k.op s), ?_⟩
+      refine ⟨(pullback.fst f f).app (op A'') ((Limits.pullback f f).map k.op s), ?_⟩
       refine Types.ext_of_isPullback (hVsq (op A'')) ?_ ?_
       · exact ConcreteCategory.congr_hom
           (NatTrans.congr_app (pullback.diagonal_fst f) (op A'')) _
@@ -144,26 +146,26 @@ theorem existsUnique_depProdValue (f : V ⟶ W) (T : Subfunctor W) (Y : Over V)
         simp
   -- On the complementary piece the index lies over the open complement of `T`.
   have hmemW₀ : ∀ (A'' : BigFppfOver B S hS) (k : A'' ⟶ A'),
-      (pullback f f).map k.op s ∈ C.obj (op A'') →
+      (Limits.pullback f f).map k.op s ∈ C.obj (op A'') →
       f.app (op A'') (V.map k.op u) ∈ (openComplement B S hS T).obj (op A'') := by
     intro A'' k hk
     have hmem₀ := hC _ hk
     change (pullback.fst f f ≫ f).app (op A'')
-      ((pullback f f).map k.op s) ∈ (openComplement B S hS T).obj (op A'') at hmem₀
+      ((Limits.pullback f f).map k.op s) ∈ (openComplement B S hS T).obj (op A'') at hmem₀
     rw [NatTrans.comp_app, ConcreteCategory.comp_apply] at hmem₀
-    have hw := ConcreteCategory.congr_hom (hVsq (op A'')).w ((pullback f f).map k.op s)
+    have hw := ConcreteCategory.congr_hom (hVsq (op A'')).w ((Limits.pullback f f).map k.op s)
     simp only [ConcreteCategory.comp_apply] at hw
     rw [← hrsnd A'' k, ← hw]
     exact hmem₀
   -- Hence a lift of the index to `Y` exists there, and is unique.
   have hlift : ∀ (A'' : BigFppfOver B S hS) (k : A'' ⟶ A'),
-      (pullback f f).map k.op s ∈ C.obj (op A'') →
+      (Limits.pullback f f).map k.op s ∈ C.obj (op A'') →
       ∃ t : Y.left.obj (op A''), Y.hom.app (op A'') t = V.map k.op u := by
     intro A'' k hk
     exact exists_app_eq_of_mem B S hS Y.hom ((openComplement B S hS T).preimage f) hY
       (hmemW₀ A'' k hk)
   have hsepC : ∀ (A'' : BigFppfOver B S hS) (k : A'' ⟶ A'),
-      (pullback f f).map k.op s ∈ C.obj (op A'') →
+      (Limits.pullback f f).map k.op s ∈ C.obj (op A'') →
       ∀ t₁ t₂ : Y.left.obj (op A''), Y.hom.app (op A'') t₁ = V.map k.op u →
         Y.hom.app (op A'') t₂ = V.map k.op u → t₁ = t₂ := by
     intro A'' k hk t₁ t₂ h₁ h₂
@@ -202,10 +204,10 @@ theorem existsUnique_depProdValue (f : V ⟶ W) (T : Subfunctor W) (Y : Over V)
       ((C ⊔ Subfunctor.range (pullback.diagonal f)).sieveOfSection s).arrows k →
       ∃ t : Y.left.obj (op A''),
         Y.hom.app (op A'') t = V.map k.op u ∧
-        ((pullback f f).map k.op s ∉ C.obj (op A'') →
+        ((Limits.pullback f f).map k.op s ∉ C.obj (op A'') →
           t = Y.left.map (k ≫ g).op z) := by
     intro A'' k hk
-    by_cases hc : (pullback f f).map k.op s ∈ C.obj (op A'')
+    by_cases hc : (Limits.pullback f f).map k.op s ∈ C.obj (op A'')
     · exact ⟨(hlift A'' k hc).choose, (hlift A'' k hc).choose_spec, fun hcc => absurd hc hcc⟩
     · refine ⟨Y.left.map (k ≫ g).op z, ?_, fun _ => rfl⟩
       rcases hk with hkC | hkD
@@ -220,15 +222,15 @@ theorem existsUnique_depProdValue (f : V ⟶ W) (T : Subfunctor W) (Y : Over V)
       (fun A'' k hk => φ A'' k hk) := by
     intro A₁ A₂ Z g₁ g₂ k₁ k₂ hk₁ hk₂ hcomm
     change Y.left.map g₁.op (φ A₁ k₁ hk₁) = Y.left.map g₂.op (φ A₂ k₂ hk₂)
-    by_cases hc : (pullback f f).map (g₁ ≫ k₁).op s ∈ C.obj (op Z)
+    by_cases hc : (Limits.pullback f f).map (g₁ ≫ k₁).op s ∈ C.obj (op Z)
     · refine hsepC Z (g₁ ≫ k₁) hc _ _ ?_ ?_
       · rw [NatTrans.naturality_apply, hφover A₁ k₁ hk₁, ← Functor.map_comp_apply, ← op_comp]
       · rw [NatTrans.naturality_apply, hφover A₂ k₂ hk₂, ← Functor.map_comp_apply, ← op_comp,
           hcomm]
-    · have hc₁ : (pullback f f).map k₁.op s ∉ C.obj (op A₁) := fun hmem => hc (by
+    · have hc₁ : (Limits.pullback f f).map k₁.op s ∉ C.obj (op A₁) := fun hmem => hc (by
         rw [op_comp, Functor.map_comp_apply]
         exact C.map g₁.op hmem)
-      have hc₂ : (pullback f f).map k₂.op s ∉ C.obj (op A₂) := fun hmem => hc (by
+      have hc₂ : (Limits.pullback f f).map k₂.op s ∉ C.obj (op A₂) := fun hmem => hc (by
         rw [hcomm, op_comp, Functor.map_comp_apply]
         exact C.map g₂.op hmem)
       rw [hφelse A₁ k₁ hk₁ hc₁, hφelse A₂ k₂ hk₂ hc₂, ← Functor.map_comp_apply,
@@ -258,7 +260,7 @@ theorem existsUnique_depProdValue (f : V ⟶ W) (T : Subfunctor W) (Y : Over V)
     have hkR : ((C ⊔ Subfunctor.range (pullback.diagonal f)).sieveOfSection s).arrows k :=
       Or.inr ((hdiagIff A'' k).2 hk)
     rw [ht A'' k hkR]
-    by_cases hc : (pullback f f).map k.op s ∈ C.obj (op A'')
+    by_cases hc : (Limits.pullback f f).map k.op s ∈ C.obj (op A'')
     · refine hsepC A'' k hc _ _ (hφover A'' k hkR) ?_
       rw [NatTrans.naturality_apply, hzv]
       exact hk.symm
@@ -281,13 +283,13 @@ theorem exists_depProdSection_of_section (f : V ⟶ W) (T : Subfunctor W) (Y : O
     (hY : IsIso (((openComplement B S hS T).preimage f).fromPreimage Y.hom))
     (hVsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) V)
     (hYsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left)
-    (C : Subfunctor (pullback f f))
+    (C : Subfunctor (Limits.pullback f f))
     (hC : C ≤ (openComplement B S hS T).preimage (pullback.fst f f ≫ f))
     (hcov : (C ⊔ Subfunctor.range (pullback.diagonal f)).sheafify
       (BigFppfOver.topology B S hS) = ⊤)
     {A : BigFppfOver B S hS} (z : Y.left.obj (op A)) (v : V.obj (op A))
     (hzv : Y.hom.app (op A) z = v) (w : W.obj (op A)) (hvw : f.app (op A) v = w) :
-    ∃ y : DepProdSection f Y A w,
+    ∃ y : CategoryTheory.Presheaf.DepProdSection f Y A w,
       ∀ hid : f.app (op A) v = W.map (𝟙 A).op w, y.app (𝟙 A) v hid = z := by
   classical
   have hval : ∀ {A' : BigFppfOver B S hS} (g : A' ⟶ A) (u : V.obj (op A'))
@@ -299,11 +301,11 @@ theorem exists_depProdSection_of_section (f : V ⟶ W) (T : Subfunctor W) (Y : O
           Y.left.map k.op t = Y.left.map (k ≫ g).op z := fun g u hu =>
     existsUnique_depProdValue B S hS f T Y hY hVsheaf hYsheaf C hC hcov z v hzv g u
       (by rwa [NatTrans.naturality_apply, hvw])
-  refine ⟨DepProdSection.mk' (fun g u hu => (hval g u hu).choose) (fun g u hu => ?_)
+  refine ⟨CategoryTheory.Presheaf.DepProdSection.mk' (fun g u hu => (hval g u hu).choose) (fun g u hu => ?_)
     (fun k g u hu => ?_), fun hid => ?_⟩
   · exact (hval g u hu).choose_spec.1.1
   · -- Compatibility with restriction, from uniqueness at the restricted index.
-    refine (hval (k ≫ g) (V.map k.op u) (map_compat f k g hu)).choose_spec.2 _ ⟨?_, ?_⟩
+    refine (hval (k ≫ g) (V.map k.op u) (CategoryTheory.Presheaf.map_compat f k g hu)).choose_spec.2 _ ⟨?_, ?_⟩
     · rw [NatTrans.naturality_apply, (hval g u hu).choose_spec.1.1]
     · intro A₃ m hm
       have hm' : V.map (m ≫ k).op u = V.map ((m ≫ k) ≫ g).op v := by
@@ -312,7 +314,7 @@ theorem exists_depProdSection_of_section (f : V ⟶ W) (T : Subfunctor W) (Y : O
       · rw [← Functor.map_comp_apply, ← op_comp]
       · rw [← Category.assoc]
   · -- The value at the identity is `z` itself, again by uniqueness.
-    rw [DepProdSection.mk'_app]
+    rw [CategoryTheory.Presheaf.DepProdSection.mk'_app]
     refine ((hval (𝟙 A) v hid).choose_spec.2 z ⟨hzv, fun A'' k _ => ?_⟩).symm
     rw [Category.comp_id]
 
@@ -325,26 +327,26 @@ theorem surjective_depProdCounitApp_of_diagonalComplement (f : V ⟶ W) (T : Sub
     (hY : IsIso (((openComplement B S hS T).preimage f).fromPreimage Y.hom))
     (hVsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) V)
     (hYsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left)
-    (C : Subfunctor (pullback f f))
+    (C : Subfunctor (Limits.pullback f f))
     (hC : C ≤ (openComplement B S hS T).preimage (pullback.fst f f ≫ f))
     (hcov : (C ⊔ Subfunctor.range (pullback.diagonal f)).sheafify
       (BigFppfOver.topology B S hS) = ⊤)
     (A : (BigFppfOver B S hS)ᵒᵖ) :
-    Function.Surjective ((depProdCounitApp f Y).left.app A) := by
+    Function.Surjective ((CategoryTheory.Presheaf.depProdCounitApp f Y).left.app A) := by
   classical
   intro z
-  have hXsq : IsPullback ((pullback.fst (depProdπ f Y) f).app A)
-      ((pullback.snd (depProdπ f Y) f).app A) ((depProdπ f Y).app A) (f.app A) :=
-    (IsPullback.of_hasPullback (depProdπ f Y) f).map ((evaluation _ (Type u)).obj A)
+  have hXsq : IsPullback ((pullback.fst (CategoryTheory.Presheaf.depProdπ f Y) f).app A)
+      ((pullback.snd (CategoryTheory.Presheaf.depProdπ f Y) f).app A) ((CategoryTheory.Presheaf.depProdπ f Y).app A) (f.app A) :=
+    (IsPullback.of_hasPullback (CategoryTheory.Presheaf.depProdπ f Y) f).map ((evaluation _ (Type u)).obj A)
   obtain ⟨y, hy⟩ := exists_depProdSection_of_section B S hS f T Y hY hVsheaf hYsheaf C hC hcov
     (A := A.unop) z (Y.hom.app A z) rfl (f.app A (Y.hom.app A z)) rfl
   obtain ⟨e, he₁, he₂⟩ := Types.exists_of_isPullback hXsq
-    (⟨f.app A (Y.hom.app A z), y⟩ : (depProdObj f Y).obj A) (Y.hom.app A z) rfl
+    (⟨f.app A (Y.hom.app A z), y⟩ : (CategoryTheory.Presheaf.depProdObj f Y).obj A) (Y.hom.app A z) rfl
   have hid : f.app (op A.unop) (Y.hom.app A z)
       = W.map (𝟙 A.unop).op (f.app A (Y.hom.app A z)) := by simp
   refine ⟨e, ?_⟩
-  rw [depProdCounitApp_left_app]
-  exact (depProdSection_app_congr f he₁ rfl he₂ (counit_compat f Y e) hid).trans (hy hid)
+  rw [CategoryTheory.Presheaf.depProdCounitApp_left_app]
+  exact (CategoryTheory.Presheaf.depProdSection_app_congr f he₁ rfl he₂ (CategoryTheory.Presheaf.counit_compat f Y e) hid).trans (hy hid)
 
 /-- **The counit of the dependent product is surjective on sections.** -/
 theorem surjective_depProdCounitApp (hV : IsAlgebraicSpace B S hS V)
@@ -354,7 +356,7 @@ theorem surjective_depProdCounitApp (hV : IsAlgebraicSpace B S hS V)
     (hY : IsIso (((openComplement B S hS T).preimage f).fromPreimage Y.hom))
     (hYsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left)
     (A : (BigFppfOver B S hS)ᵒᵖ) :
-    Function.Surjective ((depProdCounitApp f Y).left.app A) := by
+    Function.Surjective ((CategoryTheory.Presheaf.depProdCounitApp f Y).left.app A) := by
   obtain ⟨C, hcov, hC, -⟩ := exists_subfunctor_sheafify_sup_range_diagonal_eq_top B S hS hV hW f
     hf hsep T hfT
   rw [sup_comm] at hcov
@@ -369,12 +371,12 @@ theorem isIso_depProdCounitApp_left_of_diagonalComplement (f : V ⟶ W) (T : Sub
     (hY : IsIso (((openComplement B S hS T).preimage f).fromPreimage Y.hom))
     (hVsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) V)
     (hYsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left)
-    (C : Subfunctor (pullback f f))
+    (C : Subfunctor (Limits.pullback f f))
     (hC : C ≤ (openComplement B S hS T).preimage (pullback.fst f f ≫ f))
     (hcov : (C ⊔ Subfunctor.range (pullback.diagonal f)).sheafify
       (BigFppfOver.topology B S hS) = ⊤) :
-    IsIso ((depProdCounitApp f Y).left) := by
-  have (A : (BigFppfOver B S hS)ᵒᵖ) : IsIso ((depProdCounitApp f Y).left.app A) :=
+    IsIso ((CategoryTheory.Presheaf.depProdCounitApp f Y).left) := by
+  have (A : (BigFppfOver B S hS)ᵒᵖ) : IsIso ((CategoryTheory.Presheaf.depProdCounitApp f Y).left.app A) :=
     (isIso_iff_bijective _).2
       ⟨injective_depProdCounitApp_of_diagonalComplement B S hS f T Y hY hYsheaf C hC hcov A,
         surjective_depProdCounitApp_of_diagonalComplement B S hS f T Y hY hVsheaf hYsheaf C hC
@@ -391,7 +393,7 @@ theorem isIso_depProdCounitApp_left (hV : IsAlgebraicSpace B S hS V)
     (Y : Over V)
     (hY : IsIso (((openComplement B S hS T).preimage f).fromPreimage Y.hom))
     (hYsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left) :
-    IsIso ((depProdCounitApp f Y).left) := by
+    IsIso ((CategoryTheory.Presheaf.depProdCounitApp f Y).left) := by
   obtain ⟨C, hcov, hC, -⟩ := exists_subfunctor_sheafify_sup_range_diagonal_eq_top B S hS hV hW f
     hf hsep T hfT
   rw [sup_comm] at hcov
@@ -406,11 +408,12 @@ theorem isIso_depProdCounitApp (hV : IsAlgebraicSpace B S hS V)
     (Y : Over V)
     (hY : IsIso (((openComplement B S hS T).preimage f).fromPreimage Y.hom))
     (hYsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left) :
-    IsIso (depProdCounitApp f Y) := by
-  have : IsIso ((Over.forget V).map (depProdCounitApp f Y)) :=
+    IsIso (CategoryTheory.Presheaf.depProdCounitApp f Y) := by
+  have : IsIso ((Over.forget V).map (CategoryTheory.Presheaf.depProdCounitApp f Y)) :=
     isIso_depProdCounitApp_left B S hS hV hW f hf hsep T hfT Y hY hYsheaf
   exact isIso_of_reflects_iso _ (Over.forget V)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -96,10 +96,11 @@ arbitrary presentation.
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory
+open _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor
 open scoped Pointwise
 
@@ -147,7 +148,7 @@ object as a shifted unit exhibit its shift as one too, with the degree moved. -/
 private theorem isInvertible_shift {R : Type u} [CommRing R]
     (M : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-    MonoidalCategory.IsInvertible M → MonoidalCategory.IsInvertible (M⟦n⟧) := by
+    CategoryTheory.MonoidalCategory.IsInvertible M → CategoryTheory.MonoidalCategory.IsInvertible (M⟦n⟧) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
   intro hM
   apply (DerivedCategory.Invertible.isInvertible_iff_locallyShiftedUnit _).1.mpr
@@ -165,7 +166,7 @@ private theorem isInvertible_shift {R : Type u} [CommRing R]
 /-- **A shifted copy of the ring is an invertible object of the derived category.** -/
 private theorem isInvertible_single {A : Type u} [CommRing A] (n : ℤ) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) n).obj (ModuleCat.of A A)) :=
   (DerivedCategory.Invertible.isInvertible_iff_locallyShiftedUnit _).1.mpr
     (isLocallyShiftedUnit_single n)
@@ -215,7 +216,7 @@ private theorem nonempty_derivedHom_unitObject_iso_single (c : ℕ) :
     ∀ {S T : Type u} [CommRing S] [CommRing T] (g : S →+* T), Function.Surjective g →
       ∀ xs : List S, xs.length = c → RingTheory.Sequence.IsWeaklyRegular S xs →
         RingHom.ker g = Ideal.ofList xs →
-        Nonempty ((derivedHom.{u, u} g).obj (_root_.Stacks0BZE.unitObject.{u, u} S) ≅
+        Nonempty ((derivedHom.{u, u} g).obj (Stacks0BZE.unitObject.{u, u} S) ≅
           (DerivedCategory.singleFunctor (ModuleCat.{u} T) (c : ℤ)).obj (ModuleCat.of T T)) := by
   induction c with
   | zero =>
@@ -271,8 +272,8 @@ private theorem nonempty_derivedHom_unitObject_iso_single (c : ℕ) :
         show a = Ideal.Quotient.mk J from Ideal.Quotient.algebraMap_eq J,
         Ideal.map_quotient_self, bot_sup_eq]
     -- the step at the first element
-    let eStep : (derivedHom.{u, u} a).obj (_root_.Stacks0BZE.unitObject.{u, u} S) ≅
-        (_root_.Stacks0BZE.unitObject.{u, u} S')⟦(-1 : ℤ)⟧ :=
+    let eStep : (derivedHom.{u, u} a).obj (Stacks0BZE.unitObject.{u, u} S) ≅
+        (Stacks0BZE.unitObject.{u, u} S')⟦(-1 : ℤ)⟧ :=
       InvertibleKernel.derivedHomUnitObjectIsoSingle.{u, u} ha hinv ≪≫
         (DerivedCategory.singleFunctor (ModuleCat.{u} S') 1).mapIso
           ((conormalInverseEquivSelf eI).toModuleIso ≪≫
@@ -283,15 +284,15 @@ private theorem nonempty_derivedHom_unitObject_iso_single (c : ℕ) :
     obtain ⟨eComp⟩ := derivedHomCompIso.{u, u} a b
     let := derivedHomCommShift.{u, u, u} b
     refine ⟨?_⟩
-    calc (derivedHom.{u, u} g).obj (_root_.Stacks0BZE.unitObject.{u, u} S)
-        ≅ (derivedHom.{u, u} (b.comp a)).obj (_root_.Stacks0BZE.unitObject.{u, u} S) :=
+    calc (derivedHom.{u, u} g).obj (Stacks0BZE.unitObject.{u, u} S)
+        ≅ (derivedHom.{u, u} (b.comp a)).obj (Stacks0BZE.unitObject.{u, u} S) :=
           eqToIso (by rw [hab])
       _ ≅ (derivedHom.{u, u} b).obj
-            ((derivedHom.{u, u} a).obj (_root_.Stacks0BZE.unitObject.{u, u} S)) :=
+            ((derivedHom.{u, u} a).obj (Stacks0BZE.unitObject.{u, u} S)) :=
           (eComp.app _).symm
-      _ ≅ (derivedHom.{u, u} b).obj ((_root_.Stacks0BZE.unitObject.{u, u} S')⟦(-1 : ℤ)⟧) :=
+      _ ≅ (derivedHom.{u, u} b).obj ((Stacks0BZE.unitObject.{u, u} S')⟦(-1 : ℤ)⟧) :=
           (derivedHom.{u, u} b).mapIso eStep
-      _ ≅ ((derivedHom.{u, u} b).obj (_root_.Stacks0BZE.unitObject.{u, u} S'))⟦(-1 : ℤ)⟧ :=
+      _ ≅ ((derivedHom.{u, u} b).obj (Stacks0BZE.unitObject.{u, u} S'))⟦(-1 : ℤ)⟧ :=
           ((derivedHom.{u, u} b).commShiftIso (-1)).app _
       _ ≅ ((DerivedCategory.singleFunctor (ModuleCat.{u} T) (c : ℤ)).obj
             (ModuleCat.of T T))⟦(-1 : ℤ)⟧ := (shiftFunctor _ (-1 : ℤ)).mapIso eTail
@@ -324,7 +325,7 @@ private noncomputable def derivedExtensionUnitIso (p : PolynomialPresentation f)
     p.derivedExtension.{u, u}.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           (ModuleCat.of R (ULift.{u} R))) ≅
-      _root_.Stacks0BZE.unitObject.{u, u} p.Poly := by
+      Stacks0BZE.unitObject.{u, u} p.Poly := by
   letI : Limits.PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (MvPolynomial.C : R →+* p.Poly)) :=
     extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ p.flat_C
@@ -386,7 +387,7 @@ theorem isInvertible_upperShriekFunctor_obj_unit_of_isWeaklyRegular
     let R₀ := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
       (MonoidalCategoryStruct.tensorUnit (ModuleCat.{u} R))
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-    MonoidalCategory.IsInvertible (p.upperShriekFunctor.{u, u}.obj R₀) := by
+    CategoryTheory.MonoidalCategory.IsInvertible (p.upperShriekFunctor.{u, u}.obj R₀) := by
   intro R₀
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
   obtain ⟨e⟩ :=
@@ -418,12 +419,12 @@ theorem isInvertible_upperShriekFunctor_obj_unit_of_isKoszulRegular
     let R₀ := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
       (MonoidalCategoryStruct.tensorUnit (ModuleCat.{u} R))
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-    MonoidalCategory.IsInvertible (p.upperShriekFunctor.{u, u}.obj R₀) := by
+    CategoryTheory.MonoidalCategory.IsInvertible (p.upperShriekFunctor.{u, u}.obj R₀) := by
   intro R₀
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
   let : Algebra p.Poly A := p.toRingHom.toAlgebra
   have hLSU : DerivedCategory.Invertible.IsLocallyShiftedUnit
-      ((derivedHom.{u, u} p.toRingHom).obj (_root_.Stacks0BZE.unitObject.{u, u} p.Poly)) := by
+      ((derivedHom.{u, u} p.toRingHom).obj (Stacks0BZE.unitObject.{u, u} p.Poly)) := by
     intro q hq
     let := hq
     let : (q.comap p.toRingHom).IsPrime := Ideal.IsPrime.comap p.toRingHom
@@ -476,14 +477,14 @@ intersection, hence the kernel of every presentation is, by [Stacks, Tag 07CZ]; 
 @[stacks 0E4B]
 theorem isInvertible_upperShriekFunctor_obj_unit_of_isLocalCompleteIntersection
     [IsNoetherianRing R] (p : PolynomialPresentation f)
-    (hf : f.IsLocalCompleteIntersection) :
+    (hf : (RingHom.IsLocalCompleteIntersection f)) :
     letI : MonoidalCategoryStruct (ModuleCat.{u} R) :=
       ModuleCat.liftedModuleMonoidalStruct.{u, u}
     letI : MonoidalCategory (ModuleCat.{u} R) := ModuleCat.liftedModuleMonoidal.{u, u}
     let R₀ := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
       (MonoidalCategoryStruct.tensorUnit (ModuleCat.{u} R))
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-    MonoidalCategory.IsInvertible (p.upperShriekFunctor.{u, u}.obj R₀) := by
+    CategoryTheory.MonoidalCategory.IsInvertible (p.upperShriekFunctor.{u, u}.obj R₀) := by
   intro R₀
   let := f.toAlgebra
   obtain ⟨n, α, hα, hI⟩ := hf.2
@@ -506,7 +507,7 @@ module universe `max v u` of this statement, by
 an arbitrary module universe"]
 theorem upperShriekFunctor_iso_derivedTensorProduct_of_lci
     (p : PolynomialPresentation f)
-    (hf : f.IsLocalCompleteIntersection) :
+    (hf : (RingHom.IsLocalCompleteIntersection f)) :
     letI : MonoidalCategoryStruct (ModuleCat.{max v u} R) :=
       ModuleCat.liftedModuleMonoidalStruct.{u, max v u}
     letI : MonoidalCategory (ModuleCat.{max v u} R) :=
@@ -528,3 +529,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

@@ -45,15 +45,17 @@ fppf sieve, on which the separatedness of regular functions does all the work.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Regular functions are separated for the big fppf topology**: two global regular functions
 on an object `Q` of the site which agree after pullback along every arrow of a covering sieve are
@@ -266,3 +268,4 @@ theorem algebraHom_ext_of_chartEval (hA : A.IsQuasicoherent) {V : SmallEtale B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

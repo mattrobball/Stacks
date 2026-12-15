@@ -28,9 +28,10 @@ one of those ideals. The proof splits on whether `p` contains `x̄ - 2` or `x̄ 
 `ℤ[X] ⧸ (X ^ 2 - 4)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Polynomial
+open _root_.Polynomial
 
 /-- `AdjoinRoot.lift i a h` is surjective when `i` is. -/
 theorem AdjoinRoot.lift_surjective_of_surjective {R S : Type*} [CommRing R] [CommRing S]
@@ -287,7 +288,7 @@ end
 
 @[expose] public section
 
-open Polynomial
+open _root_.Polynomial
 
 /-- **Stacks Tag 00EZ** (Description of `Spec(ℤ[x])`).
 
@@ -326,7 +327,7 @@ end
 
 @[expose] public section
 
-open Polynomial
+open _root_.Polynomial
 
 namespace NodalCubicAffineOpen
 
@@ -1108,3 +1109,4 @@ end
 end NodalCubicAffineOpen
 
 end
+end Stacks

@@ -38,7 +38,7 @@ degree.
 
 @[expose] public section
 
-open CategoryTheory Cech
+open CategoryTheory _root_.Stacks.Cech _root_.Stacks.Root.Cech
 
 namespace Stacks.CechContractible
 

@@ -103,18 +103,20 @@ closed field, hence has finitely many points, and
 * [Stacks Project, Tag 0F6P](https://stacks.math.columbia.edu/tag/0F6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Germ
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (t : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (t : GeometricPoint S)
   (P : (SmallEtale B S hS)ᵒᵖ ⥤ AddCommGrpCat.{v})
 
 /-- The diagram whose colimit is the stalk at a geometric point. -/
@@ -151,19 +153,19 @@ public def openObjectLift (W : SmallEtale B S hS) (q : (geometricPointFiber B S 
     (geometricPointFiber B S hS t).obj (openObject B S hS W W₀) :=
   have hr : Set.range q.val.base ⊆ Set.range W₀.ι.base := by
     rintro _ ⟨z, rfl⟩
-    rw [Subsingleton.elim z default, Scheme.Opens.range_ι]
+    rw [Subsingleton.elim z default, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hq
-  ⟨IsOpenImmersion.lift W₀.ι q.val hr, by
-    calc IsOpenImmersion.lift W₀.ι q.val hr ≫
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift W₀.ι q.val hr, by
+    calc AlgebraicGeometry.IsOpenImmersion.lift W₀.ι q.val hr ≫
           B.inclusion.map (openObject B S hS W W₀).obj.hom
-        = IsOpenImmersion.lift W₀.ι q.val hr ≫
+        = AlgebraicGeometry.IsOpenImmersion.lift W₀.ι q.val hr ≫
             ((SmallEtale.toScheme B S hS).map (openObjectι B S hS W W₀) ≫
               B.inclusion.map W.obj.hom) := by
           rw [SmallEtale.toScheme_map_comp]
-      _ = (IsOpenImmersion.lift W₀.ι q.val hr ≫ W₀.ι) ≫ B.inclusion.map W.obj.hom := by
+      _ = (AlgebraicGeometry.IsOpenImmersion.lift W₀.ι q.val hr ≫ W₀.ι) ≫ B.inclusion.map W.obj.hom := by
           rw [openObjectι_map, Category.assoc]
       _ = t.hom := by
-          rw [IsOpenImmersion.lift_fac]
+          rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
           exact q.property⟩
 
 /-- The lift to a Zariski open is carried to the original lift by the open inclusion. -/
@@ -178,7 +180,7 @@ public theorem openObjectLift_map (W : SmallEtale B S hS)
   change (openObjectLift B S hS t W q W₀ hq).val ≫
     (SmallEtale.toScheme B S hS).map (openObjectι B S hS W W₀) = q.val
   rw [openObjectι_map]
-  exact IsOpenImmersion.lift_fac _ _ _
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The germ of a section restricted to a Zariski open containing the lift is its germ. -/
 public theorem etaleGerm_openObjectLift [HasColimit (etaleStalkDiagram B S hS t P)]
@@ -197,7 +199,7 @@ public theorem openObjectLift_comp_ι (W : SmallEtale B S hS)
     (W₀ : ((SmallEtale.toScheme B S hS).obj W).Opens)
     (hq : q.val.base default ∈ (W₀ : Set ((SmallEtale.toScheme B S hS).obj W))) :
     (openObjectLift B S hS t W q W₀ hq).val ≫ W₀.ι = q.val :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- Two lifts of a geometric point to a Zariski open agree as soon as they agree in the ambient
 étale neighbourhood. -/
@@ -264,7 +266,7 @@ end Germ
 
 section GermColimit
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (t : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (t : GeometricPoint S)
 
 /-- The forgetful functor to sets preserves the colimit of abelian groups defining a stalk on the
 small étale site at a geometric point.
@@ -439,22 +441,22 @@ public def fiberPointElement (V : SmallEtale B Y.obj Y.property)
 over the étale neighbourhood: such a support carries a subscheme finite over the neighbourhood, so
 its own geometric fibre is a scheme finite over an algebraically closed field, which has finitely
 many points, and the lifts are distinguished by the points they hit. -/
-public theorem finite_mem_of_isFiniteSupport [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem finite_mem_of_isFiniteSupport [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (u : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V) :
     {x : GeometricFiberPoint B f s |
       (fiberPointLift B f s V u x).base default ∈ E.val}.Finite := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ := E.property
-  have : IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion i := hi
   have hsq : IsPullback (B.inclusion.map (pullback.fst V.obj.hom f))
       (B.inclusion.map (pullback.snd V.obj.hom f)) (B.inclusion.map V.obj.hom)
       (B.inclusion.map f) := (IsPullback.of_hasPullback V.obj.hom f).map B.inclusion
-  have hpVft : LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
+  have hpVft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
     MorphismProperty.of_isPullback hsq.flip inferInstance
   have hRsq : IsPullback (pullback.fst (B.inclusion.map (pullback.fst V.obj.hom f)) u.val)
       (pullback.snd (B.inclusion.map (pullback.fst V.obj.hom f)) u.val)
       (B.inclusion.map (pullback.fst V.obj.hom f)) u.val := IsPullback.of_hasPullback _ _
-  have hg₂ft : LocallyOfFiniteType
+  have hg₂ft : AlgebraicGeometry.LocallyOfFiniteType
       (pullback.snd (B.inclusion.map (pullback.fst V.obj.hom f)) u.val) :=
     MorphismProperty.of_isPullback hRsq hpVft
   have hbig : IsPullback
@@ -463,13 +465,13 @@ public theorem finite_mem_of_isFiniteSupport [LocallyOfFiniteType (B.inclusion.m
         pullback.snd (B.inclusion.map (pullback.fst V.obj.hom f)) u.val)
       (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) u.val :=
     (IsPullback.of_hasPullback _ _).paste_vert hRsq
-  have : IsFinite
+  have : AlgebraicGeometry.IsFinite
       (pullback.snd i (pullback.fst (B.inclusion.map (pullback.fst V.obj.hom f)) u.val) ≫
         pullback.snd (B.inclusion.map (pullback.fst V.obj.hom f)) u.val) :=
     MorphismProperty.of_isPullback hbig hfin
   have hfinite : Finite
       ↥(pullback i (pullback.fst (B.inclusion.map (pullback.fst V.obj.hom f)) u.val)) := by
-    have h := Scheme.Hom.finite_preimage_singleton
+    have h := AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton
       (pullback.snd i (pullback.fst (B.inclusion.map (pullback.fst V.obj.hom f)) u.val) ≫
         pullback.snd (B.inclusion.map (pullback.fst V.obj.hom f)) u.val)
       (IsLocalRing.closedPoint s.residueField)
@@ -496,13 +498,13 @@ public theorem finite_mem_of_isFiniteSupport [LocallyOfFiniteType (B.inclusion.m
           (hRsq.lift_fst (fiberPointLift B f s V u x) (𝟙 s.source) (hlift x))).trans
         (congrArg (fun z => (fiberPointLift B f s V u x).base z) (Subsingleton.elim _ _))
     obtain ⟨z, hz⟩ := hrange.symm.subset hx
-    obtain ⟨w, -, hw⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := i) (g := pullback.fst (B.inclusion.map (pullback.fst V.obj.hom f)) u.val) z
       ((hRsq.lift (fiberPointLift B f s V u x) (𝟙 s.source) (hlift x)).base
         (IsLocalRing.closedPoint s.residueField)) (hz.trans he.symm)
     exact ⟨w, hw⟩
   · intro x _ y _ hxy
-    have heq := ext_of_apply_closedPoint_eq
+    have heq := AlgebraicGeometry.ext_of_apply_closedPoint_eq
       (pullback.snd (B.inclusion.map (pullback.fst V.obj.hom f)) u.val)
       (hRsq.lift_snd (fiberPointLift B f s V u x) (𝟙 s.source) (hlift x))
       (hRsq.lift_snd (fiberPointLift B f s V u y) (𝟙 s.source) (hlift y)) hxy
@@ -653,7 +655,7 @@ public theorem fiberStalkComponent_add (V : SmallEtale B Y.obj Y.property)
 
 /-- The decomposition of a section supported on a finite support into its germs
 at the points of the geometric fibre: only finitely many of them are nonzero. -/
-public def fiberStalkSum [LocallyOfFiniteType (B.inclusion.map f)]
+public def fiberStalkSum [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (u : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V)
     (a : supportedSections B X.obj X.property F (baseChange B f V) E.val
@@ -668,7 +670,7 @@ public def fiberStalkSum [LocallyOfFiniteType (B.inclusion.map f)]
 /-- The component of `fiberStalkSum` at a point of the geometric fibre is the germ
 decomposition at that point. -/
 @[simp]
-public theorem fiberStalkSum_apply [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem fiberStalkSum_apply [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (u : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V)
     (a : supportedSections B X.obj X.property F (baseChange B f V) E.val
@@ -677,7 +679,7 @@ public theorem fiberStalkSum_apply [LocallyOfFiniteType (B.inclusion.map f)]
 
 /-- The decomposition into germs at the points of the geometric fibre, as a morphism of abelian
 groups out of the group of sections supported on a finite support. -/
-public def fiberStalkHom [LocallyOfFiniteType (B.inclusion.map f)]
+public def fiberStalkHom [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (u : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V) :
     (finiteSupportDiagram B f F V).obj E ⟶ AddCommGrpCat.of (fiberStalks B f s F) :=
@@ -690,7 +692,7 @@ public def fiberStalkHom [LocallyOfFiniteType (B.inclusion.map f)]
 /-- The morphism `fiberStalkHom` sends a supported section to its family of germs
 `fiberStalkSum`. -/
 @[simp]
-public theorem fiberStalkHom_apply [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem fiberStalkHom_apply [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (u : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V)
     (a : supportedSections B X.obj X.property F (baseChange B f V) E.val
@@ -725,7 +727,7 @@ public theorem fiberStalkComponent_supportedSectionsMap (V : SmallEtale B Y.obj 
         openObjectLift B X.obj X.property (x.toGeometricPoint B f s) (baseChange B f V)
           (fiberPointElement B f s V u x) (finiteSupportOpen B f V E) hE := by
       refine map_eq_of_comp_ι B X.obj X.property (x.toGeometricPoint B f s) _ _ _ _ _ ?_
-      rw [openObjectHomOfLE_map, Scheme.homOfLE_ι, openObjectLift_comp_ι_finiteSupportOpen,
+      rw [openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι, openObjectLift_comp_ι_finiteSupportOpen,
         openObjectLift_comp_ι_finiteSupportOpen]
     rw [← etaleGerm_map B X.obj X.property (x.toGeometricPoint B f s) F.obj _ _ _ hj a.val]
     exact congrArg _ (supportedSectionsMap_apply B X.obj X.property F (baseChange B f V)
@@ -794,7 +796,7 @@ end Component
 section Assembly
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] (s : GeometricPoint Y.obj)
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] (s : GeometricPoint Y.obj)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max u v})
 
 /-- The cocone of germ decompositions on the diagram of supported sections over an étale
@@ -827,7 +829,7 @@ public theorem colimit_ι_comp_finiteSupportSectionsToFiberStalks
         finiteSupportSectionsToFiberStalks B f s F V u = fiberStalkHom B f s F V u E :=
   colimit.ι_desc _ _
 
-variable [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The cocone of germ decompositions on the stalk diagram of the finite-support direct
 image. -/
@@ -957,7 +959,7 @@ public theorem finiteSupportStalkToFiberStalks_germ
     · simpa only [Category.assoc] using hU
     · simpa only [Category.assoc] using hX
   have hmem : HasFiberLift B f s U.obj U.val E x :=
-    (Scheme.Opens.range_ι (finiteSupportOpen B f U.obj E)).subset
+    (AlgebraicGeometry.Scheme.Opens.range_ι (finiteSupportOpen B f U.obj E)).subset
       ⟨(V.val.val ≫ (SmallEtale.toScheme B X.obj X.property).map t).base (default : ↥s.source),
         congrArg (fun m => m.base (default : ↥s.source)) ((Category.assoc _ _ _).trans hlift)⟩
   have hq : (geometricPointFiber B X.obj X.property (x.toGeometricPoint B f s)).map t V.val =
@@ -1082,7 +1084,7 @@ public theorem fiberStalkComponent_sheafMap (φ : F ⟶ G) (V : SmallEtale B Y.o
       fiberStalkComponent_of_not_hasFiberLift B f s F V u E a x h]
     exact (map_zero _).symm
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The form of `colimit_ι_comp_finiteSupportStalkToFiberStalks` indexed by an object of the
 opposite category of elements. -/
@@ -1185,3 +1187,4 @@ end Naturality
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

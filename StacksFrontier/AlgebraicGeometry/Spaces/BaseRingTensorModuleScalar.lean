@@ -25,17 +25,19 @@ structure of modules on the model induced by `φ`. In the proof of
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules Deformation.AlgebraExtension
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
 
 /-- The rings of sections of the structure sheaf of the model are commutative. -/
@@ -69,7 +71,7 @@ theorem baseRingTensorModule_comp_scalarMap (c : R) :
     letI := Stacks.SheafOfModules.linearOver (Stacks.SheafOfModules.Tensor.ringSheaf
       ((ringRes (smallEtaleModelTopology B S hS X.obj) (modelEquiv B S hS X).inverse).obj
         (structureSheaf B S hS X.obj X.property))) φ
-    (baseRingTensorModule B S hS X φ ⋙ (modelModulesEquiv B S hS X).functor).scalarMap c =
+    (CategoryTheory.Functor.scalarMap (baseRingTensorModule B S hS X φ ⋙ (modelModulesEquiv B S hS X).functor)) c =
       c • 𝟙 _ := by
   let : Linear R (_root_.SheafOfModules.{u} _) := Stacks.SheafOfModules.linearOver
     (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -93,3 +95,4 @@ theorem baseRingTensorModule_comp_scalarMap (c : R) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -75,7 +75,7 @@ adic completion, quasi-finite, local ring, base change, idempotent, product deco
 
 /-- The transition maps of the tower defining an adic completion are compatible with its
 projections `AdicCompletion.evalₐ`. -/
-theorem AdicCompletion.factor_evalₐ {A : Type*} [CommRing A] (I : Ideal A) {m n : ℕ}
+theorem _root_.Stacks.AdicCompletion.factor_evalₐ {A : Type*} [CommRing A] (I : Ideal A) {m n : ℕ}
     (hmn : m ≤ n) (x : AdicCompletion I A) :
     Ideal.Quotient.factor (Ideal.pow_le_pow_right hmn) (AdicCompletion.evalₐ I n x) =
       AdicCompletion.evalₐ I m x := by
@@ -87,7 +87,7 @@ theorem AdicCompletion.factor_evalₐ {A : Type*} [CommRing A] (I : Ideal A) {m 
   exact neg_mem (by simpa using h)
 
 /-- Adic completions are transported along an isomorphism of the base rings matching the ideals. -/
-theorem AdicCompletion.nonempty_algEquiv_of_algEquiv {A : Type*} [CommRing A]
+theorem _root_.Stacks.AdicCompletion.nonempty_algEquiv_of_algEquiv {A : Type*} [CommRing A]
     {R₁ : Type*} [CommRing R₁] [Algebra A R₁] {R₂ : Type*} [CommRing R₂] [Algebra A R₂]
     (e : R₁ ≃ₐ[A] R₂) (I₁ : Ideal R₁) (I₂ : Ideal R₂) (h : I₂ = Ideal.map (e : R₁ →+* R₂) I₁) :
     Nonempty (AdicCompletion I₁ R₁ ≃ₐ[A] AdicCompletion I₂ R₂) := by
@@ -114,13 +114,13 @@ theorem AdicCompletion.nonempty_algEquiv_of_algEquiv {A : Type*} [CommRing A]
         (E n).toAlgHom.comp ((AdicCompletion.evalₐ I₁ n).restrictScalars A))
       (fun {m n} hmn => AlgHom.ext fun x => by
         have h2 := hE m n hmn (AdicCompletion.evalₐ I₁ n x)
-        rw [AdicCompletion.factor_evalₐ I₁ hmn] at h2
+        rw [Stacks.AdicCompletion.factor_evalₐ I₁ hmn] at h2
         simpa using h2))
     (AdicCompletion.liftAlgHom I₁ (fun n =>
         (E n).symm.toAlgHom.comp ((AdicCompletion.evalₐ I₂ n).restrictScalars A))
       (fun {m n} hmn => AlgHom.ext fun x => by
         have h2 := hE' m n hmn (AdicCompletion.evalₐ I₂ n x)
-        rw [AdicCompletion.factor_evalₐ I₂ hmn] at h2
+        rw [Stacks.AdicCompletion.factor_evalₐ I₂ hmn] at h2
         simpa using h2))
     (AlgHom.ext fun x => AdicCompletion.ext_evalₐ fun n => by simp)
     (AlgHom.ext fun x => AdicCompletion.ext_evalₐ fun n => by simp)⟩
@@ -441,7 +441,7 @@ idempotent: `Rₚ^∧ ⊗[R] S = S_q^∧ × B` for some `Rₚ^∧`-algebra `B`. 
 @[stacks 07NC "The source's `B` is named here as the explicit factor \
 `(S ⊗[R] Rₚ^∧) ⧸ (e)` of an idempotent `e`, which is what makes it an `Rₚ^∧`-algebra. \
 See the module docstring."]
-public theorem AdicCompletion.exists_isIdempotentElem_nonempty_algEquiv_prod_quotient
+public theorem _root_.Stacks.AdicCompletion.exists_isIdempotentElem_nonempty_algEquiv_prod_quotient
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
     [Algebra.FiniteType R S] (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime]
     [q.LiesOver p] [Algebra.QuasiFiniteAt R q]

@@ -65,7 +65,8 @@ stated at the same generality, so no binder has to be collapsed anywhere in the 
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 
 universe u v w
@@ -750,3 +751,4 @@ def Stacks053IConclusion (R : Type u) [CommRing R] [IsDomain R] [IsLocalRing R] 
   ∃ (I : Ideal R) (a : R) (ha : a ∈ I),
     @IsAdmissibleBlowupChart R _ _ K _ _ _ A I a ⟨ha⟩ ∧
       @StrictTransformFlatFinitePresentation R _ I a ⟨ha⟩ S _ _ M _ _ _ _
+end Stacks

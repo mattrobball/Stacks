@@ -54,10 +54,11 @@ The Stacks source is universe-polymorphic in the algebra and the module separate
 * [Stacks Project, Tag 09KS](https://stacks.math.columbia.edu/tag/09KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded MulOpposite
-open scoped DirectSum
+open _root_.CategoryTheory DifferentialGraded MulOpposite
+open scoped _root_.DirectSum
 
 universe u
 
@@ -276,3 +277,4 @@ theorem rightOrthogonal_acyclic_of_propertyI {I : DifferentialGradedModule A}
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -59,7 +59,8 @@ extension `TrivSqZeroExt k V` whose first and second coordinates the computation
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -1229,3 +1230,4 @@ public theorem isProrepresentable_iff_isDeformationFunctor
     (isProrepresentableULift_iff_isDeformationFunctor.{u, v, w, max v w} F)
 
 end Deformation
+end Stacks

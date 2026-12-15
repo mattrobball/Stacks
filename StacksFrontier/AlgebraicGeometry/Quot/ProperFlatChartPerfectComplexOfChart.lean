@@ -34,17 +34,19 @@ What remains is the 08JR hypothesis on `𝒢^• = 𝒪_X[0]` and the action of 
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin Stacks.Cohomology.SiteModules
 
@@ -53,8 +55,8 @@ open Deformation.Artin Stacks.Cohomology.SiteModules
 -- model `HasDerivedCategory.standard`.
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
 
@@ -87,12 +89,12 @@ theorem isLocallyOfFiniteType_chartStructureMap :
 theorem isNoetherian_schemeSpace_algebraOver [IsNoetherianRing A] :
     IsNoetherian B S hS B.contains_terminal (schemeSpace (algebraOver A B S hS toS hA)).obj :=
   ⟨isQuasiCompactSpace_yoneda_of_isAffine B S hS (algebraOver A B S hS toS hA)
-      (inferInstanceAs (IsAffine (Spec (.of A)))),
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))),
     isAbsolutelyQuasiSeparated_yoneda_obj B S hS B.contains_terminal _
-      (inferInstanceAs (QuasiSeparatedSpace (Spec (.of A)))),
+      (inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of A)))),
     hasEtaleLocalProperty_of_representable B S hS _
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) (algebraOver A B S hS toS hA) (Iso.refl _)
-      (inferInstanceAs (IsLocallyNoetherian (Spec (.of A))))⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (algebraOver A B S hS toS hA) (Iso.refl _)
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A))))⟩
 
 variable [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
 
@@ -126,3 +128,4 @@ theorem exists_isPerfect_derivedCohomology_iso_cotangentExt_of_flatProperSupport
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

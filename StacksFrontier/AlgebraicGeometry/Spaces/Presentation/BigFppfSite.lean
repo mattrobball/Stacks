@@ -34,13 +34,15 @@ inclusion because the inclusion preserves the relevant fibre products, and is su
 subcanonicity then descends to the smaller topology.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Every covering sieve of a big fppf site is refined by one of its chosen covering
 families. -/
@@ -78,3 +80,4 @@ theorem exists_covering_refining_sieve (B : BigFppfSite.{u}) {X : B.Schemes} {R 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,14 +55,16 @@ isomorphic, and the first notion is converted into the second along that isomorp
 * [Stacks Project, Tag 06DM](https://stacks.math.columbia.edu/tag/06DM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Reconciling the two residue fields of a local ring -/
 
@@ -135,20 +137,20 @@ private theorem irreducibleSpace_primeSpectrum_of_unique_minimalPrime
 /-- A henselization of the local ring at a non-generic point of an irreducible scheme has a prime
 ideal other than its maximal ideal. -/
 private theorem exists_isPrime_ne_maximalIdeal_of_isHenselization
-    (X : Scheme.{u}) [IrreducibleSpace X] (x : X) (hx : x ≠ genericPoint X)
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] (x : X) (hx : x ≠ genericPoint X)
     (κsep : Type u) [Field κsep] [Algebra (ResidueField (X.presheaf.stalk x)) κsep]
     (Rsh : Type u) [CommRing Rsh] [IsLocalRing Rsh] [Algebra (X.presheaf.stalk x) Rsh]
     [IsLocalRing.IsHenselization (X.presheaf.stalk x) κsep Rsh] :
     ∃ P : Ideal Rsh, P.IsPrime ∧ P ≠ maximalIdeal Rsh := by
   have hηrange : genericPoint X ∈ Set.range (X.fromSpecStalk x) := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact genericPoint_specializes x
   obtain ⟨p, hp⟩ := hηrange
   have : p.asIdeal.IsPrime := p.isPrime
   have hpne : p.asIdeal ≠ maximalIdeal (X.presheaf.stalk x) := by
     intro he
     obtain rfl : p = closedPoint (X.presheaf.stalk x) := PrimeSpectrum.ext he
-    exact hx (Scheme.fromSpecStalk_closedPoint.symm.trans hp)
+    exact hx (AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint.symm.trans hp)
   have : Module.FaithfullyFlat (X.presheaf.stalk x) Rsh :=
     IsLocalRing.IsHenselization.faithfullyFlat (L := κsep)
   obtain ⟨P, hP, hPover⟩ :=
@@ -166,7 +168,7 @@ its generic point. The punctured spectrum of every strict henselization of `𝒪
 connected. -/
 @[ega "IV 18.9.7.3" "special case"]
 theorem isConnectedPuncturedStrictHenselization_stalk_of_isGeometricallyUnibranchAt
-    (X : Scheme.{u}) [IrreducibleSpace X] (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] (x : X)
     (hx : IsGeometricallyUnibranchAt X x) (hxη : x ≠ genericPoint X) :
     IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x) := by
   intro κsep _ _ _ Rsh _ _ _ h
@@ -198,14 +200,14 @@ theorem isConnectedPuncturedStrictHenselization_stalk_of_isGeometricallyUnibranc
 /-! ### Full faithfulness of base change to a nonempty open -/
 
 /-- A nonempty open subscheme of an irreducible scheme is irreducible. -/
-private theorem irreducibleSpace_opens_of_irreducibleSpace (X : Scheme.{u}) [IrreducibleSpace X]
+private theorem irreducibleSpace_opens_of_irreducibleSpace (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X]
     (U : X.Opens) [Nonempty U] : IrreducibleSpace U.toScheme :=
   Subtype.irreducibleSpace
     ((IrreducibleSpace.isIrreducible_univ X).2.subset_irreducible
       (by simpa using (inferInstance : Nonempty U)) U.isOpen (fun _ ↦ id) (by simp))
 
 /-- A nonempty open subscheme of an irreducible scheme is connected. -/
-instance connectedSpace_opens_of_irreducibleSpace (X : Scheme.{u}) [IrreducibleSpace X]
+instance connectedSpace_opens_of_irreducibleSpace (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X]
     (U : X.Opens) [Nonempty U] : ConnectedSpace U.toScheme :=
   letI := irreducibleSpace_opens_of_irreducibleSpace X U
   inferInstance
@@ -214,7 +216,7 @@ instance connectedSpace_opens_of_irreducibleSpace (X : Scheme.{u}) [IrreducibleS
 unibranch scheme is fully faithful.** -/
 @[sga "7 II 2.3.1" "partial"]
 theorem nonempty_fullyFaithful_finiteEtaleBaseChange_opensι
-    (X : Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
     (U : X.Opens) [Nonempty U] :
     Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
   have hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite := by
@@ -241,7 +243,7 @@ theorem nonempty_fullyFaithful_finiteEtaleBaseChange_opensι
 /-- A section of a finite étale cover over `S`, compatible with `j : S ⟶ X`, is a morphism from
 the terminal cover of `S` to the base change of the cover along `j`. -/
 private theorem nonempty_hom_terminal_finiteEtaleBaseChange_of_section
-    {S X : Scheme.{u}} (j : S ⟶ X) (V : FiniteEtaleOver X)
+    {S X : AlgebraicGeometry.Scheme.{u}} (j : S ⟶ X) (V : FiniteEtaleOver X)
     (v : S ⟶ V.left) (hv : v ≫ V.hom = j) :
     Nonempty (finiteEtaleOverTerminal S ⟶ (finiteEtaleBaseChange j).obj V) := by
   have hc : v ≫ V.hom = 𝟙 S ≫ j := by rw [hv, Category.id_comp]
@@ -250,10 +252,10 @@ private theorem nonempty_hom_terminal_finiteEtaleBaseChange_of_section
 /-- Conversely, a morphism from the terminal cover of `S` to the base change of a cover along
 `j : S ⟶ X` gives a section of the cover over `S` compatible with `j`. -/
 private theorem exists_section_of_hom_terminal_finiteEtaleBaseChange
-    {S X : Scheme.{u}} (j : S ⟶ X) (V : FiniteEtaleOver X)
+    {S X : AlgebraicGeometry.Scheme.{u}} (j : S ⟶ X) (V : FiniteEtaleOver X)
     (q : finiteEtaleOverTerminal S ⟶ (finiteEtaleBaseChange j).obj V) :
     ∃ v : S ⟶ V.left, v ≫ V.hom = j := by
-  obtain ⟨w, hw⟩ : ∃ w : S ⟶ pullback V.hom j, w ≫ pullback.snd V.hom j = 𝟙 S :=
+  obtain ⟨w, hw⟩ : ∃ w : S ⟶ Limits.pullback V.hom j, w ≫ pullback.snd V.hom j = 𝟙 S :=
     ⟨q.left, q.w⟩
   refine ⟨w ≫ pullback.fst V.hom j, ?_⟩
   rw [Category.assoc, pullback.condition, ← Category.assoc, hw, Category.id_comp]
@@ -262,8 +264,8 @@ private theorem exists_section_of_hom_terminal_finiteEtaleBaseChange
 functors, full faithfulness of base change along `j` and lifting of sections of connected finite
 étale covers are equivalent. -/
 private theorem tfae_surjective_hom_fullyFaithful_section_lifting
-    {S X : Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X) (x : GeometricPoint S)
-    (d : GaloisFunctorData (finiteEtaleFiberFintypeFunctor X (x.map j))
+    {S X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X) (x : GeometricPoint S)
+    (d : CategoryTheory.GaloisFunctorData (finiteEtaleFiberFintypeFunctor X (x.map j))
       (finiteEtaleFiberFintypeFunctor S x) (finiteEtaleBaseChange j)
       (finiteEtaleFiberFintypeFunctorBaseChangeIso j x)) :
     List.TFAE [Function.Surjective d.hom,
@@ -293,7 +295,7 @@ private theorem tfae_surjective_hom_fullyFaithful_section_lifting
 base change along `j` has a section has a section itself, then `π₁(S, x) ⟶ π₁(X, x)` is
 surjective. -/
 theorem surjective_etaleFundamentalGroupMap_of_section_lifting
-    {S X : Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X)
+    {S X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X)
     (x : GeometricPoint S)
     (hlift : ∀ V : FiniteEtaleOver X, PreGaloisCategory.IsConnected V →
       Nonempty (finiteEtaleOverTerminal S ⟶ (finiteEtaleBaseChange j).obj V) →
@@ -314,7 +316,7 @@ theorem surjective_etaleFundamentalGroupMap_of_section_lifting
 change of finite étale covers along a morphism `j : S ⟶ X` of connected schemes is fully faithful,
 a connected finite étale cover of `X` whose base change along `j` has a section has a section. -/
 theorem nonempty_hom_terminal_of_nonempty_fullyFaithful
-    {S X : Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X)
+    {S X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X)
     (x : GeometricPoint S)
     (hff : Nonempty (finiteEtaleBaseChange j).FullyFaithful)
     (V : FiniteEtaleOver X) (hV : PreGaloisCategory.IsConnected V)
@@ -326,7 +328,7 @@ theorem nonempty_hom_terminal_of_nonempty_fullyFaithful
 
 /-- **Full faithfulness of base change gives a surjection of étale fundamental groups.** -/
 theorem surjective_etaleFundamentalGroupMap_of_nonempty_fullyFaithful
-    {S X : Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X)
+    {S X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace S] [ConnectedSpace X] (j : S ⟶ X)
     (x : GeometricPoint S)
     (hff : Nonempty (finiteEtaleBaseChange j).FullyFaithful) :
     Function.Surjective (etaleFundamentalGroupMap j x) :=
@@ -347,7 +349,7 @@ stays connected over `U`. -/
 the claim for the generic point is \
 `surjective_galoisToFundamentalGroup_of_isGeometricallyUnibranch`"]
 theorem surjective_etaleFundamentalGroupMap_opensι_of_isGeometricallyUnibranch
-    (X : Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
     (U : X.Opens) [Nonempty U] (x : GeometricPoint U.toScheme) :
     Function.Surjective (etaleFundamentalGroupMap U.ι x) :=
   surjective_etaleFundamentalGroupMap_of_nonempty_fullyFaithful U.ι x
@@ -357,60 +359,60 @@ theorem surjective_etaleFundamentalGroupMap_opensι_of_isGeometricallyUnibranch
 
 /-- The spectrum of the local ring of an irreducible scheme at its generic point has at most one
 point. -/
-private theorem subsingleton_spec_stalk_genericPoint (X : Scheme.{u}) [IrreducibleSpace X] :
-    Subsingleton (Spec (X.presheaf.stalk (genericPoint X))) := by
-  have hmap (z : Spec (X.presheaf.stalk (genericPoint X))) :
+private theorem subsingleton_spec_stalk_genericPoint (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] :
+    Subsingleton (AlgebraicGeometry.Spec (X.presheaf.stalk (genericPoint X))) := by
+  have hmap (z : AlgebraicGeometry.Spec (X.presheaf.stalk (genericPoint X))) :
       X.fromSpecStalk (genericPoint X) z = genericPoint X := by
     have hz : X.fromSpecStalk (genericPoint X) z
         ∈ Set.range (X.fromSpecStalk (genericPoint X)) := ⟨z, rfl⟩
-    rw [Scheme.range_fromSpecStalk] at hz
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hz
     exact (hz.antisymm (genericPoint_specializes _)).eq
   exact ⟨fun a b ↦ (X.fromSpecStalk (genericPoint X)).isEmbedding.injective
     ((hmap a).trans (hmap b).symm)⟩
 
 /-- For an irreducible scheme `X` with generic point `η`, the morphism
 `Spec κ(η) ⟶ Spec 𝒪_{X, η}` is a universal homeomorphism. -/
-private theorem universalHomeomorphism_specMap_residue_genericPoint (X : Scheme.{u})
+private theorem universalHomeomorphism_specMap_residue_genericPoint (X : AlgebraicGeometry.Scheme.{u})
     [IrreducibleSpace X] :
-    UniversalHomeomorphism (Spec.map (X.residue (genericPoint X))) := by
-  have : IsClosedImmersion (Spec.map (X.residue (genericPoint X))) := inferInstance
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (X.residue (genericPoint X))) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (X.residue (genericPoint X))) := inferInstance
   have := subsingleton_spec_stalk_genericPoint X
   refine (universalHomeomorphism_iff_integral_universallyInjective_surjective _).2
     ⟨inferInstance, inferInstance, ⟨fun z ↦ ?_⟩⟩
-  obtain ⟨w⟩ : Nonempty (Spec (X.residueField (genericPoint X))) := inferInstance
+  obtain ⟨w⟩ : Nonempty (AlgebraicGeometry.Spec (X.residueField (genericPoint X))) := inferInstance
   exact ⟨w, Subsingleton.elim _ _⟩
 
 /-- A `κ(η)`-point of an étale scheme over an irreducible scheme lifts to the local ring at the
 generic point. -/
-private theorem exists_lift_fromSpecStalk_of_etale (X : Scheme.{u}) [IrreducibleSpace X]
-    {W : Scheme.{u}} (p : W ⟶ X) [Etale p]
-    (σ : Spec (X.residueField (genericPoint X)) ⟶ W)
+private theorem exists_lift_fromSpecStalk_of_etale (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X]
+    {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) [AlgebraicGeometry.Etale p]
+    (σ : AlgebraicGeometry.Spec (X.residueField (genericPoint X)) ⟶ W)
     (hσ : σ ≫ p = X.fromSpecResidueField (genericPoint X)) :
-    ∃ φ : Spec (X.presheaf.stalk (genericPoint X)) ⟶ W,
+    ∃ φ : AlgebraicGeometry.Spec (X.presheaf.stalk (genericPoint X)) ⟶ W,
       φ ≫ p = X.fromSpecStalk (genericPoint X) := by
   have := universalHomeomorphism_specMap_residue_genericPoint X
-  have hcond : σ ≫ p = Spec.map (X.residue (genericPoint X)) ≫
+  have hcond : σ ≫ p = AlgebraicGeometry.Spec.map (X.residue (genericPoint X)) ≫
       X.fromSpecStalk (genericPoint X) := hσ.trans rfl
-  have hs : pullback.lift σ (Spec.map (X.residue (genericPoint X))) hcond ≫
+  have hs : pullback.lift σ (AlgebraicGeometry.Spec.map (X.residue (genericPoint X))) hcond ≫
       pullback.snd p (X.fromSpecStalk (genericPoint X))
-      = Spec.map (X.residue (genericPoint X)) := pullback.lift_snd _ _ _
+      = AlgebraicGeometry.Spec.map (X.residue (genericPoint X)) := pullback.lift_snd _ _ _
   obtain ⟨τ, ⟨hτ, -⟩, -⟩ := Stacks.Etale.existsUnique_section_of_universalHomeomorphism
-    (Spec.map (X.residue (genericPoint X)))
+    (AlgebraicGeometry.Spec.map (X.residue (genericPoint X)))
     (pullback.snd p (X.fromSpecStalk (genericPoint X))) _ hs
   refine ⟨τ ≫ pullback.fst p (X.fromSpecStalk (genericPoint X)), ?_⟩
   rw [Category.assoc, pullback.condition, ← Category.assoc, hτ, Category.id_comp]
 
 /-- A section of a finite étale cover over the generic point extends to a section over an open
 neighbourhood of the generic point. -/
-private theorem exists_opens_section_of_genericPoint_section (X : Scheme.{u})
+private theorem exists_opens_section_of_genericPoint_section (X : AlgebraicGeometry.Scheme.{u})
     [IrreducibleSpace X] (V : FiniteEtaleOver X)
-    (σ : Spec (X.residueField (genericPoint X)) ⟶ V.left)
+    (σ : AlgebraicGeometry.Spec (X.residueField (genericPoint X)) ⟶ V.left)
     (hσ : σ ≫ V.hom = X.fromSpecResidueField (genericPoint X)) :
     ∃ (U : X.Opens) (_ : genericPoint X ∈ U) (f : U.toScheme ⟶ V.left), f ≫ V.hom = U.ι := by
-  have : IsFinite V.hom := V.prop.1
-  have : Etale V.hom := V.prop.2
-  have : LocallyOfFinitePresentation V.hom :=
-    ((Etale.iff_flat_and_formallyUnramified (f := V.hom)).mp inferInstance).2.2
+  have : AlgebraicGeometry.IsFinite V.hom := V.prop.1
+  have : AlgebraicGeometry.Etale V.hom := V.prop.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation V.hom :=
+    ((AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified (f := V.hom)).mp inferInstance).2.2
   obtain ⟨φ, hφ⟩ := exists_lift_fromSpecStalk_of_etale X V.hom σ hσ
   obtain ⟨U, hηU, f, -, hf⟩ :=
     spread_out_of_locallyOfFinitePresentation' (𝟙 X) V.hom φ (by rw [hφ, Category.comp_id])
@@ -420,8 +422,8 @@ private theorem exists_opens_section_of_genericPoint_section (X : Scheme.{u})
 homomorphism of étale fundamental groups induced by `Spec κ(η) ⟶ X` is surjective. -/
 @[sga "1 V 8.2" "more general"]
 theorem surjective_etaleFundamentalGroupMap_fromSpecResidueField_of_isGeometricallyUnibranch
-    (X : Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
-    (x : GeometricPoint (Spec (X.residueField (genericPoint X)))) :
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+    (x : GeometricPoint (AlgebraicGeometry.Spec (X.residueField (genericPoint X)))) :
     Function.Surjective
       (etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X)) x) := by
   refine surjective_etaleFundamentalGroupMap_of_section_lifting _ x fun V hV hsec ↦ ?_
@@ -448,7 +450,7 @@ surjective; the claim for a nonempty open subscheme is \
 `surjective_etaleFundamentalGroupMap_opensι_of_isGeometricallyUnibranch`",
   sga "1 V 8.2" "special case"]
 theorem surjective_galoisToFundamentalGroup_of_isGeometricallyUnibranch
-    (X : Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
     (L Ω : Type u) [Field L] [Field Ω]
     [Algebra (X.residueField (genericPoint X)) L]
     [IsSepClosure (X.residueField (genericPoint X)) L]
@@ -467,3 +469,4 @@ theorem surjective_galoisToFundamentalGroup_of_isGeometricallyUnibranch
 end AlgebraicGeometry
 
 end
+end Stacks

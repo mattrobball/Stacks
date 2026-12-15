@@ -107,9 +107,10 @@ required.
 * [Stacks Project, Tag 01GE](https://stacks.math.columbia.edu/tag/01GE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -132,6 +133,7 @@ theorem isIso_widePullback_π_fin_one {F G : Cᵒᵖ ⥤ Type w} (f : F ⟶ G) :
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 variable {C : Type u} [Category.{v} C]
 
@@ -167,6 +169,7 @@ theorem isIso_cechNerveOneToPullback {F G : Cᵒᵖ ⥤ Type w} (f : F ⟶ G) :
 end CategoryTheory.Arrow
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -336,6 +339,7 @@ noncomputable def sheafHomologyCoskIsoCoskOne (J : GrothendieckTopology C)
 end CategoryTheory.SimplicialObject
 
 namespace CategoryTheory.SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C]
 
@@ -384,7 +388,7 @@ theorem toCechNerve_app_one_comp_π
       WidePullback.π (fun _ : Fin 2 => K.hom.app (op (SimplexCategory.mk 0)))
         (Fin.rev i) = K.left.δ i := by
   let f := Arrow.mk (K.hom.app (op (SimplexCategory.mk 0)))
-  have : f.HasCechPullbacks := ⟨fun _ => inferInstance⟩
+  have : (Arrow.HasCechPullbacks f) := ⟨fun _ => inferInstance⟩
   have hmap : f.cechNerve.map (SimplexCategory.δ i).op ≫ Arrow.π₀ f =
       WidePullback.π (fun _ : Fin 2 => f.hom) (Fin.rev i) := by
     rw [show (SimplexCategory.δ i : SimplexCategory.mk 0 ⟶ SimplexCategory.mk 1) =
@@ -446,12 +450,12 @@ theorem isIso_toCechNerve_app_zero
     (K : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
     IsIso ((toCechNerve K).app (op (SimplexCategory.mk 0))) := by
   let f := Arrow.mk (K.hom.app (op (SimplexCategory.mk 0)))
-  have : f.HasCechPullbacks := ⟨fun _ => inferInstance⟩
+  have : (Arrow.HasCechPullbacks f) := ⟨fun _ => inferInstance⟩
   let p := Arrow.π₀ f
   have : IsIso p := by
     change IsIso (WidePullback.π (fun _ : Fin 1 => K.hom.app
       (op (SimplexCategory.mk 0))) 0)
-    exact isIso_widePullback_π_fin_one _
+    exact Limits.isIso_widePullback_π_fin_one _
   have heq : (toCechNerve K).app (op (SimplexCategory.mk 0)) ≫ p = 𝟙 _ :=
     toCechNerve_app_zero_comp_π K
   have : IsIso ((toCechNerve K).app (op (SimplexCategory.mk 0)) ≫ p) := by
@@ -467,7 +471,7 @@ noncomputable def coskOneToCechNerve
     (SimplicialObject.cosk 1).obj K.left ⟶
       (Arrow.mk (K.hom.app (op (SimplexCategory.mk 0)))).cechNerve := by
   let f := Arrow.mk (K.hom.app (op (SimplexCategory.mk 0)))
-  letI : f.HasCechPullbacks := ⟨fun _ => inferInstance⟩
+  letI : (Arrow.HasCechPullbacks f) := ⟨fun _ => inferInstance⟩
   letI : SimplicialObject.HasCosk₁ (Cᵒᵖ ⥤ Type w) :=
     ⟨fun _ => inferInstance⟩
   haveI : IsIso ((SimplicialObject.coskAdj 1).unit.app f.cechNerve) :=
@@ -481,7 +485,7 @@ theorem coskAdj_unit_app_comp_coskOneToCechNerve
     (K : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
     (SimplicialObject.coskAdj 1).unit.app K.left ≫ coskOneToCechNerve K = toCechNerve K := by
   let f := Arrow.mk (K.hom.app (op (SimplexCategory.mk 0)))
-  have : f.HasCechPullbacks := ⟨fun _ => inferInstance⟩
+  have : (Arrow.HasCechPullbacks f) := ⟨fun _ => inferInstance⟩
   have : SimplicialObject.HasCosk₁ (Cᵒᵖ ⥤ Type w) :=
     ⟨fun _ => inferInstance⟩
   have : IsIso ((SimplicialObject.coskAdj 1).unit.app f.cechNerve) :=
@@ -519,7 +523,7 @@ theorem isIso_sheafHomologyFunctor_map_coskOneToCechNerve (J : GrothendieckTopol
     exact SimplicialObject.isLocallySurjective_app_of_comp_eq J _ _ _
       (coskAdj_unit_app_comp_coskOneToCechNerve K) _
   let f := Arrow.mk (K.hom.app (op (SimplexCategory.mk 0)))
-  have : f.HasCechPullbacks := ⟨fun _ => inferInstance⟩
+  have : (Arrow.HasCechPullbacks f) := ⟨fun _ => inferInstance⟩
   have : SimplicialObject.HasCosk₁ (Cᵒᵖ ⥤ Type w) :=
     ⟨fun _ => inferInstance⟩
   have hL : IsIso ((SimplicialObject.coskAdj 1).unit.app
@@ -605,3 +609,4 @@ noncomputable def sheafHomologyZeroIso_of_isLocallySurjective_matchingMaps
 end CategoryTheory.SimplicialObject.Augmented
 
 end
+end Stacks

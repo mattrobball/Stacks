@@ -46,21 +46,23 @@ faithfully flat base change and therefore already zero.
 * [Stacks Project, Tag 02HM](https://stacks.math.columbia.edu/tag/02HM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Formal unramifiedness and the vanishing of relative differentials -/
 
 /-- Sections of the sheaf of relative differentials over an affine open vanish exactly when the
 map on sections is formally unramified. -/
-private theorem isZero_relativeDifferentials_app_iff {X S : Scheme.{u}} (f : X ⟶ S)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
+private theorem isZero_relativeDifferentials_app_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     IsZero ((Scheme.Hom.relativeDifferentials f).val.obj (.op U)) ↔
       RingHom.FormallyUnramified (f.appLE V U hUV).hom := by
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
@@ -76,25 +78,25 @@ private theorem isZero_relativeDifferentials_app_iff {X S : Scheme.{u}} (f : X �
 unramified: over affine opens the sections of that sheaf are the Kähler differentials of the
 map on sections, by [Stacks, Tag 01UT]. -/
 @[ega "IV 17.2.1" "Sufficiency"]
-theorem formallyUnramified_of_isZero_relativeDifferentials {X S : Scheme.{u}} (f : X ⟶ S)
-    (hz : IsZero (Scheme.Hom.relativeDifferentials f)) : FormallyUnramified f :=
+theorem formallyUnramified_of_isZero_relativeDifferentials {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hz : IsZero (Scheme.Hom.relativeDifferentials f)) : AlgebraicGeometry.FormallyUnramified f :=
   ⟨fun {_} hV {U} hU hUV => (isZero_relativeDifferentials_app_iff f hU hV hUV).mp
     (Functor.map_isZero (PresheafOfModules.evaluation X.ringCatSheaf.obj (.op U))
-      (Functor.map_isZero (Scheme.Modules.toPresheafOfModules X) hz))⟩
+      (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.toPresheafOfModules X) hz))⟩
 
 /-- For a formally unramified morphism the sections of the sheaf of relative differentials
 vanish over every affine open contained in the preimage of an affine open of the base. -/
-theorem isZero_relativeDifferentials_app_of_formallyUnramified {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : FormallyUnramified f) {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens}
-    (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
+theorem isZero_relativeDifferentials_app_of_formallyUnramified {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hf : AlgebraicGeometry.FormallyUnramified f) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     IsZero ((Scheme.Hom.relativeDifferentials f).val.obj (.op U)) :=
   (isZero_relativeDifferentials_app_iff f hU hV hUV).mpr (f.formallyUnramified_appLE hV hU hUV)
 
 /-- A formally unramified morphism of schemes has vanishing sheaf of relative differentials:
 the sections vanish over a basis of affine opens, so every germ vanishes. -/
 @[ega "IV 17.2.1" "Necessity"]
-theorem isZero_relativeDifferentials_of_formallyUnramified {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : FormallyUnramified f) : IsZero (Scheme.Hom.relativeDifferentials f) := by
+theorem isZero_relativeDifferentials_of_formallyUnramified {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hf : AlgebraicGeometry.FormallyUnramified f) : IsZero (Scheme.Hom.relativeDifferentials f) := by
   let M := Scheme.Hom.relativeDifferentials f
   let F : TopCat.Sheaf Ab X := ⟨M.presheaf, M.isSheaf⟩
   have hF : IsZero F := by
@@ -120,16 +122,16 @@ theorem isZero_relativeDifferentials_of_formallyUnramified {X S : Scheme.{u}} (f
     simp
   have hP' : IsZero M.presheaf := by
     simpa [TopCat.Sheaf.forget, F] using Functor.map_isZero (TopCat.Sheaf.forget Ab X) hF
-  refine (IsZero.iff_id_eq_zero _).mpr ((Scheme.Modules.toPresheaf X).map_injective ?_)
-  change 𝟙 ((Scheme.Modules.toPresheaf X).obj M) = 0
-  change IsZero ((Scheme.Modules.toPresheaf X).obj M) at hP'
+  refine (IsZero.iff_id_eq_zero _).mpr ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map_injective ?_)
+  change 𝟙 ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).obj M) = 0
+  change IsZero ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).obj M) at hP'
   exact (IsZero.iff_id_eq_zero _).mp hP'
 
 /-- A morphism of schemes is formally unramified exactly when its sheaf of relative
 differentials vanishes. -/
 @[ega "IV 17.2.1"]
-theorem formallyUnramified_iff_isZero_relativeDifferentials {X S : Scheme.{u}} (f : X ⟶ S) :
-    FormallyUnramified f ↔ IsZero (Scheme.Hom.relativeDifferentials f) :=
+theorem formallyUnramified_iff_isZero_relativeDifferentials {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.FormallyUnramified f ↔ IsZero (Scheme.Hom.relativeDifferentials f) :=
   ⟨isZero_relativeDifferentials_of_formallyUnramified f,
     formallyUnramified_of_isZero_relativeDifferentials f⟩
 
@@ -202,24 +204,24 @@ theorem formallyEtale_of_etale_localRingHom {R S : Type u} [CommRing R] [CommRin
 
 /-- **Vanishing of the sheaf of relative differentials descends along a surjective étale
 morphism.** -/
-theorem isZero_relativeDifferentials_of_surjective_etale {X' X Y : Scheme.{u}} (g : X ⟶ Y)
-    (f : X' ⟶ X) [Surjective f] [Etale f]
+theorem isZero_relativeDifferentials_of_surjective_etale {X' X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    (f : X' ⟶ X) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Etale f]
     (h : IsZero (Scheme.Hom.relativeDifferentials (f ≫ g))) :
     IsZero (Scheme.Hom.relativeDifferentials g) := by
-  have : FormallyUnramified (f ≫ g) :=
+  have : AlgebraicGeometry.FormallyUnramified (f ≫ g) :=
     formallyUnramified_of_isZero_relativeDifferentials (f ≫ g) h
   refine isZero_relativeDifferentials_of_formallyUnramified g ?_
-  apply HasRingHomProperty.of_stalkMap RingHom.FormallyUnramified.ofLocalizationPrime
+  apply AlgebraicGeometry.HasRingHomProperty.of_stalkMap RingHom.FormallyUnramified.ofLocalizationPrime
   intro x
   obtain ⟨x', rfl⟩ := f.surjective x
   have hComp : RingHom.FormallyUnramified
       ((f.stalkMap x').hom.comp (g.stalkMap (f x')).hom) := by
-    have h₀ := FormallyUnramified.stalkMap (f ≫ g) x'
-    rw [congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp f g x')] at h₀
+    have h₀ := AlgebraicGeometry.FormallyUnramified.stalkMap (f ≫ g) x'
+    rw [congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f g x')] at h₀
     rwa [← CommRingCat.hom_comp]
   have hEtale : RingHom.FormallyEtale (f.stalkMap x').hom :=
-    HasRingHomProperty.stalkMap_of_respectsIso formallyEtale_respectsIso
-      formallyEtale_of_etale_localRingHom ‹Etale f› x'
+    AlgebraicGeometry.HasRingHomProperty.stalkMap_of_respectsIso formallyEtale_respectsIso
+      formallyEtale_of_etale_localRingHom ‹AlgebraicGeometry.Etale f› x'
   algebraize [(g.stalkMap (f x')).hom, (f.stalkMap x').hom,
     (f.stalkMap x').hom.comp (g.stalkMap (f x')).hom]
   have hComp' :
@@ -232,7 +234,7 @@ theorem isZero_relativeDifferentials_of_surjective_etale {X' X Y : Scheme.{u}} (
   have : IsLocalHom (algebraMap (X.presheaf.stalk (f x')) (X'.presheaf.stalk x')) :=
     f.toLRSHom.prop x'
   have : Module.Flat (X.presheaf.stalk (f x')) (X'.presheaf.stalk x') :=
-    RingHom.flat_algebraMap_iff.mp (Flat.stalkMap f x')
+    RingHom.flat_algebraMap_iff.mp (AlgebraicGeometry.Flat.stalkMap f x')
   have : Module.FaithfullyFlat (X.presheaf.stalk (f x')) (X'.presheaf.stalk x') :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   change RingHom.FormallyUnramified
@@ -243,3 +245,4 @@ theorem isZero_relativeDifferentials_of_surjective_etale {X' X Y : Scheme.{u}} (
 end AlgebraicGeometry
 
 end
+end Stacks

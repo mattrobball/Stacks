@@ -110,7 +110,7 @@ abbrev restrictedMod (φ : A →+* B) (f : Fin r → A) (s : Finset (Fin r)) : M
 /-- The degree-`p` term `C^p(g₁, …, g_r; B)` of the Čech complex of the image family, read as an
 `A`-module along `φ`. -/
 abbrev restrictedTerm (φ : A →+* B) (f : Fin r → A) (p : ℕ) : ModuleCat.{u} A :=
-  (ModuleCat.restrictScalars φ).obj (ModuleCat.of B (Cech.cechTerm (mapFamily φ f) B p))
+  (ModuleCat.restrictScalars φ).obj (ModuleCat.of B (Root.Cech.cechTerm (mapFamily φ f) B p))
 
 /-- A `B`-linear map, read as an `A`-linear map along `φ`. -/
 def restrictHom (φ : A →+* B) {X Y : ModuleCat.{u} B} (l : X ⟶ Y) :
@@ -261,7 +261,7 @@ theorem cechModEmptyEquiv_modMap (φ : A →+* B) (f : Fin r → A)
 
 /-- **Change of rings on the degree-`p` term** of the extended alternating Čech complex. -/
 def termMap (φ : A →+* B) (f : Fin r → A) (p : ℕ) :
-    Cech.cechTerm f A p →ₗ[A] ↑(restrictedTerm φ f p) :=
+    Root.Cech.cechTerm f A p →ₗ[A] ↑(restrictedTerm φ f p) :=
   DirectSum.toModule A _ _ fun s =>
     (restrictHom φ (ModuleCat.ofHom (DirectSum.lof B {t : Finset (Fin r) // t.card = p}
       (fun t => Cech.cechMod (mapFamily φ f) B t.val) s))).comp (modMap φ f s.val)
@@ -315,13 +315,13 @@ augmentation onto `A` is its degree-zero projection, and this is the map of comp
 `A`-modules onto `C^•(g₁, …, g_r; B)` for `g_i = φ(f_i)`. -/
 @[stacks 099D "item (3) for a pair with a chosen finite generating family"]
 def complexMap (φ : A →+* B) (f : Fin r → A) :
-    Cech.cechComplex f A ⟶
+    Root.Cech.cechComplex f A ⟶
       ((ModuleCat.restrictScalars φ).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex (mapFamily φ f) B) where
+        (Root.Cech.cechComplex (mapFamily φ f) B) where
   f p := ConcreteCategory.ofHom (C := ModuleCat.{u} A) (termMap φ f p)
   comm' p q hpq := by
     obtain rfl : p + 1 = q := hpq
-    rw [Cech.cechComplex_d, Functor.mapHomologicalComplex_obj_d, Cech.cechComplex_d]
+    rw [Root.Cech.cechComplex_d, Functor.mapHomologicalComplex_obj_d, Root.Cech.cechComplex_d]
     exact ConcreteCategory.ext (termMap_comp_cechD φ f p).symm
 
 /-- In degree `p`, `complexMap φ f` is `termMap φ f p`. -/

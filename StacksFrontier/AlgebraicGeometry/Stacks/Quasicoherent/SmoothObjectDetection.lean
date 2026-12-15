@@ -45,22 +45,24 @@ gives bijectivity everywhere.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- Étaleness of the underlying morphism of schemes of a morphism of the big fppf category over
 `S` is unaffected by precomposition with the comparison isomorphism of an equality of objects. -/
 private lemma etale_left_eqToHom_comp {V V' X : BigFppfOver B S hS} (h : V = V')
-    (m : V' ⟶ X) (hm : Etale (B.inclusion.map m.left)) :
-    Etale (B.inclusion.map (eqToHom h ≫ m).left) := by
+    (m : V' ⟶ X) (hm : AlgebraicGeometry.Etale (B.inclusion.map m.left)) :
+    AlgebraicGeometry.Etale (B.inclusion.map (eqToHom h ≫ m).left) := by
   subst h
   simpa using hm
 
@@ -69,10 +71,10 @@ over it.** An affine open covering, replaced by a tautologically equivalent chos
 of the big site, is a chosen étale covering family. -/
 theorem exists_isAffine_etale_ofArrows_mem_etaleTopology (T : B.Schemes) :
     ∃ W : PreZeroHypercover.{u + 1} T, Sieve.ofArrows W.X W.f ∈ etaleTopology B T ∧
-      (∀ j, IsAffine (B.inclusion.obj (W.X j))) ∧ ∀ j, Etale (B.inclusion.map (W.f j)) := by
+      (∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (W.X j))) ∧ ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (W.f j)) := by
   let U := (B.inclusion.obj T).affineOpenCover.openCover
   obtain ⟨W, hW, ⟨α, hα⟩, ⟨β, hβ⟩⟩ := exists_isCovering_tautologicallyEquivalent_openCover B T U
-  have hWet : ∀ j, Etale (B.inclusion.map (W.f j)) := fun j => by
+  have hWet : ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (W.f j)) := fun j => by
     obtain ⟨e, he⟩ := hβ j
     have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (W.f j)) := by
       change AlgebraicGeometry.IsOpenImmersion ((W.map B.inclusion).f j)
@@ -80,21 +82,21 @@ theorem exists_isAffine_etale_ofArrows_mem_etaleTopology (T : B.Schemes) :
       infer_instance
     infer_instance
   have hcov : IsEtaleCovering ⟨T, W⟩ := by
-    change (W.map B.inclusion).presieve₀ ∈ Scheme.precoverage @Etale _
-    refine (Scheme.presieve₀_mem_precoverage_iff (W.map B.inclusion)).2 ⟨fun z => ?_, hWet⟩
+    change (W.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale _
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (W.map B.inclusion)).2 ⟨fun z => ?_, hWet⟩
     obtain ⟨i, hi⟩ := U.exists_eq z
     obtain ⟨e, he⟩ := hα i
     obtain ⟨z, rfl⟩ := hi
     refine ⟨α i, e.hom.base z, ?_⟩
-    rw [← Scheme.Hom.comp_apply, he]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he]
   refine ⟨W, ?_, fun j => ?_, hWet⟩
   · have hpre : W.presieve₀ ∈ etalePrecoverage B T := ⟨W, rfl, hW, hcov⟩
     simpa [PreZeroHypercover.presieve₀] using Precoverage.generate_mem_toGrothendieck hpre
   · obtain ⟨e, _⟩ := hβ j
-    have : IsAffine (U.X (β j)) := by
-      change IsAffine (Spec ((B.inclusion.obj T).affineOpenCover.X (β j)))
-      exact isAffine_Spec _
-    exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance
+    have : AlgebraicGeometry.IsAffine (U.X (β j)) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((B.inclusion.obj T).affineOpenCover.X (β j)))
+      exact AlgebraicGeometry.isAffine_Spec _
+    exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance
 
 /-- **An object of an algebraic stack is covered, for the étale topology, by objects lying over
 affine schemes and over étale morphisms of schemes.** An affine open covering of the scheme `x`
@@ -104,8 +106,8 @@ theorem exists_isAffine_etale_covering_of_object (x : 𝒳.val.val.obj) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳.val.val.obj) (f : ∀ i, y i ⟶ x),
       Sieve.generate (Presieve.ofArrows y f) ∈
         associatedTopology B S hS 𝒳.val.val.p (etaleTopology B) x ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj (y i)))) ∧
-      ∀ i, Etale (B.inclusion.map (𝒳.val.val.p.map (f i)).left) := by
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj (y i)))) ∧
+      ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (𝒳.val.val.p.map (f i)).left) := by
   classical
   have hfib := 𝒳.val.isFiberedInGroupoids.isFibered
   set X : BigFppfOver B S hS := 𝒳.val.val.p.obj x
@@ -122,9 +124,9 @@ theorem exists_isAffine_etale_covering_of_object (x : 𝒳.val.val.obj) :
     intro j
     simpa using IsHomLift.fac' 𝒳.val.val.p (vmap j) (g j)
   refine ⟨W.I₀, y, g, ?_, fun j => (hproj j) ▸ hWaff j, fun j => ?_⟩
-  · rw [associatedTopology, Functor.inheritedTopology_eq]
+  · rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒳.val.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     have hBcover : Sieve.ofArrows Vobj vmap ∈ (etaleTopology B).over (B.obj hS) X := by
@@ -184,7 +186,7 @@ theorem sections_ext_of_affineSmoothFactorization
     {y : 𝒳.val.val.obj} {σ τ : P.val.obj (op y)}
     (h : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y), affineSmoothFactorization B S hS 𝒳 y f →
       P.val.map f.op σ = P.val.map f.op τ) : σ = τ := by
-  refine (P.isSheaf_sections.isSheafFor _
+  refine ((SheafOfModules.isSheaf_sections P).isSheafFor _
     (affineSmoothFactorization_mem B S hS 𝒳 y)).isSeparatedFor.ext ?_
   rintro Y g ⟨Z, k, f, hf, rfl⟩
   change P.val.map (k ≫ f).op σ = P.val.map (k ≫ f).op τ
@@ -194,8 +196,8 @@ theorem sections_ext_of_affineSmoothFactorization
 sections over every smooth object is bijective on the sections over every object.** -/
 theorem bijective_app_of_smoothObject
     {T P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hT : T.IsQuasicoherentOnSite)
-    (hP : P.IsQuasicoherentOnSite) (ψ : T ⟶ P)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hT : (SheafOfModules.IsQuasicoherentOnSite T))
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (ψ : T ⟶ P)
     (h : ∀ x : 𝒳.val.val.obj, smoothObject.{u, w} B S hS 𝒳 x →
       Function.Bijective (ψ.val.app (op x))) (y : 𝒳.val.val.obj) :
     Function.Bijective (ψ.val.app (op y)) := by
@@ -212,7 +214,7 @@ theorem bijective_app_of_smoothObject
   let R := affineSmoothFactorization B S hS 𝒳 y
   have hsh : Presieve.IsSheafFor (T.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u}) R := by
     rw [Presieve.isSheafFor_iff_generate]
-    exact T.isSheaf_sections.isSheafFor _ (affineSmoothFactorization_mem B S hS 𝒳 y)
+    exact (SheafOfModules.isSheaf_sections T).isSheafFor _ (affineSmoothFactorization_mem B S hS 𝒳 y)
   let pre : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y), R f → T.val.obj (op Y) := fun Y f hf =>
     (Equiv.ofBijective _ (hloc f hf)).symm (P.val.map f.op s)
   have ht : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y) (hf : R f),
@@ -238,8 +240,8 @@ sections over every smooth object is an isomorphism**: the smooth objects of an 
 the objects of its lisse-étale site, see everything about its quasi-coherent modules. -/
 theorem isIso_of_smoothObject
     {T P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hT : T.IsQuasicoherentOnSite)
-    (hP : P.IsQuasicoherentOnSite) (ψ : T ⟶ P)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hT : (SheafOfModules.IsQuasicoherentOnSite T))
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (ψ : T ⟶ P)
     (h : ∀ x : 𝒳.val.val.obj, smoothObject.{u, w} B S hS 𝒳 x →
       Function.Bijective (ψ.val.app (op x))) : IsIso ψ := by
   have : IsIso ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).map ψ) := by
@@ -254,3 +256,4 @@ end Modules
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

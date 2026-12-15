@@ -36,7 +36,7 @@ It does not depend on the compactification ([Stacks, Tag 0AA0]).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -57,20 +57,20 @@ namespace Stacks.Duality.NormalizedOnOpens
 
 open Stacks.Duality.TwistedInverseImageDuality Stacks.Duality.UpperShriekDuality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (g : X ⟶ Y)
-  (j : CompactificationOf (Over.mk g.left)) {K : Std Y.left} (hK : IsDualizing K) {ω : Std X.left}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (g : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {K : Std Y.left} (hK : IsDualizing K) {ω : Std X.left}
 
 /-- `H⁰(g_new^! 𝒪_Y) ≅ H⁰(g^! 𝒪_Y)` through an identification `e : g^!K ≅ ω`. -/
 def upperShriekStructureSheafZerothIsoOfIso (e : upperShriekDualizing g j hK ≅ ω) :
     (@DerivedCategory.homologyFunctor X.left.Modules _ _
-        (PerfectApproximation.standardModel X.left) 0).obj
+        (AlgebraicGeometry.PerfectApproximation.standardModel X.left) 0).obj
         ((fNewShriekStd g.left ω K).obj (structureStd Y.left)) ≅
       upperShriekStructureSheafZeroth g j :=
   (@DerivedCategory.homologyFunctor X.left.Modules _ _
-      (PerfectApproximation.standardModel X.left) 0).mapIso
+      (AlgebraicGeometry.PerfectApproximation.standardModel X.left) 0).mapIso
       ((upperShriekStdIsoFNewShriekOfIso g j hK e).app
         ⟨structureStd Y.left, plusCoh_structureStd Y.left⟩).symm ≪≫
-    (PerfectApproximation.homologyStandardIso _ 0).symm
+    (AlgebraicGeometry.PerfectApproximation.homologyStandardIso _ 0).symm
 
 /-- The chase behind `upperShriekStructureSheafZerothIsoOfIso_compactificationIso`. -/
 theorem upperShriekStructureSheafZerothIsoOfIso_chase {𝒞 : Type*} [Category 𝒞] {A E₁ E₂ L₁ L₂ : 𝒞}
@@ -87,7 +87,7 @@ theorem inv_comp_eq_inv_of_comp_hom_eq {𝒞 : Type*} [Category 𝒞] {a b c : �
 
 /-- **`H⁰(g_new^! 𝒪_Y) ≅ H⁰(g^! 𝒪_Y)` does not depend on the compactification.** -/
 theorem upperShriekStructureSheafZerothIsoOfIso_compactificationIso
-    (j₁ j₂ : CompactificationOf (Over.mk g.left))
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
     (hKb : DerivedCategoryB.IsBoundedBelow (dualizingQCoh hK).obj)
     (e : upperShriekDualizing g j₂ hK ≅ ω) :
     upperShriekStructureSheafZerothIsoOfIso g j₁ hK
@@ -97,22 +97,22 @@ theorem upperShriekStructureSheafZerothIsoOfIso_compactificationIso
   have B := upperShriekStdIsoFNewShriekOfIso_upperShriekPlusIso g j₁ j₂ hK hKb
     ⟨structureStd Y.left, plusCoh_structureStd Y.left⟩
     (KoszulRegular.isBoundedBelow_singleFunctor_obj _) e
-  have N := PerfectApproximation.homologyStandardIso_naturality
+  have N := AlgebraicGeometry.PerfectApproximation.homologyStandardIso_naturality
     ((comparison X.left).inverse.map
         ((DominatingCompactification.upperShriekPlusIso g j₁ j₂).hom.app
           (structurePlus Y)).hom.hom) 0
   ext1
   refine upperShriekStructureSheafZerothIsoOfIso_chase _ _
     ((@DerivedCategory.homologyFunctor X.left.Modules _ _
-      (PerfectApproximation.standardModel X.left) 0).map ((comparison X.left).inverse.map
+      (AlgebraicGeometry.PerfectApproximation.standardModel X.left) 0).map ((comparison X.left).inverse.map
         ((DominatingCompactification.upperShriekPlusIso g j₁ j₂).hom.app
           (structurePlus Y)).hom.hom)) _ _ _ ?_
     ((congrArg (fun φ => (DerivedCategory.homologyFunctor X.left.Modules 0).map φ ≫ _)
       (comparison_functor_map_inverse_map _).symm).trans N)
   refine ((@DerivedCategory.homologyFunctor X.left.Modules _ _
-      (PerfectApproximation.standardModel X.left) 0).map_comp _ _).symm.trans ?_
+      (AlgebraicGeometry.PerfectApproximation.standardModel X.left) 0).map_comp _ _).symm.trans ?_
   exact congrArg (@DerivedCategory.homologyFunctor X.left.Modules _ _
-      (PerfectApproximation.standardModel X.left) 0).map
+      (AlgebraicGeometry.PerfectApproximation.standardModel X.left) 0).map
     (inv_comp_eq_inv_of_comp_hom_eq
       (((upperShriekStdIsoFNewShriekOfIso g j₁ hK
           (upperShriekDualizingPlusIso g j₁ j₂ hK hKb ≪≫ e)).app
@@ -123,7 +123,7 @@ theorem upperShriekStructureSheafZerothIsoOfIso_compactificationIso
 /-- **`H⁰(g_new^! 𝒪_Y) ≅ M|_X` does not depend on the compactification**, for a factorization
 `g = π ∘ i` with `π` finite, `M = H⁰(a_π 𝒪_Y)`. -/
 theorem upperShriekStructureSheafZerothIsoOfIso_trans_upperShriekStructureSheafZerothIso
-    (F : OpenFiniteFactorization g) (j₁ j₂ : CompactificationOf (Over.mk g.left))
+    (F : OpenFiniteFactorization g) (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
     (hKb : DerivedCategoryB.IsBoundedBelow (dualizingQCoh hK).obj)
     (e : upperShriekDualizing g j₂ hK ≅ ω) :
     upperShriekStructureSheafZerothIsoOfIso g j₁ hK
@@ -140,7 +140,7 @@ namespace Stacks.Duality.NormalizedOnOpens
 
 open Stacks.Duality.TwistedInverseImageDuality Stacks.Duality.UpperShriekDuality
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S} (hpe : f ≫ q = p)
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}

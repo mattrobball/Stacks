@@ -30,20 +30,22 @@ composites out of the object over each pairwise fibre product agree.
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open QuasiCoherentDescent (pullbackComparison pair pairFst pairSnd pair_condition DescentDatum
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison pair pairFst pairSnd pair_condition DescentDatum
   canonicalDescentDatum canonicalComparison)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentDescentDiagram
 
@@ -68,11 +70,11 @@ instance isIso_pairLift (l m : L) : IsIso (Δ.pairLift g hg l m) := by
   infer_instance
 
 variable (M : Modules.{u, u} B S hS (D.space (baseObject g)).obj (D.space (baseObject g)).property)
-  (hM : M.IsQuasicoherentOnSite)
+  (hM : (SheafOfModules.IsQuasicoherentOnSite M))
   (E : Δ.moduleDatum g hg ≅ canonicalDescentDatum B S hS Δ.member (Δ.memberMap g hg) M hM)
 
 /-- **The descended object `(U, g, M)` of `Coh_{X/Y}`.** -/
-abbrev descended (hfp : M.IsFinitePresentationOnSite)
+abbrev descended (hfp : (SheafOfModules.IsFinitePresentationOnSite M))
     (hflat : IsFlatOver B S hS (D.space (baseObject g)).property
         (D.projection (baseObject g)).hom M)
     (hprop : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection (baseObject g)).hom)
@@ -88,7 +90,7 @@ abbrev descended (hfp : M.IsFinitePresentationOnSite)
   flat := hflat
   properSupport := hprop
 
-variable (hfp : M.IsFinitePresentationOnSite)
+variable (hfp : (SheafOfModules.IsFinitePresentationOnSite M))
   (hflat : IsFlatOver B S hS (D.space (baseObject g)).property (D.projection (baseObject g)).hom M)
   (hprop : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection (baseObject g)).hom)
       (hU : IsClosed (D.support (baseObject g) M)),
@@ -162,3 +164,4 @@ end CoherentDescentDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,17 +39,19 @@ of `X` over `k`.
 * [Stacks Project, Tag 0BEM](https://stacks.math.columbia.edu/tag/0BEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.Invertible
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-- A sum over the four subsets of `Fin 2`. -/
 private theorem sum_finset_fin_two {M : Type*} [AddCommMonoid M] (g : Finset (Fin 2) → M) :
@@ -60,8 +62,8 @@ private theorem sum_finset_fin_two {M : Type*} [AddCommMonoid M] (g : Finset (Fi
   abel
 
 /-- The Euler characteristics of isomorphic modules, the first computed over `𝟙 X ≫ p`. -/
-private theorem eulerCharacteristic_id_comp_eq_of_iso {F G : X.Modules} [F.IsCoherent]
-    [G.IsCoherent] (e : F ≅ G) :
+private theorem eulerCharacteristic_id_comp_eq_of_iso {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent G)] (e : F ≅ G) :
     @eulerCharacteristic k _ X (𝟙 X ≫ p) inferInstance F ‹_› = eulerCharacteristic k p G := by
   rw [eulerCharacteristic_eq_of_iso k (𝟙 X ≫ p) e]
   simp only [Category.id_comp]
@@ -87,20 +89,20 @@ theorem intersectionNumber_two_eq_eulerCharacteristic (hX : topologicalKrullDim 
   have := SheafOfModules.isCoherent_of_isInvertible k p (F 0)
   have := SheafOfModules.isCoherent_of_isInvertible k p (F 1)
   have := SheafOfModules.isCoherent_of_isInvertible k p (Scheme.Modules.tensorObj (F 0) (F 1))
-  have : (SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k p
   rw [intersectionNumber_eq_sum_eulerCharacteristic, sum_finset_fin_two]
   have hN := tensorPowerOneIso X.presheaf X.ringCatSheaf.property _ ≪≫
-    (Scheme.Modules.pullbackId X).app (F 0)
+    (AlgebraicGeometry.Scheme.Modules.pullbackId X).app (F 0)
   have hL := tensorPowerOneIso X.presheaf X.ringCatSheaf.property _ ≪≫
-    (Scheme.Modules.pullbackId X).app (F 1)
-  have key : ∀ (T : Finset (Fin 2)) (G : X.Modules) [G.IsCoherent],
+    (AlgebraicGeometry.Scheme.Modules.pullbackId X).app (F 1)
+  have key : ∀ (T : Finset (Fin 2)) (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)],
       (twistedSheaf (SheafOfModules.unit X.ringCatSheaf)
-        (fun j => (Scheme.Modules.pullback (𝟙 X)).obj (F j))
+        (fun j => (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj (F j))
         (fun j => if j ∈ T then 1 else 0) ≅ G) →
       @eulerCharacteristic k _ X (𝟙 X ≫ p) inferInstance (twistedSheaf
         (SheafOfModules.unit X.ringCatSheaf)
-        (fun j => (Scheme.Modules.pullback (𝟙 X)).obj (F j))
+        (fun j => (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj (F j))
         (fun j => if j ∈ T then 1 else 0))
         (isCoherent_twistedSheafUnitPullback k p (𝟙 X) F _) = eulerCharacteristic k p G :=
     fun T G _ e =>
@@ -171,8 +173,8 @@ theorem hilbertFunction_one :
 /-- **The Euler characteristic is invariant under an automorphism over `k`**:
 `χ(X, g^*ℱ) = χ(X, ℱ)` for an automorphism `g` of `X` with `g ≫ p = p`. -/
 theorem eulerCharacteristic_pullback_of_isIso (g : X ⟶ X) [IsIso g] (hg : g ≫ p = p)
-    (F : X.Modules) [F.IsCoherent] [((Scheme.Modules.pullback g).obj F).IsCoherent] :
-    eulerCharacteristic k p ((Scheme.Modules.pullback g).obj F) = eulerCharacteristic k p F := by
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F))] :
+    eulerCharacteristic k p ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) = eulerCharacteristic k p F := by
   rw [eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum]
   refine finsum_congr fun n => ?_
   have h := finrank_cohomologyOverField_pullback k g p F n
@@ -182,23 +184,24 @@ theorem eulerCharacteristic_pullback_of_isIso (g : X ⟶ X) [IsIso g] (hg : g �
 /-- **An automorphism over `k` preserves Hilbert functions**: `g^*𝓛` and `𝓛` have the same
 Hilbert function, since `g^*(𝓛^{⊗ n}) ≅ (g^*𝓛)^{⊗ n}`. -/
 theorem hilbertFunction_pullback_of_isIso (g : X ⟶ X) [IsIso g] (hg : g ≫ p = p) :
-    hilbertFunction k p ((Scheme.Modules.pullback g).obj L) = hilbertFunction k p L := by
+    hilbertFunction k p ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) = hilbertFunction k p L := by
   funext n
   have := SheafOfModules.isCoherent_of_isInvertible k p
     (tensorPower X.presheaf X.ringCatSheaf.property L n)
   have := SheafOfModules.isCoherent_of_isInvertible k p
-    (tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback g).obj L) n)
+    (tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) n)
   have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (tensorPower X.presheaf X.ringCatSheaf.property L n) :=
     tensorPower_isInvertible X.presheaf X.ringCatSheaf.property L n
   have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      ((Scheme.Modules.pullback g).obj (tensorPower X.presheaf X.ringCatSheaf.property L n)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (tensorPower X.presheaf X.ringCatSheaf.property L n)) :=
     isInvertible_pullbackObj g (tensorPower X.presheaf X.ringCatSheaf.property L n)
   have := SheafOfModules.isCoherent_of_isInvertible k p
-    ((Scheme.Modules.pullback g).obj (tensorPower X.presheaf X.ringCatSheaf.property L n))
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (tensorPower X.presheaf X.ringCatSheaf.property L n))
   exact (eulerCharacteristic_eq_of_iso k p (Scheme.Modules.pullbackTensorPowerIso g L n)).symm.trans
     (eulerCharacteristic_pullback_of_isIso k p g hg _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

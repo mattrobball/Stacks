@@ -36,9 +36,10 @@ on the degeneracies is needed, exactly as in the underived case
 * [Stacks Project, Tag 0D9H](https://stacks.math.columbia.edu/tag/0D9H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -95,3 +96,4 @@ theorem isCartesianDerived_iff_faces (K : DerivedCategory (Sheaf S.totalTopology
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

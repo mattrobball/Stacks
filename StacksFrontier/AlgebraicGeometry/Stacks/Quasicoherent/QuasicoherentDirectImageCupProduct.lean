@@ -99,9 +99,10 @@ Stacks 06TW (the site being essentially `u`-small); everything is seated there.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.Prod
 
 universe u w
@@ -115,7 +116,7 @@ section Instances
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The sheaf condition for abelian groups is preserved by the forgetful functor on the
 associated ringed topos of a category fibred in groupoids, which preserves limits of every
@@ -147,7 +148,7 @@ section Tensor
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance] hasWeakSheafify_associatedTopology
   wEqualsLocallyBijective_associatedTopology
@@ -180,8 +181,8 @@ abbrev quasicoherentSheafTensor :
     ((quasicoherentModulesInclusion B S hS p hp).prod (quasicoherentModulesInclusion B S hS p hp) ⋙
       fppfSheafTensor B S hS p hp)
     (fun FG => by
-      have : FG.1.obj.IsQuasicoherentOnSite := FG.1.property
-      have : FG.2.obj.IsQuasicoherentOnSite := FG.2.property
+      have : (SheafOfModules.IsQuasicoherentOnSite FG.1.obj) := FG.1.property
+      have : (SheafOfModules.IsQuasicoherentOnSite FG.2.obj) := FG.2.property
       exact isQuasicoherentOnSite_tensorSheaf B S hS p hp .fppf FG.1.obj FG.2.obj)
 
 /-- **The inclusion `i` is compatible with tensor products**: `i(𝓕 ⊗ 𝓖) = i𝓕 ⊗ i𝓖`, with
@@ -200,8 +201,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
   {𝒴 : Type (u + 1)} [Category.{u} 𝒴] [EssentiallySmall.{u} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (F : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q F)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (F : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
 
 attribute [local instance] hasWeakSheafify_associatedTopology
   wEqualsLocallyBijective_associatedTopology
@@ -437,3 +438,4 @@ theorem quasicoherentNaiveCupProduct_natural
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

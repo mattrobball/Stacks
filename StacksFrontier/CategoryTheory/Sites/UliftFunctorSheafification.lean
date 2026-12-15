@@ -37,6 +37,7 @@ universe constraint `max u v ?s =?= max u v s`, whereas the level `w` of the lif
 by the functor in the goal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -44,6 +45,7 @@ open CategoryTheory Limits
 universe w v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J (Type max u v)] [HasWeakSheafify J (Type max u v w)]
@@ -61,3 +63,4 @@ public instance preservesSheafification_uliftFunctor :
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

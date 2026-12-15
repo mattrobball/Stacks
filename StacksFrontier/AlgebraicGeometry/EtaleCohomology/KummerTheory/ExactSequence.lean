@@ -59,11 +59,13 @@ is assumed here: the statements below are unconditional consequences of short ex
 * [Stacks Project, Tag 03AJ](https://stacks.math.columbia.edu/tag/03AJ)
 * [Stacks Project, Tag 03P8](https://stacks.math.columbia.edu/tag/03P8)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w t v u u₁ v₁
 
@@ -117,11 +119,11 @@ variable {C : Type v} [Category.{u} C]
 
 /-- Every section of the sheaf of units over an object of the site is a global unit of the scheme
 attached to it. -/
-theorem unitsSection_surjective (F : C ⥤ Scheme.{u}) (T : C) :
+theorem unitsSection_surjective (F : C ⥤ AlgebraicGeometry.Scheme.{u}) (T : C) :
     Function.Surjective (unitsSection F T) :=
   fun y => ⟨Additive.toMul y, rfl⟩
 
-variable (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
+variable (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
   (hF : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
   [HasSheafify J AddCommGrpCat.{u}] [HasExt.{w} (Sheaf J AddCommGrpCat.{u})]
 
@@ -160,7 +162,7 @@ when its image in `H¹(S, 𝐆_m)` vanishes. So the injection of
 unity is exactly the kernel of the map to H^1 of the multiplicative group; so the injection of \
 pairIso_iff_kummerBoundary_eq misses exactly the classes with nonzero image there"]
 theorem exists_kummerBoundary_iff (x : Sheaf.H (kummerSequence J F hF n).X₁ 1) :
-    (∃ a : (Scheme.Γ.obj (op (F.obj T)))ˣ, kummerBoundary J F hF n hS hT a = x) ↔
+    (∃ a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ, kummerBoundary J F hF n hS hT a = x) ↔
       Sheaf.H.map (kummerSequence J F hF n).f 1 x = 0 := by
   refine Iff.trans ?_ (exists_terminalBoundary_iff (kummerSequence J F hF n) hS hT x)
   constructor
@@ -200,7 +202,7 @@ H^1 of the roots of unity exactly when H^1 of the multiplicative group has no n-
 missing classes are measured by that torsion group"]
 theorem forall_exists_kummerBoundary_iff :
     (∀ x : Sheaf.H (kummerSequence J F hF n).X₁ 1,
-        ∃ a : (Scheme.Γ.obj (op (F.obj T)))ˣ, kummerBoundary J F hF n hS hT a = x) ↔
+        ∃ a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ, kummerBoundary J F hF n hS hT a = x) ↔
       ∀ y : Sheaf.H (kummerSequence J F hF n).X₂ 1, n • y = 0 → y = 0 := by
   refine ⟨fun hsurj y hy => ?_, fun htor x => (exists_kummerBoundary_iff J F hF n hS hT x).2
     (htor _ ((exists_kummerFirstCohomologyMap_iff J F hF n hS _).1 ⟨x, rfl⟩))⟩
@@ -213,3 +215,4 @@ end Kummer
 end AlgebraicGeometry
 
 end
+end Stacks

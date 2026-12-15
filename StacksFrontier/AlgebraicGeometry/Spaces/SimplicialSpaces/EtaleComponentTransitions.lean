@@ -22,15 +22,17 @@ image along the transition `f_ψ` of the simplicial site is the spaces-étale in
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- The identification of sheaves on the component of degree `n` with sheaves on
@@ -88,7 +90,7 @@ sheaves, the direct image along the augmentation of degree `n` (Stacks 0D70, par
 spaces-étale direct image along `a_n : U_n → X`. -/
 def componentAugmentationPushforwardIso (n : SimplexCategory) :
     (sheafEquivType (A := A) n).inverse ⋙
-        (SimplicialSiteSituation.Augmentation.componentAugmentation
+        (CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation
           (etaleSimplicialSite A).situation _ _ (etaleAugmentation A) n).pushforward ≅
       spacesEtaleSheafPushforward B S hS (A.hom.app (op n)) :=
   haveI : (transition (A := A) (SimplexCategory.const (SimplexCategory.mk 0) n 0)).IsContinuous
@@ -117,12 +119,12 @@ def componentAugmentationPushforwardIso (n : SimplexCategory) :
 sheaves, the inverse image along the augmentation of degree `n` (Stacks 0D70, part (1)) is the
 spaces-étale inverse image along `a_n : U_n → X` of Stacks 03G2, part (3). -/
 def componentAugmentationInverseImageIso (n : SimplexCategory) :
-    (SimplicialSiteSituation.Augmentation.componentAugmentation
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation
           (etaleSimplicialSite A).situation _ _ (etaleAugmentation A) n).inverseImage ⋙
         (sheafEquivType n).functor ≅
       spacesEtaleInverseImage B S hS (A.hom.app (op n)) :=
   Adjunction.leftAdjointUniq
-    ((SimplicialSiteSituation.Augmentation.componentAugmentation
+    ((CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation
       (etaleSimplicialSite A).situation _ _ (etaleAugmentation A) n).adj.comp
         (sheafEquivType n).toAdjunction)
     ((spacesBaseChange_isMorphismOfSites B S hS
@@ -132,3 +134,4 @@ def componentAugmentationInverseImageIso (n : SimplexCategory) :
 end AlgebraicGeometry.Space.EtaleComponent
 
 end
+end Stacks

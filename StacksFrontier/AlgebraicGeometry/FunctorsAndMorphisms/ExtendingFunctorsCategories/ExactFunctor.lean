@@ -31,11 +31,13 @@ filtered-colimit extension together with its specified identification on the fin
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Stacks Project, Tag 0GP9.** A filtered-colimit extension of an exact functor between
 finite module categories over Noetherian rings is exact. -/
@@ -54,3 +56,4 @@ theorem FGFilteredColimitExtension.exactFunctor
     FGFilteredColimitExtension.preservesFiniteColimits A B E⟩
 
 end ModuleCat
+end Stacks

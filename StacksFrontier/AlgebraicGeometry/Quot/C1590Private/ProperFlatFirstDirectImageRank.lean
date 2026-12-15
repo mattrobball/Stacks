@@ -51,14 +51,16 @@ file reads it in that model (`HasDerivedCategory.standard`, at default priority)
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 open ProperFlatFibreEulerCharacteristic
 
@@ -66,14 +68,14 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Homology
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 attribute [local instance] IsGrothendieckAbelian.enoughInjectives in
 /-- **`H^n(Rf_*ℱ) ≅ R^nf_*ℱ`**: the cohomology sheaves of the derived direct image of a module
 placed in degree zero are its classical higher direct images. -/
 def homologyDerivedPushforwardModuleIso (F : X.Modules) (n : ℕ) :
     (DerivedCategory.homologyFunctor S.Modules n).obj (derivedPushforwardModule f F) ≅
-      ((Scheme.Modules.pushforward f).rightDerived n).obj F :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj F :=
   have := SheafOfModules.isGrothendieckAbelianU.{u} (structureSheafRing X.toRingedSpace)
   (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived
     (modulePushforward f.toLRSHom.toShHom) (derivedPushforward f.toLRSHom.toShHom)
@@ -84,28 +86,28 @@ end Homology
 
 section Betti
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The derived fibre of the structure sheaf placed in degree zero has no cohomology outside
 degree zero. -/
 theorem isZero_homology_derivedPullback_singleFunctor_unit (y : Y) (j : ℤ) (hj : j ≠ 0) :
-    IsZero ((DerivedCategory.homologyFunctor (Spec (Y.residueField y)).Modules j).obj
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (Y.residueField y)).Modules j).obj
       ((derivedPullback (Y.fromSpecResidueField y).toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor Y.Modules 0).obj (SheafOfModules.unit Y.ringCatSheaf)))) :=
   IsZero.of_iso (Scheme.Modules.isZero_homologyFunctor_singleFunctor_obj _ hj)
-    ((DerivedCategory.homologyFunctor (Spec (Y.residueField y)).Modules j).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (Y.residueField y)).Modules j).mapIso
       (derivedPullbackSingleFlatIso (Y.fromSpecResidueField y).toLRSHom.toShHom _
         (AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFreeOfRank _ 1
           (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit Y)) 0))
 
 /-- **The derived-fibre Betti numbers of the restriction to an open subscheme** are those of the
 object at the image point. -/
-theorem derivedFiberBetti_restrict {V : Scheme.{u}} (ι : V ⟶ Y) [IsOpenImmersion ι]
+theorem derivedFiberBetti_restrict {V : AlgebraicGeometry.Scheme.{u}} (ι : V ⟶ Y) [AlgebraicGeometry.IsOpenImmersion ι]
     (E : DerivedCategory Y.Modules) (hE : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) E)
     (hEV : RingedSpace.IsPseudoCoherent (X := V.toRingedSpace)
-      ((Scheme.Modules.restrictFunctor ι).mapDerivedCategory.obj E)) (j : ℤ) (v : V) :
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).mapDerivedCategory.obj E)) (j : ℤ) (v : V) :
     DerivedFibreBetti.derivedFiberBetti V
-        ((Scheme.Modules.restrictFunctor ι).mapDerivedCategory.obj E) hEV j v =
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).mapDerivedCategory.obj E) hEV j v =
       DerivedFibreBetti.derivedFiberBetti Y E hE j (ι.base v) := by
   have h := congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback ι E hE j) v
   rw [Function.comp_apply] at h
@@ -123,22 +125,22 @@ end Betti
 
 section Hypothesis
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The hypothesis on the fibres: every point of `S` lies under a field-valued point at which the
 fibre `Y = X ×_S Spec K` has `K = H⁰(Y, 𝒪_Y)`. -/
 def HasFieldGlobalFunctionsFibres : Prop :=
-  ∀ s : S, ∃ (K : Type u) (_ : Field K) (p : Spec (.of K) ⟶ S) (Y : Scheme.{u}) (a : Y ⟶ X)
-    (g : Y ⟶ Spec (.of K)) (_ : IsPullback a g f p) (pt : Spec (.of K)),
+  ∀ s : S, ∃ (K : Type u) (_ : Field K) (p : AlgebraicGeometry.Spec (.of K) ⟶ S) (Y : AlgebraicGeometry.Scheme.{u}) (a : Y ⟶ X)
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (_ : IsPullback a g f p) (pt : AlgebraicGeometry.Spec (.of K)),
       p.base pt = s ∧ Function.Bijective g.appTop
 
 end Hypothesis
 
 section Rank
 
-attribute [local instance 5000] Scheme.Modules.instAbelian
+attribute [local instance 5000] AlgebraicGeometry.Scheme.Modules.instAbelian
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Flat f] (hf : FinitePresentation f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] (hf : FinitePresentation f)
 
 include hf
 
@@ -148,7 +150,7 @@ theorem bijective_fiber_appTop_of_hasFieldGlobalFunctionsFibres
     Function.Bijective (f.fiberToSpecResidueField s).appTop := by
   obtain ⟨K, _, p, Y, a, g, hsq, pt, hpt, hb⟩ := hΓ s
   obtain ⟨pt', hpt'⟩ : ∃ pt', (S.fromSpecResidueField s).base pt' = s :=
-    ⟨IsLocalRing.closedPoint (S.residueField s), Scheme.fromSpecResidueField_apply _ _⟩
+    ⟨IsLocalRing.closedPoint (S.residueField s), AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _⟩
   have h₁ := bijective_appTop_iff_derivedFiberBetti_zero_eq_one f hf K p a g hsq pt
   have h₂ := bijective_appTop_iff_derivedFiberBetti_zero_eq_one f hf _ _ _ _
     (isPullback_fiberι_fiberToSpecResidueField f s) pt'
@@ -160,15 +162,15 @@ theorem bijective_fiber_appTop_of_hasFieldGlobalFunctionsFibres
 /-- **The derived-fibre Betti numbers of `Rf_*𝒪_X` in positive degrees** at a field-valued point
 whose fibre is a curve: the genus in degree one and zero above (Stacks 0B91 and 02UZ). -/
 theorem derivedFiberBetti_unit_of_isPullback_of_one_le (K : Type u) [Field K]
-    (p : Spec (.of K) ⟶ S) {Y : Scheme.{u}} (a : Y ⟶ X) (g : Y ⟶ Spec (.of K))
-    (hsq : IsPullback a g f p) (pt : Spec (.of K)) (hdim : topologicalKrullDim Y ≤ 1) (n : ℕ)
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ S) {Y : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (hsq : IsPullback a g f p) (pt : AlgebraicGeometry.Spec (.of K)) (hdim : topologicalKrullDim Y ≤ 1) (n : ℕ)
     (hn : 1 ≤ n) :
     DerivedFibreBetti.derivedFiberBetti S
         (derivedPushforwardModule f (SheafOfModules.unit X.ringCatSheaf))
         (isPseudoCoherent_derivedPushforwardModule_unit f hf) n (p.base pt) =
       if n = 1 then genus g else 0 := by
   rw [derivedFiberBetti_eq_finrank_cohomologyOverField f hf K p a g hsq pt n]
-  have hgp : IsProper g := MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
+  have hgp : AlgebraicGeometry.IsProper g := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq inferInstance
   split_ifs with h1
   · subst h1
     exact ((structureSheafCohomologyIsoCohomologyOverField K g 1).toLinearEquiv.finrank_eq).symm
@@ -183,16 +185,16 @@ parts (2) and (3), with the rank). Let `f` be proper, flat and of finite present
 then the image of `p` has an open neighbourhood on which `R¹f_*𝒪_X` is finite locally free of rank
 the genus of `Y`. -/
 theorem exists_isFiniteLocallyFreeOfRank_restrict_rightDerived_one
-    (hΓ : HasFieldGlobalFunctionsFibres f) (K : Type u) [Field K] (p : Spec (.of K) ⟶ S)
-    {Y : Scheme.{u}} (a : Y ⟶ X) (g : Y ⟶ Spec (.of K)) (hsq : IsPullback a g f p)
-    (pt : Spec (.of K)) (hdim : topologicalKrullDim Y ≤ 1) :
+    (hΓ : HasFieldGlobalFunctionsFibres f) (K : Type u) [Field K] (p : AlgebraicGeometry.Spec (.of K) ⟶ S)
+    {Y : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (hsq : IsPullback a g f p)
+    (pt : AlgebraicGeometry.Spec (.of K)) (hdim : topologicalKrullDim Y ≤ 1) :
     ∃ (W : S.Opens) (_ : p.base pt ∈ W),
-      Scheme.Modules.IsFiniteLocallyFreeOfRank ((((Scheme.Modules.pushforward f).rightDerived 1).obj
+      Scheme.Modules.IsFiniteLocallyFreeOfRank ((((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj
           (SheafOfModules.unit X.ringCatSheaf)).restrict W.ι) (genus g) := by
-  have hfib : ∀ s : S, Function.Bijective ((Scheme.ΓSpecIso (S.residueField s)).inv ≫
+  have hfib : ∀ s : S, Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).inv ≫
       (f.fiberToSpecResidueField s).appTop) := fun s =>
     (bijective_fiber_appTop_of_hasFieldGlobalFunctionsFibres f hf hΓ s).comp
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (S.residueField s)).inv)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).inv)
   obtain ⟨-, hsplit⟩ :=
     Stacks.AlgebraicGeometry.ProperFlatStructureSheafSplitting.properFlat_structureSheaf_splitting
       f hf hfib
@@ -200,7 +202,7 @@ theorem exists_isFiniteLocallyFreeOfRank_restrict_rightDerived_one
   have := hι
   set E := derivedPushforwardModule f (SheafOfModules.unit X.ringCatSheaf)
   have hE := isPseudoCoherent_derivedPushforwardModule_unit f hf
-  set EV := (Scheme.Modules.restrictFunctor ι).mapDerivedCategory.obj E
+  set EV := (AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).mapDerivedCategory.obj E
   have hEV : RingedSpace.IsPseudoCoherent (X := V.toRingedSpace) EV :=
     RingedSpace.IsPseudoCoherent.of_iso.{u, u + 1}
       (DerivedFibreBetti.isPseudoCoherent_derivedPullback ι E hE)
@@ -214,27 +216,27 @@ theorem exists_isFiniteLocallyFreeOfRank_restrict_rightDerived_one
     rw [DerivedFibreBetti.derivedFiberBetti_congr V hEV
       (RingedSpace.IsPseudoCoherent.of_iso.{u, u + 1} hEV e) e]
     unfold DerivedFibreBetti.derivedFiberBetti
-    have hz : IsZero ((DerivedCategory.homologyFunctor (Spec (V.residueField v)).Modules n).obj
+    have hz : IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (V.residueField v)).Modules n).obj
         ((derivedPullback (V.fromSpecResidueField v).toLRSHom.toShHom).obj
-          ((DerivedCategory.singleFunctor V.Modules 0).obj V.unitModule))) :=
+          ((DerivedCategory.singleFunctor V.Modules 0).obj (AlgebraicGeometry.Scheme.unitModule V)))) :=
       isZero_homology_derivedPullback_singleFunctor_unit (Y := V) v n (by omega)
-    let L : DerivedCategory V.Modules ⥤ DerivedCategory (Spec (V.residueField v)).Modules :=
+    let L : DerivedCategory V.Modules ⥤ DerivedCategory (AlgebraicGeometry.Spec (V.residueField v)).Modules :=
       derivedPullback (V.fromSpecResidueField v).toLRSHom.toShHom
     let : L.CommShift ℤ := Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_commShift
       (V.fromSpecResidueField v).toLRSHom.toShHom
     have : L.IsTriangulated :=
       Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_isTriangulated
         (V.fromSpecResidueField v).toLRSHom.toShHom
-    let H := DerivedCategory.homologyFunctor (Spec (V.residueField v)).Modules n
-    have : PreservesBinaryBiproduct ((DerivedCategory.singleFunctor V.Modules 0).obj V.unitModule)
+    let H := DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (V.residueField v)).Modules n
+    have : PreservesBinaryBiproduct ((DerivedCategory.singleFunctor V.Modules 0).obj (AlgebraicGeometry.Scheme.unitModule V))
         P L := preservesBinaryBiproduct_of_preservesBiproduct L _ _
     have : PreservesBinaryBiproduct
-        (L.obj ((DerivedCategory.singleFunctor V.Modules 0).obj V.unitModule)) (L.obj P) H :=
+        (L.obj ((DerivedCategory.singleFunctor V.Modules 0).obj (AlgebraicGeometry.Scheme.unitModule V))) (L.obj P) H :=
       preservesBinaryBiproduct_of_preservesBiproduct H _ _
     let i := H.mapIso
-        (L.mapBiprod ((DerivedCategory.singleFunctor V.Modules 0).obj V.unitModule) P) ≪≫
+        (L.mapBiprod ((DerivedCategory.singleFunctor V.Modules 0).obj (AlgebraicGeometry.Scheme.unitModule V)) P) ≪≫
       obj_biprod_iso_of_isZero H _ _ hz
-    exact ((moduleSpecΓFunctor (R := V.residueField v)).mapIso i).toLinearEquiv.finrank_eq.symm
+    exact ((AlgebraicGeometry.moduleSpecΓFunctor (R := V.residueField v)).mapIso i).toLinearEquiv.finrank_eq.symm
   set g₀ := genus g
   have hβ : ∀ j : ℤ,
       DerivedFibreBetti.derivedFiberBetti V P hPpc j v₀ = if j = 1 then g₀ else 0 := by
@@ -253,48 +255,48 @@ theorem exists_isFiniteLocallyFreeOfRank_restrict_rightDerived_one
     (Scheme.Modules.mem_singleDegreeRankOpen_iff P 1 g₀ hPperf v₀).2 hβ
   set W' := Scheme.Modules.singleDegreeRankOpen P 1 g₀
   have hW' := (Scheme.Modules.isSingleDegreeRank_singleDegreeRankOpen P 1 g₀).2
-  set R1 := ((Scheme.Modules.pushforward f).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf)
+  set R1 := ((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf)
   have hz1 : IsZero ((DerivedCategory.homologyFunctor V.Modules 1).obj
-      ((DerivedCategory.singleFunctor V.Modules 0).obj V.unitModule)) :=
+      ((DerivedCategory.singleFunctor V.Modules 0).obj (AlgebraicGeometry.Scheme.unitModule V))) :=
     Scheme.Modules.isZero_homologyFunctor_singleFunctor_obj _ (by decide)
   have : (DerivedCategory.homologyFunctor V.Modules 1).Additive := inferInstance
-  have : PreservesBinaryBiproduct ((DerivedCategory.singleFunctor V.Modules 0).obj V.unitModule)
+  have : PreservesBinaryBiproduct ((DerivedCategory.singleFunctor V.Modules 0).obj (AlgebraicGeometry.Scheme.unitModule V))
       P (DerivedCategory.homologyFunctor V.Modules 1) :=
     preservesBinaryBiproduct_of_preservesBiproduct _ _ _
-  let i1 : (Scheme.Modules.restrictFunctor ι).obj R1 ≅
+  let i1 : (AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj R1 ≅
       (DerivedCategory.homologyFunctor V.Modules 1).obj P :=
-    (Scheme.Modules.restrictFunctor ι).mapIso
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).mapIso
         (homologyDerivedPushforwardModuleIso f (SheafOfModules.unit X.ringCatSheaf) 1).symm ≪≫
       ((Scheme.Modules.homologyFunctor_mapDerivedCategory_restrictFunctor_iso ι 1).app E).symm ≪≫
       (DerivedCategory.homologyFunctor V.Modules 1).mapIso e ≪≫
       obj_biprod_iso_of_isZero _ _ _ hz1
   have hr : Scheme.Modules.IsFiniteLocallyFreeOfRank
-      ((Scheme.Modules.restrictFunctor (W'.ι ≫ ι)).obj R1) g₀ :=
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (W'.ι ≫ ι)).obj R1) g₀ :=
     ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ g₀).2 hW').of_iso
-      ((Scheme.Modules.restrictFunctor W'.ι).mapIso i1.symm ≪≫
-        ((Scheme.Modules.restrictFunctorComp W'.ι ι).app R1).symm)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W'.ι).mapIso i1.symm ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp W'.ι ι).app R1).symm)
   have hrange : Set.range (ι ''ᵁ W').ι = Set.range (W'.ι ≫ ι) := by simp [Set.range_comp]
   let φ : (ι ''ᵁ W').toScheme ≅ W'.toScheme :=
-    IsOpenImmersion.isoOfRangeEq (ι ''ᵁ W').ι (W'.ι ≫ ι) hrange
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (ι ''ᵁ W').ι (W'.ι ≫ ι) hrange
   exact ⟨ι ''ᵁ W', ⟨v₀, hv₀mem, hv₀⟩, (hr.restrict φ.hom).of_iso
-    (((Scheme.Modules.restrictFunctorCongr
-        (IsOpenImmersion.isoOfRangeEq_hom_fac (ι ''ᵁ W').ι (W'.ι ≫ ι) hrange)).app R1).symm ≪≫
-      (Scheme.Modules.restrictFunctorComp φ.hom (W'.ι ≫ ι)).app R1).symm⟩
+    (((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr
+        (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac (ι ''ᵁ W').ι (W'.ι ≫ ι) hrange)).app R1).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp φ.hom (W'.ι ≫ ι)).app R1).symm⟩
 
 /-- **`R¹f_*𝒪_X` is finite locally free of rank `r` when the fibres have genus `r`.** If every
 point lies under a field-valued point whose fibre is a curve with `H⁰` the field and of genus `r`,
 then `R¹f_*𝒪_X` is finite locally free of rank `r`. -/
 theorem isFiniteLocallyFreeOfRank_rightDerived_one_of_forall_genus_eq (r : ℕ)
-    (hC : ∀ s : S, ∃ (K : Type u) (_ : Field K) (p : Spec (.of K) ⟶ S) (Y : Scheme.{u})
-      (a : Y ⟶ X) (g : Y ⟶ Spec (.of K)) (_ : IsPullback a g f p) (pt : Spec (.of K)),
+    (hC : ∀ s : S, ∃ (K : Type u) (_ : Field K) (p : AlgebraicGeometry.Spec (.of K) ⟶ S) (Y : AlgebraicGeometry.Scheme.{u})
+      (a : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (_ : IsPullback a g f p) (pt : AlgebraicGeometry.Spec (.of K)),
         p.base pt = s ∧ topologicalKrullDim Y ≤ 1 ∧ Function.Bijective g.appTop ∧ genus g = r) :
-    Scheme.Modules.IsFiniteLocallyFreeOfRank (((Scheme.Modules.pushforward f).rightDerived 1).obj
+    Scheme.Modules.IsFiniteLocallyFreeOfRank (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)) r := by
   have hΓ : HasFieldGlobalFunctionsFibres f := fun s => by
     obtain ⟨K, _, p, Y, a, g, hsq, pt, hpt, -, hb, -⟩ := hC s
     exact ⟨K, inferInstance, p, Y, a, g, hsq, pt, hpt, hb⟩
   have hW : ∀ s : S, ∃ (W : S.Opens) (_ : s ∈ W), Scheme.Modules.IsFiniteLocallyFreeOfRank
-      ((((Scheme.Modules.pushforward f).rightDerived 1).obj
+      ((((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf)).restrict W.ι) r := fun s => by
     obtain ⟨K, _, p, Y, a, g, hsq, pt, hpt, hd, -, hg⟩ := hC s
     obtain ⟨W, hsW, hr⟩ :=
@@ -309,9 +311,9 @@ then every fibre at a field-valued point which is a curve has genus `r`. -/
 theorem genus_eq_of_isFiniteLocallyFreeOfRank_rightDerived_one
     (hΓ : HasFieldGlobalFunctionsFibres f) {r : ℕ}
     (hR : Scheme.Modules.IsFiniteLocallyFreeOfRank
-      (((Scheme.Modules.pushforward f).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf)) r)
-    (K : Type u) [Field K] (p : Spec (.of K) ⟶ S) {Y : Scheme.{u}} (a : Y ⟶ X)
-    (g : Y ⟶ Spec (.of K)) (hsq : IsPullback a g f p) (pt : Spec (.of K))
+      (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf)) r)
+    (K : Type u) [Field K] (p : AlgebraicGeometry.Spec (.of K) ⟶ S) {Y : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ X)
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (hsq : IsPullback a g f p) (pt : AlgebraicGeometry.Spec (.of K))
     (hdim : topologicalKrullDim Y ≤ 1) : genus g = r := by
   obtain ⟨W, hW, hr⟩ :=
     exists_isFiniteLocallyFreeOfRank_restrict_rightDerived_one f hf hΓ K p a g hsq pt hdim
@@ -325,3 +327,4 @@ end Rank
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

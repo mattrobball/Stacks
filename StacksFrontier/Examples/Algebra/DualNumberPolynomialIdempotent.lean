@@ -54,7 +54,7 @@ computation for the regular module is a computation with dual numbers over `k[x]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGradedModule
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.DifferentialGradedModule
 
 namespace Stacks.Examples
 
@@ -108,7 +108,7 @@ def regularLeftMul {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (p c : 
 `d y = c² - c`**, the homotopy being multiplication by `y`: indeed
 `d (y a) + y (d a) = (c² - c) a = c (c a) - c a`. -/
 def regularLeftMulHomotopy {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (c : S) :
-    Homotopy (regularLeftMul (R := R) (c ^ 2 - c) c ≫ regularLeftMul (R := R) (c ^ 2 - c) c)
+    DifferentialGradedModule.Homotopy (regularLeftMul (R := R) (c ^ 2 - c) c ≫ regularLeftMul (R := R) (c ^ 2 - c) c)
       (regularLeftMul (R := R) (c ^ 2 - c) c) where
   toLinearMap := dualNumberLeftMulEps S
   map_grading := by
@@ -150,12 +150,12 @@ theorem exists_isCompactObject_retract_charTwoRegularModule :
     ∃ (E : derivedCategory charTwoDualNumberDGAlgebra)
       (i : E ⟶ (toDerivedCategory charTwoDualNumberDGAlgebra).obj charTwoRegularModule)
       (r : (toDerivedCategory charTwoDualNumberDGAlgebra).obj charTwoRegularModule ⟶ E),
-      IsCompactObject.{0} E ∧ i ≫ r = 𝟙 E ∧
+      CategoryTheory.IsCompactObject.{0} E ∧ i ≫ r = 𝟙 E ∧
         r ≫ i = (toDerivedCategory charTwoDualNumberDGAlgebra).map
           (regularLeftMul _ Polynomial.X) := by
-  have hidem : IsIdempotentComplete (HomotopyCategory.{0, 0, 0} charTwoDualNumberDGAlgebra) :=
-    (Pretriangulated.isIdempotentComplete_of_hasCountableProducts_or_coproducts
-      (HomotopyCategory.{0, 0, 0} charTwoDualNumberDGAlgebra)).1
+  have hidem : IsIdempotentComplete (DifferentialGradedModule.HomotopyCategory.{0, 0, 0} charTwoDualNumberDGAlgebra) :=
+    (CategoryTheory.Pretriangulated.isIdempotentComplete_of_hasCountableProducts_or_coproducts
+      (DifferentialGradedModule.HomotopyCategory.{0, 0, 0} charTwoDualNumberDGAlgebra)).1
   obtain ⟨Y, i, r, hir, hri⟩ := hidem.idempotents_split
     ((toHomotopyCategory charTwoDualNumberDGAlgebra).obj charTwoRegularModule)
     ((toHomotopyCategory charTwoDualNumberDGAlgebra).map (regularLeftMul _ Polynomial.X))
@@ -167,7 +167,7 @@ theorem exists_isCompactObject_retract_charTwoRegularModule :
   refine ⟨(quasiIsomorphisms charTwoDualNumberDGAlgebra).Q.obj Y,
     (quasiIsomorphisms charTwoDualNumberDGAlgebra).Q.map i,
     (quasiIsomorphisms charTwoDualNumberDGAlgebra).Q.map r,
-    isCompactObject_of_retract (isCompactObject_q_regularModule charTwoDualNumberDGAlgebra) _ _ h,
+    CategoryTheory.isCompactObject_of_retract (isCompactObject_q_regularModule charTwoDualNumberDGAlgebra) _ _ h,
     h, ?_⟩
   rw [← CategoryTheory.Functor.map_comp, hri]
   rfl

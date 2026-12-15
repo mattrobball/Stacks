@@ -363,10 +363,11 @@ map, which is `Dualizing.lmul'_comp_includeLeftRingHom`.
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -461,7 +462,7 @@ theorem nonempty_restrictScalars_includeLeft_tensor_diagonalObject_iso (R A : Ty
   set Δ : A ⊗[R] A →+* A :=
     (Algebra.TensorProduct.lmul' R : A ⊗[R] A →ₐ[R] A).toRingHom with hΔ
   -- the base change of `P` along the left coprojection is K-flat over `A ⊗[R] A`
-  have hEP : ((CochainComplex.extendScalars p₁).obj P).KFlat := kFlat_baseChange p₁ P hP
+  have hEP : (CochainComplex.KFlat ((CochainComplex.extendScalars p₁).obj P)) := kFlat_baseChange p₁ P hP
   -- it computes the derived base change
   let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} p₁
   have hcomp : IsIso (D.comparison.app P) := D.comparison_isIso_of_kFlat P hP
@@ -686,3 +687,4 @@ end
 end Dualizing
 
 end
+end Stacks

@@ -43,7 +43,8 @@ the module is not used.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Limits
 
 universe u
 
@@ -146,7 +147,7 @@ private lemma radical_map_eq_of_radical_eq {R S : Type*} [CommRing R] [CommRing 
   exact le_antisymm (Ideal.radical_mono (Ideal.map_mono Ideal.le_radical))
     (by simpa using Ideal.radical_mono (Ideal.map_radical_le f))
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- **Stacks Project, Tag 05F0.** A point which is generic in its fibre and at which a
 morphism is flat is weakly associated to the pullback of a module whenever
 its image is weakly associated to the original module. -/
@@ -204,3 +205,4 @@ theorem isWeaklyAssociatedPoint_pullback_of_isGenericPoint_fiber
     (weaklyAssociated_maximalIdeal_iff_exists_radical_eq (S := B) (N := N)).mpr ⟨n, hrad⟩
 
 end AlgebraicGeometry
+end Stacks

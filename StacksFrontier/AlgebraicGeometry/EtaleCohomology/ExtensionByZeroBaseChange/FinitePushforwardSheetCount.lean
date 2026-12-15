@@ -12,9 +12,10 @@ public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.FiniteLocallyCons
 comes from `IsSplitOver.natCard_I_eq`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -37,7 +38,7 @@ public theorem exists_smallEtaleArrows_cover_natCard
         (∀ z : ((smallEtaleBaseChange B U.obj.hom).obj Q).obj.left.obj,
             ∃ i, z ∈ Set.range (B.inclusion.map
               (smallEtaleLiftGraph B X hX U Q (φ i)).hom.left)) ∧
-        Pairwise (fun i j => smallEtaleArrowsDisjoint B X hX U Q (φ i) (φ j)) ∧
+        _root_.Pairwise (fun i j => smallEtaleArrowsDisjoint B X hX U Q (φ i) (φ j)) ∧
         ∀ d : ℕ, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (B.inclusion.map U.obj.hom) d →
           Nat.card ι = d := by
   classical
@@ -110,3 +111,4 @@ public theorem exists_smallEtaleArrows_cover_natCard
 end AlgebraicGeometry
 
 end
+end Stacks

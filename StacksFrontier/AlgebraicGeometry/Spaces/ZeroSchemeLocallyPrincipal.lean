@@ -40,12 +40,13 @@ ideal sheaf that generates it. Every object of the small étale site is covered 
 * [Stacks Project, Tag 0846](https://stacks.math.columbia.edu/tag/0846)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -311,7 +312,7 @@ theorem isLocallyPrincipal_zeroScheme
     change J.obj (op W) = Ideal.span {coeff i W g}
     have hJW : J.obj (op W) = definingIdealAt B S hS X Z (op W) :=
       definingIdealSheaf_obj B S hS X Z (op W)
-    let eW := (SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf E.O).over (V i))
+    let eW := (_root_.SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf E.O).over (V i))
       (op (Over.mk g))).mapIso (hIso i)
     let eR : L.val.obj (op W) ≃ₗ[(Stacks.SheafOfModules.Tensor.ringSheaf E.O).obj.obj (op W)]
         (Stacks.SheafOfModules.Tensor.ringSheaf E.O).obj.obj (op W) :=
@@ -390,3 +391,4 @@ theorem isLocallyPrincipal_zeroScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

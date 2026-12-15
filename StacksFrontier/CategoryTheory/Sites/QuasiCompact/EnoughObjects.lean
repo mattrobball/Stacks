@@ -76,9 +76,9 @@ is a covering family by objects with any weaker property.
 `PresheafOfModules.isIso_sheafification_map_of_isIso_evaluation` both appeal to this in their
 docstrings, to know that taking the object property to be exactly the locus of a condition is no
 weaker than taking an arbitrary property contained in it. -/
-theorem HasEnoughObjects.mono {J : GrothendieckTopology C} {P Q : ObjectProperty C}
-    (h : J.HasEnoughObjects P) (hPQ : ∀ U : C, P U → Q U) :
-    J.HasEnoughObjects Q := fun U => by
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.HasEnoughObjects.mono {J : GrothendieckTopology C} {P Q : ObjectProperty C}
+    (h : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughObjects J P)) (hPQ : ∀ U : C, P U → Q U) :
+    (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughObjects J Q) := fun U => by
   obtain ⟨I, Ui, f, hf, hP⟩ := h U
   exact ⟨I, Ui, f, hf, fun i => hPQ _ (hP i)⟩
 
@@ -95,11 +95,11 @@ with the same collection of sources. This is the converse of
 Smallness of `C` is not a convenience: the hypothesis gives a covering family whose index may
 be larger than `Type v`, and over a site with more arrows than `Type v` has elements there is
 in general no `Type v`-indexed family generating a covering sieve. -/
-theorem hasEnoughObjects_of_exists_preZeroHypercover [Small.{v} C]
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.hasEnoughObjects_of_exists_preZeroHypercover [Small.{v} C]
     (J : GrothendieckTopology C) (P : ObjectProperty C)
     (h : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{w} U,
       𝒰.sieve₀ ∈ J U ∧ ∀ i, P (𝒰.X i)) :
-    J.HasEnoughObjects P := by
+    (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughObjects J P) := by
   intro U
   obtain ⟨𝒰, hmem, hP⟩ := h U
   -- The arrows of the covering family, as a subtype of `Σ V : C, V ⟶ U`, which is `v`-small.
@@ -130,8 +130,8 @@ then the site has enough objects with the property of being distinguished — th
 condition that the consumers of Stacks 0BKZ take as a hypothesis. -/
 theorem topology_hasEnoughObjects {S : QuasiCompactObjectsSituation C}
     (hS : S.HasEnoughObjects) :
-    S.topology.HasEnoughObjects (fun U => U ∈ S.objects) :=
-  S.topology.hasEnoughObjects_of_exists_preZeroHypercover _ hS
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects S.topology (fun U => U ∈ S.objects)) :=
+  (CategoryTheory.GrothendieckTopology.hasEnoughObjects_of_exists_preZeroHypercover S.topology _ hS)
 
 end Stacks.Sites.QuasiCompactObjectsSituation
 

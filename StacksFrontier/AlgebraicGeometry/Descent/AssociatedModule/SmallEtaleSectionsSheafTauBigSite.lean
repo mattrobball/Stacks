@@ -157,15 +157,17 @@ part (1) of the source is
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 universe v v₁ v₂ v₃ u₁ u₂ u₃ w
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-- **The underlying presheaf of a pushforward is the restriction of the underlying presheaf.**
 So a morphism of presheaves of abelian groups into the restriction along `F` of the presheaf
@@ -235,8 +237,9 @@ end Comp
 end PresheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
   (𝓖 : SheafOfModules.{u} (SmallEtale.structureSheaf B.toBigEtaleSite S hS))
 
 /-- Base change along a morphism to the base object of the big fppf category over `S` is
@@ -1164,3 +1167,4 @@ public noncomputable def baseSmallEtaleIsoSectionsFppf :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

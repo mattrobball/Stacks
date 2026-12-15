@@ -58,6 +58,7 @@ below where a rewrite is replaced by a term-mode step.
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits DirectSum
@@ -65,6 +66,7 @@ open CategoryTheory CategoryTheory.Limits DirectSum
 universe w t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -91,10 +93,10 @@ equality of degrees, stated for the degree family of the underlying graded modul
 theorem dgD_castHom {D : DifferentialGradedAlgebra.{t, a} R}
     (M : DifferentialGradedModule.{t, a, m} D) {k k' : ℤ} (h : k = k') (h' : k + 1 = k' + 1)
     (U : Cᵒᵖ) (z : ((GradedModule.ofDifferentialGraded M).piece k).val.obj U) :
-    homSections (M.complex.d k' (k' + 1)) U
+    Root.SheafOfModules.homSections (M.complex.d k' (k' + 1)) U
         (castHom (GradedModule.ofDifferentialGraded M).piece h U z) =
       castHom (GradedModule.ofDifferentialGraded M).piece h' U
-        (homSections (M.complex.d k (k + 1)) U z) := by
+        (Root.SheafOfModules.homSections (M.complex.d k (k + 1)) U z) := by
   subst h
   exact (eq_of_heq
     (heq_castHom (GradedModule.ofDifferentialGraded M).piece h' U _)).symm
@@ -106,15 +108,15 @@ theorem leibniz_ofDifferentialGraded {D : DifferentialGradedAlgebra.{t, a} R}
     (M : DifferentialGradedModule.{t, a, m} D) (n i : ℤ) (U : Cᵒᵖ)
     (x : ((GradedModule.ofDifferentialGraded M).piece n).val.obj U)
     (y : (D.toGradedAlgebra.piece i).val.obj U) :
-    homSections (M.complex.d (n + i) (n + i + 1)) U
+    Root.SheafOfModules.homSections (M.complex.d (n + i) (n + i + 1)) U
         ((GradedModule.ofDifferentialGraded M).smul n i U x y) =
       castHom (GradedModule.ofDifferentialGraded M).piece (add_right_comm n 1 i) U
           ((GradedModule.ofDifferentialGraded M).smul (n + 1) i U
-            (homSections (M.complex.d n (n + 1)) U x) y)
+            (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U x) y)
         + (Int.negOnePow n : ℤ) •
             castHom (GradedModule.ofDifferentialGraded M).piece (add_assoc n i 1).symm U
               ((GradedModule.ofDifferentialGraded M).smul n (i + 1) U x
-                (homSections (D.complex.d i (i + 1)) U y)) := by
+                (Root.SheafOfModules.homSections (D.complex.d i (i + 1)) U y)) := by
   simp only [castHom_apply]
   exact M.leibniz n i U x y
 
@@ -146,7 +148,7 @@ theorem dgHom_ext_generator {u v : freeDGModule S D ⟶ M}
         (f₂ := GradedModule.ofDifferentialGradedMap v) h)
 
 variable (hg : ∀ (n : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s n),
-  homSections (M.complex.d n (n + 1)) U (g.app n U s hs) = 0)
+  Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U (g.app n U s hs) = 0)
 include hg
 
 omit [HasWeakSheafify J AddCommGrpCat.{max w a}]
@@ -157,12 +159,12 @@ whose first term vanishes because that generator goes to a closed section. -/
 theorem liftAdd_dPres (n : ℤ) (U : Cᵒᵖ) (ζ : freeSections D.toGradedAlgebra S n U) :
     liftAdd D.toGradedAlgebra S (GradedModule.ofDifferentialGraded M) g (n + 1) U
         (dPres S D n U ζ) =
-      homSections (M.complex.d n (n + 1)) U
+      Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U
         (liftAdd D.toGradedAlgebra S (GradedModule.ofDifferentialGraded M) g n U ζ) := by
   induction ζ using _root_.DirectSum.induction_on with
   | zero =>
     simp only [map_zero]
-    exact (map_zero (homSections (M.complex.d n (n + 1)) U)).symm
+    exact (map_zero (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U)).symm
   | of p x =>
     obtain ⟨j, s, hs⟩ := p
     change liftAdd D.toGradedAlgebra S (GradedModule.ofDifferentialGraded M) g (n + 1) U
@@ -174,7 +176,7 @@ theorem liftAdd_dPres (n : ℤ) (U : Cᵒᵖ) (ζ : freeSections D.toGradedAlgeb
       AddMonoidHom.map_zsmul, Cofree.castHom_castHom]
   | add ζ ζ' hζ hζ' =>
     simp only [map_add, hζ, hζ']
-    exact (map_add (homSections (M.complex.d n (n + 1)) U) _ _).symm
+    exact (map_add (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U) _ _).symm
 
 /-- **The lift of a closed family of generators commutes with the differentials.** This is
 `SheafOfModules.liftAdd_dPres` transported to the sheafification, where both sides are determined
@@ -235,3 +237,4 @@ end Lift
 end SheafOfModules
 
 end
+end Stacks

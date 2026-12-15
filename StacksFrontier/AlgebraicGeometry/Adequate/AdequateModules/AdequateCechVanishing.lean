@@ -81,7 +81,7 @@ universe u m u₁ v₁ u₂ v₂
 attribute [local implicit_reducible] ModuleCat.restrictScalars
   AlgebraicTopology.alternatingCofaceMapComplex
   AlgebraicTopology.AlternatingCofaceMapComplex.obj
-  AlgebraicTopology.algebraMapArrow
+  Stacks.AlgebraicTopology.algebraMapArrow
   CategoryTheory.Arrow.cechConerve
   CategoryTheory.cechNerveTerminalFrom
   CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
@@ -216,21 +216,21 @@ private noncomputable def adequateFlatDiagramIso
   exact (extensionToValue_naturality P hR F (K.map f) x).symm
 
 private noncomputable def affineFlatDiagramIso
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : IsAdequate B F)
     (R : CommRingCat.{u}) (g : Spec R ⟶ S)
-    (hR : schemeSizeBelow B.cutoff (Spec R))
+    (hR : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec R))
     {J : Type*} [Category J]
-    (K : J ⥤ AdequateFunctor.AlgebrasInSite R (schemeSizeBelow B.cutoff))
+    (K : J ⥤ AdequateFunctor.AlgebrasInSite R (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     [∀ j, Module.Flat R (K.obj j).obj] :
-    K ⋙ AdequateFunctor.siteAlgebraInclusion R (schemeSizeBelow B.cutoff) ⋙
+    K ⋙ AdequateFunctor.siteAlgebraInclusion R (AlgebraicGeometry.schemeSizeBelow B.cutoff) ⋙
         AlgebraicTopology.tensorModuleFunctor R
           ((affineSectionFunctor B F R g).obj
-            (op (op (baseAlgebra (schemeSizeBelow B.cutoff) hR)))) ⋙
+            (op (op (baseAlgebra (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR)))) ⋙
           forget₂ (ModuleCat R) AddCommGrpCat ≅
       (K.op ⋙ affineSpecOver B R g).rightOp ⋙ F.val.presheaf :=
-  adequateFlatDiagramIso.{u, m} (schemeSizeBelow B.cutoff) hR
+  adequateFlatDiagramIso.{u, m} (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR
     (affineSectionFunctor B F R g)
     (isAdequate_affineSectionFunctor.{u, m} B F hF R g hR) K
 
@@ -456,18 +456,18 @@ private lemma isZero_amitsurNerveAddCommGrpHomology
 open scoped MonoidalCategory
 
 private lemma flatBoundedProducts (R : CommRingCat.{u}) (κ : Cardinal.{u})
-    (hR : (Spec R).size < κ) :
+    (hR : (AlgebraicGeometry.Scheme.size (Spec R)) < κ) :
     (show ObjectProperty (CommAlgCat R)ᵒᵖ from fun A =>
-      (Spec (CommRingCat.of A.unop)).size < κ ∧
+      (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A.unop))) < κ ∧
         Module.Flat R A.unop).IsClosedUnderFiniteProducts := by
   let P : ObjectProperty (CommAlgCat R)ᵒᵖ := fun A =>
-    (Spec (CommRingCat.of A.unop)).size < κ ∧ Module.Flat R A.unop
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A.unop))) < κ ∧ Module.Flat R A.unop
   let : P.IsClosedUnderIsomorphisms := ⟨by
     intro X Y e hX
     have e' := CommAlgCat.algEquivOfIso e.unop
     refine ⟨?_, ?_⟩
     · exact lt_of_eq_of_lt
-        (Scheme.size_congr (Scheme.Spec.mapIso
+        (AlgebraicGeometry.Scheme.size_congr (Scheme.Spec.mapIso
           ((forget₂ (CommAlgCat R) CommRingCat).mapIso e.unop).op).symm) hX.1
     · let := hX.2
       exact Module.Flat.of_linearEquiv e'.toLinearEquiv⟩
@@ -493,40 +493,40 @@ private lemma flatBoundedProducts (R : CommRingCat.{u}) (κ : Cardinal.{u})
         limit.isoLimitCone ⟨_, CartesianMonoidalCategory.tensorProductIsBinaryProduct X Y⟩
     apply P.prop_of_iso e.symm
     refine ⟨?_, ?_⟩
-    · exact lt_of_eq_of_lt (Scheme.size_congr (pullbackSpecIso R X.unop Y.unop)).symm
-        (Scheme.size_pullback_lt _ _ hX.1 hY.1)
+    · exact lt_of_eq_of_lt (AlgebraicGeometry.Scheme.size_congr (pullbackSpecIso R X.unop Y.unop)).symm
+        (AlgebraicGeometry.Scheme.size_pullback_lt _ _ hX.1 hY.1)
     · change Module.Flat R (X.unop ⊗[R] Y.unop)
       infer_instance
   exact ObjectProperty.IsClosedUnderFiniteProducts.mk'
 
 private lemma algebraNerveFlatBounded (R : CommRingCat.{u}) (κ : Cardinal.{u})
-    (hR : (Spec R).size < κ) (A : CommAlgCat R)
-    (hA : (Spec (CommRingCat.of A)).size < κ) [Module.Flat R A]
+    (hR : (AlgebraicGeometry.Scheme.size (Spec R)) < κ) (A : CommAlgCat R)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ) [Module.Flat R A]
     (n : SimplexCategory) :
-    (Spec (CommRingCat.of ((cechNerveTerminalFrom (op A)).unop.obj n))).size < κ ∧
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of ((cechNerveTerminalFrom (op A)).unop.obj n)))) < κ ∧
       Module.Flat R ((cechNerveTerminalFrom (op A)).unop.obj n) := by
   let P : ObjectProperty (CommAlgCat R)ᵒᵖ := fun T =>
-    (Spec (CommRingCat.of T.unop)).size < κ ∧ Module.Flat R T.unop
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of T.unop))) < κ ∧ Module.Flat R T.unop
   let : P.IsClosedUnderFiniteProducts := flatBoundedProducts R κ hR
   exact P.prop_product (fun _ => ⟨hA, inferInstance⟩)
 
 private noncomputable def boundedAlgebraNerve
-    (R : CommRingCat.{u}) (κ : Cardinal.{u}) (hR : (Spec R).size < κ)
-    (A : CommAlgCat R) (hA : (Spec (CommRingCat.of A)).size < κ) [Module.Flat R A] :
-    SimplexCategory ⥤ AdequateFunctor.AlgebrasInSite R (schemeSizeBelow κ) :=
+    (R : CommRingCat.{u}) (κ : Cardinal.{u}) (hR : (AlgebraicGeometry.Scheme.size (Spec R)) < κ)
+    (A : CommAlgCat R) (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ) [Module.Flat R A] :
+    SimplexCategory ⥤ AdequateFunctor.AlgebrasInSite R (AlgebraicGeometry.schemeSizeBelow κ) :=
   ObjectProperty.lift _ (cechNerveTerminalFrom (op A)).unop
     (fun n => (algebraNerveFlatBounded R κ hR A hA n).1)
 
 private noncomputable def affineSpecNerveIso
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S)
     (R : CommRingCat.{u}) (g : Spec R ⟶ S)
-    (hR : (Spec R).size < B.cutoff)
-    (A : AdequateFunctor.AlgebrasInSite R (schemeSizeBelow B.cutoff))
+    (hR : (AlgebraicGeometry.Scheme.size (Spec R)) < B.cutoff)
+    (A : AdequateFunctor.AlgebrasInSite R (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     [Module.Flat R A.obj] :
     let K := boundedAlgebraNerve R B.cutoff hR A.obj A.property
     let G := affineSpecOver B R g
-    let f := G.map (baseAlgebraHom (schemeSizeBelow B.cutoff) hR A).op
+    let f := G.map (baseAlgebraHom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR A).op
     letI : HasFiniteWidePullbacks B.category :=
       CategoryTheory.Limits.hasFiniteWidePullbacks_of_hasPullbacks B.category
     K.op ⋙ G ≅ cechNerveTerminalFrom (Over.mk f) ⋙ Over.forget _ := by
@@ -536,8 +536,8 @@ private noncomputable def affineSpecNerveIso
     CategoryTheory.Limits.hasFiniteWidePullbacks_of_hasPullbacks B.category
   letI : PreservesFiniteLimits B.toOver := B.preservesFiniteLimits_toOver
   let G := affineSpecOver B R g
-  let f := G.map (baseAlgebraHom (schemeSizeBelow B.cutoff) hR A).op
-  let Y := G.obj (op (baseAlgebra (schemeSizeBelow B.cutoff) hR))
+  let f := G.map (baseAlgebraHom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR A).op
+  let Y := G.obj (op (baseAlgebra (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR))
   let H : Over Y ⥤ Over (Spec R) :=
     Over.post B.toOver ⋙ (Over.iteratedSliceEquiv (B.toOver.obj Y)).functor
   letI : PreservesFiniteProducts H :=
@@ -565,25 +565,25 @@ private noncomputable def affineSpecNerveIso
       ext
       rfl
   let hf : B.toOver.FullyFaithful := Functor.FullyFaithful.over ⟨S, B.base_mem⟩ _
-    (schemeSizeBelow B.cutoff).fullyFaithfulι
+    (AlgebraicGeometry.schemeSizeBelow B.cutoff).fullyFaithfulι
   exact (hf.whiskeringRight SimplexCategoryᵒᵖ).preimageIso ee
 
 /-! ### Vanishing for a flat surjection of affines of the site -/
 
 private lemma isZero_affineSpecHomology
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : IsAdequate B F)
     (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
     [Module.FaithfullyFlat R A]
     (g : Spec (CommRingCat.of (ULift.{u} R)) ⟶ S)
-    (hR : (Spec (CommRingCat.of (ULift.{u} R))).size < B.cutoff)
-    (hA : (Spec (CommRingCat.of (ULift.{u} A))).size < B.cutoff) :
+    (hR : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} R)))) < B.cutoff)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} A)))) < B.cutoff) :
     let R' := CommRingCat.of (ULift.{u} R)
-    let A' : AdequateFunctor.AlgebrasInSite R' (schemeSizeBelow B.cutoff) :=
+    let A' : AdequateFunctor.AlgebrasInSite R' (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
       ⟨(AlgebraicTopology.algebraMapArrow R A).right, hA⟩
     let G := affineSpecOver B R' g
-    let f := G.map (baseAlgebraHom (schemeSizeBelow B.cutoff) hR A').op
+    let f := G.map (baseAlgebraHom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR A').op
     letI : HasFiniteWidePullbacks B.category :=
       CategoryTheory.Limits.hasFiniteWidePullbacks_of_hasPullbacks B.category
     ∀ n : ℕ, 0 < n → IsZero (((AlgebraicTopology.alternatingCofaceMapComplex
@@ -595,7 +595,7 @@ private lemma isZero_affineSpecHomology
   let : HasFiniteWidePullbacks B.category :=
     CategoryTheory.Limits.hasFiniteWidePullbacks_of_hasPullbacks B.category
   let R' := CommRingCat.of (ULift.{u} R)
-  let A' : AdequateFunctor.AlgebrasInSite R' (schemeSizeBelow B.cutoff) :=
+  let A' : AdequateFunctor.AlgebrasInSite R' (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
     ⟨(AlgebraicTopology.algebraMapArrow R A).right, hA⟩
   let : Algebra (ULift.{u} R) (ULift.{u} A) := ULift.algebra' R (ULift.{u} A)
   let : Module.Flat R' A'.obj := by
@@ -605,9 +605,9 @@ private lemma isZero_affineSpecHomology
   let : ∀ j, Module.Flat R' (K.obj j).obj := fun j =>
     (algebraNerveFlatBounded R' B.cutoff hR A'.obj hA j).2
   let G := affineSpecOver B R' g
-  let f := G.map (baseAlgebraHom (schemeSizeBelow B.cutoff) hR A').op
+  let f := G.map (baseAlgebraHom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR A').op
   let M := (affineSectionFunctor B F R' g).obj
-    (op (op (baseAlgebra (schemeSizeBelow B.cutoff) hR)))
+    (op (op (baseAlgebra (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR)))
   let : Module R M := Module.compHom M (algebraMap R (ULift.{u} R))
   let e := affineSpecNerveIso B R' g hR A'
   let ec := Functor.isoWhiskerRight
@@ -658,7 +658,7 @@ identifies with the Čech complex of `{f}`.
 The proof compares that nerve with the Amitsur augmentation of the ring map underlying `f` and
 quotes [Stacks, Tag 023M]. -/
 public theorem isZero_cechHomology_singleton_of_isAdequate
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : IsAdequate B F)
     {X Y : B.category} (f : X ⟶ Y)
@@ -687,11 +687,11 @@ public theorem isZero_cechHomology_singleton_of_isAdequate
   let ey := (B.toOver.obj Y).left.isoSpec ≪≫ Scheme.Spec.mapIso eR.op
   let ex := (B.toOver.obj X).left.isoSpec ≪≫ Scheme.Spec.mapIso eA.op
   let g : Spec (CommRingCat.of (ULift.{u} R)) ⟶ S := ey.inv ≫ (B.toOver.obj Y).hom
-  have hR : (Spec (CommRingCat.of (ULift.{u} R))).size < B.cutoff :=
-    lt_of_eq_of_lt (Scheme.size_congr ey).symm Y.left.property
-  have hA : (Spec (CommRingCat.of (ULift.{u} A))).size < B.cutoff :=
-    lt_of_eq_of_lt (Scheme.size_congr ex).symm X.left.property
-  let P := schemeSizeBelow B.cutoff
+  have hR : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} R)))) < B.cutoff :=
+    lt_of_eq_of_lt (AlgebraicGeometry.Scheme.size_congr ey).symm Y.left.property
+  have hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} A)))) < B.cutoff :=
+    lt_of_eq_of_lt (AlgebraicGeometry.Scheme.size_congr ex).symm X.left.property
+  let P := AlgebraicGeometry.schemeSizeBelow B.cutoff
   let R' := CommRingCat.of (ULift.{u} R)
   let A' : AdequateFunctor.AlgebrasInSite R' P :=
     ⟨(AlgebraicTopology.algebraMapArrow R A).right, hA⟩

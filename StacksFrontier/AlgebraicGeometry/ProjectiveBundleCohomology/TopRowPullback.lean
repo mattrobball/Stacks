@@ -20,7 +20,7 @@ along a morphism of schemes, through the dual base-change map `f^*(A^∨) ≅ (f
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf dualMap)
 open scoped TensorProduct
 
@@ -80,17 +80,17 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (A L : Y.Modules)
 `(L' ⊗ A'^∨) ⊗ A' ⟶ L'`. -/
 public theorem tensorDualContract_pullback
     (hβ : ∀ (U : (Opens Y.carrier)ᵒᵖ) (lam : (dualSheaf A).val.obj U) (a : A.val.obj U),
-      ((β.hom.val.app ((opensMap f.toLRSHom.toShHom).op.obj U)
+      ((β.hom.val.app ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
           (pullbackUnit f.toLRSHom.toShHom (dualSheaf A) U lam)).app
-          (op (Over.mk (𝟙 ((opensMap f.toLRSHom.toShHom).op.obj U).unop)))).hom
+          (op (Over.mk (𝟙 ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U).unop)))).hom
           (α.hom.val.app _ (pullbackUnit f.toLRSHom.toShHom A U a)) =
         sharp f.toLRSHom.toShHom U ((lam.app (op (Over.mk (𝟙 U.unop)))).hom a)) :
     (tensorPullbackIso f.toLRSHom.toShHom (tensorPullbackIso f.toLRSHom.toShHom θ β) α).hom ≫
         tensorDualContract A' L' =
       (Scheme.Modules.pullback f).map (tensorDualContract A L) ≫ θ.hom := by
   refine pullback_tensorSheaf_hom_ext₂ f.toLRSHom.toShHom fun U l lam a => ?_
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine (congrArg ((tensorDualContract A' L').val.app _)
     ((tensorPullbackIso_unit f.toLRSHom.toShHom (tensorPullbackIso f.toLRSHom.toShHom θ β) α U
       _ a).trans (congrArg (fun w =>
@@ -120,9 +120,9 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} A]
 public theorem pullbackDualIsoOf_unit
     (hA : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} A)
     (U : (Opens Y.carrier)ᵒᵖ) (lam : (dualSheaf A).val.obj U) (a : A.val.obj U) :
-    (((pullbackDualIsoOf f A α hA).hom.val.app ((opensMap f.toLRSHom.toShHom).op.obj U)
+    (((pullbackDualIsoOf f A α hA).hom.val.app ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
         (pullbackUnit f.toLRSHom.toShHom (dualSheaf A) U lam)).app
-        (op (Over.mk (𝟙 ((opensMap f.toLRSHom.toShHom).op.obj U).unop)))).hom
+        (op (Over.mk (𝟙 ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U).unop)))).hom
         (α.hom.val.app _ (pullbackUnit f.toLRSHom.toShHom A U a)) =
       sharp f.toLRSHom.toShHom U ((lam.app (op (Over.mk (𝟙 U.unop)))).hom a) := by
   change (((Stacks.FundamentalGroup.pullbackDualSheafIso f A hA).hom.val.app (op (f ⁻¹ᵁ U.unop))
@@ -380,7 +380,7 @@ public theorem pullbackDualIsoOf_curry {R A : Y.Modules}
     (Iso.refl ((Scheme.Modules.pullback f).obj R)) α U r a
   have l3 := tensorMap_dualEvaluation_unit
     ((Scheme.Modules.pullback f).map u ≫ (pullbackDualIsoOf f A α inferInstance).hom)
-    ((opensMap f.toLRSHom.toShHom).op.obj U) (pullbackUnit f.toLRSHom.toShHom R U r)
+    ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U) (pullbackUnit f.toLRSHom.toShHom R U r)
     (α.hom.val.app _ (pullbackUnit f.toLRSHom.toShHom A U a))
   have l4 := pullbackUnit_naturality f.toLRSHom.toShHom u U r
   have l5 := pullbackDualIsoOf_unit f A α inferInstance U (u.val.app U r) a
@@ -394,7 +394,7 @@ public theorem pullbackDualIsoOf_curry {R A : Y.Modules}
     (𝟙 A')).val.app _ t)) l1).trans ?_
   refine l3.trans ?_
   refine (congrArg (fun t => (((pullbackDualIsoOf f A α inferInstance).hom.val.app _ t).app
-    (op (Over.mk (𝟙 ((opensMap f.toLRSHom.toShHom).op.obj U).unop)))).hom
+    (op (Over.mk (𝟙 ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U).unop)))).hom
       (α.hom.val.app _ (pullbackUnit f.toLRSHom.toShHom A U a))) l4).trans ?_
   refine l5.trans ?_
   refine Eq.trans ?_ (congrArg (fun t =>
@@ -515,11 +515,11 @@ public theorem pullback_tensorSheaf_hom_ext₂₂
           (C, D))) ⟶ N}
     (h : ∀ (U : (Opens Y.carrier)ᵒᵖ) (a : A.val.obj U) (b : B.val.obj U) (c : C.val.obj U)
         (d : D.val.obj U),
-      θ₁.val.app ((opensMap f).op.obj U) (pullbackUnit f _ U
+      θ₁.val.app ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) (pullbackUnit f _ U
           ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ _).app U
             ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ
               (PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) C D).app U (c ⊗ₜ d)))) =
-        θ₂.val.app ((opensMap f).op.obj U) (pullbackUnit f _ U
+        θ₂.val.app ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) (pullbackUnit f _ U
           ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ _).app U
             ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ
               (PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) C D).app U (c ⊗ₜ d))))) :

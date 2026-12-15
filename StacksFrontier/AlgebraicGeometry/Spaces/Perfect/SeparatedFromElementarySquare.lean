@@ -55,7 +55,8 @@ diagonal.
 -/
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' u' w u
 
@@ -152,7 +153,7 @@ private theorem overlap_isImmersion
   let fObj : VObj ⟶ XObj := ObjectProperty.homMk f
   let iObj : UObj ⟶ XObj := ObjectProperty.homMk U.ι
   let PObj := AlgebraicSpaces.fiberProduct B S hS iObj fObj
-  let P := pullback U.ι f
+  let P := Limits.pullback U.ι f
   let p : P ⟶ U.toFunctor := pullback.fst U.ι f
   let q : P ⟶ V := pullback.snd U.ι f
   let pObj : PObj ⟶ UObj := ObjectProperty.homMk (pullback.fst U.ι f)
@@ -164,11 +165,11 @@ private theorem overlap_isImmersion
   let QObj := AlgebraicSpaces.fiberProduct B S hS hObj gVObj
   let h := U.ι ≫ g
   let hV := f ≫ g
-  let T := pullback h (p ≫ h)
+  let T := Limits.pullback h (p ≫ h)
   let TObj : AlgebraicSpaces B S hS :=
     ⟨T, AlgebraicGeometry.isAlgebraicSpace_pullback B S hS h (p ≫ h)
       hOpen.1 PObj.property hY⟩
-  let Q := pullback h hV
+  let Q := Limits.pullback h hV
   let r : T ⟶ P := pullback.snd h (p ≫ h)
   let k : T ⟶ Q := pullback.map h (p ≫ h) h hV (𝟙 U.toFunctor) q (𝟙 Y)
     (by simp) (by
@@ -248,7 +249,7 @@ private theorem overlap_isImmersion
       · exact ObjectProperty.hom_ext _ hsquareRaw.w
       · exact hsquareRaw
     exact AlgebraicGeometry.Space.isOpenImmersion_of_isPullback B S hS hsquare hqOpen
-  let R := pullback (𝟙 U.toFunctor) p
+  let R := Limits.pullback (𝟙 U.toFunctor) p
   let eHom : P ⟶ R := pullback.lift p (𝟙 P) (by simp)
   let eInv : R ⟶ P := pullback.snd (𝟙 U.toFunctor) p
   have hefst : eHom ≫ pullback.fst (𝟙 U.toFunctor) p = p :=
@@ -530,9 +531,9 @@ private theorem point_lift_of_equal_points
     (x : AlgebraicGeometry.Space.points B S hS F) (y : AlgebraicGeometry.Space.points B S hS G)
     (hxy : pointsMap B S hS F f x =
       pointsMap B S hS G g y) :
-    ∃ z : AlgebraicGeometry.Space.points B S hS (pullback f g),
-      pointsMap B S hS (pullback f g) (pullback.fst f g) z = x ∧
-      pointsMap B S hS (pullback f g) (pullback.snd f g) z = y := by
+    ∃ z : AlgebraicGeometry.Space.points B S hS (Limits.pullback f g),
+      pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) z = x ∧
+      pointsMap B S hS (Limits.pullback f g) (pullback.snd f g) z = y := by
   revert x y hxy
   intro x
   refine Quot.inductionOn x ?_
@@ -563,16 +564,16 @@ private theorem point_lift_of_equal_points
         (congrArg (fun k => k q.value) (g.naturality eG.op)).symm
   have hpb : IsPullback (pullback.fst f g) (pullback.snd f g) f g :=
     IsPullback.of_hasPullback f g
-  let c : yoneda.obj r.siteObject ⟶ pullback f g :=
+  let c : yoneda.obj r.siteObject ⟶ Limits.pullback f g :=
     hpb.lift (yonedaEquiv.symm p'.value) (yonedaEquiv.symm q'.value) (by
       apply yonedaEquiv.injective
       simpa only [yonedaEquiv_comp, Equiv.apply_symm_apply] using hval)
-  let z : FieldValuedPoint B S hS (pullback f g) :=
+  let z : FieldValuedPoint B S hS (Limits.pullback f g) :=
     { carrier := r.carrier, field := r.field, contained := r.contained,
       toBase := r.toBase, value := yonedaEquiv c }
-  refine ⟨z.class B S hS (pullback f g), ?_, ?_⟩
+  refine ⟨z.class B S hS (Limits.pullback f g), ?_, ?_⟩
   · rw [pointsMap_class]
-    have hv : (FieldValuedPoint.map B S hS (pullback f g)
+    have hv : (FieldValuedPoint.map B S hS (Limits.pullback f g)
         (pullback.fst f g) z).value = p'.value := by
       change (pullback.fst f g).app _ (yonedaEquiv c) = p'.value
       rw [← yonedaEquiv_comp]
@@ -580,18 +581,18 @@ private theorem point_lift_of_equal_points
       apply congrArg yonedaEquiv
       simp only [c, IsPullback.lift_fst]
     apply Quot.sound
-    refine ⟨FieldValuedPoint.map B S hS (pullback f g)
+    refine ⟨FieldValuedPoint.map B S hS (Limits.pullback f g)
       (pullback.fst f g) z,
       FieldValuedPoint.dominates_refl B S hS F _, ?_⟩
     have hsite : FieldValuedPoint.siteObject B S hS F
-        (FieldValuedPoint.map B S hS (pullback f g)
+        (FieldValuedPoint.map B S hS (Limits.pullback f g)
           (pullback.fst f g) z) = FieldValuedPoint.siteObject B S hS H r := rfl
     cases hsite
     refine ⟨eF, ?_⟩
     rw [hv]
     rfl
   · rw [pointsMap_class]
-    have hv : (FieldValuedPoint.map B S hS (pullback f g)
+    have hv : (FieldValuedPoint.map B S hS (Limits.pullback f g)
         (pullback.snd f g) z).value = q'.value := by
       change (pullback.snd f g).app _ (yonedaEquiv c) = q'.value
       rw [← yonedaEquiv_comp]
@@ -599,11 +600,11 @@ private theorem point_lift_of_equal_points
       apply congrArg yonedaEquiv
       simp only [c, IsPullback.lift_snd]
     apply Quot.sound
-    refine ⟨FieldValuedPoint.map B S hS (pullback f g)
+    refine ⟨FieldValuedPoint.map B S hS (Limits.pullback f g)
       (pullback.snd f g) z,
       FieldValuedPoint.dominates_refl B S hS G _, ?_⟩
     have hsite : FieldValuedPoint.siteObject B S hS G
-        (FieldValuedPoint.map B S hS (pullback f g)
+        (FieldValuedPoint.map B S hS (Limits.pullback f g)
           (pullback.snd f g) z) = FieldValuedPoint.siteObject B S hS H r := rfl
     cases hsite
     refine ⟨eG, ?_⟩
@@ -616,13 +617,13 @@ private theorem overlap_points_covered_by_diagonal_or_open
     (hW : AlgebraicGeometry.IsAlgebraicSpace B S hS W)
     (U : Subfunctor W) (f : V ⟶ W)
     (h : AlgebraicGeometry.Space.IsElementaryDistinguishedSquare B S hS hW U f)
-    (x : AlgebraicGeometry.Space.points B S hS (pullback f f)) :
+    (x : AlgebraicGeometry.Space.points B S hS (Limits.pullback f f)) :
     x ∈ Set.range (pointsMap B S hS V (pullback.diagonal f)) ∨
-      x ∈ Set.range (pointsMap B S hS (pullback U.ι (pullback.fst f f ≫ f))
+      x ∈ Set.range (pointsMap B S hS (Limits.pullback U.ι (pullback.fst f f ≫ f))
         (pullback.snd U.ι (pullback.fst f f ≫ f))) := by
   classical
   let q := pullback.fst f f ≫ f
-  let y := pointsMap B S hS (pullback f f) q x
+  let y := pointsMap B S hS (Limits.pullback f f) q x
   by_cases hy : y ∈ Set.range (pointsMap B S hS U.toFunctor U.ι)
   · obtain ⟨z, hz⟩ := hy
     obtain ⟨t, _, ht⟩ := point_lift_of_equal_points B S hS U.ι q z x hz
@@ -813,7 +814,7 @@ private theorem closedImmersion_of_closed_of_openCover
   apply closedImmersion_of_etaleCovering B S hS hF hG m _ _ hcover
   intro i
   let t := (D i).val.ι
-  let P := pullback m t
+  let P := Limits.pullback m t
   have hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS m t hF (D i).property.1 hG
   let p : P ⟶ F := pullback.fst m t
   let s : P ⟶ (D i).val.toFunctor := pullback.snd m t
@@ -882,18 +883,18 @@ private theorem selfOverlap_openPart_isImmersion
   let m := pullback.mapDesc f f g
   let q := pullback.fst f f ≫ f
   let q' := pullback.fst (f ≫ g) (f ≫ g) ≫ f
-  let T := pullback i q
-  let N := pullback i q'
+  let T := Limits.pullback i q
+  let N := Limits.pullback i q'
   have hm : m ≫ q' = q := by simp only [m, q, q', Category.comp_id, pullback.lift_fst_assoc,
       pullback.condition]
   let j : T ⟶ N := pullback.lift (pullback.fst i q)
     (pullback.snd i q ≫ m) (by
       rw [Category.assoc, hm]; exact pullback.condition)
-  let c : T ⟶ pullback i f := pullback.lift (pullback.fst i q)
+  let c : T ⟶ Limits.pullback i f := pullback.lift (pullback.fst i q)
     (pullback.snd i q ≫ pullback.snd f f) (by
       rw [Category.assoc, ← pullback.condition]
       exact pullback.condition)
-  let d : N ⟶ pullback (i ≫ g) (f ≫ g) :=
+  let d : N ⟶ Limits.pullback (i ≫ g) (f ≫ g) :=
     pullback.lift (pullback.fst i q')
       (pullback.snd i q' ≫ pullback.snd (f ≫ g) (f ≫ g)) (by
         calc
@@ -979,10 +980,10 @@ private theorem selfOverlap_isClosedImmersion
     (hUV : IsClosedImmersion B S hS (pullback.mapDesc U.ι f g))
     (hVV : IsClosedMorphism B S hS (pullback.mapDesc f f g)) :
     IsClosedImmersion B S hS (pullback.mapDesc f f g) := by
-  let R := pullback f f
+  let R := Limits.pullback f f
   let q := pullback.fst f f ≫ f
   let A : ULift.{u} Bool → (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-    fun i => if i.down then pullback U.ι q else V
+    fun i => if i.down then Limits.pullback U.ι q else V
   let r : ∀ i, A i ⟶ R
     | ⟨false⟩ => pullback.diagonal f
     | ⟨true⟩ => pullback.snd U.ι q
@@ -1056,25 +1057,25 @@ private theorem exists_iso_pairwiseFiberProduct
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y Wi Wj : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X ⟶ Y)
     (ai : Wi ⟶ X) (aj : Wj ⟶ X) :
-    ∃ iso : pullback (pullback.fst (pullback.fst g g) ai ≫ pullback.snd g g) aj ≅
-        pullback (ai ≫ g) (aj ≫ g),
+    ∃ iso : Limits.pullback (pullback.fst (pullback.fst g g) ai ≫ pullback.snd g g) aj ≅
+        Limits.pullback (ai ≫ g) (aj ≫ g),
       pullback.fst (pullback.fst (pullback.fst g g) ai ≫ pullback.snd g g) aj ≫
           pullback.fst (pullback.fst g g) ai =
         iso.hom ≫ pullback.map (ai ≫ g) (aj ≫ g) g g ai aj (𝟙 Y)
           (by simp) (by simp) := by
   classical
-  let Z := pullback g g
+  let Z := Limits.pullback g g
   let p₁ := pullback.fst g g
   let p₂ := pullback.snd g g
-  let A := pullback p₁ ai
+  let A := Limits.pullback p₁ ai
   let r : A ⟶ Z := pullback.fst p₁ ai
   let s : A ⟶ X := r ≫ p₂
-  let Bpair := pullback s aj
+  let Bpair := Limits.pullback s aj
   let b : Bpair ⟶ A := pullback.fst s aj
   let c : Bpair ⟶ Wj := pullback.snd s aj
-  let P := pullback (ai ≫ g) (aj ≫ g)
+  let P := Limits.pullback (ai ≫ g) (aj ≫ g)
   let e : P ⟶ Z := pullback.map (ai ≫ g) (aj ≫ g) g g ai aj (𝟙 Y) (by simp) (by simp)
-  let Aiso : A ≅ pullback (ai ≫ g) g :=
+  let Aiso : A ≅ Limits.pullback (ai ≫ g) g :=
     (pullbackSymmetry p₁ (ai)).trans
       (pullbackRightPullbackFstIso g g (ai))
   have hAisoSnd :
@@ -1088,7 +1089,7 @@ private theorem exists_iso_pairwiseFiberProduct
     rw [Category.assoc, pullbackRightPullbackFstIso_hom_fst,
       pullbackSymmetry_hom_comp_fst]
   let Cpair :=
-    pullback (pullback.snd (ai ≫ g) g) (aj)
+    Limits.pullback (pullback.snd (ai ≫ g) g) (aj)
   let mapA := pullback.map (s) (aj)
     (pullback.snd (ai ≫ g) g) (aj)
     (Aiso).hom (𝟙 _) (𝟙 _)
@@ -1171,21 +1172,21 @@ private theorem isEtaleCovering_pairwiseFiberProduct
     (W : Bool → (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (a : ∀ i, W i ⟶ X)
     (hCoverX : AlgebraicGeometry.Space.IsEtaleCovering B S hS W a) :
     AlgebraicGeometry.Space.IsEtaleCovering B S hS
-      (fun ij : Bool × Bool => pullback (a ij.1 ≫ g) (a ij.2 ≫ g))
+      (fun ij : Bool × Bool => Limits.pullback (a ij.1 ≫ g) (a ij.2 ≫ g))
       (fun ij : Bool × Bool =>
         pullback.map (a ij.1 ≫ g) (a ij.2 ≫ g) g g (a ij.1) (a ij.2) (𝟙 Y)
           (by simp) (by simp)) := by
   classical
-  let Z := pullback g g
+  let Z := Limits.pullback g g
   let p₁ := pullback.fst g g
   let p₂ := pullback.snd g g
   let A : Bool → (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-    fun i => pullback p₁ (a i)
+    fun i => Limits.pullback p₁ (a i)
   let r : ∀ i, A i ⟶ Z := fun i => pullback.fst p₁ (a i)
   let s : ∀ i, A i ⟶ X := fun i => r i ≫ p₂
   let Bpair : ∀ i j : Bool,
       (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-    fun i j => pullback (s i) (a j)
+    fun i j => Limits.pullback (s i) (a j)
   let b : ∀ i j, Bpair i j ⟶ A i := fun i j => pullback.fst (s i) (a j)
   let c : ∀ i j, Bpair i j ⟶ W j := fun i j => pullback.snd (s i) (a j)
   have hZspace : AlgebraicGeometry.IsAlgebraicSpace B S hS Z :=
@@ -1206,7 +1207,7 @@ private theorem isEtaleCovering_pairwiseFiberProduct
   have hNestedCover := AlgebraicGeometry.Space.isEtaleCovering_comp
     B S hS (fun _ : Bool => Bool) A r Bpair b hCoverA hCoverB
   let P : Bool → Bool → (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-    fun i j => pullback (a i ≫ g) (a j ≫ g)
+    fun i j => Limits.pullback (a i ≫ g) (a j ≫ g)
   let e : ∀ i j, P i j ⟶ Z := fun i j =>
     pullback.map (a i ≫ g) (a j ≫ g) g g (a i) (a j) (𝟙 Y)
       (by simp) (by simp)
@@ -1249,12 +1250,12 @@ public theorem isSeparated_of_elementaryDistinguishedSquare
   let ZObj := AlgebraicSpaces.fiberProduct B S hS
     (ObjectProperty.homMk g : XObj ⟶ YObj)
     (ObjectProperty.homMk g : XObj ⟶ YObj)
-  let Z := pullback g g
+  let Z := Limits.pullback g g
   let p₁ := pullback.fst g g
   let p₂ := pullback.snd g g
   let hCoverX := elementarySquare_etaleCovering B S hS hX U f hsq
   let P : Bool → Bool → (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-    fun i j => pullback (a i ≫ g) (a j ≫ g)
+    fun i j => Limits.pullback (a i ≫ g) (a j ≫ g)
   let e : ∀ i j, P i j ⟶ Z := fun i j =>
     pullback.map (a i ≫ g) (a j ≫ g) g g (a i) (a j) (𝟙 Y)
       (by simp) (by simp)
@@ -1352,3 +1353,4 @@ public theorem isSeparated_of_elementaryDistinguishedSquare
   exact hClosed
 
 end AlgebraicGeometry.Space
+end Stacks

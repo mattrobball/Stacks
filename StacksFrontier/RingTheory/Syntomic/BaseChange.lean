@@ -52,6 +52,7 @@ it would present `R → S → κ(p) ⊗_R S` as the `R`-algebra structure instea
 * [StacksProject 00F4](https://stacks.math.columbia.edu/tag/00F4), Lemma 10.6.2
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Syntomic.BaseChange
@@ -233,3 +234,4 @@ public theorem Algebra.IsPushout.syntomic_iff (R R' S S' : Type*) [CommRing R] [
     fun _ => Syntomic.BaseChange.syntomic_baseChange R R' S S'⟩
 
 end
+end Stacks

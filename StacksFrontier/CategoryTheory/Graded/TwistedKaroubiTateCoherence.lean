@@ -27,7 +27,8 @@ transport between `T((n + m) + l)` and `T(n + (m + l))`.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -103,3 +104,4 @@ theorem unitTwistTensorIsoOfEq_rightUnitor (n : ℤ) :
   exact (tensorHom_id_id_comp _).symm
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

@@ -62,24 +62,26 @@ morphism of `𝒴_V`, and a morphism `(x, φ) ⟶ (x', φ')` is a morphism `ψ :
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.TwoFibreProductOver.FstFiber
+open scoped _root_.CategoryTheory
 
 open _root_.CategoryTheory.Functor
 
 -- `Functor.Fiber` and `TwoFibreProductOver.fst` are plain `def`s, so a goal mentioning an object
 -- of the fibre and its underlying object of the 2-fibre product is not type-correct at `implicit`
 -- transparency.
-attribute [local implicit_reducible] Functor.Fiber fst
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber fst
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {U : 𝒞} {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
-  {G : Over U ⥤ 𝒴} {f : Over U}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {U : 𝒞} {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
+  {G : CategoryTheory.Over U ⥤ 𝒴} {f : CategoryTheory.Over U}
 
 section
 
-variable (A : (fst (Over.forget U) p𝒳 p𝒴 G F).Fiber f)
+variable (A : (fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F).Fiber f)
 
 /-- The first component of an object of the fibre of `π₁` over `f` is `f` itself. -/
 lemma x_eq : A.val.x = f := A.property
@@ -97,14 +99,14 @@ lemma obj_mem : p𝒳.obj A.val.y = f.left :=
 comparison isomorphism of the underlying object of the 2-fibre product, whose source `G(P.x)` is
 transported to `G(f)` along `P.x = f`. -/
 def phiIso : G.obj f ≅ F.obj A.val.y :=
-  eqToIso (congrArg G.obj (x_eq A).symm) ≪≫ A.val.iso
+  CategoryTheory.eqToIso (congrArg G.obj (x_eq A).symm) ≪≫ A.val.iso
 
 /-- The comparison isomorphism of an object of the fibre of `π₁` over `f` is a morphism of the
 fibre `𝒴_V`, i.e. it lies over `id_V`. -/
 lemma isHomLift_phiIso_hom : p𝒴.IsHomLift (𝟙 f.left) (phiIso A).hom := by
   have h := A.val.vertical
   rw [base_eq A] at h
-  rw [phiIso, Iso.trans_hom, eqToIso.hom]
+  rw [phiIso, CategoryTheory.Iso.trans_hom, CategoryTheory.eqToIso.hom]
   infer_instance
 
 end
@@ -114,8 +116,8 @@ The objects of the fibre category of `(𝒞/U) ×_𝒴 𝒳` over an object `f :
 pairs `(x, φ)` consisting of an object `x` of the fibre `𝒳_V` and a morphism
 `φ : G(f) ⟶ F(x)` of the fibre `𝒴_V`. -/
 @[stacks 02Y5 "(1)"]
-noncomputable def objEquiv (h𝒴 : p𝒴.IsFiberedInGroupoids) :
-    (fst (Over.forget U) p𝒳 p𝒴 G F).Fiber f ≃
+noncomputable def objEquiv (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) :
+    (fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F).Fiber f ≃
       Σ x : p𝒳.Fiber f.left, {φ : G.obj f ⟶ F.obj x.val // p𝒴.IsHomLift (𝟙 f.left) φ} where
   toFun A := ⟨⟨A.val.y, obj_mem A⟩, ⟨(phiIso A).hom, isHomLift_phiIso_hom A⟩⟩
   invFun := fun ⟨⟨y, hy⟩, φ, hφ⟩ =>
@@ -126,19 +128,19 @@ noncomputable def objEquiv (h𝒴 : p𝒴.IsFiberedInGroupoids) :
        hy := hy
        iso :=
         have := hφ
-        have : IsIso φ :=
+        have : CategoryTheory.IsIso φ :=
           have := h𝒴.isStronglyCartesian_homLift (𝟙 f.left) φ
           IsStronglyCartesian.isIso_of_base_isIso p𝒴 (𝟙 f.left) φ
-        asIso φ
+        CategoryTheory.asIso φ
        vertical := hφ }, rfl⟩
   left_inv A := by
     obtain ⟨⟨base, x, y, hx, hy, iso, vertical⟩, hA⟩ := A
     obtain rfl : x = f := hA
-    obtain rfl : (Over.forget U).obj x = base := hx
+    obtain rfl : (CategoryTheory.Over.forget U).obj x = base := hx
     apply Subtype.ext
     dsimp only [phiIso]
     congr 1
-    exact Iso.ext (by simp)
+    exact CategoryTheory.Iso.ext (by simp)
   right_inv A := by
     obtain ⟨⟨x, hx⟩, ⟨φ, hφ⟩⟩ := A
     dsimp only [phiIso]
@@ -146,17 +148,17 @@ noncomputable def objEquiv (h𝒴 : p𝒴.IsFiberedInGroupoids) :
 
 section
 
-variable {A B : (fst (Over.forget U) p𝒳 p𝒴 G F).Fiber f} (u : A ⟶ B)
+variable {A B : (fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F).Fiber f} (u : A ⟶ B)
 
 /-- The `𝒞/U`-component of a morphism of the fibre of `π₁` over `f` is the identity of `f`,
 transported along the equalities identifying the first components with `f`. -/
-lemma hom_a_eq : u.val.a = eqToHom (x_eq A) ≫ eqToHom (x_eq B).symm := by
+lemma hom_a_eq : u.val.a = CategoryTheory.eqToHom (x_eq A) ≫ CategoryTheory.eqToHom (x_eq B).symm := by
   have := u.property
-  simpa using IsHomLift.fac' (fst (Over.forget U) p𝒳 p𝒴 G F) (𝟙 f) u.val
+  simpa using CategoryTheory.IsHomLift.fac' (fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F) (𝟙 f) u.val
 
 /-- The base component of a morphism of the fibre of `π₁` over `f` is the identity of `V`,
 transported along the equalities identifying the base objects with `V`. -/
-lemma hom_hbase_eq : u.val.hbase = eqToHom ((base_eq A).trans (base_eq B).symm) := by
+lemma hom_hbase_eq : u.val.hbase = CategoryTheory.eqToHom ((base_eq A).trans (base_eq B).symm) := by
   rw [Hom.hbase_eq, hom_a_eq]
   simp
 
@@ -165,17 +167,17 @@ lemma hom_hbase_eq : u.val.hbase = eqToHom ((base_eq A).trans (base_eq B).symm) 
 lemma isHomLift_hom_b : p𝒳.IsHomLift (𝟙 f.left) u.val.b := by
   have h := u.val.hb
   rw [hom_hbase_eq] at h
-  exact IsHomLift.of_fac' p𝒳 _ _ (obj_mem A) (obj_mem B)
-    (by rw [IsHomLift.fac' p𝒳 (eqToHom ((base_eq A).trans (base_eq B).symm)) u.val.b]; simp)
+  exact CategoryTheory.IsHomLift.of_fac' p𝒳 _ _ (obj_mem A) (obj_mem B)
+    (by rw [CategoryTheory.IsHomLift.fac' p𝒳 (CategoryTheory.eqToHom ((base_eq A).trans (base_eq B).symm)) u.val.b]; simp)
 
 /-- The comparison square of a morphism of the fibre of `π₁` over `f`, in terms of the
 comparison isomorphisms `φ` of its source and target: `F(ψ) = φ' ∘ φ⁻¹`. -/
 lemma map_hom_b_eq : F.map u.val.b = (phiIso A).inv ≫ (phiIso B).hom := by
   have h := u.val.w
   rw [hom_a_eq] at h
-  simp only [phiIso, Iso.trans_hom, Iso.trans_inv, eqToIso.hom, eqToIso.inv, eqToHom_map,
-    Category.assoc, eqToHom_trans] at h ⊢
-  rw [Iso.eq_inv_comp, ← h]
+  simp only [phiIso, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.trans_inv, CategoryTheory.eqToIso.hom, CategoryTheory.eqToIso.inv, CategoryTheory.eqToHom_map,
+    CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans] at h ⊢
+  rw [CategoryTheory.Iso.eq_inv_comp, ← h]
   simp
 
 end
@@ -185,40 +187,41 @@ The morphisms of the fibre category of `(𝒞/U) ×_𝒴 𝒳` over an object `f
 two objects `(x, φ)` and `(x', φ')` are exactly the morphisms `ψ : x ⟶ x'` of the fibre `𝒳_V`
 with `F(ψ) = φ' ∘ φ⁻¹`. -/
 @[stacks 02Y5 "(2)"]
-def homEquiv (A B : (fst (Over.forget U) p𝒳 p𝒴 G F).Fiber f) :
+def homEquiv (A B : (fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F).Fiber f) :
     (A ⟶ B) ≃ {ψ : A.val.y ⟶ B.val.y // p𝒳.IsHomLift (𝟙 f.left) ψ ∧
       F.map ψ = (phiIso A).inv ≫ (phiIso B).hom} where
   toFun u := ⟨u.val.b, isHomLift_hom_b u, map_hom_b_eq u⟩
   invFun := fun ⟨ψ, hψ⟩ =>
-    ⟨{ hbase := eqToHom ((base_eq A).trans (base_eq B).symm)
-       a := eqToHom ((x_eq A).trans (x_eq B).symm)
+    ⟨{ hbase := CategoryTheory.eqToHom ((base_eq A).trans (base_eq B).symm)
+       a := CategoryTheory.eqToHom ((x_eq A).trans (x_eq B).symm)
        b := ψ
-       ha := IsHomLift.of_fac' (Over.forget U) _ _ A.val.hx B.val.hx (by
+       ha := CategoryTheory.IsHomLift.of_fac' (CategoryTheory.Over.forget U) _ _ A.val.hx B.val.hx (by
         simp)
        hb :=
         have := hψ.1
-        IsHomLift.of_fac' p𝒳 _ _ A.val.hy B.val.hy (by
-          rw [IsHomLift.fac' p𝒳 (𝟙 f.left) ψ]
+        CategoryTheory.IsHomLift.of_fac' p𝒳 _ _ A.val.hy B.val.hy (by
+          rw [CategoryTheory.IsHomLift.fac' p𝒳 (𝟙 f.left) ψ]
           simp [obj_mem])
        w := by
         have h := hψ.2
-        simp only [phiIso, Iso.trans_hom, Iso.trans_inv, eqToIso.hom, eqToIso.inv,
-          Category.assoc] at h
-        rw [eqToHom_map, h]
+        simp only [phiIso, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.trans_inv, CategoryTheory.eqToIso.hom, CategoryTheory.eqToIso.inv,
+          CategoryTheory.Category.assoc] at h
+        rw [CategoryTheory.eqToHom_map, h]
         simp },
-      IsHomLift.of_fac' _ _ _ (x_eq A) (x_eq B) (by simp)⟩
+      CategoryTheory.IsHomLift.of_fac' _ _ _ (x_eq A) (x_eq B) (by simp)⟩
   left_inv u := by
     refine Subtype.ext (Hom.ext' ?_ rfl)
     simp [hom_a_eq u]
   right_inv _ := rfl
 
 /-- The bijection of Stacks 02Y5 (2) takes the identity to the identity. -/
-lemma homEquiv_id (A : (fst (Over.forget U) p𝒳 p𝒴 G F).Fiber f) :
+lemma homEquiv_id (A : (fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F).Fiber f) :
     (homEquiv A A (𝟙 A)).val = 𝟙 A.val.y := rfl
 
 /-- The bijection of Stacks 02Y5 (2) takes composition to composition. -/
-lemma homEquiv_comp {A B C : (fst (Over.forget U) p𝒳 p𝒴 G F).Fiber f} (u : A ⟶ B)
+lemma homEquiv_comp {A B C : (fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F).Fiber f} (u : A ⟶ B)
     (v : B ⟶ C) :
     (homEquiv A C (u ≫ v)).val = (homEquiv A B u).val ≫ (homEquiv B C v).val := rfl
 
 end CategoryTheory.TwoFibreProductOver.FstFiber
+end Stacks

@@ -60,20 +60,22 @@ hypotheses.
 * [Stacks Project, Tag 06FB](https://stacks.math.columbia.edu/tag/06FB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06FB.** A property of morphisms of algebraic spaces over `S` which is local at the
 source and at the target for the smooth topology, and is preserved by postcomposition with a
 smooth morphism, is smooth local on the source-and-target. -/
 @[stacks 06FB]
 theorem isSmoothLocalOnSourceAndTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
     [hSource : (P.inverseImage (ObjectProperty.ι
       (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
@@ -138,7 +140,7 @@ the smooth topology and is preserved by postcomposition with a smooth morphism, 
 presheaf-level property asserting `U` of the morphism of algebraic spaces determined by any
 witnesses of algebraicity is smooth local on the source-and-target. -/
 theorem isSmoothLocalOnSourceAndTarget_forall_isAlgebraicSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : MorphismProperty (AlgebraicSpaces B S hS))
     [hSource : U.IsLocalAtSource (Topology.precoverage.{u, u + 1} .smooth B S hS)]
     [hTarget : U.IsLocalAtTarget (Topology.precoverage.{u, u + 1} .smooth B S hS)]
@@ -169,3 +171,4 @@ theorem isSmoothLocalOnSourceAndTarget_forall_isAlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

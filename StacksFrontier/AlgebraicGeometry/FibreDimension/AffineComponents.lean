@@ -68,6 +68,7 @@ move at once.
 * [Stacks Project, Tag 053R](https://stacks.math.columbia.edu/tag/053R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -96,8 +97,8 @@ public theorem Homeomorph.image_irreducibleComponents {α : Type u} {β : Type v
     (fun Z => e '' Z) '' irreducibleComponents α = irreducibleComponents β := by
   refine Set.Subset.antisymm ?_ fun C hC => ?_
   · rintro _ ⟨Z, hZ, rfl⟩
-    exact e.image_mem_irreducibleComponents hZ
-  · exact ⟨e.symm '' C, e.symm.image_mem_irreducibleComponents hC,
+    exact (image_mem_irreducibleComponents e hZ)
+  · exact ⟨e.symm '' C, (image_mem_irreducibleComponents e.symm hC),
       by simp only [Set.image_image, Homeomorph.apply_symm_apply, Set.image_id']⟩
 
 /-- Being the union of the ambient irreducible components it contains — the shape of the
@@ -110,7 +111,7 @@ public theorem Homeomorph.eq_sUnion_irreducibleComponents_image {α : Type u} {�
   rintro _ ⟨x, hx, rfl⟩
   rw [h] at hx
   obtain ⟨Z, ⟨hZ, hZW⟩, hxZ⟩ := hx
-  exact ⟨e '' Z, ⟨e.image_mem_irreducibleComponents hZ, Set.image_mono hZW⟩, ⟨x, hxZ, rfl⟩⟩
+  exact ⟨e '' Z, ⟨(image_mem_irreducibleComponents e hZ), Set.image_mono hZW⟩, ⟨x, hxZ, rfl⟩⟩
 
 /-- Being the union of the ambient irreducible components it contains transports forward along a
 homeomorphism carrying the one set to the other. -/
@@ -119,7 +120,7 @@ public theorem Homeomorph.eq_sUnion_irreducibleComponents_of_image {α : Type u}
     (hWV : e '' W = V)
     (h : W = ⋃₀ {Z : Set α | Z ∈ irreducibleComponents α ∧ Z ⊆ W}) :
     V = ⋃₀ {Z : Set β | Z ∈ irreducibleComponents β ∧ Z ⊆ V} :=
-  hWV ▸ e.eq_sUnion_irreducibleComponents_image h
+  hWV ▸ (eq_sUnion_irreducibleComponents_image e h)
 
 /-- A set that fails to be the union of the ambient irreducible components it contains has that
 failure transported back along a homeomorphism carrying it to the given set. -/
@@ -128,9 +129,10 @@ public theorem Homeomorph.ne_sUnion_irreducibleComponents_of_image {α : Type u}
     (hWV : e '' W = V)
     (hV : V ≠ ⋃₀ {Z : Set β | Z ∈ irreducibleComponents β ∧ Z ⊆ V}) :
     W ≠ ⋃₀ {Z : Set α | Z ∈ irreducibleComponents α ∧ Z ⊆ W} :=
-  fun h => hV (hWV ▸ e.eq_sUnion_irreducibleComponents_image h)
+  fun h => hV (hWV ▸ (eq_sUnion_irreducibleComponents_image e h))
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-! ### The support of a single element of a ring -/
 
@@ -140,30 +142,30 @@ variable {C : Type u} [CommRing C]
 condition (4) of the last paragraph of the proof of Stacks 053R, read as a statement about the
 support. -/
 public theorem nonempty_zeroLocus_singleton_iff (g : C) :
-    (zeroLocus {g} : Set (PrimeSpectrum C)).Nonempty ↔ ¬ IsUnit g := by
+    (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum C)).Nonempty ↔ ¬ IsUnit g := by
   rw [← Set.ne_empty_iff_nonempty, ← Ideal.span_singleton_eq_top (α := C) (x := g),
-    ← zeroLocus_span]
-  exact not_congr zeroLocus_empty_iff_eq_top
+    ← PrimeSpectrum.zeroLocus_span]
+  exact not_congr PrimeSpectrum.zeroLocus_empty_iff_eq_top
 
 /-- The closed set cut out by a prime ideal lies in the support of `g` exactly when the prime
 contains `g`. -/
 public theorem zeroLocus_subset_zeroLocus_singleton_iff_mem {Q : Ideal C} (hQ : Q.IsPrime)
-    (g : C) : zeroLocus (Q : Set C) ⊆ zeroLocus {g} ↔ g ∈ Q := by
-  rw [← zeroLocus_span {g}, zeroLocus_subset_zeroLocus_iff, hQ.radical, Ideal.span_le,
+    (g : C) : PrimeSpectrum.zeroLocus (Q : Set C) ⊆ PrimeSpectrum.zeroLocus {g} ↔ g ∈ Q := by
+  rw [← PrimeSpectrum.zeroLocus_span {g}, PrimeSpectrum.zeroLocus_subset_zeroLocus_iff, hQ.radical, Ideal.span_le,
     Set.singleton_subset_iff, SetLike.mem_coe]
 
 /-- An irreducible component of `Spec C` lies in the support of `g` exactly when some minimal
 prime of `C` contains `g`. This is condition (5) of the last paragraph of the proof of
 Stacks 053R, read as a statement about the support. -/
 public theorem exists_mem_irreducibleComponents_subset_zeroLocus_singleton_iff (g : C) :
-    (∃ Z ∈ irreducibleComponents (PrimeSpectrum C), Z ⊆ zeroLocus {g}) ↔
+    (∃ Z ∈ irreducibleComponents (PrimeSpectrum C), Z ⊆ PrimeSpectrum.zeroLocus {g}) ↔
       ∃ Q ∈ minimalPrimes C, g ∈ Q := by
-  rw [← zeroLocus_minimalPrimes]
+  rw [← PrimeSpectrum.zeroLocus_minimalPrimes]
   constructor
   · rintro ⟨Z, ⟨Q, hQ, rfl⟩, hZ⟩
     exact ⟨Q, hQ, (zeroLocus_subset_zeroLocus_singleton_iff_mem hQ.1.1 g).mp hZ⟩
   · rintro ⟨Q, hQ, hgQ⟩
-    exact ⟨zeroLocus (Q : Set C), ⟨Q, hQ, rfl⟩,
+    exact ⟨PrimeSpectrum.zeroLocus (Q : Set C), ⟨Q, hQ, rfl⟩,
       (zeroLocus_subset_zeroLocus_singleton_iff_mem hQ.1.1 g).mpr hgQ⟩
 
 /-- **The contradiction that closes the reduction of Stacks 053R to the Noetherian case.** If `g`
@@ -173,9 +175,9 @@ first hypothesis, while by the second no irreducible component is contained in i
 is empty. -/
 public theorem zeroLocus_singleton_ne_sUnion_irreducibleComponents (g : C)
     (hunit : ¬ IsUnit g) (hmin : ∀ Q ∈ minimalPrimes C, g ∉ Q) :
-    (zeroLocus {g} : Set (PrimeSpectrum C)) ≠
+    (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum C)) ≠
       ⋃₀ {Z : Set (PrimeSpectrum C) | Z ∈ irreducibleComponents (PrimeSpectrum C) ∧
-        Z ⊆ zeroLocus {g}} := by
+        Z ⊆ PrimeSpectrum.zeroLocus {g}} := by
   intro h
   obtain ⟨x, hx⟩ := (nonempty_zeroLocus_singleton_iff g).mpr hunit
   rw [h] at hx
@@ -213,21 +215,22 @@ At `𝔭 = ⊥` for `A` a domain this is condition (2), that `g ⊗ 1` is invert
 general `𝔭` it is condition (4). -/
 public theorem not_isUnit_algebraMap_fiber_iff (g : B) :
     ¬ IsUnit (algebraMap B (p.asIdeal.Fiber B) g) ↔
-      ∃ 𝔮 : PrimeSpectrum B, comap (algebraMap A B) 𝔮 = p ∧ g ∈ 𝔮.asIdeal := by
+      ∃ 𝔮 : PrimeSpectrum B, PrimeSpectrum.comap (algebraMap A B) 𝔮 = p ∧ g ∈ 𝔮.asIdeal := by
   rw [← nonempty_zeroLocus_singleton_iff]
   constructor
   · rintro ⟨q, hq⟩
-    exact ⟨comap (algebraMap B (p.asIdeal.Fiber B)) q,
+    exact ⟨PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) q,
       (exists_comap_eq_iff_comap_algebraMap_eq A B p _).mp ⟨q, rfl⟩,
-      (mem_zeroLocus _ _).mp hq (Set.mem_singleton _)⟩
+      (PrimeSpectrum.mem_zeroLocus _ _).mp hq (Set.mem_singleton _)⟩
   · rintro ⟨𝔮, h𝔮, hg⟩
     obtain ⟨q, hq⟩ := (exists_comap_eq_iff_comap_algebraMap_eq A B p 𝔮).mpr h𝔮
-    exact ⟨q, (mem_zeroLocus _ _).mpr (Set.singleton_subset_iff.mpr
-      (hq ▸ hg : g ∈ (comap (algebraMap B (p.asIdeal.Fiber B)) q).asIdeal))⟩
+    exact ⟨q, (PrimeSpectrum.mem_zeroLocus _ _).mpr (Set.singleton_subset_iff.mpr
+      (hq ▸ hg : g ∈ (PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) q).asIdeal))⟩
 
 end PrimeSpectrum
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] (p : PrimeSpectrum A)
 
@@ -236,7 +239,7 @@ under `AlgebraicGeometry.fiberSpecHomeo`, the support of the image of `g` in the
 `κ(𝔭) ⊗[A] B`. -/
 public theorem fiberSpecHomeo_image_preimage_zeroLocus (g : B) :
     fiberSpecHomeo A B p ''
-        ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹'
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹'
           (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum B))) =
       (PrimeSpectrum.zeroLocus {algebraMap B (p.asIdeal.Fiber B) g} :
         Set (PrimeSpectrum (p.asIdeal.Fiber B))) :=
@@ -256,16 +259,17 @@ public theorem fiberι_preimage_zeroLocus_ne_sUnion_irreducibleComponents (g : B
     (hunit : ¬ IsUnit (algebraMap B (p.asIdeal.Fiber B) g))
     (hmin : ∀ Q ∈ minimalPrimes (p.asIdeal.Fiber B),
       algebraMap B (p.asIdeal.Fiber B) g ∉ Q) :
-    ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹'
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹'
         (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum B))) ≠
-      ⋃₀ {Z : Set ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p) |
-        Z ∈ irreducibleComponents ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p) ∧
-        Z ⊆ (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹'
+      ⋃₀ {Z : Set ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p) |
+        Z ∈ irreducibleComponents ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p) ∧
+        Z ⊆ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹'
           (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum B))} :=
-  (fiberSpecHomeo A B p).ne_sUnion_irreducibleComponents_of_image
+  (Homeomorph.ne_sUnion_irreducibleComponents_of_image (fiberSpecHomeo A B p)
     (fiberSpecHomeo_image_preimage_zeroLocus A B p g)
-    (PrimeSpectrum.zeroLocus_singleton_ne_sUnion_irreducibleComponents _ hunit hmin)
+    (PrimeSpectrum.zeroLocus_singleton_ne_sUnion_irreducibleComponents _ hunit hmin))
 
 end AlgebraicGeometry
 
 end
+end Stacks

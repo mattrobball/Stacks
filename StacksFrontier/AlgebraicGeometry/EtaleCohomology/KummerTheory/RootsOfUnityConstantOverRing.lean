@@ -263,7 +263,7 @@ include hsep in
 /-- The sheaf map `m ↦ ζ^m` from the constant sheaf `ℤ/n` to `𝐆_m` is locally injective. -/
 theorem isLocallyInjective_rootSheafHom :
     Sheaf.IsLocallyInjective (rootSheafHom f hζ hn) := by
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
   have key {F₁ F₂ F₃ : (X.Etale)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}} (f₁ : F₁ ⟶ F₂) (f₂ : F₂ ⟶ F₃)
       (f₃ : F₁ ⟶ F₃) (fac : f₁ ≫ f₂ = f₃) (h₃ : Presheaf.IsLocallyInjective X.smallEtaleTopology f₃)
       (h₁ : Presheaf.IsLocallySurjective X.smallEtaleTopology f₁) :
@@ -403,7 +403,7 @@ theorem exists_separated_root_of_henselianLocalRing (A : Type*) [CommRing A]
     [HenselianLocalRing A] [IsSepClosed (IsLocalRing.ResidueField A)] {n : ℕ}
     (hn : IsUnit (n : A)) :
     ∃ ζ : A, ζ ^ n = 1 ∧ ∀ i : ℕ, 0 < i → i < n → IsUnit (1 - ζ ^ i) := by
-  open Polynomial in
+  open _root_.Polynomial in
   have hn0 := ne_zero_of_isUnit_natCast hn
   let κ := IsLocalRing.ResidueField A
   let r := IsLocalRing.residue A

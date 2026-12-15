@@ -116,7 +116,7 @@ public def shiftedSumSheafMap :
       ∐ fun n : ℤ => moduleSheaf (ℳ.shift n) :=
   (PreservesCoproduct.iso (Scheme.Modules.pullback (relativeProjToBase s))
       (fun n : ℤ => ℳ.piece n)).hom ≫
-    Sigma.desc fun n => shiftedDegreeSheafMap ℳ n ≫
+    Limits.Sigma.desc fun n => shiftedDegreeSheafMap ℳ n ≫
       Sigma.ι (fun k : ℤ => moduleSheaf (ℳ.shift k)) n
 
 /-- **The canonical map `π^*ℳ ⟶ ⨁_{n ∈ ℤ} (ℳ(n))~` on the summand `π^*ℳ_n`** is the degree-`n`
@@ -157,7 +157,7 @@ degree-`n` value `m / 1 ∈ Γ(Proj 𝒜(W), Γ(W, ℳ)(n)~)` of the map of Tag 
 
 section Chart
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj Stacks.AlgebraicGeometry.ProjStalkGlobalSections
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 open Stacks.AlgebraicGeometry.ProjShiftedSections Stacks.GradedModule
 
 attribute [local instance] ProjectiveSpectrum.isPrime
@@ -218,7 +218,7 @@ public theorem sectionModuleShiftLinearMap_mem (U : s.base.Opens) (n : ℤ) (k :
 the identification `Γ(W, ℳ(n)) = Γ(W, ℳ)(n)`. -/
 public def moduleChartShiftComparison (W : s.base.affineOpens) (n : ℤ) :
     moduleChart (ℳ.shift n) W ⟶
-      associatedModuleSheaf (s.sectionRingGrading W.val)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (s.sectionRingGrading W.val)
         (shiftedGrading (sectionModuleGrading ℳ W.val) n) :=
   Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap
     (s.sectionRingGrading W.val) (sectionModuleGrading (ℳ.shift n) W.val)
@@ -282,7 +282,7 @@ public theorem shiftedDegreeSheafMap_chart (W : s.base.affineOpens) (n : ℤ)
           (preimage_le_opensRange_relativeProjChart W)).hom.hom
         ((((Scheme.Modules.pullbackPushforwardAdjunction (relativeProjToBase s)).homEquiv _ _
           (shiftedDegreeSheafMap ℳ n)).val.app (op W.val)).hom m)) =
-      (associatedModuleSheaf (s.sectionRingGrading W.val)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (s.sectionRingGrading W.val)
           (shiftedGrading (sectionModuleGrading ℳ W.val) n)).val.map (homOfLE le_top).op
         (degreeNToGlobalSections (s.sectionRingGrading W.val) (sectionModuleGrading ℳ W.val) n
           ⟨DirectSum.of (sectionModulePieces ℳ W.val) n m,
@@ -304,7 +304,7 @@ public theorem shiftedDegreeSheafMap_chart (W : s.base.affineOpens) (n : ℤ)
     (homOfLE hle).op (degreeZeroToGlobalSections (s.sectionRingGrading W.val)
       (sectionModuleGrading (ℳ.shift n) W.val) (degreeZeroSectionElem (ℳ.shift n) W.val
         (((shiftPieceZeroIso ℳ n).hom.val.app (op W.val)).hom m)))).trans
-    (congrArg (fun z => (associatedModuleSheaf (s.sectionRingGrading W.val)
+    (congrArg (fun z => (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (s.sectionRingGrading W.val)
       (shiftedGrading (sectionModuleGrading ℳ W.val) n)).val.map (homOfLE hle).op z)
       (moduleChartShiftComparison_degreeZeroToGlobalSections ℳ W n m))
 

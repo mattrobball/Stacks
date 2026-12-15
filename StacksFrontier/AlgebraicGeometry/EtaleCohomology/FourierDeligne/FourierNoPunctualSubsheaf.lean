@@ -35,14 +35,14 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
 /-- For `P` a punctual sheaf and `A` a sheaf with `H⁰(Φ(A[0])) = 0`, every morphism
 `Φ(P[0]) ⟶ Φ(A[0])` is zero. -/
-theorem fourierTransform_map_eq_zero_of_isPunctual (j : CompactificationOf (Over.mk 𝔸f))
+theorem fourierTransform_map_eq_zero_of_isPunctual (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     {P A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (hP : IsPunctualEtaleModule Λ P)
     (hA : IsZero ((DerivedCategory.Plus.homologyFunctor _ 0).obj
       ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj A))))
@@ -65,8 +65,8 @@ theorem fourierTransform_map_eq_zero_of_isPunctual (j : CompactificationOf (Over
 /-- Let `ψ` be an additive character of `k` with `∑ ψ = 0`, with `#k` invertible in `Λ`. A sheaf
 `A` with finite geometric stalks and `H⁰(Φ(A[0])) = 0` has no nonzero punctual subsheaf. -/
 theorem isZero_of_mono_of_isZero_homology_zero_fourierTransform (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     {P A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (ι : P ⟶ A) [Mono ι]
     (hP : IsPunctualEtaleModule Λ P)
     (hAf : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),

@@ -39,6 +39,7 @@ merely asserted to exist.
 * [Stacks Project, Tag 0BEA](https://stacks.math.columbia.edu/tag/0BEA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -46,6 +47,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section DualNumbers
 
@@ -118,23 +120,23 @@ lemma ofHom_dualNumberCongr_symm_comp (e : R ≃+* K) :
 /-- On spectra, the two dual-number isomorphisms attached to an identification compose to the
 identity. -/
 lemma specMap_dualNumberCongr_symm_comp (e : R ≃+* K) :
-    Spec.map (CommRingCat.ofHom (dualNumberCongr e).symm.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) = 𝟙 _ := by
-  rw [← Spec.map_comp, ofHom_dualNumberCongr_comp_symm, Spec.map_id]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).symm.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) = 𝟙 _ := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ofHom_dualNumberCongr_comp_symm, AlgebraicGeometry.Spec.map_id]
 
 /-- The companion of `AlgebraicGeometry.specMap_dualNumberCongr_symm_comp` in the other
 order. -/
 lemma specMap_dualNumberCongr_comp_symm (e : R ≃+* K) :
-    Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (dualNumberCongr e).symm.toRingHom) = 𝟙 _ := by
-  rw [← Spec.map_comp, ofHom_dualNumberCongr_symm_comp, Spec.map_id]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).symm.toRingHom) = 𝟙 _ := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ofHom_dualNumberCongr_symm_comp, AlgebraicGeometry.Spec.map_id]
 
 /-- Precomposition with the spectrum of a dual-number isomorphism is injective. -/
-private lemma cancel_specMap_dualNumberCongr (e : R ≃+* K) {Z : Scheme.{u}}
-    {g g' : Spec (.of (DualNumber R)) ⟶ Z}
-    (h : Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫ g =
-      Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫ g') : g = g' :=
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) :=
+private lemma cancel_specMap_dualNumberCongr (e : R ≃+* K) {Z : AlgebraicGeometry.Scheme.{u}}
+    {g g' : AlgebraicGeometry.Spec (.of (DualNumber R)) ⟶ Z}
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫ g =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫ g') : g = g' :=
+  haveI : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)) :=
     ⟨⟨_, specMap_dualNumberCongr_comp_symm e, specMap_dualNumberCongr_symm_comp e⟩⟩
   (cancel_epi _).1 h
 
@@ -142,14 +144,14 @@ end DualNumbersSpec
 
 /-- The canonical semilinear identification between the relative tangent space at `x` and the
 tangent space of the fibre through `x` at the corresponding point. -/
-structure TangentSpaceFiberEquiv {X S : Scheme.{u}} (f : X ⟶ S) (x : X) where
+structure TangentSpaceFiberEquiv {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) where
   /-- The canonical identification of the residue fields of `f.asFiber x` and `x`. -/
   residueFieldEquiv :
     (f.fiber (f x)).residueField (f.asFiber x) ≃+* X.residueField x
   /-- The residue-field identification is the one induced by the canonical residue-field point
   of the fibre. -/
   residueFieldEquiv_spec :
-    Spec.map (CommRingCat.ofHom residueFieldEquiv.toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom residueFieldEquiv.toRingHom) ≫
         (f.fiber (f x)).fromSpecResidueField (f.asFiber x) =
       f.asFiberHom x
   /-- The additive equivalence between the two tangent spaces. -/
@@ -158,7 +160,7 @@ structure TangentSpaceFiberEquiv {X S : Scheme.{u}} (f : X ⟶ S) (x : X) where
       DottedTangentArrow (f.fiberToSpecResidueField (f x)) (f.asFiber x)
   /-- The equivalence is induced by the inclusion of the fibre into `X`. -/
   toAddEquiv_fiberι (v : DottedTangentArrow f x) :
-    Spec.map (CommRingCat.ofHom (dualNumberCongr residueFieldEquiv).toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr residueFieldEquiv).toRingHom) ≫
         (toAddEquiv v).val ≫ f.fiberι (f x) = v.val
   /-- The equivalence is semilinear for the canonical residue-field isomorphism. -/
   toAddEquiv_smul (r : X.residueField x) (v : DottedTangentArrow f x) :
@@ -175,20 +177,20 @@ lemma eqCast_addEquiv_apply {I : Type u} {A : I → Type u} {B : Type u}
 
 /-- Transporting a tangent arrow along an equality of base points changes its underlying
 morphism only by the induced isomorphism of dual-number rings. -/
-lemma dottedArrow_eqCast_val {X S : Scheme.{u}} (f : X ⟶ S)
+lemma dottedArrow_eqCast_val {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     {x y : X} (h : y = x) (v : DottedTangentArrow f x) :
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (dualNumberCongr (X.residueFieldCongr h).commRingCatIsoToRingEquiv).toRingHom) ≫
         (Eq.mp (congrArg (DottedTangentArrow f) h.symm) v).val = v.val := by
   cases h
-  rw [Scheme.residueFieldCongr_refl]
+  rw [AlgebraicGeometry.Scheme.residueFieldCongr_refl]
   have hid : dualNumberCongr ((Iso.refl (X.residueField x)).commRingCatIsoToRingEquiv) =
       RingEquiv.refl (DualNumber (X.residueField x)) :=
     RingEquiv.ext fun _ => rfl
   rw [hid]
   simp
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-- The inclusion of the fibre through `x` induces an isomorphism on residue fields at `x`. -/
 lemma isIso_residueFieldMap_fiberι :
@@ -197,7 +199,7 @@ lemma isIso_residueFieldMap_fiberι :
   set z := f.asFiber x with hz
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨(j.residueFieldMap z).hom.injective, ?_⟩
-  have heq := Scheme.residue_residueFieldMap j z
+  have heq := AlgebraicGeometry.Scheme.residue_residueFieldMap j z
   have hsurj : Function.Surjective (j.stalkMap z ≫
       (f.fiber (f x)).residue z).hom := by
     rw [CommRingCat.hom_comp]
@@ -244,7 +246,7 @@ private lemma residueFieldMap_fiberι_comp_fiberResidueFieldEquiv :
 /-- The residue-field identification of `AlgebraicGeometry.fiberResidueFieldEquiv` is the one
 induced by the canonical residue-field point of the fibre. -/
 lemma fiberResidueFieldEquiv_spec :
-    Spec.map (CommRingCat.ofHom (fiberResidueFieldEquiv f x).toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fiberResidueFieldEquiv f x).toRingHom) ≫
         (f.fiber (f x)).fromSpecResidueField (f.asFiber x) =
       f.asFiberHom x := by
   let z := f.asFiber x
@@ -253,22 +255,22 @@ lemma fiberResidueFieldEquiv_spec :
   have hjz : j z = x := f.fiberι_asFiber x
   let e : (f.fiber (f x)).residueField z ≃+* X.residueField x :=
     fiberResidueFieldEquiv f x
-  change Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
       (f.fiber (f x)).fromSpecResidueField z = f.asFiberHom x
   apply (cancel_mono j).1
-  rw [Category.assoc, ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
   have hCongr := X.residueFieldCongr_fromSpecResidueField hjz
   have hRing := residueFieldMap_fiberι_comp_fiberResidueFieldEquiv f x
-  have hSpec := congrArg Spec.map hRing
+  have hSpec := congrArg AlgebraicGeometry.Spec.map hRing
   calc
-    _ = Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-        Spec.map (j.residueFieldMap z) ≫ X.fromSpecResidueField (j z) := by rfl
-    _ = Spec.map ((X.residueFieldCongr hjz).hom) ≫
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (j.residueFieldMap z) ≫ X.fromSpecResidueField (j z) := by rfl
+    _ = AlgebraicGeometry.Spec.map ((X.residueFieldCongr hjz).hom) ≫
         X.fromSpecResidueField (j z) := by
-          rw [← Spec.map_comp_assoc]
+          rw [← AlgebraicGeometry.Spec.map_comp_assoc]
           exact congrArg (fun k => k ≫ X.fromSpecResidueField (j z)) hSpec
     _ = X.fromSpecResidueField x := hCongr
-    _ = f.asFiberHom x ≫ j := (Scheme.Hom.asFiberHom_fiberι f x).symm
+    _ = f.asFiberHom x ≫ j := (AlgebraicGeometry.Scheme.Hom.asFiberHom_fiberι f x).symm
 
 /-- Tangent arrows of the fibre at `f.asFiber x` are the same data as tangent arrows of the
 composite of the fibre inclusion with `f`: a derivation annihilates the image of the residue
@@ -299,11 +301,11 @@ noncomputable def fiberTangentBridge :
       D ∈ tangentDerivations p z ↔
         D ∈ tangentDerivations (j ≫ f) z := by
     rw [hcomp]
-    change (∀ b : (Spec (S.residueField (f x))).presheaf.stalk (p z),
+    change (∀ b : (AlgebraicGeometry.Spec (S.residueField (f x))).presheaf.stalk (p z),
         D (p.stalkMap z b) = 0) ↔
       (∀ a : S.presheaf.stalk ((p ≫ q) z),
         D ((p ≫ q).stalkMap z a) = 0)
-    simp only [Scheme.Hom.stalkMap_comp]
+    simp only [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     have hq := q.stalkMap_surjective (p z)
     constructor
     · intro h a
@@ -343,7 +345,7 @@ the inclusion, pulled back along the dual-number isomorphism of the residue fiel
 private lemma tangentMap_fiberι_val (θ : DottedTangentArrow (f.fiberι (f x) ≫ f) (f.asFiber x)) :
     letI := isIso_residueFieldMap_fiberι f x
     (tangentMap (f.fiberι (f x)) (f.fiberι (f x) ≫ f) f rfl (f.asFiber x) θ).val =
-      Spec.map (CommRingCat.ofHom (dualNumberCongr (fiberResidueFieldIso f x)).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr (fiberResidueFieldIso f x)).toRingHom) ≫
         θ.val ≫ f.fiberι (f x) :=
   letI := isIso_residueFieldMap_fiberι f x
   tangentMap_apply (f.fiberι (f x)) (f.fiberι (f x) ≫ f) f rfl (f.asFiber x) θ _
@@ -381,8 +383,8 @@ lemma surjective_tangentMap_fiberι :
   let e0 : (f.fiber (f x)).residueField z ≃+* X.residueField (j z) :=
     ((asIso (j.residueFieldMap z)).symm).commRingCatIsoToRingEquiv
   let α := dualNumberCongr e0
-  let θ' := Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫ θ.val
-  let b := Spec.map (CommRingCat.ofHom
+  let θ' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫ θ.val
+  let b := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (((algebraMap ((f.fiber (f x)).residueField z)
         (DualNumber ((f.fiber (f x)).residueField z))).comp
         (e.symm.toRingHom.comp (f.residueFieldMap x).hom))))
@@ -390,10 +392,10 @@ lemma surjective_tangentMap_fiberι :
   have hRing := residueFieldMap_fiberι_comp_fiberResidueFieldEquiv f x
   have hR : (j ≫ f).residueFieldMap z ≫ CommRingCat.ofHom e.toRingHom =
       c.hom ≫ f.residueFieldMap x := by
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     refine (Category.assoc _ _ _).trans ?_
     rw [hRing]
-    exact Scheme.Hom.residueFieldMap_congr' (f := f) hjz
+    exact AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr' (f := f) hjz
   have hRpt (s' : S.residueField ((j ≫ f) z)) :
       ((j ≫ f).residueFieldMap z).hom s' =
         e.symm ((f.residueFieldMap x).hom ((c.hom).hom s')) := by
@@ -401,7 +403,7 @@ lemma surjective_tangentMap_fiberι :
         (f.residueFieldMap x).hom ((c.hom).hom s') :=
       DFunLike.congr_fun (congrArg CommRingCat.Hom.hom hR) s'
     rw [← ha, e.symm_apply_apply]
-  have hq : q = Spec.map c.hom ≫
+  have hq : q = AlgebraicGeometry.Spec.map c.hom ≫
       S.fromSpecResidueField (f (j z)) := by
     dsimp [q, c]
     exact (S.residueFieldCongr_fromSpecResidueField
@@ -415,21 +417,21 @@ lemma surjective_tangentMap_fiberι :
       (((algebraMap ((f.fiber (f x)).residueField z)
         (DualNumber ((f.fiber (f x)).residueField z))).comp
         (e.symm.toRingHom.comp (f.residueFieldMap x).hom)))
-    have hBR : Spec.map aF ≫ Spec.map ((j ≫ f).residueFieldMap z) =
-        Spec.map bF ≫ Spec.map c.hom := by
+    have hBR : AlgebraicGeometry.Spec.map aF ≫ AlgebraicGeometry.Spec.map ((j ≫ f).residueFieldMap z) =
+        AlgebraicGeometry.Spec.map bF ≫ AlgebraicGeometry.Spec.map c.hom := by
       have hRingBase :
           (j ≫ f).residueFieldMap z ≫ aF = c.hom ≫ bF := by
         refine CommRingCat.hom_ext (RingHom.ext fun s' => ?_)
         change aF.hom (((j ≫ f).residueFieldMap z).hom s') = bF.hom ((c.hom).hom s')
         rw [hRpt s']
         rfl
-      exact (Spec.map_comp _ _).symm.trans
-        ((congrArg Spec.map hRingBase).trans (Spec.map_comp _ _))
+      exact (AlgebraicGeometry.Spec.map_comp _ _).symm.trans
+        ((congrArg AlgebraicGeometry.Spec.map hRingBase).trans (AlgebraicGeometry.Spec.map_comp _ _))
     calc
-      _ = Spec.map aF ≫ Spec.map ((j ≫ f).residueFieldMap z) ≫
+      _ = AlgebraicGeometry.Spec.map aF ≫ AlgebraicGeometry.Spec.map ((j ≫ f).residueFieldMap z) ≫
             S.fromSpecResidueField (f (j z)) := by
           dsimp [dualNumberBasePoint]
-      _ = (Spec.map bF ≫ Spec.map c.hom) ≫
+      _ = (AlgebraicGeometry.Spec.map bF ≫ AlgebraicGeometry.Spec.map c.hom) ≫
             S.fromSpecResidueField (f (j z)) :=
           (Category.assoc _ _ _).symm.trans
             (congrArg (fun k => k ≫ S.fromSpecResidueField (f (j z))) hBR)
@@ -441,17 +443,17 @@ lemma surjective_tangentMap_fiberι :
     intro a
     rfl
   have hfromSpec :
-      Spec.map (CommRingCat.ofHom e0.symm.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e0.symm.toRingHom) ≫
           X.fromSpecResidueField (j z) =
         (f.fiber (f x)).fromSpecResidueField z ≫ j := by
     rw [he0]
-    exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j z
+    exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j z
   have hcompat0 : θ' ≫ f = dualNumberBasePoint (j ≫ f) z := by
     have hfSpec :
-        Spec.map (f.residueFieldMap (j z)) ≫
+        AlgebraicGeometry.Spec.map (f.residueFieldMap (j z)) ≫
             S.fromSpecResidueField (f (j z)) =
           X.fromSpecResidueField (j z) ≫ f := by
-      exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f (j z)
+      exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f (j z)
     have hcoeff :
         CommRingCat.ofHom
             (algebraMap (X.residueField (j z))
@@ -475,63 +477,63 @@ lemma surjective_tangentMap_fiberι :
         rw [TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inl]
         exact map_zero e0.symm
     have hcoeffSpec :
-        Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
-            Spec.map (CommRingCat.ofHom (algebraMap
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
               (X.residueField (j z))
               (DualNumber (X.residueField (j z))))) =
-          Spec.map (CommRingCat.ofHom (algebraMap
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
             ((f.fiber (f x)).residueField z)
             (DualNumber ((f.fiber (f x)).residueField z)))) ≫
-            Spec.map (CommRingCat.ofHom e0.symm.toRingHom) := by
-      rw [← Spec.map_comp, ← Spec.map_comp]
-      exact congrArg Spec.map hcoeff
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom e0.symm.toRingHom) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map hcoeff
     have hbasef : dualNumberBasePoint f (j z) =
-        Spec.map (CommRingCat.ofHom (algebraMap
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
           (X.residueField (j z))
           (DualNumber (X.residueField (j z))))) ≫
           X.fromSpecResidueField (j z) ≫ f := by
       dsimp [dualNumberBasePoint]
       simp
     have hbasejf : dualNumberBasePoint (j ≫ f) z =
-        Spec.map (CommRingCat.ofHom (algebraMap
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
           ((f.fiber (f x)).residueField z)
           (DualNumber ((f.fiber (f x)).residueField z)))) ≫
           (f.fiber (f x)).fromSpecResidueField z ≫ j ≫ f := by
       dsimp [dualNumberBasePoint]
       simp [Category.assoc]
     calc
-      θ' ≫ f = Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
+      θ' ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
           (θ.val ≫ f) := by simp [θ', Category.assoc]
-      _ = Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
             dualNumberBasePoint f (j z) := by
           rw [θ.property.2]
-      _ = Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
-            (Spec.map (CommRingCat.ofHom (algebraMap
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
               (X.residueField (j z))
               (DualNumber (X.residueField (j z))))) ≫
               X.fromSpecResidueField (j z) ≫ f) := by rw [hbasef]
-      _ = Spec.map (CommRingCat.ofHom (algebraMap
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
             ((f.fiber (f x)).residueField z)
             (DualNumber ((f.fiber (f x)).residueField z)))) ≫
             (f.fiber (f x)).fromSpecResidueField z ≫ j ≫ f := by
           calc
-            _ = ((Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
-                Spec.map (CommRingCat.ofHom (algebraMap
+            _ = ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫
+                AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
                   (X.residueField (j z))
                   (DualNumber (X.residueField (j z)))))) ≫
                 X.fromSpecResidueField (j z)) ≫ f := by simp [Category.assoc]
-            _ = ((Spec.map (CommRingCat.ofHom (algebraMap
+            _ = ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
                   ((f.fiber (f x)).residueField z)
                   (DualNumber ((f.fiber (f x)).residueField z)))) ≫
-                Spec.map (CommRingCat.ofHom e0.symm.toRingHom)) ≫
+                AlgebraicGeometry.Spec.map (CommRingCat.ofHom e0.symm.toRingHom)) ≫
                 X.fromSpecResidueField (j z)) ≫ f := by
                   rw [hcoeffSpec]
-            _ = (Spec.map (CommRingCat.ofHom (algebraMap
+            _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
                   ((f.fiber (f x)).residueField z)
                   (DualNumber ((f.fiber (f x)).residueField z)))) ≫
                 ((f.fiber (f x)).fromSpecResidueField z ≫ j)) ≫ f := by
                   simpa [Category.assoc] using congrArg
-                    (fun k => (Spec.map (CommRingCat.ofHom (algebraMap
+                    (fun k => (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
                       ((f.fiber (f x)).residueField z)
                       (DualNumber ((f.fiber (f x)).residueField z)))) ≫ k) ≫ f)
                     hfromSpec
@@ -542,7 +544,7 @@ lemma surjective_tangentMap_fiberι :
       θ' ≫ f = dualNumberBasePoint (j ≫ f) z := hcompat0
       _ = b ≫ q := hbasePoint
       _ = b ≫ S.fromSpecResidueField (f x) := rfl
-  let ηval : Spec (.of (DualNumber ((f.fiber (f x)).residueField z))) ⟶
+  let ηval : AlgebraicGeometry.Spec (.of (DualNumber ((f.fiber (f x)).residueField z))) ⟶
       f.fiber (f x) := by
     change _ ⟶ pullback f (S.fromSpecResidueField (f x))
     exact pullback.lift θ' b hcompat
@@ -558,12 +560,12 @@ lemma surjective_tangentMap_fiberι :
       (f.fiber (f x)).fromSpecResidueField z := by
     have hclosedcomp :
         dualNumberClosedPoint (f.fiber (f x)) z ≫
-            Spec.map (CommRingCat.ofHom α.symm.toRingHom) =
-          Spec.map (CommRingCat.ofHom e0.symm.toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom e0.symm.toRingHom) ≫
             dualNumberClosedPoint X (j z) := by
       dsimp [dualNumberClosedPoint]
-      rw [← Spec.map_comp, ← Spec.map_comp]
-      apply congrArg Spec.map
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+      apply congrArg AlgebraicGeometry.Spec.map
       apply CommRingCat.hom_ext
       apply RingHom.ext
       intro w
@@ -571,7 +573,7 @@ lemma surjective_tangentMap_fiberι :
     apply (cancel_mono j).mp
     rw [Category.assoc, hfst]
     change (dualNumberClosedPoint (f.fiber (f x)) z ≫
-      Spec.map (CommRingCat.ofHom α.symm.toRingHom)) ≫ θ.val =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom)) ≫ θ.val =
         (f.fiber (f x)).fromSpecResidueField z ≫ j
     rw [hclosedcomp, Category.assoc, θ.property.1,
       hfromSpec]
@@ -587,17 +589,17 @@ lemma surjective_tangentMap_fiberι :
   apply Subtype.ext
   show (T η).val = θ.val
   rw [tangentMap_fiberι_val]
-  change Spec.map (CommRingCat.ofHom α.toRingHom) ≫ ηval ≫ j = θ.val
-  have hαinv : Spec.map (CommRingCat.ofHom α.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom α.symm.toRingHom) = 𝟙 _ :=
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ ηval ≫ j = θ.val
+  have hαinv : AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) = 𝟙 _ :=
     specMap_dualNumberCongr_comp_symm e0
   calc
-    Spec.map (CommRingCat.ofHom α.toRingHom) ≫ ηval ≫ j =
-        Spec.map (CommRingCat.ofHom α.toRingHom) ≫ θ' := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ ηval ≫ j =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ θ' := by
       rw [hfst]
     _ = θ.val := by
-      change (Spec.map (CommRingCat.ofHom α.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom α.symm.toRingHom)) ≫ θ.val = θ.val
+      change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom)) ≫ θ.val = θ.val
       rw [hαinv, Category.id_comp]
 
 /-- The relative tangent space at the image of `f.asFiber x` under the inclusion of the
@@ -647,7 +649,7 @@ lemma tangentMap_fiberTangentCore
 /-- The identification of `AlgebraicGeometry.fiberTangentEquiv` is the one induced by the
 inclusion of the fibre into `X`. -/
 lemma fiberTangentEquiv_fiberι (v : DottedTangentArrow f x) :
-    Spec.map (CommRingCat.ofHom (dualNumberCongr (fiberResidueFieldEquiv f x)).toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr (fiberResidueFieldEquiv f x)).toRingHom) ≫
         (fiberTangentEquiv f x v).val ≫ f.fiberι (f x) = v.val := by
   let z := f.asFiber x
   let j := f.fiberι (f x)
@@ -656,7 +658,7 @@ lemma fiberTangentEquiv_fiberι (v : DottedTangentArrow f x) :
   let e : (f.fiber (f x)).residueField z ≃+* X.residueField x :=
     fiberResidueFieldEquiv f x
   let T := tangentMap j (j ≫ f) f rfl z
-  change Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫
       (fiberTangentEquiv f x v).val ≫ j = v.val
   let v' : DottedTangentArrow f (j z) :=
     Eq.mp (congrArg (DottedTangentArrow f) hjz.symm) v
@@ -678,18 +680,18 @@ lemma fiberTangentEquiv_fiberι (v : DottedTangentArrow f x) :
     intro u
     cases u with
     | mk a b => rfl
-  have hSpec : Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) =
-      Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom α.toRingHom) := by
-    rw [hdual, ← Spec.map_comp]
+  have hSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) := by
+    rw [hdual, ← AlgebraicGeometry.Spec.map_comp]
     rfl
   calc
-    _ = (Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom α.toRingHom)) ≫ w.val ≫ j := by rw [hSpec]
-    _ = Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫
-          (Spec.map (CommRingCat.ofHom α.toRingHom) ≫ w.val ≫ j) := by
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom)) ≫ w.val ≫ j := by rw [hSpec]
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ w.val ≫ j) := by
             simp [Category.assoc]
-    _ = Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫ v'.val := by
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr γ).toRingHom) ≫ v'.val := by
             rw [hv]
     _ = v.val := dottedArrow_eqCast_val f hjz v
 
@@ -705,17 +707,17 @@ lemma fiberTangentEquiv_smul (r : X.residueField x) (v : DottedTangentArrow f x)
   let p := f.fiberToSpecResidueField (f x)
   apply Subtype.ext
   apply (cancel_mono j).1
-  let σ := Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)
+  let σ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)
   have hscale : σ ≫ scaleDualNumberMap
       ((f.fiber (f x)).residueField z) (e.symm r) =
       scaleDualNumberMap (X.residueField x) r ≫ σ := by
-    change Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (scaleDualNumber
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (scaleDualNumber
           ((f.fiber (f x)).residueField z) (e.symm r)).toRingHom) =
-      Spec.map (CommRingCat.ofHom (scaleDualNumber
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (scaleDualNumber
           (X.residueField x) r).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)
-    rw [← Spec.map_comp, ← Spec.map_comp]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumberCongr e).toRingHom)
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     apply RingHom.ext
@@ -774,3 +776,4 @@ noncomputable def tangentSpaceEquivFiber : TangentSpaceFiberEquiv f x where
 end AlgebraicGeometry
 
 end
+end Stacks

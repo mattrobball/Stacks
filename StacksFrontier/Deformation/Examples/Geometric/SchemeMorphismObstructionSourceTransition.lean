@@ -69,13 +69,13 @@ variable {X Y Y₁ Y₂ : Scheme.{u}} (f : X ⟶ Y) {j₁ : Y ⟶ Y₁} {j₂ : 
 /-- **The map of inverse images of a morphism `b : Y₂ ⟶ Y₁` under `Y`, on induced sections**:
 for `j₂ ≫ b = j₁`, the map `f⁻¹𝒪_{Y₁} ⟶ f⁻¹𝒪_{Y₂}` of `b` takes the section induced by `t` to the
 section induced by `b^♯(t)`. -/
-theorem liftToSheafHom_ambientSection (h : j₂ ≫ b = j₁) (hb : (f ≫ j₂) ≫ b = f ≫ j₁)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.liftToSheafHom_ambientSection (h : j₂ ≫ b = j₁) (hb : (f ≫ j₂) ≫ b = f ≫ j₁)
     {W : TopologicalSpace.Opens Y₁.carrier} {V : TopologicalSpace.Opens X.carrier}
     (hV : V ≤ (TopologicalSpace.Opens.map (f ≫ j₁).toLRSHom.toShHom.hom.base).obj W)
     (hV' : V ≤ (TopologicalSpace.Opens.map (f ≫ j₂).toLRSHom.toShHom.hom.base).obj
       ((TopologicalSpace.Opens.map b.toLRSHom.toShHom.hom.base).obj W))
     (t : Y₁.presheaf.obj (op W)) :
-    ((liftToSheafHom b hb).hom.app (op V)).hom
+    ((Stacks.AlgebraicGeometry.Scheme.liftToSheafHom b hb).hom.app (op V)).hom
         (ambientSection (f ≫ j₁).toLRSHom.toShHom.hom.base Y₁.sheaf hV t) =
       ambientSection (f ≫ j₂).toLRSHom.toShHom.hom.base Y₂.sheaf hV'
         ((b.toLRSHom.toShHom.hom.c.app (op W)).hom t) := by
@@ -83,12 +83,12 @@ theorem liftToSheafHom_ambientSection (h : j₂ ≫ b = j₁) (hb : (f ≫ j₂)
   have key : ∀ {A B : TopCat.Sheaf CommRingCat.{u} X.carrier} (e : A = A) (s : A ⟶ B),
       eqToHom e ≫ s = s := fun e s => by rw [eqToHom_refl, Category.id_comp]
   have hρ : ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
-      (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base).homEquiv _ _) (liftToSheafHom b hb) =
-      ⟨(liftTargetProjection (f ≫ j₂) ≫ b.toLRSHom.toShHom).hom.c⟩ :=
+      (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base).homEquiv _ _) (Stacks.AlgebraicGeometry.Scheme.liftToSheafHom b hb) =
+      ⟨(Stacks.AlgebraicGeometry.Scheme.liftTargetProjection (f ≫ j₂) ≫ b.toLRSHom.toShHom).hom.c⟩ :=
     (congrArg _ (key _ _)).trans (Equiv.apply_symm_apply _ _)
   have hu : ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
         (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base).unit.app Y₁.sheaf).hom.app (op W) ≫
-        (liftToSheafHom b hb).hom.app
+        (Stacks.AlgebraicGeometry.Scheme.liftToSheafHom b hb).hom.app
           (op ((TopologicalSpace.Opens.map (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base).obj W)) =
       b.toLRSHom.toShHom.hom.c.app (op W) ≫
         ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
@@ -96,15 +96,15 @@ theorem liftToSheafHom_ambientSection (h : j₂ ≫ b = j₁) (hb : (f ≫ j₂)
             (op ((TopologicalSpace.Opens.map b.toLRSHom.toShHom.hom.base).obj W)) :=
     congrArg (fun φ : Y₁.sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat.{u} (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base).obj
-        (liftTarget (f ≫ j₂)) => φ.hom.app (op W))
-      ((Adjunction.homEquiv_unit _ _ _ (liftToSheafHom b hb)).symm.trans hρ)
-  have hn := (liftToSheafHom b hb).hom.naturality (homOfLE hV).op
+        (Stacks.AlgebraicGeometry.Scheme.liftTarget (f ≫ j₂)) => φ.hom.app (op W))
+      ((Adjunction.homEquiv_unit _ _ _ (Stacks.AlgebraicGeometry.Scheme.liftToSheafHom b hb)).symm.trans hρ)
+  have hn := (Stacks.AlgebraicGeometry.Scheme.liftToSheafHom b hb).hom.naturality (homOfLE hV).op
   have E : ambientSection (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base Y₁.sheaf hV ≫
-      (liftToSheafHom b hb).hom.app (op V) =
+      (Stacks.AlgebraicGeometry.Scheme.liftToSheafHom b hb).hom.app (op V) =
       b.toLRSHom.toShHom.hom.c.app (op W) ≫
         ambientSection (f ≫ j₂).toLRSHom.toShHom.hom.base Y₂.sheaf hV' := by
-    rw [ambientSection_eq_unit_comp (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base Y₁.sheaf hV,
-      ambientSection_eq_unit_comp (f ≫ j₂).toLRSHom.toShHom.hom.base Y₂.sheaf hV']
+    rw [Stacks.AlgebraicGeometry.ambientSection_eq_unit_comp (f ≫ j₂ ≫ b).toLRSHom.toShHom.hom.base Y₁.sheaf hV,
+      Stacks.AlgebraicGeometry.ambientSection_eq_unit_comp (f ≫ j₂).toLRSHom.toShHom.hom.base Y₂.sheaf hV']
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (_ ≫ ·) hn).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
@@ -114,19 +114,19 @@ theorem liftToSheafHom_ambientSection (h : j₂ ≫ b = j₁) (hb : (f ≫ j₂)
 
 /-- **The map of inverse images of `b : Y₂ ⟶ Y₁` under `Y` lies over `f⁻¹𝒪_Y`**: for
 `j₂ ≫ b = j₁`, it commutes with the reductions `f⁻¹𝒪_{Y_i} ⟶ f⁻¹𝒪_Y`. -/
-theorem liftToSheafHom_comp_liftSourceReduction (h : j₂ ≫ b = j₁)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.liftToSheafHom_comp_liftSourceReduction (h : j₂ ≫ b = j₁)
     (hb : (f ≫ j₂) ≫ b = f ≫ j₁) :
-    liftToSheafHom b hb ≫ liftSourceReduction j₂ f = liftSourceReduction j₁ f := by
+    Stacks.AlgebraicGeometry.Scheme.liftToSheafHom b hb ≫ Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j₂ f = Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j₁ f := by
   have hV' : ∀ W : TopologicalSpace.Opens Y₁.carrier,
       (TopologicalSpace.Opens.map (f ≫ j₁).toLRSHom.toShHom.hom.base).obj W ≤
         (TopologicalSpace.Opens.map (f ≫ j₂).toLRSHom.toShHom.hom.base).obj
           ((TopologicalSpace.Opens.map b.toLRSHom.toShHom.hom.base).obj W) := by
     subst h; exact fun W => le_rfl
   refine pullback_hom_ext_ambientSection _ fun W t => ?_
-  refine (congrArg ((liftSourceReduction j₂ f).hom.app _).hom
-    (liftToSheafHom_ambientSection f h hb le_rfl (hV' W) t)).trans ?_
-  refine (liftSourceReduction_ambientSection j₂ f (hV' W) _).trans ?_
-  refine Eq.trans ?_ (liftSourceReduction_ambientSection j₁ f le_rfl t).symm
+  refine (congrArg ((Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j₂ f).hom.app _).hom
+    (Stacks.AlgebraicGeometry.Scheme.liftToSheafHom_ambientSection f h hb le_rfl (hV' W) t)).trans ?_
+  refine (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction_ambientSection j₂ f (hV' W) _).trans ?_
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction_ambientSection j₁ f le_rfl t).symm
   subst h
   rfl
 
@@ -137,53 +137,53 @@ namespace Deformation.Examples
 open AlgebraicGeometry
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) {pY : Y ⟶ baseSpec (residueFieldBase Λ k)}
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) {pY : Y ⟶ Stacks.Deformation.Examples.baseSpec (Stacks.Deformation.Examples.residueFieldBase Λ k)}
   {M N : FGModuleCat.{u} k}
-  {x : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
-    ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)}
-  {y : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
-    ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj N)}
+  {x : (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
+    ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)}
+  {y : (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
+    ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).obj N)}
   (a : x.val ⟶ y.val)
 
 /-- **The map `f⁻¹𝒪_{Y'_x} ⟶ f⁻¹𝒪_{Y'_y}` induced by a morphism `a` of deformations of `Y`**:
 the map of sheaves of rings of the morphism of schemes `Y'_y ⟶ Y'_x` underlying `a`, which
 restricts to the identity of `Y`. -/
-abbrev sourceIdealTransition :
-    Scheme.liftSource x.val.specialMap f ⟶ Scheme.liftSource y.val.specialMap f :=
-  Scheme.liftToSheafHom (i := f ≫ y.val.specialMap) (j := x.val.specialMap) a.map
+abbrev _root_.Stacks.Deformation.Examples.sourceIdealTransition :
+    Stacks.AlgebraicGeometry.Scheme.liftSource x.val.specialMap f ⟶ Stacks.AlgebraicGeometry.Scheme.liftSource y.val.specialMap f :=
+  Stacks.AlgebraicGeometry.Scheme.liftToSheafHom (i := f ≫ y.val.specialMap) (j := x.val.specialMap) a.map
     (by rw [Category.assoc, a.special_compat])
 
 /-- The induced map commutes with the reductions to `f⁻¹𝒪_Y`. -/
-theorem sourceIdealTransition_comp_reduction :
-    sourceIdealTransition f a ≫ Scheme.liftSourceReduction y.val.specialMap f =
-      Scheme.liftSourceReduction x.val.specialMap f :=
-  Scheme.liftToSheafHom_comp_liftSourceReduction f a.special_compat _
+theorem _root_.Stacks.Deformation.Examples.sourceIdealTransition_comp_reduction :
+    Stacks.Deformation.Examples.sourceIdealTransition f a ≫ Stacks.AlgebraicGeometry.Scheme.liftSourceReduction y.val.specialMap f =
+      Stacks.AlgebraicGeometry.Scheme.liftSourceReduction x.val.specialMap f :=
+  Stacks.AlgebraicGeometry.Scheme.liftToSheafHom_comp_liftSourceReduction f a.special_compat _
 
 /-- **The induced map on induced sections**: the section of `f⁻¹𝒪_{Y'_x}` induced by `t` goes
 to the section of `f⁻¹𝒪_{Y'_y}` induced by the pullback of `t` along `Y'_y ⟶ Y'_x`. -/
-theorem sourceIdealTransition_ambientSection {W : Opens x.val.scheme.carrier}
+theorem _root_.Stacks.Deformation.Examples.sourceIdealTransition_ambientSection {W : Opens x.val.scheme.carrier}
     {V : Opens X.carrier}
     (hV : V ≤ (Opens.map (f ≫ x.val.specialMap).toLRSHom.toShHom.hom.base).obj W)
     (hV' : V ≤ (Opens.map (f ≫ y.val.specialMap).toLRSHom.toShHom.hom.base).obj
       ((Opens.map a.map.toLRSHom.toShHom.hom.base).obj W))
     (t : x.val.scheme.presheaf.obj (op W)) :
-    ((sourceIdealTransition f a).hom.app (op V)).hom
+    ((Stacks.Deformation.Examples.sourceIdealTransition f a).hom.app (op V)).hom
         (Stacks.Topology.ambientSection (f ≫ x.val.specialMap).toLRSHom.toShHom.hom.base
           x.val.scheme.sheaf hV t) =
       Stacks.Topology.ambientSection (f ≫ y.val.specialMap).toLRSHom.toShHom.hom.base
         y.val.scheme.sheaf hV' ((a.map.toLRSHom.toShHom.hom.c.app (op W)).hom t) :=
-  Scheme.liftToSheafHom_ambientSection f a.special_compat _ hV hV' t
+  Stacks.AlgebraicGeometry.Scheme.liftToSheafHom_ambientSection f a.special_compat _ hV hV' t
 
 /-- A morphism of deformations of `Y` over the map `k[M] ⟶ k[N]` of `g : M ⟶ N` (read through
 identifications of the bases with `k[M]`, `k[N]`) is a morphism over `Spec k`. -/
-theorem SchemeDeformationCategory.map_comp_rebase_toBase_comp_squareZeroStructureSpecMap
-    {P Q : SchemeDeformationCategory (Λ := Λ) (k := k) (Over.mk pY)}
-    (eP : P.base = (squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)
-    (eQ : Q.base = (squareZeroExtensionArtinian.{u, u, u} Λ k).obj N) (b : P ⟶ Q) {g : M ⟶ N}
-    (hfac : b.base = eqToHom eP ≫ (squareZeroExtensionArtinian.{u, u, u} Λ k).map g ≫
+theorem _root_.Stacks.Deformation.Examples.SchemeDeformationCategory.map_comp_rebase_toBase_comp_squareZeroStructureSpecMap
+    {P Q : Stacks.Deformation.Examples.SchemeDeformationCategory (Λ := Λ) (k := k) (Over.mk pY)}
+    (eP : P.base = (Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)
+    (eQ : Q.base = (Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).obj N) (b : P ⟶ Q) {g : M ⟶ N}
+    (hfac : b.base = eqToHom eP ≫ (Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).map g ≫
       eqToHom eQ.symm) :
-    b.map ≫ (P.rebase eP).toBase ≫ squareZeroStructureSpecMap M =
-      (Q.rebase eQ).toBase ≫ squareZeroStructureSpecMap N := by
+    b.map ≫ (P.rebase eP).toBase ≫ Stacks.Deformation.Examples.squareZeroStructureSpecMap M =
+      (Q.rebase eQ).toBase ≫ Stacks.Deformation.Examples.squareZeroStructureSpecMap N := by
   obtain ⟨BP, SP, qP, hqP, iP, hiP⟩ := P
   obtain ⟨BQ, SQ, qQ, hqQ, iQ, hiQ⟩ := Q
   dsimp only at eP eQ
@@ -191,62 +191,62 @@ theorem SchemeDeformationCategory.map_comp_rebase_toBase_comp_squareZeroStructur
   rw [eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id] at hfac
   have hw := b.cartesian.w
   rw [hfac] at hw
-  simp only [SchemeDeformationCategory.rebase_toBase, eqToHom_refl, Category.comp_id]
-  rw [← baseSpecMap_comp_squareZeroStructureSpecMap g]
+  simp only [Stacks.Deformation.Examples.SchemeDeformationCategory.rebase_toBase, eqToHom_refl, Category.comp_id]
+  rw [← Stacks.Deformation.Examples.baseSpecMap_comp_squareZeroStructureSpecMap g]
   exact (Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ squareZeroStructureSpecMap M) hw).trans (Category.assoc _ _ _))
+    ((congrArg (· ≫ Stacks.Deformation.Examples.squareZeroStructureSpecMap M) hw).trans (Category.assoc _ _ _))
 
 variable {a} in
 /-- A morphism of deformations of `Y` over the map `k[M] ⟶ k[N]` of `g : M ⟶ N` is a morphism over
 `Spec k`. -/
-theorem map_comp_schemeMorphismPushStructure {g : M ⟶ N}
-    (ha : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).IsHomLift
-      ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a) :
-    a.map ≫ schemeMorphismPushStructure pY x = schemeMorphismPushStructure pY y :=
-  SchemeDeformationCategory.map_comp_rebase_toBase_comp_squareZeroStructureSpecMap x.property
+theorem _root_.Stacks.Deformation.Examples.map_comp_schemeMorphismPushStructure {g : M ⟶ N}
+    (ha : (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).IsHomLift
+      ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a) :
+    a.map ≫ Stacks.Deformation.Examples.schemeMorphismPushStructure pY x = Stacks.Deformation.Examples.schemeMorphismPushStructure pY y :=
+  Stacks.Deformation.Examples.SchemeDeformationCategory.map_comp_rebase_toBase_comp_squareZeroStructureSpecMap x.property
     y.property a
-    (IsHomLift.fac' (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY))
-      ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a)
+    (IsHomLift.fac' (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY))
+      ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a)
 
 variable {a} in
 /-- **The induced map is a map of `k`-algebras**: it carries the `k`-algebra structure of
 `f⁻¹𝒪_{Y'_x}` to the one of `f⁻¹𝒪_{Y'_y}`, for a morphism `a` over the map `k[M] ⟶ k[N]` of some
 `g : M ⟶ N`. -/
-theorem schemeMorphismPushBase_comp_sourceIdealTransition {g : M ⟶ N}
-    (ha : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).IsHomLift
-      ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a) :
-    schemeMorphismPushBase f pY x ≫ sourceIdealTransition f a = schemeMorphismPushBase f pY y := by
-  have hp := map_comp_schemeMorphismPushStructure ha
-  have hf : (f ≫ y.val.specialMap) ≫ schemeMorphismPushStructure pY y =
-      f ≫ x.val.specialMap ≫ schemeMorphismPushStructure pY x := by
+theorem _root_.Stacks.Deformation.Examples.schemeMorphismPushBase_comp_sourceIdealTransition {g : M ⟶ N}
+    (ha : (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).IsHomLift
+      ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a) :
+    Stacks.Deformation.Examples.schemeMorphismPushBase f pY x ≫ Stacks.Deformation.Examples.sourceIdealTransition f a = Stacks.Deformation.Examples.schemeMorphismPushBase f pY y := by
+  have hp := Stacks.Deformation.Examples.map_comp_schemeMorphismPushStructure ha
+  have hf : (f ≫ y.val.specialMap) ≫ Stacks.Deformation.Examples.schemeMorphismPushStructure pY y =
+      f ≫ x.val.specialMap ≫ Stacks.Deformation.Examples.schemeMorphismPushStructure pY x := by
     rw [← hp, ← a.special_compat]
     simp only [Category.assoc]
-  have h2 : Scheme.liftSourceBaseMap (f ≫ y.val.specialMap) x.val.specialMap
-      (schemeMorphismPushStructure pY y) (schemeMorphismPushStructure pY x) f hf ≫
-        sourceIdealTransition f a =
-      Scheme.liftTargetBaseMap (f ≫ y.val.specialMap) (schemeMorphismPushStructure pY y) := by
-    rw [Scheme.liftCondTwo_iff _ _ _ _ f hf, Scheme.homOver_liftToSheafHom, Category.assoc,
+  have h2 : Stacks.AlgebraicGeometry.Scheme.liftSourceBaseMap (f ≫ y.val.specialMap) x.val.specialMap
+      (Stacks.Deformation.Examples.schemeMorphismPushStructure pY y) (Stacks.Deformation.Examples.schemeMorphismPushStructure pY x) f hf ≫
+        Stacks.Deformation.Examples.sourceIdealTransition f a =
+      Stacks.AlgebraicGeometry.Scheme.liftTargetBaseMap (f ≫ y.val.specialMap) (Stacks.Deformation.Examples.schemeMorphismPushStructure pY y) := by
+    rw [Stacks.AlgebraicGeometry.Scheme.liftCondTwo_iff _ _ _ _ f hf, Stacks.AlgebraicGeometry.Scheme.homOver_liftToSheafHom, Category.assoc,
       ← LocallyRingedSpace.comp_toShHom, ← Scheme.Hom.comp_toLRSHom, hp]
   let e := eqToHom (congrArg
-      (fun t : X ⟶ baseSpec (residueFieldBase Λ k) =>
+      (fun t : X ⟶ Stacks.Deformation.Examples.baseSpec (Stacks.Deformation.Examples.residueFieldBase Λ k) =>
         (TopCat.Sheaf.pullback CommRingCat.{u} t.toLRSHom.toShHom.hom.base).obj
-          (baseSpec (residueFieldBase Λ k)).toRingedSpace.sheaf)
+          (Stacks.Deformation.Examples.baseSpec (Stacks.Deformation.Examples.residueFieldBase Λ k)).toRingedSpace.sheaf)
         ((Category.assoc _ _ _).trans
-          (congrArg (f ≫ ·) (specialMap_comp_schemeMorphismPushStructure pY y))).symm)
-  have hx : schemeMorphismPushBase f pY x = e ≫
-      Scheme.liftSourceBaseMap (f ≫ y.val.specialMap) x.val.specialMap
-        (schemeMorphismPushStructure pY y) (schemeMorphismPushStructure pY x) f hf := by
-    rw [schemeMorphismPushBase, Scheme.liftSourceBaseMap, eqToHom_trans_assoc]
+          (congrArg (f ≫ ·) (Stacks.Deformation.Examples.specialMap_comp_schemeMorphismPushStructure pY y))).symm)
+  have hx : Stacks.Deformation.Examples.schemeMorphismPushBase f pY x = e ≫
+      Stacks.AlgebraicGeometry.Scheme.liftSourceBaseMap (f ≫ y.val.specialMap) x.val.specialMap
+        (Stacks.Deformation.Examples.schemeMorphismPushStructure pY y) (Stacks.Deformation.Examples.schemeMorphismPushStructure pY x) f hf := by
+    rw [Stacks.Deformation.Examples.schemeMorphismPushBase, Stacks.AlgebraicGeometry.Scheme.liftSourceBaseMap, eqToHom_trans_assoc]
     rfl
   have hc := Stacks.SheafOfModules.inverseImageCompIso_hom_comp
-    (Scheme.liftTargetProjection (f ≫ y.val.specialMap))
-    (schemeMorphismPushStructure pY y).toLRSHom.toShHom
-  rw [AlgebraicGeometry.RingedSpace.ringedSpaceStructureMap_inverseImageProjection] at hc
+    (Stacks.AlgebraicGeometry.Scheme.liftTargetProjection (f ≫ y.val.specialMap))
+    (Stacks.Deformation.Examples.schemeMorphismPushStructure pY y).toLRSHom.toShHom
+  rw [Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceStructureMap_inverseImageProjection] at hc
   have hc' := (congrArg (_ ≫ ·) (Category.comp_id _)).symm.trans hc
-  have hy : schemeMorphismPushBase f pY y = e ≫
-      Scheme.liftTargetBaseMap (f ≫ y.val.specialMap) (schemeMorphismPushStructure pY y) :=
+  have hy : Stacks.Deformation.Examples.schemeMorphismPushBase f pY y = e ≫
+      Stacks.AlgebraicGeometry.Scheme.liftTargetBaseMap (f ≫ y.val.specialMap) (Stacks.Deformation.Examples.schemeMorphismPushStructure pY y) :=
     congrArg (e ≫ ·) hc'
-  exact ((congrArg (· ≫ sourceIdealTransition f a) hx).trans
+  exact ((congrArg (· ≫ Stacks.Deformation.Examples.sourceIdealTransition f a) hx).trans
     ((Category.assoc _ _ _).trans (congrArg (e ≫ ·) h2))).trans hy.symm
 
 end Deformation.Examples

@@ -62,6 +62,7 @@ primes of `Γ(Spec A, ⊤)`.
 * [Stacks Project, Tag 0BJR](https://stacks.math.columbia.edu/tag/0BJR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace IsLocalRing
@@ -69,6 +70,7 @@ open CategoryTheory TopologicalSpace IsLocalRing
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
 
@@ -76,57 +78,57 @@ variable {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
 equivalence. This is Mathlib's `IsLocalizedModule` instance on `AlgebraicGeometry.tilde.toStalk`
 read through `IsLocalizedModule.linearEquiv`. -/
 public def tildeStalkLinearEquiv (p : PrimeSpectrum (ToType R)) :
-    LocalizedModule p.asIdeal.primeCompl M ≃ₗ[ToType R] ((tilde M).presheaf.stalk p) :=
+    LocalizedModule p.asIdeal.primeCompl M ≃ₗ[ToType R] ((AlgebraicGeometry.tilde M).presheaf.stalk p) :=
   IsLocalizedModule.linearEquiv p.asIdeal.primeCompl
     (LocalizedModule.mkLinearMap p.asIdeal.primeCompl M)
-    (tilde.toStalk M p).hom
+    (AlgebraicGeometry.tilde.toStalk M p).hom
 
 /-- **A prime lies in the support of `M̃` exactly when the localization of `M` there is
 nonzero.** The two modules are isomorphic by `tildeStalkLinearEquiv`, so one is trivial exactly
 when the other is. -/
-public theorem mem_supp_tilde_iff_nontrivial_localizedModule (x : Spec R)
-    (p : PrimeSpectrum (ToType R)) (hp : (p : Spec R) = x) :
-    x ∈ SheafOfModules.supp (tilde M) ↔
+public theorem mem_supp_tilde_iff_nontrivial_localizedModule (x : AlgebraicGeometry.Spec R)
+    (p : PrimeSpectrum (ToType R)) (hp : (p : AlgebraicGeometry.Spec R) = x) :
+    x ∈ SheafOfModules.supp (AlgebraicGeometry.tilde M) ↔
       Nontrivial (LocalizedModule p.asIdeal.primeCompl M) := by
   subst hp
-  refine (SheafOfModules.mem_supp_iff_nontrivial_stalk (tilde M) (p : Spec R)).trans ?_
+  refine (SheafOfModules.mem_supp_iff_nontrivial_stalk (AlgebraicGeometry.tilde M) (p : AlgebraicGeometry.Spec R)).trans ?_
   exact (Equiv.nontrivial_congr (tildeStalkLinearEquiv M p).toEquiv).symm
 
 private instance (p : PrimeSpectrum (ToType R)) :
-    Algebra (ToType R) ((Spec R).presheaf.stalk (p : Spec R)) :=
-  StructureSheaf.stalkAlgebra (ToType R) p
+    Algebra (ToType R) ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
+  AlgebraicGeometry.StructureSheaf.stalkAlgebra (ToType R) p
 
 private instance (p : PrimeSpectrum (ToType R)) :
-    IsLocalization.AtPrime ((Spec R).presheaf.stalk (p : Spec R)) p.asIdeal :=
-  StructureSheaf.IsLocalization.to_stalk R p
+    IsLocalization.AtPrime ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) p.asIdeal :=
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R p
 
 /-- The identification of `A_𝔭` with the stalk of the structure sheaf at `𝔭`. -/
 private def localizationAlgEquivStalk (p : PrimeSpectrum (ToType R)) :
-    Localization.AtPrime p.asIdeal ≃ₐ[ToType R] ((Spec R).presheaf.stalk (p : Spec R)) :=
+    Localization.AtPrime p.asIdeal ≃ₐ[ToType R] ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
   IsLocalization.algEquiv p.asIdeal.primeCompl _ _
 
 private instance (p : PrimeSpectrum (ToType R)) :
-    Algebra (Localization.AtPrime p.asIdeal) ((Spec R).presheaf.stalk (p : Spec R)) :=
+    Algebra (Localization.AtPrime p.asIdeal) ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
   (localizationAlgEquivStalk p).toAlgHom.toAlgebra
 
 private instance (p : PrimeSpectrum (ToType R)) :
-    Module ((Spec R).presheaf.stalk (p : Spec R)) ((tilde M).presheaf.stalk (p : Spec R)) :=
-  Scheme.Modules.instModuleStalk (tilde M) (p : Spec R)
+    Module ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
+  Scheme.Modules.instModuleStalk (AlgebraicGeometry.tilde M) (p : AlgebraicGeometry.Spec R)
 
 private instance (p : PrimeSpectrum (ToType R)) :
-    Module (Localization.AtPrime p.asIdeal) ((tilde M).presheaf.stalk (p : Spec R)) :=
+    Module (Localization.AtPrime p.asIdeal) ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
   Module.compHom _
-    (algebraMap (Localization.AtPrime p.asIdeal) ((Spec R).presheaf.stalk (p : Spec R)))
+    (algebraMap (Localization.AtPrime p.asIdeal) ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)))
 
 private instance (p : PrimeSpectrum (ToType R)) :
     IsScalarTower (ToType R) (Localization.AtPrime p.asIdeal)
-      ((Spec R).presheaf.stalk (p : Spec R)) :=
+      ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
   IsScalarTower.of_algebraMap_smul fun r t =>
     congrArg (· * t) ((localizationAlgEquivStalk p).commutes r)
 
 private instance (p : PrimeSpectrum (ToType R)) :
     IsScalarTower (ToType R) (Localization.AtPrime p.asIdeal)
-      ((tilde M).presheaf.stalk (p : Spec R)) :=
+      ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
   IsScalarTower.of_algebraMap_smul fun r n =>
     congrArg (· • n) ((localizationAlgEquivStalk p).commutes r)
 
@@ -134,41 +136,41 @@ private instance (p : PrimeSpectrum (ToType R)) :
 `M_𝔭` by `tildeStalkLinearEquiv` and the stalk of the structure sheaf is `A_𝔭` by
 `AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk`, compatibly: the `A`-action on the
 stalk of `M̃` is the restriction of the stalk-ring action by `rfl`. -/
-public theorem depth_stalk_tilde_eq_depth_localizedModule (x : Spec R)
-    (p : PrimeSpectrum (ToType R)) (hp : (p : Spec R) = x) :
-    Module.depth ((Spec R).presheaf.stalk x) (maximalIdeal ((Spec R).presheaf.stalk x))
-        ((tilde M).presheaf.stalk x) =
+public theorem depth_stalk_tilde_eq_depth_localizedModule (x : AlgebraicGeometry.Spec R)
+    (p : PrimeSpectrum (ToType R)) (hp : (p : AlgebraicGeometry.Spec R) = x) :
+    Module.depth ((AlgebraicGeometry.Spec R).presheaf.stalk x) (maximalIdeal ((AlgebraicGeometry.Spec R).presheaf.stalk x))
+        ((AlgebraicGeometry.tilde M).presheaf.stalk x) =
       Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M) := by
-  let iMod : Module ((Spec R).presheaf.stalk x) ((tilde M).presheaf.stalk x) :=
-    Scheme.Modules.instModuleStalk (tilde M) x
-  let iLocal : IsLocalRing ((Spec R).presheaf.stalk x) := inferInstance
+  let iMod : Module ((AlgebraicGeometry.Spec R).presheaf.stalk x) ((AlgebraicGeometry.tilde M).presheaf.stalk x) :=
+    Scheme.Modules.instModuleStalk (AlgebraicGeometry.tilde M) x
+  let iLocal : IsLocalRing ((AlgebraicGeometry.Spec R).presheaf.stalk x) := inferInstance
   subst hp
-  let : IsScalarTower (ToType R) ((Spec R).presheaf.stalk (p : Spec R))
-      ((tilde M).presheaf.stalk (p : Spec R)) :=
+  let : IsScalarTower (ToType R) ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R))
+      ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let : IsScalarTower (Localization.AtPrime p.asIdeal)
-      ((Spec R).presheaf.stalk (p : Spec R)) ((tilde M).presheaf.stalk (p : Spec R)) :=
+      ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have hdepthM : Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M) =
       Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
-        ((tilde M).presheaf.stalk (p : Spec R)) :=
+        ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
     Module.depth_eq_depth_of_linearEquiv (maximalIdeal (Localization.AtPrime p.asIdeal))
       ((tildeStalkLinearEquiv M p).extendScalarsOfIsLocalization p.asIdeal.primeCompl
         (Localization.AtPrime p.asIdeal))
   have hmax : Ideal.map
-        (algebraMap (Localization.AtPrime p.asIdeal) ((Spec R).presheaf.stalk (p : Spec R)))
+        (algebraMap (Localization.AtPrime p.asIdeal) ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)))
         (maximalIdeal (Localization.AtPrime p.asIdeal)) =
-      maximalIdeal ((Spec R).presheaf.stalk (p : Spec R)) :=
+      maximalIdeal ((AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
     IsLocalRing.map_ringEquiv_maximalIdeal (localizationAlgEquivStalk p).toRingEquiv
   have hdepthST := Module.depth_eq_depth_map_algebraMap
-    (A := Localization.AtPrime p.asIdeal) (B := (Spec R).presheaf.stalk (p : Spec R))
+    (A := Localization.AtPrime p.asIdeal) (B := (AlgebraicGeometry.Spec R).presheaf.stalk (p : AlgebraicGeometry.Spec R))
     (localizationAlgEquivStalk p).surjective (maximalIdeal (Localization.AtPrime p.asIdeal))
-    ((tilde M).presheaf.stalk (p : Spec R))
+    ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R))
   rw [hmax] at hdepthST
   exact hdepthST.symm.trans hdepthM.symm
 
@@ -176,26 +178,27 @@ public theorem depth_stalk_tilde_eq_depth_localizedModule (x : Spec R)
 stalk is `M_𝔭` by `tildeStalkLinearEquiv`, `A_𝔭`-linearly after extending scalars, and the
 `A_𝔭`-action on the stalk is the stalk-ring action read through the isomorphism
 `A_𝔭 ≅ 𝒪_{Spec A, 𝔭}`, so the identity of the stalk is semilinear over that isomorphism. -/
-public theorem supportDim_stalk_tilde_eq_supportDim_localizedModule (x : Spec R)
-    (p : PrimeSpectrum (ToType R)) (hp : (p : Spec R) = x) :
-    Module.supportDim ((Spec R).presheaf.stalk x) ((tilde M).presheaf.stalk x) =
+public theorem supportDim_stalk_tilde_eq_supportDim_localizedModule (x : AlgebraicGeometry.Spec R)
+    (p : PrimeSpectrum (ToType R)) (hp : (p : AlgebraicGeometry.Spec R) = x) :
+    Module.supportDim ((AlgebraicGeometry.Spec R).presheaf.stalk x) ((AlgebraicGeometry.tilde M).presheaf.stalk x) =
       Module.supportDim (Localization.AtPrime p.asIdeal)
         (LocalizedModule p.asIdeal.primeCompl M) := by
-  let iMod : Module ((Spec R).presheaf.stalk x) ((tilde M).presheaf.stalk x) :=
-    Scheme.Modules.instModuleStalk (tilde M) x
+  let iMod : Module ((AlgebraicGeometry.Spec R).presheaf.stalk x) ((AlgebraicGeometry.tilde M).presheaf.stalk x) :=
+    Scheme.Modules.instModuleStalk (AlgebraicGeometry.tilde M) x
   subst hp
   let eM := (tildeStalkLinearEquiv M p).extendScalarsOfIsLocalization p.asIdeal.primeCompl
     (Localization.AtPrime p.asIdeal)
   have hM : Module.supportDim (Localization.AtPrime p.asIdeal)
         (LocalizedModule p.asIdeal.primeCompl M) =
       Module.supportDim (Localization.AtPrime p.asIdeal)
-        ((tilde M).presheaf.stalk (p : Spec R)) :=
+        ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R)) :=
     Module.supportDim_eq_of_semilinearEquiv (RingEquiv.refl _) eM.toAddEquiv
       fun a m => eM.map_smul a m
   refine Eq.trans ?_ hM.symm
   exact (Module.supportDim_eq_of_semilinearEquiv (localizationAlgEquivStalk p).toRingEquiv
-    (AddEquiv.refl ((tilde M).presheaf.stalk (p : Spec R))) fun _ _ => rfl).symm
+    (AddEquiv.refl ((AlgebraicGeometry.tilde M).presheaf.stalk (p : AlgebraicGeometry.Spec R))) fun _ _ => rfl).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

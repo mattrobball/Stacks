@@ -26,7 +26,8 @@ invertible exactly when `G ⟶ f_{2,*}f_2^*G` is.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -112,7 +113,7 @@ theorem isIso_unit_app_iff_of_ringIso_ringedToposSiteHomRingIso
         |>.unit.app G) := by
   let eqv := restrictScalarsEquivalenceRingedToposSiteHomRingIso J
     ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).mapIso e)
-  have hc := Adjunction.isIso_unit_app_iff_of_iso_right
+  have hc := CategoryTheory.Adjunction.isIso_unit_app_iff_of_iso_right
     ((ofStructureMapRingedToposSiteHomRingIso v O₁ φ₁).pullbackPushforwardAdjunctionTopos.comp
       eqv.toAdjunction)
     (ofStructureMapRingedToposSiteHomRingIso v O₂ φ₂).pullbackPushforwardAdjunctionTopos
@@ -132,3 +133,4 @@ theorem isIso_unit_app_iff_of_ringIso_ringedToposSiteHomRingIso
   exact (isIso_comp_right_iff _ _).symm
 
 end AlgebraicGeometry.RingedToposSiteHom
+end Stacks

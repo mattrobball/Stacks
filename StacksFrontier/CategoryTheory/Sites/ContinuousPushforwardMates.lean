@@ -47,34 +47,36 @@ Nothing here carries a Stacks attribute: these are general facts about adjunctio
 restriction of sheaves, and the source states neither.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ t w u₁ u₂
 
 section LeftAdjointUniq
 
-variable {A : Type u₁} [Category.{v₁} A] {D : Type u₂} [Category.{v₂} D]
+variable {A : Type u₁} [CategoryTheory.Category.{v₁} A] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- Two left adjoints of one and the same right adjoint are identified by the adjoint mate of
 the identity of that right adjoint. -/
 theorem leftAdjointUniq_eq_conjugateEquiv_symm_id {L₁ L₂ : A ⥤ D} {R : D ⥤ A}
     (adj₁ : L₁ ⊣ R) (adj₂ : L₂ ⊣ R) :
-    (adj₂.leftAdjointUniq adj₁).hom = (conjugateEquiv adj₁ adj₂).symm (𝟙 R) := by
-  have h : adj₁.ofNatIsoRight (Iso.refl R) = adj₁ := by
-    apply Adjunction.ext
-    simp [Adjunction.ofNatIsoRight]
-  simpa only [h, Iso.refl_hom] using leftAdjointUniq_ofNatIsoRight_eq adj₁ adj₂ (Iso.refl R)
+    (adj₂.leftAdjointUniq adj₁).hom = (CategoryTheory.conjugateEquiv adj₁ adj₂).symm (𝟙 R) := by
+  have h : adj₁.ofNatIsoRight (CategoryTheory.Iso.refl R) = adj₁ := by
+    apply CategoryTheory.Adjunction.ext
+    simp [CategoryTheory.Adjunction.ofNatIsoRight]
+  simpa only [h, CategoryTheory.Iso.refl_hom] using leftAdjointUniq_ofNatIsoRight_eq adj₁ adj₂ (CategoryTheory.Iso.refl R)
 
 end LeftAdjointUniq
 
 section Sites
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
   {p p' : C ⥤ D} {q q' : D ⥤ C} (a : p ⊣ q) (a' : p' ⊣ q')
-  (A : Type w) [Category.{t} A]
-  (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+  (A : Type w) [CategoryTheory.Category.{t} A]
+  (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
   [p.IsContinuous J K] [q.IsContinuous K J]
   [p'.IsContinuous J K] [q'.IsContinuous K J]
 
@@ -82,72 +84,73 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 sites, the mate of the restriction of a natural transformation of the left adjoints is the
 restriction of the mate of that transformation. -/
 theorem conjugateEquiv_sheafPushforwardContinuousNatTrans (α : p ⟶ p') :
-    conjugateEquiv (a.sheafPushforwardContinuous (E := A) J K)
+    CategoryTheory.conjugateEquiv (a.sheafPushforwardContinuous (E := A) J K)
         (a'.sheafPushforwardContinuous (E := A) J K)
-        (Functor.sheafPushforwardContinuousNatTrans α A J K) =
-      Functor.sheafPushforwardContinuousNatTrans (conjugateEquiv a' a α) A K J := by
+        (CategoryTheory.Functor.sheafPushforwardContinuousNatTrans α A J K) =
+      CategoryTheory.Functor.sheafPushforwardContinuousNatTrans (CategoryTheory.conjugateEquiv a' a α) A K J := by
   ext M X
-  simp only [conjugateEquiv_apply_app]
-  simp [Adjunction.sheafPushforwardContinuous, Functor.sheafPushforwardContinuous,
-    ObjectProperty.lift, Functor.sheafPushforwardContinuousNatTrans,
-    conjugateEquiv_apply_app, ObjectProperty.FullSubcategory.comp_hom,
-    Adjunction.whiskerLeft_unit_app_app, Adjunction.whiskerLeft_counit_app_app]
+  simp only [CategoryTheory.conjugateEquiv_apply_app]
+  simp [CategoryTheory.Adjunction.sheafPushforwardContinuous, CategoryTheory.Functor.sheafPushforwardContinuous,
+    CategoryTheory.ObjectProperty.lift, CategoryTheory.Functor.sheafPushforwardContinuousNatTrans,
+    CategoryTheory.conjugateEquiv_apply_app, CategoryTheory.ObjectProperty.FullSubcategory.comp_hom,
+    CategoryTheory.Adjunction.whiskerLeft_unit_app_app, CategoryTheory.Adjunction.whiskerLeft_counit_app_app]
 
 /-- **Restriction of sheaves commutes with adjoint mates**, for an isomorphism of functors of
 sites. -/
 theorem conjugateIsoEquiv_sheafPushforwardContinuousIso (e : p ≅ p') :
-    conjugateIsoEquiv (a.sheafPushforwardContinuous (E := A) J K)
+    CategoryTheory.conjugateIsoEquiv (a.sheafPushforwardContinuous (E := A) J K)
         (a'.sheafPushforwardContinuous (E := A) J K)
-        (Functor.sheafPushforwardContinuousIso e.symm A J K) =
-      Functor.sheafPushforwardContinuousIso (conjugateIsoEquiv a' a e).symm A K J :=
-  Iso.ext (conjugateEquiv_sheafPushforwardContinuousNatTrans a a' A J K e.hom)
+        (CategoryTheory.Functor.sheafPushforwardContinuousIso e.symm A J K) =
+      CategoryTheory.Functor.sheafPushforwardContinuousIso (CategoryTheory.conjugateIsoEquiv a' a e).symm A K J :=
+  CategoryTheory.Iso.ext (conjugateEquiv_sheafPushforwardContinuousNatTrans a a' A J K e.hom)
 
 end Sites
 
 section SitesComp
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type w} [Category.{t} E]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {E : Type w} [CategoryTheory.Category.{t} E]
   {p : C ⥤ D} {q : D ⥤ C} {p' : D ⥤ E} {q' : E ⥤ D}
-  (a : p ⊣ q) (b : p' ⊣ q') (A : Type*) [Category A]
-  (J₁ : GrothendieckTopology C) (J₂ : GrothendieckTopology D)
-  (J₃ : GrothendieckTopology E)
+  (a : p ⊣ q) (b : p' ⊣ q') (A : Type*) [CategoryTheory.Category A]
+  (J₁ : CategoryTheory.GrothendieckTopology C) (J₂ : CategoryTheory.GrothendieckTopology D)
+  (J₃ : CategoryTheory.GrothendieckTopology E)
   [p.IsContinuous J₁ J₂] [q.IsContinuous J₂ J₁]
   [p'.IsContinuous J₂ J₃] [q'.IsContinuous J₃ J₂]
 
 /-- **Restriction of sheaves turns a composite of adjunctions of sites into the composite of
 the restricted adjunctions.** -/
 theorem Adjunction.sheafPushforwardContinuous_comp :
-    letI := Functor.isContinuous_comp p p' J₁ J₂ J₃
-    letI := Functor.isContinuous_comp q' q J₃ J₂ J₁
+    letI := CategoryTheory.Functor.isContinuous_comp p p' J₁ J₂ J₃
+    letI := CategoryTheory.Functor.isContinuous_comp q' q J₃ J₂ J₁
     (a.comp b).sheafPushforwardContinuous (E := A) J₁ J₃ =
       (b.sheafPushforwardContinuous (E := A) J₂ J₃).comp
         (a.sheafPushforwardContinuous (E := A) J₁ J₂) := by
-  refine Adjunction.ext ?_
+  refine CategoryTheory.Adjunction.ext ?_
   ext M X
-  simp [Adjunction.sheafPushforwardContinuous, Functor.sheafPushforwardContinuous,
-    ObjectProperty.lift, Adjunction.comp_unit_app, Adjunction.whiskerLeft_unit_app_app,
-    ObjectProperty.FullSubcategory.comp_hom]
+  simp [CategoryTheory.Adjunction.sheafPushforwardContinuous, CategoryTheory.Functor.sheafPushforwardContinuous,
+    CategoryTheory.ObjectProperty.lift, CategoryTheory.Adjunction.comp_unit_app, CategoryTheory.Adjunction.whiskerLeft_unit_app_app,
+    CategoryTheory.ObjectProperty.FullSubcategory.comp_hom]
 
 end SitesComp
 
 section SitesId
 
-variable {C : Type u₁} [Category.{v₁} C] (A : Type w) [Category.{t} A]
-  (J : GrothendieckTopology C)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] (A : Type w) [CategoryTheory.Category.{t} A]
+  (J : CategoryTheory.GrothendieckTopology C)
 
 /-- **Restriction of sheaves turns the identity adjunction of a site into the identity
 adjunction of its category of sheaves.** -/
 theorem Adjunction.sheafPushforwardContinuous_id :
-    (Adjunction.id (C := C)).sheafPushforwardContinuous (E := A) J J =
-      Adjunction.id (C := Sheaf J A) := by
-  refine Adjunction.ext ?_
+    (CategoryTheory.Adjunction.id (C := C)).sheafPushforwardContinuous (E := A) J J =
+      CategoryTheory.Adjunction.id (C := CategoryTheory.Sheaf J A) := by
+  refine CategoryTheory.Adjunction.ext ?_
   ext M X
-  simp [Adjunction.sheafPushforwardContinuous, Functor.sheafPushforwardContinuous,
-    ObjectProperty.lift, Adjunction.whiskerLeft_unit_app_app]
+  simp [CategoryTheory.Adjunction.sheafPushforwardContinuous, CategoryTheory.Functor.sheafPushforwardContinuous,
+    CategoryTheory.ObjectProperty.lift, CategoryTheory.Adjunction.whiskerLeft_unit_app_app]
 
 end SitesId
 
 end CategoryTheory
 
 end
+end Stacks

@@ -298,7 +298,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X' X T PT : Scheme.{u}}
   (c : BivariantClass C G sX' sX f hf p) (g : T ⟶ X) [LocallyOfFiniteType g]
   (πT : PT ⟶ T) [LocallyOfFiniteType πT] [Flat πT]
   (hsPT : πT ≫ (g ≫ sX) = (πT ≫ g) ≫ sX)
-  (πT' : pullback f (πT ≫ g) ⟶ pullback f g) [LocallyOfFiniteType πT'] [Flat πT']
+  (πT' : Limits.pullback f (πT ≫ g) ⟶ Limits.pullback f g) [LocallyOfFiniteType πT'] [Flat πT']
   (hsPT' : πT' ≫ (pullback.fst f g ≫ sX') = pullback.fst f (πT ≫ g) ≫ sX')
   (r : ℕ) (hπT : AlgebraicGeometry.RelativeDimension πT (r - 1))
   (hπT' : AlgebraicGeometry.RelativeDimension πT' (r - 1))

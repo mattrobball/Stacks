@@ -54,7 +54,7 @@ variable {S T Y : Scheme.{u}}
 /-- **The pullback of a sheaf of modules along a morphism factoring through an open immersion.**
 If `h : T ⟶ S` factors as `g ≫ f` with `f : Y ⟶ S` an open immersion, and if the restriction of
 `N` along `f` is identified with `M` by `e`, then `h^*N` is `g^*M`. -/
-def pullbackIsoOfRestrictIso (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules} {M : Y.Modules}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules} {M : Y.Modules}
     (e : N.restrict f ≅ M) (g : T ⟶ Y) {h : T ⟶ S} (hfac : h = g ≫ f) :
     (pullback h).obj N ≅ (pullback g).obj M :=
   (pullbackCongr hfac).app N ≪≫ ((pullbackComp g f).app N).symm ≪≫
@@ -62,7 +62,7 @@ def pullbackIsoOfRestrictIso (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules} {
 
 /-- **A morphism into the base of a cover by open immersions factors through a chart on a
 neighbourhood of each point of its source.** -/
-theorem exists_factorization_of_iSup_opensRange_eq_top {ι : Type u} {W : ι → Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_factorization_of_iSup_opensRange_eq_top {ι : Type u} {W : ι → Scheme.{u}}
     (f : ∀ i, W i ⟶ S) [∀ i, IsOpenImmersion (f i)]
     (hcover : ⨆ i, (f i).opensRange = ⊤) (h : T ⟶ S) (t : T) :
     ∃ (i : ι) (V : T.Opens) (g : (V : Scheme.{u}) ⟶ W i), t ∈ V ∧ V.ι ≫ h = g ≫ f i := by
@@ -75,7 +75,7 @@ end AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {S : Scheme.{u}} {ι : Type u} {Y : ι → Scheme.{u}} {f : ∀ i, Y i ⟶ S}
   [∀ i, IsOpenImmersion (f i)] {T : Scheme.{u}}
@@ -86,14 +86,14 @@ of the sheaf the datum carries on that chart. -/
 def ModulesGlueData.pullbackChartIso (D : ModulesGlueData S f) (i : ι) (g : T ⟶ Y i)
     {h : T ⟶ S} (hfac : h = g ≫ f i) :
     (Scheme.Modules.pullback h).obj D.glued ≅ (Scheme.Modules.pullback g).obj (D.mod i) :=
-  Scheme.Modules.pullbackIsoOfRestrictIso (f i) (D.chartIso i) g hfac
+  AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (f i) (D.chartIso i) g hfac
 
 /-- **The pullback of a sheaf of modules glued from a locally directed datum along a morphism
 factoring through a chart.** -/
 def ModulesDirectedGlueData.pullbackChartIso [Preorder ι] (D : ModulesDirectedGlueData S f)
     (i : ι) (g : T ⟶ Y i) {h : T ⟶ S} (hfac : h = g ≫ f i) :
     (Scheme.Modules.pullback h).obj D.glued ≅ (Scheme.Modules.pullback g).obj (D.mod i) :=
-  Scheme.Modules.pullbackIsoOfRestrictIso (f i) (D.chartIso i) g hfac
+  AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (f i) (D.chartIso i) g hfac
 
 end Stacks.SheafOfModules
 

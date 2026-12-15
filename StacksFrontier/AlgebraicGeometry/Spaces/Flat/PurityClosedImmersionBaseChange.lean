@@ -32,15 +32,17 @@ affine (Stacks 07U2).  This file discharges the input and states Stacks 0CVH wit
 * [Stacks Project, Tag 07U2](https://stacks.math.columbia.edu/tag/07U2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ClosedSubspaceModule
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {P : PrePureSituation.{u, u} B S hS} (c : ClosedSubspaceModule P)
   (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ P.Y)
 
@@ -82,3 +84,4 @@ theorem isUniversallyPureAbove_iff :
 end AlgebraicGeometry.Space.ClosedSubspaceModule
 
 end
+end Stacks

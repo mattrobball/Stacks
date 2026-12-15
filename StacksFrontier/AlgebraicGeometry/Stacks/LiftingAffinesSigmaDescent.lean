@@ -22,13 +22,15 @@ monomorphisms, pairwise disjoint and jointly surjective on points, so that
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u w
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {W : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {W : AlgebraicSpaces B S hS}
   {L : Type u} (N : L → SpacesEtale B S hS W) (nN : L → BigFppfOver B S hS)
   (iN : ∀ l, yoneda.obj (nN l) ≅ (N l).obj.left.obj) {V : BigFppfOver B S hS}
   (c : ∀ l, nN l ⟶ V) (hV : IsColimit (Cofan.mk V c))
@@ -75,7 +77,7 @@ theorem isEmpty_points_of_comp_sigmaRepι_eq {k l : L} (hkl : k ≠ l) {Z : Spac
     have hE := isEmpty_of_comp_eq_cofan nN c hV hkl
       ((iN k).inv.app _ (u.hom.left.hom.app _ x.value))
       ((iN l).inv.app _ (u'.hom.left.hom.app _ x.value)) hT
-    exact hE.false (Classical.choice (inferInstance : Nonempty (Spec (.of x.carrier))))
+    exact hE.false (Classical.choice (inferInstance : Nonempty (AlgebraicGeometry.Spec (.of x.carrier))))
 
 omit hV in
 /-- The coproduct object is representable. -/
@@ -87,8 +89,9 @@ theorem isRepresentable_sigmaRep (hV : IsColimit (Cofan.mk V c)) :
 end AlgebraicGeometry.Space.SpacesEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -118,7 +121,7 @@ theorem exists_sigma_lift_of_base_eq {L : Type u} (ξ : L → EtaleSmoothLift B 
 
 variable {U : Space.SpacesEtale B S hS W} {L : Type u} {N : L → Space.SpacesEtale B S hS W}
   {f : ∀ l, N l ⟶ U}
-  (D : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).SieveDescentDatum (Sieve.ofArrows N f))
+  (D : (CategoryTheory.Functor.SieveDescentDatum (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) (Sieve.ofArrows N f)))
 
 /-- `AlgebraicGeometry.Stack.EtaleSmoothLift.isEffective_of_family` with the base of the smooth
 lift identified with a given object. -/
@@ -173,3 +176,4 @@ theorem isEffective_of_sigma (nN : L → BigFppfOver B S hS)
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -55,9 +55,10 @@ left to synthesis it is attempted while the chain map is still a metavariable.
 * [Stacks, Tag 0157](https://stacks.math.columbia.edu/tag/0157)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex _root_.DerivedCategory
 
 universe v₁ u₁ v₂ u₂
 
@@ -112,7 +113,7 @@ of `T(M)^p`.**  The resolution is bounded below and has injective terms, so this
 `CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic_resolution` read through
 `gammaNu_eq`, whose other factor is an isomorphism. -/
 lemma quasiIso_gammaNu_rowFunctor (M : A) (p : ℤ) (hν : ∀ X : A, QuasiIso (nucx Rs ν X))
-    (hrow : (rowFunctor T p).rightAcyclic M) :
+    (hrow : (CategoryTheory.Functor.rightAcyclic (rowFunctor T p) M)) :
     QuasiIso (gammaNu (rowFunctor T p) (Icx Rs) (nucx Rs ν) M) := by
   obtain ⟨n, hn⟩ := exists_isStrictlyGE_Icx Rs M
   have := hn
@@ -140,7 +141,7 @@ private theorem hypotheses_flip_of_rightAcyclic_of_nonneg
     (hT0 : ∀ (Y : A) (q : ℤ), q < 0 → IsZero ((T.obj Y).X q))
     (hν : ∀ X : A, QuasiIso (nucx Rs ν X))
     (hGE : ((Icx Rs).obj M).IsStrictlyGE 0)
-    (hrow : ∀ p : ℤ, 0 ≤ p → (rowFunctor T p).rightAcyclic M) :
+    (hrow : ∀ p : ℤ, 0 ≤ p → (CategoryTheory.Functor.rightAcyclic (rowFunctor T p) M)) :
     Hypotheses (T.obj M) (((bicx T (Icx Rs)).obj M).flip) (rowAugFlip Rs ν T M) where
   diagonalFinite :=
     diagonalFinite_flip (diagonalFinite_bicx T (Icx Rs) hT0 (exists_isStrictlyGE_Icx Rs) M)
@@ -177,7 +178,7 @@ theorem hypotheses_flip_of_rightAcyclic (M : A)
     (hT0 : ∀ (Y : A) (q : ℤ), q < 0 → IsZero ((T.obj Y).X q))
     (hν : ∀ X : A, QuasiIso (nucx Rs ν X))
     (hGE : ((Icx Rs).obj M).IsStrictlyGE 0)
-    (hrow : ∀ p : ℤ, (rowFunctor T p).rightAcyclic M) :
+    (hrow : ∀ p : ℤ, (CategoryTheory.Functor.rightAcyclic (rowFunctor T p) M)) :
     Hypotheses (T.obj M) (((bicx T (Icx Rs)).obj M).flip) (rowAugFlip Rs ν T M) :=
   hypotheses_flip_of_rightAcyclic_of_nonneg Rs ν T M hT0 hν hGE fun p _ ↦ hrow p
 
@@ -192,7 +193,7 @@ theorem isIso_alpha_app_of_rightAcyclic (Γ : A ⥤ B) [Γ.Additive]
     (hεinj : ∀ Y : A, Injective Y → QuasiIso (ε Y))
     (hν : ∀ X : A, QuasiIso (nucx Rs ν X)) (M : A)
     (hGE : ((Icx Rs).obj M).IsStrictlyGE 0)
-    (hrow : ∀ p : ℤ, (rowFunctor T p).rightAcyclic M) :
+    (hrow : ∀ p : ℤ, (CategoryTheory.Functor.rightAcyclic (rowFunctor T p) M)) :
     IsIso ((alpha Γ Rs ν T ε hε hT0 hεinj hν).app M) :=
   isIso_alpha_app_of_hypotheses Rs ν Γ T ε hε hT0 hεinj hν M
     (hypotheses_flip_of_rightAcyclic Rs ν T M hT0 hν hGE hrow)
@@ -218,7 +219,7 @@ theorem hypotheses_flip_of_rightAcyclic_nonneg (M : A)
     (hT0 : ∀ (Y : A) (q : ℤ), q < 0 → IsZero ((T.obj Y).X q))
     (hν : ∀ X : A, QuasiIso (nucx Rs ν X))
     (hGE : ((Icx Rs).obj M).IsStrictlyGE 0)
-    (hrow : ∀ n : ℕ, (rowFunctor T (n : ℤ)).rightAcyclic M) :
+    (hrow : ∀ n : ℕ, (CategoryTheory.Functor.rightAcyclic (rowFunctor T (n : ℤ)) M)) :
     Hypotheses (T.obj M) (((bicx T (Icx Rs)).obj M).flip) (rowAugFlip Rs ν T M) :=
   hypotheses_flip_of_rightAcyclic_of_nonneg Rs ν T M hT0 hν hGE fun p hp ↦ by
     lift p to ℕ using hp
@@ -227,3 +228,4 @@ theorem hypotheses_flip_of_rightAcyclic_nonneg (M : A)
 end StacksDraft.DerivedSectionsComparison
 
 end
+end Stacks

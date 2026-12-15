@@ -84,10 +84,11 @@ stated at that universe; the base ringed topos is unconstrained.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor
   commRingImageAdjunction pushforwardCommRingFunctor_isEquivalence)
 
@@ -252,11 +253,11 @@ theorem boundary_underlyingExtensionClass_eq_obstructionClass
     (c₃ : ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).obj S.third.I).obj F ⟶ K₃)
     (hc₃₂ : c₃ ≫ k₃₂ =
       ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).map S.idealMap₃₂).app F ≫ c₂)
-    (E₂ : Abelian.YonedaExtension
+    (E₂ : CategoryTheory.Abelian.YonedaExtension
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj K₂) 0)
     (hE₂ : (extensionActionMap S.lower.second E₂).val = c₂)
-    (E₁ : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj K₁) 0)
     (u : E₂.Z.left ⟶ (S.lower.restrictedExtension E₁).Z.left)
     (hu : E₂.f ≫ u =
@@ -289,7 +290,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u₂, v₂, max v₂ u₂}}
 namespace MorphismOfFirstOrderThickenings.PushoutExtensionData
 
 variable {D : MorphismOfFirstOrderThickenings i} (dat : D.PushoutExtensionData)
-  (E₂ : Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
+  (E₂ : CategoryTheory.Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
     ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.K₂) 0)
   (hE₂ : (extensionActionMap D.second E₂).val = dat.c₂)
 
@@ -346,7 +347,7 @@ theorem boundary_underlyingExtensionClass_extensionOne_eq_obstructionClass
       ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).map S.idealMap₂₁).app F ≫ c₁)
     (hc₃₂ : c₃ ≫ k₃₂ =
       ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).map S.idealMap₃₂).app F ≫ c₂)
-    (E₂ : Abelian.YonedaExtension
+    (E₂ : CategoryTheory.Abelian.YonedaExtension
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj K₂) 0)
     (hE₂ : (extensionActionMap S.lower.second E₂).val = c₂) :
@@ -366,3 +367,4 @@ end PushoutExtension
 end Deformation.ToposThickening
 
 end
+end Stacks

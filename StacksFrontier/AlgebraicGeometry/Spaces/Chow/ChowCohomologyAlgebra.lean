@@ -105,13 +105,15 @@ composition, and the unit is the class capping as the identity.
 * [Stacks Project, Tag 0ERA](https://stacks.math.columbia.edu/tag/0ERA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -577,3 +579,4 @@ end ChowCohomologyAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

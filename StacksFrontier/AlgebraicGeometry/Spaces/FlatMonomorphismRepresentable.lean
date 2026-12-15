@@ -87,15 +87,17 @@ algebraic spaces is formed.
 * [Stacks Project, Tag 041Y](https://stacks.math.columbia.edu/tag/041Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -119,17 +121,17 @@ the base change `X ×_T T'` is an affine algebraic space. -/
 theorem isAffineSpace_pullback_of_isIso_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {T U T' V U' W R : BigFppfOver B S hS}
     (f : X ⟶ yoneda.obj T) [Mono f] (a : yoneda.obj U ⟶ X)
-    (has : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (has : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hae : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hae : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (π : U ⟶ T) (hπ : yoneda.map π = a ≫ f) (ι : T' ⟶ T)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) (v : V ⟶ T')
-    (hve : Etale ((BigFppfOver.toScheme B S hS).map v))
-    (hvs : Surjective ((BigFppfOver.toScheme B S hS).map v))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) (v : V ⟶ T')
+    (hve : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map v))
+    (hvs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map v))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (j : U' ⟶ U) (ψ : U' ⟶ V) (hjψ : j ≫ π = ψ ≫ v ≫ ι)
-    (hU' : IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
+    (hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
     (wU : W ⟶ U) (wV : W ⟶ V)
     (hW : IsPullback ((BigFppfOver.toScheme B S hS).map wU) ((BigFppfOver.toScheme B S hS).map wV)
       ((BigFppfOver.toScheme B S hS).map π) ((BigFppfOver.toScheme B S hS).map (v ≫ ι)))
@@ -138,18 +140,18 @@ theorem isAffineSpace_pullback_of_isIso_chart {X : (BigFppfOver B S hS)ᵒᵖ �
       ((BigFppfOver.toScheme B S hS).map π) ((BigFppfOver.toScheme B S hS).map (j ≫ π)))
     (θ : R ⟶ W) (hθ : IsIso ((BigFppfOver.toScheme B S hS).map θ)) (hθU : θ ≫ wU = rU)
     (hθV : θ ≫ wV = rG ≫ ψ) :
-    IsAffineSpace B S hS (pullback f (yoneda.map ι)) := by
+    IsAffineSpace B S hS (Limits.pullback f (yoneda.map ι)) := by
   have hWp : IsPullback (yoneda.map wU) (yoneda.map wV) (a ≫ f) (yoneda.map (v ≫ ι)) := by
     rw [← hπ]
     exact (FiniteFreeAlgebra.isPullback_of_isPullback_toScheme hW).map yoneda
   have hRp : IsPullback (yoneda.map rU) (yoneda.map rG) a (yoneda.map j ≫ a) := by
     have h := (FiniteFreeAlgebra.isPullback_of_isPullback_toScheme hR).map yoneda
     rw [yoneda.map_comp, hπ, ← Category.assoc] at h
-    exact isPullback_of_comp_mono f h
+    exact CategoryTheory.isPullback_of_comp_mono f h
   -- `X' = X ×_T T'` and `Q = X' ×_{T'} V = X ×_T V`
-  let X' := pullback f (yoneda.map ι)
+  let X' := Limits.pullback f (yoneda.map ι)
   let f' : X' ⟶ yoneda.obj T' := pullback.snd f (yoneda.map ι)
-  let Q := pullback f' (yoneda.map v)
+  let Q := Limits.pullback f' (yoneda.map v)
   let fstQ : Q ⟶ X := pullback.fst f' (yoneda.map v) ≫ pullback.fst f (yoneda.map ι)
   let sndQ : Q ⟶ yoneda.obj V := pullback.snd f' (yoneda.map v)
   have hQ : IsPullback fstQ sndQ f (yoneda.map (v ≫ ι)) := by
@@ -187,9 +189,9 @@ theorem isAffineSpace_pullback_of_isIso_chart {X : (BigFppfOver B S hS)ᵒᵖ �
     isAlgebraicSpace_pullback B S hS f' (yoneda.map v) hX' (isAlgebraicSpace_yoneda B S hS V)
       (isAlgebraicSpace_yoneda B S hS T')
   -- `w` is a surjective étale chart of `Q`, being a base change of `a`
-  have hwe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hwe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w := presheaf_of_isPullback B S hS hright hae
-  have hws : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hws : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w := presheaf_of_isPullback B S hS hright has
   -- `φ` is an isomorphism, by fpqc descent of isomorphisms along `w`
   have hθ' : IsIso (yoneda.map θ) := by
@@ -236,7 +238,7 @@ theorem isAffineSpace_pullback_of_isIso_chart {X : (BigFppfOver B S hS)ᵒᵖ �
     · exact isEtale_of_presheaf_etale B S hS ((presheaf_yoneda_map_etale_iff B S hS v).2 hve)
   exact haff.isAffineSpace_source (isAffineSpace_yoneda B S hS T' hT')
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- **The ring maps of a flat monomorphism read on an affine étale chart.** Let `f : X ⟶ h_T`
 be a flat monomorphism from an algebraic space and `a : h_U ⟶ X` an étale chart, with
 `U ≅ Spec C` and `T ≅ Spec B` compatibly with `π : U ⟶ T`. Then `B → C` is flat and the first
@@ -245,47 +247,47 @@ inclusion `C → C ⊗_B C` is étale: `Spec (C ⊗_B C) = U ×_T U` is `U ×_X 
 theorem flat_and_etale_tensor_of_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T U : BigFppfOver B S hS} (f : X ⟶ yoneda.obj T) [Mono f] (hf : IsFlat B S hS f)
     (a : yoneda.obj U ⟶ X)
-    (hae : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hae : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (π : U ⟶ T) (hπ : yoneda.map π = a ≫ f) (Bt Ct : Type u) [CommRing Bt] [CommRing Ct]
-    [Algebra Bt Ct] (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of Bt))
-    (eU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of Ct))
-    (hcomm : eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) =
+    [Algebra Bt Ct] (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of Bt))
+    (eU : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of Ct))
+    (hcomm : eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) =
       (BigFppfOver.toScheme B S hS).map π ≫ eT.hom) :
     Module.Flat Bt Ct ∧ Algebra.Etale Ct (Ct ⊗[Bt] Ct) := by
-  have hspec : Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) =
+  have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) =
       eU.inv ≫ (BigFppfOver.toScheme B S hS).map π ≫ eT.hom := by
     rw [← hcomm, Iso.inv_hom_id_assoc]
   constructor
   · -- flatness, from the chart square of `f` over the identity of `h_T`
-    have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T)) := by
       rw [← yoneda.map_id]
       exact (presheaf_yoneda_map_etale_iff B S hS (𝟙 T)).2 (by
-        simpa using (inferInstance : Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj T))))
-    have hflat : Flat ((BigFppfOver.toScheme B S hS).map π) :=
+        simpa using (inferInstance : AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj T))))
+    have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map π) :=
       hf U T a (𝟙 _) π hae hid (by rw [hπ, Category.comp_id])
-    have : Flat (Spec.map (CommRingCat.ofHom (algebraMap Bt Ct))) := by
+    have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Ct))) := by
       rw [hspec]
       infer_instance
-    rw [Flat.SpecMap_iff] at this
+    rw [AlgebraicGeometry.Flat.SpecMap_iff] at this
     exact RingHom.flat_algebraMap_iff.1 this
   · -- étaleness of the first projection of `U ×_T U`
     have hK := IsPullback.of_hasPullback π π
     have hKp : IsPullback (yoneda.map (pullback.fst π π)) (yoneda.map (pullback.snd π π)) a a := by
       have h := hK.map yoneda
       rw [hπ] at h
-      exact isPullback_of_comp_mono f h
-    have hfst : Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst π π)) :=
+      exact CategoryTheory.isPullback_of_comp_mono f h
+    have hfst : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst π π)) :=
       (presheaf_yoneda_map_etale_iff B S hS _).1 (presheaf_of_isPullback B S hS hKp.flip hae)
     have _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
       preservesLimitsOfShape_walkingCospan_toScheme B S hS
     have hKs := hK.map (BigFppfOver.toScheme B S hS)
-    have hT := isPullback_SpecMap_of_isPushout _ _ _ _
+    have hT := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
       (CommRingCat.isPushout_tensorProduct Bt Ct Ct)
-    have hT' : IsPullback (Spec.map (CommRingCat.ofHom
+    have hT' : IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.includeLeftRingHom (R := Bt) (A := Ct) (B := Ct))) ≫ eU.inv)
-        (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := Bt) (A := Ct)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := Bt) (A := Ct)
           (B := Ct)).toRingHom) ≫ eU.inv)
         ((BigFppfOver.toScheme B S hS).map π) ((BigFppfOver.toScheme B S hS).map π) := by
       refine IsPullback.of_iso hT (Iso.refl _) eU.symm eU.symm eT.symm ?_ ?_ ?_ ?_
@@ -294,20 +296,20 @@ theorem flat_and_etale_tensor_of_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
       · simp [hspec]
       · simp [hspec]
     let e := hKs.isoIsPullback _ _ hT'
-    have he : e.hom ≫ Spec.map (CommRingCat.ofHom
+    have he : e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom (R := Bt) (A := Ct) (B := Ct))) ≫ eU.inv =
         (BigFppfOver.toScheme B S hS).map (pullback.fst π π) :=
       hKs.isoIsPullback_hom_fst _ _ hT'
-    have : Etale (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
+    have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
         (R := Bt) (A := Ct) (B := Ct)))) := by
-      have : Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
+      have : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
           (R := Bt) (A := Ct) (B := Ct))) =
           e.inv ≫ (BigFppfOver.toScheme B S hS).map (pullback.fst π π) ≫ eU.hom := by
         rw [← he]
         simp
       rw [this]
       infer_instance
-    rw [HasRingHomProperty.Spec_iff (P := @Etale)] at this
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)] at this
     exact RingHom.etale_algebraMap.1 this
 
 /-- A morphism of the site between two objects over a third, given by a morphism of the
@@ -338,7 +340,7 @@ private theorem homOfComp_comp {P Q T : BigFppfOver B S hS} (p : P ⟶ T) (q : Q
     change (BigFppfOver.toScheme B S hS).map (homOfComp B S hS p q v hv ≫ q) = _
     rw [Functor.map_comp, toScheme_map_homOfComp, hv])
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- **A flat monomorphism to an affine object is affine near every point of a chart.** Let
 `f : X ⟶ h_T` be a flat monomorphism from an algebraic space to an affine object of the site, and
 let `a : h_U ⟶ X` be a surjective étale chart with `U` affine. For every point `u` of `U` there
@@ -346,17 +348,17 @@ is an open immersion `ι : T' ⟶ T` from an affine object, through whose image 
 passes, such that `X ×_T T'` is an affine algebraic space. -/
 theorem exists_isAffineSpace_pullback_of_isFlat_of_mono {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {T U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (f : X ⟶ yoneda.obj T) [Mono f] (hf : IsFlat B S hS f) (a : yoneda.obj U ⟶ X)
-    (has : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (has : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hae : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hae : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (y₀ : (BigFppfOver.toScheme B S hS).obj U) :
     ∃ (T' : BigFppfOver B S hS) (ι : T' ⟶ T),
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ι) ∧
-      IsAffineSpace B S hS (pullback f (yoneda.map ι)) ∧
+      IsAffineSpace B S hS (Limits.pullback f (yoneda.map ι)) ∧
       (BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f)) y₀ ∈
         Set.range ((BigFppfOver.toScheme B S hS).map ι) := by
   classical
@@ -369,10 +371,10 @@ theorem exists_isAffineSpace_pullback_of_isFlat_of_mono {X : (BigFppfOver B S hS
   let Bt : Type u := Γ(Ts, ⊤)
   let Ct : Type u := Γ(Us, ⊤)
   let : Algebra Bt Ct := πs.appTop.hom.toAlgebra
-  let eT : Ts ≅ Spec (.of Bt) := Ts.isoSpec
-  let eU : Us ≅ Spec (.of Ct) := Us.isoSpec
-  have hcomm : eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) = πs ≫ eT.hom :=
-    Scheme.isoSpec_hom_naturality πs
+  let eT : Ts ≅ AlgebraicGeometry.Spec (.of Bt) := Ts.isoSpec
+  let eU : Us ≅ AlgebraicGeometry.Spec (.of Ct) := Us.isoSpec
+  have hcomm : eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) = πs ≫ eT.hom :=
+    AlgebraicGeometry.Scheme.isoSpec_hom_naturality πs
   obtain ⟨hflat, het⟩ := flat_and_etale_tensor_of_chart B S hS f hf a hae π hπ Bt Ct eT eU hcomm
   -- the prime of `C` at `u`, and the local structure there
   let u₀ : PrimeSpectrum Ct := eU.hom y₀
@@ -383,62 +385,62 @@ theorem exists_isAffineSpace_pullback_of_isFlat_of_mono {X : (BigFppfOver B S hS
   let Dg := Localization (Algebra.algebraMapSubmonoid D (Submonoid.powers g))
   -- the schemes involved belong to the site
   have hsite : ∀ (Z : BigFppfOver B S hS) (E : Type u) [CommRing E]
-      (e : (BigFppfOver.toScheme B S hS).obj Z ≅ Spec (.of E)), B.Contains (Spec (.of E)) := by
+      (e : (BigFppfOver.toScheme B S hS).obj Z ≅ AlgebraicGeometry.Spec (.of E)), B.Contains (AlgebraicGeometry.Spec (.of E)) := by
     intro Z E _ e
-    change (Spec (.of E)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of E))) < B.cutoff
     rw [← Scheme.size_congr e]
     exact Z.left.property
-  have hT₀ : B.Contains (Spec (.of Bt)) := hsite T Bt eT
-  have hU₀ : B.Contains (Spec (.of Ct)) := hsite U Ct eU
-  have hT' : B.Contains (Spec (.of Bg)) :=
-    B.contains_of_isOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap Bt Bg))) hT₀
-  have hU' : B.Contains (Spec (.of Cg)) := by
+  have hT₀ : B.Contains (AlgebraicGeometry.Spec (.of Bt)) := hsite T Bt eT
+  have hU₀ : B.Contains (AlgebraicGeometry.Spec (.of Ct)) := hsite U Ct eU
+  have hT' : B.Contains (AlgebraicGeometry.Spec (.of Bg)) :=
+    B.contains_of_isOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Bg))) hT₀
+  have hU' : B.Contains (AlgebraicGeometry.Spec (.of Cg)) := by
     have : IsLocalization.Away (algebraMap Bt Ct g) Cg := by
       unfold IsLocalization.Away
       rw [← Algebra.algebraMapSubmonoid_powers]
       infer_instance
     have : AlgebraicGeometry.IsOpenImmersion
-        (Spec.map (CommRingCat.ofHom (algebraMap Ct Cg))) :=
-      IsOpenImmersion.of_isLocalization (algebraMap Bt Ct g)
-    exact B.contains_of_isOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap Ct Cg))) hU₀
-  have hvEt : Etale (Spec.map (CommRingCat.ofHom (algebraMap Bg Dg))) :=
-    (HasRingHomProperty.Spec_iff (P := @Etale)).2 (RingHom.etale_algebraMap.2 hEt)
-  have hV : B.Contains (Spec (.of Dg)) :=
-    B.contains_of_locallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap Bg Dg))) hT'
-  have hDt : B.Contains (Spec (.of Dg)) := hV
-  have htensor : ∀ (E : Type u) [CommRing E] [Algebra Bt E], B.Contains (Spec (.of E)) →
-      B.Contains (Spec (.of (Ct ⊗[Bt] E))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct Cg))) :=
+      AlgebraicGeometry.IsOpenImmersion.of_isLocalization (algebraMap Bt Ct g)
+    exact B.contains_of_isOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct Cg))) hU₀
+  have hvEt : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bg Dg))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).2 (RingHom.etale_algebraMap.2 hEt)
+  have hV : B.Contains (AlgebraicGeometry.Spec (.of Dg)) :=
+    B.contains_of_locallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bg Dg))) hT'
+  have hDt : B.Contains (AlgebraicGeometry.Spec (.of Dg)) := hV
+  have htensor : ∀ (E : Type u) [CommRing E] [Algebra Bt E], B.Contains (AlgebraicGeometry.Spec (.of E)) →
+      B.Contains (AlgebraicGeometry.Spec (.of (Ct ⊗[Bt] E))) := by
     intro E _ _ hE
-    change (Spec (.of (Ct ⊗[Bt] E))).size < B.cutoff
-    rw [← Scheme.size_congr (pullbackSpecIso Bt Ct E)]
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (Ct ⊗[Bt] E)))) < B.cutoff
+    rw [← Scheme.size_congr (AlgebraicGeometry.pullbackSpecIso Bt Ct E)]
     exact Scheme.size_pullback_lt _ _ hU₀ hE
-  have hW : B.Contains (Spec (.of (Ct ⊗[Bt] Dg))) := htensor Dg hV
-  have hR : B.Contains (Spec (.of (Ct ⊗[Bt] Cg))) := htensor Cg hU'
+  have hW : B.Contains (AlgebraicGeometry.Spec (.of (Ct ⊗[Bt] Dg))) := htensor Dg hV
+  have hR : B.Contains (AlgebraicGeometry.Spec (.of (Ct ⊗[Bt] Cg))) := htensor Cg hU'
   -- the objects of the site
   let T' := BigFppfOver.siteObjectOver B S hS T hT'
-    (Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv)
   let ι : T' ⟶ T := BigFppfOver.siteMapOver B S hS T hT' _
-  let V := BigFppfOver.siteObjectOver B S hS T' hV (Spec.map (CommRingCat.ofHom (algebraMap Bg Dg)))
+  let V := BigFppfOver.siteObjectOver B S hS T' hV (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bg Dg)))
   let v : V ⟶ T' := BigFppfOver.siteMapOver B S hS T' hV _
   let U' := BigFppfOver.siteObjectOver B S hS U hU'
-    (Spec.map (CommRingCat.ofHom (algebraMap Ct Cg)) ≫ eU.inv)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct Cg)) ≫ eU.inv)
   let j : U' ⟶ U := BigFppfOver.siteMapOver B S hS U hU' _
   let W := BigFppfOver.siteObjectOver B S hS U hW
-    (Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Dg))) ≫ eU.inv)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Dg))) ≫ eU.inv)
   let wU : W ⟶ U := BigFppfOver.siteMapOver B S hS U hW _
   let R := BigFppfOver.siteObjectOver B S hS U hR
-    (Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Cg))) ≫ eU.inv)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Cg))) ≫ eU.inv)
   let rU : R ⟶ U := BigFppfOver.siteMapOver B S hS U hR _
-  have hπs : eU.inv ≫ πs = Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) ≫ eT.inv := by
+  have hπs : eU.inv ≫ πs = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) ≫ eT.inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, hcomm, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   -- the ring identities
   have hSpecT : ∀ (A M N : Type u) [CommRing A] [CommRing M] [CommRing N] [Algebra A M]
       [Algebra M N] [Algebra A N] [IsScalarTower A M N],
-      Spec.map (CommRingCat.ofHom (algebraMap M N)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap A M)) =
-        Spec.map (CommRingCat.ofHom (algebraMap A N)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap M N)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A M)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N)) := by
     intros
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
   have hψr : CommRingCat.ofHom (algebraMap Bt Dg) ≫ CommRingCat.ofHom ψr.toRingHom =
       CommRingCat.ofHom (algebraMap Bt Cg) := by
     rw [← CommRingCat.ofHom_comp]
@@ -448,69 +450,69 @@ theorem exists_isAffineSpace_pullback_of_isFlat_of_mono {X : (BigFppfOver B S hS
     congr 1
     exact ψr.comp_algebraMap
   have hvι : (BigFppfOver.toScheme B S hS).map (v ≫ ι) =
-      Spec.map (CommRingCat.ofHom (algebraMap Bt Dg)) ≫ eT.inv := by
-    change Spec.map (CommRingCat.ofHom (algebraMap Bg Dg)) ≫
-      (Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv) = _
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Dg)) ≫ eT.inv := by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bg Dg)) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv) = _
     rw [← Category.assoc, hSpecT]
   have hπE : ∀ (E : Type u) [CommRing E] [Algebra Bt E] [Algebra Ct E] [IsScalarTower Bt Ct E],
-      (Spec.map (CommRingCat.ofHom (algebraMap Ct E)) ≫ eU.inv) ≫ πs =
-        Spec.map (CommRingCat.ofHom (algebraMap Bt E)) ≫ eT.inv := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct E)) ≫ eU.inv) ≫ πs =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt E)) ≫ eT.inv := by
     intros
     rw [Category.assoc, hπs, ← Category.assoc, hSpecT]
   have hjπ : (BigFppfOver.toScheme B S hS).map (j ≫ π) =
-      Spec.map (CommRingCat.ofHom (algebraMap Bt Cg)) ≫ eT.inv := hπE Cg
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Cg)) ≫ eT.inv := hπE Cg
   have hwπ : (BigFppfOver.toScheme B S hS).map (wU ≫ π) =
-      Spec.map (CommRingCat.ofHom (algebraMap Bt (Ct ⊗[Bt] Dg))) ≫ eT.inv := hπE _
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt (Ct ⊗[Bt] Dg))) ≫ eT.inv := hπE _
   have hrπ : (BigFppfOver.toScheme B S hS).map (rU ≫ π) =
-      Spec.map (CommRingCat.ofHom (algebraMap Bt (Ct ⊗[Bt] Cg))) ≫ eT.inv := hπE _
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt (Ct ⊗[Bt] Cg))) ≫ eT.inv := hπE _
   -- the morphisms of the site
-  have eψ : Spec.map (CommRingCat.ofHom ψr.toRingHom) ≫
-      (Spec.map (CommRingCat.ofHom (algebraMap Bt Dg)) ≫ eT.inv) =
-      Spec.map (CommRingCat.ofHom (algebraMap Bt Cg)) ≫ eT.inv := by
-    rw [← Category.assoc, ← Spec.map_comp, hψr]
+  have eψ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψr.toRingHom) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Dg)) ≫ eT.inv) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Cg)) ≫ eT.inv := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hψr]
   let ψ : U' ⟶ V := homOfComp B S hS (j ≫ π) (v ≫ ι)
-    (Spec.map (CommRingCat.ofHom ψr.toRingHom)) (by rw [hvι, hjπ]; exact eψ)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψr.toRingHom)) (by rw [hvι, hjπ]; exact eψ)
   have eincR : ∀ (E : Type u) [CommRing E] [Algebra Bt E],
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeRight (R := Bt) (A := Ct) (B := E)).toRingHom) ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap Bt E)) ≫ eT.inv) =
-      Spec.map (CommRingCat.ofHom (algebraMap Bt (Ct ⊗[Bt] E))) ≫ eT.inv := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt E)) ≫ eT.inv) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt (Ct ⊗[Bt] E))) ≫ eT.inv := by
     intro E _ _
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 3
     exact Algebra.TensorProduct.includeRight.comp_algebraMap
   let incRD : Dg →ₐ[Bt] Ct ⊗[Bt] Dg := Algebra.TensorProduct.includeRight
   let incRC : Cg →ₐ[Bt] Ct ⊗[Bt] Cg := Algebra.TensorProduct.includeRight
   let wV : W ⟶ V := homOfComp B S hS (wU ≫ π) (v ≫ ι)
-    (Spec.map (CommRingCat.ofHom incRD.toRingHom)) (by rw [hvι, hwπ]; exact eincR Dg)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom incRD.toRingHom)) (by rw [hvι, hwπ]; exact eincR Dg)
   let rG : R ⟶ U' := homOfComp B S hS (rU ≫ π) (j ≫ π)
-    (Spec.map (CommRingCat.ofHom incRC.toRingHom)) (by rw [hjπ, hrπ]; exact eincR Cg)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom incRC.toRingHom)) (by rw [hjπ, hrπ]; exact eincR Cg)
   let Θ : Ct ⊗[Bt] Dg →ₐ[Bt] Ct ⊗[Bt] Cg :=
     Algebra.TensorProduct.map (AlgHom.id Bt Ct) (ψr.restrictScalars Bt)
-  have eθ : Spec.map (CommRingCat.ofHom Θ.toRingHom) ≫
-      (Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Dg))) ≫ eU.inv) =
-      Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Cg))) ≫ eU.inv := by
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  have eθ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom Θ.toRingHom) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Dg))) ≫ eU.inv) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] Cg))) ≫ eU.inv := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 3
     ext x
     simp [Θ]
-  let θ : R ⟶ W := homOfComp B S hS rU wU (Spec.map (CommRingCat.ofHom Θ.toRingHom)) eθ
-  have hψs : (BigFppfOver.toScheme B S hS).map ψ = Spec.map (CommRingCat.ofHom ψr.toRingHom) :=
+  let θ : R ⟶ W := homOfComp B S hS rU wU (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Θ.toRingHom)) eθ
+  have hψs : (BigFppfOver.toScheme B S hS).map ψ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψr.toRingHom) :=
     toScheme_map_homOfComp B S hS _ _ _ _
   have hwVs : (BigFppfOver.toScheme B S hS).map wV =
-      Spec.map (CommRingCat.ofHom incRD.toRingHom) := toScheme_map_homOfComp B S hS _ _ _ _
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom incRD.toRingHom) := toScheme_map_homOfComp B S hS _ _ _ _
   have hrGs : (BigFppfOver.toScheme B S hS).map rG =
-      Spec.map (CommRingCat.ofHom incRC.toRingHom) := toScheme_map_homOfComp B S hS _ _ _ _
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom incRC.toRingHom) := toScheme_map_homOfComp B S hS _ _ _ _
   have hθs : (BigFppfOver.toScheme B S hS).map θ =
-      Spec.map (CommRingCat.ofHom Θ.toRingHom) := toScheme_map_homOfComp B S hS _ _ _ _
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom Θ.toRingHom) := toScheme_map_homOfComp B S hS _ _ _ _
   -- the two cartesian squares
   have hsq : ∀ (E : Type u) [CommRing E] [Algebra Bt E],
-      IsPullback (Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] E))) ≫ eU.inv)
-        (Spec.map (CommRingCat.ofHom
+      IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ct (Ct ⊗[Bt] E))) ≫ eU.inv)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.includeRight (R := Bt) (A := Ct) (B := E)).toRingHom))
-        πs (Spec.map (CommRingCat.ofHom (algebraMap Bt E)) ≫ eT.inv) := by
+        πs (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt E)) ≫ eT.inv) := by
     intro E _ _
-    have hT := isPullback_SpecMap_of_isPushout _ _ _ _
+    have hT := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
       (CommRingCat.isPushout_tensorProduct Bt Ct E)
     refine IsPullback.of_iso hT (Iso.refl _) eU.symm (Iso.refl _) eT.symm ?_ ?_ ?_ ?_
     · exact (Category.id_comp _).symm
@@ -529,28 +531,28 @@ theorem exists_isAffineSpace_pullback_of_isFlat_of_mono {X : (BigFppfOver B S hS
     have : IsIso (CommRingCat.ofHom Θ.toRingHom) :=
       (RingEquiv.ofBijective Θ hbij).toCommRingCatIso.isIso_hom
     rw [hθs]
-    exact inferInstanceAs (IsIso (Spec.map (CommRingCat.ofHom Θ.toRingHom)))
+    exact inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Θ.toRingHom)))
   have hθV : θ ≫ wV = rG ≫ ψ := by
     apply BigFppfOver.map_toScheme_injective B S hS
     change (BigFppfOver.toScheme B S hS).map (θ ≫ wV) = (BigFppfOver.toScheme B S hS).map (rG ≫ ψ)
     rw [Functor.map_comp, Functor.map_comp, hθs, hwVs, hrGs, hψs]
-    have e : Spec.map (CommRingCat.ofHom Θ.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom incRD.toRingHom) =
-        Spec.map (CommRingCat.ofHom incRC.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom ψr.toRingHom) := by
-      rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+    have e : AlgebraicGeometry.Spec.map (CommRingCat.ofHom Θ.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom incRD.toRingHom) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom incRC.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψr.toRingHom) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
       congr 2
     exact e
-  have hvs : Surjective ((BigFppfOver.toScheme B S hS).map v) := ⟨hSurj⟩
+  have hvs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map v) := ⟨hSurj⟩
   have key := isAffineSpace_pullback_of_isIso_chart B S hS hX f a has hae π hπ ι
-    (inferInstance : IsAffine (Spec (.of Bg))) v hvEt hvs (inferInstance : IsAffine (Spec (.of Dg)))
-    j ψ (homOfComp_comp B S hS _ _ _ _).symm (inferInstance : IsAffine (Spec (.of Cg)))
+    (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of Bg))) v hvEt hvs (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of Dg)))
+    j ψ (homOfComp_comp B S hS _ _ _ _).symm (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of Cg)))
     wU wV hWsq rU rG hRsq θ hθiso (homOfComp_comp B S hS _ _ _ _) hθV
   have hιs : (BigFppfOver.toScheme B S hS).map ι =
-      Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv := rfl
   have hoi : AlgebraicGeometry.IsOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv) := by
-    have := IsOpenImmersion.of_isLocalization (S := Bg) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv) := by
+    have := AlgebraicGeometry.IsOpenImmersion.of_isLocalization (S := Bg) g
     infer_instance
   refine ⟨T', ι, hoi, key, ?_⟩
   · have hmem : PrimeSpectrum.comap (algebraMap Bt Ct) u₀ ∈
@@ -559,11 +561,11 @@ theorem exists_isAffineSpace_pullback_of_isFlat_of_mono {X : (BigFppfOver B S hS
       exact hg
     obtain ⟨y, hy⟩ := hmem
     refine ⟨y, ?_⟩
-    have hπs' : πs = eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) ≫ eT.inv := by
+    have hπs' : πs = eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Ct)) ≫ eT.inv := by
       rw [← hπs, Iso.hom_inv_id_assoc]
-    change (Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv) y = πs y₀
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Bt Bg)) ≫ eT.inv) y = πs y₀
     rw [hπs']
-    simp only [Scheme.Hom.comp_apply]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact congrArg eT.inv hy
 
 /-- **The image of a representable open subspace lies in the schematic locus.** If
@@ -577,12 +579,12 @@ theorem range_pointsMap_subset_schematicLocus_of_isOpenImmersion
         (schematicLocus B S hS X).ι) := by
   classical
   set Q := MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))
   set χ := O.reprW.hom ≫ j with hχ
   have hχopen : IsOpenImmersion B S hS χ :=
     MorphismProperty.RespectsIso.precomp Q O.reprW.hom _ hj
-  have hχetale : (MorphismProperty.inverseImage (@Etale.{u})
+  have hχetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf χ :=
     presheaf_etale_of_isOpenImmersion B S hS hχopen
   obtain ⟨K, ψ, hKopen, hψχ, hψsurj, -, hKimage⟩ :=
@@ -619,7 +621,7 @@ theorem mem_range_pointsMap_schematicLocus_of_isOpenImmersion
     isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS hO
   have hk : IsOpenImmersion B S hS ((schematicLocus B S hS O).ι ≫ j) := by
     have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).IsMultiplicative := inferInstance
     exact MorphismProperty.comp_mem _ _ _ hGopen.2 hj
   obtain ⟨g, rfl⟩ := ho
@@ -635,13 +637,13 @@ theorem isRepresentable_of_isFlat_of_mono {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   refine isRepresentable_of_surjective_pointsMap_schematicLocus B S hS hX fun x => ?_
   -- an affine open neighbourhood of the image of `x`
   set t := schemePointsHomeomorph B S hS T (pointsMap B S hS X f x) with ht
-  obtain ⟨Uo, hUo, htUo, -⟩ := exists_isAffineOpen_mem_and_subset (x := t) (U := ⊤) trivial
+  obtain ⟨Uo, hUo, htUo, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := t) (U := ⊤) trivial
   let T₁ := openSiteObject B S hS T Uo
   let ι₁ : T₁ ⟶ T := openSiteObjectHom B S hS T Uo
   have hι₁ : (BigFppfOver.toScheme B S hS).map ι₁ = Uo.ι := map_openSiteObjectHom B S hS T Uo
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₁) := hUo
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₁) := hUo
   -- the base change `X₁ = X ×_T T₁`, an open subspace of `X`
-  let X₁ := pullback f (yoneda.map ι₁)
+  let X₁ := Limits.pullback f (yoneda.map ι₁)
   let f₁ : X₁ ⟶ yoneda.obj T₁ := pullback.snd f (yoneda.map ι₁)
   let j₁ : X₁ ⟶ X := pullback.fst f (yoneda.map ι₁)
   have hpb₁ := IsPullback.of_hasPullback f (yoneda.map ι₁)
@@ -661,7 +663,7 @@ theorem isRepresentable_of_isFlat_of_mono {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   obtain ⟨t₁, ht₁⟩ : ∃ t₁ : (BigFppfOver.toScheme B S hS).obj T₁,
       (BigFppfOver.toScheme B S hS).map ι₁ t₁ = t := by
     rw [hι₁]
-    have : t ∈ Set.range Uo.ι := by rw [Scheme.Opens.range_ι]; exact htUo
+    have : t ∈ Set.range Uo.ι := by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact htUo
     exact this
   obtain ⟨x₁, -, hx₁⟩ := exists_point_of_isPullback_presheaf B S hS hpb₁.flip
     ((schemePointsHomeomorph B S hS T₁).symm t₁) x (by
@@ -685,7 +687,7 @@ theorem isRepresentable_of_isFlat_of_mono {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   obtain ⟨T', ι, hι, haff, hmem⟩ := exists_isAffineSpace_pullback_of_isFlat_of_mono B S hS hW.1
     fW hfW a has hae' (schemePointsHomeomorph B S hS U u')
   -- the base change `W ×_{T₁} T'`, a representable open subspace of `W` containing `w`
-  let O := pullback fW (yoneda.map ι)
+  let O := Limits.pullback fW (yoneda.map ι)
   have hpbO := IsPullback.of_hasPullback fW (yoneda.map ι)
   have hιopen : IsOpenImmersion B S hS (yoneda.map ι) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ι).2 hι
@@ -713,13 +715,13 @@ theorem relativelyRepresentable_of_isFlat_of_mono {X Y : (BigFppfOver B S hS)ᵒ
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) [Mono f]
     (hf : IsFlat B S hS f) : yoneda.relativelyRepresentable f := by
   intro T g
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS T) hX hY
   have hflat : IsFlat B S hS (pullback.fst g f) :=
     isFlat_of_isPullback_of_isAlgebraicSpace B S hS (IsPullback.of_hasPullback g f) hX hY hf
   have := isRepresentable_of_isFlat_of_mono B S hS hP (pullback.fst g f) hflat
-  let e := (pullback g f).reprW
-  refine ⟨(pullback g f).reprX, yoneda.preimage (e.hom ≫ pullback.fst g f),
+  let e := (Limits.pullback g f).reprW
+  refine ⟨(Limits.pullback g f).reprX, yoneda.preimage (e.hom ≫ pullback.fst g f),
     e.hom ≫ pullback.snd g f, ?_⟩
   rw [yoneda.map_preimage]
   exact (IsPullback.of_iso_pullback ⟨by simp [pullback.condition]⟩ e (by simp) (by simp)).flip
@@ -727,3 +729,4 @@ theorem relativelyRepresentable_of_isFlat_of_mono {X Y : (BigFppfOver B S hS)ᵒ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

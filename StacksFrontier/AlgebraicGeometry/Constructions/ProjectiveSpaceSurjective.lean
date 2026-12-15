@@ -24,6 +24,7 @@ the identity, which is surjective.
 * [Stacks Project, Tag 01NF](https://stacks.math.columbia.edu/tag/01NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -31,14 +32,16 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.projectiveSpaceOver
+open scoped _root_.AlgebraicGeometry
 
 /-- **The structure morphism of projective `n`-space over a scheme is surjective.** It has a
 section, so it is a split epimorphism. -/
-instance surjective (n : ℕ) (S : Scheme.{u}) : Surjective (projectiveSpaceOver n S ↘ S) := by
+instance surjective (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Surjective (projectiveSpaceOver n S ↘ S) := by
   obtain ⟨s, hs⟩ := exists_section_projectiveSpaceOver S n
-  have : Surjective (s ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hs]; infer_instance
-  exact Surjective.of_comp (f := s) _
+  have : AlgebraicGeometry.Surjective (s ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hs]; infer_instance
+  exact AlgebraicGeometry.Surjective.of_comp (f := s) _
 
 end AlgebraicGeometry.projectiveSpaceOver
 
 end
+end Stacks

@@ -51,9 +51,10 @@ library, which is why the results take a presentation of the closed fibre as inp
 * [Stacks Project, Tag 01IN](https://stacks.math.columbia.edu/tag/01IN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory AlgebraicGeometry Opposite
 
 universe u
 
@@ -187,3 +188,4 @@ end ClosedFiberPresentation
 end Crystalline.DividedPowerScheme
 
 end
+end Stacks

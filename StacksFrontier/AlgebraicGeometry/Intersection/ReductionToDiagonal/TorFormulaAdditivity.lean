@@ -63,7 +63,7 @@ the long exact sequence of `Tor` sheaves of
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 namespace Stacks.Intersection.ReductionToDiagonal
@@ -78,7 +78,7 @@ This is `Stacks.Chow.cycleAssociatedToCoherentSheaf_add` read in `AlgebraicCycle
 in the group of `k`-cycles. -/
 theorem coherentSheafCycle_add (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (E : ShortComplex X.Modules) (hE : E.ShortExact)
-    [E.X₁.IsCoherent] [E.X₂.IsCoherent] [E.X₃.IsCoherent] (k : ℤ)
+    [(Root.SheafOfModules.IsCoherent E.X₁)] [(Root.SheafOfModules.IsCoherent E.X₂)] [(Root.SheafOfModules.IsCoherent E.X₃)] (k : ℤ)
     (h₁ : schemeDeltaDimension C ((reducedSupport E.X₁).subschemeι ≫ f) ≤ (k : EInt))
     (h₂ : schemeDeltaDimension C ((reducedSupport E.X₂).subschemeι ≫ f) ≤ (k : EInt))
     (h₃ : schemeDeltaDimension C ((reducedSupport E.X₃).subschemeι ≫ f) ≤ (k : EInt)) :
@@ -98,7 +98,7 @@ theorem cycleIntersectionProduct_coherentSheafCycle_add_left [CompactSpace X]
     (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (prod : X → X → AlgebraicCycle X ℤ)
     (E : ShortComplex X.Modules) (hE : E.ShortExact)
-    [E.X₁.IsCoherent] [E.X₂.IsCoherent] [E.X₃.IsCoherent] (r : ℤ)
+    [(Root.SheafOfModules.IsCoherent E.X₁)] [(Root.SheafOfModules.IsCoherent E.X₂)] [(Root.SheafOfModules.IsCoherent E.X₃)] (r : ℤ)
     (h₁ : schemeDeltaDimension C ((reducedSupport E.X₁).subschemeι ≫ f) ≤ (r : EInt))
     (h₂ : schemeDeltaDimension C ((reducedSupport E.X₂).subschemeι ≫ f) ≤ (r : EInt))
     (h₃ : schemeDeltaDimension C ((reducedSupport E.X₃).subschemeι ≫ f) ≤ (r : EInt))
@@ -119,7 +119,7 @@ theorem cycleIntersectionProduct_coherentSheafCycle_add_right [CompactSpace X]
     (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (prod : X → X → AlgebraicCycle X ℤ)
     (E : ShortComplex X.Modules) (hE : E.ShortExact)
-    [E.X₁.IsCoherent] [E.X₂.IsCoherent] [E.X₃.IsCoherent] (s : ℤ)
+    [(Root.SheafOfModules.IsCoherent E.X₁)] [(Root.SheafOfModules.IsCoherent E.X₂)] [(Root.SheafOfModules.IsCoherent E.X₃)] (s : ℤ)
     (h₁ : schemeDeltaDimension C ((reducedSupport E.X₁).subschemeι ≫ f) ≤ (s : EInt))
     (h₂ : schemeDeltaDimension C ((reducedSupport E.X₂).subschemeι ≫ f) ≤ (s : EInt))
     (h₃ : schemeDeltaDimension C ((reducedSupport E.X₃).subschemeι ≫ f) ≤ (s : EInt))
@@ -136,9 +136,9 @@ theorem cycleIntersectionProduct_coherentSheafCycle_add_right [CompactSpace X]
 Section 43.14. -/
 theorem torFormulaCycleIntersectionProduct_coherentSheafCycle_add_left [CompactSpace X]
     (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (n : ℤ)
+    (hX : AlgebraicGeometry.IsRegular X) (n : ℤ)
     (E : ShortComplex X.Modules) (hE : E.ShortExact)
-    [E.X₁.IsCoherent] [E.X₂.IsCoherent] [E.X₃.IsCoherent] (r : ℤ)
+    [(Root.SheafOfModules.IsCoherent E.X₁)] [(Root.SheafOfModules.IsCoherent E.X₂)] [(Root.SheafOfModules.IsCoherent E.X₃)] (r : ℤ)
     (h₁ : schemeDeltaDimension C ((reducedSupport E.X₁).subschemeι ≫ f) ≤ (r : EInt))
     (h₂ : schemeDeltaDimension C ((reducedSupport E.X₂).subschemeι ≫ f) ≤ (r : EInt))
     (h₃ : schemeDeltaDimension C ((reducedSupport E.X₃).subschemeι ≫ f) ≤ (r : EInt))
@@ -153,9 +153,9 @@ theorem torFormulaCycleIntersectionProduct_coherentSheafCycle_add_left [CompactS
 Section 43.14. -/
 theorem torFormulaCycleIntersectionProduct_coherentSheafCycle_add_right [CompactSpace X]
     (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (n : ℤ)
+    (hX : AlgebraicGeometry.IsRegular X) (n : ℤ)
     (E : ShortComplex X.Modules) (hE : E.ShortExact)
-    [E.X₁.IsCoherent] [E.X₂.IsCoherent] [E.X₃.IsCoherent] (s : ℤ)
+    [(Root.SheafOfModules.IsCoherent E.X₁)] [(Root.SheafOfModules.IsCoherent E.X₂)] [(Root.SheafOfModules.IsCoherent E.X₃)] (s : ℤ)
     (h₁ : schemeDeltaDimension C ((reducedSupport E.X₁).subschemeι ≫ f) ≤ (s : EInt))
     (h₂ : schemeDeltaDimension C ((reducedSupport E.X₂).subschemeι ≫ f) ≤ (s : EInt))
     (h₃ : schemeDeltaDimension C ((reducedSupport E.X₃).subschemeι ≫ f) ≤ (s : EInt))

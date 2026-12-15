@@ -113,15 +113,15 @@ theorem exists_blowup_extension_of_pullback
       IsKernelCokernelAnnihilatedByPower (blowupIdealU S) σ := by
   obtain ⟨K, hK⟩ := hdual
   let := HasDerivedCategory.standard (ModuleCat.{u} S.A)
-  have hX : LocallyHasDualizingComplex (situationBlowUp S) :=
-    locallyHasDualizingComplex_of_locallyOfFiniteType (situationBlowUpToBase S) K hK
-  have hU' : HasDualizingComplexOnAffineCover (situationBlowUpU S).toScheme :=
-    hasDualizingComplexOnAffineCover_of_locallyHasDualizingComplex _
-      (locallyHasDualizingComplex_of_locallyOfFiniteType
+  have hX : AlgebraicGeometry.LocallyHasDualizingComplex (situationBlowUp S) :=
+    AlgebraicGeometry.locallyHasDualizingComplex_of_locallyOfFiniteType (situationBlowUpToBase S) K hK
+  have hU' : AlgebraicGeometry.HasDualizingComplexOnAffineCover (situationBlowUpU S).toScheme :=
+    AlgebraicGeometry.hasDualizingComplexOnAffineCover_of_locallyHasDualizingComplex _
+      (AlgebraicGeometry.locallyHasDualizingComplex_of_locallyOfFiniteType
         ((situationBlowUpU S).ι ≫ situationBlowUpToBase S) K hK)
-  have hcatX : Scheme.IsUniversallyCatenary S.X :=
-    isUniversallyCatenary_of_locallyHasDualizingComplex _
-      (locallyHasDualizingComplex_of_locallyOfFiniteType (𝟙 S.X) K hK)
+  have hcatX : AlgebraicGeometry.Scheme.IsUniversallyCatenary S.X :=
+    AlgebraicGeometry.isUniversallyCatenary_of_locallyHasDualizingComplex _
+      (AlgebraicGeometry.locallyHasDualizingComplex_of_locallyOfFiniteType (𝟙 S.X) K hK)
   have hcatE : IrreducibleClosedsCodim.IsCatenarySpace (situationExceptional S) :=
     hcatX.isCatenarySpace (situationExceptionalι S ≫ situationBlowUpToBase S)
   have himm := mem_blowupT_two_of_isImmediateSpecialization S hcatE

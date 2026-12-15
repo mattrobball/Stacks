@@ -74,15 +74,15 @@ theorem exists_homSection :
       (e : (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(Y.toRingedSpace).presheaf, (Y.toRingedSpace).IsSheaf⟩).obj (N)).obj (M)) ≅ B),
       Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-          (_root_.structureSheafRing Y.toRingedSpace).property M ∧
+          (structureSheafRing Y.toRingedSpace).property M ∧
         ∀ (U : (Opens Y.carrier)ᵒᵖ) (x : N.val.obj U),
           e.hom.val.app U (toTensorSheafSection Y.toRingedSpace N M U
             (x ⊗ₜ[Y.toRingedSpace.presheaf.obj U] σ.eval U)) = φ.val.app U x :=
   have : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (_root_.structureSheafRing Y.toRingedSpace).property N :=
+      (structureSheafRing Y.toRingedSpace).property N :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ N hN
   have : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (_root_.structureSheafRing Y.toRingedSpace).property B :=
+      (structureSheafRing Y.toRingedSpace).property B :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ B hB
   Stacks.SheafOfModules.TensorFactorization.exists_tensorFactorization Y.toRingedSpace N B φ
 
@@ -365,10 +365,10 @@ theorem comap_zeroScheme_homSection_of_generator {X V : Scheme.{u}} (π : Y ⟶ 
               (Stacks.AlgebraicGeometry.RelativeProjDegreeOne.unitSection π M U m₀.val)))) := by
   let := Stacks.Chow.isInvertible_presheaf_modulePullback M π
   have hM' : Stacks.SheafOfModules.IsInvertible X.presheaf
-      (_root_.structureSheafRing X.toRingedSpace).property M :=
+      (structureSheafRing X.toRingedSpace).property M :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ M hM
   have hN' : Stacks.SheafOfModules.IsInvertible Y.presheaf
-      (_root_.structureSheafRing Y.toRingedSpace).property ((Scheme.Modules.pullback π).obj M) :=
+      (structureSheafRing Y.toRingedSpace).property ((Scheme.Modules.pullback π).obj M) :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _
       (Stacks.Chow.isInvertible_presheaf_modulePullback M π)
   let s₁ := Stacks.SheafOfModules.pullbackGenerator π M hM' U m₀

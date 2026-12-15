@@ -77,7 +77,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 def pushforwardCohomologyPresheafRestrictionIso (p : ℕ) :
     (pushforwardCohomologyPresheaf (K := K) A u).rightDerived p ≅
       (sheafToPresheaf K A).rightDerived p ⋙ (Functor.whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj u.op :=
-  Functor.rightDerivedCompIso (sheafToPresheaf K A)
+  CategoryTheory.Functor.rightDerivedCompIso (sheafToPresheaf K A)
     ((Functor.whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj u.op) p
 
 /-- The `p`-th right derived functor of `sheafToPresheaf`, evaluated at `U`, is the `p`-th right
@@ -85,7 +85,7 @@ derived functor of the sections functor at `U`, that is `H^p(U, -) = R^p Γ(U, -
 def sheafToPresheafRightDerivedEvaluationIso (p : ℕ) (U : C) :
     (sheafToPresheaf K A ⋙ (evaluation Cᵒᵖ A).obj (op U)).rightDerived p ≅
       (sheafToPresheaf K A).rightDerived p ⋙ (evaluation Cᵒᵖ A).obj (op U) :=
-  Functor.rightDerivedCompIso (sheafToPresheaf K A) ((evaluation Cᵒᵖ A).obj (op U)) p
+  CategoryTheory.Functor.rightDerivedCompIso (sheafToPresheaf K A) ((evaluation Cᵒᵖ A).obj (op U)) p
 
 /-- Let `p > 0`. If the `p`-th cohomology presheaf of `F` on the source site, restricted along
 `u`, is isomorphic to the `p`-th cohomology presheaf of a sheaf `G` on the target site, then

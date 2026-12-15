@@ -59,14 +59,16 @@ resolution of `C` over `B`, the key fact of Tag 08SD, which rests on Tag 08RX.
 * [Stacks Project, Tag 08RX](https://stacks.math.columbia.edu/tag/08RX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -80,7 +82,7 @@ noncomputable abbrev towerHom (A : Type u) [CommRing A] (B : Type u) [CommRing B
 in cohomological degrees `≤ 0`: the third vertex of the triangle of Tag 08SD. -/
 noncomputable abbrev baseChangedRelativeCotangentComplex (A : Type u) [CommRing A]
     {B C : CommAlgCat.{u} A} (f : B ⟶ C) : CochainComplex (ModuleCat.{u} C) ℤ :=
-  (alternatingFaceMapCochainComplex (ModuleCat.{u} C)).obj (relativeCotangentSimplicialObject A f)
+  (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} C)).obj (relativeCotangentSimplicialObject A f)
 
 section
 
@@ -137,7 +139,7 @@ private lemma exists_distTriang_of_iso {D : Type*} [Category D] [Preadditive D] 
     (d₁ : T.obj₁ ≅ X) (d₂ : T.obj₂ ≅ Y) (d₃ : T.obj₃ ≅ Z) :
     ∃ (α : X ⟶ Y) (β : Y ⟶ Z) (δ : Z ⟶ X⟦(1 : ℤ)⟧), Triangle.mk α β δ ∈ distTriang D := by
   refine ⟨d₁.inv ≫ T.mor₁ ≫ d₂.hom, d₂.inv ≫ T.mor₂ ≫ d₃.hom,
-    d₃.inv ≫ T.mor₃ ≫ d₁.hom⟦(1 : ℤ)⟧', isomorphic_distinguished _ hT _ ?_⟩
+    d₃.inv ≫ T.mor₃ ≫ d₁.hom⟦(1 : ℤ)⟧', Pretriangulated.isomorphic_distinguished _ hT _ ?_⟩
   exact Triangle.isoMk _ _ d₁.symm d₂.symm d₃.symm (by simp) (by simp) (by simp)
 
 /-- **The fundamental triangle of the cotangent complex.** Let `A → B → C` be ring maps. Then there
@@ -178,3 +180,4 @@ theorem exists_distTriang_fundamentalVertex_of_isResolution
 end CommAlgCat
 
 end
+end Stacks

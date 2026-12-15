@@ -29,6 +29,7 @@ unital and a cocycle.  This module does that over an abstract descent system
   stratifications.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -38,8 +39,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite
+open scoped _root_.TensorProduct
 
 universe u v₁ u₁ v uI
 
@@ -278,3 +279,4 @@ end Pair
 end Crystalline.StratifiedDescent
 
 end
+end Stacks

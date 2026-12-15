@@ -91,7 +91,7 @@ def setoid (t : S ⟶ S') (f : X ⟶ S) : Setoid (FlatDeformation t f) where
         rw [Iso.trans_hom, Category.assoc, ψ.comm_f', φ.comm_f']⟩⟩ }
 
 /-- **The set of isomorphism classes of flat deformations.** -/
-abbrev Classes (t : S ⟶ S') (f : X ⟶ S) : Type _ := Quotient (setoid t f)
+abbrev Classes (t : S ⟶ S') (f : X ⟶ S) : Type _ := _root_.Quotient (setoid t f)
 
 /-! ### Flat deformations are the pairs `(f', a)` of the source -/
 
@@ -100,7 +100,7 @@ section Pair
 variable (D : FlatDeformation t f)
 
 /-- The identification `a : X ≅ X' ×_{S'} S` of a flat deformation. -/
-def a : X ≅ pullback D.f' t := D.isPullback.isoPullback
+def a : X ≅ Limits.pullback D.f' t := D.isPullback.isoPullback
 
 /-- The identification `a` is over `S`. -/
 @[reassoc (attr := simp)]
@@ -114,7 +114,7 @@ theorem a_hom_fst : D.a.hom ≫ pullback.fst D.f' t = D.i :=
 
 /-- **The flat deformation attached to a pair `(f', a)`** of a flat morphism `f' : X' ⟶ S'` and
 an isomorphism `a : X ≅ X' ×_{S'} S` over `S`. -/
-def ofPair {X' : Scheme.{u}} (f' : X' ⟶ S') [Flat f'] (a : X ≅ pullback f' t)
+def ofPair {X' : Scheme.{u}} (f' : X' ⟶ S') [Flat f'] (a : X ≅ Limits.pullback f' t)
     (ha : a.hom ≫ pullback.snd f' t = f) : FlatDeformation t f where
   X' := X'
   f' := f'
@@ -123,7 +123,7 @@ def ofPair {X' : Scheme.{u}} (f' : X' ⟶ S') [Flat f'] (a : X ≅ pullback f' t
 
 /-- The identification `a` of the flat deformation attached to a pair `(f', a)` is `a`. -/
 @[simp]
-theorem ofPair_a {X' : Scheme.{u}} (f' : X' ⟶ S') [Flat f'] (a : X ≅ pullback f' t)
+theorem ofPair_a {X' : Scheme.{u}} (f' : X' ⟶ S') [Flat f'] (a : X ≅ Limits.pullback f' t)
     (ha : a.hom ≫ pullback.snd f' t = f) : (ofPair f' a ha).a = a :=
   CategoryTheory.Iso.ext (pullback.hom_ext ((a_hom_fst _).trans rfl) ((a_hom_snd _).trans ha.symm))
 

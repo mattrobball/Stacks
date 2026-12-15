@@ -92,31 +92,31 @@ variable {A : Type u} [Category.{v} A] {M : ℕ}
 /-- The index type of the epimorphisms out of a simplex `S` with target of dimension at most
 `M`: a pair of an object `x` of the `M`-truncated simplex category and an epimorphism
 `S ⟶ x.obj`. -/
-def EpiOut (M : ℕ) (S : SimplexCategory) : Type :=
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut (M : ℕ) (S : SimplexCategory) : Type :=
   Σ x : SimplexCategory.Truncated M, {e : S ⟶ x.obj // Epi e}
 
 /-- The target of an index. -/
-abbrev EpiOut.target {M : ℕ} {S : SimplexCategory} (j : EpiOut M S) :
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.target {M : ℕ} {S : SimplexCategory} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S) :
     SimplexCategory.Truncated M := j.1
 
 /-- The epimorphism of an index. -/
-abbrev EpiOut.hom {M : ℕ} {S : SimplexCategory} (j : EpiOut M S) : S ⟶ j.target.obj := j.2.val
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.hom {M : ℕ} {S : SimplexCategory} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S) : S ⟶ j.target.obj := j.2.val
 
 /-- The morphism of an index is an epimorphism. -/
-instance EpiOut.epi_hom {M : ℕ} {S : SimplexCategory} (j : EpiOut M S) : Epi j.hom := j.2.property
+instance _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.epi_hom {M : ℕ} {S : SimplexCategory} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S) : Epi j.hom := j.2.property
 
 /-- Precomposition of indices: an epimorphism `e : S ⟶ x.obj` and an index out of `x.obj`
 compose to an index out of `S`. -/
-abbrev EpiOut.comp {M : ℕ} {S : SimplexCategory} {x : SimplexCategory.Truncated M}
-    (e : S ⟶ x.obj) [Epi e] (j : EpiOut M x.obj) : EpiOut M S :=
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp {M : ℕ} {S : SimplexCategory} {x : SimplexCategory.Truncated M}
+    (e : S ⟶ x.obj) [Epi e] (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj) : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S :=
   ⟨j.target, e ≫ j.hom, epi_comp _ _⟩
 
 /-- Index composition is associative, and on the nose: composition in `SimplexCategory` is
 composition of the underlying monotone maps, which is associative by definition, and the
 epimorphism witnesses are propositional. -/
-theorem EpiOut.comp_comp {S : SimplexCategory} {x y : SimplexCategory.Truncated M}
-    (e : S ⟶ x.obj) [Epi e] (g : x.obj ⟶ y.obj) [Epi g] (j : EpiOut M y.obj) :
-    EpiOut.comp (e ≫ g) j = EpiOut.comp e (EpiOut.comp g j) :=
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp_comp {S : SimplexCategory} {x y : SimplexCategory.Truncated M}
+    (e : S ⟶ x.obj) [Epi e] (g : x.obj ⟶ y.obj) [Epi g] (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M y.obj) :
+    Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp (e ≫ g) j = Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp g j) :=
   rfl
 
 /-- A **splitting** of an `M`-truncated simplicial object `Y`: objects `N x` of nondegenerate
@@ -125,7 +125,7 @@ composites `N y ⟶ Y_y ⟶ Y_x` indexed by the epimorphisms `x.obj ⟶ y.obj` e
 coproduct of the nondegenerate parts. This is the truncated form of
 `CategoryTheory.SimplicialObject.Splitting` and of the splitness of
 [Stacks, Tag 0DAU](https://stacks.math.columbia.edu/tag/0DAU). -/
-structure Splitting (Y : SimplicialObject.Truncated A M) where
+structure _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting (Y : SimplicialObject.Truncated A M) where
   /-- The nondegenerate part in each degree. -/
   N : SimplexCategory.Truncated M → A
   /-- The inclusion of the nondegenerate part. -/
@@ -133,19 +133,19 @@ structure Splitting (Y : SimplicialObject.Truncated A M) where
   /-- Every degree of `Y` is the coproduct of the nondegenerate parts along the epimorphisms out
   of it. -/
   isColimit (x : SimplexCategory.Truncated M) :
-    IsColimit (Cofan.mk (f := fun j : EpiOut M x.obj ↦ N j.target) (Y.obj (op x))
+    IsColimit (Cofan.mk (f := fun j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj ↦ N j.target) (Y.obj (op x))
       (fun j ↦ ι j.target ≫ Y.map (ObjectProperty.homMk j.hom).op))
 
 namespace Splitting
 
-variable {Y : SimplicialObject.Truncated A M} (S : Splitting Y)
+variable {Y : SimplicialObject.Truncated A M} (S : Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting Y)
 
 /-- **The nondegenerate part of degree `k`, read into degree `x` along a morphism
 `f : x.obj ⟶ k.obj`.** For `f` an epimorphism this is the summand inclusion of the splitting; for
 `f` arbitrary it is the leg the degenerate part contributes to the matching object. One definition
 serves both, and the single lemma `incl_comp_map` below is the only interaction between a
 splitting and the simplicial structure that the construction needs. -/
-def incl {x : SimplexCategory.Truncated M} (k : SimplexCategory.Truncated M)
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.incl {x : SimplexCategory.Truncated M} (k : SimplexCategory.Truncated M)
     (f : x.obj ⟶ k.obj) : S.N k ⟶ Y.obj (op x) :=
   S.ι k ≫ Y.map (ObjectProperty.homMk f).op
 
@@ -153,35 +153,35 @@ def incl {x : SimplexCategory.Truncated M} (k : SimplexCategory.Truncated M)
 by definition -- the summands are `ι` followed by the action of `Y` -- so a splitting assumes no
 compatibility with the simplicial structure beyond its colimit condition, and in particular no
 Eilenberg--Zilber normal form is used anywhere below. -/
-theorem incl_comp_map {x y : SimplexCategory.Truncated M} (g : x.obj ⟶ y.obj)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.incl_comp_map {x y : SimplexCategory.Truncated M} (g : x.obj ⟶ y.obj)
     (k : SimplexCategory.Truncated M) (f : y.obj ⟶ k.obj) :
     S.incl k f ≫ Y.map (ObjectProperty.homMk g).op = S.incl k (g ≫ f) := by
-  simp only [incl, Category.assoc, ← CategoryTheory.Functor.map_comp]
+  simp only [Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.incl, Category.assoc, ← CategoryTheory.Functor.map_comp]
   rfl
 
 /-- The summand inclusion of a splitting at an index. -/
-abbrev inj {x : SimplexCategory.Truncated M} (j : EpiOut M x.obj) : S.N j.target ⟶ Y.obj (op x) :=
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.inj {x : SimplexCategory.Truncated M} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj) : S.N j.target ⟶ Y.obj (op x) :=
   S.incl j.target j.hom
 
 /-- Morphisms out of `Y_x` are equal if they agree on every summand inclusion. -/
-private theorem hom_ext_inj {x : SimplexCategory.Truncated M} {T : A} (f g : Y.obj (op x) ⟶ T)
-    (h : ∀ j : EpiOut M x.obj, S.inj j ≫ f = S.inj j ≫ g) : f = g :=
+private theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.hom_ext_inj {x : SimplexCategory.Truncated M} {T : A} (f g : Y.obj (op x) ⟶ T)
+    (h : ∀ j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj, S.inj j ≫ f = S.inj j ≫ g) : f = g :=
   Cofan.IsColimit.hom_ext (S.isColimit x) _ _ h
 
 /-- The family of nondegenerate parts indexed by the epimorphisms out of `⦋M + 1⦌`. -/
-abbrev degenFamily : EpiOut M ⦋M + 1⦌ → A := fun j ↦ S.N j.target
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenFamily : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌ → A := fun j ↦ S.N j.target
 
 /-- The face family of the summand of the degenerate part indexed by `j`: the nondegenerate part
 read into degree `y` along `m ≫ j.hom`. -/
-abbrev degenLeg (j : EpiOut M ⦋M + 1⦌) (y : SimplexCategory.Truncated M)
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenLeg (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) (y : SimplexCategory.Truncated M)
     (m : y.obj ⟶ ⦋M + 1⦌) : S.N j.target ⟶ Y.obj (op y) :=
   S.incl j.target (m ≫ j.hom)
 
 /-- `Splitting.degenLeg` satisfies the cone law, by functoriality of `Y`. -/
-theorem degenLeg_comp (j : EpiOut M ⦋M + 1⦌) (x y : SimplexCategory.Truncated M)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenLeg_comp (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) (x y : SimplexCategory.Truncated M)
     (g : x.obj ⟶ y.obj) (m : y.obj ⟶ ⦋M + 1⦌) :
     S.degenLeg j x (g ≫ m) = S.degenLeg j y m ≫ Y.map (ObjectProperty.homMk g).op := by
-  rw [degenLeg, degenLeg, S.incl_comp_map g j.target (m ≫ j.hom), Category.assoc]
+  rw [Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenLeg, Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenLeg, S.incl_comp_map g j.target (m ≫ j.hom), Category.assoc]
 
 end Splitting
 
@@ -196,11 +196,11 @@ simplex category, and `coskFace` reads off its cone legs; so a family `c` satisf
 of `coskFace_comp` is exactly a cone, and `coskLift` is the induced morphism. Together with
 `hom_ext_of_coskFace` this identifies the morphisms into the matching object with the compatible
 face families. -/
-noncomputable def coskLift (Y : SimplicialObject.Truncated A M) {P : A}
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.coskLift (Y : SimplicialObject.Truncated A M) {P : A}
     (c : ∀ x : SimplexCategory.Truncated M, (x.obj ⟶ ⦋M + 1⦌) → (P ⟶ Y.obj (op x)))
     (hc : ∀ (x y : SimplexCategory.Truncated M) (g : x.obj ⟶ y.obj) (m : y.obj ⟶ ⦋M + 1⦌),
       c x (g ≫ m) = c y m ≫ Y.map (ObjectProperty.homMk g).op) :
-    P ⟶ matchingObj Y :=
+    P ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y :=
   limit.lift (StructuredArrow.proj (op ⦋M + 1⦌) (SimplexCategory.Truncated.inclusion M).op ⋙ Y)
       { pt := P
         π :=
@@ -216,12 +216,12 @@ noncomputable def coskLift (Y : SimplicialObject.Truncated A M) {P : A}
 
 /-- `coskLift` cuts out the face family it was built from. -/
 @[simp]
-theorem coskFace_coskLift (Y : SimplicialObject.Truncated A M) {P : A}
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace_coskLift (Y : SimplicialObject.Truncated A M) {P : A}
     (c : ∀ x : SimplexCategory.Truncated M, (x.obj ⟶ ⦋M + 1⦌) → (P ⟶ Y.obj (op x)))
     (hc : ∀ (x y : SimplexCategory.Truncated M) (g : x.obj ⟶ y.obj) (m : y.obj ⟶ ⦋M + 1⦌),
       c x (g ≫ m) = c y m ≫ Y.map (ObjectProperty.homMk g).op)
     (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌) :
-    coskFace Y (coskLift Y c hc) x m = c x m := by
+    Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y (Stacks.CategoryTheory.SimplicialObject.Truncated.coskLift Y c hc) x m = c x m := by
   have key : ((SimplexCategory.Truncated.inclusion M).op.ranObjObjIsoLimit Y (op ⦋M + 1⦌)).inv
         ≫ ((Truncated.cosk M).obj Y).map m.op
         ≫ ((SimplexCategory.Truncated.inclusion M).op.ranCounit.app Y).app (op x)
@@ -229,7 +229,7 @@ theorem coskFace_coskLift (Y : SimplicialObject.Truncated A M) {P : A}
         (StructuredArrow.mk (Y := op x) m.op) :=
     (SimplexCategory.Truncated.inclusion M).op.ranObjObjIsoLimit_inv_π Y
       (op ⦋M + 1⦌) (StructuredArrow.mk (Y := op x) m.op)
-  simp only [coskFace, coskLift]
+  simp only [Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace, Stacks.CategoryTheory.SimplicialObject.Truncated.coskLift]
   rw [Category.assoc, key]
   exact limit.lift_π _ _
 
@@ -237,66 +237,66 @@ end Lift
 
 namespace Splitting
 
-variable {Y : SimplicialObject.Truncated A M} (S : Splitting Y) [HasCoproduct S.degenFamily]
+variable {Y : SimplicialObject.Truncated A M} (S : Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting Y) [HasCoproduct S.degenFamily]
 
 /-- **The degenerate part of degree `M + 1`** of a split `M`-truncated simplicial object: the
 coproduct of the nondegenerate parts along *all* the epimorphisms out of `⦋M + 1⦌` with target of
 dimension at most `M`. -/
-noncomputable abbrev degenPart : A := ∐ S.degenFamily
+noncomputable abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenPart : A := ∐ S.degenFamily
 
 /-- **The degeneracy along an epimorphism `e : ⦋M + 1⦌ ⟶ x.obj`**, with values in the degenerate
 part of degree `M + 1`: on the summand of `Y_x` indexed by an epimorphism `η` out of `x.obj` it is
 the summand inclusion of the degenerate part at `e ≫ η`. This is well defined because `Y_x` *is*
 the coproduct of those summands, and it is the only possible choice, because in a split simplicial
 object a degeneracy acts on the indices by precomposition. -/
-noncomputable def degenEpi (x : SimplexCategory.Truncated M)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenEpi (x : SimplexCategory.Truncated M)
     (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] : Y.obj (op x) ⟶ S.degenPart :=
-  Cofan.IsColimit.desc (S.isColimit x) fun j ↦ Sigma.ι S.degenFamily (EpiOut.comp e j)
+  Cofan.IsColimit.desc (S.isColimit x) fun j ↦ Sigma.ι S.degenFamily (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e j)
 
 /-- The defining property of `Splitting.degenEpi`: it carries the summand of `Y_x` at `η` to the
 summand of the degenerate part at `e ≫ η`. -/
 @[simp]
-theorem inj_comp_degenEpi (x : SimplexCategory.Truncated M)
-    (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] (j : EpiOut M x.obj) :
-    S.inj j ≫ S.degenEpi x e = Sigma.ι S.degenFamily (EpiOut.comp e j) :=
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.inj_comp_degenEpi (x : SimplexCategory.Truncated M)
+    (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj) :
+    S.inj j ≫ S.degenEpi x e = Sigma.ι S.degenFamily (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e j) :=
   Cofan.IsColimit.fac (S.isColimit x) _ j
 
 /-- **The degeneracies form a cocone along the epimorphisms out of `⦋M + 1⦌`.** This is the law
 that fails when the degenerate part is indexed by the whole of `Y_x` instead of by the
 nondegenerate parts, and it is the reason the construction needs a splitting. -/
-theorem degenEpi_comp (x y : SimplexCategory.Truncated M)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenEpi_comp (x y : SimplexCategory.Truncated M)
     (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] (g : x.obj ⟶ y.obj) [Epi g] :
     S.degenEpi y (e ≫ g) = Y.map (ObjectProperty.homMk g).op ≫ S.degenEpi x e := by
   refine S.hom_ext_inj _ _ fun j ↦ ?_
-  rw [S.inj_comp_degenEpi, ← Category.assoc, inj, S.incl_comp_map g j.target j.hom]
-  exact (S.inj_comp_degenEpi x e (EpiOut.comp g j)).symm
+  rw [S.inj_comp_degenEpi, ← Category.assoc, Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.inj, S.incl_comp_map g j.target j.hom]
+  exact (S.inj_comp_degenEpi x e (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp g j)).symm
 
 variable [∀ F : (SimplexCategory.Truncated M)ᵒᵖ ⥤ A,
   (SimplexCategory.Truncated.inclusion M).op.HasPointwiseRightKanExtension F]
 
 /-- **The morphism from the degenerate part to the matching object.** On the summand indexed by
 `j` its face family is `Splitting.degenLeg`, the only family compatible with the degeneracies. -/
-noncomputable def degenToMatching : S.degenPart ⟶ matchingObj Y :=
-  Sigma.desc fun j ↦ coskLift Y (S.degenLeg j) (S.degenLeg_comp j)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenToMatching : S.degenPart ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y :=
+  Sigma.desc fun j ↦ Stacks.CategoryTheory.SimplicialObject.Truncated.coskLift Y (S.degenLeg j) (S.degenLeg_comp j)
 
 /-- The face family of `degenToMatching` on the summand indexed by `j` is
 `Splitting.degenLeg j`. -/
 @[simp]
-theorem coskFace_degenToMatching (j : EpiOut M ⦋M + 1⦌) (y : SimplexCategory.Truncated M)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.coskFace_degenToMatching (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) (y : SimplexCategory.Truncated M)
     (m : y.obj ⟶ ⦋M + 1⦌) :
-    coskFace Y (Sigma.ι S.degenFamily j ≫ S.degenToMatching) y m = S.degenLeg j y m := by
-  simp only [degenToMatching, Sigma.ι_comp_desc, coskFace_coskLift]
+    Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y (Sigma.ι S.degenFamily j ≫ S.degenToMatching) y m = S.degenLeg j y m := by
+  simp only [Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenToMatching, Sigma.ι_comp_desc, Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace_coskLift]
 
 /-- **A face after a degeneracy is computed inside `Y`.** With the degenerate part as the source
 and `Splitting.degenToMatching` as the morphism to the matching object, the face family cut out by
 the latter composes with the degeneracies exactly as the simplicial identities demand. -/
-theorem degenEpi_face (x y : SimplexCategory.Truncated M)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenEpi_face (x y : SimplexCategory.Truncated M)
     (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] (m : y.obj ⟶ ⦋M + 1⦌) :
-    S.degenEpi x e ≫ coskFace Y S.degenToMatching y m
+    S.degenEpi x e ≫ Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y S.degenToMatching y m
       = Y.map (ObjectProperty.homMk (m ≫ e)).op := by
   refine S.hom_ext_inj _ _ fun j ↦ ?_
-  rw [← Category.assoc, S.inj_comp_degenEpi x e j, comp_coskFace, S.coskFace_degenToMatching,
-    inj, S.incl_comp_map (m ≫ e) j.target j.hom]
+  rw [← Category.assoc, S.inj_comp_degenEpi x e j, Stacks.CategoryTheory.SimplicialObject.Truncated.comp_coskFace, S.coskFace_degenToMatching,
+    Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.inj, S.incl_comp_map (m ≫ e) j.target j.hom]
   rfl
 
 /-- **The one-step extension data of a split truncated simplicial object.** The degenerate part of
@@ -306,7 +306,7 @@ is the term `CategoryTheory.SimplicialObject.Truncated.CoskExtensionData` that
 `Stacks.CategoryTheory.Hypercovering.exists_hypercovering_of_objects_in_of_extensionData` asks
 for, before the degenerate part is pushed into a covering of the matching object by
 `CoskExtensionData.ofFac`. -/
-noncomputable def coskExtensionData : CoskExtensionData Y where
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.coskExtensionData : Stacks.CategoryTheory.SimplicialObject.Truncated.CoskExtensionData Y where
   pt := S.degenPart
   toMatching := S.degenToMatching
   degenEpi x e := S.degenEpi x e
@@ -315,11 +315,11 @@ noncomputable def coskExtensionData : CoskExtensionData Y where
 
 /-- The point of `coskExtensionData` is the degenerate part. -/
 @[simp]
-theorem coskExtensionData_pt : S.coskExtensionData.pt = S.degenPart := rfl
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.coskExtensionData_pt : S.coskExtensionData.pt = S.degenPart := rfl
 
 /-- The morphism to the matching object of `coskExtensionData` is `degenToMatching`. -/
 @[simp]
-theorem coskExtensionData_toMatching :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.coskExtensionData_toMatching :
     S.coskExtensionData.toMatching = S.degenToMatching := rfl
 
 end Splitting
@@ -328,7 +328,7 @@ end CategoryTheory.SimplicialObject.Truncated
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialObject.Truncated
+open _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] {M : ℕ} {X : C}
 
@@ -340,8 +340,8 @@ is transported along `Equiv.ulift`; nothing else is needed, because a formal cop
 has all the coproducts of its index universe. -/
 noncomputable instance hasCoproduct_degenFamily
     {Y : SimplicialObject.Truncated (FormalCoproduct.{w} (Over X)) M}
-    (S : Splitting Y) : HasCoproduct S.degenFamily := by
-  have : HasColimitsOfShape (Discrete (EpiOut M ⦋M + 1⦌)) (FormalCoproduct.{w} (Over X)) :=
+    (S : SimplicialObject.Truncated.Splitting Y) : HasCoproduct S.degenFamily := by
+  have : HasColimitsOfShape (Discrete (SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌)) (FormalCoproduct.{w} (Over X)) :=
     hasColimitsOfShape_of_equivalence (Discrete.equivalence (Equiv.ulift.{w, 0}))
   infer_instance
 
@@ -359,8 +359,8 @@ theorem isTruncatedHypercoveringOver_extend_splitting
       (SimplexCategory.Truncated.inclusion k).op.HasPointwiseRightKanExtension F]
     (J : Pretopology C) (B : Set C)
     {Y : SimplicialObject.Truncated (FormalCoproduct.{w} (Over X)) M}
-    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (S : Splitting Y)
-    {P : FormalCoproduct.{w} (Over X)} (u : P ⟶ matchingObj Y)
+    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (S : SimplicialObject.Truncated.Splitting Y)
+    {P : FormalCoproduct.{w} (Over X)} (u : P ⟶ SimplicialObject.Truncated.matchingObj Y)
     (s : S.degenPart ⟶ P) (hsu : s ≫ u = S.degenToMatching)
     (hBP : ∀ i : P.I, (P.obj i).left ∈ B) (hu : IsCoveringOver J u) :
     IsTruncatedHypercoveringOver.{w} J B (M + 1)

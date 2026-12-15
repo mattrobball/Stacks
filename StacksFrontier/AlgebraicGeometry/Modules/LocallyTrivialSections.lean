@@ -55,7 +55,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}}
 
 /-- Every point of an open `U` has an affine open neighbourhood inside `U`. -/
-private theorem exists_affineOpens_le {x : X} {U : X.Opens} (hx : x ∈ U) :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_affineOpens_le {x : X} {U : X.Opens} (hx : x ∈ U) :
     ∃ W : X.affineOpens, x ∈ W.val ∧ W.val ≤ U := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hx U.isOpen
@@ -64,7 +64,7 @@ private theorem exists_affineOpens_le {x : X} {U : X.Opens} (hx : x ∈ U) :
 /-- **A section which vanishes over a basis of affine opens is zero.** Let `P` be a property of
 affine opens such that every point of every open has an affine neighbourhood with `P` inside it.
 A section restricting to zero over every affine open with `P` inside its domain is zero. -/
-theorem eq_zero_of_locally (L : X.Modules) (P : X.affineOpens → Prop)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_locally (L : X.Modules) (P : X.affineOpens → Prop)
     (hP : ∀ (x : X) (U : X.Opens), x ∈ U → ∃ W : X.affineOpens, P W ∧ x ∈ W.val ∧ W.val ≤ U)
     {U : X.Opens} (m : Γ(L, U))
     (h : ∀ (V : X.affineOpens), P V → ∀ (hVU : V.val ≤ U), L.presheaf.map (homOfLE hVU).op m = 0) :
@@ -75,11 +75,11 @@ theorem eq_zero_of_locally (L : X.Modules) (P : X.affineOpens → Prop)
     map_zero]
 
 /-- **A section which vanishes over every affine open inside its domain is zero.** -/
-theorem eq_zero_of_locally_affine (L : X.Modules) {U : X.Opens} (m : Γ(L, U))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_locally_affine (L : X.Modules) {U : X.Opens} (m : Γ(L, U))
     (h : ∀ (V : X.affineOpens) (hVU : V.val ≤ U), L.presheaf.map (homOfLE hVU).op m = 0) :
     m = 0 :=
-  eq_zero_of_locally L (fun _ => True) (fun _ _ hx => by
-    obtain ⟨V, hxV, hVU⟩ := exists_affineOpens_le hx
+  Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_locally L (fun _ => True) (fun _ _ hx => by
+    obtain ⟨V, hxV, hVU⟩ := Stacks.AlgebraicGeometry.Scheme.Modules.exists_affineOpens_le hx
     exact ⟨V, trivial, hxV, hVU⟩) m fun V _ hVU => h V hVU
 
 /-- **Exactness of a short complex of `𝒪_X`-modules over a basis of affine opens.** Let `P` be a
@@ -87,13 +87,13 @@ property of affine opens such that every point of every open has an affine neigh
 `P` inside it. If over every affine open with `P` each section of the middle term killed by the
 second map lifts along the first, the short complex is exact: exactness is detected on stalks,
 and every germ is represented over such an affine open. -/
-theorem exact_of_affinewise (S : ShortComplex X.Modules) (P : X.affineOpens → Prop)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exact_of_affinewise (S : ShortComplex X.Modules) (P : X.affineOpens → Prop)
     (hP : ∀ (x : X) (U : X.Opens), x ∈ U → ∃ W : X.affineOpens, P W ∧ x ∈ W.val ∧ W.val ≤ U)
     (hS : ∀ (W : X.affineOpens), P W → ∀ β : Γ(S.X₂, W.val), S.g.app W.val β = 0 →
       ∃ α : Γ(S.X₁, W.val), S.f.app W.val α = β) :
     S.Exact := by
   classical
-  refine (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact X.ringCatSheaf
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact X.ringCatSheaf
     S).mpr fun z => ?_
   refine (ShortComplex.ab_exact_iff_function_exact _).2 fun m => ?_
   constructor

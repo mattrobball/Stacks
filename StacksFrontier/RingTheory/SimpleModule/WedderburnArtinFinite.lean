@@ -17,7 +17,9 @@ A simple finite-dimensional algebra `A` over a field `k` is isomorphic to a matr
 
 @[expose] public section
 
+namespace Stacks
 namespace IsSimpleRing
+open scoped _root_.IsSimpleRing
 
 universe u v
 
@@ -31,6 +33,7 @@ theorem exists_algEquiv_matrix_divisionRing_of_finite [IsSimpleRing A] :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type v) (_ : DivisionRing D) (_ : Algebra k D)
       (_ : Module.Finite k D), Nonempty (A ≃ₐ[k] Matrix (Fin n) (Fin n) D) := by
   have : IsArtinianRing A := .of_finite k A
-  exact exists_algEquiv_matrix_divisionRing_finite k A
+  exact _root_.IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k A
 
 end IsSimpleRing
+end Stacks

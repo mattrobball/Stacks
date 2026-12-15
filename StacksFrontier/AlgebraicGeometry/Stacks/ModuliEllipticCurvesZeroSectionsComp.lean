@@ -113,31 +113,31 @@ namespace AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
 open Stacks.AlgebraicGeometry.ProjChartRatioPullback
 
-variable {S T T' : Scheme.{u}} (E : PointedFamily S) [IsSeparated E.map]
+variable {S T T' : Scheme.{u}} (E : Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily S) [IsSeparated E.map]
   [SmoothOfRelativeDimension 1 E.map]
 
 /-- Restriction is the transport along the projection through `zeroSheafPullbackIso`. -/
-theorem restrictSection_eq_transportSection (g : T ⟶ S) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_eq_transportSection (g : T ⟶ S) (n : ℕ)
     (x : Γ(natTensorPow E.zeroSheaf n, ⊤)) :
     E.restrictSection g n x =
       transportSection (Limits.pullback.fst E.map g) (E.zeroSheafPullbackIso g) n x :=
   rfl
 
 /-- Restriction along `g` and then `g'` is a transport along the composite of the projections. -/
-theorem exists_restrictSection_restrictSection_eq (g : T ⟶ S) (g' : T' ⟶ T) :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.exists_restrictSection_restrictSection_eq (g : T ⟶ S) (g' : T' ⟶ T) :
     ∃ α : (Scheme.Modules.pullback (Limits.pullback.fst (E.pullback g).map g' ≫
         Limits.pullback.fst E.map g)).obj E.zeroSheaf ≅ ((E.pullback g).pullback g').zeroSheaf,
       ∀ n (t : Γ(natTensorPow E.zeroSheaf n, ⊤)),
         (E.pullback g).restrictSection g' n (E.restrictSection g n t) =
           transportSection _ α n t :=
-  have := isInvertibleModule_zeroSheaf (E.pullback g)
+  have := Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isInvertibleModule_zeroSheaf (E.pullback g)
   ⟨_, fun n t => transportSection_comp _ _ _ _ n t⟩
 
 /-- **Comparing the two restrictions along a composite, towards `E ×_S T'`.** For
 `g' ≫ g = g''` there are multiplicative maps from the sections of the powers of `O(0)` on
 `(E ×_S T) ×_T T'` to those on `E ×_S T'` carrying the restriction along `g` and then `g'` to the
 restriction along `g''`. -/
-theorem exists_restrictSection_comp (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.exists_restrictSection_comp (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ S)
     (hg : g' ≫ g = g'') :
     ∃ ε : ∀ n, Γ(natTensorPow ((E.pullback g).pullback g').zeroSheaf n, ⊤) →
         Γ(natTensorPow (E.pullback g'').zeroSheaf n, ⊤),
@@ -150,9 +150,9 @@ theorem exists_restrictSection_comp (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ 
   subst hg
   have : SmoothOfRelativeDimension 1 (E.pullback g).map := inferInstance
   have : SmoothOfRelativeDimension 1 ((E.pullback g).pullback g').map :=
-    smoothOfRelativeDimension_pullback_map (E.pullback g) g'
-  have := isInvertibleModule_zeroSheaf ((E.pullback g).pullback g')
-  have := isInvertibleModule_zeroSheaf (E.pullback (g' ≫ g))
+    Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.smoothOfRelativeDimension_pullback_map (E.pullback g) g'
+  have := Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isInvertibleModule_zeroSheaf ((E.pullback g).pullback g')
+  have := Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isInvertibleModule_zeroSheaf (E.pullback (g' ≫ g))
   obtain ⟨α, hα⟩ := E.exists_restrictSection_restrictSection_eq g g'
   have hφ : (Limits.pullbackLeftPullbackSndIso E.map g g').inv ≫
       (Limits.pullback.fst (E.pullback g).map g' ≫ Limits.pullback.fst E.map g) =
@@ -166,7 +166,7 @@ theorem exists_restrictSection_comp (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ 
       rfl⟩
 
 /-- **Comparing the two restrictions along a composite, towards `(E ×_S T) ×_T T'`.** -/
-theorem exists_restrictSection_comp_symm (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.exists_restrictSection_comp_symm (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ S)
     (hg : g' ≫ g = g'') :
     ∃ ε : ∀ n, Γ(natTensorPow (E.pullback g'').zeroSheaf n, ⊤) →
         Γ(natTensorPow ((E.pullback g).pullback g').zeroSheaf n, ⊤),
@@ -179,9 +179,9 @@ theorem exists_restrictSection_comp_symm (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T'
   subst hg
   have : SmoothOfRelativeDimension 1 (E.pullback g).map := inferInstance
   have : SmoothOfRelativeDimension 1 ((E.pullback g).pullback g').map :=
-    smoothOfRelativeDimension_pullback_map (E.pullback g) g'
-  have := isInvertibleModule_zeroSheaf ((E.pullback g).pullback g')
-  have := isInvertibleModule_zeroSheaf (E.pullback (g' ≫ g))
+    Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.smoothOfRelativeDimension_pullback_map (E.pullback g) g'
+  have := Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isInvertibleModule_zeroSheaf ((E.pullback g).pullback g')
+  have := Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isInvertibleModule_zeroSheaf (E.pullback (g' ≫ g))
   obtain ⟨α, hα⟩ := E.exists_restrictSection_restrictSection_eq g g'
   obtain ⟨β, hβ⟩ := exists_transportSection_comp_eq _ α _ (E.zeroSheafPullbackIso (g' ≫ g))
     (Limits.pullbackLeftPullbackSndIso E.map g g').hom
@@ -193,16 +193,16 @@ theorem exists_restrictSection_comp_symm (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T'
       rfl⟩
 
 /-- The canonical section is the restriction of the canonical section along `g` and then `g'`. -/
-theorem restrictSection_restrictSection_zeroSection (g : T ⟶ S) (g' : T' ⟶ T) :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_restrictSection_zeroSection (g : T ⟶ S) (g' : T' ⟶ T) :
     (E.pullback g).restrictSection g' 1 (E.restrictSection g 1 E.zeroSection) =
       ((E.pullback g).pullback g').zeroSection := by
-  rw [restrictSection_zeroSection, restrictSection_zeroSection]
+  rw [Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_zeroSection, Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_zeroSection]
 
 /-- **Being a multiple of the canonical section does not depend on the model of the base
 change**: for `g' ≫ g = g''`, the restriction of a section of `O(0)^{⊗ (1 + m)}` along `g''` is
 not a multiple of the canonical section exactly when its restriction along `g` and then `g'` is
 not. -/
-theorem restrictSection_comp_notMem_range (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_comp_notMem_range (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T' ⟶ S)
     (hg : g' ≫ g = g'') {m : ℕ} (t : Γ(natTensorPow E.zeroSheaf (1 + m), ⊤)) :
     E.restrictSection g'' (1 + m) t ∉ Set.range (mulSections (E.pullback g'').zeroSheaf (m := m)
         (E.pullback g'').zeroSection) ↔
@@ -212,9 +212,9 @@ theorem restrictSection_comp_notMem_range (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T
   obtain ⟨ε, hεm, hε⟩ := E.exists_restrictSection_comp g g' g'' hg
   obtain ⟨ε', hεm', hε'⟩ := E.exists_restrictSection_comp_symm g g' g'' hg
   have hσ : ε 1 ((E.pullback g).pullback g').zeroSection = (E.pullback g'').zeroSection := by
-    rw [← restrictSection_restrictSection_zeroSection, hε, restrictSection_zeroSection]
+    rw [← Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_restrictSection_zeroSection, hε, Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_zeroSection]
   have hσ' : ε' 1 (E.pullback g'').zeroSection = ((E.pullback g).pullback g').zeroSection := by
-    rw [← restrictSection_zeroSection, hε', restrictSection_restrictSection_zeroSection]
+    rw [← Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_zeroSection, hε', Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_restrictSection_zeroSection]
   refine not_congr ⟨fun ⟨u, hu⟩ => ⟨ε' m u, ?_⟩, fun ⟨u, hu⟩ => ⟨ε m u, ?_⟩⟩
   · rw [← hσ', ← hεm', hu, hε']
   · rw [← hσ, ← hεm, hu, hε]
@@ -223,13 +223,13 @@ theorem restrictSection_comp_notMem_range (g : T ⟶ S) (g' : T' ⟶ T) (g'' : T
 
 section Affine
 
-variable {A B : Type u} [CommRing A] [CommRing B] (E : PointedFamily (Spec (.of A)))
+variable {A B : Type u} [CommRing A] [CommRing B] (E : Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily (Spec (.of A)))
   [IsSeparated E.map] [SmoothOfRelativeDimension 1 E.map] (φ : A →+* B)
 
 omit [IsSeparated E.map] [SmoothOfRelativeDimension 1 E.map] in
 /-- The structure ring map of `E ×_A B` over `B` is that of `E` over `A`, followed by the
 projection. -/
-theorem appTop_fst_baseRingHom :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.appTop_fst_baseRingHom :
     Stacks.Cech.baseRingHom E.map ⊤ ≫
         (Limits.pullback.fst E.map (Spec.map (CommRingCat.ofHom φ))).appLE ⊤ ⊤ (by simp) =
       CommRingCat.ofHom φ ≫
@@ -239,7 +239,7 @@ theorem appTop_fst_baseRingHom :
       X.presheaf.map_id]
   rw [Stacks.Cech.baseRingHom, Stacks.Cech.baseRingHom, Stacks.Cech.globalRingHom,
     Stacks.Cech.globalRingHom, hid, hid, Category.comp_id, Category.comp_id,
-    AlgebraicGeometry.appLE_top_top_eq_appTop]
+    Stacks.AlgebraicGeometry.appLE_top_top_eq_appTop]
   have h1 := congrArg Scheme.Hom.appTop
     (Limits.pullback.condition (f := E.map) (g := Spec.map (CommRingCat.ofHom φ)))
   rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at h1
@@ -260,13 +260,13 @@ theorem appTop_fst_baseRingHom :
 
 /-- **Restriction along `Spec B ⟶ Spec A` is semilinear**: for the module structures over `A` and
 `B` through the structure morphisms, restricting `a • t` gives `φ a •` the restriction of `t`. -/
-theorem restrictSection_smul (n : ℕ) (a : A) (t : Γ(natTensorPow E.zeroSheaf n, ⊤)) :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_smul (n : ℕ) (a : A) (t : Γ(natTensorPow E.zeroSheaf n, ⊤)) :
     letI := Stacks.Cech.sectionsModule E.map (natTensorPow E.zeroSheaf n) ⊤
     letI := Stacks.Cech.sectionsModule (E.pullback (Spec.map (CommRingCat.ofHom φ))).map
       (natTensorPow (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSheaf n) ⊤
     E.restrictSection (Spec.map (CommRingCat.ofHom φ)) n (a • t) =
       φ a • E.restrictSection (Spec.map (CommRingCat.ofHom φ)) n t := by
-  have key := congrArg (fun f => f.hom a) (appTop_fst_baseRingHom E φ)
+  have key := congrArg (fun f => f.hom a) (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.appTop_fst_baseRingHom E φ)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at key
   change transportSection _ (E.zeroSheafPullbackIso (Spec.map (CommRingCat.ofHom φ))) n
       ((Stacks.Cech.baseRingHom E.map ⊤).hom a • t) =
@@ -274,7 +274,7 @@ theorem restrictSection_smul (n : ℕ) (a : A) (t : Γ(natTensorPow E.zeroSheaf 
       transportSection _ (E.zeroSheafPullbackIso (Spec.map (CommRingCat.ofHom φ))) n t
   rw [← key]
   unfold transportSection pullSection
-  rw [pullbackSectionHom_smul, Scheme.Modules.Hom.app_smul, Scheme.Modules.Hom.app_smul]
+  rw [Stacks.AlgebraicGeometry.pullbackSectionHom_smul, Scheme.Modules.Hom.app_smul, Scheme.Modules.Hom.app_smul]
 
 end Affine
 

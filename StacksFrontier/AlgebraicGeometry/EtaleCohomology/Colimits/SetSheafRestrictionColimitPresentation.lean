@@ -113,7 +113,7 @@ variable {C : Type w} [SmallCategory C]
 same presheaf.** For `a : j ⟶ i` the presheaves `f_{i, *}P = (u_i)^{op} ⋙ P` and
 `f_{a, *}f_{j, *}P = (D.u a)^{op} ⋙ (u_j)^{op} ⋙ P` are *equal*, because the strict cocone
 identity `D.u a ⋙ u_j = u_i` of [Stacks, Tag 0A34] is an equality of functors. -/
-theorem restriction_comp_eq (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restriction_comp_eq (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) (P : Cᵒᵖ ⥤ Type w) {i j : D.I}
     (a : j ⟶ i) :
     (u i).op ⋙ P = (D.u a).op ⋙ ((u j).op ⋙ P) := by
@@ -125,46 +125,46 @@ theorem restriction_comp_eq (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u 
 presheaves `f_{i, *}P ⟶ f_{a, *}f_{j, *}P` on the level `i`. The source calls it the identity, and
 here it is the transport `CategoryTheory.eqToHom` along `restriction_comp_eq`, the two presheaves
 being equal functors. -/
-def restrictionTransition (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
+def _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) (P : Cᵒᵖ ⥤ Type w) {i j : D.I}
     (a : j ⟶ i) :
     (u i).op ⋙ P ⟶ (D.u a).op ⋙ ((u j).op ⋙ P) :=
-  eqToHom (restriction_comp_eq D u hu P a)
+  eqToHom (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restriction_comp_eq D u hu P a)
 
 /-- **The canonical transition on sections** is the reindexing of a section along the
 identification `u_j(D.u a(V)) = u_i(V)` of [Stacks, Tag 0A34]. This is the form of the hypothesis
 `ψ` of `isColimit_pullback_pushforward_of_colimit`. -/
-theorem restrictionTransition_app (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition_app (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) (P : Cᵒᵖ ⥤ Type w)
     {i j : D.I} (a : j ⟶ i) (V : D.C i) (x : P.obj (op ((u i).obj V))) :
-    (restrictionTransition D u hu P a).app (op V) x =
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition D u hu P a).app (op V) x =
       P.map (eqToHom (congrArg op (Functor.congr_obj (hu a) V).symm)) x := by
-  rw [restrictionTransition, eqToHom_app, eqToHom_map]
+  rw [Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition, eqToHom_app, eqToHom_map]
 
 /-- **The legs of the restriction system are compatible with its transitions.** Reindexing a
 section back along the identification `u_j(D.u a(V)) = u_i(V)` after transporting it forward along
 `restrictionTransition` returns it: the two transports cancel. This is the compatibility clause of
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.SheafSystem.IsColimitPresentation`
 at the identity legs, which is why that clause needs no appeal to the descent machinery. -/
-theorem restrictionTransition_cancel (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition_cancel (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) (P : Cᵒᵖ ⥤ Type w)
     {i j : D.I} (a : j ⟶ i) (V : D.C i) (x : P.obj (op ((u i).obj V))) :
     x = P.map (eqToHom (congrArg op (Functor.congr_obj (hu a) V)))
-      ((restrictionTransition D u hu P a).app (op V) x) := by
-  rw [restrictionTransition_app D u hu P a V x, ← Functor.map_comp_apply, eqToHom_trans,
+      ((Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition D u hu P a).app (op V) x) := by
+  rw [Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition_app D u hu P a V x, ← Functor.map_comp_apply, eqToHom_trans,
     eqToHom_refl, Functor.map_id_apply]
 
 /-- **Every functor from a level to the colimit site defines a morphism of sites**
 ([Stacks, Tag 0A35]), hence is continuous, so the restriction of a sheaf on the colimit site to a
 level is a sheaf. The witness is a proposition, so it is read off the existential statement of
 [Stacks, Tag 0A35] directly. -/
-theorem isSheaf_restriction (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.isSheaf_restriction (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) (K : Precoverage C)
-    (hin : ColimitSiteInputs K D u hu)
+    (hin : Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs K D u hu)
     (G : Sheaf K.toGrothendieck (Type w)) (i : D.I) :
     Presheaf.IsSheaf (D.J i) ((u i).op ⋙ G.obj) :=
-  have hf : ∀ i, (u i).IsMorphismOfSites (D.J i) K.toGrothendieck :=
-    (exists_isMorphismOfSites_sections_pullback_of_colimit D u hu hin.hobj hin.hhom hin.hhom_inj
+  have hf : ∀ i, (Stacks.CategoryTheory.Functor.IsMorphismOfSites (u i) (D.J i) K.toGrothendieck) :=
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.exists_isMorphismOfSites_sections_pullback_of_colimit D u hu hin.hobj hin.hhom hin.hhom_inj
       K hin.hK).elim fun h _ => h
   have := (hf i).isContinuous
   (u i).op_comp_isSheaf (D.J i) K.toGrothendieck G
@@ -176,24 +176,24 @@ transitions are the canonical `restrictionTransition`. The cocycle law is the fi
 
 This is the system of direct images of [Stacks, Tag 0EZL] for sheaves of sets, bundled as
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.SheafSystem`. -/
-def restrictionSystem (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
+def _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionSystem (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) (K : Precoverage C)
-    (hin : ColimitSiteInputs K D u hu)
-    (G : Sheaf K.toGrothendieck (Type w)) : InverseSystemOfFiniteSites.SheafSystem D where
-  obj i := ⟨(u i).op ⋙ G.obj, isSheaf_restriction D u hu K hin G i⟩
-  map a := restrictionTransition D u hu G.obj a
+    (hin : Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs K D u hu)
+    (G : Sheaf K.toGrothendieck (Type w)) : Stacks.InverseSystemOfFiniteSites.SheafSystem D where
+  obj i := ⟨(u i).op ⋙ G.obj, Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.isSheaf_restriction D u hu K hin G i⟩
+  map a := Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition D u hu G.obj a
   map_comp a b V x :=
-    (isColimit_pullback_pushforward_of_colimit D u hu hin.hobj hin.hhom hin.hhom_inj K hin.hK G
-      (fun a => restrictionTransition D u hu G.obj a)
-      (fun a V x => restrictionTransition_app D u hu G.obj a V x)).1 a b V x
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.isColimit_pullback_pushforward_of_colimit D u hu hin.hobj hin.hhom hin.hhom_inj K hin.hK G
+      (fun a => Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition D u hu G.obj a)
+      (fun a V x => Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition_app D u hu G.obj a V x)).1 a b V x
 
 /-- The restriction system's sheaf at a level has the restriction of `𝒢` as its underlying
 presheaf, on the nose. -/
-theorem restrictionSystem_obj_obj (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionSystem_obj_obj (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
-    (K : Precoverage C) (hin : ColimitSiteInputs K D u hu)
+    (K : Precoverage C) (hin : Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs K D u hu)
     (G : Sheaf K.toGrothendieck (Type w)) (i : D.I) :
-    ((restrictionSystem D u hu K hin G).obj i).obj = (u i).op ⋙ G.obj :=
+    ((Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionSystem D u hu K hin G).obj i).obj = (u i).op ⋙ G.obj :=
   rfl
 
 /-- **A sheaf of sets on a colimit of sites is the colimit of the inverse images of its
@@ -210,14 +210,14 @@ Nothing is assumed. The factorisation clause is the second clause of
 `isColimit_pullback_pushforward_of_colimit`, the half of [Stacks, Tag 0EXJ] that says
 `𝒢 = colim_i f_i^{-1}f_{i, *}𝒢`; the compatibility clause of the legs is the cancellation of the
 transport of `restrictionTransition` against its inverse, the legs being identities. -/
-theorem isColimitPresentation_restrictionSystem (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.isColimitPresentation_restrictionSystem (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
-    (K : Precoverage C) (hin : ColimitSiteInputs K D u hu)
+    (K : Precoverage C) (hin : Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs K D u hu)
     (G : Sheaf K.toGrothendieck (Type w)) :
-    (restrictionSystem D u hu K hin G).IsColimitPresentation u hu K G (fun _ => 𝟙 _) :=
-  ⟨restrictionTransition_cancel D u hu G.obj,
-    (isColimit_pullback_pushforward_of_colimit D u hu hin.hobj hin.hhom hin.hhom_inj K hin.hK G
-      (restrictionTransition D u hu G.obj) (restrictionTransition_app D u hu G.obj)).2⟩
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionSystem D u hu K hin G).IsColimitPresentation u hu K G (fun _ => 𝟙 _) :=
+  ⟨Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition_cancel D u hu G.obj,
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.isColimit_pullback_pushforward_of_colimit D u hu hin.hobj hin.hhom hin.hhom_inj K hin.hK G
+      (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition D u hu G.obj) (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionTransition_app D u hu G.obj)).2⟩
 
 end CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites
 
@@ -229,7 +229,7 @@ affine transition morphisms, its small affine étale sites as levels, and the ra
 
 namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.CategoryTheory.Sites.InverseSystem
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{max u v}) (c : Cone D)
@@ -247,7 +247,7 @@ levels, is `Stacks.EtaleCohomology.directImageSystem`. -/
 def limitRestrictionSystem
     (G : Sheaf (limitSitePrecoverage D c B hX).toGrothendieck (Type (max u v + 1))) :
     InverseSystemOfFiniteSites.SheafSystem (sys D c B hD hX hc) :=
-  InverseSystemOfFiniteSites.restrictionSystem (sys D c B hD hX hc)
+  CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionSystem (sys D c B hD hX hc)
     (toLimitSmall D c B hD hX hc) (toLimitSmall_transition D c B hD hX hc)
     (limitSitePrecoverage D c B hX) (colimitSiteInputs_toLimitSmall D c B hD hX hc) G
 
@@ -271,7 +271,7 @@ theorem isColimitPresentation_limitRestrictionSystem
     (limitRestrictionSystem D c B hD hX hc G).IsColimitPresentation
       (toLimitSmall D c B hD hX hc) (toLimitSmall_transition D c B hD hX hc)
       (limitSitePrecoverage D c B hX) G (fun _ => 𝟙 _) :=
-  InverseSystemOfFiniteSites.isColimitPresentation_restrictionSystem (sys D c B hD hX hc)
+  CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.isColimitPresentation_restrictionSystem (sys D c B hD hX hc)
     (toLimitSmall D c B hD hX hc) (toLimitSmall_transition D c B hD hX hc)
     (limitSitePrecoverage D c B hX) (colimitSiteInputs_toLimitSmall D c B hD hX hc) G
 

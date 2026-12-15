@@ -90,7 +90,7 @@ use; the two categories are definitionally equal, so the ascription is all that 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.RelativeVeryAmple
 
@@ -101,16 +101,16 @@ universe u
 variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- The pullback `pr₁^* L` of an `𝒪_X`-module to the fibre product `X ×_S Y`. -/
-abbrev fstPullback (L : X.Modules) : (pullback f g).Modules :=
+abbrev fstPullback (L : X.Modules) : (Limits.pullback f g).Modules :=
   (modulePullback (pullback.fst f g).toLRSHom.toShHom).obj L
 
 /-- The pullback `pr₂^* N` of an `𝒪_Y`-module to the fibre product `X ×_S Y`. -/
-abbrev sndPullback (N : Y.Modules) : (pullback f g).Modules :=
+abbrev sndPullback (N : Y.Modules) : (Limits.pullback f g).Modules :=
   (modulePullback (pullback.snd f g).toLRSHom.toShHom).obj N
 
 /-- The external tensor product `pr₁^* L ⊗ pr₂^* N` on the fibre product `X ×_S Y`. -/
-abbrev externalTensor (L : X.Modules) (N : Y.Modules) : (pullback f g).Modules :=
-  tensorModules (pullback f g) (fstPullback f g L) (sndPullback f g N)
+abbrev externalTensor (L : X.Modules) (N : Y.Modules) : (Limits.pullback f g).Modules :=
+  tensorModules (Limits.pullback f g) (fstPullback f g L) (sndPullback f g N)
 
 /-- The external tensor product of two invertible modules is invertible. -/
 @[stacks 0DNK "invertibility: the half of Tag 0DNK's conclusion saying that
@@ -118,8 +118,8 @@ abbrev externalTensor (L : X.Modules) (N : Y.Modules) : (pullback f g).Modules :
 the ample half is `isAmple_externalTensor`."]
 instance isInvertibleModule_externalTensor (L : X.Modules) (N : Y.Modules)
     [IsInvertibleModule X L] [IsInvertibleModule Y N] :
-    IsInvertibleModule (pullback f g) (externalTensor f g L N) :=
-  Stacks.AmplePullbackPart1.isInvertibleModule_tensorModules (pullback f g)
+    IsInvertibleModule (Limits.pullback f g) (externalTensor f g L N) :=
+  Stacks.AmplePullbackPart1.isInvertibleModule_tensorModules (Limits.pullback f g)
     (fstPullback f g L) (sndPullback f g N)
 
 section GlobalSections
@@ -143,11 +143,11 @@ theorem exists_tensorGlobalSection (A B : W.Modules) (a : Γ(A, ⊤)) (b : Γ(B,
   set σ := (Stacks.NonvanishingSpelling.sectionsEquiv W A).symm a
   set τ := (Stacks.NonvanishingSpelling.sectionsEquiv W B).symm b
   refine ⟨Stacks.NonvanishingSpelling.sectionsEquiv W (tensorModules W A B)
-    (tensorSections A B σ τ), Set.ext fun x => ?_⟩
+    (AlgebraicGeometry.tensorSections A B σ τ), Set.ext fun x => ?_⟩
   refine Iff.trans (Set.ext_iff.mp
     (Stacks.NonvanishingSpelling.stalkNonvanishingLocus_eq W (tensorModules W A B)
-      (tensorSections A B σ τ)) x).symm ?_
-  refine Iff.trans (tensorSections_nonvanishing_iff σ τ x) (and_congr ?_ ?_)
+      (AlgebraicGeometry.tensorSections A B σ τ)) x).symm ?_
+  refine Iff.trans (AlgebraicGeometry.tensorSections_nonvanishing_iff σ τ x) (and_congr ?_ ?_)
   · exact Set.ext_iff.mp
       (Stacks.NonvanishingSpelling.stalkNonvanishingLocus_symm_eq W A a) x
   · exact Set.ext_iff.mp
@@ -246,7 +246,7 @@ is quasi-compactness of `X` and `Y` over the affine, hence quasi-separated, base
 theorem isAmple_externalTensor_of_isAffine (f : X ⟶ Z) (g : Y ⟶ Z) [IsAffine Z]
     (L : X.Modules) (N : Y.Modules) [IsInvertibleModule X L] [IsInvertibleModule Y N]
     (hL : IsAmple X L) (hN : IsAmple Y N) :
-    IsAmple (pullback f g) (externalTensor f g L N) := by
+    IsAmple (Limits.pullback f g) (externalTensor f g L N) := by
   have : CompactSpace X := hL.1
   have : CompactSpace Y := hN.1
   refine ⟨inferInstance, fun z => ?_⟩
@@ -260,11 +260,11 @@ theorem isAmple_externalTensor_of_isAffine (f : X ⟶ Z) (g : Y ⟶ Z) [IsAffine
     (n * m) s'
   obtain ⟨β, hβ⟩ := exists_pullbackGlobalSection_tensorPowModule Y (pullback.snd f g) N
     (n * m) t'
-  obtain ⟨c, hc⟩ := exists_tensorGlobalSection (pullback f g)
-    (tensorPowModule (pullback f g) (fstPullback f g L) ((n * m : ℕ) : ℤ))
-    (tensorPowModule (pullback f g) (sndPullback f g N) ((n * m : ℕ) : ℤ)) α β
+  obtain ⟨c, hc⟩ := exists_tensorGlobalSection (Limits.pullback f g)
+    (tensorPowModule (Limits.pullback f g) (fstPullback f g L) ((n * m : ℕ) : ℤ))
+    (tensorPowModule (Limits.pullback f g) (sndPullback f g N) ((n * m : ℕ) : ℤ)) α β
   refine ⟨n * m, Nat.one_le_iff_ne_zero.2 (by positivity),
-    (Stacks.AmplePullbackPart1.tensorPowModuleTensorIso (pullback f g) (fstPullback f g L)
+    (Stacks.AmplePullbackPart1.tensorPowModuleTensorIso (Limits.pullback f g) (fstPullback f g L)
       (sndPullback f g N) (n * m)).symm.hom.app ⊤ c,
     pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V, ?_, ⟨hxU, hyV⟩,
     Stacks.AlgebraicGeometry.isAffineOpen_pullback_inf f g hUaff hVaff⟩
@@ -279,7 +279,7 @@ variable (L : X.Modules) (N : Y.Modules)
 
 /-- The comparison morphism `X ×_S Y ⟶ X ×_T Y` induced by a morphism `S ⟶ T` of bases. -/
 abbrev baseChangeComparison {T : Scheme.{u}} (i : S ⟶ T) :
-    pullback f g ⟶ pullback (f ≫ i) (g ≫ i) :=
+    Limits.pullback f g ⟶ Limits.pullback (f ≫ i) (g ≫ i) :=
   pullback.mapDesc f g i
 
 /-- Pulling the external tensor product over a base `T` back along the comparison morphism
@@ -296,7 +296,7 @@ def externalTensorComparisonIso {T : Scheme.{u}} (i : S ⟶ T) :
     simp only [baseChangeComparison, pullback.mapDesc, pullback.map, pullback.lift_snd,
       Category.comp_id]
   refine pullbackTensorModulesIso (baseChangeComparison f g i) _ _ ≪≫
-    tensorModulesMapIso (pullback f g) ?_ ?_
+    tensorModulesMapIso (Limits.pullback f g) ?_ ?_
   · exact (Scheme.Modules.pullbackComp (baseChangeComparison f g i)
       (pullback.fst (f ≫ i) (g ≫ i))).app L ≪≫ (Scheme.Modules.pullbackCongr hp).app L
   · exact (Scheme.Modules.pullbackComp (baseChangeComparison f g i)
@@ -316,9 +316,9 @@ product, so it does not state the tag on its own; the tag is carried by
 `Stacks.AmpleExternalTensor.isAmple_externalTensor`, which discharges that hypothesis with
 `Stacks.AmpleExternalTensor.isAmple_externalTensor_of_isAffine`. -/
 theorem isAmple_externalTensor_of_isAmple_absolute [QuasiSeparatedSpace S]
-    (h : IsAmple (pullback (f ≫ terminal.from S) (g ≫ terminal.from S))
+    (h : IsAmple (Limits.pullback (f ≫ terminal.from S) (g ≫ terminal.from S))
       (externalTensor (f ≫ terminal.from S) (g ≫ terminal.from S) L N)) :
-    IsAmple (pullback f g) (externalTensor f g L N) := by
+    IsAmple (Limits.pullback f g) (externalTensor f g L N) := by
   have hdiag : QuasiCompact (pullback.diagonal (terminal.from S)) := inferInstance
   have hjqc : QuasiCompact (baseChangeComparison f g (terminal.from S)) :=
     MorphismProperty.of_isPullback
@@ -346,7 +346,7 @@ invertible on `X` and `N` ample invertible on `Y`, the external tensor product
 tag's conclusion, is the instance `isInvertibleModule_externalTensor` of this file, which the
 statement uses. No hypothesis beyond the tag's own."]
 theorem isAmple_externalTensor [QuasiSeparatedSpace S] (hL : IsAmple X L) (hN : IsAmple Y N) :
-    IsAmple (pullback f g) (externalTensor f g L N) :=
+    IsAmple (Limits.pullback f g) (externalTensor f g L N) :=
   isAmple_externalTensor_of_isAmple_absolute f g L N
     (isAmple_externalTensor_of_isAffine (f ≫ terminal.from S) (g ≫ terminal.from S) L N hL hN)
 

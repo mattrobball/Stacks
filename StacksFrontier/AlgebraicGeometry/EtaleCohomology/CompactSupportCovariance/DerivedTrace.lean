@@ -58,10 +58,10 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 /-- **The derived form of a counit-shaped transformation `G ⋙ F ⟶ 𝟭` on bounded below derived
 categories**: `CategoryTheory.NatTrans.mapDerivedCategoryCompToId` restricted along the fully
 faithful inclusion of `D⁺` into `D`. -/
-def NatTrans.mapDerivedCategoryPlusCompToId (η : G ⋙ F ⟶ 𝟭 C) :
-    G.mapDerivedCategoryPlus ⋙ F.mapDerivedCategoryPlus ⟶ 𝟭 (DerivedCategory.Plus C) :=
+def _root_.Stacks.CategoryTheory.NatTrans.mapDerivedCategoryPlusCompToId (η : G ⋙ F ⟶ 𝟭 C) :
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus G) ⋙ (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus F) ⟶ 𝟭 (DerivedCategory.Plus C) :=
   (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimage
-    (Functor.whiskerLeft DerivedCategory.Plus.ι (NatTrans.mapDerivedCategoryCompToId G F η) ≫
+    (Functor.whiskerLeft DerivedCategory.Plus.ι (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId G F η) ≫
       (Functor.rightUnitor _).hom ≫ (Functor.leftUnitor _).inv)
 
 end CategoryTheory
@@ -74,20 +74,20 @@ attribute [local instance] HasDerivedCategory.standard
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 variable (Λ : Type u) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (jf : CompactificationOf (Over.mk f)) [IsFinite jf.toBase] {w : X → ℤ} (hw : IsWeighting f w)
+  (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) [IsFinite jf.toBase] {w : X → ℤ} (hw : AlgebraicGeometry.IsWeighting f w)
 
 /-- For a compactification finite over the base, `Rf_! = Rf̄_* ∘ j_!` on `D⁺` is `f̄_* ∘ j_!`
 applied degreewise, both functors being exact. -/
 def derivedLowerShriekIsoMapDerivedCategoryPlusOfIsFinite :
     derivedLowerShriek.{u, u} f jf Λ ≅
-      (etaleModuleExtensionByZero.{u, u} Λ jf.immersion ⋙
-        etaleModuleDirectImage.{u, u} Λ jf.toBase).mapDerivedCategoryPlus :=
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleExtensionByZero.{u, u} Λ jf.immersion ⋙
+        etaleModuleDirectImage.{u, u} Λ jf.toBase)) :=
   Functor.isoWhiskerRight
-      (etaleModuleExtensionByZero.{u, u} Λ
-        jf.immersion).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus _ ≪≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleExtensionByZero.{u, u} Λ
+        jf.immersion)) _ ≪≫
     Functor.isoWhiskerLeft _
-      (etaleModuleDirectImage.{u, u} Λ
-        jf.toBase).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus ≪≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleDirectImage.{u, u} Λ
+        jf.toBase)) ≪≫
     Stacks.DerivedFunctor.mapDerivedCategoryPlusCompIso _ _
 
 include hw in
@@ -103,7 +103,7 @@ def derivedLowerShriekWeightedTrace :
     etaleModuleDerivedInverseImagePlus.{u, u} Λ f ⋙ derivedLowerShriek.{u, u} f jf Λ ⟶
       𝟭 (DerivedCategory.Plus (EtaleModules.{u, u} Λ Y)) :=
   Functor.whiskerLeft _ (derivedLowerShriekIsoMapDerivedCategoryPlusOfIsFinite Λ f jf).hom ≫
-    NatTrans.mapDerivedCategoryPlusCompToId _ _
+    CategoryTheory.NatTrans.mapDerivedCategoryPlusCompToId _ _
       (etaleModuleCompactificationTrace Λ f jf hw)
 
 /-- For a compactification finite over the base, `Rf_! = Rf̄_* ∘ j_!` on unbounded derived
@@ -131,7 +131,7 @@ def derivedLowerShriekUnboundedWeightedTrace :
       𝟭 (DerivedCategory (EtaleModules.{u, u} Λ Y)) :=
   Functor.whiskerLeft _
       (derivedLowerShriekUnboundedIsoMapDerivedCategoryOfIsFinite Λ f jf).hom ≫
-    NatTrans.mapDerivedCategoryCompToId _ _ (etaleModuleCompactificationTrace Λ f jf hw)
+    CategoryTheory.NatTrans.mapDerivedCategoryCompToId _ _ (etaleModuleCompactificationTrace Λ f jf hw)
 
 end Stacks.EtaleCohomology
 

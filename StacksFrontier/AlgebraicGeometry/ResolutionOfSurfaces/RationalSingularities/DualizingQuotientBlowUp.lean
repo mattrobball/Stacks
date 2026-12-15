@@ -49,7 +49,7 @@ be discharged once, by the theorem establishing it.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -65,7 +65,7 @@ namespace AlgebraicGeometry
 at `x` is `𝒪_{X,x} ⊗_{𝒪_{Spec R, f x}} M_{f x} = 𝒪_{X,x} ⊗_R M`, and the stalk map of `φ` is
 surjective. The ring is a bundled `CommRingCat` so that the `R`-module structure on the stalks of
 `M̃` is found by instance search. -/
-theorem exists_surjective_tensor_stalk_of_epi {R : CommRingCat.{u}} {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_surjective_tensor_stalk_of_epi {R : CommRingCat.{u}} {X : Scheme.{u}}
     (f : X ⟶ Spec R) (M : ModuleCat.{u} R) (F : X.Modules)
     (φ : (Scheme.Modules.pullback f).obj (tilde M) ⟶ F) (hφ : Epi φ) (x : X) :
     letI := ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
@@ -97,14 +97,14 @@ theorem exists_surjective_tensor_stalk_of_epi {R : CommRingCat.{u}} {X : Scheme.
     (TensorProduct.AlgebraTensorModule.cancelBaseChange R ((Spec R).presheaf.stalk y)
         (X.presheaf.stalk x) (X.presheaf.stalk x) M).symm ≪≫ₗ
       LinearEquiv.baseChange _ (X.presheaf.stalk x) _ _ hbc.equiv
-  let g₃ := stalkLinearMap ((Scheme.Modules.pullback f).obj (tilde M)) F φ x
-  refine ⟨g₃ ∘ₗ (Scheme.Modules.pullbackStalkEquiv f (tilde M) x).symm.toLinearMap ∘ₗ
+  let g₃ := Stacks.Root.AlgebraicGeometry.stalkLinearMap ((Scheme.Modules.pullback f).obj (tilde M)) F φ x
+  refine ⟨g₃ ∘ₗ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv f (tilde M) x).symm.toLinearMap ∘ₗ
     g₁.toLinearMap, ?_⟩
   have : @Epi (SheafOfModules X.ringCatSheaf) _ _ _ φ :=
     ⟨fun g₁ g₂ h => hφ.left_cancellation g₁ g₂ h⟩
   have h₃ : Function.Surjective g₃ :=
     Stacks.SheafOfModules.StalkEpiMono.stalk_surjective_of_epi (O := X.ringCatSheaf) φ x
-  exact h₃.comp ((Scheme.Modules.pullbackStalkEquiv f (tilde M) x).symm.surjective.comp
+  exact h₃.comp ((Stacks.AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv f (tilde M) x).symm.surjective.comp
     g₁.surjective)
 
 /-- **The stalk of a dualizing module is a dualizing module of the local ring.** It is finite,
@@ -117,8 +117,8 @@ theorem _root_.Stacks.Duality.IsDualizingModule.isDualizingRingModule_stalk {X :
   let := Stacks.ModuleStalkSpecialization.stalkModule ω x
   let := HasDerivedCategory.standard (ModuleCat.{u} (X.presheaf.stalk x))
   let := HasDerivedCategory.standard X.Modules
-  have : ω.IsCoherent := hω.1
-  have : ω.IsQuasicoherent := isQuasicoherent_of_isCoherent ω
+  have : (Stacks.Root.SheafOfModules.IsCoherent ω) := hω.1
+  have : ω.IsQuasicoherent := Stacks.isQuasicoherent_of_isCoherent ω
   obtain ⟨n, hn⟩ := hω.2
   have h := Stacks.Duality.isDualizingComplex_single_stalk ω n hn x
   refine ⟨?_, 0, h⟩
@@ -138,21 +138,21 @@ on the blowup `f : X ⟶ Spec(A)` in the maximal ideal. Then at every point `z` 
 module of `𝒪_{X,z}` is a quotient of `𝒪_{X,z} ⊗_A ω_A`: the stalk at `z` of the dualizing module
 `ω_X` normalized relative to `ω_A` ([Stacks, Remark 0B4R]), onto which the canonical map
 `f^*ω_A ⟶ ω_X` of [Stacks, Tag 0BBU] is surjective by [Stacks, Tag 0B64] (3). -/
-theorem dualizingQuotientAt_rationalSingularitySituationBlowUp
-    (S : RationalSingularitySituation.{u}) (hnot : ¬ IsRegularLocalRing S.A)
+theorem _root_.Stacks.AlgebraicGeometry.dualizingQuotientAt_rationalSingularitySituationBlowUp
+    (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u}) (hnot : ¬ IsRegularLocalRing S.A)
     (ω : Type u) [AddCommGroup ω] [Module S.A ω] (hω : Stacks.Duality.IsDualizingRingModule S.A ω)
     (hK : Stacks.Duality.IsDualizingComplex
-      ((rationalSingularitySituationBlowUp S).relativeDualizingComplex (ModuleCat.of S.A ω)).obj)
-    (z : (rationalSingularitySituationBlowUp S).X) :
-    @DualizingQuotientAt S.A _ ω _ ‹_› _ _ (rationalSingularitySituationBlowUp S).f z := by
+      ((Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).relativeDualizingComplex (ModuleCat.of S.A ω)).obj)
+    (z : (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X) :
+    @Stacks.AlgebraicGeometry.DualizingQuotientAt S.A _ ω _ ‹_› _ _ (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).f z := by
   have hω' : Stacks.Duality.IsDualizingRingModule S.A (ModuleCat.of S.A ω) := hω
-  let N := (rationalSingularitySituationBlowUp S).dualizingNormalizationOfIsDualizingComplex hω' hK
-  obtain ⟨π, hπ⟩ := exists_surjective_tensor_stalk_of_epi (R := CommRingCat.of S.A)
-    (rationalSingularitySituationBlowUp S).f (ModuleCat.of S.A ω) _
-    ((rationalSingularitySituationBlowUp S).normalizedPullbackMap hω' N.normalizedIso)
-    (BlowUpDualizing.epi_normalizedPullbackMap S hnot (ModuleCat.of S.A ω) hω' _ N) z
+  let N := (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).dualizingNormalizationOfIsDualizingComplex hω' hK
+  obtain ⟨π, hπ⟩ := Stacks.AlgebraicGeometry.exists_surjective_tensor_stalk_of_epi (R := CommRingCat.of S.A)
+    (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).f (ModuleCat.of S.A ω) _
+    ((Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).normalizedPullbackMap hω' N.normalizedIso)
+    (Stacks.AlgebraicGeometry.BlowUpDualizing.epi_normalizedPullbackMap S hnot (ModuleCat.of S.A ω) hω' _ N) z
   let := Stacks.ModuleStalkSpecialization.stalkModule
-    ((rationalSingularitySituationBlowUp S).normalizedDualizingSheaf (ModuleCat.of S.A ω)) z
+    ((Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).normalizedDualizingSheaf (ModuleCat.of S.A ω)) z
   exact ⟨_, inferInstance, _, N.isDualizing.isDualizingRingModule_stalk z, π, hπ⟩
 
 /-- **The local step of [Stacks, Tag 0BBV]**, at the blowup of `Spec(A)` in `maximalIdealSheaf A`,
@@ -162,28 +162,28 @@ of `𝒪_z` is a quotient of `𝒪_z ⊗_A ω`. `hE1` is the input that `f^!(ω_
 on the blowup ([Stacks, Tag 0AA3] for it), which makes the normalized dualizing module `ω_X` of
 [Stacks, Remark 0B4R] exist. The statement is the `hlocal` of
 `AlgebraicGeometry.dualizingQuotientAt_of_singularPointBlowupChain_of_local`. -/
-theorem dualizingQuotientAt_blowUp_maximalIdealSheaf_of_isDualizingComplex
-    (hE1 : ∀ (S : RationalSingularitySituation.{u}) (ωA : ModuleCat.{u} S.A),
+theorem _root_.Stacks.AlgebraicGeometry.dualizingQuotientAt_blowUp_maximalIdealSheaf_of_isDualizingComplex
+    (hE1 : ∀ (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u}) (ωA : ModuleCat.{u} S.A),
       Stacks.Duality.IsDualizingRingModule S.A ωA →
         Stacks.Duality.IsDualizingComplex
-          ((rationalSingularitySituationBlowUp S).relativeDualizingComplex ωA).obj)
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
-    (hN : IsNagataRing A) (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A)
+          ((Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).relativeDualizingComplex ωA).obj)
+    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Stacks.IsNormalDomain A]
+    (hN : Stacks.IsNagataRing A) (hdim : ringKrullDim A = 2) (hrat : Stacks.AlgebraicGeometry.DefinesRationalSingularity A)
     (hnot : ¬ IsRegularLocalRing A)
     (ω : Type u) [AddCommGroup ω] [Module A ω] (hω : Stacks.Duality.IsDualizingRingModule A ω)
-    (_ : IsLocallyNoetherian (blowUp (maximalIdealSheaf A))) (z : blowUp (maximalIdealSheaf A)) :
-    DualizingQuotientAt A ω (blowUpToBase (maximalIdealSheaf A)) z := by
-  have : IsNormal (Spec (.of A)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  let S := rationalSingularitySituationOfModification A hN hdim hrat (𝟙 (Spec (.of A)))
-    (isModification_id _)
+    (_ : IsLocallyNoetherian (Stacks.AlgebraicGeometry.blowUp (Stacks.AlgebraicGeometry.maximalIdealSheaf A))) (z : Stacks.AlgebraicGeometry.blowUp (Stacks.AlgebraicGeometry.maximalIdealSheaf A)) :
+    Stacks.AlgebraicGeometry.DualizingQuotientAt A ω (Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.maximalIdealSheaf A)) z := by
+  have : Stacks.AlgebraicGeometry.IsNormal (Spec (.of A)) :=
+    Stacks.AlgebraicGeometry.isNormal_spec_of_isNormalRing (Stacks.IsNormalRing.of_isIntegrallyClosed A)
+  let S := Stacks.AlgebraicGeometry.rationalSingularitySituationOfModification A hN hdim hrat (𝟙 (Spec (.of A)))
+    (Stacks.AlgebraicGeometry.isModification_id _)
   let : Module S.A ω := ‹Module A ω›
-  suffices key : ∀ (I : (Spec (.of A)).IdealSheafData) (_ : IsLocallyNoetherian (blowUp I))
-      (_ : (Stacks.Blowup.residuePoint A).ker = I) (z : blowUp I),
-      DualizingQuotientAt A ω (blowUpToBase I) z from
-    key _ ‹_› (ker_residuePoint_eq_ofIdealTop_map A) z
+  suffices key : ∀ (I : (Spec (.of A)).IdealSheafData) (_ : IsLocallyNoetherian (Stacks.AlgebraicGeometry.blowUp I))
+      (_ : (Stacks.Blowup.residuePoint A).ker = I) (z : Stacks.AlgebraicGeometry.blowUp I),
+      Stacks.AlgebraicGeometry.DualizingQuotientAt A ω (Stacks.AlgebraicGeometry.blowUpToBase I) z from
+    key _ ‹_› (Stacks.AlgebraicGeometry.ker_residuePoint_eq_ofIdealTop_map A) z
   rintro I _ rfl z
-  exact dualizingQuotientAt_rationalSingularitySituationBlowUp S hnot ω hω
+  exact Stacks.AlgebraicGeometry.dualizingQuotientAt_rationalSingularitySituationBlowUp S hnot ω hω
     (hE1 S (ModuleCat.of A ω) hω) z
 
 end AlgebraicGeometry

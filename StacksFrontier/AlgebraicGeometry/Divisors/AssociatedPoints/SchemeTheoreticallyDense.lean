@@ -42,27 +42,29 @@ generic points of the irreducible components, which are associated points by Sta
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of the structure sheaf as a module over itself are the sections of the
 structure sheaf. -/
-private lemma unit_sections_carrier_eq {X : Scheme.{u}} (W : X.Opens) :
+private lemma unit_sections_carrier_eq {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) :
     (Γ(SheafOfModules.unit X.ringCatSheaf, W) : Type u) = Γ(X, W) := rfl
 
 /-- A global section whose restriction to an open subscheme vanishes has vanishing germ at every
 point of that subscheme. -/
-private lemma germ_eq_zero_of_open_restriction_eq_zero {S : Scheme.{u}} (V : S.Opens) (x : S)
+private lemma germ_eq_zero_of_open_restriction_eq_zero {S : AlgebraicGeometry.Scheme.{u}} (V : S.Opens) (x : S)
     (hx : x ∈ V) (a : Γ(S, ⊤)) (ha : (V.ι.appTop).hom a = 0) :
     S.presheaf.germ ⊤ x (by trivial) a = 0 := by
   let q := V.ι
   let y : V.toScheme := ⟨x, hx⟩
   have hzero : q.stalkMap y ((S.presheaf.germ ⊤ (q y) (by simp)).hom a) = 0 := by
     have ha' : (q.app ⊤).hom a = 0 := ha
-    rw [Scheme.Hom.germ_stalkMap_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply]
     change (V.toScheme.presheaf.germ ⊤ y (by simp)) ((q.app ⊤).hom a) = 0
     rw [ha']
     exact map_zero _
@@ -75,19 +77,19 @@ private lemma germ_eq_zero_of_open_restriction_eq_zero {S : Scheme.{u}} (V : S.O
 /-- If an open contains all associated points of the scheme, then restriction of the sections of
 the structure sheaf from an affine open to its intersection with that open is injective. -/
 @[ega "IV 3.1.8" "special case"]
-private lemma appTop_injective_of_associatedPoints_subset {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (W : X.Opens) (hW : IsAffineOpen W) (U : X.Opens)
+private lemma appTop_injective_of_associatedPoints_subset {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (W : X.Opens) (hW : AlgebraicGeometry.IsAffineOpen W) (U : X.Opens)
     (hall : Stacks.Divisors.schemeAssociatedPoints X ⊆ (U : Set X)) :
     Function.Injective (((W.ι ⁻¹ᵁ U).ι).appTop).hom := by
   classical
-  let S : Scheme := W.toScheme
+  let S : AlgebraicGeometry.Scheme := W.toScheme
   let V : S.Opens := W.ι ⁻¹ᵁ U
   let F : X.Modules := SheafOfModules.unit X.ringCatSheaf
   let M : Type u := Γ(F, W)
-  have hSaff : IsAffine S := hW
+  have hSaff : AlgebraicGeometry.IsAffine S := hW
   have hFqc : F.IsQuasicoherent := inferInstance
   let : Module Γ(X, W) M := (F.val.obj (op W)).isModule
-  have hnoeth : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+  have hnoeth : IsNoetherianRing Γ(X, W) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   rw [RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_bot_iff_eq_zero]
   intro a hqa
   let aA : Γ(X, W) := W.topIso.hom a
@@ -124,7 +126,7 @@ private lemma appTop_injective_of_associatedPoints_subset {X : Scheme.{u}}
         (by
           have hGerm : S.presheaf.germ ⊤ z (by simp) ≫ (W.stalkIso y).hom =
               X.presheaf.germ (W.ι ''ᵁ ⊤) x ⟨y, by trivial, rfl⟩ :=
-            Scheme.Opens.germ_stalkIso_hom (X := X) (U := W) (V := ⊤) y (by trivial)
+            AlgebraicGeometry.Scheme.Opens.germ_stalkIso_hom (X := X) (U := W) (V := ⊤) y (by trivial)
           have hGermApp := congrArg (fun k => k.hom a) hGerm
           have htransport := congrArg (fun t => (W.stalkIso y).hom t) hzgerm
           have htransport' :
@@ -134,7 +136,7 @@ private lemma appTop_injective_of_associatedPoints_subset {X : Scheme.{u}}
           rw [hGermApp] at htransport'
           have htopIsoGerm : X.presheaf.germ W x hxW (W.topIso.hom a) =
               X.presheaf.germ (W.ι ''ᵁ ⊤) x ⟨y, by trivial, rfl⟩ a := by
-            rw [Scheme.Opens.topIso_hom]
+            rw [AlgebraicGeometry.Scheme.Opens.topIso_hom]
             exact X.presheaf.germ_res_apply (i := eqToHom W.ι_image_top.symm) x hxW a
           change (X.presheaf.germ W x hxW).hom (W.topIso.hom a) = 0
           rw [htopIsoGerm]
@@ -149,20 +151,20 @@ private lemma appTop_injective_of_associatedPoints_subset {X : Scheme.{u}}
 
 /-- A dense open of a locally Noetherian scheme contains the generic point of every irreducible
 component. -/
-private lemma genericPoint_mem_of_dense_open {X : Scheme.{u}} [IsLocallyNoetherian X]
+private lemma genericPoint_mem_of_dense_open {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {U : X.Opens} (hU : Dense (U : Set X)) {Z : Set X} (hZ : Z ∈ irreducibleComponents X)
     {x : X} (hx : IsGenericPoint x Z) : x ∈ U := by
   by_contra hxU
   have hZoutside : Z ⊆ (U : Set X)ᶜ := fun y hyZ hyU =>
     hxU ((hx.specializes hyZ).mem_open U.is_open' hyU)
-  obtain ⟨W, hWaff, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
-  let Y : Scheme := W
+  obtain ⟨W, hWaff, hxW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
+  let Y : AlgebraicGeometry.Scheme := W
   let C : Set Y := W.ι.base ⁻¹' Z
   have hrange : (Z ∩ Set.range W.ι.base).Nonempty := ⟨x, hx.mem, ⟨⟨x, hxW⟩, rfl⟩⟩
   have hC : C ∈ irreducibleComponents Y :=
     preimage_mem_irreducibleComponents hZ W.ι.isOpenEmbedding hrange
-  have hnoeth : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hWaff⟩
-  have hns : TopologicalSpace.NoetherianSpace Y := noetherianSpace_of_isAffineOpen W hWaff
+  have hnoeth : IsNoetherianRing Γ(X, W) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hWaff⟩
+  have hns : TopologicalSpace.NoetherianSpace Y := AlgebraicGeometry.noetherianSpace_of_isAffineOpen W hWaff
   obtain ⟨O, hOopen, hOne, hOC⟩ :=
     TopologicalSpace.NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent C hC
   let OX : Set X := W.ι.base '' O
@@ -172,7 +174,7 @@ private lemma genericPoint_mem_of_dense_open {X : Scheme.{u}} [IsLocallyNoetheri
   exact hZoutside (hOC hy'O) hyU
 
 /-- An open containing the generic point of every irreducible component is dense. -/
-private lemma dense_of_genericPoints_mem {X : Scheme.{u}} [IsLocallyNoetherian X]
+private lemma dense_of_genericPoints_mem {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {U : X.Opens}
     (hU : ∀ C : irreducibleComponents X, (genericPoints.ofComponent C : X) ∈ U) :
     Dense (U : Set X) := by
@@ -186,7 +188,7 @@ private lemma dense_of_genericPoints_mem {X : Scheme.{u}} [IsLocallyNoetherian X
 scheme-theoretic density is equivalent to topological density together with containment of every
 embedded point, and also to containment of every associated point. -/
 @[stacks 083P]
-theorem isSchemeTheoreticallyDense_tfae (X : Scheme.{u}) [IsLocallyNoetherian X] (U : X.Opens) :
+theorem isSchemeTheoreticallyDense_tfae (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) :
     List.TFAE [
       Scheme.Opens.IsSchemeTheoreticallyDense U,
       Dense (U : Set X) ∧ (∀ x : X, IsEmbeddedPoint X x → x ∈ U),
@@ -206,15 +208,15 @@ theorem isSchemeTheoreticallyDense_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
     constructor
     · intro h x hx
       by_contra hxU
-      obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
-      let S : Scheme := W.toScheme
+      obtain ⟨W, hW, hxW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
+      let S : AlgebraicGeometry.Scheme := W.toScheme
       let V : S.Opens := W.ι ⁻¹ᵁ U
       let q : V.toScheme ⟶ S := V.ι
       let F : X.Modules := SheafOfModules.unit X.ringCatSheaf
       let M : Type u := Γ(F, W)
       let A := Γ(X, W)
       let xW : W := ⟨x, hxW⟩
-      have hSaff : IsAffine S := hW
+      have hSaff : AlgebraicGeometry.IsAffine S := hW
       have hFqc : F.IsQuasicoherent := inferInstance
       let : Module A M := (F.val.obj (op W)).isModule
       have hxAssoc : Stacks.Divisors.IsAssociatedPoint F x := by
@@ -276,7 +278,7 @@ theorem isSchemeTheoreticallyDense_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
           rw [← map_mul, show r * aA = 0 by simpa [aA, a] using hkill r hrp, map_zero, mul_zero]
         have htopIsoGerm : X.presheaf.germ W z.val z.property (W.topIso.hom a) =
             X.presheaf.germ (W.ι ''ᵁ ⊤) z.val ⟨z, by trivial, rfl⟩ a := by
-          rw [Scheme.Opens.topIso_hom]
+          rw [AlgebraicGeometry.Scheme.Opens.topIso_hom]
           exact X.presheaf.germ_res_apply (i := eqToHom W.ι_image_top.symm) z.val z.property a
         have hzeroImage :
             (X.presheaf.germ (W.ι ''ᵁ ⊤) z.val ⟨z, by trivial, rfl⟩).hom a = 0 := by
@@ -287,7 +289,7 @@ theorem isSchemeTheoreticallyDense_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
           simpa [zW] using hzeroW
         have hGerm : S.presheaf.germ ⊤ z (by simp) ≫ (W.stalkIso z).hom =
             X.presheaf.germ (W.ι ''ᵁ ⊤) z.val ⟨z, by trivial, rfl⟩ :=
-          Scheme.Opens.germ_stalkIso_hom (X := X) (U := W) (V := ⊤) z (by trivial)
+          AlgebraicGeometry.Scheme.Opens.germ_stalkIso_hom (X := X) (U := W) (V := ⊤) z (by trivial)
         have hzeroSource : (S.presheaf.germ ⊤ z (by simp)).hom a = 0 := by
           have hzeroComp :
               (W.stalkIso z).hom.hom ((S.presheaf.germ ⊤ z (by simp)).hom a) = 0 := by
@@ -299,7 +301,7 @@ theorem isSchemeTheoreticallyDense_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
         have hzeroTarget :
             (V.toScheme.presheaf.germ ⊤ y hy).hom (q.appTop.hom a) = 0 := by
           change (V.toScheme.presheaf.germ (q ⁻¹ᵁ ⊤) y (by simp)).hom ((q.app ⊤).hom a) = 0
-          rw [← Scheme.Hom.germ_stalkMap_apply q ⊤ y (by simp) a]
+          rw [← AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply q ⊤ y (by simp) a]
           change (q.stalkMap y).hom ((S.presheaf.germ ⊤ z (by simp)).hom a) = 0
           rw [hzeroSource, map_zero]
         have hzeroTarget' : (V.toScheme.presheaf.germ ⊤ y hy).hom (q.appTop.hom a) =
@@ -312,7 +314,7 @@ theorem isSchemeTheoreticallyDense_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
         have hiTtop : iTtop = homOfLE (le_top : T ≤ ⊤) := Subsingleton.elim _ _
         have hiTtop' : iTtop' = homOfLE (le_top : T ≤ ⊤) := Subsingleton.elim _ _
         rw [hiTtop, hiTtop'] at hT
-        simpa only [Scheme.Opens.toScheme_presheaf_map] using hT
+        simpa only [AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_map] using hT
       have ham : a ≠ 0 := by
         intro ha
         have hinj : Function.Injective W.topIso.inv.hom :=
@@ -329,8 +331,9 @@ theorem isSchemeTheoreticallyDense_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
         app_injective_of_app_injective_affine U.ι (fun W => by
           rw [app_injective_iff_appTop_inter]
           exact appTop_injective_of_associatedPoints_subset (W : X.Opens) W.property U hall) V
-      simpa [Scheme.Opens.opensRange_ι] using
+      simpa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
         (isSchemeTheoreticallyDense_opensRange_iff_mono U.ι).2 hmono
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

@@ -54,9 +54,9 @@ directed union of its finite separable, hence étale, subextensions. -/
 theorem weaklyEtale_specAlgebraMap [Algebra.IsSeparable k K] :
     WeaklyEtale (specAlgebraMap k K) := by
   have hind : StacksDraft.IndEtale k K :=
-    StacksDraft.indEtale_iff.mpr (ind_etale_of_isSeparable k K)
+    StacksDraft.indEtale_iff.mpr (AlgebraicGeometry.ind_etale_of_isSeparable k K)
   have hw : Algebra.WeaklyEtale k K := Algebra.weaklyEtale_of_ind_etale hind
-  rw [specAlgebraMap, weaklyEtale_specMap_iff]
+  rw [specAlgebraMap, AlgebraicGeometry.weaklyEtale_specMap_iff]
   have he : (CommRingCat.ofHom (algebraMap k K)).hom.toAlgebra = ‹Algebra k K› :=
     Algebra.algebra_ext _ _ fun _ => rfl
   rw [he]
@@ -68,20 +68,20 @@ variable {k} {X : Scheme.{u}} (fX : X ⟶ Spec (.of k))
 Smoothness descends along the faithfully flat `Spec K ⟶ Spec k`; `X` is then reduced, it is
 irreducible as the image of the irreducible `X_K`, and it has the dimension of `X_K`. -/
 theorem isCurve_and_smooth_of_fieldBaseChange [IsProper fX]
-    [IsCurve K (pullback.snd fX (specAlgebraMap k K))]
-    [Smooth (pullback.snd fX (specAlgebraMap k K))] : IsCurve k fX ∧ Smooth fX := by
+    [AlgebraicGeometry.IsCurve K (pullback.snd fX (specAlgebraMap k K))]
+    [Smooth (pullback.snd fX (specAlgebraMap k K))] : AlgebraicGeometry.IsCurve k fX ∧ Smooth fX := by
   have hsm : Smooth fX := smooth_of_smooth_fieldBaseChange fX K
-  have : IsReduced X := isReduced_of_smooth fX
-  have : IsIntegral (pullback fX (specAlgebraMap k K)) :=
-    IsCurve.toIsVariety.toIsIntegral (k := K) (f := pullback.snd fX (specAlgebraMap k K))
+  have : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.isReduced_of_smooth fX
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback fX (specAlgebraMap k K)) :=
+    AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := K) (f := pullback.snd fX (specAlgebraMap k K))
   have : IrreducibleSpace X :=
     Function.Surjective.irreducibleSpace (pullback.fst fX (specAlgebraMap k K)).continuous
       (pullback.fst fX (specAlgebraMap k K)).surjective
-  have : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
+  have : AlgebraicGeometry.IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
   have hdim : topologicalKrullDim X = 1 := by
-    rw [← topologicalKrullDim_baseChange k K (pullback.fst fX (specAlgebraMap k K))
+    rw [← AlgebraicGeometry.topologicalKrullDim_baseChange k K (pullback.fst fX (specAlgebraMap k K))
       (pullback.snd fX (specAlgebraMap k K)) fX (IsPullback.of_hasPullback fX _)]
-    exact IsCurve.topologicalKrullDim_eq_one (k := K) (pullback.snd fX (specAlgebraMap k K))
+    exact AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (pullback.snd fX (specAlgebraMap k K))
   exact ⟨{ topologicalKrullDim_eq_one := hdim }, hsm⟩
 
 end FieldExtension
@@ -105,7 +105,7 @@ theorem mem_range_of_forall_mem_range_curveLocalRing [IsAffine S] (s : X ⟶ S) 
   let ψ := (curveLocalRingToFunctionField j hy).hom
   let φ := (V.evaluation ⊤ (genericPoint V) trivial).hom
   have : IsDomain (X.presheaf.stalk y) := hinj.isDomain ψ
-  have : IsReduced (Spec (X.presheaf.stalk y)) :=
+  have : AlgebraicGeometry.IsReduced (Spec (X.presheaf.stalk y)) :=
     (affine_isReduced_iff (X.presheaf.stalk y)).mpr (isReduced_of_injective ψ hinj)
   let eA : X.presheaf.stalk y ≃+* ψ.range :=
     RingEquiv.ofBijective ψ.rangeRestrict

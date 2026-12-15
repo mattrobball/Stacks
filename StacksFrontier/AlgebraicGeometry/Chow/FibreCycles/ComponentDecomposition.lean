@@ -147,7 +147,7 @@ omit [LocallyOfFiniteType f] in
 /-- **Condition (1) of the decomposition.** Every member of the family of components is an
 integral closed subscheme. -/
 theorem isIntegral_componentFamily (j : componentIndex C f k Z) :
-    IsIntegral (componentFamily C f k Z j).subscheme :=
+    AlgebraicGeometry.IsIntegral (componentFamily C f k Z j).subscheme :=
   isIntegral_integralComponentAt _
 
 omit [LocallyOfFiniteType f] in
@@ -289,7 +289,7 @@ theorem locallyFinite_closure_componentPoints :
   have hinj : Function.Injective
       fun η : componentPoints C f k Z => genericPoints.component η.val := fun a b hab =>
     Subtype.ext (genericPoints.component_injective hab)
-  have hcomp := (locallyFinite_irreducibleComponents_image Z.subschemeι).comp_injective hinj
+  have hcomp := (AlgebraicGeometry.locallyFinite_irreducibleComponents_image Z.subschemeι).comp_injective hinj
   have heq : (fun η : componentPoints C f k Z =>
         (closure {Z.subschemeι η.val.val} : Set (projectiveLineProduct f))) =
       (fun V : irreducibleComponents Z.subscheme =>
@@ -594,7 +594,7 @@ private theorem cycle_comap_apply_eq_length (g : X ⟶ projectiveLineProduct f)
     (cycleAssociatedToClosedSubscheme C f (W.comap g).subschemeι k).val x =
       ((Module.length ((projectiveLineProduct f).presheaf.stalk (g x))
         ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
-          (RingHom.ker (g.stalkMap x).hom ⊔ IdealSheafData.stalk W (g x)))).toNat : ℤ) := by
+          (RingHom.ker (g.stalkMap x).hom ⊔ AlgebraicGeometry.IdealSheafData.stalk W (g x)))).toNat : ℤ) := by
   obtain ⟨ζ, rfl⟩ := exists_genericPoints_comap_eq C f k g W hW hx hxW
   exact cycleAssociatedToComap_apply_eq_length C f g W k ζ hx
 
@@ -632,7 +632,7 @@ theorem cycleAssociatedToZeroFiber_apply_eq_length
       ((Module.length ((projectiveLineProduct f).presheaf.stalk (zeroSection f x))
         ((projectiveLineProduct f).presheaf.stalk (zeroSection f x) ⧸
           (RingHom.ker ((zeroSection f).stalkMap x).hom ⊔
-            IdealSheafData.stalk W (zeroSection f x)))).toNat : ℤ) :=
+            AlgebraicGeometry.IdealSheafData.stalk W (zeroSection f x)))).toNat : ℤ) :=
   cycle_comap_apply_eq_length C f k _ W hW hx hxW
 
 /-- The coefficient at `x` of the cycle of the infinity fibre of a closed subscheme `W` of
@@ -647,7 +647,7 @@ theorem cycleAssociatedToInfinityFiber_apply_eq_length
       ((Module.length ((projectiveLineProduct f).presheaf.stalk (infinitySection f x))
         ((projectiveLineProduct f).presheaf.stalk (infinitySection f x) ⧸
           (RingHom.ker ((infinitySection f).stalkMap x).hom ⊔
-            IdealSheafData.stalk W (infinitySection f x)))).toNat : ℤ) :=
+            AlgebraicGeometry.IdealSheafData.stalk W (infinitySection f x)))).toNat : ℤ) :=
   cycle_comap_apply_eq_length C f k _ W hW hx hxW
 
 omit [LocallyOfFiniteType f] in
@@ -655,7 +655,7 @@ omit [LocallyOfFiniteType f] in
 `Y` corresponding to a prime `q` of the local ring at `ξ` is `q` itself. -/
 theorem idealStalk_integralComponentAt_fromSpecStalk {Y : Scheme.{u}} (ξ : Y)
     (q : PrimeSpectrum (Y.presheaf.stalk ξ)) :
-    IdealSheafData.stalk (integralComponentAt (Y.fromSpecStalk ξ q)) ξ = q.asIdeal :=
+    AlgebraicGeometry.IdealSheafData.stalk (integralComponentAt (Y.fromSpecStalk ξ q)) ξ = q.asIdeal :=
   idealStalk_vanishingIdeal_closure_fromSpecStalk ξ q
 
 /-- The colength of the kernel of the stalk map of `g` together with a prime `q` over the stalk of
@@ -665,7 +665,7 @@ private theorem length_quotient_ker_sup_eq_cycle_comap (g : X ⟶ projectiveLine
     [IsClosedImmersion g] (h : schemeDeltaDimension C ((Z.comap g).subschemeι ≫ f) ≤ (k : EInt))
     {x : X} (hx : relativeDimension C.dimensionFunction f x = k)
     (q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (g x)))
-    (hq : IdealSheafData.stalk Z (g x) ≤ q.asIdeal) :
+    (hq : AlgebraicGeometry.IdealSheafData.stalk Z (g x) ≤ q.asIdeal) :
     ((Module.length ((projectiveLineProduct f).presheaf.stalk (g x))
         ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
           (RingHom.ker (g.stalkMap x).hom ⊔ q.asIdeal))).toNat : ℤ) =
@@ -700,7 +700,7 @@ theorem length_quotient_ker_sup_eq_cycleAssociatedToZeroFiber
     (h₀ : schemeDeltaDimension C ((zeroFiber f Z).subschemeι ≫ f) ≤ (k : EInt))
     {x : X} (hx : relativeDimension C.dimensionFunction f x = k)
     (q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (zeroSection f x)))
-    (hq : IdealSheafData.stalk Z (zeroSection f x) ≤ q.asIdeal) :
+    (hq : AlgebraicGeometry.IdealSheafData.stalk Z (zeroSection f x) ≤ q.asIdeal) :
     ((Module.length ((projectiveLineProduct f).presheaf.stalk (zeroSection f x))
         ((projectiveLineProduct f).presheaf.stalk (zeroSection f x) ⧸
           (RingHom.ker ((zeroSection f).stalkMap x).hom ⊔ q.asIdeal))).toNat : ℤ) =
@@ -716,7 +716,7 @@ theorem length_quotient_ker_sup_eq_cycleAssociatedToInfinityFiber
     (hInf : schemeDeltaDimension C ((infinityFiber f Z).subschemeι ≫ f) ≤ (k : EInt))
     {x : X} (hx : relativeDimension C.dimensionFunction f x = k)
     (q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (infinitySection f x)))
-    (hq : IdealSheafData.stalk Z (infinitySection f x) ≤ q.asIdeal) :
+    (hq : AlgebraicGeometry.IdealSheafData.stalk Z (infinitySection f x) ≤ q.asIdeal) :
     ((Module.length ((projectiveLineProduct f).presheaf.stalk (infinitySection f x))
         ((projectiveLineProduct f).presheaf.stalk (infinitySection f x) ⧸
           (RingHom.ker ((infinitySection f).stalkMap x).hom ⊔ q.asIdeal))).toNat : ℤ) =
@@ -748,14 +748,14 @@ private theorem cycle_comap_apply_eq_finsum_minimalPrimes (g : X ⟶ projectiveL
     (hxZ : g x ∈ (Z.support : Set (projectiveLineProduct f))) :
     (cycleAssociatedToClosedSubscheme C f (Z.comap g).subschemeι k).val x =
       ∑ᶠ q ∈ {q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (g x)) |
-          q.asIdeal ∈ (IdealSheafData.stalk Z (g x)).minimalPrimes},
+          q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk Z (g x)).minimalPrimes},
         ((Module.length ((projectiveLineProduct f).presheaf.stalk (g x))
             ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
               (RingHom.ker (g.stalkMap x).hom ⊔ q.asIdeal))).toNat : ℤ) *
           ((Module.length (Localization.AtPrime q.asIdeal)
             (LocalizedModule q.asIdeal.primeCompl
               ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
-                IdealSheafData.stalk Z (g x)))).toNat : ℤ) := by
+                AlgebraicGeometry.IdealSheafData.stalk Z (g x)))).toNat : ℤ) := by
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have _ : IsLocallyNoetherian (projectiveLineProduct f) :=
     LocallyOfFiniteType.isLocallyNoetherian
@@ -775,7 +775,7 @@ private theorem cycle_comap_apply_eq_finsum_minimalPrimes (g : X ⟶ projectiveL
   have hJI : ringKrullDim ((projectiveLineProduct f).presheaf.stalk
         (g ((Z.comap g).subschemeι ζ.val)) ⧸
       (RingHom.ker (g.stalkMap ((Z.comap g).subschemeι ζ.val)).hom ⊔
-        IdealSheafData.stalk Z (g ((Z.comap g).subschemeι ζ.val)))) =
+        AlgebraicGeometry.IdealSheafData.stalk Z (g ((Z.comap g).subschemeι ζ.val)))) =
       ringKrullDim ((Z.comap g).subscheme.presheaf.stalk ζ.val) :=
     (ringKrullDim_quotient_stalk_comap_eq g Z ((Z.comap g).subschemeι ζ.val)).trans
       (ringKrullDim_quotient_idealStalk_eq (Z.comap g) ζ.val)
@@ -807,14 +807,14 @@ theorem cycleAssociatedToZeroFiber_apply_eq_finsum_minimalPrimes
     (hxZ : zeroSection f x ∈ (Z.support : Set (projectiveLineProduct f))) :
     (cycleAssociatedToClosedSubscheme C f (zeroFiber f Z).subschemeι k).val x =
       ∑ᶠ q ∈ {q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (zeroSection f x)) |
-          q.asIdeal ∈ (IdealSheafData.stalk Z (zeroSection f x)).minimalPrimes},
+          q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk Z (zeroSection f x)).minimalPrimes},
         ((Module.length ((projectiveLineProduct f).presheaf.stalk (zeroSection f x))
             ((projectiveLineProduct f).presheaf.stalk (zeroSection f x) ⧸
               (RingHom.ker ((zeroSection f).stalkMap x).hom ⊔ q.asIdeal))).toNat : ℤ) *
           ((Module.length (Localization.AtPrime q.asIdeal)
             (LocalizedModule q.asIdeal.primeCompl
               ((projectiveLineProduct f).presheaf.stalk (zeroSection f x) ⧸
-                IdealSheafData.stalk Z (zeroSection f x)))).toNat : ℤ) :=
+                AlgebraicGeometry.IdealSheafData.stalk Z (zeroSection f x)))).toNat : ℤ) :=
   cycle_comap_apply_eq_finsum_minimalPrimes C f k Z _ (zeroSection_comp_fst f)
     (exists_span_eq_ker_stalkMap_zeroSection f) (exists_subschemeι_eq_zeroSection f Z)
     (fun _ => Or.inl ⟨_, rfl⟩) hZ h₀ hAssociated hx hxZ
@@ -835,14 +835,14 @@ theorem cycleAssociatedToInfinityFiber_apply_eq_finsum_minimalPrimes
     (cycleAssociatedToClosedSubscheme C f (infinityFiber f Z).subschemeι k).val x =
       ∑ᶠ q ∈ {q : PrimeSpectrum
             ((projectiveLineProduct f).presheaf.stalk (infinitySection f x)) |
-          q.asIdeal ∈ (IdealSheafData.stalk Z (infinitySection f x)).minimalPrimes},
+          q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk Z (infinitySection f x)).minimalPrimes},
         ((Module.length ((projectiveLineProduct f).presheaf.stalk (infinitySection f x))
             ((projectiveLineProduct f).presheaf.stalk (infinitySection f x) ⧸
               (RingHom.ker ((infinitySection f).stalkMap x).hom ⊔ q.asIdeal))).toNat : ℤ) *
           ((Module.length (Localization.AtPrime q.asIdeal)
             (LocalizedModule q.asIdeal.primeCompl
               ((projectiveLineProduct f).presheaf.stalk (infinitySection f x) ⧸
-                IdealSheafData.stalk Z (infinitySection f x)))).toNat : ℤ) :=
+                AlgebraicGeometry.IdealSheafData.stalk Z (infinitySection f x)))).toNat : ℤ) :=
   cycle_comap_apply_eq_finsum_minimalPrimes C f k Z _ (infinitySection_comp_fst f)
     (exists_span_eq_ker_stalkMap_infinitySection f) (exists_subschemeι_eq_infinitySection f Z)
     (fun _ => Or.inr ⟨_, rfl⟩) hZ hInf hAssociated hx hxZ
@@ -861,13 +861,13 @@ side with the length of the local ring of the subscheme there, and
 colength of the stalk of the ideal sheaf. -/
 theorem length_localizedModule_quotient_idealStalk_eq_length_quotient_idealStalk
     {Y : Scheme.{u}} (W : Y.IdealSheafData) (ξ : Y) (q : PrimeSpectrum (Y.presheaf.stalk ξ))
-    (hq : IdealSheafData.stalk W ξ ≤ q.asIdeal) :
+    (hq : AlgebraicGeometry.IdealSheafData.stalk W ξ ≤ q.asIdeal) :
     Module.length (Localization.AtPrime q.asIdeal)
         (LocalizedModule q.asIdeal.primeCompl
-          (Y.presheaf.stalk ξ ⧸ IdealSheafData.stalk W ξ)) =
+          (Y.presheaf.stalk ξ ⧸ AlgebraicGeometry.IdealSheafData.stalk W ξ)) =
       Module.length (Y.presheaf.stalk (Y.fromSpecStalk ξ q))
         (Y.presheaf.stalk (Y.fromSpecStalk ξ q) ⧸
-          IdealSheafData.stalk W (Y.fromSpecStalk ξ q)) := by
+          AlgebraicGeometry.IdealSheafData.stalk W (Y.fromSpecStalk ξ q)) := by
   obtain ⟨y, hy⟩ := exists_subschemeι_eq_fromSpecStalk W ξ q hq
   rw [length_localizedModule_quotient_idealStalk_eq_length_stalk W q y hy.symm, ← hy]
   exact (Stacks.Blowup.Colength.length_idealStalk_quotient_eq_subschemeStalk W y).symm
@@ -880,7 +880,7 @@ theorem componentMultiplicity_eq_toNat_length_quotient_idealStalk
     componentMultiplicity Z.subschemeι η =
       ((Module.length ((projectiveLineProduct f).presheaf.stalk (Z.subschemeι η.val))
         ((projectiveLineProduct f).presheaf.stalk (Z.subschemeι η.val) ⧸
-          IdealSheafData.stalk Z (Z.subschemeι η.val))).toNat : ℤ) := by
+          AlgebraicGeometry.IdealSheafData.stalk Z (Z.subschemeι η.val))).toNat : ℤ) := by
   rw [componentMultiplicity_eq_length_stalk,
     Stacks.Blowup.Colength.length_idealStalk_quotient_eq_subschemeStalk Z η.val]
 
@@ -908,7 +908,7 @@ private theorem relativeDimension_of_mem_componentGenericPointsThrough_comp_fst
   have hne : Z.subschemeι w.val ≠ g x := by
     intro heq
     have hmem : w.val ∈ Stacks.Divisors.schemeAssociatedPoints Z.subscheme :=
-      mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent Z.subscheme w.property
+      AlgebraicGeometry.mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent Z.subscheme w.property
         isGenericPoint_closure
     exact notMem_schemeAssociatedPoints_of_relativeDimension_eq C f Z k w.val
       (by rw [heq]; exact hsec x)
@@ -969,7 +969,7 @@ the family rather than of either index. -/
 private def componentSummand (g : X ⟶ projectiveLineProduct f) (x : X)
     (p : projectiveLineProduct f) : ℤ :=
   ((Module.length ((projectiveLineProduct f).presheaf.stalk p)
-      ((projectiveLineProduct f).presheaf.stalk p ⧸ IdealSheafData.stalk Z p)).toNat : ℤ) *
+      ((projectiveLineProduct f).presheaf.stalk p ⧸ AlgebraicGeometry.IdealSheafData.stalk Z p)).toNat : ℤ) *
     (cycleAssociatedToClosedSubscheme C f
       ((integralComponentAt p).comap g).subschemeι k).val x
 
@@ -1065,17 +1065,17 @@ private theorem cycle_comap_apply_eq_finsum_componentFamily (g : X ⟶ projectiv
         fun η _ => rfl
     have hval₁ : ∀ q ∈ {q : PrimeSpectrum
           ((projectiveLineProduct f).presheaf.stalk (g x)) |
-          q.asIdeal ∈ (IdealSheafData.stalk Z (g x)).minimalPrimes},
+          q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk Z (g x)).minimalPrimes},
         ((Module.length ((projectiveLineProduct f).presheaf.stalk (g x))
             ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
               (RingHom.ker (g.stalkMap x).hom ⊔ q.asIdeal))).toNat : ℤ) *
           ((Module.length (Localization.AtPrime q.asIdeal)
             (LocalizedModule q.asIdeal.primeCompl
               ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
-                IdealSheafData.stalk Z (g x)))).toNat : ℤ) =
+                AlgebraicGeometry.IdealSheafData.stalk Z (g x)))).toNat : ℤ) =
         componentSummand C f k Z g x ((projectiveLineProduct f).fromSpecStalk (g x) q) := by
       intro q hq
-      have hq' : IdealSheafData.stalk Z (g x) ≤ q.asIdeal := hq.1.2
+      have hq' : AlgebraicGeometry.IdealSheafData.stalk Z (g x) ≤ q.asIdeal := hq.1.2
       rw [componentSummand, length_quotient_ker_sup_eq_cycle_comap C f k Z g h hx q hq',
         length_localizedModule_quotient_idealStalk_eq_length_quotient_idealStalk Z (g x) q hq']
       exact mul_comm _ _
@@ -1228,7 +1228,7 @@ multiplicity is one.
 This is what makes `Stacks.Chow.componentIndex` and the statements about
 `Stacks.Chow.componentFamily` non-vacuous; a component of multiplicity zero indexes an empty
 `Fin 0` and drops out of the family, which is right, since it does not occur in `[Z]_{k+1}`. -/
-theorem nonempty_componentIndex_of_isIntegral (hZ : IsIntegral Z.subscheme)
+theorem nonempty_componentIndex_of_isIntegral (hZ : AlgebraicGeometry.IsIntegral Z.subscheme)
     (hdim : ∀ ξ : genericPoints Z.subscheme,
       relativeDimension C.dimensionFunction (familyBase f Z) ξ.val = k + 1) :
     Nonempty (componentIndex C f k Z) := by
@@ -1241,7 +1241,7 @@ omit [LocallyOfFiniteType f] in
 /-- **The family of components of an integral `Z` is `Z` itself.** Every member of the family is
 `Z`, so the decomposition recovers the one-member family of
 `Stacks.Chow.fibreCycleComponentDecomposition_of_isIntegral` in that case. -/
-theorem componentFamily_eq_of_isIntegral (hZ : IsIntegral Z.subscheme)
+theorem componentFamily_eq_of_isIntegral (hZ : AlgebraicGeometry.IsIntegral Z.subscheme)
     (j : componentIndex C f k Z) : componentFamily C f k Z j = Z := by
   rw [componentFamily]
   have h : Z.subschemeι j.1.val.val = genericPointOf Z hZ := by

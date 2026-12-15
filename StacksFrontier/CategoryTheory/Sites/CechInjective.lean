@@ -83,7 +83,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (A : Type u'
 
 /-- The inclusion of sheaves into presheaves is additive: addition of morphisms of sheaves is
 addition of the underlying morphisms of presheaves. -/
-instance sheafToPresheaf_additive : (sheafToPresheaf J A).Additive where
+instance _root_.Stacks.CategoryTheory.sheafToPresheaf_additive : (sheafToPresheaf J A).Additive where
   map_add := rfl
 
 end CategoryTheory
@@ -108,7 +108,7 @@ presheaf is only required to hit every object of `C`. -/
 theorem isZero_homology_cechComplex_of_injective_sheaf {κ : Type t} [HasProducts.{t} A]
     (obj : κ → C) (hobj : ∀ W : C, ∃ k, obj k = W) (n : ℕ) (hn : 0 < n) :
     IsZero (((cechComplexFunctor U).obj I.obj).homology n) :=
-  have : Injective I.obj := I.injective_obj
+  have : Injective I.obj := (Sheaf.injective_obj I)
   isZero_homology_cechComplex_of_injective U obj I.obj hobj n hn
 
 /-- **Positive-degree Čech cohomology of an injective sheaf vanishes**, with the cofree

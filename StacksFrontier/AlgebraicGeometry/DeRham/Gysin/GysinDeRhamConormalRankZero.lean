@@ -66,7 +66,7 @@ theorem abSectionsHom_gysinTargetDeRhamHom_chartLoc (i : Z ⟶ X) [IsClosedImmer
     (hfrac : ∀ {F G : W.toScheme.Modules} (φ : F ⟶ G),
       fracTermTop (restrictEquations W f) F ≫ (cplxMap (restrictEquations W f) φ).f c =
         φ ≫ fracTermTop (restrictEquations W f) G)
-    (V : X.Opens) (hV : V ≤ W) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (V : X.Opens) (hV : V ≤ W) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     abSectionsHom (gysinTargetDeRhamHom i π c p) V
         (chartLoc i π p W f hcut hgT V hV (subschemeFormPullback i π (p : ℤ) V ω)) =
       chartLoc i π (p + 1) W f hcut hgT V hV
@@ -77,7 +77,7 @@ theorem abSectionsHom_gysinTargetDeRhamHom_chartLoc (i : Z ⟶ X) [IsClosedImmer
         (ambientDeRhamShiftAbHom π c p)) V hV ω,
     pushforwardDeRham_subschemeFormPullback i π p V ω,
     chartLoc_subschemeFormPullbackOfClassMap i π (p + 1) W f hcut hT hgT hfrac V hV
-      (((deRhamComplex π).d p (p + 1)).val.app (op V) ω),
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω),
     ambientDeRhamShift_gysinWedgeOn π f p hV ω]
 
 /-! ### Stacks 0G87 at conormal rank zero -/
@@ -114,7 +114,7 @@ theorem gysinHom_comm_deRham_of_conormalRank_zero (i : Z ⟶ X) [IsClosedImmersi
     abSectionsHom (gysinTargetDeRhamHom i π 0 p) V (γ.app V x) =
       γ'.app V (pushforwardDeRham i π p V x) := by
   have hchart : ∀ (a : EquationChart i 0) (U : X.Opens) (hU : U ≤ a.ambient)
-      (ω : Γ(relativeDifferentialForms π (p : ℤ), U)),
+      (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), U)),
       abSectionsHom (gysinTargetDeRhamHom i π 0 p) U
           (γ.app U (subschemeFormPullback i π (p : ℤ) U ω)) =
         γ'.app U (pushforwardDeRham i π p U (subschemeFormPullback i π (p : ℤ) U ω)) := by
@@ -132,7 +132,7 @@ theorem gysinHom_comm_deRham_of_conormalRank_zero (i : Z ⟶ X) [IsClosedImmersi
     rintro ⟨z, hz⟩
     obtain ⟨U, hU, hzU, hcase⟩ : ∃ (U : X.Opens) (hU : U ≤ V), z ∈ U ∧
         ((∃ (a : EquationChart i 0) (_ : U ≤ a.ambient)
-            (ω : Γ(relativeDifferentialForms π (p : ℤ), U)),
+            (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), U)),
             subschemeFormPullback i π (p : ℤ) U ω =
               (pushforwardRelativeForms i π (p : ℤ)).presheaf.map (homOfLE hU).op x) ∨
           (U : Set X) ∩ Set.range i.base = ∅) := by

@@ -45,21 +45,23 @@ of sheaves of abelian groups `𝒪_X^* ⟶ Ω¹_{𝒪_X/A}` landing in the close
 * [Stacks Project, Tag 0FKM](https://stacks.math.columbia.edu/tag/0FKM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open scoped DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 attribute [local instance] gradedFormsGOne gradedFormsGMul gradedFormsGRing
@@ -183,3 +185,4 @@ theorem logarithmicDifferentialSheafHom_apply (U : (Opens X.carrier)ᵒᵖ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

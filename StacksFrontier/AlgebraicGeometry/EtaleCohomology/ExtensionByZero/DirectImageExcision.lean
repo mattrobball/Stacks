@@ -76,9 +76,9 @@ theorem nonempty_etaleModuleDerivedInverseImagePlus_derivedDirectImage_iso_self
   exact ⟨asIso ((etaleModuleDerivedBaseChange.{u, 0} Λ v (𝟙 V) v (𝟙 V) sq.w.symm).app G) ≪≫
     (exactMapDerivedCategoryPlusIso (etaleModuleDirectImage.{u, 0} Λ (𝟙 V))).symm.app _ ≪≫
     (mapDerivedCategoryPlusNatIso (etaleModuleDirectImageIdIso Λ V)).app _ ≪≫
-    (Functor.mapDerivedCategoryPlusIdIso).app _ ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlusIdIso).app _ ≪≫
     (mapDerivedCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ V)).app G ≪≫
-    (Functor.mapDerivedCategoryPlusIdIso).app G⟩
+    (CategoryTheory.Functor.mapDerivedCategoryPlusIdIso).app G⟩
 
 /-- **Excision for the extension by zero of a derived direct image.** Let `e : U ⟶ X` be an open
 immersion with closed complement `i : ∂ ⟶ X`, `v : V ⟶ X` an open immersion and `c : ∂ ⟶ V` with
@@ -105,28 +105,28 @@ theorem nonempty_etaleModuleDerivedExtensionByZero_derivedDirectImage_iso
       ((etaleModuleExtensionByZero.{u, 0} Λ e').obj F) ≅ F :=
     (etaleModuleInverseImageRestrictionIso.{u, 0} Λ e').app _ ≪≫
       (asIso ((etaleModuleExtensionByZeroAdj.{u, 0} Λ e').unit.app F)).symm
-  let KU := (etaleModuleRestriction.{u, 0} Λ e).mapDerivedCategoryPlus.obj N
+  let KU := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ e)).obj N
   let eU : KU ≅ (etaleModuleDerivedDirectImage.{u, 0} Λ j').obj
       ((DerivedCategory.Plus.singleFunctor _ 0).obj F) :=
     (mapDerivedCategoryPlusNatIso (etaleModuleInverseImageRestrictionIso.{u, 0} Λ e)).symm.app N ≪≫
       asIso ((etaleModuleDerivedBaseChange.{u, 0} Λ v j' e e' sq.w.symm).app G) ≪≫
       (etaleModuleDerivedDirectImage.{u, 0} Λ j').mapIso
-        ((etaleModuleInverseImage.{u, 0} Λ e').mapDerivedCategoryPlusObjSingleIso _ ≪≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} Λ e') _) ≪≫
           (DerivedCategory.Plus.singleFunctor _ 0).mapIso eF)
   -- the restriction of `N` to `∂` vanishes
-  let KZ := (etaleModuleInverseImage.{u, 0} Λ i).mapDerivedCategoryPlus.obj N
+  let KZ := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ i)).obj N
   have hKZ : IsZero KZ := by
     obtain ⟨eV⟩ := nonempty_etaleModuleDerivedInverseImagePlus_derivedDirectImage_iso_self Λ v G
-    have hz : IsZero ((etaleModuleInverseImage.{u, 0} Λ c).mapDerivedCategoryPlus.obj G) :=
+    have hz : IsZero ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ c)).obj G) :=
       ((DerivedCategory.Plus.singleFunctor _ 0).map_isZero
         (isZero_etaleModuleInverseImage_extensionByZero Λ c e' hce F)).of_iso
-        ((etaleModuleInverseImage.{u, 0} Λ c).mapDerivedCategoryPlusObjSingleIso _)
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} Λ c) _))
     exact hz.of_iso (eqToIso (congrArg
-        (fun m => (etaleModuleInverseImage.{u, 0} Λ m).mapDerivedCategoryPlus.obj N) hc.symm) ≪≫
+        (fun m => (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ m)).obj N) hc.symm) ≪≫
       (mapDerivedCategoryPlusNatIso (etaleModuleInverseImageCompIso.{u, 0} Λ c v)).app N ≪≫
       (mapDerivedCategoryPlusCompIso (etaleModuleInverseImage.{u, 0} Λ v)
         (etaleModuleInverseImage.{u, 0} Λ c)).symm.app N ≪≫
-      (etaleModuleInverseImage.{u, 0} Λ c).mapDerivedCategoryPlus.mapIso eV)
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ c)).mapIso eV)
   -- the triangle `e_! e⁻¹ N ⟶ N ⟶ i_* i⁻¹ N`
   obtain ⟨δ, hδ⟩ := exists_distTriang_etaleModuleExtensionByZero_directImage Λ i e hei
     (DerivedCategory.Plus.ι.obj N)

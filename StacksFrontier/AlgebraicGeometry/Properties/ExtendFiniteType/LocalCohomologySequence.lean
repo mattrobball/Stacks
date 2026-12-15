@@ -70,7 +70,7 @@ coercion, so the two are not interchangeable in instance search; the canonical i
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.SectionsWithSupport
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -98,7 +98,7 @@ theorem isClosed_zeroLocusSubset (I : Ideal A) : IsClosed (zeroLocusSubset I) :=
 
 /-- The open complement of the vanishing locus is the open `Spec A ∖ V(I)`. -/
 theorem openComplement_zeroLocusSubset (I : Ideal A) :
-    openComplement (zeroLocusSubset I) (isClosed_zeroLocusSubset I) = zeroLocusCompl I :=
+    openComplement (zeroLocusSubset I) (isClosed_zeroLocusSubset I) = AlgebraicGeometry.zeroLocusCompl I :=
   rfl
 
 /-- The sheaf `M̃` attached to an `A`-module, as a module over the structure sheaf of the

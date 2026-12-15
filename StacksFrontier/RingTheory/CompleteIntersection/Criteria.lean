@@ -8,6 +8,7 @@ public import StacksFrontier.RingTheory.CompleteIntersection.Basic
 
 @[expose] public section
 
+namespace Stacks
 universe w
 
 /-!
@@ -87,7 +88,7 @@ def IsCompleteIntersectionLocalRing (k : Type u) [Field k] (S : Type v) [CommRin
     [Algebra k S] : Prop :=
   ∃ (R : Type (max u v)) (_ : CommRing R) (_ : Algebra k R) (_ : IsRegularLocalRing R)
       (_ : Algebra.EssFiniteType k R) (f : List R),
-    (∀ x ∈ f, x ∈ maximalIdeal R) ∧ IsRegular R f ∧
+    (∀ x ∈ f, x ∈ maximalIdeal R) ∧ RingTheory.Sequence.IsRegular R f ∧
       Nonempty (S ≃ₐ[k] R ⧸ Ideal.ofList f)
 
 namespace IsCompleteIntersectionLocalRing
@@ -136,7 +137,7 @@ codimension `dim R - dim S`, and is in particular the same for every presentatio
 theorem exists_witness (h : IsCompleteIntersectionLocalRing k S) :
     ∃ (R : Type (max u v)) (_ : CommRing R) (_ : Algebra k R) (_ : IsRegularLocalRing R)
       (_ : Algebra.EssFiniteType k R) (f : List R),
-      (∀ x ∈ f, x ∈ maximalIdeal R) ∧ IsRegular R f ∧
+      (∀ x ∈ f, x ∈ maximalIdeal R) ∧ RingTheory.Sequence.IsRegular R f ∧
         Nonempty (S ≃ₐ[k] R ⧸ Ideal.ofList f) ∧
         ringKrullDim S + f.length = ringKrullDim R := by
   obtain ⟨R, hcr, hal, hrl, hef, f, hmem, hreg, ⟨e⟩⟩ := h
@@ -309,3 +310,5 @@ codimension is `3 - 2 = 1`.
 
 
 end
+end
+end Stacks

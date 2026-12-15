@@ -57,26 +57,28 @@ representable, so no hypothesis beyond algebraicity of the test space `Z` appear
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_etaleSite {B : BigFppfSite.{u}}
-    {S : Scheme.{u}}
+    {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -87,7 +89,7 @@ private theorem isImmersion_pullback_fst_ι (hG : IsClosedImmersion B S hS G.ι)
   isImmersion_of_isClosedImmersion B S hS
     ((MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       (IsPullback.of_hasPullback g G.ι).flip hG)
 
@@ -96,7 +98,7 @@ space is surjective on points: a point of the base and the point of the thickeni
 image assemble into a point of the fibre product. -/
 private theorem surjective_pointsMap_pullback_fst_ι (hG : IsThickening B S hS X G)
     (g : Z ⟶ X.obj) :
-    Function.Surjective (pointsMap B S hS (pullback g G.ι) (pullback.fst g G.ι)) := by
+    Function.Surjective (pointsMap B S hS (Limits.pullback g G.ι) (pullback.fst g G.ι)) := by
   intro y
   obtain ⟨x, hx⟩ := hG.2 (pointsMap B S hS Z g y)
   obtain ⟨w, hw, -⟩ :=
@@ -144,3 +146,4 @@ theorem universalHomeomorphism_ι_of_isThickening (hG : IsThickening B S hS X G)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

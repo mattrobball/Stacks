@@ -66,26 +66,28 @@ All names are in the namespace `AlgebraicGeometry.Stack.FlatFppf`.
 * [Stacks Project, Tag 03DJ](https://stacks.math.columbia.edu/tag/03DJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (x₀ : 𝒳.val.val.obj)
 
 /-- The chosen lift of `x₀` along `a : V ⟶ U` (the 2-Yoneda lemma, Stacks 004B). -/
 abbrev chartLift (a : Over (𝒳.val.val.p.obj x₀)) :
-    Functor.TwoYoneda.Lift 𝒳.val.val.p (𝒳.val.val.p.obj x₀) (Functor.Fiber.mk (a := x₀) rfl) a :=
-  Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _
+    CategoryTheory.Functor.TwoYoneda.Lift 𝒳.val.val.p (𝒳.val.val.p.obj x₀) (Functor.Fiber.mk (a := x₀) rfl) a :=
+  CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _
     (Functor.Fiber.mk (a := x₀) rfl) a
 
 /-- The functor `(Sch/U) ⥤ 𝒳` of the 1-morphism `x₀ : (Sch/U) ⟶ 𝒳`. -/
 abbrev chartLiftFunctor : Over (𝒳.val.val.p.obj x₀) ⥤ 𝒳.val.val.obj :=
-  Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _
+  CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _
     (Functor.Fiber.mk (a := x₀) rfl)
 
 /-- The chart slice functor `Φ : (Sch/U) ⥤ 𝒳/x₀`, `U` the scheme under `x₀`. -/
@@ -103,13 +105,13 @@ def chartSliceFunctor : Over (𝒳.val.val.p.obj x₀) ⥤ Over x₀ where
 def chartSliceCounitIso :
     chartSliceFunctor B S hS 𝒳 x₀ ⋙ Over.post 𝒳.val.val.p ≅ 𝟭 (Over (𝒳.val.val.p.obj x₀)) :=
   NatIso.ofComponents
-    (fun a => Over.isoMk (eqToIso (Functor.congr_obj (Functor.TwoYoneda.liftFunctor_w
+    (fun a => Over.isoMk (eqToIso (Functor.congr_obj (CategoryTheory.Functor.TwoYoneda.liftFunctor_w
         𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _ (Functor.Fiber.mk (a := x₀) rfl)) a)) (by
       have := (chartLift B S hS 𝒳 x₀ a).isStronglyCartesian.toIsHomLift
       exact (IsHomLift.commSq 𝒳.val.val.p a.hom (chartLift B S hS 𝒳 x₀ a).φ).w.symm.trans
         (Category.comp_id _)))
     (fun {a a'} g => by
-      have hw := Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p
+      have hw := CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids _ (Functor.Fiber.mk (a := x₀) rfl)
       apply Over.OverMorphism.ext
       have h := Functor.congr_hom hw g
@@ -160,7 +162,7 @@ def chartSliceUnitIso :
             ((Over.post 𝒳.val.val.p).map a) :=
           inferInstanceAs ((Over.forget (𝒳.val.val.p.obj x₀)).IsHomLift
             ((Over.forget (𝒳.val.val.p.obj x₀)).map ((Over.post 𝒳.val.val.p).map a)) _)
-        exact Functor.isHomLift_map_of_comp_eq (Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids _ (Functor.Fiber.mk (a := x₀) rfl)) _ _
       have : 𝒳.val.val.p.IsHomLift (𝒳.val.val.p.map a.left)
           ((Functor.IsCartesian.domainUniqueUpToIso 𝒳.val.val.p (𝒳.val.val.p.map z.hom)
@@ -194,18 +196,18 @@ def chartSliceEquivalence : Over x₀ ≌ Over (𝒳.val.val.p.obj x₀) :=
 /-- The topology of `𝒳/x₀` is the one it inherits along `𝒳/x₀ ⥤ 𝒳 ⥤ (Sch/S)`. -/
 theorem fppfTopology_over_eq :
     (associatedTopology B S hS 𝒳.val.val.p B.topology).over x₀ =
-      (Over.forget x₀ ⋙ 𝒳.val.val.p).inheritedTopology (B.topology.over (B.obj hS)) :=
+      (CategoryTheory.Functor.inheritedTopology (Over.forget x₀ ⋙ 𝒳.val.val.p) (B.topology.over (B.obj hS))) :=
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-  (Functor.inheritedTopology_overForget_comp 𝒳.val.val.p _ x₀).symm
+  (CategoryTheory.Functor.inheritedTopology_overForget_comp 𝒳.val.val.p _ x₀).symm
 
 /-- A functor over the base between two categories fibred in groupoids is continuous and
 cocontinuous for the inherited topologies (Stacks 06NW). -/
 private theorem isContinuous_and_isCocontinuous_inheritedTopology_of_comp_eq
     {𝒞 C₁ C₂ : Type*} [Category 𝒞] [HasPullbacks 𝒞] [Category C₁] [Category C₂]
-    (J : GrothendieckTopology 𝒞) {p₁ : C₁ ⥤ 𝒞} {p₂ : C₂ ⥤ 𝒞} (h₁ : p₁.IsFiberedInGroupoids)
-    (h₂ : p₂.IsFiberedInGroupoids) {F : C₁ ⥤ C₂} (hF : F ⋙ p₂ = p₁) :
-    F.IsContinuous (p₁.inheritedTopology J) (p₂.inheritedTopology J) ∧
-      F.IsCocontinuous (p₁.inheritedTopology J) (p₂.inheritedTopology J) :=
+    (J : GrothendieckTopology 𝒞) {p₁ : C₁ ⥤ 𝒞} {p₂ : C₂ ⥤ 𝒞} (h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids p₁))
+    (h₂ : (CategoryTheory.Functor.IsFiberedInGroupoids p₂)) {F : C₁ ⥤ C₂} (hF : F ⋙ p₂ = p₁) :
+    F.IsContinuous ((CategoryTheory.Functor.inheritedTopology p₁ J)) ((CategoryTheory.Functor.inheritedTopology p₂ J)) ∧
+      F.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology p₁ J)) ((CategoryTheory.Functor.inheritedTopology p₂ J)) :=
   have := h₁.isFibered
   have := h₂.isFibered
   (h₂.isFibredOneMorphism hF).isContinuous_and_isCocontinuous_inheritedTopology J
@@ -222,9 +224,9 @@ theorem isContinuous_and_isCocontinuous_overPost :
           B.topology) := by
   rw [fppfTopology_over_eq]
   exact isContinuous_and_isCocontinuous_inheritedTopology_of_comp_eq _
-    (Functor.IsFiberedInGroupoids.comp _ _ (Functor.IsFiberedInGroupoids.over_forget x₀)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _ (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget x₀)
       𝒳.val.isFiberedInGroupoids)
-    (Functor.IsFiberedInGroupoids.over_forget (𝒳.val.val.p.obj x₀))
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget (𝒳.val.val.p.obj x₀))
     (Over.post_forget_eq_forget_comp 𝒳.val.val.p x₀)
 
 /-- `Φ : (Sch/U) ⥤ 𝒳/x₀` is continuous and cocontinuous (Stacks 06NW). -/
@@ -239,10 +241,10 @@ theorem isContinuous_and_isCocontinuous_chartSliceFunctor :
         ((associatedTopology B S hS 𝒳.val.val.p B.topology).over x₀) := by
   rw [fppfTopology_over_eq]
   exact isContinuous_and_isCocontinuous_inheritedTopology_of_comp_eq _
-    (Functor.IsFiberedInGroupoids.over_forget (𝒳.val.val.p.obj x₀))
-    (Functor.IsFiberedInGroupoids.comp _ _ (Functor.IsFiberedInGroupoids.over_forget x₀)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget (𝒳.val.val.p.obj x₀))
+    (CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _ (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget x₀)
       𝒳.val.isFiberedInGroupoids)
-    (Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _
       (Functor.Fiber.mk (a := x₀) rfl))
 
 
@@ -311,7 +313,7 @@ def modulePullbackChartIso :
 local instance hasSheafify_over_chart :
     HasSheafify ((associatedTopology B S hS 𝒳.val.val.p B.topology).over x₀)
       AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- On `𝒳/x₀`, sheafification of abelian presheaves with sections in `Type (u + 1)` inverts exactly
 the locally bijective morphisms. -/
@@ -358,7 +360,7 @@ theorem isKInjective_chartModuleEquivalence_overFunctor
 /-- The comparison `w ≅ Φ(Ψ w)` of `𝒳/x₀` lies over the identity of the scheme below `w`. -/
 theorem p_map_chartSliceUnitIso_hom_left (w : Over x₀) :
     𝒳.val.val.p.map ((chartSliceUnitIso B S hS 𝒳 x₀).hom.app w).left =
-      eqToHom (Functor.congr_obj (Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p
+      eqToHom (Functor.congr_obj (CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids _ (Functor.Fiber.mk (a := x₀) rfl))
           ((Over.post 𝒳.val.val.p).obj w)).symm := by
   have : 𝒳.val.val.p.IsStronglyCartesian (𝒳.val.val.p.map w.hom) w.hom :=
@@ -564,12 +566,12 @@ instance additive_chartPullback : (chartPullback B S hS 𝒳 x₀).Additive :=
 def chartSectionsComplexIso
     (I : CochainComplex (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) ℤ)
     (w : Over x₀) :
-    ((SheafOfModules.evaluation (ambientRingStructureSheaf B S hS
+    ((_root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS
         (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x₀)))
           (op ((Over.post 𝒳.val.val.p).obj w))).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
         (((chartPullback B S hS 𝒳 x₀).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≅
-      ((SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳)
+      ((_root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳)
         (op w.left)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I :=
   HomologicalComplex.Hom.isoOfComponents (fun n => chartSectionsIso B S hS 𝒳 x₀ (I.X n) w)
     (fun i j _ => (chartSectionsIso_hom_naturality B S hS 𝒳 x₀ (I.d i j) w).symm)
@@ -609,7 +611,7 @@ theorem sectionsRestrict_app_chartSectionsIso_hom
   let : Module ((ambientRingStructureSheaf B S hS
       (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x₀))).obj.obj
         (op ((Over.post 𝒳.val.val.p).obj y)))
-      ((SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op z.left) ⋙
+      ((_root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op z.left) ⋙
         ModuleCat.restrictScalars ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.left.op).hom).obj
           M) := ModuleCat.isModule _
   ModuleCat.hom_ext (LinearMap.ext fun x =>
@@ -637,14 +639,14 @@ Stacks 06TW. -/
 theorem isQuasicoherentOnSite_moduleSubsiteInverseImage {𝒳' 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳' ⟶ 𝒴) (hf : AlgebraicStacks.IsFlat B S hS f)
     (M : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒴))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((moduleSubsiteInverseImage B S hS f hf).obj M).IsQuasicoherentOnSite := by
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((moduleSubsiteInverseImage B S hS f hf).obj M)) := by
   have := isContinuous_subsiteFunctor_topology B S hS f hf
   have := isCocontinuous_subsiteFunctor_topology B S hS f hf
   have : ∀ X, (Over.post (X := X) (primedSiteFunctor B S hS f hf)).IsContinuous
       ((topology B S hS 𝒳').over X) ((topology B S hS 𝒴).over
         ((primedSiteFunctor B S hS f hf).obj X)) := fun X =>
-    Functor.isContinuous_overPost _ _ _ X
+    CategoryTheory.Functor.isContinuous_overPost _ _ _ X
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_pushforward (primedSiteFunctor B S hS f hf)
     (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm) ?_ M hM
   intro X Y g
@@ -653,11 +655,11 @@ theorem isQuasicoherentOnSite_moduleSubsiteInverseImage {𝒳' 𝒴 : AlgebraicS
     isCocontinuous_comp _ _ ((topology B S hS 𝒳').over X)
       ((topology B S hS 𝒴).over ((primedSiteFunctor B S hS f hf).obj X))
   have _ : HasSheafify ((topology B S hS 𝒳').over X) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have _ : ((topology B S hS 𝒳').over X).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify ((topology B S hS 𝒴).over Y) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have _ : ((topology B S hS 𝒴).over Y).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   exact Stacks.SheafOfModules.pushforward_preservesColimits G' _
@@ -677,7 +679,7 @@ theorem exists_lift_openCover_mem_zariski (W : 𝒳.val.val.obj)
       Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .zariski W := by
   classical
   let p := 𝒳.val.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
   let V : PreZeroHypercover.{u + 1} (p.obj W).left :=
     { I₀ := O.I₀
       X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.property⟩
@@ -687,15 +689,15 @@ theorem exists_lift_openCover_mem_zariski (W : 𝒳.val.val.obj)
   have hBcover : Sieve.ofArrows Vobj vmap ∈
       BigFppfOver.baseOverTopology B S hS .zariski (p.obj W) := by
     have hZ : IsZariskiCovering (⟨(p.obj W).left, V⟩ : Covering B.Schemes) := by
-      change (V.map B.inclusion).presieve₀ ∈ Scheme.zariskiPrecoverage _
+      change (V.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage _
       simpa [V, PreZeroHypercover.map] using O.mem₀
     obtain ⟨⟨T', E'⟩, hE', hCE⟩ := B.zariskiCovering_has_representative ⟨(p.obj W).left, V⟩ hZ
     obtain ⟨hbase, hfamily⟩ := hCE
     change (p.obj W).left = T' at hbase
     cases hbase
     have hgen : Sieve.generate V.presieve₀ ∈ B.zariskiTopology (p.obj W).left := by
-      rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
-        (show PreZeroHypercover.CombinatoriallyEquivalent V E' by simpa using hfamily)]
+      rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+        (show CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent V E' by simpa using hfamily)]
       exact Precoverage.generate_mem_toGrothendieck ⟨E', rfl, hE'⟩
     let Vover : PreZeroHypercover.{u + 1} (p.obj W) := ⟨V.I₀, Vobj, vmap⟩
     have hgenOver :
@@ -720,7 +722,7 @@ theorem exists_lift_openCover_mem_zariski (W : 𝒳.val.val.obj)
   · have := hφ j
     rw [IsHomLift.fac' p (vmap j) (φ j)]
     simp [vmap, V]
-  · refine (Functor.isInheritedTopology_inheritedTopology p
+  · refine (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
       (BigFppfOver.baseOverTopology B S hS .zariski) y φ hcart).2 ?_
     refine (BigFppfOver.baseOverTopology B S hS .zariski).superset_covering ?_ hBcover
     intro Z g hg
@@ -734,15 +736,15 @@ scheme.** If `d : w ⟶ x₁` is an arrow to a flat object whose underlying morp
 through an affine open `U_i ⊆ X` of the scheme `X` under `x₁`, then `w` has an arrow to the
 restriction of `x₁` to `U_i`, a flat object over the affine scheme `U_i`. -/
 theorem exists_flatAffine_of_factor (x₁ : FlatFppf B S hS 𝒳) {w : 𝒳.val.val.obj}
-    (d : w ⟶ x₁.obj) (Ui : Scheme.{u}) [IsAffine Ui]
+    (d : w ⟶ x₁.obj) (Ui : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Ui]
     (fi : Ui ⟶ B.inclusion.obj (𝒳.val.val.p.obj x₁.obj).left) [AlgebraicGeometry.IsOpenImmersion fi]
     (gi : B.inclusion.obj (𝒳.val.val.p.obj w).left ⟶ Ui)
     (hgi : gi ≫ fi = B.inclusion.map (𝒳.val.val.p.map d).left) :
     ∃ x₀ : FlatFppf B S hS 𝒳,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
         Nonempty (w ⟶ x₀.obj) := by
   let p := 𝒳.val.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
   let UiB : B.Schemes := ⟨Ui, Scheme.size_lt_of_isOpenImmersion fi (p.obj x₁.obj).left.property⟩
   let fiB : UiB ⟶ (p.obj x₁.obj).left := ObjectProperty.homMk fi
   let Xobj : BigFppfOver B S hS := Over.mk (fiB ≫ (p.obj x₁.obj).hom)
@@ -752,11 +754,11 @@ theorem exists_flatAffine_of_factor (x₁ : FlatFppf B S hS 𝒳) {w : 𝒳.val.
   have hψmap : p.map ψ = eqToHom hdom ≫ xmap := by
     rw [IsHomLift.fac' p xmap ψ]
     simp
-  have hflat : Flat (B.inclusion.map (p.map ψ).left) := by
+  have hflat : AlgebraicGeometry.Flat (B.inclusion.map (p.map ψ).left) := by
     rw [hψmap, Over.comp_left, Functor.map_comp]
-    have : Flat (B.inclusion.map xmap.left) := inferInstanceAs (Flat fi)
-    have key : ∀ {A A' : Scheme.{u}} (e : A = A') {Z : Scheme.{u}} (f : A' ⟶ Z) [Flat f],
-        Flat (eqToHom e ≫ f) := by
+    have : AlgebraicGeometry.Flat (B.inclusion.map xmap.left) := inferInstanceAs (AlgebraicGeometry.Flat fi)
+    have key : ∀ {A A' : AlgebraicGeometry.Scheme.{u}} (e : A = A') {Z : AlgebraicGeometry.Scheme.{u}} (f : A' ⟶ Z) [AlgebraicGeometry.Flat f],
+        AlgebraicGeometry.Flat (eqToHom e ≫ f) := by
       intro A A' e Z f _
       subst e
       simpa
@@ -764,10 +766,10 @@ theorem exists_flatAffine_of_factor (x₁ : FlatFppf B S hS 𝒳) {w : 𝒳.val.
     exact key _ _
   let x₀ : FlatFppf B S hS 𝒳 :=
     ⟨x₁i, flatObject_of_flat B S hS 𝒳 ψ hflat x₁.property⟩
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀.obj)) := by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁i))
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀.obj)) := by
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁i))
     rw [hdom]
-    exact inferInstanceAs (IsAffine Ui)
+    exact inferInstanceAs (AlgebraicGeometry.IsAffine Ui)
   have hw : ObjectProperty.homMk (X := (p.obj w).left) (Y := UiB) gi ≫ fiB ≫ (p.obj x₁.obj).hom =
       (p.obj w).hom := by
     have h₂ : (ObjectProperty.homMk (X := (p.obj w).left) (Y := UiB) gi ≫ fiB :
@@ -787,9 +789,9 @@ it by affine opens. -/
 theorem generate_affine_flatAffine_mem_zariski (z : 𝒳.val.val.obj) (x₁ : FlatFppf B S hS 𝒳)
     (c : z ⟶ x₁.obj) :
     Sieve.generate (fun (z' : 𝒳.val.val.obj) (_ : z' ⟶ z) =>
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z')) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z')) ∧
         ∃ x₀ : FlatFppf B S hS 𝒳,
-          IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
             Nonempty (z' ⟶ x₀.obj)) ∈
       BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .zariski z := by
   classical
@@ -800,10 +802,10 @@ theorem generate_affine_flatAffine_mem_zariski (z : 𝒳.val.val.obj) (x₁ : Fl
   let 𝒰' : (B.inclusion.obj (p.obj z).left).OpenCover := 𝒰.pullback₁ m
   let O : (B.inclusion.obj (p.obj z).left).OpenCover.{u + 1} :=
     { I₀ := ULift.{u + 1} (Σ i : 𝒰'.I₀, (𝒰'.X i).affineOpenCover.I₀)
-      X := fun k => Spec ((𝒰'.X k.down.1).affineOpenCover.X k.down.2)
+      X := fun k => AlgebraicGeometry.Spec ((𝒰'.X k.down.1).affineOpenCover.X k.down.2)
       f := fun k => (𝒰'.X k.down.1).affineOpenCover.f k.down.2 ≫ 𝒰'.f k.down.1
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun x ↦ ?_, fun k ↦ ?_⟩
         · obtain ⟨y, hy⟩ := 𝒰'.covers x
           obtain ⟨y', hy'⟩ := (𝒰'.X (𝒰'.idx x)).affineOpenCover.covers y
@@ -816,17 +818,17 @@ theorem generate_affine_flatAffine_mem_zariski (z : 𝒳.val.val.obj) (x₁ : Fl
   refine (BigFppfOver.associatedTopology B S hS p .zariski).superset_covering ?_ hcov
   intro Z g hg
   obtain ⟨W, a, b, ⟨k⟩, rfl⟩ := hg
-  have hk : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj (y k))) ∧
+  have hk : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj (y k))) ∧
       ∃ x₀ : FlatFppf B S hS 𝒳,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
           Nonempty (y k ⟶ x₀.obj) := ⟨?_, ?_⟩
   · exact (Sieve.generate _).downward_closed (Sieve.le_generate _ _ (φ k) hk) a
   · obtain ⟨e, -⟩ := hφ k
-    have : IsAffine (O.X k) := inferInstanceAs (IsAffine (Spec _))
-    exact IsAffine.of_isIso e.hom
+    have : AlgebraicGeometry.IsAffine (O.X k) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+    exact AlgebraicGeometry.IsAffine.of_isIso e.hom
   · obtain ⟨e, he⟩ := hφ k
     let i := k.down.1
-    have : IsAffine (𝒰.X i) := inferInstanceAs (IsAffine (Spec _))
+    have : AlgebraicGeometry.IsAffine (𝒰.X i) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
     have := 𝒰.map_prop i
     refine exists_flatAffine_of_factor B S hS 𝒳 x₁ (φ k ≫ c) (𝒰.X i) (𝒰.f i)
       (e.hom ≫ (𝒰'.X i).affineOpenCover.f k.down.2 ≫ pullback.snd m (𝒰.f i)) ?_
@@ -852,12 +854,12 @@ theorem exists_flatAffine_sieve_mem (x' : AffineCategory B S hS 𝒳.val.val.p) 
         (BigAffineFppf.siteKindTopology B S hS .etale) x' ∧
       ∀ ⦃y : AffineCategory B S hS 𝒳.val.val.p⦄ (g : y ⟶ x'), T g →
         ∃ x₀ : FlatFppf B S hS 𝒳,
-          IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)) ∧
             Nonempty (y.obj ⟶ x₀.obj) := by
   let p := 𝒳.val.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
   let L : 𝒳.val.val.obj → Prop := fun z => ∃ x₀ : FlatFppf B S hS 𝒳,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀.obj)) ∧ Nonempty (z ⟶ x₀.obj)
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀.obj)) ∧ Nonempty (z ⟶ x₀.obj)
   let T : Sieve x' :=
     { arrows := fun y _ => L y.obj
       downward_closed := fun {_ _} _ hy h => by
@@ -922,10 +924,10 @@ theorem isIso_derivedSectionsBaseChange_quotient_iff_chart
   rw [isIso_derivedSectionsBaseChange_quotient_iff B S hS 𝒳 I a.left,
     isIso_derivedSectionsBaseChange_quotient_iff B S hS
       (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x₀)) _ ((Over.post 𝒳.val.val.p).map a)]
-  refine Functor.IsUniversalArrow.iff_of_iso
+  refine CategoryTheory.Functor.IsUniversalArrow.iff_of_iso
     (DerivedCategory.Q.mapIso (chartSectionsComplexIso B S hS 𝒳 x₀ I y)).symm
     (DerivedCategory.Q.mapIso (chartSectionsComplexIso B S hS 𝒳 x₀ I z)).symm ?_
-  refine Functor.map_comp_app_comp_map_map_eq DerivedCategory.Q DerivedCategory.Q
+  refine CategoryTheory.Functor.map_comp_app_comp_map_map_eq DerivedCategory.Q DerivedCategory.Q
     ((ModuleCat.restrictScalars.{u + 1}
       ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.left.op).hom).mapHomologicalComplex
         (ComplexShape.up ℤ))
@@ -995,16 +997,16 @@ theorem derivedCategoryB_flatQuasicoherentModulesSucc_derivedModuleSubsiteInvers
   have := isContinuous_subsiteFunctor_topology B S hS f hf
   have := isCocontinuous_subsiteFunctor_topology B S hS f hf
   have : PreservesFiniteLimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+    (Stacks.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
       (primedSiteFunctor B S hS f hf)
       (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).1
   have : PreservesFiniteColimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+    (Stacks.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
       (primedSiteFunctor B S hS f hf)
       (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).2
   intro n
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (((moduleSubsiteInverseImage B S hS f hf).mapDerivedCategoryHomologyIso n).app H).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (moduleSubsiteInverseImage B S hS f hf) n)).app H).symm
     (isQuasicoherentOnSite_moduleSubsiteInverseImage B S hS f hf _ (hH n))
 
 /-- **Stacks 0H15 along an arrow over a flat affine chart, from the case of an affine scheme.**
@@ -1016,7 +1018,7 @@ arrow of `(Aff/U)` under `(Sch/U)_fppf = 𝒳/x₀ → 𝒳` (Stacks 075C), deri
 are those over `𝒳`, and the restriction of `Lg_!H` to `(Sch/U)_fppf` is `L(g')_!(f')^*H`
 (Stacks 07AV). -/
 theorem isIso_derivedSectionsBaseChange_derivedModuleLowerShriekSucc_of_hom_flatAffine
-    (haff : ∀ (X : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
+    (haff : ∀ (X : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
       ∀ (H : DerivedCategory (SheafOfModules.{u + 1}
           (subsiteRingStructureSheaf B S hS (schemeStack.{u, w} B S hS X)))),
         DerivedCategoryB.derivedCategoryB
@@ -1026,10 +1028,10 @@ theorem isIso_derivedSectionsBaseChange_derivedModuleLowerShriekSucc_of_hom_flat
     (H : DerivedCategory (SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)))
     (hH : DerivedCategoryB.derivedCategoryB (flatQuasicoherentModulesSucc B S hS 𝒳) H)
     {z y : 𝒳.val.val.obj} (b : z ⟶ y)
-    (hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)))
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
+    (hz : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)))
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
     (x₀ : FlatFppf B S hS 𝒳)
-    (hx₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)))
+    (hx₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀.obj)))
     (g : y ⟶ x₀.obj) :
     IsIso (derivedSectionsBaseChange B S hS 𝒳 b
       ((derivedModuleLowerShriekSucc B S hS 𝒳).obj H)) := by
@@ -1059,7 +1061,7 @@ chart Stacks 07AV identifies the restriction of `Lg_!H` with `L(g')_!(f')^*H`
 (`isIso_derivedSectionsBaseChange_derivedModuleLowerShriekSucc_of_hom_flatAffine`). -/
 theorem hasAffineDerivedSectionsBaseChange_derivedModuleLowerShriekSucc_of_affine
     (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-    (haff : ∀ (X : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
+    (haff : ∀ (X : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
       ∀ (H : DerivedCategory (SheafOfModules.{u + 1}
           (subsiteRingStructureSheaf B S hS (schemeStack.{u, w} B S hS X)))),
         DerivedCategoryB.derivedCategoryB
@@ -1082,3 +1084,4 @@ end Transfer
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

@@ -68,9 +68,10 @@ No `@[stacks 02XD]` attribute: that tag stays on
 * [Stacks Project, Tag 02XD](https://stacks.math.columbia.edu/tag/02XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -184,3 +185,4 @@ end
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

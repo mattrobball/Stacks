@@ -64,7 +64,7 @@ Adams operation `ψ^{-1}` on `K_0(Vect(X))`, which is
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.VectorBundleKZero
+open _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
 open Stacks.FiniteLocallyFree
 open scoped TensorProduct
 
@@ -175,7 +175,7 @@ theorem ch_dualSheaf_eq_chowSeriesSignScale {D : TotalChernClassSeries C G sX R}
 /-- The Chern class map and the minus-one Adams operation: as homomorphisms, `c ∘ ψ^{-1}` is the
 sign-scaling of `c` on all of `K_0(Vect(X))`. -/
 theorem chernClassKGroupHom_dualAddHom {D : TotalChernClassSeries C G sX R}
-    (hdual : HasDualChernSignRule D) (α : VectorBundleKZero X) :
+    (hdual : HasDualChernSignRule D) (α : AlgebraicGeometry.VectorBundleKZero X) :
     chernClassKGroupHom D
         (dualAddHom (dualPreservesFiniteLocallyFree X) (dualShortExact X) α) =
       MonoidHom.toAdditive R.unitalSeriesSignScale (chernClassKGroupHom D α) := by
@@ -196,7 +196,7 @@ theorem chernClassKGroupHom_dualAddHom {D : TotalChernClassSeries C G sX R}
 /-- The Chern class of the minus-one Adams operation: `c(ψ^{-1}(α))` is the `(-1)^i`-scaling of
 `c(α)`, for every `α ∈ K_0(Vect(X))`. -/
 theorem chernClassKGroup_dualAddHom {D : TotalChernClassSeries C G sX R}
-    (hdual : HasDualChernSignRule D) (α : VectorBundleKZero X) :
+    (hdual : HasDualChernSignRule D) (α : AlgebraicGeometry.VectorBundleKZero X) :
     chernClassKGroup D
         (dualAddHom (dualPreservesFiniteLocallyFree X) (dualShortExact X) α) =
       chowSeriesSignScale (chernClassKGroup D α) :=
@@ -216,7 +216,7 @@ theorem chernCharacterKGroup_classOf {D : TotalChernClassSeries C G sX R}
 `A^i(X) ⊗ 𝐐` for every `α ∈ K_0(Vect(X))`. -/
 theorem chernCharacterKGroup_dualAddHom {D : TotalChernClassSeries C G sX R}
     (N : NewtonPowerSums C G sX R) (hsign : N.IsSignHomogeneous)
-    (hdual : HasDualChernSignRule D) (α : VectorBundleKZero X) (i : ℕ) :
+    (hdual : HasDualChernSignRule D) (α : AlgebraicGeometry.VectorBundleKZero X) (i : ℕ) :
     chernCharacterKGroup (D := D) N
         (dualAddHom (dualPreservesFiniteLocallyFree X) (dualShortExact X) α) i =
       ((-1 : ℤ) ^ i) • chernCharacterKGroup (D := D) N α i := by

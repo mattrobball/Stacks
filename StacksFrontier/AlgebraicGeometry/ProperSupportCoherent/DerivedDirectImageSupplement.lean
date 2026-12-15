@@ -45,8 +45,8 @@ is by `exists_isProper_rightDerivedPlus_iso` the vanishing of the higher direct 
 coherent module along a *proper* morphism `Z ⟶ S`, which is quasi-compact and quasi-separated
 over the quasi-compact base `S`, so [Stacks, Tag 01XJ] provides a uniform vanishing degree. -/
 @[ega "III 4.1.10" "more general"]
-theorem hasCoherentBoundedDirectImages_of_isProperOver_supp_unconditional [IsNoetherian S]
-    [LocallyOfFiniteType f] (M : X.Modules) (hM : M.IsCoherent)
+theorem hasCoherentBoundedDirectImages_of_isProperOver_supp_unconditional [AlgebraicGeometry.IsNoetherian S]
+    [LocallyOfFiniteType f] (M : X.Modules) (hM : (Root.SheafOfModules.IsCoherent M))
     (hsupp : IsProperOver f
       ⟨SheafOfModules.supp M, @SheafOfModules.isClosed_supp _ _ _ hM.isFiniteType⟩) :
     HasCoherentBoundedDirectImages f M := by
@@ -78,13 +78,13 @@ form of [Stacks, Tag 08DS] together with the uniform vanishing of [Stacks, Tag 0
   sga "6 III 2.2.1" "special case",
   sga "6 XIV 2.3" "special case"]
 theorem derivedCategoryBBounded_derivedPushforward_of_isProperOver_supp_unconditional
-    [IsNoetherian S] [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) := by
   have hLE' := hLE
   refine derivedCategoryBBounded_derivedPushforward_of_bounded f (b - a).toNat a E

@@ -48,7 +48,7 @@ presentation.**  For `f : X ⟶ S` locally of finite presentation and `x : X`, t
 `𝒪_{X, x}` is a localization of an `𝒪_{S, f x}`-algebra of finite presentation. -/
 theorem essentiallyOfFinitePresentation_stalkMap (f : X ⟶ S)
     [LocallyOfFinitePresentation f] (x : X) :
-    (f.stalkMap x).hom.EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (f.stalkMap x).hom) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=

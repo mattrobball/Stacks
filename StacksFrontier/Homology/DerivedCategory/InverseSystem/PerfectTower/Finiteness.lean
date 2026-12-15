@@ -20,7 +20,7 @@ universe u w v
 
 namespace Stacks.InverseSystem
 
-open CategoryTheory.FilteredDerived (finite_nonzero_degrees)
+open _root_.Stacks.CategoryTheory.FilteredDerived (finite_nonzero_degrees)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -131,12 +131,12 @@ end
 private lemma exists_perfect_derivedLimit {ℓ : ℕ} [Fact ℓ.Prime] (T : PerfectTower.{v} ℓ) :
     ∃ K : DerivedCategory (ModuleCat.{v} ℤ_[ℓ]),
       StacksDraft.Perfect.IsPerfect K ∧
-        Pretriangulated.IsDerivedLimit (restrictedTower T) K := by
+        CategoryTheory.Pretriangulated.IsDerivedLimit (restrictedTower T) K := by
   let : HasExactLimitsOfShape (Discrete ℕ) (ModuleCat.{v} ℤ_[ℓ]) :=
     moduleCat_hasExactLimitsOfShape_discrete ℤ_[ℓ] ℕ
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} ℤ_[ℓ])) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-  obtain ⟨K, p, δ, hK⟩ := Pretriangulated.exists_isDerivedLimit (restrictedTower T)
+  obtain ⟨K, p, δ, hK⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (restrictedTower T)
   refine ⟨K, ?_, p, δ, hK⟩
   apply (isPerfect_and_baseChange_isIso T K p δ ?_).1
   simp only [restrictedTower, Functor.ofOpSequence_map_homOfLE_succ] at hK
@@ -164,7 +164,7 @@ private lemma finite_limit_homology_of_perfect_derivedLimit
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     (F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{v} R))
     (K : DerivedCategory (ModuleCat.{v} R))
-    (hperf : StacksDraft.Perfect.IsPerfect K) (hK : Pretriangulated.IsDerivedLimit F K)
+    (hperf : StacksDraft.Perfect.IsPerfect K) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K)
     (i : ℤ) :
     Module.Finite R (↑(limit (F ⋙ DerivedCategory.homologyFunctor (ModuleCat.{v} R) i) :
       ModuleCat.{v} R)) := by

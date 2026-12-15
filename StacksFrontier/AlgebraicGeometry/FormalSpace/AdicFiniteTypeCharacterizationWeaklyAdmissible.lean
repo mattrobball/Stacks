@@ -41,15 +41,17 @@ asks the same of every presenting topological ring.
 * [Stacks Project, Tag 0GC0](https://stacks.math.columbia.edu/tag/0GC0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart-type input on weakly admissible presentations -/
 
@@ -195,3 +197,4 @@ theorem hasPropertyAfterSourceCover_adicStar_iff_of_isWeaklyAdmissible
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

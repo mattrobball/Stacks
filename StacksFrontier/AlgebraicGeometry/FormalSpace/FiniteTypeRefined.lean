@@ -18,15 +18,17 @@ Results on finite type morphisms of formal algebraic spaces that complement
 locally of finite type.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of finite type is locally of finite type: the condition of Stacks 03XF on each
 base change along a scheme-valued point of the target is a conjunction whose first half is the
@@ -39,3 +41,4 @@ theorem IsFiniteType.isLocallyOfFiniteType {X Y : FppfSheaf B S hS} {f : X ⟶ Y
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

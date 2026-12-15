@@ -36,14 +36,16 @@ quasi-coherent graded ideal of Situation 0849.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
 section Cover
 
@@ -99,18 +101,18 @@ theorem exists_mem_range_atlasOpenChartHom
         y ∈ Set.range ((BigFppfOver.toScheme s.site s.base s.containsBase).map
           ((SmallEtale.toOver s.site s.base s.containsBase s.space.obj).map
             (atlasOpenChartHom s Px hf hrep V O.val))) := by
-  have hs : Surjective ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+  have hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme s.site s.base s.containsBase).map
       (hrep.snd V.obj.hom)) := Px.surjective.property_snd V.obj.hom
   obtain ⟨z, rfl⟩ := hs.surj y
   obtain ⟨W, hW⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    ((iSup_affineOpens_eq_top (chartScheme (idEtaleChart s.site s.base s.containsBase Px.U))).ge
+    ((AlgebraicGeometry.iSup_affineOpens_eq_top (chartScheme (idEtaleChart s.site s.base s.containsBase Px.U))).ge
       (show (chartSchemeMap (atlasChartToId s Px hrep V)) z ∈ ⊤ from trivial))
-  obtain ⟨O, hO, hzO, hOW⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨O, hO, hzO, hOW⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show z ∈ chartSchemeMap (atlasChartToId s Px hrep V) ⁻¹ᵁ W.val from hW)
-  obtain ⟨z', hz'⟩ := (Scheme.Opens.range_ι O).ge hzO
+  obtain ⟨z', hz'⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι O).ge hzO
   refine ⟨W, ⟨O, show O ∈ _ from hO⟩, hOW, z', ?_⟩
   rw [toScheme_map_atlasOpenChartHom s Px hf hrep V O]
-  exact (Scheme.Hom.comp_apply _ _ _).trans (congrArg _ hz')
+  exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans (congrArg _ hz')
 
 /-- **Every étale chart of `X` is covered by affine charts mapping to affine charts of the
 atlas**: a sieve on an étale chart `V` of `X` which contains the charts `O ⟶ V ×_X U ⟶ V` cut out
@@ -191,9 +193,9 @@ theorem psiKernelPiece_mul_mem_right_atlasOpenChart
           ((smallBaseChange s.site s.base s.containsBase
             (pointHom (X := s.space) Px.toSpace) hrep).obj V) O.val))) := by
   have := RelativeProjSituation.quasiCompact_relativeProj_toBase hπ Px.U Px.toSpace
-  have hC : IsAffine (chartScheme (s.etalePointChart Px.toSpace hf W.val)) :=
+  have hC : AlgebraicGeometry.IsAffine (chartScheme (s.etalePointChart Px.toSpace hf W.val)) :=
     RelativeProjSituation.isAffine_etalePointChart s Px.toSpace hf W.property
-  have hO : IsAffine (chartScheme ((smallEtalePostcomp s.site s.base s.containsBase
+  have hO : AlgebraicGeometry.IsAffine (chartScheme ((smallEtalePostcomp s.site s.base s.containsBase
       (pointHom (X := s.space) Px.toSpace) hf).obj
         (openChart s.site s.base s.containsBase (yoneda.obj Px.U)
           ((smallBaseChange s.site s.base s.containsBase
@@ -324,3 +326,4 @@ end Ideal
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

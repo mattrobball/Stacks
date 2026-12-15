@@ -47,14 +47,14 @@ height of `p` there is the supremum of the lengths of the chains of primes from 
 add_to_stacks 027O "relative_height" IsLocalization.AtPrime.ringKrullDim_eq_height
 add_to_ega "0 16.1.3" "dim(A_p) = ht(p)" IsLocalization.AtPrime.ringKrullDim_eq_height
 add_to_ega "0 16.3.1" "more general" IsLocalization.AtPrime.ringKrullDim_eq_height
-add_to_stacks 027O "space_catenary" TopologicalSpace.IsTopologicallyCatenary
+add_to_stacks 027O "space_catenary" Stacks.TopologicalSpace.IsTopologicallyCatenary
 
 namespace Ideal
 
 /-- For `q ≤ p` with `p` prime, the Krull dimension of `Aₚ/qAₚ` is the height of the prime
 ideal `p/q` of `A/q`. -/
 @[stacks 027O "relative_height", ega "0 16.1.3" "(16.1.3.2)", ega "0 16.3.1" "more general"]
-theorem ringKrullDim_quotient_localization_eq_height_map
+theorem _root_.Stacks.Ideal.ringKrullDim_quotient_localization_eq_height_map
     {A : Type*} [CommRing A] (q p : Ideal A) [p.IsPrime] (hqp : q ≤ p) :
     ringKrullDim
         (Localization.AtPrime p ⧸ q.map (algebraMap A (Localization.AtPrime p))) =
@@ -70,7 +70,7 @@ theorem ringKrullDim_quotient_localization_eq_height_map
     rw [Ideal.algebraMapSubmonoid_primeCompl_of_liesOver_surjective pbar p
       Ideal.Quotient.mk_surjective]
     infer_instance
-  rw [← ringKrullDim_eq_of_ringEquiv (IsLocalization.quotientEquiv p.primeCompl q
+  rw [← ringKrullDim_eq_of_ringEquiv (Stacks.IsLocalization.quotientEquiv p.primeCompl q
     (Localization.AtPrime p) (Localization.AtPrime pbar)).toRingEquiv]
   simpa [pbar] using
     (IsLocalization.AtPrime.ringKrullDim_eq_height pbar (Localization.AtPrime pbar))
@@ -223,7 +223,7 @@ open Order
 
 /-- For primes `q ≤ p` of `A`, the height of `p/q` in `A/q` is the height of `p` in the order
 `Set.Ici q` of primes containing `q`. -/
-theorem height_map_mk_eq_height_Ici {A : Type*} [CommRing A] {q p : PrimeSpectrum A}
+theorem _root_.Stacks.Ideal.height_map_mk_eq_height_Ici {A : Type*} [CommRing A] {q p : PrimeSpectrum A}
     (h : q ≤ p) :
     (p.asIdeal.map (Ideal.Quotient.mk q.asIdeal)).height = Order.height (⟨p, h⟩ : Set.Ici q) := by
   let e : PrimeSpectrum (A ⧸ q.asIdeal) ≃o Set.Ici q :=
@@ -242,7 +242,7 @@ and the height of `p₂/p₁` in `A/p₁`. The source defines this for Noetheria
 is stated here for any commutative ring, and for Noetherian rings it agrees with the chain
 condition `Ring.IsCatenary` (`Ring.isHeightCatenary_iff_isCatenary`). -/
 @[stacks 027O "ring_catenary"]
-def IsHeightCatenary (A : Type*) [CommRing A] : Prop :=
+def _root_.Stacks.Ring.IsHeightCatenary (A : Type*) [CommRing A] : Prop :=
   ∀ p₁ p₂ p₃ : Ideal A, p₁.IsPrime → p₂.IsPrime → p₃.IsPrime → p₁ ≤ p₂ → p₂ ≤ p₃ →
     (p₃.map (Ideal.Quotient.mk p₁)).height =
       (p₃.map (Ideal.Quotient.mk p₂)).height + (p₂.map (Ideal.Quotient.mk p₁)).height
@@ -252,8 +252,8 @@ open Order in
 by chains of primes: chains between two primes are bounded and all saturated ones have the same
 length. -/
 @[stacks 0CT5]
-theorem isHeightCatenary_iff_isCatenary (A : Type*) [CommRing A] [IsNoetherianRing A] :
-    IsHeightCatenary A ↔ IsCatenary A := by
+theorem _root_.Stacks.Ring.isHeightCatenary_iff_isCatenary (A : Type*) [CommRing A] [IsNoetherianRing A] :
+    Stacks.Ring.IsHeightCatenary A ↔ Stacks.Ring.IsCatenary A := by
   have hfin : ∀ (q p : PrimeSpectrum A) (h : q ≤ p), height (⟨p, h⟩ : Set.Ici q) ≠ ⊤ := by
     intro q p h
     have h₁ := height_le_height_apply_of_strictMono _ (Subtype.val_strictMono _)
@@ -262,12 +262,12 @@ theorem isHeightCatenary_iff_isCatenary (A : Type*) [CommRing A] [IsNoetherianRi
       rw [← PrimeSpectrum.height_eq_orderHeight]
       exact Ideal.height_ne_top_of_isPrime
     exact ne_top_of_le_ne_top h₂ h₁
-  rw [IsCatenary, ← Stacks.Exercises.Catenary.height_Ici_add_iff hfin]
+  rw [Stacks.Ring.IsCatenary, ← Stacks.Exercises.Catenary.height_Ici_add_iff hfin]
   constructor
   · intro hA p₁ p₂ p₃ h₁₂ h₂₃
     have := hA _ _ _ p₁.isPrime p₂.isPrime p₃.isPrime h₁₂ h₂₃
-    rwa [Ideal.height_map_mk_eq_height_Ici (h₁₂.trans h₂₃), Ideal.height_map_mk_eq_height_Ici h₂₃,
-      Ideal.height_map_mk_eq_height_Ici h₁₂] at this
+    rwa [Stacks.Ideal.height_map_mk_eq_height_Ici (h₁₂.trans h₂₃), Stacks.Ideal.height_map_mk_eq_height_Ici h₂₃,
+      Stacks.Ideal.height_map_mk_eq_height_Ici h₁₂] at this
   · intro hA p₁ p₂ p₃ hp₁ hp₂ hp₃ h₁₂ h₂₃
     let P₁ : PrimeSpectrum A := ⟨p₁, hp₁⟩
     let P₂ : PrimeSpectrum A := ⟨p₂, hp₂⟩
@@ -275,8 +275,8 @@ theorem isHeightCatenary_iff_isCatenary (A : Type*) [CommRing A] [IsNoetherianRi
     have H₁₂ : P₁ ≤ P₂ := h₁₂
     have H₂₃ : P₂ ≤ P₃ := h₂₃
     have := hA P₁ P₂ P₃ H₁₂ H₂₃
-    rw [← Ideal.height_map_mk_eq_height_Ici (H₁₂.trans H₂₃),
-      ← Ideal.height_map_mk_eq_height_Ici H₂₃, ← Ideal.height_map_mk_eq_height_Ici H₁₂] at this
+    rw [← Stacks.Ideal.height_map_mk_eq_height_Ici (H₁₂.trans H₂₃),
+      ← Stacks.Ideal.height_map_mk_eq_height_Ici H₂₃, ← Stacks.Ideal.height_map_mk_eq_height_Ici H₁₂] at this
     exact this
 
 end Ring

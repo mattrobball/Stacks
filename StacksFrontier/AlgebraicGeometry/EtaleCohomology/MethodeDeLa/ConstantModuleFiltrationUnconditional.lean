@@ -70,12 +70,12 @@ private def overPullbackEtaleModuleRestrictionIso {Λ : Type v} [CommRing Λ] {Y
     (f : Y ⟶ S) [Etale f] (C : Y.Etale)
     {F : Sheaf (smallEtaleTopology S) (ModuleCat.{max (u + 1) v} Λ)}
     {M : ModuleCat.{max (u + 1) v} Λ}
-    (e : (constantSheaf ((smallEtaleTopology S).over ((Scheme.Etale.smallEtaleCompose f).obj C))
+    (e : (constantSheaf ((smallEtaleTopology S).over ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj C))
         (ModuleCat.{max (u + 1) v} Λ)).obj M ≅
-      ((smallEtaleTopology S).overPullback _ ((Scheme.Etale.smallEtaleCompose f).obj C)).obj F) :
+      ((smallEtaleTopology S).overPullback _ ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj C)).obj F) :
     (constantSheaf ((smallEtaleTopology Y).over C) (ModuleCat.{max (u + 1) v} Λ)).obj M ≅
       ((smallEtaleTopology Y).overPullback _ C).obj ((etaleModuleRestriction.{u, v} Λ f).obj F) :=
-  let D := (Scheme.Etale.smallEtaleCompose f).obj C
+  let D := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj C
   let EqC :=
     _root_.Stacks.ConstantSheaf.smallEtaleOverSheafEquivalence C (ModuleCat.{max (u + 1) v} Λ)
   let EqD :=
@@ -86,7 +86,7 @@ private def overPullbackEtaleModuleRestrictionIso {Λ : Type v} [CommRing Λ] {Y
     (fullyFaithfulSheafToPresheaf _ _).preimageIso (Functor.isoWhiskerRight (NatIso.op
       (NatIso.ofComponents
         (F := _root_.Stacks.ConstantSheaf.smallEtaleOverInverse C ⋙ Over.forget C ⋙
-          Scheme.Etale.smallEtaleCompose f)
+          AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f)
         (G := _root_.Stacks.ConstantSheaf.smallEtaleOverInverse D ⋙ Over.forget D)
         (fun V ↦ MorphismProperty.Over.isoMk (Iso.refl V.left) (by
           change 𝟙 _ ≫ (V.hom ≫ C.hom ≫ f) = (V.hom ≫ C.hom) ≫ f
@@ -105,7 +105,7 @@ private def overPullbackEtaleModuleRestrictionIso {Λ : Type v} [CommRing Λ] {Y
 section DescentFiltration
 
 variable {Λ : Type v} [CommRing Λ] {Y : Scheme.{u}} {H : Type u} [Group H]
-  (G : EtaleGaloisCovering Y H) {N : Type (max (u + 1) v)} [AddCommGroup N] [Module Λ N]
+  (G : AlgebraicGeometry.EtaleGaloisCovering Y H) {N : Type (max (u + 1) v)} [AddCommGroup N] [Module Λ N]
   (ρ : Representation Λ H N) {B : Sheaf (smallEtaleTopology Y) (ModuleCat.{max (u + 1) v} Λ)}
   (Ψ : G.descentSheaf Λ N ρ ≅ B)
 
@@ -241,8 +241,8 @@ same proof through a `FiniteModuleMonodromyDictionary`. -/
 @[stacks 0GJ0]
 theorem exists_primeToEll_finiteEtale_finiteModuleFiltration_general {ℓ n : ℕ} (hℓ : ℓ.Prime)
     (_hn : 1 ≤ n) {Λ : Type v} [CommRing Λ] [IsNoetherianRing Λ]
-    {S : Scheme.{u}} [IrreducibleSpace S] (hS : IsGeometricallyUnibranch S)
-    (s : GeometricPoint S)
+    {S : Scheme.{u}} [IrreducibleSpace S] (hS : AlgebraicGeometry.IsGeometricallyUnibranch S)
+    (s : AlgebraicGeometry.GeometricPoint S)
     (F : Sheaf (smallEtaleTopology S) (ModuleCat.{max (u + 1) v} Λ))
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (smallEtaleTopology S) F)
     (hann : ∀ (U : S.Etale) (x : F.obj.obj (Opposite.op U)), (ℓ ^ n) • x = 0) :
@@ -258,18 +258,18 @@ theorem exists_primeToEll_finiteEtale_finiteModuleFiltration_general {ℓ n : �
   have : Fact ℓ.Prime := ⟨hℓ⟩
   obtain ⟨P⟩ : Nonempty (Sylow ℓ (Aut A.obj)) := inferInstance
   let H : Subgroup (Aut A.obj) := P
-  let T := PreGaloisCategory.subgroupQuotient A.obj H
+  let T := CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H
   let G := A.subgroupQuotientCovering hS H
   have : Etale T.hom := T.prop.2
   -- the restriction of `F` to `T` is constant on `A`
   let C := G.cover
   have : ConnectedSpace G.cover.left := A.connectedSpace
-  let φA : (Scheme.Etale.smallEtaleCompose T.hom).obj C ≅
-      (PointedGaloisCover.toEtale s).obj A :=
+  let φA : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose T.hom).obj C ≅
+      (AlgebraicGeometry.PointedGaloisCover.toEtale s).obj A :=
     MorphismProperty.Over.isoMk (Iso.refl _) (by
-      change 𝟙 _ ≫ A.obj.hom = (PreGaloisCategory.subgroupQuotientι A.obj H).left ≫ T.hom
+      change 𝟙 _ ≫ A.obj.hom = (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left ≫ T.hom
       rw [Category.id_comp]
-      exact (MorphismProperty.Over.w (PreGaloisCategory.subgroupQuotientι A.obj H)).symm)
+      exact (MorphismProperty.Over.w (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H)).symm)
   let eT := overPullbackEtaleModuleRestrictionIso T.hom C
     (Stacks.ConstantSheaf.Localization.overPullbackIsoOfMap (smallEtaleTopology S)
       (ModuleCat.{max (u + 1) v} Λ) φA.hom F M e)
@@ -282,12 +282,12 @@ theorem exists_primeToEll_finiteEtale_finiteModuleFiltration_general {ℓ n : �
     χ.symm ≪≫ ((etaleModuleInverseImageRestrictionIso.{u, v} Λ T.hom).app F).symm
   have : Module.Finite Λ N := Module.Finite.equiv
     ((e.sectionsEquiv hS).trans (F.obj.mapIso φA.op).toLinearEquiv)
-  refine ⟨T.left, T.hom, Nat.card ((finiteEtaleFiberFunctor s).obj T), T.prop.1, T.prop.2,
-    isFiniteLocallyFreeOfRank_natCard_finiteEtaleFiber s T, ?_,
+  refine ⟨T.left, T.hom, Nat.card ((AlgebraicGeometry.finiteEtaleFiberFunctor s).obj T), T.prop.1, T.prop.2,
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_natCard_finiteEtaleFiber s T, ?_,
     exists_relSeries_constantFiniteModuleStep_descentSheaf G ρ Ψ ℓ n hℓ P.isPGroup
       fun x ↦ hann _ x⟩
-  have hdeg : Nat.card ((finiteEtaleFiberFunctor s).obj T) = H.index :=
-    PreGaloisCategory.natCard_fiber_subgroupQuotient A.obj H (finiteEtaleFiberFintypeFunctor S s)
+  have hdeg : Nat.card ((AlgebraicGeometry.finiteEtaleFiberFunctor s).obj T) = H.index :=
+    CategoryTheory.PreGaloisCategory.natCard_fiber_subgroupQuotient A.obj H (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S s)
   rw [hdeg]
   exact P.not_dvd_index
 

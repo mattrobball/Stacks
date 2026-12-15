@@ -22,9 +22,11 @@ The algebra map of symmetric algebras induced by a surjective linear map is surj
   splitting and the functional.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable {R : Type*} [CommRing R] {F N : Type*} [AddCommGroup F] [Module R F] [AddCommGroup N]
   [Module R N]
@@ -61,3 +63,4 @@ theorem exists_apply_eq_one_of_splitLine {ι : Type*} (π : F →ₗ[R] N)
 end SymmetricAlgebra
 
 end
+end Stacks

@@ -29,21 +29,23 @@ modules of Tag 0BVB.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open Stacks.Discriminant Stacks.TateMap
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} (hf : IsQuasiFiniteSyntomic f)
-  (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f') [IsLocallyNoetherian X]
-  [IsLocallyNoetherian X']
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} (hf : IsQuasiFiniteSyntomic f)
+  (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f') [AlgebraicGeometry.IsLocallyNoetherian X]
+  [AlgebraicGeometry.IsLocallyNoetherian X']
 
 /-- A chosen finite-open factorization of the chart `Γ(U) → Γ(V)` of a locally quasi-finite
 syntomic morphism. -/
-def omegaFactorization {X Y : Scheme.{u}} [IsLocallyNoetherian X] {f : Y ⟶ X}
+def omegaFactorization {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {f : Y ⟶ X}
     (hf : IsQuasiFiniteSyntomic f) (U : X.affineOpens) (V : Y.affineOpens)
     (hVU : V.val ≤ f ⁻¹ᵁ U.val) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
@@ -54,7 +56,7 @@ def omegaFactorization {X Y : Scheme.{u}} [IsLocallyNoetherian X] {f : Y ⟶ X}
 
 /-- The chart comparison on a chart of the square. -/
 abbrev OpenBaseChangeSquare.Chart.omegaEquiv {sq : OpenBaseChangeSquare f f'} (k : sq.Chart) :
-    Γ((Scheme.Modules.pullback sq.cover).obj (omega f hf), k.V'.val) ≃ₗ[Γ(Y', k.V'.val)]
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf), k.V'.val) ≃ₗ[Γ(Y', k.V'.val)]
       Γ(omega f' hf', k.V'.val) :=
   omegaChartPullbackEquiv hf hf' sq k.U k.V k.U' k.V' k.hVU k.hU'U k.hV'U' k.hV'V k.D
     (omegaFactorization hf k.U k.V k.hVU) (omegaFactorization hf' k.U' k.V' k.hV'U')
@@ -62,8 +64,8 @@ abbrev OpenBaseChangeSquare.Chart.omegaEquiv {sq : OpenBaseChangeSquare f f'} (k
 /-- The isomorphism `b^* ω_{Y/X} ≅ ω_{Y'/X'}` exists, with the chart comparisons as its sections
 over the charts. -/
 theorem exists_omegaPullbackIso :
-    ∃ c : (Scheme.Modules.pullback sq.cover).obj (omega f hf) ≅ omega f' hf',
-      ∀ (k : sq.Chart) (s : Γ((Scheme.Modules.pullback sq.cover).obj (omega f hf), k.V'.val)),
+    ∃ c : (AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf) ≅ omega f' hf',
+      ∀ (k : sq.Chart) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf), k.V'.val)),
         c.hom.app k.V'.val s = k.omegaEquiv hf hf' s :=
   sq.exists_iso_of_chart (fun k ↦ k.omegaEquiv hf hf')
     fun k m a b a' b' ha hb ha' hb' hle s ↦
@@ -74,7 +76,7 @@ theorem exists_omegaPullbackIso :
 /-- **The pullback of `ω_{Y/X}` along a morphism `b/a : Y'/X' → Y/X` of the category of Section
 0FKB is `ω_{Y'/X'}`**: on charts on which the square is a chart base change, it is the base change
 of the affine dualizing modules. -/
-def omegaPullbackIso : (Scheme.Modules.pullback sq.cover).obj (omega f hf) ≅ omega f' hf' :=
+def omegaPullbackIso : (AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf) ≅ omega f' hf' :=
   (exists_omegaPullbackIso hf hf' sq).choose
 
 /-- **The pullback comparison of `ω` on a chart base change**: the affine dualizing module image of
@@ -91,9 +93,9 @@ theorem omegaPullbackIso_pullbackSection (U : X.affineOpens) (V : Y.affineOpens)
     letI : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
     letI : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-    haveI : Flat f := AlgebraicGeometry.flat hf.2
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
+    haveI : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
     haveI : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
       RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hVU)
     ∀ (D : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
@@ -113,9 +115,9 @@ theorem omegaPullbackIso_pullbackSection (U : X.affineOpens) (V : Y.affineOpens)
   let : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
   let : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
   let : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-  have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-  have : Flat f := AlgebraicGeometry.flat hf.2
+  have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
   have : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
     RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hVU)
   set F₀ := omegaFactorization hf U V hVU
@@ -130,3 +132,4 @@ theorem omegaPullbackIso_pullbackSection (U : X.affineOpens) (V : Y.affineOpens)
     (omegaData f hf).localEquiv_natural U V hVU F F₀, omegaBaseChange_one_tmul_natural_left]
 
 end AlgebraicGeometry.TateMap
+end Stacks

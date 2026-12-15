@@ -68,22 +68,25 @@ same declaration.
 * [The Stacks Project, Lemma 20.46.11 (08KS)](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v₁ v₂ u₁ u₂ u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- Sheaf-level `m`-pseudo-coherence of an object of the derived category of `𝒪_X`-modules only
 depends on its isomorphism class, since it asks for an `m`-pseudo-coherent complex isomorphic to
 it. -/
-public theorem IsPseudoCoherentFrom.of_iso {X : RingedSpace.{u, u}}
+public theorem IsPseudoCoherentFrom.of_iso {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X)]
     {E E' : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X)} {m : ℤ}
     (h : IsPseudoCoherentFrom E m) (e : E ≅ E') : IsPseudoCoherentFrom E' m := by
@@ -92,7 +95,7 @@ public theorem IsPseudoCoherentFrom.of_iso {X : RingedSpace.{u, u}}
 
 /-- Sheaf-level pseudo-coherence of an object of the derived category of `𝒪_X`-modules only
 depends on its isomorphism class. -/
-public theorem IsPseudoCoherent.of_iso {X : RingedSpace.{u, u}}
+public theorem IsPseudoCoherent.of_iso {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X)]
     {E E' : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X)}
     (h : IsPseudoCoherent E) (e : E ≅ E') : IsPseudoCoherent E' := by
@@ -102,18 +105,19 @@ public theorem IsPseudoCoherent.of_iso {X : RingedSpace.{u, u}}
 end RingedSpace
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Pushforward of sheaves of modules along a closed immersion of schemes is right exact. This
 restates `Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward_of_isClosedImmersion`
 at the scheme-level spelling of the functor, so that instance search finds it for
 `AlgebraicGeometry.Scheme.Modules.pushforward`. -/
-public instance preservesFiniteColimits_pushforward_of_isClosedImmersion {X Y : Scheme.{u}}
-    (i : X ⟶ Y) [IsClosedImmersion i] : PreservesFiniteColimits (pushforward i) :=
+public instance preservesFiniteColimits_pushforward_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i) :=
   Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward_of_isClosedImmersion i
 
 /-- The local condition of Stacks 09UI only depends on the isomorphism class of the object of the
 derived category, since it asks for a complex isomorphic to it. -/
-public theorem IsPseudoCoherentFromAfterPushforward.of_iso {X Y : Scheme.{u}} (i : X ⟶ Y)
+public theorem IsPseudoCoherentFromAfterPushforward.of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
     {E E' : DerivedCategory X.Modules} {m : ℤ} (h : IsPseudoCoherentFromAfterPushforward i E m)
     (e : E ≅ E') : IsPseudoCoherentFromAfterPushforward i E' m := by
   obtain ⟨K, ⟨g⟩, c, hc, hpc⟩ := h
@@ -122,10 +126,10 @@ public theorem IsPseudoCoherentFromAfterPushforward.of_iso {X Y : Scheme.{u}} (i
 /-- Pushforward along a closed immersion preserves homology, so the functor
 `K ↦ Q(i_*K)` from cochain complexes of `𝒪_X`-modules to the derived category of
 `𝒪_Y`-modules inverts the quasi-isomorphisms. -/
-public theorem quasiIso_isInvertedBy_pushforward {X Y : Scheme.{u}} (i : X ⟶ Y)
-    [IsClosedImmersion i] :
+public theorem quasiIso_isInvertedBy_pushforward {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] :
     (HomologicalComplex.quasiIso X.Modules (ComplexShape.up ℤ)).IsInvertedBy
-      ((pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) := by
   intro K L f hf
   have : QuasiIso f := hf
   dsimp only [Functor.comp_map]
@@ -140,37 +144,38 @@ of `E` — which is `i_*E` for the functor induced on derived categories by the 
 So for a closed immersion neither the representing complex nor the value cocone that the local
 condition carries is a real choice: the right derived functor of `K ↦ Q(i_*K)` is everywhere
 defined, and computed by `i_*` itself. -/
-public theorem isPseudoCoherentFromAfterPushforward_iff {X Y : Scheme.{u}} (i : X ⟶ Y)
-    [IsClosedImmersion i] (E : DerivedCategory X.Modules) (m : ℤ) :
+public theorem isPseudoCoherentFromAfterPushforward_iff {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward i E m ↔
       RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace)
-        ((pushforward i).mapDerivedCategory.obj E) m := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m := by
   have hW := quasiIso_isInvertedBy_pushforward i
   constructor
   · rintro ⟨K, ⟨e⟩, c, hc, hpc⟩
-    have iso : c.pt ≅ (pushforward i).mapDerivedCategory.obj E :=
-      hc.isoObjOfInverts hW ≪≫ ((pushforward i).mapDerivedCategoryFactors.app K).symm ≪≫
-        (pushforward i).mapDerivedCategory.mapIso e
+    have iso : c.pt ≅ (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E :=
+      hc.isoObjOfInverts hW ≪≫ ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategoryFactors.app K).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapIso e
     exact hpc.of_iso iso
   · intro h
-    have iso : (pushforward i).mapDerivedCategory.obj E ≅
-        ((pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q).obj
+    have iso : (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q).obj
           (DerivedCategory.Q.objPreimage E) :=
-      (pushforward i).mapDerivedCategory.mapIso
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapIso
           (DerivedCategory.Q.objObjPreimageIso E).symm ≪≫
-        (pushforward i).mapDerivedCategoryFactors.app _
+        (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategoryFactors.app _
     exact ⟨DerivedCategory.Q.objPreimage E, ⟨DerivedCategory.Q.objObjPreimageIso E⟩,
-      Functor.valueCoconeOfInverts _ _ hW _,
-      Functor.isRightDerivedValueAt_valueCoconeOfInverts _ _ hW _, h.of_iso iso⟩
+      CategoryTheory.Functor.valueCoconeOfInverts _ _ hW _,
+      CategoryTheory.Functor.isRightDerivedValueAt_valueCoconeOfInverts _ _ hW _, h.of_iso iso⟩
 
 end Scheme.Modules
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- Relative `m`-pseudo-coherence of an object of the derived category of `𝒪_X`-modules only
 depends on its isomorphism class. -/
-public theorem IsPseudoCoherentFrom.of_iso {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] {E E' : DerivedCategory X.Modules} {m : ℤ}
+public theorem IsPseudoCoherentFrom.of_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {E E' : DerivedCategory X.Modules} {m : ℤ}
     (h : IsPseudoCoherentFrom f E m) (e : E ≅ E') : IsPseudoCoherentFrom f E' m := by
   obtain ⟨ι, V, hV, hU⟩ := h
   refine ⟨ι, V, hV, fun j => ?_⟩
@@ -178,12 +183,12 @@ public theorem IsPseudoCoherentFrom.of_iso {X S : Scheme.{u}} (f : X ⟶ S)
   refine ⟨κ, U, hUcover, fun k => ?_⟩
   obtain ⟨hle, n, g, hg, hcomm, hpc⟩ := hUloc k
   exact ⟨hle, n, g, hg, hcomm,
-    hpc.of_iso g ((Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.mapIso e)⟩
+    hpc.of_iso g ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.mapIso e)⟩
 
 /-- Relative pseudo-coherence of an object of the derived category of `𝒪_X`-modules only depends
 on its isomorphism class. -/
-public theorem IsPseudoCoherent.of_iso {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] {E E' : DerivedCategory X.Modules}
+public theorem IsPseudoCoherent.of_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {E E' : DerivedCategory X.Modules}
     (h : IsPseudoCoherent f E) (e : E ≅ E') : IsPseudoCoherent f E' :=
   fun m => (h m).of_iso f e
 
@@ -192,3 +197,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,25 +61,27 @@ read at a family of spectra of residue fields.
 * [Stacks Project, Tag 035N](https://stacks.math.columbia.edu/tag/035N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Cardinal
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **A scheme with locally finitely many irreducible components has at most `size X` generic
 points.** Each generic point lies in an affine open, the affine opens number at most `size X`,
 and an affine open is quasi-compact so only finitely many generic points lie in it. -/
-theorem mk_genericPoints_le_size (X : Scheme.{u})
+theorem mk_genericPoints_le_size (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    #(genericPoints X) ≤ X.size := by
+    #(genericPoints X) ≤ (size X) := by
   classical
   have hcov : ∀ η : genericPoints X, ∃ V : X.affineOpens, η.val ∈ V.val := by
     intro η
     obtain ⟨V, hVaff, hyV, -⟩ :=
-      (Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens X))
+      (Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.Scheme.isBasis_affineOpens X))
         (show η.val ∈ (⊤ : X.Opens) from trivial)
     exact ⟨⟨V, hVaff⟩, hyV⟩
   have hinj : Function.Injective
@@ -98,35 +100,36 @@ theorem mk_genericPoints_le_size (X : Scheme.{u})
         (Scheme.genericPointsInOpenEquiv X V.val).injective
     exact Cardinal.mk_le_aleph0
   · rw [Cardinal.sum_const']
-    exact Cardinal.mul_le_of_le X.aleph0_le_size X.mk_affineOpens_le_size X.aleph0_le_size
+    exact Cardinal.mul_le_of_le (aleph0_le_size X) (mk_affineOpens_le_size X) (aleph0_le_size X)
 
 /-- **The scheme of generic-point residue fields has size at most that of `X`.** It is a
 coproduct indexed by the generic points, which number at most `size X`, of spectra of residue
 fields, which are quotients of stalks and so have cardinality at most `size X`. -/
-theorem size_genericPointResidueSpectrum_le (X : Scheme.{u})
+theorem size_genericPointResidueSpectrum_le (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    (genericPointResidueSpectrum X).size ≤ X.size := by
-  refine schemeSize_coproduct_le _ X.size X.aleph0_le_size
-    (X.mk_genericPoints_le_size hX) fun η => ?_
+    (size (genericPointResidueSpectrum X)) ≤ (size X) := by
+  refine schemeSize_coproduct_le _ (size X) (aleph0_le_size X)
+    ((Scheme.mk_genericPoints_le_size X hX)) fun η => ?_
   rw [Scheme.size_of_isAffine]
-  refine max_le X.aleph0_le_size ?_
+  refine max_le (aleph0_le_size X) ?_
   refine le_trans (le_of_eq (Cardinal.mk_congr
-    (Scheme.ΓSpecIso (.of (X.residueField η.val))).commRingCatIsoToRingEquiv.toEquiv)) ?_
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (X.residueField η.val))).commRingCatIsoToRingEquiv.toEquiv)) ?_
   exact (Cardinal.mk_le_of_surjective (X.residue_surjective η.val)).trans
-    (X.mk_stalk_le_size η.val)
+    ((mk_stalk_le_size X η.val))
 
 /-- **The normalization of a scheme has size at most that of the scheme.** The normalization is
 the relative normalization of the quasi-compact quasi-separated morphism `X^0 ⟶ X`, so
 `AlgebraicGeometry.Scheme.Hom.size_normalization_le` bounds it by the maximum of the sizes of
 `X^0` and of `X`, and the first of those is at most the second. -/
-theorem size_normalizationScheme_le (X : Scheme.{u})
+theorem size_normalizationScheme_le (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    (X.normalizationScheme hX).size ≤ X.size := by
+    (size ((normalizationScheme X hX))) ≤ (size X) := by
   have _ := quasiCompactFromGenericPointResidueFields X hX
   have _ := quasiSeparatedFromGenericPointResidueFields X
   exact (Scheme.Hom.size_normalization_le (fromGenericPointResidueFields X)).trans
-    (max_le (X.size_genericPointResidueSpectrum_le hX) le_rfl)
+    (max_le ((Scheme.size_genericPointResidueSpectrum_le X hX)) le_rfl)
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

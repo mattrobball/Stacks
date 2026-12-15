@@ -114,9 +114,9 @@ public def HasLocalKernelPresentationDual (X : Scheme.{u}) : Prop :=
 presentation, by Tag 01BW (1). -/
 private theorem isFinitePresentation_of_stacks_isCoherent {X : Scheme.{u}} (F : X.Modules)
     (hF : _root_.Stacks.SheafOfModules.IsCoherent F) : F.IsFinitePresentation :=
-  have : _root_.SheafOfModules.IsCoherent F :=
+  have : Root.SheafOfModules.IsCoherent F :=
     _root_.Stacks.SheafOfModules.IsCoherent.sheafOfModules F hF
-  _root_.isFinitePresentation_of_isCoherent F
+  isFinitePresentation_of_isCoherent F
 
 /-- **The internal-Hom clause of Stacks, Tag 01Y2, at `𝒢 = 𝒪_X`**, on a locally Noetherian
 scheme, from the local kernel presentation of Tag 01CQ.
@@ -168,7 +168,7 @@ coherent module; here that is supplied by `isCoherent_dualSheaf_of_hasLocalKerne
 using Tag 01XZ for the coherence of `𝒪_X`.  The tag is withheld: the conclusion implies the
 hypothesis of `reflexiveHullAdjunctionOfHull`, so the statement is weaker than Tag 0EBH. -/
 public noncomputable def reflexiveHullAdjunctionOfLocalKernelPresentation (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] (hLK : HasLocalKernelPresentationDual X) :
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (hLK : HasLocalKernelPresentationDual X) :
     { p : (Σ L : _root_.Stacks.SheafOfModules.CoherentModules X.ringCatSheaf ⥤
         CoherentReflexiveModules X, L ⊣ CoherentReflexiveModules.ι X) //
       ∀ F : _root_.Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
@@ -180,7 +180,7 @@ public noncomputable def reflexiveHullAdjunctionOfLocalKernelPresentation (X : S
 /-- **Stacks, Tag 0EBH, the adjunction** from the alternative input that the dual of a module of
 finite presentation is again of finite presentation.  The tag is withheld for the same reason. -/
 public noncomputable def reflexiveHullAdjunctionOfFinitePresentationDual (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (hFP : ∀ F : X.Modules, F.IsFinitePresentation → (dualSheaf F).IsFinitePresentation) :
     { p : (Σ L : _root_.Stacks.SheafOfModules.CoherentModules X.ringCatSheaf ⥤
         CoherentReflexiveModules X, L ⊣ CoherentReflexiveModules.ι X) //
@@ -240,7 +240,7 @@ spelling that Tag 0EBH's category is cut out by, from the local kernel presentat
 01CQ. -/
 public theorem isCoherent_dualSheaf_of_hasLocalKernelPresentation'
     (X : Scheme.{u}) [IsLocallyNoetherian X] (hLK : HasLocalKernelPresentationDual X)
-    (F : X.Modules) (hF : F.IsCoherent) : (dualSheaf F).IsCoherent :=
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) : (Root.SheafOfModules.IsCoherent (dualSheaf F)) :=
   _root_.Stacks.SheafOfModules.IsCoherent.sheafOfModules _
     (isCoherent_dualSheaf_of_hasLocalKernelPresentation X hLK F
       (_root_.Stacks.SheafOfModules.isCoherent_of_sheafOfModules F hF))
@@ -250,8 +250,8 @@ scheme, from the local kernel presentation of Tag 01CQ.  This is the reflexivity
 0EBH's hull; the coherence half is
 `isCoherent_dualSheaf_of_hasLocalKernelPresentation'` applied twice. -/
 public theorem isReflexive_dualSheaf_dualSheaf_of_hasLocalKernelPresentation (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] (hLK : HasLocalKernelPresentationDual X)
-    (F : X.Modules) (hF : F.IsCoherent) : IsReflexive (dualSheaf (dualSheaf F)) :=
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (hLK : HasLocalKernelPresentationDual X)
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) : IsReflexive (dualSheaf (dualSheaf F)) :=
   isReflexive_dualSheaf_of_isCoherent X
     (isCoherent_dualSheaf_of_hasLocalKernelPresentation X hLK) (dualSheaf F)
     (isCoherent_dualSheaf_of_hasLocalKernelPresentation X hLK F
@@ -272,19 +272,19 @@ does not assume it.  By
 `isCoherent_and_isReflexive_dualSheaf_dualSheaf_of_adjunction` the conclusion implies the
 coherence of the hull, so any statement carrying a hypothesis of this strength is weaker than the
 tag. -/
-public noncomputable def reflexiveHullAdjunction (X : Scheme.{u}) [IsIntegral X]
+public noncomputable def reflexiveHullAdjunction (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (hLK : HasLocalKernelPresentationDual X) :
-    { p : (Σ L : _root_.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf ⥤
+    { p : (Σ L : SheafOfModules.CoherentModules X.ringCatSheaf ⥤
         ObjectProperty.FullSubcategory
-          (C := _root_.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
+          (C := SheafOfModules.CoherentModules X.ringCatSheaf)
           (fun F => IsReflexive F.obj),
         L ⊣ ObjectProperty.ι
-          (fun F : _root_.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf =>
+          (fun F : SheafOfModules.CoherentModules X.ringCatSheaf =>
             IsReflexive F.obj)) //
-      ∀ F : _root_.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf,
+      ∀ F : SheafOfModules.CoherentModules X.ringCatSheaf,
         ∃ h : (p.1.obj F).obj.obj = dualSheaf (dualSheaf F.obj),
           (p.2.unit.app F).hom ≫ eqToHom h = toDoubleDual F.obj } :=
-  reflexiveHullAdjunctionOfProperty X (fun M => M.IsCoherent)
+  reflexiveHullAdjunctionOfProperty X (fun M => (Root.SheafOfModules.IsCoherent M))
     (fun F hF => isCoherent_dualSheaf_of_hasLocalKernelPresentation' X hLK _
       (isCoherent_dualSheaf_of_hasLocalKernelPresentation' X hLK F hF))
     (isReflexive_dualSheaf_dualSheaf_of_hasLocalKernelPresentation X hLK)

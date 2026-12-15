@@ -41,15 +41,17 @@ implication between two statements the library does not have, exactly as in
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quotient spelling of Stacks 04S6 implies the third member of the flat-surjection
 family.**
@@ -67,3 +69,4 @@ theorem isRepresentabilityDescentAlongFlatSurjection_of_bootstrap04S6QuotientShe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,7 +38,7 @@ here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -52,24 +52,24 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime] [ConnectedSpace X.obj] (x : GeometricPoint X.obj) {r : ℕ}
-  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ}
+  (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **The levels of `ℱ_{ρ₀}` are lisse over `X_k̄`.** -/
@@ -83,8 +83,8 @@ theorem isFiniteTypeLocallyConstant_inverseImage_etaleLevel_representationLAdicS
   lccModules_etaleModuleInverseImage _ (fieldBaseChangeProj (Over.mk f) kbar) _
     (isFiniteTypeLocallyConstant_etaleLevel_representationLAdicSheaf B X x ρ₀ hρ₀ n)
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **`(j_! ℱ_{ρ₀,n})|_{X̄_k̄}` has flat fibres** at all points with separably closed residue
@@ -93,7 +93,7 @@ theorem flat_sheafFiber_inverseImage_extensionByZero_representationLAdicSheaf (n
     (Ω : Type u) [Field Ω] [IsSepClosed Ω]
     (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk j.toBase) kbar) :
     Module.Flat (ZMod (ℓ ^ (n + 1)))
-      ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj

@@ -40,7 +40,7 @@ presentations through **Stacks 08TM**.  The main work is the comparison
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace CochainComplex
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf)
 
 universe u
@@ -53,18 +53,18 @@ namespace AlgebraicGeometry.RingedSpaceThickening
 variable {X S S' : RingedSpace.{u, u}} (f : X ⟶ S) (t : S ⟶ S')
 
 /-- `𝖭𝖫_{S/S'}`, the naive cotangent complex of the base thickening, as a complex. -/
-abbrev baseNaiveCotangent : CochainComplex (SheafOfModules.{u} (structureSheafRing S)) ℤ :=
-  (show CochainComplex (SheafOfModules.{u} (structureSheafRing S)) ℤ from
-        PresentedSquareZeroExtension.relativeComplex t)
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S)) ℤ :=
+  (show CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S)) ℤ from
+        Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.relativeComplex t)
 
 /-- The degreewise pullback `f^*𝖭𝖫_{S/S'}` along `f^*` is, termwise through
 `modulePullbackIsoTwoStep`, the model `pulledNaiveCotangentComplex f t` of **Stacks 0E1Z**. -/
-def pulledNaiveCotangentModelIso :
-    ((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj (baseNaiveCotangent t) ≅
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso :
+    ((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t) ≅
       Stacks.SheafOfModules.pulledNaiveCotangentComplex f t :=
   HomologicalComplex.Hom.isoOfComponents
-    (fun i => (modulePullbackIsoTwoStep f).app ((baseNaiveCotangent t).X i))
-    (fun i j _ => ((modulePullbackIsoTwoStep f).hom.naturality ((baseNaiveCotangent t).d i j)).symm)
+    (fun i => (modulePullbackIsoTwoStep f).app ((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t).X i))
+    (fun i j _ => ((modulePullbackIsoTwoStep f).hom.naturality ((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t).d i j)).symm)
 
 
 section E2gen
@@ -73,7 +73,7 @@ variable {T : TopCat.{u}} {A₀ A' B C : Sheaf (Opens.grothendieckTopology T) Co
 
 /-- A change of base ring followed by the relative map of a tower is the relative map of the
 factorised tower. -/
-theorem mapOfSquare_comp_relative_of_fac (a₀ : A₀ ⟶ B) (a' : A' ⟶ B) (b : B ⟶ C) (s : A₀ ⟶ C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.mapOfSquare_comp_relative_of_fac (a₀ : A₀ ⟶ B) (a' : A' ⟶ B) (b : B ⟶ C) (s : A₀ ⟶ C)
     (ι : A₀ ⟶ A') (hs : s = a₀ ≫ b) (hι : ι ≫ a' = a₀)
     (hsq : s ≫ 𝟙 C = ι ≫ a' ≫ b) :
     Stacks.SheafOfModules.naiveCotangentComplexMapOfSquare.{u, u, u, u}
@@ -98,7 +98,7 @@ end E2gen
 
 /-- The transpose of `inverseImageCompIso` along `(f ≫ t)⁻¹ ⊣ (f ≫ t)_*` is the unit of the
 composite adjunction. -/
-private theorem homEquiv_inverseImageCompIso_hom :
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageCompIso_hom :
     (Stacks.Sheaves.RingedSpaceDifferentials.sheafAdjunction (f ≫ t)).homEquiv _ _
         (Stacks.SheafOfModules.inverseImageCompIso f t).hom =
       ((Stacks.Sheaves.RingedSpaceDifferentials.sheafAdjunction t).comp
@@ -110,13 +110,13 @@ open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction structureSheafMap
 /-- The identification `(f ≫ t)⁻¹𝒪_{S'} ≅ f⁻¹t⁻¹𝒪_{S'}` followed by `f⁻¹` of the structure map of
 `t` is the ring map `baseInverseImageRingMap f t` through which `𝖭𝖫_{X/S'} ⟶ 𝖭𝖫_{X/S}` is
 taken. -/
-theorem inverseImageCompIso_hom_comp_inverseImageFirstRingMap :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageCompIso_hom_comp_inverseImageFirstRingMap :
     (Stacks.SheafOfModules.inverseImageCompIso f t).hom ≫
-        Stacks.SheafOfModules.inverseImageFirstRingMap f t = baseInverseImageRingMap f t := by
+        Stacks.SheafOfModules.inverseImageFirstRingMap f t = Stacks.AlgebraicGeometry.RingedSpaceThickening.baseInverseImageRingMap f t := by
   apply ((sheafAdjunction (f ≫ t)).homEquiv S'.sheaf (inverseImageSheaf f)).injective
-  rw [baseInverseImageRingMap, Equiv.apply_symm_apply]
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.baseInverseImageRingMap, Equiv.apply_symm_apply]
   refine ((sheafAdjunction (f ≫ t)).homEquiv_naturality_right _ _).trans ?_
-  have h1 := homEquiv_inverseImageCompIso_hom f t
+  have h1 := Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageCompIso_hom f t
   refine (congrArg (· ≫ _) h1).trans ?_
   rw [Adjunction.comp_unit_app]
   have h2 := (sheafAdjunction f).unit.naturality (Stacks.SheafOfModules.ringedSpaceStructureMap t)
@@ -136,14 +136,14 @@ theorem inverseImageCompIso_hom_comp_inverseImageFirstRingMap :
 open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction) in
 /-- The canonical `t⁻¹𝒪_{S'} ⟶ f_*(f ≫ t)⁻¹𝒪_{S'}` followed by `f_*` of the identification
 `(f ≫ t)⁻¹𝒪_{S'} ≅ f⁻¹t⁻¹𝒪_{S'}` is the unit of `f⁻¹ ⊣ f_*`. -/
-theorem baseRingPushMap_comp_inverseImageCompIso_hom :
-    baseRingPushMap f t ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} f.hom.base).map
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.baseRingPushMap_comp_inverseImageCompIso_hom :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.baseRingPushMap f t ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} f.hom.base).map
         (Stacks.SheafOfModules.inverseImageCompIso f t).hom =
       (sheafAdjunction f).unit.app (Stacks.SheafOfModules.inverseImageBaseRingOnMiddle t) := by
   apply ((sheafAdjunction t).homEquiv _ _).injective
   refine ((sheafAdjunction t).homEquiv_naturality_right _ _).trans ?_
-  rw [homEquiv_baseRingPushMap]
-  have h1 := homEquiv_inverseImageCompIso_hom f t
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_baseRingPushMap]
+  have h1 := Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageCompIso_hom f t
   rw [Adjunction.homEquiv_unit] at h1
   refine h1.trans ?_
   rw [Adjunction.comp_unit_app, Adjunction.homEquiv_unit]
@@ -151,16 +151,16 @@ theorem baseRingPushMap_comp_inverseImageCompIso_hom :
 /-- The identification of `𝖭𝖫_{X/S'}` with the naive cotangent complex over `f⁻¹t⁻¹𝒪_{S'}`
 used in **Stacks 0E1Z**, followed by the map of **Stacks 0E1Z** to `𝖭𝖫_{X/S}`, is the remark's
 second map `naiveCotangentCompComplexMap`. -/
-theorem naiveCotangentComplexCompIso_hom_comp_relativeNaiveCotangentMap :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentComplexCompIso_hom_comp_relativeNaiveCotangentMap :
     (Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).hom ≫
         Stacks.NaiveCotangentCompositionTriangle.relativeNaiveCotangentMap f t =
-      naiveCotangentCompComplexMap f t := by
-  refine (Category.assoc _ _ _).trans ((mapOfSquare_comp_relative_of_fac
-    (baseInverseImageRingMap f t) (Stacks.SheafOfModules.inverseImageFirstRingMap f t)
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentCompComplexMap f t := by
+  refine (Category.assoc _ _ _).trans ((Stacks.AlgebraicGeometry.RingedSpaceThickening.mapOfSquare_comp_relative_of_fac
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseInverseImageRingMap f t) (Stacks.SheafOfModules.inverseImageFirstRingMap f t)
     (Stacks.SheafOfModules.ringedSpaceStructureMap f) _
     (Stacks.SheafOfModules.inverseImageCompIso f t).hom
-    (baseInverseImageRingMap_comp f t).symm
-    (inverseImageCompIso_hom_comp_inverseImageFirstRingMap f t) _).trans ?_)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseInverseImageRingMap_comp f t).symm
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageCompIso_hom_comp_inverseImageFirstRingMap f t) _).trans ?_)
   rfl
 
 
@@ -171,7 +171,7 @@ section Ext
 variable {T : TopCat.{u}} (A B : Sheaf (Opens.grothendieckTopology T) CommRingCat.{u}) (a : A ⟶ B)
 
 /-- The canonical presentation of a sheaf of rings on a space is locally surjective. -/
-instance canonicalPresentation_isLocallySurjective_top (A₀ B₀ : TopCat.Sheaf CommRingCat.{u} T)
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalPresentation_isLocallySurjective_top (A₀ B₀ : TopCat.Sheaf CommRingCat.{u} T)
     (a₀ : A₀ ⟶ B₀) :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology T)
       (Stacks.Sites.FreeAlgebra.canonicalPresentation (Opens.grothendieckTopology T)
@@ -180,7 +180,7 @@ instance canonicalPresentation_isLocallySurjective_top (A₀ B₀ : TopCat.Sheaf
     (Stacks.Sites.FreeAlgebra.canonicalPresentation_isLocallySurjective _ A₀ B₀ a₀)
 
 /-- Maps out of a conormal sheaf on a space agree when they agree on conormal classes. -/
-theorem conormalSheaf_hom_ext_opens {T : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalSheaf_hom_ext_opens {T : TopCat.{u}}
     (A' B : Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})
     (φ : A' ⟶ B) [Presheaf.IsLocallySurjective (Opens.grothendieckTopology T) φ.hom]
     {G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf B)}
@@ -198,7 +198,7 @@ theorem conormalSheaf_hom_ext_opens {T : TopCat.{u}}
     (φ := φ) (h := h)
 
 /-- Maps out of `B ⊗ Ω` of a presentation on a space agree when they agree on `1 ⊗ d x`. -/
-theorem conormalSequence_X₂_hom_ext_opens {T : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalSequence_X₂_hom_ext_opens {T : TopCat.{u}}
     (R A' B : Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})
     (r : R ⟶ A') (φ : A' ⟶ B) [Presheaf.IsLocallySurjective (Opens.grothendieckTopology T) φ.hom]
     {G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf B)}
@@ -221,32 +221,32 @@ variable {T T' : TopCat.{u}} (g : T' ⟶ T) (A B : TopCat.Sheaf CommRingCat.{u} 
 open Stacks.SheafOfModules in
 /-- The transpose along `g⁻¹ ⊣ g_*` of the degree `-1` part of **Stacks 08TM**, followed by a
 map `h`, is the comparison of conormal sheaves along `g` followed by `g_*h`. -/
-theorem homEquiv_inverseImageMap_f_negOne
-    {N : SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_f_negOne
+    {N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
       ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj B))}
     (h : (naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj A)
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj B)
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a)).X (-1) ⟶ N) :
-    (AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _
         ((naiveCotangentComplexInverseImageMap g A B a).f (-1) ≫ h) =
       eqToHom (naiveCotangentComplex_X_negOne (Opens.grothendieckTopology T) A B a) ≫
         inverseImageConormalPushforwardMap g A B a ≫
         (SheafOfModules.pushforward.{u}
-          (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).map
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).map
           (eqToHom (naiveCotangentComplex_X_negOne (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj A)
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj B)
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a)).symm ≫ h) := by
-  refine (congrArg ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
+  refine (congrArg ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
     ((congrArg (· ≫ h) (naiveCotangentComplexInverseImageMap_f_negOne g A B a)).trans
       (Category.assoc _ _ _))).trans ?_
-  refine ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_left
+  refine ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_left
     _ _).trans ?_
   refine congrArg _ ?_
-  refine (congrArg ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
+  refine (congrArg ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
     (Category.assoc _ _ _)).trans ?_
-  refine ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_right
+  refine ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_right
     _ _).trans ?_
   exact congrArg (· ≫ _) (Equiv.apply_symm_apply _ _)
 
@@ -254,32 +254,32 @@ open Stacks.SheafOfModules in
 /-- The transpose along `g⁻¹ ⊣ g_*` of the degree `0` part of **Stacks 08TM**, followed by a
 map `h`, is the comparison of the scalar extensions of differentials along `g` followed by
 `g_*h`. -/
-theorem homEquiv_inverseImageMap_f_zero
-    {N : SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_f_zero
+    {N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
       ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj B))}
     (h : (naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj A)
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj B)
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a)).X 0 ⟶ N) :
-    (AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _
         ((naiveCotangentComplexInverseImageMap g A B a).f 0 ≫ h) =
       eqToHom (naiveCotangentComplex_X_zero (Opens.grothendieckTopology T) A B a) ≫
         inverseImageTensorPushforwardMap g A B a ≫
         (SheafOfModules.pushforward.{u}
-          (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).map
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).map
           (eqToHom (naiveCotangentComplex_X_zero (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj A)
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj B)
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a)).symm ≫ h) := by
-  refine (congrArg ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
+  refine (congrArg ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
     ((congrArg (· ≫ h) (naiveCotangentComplexInverseImageMap_f_zero g A B a)).trans
       (Category.assoc _ _ _))).trans ?_
-  refine ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_left
+  refine ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_left
     _ _).trans ?_
   refine congrArg _ ?_
-  refine (congrArg ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
+  refine (congrArg ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv _ _)
     (Category.assoc _ _ _)).trans ?_
-  refine ((AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_right
+  refine ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction g B).homEquiv_naturality_right
     _ _).trans ?_
   exact congrArg (· ≫ _) (Equiv.apply_symm_apply _ _)
 
@@ -303,7 +303,7 @@ variable {T T' : TopCat.{u}} (g : T' ⟶ T) (R₁ B : TopCat.Sheaf CommRingCat.{
 include hρ hbR in
 /-- The two maps of polynomial presentations `R₁[B] ⟶ g_*((g⁻¹R₁)[C])` agree: through `g⁻¹B`
 and through `A₀`. -/
-theorem inverseImagePresentationHom_comp_freeAlgebraMapOfSquare_eq :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImagePresentationHom_comp_freeAlgebraMapOfSquare_eq :
     inverseImagePresentationHom g R₁ B ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} g).map
         (canonicalFreeAlgebraMapOfSquare (Opens.grothendieckTopology T')
           ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁)
@@ -427,7 +427,7 @@ theorem inverseImagePresentationHom_comp_freeAlgebraMapOfSquare_eq :
     rfl
 
 /-- The presentation by all sections of a sheaf of rings on a space is locally surjective. -/
-instance presentation_underlying_isLocallySurjective {T₀ : TopCat.{u}}
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentation_underlying_isLocallySurjective {T₀ : TopCat.{u}}
     (A₀' B₀ : TopCat.Sheaf CommRingCat.{u} T₀) (a₀ : A₀' ⟶ B₀) :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology T₀)
       (Stacks.SheafOfModules.presentation (Opens.grothendieckTopology T₀) A₀' B₀ a₀
@@ -437,13 +437,13 @@ instance presentation_underlying_isLocallySurjective {T₀ : TopCat.{u}}
 
 include hstr in
 /-- The square of rings `A₀ ⟶ C`, `g⁻¹R₁ ⟶ C` commuting along `ι`. -/
-theorem remarkCanonicalSquare :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkCanonicalSquare :
     str ≫ 𝟙 C = ι ≫ (TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b := by
   rw [Category.comp_id, hstr]
 
 include hstr hρ in
 /-- The square of rings `R₁ ⟶ g_*C`, `R₁ ⟶ g_*A₀ ⟶ g_*C` commuting. -/
-theorem remarkPresentationSquare :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquare :
     a ≫ (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b =
     ρ ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} g).map str := by
@@ -452,7 +452,7 @@ theorem remarkPresentationSquare :
     ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.naturality a)
 
 /-- Two successive transports along equalities of sheaves of modules are one transport. -/
-theorem SheafOfModules.eqToHom_val_app_eqToHom_val_app {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app {𝒞 : Type*} [Category 𝒞]
     {K : GrothendieckTopology 𝒞}
     {R : Sheaf K RingCat.{u}} {M₁ M₂ M₃ : SheafOfModules.{u} R} (h₁ : M₁ = M₂) (h₂ : M₂ = M₃)
     (U : 𝒞ᵒᵖ) (y : M₁.val.obj U) :
@@ -464,11 +464,11 @@ theorem SheafOfModules.eqToHom_val_app_eqToHom_val_app {𝒞 : Type*} [Category 
 include hstr hρ in
 /-- Degree `-1`: the transpose of **Stacks 08TM** followed by the base change square is the map of
 presentations along `g` followed by the change of base ring. -/
-theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne :
     (SheafOfModules.pullbackPushforwardAdjunction
-        (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
+        (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
       ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T) R₁ B a).X (-1))
-      ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+      ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
         ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
@@ -482,7 +482,7 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne :
           (E₁ := underlyingPresheaf (Opens.grothendieckTopology T) B) (α₁ := 𝟙 _)
           (A₂ := A₀) (B₂ := C) (a₂ := str)
           (E₂ := underlyingPresheaf (Opens.grothendieckTopology T') C) (α₂ := 𝟙 _) (ρ := ρ)
-          (remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
           (b := (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
             (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b)
           (ε := Functor.whiskerRight
@@ -495,25 +495,25 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne :
           ((naiveCotangentComplexMapOfSquare.{u, u, u, u} (Opens.grothendieckTopology T') A₀ C str
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) ι (𝟙 C)
-            (remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f (-1))) :
+            (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f (-1))) :
         (naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T) R₁ B a).X (-1) ⟶
         (SheafOfModules.pushforward.{u}
-          (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
-          ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
+          ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
           ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).X (-1)))) := by
   refine (cancel_epi (eqToHom (naiveCotangentComplex_X_negOne.{u, u, u, u}
     (Opens.grothendieckTopology T) R₁ B a).symm)).1 ?_
-  refine (congrArg _ (homEquiv_inverseImageMap_f_negOne g R₁ B a _)).trans ?_
+  refine (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_f_negOne g R₁ B a _)).trans ?_
   rw [naiveCotangentComplexMapOfSquare_f_negOne.{u, u, u, u} (Opens.grothendieckTopology T') _ _
       ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a) _ _
       ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) (𝟙 _) b (Category.id_comp _).symm,
     presentationNaiveCotangentPushMap_f_negOne g (A₁ := R₁) (B₁ := B) (a₁ := a)
       (E₁ := underlyingPresheaf (Opens.grothendieckTopology T) B) (α₁ := 𝟙 _) (A₂ := A₀) (B₂ := C)
       (a₂ := str) (E₂ := underlyingPresheaf (Opens.grothendieckTopology T') C) (α₂ := 𝟙 _) (ρ := ρ)
-      (remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
       (b := (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b)
       (ε := Functor.whiskerRight
@@ -521,51 +521,51 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne :
           (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b).hom (forget CommRingCat.{u})) rfl,
     naiveCotangentComplexMapOfSquare_f_negOne.{u, u, u, u} (Opens.grothendieckTopology T') A₀ C str
       _ _ ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) ι (𝟙 C)
-      (remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)]
-  refine conormalSheaf_hom_ext_opens _ _ _ fun U x =>
-    Eq.symm ((SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
-  refine (SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
-  refine (congrArg _ (SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
-  refine (congrArg _ (SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)]
+  refine Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalSheaf_hom_ext_opens _ _ _ fun U x =>
+    Eq.symm ((Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
+  refine (congrArg _ (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
+  refine (congrArg _ (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
   refine (congrArg _ (congrArg _
     (conormalSheafMapPush_toAssociatedModule _ _ _ _ _ _ _ _ _ _))).trans ?_
   refine (Stacks.SectionsComponents.pushforward_map_val_app _ _ _ _).trans ?_
   refine (congrArg _ (Stacks.SectionsComponents.pushforward_map_val_app _ _ _ _)).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
   have hls₂ : Presheaf.IsLocallySurjective (Opens.grothendieckTopology T')
       (canonicalPresentation (Opens.grothendieckTopology T')
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁)
         C ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).hom :=
-    canonicalPresentation_isLocallySurjective_top _ C _
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalPresentation_isLocallySurjective_top _ C _
   refine (congrArg _ (conormalSheafMapOfSquare_toAssociatedModule.{u, u, u, u}
     (Opens.grothendieckTopology T') _ _ _ _ _ _ _ _ _ _ _)).trans ?_
-  refine Eq.symm ((SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
-  refine (SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
+  refine Eq.symm ((Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
   refine (congrArg _ (conormalSheafMapAlong_toAssociatedModule _ _ _ _ _ _ U _)).trans ?_
   refine (Stacks.SectionsComponents.pushforward_map_val_app _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
   refine (congrArg _ (conormalSheafMapOfSquare_toAssociatedModule.{u, u, u, u}
     (Opens.grothendieckTopology T') _ _ _ _ _ _ _ _ _ _ _)).trans ?_
   exact congrArg _ (congrArg _ (congrArg (Ideal.toCotangent _) (Subtype.ext (a1 := ⟨_, _⟩)
     (a2 := ⟨_, _⟩) (congrArg (fun t => (t.hom.app U).hom x.val)
-      (inverseImagePresentationHom_comp_freeAlgebraMapOfSquare_eq g R₁ B C A₀ b ι ρ hρ _ rfl)))))
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImagePresentationHom_comp_freeAlgebraMapOfSquare_eq g R₁ B C A₀ b ι ρ hρ _ rfl)))))
 
 include hstr hρ in
 /-- Degree `0`: the transpose of **Stacks 08TM** followed by the base change square is the map of
 presentations along `g` followed by the change of base ring. -/
-theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero :
     (SheafOfModules.pullbackPushforwardAdjunction
-        (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
+        (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
       ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T) R₁ B a).X 0)
-      ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+      ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
         ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
@@ -579,7 +579,7 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero :
           (E₁ := underlyingPresheaf (Opens.grothendieckTopology T) B) (α₁ := 𝟙 _)
           (A₂ := A₀) (B₂ := C) (a₂ := str)
           (E₂ := underlyingPresheaf (Opens.grothendieckTopology T') C) (α₂ := 𝟙 _) (ρ := ρ)
-          (remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
           (b := (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
             (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b)
           (ε := Functor.whiskerRight
@@ -592,25 +592,25 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero :
           ((naiveCotangentComplexMapOfSquare.{u, u, u, u} (Opens.grothendieckTopology T') A₀ C str
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) ι (𝟙 C)
-            (remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f 0)) :
+            (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f 0)) :
         (naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T) R₁ B a).X 0 ⟶
         (SheafOfModules.pushforward.{u}
-          (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
-          ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
+          ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
           ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).X 0))) := by
   refine (cancel_epi (eqToHom (naiveCotangentComplex_X_zero.{u, u, u, u}
     (Opens.grothendieckTopology T) R₁ B a).symm)).1 ?_
-  refine (congrArg _ (homEquiv_inverseImageMap_f_zero g R₁ B a _)).trans ?_
+  refine (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_f_zero g R₁ B a _)).trans ?_
   rw [naiveCotangentComplexMapOfSquare_f_zero.{u, u, u, u} (Opens.grothendieckTopology T') _ _
       ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a) _ _
       ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) (𝟙 _) b (Category.id_comp _).symm,
     presentationNaiveCotangentPushMap_f_zero g (A₁ := R₁) (B₁ := B) (a₁ := a)
       (E₁ := underlyingPresheaf (Opens.grothendieckTopology T) B) (α₁ := 𝟙 _) (A₂ := A₀) (B₂ := C)
       (a₂ := str) (E₂ := underlyingPresheaf (Opens.grothendieckTopology T') C) (α₂ := 𝟙 _) (ρ := ρ)
-      (remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ)
       (b := (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b)
       (ε := Functor.whiskerRight
@@ -618,74 +618,74 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero :
           (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b).hom (forget CommRingCat.{u})) rfl,
     naiveCotangentComplexMapOfSquare_f_zero.{u, u, u, u} (Opens.grothendieckTopology T') A₀ C str
       _ _ ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) ι (𝟙 C)
-      (remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)]
-  refine conormalSequence_X₂_hom_ext_opens _ _ _ _ _ fun U x =>
-    Eq.symm ((SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
-  refine (SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
-  refine (congrArg _ (SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
-  refine (congrArg _ (SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)]
+  refine Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalSequence_X₂_hom_ext_opens _ _ _ _ _ fun U x =>
+    Eq.symm ((Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
+  refine (congrArg _ (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
+  refine (congrArg _ (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _)).trans ?_
   refine (congrArg _ (congrArg _
     (tensorSheafMapPush_tensorDifferential _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _))).trans ?_
   refine (Stacks.SectionsComponents.pushforward_map_val_app _ _ _ _).trans ?_
   refine (congrArg _ (Stacks.SectionsComponents.pushforward_map_val_app _ _ _ _)).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
   have hls₂ : Presheaf.IsLocallySurjective (Opens.grothendieckTopology T')
       (canonicalPresentation (Opens.grothendieckTopology T')
         ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁)
         C ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).hom :=
-    canonicalPresentation_isLocallySurjective_top _ C _
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalPresentation_isLocallySurjective_top _ C _
   refine (congrArg _ (tensorSheafMapOfSquare_tensorDifferential.{u, u, u, u}
     (Opens.grothendieckTopology T') _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)).trans ?_
-  refine Eq.symm ((SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
-  refine (SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
+  refine Eq.symm ((Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_)
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ U _))).trans ?_
   refine (congrArg _ (tensorSheafMapAlong_tensorDifferential _ _ _ _ _ _ _ _ _ _ U _)).trans ?_
   refine (Stacks.SectionsComponents.pushforward_map_val_app _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine (congrArg _ (congrArg _ (SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (congrArg _ (congrArg _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.SheafOfModules.eqToHom_val_app_eqToHom_val_app _ _ _ _))).trans ?_
   refine (congrArg _ (tensorSheafMapOfSquare_tensorDifferential.{u, u, u, u}
     (Opens.grothendieckTopology T') _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)).trans ?_
   exact congrArg _ (congrArg _ (congrArg (fun t => (t.hom.app U).hom x)
-    (inverseImagePresentationHom_comp_freeAlgebraMapOfSquare_eq g R₁ B C A₀ b ι ρ hρ _ rfl)))
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImagePresentationHom_comp_freeAlgebraMapOfSquare_eq g R₁ B C A₀ b ι ρ hρ _ rfl)))
 
 include hstr hρ in
 /-- `remarkPresentationSquare` for any map equal to `unit ≫ g_*b`. -/
-theorem remarkPresentationSquareOfEq (bR : B ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} g).obj C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquareOfEq (bR : B ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} g).obj C)
     (hbR : (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b = bR) :
     a ≫ bR = ρ ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} g).map str :=
-  hbR ▸ remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ
+  hbR ▸ Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquare g R₁ B a C A₀ b ι str hstr ρ hρ
 
 include hstr hρ in
 /-- `homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne`, read along any map equal to
 `unit ≫ g_*b`. -/
-theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne_of_eq
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne_of_eq
     (bR : B ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} g).obj C)
     (hbR : (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b = bR)
     (h₁ : (SheafOfModules.pushforward.{u}
-        (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
-          ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+        (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
+          ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
           ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).X (-1))) =
       (SheafOfModules.pushforward.{u} (pushforwardRingHom g bR)).obj
-          ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+          ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := C) (O' := C) (𝟙 C))).obj
           ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).X (-1)))) :
     (SheafOfModules.pullbackPushforwardAdjunction
-        (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
+        (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
       ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T) R₁ B a).X (-1))
-      ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+      ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
         ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
@@ -699,43 +699,43 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne_of_eq
           (E₁ := underlyingPresheaf (Opens.grothendieckTopology T) B) (α₁ := 𝟙 _)
           (A₂ := A₀) (B₂ := C) (a₂ := str)
           (E₂ := underlyingPresheaf (Opens.grothendieckTopology T') C) (α₂ := 𝟙 _) (ρ := ρ)
-          (remarkPresentationSquareOfEq g R₁ B a C A₀ b ι str hstr ρ hρ bR hbR) (b := bR)
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquareOfEq g R₁ B a C A₀ b ι str hstr ρ hρ bR hbR) (b := bR)
           (ε := Functor.whiskerRight bR.hom (forget CommRingCat.{u})) rfl).f (-1) ≫
         (SheafOfModules.pushforward.{u} (pushforwardRingHom g bR)).map
           ((naiveCotangentComplexMapOfSquare.{u, u, u, u} (Opens.grothendieckTopology T') A₀ C str
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) ι (𝟙 C)
-            (remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f (-1)) := by
+            (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f (-1)) := by
   subst hbR
   refine (congrArg (· ≫ eqToHom h₁)
-    (homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne g R₁ B a C A₀ b ι str hstr
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne g R₁ B a C A₀ b ι str hstr
       ρ hρ)).trans ?_
   exact Category.comp_id _
 
 include hstr hρ in
 /-- `homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero`, read along any map equal to
 `unit ≫ g_*b`. -/
-theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero_of_eq
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero_of_eq
     (bR : B ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} g).obj C)
     (hbR : (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g).unit.app B ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} g).map b = bR)
     (h₁ : (SheafOfModules.pushforward.{u}
-        (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
-          ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+        (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).obj
+          ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
           ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).X 0)) =
       (SheafOfModules.pushforward.{u} (pushforwardRingHom g bR)).obj
-          ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+          ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := C) (O' := C) (𝟙 C))).obj
           ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b)).X 0))) :
     (SheafOfModules.pullbackPushforwardAdjunction
-        (AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
+        (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom g B)).homEquiv
       ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T) R₁ B a).X 0)
-      ((SheafOfModules.restrictScalars (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+      ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := (TopCat.Sheaf.pullback CommRingCat.{u} g).obj B) (O' := C) b)).obj
         ((naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology T')
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
@@ -749,16 +749,16 @@ theorem homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero_of_eq
           (E₁ := underlyingPresheaf (Opens.grothendieckTopology T) B) (α₁ := 𝟙 _)
           (A₂ := A₀) (B₂ := C) (a₂ := str)
           (E₂ := underlyingPresheaf (Opens.grothendieckTopology T') C) (α₂ := 𝟙 _) (ρ := ρ)
-          (remarkPresentationSquareOfEq g R₁ B a C A₀ b ι str hstr ρ hρ bR hbR) (b := bR)
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPresentationSquareOfEq g R₁ B a C A₀ b ι str hstr ρ hρ bR hbR) (b := bR)
           (ε := Functor.whiskerRight bR.hom (forget CommRingCat.{u})) rfl).f 0 ≫
         (SheafOfModules.pushforward.{u} (pushforwardRingHom g bR)).map
           ((naiveCotangentComplexMapOfSquare.{u, u, u, u} (Opens.grothendieckTopology T') A₀ C str
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).obj R₁) C
             ((TopCat.Sheaf.pullback CommRingCat.{u} g).map a ≫ b) ι (𝟙 C)
-            (remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f 0) := by
+            (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkCanonicalSquare g R₁ B a C A₀ b ι str hstr)).f 0) := by
   subst hbR
   refine (congrArg (· ≫ eqToHom h₁)
-    (homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero g R₁ B a C A₀ b ι str hstr
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero g R₁ B a C A₀ b ι str hstr
       ρ hρ)).trans ?_
   exact Category.comp_id _
 
@@ -768,7 +768,7 @@ section Transpose
 
 /-- Transporting an adjunction along an equality of right adjoints changes its `homEquiv` by
 an `eqToHom`. -/
-theorem Adjunction.homEquiv_mpr_rightAdjoint_eq {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.Adjunction.homEquiv_mpr_rightAdjoint_eq {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
     {G G' : D ⥤ C}
     (h : G = G') (adj : F ⊣ G') (M : C) (N : D) (φ : F.obj M ⟶ N) :
     ((Eq.mpr (congrArg (fun K => F ⊣ K) h) adj : F ⊣ G).homEquiv M N φ) =
@@ -777,14 +777,14 @@ theorem Adjunction.homEquiv_mpr_rightAdjoint_eq {C D : Type*} [Category C] [Cate
   simp
 
 /-- The composite adjunction of the two steps of `f^*`. -/
-abbrev twoStepAdjunctionComp : twoStepPullback f ⊣ (SheafOfModules.restrictScalars
-          (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepAdjunctionComp : twoStepPullback f ⊣ (SheafOfModules.restrictScalars
+          (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
             (O := Stacks.SheafOfModules.inverseImageMiddleRing f) (O' := X.sheaf)
             (Stacks.SheafOfModules.ringedSpaceStructureMap f)) ⋙
         SheafOfModules.pushforward
-          (AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)) :=
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)) :=
   (SheafOfModules.pullbackPushforwardAdjunction
-      (AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).comp
+      (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).comp
     (Stacks.SheafOfModules.towerExtendRestrictAdjunction.{u, u, u}
       (Opens.grothendieckTopology (X : TopCat))
       (Stacks.SheafOfModules.inverseImageMiddleRing f) X.sheaf
@@ -792,40 +792,40 @@ abbrev twoStepAdjunctionComp : twoStepPullback f ⊣ (SheafOfModules.restrictSca
 
 /-- `twoStepPullbackAdjunction` is the composite adjunction transported along
 `modulePushforward_eq`. -/
-theorem twoStepPullbackAdjunction_eq_mpr :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepPullbackAdjunction_eq_mpr :
     twoStepPullbackAdjunction f =
       Eq.mpr (congrArg (fun K => twoStepPullback f ⊣ K) (modulePushforward_eq f))
-        (twoStepAdjunctionComp f) := rfl
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepAdjunctionComp f) := rfl
 
 /-- Transposes along `f^* ⊣ f_*` of maps out of `f^*M` read through `modulePullbackIsoTwoStep`. -/
-theorem modulePullbackPushforwardAdjunction_homEquiv_twoStep
-    (M : SheafOfModules.{u} (structureSheafRing S))
-    (N : SheafOfModules.{u} (structureSheafRing X)) (φ : (twoStepPullback f).obj M ⟶ N) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.modulePullbackPushforwardAdjunction_homEquiv_twoStep
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing S))
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing X)) (φ : (twoStepPullback f).obj M ⟶ N) :
     (modulePullbackPushforwardAdjunction f).homEquiv _ _
         ((modulePullbackIsoTwoStep f).hom.app M ≫ φ) =
-      (twoStepAdjunctionComp f).homEquiv M N φ ≫
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepAdjunctionComp f).homEquiv M N φ ≫
         eqToHom (congrArg (fun K : _ ⥤ _ => K.obj N) (modulePushforward_eq f)).symm := by
   refine ((modulePullbackPushforwardAdjunction f).homEquiv_naturality_right _ _).trans ?_
   refine (congrArg (· ≫ (modulePushforward f).map φ)
     (Adjunction.homEquiv_leftAdjointUniq_hom_app _ _ M)).trans ?_
   refine ((twoStepPullbackAdjunction f).homEquiv_unit M N φ).symm.trans ?_
-  rw [twoStepPullbackAdjunction_eq_mpr]
-  exact Adjunction.homEquiv_mpr_rightAdjoint_eq (modulePushforward_eq f)
-    (twoStepAdjunctionComp f) M N φ
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepPullbackAdjunction_eq_mpr]
+  exact Stacks.AlgebraicGeometry.RingedSpaceThickening.Adjunction.homEquiv_mpr_rightAdjoint_eq (modulePushforward_eq f)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepAdjunctionComp f) M N φ
 
 /-- The composite adjunction applied to the inverse transpose along the second step. -/
-theorem twoStepAdjunctionComp_homEquiv_symm (M : SheafOfModules.{u} (structureSheafRing S))
-    (N : SheafOfModules.{u} (structureSheafRing X)) (v) :
-    (twoStepAdjunctionComp f).homEquiv M N
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepAdjunctionComp_homEquiv_symm (M : SheafOfModules.{u} (Stacks.structureSheafRing S))
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing X)) (v) :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepAdjunctionComp f).homEquiv M N
         (((Stacks.SheafOfModules.towerExtendRestrictAdjunction.{u, u, u}
           (Opens.grothendieckTopology (X : TopCat))
           (Stacks.SheafOfModules.inverseImageMiddleRing f) X.sheaf
           (Stacks.SheafOfModules.ringedSpaceStructureMap f)).homEquiv _ _).symm v) =
       (SheafOfModules.pullbackPushforwardAdjunction
-        (AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv
+        (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv
           _ _ v := by
   change (SheafOfModules.pullbackPushforwardAdjunction
-      (AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv _ _
+      (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv _ _
         ((Stacks.SheafOfModules.towerExtendRestrictAdjunction.{u, u, u}
           (Opens.grothendieckTopology (X : TopCat))
           (Stacks.SheafOfModules.inverseImageMiddleRing f) X.sheaf
@@ -840,15 +840,15 @@ end Transpose
 
 /-- The unit of `f⁻¹ ⊣ f_*` at `𝒪_S` followed by `f_*` of the structure map of `f` is the
 structure comorphism of `f`. -/
-private theorem unit_comp_map_ringedSpaceStructureMap_eq :
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.unit_comp_map_ringedSpaceStructureMap_eq :
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.hom.base).unit.app S.sheaf ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} f.hom.base).map
-        (Stacks.SheafOfModules.ringedSpaceStructureMap f) = structureComorphism f :=
+        (Stacks.SheafOfModules.ringedSpaceStructureMap f) = Stacks.AlgebraicGeometry.RingedSpaceThickening.structureComorphism f :=
   ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.hom.base).homEquiv_unit
     _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
 
 /-- Degree `-1` of `naiveCotangentComplexCompIso`. -/
-theorem naiveCotangentComplexCompIso_hom_f_negOne :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentComplexCompIso_hom_f_negOne :
     (Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).hom.f (-1) =
       (Stacks.SheafOfModules.naiveCotangentComplexMapOfSquare.{u, u, u, u}
         (Opens.grothendieckTopology X.carrier) (inverseImageSheaf (f ≫ t)) X.sheaf
@@ -865,12 +865,12 @@ theorem naiveCotangentComplexCompIso_hom_f_negOne :
     (Stacks.SheafOfModules.mapHomologicalComplex_restrictScalars_id X.sheaf _) _))
 
 /-- Degree `-1` of the comparison of the two canonical maps `f^*𝖭𝖫_{S/S'} ⟶ 𝖭𝖫_{X/S'}`. -/
-theorem homEquiv_pulledNaiveCotangentMap_f_negOne :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_pulledNaiveCotangentMap_f_negOne :
     (SheafOfModules.pullbackPushforwardAdjunction
-          (AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv
-        ((baseNaiveCotangent t).X (-1))
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv
+        ((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t).X (-1))
         ((_root_.SheafOfModules.restrictScalars.{u}
-            (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+            (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
               (O := Stacks.SheafOfModules.inverseImageMiddleRing f) (O' := X.sheaf)
               (Stacks.SheafOfModules.ringedSpaceStructureMap f))).obj
           ((Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u}
@@ -894,25 +894,25 @@ theorem homEquiv_pulledNaiveCotangentMap_f_negOne :
               (Stacks.SheafOfModules.inverseImageFirstRingMap f t ≫
                 Stacks.SheafOfModules.ringedSpaceStructureMap f)).X (-1)))
                   (modulePushforward_eq f)).symm =
-    (naiveCotangentPushMap f t).f (-1) ≫
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentPushMap f t).f (-1) ≫
       (modulePushforward f).map
         ((Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).hom.f (-1)) := by
-  refine (homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne_of_eq f.hom.base
+  refine (Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_negOne_of_eq f.hom.base
     (Stacks.SheafOfModules.inverseImageBaseRingOnMiddle t) S.sheaf
     (Stacks.SheafOfModules.ringedSpaceStructureMap t) X.sheaf (inverseImageSheaf (f ≫ t))
     (Stacks.SheafOfModules.ringedSpaceStructureMap f)
       (Stacks.SheafOfModules.inverseImageCompIso f t).hom
     (Stacks.Sheaves.RingedSpaceDifferentials.inverseImageStructureMap (f ≫ t))
-    (Stacks.SheafOfModules.inverseImageCompIso_hom_comp f t) (baseRingPushMap f t)
-      (baseRingPushMap_comp_inverseImageCompIso_hom f t)
-    (structureComorphism f) (unit_comp_map_ringedSpaceStructureMap_eq f) _).trans ?_
+    (Stacks.SheafOfModules.inverseImageCompIso_hom_comp f t) (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseRingPushMap f t)
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseRingPushMap_comp_inverseImageCompIso_hom f t)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureComorphism f) (Stacks.AlgebraicGeometry.RingedSpaceThickening.unit_comp_map_ringedSpaceStructureMap_eq f) _).trans ?_
   refine Eq.trans ?_ (congrArg (fun g => _ ≫ (modulePushforward f).map g)
-    (naiveCotangentComplexCompIso_hom_f_negOne f t)).symm
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentComplexCompIso_hom_f_negOne f t)).symm
   simp
   rfl
 
 /-- Degree `0` of `naiveCotangentComplexCompIso`. -/
-theorem naiveCotangentComplexCompIso_hom_f_zero :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentComplexCompIso_hom_f_zero :
     (Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).hom.f 0 =
       (Stacks.SheafOfModules.naiveCotangentComplexMapOfSquare.{u, u, u, u}
         (Opens.grothendieckTopology X.carrier) (inverseImageSheaf (f ≫ t)) X.sheaf
@@ -929,12 +929,12 @@ theorem naiveCotangentComplexCompIso_hom_f_zero :
     (Stacks.SheafOfModules.mapHomologicalComplex_restrictScalars_id X.sheaf _) _))
 
 /-- Degree `0` of the comparison of the two canonical maps `f^*𝖭𝖫_{S/S'} ⟶ 𝖭𝖫_{X/S'}`. -/
-theorem homEquiv_pulledNaiveCotangentMap_f_zero :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_pulledNaiveCotangentMap_f_zero :
     (SheafOfModules.pullbackPushforwardAdjunction
-          (AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv
-        ((baseNaiveCotangent t).X 0)
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base S.sheaf)).homEquiv
+        ((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t).X 0)
         ((_root_.SheafOfModules.restrictScalars.{u}
-            (AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
+            (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHomOfSite
               (O := Stacks.SheafOfModules.inverseImageMiddleRing f) (O' := X.sheaf)
               (Stacks.SheafOfModules.ringedSpaceStructureMap f))).obj
           ((Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u}
@@ -958,42 +958,42 @@ theorem homEquiv_pulledNaiveCotangentMap_f_zero :
               (Stacks.SheafOfModules.inverseImageFirstRingMap f t ≫
                 Stacks.SheafOfModules.ringedSpaceStructureMap f)).X 0))
                   (modulePushforward_eq f)).symm =
-    (naiveCotangentPushMap f t).f 0 ≫
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentPushMap f t).f 0 ≫
       (modulePushforward f).map
         ((Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).hom.f 0) := by
-  refine (homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero_of_eq f.hom.base
+  refine (Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_inverseImageMap_comp_baseChangeSquareMap_f_zero_of_eq f.hom.base
     (Stacks.SheafOfModules.inverseImageBaseRingOnMiddle t) S.sheaf
     (Stacks.SheafOfModules.ringedSpaceStructureMap t) X.sheaf (inverseImageSheaf (f ≫ t))
     (Stacks.SheafOfModules.ringedSpaceStructureMap f)
       (Stacks.SheafOfModules.inverseImageCompIso f t).hom
     (Stacks.Sheaves.RingedSpaceDifferentials.inverseImageStructureMap (f ≫ t))
-    (Stacks.SheafOfModules.inverseImageCompIso_hom_comp f t) (baseRingPushMap f t)
-      (baseRingPushMap_comp_inverseImageCompIso_hom f t)
-    (structureComorphism f) (unit_comp_map_ringedSpaceStructureMap_eq f) _).trans ?_
+    (Stacks.SheafOfModules.inverseImageCompIso_hom_comp f t) (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseRingPushMap f t)
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseRingPushMap_comp_inverseImageCompIso_hom f t)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureComorphism f) (Stacks.AlgebraicGeometry.RingedSpaceThickening.unit_comp_map_ringedSpaceStructureMap_eq f) _).trans ?_
   refine Eq.trans ?_ (congrArg (fun g => _ ≫ (modulePushforward f).map g)
-    (naiveCotangentComplexCompIso_hom_f_zero f t)).symm
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentComplexCompIso_hom_f_zero f t)).symm
   simp
   rfl
 
 /-- **The two canonical maps `f^*𝖭𝖫_{S/S'} ⟶ 𝖭𝖫_{X/S'}` agree**: the one of **Stacks 0E1Z**
 (through **Stacks 08TM**) and the one of **Stacks 0GQ1**, up to the identifications of the
 models of `f^*𝖭𝖫_{S/S'}` and of `𝖭𝖫_{X/S'}`. -/
-theorem pulledNaiveCotangentModelIso_hom_comp_pulledNaiveCotangentMap :
-    (pulledNaiveCotangentModelIso f t).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso_hom_comp_pulledNaiveCotangentMap :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom ≫
         Stacks.NaiveCotangentCompositionTriangle.pulledNaiveCotangentMap f t =
-      pullbackNaiveCotangentMap f t ≫
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.pullbackNaiveCotangentMap f t ≫
         (Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).hom := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
   apply ((modulePullbackPushforwardAdjunction f).homEquiv _ _).injective
   refine Eq.trans ?_ ((modulePullbackPushforwardAdjunction f).homEquiv_naturality_right _ _).symm
   have hR : (modulePullbackPushforwardAdjunction f).homEquiv _ _
-        ((pullbackNaiveCotangentMap f t).f i) =
-      (naiveCotangentPushMap f t).f i :=
+        ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pullbackNaiveCotangentMap f t).f i) =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentPushMap f t).f i :=
     congrArg (fun φ => HomologicalComplex.Hom.f φ i)
-      (((Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction f)
-        (ComplexShape.up ℤ)).homEquiv _ _).apply_symm_apply (naiveCotangentPushMap f t))
+      (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction f)
+        (ComplexShape.up ℤ)).homEquiv _ _).apply_symm_apply (Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentPushMap f t))
   rw [hR]
-  have hL : ((pulledNaiveCotangentModelIso f t).hom ≫
+  have hL : ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom ≫
         Stacks.NaiveCotangentCompositionTriangle.pulledNaiveCotangentMap f t).f i =
       (modulePullbackIsoTwoStep f).hom.app _ ≫
         ((Stacks.SheafOfModules.towerExtendRestrictAdjunction.{u, u, u}
@@ -1016,14 +1016,14 @@ theorem pulledNaiveCotangentModelIso_hom_comp_pulledNaiveCotangentMap :
     refine Eq.trans ?_ (congrArg _ (congrArg (· ≫ _) (Functor.map_comp _ _ _).symm))
     rfl
   refine (congrArg _ hL).trans ?_
-  refine (modulePullbackPushforwardAdjunction_homEquiv_twoStep f _ _ _).trans ?_
-  refine (congrArg (· ≫ _) (twoStepAdjunctionComp_homEquiv_symm f _ _ _)).trans ?_
+  refine (Stacks.AlgebraicGeometry.RingedSpaceThickening.modulePullbackPushforwardAdjunction_homEquiv_twoStep f _ _ _).trans ?_
+  refine (congrArg (· ≫ _) (Stacks.AlgebraicGeometry.RingedSpaceThickening.twoStepAdjunctionComp_homEquiv_symm f _ _ _)).trans ?_
   by_cases h1 : i = -1
   · subst h1
-    exact homEquiv_pulledNaiveCotangentMap_f_negOne f t
+    exact Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_pulledNaiveCotangentMap_f_negOne f t
   by_cases h0 : i = 0
   · subst h0
-    exact homEquiv_pulledNaiveCotangentMap_f_zero f t
+    exact Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_pulledNaiveCotangentMap_f_zero f t
   exact (Stacks.SheafOfModules.naiveCotangentComplex_isZero_X.{u, u, u, u}
     (Opens.grothendieckTopology S.carrier) _ _ _ i h1 h0).eq_of_src _ _
 
@@ -1035,44 +1035,44 @@ section CloseToTriangle
 open Stacks.NaiveCotangentCompositionTriangle
 
 /-- `f^*NL_{S/S'}`, the degreewise pullback, in `D(𝒪_X)`. -/
-abbrev pulledBaseNaiveCotangentObj : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)) :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledBaseNaiveCotangentObj : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing X)) :=
   DerivedCategory.Q.obj (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (baseNaiveCotangent t))
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t))
 
 /-- The comparison `Lf^*NL_{S/S'} ⟶ f^*NL_{S/S'}` of Stacks 06YJ. -/
-abbrev remarkPullbackComparison :
-    derivedPullbackNaiveCotangent f t ⟶ pulledBaseNaiveCotangentObj f t :=
-  Stacks.DerivedPullback.Composition.derivedPullbackComparisonOnComplex f (baseNaiveCotangent t)
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangent f t ⟶ Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledBaseNaiveCotangentObj f t :=
+  Stacks.DerivedPullback.Composition.derivedPullbackComparisonOnComplex f (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t)
 
 /-- The canonical map `f^*NL_{S/S'} ⟶ NL_{X/S'}` of Stacks 0GQ1, in `D(𝒪_X)`. -/
-abbrev remarkPulledMap :
-    pulledBaseNaiveCotangentObj f t ⟶ relativeNaiveCotangentObj (f ≫ t) :=
-  DerivedCategory.Q.map (pullbackNaiveCotangentMap f t)
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPulledMap :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledBaseNaiveCotangentObj f t ⟶ Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObj (f ≫ t) :=
+  DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.pullbackNaiveCotangentMap f t)
 
 /-- The canonical map `f^*NL_{S/S'} ⟶ C(NL_{X/S'} ⟶ NL_{X/S})[-1]` of Stacks 0E1Z, in
 `D(𝒪_X)`. -/
-abbrev remarkConeMap :
-    pulledBaseNaiveCotangentObj f t ⟶ (triangle f t).obj₁ :=
-  DerivedCategory.Q.map ((pulledNaiveCotangentModelIso f t).hom ≫
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledBaseNaiveCotangentObj f t ⟶ (triangle f t).obj₁ :=
+  DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom ≫
     Stacks.SheafOfModules.ringedSpaceNaiveCotangentConeMap f t)
 
 /-- The triangle `C(NL_{X/S'} ⟶ NL_{X/S})[-1] ⟶ NL_{X/S'} ⟶ NL_{X/S} ⟶` of `D(𝒪_X)` on the
 remark's second map. -/
-def remarkConeTriangle : Triangle (DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle : Triangle (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing X))) :=
   Triangle.mk (-((triangle f t).mor₁ ≫
       DerivedCategory.Q.map (Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).inv))
-    (relativeNaiveCotangentObjMap f t) (-(triangle f t).mor₃)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObjMap f t) (-(triangle f t).mor₃)
 
 /-- The iso `-𝟙` on the first vertex. -/
-def remarkNegIdIso (Y : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) : Y ≅ Y where
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkNegIdIso (Y : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing X))) : Y ≅ Y where
   hom := -𝟙 Y
   inv := -𝟙 Y
 
 /-- The triangle on the remark's second map with the cocone as first vertex is distinguished. -/
-theorem remarkConeTriangle_distinguished :
-    remarkConeTriangle f t ∈ distTriang _ := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle_distinguished :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle f t ∈ distTriang _ := by
   refine isomorphic_distinguished _ (triangle_distinguished f t) _ ?_
-  refine Triangle.isoMk _ _ (remarkNegIdIso _)
+  refine Triangle.isoMk _ _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkNegIdIso _)
     (DerivedCategory.Q.mapIso (Stacks.SheafOfModules.naiveCotangentComplexCompIso f t)) (Iso.refl _)
     ?_ ?_ ?_
   · refine (Preadditive.neg_comp _ _).trans ?_
@@ -1086,7 +1086,7 @@ theorem remarkConeTriangle_distinguished :
     exact Category.comp_id _
   · refine (Category.comp_id _).trans ?_
     exact (congrArg DerivedCategory.Q.map
-      (naiveCotangentComplexCompIso_hom_comp_relativeNaiveCotangentMap f t).symm).trans
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentComplexCompIso_hom_comp_relativeNaiveCotangentMap f t).symm).trans
         (Functor.map_comp _ _ _)
   · refine Eq.trans ?_ (Category.id_comp _).symm
     refine (congrArg (_ ≫ ·) ((Functor.map_neg _).trans
@@ -1096,12 +1096,12 @@ theorem remarkConeTriangle_distinguished :
     exact neg_neg _
 
 /-- The canonical map of **Stacks 0E1Z** lifts `f^*𝖭𝖫_{S/S'} ⟶ 𝖭𝖫_{X/S'}` along the cocone. -/
-theorem remarkConeMap_comp_mor₁ :
-    remarkConeMap f t ≫ (remarkConeTriangle f t).mor₁ = remarkPulledMap f t := by
-  have h1 : DerivedCategory.Q.map ((pulledNaiveCotangentModelIso f t).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap_comp_mor₁ :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap f t ≫ (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle f t).mor₁ = Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPulledMap f t := by
+  have h1 : DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom ≫
         Stacks.SheafOfModules.ringedSpaceNaiveCotangentConeMap f t) ≫
         DerivedCategory.Q.map (mappingCocone.fst (relativeNaiveCotangentMap f t)) =
-      -(DerivedCategory.Q.map (pullbackNaiveCotangentMap f t ≫
+      -(DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.pullbackNaiveCotangentMap f t ≫
         (Stacks.SheafOfModules.naiveCotangentComplexCompIso f t).hom)) := by
     refine (Functor.map_comp DerivedCategory.Q _ _).symm.trans ?_
     refine (congrArg DerivedCategory.Q.map ((Category.assoc _ _ _).trans
@@ -1111,7 +1111,7 @@ theorem remarkConeMap_comp_mor₁ :
     refine (Preadditive.comp_neg _ _).trans ?_
     exact congrArg Neg.neg ((Functor.map_comp DerivedCategory.Q _ _).symm.trans
       (congrArg DerivedCategory.Q.map
-        (pulledNaiveCotangentModelIso_hom_comp_pulledNaiveCotangentMap f t)))
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso_hom_comp_pulledNaiveCotangentMap f t)))
   refine (Preadditive.comp_neg _ _).trans ?_
   refine (congrArg Neg.neg ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) h1))).trans ?_
   refine (congrArg Neg.neg (Preadditive.neg_comp _ _)).trans ?_
@@ -1122,100 +1122,100 @@ theorem remarkConeMap_comp_mor₁ :
     ((congrArg (_ ≫ ·) (Iso.hom_inv_id _)).trans (Category.comp_id _))
 
 /-- The remark's first map is the comparison `Lf^* ⟶ f^*` followed by the canonical map. -/
-theorem remarkPullbackComparison_comp_pulledMap :
-    remarkPullbackComparison f t ≫ remarkPulledMap f t = derivedPullbackNaiveCotangentMap f t :=
-  (derivedPullbackNaiveCotangentMap_eq f).symm
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison_comp_pulledMap :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison f t ≫ Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPulledMap f t = Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangentMap f t :=
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangentMap_eq f).symm
 
 /-- `Hⁿ` of the canonical map of **Stacks 0E1Z**, read on complexes. -/
-theorem homologyFunctor_map_remarkConeMap (n : ℤ) :
-    (DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) n).map
-        (remarkConeMap f t) =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homologyFunctor_map_remarkConeMap (n : ℤ) :
+    (DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) n).map
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap f t) =
       (DerivedCategory.homologyFunctorFactors
-        (SheafOfModules.{u} (structureSheafRing X)) n).hom.app _ ≫
-        HomologicalComplex.homologyMap ((pulledNaiveCotangentModelIso f t).hom ≫
+        (SheafOfModules.{u} (Stacks.structureSheafRing X)) n).hom.app _ ≫
+        HomologicalComplex.homologyMap ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom ≫
           Stacks.SheafOfModules.ringedSpaceNaiveCotangentConeMap f t) n ≫
         (DerivedCategory.homologyFunctorFactors
-          (SheafOfModules.{u} (structureSheafRing X)) n).inv.app _ :=
+          (SheafOfModules.{u} (Stacks.structureSheafRing X)) n).inv.app _ :=
   (NatIso.naturality_2 (DerivedCategory.homologyFunctorFactors
-    (SheafOfModules.{u} (structureSheafRing X)) n) _).symm
+    (SheafOfModules.{u} (Stacks.structureSheafRing X)) n) _).symm
 
 /-- The canonical map of **Stacks 0E1Z** is an isomorphism on `H⁰`. -/
-instance isIso_homologyFunctor_zero_remarkConeMap :
-    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).map
-      (remarkConeMap f t)) := by
-  rw [homologyFunctor_map_remarkConeMap]
-  have : IsIso (HomologicalComplex.homologyMap ((pulledNaiveCotangentModelIso f t).hom ≫
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.isIso_homologyFunctor_zero_remarkConeMap :
+    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).map
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap f t)) := by
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.homologyFunctor_map_remarkConeMap]
+  have : IsIso (HomologicalComplex.homologyMap ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom ≫
       Stacks.SheafOfModules.ringedSpaceNaiveCotangentConeMap f t) 0) := by
-    refine (HomologicalComplex.homologyMap_comp (pulledNaiveCotangentModelIso f t).hom
+    refine (HomologicalComplex.homologyMap_comp (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom
       (Stacks.SheafOfModules.ringedSpaceNaiveCotangentConeMap f t) 0).symm ▸ ?_
     exact IsIso.comp_isIso' (Iso.isIso_hom ((HomologicalComplex.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ) 0).mapIso
-        (pulledNaiveCotangentModelIso f t)))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) (ComplexShape.up ℤ) 0).mapIso
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t)))
       (Stacks.SheafOfModules.isIso_homologyMap_ringedSpaceNaiveCotangentConeMap_zero f t)
   exact IsIso.comp_isIso' (Iso.isIso_hom ((DerivedCategory.homologyFunctorFactors
-      (SheafOfModules.{u} (structureSheafRing X)) 0).app _))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).app _))
     (IsIso.comp_isIso' this (Iso.isIso_inv ((DerivedCategory.homologyFunctorFactors
-      (SheafOfModules.{u} (structureSheafRing X)) 0).app _)))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).app _)))
 
 /-- The canonical map of **Stacks 0E1Z** is surjective on `H⁻¹`. -/
-instance epi_homologyFunctor_negOne_remarkConeMap :
-    Epi ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) (-1)).map
-      (remarkConeMap f t)) := by
-  rw [homologyFunctor_map_remarkConeMap]
-  have : Epi (HomologicalComplex.homologyMap ((pulledNaiveCotangentModelIso f t).hom ≫
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.epi_homologyFunctor_negOne_remarkConeMap :
+    Epi ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) (-1)).map
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap f t)) := by
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.homologyFunctor_map_remarkConeMap]
+  have : Epi (HomologicalComplex.homologyMap ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom ≫
       Stacks.SheafOfModules.ringedSpaceNaiveCotangentConeMap f t) (-1)) := by
-    refine (HomologicalComplex.homologyMap_comp (pulledNaiveCotangentModelIso f t).hom
+    refine (HomologicalComplex.homologyMap_comp (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t).hom
       (Stacks.SheafOfModules.ringedSpaceNaiveCotangentConeMap f t) (-1)).symm ▸ ?_
     have := Stacks.SheafOfModules.epi_homologyMap_ringedSpaceNaiveCotangentConeMap_negOne f t
     exact epi_comp' (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom ((HomologicalComplex.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ) (-1)).mapIso
-        (pulledNaiveCotangentModelIso f t))))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) (ComplexShape.up ℤ) (-1)).mapIso
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentModelIso f t))))
       (Stacks.SheafOfModules.epi_homologyMap_ringedSpaceNaiveCotangentConeMap_negOne f t)
   exact epi_comp' (@IsIso.epi_of_iso _ _ _ _ _
     (Iso.isIso_hom ((DerivedCategory.homologyFunctorFactors
-      (SheafOfModules.{u} (structureSheafRing X)) (-1)).app _)))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) (-1)).app _)))
     (epi_comp' this (@IsIso.epi_of_iso _ _ _ _ _
       (Iso.isIso_inv ((DerivedCategory.homologyFunctorFactors
-      (SheafOfModules.{u} (structureSheafRing X)) (-1)).app _))))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) (-1)).app _))))
 
 /-- `𝖭𝖫_{S/S'}` lives in degrees `≤ 0`. -/
-instance baseNaiveCotangent_isStrictlyLE : (baseNaiveCotangent t).IsStrictlyLE 0 :=
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent_isStrictlyLE : (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t).IsStrictlyLE 0 :=
   (CochainComplex.isStrictlyLE_iff _ 0).2 fun i hi =>
     Stacks.SheafOfModules.naiveCotangentComplex_isZero_X.{u, u, u, u} _ _ _ _ i (by omega)
       (by omega)
 
 /-- The comparison `Lf^*𝖭𝖫_{S/S'} ⟶ f^*𝖭𝖫_{S/S'}` is an isomorphism on `H⁰`. -/
-instance isIso_homologyFunctor_zero_remarkPullbackComparison :
-    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).map
-      (remarkPullbackComparison f t)) := by
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.isIso_homologyFunctor_zero_remarkPullbackComparison :
+    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).map
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison f t)) := by
   open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
   have := isIso_homologyFunctor_map_derivedPullbackComparison_app
-    f (baseNaiveCotangent t) 0 inferInstance
+    f (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseNaiveCotangent t) 0 inferInstance
   refine (congrArg (fun k => IsIso k)
     ((Functor.map_comp (DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing X)) 0)
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0)
     _ _).trans (congrArg (_ ≫ ·) ((Functor.map_comp _ _ _).trans (congrArg (_ ≫ ·)
       (Functor.map_comp _ _ _)))))).mpr ?_
   exact IsIso.comp_isIso' (Iso.isIso_hom
-      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).mapIso
+      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).mapIso
         ((derivedPullback f).mapIso ((DerivedCategory.quotientCompQhIso _).app _).symm)))
     (IsIso.comp_isIso' this (IsIso.comp_isIso' (Iso.isIso_hom
-      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).mapIso
+      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).mapIso
         (DerivedCategory.Qh.mapIso
           (((modulePullback f).mapHomotopyCategoryFactors (ComplexShape.up ℤ)).app _))))
       (Iso.isIso_hom ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} (structureSheafRing X)) 0).mapIso
+        (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).mapIso
         ((DerivedCategory.quotientCompQhIso _).app _)))))
 
 /-- The remark's two maps compose to zero in `D(𝒪_X)`. -/
-theorem derivedPullbackNaiveCotangentMap_comp_relativeNaiveCotangentObjMap :
-    derivedPullbackNaiveCotangentMap f t ≫ relativeNaiveCotangentObjMap f t = 0 := by
-  refine (congrArg (· ≫ relativeNaiveCotangentObjMap f t)
-    ((remarkPullbackComparison_comp_pulledMap f t).symm.trans
-      (congrArg (_ ≫ ·) (remarkConeMap_comp_mor₁ f t).symm))).trans ?_
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangentMap_comp_relativeNaiveCotangentObjMap :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangentMap f t ≫ Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObjMap f t = 0 := by
+  refine (congrArg (· ≫ Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObjMap f t)
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison_comp_pulledMap f t).symm.trans
+      (congrArg (_ ≫ ·) (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap_comp_mor₁ f t).symm))).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·)
-    (comp_distTriang_mor_zero₁₂ _ (remarkConeTriangle_distinguished f t))))).trans ?_
+    (comp_distTriang_mor_zero₁₂ _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle_distinguished f t))))).trans ?_
   exact (congrArg (_ ≫ ·) comp_zero).trans comp_zero
 
 /-- **Stacks Project, Tag 0GQ4**, what the remark's two maps
@@ -1233,21 +1233,21 @@ triangle, by **Stacks 0E1Z**.  Precisely:
 So the maps form a distinguished triangle exactly when the comparison with the cone is an
 isomorphism; the remark only says they are close to one, and nothing more is claimed. -/
 @[stacks 0GQ4]
-theorem naiveCotangentRemark_closeToDistinguishedTriangle :
-    derivedPullbackNaiveCotangentMap f t ≫ relativeNaiveCotangentObjMap f t = 0 ∧
-    remarkPullbackComparison f t ≫ remarkPulledMap f t = derivedPullbackNaiveCotangentMap f t ∧
-    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).map
-      (remarkPullbackComparison f t)) ∧
-    remarkConeTriangle f t ∈ distTriang _ ∧
-    (remarkConeTriangle f t).mor₂ = relativeNaiveCotangentObjMap f t ∧
-    remarkConeMap f t ≫ (remarkConeTriangle f t).mor₁ = remarkPulledMap f t ∧
-    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).map
-      (remarkConeMap f t)) ∧
-    Epi ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) (-1)).map
-      (remarkConeMap f t)) :=
-  ⟨derivedPullbackNaiveCotangentMap_comp_relativeNaiveCotangentObjMap f t,
-    remarkPullbackComparison_comp_pulledMap f t, inferInstance,
-    remarkConeTriangle_distinguished f t, rfl, remarkConeMap_comp_mor₁ f t, inferInstance,
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.naiveCotangentRemark_closeToDistinguishedTriangle :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangentMap f t ≫ Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObjMap f t = 0 ∧
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison f t ≫ Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPulledMap f t = Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangentMap f t ∧
+    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).map
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison f t)) ∧
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle f t ∈ distTriang _ ∧
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle f t).mor₂ = Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObjMap f t ∧
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap f t ≫ (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle f t).mor₁ = Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPulledMap f t ∧
+    IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) 0).map
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap f t)) ∧
+    Epi ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X)) (-1)).map
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap f t)) :=
+  ⟨Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangentMap_comp_relativeNaiveCotangentObjMap f t,
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkPullbackComparison_comp_pulledMap f t, inferInstance,
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeTriangle_distinguished f t, rfl, Stacks.AlgebraicGeometry.RingedSpaceThickening.remarkConeMap_comp_mor₁ f t, inferInstance,
     inferInstance⟩
 
 end CloseToTriangle

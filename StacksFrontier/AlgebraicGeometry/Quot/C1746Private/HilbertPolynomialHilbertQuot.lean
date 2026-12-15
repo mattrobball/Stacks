@@ -43,15 +43,17 @@ see Quot, Lemma 0D00. Thus this lemma is an immediate consequence of Lemma 0DPD.
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Preimage
 
@@ -146,3 +148,4 @@ end HilbertPolynomial
 end AlgebraicGeometry.Space
 
 end
+end Stacks

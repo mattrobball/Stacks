@@ -64,9 +64,10 @@ counterpart `AlgebraicGeometry.SimplicialScheme.isIso_iff_forall_isIso_component
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SimplicialSiteSituation
 
@@ -117,8 +118,8 @@ that component, by the comparison of Stacks 00XR (1): the component inclusion is
 well as continuous, so the sheafification in the inverse image is unnecessary. -/
 noncomputable def componentMorphismInverseImageIsoRestrict (n : SimplexCategory) :
     (componentMorphism S n).inverseImage ≅ S.restrict.{u, u} n :=
-  (componentFunctor S n).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type u) (S.componentTopology n) S.totalTopology
+  (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (componentFunctor S n)
+    (Type u) (S.componentTopology n) S.totalTopology)
 
 /-- **The restrictions of sheaves of sets to the simplicial components jointly reflect
 surjections.** A morphism of sheaves on the total site is an epimorphism as soon as its
@@ -214,3 +215,4 @@ end Modules
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

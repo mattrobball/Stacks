@@ -47,20 +47,22 @@ that hypercovering:
 * [Stacks Project, Tag 09X8](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fppf hypercoverings as hypercovering augmentations -/
 
 section Augmentation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A one-member fppf covering is a covering of the big fppf pretopology** of algebraic spaces
 over the big fppf site of schemes `B`: the chosen representative of the one-member family is
@@ -80,7 +82,7 @@ theorem singleton_mem_pretopologyBigFppfPretopology_of_isFppfCovering
   rcases hCE with ⟨hU, hCE'⟩
   change X = X₁ at hU
   subst hU
-  have hpres := PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE'
+  have hpres := CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE'
   refine ⟨E₁, ?_, hE₁⟩
   exact (PreZeroHypercover.presieve₀_singleton.{_, _, u + 2} f).symm.trans hpres
 
@@ -92,7 +94,7 @@ same morphisms, and each generates a covering by
 `AlgebraicGeometry.Space.singleton_mem_pretopologyBigFppfPretopology_of_isFppfCovering`. -/
 theorem isHypercoveringAugmentation_bigFppf_of_isHypercovering
     (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
-    (hA : (fppfCoveringMorphisms B S hS).IsHypercovering A) :
+    (hA : (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS) A)) :
     IsHypercoveringAugmentation
       (bigFppfSpaceSiteOfSchemeSite B S hS).pretopologyBigFppfPretopology A.left A.hom :=
   ⟨singleton_mem_pretopologyBigFppfPretopology_of_isFppfCovering B S hS _ hA.map_zero,
@@ -106,7 +108,7 @@ end Augmentation
 
 section SchemeCechNerve
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The schemes of a big fppf site over `S` have finite limits (Stacks 022K). -/
 local instance hasFiniteLimits_bigFppfOver_of_siteCategory :
@@ -163,12 +165,12 @@ def isLimitSchemeCechNerveCone (n : ℕ) :=
 /-- A vertex map of the Čech nerve of `q`, followed by the unique coordinate of the degree-zero
 term, is the coordinate of the vertex. -/
 theorem schemeCechNerve_vertexMap_π (n : ℕ) (i : Fin (n + 1)) :
-    (schemeCechNerve q).vertexMap n i ≫
+    (CategoryTheory.SimplicialObject.Augmented.vertexMap (schemeCechNerve q) n i) ≫
         (schemeSpaceFunctor B S hS).map (WidePullback.π (fun _ : Fin 1 => q) 0) =
       (schemeSpaceFunctor B S hS).map (WidePullback.π (fun _ : Fin (n + 1) => q) i) :=
   ((schemeSpaceFunctor B S hS).map_comp _ _).symm.trans
     (congrArg (schemeSpaceFunctor B S hS).map
-      (Arrow.augmentedCechNerve_vertexMap_π (Arrow.mk q) n i))
+      (CategoryTheory.Arrow.augmentedCechNerve_vertexMap_π (Arrow.mk q) n i))
 
 /-- The augmentation of the Čech nerve of `q` in degree `n`. -/
 theorem schemeCechNerve_hom_app (n : ℕ) :
@@ -235,10 +237,10 @@ theorem schemeCechNerveLift_π {n : ℕ} {Q : AlgebraicSpaces B S hS}
 /-- **The terms of the Čech nerve of `q`, as algebraic spaces, are the self-products of its
 degree-zero term** over `T₀`, through the vertex maps. -/
 def isLimitVertexFanSchemeCechNerve (n : ℕ) :
-    IsLimit (Fan.mk ((schemeCechNerve q).over.obj (op ⦋n⦌))
-      ((schemeCechNerve q).overProj (schemeCechNerve q).vertexMap
-        (schemeCechNerve q).vertexMap_comp_hom n)) := by
-  have hw : ∀ (s : Fan fun _ : Fin (n + 1) => (schemeCechNerve q).over.obj (op ⦋0⦌))
+    IsLimit (Fan.mk ((CategoryTheory.SimplicialObject.Augmented.over (schemeCechNerve q)).obj (op ⦋n⦌))
+      ((CategoryTheory.SimplicialObject.Augmented.overProj (schemeCechNerve q) (CategoryTheory.SimplicialObject.Augmented.vertexMap (schemeCechNerve q))
+        (CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom (schemeCechNerve q)) n))) := by
+  have hw : ∀ (s : Fan fun _ : Fin (n + 1) => (CategoryTheory.SimplicialObject.Augmented.over (schemeCechNerve q)).obj (op ⦋0⦌))
       (i : Fin (n + 1)), ((s.proj i).left ≫
         (schemeSpaceFunctor B S hS).map (WidePullback.π (fun _ : Fin 1 => q) 0)) ≫
           (schemeSpaceFunctor B S hS).map q = s.pt.hom := fun s i =>
@@ -247,11 +249,11 @@ def isLimitVertexFanSchemeCechNerve (n : ℕ) :
   refine Fan.IsLimit.mk _ (fun s => Over.homMk (schemeCechNerveLift q s.pt.hom _ (hw s))
     (schemeCechNerveLift_base q _ _ _)) (fun s i => ?_) (fun s m hm => ?_)
   · refine Over.OverMorphism.ext ?_
-    change schemeCechNerveLift q s.pt.hom _ (hw s) ≫ (schemeCechNerve q).vertexMap n i =
+    change schemeCechNerveLift q s.pt.hom _ (hw s) ≫ (CategoryTheory.SimplicialObject.Augmented.vertexMap (schemeCechNerve q) n i) =
       (s.proj i).left
     refine schemeCechNerve_hom_ext q (n := 0) ?_ fun j => ?_
     · exact (Category.assoc _ _ _).trans
-        ((congrArg _ ((schemeCechNerve q).vertexMap_comp_hom n i)).trans
+        ((congrArg _ ((CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom (schemeCechNerve q) n i))).trans
           ((schemeCechNerveLift_base q _ _ _).trans (Over.w (s.proj i)).symm))
     · obtain rfl : j = 0 := Fin.fin_one_eq_zero j
       exact (Category.assoc _ _ _).trans
@@ -271,9 +273,9 @@ hypercovering**: for `q : V ⟶ T₀` an fppf covering and `t : T₀ ⟶ Y`, the
 theorem isHypercovering_augmentedBaseChange_schemeCechNerve {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (t : (schemeSpaceFunctor B S hS).obj T₀ ⟶ Y)
     (hq : fppfCoveringMorphisms B S hS ((schemeSpaceFunctor B S hS).map q)) :
-    (fppfCoveringMorphisms B S hS).IsHypercovering
-      (augmentedBaseChange f (schemeCechNerve q) t) := by
-  refine MorphismProperty.isHypercovering_of_isLimit_vertexFan _ _
+    (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS)
+      (augmentedBaseChange f (schemeCechNerve q) t)) := by
+  refine CategoryTheory.MorphismProperty.isHypercovering_of_isLimit_vertexFan _ _
     (fun n => isLimitVertexFanAugmentedBaseChange f (schemeCechNerve q) t
       (fun k => isLimitVertexFanSchemeCechNerve q k) n) ?_
   refine fppfCoveringMorphisms_of_isPullback
@@ -291,7 +293,7 @@ end SchemeCechNerve
 
 namespace ComplexesSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : ComplexesSituation B S hS}
 
 namespace CechCover
@@ -331,9 +333,9 @@ structure SmallRefinement where
 /-- A flat, surjective morphism locally of finite presentation of schemes of the site is an fppf
 covering morphism of the algebraic spaces they represent. -/
 theorem fppfCoveringMorphisms_schemeSpaceFunctor_map {U W : BigFppfOver B S hS} (q : U ⟶ W)
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hf : Flat ((BigFppfOver.toScheme B S hS).map q))
-    (hp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q)) :
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q))
+    (hp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q)) :
     fppfCoveringMorphisms B S hS ((schemeSpaceFunctor B S hS).map q) :=
   isFppfCovering_yoneda_map.{u, 0} B S hS (U := W) (fun _ : Unit => U) (fun _ => q)
     (fun _ => hf) (fun _ => hp) (fun x => by
@@ -422,7 +424,7 @@ theorem nerve_hom_app (n : ℕ) :
 
 /-- **The nerve is an fppf hypercovering** of `X_T`, in the sense of the fppf covering morphisms
 (the sense of Stacks 0DL9 in this library). -/
-theorem isHypercovering_nerve : (fppfCoveringMorphisms B S hS).IsHypercovering R.nerve :=
+theorem isHypercovering_nerve : (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS) R.nerve) :=
   isHypercovering_augmentedBaseChange_schemeCechNerve R.q D.f T.hom R.fppf
 
 /-- **The nerve is a hypercovering augmentation for the big fppf pretopology** of algebraic
@@ -442,3 +444,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

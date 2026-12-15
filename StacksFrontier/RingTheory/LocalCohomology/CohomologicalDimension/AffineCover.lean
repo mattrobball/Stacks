@@ -51,7 +51,7 @@ namespace AlgebraicGeometry.Scheme.Opens
 
 /-- An open subscheme of a separated scheme is separated: its structure morphism factors as the
 open immersion followed by the structure morphism of the ambient scheme. -/
-theorem isSeparated_toScheme {X : Scheme.{u}} [X.IsSeparated] (U : X.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.isSeparated_toScheme {X : Scheme.{u}} [X.IsSeparated] (U : X.Opens) :
     U.toScheme.IsSeparated :=
   ⟨by rw [← terminal.comp_from U.ι]; infer_instance⟩
 
@@ -71,7 +71,7 @@ theorem isZero_hgroup_complZeroLocusOpen_of_affine_cover
     (n : ℕ) (hn : c ≤ n) :
     IsZero (Hgroup ((complZeroLocusOpen A I) : Scheme).ringCatSheaf ⊤ n F) := by
   have hsep : (complZeroLocusOpen A I).toScheme.IsSeparated :=
-    Scheme.Opens.isSeparated_toScheme _
+    AlgebraicGeometry.Scheme.Opens.isSeparated_toScheme _
   have hqc := hF
   refine Stacks.Cohomology.AffineCover.isZero_cohomology_of_finite_affine_cover
     (complZeroLocusOpen A I).toScheme (fun i => (complZeroLocusOpen A I).ι ⁻¹ᵁ V i)

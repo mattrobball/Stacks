@@ -18,25 +18,27 @@ space `X` with a morphism `f : X ⟶ Y` is the lower-shriek extension `Λ X_A` o
 * `AlgebraicGeometry.Space.exists_relocalizeSpec_of_isAffineSpace`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The spectrum of the ring of global functions of an affine object `T` of the big fppf site,
 over `S` through `Spec Γ(T, 𝒪_T) ≅ T ⟶ S`. -/
-def specGlobalSectionsBase (T : BigFppfOver B S hS) [IsAffine T.left.obj] :
+def specGlobalSectionsBase (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine T.left.obj] :
     B.obj (@contains_spec_globalSections_of_isAffine _ _ hS T ‹_›) ⟶ B.obj hS :=
   (ObjectProperty.isoMk _ T.left.obj.isoSpec.symm).hom ≫ T.hom
 
 /-- An affine object of the big fppf site, read over the spectrum of its ring of global
 functions: `h_{(Spec Γ(T, 𝒪_T), g)} ≅ h_T`. -/
-def specGlobalSectionsIso (T : BigFppfOver B S hS) [IsAffine T.left.obj] :
+def specGlobalSectionsIso (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine T.left.obj] :
     schemeSpace (Over.mk (specGlobalSectionsBase T)) ≅ schemeSpace T :=
   (schemeSpaceFunctor B S hS).mapIso
     (Over.isoMk (ObjectProperty.isoMk _ T.left.obj.isoSpec.symm) rfl)
@@ -48,13 +50,13 @@ over the spectrum of a ring** (Stacks 04SG). For `f : X ⟶ Y` with `Y` affine t
 under which `f` is the lower-shriek extension of the structure morphism of `X_A`. -/
 theorem exists_relocalizeSpec_of_isAffineSpace {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hY : IsAffineSpace B S hS Y.obj) :
-    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (Spec (.of A)))
+    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
       (g : B.obj hA ⟶ B.obj hS) (eY : Y ≅ schemeSpace (Over.mk g))
-      (XA : AlgebraicSpaces B (Spec (.of A)) hA) (e : relocalizeSpace B hA hS g XA ≅ X),
+      (XA : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) (e : relocalizeSpace B hA hS g XA ≅ X),
       e.hom ≫ f ≫ eY.hom =
         relocalizeHom B hA hS g (toFinalHom B hA XA) ≫ relocalizeBaseHom B hA hS g := by
   obtain ⟨T, hT, ⟨i⟩⟩ := hY
-  have : IsAffine T.left.obj := hT
+  have : AlgebraicGeometry.IsAffine T.left.obj := hT
   let eY : Y ≅ schemeSpace (Over.mk (specGlobalSectionsBase T)) :=
     ObjectProperty.isoMk _ i ≪≫ (specGlobalSectionsIso T).symm
   obtain ⟨XA, e, he⟩ := exists_relocalizeSpace_iso B
@@ -66,3 +68,4 @@ theorem exists_relocalizeSpec_of_isAffineSpace {X Y : AlgebraicSpaces B S hS} (f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

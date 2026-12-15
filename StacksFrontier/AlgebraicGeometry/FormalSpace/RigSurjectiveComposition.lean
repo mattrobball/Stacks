@@ -65,11 +65,13 @@ a third, so the discharge is made here.
 * [Stacks Project, Tag 0GBS](https://stacks.math.columbia.edu/tag/0GBS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -93,7 +95,7 @@ composite is Stacks 0AQ0, whose hypothesis on the source of `g` is `hX`. The sit
 Stacks 0AIF for `D'` is not assumed: `R'` is adic and adically complete and carries a quotient
 system, so its cardinality is below the cutoff of the site. -/
 theorem isRepresentableByAlgebraicSpacesULift_of_comp_eq_formalSpectrumMap_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R R' : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [IsLinearTopology R R] [CommRing R'] [IsDomain R']
     [IsDiscreteValuationRing R'] [TopologicalSpace R'] [IsTopologicalRing R']
@@ -148,7 +150,7 @@ is what Stacks 0AQ0 asks of the source of the second factor, and the source of S
 assumes it of `Y` in the stronger form of a locally Noetherian formal algebraic space. -/
 @[stacks 0AQR]
 theorem IsRigSurjective.comp_of_isFormalAlgebraicSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hY : IsFormalAlgebraicSpace B S hS Y)
     (hf : IsLocallyOfFiniteType B S hS f) (hg : IsLocallyOfFiniteType B S hS g)
@@ -196,3 +198,4 @@ theorem IsRigSurjective.comp_of_isFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

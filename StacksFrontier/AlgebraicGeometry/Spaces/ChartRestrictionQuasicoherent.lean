@@ -104,15 +104,17 @@ quasi-coherence of the module itself.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The comparison functor of Stacks 04M0 is cocontinuous: a dense subsite inclusion is. -/
@@ -194,8 +196,8 @@ This is `Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff` — Stacks 03D
 of Stacks 03DL — at the equivalence of ringed sites of Stacks 04M0. -/
 theorem isQuasicoherentOnSite_chartSmallEtaleRestriction_iff
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (U : SmallEtale B S hS X.obj) :
-    (chartSmallEtaleRestriction B S hS X M U).IsQuasicoherentOnSite ↔
-      (M.over U).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (chartSmallEtaleRestriction B S hS X M U)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over U)) :=
   @Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff _ _ _ _
     ((SmallEtale.topology B S hS X.obj).over U)
     (SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
@@ -213,11 +215,12 @@ the small étale site of the chart as a *ringed* site, by
 `AlgebraicGeometry.Space.reindexRing_chartLocalizationEquivalence`. -/
 theorem isQuasicoherentOnSite_chartSmallEtaleRestriction
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (U : SmallEtale B S hS X.obj) :
-    (chartSmallEtaleRestriction B S hS X M U).IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (U : SmallEtale B S hS X.obj) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (chartSmallEtaleRestriction B S hS X M U)) :=
   (isQuasicoherentOnSite_chartSmallEtaleRestriction_iff B S hS X M U).2
     (Stacks.SheafOfModules.isQuasicoherent_over M hM U)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,13 +49,15 @@ below use `Z_{k+1}(X)`.
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory MonoidalCategory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -502,3 +504,4 @@ end Cap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

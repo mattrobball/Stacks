@@ -42,13 +42,15 @@ the envelope of that image.
 * [Stacks Project, Tag 09QH](https://stacks.math.columbia.edu/tag/09QH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {T : Type u} [Category.{v} T] [Preadditive T] [HasZeroObject T] [HasShift T ℤ]
   [∀ n : ℤ, (shiftFunctor T n).Additive] [Pretriangulated T] [IsTriangulated T]
@@ -74,18 +76,18 @@ indexed by `Type w`. If the compact object `E` is a weak generator of `T`, then 
 envelope of `E` is exactly the property of being a compact object. -/
 theorem triangEnvelope_singleton_eq_isCompactObject_of_locallySmall [LocallySmall.{w} T]
     [HasCoproducts.{w} T] (E : T) [IsCompactObject.{w} E]
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
     (ObjectProperty.singleton E).triangEnvelope = IsCompactObject.{w, _, _} (C := T) := by
   refine le_antisymm (triangEnvelope_singleton_le_isCompactObject E) (fun X hX => ?_)
   obtain ⟨D, _, _, _, _, _, _, e, _, _, _, _, _, _, hD⟩ :=
-    exists_triangulatedEquivalence_of_locallySmall.{w} T
+    Pretriangulated.exists_triangulatedEquivalence_of_locallySmall.{w} T
   have := hD inferInstance
   have : HasCoproducts.{w} D := ⟨fun _ => Adjunction.hasColimitsOfShape_of_equivalence e.inverse⟩
   have : IsCompactObject.{w} (e.functor.obj E) :=
     (isCompactObject_iff_isCompactObject_obj e.functor E).1 inferInstance
   have henv :=
     ((isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
-      (e.functor.obj E)).1 (isWeakTriangulatedGenerator_obj_of_equivalence e E hE)).1
+      (e.functor.obj E)).1 (Pretriangulated.isWeakTriangulatedGenerator_obj_of_equivalence e E hE)).1
   -- The image of `X` is compact, hence in the envelope of the image of `E`.
   have hFX : (ObjectProperty.singleton (e.functor.obj E)).triangEnvelope (e.functor.obj X) := by
     rw [henv]
@@ -110,7 +112,7 @@ of [Stacks, Tags 0GFC and 0GFD], where `P` is perfectness and its identification
 compactness is [Stacks, Tag 09M8], respectively [Stacks, Tag 0AED]. -/
 theorem triangEnvelope_singleton_eq_of_isCompactObject_iff_of_locallySmall [LocallySmall.{w} T]
     [HasCoproducts.{w} T] (E : T) [IsCompactObject.{w} E]
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) (P : ObjectProperty T)
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) (P : ObjectProperty T)
     (hP : ∀ X : T, IsCompactObject.{w} X ↔ P X) :
     (ObjectProperty.singleton E).triangEnvelope = P := by
   rw [triangEnvelope_singleton_eq_isCompactObject_of_locallySmall E hE]
@@ -120,3 +122,4 @@ theorem triangEnvelope_singleton_eq_of_isCompactObject_iff_of_locallySmall [Loca
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

@@ -12,6 +12,7 @@ public import StacksFrontier.AlgebraicGeometry.Simplicial.ComponentRingedTopos.D
 # The restriction of an object of `D(O_X)` to the total site, on summands
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_additive
 attribute [local instance]
   AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteColimits
@@ -39,11 +40,12 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- Restriction of sections of the abelian sheaf underlying a pushforward of modules along `g`
 is restriction of sections of `N` along `F.map g`. -/
@@ -53,13 +55,14 @@ theorem moduleSheaf_pushforward_obj_map_apply {C' : Type*} [Category* C'] {D : T
     [hJ : J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K').obj R) (N : SheafOfModules.{u} R)
     {U V : C'ᵒᵖ} (g : U ⟶ V) (y) :
-    (Sheaf.moduleSheaf S ((pushforward.{u} φ).obj N)).obj.map g y =
+    (CategoryTheory.Sheaf.moduleSheaf S ((_root_.SheafOfModules.pushforward.{u} φ).obj N)).obj.map g y =
       (N.val.presheaf.map (F.map g.unop).op).hom y :=
   rfl
 
 end SheafOfModules
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type*} [Category* A] [Preadditive A] {B : Type*} [Category* B] [Preadditive B]
   {B' : Type*} [Category* B'] [Preadditive B'] {D : Type*} [Category* D] [Preadditive D]
@@ -328,9 +331,9 @@ theorem cech_summandRestriction_preservesFiniteColimits (n : SimplexCategory)
 then to the degree-`n` component, then to its summand `t`. -/
 abbrev canonicalSummandSourceFactors (n : SimplexCategory)
     (t : ((cechObject P OC f).obj (op n)).I) :=
-  Functor.compFactorization
+  CategoryTheory.Functor.compFactorization
     (totalRestrictionModules P (cechObject P OC f) OC).mapDerivedCategoryFactors
-    (Functor.compFactorization
+    (CategoryTheory.Functor.compFactorization
       ((situation (P.toGrothendieck.over X) (cechObject P OC f)).componentModulesRestriction
         (structureSheafAugmentation P (cechObject P OC f) OC).O n).mapDerivedCategoryFactors
       (summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n
@@ -340,20 +343,20 @@ abbrev canonicalSummandSourceFactors (n : SimplexCategory)
 `U_{t_0}`, then along `a`, and transporting it to the iterated slice. -/
 abbrev canonicalSummandTargetFactors (n : SimplexCategory)
     (t : ((cechObject P OC f).obj (op n)).I) :=
-  Functor.compFactorization
+  CategoryTheory.Functor.compFactorization
     ((pretopologyRingedSite P OC).derivedOverMapFactors (f (cechIdx P OC f n t).i))
-    (Functor.compFactorization
+    (CategoryTheory.Functor.compFactorization
       ((pretopologyRingedSite P OC).derivedOverMapFactors (cechIdx P OC f n t).a)
       ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X (cechIdx P OC f n t).V))
 
 /-- **The canonical identification of the summands of the restriction of an object of `D(O_X)`
 to the total site of the Čech object.** -/
 def canonicalSummandIso (n : SimplexCategory) (t : ((cechObject P OC f).obj (op n)).I) :=
-  NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
+  CategoryTheory.NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
     (canonicalSummandSourceFactors P OC f n t) (canonicalSummandTargetFactors P OC f n t)
-    (Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (canonicalSummandModulesIso P OC f n t)
+    (CategoryTheory.Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (canonicalSummandModulesIso P OC f n t)
       (hF₁ := totalRestrictionModules_additive P (cechObject P OC f) OC)
-      (hF₂ := SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
+      (hF₂ := CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
       (hF₃ := cech_summandRestriction_additive P OC f n t)
       (hG₁ := RingedSite.overMapModules_additive _ _)
       (hG₂ := RingedSite.overMapModules_additive _ _)
@@ -363,16 +366,16 @@ def canonicalSummandIso (n : SimplexCategory) (t : ((cechObject P OC f).obj (op 
 complexes of sheaves of modules. -/
 theorem canonicalSummandIso_hom_isInducedBy (n : SimplexCategory)
     (t : ((cechObject P OC f).obj (op n)).I) :
-    NatTrans.IsInducedBy (canonicalSummandSourceFactors P OC f n t)
+    CategoryTheory.NatTrans.IsInducedBy (canonicalSummandSourceFactors P OC f n t)
       (canonicalSummandTargetFactors P OC f n t) (canonicalSummandIso P OC f n t).hom
-      (Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (canonicalSummandModulesIso P OC f n t)
+      (CategoryTheory.Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (canonicalSummandModulesIso P OC f n t)
         (hF₁ := totalRestrictionModules_additive P (cechObject P OC f) OC)
-        (hF₂ := SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
+        (hF₂ := CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
         (hF₃ := cech_summandRestriction_additive P OC f n t)
         (hG₁ := RingedSite.overMapModules_additive _ _)
         (hG₂ := RingedSite.overMapModules_additive _ _)
         (hG₃ := RingedSite.iteratedSliceTransport_additive _ _ _) (ComplexShape.up ℤ)).hom :=
-  NatTrans.isInducedBy_liftAlong _ _ _ _
+  CategoryTheory.NatTrans.isInducedBy_liftAlong _ _ _ _
 
 /-- The canonical identification of complexes fixes sections in every degree. -/
 theorem canonicalSummandModulesIso_hom_app_fixesSections (n : SimplexCategory)
@@ -406,11 +409,11 @@ theorem canonicalSummand_transition_isInducedBy {m n : SimplexCategory} (φ : m 
       (cechObject P OC f)).transitionPullbackModules_preservesFiniteLimits
       (structureSheafAugmentation P (cechObject P OC f) OC).O φ
       (cech_transitionRingedToposHom_isFlat P OC f φ)
-    NatTrans.IsInducedBy
-      (Functor.compFactorization
+    CategoryTheory.NatTrans.IsInducedBy
+      (CategoryTheory.Functor.compFactorization
         (totalRestrictionModules P (cechObject P OC f) OC).mapDerivedCategoryFactors
-        (Functor.compFactorization
-          (Functor.compFactorization
+        (CategoryTheory.Functor.compFactorization
+          (CategoryTheory.Functor.compFactorization
             ((situation (P.toGrothendieck.over X) (cechObject P OC f)).componentModulesRestriction
               (structureSheafAugmentation P (cechObject P OC f) OC).O m).mapDerivedCategoryFactors
             ((situation (P.toGrothendieck.over X)
@@ -436,14 +439,14 @@ theorem canonicalSummand_transition_isInducedBy {m n : SimplexCategory} (φ : m 
                 (structureSheafAugmentation P (cechObject P OC f) OC).O φ) (ComplexShape.up ℤ))
             ((summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n
               t).mapHomologicalComplex (ComplexShape.up ℤ))) ≫
-        (Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (canonicalSummandModulesIso P OC f n t)
+        (CategoryTheory.Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (canonicalSummandModulesIso P OC f n t)
           (hF₁ := totalRestrictionModules_additive P (cechObject P OC f) OC)
-          (hF₂ := SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
+          (hF₂ := CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
           (hF₃ := cech_summandRestriction_additive P OC f n t)
           (hG₁ := RingedSite.overMapModules_additive _ _)
           (hG₂ := RingedSite.overMapModules_additive _ _)
           (hG₃ := RingedSite.iteratedSliceTransport_additive _ _ _) (ComplexShape.up ℤ)).hom) :=
-  (NatTrans.IsInducedBy.whiskerLeft _
+  (CategoryTheory.NatTrans.IsInducedBy.whiskerLeft _
     (((situation (P.toGrothendieck.over X)
       (cechObject P OC f)).derivedComponentModuleTransition_isInducedBy
       (structureSheafAugmentation P (cechObject P OC f) OC).O φ
@@ -486,48 +489,48 @@ theorem globalRhoNat_app {b b' : IndexCategory (X := pretopologyRingedSite P OC)
 transformations of complexes fixing sections. -/
 theorem globalRhoNat_isInducedBy {b b' : IndexCategory (X := pretopologyRingedSite P OC) f}
     (g : b' ⟶ b) :
-    ∃ γ₀, NatTrans.IsInducedBy
-      (Functor.compFactorization
-        (Functor.compFactorization
+    ∃ γ₀, CategoryTheory.NatTrans.IsInducedBy
+      (CategoryTheory.Functor.compFactorization
+        (CategoryTheory.Functor.compFactorization
           ((pretopologyRingedSite P OC).derivedOverMapFactors (f b.i))
-          (Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
+          (CategoryTheory.Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
             ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b.V)))
         (((pretopologyRingedSite P OC).over X).derivedOverMapFactors g.hom))
-      (Functor.compFactorization
+      (CategoryTheory.Functor.compFactorization
         ((pretopologyRingedSite P OC).derivedOverMapFactors (f b'.i))
-        (Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b'.a)
+        (CategoryTheory.Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b'.a)
           ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b'.V)))
       (globalRhoNat P OC f g) γ₀ ∧
       ∀ K p, SheafOfModules.FixesSections ((γ₀.app K).f p) := by
-  have h1 := NatTrans.IsInducedBy.associator
+  have h1 := CategoryTheory.NatTrans.IsInducedBy.associator
     ((pretopologyRingedSite P OC).derivedOverMapFactors (f b.i))
-    (Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
+    (CategoryTheory.Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
       ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b.V))
     (((pretopologyRingedSite P OC).over X).derivedOverMapFactors g.hom)
-  have h2 := NatTrans.IsInducedBy.whiskerLeft
+  have h2 := CategoryTheory.NatTrans.IsInducedBy.whiskerLeft
     ((pretopologyRingedSite P OC).derivedOverMapFactors (f b.i))
-    (NatTrans.IsInducedBy.associator ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
+    (CategoryTheory.NatTrans.IsInducedBy.associator ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
       ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b.V)
       (((pretopologyRingedSite P OC).over X).derivedOverMapFactors g.hom))
-  have h3 := NatTrans.IsInducedBy.whiskerLeft
+  have h3 := CategoryTheory.NatTrans.IsInducedBy.whiskerLeft
     ((pretopologyRingedSite P OC).derivedOverMapFactors (f b.i))
-    (NatTrans.IsInducedBy.whiskerLeft ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
+    (CategoryTheory.NatTrans.IsInducedBy.whiskerLeft ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
       ((pretopologyRingedSite P OC).derivedIteratedSliceTransportOverMapIso_hom_isInducedBy X
         g.hom))
-  have h4 := NatTrans.IsInducedBy.whiskerLeft
+  have h4 := CategoryTheory.NatTrans.IsInducedBy.whiskerLeft
     ((pretopologyRingedSite P OC).derivedOverMapFactors (f b.i))
-    (NatTrans.IsInducedBy.associator_inv ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
+    (CategoryTheory.NatTrans.IsInducedBy.associator_inv ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
       ((pretopologyRingedSite P OC).derivedOverMapFactors g.hom.left)
       ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b'.V))
-  have h5 := NatTrans.IsInducedBy.associator_inv
+  have h5 := CategoryTheory.NatTrans.IsInducedBy.associator_inv
     ((pretopologyRingedSite P OC).derivedOverMapFactors (f b.i))
-    (Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
+    (CategoryTheory.Functor.compFactorization ((pretopologyRingedSite P OC).derivedOverMapFactors b.a)
       ((pretopologyRingedSite P OC).derivedOverMapFactors g.hom.left))
     ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b'.V)
   have h6 := (canonicalRestrictionComparison_isInducedBy (X := pretopologyRingedSite P OC) f b.a
     g.hom.left b'.a (Index.comp_w g)).whiskerRight
       ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b'.V)
-  have h7 := NatTrans.IsInducedBy.associator
+  have h7 := CategoryTheory.NatTrans.IsInducedBy.associator
     ((pretopologyRingedSite P OC).derivedOverMapFactors (f b'.i))
     ((pretopologyRingedSite P OC).derivedOverMapFactors b'.a)
     ((pretopologyRingedSite P OC).derivedIteratedSliceTransportFactors X b'.V)
@@ -567,10 +570,10 @@ abbrev cechTransitionSourceFactors {m n : SimplexCategory} (φ : m ⟶ n)
     (cechObject P OC f)).transitionPullbackModules_preservesFiniteLimits
       (structureSheafAugmentation P (cechObject P OC f) OC).O φ
       (cech_transitionRingedToposHom_isFlat P OC f φ)
-  Functor.compFactorization
+  CategoryTheory.Functor.compFactorization
     (totalRestrictionModules P (cechObject P OC f) OC).mapDerivedCategoryFactors
-      (Functor.compFactorization
-        (Functor.compFactorization
+      (CategoryTheory.Functor.compFactorization
+        (CategoryTheory.Functor.compFactorization
           ((situation (P.toGrothendieck.over X) (cechObject P OC f)).componentModulesRestriction
             (structureSheafAugmentation P (cechObject P OC f) OC).O m).mapDerivedCategoryFactors
           ((situation (P.toGrothendieck.over X)
@@ -597,7 +600,7 @@ spelled as the modules of the total ringed site of `C/X` and the Čech object. -
 abbrev cechTotalRestriction :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (overRingedSite P OC (X := X)).O) ⥤
       ((situation (overRingedSite P OC (X := X)).J (cechObject P OC f)).totalRingedTopos
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))).Modules :=
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))).Modules :=
   totalRestrictionModules P (cechObject P OC f) OC
 
 /-- Restriction to the total site of the Čech object is additive. -/
@@ -627,7 +630,7 @@ attribute [local instance]
 def cechSummandModulesIso (n : SimplexCategory) (t : ((cechObject P OC f).obj (op n)).I) :
     cechTotalRestriction P OC f ⋙
         (situation (overRingedSite P OC (X := X)).J (cechObject P OC f)).componentModulesRestriction
-          (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) n ⋙
+          (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) n ⋙
         summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n t ≅
       (pretopologyRingedSite P OC).overMapModules (f (cechIdx P OC f n t).i) ⋙
         (pretopologyRingedSite P OC).overMapModules (cechIdx P OC f n t).a ⋙
@@ -636,9 +639,9 @@ def cechSummandModulesIso (n : SimplexCategory) (t : ((cechObject P OC f).obj (o
 
 /-- The section-fixing identification of complexes underlying `cechSummandIso`. -/
 abbrev cechSummandComplexIso (n : SimplexCategory) (t : ((cechObject P OC f).obj (op n)).I) :=
-  Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (cechSummandModulesIso P OC f n t)
+  CategoryTheory.Functor.mapHomologicalComplexComp₃Iso _ _ _ _ _ _ (cechSummandModulesIso P OC f n t)
     (hF₁ := cechTotalRestriction_additive P OC f)
-    (hF₂ := SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
+    (hF₂ := CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
     (hF₃ := cech_summandRestriction_additive P OC f n t)
     (hG₁ := RingedSite.overMapModules_additive _ _)
     (hG₂ := RingedSite.overMapModules_additive _ _)
@@ -646,10 +649,10 @@ abbrev cechSummandComplexIso (n : SimplexCategory) (t : ((cechObject P OC f).obj
 
 /-- The source factorization of `cechSummandIso`. -/
 abbrev cechSummandSourceFactors (n : SimplexCategory) (t : ((cechObject P OC f).obj (op n)).I) :=
-  Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
-    (Functor.compFactorization
+  CategoryTheory.Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
+    (CategoryTheory.Functor.compFactorization
       ((situation (overRingedSite P OC (X := X)).J (cechObject P OC f)).componentModulesRestriction
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
           n).mapDerivedCategoryFactors
       (summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n
         t).mapDerivedCategoryFactors)
@@ -657,7 +660,7 @@ abbrev cechSummandSourceFactors (n : SimplexCategory) (t : ((cechObject P OC f).
 /-- **The canonical identification of the summands of the restriction of an object of `D(O_X)`
 to the total site of the Čech object**, in the spelling of 0DCA. -/
 def cechSummandIso (n : SimplexCategory) (t : ((cechObject P OC f).obj (op n)).I) :=
-  NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
+  CategoryTheory.NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
     (cechSummandSourceFactors P OC f n t) (canonicalSummandTargetFactors P OC f n t)
     (cechSummandComplexIso P OC f n t)
 
@@ -665,10 +668,10 @@ def cechSummandIso (n : SimplexCategory) (t : ((cechObject P OC f).obj (op n)).I
 `cechSummandComplexIso`. -/
 theorem cechSummandIso_hom_isInducedBy (n : SimplexCategory)
     (t : ((cechObject P OC f).obj (op n)).I) :
-    NatTrans.IsInducedBy (cechSummandSourceFactors P OC f n t)
+    CategoryTheory.NatTrans.IsInducedBy (cechSummandSourceFactors P OC f n t)
       (canonicalSummandTargetFactors P OC f n t) (cechSummandIso P OC f n t).hom
       (cechSummandComplexIso P OC f n t).hom :=
-  NatTrans.isInducedBy_liftAlong _ _ _ _
+  CategoryTheory.NatTrans.isInducedBy_liftAlong _ _ _ _
 
 /-- Restriction of sections of the restriction to the total site of the Čech object, along an
 arrow lying over an identity, is the identity on sections; in the spelling of 0DCA. -/
@@ -681,9 +684,9 @@ theorem cech_moduleSheaf_map_heq
     {a b : Grothendieck (slices (cechObject P OC f))} (g : a ⟶ b)
     (hab : (totalForget (cechObject P OC f)).obj a = (totalForget (cechObject P OC f)).obj b)
     (hg : (totalForget (cechObject P OC f)).map g = eqToHom hab) (y) :
-    HEq ((Sheaf.moduleSheaf.{u, u, u}
+    HEq ((CategoryTheory.Sheaf.moduleSheaf.{u, u, u}
       ((situation (overRingedSite P OC (X := X)).J (cechObject P OC f)).totalRingSheaf
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)))
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)))
       ((cechTotalRestriction P OC f).obj N)).obj.map g.op y) y := by
   refine HEq.trans (heq_of_eq (SheafOfModules.moduleSheaf_pushforward_obj_map_apply
     (totalForget (cechObject P OC f))
@@ -716,7 +719,7 @@ abbrev cechSourceComplexIso' {m n : SimplexCategory} (φ : m ⟶ n)
   Functor.isoWhiskerLeft ((cechTotalRestriction P OC f).mapHomologicalComplex (ComplexShape.up ℤ))
     (Functor.isoWhiskerRight (Functor.isoWhiskerLeft
       (((situation (overRingedSite P OC (X := X)).J (cechObject P OC f)).componentModulesRestriction
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) m).mapHomologicalComplex
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) m).mapHomologicalComplex
         (ComplexShape.up ℤ))
       (NatIso.mapHomologicalComplex
         (transitionPullbackModulesIso (overRingedSite P OC (X := X)) (cechObject P OC f) φ)
@@ -730,18 +733,18 @@ abbrev cechTransitionSourceFactors' {m n : SimplexCategory} (φ : m ⟶ n)
     (t : ((cechObject P OC f).obj (op n)).I) :=
   letI := (situation (overRingedSite P OC (X := X)).J
     (cechObject P OC f)).transitionPullbackModules_preservesFiniteLimits
-    (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
+    (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
     (transitionRingedToposHom_isFlat (overRingedSite P OC (X := X)) (cechObject P OC f) φ)
-  Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
-      (Functor.compFactorization
-        (Functor.compFactorization
+  CategoryTheory.Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
+      (CategoryTheory.Functor.compFactorization
+        (CategoryTheory.Functor.compFactorization
           ((situation (overRingedSite P OC (X := X)).J
             (cechObject P OC f)).componentModulesRestriction
-            (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+            (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
               m).mapDerivedCategoryFactors
           ((situation (overRingedSite P OC (X := X)).J
             (cechObject P OC f)).derivedTransitionPullbackFactors
-            (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
+            (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
             (transitionRingedToposHom_isFlat (overRingedSite P OC (X := X)) (cechObject P OC f) φ)))
         (summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n
           t).mapDerivedCategoryFactors) ≪≫
@@ -755,7 +758,7 @@ abbrev cechTransitionNat' {m n : SimplexCategory} (φ : m ⟶ n)
       (Functor.whiskerRight
         ((situation (overRingedSite P OC (X := X)).J
           (cechObject P OC f)).derivedComponentModuleTransition
-          (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ)
+          (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ)
         (summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n
           t).mapDerivedCategory) ≫
     (cechSummandIso P OC f n t).hom
@@ -772,21 +775,21 @@ theorem cechSummandModulesIso_hom_app_fixesSections (n : SimplexCategory)
 fixes sections in every degree. -/
 theorem cechTransitionNat'_isInducedBy {m n : SimplexCategory} (φ : m ⟶ n)
     (t : ((cechObject P OC f).obj (op n)).I) :
-    ∃ γ₀, NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
+    ∃ γ₀, CategoryTheory.NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
       (canonicalSummandTargetFactors P OC f n t) (cechTransitionNat' P OC f φ t) γ₀ ∧
       ∀ K p, SheafOfModules.FixesSections ((γ₀.app K).f p) :=
-  ⟨_, ((NatTrans.IsInducedBy.whiskerLeft _
+  ⟨_, ((CategoryTheory.NatTrans.IsInducedBy.whiskerLeft _
     (((situation (overRingedSite P OC (X := X)).J
       (cechObject P OC f)).derivedComponentModuleTransition_isInducedBy
-      (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
+      (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
       (transitionRingedToposHom_isFlat (overRingedSite P OC (X := X)) (cechObject P OC f)
         φ)).whiskerRight _)).comp
     (cechSummandIso_hom_isInducedBy P OC f n t)).trans_isoWhiskerRight_left
       (cechSourceComplexIso' P OC f φ t),
-    Functor.fixesSections_transitionComponent _ _ _ _ _ _ _ _ _
+    CategoryTheory.Functor.fixesSections_transitionComponent _ _ _ _ _ _ _ _ _
       (hR := cechTotalRestriction_additive P OC f)
-      (hCm := SimplicialSiteSituation.componentModulesRestriction_additive _ _ m)
-      (hCn := SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
+      (hCm := CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive _ _ m)
+      (hCn := CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive _ _ n)
       (hSg := cech_summandRestriction_additive P OC f n t)
       (hH₁ := RingedSite.overMapModules_additive _ _)
       (hH₂ := RingedSite.overMapModules_additive _ _)
@@ -815,7 +818,7 @@ sections in every degree. -/
 private theorem cechPullbackNat_isInducedBy_fixesSections
     (N₀ : LocalDerivedCategory.{0} (pretopologyRingedSite P OC) X)
     {m n : SimplexCategory} (φ : m ⟶ n) (t : ((cechObject P OC f).obj (op n)).I) :
-    ∃ γ₀, NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
+    ∃ γ₀, CategoryTheory.NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
       (canonicalSummandTargetFactors P OC f n t) (cechPullbackNat P OC f N₀ φ t) γ₀ ∧
       ∀ K p, SheafOfModules.FixesSections ((γ₀.app K).f p) := by
   have := cech_summandRestriction_additive P OC f m
@@ -835,55 +838,55 @@ private theorem cechPullbackNat_isInducedBy_fixesSections
     (((cechLift (X := pretopologyRingedSite P OC) f).map φ.op).f t)
   obtain ⟨γr, hr, hfr⟩ := globalRhoNat_isInducedBy P OC f
     (((cechLift (X := pretopologyRingedSite P OC) f).map φ.op).φ t)
-  have a1 := NatTrans.IsInducedBy.whiskerLeft
+  have a1 := CategoryTheory.NatTrans.IsInducedBy.whiskerLeft
     (cechTotalRestriction P OC f).mapDerivedCategoryFactors
-    (NatTrans.IsInducedBy.associator
+    (CategoryTheory.NatTrans.IsInducedBy.associator
       ((situation (overRingedSite P OC (X := X)).J
         (cechObject P OC f)).componentModulesRestriction
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
           m).mapDerivedCategoryFactors
       ((situation (overRingedSite P OC (X := X)).J
         (cechObject P OC f)).derivedTransitionPullbackFactors
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
         (transitionRingedToposHom_isFlat (overRingedSite P OC (X := X)) (cechObject P OC f) φ))
       (summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n
         t).mapDerivedCategoryFactors)
-  have a2 := NatTrans.IsInducedBy.associator_inv
+  have a2 := CategoryTheory.NatTrans.IsInducedBy.associator_inv
     (cechTotalRestriction P OC f).mapDerivedCategoryFactors
     ((situation (overRingedSite P OC (X := X)).J
       (cechObject P OC f)).componentModulesRestriction
-      (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+      (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
         m).mapDerivedCategoryFactors
-    (Functor.compFactorization ((situation (overRingedSite P OC (X := X)).J
+    (CategoryTheory.Functor.compFactorization ((situation (overRingedSite P OC (X := X)).J
         (cechObject P OC f)).derivedTransitionPullbackFactors
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ
         (transitionRingedToposHom_isFlat (overRingedSite P OC (X := X)) (cechObject P OC f) φ))
       (summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) n
         t).mapDerivedCategoryFactors)
-  have b := NatTrans.IsInducedBy.whiskerLeft
-    (Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
+  have b := CategoryTheory.NatTrans.IsInducedBy.whiskerLeft
+    (CategoryTheory.Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
       ((situation (overRingedSite P OC (X := X)).J
         (cechObject P OC f)).componentModulesRestriction
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
           m).mapDerivedCategoryFactors)
     ((globalLocallyGiven P OC f N₀).summandDerivedPullbackIso_hom_isInducedBy
       (cechLift (X := pretopologyRingedSite P OC) f) φ t)
-  have a3 := NatTrans.IsInducedBy.associator_inv
-    (Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
+  have a3 := CategoryTheory.NatTrans.IsInducedBy.associator_inv
+    (CategoryTheory.Functor.compFactorization (cechTotalRestriction P OC f).mapDerivedCategoryFactors
       ((situation (overRingedSite P OC (X := X)).J
         (cechObject P OC f)).componentModulesRestriction
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
           m).mapDerivedCategoryFactors)
     ((globalLocallyGiven P OC f N₀).summandRestrictionB
       (cechLift (X := pretopologyRingedSite P OC) f) m
       (((cechLift (X := pretopologyRingedSite P OC) f).map φ.op).f t)).mapDerivedCategoryFactors
     ((globalLocallyGiven P OC f N₀).restrictionFactors
       (((cechLift (X := pretopologyRingedSite P OC) f).map φ.op).φ t))
-  have a4 := (NatTrans.IsInducedBy.associator
+  have a4 := (CategoryTheory.NatTrans.IsInducedBy.associator
     (cechTotalRestriction P OC f).mapDerivedCategoryFactors
     ((situation (overRingedSite P OC (X := X)).J
       (cechObject P OC f)).componentModulesRestriction
-      (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+      (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
         m).mapDerivedCategoryFactors
     (summandRestriction (overRingedSite P OC (X := X)) (cechObject P OC f) m
       (((cechLift (X := pretopologyRingedSite P OC) f).map φ.op).f 
@@ -896,12 +899,12 @@ private theorem cechPullbackNat_isInducedBy_fixesSections
       (((cechLift (X := pretopologyRingedSite P OC) f).map φ.op).φ t))
   exact ⟨_, (a1.comp (a2.comp (b.comp (a3.comp (a4.comp (k.comp hr)))))).trans_isoWhiskerRight_left
     (cechSourceComplexIso' P OC f φ t),
-    Functor.fixesSections_pullbackComponent _ _ _ _ _ _ _ _ _ _
+    CategoryTheory.Functor.fixesSections_pullbackComponent _ _ _ _ _ _ _ _ _ _
       (hR := cechTotalRestriction_additive P OC f)
-      (hCm := SimplicialSiteSituation.componentModulesRestriction_additive _ _ m)
+      (hCm := CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive _ _ m)
       (hπ := inferInstanceAs ((situation (overRingedSite P OC (X := X)).J
         (cechObject P OC f)).transitionRingedToposHom
-          (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
+          (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))
             φ).toModulesHom.pullbackModules.Additive)
       (hr := by exact RingedSite.overMapModules_additive _ _)
       (hτ := cech_transitionRestriction_additive P OC f φ)
@@ -926,7 +929,7 @@ private theorem cechPullbackNat_isInducedBy_fixesSections
 theorem cechPullbackNat_isInducedBy_aux
     (N₀ : LocalDerivedCategory.{0} (pretopologyRingedSite P OC) X)
     {m n : SimplexCategory} (φ : m ⟶ n) (t : ((cechObject P OC f).obj (op n)).I) :
-    ∃ γ₀, NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
+    ∃ γ₀, CategoryTheory.NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
       (canonicalSummandTargetFactors P OC f n t) (cechPullbackNat P OC f N₀ φ t) γ₀ :=
   (cechPullbackNat_isInducedBy_fixesSections P OC f N₀ φ t).imp fun _ h => h.1
 
@@ -934,7 +937,7 @@ theorem cechPullbackNat_isInducedBy_aux
 sections in every degree. -/
 theorem cechPullbackNat_isInducedBy (N₀ : LocalDerivedCategory.{0} (pretopologyRingedSite P OC) X)
     {m n : SimplexCategory} (φ : m ⟶ n) (t : ((cechObject P OC f).obj (op n)).I) :
-    ∃ γ₀, NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
+    ∃ γ₀, CategoryTheory.NatTrans.IsInducedBy (cechTransitionSourceFactors' P OC f φ t)
       (canonicalSummandTargetFactors P OC f n t) (cechPullbackNat P OC f N₀ φ t) γ₀ ∧
       ∀ K p, SheafOfModules.FixesSections ((γ₀.app K).f p) :=
   cechPullbackNat_isInducedBy_fixesSections P OC f N₀ φ t
@@ -952,3 +955,4 @@ theorem cechTransitionNat'_eq_cechPullbackNat
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

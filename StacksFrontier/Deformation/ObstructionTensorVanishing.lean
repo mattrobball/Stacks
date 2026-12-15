@@ -31,9 +31,10 @@ The comparison of the two kernel modules is `squareZeroKernelBaseChangeMap`, an 
 * [Stacks Project, Tag 0DYR](https://stacks.math.columbia.edu/tag/0DYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor
 
 universe u
@@ -107,3 +108,4 @@ theorem nonempty_derivedTensor_squareZeroKernelObject_iso_single
 end Deformation.Obstruction
 
 end
+end Stacks

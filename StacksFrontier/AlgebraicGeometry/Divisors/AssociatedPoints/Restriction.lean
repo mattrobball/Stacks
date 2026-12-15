@@ -40,20 +40,22 @@ as an instance, and images and epimorphisms are needed in the same category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Taking the stalk at `x` of an `𝒪_X`-module, as a functor out of `X.Modules`. -/
-private noncomputable abbrev moduleStalkFunctor (X : Scheme.{u}) (x : X) :
+private noncomputable abbrev moduleStalkFunctor (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     X.Modules ⥤ ModuleCat.{u} (TopCat.Presheaf.stalk (C := RingCat.{u}) X.ringCatSheaf.obj x) :=
   SheafOfModules.stalkFunctor X.ringCatSheaf x
 
 /-- A global section of a sheaf of modules on a scheme, read as a compatible family of
 sections. -/
-private noncomputable def globalSectionFamily {X : Scheme.{u}} (F : X.Modules)
+private noncomputable def globalSectionFamily {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (s : F.val.presheaf.obj (op ⊤)) : F.sections :=
   PresheafOfModules.sectionsMk (fun V => F.val.presheaf.map (homOfLE le_top).op s)
     (fun {V W} f => by
@@ -62,13 +64,13 @@ private noncomputable def globalSectionFamily {X : Scheme.{u}} (F : X.Modules)
       congr 2)
 
 /-- A monomorphism of sheaves of modules on a scheme is a monomorphism on every stalk. -/
-private lemma stalk_map_mono_of_mono {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N) [Mono f]
+private lemma stalk_map_mono_of_mono {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f : M ⟶ N) [Mono f]
     (x : X) : Mono ((moduleStalkFunctor X x).map f) :=
   ConcreteCategory.mono_of_injective _ (stalk_map_injective_of_mono f x)
 
 /-- The morphism classifying a global section sends `1` on an open `V` to the restriction of the
 section to `V`. -/
-private lemma unitHom_app_one {X : Scheme.{u}} (F : X.Modules) (s : F.val.presheaf.obj (op ⊤))
+private lemma unitHom_app_one {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (s : F.val.presheaf.obj (op ⊤))
     (f : structureSheafModule X ⟶ F) (hf : F.unitHomEquiv f = globalSectionFamily F s)
     (V : X.Opens) : (ConcreteCategory.hom (f.val.app (op V))) (1 : X.ringCatSheaf.obj.obj (op V)) =
       (F.val.presheaf.map (homOfLE le_top : V ⟶ ⊤).op) s := by
@@ -79,7 +81,7 @@ private lemma unitHom_app_one {X : Scheme.{u}} (F : X.Modules) (s : F.val.preshe
 
 /-- The morphism classifying a global section vanishes on every open on which the section
 restricts to zero. -/
-private lemma unitHom_app_eq_zero {X : Scheme.{u}} (F : X.Modules) (U : X.Opens)
+private lemma unitHom_app_eq_zero {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (U : X.Opens)
     (s : F.val.presheaf.obj (op ⊤)) (f : structureSheafModule X ⟶ F)
     (hf : F.unitHomEquiv f = globalSectionFamily F s)
     (hs : F.val.presheaf.map (homOfLE le_top : U ⟶ ⊤).op s = 0) (V : X.Opens) (hV : V ≤ U) :
@@ -99,7 +101,7 @@ private lemma unitHom_app_eq_zero {X : Scheme.{u}} (F : X.Modules) (U : X.Opens)
 
 /-- A morphism of sheaves of modules vanishing on every open contained in `U` vanishes on the
 stalk at every point of `U`. -/
-private lemma stalk_map_eq_zero_of_app_eq_zero {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
+private lemma stalk_map_eq_zero_of_app_eq_zero {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
     (U : X.Opens) (hf : ∀ V ≤ U, f.val.app (op V) = 0) (x : X) (hx : x ∈ U) :
     (moduleStalkFunctor X x).map f = 0 := by
   ext a
@@ -124,7 +126,7 @@ private lemma stalk_map_eq_zero_of_app_eq_zero {X : Scheme.{u}} {M N : X.Modules
   exact map_zero _
 
 /-- If a morphism of sheaves of modules vanishes on the stalk at `x`, so does its image. -/
-private lemma image_stalk_isZero_of_stalk_map_eq_zero {X : Scheme.{u}} {M N : X.Modules}
+private lemma image_stalk_isZero_of_stalk_map_eq_zero {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) (x : X) (hfx : (moduleStalkFunctor X x).map f = 0) :
     IsZero ((moduleStalkFunctor X x).obj (image f)) := by
   have hpc : PreservesColimits (moduleStalkFunctor X x) :=
@@ -142,7 +144,7 @@ private lemma image_stalk_isZero_of_stalk_map_eq_zero {X : Scheme.{u}} {M N : X.
 
 /-- If a global section restricts to zero on an open `U`, then at every point of `U` the stalk
 of the image of the morphism it classifies vanishes. -/
-private lemma section_image_stalk_isZero {X : Scheme.{u}} (F : X.Modules) (U : X.Opens)
+private lemma section_image_stalk_isZero {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (U : X.Opens)
     (s : F.val.presheaf.obj (op ⊤)) (f : structureSheafModule X ⟶ F)
     (hf : F.unitHomEquiv f = globalSectionFamily F s)
     (hs : F.val.presheaf.map (homOfLE le_top : U ⟶ ⊤).op s = 0) (x : X) (hx : x ∈ U) :
@@ -153,7 +155,7 @@ private lemma section_image_stalk_isZero {X : Scheme.{u}} (F : X.Modules) (U : X
 /-- **Stacks Project, Tag 0B3M.** Restriction of sections of a quasi-coherent module to an open
 containing all its weakly associated points is injective. -/
 @[stacks 0B3M]
-theorem restriction_injective_of_weaklyAssociatedPoints_subset {X : Scheme.{u}} (F : X.Modules)
+theorem restriction_injective_of_weaklyAssociatedPoints_subset {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] (U : X.Opens)
     (hU : Stacks.Divisors.weaklyAssociatedPoints F ⊆ U) :
     Function.Injective (F.presheaf.map (homOfLE le_top : U ⟶ ⊤).op) := by
@@ -199,11 +201,12 @@ theorem restriction_injective_of_weaklyAssociatedPoints_subset {X : Scheme.{u}} 
 /-- **Stacks Project, Tag 0B3L.** Restriction of sections of a quasi-coherent sheaf on a locally
 Noetherian scheme to an open subset containing all associated points is injective. -/
 @[stacks 0B3L]
-theorem restriction_injective_of_associatedPoints_subset (X : Scheme.{u})
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens)
+theorem restriction_injective_of_associatedPoints_subset (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens)
     (hU : Stacks.Divisors.associatedPoints F ⊆ (U : Set X)) :
     Function.Injective (F.presheaf.map (homOfLE (show U ≤ (⊤ : X.Opens) from le_top)).op) :=
   restriction_injective_of_weaklyAssociatedPoints_subset F U
     ((associatedPoints_eq_weaklyAssociatedPoints X F) ▸ hU)
 
 end AlgebraicGeometry
+end Stacks

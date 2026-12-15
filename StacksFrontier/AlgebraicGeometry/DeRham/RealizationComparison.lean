@@ -37,7 +37,7 @@ resulting isomorphism of abelian groups in every degree, natural in the complex.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 
 universe u
@@ -52,24 +52,24 @@ variable {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZero
 
 /-- The comparison `F(σ^{≥p}K) ⟶ σ^{≥p}F(K)`: the image of the inclusion `σ^{≥p}K ⟶ K` factors
 through the brutal truncation of `F(K)`, its source being concentrated in degrees `≥ p`. -/
-noncomputable def mapStupidTruncGEComparison :
+noncomputable def _root_.Stacks.HomologicalComplex.mapStupidTruncGEComparison :
     (F.mapHomologicalComplex (up ℤ)).obj (K.stupidTrunc (embeddingUpIntGE p)) ⟶
       ((F.mapHomologicalComplex (up ℤ)).obj K).stupidTrunc (embeddingUpIntGE p) :=
-  StacksDraft.StupidTruncation.liftStupidTrunc _ _
+  Stacks.StacksDraft.StupidTruncation.liftStupidTrunc _ _
     ((F.mapHomologicalComplex (up ℤ)).map (K.ιStupidTrunc (embeddingUpIntGE p)))
 
 /-- The comparison `F(σ^{≥p}K) ⟶ σ^{≥p}F(K)` composed with the inclusion of `σ^{≥p}F(K)` is the
 image of the inclusion of `σ^{≥p}K`. -/
 @[reassoc (attr := simp)]
-theorem mapStupidTruncGEComparison_ι :
-    mapStupidTruncGEComparison F K p ≫
+theorem _root_.Stacks.HomologicalComplex.mapStupidTruncGEComparison_ι :
+    Stacks.HomologicalComplex.mapStupidTruncGEComparison F K p ≫
         ((F.mapHomologicalComplex (up ℤ)).obj K).ιStupidTrunc (embeddingUpIntGE p) =
       (F.mapHomologicalComplex (up ℤ)).map (K.ιStupidTrunc (embeddingUpIntGE p)) :=
-  StacksDraft.StupidTruncation.liftStupidTrunc_ι _ _ _
+  Stacks.StacksDraft.StupidTruncation.liftStupidTrunc_ι _ _ _
 
 /-- The comparison `F(σ^{≥p}K) ⟶ σ^{≥p}F(K)` is an isomorphism. -/
-instance isIso_mapStupidTruncGEComparison : IsIso (mapStupidTruncGEComparison F K p) := by
-  suffices h : ∀ q, IsIso ((mapStupidTruncGEComparison F K p).f q) from
+instance _root_.Stacks.HomologicalComplex.isIso_mapStupidTruncGEComparison : IsIso (Stacks.HomologicalComplex.mapStupidTruncGEComparison F K p) := by
+  suffices h : ∀ q, IsIso ((Stacks.HomologicalComplex.mapStupidTruncGEComparison F K p).f q) from
     Hom.isIso_of_components _
   intro q
   by_cases hq : ∃ i, (embeddingUpIntGE p).f i = q
@@ -77,9 +77,9 @@ instance isIso_mapStupidTruncGEComparison : IsIso (mapStupidTruncGEComparison F 
     have h₁ := ((F.mapHomologicalComplex (up ℤ)).obj K).isIso_ιStupidTrunc_f
       (embeddingUpIntGE p) hi
     have h₂ := K.isIso_ιStupidTrunc_f (embeddingUpIntGE p) hi
-    have e := congrArg (fun φ => φ.f q) (mapStupidTruncGEComparison_ι F K p)
+    have e := congrArg (fun φ => φ.f q) (Stacks.HomologicalComplex.mapStupidTruncGEComparison_ι F K p)
     simp only [comp_f, Functor.mapHomologicalComplex_map_f] at e
-    have : IsIso ((mapStupidTruncGEComparison F K p).f q ≫
+    have : IsIso ((Stacks.HomologicalComplex.mapStupidTruncGEComparison F K p).f q ≫
         (((F.mapHomologicalComplex (up ℤ)).obj K).ιStupidTrunc (embeddingUpIntGE p)).f q) := by
       rw [e]; infer_instance
     exact IsIso.of_isIso_comp_right _ ((((F.mapHomologicalComplex (up ℤ)).obj K).ιStupidTrunc
@@ -92,24 +92,24 @@ instance isIso_mapStupidTruncGEComparison : IsIso (mapStupidTruncGEComparison F 
 
 /-- **Brutal truncation commutes with a functor preserving zero morphisms**:
 `F(σ^{≥p}K) ≅ σ^{≥p}F(K)`, compatibly with the two inclusions. -/
-noncomputable def mapStupidTruncGEIso :
+noncomputable def _root_.Stacks.HomologicalComplex.mapStupidTruncGEIso :
     (F.mapHomologicalComplex (up ℤ)).obj (K.stupidTrunc (embeddingUpIntGE p)) ≅
       ((F.mapHomologicalComplex (up ℤ)).obj K).stupidTrunc (embeddingUpIntGE p) :=
-  asIso (mapStupidTruncGEComparison F K p)
+  asIso (Stacks.HomologicalComplex.mapStupidTruncGEComparison F K p)
 
 /-- **The comparison `F(σ^{≥p}K) ≅ σ^{≥p}F(K)` is compatible with the projections onto the bottom
 term**, the single complex of `F(Kᵖ)` being identified with `F` of the single complex of `Kᵖ`. -/
-theorem mapStupidTruncGEComparison_stupidTruncGEπ :
-    mapStupidTruncGEComparison F K p ≫
-        StacksDraft.StupidTruncation.stupidTruncGEπ ((F.mapHomologicalComplex (up ℤ)).obj K) p =
-      (F.mapHomologicalComplex (up ℤ)).map (StacksDraft.StupidTruncation.stupidTruncGEπ K p) ≫
+theorem _root_.Stacks.HomologicalComplex.mapStupidTruncGEComparison_stupidTruncGEπ :
+    Stacks.HomologicalComplex.mapStupidTruncGEComparison F K p ≫
+        Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ ((F.mapHomologicalComplex (up ℤ)).obj K) p =
+      (F.mapHomologicalComplex (up ℤ)).map (Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ K p) ≫
         (singleMapHomologicalComplex F (up ℤ) p).hom.app (K.X p) := by
   apply to_single_hom_ext
-  have e := congrArg (fun φ => φ.f p) (mapStupidTruncGEComparison_ι F K p)
+  have e := congrArg (fun φ => φ.f p) (Stacks.HomologicalComplex.mapStupidTruncGEComparison_ι F K p)
   simp only [comp_f, Functor.mapHomologicalComplex_map_f,
-    StacksDraft.StupidTruncation.ιStupidTruncGE_f _ p p le_rfl] at e
-  rw [comp_f, comp_f, StacksDraft.StupidTruncation.stupidTruncGEπ_f, ← Category.assoc, e,
-    Functor.mapHomologicalComplex_map_f, StacksDraft.StupidTruncation.stupidTruncGEπ_f,
+    Stacks.StacksDraft.StupidTruncation.ιStupidTruncGE_f _ p p le_rfl] at e
+  rw [comp_f, comp_f, Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ_f, ← Category.assoc, e,
+    Functor.mapHomologicalComplex_map_f, Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ_f,
     singleMapHomologicalComplex_hom_app_self]
   simp only [Functor.map_comp, Category.assoc, ← F.map_comp_assoc, Iso.inv_hom_id, F.map_id,
     Category.id_comp]
@@ -117,15 +117,15 @@ theorem mapStupidTruncGEComparison_stupidTruncGEπ :
 
 /-- The projection onto the bottom term of a brutal truncation is natural in the complex. -/
 @[reassoc]
-theorem stupidTruncMap_stupidTruncGEπ {C : Type*} [Category* C] [HasZeroMorphisms C]
+theorem _root_.Stacks.HomologicalComplex.stupidTruncMap_stupidTruncGEπ {C : Type*} [Category* C] [HasZeroMorphisms C]
     [HasZeroObject C] {K L : CochainComplex C ℤ} (φ : K ⟶ L) (p : ℤ) :
-    stupidTruncMap φ (embeddingUpIntGE p) ≫ StacksDraft.StupidTruncation.stupidTruncGEπ L p =
-      StacksDraft.StupidTruncation.stupidTruncGEπ K p ≫ (single C (up ℤ) p).map (φ.f p) := by
+    stupidTruncMap φ (embeddingUpIntGE p) ≫ Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ L p =
+      Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ K p ≫ (single C (up ℤ) p).map (φ.f p) := by
   apply to_single_hom_ext
   have e := congrArg (fun ψ => ψ.f p) (ιStupidTrunc_naturality φ (embeddingUpIntGE p))
-  simp only [comp_f, StacksDraft.StupidTruncation.ιStupidTruncGE_f _ p p le_rfl] at e
-  rw [comp_f, comp_f, StacksDraft.StupidTruncation.stupidTruncGEπ_f,
-    StacksDraft.StupidTruncation.stupidTruncGEπ_f, ← Category.assoc, e, single_map_f_self,
+  simp only [comp_f, Stacks.StacksDraft.StupidTruncation.ιStupidTruncGE_f _ p p le_rfl] at e
+  rw [comp_f, comp_f, Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ_f,
+    Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ_f, ← Category.assoc, e, single_map_f_self,
     Category.assoc, Category.assoc, Iso.inv_hom_id_assoc]
 
 end HomologicalComplex
@@ -150,15 +150,15 @@ def toSheafQIso :
     (SheafOfModules.toSheaf (structureSheafRing X)).mapCochainComplexPlus ⋙
         DerivedCategory.Plus.Q ≅
       DerivedCategory.Plus.Q ⋙
-        (SheafOfModules.toSheaf (structureSheafRing X)).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (SheafOfModules.toSheaf (structureSheafRing X))) :=
   Functor.fullyFaithfulCancelRight DerivedCategory.Plus.ι
     (Functor.isoWhiskerLeft (CochainComplex.Plus.ι _)
       (SheafOfModules.toSheaf (structureSheafRing X)).mapDerivedCategoryFactors.symm)
 
 /-- An exact functor read on bounded below derived categories commutes with cohomology. -/
 def forgetPlusHomologyIso (n : ℤ) :
-    (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-          AddCommGrpCat.{u}).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+          AddCommGrpCat.{u})) ⋙
         DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n ≅
       DerivedCategory.Plus.homologyFunctor _ n ⋙
         forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) AddCommGrpCat.{u} :=
@@ -183,8 +183,8 @@ def realizationNatIso (n : ℤ) :
         DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n) ≪≫
     Functor.isoWhiskerLeft DerivedCategory.Plus.Q
       (Functor.isoWhiskerRight
-        (SheafOfModules.toSheaf
-          (structureSheafRing X)).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.symm
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (SheafOfModules.toSheaf
+          (structureSheafRing X))).symm
         ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n)) ≪≫
     Functor.isoWhiskerLeft DerivedCategory.Plus.Q
@@ -194,8 +194,8 @@ def realizationNatIso (n : ℤ) :
     Functor.isoWhiskerLeft (DerivedCategory.Plus.Q ⋙
         (SheafOfModules.evaluation (structureSheafRing X) (op ⊤)).rightDerivedFunctorPlus)
       (Functor.isoWhiskerRight
-          (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-            AddCommGrpCat.{u}).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+          (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+            AddCommGrpCat.{u}))
           (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n) ≪≫
         forgetPlusHomologyIso X n)
 

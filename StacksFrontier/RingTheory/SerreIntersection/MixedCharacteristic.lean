@@ -96,7 +96,7 @@ theorem exists_surjective_mvPowerSeries_ker_eq_span (n : ℕ) (hn : ringKrullDim
     exact hφm _ ((mem_maximalIdeal _).mp hpΛ)
   obtain ⟨a, ha⟩ := Ideal.mem_span_range_iff_exists_fun.mp hpA
   choose t ht using fun i => hFs (a i)
-  set g : MvPowerSeries (Fin n) Λ := C (p : Λ) - ∑ i, t i * X i with hg
+  set g : MvPowerSeries (Fin n) Λ := C (p : Λ) - ∑ i, t i * _root_.MvPowerSeries.X i with hg
   have hgF : F g = 0 := by
     rw [hg, map_sub, hFC, map_sum, ← ha, sub_eq_zero]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -104,14 +104,14 @@ theorem exists_surjective_mvPowerSeries_ker_eq_span (n : ℕ) (hn : ringKrullDim
   -- `g, x_1, …, x_n` is a minimal system of generators of the maximal ideal
   have : IsRegularLocalRing (MvPowerSeries (Fin n) Λ) := MvPowerSeries.isRegularLocalRing Λ n
   have hdimS := ringKrullDim_mvPowerSeries_fin (Λ := Λ) n
-  let xs : List (MvPowerSeries (Fin n) Λ) := g :: List.ofFn X
-  have hofFn : Ideal.ofList (List.ofFn (X : Fin n → MvPowerSeries (Fin n) Λ)) =
-      Ideal.span (Set.range X) := by
+  let xs : List (MvPowerSeries (Fin n) Λ) := g :: List.ofFn _root_.MvPowerSeries.X
+  have hofFn : Ideal.ofList (List.ofFn (_root_.MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) Λ)) =
+      Ideal.span (Set.range _root_.MvPowerSeries.X) := by
     change Ideal.span _ = _
     congr 1
     ext z
     simp only [Set.mem_ofPred_eq, List.mem_ofFn, Set.mem_range]
-  have hsumX : ∑ i, t i * X i ∈ Ideal.span (Set.range (X : Fin n → MvPowerSeries (Fin n) Λ)) :=
+  have hsumX : ∑ i, t i * _root_.MvPowerSeries.X i ∈ Ideal.span (Set.range (_root_.MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) Λ)) :=
     Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)
   have hxs : Ideal.ofList xs = maximalIdeal (MvPowerSeries (Fin n) Λ) := by
     rw [Ideal.ofList_cons, hofFn, maximalIdeal_mvPowerSeries, hΛ, Ideal.map_span,
@@ -123,7 +123,7 @@ theorem exists_surjective_mvPowerSeries_ker_eq_span (n : ℕ) (hn : ringKrullDim
         (Ideal.mem_sup_right hsumX)
     · refine sup_le ?_ le_sup_right
       rw [Ideal.span_singleton_le_iff_mem]
-      have : (C (p : Λ) : MvPowerSeries (Fin n) Λ) = g + ∑ i, t i * X i := by rw [hg]; ring
+      have : (C (p : Λ) : MvPowerSeries (Fin n) Λ) = g + ∑ i, t i * _root_.MvPowerSeries.X i := by rw [hg]; ring
       rw [this]
       exact Ideal.add_mem _ (Ideal.mem_sup_left (Ideal.mem_span_singleton_self _))
         (Ideal.mem_sup_right hsumX)

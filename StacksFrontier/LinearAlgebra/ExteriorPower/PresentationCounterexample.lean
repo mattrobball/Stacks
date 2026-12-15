@@ -27,11 +27,13 @@ that it fails for `n = 2`, with `A = ℤ` and `B = M = ℤ[X]`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 open Function PiTensorProduct
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 open Polynomial
 
@@ -60,8 +62,8 @@ theorem ker_ne_span_of_tprod_eq_ιMulti_two (φ : (⨂[ℤ]^2 ℤ[X]) →ₗ[ℤ
   intro h
   have hmem : tprod ℤ ![1, X] ∈ LinearMap.ker φ := by
     rw [LinearMap.mem_ker, hφ]
-    exact (exteriorPower.ιMulti ℤ[X] 2).map_eq_zero_of_eq_smul_self (i := 1) (j := 0)
-      (by decide) X (by simp)
+    exact (AlternatingMap.map_eq_zero_of_eq_smul_self (exteriorPower.ιMulti ℤ[X] 2) (i := 1) (j := 0)
+      (by decide) X (by simp))
   have hle : LinearMap.ker φ ≤ LinearMap.ker coeffOneModTwo := by
     rw [h, Submodule.span_le]
     rintro x (⟨m, i, j, hij, hm, rfl⟩ | ⟨m, i, j, b, hij, rfl⟩)
@@ -105,3 +107,4 @@ theorem exteriorPower.not_forall_ker_eq_span_of_tprod_eq_ιMulti :
     simp [φ]
   exact exteriorPower.ker_ne_span_of_tprod_eq_ιMulti_two φ hφ
     (h ℤ (Polynomial ℤ) (Polynomial ℤ) 2 (by norm_num) φ hφ)
+end Stacks

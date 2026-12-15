@@ -19,7 +19,7 @@ projection-formula map `Rg_*E ⊗^L_Λ M̲ ⟶ Rg_*(E ⊗^L_Λ M̲)` for `E ∈ 
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 attribute [local instance] HasDerivedCategory.standard
 universe u r

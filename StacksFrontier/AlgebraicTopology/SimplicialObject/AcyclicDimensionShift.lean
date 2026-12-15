@@ -39,6 +39,7 @@ one degree when passing from `X₃` to `X₁`.
   short exact sequence presented as two composable morphisms that are degreewise short exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
@@ -48,6 +49,7 @@ open CategoryTheory Limits Opposite
 open scoped Simplicial
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 /-- The Moore complex functor of an abelian category carries a degreewise short exact sequence of
 simplicial objects to a short exact sequence of chain complexes. Short exactness in
@@ -56,7 +58,7 @@ complex functor is the evaluation of `S` at `op ⦋n⦌`. -/
 public theorem shortExact_map_alternatingFaceMapComplex_of_degreewise {A : Type u}
     [Category.{v} A] [Abelian A] (S : ShortComplex (SimplicialObject A))
     (h : ∀ Δ : SimplexCategoryᵒᵖ, (S.map ((evaluation SimplexCategoryᵒᵖ A).obj Δ)).ShortExact) :
-    (S.map (alternatingFaceMapComplex A)).ShortExact :=
+    (S.map (AlgebraicTopology.alternatingFaceMapComplex A)).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n => h (op ⦋n⦌)
 
 /-- The Moore complex functor of an abelian category is exact: it carries a short exact sequence
@@ -64,7 +66,7 @@ of simplicial objects to a short exact sequence of chain complexes. Exactness in
 category is detected by the evaluation functors, which are exact. -/
 public theorem shortExact_map_alternatingFaceMapComplex {A : Type u} [Category.{v} A]
     [Abelian A] {S : ShortComplex (SimplicialObject A)} (hS : S.ShortExact) :
-    (S.map (alternatingFaceMapComplex A)).ShortExact :=
+    (S.map (AlgebraicTopology.alternatingFaceMapComplex A)).ShortExact :=
   shortExact_map_alternatingFaceMapComplex_of_degreewise S
     fun Δ => hS.map_of_exact ((evaluation SimplexCategoryᵒᵖ A).obj Δ)
 
@@ -90,13 +92,14 @@ public noncomputable def homologyIsoOfDegreewiseShortExactOfAcyclic {A : Type u}
     (hfg : f ≫ g = 0)
     (h : ∀ Δ : SimplexCategoryᵒᵖ,
       ((ShortComplex.mk f g hfg).map ((evaluation SimplexCategoryᵒᵖ A).obj Δ)).ShortExact)
-    (hE : ∀ n : ℕ, IsZero (((alternatingFaceMapComplex A).obj X₂).homology n))
+    (hE : ∀ n : ℕ, IsZero (((AlgebraicTopology.alternatingFaceMapComplex A).obj X₂).homology n))
     (n : ℕ) :
-    ((alternatingFaceMapComplex A).obj X₃).homology (n + 1) ≅
-      ((alternatingFaceMapComplex A).obj X₁).homology n :=
+    ((AlgebraicTopology.alternatingFaceMapComplex A).obj X₃).homology (n + 1) ≅
+      ((AlgebraicTopology.alternatingFaceMapComplex A).obj X₁).homology n :=
   (shortExact_map_alternatingFaceMapComplex_of_degreewise _ h).δIso (n + 1) n rfl
     (hE (n + 1)) (hE n)
 
 end AlgebraicTopology
 
 end
+end Stacks

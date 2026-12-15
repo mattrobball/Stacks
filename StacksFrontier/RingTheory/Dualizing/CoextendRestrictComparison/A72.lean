@@ -43,13 +43,14 @@ in Tag 0A71.
 * [Stacks Project, Tag 0A72](https://stacks.math.columbia.edu/tag/0A72)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Dualizing
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 open StacksDraft.DerivedHomFiniteness
 
 attribute [local instance] HasDerivedCategory.standard
@@ -88,14 +89,14 @@ theorem isBoundedBelowCoherent_obj_rightDerivedCoextendScalars
   · let e := hComparison.linearEquiv K i
     have : (K⟦i⟧).IsGE (a - i) :=
       DerivedCategory.TStructure.t.isGE_shift K a i (a - i) (by omega)
-    have hzero : Subsingleton (DerivedCategory.Ext
+    have hzero : Subsingleton (Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj M) K i) :=
       ⟨fun x y => (DerivedCategory.TStructure.t.zero x 0 (a - i) (by omega)).trans
         (DerivedCategory.TStructure.t.zero y 0 (a - i) (by omega)).symm⟩
     exact ModuleCat.isZero_iff_subsingleton.mpr
       ⟨fun x y => e.injective (hzero.elim (e x) (e y))⟩
   · let H := (DerivedCategory.homologyFunctor (ModuleCat.{max v u} B) i).obj (RF.obj K)
-    have : Module.Finite A (DerivedCategory.Ext
+    have : Module.Finite A (Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj M) K i) :=
       finite_ext_of_isGE M K a hcoh i
     have : Module.Finite A ((ModuleCat.restrictScalars f).obj H) :=
@@ -105,3 +106,4 @@ theorem isBoundedBelowCoherent_obj_rightDerivedCoextendScalars
 end Dualizing
 
 end
+end Stacks

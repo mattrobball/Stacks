@@ -35,15 +35,17 @@ of the base the chart covers.
   passes from `C` to `T`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Closed subspaces with the same base change to a chart covering `Ω` agree over `Ω`.** If
 `φ : h_U ⟶ P` lands in the subfunctor `Ω` and is locally surjective onto it, and the base change
@@ -89,13 +91,13 @@ theorem isFinite_isEtale_pullback_fst_of_inf_le {X : (BigFppfOver B S hS)ᵒᵖ 
     change (pullback.snd U.ι (T.ι ≫ q) ≫ T.ι ≫ q).app Z w ∈ U.obj Z
     rw [← pullback.condition]
     exact ((pullback.fst U.ι (T.ι ≫ q)).app Z w).property
-  let s : pullback U.ι (T.ι ≫ q) ⟶ C.toFunctor :=
+  let s : Limits.pullback U.ι (T.ι ≫ q) ⟶ C.toFunctor :=
     Subfunctor.lift (pullback.snd U.ι (T.ι ≫ q) ≫ T.ι) hrange
   have hs : s ≫ C.ι = pullback.snd U.ι (T.ι ≫ q) ≫ T.ι := Subfunctor.lift_ι _ _
-  let inv' : pullback U.ι (T.ι ≫ q) ⟶ pullback U.ι (C.ι ≫ q) :=
+  let inv' : Limits.pullback U.ι (T.ι ≫ q) ⟶ Limits.pullback U.ι (C.ι ≫ q) :=
     pullback.lift (pullback.fst U.ι (T.ι ≫ q)) s (by
       rw [pullback.condition, ← Category.assoc, ← hs, Category.assoc])
-  let m : pullback U.ι (C.ι ≫ q) ⟶ pullback U.ι (T.ι ≫ q) :=
+  let m : Limits.pullback U.ι (C.ι ≫ q) ⟶ Limits.pullback U.ι (T.ι ≫ q) :=
     pullback.lift (pullback.fst U.ι (C.ι ≫ q))
       (pullback.snd U.ι (C.ι ≫ q) ≫ Subfunctor.homOfLe hCT) (by
         rw [pullback.condition, Category.assoc, ← Category.assoc (Subfunctor.homOfLe hCT),
@@ -131,30 +133,30 @@ theorem exists_chart_over_openSubspace {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     (hUqc : IsQuasiCompactSpace B S hS U.toFunctor) :
     ∃ (U₀ Ũ : BigFppfOver B S hS) (u₀ : yoneda.obj U₀ ⟶ U.toFunctor) (π : Ũ ⟶ U₀)
       (φ : yoneda.obj Ũ ⟶ P.obj) (hφΩ : Subfunctor.range φ ≤ U.preimage q),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Ũ) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map π) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ũ) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map π) ∧
       IsEtale B S hS u₀ ∧ IsPullback φ (yoneda.map π) q (u₀ ≫ U.ι) ∧ IsEtale B S hS φ ∧
       Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Subfunctor.lift φ hφΩ) := by
   obtain ⟨U₀, u₀, hU₀aff, hu₀s, hu₀e⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS U.toFunctor hU.1).1 hUqc
   have hqaff := ((isAffineHom_tfae_of_isAlgebraicSpace B S hS q P.property hX).out 2 1).mp hqa
   have hqrep : yoneda.relativelyRepresentable q := hqaff.2.rep
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀aff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀aff
   let Ũ := hqrep.pullback (u₀ ≫ U.ι)
   let π := hqrep.snd (u₀ ≫ U.ι)
   let φ := hqrep.fst (u₀ ≫ U.ι)
   have hsq : IsPullback φ (yoneda.map π) q (u₀ ≫ U.ι) := hqrep.isPullback _
-  have hŨaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Ũ) :=
-    @isAffine_of_isAffineHom _ _ ((BigFppfOver.toScheme B S hS).map π)
+  have hŨaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ũ) :=
+    @AlgebraicGeometry.isAffine_of_isAffineHom _ _ ((BigFppfOver.toScheme B S hS).map π)
       (hqaff.2.property (u₀ ≫ U.ι) φ π hsq) hU₀aff
   have hŨalg := isAlgebraicSpace_yoneda B S hS Ũ
   have hue := isEtale_comp B S hS hu₀e (isEtale_ι_of_isOpenSubspace hU)
   have hφ : IsEtale B S hS φ :=
     isEtale_of_isPullback_of_isAlgebraicSpace B S hS hsq hŨalg P.property
       (isAlgebraicSpace_yoneda B S hS U₀) hX hue
-  have hπfin : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map π) := by
-    have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map π) :=
+  have hπfin : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map π) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map π) :=
       hqlfp Ũ U₀ φ (u₀ ≫ U.ι) π ((isEtale_iff_presheaf_of_yoneda B S hS φ).1 hφ)
         ((isEtale_iff_presheaf_of_yoneda B S hS _).1 hue) hsq.w.symm
     infer_instance
@@ -194,17 +196,17 @@ theorem isFiniteType_chartKer_of_isEtale_pullback_fst {X : (BigFppfOver B S hS)�
     (hX : IsAlgebraicSpace B S hS X) (P : AlgebraicSpaces B S hS) (q : P.obj ⟶ X)
     (U : Subfunctor X) (hU : IsOpenSubspace B S hS U) {U₀ Ũ : BigFppfOver B S hS}
     (u₀ : yoneda.obj U₀ ⟶ U.toFunctor) (π : Ũ ⟶ U₀) (φ : yoneda.obj Ũ ⟶ P.obj)
-    (hπ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map π))
+    (hπ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map π))
     (hsq : IsPullback φ (yoneda.map π) q (u₀ ≫ U.ι)) (C : ClosedSubspaces B S hS P.obj)
     (het : IsEtale B S hS (pullback.fst U.ι (C.val.ι ≫ q))) :
-    (chartKer B S hS P C φ).IsFiniteType := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (chartKer B S hS P C φ)) := by
   let Z := C.property.2.rep.pullback φ
   let i := C.property.2.rep.snd φ
   have big : IsPullback (C.property.2.rep.fst φ) (yoneda.map i ≫ yoneda.map π) (C.val.ι ≫ q)
       (u₀ ≫ U.ι) := (C.property.2.rep.isPullback φ).paste_vert hsq
   have hcond : (yoneda.map i ≫ yoneda.map π ≫ u₀) ≫ U.ι = C.property.2.rep.fst φ ≫ C.val.ι ≫ q := by
     simpa only [Category.assoc] using big.w.symm
-  let k : yoneda.obj Z ⟶ pullback U.ι (C.val.ι ≫ q) :=
+  let k : yoneda.obj Z ⟶ Limits.pullback U.ι (C.val.ι ≫ q) :=
     pullback.lift (yoneda.map i ≫ yoneda.map π ≫ u₀) (C.property.2.rep.fst φ) hcond
   have hk : k ≫ pullback.snd U.ι (C.val.ι ≫ q) = C.property.2.rep.fst φ := pullback.lift_snd _ _ _
   have hleft : IsPullback k (yoneda.map i ≫ yoneda.map π) (pullback.fst U.ι (C.val.ι ≫ q)) u₀ := by
@@ -212,24 +214,25 @@ theorem isFiniteType_chartKer_of_isEtale_pullback_fst {X : (BigFppfOver B S hS)�
       (IsPullback.of_hasPullback U.ι (C.val.ι ≫ q)).flip
     · rwa [hk]
     · rw [pullback.lift_fst, Category.assoc]
-  have hCalg : IsAlgebraicSpace B S hS (pullback U.ι (C.val.ι ≫ q)) :=
+  have hCalg : IsAlgebraicSpace B S hS (Limits.pullback U.ι (C.val.ι ≫ q)) :=
     isAlgebraicSpace_pullback B S hS _ _ hU.1 C.property.1 hX
   have hv : IsEtale B S hS (yoneda.map (i ≫ π)) := by
     rw [Functor.map_comp]
     exact isEtale_of_isPullback_of_isAlgebraicSpace B S hS hleft.flip
       (isAlgebraicSpace_yoneda B S hS Z) (isAlgebraicSpace_yoneda B S hS U₀) hCalg hU.1 het
-  have hEt : Etale ((BigFppfOver.toScheme B S hS).map (i ≫ π)) :=
+  have hEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (i ≫ π)) :=
     etale_of_isEtale_yoneda_map B S hS hv
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) :=
     C.property.2.property_snd φ
-  have _ : LocallyOfFinitePresentation
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map i ≫ (BigFppfOver.toScheme B S hS).map π) := by
     rw [← Functor.map_comp]
     infer_instance
-  have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map i) :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map i) :=
     locallyOfFinitePresentation_of_comp _ ((BigFppfOver.toScheme B S hS).map π)
   exact isFiniteType_ker_of_finitePresentation _ ⟨inferInstance, inferInstance, inferInstance⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

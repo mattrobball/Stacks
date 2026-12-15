@@ -37,10 +37,11 @@ syntactically so, and instance search for the biproduct fails.
 * [Stacks Project, Tag 01PS](https://stacks.math.columbia.edu/tag/01PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.Ample
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.Ample
 
 universe u
 
@@ -112,7 +113,7 @@ private theorem isFiniteLocallyFree_sigma_const (M : X.Modules)
 bilimit bicone, is finite locally free. -/
 theorem isFiniteLocallyFree_of_isBilimit_const {ι : Type u} [hfin : Finite ι] (M : X.Modules)
     [hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M]
-    {b : Bicone (fun _ : ι => M)} (hb : b.IsBilimit) :
+    {b : Limits.Bicone (fun _ : ι => M)} (hb : b.IsBilimit) :
     IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) b.pt := by
   exact IsFiniteLocallyFree.of_iso
     (h := isFiniteLocallyFree_biproduct_const M (isFiniteLocallyFree_sigma_const M ι))
@@ -143,3 +144,4 @@ theorem hasResolutionProperty_of_isAmple {X : Scheme.{u}} (L : X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

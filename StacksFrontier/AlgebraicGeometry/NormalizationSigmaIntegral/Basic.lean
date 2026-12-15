@@ -41,6 +41,7 @@ the proofs of Tags 035L and 035Q rather than the content of a tag of its own, an
 states it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -48,12 +49,13 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transport integrality backwards along an isomorphism of the source, by composing with the
 inverse, which is integral because an isomorphism is a closed immersion. -/
-public theorem isIntegralHom_of_isIntegralHom_iso_comp {T V S : Scheme.{u}} (e : T ≅ V)
-    (f : V ⟶ S) (h : IsIntegralHom (e.hom ≫ f)) : IsIntegralHom f :=
-  e.inv_hom_id_assoc f ▸ inferInstanceAs (IsIntegralHom (e.inv ≫ e.hom ≫ f))
+public theorem isIntegralHom_of_isIntegralHom_iso_comp {T V S : AlgebraicGeometry.Scheme.{u}} (e : T ≅ V)
+    (f : V ⟶ S) (h : AlgebraicGeometry.IsIntegralHom (e.hom ≫ f)) : AlgebraicGeometry.IsIntegralHom f :=
+  e.inv_hom_id_assoc f ▸ inferInstanceAs (AlgebraicGeometry.IsIntegralHom (e.inv ≫ e.hom ≫ f))
 
 /-- A coproduct of finitely many integral morphisms to a common target is integral.
 
@@ -63,12 +65,12 @@ local finiteness hypothesis on the family, and
 the prime here records that this form asks nothing of the index type beyond finiteness, in
 particular no `Small` instance, and is proved directly by induction on it. -/
 public theorem isIntegralHom_sigmaDesc_of_finite' {I : Type u} [Finite I]
-    {V : I → Scheme.{u}} {S : Scheme.{u}} (q : ∀ i, V i ⟶ S)
-    [∀ i, IsIntegralHom (q i)] : IsIntegralHom (Sigma.desc q) := by
+    {V : I → AlgebraicGeometry.Scheme.{u}} {S : AlgebraicGeometry.Scheme.{u}} (q : ∀ i, V i ⟶ S)
+    [∀ i, AlgebraicGeometry.IsIntegralHom (q i)] : AlgebraicGeometry.IsIntegralHom (Sigma.desc q) := by
   classical
   induction I using Finite.induction_empty_option with
   | @of_equiv I J e ih =>
-    have : ∀ i, IsIntegralHom (q (e i)) := fun i ↦ inferInstance
+    have : ∀ i, AlgebraicGeometry.IsIntegralHom (q (e i)) := fun i ↦ inferInstance
     refine isIntegralHom_of_isIntegralHom_iso_comp (Sigma.reindex e V) _ ?_
     have he : (Sigma.reindex e V).hom ≫ Sigma.desc q =
         Sigma.desc (fun i ↦ q (e i)) := by
@@ -77,12 +79,12 @@ public theorem isIntegralHom_sigmaDesc_of_finite' {I : Type u} [Finite I]
     rw [he]
     exact ih (V := V ∘ e) (fun i ↦ q (e i))
   | h_empty =>
-    have : IsEmpty (∐ V : Scheme) := Function.isEmpty (sigmaMk V).symm
+    have : IsEmpty (∐ V : AlgebraicGeometry.Scheme) := Function.isEmpty (AlgebraicGeometry.sigmaMk V).symm
     infer_instance
   | @h_option I _ ih =>
-    let fwd : (V none ⨿ (∐ fun i ↦ V (some i)) : Scheme.{u}) ⟶ ∐ V :=
+    let fwd : (V none ⨿ (∐ fun i ↦ V (some i)) : AlgebraicGeometry.Scheme.{u}) ⟶ ∐ V :=
       coprod.desc (Sigma.ι V none) (Sigma.desc fun i ↦ Sigma.ι V (some i))
-    let bwd : (∐ V : Scheme.{u}) ⟶ V none ⨿ (∐ fun i ↦ V (some i)) :=
+    let bwd : (∐ V : AlgebraicGeometry.Scheme.{u}) ⟶ V none ⨿ (∐ fun i ↦ V (some i)) :=
       Sigma.desc fun i ↦ match i with
         | none => coprod.inl
         | some i => Sigma.ι (fun i ↦ V (some i)) i ≫ coprod.inr
@@ -95,7 +97,7 @@ public theorem isIntegralHom_sigmaDesc_of_finite' {I : Type u} [Finite I]
     have hdescbwd : (Sigma.desc fun i ↦ Sigma.ι V (some i)) ≫ bwd = coprod.inr := by
       ext i
       simp [hsome]
-    let e : (V none ⨿ (∐ fun i ↦ V (some i)) : Scheme.{u}) ≅ ∐ V :=
+    let e : (V none ⨿ (∐ fun i ↦ V (some i)) : AlgebraicGeometry.Scheme.{u}) ≅ ∐ V :=
       { hom := fwd
         inv := bwd
         hom_inv_id := by
@@ -122,9 +124,10 @@ public theorem isIntegralHom_sigmaDesc_of_finite' {I : Type u} [Finite I]
         ext i
         simp
     rw [he]
-    have : IsIntegralHom (Sigma.desc fun i ↦ q (some i)) := ih (fun i ↦ q (some i))
+    have : AlgebraicGeometry.IsIntegralHom (Sigma.desc fun i ↦ q (some i)) := ih (fun i ↦ q (some i))
     infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

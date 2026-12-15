@@ -24,17 +24,19 @@ covering of the limit becomes a covering, under
 * `AlgebraicGeometry.Space.exists_eq_top_of_covering_limit_of_siteContainsBaseChangeLimits`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points of a subfunctor -/
 
@@ -223,3 +225,4 @@ theorem exists_eq_top_of_covering_limit_of_siteContainsBaseChangeLimits
 end AlgebraicGeometry.Space
 
 end
+end Stacks

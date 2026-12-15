@@ -64,6 +64,7 @@ declarations explicitly and by stating the pointwise lemmas over an explicit `U 
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -71,11 +72,12 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (x : X)
+variable (X : AlgebraicGeometry.Scheme.{u}) (x : X)
 
 /-- The property, of an open neighbourhood of `x`, of being affine. -/
-def affineOpenNhds : ObjectProperty (OpenNhds x) := fun U ↦ IsAffineOpen U.val
+def affineOpenNhds : ObjectProperty (OpenNhds x) := fun U ↦ AlgebraicGeometry.IsAffineOpen U.val
 
 /-- The affine open neighbourhoods of `x`, as a full subcategory of all of them. -/
 abbrev AffineOpenNhds := (affineOpenNhds X x).FullSubcategory
@@ -83,7 +85,7 @@ abbrev AffineOpenNhds := (affineOpenNhds X x).FullSubcategory
 /-- Every open neighbourhood of `x` contains an affine one. -/
 theorem exists_affineOpenNhds_le (U : OpenNhds x) :
     ∃ W : AffineOpenNhds X x, W.obj ≤ U := by
-  obtain ⟨W, hW, hxW, hWU⟩ := exists_isAffineOpen_mem_and_subset U.property
+  obtain ⟨W, hW, hxW, hWU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset U.property
   exact ⟨⟨⟨W, hxW⟩, hW⟩, hWU⟩
 
 /-- The affine open neighbourhoods of `x` are initial among all open neighbourhoods of `x`. -/
@@ -97,13 +99,13 @@ instance : (affineOpenNhds X x).ι.op.Final :=
   Functor.final_op_of_initial _
 
 /-- The diagram of affine open neighbourhoods of `x`, as schemes. -/
-noncomputable def affineOpenNhdsDiagram : AffineOpenNhds X x ⥤ Scheme.{u} :=
+noncomputable def affineOpenNhdsDiagram : AffineOpenNhds X x ⥤ AlgebraicGeometry.Scheme.{u} :=
   (affineOpenNhds X x).ι ⋙ OpenNhds.inclusion x ⋙ X.restrictFunctor ⋙ Over.forget X
 
 /-- The diagram of affine open neighbourhoods sends `W` to the open subscheme `W`. -/
 @[simp]
 theorem affineOpenNhdsDiagram_obj (W : AffineOpenNhds X x) :
-    (affineOpenNhdsDiagram X x).obj W = Scheme.Opens.toScheme (X := X) W.obj.val :=
+    (affineOpenNhdsDiagram X x).obj W = AlgebraicGeometry.Scheme.Opens.toScheme (X := X) W.obj.val :=
   rfl
 
 /-- The diagram of affine open neighbourhoods sends an inclusion `W ≤ W'` to the open immersion
@@ -131,26 +133,26 @@ noncomputable def isColimitGermCocone : IsColimit (germCocone X x) :=
 /-- The cone exhibiting `Spec 𝒪_{X, x}` over the affine open neighbourhoods of `x`, with legs the
 canonical maps `Spec 𝒪_{X, x} ⟶ W`. -/
 noncomputable def specStalkCone : Cone (affineOpenNhdsDiagram X x) where
-  pt := Spec (X.presheaf.stalk x)
+  pt := AlgebraicGeometry.Spec (X.presheaf.stalk x)
   π :=
-  { app := fun W ↦ Scheme.Opens.fromSpecStalkOfMem (X := X) W.obj.val x W.obj.property
+  { app := fun W ↦ AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) W.obj.val x W.obj.property
     naturality := fun W W' f ↦ by
       dsimp
-      rw [Category.id_comp, ← cancel_mono (Scheme.Opens.ι (X := X) W'.obj.val), Category.assoc,
-        Scheme.homOfLE_ι, Scheme.Opens.fromSpecStalkOfMem_ι,
-        Scheme.Opens.fromSpecStalkOfMem_ι] }
+      rw [Category.id_comp, ← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (X := X) W'.obj.val), Category.assoc,
+        AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι,
+        AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι] }
 
 /-- The leg of `AlgebraicGeometry.specStalkCone` at `W` is the canonical map
 `Spec 𝒪_{X, x} ⟶ W`. -/
 @[simp]
 theorem specStalkCone_π_app (W : AffineOpenNhds X x) :
     (specStalkCone X x).π.app W =
-      Scheme.Opens.fromSpecStalkOfMem (X := X) W.obj.val x W.obj.property :=
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) W.obj.val x W.obj.property :=
   rfl
 
 /-- An object of the diagram of affine open neighbourhoods is an affine open. -/
 theorem isAffineOpen_affineOpenNhds (W : AffineOpenNhds X x) :
-    IsAffineOpen (X := X) W.obj.val :=
+    AlgebraicGeometry.IsAffineOpen (X := X) W.obj.val :=
   W.property
 
 /-- Every point has an affine open neighbourhood. -/
@@ -166,12 +168,12 @@ instance : IsCofiltered (AffineOpenNhds X x) :=
 
 /-- Each object of the diagram of affine open neighbourhoods is an affine scheme. -/
 instance isAffine_affineOpenNhdsDiagram_obj (W : AffineOpenNhds X x) :
-    IsAffine ((affineOpenNhdsDiagram X x).obj W) :=
+    AlgebraicGeometry.IsAffine ((affineOpenNhdsDiagram X x).obj W) :=
   W.property
 
 /-- The transition maps of the diagram of affine open neighbourhoods are affine. -/
 instance isAffineHom_affineOpenNhdsDiagram_map {W W' : AffineOpenNhds X x} (f : W ⟶ W') :
-    IsAffineHom ((affineOpenNhdsDiagram X x).map f) :=
+    AlgebraicGeometry.IsAffineHom ((affineOpenNhdsDiagram X x).map f) :=
   inferInstance
 
 /-- Each object of the diagram of affine open neighbourhoods is quasi-compact. -/
@@ -187,24 +189,24 @@ instance quasiSeparatedSpace_affineOpenNhdsDiagram_obj (W : AffineOpenNhds X x) 
 /-- The diagram of affine open neighbourhoods of `x` is isomorphic to `Spec` of the diagram of
 their rings of sections, with component `W ≅ Spec Γ(X, W)` at `W`. -/
 noncomputable def affineOpenNhdsDiagramIso :
-    affineOpenNhdsDiagram X x ≅ (affineOpenNhdsRingDiagram X x).rightOp ⋙ Scheme.Spec :=
+    affineOpenNhdsDiagram X x ≅ (affineOpenNhdsRingDiagram X x).rightOp ⋙ AlgebraicGeometry.Scheme.Spec :=
   NatIso.ofComponents (fun W ↦ (isAffineOpen_affineOpenNhds X x W).isoSpec)
-    (fun {W W'} f ↦ (Scheme.Opens.toSpecΓ_SpecMap_presheaf_map (X := X) W.obj.val W'.obj.val
+    (fun {W W'} f ↦ (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map (X := X) W.obj.val W'.obj.val
       (leOfHom ((affineOpenNhds X x).ι.map f))).symm)
 
 /-- The canonical map `Spec 𝒪_{X, x} ⟶ U` for an affine open neighbourhood `U` of `x` is, under
 the identification `U ≅ Spec Γ(X, U)`, the map induced by the germ map. -/
-theorem specMap_germ_isoSpec_inv {U : X.Opens} (hU : IsAffineOpen U) (hxU : x ∈ U) :
-    Spec.map (X.presheaf.germ U x hxU) ≫ hU.isoSpec.inv = U.fromSpecStalkOfMem x hxU := by
+theorem specMap_germ_isoSpec_inv {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hxU : x ∈ U) :
+    AlgebraicGeometry.Spec.map (X.presheaf.germ U x hxU) ≫ hU.isoSpec.inv = U.fromSpecStalkOfMem x hxU := by
   rw [Iso.comp_inv_eq]
-  exact (Scheme.Opens.fromSpecStalkOfMem_toSpecΓ U x hxU).symm
+  exact (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_toSpecΓ U x hxU).symm
 
 /-- **`Spec 𝒪_{X, x}` is the inverse limit of the affine open neighbourhoods of `x`**, the limit
 being taken in the category of schemes over the diagram of open immersions between them. -/
 noncomputable def isLimitSpecStalkCone : IsLimit (specStalkCone X x) := by
-  haveI : PreservesLimitsOfSize.{0, u} Scheme.Spec.{u} :=
-    ΓSpec.adjunction.rightAdjoint_preservesLimits
-  have h := isLimitOfPreserves Scheme.Spec
+  haveI : PreservesLimitsOfSize.{0, u} AlgebraicGeometry.Scheme.Spec.{u} :=
+    AlgebraicGeometry.ΓSpec.adjunction.rightAdjoint_preservesLimits
+  have h := isLimitOfPreserves AlgebraicGeometry.Scheme.Spec
     (isLimitConeRightOpOfCocone (affineOpenNhdsRingDiagram X x) (isColimitGermCocone X x))
   refine IsLimit.ofIsoLimit
     ((IsLimit.postcomposeInvEquiv (affineOpenNhdsDiagramIso X x) _).symm h)
@@ -222,22 +224,23 @@ local scheme. -/
 neighbourhood `U` of `x`, is the preimage of `V` along `X.fromSpecStalk x`. -/
 theorem fromSpecStalkOfMem_preimage {U : X.Opens} (hxU : x ∈ U) (V : X.Opens) :
     U.fromSpecStalkOfMem x hxU ⁻¹ᵁ (U.ι ⁻¹ᵁ V) = X.fromSpecStalk x ⁻¹ᵁ V := by
-  rw [← Scheme.Hom.comp_preimage, Scheme.Opens.fromSpecStalkOfMem_ι]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
 
 /-- The preimage in `Spec 𝒪_{X, x}` of an open `V` of `X` is the apex of the cone obtained from
 `AlgebraicGeometry.specStalkCone` by restricting to `V` at an affine open neighbourhood `W₀`. -/
 theorem specStalkCone_π_preimage (W₀ : AffineOpenNhds X x) (V : X.Opens) :
-    (specStalkCone X x).π.app W₀ ⁻¹ᵁ (Scheme.Opens.ι (X := X) W₀.obj.val ⁻¹ᵁ V) =
+    (specStalkCone X x).π.app W₀ ⁻¹ᵁ (AlgebraicGeometry.Scheme.Opens.ι (X := X) W₀.obj.val ⁻¹ᵁ V) =
       X.fromSpecStalk x ⁻¹ᵁ V :=
   fromSpecStalkOfMem_preimage X x W₀.obj.property V
 
 /-- **The preimage of an open `V ⊆ X` in `Spec 𝒪_{X, x}` is the limit of its preimages in the
 affine open neighbourhoods of `x` contained in a fixed one.** -/
 noncomputable def isLimitOpensSpecStalkCone (W₀ : AffineOpenNhds X x) (V : X.Opens) :
-    IsLimit (opensCone (affineOpenNhdsDiagram X x) (specStalkCone X x) W₀
-      (Scheme.Opens.ι (X := X) W₀.obj.val ⁻¹ᵁ V)) :=
-  isLimitOpensCone (affineOpenNhdsDiagram X x) (specStalkCone X x) (isLimitSpecStalkCone X x) W₀ _
+    IsLimit (AlgebraicGeometry.opensCone (affineOpenNhdsDiagram X x) (specStalkCone X x) W₀
+      (AlgebraicGeometry.Scheme.Opens.ι (X := X) W₀.obj.val ⁻¹ᵁ V)) :=
+  AlgebraicGeometry.isLimitOpensCone (affineOpenNhdsDiagram X x) (specStalkCone X x) (isLimitSpecStalkCone X x) W₀ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

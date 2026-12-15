@@ -51,11 +51,13 @@ formula `π_firstPageIso_hom` determines `firstPageIso` completely, the class ma
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite FilteredComplexSpectralSequence
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite FilteredComplexSpectralSequence
 
 universe v u
 
 namespace CochainComplex.Filtered
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (M : Filtered C)
 
@@ -63,7 +65,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] (M : Filtered C)
 
 /-- The inclusion `F^{p + 1}K^• ⟶ F^pK^•` of consecutive filtration steps. -/
 abbrev succStep (p : ℤ) : M.filtration.obj (op (p + 1)) ⟶ M.filtration.obj (op p) :=
-  M.filtration.step (FilteredObject.succHom p)
+  (CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom p))
 
 /-- **The short complex `gr^{p + 1}K^• ⟶ F^pK^•/F^{p + 2}K^• ⟶ gr^pK^•`** of a filtered complex,
 whose middle term is the cokernel of `F^{p + 2}K^• ⟶ F^pK^•`. -/
@@ -73,23 +75,23 @@ abbrev grShortComplex (p : ℤ) : ShortComplex (CochainComplex C ℤ) :=
       (M.succStep p) (by simp))
     (cokernel.map (M.succStep (p + 1) ≫ M.succStep p) (M.succStep p) (M.succStep (p + 1))
       (𝟙 _) (by simp))
-    (Abelian.cokernel_map_comp_cokernel_map _ _)
+    (CategoryTheory.Abelian.cokernel_map_comp_cokernel_map _ _)
 
 /-- The first term of `grShortComplex` is the graded piece `gr^{p + 1}K^•`. -/
 lemma grShortComplex_X₁ (p : ℤ) :
-    (M.grShortComplex p).X₁ = (FilteredObject.gr (p + 1)).obj M := rfl
+    (M.grShortComplex p).X₁ = (CategoryTheory.FilteredObject.gr (p + 1)).obj M := rfl
 
 /-- The last term of `grShortComplex` is the graded piece `gr^pK^•`. -/
 lemma grShortComplex_X₃ (p : ℤ) :
-    (M.grShortComplex p).X₃ = (FilteredObject.gr p).obj M := rfl
+    (M.grShortComplex p).X₃ = (CategoryTheory.FilteredObject.gr p).obj M := rfl
 
 /-- **`0 ⟶ gr^{p + 1}K^• ⟶ F^pK^•/F^{p + 2}K^• ⟶ gr^pK^• ⟶ 0` is short exact.** -/
 lemma grShortComplex_shortExact (p : ℤ) : (M.grShortComplex p).ShortExact :=
   { exact := ShortComplex.exact_of_f_is_kernel _
-      (Abelian.isLimitKernelForkCokernelMap (M.succStep (p + 1)) (M.succStep p))
-    mono_f := Abelian.mono_cokernel_map_comp (M.succStep (p + 1)) (M.succStep p)
+      (CategoryTheory.Abelian.isLimitKernelForkCokernelMap (M.succStep (p + 1)) (M.succStep p))
+    mono_f := CategoryTheory.Abelian.mono_cokernel_map_comp (M.succStep (p + 1)) (M.succStep p)
     epi_g := epi_of_isColimit_cofork
-      (Abelian.isColimitCokernelCoforkCokernelMap (M.succStep (p + 1)) (M.succStep p)) }
+      (CategoryTheory.Abelian.isColimitCokernelCoforkCokernelMap (M.succStep (p + 1)) (M.succStep p)) }
 
 /-! ### Cycles of the spectral sequence, lifted to the filtration -/
 
@@ -115,7 +117,7 @@ morphism into the term of the complex `F^{p + r}K^•`. -/
 def cyclesDiffToStep (r p n : ℤ) :
     (cycles M.X (filtrationSubobject M) r p n : C) ⟶ (M.filtration.obj (op (p + r))).X (n + 1) :=
   Subobject.factorThru _ ((cycles M.X (filtrationSubobject M) r p n).arrow ≫ M.X.d n (n + 1))
-      ((Subobject.le_pullback_iff _ _ _).1 inf_le_right) ≫
+      ((CategoryTheory.Subobject.le_pullback_iff _ _ _).1 inf_le_right) ≫
     (Subobject.underlyingIso ((M.filtration.ι.app (op (p + r))).f (n + 1))).hom
 
 /-- `cyclesDiffToStep` followed by the inclusion `F^{p + r}K^{n + 1} ⟶ K^{n + 1}` is the
@@ -134,32 +136,32 @@ lemma cyclesDiffToStep_succStep (p n : ℤ) :
     M.cyclesDiffToStep 1 p n ≫ (M.succStep p).f (n + 1) =
       M.cyclesToStep 1 p n ≫ (M.filtration.obj (op p)).d n (n + 1) := by
   rw [← cancel_mono ((M.filtration.ι.app (op p)).f (n + 1)), Category.assoc, Category.assoc,
-    ← HomologicalComplex.comp_f, Filtration.step_comp_ι_app, cyclesDiffToStep_ι,
+    ← HomologicalComplex.comp_f, CategoryTheory.Filtration.step_comp_ι_app, cyclesDiffToStep_ι,
     ← (M.filtration.ι.app (op p)).comm, cyclesToStep_ι_assoc]
   rfl
 
 /-- The projection `F^pK^• ⟶ gr^pK^•`. -/
-abbrev grπ (p : ℤ) : M.filtration.obj (op p) ⟶ (FilteredObject.gr p).obj M :=
-  FilteredObject.grMapπ (FilteredObject.succHom p) M
+abbrev grπ (p : ℤ) : M.filtration.obj (op p) ⟶ (CategoryTheory.FilteredObject.gr p).obj M :=
+  CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) M
 
 /-- The composite `F^{p + 1}K^n ⟶ F^pK^n ⟶ gr^pK^n` vanishes. -/
 @[reassoc (attr := simp)]
 lemma succStep_f_grπ_f (p n : ℤ) : (M.succStep p).f n ≫ (M.grπ p).f n = 0 := by
-  rw [← HomologicalComplex.comp_f, FilteredObject.step_grMapπ, HomologicalComplex.zero_f]
+  rw [← HomologicalComplex.comp_f, CategoryTheory.FilteredObject.step_grMapπ, HomologicalComplex.zero_f]
 
 /-- The image in `gr^pK^n` of a first-page cycle is a cycle of `gr^pK^•`. -/
 lemma cyclesToStep_grπ_d (p n : ℤ) :
-    M.cyclesToStep 1 p n ≫ (M.grπ p).f n ≫ ((FilteredObject.gr p).obj M).d n (n + 1) = 0 := by
+    M.cyclesToStep 1 p n ≫ (M.grπ p).f n ≫ ((CategoryTheory.FilteredObject.gr p).obj M).d n (n + 1) = 0 := by
   rw [(M.grπ p).comm, ← Category.assoc, ← cyclesDiffToStep_succStep, Category.assoc,
     succStep_f_grπ_f, comp_zero]
 
 /-- **The class in `H^n(gr^pK^•)` of a first-page cycle** `x ∈ Z_1^{p, n}`: the class of its image
 in `gr^pK^n`. -/
 def firstPageClass (p n : ℤ) :
-    (cycles M.X (filtrationSubobject M) 1 p n : C) ⟶ ((FilteredObject.gr p).obj M).homology n :=
-  ((FilteredObject.gr p).obj M).liftCycles (M.cyclesToStep 1 p n ≫ (M.grπ p).f n) (n + 1)
+    (cycles M.X (filtrationSubobject M) 1 p n : C) ⟶ ((CategoryTheory.FilteredObject.gr p).obj M).homology n :=
+  ((CategoryTheory.FilteredObject.gr p).obj M).liftCycles (M.cyclesToStep 1 p n ≫ (M.grπ p).f n) (n + 1)
       (by simp) ((Category.assoc _ _ _).trans (M.cyclesToStep_grπ_d p n)) ≫
-    ((FilteredObject.gr p).obj M).homologyπ n
+    ((CategoryTheory.FilteredObject.gr p).obj M).homologyπ n
 
 /-! ### The first page as the cohomology of the graded pieces -/
 
@@ -167,7 +169,7 @@ def firstPageClass (p n : ℤ) :
 `FilteredComplexSpectralSequence.exists_iso_gradedPiece_zeroPage`. -/
 def zeroPageIso (p q n : ℤ) (hn : n = p + q) :
     ((filteredSpectralSequence M).page 0 le_rfl).X (p, q) ≅
-      ((FilteredObject.gr p).obj M).X n :=
+      ((CategoryTheory.FilteredObject.gr p).obj M).X n :=
   (exists_iso_gradedPiece_zeroPage M (filtrationSubobject M) (fun _ _ ↦ rfl)
     (filtrationSubobject_antitone M)).choose p q n hn
 
@@ -188,7 +190,7 @@ lemma zeroPage_d_comp_zeroPageIso (p q n q' n' : ℤ) (hn : n = p + q) (hn' : n'
     (hq : q' = q + 1) (hnn : n' = n + 1) :
     ((filteredSpectralSequence M).page 0 le_rfl).d (p, q) (p, q') ≫
         (M.zeroPageIso p q' n' hn').hom =
-      (M.zeroPageIso p q n hn).hom ≫ ((FilteredObject.gr p).obj M).d n n' := by
+      (M.zeroPageIso p q n hn).hom ≫ ((CategoryTheory.FilteredObject.gr p).obj M).d n n' := by
   subst hq hnn
   exact (exists_iso_gradedPiece_zeroPage M (filtrationSubobject M) (fun _ _ ↦ rfl)
     (filtrationSubobject_antitone M)).choose_spec.2.1 p q n hn
@@ -196,7 +198,7 @@ lemma zeroPage_d_comp_zeroPageIso (p q n q' n' : ℤ) (hn : n = p + q) (hn' : n'
 /-- The zeroth page around `(p, q)`, as a short complex, is `gr^pK^•` around `n = p + q`. -/
 def zeroPageScIso (p q n : ℤ) (hn : n = p + q) :
     ((filteredSpectralSequence M).page 0 le_rfl).sc' (p, q - 1) (p, q) (p, q + 1) ≅
-      ((FilteredObject.gr p).obj M).sc' (n - 1) n (n + 1) :=
+      ((CategoryTheory.FilteredObject.gr p).obj M).sc' (n - 1) n (n + 1) :=
   ShortComplex.isoMk (M.zeroPageIso p (q - 1) (n - 1) (by omega)) (M.zeroPageIso p q n hn)
     (M.zeroPageIso p (q + 1) (n + 1) (by omega))
     (M.zeroPage_d_comp_zeroPageIso p (q - 1) (n - 1) q n (by omega) hn (by omega) (by omega)).symm
@@ -210,13 +212,13 @@ sends the class of `x ∈ Z_1^{p, q}` to the class of its image in `gr^pK^n`
 @[ega "0 11.2.2" "partial"]
 def firstPageIso (p q n : ℤ) (hn : n = p + q) :
     ((filteredSpectralSequence M).page 1 (by omega)).X (p, q) ≅
-      ((FilteredObject.gr p).obj M).homology n :=
+      ((CategoryTheory.FilteredObject.gr p).obj M).homology n :=
   ((filteredSpectralSequence M).iso 0 1 (p, q)).symm ≪≫
     ((filteredSpectralSequence M).page 0 le_rfl).homologyIsoSc' (p, q - 1) (p, q) (p, q + 1)
       (ComplexShape.prev_eq' _ (by simp [ComplexShape.up'_Rel]))
       (ComplexShape.next_eq' _ (by simp [ComplexShape.up'_Rel])) ≪≫
     ShortComplex.homologyMapIso (M.zeroPageScIso p q n hn) ≪≫
-    (((FilteredObject.gr p).obj M).homologyIsoSc' (n - 1) n (n + 1)
+    (((CategoryTheory.FilteredObject.gr p).obj M).homologyIsoSc' (n - 1) n (n + 1)
       (CochainComplex.prev ℤ n) (CochainComplex.next ℤ n)).symm
 
 /-- `Z_1^{p, n} ⊆ Z_0^{p, n}`. -/
@@ -286,7 +288,7 @@ private lemma π_firstPageIso_hom_self (p q : ℤ) :
     firstPageClass]
   simp only [← Category.assoc]
   congr 1
-  rw [← cancel_mono (((FilteredObject.gr p).obj M).iCycles (p + q))]
+  rw [← cancel_mono (((CategoryTheory.FilteredObject.gr p).obj M).iCycles (p + q))]
   simp only [Category.assoc, HomologicalComplex.cyclesIsoSc'_inv_iCycles,
     HomologicalComplex.liftCycles_i]
   refine Eq.trans ?_ hu
@@ -313,11 +315,11 @@ lemma π_firstPageIso_hom (p q n : ℤ) (hn : n = p + q) :
 /-- The image in `gr^pK^n` of a first-page cycle is a cycle of `gr^pK^•`, against the
 differential into an arbitrary degree. -/
 lemma cyclesToStep_grπ_d' (p n j : ℤ) :
-    M.cyclesToStep 1 p n ≫ (M.grπ p).f n ≫ ((FilteredObject.gr p).obj M).d n j = 0 := by
+    M.cyclesToStep 1 p n ≫ (M.grπ p).f n ≫ ((CategoryTheory.FilteredObject.gr p).obj M).d n j = 0 := by
   by_cases h : n + 1 = j
   · subst h
     exact M.cyclesToStep_grπ_d p n
-  · rw [((FilteredObject.gr p).obj M).shape n j (by simpa using h), comp_zero, comp_zero]
+  · rw [((CategoryTheory.FilteredObject.gr p).obj M).shape n j (by simpa using h), comp_zero, comp_zero]
 
 /-- **The connecting morphism on first-page classes.** The connecting morphism of
 `0 ⟶ gr^{p + 1}K^• ⟶ F^pK^•/F^{p + 2}K^• ⟶ gr^pK^• ⟶ 0` sends the class of a first-page cycle
@@ -332,9 +334,9 @@ lemma firstPageClass_comp_δ (p n n' : ℤ) (hn' : n' = n + 1) :
   let π₂ := cokernel.π (M.succStep (p + 1) ≫ M.succStep p)
   let δ' := deltaCycles' M.X (filtrationSubobject M) 1 p n (p + 1) (n + 1) rfl rfl
   have hg : π₂ ≫ S.g = M.grπ p := by
-    simp [S, π₂, grShortComplex, grπ, FilteredObject.grMapπ]
+    simp [S, π₂, grShortComplex, grπ, CategoryTheory.FilteredObject.grMapπ]
   have hf : M.grπ (p + 1) ≫ S.f = M.succStep p ≫ π₂ := by
-    simp [S, π₂, grShortComplex, grπ, FilteredObject.grMapπ]
+    simp [S, π₂, grShortComplex, grπ, CategoryTheory.FilteredObject.grMapπ]
   have hd : δ' ≫ M.cyclesToStep 1 (p + 1) (n + 1) ≫ (M.succStep p).f (n + 1) =
       M.cyclesToStep 1 p n ≫ (M.filtration.obj (op p)).d n (n + 1) := by
     rw [← cyclesDiffToStep_succStep, ← Category.assoc]
@@ -385,3 +387,4 @@ theorem firstPage_d (p q n n' : ℤ) (hn : n = p + q) (hn' : n' = n + 1) :
   exact π_comp_pageMap' M.X (filtrationSubobject M) 1 p (p + q) (p + 1) (p + 1 + q) rfl _
 
 end CochainComplex.Filtered
+end Stacks

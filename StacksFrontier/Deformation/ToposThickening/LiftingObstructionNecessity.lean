@@ -53,9 +53,10 @@ is an instance of it.
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sites.FreeAlgebra
 open Stacks.Sites.Conormal
 
@@ -283,3 +284,4 @@ theorem liftDegreeZeroHom_generator (p : Lift D) (U : Cᵒᵖ) (x : D.PairSectio
 end Deformation.ToposThickening.FirstOrderLiftDiagram
 
 end
+end Stacks

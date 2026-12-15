@@ -85,14 +85,14 @@ def IsQcohAll (Y : Scheme.{u}) (Ω : Y.Opens) : Prop :=
 
 /-- **Every algebra of denominators over an open subset of a reduced scheme is
 quasi-coherent.** This is `Stacks.DenseDenominators.isLocalization_away_sub`, packaged. -/
-theorem isQcohAll [IsReduced Y] : IsQcohAll Y Ω :=
+theorem isQcohAll [AlgebraicGeometry.IsReduced Y] : IsQcohAll Y Ω :=
   fun _ _ _ _ P _ hU r => isLocalization_away_sub P hU r
 
 /-- **Local sections from the algebraic input.** The algebra of denominators of a presentation
 of the algebra of sections has a relative spectrum which is integral and surjective over `Y`,
 and over an affine open subset of `Ω` its charts carry a morphism to the spectrum of that
 algebra, hence to `Z`. -/
-theorem exists_integralHom_surjective_section_of_sectionsData [IsReduced Y]
+theorem exists_integralHom_surjective_section_of_sectionsData [AlgebraicGeometry.IsReduced Y]
     (hd : Dense (Ω : Set Y)) (hΩ : IsAffineOpen Ω) {Z : Scheme.{u}}
     {π : Z ⟶ Ω.toScheme} (D : SectionsData hΩ π) (y : Y) (hy : y ∈ Ω) :
     ∃ (A : Scheme.{u}) (a : A ⟶ Y), IsIntegralHom a ∧ Surjective a ∧

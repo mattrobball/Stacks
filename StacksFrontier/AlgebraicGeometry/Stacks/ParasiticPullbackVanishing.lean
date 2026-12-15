@@ -26,12 +26,14 @@ pullback `g^*F` vanishes.
 * [Stacks Project, Tag 07AR](https://stacks.math.columbia.edu/tag/07AR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -62,7 +64,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   isCocontinuous_inclusion_topology hasSheafify_addCommGrpCat
   wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07AR** (2). A sheaf of modules on the fppf site of an algebraic stack is parasitic
@@ -92,3 +94,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

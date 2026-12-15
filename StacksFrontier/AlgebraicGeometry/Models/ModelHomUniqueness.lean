@@ -59,7 +59,7 @@ theorem isSchemeTheoreticallyDominant_genericFiber_fst {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of R)) [Flat p] :
     IsSchemeTheoreticallyDominant (pullback.fst p (genericPointInclusion R K)) := by
   have : IsSchemeTheoreticallyDominant (genericPointInclusion R K) :=
-    isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing R K
+    AlgebraicGeometry.isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing R K
   infer_instance
 
 omit [IsDiscreteValuationRing R] in
@@ -67,8 +67,8 @@ omit [IsDiscreteValuationRing R] in
 `X' ⟶ Spec R` is separated, two morphisms of models `X ⟶ X'` for `V` are equal. -/
 theorem IsModelHom.eq_of_isModel_of_isSeparated {V X X' : Scheme.{u}}
     {v : V ⟶ Spec (CommRingCat.of K)} {p : X ⟶ Spec (CommRingCat.of R)}
-    {p' : X' ⟶ Spec (CommRingCat.of R)} {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)} (hX : IsModel v p e) [IsSeparated p']
+    {p' : X' ⟶ Spec (CommRingCat.of R)} {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)} (hX : IsModel v p e) [IsSeparated p']
     {φ ψ : X ⟶ X'} (hφ : IsModelHom p p' e e' φ) (hψ : IsModelHom p p' e e' ψ) : φ = ψ := by
   obtain ⟨h₁, h₂⟩ := hφ
   obtain ⟨h₃, h₄⟩ := hψ
@@ -76,7 +76,7 @@ theorem IsModelHom.eq_of_isModel_of_isSeparated {V X X' : Scheme.{u}}
   have := isSchemeTheoreticallyDominant_genericFiber_fst (K := K) p
   have hg : genericFiberMapOfHomOver (K := K) p p' φ h₁ = genericFiberMapOfHomOver p p' ψ h₃ := by
     rw [← cancel_epi e.hom, h₂, h₄]
-  refine eq_of_comp_isSchemeTheoreticallyDominant (pullback.fst p (genericPointInclusion R K))
+  refine AlgebraicGeometry.eq_of_comp_isSchemeTheoreticallyDominant (pullback.fst p (genericPointInclusion R K))
     φ ψ p' (h₁.trans h₃.symm) ?_
   simpa using congr($hg ≫ pullback.fst p' (genericPointInclusion R K))
 
@@ -85,8 +85,8 @@ omit [IsDiscreteValuationRing R] in
 `R`: the uniqueness half of Stacks 0E97. -/
 theorem subsingleton_isModelHom_iso {V X X' : Scheme.{u}}
     {v : V ⟶ Spec (CommRingCat.of K)} {p : X ⟶ Spec (CommRingCat.of R)}
-    {p' : X' ⟶ Spec (CommRingCat.of R)} {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)} (hX : IsModel v p e) [IsSeparated p'] :
+    {p' : X' ⟶ Spec (CommRingCat.of R)} {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)} (hX : IsModel v p e) [IsSeparated p'] :
     {f : X ≅ X' | IsModelHom p p' e e' f.hom}.Subsingleton :=
   fun _ hf _ hg => Iso.ext (hf.eq_of_isModel_of_isSeparated hX hg)
 
@@ -96,9 +96,9 @@ models.** If `c : W ⟶ X` and `c' : W ⟶ X'` are morphisms of models for `V` a
 morphism over `R` with `c ≫ φ = c'`, then `φ` is a morphism of models. -/
 theorem IsModelHom.of_comp_eq {V W X X' : Scheme.{u}} {pW : W ⟶ Spec (CommRingCat.of R)}
     {p : X ⟶ Spec (CommRingCat.of R)} {p' : X' ⟶ Spec (CommRingCat.of R)}
-    {eW : V ≅ pullback pW (genericPointInclusion R K)}
-    {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)} {c : W ⟶ X} {c' : W ⟶ X'}
+    {eW : V ≅ Limits.pullback pW (genericPointInclusion R K)}
+    {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)} {c : W ⟶ X} {c' : W ⟶ X'}
     (hc : IsModelHom pW p eW e c) (hc' : IsModelHom pW p' eW e' c') {φ : X ⟶ X'}
     (hφ : φ ≫ p' = p) (hcomp : c ≫ φ = c') : IsModelHom p p' e e' φ := by
   obtain ⟨h₁, h₂⟩ := hc
@@ -119,9 +119,9 @@ of the proof of Stacks 0E97. -/
 theorem existsUnique_isModelHom_iso_of_comp_eq {V W X X' : Scheme.{u}}
     {v : V ⟶ Spec (CommRingCat.of K)} {pW : W ⟶ Spec (CommRingCat.of R)}
     {p : X ⟶ Spec (CommRingCat.of R)} {p' : X' ⟶ Spec (CommRingCat.of R)}
-    {eW : V ≅ pullback pW (genericPointInclusion R K)}
-    {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)} (hX : IsModel v p e) [IsSeparated p']
+    {eW : V ≅ Limits.pullback pW (genericPointInclusion R K)}
+    {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)} (hX : IsModel v p e) [IsSeparated p']
     {c : W ⟶ X} {c' : W ⟶ X'} (hc : IsModelHom pW p eW e c) (hc' : IsModelHom pW p' eW e' c')
     (φ : X ≅ X') (hφ : φ.hom ≫ p' = p) (hcomp : c ≫ φ.hom = c') :
     ∃! f : X ≅ X', IsModelHom p p' e e' f.hom :=

@@ -51,6 +51,7 @@ adjunction generalized to a variable before the facts proved about it are applie
 * [Stacks Project, Tag 0FM0](https://stacks.math.columbia.edu/tag/0FM0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,7 +59,7 @@ attribute [local instance high]
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.RingedSite
 open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi (TensorHomAdjunction
   derivedTensorHomAdjunction)
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct)
@@ -66,19 +67,20 @@ open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct)
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- `isIso_homEquiv_symm_formsDerivedWedge` with the target written `Ω^{a+b}` for `a + b : ℕ`. -/
 theorem isIso_homEquiv_symm_formsDerivedWedge_natCast (a b : ℕ)
-    [SmoothOfRelativeDimension (a + b) f] :
+    [AlgebraicGeometry.SmoothOfRelativeDimension (a + b) f] :
     IsIso (((derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf)).homEquiv
-      (f.formsInDegreeZero a) (f.formsInDegreeZero b) (f.formsInDegreeZero ((a + b : ℕ) : ℤ))).symm
-        (f.formsDerivedWedge a b)) := by
+      ((formsInDegreeZero f a)) ((formsInDegreeZero f b)) ((formsInDegreeZero f ((a + b : ℕ) : ℤ)))).symm
+        ((formsDerivedWedge f a b))) := by
   have e : (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf)).homEquiv
-      (f.formsInDegreeZero a) (f.formsInDegreeZero b) (f.formsInDegreeZero ((a + b : ℕ) : ℤ)) =
+      ((formsInDegreeZero f a)) ((formsInDegreeZero f b)) ((formsInDegreeZero f ((a + b : ℕ) : ℤ))) =
       (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf)).homEquiv
-      (f.formsInDegreeZero a) (f.formsInDegreeZero b) (f.formsInDegreeZero ((a : ℤ) + (b : ℤ))) :=
+      ((formsInDegreeZero f a)) ((formsInDegreeZero f b)) ((formsInDegreeZero f ((a : ℤ) + (b : ℤ)))) :=
     rfl
   rw [e]
   exact isIso_homEquiv_symm_formsDerivedWedge f a b
@@ -87,12 +89,12 @@ theorem isIso_homEquiv_symm_formsDerivedWedge_natCast (a b : ℕ)
 by the shift of the wedge product. -/
 theorem formsDerivedWedgeShift_natCast_eq (a b : ℕ) (h : (a : ℤ) + b = ((a + b : ℕ) : ℤ)) :
     letI := (canonicalDerivedTensorProduct (Stacks.SheafOfModules.ringedSite
-        X.sheaf).O).commShift_right (f.formsInDegreeZero a)
-    f.formsDerivedWedgeShift ((a + b : ℕ) : ℤ) a b ((a + b : ℕ) : ℤ) h =
+        X.sheaf).O).commShift_right ((formsInDegreeZero f a))
+    (formsDerivedWedgeShift f) ((a + b : ℕ) : ℤ) a b ((a + b : ℕ) : ℤ) h =
       (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
           (Stacks.SheafOfModules.ringedSite X.sheaf).O).obj
-        (f.formsInDegreeZero a)).commShiftIso ((a + b : ℕ) : ℤ)).hom.app (f.formsInDegreeZero b) ≫
-        (f.formsDerivedWedge a b)⟦((a + b : ℕ) : ℤ)⟧' :=
+        ((formsInDegreeZero f a))).commShiftIso ((a + b : ℕ) : ℤ)).hom.app ((formsInDegreeZero f b)) ≫
+        ((formsDerivedWedge f a b))⟦((a + b : ℕ) : ℤ)⟧' :=
   congrArg (_ ≫ ·) (congrArg (shiftFunctor _ ((a + b : ℕ) : ℤ)).map (Category.comp_id _))
 
 /-- For any tensor–internal-Hom adjunction `DX` on `D(𝒪_X)` for which the wedge product
@@ -102,16 +104,16 @@ theorem isIso_homEquiv_symm_formsDerivedWedgeShift_of_isIso (DX : TensorHomAdjun
           (Stacks.SheafOfModules.ringedSite X.sheaf).O)
       (Stacks.SheafOfModules.ringedSite X.sheaf).derivedSheafHomBifunctor) (a b : ℕ)
     (h : (a : ℤ) + b = ((a + b : ℕ) : ℤ))
-    (hw : IsIso ((DX.homEquiv (f.formsInDegreeZero a) (f.formsInDegreeZero b)
-      (f.formsInDegreeZero ((a + b : ℕ) : ℤ))).symm (f.formsDerivedWedge a b))) :
-    IsIso ((DX.homEquiv (f.formsInDegreeZero a)
-      ((f.formsInDegreeZero b)⟦((a + b : ℕ) : ℤ)⟧) ((f.formsInDegreeZero ((a + b : ℕ) : ℤ))⟦((a +
+    (hw : IsIso ((DX.homEquiv ((formsInDegreeZero f a)) ((formsInDegreeZero f b))
+      ((formsInDegreeZero f ((a + b : ℕ) : ℤ)))).symm ((formsDerivedWedge f a b)))) :
+    IsIso ((DX.homEquiv ((formsInDegreeZero f a))
+      (((formsInDegreeZero f b))⟦((a + b : ℕ) : ℤ)⟧) (((formsInDegreeZero f ((a + b : ℕ) : ℤ)))⟦((a +
           b : ℕ) : ℤ)⟧)).symm
-        (f.formsDerivedWedgeShift ((a + b : ℕ) : ℤ) a b ((a + b : ℕ) : ℤ) h)) := by
+        ((formsDerivedWedgeShift f ((a + b : ℕ) : ℤ) a b ((a + b : ℕ) : ℤ) h))) := by
   rw [formsDerivedWedgeShift_natCast_eq f a b h]
   exact isIso_homEquiv_symm_commShiftIso_comp_shift DX ((a + b : ℕ) : ℤ)
-    (f.formsInDegreeZero a) (f.formsInDegreeZero b) (f.formsInDegreeZero ((a + b : ℕ) : ℤ))
-    (f.formsDerivedWedge a b) hw
+    ((formsInDegreeZero f a)) ((formsInDegreeZero f b)) ((formsInDegreeZero f ((a + b : ℕ) : ℤ)))
+    ((formsDerivedWedge f a b)) hw
 
 /-- The shifted wedge product followed by an isomorphism `ψ : Ω^{a+b}[a+b] ≅ M` is a perfect
 pairing `Ω^a ⊗^L Ω^b[a+b] ⟶ M` when the wedge product is. -/
@@ -120,20 +122,20 @@ theorem isIso_homEquiv_symm_formsDerivedWedgeShift_comp_of_isIso (DX : TensorHom
           (Stacks.SheafOfModules.ringedSite X.sheaf).O)
       (Stacks.SheafOfModules.ringedSite X.sheaf).derivedSheafHomBifunctor) (a b : ℕ)
     (h : (a : ℤ) + b = ((a + b : ℕ) : ℤ))
-    (hw : IsIso ((DX.homEquiv (f.formsInDegreeZero a) (f.formsInDegreeZero b)
-      (f.formsInDegreeZero ((a + b : ℕ) : ℤ))).symm (f.formsDerivedWedge a b)))
-    {M : DerivedCategory X.Modules} (ψ : (f.formsInDegreeZero ((a + b : ℕ) : ℤ))⟦((a + b : ℕ) :
+    (hw : IsIso ((DX.homEquiv ((formsInDegreeZero f a)) ((formsInDegreeZero f b))
+      ((formsInDegreeZero f ((a + b : ℕ) : ℤ)))).symm ((formsDerivedWedge f a b))))
+    {M : DerivedCategory X.Modules} (ψ : ((formsInDegreeZero f ((a + b : ℕ) : ℤ)))⟦((a + b : ℕ) :
         ℤ)⟧ ≅ M) :
-    IsIso ((DX.homEquiv (f.formsInDegreeZero a)
-      ((f.formsInDegreeZero b)⟦((a + b : ℕ) : ℤ)⟧) M).symm (f.formsDerivedWedgeShift ((a + b : ℕ)
-          : ℤ) a b ((a + b : ℕ) : ℤ) h ≫ ψ.hom)) :=
+    IsIso ((DX.homEquiv ((formsInDegreeZero f a))
+      (((formsInDegreeZero f b))⟦((a + b : ℕ) : ℤ)⟧) M).symm ((formsDerivedWedgeShift f ((a + b : ℕ)
+          : ℤ) a b ((a + b : ℕ) : ℤ) h) ≫ ψ.hom)) :=
   TensorHomAdjunction.isIso_homEquiv_symm_comp_of_isIso _ _ ψ.hom
     (isIso_homEquiv_symm_formsDerivedWedgeShift_of_isIso f DX a b h hw) ψ.isIso_hom
 
 /-- For `f` smooth, `Ω^b_{X/S}[n]` has quasi-coherent cohomology. -/
-theorem formsInDegreeZero_shift_mem [Smooth f] (b : ℕ) (n : ℤ) :
+theorem formsInDegreeZero_shift_mem [AlgebraicGeometry.Smooth f] (b : ℕ) (n : ℤ) :
     DerivedCategoryB.derivedCategoryB (A := X.Modules)
-      (SheafOfModules.isQuasicoherent X.ringCatSheaf) ((f.formsInDegreeZero b)⟦n⟧) := by
+      (SheafOfModules.isQuasicoherent X.ringCatSheaf) (((formsInDegreeZero f b))⟦n⟧) := by
   have := AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f b
   have := DerivedCategoryB.derivedCategoryB_isTriangulated (A := X.Modules) _
     (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre X)
@@ -149,7 +151,7 @@ theorem formsInDegreeZero_shift_mem [Smooth f] (b : ℕ) (n : ℤ) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)).le_shift n _ h1
 
 /-- For `f` smooth, `Ω^b_{X/S}` in degree zero is a perfect complex: it is finite locally free. -/
-private theorem isPerfectComplex_single_relativeDifferentialForms [Smooth f] (b : ℕ) :
+private theorem isPerfectComplex_single_relativeDifferentialForms [AlgebraicGeometry.Smooth f] (b : ℕ) :
     RingedSpace.IsPerfectComplex (X := X.toRingedSpace)
       ((CochainComplex.singleFunctor X.Modules 0).obj (relativeDifferentialForms f b)) := by
   have := AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f b
@@ -157,15 +159,15 @@ private theorem isPerfectComplex_single_relativeDifferentialForms [Smooth f] (b 
     (Stacks.StalkFreeBridge.finiteLocallyFree_isFiniteLocallyFree _)
 
 /-- For `f` smooth, `Ω^b_{X/S}` placed in degree zero is perfect: it is finite locally free. -/
-theorem isPerfect_formsInDegreeZero [Smooth f] (b : ℕ) :
-    Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (f.formsInDegreeZero b) :=
+theorem isPerfect_formsInDegreeZero [AlgebraicGeometry.Smooth f] (b : ℕ) :
+    Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) ((formsInDegreeZero f b)) :=
   ⟨_, isPerfectComplex_single_relativeDifferentialForms f b,
     ⟨DerivedCategory.Q.mapIso (Iso.refl _)⟩⟩
 
 /-- For `f` smooth, `Ω^b_{X/S}[n]` is pseudo-coherent. -/
-theorem isPseudoCoherent_formsInDegreeZero_shift [Smooth f] (b : ℕ) (n : ℤ) :
+theorem isPseudoCoherent_formsInDegreeZero_shift [AlgebraicGeometry.Smooth f] (b : ℕ) (n : ℤ) :
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
-      ((f.formsInDegreeZero b)⟦n⟧ : DerivedCategory X.Modules) := by
+      (((formsInDegreeZero f b))⟦n⟧ : DerivedCategory X.Modules) := by
   have hE := AlgebraicGeometry.RingedSpace.IsPerfectComplex.isPseudoCoherentComplex
     (isPerfectComplex_single_relativeDifferentialForms f b)
   refine ⟨_, fun m => ?_, ⟨(DerivedCategory.Q.commShiftIso n).app _⟩⟩
@@ -176,8 +178,9 @@ theorem isPseudoCoherent_formsInDegreeZero_shift [Smooth f] (b : ℕ) (n : ℤ) 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 section ProperFlat
 
@@ -189,43 +192,43 @@ degrees `a + b = n` with `a, b ≥ 0`: [Stacks, Tag 0G81] applies to
 `K = Ω^a`, `M = Ω^b[n]` and the shifted wedge product followed by `ψ`, which is a perfect
 pairing `Ω^a ⊗^L Ω^b[n] ⟶ ω^•_{X/S}` as `Ω^a ≅ SheafHom(Ω^b, Ω^n)`. -/
 theorem isIso_homEquiv_symm_relativeHodgePairing_of_iso [CompactSpace S] [QuasiSeparatedSpace S]
-    [CompactSpace X] [QuasiSeparatedSpace X] [IsProper f] (a b : ℕ) (h : (a : ℤ) + b = ((a + b :
-        ℕ) : ℤ)) [SmoothOfRelativeDimension (a + b) f]
-    (ψ : (f.formsInDegreeZero ((a + b : ℕ) : ℤ))⟦((a + b : ℕ) : ℤ)⟧ ≅
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.IsProper f] (a b : ℕ) (h : (a : ℤ) + b = ((a + b :
+        ℕ) : ℤ)) [AlgebraicGeometry.SmoothOfRelativeDimension (a + b) f]
+    (ψ : ((formsInDegreeZero f ((a + b : ℕ) : ℤ)))⟦((a + b : ℕ) : ℤ)⟧ ≅
         (Stacks.Duality.relativeDualizingComplex f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward f)
       (Stacks.Duality.derivedStructureSheafInDegree S 0)).obj) :
     IsIso (((derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite S.sheaf)).homEquiv
-      ((Stacks.Duality.derivedPushforward f).obj (f.formsInDegreeZero a))
-      ((Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero b)⟦((a + b : ℕ) : ℤ)⟧))
+      ((Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f a)))
+      ((Stacks.Duality.derivedPushforward f).obj (((formsInDegreeZero f b))⟦((a + b : ℕ) : ℤ)⟧))
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj).symm
-        (f.relativeHodgePairing ((a + b : ℕ) : ℤ) a b h ((Stacks.Duality.derivedPushforward f).map
+        ((relativeHodgePairing f ((a + b : ℕ) : ℤ) a b h ((Stacks.Duality.derivedPushforward f).map
             ψ.hom ≫
           (ObjectProperty.ι _).map (Stacks.Duality.relativeDualizingComplexTrace f
             (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward f)
-            (Stacks.Duality.derivedStructureSheafInDegree S 0))))) := by
-  have : Smooth f := SmoothOfRelativeDimension.smooth (a + b) f
+            (Stacks.Duality.derivedStructureSheafInDegree S 0)))))) := by
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth (a + b) f
   refine (fun h81 => ?_) (Stacks.Duality.isIso_homEquiv_symm_relativeCupProduct_comp_trace f
-    (f.formsInDegreeZero a) ⟨(f.formsInDegreeZero b)⟦((a + b : ℕ) : ℤ)⟧,
+    ((formsInDegreeZero f a)) ⟨((formsInDegreeZero f b))⟦((a + b : ℕ) : ℤ)⟧,
         formsInDegreeZero_shift_mem f b ((a + b : ℕ) : ℤ)⟩
-    (isPseudoCoherent_formsInDegreeZero_shift f b ((a + b : ℕ) : ℤ)) (f.formsDerivedWedgeShift _ a
-        b _ h ≫ ψ.hom) ?hphi)
+    (isPseudoCoherent_formsInDegreeZero_shift f b ((a + b : ℕ) : ℤ)) ((formsDerivedWedgeShift f _ a
+        b _ h) ≫ ψ.hom) ?hphi)
   case hphi =>
     have hw := isIso_homEquiv_symm_formsDerivedWedge_natCast f a b
     generalize derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf) = DX at hw ⊢
     exact isIso_homEquiv_symm_formsDerivedWedgeShift_comp_of_isIso f DX a b h hw ψ
   generalize derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite S.sheaf) = DY at h81 ⊢
   have hm : Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct f.toLRSHom.toShHom
-      (f.formsInDegreeZero a) ((f.formsInDegreeZero b)⟦((a + b : ℕ) : ℤ)⟧) ≫
-      (Stacks.Duality.derivedPushforward f).map (f.formsDerivedWedgeShift _ a b _ h ≫ ψ.hom) ≫
+      ((formsInDegreeZero f a)) (((formsInDegreeZero f b))⟦((a + b : ℕ) : ℤ)⟧) ≫
+      (Stacks.Duality.derivedPushforward f).map ((formsDerivedWedgeShift f _ a b _ h) ≫ ψ.hom) ≫
         (ObjectProperty.ι _).map (Stacks.Duality.relativeDualizingComplexTrace f
           (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward f)
           (Stacks.Duality.derivedStructureSheafInDegree S 0)) =
-      f.relativeHodgePairing ((a + b : ℕ) : ℤ) a b h ((Stacks.Duality.derivedPushforward f).map
+      (relativeHodgePairing f ((a + b : ℕ) : ℤ) a b h ((Stacks.Duality.derivedPushforward f).map
           ψ.hom ≫
           (ObjectProperty.ι _).map (Stacks.Duality.relativeDualizingComplexTrace f
             (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward f)
-            (Stacks.Duality.derivedStructureSheafInDegree S 0))) :=
+            (Stacks.Duality.derivedStructureSheafInDegree S 0)))) :=
     congrArg (_ ≫ ·) ((congrArg (· ≫ _) (Functor.map_comp _ _ _)).trans (Category.assoc _ _ _))
   rw [← hm]
   exact h81
@@ -233,9 +236,9 @@ theorem isIso_homEquiv_symm_relativeHodgePairing_of_iso [CompactSpace S] [QuasiS
 end ProperFlat
 
 /-- `Rf_*Ω^a_{X/S}` is perfect for `f` proper and smooth ([Stacks, Tag 0FM0]). -/
-theorem isPerfect_derivedPushforward_formsInDegreeZero [IsProper f] [Smooth f] (a : ℕ) :
+theorem isPerfect_derivedPushforward_formsInDegreeZero [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (a : ℕ) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := S.toRingedSpace)
-      ((Stacks.Duality.derivedPushforward f).obj (f.formsInDegreeZero a)) :=
+      ((Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f a))) :=
   Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := S.toRingedSpace)
     ((Stacks.Duality.derivedPushforward f).mapIso ((DerivedCategory.quotientCompQhIso X.Modules).app
       ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).obj
@@ -243,15 +246,15 @@ theorem isPerfect_derivedPushforward_formsInDegreeZero [IsProper f] [Smooth f] (
     (AlgebraicGeometry.ProperSmoothDeRham.isPerfect_derivedPushforward_forms f a)
 
 /-- `Rf_*Ω^b_{X/S}[n]` is perfect for `f` proper and smooth. -/
-theorem isPerfect_derivedPushforward_formsInDegreeZero_shift [IsProper f] [Smooth f] (b : ℕ)
+theorem isPerfect_derivedPushforward_formsInDegreeZero_shift [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (b : ℕ)
     (n : ℤ) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := S.toRingedSpace)
-      ((Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero b)⟦n⟧)) := by
+      ((Stacks.Duality.derivedPushforward f).obj (((formsInDegreeZero f b))⟦n⟧)) := by
   let := Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCommShift
     f.toLRSHom.toShHom
   exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := S.toRingedSpace)
     (((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-      f.toLRSHom.toShHom).commShiftIso n).app (f.formsInDegreeZero b)).symm
+      f.toLRSHom.toShHom).commShiftIso n).app ((formsInDegreeZero f b))).symm
     (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_shift (X := S.toRingedSpace)
       (isPerfect_derivedPushforward_formsInDegreeZero f b) n)
 
@@ -263,17 +266,17 @@ attribute [local instance] Stacks.AssociatedSheaf.hasModuleSheafify
 /-- **All pairings of the trace `Rf_*ψ ≫ Tr` are perfect pairings of perfect complexes**, for
 `f` proper and smooth of relative dimension `n` and `ψ : Ω^n[n] ≅ ω^•_{X/S}`. -/
 theorem isPerfectDerivedPairing_relativeHodgePairing_of_iso [CompactSpace S]
-    [QuasiSeparatedSpace S] [CompactSpace X] [QuasiSeparatedSpace X] [IsProper f] (n : ℕ)
-    [SmoothOfRelativeDimension n f]
-    (ψ : (f.formsInDegreeZero n)⟦(n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex f
+    [QuasiSeparatedSpace S] [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.IsProper f] (n : ℕ)
+    [AlgebraicGeometry.SmoothOfRelativeDimension n f]
+    (ψ : ((formsInDegreeZero f n))⟦(n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward f)
       (Stacks.Duality.derivedStructureSheafInDegree S 0)).obj) (p q : ℤ) (h : p + q = n) :
     IsPerfectDerivedPairing (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite S.sheaf))
-      (f.relativeHodgePairing n p q h ((Stacks.Duality.derivedPushforward f).map ψ.hom ≫
+      ((relativeHodgePairing f n p q h ((Stacks.Duality.derivedPushforward f).map ψ.hom ≫
           (ObjectProperty.ι _).map (Stacks.Duality.relativeDualizingComplexTrace f
             (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward f)
-            (Stacks.Duality.derivedStructureSheafInDegree S 0)))) := by
-  have : Smooth f := SmoothOfRelativeDimension.smooth n f
+            (Stacks.Duality.derivedStructureSheafInDegree S 0))))) := by
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n f
   by_cases hpq : 0 ≤ p ∧ 0 ≤ q
   · obtain ⟨a, rfl⟩ := Int.eq_ofNat_of_zero_le hpq.1
     obtain ⟨b, rfl⟩ := Int.eq_ofNat_of_zero_le hpq.2
@@ -298,13 +301,14 @@ end ProperFlat'
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
 /-- The source of the relative duality situation is quasi-compact. -/
-instance compactSpace_X : CompactSpace D.X := QuasiCompact.compactSpace_of_compactSpace D.f
+instance compactSpace_X : CompactSpace D.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace D.f
 /-- The source of the relative duality situation is quasi-separated. -/
-instance quasiSeparatedSpace_X : QuasiSeparatedSpace D.X := quasiSeparatedSpace_of_quasiSeparated
+instance quasiSeparatedSpace_X : QuasiSeparatedSpace D.X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
     D.f
 
 section ProperFlat
@@ -317,7 +321,7 @@ attribute [local instance] Stacks.AssociatedSheaf.hasModuleSheafify
 `Rf_*Ω^n[n] ≅ Rf_*a(𝒪_S) ⟶ 𝒪_S` of `Rf_*ψ` and the trace of [Stacks, Tag 0B6S] has the property
 of [Stacks, Tag 0G8I]. -/
 theorem isRelativePoincareTrace_of_iso
-    (ψ : (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
+    (ψ : ((AlgebraicGeometry.Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj) :
     D.IsRelativePoincareTrace ((Stacks.Duality.derivedPushforward D.f).map ψ.hom ≫
@@ -334,3 +338,4 @@ end ProperFlat
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

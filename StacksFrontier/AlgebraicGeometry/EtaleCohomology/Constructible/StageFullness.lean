@@ -68,13 +68,15 @@ base changes (`CategoryTheory.Sheaf.sheafPullbackComp'_hom_app_sheafifiedYoneda`
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v iu u uw
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Calculus
 
@@ -579,7 +581,7 @@ Then for some `j ≥ i` there is a morphism `ψ : U_j ⟶ W_j` between their bas
 whose base change to `X` is `w`, read through the comparison of the base change to `X` through
 `X_j` with the base change to `X` directly. -/
 public theorem exists_stage_smallEtaleBaseChange_hom (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) (i : I)
     (U W : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
@@ -598,12 +600,12 @@ public theorem exists_stage_smallEtaleBaseChange_hom (hc : IsLimit c)
             (coneStageHom_comp B Dg c hX h)).hom.app U ≫ w₀ := by
   classical
   have : IsCofiltered Iᵒᵖ := inferInstance
-  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
+  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
     fun e => haff e
   have hqc' : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
   have hqs' : ∀ p : Iᵒᵖ, QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj p) :=
     fun p => hqs p.unop
-  have : Etale (B.inclusion.map W.obj.hom) := W.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map W.obj.hom) := W.property
   have : CompactSpace (B.inclusion.obj U.obj.left) := hUc
   have : QuasiSeparatedSpace (B.inclusion.obj U.obj.left) := hUq
   set u := B.inclusion.map U.obj.hom with hu
@@ -824,18 +826,18 @@ public theorem isQCQSEtaleObject_smallEtaleBaseChange {S T : B.Scheme} (f : T �
   have : QuasiSeparatedSpace (B.inclusion.obj U.obj.left) := hUq
   have : QuasiSeparatedSpace (B.inclusion.obj S) := ‹QuasiSeparatedSpace S.obj›
   have hsq := isPullback_inclusion_map_pullback B f U
-  have : QuasiCompact (B.inclusion.map U.obj.hom) := quasiCompact_of_compactSpace _
-  have : QuasiSeparated (B.inclusion.map U.obj.hom) := QuasiSeparated.of_quasiSeparatedSpace _
-  have : QuasiCompact (B.inclusion.map (pullback.snd U.obj.hom f)) :=
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map U.obj.hom) := AlgebraicGeometry.quasiCompact_of_compactSpace _
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map U.obj.hom) := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace _
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map (pullback.snd U.obj.hom f)) :=
     MorphismProperty.of_isPullback hsq ‹_›
-  have : QuasiSeparated (B.inclusion.map (pullback.snd U.obj.hom f)) :=
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map (pullback.snd U.obj.hom f)) :=
     MorphismProperty.of_isPullback hsq ‹_›
   have : CompactSpace (B.inclusion.obj T) := ‹CompactSpace T.obj›
   have : QuasiSeparatedSpace (B.inclusion.obj T) := ‹QuasiSeparatedSpace T.obj›
   have hC : CompactSpace (B.inclusion.obj (pullback U.obj.hom f)) :=
-    QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (pullback.snd U.obj.hom f))
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (pullback.snd U.obj.hom f))
   have hQ : QuasiSeparatedSpace (B.inclusion.obj (pullback U.obj.hom f)) :=
-    quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.snd U.obj.hom f))
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.snd U.obj.hom f))
   exact ⟨hC, hQ⟩
 
 /-- A pullback of constructible sheaves of sets is constructible (Tag 03RZ (1)). -/
@@ -865,7 +867,7 @@ object of the small étale site. These are the generators of the constructible s
 (Tag 09Y9). -/
 public def IsQCQSRepresentableSetSheaf : SmallEtaleSheafProperty B (Type (u + 1)) :=
   fun X F => ∃ U : SmallEtale B X.obj X.property, IsQCQSEtaleObject B X U ∧
-    Nonempty (F ≅ (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U)
+    Nonempty (F ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U)
 
 variable [∀ (S T : B.Scheme) (f : T ⟶ S),
     ((smallEtaleBaseChange B f).sheafPushforwardContinuous (Type (u + 1))
@@ -879,10 +881,10 @@ base change (Stacks 04D3), as an isomorphism of sheaves of sets on small étale 
 public abbrev smallEtaleSheafifiedYonedaPullbackIso {S T : B.Scheme} (f : T ⟶ S)
     (V : SmallEtale B S.obj S.property) :
     (smallEtaleSheafPullback B (Type (u + 1)) f).obj
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B S.obj S.property)).obj V) ≅
-      (Sheaf.sheafifiedYoneda (SmallEtale.topology B T.obj T.property)).obj
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S.obj S.property)).obj V) ≅
+      (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B T.obj T.property)).obj
         ((smallEtaleBaseChange B f).obj V) :=
-  Sheaf.sheafPullbackSheafifiedYonedaIso (smallEtaleBaseChange B f)
+  CategoryTheory.Sheaf.sheafPullbackSheafifiedYonedaIso (smallEtaleBaseChange B f)
     (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property) V
 
 /-- Naturality of `AlgebraicGeometry.smallEtaleSheafifiedYonedaPullbackIso` in the object. -/
@@ -890,12 +892,12 @@ public abbrev smallEtaleSheafifiedYonedaPullbackIso {S T : B.Scheme} (f : T ⟶ 
 public theorem smallEtaleSheafifiedYonedaPullbackIso_hom_naturality {S T : B.Scheme}
     (f : T ⟶ S) {V V' : SmallEtale B S.obj S.property} (g : V ⟶ V') :
     (smallEtaleSheafPullback B (Type (u + 1)) f).map
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B S.obj S.property)).map g) ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S.obj S.property)).map g) ≫
       (smallEtaleSheafifiedYonedaPullbackIso B f V').hom =
     (smallEtaleSheafifiedYonedaPullbackIso B f V).hom ≫
-      (Sheaf.sheafifiedYoneda (SmallEtale.topology B T.obj T.property)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B T.obj T.property)).map
         ((smallEtaleBaseChange B f).map g) :=
-  (Sheaf.sheafPullbackCompSheafifiedYonedaIso (smallEtaleBaseChange B f) _ _).hom.naturality g
+  (CategoryTheory.Sheaf.sheafPullbackCompSheafifiedYonedaIso (smallEtaleBaseChange B f) _ _).hom.naturality g
 
 /-- **Maps between representable sheaves come from a stage.** For quasi-compact and
 quasi-separated objects `U` and `W` of `(X_i)_étale`, every map between the inverse images to the
@@ -905,21 +907,21 @@ small étale site of the vertex, which comes from a stage by
 are, on representable sheaves, the representables of the comparisons of base changes by
 `CategoryTheory.Sheaf.sheafPullbackComp'_hom_app_sheafifiedYoneda`. -/
 public theorem smallEtaleVertexHomLifts_sheafifiedYoneda (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) (i : I)
     (U W : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
     (hU : IsQCQSEtaleObject B (Dg.obj (op i)) U)
     (a : (smallEtaleStageProjection B (Type (u + 1)) Dg c hX i).obj
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
           (Dg.obj (op i)).property)).obj U) ⟶
       (smallEtaleStageProjection B (Type (u + 1)) Dg c hX i).obj
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
           (Dg.obj (op i)).property)).obj W)) :
     SmallEtaleVertexHomLifts B (Type (u + 1)) Dg c hX a := by
   have : (SmallEtale.topology B c.pt hX).Subcanonical :=
     AlgebraicGeometry.smallEtaleTopology_subcanonical' B (B.obj c.pt hX)
-  have hff := Sheaf.fullyFaithfulSheafifiedYoneda (SmallEtale.topology B c.pt hX)
+  have hff := CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (SmallEtale.topology B c.pt hX)
   set a' := (smallEtaleSheafifiedYonedaPullbackIso B (coneStageHom B Dg c hX i) U).inv ≫ a ≫
     (smallEtaleSheafifiedYonedaPullbackIso B (coneStageHom B Dg c hX i) W).hom with ha'
   have hw := hff.map_preimage a'
@@ -927,13 +929,13 @@ public theorem smallEtaleVertexHomLifts_sheafifiedYoneda (hc : IsLimit c)
     hU.1 hU.2 (hff.preimage a')
   have hK : ∀ V : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property,
       (smallEtaleStageComparison B (Type (u + 1)) Dg c hX h
-          ((Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
             (Dg.obj (op i)).property)).obj V)).hom =
         (smallEtaleStageProjection B (Type (u + 1)) Dg c hX j).map
             (smallEtaleSheafifiedYonedaPullbackIso B (systemStageHom B Dg h) V).hom ≫
           (smallEtaleSheafifiedYonedaPullbackIso B (coneStageHom B Dg c hX j)
             ((smallEtaleBaseChange B (systemStageHom B Dg h)).obj V)).hom ≫
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
+          (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
             ((smallEtaleBaseChange_factoredCompIso B (B.obj c.pt hX) (Dg.obj (op j))
               (Dg.obj (op i)) (coneStageHom B Dg c hX j) (systemStageHom B Dg h)
               (coneStageHom B Dg c hX i)
@@ -941,9 +943,9 @@ public theorem smallEtaleVertexHomLifts_sheafifiedYoneda (hc : IsLimit c)
           (smallEtaleSheafifiedYonedaPullbackIso B (coneStageHom B Dg c hX i) V).inv := by
     intro V
     rw [smallEtaleStageComparison_eq, smallEtaleSheafPullbackCompIso'_eq]
-    exact Sheaf.sheafPullbackComp'_hom_app_sheafifiedYoneda _ _ _ _ V
+    exact CategoryTheory.Sheaf.sheafPullbackComp'_hom_app_sheafifiedYoneda _ _ _ _ V
   refine ⟨j, h, h, (smallEtaleSheafifiedYonedaPullbackIso B (systemStageHom B Dg h) U).hom ≫
-    (Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op j)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op j)).obj
       (Dg.obj (op j)).property)).map ψ ≫
       (smallEtaleSheafifiedYonedaPullbackIso B (systemStageHom B Dg h) W).inv, ?_⟩
   rw [Iso.inv_comp_eq, hK U, hK W, Functor.map_comp, Functor.map_comp]
@@ -951,13 +953,13 @@ public theorem smallEtaleVertexHomLifts_sheafifiedYoneda (hc : IsLimit c)
   rw [Iso.inv_hom_id_map_assoc]
   congr 1
   have hn := smallEtaleSheafifiedYonedaPullbackIso_hom_naturality B (coneStageHom B Dg c hX j) ψ
-  have h2 : (Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
+  have h2 : (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
         ((smallEtaleBaseChange B (coneStageHom B Dg c hX j)).map ψ) ≫
-      (Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
         ((smallEtaleBaseChange_factoredCompIso B (B.obj c.pt hX) (Dg.obj (op j))
           (Dg.obj (op i)) (coneStageHom B Dg c hX j) (systemStageHom B Dg h)
           (coneStageHom B Dg c hX i) (coneStageHom_comp B Dg c hX h)).hom.app W) =
-      (Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).map
         ((smallEtaleBaseChange_factoredCompIso B (B.obj c.pt hX) (Dg.obj (op j))
           (Dg.obj (op i)) (coneStageHom B Dg c hX j) (systemStageHom B Dg h)
           (coneStageHom B Dg c hX i) (coneStageHom_comp B Dg c hX h)).hom.app U) ≫ a' := by
@@ -971,7 +973,7 @@ two possibly different stages, come from a stage: after moving both to a common 
 where they are again such representables, this is
 `AlgebraicGeometry.smallEtaleVertexHomLifts_sheafifiedYoneda`. -/
 public theorem smallEtaleVertexHomLifts_isQCQSRepresentableSetSheaf (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) {i l : I}
     (E : Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property) (Type (u + 1)))
@@ -1000,7 +1002,7 @@ morphisms inside a big étale site. Every map between the inverse images to `X_�
 constructible sheaves of sets on `(X_i)_étale` is the inverse image of a map between their
 inverse images to some later stage, read through the canonical comparisons. -/
 public theorem smallEtaleStagesFull_isConstructibleSetSheaf (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B (Type (u + 1)) Dg c hX (fun X => IsConstructibleSetSheaf B X) := by
@@ -1071,7 +1073,7 @@ is the assertion that the category on the limit is the filtered colimit of the c
 stages. -/
 @[stacks 09YU "clause (1)"]
 public theorem smallEtaleStagesColimit_isConstructibleSetSheaf (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B (Type (u + 1)) Dg c hX (fun X => IsConstructibleSetSheaf B X) where
@@ -1084,3 +1086,4 @@ end Sets
 end AlgebraicGeometry
 
 end
+end Stacks

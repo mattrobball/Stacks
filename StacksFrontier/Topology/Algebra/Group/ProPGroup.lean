@@ -53,6 +53,7 @@ intersection `Q` of the preimages of the `P_N` is a closed pro-`p` subgroup cont
 * [J.-P. Serre, *Galois cohomology*, I.1.4][serre1997galois]
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -269,3 +270,4 @@ theorem not_dvd_index (hH : IsMaximalProPSubgroup p H) {U : Subgroup G}
 end IsMaximalProPSubgroup
 
 end
+end Stacks

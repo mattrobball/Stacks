@@ -303,7 +303,7 @@ theorem listProd_right {a : TotalChowClass C sY} (l : List (TotalChowClass C sY)
 /-- **Componentwise commutation descends along an envelope**: if the restrictions of `a` and `b`
 along an envelope `g` commute componentwise, then so do `a` and `b`. -/
 theorem of_res {W : Scheme.{u}} {sW : W ⟶ C.S} [LocallyOfFiniteType sW] (g : W ⟶ Y)
-    [LocallyOfFiniteType g] (hg : IsEnvelope g) (hs : g ≫ sY = sW)
+    [LocallyOfFiniteType g] (hg : AlgebraicGeometry.IsEnvelope g) (hs : g ≫ sY = sW)
     {a b : TotalChowClass C sY}
     (h : CommuteHomComponent (TotalChowClass.res g hs a) (TotalChowClass.res g hs b)) :
     CommuteHomComponent a b := by
@@ -450,8 +450,8 @@ theorem commute_homComponent_perfectChernClass {X : Scheme.{u}} (sX : X ⟶ C.S)
       (TotalChowClass.homComponent j (perfectChernClass C sX hE')) := by
   set H := hE.some
   set H' := hE'.some
-  have hfst : IsEnvelope (pullback.fst H.f H'.f) :=
-    isEnvelope_isStableUnderBaseChange.of_isPullback
+  have hfst : AlgebraicGeometry.IsEnvelope (pullback.fst H.f H'.f) :=
+    AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback H.f H'.f).flip H'.envelope
   have hs : (pullback.snd H.f H'.f ≫ H'.f) ≫ sX =
       pullback.fst H.f H'.f ≫ (H.f ≫ sX) := by

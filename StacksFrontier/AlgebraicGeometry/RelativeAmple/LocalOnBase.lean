@@ -91,7 +91,7 @@ together with the whole equivalence (`Stacks.RelativeAmple.isRelativelyAmple_tfa
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.NonvanishingLocusRestrict (nonvanishingLocusOn mem_nonvanishingLocusOn_iff
   nonvanishingLocusOn_subset)

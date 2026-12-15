@@ -21,6 +21,7 @@ asks for an `M`-regular sequence in the maximal ideal of length `dim R`; this is
 Stacks project, tags `00LE`, `00LK`, `00NF`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -61,3 +62,4 @@ theorem isMaxCM_iff_depth_eq_ringKrullDim :
 end Maximal
 
 end
+end Stacks

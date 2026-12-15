@@ -80,9 +80,10 @@ hypotheses are exactly those of `PrincipalPartsJet`.
   differentials, and [Tag 09CT](https://stacks.math.columbia.edu/tag/09CT), principal parts.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w m
 
@@ -229,3 +230,4 @@ end PrincipalPartsSequence
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

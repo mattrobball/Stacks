@@ -13,6 +13,7 @@ that `Tright G` sends distinguished triangles to distinguished triangles.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
   CategoryTheory.Pretriangulated
@@ -619,3 +620,4 @@ theorem Tright_mapTriangle_distinguished (G : CochainComplex C ℤ)
   obtain ⟨K, L, φ, ⟨e⟩⟩ := hT
   obtain ⟨ι⟩ := Tright_mapTriangle_triangleh_iso G φ
   exact ⟨_, _, _, ⟨(Tright G).mapTriangle.mapIso e ≪≫ ι⟩⟩
+end Stacks

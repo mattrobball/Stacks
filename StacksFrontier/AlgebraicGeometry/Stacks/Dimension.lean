@@ -89,15 +89,17 @@ descent universe at which algebraicity of `𝒳` is tested; the two are independ
 * [Stacks Project, Tag 0DS5](https://stacks.math.columbia.edu/tag/0DS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The difference `δ - d` of a dimension `δ ∈ [-∞, ∞]` of an algebraic space and a finite
 relative dimension `d`, as an extended integer. -/
@@ -204,3 +206,4 @@ theorem dimension_le_neg_one (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

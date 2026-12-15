@@ -33,6 +33,7 @@ In particular `R ¹ g_* 𝓖 (B) ≅ R ¹ lim_e 𝓖(B_e)`, and `R ᵖ g_* 𝓖 
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -42,7 +43,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Crystalline
 
@@ -65,9 +66,9 @@ def rightDerivedPushforwardSectionsIsoRightDerivedLimit
       ((lim : Rlim.InvSystemAb.{max u v (w + 1)} ⥤ Ab.{max u v (w + 1)}).rightDerived p).obj
         (finiteLevelSections (uniformLevelSystem B)
           ((abelianSheafEquivalence.{u, v, w} s).functor.obj 𝓖)) :=
-  ((Functor.rightDerivedCompIso (abelianSheafPushforward.{u, v, w} s)
+  ((CategoryTheory.Functor.rightDerivedCompIso (abelianSheafPushforward.{u, v, w} s)
         (completedSheafSections s B) p).app 𝓖).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (pushforwardCompSectionsIso.{u, v, w} s B) p).app 𝓖 ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (pushforwardCompSectionsIso.{u, v, w} s B) p).app 𝓖 ≪≫
       rightDerivedLevelLimitIso (uniformLevelSystem B) 𝓖 p
 
 /-- `R ¹ g_* 𝓖 (B) ≅ R ¹ lim_e 𝓖(B_e)`: for an abelian sheaf `𝓖` on `𝒞 = (Cris(C/A))ᵒᵖ` and a
@@ -103,3 +104,4 @@ theorem isZero_rightDerived_abelianSheafPushforward_of_two_le
 end Crystalline
 
 end
+end Stacks

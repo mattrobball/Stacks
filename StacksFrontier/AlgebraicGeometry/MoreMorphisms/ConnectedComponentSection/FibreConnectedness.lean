@@ -44,55 +44,57 @@ the identification of its underlying set with a connected component.
 * [Stacks Project, Tag 057I](https://stacks.math.columbia.edu/tag/057I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ConnectedComponentSection
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism all of whose fibres are geometrically reduced is geometrically reduced. -/
-theorem geometricallyReduced_of_fibers {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (h : ∀ y : Y, GeometricallyReduced (f.fiberToSpecResidueField y)) :
-    GeometricallyReduced f := by
-  rw [GeometricallyReduced.eq_geometrically, geometrically_iff_forall_fiberToSpecResidueField]
-  exact fun y ↦ GeometricallyReduced.eq_geometrically ▸ h y
+theorem geometricallyReduced_of_fibers {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (h : ∀ y : Y, AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)) :
+    AlgebraicGeometry.GeometricallyReduced f := by
+  rw [AlgebraicGeometry.GeometricallyReduced.eq_geometrically, AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField]
+  exact fun y ↦ AlgebraicGeometry.GeometricallyReduced.eq_geometrically ▸ h y
 
 /-- In a cartesian square, the fibre of the left-hand vertical map over `y` is geometrically
 connected iff the fibre of the right-hand vertical map over `g y` is. -/
 theorem geometricallyConnected_fiber_iff_of_isPullback
-    {P X Y Z : Scheme.{u}} {a : P ⟶ X} {b : P ⟶ Y}
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} {a : P ⟶ X} {b : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback a b f g) (y : Y) :
-    GeometricallyConnected (b.fiberToSpecResidueField y) ↔
-      GeometricallyConnected (f.fiberToSpecResidueField (g y)) := by
+    AlgebraicGeometry.GeometricallyConnected (b.fiberToSpecResidueField y) ↔
+      AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField (g y)) := by
   let : Algebra (Z.residueField (g y)) (Y.residueField y) :=
     (g.residueFieldMap y).hom.toAlgebra
-  have hpb := isPullback_fiberToSpecResidueField_of_isPullback h y
+  have hpb := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback h y
   have e : Arrow.mk (b.fiberToSpecResidueField y) ≅
       Arrow.mk (pullback.snd (f.fiberToSpecResidueField (g y))
-        (Spec.map (g.residueFieldMap y))) :=
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap y))) :=
     Arrow.isoMk' _ _ hpb.isoPullback (Iso.refl _)
       (hpb.isoPullback_hom_snd.trans (Category.comp_id _).symm)
   rw [geometricallyConnected_iff_baseChange_fieldExtension (Z.residueField (g y))
-    (Y.residueField y) (f.fiberToSpecResidueField (g y)), GeometricallyConnected.eq_geometrically]
-  exact MorphismProperty.arrow_mk_iso_iff (P := geometrically (ConnectedSpace ·)) e
+    (Y.residueField y) (f.fiberToSpecResidueField (g y)), AlgebraicGeometry.GeometricallyConnected.eq_geometrically]
+  exact MorphismProperty.arrow_mk_iso_iff (P := AlgebraicGeometry.geometrically (ConnectedSpace ·)) e
 
 /-- Geometric connectedness of a fibre of `f` passes to the corresponding fibre of the base
 change of `f` along `g`. -/
-theorem pullback_fiber_geometricallyConnected {X Y Z : Scheme.{u}}
+theorem pullback_fiber_geometricallyConnected {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Z ⟶ Y) (z : Z)
-    (hconn : GeometricallyConnected (f.fiberToSpecResidueField (g z))) :
-    GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField z) :=
+    (hconn : AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField (g z))) :
+    AlgebraicGeometry.GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField z) :=
   (geometricallyConnected_fiber_iff_of_isPullback (IsPullback.of_hasPullback f g) z).2 hconn
 
 /-- If a square is cartesian and a fibre of its right-hand vertical map is geometrically
 connected, so is the corresponding fibre of its left-hand vertical map. -/
 theorem geometricallyConnected_of_pullback_fiber
-    {P X Y Z : Scheme.{u}} {a : P ⟶ X} {b : P ⟶ Y}
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} {a : P ⟶ X} {b : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback a b f g) (y : Y)
-    (hc : GeometricallyConnected (b.fiberToSpecResidueField y)) :
-    GeometricallyConnected (f.fiberToSpecResidueField (g y)) :=
+    (hc : AlgebraicGeometry.GeometricallyConnected (b.fiberToSpecResidueField y)) :
+    AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField (g y)) :=
   (geometricallyConnected_fiber_iff_of_isPullback h y).1 hc
 
 /-- The trace of the sectioned locus `X⁰` on a fibre is connected. -/
@@ -109,7 +111,7 @@ theorem sectioned_open_fiber_geometricallyConnected
     (D : ConnectedAlongSection.{u}) (O : D.X.Opens) (z : D.Y)
     (hO : (D.f.fiberι z) ⁻¹' (O : Set D.X) = (D.f.fiberι z) ⁻¹' D.locus)
     (hs : D.s z ∈ (O : Set D.X)) :
-    GeometricallyConnected ((O.ι ≫ D.f).fiberToSpecResidueField z) := by
+    AlgebraicGeometry.GeometricallyConnected ((O.ι ≫ D.f).fiberToSpecResidueField z) := by
   let j := pullback.map (O.ι ≫ D.f) (D.Y.fromSpecResidueField z)
     D.f (D.Y.fromSpecResidueField z) O.ι (𝟙 _) (𝟙 _) (by simp) (by simp)
   have hrange : Set.range j = (D.f.fiberι z) ⁻¹' D.locus := by
@@ -121,12 +123,12 @@ theorem sectioned_open_fiber_geometricallyConnected
   have ha : Set.range (D.Y.fromSpecResidueField z ≫ D.s) ⊆ Set.range O.ι := by
     rintro x ⟨w, rfl⟩
     rw [O.range_ι]
-    simpa [Scheme.Hom.comp_apply] using hs
-  let aO : Spec (D.Y.residueField z) ⟶ O := IsOpenImmersion.lift O.ι _ ha
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using hs
+  let aO : AlgebraicGeometry.Spec (D.Y.residueField z) ⟶ O := AlgebraicGeometry.IsOpenImmersion.lift O.ι _ ha
   have hfac : aO ≫ (O.ι ≫ D.f) = D.Y.fromSpecResidueField z := by
-    rw [← Category.assoc, IsOpenImmersion.lift_fac, Category.assoc, D.section_fac,
+    rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, Category.assoc, D.section_fac,
       Category.comp_id]
-  let sec : Spec (D.Y.residueField z) ⟶ (O.ι ≫ D.f).fiber z :=
+  let sec : AlgebraicGeometry.Spec (D.Y.residueField z) ⟶ (O.ι ≫ D.f).fiber z :=
     pullback.lift aO (𝟙 _) (by simpa using hfac)
   exact geometricallyConnected_of_connectedSpace_of_section
     ((O.ι ≫ D.f).fiberToSpecResidueField z) sec (pullback.lift_snd _ _ _)
@@ -134,3 +136,4 @@ theorem sectioned_open_fiber_geometricallyConnected
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

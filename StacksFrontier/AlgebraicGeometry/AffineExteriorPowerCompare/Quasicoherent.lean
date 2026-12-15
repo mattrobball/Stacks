@@ -62,7 +62,7 @@ def quasicoherentExteriorPowerΓIso
       (AlgebraicGeometry.tildeExteriorPowerIso R (moduleSpecΓFunctor.obj F) n ≪≫
         SheafOfModules.GradedAlgebra.IsUniversal.pieceIso
           (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.isUniversal
-            (specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra)
+            (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra)
           (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.isUniversal
             (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.comp_iso hE
               (tildeΓIso F).hom (tildeΓIso F).isIso_hom)) (n : ℤ))).symm ≪≫

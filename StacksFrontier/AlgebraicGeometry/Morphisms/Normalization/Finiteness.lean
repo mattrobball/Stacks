@@ -32,52 +32,54 @@ components, then the normalization morphism of `X` is finite.
 * [Stacks Project, Tag 0BG8](https://stacks.math.columbia.edu/tag/0BG8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A morphism to an affine scheme which is étale at `x` is étale on the sections over some affine
 open neighbourhood of `x`, computed against the whole target. -/
-theorem exists_etale_appLE_top {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) {x : X} (hx : EtaleAt f x) :
-    ∃ (U : X.Opens) (_ : IsAffineOpen U) (_ : x ∈ U),
+theorem exists_etale_appLE_top {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) {x : X} (hx : EtaleAt f x) :
+    ∃ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : x ∈ U),
       (f.appLE ⊤ U (by simp)).hom.Etale := by
   obtain ⟨U, hU, hxU, V, hV, e, he⟩ := hx
   refine ⟨U, hU, hxU, ?_⟩
-  have hr : ((Spec (.of A)).presheaf.map (homOfLE (show V ≤ ⊤ from le_top)).op).hom.Etale := by
-    simpa [Scheme.Hom.appLE] using HasRingHomProperty.appLE (P := @Etale) (𝟙 (Spec (.of A)))
-      (inferInstance : Etale (𝟙 (Spec (.of A)))) ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ (by simp)
-  simpa only [← CommRingCat.hom_comp, Scheme.Hom.map_appLE] using
+  have hr : ((AlgebraicGeometry.Spec (.of A)).presheaf.map (homOfLE (show V ≤ ⊤ from le_top)).op).hom.Etale := by
+    simpa [AlgebraicGeometry.Scheme.Hom.appLE] using AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.Etale) (𝟙 (AlgebraicGeometry.Spec (.of A)))
+      (inferInstance : AlgebraicGeometry.Etale (𝟙 (AlgebraicGeometry.Spec (.of A)))) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨V, hV⟩ (by simp)
+  simpa only [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.map_appLE] using
     RingHom.Etale.stableUnderComposition _ _ hr he
 
 /-- Taking sections over an open `U` and then the germ at a point of `U` agrees with taking global
 sections and then the germ. -/
-theorem Hom.appLE_top_germ {Y X : Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (x : X) (hx : x ∈ U) :
+theorem Hom.appLE_top_germ {Y X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (x : X) (hx : x ∈ U) :
     f.appLE ⊤ U (by simp) ≫ X.presheaf.germ U x hx =
       f.appTop ≫ X.presheaf.germ ⊤ x trivial := by
-  simp only [Scheme.Hom.appLE, Category.assoc, TopCat.Presheaf.germ_res]
+  simp only [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc, TopCat.Presheaf.germ_res]
   rfl
 
 /-- At a generic point in the étale locus over a reduced Noetherian base, the residue field is
 flat, formally unramified and essentially of finite type over the base. -/
 theorem generic_residueField_essentiallyEtale {A : Type u} [CommRing A] [IsNoetherianRing A]
-    [_root_.IsReduced A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (x : X) (hx : x ∈ genericPoints X)
+    [_root_.IsReduced A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) (hx : x ∈ genericPoints X)
     (he : EtaleAt f x) :
-    let φ := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.Γevaluation x).hom
+    let φ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.Γevaluation x).hom
     φ.Flat ∧ φ.FormallyUnramified ∧ φ.EssFiniteType := by
   obtain ⟨U, hU, hxU, hUe⟩ := exists_etale_appLE_top f he
   let B := Γ(X, U)
   let T := X.presheaf.stalk x
-  let α : A →+* B := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp)).hom
+  let α : A →+* B := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp)).hom
   let : Algebra A B := α.toAlgebra
   have hα : α.Etale := RingHom.Etale.stableUnderComposition _ _
     (RingHom.Etale.of_bijective
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv)) hUe
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv)) hUe
   have : Algebra.Etale A B := hα
   let : Algebra B T := (X.presheaf.germ U x hxU).hom.toAlgebra
   let : Algebra A T := Algebra.compHom T α
@@ -103,8 +105,8 @@ theorem generic_residueField_essentiallyEtale {A : Type u} [CommRing A] [IsNoeth
   have hres : Function.Bijective (X.residue x).hom :=
     ⟨RingHom.injective _, X.residue_surjective x⟩
   have hφ : ((X.residue x).hom.comp (algebraMap A T)) =
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.Γevaluation x).hom := by
-    change (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp) ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.Γevaluation x).hom := by
+    change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp) ≫
       X.presheaf.germ U x hxU) ≫ X.residue x).hom = _
     rw [Category.assoc, Hom.appLE_top_germ]
     rfl
@@ -119,10 +121,10 @@ theorem generic_residueField_essentiallyEtale {A : Type u} [CommRing A] [IsNoeth
 residue spectrum over the preimage of an affine open `U` have finite integral closure over
 `Γ(X, U)`. -/
 theorem finite_integralClosure_generic_sections {A : Type u} [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
+    [IsNoetherianRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hA : IsAnalyticallyUnramified A)
     (hf : ∀ x : X, x ∈ genericPoints X → EtaleAt f x)
-    (U : X.Opens) (hU : IsAffineOpen U) [Finite {η : genericPoints X // η.val ∈ U}] :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Finite {η : genericPoints X // η.val ∈ U}] :
     let g := fromGenericPointResidueFields X
     let _ := (g.app U).hom.toAlgebra
     Module.Finite Γ(X, U) (integralClosure Γ(X, U) Γ(genericPointResidueSpectrum X, g ⁻¹ᵁ U)) := by
@@ -130,11 +132,11 @@ theorem finite_integralClosure_generic_sections {A : Type u} [CommRing A] [IsLoc
   let B := Γ(X, U)
   let L := Γ(genericPointResidueSpectrum X, g ⁻¹ᵁ U)
   let : Algebra B L := (g.app U).hom.toAlgebra
-  let α : A →+* B := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp)).hom
+  let α : A →+* B := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp)).hom
   let : Algebra A B := α.toAlgebra
-  have hα : α.FiniteType := (f.finiteType_appLE (isAffineOpen_top _) hU (by simp)).comp
+  have hα : α.FiniteType := (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU (by simp)).comp
     (RingHom.FiniteType.of_surjective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv).2)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv).2)
   have : Algebra.FiniteType A B := hα
   have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
   let S := AdicCompletion (IsLocalRing.maximalIdeal A) A
@@ -153,10 +155,10 @@ theorem finite_integralClosure_generic_sections {A : Type u} [CommRing A] [IsLoc
     have hi := generic_residueField_essentiallyEtale f i.val.val i.val.property (hf i.val.val
         i.val.property)
     have hc : algebraMap A (K i) =
-        ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.Γevaluation i.val.val).hom := by
-      change ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp) ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.Γevaluation i.val.val).hom := by
+      change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appLE ⊤ U (by simp) ≫
         X.evaluation U i.val.val i.property).hom = _
-      simp only [Scheme.evaluation, ← Category.assoc, Hom.appLE_top_germ]
+      simp only [AlgebraicGeometry.Scheme.evaluation, ← Category.assoc, Hom.appLE_top_germ]
       rfl
     rw [← hc] at hi
     have : Module.Flat A (K i) := hi.1
@@ -177,10 +179,10 @@ unramified Noetherian local ring and is étale over it at the generic points of 
 components, then its normalization morphism is finite. -/
 @[stacks 0BG8]
 theorem normalization_isFinite_of_etaleAt_genericPoints (A : Type u) [CommRing A]
-    [IsNoetherianRing A] [IsLocalRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] (hA : IsAnalyticallyUnramified A)
+    [IsNoetherianRing A] [IsLocalRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hA : IsAnalyticallyUnramified A)
     (hf : ∀ x : X, x ∈ genericPoints X → EtaleAt f x) :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
     let hX : ∀ U : X.Opens, IsCompact (U : Set X) →
         (irreducibleComponents U).Finite := fun U hU ↦ by
       let : CompactSpace U := isCompact_iff_compactSpace.mp hU
@@ -188,12 +190,12 @@ theorem normalization_isFinite_of_etaleAt_genericPoints (A : Type u) [CommRing A
         noetherianSpace_of_isLocallyNoetherianSpace U
           ((isLocallyNoetherianSpace_of_isLocallyNoetherian X).subtype U)
       exact NoetherianSpace.finite_irreducibleComponents
-    IsFinite (normalization X hX) := by
+    AlgebraicGeometry.IsFinite (normalization X hX) := by
   intro hX
   let g := fromGenericPointResidueFields X
-  have : QuasiCompact g := quasiCompactFromGenericPointResidueFields X hX
-  have : QuasiSeparated g := quasiSeparatedFromGenericPointResidueFields X
-  change IsFinite g.fromNormalization
+  have : AlgebraicGeometry.QuasiCompact g := quasiCompactFromGenericPointResidueFields X hX
+  have : AlgebraicGeometry.QuasiSeparated g := quasiSeparatedFromGenericPointResidueFields X
+  change AlgebraicGeometry.IsFinite g.fromNormalization
   constructor
   intro U hU
   have : Finite (genericPoints (U : Set X)) :=
@@ -210,3 +212,4 @@ theorem normalization_isFinite_of_etaleAt_genericPoints (A : Type u) [CommRing A
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

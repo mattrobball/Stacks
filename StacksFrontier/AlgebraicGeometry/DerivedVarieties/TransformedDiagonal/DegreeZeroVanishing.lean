@@ -73,12 +73,13 @@ alike, and in the first it needs no hypothesis on the modules at all.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase)
 
 universe u
@@ -143,6 +144,7 @@ end Shift
 end StacksDraft.DerivedModel
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft.DerivedModel
 
@@ -153,7 +155,7 @@ section LocallySmall
 attribute [local instance] CategoryTheory.Linear.fullSubcategory
 attribute [local instance] isTriangulated_isPerfect_locallySmall
 
-variable {k : Type u} [CommRing k] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)}
+variable {k : Type u} [CommRing k] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
   (R : DiagonalResolution f) (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-- `Hom(F(𝒢ᵢ), F(𝒢ⱼ)⟦p⟧) = 0` for `p < 0`, read in the ambient locally small `D(𝒪_Y)` rather
@@ -189,7 +191,7 @@ of ringed spaces `c : V ⟶ S` and objects `K`, `L` of `D(𝒪_V)`, the degree-`
 through the representative `Stacks.SheafOfModules.homSheafObjectIso` of `R𝓗om(K, L)`;
 restriction to the slice over `⊤` does not change the Hom group
 (`Stacks.DerivedGlueing.subsingleton_shiftedHom_overFunctorTop`). -/
-theorem RingedSpace.isZero_homology_sectionsOverBase_derivedSheafHom {S V : RingedSpace.{u, u}}
+theorem RingedSpace.isZero_homology_sectionsOverBase_derivedSheafHom {S V : AlgebraicGeometry.RingedSpace.{u, u}}
     (c : V ⟶ S) (K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing V))) (i : ℤ)
     (h : Subsingleton (K ⟶ L⟦i⟧)) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S)) i).obj
@@ -201,7 +203,7 @@ theorem RingedSpace.isZero_homology_sectionsOverBase_derivedSheafHom {S V : Ring
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S)) i).mapIso
         ((sectionsOverBase c).mapIso (Stacks.SheafOfModules.homSheafObjectIso V.sheaf K L)))
 
-variable {S V : Scheme.{u}} (c : V ⟶ S)
+variable {S V : AlgebraicGeometry.Scheme.{u}} (c : V ⟶ S)
 
 /-- **[Stacks, Tag 08DK] in degree `i`, over a base, for schemes**: the scheme form of
 `AlgebraicGeometry.RingedSpace.isZero_homology_sectionsOverBase_derivedSheafHom`, in the shape of
@@ -230,7 +232,7 @@ theorem isZero_homology_sectionsOverBase_derivedSheafHom_single (M N : V.Modules
 /-! ### Quasi-coherence of the derived internal Homs, at the standard model -/
 
 /-- **A finite locally free module placed in degree zero is perfect, at the standard model.** -/
-theorem isPerfect_singleFunctor_of_isFiniteLocallyFree_std (W : Scheme.{u}) (M : W.Modules)
+theorem isPerfect_singleFunctor_of_isFiniteLocallyFree_std (W : AlgebraicGeometry.Scheme.{u}) (M : W.Modules)
     (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) M) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := W.toRingedSpace)
       ((DerivedCategory.singleFunctor W.Modules 0).obj M) :=
@@ -242,7 +244,7 @@ theorem isPerfect_singleFunctor_of_isFiniteLocallyFree_std (W : Scheme.{u}) (M :
 perfect object of `D(𝒪_W)` to a perfect one has quasi-coherent cohomology sheaves: the target
 has them by `AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect`, and
 `AlgebraicGeometry.derivedCategoryB_derivedSheafHom_of_isPerfect` does the rest. -/
-theorem isQCohAll_derivedSheafHom_of_isPerfect {W : Scheme.{u}} (P Q : DerivedCategory W.Modules)
+theorem isQCohAll_derivedSheafHom_of_isPerfect {W : AlgebraicGeometry.Scheme.{u}} (P Q : DerivedCategory W.Modules)
     (hP : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := W.toRingedSpace) P)
     (hQ : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := W.toRingedSpace) Q) :
     IsQCohAll (((Stacks.SheafOfModules.derivedSheafHom W.sheaf).obj (op P)).obj Q) :=
@@ -252,7 +254,7 @@ theorem isQCohAll_derivedSheafHom_of_isPerfect {W : Scheme.{u}} (P Q : DerivedCa
 /-- **`R𝓗om(M[0], N[0])` has quasi-coherent cohomology sheaves** for finite locally free `M` and
 `N`: the hypothesis `hK` of `AlgebraicGeometry.isIso_degreeZeroKunnethMap` at
 `K = R𝓗om(ℰᵢ, ℰⱼ)`. -/
-theorem isQCohAll_derivedSheafHom_single {W : Scheme.{u}} (M N : W.Modules)
+theorem isQCohAll_derivedSheafHom_single {W : AlgebraicGeometry.Scheme.{u}} (M N : W.Modules)
     (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) M)
     (hN : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) N) :
     IsQCohAll (((Stacks.SheafOfModules.derivedSheafHom W.sheaf).obj
@@ -272,7 +274,7 @@ attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] CategoryTheory.Linear.fullSubcategory
 attribute [local instance] isTriangulated_isPerfect_locallySmall
 
-variable {k : Type u} [CommRing k] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)}
+variable {k : Type u} [CommRing k] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
   (R : DiagonalResolution f) (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-- **`Hom(F(𝒢ᵢ), F(𝒢ⱼ)⟦p⟧) = 0` for `p < 0`, at the standard model.** The base's vanishing at
@@ -289,7 +291,7 @@ cohomology is `Hom(F(𝒢ᵢ), F(𝒢ⱼ)⟦p⟧)` by [Stacks, Tag 08DK], which 
 exactness and full faithfulness of `F`. This is the hypothesis `hM₀` of
 `AlgebraicGeometry.isIso_degreeZeroKunnethMap` at `M = R𝓗om(F(𝒢ᵢ), F(𝒢ⱼ))`. -/
 theorem DiagonalResolution.isZero_homology_sectionsOverBase_derivedSheafHom_secondFactorImageStd
-    [F.CommShift ℤ] (hff : F.FullyFaithful) {S : Scheme.{u}} (c : Y ⟶ S) (i j : ℕ) (p : ℤ)
+    [F.CommShift ℤ] (hff : F.FullyFaithful) {S : AlgebraicGeometry.Scheme.{u}} (c : Y ⟶ S) (i j : ℕ) (p : ℤ)
     (hp : p < 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S.toRingedSpace)) p).obj
       ((sectionsOverBase c.toLRSHom.toShHom).obj
@@ -339,18 +341,18 @@ attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] CategoryTheory.Linear.fullSubcategory
 attribute [local instance] isTriangulated_isPerfect_locallySmall
 
-variable (k : Type u) [Field k] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)} (g : Y ⟶ Spec (.of k))
-  [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
+variable (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)} (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
   (R : DiagonalResolution f) (F : perfectDerived X ⥤ perfectDerived Y)
 
-omit [QuasiCompact f] [QuasiSeparated f] in
+omit [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] in
 /-- **`RΓ(X, R𝓗om(ℰᵢ, ℰⱼ))` has no cohomology in negative degrees**: the hypothesis `hK₀` of
 `AlgebraicGeometry.isIso_degreeZeroKunnethMap` at the first factors of a resolution of the
 diagonal. -/
 theorem DiagonalResolution.isZero_homology_sectionsOverBase_derivedSheafHom_left (i j : ℕ) (p : ℤ)
     (hp : p < 0) :
     IsZero ((DerivedCategory.homologyFunctor
-        (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) p).obj
+        (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) p).obj
       ((sectionsOverBase f.toLRSHom.toShHom).obj
         (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj
           (op ((DerivedCategory.singleFunctor X.Modules 0).obj (R.left i)))).obj
@@ -399,3 +401,4 @@ end Kunneth
 end AlgebraicGeometry
 
 end
+end Stacks

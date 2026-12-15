@@ -36,9 +36,10 @@ out of its source.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -102,16 +103,16 @@ namespace BeauvilleLaszlo.Space
 
 section Chart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The source of a separated affine chart is an affine algebraic space. -/
-theorem IsSeparatedAffineChart.isAffineSpace_source {X Y : AlgebraicSpaces B S hS} {φ : X ⟶ Y}
+theorem IsSeparatedAffineChart.isAffineSpace_source {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} {φ : X ⟶ Y}
     (hφ : IsSeparatedAffineChart φ) : AlgebraicGeometry.Space.IsAffineSpace B S hS X.obj := by
   obtain ⟨E, _, eE, _, _, -, hE, -⟩ := hφ
   exact ⟨E, hE, ⟨(ObjectProperty.ι _).mapIso eE⟩⟩
 
 /-- The target of a separated affine chart is separated. -/
-theorem IsSeparatedAffineChart.isSeparatedOver_target {X Y : AlgebraicSpaces B S hS}
+theorem IsSeparatedAffineChart.isSeparatedOver_target {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS}
     {φ : X ⟶ Y} (hφ : IsSeparatedAffineChart φ) :
     AlgebraicGeometry.Space.IsSeparatedOver B S hS Y.obj := by
   obtain ⟨_, V, _, eV, _, -, -, hV, -⟩ := hφ
@@ -120,61 +121,61 @@ theorem IsSeparatedAffineChart.isSeparatedOver_target {X Y : AlgebraicSpaces B S
 
 /-- A separated affine chart satisfies every étale-local property its underlying morphism of
 schemes has. -/
-theorem IsSeparatedAffineChart.holdsOnEveryEtaleChart {X Y : AlgebraicSpaces B S hS}
-    {φ : X ⟶ Y} (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hφ : ∃ (E V : BigFppfOver B S hS) (eE : X ≅ schemeSpace E) (eV : Y ≅ schemeSpace V)
-      (h : E ⟶ V), φ = eE.hom ≫ schemeSpaceMap h ≫ eV.inv ∧
-        P ((BigFppfOver.toScheme B S hS).map h)) :
+theorem IsSeparatedAffineChart.holdsOnEveryEtaleChart {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {φ : X ⟶ Y} (P : MorphismProperty Scheme.{u}) (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P)
+    (hφ : ∃ (E V : AlgebraicGeometry.BigFppfOver B S hS) (eE : X ≅ AlgebraicGeometry.schemeSpace E) (eV : Y ≅ AlgebraicGeometry.schemeSpace V)
+      (h : E ⟶ V), φ = eE.hom ≫ AlgebraicGeometry.schemeSpaceMap h ≫ eV.inv ∧
+        P ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h)) :
     AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS P φ.hom := by
   obtain ⟨E, V, eE, eV, h, rfl, hh⟩ := hφ
   refine AlgebraicGeometry.holdsOnEveryEtaleChart_of_prop_toScheme_map P hP B S hS h _
     ((ObjectProperty.ι _).mapIso eE) ((ObjectProperty.ι _).mapIso eV) ?_ hh
-  change yoneda.map h = eE.inv.hom ≫ (eE.hom ≫ schemeSpaceMap h ≫ eV.inv).hom ≫ eV.hom.hom
+  change yoneda.map h = eE.inv.hom ≫ (eE.hom ≫ AlgebraicGeometry.schemeSpaceMap h ≫ eV.inv).hom ≫ eV.hom.hom
   rw [← ObjectProperty.FullSubcategory.comp_hom, ← ObjectProperty.FullSubcategory.comp_hom]
-  simp [schemeSpaceMap_hom]
+  simp [AlgebraicGeometry.schemeSpaceMap_hom]
 
 /-- A separated affine chart is flat. -/
-theorem IsSeparatedAffineChart.isFlat {X Y : AlgebraicSpaces B S hS} {φ : X ⟶ Y}
+theorem IsSeparatedAffineChart.isFlat {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} {φ : X ⟶ Y}
     (hφ : IsSeparatedAffineChart φ) : AlgebraicGeometry.Space.IsFlat B S hS φ.hom := by
   obtain ⟨E, V, eE, eV, h, hφ, -, -, hf, -⟩ := hφ
-  exact IsSeparatedAffineChart.holdsOnEveryEtaleChart _ Flat.isEtaleLocalOnSourceAndTarget
+  exact IsSeparatedAffineChart.holdsOnEveryEtaleChart _ AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget
     ⟨E, V, eE, eV, h, hφ, hf⟩
 
 /-- A separated affine chart is locally of finite presentation. -/
-theorem IsSeparatedAffineChart.isLocallyOfFinitePresentation {X Y : AlgebraicSpaces B S hS}
+theorem IsSeparatedAffineChart.isLocallyOfFinitePresentation {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS}
     {φ : X ⟶ Y} (hφ : IsSeparatedAffineChart φ) :
     AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS φ.hom := by
   obtain ⟨E, V, eE, eV, h, hφ, -, -, -, hl, -⟩ := hφ
   exact IsSeparatedAffineChart.holdsOnEveryEtaleChart _
-    LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ⟨E, V, eE, eV, h, hφ, hl⟩
+    AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ⟨E, V, eE, eV, h, hφ, hl⟩
 
 /-- A separated affine chart is a surjection of fppf sheaves. -/
-theorem IsSeparatedAffineChart.isLocallySurjective {X Y : AlgebraicSpaces B S hS} {φ : X ⟶ Y}
+theorem IsSeparatedAffineChart.isLocallySurjective {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} {φ : X ⟶ Y}
     (hφ : IsSeparatedAffineChart φ) :
-    Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) φ.hom := by
+    Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS) φ.hom := by
   obtain ⟨E, V, eE, eV, h, rfl, -, -, hf, hl, hs⟩ := hφ
-  have h3 : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (schemeSpaceMap h).hom :=
+  have h3 : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS) (AlgebraicGeometry.schemeSpaceMap h).hom :=
     AlgebraicGeometry.Stack.isLocallySurjective_yoneda_map_of_fppf B S hS h hf hl hs
-  have h1 : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) eE.hom.hom :=
+  have h1 : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS) eE.hom.hom :=
     Presheaf.isLocallySurjective_of_iso _ ((ObjectProperty.ι _).mapIso eE).hom
-  have h2 : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) eV.inv.hom :=
+  have h2 : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS) eV.inv.hom :=
     Presheaf.isLocallySurjective_of_iso _ ((ObjectProperty.ι _).mapIso eV.symm).hom
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom]
   exact Presheaf.isLocallySurjective_comp _ _ _
 
 /-- **A fibre product of affine algebraic spaces over a representable separated one is
 affine.** -/
-theorem isAffineSpace_of_isPullback_of_isSeparated {P X Y Z : AlgebraicSpaces B S hS}
+theorem isAffineSpace_of_isPullback_of_isSeparated {P X Y Z : AlgebraicGeometry.AlgebraicSpaces B S hS}
     {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback fst snd f g)
     (hX : AlgebraicGeometry.Space.IsAffineSpace B S hS X.obj)
     (hY : AlgebraicGeometry.Space.IsAffineSpace B S hS Y.obj)
-    {V : BigFppfOver B S hS} (eZ : Z ≅ schemeSpace V)
-    (hV : ((BigFppfOver.toScheme B S hS).obj V).IsSeparated) :
+    {V : AlgebraicGeometry.BigFppfOver B S hS} (eZ : Z ≅ AlgebraicGeometry.schemeSpace V)
+    (hV : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).IsSeparated) :
     AlgebraicGeometry.Space.IsAffineSpace B S hS P.obj := by
   have := spaces_inclusion_preservesPullback B S hS f g
   obtain ⟨X₀, hX₀, ⟨eX⟩⟩ := hX
   obtain ⟨Y₀, hY₀, ⟨eY⟩⟩ := hY
-  have : HasPullbacks (BigFppfOver B S hS) := AlgebraicGeometry.hasPullbacks_bigFppfOver B S hS
+  have : HasPullbacks (AlgebraicGeometry.BigFppfOver B S hS) := AlgebraicGeometry.hasPullbacks_bigFppfOver B S hS
   let eZ' : Z.obj ≅ yoneda.obj V := (ObjectProperty.ι _).mapIso eZ
   let a : X₀ ⟶ V := Yoneda.fullyFaithful.preimage (eX.inv ≫ f.hom ≫ eZ'.hom)
   let b : Y₀ ⟶ V := Yoneda.fullyFaithful.preimage (eY.inv ≫ g.hom ≫ eZ'.hom)
@@ -184,14 +185,14 @@ theorem isAffineSpace_of_isPullback_of_isSeparated {P X Y Z : AlgebraicSpaces B 
     IsPullback.of_iso sq₀ (Iso.refl _) eX eY eZ' (by simp) (by simp) (by simp [a]) (by simp [b])
   have sq₂ : IsPullback (yoneda.map (pullback.fst a b)) (yoneda.map (pullback.snd a b))
       (yoneda.map a) (yoneda.map b) := (IsPullback.of_hasPullback a b).map yoneda
-  have hsch : IsPullback ((BigFppfOver.toScheme B S hS).map (pullback.fst a b))
-      ((BigFppfOver.toScheme B S hS).map (pullback.snd a b))
-      ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b) :=
-    (IsPullback.of_hasPullback a b).map (BigFppfOver.toScheme B S hS)
-  have : IsAffine (pullback ((BigFppfOver.toScheme B S hS).map a)
-      ((BigFppfOver.toScheme B S hS).map b)) :=
+  have hsch : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.fst a b))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.snd a b))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) :=
+    (IsPullback.of_hasPullback a b).map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+  have : IsAffine (Limits.pullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b)) :=
     AlgebraicGeometry.isAffine_pullback_of_isSeparated_base _ _ hX₀ hY₀ hV
-  exact ⟨pullback a b, IsAffine.of_isIso hsch.isoPullback.hom, ⟨sq₁.isoIsPullback _ _ sq₂⟩⟩
+  exact ⟨Limits.pullback a b, IsAffine.of_isIso hsch.isoPullback.hom, ⟨sq₁.isoIsPullback _ _ sq₂⟩⟩
 
 end Chart
 
@@ -219,3 +220,4 @@ theorem isPullback_map_of_isPullback_of_iso {C D E : Type*} [Category C] [Catego
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

@@ -97,13 +97,15 @@ metavariable, which the unifier cannot do; it falls back on unfolding `ClosedSub
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Retractions of a factor of an isomorphism -/
 
@@ -114,7 +116,7 @@ private theorem exists_retraction_of_isIso_comp {C : Type*} [Category* C] {A Bb 
     ∃ r : Bb ⟶ A, a ≫ r = 𝟙 A :=
   ⟨b ≫ inv c, by rw [← Category.assoc, hk, IsIso.hom_inv_id]⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A retraction from an invertible outer rectangle -/
 
@@ -263,12 +265,12 @@ private theorem isEtaleCovering_fromPreimage {j : Z ⟶ Y}
         (⟨tj.sub.toFunctor, tj.closedSub.property.1⟩ : AlgebraicSpaces B S hS) ⟶ tj.ambient)
       (isPullback_homMk B S hS tj.closedSub.property.1
         (isAlgebraicSpace_yoneda B S hS (V' k)) tj.ambient.property (hprealg k)
-        (Subfunctor.isPullback_preimage (c k) tj.sub)).flip (hcov.etale k)
+        (CategoryTheory.Subfunctor.isPullback_preimage (c k) tj.sub)).flip (hcov.etale k)
   · refine Set.eq_univ_of_forall fun q => ?_
     obtain ⟨k, b, hb⟩ := Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp hcov.jointly_surjective
       (pointsMap B S hS tj.sub.toFunctor tj.sub.ι q))
     obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS
-      (Subfunctor.isPullback_preimage (c k) tj.sub) q b hb.symm
+      (CategoryTheory.Subfunctor.isPullback_preimage (c k) tj.sub) q b hb.symm
     exact Set.mem_iUnion.mpr ⟨k, Set.mem_range.mpr ⟨w, hw⟩⟩
 
 /-- A covering by one étale morphism, precomposed with an étale covering of its source, is an
@@ -309,7 +311,7 @@ theorem exists_retraction_modulePullback_conormalMap_universalThickening (g : X 
     (ti : UniversalFirstOrderThickening B S hS i)
     (tj : UniversalFirstOrderThickening B S hS j) (hg : FormallySmooth g.hom)
     (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ tj.ambient.obj) (hv : IsEtale B S hS v)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     ∃ r, (modulePullback B S hS (thickeningChartProjection B S hS ti tj V v)).map
         (@conormalMap B S hS ti.ambient tj.ambient ti.closedSub tj.closedSub
           (universalThickeningComparison B S hS g hij ti tj)
@@ -477,3 +479,4 @@ end Splitting
 end AlgebraicGeometry.Space
 
 end
+end Stacks

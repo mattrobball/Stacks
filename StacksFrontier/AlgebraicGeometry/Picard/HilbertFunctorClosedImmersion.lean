@@ -66,14 +66,14 @@ variable {X Y D S T : Scheme.{u}}
 variable (k : X ⟶ Y) (a : D ⟶ Y) (q : Y ⟶ S) (g : T ⟶ S)
 
 private noncomputable abbrev bcmap (f : X ⟶ Y) (q : Y ⟶ S) (g : T ⟶ S) :
-    pullback (f ≫ q) g ⟶ pullback q g :=
+    Limits.pullback (f ≫ q) g ⟶ Limits.pullback q g :=
   pullback.map (f ≫ q) g q g f (𝟙 _) (𝟙 _) (by simp) (by simp)
 
-private noncomputable abbrev xT := pullback (k ≫ q) g
-private noncomputable abbrev dT := pullback (a ≫ q) g
+private noncomputable abbrev xT := Limits.pullback (k ≫ q) g
+private noncomputable abbrev dT := Limits.pullback (a ≫ q) g
 private noncomputable abbrev kT := bcmap k q g
 private noncomputable abbrev aT := bcmap a q g
-private noncomputable abbrev common := pullback k (pullback.fst (a ≫ q) g ≫ a)
+private noncomputable abbrev common := Limits.pullback k (pullback.fst (a ≫ q) g ≫ a)
 
 @[reassoc (attr := simp)] private lemma bcmap_fst (f : X ⟶ Y) (q : Y ⟶ S) (g : T ⟶ S) :
     bcmap f q g ≫ pullback.fst q g = pullback.fst (f ≫ q) g ≫ f := by
@@ -86,17 +86,17 @@ private noncomputable abbrev common := pullback k (pullback.fst (a ≫ q) g ≫ 
   rw [pullback.lift_snd]
   simp
 
-private noncomputable def eW : pullback ((pullback.snd k a) ≫ (a ≫ q)) g ≅ common k a q g :=
+private noncomputable def eW : Limits.pullback ((pullback.snd k a) ≫ (a ≫ q)) g ≅ common k a q g :=
   (pullbackRightPullbackFstIso (a ≫ q) g (pullback.snd k a)).symm ≪≫
     pullbackLeftPullbackSndIso k a (pullback.fst (a ≫ q) g)
 
-private noncomputable def wMap : pullback ((pullback.snd k a) ≫ (a ≫ q)) g ⟶ pullback (a ≫ q) g :=
+private noncomputable def wMap : Limits.pullback ((pullback.snd k a) ≫ (a ≫ q)) g ⟶ Limits.pullback (a ≫ q) g :=
   pullback.map ((pullback.snd k a) ≫ (a ≫ q)) g (a ≫ q) g (pullback.snd k a) (𝟙 _) (𝟙 _)
     (by simp) (by simp)
 
 private noncomputable abbrev dToY : dT a q g ⟶ Y := pullback.fst (a ≫ q) g ≫ a
 
-private noncomputable def eB : pullback (kT k q g) (aT a q g) ≅ common k a q g where
+private noncomputable def eB : Limits.pullback (kT k q g) (aT a q g) ≅ common k a q g where
   hom := pullback.lift (pullback.fst _ _ ≫ pullback.fst (k ≫ q) g) (pullback.snd _ _) (by
     simpa [dToY] using
       pullback.condition_assoc (f := kT k q g) (g := aT a q g) (h := pullback.fst q g))
@@ -162,7 +162,7 @@ private lemma eB_hom_snd :
   simp [eB, dToY, common]
 
 private noncomputable def intersectionIso :
-    pullback ((pullback.snd k a) ≫ (a ≫ q)) g ≅ pullback (kT k q g) (aT a q g) :=
+    Limits.pullback ((pullback.snd k a) ≫ (a ≫ q)) g ≅ Limits.pullback (kT k q g) (aT a q g) :=
   eW k a q g ≪≫ (eB k a q g).symm
 
 private lemma intersectionIso_map :
@@ -207,7 +207,7 @@ private lemma pullback_snd_isIso_of_map {X Y : Scheme.{u}} (k : X ⟶ Y)
     [IsClosedImmersion k] (I : X.IdealSheafData) :
     IsIso (pullback.snd k (I.map k).subschemeι) := by
   let e := idealMapSubschemeIso k I
-  let q : I.subscheme ⟶ pullback k (I.map k).subschemeι :=
+  let q : I.subscheme ⟶ Limits.pullback k (I.map k).subschemeι :=
     pullback.lift I.subschemeι e.hom (by simpa using (idealMapSubschemeIso_fac k I).symm)
   have hq : q ≫ pullback.snd k (I.map k).subschemeι = e.hom := pullback.lift_snd _ _ _
   let : IsSplitEpi (pullback.snd k (I.map k).subschemeι) :=
@@ -266,7 +266,7 @@ private theorem comap_map_eq_of_closedImmersion {X Y : Scheme.{u}} (k : X ⟶ Y)
   let K := I.map k
   let c := I.subschemeι ≫ k
   let e₀ := idealMapSubschemeIso k I
-  let P := pullback k K.subschemeι
+  let P := Limits.pullback k K.subschemeι
   let s := pullback.snd k K.subschemeι
   let : IsIso s := pullback_snd_isIso_of_map k I
   let e₁ := asIso s
@@ -409,7 +409,7 @@ private theorem ideal_comap_baseChange_naturality {S : Scheme.{u}} {X Y : Over S
 universal family: the fibre product of the universal family with `X ×_S H_Y`. -/
 private noncomputable abbrev universalFamilyInX {S : Scheme.{u}} {X Y : Over S} (i : X ⟶ Y)
     {d : ℕ} {H_Y : Over S} (hY : RepresentsHilbertFunctorOfRank Y H_Y d) :
-    pullback (familyAmbientMap i H_Y) (hY.family (𝟙 H_Y)).ideal.subschemeι ⟶
+    Limits.pullback (familyAmbientMap i H_Y) (hY.family (𝟙 H_Y)).ideal.subschemeι ⟶
       (hY.family (𝟙 H_Y)).ideal.subscheme :=
   pullback.snd (familyAmbientMap i H_Y) (hY.family (𝟙 H_Y)).ideal.subschemeι
 
@@ -457,7 +457,7 @@ private theorem exists_universal_family_weil_restriction {S : Scheme.{u}}
     intro s D hEtale hElementary
     exact hu s D
   let : IsClosedImmersion k := familyAmbientMap_isClosedImmersion i H_Y
-  let iD : pullback k F.ideal.subschemeι ⟶ F.ideal.subscheme :=
+  let iD : Limits.pullback k F.ideal.subschemeι ⟶ F.ideal.subscheme :=
     pullback.snd k F.ideal.subschemeι
   have : IsClosedImmersion iD := by
     dsimp [iD]
@@ -479,7 +479,7 @@ private def universalFamilyRestrictionProperty {S : Scheme.{u}}
 private theorem universalFamilyBaseChange_subscheme_fac {S : Scheme.{u}}
     {Y H_Y : Over S} (d : ℕ)
     (hY : RepresentsHilbertFunctorOfRank Y H_Y d) {T : Over S} (f : T ⟶ H_Y) :
-    ∃ e : pullback
+    ∃ e : Limits.pullback
         ((hY.family (𝟙 H_Y)).ideal.subschemeι ≫
           ((Over.pullback H_Y.hom).obj Y).hom) f.left ≅
           ((hY.family (𝟙 H_Y)).ideal.comap (familyBaseChangeMap Y f)).subscheme,
@@ -498,12 +498,12 @@ private theorem universalFamilyBaseChange_subscheme_fac {S : Scheme.{u}}
   have hInv : eY.inv ≫ pullback.fst q f.left = j :=
     iteratedBaseChangeIso_inv_fst (X := Y) f
   have hb : pullback.fst q f.left = eY.hom ≫ j := by rw [← hInv, Iso.hom_inv_id_assoc]
-  let cF : pullback a (pullback.fst q f.left) ⟶ pullback a j :=
+  let cF : Limits.pullback a (pullback.fst q f.left) ⟶ Limits.pullback a j :=
     pullback.lift (pullback.fst a (pullback.fst q f.left))
       (pullback.snd a (pullback.fst q f.left) ≫ eY.hom) (by
         rw [Category.assoc, ← hb]
         exact pullback.condition)
-  let cB : pullback a j ⟶ pullback a (pullback.fst q f.left) :=
+  let cB : Limits.pullback a j ⟶ Limits.pullback a (pullback.fst q f.left) :=
     pullback.lift (pullback.fst a j) (pullback.snd a j ≫ eY.inv) (by
       rw [Category.assoc, hInv]
       exact pullback.condition)
@@ -521,8 +521,8 @@ private theorem universalFamilyBaseChange_subscheme_fac {S : Scheme.{u}}
     · dsimp [cF, cB]
       rw [Category.assoc, pullback.lift_snd, ← Category.assoc, pullback.lift_snd]
       simp [Category.assoc]
-  let c : pullback a (pullback.fst q f.left) ≅ pullback a j := Iso.mk cF cB hc₁ hc₂
-  let e : pullback (a ≫ q) f.left ≅ (U.ideal.comap j).subscheme :=
+  let c : Limits.pullback a (pullback.fst q f.left) ≅ Limits.pullback a j := Iso.mk cF cB hc₁ hc₂
+  let e : Limits.pullback (a ≫ q) f.left ≅ (U.ideal.comap j).subscheme :=
     r.symm ≪≫ c ≪≫ (pullbackSymmetry j a).symm ≪≫ (U.ideal.comapIso j).symm
   have hr : r.inv ≫ pullback.snd a (pullback.fst q f.left) = Bridge.aT a q f.left := by
     apply pullback.hom_ext <;> simp [r, Bridge.aT, Bridge.bcmap, Category.assoc]
@@ -622,7 +622,7 @@ private theorem universalFamilyRestrictionProperty_iff {S : Scheme.{u}}
   let : IsIso m := by
     dsimp [m]
     infer_instance
-  let eI : pullback kT aT ≅ pullback kDirect K.subschemeι := asIso m
+  let eI : Limits.pullback kT aT ≅ Limits.pullback kDirect K.subschemeι := asIso m
   have hm : m ≫ pullback.snd kDirect K.subschemeι =
       pullback.snd kT aT ≫ eU.hom := by
     dsimp [m, pullback.map]

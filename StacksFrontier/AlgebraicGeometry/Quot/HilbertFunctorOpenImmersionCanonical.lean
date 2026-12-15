@@ -35,15 +35,17 @@ enters, through the closedness in `Y_T` of the image of a family of `X_T`.
 * [Stacks Project, Tag 0DPE](https://stacks.math.columbia.edu/tag/0DPE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y A : AlgebraicSpaces B S hS} {π : X ⟶ Y} {bX : X ⟶ A} {bY : Y ⟶ A}
 
 /-- **Stacks 0DPE.** Let `π : X ⟶ Y` be an open immersion of algebraic spaces over an algebraic
@@ -63,3 +65,4 @@ theorem isOpenImmersion_hilbertModelMap_canonical (hπ : π ≫ bY = bX)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

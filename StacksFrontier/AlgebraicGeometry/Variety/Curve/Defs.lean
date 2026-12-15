@@ -35,23 +35,26 @@ propositional rewriting interface.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0A23.** A curve over a field is a variety of Krull dimension one. -/
 @[stacks 0A23, stacks 03RE "the curve clause", ega "II 7.4.2" "special case"]
-public class IsCurve (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) : Prop
+public class IsCurve (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop
     extends IsVariety k f where
   topologicalKrullDim_eq_one : topologicalKrullDim X = 1
 
 /-- A scheme over a field is a curve exactly when it is a variety of Krull dimension one. -/
-@[simp] public theorem isCurve_iff (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+@[simp] public theorem isCurve_iff (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsCurve k f ↔ IsVariety k f ∧ topologicalKrullDim X = 1 :=
   ⟨fun h => ⟨h.toIsVariety, h.topologicalKrullDim_eq_one⟩,
     fun ⟨hv, hd⟩ => { toIsVariety := hv, topologicalKrullDim_eq_one := hd }⟩
 
 end AlgebraicGeometry
+end Stacks

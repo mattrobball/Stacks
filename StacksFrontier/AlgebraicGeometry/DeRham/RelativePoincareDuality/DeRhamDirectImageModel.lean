@@ -40,13 +40,14 @@ products of the `Rf_*Ω^p_{X/S}` of [Stacks, Tag 0G8I] live in the same `D(𝒪_
 * [Stacks Project, Tag 0FU6](https://stacks.math.columbia.edu/tag/0FU6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
@@ -54,8 +55,9 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDeriv
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **`Rf_*Ω^•_{X/S}` in `D(𝒪_S)`**: the derived direct image of the relative de Rham complex along
 `(X, f⁻¹𝒪_S) ⟶ (S, 𝒪_S)`. -/
@@ -66,8 +68,8 @@ abbrev deRhamDirectImage :=
 /-- **The relative cup product `Rf_*Ω^•_{X/S} ⊗^L Rf_*Ω^•_{X/S} ⟶ Rf_*Ω^•_{X/S}`** in `D(𝒪_S)` of
 [Stacks, Tag 0FU6], for the morphism `(X, f⁻¹𝒪_S) ⟶ (S, 𝒪_S)`. -/
 def deRhamDirectImageCup :
-    ((derivedTensorProductFunctor S.toRingedSpace.sheaf).obj f.deRhamDirectImage).obj
-        f.deRhamDirectImage ⟶ f.deRhamDirectImage :=
+    ((derivedTensorProductFunctor S.toRingedSpace.sheaf).obj (deRhamDirectImage f)).obj
+        (deRhamDirectImage f) ⟶ (deRhamDirectImage f) :=
   SheafOfModules.deRhamRelativeCupProduct _ _
     (Stacks.DeRhamDirectImage.inverseImageBaseProjection f)
 
@@ -81,14 +83,14 @@ instance preservesFiniteColimits_modulePushforward_toInverseImageBase :
 `Ω^p_{X/S}` placed in degree zero is the derived direct image along `(X, f⁻¹𝒪_S) ⟶ (S, 𝒪_S)` of its
 restriction of scalars to `f⁻¹𝒪_S`, also placed in degree zero. -/
 def formsDirectImageIso (p : ℤ) :
-    (derivedPushforward f.toLRSHom.toShHom).obj (f.formsInDegreeZero p) ≅
+    (derivedPushforward f.toLRSHom.toShHom).obj ((formsInDegreeZero f p)) ≅
       (derivedPushforward (Stacks.DeRhamDirectImage.inverseImageBaseProjection f)).obj
         ((DerivedCategory.singleFunctor _ 0).obj
           ((RingedSpaceModuleAdjunction.modulePushforward
             (Stacks.DeRhamDirectImage.toInverseImageBase f)).obj
               (relativeDifferentialForms f p))) :=
   eqToIso (congrArg (fun g : X.toRingedSpace ⟶ S.toRingedSpace =>
-      (derivedPushforward g).obj (f.formsInDegreeZero p))
+      (derivedPushforward g).obj ((formsInDegreeZero f p)))
       (Stacks.DeRhamDirectImage.toInverseImageBase_comp f).symm) ≪≫
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
       (Stacks.DeRhamDirectImage.toInverseImageBase f)
@@ -121,7 +123,7 @@ def deRhamPoincarePairing (m : ℤ)
     (t : (derivedPushforward (Stacks.DeRhamDirectImage.inverseImageBaseProjection f)).obj
         ((Scheme.deRhamDerived f)⟦m⟧) ⟶ (Stacks.Duality.derivedStructureSheafInDegree S 0).obj) :
     ((derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O).obj
-        f.deRhamDirectImage).obj
+        (deRhamDirectImage f)).obj
         ((derivedPushforward (Stacks.DeRhamDirectImage.inverseImageBaseProjection f)).obj
           ((Scheme.deRhamDerived f)⟦m⟧)) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj :=
@@ -129,11 +131,12 @@ def deRhamPoincarePairing (m : ℤ)
       (Stacks.DeRhamDirectImage.inverseImageBaseProjection f) (Scheme.deRhamDerived f)
       ((Scheme.deRhamDerived f)⟦m⟧) ≫
     (derivedPushforward (Stacks.DeRhamDirectImage.inverseImageBaseProjection f)).map
-      (f.deRhamDerivedMulShift m) ≫ t
+      ((Hom.deRhamDerivedMulShift f m)) ≫ t
 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
@@ -148,6 +151,8 @@ def IsDeRhamPoincareTrace
   IsPerfectDerivedPairing
     (Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi.derivedTensorHomAdjunction
       (Stacks.SheafOfModules.ringedSite D.S.sheaf))
-    (D.f.deRhamPoincarePairing (2 * D.n) t)
+    ((AlgebraicGeometry.Scheme.Hom.deRhamPoincarePairing D.f (2 * D.n) t))
 
 end AlgebraicGeometry.RelativeDualitySituation
+end
+end Stacks

@@ -43,13 +43,15 @@ restriction along `𝓕 ↦ 𝓕^a`, and by **Stacks 03DX (2)** every quasi-cohe
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -60,21 +62,21 @@ with the pullback of sheaves of modules along `ε_a` preserves finite limits.
 By **Stacks 03LC (1)** that composite is `𝓕 ↦ (r^*𝓕)^a`, and both of its factors are left
 exact: the pullback of `𝒪`-modules along a flat morphism of schemes, and the associated-module
 functor of `X` by the exactness assertion of **Stacks 08H8**. -/
-theorem preservesFiniteLimits_associatedModule_comp_pullback [Flat (schemeHom B a)] :
+theorem preservesFiniteLimits_associatedModule_comp_pullback [AlgebraicGeometry.Flat (schemeHom B a)] :
     PreservesFiniteLimits (associatedModule B Y.obj Y.property ⋙
       SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)) :=
-  let : PreservesFiniteLimits (Scheme.Modules.pullback (schemeHom B a)) :=
+  let : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)) :=
     preservesFiniteLimits_modulesPullback_of_flat (schemeHom B a)
   let : PreservesFiniteLimits (associatedModule B X.obj X.property) :=
     preservesFiniteLimits_associatedModule B X.obj X.property
-  let : PreservesFiniteLimits (Scheme.Modules.pullback (schemeHom B a) ⋙
+  let : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a) ⋙
       associatedModule B X.obj X.property) := comp_preservesFiniteLimits _ _
   preservesFiniteLimits_of_natIso (associatedModuleBaseChangeIso B a)
 
 /-- A finite limit cone of `𝒪_Y`-modules stays a limit cone after `𝓕 ↦ ε_a^*(𝓕^a)`, for `r`
 flat.  This is `AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule_comp_pullback`
 read at one cone. -/
-def isLimit_map_pullback_of_isLimit_map_associatedModule [Flat (schemeHom B a)]
+def isLimit_map_pullback_of_isLimit_map_associatedModule [AlgebraicGeometry.Flat (schemeHom B a)]
     {J : Type} [SmallCategory J] [FinCategory J] {K : J ⥤ Y.obj.Modules} {c : Cone K}
     (hc : IsLimit c) :
     IsLimit (((associatedModule B Y.obj Y.property ⋙
@@ -86,7 +88,7 @@ def isLimit_map_pullback_of_isLimit_map_associatedModule [Flat (schemeHom B a)]
 retyping `AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf`, whose source carries the
 category instance of `SheafOfModules.{u} Y.ringCatSheaf` in which the quasi-coherent modules
 are a full subcategory. -/
-theorem preservesFiniteLimits_associatedModuleOfSheaf_comp_pullback [Flat (schemeHom B a)] :
+theorem preservesFiniteLimits_associatedModuleOfSheaf_comp_pullback [AlgebraicGeometry.Flat (schemeHom B a)] :
     PreservesFiniteLimits (associatedModuleOfSheaf B Y.obj Y.property ⋙
       SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)) :=
   have h : PreservesFiniteLimits (associatedModule B Y.obj Y.property ⋙
@@ -102,7 +104,7 @@ so `QCoh(Y_étale, 𝒪) ⥤ Mod(X_étale, 𝒪)` is, up to that equivalence, th
 inclusion `QCoh(𝒪_Y) ⥤ Mod(𝒪_Y)` — left exact because quasi-coherence on a scheme is a weak
 Serre class — with `𝓕 ↦ ε_a^*(𝓕^a)`, which is left exact by
 `AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule_comp_pullback`. -/
-theorem preservesFiniteLimits_ι_qcohOnSite_comp_pullback [Flat (schemeHom B a)] :
+theorem preservesFiniteLimits_ι_qcohOnSite_comp_pullback [AlgebraicGeometry.Flat (schemeHom B a)] :
     PreservesFiniteLimits ((qcohOnSite B Y.obj Y.property).ι ⋙
       SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)) := by
   let := isEquivalence_associatedModuleQcohOnSite' B Y.obj Y.property
@@ -128,3 +130,4 @@ theorem preservesFiniteLimits_ι_qcohOnSite_comp_pullback [Flat (schemeHom B a)]
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

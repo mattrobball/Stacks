@@ -70,13 +70,15 @@ universes.
 * [Stacks Project, Tag 0FLG](https://stacks.math.columbia.edu/tag/0FLG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -198,3 +200,4 @@ theorem compositionMap_sourceShift
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

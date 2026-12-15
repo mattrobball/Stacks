@@ -48,6 +48,7 @@ ring of fractions* of `R` is the localization `Q(R) = S₀⁻¹R` (Stacks tag 02
 
 @[expose] public section
 
+namespace Stacks
 /-- The total ring of fractions of `R` is isomorphic (as a ring) to the total ring of fractions of
 `S⁻¹R`, whenever `S` is a multiplicative subset of `R` consisting of nonzerodivisors. -/
 @[stacks 02LW]
@@ -319,3 +320,4 @@ theorem total_fraction_ring_isoProd_localization_atPrime
       exact sub_eq_zero.mp h2
   exact ⟨IsLocalization.algEquiv (nonZeroDivisors R) (FractionRing R)
     (∀ i, Localization.AtPrime (q i))⟩
+end Stacks

@@ -350,7 +350,7 @@ section Cocycle
 
 variable (k : Type*) [Field k] [CharP k 2]
 
-open WittVector in
+open _root_.WittVector in
 /-- **The Artin–Schreier–Witt cocycle on the Segre product.** For a field `k` of characteristic
 two in which every element has the form `μ² + μ`, there are Witt vectors `a j` and `b i j` over
 the fraction field of `Γ`, for `w = (xs, xt, ys, yt)`, with the coefficients of `a j` in the image
@@ -364,7 +364,7 @@ theorem exists_segre_wittVector_cocycle (hk : ∀ l : k, ∃ μ : k, μ ^ 2 + μ
       (∀ i j n, (b i j).coeff n ∈
         awaySubring (FractionRing (segre k)) (segreCover k i * segreCover k j)) ∧
       (∀ i j l, b i j + b j l = b i l) ∧ (∀ i, b i i = 0) ∧
-      (∀ i j, frobenius (b i j) - b i j = a i - a j) ∧
+      (∀ i j, WittVector.frobenius (b i j) - b i j = a i - a j) ∧
       (a 0).coeff 0 = algebraMap (segre k) (FractionRing (segre k)) (segreElem k 2 0 ^ 2) /
         algebraMap (segre k) (FractionRing (segre k)) (segreElem k 0 0 ^ 2) := by
   obtain ⟨aX, haX, aY, haY, c, hc, h0, -, -, hcoc⟩ := Cone.exists_wittVector_cocycle k hk
@@ -374,40 +374,40 @@ theorem exists_segre_wittVector_cocycle (hk : ∀ l : k, ∃ μ : k, μ ^ 2 + μ
     (exists_toSegreFrac_mem_awaySubring_of_mem_awayY k ht 0).1
   have hXYl : (Cone.awayXY k).toSubring ≤ segreLiftable k := fun t ht ↦
     (exists_toSegreFrac_mem_awaySubring_of_mem_awayXY k ht 0 0).1
-  obtain ⟨aX', rfl⟩ := coeffSubring_mono hXl haX
-  obtain ⟨aY', rfl⟩ := coeffSubring_mono hYl haY
-  obtain ⟨c', rfl⟩ := coeffSubring_mono hXYl hc
-  have hcoc' : aY' - aX' = frobenius c' - c' :=
-    map_injective (segreLiftable k).subtype Subtype.val_injective (by
+  obtain ⟨aX', rfl⟩ := WittVector.coeffSubring_mono hXl haX
+  obtain ⟨aY', rfl⟩ := WittVector.coeffSubring_mono hYl haY
+  obtain ⟨c', rfl⟩ := WittVector.coeffSubring_mono hXYl hc
+  have hcoc' : aY' - aX' = WittVector.frobenius c' - c' :=
+    WittVector.map_injective (segreLiftable k).subtype Subtype.val_injective (by
       rw [map_sub, map_sub, hcoc, (frobenius_isPoly 2).map])
-  obtain ⟨AX, hAXd⟩ : ∃ AX, AX = map (toSegreFrac k) aX' := ⟨_, rfl⟩
-  obtain ⟨AY, hAYd⟩ : ∃ AY, AY = map (toSegreFrac k) aY' := ⟨_, rfl⟩
-  obtain ⟨C', hCd⟩ : ∃ C', C' = map (toSegreFrac k) c' := ⟨_, rfl⟩
-  have hcoc'' : AY - AX = frobenius C' - C' := by
+  obtain ⟨AX, hAXd⟩ : ∃ AX, AX = WittVector.map (toSegreFrac k) aX' := ⟨_, rfl⟩
+  obtain ⟨AY, hAYd⟩ : ∃ AY, AY = WittVector.map (toSegreFrac k) aY' := ⟨_, rfl⟩
+  obtain ⟨C', hCd⟩ : ∃ C', C' = WittVector.map (toSegreFrac k) c' := ⟨_, rfl⟩
+  have hcoc'' : AY - AX = WittVector.frobenius C' - C' := by
     rw [hAXd, hAYd, hCd, ← map_sub, hcoc', map_sub, (frobenius_isPoly 2).map]
-  have hAX (j : Fin 2) : AX ∈ coeffSubring 2 (awaySubring (FractionRing (segre k))
+  have hAX (j : Fin 2) : AX ∈ WittVector.coeffSubring 2 (awaySubring (FractionRing (segre k))
       (segreElem k 0 j)) := by
     rw [hAXd]
     exact map_toSegreFrac_mem_coeffSubring k haX fun t ht ↦
       exists_toSegreFrac_mem_awaySubring_of_mem_awayX k ht j
-  have hAY (j : Fin 2) : AY ∈ coeffSubring 2 (awaySubring (FractionRing (segre k))
+  have hAY (j : Fin 2) : AY ∈ WittVector.coeffSubring 2 (awaySubring (FractionRing (segre k))
       (segreElem k 1 j)) := by
     rw [hAYd]
     exact map_toSegreFrac_mem_coeffSubring k haY fun t ht ↦
       exists_toSegreFrac_mem_awaySubring_of_mem_awayY k ht j
-  have hC (u v : Fin 2) : C' ∈ coeffSubring 2 (awaySubring (FractionRing (segre k))
+  have hC (u v : Fin 2) : C' ∈ WittVector.coeffSubring 2 (awaySubring (FractionRing (segre k))
       (segreElem k 0 u * segreElem k 1 v)) := by
     rw [hCd]
     exact map_toSegreFrac_mem_coeffSubring k hc fun t ht ↦
       exists_toSegreFrac_mem_awaySubring_of_mem_awayXY k ht u v
-  have hC' (u v : Fin 2) : C' ∈ coeffSubring 2 (awaySubring (FractionRing (segre k))
+  have hC' (u v : Fin 2) : C' ∈ WittVector.coeffSubring 2 (awaySubring (FractionRing (segre k))
       (segreElem k 1 v * segreElem k 0 u)) := mul_comm (segreElem k 0 u) _ ▸ hC u v
   let β (p q : Bool) : WittVector 2 (FractionRing (segre k)) :=
     cond p (cond q 0 C') (cond q (-C') 0)
   have hβ (p q r : Bool) : β p q + β q r = β p r := by
     cases p <;> cases q <;> cases r <;> simp [β]
   have hβ' (p : Bool) : β p p = 0 := by cases p <;> rfl
-  have hβF (p q : Bool) : frobenius (β p q) - β p q = cond p AY AX - cond q AY AX := by
+  have hβF (p q : Bool) : WittVector.frobenius (β p q) - β p q = cond p AY AX - cond q AY AX := by
     cases p <;> cases q
     · simp [β]
     · rw [show β false true = -C' from rfl, map_neg, sub_neg_eq_add, neg_add_eq_sub, ← neg_sub,
@@ -418,10 +418,10 @@ theorem exists_segre_wittVector_cocycle (hk : ∀ l : k, ∃ μ : k, μ ^ 2 + μ
   let σ : Fin 4 → Bool := ![false, false, true, true]
   refine ⟨fun i ↦ cond (σ i) AY AX, fun i j ↦ β (σ i) (σ j), fun j ↦ ?_, fun i j ↦ ?_,
     fun i j l ↦ hβ _ _ _, fun i ↦ hβ' _, fun i j ↦ hβF _ _, ?_⟩
-  · refine mem_coeffSubring_iff.1 ?_
+  · refine WittVector.mem_coeffSubring_iff.1 ?_
     fin_cases j
     exacts [hAX 0, hAX 1, hAY 0, hAY 1]
-  · refine mem_coeffSubring_iff.1 ?_
+  · refine WittVector.mem_coeffSubring_iff.1 ?_
     fin_cases i <;> fin_cases j <;> simp [σ, β, segreCover, hC, hC']
   · change (cond (σ 0) AY AX).coeff 0 = _
     rw [show cond (σ 0) AY AX = AX from rfl, hAXd, map_coeff]

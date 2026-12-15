@@ -36,7 +36,7 @@ derived completion with an adic quotient tower needs it at several different obj
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
 
 universe u
 

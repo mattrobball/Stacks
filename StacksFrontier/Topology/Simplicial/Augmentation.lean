@@ -671,9 +671,9 @@ agrees with the topological morphism induced by `a_n`. -/
 @[stacks 09W4 "part (3): composition with a component inclusion"]
 noncomputable def augmentationMorphism_comp_component (n : SimplexCategoryᵒᵖ) :
     (augmentationMorphism Y X a).inverseImage ⋙
-      (levelFunctor Y n).sheafPullbackCocontinuous (Type u)
+      (CategoryTheory.Functor.sheafPullbackCocontinuous (levelFunctor Y n) (Type u)
         (Opens.grothendieckTopology (Y.obj n))
-        (SimplicialOpen.grothendieckTopology Y) ≅
+        (SimplicialOpen.grothendieckTopology Y)) ≅
       TopCat.Sheaf.pullback (Type u) (a.app n) :=
   Functor.isoWhiskerLeft (augmentationMorphism Y X a).inverseImage
       (inverseImageIsoComponent Y n.unop.len) ≪≫

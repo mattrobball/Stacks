@@ -31,15 +31,17 @@ such maps (`AlgebraicGeometry.FormalSpace.ringOfFunctionsHomEquiv`).
   continuous ring maps `E ⟶ Γ(T, 𝒪_T)` is a sheaf on the big affine fppf site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf of types of global functions on the affine objects of the big fppf site. -/
 abbrev globalSectionsBigAffine : (BigAffineFppf B S hS)ᵒᵖ ⥤ Type u :=
@@ -61,7 +63,7 @@ variable {B S hS}
 homomorphism. -/
 noncomputable abbrev restrictFunctions {T T' : BigAffineFppf B S hS} (t : T' ⟶ T) :
     Γ((BigAffineFppf.toScheme B S hS).obj T, ⊤) →+* Γ((BigAffineFppf.toScheme B S hS).obj T', ⊤) :=
-  (Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map t).op).hom
+  (AlgebraicGeometry.Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map t).op).hom
 
 /-- The restriction map of `globalSectionsBigAffine` along `t` is `restrictFunctions t`. -/
 theorem globalSectionsBigAffine_map_apply {T T' : BigAffineFppf B S hS} (t : T' ⟶ T)
@@ -169,3 +171,4 @@ theorem isSheaf_discreteFunctions_comp_coyoneda (E : TopCommRingCat.{u + 1}) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

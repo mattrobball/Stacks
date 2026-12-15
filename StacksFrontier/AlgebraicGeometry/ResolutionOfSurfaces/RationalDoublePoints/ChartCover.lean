@@ -17,48 +17,50 @@ ideal containing `xⱼ`, and the local ring at `w` is the localization of the ch
 * `AlgebraicGeometry.exists_chart_of_isClosed`: the chart description of a closed point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
 /-- The global sections of `Spec A` form a local ring. -/
-instance isLocalRing_ΓSpec_top : IsLocalRing Γ(Spec (.of A), ⊤) :=
-  haveI : Nontrivial Γ(Spec (.of A), ⊤) :=
-    (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.injective.nontrivial
-  IsLocalRing.of_surjective' ((Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv :
-    A →+* Γ(Spec (.of A), ⊤)) (RingEquiv.surjective _)
+instance isLocalRing_ΓSpec_top : IsLocalRing Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+  haveI : Nontrivial Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.injective.nontrivial
+  IsLocalRing.of_surjective' ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv :
+    A →+* Γ(AlgebraicGeometry.Spec (.of A), ⊤)) (RingEquiv.surjective _)
 
 /-- The affine open `⊤` of `Spec(A)`. -/
-abbrev topAffineOpen : (Spec (.of A)).affineOpens := ⟨⊤, isAffineOpen_top _⟩
+abbrev topAffineOpen : (AlgebraicGeometry.Spec (.of A)).affineOpens := ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
 /-- The sections of the maximal ideal sheaf over all of `Spec(A)` are the maximal ideal of the
 global sections. -/
 theorem maximalIdealSheaf_ideal_top :
-    (maximalIdealSheaf A).ideal (topAffineOpen A) = maximalIdeal Γ(Spec (.of A), ⊤) := by
-  simp only [topAffineOpen, maximalIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal,
+    (maximalIdealSheaf A).ideal (topAffineOpen A) = maximalIdeal Γ(AlgebraicGeometry.Spec (.of A), ⊤) := by
+  simp only [topAffineOpen, maximalIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal,
     homOfLE_refl, CategoryTheory.op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id,
     Ideal.map_id]
   exact IsLocalRing.map_ringEquiv_maximalIdeal
-    (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
 
 /-- **A closed point of the blowup over the closed point, in a standard chart.** -/
-theorem exists_chart_of_isClosed (x : Fin 3 → Γ(Spec (.of A), ⊤))
-    (hspan : Ideal.span (Set.range x) = maximalIdeal Γ(Spec (.of A), ⊤))
+theorem exists_chart_of_isClosed (x : Fin 3 → Γ(AlgebraicGeometry.Spec (.of A), ⊤))
+    (hspan : Ideal.span (Set.range x) = maximalIdeal Γ(AlgebraicGeometry.Spec (.of A), ⊤))
     (w : blowUp (maximalIdealSheaf A)) (hw : IsClosed ({w} : Set (blowUp (maximalIdealSheaf A))))
     (hwo : blowUpToBase (maximalIdealSheaf A) w = closedPoint A) :
     ∃ (j : Fin 3) (hj : x j ∈ (maximalIdealSheaf A).ideal (topAffineOpen A))
-      (y : Spec (.of (blowupChartRing (maximalIdealSheaf A) (topAffineOpen A) ⟨x j, hj⟩))),
+      (y : AlgebraicGeometry.Spec (.of (blowupChartRing (maximalIdealSheaf A) (topAffineOpen A) ⟨x j, hj⟩))),
       y.asIdeal.IsMaximal ∧
-      algebraMap Γ(Spec (.of A), ⊤)
+      algebraMap Γ(AlgebraicGeometry.Spec (.of A), ⊤)
         (blowupChartRing (maximalIdealSheaf A) (topAffineOpen A) ⟨x j, hj⟩) (x j) ∈ y.asIdeal ∧
       Nonempty ((blowUp (maximalIdealSheaf A)).presheaf.stalk w ≃+*
-        (Spec (.of (blowupChartRing (maximalIdealSheaf A) (topAffineOpen A)
+        (AlgebraicGeometry.Spec (.of (blowupChartRing (maximalIdealSheaf A) (topAffineOpen A)
           ⟨x j, hj⟩))).presheaf.stalk y) := by
   have hIU := maximalIdealSheaf_ideal_top A
   have hg : ∀ i, x i ∈ (maximalIdealSheaf A).ideal (topAffineOpen A) := fun i => by
@@ -83,17 +85,17 @@ theorem exists_chart_of_isClosed (x : Fin 3 → Γ(Spec (.of A), ⊤))
       (a := ⟨x j, hg j⟩) y
     rw [hwo] at hb
     have hc := congrArg PrimeSpectrum.asIdeal hb
-    simp only [topAffineOpen, IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv] at hc
-    let ε : Γ(Spec (.of A), ⊤) ≃+* A := (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv
-    have : IsLocalHom (ε : Γ(Spec (.of A), ⊤) →+* A) := IsLocalHom.of_surjective _ ε.surjective
+    simp only [topAffineOpen, AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv] at hc
+    let ε : Γ(AlgebraicGeometry.Spec (.of A), ⊤) ≃+* A := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv
+    have : IsLocalHom (ε : Γ(AlgebraicGeometry.Spec (.of A), ⊤) →+* A) := IsLocalHom.of_surjective _ ε.surjective
     have hxj : ε (x j) ∈ (closedPoint A).asIdeal :=
-      map_nonunit (ε : Γ(Spec (.of A), ⊤) →+* A) (x j) (hspan ▸ Ideal.subset_span ⟨j, rfl⟩)
+      map_nonunit (ε : Γ(AlgebraicGeometry.Spec (.of A), ⊤) →+* A) (x j) (hspan ▸ Ideal.subset_span ⟨j, rfl⟩)
     rw [hc] at hxj
-    have hinv : (Scheme.ΓSpecIso (.of A)).inv.hom (ε (x j)) = x j := by
-      change ((Scheme.ΓSpecIso (.of A)).hom ≫ (Scheme.ΓSpecIso (.of A)).inv).hom (x j) = x j
+    have hinv : (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (ε (x j)) = x j := by
+      change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv).hom (x j) = x j
       rw [Iso.hom_inv_id]
       rfl
-    have h2 : (Scheme.ΓSpecIso (.of A)).inv.hom (ε (x j)) ∈ Ideal.comap _ y.asIdeal := hxj
+    have h2 : (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (ε (x j)) ∈ Ideal.comap _ y.asIdeal := hxj
     rwa [hinv] at h2
   · exact ⟨(asIso ((blowupChartι (maximalIdealSheaf A) (topAffineOpen A)
       ⟨x j, hg j⟩).stalkMap y)).commRingCatIsoToRingEquiv⟩
@@ -101,3 +103,4 @@ theorem exists_chart_of_isClosed (x : Fin 3 → Γ(Spec (.of A), ⊤))
 end AlgebraicGeometry
 
 end
+end Stacks

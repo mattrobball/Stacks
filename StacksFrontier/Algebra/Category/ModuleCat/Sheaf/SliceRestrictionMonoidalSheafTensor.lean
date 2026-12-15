@@ -89,25 +89,25 @@ for the structure of Tag 01CA, conjugated on both sides by the identity functor,
 monoidal between the two structures because they agree on every structural morphism. -/
 @[instance_reducible]
 def overFunctorMonoidalSheafTensor :
-    @Functor.Monoidal _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor R) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor (R.over U))
+    @Functor.Monoidal _ _ (monoidalCategorySheafTensor R) _ _
+      (monoidalCategorySheafTensor (R.over U))
       (_root_.SheafOfModules.overFunctor.{max u v}
         (Stacks.SheafOfModules.Tensor.ringSheaf R) U) :=
-  @Functor.Monoidal.instComp _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor R) _ _
+  @Functor.Monoidal.instComp _ _ (monoidalCategorySheafTensor R) _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor (R.over U)) (𝟭 _) _
-      (_root_.SheafOfModules.idMonoidalSheafTensorToStrict R)
+      (monoidalCategorySheafTensor (R.over U)) (𝟭 _) _
+      (idMonoidalSheafTensorToStrict R)
     (@Functor.Monoidal.instComp _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory (R.over U).obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf (R.over U))) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor (R.over U))
+      (monoidalCategorySheafTensor (R.over U))
       (_root_.SheafOfModules.overFunctor.{max u v}
         (Stacks.SheafOfModules.Tensor.ringSheaf R) U) (𝟭 _)
       (overFunctorStrictMonoidal R.obj (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R) U)
-      (_root_.SheafOfModules.idMonoidalStrictToSheafTensor (R.over U)))
+      (idMonoidalStrictToSheafTensor (R.over U)))
 
 end Stacks.SheafOfModules.SliceRestriction
 

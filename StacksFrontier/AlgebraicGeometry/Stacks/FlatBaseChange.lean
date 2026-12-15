@@ -61,23 +61,25 @@ Stacks 06FP takes composition stability as an explicit hypothesis.
 * [Stacks Project, Tag 06PY](https://stacks.math.columbia.edu/tag/06PY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A base change of a flat 1-morphism of algebraic stacks over `S` is flat: if `P` is a 2-fibre
 product of the cospan `(g, f)` and `f` is flat, then the projection `P.fst` is flat. -/
 @[stacks 06PY]
 theorem isFlat_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsFlat B S hS f) :
     IsFlat B S hS P.fst :=
   let : (Stack.spaceProperty B S hS
@@ -99,16 +101,16 @@ equivalence.** If the functor underlying `k : 𝒵 ⟶ 𝒳` is an equivalence o
 `AlgebraicGeometry.Stack.hasPropertyOnSomeSmoothDiagram_of_isEquivalence`. -/
 theorem isFlat_comp_of_isEquivalence {𝒵 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
     (k : 𝒵 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom))
+    (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom))
     (hf : IsFlat B S hS f) :
     IsFlat B S hS (k ≫ f) := by
   obtain ⟨F, hF, η, ε, -, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
       𝒵.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor k.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
   have he : Functor.IsEquivalence F :=
-    (CategoryTheory.Equivalence.mk F (CatFiberedInGroupoids.homFunctor k.hom) ε.symm
+    (CategoryTheory.Equivalence.mk F (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) ε.symm
       η).isEquivalence_functor
   have hiso : (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩ : 𝒳.val ⟶ 𝒵.val) ≫ k.hom ≅
       𝟙 𝒳.val :=
@@ -126,3 +128,4 @@ theorem isFlat_comp_of_isEquivalence {𝒵 𝒳 𝒴 : Stack.AlgebraicStacks.{u,
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -71,14 +71,14 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
 /-- The degree-`k` section map as an additive equivalence, when it is bijective. -/
-def degreeSectionEquiv (h : ∀ k : ℕ, Function.Bijective (degreeSection 𝒮 k)) (k : ℕ) :
-    𝒮 k ≃+ twistGlobalSections 𝒮 k :=
-  AddEquiv.ofBijective (degreeSectionHom 𝒮 k) (h k)
+def degreeSectionEquiv (h : ∀ k : ℕ, Function.Bijective (ProjectiveSpectrum.Proj.degreeSection 𝒮 k)) (k : ℕ) :
+    𝒮 k ≃+ ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k :=
+  AddEquiv.ofBijective (ProjectiveSpectrum.Proj.degreeSectionHom 𝒮 k) (h k)
 
 /-- **The assembled map out of `⨁ₙ 𝒮 n` is bijective as soon as every degreewise section map
 is.** -/
 theorem bijective_sumSectionsRingHom
-    (h : ∀ k : ℕ, Function.Bijective (degreeSection 𝒮 k)) : letI := gradedRing 𝒮
+    (h : ∀ k : ℕ, Function.Bijective (ProjectiveSpectrum.Proj.degreeSection 𝒮 k)) : letI := gradedRing 𝒮
     Function.Bijective (sumSectionsRingHom 𝒮) := by
   let := gradedRing 𝒮
   have key : (sumSectionsRingHom 𝒮).toAddMonoidHom
@@ -93,33 +93,33 @@ theorem bijective_sumSectionsRingHom
     rfl
   have hfun : (sumSectionsRingHom 𝒮 : (⨁ n : ℕ, 𝒮 n) → _)
       = (DFinsupp.mapRange.addEquiv (degreeSectionEquiv 𝒮 h) : (⨁ n : ℕ, 𝒮 n) → _) :=
-    congrArg (fun f : (⨁ n : ℕ, 𝒮 n) →+ (⨁ n : ℕ, twistGlobalSections 𝒮 n) => (f : _ → _)) key
+    congrArg (fun f : (⨁ n : ℕ, 𝒮 n) →+ (⨁ n : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) => (f : _ → _)) key
   rw [hfun]
   exact (DFinsupp.mapRange.addEquiv (degreeSectionEquiv 𝒮 h)).bijective
 
 /-- **The canonical ring map `S → ⨁ₙ Γ(Proj(S), 𝒪(n))` of [Stacks, Tag 01MP] is bijective as
 soon as every degreewise section map is.** -/
 theorem bijective_sectionsRingHom
-    (h : ∀ k : ℕ, Function.Bijective (degreeSection 𝒮 k)) : letI := gradedRing 𝒮
+    (h : ∀ k : ℕ, Function.Bijective (ProjectiveSpectrum.Proj.degreeSection 𝒮 k)) : letI := gradedRing 𝒮
     Function.Bijective (sectionsRingHom 𝒮) := by
   let := gradedRing 𝒮
-  have hcomp : (sectionsRingHom 𝒮 : S → (⨁ n : ℕ, twistGlobalSections 𝒮 n))
+  have hcomp : (sectionsRingHom 𝒮 : S → (⨁ n : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n))
       = (sumSectionsRingHom 𝒮) ∘ (DirectSum.decomposeRingEquiv 𝒮) := rfl
   rw [hcomp]
   exact (bijective_sumSectionsRingHom 𝒮 h).comp (DirectSum.decomposeRingEquiv 𝒮).bijective
 
 /-- **The canonical map of [Stacks, Tag 01MP] as an isomorphism of graded rings**, when every
 degreewise section map is bijective. -/
-def sectionsRingEquiv (h : ∀ k : ℕ, Function.Bijective (degreeSection 𝒮 k)) :
+def sectionsRingEquiv (h : ∀ k : ℕ, Function.Bijective (ProjectiveSpectrum.Proj.degreeSection 𝒮 k)) :
     letI := gradedRing 𝒮
-    S ≃+* (⨁ n : ℕ, twistGlobalSections 𝒮 n) :=
+    S ≃+* (⨁ n : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) :=
   letI := gradedRing 𝒮
   RingEquiv.ofBijective (sectionsRingHom 𝒮) (bijective_sectionsRingHom 𝒮 h)
 
 /-- The isomorphism is the canonical map. -/
-theorem coe_sectionsRingEquiv (h : ∀ k : ℕ, Function.Bijective (degreeSection 𝒮 k)) :
+theorem coe_sectionsRingEquiv (h : ∀ k : ℕ, Function.Bijective (ProjectiveSpectrum.Proj.degreeSection 𝒮 k)) :
     letI := gradedRing 𝒮
-    (sectionsRingEquiv 𝒮 h : S → (⨁ n : ℕ, twistGlobalSections 𝒮 n)) = sectionsRingHom 𝒮 := rfl
+    (sectionsRingEquiv 𝒮 h : S → (⨁ n : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)) = sectionsRingHom 𝒮 := rfl
 
 end Stacks.AlgebraicGeometry.ProjTwistSectionRing
 

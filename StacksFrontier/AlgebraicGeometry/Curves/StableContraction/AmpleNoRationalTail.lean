@@ -43,25 +43,27 @@ degree.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section of some `L^{⊗ n}`, `n ≥ 1`, pulls back to a nonzero section of `g^*(L^{⊗ n})`, so
 `n · deg(g^*L)` is nonnegative, and positive if `g` is affine unless the curve is affine. -/
 private theorem exists_pos_mul_degree_pullback (k : Type u) [Field k]
-    {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] [IsIntegral C]
+    {C Y : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral C]
     (hdim : topologicalKrullDim C ≤ 1) (g : C ⟶ Y) (L : Y.Modules)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     [SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-        ((Scheme.Modules.pullback g).obj L)]
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L)]
     (hL : Scheme.Modules.IsAmple Y L) :
     ∃ n : ℕ, 0 < n ∧ 0 ≤ (n : ℤ) * invertibleCurveDegree k f hdim
-        ((Scheme.Modules.pullback g).obj L) ∧
-      (IsAffineHom g → IsAffine C ∨
-        0 < (n : ℤ) * invertibleCurveDegree k f hdim ((Scheme.Modules.pullback g).obj L)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) ∧
+      (AlgebraicGeometry.IsAffineHom g → AlgebraicGeometry.IsAffine C ∨
+        0 < (n : ℤ) * invertibleCurveDegree k f hdim ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L)) := by
   obtain ⟨x⟩ : Nonempty C := inferInstance
   obtain ⟨n, hn, s, hgx, haff⟩ := hL.exists_affine_nonvanishingLocus (g x)
   let Ln :=
@@ -70,60 +72,60 @@ private theorem exists_pos_mul_degree_pullback (k : Type u) [Field k]
       (structureSheafRing Y.toRingedSpace).property Ln :=
     Scheme.Modules.isInvertible_tensorPower Y L n
   let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-      ((Scheme.Modules.pullback g).obj Ln) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj Ln) :=
     Stacks.Modules.isInvertible_pullback g _
   have hx : x ∈ g ⁻¹ᵁ Stacks.SheafOfModules.nonvanishingOpen (X := Y.toRingedSpace) Ln s := hgx
-  have haffC : IsAffineHom g → IsAffineOpen
+  have haffC : AlgebraicGeometry.IsAffineHom g → AlgebraicGeometry.IsAffineOpen
       (g ⁻¹ᵁ Stacks.SheafOfModules.nonvanishingOpen (X := Y.toRingedSpace) Ln s) :=
     fun _ => haff.preimage g
   rw [Stacks.SheafOfModules.preimage_nonvanishingOpen g Ln s] at hx haffC
   have hne := eval_top_ne_zero_of_mem_nonvanishingLocus _ _ hx
   have : Stacks.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property
-      ((Scheme.Modules.pullback g).obj Ln) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj Ln) :=
     Stacks.ProjectionFormula.isInvertible_schemeModulesPullback g Ln
   have hdeg := invertibleCurveDegree_pullback_tensorPower g f hdim L n
   refine ⟨n, hn, ?_, fun hg => ?_⟩
   · rw [← hdeg]
     exact invertibleCurveDegree_nonneg_of_eval_top_ne_zero k f hdim
-      ((Scheme.Modules.pullback g).obj Ln) _ hne
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj Ln) _ hne
   · by_cases hzero : ∃ y : C, y ∉ Stacks.SheafOfModules.nonvanishingLocus (X := C.toRingedSpace)
-        ((Scheme.Modules.pullback g).obj Ln)
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj Ln)
         (Stacks.SheafOfModules.modulePullbackSection g.toLRSHom Ln s)
     · rw [← hdeg]
       exact Or.inr (invertibleCurveDegree_pos_of_eval_top_ne_zero k f hdim
-        ((Scheme.Modules.pullback g).obj Ln) _ hne hzero)
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj Ln) _ hne hzero)
     · push Not at hzero
-      have htop : IsAffineOpen (⊤ : C.Opens) := by
+      have htop : AlgebraicGeometry.IsAffineOpen (⊤ : C.Opens) := by
         convert haffC hg using 1
         ext y
         exact ⟨fun _ => hzero y, fun _ => trivial⟩
-      have : IsAffine (⊤ : C.Opens).toScheme := htop
-      exact Or.inl (IsAffine.of_isIso C.topIso.inv)
+      have : AlgebraicGeometry.IsAffine (⊤ : C.Opens).toScheme := htop
+      exact Or.inl (AlgebraicGeometry.IsAffine.of_isIso C.topIso.inv)
 
 /-- **The pullback of an ample invertible module to a proper integral curve has nonnegative
 degree**: a section of some `L^{⊗ n}`, `n ≥ 1`, not vanishing at the image of a point pulls back
 to a nonzero section of `g^*(L^{⊗ n})` ([Stacks, Tag 0H78]), whose degree `n · deg(g^*L)` is then
 nonnegative ([Stacks, Tag 0B40]). -/
 theorem invertibleCurveDegree_pullback_nonneg_of_isAmple (k : Type u) [Field k]
-    {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] [IsIntegral C]
+    {C Y : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral C]
     (hdim : topologicalKrullDim C ≤ 1) (g : C ⟶ Y) (L : Y.Modules)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple Y L) :
     letI : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-        ((Scheme.Modules.pullback g).obj L) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) :=
       Stacks.Modules.isInvertible_pullback g _
-    0 ≤ invertibleCurveDegree k f hdim ((Scheme.Modules.pullback g).obj L) := by
+    0 ≤ invertibleCurveDegree k f hdim ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) := by
   let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-      ((Scheme.Modules.pullback g).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) :=
     Stacks.Modules.isInvertible_pullback g _
   obtain ⟨n, hn, h0, -⟩ := exists_pos_mul_degree_pullback k f hdim g L hL
   exact nonneg_of_mul_nonneg_right h0 (by exact_mod_cast hn)
 
 /-- **An affine scheme proper over a field has dimension zero**: its ring of global functions is
 finite-dimensional over the field ([Stacks, Tag 02O6]), hence Artinian. -/
-theorem topologicalKrullDim_le_zero_of_isAffine (k : Type u) [Field k] {C : Scheme.{u}}
-    (f : C ⟶ Spec (.of k)) [IsProper f] [IsAffine C] : topologicalKrullDim C ≤ 0 := by
-  let : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+theorem topologicalKrullDim_le_zero_of_isAffine (k : Type u) [Field k] {C : AlgebraicGeometry.Scheme.{u}}
+    (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsAffine C] : topologicalKrullDim C ≤ 0 := by
+  let : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have := forall_finiteDimensional_cohomologyOverField_unit k f 0
   have : FiniteDimensional k Γ(C, ⊤) :=
     Module.Finite.equiv (cohomologyOverFieldZeroIsoSections k f
@@ -140,16 +142,16 @@ and meeting the image pulls back to a nonzero section whose nonvanishing locus `
 affine, hence not all of the curve, which is proper of dimension one; so the section vanishes
 somewhere and `n · deg(g^*L) > 0` ([Stacks, Tag 0B40]). -/
 theorem invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom (k : Type u) [Field k]
-    {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] [IsIntegral C]
-    (hdim : topologicalKrullDim C = 1) (g : C ⟶ Y) [IsAffineHom g] (L : Y.Modules)
+    {C Y : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral C]
+    (hdim : topologicalKrullDim C = 1) (g : C ⟶ Y) [AlgebraicGeometry.IsAffineHom g] (L : Y.Modules)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple Y L) :
     letI : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-        ((Scheme.Modules.pullback g).obj L) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) :=
       Stacks.Modules.isInvertible_pullback g _
-    0 < invertibleCurveDegree k f hdim.le ((Scheme.Modules.pullback g).obj L) := by
+    0 < invertibleCurveDegree k f hdim.le ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) := by
   let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-      ((Scheme.Modules.pullback g).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) :=
     Stacks.Modules.isInvertible_pullback g _
   obtain ⟨n, hn, -, h0⟩ := exists_pos_mul_degree_pullback k f hdim.le g L hL
   rcases h0 inferInstance with hC | h0
@@ -165,48 +167,48 @@ then `deg(ω_X|_C) = -[Γ(C, 𝒪_C) : k] < 0` by the exact sequence
 `0 ⟶ ω_C ⟶ ω_X|_C ⟶ 𝒪_{C ∩ X'} ⟶ 0` of [Stacks, Tag 0E34] (the computation of
 [Stacks, Tag 0E63]), while `deg(ω_X|_C) > 0` since `ω_X` is ample and `C ⟶ X` is affine. -/
 theorem not_isRationalTail_of_isAmple_dualizingSheafOverField (k : Type u) [Field k]
-    (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)] [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X = 1)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))]
-    (hL : Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
-    (C : X.IdealSheafData) [IsIntegral C.subscheme]
+      (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))]
+    (hL : Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
+    (C : X.IdealSheafData) [AlgebraicGeometry.IsIntegral C.subscheme]
     (hωC : letI : Field Γ(C.subscheme, ⊤) :=
-        (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-      haveI : IsProper C.subscheme.toSpecΓ :=
+        (AlgebraicGeometry.isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))).toField
+      haveI : AlgebraicGeometry.IsProper C.subscheme.toSpecΓ :=
         Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ
-          (C.subschemeι ≫ (X ↘ Spec (.of k)))
+          (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
       SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField C.subscheme.toSpecΓ)) :
     ¬ IsRationalTail k X C := by
   intro hC
-  let fC := C.subschemeι ≫ (X ↘ Spec (.of k))
+  let fC := C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))
   have hCdim : topologicalKrullDim C.subscheme = 1 :=
     Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalTail k X hdim C hC
   have hXeq : TopologicalSpace.Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
+    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim
   have hCeq : TopologicalSpace.Equidimensional C.subscheme :=
     TopologicalSpace.Equidimensional.of_preirreducibleSpace C.subscheme
   obtain ⟨a, b, w, hS⟩ := (Stacks.Curves.dualizingSheafOverField_closedSubcurve_of_isInvertible
-    (X ↘ Spec (.of k)) hXeq hdim C hCeq hCdim).2.2.2.2.2.2.2.2.1
+    (X ↘ AlgebraicGeometry.Spec (.of k)) hXeq hdim C hCeq hCdim).2.2.2.2.2.2.2.2.1
   let : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback C.subschemeι).obj
-        (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+        (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) :=
     Stacks.Modules.isInvertible_pullback C.subschemeι _
-  let : Field Γ(C.subscheme, ⊤) := (isField_of_universallyClosed k fC).toField
-  let : Algebra k Γ(C.subscheme, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ fC.appTop).hom.toAlgebra
-  have : IsProper C.subscheme.toSpecΓ :=
+  let : Field Γ(C.subscheme, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k fC).toField
+  let : Algebra k Γ(C.subscheme, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ fC.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsProper C.subscheme.toSpecΓ :=
     Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ fC
   have := hωC
-  have : IsIso ((Scheme.ΓSpecIso (.of Γ(C.subscheme, ⊤))).inv ≫
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(C.subscheme, ⊤))).inv ≫
       C.subscheme.toSpecΓ.appTop) := by
-    rw [Scheme.toSpecΓ_appTop]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     infer_instance
-  have hf : C.subscheme.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (algebraMap k Γ(C.subscheme, ⊤))) =
+  have hf : C.subscheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(C.subscheme, ⊤))) =
       fC := by
-    change C.subscheme.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ fC.appTop) = fC
-    rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality]
+    change C.subscheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ fC.appTop) = fC
+    rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     simp
   have hneg := invertibleCurveDegree_eq_neg_of_isRationalTail hdim hC Γ(C.subscheme, ⊤)
     C.subscheme.toSpecΓ hf hS (Iso.refl _) (Iso.refl _)
@@ -217,3 +219,4 @@ theorem not_isRationalTail_of_isAmple_dualizingSheafOverField (k : Type u) [Fiel
   omega
 
 end AlgebraicGeometry
+end Stacks

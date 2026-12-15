@@ -45,15 +45,17 @@ presentation of `U' ⟶ V'` (`Rig.isRigEtale_ringEquiv_comp_comp`).
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AN8 for a Noetherian adic ring.** An affine formal algebraic space `U'` with a
 representable étale morphism to an affine formal algebraic space presented by a Noetherian adic
@@ -200,7 +202,7 @@ def ContinuousHom.ofComp {A C' C : Type u} [CommRing A] [TopologicalSpace A]
     have hJK : J.val ≤ Ideal.comap d.toRingHom K.val := by
       rw [← hcomp, ← Ideal.comap_comap]
       exact hJ.trans (Ideal.comap_mono h)
-    rw [← c.overS J J' hJ, ← d.overS J K hJK, ← Category.assoc, ← Spec.map_comp,
+    rw [← c.overS J J' hJ, ← d.overS J K hJK, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
       ← CommRingCat.ofHom_comp]
     congr 3
     refine Ideal.Quotient.ringHom_ext (RingHom.ext fun a ↦ ?_)
@@ -225,7 +227,7 @@ theorem faithfullyFlat_pi_of_isLocallySurjective {σ : Type u} [Finite σ]
     (hp : ∀ s, (ε s).hom ≫ formalSpectrumMap hR.isWeaklyAdmissible (c s) = p s ≫ eU.hom)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc p)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc p)) :
     Module.FaithfullyFlat R (∀ s, R' s) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have hRw := hR.isWeaklyAdmissible
@@ -250,13 +252,13 @@ theorem faithfullyFlat_pi_of_isLocallySurjective {σ : Type u} [Finite σ]
       (Φ : CompletionOver f →+* _))
     ((continuous_apply s).comp (CompletionOver.continuous_piRingEquiv _)) (hπ s)
   have hQw := TopologicalRing.completionOver_isWeaklyAdmissible f hRw
-  have hfac : Sigma.desc (fun s ↦ (ε s).hom ≫ formalSpectrumMap hQw (π s)) ≫
-      formalSpectrumMap hRw cQ = Sigma.desc p ≫ eU.hom := by
+  have hfac : Limits.Sigma.desc (fun s ↦ (ε s).hom ≫ formalSpectrumMap hQw (π s)) ≫
+      formalSpectrumMap hRw cQ = Limits.Sigma.desc p ≫ eU.hom := by
     refine Sigma.hom_ext _ _ fun s ↦ ?_
     rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc_assoc, Category.assoc, ← hp s,
       formalSpectrumMap_comp hRw hQw cQ (π s) (c s) (hπ s).symm]
   have hsurj : Sheaf.IsLocallySurjective (formalSpectrumMap hRw cQ) := by
-    have : Sheaf.IsLocallySurjective (Sigma.desc p ≫ eU.hom) := inferInstance
+    have : Sheaf.IsLocallySurjective (Limits.Sigma.desc p ≫ eU.hom) := inferInstance
     exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac _ (congrArg (fun k ↦ k.hom) hfac)
   have hff := ((etaleFormalSpectrumMap_surjective_tfae B S hS f (by rw [hfa]; infer_instance)
     hRw E Q cQ hcQ).out 1 2).mp (isSurjective_of_isLocallySurjective B S hS hsurj)
@@ -278,7 +280,7 @@ theorem hasPropertyOnAffineChartMap_of_finite_cover {U V : FppfSheaf B S hS} (τ
     (hp : ∀ s, IsRepresentableEtale B S hS (p s))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc p))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc p))
     (hP : ∀ s, HasPropertyOnAffineChartMap B S hS TopologicalRing.IsNoetherianAdic
       TopologicalRing.IsRigEtaleHom (p s ≫ τ)) :
     HasPropertyOnAffineChartMap B S hS TopologicalRing.IsNoetherianAdic
@@ -315,3 +317,4 @@ theorem hasPropertyOnAffineChartMap_of_finite_cover {U V : FppfSheaf B S hS} (τ
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

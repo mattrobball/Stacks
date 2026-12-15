@@ -30,14 +30,16 @@ in `ℱ`; that is, `Lπ_!(ℱ) = ℱ(P_•, ε)` in `D(B)`.
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.ChaoticSite.ModuleValued
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Bounded
 
@@ -102,3 +104,4 @@ def standardResolutionModuleLeftDerivedLowerShriekNatIso (n : ℕ) :
 end CommAlgCat
 
 end
+end Stacks

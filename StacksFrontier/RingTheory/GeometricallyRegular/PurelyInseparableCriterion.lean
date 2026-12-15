@@ -18,6 +18,7 @@ public import StacksFrontier.RingTheory.RegularRing.GlobalDimension
 import StacksCore.Tactic.EgaSgaAttribute
 import StacksFrontier.RingTheory.Cotangent.H1BaseChange
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -51,8 +52,8 @@ corresponding localized polynomial ring, with regular closed fibre.
 
 section
 
-open scoped TensorProduct
-open Algebra KaehlerDifferential TensorProduct
+open scoped _root_.TensorProduct
+open _root_.Algebra _root_.KaehlerDifferential _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u v w
 
@@ -314,7 +315,7 @@ private noncomputable def h1CotangentResidueFieldEquiv
     (Ideal.Cotangent.equivOfEq _ _ (IsLocalRing.ker_residue (R := A)))).extendScalarsOfSurjective
       IsLocalRing.residue_surjective
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- The first cotangent homology `H₁(L_{κ/A})` of the residue field `κ` of a Noetherian local
 ring `A` is finite-dimensional over `κ`. -/
 lemma finite_h1Cotangent_residueField
@@ -322,7 +323,7 @@ lemma finite_h1Cotangent_residueField
     Module.Finite (ResidueField A) (Algebra.H1Cotangent A (ResidueField A)) :=
   Module.Finite.equiv (h1CotangentResidueFieldEquiv A).symm
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma finrank_h1Cotangent_residueField
     (A : Type*) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
     Module.finrank (ResidueField A) (Algebra.H1Cotangent A (ResidueField A)) =
@@ -354,7 +355,7 @@ private lemma h1Cotangent_delta_naturality_base
   simp only [H1Cotangent.δ, Q, Generators.H1Cotangent.δ_eq_δAux]
   exact haux y.val
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma spanFinrank_tensorProduct_le_of_injective_h1Cotangent_map
     (k A L : Type*) [Field k] [CommRing A] [Algebra k A]
     [IsNoetherianRing A] [IsLocalRing A] [Field L] [Algebra k L]
@@ -583,7 +584,7 @@ private lemma injective_of_exact_of_finrank_eq
   rw [he.linearMap_ker_eq] at hd
   omega
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma injective_delta_baseChange_of_regular_tensorProduct
     (R k A L : Type*) [Field R] [PerfectField R] [Field k] [CommRing A] [Field L]
     [Algebra R k] [Algebra R A] [Algebra k A] [IsScalarTower R k A]
@@ -684,7 +685,7 @@ private lemma injective_delta_baseChange_of_regular_tensorProduct
   change Module.finrank L (H1Cotangent k L) = Module.finrank T (T ⊗[B] H1Cotangent A B) at hHrank
   omega
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma eq_zero_of_mapBaseChange_eq_zero_of_regular_tensorProduct
     (R k A L : Type*) [Field R] [PerfectField R] [Field k] [CommRing A] [Field L]
     [Algebra R k] [Algebra R A] [Algebra k A] [IsScalarTower R k A]
@@ -789,7 +790,7 @@ private lemma isPurelyInseparable_of_first_root_extension
 set_option maxHeartbeats 1500000 in
 -- The proof builds a tower of tensor-product base changes over the residue field of `A ⊗[k] L`,
 -- whose elaboration exceeds the default heartbeat budget.
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma injective_mapBaseChange_of_first_root_baseChange
     (p : ℕ) [Fact p.Prime] (k : Type u) (A : Type v)
     [Field k] [CharP k p] [CommRing A] [Algebra k A] [IsLocalRing A]
@@ -932,8 +933,8 @@ end
 
 section
 
-open IsLocalRing Module Submodule
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.Module _root_.Submodule
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -1298,3 +1299,4 @@ public theorem flat_localization_and_regular_quotient_of_basis_kaehlerDifferenti
 end
 
 end
+end Stacks

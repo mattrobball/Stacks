@@ -31,7 +31,7 @@ gluing of `Stacks.NilpotentThickeningLift.exists_sections_nonvanishingOpen_eq` t
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

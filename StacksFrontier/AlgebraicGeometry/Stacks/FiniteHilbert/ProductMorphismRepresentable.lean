@@ -109,19 +109,21 @@ proof of Stacks 05YJ.
 * [Stacks Project, Tag 05YJ](https://stacks.math.columbia.edu/tag/05YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v₂ u₂ a₁ b₁
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   finiteHilbertCategory absoluteHilbertCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -137,7 +139,7 @@ theorem isRepresentableByAlgebraicSpaces_of_universalFamilies_product
     {𝒵 : BasedCategory.{a₁, b₁} (BigFppfOver B S hS)}
     (g : 𝒵 ⥤ᵇ absoluteHilbertTargetProduct
       (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴))
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (hfam : FibresOverObjUniversalFamiliesAlgebraic
       isFiberedInGroupoids_absoluteHilbertTargetProductProjection g) :
     IsRepresentableByAlgebraicSpaces B S hS g :=
@@ -166,14 +168,14 @@ theorem exists_isAlgebraicSpace_restrictionOfScalars_isomPresheaf
         (I : (BigFppfOver B P.Z.left.obj P.Z.left.property)ᵒᵖ ⥤ Type u),
         IsAlgebraicSpace B P.Z.left.obj P.Z.left.property I ∧
         Nonempty (I ⋙ uliftFunctor.{v₂, u} ≅
-          ((Over.iteratedSliceBackward P.Z).op ⋙ 𝒴.toBasedCategory.p.isomPresheaf
+          ((Over.iteratedSliceBackward P.Z).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒴.toBasedCategory.p
               (Functor.Fiber.mk hyZ)
-              (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))) ⋙
+              (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P)))) ⋙
             uliftFunctor.{u, v₂}) ∧
         IsAlgebraicSpace B P.U.left.obj P.U.left.property
           (Space.sectionSpace B P.U.left.obj P.U.left.property (Over.mk P.q.left)
-            ((OverShriek.relocalizePresheafFunctor P.q.left).obj I)
-            (OverShriek.relocalizeToYoneda P.q.left I)) := by
+            ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj I)
+            (CategoryTheory.OverShriek.relocalizeToYoneda P.q.left I)) := by
   obtain ⟨yZ, φ, hφ⟩ :=
     𝒴.isStackInGroupoids.isFiberedInGroupoids.exists_lift P.q y hy
   have hyZ := IsHomLift.domain_eq 𝒴.toBasedCategory.p P.q φ
@@ -208,3 +210,4 @@ theorem isRepresentableByAlgebraicSpacesForgetToProduct_of_fibres
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

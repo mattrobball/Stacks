@@ -61,9 +61,10 @@ isomorphic but not equal, and the fibre of a functor is indexed by equality of o
 * [Stacks Project, Tag 06JC](https://stacks.math.columbia.edu/tag/06JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -123,3 +124,4 @@ theorem isDeformationCategory_schemeMorphismDeformationCategory
 end Deformation.Examples
 
 end
+end Stacks

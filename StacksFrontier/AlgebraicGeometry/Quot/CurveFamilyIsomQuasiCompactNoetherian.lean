@@ -41,11 +41,13 @@ This is the step of the proof of Stacks 0DSQ that brings the quasi-compactness o
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,7 +64,7 @@ schemes over it, `Isom(F', G')` is quasi-compact over the base (`hproj`). Then `
 is quasi-compact. -/
 theorem isQuasiCompact_isomFunctorProjection_of_projectiveCharts
     (hproj : ∀ (F' G' : CurveFamily B hZ) (hb' : G'.base = F'.base),
-      IsAffine ((𝒯).obj F'.base) → IsNoetherian ((𝒯).obj F'.base) →
+      AlgebraicGeometry.IsAffine ((𝒯).obj F'.base) → AlgebraicGeometry.IsNoetherian ((𝒯).obj F'.base) →
       ∀ (Z₁ Z₂ : BigFppfOver B integerBase hZ) (q₁ : Z₁ ⟶ F'.base) (q₂ : Z₂ ⟶ F'.base),
         ∀ (e₁ : F'.total.obj ≅ yoneda.obj Z₁) (e₂ : G'.total.obj ≅ yoneda.obj Z₂),
         F'.toBase.hom = e₁.hom ≫ yoneda.map q₁ →
@@ -71,7 +73,7 @@ theorem isQuasiCompact_isomFunctorProjection_of_projectiveCharts
         Space.IsQuasiCompact B integerBase hZ
           (isomFunctorProjection F' G' (G'.toBase.hom ≫ yoneda.map (eqToHom hb'))))
     (F G : CurveFamily B hZ) (hb : G.base = F.base)
-    (haff : IsAffine ((𝒯).obj F.base)) (hnoeth : IsNoetherian ((𝒯).obj F.base)) :
+    (haff : AlgebraicGeometry.IsAffine ((𝒯).obj F.base)) (hnoeth : AlgebraicGeometry.IsNoetherian ((𝒯).obj F.base)) :
     Space.IsQuasiCompact B integerBase hZ
       (isomFunctorProjection F G (G.toBase.hom ≫ yoneda.map (eqToHom hb))) := by
   classical
@@ -94,15 +96,15 @@ theorem isQuasiCompact_isomFunctorProjection_of_projectiveCharts
     exact ((𝒯).map (φ s)).isOpenMap.isOpen_range
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun s => Set.range ((𝒯).map (φ s)))
     hopen (fun s _ => Set.mem_iUnion.2 ⟨s, u s, hu s⟩)
-  have hFiqc : ∀ s, Space.IsQuasiCompactSpace B integerBase hZ (pullback f (yoneda.map (φ s))) := by
+  have hFiqc : ∀ s, Space.IsQuasiCompactSpace B integerBase hZ (Limits.pullback f (yoneda.map (φ s))) := by
     intro s
     have := hU s
     have := hφ s
-    have : IsLocallyNoetherian ((𝒯).obj (U s)) :=
-      LocallyOfFiniteType.isLocallyNoetherian ((𝒯).map (φ s))
+    have : AlgebraicGeometry.IsLocallyNoetherian ((𝒯).obj (U s)) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((𝒯).map (φ s))
     obtain ⟨Z₁, p₁, q₁, sq₁, hq₁⟩ := hch s true
     obtain ⟨Z₂, p₂, q₂, sq₂, hq₂⟩ := hch s false
-    have hUn : IsNoetherian ((𝒯).obj (U s)) := { }
+    have hUn : AlgebraicGeometry.IsNoetherian ((𝒯).obj (U s)) := { }
     have sq₁' : IsPullback p₁ (schemeSpaceMap q₁) F.toBase (schemeSpaceMap (φ s)) := by
       simpa [X, hX] using sq₁
     have sq₂' : IsPullback p₂ (schemeSpaceMap q₂) G.toBase
@@ -125,7 +127,7 @@ theorem isQuasiCompact_isomFunctorProjection_of_projectiveCharts
         (isAlgebraicSpace_yoneda B integerBase hZ (U s))
         (Space.isQuasiCompactSpace_yoneda_of_isAffine B integerBase hZ (U s) (hU s)) hqc')
   have hsurj : Space.IsJointlySurjective B integerBase hZ
-      (fun j : t => pullback f (yoneda.map (φ j))) (fun j => pullback.fst f _) := by
+      (fun j : t => Limits.pullback f (yoneda.map (φ j))) (fun j => pullback.fst f _) := by
     rw [Space.isJointlySurjective_iff]
     intro z
     obtain ⟨j, y, hy⟩ := Space.exists_pointsMap_yonedaMap_eq_of_jointly_surjective B integerBase
@@ -148,3 +150,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

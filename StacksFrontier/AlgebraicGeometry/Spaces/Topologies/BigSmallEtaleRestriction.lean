@@ -70,15 +70,17 @@ The morphism `f` is not required to be étale; only objects of the big étale si
 * [Stacks Project, Tag 0DG8](https://stacks.math.columbia.edu/tag/0DG8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-! ### Restriction along the inclusion functors -/
 
@@ -250,3 +252,4 @@ theorem isKInjective_bigToSmallEtaleRestriction (X : T.Spaces)
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

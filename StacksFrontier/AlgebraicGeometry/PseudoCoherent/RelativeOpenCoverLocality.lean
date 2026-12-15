@@ -39,10 +39,11 @@ in the definition of relative pseudo-coherence.
 * [The Stacks Project, Lemma 36.61.5 (09UJ)](https://stacks.math.columbia.edu/tag/09UJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,8 +52,9 @@ namespace AlgebraicGeometry
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
 
 /-- **Relative `m`-pseudo-coherence is local on the source.** If every point of `X` has an open
 neighbourhood `U` on which the restriction of `E` is relatively `m`-pseudo-coherent for the
@@ -60,37 +62,37 @@ composite `U ⟶ X ⟶ S`, then `E` is relatively `m`-pseudo-coherent for `f`. -
 public theorem isPseudoCoherentFrom_of_forall_exists_opens (E : DerivedCategory X.Modules)
     (m : ℤ)
     (h : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧
-      (U.ι ≫ f).IsPseudoCoherentFrom
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) m) :
-    f.IsPseudoCoherentFrom E m := by
+      (IsPseudoCoherentFrom (U.ι ≫ f)
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) m)) :
+    (IsPseudoCoherentFrom f E m) := by
   refine isPseudoCoherentFrom_of_forall_affinePair f E m fun W V hWV => ?_
   refine isPseudoCoherentFromOnAffinePair_of_forall_mem_basicOpen f W V hWV fun x => ?_
   obtain ⟨U, hxU, hU⟩ := h x.val
   obtain ⟨r, hrle, hxr⟩ := W.property.exists_basicOpen_le (V := (W.val : X.Opens) ⊓
       U) ⟨x.val, x.property, hxU⟩ x.property
   have hrU : X.basicOpen r ≤ U := fun _ hz => (hrle hz).2
-  have hrW : X.basicOpen r ≤ (W.val : X.Opens) := Scheme.basicOpen_le X r
+  have hrW : X.basicOpen r ≤ (W.val : X.Opens) := AlgebraicGeometry.Scheme.basicOpen_le X r
   have hrV : X.basicOpen r ≤ f ⁻¹ᵁ V.val := hrW.trans hWV
   refine ⟨r, hxr, hrV, ?_⟩
   -- the affine open `ι_U⁻¹(X_r)` of `U`
-  have hraff : IsAffineOpen (X.basicOpen r) := W.property.basicOpen r
-  have : IsAffine (X.basicOpen r) := hraff
-  have hpreaff : IsAffineOpen (U.ι ⁻¹ᵁ X.basicOpen r) :=
-    IsAffine.of_isIso (Scheme.Opens.isoOfLE hrU).hom
+  have hraff : AlgebraicGeometry.IsAffineOpen (X.basicOpen r) := W.property.basicOpen r
+  have : AlgebraicGeometry.IsAffine (X.basicOpen r) := hraff
+  have hpreaff : AlgebraicGeometry.IsAffineOpen (U.ι ⁻¹ᵁ X.basicOpen r) :=
+    AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.Scheme.Opens.isoOfLE hrU).hom
   have hpreV : U.ι ⁻¹ᵁ X.basicOpen r ≤ (U.ι ≫ f) ⁻¹ᵁ V.val := fun z hz => hrV hz
   obtain ⟨n, i, hi, hio, hpc⟩ :=
     isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom (U.ι ≫ f) hU
       ⟨U.ι ⁻¹ᵁ X.basicOpen r, hpreaff⟩ V hpreV
   have := hi
-  have hVaff : IsAffine (V.val : Scheme.{u}) := V.property
-  refine ⟨n, (Scheme.Opens.isoOfLE hrU).inv ≫ i, inferInstance, ?_,
+  have hVaff : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+  refine ⟨n, (AlgebraicGeometry.Scheme.Opens.isoOfLE hrU).inv ≫ i, inferInstance, ?_,
     (Scheme.Modules.isPseudoCoherentFromAfterPushforward_isoOfLE_iff hrU
-      ((Scheme.Opens.isoOfLE hrU).inv ≫ i) E m).mp ?_⟩
-  · have key : (Scheme.Opens.isoOfLE hrU).inv ≫ (U.ι ⁻¹ᵁ X.basicOpen r).ι ≫ U.ι =
+      ((AlgebraicGeometry.Scheme.Opens.isoOfLE hrU).inv ≫ i) E m).mp ?_⟩
+  · have key : (AlgebraicGeometry.Scheme.Opens.isoOfLE hrU).inv ≫ (U.ι ⁻¹ᵁ X.basicOpen r).ι ≫ U.ι =
         (X.basicOpen r).ι := by
-      rw [← Scheme.Opens.isoOfLE_hom_ι hrU, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
-    rw [← cancel_mono V.val.ι, Category.assoc, Category.assoc, Scheme.Hom.resLE_comp_ι,
-      ← Category.assoc i, hio, Scheme.Hom.resLE_comp_ι]
+      rw [← AlgebraicGeometry.Scheme.Opens.isoOfLE_hom_ι hrU, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
+    rw [← cancel_mono V.val.ι, Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι,
+      ← Category.assoc i, hio, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
     exact (reassoc_of% key) f
   · rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
     exact hpc
@@ -100,9 +102,9 @@ neighbourhood `U` on which the restriction of `E` is pseudo-coherent relative to
 composite `U ⟶ X ⟶ S`, then `E` is pseudo-coherent relative to `S`. -/
 public theorem isPseudoCoherent_of_forall_exists_opens (E : DerivedCategory X.Modules)
     (h : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧
-      (U.ι ≫ f).IsPseudoCoherent
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E)) :
-    f.IsPseudoCoherent E := fun m =>
+      (IsPseudoCoherent (U.ι ≫ f)
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E))) :
+    (IsPseudoCoherent f E) := fun m =>
   isPseudoCoherentFrom_of_forall_exists_opens f E m fun x =>
     let ⟨U, hxU, hU⟩ := h x
     ⟨U, hxU, hU m⟩
@@ -112,3 +114,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

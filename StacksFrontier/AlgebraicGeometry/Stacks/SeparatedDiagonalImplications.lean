@@ -63,15 +63,17 @@ the four conditions, which carries the tag 04YS, is
 * [Stacks Project, Tag 04YW](https://stacks.math.columbia.edu/tag/04YW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The implication (2) ⇒ (3) of Stacks 04YS.** If the relative diagonal of a 1-morphism of
@@ -101,13 +103,13 @@ theorem isClosedImmersion_relativeDiagonal_of_universallyClosed (f : 𝒳 ⟶ �
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
           (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -141,3 +143,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

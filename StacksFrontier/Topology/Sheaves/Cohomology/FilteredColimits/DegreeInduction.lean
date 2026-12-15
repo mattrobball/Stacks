@@ -102,7 +102,7 @@ theorem isIso_colimit_post_Hfunctor_of_degreeZero_of_isZero
       IsZero ((Hfunctor R U (n + 1)).obj (colimit E)))
     (F : I ⥤ SheafOfModules.{u} R) (q : ℕ) :
     IsIso (colimit.post F (Hfunctor R U q)) :=
-  DeltaFunctor.isIso_colimit_post_of_isIso_zero (cohomologyDeltaFunctor R U) h0
+  CategoryTheory.DeltaFunctor.isIso_colimit_post_of_isIso_zero (cohomologyDeltaFunctor R U) h0
     (fun Y hY n => have := hY; (secF R U).isZero_rightDerived_obj_injective_succ n Y) hvan q F
 
 /-- **Stacks 01FF, with its degree-zero input phrased on the sections functor.**  If the
@@ -133,7 +133,7 @@ theorem isIso_colimit_post_Hfunctor_of_preservesColimitsOfShape
     (fun G =>
       have : PreservesColimit G (secF R U : SheafOfModules.{u} R ⥤ AddCommGrpCat.{u}) :=
         PreservesColimitsOfShape.preservesColimit
-      isIso_colimit_post_of_natIso G (secF R U).rightDerivedZeroIsoSelf) hvan F q
+      CategoryTheory.Limits.isIso_colimit_post_of_natIso G (secF R U).rightDerivedZeroIsoSelf) hvan F q
 
 end Stacks.Cohomology.Colimit
 

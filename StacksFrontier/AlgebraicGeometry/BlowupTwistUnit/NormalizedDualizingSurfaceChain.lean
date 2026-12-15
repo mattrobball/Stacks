@@ -64,9 +64,9 @@ So `chainDualizingModule` branches on the sequence and takes the value `𝒪_W` 
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -84,7 +84,7 @@ variable {S : Scheme.{u}} [IsAffine S] [AlgebraicGeometry.IsNoetherian S]
 
 /-- **`ω_S^• ≅ ω_S[0]⟦2⟧` on a normal surface base**, the presentation of the dualizing complex
 of the base in terms of its own dualizing module. -/
-def baseDualizingShiftIso [ConnectedSpace S] (hnormal : IsNormal S)
+def baseDualizingShiftIso [ConnectedSpace S] (hnormal : AlgebraicGeometry.IsNormal S)
     (hdim : topologicalKrullDim S = 2)
     (ωS : quasiCoherentDerivedCategory S) (ω : DerivedCategory (ModuleCat.{u} Γ(S, ⊤)))
     (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
@@ -116,10 +116,10 @@ def relativeDualizingModuleIdIso (hdim : topologicalKrullDim S = 2)
 /-- **`h^×(ω_S[0]) ≅ ω_W[0]`**: the relative dualizing module of a proper morphism from a
 connected normal scheme of dimension two to a normal surface base is normalized relative to the
 dualizing module of the base. -/
-def normalizedIsoOfIsNormalSurface [ConnectedSpace S] (hnormal : IsNormal S)
+def normalizedIsoOfIsNormalSurface [ConnectedSpace S] (hnormal : AlgebraicGeometry.IsNormal S)
     (hdim : topologicalKrullDim S = 2)
     {W : Scheme.{u}} (h : W ⟶ S) [IsProper h] [ConnectedSpace W]
-    (hWnormal : IsNormal W) (hWdim : topologicalKrullDim W = 2)
+    (hWnormal : AlgebraicGeometry.IsNormal W) (hWdim : topologicalKrullDim W = 2)
     (ωS : quasiCoherentDerivedCategory S) (ω : DerivedCategory (ModuleCat.{u} Γ(S, ⊤)))
     (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (hmodel : IsTildeModelOnAnyModel ωS.obj ⊤ (isAffineOpen_top S) ω) :
@@ -202,9 +202,9 @@ def normalizedIsoOfPointBlowupChain (hS : IsIntegralRegularSurface S) {T : Set S
   haveI := hS.isIntegral
   haveI := (isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hc
       hS).1.isIntegral
-  normalizedIsoOfIsNormalSurface (isNormal_of_isRegular S hS.isRegular)
+  normalizedIsoOfIsNormalSurface (AlgebraicGeometry.isNormal_of_isRegular S hS.isRegular)
     hS.topologicalKrullDim_eq h
-    (isNormal_of_isRegular W
+    (AlgebraicGeometry.isNormal_of_isRegular W
       (isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hc hS).1.isRegular)
     (isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional
       hc hS).1.topologicalKrullDim_eq

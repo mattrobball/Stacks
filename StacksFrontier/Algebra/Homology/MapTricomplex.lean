@@ -66,9 +66,10 @@ unfolding has been done, so neither matches the other's instance key.
 * [Stacks Project, Tag 08BI](https://stacks.math.columbia.edu/tag/08BI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace HomologicalComplex₃
 
@@ -197,3 +198,4 @@ end
 end HomologicalComplex₃
 
 end
+end Stacks

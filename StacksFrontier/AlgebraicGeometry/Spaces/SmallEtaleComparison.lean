@@ -82,13 +82,15 @@ one, which is the remaining field of `CategoryTheory.Functor.IsDenseSubsite`.
 * [Stacks Project, Lemma 66.18.9 (Tag 03H7)](https://stacks.math.columbia.edu/tag/03H7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chosen representatives of étale covering families -/
 
@@ -114,13 +116,13 @@ theorem exists_chosen_etaleCovering (B : BigFppfSite.{u}) (E : Covering B.Scheme
   change IsEtaleCovering (⟨T, E₀'⟩ : Covering B.Schemes)
   change IsEtaleCovering (⟨T, E₀⟩ : Covering B.Schemes) at hE
   rw [IsEtaleCovering, PreZeroHypercover.presieve₀_map,
-    ← PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb,
+    ← CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb,
     ← PreZeroHypercover.presieve₀_map]
   exact hE
 
 /-! ### The comparison functor -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- A scheme chart of `X` regarded as an algebraic space over `X`, functorially in the chart:
@@ -212,7 +214,7 @@ theorem comparisonFunctor_faithful : (comparisonFunctor B S hS X).Faithful := by
 `U` of `X` is itself an étale chart of `X`, the structure morphism being the composite. -/
 private def comparisonChartOfEtaleMap (U : SmallEtale B S hS X.obj)
     {T : BigFppfOver B S hS} (f : T ⟶ U.obj.left)
-    (hf : Etale ((BigFppfOver.toScheme B S hS).map f)) : SmallEtale B S hS X.obj :=
+    (hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) : SmallEtale B S hS X.obj :=
   ⟨CostructuredArrow.mk (yoneda.map f ≫ U.obj.hom), by
     have := isMultiplicative_presheaf_etale B S hS
     exact MorphismProperty.comp_mem _ (yoneda.map f) U.obj.hom
@@ -222,7 +224,7 @@ private def comparisonChartOfEtaleMap (U : SmallEtale B S hS X.obj)
 `AlgebraicGeometry.Space.comparisonChartOfEtaleMap`. -/
 private def comparisonChartMapTo (U : SmallEtale B S hS X.obj)
     {T : BigFppfOver B S hS} (f : T ⟶ U.obj.left)
-    (hf : Etale ((BigFppfOver.toScheme B S hS).map f)) :
+    (hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) :
     comparisonChartOfEtaleMap B S hS X U f hf ⟶ U :=
   ObjectProperty.homMk (CostructuredArrow.homMk f (by simp [comparisonChartOfEtaleMap]))
 
@@ -233,15 +235,15 @@ private def comparisonSourceFamilyOfEtaleCover (U : SmallEtale B S hS X.obj)
     (hE : B.etaleCovering ⟨U.obj.left.left, E⟩) :
     PreZeroHypercover.{u + 1} U := by
   have hf (i : E.I₀) :
-      Etale ((BigFppfOver.toScheme B S hS).map
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
         (Over.homMk (E.f i) : (Over.mk (E.f i ≫ U.obj.left.hom) : BigFppfOver B S hS) ⟶
           U.obj.left)) := by
     have hmem : Presieve.ofArrows (fun i => (E.X i).obj)
         (fun i => B.inclusion.map (E.f i)) ∈
-        Scheme.precoverage (@Etale.{u} : MorphismProperty Scheme.{u})
+        AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (B.inclusion.obj U.obj.left.left) := hE.2
-    rw [Scheme.ofArrows_mem_precoverage_iff
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))] at hmem
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))] at hmem
     exact hmem.2 i
   exact ⟨E.I₀, fun i => comparisonChartOfEtaleMap B S hS X U _ (hf i),
     fun i => comparisonChartMapTo B S hS X U _ (hf i)⟩
@@ -271,7 +273,7 @@ private noncomputable def comparisonAtlasMap (V : SpacesEtale B S hS X) :
 /-- The chosen atlas morphism is surjective after every representable base change. -/
 private theorem comparisonAtlasMap_surjective (V : SpacesEtale B S hS X) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (comparisonAtlasMap B S hS X V) :=
   (Classical.choose_spec (Classical.choose_spec
     ((SpacesEtale.toSpaces B S hS X).obj V).property.exists_atlas)).1
@@ -279,7 +281,7 @@ private theorem comparisonAtlasMap_surjective (V : SpacesEtale B S hS X) :
 /-- The chosen atlas morphism is étale after every representable base change. -/
 private theorem comparisonAtlasMap_etale (V : SpacesEtale B S hS X) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (comparisonAtlasMap B S hS X V) :=
   (Classical.choose_spec (Classical.choose_spec
     ((SpacesEtale.toSpaces B S hS X).obj V).property.exists_atlas)).2
@@ -326,7 +328,7 @@ private theorem comparisonFamily_isEtale (U : SmallEtale B S hS X.obj)
 morphism of schemes: it is a composite of two étale morphisms of algebraic spaces. -/
 private theorem comparisonAtlasRefinementMap_etale (U : SmallEtale B S hS X.obj)
     (E : PreZeroHypercover.{u + 1} ((comparisonFunctor B S hS X).obj U)) (i : E.I₀) :
-    Etale ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (comparisonAtlasRefinementMap B S hS X U E i)) := by
   refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ _).1
     (presheaf_etale_of_isEtale B S hS ?_)
@@ -350,9 +352,9 @@ private theorem comparison_atlas_family_isEtaleCovering (U : SmallEtale B S hS X
   change Presieve.ofArrows
       (fun i => (comparisonAtlasSource B S hS X (E.X i)).left.obj)
       (fun i => B.inclusion.map (comparisonAtlasRefinementMap B S hS X U E i).left) ∈
-    Scheme.precoverage (@Etale.{u} : MorphismProperty Scheme.{u})
+    AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (B.inclusion.obj U.obj.left.left)
-  rw [Scheme.ofArrows_mem_precoverage_iff (P := (@Etale.{u} : MorphismProperty Scheme.{u}))]
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
   refine ⟨fun x => ?_, fun i => comparisonAtlasRefinementMap_etale B S hS X U E i⟩
   obtain ⟨w, hw⟩ := surjective_pointsToScheme B S hS U.obj.left x
   obtain ⟨i, y, hy⟩ := hE w
@@ -560,10 +562,10 @@ private theorem comparisonFunctor_mapsCoveringFamily (U : SmallEtale B S hS X.ob
   have hmem : Presieve.ofArrows
       (fun i => ((SmallEtale.toSchemes B S hS X.obj).obj (E.X i)).obj)
       (fun i => B.inclusion.map ((SmallEtale.toSchemes B S hS X.obj).map (E.f i))) ∈
-      Scheme.precoverage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (B.inclusion.obj ((SmallEtale.toSchemes B S hS X.obj).obj U)) := hE.2
-  rw [Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale.{u} : MorphismProperty Scheme.{u}))] at hmem
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))] at hmem
   intro x
   obtain ⟨i, y, hy⟩ := hmem.1 (pointsToScheme B S hS U.obj.left x)
   obtain ⟨w, hw⟩ := surjective_pointsToScheme B S hS
@@ -660,3 +662,4 @@ instance comparisonFunctor_sheafEquivalence (A : Type w) [Category.{w'} A]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

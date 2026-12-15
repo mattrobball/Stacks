@@ -25,14 +25,16 @@ family. The statement in the covariant variable is
 * [Stacks Project, Tag 0997](https://stacks.math.columbia.edu/tag/0997)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -151,3 +153,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

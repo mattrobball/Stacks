@@ -27,7 +27,8 @@ model `n ↦ C/U_n` of the total site of Stacks 09X8, as used by Stacks 0DHD.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.CategoryTheory.Hypercovering
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Stacks.CategoryTheory.Hypercovering
 
 universe u
 
@@ -47,7 +48,7 @@ its counit is invertible at every cartesian module. -/
 theorem descent_modules_augmented_overSimplicialObjectModuleDescent
     {O : Sheaf (situation J U).totalTopology CommRingCat.{u}}
     {OX : Sheaf (J.over X) CommRingCat.{u}}
-    (f : RingedToposHom ((situation J U).totalRingedTopos O)
+    (f : AlgebraicGeometry.RingedToposHom ((situation J U).totalRingedTopos O)
       { C := Over X, J := J.over X, O := OX })
     [hf : IsIso f.fSharpInverseImage]
     (e : f.toToposHom.inverseImage ≅ (augmentationFunctor U a).sheafPushforwardContinuous (Type u)
@@ -67,3 +68,4 @@ theorem descent_modules_augmented_overSimplicialObjectModuleDescent
   exact hd.2 F
 
 end CategoryTheory.SimplicialOver
+end Stacks

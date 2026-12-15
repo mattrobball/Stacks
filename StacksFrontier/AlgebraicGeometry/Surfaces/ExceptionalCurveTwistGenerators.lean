@@ -45,7 +45,7 @@ two constructions on sections of `ℒ(mE)` that the proof of [Stacks, Tag 0C2M] 
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 open TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction (modulePullback)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback)
 open Stacks.SheafOfModules (sheafTensorMonoidal sheafTensorSymmetric)
 
 universe u
@@ -68,9 +68,9 @@ abbrev canonicalGlobalSection (D : X.IdealSheafData) :
 /-- **Multiplication by the canonical section `1_E`**, the morphism `ℱ ⟶ ℱ ⊗ 𝒪_X(E)` induced by
 `𝒪_X ⊆ 𝒪_X(E)`. -/
 def mulCanonicalSection (D : X.IdealSheafData) (F : X.Modules) :
-    F ⟶ Scheme.Modules.tensorObj F (Stacks.Divisors.invertibleSheaf' D) :=
-  (Scheme.Modules.tensorRightUnitor F).inv ≫
-    Scheme.Modules.tensorLeftMap F
+    F ⟶ AlgebraicGeometry.Scheme.Modules.tensorObj F (Stacks.Divisors.invertibleSheaf' D) :=
+  (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor F).inv ≫
+    AlgebraicGeometry.Scheme.Modules.tensorLeftMap F
       (Stacks.EnriquesSeveriZariski.sectionHom _ (canonicalGlobalSection D))
 
 /-- The invertible sheaf `𝒪_X(D)` of an effective Cartier divisor `D` is an invertible module. -/
@@ -91,11 +91,11 @@ theorem mem_nonvanishingLocus_canonicalGlobalSection_iff (D : X.IdealSheafData)
 /-- Off `E`, multiplication by `1_E` is bijective on stalks. -/
 theorem bijective_stalkLinearMap_mulCanonicalSection (D : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (F : X.Modules) {x : X} (hx : x ∉ D.support) :
-    Function.Bijective (stalkLinearMap _ _ (mulCanonicalSection D F) x) :=
+    Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap _ _ (mulCanonicalSection D F) x) :=
   Stacks.EnriquesSeveriZariski.bijective_stalkLinearMap_comp _ _ x
     (Stacks.EnriquesSeveriZariski.bijective_stalkLinearMap_of_inverse _ _
-      (Scheme.Modules.tensorRightUnitor F).inv_hom_id
-      (Scheme.Modules.tensorRightUnitor F).hom_inv_id x)
+      (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor F).inv_hom_id
+      (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor F).hom_inv_id x)
     (Stacks.EnriquesSeveriZariski.bijective_stalkLinearMap_tensorLeftMap F _ x
       (Stacks.EnriquesSeveriZariski.bijective_stalkLinearMap_sectionHom _ _
         ((mem_nonvanishingLocus_canonicalGlobalSection_iff D x).mpr hx)))
@@ -104,9 +104,9 @@ theorem bijective_stalkLinearMap_mulCanonicalSection (D : X.IdealSheafData)
 theorem mem_maximalSmul_stalkLinearMap_mulCanonicalSection (D : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (F : X.Modules) {x : X} (hx : x ∈ D.support)
     (z : F.presheaf.stalk x) :
-    stalkLinearMap _ _ (mulCanonicalSection D F) x z ∈
+    Root.AlgebraicGeometry.stalkLinearMap _ _ (mulCanonicalSection D F) x z ∈
       Stacks.ModuleStalk.maximalSmul
-        (Scheme.Modules.tensorObj F (Stacks.Divisors.invertibleSheaf' D)) x :=
+        (AlgebraicGeometry.Scheme.Modules.tensorObj F (Stacks.Divisors.invertibleSheaf' D)) x :=
   Stacks.EnriquesSeveriZariski.mem_maximalSmul_stalkLinearMap_comp_right _ _ x
     (fun w => Stacks.EnriquesSeveriZariski.mem_maximalSmul_stalkLinearMap_tensorLeftMap F _ x
       (fun w' => Stacks.EnriquesSeveriZariski.mem_maximalSmul_stalkLinearMap_sectionHom _ _
@@ -125,12 +125,12 @@ theorem mem_ideal_smul_top_iff_of_bijective {R M N : Type*} [CommRing R] [AddCom
 /-- A morphism of modules whose stalk map at `x` is bijective preserves vanishing at `x` of a
 global section, in both directions. -/
 theorem mem_nonvanishingLocus_app_iff_of_bijective {F G : X.Modules} (φ : F ⟶ G) (t : Γ(F, ⊤))
-    {x : X} (hφ : Function.Bijective (stalkLinearMap _ _ φ x)) :
+    {x : X} (hφ : Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap _ _ φ x)) :
     x ∈ Stacks.Ample.nonvanishingLocus G (φ.app ⊤ t) ↔
       x ∈ Stacks.Ample.nonvanishingLocus F t := by
   rw [Stacks.Ample.mem_nonvanishingLocus_iff, Stacks.Ample.mem_nonvanishingLocus_iff,
     ← Stacks.ModuleStalk.mapFun_Γgerm]
-  exact not_congr (mem_ideal_smul_top_iff_of_bijective _ (stalkLinearMap _ _ φ x) hφ _)
+  exact not_congr (mem_ideal_smul_top_iff_of_bijective _ (Root.AlgebraicGeometry.stalkLinearMap _ _ φ x) hφ _)
 
 /-- **The nonvanishing locus of `1_E · t`** is `X_t ∖ E`. -/
 theorem nonvanishingLocus_mulCanonicalSection (D : X.IdealSheafData)
@@ -204,13 +204,13 @@ The restriction of `ℒ(mE)` to `E ≅ 𝐏¹` is `𝒪(m - m) = 𝒪`, so it ha
 over `E`; the obstruction to lifting it to `X` is `H¹(X, ℐ_E ⊗ ℒ(mE))`, and
 `ℐ_E ⊗ ℒ(mE) ≅ ℒ((m-1)E)`. -/
 theorem exists_section_forall_mem_nonvanishingLocus_divisorTwist (D : X.IdealSheafData)
-    (k : Type u) [Field k] {e : projectiveLineProj k ≅ D.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (A : X.Modules)
+    (k : Type u) [Field k] {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (m : ℕ)
     (hdeg : (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback D.subschemeι.toLRSHom.toShHom).obj A) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m + 1))
-    (hH1 : IsZero (((moduleGlobalSections X).rightDerived 1).obj (divisorTwist D A m))) :
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m + 1))
+    (hH1 : IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj (divisorTwist D A m))) :
     ∃ s : Γ(divisorTwist D A (m + 1), ⊤), ∀ z : D.subscheme,
       D.subschemeι.base z ∈ Stacks.Ample.nonvanishingLocus (divisorTwist D A (m + 1)) s := by
   have _hcart := hE.isEffectiveCartierDivisor
@@ -227,30 +227,30 @@ theorem exists_section_forall_mem_nonvanishingLocus_divisorTwist (D : X.IdealShe
       BraidedCategory.braiding
         (C := _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) _ M ≪≫
         twistedIdealIso D (divisorTwist D A m)
-    exact IsZero.of_iso hH1 (((moduleGlobalSections X).rightDerived 1).mapIso e1)
+    exact IsZero.of_iso hH1 (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).mapIso e1)
   -- the restriction of `M` to `𝐏¹` is trivial
   obtain ⟨hdeg'⟩ := nonempty_pullbackDivisorTwistIso D k hE A hdeg (m + 1)
   let N := (modulePullback D.subschemeι.toLRSHom.toShHom).obj M
   have hNinv : Stacks.Ample.IsInvertibleModule D.subscheme N :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback D.subschemeι M
-  have hN1 : Stacks.Ample.IsInvertibleModule (projectiveLineProj k)
+  have hN1 : Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.projectiveLineProj k)
       ((modulePullback e.hom.toLRSHom.toShHom).obj N) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback e.hom N
-  let triv : ((modulePullback e.hom.toLRSHom.toShHom).obj N : (projectiveLineProj k).Modules) ≅
-      Stacks.Ample.unitModule (projectiveLineProj k) :=
+  let triv : ((modulePullback e.hom.toLRSHom.toShHom).obj N : (AlgebraicGeometry.projectiveLineProj k).Modules) ≅
+      Stacks.Ample.unitModule (AlgebraicGeometry.projectiveLineProj k) :=
     hdeg' ≪≫ eqToIso (congrArg _ (by push_cast; ring)) ≪≫
       Stacks.AlgebraicGeometry.ProjEulerSequence.twistingSheafZeroIsoUnit
         (MvPolynomial.homogeneousSubmodule (Fin 2) k)
   let τ : Γ((modulePullback e.hom.toLRSHom.toShHom).obj N, ⊤) :=
     Scheme.Modules.Hom.app triv.inv ⊤
-      (show Γ(Stacks.Ample.unitModule (projectiveLineProj k), ⊤) from
-        (1 : Γ(projectiveLineProj k, ⊤)))
+      (show Γ(Stacks.Ample.unitModule (AlgebraicGeometry.projectiveLineProj k), ⊤) from
+        (1 : Γ(AlgebraicGeometry.projectiveLineProj k, ⊤)))
   have hτ : ∀ p, p ∈ Stacks.Ample.nonvanishingLocus _ τ := fun p => by
     rw [show τ = Scheme.Modules.Hom.app triv.symm.hom ⊤ _ from rfl,
       Stacks.Ample.nonvanishingLocus_congr triv.symm]
     exact mem_nonvanishingLocus_one p
   -- descend `τ` along the isomorphism `e`
-  obtain ⟨g, hg⟩ := (Scheme.Modules.bijective_pullbackGlobalSection_of_isIso_c e.hom N).2 τ
+  obtain ⟨g, hg⟩ := (AlgebraicGeometry.Scheme.Modules.bijective_pullbackGlobalSection_of_isIso_c e.hom N).2 τ
   have hgz : ∀ z : D.subscheme, z ∈ Stacks.Ample.nonvanishingLocus N g := fun z => by
     obtain ⟨p, rfl⟩ : ∃ p, e.hom.base p = z :=
       ⟨e.inv.base z, by

@@ -93,17 +93,18 @@ exists.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
 
 private theorem schemeTerminal_size_lt (κ : Cardinal.{u}) (hκ : ℵ₀ < κ) :
-    (⊤_ Scheme.{u}).size < κ := by
-  have hsize : (⊤_ Scheme.{u}).size = Cardinal.aleph0 := by
+    (AlgebraicGeometry.Scheme.size (⊤_ Scheme.{u})) < κ := by
+  have hsize : (AlgebraicGeometry.Scheme.size (⊤_ Scheme.{u})) = Cardinal.aleph0 := by
     calc
-      (⊤_ Scheme.{u}).size = (Spec (CommRingCat.of (ULift.{u} ℤ))).size :=
+      (AlgebraicGeometry.Scheme.size (⊤_ Scheme.{u})) = (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} ℤ)))) :=
         Scheme.size_congr (IsTerminal.uniqueUpToIso terminalIsTerminal specULiftZIsTerminal)
       _ = max Cardinal.aleph0 (Cardinal.mk (ULift.{u} ℤ)) :=
         Scheme.size_Spec (CommRingCat.of (ULift.{u} ℤ))
@@ -117,7 +118,7 @@ public theorem schemeSizeBelow_closedUnderTerminal (κ : Cardinal.{u}) (hκ : �
   have ht : IsTerminal (limit F) :=
     (isLimitEquivIsTerminalOfIsEmpty Scheme (J := Discrete.{0} PEmpty) (F := F)
       (limit.cone F)) (limit.isLimit F)
-  change (limit F).size < κ
+  change (AlgebraicGeometry.Scheme.size (limit F)) < κ
   rw [Scheme.size_congr (ht.uniqueUpToIso terminalIsTerminal)]
   exact schemeTerminal_size_lt κ hκ
 
@@ -337,7 +338,7 @@ public theorem inclusion_isCocontinuous {τ : CoveringTopology}
       obtain ⟨V, hV, hEquiv⟩ :=
         BigZariskiSite.exists_isCovering_tautologicallyEquivalent_openCover B X U
       have hRef : Nonempty ((V.map B.inclusion).Hom (E.map B'.inclusion)) :=
-        (PreZeroHypercover.nonempty_hom_and_nonempty_hom_of_tautologicallyEquivalent
+        (CategoryTheory.PreZeroHypercover.nonempty_hom_and_nonempty_hom_of_tautologicallyEquivalent
           U.toPreZeroHypercover (V.map B.inclusion) hEquiv).2
       exact inclusion_cocontinuous_of_refinement hSize hER hV hRef
   | etale =>
@@ -399,7 +400,7 @@ morphism of sites. -/
 private theorem isMorphismOfSites_of_coverPreserving {C D : Type (u + 1)} [Category.{u} C]
     [Category.{u} D] [HasFiniteLimits C] (F : C ⥤ D) [PreservesFiniteLimits F]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D) (hF : CoverPreserving J K F) :
-    _root_.IsMorphismOfSites.{u + 1} F J K := by
+    IsMorphismOfSites.{u + 1} F J K := by
   have : RepresentablyFlat F := flat_of_preservesFiniteLimits F
   have : F.IsContinuous J K :=
     Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat K F) hF
@@ -415,7 +416,7 @@ private theorem isMorphismOfSites_of_coverPreserving {C D : Type (u + 1)} [Categ
 @[stacks 022K "the inclusion is a morphism of sites"]
 public theorem inclusion_isMorphismOfSites {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B') :
-    _root_.IsMorphismOfSites.{u + 1} (inclusion (Classical.choose h))
+    IsMorphismOfSites.{u + 1} (inclusion (Classical.choose h))
       (siteTopology τ B) (siteTopology τ B') := by
   classical
   have : PreservesFiniteLimits (inclusion (Classical.choose h)) :=
@@ -425,11 +426,11 @@ public theorem inclusion_isMorphismOfSites {τ : CoveringTopology}
 
 /-- A scheme below the cutoff, as an object of the underlying category of a big site. -/
 public abbrev base {τ : CoveringTopology} (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) : siteCategory B := ⟨S, hS⟩
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) : siteCategory B := ⟨S, hS⟩
 
 /-- The Grothendieck topology of a big site localized at a scheme. -/
 public def overTopology : (τ : CoveringTopology) → (B : BigSite.{u} τ) →
-    (S : Scheme.{u}) → (hS : S.size < cutoff τ B) →
+    (S : Scheme.{u}) → (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) →
       GrothendieckTopology (Over (base B S hS))
   | .zariski, B, S, hS => BigZariskiOver.topology B S hS
   | .etale, B, S, hS => BigEtaleOver.topology B S hS
@@ -441,20 +442,20 @@ public def overTopology : (τ : CoveringTopology) → (B : BigSite.{u} τ) →
 it. -/
 public abbrev largerContains {τ : CoveringTopology} {B B' : BigSite.{u} τ}
     (h : IsContained B B') {S : Scheme.{u}}
-    (hS : S.size < cutoff τ B) : S.size < cutoff τ B' :=
+    (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) : (AlgebraicGeometry.Scheme.size S) < cutoff τ B' :=
   (Classical.choose h) S hS
 
 /-- The full inclusion of a localized big site into the localization of a big site containing
 it. -/
 public abbrev inclusionOver {τ : CoveringTopology} {B B' : BigSite.{u} τ}
     (h : IsContained B B') (S : Scheme.{u})
-    (hS : S.size < cutoff τ B) :
+    (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     Over (base B S hS) ⥤ Over (base B' S (largerContains h hS)) :=
   Over.post (inclusion (Classical.choose h))
 
 /-- The topology of a localized big site is the localization of the topology of the big site. -/
 public theorem overTopology_eq_over {τ : CoveringTopology}
-    (B : BigSite.{u} τ) (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (B : BigSite.{u} τ) (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     overTopology τ B S hS = (siteTopology τ B).over (base B S hS) := by
   cases τ with
   | zariski => exact BigZariskiOver.topology_eq_over B ⟨S, hS⟩
@@ -466,7 +467,7 @@ public theorem overTopology_eq_over {τ : CoveringTopology}
 @[stacks 022K "the localized inclusion is cocontinuous"]
 public theorem inclusionOver_isCocontinuous {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     (inclusionOver h S hS).IsCocontinuous
       (overTopology τ B S hS)
       (overTopology τ B' S (largerContains h hS)) := by
@@ -484,8 +485,8 @@ public theorem inclusionOver_isCocontinuous {τ : CoveringTopology}
 @[stacks 022K "the localized inclusion is a morphism of sites"]
 public theorem inclusionOver_isMorphismOfSites {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
-    _root_.IsMorphismOfSites.{u + 1} (inclusionOver h S hS)
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
+    IsMorphismOfSites.{u + 1} (inclusionOver h S hS)
       (overTopology τ B S hS)
       (overTopology τ B' S (largerContains h hS)) := by
   classical
@@ -501,7 +502,7 @@ public theorem inclusionOver_isMorphismOfSites {τ : CoveringTopology}
 @[stacks 022K "the localized inclusion preserves finite limits"]
 public theorem inclusionOver_preservesFiniteLimits {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     PreservesFiniteLimits (inclusionOver h S hS) := by
   let F := inclusion (Classical.choose h)
   let : PreservesFiniteLimits F := inclusion_preservesFiniteLimits B B' h
@@ -570,13 +571,13 @@ public noncomputable def toposRetraction {τ : CoveringTopology}
       preservesFiniteLimits := hL }
   refine ⟨g, f, Iso.refl _, Iso.refl _, ?_⟩
   let : IsIso adj.counit :=
-    Functor.isIso_sheafAdjunctionCocontinuous_counit F (Type (u + 1)) J K
+    CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit F (Type (u + 1)) J K
   exact asIso adj.counit
 
 @[stacks 022K "the retraction of localized topoi"]
 public noncomputable def toposRetractionOver {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     let J := overTopology τ B S hS
     let K := overTopology τ B' S (largerContains h hS)
     let F := inclusionOver h S hS
@@ -624,7 +625,7 @@ public noncomputable def toposRetractionOver {τ : CoveringTopology}
       preservesFiniteLimits := hL }
   refine ⟨g, f, Iso.refl _, Iso.refl _, ?_⟩
   let : IsIso adj.counit :=
-    Functor.isIso_sheafAdjunctionCocontinuous_counit F (Type (u + 1)) J K
+    CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit F (Type (u + 1)) J K
   exact asIso adj.counit
 
 /-! ### Abelian sheaves
@@ -639,7 +640,7 @@ continuity half of `AlgebraicGeometry.inclusionOver_isMorphismOfSites`, as an in
 the restriction functor on sheaves is available to instance search. -/
 public instance inclusionOver_isContinuous {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     (inclusionOver h S hS).IsContinuous
       (overTopology τ B S hS)
       (overTopology τ B' S (largerContains h hS)) :=
@@ -648,7 +649,7 @@ public instance inclusionOver_isContinuous {τ : CoveringTopology}
 /-- The localized inclusion of a big site into a larger one is full: it is the inclusion of a
 full subcategory of schemes, localized over a scheme of the smaller site. -/
 public instance inclusionOver_full {τ : CoveringTopology} {B B' : BigSite.{u} τ}
-    (h : IsContained B B') (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (h : IsContained B B') (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     (inclusionOver h S hS).Full := by
   let : (inclusion (Classical.choose h)).Full := by
     dsimp [inclusion]
@@ -658,7 +659,7 @@ public instance inclusionOver_full {τ : CoveringTopology} {B B' : BigSite.{u} �
 
 /-- The localized inclusion of a big site into a larger one is faithful. -/
 public instance inclusionOver_faithful {τ : CoveringTopology} {B B' : BigSite.{u} τ}
-    (h : IsContained B B') (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (h : IsContained B B') (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     (inclusionOver h S hS).Faithful := by
   let : (inclusion (Classical.choose h)).Faithful := by
     dsimp [inclusion]
@@ -670,7 +671,7 @@ public instance inclusionOver_faithful {τ : CoveringTopology} {B B' : BigSite.{
 contained in it: the pushforward along the continuous `AlgebraicGeometry.inclusionOver`. -/
 public abbrev abelianRestrictionOver {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     Sheaf (overTopology τ B' S (largerContains h hS)) AddCommGrpCat.{u + 1} ⥤
       Sheaf (overTopology τ B S hS) AddCommGrpCat.{u + 1} :=
   (inclusionOver h S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -680,7 +681,7 @@ public abbrev abelianRestrictionOver {τ : CoveringTopology}
 big site: the sheaf pullback along `AlgebraicGeometry.inclusionOver`. -/
 public noncomputable def abelianExtensionOver {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B)
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
     (F : Sheaf (overTopology τ B S hS) AddCommGrpCat.{u + 1}) :
     Sheaf (overTopology τ B' S (largerContains h hS)) AddCommGrpCat.{u + 1} :=
   ((inclusionOver h S hS).sheafPullback AddCommGrpCat.{u + 1}
@@ -691,14 +692,14 @@ site is `F` itself. The isomorphism is the inverse of the unit of the adjunction
 and restriction, which is invertible because the pullback is fully faithful (Stacks 00XU). -/
 public noncomputable def abelianExtensionOverRestrictionIso {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B)
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
     (F : Sheaf (overTopology τ B S hS) AddCommGrpCat.{u + 1}) :
     (abelianRestrictionOver B B' h S hS).obj (abelianExtensionOver B B' h S hS F) ≅ F := by
   let G := inclusionOver h S hS
   let J := overTopology τ B S hS
   let K := overTopology τ B' S (largerContains h hS)
   let : G.IsCocontinuous J K := inclusionOver_isCocontinuous B B' h S hS
-  let hff := Functor.full_and_faithful_sheafPullback G AddCommGrpCat.{u + 1} J K
+  let hff := CategoryTheory.Functor.full_and_faithful_sheafPullback G AddCommGrpCat.{u + 1} J K
   let : (G.sheafPullback AddCommGrpCat.{u + 1} J K).Full := hff.1
   let : (G.sheafPullback AddCommGrpCat.{u + 1} J K).Faithful := hff.2
   exact (asIso ((G.sheafAdjunctionContinuous AddCommGrpCat.{u + 1} J K).unit.app F)).symm
@@ -709,7 +710,7 @@ restriction, up to isomorphism, of an abelian sheaf on the larger one. -/
 @[stacks 03YY "extend_abelian_sheaf"]
 public theorem exists_extension_abelianSheaf {τ : CoveringTopology}
     (B B' : BigSite.{u} τ) (h : IsContained B B')
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B)
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
     (F : Sheaf (overTopology τ B S hS) AddCommGrpCat.{u + 1}) :
     ∃ F' : Sheaf (overTopology τ B' S (largerContains h hS)) AddCommGrpCat.{u + 1},
       Nonempty ((abelianRestrictionOver B B' h S hS).obj F' ≅ F) :=
@@ -717,3 +718,4 @@ public theorem exists_extension_abelianSheaf {τ : CoveringTopology}
     ⟨abelianExtensionOverRestrictionIso B B' h S hS F⟩⟩
 
 end AlgebraicGeometry
+end Stacks

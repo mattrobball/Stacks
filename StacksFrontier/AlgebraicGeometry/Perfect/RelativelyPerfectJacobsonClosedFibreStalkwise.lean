@@ -82,25 +82,27 @@ too.
 * [Stacks Project, Lemma 36.10.2 (08E7)](https://stacks.math.columbia.edu/tag/08E7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
   (I : Ideal R)
 
 /-- The stalk ring of the inverse-image ringed space of `f` is commutative, at every point. -/
 local instance commRing_stalk_inverseImage_spec (y : X) :
     CommRing (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
       (structureSheafOfRings.{u}
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base)).obj y)) :=
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base)).obj y)) :=
   RingedSpace.commRing_stalk_structureSheafOfRings _ _
 
 /-- **The residual of Stacks 0DJZ, at the stalks.** Given a pseudo-coherent `E` whose derived
@@ -113,28 +115,28 @@ affine open covering, so it is uniform on the whole of `X`. The sheaf-level form
 `AlgebraicGeometry.Scheme.Hom.LocallyFiniteTorDimensionFromClosedFibre` follows from it by
 Stacks 09U9, which is
 `locallyFiniteTorDimensionFromClosedFibre_of_uniformStalkBound` below. -/
-public def UniformStalkTorAmplitudeFromClosedFibre [Flat f] [LocallyOfFinitePresentation f]
+public def UniformStalkTorAmplitudeFromClosedFibre [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding)) : Prop :=
   ∀ E : DerivedCategory (OXMod.{u, u} X.toRingedSpace),
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E →
-      (closedFibreToBase f I).IsPerfectRelativeTo D₀
+      (IsPerfectRelativeTo (closedFibreToBase f I) D₀
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-          (closedFibreToTotal f I).toLRSHom.toShHom).obj E) →
+          (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) →
         (∀ x : X, ∃ x₀ : X, x ⤳ x₀ ∧ x₀ ∈ Set.range (closedFibreToTotal f I).base) →
           ∃ a b : ℤ, ∀ y : X,
             HasTorAmplitudeCanonical
               (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
                 (structureSheafOfRings.{u}
-                  (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace
+                  (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace
                     f.base)).obj y))
               ((AlgebraicGeometry.SheafOfModules.stalkFunctor
                   (structureSheafOfRings.{u}
-                    (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace
+                    (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace
                       f.base)) y).mapDerivedCategory.obj
                 ((derivedScalarRestriction f).obj E)) a b
 
@@ -145,18 +147,18 @@ This is Stacks 09U9 for the Tor clause of relative perfectness, namely the theor
 `locallyHasFiniteTorDimension_derivedScalarRestriction_of_exists_uniform_bound` in the namespace
 `AlgebraicGeometry.Scheme.Hom`, with the one-member covering by `X` itself. -/
 public theorem locallyFiniteTorDimensionFromClosedFibre_of_uniformStalkBound
-    [Flat f] [LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
           U.isOpenEmbedding))
     (hD : IsGenuineRelativeTensorFamily f D)
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (h : UniformStalkTorAmplitudeFromClosedFibre f I D₀) :
     LocallyFiniteTorDimensionFromClosedFibre f I D D₀ :=
@@ -178,30 +180,31 @@ implementation notes of this module for why that is what the source asserts.
 Stacks 0DJZ with no hypothesis beyond the source's is
 `AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre_of_genuine`,
 in `StacksFrontier.AlgebraicGeometry.Perfect.RelativelyPerfectJacobsonDescent`. -/
-public theorem isPerfectRelativeTo_of_closedFibre_of_uniformStalkBound [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
+public theorem isPerfectRelativeTo_of_closedFibre_of_uniformStalkBound [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
           U.isOpenEmbedding))
     (hD : IsGenuineRelativeTensorFamily f D)
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (hTor : UniformStalkTorAmplitudeFromClosedFibre f I D₀)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo D₀
+    (hE₀ : (IsPerfectRelativeTo (closedFibreToBase f I) D₀
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) :
-    f.IsPerfectRelativeTo D E :=
+        (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) :
+    (IsPerfectRelativeTo f D E) :=
   isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre f I hI D D₀
     (locallyFiniteTorDimensionFromClosedFibre_of_uniformStalkBound f I D hD D₀ hTor) E hE hE₀
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -71,14 +71,16 @@ family is then used only to show that those opens cover, which is a statement ab
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -93,7 +95,7 @@ step that makes finite local freeness descend along an open cover: the transitio
 what has to be undone is that equivalence, and a free module crosses it in both directions
 because `AlgebraicGeometry.frobeniusColimitModuleOpenEquivObjFree` sends free to free and the
 unit isomorphism turns that into the same statement for the inverse. -/
-noncomputable def frobeniusColimitFreeIsoOverOfPullbackObjFree (X : Scheme.{u})
+noncomputable def frobeniusColimitFreeIsoOverOfPullbackObjFree (X : AlgebraicGeometry.Scheme.{u})
     (hX : IsInCharacteristic X p) (V : X.Opens) (hV : IsInCharacteristic V.toScheme p)
     (M : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) (I : Type u)
     (e : (_root_.SheafOfModules.pullback.{u}
@@ -115,9 +117,9 @@ The transition functor of the isomorphism `θ` is an equivalence
 (`AlgebraicGeometry.frobeniusColimitPullbackEquivOfIso`), so the trivialisation can be moved
 across it; its inverse is again a transition functor, and the transition of a free module is free
 by Mathlib's `CategoryTheory.SheafOfModules.pullbackObjFreeIso`. -/
-noncomputable def frobeniusColimitPullbackFreeOfFactor (X : Scheme.{u})
+noncomputable def frobeniusColimitPullbackFreeOfFactor (X : AlgebraicGeometry.Scheme.{u})
     (hX : IsInCharacteristic X p) (V : X.Opens) (hV : IsInCharacteristic V.toScheme p)
-    {Y : Scheme.{u}} (j : Y ⟶ X) (hY : IsInCharacteristic Y p)
+    {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) (hY : IsInCharacteristic Y p)
     (θ : Y ⟶ V.toScheme) [IsIso θ] (hθ : θ ≫ V.ι = j)
     (M : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) (I : Type u)
     (e : (_root_.SheafOfModules.pullback.{u}
@@ -146,9 +148,9 @@ immersion into `X` along which `M` is trivialised. Those opens cover `X`, and
 `AlgebraicGeometry.frobeniusColimitFreeIsoOverOfPullbackObjFree` reads each trivialisation on the
 slice restriction, which is the form
 `Stacks.Modules.isFiniteLocallyFree_of_free_iso_family` consumes. -/
-theorem isFiniteLocallyFree_of_frobeniusColimitPullback_of_openImmersion (X : Scheme.{u})
-    (hX : IsInCharacteristic X p) {ι : Type t} {Y : ι → Scheme.{u}} (j : ∀ i, Y i ⟶ X)
-    [∀ i, IsOpenImmersion (j i)] (hY : ∀ i, IsInCharacteristic (Y i) p)
+theorem isFiniteLocallyFree_of_frobeniusColimitPullback_of_openImmersion (X : AlgebraicGeometry.Scheme.{u})
+    (hX : IsInCharacteristic X p) {ι : Type t} {Y : ι → AlgebraicGeometry.Scheme.{u}} (j : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (j i)] (hY : ∀ i, IsInCharacteristic (Y i) p)
     (hcov : ⨆ i, (j i).opensRange = ⊤)
     (M : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX))
     (h : ∀ i, SheafOfModules.IsFiniteLocallyFree.{u, u, u}
@@ -184,9 +186,9 @@ theorem isFiniteLocallyFree_of_frobeniusColimitPullback_of_openImmersion (X : Sc
         (isInCharacteristic_toScheme hX _) M (K m) ?_
       exact frobeniusColimitPullbackFreeOfFactor p X hX _
         (isInCharacteristic_toScheme hX _) ((W m).ι ≫ j i) hWm
-        (IsOpenImmersion.isoOfRangeEq ((W m).ι ≫ j i)
+        (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((W m).ι ≫ j i)
           ((W m).ι ≫ j i).opensRange.ι (by simp)).hom
-        (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) M (K m) e₁
+        (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) M (K m) e₁
     · exact ⟨⟨z, hm⟩, hz⟩
   refine Stacks.Modules.isFiniteLocallyFree_of_free_iso_family.{u, u, u}
     (I := { W : X.Opens // P W }) (A := fun W => W.property.choose)
@@ -199,7 +201,7 @@ theorem isFiniteLocallyFree_of_frobeniusColimitPullback_of_openImmersion (X : Sc
 
 /-! ### The big h site -/
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (hpS : IsInCharacteristic S p)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hpS : IsInCharacteristic S p)
 
 include hpS
 
@@ -220,7 +222,7 @@ theorem isFiniteLocallyFree_of_bigHFrobeniusColimitPullback {ι : Type t}
     (h : ∀ i, SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((bigHFrobeniusColimitPullback B S hS p hpS (f i).op).obj M)) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} M := by
-  have hoi : ∀ i, IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i)) :=
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i)) :=
     isOpenImmersion_of_mem_bigHOver_zariskiPrecoverage B S hS hf
   exact isFiniteLocallyFree_of_frobeniusColimitPullback_of_openImmersion p
     ((BigHOver.toScheme B S hS).obj U) (isInCharacteristic_bigHOver B S hS p hpS U)
@@ -231,3 +233,4 @@ theorem isFiniteLocallyFree_of_bigHFrobeniusColimitPullback {ι : Type t}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -69,11 +69,11 @@ namespace Stacks.EtaleCohomology
 variable {X' X Y' Y : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
   (sq : IsPullback g' f' f g)
   (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 variable [CompactSpace Y] [QuasiSeparatedSpace Y] [CompactSpace Y'] [QuasiSeparatedSpace Y']
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j' : CompactificationOf (Over.mk f'))
+  (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
 
 /-- **Stacks Project, Tag 0GLE.** Consider a cartesian square
 ```

@@ -52,13 +52,15 @@ finiteness of the irreducible components.
 * [Stacks Project, Tag 0H3T](https://stacks.math.columbia.edu/tag/0H3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine criterion for weak normality: seminormality together with the prime-power
 divisibility condition for nonzerodivisors. -/
@@ -71,21 +73,21 @@ abbrev IsWeaklyNormalRing (A : Type*) [CommRing A] : Prop :=
 
 /-- The ring map underlying a morphism between the spectra of two rings. -/
 private def specHomRingHom {A B : Type u} [CommRing A] [CommRing B]
-    (f : Spec (.of B) ⟶ Spec (.of A)) : A →+* B :=
-  (Spec.preimage f).hom
+    (f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A)) : A →+* B :=
+  (AlgebraicGeometry.Spec.preimage f).hom
 
 private theorem specMap_specHomRingHom {A B : Type u} [CommRing A] [CommRing B]
-    (f : Spec (.of B) ⟶ Spec (.of A)) :
-    Scheme.Spec.map (CommRingCat.ofHom (specHomRingHom f)).op = f := by
+    (f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A)) :
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (specHomRingHom f)).op = f := by
   simp [specHomRingHom]
 
 private theorem specHomRingHom_specMap {A B : Type u} [CommRing A] [CommRing B]
-    (f : A →+* B) : specHomRingHom (Spec.map (CommRingCat.ofHom f)) = f := by
-  change specHomRingHom (Scheme.Spec.map (CommRingCat.ofHom f).op) = f
+    (f : A →+* B) : specHomRingHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) = f := by
+  change specHomRingHom (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op) = f
   simp [specHomRingHom]
 
 private theorem specHomRingHom_comp {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
-    (f : Spec (.of C) ⟶ Spec (.of B)) (g : Spec (.of B) ⟶ Spec (.of A)) :
+    (f : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (.of B)) (g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A)) :
     (specHomRingHom f).comp (specHomRingHom g) = specHomRingHom (f ≫ g) := by
   simp [specHomRingHom]
 
@@ -130,8 +132,8 @@ private theorem exists_sq_cube_of_field {K : Type u} [Field K] {x y : K}
 /-- A morphism from the spectrum of a field to `Spec A` lifts through the square-cube
 algebra of a pair with `x ^ 3 = y ^ 2`. -/
 private theorem exists_comp_squareCubeSpecMap {A : Type u} [CommRing A] (x y : A)
-    (h : x ^ 3 = y ^ 2) {K : Type u} [Field K] (g : Spec (.of K) ⟶ Spec (.of A)) :
-    ∃ l : Spec (.of K) ⟶ Spec (.of (SquareCubeAlgebra A x y)),
+    (h : x ^ 3 = y ^ 2) {K : Type u} [Field K] (g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of A)) :
+    ∃ l : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of (SquareCubeAlgebra A x y)),
       l ≫ squareCubeSpecMap A x y = g := by
   classical
   let ψ : A →+* K := specHomRingHom g
@@ -153,10 +155,10 @@ private theorem exists_comp_squareCubeSpecMap {A : Type u} [CommRing A] (x y : A
       CommRingCat.ofHom φ.toRingHom = CommRingCat.ofHom ψ := by
     ext b
     exact φ.commutes b
-  refine ⟨Spec.map (CommRingCat.ofHom φ.toRingHom), ?_⟩
-  change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-    Spec.map (CommRingCat.ofHom (algebraMap A (SquareCubeAlgebra A x y))) = g
-  rw [← Spec.map_comp, hcomp]
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom), ?_⟩
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (SquareCubeAlgebra A x y))) = g
+  rw [← AlgebraicGeometry.Spec.map_comp, hcomp]
   exact specMap_specHomRingHom g
 
 /-! ### The normalization of a reduced affine scheme -/
@@ -164,39 +166,39 @@ private theorem exists_comp_squareCubeSpecMap {A : Type u} [CommRing A] (x y : A
 /-- The identification of the normalization of a reduced affine scheme with the spectrum of
 the integral closure of its coordinate ring in its total ring of fractions. -/
 private def affineNormalizationIso (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    [IsReduced (Spec (.of A))] :
-    Scheme.normalizationScheme (Spec (.of A)) hA ≅
-      Spec (.of (integralClosure A (FractionRing A))) := by
-  let X := Spec (CommRingCat.of A)
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of A))] :
+    Scheme.normalizationScheme (AlgebraicGeometry.Spec (.of A)) hA ≅
+      AlgebraicGeometry.Spec (.of (integralClosure A (FractionRing A))) := by
+  let X := AlgebraicGeometry.Spec (CommRingCat.of A)
   let N := Scheme.normalizationScheme X hA
   let U : X.Opens := ⊤
   let e0 := preimageNormalizationIsoSpecIntegralClosure hA U X.topIso.symm
   let epre : (Scheme.normalization X hA ⁻¹ᵁ U).toScheme ≅ N :=
-    Scheme.isoOfEq N (Scheme.Hom.preimage_top (Scheme.normalization X hA)) ≪≫ N.topIso
+    AlgebraicGeometry.Scheme.isoOfEq N (AlgebraicGeometry.Scheme.Hom.preimage_top (Scheme.normalization X hA)) ≪≫ N.topIso
   exact epre.symm ≪≫ e0
 
 private theorem affineNormalizationIso_hom_map (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    [IsReduced (Spec (.of A))] :
-    (affineNormalizationIso A hA).hom ≫ Spec.map (CommRingCat.ofHom
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of A))] :
+    (affineNormalizationIso A hA).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (integralClosure A (FractionRing A)))) =
-      Scheme.normalization (Spec (.of A)) hA := by
-  let X := Spec (CommRingCat.of A)
+      Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA := by
+  let X := AlgebraicGeometry.Spec (CommRingCat.of A)
   let N := Scheme.normalizationScheme X hA
   let U : X.Opens := ⊤
   let f := Scheme.normalization X hA
   let epre : (f ⁻¹ᵁ U).toScheme ≅ N :=
-    Scheme.isoOfEq N (Scheme.Hom.preimage_top f) ≪≫ N.topIso
+    AlgebraicGeometry.Scheme.isoOfEq N (AlgebraicGeometry.Scheme.Hom.preimage_top f) ≪≫ N.topIso
   change (epre.symm ≪≫ preimageNormalizationIsoSpecIntegralClosure hA U X.topIso.symm).hom ≫
-    Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) = f
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) = f
   rw [Iso.trans_hom, Category.assoc,
     preimageNormalizationIsoSpecIntegralClosure_hom_comp hA U X.topIso.symm,
-    ← Scheme.Hom.resLE_eq_morphismRestrict (f := f) (U := U)]
+    ← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict (f := f) (U := U)]
   change epre.inv ≫ f.resLE U (f ⁻¹ᵁ U) le_rfl ≫ U.ι = f
-  rw [Scheme.Hom.resLE_comp_ι]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   simp [epre, f, U]
 
 /-- The spectrum of the prime-power algebra attached to a pair of divisibility witnesses maps
@@ -274,29 +276,29 @@ private theorem pPowerAlgebraToIntegralClosure_X (A : Type u) [CommRing A] {p : 
 /-- The normalization morphism of an affine scheme with finitely many irreducible components is
 dominant. -/
 private theorem isDominant_normalization_spec (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite) :
-    IsDominant (Scheme.normalization (Spec (.of A)) hA) := by
-  let : QuasiCompact (Spec (CommRingCat.of A)).fromGenericPointResidueFields :=
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite) :
+    AlgebraicGeometry.IsDominant (Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA) := by
+  let : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.fromGenericPointResidueFields (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
     Scheme.quasiCompactFromGenericPointResidueFields _ hA
-  let : QuasiSeparated (Spec (CommRingCat.of A)).fromGenericPointResidueFields :=
+  let : AlgebraicGeometry.QuasiSeparated (AlgebraicGeometry.Scheme.fromGenericPointResidueFields (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
     Scheme.quasiSeparatedFromGenericPointResidueFields _
   exact Scheme.normalization_isDominant _ hA
 
 /-- On a weakly normal affine scheme, every factorization of the normalization morphism
 through a universal homeomorphism is split by a section. -/
 private theorem exists_section_of_isWeaklyNormal (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    (hWN : Scheme.IsWeaklyNormal (Spec (.of A)) hA) {Y : Scheme.{u}}
-    (n : Scheme.normalizationScheme (Spec (.of A)) hA ⟶ Y) (c : Y ⟶ Spec (.of A))
-    (hc : UniversalHomeomorphism c) (hfac : n ≫ c = Scheme.normalization (Spec (.of A)) hA) :
-    ∃ k : Spec (.of A) ⟶ Y, k ≫ c = 𝟙 _ ∧ Scheme.normalization (Spec (.of A)) hA ≫ k = n := by
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    (hWN : Scheme.IsWeaklyNormal (AlgebraicGeometry.Spec (.of A)) hA) {Y : AlgebraicGeometry.Scheme.{u}}
+    (n : Scheme.normalizationScheme (AlgebraicGeometry.Spec (.of A)) hA ⟶ Y) (c : Y ⟶ AlgebraicGeometry.Spec (.of A))
+    (hc : UniversalHomeomorphism c) (hfac : n ≫ c = Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA) :
+    ∃ k : AlgebraicGeometry.Spec (.of A) ⟶ Y, k ≫ c = 𝟙 _ ∧ Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA ≫ k = n := by
   have := isDominant_normalization_spec A hA
-  let F : UniversalHomeomorphismFactorization (Scheme.normalization (Spec (.of A)) hA) :=
+  let F : UniversalHomeomorphismFactorization (Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA) :=
     ⟨Y, n, c, hfac, hc⟩
-  let W := Scheme.weakNormalizationFactorization (Spec (.of A)) hA
-  let hWinit := weakNormalizationFactorizationIsInitial (Scheme.normalization (Spec (.of A)) hA)
+  let W := Scheme.weakNormalizationFactorization (AlgebraicGeometry.Spec (.of A)) hA
+  let hWinit := weakNormalizationFactorizationIsInitial (Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA)
   have hWiso : IsIso W.toBase := hWN
   let α := hWinit.to F
   refine ⟨inv W.toBase ≫ α.hom, ?_, ?_⟩
@@ -305,14 +307,14 @@ private theorem exists_section_of_isWeaklyNormal (A : Type u) [CommRing A]
       _ = inv W.toBase ≫ W.toBase := by rw [α.hom_toBase]
       _ = 𝟙 _ := IsIso.inv_hom_id _
   · calc
-      Scheme.normalization (Spec (.of A)) hA ≫ inv W.toBase ≫ α.hom =
+      Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA ≫ inv W.toBase ≫ α.hom =
           (W.toMiddle ≫ W.toBase) ≫ inv W.toBase ≫ α.hom := by rw [W.fac]
       _ = W.toMiddle ≫ α.hom := by simp [Category.assoc]
       _ = n := α.toMiddle_hom
 
 /-- A section of the square-cube algebra over `A` produces a common square and cube root. -/
 private theorem exists_sq_cube_of_section {A : Type u} [CommRing A] {x y : A}
-    (k : Spec (.of A) ⟶ Spec (.of (SquareCubeAlgebra A x y)))
+    (k : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of (SquareCubeAlgebra A x y)))
     (hk : k ≫ squareCubeSpecMap A x y = 𝟙 _) : ∃ a : A, x = a ^ 2 ∧ y = a ^ 3 := by
   classical
   let I : Ideal (Polynomial A) := Ideal.span
@@ -320,7 +322,7 @@ private theorem exists_sq_cube_of_section {A : Type u} [CommRing A] {x y : A}
       Set (Polynomial A))
   let C := SquareCubeAlgebra A x y
   let ρ : C →+* A := specHomRingHom k
-  have hid : Spec.map (CommRingCat.ofHom (RingHom.id A)) = 𝟙 (Spec (CommRingCat.of A)) := by
+  have hid : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id A)) = 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) := by
     simp
   have hρ : ρ.comp (algebraMap A C) = RingHom.id A := by
     have hkring := congrArg specHomRingHom hk
@@ -343,33 +345,33 @@ private theorem exists_sq_cube_of_section {A : Type u} [CommRing A] {x y : A}
 /-- A weakly normal affine scheme has a common square and cube root for every compatible
 pair in its coordinate ring. -/
 private theorem exists_sq_cube_of_isWeaklyNormal (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    (hWN : Scheme.IsWeaklyNormal (Spec (.of A)) hA) (x y : A) (h : x ^ 3 = y ^ 2) :
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    (hWN : Scheme.IsWeaklyNormal (AlgebraicGeometry.Spec (.of A)) hA) (x y : A) (h : x ^ 3 = y ^ 2) :
     ∃ a : A, x = a ^ 2 ∧ y = a ^ 3 := by
   classical
   let C := SquareCubeAlgebra A x y
-  let cX : Spec (.of C) ⟶ Spec (.of A) := squareCubeSpecMap A x y
+  let cX : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (.of A) := squareCubeSpecMap A x y
   have hC : UniversalHomeomorphism cX := squareCubeSpecMap_universalHomeomorphism A x y h
-  have : IsIntegralHom cX :=
+  have : AlgebraicGeometry.IsIntegralHom cX :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective cX).mp hC |>.1
-  let f := (Spec (CommRingCat.of A)).fromGenericPointResidueFields
-  let : QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields _ hA
-  let : QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields _
-  let D := fun η : genericPoints (Spec (CommRingCat.of A)) =>
-    Spec (.of ((Spec (CommRingCat.of A)).residueField η.val))
-  let lift : (∐ D) ⟶ Spec (.of C) := Sigma.desc fun η => Classical.choose
+  let f := (AlgebraicGeometry.Scheme.fromGenericPointResidueFields (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  let : AlgebraicGeometry.QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields _ hA
+  let : AlgebraicGeometry.QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields _
+  let D := fun η : genericPoints (AlgebraicGeometry.Spec (CommRingCat.of A)) =>
+    AlgebraicGeometry.Spec (.of ((AlgebraicGeometry.Spec (CommRingCat.of A)).residueField η.val))
+  let lift : (∐ D) ⟶ AlgebraicGeometry.Spec (.of C) := Sigma.desc fun η => Classical.choose
     (exists_comp_squareCubeSpecMap x y h
-      ((Spec (CommRingCat.of A)).fromSpecResidueField η.val))
+      ((AlgebraicGeometry.Spec (CommRingCat.of A)).fromSpecResidueField η.val))
   have hlift : lift ≫ cX = f := by
     apply Sigma.hom_ext
     intro η
     rw [← Category.assoc, Sigma.ι_comp_desc]
     refine (Classical.choose_spec (exists_comp_squareCubeSpecMap x y h
-      ((Spec (CommRingCat.of A)).fromSpecResidueField η.val))).trans ?_
-    exact ((Spec (CommRingCat.of A)).genericPointResidueSpectrum_ι_fromGenericPointResidueFields
-      η).symm
-  let lift' : (Spec (CommRingCat.of A)).genericPointResidueSpectrum ⟶ Spec (.of C) := lift
+      ((AlgebraicGeometry.Spec (CommRingCat.of A)).fromSpecResidueField η.val))).trans ?_
+    exact ((AlgebraicGeometry.Scheme.genericPointResidueSpectrum_ι_fromGenericPointResidueFields (AlgebraicGeometry.Spec (CommRingCat.of A))
+      η)).symm
+  let lift' : (AlgebraicGeometry.Scheme.genericPointResidueSpectrum (AlgebraicGeometry.Spec (CommRingCat.of A))) ⟶ AlgebraicGeometry.Spec (.of C) := lift
   have hlift' : lift' ≫ cX = f := hlift
   obtain ⟨k, hk, -⟩ := exists_section_of_isWeaklyNormal A hA hWN
     (f.normalizationDesc lift' cX hlift'.symm) cX hC (f.normalizationDesc_comp lift' cX hlift'.symm)
@@ -499,7 +501,7 @@ private theorem relativeWeakNormalization_le_bot {A : Type u} [CommRing A]
     (hcrit : ∀ (p : ℕ), p.Prime → ∀ z w : A,
       IsRegular z → z ^ p ∣ w ^ p → z ∣ (p : A) * w → z ∣ w)
     [_root_.IsReduced A]
-    (hdom : IsDominant (Scheme.Spec.map
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))).op)) :
     relativeWeakNormalization A (integralClosure A (FractionRing A)) ≤ ⊥ := by
   classical
@@ -593,15 +595,15 @@ private theorem dvd_of_algebraMap_eq_mk' {A : Type u} [CommRing A] {z w c : A}
 /-- The coordinate ring of a weakly normal affine scheme satisfies the prime-power
 divisibility condition for nonzerodivisors. -/
 private theorem dvd_of_isWeaklyNormal (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    (hWN : Scheme.IsWeaklyNormal (Spec (.of A)) hA) {p : ℕ} (hp : p.Prime) {z w : A}
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    (hWN : Scheme.IsWeaklyNormal (AlgebraicGeometry.Spec (.of A)) hA) {p : ℕ} (hp : p.Prime) {z w : A}
     (hz : IsRegular z) (hpow : z ^ p ∣ w ^ p) (hlin : z ∣ (p : A) * w) : z ∣ w := by
   classical
   have : _root_.IsReduced ↥(CommRingCat.of A) :=
     Stacks.RingTheory.Seminormal.isReduced_of_exists_sq_cube
       (exists_sq_cube_of_isWeaklyNormal A hA hWN)
-  have hredX : IsReduced (Spec (CommRingCat.of A)) := inferInstance
+  have hredX : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of A)) := inferInstance
   obtain ⟨x, hx⟩ := hpow
   obtain ⟨y, hy⟩ := hlin
   let C := Polynomial A ⧸ Ideal.span
@@ -609,28 +611,28 @@ private theorem dvd_of_isWeaklyNormal (A : Type u) [CommRing A]
       Polynomial.C (p : A) * Polynomial.X - Polynomial.C y}
   let B := integralClosure A (FractionRing A)
   let qMap := pPowerAlgebraToIntegralClosure A hp.pos x y z w hz hx.symm hy.symm
-  let cX : Spec (.of C) ⟶ Spec (CommRingCat.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A C))
+  let cX : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))
   have hC : UniversalHomeomorphism cX := by
     simpa [cX, C] using universalHomeomorphism_spec_quotient_of_pPower_mul x y p hp
       (natCast_pow_mul_eq_pow_of_isRegular hz hx hy)
   let eNorm := affineNormalizationIso A hA
-  let fNorm := Scheme.normalization (Spec (.of A)) hA
-  have hNormMap : eNorm.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)) = fNorm :=
+  let fNorm := Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA
+  have hNormMap : eNorm.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) = fNorm :=
     affineNormalizationIso_hom_map A hA
-  let nC : Scheme.normalizationScheme (Spec (.of A)) hA ⟶ Spec (.of C) :=
-    eNorm.hom ≫ Spec.map (CommRingCat.ofHom qMap.toRingHom)
+  let nC : Scheme.normalizationScheme (AlgebraicGeometry.Spec (.of A)) hA ⟶ AlgebraicGeometry.Spec (.of C) :=
+    eNorm.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom qMap.toRingHom)
   have hcompRing : CommRingCat.ofHom (algebraMap A C) ≫
       CommRingCat.ofHom qMap.toRingHom = CommRingCat.ofHom (algebraMap A B) := by
     ext a
     exact congrArg (fun v : B => (v : FractionRing A)) (qMap.commutes a)
   have hfac : nC ≫ cX = fNorm := by
     dsimp only [nC, cX]
-    rw [Category.assoc, ← Spec.map_comp, hcompRing]
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hcompRing]
     exact hNormMap
   obtain ⟨k, -, hNk⟩ := exists_section_of_isWeaklyNormal A hA hWN nC cX hC hfac
-  have hNk' : Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ k =
-      Spec.map (CommRingCat.ofHom qMap.toRingHom) := by
+  have hNk' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ k =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom qMap.toRingHom) := by
     apply (cancel_epi eNorm.hom).mp
     rw [← Category.assoc, hNormMap]
     exact hNk
@@ -667,18 +669,18 @@ private theorem exists_retraction_of_range {A D B : Type u} [CommRing A] [CommRi
 /-- For a reduced affine scheme `Spec A`, the map to it from the spectrum of the integral closure
 of `A` in its total ring of fractions is dominant. -/
 private theorem isDominant_specMap_integralClosure (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    [IsReduced (Spec (.of A))] :
-    IsDominant (Scheme.Spec.map
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of A))] :
+    AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))).op) := by
   have := isDominant_normalization_spec A hA
-  have hcomp : IsDominant ((affineNormalizationIso A hA).hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A))))) := by
+  have hcomp : AlgebraicGeometry.IsDominant ((affineNormalizationIso A hA).hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A))))) := by
     rw [affineNormalizationIso_hom_map A hA]
     infer_instance
-  exact IsDominant.of_comp (affineNormalizationIso A hA).hom
-    (Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))))
+  exact AlgebraicGeometry.IsDominant.of_comp (affineNormalizationIso A hA).hom
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))))
     (H := hcomp)
 
 /-- If the relative weak normalization of `A` in its integral closure is trivial, every affine
@@ -686,29 +688,29 @@ factorization of the normalization morphism through a universal homeomorphism ad
 retraction. -/
 private theorem exists_retraction_of_relativeWeakNormalization_le_bot (A : Type u)
     [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    [IsReduced (Spec (.of A))]
-    (hdom : IsDominant (Scheme.Spec.map
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of A))]
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))).op))
     (hRbot : relativeWeakNormalization A (integralClosure A (FractionRing A)) ≤ ⊥)
-    {D : Type u} [CommRing D] (m : Scheme.normalizationScheme (Spec (.of A)) hA ⟶ Spec (.of D))
-    (t : Spec (.of D) ⟶ Spec (.of A)) (ht : UniversalHomeomorphism t)
-    (hfac : m ≫ t = Scheme.normalization (Spec (.of A)) hA) :
+    {D : Type u} [CommRing D] (m : Scheme.normalizationScheme (AlgebraicGeometry.Spec (.of A)) hA ⟶ AlgebraicGeometry.Spec (.of D))
+    (t : AlgebraicGeometry.Spec (.of D) ⟶ AlgebraicGeometry.Spec (.of A)) (ht : UniversalHomeomorphism t)
+    (hfac : m ≫ t = Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA) :
     ∃ g : D →+* A, g.comp (specHomRingHom t) = RingHom.id A ∧
       (algebraMap A (integralClosure A (FractionRing A))).comp g =
         specHomRingHom ((affineNormalizationIso A hA).inv ≫ m) := by
   let B := integralClosure A (FractionRing A)
   let fAD : A →+* D := specHomRingHom t
   let : Algebra A D := fAD.toAlgebra
-  have hFmap : Spec.map (CommRingCat.ofHom (algebraMap A D)) = t := specMap_specHomRingHom t
+  have hFmap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A D)) = t := specMap_specHomRingHom t
   have hADuh : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A D)).op) := by
-    change UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A D)))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A D)).op) := by
+    change UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A D)))
     rwa [hFmap]
   let gDB : D →+* B := specHomRingHom ((affineNormalizationIso A hA).inv ≫ m)
   have hMapComp : ((affineNormalizationIso A hA).inv ≫ m) ≫ t =
-      Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) := by
     rw [Category.assoc, hfac, ← affineNormalizationIso_hom_map A hA, Iso.inv_hom_id_assoc]
   have hRingComp : gDB.comp fAD = algebraMap A B := by
     have hh := congrArg specHomRingHom hMapComp
@@ -723,72 +725,72 @@ private theorem exists_retraction_of_relativeWeakNormalization_le_bot (A : Type 
 factorization of the normalization morphism through a universal homeomorphism with affine
 middle is split by a section. -/
 private theorem exists_section_of_relativeWeakNormalization_le_bot (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    [IsReduced (Spec (.of A))]
-    (hdom : IsDominant (Scheme.Spec.map
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of A))]
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))).op))
     (hRbot : relativeWeakNormalization A (integralClosure A (FractionRing A)) ≤ ⊥)
-    {M : Scheme.{u}} [IsAffine M] (m : Scheme.normalizationScheme (Spec (.of A)) hA ⟶ M)
-    (t : M ⟶ Spec (.of A)) (ht : UniversalHomeomorphism t)
-    (hfac : m ≫ t = Scheme.normalization (Spec (.of A)) hA) :
-    ∃ β : Spec (.of A) ⟶ M, Scheme.normalization (Spec (.of A)) hA ≫ β = m ∧ β ≫ t = 𝟙 _ := by
-  let eW : Spec (.of Γ(M, ⊤)) ≅ M := M.isoSpec.symm
+    {M : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine M] (m : Scheme.normalizationScheme (AlgebraicGeometry.Spec (.of A)) hA ⟶ M)
+    (t : M ⟶ AlgebraicGeometry.Spec (.of A)) (ht : UniversalHomeomorphism t)
+    (hfac : m ≫ t = Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA) :
+    ∃ β : AlgebraicGeometry.Spec (.of A) ⟶ M, Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA ≫ β = m ∧ β ≫ t = 𝟙 _ := by
+  let eW : AlgebraicGeometry.Spec (.of Γ(M, ⊤)) ≅ M := M.isoSpec.symm
   obtain ⟨g, hg, hgB⟩ := exists_retraction_of_relativeWeakNormalization_le_bot A hA hdom hRbot
     (m ≫ eW.inv) (eW.hom ≫ t)
     (universalHomeomorphism_hasTwoOutOfThreeProperty.toIsStableUnderComposition.comp_mem
       eW.hom t (universalHomeomorphism_of_isIso eW.hom) ht)
     (by rw [Category.assoc, Iso.inv_hom_id_assoc, hfac])
-  have hFmap : Spec.map (CommRingCat.ofHom (specHomRingHom (eW.hom ≫ t))) = eW.hom ≫ t :=
+  have hFmap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (specHomRingHom (eW.hom ≫ t))) = eW.hom ≫ t :=
     specMap_specHomRingHom _
-  have hgm : Spec.map (CommRingCat.ofHom
+  have hgm : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (specHomRingHom ((affineNormalizationIso A hA).inv ≫ m ≫ eW.inv))) =
       (affineNormalizationIso A hA).inv ≫ m ≫ eW.inv :=
     specMap_specHomRingHom _
-  refine ⟨Spec.map (CommRingCat.ofHom g) ≫ eW.hom, ?_, ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ eW.hom, ?_, ?_⟩
   · rw [← affineNormalizationIso_hom_map A hA]
     calc
       ((affineNormalizationIso A hA).hom ≫
-          Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A))))) ≫
-          Spec.map (CommRingCat.ofHom g) ≫ eW.hom =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A))))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ eW.hom =
           (affineNormalizationIso A hA).hom ≫
-            (Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) ≫
-              Spec.map (CommRingCat.ofHom g)) ≫ eW.hom := by simp [Category.assoc]
-      _ = (affineNormalizationIso A hA).hom ≫ Spec.map (CommRingCat.ofHom g ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) ≫
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)) ≫ eW.hom := by simp [Category.assoc]
+      _ = (affineNormalizationIso A hA).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g ≫
           CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) ≫ eW.hom := by
-        rw [← Spec.map_comp]
+        rw [← AlgebraicGeometry.Spec.map_comp]
       _ = (affineNormalizationIso A hA).hom ≫
           ((affineNormalizationIso A hA).inv ≫ m ≫ eW.inv) ≫ eW.hom := by
         rw [← CommRingCat.ofHom_comp, hgB, hgm]
       _ = m := by simp
-  · rw [Category.assoc, ← hFmap, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hg]
+  · rw [Category.assoc, ← hFmap, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hg]
     simp
 
 /-- An affine scheme whose coordinate ring satisfies the two ring conditions is weakly
 normal. -/
 private theorem isWeaklyNormal_spec_of_isWeaklyNormalRing (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens,
-      IsCompact (U : Set (Spec (.of A))) → (irreducibleComponents U).Finite)
-    (hR : IsWeaklyNormalRing A) : Scheme.IsWeaklyNormal (Spec (.of A)) hA := by
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens,
+      IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) → (irreducibleComponents U).Finite)
+    (hR : IsWeaklyNormalRing A) : Scheme.IsWeaklyNormal (AlgebraicGeometry.Spec (.of A)) hA := by
   obtain ⟨hSemiA, hcrit⟩ := hR
   have hredA : _root_.IsReduced A := seminormalRing_isReduced hSemiA
   have : _root_.IsReduced ↥(CommRingCat.of A) := hredA
-  have hredX : IsReduced (Spec (CommRingCat.of A)) := inferInstance
-  let fNorm := Scheme.normalization (Spec (.of A)) hA
-  have : IsDominant fNorm := isDominant_normalization_spec A hA
+  have hredX : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of A)) := inferInstance
+  let fNorm := Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hA
+  have : AlgebraicGeometry.IsDominant fNorm := isDominant_normalization_spec A hA
   have hdom := isDominant_specMap_integralClosure A hA
-  let W := Scheme.weakNormalizationFactorization (Spec (.of A)) hA
+  let W := Scheme.weakNormalizationFactorization (AlgebraicGeometry.Spec (.of A)) hA
   let hWinit := weakNormalizationFactorizationIsInitial fNorm
-  have : IsIntegralHom W.toBase :=
+  have : AlgebraicGeometry.IsIntegralHom W.toBase :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective
       W.toBase).mp W.universalHomeomorphism |>.1
-  have : IsAffine W.middle := isAffine_of_isAffineHom W.toBase
+  have : AlgebraicGeometry.IsAffine W.middle := AlgebraicGeometry.isAffine_of_isAffineHom W.toBase
   obtain ⟨βhom, hβMiddle, hβBase⟩ := exists_section_of_relativeWeakNormalization_le_bot A hA
     hdom (relativeWeakNormalization_le_bot hSemiA hcrit hdom) W.toMiddle W.toBase
     W.universalHomeomorphism W.fac
   let Fid : UniversalHomeomorphismFactorization fNorm :=
-    ⟨Spec (CommRingCat.of A), fNorm, 𝟙 _, by simp,
-      universalHomeomorphism_of_isIso (𝟙 (Spec (CommRingCat.of A)))⟩
+    ⟨AlgebraicGeometry.Spec (CommRingCat.of A), fNorm, 𝟙 _, by simp,
+      universalHomeomorphism_of_isIso (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))⟩
   let α := hWinit.to Fid
   let β : Fid ⟶ W := ⟨βhom, hβMiddle, hβBase⟩
   have hαbase : α.hom = W.toBase := by simpa [Fid] using α.hom_toBase
@@ -807,9 +809,9 @@ is weakly normal exactly when its coordinate ring is seminormal and satisfies th
 divisibility condition for nonzerodivisors. -/
 @[stacks 0H3T]
 theorem isWeaklyNormal_spec_iff (A : Type u) [CommRing A]
-    (hA : ∀ U : (Spec (.of A)).Opens, IsCompact (U : Set (Spec (.of A))) →
+    (hA : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens, IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) →
       (irreducibleComponents U).Finite) :
-    Scheme.IsWeaklyNormal (Spec (.of A)) hA ↔ IsWeaklyNormalRing A :=
+    Scheme.IsWeaklyNormal (AlgebraicGeometry.Spec (.of A)) hA ↔ IsWeaklyNormalRing A :=
   ⟨fun hWN => ⟨isSeminormalRing_of_exists_sq_cube (exists_sq_cube_of_isWeaklyNormal A hA hWN),
       fun _ hp _ _ hz => dvd_of_isWeaklyNormal A hA hWN hp hz⟩,
     isWeaklyNormal_spec_of_isWeaklyNormalRing A hA⟩
@@ -817,3 +819,4 @@ theorem isWeaklyNormal_spec_iff (A : Type u) [CommRing A]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,7 +56,9 @@ pullbacks through Stacks 0B6Y. The third is the commutation of the Gysin maps of
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding zeroScheme
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding zeroScheme
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -197,7 +199,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 /-- A base change square of the test schemes induces a commuting square on the divisors. -/
 private theorem gysinDivisorBaseChangeIso_hom_comp_snd_comp {T T' : Scheme.{u}} (g : T ⟶ X)
     (h : T' ⟶ T)
-    (h' : pullback (gysinTripleInclusion L s) (h ≫ g) ⟶ pullback (gysinTripleInclusion L s) g)
+    (h' : Limits.pullback (gysinTripleInclusion L s) (h ≫ g) ⟶ Limits.pullback (gysinTripleInclusion L s) g)
     (w : pullback.snd (gysinTripleInclusion L s) (h ≫ g) ≫ h =
       h' ≫ pullback.snd (gysinTripleInclusion L s) g) :
     (gysinDivisorBaseChangeIso L s (h ≫ g)).hom ≫ h' ≫ pullback.snd (gysinTripleInclusion L s) g =
@@ -209,7 +211,7 @@ the divisor commutes with proper pushforward along a proper morphism `h : T' ⟶
 schemes and its base change `h'`. -/
 theorem gysinBivariantCap_properChowPushforward {T T' : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback (gysinTripleInclusion L s) (h ≫ g) ⟶ pullback (gysinTripleInclusion L s) g)
+    (h' : Limits.pullback (gysinTripleInclusion L s) (h ≫ g) ⟶ Limits.pullback (gysinTripleInclusion L s) g)
     [IsProper h']
     (sq : IsPullback (pullback.snd (gysinTripleInclusion L s) (h ≫ g)) h' h
       (pullback.snd (gysinTripleInclusion L s) g))
@@ -269,7 +271,7 @@ relative dimension `r` and its base change `h'`. -/
 theorem gysinBivariantCap_flatPullbackChow {T T' : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback (gysinTripleInclusion L s) (h ≫ g) ⟶ pullback (gysinTripleInclusion L s) g)
+    (h' : Limits.pullback (gysinTripleInclusion L s) (h ≫ g) ⟶ Limits.pullback (gysinTripleInclusion L s) g)
     [LocallyOfFiniteType h'] [Flat h']
     (sq : IsPullback (pullback.snd (gysinTripleInclusion L s) (h ≫ g)) h' h
       (pullback.snd (gysinTripleInclusion L s) g))
@@ -296,7 +298,7 @@ theorem gysinBivariantCap_flatPullbackChow {T T' : Scheme.{u}} (g : T ⟶ X)
       gysinTripleDivisor L s (h ≫ g) := zeroScheme_pullback_pullback h g L s
   set d := zeroSchemePullbackHom h (gysinTripleModule L g) (gysinTripleSection L s g)
   set u₁ : (pullbackZeroScheme h (gysinTripleModule L g) (gysinTripleSection L s g)).subscheme ⟶
-      pullback (gysinTripleInclusion L s) (h ≫ g) :=
+      Limits.pullback (gysinTripleInclusion L s) (h ≫ g) :=
     eqToHom (congrArg Scheme.IdealSheafData.subscheme hZZ) ≫ Ψ'.hom with hu₁def
   have hsq : d ≫ Ψ.hom = u₁ ≫ h' := by
     refine (cancel_mono (pullback.snd (gysinTripleInclusion L s) g)).1 ?_
@@ -354,12 +356,12 @@ Stacks 0B6Y. -/
 private theorem gysinBivariantCap_gysin_comparison {T : Scheme.{u}} (g : T ⟶ X) (M : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property M]
     (t : Γ(M, ⊤))
-    (e : pullback (gysinTripleInclusion L s) ((zeroScheme T M t).subschemeι ≫ g) ≅
-      (zeroScheme (pullback (gysinTripleInclusion L s) g)
+    (e : Limits.pullback (gysinTripleInclusion L s) ((zeroScheme T M t).subschemeι ≫ g) ≅
+      (zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subscheme)
-    (he : e.hom ≫ (zeroScheme (pullback (gysinTripleInclusion L s) g)
+    (he : e.hom ≫ (zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subschemeι =
@@ -373,7 +375,7 @@ private theorem gysinBivariantCap_gysin_comparison {T : Scheme.{u}} (g : T ⟶ X
     ((e₀.hom ≫ eqToHom (congrArg Scheme.IdealSheafData.subscheme
         (zeroScheme_pullback_comp (zeroScheme T M t).subschemeι g L s)) ≫
       (gysinDivisorBaseChangeIso L s ((zeroScheme T M t).subschemeι ≫ g)).hom) ≫ e.hom) ≫
-      (zeroScheme (pullback (gysinTripleInclusion L s) g)
+      (zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subschemeι =
@@ -398,17 +400,17 @@ theorem gysinBivariantCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteT
     (M : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property M]
     (t : Γ(M, ⊤)) (k : ℤ)
-    (e : pullback (gysinTripleInclusion L s) ((zeroScheme T M t).subschemeι ≫ g) ≅
-      (zeroScheme (pullback (gysinTripleInclusion L s) g)
+    (e : Limits.pullback (gysinTripleInclusion L s) ((zeroScheme T M t).subschemeι ≫ g) ≅
+      (zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subscheme)
-    (he : e.hom ≫ (zeroScheme (pullback (gysinTripleInclusion L s) g)
+    (he : e.hom ≫ (zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subschemeι =
       bivariantBaseChangeMap (gysinTripleInclusion L s) g (zeroScheme T M t).subschemeι)
-    (hbase : e.hom ≫ ((zeroScheme (pullback (gysinTripleInclusion L s) g)
+    (hbase : e.hom ≫ ((zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subschemeι ≫ pullback.fst (gysinTripleInclusion L s) g ≫
@@ -418,7 +420,7 @@ theorem gysinBivariantCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteT
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C
       (pullback.fst (gysinTripleInclusion L s) ((zeroScheme T M t).subschemeι ≫ g) ≫
         (gysinTripleInclusion L s ≫ sX))
-      ((zeroScheme (pullback (gysinTripleInclusion L s) g)
+      ((zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subschemeι ≫ pullback.fst (gysinTripleInclusion L s) g ≫
@@ -427,7 +429,7 @@ theorem gysinBivariantCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteT
     properChowPushforward C
         (pullback.fst (gysinTripleInclusion L s) ((zeroScheme T M t).subschemeι ≫ g) ≫
           (gysinTripleInclusion L s ≫ sX))
-        ((zeroScheme (pullback (gysinTripleInclusion L s) g)
+        ((zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
           ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
             M t)).subschemeι ≫ pullback.fst (gysinTripleInclusion L s) g ≫
@@ -496,7 +498,7 @@ theorem gysinBivariantCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteT
       gysinDivisorBaseChangeIso_hom_comp_structureMorphism] :
     ((e₀.hom ≫ eqToHom (congrArg Scheme.IdealSheafData.subscheme hZ') ≫
       (gysinDivisorBaseChangeIso L s ((zeroScheme T M t).subschemeι ≫ g)).hom) ≫ e.hom) ≫
-      ((zeroScheme (pullback (gysinTripleInclusion L s) g)
+      ((zeroScheme (Limits.pullback (gysinTripleInclusion L s) g)
         ((Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s) g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (gysinTripleInclusion L s) g)
           M t)).subschemeι ≫ pullback.fst (gysinTripleInclusion L s) g ≫

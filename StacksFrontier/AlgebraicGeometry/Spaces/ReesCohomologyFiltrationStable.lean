@@ -36,12 +36,13 @@ one: comparing the two statements themselves unfolds the rings of global functio
 spaces of the square.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Polynomial
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -84,8 +85,9 @@ theorem ModuleCat.eq_zero_of_sum_comparison {C C' : Type*} [Category C] [Categor
     _ = c'.hom.hom 0 := (map_zero _).symm
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The derived global sections of a multiplication by a global regular function multiply each
 element by that function. -/
@@ -108,7 +110,7 @@ It is a structure over the data of the square, so that a square spelled through 
 of a `BaseChangeDiagram` is compared with its components argument by argument. -/
 structure CohomologyPullbackSmulIndependent {X X' Y Y' : AlgebraicSpaces B S hS} (g' : X' ⟶ X)
     (f' : X' ⟶ Y') (f : X ⟶ Y) (N : Modules.{u, u} B S hS X.obj X.property)
-    (hN : N.IsQuasicoherentOnSite) (haff : IsAffineHom B S hS g'.hom)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (haff : IsAffineHom B S hS g'.hom)
     (hflat : IsFlat B S hS g'.hom) (p : ℕ)
     (c : ℕ → RingCat.sectionsSubring
       (ringSheaf (smallEtaleRingedSite B S hS Y'.obj Y'.property).O).obj) : Prop where
@@ -123,8 +125,8 @@ structure CohomologyPullbackSmulIndependent {X X' Y Y' : AlgebraicSpaces B S hS}
 a basis `(bₖ)` of `Γ(Y', 𝒪)` over `Γ(Y, 𝒪)` stays independent in cohomology. -/
 theorem BaseChangeDiagram.cohomologyPullbackSmulIndependent (D : BaseChangeDiagram B S hS)
     (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] (V₀' : SmallEtale B S hS D.Y'.obj)
-    [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hg : IsFlat B S hS D.g.hom)
+    [IsIso V₀'.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hg : IsFlat B S hS D.g.hom)
     (hqc : IsQuasiCompact B S hS D.f.hom) (hqs : IsQuasiSeparated B S hS D.f.hom) (p : ℕ)
     (b : Module.Basis ℕ (RingCat.sectionsSubring
         (ringSheaf (smallEtaleRingedSite B S hS D.Y.obj D.Y.property).O).obj)
@@ -144,15 +146,15 @@ carrying `u : N ⟶ W` to the unit and `ρₖ` to multiplication by `sₖ = f'�
 theorem eq_zero_of_sum_cohomology_comparison_of_isPullback {X X' Y Y' : AlgebraicSpaces B S hS}
     (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (hsq : IsPullback g' f' f g)
     (V₀ : SmallEtale B S hS Y.obj) [IsIso V₀.obj.hom] (V₀' : SmallEtale B S hS Y'.obj)
-    [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hg : IsFlat B S hS g.hom)
+    [IsIso V₀'.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hg : IsFlat B S hS g.hom)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom) (p : ℕ)
     (b : Module.Basis ℕ (RingCat.sectionsSubring
         (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj)
       ((globalSectionsRestrictScalars B S hS g).obj
         (ModuleCat.of _ (RingCat.sectionsSubring
           (ringSheaf (smallEtaleRingedSite B S hS Y'.obj Y'.property).O).obj))))
-    (N : Modules.{u, u} B S hS X.obj X.property) (hN : N.IsQuasicoherentOnSite)
+    (N : Modules.{u, u} B S hS X.obj X.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {W : Modules.{u, u} B S hS X.obj X.property} (u : N ⟶ W)
     (β : W ⟶ (modulePushforward B S hS g').obj ((modulePullback B S hS g').obj N))
     (hu : u ≫ β = (modulePullbackAdjunction B S hS g').unit.app N)
@@ -198,7 +200,7 @@ theorem eq_zero_of_sum_cohomology_comparison_of_isPullback {X X' Y Y' : Algebrai
 
 section Rees
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
@@ -230,9 +232,9 @@ theorem reesTotalCohomologyAction_apply (N : Modules.{u, u} B S hS X.obj X.prope
 
 /-- **The monomials are independent in `H^p(X, π_*ψ_*ψ^*π^*N)`** (Stacks 073K): if
 `∑ₖ tᵏ · u(yₖ) = 0`, with `u : H^p(X, N) ⟶ H^p(X, V)` induced by the units, then all `yₖ = 0`. -/
-theorem eq_zero_of_sum_reesTotalCohomologyAction (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem eq_zero_of_sum_reesTotalCohomologyAction (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
-    (N : Modules.{u, u} B S hS X.obj X.property) (hN : N.IsQuasicoherentOnSite) (p : ℕ)
+    (N : Modules.{u, u} B S hS X.obj X.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (p : ℕ)
     (v : ℕ →₀ (modulesCohomologyFunctor B S hS X p).obj N)
     (hv : (v.sum fun k y => reesTotalCohomologyAction B S hS T f J N p (Polynomial.X ^ k)
       (((modulesCohomologyFunctor B S hS X p).map
@@ -247,10 +249,10 @@ theorem eq_zero_of_sum_reesTotalCohomologyAction (hZ : B.Contains (⊤_ Scheme.{
   have : IsIso V₀.obj.hom := IsIso.id (yoneda.obj T)
   have : IsIso V₀'.obj.hom :=
     IsIso.id (yoneda.obj (algebraSpectrumOver B S hS T (basePolynomialRing B S hS T)))
-  have : IsAffine (chartScheme V₀) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-  have : IsAffine (chartScheme V₀') :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine (chartScheme V₀) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  have : AlgebraicGeometry.IsAffine (chartScheme V₀') :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (algebraSpectrumOver B S hS T (basePolynomialRing B S hS T))))
   refine eq_zero_of_sum_cohomology_comparison_of_isPullback B S hS
     (algebraBaseChangeProjection B S hS T f (basePolynomialRing B S hS T))
@@ -274,7 +276,7 @@ end Rees
 
 section Filtration
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
 
@@ -345,3 +347,4 @@ end Filtration
 end AlgebraicGeometry.Space
 
 end
+end Stacks

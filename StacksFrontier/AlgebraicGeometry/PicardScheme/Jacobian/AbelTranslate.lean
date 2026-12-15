@@ -33,11 +33,11 @@ universe u
 namespace Stacks.RigidifiedPicard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-  [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
+  [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (P : Grp (Over (Spec (.of k))))
   (e : yonedaGrp.obj P ≅ functor f σ hσ) (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : Spec (.of k), AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
 
 /-- Pullback of Picard classes along a morphism of schemes commutes with subtraction. -/
 private theorem schemePullbackClass_sub {Y Z : Scheme.{u}} (g : Y ⟶ Z)
@@ -52,14 +52,14 @@ private theorem schemePullbackClass_neg {Y Z : Scheme.{u}} (g : Y ⟶ Z)
     Stacks.Picard.schemePullbackClass g (-x) = -Stacks.Picard.schemePullbackClass g x :=
   map_neg (Stacks.Picard.schemePullbackClassHom g) x
 
-omit [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- Normalisation along `σ` is additive: it commutes with subtraction of classes. -/
 theorem normalize_sub (T : Over (Spec (.of k))) (c c' : Stacks.Picard.ofScheme (bc f T)) :
     normalize f σ hσ T (c - c') = normalize f σ hσ T c - normalize f σ hσ T c' := by
   rw [normalize, normalize, normalize, schemePullbackClass_sub, schemePullbackClass_sub]
   abel
 
-omit [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- Normalising `normalize c - c'` along `σ` gives the normalisation of `c - c'`. -/
 theorem normalize_normalize_sub (T : Over (Spec (.of k))) (c c' : Stacks.Picard.ofScheme (bc f T)) :
     normalize f σ hσ T (normalize f σ hσ T c - c') = normalize f σ hσ T (c - c') := by
@@ -75,12 +75,12 @@ def translateClass {T : Over (Spec (.of k))} (a : T ⟶ degreeLocusOver f hdim �
   normalize f σ hσ T (classOfElt f σ hσ (homElt f σ hσ P e (a ≫ degreeLocusι f hdim σ hσ P e d)) -
     Stacks.Picard.schemePullbackClass (pullback.fst f T.hom) θ)
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 include hθ in
 /-- The class `translateClass θ a` has degree `0` on every fibre of `X_T ⟶ T`. -/
 theorem degree_translateClass {T : Over (Spec (.of k))}
     (a : T ⟶ degreeLocusOver f hdim σ hσ P e d) (t : T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (translateClass f hdim σ hσ P e θ a) = 0 := by
   rw [translateClass, normalize, map_sub, relativeInvertibleDegreeHomAt_bcProj f hdim T t,
     sub_zero, map_sub, relativeInvertibleDegreeHomAt_fst f hdim θ T t, hθ,
@@ -94,7 +94,7 @@ def translateElt {T : Over (Spec (.of k))} (a : T ⟶ degreeLocusOver f hdim σ 
     (schemePullbackClass_bcSection_normalize f σ hσ T _)
     (degree_translateClass f hdim σ hσ P e θ hθ a)
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- The class underlying `translateElt θ a` is `translateClass θ a`. -/
 theorem smallEquiv_translateElt {T : Over (Spec (.of k))}
     (a : T ⟶ degreeLocusOver f hdim σ hσ P e d) :
@@ -103,7 +103,7 @@ theorem smallEquiv_translateElt {T : Over (Spec (.of k))}
       translateClass f hdim σ hσ P e θ a :=
   smallEquiv_mkZero _ _ _ _ _ _ _
 
-omit [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- The class attached to a `T`-point of `Pic_{X/k,σ}` pulls back to `0` along the section
 `σ_T : T ⟶ X_T`. -/
 theorem rigid_classOfElt {T : Over (Spec (.of k))}
@@ -111,7 +111,7 @@ theorem rigid_classOfElt {T : Over (Spec (.of k))}
     Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) (classOfElt f σ hσ x) = 0 :=
   (mem_group_iff f σ hσ T _).1 (Multiplicative.toAdd x : group f σ hσ T).property
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- Translation by `θ^{-1}` is a bijection from the `T`-points of `P^d` to
 `Pic⁰_{X/k,σ}(T)`. -/
 theorem translateElt_bijective {T : Over (Spec (.of k))} :
@@ -133,7 +133,7 @@ theorem translateElt_bijective {T : Over (Spec (.of k))} :
     have hb : Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) b = 0 :=
       (mem_group_iff f σ hσ T _).1 ((Multiplicative.toAdd z : groupZero f hdim σ hσ T) :
         group f σ hσ T).property
-    have hb0 : ∀ t, relativeInvertibleDegreeHomAt (bcProj f T)
+    have hb0 : ∀ t, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T)
         (topologicalKrullDim_fiber_bcProj_le f hdim T) t b = 0 := fun t => by
       have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd z).property t
       rwa [degree_apply] at h
@@ -150,7 +150,7 @@ theorem translateElt_bijective {T : Over (Spec (.of k))} :
     rw [smallEquiv_translateElt, translateClass, ha, homElt_eltHom, classOfElt_mkElt, hcdef,
       normalize_normalize_sub, add_sub_cancel_right, normalize_eq_self f σ hσ T b hb]
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- Translation by `θ^{-1}` is natural in `T`: it commutes with base change along `g : T' ⟶ T`. -/
 theorem translateElt_comp {T T' : Over (Spec (.of k))} (g : T' ⟶ T)
     (a : T ⟶ degreeLocusOver f hdim σ hσ P e d) :
@@ -180,9 +180,9 @@ variable (A : Grp (Over (Spec (.of k)))) (eA : yonedaGrp.obj A ≅ functorZero f
 def degreeLocusTranslateIso : degreeLocusOver f hdim σ hσ P e d ≅ A.X :=
   Yoneda.fullyFaithful.preimageIso
     (Functor.representableByEquiv (degreeLocusTranslateRepresentableBy f hdim σ hσ P e θ hθ) ≪≫
-      (representingIsoOfGrp A eA).symm)
+      (AlgebraicGeometry.representingIsoOfGrp A eA).symm)
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- Under `eA`, the composite of a `T`-point `a` of `P^d` with `P^d ≅ A` is `translateElt θ a`. -/
 theorem hom_app_comp_degreeLocusTranslateIso {T : Over (Spec (.of k))}
     (a : T ⟶ degreeLocusOver f hdim σ hσ P e d) :
@@ -190,22 +190,22 @@ theorem hom_app_comp_degreeLocusTranslateIso {T : Over (Spec (.of k))}
       translateElt f hdim σ hσ P e θ hθ a := by
   have h1 : yoneda.map (degreeLocusTranslateIso f hdim σ hσ P e θ hθ A eA).hom =
       (Functor.representableByEquiv (degreeLocusTranslateRepresentableBy f hdim σ hσ P e θ hθ) ≪≫
-        (representingIsoOfGrp A eA).symm).hom :=
+        (AlgebraicGeometry.representingIsoOfGrp A eA).symm).hom :=
     Yoneda.fullyFaithful.map_preimage _
   have h2 : a ≫ (degreeLocusTranslateIso f hdim σ hσ P e θ hθ A eA).hom =
-      (representingIsoOfGrp A eA).inv.app (op T)
+      (AlgebraicGeometry.representingIsoOfGrp A eA).inv.app (op T)
         ((degreeLocusTranslateRepresentableBy f hdim σ hσ P e θ hθ).homEquiv a) :=
     congrArg (fun φ => φ.app (op T) a) h1
-  change (representingIsoOfGrp A eA).hom.app (op T) _ = _
+  change (AlgebraicGeometry.representingIsoOfGrp A eA).hom.app (op T) _ = _
   rw [h2]
   exact congrArg (fun φ => φ.app (op T)
     ((degreeLocusTranslateRepresentableBy f hdim σ hσ P e θ hθ).homEquiv a))
-    (representingIsoOfGrp A eA).inv_hom_id
+    (AlgebraicGeometry.representingIsoOfGrp A eA).inv_hom_id
 
 variable {H : Over (Spec (.of k))}
   (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- **`γ_d` followed by `P^d ≅ A` is the Abel morphism into `Pic⁰`.** -/
 theorem abelMorphismDegree_comp_degreeLocusTranslateIso :
     abelMorphismDegree f hdim σ hσ P e hH ≫
@@ -240,7 +240,7 @@ theorem abelMorphismDegree_comp_degreeLocusTranslateIso :
       sub_zero]
   exact congrArg CommaMorphism.left key
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- **Smoothness of `γ_d : Hilb^d ⟶ P^d` from smoothness of the Abel morphism into `Pic⁰`.** -/
 theorem smooth_abelMorphismDegree_of_smooth_abelMorphism
     [Smooth (abelMorphism f hdim σ hσ θ hθ hH A eA).left] :

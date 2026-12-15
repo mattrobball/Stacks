@@ -110,7 +110,7 @@ to compare with. In degree zero the comparison is
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -160,7 +160,7 @@ instance isEquivalence_tensorRightInvertible : (tensorRightInvertible Z H).IsEqu
   haveI : Stacks.SheafOfModules.IsInvertible Z.toRingedSpace.sheaf.obj
       (structureRingSheaf Z.toRingedSpace).property H := h
   @Functor.isEquivalence_of_iso _ _ _ _ _ _
-    (Functor.tensorRightOfUncurryIso
+    (CategoryTheory.Functor.tensorRightOfUncurryIso
       (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩) H).symm
     (Stacks.SheafOfModules.TensorPower.isEquivalence_tensorRightFunctor
@@ -246,9 +246,9 @@ def pushforwardTensorRightNatIso :
 tensor product is again injective, tensoring by an invertible module being an equivalence, and
 an injective object is right acyclic for every additive functor ([Stacks, Tag 0157]). -/
 theorem rightAcyclic_pushforward_tensorRightInvertible (I : X.Modules) (hI : Injective I) :
-    (Scheme.Modules.pushforward f).rightAcyclic
-      ((tensorRightInvertible X ((Scheme.Modules.pullback f).obj G)).obj I) :=
-  Functor.rightAcyclic_obj_of_preservesInjectiveObjects
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
+      ((tensorRightInvertible X ((Scheme.Modules.pullback f).obj G)).obj I)) :=
+  CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects
     (tensorRightInvertible X ((Scheme.Modules.pullback f).obj G))
     (Scheme.Modules.pushforward f) I hI
 
@@ -275,10 +275,10 @@ bounded below derived categories and carries injectives to injectives; the degre
 `Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso`. The degreewise statement
 `higherDirectImageTensorRightIso` is read off from this one. -/
 def derivedPushforwardTensorRightPlusIso :
-    (tensorRightInvertible X ((Scheme.Modules.pullback f).obj G)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (tensorRightInvertible X ((Scheme.Modules.pullback f).obj G))) ⋙
         (Scheme.Modules.pushforward f).rightDerivedFunctorPlus ≅
       (Scheme.Modules.pushforward f).rightDerivedFunctorPlus ⋙
-        (tensorRightInvertible Y G).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (tensorRightInvertible Y G)) :=
   Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso
     (tensorRightInvertible X ((Scheme.Modules.pullback f).obj G))
     (tensorRightInvertible Y G)
@@ -291,8 +291,8 @@ natural isomorphism of functors**: `(- ⊗_{𝒪_X} f^*𝒢) ⋙ R^n f_* ≅ R^n
 for every integer `n`, for an arbitrary morphism of schemes and an invertible `𝒢`. -/
 def higherDirectImageTensorRightIso (n : ℤ) :
     tensorRightInvertible X ((Scheme.Modules.pullback f).obj G) ⋙
-        (Scheme.Modules.pushforward f).rightDerivedPlus n ≅
-      (Scheme.Modules.pushforward f).rightDerivedPlus n ⋙ tensorRightInvertible Y G :=
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n) ≅
+      (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n) ⋙ tensorRightInvertible Y G :=
   Functor.isoWhiskerRight
       (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
         (tensorRightInvertible X ((Scheme.Modules.pullback f).obj G)) 0).symm
@@ -317,13 +317,13 @@ morphism of schemes `f : X ⟶ Y`, an arbitrary `𝒪_X`-module `ℱ` and an **i
 
 for every integer `n`. This is `higherDirectImageTensorRightIso` evaluated at `ℱ`. -/
 def higherDirectImageProjectionFormulaIso (F : X.Modules) (n : ℤ) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus n).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n)).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(X.toRingedSpace).presheaf, (X.toRingedSpace).IsSheaf⟩).obj F).obj
           ((Scheme.Modules.pullback f).obj G)) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(Y.toRingedSpace).presheaf, (Y.toRingedSpace).IsSheaf⟩).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus n).obj F)).obj G :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n)).obj F)).obj G :=
   (higherDirectImageTensorRightIso f G n).app F
 
 end Higher
@@ -336,7 +336,7 @@ section Fold
 `ℤ`-indexed right derived functor of the direct image. -/
 abbrev higherDirectImageFunctor {X Y : Scheme.{u}} (f : X ⟶ Y) (q : ℤ) :
     X.Modules ⥤ Y.Modules :=
-  (Scheme.Modules.pushforward f).rightDerivedPlus q
+  (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q)
 
 -- **[Stacks, Tag 0B8L]**, at the `AlgebraicGeometry.SheafOfModules.IsInvertible` spelling:
 -- `AlgebraicGeometry.SheafOfModules.isInvertible_pullback`. It is a theorem rather than an
@@ -371,19 +371,19 @@ resulting isomorphism through the remaining factors, where the inductive hypothe
 def higherDirectImageTwistListIso (q : ℤ) (e : Fin r → ℤ) :
     ∀ (l : List (Fin r)) (M : X.Modules),
       (higherDirectImageFunctor f q).obj
-          (twistList (fun j => (Scheme.Modules.pullback f).obj (L j)) e l M) ≅
-        twistList L e l ((higherDirectImageFunctor f q).obj M) := by
+          (AlgebraicGeometry.twistList (fun j => (Scheme.Modules.pullback f).obj (L j)) e l M) ≅
+        AlgebraicGeometry.twistList L e l ((higherDirectImageFunctor f q).obj M) := by
   intro l
   induction l with
   | nil => exact fun _ => Iso.refl _
   | cons j t ih =>
     exact fun M =>
       ih _ ≪≫
-        twistListIso L e t
+        AlgebraicGeometry.twistListIso L e t
           ((higherDirectImageFunctor f q).mapIso
               (Stacks.SheafOfModules.Invertible.tensorProductIso X.presheaf X.ringCatSheaf.property
                 (Iso.refl M)
-                (Scheme.Modules.pullbackTensorPowerIntIso f (L j) (e j)).symm) ≪≫
+                (AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIntIso f (L j) (e j)).symm) ≪≫
             higherDirectImageProjectionFormulaIso f
               (Stacks.SheafOfModules.Invertible.tensorPower Y.presheaf Y.ringCatSheaf.property
                 (L j) (e j)) M q)
@@ -399,8 +399,8 @@ for every integer `q`. This is `higherDirectImageTwistListIso` at `List.finRange
 `AlgebraicGeometry.twistedSheaf` folds over. -/
 def higherDirectImageTwistedSheafIso (F : X.Modules) (n : Fin r → ℤ) (q : ℤ) :
     (higherDirectImageFunctor f q).obj
-        (twistedSheaf F (fun j => (Scheme.Modules.pullback f).obj (L j)) n) ≅
-      twistedSheaf ((higherDirectImageFunctor f q).obj F) L n :=
+        (AlgebraicGeometry.twistedSheaf F (fun j => (Scheme.Modules.pullback f).obj (L j)) n) ≅
+      AlgebraicGeometry.twistedSheaf ((higherDirectImageFunctor f q).obj F) L n :=
   higherDirectImageTwistListIso f L q n (List.finRange r) F
 
 end Fold

@@ -56,11 +56,13 @@ The universes are arbitrary; the field is `ULift ℚ`.
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry.ThickenedOrigin
+open scoped _root_.AlgebraicGeometry
 
 open Stack
 
@@ -70,19 +72,19 @@ variable (k : Type u) [Field k]
 
 /-- Some big fppf site contains both the line `𝔸¹_k` and the scheme `T`. -/
 theorem exists_bigFppfSite :
-    ∃ B : BigFppfSite.{u}, B.Contains (Spec (lineRing k)) ∧ B.Contains (T k) := by
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({Spec (lineRing k), T k} : Set Scheme.{u})
+    ∃ B : BigFppfSite.{u}, B.Contains (AlgebraicGeometry.Spec (lineRing k)) ∧ B.Contains (T k) := by
+  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({AlgebraicGeometry.Spec (lineRing k), T k} : Set AlgebraicGeometry.Scheme.{u})
   exact ⟨B, hB _ (Set.mem_insert _ _), hB _ (Set.mem_insert_of_mem _ rfl)⟩
 
 section Site
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (lineRing k))) (hT : B.Contains (T k))
+variable (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (lineRing k))) (hT : B.Contains (T k))
 
 /-- The line `𝔸¹_k`, as the terminal object of the big fppf site over itself. -/
-abbrev lineObject : BigFppfOver B (Spec (lineRing k)) hS := Over.mk (𝟙 (B.obj hS))
+abbrev lineObject : BigFppfOver B (AlgebraicGeometry.Spec (lineRing k)) hS := Over.mk (𝟙 (B.obj hS))
 
 /-- The scheme `T`, as an object of the big fppf site over the line through `f`. -/
-abbrev TObject : BigFppfOver B (Spec (lineRing k)) hS :=
+abbrev TObject : BigFppfOver B (AlgebraicGeometry.Spec (lineRing k)) hS :=
   Over.mk (ObjectProperty.homMk (toLine k) : B.obj hT ⟶ B.obj hS)
 
 /-- The morphism `f` of the site. -/
@@ -90,12 +92,12 @@ abbrev toLineObject : TObject k B hS hT ⟶ lineObject k B hS :=
   Over.homMk (ObjectProperty.homMk (toLine k)) (Category.comp_id _)
 
 /-- The morphism `f` of the site is locally of finite type. -/
-instance : LocallyOfFiniteType ((BigFppfOver.toScheme B _ hS).map (toLineObject k B hS hT)) :=
-  inferInstanceAs (LocallyOfFiniteType (toLine k))
+instance : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B _ hS).map (toLineObject k B hS hT)) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (toLine k))
 
 /-- The scheme `T`, as an object of the site, is locally Noetherian. -/
-instance : IsLocallyNoetherian ((BigFppfOver.toScheme B _ hS).obj (TObject k B hS hT)) :=
-  inferInstanceAs (IsLocallyNoetherian (T k))
+instance : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B _ hS).obj (TObject k B hS hT)) :=
+  inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (T k))
 
 /-- The scheme `T`, as an object of the site, is a Jacobson space. -/
 instance : JacobsonSpace ((BigFppfOver.toScheme B _ hS).obj (TObject k B hS hT)) :=
@@ -110,12 +112,12 @@ instance : Nonempty ((BigFppfOver.toScheme B _ hS).obj (TObject k B hS hT)) :=
   inferInstanceAs (Nonempty (T k))
 
 /-- The line `𝔸¹_k`, as an object of the site, is locally Noetherian. -/
-instance : IsLocallyNoetherian ((BigFppfOver.toScheme B _ hS).obj (lineObject k B hS)) :=
-  inferInstanceAs (IsLocallyNoetherian (Spec (lineRing k)))
+instance : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B _ hS).obj (lineObject k B hS)) :=
+  inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (lineRing k)))
 
 /-- The line `𝔸¹_k`, as an object of the site, is a Jacobson space. -/
 instance : JacobsonSpace ((BigFppfOver.toScheme B _ hS).obj (lineObject k B hS)) :=
-  inferInstanceAs (JacobsonSpace (Spec (lineRing k)))
+  inferInstanceAs (JacobsonSpace (AlgebraicGeometry.Spec (lineRing k)))
 
 /-- **The equality clause of Stacks 0DS4 fails for `f : T ⟶ 𝔸¹`.** For the scheme theoretic
 image `𝒵` of the induced 1-morphism of algebraic stacks, `dim(𝒯) = dim(𝒵) + dim_t(𝒯_{f(t)})`
@@ -174,7 +176,7 @@ irreducible and `𝒳` quasi-separated, there is no point of `|𝒯|` — so a f
 subset of `|𝒯|` — at which `dim(𝒯) = dim(𝒵) + dim_t(𝒯_{f(t)})` for the scheme theoretic image `𝒵`
 of `f`. -/
 theorem exists_counterexample :
-    ∃ (B : BigFppfSite.{u}) (hS : B.Contains (Spec (lineRing k)))
+    ∃ (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (lineRing k)))
       (𝒯 𝒳 : AlgebraicStacks.{u, w} B _ hS) (f : 𝒯 ⟶ 𝒳)
       (hf : AlgebraicStacks.IsLocallyOfFiniteType B _ hS f)
       (h𝒯 : IsLocallyNoetherianStack.{u, w} B _ hS 𝒯)
@@ -204,6 +206,7 @@ theorem exists_counterexample :
 end AlgebraicGeometry.ThickenedOrigin
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -216,7 +219,7 @@ infinitely many origins, the `n`-th thickened to order `n`, mapping to `𝔸¹` 
 nilpotent function `ε`, is a counterexample to the equality clause:
 `AlgebraicGeometry.ThickenedOrigin.exists_counterexample`. -/
 theorem not_forall_dimension_le_add_and_exists_isOpen_dense_eq :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       {𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒯 ⟶ 𝒳)
       (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
       (h𝒯 : IsLocallyNoetherianStack.{u, w} B S hS 𝒯)
@@ -248,3 +251,4 @@ theorem not_forall_dimension_le_add_and_exists_isOpen_dense_eq :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

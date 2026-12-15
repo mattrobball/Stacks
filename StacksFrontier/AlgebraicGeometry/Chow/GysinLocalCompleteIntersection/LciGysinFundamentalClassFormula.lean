@@ -79,7 +79,7 @@ section Gysin
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (hfs : f ≫ sY = sX)
-  (hf : IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f)
+  (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f)
 
 /-- **`f^![Y_j] = [X_k]` on the connected components.** For `f` a local complete intersection
 morphism with Gysin map `f^!` (Stacks 0FF3) and `Y` satisfying the equivalent conditions of

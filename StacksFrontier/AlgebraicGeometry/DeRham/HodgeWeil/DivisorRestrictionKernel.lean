@@ -53,26 +53,26 @@ private theorem toSheaf_map_formsPushforward_subschemeι (p : ℕ) :
     (_root_.SheafOfModules.toSheaf _).map (Stacks.DeRhamBaseChange.formsPushforward I.subschemeι
         (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I) p) =
       (_root_.SheafOfModules.toSheaf X.ringCatSheaf).map
-        (formRestriction I.subschemeι f (p : ℤ)) := by
+        (AlgebraicGeometry.Scheme.Hom.formRestriction I.subschemeι f (p : ℤ)) := by
   have h1 := Stacks.DeRhamBaseChange.deRhamAbelianPushforwardMap_f I.subschemeι
     (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I) p
-  have h2 := congrArg (fun φ => φ.f p) (toSheaf_divisorRestrictionBase_comp_divisorDeRhamAbIso f I)
+  have h2 := congrArg (fun φ => φ.f p) (AlgebraicGeometry.Scheme.Hom.toSheaf_divisorRestrictionBase_comp_divisorDeRhamAbIso f I)
   exact h1.symm.trans (h2.symm.trans (Category.comp_id _))
 
 /-- **The canonical map `Ω^p_{X/S} ⟶ i_*Ω^p_{Y/S}` is the restriction of forms**, on sections. -/
 theorem formsPushforward_subschemeι_apply (p : ℕ) (U : (X.Opens)ᵒᵖ)
-    (x : ((Scheme.Hom.deRhamComplex f).X p).val.obj U) :
+    (x : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p).val.obj U) :
     (Stacks.DeRhamBaseChange.formsPushforward I.subschemeι (I.subschemeι ≫ f) f (𝟙 S)
         (subschemeι_square f I) p).val.app U x =
-      (formRestriction I.subschemeι f (p : ℤ)).val.app U x := by
+      (AlgebraicGeometry.Scheme.Hom.formRestriction I.subschemeι f (p : ℤ)).val.app U x := by
   exact congrArg (fun φ => φ.hom.app U x) (toSheaf_map_formsPushforward_subschemeι f I p)
 
 /-- The canonical map `Ω^p_{X/S} ⟶ i_*Ω^p_{Y/S}` of sheaves of `f⁻¹𝒪_S`-modules. -/
 abbrev formsRestrictionBase (p : ℕ) :
-    (Scheme.Hom.deRhamComplex f).X p ⟶
+    (AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p ⟶
       (StacksDraft.KFlat.modulePushforward (Stacks.DeRhamBaseChange.inverseImageBaseMap
         I.subschemeι (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I))).obj
-        ((Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p) :=
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p) :=
   Stacks.DeRhamBaseChange.formsPushforward I.subschemeι (I.subschemeι ≫ f) f (𝟙 S)
     (subschemeι_square f I) p
 
@@ -80,17 +80,17 @@ abbrev formsRestrictionBase (p : ℕ) :
 theorem toSheaf_map_formsRestrictionBase (p : ℕ) :
     (_root_.SheafOfModules.toSheaf _).map (formsRestrictionBase f I p) =
       (_root_.SheafOfModules.toSheaf X.ringCatSheaf).map
-        (formRestriction I.subschemeι f (p : ℤ)) := by
+        (AlgebraicGeometry.Scheme.Hom.formRestriction I.subschemeι f (p : ℤ)) := by
   exact toSheaf_map_formsPushforward_subschemeι f I p
 
 /-- **The canonical map `Ω^p_{X/S} ⟶ i_*Ω^p_{Y/S}` is an epimorphism** of sheaves of
 `f⁻¹𝒪_S`-modules, the restriction of forms to a closed subscheme being one (Tag 08KS). -/
 instance epi_formsRestrictionBase (p : ℕ) : Epi (formsRestrictionBase f I p) := by
   have : Epi (C := SheafOfModules.{u} X.ringCatSheaf)
-      (formRestriction I.subschemeι f (p : ℤ)) := epi_formRestriction I.subschemeι f p
+      (AlgebraicGeometry.Scheme.Hom.formRestriction I.subschemeι f (p : ℤ)) := AlgebraicGeometry.Scheme.Hom.epi_formRestriction I.subschemeι f p
   have h : Epi ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).map
-      (formRestriction I.subschemeι f (p : ℤ))) :=
-    Stacks.SheafOfModules.EpiMono.epi_toSheaf_map (formRestriction I.subschemeι f (p : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.formRestriction I.subschemeι f (p : ℤ))) :=
+    Stacks.SheafOfModules.EpiMono.epi_toSheaf_map (AlgebraicGeometry.Scheme.Hom.formRestriction I.subschemeι f (p : ℤ))
   rw [← toSheaf_map_formsRestrictionBase] at h
   exact (_root_.SheafOfModules.toSheaf _).epi_of_epi_map h
 
@@ -98,7 +98,7 @@ instance epi_formsRestrictionBase (p : ℕ) : Epi (formsRestrictionBase f I p) :
 `f⁻¹𝒪_S`-modules. -/
 abbrev kernelFormsSubmodule (p : ℕ) :
     (AlgebraicGeometry.SheafOfModules.deRhamTerm (formsAlgebras f) p).Submodule :=
-  _root_.SheafOfModules.Submodule.restrictScalars (baseRingHom f) (formRestrictionKernel f I p)
+  SheafOfModules.Submodule.restrictScalars (AlgebraicGeometry.Scheme.Hom.baseRingHom f) (AlgebraicGeometry.Scheme.Hom.formRestrictionKernel f I p)
 
 /-- `𝒦^p` in the category of sheaves of modules over `(X, f⁻¹𝒪_S)` in which the direct image
 along `i` lands. -/
@@ -111,7 +111,7 @@ abbrev kernelFormsSheaf (p : ℕ) :
 abbrev formsSheaf (p : ℕ) :
     _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (AlgebraicGeometry.SheafedSpace.sheaf (Stacks.DeRhamDirectImage.inverseImageBase f))) :=
-  (Scheme.Hom.deRhamComplex f).X p
+  (AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p
 
 /-- The inclusion `𝒦^p ⟶ Ω^p_{X/S}`, in that category. -/
 abbrev kernelFormsInclusion (p : ℕ) : kernelFormsSheaf f I p ⟶ formsSheaf f p :=
@@ -122,7 +122,7 @@ abbrev formsRestriction (p : ℕ) :
     formsSheaf f p ⟶
       (StacksDraft.KFlat.modulePushforward (Stacks.DeRhamBaseChange.inverseImageBaseMap
         I.subschemeι (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I))).obj
-        ((Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p) :=
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p) :=
   formsRestrictionBase f I p
 
 /-- The composite `𝒦^p ⟶ Ω^p_{X/S} ⟶ i_*Ω^p_{Y/S}` is zero. -/
@@ -140,11 +140,11 @@ def kernelFormsIsLimit (p : ℕ) :
     IsLimit (KernelFork.ofι (kernelFormsInclusion f I p)
       (kernelFormsBaseInclusion_comp_formsRestrictionBase f I p)) :=
   KernelFork.IsLimit.ofι' _ _ fun {P} k hk =>
-    ⟨(kernelFormsSubmodule f I p).factorThru k fun U x =>
-      (mem_formRestrictionKernel f I p U _).2
+    ⟨(SheafOfModules.Submodule.factorThru (kernelFormsSubmodule f I p) k) fun U x =>
+      (AlgebraicGeometry.Scheme.Hom.mem_formRestrictionKernel f I p U _).2
         ((formsPushforward_subschemeι_apply f I p U _).symm.trans
           (congrArg (fun φ : P ⟶ _ => φ.val.app U x) hk)),
-      (kernelFormsSubmodule f I p).factorThru_ι k _⟩
+      (SheafOfModules.Submodule.factorThru_ι (kernelFormsSubmodule f I p) k _)⟩
 
 /-- The short complex `𝒦^p ⟶ Ω^p_{X/S} ⟶ i_*Ω^p_{Y/S}`. -/
 abbrev kernelFormsShortComplex (p : ℕ) :

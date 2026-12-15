@@ -54,24 +54,24 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **Direct image along a universal homeomorphism preserves constructibility.** For a universal
 homeomorphism `ι : Z ⟶ W` of `B` with `W` quasi-compact and quasi-separated, if `H` is a
 constructible sheaf of `Λ`-modules on `Z_étale`, then `ι_*H` is constructible. -/
 theorem isConstructibleEtaleModule_directImage_of_universalHomeomorphism {Z W : B.Scheme}
-    (ι : Z ⟶ W) [UniversalHomeomorphism (B.inclusion.map ι)] [CompactSpace W.obj]
+    (ι : Z ⟶ W) [AlgebraicGeometry.UniversalHomeomorphism (B.inclusion.map ι)] [CompactSpace W.obj]
     [QuasiSeparatedSpace W.obj] {H : EtaleModules.{u, 0} Λ Z.obj}
     (hH : IsBigSiteConstructibleEtaleModule B Z Λ H) :
     IsBigSiteConstructibleEtaleModule B W Λ
       ((etaleModuleDirectImage.{u, 0} Λ (B.inclusion.map ι)).obj H) := by
   obtain ⟨hint, -, hsurj⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective
       (B.inclusion.map ι)).1 inferInstance
   have : IsIntegralHom (B.inclusion.map ι) := hint
   have : CompactSpace (B.inclusion.obj W) := ‹CompactSpace W.obj›
@@ -91,22 +91,22 @@ theorem isConstructibleEtaleModule_directImage_of_reduction_trivialCovering {P S
     (q : P.obj.nilradical.subscheme ⟶ S'.obj.nilradical.subscheme)
     (e : P.obj.nilradical.subscheme ≅ ∐ (fun _ : Fin m ↦ S'.obj.nilradical.subscheme))
     (hq : q ≫ S'.obj.nilradical.subschemeι = P.obj.nilradical.subschemeι ≫ p)
-    (he : e.hom ≫ Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.obj.nilradical.subscheme) = q)
+    (he : e.hom ≫ Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.obj.nilradical.subscheme) = q)
     {G : EtaleModules.{u, 0} Λ P.obj} (hG : IsBigSiteConstructibleEtaleModule B P Λ G) :
     IsBigSiteConstructibleEtaleModule B S' Λ ((etaleModuleDirectImage.{u, 0} Λ p).obj G) := by
   have hPr : B.Contains P.obj.nilradical.subscheme :=
-    Scheme.size_lt_of_isClosedImmersion P.obj.nilradical.subschemeι P.property
+    AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion P.obj.nilradical.subschemeι P.property
   have hSr : B.Contains S'.obj.nilradical.subscheme :=
-    Scheme.size_lt_of_isClosedImmersion S'.obj.nilradical.subschemeι S'.property
+    AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion S'.obj.nilradical.subschemeι S'.property
   have hC : B.Contains (∐ (fun _ : Fin m ↦ S'.obj.nilradical.subscheme)) :=
-    Scheme.size_lt_of_isOpenImmersion e.inv hPr
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion e.inv hPr
   let PrB := B.obj _ hPr
   let SrB := B.obj _ hSr
   let CB := B.obj _ hC
   let ιPB : PrB ⟶ P := ObjectProperty.homMk P.obj.nilradical.subschemeι
   let ιSB : SrB ⟶ S' := ObjectProperty.homMk S'.obj.nilradical.subschemeι
   let eB : PrB ⟶ CB := ObjectProperty.homMk e.hom
-  let dB : CB ⟶ SrB := ObjectProperty.homMk (Sigma.desc (fun _ : Fin m ↦ 𝟙 _))
+  let dB : CB ⟶ SrB := ObjectProperty.homMk (Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 _))
   let G' := (etaleModuleInverseImage.{u, 0} Λ P.obj.nilradical.subschemeι).obj G
   have := AlgebraicGeometry.universalHomeomorphism_nilradical_subschemeι P.obj
   have := AlgebraicGeometry.universalHomeomorphism_nilradical_subschemeι S'.obj
@@ -117,25 +117,25 @@ theorem isConstructibleEtaleModule_directImage_of_reduction_trivialCovering {P S
     (etaleModuleDirectImageComp.{u, 0} Λ P.obj.nilradical.subschemeι p _ rfl).app G'
   refine IsBigSiteConstructibleEtaleModule.of_iso B Λ c₁.symm ?_
   have hcomp : P.obj.nilradical.subschemeι ≫ p =
-      (e.hom ≫ Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.obj.nilradical.subscheme)) ≫
+      (e.hom ≫ Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.obj.nilradical.subscheme)) ≫
         S'.obj.nilradical.subschemeι := by
     rw [he, hq]
   let c₂ :=
     ((etaleModuleDirectImageComp.{u, 0} Λ _ S'.obj.nilradical.subschemeι _ hcomp).app G').symm ≪≫
       (etaleModuleDirectImage.{u, 0} Λ S'.obj.nilradical.subschemeι).mapIso
-        ((etaleModuleDirectImageComp.{u, 0} Λ e.hom (Sigma.desc (fun _ : Fin m ↦ 𝟙 _)) _
+        ((etaleModuleDirectImageComp.{u, 0} Λ e.hom (Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 _)) _
           rfl).app G').symm
   refine IsBigSiteConstructibleEtaleModule.of_iso B Λ c₂.symm ?_
   have : IsFinite (B.inclusion.map eB) := inferInstanceAs (IsFinite e.hom)
   have : Etale (B.inclusion.map eB) := inferInstanceAs (Etale e.hom)
   have : IsFinite (B.inclusion.map dB) :=
-    inferInstanceAs (IsFinite (Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.obj.nilradical.subscheme)))
+    inferInstanceAs (IsFinite (Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.obj.nilradical.subscheme)))
   have : Etale (B.inclusion.map dB) := by
     have : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
       HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
     exact IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
-  have : UniversalHomeomorphism (B.inclusion.map ιSB) :=
-    inferInstanceAs (UniversalHomeomorphism S'.obj.nilradical.subschemeι)
+  have : AlgebraicGeometry.UniversalHomeomorphism (B.inclusion.map ιSB) :=
+    inferInstanceAs (AlgebraicGeometry.UniversalHomeomorphism S'.obj.nilradical.subschemeι)
   exact isConstructibleEtaleModule_directImage_of_universalHomeomorphism B Λ ιSB
     (isConstructibleEtaleModule_directImage_of_finite_of_etale B Λ dB
       (isConstructibleEtaleModule_directImage_of_finite_of_etale B Λ eB
@@ -168,14 +168,14 @@ theorem isConstructibleEtaleModule_inverseImage_directImage_of_split {X Y T : B.
     {F : EtaleModules.{u, 0} Λ X.obj} (hF : IsBigSiteConstructibleEtaleModule B X Λ F)
     (S' : Scheme.{u}) (g : S' ⟶ T.obj) (hgs : Surjective g)
     (hgf : Stacks.Morphisms.IsFiniteLocallyFree g) (m : ℕ)
-    (q : (pullback (B.inclusion.map f) (g ≫ t₀)).nilradical.subscheme ⟶
+    (q : (Limits.pullback (B.inclusion.map f) (g ≫ t₀)).nilradical.subscheme ⟶
       S'.nilradical.subscheme)
-    (e : (pullback (B.inclusion.map f) (g ≫ t₀)).nilradical.subscheme ≅
+    (e : (Limits.pullback (B.inclusion.map f) (g ≫ t₀)).nilradical.subscheme ≅
       ∐ (fun _ : Fin m ↦ S'.nilradical.subscheme))
     (hq : q ≫ S'.nilradical.subschemeι =
-      (pullback (B.inclusion.map f) (g ≫ t₀)).nilradical.subschemeι ≫
+      (Limits.pullback (B.inclusion.map f) (g ≫ t₀)).nilradical.subschemeι ≫
         pullback.snd _ _)
-    (he : e.hom ≫ Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.nilradical.subscheme) = q) :
+    (he : e.hom ≫ Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 S'.nilradical.subscheme) = q) :
     IsBigSiteConstructibleEtaleModule B T Λ
       ((etaleModuleInverseImage.{u, 0} Λ t₀).obj
         ((etaleModuleDirectImage.{u, 0} Λ (B.inclusion.map f)).obj F)) := by
@@ -183,9 +183,9 @@ theorem isConstructibleEtaleModule_inverseImage_directImage_of_split {X Y T : B.
   have : IsFinite g :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).1
       hgf).1
-  have hS' : B.Contains S' := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g T.property
+  have hS' : B.Contains S' := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g T.property
   have : IsAffine S' := isAffine_of_isAffineHom g
-  have hP : B.Contains (pullback f₀ (g ≫ t₀)) := Scheme.size_pullback_lt _ _ X.property hS'
+  have hP : B.Contains (Limits.pullback f₀ (g ≫ t₀)) := AlgebraicGeometry.Scheme.size_pullback_lt _ _ X.property hS'
   let S'B := B.obj S' hS'
   let PB := B.obj _ hP
   let gB : S'B ⟶ T := ObjectProperty.homMk g
@@ -214,18 +214,18 @@ theorem isConstructibleEtaleModule_directImage_of_isFinite_of_isAffine {X Y : B.
       ((etaleModuleDirectImage.{u, 0} Λ (B.inclusion.map f)).obj F) := by
   have : IsAffine (B.inclusion.obj Y) := ‹IsAffine Y.obj›
   have : IsAffine (B.inclusion.obj X) := isAffine_of_isAffineHom (B.inclusion.map f)
-  have hfp : FinitePresentation (B.inclusion.map f) :=
+  have hfp : AlgebraicGeometry.FinitePresentation (B.inclusion.map f) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨n, S, s, hS, -, hcover, hsplit⟩ :=
-    exists_finite_affine_stratification_split_reduction (B.inclusion.map f) hfp
+    AlgebraicGeometry.exists_finite_affine_stratification_split_reduction (B.inclusion.map f) hfp
   have hSB : ∀ i, B.Contains (S i) := fun i => by
     have := (hS i).1
     have := (hS i).2.1
-    exact Scheme.size_lt_of_mono_quasiCompact (s i) Y.property
-  refine isConstructibleModuleSheaf_of_constructible_immersion_cover B Y Λ _
+    exact AlgebraicGeometry.Scheme.size_lt_of_mono_quasiCompact (s i) Y.property
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_constructible_immersion_cover B Y Λ _
     (fun i => B.obj (S i) (hSB i)) (fun i => ObjectProperty.homMk (s i))
     (fun i => (hS i).2.1) (fun i => (hS i).2.2.2) hcover.symm (fun i => ?_)
-  refine isConstructibleModuleSheaf_congr B Λ _
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ _
     (etaleModulesToSmallEtalePullbackIso B Λ
       (ObjectProperty.homMk (s i) : B.obj (S i) (hSB i) ⟶ Y) _) ?_
   have : IsAffine (B.obj (S i) (hSB i)).obj := (hS i).1
@@ -245,8 +245,8 @@ theorem isConstructibleEtaleModule_directImage_of_isFinite {X Y : B.Scheme} (f :
       ((etaleModuleDirectImage.{u, 0} Λ (B.inclusion.map f)).obj F) := by
   let f₀ := B.inclusion.map f
   have hU : ∀ U : (B.inclusion.obj Y).affineOpens, B.Contains U.val := fun U =>
-    Scheme.size_lt_of_isOpenImmersion U.val.ι Y.property
-  refine isConstructibleModuleSheaf_of_openCover B Λ Y _
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion U.val.ι Y.property
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_openCover B Λ Y _
     (fun U : (B.inclusion.obj Y).affineOpens => B.obj U.val (hU U))
     (fun U => ObjectProperty.homMk U.val.ι) (fun U => inferInstanceAs (IsOpenImmersion U.val.ι)) ?_
     (fun U => ?_)
@@ -259,11 +259,11 @@ theorem isConstructibleEtaleModule_directImage_of_isFinite {X Y : B.Scheme} (f :
     change y ∈ Set.range (U : (B.inclusion.obj Y).Opens).ι.base
     rw [Scheme.Opens.range_ι]
     exact hyU
-  refine isConstructibleModuleSheaf_congr B Λ _
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ _
     (etaleModulesToSmallEtalePullbackIso B Λ
       (ObjectProperty.homMk U.val.ι : B.obj U.val (hU U) ⟶ Y) _) ?_
-  have hP : B.Contains (pullback f₀ U.val.ι) := Scheme.size_pullback_lt _ _ X.property (hU U)
-  let PB := B.obj (pullback f₀ U.val.ι) hP
+  have hP : B.Contains (Limits.pullback f₀ U.val.ι) := AlgebraicGeometry.Scheme.size_pullback_lt _ _ X.property (hU U)
+  let PB := B.obj (Limits.pullback f₀ U.val.ι) hP
   let fU : PB ⟶ B.obj U.val (hU U) := ObjectProperty.homMk (pullback.snd f₀ U.val.ι)
   let fstB : PB ⟶ X := ObjectProperty.homMk (pullback.fst f₀ U.val.ι)
   have : IsFinite (B.inclusion.map fU) :=

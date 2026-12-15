@@ -37,7 +37,9 @@ perfect complex.
 
 @[expose] public section
 
+namespace Stacks
 namespace ZMod
+open scoped _root_.ZMod
 
 /-- In `ℤ/n`, an element `y` killed by every `r` with `r a = 0` is a multiple of `a`. -/
 theorem exists_eq_mul_of_forall_mul_eq_zero (n : ℕ) [NeZero n] (a y : ZMod n)
@@ -96,3 +98,4 @@ instance injective_self (n : ℕ) [NeZero n] : Module.Injective (ZMod n) (ZMod n
   (baer_self n).injective
 
 end ZMod
+end Stacks

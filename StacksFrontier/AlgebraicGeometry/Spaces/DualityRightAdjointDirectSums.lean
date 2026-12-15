@@ -21,6 +21,7 @@ proper, flat and of finite presentation, which is Stacks 0E5T.
   with direct sums when `f` is proper, flat and of finite presentation.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
@@ -35,16 +36,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The right adjoint of `Rf_*` commutes with direct sums when `Rf_*` preserves perfect
 objects.** Let `f : X ⟶ Y` be a morphism of quasi-compact and quasi-separated algebraic spaces
@@ -74,7 +76,7 @@ theorem preservesCoproducts_rightAdjoint_quasicoherentDerivedPushforward
     (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hXqc f.hom)
     (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ X.property hXqs f.hom))
   have := adj.right_adjoint_additive
-  exact preservesCoproducts_of_isCompactObject_map adj G hG hGc
+  exact CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactObject_map adj G hG hGc
     ((isCompactObject_iff_isPerfect Y hYqc hYqs _).2
       (hperf G ((isCompactObject_iff_isPerfect X hXqc hXqs G).1 hGc)))
 
@@ -100,3 +102,4 @@ theorem preservesCoproducts_rightAdjoint_quasicoherentDerivedPushforward_of_isPr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

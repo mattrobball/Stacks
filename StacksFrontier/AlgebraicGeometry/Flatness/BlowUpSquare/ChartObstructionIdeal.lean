@@ -71,7 +71,7 @@ change `M^• ⊗_A A'`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect Stacks.Decalage.DirectSumIdeal
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect Stacks.Decalage.DirectSumIdeal
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -107,22 +107,22 @@ end Stacks.Decalage.DirectSumIdeal
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
 
-attribute [local instance 100000] modulesHasDerivedCategory
+attribute [local instance 100000] Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.modulesHasDerivedCategory
 
 namespace AffineChart
 
-variable {S : ComplexAndDivisorSituation.{u, d}}
+variable {S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}}
 
 /-- The restriction of the equation of a chart to a smaller affine open generates the ideal of
 the divisor there: that ideal is cut out by the equation of the restricted chart of Tag 0F8T. -/
-theorem span_presheaf_map_f (C : AffineChart S) (V : S.X.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.span_presheaf_map_f (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) (V : S.X.affineOpens)
     (hle : (V : S.X.Opens) ≤ (C.U : S.X.Opens)) :
     Ideal.span {(S.X.presheaf.map (homOfLE hle).op) C.f} = S.D.ideal V :=
   (C.restrict V hle).divisor_ideal.symm
 
 /-- The restriction map between the coordinate rings of two nested affine opens is flat: it is
 the ring map of an open immersion of spectra. -/
-theorem flat_presheaf_map_of_le (C : AffineChart S) (V : S.X.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.flat_presheaf_map_of_le (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) (V : S.X.affineOpens)
     (hle : (V : S.X.Opens) ≤ (C.U : S.X.Opens)) :
     letI : Algebra Γ(S.X, C.U) Γ(S.X, V) :=
       (S.X.presheaf.map (homOfLE hle).op).hom.toAlgebra
@@ -130,7 +130,7 @@ theorem flat_presheaf_map_of_le (C : AffineChart S) (V : S.X.affineOpens)
   let : Algebra Γ(S.X, C.U) Γ(S.X, V) :=
     (S.X.presheaf.map (homOfLE hle).op).hom.toAlgebra
   have hoi : IsOpenImmersion (Spec.map (S.X.presheaf.map (homOfLE hle).op)) :=
-    isOpenImmersion_SpecMap_presheaf_map C.U.property V.property hle
+    Stacks.AlgebraicGeometry.isOpenImmersion_SpecMap_presheaf_map C.U.property V.property hle
   exact AlgebraicGeometry.Flat.SpecMap_iff.1 inferInstance
 
 /-- **Step 1: the obstruction ideal extends along the restriction of a chart.**  The degreewise
@@ -138,7 +138,7 @@ obstruction ideal of a chart extends, along the reduction of the restriction map
 equation, to the obstruction ideal of the base change of the chart complex at the restricted
 equation.  This is flat base change of the obstruction ideal, the restriction map between the
 coordinate rings of two nested affine opens being flat. -/
-theorem map_etaDirectSumIdeal_presheaf_map (C : AffineChart S) (V : S.X.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.map_etaDirectSumIdeal_presheaf_map (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) (V : S.X.affineOpens)
     (hle : (V : S.X.Opens) ≤ (C.U : S.X.Opens))
     (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) (i : ℤ) :
     Ideal.map (quotientSpanMap (S.X.presheaf.map (homOfLE hle).op).hom C.f)
@@ -155,7 +155,7 @@ of a chart `C'` is contained in that of `C`, the restriction of `C` to the domai
 `C'` itself represent the same object of `D(𝒪_{U'})`, so their complexes are isomorphic in
 `D(Γ(X, U'))` by the affine derived equivalence of Tag 06Z0 and their obstruction ideals at the
 restricted equation of `C` agree, by Tag 0GSW. -/
-theorem etaDirectSumIdeal_baseChange_eq (C C' : AffineChart S)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.etaDirectSumIdeal_baseChange_eq (C C' : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S)
     (hle : (C'.U : S.X.Opens) ≤ (C.U : S.X.Opens))
     (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) (i : ℤ) :
     etaDirectSumIdeal (C.complex.baseChange (S.X.presheaf.map (homOfLE hle).op).hom)
@@ -165,7 +165,7 @@ theorem etaDirectSumIdeal_baseChange_eq (C C' : AffineChart S)
     (C.restrict C'.U hle).regular
     (C.complex.baseChange (S.X.presheaf.map (homOfLE hle).op).hom) C'.complex
     (Stacks.Duality.nonempty_iso_of_nonempty_iso_tilde C'.U.property
-      (representsDerivedIso (C.restrict C'.U hle)) (representsDerivedIso C'))
+      (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.representsDerivedIso (C.restrict C'.U hle)) (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.representsDerivedIso C'))
     (fun j => C.isPrincipal_restrict_determinantalIdeal C'.U hle (hI j)) i
 
 /-- **The reduction of the restriction map modulo the equations of two charts.**  For two charts
@@ -174,7 +174,7 @@ into `f'A'` — both generate the ideal of the divisor on `U'` — and so induce
 `A ⧸ fA → A' ⧸ f'A'`.  This is the map along which the two obstruction ideals are compared, and
 it is the reduction of the restriction map of `𝒪_X` that the ideal sheaf of Tag 0GTZ must
 respect. -/
-def restrictQuotMap (C C' : AffineChart S) (hle : (C'.U : S.X.Opens) ≤ (C.U : S.X.Opens)) :
+def _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.restrictQuotMap (C C' : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) (hle : (C'.U : S.X.Opens) ≤ (C.U : S.X.Opens)) :
     Γ(S.X, C.U) ⧸ Ideal.span {C.f} →+* Γ(S.X, C'.U) ⧸ Ideal.span {C'.f} :=
   Ideal.quotientMap (Ideal.span {C'.f}) (S.X.presheaf.map (homOfLE hle).op).hom
     (Ideal.span_le.2 (Set.singleton_subset_iff.2
@@ -192,11 +192,11 @@ This is the compatibility on overlaps that the closed subscheme of More on Flatn
 needs in order to be glued from its chart-local descriptions.  The three steps are flat base
 change of the obstruction ideal, Tag 0GSW for the two representatives of `M|_{U'}`, and
 unit-invariance of the obstruction ideal; see the module documentation. -/
-theorem map_etaDirectSumIdeal_eq (C C' : AffineChart S)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.map_etaDirectSumIdeal_eq (C C' : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S)
     (hle : (C'.U : S.X.Opens) ≤ (C.U : S.X.Opens))
     (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal)
     (hI' : ∀ i : ℤ, (C'.determinantalIdeal i).IsPrincipal) (i : ℤ) :
-    Ideal.map (restrictQuotMap C C' hle) (etaDirectSumIdeal C.complex C.f i)
+    Ideal.map (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.restrictQuotMap C C' hle) (etaDirectSumIdeal C.complex C.f i)
       = etaDirectSumIdeal C'.complex C'.f i := by
   have hspan : Ideal.span {(S.X.presheaf.map (homOfLE hle).op) C.f} = Ideal.span {C'.f} := by
     rw [C.span_presheaf_map_f C'.U hle, C'.divisor_ideal]
@@ -204,7 +204,7 @@ theorem map_etaDirectSumIdeal_eq (C C' : AffineChart S)
       Ideal.comap (RingHom.id Γ(S.X, C'.U)) (Ideal.span {C'.f}) := by
     rw [Ideal.comap_id]
     exact hspan.le
-  have hcomp : restrictQuotMap C C' hle =
+  have hcomp : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.restrictQuotMap C C' hle =
       (Ideal.quotientMap (Ideal.span {C'.f}) (RingHom.id Γ(S.X, C'.U)) hcomap).comp
         (quotientSpanMap (S.X.presheaf.map (homOfLE hle).op).hom C.f) := by
     exact Ideal.Quotient.ringHom_ext (RingHom.ext fun _ => rfl)
@@ -216,11 +216,11 @@ theorem map_etaDirectSumIdeal_eq (C C' : AffineChart S)
 Algebra, Tag 0F81 extends along the reduction of the restriction map to `J(N^•, f')`.  This is
 `AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.map_etaDirectSumIdeal_eq` summed over
 the degrees, the extension of ideals commuting with suprema. -/
-theorem map_etaTotalDirectSumIdeal_eq (C C' : AffineChart S)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.map_etaTotalDirectSumIdeal_eq (C C' : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S)
     (hle : (C'.U : S.X.Opens) ≤ (C.U : S.X.Opens))
     (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal)
     (hI' : ∀ i : ℤ, (C'.determinantalIdeal i).IsPrincipal) :
-    Ideal.map (restrictQuotMap C C' hle) (etaTotalDirectSumIdeal C.complex C.f)
+    Ideal.map (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.restrictQuotMap C C' hle) (etaTotalDirectSumIdeal C.complex C.f)
       = etaTotalDirectSumIdeal C'.complex C'.f := by
   rw [etaTotalDirectSumIdeal, etaTotalDirectSumIdeal, Ideal.map_iSup]
   exact iSup_congr fun i => C.map_etaDirectSumIdeal_eq C' hle hI hI' i
@@ -236,7 +236,7 @@ opens, which is the hypothesis `hbasic` of
 `AlgebraicGeometry.Scheme.IdealSheafData.ofAffineFamily`; the chart over `D(g)` is
 `AffineChart.restrictBasicOpen g`, whose determinantal ideals stay principal by
 `AffineChart.isPrincipal_restrict_determinantalIdeal`. -/
-theorem exists_basicOpen_eq_preimage_restrictBasicOpen (C : AffineChart S)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.exists_basicOpen_eq_preimage_restrictBasicOpen (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S)
     (h : Γ(S.D.subscheme, S.D.subschemeι ⁻¹ᵁ C.U.val)) :
     ∃ g : Γ(S.X, C.U), S.D.subscheme.basicOpen h =
       S.D.subschemeι ⁻¹ᵁ ((C.restrictBasicOpen g).U : S.X.Opens) := by

@@ -40,14 +40,16 @@ the exact adjunctions `Ljₙ^* ⊣ Rjₙ,*`.
 * [Stacks Project, Tag 0FPI](https://stacks.math.columbia.edu/tag/0FPI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -58,7 +60,7 @@ theorem conjugateEquiv_ofNatIsoRight_ofNatIsoRight {C D : Type*} [Category* C] [
     conjugateEquiv (adj₁.ofNatIsoRight β₁) (adj₂.ofNatIsoRight β₂) α =
       β₁.inv ≫ conjugateEquiv adj₁ adj₂ α ≫ β₂.hom := by
   ext Y
-  simp only [conjugateEquiv_apply_app, Adjunction.ofNatIsoRight_unit_app,
+  simp only [conjugateEquiv_apply_app, CategoryTheory.Adjunction.ofNatIsoRight_unit_app,
     Adjunction.ofNatIsoRight_counit, NatTrans.comp_app, Category.assoc,
     Functor.map_comp, Functor.whiskerRight_app]
   rw [← Functor.map_comp_assoc R₂' (α.app _), ← α.naturality, Functor.map_comp_assoc,
@@ -170,12 +172,12 @@ theorem compUnit_comp_mapDerivedCategoryCompNatIso_hom_app (e : F ⋙ G ≅ H)
         (DerivedCategory.Qh.obj K) =
       H.mapDerivedCategoryFactorsh.inv.app K := by
   obtain ⟨P, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
-  have h1 := (F.mapDerivedCategoryFactorsh_inv_app_quotient_obj P).symm
+  have h1 := ((CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_quotient_obj F P)).symm
   have h2 : G.mapDerivedCategoryFactorsh.inv.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
       ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P)) = _ :=
-    (G.mapDerivedCategoryFactorsh_inv_app_quotient_obj
-      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)).symm
-  have h3 := (H.mapDerivedCategoryFactorsh_inv_app_quotient_obj P).symm
+    ((CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_quotient_obj G
+      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))).symm
+  have h3 := ((CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_quotient_obj H P)).symm
   have h4 : DerivedCategory.Qh.map
       ((Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).inv.app
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P)) =
@@ -186,7 +188,7 @@ theorem compUnit_comp_mapDerivedCategoryCompNatIso_hom_app (e : F ⋙ G ≅ H)
           (DerivedCategory.quotientCompQhIso E).inv.app
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
               ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
-    Functor.Qh_map_quotient_map _
+    CategoryTheory.Functor.Qh_map_quotient_map _
   have hn := (RingTheory.TorIndependence.mapDerivedCategoryCompNatIso F G H e).hom.naturality
     ((DerivedCategory.quotientCompQhIso C).hom.app P)
   have h5 : (RingTheory.TorIndependence.mapDerivedCategoryCompNatIso F G H e).hom.app
@@ -270,18 +272,18 @@ theorem mapHomotopyCategory_counit_mates {ι : Sort*} {fs : V ⥤ W} {gs : W ⥤
         ((gp.mapHomotopyCategory (ComplexShape.up ℤ)).map
             ((Functor.mapHomotopyCategoryCompIso (c ≪≫ eqToIso (congrArg PS w))
               (ComplexShape.up ℤ)).inv.app K) ≫
-          (ag.mapHomotopyCategory (ComplexShape.up ℤ)).counit.app
+          ((CategoryTheory.Adjunction.mapHomotopyCategory ag (ComplexShape.up ℤ))).counit.app
             ((fs.mapHomotopyCategory (ComplexShape.up ℤ)).obj K)) ≫
-        (af.mapHomotopyCategory (ComplexShape.up ℤ)).counit.app K =
+        ((CategoryTheory.Adjunction.mapHomotopyCategory af (ComplexShape.up ℤ))).counit.app K =
       (Functor.mapHomotopyCategoryCompIso ((pm.symm ≪≫ T) ≪≫ eqToIso (congrArg PP w))
           (ComplexShape.up ℤ)).hom.app
           (((PS k₁).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
-        ((adj k₁).mapHomotopyCategory (ComplexShape.up ℤ)).counit.app K := by
+        ((CategoryTheory.Adjunction.mapHomotopyCategory (adj k₁) (ComplexShape.up ℤ))).counit.app K := by
   subst w
   simp only [eqToIso_refl, Iso.trans_refl]
   obtain ⟨K⟩ := K
   exact congrArg (HomotopyCategory.quotient V (ComplexShape.up ℤ)).map
-    (Adjunction.mapHomologicalComplex_counit_mates af ag ac (adj k₀) pc pm tp T c hc k ht K)
+    (CategoryTheory.Adjunction.mapHomologicalComplex_counit_mates af ag ac (adj k₀) pc pm tp T c hc k ht K)
 
 /-- **Transporting the 0D6D characterization along an equality of indices.** -/
 theorem comparison_eqToIso_transport {DX DY DZ : Type*} [Category* DX] [Category* DY]
@@ -359,16 +361,16 @@ theorem comparison_leftAdjointUniq {DX DY DZ : Type*} [Category* DX] [Category* 
     (Dpb ≪≫ eqToIso (congrArg LH w)).hom.app (QZ.obj W) ≫ (εh k₁).app W =
       Lf.map (εg.app W) ≫ εf.app ((gp.mapHomotopyCategory (ComplexShape.up ℤ)).obj W) ≫
         QX.map ((Adjunction.leftAdjointUniq
-          (((ag.mapHomotopyCategory (ComplexShape.up ℤ)).comp
-            (af.mapHomotopyCategory (ComplexShape.up ℤ))).ofNatIsoRight
+          ((((CategoryTheory.Adjunction.mapHomotopyCategory ag (ComplexShape.up ℤ))).comp
+            ((CategoryTheory.Adjunction.mapHomotopyCategory af (ComplexShape.up ℤ)))).ofNatIsoRight
             (Functor.mapHomotopyCategoryCompIso (c ≪≫ eqToIso (congrArg PS w))
               (ComplexShape.up ℤ)))
-          ((adj k₁).mapHomotopyCategory (ComplexShape.up ℤ))).hom.app W) := by
+          ((CategoryTheory.Adjunction.mapHomotopyCategory (adj k₁) (ComplexShape.up ℤ)))).hom.app W) := by
   have hδ := eq_leftAdjointUniq_of_counit
-    (((ag.mapHomotopyCategory (ComplexShape.up ℤ)).comp
-      (af.mapHomotopyCategory (ComplexShape.up ℤ))).ofNatIsoRight
+    ((((CategoryTheory.Adjunction.mapHomotopyCategory ag (ComplexShape.up ℤ))).comp
+      ((CategoryTheory.Adjunction.mapHomotopyCategory af (ComplexShape.up ℤ)))).ofNatIsoRight
       (Functor.mapHomotopyCategoryCompIso (c ≪≫ eqToIso (congrArg PS w)) (ComplexShape.up ℤ)))
-    ((adj k₁).mapHomotopyCategory (ComplexShape.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (adj k₁) (ComplexShape.up ℤ)))
     (Functor.mapHomotopyCategoryCompIso ((pm.symm ≪≫ T) ≪≫ eqToIso (congrArg PP w))
       (ComplexShape.up ℤ)) (fun x => by
         rw [← mapHomotopyCategory_counit_mates af ag ac adj w pc pm tp T c hc k ht x]
@@ -383,7 +385,7 @@ end AbstractHomotopyMates
 
 section Mates
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- `AlgebraicGeometry.Space.modulePushforwardCompIso'` is the inverse of the compositor of the
@@ -436,3 +438,4 @@ end SeparatedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

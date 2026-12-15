@@ -39,6 +39,7 @@ map instead, since it is also applied to maps that are not structure maps of an 
 * [Stacks Project, Tag 04DF](https://stacks.math.columbia.edu/tag/04DF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -46,12 +47,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An integral algebra map whose kernel consists of nilpotents has surjective spectrum map. -/
 theorem specMap_surjective_of_isIntegral_of_ker_le_nilradical
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C] [Algebra.IsIntegral A C]
     (hker : RingHom.ker (algebraMap A C) ≤ nilradical A) :
-    Function.Surjective (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
+    Function.Surjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
   change Function.Surjective (PrimeSpectrum.comap (algebraMap A C))
   intro p
   have hp : p.asIdeal.IsPrime := p.isPrime
@@ -71,11 +73,11 @@ theorem universalHomeomorphism_specMap_of_isIntegral
     (hker : RingHom.ker (algebraMap A C) ≤ nilradical A)
     (hunique : ∀ (K : Type u) [Field K] (φ ψ : C →+* K),
       φ.comp (algebraMap A C) = ψ.comp (algebraMap A C) → φ = ψ) :
-    UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
-  have hi : IsIntegralHom (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
-    IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr ‹Algebra.IsIntegral A C›)
-  have hsurj : Surjective (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
-    (surjective_iff _).2 (specMap_surjective_of_isIntegral_of_ker_le_nilradical hker)
+    UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
+  have hi : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr ‹Algebra.IsIntegral A C›)
+  have hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
+    (AlgebraicGeometry.surjective_iff _).2 (specMap_surjective_of_isIntegral_of_ker_le_nilradical hker)
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mpr
     ⟨hi, universallyInjective_specMap_of_ringHom_unique _ hunique, hsurj⟩
 
@@ -83,9 +85,9 @@ theorem universalHomeomorphism_specMap_of_isIntegral
 consists of nilpotents. -/
 theorem isDominant_specMap_iff_ker_le_nilradical
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] :
-    IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) ↔
+    AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) ↔
       RingHom.ker (algebraMap A B) ≤ nilradical A := by
-  rw [isDominant_iff]
+  rw [AlgebraicGeometry.isDominant_iff]
   exact PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical (algebraMap A B)
 
 /-- The structure map of a subalgebra inherits the nilpotency of the kernel of the ambient
@@ -101,3 +103,4 @@ theorem ker_algebraMap_subalgebra_le_nilradical
 end AlgebraicGeometry
 
 end
+end Stacks

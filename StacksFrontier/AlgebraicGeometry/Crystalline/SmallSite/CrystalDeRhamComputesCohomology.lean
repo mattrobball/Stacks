@@ -46,6 +46,7 @@ complex are assembled in `...SmallSite.crystalPairDeRhamCohomologyIsoOfQuasiIso`
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,11 +56,12 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry Simplicial
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -103,3 +105,4 @@ theorem crystalPairDeRhamComplex_computesCohomology :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

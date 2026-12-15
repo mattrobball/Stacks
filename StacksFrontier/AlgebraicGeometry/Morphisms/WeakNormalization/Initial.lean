@@ -49,6 +49,7 @@ argument use restriction without assuming the global statement itself.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -56,14 +57,15 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The category of universal homeomorphisms to `X`, with morphisms over `X`. -/
-abbrev UniversalHomeomorphismOver (X : Scheme.{u}) :=
+abbrev UniversalHomeomorphismOver (X : AlgebraicGeometry.Scheme.{u}) :=
   ObjectProperty.FullSubcategory (fun Y : Over X =>
     UniversalHomeomorphism Y.hom)
 
 /-- Base change of a universal homeomorphism to `X` along a morphism `U ⟶ X`. -/
-noncomputable def UniversalHomeomorphismOver.pullback {X U : Scheme.{u}}
+noncomputable def UniversalHomeomorphismOver.pullback {X U : AlgebraicGeometry.Scheme.{u}}
     (f : U ⟶ X) (Y : UniversalHomeomorphismOver X) : UniversalHomeomorphismOver U :=
   ⟨Over.mk (Limits.pullback.fst f Y.obj.hom), ⟨
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -72,19 +74,19 @@ noncomputable def UniversalHomeomorphismOver.pullback {X U : Scheme.{u}}
 
 /-- The initial universal homeomorphism exists and remains initial after restriction to
 any open subscheme, as in the affine gluing construction of 0EUS. -/
-class HasLocallyInitialUniversalHomeomorphismOver (X : Scheme.{u}) : Prop
+class HasLocallyInitialUniversalHomeomorphismOver (X : AlgebraicGeometry.Scheme.{u}) : Prop
     extends HasInitial (UniversalHomeomorphismOver X) where
   /-- Restricting the chosen initial universal homeomorphism along an open immersion
   gives an initial universal homeomorphism over the open subscheme. -/
-  nonempty_isInitial_pullback (U : Scheme.{u}) (f : U ⟶ X) [IsOpenImmersion f] :
+  nonempty_isInitial_pullback (U : AlgebraicGeometry.Scheme.{u}) (f : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] :
     Nonempty (IsInitial (UniversalHomeomorphismOver.pullback f
       (initial (UniversalHomeomorphismOver X))))
 
 /-- The pullback of the chosen absolute weak normalization along an open immersion is
 initial among universal homeomorphisms to the open subscheme. In particular, this applies
 to every affine open subscheme. -/
-noncomputable def isInitial_pullback_initial {X U : Scheme.{u}}
-    [HasLocallyInitialUniversalHomeomorphismOver X] (f : U ⟶ X) [IsOpenImmersion f] :
+noncomputable def isInitial_pullback_initial {X U : AlgebraicGeometry.Scheme.{u}}
+    [HasLocallyInitialUniversalHomeomorphismOver X] (f : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] :
     IsInitial (UniversalHomeomorphismOver.pullback f
       (initial (UniversalHomeomorphismOver X))) :=
   Classical.choice
@@ -92,15 +94,16 @@ noncomputable def isInitial_pullback_initial {X U : Scheme.{u}}
 
 /-- The property defining the objects among schemes over `X` which occur in the
 seminormalization category. -/
-def IsSeminormalizationCandidate (X : Scheme.{u}) : ObjectProperty (Over X) :=
+def IsSeminormalizationCandidate (X : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Over X) :=
   fun Y => UniversalHomeomorphism Y.hom ∧
     ∀ y : Y.left, IsIso (Y.hom.residueFieldMap y)
 
 /-- The category of universal homeomorphisms to `X` which induce isomorphisms on residue
 fields. -/
-abbrev SeminormalizationCategory (X : Scheme.{u}) :=
+abbrev SeminormalizationCategory (X : AlgebraicGeometry.Scheme.{u}) :=
   (IsSeminormalizationCandidate X).FullSubcategory
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,6 +47,7 @@ exactly when they are `RightFractionRel`-related.
 @[expose] public section
 
 
+namespace Stacks
 open CategoryTheory
 
 namespace RightLocalizationAsFraction
@@ -96,3 +97,4 @@ theorem Q_map_s_comp_fInvS [W.HasRightCalculusOfFractions]
 
 end RightLocalizationAsFraction
 
+end Stacks

@@ -39,10 +39,12 @@ derivatives cannot both vanish, since otherwise `f` would be a `p`-th power.
 
 @[expose] public section
 
-open Polynomial
-open scoped Polynomial.Bivariate
+namespace Stacks
+open _root_.Polynomial
+open scoped _root_.Polynomial.Bivariate
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 section PthPower
 
@@ -50,18 +52,18 @@ variable {σ R : Type*} [CommRing R] [NoZeroDivisors R] (p : ℕ) [CharP R p]
 
 /-- In characteristic `p`, if every partial derivative of `f` vanishes then every exponent of
 every monomial of `f` is divisible by `p`. -/
-theorem dvd_of_forall_pderiv_eq_zero {f : MvPolynomial σ R} (h : ∀ i, pderiv i f = 0)
+theorem dvd_of_forall_pderiv_eq_zero {f : MvPolynomial σ R} (h : ∀ i, _root_.MvPolynomial.pderiv i f = 0)
     {m : σ →₀ ℕ} (hm : m ∈ f.support) (i : σ) : p ∣ m i := by
   classical
   by_contra hp
   have hmi : 1 ≤ m i := Nat.one_le_iff_ne_zero.mpr fun h0 => hp (h0 ▸ dvd_zero p)
   have hle : Finsupp.single i 1 ≤ m := Finsupp.single_le_iff.mpr hmi
-  have hc := coeff_pderiv (i := i) f (m - Finsupp.single i 1)
+  have hc := _root_.MvPolynomial.coeff_pderiv (i := i) f (m - Finsupp.single i 1)
   rw [h i, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, tsub_add_cancel_of_le hle,
     Finsupp.tsub_apply, Finsupp.single_eq_same,
     eq_comm, mul_eq_zero] at hc
   rcases hc with hc | hc
-  · exact (mem_support_iff.mp hm) hc
+  · exact (_root_.MvPolynomial.mem_support_iff.mp hm) hc
   · rw [← Nat.cast_succ, Nat.succ_eq_add_one, Nat.sub_add_cancel hmi,
       CharP.cast_eq_zero_iff R p] at hc
     exact hp hc
@@ -69,22 +71,22 @@ theorem dvd_of_forall_pderiv_eq_zero {f : MvPolynomial σ R} (h : ∀ i, pderiv 
 /-- Over a perfect ring of characteristic `p`, a polynomial all of whose partial derivatives
 vanish is a `p`-th power. -/
 theorem exists_pow_eq_of_forall_pderiv_eq_zero [Fact p.Prime] [PerfectRing R p]
-    {f : MvPolynomial σ R} (h : ∀ i, pderiv i f = 0) : ∃ g : MvPolynomial σ R, g ^ p = f := by
+    {f : MvPolynomial σ R} (h : ∀ i, _root_.MvPolynomial.pderiv i f = 0) : ∃ g : MvPolynomial σ R, g ^ p = f := by
   classical
   set g' : MvPolynomial σ R := ∑ m ∈ f.support,
-    monomial (Finsupp.mapRange (· / p) (Nat.zero_div p) m) (f.coeff m)
-  have hg' : expand p g' = f := by
-    conv_rhs => rw [← support_sum_monomial_coeff f]
-    simp only [g', map_sum, expand_monomial]
+    _root_.MvPolynomial.monomial (Finsupp.mapRange (· / p) (Nat.zero_div p) m) (f.coeff m)
+  have hg' : _root_.MvPolynomial.expand p g' = f := by
+    conv_rhs => rw [← _root_.MvPolynomial.support_sum_monomial_coeff f]
+    simp only [g', map_sum, _root_.MvPolynomial.expand_monomial]
     refine Finset.sum_congr rfl fun m hm => ?_
     have hm' : p • Finsupp.mapRange (· / p) (Nat.zero_div p) m = m := by
       ext i
       simp [Nat.mul_div_cancel' (dvd_of_forall_pderiv_eq_zero p h hm i)]
     rw [hm']
-  refine ⟨map ((frobeniusEquiv R p).symm : R →+* R) g', ?_⟩
+  refine ⟨_root_.MvPolynomial.map ((frobeniusEquiv R p).symm : R →+* R) g', ?_⟩
   have : (frobenius R p).comp ((frobeniusEquiv R p).symm : R →+* R) = RingHom.id R := by
     ext x; exact frobenius_apply_frobeniusEquiv_symm R p x
-  rw [← map_frobenius_expand p, ← map_expand, map_map, this, map_id, hg']
+  rw [← _root_.MvPolynomial.map_frobenius_expand p, ← _root_.MvPolynomial.map_expand, _root_.MvPolynomial.map_map, this, _root_.MvPolynomial.map_id, hg']
 
 end PthPower
 
@@ -94,17 +96,17 @@ variable {R : Type*} [CommRing R]
 
 /-- The shear `(x, y) ↦ (x + a y, y)` of the plane, as an automorphism of `R[x, y]`. -/
 noncomputable def shear (a : R) : MvPolynomial (Fin 2) R ≃ₐ[R] MvPolynomial (Fin 2) R :=
-  AlgEquiv.ofAlgHom (aeval ![X 0 + C a * X 1, X 1]) (aeval ![X 0 - C a * X 1, X 1])
+  AlgEquiv.ofAlgHom (_root_.MvPolynomial.aeval ![_root_.MvPolynomial.X 0 + _root_.MvPolynomial.C a * _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 1]) (_root_.MvPolynomial.aeval ![_root_.MvPolynomial.X 0 - _root_.MvPolynomial.C a * _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 1])
     (by ext i : 1; fin_cases i <;> simp) (by ext i : 1; fin_cases i <;> simp)
 
 /-- The shear substitutes `x + a y` for `x` and `y` for `y`. -/
 theorem shear_apply (a : R) (f : MvPolynomial (Fin 2) R) :
-    shear a f = aeval ![X 0 + C a * X 1, X 1] f := rfl
+    shear a f = _root_.MvPolynomial.aeval ![_root_.MvPolynomial.X 0 + _root_.MvPolynomial.C a * _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 1] f := rfl
 
 /-- Evaluating a sheared polynomial at `(x₀, x₁)` is evaluating the original polynomial at
 `(x₀ + a x₁, x₁)`. -/
 theorem eval_shear (a : R) (f : MvPolynomial (Fin 2) R) (x : Fin 2 → R) :
-    eval x (shear a f) = eval ![x 0 + a * x 1, x 1] f := by
+    _root_.MvPolynomial.eval x (shear a f) = _root_.MvPolynomial.eval ![x 0 + a * x 1, x 1] f := by
   induction f using MvPolynomial.induction_on with
   | C c => simp [shear_apply]
   | add p q hp hq => simp only [map_add, hp, hq]
@@ -112,14 +114,14 @@ theorem eval_shear (a : R) (f : MvPolynomial (Fin 2) R) (x : Fin 2 → R) :
 
 /-- The shear commutes with mapping the coefficients along a ring homomorphism `φ`. -/
 theorem map_shear {S : Type*} [CommRing S] (φ : R →+* S) (a : R) (f : MvPolynomial (Fin 2) R) :
-    map φ (shear a f) = shear (φ a) (map φ f) := by
-  rw [shear_apply, shear_apply, map_aeval_eq_aeval_map_map]
-  refine congrArg (fun s => aeval s (map φ f)) (funext fun i => ?_)
+    _root_.MvPolynomial.map φ (shear a f) = shear (φ a) (_root_.MvPolynomial.map φ f) := by
+  rw [shear_apply, shear_apply, _root_.MvPolynomial.map_aeval_eq_aeval_map_map]
+  refine congrArg (fun s => _root_.MvPolynomial.aeval s (_root_.MvPolynomial.map φ f)) (_root_.funext fun i => ?_)
   fin_cases i <;> simp
 
 /-- The chain rule for the shear: `∂/∂y (f (x + a y, y)) = (a ∂f/∂x + ∂f/∂y) (x + a y, y)`. -/
 theorem pderiv_one_shear (a : R) (f : MvPolynomial (Fin 2) R) :
-    pderiv 1 (shear a f) = shear a (C a * pderiv 0 f + pderiv 1 f) := by
+    _root_.MvPolynomial.pderiv 1 (shear a f) = shear a (_root_.MvPolynomial.C a * _root_.MvPolynomial.pderiv 0 f + _root_.MvPolynomial.pderiv 1 f) := by
   induction f using MvPolynomial.induction_on with
   | C c => simp [shear_apply]
   | add p q hp hq => simp only [map_add, mul_add, hp, hq]; abel
@@ -130,10 +132,10 @@ theorem pderiv_one_shear (a : R) (f : MvPolynomial (Fin 2) R) :
 /-- The shear is a linear change of variables, so it preserves homogeneity of every degree. -/
 theorem isHomogeneous_shear (a : R) {f : MvPolynomial (Fin 2) R} {n : ℕ}
     (hf : f.IsHomogeneous n) : (shear a f).IsHomogeneous n := by
-  have h := hf.aeval (![X 0 + C a * X 1, X 1] : Fin 2 → MvPolynomial (Fin 2) R) (n := 1) fun i => by
+  have h := hf.aeval (![_root_.MvPolynomial.X 0 + _root_.MvPolynomial.C a * _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 1] : Fin 2 → MvPolynomial (Fin 2) R) (n := 1) fun i => by
     fin_cases i
-    · simpa using (isHomogeneous_X R 0).add ((isHomogeneous_C _ a).mul (isHomogeneous_X R 1))
-    · simpa using isHomogeneous_X R 1
+    · simpa using (_root_.MvPolynomial.isHomogeneous_X R 0).add ((_root_.MvPolynomial.isHomogeneous_C _ a).mul (_root_.MvPolynomial.isHomogeneous_X R 1))
+    · simpa using _root_.MvPolynomial.isHomogeneous_X R 1
   rw [shear_apply]
   simpa [one_mul] using h
 
@@ -141,16 +143,16 @@ theorem isHomogeneous_shear (a : R) {f : MvPolynomial (Fin 2) R} {n : ℕ}
 homogeneous polynomial of the same degree. -/
 theorem totalDegree_shear_le (a : R) (f : MvPolynomial (Fin 2) R) :
     (shear a f).totalDegree ≤ f.totalDegree := by
-  conv_lhs => rw [← sum_homogeneousComponent f]
+  conv_lhs => rw [← _root_.MvPolynomial.sum_homogeneousComponent f]
   rw [map_sum]
-  refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun i hi => ?_)
-  exact (isHomogeneous_shear a (homogeneousComponent_isHomogeneous i f)).totalDegree_le.trans
+  refine (_root_.MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun i hi => ?_)
+  exact (isHomogeneous_shear a (_root_.MvPolynomial.homogeneousComponent_isHomogeneous i f)).totalDegree_le.trans
     (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
 
 /-- The dehomogenization `G(t, 1)` of `G`, evaluated at `a`, is `G(a, 1)`. -/
 theorem eval_aeval_X_one (a : R) (G : MvPolynomial (Fin 2) R) :
-    (aeval ![Polynomial.X, 1] G).eval a = eval ![a, 1] G := by
-  rw [← Polynomial.coe_aeval_eq_eval, comp_aeval_apply,
+    (_root_.MvPolynomial.aeval ![Polynomial.X, 1] G).eval a = _root_.MvPolynomial.eval ![a, 1] G := by
+  rw [← Polynomial.coe_aeval_eq_eval, _root_.MvPolynomial.comp_aeval_apply,
     show (fun i => Polynomial.aeval a (![Polynomial.X, 1] i)) = ![a, 1] from by
       funext i; fin_cases i <;> simp]
   rfl
@@ -158,7 +160,7 @@ theorem eval_aeval_X_one (a : R) (G : MvPolynomial (Fin 2) R) :
 /-- The coefficient of `y ^ d` in a homogeneous polynomial of degree `d` in `x, y` is its value
 at `(0, 1)`. -/
 theorem IsHomogeneous.coeff_single_one_eq_eval {G : MvPolynomial (Fin 2) R} {d : ℕ}
-    (hG : G.IsHomogeneous d) : G.coeff (Finsupp.single 1 d) = eval ![0, 1] G := by
+    (hG : G.IsHomogeneous d) : G.coeff (Finsupp.single 1 d) = _root_.MvPolynomial.eval ![0, 1] G := by
   conv_lhs => rw [← Polynomial.homogenize_eq_of_isHomogeneous hG rfl]
   rw [Polynomial.coeff_homogenize]
   simp only [Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 by decide), Finsupp.single_eq_same,
@@ -167,17 +169,17 @@ theorem IsHomogeneous.coeff_single_one_eq_eval {G : MvPolynomial (Fin 2) R} {d :
 /-- The coefficient of `y ^ d` after the shear is the top homogeneous component evaluated at
 `(a, 1)`. -/
 theorem coeff_single_one_shear (a : R) (f : MvPolynomial (Fin 2) R) (d : ℕ) :
-    (shear a f).coeff (Finsupp.single 1 d) = eval ![a, 1] (homogeneousComponent d f) := by
-  conv_lhs => rw [← sum_homogeneousComponent f]
-  rw [map_sum, coeff_sum, Finset.sum_eq_single d]
-  · rw [(isHomogeneous_shear a (homogeneousComponent_isHomogeneous d f)).coeff_single_one_eq_eval,
+    (shear a f).coeff (Finsupp.single 1 d) = _root_.MvPolynomial.eval ![a, 1] (_root_.MvPolynomial.homogeneousComponent d f) := by
+  conv_lhs => rw [← _root_.MvPolynomial.sum_homogeneousComponent f]
+  rw [map_sum, _root_.MvPolynomial.coeff_sum, Finset.sum_eq_single d]
+  · rw [(IsHomogeneous.coeff_single_one_eq_eval (isHomogeneous_shear a (_root_.MvPolynomial.homogeneousComponent_isHomogeneous d f))),
       eval_shear]
     simp
   · intro i _ hid
-    refine (isHomogeneous_shear a (homogeneousComponent_isHomogeneous i f)).coeff_eq_zero ?_
+    refine (isHomogeneous_shear a (_root_.MvPolynomial.homogeneousComponent_isHomogeneous i f)).coeff_eq_zero ?_
     simpa using Ne.symm hid
   · intro hd'
-    rw [homogeneousComponent_eq_zero d f (by simpa [Nat.lt_succ_iff] using hd'), map_zero,
+    rw [_root_.MvPolynomial.homogeneousComponent_eq_zero d f (by simpa [Nat.lt_succ_iff] using hd'), map_zero,
       AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
 
 end Shear
@@ -190,8 +192,8 @@ variable {R : Type*} [CommRing R]
 
 /-- `equivMvPolynomial` commutes with change of coefficients. -/
 theorem equivMvPolynomial_map {S : Type*} [CommRing S] (φ : R →+* S) (q : R[X][Y]) :
-    equivMvPolynomial S (q.map (mapRingHom φ)) =
-      MvPolynomial.map φ (equivMvPolynomial R q) := by
+    Bivariate.equivMvPolynomial S (q.map (mapRingHom φ)) =
+      MvPolynomial.map φ (Bivariate.equivMvPolynomial R q) := by
   ext m
   obtain ⟨i, j, rfl⟩ : ∃ i j, m = Finsupp.single 0 i + Finsupp.single 1 j :=
     ⟨m 0, m 1, by ext k; fin_cases k <;> simp⟩
@@ -201,31 +203,32 @@ theorem equivMvPolynomial_map {S : Type*} [CommRing S] (φ : R →+* S) (q : R[X
 end Polynomial.Bivariate
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
-open Polynomial.Bivariate
+open Polynomial.Bivariate _root_.Polynomial.Bivariate
 
 /-- A polynomial over a field which is irreducible over an extension is irreducible. -/
 theorem irreducible_of_irreducible_map {σ K L : Type*} [Field K] [Field L] (φ : K →+* L)
-    {f : MvPolynomial σ K} (hf : Irreducible (map φ f)) : Irreducible f := by
+    {f : MvPolynomial σ K} (hf : Irreducible (_root_.MvPolynomial.map φ f)) : Irreducible f := by
   classical
-  have hunit : ∀ u : MvPolynomial σ K, IsUnit (map φ u) → IsUnit u := by
+  have hunit : ∀ u : MvPolynomial σ K, IsUnit (_root_.MvPolynomial.map φ u) → IsUnit u := by
     intro u hu
-    obtain ⟨c, hc⟩ := isUnit_iff_eq_C_of_isReduced.mp hu
-    have hu' : u = C (u.coeff 0) := by
+    obtain ⟨c, hc⟩ := _root_.MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hu
+    have hu' : u = _root_.MvPolynomial.C (u.coeff 0) := by
       ext m
       by_cases hm : m = 0
       · simp [hm]
-      · rw [coeff_C, ite_eq_right (Ne.symm hm)]
+      · rw [_root_.MvPolynomial.coeff_C, ite_eq_right (Ne.symm hm)]
         have := congrArg (fun q : MvPolynomial _ _ => q.coeff m) hc.2
-        rw [coeff_map, coeff_C, ite_eq_right (Ne.symm hm)] at this
+        rw [_root_.MvPolynomial.coeff_map, _root_.MvPolynomial.coeff_C, ite_eq_right (Ne.symm hm)] at this
         exact (map_eq_zero φ).mp this
     have h0 := congrArg (fun q : MvPolynomial _ _ => q.coeff 0) hc.2
-    rw [coeff_map, coeff_C, ite_eq_left rfl] at h0
+    rw [_root_.MvPolynomial.coeff_map, _root_.MvPolynomial.coeff_C, ite_eq_left rfl] at h0
     rw [hu']
-    refine (isUnit_iff_ne_zero.mpr fun h => ?_).map C
+    refine (isUnit_iff_ne_zero.mpr fun h => ?_).map _root_.MvPolynomial.C
     rw [h, map_zero] at h0
     exact hc.1.ne_zero h0.symm
-  refine ⟨fun h => hf.not_isUnit (h.map (map φ)), fun a b hab => ?_⟩
+  refine ⟨fun h => hf.not_isUnit (h.map (_root_.MvPolynomial.map φ)), fun a b hab => ?_⟩
   rw [hab, map_mul] at hf
   exact (hf.isUnit_or_isUnit rfl).imp (hunit a) (hunit b)
 
@@ -246,7 +249,7 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   classical
   set φ := algebraMap F (AlgebraicClosure F)
   -- The two partial derivatives of `f` do not both vanish: otherwise `f` is a `p`-th power.
-  have hpd : pderiv 0 f ≠ 0 ∨ pderiv 1 f ≠ 0 := by
+  have hpd : _root_.MvPolynomial.pderiv 0 f ≠ 0 ∨ _root_.MvPolynomial.pderiv 1 f ≠ 0 := by
     by_contra! h
     obtain ⟨p, _⟩ := CharP.exists F
     have : Fact p.Prime := ⟨CharP.char_is_prime F p⟩
@@ -255,14 +258,14 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
     rw [← hg, map_pow] at hf
     exact not_irreducible_pow (Fact.out : p.Prime).ne_one hf
   -- Hence `a ∂f/∂x + ∂f/∂y ≠ 0` for all but at most one `a`.
-  obtain ⟨a₀, ha₀⟩ : ∃ a₀ : F, ∀ a, a ≠ a₀ → C a * pderiv 0 f + pderiv 1 f ≠ 0 := by
-    by_cases hex : ∃ a₀ : F, C a₀ * pderiv 0 f + pderiv 1 f = 0
+  obtain ⟨a₀, ha₀⟩ : ∃ a₀ : F, ∀ a, a ≠ a₀ → _root_.MvPolynomial.C a * _root_.MvPolynomial.pderiv 0 f + _root_.MvPolynomial.pderiv 1 f ≠ 0 := by
+    by_cases hex : ∃ a₀ : F, _root_.MvPolynomial.C a₀ * _root_.MvPolynomial.pderiv 0 f + _root_.MvPolynomial.pderiv 1 f = 0
     · obtain ⟨a₀, h₀⟩ := hex
       refine ⟨a₀, fun a ha h => ?_⟩
-      have h₁ : C (a - a₀) * pderiv 0 f = 0 := by
+      have h₁ : _root_.MvPolynomial.C (a - a₀) * _root_.MvPolynomial.pderiv 0 f = 0 := by
         rw [map_sub]; linear_combination h - h₀
       rcases mul_eq_zero.mp h₁ with h₂ | h₂
-      · exact ha (sub_eq_zero.mp (C_eq_zero.mp h₂))
+      · exact ha (sub_eq_zero.mp (_root_.MvPolynomial.C_eq_zero.mp h₂))
       · rw [h₂, mul_zero, zero_add] at h₀
         exact hpd.elim (· h₂) (· h₀)
     · exact ⟨0, fun a _ h => hex ⟨a, h⟩⟩
@@ -271,26 +274,26 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   -- `f` is not constant.
   have hd0 : d ≠ 0 := by
     intro h0
-    rw [totalDegree_eq_zero_iff_eq_C.mp h0, map_C] at hf
+    rw [_root_.MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp h0, _root_.MvPolynomial.map_C] at hf
     by_cases hb : φ (f.coeff 0) = 0
     · exact hf.ne_zero (by rw [hb, map_zero])
-    · exact hf.not_isUnit ((isUnit_iff_ne_zero.mpr hb).map C)
+    · exact hf.not_isUnit ((isUnit_iff_ne_zero.mpr hb).map _root_.MvPolynomial.C)
   -- The top homogeneous component `H` of `f`, and its dehomogenization `P(t) = H(t, 1)`.
-  set H := homogeneousComponent d f
-  have hH : H.IsHomogeneous d := homogeneousComponent_isHomogeneous d f
+  set H := _root_.MvPolynomial.homogeneousComponent d f
+  have hH : H.IsHomogeneous d := _root_.MvPolynomial.homogeneousComponent_isHomogeneous d f
   have hH0 : H ≠ 0 := by
-    obtain ⟨m, hm, hmd⟩ := Finset.exists_mem_eq_sup f.support (support_nonempty.mpr hf0)
+    obtain ⟨m, hm, hmd⟩ := Finset.exists_mem_eq_sup f.support (_root_.MvPolynomial.support_nonempty.mpr hf0)
       fun s => s.sum fun _ e => e
     intro h
     have := congrArg (fun q : MvPolynomial _ _ => q.coeff m) h
-    rw [coeff_homogeneousComponent, ite_eq_left (show m.degree = d from hmd.symm),
+    rw [_root_.MvPolynomial.coeff_homogeneousComponent, ite_eq_left (show m.degree = d from hmd.symm),
       AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at this
-    exact mem_support_iff.mp hm this
-  set P : Polynomial F := aeval ![Polynomial.X, 1] H
+    exact _root_.MvPolynomial.mem_support_iff.mp hm this
+  set P : Polynomial F := _root_.MvPolynomial.aeval ![Polynomial.X, 1] H
   have hP0 : P ≠ 0 := fun h => hH0 <| by
     rw [← Polynomial.homogenize_eq_of_isHomogeneous hH h, Polynomial.homogenize_zero]
   have hPd : P.natDegree ≤ d :=
-    (aeval_natDegree_le (n := 1) H hH.totalDegree_le _ fun i => by fin_cases i <;> simp).trans
+    (_root_.MvPolynomial.aeval_natDegree_le (n := 1) H hH.totalDegree_le _ fun i => by fin_cases i <;> simp).trans
       (by rw [mul_one])
   -- Choose `a` with `P(a) ≠ 0` and `a ≠ a₀`.
   obtain ⟨a, -, ha⟩ := Finset.exists_mem_notMem_of_card_lt_card
@@ -302,7 +305,7 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   rw [Finset.mem_insert, not_or, Multiset.mem_toFinset, Polynomial.mem_roots hP0,
     Polynomial.IsRoot.def, eval_aeval_X_one] at ha
   obtain ⟨haa₀, hc⟩ := ha
-  set c := eval ![a, 1] H
+  set c := _root_.MvPolynomial.eval ![a, 1] H
   -- The sheared polynomial, as a polynomial in `Y` over `F[X]`.
   set f' := shear a f
   set E := equivMvPolynomial F
@@ -317,7 +320,7 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
     split_ifs with hi
     · rw [hi, Finsupp.single_zero, zero_add, hEg', coeff_single_one_shear]
     · by_contra hne
-      have := (le_totalDegree (mem_support_iff.mpr hne)).trans htd
+      have := (_root_.MvPolynomial.le_totalDegree (_root_.MvPolynomial.mem_support_iff.mpr hne)).trans htd
       rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl), Finsupp.sum_single_index rfl,
         Finsupp.sum_single_index rfl] at this
       omega
@@ -333,12 +336,12 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   have hu : (Polynomial.C c⁻¹ : F[X]) ≠ 0 := Polynomial.C_ne_zero.mpr (inv_ne_zero hc)
   set g : F[X][X] := Polynomial.C (Polynomial.C c⁻¹) * g'
   have hnat : g.natDegree = d := by rw [Polynomial.natDegree_C_mul hu, hnat']
-  have hEg : E g = C c⁻¹ * f' := by
+  have hEg : E g = _root_.MvPolynomial.C c⁻¹ * f' := by
     rw [map_mul, hEg', equivMvPolynomial_C_C]
-  have hev : ∀ x y : F, g.evalEval x y = c⁻¹ * eval ![x + a * y, y] f := by
+  have hev : ∀ x y : F, g.evalEval x y = c⁻¹ * _root_.MvPolynomial.eval ![x + a * y, y] f := by
     intro x y
     have := eval_equivMvPolynomial g ![x, y]
-    rw [hEg, map_mul, eval_C, eval_shear] at this
+    rw [hEg, map_mul, _root_.MvPolynomial.eval_C, eval_shear] at this
     simpa using this.symm
   refine ⟨g, ?_, by omega, hnat, ?_, ?_, ?_, ?_⟩
   · rw [Polynomial.Monic, Polynomial.leadingCoeff, hnat, Polynomial.coeff_C_mul, hlead,
@@ -350,11 +353,11 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   · rw [Polynomial.derivative_C_mul]
     exact mul_ne_zero (Polynomial.C_ne_zero.mpr hu) hder'
   · have hmap : equivMvPolynomial (AlgebraicClosure F) (g.map (mapRingHom φ)) =
-        C (φ c⁻¹) * shear (φ a) (map φ f) := by
-      rw [equivMvPolynomial_map, hEg, map_mul, map_C, map_shear]
+        _root_.MvPolynomial.C (φ c⁻¹) * shear (φ a) (_root_.MvPolynomial.map φ f) := by
+      rw [equivMvPolynomial_map, hEg, map_mul, _root_.MvPolynomial.map_C, map_shear]
     rw [← (equivMvPolynomial (AlgebraicClosure F)).symm_apply_apply (g.map (mapRingHom φ)), hmap,
       MulEquiv.irreducible_iff, irreducible_isUnit_mul
-        ((isUnit_iff_ne_zero.mpr ((map_ne_zero φ).mpr (inv_ne_zero hc))).map C),
+        ((isUnit_iff_ne_zero.mpr ((_root_.map_ne_zero φ).mpr (inv_ne_zero hc))).map _root_.MvPolynomial.C),
       MulEquiv.irreducible_iff]
     exact hf
   · have hinj : Function.Injective fun P : F × F => ![P.1 + a * P.2, P.2] := by
@@ -363,7 +366,7 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
       have h1 := congrFun h 1
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
       exact Prod.ext (by simpa [h1] using h0) h1
-    have hset : {p : Fin 2 → F | eval p f = 0} =
+    have hset : {p : Fin 2 → F | _root_.MvPolynomial.eval p f = 0} =
         (fun P : F × F => ![P.1 + a * P.2, P.2]) '' {P : F × F | g.evalEval P.1 P.2 = 0} := by
       ext p
       simp only [Set.mem_ofPred_eq, Set.mem_image, hev, mul_eq_zero, inv_eq_zero, hc, false_or]
@@ -376,3 +379,4 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
     rw [hset, Set.ncard_image_of_injective _ hinj]
 
 end MvPolynomial
+end Stacks

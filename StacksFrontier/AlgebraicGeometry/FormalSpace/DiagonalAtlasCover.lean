@@ -91,15 +91,17 @@ three are `private` there and so are not usable from here without promoting them
 * [Stacks Project, Tag 0AIQ](https://stacks.math.columbia.edu/tag/0AIQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaf represented by an object of the big fppf site of `S` is an algebraic space over
 `S` in the value universe `Type (u + 1)` in which a formal algebraic space lives. The big fppf
@@ -107,9 +109,9 @@ site is subcanonical, so the sheafified Yoneda presheaf of an object agrees with
 universe-lifted Yoneda presheaf. -/
 theorem isAlgebraicSpaceULift_sheafifiedYoneda_obj (a : BigFppfOver B S hS) :
     Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a).obj := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a).obj := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let e := Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
+  let e := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
   exact Space.isAlgebraicSpaceULift_of_iso B S hS
     ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso (e.app a)).symm
     (Space.isAlgebraicSpaceULift_uliftYoneda B S hS a)
@@ -149,3 +151,4 @@ theorem isAlgebraicSpaceULift_pullback_snd_pullback_snd
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

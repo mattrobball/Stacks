@@ -85,6 +85,7 @@ stated.
 * [Stacks Project, Tag 08F1](https://stacks.math.columbia.edu/tag/08F1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance]
@@ -103,13 +104,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
   etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
@@ -117,7 +119,7 @@ attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_module
   smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction of quasi-coherent modules along an étale morphism -/
 
@@ -323,7 +325,7 @@ theorem pushforwardComputesDerived_comp_iff {U W Z : AlgebraicSpaces B S hS} (j 
 
 /-! ### The property carried through the induction -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The property of an algebraic space `U` that is carried through the induction of
 [Stacks, Tag 0CSR]: for every morphism `g : U ⟶ Z` to a quasi-compact algebraic space with affine
@@ -1085,21 +1087,21 @@ theorem pushforwardComputesDerivedOnQuasicoherentKInjectives_of_fullyFaithful
           hsq.isOpenSubspace.1 hsq.isOpenSubspace.2 hUqc
       have hVq : IsQuasiCompactWithAffineDiagonal B S hS hZ (edsEtale B S hS hsq).obj :=
         isQuasiCompactWithAffineDiagonal_of_isAffineSpace B S hS hZ X V hVaff
-      have hpbqc : IsQuasiCompactSpace B S hS (pullback U.ι f) :=
+      have hpbqc : IsQuasiCompactSpace B S hS (Limits.pullback U.ι f) :=
         isQuasiCompactSpace_pullback B S hS hZ U.ι f hsq.isOpenSubspace.1
           W.obj.left.property hUqc (IsAffineSpace.isQuasiCompactSpace hVaff)
           (isAbsolutelyQuasiSeparated_of_isQuasiCompactWithAffineDiagonal B S hS hZ W.obj.left hBW)
       have hpbopen : IsOpenImmersion B S hS (pullback.snd U.ι f) := by
         let Q : MorphismProperty (BigFppfOver B S hS) :=
           MorphismProperty.inverseImage
-            (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)
         let _ : Q.presheaf.IsStableUnderBaseChange :=
           MorphismProperty.relative_isStableUnderBaseChange Q
         change Q.presheaf (pullback.snd U.ι f)
         exact MorphismProperty.pullback_snd (P := Q.presheaf) U.ι f hsq.isOpenSubspace.2
       have hPq : IsQuasiCompactWithAffineDiagonal B S hS hZ (edsInter B S hS hsq).obj :=
-        IsQuasiCompactWithAffineDiagonal.of_openImmersion B S hS hZ X V (pullback U.ι f)
+        IsQuasiCompactWithAffineDiagonal.of_openImmersion B S hS hZ X V (Limits.pullback U.ι f)
           (pullback.snd U.ι f)
           (isQuasiCompactWithAffineDiagonal_of_isAffineSpace B S hS hZ X V hVaff)
           (edsInter B S hS hsq).property hpbopen hpbqc
@@ -1179,3 +1181,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

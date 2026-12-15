@@ -33,22 +33,24 @@ presheaf `yoneda.obj T` to the identity chart is a ring isomorphism
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identity chart of the representable presheaf `yoneda.obj T`, as an object of its small
 étale site. -/
 def yonedaEtaleChart (T : BigFppfOver B S hS) : SmallEtale B S hS (yoneda.obj T) :=
   ⟨CostructuredArrow.mk (𝟙 (yoneda.obj T)),
     show (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T)) by
       simpa using (presheaf_yoneda_map_etale_iff B S hS (𝟙 T)).2 inferInstance⟩
 
@@ -67,7 +69,7 @@ chart it is the pullback of `s` along the morphism of the site underlying the ch
 noncomputable def yonedaGlobalFunctions (T : BigFppfOver B S hS)
     (s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
     globalFunctions B S hS (yoneda.obj T) :=
-  ⟨fun j => (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+  ⟨fun j => (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage j.unop.obj.hom)))).hom s, by
     intro j k g
     have h := gamma_map_comp
@@ -82,7 +84,7 @@ theorem globalFunctionsChartRestriction_yonedaGlobalFunctions (T : BigFppfOver B
     (s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
     globalFunctionsChartRestriction B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
         (yonedaEtaleChart B S hS T) (yonedaGlobalFunctions B S hS T s) = s := by
-  change (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
     (yoneda.preimage (𝟙 (yoneda.obj T)))))).hom s = s
   have h : yoneda.preimage (𝟙 (yoneda.obj T)) = 𝟙 T := by
     apply yoneda.map_injective
@@ -110,3 +112,4 @@ noncomputable def globalFunctionsYonedaEquiv (T : BigFppfOver B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

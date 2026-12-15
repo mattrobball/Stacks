@@ -87,9 +87,10 @@ statement is obtained by shifting the target, since
 * [Stacks Project, Tag 0FQR](https://stacks.math.columbia.edu/tag/0FQR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -444,3 +445,4 @@ end HomModuleData
 end DifferentialGradedModule
 
 end
+end Stacks

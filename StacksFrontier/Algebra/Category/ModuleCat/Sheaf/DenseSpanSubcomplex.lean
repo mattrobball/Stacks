@@ -170,12 +170,12 @@ theorem d_mem_closure (hG : IsDClosed G) (m n : ℤ) (V : Cᵒᵖ) (x : (K.X m).
 
 /-- **The subcomplex of `K` locally spanned by the generators.** -/
 def subcomplex (hG : IsDClosed G) : CochainComplex (_root_.SheafOfModules.{t} R) ℤ :=
-  _root_.SheafOfModules.Submodule.subcomplex (closure G)
+  Submodule.subcomplex (closure G)
     (fun m n V x hx => d_mem_closure hG m n V x hx)
 
 /-- The inclusion of the subcomplex locally spanned by the generators. -/
 def incl (hG : IsDClosed G) : subcomplex hG ⟶ K :=
-  _root_.SheafOfModules.Submodule.subcomplexι (closure G)
+  Submodule.subcomplexι (closure G)
     (fun m n V x hx => d_mem_closure hG m n V x hx)
 
 /-- A section of a term of the subcomplex, as a section of the corresponding term of `K`. -/
@@ -230,8 +230,8 @@ theorem exists_mem_sieve_of_dense {V : C} {P : ∀ ⦃W : C⦄, (W ⟶ V) → Pr
     (h : ∀ (i : ι) (a : c i ⟶ V), T a → ∃ S : Sieve (c i), S ∈ J (c i) ∧
       ∀ ⦃W : C⦄ (b : W ⟶ c i), S b → P (b ≫ a)) :
     ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃W : C⦄ (b : W ⟶ V), S b → P b := by
-  refine _root_.SheafOfModules.exists_mem_sieve_of_bind T hT (fun W b hb => ?_)
-  refine _root_.SheafOfModules.exists_mem_sieve_of_bind (Sieve.coverByImage (inducedFunctor c) W)
+  refine exists_mem_sieve_of_bind T hT (fun W b hb => ?_)
+  refine exists_mem_sieve_of_bind (Sieve.coverByImage (inducedFunctor c) W)
     (Functor.IsCoverDense.is_cover W) (fun W' b' hb' => ?_)
   obtain ⟨⟨i, lift, map, fac⟩⟩ := hb'
   obtain ⟨S, hS, hP⟩ := h i (map ≫ b) (T.downward_closed hb map)
@@ -292,7 +292,7 @@ theorem quasiIso_incl (hG : IsDClosed G)
       s ∈ (span G n).obj (op (c i)) → (∃ t, (K.d j n).val.app (op (c i)) t = s) →
         ∃ t, t ∈ (closure G j).obj (op (c i)) ∧ (K.d j n).val.app (op (c i)) t = s) :
     QuasiIso (incl hG) := by
-  refine _root_.SheafOfModules.quasiIso_of_forall_exists_mem_sieve (incl hG) ?_ ?_
+  refine quasiIso_of_forall_exists_mem_sieve (incl hG) ?_ ?_
   · intro j n k hj hk V z hz
     refine exists_mem_sieve_of_dense (c := c) ⊤ (J.top_mem V) (fun i a _ => ?_)
     have hz' : (K.d n k).val.app (op (c i)) ((K.X n).val.map a.op z) = 0 :=

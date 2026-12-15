@@ -70,9 +70,10 @@ stronger than the tag in that one respect. Condition (2) is used in full: the `j
 * [Stacks Project, Tag 02JZ](https://stacks.math.columbia.edu/tag/02JZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -165,3 +166,4 @@ theorem exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf {S X : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

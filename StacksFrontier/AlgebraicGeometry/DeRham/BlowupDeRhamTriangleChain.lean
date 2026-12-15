@@ -52,7 +52,7 @@ rather than by rewriting. The identification `exceptionalSquareIso` is irreducib
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
 
 universe u
 
@@ -110,15 +110,15 @@ end Sections
 component of the graded homomorphism of Section 07HX. -/
 lemma chain_f_apply_heq {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (s : Y ⟶ S) (k : ℕ) (U : (Y.Opens)ᵒᵖ)
     (x : ((deRhamCochainComplex s).X k).val.obj U)
-    (x' : ((Scheme.Hom.deRhamComplex s).X k).val.obj U) (hx : HEq x x') :
+    (x' : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex s).X k).val.obj U) (hx : HEq x x') :
     HEq (((chain g s).f k).val.app U x)
-      (((Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S)
+      (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S)
         (Category.comp_id _).symm).app k).val.app U x') := by
   have hk : ComplexShape.embeddingUpNat.f k = (k : ℤ) := rfl
   -- the extended map, on sections, is the map of `ℕ`-indexed complexes
   have h1 := congrArg (fun φ => φ.val.app U x) (HomologicalComplex.extendMap_f
     (Stacks.DeRhamPullback.deRhamPushforwardChain g s) ComplexShape.embeddingUpNat hk)
-  have hx' : ((HomologicalComplex.extendXIso (Scheme.Hom.deRhamComplex s)
+  have hx' : ((HomologicalComplex.extendXIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex s)
       ComplexShape.embeddingUpNat hk).hom.val.app U x) = x' :=
     eq_of_heq ((heq_extendXIso_hom_val_app _ _ hk U x).trans hx)
   have hy : HEq (((HomologicalComplex.extendMap (Stacks.DeRhamPullback.deRhamPushforwardChain g s)
@@ -136,16 +136,16 @@ lemma chain_f_apply_heq {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (s : Y ⟶ S) (k : �
       (RingedSpaceModuleAdjunction.modulePushforward (relativeBase g s))
       ComplexShape.embeddingUpNat
       (show CochainComplex (SheafOfModules.{u} (structureSheafRing (inverseImageBase (g ≫ s)))) ℕ
-        from Scheme.Hom.deRhamComplex (g ≫ s)) hk)
+        from AlgebraicGeometry.Scheme.Hom.deRhamComplex (g ≫ s)) hk)
   refine (heq_of_eq h2).trans ?_
   refine (heq_extendXIso_inv_val_app _ _ hk _ _).trans ?_
   refine (heq_extendXIso_hom_val_app (((RingedSpaceModuleAdjunction.modulePushforward
       (relativeBase g s)).mapHomologicalComplex (ComplexShape.up ℕ)).obj
       (show CochainComplex (SheafOfModules.{u} (structureSheafRing (inverseImageBase (g ≫ s)))) ℕ
-        from Scheme.Hom.deRhamComplex (g ≫ s))) ComplexShape.embeddingUpNat hk U _).trans ?_
+        from AlgebraicGeometry.Scheme.Hom.deRhamComplex (g ≫ s))) ComplexShape.embeddingUpNat hk U _).trans ?_
   refine hy.trans (heq_of_eq ?_)
   exact Stacks.DeRhamPullback.pushforwardSquareIso_inv_val_app g s
-    (Scheme.Hom.relativeDifferentialForms (g ≫ s) (k : ℤ)) U
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ s) (k : ℤ)) U
     ((Stacks.DeRhamPullback.formsPushforwardComponent g s k).val.app U x')
 
 /-- The transport along equal structure morphisms of the exceptional divisor is the identity on
@@ -231,9 +231,9 @@ degree-`k` component of the graded homomorphism of Section 07HX of `j`, with `E`
 through the centre. -/
 lemma inclusionChain_f_apply_heq (k : ℕ) (U : ((Stacks.Blowup.blowUp i.ker).Opens)ᵒᵖ)
     (z : ((deRhamCochainComplex (blowupMap i ≫ f)).X k).val.obj U)
-    (z' : ((Scheme.Hom.deRhamComplex (blowupMap i ≫ f)).X k).val.obj U) (hz : HEq z z') :
+    (z' : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (blowupMap i ≫ f)).X k).val.obj U) (hz : HEq z z') :
     HEq (((inclusionChain f i).f k).val.app U z)
-      (((Scheme.Hom.deRhamFormsPushforwardHom (exceptionalInclusion i) (blowupMap i ≫ f)
+      (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom (exceptionalInclusion i) (blowupMap i ≫ f)
         (exceptionalInclusion i ≫ blowupMap i ≫ f) (𝟙 S)
         (Category.comp_id _).symm).app k).val.app U z') := by
   unfold inclusionChain
@@ -276,7 +276,7 @@ theorem chain_comp_exceptionalSquareIso :
     refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
       ModuleCat.hom_ext (LinearMap.ext fun x => eq_of_heq ?_))
     have hk : ComplexShape.embeddingUpNat.f k = (k : ℤ) := rfl
-    set x' := (HomologicalComplex.extendXIso (Scheme.Hom.deRhamComplex f)
+    set x' := (HomologicalComplex.extendXIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex f)
       ComplexShape.embeddingUpNat hk).hom.val.app U x
     have hx : HEq x x' := (heq_extendXIso_hom_val_app _ _ hk U x).symm
     -- the left-hand side is the composite of the canonical maps along `E ⟶ X' ⟶ X`
@@ -289,17 +289,17 @@ theorem chain_comp_exceptionalSquareIso :
       (exceptionalSquareIso f i (deRhamCochainComplex (exceptionalStructure f i))).hom k U _)) ?_
     refine (exceptionalSquareIso_hom_f_apply_heq f i _ _ _ _).trans ?_
     refine (inclusionChain_f_apply_heq f i k _ _ _ hb).trans ?_
-    refine HEq.trans (heq_of_eq (Scheme.Hom.deRhamFormsPushforwardHom_comp_apply
+    refine HEq.trans (heq_of_eq (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_comp_apply
       (exceptionalInclusion i) (blowupMap i) f (blowupMap i ≫ f)
       (exceptionalInclusion i ≫ blowupMap i ≫ f) (𝟙 S) (𝟙 S) _ _ (by simp) k U x')) ?_
     -- the right-hand side is the composite of the canonical maps along `E ⟶ Z ⟶ X`
     have hi := chain_f_apply_heq i f k U x x' hx
     refine HEq.trans ?_ (heq_of_eq (comp_f_val_app _ _ _ _ _)).symm
     refine HEq.trans ?_ (chain_f_apply_heq (exceptionalProjection i) (i ≫ f) k _ _ _ hi).symm
-    refine HEq.trans ?_ (heq_of_eq (Scheme.Hom.deRhamFormsPushforwardHom_comp_apply
+    refine HEq.trans ?_ (heq_of_eq (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_comp_apply
       (exceptionalProjection i) i f (i ≫ f) (exceptionalProjection i ≫ i ≫ f) (𝟙 S) (𝟙 S) _ _
       (by simp) k U x')).symm
-    exact Scheme.Hom.deRhamFormsPushforwardHom_apply_heq f
+    exact AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_apply_heq f
       (exceptionalInclusion_comp_blowupMap i) (exceptionalInclusion_comp f i) rfl _ _ k U x'
   · exact ((deRhamCochainComplex f).isZero_of_isStrictlyGE 0 _ (not_le.1 hn)).eq_of_src _ _
 

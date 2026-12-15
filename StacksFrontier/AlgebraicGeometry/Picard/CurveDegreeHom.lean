@@ -61,16 +61,18 @@ record this — so the two combine with no transport.
 * [Stacks Project, Tag 01CX](https://stacks.math.columbia.edu/tag/01CX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.RingedSpace (structureIsSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
   (hdim : topologicalKrullDim X ≤ 1)
 
 /-- The degree on `X` of the chosen representative of a Picard class. -/
@@ -148,3 +150,4 @@ theorem invertibleCurveDegreeHom_neg (x : Stacks.Picard.ofScheme X) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -121,7 +121,7 @@ end SheafDerivationOf
 
 section Transport
 
-variable [IsReduced X]
+variable [AlgebraicGeometry.IsReduced X]
 
 /-- **Transporting a ring-theoretic extension to the sections of the normalization.** Over an
 affine open `U` of a reduced scheme the sections of the normalization are the integral closure of
@@ -138,28 +138,28 @@ public theorem exists_leibniz_extension_of_extend_integralClosure
     (hadd : ∀ y z, D' (y + z) = D' y + D' z)
     (hmul : ∀ y z, D' (y * z) = y * D' z + z * D' y)
     (hext : ∀ r : Γ(X, U), D' (algebraMap Γ(X, U) _ r) = algebraMap Γ(X, U) _ (d r)) :
-    ∃ E : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) →+
-          Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U),
+    ∃ E : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) →+
+          Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U),
       (∀ z w, E (z * w) = z * E w + w * E z) ∧
       (∀ r : Γ(X, U),
-        E (((Scheme.normalization X hfin).app U).hom r)
-          = ((Scheme.normalization X hfin).app U).hom (d r)) := by
+        E (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r)
+          = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (d r)) := by
   let algN : Algebra Γ(X, U)
-      Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) :=
-    ((Scheme.normalization X hfin).app U).hom.toAlgebra
-  have e : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) ≃ₐ[Γ(X, U)]
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) :=
+    ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom.toAlgebra
+  have e : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) ≃ₐ[Γ(X, U)]
       integralClosure Γ(X, U) (FractionRing Γ(X, U)) :=
-    normalizationSectionsAlgEquivIntegralClosureFractionRing hfin U hU
+    AlgebraicGeometry.normalizationSectionsAlgEquivIntegralClosureFractionRing hfin U hU
   refine ⟨AddMonoidHom.mk' (fun z => e.symm (D' (e z))) (fun z w => ?_), fun z w => ?_,
     fun r => ?_⟩
   · rw [map_add, hadd, map_add]
   · change e.symm (D' (e (z * w))) = z * e.symm (D' (e w)) + w * e.symm (D' (e z))
     rw [map_mul, hmul, map_add, map_mul, map_mul, e.symm_apply_apply, e.symm_apply_apply]
-  · change e.symm (D' (e (((Scheme.normalization X hfin).app U).hom r)))
-      = ((Scheme.normalization X hfin).app U).hom (d r)
-    have hr : ((Scheme.normalization X hfin).app U).hom r
+  · change e.symm (D' (e (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r)))
+      = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (d r)
+    have hr : ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r
         = algebraMap Γ(X, U)
-            Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) r := rfl
+            Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) r := rfl
     rw [hr, e.commutes, hext r, AlgEquiv.commutes]
     rfl
 
@@ -182,19 +182,19 @@ input is
 transporting the result along the identification of that closure with the sections of the
 normalization. -/
 public theorem exists_leibniz_extension_normalizationSections
-    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
     (D : SheafDerivationOf (X ↘ Spec (.of k)))
     {U : X.Opens} (hU : IsAffineOpen U) :
-    ∃ E : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) →+
-          Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U),
+    ∃ E : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) →+
+          Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U),
       (∀ z w, E (z * w) = z * E w + w * E z) ∧
       (∀ r : Γ(X, U),
-        E (((Scheme.normalization X hfin).app U).hom r)
-          = ((Scheme.normalization X hfin).app U).hom (D.onSections r)) := by
+        E (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r)
+          = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections r)) := by
   let algk : Algebra k Γ(X, U) := (structMapLE (X ↘ Spec (.of k)) U).toAlgebra
   have : _root_.IsReduced Γ(X, U) := AlgebraicGeometry.IsReduced.component_reduced U
   have : Algebra.FiniteType k Γ(X, U) :=

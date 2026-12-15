@@ -42,9 +42,10 @@ it with any other model of derived completion by `CategoryTheory.Adjunction.left
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -233,3 +234,4 @@ theorem exists_isDerivedLimitWithProjections_of_tensorIso
 end Dualizing
 
 end
+end Stacks

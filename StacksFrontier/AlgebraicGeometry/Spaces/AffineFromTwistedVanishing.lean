@@ -58,6 +58,7 @@ criterion consumes.
 * [Stacks Project, Tag 07V6](https://stacks.math.columbia.edu/tag/07V6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -65,14 +66,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -107,7 +109,7 @@ theorem exists_comp_map_eq_comp_app_of_epi {X : AlgebraicSpaces B S hS}
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj ((T a).obj K)))
     {P Q : Modules.{u, u} B S hS X.obj X.property} (g : P ⟶ Q) (hg : Epi g)
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite)
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
     (t : SheafOfModules.unit _ ⟶ Q) :
     ∃ (a : ℕ) (σ : SheafOfModules.unit _ ⟶ (T a).obj P), σ ≫ (T a).map g = t ≫ (μ a).app Q := by
   classical
@@ -116,20 +118,20 @@ theorem exists_comp_map_eq_comp_app_of_epi {X : AlgebraicSpaces B S hS}
   have := isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS X.obj X.property
   have := isClosedUnderCokernels_quasicoherentSheaves B S hS X.obj X.property
   have hXN : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   -- a surjective affine chart, and a lift over it
   obtain ⟨U, hU, hUsurj, -⟩ := exists_surjective_isNoetherianAffineChart B S hS hZ X hN
   have hsurj : IsSurjective B S hS U.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property U.obj.left
         U.obj.hom).1 hUsurj
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj U)) := hU.1
   set ts := Q.unitHomEquiv t with hts
   obtain ⟨m, hm⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite g hg hP hQ U hUaff
     (ts.val (op U))
   -- a coherent submodule of `P` through the lift
   obtain ⟨G, hG, hmG⟩ := exists_isCoherent_mem_submodule_of_chart B S hS hZ X hN U hUaff hsurj
-    P hP U (have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    P hP U (have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj U)) := hUaff
      inferInstance) m
   set ψ := G.ι ≫ g with hψ
@@ -158,7 +160,7 @@ theorem exists_comp_map_eq_comp_app_of_epi {X : AlgebraicSpaces B S hS}
     change (ψ ≫ cokernel.π ψ).val.app W x = 0
     rw [cokernel.condition]
     rfl
-  let q : G.toSheafOfModules ⟶ J.toSheafOfModules := J.factorThru ψ hψJ
+  let q : G.toSheafOfModules ⟶ J.toSheafOfModules := (SheafOfModules.Submodule.factorThru J ψ hψJ)
   have hq : q = Abelian.factorThruImage (C := Modules.{u, u} B S hS X.obj X.property) ψ ≫
       (SheafOfModules.Submodule.kerIsoKernel _).inv := by
     rw [← cancel_mono J.ι]
@@ -172,8 +174,8 @@ theorem exists_comp_map_eq_comp_app_of_epi {X : AlgebraicSpaces B S hS}
       @IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_inv _)
     rw [hq]
     exact @epi_comp _ _ _ _ _ _ h1 _ h2
-  have hGq : G.toSheafOfModules.IsQuasicoherentOnSite := hG.toIsQuasicoherentOnSite
-  have hJq : J.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hGq : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules) := hG.toIsQuasicoherentOnSite
+  have hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso (SheafOfModules.Submodule.kerIsoKernel _).symm
       ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_kernel _ hQ
         ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_cokernel ψ hGq hQ))
@@ -181,7 +183,7 @@ theorem exists_comp_map_eq_comp_app_of_epi {X : AlgebraicSpaces B S hS}
     isCoherent_of_epi_of_isQuasicoherentOnSite B S hS X.obj X.property q hJq hG
   have hK : IsCoherent B S hS X.obj X.property (kernel
       q) := isCoherent_kernel B S hS X.obj X.property hG hJc q
-  have hSE := have := hqepi; ShortComplex.shortExact_mk_kernel_ι q
+  have hSE := have := hqepi; CategoryTheory.ShortComplex.shortExact_mk_kernel_ι q
   -- the twist that kills the first cohomology of the kernel
   obtain ⟨a, ha⟩ := h _ hK
   have hqsurj := surjective_sectionsMap_map_of_isZero_rightDerived_one B S hS (T a) hSE ha
@@ -242,9 +244,9 @@ theorem isAffineSpace_of_isAffineHom_of_twist {X U : AlgebraicSpaces B S hS}
   let t' : (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) ⟶ G.obj N :=
     adj.homEquiv _ _ (e.inv ≫ tb)
   -- the direct image of `g` is an epimorphism
-  have hker : (kernel g).IsQuasicoherentOnSite :=
+  have hker : (SheafOfModules.IsQuasicoherentOnSite (kernel g)) :=
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_kernel g hA hN'
-  have hSE := ShortComplex.shortExact_mk_kernel_ι g
+  have hSE := CategoryTheory.ShortComplex.shortExact_mk_kernel_ι g
   have hz := isZero_rightDerived_modulePushforward_isAffineHom B S hS j hj _
     hker 1 one_pos
   have h2 := Stacks.Cohomology.SectionsEpi.epi_map_g_of_isZero_rightDerived_one G hSE
@@ -282,3 +284,4 @@ theorem isAffineSpace_of_isAffineHom_of_twist {X U : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

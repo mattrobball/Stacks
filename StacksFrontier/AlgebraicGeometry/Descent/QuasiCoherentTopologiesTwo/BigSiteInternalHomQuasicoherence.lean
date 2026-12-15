@@ -61,17 +61,19 @@ available at each of the five topologies separately, independently of the parent
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GNE (3), the agreement, at the big sites of a scheme.**  For arbitrary `𝒪`-modules
 `𝓕`, `𝓖` on `(Sch/S)_fppf`, the internal hom `𝓗om_𝒪(𝓕, 𝓖)` computed in `Mod((Sch/S)_fppf, 𝒪)`
@@ -124,7 +126,7 @@ public theorem isQuasicoherentOnSite_internalHomSheaf_of_isFiniteLocallyFreeOnSi
         (baseRingedSite B S hS τ).O))
     [SheafOfModules.IsQuasicoherentOnSite F] [SheafOfModules.IsQuasicoherentOnSite G]
     (hF : SheafOfModules.IsFiniteLocallyFreeOnSite F) :
-    (RingedSite.internalHomSheaf (baseRingedSite B S hS τ) F G).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (RingedSite.internalHomSheaf (baseRingedSite B S hS τ) F G)) :=
   have := SheafOfModules.isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite F hF
   isQuasicoherentOnSite_internalHomSheaf B S hS τ F G
 
@@ -133,3 +135,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

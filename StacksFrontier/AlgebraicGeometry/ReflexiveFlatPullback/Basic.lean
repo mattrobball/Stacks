@@ -63,15 +63,15 @@ public theorem isReflexive_of_isEmpty {X : Scheme.{u}} [IsEmpty X] (F : X.Module
 /-- **Tag 0EBF, reflexivity of the pullback, for the inclusion of an open subscheme**, with no
 hypothesis on the open.  This is exactly the `hpullback` hypothesis that
 `reflexiveCoherentEquivalenceOfPullbackPushforward` carries. -/
-public theorem isReflexive_pullback_of_opens (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] (U : X.Opens) (F : X.Modules) (hFcoh : F.IsCoherent)
+public theorem isReflexive_pullback_of_opens (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [IsLocallyNoetherian X] (U : X.Opens) (F : X.Modules) (hFcoh : (Root.SheafOfModules.IsCoherent F))
     (hF : IsReflexive F) :
     IsReflexive ((Scheme.Modules.pullback U.ι).obj F) := by
   rcases isEmpty_or_nonempty (U : Type u) with hU | hU
   · have : IsEmpty U.toScheme := hU
     exact isReflexive_of_isEmpty _
   · have : Nonempty U := hU
-    have : IsIntegral U.toScheme := inferInstance
+    have : AlgebraicGeometry.IsIntegral U.toScheme := inferInstance
     have := hFcoh
     exact isReflexive_pullback U.ι F hF
 
@@ -84,25 +84,25 @@ discharged by `isReflexive_pullback_of_opens`, that is by Tag 0EBF clause (2).  
 that remains is the direct-image extension step, so the tag is still withheld. -/
 -- stacks attribute for 0EBJ withheld: the direct-image extension step is still assumed here.
 public noncomputable def reflexiveCoherentEquivalenceOfPushforward (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (hpushforward : ∀ G : U.toScheme.Modules, G.IsCoherent → IsReflexive G →
-      ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+    (hpushforward : ∀ G : U.toScheme.Modules, (Root.SheafOfModules.IsCoherent G) → IsReflexive G →
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
         IsReflexive ((Scheme.Modules.pushforward U.ι).obj G)) :
     Σ e : ReflexiveCoherentModules X ≌ ReflexiveCoherentModules U.toScheme,
       (e.functor ⋙ ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ≅
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ⋙
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pullback U.ι) ×
       (e.inverse ⋙ ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ≅
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ⋙
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pushforward U.ι) :=
   reflexiveCoherentEquivalenceOfPullbackPushforward X U hdepth
     (isReflexive_pullback_of_opens X U) hpushforward

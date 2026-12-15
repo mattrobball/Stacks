@@ -31,16 +31,18 @@ transported along direct images in the affine case of **Stacks 075Z**.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A sheaf of modules on `𝒳_{étale}` is locally quasi-coherent if and only if it is cartesian
 along every arrow lying over an étale morphism of affine schemes**: for `φ : y ⟶ y'` with `p(y)`,
@@ -49,9 +51,9 @@ theorem isLocallyQuasicoherent_iff_forall_isIso_restrictionBaseChange
     (G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))) :
     IsLocallyQuasicoherent B E h S hS p hp G.val ↔
-      ∀ ⦃y y' : 𝒳⦄ (φ : y ⟶ y'), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y')) →
-          Etale ((p ⋙ BigFppfOver.toScheme B S hS).map φ) →
+      ∀ ⦃y y' : 𝒳⦄ (φ : y ⟶ y'), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y')) →
+          AlgebraicGeometry.Etale ((p ⋙ BigFppfOver.toScheme B S hS).map φ) →
             IsIso (restrictionBaseChange.{v, w, u, u}
               (R := (structureSheaf B S hS p hp (etaleTopology B)
                 (etaleTopology_le_topology B)).obj) G.val φ.op) :=
@@ -64,3 +66,4 @@ theorem isLocallyQuasicoherent_iff_forall_isIso_restrictionBaseChange
           (fun y y' f hf ↦ hG f.hom y.property y'.property hf) x)⟩⟩⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

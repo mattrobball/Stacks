@@ -79,9 +79,10 @@ of the sequential colimit is ever unfolded.
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Frobenius
 
 universe u
@@ -102,6 +103,7 @@ noncomputable def ringSheafEndoColimitEquivIso {C : Type u} [Category.{u} C] {D 
 end CategoryTheory.Limits
 
 namespace TopologicalSpace.Opens
+open scoped _root_.TopologicalSpace.Opens
 
 /-- The object of the slice site `Opens(X)/U` which the top open of the subspace `U` corresponds
 to is `U` itself. -/
@@ -114,8 +116,9 @@ lemma overEquivalence_inverse_obj_top_left {X : Type u} [TopologicalSpace X] (U 
 end TopologicalSpace.Opens
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (U : X.Opens)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (U : X.Opens)
   (hU : IsInCharacteristic U.toScheme p)
 
 /-- **The Frobenius endomorphism of `𝒪_X`, restricted to the slice site at `U` and transported to
@@ -149,8 +152,8 @@ noncomputable def frobeniusColimitRingSheafOpenIso :
       frobeniusColimitRingSheaf U.toScheme p hU :=
   (Opens.sheafEquivOver U (A := RingCat.{u})).functor.mapIso
       (frobeniusColimitRingSheafOverIso X p hX U) ≪≫
-    ringSheafEndoColimitEquivIso _ (Opens.sheafEquivOver U (A := RingCat.{u})) ≪≫
-    eqToIso (congrArg ringSheafEndoColimit
+    CategoryTheory.Limits.ringSheafEndoColimitEquivIso _ (Opens.sheafEquivOver U (A := RingCat.{u})) ≪≫
+    eqToIso (congrArg CategoryTheory.Limits.ringSheafEndoColimit
       (sheafEquivOver_functor_map_frobeniusRingSheafOnOpensHom X p hX U hU))
 
 /-- **The sections form of the identification.** Over an open `W` of `U`, the sections of
@@ -174,7 +177,7 @@ noncomputable def frobeniusColimitRingSheafOpenTopSectionsIso :
     (frobeniusColimitRingSheaf X p hX).obj.obj (op U) ≅
       (frobeniusColimitRingSheaf U.toScheme p hU).obj.obj (op ⊤) :=
   eqToIso (congrArg (fun V : X.Opens => (frobeniusColimitRingSheaf X p hX).obj.obj (op V))
-      (Opens.overEquivalence_inverse_obj_top_left U).symm) ≪≫
+      (Stacks.TopologicalSpace.Opens.overEquivalence_inverse_obj_top_left U).symm) ≪≫
     frobeniusColimitRingSheafOpenSectionsIso X p hX U hU ⊤
 
 /-- **The identification of `colim_F 𝒪_X` restricted to `U` with `colim_F 𝒪_U`, read on the
@@ -264,7 +267,7 @@ def frobeniusColimitModuleOpenEquivObjFree (I : Type u) :
     (frobeniusColimitModuleOpenEquiv X p hX U hU).functor.obj
         (_root_.SheafOfModules.free I) ≅
       _root_.SheafOfModules.free (R := frobeniusColimitRingSheaf U.toScheme p hU) I :=
-  _root_.SheafOfModules.freeIsoOfUnitIso
+  SheafOfModules.freeIsoOfUnitIso
     (frobeniusColimitModuleOpenEquiv X p hX U hU).functor
     (frobeniusColimitModuleOpenEquivUnitIso X p hX U hU) I
     (inferInstanceAs (PreservesColimitsOfShape (Discrete I)
@@ -313,3 +316,4 @@ theorem exists_cover_free_frobeniusColimitModuleRestrict
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,7 +56,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- **An affine object of a chosen big site over `Spec A` is the spectrum of an `A`-algebra of
 the site.**  By `AlgebraicGeometry.essImage_algSpec` an affine scheme over `Spec A` is the
@@ -70,8 +70,8 @@ public theorem exists_iso_affineSpecOver_of_isAffine {W : B.category}
     (hW : IsAffine W.left.obj) :
     ∃ D : algebraSite B, Nonempty ((affineSpecOver B A (𝟙 (Spec A))).obj D ≅ W) := by
   obtain ⟨R₀, ⟨e⟩⟩ := (essImage_algSpec (G := B.toOver.obj W)).mpr hW
-  have hsize : schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
-    (Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt W.left.property
+  have hsize : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
+    (AlgebraicGeometry.Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt W.left.property
   refine ⟨op ⟨R₀.unop, hsize⟩, ⟨?_⟩⟩
   refine Over.isoMk (ObjectProperty.isoMk _ ((Over.forget (Spec A)).mapIso e)) ?_
   apply ObjectProperty.hom_ext
@@ -146,7 +146,7 @@ public theorem exists_finite_flat_refinement_algebraSite
     · change Flat ((algebraSiteScheme B).map (g i.down))
       rw [hmapL i.down]
       have hflat : Flat ((B.toOver ⋙ Over.forget (Spec A)).map (E'.val.f i.down)) :=
-        (coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ _
+        (AlgebraicGeometry.coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ _
           (hprop i.down)).1
       infer_instance
   · rintro V f ⟨W, a, b, ⟨i⟩, rfl⟩

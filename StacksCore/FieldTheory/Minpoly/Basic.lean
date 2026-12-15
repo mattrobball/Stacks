@@ -8,6 +8,7 @@ import Mathlib.RingTheory.PowerBasis
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 /-- Scaling an element by a nonzero scalar `c : K` scales the roots of its minimal polynomial:
@@ -24,3 +25,4 @@ theorem minpoly_smul {K A : Type*} [Field K] [Ring A] [Algebra K A]
   · have hcx : ¬IsIntegral K (c • x) := fun hcx ↦ hx <| by
       convert hcx.smul c⁻¹; simp [hc]
     rw [minpoly.eq_zero hx, minpoly.eq_zero hcx, zero_scaleRoots]
+end Stacks

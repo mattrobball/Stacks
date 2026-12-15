@@ -58,20 +58,22 @@ hypothesis, and all four parts of Tag 0BNA are attached.
 * [Stacks Project, Tag 0BMN](https://stacks.math.columbia.edu/tag/0BMN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.FundamentalGroup (HasFiniteColimitsWithLocalCoequalizers)
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The underlying cofork of a coequalizer of finite étale covers is a coequalizer of schemes:
 it is one over an fpqc covering of its target and over the pairwise overlaps, and coequalizers
 of schemes descend along fpqc coverings. -/
 theorem isColimit_cofork_finiteEtaleOverForget
-    {X : Scheme.{u}} {Y Z : FiniteEtaleOver X} (a b : Y ⟶ Z) (c : Cofork a b)
+    {X : AlgebraicGeometry.Scheme.{u}} {Y Z : FiniteEtaleOver X} (a b : Y ⟶ Z) (c : Cofork a b)
     (hc : IsColimit c) :
     Nonempty (IsColimit (Cofork.ofπ ((finiteEtaleOverForget X).map c.π)
       (by simpa only [← Functor.map_comp] using
@@ -84,13 +86,13 @@ theorem isColimit_cofork_finiteEtaleOverForget
 
 /-- The disjoint union of a finite family of finite étale covers of `X` stays a coproduct in
 `Over X`: it is already a coproduct of schemes, and `Over.forget X` reflects colimits. -/
-private def forgetSigmaCoconeIsColimit {X : Scheme.{u}} {α : Type v} [Finite α]
+private def forgetSigmaCoconeIsColimit {X : AlgebraicGeometry.Scheme.{u}} {α : Type v} [Finite α]
     (D : Discrete α ⥤ FiniteEtaleOver X) :
     IsColimit ((finiteEtaleOverForgetOver X).mapCocone
       (Stacks.FundamentalGroup.sigmaCocone X D)) :=
   isColimitOfReflects (Over.forget X) (coproductIsCoproduct' _)
 
-private instance preservesFiniteCoproductsOver {X : Scheme.{u}} :
+private instance preservesFiniteCoproductsOver {X : AlgebraicGeometry.Scheme.{u}} :
     PreservesFiniteCoproducts (finiteEtaleOverForgetOver X) where
   preserves _ :=
     { preservesColimit := fun {D} =>
@@ -98,7 +100,7 @@ private instance preservesFiniteCoproductsOver {X : Scheme.{u}} :
             ((Cocone.functoriality D (finiteEtaleOverForgetOver X)).mapIso
               (hc.uniqueUpToIso (Stacks.FundamentalGroup.isColimitSigmaCocone X D))).symm⟩ } }
 
-private instance preservesCoequalizersOver (X : Scheme.{u}) :
+private instance preservesCoequalizersOver (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesColimitsOfShape WalkingParallelPair (finiteEtaleOverForgetOver X) where
   preservesColimit {K} := by
     suffices PreservesColimit (parallelPair (K.map WalkingParallelPairHom.left)
@@ -114,42 +116,43 @@ private instance preservesCoequalizersOver (X : Scheme.{u}) :
 /-- **Stacks Project, Tag 0BNA.** The forgetful functor from finite étale covers to schemes over
 the base preserves finite colimits. -/
 @[stacks 0BNA "part (1), over the base"]
-theorem preservesFiniteColimits_finiteEtaleOverForgetOver (X : Scheme.{u}) :
+theorem preservesFiniteColimits_finiteEtaleOverForgetOver (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (finiteEtaleOverForgetOver X) :=
   preservesFiniteColimits_of_preservesCoequalizers_and_finiteCoproducts
     (finiteEtaleOverForgetOver X)
 
-private instance overForgetIsLeftAdjoint (X : Scheme.{u}) : (Over.forget X).IsLeftAdjoint :=
+private instance overForgetIsLeftAdjoint (X : AlgebraicGeometry.Scheme.{u}) : (Over.forget X).IsLeftAdjoint :=
   Adjunction.isLeftAdjoint (Over.forgetAdjStar X)
 
-private instance overForgetPreservesFiniteColimits (X : Scheme.{u}) :
+private instance overForgetPreservesFiniteColimits (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (Over.forget X) where
   preservesFiniteColimits _ _ _ := inferInstance
 
-private instance preservesFiniteColimitsOverInst (X : Scheme.{u}) :
+private instance preservesFiniteColimitsOverInst (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (finiteEtaleOverForgetOver X) :=
   preservesFiniteColimits_finiteEtaleOverForgetOver X
 
 /-- **Stacks Project, Tag 0BNA.** The forgetful functor from finite étale covers to schemes
 preserves finite colimits. -/
 @[stacks 0BNA "part (1), underlying schemes"]
-theorem preservesFiniteColimits_finiteEtaleOverForget (X : Scheme.{u}) :
+theorem preservesFiniteColimits_finiteEtaleOverForget (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (finiteEtaleOverForget X) :=
   comp_preservesFiniteColimits (finiteEtaleOverForgetOver X) (Over.forget X)
 
 /-- The forgetful functor from finite étale covers to schemes over the base preserves finite
 limits. -/
 @[stacks 0BNA "part (2)"]
-theorem preservesFiniteLimits_finiteEtaleOverForgetOver (X : Scheme.{u}) :
+theorem preservesFiniteLimits_finiteEtaleOverForgetOver (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteLimits (finiteEtaleOverForgetOver X) := inferInstance
 
 /-- The forgetful functor from finite étale covers to schemes preserves limits of every finite
 connected shape, in particular equalizers and fibre products. -/
 @[stacks 0BNA "part (3)"]
 theorem preservesFiniteConnectedLimits_finiteEtaleOverForget
-    (X : Scheme.{u}) (J : Type v) [SmallCategory J] [FinCategory J] [IsConnected J] :
+    (X : AlgebraicGeometry.Scheme.{u}) (J : Type v) [SmallCategory J] [FinCategory J] [CategoryTheory.IsConnected J] :
     PreservesLimitsOfShape J (finiteEtaleOverForget X) := inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

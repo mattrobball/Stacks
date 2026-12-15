@@ -58,19 +58,21 @@ isomorphism, and the degreewise unit below is the degreewise
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Exactness of unbounded derived global sections -/
 
 section Triangulated
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
   [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} A)]
 
 /-- The canonical shift structure on `A`-linear unbounded derived global sections, the one
@@ -140,40 +142,40 @@ def globalSectionsCyclesToHomology (K : CochainComplex X.Modules ℤ) (n : ℤ) 
 
 end Triangulated
 
-variable (R : CommRingCat.{u}) [HasDerivedCategory.{w₁} (Spec R).Modules]
+variable (R : CommRingCat.{u}) [HasDerivedCategory.{w₁} (AlgebraicGeometry.Spec R).Modules]
   [HasDerivedCategory.{w₂} (ModuleCat.{u} R)]
 
 /-- Global sections of `𝒪_{Spec R}`-modules read as an `R`-module through the identity of
 `Spec R` is global sections of `𝒪_{Spec R}`-modules: the two functors are equal. -/
 def moduleSpecΓIsoGlobalSectionsOver :
-    moduleSpecΓFunctor (R := R) ≅ globalSectionsOver (𝟙 (Spec R)) :=
+    AlgebraicGeometry.moduleSpecΓFunctor (R := R) ≅ globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)) :=
   Iso.refl _
 
 /-- The sheafification–sections unit of `AlgebraicGeometry.tilde.adjunction`, applied degreewise
 to cochain complexes of `R`-modules. -/
 def tildeGlobalSectionsComplexUnit :
     𝟭 (CochainComplex (ModuleCat.{u} R) ℤ) ⟶
-      (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-        (globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex (ComplexShape.up ℤ) :=
+      (AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).mapHomologicalComplex (ComplexShape.up ℤ) :=
   (Functor.mapHomologicalComplexIdIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).inv ≫
     NatTrans.mapHomologicalComplex
-      ((tilde.adjunction (R := R)).unit ≫
-        Functor.whiskerLeft (tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom)
+      ((AlgebraicGeometry.tilde.adjunction (R := R)).unit ≫
+        Functor.whiskerLeft (AlgebraicGeometry.tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom)
       (ComplexShape.up ℤ) ≫
     (Functor.mapHomologicalComplexCompIso
-      (Iso.refl (tilde.functor R ⋙ globalSectionsOver (𝟙 (Spec R)))) (ComplexShape.up ℤ)).inv
+      (Iso.refl (AlgebraicGeometry.tilde.functor R ⋙ globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))) (ComplexShape.up ℤ)).inv
 
 /-- The degreewise sheafification–sections unit is an isomorphism: `Γ(Spec R, M̃) = M` already
 for a single module, and the statement is degreewise. -/
 instance tildeGlobalSectionsComplexUnit_isIso : IsIso (tildeGlobalSectionsComplexUnit R) := by
-  have h : IsIso ((tilde.adjunction (R := R)).unit ≫
-      Functor.whiskerLeft (tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom) :=
+  have h : IsIso ((AlgebraicGeometry.tilde.adjunction (R := R)).unit ≫
+      Functor.whiskerLeft (AlgebraicGeometry.tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom) :=
     inferInstance
-  have h' : IsIso (NatTrans.mapHomologicalComplex ((tilde.adjunction (R := R)).unit ≫
-      Functor.whiskerLeft (tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom)
+  have h' : IsIso (NatTrans.mapHomologicalComplex ((AlgebraicGeometry.tilde.adjunction (R := R)).unit ≫
+      Functor.whiskerLeft (AlgebraicGeometry.tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom)
       (ComplexShape.up ℤ)) :=
-    (NatIso.mapHomologicalComplex (asIso ((tilde.adjunction (R := R)).unit ≫
-      Functor.whiskerLeft (tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom))
+    (NatIso.mapHomologicalComplex (asIso ((AlgebraicGeometry.tilde.adjunction (R := R)).unit ≫
+      Functor.whiskerLeft (AlgebraicGeometry.tilde.functor R) (moduleSpecΓIsoGlobalSectionsOver R).hom))
       (ComplexShape.up ℤ)).isIso_hom
   dsimp only [tildeGlobalSectionsComplexUnit]
   infer_instance
@@ -189,30 +191,31 @@ with quasi-coherent cohomology: `D_QCoh(𝒪_{Spec R}) ⥤ D(R)`. -/
 -- speaks about, not a clause of its statement, so an attribute here would report 06Z0 a second
 -- time, on the strength of a definition.
 def derivedGlobalSectionsQuasicoherent :
-    (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤
+    (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory ⥤
       DerivedCategory (ModuleCat.{u} R) :=
-  (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι ⋙
-      derivedGlobalSectionsOver (𝟙 (Spec R))
+  (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι ⋙
+      derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))
 
 /-- **Stacks 06Z0.** Derived global sections commutes with the shift on complexes with
 quasi-coherent cohomology, for the canonical shift structure on a right derived functor. -/
 instance derivedGlobalSectionsQuasicoherent_commShift :
     (derivedGlobalSectionsQuasicoherent R).CommShift ℤ :=
-  inferInstanceAs (((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι ⋙
-      derivedGlobalSectionsOver (𝟙 (Spec R))).CommShift ℤ)
+  inferInstanceAs (((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι ⋙
+      derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).CommShift ℤ)
 
 /-- **Stacks 06Z0.** Derived global sections is exact on complexes with quasi-coherent
 cohomology: it is the inclusion of a triangulated subcategory followed by the exact functor
 `RΓ(Spec R, -)`. -/
 instance derivedGlobalSectionsQuasicoherent_isTriangulated :
     (derivedGlobalSectionsQuasicoherent R).IsTriangulated :=
-  inferInstanceAs (((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι ⋙
-      derivedGlobalSectionsOver (𝟙 (Spec R))).IsTriangulated)
+  inferInstanceAs (((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι ⋙
+      derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).IsTriangulated)
 
 end AlgebraicGeometry
 
 end
+end Stacks

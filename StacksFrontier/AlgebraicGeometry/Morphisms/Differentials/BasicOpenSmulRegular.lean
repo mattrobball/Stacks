@@ -21,17 +21,19 @@ modules `M` on `X` multiplication by any power of `f` is injective on `Γ(M, X.b
 * [Stacks Project, Tag 0G45](https://stacks.math.columbia.edu/tag/0G45)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Multiplication by a power of a section is injective on the sections over its principal
 open.** -/
-theorem injective_smul_powers_basicOpen {X : Scheme.{u}} (M : X.Modules) {U : X.Opens}
+theorem injective_smul_powers_basicOpen {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {U : X.Opens}
     (f : Γ(X, U)) (r : Submonoid.powers f) :
     letI : Module Γ(X, U) Γ(M, X.basicOpen f) :=
       Module.compHom _ (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom
@@ -47,3 +49,4 @@ theorem injective_smul_powers_basicOpen {X : Scheme.{u}} (M : X.Modules) {U : X.
 end AlgebraicGeometry
 
 end
+end Stacks

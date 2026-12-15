@@ -42,9 +42,10 @@ argument, which follows Rickard. The conditional declarations
 * J. Rickard, *Derived equivalences as derived functors*, Proposition 9.2.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DerivedEquivalence
 
@@ -149,3 +150,4 @@ end UnconditionalCommutative
 end DerivedEquivalence
 
 end
+end Stacks

@@ -84,11 +84,13 @@ hypothesis `LocallyOfFiniteType` is never written: Mathlib derives it from
 * [Stacks Project, Tag 0GKH](https://stacks.math.columbia.edu/tag/0GKH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v t r
 
@@ -115,7 +117,7 @@ weighting of `f`, which the example cites More on Morphisms, Lemma 0F3D for"
 section Congr
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The family of trace maps attached to a weighting depends on the weighting only through the
 underlying function `X → ℤ`: equal functions give equal families, for any proofs that each is a
@@ -133,8 +135,8 @@ end Congr
 section Trace
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)]
-  [Flat (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f)]
+  [AlgebraicGeometry.Flat (B.inclusion.map f)]
   [HasDerivedCategory.{t} (ModuleSheaf.{u, u + 1, u} B X Λ)]
   [HasDerivedCategory.{t} (ModuleSheaf.{u, u + 1, u} B Y Λ)]
 
@@ -179,8 +181,8 @@ section BaseChange
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-  [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)]
-  [Flat (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f)]
+  [AlgebraicGeometry.Flat (B.inclusion.map f)]
   (sq : IsPullback p f' f g)
   [HasDerivedCategory.{t} (ModuleSheaf.{u, u + 1, u} B X Λ)]
   [HasDerivedCategory.{t} (ModuleSheaf.{u, u + 1, u} B Y Λ)]
@@ -217,9 +219,9 @@ restricts to the canonical weighting of `f'`",
 theorem flatQuasiFiniteTrace_baseChange :
     letI := locallyOfFiniteType_of_isPullback B p f' f g sq
     letI := locallyQuasiFinite_of_isPullback B p f' f g sq
-    letI : Flat (B.inclusion.map f') :=
+    letI : AlgebraicGeometry.Flat (B.inclusion.map f') :=
       MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
-    letI : LocallyOfFinitePresentation (B.inclusion.map f') :=
+    letI : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f') :=
       MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
     NatTrans.mapDerivedCategory
           (traceBaseChangeComparison.{u, u + 1, u} B Λ f' f (pullbackMod.{u, u + 1, u} B Λ f)
@@ -248,9 +250,9 @@ theorem flatQuasiFiniteTrace_baseChange :
           (pullbackMod.{u, u + 1, u} B Λ g)).inv := by
   let := locallyOfFiniteType_of_isPullback B p f' f g sq
   let := locallyQuasiFinite_of_isPullback B p f' f g sq
-  let : Flat (B.inclusion.map f') :=
+  let : AlgebraicGeometry.Flat (B.inclusion.map f') :=
     MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
-  let : LocallyOfFinitePresentation (B.inclusion.map f') :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f') :=
     MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
   rw [weightedTraceModTrans_congr_weight.{u, u + 1, u} B Λ f'
     (flatQuasiFiniteWeight_of_isPullback (B.inclusion.map f) (sq.map B.inclusion))
@@ -312,9 +314,9 @@ theorem flatQuasiFiniteWeight_and_flatQuasiFiniteTrace_allClauses :
     -- and compatible with the arbitrary base change
     (letI := locallyOfFiniteType_of_isPullback B p f' f g sq
      letI := locallyQuasiFinite_of_isPullback B p f' f g sq
-     letI : Flat (B.inclusion.map f') :=
+     letI : AlgebraicGeometry.Flat (B.inclusion.map f') :=
        MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
-     letI : LocallyOfFinitePresentation (B.inclusion.map f') :=
+     letI : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f') :=
        MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
      NatTrans.mapDerivedCategory
            (traceBaseChangeComparison.{u, u + 1, u} B Λ f' f (pullbackMod.{u, u + 1, u} B Λ f)
@@ -342,8 +344,8 @@ theorem flatQuasiFiniteWeight_and_flatQuasiFiniteTrace_allClauses :
            (𝟭 (ModuleSheaf.{u, u + 1, u} B Y Λ))
            (pullbackMod.{u, u + 1, u} B Λ g)).inv) ∧
     -- any base change of `f` satisfies the same three properties
-    (Flat (B.inclusion.map f') ∧ LocallyQuasiFinite (B.inclusion.map f') ∧
-      LocallyOfFinitePresentation (B.inclusion.map f')) ∧
+    (AlgebraicGeometry.Flat (B.inclusion.map f') ∧ AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f') ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f')) ∧
     -- and `w` restricts to the canonical weighting of `f'`
     flatQuasiFiniteWeight (B.inclusion.map f') =
       flatQuasiFiniteWeight (B.inclusion.map f) ∘ (B.inclusion.map p) :=
@@ -361,3 +363,4 @@ end BaseChange
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

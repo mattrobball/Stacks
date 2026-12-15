@@ -32,13 +32,15 @@ records the final assembly.
 * [Stacks Project, Tag 0CTI](https://stacks.math.columbia.edu/tag/0CTI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe w u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
@@ -54,17 +56,17 @@ theorem exists_algebraization_of_zerothLevelMap [HasDerivedCategory.{w} S.X.left
     (hfp : (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K).restrict
       W.ι).IsFinitePresentation)
     (hiso : ∀ n, IsIso
-      (((Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
         (S.zerothLevelMap d p n))) :
     ∃ (F : S.X.left.Modules) (_ : F.IsFinitePresentation),
       IsFlatOver S.X.hom.toLRSHom.toShHom F ∧
       (∃ Z : Closeds S.X.left, (Z : Set S.X.left) = SheafOfModules.supp F ∧
         IsProperOver S.X.hom Z) ∧
-      ∃ e : ∀ n : ℕ, (Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
+      ∃ e : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
         ∀ n : ℕ,
-          (Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
-            (Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
-          (Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
+          (AlgebraicGeometry.Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
   S.exists_algebraization_of_isIso_adjoint W
     (fun n => (S.range_closedImmersion_eq n).trans_subset hW) _ (S.zerothLevelMap d p)
     (S.zerothLevelMap_comp_pushforwardTransition d p hp) hiso
@@ -76,8 +78,8 @@ parts (1), (2) and (3) of [Stacks, Tag 0CTH] still hold. Stated at the standard 
 theorem exists_open_isProperOver_of_isPseudoCoherent_of_isIso_sectionsOverComparison
     (d : S.DerivedLimitQCoh)
     (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩)
-    (hpc : S.X.hom.IsPseudoCoherent d.K)
-    (hG : ∀ U : S.X.left.Opens, IsAffineOpen U → ∀ n : ℕ,
+    (hpc : (Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
+    (hG : ∀ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U → ∀ n : ℕ,
       IsIso (S.sectionsOverComparison d p U n)) :
     ∃ W : S.X.left.Opens, Set.range (S.closedImmersion 0) ⊆ W ∧
       (∀ j : ℤ, j ≠ 0 →
@@ -85,7 +87,7 @@ theorem exists_open_isProperOver_of_isPseudoCoherent_of_isIso_sectionsOverCompar
       (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K).restrict
         W.ι).IsFinitePresentation ∧
       (∀ n : ℕ, IsIso
-        (((Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
           (S.zerothLevelMap d p n))) ∧
       ∃ Z : Closeds W.toScheme, (Z : Set W.toScheme) = SheafOfModules.supp
           (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K).restrict W.ι) ∧
@@ -107,20 +109,20 @@ conclusion of [Stacks, Tag 0CTK] holds: take `K` from [Stacks, Tag 0CTD] and a d
 the open `W` of [Stacks, Tag 0CTH], and algebraize. Stated at the standard model of `D(𝒪_X)`, at
 which [Stacks, Tag 09UI] (relative pseudo-coherence) is available. -/
 theorem exists_algebraization_of_isPseudoCoherent_of_isIso_sectionsOverComparison
-    (hpc : ∀ d : S.DerivedLimitQCoh, S.X.hom.IsPseudoCoherent d.K)
+    (hpc : ∀ d : S.DerivedLimitQCoh, (Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
     (hG : ∀ (d : S.DerivedLimitQCoh)
       (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩),
-      S.IsDerivedLimitCone p → ∀ U : S.X.left.Opens, IsAffineOpen U → ∀ n : ℕ,
+      S.IsDerivedLimitCone p → ∀ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U → ∀ n : ℕ,
         IsIso (S.sectionsOverComparison d p U n)) :
     ∃ (F : S.X.left.Modules) (_ : F.IsFinitePresentation),
       IsFlatOver S.X.hom.toLRSHom.toShHom F ∧
       (∃ Z : Closeds S.X.left, (Z : Set S.X.left) = SheafOfModules.supp F ∧
         IsProperOver S.X.hom Z) ∧
-      ∃ e : ∀ n : ℕ, (Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
+      ∃ e : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
         ∀ n : ℕ,
-          (Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
-            (Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
-          (Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n := by
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
+          (AlgebraicGeometry.Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n := by
   obtain ⟨d⟩ := S.nonempty_derivedLimitQCoh
   obtain ⟨p, hp⟩ := d.exists_isDerivedLimitCone
   obtain ⟨W, hW, -, hfp, hiso⟩ :=
@@ -134,7 +136,7 @@ projection-formula square.** These give [Stacks, Tag 0CTG] over every quasi-comp
 `exists_algebraization_of_isPseudoCoherent_of_isIso_sectionsOverComparison` finishes. Stated at
 the standard model. -/
 theorem exists_algebraization_of_isPseudoCoherent_of_isIso_tensorBaseChange
-    (h0CTF : ∀ d : S.DerivedLimitQCoh, S.X.hom.IsPseudoCoherent d.K)
+    (h0CTF : ∀ d : S.DerivedLimitQCoh, (Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
     (h0CTE : ∀ (d : S.DerivedLimitQCoh)
       (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩),
       S.IsDerivedLimitCone p → ∀ (n : ℕ) (E : DerivedCategory S.X.left.Modules),
@@ -146,11 +148,11 @@ theorem exists_algebraization_of_isPseudoCoherent_of_isIso_tensorBaseChange
       IsFlatOver S.X.hom.toLRSHom.toShHom F ∧
       (∃ Z : Closeds S.X.left, (Z : Set S.X.left) = SheafOfModules.supp F ∧
         IsProperOver S.X.hom Z) ∧
-      ∃ e : ∀ n : ℕ, (Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
+      ∃ e : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
         ∀ n : ℕ,
-          (Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
-            (Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
-          (Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
+          (AlgebraicGeometry.Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
   S.exists_algebraization_of_isPseudoCoherent_of_isIso_sectionsOverComparison h0CTF
     fun d p hp U hU n => S.isIso_sectionsOverComparison_of_isIso_tensorBaseChange_of_square d p n U
       hU.isCompact (h0CTE d p hp n) (hC U hU.isCompact n)
@@ -160,18 +162,18 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 square**, [Stacks, Tag 0CTE] (1) being proved
 (`DerivedLimitQCoh.isIso_tensorBaseChange_app`). Stated at the standard model. -/
 theorem exists_algebraization_of_isPseudoCoherent_of_projectionFormulaSquare
-    (h0CTF : ∀ d : S.DerivedLimitQCoh, S.X.hom.IsPseudoCoherent d.K)
+    (h0CTF : ∀ d : S.DerivedLimitQCoh, (Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
     (hC : ∀ U : S.X.left.Opens, IsCompact (U : Set S.X.left) → ∀ n : ℕ,
       S.ProjectionFormulaSquare U n) :
     ∃ (F : S.X.left.Modules) (_ : F.IsFinitePresentation),
       IsFlatOver S.X.hom.toLRSHom.toShHom F ∧
       (∃ Z : Closeds S.X.left, (Z : Set S.X.left) = SheafOfModules.supp F ∧
         IsProperOver S.X.hom Z) ∧
-      ∃ e : ∀ n : ℕ, (Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
+      ∃ e : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
         ∀ n : ℕ,
-          (Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
-            (Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
-          (Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
+          (AlgebraicGeometry.Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
   S.exists_algebraization_of_isPseudoCoherent_of_isIso_tensorBaseChange h0CTF
     (fun d p hp n E hE => DerivedLimitQCoh.isIso_tensorBaseChange_app S d p hp n E hE) hC
 
@@ -186,14 +188,15 @@ theorem exists_algebraization_of_projectionFormulaSquare
       IsFlatOver S.X.hom.toLRSHom.toShHom F ∧
       (∃ Z : Closeds S.X.left, (Z : Set S.X.left) = SheafOfModules.supp F ∧
         IsProperOver S.X.hom Z) ∧
-      ∃ e : ∀ n : ℕ, (Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
+      ∃ e : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
         ∀ n : ℕ,
-          (Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
-            (Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
-          (Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
+          (AlgebraicGeometry.Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
   S.exists_algebraization_of_isPseudoCoherent_of_projectionFormulaSquare
     (fun d => DerivedLimitQCoh.isPseudoCoherent d) hC
 
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

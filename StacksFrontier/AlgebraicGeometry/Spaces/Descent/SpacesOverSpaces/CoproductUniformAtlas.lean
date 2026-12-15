@@ -65,13 +65,15 @@ whatever the cardinality of its index type.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The big fppf site over a nonempty scheme contains objects of every size below the
 cutoff.** For a cardinal `ν` with `S.size ≤ ν < B.cutoff` there is an object of
@@ -85,33 +87,33 @@ elements of the ring, by `MvPolynomial.X_injective` and
 `MvPolynomial.cardinalMk_le_max` bounds the ring by the maximum of `ℵ₀`, the coefficients and
 the indeterminates, all of which are at most `ν`. The upper bound is what keeps the object
 inside the site. -/
-public theorem BigFppfOver.exists_size_ge (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hne : Nonempty S) (ν : Cardinal.{u}) (hSν : S.size ≤ ν)
+public theorem BigFppfOver.exists_size_ge (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hne : Nonempty S) (ν : Cardinal.{u}) (hSν : (AlgebraicGeometry.Scheme.size S) ≤ ν)
     (hν : ν < B.cutoff) :
-    ∃ T : BigFppfOver B S hS, ν ≤ ((BigFppfOver.toScheme B S hS).obj T).size := by
+    ∃ T : BigFppfOver B S hS, ν ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) := by
   classical
   obtain ⟨point⟩ := hne
   obtain ⟨_, ⟨affine, haffine, rfl⟩, hpoint, _⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ point) isOpen_univ
   let A : S.affineOpens := ⟨affine, haffine⟩
-  let _ : IsAffine (Scheme.Opens.toScheme affine) := haffine
+  let _ : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme affine) := haffine
   let _ : Nonempty affine := ⟨⟨point, hpoint⟩⟩
   let R := Γ(S, affine)
   let P := MvPolynomial ν.out R
-  have hsize : (Spec (CommRingCat.of P)).size ≤ ν := by
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of P))) ≤ ν := by
     rw [Scheme.size_Spec]
-    refine max_le (S.aleph0_le_size.trans hSν) ?_
+    refine max_le ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans hSν) ?_
     refine MvPolynomial.cardinalMk_le_max.trans (sup_le (sup_le ?_ ?_) ?_)
-    · exact (S.mk_sections_le_size A).trans hSν
+    · exact ((AlgebraicGeometry.Scheme.mk_sections_le_size S A)).trans hSν
     · exact (Cardinal.mk_out ν).le
-    · exact S.aleph0_le_size.trans hSν
-  have hP : B.Contains (Spec (CommRingCat.of P)) := hsize.trans_lt hν
-  let base : Spec (CommRingCat.of P) ⟶ S :=
-    Spec.map (CommRingCat.ofHom MvPolynomial.C) ≫
-      Spec.map (Scheme.Opens.topIso affine).hom ≫
-        (Scheme.Opens.toScheme affine).isoSpec.inv ≫ Scheme.Opens.ι affine
+    · exact (AlgebraicGeometry.Scheme.aleph0_le_size S).trans hSν
+  have hP : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of P)) := hsize.trans_lt hν
+  let base : AlgebraicGeometry.Spec (CommRingCat.of P) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C) ≫
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Opens.topIso affine).hom ≫
+        (AlgebraicGeometry.Scheme.Opens.toScheme affine).isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι affine
   refine ⟨Over.mk (ObjectProperty.homMk base : B.obj hP ⟶ B.obj hS), ?_⟩
-  change ν ≤ (Spec (CommRingCat.of P)).size
+  change ν ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of P)))
   rw [Scheme.size_Spec]
   exact ((Cardinal.mk_out ν).symm.le.trans
     (Cardinal.mk_le_of_injective (MvPolynomial.X_injective (R := R) (σ := ν.out)))).trans
@@ -119,7 +121,7 @@ public theorem BigFppfOver.exists_size_ge (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An atlas of a representable space bounds the represented scheme.** If
 `a : yoneda.obj U ⟶ yoneda.obj T` is surjective and étale after every representable base change
@@ -131,13 +133,13 @@ covers `T` by a surjective flat morphism, so it cannot be smaller than `T` by mo
 double exponential that `AlgebraicGeometry.Scheme.size_le_of_flat_of_surjective` loses. -/
 public theorem size_le_two_pow_two_pow_size_of_atlas_yoneda
     {T U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ yoneda.obj T}
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    ((BigFppfOver.toScheme B S hS).obj T).size ≤
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤
       (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        ((BigFppfOver.toScheme B S hS).obj U).size :=
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) :=
   size_le_two_pow_two_pow_size_of_atlas B S hS hsurj hetale
     (g := 𝟙 (yoneda.obj T)) (isOpenImmersion_of_isIso B S hS _)
 
@@ -169,27 +171,27 @@ public theorem not_exists_uniform_atlas_size_bound (hne : Nonempty S) :
     ¬ ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
       ∀ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
-          (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf a ∧
-          (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+          (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf a ∧
-          ((BigFppfOver.toScheme B S hS).obj U).size ≤ κ := by
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤ κ := by
   rintro ⟨κ, hκ, hbound⟩
   -- the successor of a cardinal below the cutoff, above both `2 ^ 2 ^ κ` and the size of `S`
-  have hmax : max κ S.size < B.cutoff := max_lt hκ hS
-  have hbig : (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ S.size < B.cutoff :=
+  have hmax : max κ (AlgebraicGeometry.Scheme.size S) < B.cutoff := max_lt hκ hS
+  have hbig : (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ (AlgebraicGeometry.Scheme.size S) < B.cutoff :=
     two_pow_two_pow_lt_cutoff B hmax
-  have hκbig := two_pow_two_pow_le_two_pow_two_pow (le_max_left κ S.size)
-  have hSbig : S.size ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ S.size :=
-    ((le_max_right κ S.size).trans (Cardinal.cantor _).le).trans
+  have hκbig := two_pow_two_pow_le_two_pow_two_pow (le_max_left κ (AlgebraicGeometry.Scheme.size S))
+  have hSbig : (AlgebraicGeometry.Scheme.size S) ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ (AlgebraicGeometry.Scheme.size S) :=
+    ((le_max_right κ (AlgebraicGeometry.Scheme.size S)).trans (Cardinal.cantor _).le).trans
       (Cardinal.power_le_power_left two_ne_zero (Cardinal.cantor _).le)
-  have hν : Order.succ ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ S.size) < B.cutoff :=
+  have hν : Order.succ ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ (AlgebraicGeometry.Scheme.size S)) < B.cutoff :=
     B.cutoff_isStrongPrelimit.isSuccPrelimit.succ_lt hbig
   obtain ⟨T, hT⟩ := BigFppfOver.exists_size_ge B S hS hne _
     (hSbig.trans (Order.le_succ _)) hν
   obtain ⟨U, a, hsurj, hetale, hU⟩ :=
     hbound (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)
-  have hTU : ((BigFppfOver.toScheme B S hS).obj T).size ≤
+  have hTU : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤
       (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ κ :=
     (size_le_two_pow_two_pow_size_of_atlas_yoneda B S hS hsurj hetale).trans
       (two_pow_two_pow_le_two_pow_two_pow hU)
@@ -199,7 +201,7 @@ end Space
 
 namespace Space.Descent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic sheaf coproduct bounds the sizes of all its members at once.** If a family of
 representable spaces `yoneda.obj (T i)` has an algebraic sheaf coproduct `Y`, then the sizes of
@@ -215,10 +217,10 @@ public theorem exists_bound_size_of_algebraicSheafCoproduct {I : Type v}
     (Y : AlgebraicSheafCoproduct (fun i => yoneda.obj (T i))
       (fun i => isAlgebraicSpace_yoneda B S hS (T i))) :
     ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
-      ∀ i, ((BigFppfOver.toScheme B S hS).obj (T i)).size ≤ κ := by
+      ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (T i))) ≤ κ := by
   obtain ⟨U, g, hsurj, hetale⟩ := Y.exists_atlas
   refine ⟨(2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-    ((BigFppfOver.toScheme B S hS).obj U).size,
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)),
     Space.two_pow_two_pow_lt_cutoff B U.left.property, fun i => ?_⟩
   exact Space.size_le_two_pow_two_pow_size_of_atlas B S hS hsurj hetale
     (g := (Y.ι i).hom)
@@ -237,7 +239,7 @@ of any size. -/
 public theorem not_isAlgebraicSpace_of_isColimit_cofan_of_cofinal_size {I : Type v}
     (T : I → BigFppfOver B S hS)
     (hcof : ∀ κ : Cardinal.{u}, κ < B.cutoff →
-      ∃ i, κ < ((BigFppfOver.toScheme B S hS).obj (T i)).size)
+      ∃ i, κ < (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (T i))))
     {G : Sheaf (BigFppfOver.topology B S hS) (Type u)}
     (ι : ∀ i, spaceSheaf (yoneda.obj (T i)) (isAlgebraicSpace_yoneda B S hS (T i)) ⟶ G)
     (hG : IsColimit (Cofan.mk G ι)) : ¬ IsAlgebraicSpace B S hS G.obj := by
@@ -261,7 +263,7 @@ over `S`. -/
 public theorem not_nonempty_algebraicSheafCoproduct_of_cofinal_size {I : Type v}
     (T : I → BigFppfOver B S hS)
     (hcof : ∀ κ : Cardinal.{u}, κ < B.cutoff →
-      ∃ i, κ < ((BigFppfOver.toScheme B S hS).obj (T i)).size) :
+      ∃ i, κ < (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (T i)))) :
     ¬ Nonempty (AlgebraicSheafCoproduct (fun i => yoneda.obj (T i))
       (fun i => isAlgebraicSpace_yoneda B S hS (T i))) := by
   rintro ⟨Y⟩
@@ -274,3 +276,4 @@ end Space.Descent
 end AlgebraicGeometry
 
 end
+end Stacks

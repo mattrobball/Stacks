@@ -28,6 +28,7 @@ square that commutes in the localization into a square that commutes in `C`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.MorphismProperty
@@ -174,3 +175,4 @@ lemma exists_leftFraction_lift_of_commSq
   · exact hb'.trans (map_eq_of_post_comp_same W h₁ t₁ ht₁ d₂ ht₁d₂)
 
 end CategoryTheory.MorphismProperty
+end Stacks

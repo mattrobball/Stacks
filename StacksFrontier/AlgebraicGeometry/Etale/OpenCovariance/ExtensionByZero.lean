@@ -49,16 +49,18 @@ subschemes, applied to the reduced closed subscheme of the original support.
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
 
 section TargetOpenMap
 
@@ -93,7 +95,7 @@ public def covarianceTargetOpenMap :
           ((openCovarianceSupportOpen B (j ≫ f) V E) :
             Set ((SmallEtale.toScheme B X'.obj X'.property).obj
               (baseChange B (j ≫ f) V))) := by
-        rw [← Scheme.Opens.range_ι]
+        rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
         exact Set.mem_range_self y
       rw [← openBaseChangeHom_supportOpen_preimage B j f V E D hD] at hmem
       rw [hy]
@@ -125,22 +127,22 @@ public theorem covarianceTargetOpenMap_commutes :
 
 /-- The canonical map of supported opens is an open immersion. -/
 public instance covarianceTargetOpenMap_isOpenImmersion :
-    IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
       (covarianceTargetOpenMap B j f V E D hD)) := by
-  have hcomp : IsOpenImmersion
+  have hcomp : AlgebraicGeometry.IsOpenImmersion
       ((SmallEtale.toScheme B X.obj X.property).map
         (covarianceTargetOpenMap B j f V E D hD) ≫
         (openCovarianceSupportOpen B f V D).ι) := by
     rw [covarianceTargetOpenMap_commutes]
-    exact MorphismProperty.comp_mem @IsOpenImmersion
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.IsOpenImmersion
       (openCovarianceSupportOpen B (j ≫ f) V E).ι (openBaseChangeHom B j f V)
-      (inferInstanceAs (IsOpenImmersion (openCovarianceSupportOpen B (j ≫ f) V E).ι))
+      (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (openCovarianceSupportOpen B (j ≫ f) V E).ι))
       inferInstance
-  exact IsOpenImmersion.of_comp _ (openCovarianceSupportOpen B f V D).ι
+  exact AlgebraicGeometry.IsOpenImmersion.of_comp _ (openCovarianceSupportOpen B f V D).ι
 
 /-- Pointwise form of the compatibility of the map of canonical opens with the open inclusions. -/
 private theorem covarianceTargetOpenMap_ι_apply
-    (x : (↑(openCovarianceSupportOpen B (j ≫ f) V E) : Scheme)) :
+    (x : (↑(openCovarianceSupportOpen B (j ≫ f) V E) : AlgebraicGeometry.Scheme)) :
     (openCovarianceSupportOpen B f V D).ι.base
       (((SmallEtale.toScheme B X.obj X.property).map
         (covarianceTargetOpenMap B j f V E D hD)).base x) =
@@ -196,56 +198,56 @@ public theorem covarianceTargetOpenMap_support_image :
 
 /-- The original support, as a closed subset of its own canonical open. -/
 public abbrev covarianceSupportCloseds :
-    TopologicalSpace.Closeds (↑(openCovarianceSupportOpen B (j ≫ f) V E) : Scheme) :=
+    TopologicalSpace.Closeds (↑(openCovarianceSupportOpen B (j ≫ f) V E) : AlgebraicGeometry.Scheme) :=
   ⟨(openCovarianceSupportOpen B (j ≫ f) V E).ι.base ⁻¹' E.val,
     isClosed_supportOpen_preimage B X'.obj X'.property (baseChange B (j ≫ f) V) E.val
       (finiteSupport_isLocallyClosed B (j ≫ f) V E)⟩
 
-omit [IsOpenImmersion (B.inclusion.map j)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] in
 /-- The reduced closed subscheme of the original support has the original support as its
 image. -/
 public theorem covarianceSupportCloseds_range :
-    Set.range (Scheme.IdealSheafData.vanishingIdeal
+    Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (covarianceSupportCloseds B j f V E)).subschemeι.base =
       (openCovarianceSupportOpen B (j ≫ f) V E).ι.base ⁻¹' E.val := by
-  rw [Scheme.IdealSheafData.range_subschemeι,
-    Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rfl
 
 /-- The reduced closed subscheme of the original support has image the image support inside
 its canonical open. -/
 public theorem covarianceTargetOpenMap_subscheme_range :
-    Set.range ((Scheme.IdealSheafData.vanishingIdeal
+    Set.range ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (covarianceSupportCloseds B j f V E)).subschemeι ≫
         (SmallEtale.toScheme B X.obj X.property).map
           (covarianceTargetOpenMap B j f V E D hD)).base =
       (openCovarianceSupportOpen B f V D).ι.base ⁻¹' D.val := by
-  let i := (Scheme.IdealSheafData.vanishingIdeal (covarianceSupportCloseds B j f V E)).subschemeι
-  let q : (↑(openCovarianceSupportOpen B (j ≫ f) V E) : Scheme) ⟶
-      (↑(openCovarianceSupportOpen B f V D) : Scheme) :=
+  let i := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (covarianceSupportCloseds B j f V E)).subschemeι
+  let q : (↑(openCovarianceSupportOpen B (j ≫ f) V E) : AlgebraicGeometry.Scheme) ⟶
+      (↑(openCovarianceSupportOpen B f V D) : AlgebraicGeometry.Scheme) :=
     (SmallEtale.toScheme B X.obj X.property).map (covarianceTargetOpenMap B j f V E D hD)
   change Set.range (i ≫ q).base = _
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
     covarianceSupportCloseds_range B j f V E]
   exact covarianceTargetOpenMap_support_image B j f V E D hD
 
 /-- The reduced closed subscheme of the original support is a closed subscheme of the canonical
 open of the image support. -/
 public theorem covarianceTargetOpenMap_closedSupport :
-    IsClosedImmersion ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (covarianceSupportCloseds B j f V E)).subschemeι ≫
       (SmallEtale.toScheme B X.obj X.property).map
         (covarianceTargetOpenMap B j f V E D hD)) := by
-  let i := (Scheme.IdealSheafData.vanishingIdeal (covarianceSupportCloseds B j f V E)).subschemeι
-  let q : (↑(openCovarianceSupportOpen B (j ≫ f) V E) : Scheme) ⟶
-      (↑(openCovarianceSupportOpen B f V D) : Scheme) :=
+  let i := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (covarianceSupportCloseds B j f V E)).subschemeι
+  let q : (↑(openCovarianceSupportOpen B (j ≫ f) V E) : AlgebraicGeometry.Scheme) ⟶
+      (↑(openCovarianceSupportOpen B f V D) : AlgebraicGeometry.Scheme) :=
     (SmallEtale.toScheme B X.obj X.property).map (covarianceTargetOpenMap B j f V E D hD)
   have hclosed : IsClosed ((openCovarianceSupportOpen B f V D).ι.base ⁻¹' D.val) :=
     isClosed_supportOpen_preimage B X.obj X.property (baseChange B f V) D.val
       (finiteSupport_isLocallyClosed B f V D)
-  have : IsOpenImmersion q := covarianceTargetOpenMap_isOpenImmersion B j f V E D hD
-  have : IsImmersion (i ≫ q) := inferInstance
-  exact IsClosedImmersion.of_isPreimmersion (i ≫ q)
+  have : AlgebraicGeometry.IsOpenImmersion q := covarianceTargetOpenMap_isOpenImmersion B j f V E D hD
+  have : AlgebraicGeometry.IsImmersion (i ≫ q) := inferInstance
+  exact AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion (i ≫ q)
     (covarianceTargetOpenMap_subscheme_range B j f V E D hD ▸ hclosed)
 
 /-- The canonical open map of the covariance generator data: the adjoint transpose of
@@ -284,13 +286,13 @@ end TargetOpenMap
 
 section SupportCriteria
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- A section is supported in a subset exactly when it restricts to zero on an open immersion
 of the small étale site whose image is the complement of that subset. -/
 public theorem supportSection_subset_iff_zero_on_open {W' W : SmallEtale B S hS} (i : W' ⟶ W)
-    [IsOpenImmersion ((SmallEtale.toScheme B S hS).map i)]
+    [AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map i)]
     (Z : Set ((SmallEtale.toScheme B S hS).obj W))
     (hRange : Set.range ((SmallEtale.toScheme B S hS).map i).base = Zᶜ)
     (s : F.obj.obj (op W)) :
@@ -298,9 +300,9 @@ public theorem supportSection_subset_iff_zero_on_open {W' W : SmallEtale B S hS}
   rw [map_eq_zero_iff_le_zeroOpen B S hS F W s _ i]
   simp only [supportSection, Set.compl_subset_comm]
   change Zᶜ ⊆ (zeroOpen B S hS F W s : Set _) ↔
-    (Scheme.Hom.opensRange ((SmallEtale.toScheme B S hS).map i) :
+    (AlgebraicGeometry.Scheme.Hom.opensRange ((SmallEtale.toScheme B S hS).map i) :
       Set ((SmallEtale.toScheme B S hS).obj W)) ⊆ _
-  rw [Scheme.Hom.coe_opensRange, hRange]
+  rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, hRange]
 
 /-- Restriction along a morphism of the small étale site identifies sections supported on a
 closed subscheme with sections supported on its inverse image, when the inverse image of the
@@ -309,8 +311,8 @@ public def closedSupportedSectionsRestriction
     (T A : SmallEtale B S hS) (q : A ⟶ T)
     (C : Set ((SmallEtale.toScheme B S hS).obj A))
     (D : Set ((SmallEtale.toScheme B S hS).obj T))
-    (Z : Scheme.{u}) (i : Z ⟶ (SmallEtale.toScheme B S hS).obj A)
-    [IsClosedImmersion i] [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map q)]
+    (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ (SmallEtale.toScheme B S hS).obj A)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map q)]
     (hi : Set.range i.base = C)
     (hiq : Set.range (i ≫ (SmallEtale.toScheme B S hS).map q).base = D)
     (hq : ((SmallEtale.toScheme B S hS).map q).base ⁻¹' D = C) :
@@ -358,11 +360,11 @@ public theorem openRestrictionIso_inv_support_subset (W : SmallEtale B X'.obj X'
   let U : ((SmallEtale.toScheme B X'.obj X'.property).obj W).Opens := ⟨Zᶜ, hZ.isOpen_compl⟩
   let i := openObjectι B X'.obj X'.property W U
   have hRange : Set.range ((SmallEtale.toScheme B X'.obj X'.property).map i).base = Zᶜ := by
-    rw [openObjectι_map, Scheme.Opens.range_ι]
+    rw [openObjectι_map, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   have hs0 := (supportSection_subset_iff_zero_on_open B X'.obj X'.property
     ((openRestriction B j).obj F) i Z hRange s).mp hs
-  have hiX : IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
+  have hiX : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
       ((openPostcompose B j).map i)) := by
     rw [openPostcompose_toScheme_map]
     exact isOpenImmersion_openObjectι B X'.obj X'.property W U
@@ -416,9 +418,9 @@ public def covarianceClosedSupportEquiv (V : SmallEtale B Y.obj Y.property)
     (openCovarianceSupportObject B f V D)
     ((openPostcompose B j).obj (openCovarianceSupportObject B (j ≫ f) V E))
     (covarianceTargetOpenMap B j f V E D hD) _ _ _
-    (Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (covarianceSupportCloseds B j f V E)).subschemeι
-    (IsClosedImmersion.instSubschemeι _)
+    (AlgebraicGeometry.IsClosedImmersion.instSubschemeι _)
     (covarianceTargetOpenMap_closedSupport B j f V E D hD)
     (covarianceSupportCloseds_range B j f V E)
     (covarianceTargetOpenMap_subscheme_range B j f V E D hD)
@@ -607,21 +609,21 @@ end Extension
 
 section Assembly
 
-variable (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+variable (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The composite of an open immersion with a morphism locally of finite type is locally of
 finite type. -/
 public instance locallyOfFiniteType_openComp :
-    LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-  change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+  change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
   infer_instance
 
 /-- The composite of an open immersion with a locally quasi-finite morphism is locally
 quasi-finite. -/
 public instance locallyQuasiFinite_openComp :
-    LocallyQuasiFinite (B.inclusion.map (j ≫ f)) := by
-  change LocallyQuasiFinite (B.inclusion.map j ≫ B.inclusion.map f)
+    AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (j ≫ f)) := by
+  change AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map j ≫ B.inclusion.map f)
   infer_instance
 
 /-- Restricting an abelian sheaf to the open subscheme and forming the finite-support direct
@@ -643,3 +645,4 @@ end Assembly
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

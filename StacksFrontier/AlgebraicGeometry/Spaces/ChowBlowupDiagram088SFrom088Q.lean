@@ -22,15 +22,17 @@ is proved in `StacksFrontier.AlgebraicGeometry.Spaces.CommonAdmissibleBlowupUnco
   Stacks 088S, given the conclusion of Stacks 088Q as the hypothesis `hcommon`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 088S, from Stacks 088Q.**  Let `f : X ⟶ Y` be a separated morphism of finite type
 of algebraic spaces over `S` with `Y` Noetherian, and assume the conclusion `hcommon` of
@@ -39,7 +41,7 @@ Stacks 088Q, in the shape of
 there are a dense open subspace `U ⊆ X`, an integer `n` and an immersion `i : U ⟶ ℙⁿ_Y` over `Y`
 for which the diagram of Stacks 088S exists (`AlgebraicGeometry.Space.HasChowBlowupDiagram`). -/
 theorem exists_denseOpen_hasChowBlowupDiagram_of_commonAdmissibleBlowup
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hcommon : ∀ {Y U X₁ X₂ : AlgebraicSpaces B S hS}
       (f₁ : X₁ ⟶ Y) (f₂ : X₂ ⟶ Y) (j₁ : U ⟶ X₁) (j₂ : U ⟶ X₂),
       IsQuasiCompactSpace B S hS Y.obj → IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
@@ -77,3 +79,4 @@ theorem exists_denseOpen_hasChowBlowupDiagram_of_commonAdmissibleBlowup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

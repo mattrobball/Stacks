@@ -30,7 +30,7 @@ variable {C : Type*} [Category C] {P : C ⥤ C} (hP : P.FullyFaithful) (c : P �
 
 /-- A fully faithful endofunctor `P` with `P ⋙ P ≅ P` is isomorphic to the identity: the
 component at `X` is the preimage under `P` of `c : P (P X) ≅ P X`. -/
-def isoIdOfCompIso : P ≅ 𝟭 C :=
+def _root_.Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso : P ≅ 𝟭 C :=
   NatIso.ofComponents (fun X => hP.preimageIso (c.app X)) fun {X Y} f => hP.map_injective (by
     simp only [Functor.id_obj, Functor.id_map, FullyFaithful.preimageIso_hom, Functor.map_comp,
       FullyFaithful.map_preimage]
@@ -38,19 +38,19 @@ def isoIdOfCompIso : P ≅ 𝟭 C :=
 
 /-- The isomorphism `P ≅ 𝟭` of `isoIdOfCompIso` is compatible with the oplax structure when `P`
 is monoidal and `c` is a monoidal isomorphism. -/
-lemma δ_comp_isoIdOfCompIso [MonoidalCategory C] [P.Monoidal] [NatTrans.IsMonoidal c.hom]
+lemma _root_.Stacks.CategoryTheory.Functor.FullyFaithful.δ_comp_isoIdOfCompIso [MonoidalCategory C] [P.Monoidal] [NatTrans.IsMonoidal c.hom]
     (K N : C) :
     Functor.OplaxMonoidal.δ P K N ≫
-        ((hP.isoIdOfCompIso c).hom.app K ⊗ₘ (hP.isoIdOfCompIso c).hom.app N) =
-      (hP.isoIdOfCompIso c).hom.app (K ⊗ N) := by
+        (((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app K ⊗ₘ ((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app N) =
+      ((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app (K ⊗ N) := by
   apply hP.map_injective
-  have e (X : C) : P.map ((hP.isoIdOfCompIso c).hom.app X) = c.hom.app X := hP.map_preimage _
-  have h₁ := NatTrans.IsMonoidal.δ_comp_tensorHom c.hom K N
-  have h₂ : P.map ((hP.isoIdOfCompIso c).hom.app K ⊗ₘ (hP.isoIdOfCompIso c).hom.app N) ≫
+  have e (X : C) : P.map (((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app X) = c.hom.app X := hP.map_preimage _
+  have h₁ := Stacks.CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom c.hom K N
+  have h₂ : P.map (((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app K ⊗ₘ ((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app N) ≫
       Functor.OplaxMonoidal.δ P K N =
       Functor.OplaxMonoidal.δ P (P.obj K) (P.obj N) ≫ (c.hom.app K ⊗ₘ c.hom.app N) := by
-    have := (Functor.OplaxMonoidal.δ_natural P ((hP.isoIdOfCompIso c).hom.app K)
-      ((hP.isoIdOfCompIso c).hom.app N)).symm
+    have := (Functor.OplaxMonoidal.δ_natural P (((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app K)
+      (((Stacks.CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso hP c)).hom.app N)).symm
     rw [e, e] at this
     exact this
   simp only [Functor.OplaxMonoidal.comp_δ] at h₁
@@ -59,7 +59,7 @@ lemma δ_comp_isoIdOfCompIso [MonoidalCategory C] [P.Monoidal] [NatTrans.IsMonoi
 
 /-- For `adj : F ⊣ G` with `F ≅ 𝟭`, the identification `G ≅ 𝟭` induced by `rightAdjointUniq` is
 compatible with the counits. -/
-private lemma map_rightAdjointUniq_inv_comp_counit {F G : C ⥤ C} (adj : F ⊣ G) (e : F ≅ 𝟭 C)
+private lemma _root_.Stacks.CategoryTheory.Functor.FullyFaithful.map_rightAdjointUniq_inv_comp_counit {F G : C ⥤ C} (adj : F ⊣ G) (e : F ≅ 𝟭 C)
     (M : C) :
     F.map ((Adjunction.rightAdjointUniq (adj.ofNatIsoLeft e) Adjunction.id).inv.app M) ≫
         adj.counit.app M =
@@ -84,33 +84,33 @@ namespace CategoryTheory.Adjunction
 variable {C : Type*} [Category C] [MonoidalCategory C]
 
 /-- The projection map of the identity adjunction is the identity. -/
-lemma projectionMap_id (K M : C) :
-    (Adjunction.id : 𝟭 C ⊣ 𝟭 C).projectionMap K M = 𝟙 _ := by
+lemma _root_.Stacks.CategoryTheory.Adjunction.projectionMap_id (K M : C) :
+    (Stacks.CategoryTheory.Adjunction.projectionMap (Adjunction.id : 𝟭 C ⊣ 𝟭 C) K M) = 𝟙 _ := by
   apply Stacks.Adjunction.hom_ext_of_map_comp_counit (Adjunction.id : 𝟭 C ⊣ 𝟭 C)
-  rw [map_projectionMap_comp_counit]
+  rw [Stacks.CategoryTheory.Adjunction.map_projectionMap_comp_counit]
   simp
 
 /-- The projection map of the identity adjunction is an isomorphism. -/
-instance (K M : C) : IsIso ((Adjunction.id : 𝟭 C ⊣ 𝟭 C).projectionMap K M) := by
-  rw [projectionMap_id]; infer_instance
+instance _root_.Stacks.CategoryTheory.Adjunction.instIsIsoProjectionMapId (K M : C) : IsIso ((Stacks.CategoryTheory.Adjunction.projectionMap (Adjunction.id : 𝟭 C ⊣ 𝟭 C) K M)) := by
+  rw [Stacks.CategoryTheory.Adjunction.projectionMap_id]; infer_instance
 
 /-- The comparison map of the identity adjunctions is the identity. -/
-lemma comparisonMap_id (K L : C) :
-    (Adjunction.id : 𝟭 C ⊣ 𝟭 C).comparisonMap Adjunction.id K L = 𝟙 _ := by
+lemma _root_.Stacks.CategoryTheory.Adjunction.comparisonMap_id (K L : C) :
+    (Stacks.CategoryTheory.Adjunction.comparisonMap (Adjunction.id : 𝟭 C ⊣ 𝟭 C) Adjunction.id K L) = 𝟙 _ := by
   apply Stacks.Adjunction.hom_ext_of_map_comp_counit (Adjunction.id : 𝟭 C ⊣ 𝟭 C)
-  rw [map_comparisonMap_comp_counit]
-  simp [projectionMap_id]
+  rw [Stacks.CategoryTheory.Adjunction.map_comparisonMap_comp_counit]
+  simp [Stacks.CategoryTheory.Adjunction.projectionMap_id]
 
 variable {F G a : C ⥤ C} (adj : F ⊣ G) (b : G ⊣ a) [F.OplaxMonoidal]
-  [∀ K M : C, IsIso (adj.projectionMap K M)] (e : F ≅ 𝟭 C)
+  [∀ K M : C, IsIso ((Stacks.CategoryTheory.Adjunction.projectionMap adj K M))] (e : F ≅ 𝟭 C)
   (he : ∀ K N : C, δ F K N ≫ (e.hom.app K ⊗ₘ e.hom.app N) = e.hom.app (K ⊗ N))
 
 include he in
 /-- **The comparison map of an adjunction isomorphic to the identity** is the identity: for
 `e : F ≅ 𝟭` compatible with the oplax structure, and the identifications of `G` and `a` with the
 identity it induces, the comparison map at `(K, L)` followed by `a ≅ 𝟭` is `e ⊗ (a ≅ 𝟭)`. -/
-lemma comparisonMap_comp_eq_of_iso_id (K L : C) :
-    adj.comparisonMap b K L ≫
+lemma _root_.Stacks.CategoryTheory.Adjunction.comparisonMap_comp_eq_of_iso_id (K L : C) :
+    (Stacks.CategoryTheory.Adjunction.comparisonMap adj b K L) ≫
         (Adjunction.rightAdjointUniq (b.ofNatIsoLeft
           (Adjunction.rightAdjointUniq (adj.ofNatIsoLeft e) Adjunction.id))
             Adjunction.id).hom.app (K ⊗ L) =
@@ -119,8 +119,8 @@ lemma comparisonMap_comp_eq_of_iso_id (K L : C) :
             Adjunction.id).hom.app L) := by
   set i := Adjunction.rightAdjointUniq (adj.ofNatIsoLeft e) Adjunction.id
   set j := Adjunction.rightAdjointUniq (b.ofNatIsoLeft i) Adjunction.id
-  have hi := Functor.FullyFaithful.map_rightAdjointUniq_inv_comp_counit adj e
-  have hj := Functor.FullyFaithful.map_rightAdjointUniq_inv_comp_counit b i
+  have hi := Stacks.CategoryTheory.Functor.FullyFaithful.map_rightAdjointUniq_inv_comp_counit adj e
+  have hj := Stacks.CategoryTheory.Functor.FullyFaithful.map_rightAdjointUniq_inv_comp_counit b i
   have he' : ∀ K N : C, δ (𝟭 C) K N ≫ (e.symm.hom.app K ⊗ₘ e.symm.hom.app N) =
       e.symm.hom.app (K ⊗ N) ≫ δ F K N := fun K N => by
     simp only [Iso.symm_hom, Functor.OplaxMonoidal.id_δ, Category.id_comp]
@@ -128,9 +128,9 @@ lemma comparisonMap_comp_eq_of_iso_id (K L : C) :
       MonoidalCategory.tensorHom_comp_tensorHom, Iso.hom_inv_id_app, Iso.hom_inv_id_app,
       MonoidalCategory.id_tensorHom_id]
     simp
-  have key := comparisonMap_of_iso (Adjunction.id : 𝟭 C ⊣ 𝟭 C) adj e.symm i.symm he' hi
+  have key := Stacks.CategoryTheory.Adjunction.comparisonMap_of_iso (Adjunction.id : 𝟭 C ⊣ 𝟭 C) adj e.symm i.symm he' hi
     (Adjunction.id : 𝟭 C ⊣ 𝟭 C) b j.symm hj K L
-  rw [key, comparisonMap_id]
+  rw [key, Stacks.CategoryTheory.Adjunction.comparisonMap_id]
   simp only [Iso.symm_inv, Category.id_comp, Category.assoc, Iso.symm_hom,
     Iso.inv_hom_id_app, Functor.id_obj, Category.comp_id]
 
@@ -140,7 +140,7 @@ namespace Stacks.CategoryTheory
 
 variable {A B C : Type*} [Category A] [Category B] [Category C] [MonoidalCategory A]
   [MonoidalCategory B] [MonoidalCategory C] {F : A ⥤ B} {G : B ⥤ A} {a : A ⥤ B}
-  [F.OplaxMonoidal] (adj : F ⊣ G) (b : G ⊣ a) [∀ K M, IsIso (adj.projectionMap K M)]
+  [F.OplaxMonoidal] (adj : F ⊣ G) (b : G ⊣ a) [∀ K M, IsIso ((Adjunction.projectionMap adj K M))]
   (J : B ⥤ C) [J.OplaxMonoidal] [∀ K N : B, IsIso (δ J K N)] {P : A ⥤ C} (κ : F ⋙ J ≅ P)
 
 /-- **The one-variable comparison map read along `J`**: for `F ⊣ G ⊣ a`, a strong `J` and
@@ -150,7 +150,7 @@ For `F = Lf̄^*`, `J = Lj^*` along a compactification it is `μ_{f,K}` of [Stack
 def comparisonMapAlong {U : A} (hU : 𝟙_ A = U) (K : A) :
     P.obj K ⊗ J.obj (a.obj U) ⟶ J.obj (a.obj K) :=
   κ.inv.app K ▷ J.obj (a.obj U) ≫ inv (δ J (F.obj K) (a.obj U)) ≫
-    J.map (adj.comparisonMap b K U ≫ a.map (K ◁ eqToHom hU.symm ≫ (ρ_ K).hom))
+    J.map ((Adjunction.comparisonMap adj b K U) ≫ a.map (K ◁ eqToHom hU.symm ≫ (ρ_ K).hom))
 
 /-- **`comparisonMapAlong` is natural in `K`.** -/
 @[reassoc]
@@ -163,9 +163,9 @@ lemma comparisonMapAlong_naturality {U : A} (hU : 𝟙_ A = U) {K K' : A} (h : K
       inv (δ J (F.obj K) (a.obj (𝟙_ A))) ≫ J.map (F.map h ▷ a.obj (𝟙_ A)) := by
     rw [IsIso.comp_inv_eq, Category.assoc, ← Functor.OplaxMonoidal.δ_natural_left,
       IsIso.inv_hom_id_assoc]
-  have hc : F.map h ▷ a.obj (𝟙_ A) ≫ adj.comparisonMap b K' (𝟙_ A) ≫
+  have hc : F.map h ▷ a.obj (𝟙_ A) ≫ (Adjunction.comparisonMap adj b K' (𝟙_ A)) ≫
       a.map (K' ◁ eqToHom rfl ≫ (ρ_ K').hom) =
-      (adj.comparisonMap b K (𝟙_ A) ≫ a.map (K ◁ eqToHom rfl ≫ (ρ_ K).hom)) ≫ a.map h := by
+      ((Adjunction.comparisonMap adj b K (𝟙_ A)) ≫ a.map (K ◁ eqToHom rfl ≫ (ρ_ K).hom)) ≫ a.map h := by
     rw [Adjunction.comparisonMap_naturality_left_assoc]
     simp only [eqToHom_refl, MonoidalCategory.whiskerLeft_id, Category.id_comp, Category.assoc,
       ← a.map_comp, MonoidalCategory.rightUnitor_naturality]
@@ -187,8 +187,8 @@ variable {A B₂ B₁ C : Type*} [Category A] [Category B₂] [Category B₁] [C
   [F₂.OplaxMonoidal] [Fg.OplaxMonoidal] [J₂.OplaxMonoidal] [J₁.OplaxMonoidal] [FI.OplaxMonoidal]
   (adj₂ : F₂ ⊣ G₂) (b₂ : G₂ ⊣ a₂) (adjg : Fg ⊣ Gg) (bg : Gg ⊣ ag)
   (adjJ₂ : J₂ ⊣ R₂) (adjJ₁ : J₁ ⊣ R₁) (adjI : FI ⊣ GI) (bI : GI ⊣ aI)
-  [∀ K M, IsIso (adj₂.projectionMap K M)] [∀ K M, IsIso (adjg.projectionMap K M)]
-  [∀ K M, IsIso (adjI.projectionMap K M)]
+  [∀ K M, IsIso ((Adjunction.projectionMap adj₂ K M))] [∀ K M, IsIso ((Adjunction.projectionMap adjg K M))]
+  [∀ K M, IsIso ((Adjunction.projectionMap adjI K M))]
   (eg : J₂ ⋙ FI ≅ Lc) (ef : Fg ⋙ J₁ ≅ Lc)
   (hsq : ∀ K N : B₂, FI.map (δ J₂ K N) ≫ δ FI (J₂.obj K) (J₂.obj N) ≫
       ((squareCompositeIso eg ef).hom.app K ⊗ₘ (squareCompositeIso eg ef).hom.app N) =
@@ -208,7 +208,7 @@ identification of the composites around the square and by `α`, then `J₂` of t
 of `F₂` at `(K, L)`. This is the commutative diagram of the proof of [Stacks, Tag 0B6T]
 comparing the maps `μ` of two compactifications. -/
 theorem map_comparisonMap_comp_comp_rightAdjointBaseChange (K L : A) :
-    J₁.map ((adj₂.comp adjg).comparisonMap (bg.comp b₂) K L) ≫
+    J₁.map ((Adjunction.comparisonMap (adj₂.comp adjg) (bg.comp b₂) K L)) ≫
         (rightAdjointBaseChange adjg adjI adjJ₂ adjJ₁ eg ef bg bI).app (a₂.obj (K ⊗ L)) ≫
           (Adjunction.rightAdjointUniq (bI.ofNatIsoLeft
             (Adjunction.rightAdjointUniq (adjI.ofNatIsoLeft e) Adjunction.id))
@@ -219,20 +219,20 @@ theorem map_comparisonMap_comp_comp_rightAdjointBaseChange (K L : A) :
             (Adjunction.rightAdjointUniq (bI.ofNatIsoLeft
               (Adjunction.rightAdjointUniq (adjI.ofNatIsoLeft e) Adjunction.id))
                 Adjunction.id).hom.app (J₂.obj (a₂.obj L)))) ≫
-        inv (δ J₂ (F₂.obj K) (a₂.obj L)) ≫ J₂.map (adj₂.comparisonMap b₂ K L) := by
+        inv (δ J₂ (F₂.obj K) (a₂.obj L)) ≫ J₂.map ((Adjunction.comparisonMap adj₂ b₂ K L)) := by
   set α := rightAdjointBaseChange adjg adjI adjJ₂ adjJ₁ eg ef bg bI
   set j := Adjunction.rightAdjointUniq (bI.ofNatIsoLeft
     (Adjunction.rightAdjointUniq (adjI.ofNatIsoLeft e) Adjunction.id)) Adjunction.id
   have hc := Adjunction.comparisonMap_comp adj₂ adjg b₂ bg K L
-  have hn : J₁.map (ag.map (adj₂.comparisonMap b₂ K L)) ≫ α.app (a₂.obj (K ⊗ L)) =
-      α.app (F₂.obj K ⊗ a₂.obj L) ≫ aI.map (J₂.map (adj₂.comparisonMap b₂ K L)) :=
+  have hn : J₁.map (ag.map ((Adjunction.comparisonMap adj₂ b₂ K L))) ≫ α.app (a₂.obj (K ⊗ L)) =
+      α.app (F₂.obj K ⊗ a₂.obj L) ≫ aI.map (J₂.map ((Adjunction.comparisonMap adj₂ b₂ K L))) :=
     α.naturality _
   have hb := comparisonMap_baseChange adjg adjI adjJ₂ adjJ₁ eg ef hsq bg bI (F₂.obj K) (a₂.obj L)
-  have hb' : J₁.map (adjg.comparisonMap bg (F₂.obj K) (a₂.obj L)) ≫
+  have hb' : J₁.map ((Adjunction.comparisonMap adjg bg (F₂.obj K) (a₂.obj L))) ≫
       α.app (F₂.obj K ⊗ a₂.obj L) =
       δ J₁ (Fg.obj (F₂.obj K)) (ag.obj (a₂.obj L)) ≫
         ((squareCompositeIso eg ef).inv.app (F₂.obj K) ⊗ₘ α.app (a₂.obj L)) ≫
-          adjI.comparisonMap bI (J₂.obj (F₂.obj K)) (J₂.obj (a₂.obj L)) ≫
+          (Adjunction.comparisonMap adjI bI (J₂.obj (F₂.obj K)) (J₂.obj (a₂.obj L))) ≫
             aI.map (inv (δ J₂ (F₂.obj K) (a₂.obj L))) := by
     rw [← cancel_mono (aI.map (δ J₂ (F₂.obj K) (a₂.obj L)))]
     simp only [Category.assoc, ← aI.map_comp, IsIso.inv_hom_id, aI.map_id, Category.comp_id]
@@ -240,15 +240,15 @@ theorem map_comparisonMap_comp_comp_rightAdjointBaseChange (K L : A) :
   have hI := Adjunction.comparisonMap_comp_eq_of_iso_id adjI bI e he
     (J₂.obj (F₂.obj K)) (J₂.obj (a₂.obj L))
   have nj₁ : aI.map (inv (δ J₂ (F₂.obj K) (a₂.obj L))) ≫
-      aI.map (J₂.map (adj₂.comparisonMap b₂ K L)) ≫ j.hom.app (J₂.obj (a₂.obj (K ⊗ L))) =
-      j.hom.app _ ≫ inv (δ J₂ (F₂.obj K) (a₂.obj L)) ≫ J₂.map (adj₂.comparisonMap b₂ K L) := by
+      aI.map (J₂.map ((Adjunction.comparisonMap adj₂ b₂ K L))) ≫ j.hom.app (J₂.obj (a₂.obj (K ⊗ L))) =
+      j.hom.app _ ≫ inv (δ J₂ (F₂.obj K) (a₂.obj L)) ≫ J₂.map ((Adjunction.comparisonMap adj₂ b₂ K L)) := by
     rw [← aI.map_comp_assoc]
     exact j.hom.naturality _
   rw [hc, J₁.map_comp, Category.assoc, reassoc_of% hn, reassoc_of% hb', nj₁, reassoc_of% hI,
     MonoidalCategory.tensorHom_comp_tensorHom_assoc]
 
 variable {F₁ : A ⥤ B₁} {G₁ : B₁ ⥤ A} {a₁ : A ⥤ B₁} [F₁.OplaxMonoidal] (adj₁ : F₁ ⊣ G₁)
-  (b₁ : G₁ ⊣ a₁) [∀ K M, IsIso (adj₁.projectionMap K M)] [∀ K N : B₁, IsIso (δ J₁ K N)]
+  (b₁ : G₁ ⊣ a₁) [∀ K M, IsIso ((Adjunction.projectionMap adj₁ K M))] [∀ K N : B₁, IsIso (δ J₁ K N)]
   (e₁ : F₂ ⋙ Fg ≅ F₁) (i₁ : Gg ⋙ G₂ ≅ G₁) (θ : a₁ ≅ a₂ ⋙ ag)
   (he₁ : ∀ K N : A, δ (F₂ ⋙ Fg) K N ≫ (e₁.hom.app K ⊗ₘ e₁.hom.app N) =
     e₁.hom.app (K ⊗ N) ≫ δ F₁ K N)
@@ -270,7 +270,7 @@ identification of `aI` with the identity, the map `P K ⊗ J₁ (a₁ L) ⟶ J�
 in both variables. -/
 theorem comparisonMap_comp_rightAdjointBaseChange_of_iso (K L : A) :
     κ₁.inv.app K ▷ J₁.obj (a₁.obj L) ≫ inv (δ J₁ (F₁.obj K) (a₁.obj L)) ≫
-        J₁.map (adj₁.comparisonMap b₁ K L) ≫
+        J₁.map ((Adjunction.comparisonMap adj₁ b₁ K L)) ≫
         (J₁.map (θ.hom.app (K ⊗ L)) ≫
           (rightAdjointBaseChange adjg adjI adjJ₂ adjJ₁ eg ef bg bI).app (a₂.obj (K ⊗ L)) ≫
           (Adjunction.rightAdjointUniq (bI.ofNatIsoLeft
@@ -282,7 +282,7 @@ theorem comparisonMap_comp_rightAdjointBaseChange_of_iso (K L : A) :
             (Adjunction.rightAdjointUniq (adjI.ofNatIsoLeft e) Adjunction.id))
               Adjunction.id).hom.app (J₂.obj (a₂.obj L))) ≫
         κ₂.inv.app K ▷ J₂.obj (a₂.obj L) ≫ inv (δ J₂ (F₂.obj K) (a₂.obj L)) ≫
-        J₂.map (adj₂.comparisonMap b₂ K L) := by
+        J₂.map ((Adjunction.comparisonMap adj₂ b₂ K L)) := by
   set α := rightAdjointBaseChange adjg adjI adjJ₂ adjJ₁ eg ef bg bI
   set j := Adjunction.rightAdjointUniq (bI.ofNatIsoLeft
     (Adjunction.rightAdjointUniq (adjI.ofNatIsoLeft e) Adjunction.id)) Adjunction.id
@@ -290,8 +290,8 @@ theorem comparisonMap_comp_rightAdjointBaseChange_of_iso (K L : A) :
     adjI bI eg ef hsq e he K L
   have hcmp := Adjunction.comparisonMap_of_iso (adj₂.comp adjg) adj₁ e₁ i₁ he₁ hi₁
     (bg.comp b₂) b₁ θ.symm hθ K L
-  have s₄ : adj₁.comparisonMap b₁ K L ≫ θ.hom.app (K ⊗ L) =
-      (e₁.inv.app K ⊗ₘ θ.hom.app L) ≫ (adj₂.comp adjg).comparisonMap (bg.comp b₂) K L := by
+  have s₄ : (Adjunction.comparisonMap adj₁ b₁ K L) ≫ θ.hom.app (K ⊗ L) =
+      (e₁.inv.app K ⊗ₘ θ.hom.app L) ≫ (Adjunction.comparisonMap (adj₂.comp adjg) (bg.comp b₂) K L) := by
     rw [hcmp]; simp
   have s₆ : inv (δ J₁ (F₁.obj K) (a₁.obj L)) ≫ J₁.map (e₁.inv.app K ⊗ₘ θ.hom.app L) ≫
       δ J₁ (Fg.obj (F₂.obj K)) (ag.obj (a₂.obj L)) =
@@ -307,12 +307,12 @@ theorem comparisonMap_comp_rightAdjointBaseChange_of_iso (K L : A) :
     simp only [← MonoidalCategory.id_tensorHom, ← MonoidalCategory.tensorHom_id,
       MonoidalCategory.tensorHom_comp_tensorHom, Category.id_comp, Category.assoc]
     exact congrArg _ (by simp)
-  have L' : J₁.map (adj₁.comparisonMap b₁ K L) ≫ J₁.map (θ.hom.app (K ⊗ L)) ≫
+  have L' : J₁.map ((Adjunction.comparisonMap adj₁ b₁ K L)) ≫ J₁.map (θ.hom.app (K ⊗ L)) ≫
       α.app (a₂.obj (K ⊗ L)) ≫ j.hom.app (J₂.obj (a₂.obj (K ⊗ L))) =
       J₁.map (e₁.inv.app K ⊗ₘ θ.hom.app L) ≫ δ J₁ (Fg.obj (F₂.obj K)) (ag.obj (a₂.obj L)) ≫
         (((squareCompositeIso eg ef).inv.app (F₂.obj K) ≫ e.hom.app _) ⊗ₘ
           (α.app (a₂.obj L) ≫ j.hom.app (J₂.obj (a₂.obj L)))) ≫
-        inv (δ J₂ (F₂.obj K) (a₂.obj L)) ≫ J₂.map (adj₂.comparisonMap b₂ K L) := by
+        inv (δ J₂ (F₂.obj K) (a₂.obj L)) ≫ J₂.map ((Adjunction.comparisonMap adj₂ b₂ K L)) := by
     rw [← J₁.map_comp_assoc, s₄, J₁.map_comp, Category.assoc, core]
   rw [L', reassoc_of% s₆, reassoc_of% s₇]
 

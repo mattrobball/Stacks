@@ -43,11 +43,13 @@ strata and the evaluation maps out of the product ring.
 * [Stacks Project, Tag 0971](https://stacks.math.columbia.edu/tag/0971)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,18 +85,18 @@ abbrev stratumCoordinateRing (E : Finset A)
 
 /-- The coproduct `Z_E` of the coordinate schemes of all vanishing patterns. -/
 @[stacks 0971 "the coproduct"]
-def closedStrata (E : Finset A) : Scheme.{u} :=
-  ∐ fun E' : {E' : Finset A // E' ⊆ E} => Spec (.of (stratumCoordinateRing E E'))
+def closedStrata (E : Finset A) : AlgebraicGeometry.Scheme.{u} :=
+  ∐ fun E' : {E' : Finset A // E' ⊆ E} => AlgebraicGeometry.Spec (.of (stratumCoordinateRing E E'))
 
 /-- The canonical map from the coproduct of strata to `X_E`. -/
 @[stacks 0971 "the map"]
 def closedStrataMap (E : Finset A) :
-    closedStrata E ⟶ Spec (.of (stratificationRing E)) :=
+    closedStrata E ⟶ AlgebraicGeometry.Spec (.of (stratificationRing E)) :=
   Sigma.desc (fun E' =>
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (localizationToCoordinateRing (stratumIdeal E E')
         (stratumOpenElement E'.val))) ≫
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Pi.evalRingHom
         (fun E' : {E' : Finset A // E' ⊆ E} =>
           localizationRing (stratumIdeal E E')
@@ -103,7 +105,7 @@ def closedStrataMap (E : Finset A) :
 /-- `Z_E` is a closed subscheme of `X_E`. -/
 @[stacks 0971 "closed immersion"]
 theorem closedStrataMap_isClosedImmersion (E : Finset A) :
-    IsClosedImmersion (closedStrataMap E) := by
+    AlgebraicGeometry.IsClosedImmersion (closedStrataMap E) := by
   classical
   let C : {E' : Finset A // E' ⊆ E} → Type u := fun E' =>
     stratumCoordinateRing E E'
@@ -117,17 +119,17 @@ theorem closedStrataMap_isClosedImmersion (E : Finset A) :
       Function.Surjective (localizationToCoordinateRing
         (stratumIdeal E i) (stratumOpenElement i.val)) := by
     let f := localizationToCoordinateRing (stratumIdeal E i) (stratumOpenElement i.val)
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom f)) :=
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) :=
       localizationToCoordinateRing_isClosedImmersion
         (stratumIdeal E i) (stratumOpenElement i.val)
     intro y
-    obtain ⟨x, hx⟩ := (IsClosedImmersion.isAffine_surjective_of_isAffine
-      (Spec.map (CommRingCat.ofHom f))).2 ((Scheme.ΓSpecIso (.of (C i))).inv y)
-    refine ⟨(Scheme.ΓSpecIso (.of (R i))).hom x, ?_⟩
-    have hn' : f ((Scheme.ΓSpecIso (.of (R i))).hom x) =
-        (Scheme.ΓSpecIso (.of (C i))).hom ((Spec.map (CommRingCat.ofHom f)).appTop x) :=
+    obtain ⟨x, hx⟩ := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))).2 ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (C i))).inv y)
+    refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of (R i))).hom x, ?_⟩
+    have hn' : f ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (R i))).hom x) =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (C i))).hom ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)).appTop x) :=
       (congrArg (fun k : CommRingCat.Hom _ _ => k.hom x)
-        (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom f))).symm
+        (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom f))).symm
     rw [hx] at hn'
     simpa using hn'
   have hg : Function.Surjective g := by
@@ -135,25 +137,25 @@ theorem closedStrataMap_isClosedImmersion (E : Finset A) :
     choose x hx using fun i => hcoord i (y i)
     exact ⟨x, funext fun i => by simp [g, RingHom.pi_apply, hx i]⟩
   have hmap : closedStrataMap E =
-      sigmaSpec (fun i => CommRingCat.of (C i)) ≫
-        Spec.map (CommRingCat.ofHom g) := by
+      AlgebraicGeometry.sigmaSpec (fun i => CommRingCat.of (C i)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) := by
     refine Sigma.hom_ext _ _ fun i => ?_
-    rw [closedStrataMap, Sigma.ι_comp_desc, ← Category.assoc, sigmaSpec, Sigma.ι_comp_desc,
-      ← Spec.map_comp, ← Spec.map_comp]
+    rw [closedStrataMap, Sigma.ι_comp_desc, ← Category.assoc, AlgebraicGeometry.sigmaSpec, Sigma.ι_comp_desc,
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
   rw [hmap]
-  have : IsClosedImmersion (sigmaSpec (fun i => CommRingCat.of (C i))) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.sigmaSpec (fun i => CommRingCat.of (C i))) := by
     infer_instance
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom g)) :=
-    IsClosedImmersion.spec_of_surjective _ hg
-  change IsClosedImmersion
-    (sigmaSpec (fun i => CommRingCat.of (C i)) ≫ Spec.map (CommRingCat.ofHom g))
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hg
+  change AlgebraicGeometry.IsClosedImmersion
+    (AlgebraicGeometry.sigmaSpec (fun i => CommRingCat.of (C i)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
   infer_instance
 
 /-- Every closed point of `X_E` belongs to `Z_E`. -/
 @[stacks 0971 "closed points"]
 theorem closedPoints_mem_closedStrataMap_range (E : Finset A)
-    (x : Spec (.of (stratificationRing E))) (hx : IsClosed {x}) :
+    (x : AlgebraicGeometry.Spec (.of (stratificationRing E))) (hx : IsClosed {x}) :
     x ∈ Set.range (closedStrataMap E) := by
   classical
   let R : {E' : Finset A // E' ⊆ E} → Type u := fun E' =>
@@ -196,14 +198,14 @@ theorem closedPoints_mem_closedStrataMap_range (E : Finset A)
     rw [← PrimeSpectrum.comap_comp_apply,
       show (localizationToCoordinateRing I f).comp (algebraMap A (localizationRing I f)) =
         locallyClosedCoordinateMap I f from IsLocalization.lift_comp _, hz]
-  let family : {E' : Finset A // E' ⊆ E} → Scheme :=
-    fun E' => Spec (.of (stratumCoordinateRing E E'))
+  let family : {E' : Finset A // E' ⊆ E} → AlgebraicGeometry.Scheme :=
+    fun E' => AlgebraicGeometry.Spec (.of (stratumCoordinateRing E E'))
   change PrimeSpectrum (∀ j, R j) at x
   change PrimeSpectrum (stratumCoordinateRing E i) at z
   refine ⟨(Limits.Sigma.ι family i).base z, ?_⟩
   have hfac : (Limits.Sigma.ι family i ≫ closedStrataMap E) z =
-      (Spec.map (CommRingCat.ofHom (localizationToCoordinateRing I f)) ≫
-        Spec.map (CommRingCat.ofHom (Pi.evalRingHom R i))) z := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (localizationToCoordinateRing I f)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom R i))) z := by
     rw [closedStrataMap, Sigma.ι_comp_desc]
   change ((Limits.Sigma.ι family i ≫ closedStrataMap E) z) = x
   rw [hfac]
@@ -213,3 +215,4 @@ theorem closedPoints_mem_closedStrataMap_range (E : Finset A)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

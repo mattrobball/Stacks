@@ -24,9 +24,10 @@ the ring isomorphism `SemilinearStalk.commStalkRingEquiv`.
 * [Stacks Project, Tag 06YB](https://stacks.math.columbia.edu/tag/06YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open scoped TensorProduct
 
 universe u
@@ -34,6 +35,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 section CommStalk
 
@@ -68,3 +70,4 @@ end AlgebraicGeometry.SheafOfModules
 end
 
 end
+end Stacks

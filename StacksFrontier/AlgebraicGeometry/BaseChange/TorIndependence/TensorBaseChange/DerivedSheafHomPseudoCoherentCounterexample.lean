@@ -49,7 +49,8 @@ finite Tor dimension part (3) holds, as
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeSheafHomComparison)
 open Stacks.SheafOfModules (derivedSheafHom)
@@ -58,6 +59,7 @@ open CochainComplex.DerivedExtensionScalars
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
@@ -71,39 +73,39 @@ section Tilde
 variable (R : CommRingCat.{u})
 
 /-- The sheafification functor `M ↦ M̃` on `R`-modules preserves finite limits. -/
-local instance : PreservesFiniteLimits (tilde.functor R) := tilde.preservesFiniteLimits R
+local instance : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R) := tilde.preservesFiniteLimits R
 
 /-- The cohomology of the sheafification of an object of `D(R)` is the sheafification of its
 cohomology. -/
 def homologyTildeIso (M : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
-    (DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        ((tilde.functor R).mapDerivedCategory.obj M) ≅
-      (tilde.functor R).obj ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) :=
-  (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso (tilde.functor R) n).app M
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ≅
+      (AlgebraicGeometry.tilde.functor R).obj ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) :=
+  (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso (AlgebraicGeometry.tilde.functor R) n).app M
 
 /-- Every cohomology sheaf of the sheafification of an object of `D(R)` is quasi-coherent. -/
 theorem isQuasicoherent_homology_tilde (M : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        ((tilde.functor R).mapDerivedCategory.obj M)).IsQuasicoherent :=
-  ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)).IsQuasicoherent :=
+  ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)
     (homologyTildeIso R M n).symm inferInstance
 
 /-- If the `n`-th cohomology sheaf of the sheafification of `M ∈ D(R)` vanishes, then so does the
 `n`-th cohomology module of `M`. -/
 theorem isZero_homology_of_isZero_homology_tilde (M : DerivedCategory (ModuleCat.{u} R)) (n : ℤ)
-    (h : IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-      ((tilde.functor R).mapDerivedCategory.obj M))) :
+    (h : IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M))) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) :=
-  IsZero.of_full_of_faithful_of_isZero (tilde.functor R) _ (h.of_iso (homologyTildeIso R M n).symm)
+  IsZero.of_full_of_faithful_of_isZero (AlgebraicGeometry.tilde.functor R) _ (h.of_iso (homologyTildeIso R M n).symm)
 
 variable {R} {S : CommRingCat.{u}} (f : R ⟶ S)
 
 /-- Derived pullback along `Spec f` of a sheafified object is the sheafification of the derived
 base change. -/
 def pullbackTildeIso (M : DerivedCategory (ModuleCat.{u} R)) :
-    (derivedPullback (Spec.map f).toLRSHom.toShHom).obj
-        ((tilde.functor R).mapDerivedCategory.obj M) ≅
-      (tilde.functor S).mapDerivedCategory.obj
+    (derivedPullback (AlgebraicGeometry.Spec.map f).toLRSHom.toShHom).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ≅
+      (AlgebraicGeometry.tilde.functor S).mapDerivedCategory.obj
         ((totalDerivedExtensionScalars.{u, u, u} f.hom).functor.obj M) :=
   (StandardModel.affinePullbackComparison R S f).app M
 
@@ -140,35 +142,35 @@ theorem isPseudoCoherent_P :
   ⟨P he hker, ⟨⟨0, inferInstance⟩, isFiniteFree_P he hker⟩, ⟨Iso.refl _⟩⟩
 
 /-- The pseudo-coherent object `E = P̃` of `D(𝒪_{Spec R})`. -/
-abbrev sheafE : DerivedCategory (Spec R).Modules :=
-  (tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj (P he hker))
+abbrev sheafE : DerivedCategory (AlgebraicGeometry.Spec R).Modules :=
+  (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj (P he hker))
 
 /-- The structure sheaf `𝒪_{Spec R}`, as an object of `D(𝒪_{Spec R})`. -/
-abbrev sheafK : DerivedCategory (Spec R).Modules :=
-  (tilde.functor R).mapDerivedCategory.obj
+abbrev sheafK : DerivedCategory (AlgebraicGeometry.Spec R).Modules :=
+  (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj
     (DerivedCategory.Q.obj
       ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))
 
 /-- The object `E = P̃` of `D(𝒪_{Spec R})` is pseudo-coherent. -/
 theorem isPseudoCoherent_sheafE :
-    RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) (sheafE he hker) := by
+    RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) (sheafE he hker) := by
   obtain ⟨L, hL, ⟨i⟩⟩ :=
     Stacks.AffineTilde.isPseudoCoherent_tildeComplex (P he hker) (isPseudoCoherent_P he hker)
-  let L' : CochainComplex (Spec R).Modules ℤ := L
+  let L' : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ := L
   let i' : DerivedCategory.Q.obj L' ≅
       DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex (P he hker)) := i
   let j : DerivedCategory.Q.obj L' ≅ sheafE he hker :=
-    i' ≪≫ ((tilde.functor R).mapDerivedCategoryFactors.app (P he hker)).symm
+    i' ≪≫ ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app (P he hker)).symm
   exact ⟨L, hL, ⟨j⟩⟩
 
 variable (R) in
 /-- The object `sheafK` is represented by a complex of `𝒪_{Spec R}`-modules that is strictly
 concentrated in degrees `≥ 0`. -/
 theorem boundedBelow_sheafK :
-    ∃ (L : CochainComplex (Spec R).Modules ℤ) (a : ℤ), L.IsStrictlyGE a ∧
+    ∃ (L : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ) (a : ℤ), L.IsStrictlyGE a ∧
       Nonempty (DerivedCategory.Q.obj L ≅ sheafK (R := R)) := by
-  exact ⟨_, 0, isStrictlyGE_zero_map_single (tilde.functor R) (ModuleCat.of R R),
-    ⟨((tilde.functor R).mapDerivedCategoryFactors.app
+  exact ⟨_, 0, isStrictlyGE_zero_map_single (AlgebraicGeometry.tilde.functor R) (ModuleCat.of R R),
+    ⟨((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
       ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))).symm⟩⟩
 
 end Objects
@@ -187,7 +189,7 @@ of `R/eR`, condition (1) of Stacks 0DJ8 holds for `φ` but not for
 `L g^* R𝓗om(E, K) ⟶ R𝓗om(L g^* E, K')`. -/
 theorem not_pointwiseBaseChangeSheafHomOfPseudoCoherent_of_sq_eq_zero {S : CommRingCat.{u}}
     [Nontrivial S] (π : R ⟶ S) (hπ : π.hom e = 0) :
-    ¬ (∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+    ¬ (∀ {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
       IsPullback g' f' f g →
       ∀ (w : g' ≫ f = f' ≫ g) (E K : DerivedCategory X.Modules)
         (K' : DerivedCategory X'.Modules)
@@ -204,16 +206,16 @@ theorem not_pointwiseBaseChangeSheafHomOfPseudoCoherent_of_sq_eq_zero {S : CommR
             (op ((derivedPullback g'.toLRSHom.toShHom).obj E))).obj K')
           (baseChangeSheafHomComparison g'.toLRSHom.toShHom E K K' φ)) := by
   intro h
-  let g : Spec S ⟶ Spec R := Spec.map π
+  let g : AlgebraicGeometry.Spec S ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.Spec.map π
   have hpb : IsPullback g (𝟙 _) (𝟙 _) g := IsPullback.of_id_snd
   let Lg := derivedPullback g.toLRSHom.toShHom
   let K' := Lg.obj (sheafK (R := R))
-  have hKq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+  have hKq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
       (sheafK (R := R))).IsQuasicoherent := fun n => isQuasicoherent_homology_tilde R _ n
-  have hK'q : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec S).Modules n).obj
+  have hK'q : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec S).Modules n).obj
       K').IsQuasicoherent := fun n =>
-    ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)
-      ((DerivedCategory.homologyFunctor (Spec S).Modules n).mapIso (pullbackTildeIso π _)).symm
+    ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec S).Modules n).mapIso (pullbackTildeIso π _)).symm
       (isQuasicoherent_homology_tilde S _ n)
   have hH : PointwiseBaseChangeIsIso (𝟙 _) g (𝟙 _) g hpb.w (sheafK (R := R)) K' (𝟙 _) :=
     fun x' n => isIso_baseChangeCohomologyMap_of_isIso hpb.w _ _ (𝟙 _) x' n
@@ -241,18 +243,18 @@ theorem not_pointwiseBaseChangeSheafHomOfPseudoCoherent_of_sq_eq_zero {S : CommR
     have : (T.functor.obj (DerivedCategory.Q.obj
         ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))).IsGE 0 :=
       DerivedCategory.TStructure.t.isGE_of_iso c.symm 0
-    have := (tilde.functor S).isGE_obj_mapDerivedCategory
+    have := (CategoryTheory.Functor.isGE_obj_mapDerivedCategory (AlgebraicGeometry.tilde.functor S)
       (T.functor.obj (DerivedCategory.Q.obj
         ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))) 0
-      inferInstance
+      inferInstance)
     exact DerivedCategory.TStructure.t.isGE_of_iso (pullbackTildeIso π _).symm 0
   have hLE : (Lg.obj (sheafE he hker)).IsLE 0 := by
     have : (T.functor.obj (DerivedCategory.Q.obj (P he hker))).IsLE 0 :=
       T.maps_t_le (DerivedCategory.Q.obj (P he hker)) 0
-    have := Stacks.Homology.isLE_mapDerivedCategory_obj (tilde.functor S)
+    have := Stacks.Homology.isLE_mapDerivedCategory_obj (AlgebraicGeometry.tilde.functor S)
       (T.functor.obj (DerivedCategory.Q.obj (P he hker))) 0
     exact DerivedCategory.TStructure.t.isLE_of_iso (pullbackTildeIso π _).symm 0
-  have hT := Stacks.SheafOfModules.isGE_derivedSheafHom (Spec S).sheaf
+  have hT := Stacks.SheafOfModules.isGE_derivedSheafHom (AlgebraicGeometry.Spec S).sheaf
     (Lg.obj (sheafE he hker)) K' 0 0 hLE hGE
   rw [sub_zero] at hT
   have hTz := DerivedCategory.isZero_of_isGE _ 0 (-1) (by norm_num) (hX := hT)
@@ -260,13 +262,13 @@ theorem not_pointwiseBaseChangeSheafHomOfPseudoCoherent_of_sq_eq_zero {S : CommR
   have hplus : (DerivedCategory.TStructure.t).plus (DerivedCategory.Q.obj
       ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))) :=
     ⟨0, inferInstance⟩
-  let eRHom : ((derivedSheafHom (Spec R).sheaf).obj (op (sheafE he hker))).obj (sheafK (R := R)) ≅
+  let eRHom : ((derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj (op (sheafE he hker))).obj (sheafK (R := R)) ≅
       sheafE he hker :=
     affinePseudoCoherentDerivedSheafHomIso R (DerivedCategory.Q.obj (P he hker))
       (DerivedCategory.Q.obj
         ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))
       (isPseudoCoherent_P he hker) hplus ≪≫
-    (tilde.functor R).mapDerivedCategory.mapIso
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso
       (StacksDraft.DerivedHom.projectiveHomComparison.iso (P he hker)
         ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)) 0 ≪≫
         (resolutionIsoDual he hker).symm)
@@ -275,11 +277,11 @@ theorem not_pointwiseBaseChangeSheafHomOfPseudoCoherent_of_sq_eq_zero {S : CommR
       DerivedCategory.Q.obj (reducedResolution he hker π.hom) :=
     @asIso _ _ _ _ (T.comparison.app (P he hker)) hc
   let eSrc := Lg.mapIso eRHom ≪≫ pullbackTildeIso π _ ≪≫
-    (tilde.functor S).mapDerivedCategory.mapIso cP
-  have h1 : IsZero ((DerivedCategory.homologyFunctor (Spec S).Modules (-1)).obj
-      ((tilde.functor S).mapDerivedCategory.obj
+    (AlgebraicGeometry.tilde.functor S).mapDerivedCategory.mapIso cP
+  have h1 : IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec S).Modules (-1)).obj
+      ((AlgebraicGeometry.tilde.functor S).mapDerivedCategory.obj
         (DerivedCategory.Q.obj (reducedResolution he hker π.hom)))) :=
-    hTz.of_iso ((DerivedCategory.homologyFunctor (Spec S).Modules (-1)).mapIso
+    hTz.of_iso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec S).Modules (-1)).mapIso
       (eSrc.symm ≪≫ @asIso _ _ _ _ _ hiso))
   exact not_isZero_homology_reducedResolution he hker π.hom hπ
     ((isZero_homology_of_isZero_homology_tilde S _ (-1) h1).of_iso
@@ -306,7 +308,7 @@ fails for `L g^* R𝓗om(E, K) ⟶ R𝓗om(L g^* E, K')`, whose source has cohom
 by a counterexample over ℤ/4 with g : Spec ℤ/2 ⟶ Spec ℤ/4, K the structure sheaf and E the \
 periodic resolution of ℤ/2"]
 theorem not_pointwiseBaseChangeSheafHomOfPseudoCoherent :
-    ¬ (∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+    ¬ (∀ {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
       IsPullback g' f' f g →
       ∀ (w : g' ≫ f = f' ≫ g) (E K : DerivedCategory X.Modules)
         (K' : DerivedCategory X'.Modules)
@@ -335,3 +337,4 @@ theorem not_pointwiseBaseChangeSheafHomOfPseudoCoherent :
     (ULift.down_injective (by decide))
 
 end AlgebraicGeometry
+end Stacks

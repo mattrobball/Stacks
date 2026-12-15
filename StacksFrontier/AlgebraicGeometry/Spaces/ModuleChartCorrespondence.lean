@@ -148,16 +148,18 @@ changed.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The chart projections of the direct image of modules -/
@@ -166,7 +168,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 noncomputable abbrev moduleSetSheaf (X : AlgebraicSpaces B S hS)
     (F : Modules.{u, u} B S hS X.obj X.property) :
     Sheaf (SmallEtale.topology B S hS X.obj) (Type u) :=
-  Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F
+  CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F
 
 /-- The projection of the sections of the direct image over an étale scheme chart `V` of `Y` to
 the sections over an étale scheme chart of `X` above `X ×_Y V`, as a natural transformation of
@@ -180,10 +182,10 @@ exactly what makes it compatible with the transported algebraic operations. -/
 noncomputable def moduleChartProjection (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op) :
     smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V) ⟶
-      sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right :=
+        CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right :=
   Functor.whiskerRight (smallEtaleDirectImageRanIso B S hS f).hom
-      (sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) ≫
+      (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) ≫
     chartProjection B S hS f V j
 
 /-- The chart projection of the direct image is the projection of the limit cone, after the
@@ -276,7 +278,7 @@ private noncomputable def chartMapPullback (U : SmallEtale B S hS X.obj)
     (structureSetSheaf B S hS Y).obj.obj (op V) ⟶
       (structureSetSheaf B S hS X).obj.obj (op U) :=
   (forget CommRingCat.{u}).map
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op)
 
 /-- The chart morphism determined by a chart diagram is the vertical morphism of schemes of that
 diagram: the cartesian form of the diagram is compatible with the cartesian projection. -/
@@ -406,13 +408,13 @@ private theorem moduleChartProjection_app_add (f : X ⟶
         (show F.val.obj j.right from
           (moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X F) y) := by
   have hP : PreservesFiniteProducts (smallEtaleDirectImage B S hS f ⋙
-      sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
-  have hQ : PreservesFiniteProducts (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
+  have hQ : PreservesFiniteProducts (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
       j.right) := inferInstance
-  refine Eq.trans (@moduleAddObj_naturality _ _ _ _
+  refine Eq.trans (@CategoryTheory.Sheaf.moduleAddObj_naturality _ _ _ _
     (structureRingSheaf B S hS X) F _ hP _ hQ
     (moduleChartProjection B S hS f V j) x y) ?_
-  exact sectionsFunctor_map_moduleAddHom (structureRingSheaf B S hS X) F j.right _ _
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom (structureRingSheaf B S hS X) F j.right _ _
 
 /-- A chart projection of the direct image of modules is semilinear over the chartwise pullback
 of regular functions. -/
@@ -430,22 +432,22 @@ private theorem moduleChartProjection_app_smul (f : X ⟶
         (show F.val.obj j.right from
           (moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X F) x) := by
   have hP : PreservesFiniteProducts (smallEtaleDirectImage B S hS f ⋙
-      sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
-  have hQ : PreservesFiniteProducts (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
+  have hQ : PreservesFiniteProducts (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
       j.right) := inferInstance
   have hR : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget RingCat.{u}) := inferInstance
   have hA : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget AddCommGrpCat.{u}) := inferInstance
-  refine Eq.trans (@moduleSMulObj_naturality _ _ _ hR hA
+  refine Eq.trans (@CategoryTheory.Sheaf.moduleSMulObj_naturality _ _ _ hR hA
     (structureRingSheaf B S hS X) F _ hP _ hQ
     (moduleChartProjection B S hS f V j)
     (show ((smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
+        CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
       (structureSetSheaf B S hS X)) from
       ((structureSharp B S hS f).hom.app (op V)).hom r) x) ?_
   rw [moduleChartProjection_app_structureSharp]
-  exact sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS X) F j.right _ _
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS X) F j.right _ _
 
 /-- **The canonical map of sections into the direct image is additive.**  The addition on the
 sections of the direct image over an étale scheme chart `V` of `Y` is the one transported along
@@ -481,9 +483,9 @@ theorem modulePushforwardCounitApp_map (f : X ⟶ Y) {F F' : Modules.{u, u} B S 
     modulePushforwardCounitApp B S hS f F' d
         (((modulePushforward B S hS f).map a).val.app (op d.V) x) =
       a.val.app (op d.U) (modulePushforwardCounitApp B S hS f F d x) :=
-  Functor.natTrans_app_map_apply
+  CategoryTheory.Functor.natTrans_app_map_apply
     (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d))
-    ((Sheaf.moduleSheafFunctor
+    ((CategoryTheory.Sheaf.moduleSheafFunctor
       (structureRingSheaf B S hS X)).map a) x
 
 /-- **Stacks 03LU, the counit of the chartwise universal property.**  The canonical linear map
@@ -665,7 +667,7 @@ theorem modulePushforwardHomFMap_toFMap (f : X ⟶ Y) (F : Modules.{u, u} B S hS
     ModuleFMap.toFMap B S hS (modulePushforwardHomFMap B S hS f F G a) =
       (fmapDirectImageEquiv B S hS f (moduleSetSheaf B S hS X F)
           (moduleSetSheaf B S hS Y G)).symm
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a) := by
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a) := by
   refine FMap.ext B S hS (funext fun d ↦ funext fun s ↦ ?_)
   exact modulePushforwardCounitApp_eq B S hS f F d (a.val.app (op d.V) s)
 
@@ -676,7 +678,7 @@ theorem moduleFMapSetHom_modulePushforwardHomFMap (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
     (a : G ⟶ (modulePushforward B S hS f).obj F) :
     moduleFMapSetHom B S hS f F G (modulePushforwardHomFMap B S hS f F G a) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a := by
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a := by
   refine Eq.trans (congrArg (fun ξ : FMap B S hS X.obj Y.obj f.hom
       (moduleSetSheaf B S hS X F).obj (moduleSetSheaf B S hS Y G).obj ↦
     fmapDirectImageEquiv B S hS f (moduleSetSheaf B S hS X F)
@@ -741,3 +743,4 @@ noncomputable def pushforwardModulesPresentation (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

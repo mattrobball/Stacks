@@ -97,7 +97,7 @@ end Stacks.Cohomology.DerivedPushforwardComposition
 
 namespace Stacks.Cohomology.DerivedPushforwardCompositionOfToposHom
 
-open AlgebraicGeometry AlgebraicGeometry.RingedToposHom
+open _root_.AlgebraicGeometry AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
@@ -107,8 +107,8 @@ universe v u w v' u' w' v'' u'' w''
 attribute [local instance] HasDerivedCategory.standard
   DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -122,7 +122,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] [HasSheafify Z.J (Type w'')]
   [IsGrothendieckAbelian.{w} X.Modules] [IsGrothendieckAbelian.{w'} Y.Modules]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 /-- **The units of derived direct images along a composite are compatible with the conjugate
 composition map.** Let `χ : X ⟶ Z` be a morphism of ringed topoi with an isomorphism
@@ -131,7 +131,7 @@ isomorphism of pullbacks (`hσ`). Then the composition isomorphism `f_* ⋙ g_* 
 images on homotopy categories, followed by the unit of `Rg_*` at `f_*K` and by `Rg_*` of the unit
 of `Rf_*` at `K`, and then by the map `Rf_* ⋙ Rg_* ⟶ Rχ_*` conjugate to the inverse of
 `Lg^* ⋙ Lf^* ≅ L(g ∘ f)^* ≅ Lχ^*`, is the unit of `Rχ_*` at `K`. -/
-theorem compUnit_comp_conjugateEquiv_app (χ : RingedToposHom X Z)
+theorem compUnit_comp_conjugateEquiv_app (χ : AlgebraicGeometry.RingedToposHom X Z)
     (τ : (g.comp f).pushforwardModules ≅ χ.pushforwardModules)
     (σ : (g.comp f).toModulesHom.pullbackModules ≅ χ.toModulesHom.pullbackModules)
     (hσ : σ = (pullbackAdjPushforwardModules (g.comp f)).leftAdjointUniq

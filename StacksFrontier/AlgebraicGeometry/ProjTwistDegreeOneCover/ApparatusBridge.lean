@@ -74,10 +74,10 @@ public theorem twistSheafOfModules_eq_tensorSheaf
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮))) (n : ℤ) :
-    twistSheafOfModules 𝒮 F n =
+    ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F n =
       ((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf,
-          (AlgebraicGeometry.Proj 𝒮).toRingedSpace.IsSheaf⟩).obj F).obj (twistingSheaf 𝒮 n) :=
+          (AlgebraicGeometry.Proj 𝒮).toRingedSpace.IsSheaf⟩).obj F).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) :=
   rfl
 
 variable {M : Type u} [AddCommGroup M] [Module S M] {τ : Type t} [SetLike τ M]
@@ -92,9 +92,9 @@ equal, differently-spelled type, so this carries every compatibility `moduleTwis
 carries. -/
 @[ega "II 2.5.15" "more general", ega "II 3.2.8" "special case"]
 public def apparatusBridge (hcover : DegreeOneCover 𝒮) (n : ℤ) :
-    associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n) ≅
-      twistSheafOfModules 𝒮 (associatedModuleSheaf 𝒮 𝒨) n :=
-  (twistSheafOfModules_eq_tensorSheaf 𝒮 (associatedModuleSheaf 𝒮 𝒨) n) ▸
+    ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n) ≅
+      ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) n :=
+  (twistSheafOfModules_eq_tensorSheaf 𝒮 (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) n) ▸
     (moduleTwistIso 𝒮 𝒨 hcover n).symm
 
 end Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover

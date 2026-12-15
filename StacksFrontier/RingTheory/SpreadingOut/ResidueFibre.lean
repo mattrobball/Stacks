@@ -34,10 +34,11 @@ submodule `(𝔪_λ B λ) • ⊤` of the `B λ`-module `N λ`.
 @[expose] public section
 
 
+namespace Stacks
 universe u
 
-open CategoryTheory Limits IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 namespace SpreadingOut
 
@@ -246,3 +247,4 @@ public theorem mem_smul_top_of_leg_mem_smul_top
         ((Stacks.SpreadingOut.QuotientSystem.funN φ ρ (maximalIdeal R) mod hsmul).map f))).symm)
 
 end SpreadingOut
+end Stacks

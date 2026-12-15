@@ -53,22 +53,22 @@ theorem subsingleton_H_inverseImage_of_indEtale {A B : Type u} [CommRing A] [Com
   obtain ⟨α, _, _, hne, F, _⟩ := IsFiltered.exists_directed J
   let a₀ : α := hne.some
   let presU := (pres.reindex F).map (commAlgCatEquivUnder (.of A)).functor
-  let L := specUnderLimitPresentation presU
+  let L := AlgebraicGeometry.specUnderLimitPresentation presU
   let D := L.diag
   let c : Cone D := ⟨_, L.π⟩
-  let f : ∀ i, D.obj i ⟶ Spec (.of A) := fun i => (specUnderStructureMap presU.diag).app i
+  let f : ∀ i, D.obj i ⟶ Spec (.of A) := fun i => (AlgebraicGeometry.specUnderStructureMap presU.diag).app i
   have : ∀ i, Etale (f i) := fun i =>
-    prop_specUnderStructureMap_app (P := @Etale) presU.diag i (by
+    AlgebraicGeometry.prop_specUnderStructureMap_app (P := @Etale) presU.diag i (by
       change (algebraMap A (pres.diag.obj (F.obj i.unop) : Type u)).Etale
       exact RingHom.etale_algebraMap.mpr (hP (F.obj i.unop)))
   have hDf : ∀ {i j : αᵒᵖ} (g : i ⟶ j), D.map g ≫ f j = f i := fun g =>
-    ((specUnderStructureMap presU.diag).naturality g).trans (Category.comp_id _)
-  have : ∀ i, IsAffine (D.obj i) := fun i => isAffine_specUnderDiagram_obj presU.diag i
+    ((AlgebraicGeometry.specUnderStructureMap presU.diag).naturality g).trans (Category.comp_id _)
+  have : ∀ i, IsAffine (D.obj i) := fun i => AlgebraicGeometry.isAffine_specUnderDiagram_obj presU.diag i
   have : ∀ {i j : αᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g) := fun _ => inferInstance
   let G₀ := (etaleAbelianInverseImage.{u, 0} (f (op a₀))).obj G
   refine Stacks.CohomologyVanishing.subsingleton_ext_of_iso_target
     ((etaleAbelianInverseImageCompIso'.{u, 0} (c.π.app (op a₀)) (f (op a₀)) _
-      (specUnderLimitPresentation_π_comp_structureMap presU (op a₀)).symm).app G).symm q ?_
+      (AlgebraicGeometry.specUnderLimitPresentation_π_comp_structureMap presU (op a₀)).symm).app G).symm q ?_
   suffices h : ∀ z : Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0} (c.π.app (op a₀))).obj G₀)
       q, z = 0 from ⟨fun x y => (h x).trans (h y).symm⟩
   intro z

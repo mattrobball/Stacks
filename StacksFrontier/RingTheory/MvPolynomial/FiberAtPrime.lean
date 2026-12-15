@@ -29,6 +29,7 @@ a prime, namely at the preimage of the maximal ideal of `F`.
 
 @[expose] public section
 
+namespace Stacks
 open MvPolynomial
 
 namespace MvPolynomial
@@ -298,3 +299,4 @@ theorem isLocalization :
 end FiberAtPrime
 
 end MvPolynomial
+end Stacks

@@ -95,15 +95,17 @@ in **Stacks 06UE**.
 * [Stacks Project, Tag 06UF](https://stacks.math.columbia.edu/tag/06UF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A representable 1-morphism locally quasi-finite in the sense of Section 04XB is locally
 quasi-finite in the sense of Stacks 06PU.** The quasi-DM conjunct is automatic for a 1-morphism
@@ -191,7 +193,7 @@ theorem isQuasiDM_and_transfersLocalQuasiFiniteness_of_isLocallyQuasiFinite
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS f g).snd :=
     isLocallyQuasiFinite_baseChange B S hS f g
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS f g).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g))
       hf
   exact isLocallyQuasiFinite_comp B S hS h
@@ -255,3 +257,4 @@ theorem isQuasiDM_of_locallyQuasiFiniteCoverOnSomeFlatSpaceBaseChange (f : 𝒳 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

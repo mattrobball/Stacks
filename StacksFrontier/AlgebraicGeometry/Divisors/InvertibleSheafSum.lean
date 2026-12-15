@@ -150,8 +150,8 @@ theorem canonicalSectionTensor_restrict (U : X.Opens) :
   exact congrArg₂ (fun x y => toTensorSheafSection X.toRingedSpace
       (invertibleSheaf' D) (invertibleSheaf' D') (op U)
       (x ⊗ₜ[X.presheaf.obj (op U)] y))
-    (Scheme.Modules.map_eval_top (divisorSheaf D) (canonicalSection' D) U)
-    (Scheme.Modules.map_eval_top (divisorSheaf D') (canonicalSection' D') U)
+    (AlgebraicGeometry.Scheme.Modules.map_eval_top (divisorSheaf D) (canonicalSection' D) U)
+    (AlgebraicGeometry.Scheme.Modules.map_eval_top (divisorSheaf D') (canonicalSection' D') U)
 
 /-! ### The zero scheme of the distinguished section -/
 
@@ -234,7 +234,7 @@ theorem zeroScheme_canonicalSectionTensor
     zeroScheme X (sumSheaf D D') (canonicalSectionTensor D D') = D * D' := by
   classical
   choose U hU hxU a b ha hb hgen hgen' using
-    exists_affineOpen_ideal_eq_span_pair D D' ‹_› ‹_›
+    AlgebraicGeometry.exists_affineOpen_ideal_eq_span_pair D D' ‹_› ‹_›
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top (fun x : X => ⟨U x, hU x⟩)
     (eq_top_iff.2 fun z _ => TopologicalSpace.Opens.mem_iSup.2 ⟨z, hxU z⟩) fun x => ?_
   obtain ⟨c, hc⟩ := exists_dualBasisOne_idealSheafSection D ⟨U x, hU x⟩ (hgen x) (ha x)
@@ -256,10 +256,10 @@ theorem zeroScheme_sectionsOfTop_canonicalSectionTensor
 /-- **`1_D ⊗ 1_{D'}` is a nonzerodivisor section.** -/
 theorem isRegularSection_canonicalSectionTensor
     [IsEffectiveCartierDivisor D] [IsEffectiveCartierDivisor D'] :
-    IsRegularSection X.sheaf.obj X.ringCatSheaf.property
+    AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property
       (sectionsOfTop (sumSheaf D D') (canonicalSectionTensor D D')) :=
-  have : IsEffectiveCartierDivisor (D * D') := isEffectiveCartierDivisor_mul D D' ‹_› ‹_›
-  (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X (sumSheaf D D') _).1
+  have : IsEffectiveCartierDivisor (D * D') := AlgebraicGeometry.isEffectiveCartierDivisor_mul D D' ‹_› ‹_›
+  (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X (sumSheaf D D') _).1
     (isEffectiveCartierDivisor_of_eq (zeroScheme_sectionsOfTop_canonicalSectionTensor D D'))
 
 /-! ### The identification -/
@@ -269,14 +269,14 @@ A nonzerodivisor section `s` of an invertible module `M` with zero scheme `E` an
 the whole space gives a unique isomorphism `𝒪_X(E) ≅ M` carrying `1_E` to `x`. -/
 private theorem existsUnique_invertibleSheafIso_of_eq {M : X.Modules}
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
-    (s : M.sections) (hs : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s)
+    (s : M.sections) (hs : AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property s)
     {E : X.IdealSheafData} {x : Γ(M, (⊤ : X.Opens))}
     (hE : zeroScheme X M (s.eval (op ⊤)) = E) (hx : s.eval (op ⊤) = x) :
     ∃! e : invertibleSheaf' E ≅ M,
       Scheme.Modules.Hom.app e.hom ⊤ ((canonicalSection' E).val (op ⊤)) = x := by
   cases hE
   cases hx
-  exact existsUnique_invertibleSheafIso_zeroScheme X M s hs
+  exact AlgebraicGeometry.existsUnique_invertibleSheafIso_zeroScheme X M s hs
 
 /-- Applying the inverse of an isomorphism of sheaves of modules to sections undoes applying the
 isomorphism. -/

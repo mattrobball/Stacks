@@ -85,14 +85,14 @@ theorem length_stalk_quotient_sup_eq_three_and_intersectionMultiplicity_eq_two
     {X : Scheme.{0}} [IsLocallyNoetherian X] (V W : X.IdealSheafData) (p : X)
     (e : AdicCompletion (maximalIdeal (X.presheaf.stalk p)) (X.presheaf.stalk p) ≃+*
       MvPowerSeries (Fin 4) ℂ)
-    (hV : ((IdealSheafData.stalk V p).map (algebraMap (X.presheaf.stalk p)
+    (hV : ((AlgebraicGeometry.IdealSheafData.stalk V p).map (algebraMap (X.presheaf.stalk p)
       (AdicCompletion (maximalIdeal (X.presheaf.stalk p)) (X.presheaf.stalk p)))).map e =
         unionOfPlanes)
-    (hW : ((IdealSheafData.stalk W p).map (algebraMap (X.presheaf.stalk p)
+    (hW : ((AlgebraicGeometry.IdealSheafData.stalk W p).map (algebraMap (X.presheaf.stalk p)
       (AdicCompletion (maximalIdeal (X.presheaf.stalk p)) (X.presheaf.stalk p)))).map e =
         diagonalPlane) :
     Module.length (X.presheaf.stalk p)
-        ((X.presheaf.stalk p) ⧸ IdealSheafData.stalk (V ⊔ W) p) = 3 ∧
+        ((X.presheaf.stalk p) ⧸ AlgebraicGeometry.IdealSheafData.stalk (V ⊔ W) p) = 3 ∧
       Stacks.Intersection.intersectionMultiplicity V W p = 2 := by
   set R := X.presheaf.stalk p
   let φ : R →+* MvPowerSeries (Fin 4) ℂ :=
@@ -108,12 +108,12 @@ theorem length_stalk_quotient_sup_eq_three_and_intersectionMultiplicity_eq_two
   have hcoe : ∀ J : Ideal (AdicCompletion (maximalIdeal R) R),
       J.map e = J.map (e : AdicCompletion (maximalIdeal R) R →+* MvPowerSeries (Fin 4) ℂ) :=
     fun J => rfl
-  have hV' : (IdealSheafData.stalk V p).map φ = unionOfPlanes := by
+  have hV' : (AlgebraicGeometry.IdealSheafData.stalk V p).map φ = unionOfPlanes := by
     rw [← hV, hcoe, Ideal.map_map]
-  have hW' : (IdealSheafData.stalk W p).map φ = diagonalPlane := by
+  have hW' : (AlgebraicGeometry.IdealSheafData.stalk W p).map φ = diagonalPlane := by
     rw [← hW, hcoe, Ideal.map_map]
   refine ⟨?_, ?_⟩
-  · rw [← Ideal.length_quotient_map_of_flat φ hflat hm, IdealSheafData.stalk_sup, Ideal.map_sup,
+  · rw [← Ideal.length_quotient_map_of_flat φ hflat hm, AlgebraicGeometry.IdealSheafData.stalk_sup, Ideal.map_sup,
       hV', hW']
     exact length_quotient_sup_eq_three
   · rw [Stacks.Intersection.intersectionMultiplicity_eq,

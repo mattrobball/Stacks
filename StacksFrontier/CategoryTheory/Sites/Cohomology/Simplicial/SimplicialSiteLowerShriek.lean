@@ -116,7 +116,7 @@ projection, which is the one in which Stacks 09D1 takes the sheaf condition on a
 module. -/
 theorem simplicialSituation_topology (B : AlgebraicGeometry.RingedSite.{u, u, w}) :
     (simplicialSituation B).topology =
-      (CategoryTheory.Prod.snd SimplexCategory B.C).inheritedTopology B.J :=
+      (CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory B.C) B.J) :=
   rfl
 
 /-- **A simplicial module is an abelian sheaf on the simplicial site.** The underlying abelian

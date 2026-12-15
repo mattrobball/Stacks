@@ -64,27 +64,27 @@ and `c` the identity (see `AlgebraicGeometry.RingedSpaceThickening.DeformationSo
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpaceThickening
 
 /-- The inclusion of an ideal sheaf is a monomorphism, being a kernel inclusion. -/
-private theorem mono_idealSheafι {W W' : RingedSpace.{u, u}} (j : W ⟶ W') :
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.mono_idealSheafι {W W' : RingedSpace.{u, u}} (j : W ⟶ W') :
     Mono (Stacks.ClosedImmersion.idealSheafι j) :=
   inferInstanceAs (Mono (kernel.ι _))
 
 namespace MorphismOfThickenings
 
-variable (D : MorphismOfThickenings.{u})
+variable (D : Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.{u})
 
 /-- **The canonical ideal map of Stacks 08KZ is the ideal sheaf map of the square.** Both are
 the factorisation through the ideal of `i` of the composite `(f')^* 𝒥 ⟶ (f')^* 𝒪_{S'} ⟶ 𝒪_{X'}`;
 the inclusion of the ideal is a monomorphism. -/
-theorem idealMap_eq_idealSheafMap :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.idealMap_eq_idealSheafMap :
     D.idealMap.val = Stacks.ClosedImmersion.idealSheafMap D.comm := by
-  have := mono_idealSheafι D.i
+  have := Stacks.AlgebraicGeometry.RingedSpaceThickening.mono_idealSheafι D.i
   rw [← cancel_mono (Stacks.ClosedImmersion.idealSheafι D.i),
     Stacks.ClosedImmersion.idealSheafMap_comp_ι]
   exact D.idealMap.property
@@ -97,8 +97,8 @@ identifications of `i^* (f')^* 𝒥` with `f^* t^* 𝒥` used by **Stacks 08KZ**
 Both sides agree after the epimorphism `(f')^* 𝒥 ⟶ i_* f^* t^* 𝒥` of **Stacks 08KZ**: there the
 left-hand side is the canonical ideal map followed by the quotient map, which by naturality of the
 unit of `i^* ⊣ i_*` is the unit followed by `i_* i^*` of the ideal map. -/
-theorem firstOrderIdealMap_comp_unit (hi : IsFirstOrderThickening D.i)
-    (ht : IsFirstOrderThickening D.t) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.firstOrderIdealMap_comp_unit (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.i)
+    (ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.t) :
     (D.firstOrderIdealMap hi ht).val ≫
         (modulePullbackPushforwardAdjunction D.i).unit.app D.idealI =
       (modulePushforward D.i).map
@@ -107,22 +107,22 @@ theorem firstOrderIdealMap_comp_unit (hi : IsFirstOrderThickening D.i)
           Stacks.ClosedImmersion.conormalSheafMap D.comm) := by
   have : Epi (D.firstOrderSurjection hi ht) := D.firstOrderSurjection_epi hi ht
   rw [← cancel_epi (D.firstOrderSurjection hi ht), ← Category.assoc,
-    (D.firstOrderIdealMap hi ht).property.1, idealMap_eq_idealSheafMap,
+    (D.firstOrderIdealMap hi ht).property.1, Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.idealMap_eq_idealSheafMap,
     ← (modulePullbackPushforwardAdjunction D.i).unit_naturality]
-  simp only [firstOrderSurjection, Stacks.ClosedImmersion.conormalSheafMap,
+  simp only [Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.firstOrderSurjection, Stacks.ClosedImmersion.conormalSheafMap,
     Category.assoc, ← Functor.map_comp, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc]
 
 /-- **An invertible conormal map makes the first-order ideal map invertible.** By
 `firstOrderIdealMap_comp_unit`, the first-order ideal map followed by the quotient map, which is
 invertible for a first order thickening, is the pushforward of an invertible map. -/
-theorem isIso_firstOrderIdealMap_of_isIso (hi : IsFirstOrderThickening D.i)
-    (ht : IsFirstOrderThickening D.t)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.isIso_firstOrderIdealMap_of_isIso (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.i)
+    (ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.t)
     [IsIso (Stacks.ClosedImmersion.conormalSheafMap D.comm)] :
     IsIso (D.firstOrderIdealMap hi ht).val := by
-  have := isIso_unit_app_idealSheaf D.i hi
+  have := Stacks.AlgebraicGeometry.RingedSpaceThickening.isIso_unit_app_idealSheaf D.i hi
   have h : IsIso ((D.firstOrderIdealMap hi ht).val ≫
       (modulePullbackPushforwardAdjunction D.i).unit.app D.idealI) := by
-    rw [firstOrderIdealMap_comp_unit]
+    rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.firstOrderIdealMap_comp_unit]
     infer_instance
   exact IsIso.of_isIso_comp_right _
     ((modulePullbackPushforwardAdjunction D.i).unit.app D.idealI)
@@ -131,19 +131,19 @@ theorem isIso_firstOrderIdealMap_of_isIso (hi : IsFirstOrderThickening D.i)
 By `firstOrderIdealMap_comp_unit`, the pushforward along `i` of the conormal map, precomposed with
 an isomorphism, is a composite of isomorphisms; the pushforward along a thickening is fully
 faithful, so it reflects isomorphisms. -/
-theorem isIso_conormalSheafMap_of_isIso (hi : IsFirstOrderThickening D.i)
-    (ht : IsFirstOrderThickening D.t) [IsIso (D.firstOrderIdealMap hi ht).val] :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.isIso_conormalSheafMap_of_isIso (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.i)
+    (ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.t) [IsIso (D.firstOrderIdealMap hi ht).val] :
     IsIso (Stacks.ClosedImmersion.conormalSheafMap D.comm) := by
-  have := isIso_unit_app_idealSheaf D.i hi
+  have := Stacks.AlgebraicGeometry.RingedSpaceThickening.isIso_unit_app_idealSheaf D.i hi
   have : (modulePushforward D.i).Full :=
-    (closedQuotientOfIsThickening D.i hi.1).full_modulePushforward
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.closedQuotientOfIsThickening D.i hi.1).full_modulePushforward
   have : (modulePushforward D.i).Faithful :=
-    (closedQuotientOfIsThickening D.i hi.1).faithful_modulePushforward
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.closedQuotientOfIsThickening D.i hi.1).faithful_modulePushforward
   have : IsIso ((modulePushforward D.i).map
       ((D.reducedPullbackComparison.inv ≫
         (Stacks.ClosedImmersion.pullbackCompIso D.comm D.idealJ).inv) ≫
         Stacks.ClosedImmersion.conormalSheafMap D.comm)) := by
-    rw [← firstOrderIdealMap_comp_unit D hi ht]
+    rw [← Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.firstOrderIdealMap_comp_unit D hi ht]
     infer_instance
   have : IsIso ((D.reducedPullbackComparison.inv ≫
         (Stacks.ClosedImmersion.pullbackCompIso D.comm D.idealJ).inv) ≫
@@ -158,14 +158,14 @@ end MorphismOfThickenings
 
 section OfIsIso
 
-variable {X S S' : RingedSpace.{u, u}} {t : S ⟶ S'} (ht : IsFirstOrderThickening t) {f : X ⟶ S}
-  {G : SheafOfModules.{u} (structureSheafRing X)}
+variable {X S S' : RingedSpace.{u, u}} {t : S ⟶ S'} (ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening t) {f : X ⟶ S}
+  {G : SheafOfModules.{u} (Stacks.structureSheafRing X)}
   {c : (modulePullback f).obj
-    ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
+    ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
 
 /-- The morphism of thickenings of a first order thickening `i : X ⟶ X'` over `t`. -/
-abbrev thickeningSquare {X' : RingedSpace.{u, u}} (i : X ⟶ X') (f' : X' ⟶ S')
-    (hi : IsFirstOrderThickening i) (comm : i ≫ f' = f ≫ t) : MorphismOfThickenings.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare {X' : RingedSpace.{u, u}} (i : X ⟶ X') (f' : X' ⟶ S')
+    (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening i) (comm : i ≫ f' = f ≫ t) : Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.{u} :=
   { X := X, X' := X', S := S, S' := S', i := i, t := t, f := f, f' := f',
     i_isThickening := hi.1, t_isThickening := ht.1, comm := comm }
 
@@ -174,16 +174,16 @@ of the deformation problem of Stacks 08U7, for every invertible prescribed map `
 of the thickening is identified with `𝒢` by the inverse of the first-order ideal map followed by
 the pushforward of `c`, and the compatibility equation of Stacks 08U7 then holds by
 construction. -/
-noncomputable def DeformationSolution.ofIsIso {X' : RingedSpace.{u, u}} (i : X ⟶ X')
-    (f' : X' ⟶ S') (hi : IsFirstOrderThickening i) (comm : i ≫ f' = f ≫ t)
-    [hD : IsIso ((thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).val] [IsIso c] :
-    DeformationSolution t ht f G c where
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.ofIsIso {X' : RingedSpace.{u, u}} (i : X ⟶ X')
+    (f' : X' ⟶ S') (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening i) (comm : i ≫ f' = f ≫ t)
+    [hD : IsIso ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).val] [IsIso c] :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c where
   X' := X'
   i := i
   f' := f'
   i_firstOrder := hi
   comm := comm
-  kernelIso := (asIso ((thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).val).symm ≪≫
+  kernelIso := (asIso ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).val).symm ≪≫
     (modulePushforward i).mapIso (asIso c)
   compatibility := by
     intro D
@@ -197,8 +197,8 @@ section Hom
 
 /-- Transposing along the composite adjunction `(a ≫ b)^* ⊣ a_* ⋙ b_*` a map precomposed with the
 comparison `b^* ⋙ a^* ≅ (a ≫ b)^*` is transposing along the adjunction of the composite. -/
-theorem homEquiv_compUniq_inv {X Y Z : RingedSpace.{u, u}} (a : X ⟶ Y) (b : Y ⟶ Z)
-    (N : SheafOfModules.{u} (structureSheafRing Z)) (Mx : SheafOfModules.{u} (structureSheafRing X))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_compUniq_inv {X Y Z : RingedSpace.{u, u}} (a : X ⟶ Y) (b : Y ⟶ Z)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Z)) (Mx : SheafOfModules.{u} (Stacks.structureSheafRing X))
     (φ : (modulePullback (a ≫ b)).obj N ⟶ Mx) :
     ((modulePullbackPushforwardAdjunction b).comp (modulePullbackPushforwardAdjunction a)).homEquiv
         _ _ ((modulePullbackCompUniq a b).inv.app N ≫ φ) =
@@ -217,8 +217,8 @@ theorem homEquiv_compUniq_inv {X Y Z : RingedSpace.{u, u}} (a : X ⟶ Y) (b : Y 
 
 /-- Transposition along the pullback-pushforward adjunction is compatible with transport along an
 equality of morphisms of ringed spaces. -/
-theorem homEquiv_eqToHom_comp {X Y : RingedSpace.{u, u}} {p q : X ⟶ Y} (e : p = q)
-    (N : SheafOfModules.{u} (structureSheafRing Y)) (Mx : SheafOfModules.{u} (structureSheafRing X))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_eqToHom_comp {X Y : RingedSpace.{u, u}} {p q : X ⟶ Y} (e : p = q)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Y)) (Mx : SheafOfModules.{u} (Stacks.structureSheafRing X))
     (ψ : (modulePullback q).obj N ⟶ Mx) :
     (modulePullbackPushforwardAdjunction p).homEquiv _ _
         (eqToHom (congrArg (fun g => (modulePullback g).obj N) e) ≫ ψ) =
@@ -227,19 +227,19 @@ theorem homEquiv_eqToHom_comp {X Y : RingedSpace.{u, u}} {p q : X ⟶ Y} (e : p 
   subst e
   simp
 
-variable {X S S' : RingedSpace.{u, u}} {t : S ⟶ S'} {ht : IsFirstOrderThickening t} {f : X ⟶ S}
-  {G : SheafOfModules.{u} (structureSheafRing X)}
+variable {X S S' : RingedSpace.{u, u}} {t : S ⟶ S'} {ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening t} {f : X ⟶ S}
+  {G : SheafOfModules.{u} (Stacks.structureSheafRing X)}
   {c : (modulePullback f).obj
-    ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
+    ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
 
 namespace DeformationSolution
 
 /-- The map `𝒥 ⟶ (f ≫ t)_* 𝒢` attached to the prescribed map `c`. -/
-noncomputable def baseIdealMap (t : S ⟶ S') (f : X ⟶ S)
-    (G : SheafOfModules.{u} (structureSheafRing X))
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.baseIdealMap (t : S ⟶ S') (f : X ⟶ S)
+    (G : SheafOfModules.{u} (Stacks.structureSheafRing X))
     (c : (modulePullback f).obj
-      ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G) :
-    AlgebraicGeometry.SheafOfModules.idealSheaf t ⟶ (modulePushforward (f ≫ t)).obj G :=
+      ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G) :
+    Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t ⟶ (modulePushforward (f ≫ t)).obj G :=
   (modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv _ _
     ((modulePullbackCompUniq f t).hom.app _ ≫ c)
 
@@ -247,18 +247,18 @@ end DeformationSolution
 
 /-- **The reduction map of Stacks 08KZ followed by `i_* c`, read on the base**: its transpose along
 `f'` is the transpose `𝒥 ⟶ (f ≫ t)_* 𝒢` of `c`, so it depends only on `f`, `t` and `c`. -/
-theorem MorphismOfThickenings.homEquiv_firstOrderSurjection (D : MorphismOfThickenings.{u})
-    (hi : IsFirstOrderThickening D.i) (ht : IsFirstOrderThickening D.t)
-    {G : SheafOfModules.{u} (structureSheafRing D.X)}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.homEquiv_firstOrderSurjection (D : Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.{u})
+    (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.i) (ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.t)
+    {G : SheafOfModules.{u} (Stacks.structureSheafRing D.X)}
     (c : (modulePullback D.f).obj ((modulePullback D.t).obj D.idealJ) ⟶ G) :
     (modulePullbackPushforwardAdjunction D.f').homEquiv _ _
         (D.firstOrderSurjection hi ht ≫ (modulePushforward D.i).map c) =
-      DeformationSolution.baseIdealMap D.t D.f G c ≫
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.baseIdealMap D.t D.f G c ≫
         eqToHom (congrArg (fun g => (modulePushforward g).obj G) D.comm.symm) := by
   have h : D.firstOrderSurjection hi ht ≫ (modulePushforward D.i).map c =
       (modulePullbackPushforwardAdjunction D.i).homEquiv _ _
         (D.reducedPullbackComparison.hom ≫ c) := by
-    rw [Adjunction.homEquiv_unit, Functor.map_comp, MorphismOfThickenings.firstOrderSurjection,
+    rw [Adjunction.homEquiv_unit, Functor.map_comp, Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.firstOrderSurjection,
       Category.assoc]
   have hcomp : ∀ y : (modulePullback D.i).obj ((modulePullback D.f').obj D.idealJ) ⟶ G,
       (modulePullbackPushforwardAdjunction D.f').homEquiv _ _
@@ -272,22 +272,22 @@ theorem MorphismOfThickenings.homEquiv_firstOrderSurjection (D : MorphismOfThick
       (modulePullbackCompUniq D.i D.f').inv.app D.idealJ ≫
         (eqToHom (congrArg (fun h : D.X ⟶ D.S' => (modulePullback h).obj D.idealJ) D.comm) ≫
           (modulePullbackCompUniq D.f D.t).hom.app D.idealJ ≫ c) := by
-    simp only [MorphismOfThickenings.reducedPullbackComparison, Iso.trans_hom, Iso.symm_hom,
+    simp only [Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.reducedPullbackComparison, Iso.trans_hom, Iso.symm_hom,
       Iso.app_hom, eqToIso.hom, Category.assoc]
-  rw [h, hcomp, hr, homEquiv_compUniq_inv]
-  exact homEquiv_eqToHom_comp D.comm _ _ _
+  rw [h, hcomp, hr, Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_compUniq_inv]
+  exact Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_eqToHom_comp D.comm _ _ _
 
 /-- If `x` after the reduction map of Stacks 08KZ and `i_* c` is `(f')^♯` restricted to the
 pulled-back ideal, then read on the base that restriction is the map attached to `c` followed by
 `f'_* x`. -/
-private theorem idealSheafι_comp_structureSheafModuleHom_of_ambient (D : MorphismOfThickenings.{u})
-    (hi : IsFirstOrderThickening D.i) (ht : IsFirstOrderThickening D.t)
-    {G : SheafOfModules.{u} (structureSheafRing D.X)}
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealSheafι_comp_structureSheafModuleHom_of_ambient (D : Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.{u})
+    (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.i) (ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening D.t)
+    {G : SheafOfModules.{u} (Stacks.structureSheafRing D.X)}
     (c : (modulePullback D.f).obj ((modulePullback D.t).obj D.idealJ) ⟶ G)
-    (x : (modulePushforward D.i).obj G ⟶ SheafOfModules.unit (structureSheafRing D.X'))
+    (x : (modulePushforward D.i).obj G ⟶ SheafOfModules.unit (Stacks.structureSheafRing D.X'))
     (h : D.firstOrderSurjection hi ht ≫ (modulePushforward D.i).map c ≫ x = D.ambientIdealMap) :
     Stacks.ClosedImmersion.idealSheafι D.t ≫ structureSheafModuleHom D.f' =
-      DeformationSolution.baseIdealMap D.t D.f G c ≫
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.baseIdealMap D.t D.f G c ≫
         eqToHom (congrArg (fun g => (modulePushforward g).obj G) D.comm.symm) ≫
           (modulePushforward D.f').map x := by
   have e := congrArg ((modulePullbackPushforwardAdjunction D.f').homEquiv _ _) h
@@ -299,13 +299,13 @@ private theorem idealSheafι_comp_structureSheafModuleHom_of_ambient (D : Morphi
 namespace DeformationSolution
 
 /-- The morphism of thickenings underlying a solution, as a reducible structure literal. -/
-abbrev square (Q : DeformationSolution t ht f G c) : MorphismOfThickenings.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.square (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c) : Stacks.AlgebraicGeometry.RingedSpaceThickening.MorphismOfThickenings.{u} :=
   { X := X, X' := Q.X', S := S, S' := S', i := Q.i, t := t, f := f, f' := Q.f',
     i_isThickening := Q.i_firstOrder.1, t_isThickening := ht.1, comm := Q.comm }
 
 /-- The ideal inclusion of a solution, after the canonical reduction map of Stacks 08KZ and the
 prescribed map, is the restriction of `(f')^♯` to the pulled-back ideal. -/
-theorem firstOrderSurjection_comp_idealInclusion (Q : DeformationSolution t ht f G c) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.firstOrderSurjection_comp_idealInclusion (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c) :
     Q.square.firstOrderSurjection Q.i_firstOrder ht ≫
         (modulePushforward Q.i).map c ≫ Q.idealInclusion =
       Q.square.ambientIdealMap := by
@@ -327,7 +327,7 @@ theorem firstOrderSurjection_comp_idealInclusion (Q : DeformationSolution t ht f
 
 /-- The transpose along `f'` of the composite of the reduction map of Stacks 08KZ, the
 prescribed map and the ideal inclusion of a solution. -/
-theorem homEquiv_ambientIdealMap (Q : DeformationSolution t ht f G c) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.homEquiv_ambientIdealMap (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c) :
     (modulePullbackPushforwardAdjunction Q.f').homEquiv _ _
         Q.square.ambientIdealMap =
       Stacks.ClosedImmersion.idealSheafι t ≫ structureSheafModuleHom Q.f' :=
@@ -335,12 +335,12 @@ theorem homEquiv_ambientIdealMap (Q : DeformationSolution t ht f G c) :
 
 /-- The transpose along `f'` of a map out of `i_* 𝒢` precomposed with the reduction map of
 Stacks 08KZ and the prescribed map. -/
-theorem homEquiv_firstOrderSurjection_comp (Q : DeformationSolution t ht f G c)
-    {Y : SheafOfModules.{u} (structureSheafRing Q.X')} (x : (modulePushforward Q.i).obj G ⟶ Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.homEquiv_firstOrderSurjection_comp (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c)
+    {Y : SheafOfModules.{u} (Stacks.structureSheafRing Q.X')} (x : (modulePushforward Q.i).obj G ⟶ Y) :
     (modulePullbackPushforwardAdjunction Q.f').homEquiv _ _
         ((Q.square.firstOrderSurjection Q.i_firstOrder ht ≫
           (modulePushforward Q.i).map c) ≫ x) =
-      baseIdealMap t f G c ≫
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.baseIdealMap t f G c ≫
         eqToHom (congrArg (fun g => (modulePushforward g).obj G) Q.comm.symm) ≫
           (modulePushforward Q.f').map x := by
   rw [Adjunction.homEquiv_naturality_right,
@@ -350,22 +350,22 @@ theorem homEquiv_firstOrderSurjection_comp (Q : DeformationSolution t ht f G c)
 /-- **The ideal inclusion of a solution is determined by the prescribed map**: read on the base,
 the restriction of `(f')^♯` to `𝒥` is the map `𝒥 ⟶ (f ≫ t)_* 𝒢` attached to `c` followed by the
 ideal inclusion. -/
-theorem idealSheafι_comp_structureSheafModuleHom (Q : DeformationSolution t ht f G c) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.idealSheafι_comp_structureSheafModuleHom (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c) :
     Stacks.ClosedImmersion.idealSheafι t ≫ structureSheafModuleHom Q.f' =
-      baseIdealMap t f G c ≫
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.baseIdealMap t f G c ≫
         eqToHom (congrArg (fun g => (modulePushforward g).obj G) Q.comm.symm) ≫
           (modulePushforward Q.f').map Q.idealInclusion := by
-  exact idealSheafι_comp_structureSheafModuleHom_of_ambient Q.square Q.i_firstOrder ht c _
+  exact Stacks.AlgebraicGeometry.RingedSpaceThickening.idealSheafι_comp_structureSheafModuleHom_of_ambient Q.square Q.i_firstOrder ht c _
     Q.firstOrderSurjection_comp_idealInclusion
 
 end DeformationSolution
 
 /-- **A morphism of deformed spaces under `X` and over `S'` between two solutions is the identity
 on the prescribed ideal**, as soon as the prescribed map `c` is invertible. -/
-theorem kernel_comm_of_comm [IsIso c] (Q₁ Q₂ : DeformationSolution t ht f G c)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.kernel_comm_of_comm [IsIso c] (Q₁ Q₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c)
     (h : Q₁.X' ⟶ Q₂.X') (th : Q₁.i ≫ h = Q₂.i) (bh : h ≫ Q₂.f' = Q₁.f') :
     Q₂.idealInclusion ≫ structureSheafModuleHom h =
-      (pushforwardIsoOfComp Q₁.i h Q₂.i th).hom.app G ≫
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.pushforwardIsoOfComp Q₁.i h Q₂.i th).hom.app G ≫
         (modulePushforward h).map Q₁.idealInclusion := by
   have hfos := Q₂.square.firstOrderSurjection_epi Q₂.i_firstOrder ht
   refine (cancel_epi (Q₂.square.firstOrderSurjection Q₂.i_firstOrder ht ≫
@@ -386,8 +386,8 @@ theorem kernel_comm_of_comm [IsIso c] (Q₁ Q₂ : DeformationSolution t ht f G 
 /-- **The first-order ideal map of a solution is invertible when the prescribed map is**: by the
 compatibility equation of Stacks 08U7 it is `i_* c` followed by the inverse of the
 identification of the ideal with `𝒢`. -/
-theorem DeformationSolution.isIso_firstOrderIdealMap [IsIso c]
-    (Q : DeformationSolution t ht f G c) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.isIso_firstOrderIdealMap [IsIso c]
+    (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c) :
     IsIso (Q.square.firstOrderIdealMap Q.i_firstOrder ht).val := by
   have hc : (Q.square.firstOrderIdealMap Q.i_firstOrder ht).val ≫ Q.kernelIso.hom =
       (modulePushforward Q.i).map c := Q.compatibility
@@ -399,37 +399,37 @@ theorem DeformationSolution.isIso_firstOrderIdealMap [IsIso c]
 /-- **A morphism of deformed spaces under `X` and over `S'` is a morphism of solutions**, when the
 prescribed map `c` is invertible: its compatibility with the identifications of the two ideals
 with `𝒢` is automatic (`kernel_comm_of_comm`). -/
-noncomputable def SolutionHom.ofComm [IsIso c] {Q₁ Q₂ : DeformationSolution t ht f G c}
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.ofComm [IsIso c] {Q₁ Q₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c}
     (h : Q₁.X' ⟶ Q₂.X') (th : Q₁.i ≫ h = Q₂.i) (bh : h ≫ Q₂.f' = Q₁.f') :
-    SolutionHom Q₁ Q₂ where
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q₁ Q₂ where
   hom := h
   thickening_comm := th
   base_comm := bh
-  kernel_comm := kernel_comm_of_comm Q₁ Q₂ h th bh
+  kernel_comm := Stacks.AlgebraicGeometry.RingedSpaceThickening.kernel_comm_of_comm Q₁ Q₂ h th bh
 
 /-- Two solutions with invertible prescribed map are isomorphic as soon as their deformed spaces
 are related by a morphism under `X` and over `S'`. -/
-theorem isomorphic_of_comm [IsIso c] {Q₁ Q₂ : DeformationSolution t ht f G c}
-    (h : Q₁.X' ⟶ Q₂.X') (th : Q₁.i ≫ h = Q₂.i) (bh : h ≫ Q₂.f' = Q₁.f') : Isomorphic Q₁ Q₂ :=
-  (isomorphic_iff_nonempty_solutionHom Q₁ Q₂).2 ⟨SolutionHom.ofComm h th bh⟩
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.isomorphic_of_comm [IsIso c] {Q₁ Q₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c}
+    (h : Q₁.X' ⟶ Q₂.X') (th : Q₁.i ≫ h = Q₂.i) (bh : h ≫ Q₂.f' = Q₁.f') : Stacks.AlgebraicGeometry.RingedSpaceThickening.Isomorphic Q₁ Q₂ :=
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.isomorphic_iff_nonempty_solutionHom Q₁ Q₂).2 ⟨Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.ofComm h th bh⟩
 
 /-- The structure-sheaf map of an endomorphism equal to the identity is invertible. -/
-theorem isIso_structureSheafModuleHom_of_eq_id {Y : RingedSpace.{u, u}} (g : Y ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.isIso_structureSheafModuleHom_of_eq_id {Y : RingedSpace.{u, u}} (g : Y ⟶ Y)
     (hg : g = 𝟙 Y) : IsIso (structureSheafModuleHom g) := by
   subst hg
   have : structureSheafModuleHom (𝟙 Y) =
-      (modulePushforwardId Y).inv.app (SheafOfModules.unit (structureSheafRing Y)) := by
+      (modulePushforwardId Y).inv.app (SheafOfModules.unit (Stacks.structureSheafRing Y)) := by
     ext U
     rfl
   rw [this]
   infer_instance
 
 /-- The structure-sheaf map of an isomorphism of ringed spaces is a monomorphism. -/
-theorem mono_structureSheafModuleHom {Y Z : RingedSpace.{u, u}} (h : Y ⟶ Z) [IsIso h] :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.mono_structureSheafModuleHom {Y Z : RingedSpace.{u, u}} (h : Y ⟶ Z) [IsIso h] :
     Mono (structureSheafModuleHom h) := by
   have : IsIso (structureSheafModuleHom h ≫ (modulePushforward h).map
       (structureSheafModuleHom (inv h))) :=
-    isIso_structureSheafModuleHom_of_eq_id (inv h ≫ h) (IsIso.inv_hom_id h)
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.isIso_structureSheafModuleHom_of_eq_id (inv h ≫ h) (IsIso.inv_hom_id h)
   exact mono_of_mono (structureSheafModuleHom h)
     ((modulePushforward h).map (structureSheafModuleHom (inv h)))
 
@@ -438,35 +438,35 @@ first order thickenings `i₁ : X ⟶ X'₁` and `i₁ ≫ h : X ⟶ X'₂` over
 `γⱼ` be maps out of the transported pulled-back ideal which after the reduction map of
 Stacks 08KZ are the restriction of `(f'ⱼ)^♯` to the pulled-back ideal. Then `γ₂ ≫ h^♯` is the
 pushforward along `h` of `γ₁`. -/
-theorem comp_structureSheafModuleHom_eq_of_ambient {X'₁ X'₂ : RingedSpace.{u, u}} (i₁ : X ⟶ X'₁)
-    (hi₁ : IsFirstOrderThickening i₁) (f'₂ : X'₂ ⟶ S') (h : X'₁ ⟶ X'₂)
-    (comm₁ : i₁ ≫ (h ≫ f'₂) = f ≫ t) (hi₂ : IsFirstOrderThickening (i₁ ≫ h))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_structureSheafModuleHom_eq_of_ambient {X'₁ X'₂ : RingedSpace.{u, u}} (i₁ : X ⟶ X'₁)
+    (hi₁ : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening i₁) (f'₂ : X'₂ ⟶ S') (h : X'₁ ⟶ X'₂)
+    (comm₁ : i₁ ≫ (h ≫ f'₂) = f ≫ t) (hi₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening (i₁ ≫ h))
     (comm₂ : (i₁ ≫ h) ≫ f'₂ = f ≫ t)
     (γ₁ : (modulePushforward i₁).obj
       ((modulePullback f).obj ((modulePullback t).obj
-        (AlgebraicGeometry.SheafOfModules.idealSheaf t))) ⟶
-        SheafOfModules.unit (structureSheafRing X'₁))
-    (hγ₁ : (thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁).firstOrderSurjection hi₁ ht ≫ γ₁ =
-      (thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁).ambientIdealMap)
+        (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t))) ⟶
+        SheafOfModules.unit (Stacks.structureSheafRing X'₁))
+    (hγ₁ : (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁).firstOrderSurjection hi₁ ht ≫ γ₁ =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁).ambientIdealMap)
     (γ₂ : (modulePushforward (i₁ ≫ h)).obj
       ((modulePullback f).obj ((modulePullback t).obj
-        (AlgebraicGeometry.SheafOfModules.idealSheaf t))) ⟶
-        SheafOfModules.unit (structureSheafRing X'₂))
-    (hγ₂ : (thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderSurjection hi₂ ht ≫ γ₂ =
-      (thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).ambientIdealMap) :
+        (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t))) ⟶
+        SheafOfModules.unit (Stacks.structureSheafRing X'₂))
+    (hγ₂ : (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderSurjection hi₂ ht ≫ γ₂ =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).ambientIdealMap) :
     γ₂ ≫ structureSheafModuleHom h =
-      (pushforwardIsoOfComp i₁ h (i₁ ≫ h) rfl).hom.app _ ≫ (modulePushforward h).map γ₁ := by
-  have hfos := (thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderSurjection_epi hi₂ ht
-  have e₁ := idealSheafι_comp_structureSheafModuleHom_of_ambient
-    (thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁) hi₁ ht (𝟙 _) γ₁ (by simpa using hγ₁)
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.pushforwardIsoOfComp i₁ h (i₁ ≫ h) rfl).hom.app _ ≫ (modulePushforward h).map γ₁ := by
+  have hfos := (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderSurjection_epi hi₂ ht
+  have e₁ := Stacks.AlgebraicGeometry.RingedSpaceThickening.idealSheafι_comp_structureSheafModuleHom_of_ambient
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁) hi₁ ht (𝟙 _) γ₁ (by simpa using hγ₁)
   have a₂ : (modulePullbackPushforwardAdjunction f'₂).homEquiv _ _
-      (thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).ambientIdealMap =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).ambientIdealMap =
       Stacks.ClosedImmersion.idealSheafι t ≫ structureSheafModuleHom f'₂ :=
     homEquiv_map_comp_pullbackUnitToUnit _ _ _
-  have b₂ := (thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).homEquiv_firstOrderSurjection hi₂ ht
+  have b₂ := (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).homEquiv_firstOrderSurjection hi₂ ht
     (𝟙 _)
   rw [CategoryTheory.Functor.map_id, Category.comp_id] at b₂
-  refine (cancel_epi ((thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderSurjection hi₂
+  refine (cancel_epi ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderSurjection hi₂
     ht)).1 ?_
   refine ((modulePullbackPushforwardAdjunction f'₂).homEquiv _ _).injective ?_
   rw [← Category.assoc, hγ₂, Adjunction.homEquiv_naturality_right, a₂,
@@ -475,37 +475,37 @@ theorem comp_structureSheafModuleHom_eq_of_ambient {X'₁ X'₂ : RingedSpace.{u
 
 /-- The first-order ideal map followed by the ideal inclusion is, after the reduction map of
 Stacks 08KZ, the restriction of `(f')^♯` to the pulled-back ideal. -/
-theorem firstOrderSurjection_comp_firstOrderIdealMap_comp {X' : RingedSpace.{u, u}} (i : X ⟶ X')
-    (f' : X' ⟶ S') (hi : IsFirstOrderThickening i) (comm : i ≫ f' = f ≫ t) :
-    (thickeningSquare ht i f' hi comm).firstOrderSurjection hi ht ≫
-        ((thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).val ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.firstOrderSurjection_comp_firstOrderIdealMap_comp {X' : RingedSpace.{u, u}} (i : X ⟶ X')
+    (f' : X' ⟶ S') (hi : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening i) (comm : i ≫ f' = f ≫ t) :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i f' hi comm).firstOrderSurjection hi ht ≫
+        ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).val ≫
           Stacks.ClosedImmersion.idealSheafι i =
-      (thickeningSquare ht i f' hi comm).ambientIdealMap :=
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i f' hi comm).ambientIdealMap :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _)
-        ((thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).property.1).trans
-      (thickeningSquare ht i f' hi comm).idealMap.property)
+        ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i f' hi comm).firstOrderIdealMap hi ht).property.1).trans
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i f' hi comm).idealMap.property)
 
 /-- **The first-order ideal map is invariant under isomorphism of thickenings**: if `h` is an
 isomorphism under `X` and over `S'` and the first-order ideal map of the source is invertible, so
 is that of the target. -/
-theorem isIso_firstOrderIdealMap_of_iso {X'₁ X'₂ : RingedSpace.{u, u}} (i₁ : X ⟶ X'₁)
-    (f'₁ : X'₁ ⟶ S') (hi₁ : IsFirstOrderThickening i₁) (comm₁ : i₁ ≫ f'₁ = f ≫ t)
-    (i₂ : X ⟶ X'₂) (f'₂ : X'₂ ⟶ S') (hi₂ : IsFirstOrderThickening i₂)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.isIso_firstOrderIdealMap_of_iso {X'₁ X'₂ : RingedSpace.{u, u}} (i₁ : X ⟶ X'₁)
+    (f'₁ : X'₁ ⟶ S') (hi₁ : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening i₁) (comm₁ : i₁ ≫ f'₁ = f ≫ t)
+    (i₂ : X ⟶ X'₂) (f'₂ : X'₂ ⟶ S') (hi₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening i₂)
     (comm₂ : i₂ ≫ f'₂ = f ≫ t) (h : X'₁ ⟶ X'₂) [IsIso h] (th : i₁ ≫ h = i₂)
     (bh : h ≫ f'₂ = f'₁)
-    [IsIso ((thickeningSquare ht i₁ f'₁ hi₁ comm₁).firstOrderIdealMap hi₁ ht).val] :
-    IsIso ((thickeningSquare ht i₂ f'₂ hi₂ comm₂).firstOrderIdealMap hi₂ ht).val := by
+    [IsIso ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i₁ f'₁ hi₁ comm₁).firstOrderIdealMap hi₁ ht).val] :
+    IsIso ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i₂ f'₂ hi₂ comm₂).firstOrderIdealMap hi₂ ht).val := by
   subst th bh
-  set F₁ := ((thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁).firstOrderIdealMap hi₁ ht).val
-  set F₂ := ((thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderIdealMap hi₂ ht).val
-  have nat := comp_structureSheafModuleHom_eq_of_ambient (ht := ht) i₁ hi₁ f'₂ h comm₁ hi₂ comm₂
+  set F₁ := ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht i₁ (h ≫ f'₂) hi₁ comm₁).firstOrderIdealMap hi₁ ht).val
+  set F₂ := ((Stacks.AlgebraicGeometry.RingedSpaceThickening.thickeningSquare ht (i₁ ≫ h) f'₂ hi₂ comm₂).firstOrderIdealMap hi₂ ht).val
+  have nat := Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_structureSheafModuleHom_eq_of_ambient (ht := ht) i₁ hi₁ f'₂ h comm₁ hi₂ comm₂
     (F₁ ≫ Stacks.ClosedImmersion.idealSheafι i₁)
-    (firstOrderSurjection_comp_firstOrderIdealMap_comp (ht := ht) i₁ (h ≫ f'₂) hi₁ comm₁)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.firstOrderSurjection_comp_firstOrderIdealMap_comp (ht := ht) i₁ (h ≫ f'₂) hi₁ comm₁)
     (F₂ ≫ Stacks.ClosedImmersion.idealSheafι (i₁ ≫ h))
-    (firstOrderSurjection_comp_firstOrderIdealMap_comp (ht := ht) (i₁ ≫ h) f'₂ hi₂ comm₂)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.firstOrderSurjection_comp_firstOrderIdealMap_comp (ht := ht) (i₁ ≫ h) f'₂ hi₂ comm₂)
   have hra : (modulePushforward h).IsRightAdjoint := modulePushforward_isRightAdjoint h
-  have := mono_idealSheafι i₁
+  have := Stacks.AlgebraicGeometry.RingedSpaceThickening.mono_idealSheafι i₁
   have hmono₁ : Mono ((modulePushforward h).map (Stacks.ClosedImmersion.idealSheafι i₁)) :=
     Functor.map_mono _ _
   have w : (Stacks.ClosedImmersion.idealSheafι (i₁ ≫ h) ≫ structureSheafModuleHom h) ≫
@@ -521,12 +521,12 @@ theorem isIso_firstOrderIdealMap_of_iso {X'₁ X'₂ : RingedSpace.{u, u}} (i₁
       Stacks.ClosedImmersion.idealSheafι (i₁ ≫ h) ≫ structureSheafModuleHom h := by
     rw [Category.assoc, h1, kernel.lift_ι]
   let M := (modulePullback f).obj ((modulePullback t).obj
-    (AlgebraicGeometry.SheafOfModules.idealSheaf t))
+    (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t))
   have e1 : (F₂ ≫ κ) ≫ (modulePushforward h).map (Stacks.ClosedImmersion.idealSheafι i₁) =
       F₂ ≫ (Stacks.ClosedImmersion.idealSheafι (i₁ ≫ h) ≫ structureSheafModuleHom h) := by
     rw [Category.assoc, hκ]
   have e2 : F₂ ≫ (Stacks.ClosedImmersion.idealSheafι (i₁ ≫ h) ≫ structureSheafModuleHom h) =
-      ((pushforwardIsoOfComp i₁ h (i₁ ≫ h) rfl).hom.app M ≫ (modulePushforward h).map F₁) ≫
+      ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pushforwardIsoOfComp i₁ h (i₁ ≫ h) rfl).hom.app M ≫ (modulePushforward h).map F₁) ≫
         (modulePushforward h).map (Stacks.ClosedImmersion.idealSheafι i₁) := by
     refine ((Category.assoc _ _ _).symm.trans nat).trans ?_
     rw [Functor.map_comp, Category.assoc]
@@ -534,9 +534,9 @@ theorem isIso_firstOrderIdealMap_of_iso {X'₁ X'₂ : RingedSpace.{u, u}} (i₁
   have hiso : IsIso (F₂ ≫ κ) := by
     rw [hfac]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _
-      ((pushforwardIsoOfComp i₁ h (i₁ ≫ h) rfl).app M).isIso_hom (Functor.map_isIso _ _)
-  have := mono_idealSheafι (i₁ ≫ h)
-  have := mono_structureSheafModuleHom h
+      ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pushforwardIsoOfComp i₁ h (i₁ ≫ h) rfl).app M).isIso_hom (Functor.map_isIso _ _)
+  have := Stacks.AlgebraicGeometry.RingedSpaceThickening.mono_idealSheafι (i₁ ≫ h)
+  have := Stacks.AlgebraicGeometry.RingedSpaceThickening.mono_structureSheafModuleHom h
   have hmκ : Mono κ := by
     have : Mono (κ ≫ (modulePushforward h).map (Stacks.ClosedImmersion.idealSheafι i₁)) := by
       rw [hκ]

@@ -39,23 +39,25 @@ are recorded in their original order using `List.TFAE`.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a finite-type morphism of schemes, the set of points over a fixed point at which the
 morphism is quasi-finite is finite. -/
 @[stacks 0AAY]
 public theorem finite_setOf_mapsTo_and_quasiFiniteAt
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (s : S) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (s : S) :
     {x : X | f x = s ∧ quasiFiniteAt f x}.Finite := by
-  let _ : LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s)))
-  let _ : IsLocallyNoetherian (f.fiber s) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
-  let _ : IsNoetherian (f.fiber s) := { }
+  let _ : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s)))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
+  let _ : AlgebraicGeometry.IsNoetherian (f.fiber s) := { }
   have hfinite : {x : f.fiber s | IsIsolatedPoint x}.Finite :=
     (TopologicalSpace.NoetherianSpace.isCompact _).finite
       (isDiscrete_iff_forall_mem_exists_isOpen.mpr fun x hx =>
@@ -64,28 +66,28 @@ public theorem finite_setOf_mapsTo_and_quasiFiniteAt
   rintro x ⟨hxs, hxqf⟩
   subst s
   exact ⟨f.asFiber x, ((quasiFiniteAt_tfae f x).out 1 2).mp hxqf,
-    by simp [Scheme.Hom.asFiber]⟩
+    by simp [AlgebraicGeometry.Scheme.Hom.asFiber]⟩
 
 /-- Points of the fibre `f.fiber y` map to `y`. -/
-private lemma apply_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) (z : f.fiber y) :
+private lemma apply_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) (z : f.fiber y) :
     f (f.fiberι y z) = y :=
   (f.fiberHomeo y z).property
 
 /-- A point of the fibre over `f x` whose image is `x` is the canonical point `f.asFiber x`. -/
-private lemma eq_asFiber_of_fiberι_eq {X Y : Scheme.{u}} (f : X ⟶ Y) {x : X}
+private lemma eq_asFiber_of_fiberι_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {x : X}
     {z : f.fiber (f x)} (h : f.fiberι (f x) z = x) : z = f.asFiber x :=
   (f.fiberι (f x)).isEmbedding.injective (by simpa using h)
 
 /-- A generic point of the fibre over a generic point of the target is a generic point of the
 source. -/
 private lemma genericPoints_fiber_maps_to_genericPoints
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y) (hη : η ∈ genericPoints Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y) (hη : η ∈ genericPoints Y)
     (z : f.fiber η) (hz : z ∈ genericPoints (f.fiber η)) :
     f.fiberι η z ∈ genericPoints X := by
-  rw [mem_genericPoints_iff_forall_specializes_eq]
+  rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
   intro x' hx'
   have hfx' : f x' = η := by
-    apply (mem_genericPoints_iff_forall_specializes_eq η).mp hη
+    apply (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq η).mp hη
     simpa only [apply_fiberι] using hx'.map f.continuous
   let z' : f.fiber η := (f.fiberHomeo η).symm ⟨x', hfx'⟩
   have hz'z : Specializes z' z := by
@@ -93,7 +95,7 @@ private lemma genericPoints_fiber_maps_to_genericPoints
       |> (Topology.IsInducing.subtypeVal.specializes_iff).mp
     simpa [z'] using hs.map (f.fiberHomeo η).symm.continuous
   have hz'eq : z' = z :=
-    (mem_genericPoints_iff_forall_specializes_eq z).mp hz z' hz'z
+    (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq z).mp hz z' hz'z
   rw [← hz'eq]
   exact (f.fiberι_fiberHomeo_symm η ⟨x', hfx'⟩).symm
 
@@ -101,8 +103,8 @@ private lemma genericPoints_fiber_maps_to_genericPoints
 points if and only if the morphism is quasi-finite at every point of the fibre, equivalently
 if it is quasi-finite at every generic point of the fibre. -/
 @[stacks 0BAH]
-public theorem quasiFiniteAt_over_genericPoint_tfae {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (η : Y) (hη : η ∈ genericPoints Y) :
+public theorem quasiFiniteAt_over_genericPoint_tfae {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (η : Y) (hη : η ∈ genericPoints Y) :
     List.TFAE [
       f ⁻¹' {η} ⊆ genericPoints X,
       ∀ x : X, f x = η → quasiFiniteAt f x,
@@ -119,12 +121,12 @@ public theorem quasiFiniteAt_over_genericPoint_tfae {X Y : Scheme.{u}} (f : X �
         specializes_iff_mem_closure.mpr hz
       have hzgen : f.fiberι (f x) z ∈ genericPoints X :=
         h ((apply_fiberι f _ z).trans hx)
-      have := (mem_genericPoints_iff_forall_specializes_eq _).mp hzgen x
+      have := (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).mp hzgen x
         (by simpa using hzspec.map (f.fiberι (f x)).continuous)
       exact eq_asFiber_of_fiberι_eq f this.symm
     · rintro ⟨z, hz_ne, hzspec⟩
       exact hz_ne <| eq_asFiber_of_fiberι_eq f <|
-        (mem_genericPoints_iff_forall_specializes_eq x).mp hxgen _
+        (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).mp hxgen _
           (by simpa using hzspec.map (f.fiberι (f x)).continuous)
   tfae_have 2 → 3 := by aesop
   tfae_have 3 → 1 := by
@@ -147,8 +149,8 @@ public theorem quasiFiniteAt_over_genericPoint_tfae {X Y : Scheme.{u}} (f : X �
     have hz'spec : Specializes (f.asFiber (f.fiberι η ξ)) z' := by
       apply Specializes.map _ (f.fiberHomeo _).symm.continuous
       apply (Topology.IsInducing.subtypeVal.specializes_iff).mp
-      simpa only [Scheme.Hom.fiberHomeo_apply, Scheme.Hom.fiberι_asFiber,
-        Scheme.Hom.fiberι_fiberHomeo_symm] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber,
+        AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using
         ((genericPoints.isGenericPoint_ofComponent C).specializes
           mem_irreducibleComponent).map (f.fiberι η).continuous
     have huz : f.fiberι η z = f.fiberι η ξ := by
@@ -159,3 +161,4 @@ public theorem quasiFiniteAt_over_genericPoint_tfae {X Y : Scheme.{u}} (f : X �
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

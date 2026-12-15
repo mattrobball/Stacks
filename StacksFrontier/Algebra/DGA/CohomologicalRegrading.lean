@@ -45,11 +45,12 @@ regrading, because `(-1) ^ (-k) = (-1) ^ k`.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 variable {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 
@@ -270,3 +271,4 @@ theorem regradedDifferentialGradedAlgebra_d : (regradedDifferentialGradedAlgebra
 end Differential
 
 end DividedPowers.TateResolution
+end Stacks

@@ -393,7 +393,7 @@ theorem pullbackPushforwardTensorMap_natural
       ((congrArg (derivedPushforward f).map
           (hunitLeft ((derivedPullback f).map k))).trans
         ((derivedPushforward f).map_comp _ _))
-  exact comp_chain_one_square_assoc
+  exact CategoryTheory.comp_chain_one_square_assoc
     (projectionFormulaMap_natural_right f (singleUnit X) k) hunit
 
 /-- **[Stacks, Tag 08I9] in the form the source states it is natural in the complex.**  The

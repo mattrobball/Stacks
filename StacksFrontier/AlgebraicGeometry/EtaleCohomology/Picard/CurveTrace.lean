@@ -59,7 +59,7 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] {n : ℕ} (hn : IsUnit (n : k))
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] {n : ℕ} (hn : IsUnit (n : k))
   (deg : Picard.ofScheme X →+ ℤ) (hdeg : Function.Surjective deg)
   (hdiv : ∀ L : Picard.ofScheme X, deg L = 0 → ∃ M : Picard.ofScheme X, n • M = L)
 

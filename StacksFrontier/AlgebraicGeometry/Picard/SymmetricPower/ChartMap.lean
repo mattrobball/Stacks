@@ -60,7 +60,7 @@ abbrev chartOver : Over S := Over.mk (chartStructure w)
 /-- On global sections, `Spec.map φ` corresponds to `φ` under the isomorphisms `Γ(Spec R) ≅ R`. -/
 theorem SpecMap_appTop_apply {R R' : CommRingCat.{u}} (φ : R ⟶ R') (x : R) :
     (Spec.map φ).appTop ((Scheme.ΓSpecIso R).inv x) = (Scheme.ΓSpecIso R').inv (φ x) :=
-  Scheme.appTop_specMap_ΓSpecIso_inv_apply φ x
+  AlgebraicGeometry.Scheme.appTop_specMap_ΓSpecIso_inv_apply φ x
 
 omit [IsAffine X.left] in
 /-- On global sections, the structure morphism of the chart scheme is the algebra map
@@ -164,7 +164,7 @@ private theorem exists_baseChange_universalFamily_eq {T : Scheme.{u}} (c : T ⟶
 /-- **Over an affine base, the image of the chart consists of the families in the chart.** -/
 theorem inImage_chartMap_iff {T : Scheme.{u}} [IsAffine T] (s : T ⟶ S)
     (Z : HilbertFamily X (Over.mk s) d) :
-    InImage (chartMap w) (⟨s, Z⟩ : (hilbPresheaf X d).obj (op T)) ↔ IsChart w Z := by
+    AlgebraicGeometry.InImage (chartMap w) (⟨s, Z⟩ : (hilbPresheaf X d).obj (op T)) ↔ IsChart w Z := by
   constructor
   · rintro ⟨c, hc⟩
     obtain ⟨e, hZ⟩ := exists_baseChange_universalFamily_eq w c hc
@@ -240,7 +240,7 @@ theorem exists_mem_basicOpen_of_map_eq_top {T T' : Scheme.{u}} (g : T' ⟶ T) {I
 when the base change of its family along `g` lies in the chart. -/
 theorem inImage_chartMap_map_iff {T : Scheme.{u}} [IsAffine T] (s : T ⟶ S)
     (Z : HilbertFamily X (Over.mk s) d) {T' : Scheme.{u}} [IsAffine T'] (g : T' ⟶ T) :
-    InImage (chartMap w) ((hilbPresheaf X d).map g.op (⟨s, Z⟩ : HilbSections X d T)) ↔
+    AlgebraicGeometry.InImage (chartMap w) ((hilbPresheaf X d).map g.op (⟨s, Z⟩ : HilbSections X d T)) ↔
       IsChart w (baseChange X (Over.homMk g rfl : Over.mk (g ≫ s) ⟶ Over.mk s) Z) :=
   inImage_chartMap_iff w (g ≫ s) _
 
@@ -249,8 +249,8 @@ theorem inImage_chartMap_map_iff {T : Scheme.{u}} [IsAffine T] (s : T ⟶ S)
 such that the restriction of `p` to `O` lies in the image of the chart. -/
 theorem exists_open_inImage_chartMap {T : Scheme.{u}} [IsAffine T]
     (p : (hilbPresheaf X d).obj (op T)) {T' : Scheme.{u}} [IsAffine T'] (g : T' ⟶ T)
-    (hg : InImage (chartMap w) ((hilbPresheaf X d).map g.op p)) (t' : T') :
-    ∃ O : T.Opens, g t' ∈ O ∧ InImage (chartMap w) ((hilbPresheaf X d).map O.ι.op p) := by
+    (hg : AlgebraicGeometry.InImage (chartMap w) ((hilbPresheaf X d).map g.op p)) (t' : T') :
+    ∃ O : T.Opens, g t' ∈ O ∧ AlgebraicGeometry.InImage (chartMap w) ((hilbPresheaf X d).map O.ι.op p) := by
   obtain ⟨s, Z⟩ := p
   rw [inImage_chartMap_map_iff, isChart_baseChange_iff] at hg
   obtain ⟨f, hf, hft⟩ := exists_mem_basicOpen_of_map_eq_top g hg t'

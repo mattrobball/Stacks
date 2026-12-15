@@ -44,45 +44,47 @@ coproduct is indexed by the points of the scheme itself, a type in the same univ
 
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace
+namespace Stacks
+open CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The component of `∐_{x ∈ X} Spec 𝒪_{X, x} ⟶ X` at `x` is the canonical morphism
 `Spec 𝒪_{X, x} ⟶ X`. -/
 @[simp]
-lemma sigmaι_comp_sigmaFromSpecStalk (X : Scheme.{u}) (x : X) :
-    Sigma.ι (fun x : X ↦ Spec (X.presheaf.stalk x)) x ≫ sigmaFromSpecStalk X =
+lemma sigmaι_comp_sigmaFromSpecStalk (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    Sigma.ι (fun x : X ↦ AlgebraicGeometry.Spec (X.presheaf.stalk x)) x ≫ sigmaFromSpecStalk X =
       X.fromSpecStalk x :=
   Sigma.ι_comp_desc _ _
 
 /-- `∐_{x ∈ X} Spec 𝒪_{X, x} ⟶ X` is flat, since each `Spec 𝒪_{X, x} ⟶ X` is. -/
 @[stacks 03NY "local_spectra_counterexample"]
-instance flat_sigmaFromSpecStalk (X : Scheme.{u}) : Flat (sigmaFromSpecStalk X) :=
-  have (x : X) : Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
-  inferInstanceAs (Flat (Sigma.desc _))
+instance flat_sigmaFromSpecStalk (X : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Flat (sigmaFromSpecStalk X) :=
+  have (x : X) : AlgebraicGeometry.Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
+  inferInstanceAs (AlgebraicGeometry.Flat (Sigma.desc _))
 
 /-- `∐_{x ∈ X} Spec 𝒪_{X, x} ⟶ X` is surjective, since `x` is in the image of the component
 at `x`. -/
 @[stacks 03NY "local_spectra_counterexample"]
-instance surjective_sigmaFromSpecStalk (X : Scheme.{u}) : Surjective (sigmaFromSpecStalk X) := by
-  rw [surjective_iff]
+instance surjective_sigmaFromSpecStalk (X : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Surjective (sigmaFromSpecStalk X) := by
+  rw [AlgebraicGeometry.surjective_iff]
   intro x
   obtain ⟨y, hy⟩ : x ∈ Set.range (X.fromSpecStalk x) := by
-    rw [Scheme.range_fromSpecStalk]; exact specializes_rfl
-  refine ⟨Sigma.ι (fun x : X ↦ Spec (X.presheaf.stalk x)) x y, ?_⟩
-  rw [← Scheme.Hom.comp_apply, sigmaι_comp_sigmaFromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]; exact specializes_rfl
+  refine ⟨Sigma.ι (fun x : X ↦ AlgebraicGeometry.Spec (X.presheaf.stalk x)) x y, ?_⟩
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sigmaι_comp_sigmaFromSpecStalk]
   exact hy
 
 /-- A compact subset of a coproduct of schemes meets only finitely many of the components. -/
-lemma exists_finite_subset_range_sigmaι {σ : Type u} (g : σ → Scheme.{u})
+lemma exists_finite_subset_range_sigmaι {σ : Type u} (g : σ → AlgebraicGeometry.Scheme.{u})
     {V : Set ↥(∐ g)} (hV : IsCompact V) :
     ∃ s : Set σ, s.Finite ∧ V ⊆ ⋃ i ∈ s, Set.range (Sigma.ι g i).base := by
   have hcover : ∀ z : ↥(∐ g), z ∈ ⋃ i, Set.range (Sigma.ι g i).base := by
     intro z
-    obtain ⟨⟨i, y⟩, rfl⟩ := (sigmaMk g).surjective z
+    obtain ⟨⟨i, y⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk g).surjective z
     exact Set.mem_iUnion.2 ⟨i, y, by simp⟩
   obtain ⟨t, ht⟩ := hV.elim_finite_subcover (fun i : σ ↦ Set.range (Sigma.ι g i).base)
     (fun i ↦ (Sigma.ι g i).isOpenEmbedding.isOpen_range) fun z _ ↦ hcover z
@@ -97,8 +99,8 @@ where `k` is a field, is flat and surjective. This is the positive half of the e
 morphism is nevertheless not quasi-compact and `{φ}` is not an fpqc covering. -/
 @[stacks 03NY "local_spectra_counterexample"]
 theorem flat_and_surjective_sigmaFromSpecStalk_polynomial :
-    Flat (sigmaFromSpecStalk (Spec (.of (Polynomial k)))) ∧
-      Surjective (sigmaFromSpecStalk (Spec (.of (Polynomial k)))) :=
+    AlgebraicGeometry.Flat (sigmaFromSpecStalk (AlgebraicGeometry.Spec (.of (Polynomial k)))) ∧
+      AlgebraicGeometry.Surjective (sigmaFromSpecStalk (AlgebraicGeometry.Spec (.of (Polynomial k)))) :=
   ⟨inferInstance, inferInstance⟩
 
 /-- Every maximal ideal of a polynomial ring over a field contains a polynomial of positive
@@ -177,31 +179,31 @@ morphism `∐_{x ∈ 𝐀¹_k} Spec 𝒪_{𝐀¹_k, x} ⟶ 𝐀¹_k` is not an f
 morphism is flat and surjective. -/
 @[stacks 03NY "local_spectra_counterexample"]
 theorem singleton_sigmaFromSpecStalk_notMem_fpqcPrecoverage :
-    Presieve.singleton (sigmaFromSpecStalk (Spec (.of (Polynomial k)))) ∉
-      Scheme.fpqcPrecoverage (Spec (.of (Polynomial k))) := by
+    Presieve.singleton (sigmaFromSpecStalk (AlgebraicGeometry.Spec (.of (Polynomial k)))) ∉
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (.of (Polynomial k))) := by
   intro hmem
-  have hqc : QuasiCompactCover
-      (PreZeroHypercover.singleton.{0} (sigmaFromSpecStalk (Spec (.of (Polynomial k))))) := by
-    rw [← Scheme.presieve₀_mem_qcPrecoverage_iff, PreZeroHypercover.presieve₀_singleton]
+  have hqc : AlgebraicGeometry.QuasiCompactCover
+      (PreZeroHypercover.singleton.{0} (sigmaFromSpecStalk (AlgebraicGeometry.Spec (.of (Polynomial k))))) := by
+    rw [← AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff, PreZeroHypercover.presieve₀_singleton]
     exact hmem.1
-  have hcov := IsAffineOpen.isCompactOpenCovered
-    (PreZeroHypercover.singleton.{0} (sigmaFromSpecStalk (Spec (.of (Polynomial k)))))
-    (isAffineOpen_top (Spec (.of (Polynomial k))))
+  have hcov := AlgebraicGeometry.IsAffineOpen.isCompactOpenCovered
+    (PreZeroHypercover.singleton.{0} (sigmaFromSpecStalk (AlgebraicGeometry.Spec (.of (Polynomial k)))))
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of (Polynomial k))))
   rw [IsCompactOpenCovered.iff_of_unique] at hcov
   obtain ⟨V, hVc, hVeq⟩ := hcov
   simp only [Opens.coe_top] at hVeq
   obtain ⟨s, hsfin, hsub⟩ := exists_finite_subset_range_sigmaι _ hVc
-  have hfin : (Set.univ : Set ↥(Spec (CommRingCat.of (Polynomial k)))).Finite := by
+  have hfin : (Set.univ : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k)))).Finite := by
     refine Set.Finite.subset (hsfin.biUnion fun x _ ↦ finite_specializes_polynomial k x) ?_
     rw [← hVeq]
     refine Set.image_subset_iff.2 fun z hz ↦ ?_
     obtain ⟨x, hxs, w, rfl⟩ := Set.mem_iUnion₂.1 (hsub hz)
     refine Set.mem_iUnion₂.2 ⟨x, hxs, ?_⟩
-    change (sigmaFromSpecStalk (Spec (CommRingCat.of (Polynomial k))))
-      (Sigma.ι (fun y : ↥(Spec (CommRingCat.of (Polynomial k))) ↦
-        Spec ((Spec (CommRingCat.of (Polynomial k))).presheaf.stalk y)) x w) ⤳ x
-    rw [← Scheme.Hom.comp_apply, sigmaι_comp_sigmaFromSpecStalk]
-    exact (Scheme.range_fromSpecStalk (x := x)).le ⟨w, rfl⟩
+    change (sigmaFromSpecStalk (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))))
+      (Sigma.ι (fun y : ↥(AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))) ↦
+        AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).presheaf.stalk y)) x w) ⤳ x
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sigmaι_comp_sigmaFromSpecStalk]
+    exact (AlgebraicGeometry.Scheme.range_fromSpecStalk (x := x)).le ⟨w, rfl⟩
   exact Set.infinite_univ_iff.2 (infinite_primeSpectrum_polynomial k) hfin
 
 /-- **Stacks Project, Tag 03NY.** The morphism `∐_{x ∈ 𝐀¹_k} Spec 𝒪_{𝐀¹_k, x} ⟶ 𝐀¹_k` is not
@@ -209,10 +211,11 @@ quasi-compact: it is flat and surjective, so a quasi-compact such morphism would
 covering. -/
 @[stacks 03NY "local_spectra_counterexample"]
 theorem not_quasiCompact_sigmaFromSpecStalk_polynomial :
-    ¬ QuasiCompact (sigmaFromSpecStalk (Spec (.of (Polynomial k)))) := fun _ ↦
+    ¬ AlgebraicGeometry.QuasiCompact (sigmaFromSpecStalk (AlgebraicGeometry.Spec (.of (Polynomial k)))) := fun _ ↦
   singleton_sigmaFromSpecStalk_notMem_fpqcPrecoverage k
-    (Scheme.Hom.singleton_mem_fpqcPrecoverage _)
+    (AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage _)
 
 end AffineLine
 
 end AlgebraicGeometry
+end Stacks

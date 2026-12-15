@@ -13,11 +13,13 @@ Declarations extending the module above, kept in their own module.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- **A family of morphisms is carried by the two transports of an equality of its parameter.**
 For a family `f` of morphisms `X a ⟶ Y a` indexed by `α`, an equality `a = a'`, and *any* two
@@ -35,7 +37,7 @@ plain variables with nothing else in the term.
 transport of the inverse image of an ideal sheaf, where the pattern arises. -/
 theorem comp_eqToHom_eq_eqToHom_comp_of_param {α : Type*} {X Y : α → C}
     (f : ∀ a, X a ⟶ Y a) {a a' : α} (h : a = a') (hΦ : X a' = X a) (hΨ : Y a' = Y a) :
-    f a' ≫ eqToHom hΨ = eqToHom hΦ ≫ f a := by
+    f a' ≫ CategoryTheory.eqToHom hΨ = CategoryTheory.eqToHom hΦ ≫ f a := by
   subst h
   exact (comp_eqToHom_of_refl hΨ _).trans (eqToHom_comp_of_refl hΦ _).symm
 
@@ -57,12 +59,13 @@ heartbeats.  With the transports supplied, nothing is matched: `subst` makes bot
 Supply the two transports and then absorb them with `CategoryTheory.eqToHom_comp_of_refl` and
 `CategoryTheory.comp_eqToHom_of_refl`, in a declaration of their own; the three steps are
 affordable apart and not together. -/
-theorem Functor.congr_hom_of_eq {C : Type*} [Category C] {D : Type*} [Category D]
+theorem Functor.congr_hom_of_eq {C : Type*} [CategoryTheory.Category C] {D : Type*} [CategoryTheory.Category D]
     {F G : C ⥤ D} (h : F = G) {X Y : C} (f : X ⟶ Y)
     (p : F.obj X = G.obj X) (q : G.obj Y = F.obj Y) :
-    F.map f = eqToHom p ≫ G.map f ≫ eqToHom q := by
+    F.map f = CategoryTheory.eqToHom p ≫ G.map f ≫ CategoryTheory.eqToHom q := by
   subst h
-  rw [eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id]
+  rw [CategoryTheory.eqToHom_refl, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
 
 end CategoryTheory
 
+end Stacks

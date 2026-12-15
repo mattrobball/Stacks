@@ -35,13 +35,15 @@ there the function is the class of `t'ᵐ⁺¹ g`, and its vanishing at a point 
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens)
 
 /-- The part of the `n`-th thickening lying over the open `V`. -/
 public abbrev thickeningChart (n : ℕ) : (thickening D n).Opens :=
@@ -77,25 +79,25 @@ public theorem subschemeι_app_eq_of_le {I J : X.IdealSheafData} (h : I ≤ J)
     (z : Γ(I.subscheme, ⊤)) (b : Γ(X, V.val))
     (hb : (I.subschemeι.app V.val).hom b = (I.subscheme.presheaf.map (homOfLE le_top).op).hom z) :
     (J.subschemeι.app V.val).hom b =
-      (J.subscheme.presheaf.map (homOfLE le_top).op).hom ((inclusion h).appTop.hom z) := by
-  set ι := inclusion h
+      (J.subscheme.presheaf.map (homOfLE le_top).op).hom ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom z) := by
+  set ι := AlgebraicGeometry.Scheme.IdealSheafData.inclusion h
   have hle : J.subschemeι ⁻¹ᵁ V.val ≤ ι ⁻¹ᵁ (I.subschemeι ⁻¹ᵁ V.val) := by
-    rw [← Scheme.Hom.comp_preimage, inclusion_subschemeι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
   have hQ : ∀ (f : J.subscheme ⟶ X) (hf : f = J.subschemeι)
       (e : J.subschemeι ⁻¹ᵁ V.val ≤ f ⁻¹ᵁ V.val),
       f.appLE V.val (J.subschemeι ⁻¹ᵁ V.val) e = J.subschemeι.app V.val := by
     rintro f rfl e
-    exact Scheme.Hom.appLE_eq_app _
+    exact AlgebraicGeometry.Scheme.Hom.appLE_eq_app _
   have h1 : (J.subschemeι.app V.val).hom b =
       (ι.appLE (I.subschemeι ⁻¹ᵁ V.val) (J.subschemeι ⁻¹ᵁ V.val) hle).hom
         ((I.subschemeι.app V.val).hom b) := by
-    rw [← hQ (ι ≫ I.subschemeι) (inclusion_subschemeι _) (by rw [inclusion_subschemeι]),
-      Scheme.Hom.comp_appLE]
+    rw [← hQ (ι ≫ I.subschemeι) (AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι _) (by rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]),
+      AlgebraicGeometry.Scheme.Hom.comp_appLE]
     rfl
-  have h2 : (J.subscheme.presheaf.map (homOfLE le_top).op).hom ((inclusion h).appTop.hom z) =
+  have h2 : (J.subscheme.presheaf.map (homOfLE le_top).op).hom ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom z) =
       (ι.appLE (I.subschemeι ⁻¹ᵁ V.val) (J.subschemeι ⁻¹ᵁ V.val) hle).hom
         ((I.subscheme.presheaf.map (homOfLE le_top).op).hom z) := by
-    rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE]
+    rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE]
     rfl
   rw [h1, h2, hb]
 
@@ -131,7 +133,7 @@ public theorem thickeningChartRestrict_eq_zero_of_germ_eq_zero {t : Γ(X, V.val)
     thickeningChartRestrict D V d z = 0 := by
   obtain ⟨b, hb⟩ := thickeningChartSection_surjective D V d (thickeningChartRestrict D V d z)
   have hbd := hz b hb
-  have hU : IsAffineOpen (thickeningChart D V d) := V.property.preimage _
+  have hU : AlgebraicGeometry.IsAffineOpen (thickeningChart D V d) := V.property.preimage _
   let P := (hU.primeIdealOf ⟨p, hp⟩).asIdeal
   let _ : Algebra Γ(thickening D d, thickeningChart D V d) ((thickening D d).presheaf.stalk p) :=
     TopCat.Presheaf.algebra_section_stalk _ ⟨p, hp⟩
@@ -164,7 +166,7 @@ meeting the curve is zero.** Let `D` be an effective Cartier divisor whose subsc
 and `z` a function on the `d`-th thickening which over every affine open `V'` is presented by an
 element of `D(V')ᵈ`. If `z` vanishes over an affine open `V` meeting the subscheme, then `z = 0`. -/
 public theorem eq_zero_of_thickeningChartRestrict_eq_zero
-    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [IsIntegral D.subscheme] {d : ℕ}
+    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [AlgebraicGeometry.IsIntegral D.subscheme] {d : ℕ}
     {z : Γ(thickening D d, ⊤)}
     (hz : ∀ (V' : X.affineOpens) (b : Γ(X, V'.val)),
       thickeningChartSection D V' d b = thickeningChartRestrict D V' d z → b ∈ D.ideal V' ^ d)
@@ -172,7 +174,7 @@ public theorem eq_zero_of_thickeningChartRestrict_eq_zero
     z = 0 := by
   have hrange : ∀ y : X, y ∈ Set.range (D ^ (d + 1)).subschemeι ↔ y ∈ Set.range D.subschemeι := by
     intro y
-    rw [range_subschemeι, range_subschemeι, support_pow_succ]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ]
   have hη : ∀ W : D.subscheme.Opens, Nonempty W → genericPoint D.subscheme ∈ W := fun W hW =>
     ((genericPoint_spec D.subscheme).mem_open_set_iff W.isOpen).mpr (by simpa using hW)
   obtain ⟨p, hp⟩ := (hrange (D.subschemeι (genericPoint D.subscheme))).2 ⟨_, rfl⟩
@@ -199,7 +201,7 @@ public theorem eq_zero_of_thickeningChartRestrict_eq_zero
 /-- **A function on the `(m + 2)`-nd thickening vanishing on the `(m + 1)`-st and over one chart
 meeting the curve is zero**, for an effective Cartier divisor with integral subscheme. -/
 public theorem eq_zero_of_thickeningRestriction_eq_zero
-    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [IsIntegral D.subscheme] {m : ℕ}
+    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [AlgebraicGeometry.IsIntegral D.subscheme] {m : ℕ}
     {z : Γ(thickening D (m + 1), ⊤)} (hres : thickeningRestriction D m z = 0)
     (hV : Nonempty (D.subschemeι ⁻¹ᵁ V.val)) (h0 : thickeningChartRestrict D V (m + 1) z = 0) :
     z = 0 := by
@@ -208,3 +210,4 @@ public theorem eq_zero_of_thickeningRestriction_eq_zero
   rwa [thickeningRestrictionLE_succ, hres, map_zero, thickeningChartSection_eq_zero_iff] at h
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

@@ -47,7 +47,7 @@ and the exceptional divisor are empty there and both sides vanish.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.BlowupTriangle
 
 universe u
@@ -74,19 +74,19 @@ def pullbackFormsDirectImageKernelIso (H : IsPullback ε' g₁ g ε) [Etale ε] 
     [QuasiSeparated g] (π : X ⟶ S) (π₁ : X₁ ⟶ S₁) (e : S₁ ⟶ S) [Etale e]
     (he : ε ≫ π = π₁ ≫ e) (a : ℕ) :
     (Scheme.Modules.pullback ε).obj
-        (kernel (Scheme.Hom.formsDirectImageComparison g π (a : ℤ))) ≅
-      kernel (Scheme.Hom.formsDirectImageComparison g₁ π₁ (a : ℤ)) :=
-  haveI := Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ε π π₁ e he (a : ℤ)
-  haveI := Scheme.Hom.isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap H π π₁ e
+        (kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π (a : ℤ))) ≅
+      kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g₁ π₁ (a : ℤ)) :=
+  haveI := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ε π π₁ e he (a : ℤ)
+  haveI := AlgebraicGeometry.Scheme.Hom.isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap H π π₁ e
     he a
   pullbackKernelIsoOfFlat ε _ ≪≫
-    kernel.mapIso _ _ (asIso (Scheme.Hom.relativeDifferentialFormsMap ε π π₁ e he (a : ℤ)))
+    kernel.mapIso _ _ (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε π π₁ e he (a : ℤ)))
       (asIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans H.w).app
-          (Scheme.Hom.relativeDifferentialForms (g ≫ π) (a : ℤ)) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ π) (a : ℤ)) ≫
         (Scheme.Modules.pushforward g₁).map
-          (Scheme.Hom.relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
             (by rw [← Category.assoc, H.w, Category.assoc, he, Category.assoc]) (a : ℤ))))
-      (Scheme.Hom.pullback_map_formsDirectImageComparison_comp H.w π π₁ e he (a : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.pullback_map_formsDirectImageComparison_comp H.w π π₁ e he (a : ℤ))
 
 end EtaleBaseChange
 
@@ -103,8 +103,8 @@ theorem isZero_blowupFormsKernelHigherDirectImage_of_iso {S X Z L P : Scheme.{u}
     (bL : L ⟶ X) (κ : L ⟶ Stacks.Blowup.blowUp i.ker) [IsIso κ] (hκ : κ ≫ blowupMap i = bL)
     (j₀ : P ⟶ L) (ε'' : P ⟶ Stacks.Blowup.exceptionalDivisor i.ker) [IsIso ε'']
     (hε : ε'' ≫ exceptionalInclusion i = j₀ ≫ κ) (a : ℕ) {K : L.Modules}
-    (eK : K ≅ kernel (Scheme.Hom.formsDirectImageComparison j₀ (bL ≫ f) (a : ℤ))) (q : ℤ)
-    (h : IsZero ((@Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
+    (eK : K ≅ kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j₀ (bL ≫ f) (a : ℤ))) (q : ℤ)
+    (h : IsZero ((@CategoryTheory.Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
       (HasDerivedCategory.standard _) (modulePushforward bL.toLRSHom.toShHom) _ _ q).obj K)) :
     IsZero (blowupFormsKernelHigherDirectImage f i (a : ℤ) q) := by
   have hb : IsPullback κ bL (blowupMap i) (𝟙 X) :=
@@ -120,7 +120,7 @@ theorem isZero_blowupFormsKernelHigherDirectImage_of_iso {S X Z L P : Scheme.{u}
       pullbackFormsDirectImageKernelIso hj _ (bL ≫ f) (𝟙 S) he a ≪≫ eK.symm
   have h₁ : IsZero ((modulePullback (Scheme.Hom.toLRSHom (𝟙 X)).toShHom).obj
       (blowupFormsKernelHigherDirectImage f i (a : ℤ) q)) :=
-    h.of_iso (hbc ≪≫ (@Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
+    h.of_iso (hbc ≪≫ (@CategoryTheory.Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
       (HasDerivedCategory.standard _) (modulePushforward bL.toLRSHom.toShHom) _ _ q).mapIso hK)
   exact h₁.of_iso (((Scheme.Modules.pullbackId X).app _).symm ≪≫
     (Stacks.ProjectiveBundleQuotients.pullbackIso (𝟙 X)).app _)
@@ -133,7 +133,7 @@ theorem isZero_blowupFormsKernelHigherDirectImage_of_iso_of_homology {S X Z L P 
     (κ : L ⟶ Stacks.Blowup.blowUp i.ker) [IsIso κ] (hκ : κ ≫ blowupMap i = bL) (j₀ : P ⟶ L)
     (ε'' : P ⟶ Stacks.Blowup.exceptionalDivisor i.ker) [IsIso ε'']
     (hε : ε'' ≫ exceptionalInclusion i = j₀ ≫ κ) (a : ℕ) {K : L.Modules}
-    (eK : K ≅ kernel (Scheme.Hom.formsDirectImageComparison j₀ (bL ≫ f) (a : ℤ)))
+    (eK : K ≅ kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j₀ (bL ≫ f) (a : ℤ)))
     (hL : HasDerivedCategory (ModuleSheaves L.toRingedSpace))
     (hX : HasDerivedCategory (ModuleSheaves X.toRingedSpace)) (q : ℤ)
     (h : IsZero ((@DerivedCategory.homologyFunctor _ _ _ hX q).obj
@@ -157,7 +157,7 @@ open Stacks.AlgebraicGeometry.ProjAndSpecTruncation (truncationConeData)
 /-- `𝒦^a_L` is the kernel of the comparison map on direct images of forms along the zero section:
 the restriction of forms is that map followed by an isomorphism. -/
 def coneFormsKernelIso (a : ℤ) :
-    coneFormsKernel R m n a ≅ kernel (Scheme.Hom.formsDirectImageComparison
+    coneFormsKernel R m n a ≅ kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
       (zeroSection (truncationConeData (yGrading R m n))) (coneToBase R m n) a) :=
   kernelIsoOfEq (coneFormsRestriction.eq_1 R m n a) ≪≫ kernelCompMono _ _
 

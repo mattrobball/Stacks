@@ -84,22 +84,24 @@ The three isomorphisms compose on the nose: the target of the chain is syntactic
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.RingedToposModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 
 /-- **The sections of the direct-image algebra `𝒜 = f_*𝒪_Y` over an étale chart of `X`
@@ -167,8 +169,8 @@ the statement it takes is
 `AlgebraicGeometry.Space.extendScalarsPreservesQuasicoherence`. -/
 theorem isQuasicoherentOnSite_directImageAlgebraPullback (hf : IsAffineHom B S hS f.hom)
     (G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f))
-    (hG : G.IsQuasicoherentOnSite) :
-    ((directImageAlgebraPullback B S hS f).obj G).IsQuasicoherentOnSite :=
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraPullback B S hS f).obj G)) :=
   isQuasicoherentOnSite_directImageAlgebraPullback_of_extendScalars B S hS f hf
     (extendScalarsPreservesQuasicoherence B S hS f hf) G hG
 
@@ -177,3 +179,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

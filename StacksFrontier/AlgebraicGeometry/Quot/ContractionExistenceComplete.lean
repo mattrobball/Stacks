@@ -38,13 +38,15 @@ This is the formal step of the proof of [Stacks, Tag 0E7C], done as the source d
   with the bound `dim Y₀ ≤ 1` replaced by `dim Xₛ ≤ 1`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Examples IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Examples _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ContractionExistenceComplete
 
@@ -59,9 +61,9 @@ private theorem baseSpecMap_comp_eq_id {Λ : Type u} [CommRing Λ] [IsLocalRing 
 
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
   (hc : IsAdicComplete (maximalIdeal Λ) Λ)
-  {X : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) [Flat fX]
-  {X₀ : Scheme.{u}} (pX₀ : X₀ ⟶ Spec (.of (ResidueField Λ))) {ιX : X₀ ⟶ X}
-  (hιX : IsPullback ιX pX₀ fX (closedPoint Λ))
+  {X : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.Flat fX]
+  {X₀ : AlgebraicGeometry.Scheme.{u}} (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ))) {ιX : X₀ ⟶ X}
+  (hιX : IsPullback ιX pX₀ fX (ContractionUniquenessComplete.closedPoint Λ))
 
 /-- The `n`-th truncation `X ×_Λ Λ/𝔪ⁿ⁺¹` of a flat `X` over `Spec Λ`, as a deformation of its
 special fibre. -/
@@ -71,11 +73,11 @@ def truncation (n : ℕ) :
   base := AdicTruncation.obj (selfObj Λ hc) n
   scheme := adicBaseChange Λ (maximalIdeal Λ) fX n
   toBase := pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)
-  flat := inferInstanceAs (Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
+  flat := inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
   specialMap := hιX.isoPullback.hom ≫ specialToLevel hc fX n
   specialCartesian := by
     have h := (IsPullback.of_horiz_isIso (fst := hιX.isoPullback.hom) (snd := pX₀)
-      (f := pullback.snd fX (closedPoint Λ)) (g := 𝟙 _)
+      (f := pullback.snd fX (ContractionUniquenessComplete.closedPoint Λ)) (g := 𝟙 _)
       ⟨by rw [IsPullback.isoPullback_hom_snd, Category.comp_id]⟩).paste_horiz
       (isPullback_specialToLevel hc fX n)
     rwa [Category.id_comp, levelPoint, baseSpecMap_eq_residueSpecMap] at h
@@ -118,10 +120,10 @@ instance isIso_levelPoint_zero : IsIso (levelPoint hc 0) := by
   rw [hb]
   infer_instance
 
-omit [Flat fX] in
+omit [AlgebraicGeometry.Flat fX] in
 /-- The special fibre of a morphism over `Spec Λ` is the restriction of each of its
 truncations. -/
-theorem specialMap_specialToLevel {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of Λ)) (c : X ⟶ Y)
+theorem specialMap_specialToLevel {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) (c : X ⟶ Y)
     (hcY : c ≫ fY = fX) (n : ℕ) :
     specialMap fX fY c hcY ≫ specialToLevel hc fY n =
       specialToLevel hc fX n ≫ adicBaseChangeMap Λ (maximalIdeal Λ) c hcY n := by
@@ -133,15 +135,15 @@ theorem specialMap_specialToLevel {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of Λ)) (c
       specialToLevel_snd, specialMap_snd_assoc]
 
 /-- Cancelling an inverse on the left of a commutative square. -/
-private theorem comp_eq_of_inv_comp {A B C D : Scheme.{u}} (β : A ⟶ B) (γ : B ⟶ A)
+private theorem comp_eq_of_inv_comp {A B C D : AlgebraicGeometry.Scheme.{u}} (β : A ⟶ B) (γ : B ⟶ A)
     (hβγ : β ≫ γ = 𝟙 A)
     (t : A ⟶ C) (β' : C ⟶ D) (s : B ⟶ D) (h : (γ ≫ t) ≫ β' = s) : t ≫ β' = β ≫ s := by
   rw [← h, ← Category.assoc, ← Category.assoc, hβγ, Category.id_comp]
 
 section Lift
 
-variable {Y₀ : Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
-  (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ)))
+variable {Y₀ : AlgebraicGeometry.Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
+  (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ)))
   (hh₀ : h₀ ≫ pY₀ = pX₀)
 
 /-- The forgetful functor from deformations of `h₀` to deformations of `Xₛ`. -/
@@ -167,7 +169,7 @@ abbrev liftTransition (n : ℕ) :
     truncationTransition hc fX pX₀ hιX n ≫ (liftIso hc fX pX₀ hιX h₀ pY₀ hh₀ n).inv)
 
 /-- The target of the `n`-th lift. -/
-abbrev T (n : ℕ) : Scheme.{u} := (lift hc fX pX₀ hιX h₀ pY₀ hh₀ n).left.target
+abbrev T (n : ℕ) : AlgebraicGeometry.Scheme.{u} := (lift hc fX pX₀ hιX h₀ pY₀ hh₀ n).left.target
 
 /-- The transitions of the targets. -/
 abbrev tTrans (n : ℕ) : T hc fX pX₀ hιX h₀ pY₀ hh₀ n ⟶ T hc fX pX₀ hιX h₀ pY₀ hh₀ (n + 1) :=
@@ -279,8 +281,8 @@ end Lift
 
 section Special
 
-variable {Y₀ : Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
-  (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ)))
+variable {Y₀ : AlgebraicGeometry.Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
+  (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ)))
   (hh₀ : h₀ ≫ pY₀ = pX₀)
   [(forget pX₀ h₀ pY₀ hh₀).IsEquivalence]
 
@@ -350,11 +352,11 @@ end Special
 
 section Algebraized
 
-variable {Y₀ : Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
-  (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ)))
+variable {Y₀ : AlgebraicGeometry.Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
+  (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ)))
   (hh₀ : h₀ ≫ pY₀ = pX₀)
   [(forget pX₀ h₀ pY₀ hh₀).IsEquivalence]
-  {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of Λ)) (k : ∀ n, T hc fX pX₀ hιX h₀ pY₀ hh₀ n ⟶ Y)
+  {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) (k : ∀ n, T hc fX pX₀ hιX h₀ pY₀ hh₀ n ⟶ Y)
   (hk : ∀ n, tTrans hc fX pX₀ hιX h₀ pY₀ hh₀ n ≫ k (n + 1) = k n)
   (hpb : ∀ n, IsPullback (k n) (q hc fX pX₀ hιX h₀ pY₀ hh₀ n) fY
       (adicThickeningι Λ (maximalIdeal Λ) n))
@@ -436,7 +438,7 @@ theorem g_compat (n : ℕ) :
 
 include hc h₀ pY₀ hh₀ k hpb in
 /-- Each truncation `Y ×_Λ Λ/𝔪ⁿ⁺¹` is flat over the `n`-th thickening. -/
-theorem flat_snd (n : ℕ) : Flat (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n)) := by
+theorem flat_snd (n : ℕ) : AlgebraicGeometry.Flat (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n)) := by
   have := (lift hc fX pX₀ hιX h₀ pY₀ hh₀ n).left.target_flat
   have := isIso_baseIso hc fX pX₀ hιX h₀ pY₀ hh₀ n
   have e : pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n) =
@@ -446,7 +448,7 @@ theorem flat_snd (n : ℕ) : Flat (pullback.snd fY (adicThickeningι Λ (maximal
   infer_instance
 
 /-- The identification of `Y₀` with the special fibre of an algebraization `Y`. -/
-def ψ : Y₀ ≅ pullback fY (closedPoint Λ) :=
+def ψ : Y₀ ≅ Limits.pullback fY (ContractionUniquenessComplete.closedPoint Λ) :=
   haveI := isIso_special hc fX pX₀ hιX h₀ pY₀ hh₀
   haveI : IsIso (specialToLevel hc fY 0) := (isPullback_specialToLevel hc fY 0).isIso_fst_of_isIso
   asIso (special hc fX pX₀ hιX h₀ pY₀ hh₀) ≪≫ κ hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb 0 ≪≫
@@ -461,7 +463,7 @@ theorem ψ_hom_specialToLevel :
 
 /-- `ψ` is an isomorphism over `Spec κ`. -/
 theorem ψ_hom_snd :
-    (ψ hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb).hom ≫ pullback.snd fY (closedPoint Λ) = pY₀ := by
+    (ψ hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb).hom ≫ pullback.snd fY (ContractionUniquenessComplete.closedPoint Λ) = pY₀ := by
   rw [← cancel_mono (levelPoint hc 0), Category.assoc, ← specialToLevel_snd hc fY 0,
     reassoc_of% ψ_hom_specialToLevel, κ_snd]
   simp only [q]
@@ -473,7 +475,7 @@ fibres to `h₀`, under the identification `ψ`. -/
 theorem ιX_comp_eq (h : X ⟶ Y) (hh : h ≫ fY = fX)
     (hn : ∀ n, adicBaseChangeMap Λ (maximalIdeal Λ) h hh n =
       g hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb n) :
-    ιX ≫ h = h₀ ≫ (ψ hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb).hom ≫ pullback.fst fY (closedPoint Λ) := by
+    ιX ≫ h = h₀ ≫ (ψ hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb).hom ≫ pullback.fst fY (ContractionUniquenessComplete.closedPoint Λ) := by
   have : IsIso (specialToLevel hc fY 0) := (isPullback_specialToLevel hc fY 0).isIso_fst_of_isIso
   have key : hιX.isoPullback.hom ≫ specialMap fX fY h hh =
       h₀ ≫ (ψ hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb).hom := by
@@ -483,8 +485,8 @@ theorem ιX_comp_eq (h : X ⟶ Y) (hh : h ≫ fY = fX)
     rw [reassoc_of% specialToLevel_srcMap hc fX pX₀ hιX h₀ pY₀ hh₀,
       reassoc_of% h₀_special hc fX pX₀ hιX h₀ pY₀ hh₀]
     exact (Category.assoc _ _ _).symm
-  have hfst : specialMap fX fY h hh ≫ pullback.fst fY (closedPoint Λ) =
-      pullback.fst fX (closedPoint Λ) ≫ h := pullback.lift_fst _ _ _
+  have hfst : specialMap fX fY h hh ≫ pullback.fst fY (ContractionUniquenessComplete.closedPoint Λ) =
+      pullback.fst fX (ContractionUniquenessComplete.closedPoint Λ) ≫ h := pullback.lift_fst _ _ _
   conv_lhs => rw [← hιX.isoPullback_hom_fst]
   rw [Category.assoc, ← hfst, ← Category.assoc, key, Category.assoc]
 
@@ -502,33 +504,33 @@ This is the formal step of the proof of [Stacks, Tag 0E7C]. -/
 theorem exists_contraction_of_specialFibre_of_isAdicComplete
     {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
     (hc : IsAdicComplete (maximalIdeal Λ) Λ)
-    {X : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) [IsProper fX] [Flat fX]
-    {X₀ : Scheme.{u}} (pX₀ : X₀ ⟶ Spec (.of (ResidueField Λ))) {ιX : X₀ ⟶ X}
-    (hιX : IsPullback ιX pX₀ fX (closedPoint Λ))
-    {Y₀ : Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
-    (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ))) [IsProper pY₀]
+    {X : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX]
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ))) {ιX : X₀ ⟶ X}
+    (hιX : IsPullback ιX pX₀ fX (ContractionUniquenessComplete.closedPoint Λ))
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
+    (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ))) [AlgebraicGeometry.IsProper pY₀]
     (hh₀ : h₀ ≫ pY₀ = pX₀)
     (hdim : topologicalKrullDim Y₀ ≤ 1)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of Λ)), IsProjectiveMorphism fY ∧ Flat fY ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)), IsProjectiveMorphism fY ∧ AlgebraicGeometry.Flat fY ∧
       ∃ (h : X ⟶ Y) (_ : h ≫ fY = fX) (j : Y₀ ⟶ Y),
-        IsPullback j pY₀ fY (closedPoint Λ) ∧ ιX ≫ h = h₀ ≫ j := by
+        IsPullback j pY₀ fY (ContractionUniquenessComplete.closedPoint Λ) ∧ ιX ≫ h = h₀ ≫ j := by
   have : (forget pX₀ h₀ pY₀ hh₀).IsEquivalence :=
     schemeMorphismSourceForgetful_isEquivalence_of_specialFibre _ _ _ _ h0 hR
   have := isIso_special hc fX pX₀ hιX h₀ pY₀ hh₀
-  have hq0 : IsProper (q hc fX pX₀ hιX h₀ pY₀ hh₀ 0) := by
+  have hq0 : AlgebraicGeometry.IsProper (q hc fX pX₀ hιX h₀ pY₀ hh₀ 0) := by
     rw [q_zero_eq]
     infer_instance
   have hdim0 : topologicalKrullDim (T hc fX pX₀ hιX h₀ pY₀ hh₀ 0) ≤ 1 := by
     rwa [← IsHomeomorph.topologicalKrullDim_eq _
-      (Scheme.homeoOfIso (asIso (special hc fX pX₀ hιX h₀ pY₀ hh₀))).isHomeomorph]
+      (AlgebraicGeometry.Scheme.homeoOfIso (asIso (special hc fX pX₀ hιX h₀ pY₀ hh₀))).isHomeomorph]
   obtain ⟨Y, fY, hproj, k, hk, hpb⟩ :=
     Stacks.FormalCurve.exists_isProjectiveMorphism_of_topologicalKrullDim_le_one Λ (maximalIdeal Λ)
       (q hc fX pX₀ hιX h₀ pY₀ hh₀) (tTrans hc fX pX₀ hιX h₀ pY₀ hh₀)
       (isPullback_tTrans hc fX pX₀ hιX h₀ pY₀ hh₀) hq0 hdim0
-  have : IsProper fY := isProper_of_isProjectiveMorphism fY hproj
+  have : AlgebraicGeometry.IsProper fY := isProper_of_isProjectiveMorphism fY hproj
   obtain ⟨⟨h, hh⟩, hn, -⟩ :=
     existsUnique_algebraization_adicBaseChangeMap_holds Λ (maximalIdeal Λ) hc fX fY
       (g hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb) (g_over hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb)
@@ -536,9 +538,9 @@ theorem exists_contraction_of_specialFibre_of_isAdicComplete
   set ψ' := ψ hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb
   refine ⟨Y, fY, hproj, flat_of_flat_pullback_adicThickeningι_maximalIdeal fY
       (flat_snd hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb),
-    h, hh, ψ'.hom ≫ pullback.fst fY (closedPoint Λ), ?_,
+    h, hh, ψ'.hom ≫ pullback.fst fY (ContractionUniquenessComplete.closedPoint Λ), ?_,
     ιX_comp_eq hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb h hh hn⟩
-  refine (IsPullback.of_hasPullback fY (closedPoint Λ)).of_iso ψ'.symm (Iso.refl _) (Iso.refl _)
+  refine (IsPullback.of_hasPullback fY (ContractionUniquenessComplete.closedPoint Λ)).of_iso ψ'.symm (Iso.refl _) (Iso.refl _)
     (Iso.refl _) (by simp) ?_ (by simp) (by simp)
   rw [Iso.refl_hom, Category.comp_id, Iso.symm_hom, Iso.eq_inv_comp]
   exact ψ_hom_snd hc fX pX₀ hιX h₀ pY₀ hh₀ fY k hpb
@@ -546,8 +548,8 @@ theorem exists_contraction_of_specialFibre_of_isAdicComplete
 /-- **The target of a contraction has at most the dimension of its source.** A universally
 closed, quasi-compact `f : X ⟶ Y` with `𝒪_Y ≅ f_*𝒪_X` is scheme-theoretically dominant, hence
 dominant and, being closed, surjective; so `dim Y ≤ dim X` by Stacks 02JF. -/
-theorem topologicalKrullDim_le_of_isIso_unitToPushforwardUnit {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversallyClosed f] [QuasiCompact f]
+theorem topologicalKrullDim_le_of_isIso_unitToPushforwardUnit {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.UniversallyClosed f] [AlgebraicGeometry.QuasiCompact f]
     (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f)) :
     topologicalKrullDim Y ≤ topologicalKrullDim X := by
   have := isSchemeTheoreticallyDominant_of_isIso_unitToPushforwardUnit f
@@ -561,24 +563,24 @@ bound on the special fibre of `X`: under the hypotheses of
 theorem exists_contraction_of_specialFibre_of_isAdicComplete'
     {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
     (hc : IsAdicComplete (maximalIdeal Λ) Λ)
-    {X : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) [IsProper fX] [Flat fX]
-    {X₀ : Scheme.{u}} (pX₀ : X₀ ⟶ Spec (.of (ResidueField Λ))) {ιX : X₀ ⟶ X}
+    {X : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX]
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ))) {ιX : X₀ ⟶ X}
     (hιX : IsPullback ιX pX₀ fX (ContractionUniquenessComplete.closedPoint Λ))
     (hdimX : topologicalKrullDim X₀ ≤ 1)
-    {Y₀ : Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
-    (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ))) [IsProper pY₀]
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (h₀ : X₀ ⟶ Y₀)
+    (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ))) [AlgebraicGeometry.IsProper pY₀]
     (hh₀ : h₀ ≫ pY₀ = pX₀)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of Λ)), IsProjectiveMorphism fY ∧ Flat fY ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)), IsProjectiveMorphism fY ∧ AlgebraicGeometry.Flat fY ∧
       ∃ (h : X ⟶ Y) (_ : h ≫ fY = fX) (j : Y₀ ⟶ Y),
         IsPullback j pY₀ fY (ContractionUniquenessComplete.closedPoint Λ) ∧ ιX ≫ h = h₀ ≫ j := by
-  have : IsProper pX₀ := by
+  have : AlgebraicGeometry.IsProper pX₀ := by
     rw [← hιX.isoPullback_hom_snd]
     infer_instance
-  have : IsProper (h₀ ≫ pY₀) := hh₀ ▸ inferInstance
-  have : IsProper h₀ := IsProper.of_comp h₀ pY₀
+  have : AlgebraicGeometry.IsProper (h₀ ≫ pY₀) := hh₀ ▸ inferInstance
+  have : AlgebraicGeometry.IsProper h₀ := AlgebraicGeometry.IsProper.of_comp h₀ pY₀
   exact exists_contraction_of_specialFibre_of_isAdicComplete hc fX pX₀ hιX
     h₀ pY₀ hh₀ ((topologicalKrullDim_le_of_isIso_unitToPushforwardUnit h₀ h0).trans hdimX) h0 hR
 
@@ -587,3 +589,4 @@ end ContractionExistenceComplete
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,13 +55,15 @@ spectrum of `A → C`.
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A presentation over a ring -/
 
@@ -227,7 +229,7 @@ end PresentationPushout
 
 /-! ### A `u`-model of the ring of global functions -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A `u`-model of the ring of global functions of an algebraic space over `S`: the `Shrink` of
 that `u`-small ring. -/
@@ -247,13 +249,13 @@ def globalFunctionsModelEquiv (X : AlgebraicSpaces B S hS) :
 /-! ### Functors of points of a morphism of schemes -/
 
 /-- A morphism of schemes, read on the functors of points over the big fppf site of `S`. -/
-abbrev schemePointsMap {T T' : Scheme.{u}} (f : T ⟶ T') :
+abbrev schemePointsMap {T T' : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ T') :
     schemePoints B S hS T ⟶ schemePoints B S hS T' :=
   Functor.whiskerLeft (BigFppfOver.toScheme B S hS).op (yoneda.map f)
 
 /-- A scheme-valued point of the functor of points, pushed along a morphism of schemes, is the
 composite of the point with that morphism. -/
-theorem yonedaEquiv_comp_schemePointsMap {U : BigFppfOver B S hS} {T T' : Scheme.{u}}
+theorem yonedaEquiv_comp_schemePointsMap {U : BigFppfOver B S hS} {T T' : AlgebraicGeometry.Scheme.{u}}
     (x : yoneda.obj U ⟶ schemePoints B S hS T) (f : T ⟶ T') :
     yonedaEquiv (x ≫ schemePointsMap B S hS f) = yonedaEquiv x ≫ f := by
   rw [yonedaEquiv_comp]
@@ -277,7 +279,7 @@ theorem commSq_chart_specOfGlobalFunctions (X : AlgebraicSpaces B S hS)
     (h : Fin n → Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤))
     (hrel : ∀ l, MvPolynomial.eval₂
       ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom) h (g l) = 0)
-    (p : X.obj ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))
+    (p : X.obj ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (hp : yonedaEquiv (V.obj.hom ≫ p) =
       specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom)) :
     V.obj.hom ≫ p =
@@ -285,12 +287,13 @@ theorem commSq_chart_specOfGlobalFunctions (X : AlgebraicSpaces B S hS)
           (coordinateHom g ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom)
             h hrel)) ≫
         schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := by
   apply yonedaEquiv.injective
   rw [hp, yonedaEquiv_comp_schemePointsMap, Equiv.apply_symm_apply, specMapOfGlobalHom,
-    specMapOfGlobalHom, Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    specMapOfGlobalHom, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     coordinateHom_comp_presentationStructureHom g _ h hrel]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,18 +48,20 @@ component lies in it, which forces its closure to contain every component and he
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The generic point of an irreducible component of a scheme. -/
-noncomputable def genericPointOfComponent {X : Scheme.{u}} (Z : irreducibleComponents X) : X :=
+noncomputable def genericPointOfComponent {X : AlgebraicGeometry.Scheme.{u}} (Z : irreducibleComponents X) : X :=
   Z.property.1.genericPoint
 
 /-- `genericPointOfComponent Z` is a generic point of the irreducible component `Z`. -/
-theorem genericPointOfComponent_isGeneric {X : Scheme.{u}} (Z : irreducibleComponents X) :
+theorem genericPointOfComponent_isGeneric {X : AlgebraicGeometry.Scheme.{u}} (Z : irreducibleComponents X) :
     IsGenericPoint (genericPointOfComponent Z) (Z : Set X) :=
   Z.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ Z.property)
 
@@ -68,11 +70,11 @@ points of all irreducible components.** This is
 `AlgebraicGeometry.exists_affineOpen_mem_of_genericPoints_irreducibleComponents` applied to the
 finitely many irreducible components of a Noetherian scheme. -/
 @[sga "3 VIA 3.2.1" "more general"]
-theorem exists_affineOpen_mem_and_genericPoints {X : Scheme.{u}} [IsNoetherian X] (x : X) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧
+theorem exists_affineOpen_mem_and_genericPoints {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (x : X) :
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧
       ∀ Z : irreducibleComponents X, genericPointOfComponent Z ∈ U := by
   classical
-  let : Finite (irreducibleComponents X) := finite_irreducibleComponents_of_isNoetherian
+  let : Finite (irreducibleComponents X) := AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   let : Fintype (irreducibleComponents X) := Fintype.ofFinite _
   let n := Fintype.card (irreducibleComponents X)
   let e : Fin n ≃ irreducibleComponents X := (Fintype.equivFin _).symm
@@ -86,7 +88,7 @@ theorem exists_affineOpen_mem_and_genericPoints {X : Scheme.{u}} [IsNoetherian X
   exact ⟨U, hU, hxU, fun W => by simpa [η, e] using hηU (Fintype.equivFin _ W)⟩
 
 /-- Membership in the infimum of a finite set of opens, from membership in each member. -/
-private theorem mem_finsetInf_of_mem_each {X : Scheme.{u}} (G : Finset X.Opens) (x : X)
+private theorem mem_finsetInf_of_mem_each {X : AlgebraicGeometry.Scheme.{u}} (G : Finset X.Opens) (x : X)
     (hx : ∀ W ∈ G, x ∈ W) : x ∈ G.inf id := by
   classical
   induction G using Finset.induction_on with
@@ -100,13 +102,13 @@ private theorem mem_finsetInf_of_mem_each {X : Scheme.{u}} (G : Finset X.Opens) 
 Each member of the cover contains the generic point of every irreducible component, so their
 intersection does too, and an open containing every generic point is dense. -/
 @[sga "3 VIA 3.2.1" "more general"]
-theorem exists_finite_dense_affine_open_cover {X : Scheme.{u}} [IsNoetherian X] :
+theorem exists_finite_dense_affine_open_cover {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] :
     ∃ (F : Finset X.Opens) (U : X.Opens),
-      (∀ V ∈ F, IsAffineOpen V) ∧ (∀ x : X, ∃ V ∈ F, x ∈ V) ∧
+      (∀ V ∈ F, AlgebraicGeometry.IsAffineOpen V) ∧ (∀ x : X, ∃ V ∈ F, x ∈ V) ∧
         (∀ V ∈ F, U ≤ V) ∧ Dense (U : Set X) := by
   classical
   let V : X → X.Opens := fun x => Classical.choose (exists_affineOpen_mem_and_genericPoints x)
-  have hV (x : X) : IsAffineOpen (V x) ∧ x ∈ V x ∧
+  have hV (x : X) : AlgebraicGeometry.IsAffineOpen (V x) ∧ x ∈ V x ∧
       ∀ Z : irreducibleComponents X, genericPointOfComponent Z ∈ V x :=
     Classical.choose_spec (exists_affineOpen_mem_and_genericPoints x)
   obtain ⟨t, ht⟩ := (isCompact_univ : IsCompact (Set.univ : Set X)).elim_finite_subcover
@@ -132,3 +134,4 @@ theorem exists_finite_dense_affine_open_cover {X : Scheme.{u}} [IsNoetherian X] 
     exact (hcl ▸ closure_mono hsingleton : Z ⊆ closure _) hxZ
 
 end AlgebraicGeometry
+end Stacks

@@ -35,9 +35,11 @@ modulo `I ^ (a * n)` and applying `f` form a compatible family and assemble into
 * [Stacks Project, Tag 0AL5](https://stacks.math.columbia.edu/tag/0AL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 universe u v w
 
@@ -65,7 +67,7 @@ public theorem pow_mul_le_comap_pow (f : R →ₐ[A] S) (ha : (I ^ a).map f ≤ 
 public def componentOfMapPowLe (f : R →ₐ[A] S) (ha : (I ^ a).map f ≤ J) (n : ℕ) :
     AdicCompletion I R →ₐ[A] S ⧸ J ^ n :=
   (Ideal.quotientMapₐ (R₁ := A) (J ^ n) f (pow_mul_le_comap_pow A f ha n)).comp
-    ((evalₐ I (a * n)).restrictScalars A)
+    ((_root_.AdicCompletion.evalₐ I (a * n)).restrictScalars A)
 
 /-- `componentOfMapPowLe A f ha n x` is the image under `f` of the reduction of `x` modulo
 `I ^ (a * n)`. -/
@@ -73,7 +75,7 @@ public theorem componentOfMapPowLe_apply (f : R →ₐ[A] S) (ha : (I ^ a).map f
     (x : AdicCompletion I R) :
     componentOfMapPowLe A f ha n x =
       Ideal.quotientMapₐ (R₁ := A) (J ^ n) f (pow_mul_le_comap_pow A f ha n)
-        (evalₐ I (a * n) x) :=
+        (_root_.AdicCompletion.evalₐ I (a * n) x) :=
   rfl
 
 /-- The level-`n` components are compatible with the reductions of the `J`-adic tower. -/
@@ -83,34 +85,34 @@ public theorem factorₐ_comp_componentOfMapPowLe (f : R →ₐ[A] S) (ha : (I ^
         (componentOfMapPowLe A f ha n) = componentOfMapPowLe A f ha m := by
   ext x
   have heval : Ideal.Quotient.factor (Ideal.pow_le_pow_right (Nat.mul_le_mul_left a hle))
-      (evalₐ I (a * n) x) = evalₐ I (a * m) x := factor_evalₐ I (Nat.mul_le_mul_left a hle) x
+      (_root_.AdicCompletion.evalₐ I (a * n) x) = _root_.AdicCompletion.evalₐ I (a * m) x := factor_evalₐ I (Nat.mul_le_mul_left a hle) x
   simp only [componentOfMapPowLe_apply, AlgHom.comp_apply, Ideal.Quotient.factorₐ_apply]
   rw [← heval]
-  induction evalₐ I (a * n) x using Quotient.inductionOn with
+  induction _root_.AdicCompletion.evalₐ I (a * n) x using Quotient.inductionOn with
   | _ z => rfl
 
 /-- The map of adic completions `R̂_I → Ŝ_J` induced by an `A`-algebra map `f : R → S`
 carrying `I ^ a` into `J`. -/
 public def algHomOfMapPowLe (f : R →ₐ[A] S) (ha : (I ^ a).map f ≤ J) :
     AdicCompletion I R →ₐ[A] AdicCompletion J S :=
-  liftAlgHom J (componentOfMapPowLe A f ha) (factorₐ_comp_componentOfMapPowLe A f ha)
+  _root_.AdicCompletion.liftAlgHom J (componentOfMapPowLe A f ha) (factorₐ_comp_componentOfMapPowLe A f ha)
 
 /-- The level-`n` reduction of `algHomOfMapPowLe A f ha x` is the image under `f` of the
 reduction of `x` modulo `I ^ (a * n)`. -/
 @[simp]
 public theorem evalₐ_algHomOfMapPowLe (f : R →ₐ[A] S) (ha : (I ^ a).map f ≤ J) (n : ℕ)
     (x : AdicCompletion I R) :
-    evalₐ J n (algHomOfMapPowLe A f ha x) =
+    _root_.AdicCompletion.evalₐ J n (algHomOfMapPowLe A f ha x) =
       Ideal.quotientMapₐ (R₁ := A) (J ^ n) f (pow_mul_le_comap_pow A f ha n)
-        (evalₐ I (a * n) x) :=
-  evalₐ_liftAlgHom _ _ _ _ _
+        (_root_.AdicCompletion.evalₐ I (a * n) x) :=
+  _root_.AdicCompletion.evalₐ_liftAlgHom _ _ _ _ _
 
 /-- The induced map is compatible with the canonical maps from the uncompleted rings. -/
 @[simp]
 public theorem algHomOfMapPowLe_of (f : R →ₐ[A] S) (ha : (I ^ a).map f ≤ J) (x : R) :
-    algHomOfMapPowLe A f ha (of I R x) = of J S (f x) := by
-  refine ext_evalₐ fun n ↦ ?_
-  rw [evalₐ_algHomOfMapPowLe, evalₐ_of, evalₐ_of]
+    algHomOfMapPowLe A f ha (_root_.AdicCompletion.of I R x) = _root_.AdicCompletion.of J S (f x) := by
+  refine _root_.AdicCompletion.ext_evalₐ fun n ↦ ?_
+  rw [evalₐ_algHomOfMapPowLe, _root_.AdicCompletion.evalₐ_of, _root_.AdicCompletion.evalₐ_of]
   rfl
 
 /-- The induced map is compatible with the algebra maps from the uncompleted rings. -/
@@ -132,7 +134,7 @@ public theorem algHomOfMapPowLe_comp (f : R →ₐ[A] S) (g : S →ₐ[A] T)
     (hab : (I ^ (a * b)).map (g.comp f) ≤ K) :
     (algHomOfMapPowLe A g hb).comp (algHomOfMapPowLe A f ha) =
       algHomOfMapPowLe A (g.comp f) hab := by
-  refine AlgHom.ext fun x ↦ ext_evalₐ fun n ↦ ?_
+  refine AlgHom.ext fun x ↦ _root_.AdicCompletion.ext_evalₐ fun n ↦ ?_
   induction x using AdicCompletion.induction_on with
   | h y => simp [mul_assoc]
 
@@ -148,18 +150,18 @@ public theorem exists_sub_mem_map_pow (I : Ideal R) (hI : I.FG) (m : ℕ)
     (x : AdicCompletion I R) :
     ∃ p : R, x - algebraMap R (AdicCompletion I R) p ∈
       (I ^ m).map (algebraMap R (AdicCompletion I R)) := by
-  obtain ⟨p, hp⟩ := Ideal.Quotient.mk_surjective (evalₐ I m x)
+  obtain ⟨p, hp⟩ := Ideal.Quotient.mk_surjective (_root_.AdicCompletion.evalₐ I m x)
   refine ⟨p, ?_⟩
-  have hofp : algebraMap R (AdicCompletion I R) p = of I R p := by
-    rw [algebraMap_apply, Algebra.algebraMap_self_apply]
-  have h0 : evalₐ I m (x - algebraMap R (AdicCompletion I R) p) = 0 := by
-    rw [map_sub, hofp, evalₐ_of, ← hp, sub_self]
-  have h1 : eval I R m (x - algebraMap R (AdicCompletion I R) p) = 0 := by
-    rw [← factor_evalₐ_eq_eval I _ (by simp), h0]
+  have hofp : algebraMap R (AdicCompletion I R) p = _root_.AdicCompletion.of I R p := by
+    rw [_root_.AdicCompletion.algebraMap_apply, Algebra.algebraMap_self_apply]
+  have h0 : _root_.AdicCompletion.evalₐ I m (x - algebraMap R (AdicCompletion I R) p) = 0 := by
+    rw [map_sub, hofp, _root_.AdicCompletion.evalₐ_of, ← hp, sub_self]
+  have h1 : _root_.AdicCompletion.eval I R m (x - algebraMap R (AdicCompletion I R) p) = 0 := by
+    rw [← _root_.AdicCompletion.factor_evalₐ_eq_eval I _ (by simp), h0]
     simp
   have h2 : x - algebraMap R (AdicCompletion I R) p ∈
       (I ^ m) • (⊤ : Submodule R (AdicCompletion I R)) := by
-    rw [pow_smul_top_eq_ker_eval hI]
+    rw [_root_.AdicCompletion.pow_smul_top_eq_ker_eval hI]
     exact h1
   rw [Ideal.smul_top_eq_map] at h2
   exact (Submodule.restrictScalars_mem R _ _).mp h2
@@ -171,14 +173,14 @@ section Uniqueness
 /-- The level-`n` reduction kills the ideal generated by `I ^ n` in the completion. -/
 public theorem evalₐ_eq_zero_of_mem_map_pow (I : Ideal R) (n : ℕ) {x : AdicCompletion I R}
     (hx : x ∈ (I ^ n).map (algebraMap R (AdicCompletion I R))) :
-    evalₐ I n x = 0 := by
+    _root_.AdicCompletion.evalₐ I n x = 0 := by
   have hle : (I ^ n).map (algebraMap R (AdicCompletion I R)) ≤
-      RingHom.ker (evalₐ I n).toRingHom := by
+      RingHom.ker (_root_.AdicCompletion.evalₐ I n).toRingHom := by
     rw [Ideal.map_le_iff_le_comap]
     intro c hc
     simp only [Ideal.mem_comap, RingHom.mem_ker]
-    change evalₐ I n (of I R c) = 0
-    rw [evalₐ_of]
+    change _root_.AdicCompletion.evalₐ I n (_root_.AdicCompletion.of I R c) = 0
+    rw [_root_.AdicCompletion.evalₐ_of]
     exact (Ideal.Quotient.eq_zero_iff_mem).mpr hc
   exact RingHom.mem_ker.mp (hle hx)
 
@@ -188,14 +190,14 @@ finitely generated, `f : R →ₐ[A] S` carries `I ^ a` into `J`, and two `A`-al
 public theorem algHom_ext_of_of (I : Ideal R) (hI : I.FG) (J : Ideal S) {a : ℕ}
     (f : R →ₐ[A] S) (ha : (I ^ a).map f ≤ J)
     (φ₁ φ₂ : AdicCompletion I R →ₐ[A] AdicCompletion J S)
-    (h₁ : ∀ p : R, φ₁ (of I R p) = of J S (f p))
-    (h₂ : ∀ p : R, φ₂ (of I R p) = of J S (f p)) :
+    (h₁ : ∀ p : R, φ₁ (_root_.AdicCompletion.of I R p) = _root_.AdicCompletion.of J S (f p))
+    (h₂ : ∀ p : R, φ₂ (_root_.AdicCompletion.of I R p) = _root_.AdicCompletion.of J S (f p)) :
     φ₁ = φ₂ := by
   have key : ∀ φ : AdicCompletion I R →ₐ[A] AdicCompletion J S,
-      (∀ p : R, φ (of I R p) = of J S (f p)) →
+      (∀ p : R, φ (_root_.AdicCompletion.of I R p) = _root_.AdicCompletion.of J S (f p)) →
       ∀ (n : ℕ) (x : AdicCompletion I R),
         x ∈ (I ^ (a * n)).map (algebraMap R (AdicCompletion I R)) →
-        evalₐ J n (φ x) = 0 := by
+        _root_.AdicCompletion.evalₐ J n (φ x) = 0 := by
     intro φ hφ n x hx
     have hcomp : ((φ : AdicCompletion I R →+* AdicCompletion J S)).comp
         (algebraMap R (AdicCompletion I R)) =
@@ -205,11 +207,11 @@ public theorem algHom_ext_of_of (I : Ideal R) (hI : I.FG) (J : Ideal S) {a : ℕ
       have hmem := Ideal.mem_map_of_mem (φ : AdicCompletion I R →+* AdicCompletion J S) hx
       rwa [Ideal.map_map, hcomp, ← Ideal.map_map] at hmem
     exact evalₐ_eq_zero_of_mem_map_pow J n (Ideal.map_mono (map_pow_mul_le_pow A f ha n) h)
-  refine AlgHom.ext fun x ↦ ext_evalₐ fun n ↦ ?_
+  refine AlgHom.ext fun x ↦ _root_.AdicCompletion.ext_evalₐ fun n ↦ ?_
   obtain ⟨p, hp⟩ := exists_sub_mem_map_pow I hI (a * n) x
   have e : ∀ φ : AdicCompletion I R →ₐ[A] AdicCompletion J S,
-      (∀ p : R, φ (of I R p) = of J S (f p)) →
-      evalₐ J n (φ x) = evalₐ J n (φ (of I R p)) := fun φ hφ ↦ by
+      (∀ p : R, φ (_root_.AdicCompletion.of I R p) = _root_.AdicCompletion.of J S (f p)) →
+      _root_.AdicCompletion.evalₐ J n (φ x) = _root_.AdicCompletion.evalₐ J n (φ (_root_.AdicCompletion.of I R p)) := fun φ hφ ↦ by
     rw [← sub_eq_zero, ← map_sub, ← map_sub]
     exact key φ hφ n _ hp
   rw [e φ₁ h₁, e φ₂ h₂, h₁, h₂]
@@ -219,3 +221,4 @@ end Uniqueness
 end AdicCompletion
 
 end
+end Stacks

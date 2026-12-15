@@ -77,9 +77,10 @@ topoi is an `AlgebraicGeometry.RingedToposHom`, whose structure morphism is the 
 * [Stacks Project, Tag 0GZW](https://stacks.math.columbia.edu/tag/0GZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -162,7 +163,7 @@ public noncomputable def toposMorphism :
     (topology B S hS) (SmallZariski.topology B S hS)
   adj := (inclusion B S hS).sheafAdjunctionCocontinuous (Type u)
     (topology B S hS) (SmallZariski.topology B S hS)
-  preservesFiniteLimits := Functor.preservesFiniteLimits_sheafPushforwardContinuous
+  preservesFiniteLimits := CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous
     (topology B S hS) (SmallZariski.topology B S hS) (inclusion B S hS) (Type u)
 
 /-- The identification of the inverse image of the structure sheaf with the structure sheaf of
@@ -309,7 +310,7 @@ public noncomputable def toposMorphism :
     (topology B S hS) (SmallEtale.topology B S hS)
   adj := (inclusion B S hS).sheafAdjunctionCocontinuous (Type u)
     (topology B S hS) (SmallEtale.topology B S hS)
-  preservesFiniteLimits := Functor.preservesFiniteLimits_sheafPushforwardContinuous
+  preservesFiniteLimits := CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous
     (topology B S hS) (SmallEtale.topology B S hS) (inclusion B S hS) (Type u)
 
 /-- The identification of the inverse image of the structure sheaf with the structure sheaf of
@@ -383,3 +384,4 @@ end SmallAffineEtale
 end AlgebraicGeometry
 
 end
+end Stacks

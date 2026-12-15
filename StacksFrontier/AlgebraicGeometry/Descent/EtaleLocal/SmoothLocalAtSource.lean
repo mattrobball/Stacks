@@ -70,13 +70,15 @@ hypothesis.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Smoothness of morphisms of schemes is local on the source for the étale topology.
 
@@ -84,34 +86,34 @@ This is the étale case of Tag 036H applied to smoothness. Its only non-formal i
 smooth case of Tag 02KM, the descent of smoothness along a surjective étale morphism. -/
 @[sga "1 II 1.3" "(iii), special case"]
 instance Smooth.isLocalAtSource_etalePrecoverage :
-    MorphismProperty.IsLocalAtSource (@Smooth : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  letI : MorphismProperty.RespectsLeft (@Smooth.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  letI : MorphismProperty.RespectsLeft (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     { precomp := fun i hi f hf => by
-        have : Etale i := hi
-        have : Smooth f := hf
+        have : AlgebraicGeometry.Etale i := hi
+        have : AlgebraicGeometry.Smooth f := hf
         exact inferInstance }
-  letI : IsZariskiLocalAtSource (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
-  letI : IsZariskiLocalAtTarget (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth.{u}) (Q := RingHom.Smooth)
-  isLocalAtSource_etale_of_affine_descent (@Smooth.{u}) fun g f hg hg' hcomp =>
-    have : Surjective g := hg
-    have : Etale g := hg'
-    have : Smooth (g ≫ f) := hcomp
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth.{u}) (Q := RingHom.Smooth)
+  isLocalAtSource_etale_of_affine_descent (@AlgebraicGeometry.Smooth.{u}) fun g f hg hg' hcomp =>
+    have : AlgebraicGeometry.Surjective g := hg
+    have : AlgebraicGeometry.Etale g := hg'
+    have : AlgebraicGeometry.Smooth (g ≫ f) := hcomp
     Stacks.Smooth.smooth_of_comp_surjective_smooth g f
 
 /-- **Stacks Project, Tag 04R3, smooth case.** Being a smooth morphism of schemes is étale
 local on the source and target. -/
 @[stacks 04R3 "smooth", sga "1 II 1.3" "special case"]
 theorem Smooth.isEtaleLocalOnSourceAndTarget :
-    IsEtaleLocalOnSourceAndTarget (@Smooth : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   smooth_isEtaleLocalOnSourceAndTarget
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks Project, Tag 03ZE.** Smoothness of morphisms of algebraic spaces over `S` is
 stable under base change. -/
@@ -126,3 +128,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,12 +61,12 @@ the Gysin map at infinity
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Finset
@@ -200,7 +200,7 @@ theorem modificationInfinityChernClass_two_derivedTensor :
           (modificationInfinityMul C f b z₁ z₂
             (closedCoverRankChoose C (modificationProjectionAtInfinity f b ≫ f) t₁
               (pullback.fst (modificationProjectionAtInfinity f b) z₁)
-              (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₁ hQp₁)
+              (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₁ hQp₁)
               (range_union_range_pullbackFst_eq_univ z₁ t₁ hT₁)
               (isZero_derivedPullback_inclusionAtInfinity C f b hzero₁) 2 two_pos)
             (supportedMul C (pullback.fst (modificationProjectionAtInfinity f b) z₂ ≫
@@ -249,7 +249,7 @@ theorem modificationInfinityChernClass_two_derivedTensor :
             (pullbackFstTestIso_inv_fst_comp_fst z₁ z₂ _)
             (closedCoverRankChoose C (modificationProjectionAtInfinity f b ≫ f) t₂
               (pullback.fst (modificationProjectionAtInfinity f b) z₂)
-              (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₂ hQp₂)
+              (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₂ hQp₂)
               (range_union_range_pullbackFst_eq_univ z₂ t₂ hT₂)
               (isZero_derivedPullback_inclusionAtInfinity C f b hzero₂) 2 two_pos)
             (supportedMul C (pullback.fst (modificationProjectionAtInfinity f b) z₁ ≫
@@ -264,10 +264,10 @@ theorem modificationInfinityChernClass_two_derivedTensor :
   let ι := modificationInclusionAtInfinity f b
   let iW := pullback.fst π (pullback.fst z₁ z₂ ≫ z₁)
   have hQ := hasDefinedChernClasses_derivedTensor hQ₁ hQ₂
-  have hP₁ : RingedSpace.IsPerfect.{u, u + 1} ((derivedPullback ι.toLRSHom.toShHom).obj Q₁) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₁ hQp₁
-  have hP₂ : RingedSpace.IsPerfect.{u, u + 1} ((derivedPullback ι.toLRSHom.toShHom).obj Q₂) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₂ hQp₂
+  have hP₁ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} ((derivedPullback ι.toLRSHom.toShHom).obj Q₁) :=
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₁ hQp₁
+  have hP₂ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} ((derivedPullback ι.toLRSHom.toShHom).obj Q₂) :=
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₂ hQp₂
   have hiso := perfectChernClass_congr C (iW ≫ π ≫ f)
     ((hQ.derivedPullback ι).derivedPullback iW)
     ((hasDefinedChernClasses_derivedTensor (hQ₁.derivedPullback ι)
@@ -408,7 +408,7 @@ theorem modificationChernClass_two_derivedTensor
             (modificationLocalization C f b hA z₁
               (closedCoverRankChoose C (modificationProjectionAtInfinity f b ≫ f) t₁
                 (pullback.fst (modificationProjectionAtInfinity f b) z₁)
-                (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₁ hQp₁)
+                (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₁ hQp₁)
                 (range_union_range_pullbackFst_eq_univ z₁ t₁ hT₁)
                 (isZero_derivedPullback_inclusionAtInfinity C f b hzero₁) 2 two_pos))
             (supportedMul C (z₂ ≫ f) f z₂ rfl
@@ -441,7 +441,7 @@ theorem modificationChernClass_two_derivedTensor
             (modificationLocalization C f b hA z₂
               (closedCoverRankChoose C (modificationProjectionAtInfinity f b ≫ f) t₂
                 (pullback.fst (modificationProjectionAtInfinity f b) z₂)
-                (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₂ hQp₂)
+                (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ Q₂ hQp₂)
                 (range_union_range_pullbackFst_eq_univ z₂ t₂ hT₂)
                 (isZero_derivedPullback_inclusionAtInfinity C f b hzero₂) 2 two_pos))
             (supportedMul C (z₁ ≫ f) f z₁ rfl
@@ -691,9 +691,9 @@ theorem localizedChern_two_derivedTensor_of_isLocallyBoundedFiniteLocallyFree :
     ((LocalizedChernData.ofIsZero C f z₂ E₂ hE₂ h₂ p).toSituation
       hc₂).modificationChernClass_derivedPullback_graphObject b hA (pullback.snd b₁ b₂) hb₂ hfin₂
       h₂ hp _
-  have hQp₁ := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+  have hQp₁ := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (pullback.fst b₁ b₂).toLRSHom.toShHom _ (isPerfect_graphObject C f E₁ hE₁)
-  have hQp₂ := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+  have hQp₂ := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (pullback.snd b₁ b₂).toLRSHom.toShHom _ (isPerfect_graphObject C f E₂ hE₂)
   have hF₁ := nonempty_derivedPullback_affineChart_derivedPullback_iso f (pullback.fst b₁ b₂) rfl
     S₁.nonempty_derivedPullback_affineChart_graphObject
@@ -702,7 +702,7 @@ theorem localizedChern_two_derivedTensor_of_isLocallyBoundedFiniteLocallyFree :
   have keyr₁ : modificationLocalization C f b hA z₁
       (closedCoverRankChoose C (modificationProjectionAtInfinity f b ≫ f) t₁
         (pullback.fst (modificationProjectionAtInfinity f b) z₁)
-        (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ hQp₁)
+        (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ hQp₁)
         (range_union_range_pullbackFst_eq_univ z₁ t₁ hT₁)
         (isZero_derivedPullback_inclusionAtInfinity C f b hzero₁) 2 two_pos) =
       (LocalizedChernData.ofIsZero C f z₁ E₁ hE₁ h₁ 0).rankChoose h₁ 2 two_pos :=
@@ -711,7 +711,7 @@ theorem localizedChern_two_derivedTensor_of_isLocallyBoundedFiniteLocallyFree :
   have keyr₂ : modificationLocalization C f b hA z₂
       (closedCoverRankChoose C (modificationProjectionAtInfinity f b ≫ f) t₂
         (pullback.fst (modificationProjectionAtInfinity f b) z₂)
-        (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ hQp₂)
+        (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ hQp₂)
         (range_union_range_pullbackFst_eq_univ z₂ t₂ hT₂)
         (isZero_derivedPullback_inclusionAtInfinity C f b hzero₂) 2 two_pos) =
       (LocalizedChernData.ofIsZero C f z₂ E₂ hE₂ h₂ 0).rankChoose h₂ 2 two_pos :=

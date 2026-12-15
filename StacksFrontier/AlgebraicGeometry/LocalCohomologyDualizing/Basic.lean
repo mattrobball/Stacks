@@ -36,7 +36,8 @@ enlarged to `max u v` to match that construction.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -99,9 +100,9 @@ theorem compareTorsionFunctorsData_nonempty
       fun M => IsIPowerTorsion A M I
     let : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     let : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     let : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     have hmap :
         (derivedPowerTorsionProperty A I hI).ι.map
             ((derivedPowerTorsion.{u, v} A I hI ⋙
@@ -164,3 +165,4 @@ noncomputable def compareTorsionFunctors
   (compareTorsionFunctorsData.{u, v} A I hI).1
 
 end Dualizing
+end Stacks

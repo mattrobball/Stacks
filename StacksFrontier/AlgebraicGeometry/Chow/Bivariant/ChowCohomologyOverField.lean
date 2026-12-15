@@ -224,8 +224,8 @@ Nothing here mentions bivariant classes: this is a statement about Chow homology
 alone. Flatness of `v` is not assumed: Mathlib's instances find it, the base being integral with
 a one-point space. -/
 def IntegralFundamentalClassIsFlatPullback (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] (hS1 : FlatPullbackDescends C) : Prop :=
-  ∀ {T : Scheme.{u}} (sT : T ⟶ C.S) [LocallyOfFiniteType sT] [IsIntegral T]
+    [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C) : Prop :=
+  ∀ {T : Scheme.{u}} (sT : T ⟶ C.S) [LocallyOfFiniteType sT] [AlgebraicGeometry.IsIntegral T]
       (sS : C.S ⟶ C.S) [LocallyOfFiniteType sS] (_hsS : sS = 𝟙 C.S)
       (v : T ⟶ C.S) [LocallyOfFiniteType v] (hv : v ≫ sS = sT),
     ∃ (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension v r),
@@ -243,10 +243,10 @@ pullback of `[Spec k]` along `T ⟶ Spec k`, and cap product commutes with flat 
 second law of Stacks 0B76 — so `c ∩ [T]` is the flat pullback of `c ∩ [Spec k]` along the base
 change of `T ⟶ Spec k` to `X`. -/
 theorem cap_fundamentalChowClass_eq_zero_of_cap_baseFundamentalClass_eq_zero
-    [Subsingleton C.S] [IsIntegral C.S] (hS1 : FlatPullbackDescends C)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C)
     (hfund : IntegralFundamentalClassIsFlatPullback C hS1)
     (c : bivariantToBase C G sX p) (hc : c.cap (𝟙 C.S) 0 (baseFundamentalClass C) = 0)
-    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ) :
+    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ) :
     c.cap (g ≫ 𝟙 C.S) k (fundamentalChowClass C ((g ≫ 𝟙 C.S) ≫ 𝟙 C.S) k) = 0 := by
   have hb : g ≫ (𝟙 C.S ≫ 𝟙 C.S) = (g ≫ 𝟙 C.S) ≫ 𝟙 C.S := by simp
   obtain ⟨r, hr, hzero, heq⟩ :=
@@ -280,7 +280,7 @@ the fundamental class of every integral scheme locally of finite type over the b
 fundamental classes are flat pullbacks of the fundamental class of the base, so the flat-pullback
 law of Stacks 0B76 computes them all from `c ∩ [Spec k]`. -/
 theorem eq_of_cap_baseFundamentalClass_eq
-    [Subsingleton C.S] [IsIntegral C.S] (hS1 : FlatPullbackDescends C)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C)
     (hfund : IntegralFundamentalClassIsFlatPullback C hS1)
     {c d : bivariantToBase C G sX p}
     (h : c.cap (𝟙 C.S) 0 (baseFundamentalClass C) = d.cap (𝟙 C.S) 0 (baseFundamentalClass C)) :
@@ -301,7 +301,7 @@ implementation notes of this module. -/
 @[stacks 0FBW "injectivity of the canonical identification, for the base being the spectrum of a \
 field; hS1 is Stacks 02S1 and hfund is Stacks 02NK with Stacks 02R4"]
 theorem bivariantToBaseEval_injective
-    [Subsingleton C.S] [IsIntegral C.S] (hS1 : FlatPullbackDescends C)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C)
     (hfund : IntegralFundamentalClassIsFlatPullback C hS1) :
     Function.Injective (bivariantToBaseEval C G sX p) := fun _ _ h ↦
   eq_of_cap_baseFundamentalClass_eq C G sX p hS1 hfund

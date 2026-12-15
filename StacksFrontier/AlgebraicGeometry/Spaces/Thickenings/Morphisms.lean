@@ -29,17 +29,19 @@ when `f'` is.
 * [Stacks Project, Tag 09ZY](https://stacks.math.columbia.edu/tag/09ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of a thickening of an algebraic space is a bijection on points. -/
 theorem bijective_pointsMap_ι_of_isThickening {X : AlgebraicSpaces B S hS}
@@ -80,3 +82,4 @@ theorem isQuasiCompactSpace_iff_of_isHomeomorph_pointsMap {P Q : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

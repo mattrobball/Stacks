@@ -69,7 +69,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) {U : X.Opens} {V : S.Opens}
 /-- **Sections over an open `W` of a sheaf of `f^{-1}𝒪_S`-modules on `X`, as an abelian
 group.** -/
 def sectionsAbFunctor (W : X.Opens) :
-    _root_.SheafOfModules.{u} (_root_.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
+    _root_.SheafOfModules.{u} (SheafOfModules.underlyingRingSheaf
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)) ⥤ AddCommGrpCat.{u} :=
   _root_.SheafOfModules.toSheaf _ ⋙
     (sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj (op W)
@@ -81,14 +81,14 @@ instance sectionsAbFunctor_additive (W : X.Opens) : (sectionsAbFunctor f W).Addi
 /-- **`Γ(Ω^•_{X/S}, W)`, as a cochain complex of abelian groups**: the relative de Rham complex
 of `f`, read on sections over the open `W` degree by degree. -/
 def deRhamSectionsAbComplex (W : X.Opens) : CochainComplex AddCommGrpCat.{u} ℕ :=
-  ((sectionsAbFunctor f W).mapHomologicalComplex (ComplexShape.up ℕ)).obj f.deRhamComplex
+  ((sectionsAbFunctor f W).mapHomologicalComplex (ComplexShape.up ℕ)).obj (AlgebraicGeometry.Scheme.Hom.deRhamComplex f)
 
 /-- The arrows of the complex of sections are the de Rham differentials of `Ω^•_{X/S}`, read on
 sections over `W`. -/
 theorem deRhamSectionsAbComplex_d_apply (W : X.Opens) (p q : ℕ)
     (x : (deRhamSectionsAbComplex f W).X p) :
     ((deRhamSectionsAbComplex f W).d p q).hom x =
-      ((f.deRhamComplex.d p q).val.app (op W)).hom x :=
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d p q).val.app (op W)).hom x :=
   rfl
 
 /-- **`Ω^•_{Γ(X,U)/Γ(S,V)}`, as a cochain complex of abelian groups**: the algebraic de Rham
@@ -126,7 +126,7 @@ applied to the degreewise comparison of abelian groups is the de Rham differenti
 theorem deRhamSectionsAbComplex_d_sectionsAbTermMap (p : ℕ)
     (x : (ringDeRhamAbComplex f e).X p) :
     ((deRhamSectionsAbComplex f U).d p (p + 1)).hom ((sectionsAbTermMap f hU hV e p).hom x) =
-      ((f.deRhamComplex.d p (p + 1)).val.app (op U)).hom
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d p (p + 1)).val.app (op U)).hom
         ((formsSectionsIso f hU hV e p).inv.hom x) :=
   rfl
 

@@ -27,11 +27,13 @@ minimality together with the union condition makes it irreducible.
   Noetherian induction on the approximating space of Stacks 07SU.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Set
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -97,3 +99,4 @@ theorem exists_mem_univ_subset_of_isIrreducible_step (G : Set (Set X)) (hne : G.
 end TopologicalSpace
 
 end
+end Stacks

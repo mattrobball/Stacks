@@ -57,13 +57,15 @@ implies all three: a geometrically integral scheme over a field is integral.
 * [Stacks Project, Tag 054Q](https://stacks.math.columbia.edu/tag/054Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Tag 04L7, condition (3) implies condition (1).** Let `k` be a field and let `X` be an
 integral scheme over `k` which is geometrically integral.  Then every global section of `X` which
@@ -72,10 +74,10 @@ is integral over `k` is a constant, i.e. the integral closure of `k` in `Γ(X, �
 This is `AlgebraicGeometry.integralClosure_globalSections_eq_bot_of_geometricallyIntegral` in the
 elementwise spelling that the proof of 04L7 under condition (1) consumes. -/
 theorem mem_range_of_isIntegralElem_of_geometricallyIntegral (k : Type u) [Field k]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsIntegral X] (hgi : GeometricallyIntegral f)
-    (a : Γ(X, ⊤)) (ha : (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a) :
-    a ∈ Set.range ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X] (hgi : AlgebraicGeometry.GeometricallyIntegral f)
+    (a : Γ(X, ⊤)) (ha : (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a) :
+    a ∈ Set.range ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have hmem : a ∈ integralClosure k Γ(X, ⊤) := ha
   rw [integralClosure_globalSections_eq_bot_of_geometricallyIntegral k X f hgi] at hmem
   exact Algebra.mem_bot.mp hmem
@@ -89,16 +91,17 @@ group.
 Condition (3) implies condition (1) by `mem_range_of_isIntegralElem_of_geometricallyIntegral`, and
 `fg_units_quotient_of_integrallyClosed` is the proposition under condition (1). -/
 @[stacks 04L7 "geometrically_integral"]
-theorem fg_units_quotient_of_geometricallyIntegral (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [ConnectedSpace X] [IsReduced X] [LocallyOfFiniteType f]
-    (hX : (irreducibleComponents (X : Type u)).Finite) (hgi : GeometricallyIntegral f) :
+theorem fg_units_quotient_of_geometricallyIntegral (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hX : (irreducibleComponents (X : Type u)).Finite) (hgi : AlgebraicGeometry.GeometricallyIntegral f) :
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) :=
-  have : GeometricallyIntegral f := hgi
-  have : IsIntegral X := GeometricallyIntegral.isIntegral_of_subsingleton f
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) :=
+  have : AlgebraicGeometry.GeometricallyIntegral f := hgi
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton f
   fg_units_quotient_of_integrallyClosed k X f hX fun a ha =>
     mem_range_of_isIntegralElem_of_geometricallyIntegral k X f hgi a ha
 
 end AlgebraicGeometry
 
 end
+end Stacks

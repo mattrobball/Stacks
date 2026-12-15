@@ -60,14 +60,16 @@ Fourier-Mukai computations are at the same model.
 * [Stacks Project, Tag 0FX5](https://stacks.math.columbia.edu/tag/0FX5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 open Stacks.Perfect.BoundedLocallyFreeComplexes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -78,22 +80,22 @@ attribute [local instance 100000] HasDerivedCategory.standard
 This is the proof of [Stacks, Tag 0FZ6] after its first sentence, which invokes
 [Stacks, Tag 0FZ5]. -/
 theorem isStrongTriangulatedGenerator_perfectDerivedCategory_of_diagonal {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Flat f] (E G : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] (E G : X.Modules)
     (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (hG : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) G)
-    (hdiag : (ObjectProperty.singleton ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
+    (hdiag : (ObjectProperty.singleton ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
           (externalTensorProduct f f E G))).triangEnvelope
-        ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
-          ((Scheme.Modules.pushforward (pullback.diagonal f)).obj
+        ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.diagonal f)).obj
             (SheafOfModules.unit X.ringCatSheaf)))) :
     (ObjectProperty.singleton (⟨(DerivedCategory.singleFunctor X.Modules 0).obj G,
       isPerfect_single_of_isFiniteLocallyFree' G hG⟩ : PerfectDerivedCategory X)
       ).IsStrongTriangulatedGenerator := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   -- The level is read off the single object `𝒪_Δ`, once and for all.
   obtain ⟨n, hn⟩ := (ObjectProperty.prop_triangEnvelope_iff _ _).1 hdiag
-  refine isStrongTriangulatedGenerator_of_triangEnvelopeIter_map_ι
+  refine CategoryTheory.ObjectProperty.isStrongTriangulatedGenerator_of_triangEnvelopeIter_map_ι
     (fun K : DerivedCategory X.Modules =>
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K) _ n fun K => ?_
   have hle : ObjectProperty.singleton ((DerivedCategory.singleFunctor X.Modules 0).obj G) ≤
@@ -110,7 +112,7 @@ theorem isStrongTriangulatedGenerator_perfectDerivedCategory_of_diagonal {k : Ty
   -- Push `𝒪_Δ ∈ ⟨ℰ ⊠ 𝒢⟩ₙ` forward along the exact functor `Ψ_K`.
   have hK := Stacks.TriangulatedGenerators.triangEnvelopeIter_inverseImage_of_le
     (fourierMukaiKernelFunctor f f K.obj)
-    (P := ObjectProperty.singleton ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
+    (P := ObjectProperty.singleton ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
       (externalTensorProduct f f E G)))
     (Q := ObjectProperty.singleton ((DerivedCategory.singleFunctor X.Modules 0).obj G))
     (singleton_le_iff.2
@@ -129,9 +131,9 @@ The generator is the module `𝒢` of [Stacks, Tag 0FZ5] placed in degree zero, 
 smooth morphism being flat. -/
 @[stacks 0FZ6]
 theorem exists_isStrongTriangulatedGenerator_perfectDerivedCategory {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
     ∃ G : PerfectDerivedCategory X, (ObjectProperty.singleton G).IsStrongTriangulatedGenerator := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨E, G, hE, hG, hdiag⟩ :=
     exists_finiteLocallyFree_triangEnvelope_diagonal f
   exact ⟨_, isStrongTriangulatedGenerator_perfectDerivedCategory_of_diagonal f E G hE hG hdiag⟩
@@ -139,3 +141,4 @@ theorem exists_isStrongTriangulatedGenerator_perfectDerivedCategory {k : Type u}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -25,6 +25,7 @@ which `Rf_*`, `Lf^*` and the derived internal Hom of algebraic spaces live.
 * [Stacks Project, Tag 0D6H](https://stacks.math.columbia.edu/tag/0D6H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
@@ -35,17 +36,18 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- The ring map `Γ(Y, 𝒪_Y) ⟶ Γ(X, 𝒪_X)` of a morphism of algebraic spaces, induced on global
 sections by its morphism of small étale ringed topoi. -/
@@ -83,3 +85,4 @@ def derivedModulePushforwardGlobalSectionsIso (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

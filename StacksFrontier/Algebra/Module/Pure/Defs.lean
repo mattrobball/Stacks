@@ -14,9 +14,11 @@ short exact sequences, and *pure projective* when `Hom(P, -)` does.
 * [Stacks Project, Tag 06ZY](https://stacks.math.columbia.edu/tag/06ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 section
 
@@ -65,3 +67,4 @@ end
 end Module
 
 end
+end Stacks

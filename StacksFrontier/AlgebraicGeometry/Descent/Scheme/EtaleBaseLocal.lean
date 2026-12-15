@@ -90,6 +90,7 @@ open, compatible with its projection, and faithfulness says there is at most one
 * [Stacks Project, Tag 0BTM](https://stacks.math.columbia.edu/tag/0BTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -97,21 +98,23 @@ noncomputable section
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### The glued scheme of a datum with étale pieces -/
 
 namespace Scheme.GlueDataOverBase
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **A scheme glued over a base is étale over it as soon as each piece is.** Being étale is
 Zariski-local on the source and the charts of the glued scheme cover it, so it is enough that
 the structure morphism of each piece be étale. -/
-lemma etale_toBase {S : Scheme.{u}} (G : Scheme.GlueDataOverBase S)
-    (h : ∀ i, Etale (G.proj i)) : Etale G.toBase :=
-  have _ : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  IsZariskiLocalAtSource.of_openCover (P := @Etale) G.toGlueData.openCover fun i ↦ by
+lemma etale_toBase {S : AlgebraicGeometry.Scheme.{u}} (G : Scheme.GlueDataOverBase S)
+    (h : ∀ i, AlgebraicGeometry.Etale (G.proj i)) : AlgebraicGeometry.Etale G.toBase :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.Etale) G.toGlueData.openCover fun i ↦ by
     have hfac : G.toGlueData.openCover.f i ≫ G.toBase = G.proj i := G.ι_toBase i
     rw [hfac]
     exact h i
@@ -120,7 +123,7 @@ end Scheme.GlueDataOverBase
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f}
 
 attribute [local implicit_reducible] restrictOpen
 
@@ -136,9 +139,9 @@ lemma toDescended_proj (C : D.BaseChart T) :
 
 /-- The descended scheme attached to an étale chart is étale over the base of the descended
 datum. -/
-private instance etale_toDescended_base_hom (C : D.BaseChart T) [Etale C.base.hom] :
-    Etale C.toDescended.base.hom :=
-  inferInstanceAs (Etale C.base.hom)
+private instance etale_toDescended_base_hom (C : D.BaseChart T) [AlgebraicGeometry.Etale C.base.hom] :
+    AlgebraicGeometry.Etale C.toDescended.base.hom :=
+  inferInstanceAs (AlgebraicGeometry.Etale C.base.hom)
 
 /-- Compatibility with the projections of the descended schemes is the same as with those of
 the charts. -/
@@ -152,7 +155,7 @@ private lemma toDescended_proj_comp_eq_iff (C C' : D.BaseChart T) (e : C.base �
 the two charts compatible with their projections. -/
 theorem existsUnique_hom_comp_proj_eq
     (hff : (etaleDescentFunctor (pullback.snd f T.ι)).FullyFaithful)
-    (C C' : D.BaseChart T) [Etale C.base.hom] [Etale C'.base.hom] :
+    (C C' : D.BaseChart T) [AlgebraicGeometry.Etale C.base.hom] [AlgebraicGeometry.Etale C'.base.hom] :
     ∃! e : C.base ⟶ C'.base, C.proj ≫ e.left = C'.proj := by
   obtain ⟨e, he, huniq⟩ :=
     Descended.existsUnique_hom_comp_proj_eq hff C.toDescended C'.toDescended
@@ -162,13 +165,13 @@ theorem existsUnique_hom_comp_proj_eq
 /-- **A morphism over `T` compatible with the projections of two charts is unique**, when the
 étale descent functor over `T` is faithful. -/
 theorem eq_of_proj_comp_eq (hfaith : (etaleDescentFunctor (pullback.snd f T.ι)).Faithful)
-    (C C' : D.BaseChart T) [Etale C.base.hom] [Etale C'.base.hom] {e e' : C.base ⟶ C'.base}
+    (C C' : D.BaseChart T) [AlgebraicGeometry.Etale C.base.hom] [AlgebraicGeometry.Etale C'.base.hom] {e e' : C.base ⟶ C'.base}
     (he : C.proj ≫ e.left = C'.proj) (he' : C.proj ≫ e'.left = C'.proj) : e = e' :=
   Descended.eq_of_proj_comp_eq hfaith C.toDescended C'.toDescended
     ((toDescended_proj_comp_eq_iff C C' e).mpr he) ((toDescended_proj_comp_eq_iff C C' e').mpr he')
 
 variable (hff : (etaleDescentFunctor (pullback.snd f T.ι)).FullyFaithful)
-  (C C' : D.BaseChart T) [Etale C.base.hom] [Etale C'.base.hom]
+  (C C' : D.BaseChart T) [AlgebraicGeometry.Etale C.base.hom] [AlgebraicGeometry.Etale C'.base.hom]
 
 /-- **The comparison morphism between two charts over one open of the base.** -/
 @[implicit_reducible]
@@ -194,38 +197,38 @@ end BaseChart
 image of the étale descent functor of
 [Stacks, Tag 0BTI](https://stacks.math.columbia.edu/tag/0BTI). This is
 `AlgebraicGeometry.DescentData.IsEffective` with an étale witness. -/
-abbrev IsEtaleEffective {S X : Scheme.{u}} {g : X ⟶ S} (E : DescentDatum g)
-    [Etale E.over.hom] : Prop :=
+abbrev IsEtaleEffective {S X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} (E : DescentDatum g)
+    [AlgebraicGeometry.Etale E.over.hom] : Prop :=
   (etaleDescentFunctor g).essImage ⟨E, inferInstance⟩
 
 /-- **An étale-effective descent datum is effective.** The witness of étale effectivity is a
 scheme over `S`, and the isomorphism with its canonical datum inside the category of descent
 data with étale underlying scheme is one inside the category of all descent data. -/
-theorem IsEtaleEffective.isEffective {S X : Scheme.{u}} {g : X ⟶ S} {E : DescentDatum g}
-    [Etale E.over.hom] (h : E.IsEtaleEffective) : DescentData.IsEffective E :=
-  ⟨(Scheme.Etale.forget S).obj h.witness, ⟨(IsEtaleDescentData g).ι.mapIso h.getIso⟩⟩
+theorem IsEtaleEffective.isEffective {S X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} {E : DescentDatum g}
+    [AlgebraicGeometry.Etale E.over.hom] (h : E.IsEtaleEffective) : DescentData.IsEffective E :=
+  ⟨(AlgebraicGeometry.Scheme.Etale.forget S).obj h.witness, ⟨(IsEtaleDescentData g).ι.mapIso h.getIso⟩⟩
 
 /-- **A descent datum with an étale underlying scheme and an étale descended scheme is étale
 effective.** The descended scheme is the witness, and the isomorphism of the datum with the
 canonical datum of that scheme is an isomorphism in the category of descent data with étale
 underlying scheme, the two objects lying in it. -/
-theorem Descended.isEtaleEffective [Etale D.over.hom] (Q : D.Descended) [Etale Q.base.hom] :
+theorem Descended.isEtaleEffective [AlgebraicGeometry.Etale D.over.hom] (Q : D.Descended) [AlgebraicGeometry.Etale Q.base.hom] :
     D.IsEtaleEffective :=
-  ⟨Scheme.Etale.mk Q.base.hom, ⟨ObjectProperty.isoMk _ Q.canonicalIso⟩⟩
+  ⟨AlgebraicGeometry.Scheme.Etale.mk Q.base.hom, ⟨ObjectProperty.isoMk _ Q.canonicalIso⟩⟩
 
 variable (D) in
 /-- **The chart over an open of the base read off local effectivity.** The scheme it is built on
 is the étale scheme over `T` witnessing the effectivity of the pulled-back datum. -/
 @[implicit_reducible]
-def baseChartOfIsEtaleEffective [Etale D.over.hom] (T : S.Opens)
+def baseChartOfIsEtaleEffective [AlgebraicGeometry.Etale D.over.hom] (T : S.Opens)
     (h : (D.baseDatum T).IsEtaleEffective) : D.BaseChart T :=
   BaseChart.ofDescended (Descended.ofIso
     ((IsEtaleDescentData (pullback.snd f T.ι)).ι.mapIso h.getIso))
 
 /-- The chart read off local effectivity is étale over the open of the base. -/
-instance etale_baseChartOfIsEtaleEffective [Etale D.over.hom] (T : S.Opens)
+instance etale_baseChartOfIsEtaleEffective [AlgebraicGeometry.Etale D.over.hom] (T : S.Opens)
     (h : (D.baseDatum T).IsEtaleEffective) :
-    Etale (D.baseChartOfIsEtaleEffective T h).base.hom :=
+    AlgebraicGeometry.Etale (D.baseChartOfIsEtaleEffective T h).base.hom :=
   h.witness.prop
 
 /-! ### A family of étale charts over an open cover of the base -/
@@ -244,7 +247,7 @@ structure EtaleBaseCharts (D : DescentDatum f) where
   /-- The chart of the datum over the `i`-th member of the cover. -/
   chart : ∀ i, D.BaseChart (base i)
   /-- The `i`-th chart is étale over the `i`-th member of the cover. -/
-  etale : ∀ i, Etale (chart i).base.hom
+  etale : ∀ i, AlgebraicGeometry.Etale (chart i).base.hom
   /-- The étale descent functor is fully faithful over a pairwise overlap. -/
   pairFullyFaithful : ∀ i j,
     (etaleDescentFunctor (pullback.snd f (base i ⊓ base j).ι)).FullyFaithful
@@ -257,24 +260,24 @@ namespace EtaleBaseCharts
 variable (C : D.EtaleBaseCharts)
 
 /-- The base of the `i`-th chart is étale over the `i`-th member of the cover. -/
-instance etale_chart_base_hom (i : C.J) : Etale (C.chart i).base.hom := C.etale i
+instance etale_chart_base_hom (i : C.J) : AlgebraicGeometry.Etale (C.chart i).base.hom := C.etale i
 
 /-- The part of the `i`-th chart lying over the `j`-th member of the cover is the part lying
 over the overlap of the two members, the `i`-th chart lying entirely over the `i`-th member. -/
 lemma preimage_inf_left (i j : C.J) :
     (C.chart i).toBase ⁻¹ᵁ (C.base i ⊓ C.base j) = (C.chart i).toBase ⁻¹ᵁ C.base j := by
-  rw [Scheme.Hom.preimage_inf, (C.chart i).toBase_preimage_self, top_inf_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, (C.chart i).toBase_preimage_self, top_inf_eq]
 
 /-- The same for the second factor. -/
 lemma preimage_inf_right (i j : C.J) :
     (C.chart j).toBase ⁻¹ᵁ (C.base i ⊓ C.base j) = (C.chart j).toBase ⁻¹ᵁ C.base i := by
-  rw [Scheme.Hom.preimage_inf, (C.chart j).toBase_preimage_self, inf_top_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, (C.chart j).toBase_preimage_self, inf_top_eq]
 
 /-- **The part of the `a`-th chart lying over two opens of the base** is the part lying over
 their intersection with the `a`-th member of the cover. -/
 lemma preimage_inf_eq_of_eq (a : C.J) {b c W : S.Opens} (hW : C.base a ⊓ (b ⊓ c) = W) :
     (C.chart a).toBase ⁻¹ᵁ b ⊓ (C.chart a).toBase ⁻¹ᵁ c = (C.chart a).toBase ⁻¹ᵁ W := by
-  rw [← hW, Scheme.Hom.preimage_inf, Scheme.Hom.preimage_inf,
+  rw [← hW, AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Hom.preimage_inf,
     (C.chart a).toBase_preimage_self, top_inf_eq]
 
 /-- The chart of the datum over the overlap of two members of the cover, cut out of the `i`-th
@@ -303,7 +306,7 @@ lemma overlapProj_comp_ι (i j : C.J) :
       D.over.left.homOfLE (D.baseOpens_mono (C.base i) inf_le_left) ≫ (C.chart i).proj := by
   rw [overlapProj]
   simp only [Category.assoc]
-  rw [Scheme.isoOfEq_hom_ι]
+  rw [AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
   exact (C.chart i).restrictProj_comp_ι inf_le_left
 
 /-- **The transition morphism of the glueing datum.** The two charts of the datum over the
@@ -327,7 +330,7 @@ lemma overlapProj_comp_t_comp_ι (i j : C.J) :
       D.over.left.homOfLE (D.baseOpens_mono (C.base j) inf_le_right) ≫ (C.chart j).proj := by
   rw [t, overlapProj]
   simp only [Category.assoc]
-  rw [Iso.hom_inv_id_assoc, Scheme.isoOfEq_hom_ι, BaseChart.proj_comp_compare_assoc]
+  rw [Iso.hom_inv_id_assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι, BaseChart.proj_comp_compare_assoc]
   exact (C.chart j).restrictProj_comp_ι inf_le_right
 
 /-- **The transition morphisms lie over the base.** -/
@@ -339,13 +342,13 @@ lemma t_over (i j : C.J) :
   have h2 : ((C.chart j).base.left.isoOfEq (C.preimage_inf_right i j)).hom ≫
       ((C.chart j).toBase ⁻¹ᵁ C.base i).ι ≫ (C.chart j).toBase =
       (C.overlapChart' i j).base.hom ≫ (C.base i ⊓ C.base j).ι := by
-    rw [← Category.assoc, Scheme.isoOfEq_hom_ι, BaseChart.restrict_base_hom]
-    exact (morphismRestrict_ι (C.chart j).toBase (C.base i ⊓ C.base j)).symm
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι, BaseChart.restrict_base_hom]
+    exact (AlgebraicGeometry.morphismRestrict_ι (C.chart j).toBase (C.base i ⊓ C.base j)).symm
   have h1 : ((C.chart i).base.left.isoOfEq (C.preimage_inf_left i j)).inv ≫
       (C.overlapChart i j).base.hom ≫ (C.base i ⊓ C.base j).ι =
       ((C.chart i).toBase ⁻¹ᵁ C.base j).ι ≫ (C.chart i).toBase := by
-    rw [BaseChart.restrict_base_hom, morphismRestrict_ι, ← Category.assoc,
-      Scheme.isoOfEq_inv_ι]
+    rw [BaseChart.restrict_base_hom, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc,
+      AlgebraicGeometry.Scheme.isoOfEq_inv_ι]
   rw [t]
   simp only [Category.assoc]
   rw [h2, reassoc_of% hw]
@@ -372,16 +375,16 @@ the transition morphisms lying over the base, read on opens. -/
 lemma t_preimage (i j k : C.J) :
     C.t i j ⁻¹ᵁ (((C.chart j).toBase ⁻¹ᵁ C.base i).ι ⁻¹ᵁ ((C.chart j).toBase ⁻¹ᵁ C.base k)) =
       ((C.chart i).toBase ⁻¹ᵁ C.base j).ι ⁻¹ᵁ ((C.chart i).toBase ⁻¹ᵁ C.base k) := by
-  rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, Category.assoc, C.t_over i j]
-  exact Scheme.Hom.comp_preimage _ _ _
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, Category.assoc, C.t_over i j]
+  exact AlgebraicGeometry.Scheme.Hom.comp_preimage _ _ _
 
 /-- An open subscheme lies inside every larger open. -/
-private lemma ι_preimage_eq_top {Y : Scheme.{u}} {A B : Y.Opens} (hle : A ≤ B) :
+private lemma ι_preimage_eq_top {Y : AlgebraicGeometry.Scheme.{u}} {A B : Y.Opens} (hle : A ≤ B) :
     A.ι ⁻¹ᵁ B = ⊤ :=
   top_le_iff.mp fun x _ ↦ hle x.property
 
 /-- A morphism whose preimage of an open is everything has its image inside that open. -/
-private lemma range_subset_of_preimage_eq_top {Y Z : Scheme.{u}} (h : Y ⟶ Z) (W : Z.Opens)
+private lemma range_subset_of_preimage_eq_top {Y Z : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ Z) (W : Z.Opens)
     (htop : h ⁻¹ᵁ W = ⊤) : Set.range h.base ⊆ (W : Set Z) :=
   Set.range_subset_iff.mpr fun y ↦ htop.ge (show y ∈ (⊤ : Y.Opens) from trivial)
 
@@ -399,19 +402,19 @@ lemma range_homOfLE_comp_t_subset (i j k : C.J) :
   have hW : ((C.chart j).toBase ⁻¹ᵁ C.base i).ι ⁻¹ᵁ
       ((C.chart j).toBase ⁻¹ᵁ C.base k ⊓ (C.chart j).toBase ⁻¹ᵁ C.base i) =
       ((C.chart j).toBase ⁻¹ᵁ C.base i).ι ⁻¹ᵁ ((C.chart j).toBase ⁻¹ᵁ C.base k) := by
-    rw [Scheme.Hom.preimage_inf, Scheme.Opens.ι_preimage_self, inf_top_eq]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Opens.ι_preimage_self, inf_top_eq]
   have hrange : Set.range ((C.chart j).base.left.homOfLE
       (inf_le_right : (C.chart j).toBase ⁻¹ᵁ C.base k ⊓ (C.chart j).toBase ⁻¹ᵁ C.base i ≤
         (C.chart j).toBase ⁻¹ᵁ C.base i)).base =
       ((((C.chart j).toBase ⁻¹ᵁ C.base i).ι ⁻¹ᵁ ((C.chart j).toBase ⁻¹ᵁ C.base k) :
         ((C.chart j).toBase ⁻¹ᵁ C.base i).toScheme.Opens) : Set _) := by
-    rw [← Scheme.Hom.coe_opensRange, Scheme.opensRange_homOfLE, hW]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.opensRange_homOfLE, hW]
   rw [hrange]
   refine range_subset_of_preimage_eq_top _ _ ?_
-  rw [Scheme.Hom.comp_preimage ((C.chart i).base.left.homOfLE inf_le_left) (C.t i j),
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage ((C.chart i).base.left.homOfLE inf_le_left) (C.t i j),
     C.t_preimage i j k,
-    ← Scheme.Hom.comp_preimage ((C.chart i).base.left.homOfLE inf_le_left)
-      ((C.chart i).toBase ⁻¹ᵁ C.base j).ι, Scheme.homOfLE_ι]
+    ← AlgebraicGeometry.Scheme.Hom.comp_preimage ((C.chart i).base.left.homOfLE inf_le_left)
+      ((C.chart i).toBase ⁻¹ᵁ C.base j).ι, AlgebraicGeometry.Scheme.homOfLE_ι]
   exact ι_preimage_eq_top inf_le_right
 
 /-- **The transition morphism of the glueing datum on triple overlaps**, obtained by restricting
@@ -420,7 +423,7 @@ the one on double overlaps. -/
 def t' (i j k : C.J) :
     ((C.chart i).toBase ⁻¹ᵁ C.base j ⊓ (C.chart i).toBase ⁻¹ᵁ C.base k).toScheme ⟶
       ((C.chart j).toBase ⁻¹ᵁ C.base k ⊓ (C.chart j).toBase ⁻¹ᵁ C.base i).toScheme :=
-  IsOpenImmersion.lift
+  AlgebraicGeometry.IsOpenImmersion.lift
     ((C.chart j).base.left.homOfLE
       (inf_le_right : (C.chart j).toBase ⁻¹ᵁ C.base k ⊓ (C.chart j).toBase ⁻¹ᵁ C.base i ≤
         (C.chart j).toBase ⁻¹ᵁ C.base i))
@@ -433,7 +436,7 @@ def t' (i j k : C.J) :
 lemma t'_fac (i j k : C.J) :
     C.t' i j k ≫ (C.chart j).base.left.homOfLE inf_le_right =
       (C.chart i).base.left.homOfLE inf_le_left ≫ C.t i j :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- **The transition morphisms on triple overlaps lie over the base.** -/
 lemma t'_over (i j k : C.J) :
@@ -443,7 +446,7 @@ lemma t'_over (i j k : C.J) :
         (C.chart i).toBase := by
   have h := congr_arg (· ≫ ((C.chart j).toBase ⁻¹ᵁ C.base i).ι ≫ (C.chart j).toBase)
     (C.t'_fac i j k)
-  simp only [Category.assoc, Scheme.homOfLE_ι_assoc, C.t_over i j] at h
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι_assoc, C.t_over i j] at h
   exact h
 
 /-- **The projection onto a triple overlap is compatible with the transition morphism on triple
@@ -463,25 +466,25 @@ lemma restrictProj_comp_isoOfEq_inv_comp_t' (a b c : C.J) (W : S.Opens) (ha : W 
           (C.chart a).toBase ⁻¹ᵁ C.base b) =
       (C.chart a).base.left.homOfLE hle := by
     refine (cancel_mono ((C.chart a).toBase ⁻¹ᵁ C.base b).ι).mp ?_
-    rw [Category.assoc, Scheme.homOfLE_ι, Scheme.isoOfEq_inv_ι, Scheme.homOfLE_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.isoOfEq_inv_ι, AlgebraicGeometry.Scheme.homOfLE_ι]
   have hstep : (C.chart a).restrictProj ha ≫ (C.chart a).base.left.homOfLE hle =
       D.over.left.homOfLE (D.baseOpens_mono (C.base a ⊓ C.base b) (le_inf ha hb)) ≫
         C.overlapProj a b := by
     refine (cancel_mono ((C.chart a).toBase ⁻¹ᵁ C.base b).ι).mp ?_
-    rw [Category.assoc, Scheme.homOfLE_ι, (C.chart a).restrictProj_comp_ι ha, Category.assoc,
-      C.overlapProj_comp_ι a b, ← Category.assoc, Scheme.homOfLE_homOfLE]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, (C.chart a).restrictProj_comp_ι ha, Category.assoc,
+      C.overlapProj_comp_ι a b, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   refine (cancel_mono ((C.chart b).toBase ⁻¹ᵁ C.base c ⊓
     (C.chart b).toBase ⁻¹ᵁ C.base a).ι).mp ?_
   simp only [Category.assoc]
-  rw [Scheme.isoOfEq_inv_ι, (C.chart b).restrictProj_comp_ι hb,
-    ← Scheme.homOfLE_ι (C.chart b).base.left
+  rw [AlgebraicGeometry.Scheme.isoOfEq_inv_ι, (C.chart b).restrictProj_comp_ι hb,
+    ← AlgebraicGeometry.Scheme.homOfLE_ι (C.chart b).base.left
       (inf_le_right : (C.chart b).toBase ⁻¹ᵁ C.base c ⊓ (C.chart b).toBase ⁻¹ᵁ C.base a ≤
         (C.chart b).toBase ⁻¹ᵁ C.base a),
     ← Category.assoc (C.t' a b c), C.t'_fac a b c]
   simp only [Category.assoc]
   rw [← Category.assoc (((C.chart a).base.left.isoOfEq h₁).inv), hiso,
     ← Category.assoc ((C.chart a).restrictProj ha), hstep, Category.assoc,
-    C.overlapProj_comp_t_comp_ι a b, ← Category.assoc, Scheme.homOfLE_homOfLE]
+    C.overlapProj_comp_t_comp_ι a b, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 /-- **The cocycle condition for the transition morphisms on triple overlaps.** Both the triple
 composite and the identity are morphisms of the chart over the triple overlap compatible with
@@ -516,7 +519,7 @@ lemma cocycle (i j k : C.J) : C.t' i j k ≫ C.t' j k i ≫ C.t' k i j = 𝟙 _ 
   have hbase : ((C.chart i).restrict hi).base.hom ≫
       (C.base i ⊓ C.base j ⊓ C.base k).ι =
       ((C.chart i).toBase ⁻¹ᵁ (C.base i ⊓ C.base j ⊓ C.base k)).ι ≫ (C.chart i).toBase :=
-    morphismRestrict_ι (C.chart i).toBase _
+    AlgebraicGeometry.morphismRestrict_ι (C.chart i).toBase _
   have hleft : (((C.chart i).base.left.isoOfEq h₁).inv ≫
       (C.t' i j k ≫ C.t' j k i ≫ C.t' k i j) ≫
         ((C.chart i).base.left.isoOfEq h₁).hom) ≫ ((C.chart i).restrict hi).base.hom =
@@ -524,7 +527,7 @@ lemma cocycle (i j k : C.J) : C.t' i j k ≫ C.t' j k i ≫ C.t' k i j = 𝟙 _ 
     refine (cancel_mono (C.base i ⊓ C.base j ⊓ C.base k).ι).mp ?_
     simp only [Category.assoc]
     rw [hbase, ← Category.assoc ((C.chart i).base.left.isoOfEq h₁).hom,
-      Scheme.isoOfEq_hom_ι, hover, ← Category.assoc, Scheme.isoOfEq_inv_ι]
+      AlgebraicGeometry.Scheme.isoOfEq_hom_ι, hover, ← Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_inv_ι]
   have key : ((C.chart i).base.left.isoOfEq h₁).inv ≫
       (C.t' i j k ≫ C.t' j k i ≫ C.t' k i j) ≫
         ((C.chart i).base.left.isoOfEq h₁).hom = 𝟙 _ := by
@@ -586,7 +589,7 @@ lemma isoOfEq_hom_comp_homOfLE (i j : C.J) :
       D.over.left.homOfLE (inf_le_left :
         D.baseOpens (C.base i) ⊓ D.baseOpens (C.base j) ≤ D.baseOpens (C.base i)) := by
   refine (cancel_mono (D.baseOpens (C.base i)).ι).mp ?_
-  rw [Category.assoc, Scheme.homOfLE_ι, Scheme.isoOfEq_hom_ι, Scheme.homOfLE_ι]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.isoOfEq_hom_ι, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- The same for the second factor. -/
 lemma isoOfEq_hom_comp_homOfLE' (i j : C.J) :
@@ -595,7 +598,7 @@ lemma isoOfEq_hom_comp_homOfLE' (i j : C.J) :
       D.over.left.homOfLE (inf_le_right :
         D.baseOpens (C.base i) ⊓ D.baseOpens (C.base j) ≤ D.baseOpens (C.base j)) := by
   refine (cancel_mono (D.baseOpens (C.base j)).ι).mp ?_
-  rw [Category.assoc, Scheme.homOfLE_ι, Scheme.isoOfEq_hom_ι, Scheme.homOfLE_ι]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.isoOfEq_hom_ι, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- **The projections agree on the intersection of two parts of `V` after passing to the glued
 scheme**: this is the governing identity of the family together with the compatibility of the
@@ -629,20 +632,20 @@ theorem isEffective : DescentData.IsEffective D :=
 
 /-- The `i`-th piece of the glueing datum is étale over `S`, being an étale chart over the
 `i`-th member of the cover followed by the inclusion of that member. -/
-instance etale_glue_proj (i : C.J) : Etale (C.glue.proj i) :=
-  inferInstanceAs (Etale ((C.chart i).base.hom ≫ (C.base i).ι))
+instance etale_glue_proj (i : C.J) : AlgebraicGeometry.Etale (C.glue.proj i) :=
+  inferInstanceAs (AlgebraicGeometry.Etale ((C.chart i).base.hom ≫ (C.base i).ι))
 
 /-- **The glued scheme is étale over the base**, each chart being étale over its member of the
 cover and being étale being Zariski-local on the source. -/
 instance etale_descended_base_hom :
-    Etale C.baseChartFamily.toGluedChartFamily.descended.base.hom :=
+    AlgebraicGeometry.Etale C.baseChartFamily.toGluedChartFamily.descended.base.hom :=
   C.glue.toGlueDataOverBase.etale_toBase fun i ↦
-    inferInstanceAs (Etale ((C.chart i).base.hom ≫ (C.base i).ι))
+    inferInstanceAs (AlgebraicGeometry.Etale ((C.chart i).base.hom ≫ (C.base i).ι))
 
 include C in
 /-- **A descent datum with étale underlying scheme and a family of étale charts over an open
 cover of the base is étale effective.** -/
-theorem isEtaleEffective [Etale D.over.hom] : D.IsEtaleEffective :=
+theorem isEtaleEffective [AlgebraicGeometry.Etale D.over.hom] : D.IsEtaleEffective :=
   C.baseChartFamily.toGluedChartFamily.descended.isEtaleEffective
 
 end EtaleBaseCharts
@@ -657,8 +660,8 @@ effective by an étale scheme for every `i`, that the étale descent functor for
 `X ×_S (Sᵢ ∩ Sⱼ ∩ Sₖ) ⟶ Sᵢ ∩ Sⱼ ∩ Sₖ` is faithful. Then `(V, φ)` is effective, by a scheme
 étale over `S`. -/
 @[stacks 0BTM, sga "1 IX 4.3" "sufficiency", sga "1 VIII 7.3" "partial"]
-theorem isEtaleEffective_of_isOpenCover {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
-    [Etale D.over.hom] {ι : Type v} (U : ι → S.Opens) (hU : ⨆ i, U i = ⊤)
+theorem isEtaleEffective_of_isOpenCover {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+    [AlgebraicGeometry.Etale D.over.hom] {ι : Type v} (U : ι → S.Opens) (hU : ⨆ i, U i = ⊤)
     (hlocal : ∀ i, (D.baseDatum (U i)).IsEtaleEffective)
     (hpair : ∀ i j, (etaleDescentFunctor (pullback.snd f (U i ⊓ U j).ι)).FullyFaithful)
     (htriple : ∀ i j k,
@@ -694,8 +697,8 @@ effectivity of the datum. This is
 `AlgebraicGeometry.DescentDatum.isEtaleEffective_of_isOpenCover` with the étaleness of the
 descending scheme forgotten. -/
 @[sga "1 VIII 7.3" "partial"]
-theorem isEffective_of_isOpenCover {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
-    [Etale D.over.hom] {ι : Type v} (U : ι → S.Opens) (hU : ⨆ i, U i = ⊤)
+theorem isEffective_of_isOpenCover {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+    [AlgebraicGeometry.Etale D.over.hom] {ι : Type v} (U : ι → S.Opens) (hU : ⨆ i, U i = ⊤)
     (hlocal : ∀ i, (D.baseDatum (U i)).IsEtaleEffective)
     (hpair : ∀ i j, (etaleDescentFunctor (pullback.snd f (U i ⊓ U j).ι)).FullyFaithful)
     (htriple : ∀ i j k,
@@ -710,3 +713,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

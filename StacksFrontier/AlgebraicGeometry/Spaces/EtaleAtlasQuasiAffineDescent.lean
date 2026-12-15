@@ -37,13 +37,15 @@ locally of finite type follows from effective descent for the quasi-affine morph
 * [Stacks Project, Tag 0247](https://stacks.math.columbia.edu/tag/0247)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
@@ -52,15 +54,15 @@ the quasi-affine morphisms.** Effective descent along the surjective étale morp
 fppf site of `S` for the quasi-affine morphisms of schemes implies it for the monomorphisms
 locally of finite type. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (h0247 : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) :=
   have _hbc : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := .inf
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) := .inf
   have _hri : MorphismProperty.RespectsIso
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _hd := monomorphisms_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
   isEffectiveDescentAlongSurjectiveEtale_of_le
@@ -70,7 +72,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFinite
 
 end Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The absolute diagonal of a sheaf with a representable surjective étale atlas is
@@ -80,13 +82,13 @@ theorem relativelyRepresentable_diag_of_surjective_etale_atlas_of_quasiAffineDes
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (h0247 : Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     yoneda.relativelyRepresentable (diag F) :=
   relativelyRepresentable_diag_of_surjective_etale_atlas B S hS hF f hsurj hetale
     (Space.isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType h0247)
@@ -99,13 +101,13 @@ theorem isAlgebraicSpace_of_surjective_etale_atlas_of_quasiAffineDescent
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (h0247 : Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_surjective_etale_atlas_of_etaleDescent B S hS hF U f hsurj hetale
     (Space.isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType h0247)
@@ -123,13 +125,13 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_quasiAff
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (a : G ⟶ F)
     (hs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a)
     (he : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a)
     (h0247 : Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_etaleDescent B S hS hG hF a hs
     he (Space.isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType h0247)
@@ -137,3 +139,4 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_quasiAff
 end AlgebraicGeometry
 
 end
+end Stacks

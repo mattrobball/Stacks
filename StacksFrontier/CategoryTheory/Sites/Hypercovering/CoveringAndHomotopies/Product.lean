@@ -106,7 +106,7 @@ product taken in the category of simplicial objects. -/
 noncomputable def fibreProductIsoPullback {X : C}
     {K L T : SimplicialObject (FormalCoproduct.{w} (Over X))} (a : K ⟶ T) (b : L ⟶ T) :
     SimplicialObject.fibreProduct a b ≅ Limits.pullback a b :=
-  (isPullback_pointwisePullback a b).isoIsPullback _ _ (IsPullback.of_hasPullback a b)
+  (Limits.isPullback_pointwisePullback a b).isoIsPullback _ _ (IsPullback.of_hasPullback a b)
 
 /-- A morphism from a hypercovering to a terminal simplicial object is covering in degree zero. -/
 private theorem IsHypercovering.isCoveringOver_app_zero_of_isTerminal (J : Pretopology C)

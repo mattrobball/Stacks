@@ -68,17 +68,17 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- An exceptional curve of the first kind is carried along an isomorphism. -/
 theorem hasExceptionalCurveOfFirstKind_of_iso {X W : Scheme.{u}} (i : X ≅ W)
-    (h : W.HasExceptionalCurveOfFirstKind) : X.HasExceptionalCurveOfFirstKind := by
+    (h : (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind W)) : (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind X) := by
   obtain ⟨k, hk, D, e, hE⟩ := h
   exact ⟨k, hk, D.comap i.hom, _,
-    Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap (j := i.hom) (hE := hE)
+    AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap (j := i.hom) (hE := hE)
       (h := fun x _ => (Scheme.homeoOfIso i).surjective x)⟩
 
 /-- A point blowup is an isomorphism away from its centre. -/
 private theorem isIso_pointBlowUpToBase_restrict_compl {V : Scheme.{u}} [IsLocallyNoetherian V]
     {v : V} (hv : IsClosed ({v} : Set V)) :
     IsIso (pointBlowUpToBase hv ∣_ ⟨({v} : Set V)ᶜ, hv.isOpen_compl⟩) :=
-  isIso_blowUp_restrict_compl_support (Scheme.IdealSheafData.vanishingIdeal ⟨{v}, hv⟩)
+  AlgebraicGeometry.isIso_blowUp_restrict_compl_support (Scheme.IdealSheafData.vanishingIdeal ⟨{v}, hv⟩)
 
 /-- If `π` is an isomorphism over the open `U` and the support of `D` lies over `U`, then the
 transport of `D` to `U` along `π` has the same image in the target as `D`. -/
@@ -109,18 +109,18 @@ private theorem image_support_comap_inv_restrict {X V : Scheme.{u}} (π : X ⟶ 
 scheme, when it stays inside the open subscheme. -/
 private theorem exists_isExceptionalCurveOfFirstKind_closureIdeal {U X : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] {I : U.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ I.subscheme} (hE : I.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ I.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind I k e))
     (h : ((Stacks.IdealSheaf.closureIdeal j I).support : Set X) ⊆ Set.range j.base) :
-    ∃ e' : projectiveLineProj k ≅ (Stacks.IdealSheaf.closureIdeal j I).subscheme,
-      (Stacks.IdealSheaf.closureIdeal j I).IsExceptionalCurveOfFirstKind k e' := by
-  have : IsIntegral I.subscheme :=
+    ∃ e' : AlgebraicGeometry.projectiveLineProj k ≅ (Stacks.IdealSheaf.closureIdeal j I).subscheme,
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (Stacks.IdealSheaf.closureIdeal j I) k e') := by
+  have : AlgebraicGeometry.IsIntegral I.subscheme :=
     AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj I k e
-  obtain ⟨e', hE'⟩ : ∃ e' : projectiveLineProj k ≅
+  obtain ⟨e', hE'⟩ : ∃ e' : AlgebraicGeometry.projectiveLineProj k ≅
       ((Stacks.IdealSheaf.closureIdeal j I).comap j).subscheme,
-      ((Stacks.IdealSheaf.closureIdeal j I).comap j).IsExceptionalCurveOfFirstKind k e' := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind ((Stacks.IdealSheaf.closureIdeal j I).comap j) k e') := by
     rw [Stacks.IdealSheaf.closureIdeal_comap]
     exact ⟨e, hE⟩
-  exact ⟨_, Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.of_comap (j := j) (h := h)
+  exact ⟨_, AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.of_comap (j := j) (h := h)
     (hE := hE')⟩
 
 /-- **An exceptional curve disjoint from the exceptional curve of a point blowup descends.** If
@@ -130,10 +130,10 @@ the first kind. -/
 theorem exists_isExceptionalCurveOfFirstKind_of_disjoint {V : Scheme.{u}} [IsLocallyNoetherian V]
     {v : V}
     (hv : IsClosed ({v} : Set V)) {D : (pointBlowUp hv).IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (hdisj : ∀ x ∈ (D.support : Set (pointBlowUp hv)), pointBlowUpToBase hv x ≠ v) :
-    ∃ (D' : V.IdealSheafData) (e' : projectiveLineProj k ≅ D'.subscheme),
-      D'.IsExceptionalCurveOfFirstKind k e' ∧
+    ∃ (D' : V.IdealSheafData) (e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e') ∧
         ∀ x ∈ (D.support : Set (pointBlowUp hv)),
           pointBlowUpToBase hv x ∈ (D'.support : Set V) := by
   set π := pointBlowUpToBase hv
@@ -141,9 +141,9 @@ theorem exists_isExceptionalCurveOfFirstKind_of_disjoint {V : Scheme.{u}} [IsLoc
   have : IsIso (π ∣_ Vo) := isIso_pointBlowUpToBase_restrict_compl hv
   have hDO : (D.support : Set (pointBlowUp hv)) ⊆ Set.range (π ⁻¹ᵁ Vo).ι.base := by
     rwa [Scheme.Opens.range_ι]
-  have hEV := Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap
+  have hEV := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap
     (j := (asIso (π ∣_ Vo)).inv)
-    (hE := Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap (j := (π ⁻¹ᵁ Vo).ι)
+    (hE := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap (j := (π ⁻¹ᵁ Vo).ι)
       (hE := hE) (h := hDO))
     (h := fun x _ => (Scheme.homeoOfIso (asIso (π ∣_ Vo)).symm).surjective x)
   have himg := image_support_comap_inv_restrict π Vo D hdisj
@@ -169,9 +169,9 @@ curves of the first kind on a regular proper model which meet force the curve to
 both are components of the special fibre. -/
 theorem genus_eq_zero_of_isExceptionalCurveOfFirstKind_of_ne (S : RegularProperModelSituation.{u})
     {D₁ D₂ : S.X.IdealSheafData} {k₁ k₂ : Type u} [Field k₁] [Field k₂]
-    {e₁ : projectiveLineProj k₁ ≅ D₁.subscheme} {e₂ : projectiveLineProj k₂ ≅ D₂.subscheme}
-    (h₁ : D₁.IsExceptionalCurveOfFirstKind k₁ e₁) (h₂ : D₂.IsExceptionalCurveOfFirstKind k₂ e₂)
-    (hne : D₁ ≠ D₂) (hmeet : Nonempty (D₁ ⊔ D₂).subscheme) : genus S.C_to_K = 0 := by
+    {e₁ : AlgebraicGeometry.projectiveLineProj k₁ ≅ D₁.subscheme} {e₂ : AlgebraicGeometry.projectiveLineProj k₂ ≅ D₂.subscheme}
+    (h₁ : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D₁ k₁ e₁)) (h₂ : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D₂ k₂ e₂))
+    (hne : D₁ ≠ D₂) (hmeet : Nonempty (D₁ ⊔ D₂).subscheme) : AlgebraicGeometry.genus S.C_to_K = 0 := by
   classical
   obtain ⟨Z₁, rfl⟩ := S.exists_eq_specialFiberComponentIdeal_of_iso_projectiveLineProj D₁ k₁ e₁
   obtain ⟨Z₂, rfl⟩ := S.exists_eq_specialFiberComponentIdeal_of_iso_projectiveLineProj D₂ k₂ e₂
@@ -181,7 +181,7 @@ theorem genus_eq_zero_of_isExceptionalCurveOfFirstKind_of_ne (S : RegularProperM
 point. -/
 private theorem mem_support_exceptionalIdeal_iff {V : Scheme.{u}} {v : V}
     (hv : IsClosed ({v} : Set V)) {x : pointBlowUp hv} :
-    x ∈ ((exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
+    x ∈ ((AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
       (⟨{v}, hv⟩ : Closeds V))).support : Set (pointBlowUp hv)) ↔ pointBlowUpToBase hv x = v := by
   rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
     Scheme.IdealSheafData.coe_support_vanishingIdeal]
@@ -190,7 +190,7 @@ private theorem mem_support_exceptionalIdeal_iff {V : Scheme.{u}} {v : V}
 /-- A point of the support of the exceptional curve of a point blowup lies over the point. -/
 theorem pointBlowUpToBase_eq_of_mem_support {V : Scheme.{u}} {v : V} (hv : IsClosed ({v} : Set V))
     {x : pointBlowUp hv}
-    (hx : x ∈ ((exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
+    (hx : x ∈ ((AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
       (⟨{v}, hv⟩ : Closeds V))).support : Set (pointBlowUp hv))) :
     pointBlowUpToBase hv x = v :=
   (mem_support_exceptionalIdeal_iff hv).1 hx
@@ -214,10 +214,10 @@ carries its exceptional curve as an exceptional curve of the first kind. -/
 private theorem exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_of_isIntegralRegularSurface
     {V : Scheme.{u}} (hV : IsIntegralRegularSurface V) {w : V} (hw : IsClosed ({w} : Set V))
     (hdim : ringKrullDim (V.presheaf.stalk w) = 2) :
-    ∃ e : projectiveLineProj (IsLocalRing.ResidueField (V.presheaf.stalk w)) ≅
-        (exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))).subscheme,
-      Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind
-        (exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V)))
+    ∃ e : AlgebraicGeometry.projectiveLineProj (IsLocalRing.ResidueField (V.presheaf.stalk w)) ≅
+        (AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))).subscheme,
+      AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind
+        (AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V)))
         (IsLocalRing.ResidueField (V.presheaf.stalk w)) e :=
   Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal w hw
     (AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hV.isRegular w) hdim
@@ -225,13 +225,13 @@ private theorem exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_of_isInteg
 /-- Exceptional curves of the first kind contracted by `g` are contracted by `π ≫ g` for an
 isomorphism `π`. -/
 private theorem exists_const_comp_of_isIso {W V Y : Scheme.{u}} (π : W ⟶ V) [IsIso π] (g : V ⟶ Y)
-    (hg : ∀ (D : V.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme),
-      D.IsExceptionalCurveOfFirstKind k e → ∃ y : Y, ∀ z : D.subscheme, g (D.subschemeι z) = y)
-    {D : W.IdealSheafData} {k : Type u} [Field k] {e : projectiveLineProj k ≅ D.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    (hg : ∀ (D : V.IdealSheafData) (k : Type u) [Field k] (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) → ∃ y : Y, ∀ z : D.subscheme, g (D.subschemeι z) = y)
+    {D : W.IdealSheafData} {k : Type u} [Field k] {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) :
     ∃ y : Y, ∀ z : D.subscheme, (π ≫ g) (D.subschemeι z) = y := by
   obtain ⟨y, hy⟩ := hg (D.comap (inv π)) k _
-    (Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap (j := inv π) (hE := hE)
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap (j := inv π) (hE := hE)
       (h := fun x _ => (Scheme.homeoOfIso (asIso (inv π))).surjective x))
   refine ⟨y, fun z => ?_⟩
   have hmem : π (D.subschemeι z) ∈ ((D.comap (inv π)).support : Set V) := by
@@ -247,16 +247,16 @@ contracts every exceptional curve of the first kind on the blowup of `V` at `w` 
 exceptional curve `E` of the blowup or disjoint from it. -/
 private theorem exists_const_comp_pointBlowUpToBase {V Y : Scheme.{u}} [IsLocallyNoetherian V]
     {w : V} (hw : IsClosed ({w} : Set V)) (g : V ⟶ Y)
-    (hg : ∀ (D : V.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme),
-      D.IsExceptionalCurveOfFirstKind k e → ∃ y : Y, ∀ z : D.subscheme, g (D.subschemeι z) = y)
+    (hg : ∀ (D : V.IdealSheafData) (k : Type u) [Field k] (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) → ∃ y : Y, ∀ z : D.subscheme, g (D.subschemeι z) = y)
     {D : (pointBlowUp hw).IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (hmeet : D ≠ exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V)) →
-      ¬ Nonempty (D ⊔ exceptionalIdeal
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (hmeet : D ≠ AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V)) →
+      ¬ Nonempty (D ⊔ AlgebraicGeometry.exceptionalIdeal
         (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))).subscheme) :
     ∃ y : Y, ∀ z : D.subscheme, (pointBlowUpToBase hw ≫ g) (D.subschemeι z) = y := by
   classical
-  set E := exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))
+  set E := AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))
     with hEdef
   by_cases hDE : D = E
   · refine ⟨g w, fun z => ?_⟩
@@ -294,14 +294,14 @@ By induction on the sequence. On `Y` itself there is no exceptional curve. At a 
 to `w`, or meets `E` — impossible, by [Stacks, Tag 0C6A], as the genus is positive — or is disjoint
 from `E`, and then its image in `W` is an exceptional curve, contracted by induction. -/
 theorem exists_isModel_and_const_on_exceptionalCurve_of_pointBlowupChain {C Y : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hg : 0 < genus c)
-    (q₀ : Y ⟶ Spec (.of R)) (eY : C ≅ pullback q₀ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hg : 0 < AlgebraicGeometry.genus c)
+    (q₀ : Y ⟶ Spec (.of R)) (eY : C ≅ Limits.pullback q₀ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hY : IsMinimalModel c q₀ eY) {T : Set Y} {W : Scheme.{u}} {q : W ⟶ Y}
     (hq : PointBlowupChain Y T W q) :
-    (∃ eW : C ≅ pullback (q ≫ q₀) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
-      IsModel c (q ≫ q₀) eW ∧ IsProper (q ≫ q₀) ∧ IsRegular W) ∧
-    ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme),
-      D.IsExceptionalCurveOfFirstKind k e → ∃ y : Y, ∀ z : D.subscheme, q (D.subschemeι z) = y := by
+    (∃ eW : C ≅ Limits.pullback (q ≫ q₀) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
+      IsModel c (q ≫ q₀) eW ∧ IsProper (q ≫ q₀) ∧ AlgebraicGeometry.IsRegular W) ∧
+    ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) → ∃ y : Y, ∀ z : D.subscheme, q (D.subschemeι z) = y := by
   classical
   have := hY.isIso_globalSections
   have := hY.isProper
@@ -343,8 +343,8 @@ private theorem exists_comp_eq_pointBlowUpToBase_of_factorsAsPointBlowups {V Y S
     (hV : IsIntegralRegularSurface V) {w : V} (hw : IsClosed ({w} : Set V))
     (hdim : ringKrullDim (V.presheaf.stalk w) = 2)
     (hclaim : ∀ {T : Set Y} {W : Scheme.{u}} {q : W ⟶ Y}, PointBlowupChain Y T W q →
-      ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme),
-        D.IsExceptionalCurveOfFirstKind k e → ∃ y : Y, ∀ z : D.subscheme, q (D.subschemeι z) = y)
+      ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme),
+        (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) → ∃ y : Y, ∀ z : D.subscheme, q (D.subschemeι z) = y)
     {h : pointBlowUp hw ⟶ Y} (hfac : FactorsAsPointBlowups Y Set.univ (pointBlowUp hw) h)
     (q₀ : Y ⟶ S) (g : V ⟶ S) (hover : h ≫ q₀ = pointBlowUpToBase hw ≫ g) :
     ∃ h' : V ⟶ Y, pointBlowUpToBase hw ≫ h' = h ∧ h' ≫ q₀ = g := by
@@ -353,14 +353,14 @@ private theorem exists_comp_eq_pointBlowUpToBase_of_factorsAsPointBlowups {V Y S
     exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_of_isIntegralRegularSurface hV hw hdim
   obtain ⟨W', f', hchain, ei, rfl⟩ := hfac
   have hconst := exists_const_comp_of_isIso ei.hom f' (hclaim hchain) hEE
-  have hcontr : IsContractionOfExceptionalCurve (exceptionalIdeal
+  have hcontr : AlgebraicGeometry.IsContractionOfExceptionalCurve (AlgebraicGeometry.exceptionalIdeal
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))) (pointBlowUpToBase hw) :=
-    isContractionOfExceptionalCurve_blowUpToBase w hw
+    AlgebraicGeometry.isContractionOfExceptionalCurve_blowUpToBase w hw
       (AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hV.isRegular w) hdim
-  obtain ⟨h', hh', -⟩ := existsUnique_comp_eq_of_isContractionOfExceptionalCurve _ _ hcontr _
+  obtain ⟨h', hh', -⟩ := AlgebraicGeometry.existsUnique_comp_eq_of_isContractionOfExceptionalCurve _ _ hcontr _
     hconst
   obtain ⟨y₀, hy₀⟩ := hconst
-  obtain ⟨χ, -, huniq⟩ := existsUnique_comp_eq_of_isContractionOfExceptionalCurve _ _ hcontr
+  obtain ⟨χ, -, huniq⟩ := AlgebraicGeometry.existsUnique_comp_eq_of_isContractionOfExceptionalCurve _ _ hcontr
     ((ei.hom ≫ f') ≫ q₀) ⟨q₀ y₀, fun z => by rw [Scheme.Hom.comp_apply, hy₀ z]⟩
   refine ⟨h', hh', ?_⟩
   rw [huniq (h' ≫ q₀) (show pointBlowUpToBase hw ≫ h' ≫ q₀ = (ei.hom ≫ f') ≫ q₀ by
@@ -382,16 +382,16 @@ At each blowup of the sequence the exceptional curve is contracted by `h`, by th
 blowup by [Stacks, Tag 0C5J], and the factor is again a sequence of blowups by
 [Stacks, Tag 0C5R]. -/
 theorem exists_comp_eq_of_pointBlowupChain_of_isMinimalModel {C X Y : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
-    (q₀ : Y ⟶ Spec (.of R)) (eY : C ≅ pullback q₀ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
+    (q₀ : Y ⟶ Spec (.of R)) (eY : C ≅ Limits.pullback q₀ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hY : IsMinimalModel c q₀ eY)
     (hclaim : ∀ {T : Set Y} {W : Scheme.{u}} {q : W ⟶ Y}, PointBlowupChain Y T W q →
-      ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme),
-        D.IsExceptionalCurveOfFirstKind k e → ∃ y : Y, ∀ z : D.subscheme, q (D.subschemeι z) = y)
+      ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme),
+        (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) → ∃ y : Y, ∀ z : D.subscheme, q (D.subschemeι z) = y)
     (p₀ : X ⟶ Spec (.of R)) [IsProper p₀]
     (hX : IsIntegralRegularSurface X) {T : Set X} {Z : Scheme.{u}} {pZ : Z ⟶ X}
     (hp : PointBlowupChain X T Z pZ) :
-    ∀ h : Z ⟶ Y, FactorsAsPointBlowups Y Set.univ Z h → IsBirational h →
+    ∀ h : Z ⟶ Y, FactorsAsPointBlowups Y Set.univ Z h → AlgebraicGeometry.IsBirational h →
       h ≫ q₀ = pZ ≫ p₀ → ∃ φ : X ⟶ Y, pZ ≫ φ = h := by
   classical
   have := hY.isIso_globalSections
@@ -409,14 +409,14 @@ theorem exists_comp_eq_of_pointBlowupChain_of_isMinimalModel {C X Y : Scheme.{u}
     have := hVsurf.isNoetherian
     have := (isIntegralRegularSurface_blowUp_vanishingIdeal_singleton V w hw hVsurf).isIntegral
     let π := pointBlowUpToBase hw
-    have hπbir : IsBirational π := isBirational_blowUpToBase _
+    have hπbir : AlgebraicGeometry.IsBirational π := AlgebraicGeometry.isBirational_blowUpToBase _
       (vanishingIdeal_singleton_ne_bot hVsurf.topologicalKrullDim_eq w hw)
     rcases Stacks.ResolutionOfSurfaces.isIso_pointBlowUpToBase_or_ringKrullDim_stalk_eq_two hVsurf
       w hw with hiso | hdim2
     · obtain ⟨W', f', hchain, ei, hei⟩ := hfac
       have hfac' : FactorsAsPointBlowups Y Set.univ V (inv π ≫ h) :=
         ⟨W', f', hchain, asIso (inv π) ≪≫ ei, by simp [hei]⟩
-      have hbir' : IsBirational (inv π ≫ h) :=
+      have hbir' : AlgebraicGeometry.IsBirational (inv π ≫ h) :=
         (isBirational_of_isOpenImmersion (inv π)).comp hbir
       have hover' : (inv π ≫ h) ≫ q₀ = qV ≫ p₀ := by
         rw [Category.assoc, hover]
@@ -428,7 +428,7 @@ theorem exists_comp_eq_of_pointBlowupChain_of_isMinimalModel {C X Y : Scheme.{u}
     · obtain ⟨h', hh', hover'⟩ := exists_comp_eq_pointBlowUpToBase_of_factorsAsPointBlowups
         hVsurf hw hdim2 hclaim hfac q₀ (qV ≫ p₀) (hover.trans (Category.assoc _ _ _))
       have hprop' : IsProper h' := isProper_of_comp_eq hover'
-      have hbir' : IsBirational h' := isBirational_of_comp_left π h' hπbir (hh' ▸ hbir)
+      have hbir' : AlgebraicGeometry.IsBirational h' := isBirational_of_comp_left π h' hπbir (hh' ▸ hbir)
       obtain ⟨φ, hφ⟩ := ih h' (factorsAsPointBlowups_of_isProper_of_isBirational h' hYsurf hVsurf
         hprop' hbir') hbir' hover'
       exact ⟨φ, by rw [Category.assoc, hφ, hh']⟩
@@ -440,9 +440,9 @@ theorem exists_comp_eq_of_pointBlowupChain_of_isMinimalModel {C X Y : Scheme.{u}
 fibres, agree when the source is integral and the target separated over `R`: they agree on the
 generic fibre, which is dense. -/
 theorem eq_of_comp_eq_of_genericFiber {C X Y : Scheme.{u}} [Nonempty C] (p : X ⟶ Spec (.of R))
-    (q : Y ⟶ Spec (.of R)) [IsSeparated q] [IsIntegral X]
-    (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))) {φ₁ φ₂ : X ⟶ Y}
+    (q : Y ⟶ Spec (.of R)) [IsSeparated q] [AlgebraicGeometry.IsIntegral X]
+    (eX : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))) {φ₁ φ₂ : X ⟶ Y}
     (h₁ : φ₁ ≫ q = p) (h₂ : φ₂ ≫ q = p)
     (c₁ : eX.hom ≫ pullback.fst p (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ φ₁ =
       eY.hom ≫ pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
@@ -462,7 +462,7 @@ exceptional curve of the first kind is an isomorphism: each blowup at a point wi
 two-dimensional local ring produces one. -/
 theorem isIso_of_pointBlowupChain_of_not_hasExceptionalCurveOfFirstKind {Y : Scheme.{u}}
     (hY : IsIntegralRegularSurface Y) {T : Set Y} {W : Scheme.{u}} {f : W ⟶ Y}
-    (hf : PointBlowupChain Y T W f) (hW : ¬ W.HasExceptionalCurveOfFirstKind) : IsIso f := by
+    (hf : PointBlowupChain Y T W f) (hW : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind W)) : IsIso f := by
   induction hf with
   | refl => infer_instance
   | @step V g hg w hw hwT ih =>
@@ -481,7 +481,7 @@ theorem isIso_of_pointBlowupChain_of_not_hasExceptionalCurveOfFirstKind {Y : Sch
 /-- A sequence of blowups whose source contains no exceptional curve is an isomorphism. -/
 theorem isIso_of_factorsAsPointBlowups_of_not_hasExceptionalCurveOfFirstKind {X Y : Scheme.{u}}
     (hY : IsIntegralRegularSurface Y) {f : X ⟶ Y} (hf : FactorsAsPointBlowups Y Set.univ X f)
-    (hX : ¬ X.HasExceptionalCurveOfFirstKind) : IsIso f := by
+    (hX : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind X)) : IsIso f := by
   obtain ⟨W, g, hg, e, rfl⟩ := hf
   have : IsIso g := isIso_of_pointBlowupChain_of_not_hasExceptionalCurveOfFirstKind hY hg
     fun h => hX (hasExceptionalCurveOfFirstKind_of_iso e h)
@@ -493,9 +493,9 @@ local notation "ιRK" => Spec.map (CommRingCat.ofHom (algebraMap R K))
 
 /-- The partial isomorphism between two models of `C` given by the identifications of their
 generic fibres with `C`. -/
-def modelPartialIso {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral X] [IsIntegral Y]
-    (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ pullback p ιRK)
-    (eY : C ≅ pullback q ιRK) : X.PartialIso Y :=
+def modelPartialIso {C X Y : Scheme.{u}} [Nonempty C] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ Limits.pullback p ιRK)
+    (eY : C ≅ Limits.pullback q ιRK) : X.PartialIso Y :=
   haveI : IsOpenImmersion ιRK := genericFiberSpec_isOpenImmersion
   { source := (pullback.fst p ιRK).opensRange
     dense_source := (pullback.fst p ιRK).opensRange.is_open'.dense
@@ -508,25 +508,25 @@ def modelPartialIso {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral X] [IsIntegral
 
 /-- The identification of the generic fibre of the source with the domain of
 `modelPartialIso`. -/
-def modelPartialIsoToDomain {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral X] [IsIntegral Y]
-    (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ pullback p ιRK)
-    (eY : C ≅ pullback q ιRK) :
-    pullback p ιRK ⟶ (modelPartialIso p q eX eY).toPartialMap.domain.toScheme :=
+def modelPartialIsoToDomain {C X Y : Scheme.{u}} [Nonempty C] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ Limits.pullback p ιRK)
+    (eY : C ≅ Limits.pullback q ιRK) :
+    Limits.pullback p ιRK ⟶ (modelPartialIso p q eX eY).toPartialMap.domain.toScheme :=
   haveI : IsOpenImmersion ιRK := genericFiberSpec_isOpenImmersion
   (pullback.fst p ιRK).isoOpensRange.hom
 
 /-- The morphism `modelPartialIsoToDomain` is an isomorphism. -/
-instance {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral X] [IsIntegral Y]
-    (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ pullback p ιRK)
-    (eY : C ≅ pullback q ιRK) : IsIso (modelPartialIsoToDomain p q eX eY) :=
+instance {C X Y : Scheme.{u}} [Nonempty C] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ Limits.pullback p ιRK)
+    (eY : C ≅ Limits.pullback q ιRK) : IsIso (modelPartialIsoToDomain p q eX eY) :=
   haveI : IsOpenImmersion ιRK := genericFiberSpec_isOpenImmersion
   inferInstanceAs (IsIso (pullback.fst p ιRK).isoOpensRange.hom)
 
 /-- Composing `modelPartialIsoToDomain` with the inclusion of the domain of `modelPartialIso`
 is the projection from the generic fibre of the source. -/
-theorem modelPartialIsoToDomain_ι {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral X]
-    [IsIntegral Y] (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ pullback p ιRK)
-    (eY : C ≅ pullback q ιRK) :
+theorem modelPartialIsoToDomain_ι {C X Y : Scheme.{u}} [Nonempty C] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ Limits.pullback p ιRK)
+    (eY : C ≅ Limits.pullback q ιRK) :
     modelPartialIsoToDomain p q eX eY ≫ (modelPartialIso p q eX eY).toPartialMap.domain.ι =
       pullback.fst p ιRK :=
   have : IsOpenImmersion ιRK := genericFiberSpec_isOpenImmersion
@@ -534,9 +534,9 @@ theorem modelPartialIsoToDomain_ι {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral
 
 /-- On the generic fibre of the source, `modelPartialIso` is the identification of generic fibres
 `eX.inv ≫ eY.hom` followed by the projection to the target model. -/
-theorem modelPartialIsoToDomain_hom {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral X]
-    [IsIntegral Y] (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ pullback p ιRK)
-    (eY : C ≅ pullback q ιRK) :
+theorem modelPartialIsoToDomain_hom {C X Y : Scheme.{u}} [Nonempty C] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R)) (eX : C ≅ Limits.pullback p ιRK)
+    (eY : C ≅ Limits.pullback q ιRK) :
     modelPartialIsoToDomain p q eX eY ≫ (modelPartialIso p q eX eY).toPartialMap.hom =
       eX.inv ≫ eY.hom ≫ pullback.fst q ιRK := by
   have : IsOpenImmersion ιRK := genericFiberSpec_isOpenImmersion
@@ -546,9 +546,9 @@ theorem modelPartialIsoToDomain_hom {C X Y : Scheme.{u}} [Nonempty C] [IsIntegra
   simp [Scheme.Hom.isoOpensRange_hom_ι]
 
 /-- The partial isomorphism between two models of `C` is a partial map over `R`. -/
-private theorem modelPartialIso_hom_comp {C X Y : Scheme.{u}} [Nonempty C] [IsIntegral X]
-    [IsIntegral Y] (c : C ⟶ Spec (.of K)) (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R))
-    (eX : C ≅ pullback p ιRK) (eY : C ≅ pullback q ιRK) (hX : IsModel c p eX)
+private theorem modelPartialIso_hom_comp {C X Y : Scheme.{u}} [Nonempty C] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (c : C ⟶ Spec (.of K)) (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R))
+    (eX : C ≅ Limits.pullback p ιRK) (eY : C ≅ Limits.pullback q ιRK) (hX : IsModel c p eX)
     (hY : IsModel c q eY) :
     (modelPartialIso p q eX eY).toPartialMap.hom ≫ q =
       (modelPartialIso p q eX eY).toPartialMap.domain.ι ≫ p := by
@@ -563,8 +563,8 @@ private theorem modelPartialIso_hom_comp {C X Y : Scheme.{u}} [Nonempty C] [IsIn
 /-- A morphism of models through which a resolution of `modelPartialIso` factors is compatible
 with the identifications of the generic fibres with `C`. -/
 private theorem comp_eq_of_resolves_modelPartialIso {C X Y Z : Scheme.{u}} [Nonempty C]
-    [IsIntegral X] [IsIntegral Y] [IsIntegral Z] (c : C ⟶ Spec (.of K)) (p : X ⟶ Spec (.of R))
-    (q : Y ⟶ Spec (.of R)) [IsSeparated q] (eX : C ≅ pullback p ιRK) (eY : C ≅ pullback q ιRK)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z] (c : C ⟶ Spec (.of K)) (p : X ⟶ Spec (.of R))
+    (q : Y ⟶ Spec (.of R)) [IsSeparated q] (eX : C ≅ Limits.pullback p ιRK) (eY : C ≅ Limits.pullback q ιRK)
     (hX : IsModel c p eX) (hY : IsModel c q eY) {pZ : Z ⟶ X} (hpZ : Function.Surjective pZ.base)
     {h : Z ⟶ Y}
     (hagree : pullback.fst pZ (modelPartialIso p q eX eY).toPartialMap.domain.ι ≫ h =
@@ -595,7 +595,7 @@ private theorem comp_eq_of_resolves_modelPartialIso {C X Y Z : Scheme.{u}} [None
 omit [IsDomain R] [IsDiscreteValuationRing R] in
 /-- Two morphisms from a reduced scheme to `Spec R` agree if they agree after a dominant
 morphism. -/
-private theorem comp_eq_of_comp_eq_of_isDominant {X Y Z : Scheme.{u}} [IsReduced X] (pZ : Z ⟶ X)
+private theorem comp_eq_of_comp_eq_of_isDominant {X Y Z : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (pZ : Z ⟶ X)
     [IsDominant pZ] {φ : X ⟶ Y} {h : Z ⟶ Y} {p : X ⟶ Spec (.of R)} {q : Y ⟶ Spec (.of R)}
     (hφ : pZ ≫ φ = h) (hS : h ≫ q = pZ ≫ p) : φ ≫ q = p := by
   refine ext_of_isDominant_of_isSeparated
@@ -610,14 +610,14 @@ sequence of blowups at closed points of `Y` is contracted to a point in `Y`, the
 isomorphism of models `X ≅ Y`. For a curve of positive genus the hypothesis is the claim of
 [Stacks, Tag 0C6B]; for genus zero its failure is what [Stacks, Tag 0CDA] exploits. -/
 theorem existsUnique_iso_of_isMinimalModel_of_const {C X Y : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (p : X ⟶ Spec (.of R))
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (p : X ⟶ Spec (.of R))
     (q : Y ⟶ Spec (.of R))
-    (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (eX : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsMinimalModel c p eX) (hY : IsMinimalModel c q eY)
     (hclaim : ∀ {T : Set Y} {W : Scheme.{u}} {f : W ⟶ Y}, PointBlowupChain Y T W f →
-      ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme),
-        D.IsExceptionalCurveOfFirstKind k e → ∃ y : Y, ∀ z : D.subscheme, f (D.subschemeι z) = y) :
+      ∀ (D : W.IdealSheafData) (k : Type u) [Field k] (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme),
+        (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) → ∃ y : Y, ∀ z : D.subscheme, f (D.subschemeι z) = y) :
     ∃! φ : X ≅ Y, φ.hom ≫ q = p ∧
       eX.hom ≫ pullback.fst p (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ φ.hom =
         eY.hom ≫ pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
@@ -644,11 +644,11 @@ theorem existsUnique_iso_of_isMinimalModel_of_const {C X Y : Scheme.{u}}
   obtain ⟨hZs, hpZprop⟩ :=
     isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hchain hXs
   have := hZs.isIntegral
-  have hpZbir : IsBirational pZ :=
+  have hpZbir : AlgebraicGeometry.IsBirational pZ :=
     isBirational_of_pointBlowupChain_of_isIntegralRegularSurface hchain hXs
   have hpZsurj : Function.Surjective pZ.base :=
     surjective_of_pointBlowupChain_of_isIntegralRegularSurface hchain hXs
-  have hhbir : IsBirational h :=
+  have hhbir : AlgebraicGeometry.IsBirational h :=
     isBirational_of_resolves_partialIso (modelPartialIso p q eX eY) pZ h hpZbir hagree
   have hS' : h ≫ q = pZ ≫ p := hS
   obtain ⟨φ, hφ⟩ := exists_comp_eq_of_pointBlowupChain_of_isMinimalModel c q eY hY hclaim p hXs
@@ -656,7 +656,7 @@ theorem existsUnique_iso_of_isMinimalModel_of_const {C X Y : Scheme.{u}}
       (isProper_of_comp_eq hS') hhbir) hhbir hS'
   have : Surjective pZ := ⟨hpZsurj⟩
   have hφq : φ ≫ q = p := comp_eq_of_comp_eq_of_isDominant pZ hφ hS'
-  have hφbir : IsBirational φ := isBirational_of_comp_left pZ φ hpZbir (hφ ▸ hhbir)
+  have hφbir : AlgebraicGeometry.IsBirational φ := isBirational_of_comp_left pZ φ hpZbir (hφ ▸ hhbir)
   have : IsIso φ := isIso_of_factorsAsPointBlowups_of_not_hasExceptionalCurveOfFirstKind hYs
     (factorsAsPointBlowups_of_isProper_of_isBirational φ hYs hXs (isProper_of_comp_eq hφq) hφbir)
     hX.not_hasExceptionalCurveOfFirstKind
@@ -669,9 +669,9 @@ theorem existsUnique_iso_of_isMinimalModel_of_const {C X Y : Scheme.{u}}
 This is the uniqueness half of [Stacks, Tag 0C6B]: there is exactly one isomorphism `X ≅ Y` over
 `R` identifying the two embeddings of the generic fibre `C`. -/
 theorem existsUnique_iso_of_isMinimalModel {C X Y : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hg : 0 < genus c) (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R))
-    (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hg : 0 < AlgebraicGeometry.genus c) (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R))
+    (eX : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsMinimalModel c p eX) (hY : IsMinimalModel c q eY) :
     ∃! φ : X ≅ Y, φ.hom ≫ q = p ∧
       eX.hom ≫ pullback.fst p (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ φ.hom =
@@ -685,14 +685,14 @@ and any two minimal models are isomorphic by a unique isomorphism of models, tha
 and compatible with the identifications of their generic fibres with `C`. -/
 @[stacks 0C6B]
 theorem exists_isMinimalModel_and_existsUnique_iso {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
-    (hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)) (hg : 0 < genus c) :
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
+    (hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)) (hg : 0 < AlgebraicGeometry.genus c) :
     (∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
       IsMinimalModel c p e) ∧
     ∀ {X Y : Scheme.{u}} (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R))
-      (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-      (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      (eX : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+      (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
       IsMinimalModel c p eX → IsMinimalModel c q eY →
         ∃! φ : X ≅ Y, φ.hom ≫ q = p ∧
           eX.hom ≫ pullback.fst p (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ φ.hom =

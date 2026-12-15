@@ -108,6 +108,7 @@ a tag.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -117,7 +118,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u v w
 
@@ -141,9 +142,9 @@ public noncomputable instance algebraEnvelopeObject :
 /-- The divided powers of the divided power polynomial algebra `D_{P,γ}(J)⟨ξ_i(j)⟩` on the
 difference coordinates over the uncompleted divided power envelope of `J`. -/
 public noncomputable abbrev envelopeVariableDividedPowers (n : ℕ) :
-    DividedPowers (dividedPowerPolynomialIdeal
+    DividedPowers (DividedPowers.dividedPowerPolynomialIdeal
       (polynomialDividedPowerEnvelope s f).object.ideal (ι × Fin n)) :=
-  setIndexedDividedPowerPolynomialDividedPowers
+  DividedPowers.setIndexedDividedPowerPolynomialDividedPowers
     (polynomialDividedPowerEnvelope s f).object (ι × Fin n)
 
 /-- **The family `Ω̂^a_{D_{P,γ}(J)⟨ξ_i(j)⟩}`**: the `p`-adic completion of the divided power
@@ -180,18 +181,18 @@ structure map of the target factoring through the coefficients of the divided po
 algebra. -/
 public noncomputable def tensorEnvelopeFormsAlgHom (n : ℕ) :
     (envelopeDPAlgebra s f).carrier n →ₐ[(s.A : Type u)]
-      setIndexedDividedPowerPolynomialAlgebra
+      DividedPowers.setIndexedDividedPowerPolynomialAlgebra
         (polynomialDividedPowerEnvelope s f).object (ι × Fin n) where
   __ := (tensorEnvelopeDPEquiv s f n).toRingHom
   commutes' a := (tensorEnvelopeDPEquiv_structureMap s f n a).trans
     (IsScalarTower.algebraMap_apply (s.A : Type u)
       ((polynomialDividedPowerEnvelope s f).object : Type (max u w))
-      (setIndexedDividedPowerPolynomialAlgebra
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra
         (polynomialDividedPowerEnvelope s f).object (ι × Fin n)) a).symm
 
 /-- The inverse of `Crystalline.tensorEnvelopeFormsAlgHom`, as an `A`-algebra homomorphism. -/
 public noncomputable def tensorEnvelopeFormsSymmAlgHom (n : ℕ) :
-    setIndexedDividedPowerPolynomialAlgebra
+    DividedPowers.setIndexedDividedPowerPolynomialAlgebra
         (polynomialDividedPowerEnvelope s f).object (ι × Fin n) →ₐ[(s.A : Type u)]
       (envelopeDPAlgebra s f).carrier n where
   __ := (tensorEnvelopeDPEquiv s f n).symm.toRingHom
@@ -241,7 +242,7 @@ public theorem tensorEnvelopeFormsSymmAlgHom_comp (n : ℕ) :
 
 /-- The composite of the two `A`-algebra maps, in the other order, is the identity. -/
 public theorem tensorEnvelopeFormsAlgHom_comp (n : ℕ) :
-    AlgHom.id (s.A : Type u) (setIndexedDividedPowerPolynomialAlgebra
+    AlgHom.id (s.A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra
         (polynomialDividedPowerEnvelope s f).object (ι × Fin n)) =
       (tensorEnvelopeFormsAlgHom s f n).comp (tensorEnvelopeFormsSymmAlgHom s f n) :=
   AlgHom.toRingHom_injective (RingHom.ext fun z ↦
@@ -310,3 +311,4 @@ public theorem tensorEnvelopeFormsIso_algHom (n : ℕ) :
 end Crystalline
 
 end
+end Stacks

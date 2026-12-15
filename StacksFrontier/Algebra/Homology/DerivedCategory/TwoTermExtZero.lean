@@ -75,9 +75,10 @@ instance is set up in
   with disjoint homology ranges
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u t
 
@@ -127,7 +128,7 @@ variable (G : C)
 /-- The extension group `Ext^i_𝒜(double f, G) = Hom_{D(𝒜)}(double f, G[i])` of a complex
 concentrated in degrees `-1` and `0` by an object `G`. -/
 noncomputable abbrev twoTermExt (i : ℤ) : Type _ :=
-  DerivedCategory.Ext (twoTermDerived.{v, u, t} f)
+  CategoryTheory.DerivedCategory.Ext (twoTermDerived.{v, u, t} f)
     ((DerivedCategory.singleFunctor C 0).obj G) i
 
 /-- `H⁰` of `double f`, read in the derived category, is the cokernel of `f`: the comparison of
@@ -158,7 +159,7 @@ noncomputable def twoTermExtZeroHom :
         rw [Functor.shiftMap, Functor.map_add, Preadditive.add_comp]
         rfl
       rw [hadd]
-      exact Preadditive.comp_add_comp_assoc _ _ _ _
+      exact CategoryTheory.Preadditive.comp_add_comp_assoc _ _ _ _
 
 /-- `twoTermExtZeroHom` is the map on `H⁰`, conjugated by `H⁰(double f) ≅ coker f` and
 `H⁰(G[0]) ≅ G`. -/
@@ -207,3 +208,4 @@ theorem twoTermExt_eq_zero_of_neg {i : ℤ} (hi : i < 0) (ξ : twoTermExt.{v, u,
 end StacksDraft.TwoTermExt
 
 end
+end Stacks

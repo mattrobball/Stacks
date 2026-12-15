@@ -25,6 +25,6 @@ on to identify it with a morphism `T ×_S Z ⟶ X` over `S`, that is with an ele
 
 add_to_stacks 0BL1 "the datum pictured by diagram (37.68.0.1), a morphism `b : T ×_S Z ⟶ T ×_S X` \
 over `T`, identified with its description as a morphism `T ×_S Z ⟶ X` over `S`"
-  AlgebraicGeometry.relativeHomObjEquivOverBase
+  Stacks.AlgebraicGeometry.relativeHomObjEquivOverBase
 
 end

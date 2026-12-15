@@ -40,15 +40,17 @@ morphisms with uniqueness in the form of Stacks 04W3.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuasiCoherentDescent
 
@@ -63,8 +65,8 @@ the faithfulness half, `…modulePullback_map_injective_of_isFpqcCovering`. -/
 theorem existsUnique_modulePullback_map_eq {I : Type v} {W : AlgebraicSpaces B S hS}
     (Zi : I → AlgebraicSpaces B S hS) (c : ∀ i, Zi i ⟶ W)
     (hc : IsFpqcCovering B S hS fun i => (c i).hom)
-    {M N : Modules.{u, u} B S hS W.obj W.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite)
+    {M N : Modules.{u, u} B S hS W.obj W.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (w : ∀ i, (modulePullback B S hS (c i)).obj M ⟶ (modulePullback B S hS (c i)).obj N)
     (hw : IsPairwiseCompatible B S hS Zi c w) :
     ∃! φ : M ⟶ N, ∀ i, (modulePullback B S hS (c i)).map φ = w i := by
@@ -97,3 +99,4 @@ end QuasiCoherentDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

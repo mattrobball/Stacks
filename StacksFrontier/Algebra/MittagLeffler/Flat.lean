@@ -279,7 +279,7 @@ into a finitely presented `R`-module, that is `Ker(f ⊗ id_N) = Ker(g ⊗ id_N)
 @[stacks 0AS6 "Mittag-Leffler is spelled out inline as condition (1) of 059E, as in 059M and 05CQ;
 `x ∈ N ⊗_R M` is membership in the range of `N.subtype.rTensor M`, and `smallest` is `IsLeast`.
 Test data in the universe of `M` and `F`, whence `Small.{v} R`. See the module docstring."]
-public theorem Submodule.exists_fg_isLeast_mem_range_rTensor_subtype_of_mittagLeffler
+public theorem _root_.Stacks.Submodule.exists_fg_isLeast_mem_range_rTensor_subtype_of_mittagLeffler
     {R : Type u} [CommRing R] [Small.{v} R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Flat R M]
     (hML : ∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
@@ -627,7 +627,7 @@ into a finitely presented `R`-module, that is `Ker(f ⊗ id_N) = Ker(g ⊗ id_N)
 0AS6; `finite free` is `Module.Free` and `Module.Finite`, `x ∈ F' ⊗_R M` is membership in the
 range of `F'.subtype.rTensor M`, and `smallest` is `IsLeast`. Test data in the universe of `M`,
 whence `Small.{v} R`. See the module docstring."]
-public theorem Module.mittagLeffler_iff_exists_isLeast_mem_range_rTensor_subtype (R : Type u)
+public theorem _root_.Stacks.Module.mittagLeffler_iff_exists_isLeast_mem_range_rTensor_subtype (R : Type u)
     [CommRing R] [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M] [Module.Flat R M] :
     (∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
         (f : P →ₗ[R] M), ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q)

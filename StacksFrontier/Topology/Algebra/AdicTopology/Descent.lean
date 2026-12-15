@@ -28,6 +28,7 @@ of a finitely generated ideal of definition from tautness.
 * [Stacks Project, Tag 0GXQ](https://stacks.math.columbia.edu/tag/0GXQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -637,3 +638,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

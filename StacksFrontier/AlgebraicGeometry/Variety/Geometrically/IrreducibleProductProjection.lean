@@ -73,9 +73,11 @@ nonempty and the bijection is the projection's action on components.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,16 +88,17 @@ taking images along it is a bijection from the irreducible components of `X ×_k
 irreducible components of `Y`. -/
 @[stacks 038F, ega "IV 4.5.8" "more general"]
 public theorem bijOn_image_irreducibleComponents_pullback_snd
-    (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [GeometricallyIrreducible f] :
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.GeometricallyIrreducible f] :
     Set.BijOn (fun Z ↦ (pullback.snd f g).base '' Z)
-      (irreducibleComponents (pullback (C := Scheme.{u}) f g))
+      (irreducibleComponents (pullback (C := AlgebraicGeometry.Scheme.{u}) f g))
       (irreducibleComponents Y) := by
   let p := pullback.snd f g
-  let e := Scheme.Hom.irreducibleComponentsEquiv p p.isOpenMap
+  let e := AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv p p.isOpenMap
   exact Set.InvOn.bijOn (f' := (p.base ⁻¹' ·))
     ⟨fun _ hZ => congrArg Subtype.val (e.symm_apply_apply ⟨_, hZ⟩),
       fun _ _ => Set.image_preimage_eq _ p.surjective⟩
     (fun _ hZ => (e ⟨_, hZ⟩).property) fun _ hT => (e.symm ⟨_, hT⟩).property
 
 end AlgebraicGeometry
+end Stacks

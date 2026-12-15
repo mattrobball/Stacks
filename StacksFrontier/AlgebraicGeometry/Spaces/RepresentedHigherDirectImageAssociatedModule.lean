@@ -58,20 +58,22 @@ instance is present.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 /-- The identification of the modules on the small étale site of the scheme underlying `U` with
@@ -168,25 +170,25 @@ the small étale site of the scheme `T'` is identified with the associated modul
 the étale clause of Stacks 071N on schemes,
 `AlgebraicGeometry.SmallEtale.higherDirectImageAssociatedModuleObjIso`. -/
 theorem nonempty_rightDerived_modulePushforward_representedAssociatedModule
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
-    (hqs : QuasiSeparated ((BigFppfOver.toScheme B S hS).map g))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
+    (hqs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g))
     (F : ((BigFppfOver.toScheme B S hS).obj T').Modules) (hF : F.IsQuasicoherent) (n : ℕ) :
     have := modulePushforward_additive B S hS (representedSpaceMap B S hS g)
     Nonempty (((modulePushforward B S hS (representedSpaceMap B S hS g)).rightDerived n).obj
         ((representedAssociatedModule B S hS T'
           (isAlgebraicSpace_yoneda B S hS T')).obj F) ≅
       (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
-        (((Scheme.Modules.pushforward
+        (((AlgebraicGeometry.Scheme.Modules.pushforward
           ((BigFppfOver.toScheme B S hS).map g)).rightDerived n).obj F)) := by
   have := modulePushforward_additive B S hS (representedSpaceMap B S hS g)
   have := hF
-  have : QuasiCompact (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hqc
-  have : QuasiSeparated (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hqs
+  have : AlgebraicGeometry.QuasiCompact (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hqc
+  have : AlgebraicGeometry.QuasiSeparated (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hqs
   exact ⟨(representedRightDerivedModulePushforwardSquareIso B S hS g n).app
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).obj F) ≪≫
     (representedModulePushforward B S hS T).mapIso
-      (_root_.AlgebraicGeometry.SmallEtale.higherDirectImageAssociatedModuleObjIso
+      (SmallEtale.higherDirectImageAssociatedModuleObjIso
         (associatedBigEtaleSite B) g.left F n)⟩
 
 attribute [local instance] hasInjectiveResolutions_modules in
@@ -194,7 +196,7 @@ attribute [local instance] hasInjectiveResolutions_modules in
 quasi-compact *separated* morphism: a separated morphism of schemes is quasi-separated, so this
 is `nonempty_rightDerived_modulePushforward_representedAssociatedModule`. -/
 theorem nonempty_rightDerived_modulePushforward_representedAssociatedModule_of_isSeparated
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g))
     (F : ((BigFppfOver.toScheme B S hS).obj T').Modules) (hF : F.IsQuasicoherent) (n : ℕ) :
     have := modulePushforward_additive B S hS (representedSpaceMap B S hS g)
@@ -202,7 +204,7 @@ theorem nonempty_rightDerived_modulePushforward_representedAssociatedModule_of_i
         ((representedAssociatedModule B S hS T'
           (isAlgebraicSpace_yoneda B S hS T')).obj F) ≅
       (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
-        (((Scheme.Modules.pushforward
+        (((AlgebraicGeometry.Scheme.Modules.pushforward
           ((BigFppfOver.toScheme B S hS).map g)).rightDerived n).obj F)) := by
   have := hsep
   have := modulePushforward_additive B S hS (representedSpaceMap B S hS g)
@@ -212,3 +214,4 @@ theorem nonempty_rightDerived_modulePushforward_representedAssociatedModule_of_i
 end AlgebraicGeometry.Space
 
 end
+end Stacks

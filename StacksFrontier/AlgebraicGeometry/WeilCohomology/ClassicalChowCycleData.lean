@@ -63,7 +63,7 @@ namespace SmoothProjective
 
 /-- A smooth projective variety over `k` is a smooth projective scheme over `k`. -/
 theorem le_smoothProjectiveScheme : SmoothProjective k ≤ SmoothProjectiveScheme k :=
-  fun _ hX ↦ ⟨hX.1.toSmooth, (isProjective_iff_isProjectiveMorphism_of_isAffine _).2 hX.2⟩
+  fun _ hX ↦ ⟨hX.1.toSmooth, (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).2 hX.2⟩
 
 /-- The inclusion of the smooth projective varieties over `k` into the smooth projective schemes
 over `k`. -/

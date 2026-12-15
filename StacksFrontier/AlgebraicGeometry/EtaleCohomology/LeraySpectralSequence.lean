@@ -84,13 +84,15 @@ sections functors is moved onto the derived functors by
 * [Stacks Project, Tag 021D](https://stacks.math.columbia.edu/tag/021D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -176,15 +178,15 @@ public theorem exists_abutsTo_leraySpectralSequence_smallEtale_sections
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        (((sheafSections (SmallEtale.topology B Y.obj Y.property)
-            AddCommGrpCat.{u + 1}).obj (op V)).rightDerivedPlus p).obj
-          ((Stacks.HigherDirectImage.pushforward.{u, u + 1} B f).rightDerivedPlus q |>.obj
+        ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (SmallEtale.topology B Y.obj Y.property)
+            AddCommGrpCat.{u + 1}).obj (op V)) p)).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (Stacks.HigherDirectImage.pushforward.{u, u + 1} B f) q) |>.obj
             F))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
-        (((sheafSections (SmallEtale.topology B X.obj X.property)
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
+        ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (SmallEtale.topology B X.obj X.property)
           AddCommGrpCat.{u + 1}).obj
-            (op ((smallEtaleBaseChange B f).obj V))).rightDerivedPlus n).obj F) := by
-  obtain ⟨K, hrest⟩ := Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
+            (op ((smallEtaleBaseChange B f).obj V))) n)).obj F) := by
+  obtain ⟨K, hrest⟩ := CategoryTheory.Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
     (Stacks.HigherDirectImage.pushforward.{u, u + 1} B f)
     ((sheafSections (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1}).obj (op V))
     (fun I hI => by
@@ -227,11 +229,11 @@ public theorem exists_abutsTo_leraySpectralSequence_smallEtale
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((smallEtaleGlobalSections B Y).rightDerivedPlus p).obj
-          ((Stacks.HigherDirectImage.pushforward.{u, u + 1} B f).rightDerivedPlus q |>.obj
+        ((CategoryTheory.Functor.rightDerivedPlus (smallEtaleGlobalSections B Y) p)).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (Stacks.HigherDirectImage.pushforward.{u, u + 1} B f) q) |>.obj
             F))) ∧
-      SpectralSequence.AbutsTo E
-        (fun n => ((smallEtaleGlobalSections B X).rightDerivedPlus n).obj F) := by
+      CategoryTheory.SpectralSequence.AbutsTo E
+        (fun n => ((CategoryTheory.Functor.rightDerivedPlus (smallEtaleGlobalSections B X) n)).obj F) := by
   obtain ⟨E, hE₂, habuts⟩ := exists_abutsTo_leraySpectralSequence_smallEtale_sections B f
     (SmallEtale.final B Y.obj Y.property) F
   refine ⟨E, hE₂, habuts.of_iso fun n => ?_⟩
@@ -243,3 +245,4 @@ end SpectralSequence
 end AlgebraicGeometry
 
 end
+end Stacks

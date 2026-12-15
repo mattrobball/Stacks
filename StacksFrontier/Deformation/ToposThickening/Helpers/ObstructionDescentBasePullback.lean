@@ -28,10 +28,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 
 universe v u v₁ u₁ v₂ u₂ w e e' vS uS wS vS' uS' wS' vT uT wT vT' uT' wT'
@@ -110,9 +111,9 @@ theorem extDescentAddEquiv_symm_existenceObstructionClass_basePullbackIdeal
     (θ : (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).toToposHom.pushforward ≅
       (pushforwardRingToposHom i₁ X.O).toToposHom.pushforward)
     (hE : ∀ M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O),
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
           (E.hom.app M) =
-        θ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+        θ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (lam : basePullbackIdeal t₁ f₁ ht₁ ⟶ basePullbackIdeal t₂ f₂ ht₂)
     (H : D.IdealSquareCompatible hi₁ hi₂ t₁ f₁ f'₁ ht₁ comm₁ hf'₁ hstrict₁ t₂ f₂ f'₂ ht₂ comm₂
@@ -135,3 +136,4 @@ theorem extDescentAddEquiv_symm_existenceObstructionClass_basePullbackIdeal
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 end
+end Stacks

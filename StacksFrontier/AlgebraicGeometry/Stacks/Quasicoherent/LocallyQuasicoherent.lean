@@ -61,9 +61,10 @@ universe of the schemes.
 * [Stacks Project, Tag 06W9](https://stacks.math.columbia.edu/tag/06W9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -90,7 +91,7 @@ The restriction at `x` transports along the localization equivalence of Stacks 0
 Stacks 06W9 says that equivalence matches the structure sheaf of `𝒳` with the structure sheaf
 of the schemes over `U`; the identification is the resulting composite. -/
 noncomputable def localStructurePresheafIso {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     (SmallEtale.structureSheaf E (p.obj x).left.obj (contains_base B E h S hS p x)).obj ≅
       restrictToSmallEtale B E h S hS p hp x (ringStructureSheafCore B S hS p hp τ hτ).obj := by
@@ -111,7 +112,7 @@ presheaf as in Stacks 06W1, then transport the scalars through
 `AlgebraicGeometry.Stack.localStructurePresheafIso`. -/
 @[stacks 06WJ "the restriction to the small étale site"]
 noncomputable def restrictModuleToSmallEtale {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ).obj) :
     PresheafOfModules.{m}
@@ -128,7 +129,7 @@ noncomputable def restrictModuleToSmallEtale {𝒳 : Type v} [Category.{w} 𝒳]
 moving the scalars does not change the sections. -/
 @[simp]
 theorem restrictModuleToSmallEtale_presheaf {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ).obj) :
     (restrictModuleToSmallEtale B E h S hS p hp x τ hτ F).presheaf =
@@ -144,7 +145,7 @@ The source calls the notation nonstandard; it is the condition under which the m
 determined by quasi-coherent modules on the small étale sites of the objects. -/
 @[stacks 06WJ "local quasi-coherence"]
 noncomputable abbrev IsLocallyQuasicoherent {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{m}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj) :
     Prop :=
@@ -154,12 +155,13 @@ noncomputable abbrev IsLocallyQuasicoherent {𝒳 : Type v} [Category.{w} 𝒳]
           (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
           (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
             (etaleTopology_le_topology B) F).presheaf,
-        (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
+        (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
             (etaleTopology_le_topology B) F, hM⟩ :
           SheafOfModules
             (SmallEtale.structureSheaf E (p.obj x).left.obj
-              (contains_base B E h S hS p x))).IsQuasicoherentOnSite
+              (contains_base B E h S hS p x))))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

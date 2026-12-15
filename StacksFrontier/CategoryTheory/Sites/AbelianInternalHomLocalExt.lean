@@ -23,8 +23,8 @@ multiplication by `m` on `ω`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -548,10 +548,10 @@ theorem extVanishes_of_isFiniteLocallyConstant (G : Sheaf K AddCommGrpCat.{max u
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant K G]
     (hω : ∀ m : ℕ, 0 < m → Epi ((m : ℤ) • 𝟙 ω)) : ExtVanishes K J G := by
   intro n hn
-  refine Sheaf.isZero_of_forall_isZero_sections _ fun U => ?_
+  refine CategoryTheory.Sheaf.isZero_of_forall_isZero_sections _ fun U => ?_
   obtain ⟨I, V, f, hf, h⟩ :=
     (inferInstance : Stacks.ConstantSheaf.IsFiniteLocallyConstant K G).exists_finite_cover U
-  refine Sheaf.isZero_sections_of_isZero_sections_of_covering _ (Presieve.ofArrows V f) hf ?_
+  refine CategoryTheory.Sheaf.isZero_sections_of_isZero_sections_of_covering _ (Presieve.ofArrows V f) hf ?_
   rintro _ _ ⟨i⟩
   obtain ⟨E, hE, ⟨e⟩⟩ := h i
   have : ∀ n, Injective ((((K.overPullback AddCommGrpCat.{max u v} (V i)).mapHomologicalComplex

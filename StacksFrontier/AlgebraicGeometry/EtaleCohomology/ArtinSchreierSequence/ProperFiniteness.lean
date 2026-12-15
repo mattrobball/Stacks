@@ -69,7 +69,7 @@ theorem subsingleton_etaleH_constantZMod_of_isProper_of_isAlgClosed {p : ℕ} (h
       (surjective_sheafH_map_of_topDegreeFrobeniusComparison hp.pos k f
         (constantArtinSchreierSequenceDatum X hp hS).φ
         (constantSequenceFrobeniusComparison hp k f d)
-        (finiteDimensional_cohomologyOverField_of_isProper k f
+        (AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f
           (SheafOfModules.unit X.ringCatSheaf) d))
       (subsingleton_sheafH_additiveSheaf_of_isZero_hgroup X (d + 1) (by lia) ?_)
     exact Stacks.LocalCohomology.isZero_Hgroup_of_subsingleton_sheafCohomology

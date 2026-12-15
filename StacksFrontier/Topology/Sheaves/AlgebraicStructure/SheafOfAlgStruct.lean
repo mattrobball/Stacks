@@ -85,6 +85,7 @@ which carries the 00A6 registrations.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe v u
@@ -554,3 +555,4 @@ theorem statement_5_counit_sheaf :
     toSheafify_restrict_isIso S X U _ ((Presheaf.isSheaf_of_iso_iff e.symm).mpr
       (isSheaf_categorical S (openTopCat X U) 𝓕.val 𝓕.property))
   exact ⟨(asIso ((jpRestrict S X U).map (J.toSheafify _))).symm ≪≫ e.symm⟩
+end Stacks

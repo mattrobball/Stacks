@@ -34,17 +34,19 @@ the hypersurface `P = 0` off `g = 0`.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 namespace Polynomial.Bivariate
+open scoped _root_.Polynomial.Bivariate
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
 /-- The two-variable polynomial attached to `p ∈ A[X][Y]` commutes with base change. -/
 theorem map_equivMvPolynomial (ψ : A →+* B) (p : A[X][X]) :
-    (equivMvPolynomial A p).map ψ = equivMvPolynomial B (p.map (mapRingHom ψ)) := by
-  have h : (MvPolynomial.map ψ).comp (equivMvPolynomial A).toRingEquiv.toRingHom =
-      (equivMvPolynomial B).toRingEquiv.toRingHom.comp (mapRingHom (mapRingHom ψ)) := by
+    (Bivariate.equivMvPolynomial A p).map ψ = Bivariate.equivMvPolynomial B (p.map (mapRingHom ψ)) := by
+  have h : (MvPolynomial.map ψ).comp (Bivariate.equivMvPolynomial A).toRingEquiv.toRingHom =
+      (Bivariate.equivMvPolynomial B).toRingEquiv.toRingHom.comp (mapRingHom (mapRingHom ψ)) := by
     apply Polynomial.ringHom_ext
     · intro a
       induction a using Polynomial.induction_on' with
@@ -55,18 +57,19 @@ theorem map_equivMvPolynomial (ψ : A →+* B) (p : A[X][X]) :
 
 /-- The inverse of the two-variable identification commutes with base change. -/
 private theorem equivMvPolynomial_symm_map (ψ : A →+* B) (p : MvPolynomial (Fin 2) A) :
-    (equivMvPolynomial B).symm (p.map ψ) = ((equivMvPolynomial A).symm p).map (mapRingHom ψ) := by
-  apply (equivMvPolynomial B).injective
+    (Bivariate.equivMvPolynomial B).symm (p.map ψ) = ((Bivariate.equivMvPolynomial A).symm p).map (mapRingHom ψ) := by
+  apply (Bivariate.equivMvPolynomial B).injective
   rw [AlgEquiv.apply_symm_apply, ← map_equivMvPolynomial, AlgEquiv.apply_symm_apply]
 
 end Polynomial.Bivariate
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- Mapping the coefficients does not raise the total degree. -/
 theorem totalDegree_map_le {R S σ : Type*} [CommSemiring R] [CommSemiring S] (f : R →+* S)
     (p : MvPolynomial σ R) : (p.map f).totalDegree ≤ p.totalDegree :=
-  Finset.sup_mono (support_map_subset f p)
+  Finset.sup_mono (_root_.MvPolynomial.support_map_subset f p)
 
 end MvPolynomial
 
@@ -257,3 +260,4 @@ theorem exists_specialization_planeCurve {n : ℕ} (P : Polynomial (MvPolynomial
       exact hx1
 
 end Polynomial
+end Stacks

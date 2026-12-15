@@ -58,9 +58,10 @@ the canonical square `AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSqu
 * [Stacks Project, Tag 050F](https://stacks.math.columbia.edu/tag/050F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -90,7 +91,7 @@ def selfProdMap (p𝒰 : 𝒰 ⥤ 𝒞) (p𝒰' : 𝒰' ⥤ 𝒞) (p𝒵 : 𝒵 
 /-- `c × c` is an equivalence as soon as `c` is. -/
 theorem isEquivalence_selfProdMap (p𝒰 : 𝒰 ⥤ 𝒞) (p𝒰' : 𝒰' ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞)
     (q : 𝒰 ⥤ 𝒵) (c : 𝒰' ⥤ 𝒰) (hc : c ⋙ p𝒰 = p𝒰')
-    (hp𝒰 : p𝒰.IsFiberedInGroupoids) (hp𝒰' : p𝒰'.IsFiberedInGroupoids)
+    (hp𝒰 : (Functor.IsFiberedInGroupoids p𝒰)) (hp𝒰' : (Functor.IsFiberedInGroupoids p𝒰'))
     (hce : c.IsEquivalence) (hq : q ⋙ p𝒵 = p𝒰) :
     (selfProdMap p𝒰 p𝒰' p𝒵 q c hc).IsEquivalence := by
   have h1 : (precomposeSnd (pT := p𝒰') (pℬ := p𝒵) (c ⋙ q) q c hc).IsEquivalence :=
@@ -107,7 +108,7 @@ theorem isEquivalence_reindexSnd {p𝒳 : 𝒰 ⥤ 𝒞} {p𝒴 : 𝒰' ⥤ 𝒞
     {G G' : 𝒰' ⥤ 𝒵} (β : G ≅ G')
     (hβ : ∀ y : 𝒰', p𝒮.IsHomLift (𝟙 (p𝒴.obj y)) (β.hom.app y)) :
     (reindexSnd (p𝒳 := p𝒳) (F := F) β hβ).IsEquivalence :=
-  (Equivalence.mk (reindexSnd (p𝒳 := p𝒳) (F := F) β hβ)
+  (CategoryTheory.Equivalence.mk (reindexSnd (p𝒳 := p𝒳) (F := F) β hβ)
     (reindexSndSymm (p𝒳 := p𝒳) (F := F) β hβ)
     (reindexSndUnit (p𝒳 := p𝒳) (F := F) β hβ)
     (reindexSndCounit (p𝒳 := p𝒳) (F := F) β hβ)).isEquivalence_functor
@@ -134,7 +135,7 @@ noncomputable def reindexedSelfProdMap (p𝒰 : 𝒰 ⥤ 𝒞) (p𝒰' : 𝒰' �
 theorem isEquivalence_reindexedSelfProdMap (p𝒰 : 𝒰 ⥤ 𝒞) (p𝒰' : 𝒰' ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞)
     (q : 𝒰 ⥤ 𝒵) (q' : 𝒰' ⥤ 𝒵) (c : 𝒰' ⥤ 𝒰) (hc : c ⋙ p𝒰 = p𝒰') (γ : q' ≅ c ⋙ q)
     (hγ : ∀ x : 𝒰', p𝒵.IsHomLift (𝟙 (p𝒰'.obj x)) (γ.hom.app x))
-    (hp𝒰 : p𝒰.IsFiberedInGroupoids) (hp𝒰' : p𝒰'.IsFiberedInGroupoids)
+    (hp𝒰 : (Functor.IsFiberedInGroupoids p𝒰)) (hp𝒰' : (Functor.IsFiberedInGroupoids p𝒰'))
     (hce : c.IsEquivalence) (hq : q ⋙ p𝒵 = p𝒰) :
     (reindexedSelfProdMap p𝒰 p𝒰' p𝒵 q q' c hc γ hγ).IsEquivalence := by
   have h1 : (reindex (p𝒴 := p𝒰') (G := q') γ hγ).IsEquivalence :=
@@ -176,15 +177,16 @@ theorem isHomLift_diagonalSelfProdIso (p𝒰 : 𝒰 ⥤ 𝒞) (p𝒰' : 𝒰' �
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section SelfProd
 
-variable {𝒰 𝒰' : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
-  {𝒵 : CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS)}
+variable {𝒰 𝒰' : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+  {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS)}
 
 /-- The self-product comparison `c × c` of two 1-morphisms to one target whose sources are
 identified by an equivalence `c` over the big fppf site of `S`, as a 1-morphism of categories
@@ -193,7 +195,7 @@ noncomputable def selfProdComparison (q : 𝒰.val ⥤ᵇ 𝒵.val) (q' : 𝒰'.
     (c : 𝒰'.val ⥤ᵇ 𝒰.val) (γ : BasedFunctor.comp c q ≅ q') :
     (twoFibreProduct B S hS 𝒵 𝒰' 𝒰' q' q').val ⥤ᵇ
       (twoFibreProduct B S hS 𝒵 𝒰 𝒰 q q).val where
-  toFunctor := TwoFibreProductOver.reindexedSelfProdMap 𝒰.val.p 𝒰'.val.p 𝒵.val.p
+  toFunctor := CategoryTheory.TwoFibreProductOver.reindexedSelfProdMap 𝒰.val.p 𝒰'.val.p 𝒵.val.p
     q.toFunctor q'.toFunctor c.toFunctor c.w
     (((BasedNatTrans.forgetful 𝒰'.val 𝒵.val).mapIso γ).symm) (fun x => γ.inv.isHomLift' x)
   w := by rfl
@@ -203,7 +205,7 @@ theorem isEquivalence_selfProdComparison (q : 𝒰.val ⥤ᵇ 𝒵.val) (q' : �
     (c : 𝒰'.val ⥤ᵇ 𝒰.val) (γ : BasedFunctor.comp c q ≅ q')
     (hc : Functor.IsEquivalence c.toFunctor) :
     Functor.IsEquivalence (selfProdComparison B S hS q q' c γ).toFunctor :=
-  TwoFibreProductOver.isEquivalence_reindexedSelfProdMap 𝒰.val.p 𝒰'.val.p 𝒵.val.p
+  CategoryTheory.TwoFibreProductOver.isEquivalence_reindexedSelfProdMap 𝒰.val.p 𝒰'.val.p 𝒵.val.p
     q.toFunctor q'.toFunctor c.toFunctor c.w
     (((BasedNatTrans.forgetful 𝒰'.val 𝒵.val).mapIso γ).symm) (fun x => γ.inv.isHomLift' x)
     𝒰.isFiberedInGroupoids 𝒰'.isFiberedInGroupoids hc q.w
@@ -216,10 +218,10 @@ noncomputable def relativeDiagonalSelfProdIso (q : 𝒰.val ⥤ᵇ 𝒵.val) (q'
       BasedFunctor.comp (relativeDiagonalBasedFunctor B S hS 𝒰' 𝒵 q')
         (selfProdComparison B S hS q q' c γ) :=
   (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.diagonalSelfProdIso 𝒰.val.p 𝒰'.val.p 𝒵.val.p q.toFunctor q'.toFunctor
+    (CategoryTheory.TwoFibreProductOver.diagonalSelfProdIso 𝒰.val.p 𝒰'.val.p 𝒵.val.p q.toFunctor q'.toFunctor
       c.toFunctor c.w q.w q'.w
       (((BasedNatTrans.forgetful 𝒰'.val 𝒵.val).mapIso γ).symm) (fun x => γ.inv.isHomLift' x))
-    (TwoFibreProductOver.isHomLift_diagonalSelfProdIso 𝒰.val.p 𝒰'.val.p 𝒵.val.p q.toFunctor
+    (CategoryTheory.TwoFibreProductOver.isHomLift_diagonalSelfProdIso 𝒰.val.p 𝒰'.val.p 𝒵.val.p q.toFunctor
       q'.toFunctor c.toFunctor c.w q.w q'.w
       (((BasedNatTrans.forgetful 𝒰'.val 𝒵.val).mapIso γ).symm)
       (fun x => γ.inv.isHomLift' x))).symm
@@ -246,17 +248,17 @@ def algStackHomHomIso {f g : 𝒰 ⟶ 𝒵} (e : f ≅ g) : f.hom.hom ≅ g.hom.
 /-- The comparison 1-morphism between two 2-fibre products, in the 2-category of algebraic
 stacks, of one cospan is an equivalence of the underlying categories. -/
 theorem isEquivalence_of_isTwoFibreProduct_algebraicStacks {f : 𝒰 ⟶ 𝒵} {g : 𝒰' ⟶ 𝒵}
-    {P Q : Bicategory.TwoCommSq f g} (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q) (a : Bicategory.TwoCommSq.PreHom P Q) :
+    {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q) :
     a.hom.hom.hom.toFunctor.IsEquivalence := by
   let b := _root_.Quotient.out (hP.from Q)
-  obtain ⟨e₁, -, -⟩ : Bicategory.TwoCommSq.PreHom.Rel (a.comp b) (.id P) :=
+  obtain ⟨e₁, -, -⟩ : CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (a.comp b) (.id P) :=
     _root_.Quotient.exact (hP.hom_ext (_root_.Quotient.mk _ (a.comp b)) (𝟙 P))
-  obtain ⟨e₂, -, -⟩ : Bicategory.TwoCommSq.PreHom.Rel (b.comp a) (.id Q) :=
+  obtain ⟨e₂, -, -⟩ : CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (b.comp a) (.id Q) :=
     _root_.Quotient.exact (hQ.hom_ext (_root_.Quotient.mk _ (b.comp a)) (𝟙 Q))
   exact (CategoryTheory.Equivalence.mk a.hom.hom.hom.toFunctor b.hom.hom.hom.toFunctor
-    (CatFiberedInGroupoids.underlyingIso (algStackHomIso B S hS e₁)).symm
-    (CatFiberedInGroupoids.underlyingIso (algStackHomIso B S hS e₂))).isEquivalence_functor
+    (CategoryTheory.CatFiberedInGroupoids.underlyingIso (algStackHomIso B S hS e₁)).symm
+    (CategoryTheory.CatFiberedInGroupoids.underlyingIso (algStackHomIso B S hS e₂))).isEquivalence_functor
 
 namespace AlgebraicStacks
 
@@ -321,10 +323,10 @@ private theorem snd_of_isTwoFibreProduct_of_equivalence
     (hPr : ∀ {𝒰 𝒰' 𝒵 : AlgebraicStacks.{u, w} B S hS} (q : 𝒰 ⟶ 𝒵) (q' : 𝒰' ⟶ 𝒵)
       (c : 𝒰'.val.val ⥤ᵇ 𝒰.val.val) (_ : BasedFunctor.comp c q.hom.hom ≅ q'.hom.hom),
       Functor.IsEquivalence c.toFunctor → Pr q → Pr q')
-    (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (h : Pr (twoFibreProductSquare B S hS f g).snd) : Pr R.snd := by
   have hQ := isTwoFibreProduct_twoFibreProductSquare B S hS f g
-  let d : Bicategory.TwoCommSq.PreHom R (twoFibreProductSquare B S hS f g) :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom R (twoFibreProductSquare B S hS f g) :=
     _root_.Quotient.out (hQ.from R)
   exact hPr _ R.snd d.hom.hom.hom (algStackHomHomIso B S hS d.isoSnd.symm)
     (isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hR hQ d) h
@@ -332,7 +334,7 @@ private theorem snd_of_isTwoFibreProduct_of_equivalence
 /-- The second projection of any 2-fibre product of the cospan `(f, g)` is quasi-DM as soon as
 `f` is. -/
 theorem isQuasiDM_baseChange_of_isTwoFibreProduct (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsQuasiDM B S hS f) : IsQuasiDM B S hS R.snd :=
   snd_of_isTwoFibreProduct_of_equivalence B S hS (IsQuasiDM B S hS)
     (isQuasiDM_of_equivalence B S hS) f g R hR (isQuasiDM_baseChange B S hS f g hf)
@@ -340,7 +342,7 @@ theorem isQuasiDM_baseChange_of_isTwoFibreProduct (f : 𝒳 ⟶ 𝒴) (g : 𝒴'
 /-- The second projection of any 2-fibre product of the cospan `(f, g)` is separated as soon as
 `f` is. -/
 theorem isSeparated_baseChange_of_isTwoFibreProduct (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsSeparated B S hS f) : IsSeparated B S hS R.snd :=
   snd_of_isTwoFibreProduct_of_equivalence B S hS (IsSeparated B S hS)
     (isSeparated_of_equivalence B S hS) f g R hR (isSeparated_baseChange B S hS f g hf)
@@ -348,7 +350,7 @@ theorem isSeparated_baseChange_of_isTwoFibreProduct (f : 𝒳 ⟶ 𝒴) (g : �
 /-- The second projection of any 2-fibre product of the cospan `(f, g)` is quasi-separated as
 soon as `f` is. -/
 theorem isQuasiSeparated_baseChange_of_isTwoFibreProduct (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsQuasiSeparated B S hS f) : IsQuasiSeparated B S hS R.snd :=
   snd_of_isTwoFibreProduct_of_equivalence B S hS (IsQuasiSeparated B S hS)
     (isQuasiSeparated_of_equivalence B S hS) f g R hR (isQuasiSeparated_baseChange B S hS f g hf)
@@ -360,3 +362,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

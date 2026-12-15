@@ -38,10 +38,11 @@ promotes such a compatible ring isomorphism to a semilinear isomorphism of the t
 of `I`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -147,3 +148,4 @@ public theorem Module.exists_hasInjectiveDimensionLE_tensorProduct_fieldExtensio
       (R := P) (S := TensorProduct k P K) (A := A) n hSdim I)
 
 end
+end Stacks

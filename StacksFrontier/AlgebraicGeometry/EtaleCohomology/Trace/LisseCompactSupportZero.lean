@@ -48,7 +48,7 @@ All names are in the namespace `Stacks.EtaleCohomology`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -60,7 +60,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 section Level
 
 variable {k : Type u} [Field k] [Finite k] {U : Scheme.{u}} (fU : U ⟶ Spec (.of k))
-  [IsCurve k fU] [Smooth fU] [IsAffine U] (j : CompactificationOf (Over.mk fU)) (kbar : Type u)
+  [AlgebraicGeometry.IsCurve k fU] [Smooth fU] [AlgebraicGeometry.IsAffine U] (j : AlgebraicGeometry.CompactificationOf (Over.mk fU)) (kbar : Type u)
   [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (Λ : Type) [CommRing Λ]
 
 omit [IsAlgClosed kbar] in
@@ -74,55 +74,55 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_zero_of_isFiniteTypeLocall
       ⟨(CochainComplex.singleFunctor _ 0).obj G, CochainComplex.plus_singleFunctor_obj G⟩ 0) := by
   have := Fintype.ofFinite k
   have hjU : j.immersion ≫ j.toBase = fU := Over.w j.obj.hom
-  have : IsIntegral U := IsCurve.toIsVariety.toIsIntegral (k := k) (f := fU)
-  have : IsNormal (Spec (CommRingCat.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  have : IsNormal U := isNormal_of_smooth fU
-  have hX : IsGeometricallyUnibranch U := isGeometricallyUnibranch_of_isNormal
-  let x : GeometricPoint U := GeometricPoint.ofPoint U (Classical.arbitrary U)
-  obtain ⟨A, M, -, ⟨e⟩⟩ := trivializedByPointedGaloisCovers hX x Λ G hG
-  let W : U.Etale := (PointedGaloisCover.toEtale x).obj A
+  have : AlgebraicGeometry.IsIntegral U := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := fU)
+  have : AlgebraicGeometry.IsNormal (Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  have : AlgebraicGeometry.IsNormal U := AlgebraicGeometry.isNormal_of_smooth fU
+  have hX : AlgebraicGeometry.IsGeometricallyUnibranch U := AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal
+  let x : AlgebraicGeometry.GeometricPoint U := AlgebraicGeometry.GeometricPoint.ofPoint U (Classical.arbitrary U)
+  obtain ⟨A, M, -, ⟨e⟩⟩ := AlgebraicGeometry.trivializedByPointedGaloisCovers hX x Λ G hG
+  let W : U.Etale := (AlgebraicGeometry.PointedGaloisCover.toEtale x).obj A
   let V : Scheme.{u} := A.obj.left
   let f : V ⟶ U := A.obj.hom
   have : IsFinite f := A.obj.prop.1
   have : Etale f := A.obj.prop.2
   have : ConnectedSpace V := inferInstanceAs (ConnectedSpace A.obj.left)
-  have : IsAffine V := isAffine_of_isAffineHom f
+  have : AlgebraicGeometry.IsAffine V := isAffine_of_isAffineHom f
   have : LocallyOfFiniteType (f ≫ fU) := inferInstance
   have : QuasiCompact (f ≫ fU) := inferInstance
   have : IsSeparated (f ≫ fU) := inferInstance
-  obtain ⟨C⟩ := nonempty_coverCompactification k fU j.toBase j.immersion hjU f
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k fU j.toBase j.immersion hjU f
   exact isZero_compactSupportFrobeniusCohomologyGroup_zero_of_cover fU j f kbar Λ C G M
     (etaleModuleInverseImageIsoConstantOfOverPullback W Λ G M e)
 
 end Level
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **`H⁰_c(U_k̄, F ⊗ Q_ℓ) = 0`** for an ℓ-adic sheaf `F` with finite type locally constant
 levels on a smooth affine curve over a finite field. -/
 theorem LAdicSheaf.subsingleton_rationalGeometricCompactlySupportedCohomology_zero_of_isAffine
-    [Finite k] [IsCurve k f] [Smooth f] [IsAffine X.obj] [IsAlgClosed kbar] (F : LAdicSheaf B X ℓ)
+    [Finite k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [AlgebraicGeometry.IsAffine X.obj] [IsAlgClosed kbar] (F : LAdicSheaf B X ℓ)
     (hF : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B X.obj X.property) (F.level n)) :
+      (topology B X.obj X.property) (F.level n)) :
     Subsingleton (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F 0) := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   have hlevel (n : ℕ) : IsZero
@@ -146,7 +146,7 @@ omit [Fintype k] in
 not proper is affine (the irreducible case of [Stacks, Tag 0A28]). -/
 theorem isAffine_of_not_isProper_of_irreducibleSpace {X : Scheme.{u}} [IrreducibleSpace X]
     (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hdim : topologicalKrullDim X ≤ 1) (hf : ¬ IsProper f) : IsAffine X := by
+    (hdim : topologicalKrullDim X ≤ 1) (hf : ¬ IsProper f) : AlgebraicGeometry.IsAffine X := by
   refine
     Stacks.AffineNoProperComponent.isAffine_of_topologicalKrullDim_le_one_of_forall_not_isProper
       k f hdim fun Z _ hP ↦ hf ?_
@@ -163,7 +163,7 @@ theorem isAffine_of_not_isProper_of_irreducibleSpace {X : Scheme.{u}} [Irreducib
 /-- A connected scheme which is smooth of relative dimension one over a field is integral. -/
 private theorem isIntegral_of_smoothOfRelativeDimension_one {K : Type u} [Field K]
     {X : Scheme.{u}} [ConnectedSpace X] (f : X ⟶ Spec (.of K)) [SmoothOfRelativeDimension 1 f] :
-    IsIntegral X := by
+    AlgebraicGeometry.IsIntegral X := by
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   exact Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
 
@@ -173,20 +173,20 @@ omit [Fintype k] in
 and any compactification of `U`. -/
 theorem
     LAdicSheaf.subsingleton_rationalGeometricCompactlySupportedCohomology_zero_representationSheaf
-    [Finite k] [ConnectedSpace X.obj] [SmoothOfRelativeDimension 1 f] [IsAffine X.obj]
+    [Finite k] [ConnectedSpace X.obj] [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.IsAffine X.obj]
     [IsAlgClosure k kbar]
-    (x : GeometricPoint X.obj) {r : ℕ} (τ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+    (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
     (hτ : Continuous τ) :
     Subsingleton (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar
       (LAdicSheaf.representationSheaf B X x τ hτ) 0) := by
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsIntegral X.obj := isIntegral_of_smoothOfRelativeDimension_one f
-  have : IsCurve k f :=
+  have : AlgebraicGeometry.IsIntegral X.obj := isIntegral_of_smoothOfRelativeDimension_one f
+  have : AlgebraicGeometry.IsCurve k f :=
     { topologicalKrullDim_eq_one :=
-        topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f }
+        AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f }
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   exact LAdicSheaf.subsingleton_rationalGeometricCompactlySupportedCohomology_zero_of_isAffine
     B X ℓ f j kbar _ fun n ↦
       isFiniteTypeLocallyConstant_representationLevelSheaf B X x _ _ _ (n + 1)
@@ -202,13 +202,13 @@ hypothesis). A connected smooth curve which is not proper is affine (Tag 0A28). 
 proper over k)"]
 theorem LAdicSheaf.subsingleton_rationalGeometricCompactlySupportedCohomology_zero_of_not_isProper
     [Finite k] [ConnectedSpace X.obj] [SmoothOfRelativeDimension 1 f] [IsAlgClosure k kbar]
-    (hf : ¬ IsProper f) (x : GeometricPoint X.obj) {r : ℕ}
-    (τ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ) :
+    (hf : ¬ IsProper f) (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ}
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ) :
     Subsingleton (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar
       (LAdicSheaf.representationSheaf B X x τ hτ) 0) := by
-  have : IsIntegral X.obj := isIntegral_of_smoothOfRelativeDimension_one f
-  have : IsAffine X.obj := isAffine_of_not_isProper_of_irreducibleSpace f
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le hf
+  have : AlgebraicGeometry.IsIntegral X.obj := isIntegral_of_smoothOfRelativeDimension_one f
+  have : AlgebraicGeometry.IsAffine X.obj := isAffine_of_not_isProper_of_irreducibleSpace f
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le hf
   exact
     LAdicSheaf.subsingleton_rationalGeometricCompactlySupportedCohomology_zero_representationSheaf
       B X ℓ f j kbar x τ hτ

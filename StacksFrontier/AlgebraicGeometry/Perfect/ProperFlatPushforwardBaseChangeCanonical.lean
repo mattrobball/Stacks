@@ -68,9 +68,10 @@ Both clauses in full, the statement registered as [Stacks, Tag 0B91], are
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeTensorComparison)
@@ -82,12 +83,13 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProperFlatBaseChange
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- `𝒪_X` placed in degree zero, as the complex `singleDegreeComplex 𝒪_X` that
 `AlgebraicGeometry.tensorFlatBaseChangeMap` is evaluated at in clause (1) of [Stacks, Tag 0B91]. -/
-abbrev structureDegreeComplex (X : Scheme.{u}) : CochainComplex X.Modules ℤ :=
+abbrev structureDegreeComplex (X : AlgebraicGeometry.Scheme.{u}) : CochainComplex X.Modules ℤ :=
   singleDegreeComplex (StrictlyPerfect.structureModule X.toRingedSpace : X.Modules)
 
 /-- A module placed in degree zero is a bounded-above complex. -/
@@ -134,8 +136,8 @@ theorem isIso_baseChangeTensorComparison_structure (h : X' ⟶ X) (E : DerivedCa
 For a cartesian square with `f` flat, quasi-compact and quasi-separated, and an object `E` of
 `D(𝒪_X)` such that `E` and `L(g')^*E` have quasi-coherent cohomology, the canonical map
 `Lg^*Rf_*E ⟶ Rf'_*L(g')^*E` is an isomorphism. -/
-theorem isIso_derivedBaseChangeMap_of_flat (hsq : IsPullback g' f' f g) [QuasiCompact f]
-    [QuasiSeparated f] [Flat f] (E : DerivedCategory X.Modules)
+theorem isIso_derivedBaseChangeMap_of_flat (hsq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f] (E : DerivedCategory X.Modules)
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsQuasicoherent)
     (hE' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj
       ((derivedPullback g'.toLRSHom.toShHom).obj E)).IsQuasicoherent) :
@@ -170,8 +172,8 @@ Only quasi-compactness and quasi-separatedness of `f` are used, besides flatness
 statement is made under those; a proper morphism of finite presentation has both. That `Rf_*E`
 is perfect is `AlgebraicGeometry.isPerfect_derivedPushforward_of_flat_of_isProper`; the whole of
 [Stacks, Tag 0B91] is `isPerfect_derivedPushforward_and_isIso_baseChange_of_isProper`. -/
-theorem isIso_derivedBaseChangeMap_of_isPerfect (hsq : IsPullback g' f' f g) [QuasiCompact f]
-    [QuasiSeparated f] [Flat f] (E : DerivedCategory X.Modules)
+theorem isIso_derivedBaseChangeMap_of_isPerfect (hsq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f] (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
       g.toLRSHom.toShHom (comp_toShHom_of_comm hsq.w) E) :=
@@ -189,7 +191,7 @@ Only quasi-compactness and quasi-separatedness of `f` are used, so the statement
 those. That `Rf_*𝒢` is perfect is
 `AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.perfectDerivedPushforward`. -/
 theorem isIso_derivedBaseChangeComp_singleDegree_of_isFinitePresentation
-    (hsq : IsPullback g' f' f g) [QuasiCompact f] [QuasiSeparated f] (G : X.Modules)
+    (hsq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (G : X.Modules)
     [G.IsFinitePresentation] (hGflat : IsFlatOver f.toLRSHom.toShHom G) :
     IsIso (derivedBaseChangeComp f g f' g' hsq.w (DerivedCategory.Q.obj (singleDegreeComplex G))
       (DerivedCategory.Q.obj ((pullbackComplex g'.toLRSHom.toShHom).obj (singleDegreeComplex G)))
@@ -202,7 +204,7 @@ For a cartesian square with `f` flat, quasi-compact and quasi-separated and a pe
 map `Lg^*Rf_*(E ⊗^L 𝒪_X) ⟶ Rf'_*(L(g')^*E ⊗^L (g')^*𝒪_X)` of
 `AlgebraicGeometry.tensorFlatBaseChangeMap` is an isomorphism. -/
 theorem isIso_tensorFlatBaseChangeMap_structure_of_isPerfect (hsq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f] [Flat f] (E : DerivedCategory X.Modules)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f] (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     IsIso (tensorFlatBaseChangeMap f g f' g' (comp_toShHom_of_comm hsq.w) E
       (structureDegreeComplex X)) := by
@@ -225,7 +227,7 @@ quasi-separated and an `𝒪_X`-module `𝒢` of finite presentation, flat over 
 `Lg^*Rf_*(𝒪_X ⊗^L 𝒢) ⟶ Rf'_*(L(g')^*𝒪_X ⊗^L (g')^*𝒢)` of
 `AlgebraicGeometry.tensorFlatBaseChangeMap` is an isomorphism. -/
 theorem isIso_tensorFlatBaseChangeMap_module_of_isFinitePresentation
-    (hsq : IsPullback g' f' f g) [QuasiCompact f] [QuasiSeparated f] (G : X.Modules)
+    (hsq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (G : X.Modules)
     [G.IsFinitePresentation] (hGflat : IsFlatOver f.toLRSHom.toShHom G) :
     IsIso (tensorFlatBaseChangeMap f g f' g' (comp_toShHom_of_comm hsq.w)
       (DerivedCategory.Q.obj (structureDegreeComplex X)) (singleDegreeComplex G)) := by
@@ -256,3 +258,4 @@ theorem isIso_tensorFlatBaseChangeMap_module_of_isFinitePresentation
 end AlgebraicGeometry.ProperFlatBaseChange
 
 end
+end Stacks

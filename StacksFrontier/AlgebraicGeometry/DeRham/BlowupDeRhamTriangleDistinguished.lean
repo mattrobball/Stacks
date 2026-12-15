@@ -54,7 +54,7 @@ determined by unification, lest a global model be chosen.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
 
 universe u
 

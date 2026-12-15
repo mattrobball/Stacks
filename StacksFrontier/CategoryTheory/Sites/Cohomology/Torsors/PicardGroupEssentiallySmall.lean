@@ -47,9 +47,9 @@ search, because `AlgebraicGeometry.RingedSite.denseRestrict` is deliberately opa
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU), the Comparison Lemma
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
 
 @[expose] public noncomputable section
 
@@ -59,20 +59,20 @@ universe a w u₁ v₁
 
 namespace Stacks.Cohomology.Torsors.Generators
 
-variable (X : RingedSite.{u₁, v₁, w}) [EssentiallySmall.{w} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}) [EssentiallySmall.{w} X.C]
 
 /-- The ringed site on a small model of the underlying site of `X`: all three of its universes
 are the universe `w` of the sections of the structure sheaf, so the statements proved for a
 ringed site with equal universes apply to it. -/
-abbrev smallModelRingedSite : RingedSite.{w, w, w} :=
-  RingedSite.denseRestrict (RingedSite.smallTopology X) X (RingedSite.smallFunctor X)
+abbrev smallModelRingedSite : AlgebraicGeometry.RingedSite.{w, w, w} :=
+  AlgebraicGeometry.RingedSite.denseRestrict (AlgebraicGeometry.RingedSite.smallTopology X) X (AlgebraicGeometry.RingedSite.smallFunctor X)
 
 section
 
 variable [HasWeakSheafify X.J AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasExt.{a} (Sheaf X.J AddCommGrpCat.{w})]
-  [hE : HasExt.{a} (Sheaf (RingedSite.smallTopology X) AddCommGrpCat.{w})]
+  [hE : HasExt.{a} (Sheaf (AlgebraicGeometry.RingedSite.smallTopology X) AddCommGrpCat.{w})]
 
 /-- **Stacks Project, Tag 040E on an essentially small ringed site.** Let `(C, O)` be a locally
 ringed site whose underlying category is essentially small at the universe of the sections of
@@ -87,15 +87,15 @@ def h1UnitsAddEquivPicardGroupOfEssentiallySmall
     Sheaf.H.{a} (unitsAddSheaf X) 1 ≃+
       Stacks.SheafOfModules.Picard.PicardGroup X.O.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property := by
-  haveI := RingedSite.isEquivalence_sheafPushforward_smallFunctor X
+  haveI := AlgebraicGeometry.RingedSite.isEquivalence_sheafPushforward_smallFunctor X
   haveI : HasExt.{a} (Sheaf (smallModelRingedSite X).J AddCommGrpCat.{w}) := hE
-  exact ((Stacks.Cohomology.DenseSubsite.hAddEquiv (RingedSite.smallTopology X) X.J
-        (RingedSite.smallFunctor X) (unitsAddSheaf X) 1).trans
+  exact ((Stacks.Cohomology.DenseSubsite.hAddEquiv (AlgebraicGeometry.RingedSite.smallTopology X) X.J
+        (AlgebraicGeometry.RingedSite.smallFunctor X) (unitsAddSheaf X) 1).trans
       (h1UnitsAddEquivPicardGroup (smallModelRingedSite X)
-        (RingedSite.isLocallyRinged_denseRestrict (RingedSite.smallTopology X) X
-          (RingedSite.smallFunctor X) hX))).trans
-    (RingedSite.picardGroupDenseRestrictAddEquiv (RingedSite.smallTopology X) X
-      (RingedSite.smallFunctor X)).symm
+        (AlgebraicGeometry.RingedSite.isLocallyRinged_denseRestrict (AlgebraicGeometry.RingedSite.smallTopology X) X
+          (AlgebraicGeometry.RingedSite.smallFunctor X) hX))).trans
+    (AlgebraicGeometry.RingedSite.picardGroupDenseRestrictAddEquiv (AlgebraicGeometry.RingedSite.smallTopology X) X
+      (AlgebraicGeometry.RingedSite.smallFunctor X)).symm
 
 end
 

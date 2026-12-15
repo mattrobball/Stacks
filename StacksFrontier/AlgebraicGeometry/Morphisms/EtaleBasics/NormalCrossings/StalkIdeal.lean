@@ -60,7 +60,7 @@ theorem exists_isSystemOfParameters_stalk_eq_of_isStrictNormalCrossingsDivisor
     {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData)
     (hD : IsStrictNormalCrossingsDivisor D) (x : X) (hx : x ∈ D.support) :
     IsRegularLocalRing (X.presheaf.stalk x) ∧
-      ∃ (rs : List (X.presheaf.stalk x)) (r : ℕ), IsSystemOfParameters rs ∧
+      ∃ (rs : List (X.presheaf.stalk x)) (r : ℕ), IsLocalRing.IsSystemOfParameters rs ∧
         Ideal.ofList rs = maximalIdeal (X.presheaf.stalk x) ∧ 1 ≤ r ∧ r ≤ rs.length ∧
           AlgebraicGeometry.IdealSheafData.stalk D x = Ideal.span {(rs.take r).prod} := by
   obtain ⟨y, rfl⟩ : ∃ y : D.subscheme, D.subschemeι y = x :=

@@ -194,7 +194,7 @@ weakly associated prime, localization, annihilator, minimal prime
 associated primes of `M` — the primes minimal over the annihilator of an element of `M` — is
 injective. -/
 @[stacks 05CB]
-public theorem Module.injective_pi_localization_weaklyAssociatedPrimes
+public theorem _root_.Stacks.Module.injective_pi_localization_weaklyAssociatedPrimes
     {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     {Mₚ : {p : PrimeSpectrum R // ∃ m : M, p.asIdeal ∈ (R ∙ m).annihilator.minimalPrimes} → Type*}
     [∀ p, AddCommMonoid (Mₚ p)] [∀ p, Module R (Mₚ p)] (f : ∀ p, M →ₗ[R] Mₚ p)

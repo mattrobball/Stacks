@@ -53,41 +53,43 @@ named explicitly.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory StacksDraft.DerivedModel Stacks.Duality
+open _root_.CategoryTheory StacksDraft.DerivedModel Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
 /-- **`ω_{X/k}^• = q^!𝒪_{Spec k}` at the standard model**, for `q : X ⟶ Spec k` proper: the
 relative dualizing complex `a(𝒪_{Spec k})` of [Stacks, Tag 0FVV], carried from the locally
 small model by the comparison equivalence. -/
-def standardRelativeDualizingComplex {X : Scheme.{u}} (q : X ⟶ Spec (.of k)) [IsProper q] :
+def standardRelativeDualizingComplex {X : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper q] :
     @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard X.Modules) :=
   (modelEquiv (Scheme.Modules.hasDerivedCategory X)
       (HasDerivedCategory.standard X.Modules)).functor.obj
     (relativeDualizingComplex q (isQuasicoherent_homology_derivedPushforward_of_qcqs q)
-      (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj
+      (DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec (.of k)))).obj
 
 /-- `ω_{X/k}^•` is a dualizing complex, [Stacks, Tag 0FVV]. -/
-theorem isDualizingComplex_standardRelativeDualizingComplex {X : Scheme.{u}}
-    (q : X ⟶ Spec (.of k)) [IsProper q] :
-    letI := LocallyOfFiniteType.isLocallyNoetherian q
+theorem isDualizingComplex_standardRelativeDualizingComplex {X : AlgebraicGeometry.Scheme.{u}}
+    (q : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper q] :
+    letI := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
     @IsDualizingComplex X _ (HasDerivedCategory.standard X.Modules)
       (standardRelativeDualizingComplex q) :=
-  have := LocallyOfFiniteType.isLocallyNoetherian q
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
   (isDualizingComplex_modelEquiv_iff (Scheme.Modules.hasDerivedCategory X)
     (HasDerivedCategory.standard X.Modules) _).2
     (isDualizingComplex_relativeDualizingComplex_of_isProper q)
 
-variable {U : Scheme.{u}} (p : U ⟶ Spec (.of k)) [IsSeparated p] [LocallyOfFiniteType p]
-  [QuasiCompact p] (c : CompactificationOf (Over.mk p))
+variable {U : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsSeparated p] [AlgebraicGeometry.LocallyOfFiniteType p]
+  [AlgebraicGeometry.QuasiCompact p] (c : CompactificationOf (Over.mk p))
 
 /-- **`ω_{U/k}^• = p^!𝒪_{Spec k}` at the standard model**: the upper shriek functor of
 [Stacks, Tag 0A9Y], computed at the compactification `c`, applied to `𝒪_{Spec k}` and carried
@@ -97,7 +99,7 @@ def standardUpperShriekDualizingComplex :
   (modelEquiv (Scheme.Modules.hasDerivedCategory U)
       (HasDerivedCategory.standard U.Modules)).functor.obj
     ((upperShriek (ftsHomToBase p) c).obj
-      (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj
+      (DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec (.of k)))).obj
 
 /-- **`ω_{U/k}^• = ω_{X/k}^•|_U`.** For the compactification `j : U ⟶ X`, `q : X ⟶ Spec k` of `p`
 at which `p^!` is computed, `p^!𝒪_{Spec k} = j^*(q^!𝒪_{Spec k})`: `p^!` is by definition
@@ -108,35 +110,36 @@ model (`StacksDraft.DerivedModel.mapDerivedCategoryCompModelEquivIso` and
 def standardUpperShriekDualizingComplexIso :
     standardUpperShriekDualizingComplex p c ≅
       (@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard c.space.Modules) _ _ _
-        (HasDerivedCategory.standard U.Modules) (Scheme.Modules.restrictFunctor c.immersion) _ _
+        (HasDerivedCategory.standard U.Modules) (AlgebraicGeometry.Scheme.Modules.restrictFunctor c.immersion) _ _
         _).obj (standardRelativeDualizingComplex c.toBase) :=
   let hLS := Scheme.Modules.hasDerivedCategory
   let ω := (relativeDualizingComplex c.toBase
     (isQuasicoherent_homology_derivedPushforward_of_qcqs c.toBase)
-    (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj
+    (DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec (.of k)))).obj
   (modelEquiv (hLS U) (HasDerivedCategory.standard U.Modules)).functor.mapIso
       ((derivedRestrictIsoDerivedPullback c.immersion).app ω).symm ≪≫
-    (mapDerivedCategoryCompModelEquivIso (Scheme.Modules.restrictFunctor c.immersion) (hLS c.space)
+    (mapDerivedCategoryCompModelEquivIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor c.immersion) (hLS c.space)
       (hLS _) (HasDerivedCategory.standard _)).app ω ≪≫
-    ((modelEquivCompMapDerivedCategoryIso (Scheme.Modules.restrictFunctor c.immersion) (hLS c.space)
+    ((modelEquivCompMapDerivedCategoryIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor c.immersion) (hLS c.space)
       (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)).app ω).symm
 
 /-- `ω_{U/k}^•` is a dualizing complex: `𝒪_{Spec k}` is one, and `p^!` carries dualizing
 complexes to dualizing complexes, [Stacks, Tag 0AA3]
 (`Stacks.Duality.isDualizingComplex_upperShriek_obj`). -/
 theorem isDualizingComplex_standardUpperShriekDualizingComplex :
-    letI := LocallyOfFiniteType.isLocallyNoetherian p
+    letI := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
     @IsDualizingComplex U _ (HasDerivedCategory.standard U.Modules)
       (standardUpperShriekDualizingComplex p c) := by
-  let := LocallyOfFiniteType.isLocallyNoetherian p
+  let := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   refine (isDualizingComplex_modelEquiv_iff (Scheme.Modules.hasDerivedCategory U)
     (HasDerivedCategory.standard U.Modules) _).2 ?_
   refine isDualizingComplex_upperShriek_obj (ftsHomToBase p) c _ ?_
   exact isDualizingComplex_of_iso ((ObjectProperty.ι _).mapIso
-    ((twistedInverseImageIdIso (Spec (.of k))
+    ((twistedInverseImageIdIso (AlgebraicGeometry.Spec (.of k))
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 _))).app _))
-    (isDualizingComplex_relativeDualizingComplex_of_isProper (𝟙 (Spec (.of k))))
+    (isDualizingComplex_relativeDualizingComplex_of_isProper (𝟙 (AlgebraicGeometry.Spec (.of k))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

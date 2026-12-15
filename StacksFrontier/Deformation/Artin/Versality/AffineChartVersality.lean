@@ -57,9 +57,10 @@ In the application `U` is affine of finite type over a locally Noetherian `S`.
 * [Stacks Project, Tag 07YM](https://stacks.math.columbia.edu/tag/07YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -144,7 +145,7 @@ section AffineChart
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {F : Type v} [Category.{w} F]
-  (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (U : Over S) (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U)
   (u₀ : U.left) [IsLocallyNoetherian U.left]
   (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
@@ -206,3 +207,4 @@ end AffineChart
 end Deformation.Artin
 
 end
+end Stacks

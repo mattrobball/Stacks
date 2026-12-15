@@ -36,26 +36,26 @@ variable (Λ : Type r) [Ring Λ] (M : ModuleCat.{max (u + 1) r} Λ) {X : Scheme.
 /-- **The canonical map `M_X ⟶ s_* M_X` is the pull back of locally constant maps** along the base
 change of `s`, through `M_X ≅ 𝓛_X(M)`. -/
 theorem constantSheafToLocallyConstant_comp_locallyConstantToDirectImage :
-    constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M ≫ locallyConstantToDirectImage Λ M s =
+    AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M ≫ locallyConstantToDirectImage Λ M s =
       constantSelfMapTwist Λ M s ≫ (etaleModuleDirectImage.{u, r} Λ s).map
-        (constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M) := by
+        (AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M) := by
   apply constantSheaf_hom_ext Λ M
   have h1 := constantSheafSection_comp_constantSelfMapTwist Λ M s
   change constantSheafSection Λ M (Scheme.Etale.mk (𝟙 X)) ≫
-      (constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _ ≫
+      (AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _ ≫
         (locallyConstantToDirectImage Λ M s).hom.app _ =
     (constantSheafSection Λ M (Scheme.Etale.mk (𝟙 X)) ≫
       (constantSelfMapTwist Λ M s).hom.app (op (Scheme.Etale.mk (𝟙 X)))) ≫
-        (constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _
+        (AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _
   rw [h1]
   ext m
   change (locallyConstantToDirectImage Λ M s).hom.app _
-      ((constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _
+      ((AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _
         ((toSheafify X.smallEtaleTopology ((Functor.const X.Etaleᵒᵖ).obj M)).app _ m)) =
-    (constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _
+    (AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule Λ X M).hom.app _
       ((toSheafify X.smallEtaleTopology ((Functor.const X.Etaleᵒᵖ).obj M)).app _ m)
-  rw [constantSheafToSmallEtaleLocallyConstantMapsModule_unit,
-    constantSheafToSmallEtaleLocallyConstantMapsModule_unit, locallyConstantToDirectImage_hom_app]
+  rw [AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule_unit,
+    AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule_unit, locallyConstantToDirectImage_hom_app]
   rfl
 
 section Pushforward
@@ -96,7 +96,7 @@ theorem locallyConstantPushforwardMap_eq_map_comp :
   change _ =
     (locallyConstantToDirectImage Λ M a).hom.app (op ((smallEtaleBaseChange f).obj W.unop)) ≫
     ((etaleModuleDirectImageComp.{u, r} Λ a f f ha.symm).hom.app
-      (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ V M)).hom.app W
+      (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ V M)).hom.app W
   rw [etaleModuleDirectImageComp_hom_app_hom_app, locallyConstantToDirectImage_hom_app,
     ← smallEtaleBaseChangeComp'_left_comp_fst f a ha W.unop]
   rfl

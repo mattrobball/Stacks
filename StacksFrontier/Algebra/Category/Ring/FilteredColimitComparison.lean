@@ -43,6 +43,7 @@ of the injections, which is where the filteredness of the index category is used
 of the colimit come from a common stage.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -79,6 +80,7 @@ theorem Functor.CoconeTypes.IsColimit.comp_final {J : Type u} [Category.{v} J] {
 end CategoryTheory
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- A family of ring homomorphisms out of a diagram of commutative rings which is compatible
 with the diagram, read as a cocone of types on the underlying type-valued diagram. -/
@@ -130,3 +132,4 @@ noncomputable def ringEquivOfIsColimit {J : Type u} [Category.{v} J] [IsFiltered
 end CommRingCat
 
 end
+end Stacks

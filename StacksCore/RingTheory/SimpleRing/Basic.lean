@@ -16,6 +16,7 @@ built over the canonical `CommRing` instance so that no instance diamonds arise.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09FU RingHom.injective
 
 /-- A commutative simple ring is a field: every nonzero element generates the unit ideal.
@@ -43,6 +44,7 @@ theorem AlgHom.bijective_of_finrank_eq [IsSimpleRing A] [Nontrivial B]
     [FiniteDimensional F A] (f : A →ₐ[F] B)
     (h : Module.finrank F A = Module.finrank F B) : Function.Bijective f :=
   have : Module.Finite F B := Module.finite_of_finrank_pos (h ▸ Module.finrank_pos)
-  ⟨f.injective_of_isSimpleRing,
+  ⟨(injective_of_isSimpleRing f),
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := f.toLinearMap) h).1
-      f.injective_of_isSimpleRing⟩
+      (injective_of_isSimpleRing f)⟩
+end Stacks

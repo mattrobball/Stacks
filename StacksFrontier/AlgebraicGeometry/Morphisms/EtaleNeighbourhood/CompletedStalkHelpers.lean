@@ -45,6 +45,7 @@ steps with `congrArg`, `Eq.trans` and `change`, which elaborate at default trans
 * [Stacks Project, Tag 0CAW](https://stacks.math.columbia.edu/tag/0CAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing AdicCompletion
@@ -103,3 +104,4 @@ public theorem stalkCongr_comp_stalkClosedPointTo {X : Scheme.{u}} {x : X}
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

@@ -123,7 +123,7 @@ this is one transport of those along one equivalence.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d w v' u' v u
 
@@ -380,9 +380,9 @@ theorem isInvertible_of_isInvertible_reindexMod
         𝟙_ (DerivedCategory (_root_.SheafOfModules.{w}
           (Tensor.ringSheaf.{u', v', w} (reindexCommRingGeneral J' e O)))))
     (K : DerivedCategory (_root_.SheafOfModules.{w} (Tensor.ringSheaf.{u, v, w} O)))
-    (hK : letI := mC'; MonoidalCategory.IsInvertible
+    (hK : letI := mC'; CategoryTheory.MonoidalCategory.IsInvertible
       ((reindexMod J' e O).functor.mapDerivedCategory.obj K)) :
-    letI := mC; MonoidalCategory.IsInvertible K :=
+    letI := mC; CategoryTheory.MonoidalCategory.IsInvertible K :=
   isInvertible_of_isInvertible_mapDerivedCategory (Tensor.sheafTensor.{u, v, w} O)
     (Tensor.sheafTensor.{u', v', w} (reindexCommRingGeneral J' e O)) (reindexMod J' e O)
     (TensorPower.whiskerTensorSheafIso (J' := J') O.obj (Tensor.ringSheaf.{u, v, w} O).property
@@ -419,8 +419,8 @@ theorem isInvertible_reindexMod_of_isInvertible
         𝟙_ (DerivedCategory (_root_.SheafOfModules.{w}
           (Tensor.ringSheaf.{u', v', w} (reindexCommRingGeneral J' e O)))))
     (K : DerivedCategory (_root_.SheafOfModules.{w} (Tensor.ringSheaf.{u, v, w} O)))
-    (hK : letI := mC; MonoidalCategory.IsInvertible K) :
-    letI := mC'; MonoidalCategory.IsInvertible
+    (hK : letI := mC; CategoryTheory.MonoidalCategory.IsInvertible K) :
+    letI := mC'; CategoryTheory.MonoidalCategory.IsInvertible
       ((reindexMod J' e O).functor.mapDerivedCategory.obj K) :=
   isInvertible_mapDerivedCategory_of_isInvertible (Tensor.sheafTensor.{u, v, w} O)
     (Tensor.sheafTensor.{u', v', w} (reindexCommRingGeneral J' e O)) (reindexMod J' e O)

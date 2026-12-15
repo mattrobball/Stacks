@@ -67,7 +67,7 @@ theorem bijective_pullbackSectionAddHom_of_smul_top_eq_bot
     (hsurj : Function.Surjective (f.app U).hom)
     (hann : RingHom.ker (f.app U).hom • (⊤ : Submodule Γ(X, U) Γ(F, U)) = ⊥) :
     Function.Bijective (pullbackSectionAddHom f F U) := by
-  have happ : f.appLE U (f ⁻¹ᵁ U) le_rfl = f.app U := Scheme.Hom.appLE_preimage_self f U
+  have happ : f.appLE U (f ⁻¹ᵁ U) le_rfl = f.app U := AlgebraicGeometry.Scheme.Hom.appLE_preimage_self f U
   have hsurj' : Function.Surjective (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom := by
     rwa [happ]
   refine ⟨(injective_iff_map_eq_zero _).2 fun a ha => ?_,
@@ -96,7 +96,7 @@ theorem annihilatedPullbackSectionsEquiv_apply
     (hann : RingHom.ker (f.app U).hom • (⊤ : Submodule Γ(X, U) Γ(F, U)) = ⊥)
     (a : Γ(F, U)) :
     annihilatedPullbackSectionsEquiv f F U hU hV hsurj hann a =
-      Scheme.Modules.pullbackSection f F U (f ⁻¹ᵁ U) le_rfl a :=
+      AlgebraicGeometry.Scheme.Modules.pullbackSection f F U (f ⁻¹ᵁ U) le_rfl a :=
   rfl
 
 end Stacks.Conormal

@@ -140,16 +140,18 @@ cancellation is the whole obstruction and no instance of
 * [Stacks Project, Tag 0BPW](https://stacks.math.columbia.edu/tag/0BPW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The engine: transferring a condition of Stacks 04XB to the ambient diagonal -/
 
@@ -441,3 +443,4 @@ end Thickening
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

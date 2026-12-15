@@ -40,20 +40,22 @@ is finite locally free at the limit but not finite at any stage.
 * [Stacks Project, Tag 02KB](https://stacks.math.columbia.edu/tag/02KB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two properties of morphisms of schemes, each stable under base change and each holding for
 the base change of `f₀` to some stage over `i₀`, hold together for the base change of `f₀` to a
 single stage over `i₀`. -/
 private theorem exists_common_stage_of_two_props {I : Type v} [Category.{w} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) {i₀ : I} {X₀ Y₀ : Over (D.obj i₀)} (f₀ : X₀ ⟶ Y₀)
-    (P Q : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] [Q.IsStableUnderBaseChange]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) {i₀ : I} {X₀ Y₀ : Over (D.obj i₀)} (f₀ : X₀ ⟶ Y₀)
+    (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] [Q.IsStableUnderBaseChange]
     (hP : ∃ (i : I) (g : i ⟶ i₀), P ((Over.pullback (D.map g)).map f₀).left)
     (hQ : ∃ (i : I) (g : i ⟶ i₀), Q ((Over.pullback (D.map g)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀), P ((Over.pullback (D.map g)).map f₀).left ∧
@@ -74,18 +76,18 @@ change of `f₀` is flat at some stage (`h04AI`) and finite at some stage (`h01Z
 change of `f₀` is finite locally free at some stage. -/
 theorem exists_isFiniteLocallyFree_baseChange
     {I : Type v} [Category.{w} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) {i₀ : I} {X₀ Y₀ : Over (D.obj i₀)} (f₀ : X₀ ⟶ Y₀)
-    [LocallyOfFinitePresentation f₀.left]
-    (h02KB : ∀ {A B : Scheme.{u}} (p : A ⟶ B), Stacks.Morphisms.IsFiniteLocallyFree p ↔
-      IsFinite p ∧ Flat p ∧ LocallyOfFinitePresentation p)
-    (h04AI : ∃ (i : I) (g : i ⟶ i₀), Flat ((Over.pullback (D.map g)).map f₀).left)
-    (h01ZO : ∃ (i : I) (g : i ⟶ i₀), IsFinite ((Over.pullback (D.map g)).map f₀).left) :
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) {i₀ : I} {X₀ Y₀ : Over (D.obj i₀)} (f₀ : X₀ ⟶ Y₀)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
+    (h02KB : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ B), Stacks.Morphisms.IsFiniteLocallyFree p ↔
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Flat p ∧ AlgebraicGeometry.LocallyOfFinitePresentation p)
+    (h04AI : ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.Flat ((Over.pullback (D.map g)).map f₀).left)
+    (h01ZO : ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.IsFinite ((Over.pullback (D.map g)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀),
       Stacks.Morphisms.IsFiniteLocallyFree ((Over.pullback (D.map g)).map f₀).left := by
   obtain ⟨i, g, hfin, hfl⟩ :=
-    exists_common_stage_of_two_props D f₀ (@IsFinite) (@Flat) h01ZO h04AI
+    exists_common_stage_of_two_props D f₀ (@AlgebraicGeometry.IsFinite) (@AlgebraicGeometry.Flat) h01ZO h04AI
   exact ⟨i, g, (h02KB _).2 ⟨hfin, hfl,
-    MorphismProperty.overPullbackMap (P := @LocallyOfFinitePresentation) _ _ ‹_›⟩⟩
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFinitePresentation) _ _ ‹_›⟩⟩
 
 /-- Let `D` be a cofiltered diagram of schemes with affine transition morphisms, essentially small
 in the universe of the schemes, with limit cone `c`, and let `f₀` be a morphism over the stage
@@ -96,22 +98,22 @@ change of `f₀` is finite at some stage (`h01ZO`). If the base change of `f₀`
 finite locally free, then so is its base change to some stage. -/
 theorem exists_isFiniteLocallyFree_baseChange_of_limitBaseChange
     {I : Type v} [Category.{w} I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (i₀ : I)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
     (hc : IsLimit c)
     [Stacks.Morphisms.IsFiniteLocallyFree ((Over.pullback (c.π.app i₀)).map f₀).left]
-    (h02KB : ∀ {A B : Scheme.{u}} (p : A ⟶ B), Stacks.Morphisms.IsFiniteLocallyFree p ↔
-      IsFinite p ∧ Flat p ∧ LocallyOfFinitePresentation p)
-    (h01ZO : ∃ (i : I) (g : i ⟶ i₀), IsFinite ((Over.pullback (D.map g)).map f₀).left) :
+    (h02KB : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ B), Stacks.Morphisms.IsFiniteLocallyFree p ↔
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Flat p ∧ AlgebraicGeometry.LocallyOfFinitePresentation p)
+    (h01ZO : ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.IsFinite ((Over.pullback (D.map g)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀),
       Stacks.Morphisms.IsFiniteLocallyFree ((Over.pullback (D.map g)).map f₀).left := by
-  have hflat : Flat ((Over.pullback (c.π.app i₀)).map f₀).left := ((h02KB _).1 ‹_›).2.1
+  have hflat : AlgebraicGeometry.Flat ((Over.pullback (c.π.app i₀)).map f₀).left := ((h02KB _).1 ‹_›).2.1
   exact exists_isFiniteLocallyFree_baseChange D f₀ h02KB
     (exists_flat_baseChange_of_limitBaseChange D c i₀ X₀ Y₀ f₀ hc) h01ZO
 
@@ -119,19 +121,19 @@ theorem exists_isFiniteLocallyFree_baseChange_of_limitBaseChange
 category whose objects and morphisms lie in the same universe. -/
 example
     {I : Type v} [Category.{v} I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (i₀ : I)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
     (hc : IsLimit c)
     [Stacks.Morphisms.IsFiniteLocallyFree ((Over.pullback (c.π.app i₀)).map f₀).left]
-    (h02KB : ∀ {A B : Scheme.{u}} (p : A ⟶ B), Stacks.Morphisms.IsFiniteLocallyFree p ↔
-      IsFinite p ∧ Flat p ∧ LocallyOfFinitePresentation p)
-    (h01ZO : ∃ (i : I) (g : i ⟶ i₀), IsFinite ((Over.pullback (D.map g)).map f₀).left) :
+    (h02KB : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ B), Stacks.Morphisms.IsFiniteLocallyFree p ↔
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Flat p ∧ AlgebraicGeometry.LocallyOfFinitePresentation p)
+    (h01ZO : ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.IsFinite ((Over.pullback (D.map g)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀),
       Stacks.Morphisms.IsFiniteLocallyFree ((Over.pullback (D.map g)).map f₀).left :=
   exists_isFiniteLocallyFree_baseChange_of_limitBaseChange D c i₀ X₀ Y₀ f₀ hc h02KB h01ZO
@@ -139,3 +141,4 @@ example
 end AlgebraicGeometry
 
 end
+end Stacks

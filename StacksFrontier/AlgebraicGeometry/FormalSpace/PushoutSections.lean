@@ -52,13 +52,15 @@ proved on the affine formal charts.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Sections over a pushout are determined by their restrictions.** Let `X` be a sheaf on the
 big fppf site of `S` every morphism to which from a represented sheaf is relatively
@@ -72,12 +74,12 @@ theorem eq_of_isPushout {X : FppfSheaf B S hS} (hX : HasRepresentableRelativePro
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : (BigFppfOver.topology B S hS).Subcanonical := inferInstance
   let J := BigFppfOver.topology B S hS
-  let Y := Sheaf.sheafifiedYoneda J
-  let α : Y.obj Z ⟶ X := (Sheaf.sectionEquiv J).symm a
-  let β : Y.obj Z ⟶ X := (Sheaf.sectionEquiv J).symm b
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let α : Y.obj Z ⟶ X := (CategoryTheory.Sheaf.sectionEquiv J).symm a
+  let β : Y.obj Z ⟶ X := (CategoryTheory.Sheaf.sectionEquiv J).symm b
   have hres : ∀ {T : BigFppfOver B S hS} (t : T ⟶ Z), X.obj.map t.op a = X.obj.map t.op b →
-      Y.map t ≫ α = Y.map t ≫ β := fun t ht => (Sheaf.sectionEquiv J).injective (by
-    rw [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply,
+      Y.map t ≫ α = Y.map t ≫ β := fun t ht => (CategoryTheory.Sheaf.sectionEquiv J).injective (by
+    rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply,
       Equiv.apply_symm_apply, ht])
   obtain ⟨P, snd, fst, hpb⟩ := hX α β
   let fst' : P ⟶ Z := Y.preimage fst
@@ -104,7 +106,7 @@ theorem eq_of_isPushout {X : FppfSheaf B S hS} (hX : HasRepresentableRelativePro
   have hs₂ : s ≫ snd = 𝟙 Z := hpo.hom_ext
     (by rw [hpo.inl_desc_assoc, hlV₂, Category.comp_id])
     (by rw [hpo.inr_desc_assoc, hlW₂, Category.comp_id])
-  refine (Sheaf.sectionEquiv J).symm.injective ?_
+  refine (CategoryTheory.Sheaf.sectionEquiv J).symm.injective ?_
   calc α = Y.map (s ≫ fst') ≫ α := by rw [hs₁, Y.map_id, Category.id_comp]
     _ = Y.map s ≫ fst ≫ α := by rw [Y.map_comp, hfst', Category.assoc]
     _ = Y.map s ≫ Y.map snd ≫ β := by rw [hpb.w]
@@ -122,15 +124,15 @@ into the stage then glue along the pushout. -/
 theorem exists_eq_of_isPushout_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     {U V W Z : BigFppfOver B S hS} {f : U ⟶ V} {g : U ⟶ W} {i : V ⟶ Z} {j : W ⟶ Z}
-    (hpo : IsPushout f g i j) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (a : X.obj.obj (op V))
+    (hpo : IsPushout f g i j) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (a : X.obj.obj (op V))
     (b : X.obj.obj (op W)) (hab : X.obj.map f.op a = X.obj.map g.op b) :
     ∃ z : X.obj.obj (op Z), X.obj.map i.op z = a ∧ X.obj.map j.op z = b := by
   classical
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : (BigFppfOver.topology B S hS).Subcanonical := inferInstance
   let J := BigFppfOver.topology B S hS
-  let Y := Sheaf.sheafifiedYoneda J
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda J
   obtain ⟨-, I, pre, hne, hdir, D, hD, ⟨e⟩⟩ := hX
   let := pre
   have := hne
@@ -144,36 +146,37 @@ theorem exists_eq_of_isPushout_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B 
   -- the two sections factor through stages
   obtain ⟨k, α, hα⟩ := compact_map_factors_through_filtered_colimit E hmono V
     (isQuasiCompactObject_over_of_compact_scheme B S hS V)
-    ((Sheaf.sectionEquiv J).symm a ≫ e.hom)
+    ((CategoryTheory.Sheaf.sectionEquiv J).symm a ≫ e.hom)
   obtain ⟨l, β, hβ⟩ := compact_map_factors_through_filtered_colimit E hmono W
     (isQuasiCompactObject_over_of_compact_scheme B S hS W)
-    ((Sheaf.sectionEquiv J).symm b ≫ e.hom)
+    ((CategoryTheory.Sheaf.sectionEquiv J).symm b ≫ e.hom)
   obtain ⟨m, hkm, hlm⟩ := directed_of (· ≤ ·) k l
   obtain ⟨α', hα'⟩ : ∃ α' : Y.obj V ⟶ E.obj m,
-      α' ≫ colimit.ι E m = (Sheaf.sectionEquiv J).symm a ≫ e.hom :=
+      α' ≫ colimit.ι E m = (CategoryTheory.Sheaf.sectionEquiv J).symm a ≫ e.hom :=
     ⟨α ≫ E.map (homOfLE hkm), by rw [Category.assoc, colimit.w, hα]⟩
   obtain ⟨β', hβ'⟩ : ∃ β' : Y.obj W ⟶ E.obj m,
-      β' ≫ colimit.ι E m = (Sheaf.sectionEquiv J).symm b ≫ e.hom :=
+      β' ≫ colimit.ι E m = (CategoryTheory.Sheaf.sectionEquiv J).symm b ≫ e.hom :=
     ⟨β ≫ E.map (homOfLE hlm), by rw [Category.assoc, colimit.w, hβ]⟩
-  have : Mono (colimit.ι E m) := Sheaf.mono_colimit_ι_of_mono_transition E hmono m
+  have : Mono (colimit.ι E m) := CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition E hmono m
   let aV : V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj m) := Y.preimage α'
   let bW : W ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj m) := Y.preimage β'
   have hrestr : ∀ {T T' : BigFppfOver B S hS} (t : T ⟶ T') (c : X.obj.obj (op T')),
-      (Sheaf.sectionEquiv J).symm (X.obj.map t.op c) = Y.map t ≫ (Sheaf.sectionEquiv J).symm c :=
-    fun t c => (Sheaf.sectionEquiv J).symm_apply_eq.2 (by
-      rw [Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply])
+      (CategoryTheory.Sheaf.sectionEquiv J).symm (X.obj.map t.op c) = Y.map t ≫ (CategoryTheory.Sheaf.sectionEquiv J).symm c :=
+    fun t c => (CategoryTheory.Sheaf.sectionEquiv J).symm_apply_eq.2 (by
+      rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply])
   have hcompat : f ≫ aV = g ≫ bW := Y.map_injective (by
     rw [Y.map_comp, Y.map_comp, Functor.map_preimage, Functor.map_preimage]
     refine (cancel_mono (colimit.ι E m)).1 ?_
     rw [Category.assoc, Category.assoc, hα', hβ', ← Category.assoc, ← Category.assoc,
       ← hrestr, ← hrestr, hab])
   let s := hpo.desc aV bW hcompat
-  refine ⟨Sheaf.sectionEquiv J (Y.map s ≫ colimit.ι E m ≫ e.inv), ?_, ?_⟩
-  · rw [← Sheaf.sectionEquiv_map_comp, ← Category.assoc, ← Y.map_comp, hpo.inl_desc,
+  refine ⟨CategoryTheory.Sheaf.sectionEquiv J (Y.map s ≫ colimit.ι E m ≫ e.inv), ?_, ?_⟩
+  · rw [← CategoryTheory.Sheaf.sectionEquiv_map_comp, ← Category.assoc, ← Y.map_comp, hpo.inl_desc,
       Functor.map_preimage, ← Category.assoc, hα', Category.assoc, e.hom_inv_id,
       Category.comp_id, Equiv.apply_symm_apply]
-  · rw [← Sheaf.sectionEquiv_map_comp, ← Category.assoc, ← Y.map_comp, hpo.inr_desc,
+  · rw [← CategoryTheory.Sheaf.sectionEquiv_map_comp, ← Category.assoc, ← Y.map_comp, hpo.inr_desc,
       Functor.map_preimage, ← Category.assoc, hβ', Category.assoc, e.hom_inv_id,
       Category.comp_id, Equiv.apply_symm_apply]
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

@@ -18,9 +18,10 @@ restricting to the two projections of `Cᵢⱼ`, the square `(t, s, φ, φ)` is 
 * `CategoryTheory.Sheaf.isPullback_of_isColimit_cofan`: the kernel pair statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -133,3 +134,4 @@ theorem Sheaf.isPullback_of_isColimit_cofan {ι : Type v'} [Small.{w} ι]
 end CategoryTheory
 
 end
+end Stacks

@@ -133,8 +133,8 @@ module, which is what a quotient of two ideal powers needs.
 * [Stacks Project, Tag 04CJ](https://stacks.math.columbia.edu/tag/04CJ)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -316,7 +316,7 @@ variable {D : Type u₁} [Category.{v₁} D] {E : Type u} [Category.{w} E]
 /-- **A morphism whose adjunct vanishes has vanishing image under the left adjoint.**  For an
 adjunction `L ⊣ Rr` with `L` preserving the zero morphism, if `f ≫ η = 0` with `η` the unit at the
 target of `f`, then `L.map f = 0`: the triangle identity recovers `L.map f` from that composite. -/
-theorem leftAdjoint_map_eq_zero_of_comp_unit_eq_zero {L : D ⥤ E} {Rr : E ⥤ D} (adj : L ⊣ Rr)
+theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjoint_map_eq_zero_of_comp_unit_eq_zero {L : D ⥤ E} {Rr : E ⥤ D} (adj : L ⊣ Rr)
     [L.PreservesZeroMorphisms] {A Bb : D} (f : A ⟶ Bb)
     (hf : f ≫ adj.unit.app Bb = 0) : L.map f = 0 := by
   have h1 : L.map f = L.map (f ≫ adj.unit.app Bb) ≫ adj.counit.app (L.obj Bb) := by
@@ -329,62 +329,62 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.IdealPowerSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
 
 /-- A section of the defining ideal sheaf lies in the kernel ideal of the structure map of the
 inclusion: the two are the same ideal of sections, the defining ideal at an étale chart being
 defined as that kernel. -/
-theorem mem_kerIdeal_structureSharp_subspaceInclusion (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a : ToType ((structureRingSheaf B S hS X).obj.obj U))
-    (ha : a ∈ (definingIdealSheaf B S hS X Z).obj U) :
-    a ∈ (SheafOfModules.kerIdeal
-      (structureSharp B S hS (subspaceInclusion B S hS X Z))).obj U :=
-  (SheafOfModules.mem_kerIdeal _ U a).2 ha
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_kerIdeal_structureSharp_subspaceInclusion (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (a : ToType ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj U))
+    (ha : a ∈ (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).obj U) :
+    a ∈ (Stacks.SheafOfModules.kerIdeal
+      (Stacks.AlgebraicGeometry.Space.structureSharp B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))).obj U :=
+  (Stacks.SheafOfModules.mem_kerIdeal _ U a).2 ha
 
 /-- The `n`-th power `𝓘ⁿ` of the defining ideal sheaf of a closed subspace, as an
 `𝒪_X`-module. -/
-def definingIdealPowModule (n : ℕ) : Modules.{u, u} B S hS X.obj X.property :=
-  (idealPow (definingIdealSheaf B S hS X Z) n).toSheafOfModules
+def _root_.Stacks.AlgebraicGeometry.Space.definingIdealPowModule (n : ℕ) : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property :=
+  (idealPow (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) n).toSheafOfModules
 
 /-- The inclusion `𝓘ⁿ⁺¹ ⟶ 𝓘ⁿ` of consecutive powers of the defining ideal sheaf. -/
-def definingIdealPowSuccHom (n : ℕ) :
-    definingIdealPowModule B S hS X Z (n + 1) ⟶ definingIdealPowModule B S hS X Z n :=
-  idealPowSuccHom (definingIdealSheaf B S hS X Z) n
+def _root_.Stacks.AlgebraicGeometry.Space.definingIdealPowSuccHom (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.definingIdealPowModule B S hS X Z (n + 1) ⟶ Stacks.AlgebraicGeometry.Space.definingIdealPowModule B S hS X Z n :=
+  idealPowSuccHom (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) n
 
 /-- **The degree-`n` graded piece `𝓘ⁿ/𝓘ⁿ⁺¹` of the defining ideal sheaf of a closed subspace**,
 as an `𝒪_X`-module. -/
-def conormalGradedPiece (n : ℕ) : Modules.{u, u} B S hS X.obj X.property :=
-  cokernel (definingIdealPowSuccHom B S hS X Z n)
+def _root_.Stacks.AlgebraicGeometry.Space.conormalGradedPiece (n : ℕ) : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property :=
+  cokernel (Stacks.AlgebraicGeometry.Space.definingIdealPowSuccHom B S hS X Z n)
 
 /-- **The defining ideal sheaf annihilates `𝓘ⁿ/𝓘ⁿ⁺¹`.**  This is
 `Stacks.IdealPowerSheaf.smul_gradedPiece_eq_zero` for the defining ideal sheaf, the sections of
 the structure sheaf of an algebraic space commuting by
 `AlgebraicGeometry.Space.structureRingSheaf_mul_comm`. -/
-theorem annihilatedByKerIdeal_conormalGradedPiece (n : ℕ) :
-    AnnihilatedByKerIdeal B S hS (subspaceInclusion B S hS X Z)
-      (conormalGradedPiece B S hS X Z n) := fun U a ha m =>
-  smul_gradedPiece_eq_zero (definingIdealSheaf B S hS X Z)
-    (structureRingSheaf_mul_comm B S hS X) n U a
-    ((SheafOfModules.mem_kerIdeal _ U a).1 ha) m
+theorem _root_.Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_conormalGradedPiece (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+      (Stacks.AlgebraicGeometry.Space.conormalGradedPiece B S hS X Z n) := fun U a ha m =>
+  smul_gradedPiece_eq_zero (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.structureRingSheaf_mul_comm B S hS X) n U a
+    ((Stacks.SheafOfModules.mem_kerIdeal _ U a).1 ha) m
 
 /-- **`𝓘ⁿ/𝓘ⁿ⁺¹` is a direct image along the inclusion of the closed subspace.**  It is
 annihilated by the ideal cutting out the subspace, and for a closed immersion the essential image
 of the direct image of modules is exactly the annihilated modules, which is the essential-image
 clause of Stacks 04CJ, part (3). -/
-theorem essImage_modulePushforward_conormalGradedPiece (n : ℕ) :
-    (modulePushforward B S hS (subspaceInclusion B S hS X Z)).essImage
-      (conormalGradedPiece B S hS X Z n) :=
-  (essImage_modulePushforward_iff B S hS (subspaceInclusion B S hS X Z) Z.property.2 _).2
-    (annihilatedByKerIdeal_conormalGradedPiece B S hS X Z n)
+theorem _root_.Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_conormalGradedPiece (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).essImage
+      (Stacks.AlgebraicGeometry.Space.conormalGradedPiece B S hS X Z n) :=
+  (Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) Z.property.2 _).2
+    (Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_conormalGradedPiece B S hS X Z n)
 
 /-- **The unit `𝓘ⁿ/𝓘ⁿ⁺¹ ⟶ i_*i^*(𝓘ⁿ/𝓘ⁿ⁺¹)` of Stacks 03LU is an isomorphism.** -/
-theorem isIso_unit_conormalGradedPiece (n : ℕ) :
-    IsIso ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
-      (conormalGradedPiece B S hS X Z n)) :=
-  (essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS
-    (subspaceInclusion B S hS X Z) Z.property.2 _).1
-      (essImage_modulePushforward_conormalGradedPiece B S hS X Z n)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_unit_conormalGradedPiece (n : ℕ) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).unit.app
+      (Stacks.AlgebraicGeometry.Space.conormalGradedPiece B S hS X Z n)) :=
+  (Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) Z.property.2 _).1
+      (Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_conormalGradedPiece B S hS X Z n)
 
 /-! ### The inverse image of the inclusion of consecutive powers vanishes -/
 
@@ -396,19 +396,19 @@ direct image (Stacks 04CJ, part (3)); that composite vanishes by
 `Stacks.IdealPowerSheaf.idealPowSuccHom_comp_eq_zero`.  The triangle identity of the adjunction of
 Stacks 03LU recovers the inverse image from its adjunct, and the inverse image, being a left
 adjoint, carries the zero morphism to the zero morphism. -/
-theorem modulePullback_map_idealPowSuccHom_eq_zero (n : ℕ) :
-    (modulePullback B S hS (subspaceInclusion B S hS X Z)).map
-      (definingIdealPowSuccHom B S hS X Z n) = 0 := by
-  have hadj := modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)
-  have : (modulePullback B S hS (subspaceInclusion B S hS X Z)).IsLeftAdjoint := ⟨_, ⟨hadj⟩⟩
-  have hpz : (modulePullback B S hS (subspaceInclusion B S hS X Z)).PreservesZeroMorphisms :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullback_map_idealPowSuccHom_eq_zero (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).map
+      (Stacks.AlgebraicGeometry.Space.definingIdealPowSuccHom B S hS X Z n) = 0 := by
+  have hadj := Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+  have : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).IsLeftAdjoint := ⟨_, ⟨hadj⟩⟩
+  have hpz : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).PreservesZeroMorphisms :=
     inferInstance
-  refine CategoryTheory.Adjunction.leftAdjoint_map_eq_zero_of_comp_unit_eq_zero hadj _ ?_
-  exact idealPowSuccHom_comp_eq_zero (definingIdealSheaf B S hS X Z)
-    (structureRingSheaf_mul_comm B S hS X) n
-    (fun U a ha y => annihilatedByKerIdeal_modulePushforward B S hS
-      (subspaceInclusion B S hS X Z) _ U a
-      (mem_kerIdeal_structureSharp_subspaceInclusion B S hS X Z U a ha) y) _
+  refine Stacks.CategoryTheory.Adjunction.leftAdjoint_map_eq_zero_of_comp_unit_eq_zero hadj _ ?_
+  exact idealPowSuccHom_comp_eq_zero (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.structureRingSheaf_mul_comm B S hS X) n
+    (fun U a ha y => Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_modulePushforward B S hS
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) _ U a
+      (Stacks.AlgebraicGeometry.Space.mem_kerIdeal_structureSharp_subspaceInclusion B S hS X Z U a ha) y) _
 
 /-- **`i^*(𝓘ⁿ/𝓘ⁿ⁺¹) ≅ 𝒞_{Z/X, n}`.**
 
@@ -417,16 +417,16 @@ carries the presentation of `𝓘ⁿ/𝓘ⁿ⁺¹` as a cokernel to a presentati
 cokernel of `i^*(𝓘ⁿ⁺¹ ⟶ 𝓘ⁿ)`, which is the zero morphism by
 `AlgebraicGeometry.Space.modulePullback_map_idealPowSuccHom_eq_zero`; the cokernel of a zero
 morphism is its target, `i^*(𝓘ⁿ) = 𝒞_{Z/X, n}`. -/
-def pullbackConormalGradedPieceIso (n : ℕ) :
-    (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-        (conormalGradedPiece B S hS X Z n) ≅ conormalAlgebraPiece B S hS X Z n :=
-  have hadj := modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)
-  have : (modulePullback B S hS (subspaceInclusion B S hS X Z)).IsLeftAdjoint := ⟨_, ⟨hadj⟩⟩
-  have : PreservesColimits (modulePullback B S hS (subspaceInclusion B S hS X Z)) :=
+def _root_.Stacks.AlgebraicGeometry.Space.pullbackConormalGradedPieceIso (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (Stacks.AlgebraicGeometry.Space.conormalGradedPiece B S hS X Z n) ≅ Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z n :=
+  have hadj := Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+  have : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).IsLeftAdjoint := ⟨_, ⟨hadj⟩⟩
+  have : PreservesColimits (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) :=
     hadj.leftAdjoint_preservesColimits
-  PreservesCokernel.iso (modulePullback B S hS (subspaceInclusion B S hS X Z))
-      (definingIdealPowSuccHom B S hS X Z n) ≪≫
-    cokernelIsoOfEq (modulePullback_map_idealPowSuccHom_eq_zero B S hS X Z n) ≪≫
+  PreservesCokernel.iso (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+      (Stacks.AlgebraicGeometry.Space.definingIdealPowSuccHom B S hS X Z n) ≪≫
+    cokernelIsoOfEq (Stacks.AlgebraicGeometry.Space.modulePullback_map_idealPowSuccHom_eq_zero B S hS X Z n) ≪≫
     cokernelZeroIsoTarget
 
 /-! ### Stacks 09RP -/
@@ -441,15 +441,15 @@ by an arbitrary `𝒪_X`-module, which is what a quotient of two ideal powers ne
 statement is general in the module and the closed immersion, and the two objects are written in
 the spelling the unit itself carries, so that no restatement of the type is needed; see the
 implementation notes of this file. -/
-def moduleUnitIsoOfEssImage {W : AlgebraicSpaces B S hS} (f : W ⟶ X)
-    (hf : IsClosedImmersion B S hS f.hom) (G : Modules.{u, u} B S hS X.obj X.property)
-    (h : (modulePushforward B S hS f).essImage G) :
-    (𝟭 (Modules.{u, u} B S hS X.obj X.property)).obj G ≅
-      (modulePullback B S hS f ⋙ modulePushforward B S hS f).obj G :=
-  have hff := fullyFaithfulModulePushforward B S hS f hf
+def _root_.Stacks.AlgebraicGeometry.Space.moduleUnitIsoOfEssImage {W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : W ⟶ X)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (h : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).essImage G) :
+    (𝟭 (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)).obj G ≅
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f ⋙ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj G :=
+  have hff := Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforward B S hS f hf
   have := hff.full
   have := hff.faithful
-  @asIso _ _ _ _ _ ((modulePullbackAdjunction B S hS f).isIso_unit_app_iff_mem_essImage.2 h)
+  @asIso _ _ _ _ _ ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).isIso_unit_app_iff_mem_essImage.2 h)
 
 /-- **A module in the essential image of the direct image is the direct image of anything its
 inverse image is isomorphic to.**  If `f_*G` is a direct image along the closed immersion `f` and
@@ -457,13 +457,13 @@ inverse image is isomorphic to.**  If `f_*G` is a direct image along the closed 
 
 Like `AlgebraicGeometry.Space.moduleUnitIsoOfEssImage`, the statement is general in both modules,
 so that its instances cost no unfolding of the small étale site. -/
-def pushforwardIsoOfPullbackIso {W : AlgebraicSpaces B S hS} (f : W ⟶ X)
-    (hf : IsClosedImmersion B S hS f.hom) (G : Modules.{u, u} B S hS X.obj X.property)
-    (h : (modulePushforward B S hS f).essImage G) (Cc : Modules.{u, u} B S hS W.obj W.property)
-    (e : (modulePullback B S hS f).obj G ≅ Cc) :
-    (modulePushforward B S hS f).obj Cc ≅ G :=
-  (modulePushforward B S hS f).mapIso e.symm ≪≫
-    (moduleUnitIsoOfEssImage B S hS X f hf G h).symm
+def _root_.Stacks.AlgebraicGeometry.Space.pushforwardIsoOfPullbackIso {W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : W ⟶ X)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (h : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).essImage G) (Cc : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property)
+    (e : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G ≅ Cc) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj Cc ≅ G :=
+  (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).mapIso e.symm ≪≫
+    (Stacks.AlgebraicGeometry.Space.moduleUnitIsoOfEssImage B S hS X f hf G h).symm
 
 /-- **Stacks 09RP.**  For a closed subspace `Z` of an algebraic space `X` with inclusion `i` and
 defining ideal sheaf `𝓘`, the direct image of the degree-`n` piece of the conormal algebra is the
@@ -480,13 +480,13 @@ inverse of the unit of Stacks 03LU, transported along
 isomorphism, which is what makes the equation of the source an identification and not merely the
 assertion that some module has that direct image. -/
 @[stacks 09RP]
-def conormalAlgebraPiecePushforwardIso (n : ℕ) :
-    (modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj
-        (conormalAlgebraPiece B S hS X Z n) ≅ conormalGradedPiece B S hS X Z n :=
-  pushforwardIsoOfPullbackIso B S hS X (subspaceInclusion B S hS X Z) Z.property.2
-    (conormalGradedPiece B S hS X Z n)
-    (essImage_modulePushforward_conormalGradedPiece B S hS X Z n)
-    (conormalAlgebraPiece B S hS X Z n) (pullbackConormalGradedPieceIso B S hS X Z n)
+def _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraPiecePushforwardIso (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z n) ≅ Stacks.AlgebraicGeometry.Space.conormalGradedPiece B S hS X Z n :=
+  Stacks.AlgebraicGeometry.Space.pushforwardIsoOfPullbackIso B S hS X (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) Z.property.2
+    (Stacks.AlgebraicGeometry.Space.conormalGradedPiece B S hS X Z n)
+    (Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_conormalGradedPiece B S hS X Z n)
+    (Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z n) (Stacks.AlgebraicGeometry.Space.pullbackConormalGradedPieceIso B S hS X Z n)
 
 /-- **The degree-`n` piece of the conormal algebra is determined by Stacks 09RP.**  An
 `𝒪_Z`-module whose direct image along the inclusion is `𝓘ⁿ/𝓘ⁿ⁺¹` is isomorphic to `𝒞_{Z/X, n}`,
@@ -498,12 +498,12 @@ The source introduces 76.6.1.1 by saying that `𝒞_{Z/X, n}` is "characterized 
 `AlgebraicGeometry.Space.conormalAlgebraPiecePushforwardIso` as the equality sign of the
 source rather than as the weaker assertion that some module has that direct image. -/
 @[stacks 09RP "the characterizing property 76.6.1.1 determines 𝒞_{Z/X, n} up to isomorphism"]
-def isoConormalAlgebraPiece (n : ℕ) (Cc : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1)
-    (e : (modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj Cc ≅
-      conormalGradedPiece B S hS X Z n) :
-    Cc ≅ conormalAlgebraPiece B S hS X Z n :=
-  (fullyFaithfulModulePushforward B S hS (subspaceInclusion B S hS X Z) Z.property.2).preimageIso
-    (e ≪≫ (conormalAlgebraPiecePushforwardIso B S hS X Z n).symm)
+def _root_.Stacks.AlgebraicGeometry.Space.isoConormalAlgebraPiece (n : ℕ) (Cc : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.val.toFunctor Z.property.1)
+    (e : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj Cc ≅
+      Stacks.AlgebraicGeometry.Space.conormalGradedPiece B S hS X Z n) :
+    Cc ≅ Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z n :=
+  (Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) Z.property.2).preimageIso
+    (e ≪≫ (Stacks.AlgebraicGeometry.Space.conormalAlgebraPiecePushforwardIso B S hS X Z n).symm)
 
 end AlgebraicGeometry.Space
 

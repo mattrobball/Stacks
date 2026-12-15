@@ -60,15 +60,17 @@ So the construction applies to every closed subspace, and with it the comparison
 * [Stacks Project, Tag 0263](https://stacks.math.columbia.edu/tag/0263)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X X' X'' : AlgebraicSpaces B S hS}
 
 /-- **The blowup of an algebraic space in an arbitrary closed subspace exists.**  For every
@@ -155,3 +157,4 @@ end IsBlowupAlong
 end AlgebraicGeometry.Space
 
 end
+end Stacks

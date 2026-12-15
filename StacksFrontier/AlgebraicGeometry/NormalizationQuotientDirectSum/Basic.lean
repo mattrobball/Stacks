@@ -38,7 +38,7 @@ open Stacks.AlgebraicGeometry.NormalizationQuotient
 isomorphic to the direct sum, over the singular points `x` of `X`, of the skyscraper modules at
 `x` of its stalks. -/
 @[stacks 0C1R "quotient_sheaf"]
-public theorem normalizationQuotientIsoCoproductSkyscraper (X : Scheme.{u}) [IsReduced X]
+public theorem normalizationQuotientIsoCoproductSkyscraper (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) :
     Nonempty
       (normalizationQuotient X

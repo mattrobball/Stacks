@@ -33,6 +33,7 @@ allows the cocycle cover to be combined with the surjective cover.
 * [The Stacks Project, Tag 09KN](https://stacks.math.columbia.edu/tag/09KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DifferentialGraded.NativeCover
@@ -722,3 +723,4 @@ theorem isDirectSumOfShifts_prodDG
 end DifferentialGraded.NativeCover
 
 end
+end Stacks

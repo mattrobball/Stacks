@@ -68,13 +68,15 @@ of it.
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe uR uA uRp uAp v w
 
@@ -276,3 +278,4 @@ end Square
 end RingTheory.TorIndependence
 
 end
+end Stacks

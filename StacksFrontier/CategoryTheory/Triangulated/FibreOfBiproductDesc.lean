@@ -38,7 +38,8 @@ inverse of `F ⟶ A`, the identity on the side of `F` following from the monomor
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -49,6 +50,7 @@ public instance CategoryTheory.Preadditive.isIso_neg {C : Type*} [Category C] [P
   ⟨-inv f, by simp, by simp⟩
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [HasBinaryBiproducts C]
@@ -59,24 +61,24 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
 projection is an isomorphism `F ≅ A`. -/
 public theorem isIso_mor₁_comp_biprod_fst_of_isIso {F A B D : C} (α : F ⟶ A ⊞ B)
     (a : A ⟶ D) (b : B ⟶ D) [IsIso b] (δ : D ⟶ F⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk α (biprod.desc a b) δ ∈ distTriang C) :
+    (hT : CategoryTheory.Pretriangulated.Triangle.mk α (biprod.desc a b) δ ∈ distTriang C) :
     IsIso (α ≫ biprod.fst) := by
-  set T := Triangle.mk α (biprod.desc a b) δ
+  set T := CategoryTheory.Pretriangulated.Triangle.mk α (biprod.desc a b) δ
   have hδ : δ = 0 := by
     calc δ = (inv b ≫ biprod.inr) ≫ biprod.desc a b ≫ δ := by simp
       _ = 0 := by
         change (inv b ≫ biprod.inr) ≫ T.mor₂ ≫ T.mor₃ = 0
-        rw [comp_distTriang_mor_zero₂₃ T hT, Limits.comp_zero]
-  have hmono : Mono α := Triangle.mono₁ T hT hδ
+        rw [CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₂₃ T hT, Limits.comp_zero]
+  have hmono : Mono α := CategoryTheory.Pretriangulated.Triangle.mono₁ T hT hδ
   set s : A ⟶ A ⊞ B := biprod.lift (𝟙 A) (-(a ≫ inv b))
   have hs : s ≫ T.mor₂ = 0 := by simp [s, T]
-  obtain ⟨t, ht⟩ := Triangle.coyoneda_exact₂ T hT s hs
+  obtain ⟨t, ht⟩ := CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₂ T hT s hs
   change s = t ≫ α at ht
   refine ⟨t, ?_, ?_⟩
   · rw [← cancel_mono α, Category.assoc, Category.assoc, ← ht, Category.id_comp]
     have hfst : (α - α ≫ biprod.fst ≫ s) ≫ biprod.fst = 0 := by simp [s]
     have hsnd : (α - α ≫ biprod.fst ≫ s) ≫ biprod.snd = 0 := by
-      have h₀ : α ≫ biprod.desc a b = 0 := comp_distTriang_mor_zero₁₂ T hT
+      have h₀ : α ≫ biprod.desc a b = 0 := CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₁₂ T hT
       have h₁ : (α - α ≫ biprod.fst ≫ s) ≫ biprod.desc a b = 0 := by
         rw [Preadditive.sub_comp, h₀, Category.assoc, Category.assoc,
           show s ≫ biprod.desc a b = 0 from hs, Limits.comp_zero, Limits.comp_zero, sub_zero]
@@ -100,13 +102,13 @@ public theorem isIso_map_mor₁_comp_biprod_fst_of_isIso {C' : Type*} [Category 
     [HasZeroObject C'] [HasShift C' ℤ] [∀ n : ℤ, (shiftFunctor C' n).Additive] [Pretriangulated C']
     [HasBinaryBiproducts C'] (G : C ⥤ C') [G.CommShift ℤ] [G.IsTriangulated] {F A B D : C}
     (α : F ⟶ A ⊞ B) (a : A ⟶ D) (b : B ⟶ D) [IsIso (G.map b)] (δ : D ⟶ F⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk α (biprod.desc a b) δ ∈ distTriang C) :
+    (hT : CategoryTheory.Pretriangulated.Triangle.mk α (biprod.desc a b) δ ∈ distTriang C) :
     IsIso (G.map (α ≫ biprod.fst)) := by
   have : PreservesBinaryBiproducts G := preservesBinaryBiproducts_of_preservesBiproducts _
-  have hT' : Triangle.mk (G.map α ≫ (G.mapBiprod A B).hom) (biprod.desc (G.map a) (G.map b))
+  have hT' : CategoryTheory.Pretriangulated.Triangle.mk (G.map α ≫ (G.mapBiprod A B).hom) (biprod.desc (G.map a) (G.map b))
       (G.map δ ≫ (G.commShiftIso (1 : ℤ)).hom.app F) ∈ distTriang C' := by
-    refine isomorphic_distinguished _ (G.map_distinguished _ hT) _
-      (Triangle.isoMk _ _ (Iso.refl _) (G.mapBiprod A B).symm (Iso.refl _) ?_ ?_ ?_)
+    refine CategoryTheory.Pretriangulated.isomorphic_distinguished _ (G.map_distinguished _ hT) _
+      (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ (Iso.refl _) (G.mapBiprod A B).symm (Iso.refl _) ?_ ?_ ?_)
     · dsimp [Functor.mapTriangle]
       simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, Category.id_comp]
     · dsimp [Functor.mapTriangle]
@@ -128,11 +130,12 @@ public theorem isIso_map_mor₁_comp_biprod_snd_of_isZero {C' : Type*} [Category
     [Preadditive C'] [HasZeroObject C'] [HasShift C' ℤ] [∀ n : ℤ, (shiftFunctor C' n).Additive]
     [Pretriangulated C'] (G : C ⥤ C') [G.CommShift ℤ] [G.IsTriangulated] {F A B D : C}
     (α : F ⟶ A ⊞ B) (φ : A ⊞ B ⟶ D) (δ : D ⟶ F⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk α φ δ ∈ distTriang C) (hA : IsZero (G.obj A)) (hD : IsZero (G.obj D)) :
+    (hT : CategoryTheory.Pretriangulated.Triangle.mk α φ δ ∈ distTriang C) (hA : IsZero (G.obj A)) (hD : IsZero (G.obj D)) :
     IsIso (G.map (α ≫ biprod.snd)) := by
-  have hα : IsIso (G.map α) := (Triangle.isZero₃_iff_isIso₁ _ (G.map_distinguished _ hT)).1 hD
+  have hα : IsIso (G.map α) := (CategoryTheory.Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ (G.map_distinguished _ hT)).1 hD
   have := isIso_map_biprod_snd_of_isZero G (B := B) hA
   rw [G.map_comp]
   infer_instance
 
 end CategoryTheory.Pretriangulated
+end Stacks

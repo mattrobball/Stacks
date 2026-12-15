@@ -51,17 +51,19 @@ On spectra this is the identification `T ×_X V ≅ 𝐆_m × V` of Stacks 0EQG.
 * [Stacks Project, Tag 022U](https://stacks.math.columbia.edu/tag/022U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Units
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- A function on an étale chart which becomes a unit along every arrow of a covering sieve is
@@ -82,7 +84,7 @@ theorem isUnit_of_forall_isUnit_map_of_mem_topology (V : SmallEtale B S hS F)
     have hu : IsUnit (gs.appTop a') := h g hg
     rw [← hw]
     change w ∈ gs ⁻¹ᵁ Y.basicOpen a'
-    rw [Scheme.preimage_basicOpen_top, Scheme.basicOpen_of_isUnit _ hu]
+    rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ hu]
     trivial
   have hres := Y.toRingedSpace.isUnit_res_basicOpen a'
   have hcomp : (homOfLE hbo.ge : (⊤ : Y.Opens) ⟶ Y.basicOpen a') ≫
@@ -275,7 +277,7 @@ theorem bijective_eval₂_laurentChartUnit :
 
 /-! ### The sections of the Laurent algebra sheaf -/
 
-variable (hV : (SmallEtale.topology D.site D.base D.base_mem X).IsQuasiCompactObject V)
+variable (hV : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (SmallEtale.topology D.site D.base D.base_mem X) V))
 
 /-- Over a quasi-compact chart `V` trivializing `ℒ`, the sections of the Laurent algebra sheaf
 form the ring `𝒪(V)[T, T⁻¹]`. -/
@@ -313,47 +315,47 @@ theorem chartAlgebraMap_laurentAlgebraSheaf :
 
 /-- `Spec R[T, T⁻¹] ⟶ Spec R` is surjective. -/
 theorem surjective_spec_map_laurentC (R : CommRingCat.{u}) :
-    AlgebraicGeometry.Surjective (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (LaurentPolynomial.C : R →+* LaurentPolynomial R))) := by
   let ev : LaurentPolynomial R →+* R := LaurentPolynomial.eval₂ (RingHom.id R) 1
-  have h : Spec.map (CommRingCat.ofHom ev) ≫ Spec.map (CommRingCat.ofHom
+  have h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ev) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (LaurentPolynomial.C : R →+* LaurentPolynomial R)) = 𝟙 _ := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, show ev.comp LaurentPolynomial.C = RingHom.id R
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, show ev.comp LaurentPolynomial.C = RingHom.id R
       from RingHom.ext fun r => LaurentPolynomial.eval₂_C _ _ r]
-    exact Spec.map_id _
-  have : AlgebraicGeometry.Surjective (Spec.map (CommRingCat.ofHom ev) ≫ Spec.map
+    exact AlgebraicGeometry.Spec.map_id _
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ev) ≫ AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (LaurentPolynomial.C : R →+* LaurentPolynomial R))) := by
     rw [h]
     infer_instance
-  exact AlgebraicGeometry.Surjective.of_comp (Spec.map (CommRingCat.ofHom ev)) _
+  exact AlgebraicGeometry.Surjective.of_comp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ev)) _
 
 /-- `Spec R[T, T⁻¹] ⟶ Spec R` is smooth of relative dimension one. -/
 theorem smoothOfRelativeDimension_spec_map_laurentC (R : CommRingCat.{u}) :
-    SmoothOfRelativeDimension 1 (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.SmoothOfRelativeDimension 1 (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (LaurentPolynomial.C : R →+* LaurentPolynomial R))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)]
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension 1)]
   exact RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _
     (Stacks.Examples.AffineLineQuotient.isStandardSmoothOfRelativeDimension_laurentC _)
 
 /-- Over a quasi-compact chart `V` trivializing `ℒ`, `Spec 𝒜(V) ⟶ V` is, up to isomorphisms of
 its source and target, `Spec 𝒪(V)[T, T⁻¹] ⟶ Spec 𝒪(V)`. -/
-theorem specChartMap_laurentAlgebraSheaf_eq [IsAffine (chartScheme V)] :
+theorem specChartMap_laurentAlgebraSheaf_eq [AlgebraicGeometry.IsAffine (chartScheme V)] :
     specChartMap D.site D.base D.base_mem (X := ⟨X, hp.1⟩) (laurentAlgebraSheaf D p hp L hL) V =
-      Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
           CommRingCat.of (LaurentPolynomial Γ(chartScheme V, ⊤)) ⟶
             (laurentAlgebraSheaf D p hp L hL).right.obj.obj (op V)) ≫
-        Spec.map (CommRingCat.ofHom LaurentPolynomial.C :
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom LaurentPolynomial.C :
           Γ(chartScheme V, ⊤) ⟶ CommRingCat.of (LaurentPolynomial Γ(chartScheme V, ⊤))) ≫
         (chartScheme V).isoSpec.inv := by
-  rw [specChartMap, chartAlgebraMap_laurentAlgebraSheaf D p hp L hL e hV, Spec.map_comp,
+  rw [specChartMap, chartAlgebraMap_laurentAlgebraSheaf D p hp L hL e hV, AlgebraicGeometry.Spec.map_comp,
     Category.assoc]
 
 /-- `Spec` of `laurentChartRingEquiv` is an isomorphism. -/
 theorem isIso_spec_commRingCat :
-    IsIso (Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
+    IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
     CommRingCat.of (LaurentPolynomial Γ(chartScheme V, ⊤)) ⟶
       (laurentAlgebraSheaf D p hp L hL).right.obj.obj (op V))) :=
-  (Scheme.Spec.mapIso
+  (AlgebraicGeometry.Scheme.Spec.mapIso
     (RingEquiv.toCommRingCatIso (laurentChartRingEquiv D p hp L hL e hV)).op).isIso_hom
 
 attribute [local instance] AlgebraicGeometry.Space.isIso_spec_commRingCat
@@ -361,20 +363,20 @@ attribute [local instance] AlgebraicGeometry.Space.isIso_spec_commRingCat
 include e hV in
 /-- Over a quasi-compact chart trivializing `ℒ`, `Spec 𝒜(V) ⟶ V` is smooth of relative
 dimension one. -/
-theorem smoothOfRelativeDimension_specChartMap_laurentAlgebraSheaf [IsAffine (chartScheme V)] :
-    SmoothOfRelativeDimension 1
+theorem smoothOfRelativeDimension_specChartMap_laurentAlgebraSheaf [AlgebraicGeometry.IsAffine (chartScheme V)] :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
       (specChartMap D.site D.base D.base_mem (X := ⟨X, hp.1⟩)
         (laurentAlgebraSheaf D p hp L hL) V) := by
-  have : MorphismProperty.RespectsIso (@SmoothOfRelativeDimension.{u} 1) :=
-    (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).respectsIso
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.SmoothOfRelativeDimension.{u} 1) :=
+    (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).respectsIso
   rw [specChartMap_laurentAlgebraSheaf_eq D p hp L hL e hV,
-    MorphismProperty.cancel_left_of_respectsIso (P := @SmoothOfRelativeDimension 1),
-    MorphismProperty.cancel_right_of_respectsIso (P := @SmoothOfRelativeDimension 1)]
+    MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.SmoothOfRelativeDimension 1),
+    MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.SmoothOfRelativeDimension 1)]
   exact smoothOfRelativeDimension_spec_map_laurentC _
 
 include e hV in
 /-- Over a quasi-compact chart trivializing `ℒ`, `Spec 𝒜(V) ⟶ V` is surjective. -/
-theorem surjective_specChartMap_laurentAlgebraSheaf [IsAffine (chartScheme V)] :
+theorem surjective_specChartMap_laurentAlgebraSheaf [AlgebraicGeometry.IsAffine (chartScheme V)] :
     AlgebraicGeometry.Surjective
       (specChartMap D.site D.base D.base_mem (X := ⟨X, hp.1⟩)
         (laurentAlgebraSheaf D p hp L hL) V) := by
@@ -386,8 +388,8 @@ theorem surjective_specChartMap_laurentAlgebraSheaf [IsAffine (chartScheme V)] :
 /-- The fibres of `Spec R[T, T⁻¹] ⟶ Spec R` are irreducible: the fibre over `𝔭` is the
 spectrum of `κ(𝔭) ⊗_R R[T, T⁻¹] = κ(𝔭)[T, T⁻¹]`, a domain. -/
 theorem isIrreducible_preimage_singleton_spec_map_laurentC (R : CommRingCat.{u})
-    (z : Spec R) :
-    IsIrreducible ((Spec.map (CommRingCat.ofHom
+    (z : AlgebraicGeometry.Spec R) :
+    IsIrreducible ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (LaurentPolynomial.C : R →+* LaurentPolynomial R))) ⁻¹' {z}) := by
   have hC :
       (LaurentPolynomial.C : R →+* LaurentPolynomial R) = algebraMap R (LaurentPolynomial R) :=
@@ -409,26 +411,26 @@ theorem isIrreducible_preimage_singleton_spec_map_laurentC (R : CommRingCat.{u})
 include e hV in
 /-- Over a quasi-compact chart trivializing `ℒ`, the fibres of `Spec 𝒜(V) ⟶ V` are
 irreducible. -/
-theorem isIrreducible_preimage_singleton_specChartMap_laurentAlgebraSheaf [IsAffine (chartScheme V)]
+theorem isIrreducible_preimage_singleton_specChartMap_laurentAlgebraSheaf [AlgebraicGeometry.IsAffine (chartScheme V)]
     (y : chartScheme V) :
     IsIrreducible ((specChartMap D.site D.base D.base_mem (X := ⟨X, hp.1⟩)
       (laurentAlgebraSheaf D p hp L hL) V) ⁻¹' {y}) := by
   rw [specChartMap_laurentAlgebraSheaf_eq D p hp L hL e hV]
-  let ψ := Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
+  let ψ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
     CommRingCat.of (LaurentPolynomial Γ(chartScheme V, ⊤)) ⟶
       (laurentAlgebraSheaf D p hp L hL).right.obj.obj (op V))
   have h := isIrreducible_preimage_singleton_spec_map_laurentC Γ(chartScheme V, ⊤)
     ((chartScheme V).isoSpec.hom y)
-  have hset : ((ψ ≫ Spec.map (CommRingCat.ofHom LaurentPolynomial.C) ≫
+  have hset : ((ψ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom LaurentPolynomial.C) ≫
       (chartScheme V).isoSpec.inv) ⁻¹' {y}) =
-      ψ.homeomorph.symm '' ((Spec.map (CommRingCat.ofHom
+      ψ.homeomorph.symm '' ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (LaurentPolynomial.C : Γ(chartScheme V, ⊤) →+* _))) ⁻¹'
           {(chartScheme V).isoSpec.hom y}) := by
     rw [ψ.homeomorph.symm.image_eq_preimage_symm, Homeomorph.symm_symm]
     ext w
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Scheme.Hom.comp_apply,
-      Scheme.Hom.homeomorph_apply]
-    exact ⟨fun hw => by rw [← hw, Scheme.inv_hom_apply], fun hw => by rw [hw, Scheme.hom_inv_apply]⟩
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, AlgebraicGeometry.Scheme.Hom.comp_apply,
+      AlgebraicGeometry.Scheme.Hom.homeomorph_apply]
+    exact ⟨fun hw => by rw [← hw, AlgebraicGeometry.Scheme.inv_hom_apply], fun hw => by rw [hw, AlgebraicGeometry.Scheme.hom_inv_apply]⟩
   exact hset ▸ h.image _ ψ.homeomorph.symm.continuous.continuousOn
 
 end Laurent
@@ -436,3 +438,4 @@ end Laurent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

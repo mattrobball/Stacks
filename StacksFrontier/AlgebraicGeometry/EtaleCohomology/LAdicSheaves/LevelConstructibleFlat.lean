@@ -45,53 +45,53 @@ section Local
 
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (Y : B.Scheme) (R : Type) [CommRing R]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Y : B.Scheme) (R : Type) [CommRing R]
 
 /-- Over an object of the small étale site with empty underlying scheme, every sheaf on the slice
 site is zero: every object of the slice is covered by the empty sieve. -/
-theorem isZero_of_isEmpty_toScheme {V : SmallEtale B Y.obj Y.property}
-    (hV : IsEmpty ((SmallEtale.toScheme B Y.obj Y.property).obj V))
-    (H : Sheaf ((SmallEtale.topology B Y.obj Y.property).over V) (ModuleCat.{u + 1} R)) :
+theorem _root_.Stacks.AlgebraicGeometry.isZero_of_isEmpty_toScheme {V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property}
+    (hV : IsEmpty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj V))
+    (H : Sheaf ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property).over V) (ModuleCat.{u + 1} R)) :
     IsZero H := by
-  have hbot : ∀ W : Over V, (⊥ : Sieve W) ∈ (SmallEtale.topology B Y.obj Y.property).over V W := by
+  have hbot : ∀ W : Over V, (⊥ : Sieve W) ∈ (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property).over V W := by
     intro W
     rw [GrothendieckTopology.mem_over_iff]
-    have hW : IsEmpty ((SmallEtale.toScheme B Y.obj Y.property).obj W.left) :=
-      ⟨fun w => hV.false ((SmallEtale.toScheme B Y.obj Y.property).map W.hom w)⟩
+    have hW : IsEmpty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj W.left) :=
+      ⟨fun w => hV.false ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).map W.hom w)⟩
     simpa using Stacks.EtaleCohomology.bot_mem_topology B Y.property hW
   refine (IsZero.iff_id_eq_zero _).2 (Sheaf.hom_ext (NatTrans.ext (funext fun W => ?_)))
   exact (Sheaf.isTerminalOfBotCover H (unop W) (hbot (unop W))).hom_ext _ _
 
 variable
-  [∀ V : SmallEtale B Y.obj Y.property,
-    HasWeakSheafify ((SmallEtale.topology B Y.obj Y.property).over V) (ModuleCat.{u + 1} R)]
+  [∀ V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property,
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property).over V) (ModuleCat.{u + 1} R)]
 
 /-- **A locally constant sheaf of finite type with projective stalks is locally constant with
 finite projective values.** -/
-theorem isFiniteProjectiveLocallyConstant_of_projective_etaleStalk
-    (G : Sheaf (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{u + 1} R))
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_of_projective_etaleStalk
+    (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{u + 1} R))
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant R
-      (SmallEtale.topology B Y.obj Y.property) G)
-    (hstalk : ∀ s : GeometricPoint Y.obj,
-      Module.Projective R (etaleStalk (A := ModuleCat.{u + 1} R) B Y.obj Y.property s G.obj)) :
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) G)
+    (hstalk : ∀ s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj,
+      Module.Projective R (Stacks.AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} R) B Y.obj Y.property s G.obj)) :
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant R
-      (SmallEtale.topology B Y.obj Y.property) G := by
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) G := by
   intro U
   obtain ⟨I, V, f, hf, hV⟩ := hG U
   refine ⟨I, V, f, hf, fun i => ?_⟩
   obtain ⟨E, hE, ⟨e⟩⟩ := hV i
-  by_cases hemp : IsEmpty ((SmallEtale.toScheme B Y.obj Y.property).obj (V i))
+  by_cases hemp : IsEmpty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj (V i))
   · exact ⟨ModuleCat.of R PUnit, inferInstance, inferInstance,
-      ⟨(isZero_of_isEmpty_toScheme B Y R hemp _).iso (isZero_of_isEmpty_toScheme B Y R hemp _)⟩⟩
+      ⟨(Stacks.AlgebraicGeometry.isZero_of_isEmpty_toScheme B Y R hemp _).iso (Stacks.AlgebraicGeometry.isZero_of_isEmpty_toScheme B Y R hemp _)⟩⟩
   · obtain ⟨v⟩ := not_isEmpty_iff.1 hemp
     let t :=
-      Stacks.Frobenius.geometricPointAt ((SmallEtale.toScheme B Y.obj Y.property).obj (V i)) v
-    let s : GeometricPoint Y.obj := t.map (B.inclusion.map (V i).obj.hom)
-    let p := geometricPointSitePoint B Y.obj Y.property s
+      Stacks.Frobenius.geometricPointAt ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj (V i)) v
+    let s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj := t.map (B.inclusion.map (V i).obj.hom)
+    let p := Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s
     let y : p.fiber.obj (V i) := ⟨t.hom, rfl⟩
-    let eE : E ≅ etaleStalk (A := ModuleCat.{u + 1} R) B Y.obj Y.property s G.obj :=
-      (constantSheafFiberIso (p.over y) E).symm ≪≫
-        (p.over y).sheafFiber.mapIso e ≪≫ overPullbackSheafFiberIso p y G
+    let eE : E ≅ Stacks.AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} R) B Y.obj Y.property s G.obj :=
+      (Stacks.AlgebraicGeometry.constantSheafFiberIso (p.over y) E).symm ≪≫
+        (p.over y).sheafFiber.mapIso e ≪≫ Stacks.AlgebraicGeometry.overPullbackSheafFiberIso p y G
     have := hstalk s
     exact ⟨E, by rwa [ModuleCat.isFG_iff] at hE, Module.Projective.of_equiv eE.symm.toLinearEquiv,
       ⟨e⟩⟩
@@ -104,58 +104,58 @@ section Global
 
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (R : Type) [CommRing R]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (R : Type) [CommRing R]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} R)]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} R)]
 
 /-- **A constructible sheaf of modules whose stalks are projective is constructible flat.** On
 each stratum the restriction is locally constant of finite type, and its stalks are stalks of the
 sheaf, hence projective. -/
-theorem isConstructibleFlatModuleSheaf_of_projective_etaleStalk
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
-    (hF : IsConstructibleModuleSheaf B X R F)
-    (hstalk : ∀ s : GeometricPoint X.obj,
-      Module.Projective R (etaleStalk (A := ModuleCat.{u + 1} R) B X.obj X.property s F.obj)) :
-    IsConstructibleFlatModuleSheaf B X R F := by
+theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_projective_etaleStalk
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X R F)
+    (hstalk : ∀ s : Stacks.AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective R (Stacks.AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} R) B X.obj X.property s F.obj)) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X R F := by
   intro U
   obtain ⟨σ, hσ⟩ := hF U
-  refine ⟨σ, fun i => isFiniteProjectiveLocallyConstant_of_projective_etaleStalk B (σ.piece i) R
+  refine ⟨σ, fun i => Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_of_projective_etaleStalk B (σ.piece i) R
     _ (hσ i) fun t => ?_⟩
   have := hstalk (t.map (B.inclusion.map (σ.inclusion i)))
   exact Module.Projective.of_equiv
-    (etaleStalkSmallEtalePullObjIso B (σ.inclusion i) t (ModuleCat.{u + 1} R) F).symm.toLinearEquiv
+    (Stacks.AlgebraicGeometry.etaleStalkSmallEtalePullObjIso B (σ.inclusion i) t (ModuleCat.{u + 1} R) F).symm.toLinearEquiv
 
 end Global
 
 end AlgebraicGeometry
 
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale CategoryTheory.Abelian
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale CategoryTheory.Abelian
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The finite-level stalks of an ℓ-adic sheaf with flat levels are finite projective
 `ℤ/ℓⁿ⁺¹ℤ`-modules: finite, and flat over a local ring. -/
 theorem LAdicSheaf.projective_finiteLevelStalk (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (s : GeometricPoint X.obj) (n : ℕ) :
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (s : AlgebraicGeometry.GeometricPoint X.obj) (n : ℕ) :
     Module.Projective (ZMod (ℓ ^ (n + 1))) (finiteLevelStalk B X ℓ F s n) := by
   have := zmod_pow_succ_isLocalRing (ℓ := ℓ) n
   have : Finite (finiteLevelStalk B X ℓ F s n) := finite_finiteLevelStalk B X ℓ F s n
@@ -171,9 +171,9 @@ theorem LAdicSheaf.projective_finiteLevelStalk (F : LAdicSheaf B X ℓ)
 so that the L-function of Tag 03UV and the cohomological interpretation of Tag 03UZ apply to
 them. -/
 theorem LAdicSheaf.isConstructibleFlatModuleSheaf_level (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (n : ℕ) :
-    IsConstructibleFlatModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (F.level n) :=
-  isConstructibleFlatModuleSheaf_of_projective_etaleStalk B X _ (F.level n) (F.constructible n)
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (n : ℕ) :
+    AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (F.level n) :=
+  AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_projective_etaleStalk B X _ (F.level n) (F.constructible n)
     fun s => LAdicSheaf.projective_finiteLevelStalk B X ℓ F hF s n
 
 end Stacks.EtaleCohomology

@@ -104,15 +104,15 @@ theorem mulTrivSection_eq_pow_smul {g : S} (hf : f ∈ 𝒮 d) (hg : g ∈ 𝒮 
     (t : F.val.obj (op W)) :
     mulTrivSection 𝒮 hf (n : ℤ) F hWf t = mulTrivSection 𝒮 hg (n : ℤ) F hWg (c ^ n • t) := by
   refine Eq.trans (congrArg (fun y => toTensorSheafSection
-      (AlgebraicGeometry.Proj 𝒮).toRingedSpace F (twistingSheaf 𝒮 ((n : ℤ) * d)) (op W)
+      (AlgebraicGeometry.Proj 𝒮).toRingedSpace F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n : ℤ) * d)) (op W)
       (t ⊗ₜ[(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf.obj (op W)] y))
     (Stacks.AlgebraicGeometry.ProjTrivialization.trivializingSection_eq_pow_smul
       𝒮 hf hg n hWf hWg c hc)) ?_
   refine Eq.trans (toTensorSheafSection_smul_right (AlgebraicGeometry.Proj 𝒮).toRingedSpace F
-    (twistingSheaf 𝒮 ((n : ℤ) * d)) W (c ^ n) t
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n : ℤ) * d)) W (c ^ n) t
     (trivializingSection 𝒮 hg (n : ℤ) hWg)) ?_
   exact (toTensorSheafSection_smul_left (AlgebraicGeometry.Proj 𝒮).toRingedSpace F
-    (twistingSheaf 𝒮 ((n : ℤ) * d)) W (c ^ n) t
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n : ℤ) * d)) W (c ^ n) t
     (trivializingSection 𝒮 hg (n : ℤ) hWg)).symm
 
 end Stacks.AlgebraicGeometry.ProjTwistRestriction

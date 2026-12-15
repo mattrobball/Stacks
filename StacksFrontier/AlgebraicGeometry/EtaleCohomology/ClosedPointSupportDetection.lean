@@ -132,21 +132,23 @@ pinning the instances once, as local instances, is what lets the rest elaborate.
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- Global sections of abelian sheaves on the small étale site form an additive functor: it is a
 right adjoint, so it preserves binary products. -/
@@ -282,8 +284,8 @@ public theorem supportSheaf_subset_closedPoints_of_forall_isZero_etaleStalk
 is the global-generation clause of [Stacks, Tag 0F1F]: the constant sheaf on the group of global
 sections surjects onto the sheaf, and a constant sheaf on a zero group is zero. -/
 public theorem isZero_of_isZero_Γ_of_supportSheaf_subset_closedPoints
-    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ Spec (.of K))
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
     (hF : supportSheaf B X hX F ⊆ {x : X | IsClosed ({x} : Set X)})
     (hΓ : IsZero ((Sheaf.Γ (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}).obj F)) :
@@ -321,7 +323,7 @@ public abbrev smallEtaleFinalModuleSections :
     SheafOfModules.{u + 1} (smallEtaleIntegerRingSheaf B X hX) ⥤
       ModuleCat.{u + 1} ((smallEtaleIntegerRingSheaf B X hX).obj.obj
         (Opposite.op (SmallEtale.final B X hX))) :=
-  SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
+  _root_.SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
     (Opposite.op (SmallEtale.final B X hX))
 
 /-- The underlying abelian group of a module over the sections of the constant sheaf of rings
@@ -390,12 +392,12 @@ sheaves, which preserves injectives
 (`Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso`); on the abelian side it is
 `AlgebraicGeometry.isZero_rightDerived_sections_of_supportSheaf_subset_closedPoints`. -/
 public theorem isZero_rightDerived_evaluation_of_supportSheaf_subset_closedPoints
-    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f]
+    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (M : SheafOfModules.{u + 1} (smallEtaleIntegerRingSheaf B X hX))
     (hM : supportSheaf B X hX ((smallEtaleModulesToAbelianSheaf B X hX).obj M) ⊆
       {x : X | IsClosed ({x} : Set X)})
     (V : SmallEtale B X hX) (hV : CompactSpace V.obj.left.obj) (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
+    IsZero (((_root_.SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
       (Opposite.op V)).rightDerived p).obj M) := by
   have hstar : IsZero ((((sheafSections (SmallEtale.topology B X hX)
       AddCommGrpCat.{u + 1}).obj (Opposite.op V)).rightDerived p).obj
@@ -412,10 +414,10 @@ public theorem isZero_rightDerived_evaluation_of_supportSheaf_subset_closedPoint
   have h2 : IsZero ((forget₂ (ModuleCat.{u + 1}
       ((smallEtaleIntegerRingSheaf B X hX).obj.obj (Opposite.op V)))
         AddCommGrpCat.{u + 1}).obj
-      (((SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
+      (((_root_.SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
         (Opposite.op V)).rightDerived p).obj M)) :=
     h1.of_iso ((Stacks.Cohomology.ModuleComparison.rightDerivedCompIso
-      (SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX) (Opposite.op V))
+      (_root_.SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX) (Opposite.op V))
       (forget₂ (ModuleCat.{u + 1}
         ((smallEtaleIntegerRingSheaf B X hX).obj.obj (Opposite.op V))) AddCommGrpCat.{u + 1}) _
       (Stacks.Cohomology.ZModSheaf.sectionsIso.{u + 1, u + 1}
@@ -494,8 +496,8 @@ The cohomology sheaves are acyclic over the quasi-compact quasi-separated object
 the equivalence of abelian sheaves with sheaves of modules over the constant sheaf of rings `ℤ`
 — over the final object `X / X`, where sections are global sections. -/
 public theorem nonempty_hypercohomologyAbIsoΓHomology_of_supportSheaf_subset_closedPoints
-    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ Spec (.of K))
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (Q : DerivedCategory (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}))
     (hQ : ∀ m : ℤ, supportSheaf B X hX ((DerivedCategory.homologyFunctor
       (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}) m).obj Q) ⊆
@@ -506,9 +508,9 @@ public theorem nonempty_hypercohomologyAbIsoΓHomology_of_supportSheaf_subset_cl
       (Sheaf.Γ (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}).obj
         ((DerivedCategory.homologyFunctor
           (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}) q).obj Q)) := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : QuasiSeparatedSpace X := IsLocallyNoetherian.quasiSeparatedSpace
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let : QuasiSeparatedSpace X := AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
   set P := (smallEtaleModulesToAbelianSheaf B X hX).mapDerivedCategory.objPreimage Q with hP
   have heq : (smallEtaleModulesToAbelianSheaf B X hX).mapDerivedCategory.obj P ≅ Q :=
     (smallEtaleModulesToAbelianSheaf B X hX).mapDerivedCategory.objObjPreimageIso Q
@@ -523,7 +525,7 @@ public theorem nonempty_hypercohomologyAbIsoΓHomology_of_supportSheaf_subset_cl
             (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}) m).mapIso heq).hom))
       (hQ m)
   have hvan : ∀ V : SmallEtale B X hX, IsQCQSEtaleObject B ⟨X, hX⟩ V → ∀ p : ℕ, 0 < p →
-      ∀ m : ℤ, IsZero (((SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
+      ∀ m : ℤ, IsZero (((_root_.SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
         (Opposite.op V)).rightDerived p).obj ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u + 1} (smallEtaleIntegerRingSheaf B X hX)) m).obj P)) :=
     fun V hV p hp m =>
@@ -581,8 +583,8 @@ and [Stacks, Tag 0F1F] makes a sheaf supported at closed points with no global s
 (`AlgebraicGeometry.isZero_of_isZero_Γ_of_supportSheaf_subset_closedPoints`). -/
 @[stacks 0F1G]
 public theorem isZero_iff_forall_isZero_etaleHypercohomology_of_closedPointSupport
-    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ Spec (.of K))
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (Q : DerivedCategory (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}))
     (hQ : ∀ (p : GeometricPoint X) (q : ℤ), ¬ IsClosed ({p.hom default} : Set X) →
       IsZero (etaleStalk B X hX p
@@ -607,3 +609,4 @@ public theorem isZero_iff_forall_isZero_etaleHypercohomology_of_closedPointSuppo
 end AlgebraicGeometry
 
 end
+end Stacks

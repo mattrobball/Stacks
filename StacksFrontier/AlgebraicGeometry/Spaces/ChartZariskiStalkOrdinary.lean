@@ -65,18 +65,20 @@ statement is therefore read off the isomorphism in one step.
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global sections of the restriction of a morphism to an open -/
 
 /-- The inverse of the canonical isomorphism `Γ(X, W) ≅ Γ(W, ⊤)` is a restriction map. -/
-private theorem topIso_inv_eq_map_presheaf {X : Scheme.{u}} (W : X.Opens) :
+private theorem topIso_inv_eq_map_presheaf {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) :
     (W.topIso.inv : Γ(X, W) ⟶ Γ(W.toScheme, ⊤)) =
       X.presheaf.map (homOfLE (le_of_eq W.ι_image_top)).op := rfl
 
@@ -88,22 +90,23 @@ read as global functions on its preimage.
 This is the sections-level input to the commuting square of local rings of Stacks 05VU: the
 germ of a function on an open of the target chart is sent, going round the square either way,
 to the germ of its pullback. -/
-theorem topIso_inv_comp_Γ_map_morphismRestrict {A C : Scheme.{u}} (k : A ⟶ C) (W : C.Opens) :
-    (W.topIso.inv ≫ Scheme.Γ.map (k ∣_ W).op : Γ(C, W) ⟶ Γ((k ⁻¹ᵁ W).toScheme, ⊤)) =
+theorem topIso_inv_comp_Γ_map_morphismRestrict {A C : AlgebraicGeometry.Scheme.{u}} (k : A ⟶ C) (W : C.Opens) :
+    (W.topIso.inv ≫ AlgebraicGeometry.Scheme.Γ.map (k ∣_ W).op : Γ(C, W) ⟶ Γ((k ⁻¹ᵁ W).toScheme, ⊤)) =
       k.app W ≫ (k ⁻¹ᵁ W).topIso.inv := by
-  rw [topIso_inv_eq_map_presheaf W, topIso_inv_eq_map_presheaf (k ⁻¹ᵁ W), Scheme.Γ_map_op,
-    Scheme.Hom.appTop, morphismRestrict_app' k W ⊤]
-  refine Eq.trans (Scheme.Hom.map_appLE k _ (homOfLE (le_of_eq W.ι_image_top)).op) ?_
+  rw [topIso_inv_eq_map_presheaf W, topIso_inv_eq_map_presheaf (k ⁻¹ᵁ W), AlgebraicGeometry.Scheme.Γ_map_op,
+    AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.morphismRestrict_app' k W ⊤]
+  refine Eq.trans (AlgebraicGeometry.Scheme.Hom.map_appLE k _ (homOfLE (le_of_eq W.ι_image_top)).op) ?_
   refine Eq.trans ?_ (congrArg (fun φ => φ ≫ A.presheaf.map
-    (homOfLE (le_of_eq (k ⁻¹ᵁ W).ι_image_top)).op) (Scheme.Hom.app_eq_appLE k)).symm
-  exact (Scheme.Hom.appLE_map k le_rfl
+    (homOfLE (le_of_eq (k ⁻¹ᵁ W).ι_image_top)).op) (AlgebraicGeometry.Scheme.Hom.app_eq_appLE k)).symm
+  exact (AlgebraicGeometry.Scheme.Hom.appLE_map k le_rfl
     (homOfLE (le_of_eq (k ⁻¹ᵁ W).ι_image_top)).op).symm
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
   (F : Modules.{u, u} B S hS X hX)
@@ -276,3 +279,4 @@ end Diagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

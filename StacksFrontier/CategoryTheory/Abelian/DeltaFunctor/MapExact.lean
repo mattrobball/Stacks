@@ -38,11 +38,11 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 namespace CategoryTheory.DeltaFunctor
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A] {B : Type u₂} [Category.{v₂} B] [Abelian B]
-  {C : Type u₃} [Category.{v₃} C] [Abelian C] (F : DeltaFunctor A B) (Φ : B ⥤ C) [Φ.Additive]
+  {C : Type u₃} [Category.{v₃} C] [Abelian C] (F : Stacks.CategoryTheory.DeltaFunctor A B) (Φ : B ⥤ C) [Φ.Additive]
   [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ]
 
 /-- **The composite of a δ-functor with an exact functor**, `(Φ ∘ Fⁿ, Φ(δ))`. -/
-def mapExact : DeltaFunctor A C where
+def _root_.Stacks.CategoryTheory.DeltaFunctor.mapExact : Stacks.CategoryTheory.DeltaFunctor A C where
   functor n := F.functor n ⋙ Φ
   δ hS n := Φ.map (F.δ hS n)
   map_g_δ hS n := by
@@ -65,15 +65,15 @@ def mapExact : DeltaFunctor A C where
 
 /-- The `n`-th functor of `F.mapExact Φ` is `F.functor n ⋙ Φ`. -/
 @[simp]
-lemma mapExact_functor (n : ℕ) : (F.mapExact Φ).functor n = F.functor n ⋙ Φ := rfl
+lemma _root_.Stacks.CategoryTheory.DeltaFunctor.mapExact_functor (n : ℕ) : (F.mapExact Φ).functor n = F.functor n ⋙ Φ := rfl
 
 /-- The connecting morphisms of `F.mapExact Φ` are the images under `Φ` of those of `F`. -/
 @[simp]
-lemma mapExact_δ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
+lemma _root_.Stacks.CategoryTheory.DeltaFunctor.mapExact_δ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
     (F.mapExact Φ).δ hS n = Φ.map (F.δ hS n) := rfl
 
 /-- An effacement for `F` is one for `Φ ∘ F`. -/
-def Effacement.mapExact {X : A} {n : ℕ} (e : F.Effacement X n) : (F.mapExact Φ).Effacement X n where
+def _root_.Stacks.CategoryTheory.DeltaFunctor.Effacement.mapExact {X : A} {n : ℕ} (e : F.Effacement X n) : (F.mapExact Φ).Effacement X n where
   I := e.I
   ι := e.ι
   map_ι := by
@@ -81,8 +81,8 @@ def Effacement.mapExact {X : A} {n : ℕ} (e : F.Effacement X n) : (F.mapExact �
     rw [e.map_ι, Φ.map_zero]
 
 /-- **`Φ ∘ F` is effaceable when `F` is.** -/
-theorem effaceable_mapExact [F.Effaceable] : (F.mapExact Φ).Effaceable where
-  nonempty X n := ⟨(Effaceable.nonempty (F := F) X n).some.mapExact F Φ⟩
+theorem _root_.Stacks.CategoryTheory.DeltaFunctor.effaceable_mapExact [F.Effaceable] : (F.mapExact Φ).Effaceable where
+  nonempty X n := ⟨(Stacks.CategoryTheory.DeltaFunctor.Effaceable.nonempty (F := F) X n).some.mapExact F Φ⟩
 
 end CategoryTheory.DeltaFunctor
 

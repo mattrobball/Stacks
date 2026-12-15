@@ -46,9 +46,10 @@ degreewise functors compose on the nose, whereas
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d₀ v' u u'
 
@@ -163,3 +164,4 @@ def idealTensorComplexLeg :
 end Deformation.ComplexLift
 
 end
+end Stacks

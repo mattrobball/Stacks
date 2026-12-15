@@ -24,13 +24,15 @@ to `t₁ = 0` as the quadratic form of `A`.
 * `AlgebraicGeometry.surjective_and_isGoodCoordinate_of_chart`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {x : Fin 3 → A}
   (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away (x 0) S]
@@ -79,11 +81,11 @@ theorem surjective_and_isGoodCoordinate_of_chart [IsNoetherianRing A]
     simp only [map_add, map_mul, map_pow, eval_C, eval_X] at h
     linear_combination h
   have hlin₂ : residue A (a 0 1) + 2 * (residue A (a 1 1) * c 0) + residue A (a 1 2) * c 1 = 0 := by
-    have h := hc _ ((MvPolynomial.pderiv (0 : Fin 2)).map_mem_of_mem_ideal_sq M hmem)
+    have h := hc _ ((Derivation.map_mem_of_mem_ideal_sq (MvPolynomial.pderiv (0 : Fin 2)) M hmem))
     simp [mul_comm, mul_left_comm, mul_assoc] at h
     linear_combination h
   have hlin₃ : residue A (a 0 2) + residue A (a 1 2) * c 0 + 2 * (residue A (a 2 2) * c 1) = 0 := by
-    have h := hc _ ((MvPolynomial.pderiv (1 : Fin 2)).map_mem_of_mem_ideal_sq M hmem)
+    have h := hc _ ((Derivation.map_mem_of_mem_ideal_sq (MvPolynomial.pderiv (1 : Fin 2)) M hmem))
     simp [mul_comm, mul_left_comm, mul_assoc] at h
     linear_combination h
   -- the coordinates of the point lie in its ideal
@@ -168,3 +170,4 @@ theorem surjective_and_isGoodCoordinate_of_chart [IsNoetherianRing A]
 end AlgebraicGeometry
 
 end
+end Stacks

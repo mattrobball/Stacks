@@ -67,15 +67,17 @@ the equivalence formalized is the one among conditions (1)–(5).
 * [Stacks Project, Tag 0GHY](https://stacks.math.columbia.edu/tag/0GHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The descent step of Stacks 0GHY -/
 
@@ -123,7 +125,7 @@ points: the property appearing in `AlgebraicGeometry.FormalSpace.IsClosedImmersi
 private abbrev relativeIsClosedImmersion :
     MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
   (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
 
 /-- Being represented by a closed immersion of the site is invariant under isomorphism. -/
@@ -424,7 +426,7 @@ theorem isClosedImmersion_of_locallySurjectiveFamily {X Y : FppfSheaf B S hS} {f
       fun U ξ => key U ξ⟩
   intro U ξ
   obtain ⟨T, hT, hlocal⟩ :=
-    (Sheaf.isLocallySurjective_sigmaDesc_iff c).1 hsurj (uliftYonedaEquiv.{u + 1} ξ)
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff c).1 hsurj (uliftYonedaEquiv.{u + 1} ξ)
   refine relativeIsClosedImmersion_of_coveringSieve B S hS
     (isSheaf_pullback_uliftYoneda B S hS f ξ) (pullback.fst ξ f.hom) hT ?_
   intro V q hq P p r hpb
@@ -454,3 +456,4 @@ theorem isClosedImmersion_of_locallySurjectiveFamily {X Y : FppfSheaf B S hS} {f
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -44,9 +44,10 @@ The elided prefix is `AlgebraicGeometry`.
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace CategoryTheory.Limits
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u
@@ -64,6 +65,7 @@ theorem topologicalKrullDim_le_zero_of_finite_of_forall_isClosed {Y : Type*}
   topologicalKrullDim_zero_of_discreteTopology S
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- **A composite of two injective maps which is zero has zero source.** -/
 theorem eq_zero_of_comp_eq_zero_of_injective {A B C : AddCommGrpCat.{u}} (u : A ⟶ B) (v : B ⟶ C)
@@ -85,11 +87,12 @@ theorem eq_zero_of_comp_eq_zero_of_surjective {A B C : AddCommGrpCat.{u}} (u : A
 end AddCommGrpCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stalks of monomorphisms, epimorphisms and isomorphisms of modules -/
 
 /-- **An epimorphism of modules on a scheme is surjective on every stalk.** -/
-theorem stalk_map_surjective_of_epi {X : Scheme.{u}} {A B : X.Modules} (g : A ⟶ B) [Epi g]
+theorem stalk_map_surjective_of_epi {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (g : A ⟶ B) [Epi g]
     (x : X) :
     Function.Surjective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map g)) := by
@@ -101,7 +104,7 @@ theorem stalk_map_surjective_of_epi {X : Scheme.{u}} {A B : X.Modules} (g : A �
       (Functor.map_zero (SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x) _ _)).1 hU
 
 /-- **An isomorphism of modules on a scheme is bijective on every stalk.** -/
-theorem bijective_stalk_map_of_isIso {X : Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B) [IsIso φ]
+theorem bijective_stalk_map_of_isIso {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B) [IsIso φ]
     (x : X) :
     Function.Bijective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map φ)) :=
@@ -111,7 +114,7 @@ theorem bijective_stalk_map_of_isIso {X : Scheme.{u}} {A B : X.Modules} (φ : A 
     (AddCommGrpCat.epi_iff_surjective _).mp inferInstance⟩
 
 /-- **The stalk functor carries a zero composite to a zero composite.** -/
-theorem stalk_map_comp_eq_zero {X : Scheme.{u}} {A B C : X.Modules} (u : A ⟶ B) (v : B ⟶ C)
+theorem stalk_map_comp_eq_zero {X : AlgebraicGeometry.Scheme.{u}} {A B C : X.Modules} (u : A ⟶ B) (v : B ⟶ C)
     (huv : u ≫ v = 0) (x : X) :
     (SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map u ≫
       (SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map v = 0 :=
@@ -124,11 +127,11 @@ theorem stalk_map_comp_eq_zero {X : Scheme.{u}} {A B C : X.Modules} (u : A ⟶ B
 
 /-- **Where the stalk map of `φ` is injective, the kernel of `φ` has no support**: if the stalk
 map of `φ` is injective at every point outside `Z`, the support of `kernel φ` lies in `Z`. -/
-theorem supp_kernel_subset_of_injective_stalk {X : Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B)
+theorem supp_kernel_subset_of_injective_stalk {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B)
     (Z : Set X)
     (h : ∀ x ∉ Z, Function.Injective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map φ))) :
-    _root_.SheafOfModules.supp (kernel φ) ⊆ Z := by
+    SheafOfModules.supp (kernel φ) ⊆ Z := by
   intro x hx
   by_contra hxZ
   obtain ⟨a, ha⟩ := hx
@@ -139,11 +142,11 @@ theorem supp_kernel_subset_of_injective_stalk {X : Scheme.{u}} {A B : X.Modules}
 /-- **Where the stalk map of `φ` is surjective, the cokernel of `φ` has no support**: if the
 stalk map of `φ` is surjective at every point outside `Z`, the support of `cokernel φ` lies in
 `Z`. -/
-theorem supp_cokernel_subset_of_surjective_stalk {X : Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B)
+theorem supp_cokernel_subset_of_surjective_stalk {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B)
     (Z : Set X)
     (h : ∀ x ∉ Z, Function.Surjective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map φ))) :
-    _root_.SheafOfModules.supp (cokernel φ) ⊆ Z := by
+    SheafOfModules.supp (cokernel φ) ⊆ Z := by
   intro x hx
   by_contra hxZ
   obtain ⟨c, hc⟩ := hx
@@ -157,22 +160,22 @@ theorem supp_cokernel_subset_of_surjective_stalk {X : Scheme.{u}} {A B : X.Modul
 `𝒪_X ⟶ g_*𝒪_{X'}` outside a finite set of closed points**:
 `deg(ℰ) = ∑_{j < N} deg(ℰ|_{Zⱼ})`. -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] (N : ℕ)
     (Z : Set X) (hZfin : Z.Finite) (hZcl : ∀ x ∈ Z, IsClosed ({x} : Set X))
     (hbij : ∀ x ∉ Z, Function.Bijective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map
         (Scheme.Modules.pushforwardUnitSeriesMap i N))))
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m)) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) :=
   curveDegree_eq_sum_pushforwardUnitSeriesMap_of_supp_subset k f i hX E n N Z
     (topologicalKrullDim_le_zero_of_finite_of_forall_isClosed hZfin hZcl)
@@ -184,7 +187,7 @@ theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective
 
 /-- **At a one-member family whose unit is invertible the comparison map `𝒪_X ⟶ g_*𝒪_{X'}` is
 an isomorphism.** -/
-theorem isIso_pushforwardUnitSeriesMap_one {X : Scheme.{u}} {Zs : ℕ → Scheme.{u}}
+theorem isIso_pushforwardUnitSeriesMap_one {X : AlgebraicGeometry.Scheme.{u}} {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
     (i : ∀ j, Zs j ⟶ X)
     (h : IsIso (SheafOfModules.unitToPushforwardObjUnit (i 0).toRingCatSheafHom)) :
     IsIso (Scheme.Modules.pushforwardUnitSeriesMap i 1) := by
@@ -192,8 +195,8 @@ theorem isIso_pushforwardUnitSeriesMap_one {X : Scheme.{u}} {Zs : ℕ → Scheme
     Scheme.Modules.isZero_biprodSeries_zero _
   have hsndiso : IsIso (biprod.snd :
       Scheme.Modules.pushforwardUnitSeries i 0 ⊞
-        (Scheme.Modules.pushforward (i 0)).obj (SheafOfModules.unit (Zs 0).ringCatSheaf) ⟶
-      (Scheme.Modules.pushforward (i 0)).obj (SheafOfModules.unit (Zs 0).ringCatSheaf)) :=
+        (AlgebraicGeometry.Scheme.Modules.pushforward (i 0)).obj (SheafOfModules.unit (Zs 0).ringCatSheaf) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pushforward (i 0)).obj (SheafOfModules.unit (Zs 0).ringCatSheaf)) :=
     ⟨biprod.inr, by
       refine biprod.hom_ext' _ _ ?_ ?_
       · simp only [← Category.assoc, biprod.inl_snd, zero_comp, Category.comp_id]
@@ -202,14 +205,14 @@ theorem isIso_pushforwardUnitSeriesMap_one {X : Scheme.{u}} {Zs : ℕ → Scheme
   have hsnd := Scheme.Modules.pushforwardUnitSeriesMap_comp_biprod_snd i 0
   have hcomp : IsIso ((show (show X.Modules from SheafOfModules.unit X.ringCatSheaf) ⟶
       Scheme.Modules.pushforwardUnitSeries i 0 ⊞
-        (Scheme.Modules.pushforward (i 0)).obj (SheafOfModules.unit (Zs 0).ringCatSheaf) from
+        (AlgebraicGeometry.Scheme.Modules.pushforward (i 0)).obj (SheafOfModules.unit (Zs 0).ringCatSheaf) from
       Scheme.Modules.pushforwardUnitSeriesMap i 1) ≫ biprod.snd) := by
     rwa [hsnd]
   exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ biprod.snd hsndiso hcomp
 
 /-- **At the one-member family `fun _ => 𝟙 X` the comparison map is bijective on every
 stalk.** -/
-theorem bijective_stalk_pushforwardUnitSeriesMap_id (X : Scheme.{u}) (x : X) :
+theorem bijective_stalk_pushforwardUnitSeriesMap_id (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     Function.Bijective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map
         (Scheme.Modules.pushforwardUnitSeriesMap (fun _ : ℕ => 𝟙 X) 1))) :=
@@ -223,17 +226,17 @@ theorem bijective_stalk_pushforwardUnitSeriesMap_id (X : Scheme.{u}) (x : X) :
 field and of dimension at most one, the degree of `ℰ` is its degree on the single member of that
 family. -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_id
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m)) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range 1, @curveDegree k _ ((fun _ : ℕ => X) j)
         ((fun _ : ℕ => 𝟙 X) j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           ((fun _ : ℕ => 𝟙 X) j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback ((fun _ : ℕ => 𝟙 X) j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((fun _ : ℕ => 𝟙 X) j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback ((fun _ : ℕ => 𝟙 X) j) E n) :=
   curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective k f (fun _ : ℕ => 𝟙 X) hX E n 1
     ∅ Set.finite_empty (by simp)
@@ -242,3 +245,4 @@ theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_id
 end AlgebraicGeometry
 
 end
+end Stacks

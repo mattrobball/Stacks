@@ -44,15 +44,17 @@ conclusion read along a range factorization, not a further part of the tag.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Topological invariance of the étale site along a morphism whose range is a thickening.**
 Let `f : X ⟶ Y` be a monomorphism of algebraic spaces over `S` whose range is a thickening of
@@ -85,3 +87,4 @@ theorem isEquivalence_spacesBaseChange_of_isThickening_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

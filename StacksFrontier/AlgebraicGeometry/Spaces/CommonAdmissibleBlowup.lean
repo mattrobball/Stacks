@@ -77,15 +77,17 @@ yields Stacks 088Q with no hypotheses beyond the source's; that is
 `exists_pushout_isElementaryDistinguishedSquare`, while Stacks 0865, 0866 and 0868 are used inside
 Stacks 087E and 087F and are discharged there. -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 /-! ### Preimages over which a morphism is an isomorphism -/
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type*} [Category C] {E F G : C ⥤ Type u}
 
@@ -130,8 +132,9 @@ theorem exists_iso_preimage_of_isIso_fromPreimage (p : F ⟶ G) (W : Subfunctor 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Blowups away from the centre -/
 
@@ -153,7 +156,7 @@ theorem isIso_fromPreimage_of_isBlowupAlong {X X' : AlgebraicSpaces B S hS}
     (hUZ : Disjoint (subspacePointSet B S hS X.obj U.val) (subspacePointSet B S hS X.obj Z.val)) :
     IsIso (U.val.fromPreimage b.hom) := by
   have := isIso_fromPreimage_openComplement hb
-  exact Subfunctor.isIso_fromPreimage_of_le b.hom (le_openComplementOfClosedSubspace Z U hUZ)
+  exact CategoryTheory.Subfunctor.isIso_fromPreimage_of_le b.hom (le_openComplementOfClosedSubspace Z U hUZ)
 
 /-- **A blowup followed by an isomorphism of the base is a blowup.**  If `f : X' ⟶ X` is the
 blowup of `X` in `Z` and `φ : X ≅ A`, then `f ≫ φ` is the blowup of `A` in `φ(Z)`, the inverse
@@ -179,7 +182,7 @@ This is `AlgebraicGeometry.Space.exists_isAdmissibleBlowup_isPullback'` applied 
 `st`, an open subspace of `A` isomorphic to `T`, the blowup being transported along that
 isomorphism. -/
 theorem exists_isAdmissibleBlowup_isPullback_of_isOpenImmersion
-    (hZ : B.Contains (⊤_ Scheme.{u})) {A T T' : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {A T T' : AlgebraicSpaces B S hS}
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (U : OpenSubspaces B S hS A.obj) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     (st : T ⟶ A) (hst : IsOpenImmersion B S hS st.hom) (hTqc : IsQuasiCompactSpace B S hS T.obj)
@@ -194,7 +197,7 @@ theorem exists_isAdmissibleBlowup_isPullback_of_isOpenImmersion
     ⟨Subfunctor.range st.hom, isOpenSubspace_range_of_open B S hS st.hom T.property hst⟩
   let φ : T ≅ openSubspace B S hS A V :=
     ObjectProperty.isoMk _ (asIso (Subfunctor.toRange st.hom))
-  have hφ : φ.inv.hom ≫ st.hom = V.val.ι := Subfunctor.inv_toRange_comp_of_mono st.hom
+  have hφ : φ.inv.hom ≫ st.hom = V.val.ι := CategoryTheory.Subfunctor.inv_toRange_comp_of_mono st.hom
   have hφ' : φ.hom ≫ openSubspaceι B S hS A V = st :=
     ObjectProperty.hom_ext _ (Subfunctor.toRange_ι st.hom)
   have hVqc : IsQuasiCompactSpace B S hS V.val.toFunctor :=
@@ -236,10 +239,10 @@ theorem isClosedImmersion_lift_of_isProper {T X₁ X₂ Y Q : (BigFppfOver B S h
     (hX₂ : IsAlgebraicSpace B S hS X₂) (hY : IsAlgebraicSpace B S hS Y)
     (hQ : IsAlgebraicSpace B S hS Q) {e₁ : T ⟶ X₁} {e₂ : T ⟶ X₂} {a₁ : X₁ ⟶ Y} {a₂ : X₂ ⟶ Y}
     (w : e₁ ≫ a₁ = e₂ ≫ a₂) (he₁ : IsOpenImmersion B S hS e₁)
-    (ha₂ : IsSeparated B S hS a₂) (q : pullback a₁ a₂ ⟶ Q) (hq : IsSeparated B S hS q)
+    (ha₂ : IsSeparated B S hS a₂) (q : Limits.pullback a₁ a₂ ⟶ Q) (hq : IsSeparated B S hS q)
     (hp : IsProper B S hS (pullback.lift e₁ e₂ w ≫ q)) :
     IsClosedImmersion B S hS (pullback.lift e₁ e₂ w) := by
-  have hP : IsAlgebraicSpace B S hS (pullback a₁ a₂) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback a₁ a₂) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS a₁ a₂ hX₁ hX₂ hY
   have hcp : IsProper B S hS (pullback.lift e₁ e₂ w) :=
     isProper_of_comp_of_isSeparated B S hS hT hP hQ _ q hp hq
@@ -249,7 +252,7 @@ theorem isClosedImmersion_lift_of_isProper {T X₁ X₂ Y Q : (BigFppfOver B S h
     isClosedImmersion_of_isSeparated_of_section B S hS (pullback.fst (e₁ ≫ a₁) a₂)
       (isSeparated_pullbackFst B S hS (e₁ ≫ a₁) ha₂) _ (pullback.lift_fst _ _ _)
   -- The base change of `e₁`.
-  let m : pullback (e₁ ≫ a₁) a₂ ⟶ pullback a₁ a₂ :=
+  let m : Limits.pullback (e₁ ≫ a₁) a₂ ⟶ Limits.pullback a₁ a₂ :=
     pullback.lift (pullback.fst (e₁ ≫ a₁) a₂ ≫ e₁) (pullback.snd (e₁ ≫ a₁) a₂)
       (by rw [Category.assoc, pullback.condition])
   have hm₁ : m ≫ pullback.fst a₁ a₂ = pullback.fst (e₁ ≫ a₁) a₂ ≫ e₁ := pullback.lift_fst _ _ _
@@ -262,7 +265,7 @@ theorem isClosedImmersion_lift_of_isProper {T X₁ X₂ Y Q : (BigFppfOver B S h
   have hmo : IsOpenImmersion B S hS m :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback hmpb.flip he₁
   have heq : pullback.lift e₁ e₂ w = pullback.lift (𝟙 T) e₂ hΓw ≫ m := by
     refine pullback.hom_ext ?_ ?_
@@ -275,9 +278,9 @@ theorem isClosedImmersion_lift_of_isProper {T X₁ X₂ Y Q : (BigFppfOver B S h
   -- A proper immersion has closed image.
   refine (isClosedImmersion_iff_isClosed_range_pointsMap B S hS hP _ himm).2 ?_
   have hcl := isClosedMap_pointsMap_of_pullback_fst_id B S hS (pullback.lift e₁ e₂ w)
-    (hcp.2.2 (pullback a₁ a₂) hP (𝟙 _))
+    (hcp.2.2 (Limits.pullback a₁ a₂) hP (𝟙 _))
   let := pointTopology B S hS T
-  let := pointTopology B S hS (pullback a₁ a₂)
+  let := pointTopology B S hS (Limits.pullback a₁ a₂)
   simpa using hcl Set.univ isClosed_univ
 
 /-! ### One side of the construction: Stacks 087F and 0864 -/
@@ -293,7 +296,7 @@ The hypotheses `h07VR` and `h0873` are the statements of Stacks 07VR and 0873,
 as in `AlgebraicGeometry.Space.exists_isBlowupAlong_isOpenImmersion_strictTransformSpaceToBlowUp`;
 Stacks 0864 is `AlgebraicGeometry.Space.isBlowupAlong_strictTransform`. -/
 theorem exists_isBlowupAlong_isOpenImmersion_isBlowupAlong_preimage
-    (hZ : B.Contains (⊤_ Scheme.{u})) {A X : AlgebraicSpaces B S hS} (p : X ⟶ A)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {A X : AlgebraicSpaces B S hS} (p : X ⟶ A)
     (U : OpenSubspaces B S hS A.obj)
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -347,7 +350,7 @@ open immersion, and `X` is separated and of finite type over `Y`.  Moreover the 
 
 See the module documentation for the proof. -/
 theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
-    (hZ : B.Contains (⊤_ Scheme.{u})) {Y U X₁ X₂ : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {Y U X₁ X₂ : AlgebraicSpaces B S hS}
     (f₁ : X₁ ⟶ Y) (f₂ : X₂ ⟶ Y) (j₁ : U ⟶ X₁) (j₂ : U ⟶ X₂)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hj₁ : IsOpenImmersion B S hS j₁.hom) (hj₂ : IsOpenImmersion B S hS j₂.hom)
@@ -410,9 +413,9 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
     isQuasiCompactSpace_of_iso B S hS (asIso (Subfunctor.toRange j₂.hom)) hUqc
   -- The scheme-theoretic image `X₁₂` of `U` in `X₁ ×_Y X₂`.
   have hjh : j₁.hom ≫ f₁.hom = j₂.hom ≫ f₂.hom := congrArg (fun k => k.hom) hj
-  have hP : IsAlgebraicSpace B S hS (pullback f₁.hom f₂.hom) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f₁.hom f₂.hom) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS _ _ X₁.property X₂.property Y.property
-  set s : U.obj ⟶ pullback f₁.hom f₂.hom := pullback.lift j₁.hom j₂.hom hjh with hsdef
+  set s : U.obj ⟶ Limits.pullback f₁.hom f₂.hom := pullback.lift j₁.hom j₂.hom hjh with hsdef
   set Zs := schemeTheoreticImageSubfunctor B S hS s with hZsdef
   have hZs : IsClosedSubspace B S hS Zs :=
     isClosedSubspace_schemeTheoreticImageSubfunctor B S hS s hP
@@ -465,7 +468,7 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
       (pullback.fst f₁.hom f₂.hom) hfst_sep U₁.val U₁.property
       (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X₁.property hX₁qs hU₁qc U₁.val.ι)
       (inv (Subfunctor.toRange j₁.hom) ≫ s)
-      (by rw [Category.assoc, hsdef, pullback.lift_fst, Subfunctor.inv_toRange_comp_of_mono])
+      (by rw [Category.assoc, hsdef, pullback.lift_fst, CategoryTheory.Subfunctor.inv_toRange_comp_of_mono])
     rwa [hrange] at h
   have hiso₂ : IsIso (pullback.snd p₂.hom U₂.val.ι) := by
     have h := isIso_pullback_snd_schemeTheoreticImageSubfunctor_comp_of_section B S hS hP
@@ -473,7 +476,7 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
       (pullback.snd f₁.hom f₂.hom) hsnd_sep U₂.val U₂.property
       (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X₂.property hX₂qs hU₂qc U₂.val.ι)
       (inv (Subfunctor.toRange j₂.hom) ≫ s)
-      (by rw [Category.assoc, hsdef, pullback.lift_snd, Subfunctor.inv_toRange_comp_of_mono])
+      (by rw [Category.assoc, hsdef, pullback.lift_snd, CategoryTheory.Subfunctor.inv_toRange_comp_of_mono])
     rwa [hrange] at h
   -- The open `U ⊆ X₁₂` is the inverse image of `U` under either projection.
   have hO : ∀ {X : AlgebraicSpaces B S hS} (p : X₁₂ ⟶ X) (j : U ⟶ X) [Mono j.hom]
@@ -482,9 +485,9 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
         (Subfunctor.range j.hom).preimage p.hom = Subfunctor.range sU.hom := by
     intro X p j _ _ hiso hsj
     have : IsIso ((Subfunctor.range j.hom).fromPreimage p.hom) :=
-      Subfunctor.isIso_fromPreimage_of_isIso_of_isPullback _ p.hom
+      CategoryTheory.Subfunctor.isIso_fromPreimage_of_isIso_of_isPullback _ p.hom
         (IsPullback.of_hasPullback p.hom (Subfunctor.range j.hom).ι).flip
-    obtain ⟨ψ, hψ⟩ := Subfunctor.exists_iso_preimage_of_isIso_fromPreimage p.hom
+    obtain ⟨ψ, hψ⟩ := CategoryTheory.Subfunctor.exists_iso_preimage_of_isIso_fromPreimage p.hom
       (Subfunctor.range j.hom) sU.hom (Subfunctor.toRange j.hom)
       (by rw [Subfunctor.toRange_ι]; exact congrArg (fun k => k.hom) hsj)
     rw [← hψ, Subfunctor.range_comp,
@@ -624,7 +627,7 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
     intro X X' b j v _ hU hb hvb
     obtain ⟨Kb, -, hKbU, hKb⟩ := hb
     have := isIso_fromPreimage_of_isBlowupAlong hKb ⟨Subfunctor.range j.hom, hU⟩ hKbU
-    exact Subfunctor.exists_iso_preimage_of_isIso_fromPreimage b.hom _ v.hom
+    exact CategoryTheory.Subfunctor.exists_iso_preimage_of_isIso_fromPreimage b.hom _ v.hom
       (Subfunctor.toRange j.hom)
       (by rw [Subfunctor.toRange_ι]; exact congrArg (fun k => k.hom) hvb)
   obtain ⟨ψ₁, hψ₁⟩ := hU' (g₁ ≫ a₁) j₁ u₁ U₁.property hB₁ hu₁
@@ -672,7 +675,7 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
     simp only [hq₁def, hq₂def, Category.assoc, reassoc_of% he₁B, reassoc_of% he₂B, hpw]
   have hwh : e₁.hom ≫ q₁.hom = e₂.hom ≫ q₂.hom := congrArg (fun k => k.hom) hw
   -- `X₁₂' ⟶ X₁' ×_Y X₂'` is a proper immersion, hence a closed immersion (Stacks 04NX).
-  let qm : pullback q₁.hom q₂.hom ⟶ pullback f₁.hom f₂.hom :=
+  let qm : Limits.pullback q₁.hom q₂.hom ⟶ Limits.pullback f₁.hom f₂.hom :=
     pullback.map q₁.hom q₂.hom f₁.hom f₂.hom (g₁ ≫ a₁).hom (g₂ ≫ a₂).hom (𝟙 Y.obj)
       (Category.comp_id _) (Category.comp_id _)
   have hqm₁ : qm ≫ pullback.fst f₁.hom f₂.hom = pullback.fst q₁.hom q₂.hom ≫ (g₁ ≫ a₁).hom :=
@@ -733,3 +736,4 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -25,30 +25,32 @@ formal objects is transported along that equivalence.
 * [Stacks Project, Tag 07X8](https://stacks.math.columbia.edu/tag/07X8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u w v
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Every formal object of an algebraic stack is effective** (the essential surjectivity half
 of Stacks 07X8), for an algebraic stack whose total category has hom types in any universe `v`:
 the formal object is transported to the small model of the stack, where it is effective by
 `Deformation.Artin.FormalObject.isEffective_of_isAlgebraicStack`, and back. -/
 theorem FormalObject.isEffective_of_isAlgebraicStack_largeHoms
-    (𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS))
-    (h : Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) (ξ : FormalObject B S hS 𝒳.p) :
+    (𝒳 : BasedCategory.{v, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (h : AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) (ξ : FormalObject B S hS 𝒳.p) :
     FormalObject.IsEffective B S hS 𝒳.p h.1 ξ := by
-  let 𝒴 := Stack.AlgebraicStacks.smallModel B S hS 𝒳 h
+  let 𝒴 := AlgebraicGeometry.Stack.AlgebraicStacks.smallModel B S hS 𝒳 h
   let E : StacksRepresentableCFG.EquivalenceOver 𝒳.p 𝒴.val.val.p :=
-    Stack.AlgebraicStacks.smallModelEquivalenceOver B S hS 𝒳 h
+    AlgebraicGeometry.Stack.AlgebraicStacks.smallModelEquivalenceOver B S hS 𝒳 h
   have h𝒴 := (FormalObject.isEffective_of_isAlgebraicStack 𝒴 (ξ.mapOver E.hom)).1
   exact isEffective_of_isEffective_mapOver h.1 𝒴.val.property E ξ h𝒴
 
 end Deformation.Artin
 
 end
+end Stacks

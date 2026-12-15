@@ -37,7 +37,7 @@ from any identification `ω_X^•|_V ≅ (V → Y)^! ω_Y^•`; at the chart nor
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -53,14 +53,14 @@ open Stacks.Duality.TwistedInverseImageDuality (Std comparison plusCoh plusCoh_l
 /-- `H⁰` at the standard model commutes with restriction along an open immersion. -/
 def homologyPullIsoOfOpenImmersion {X U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] (K : Std X) :
     (@DerivedCategory.homologyFunctor U.Modules _ _
-      (PerfectApproximation.standardModel U) 0).obj ((pull j).obj K) ≅
+      (AlgebraicGeometry.PerfectApproximation.standardModel U) 0).obj ((pull j).obj K) ≅
       ((@DerivedCategory.homologyFunctor X.Modules _ _
-        (PerfectApproximation.standardModel X) 0).obj K).restrict j :=
-  letI := PerfectApproximation.standardModel X
-  letI := PerfectApproximation.standardModel U
+        (AlgebraicGeometry.PerfectApproximation.standardModel X) 0).obj K).restrict j :=
+  letI := AlgebraicGeometry.PerfectApproximation.standardModel X
+  letI := AlgebraicGeometry.PerfectApproximation.standardModel U
   (DerivedCategory.homologyFunctor U.Modules 0).mapIso
-      ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).app K).symm ≪≫
-    ((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso 0).app K
+      ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).app K).symm ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor j) 0)).app K
 
 /-- `homologyPullIso` is the case of an open subscheme. -/
 theorem homologyPullIso_eq {X : Scheme.{u}} (V : X.Opens) (K : Std X) :
@@ -68,7 +68,7 @@ theorem homologyPullIso_eq {X : Scheme.{u}} (V : X.Opens) (K : Std X) :
 
 section RestrictGeneric
 
-variable {S₀ : Scheme.{u}} [IsNoetherian S₀] {A' A B : FTS S₀} (h : A' ⟶ A) [IsOpenImmersion h.left]
+variable {S₀ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S₀] {A' A B : AlgebraicGeometry.FTS S₀} (h : A' ⟶ A) [IsOpenImmersion h.left]
   {g : A ⟶ B}
 
 /-- A factorization `g = π ∘ i` restricted along an open immersion `h`:
@@ -83,7 +83,7 @@ def _root_.Stacks.Duality.OpenFiniteFactorization.precompOpen (F : OpenFiniteFac
 namespace NormalizedOnOpens
 
 open UpperShriekDuality TwistedInverseImageDuality
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
 
@@ -97,7 +97,7 @@ theorem ofIso_trans_chase {𝒞 : Type*} [Category 𝒞] {a b c d d' d'' e₁ e�
 
 /-- `g^! ≅ g_new^!` along an isomorphism of the complexes upstairs. -/
 theorem upperShriekStdIsoFNewShriekOfIso_trans_hom_app (g₀ : A' ⟶ B)
-    (j : CompactificationOf (Over.mk g₀.left)) {K : Std B.left} (hK : IsDualizing K)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g₀.left)) {K : Std B.left} (hK : IsDualizing K)
     {ω₁ ω₂ : Std A'.left} (e : upperShriekDualizing g₀ j hK ≅ ω₁) (τ : ω₁ ≅ ω₂)
     (M : (plusCoh B.left).FullSubcategory) :
     (upperShriekStdIsoFNewShriekOfIso g₀ j hK (e ≪≫ τ)).hom.app M =
@@ -135,24 +135,24 @@ theorem mapIso_symm_trans_of_hom_eq {𝒞 𝒟 : Type*} [Category 𝒞] [Categor
 
 /-- **Changing the complex upstairs** in `H⁰(g_new^! 𝒪_Y) ≅ H⁰(g^! 𝒪_Y)`. -/
 theorem upperShriekStructureSheafZerothIsoOfIso_trans_dualizing (g₀ : A' ⟶ B)
-    (j : CompactificationOf (Over.mk g₀.left)) {K : Std B.left} (hK : IsDualizing K)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g₀.left)) {K : Std B.left} (hK : IsDualizing K)
     {ω₁ ω₂ : Std A'.left} (e : upperShriekDualizing g₀ j hK ≅ ω₁) (τ : ω₁ ≅ ω₂) :
     upperShriekStructureSheafZerothIsoOfIso g₀ j hK (e ≪≫ τ) =
       (@DerivedCategory.homologyFunctor A'.left.Modules _ _
-        (PerfectApproximation.standardModel A'.left) 0).mapIso
+        (AlgebraicGeometry.PerfectApproximation.standardModel A'.left) 0).mapIso
         ((Functor.isoWhiskerLeft (dualInto K).rightOp (Functor.isoWhiskerLeft (pull g₀.left).op
           (dualIntoMapIso τ))).app (structureStd B.left)).symm ≪≫
       upperShriekStructureSheafZerothIsoOfIso g₀ j hK e := by
   unfold upperShriekStructureSheafZerothIsoOfIso
   exact mapIso_symm_trans_of_hom_eq (@DerivedCategory.homologyFunctor A'.left.Modules _ _
-      (PerfectApproximation.standardModel A'.left) 0)
+      (AlgebraicGeometry.PerfectApproximation.standardModel A'.left) 0)
     ((upperShriekStdIsoFNewShriekOfIso g₀ j hK (e ≪≫ τ)).app
       ⟨structureStd B.left, plusCoh_structureStd B.left⟩)
     ((upperShriekStdIsoFNewShriekOfIso g₀ j hK e).app
       ⟨structureStd B.left, plusCoh_structureStd B.left⟩)
     ((Functor.isoWhiskerLeft (dualInto K).rightOp (Functor.isoWhiskerLeft (pull g₀.left).op
           (dualIntoMapIso τ))).app (structureStd B.left))
-    (PerfectApproximation.homologyStandardIso _ 0).symm
+    (AlgebraicGeometry.PerfectApproximation.homologyStandardIso _ 0).symm
     (upperShriekStdIsoFNewShriekOfIso_trans_hom_app g₀ j hK e τ
       ⟨structureStd B.left, plusCoh_structureStd B.left⟩)
 
@@ -164,7 +164,7 @@ namespace NormalizedOnOpens
 
 section Generic
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -187,7 +187,7 @@ def normalizationStdIso (e : 𝒦X.complex ≅ (UpperShriek.shriekOf c f hf).obj
 
 end Generic
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}

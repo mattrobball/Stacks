@@ -50,6 +50,7 @@ is `A`-linear, and a submodule of a finite module over a Noetherian ring is fini
 * [Stacks Project, Tag 08HP](https://stacks.math.columbia.edu/tag/08HP)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -63,11 +64,12 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
@@ -77,25 +79,26 @@ If `α : P ⟶ K` induces isomorphisms on `H^i` for `i > m` and an epimorphism o
 theorem precomp_injective_of_approximatesFrom {P K M : DerivedCategory C} (α : P ⟶ K) (m : ℤ)
     (hα : ApproximatesFrom α m) (hM : M.IsGE m) :
     Function.Injective (fun g : K ⟶ M => α ≫ g) := by
-  obtain ⟨Cn, β, γ, hT⟩ := distinguished_cocone_triangle α
+  obtain ⟨Cn, β, γ, hT⟩ := Pretriangulated.distinguished_cocone_triangle α
   have hC : Cn.IsLE (m - 1) := by
-    rw [isLE_iff]
+    rw [_root_.DerivedCategory.isLE_iff]
     intro i hi
     exact (approximatesFrom_iff_isZero_homology_obj₃ (Triangle.mk α β γ) hT m).1 hα i (by omega)
   have h0 : ∀ g : K ⟶ M, α ≫ g = 0 → g = 0 := by
     intro g hg
     obtain ⟨h, rfl⟩ := Triangle.yoneda_exact₂ _ hT g hg
     have := hM
-    have : TStructure.t.IsLE (Triangle.mk α β γ).obj₃ (m - 1) := hC
-    rw [TStructure.t.zero h (m - 1) m (by omega), comp_zero]
+    have : _root_.DerivedCategory.TStructure.t.IsLE (Triangle.mk α β γ).obj₃ (m - 1) := hC
+    rw [_root_.DerivedCategory.TStructure.t.zero h (m - 1) m (by omega), comp_zero]
   intro g₁ g₂ h
   exact sub_eq_zero.1 (h0 _ (by simpa only [Preadditive.comp_sub] using sub_eq_zero.2 h))
 
 end DerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -119,7 +122,7 @@ theorem isQuasiCompact_ι_openSubspace_of_eq_empty (F : (BigFppfOver B S hS)ᵒ�
       have hx : pointsMap B S hS G.val.toFunctor G.val.ι x ∈ (∅ : Set (points B S hS F)) :=
         h ▸ ⟨x, rfl⟩
       exact hx⟩
-  have : IsEmpty (points B S hS (pullback g G.val.ι)) :=
+  have : IsEmpty (points B S hS (Limits.pullback g G.val.ι)) :=
     ⟨fun y => hempty.false (pointsMap B S hS _ (pullback.snd g G.val.ι) y)⟩
   infer_instance
 
@@ -131,43 +134,43 @@ attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSit
 
 attribute [local instance] modulesLinear
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- **`Hom(P, L[n])` through the model.**  If `N` represents `RSheafHom(P, L)` on the
 equi-universe model, then finiteness of `Hom(𝒪_X, N[n])` gives finiteness of `Hom(P, L[n])`. -/
 private theorem moduleFinite_hom_shift_of_modelDerivedSheafHom [IsNoetherianRing A]
-    (P L N : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX))
-    (eN : (modelDerived B (Spec (.of A)) hA X hX).obj N ≅
+    (P L N : DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX))
+    (eN : (modelDerived B (AlgebraicGeometry.Spec (.of A)) hA X hX).obj N ≅
       ((RingedSite.derivedSheafHomBifunctor
-        (smallEtaleModelRingedSite B (Spec (.of A)) hA X hX)).obj
-          (op ((modelDerived B (Spec (.of A)) hA X hX).obj P))).obj
-            ((modelDerived B (Spec (.of A)) hA X hX).obj L))
+        (smallEtaleModelRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX)).obj
+          (op ((modelDerived B (AlgebraicGeometry.Spec (.of A)) hA X hX).obj P))).obj
+            ((modelDerived B (AlgebraicGeometry.Spec (.of A)) hA X hX).obj L))
     (n : ℤ)
     (hN : Module.Finite A
-      ((DerivedCategory.singleFunctor (Modules.{u, u} B (Spec (.of A)) hA X hX) 0).obj
+      ((DerivedCategory.singleFunctor (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) ⟶ N⟦n⟧)) :
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)) ⟶ N⟦n⟧)) :
     Module.Finite A (P ⟶ L⟦n⟧) := by
-  let Ym := smallEtaleModelRingedSite B (Spec (.of A)) hA X hX
-  let e := modulesEquivModelModules B (Spec (.of A)) hA X hX
-  let eD := modelDerived B (Spec (.of A)) hA X hX
-  let ψ := (modelGlobalSectionRingHom B (Spec (.of A)) hA X hX).comp (baseRingHom A B hA X hX)
+  let Ym := smallEtaleModelRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  let e := modulesEquivModelModules B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  let eD := modelDerived B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  let ψ := (modelGlobalSectionRingHom B (AlgebraicGeometry.Spec (.of A)) hA X hX).comp (baseRingHom A B hA X hX)
   let : Linear A (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Ym.O)) :=
     Stacks.SheafOfModules.linearOver _ ψ
   have : e.functor.Linear A :=
-    modulesEquivModelModules_functor_linear B (Spec (.of A)) hA X hX (baseRingHom A B hA X hX)
+    modulesEquivModelModules_functor_linear B (AlgebraicGeometry.Spec (.of A)) hA X hX (baseRingHom A B hA X hX)
   have : eD.IsEquivalence := Stacks.Injectives.mapDerivedCategory_isEquivalence e.functor
-  let OX := (DerivedCategory.singleFunctor (Modules.{u, u} B (Spec (.of A)) hA X hX) 0).obj
+  let OX := (DerivedCategory.singleFunctor (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) 0).obj
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))
   have h₇ : Module.Finite A (eD.obj OX ⟶ eD.obj (N⟦n⟧)) :=
     Module.Finite.of_surjective (eD.mapLinearMap A) eD.map_surjective
   let iO : RingedSite.derivedStructureSheaf Ym ≅ eD.obj OX :=
     eqToIso (RingedSite.derivedStructureSheaf_eq_singleFunctor_obj Ym) ≪≫
       (DerivedCategory.singleFunctor _ 0).mapIso
-        (modulesEquivModelModulesUnitIso B (Spec (.of A)) hA X hX).symm ≪≫
+        (modulesEquivModelModulesUnitIso B (AlgebraicGeometry.Spec (.of A)) hA X hX).symm ≪≫
       ((e.functor.mapDerivedCategorySingleFunctor 0).app _).symm
   let iR : ((RingedSite.derivedSheafHomBifunctor Ym).obj (op (eD.obj P))).obj
       ((eD.obj L)⟦n⟧) ≅ eD.obj (N⟦n⟧) :=
@@ -184,17 +187,17 @@ private theorem moduleFinite_hom_shift_of_modelDerivedSheafHom [IsNoetherianRing
 /-- **Maps from a bounded above perfect complex are finite.**  For `P` perfect and bounded above
 and `L ∈ D⁺_Coh(𝒪_X)`, the `A`-module `Hom(P, L[n])` is finite. -/
 private theorem moduleFinite_hom_shift_of_isPerfect [IsNoetherianRing A]
-    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f)
-    (P L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX))
-    (hP : (smallEtaleRingedSite B (Spec (.of A)) hA X hX).IsPerfect P) (c : ℤ) (hPc : P.IsLE c)
-    (hL : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L)
+    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (P L : DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX))
+    (hP : (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).IsPerfect P) (c : ℤ) (hPc : P.IsLE c)
+    (hL : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) L)
     (n : ℤ) : Module.Finite A (P ⟶ L⟦n⟧) := by
   obtain ⟨l, hl⟩ := hL.1
-  let Ym := smallEtaleModelRingedSite B (Spec (.of A)) hA X hX
-  let e := modulesEquivModelModules B (Spec (.of A)) hA X hX
-  let eD := modelDerived B (Spec (.of A)) hA X hX
+  let Ym := smallEtaleModelRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  let e := modulesEquivModelModules B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  let eD := modelDerived B (AlgebraicGeometry.Spec (.of A)) hA X hX
   have : eD.IsEquivalence := Stacks.Injectives.mapDerivedCategory_isEquivalence e.functor
-  have hH : ∀ (i : ℤ) (M : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
+  have hH : ∀ (i : ℤ) (M : DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX)),
       (DerivedCategory.homologyFunctor _ i).obj (eD.obj M) ≅
         e.functor.obj ((DerivedCategory.homologyFunctor _ i).obj M) := fun i M =>
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso e.functor i).app M
@@ -211,14 +214,14 @@ private theorem moduleFinite_hom_shift_of_isPerfect [IsNoetherianRing A]
   let N := eD.objPreimage Z
   let eN : eD.obj N ≅ Z := eD.objObjPreimageIso Z
   have hN : DerivedCategoryB.derivedCategoryBPlus
-      (isCoherent.{u, u} B (Spec (.of A)) hA X hX) N := by
+      (isCoherent.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) N := by
     refine ⟨⟨l - c, fun i hi => ?_⟩, fun i => ?_⟩
     · have hz : IsZero (e.functor.obj ((DerivedCategory.homologyFunctor _ i).obj N)) :=
         (((DerivedCategory.isGE_iff Z _).1 hZ) i hi).of_iso
           ((hH i N).symm ≪≫ (DerivedCategory.homologyFunctor _ i).mapIso eN)
       exact (e.inverse.map_isZero hz).of_iso (e.unitIso.app _)
-    · exact (isCoherent_iff_isCoherentOnSite B (Spec (.of A)) hA X hX _).2
-        (isCoherentOnSite_homology_of_modelDerivedSheafHom B (Spec (.of A)) hA X hX P hP L
+    · exact (isCoherent_iff_isCoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA X hX _).2
+        (isCoherentOnSite_homology_of_modelDerivedSheafHom B (AlgebraicGeometry.Spec (.of A)) hA X hX P hP L
           (fun j => (hL.2 j).toIsCoherentOnSite) N eN i)
   exact moduleFinite_hom_shift_of_modelDerivedSheafHom A B hA X hX P L N eN n
     (moduleFinite_hom_unit_of_derivedCategoryBPlus f hf N hN n)
@@ -228,26 +231,26 @@ private theorem moduleFinite_hom_shift_of_isPerfect [IsNoetherianRing A]
 is a finite `A`-module for every `n ∈ ℤ`. -/
 @[stacks 0D0T]
 theorem moduleFinite_hom_shift_of_isProper [IsNoetherianRing A]
-    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f)
-    (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX))
-    (hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K)
-    (hL : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L)
+    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (K L : DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX))
+    (hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) K)
+    (hL : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) L)
     (n : ℤ) : Module.Finite A (K ⟶ L⟦n⟧) := by
-  have : IsLocallyNoetherian
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA)) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (.of A)))
-  have hXN : IsNoetherian B (Spec (.of A)) hA B.contains_terminal X :=
-    isNoetherian_of_isProper_toAffine B (Spec (.of A)) hA (baseObject A B hA)
-      (inferInstanceAs (IsAffine (Spec (.of A)))) (X := ⟨X, hX⟩) (ObjectProperty.homMk f) hf
+  have : AlgebraicGeometry.IsLocallyNoetherian
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA)) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)))
+  have hXN : IsNoetherian B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X :=
+    isNoetherian_of_isProper_toAffine B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))) (X := ⟨X, hX⟩) (ObjectProperty.homMk f) hf
   obtain ⟨b, hb⟩ := hK.1
   obtain ⟨l, hl⟩ := hL.1
   obtain ⟨Kc, hKc, ⟨eK⟩⟩ := isPseudoCoherent_of_isCoherent_homology_of_isNoetherian B
-    (Spec (.of A)) hA ⟨X, hX⟩ B.contains_terminal hXN K hK.2 ⟨b, hb⟩
-  obtain ⟨r, hr⟩ := approximationByPerfectComplexes_of_qcqs B (Spec (.of A)) hA
+    (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ B.contains_terminal hXN K hK.2 ⟨b, hb⟩
+  obtain ⟨r, hr⟩ := approximationByPerfectComplexes_of_qcqs B (AlgebraicGeometry.Spec (.of A)) hA
     B.contains_terminal X hX hXN.1 hXN.2.1 Set.univ isClosed_univ
-    (isQuasiCompact_ι_openSubspace_of_eq_empty B (Spec (.of A)) hA X hX _ Set.compl_univ)
+    (isQuasiCompact_ι_openSubspace_of_eq_empty B (AlgebraicGeometry.Spec (.of A)) hA X hX _ Set.compl_univ)
   let m := l - n
-  let E : QuasicoherentDerivedCategory.{u, u} B (Spec (.of A)) hA X hX :=
+  let E : QuasicoherentDerivedCategory.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX :=
     ⟨K, fun i => (hK.2 i).toIsQuasicoherentOnSite⟩
   obtain ⟨P, hPperf, -, α, hiso, hepi⟩ := hr E m ⟨Kc, hKc (m - r), ⟨eK⟩⟩
     (fun _ _ => Set.subset_univ _)
@@ -258,7 +261,7 @@ theorem moduleFinite_hom_shift_of_isProper [IsNoetherianRing A]
     intro i hi
     have := hiso i (by omega)
     exact (hb i (by omega)).of_iso
-      (asIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B (Spec (.of A)) hA X hX) i).map α))
+      (asIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) i).map α))
   have := moduleFinite_hom_shift_of_isPerfect A B hA X hX f hf P L hPperf _ hPle hL n
   exact Module.Finite.of_injective (Linear.leftComp A (L⟦n⟧) α)
     (DerivedCategory.precomp_injective_of_approximatesFrom α m ⟨hiso, hepi⟩ inferInstance)
@@ -268,3 +271,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,7 +41,7 @@ gives `r₂ ≤ ht 𝔭` and `r₁ ≤ dim C/𝔭`, and `ht 𝔭 + dim C/𝔭 �
 
 namespace Stacks.Abhyankar
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 

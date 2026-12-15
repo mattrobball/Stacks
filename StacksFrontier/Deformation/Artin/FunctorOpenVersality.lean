@@ -35,22 +35,24 @@ scheme need not be locally Noetherian), and which the condition itself never use
 * [Stacks Project, Tag 0GE6](https://stacks.math.columbia.edu/tag/0GE6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Artin's axiom `[5]`**, openness of versality, for a set-valued functor `F` on the locally
 Noetherian site of `S`: for every scheme `U` locally of finite type over `S`, every element
 `x ∈ F(U)` and every finite type point `u₀ ∈ U` at which `x` is versal, there is an open
 neighbourhood `V ⊆ U` of `u₀` such that `x` is versal at every finite type point of `V`. -/
 def HasOpenVersality (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type w) : Prop :=
-  ∀ (U : Over S), LocallyOfFiniteType U.hom →
+  ∀ (U : Over S), AlgebraicGeometry.LocallyOfFiniteType U.hom →
     ∀ (x : F.Elementsᵒᵖ) (hx : (elementsToOver B S hS F).obj x = U) (u₀ : U.left),
       IsFiniteTypePoint u₀ →
       Deformation.Artin.IsVersalAt U (elementsToOver B S hS F) u₀ x hx →
@@ -62,3 +64,4 @@ def HasOpenVersality (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type w) : Pro
 end AlgebraicGeometry.LocallyNoetherianOver
 
 end
+end Stacks

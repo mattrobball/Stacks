@@ -123,7 +123,7 @@ packaging of complete data into `SheafOfModules.IsFinitePresentation`. The condi
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 open Stacks.Sheaves.LocalGeneration
@@ -256,30 +256,30 @@ section ScalarKernel
 variable {i : RingedToposHom X Y}
 
 /-- A section of `O'` killed by the structure map is killed after restriction. -/
-theorem structureRingMap_map_eq_zero {U V : Y.Cᵒᵖ} (f : U ⟶ V)
+theorem _root_.Stacks.Deformation.ToposThickening.structureRingMap_map_eq_zero {U V : Y.Cᵒᵖ} (f : U ⟶ V)
     {a : (ringSheaf Y.O).obj.obj U}
-    (ha : (structureRingMap i).hom.app U a = 0) :
-    (structureRingMap i).hom.app V ((ringSheaf Y.O).obj.map f a) = 0 := by
-  rw [NatTrans.naturality_apply (structureRingMap i).hom f a, ha, map_zero]
+    (ha : (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app U a = 0) :
+    (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app V ((ringSheaf Y.O).obj.map f a) = 0 := by
+  rw [NatTrans.naturality_apply (Stacks.Deformation.ToposThickening.structureRingMap i).hom f a, ha, map_zero]
 
 /-- A left multiple of a section of `O'` killed by the structure map is killed by it. -/
-theorem structureRingMap_mul_eq_zero {U : Y.Cᵒᵖ} (r : (ringSheaf Y.O).obj.obj U)
+theorem _root_.Stacks.Deformation.ToposThickening.structureRingMap_mul_eq_zero {U : Y.Cᵒᵖ} (r : (ringSheaf Y.O).obj.obj U)
     {a : (ringSheaf Y.O).obj.obj U}
-    (ha : (structureRingMap i).hom.app U a = 0) :
-    (structureRingMap i).hom.app U (r * a) = 0 := by
+    (ha : (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app U a = 0) :
+    (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app U (r * a) = 0 := by
   rw [map_mul, ha, mul_zero]
 
 /-- A right multiple of a section of `O'` killed by the structure map is killed by it. -/
-theorem structureRingMap_mul_eq_zero' {U : Y.Cᵒᵖ} (r : (ringSheaf Y.O).obj.obj U)
+theorem _root_.Stacks.Deformation.ToposThickening.structureRingMap_mul_eq_zero' {U : Y.Cᵒᵖ} (r : (ringSheaf Y.O).obj.obj U)
     {a : (ringSheaf Y.O).obj.obj U}
-    (ha : (structureRingMap i).hom.app U a = 0) :
-    (structureRingMap i).hom.app U (a * r) = 0 := by
+    (ha : (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app U a = 0) :
+    (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app U (a * r) = 0 := by
   rw [map_mul, ha, zero_mul]
 
 /-- The inclusion of the square-zero ideal lands in the kernel of the structure map. -/
-theorem structureRingMap_incl_eq_zero (hi : FirstOrderThickening i) {U : Y.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.structureRingMap_incl_eq_zero (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i) {U : Y.Cᵒᵖ}
     (b : hi.I.val.obj U) :
-    (structureRingMap i).hom.app U
+    (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app U
       (show (ringSheaf Y.O).obj.obj U from hi.incl.val.app U b) = 0 :=
   (hi.kernel U _).2 ⟨b, rfl⟩
 
@@ -290,17 +290,17 @@ finite family `s` of sections of `ℱ'` over `V` and a section `y` of `ℱ'` ove
 above `V`, this is the sieve of arrows along which `y` becomes a linear combination of the
 restrictions of the `s j` all of whose coefficients are killed by the structure map. -/
 @[simps]
-noncomputable def kerSpanSieve (i : RingedToposHom X Y)
+noncomputable def _root_.Stacks.Deformation.ToposThickening.kerSpanSieve (i : RingedToposHom X Y)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V W : Y.C} (h : W ⟶ V) {n : ℕ} (s : Fin n → F'.val.obj (op V))
     (y : F'.val.obj (op W)) : Sieve W where
   arrows W' k := ∃ c : Fin n → (ringSheaf Y.O).obj.obj (op W'),
-    (∀ j, (structureRingMap i).hom.app (op W') (c j) = 0) ∧
+    (∀ j, (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app (op W') (c j) = 0) ∧
       combinationValue F' c (fun j => restr F' (k ≫ h).op (s j)) = restr F' k.op y
   downward_closed := by
     rintro W' W'' k ⟨c, hc, heq⟩ l
     refine ⟨fun j => (ringSheaf Y.O).obj.map l.op (c j),
-      fun j => structureRingMap_map_eq_zero l.op (hc j), ?_⟩
+      fun j => Stacks.Deformation.ToposThickening.structureRingMap_map_eq_zero l.op (hc j), ?_⟩
     have hr := congrArg (restr F' l.op) heq
     rw [restr_combinationValue] at hr
     simpa only [restr_restr, ← op_comp, Category.assoc] using hr
@@ -315,13 +315,13 @@ The quantification over objects above `V` is what makes this a submodule of `ℱ
 than of its restriction to the slice site at `V`: the family `s` is a family of sections over
 `V`, so there is nothing to say about a section over an object admitting no map to `V`, and the
 condition is vacuous there. -/
-private noncomputable def idealKerSpanSubmodule (i : RingedToposHom X Y)
+private noncomputable def _root_.Stacks.Deformation.ToposThickening.idealKerSpanSubmodule (i : RingedToposHom X Y)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n : ℕ} (s : Fin n → F'.val.obj (op V)) : F'.Submodule := by
   refine ⟨{
     obj := fun W =>
       { carrier := {y | ∀ (W' : Y.C) (g : W' ⟶ W.unop) (h : W' ⟶ V),
-          kerSpanSieve i F' h s (restr F' g.op y) ∈ Y.J W'}
+          Stacks.Deformation.ToposThickening.kerSpanSieve i F' h s (restr F' g.op y) ∈ Y.J W'}
         add_mem' := ?_
         zero_mem' := ?_
         smul_mem' := ?_ }
@@ -341,7 +341,7 @@ private noncomputable def idealKerSpanSubmodule (i : RingedToposHom X Y)
     rintro W'' k ⟨c, hc, he⟩
     refine ⟨fun j => (ringSheaf Y.O).obj.map k.op
         ((ringSheaf Y.O).obj.map g.op r) * c j,
-      fun j => structureRingMap_mul_eq_zero _ (hc j), ?_⟩
+      fun j => Stacks.Deformation.ToposThickening.structureRingMap_mul_eq_zero _ (hc j), ?_⟩
     have hrw : restr F' k.op (restr F' g.op (r • y)) =
         ((ringSheaf Y.O).obj.map k.op
           ((ringSheaf Y.O).obj.map g.op r)) •
@@ -358,7 +358,7 @@ private noncomputable def idealKerSpanSubmodule (i : RingedToposHom X Y)
     apply Y.J.transitive (Y.J.pullback_stable g hy)
     intro W'' k hk
     have hmem : ∀ (Z : Y.C) (a : Z ⟶ W'') (b : Z ⟶ V),
-        kerSpanSieve i F' b s (restr F' a.op (restr F' (k ≫ g).op y)) ∈ Y.J Z := hk
+        Stacks.Deformation.ToposThickening.kerSpanSieve i F' b s (restr F' a.op (restr F' (k ≫ g).op y)) ∈ Y.J Z := hk
     refine Y.J.superset_covering ?_ (hmem W'' (𝟙 W'') (k ≫ h))
     rintro Z l ⟨c, hc, he⟩
     refine ⟨c, hc, ?_⟩
@@ -374,20 +374,20 @@ a finite family `s` of sections of `ℱ'` over `V` and a section `y` of `ℱ'` o
 above `V`, this is the sieve of arrows along which `y` becomes a linear combination of the
 restrictions of the `s j` up to a section of `I·ℱ'`. -/
 @[simps]
-noncomputable def modIdealSpanSieve (hi : FirstOrderThickening i)
+noncomputable def _root_.Stacks.Deformation.ToposThickening.modIdealSpanSieve (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V W : Y.C} (h : W ⟶ V) {n : ℕ} (s : Fin n → F'.val.obj (op V))
     (y : F'.val.obj (op W)) : Sieve W where
   arrows W' k := ∃ c : Fin n → (ringSheaf Y.O).obj.obj (op W'),
     restr F' k.op y - combinationValue F' c (fun j => restr F' (k ≫ h).op (s j)) ∈
-      (idealProductSubmodule hi F').obj (op W')
+      (Stacks.Deformation.ToposThickening.idealProductSubmodule hi F').obj (op W')
   downward_closed := by
     rintro W' W'' k ⟨c, hc⟩ l
     refine ⟨fun j => (ringSheaf Y.O).obj.map l.op (c j), ?_⟩
     have hmem : restr F' l.op (restr F' k.op y -
         combinationValue F' c (fun j => restr F' (k ≫ h).op (s j))) ∈
-        (idealProductSubmodule hi F').obj (op W'') :=
-      (idealProductSubmodule hi F').map_mem l.op hc
+        (Stacks.Deformation.ToposThickening.idealProductSubmodule hi F').obj (op W'') :=
+      (Stacks.Deformation.ToposThickening.idealProductSubmodule hi F').map_mem l.op hc
     rw [Stacks.SheafOfModules.LocalLift.restr_sub, restr_combinationValue] at hmem
     simpa only [restr_restr, ← op_comp, Category.assoc] using hmem
 
@@ -399,15 +399,15 @@ For the lift `s` of a family of sections generating the reduction `ℱ = i^*ℱ'
 unconditionally: the unit `ℱ' ⟶ i_*ℱ` is surjective with kernel `I·ℱ'`, and the structure map
 `O' ⟶ i_*O` is locally surjective, so a coefficient of a combination in the reduction lifts
 locally to a coefficient in `O'`. -/
-def LocallySpansModIdealProduct (hi : FirstOrderThickening i)
+def _root_.Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n : ℕ} (s : Fin n → F'.val.obj (op V)) : Prop :=
-  ∀ (W : Y.C) (h : W ⟶ V) (y : F'.val.obj (op W)), modIdealSpanSieve hi F' h s y ∈ Y.J W
+  ∀ (W : Y.C) (h : W ⟶ V) (y : F'.val.obj (op W)), Stacks.Deformation.ToposThickening.modIdealSpanSieve hi F' h s y ∈ Y.J W
 
 open Stacks.SheafOfModules.LocalLift in
 /-- Restricting a product of a section of the ideal with a section of `ℱ'` restricts both
 factors. -/
-private theorem restr_incl_smul (hi : FirstOrderThickening i)
+private theorem _root_.Stacks.Deformation.ToposThickening.restr_incl_smul (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O)) {U V : Y.Cᵒᵖ} (f : U ⟶ V)
     (b : hi.I.val.obj U) (m : F'.val.obj U) :
     restr F' f
@@ -423,47 +423,47 @@ open Stacks.SheafOfModules.LocalLift in
 of `s`.** This is the step where the square-zero condition enters: the section of `ℱ'` is
 locally a combination of the `s j` up to a section of `I·ℱ'`, and the ideal annihilates `I·ℱ'`,
 so the correction term disappears after multiplication. -/
-private theorem smul_mem_idealKerSpanSubmodule (hi : FirstOrderThickening i)
+private theorem _root_.Stacks.Deformation.ToposThickening.smul_mem_idealKerSpanSubmodule (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n : ℕ} (s : Fin n → F'.val.obj (op V))
-    (hgen : LocallySpansModIdealProduct hi F' s)
+    (hgen : Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct hi F' s)
     (W : Y.Cᵒᵖ) (b : hi.I.val.obj W) (m : F'.val.obj W) :
     (show (ringSheaf Y.O).obj.obj W from hi.incl.val.app W b) • m ∈
-      (idealKerSpanSubmodule i F' s).obj W := by
+      (Stacks.Deformation.ToposThickening.idealKerSpanSubmodule i F' s).obj W := by
   intro W' g h
-  rw [restr_incl_smul hi F' g.op b m]
+  rw [Stacks.Deformation.ToposThickening.restr_incl_smul hi F' g.op b m]
   refine Y.J.superset_covering ?_ (hgen W' h (restr F' g.op m))
   rintro W'' k ⟨c, hc⟩
   set a : (ringSheaf Y.O).obj.obj (op W'') :=
     hi.incl.val.app (op W'') (hi.I.val.map k.op (hi.I.val.map g.op b))
-  have ha0 : (structureRingMap i).hom.app (op W'') a = 0 := structureRingMap_incl_eq_zero hi _
-  refine ⟨fun j => a * c j, fun j => structureRingMap_mul_eq_zero' (c j) ha0, ?_⟩
+  have ha0 : (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app (op W'') a = 0 := Stacks.Deformation.ToposThickening.structureRingMap_incl_eq_zero hi _
+  refine ⟨fun j => a * c j, fun j => Stacks.Deformation.ToposThickening.structureRingMap_mul_eq_zero' (c j) ha0, ?_⟩
   have hz := hi.smul_mem_idealProductSubmodule_eq_zero F' (op W'') a ha0 _ hc
   rw [smul_sub, sub_eq_zero] at hz
   rw [← smul_combinationValue, ← hz]
-  exact (restr_incl_smul hi F' k.op (hi.I.val.map g.op b) (restr F' g.op m)).symm
+  exact (Stacks.Deformation.ToposThickening.restr_incl_smul hi F' k.op (hi.I.val.map g.op b) (restr F' g.op m)).symm
 
 /-- **The ideal product is contained in the submodule of local ideal combinations of `s`.**
 By the universal property of `I·ℱ'` as the smallest sheaf submodule containing all products of
 a section of the ideal with a section of `ℱ'`. -/
-private theorem idealProductSubmodule_le_idealKerSpanSubmodule (hi : FirstOrderThickening i)
+private theorem _root_.Stacks.Deformation.ToposThickening.idealProductSubmodule_le_idealKerSpanSubmodule (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n : ℕ} (s : Fin n → F'.val.obj (op V))
-    (hgen : LocallySpansModIdealProduct hi F' s) :
-    idealProductSubmodule hi F' ≤ idealKerSpanSubmodule i F' s :=
-  sInf_le fun W b m => smul_mem_idealKerSpanSubmodule hi F' s hgen W b m
+    (hgen : Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct hi F' s) :
+    Stacks.Deformation.ToposThickening.idealProductSubmodule hi F' ≤ Stacks.Deformation.ToposThickening.idealKerSpanSubmodule i F' s :=
+  sInf_le fun W b m => Stacks.Deformation.ToposThickening.smul_mem_idealKerSpanSubmodule hi F' s hgen W b m
 
 /-- **A section of the ideal product is locally a combination of `s` with ideal coefficients.**
 This is the correction mechanism of the proof of Stacks 08VU (2) ⇒ (1): a section that dies in
 the reduction is, after refining the covering, an `I`-linear combination of the lifted
 generators, and subtracting it changes nothing in the reduction. -/
-theorem kerSpanSieve_mem_of_mem_idealProductSubmodule (hi : FirstOrderThickening i)
+theorem _root_.Stacks.Deformation.ToposThickening.kerSpanSieve_mem_of_mem_idealProductSubmodule (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n : ℕ} (s : Fin n → F'.val.obj (op V))
-    (hgen : LocallySpansModIdealProduct hi F' s) {W : Y.C} (h : W ⟶ V)
-    (y : F'.val.obj (op W)) (hy : y ∈ (idealProductSubmodule hi F').obj (op W)) :
-    kerSpanSieve i F' h s y ∈ Y.J W := by
-  have hmem := idealProductSubmodule_le_idealKerSpanSubmodule hi F' s hgen (op W) hy
+    (hgen : Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct hi F' s) {W : Y.C} (h : W ⟶ V)
+    (y : F'.val.obj (op W)) (hy : y ∈ (Stacks.Deformation.ToposThickening.idealProductSubmodule hi F').obj (op W)) :
+    Stacks.Deformation.ToposThickening.kerSpanSieve i F' h s y ∈ Y.J W := by
+  have hmem := Stacks.Deformation.ToposThickening.idealProductSubmodule_le_idealKerSpanSubmodule hi F' s hgen (op W) hy
   simpa only [op_id, restr_id] using hmem W (𝟙 W) h
 
 end Thickening
@@ -483,14 +483,14 @@ variable [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 /-- **A section killed by the unit lies in the ideal product.** The ideal-product sequence
 `0 ⟶ I·ℱ' ⟶ ℱ' ⟶ i_*i^*ℱ' ⟶ 0` is short exact, so the inclusion of `I·ℱ'` is a kernel of the
 unit, and a kernel of a morphism of sheaves of modules is computed on sections. -/
-theorem mem_idealProductSubmodule_of_unit_eq_zero (hi : FirstOrderThickening i)
+theorem _root_.Stacks.Deformation.ToposThickening.mem_idealProductSubmodule_of_unit_eq_zero (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O)) (U : Y.Cᵒᵖ) (x : F'.val.obj U)
     (hx : (i.pullbackAdjPushforwardModulesViaComparison.unit.app F').val.app U x = 0) :
-    x ∈ (idealProductSubmodule hi F').obj U := by
+    x ∈ (Stacks.Deformation.ToposThickening.idealProductSubmodule hi F').obj U := by
   let : HasSheafify Y.J AddCommGrpCat.{w} :=
-    AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
+    Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   obtain ⟨y, rfl⟩ := exists_preimage_of_mem_kernel
-    (idealProductShortComplex_shortExact hi F') U x hx
+    (Stacks.Deformation.ToposThickening.idealProductShortComplex_shortExact hi F') U x hx
   exact y.property
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -506,15 +506,15 @@ This is the Nakayama step of the proof of Stacks 08VU (2) ⇒ (1), and it uses n
 hypotheses: the correction term lies in `I·ℱ'`, which
 `Deformation.ToposThickening.kerSpanSieve_mem_of_mem_idealProductSubmodule` rewrites locally as
 a combination of the `s j` with coefficients in the ideal. -/
-theorem locallySpans_of_locallySpansModIdealProduct (hi : FirstOrderThickening i)
+theorem _root_.Stacks.Deformation.ToposThickening.locallySpans_of_locallySpansModIdealProduct (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n : ℕ} (s : Fin n → F'.val.obj (op V))
-    (hgen : LocallySpansModIdealProduct hi F' s) : LocallySpans F' s := by
+    (hgen : Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct hi F' s) : LocallySpans F' s := by
   intro W g x
   apply Y.J.transitive (hgen W g x)
   rintro W'' k ⟨c, hc⟩
   refine Y.J.superset_covering ?_
-    (kerSpanSieve_mem_of_mem_idealProductSubmodule hi F' s hgen (k ≫ g) _ hc)
+    (Stacks.Deformation.ToposThickening.kerSpanSieve_mem_of_mem_idealProductSubmodule hi F' s hgen (k ≫ g) _ hc)
   rintro Z l ⟨b, hb, he⟩
   refine ⟨fun j => (ringSheaf Y.O).obj.map l.op (c j) + b j, ?_⟩
   have h1 : combinationValue F' (fun j => (ringSheaf Y.O).obj.map l.op (c j))
@@ -540,26 +540,26 @@ correction changes nothing in the reduction.
 
 This is step (3) of the proof of the direction (2) ⇒ (1) of Stacks 08VU, and it uses none of the
 tag's hypotheses. -/
-theorem exists_cover_corrected_relations (hi : FirstOrderThickening i)
+theorem _root_.Stacks.Deformation.ToposThickening.exists_cover_corrected_relations (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n m : ℕ} (s : Fin n → F'.val.obj (op V))
     (t : Fin m → Fin n → (ringSheaf Y.O).obj.obj (op V))
-    (hgen : LocallySpansModIdealProduct hi F' s)
+    (hgen : Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct hi F' s)
     (hrel : ∀ k, (i.pullbackAdjPushforwardModulesViaComparison.unit.app F').val.app (op V)
       (combinationValue F' (t k) s) = 0) :
     ∃ S : Sieve V, S ∈ Y.J V ∧ ∀ (W : Y.C) (g : W ⟶ V), S g →
       ∃ t' : Fin m → Fin n → (ringSheaf Y.O).obj.obj (op W),
-        (∀ k j, (structureRingMap i).hom.app (op W) (t' k j) =
-          (structureRingMap i).hom.app (op W)
+        (∀ k j, (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app (op W) (t' k j) =
+          (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app (op W)
             ((ringSheaf Y.O).obj.map g.op (t k j))) ∧
         (∀ k, combinationValue F' (t' k) (fun j => restr F' g.op (s j)) = 0) := by
   classical
-  refine ⟨⨅ k, kerSpanSieve i F' (𝟙 V) s (combinationValue F' (t k) s),
+  refine ⟨⨅ k, Stacks.Deformation.ToposThickening.kerSpanSieve i F' (𝟙 V) s (combinationValue F' (t k) s),
     Stacks.SheafOfModules.FiniteTypeKernel.iInf_mem Y.J _ fun k =>
-      kerSpanSieve_mem_of_mem_idealProductSubmodule hi F' s hgen (𝟙 V) _
-        (mem_idealProductSubmodule_of_unit_eq_zero hi F' (op V) _ (hrel k)), ?_⟩
+      Stacks.Deformation.ToposThickening.kerSpanSieve_mem_of_mem_idealProductSubmodule hi F' s hgen (𝟙 V) _
+        (Stacks.Deformation.ToposThickening.mem_idealProductSubmodule_of_unit_eq_zero hi F' (op V) _ (hrel k)), ?_⟩
   intro W g hg
-  have hk : ∀ k, kerSpanSieve i F' (𝟙 V) s (combinationValue F' (t k) s) g :=
+  have hk : ∀ k, Stacks.Deformation.ToposThickening.kerSpanSieve i F' (𝟙 V) s (combinationValue F' (t k) s) g :=
     (Stacks.SheafOfModules.FiniteTypeKernel.iInf_apply _ g).mp hg
   choose c hc0 hce using hk
   simp only [Category.comp_id] at hce
@@ -572,7 +572,7 @@ over an object above `V` becomes, on a covering, a combination of the `s j` afte
 reduction, then the `s j` generate `ℱ'` modulo the ideal product. This is the form in which the
 hypothesis arises: the coefficients of a combination in the reduction are lifted along the
 locally surjective structure map, and the resulting difference dies in the reduction. -/
-theorem locallySpansModIdealProduct_of_unit (hi : FirstOrderThickening i)
+theorem _root_.Stacks.Deformation.ToposThickening.locallySpansModIdealProduct_of_unit (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n : ℕ} (s : Fin n → F'.val.obj (op V))
     (h : ∀ (W : Y.C) (hW : W ⟶ V) (x : F'.val.obj (op W)),
@@ -581,19 +581,19 @@ theorem locallySpansModIdealProduct_of_unit (hi : FirstOrderThickening i)
           (i.pullbackAdjPushforwardModulesViaComparison.unit.app F').val.app (op W')
             (restr F' k.op x -
               combinationValue F' c (fun j => restr F' (k ≫ hW).op (s j))) = 0) :
-    LocallySpansModIdealProduct hi F' s := by
+    Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct hi F' s := by
   intro W hW x
   obtain ⟨S, hS, hc⟩ := h W hW x
   refine Y.J.superset_covering ?_ hS
   intro W' k hk
   obtain ⟨c, hc'⟩ := hc W' k hk
-  exact ⟨c, mem_idealProductSubmodule_of_unit_eq_zero hi F' (op W') _ hc'⟩
+  exact ⟨c, Stacks.Deformation.ToposThickening.mem_idealProductSubmodule_of_unit_eq_zero hi F' (op W') _ hc'⟩
 
 /-- **Step (1): the generators of the reduction lift after refining the covering.** The unit
 `ℱ' ⟶ i_*i^*ℱ'` is an epimorphism (`epi_pullbackAdjPushforward_unit_app`), hence locally
 surjective on sections, so finitely many sections of the reduction over `V` lift simultaneously
 on a covering of `V`. -/
-theorem exists_cover_lift_unit_sections (hi : FirstOrderThickening i)
+theorem _root_.Stacks.Deformation.ToposThickening.exists_cover_lift_unit_sections (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O)) {V : Y.C} {ι : Type*} [Finite ι]
     (y : ι → (i.pushforwardModules.obj
       (i.toRingedToposModulesHom.pullbackModules.obj F')).val.obj (op V)) :
@@ -602,9 +602,9 @@ theorem exists_cover_lift_unit_sections (hi : FirstOrderThickening i)
         (i.pullbackAdjPushforwardModulesViaComparison.unit.app F').val.app (op W) (x j) =
           restr _ g.op (y j) := by
   let : HasSheafify Y.J AddCommGrpCat.{w} :=
-    AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
+    Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   have : Epi (i.pullbackAdjPushforwardModulesViaComparison.unit.app F') :=
-    epi_pullbackAdjPushforward_unit_app hi F'
+    Stacks.Deformation.ToposThickening.epi_pullbackAdjPushforward_unit_app hi F'
   exact exists_cover_lift_finite_module_sections
     (i.pullbackAdjPushforwardModulesViaComparison.unit.app F') y
 
@@ -615,19 +615,19 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 /-- **Step (2): the relations of the reduction lift through `O' ⟶ i_*O` after refining the
 covering.** The structure map of a first order thickening is locally surjective, so finitely
 many sections of `i_*O` over `V` lift simultaneously on a covering of `V`. -/
-theorem exists_cover_lift_structure_sections (hi : FirstOrderThickening i) {V : Y.C}
+theorem _root_.Stacks.Deformation.ToposThickening.exists_cover_lift_structure_sections (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i) {V : Y.C}
     {ι : Type*} [Finite ι]
     (a : ι → (ringSheaf
       ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).obj.obj (op V)) :
     ∃ S : Sieve V, S ∈ Y.J V ∧ ∀ (W : Y.C) (g : W ⟶ V), S g →
       ∃ b : ι → (ringSheaf Y.O).obj.obj (op W), ∀ j,
-        (structureRingMap i).hom.app (op W) (b j) =
+        (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app (op W) (b j) =
           (ringSheaf
             ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).obj.map g.op (a j) := by
   have : Presheaf.IsLocallySurjective Y.J i.fSharp.hom := hi.surjective
-  have : Presheaf.IsLocallySurjective Y.J (structureRingMap i).hom :=
+  have : Presheaf.IsLocallySurjective Y.J (Stacks.Deformation.ToposThickening.structureRingMap i).hom :=
     ⟨fun s => Presheaf.imageSieve_mem Y.J i.fSharp.hom s⟩
-  exact exists_cover_lift_finite_sections (J := Y.J) (structureRingMap i).hom a
+  exact exists_cover_lift_finite_sections (J := Y.J) (Stacks.Deformation.ToposThickening.structureRingMap i).hom a
 
 /-- **The unconditional local lifting in the proof of the direction (2) ⇒ (1) of Stacks
 08VU.** Let `ℱ'` be a sheaf of `O'`-modules, let `s` be `n` sections of `ℱ'` over `V` which
@@ -642,25 +642,25 @@ and the argument uses none of the hypotheses of Stacks 08VU: neither flatness of
 thickened base nor strictness of the square. The condition (C) — that *every* relation among
 the `s j` is locally a combination of the corrected `t k` — is the remaining step, and it is the
 one that needs the tag's hypotheses. -/
-theorem exists_cover_corrected_relations_and_locallySpans (hi : FirstOrderThickening i)
+theorem _root_.Stacks.Deformation.ToposThickening.exists_cover_corrected_relations_and_locallySpans (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O))
     {V : Y.C} {n m : ℕ} (s : Fin n → F'.val.obj (op V))
     (t : Fin m → Fin n → (ringSheaf Y.O).obj.obj (op V))
-    (hgen : LocallySpansModIdealProduct hi F' s)
+    (hgen : Stacks.Deformation.ToposThickening.LocallySpansModIdealProduct hi F' s)
     (hrel : ∀ k, (i.pullbackAdjPushforwardModulesViaComparison.unit.app F').val.app (op V)
       (combinationValue F' (t k) s) = 0) :
     ∃ S : Sieve V, S ∈ Y.J V ∧ ∀ (W : Y.C) (g : W ⟶ V), S g →
       ∃ t' : Fin m → Fin n → (ringSheaf Y.O).obj.obj (op W),
-        (∀ k j, (structureRingMap i).hom.app (op W) (t' k j) =
-          (structureRingMap i).hom.app (op W)
+        (∀ k j, (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app (op W) (t' k j) =
+          (Stacks.Deformation.ToposThickening.structureRingMap i).hom.app (op W)
             ((ringSheaf Y.O).obj.map g.op (t k j))) ∧
         (∀ k, combinationValue F' (t' k) (fun j => restr F' g.op (s j)) = 0) ∧
         LocallySpans F' (U := W) (fun j => restr F' g.op (s j)) := by
-  obtain ⟨S, hS, hc⟩ := exists_cover_corrected_relations hi F' s t hgen hrel
+  obtain ⟨S, hS, hc⟩ := Stacks.Deformation.ToposThickening.exists_cover_corrected_relations hi F' s t hgen hrel
   refine ⟨S, hS, fun W g hg => ?_⟩
   obtain ⟨t', ht'0, ht'⟩ := hc W g hg
   exact ⟨t', ht'0, ht',
-    locallySpans_map (locallySpans_of_locallySpansModIdealProduct hi F' s hgen) g⟩
+    locallySpans_map (Stacks.Deformation.ToposThickening.locallySpans_of_locallySpansModIdealProduct hi F' s hgen) g⟩
 
 end Lifting
 

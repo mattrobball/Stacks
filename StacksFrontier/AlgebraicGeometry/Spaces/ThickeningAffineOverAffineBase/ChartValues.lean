@@ -26,15 +26,17 @@ restriction.
   `representableGlobalFunction V c` are the pullbacks of `c`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The value of a global regular function on a scheme chart. -/
 def globalChartValue {X : AlgebraicSpaces B S hS} (f : globalFunctions' B S hS X.obj)
@@ -83,7 +85,7 @@ def representableGlobalFunction (V : BigFppfOver B S hS)
         change ((BigFppfOver.toScheme B S hS).map φ.unop.left).appTop
           (((BigFppfOver.toScheme B S hS).map (yoneda.preimage j.unop.hom)).appTop c) =
           ((BigFppfOver.toScheme B S hS).map (yoneda.preimage k.unop.hom)).appTop c
-        rw [hφ, Functor.map_comp, Scheme.Hom.comp_appTop]
+        rw [hφ, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
         rfl⟩
 
 /-- The value of `representableGlobalFunction V c` on a chart `v : h_V' ⟶ h_V` is the pullback of
@@ -101,3 +103,4 @@ theorem globalChartValue_representableFunction (V : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

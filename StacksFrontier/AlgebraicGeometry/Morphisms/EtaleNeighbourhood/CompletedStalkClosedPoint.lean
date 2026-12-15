@@ -68,9 +68,10 @@ closed point substituted only in term mode.
 * [Stacks Project, Tag 0CAW](https://stacks.math.columbia.edu/tag/0CAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing AdicCompletion
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing AdicCompletion
 
 universe u
 
@@ -159,7 +160,7 @@ private theorem isIso_residueFieldMap_specMap_fromSpecStalk {X : Scheme.{u}} {x 
     {R : CommRingCat.{u}} (f : X.presheaf.stalk x ⟶ R) (q : ↥(Spec R))
     (hq : IsIso ((Spec.map f).residueFieldMap q)) :
     IsIso ((Spec.map f ≫ X.fromSpecStalk x).residueFieldMap q) := by
-  have h := (X.fromSpecStalk x).isIso_residueFieldMap_of_surjectiveOnStalks (Spec.map f q)
+  have h := (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks (X.fromSpecStalk x) (Spec.map f q))
   rw [Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' h hq
 
@@ -200,3 +201,4 @@ public theorem isIso_residueFieldMap_specCompletedStalkToBase {S : Scheme.{u}} (
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

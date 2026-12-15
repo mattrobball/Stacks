@@ -25,6 +25,7 @@ integral, locally Noetherian, or reduced with finitely many irreducible componen
   finite-type case for a locally Noetherian source.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -32,9 +33,10 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Specialization along an equality of points is the transport isomorphism. -/
-lemma stalkSpecializes_of_eq_eqToHom {Z : Scheme.{u}} {a b : Z} (e : a = b) :
+lemma stalkSpecializes_of_eq_eqToHom {Z : AlgebraicGeometry.Scheme.{u}} {a b : Z} (e : a = b) :
     Z.presheaf.stalkSpecializes (Inseparable.of_eq e).specializes =
       eqToHom (congrArg (fun z ↦ Z.presheaf.stalk z) e).symm := by
   cases e
@@ -42,14 +44,14 @@ lemma stalkSpecializes_of_eq_eqToHom {Z : Scheme.{u}} {a b : Z} (e : a = b) :
 
 /-- The stalk congruence isomorphism along an equality of points is the transport
 isomorphism. -/
-lemma stalkCongr_of_eq_eqToHom {Z : Scheme.{u}} {a b : Z} (e : a = b) :
+lemma stalkCongr_of_eq_eqToHom {Z : AlgebraicGeometry.Scheme.{u}} {a b : Z} (e : a = b) :
     (Z.presheaf.stalkCongr (.of_eq e)).hom =
       eqToHom (congrArg (fun z ↦ Z.presheaf.stalk z) e) := by
   cases e
   simp [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl]
 
 /-- Transport isomorphisms of stalks compose along composed equalities of points. -/
-lemma stalk_eqToHom_trans {Z : Scheme.{u}} {a b c : Z}
+lemma stalk_eqToHom_trans {Z : AlgebraicGeometry.Scheme.{u}} {a b c : Z}
     (e : a = b) (f : b = c) :
     eqToHom (congrArg (fun z ↦ Z.presheaf.stalk z) e) ≫
       eqToHom (congrArg (fun z ↦ Z.presheaf.stalk z) f) =
@@ -60,7 +62,7 @@ lemma stalk_eqToHom_trans {Z : Scheme.{u}} {a b c : Z}
 
 /-- Transporting a stalk congruence isomorphism along a compatible pair of equalities of
 points. -/
-lemma stalkCongr_transport {Z : Scheme.{u}} {a b c : Z}
+lemma stalkCongr_transport {Z : AlgebraicGeometry.Scheme.{u}} {a b c : Z}
     (e : a = b) (p : a = c) (q : b = c) :
     eqToHom (congrArg (fun z ↦ Z.presheaf.stalk z) p).symm ≫
       (Z.presheaf.stalkCongr (.of_eq e)).hom =
@@ -72,42 +74,42 @@ lemma stalkCongr_transport {Z : Scheme.{u}} {a b c : Z}
 
 /-- The map on stalks at the closed point induced by equal morphisms out of a spectrum agree
 up to the transport isomorphism. -/
-lemma stalkClosedPointTo_congr {Z : Scheme.{u}} {R : CommRingCat.{u}}
-    [IsLocalRing R] {f g : Spec R ⟶ Z} (e : f = g) :
-    Scheme.stalkClosedPointTo f =
+lemma stalkClosedPointTo_congr {Z : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    [IsLocalRing R] {f g : AlgebraicGeometry.Spec R ⟶ Z} (e : f = g) :
+    AlgebraicGeometry.Scheme.stalkClosedPointTo f =
       eqToHom (congrArg (fun z ↦ Z.presheaf.stalk z)
-        (congrArg (fun h : Spec R ⟶ Z => h (IsLocalRing.closedPoint R)) e)) ≫
-        Scheme.stalkClosedPointTo g := by
+        (congrArg (fun h : AlgebraicGeometry.Spec R ⟶ Z => h (IsLocalRing.closedPoint R)) e)) ≫
+        AlgebraicGeometry.Scheme.stalkClosedPointTo g := by
   cases e
   simp
 
 /-- From the canonical equality of morphisms out of the spectrum of the source stalk, read
 off the image of the source point and the induced map on stalks. -/
 lemma finish_local_extension_of_spec_eq
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     (x : X) (y : Y) (φ : Y.presheaf.stalk y ⟶ X.presheaf.stalk x)
     (hφlocal : IsLocalHom φ.hom)
     (U : X.Opens) (hxU : x ∈ U) (f : U.toScheme ⟶ Y)
-    (hspec : Spec.map φ ≫ Y.fromSpecStalk y = U.fromSpecStalkOfMem x hxU ≫ f)
+    (hspec : AlgebraicGeometry.Spec.map φ ≫ Y.fromSpecStalk y = U.fromSpecStalkOfMem x hxU ≫ f)
     (_hf : f ≫ pY = U.ι ≫ pX) :
     ∃ hfy : f ⟨x, hxU⟩ = y,
       ((U.stalkIso ⟨x, hxU⟩).hom.hom.comp
         ((f.stalkMap ⟨x, hxU⟩).hom.comp
           (eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) hfy).symm).hom)) = φ.hom := by
-  let z : Spec (X.presheaf.stalk x) := IsLocalRing.closedPoint _
+  let z : AlgebraicGeometry.Spec (X.presheaf.stalk x) := IsLocalRing.closedPoint _
   have hclosed : (X.fromSpecStalk x) z = x := by
     change (X.fromSpecStalk x) (IsLocalRing.closedPoint _) = x
     simp
   have hUclosed : U.fromSpecStalkOfMem x hxU z = ⟨x, hxU⟩ := by
     apply Subtype.ext
     change U.ι ((U.fromSpecStalkOfMem x hxU) z) = x
-    rw [← Scheme.Hom.comp_apply, Scheme.Opens.fromSpecStalkOfMem_ι, hclosed]
-  have hφz : (Spec.map φ) z = IsLocalRing.closedPoint (Y.presheaf.stalk y) := by
-    change Spec.map φ (IsLocalRing.closedPoint (X.presheaf.stalk x)) = _
-    exact Spec_closedPoint
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι, hclosed]
+  have hφz : (AlgebraicGeometry.Spec.map φ) z = IsLocalRing.closedPoint (Y.presheaf.stalk y) := by
+    change AlgebraicGeometry.Spec.map φ (IsLocalRing.closedPoint (X.presheaf.stalk x)) = _
+    exact AlgebraicGeometry.Spec_closedPoint
   have hpoint : f ((U.fromSpecStalkOfMem x hxU) z) = y := by
-    rw [← Scheme.Hom.comp_apply, ← hspec, Scheme.Hom.comp_apply, hφz,
-      Scheme.fromSpecStalk_closedPoint]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hspec, AlgebraicGeometry.Scheme.Hom.comp_apply, hφz,
+      AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   have hfy : f ⟨x, hxU⟩ = y := (congrArg f hUclosed).symm.trans hpoint
   refine ⟨hfy, ?_⟩
   let e := AlgebraicGeometry.SpecToEquivOfLocalRing Y
@@ -121,36 +123,36 @@ lemma finish_local_extension_of_spec_eq
   rw [AlgebraicGeometry.SpecToEquivOfLocalRing_apply_fst] at hpointSpec
   change f ((U.fromSpecStalkOfMem x hxU) z) = y at hpointSpec
   rw [AlgebraicGeometry.SpecToEquivOfLocalRing_apply_snd_coe] at hmap
-  have hmap' : Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU ≫ f) =
+  have hmap' : AlgebraicGeometry.Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU ≫ f) =
       eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) hpointSpec) ≫ φ := by
     calc
       _ = (Y.presheaf.stalkCongr (Inseparable.of_eq hpointSpec)).hom ≫ φ := hmap
       _ = _ := congrArg (fun q ↦ q ≫ φ) (stalkCongr_of_eq_eqToHom hpointSpec)
-  have hcomp : Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU ≫ f) =
+  have hcomp : AlgebraicGeometry.Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU ≫ f) =
       f.stalkMap ((U.fromSpecStalkOfMem x hxU) z) ≫
-        Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) := by
-    simpa using Scheme.stalkClosedPointTo_comp (U.fromSpecStalkOfMem x hxU) f
+        AlgebraicGeometry.Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) := by
+    simpa using AlgebraicGeometry.Scheme.stalkClosedPointTo_comp (U.fromSpecStalkOfMem x hxU) f
   have hfacCat :
       eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) hpointSpec).symm ≫
         f.stalkMap ((U.fromSpecStalkOfMem x hxU) z) ≫
-          Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) = φ := by
+          AlgebraicGeometry.Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) = φ := by
     rw [← hcomp, hmap']
     simp
   let q : U.toScheme := (U.fromSpecStalkOfMem x hxU) z
   have hbase : U.ι q = x := congrArg Subtype.val hUclosed
   have hsourceComp :
-      U.ι.stalkMap q ≫ Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) =
+      U.ι.stalkMap q ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) =
         (X.presheaf.stalkCongr (.of_eq hbase)).hom := by
     have hfrom : U.fromSpecStalkOfMem x hxU ≫ U.ι = X.fromSpecStalk x :=
-      Scheme.Opens.fromSpecStalkOfMem_ι U x hxU
-    have hsc : Scheme.stalkClosedPointTo (X.fromSpecStalk x) =
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι U x hxU
+    have hsc : AlgebraicGeometry.Scheme.stalkClosedPointTo (X.fromSpecStalk x) =
         (X.presheaf.stalkCongr (.of_eq hclosed)).hom :=
-      Scheme.stalkClosedPointTo_fromSpecStalk x
-    rw [← Scheme.stalkClosedPointTo_comp, stalkClosedPointTo_congr hfrom, hsc,
+      AlgebraicGeometry.Scheme.stalkClosedPointTo_fromSpecStalk x
+    rw [← AlgebraicGeometry.Scheme.stalkClosedPointTo_comp, stalkClosedPointTo_congr hfrom, hsc,
       stalkCongr_of_eq_eqToHom hclosed, stalkCongr_of_eq_eqToHom hbase]
-    exact stalk_eqToHom_trans (congrArg (fun g : Spec (X.presheaf.stalk x) ⟶ X ↦ g z) hfrom) hclosed
+    exact stalk_eqToHom_trans (congrArg (fun g : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ X ↦ g z) hfrom) hclosed
   let qx : U := ⟨x, hxU⟩
-  have hsourceCongr := Scheme.Hom.stalkMap_congr_point U.ι q qx hUclosed
+  have hsourceCongr := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point U.ι q qx hUclosed
   have hsourceOther :
       U.ι.stalkMap q ≫ (U.toScheme.presheaf.stalkCongr (.of_eq hUclosed)).hom ≫
           (U.stalkIso qx).hom = (X.presheaf.stalkCongr (.of_eq hbase)).hom := by
@@ -162,12 +164,12 @@ lemma finish_local_extension_of_spec_eq
         rw [← U.stalkIso_inv qx]
         simp
   have hsource' :
-      Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) =
+      AlgebraicGeometry.Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) =
         (U.toScheme.presheaf.stalkCongr (.of_eq hUclosed)).hom ≫
           (U.stalkIso qx).hom := by
     apply (cancel_epi (U.ι.stalkMap q)).mp
     rw [hsourceComp, hsourceOther]
-  have hmapPoint := Scheme.Hom.stalkMap_congr_point f q qx hUclosed
+  have hmapPoint := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point f q qx hUclosed
   have htransport :
       eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) hpoint).symm ≫
           (Y.presheaf.stalkCongr (.of_eq (congrArg f hUclosed))).hom =
@@ -189,7 +191,7 @@ lemma finish_local_extension_of_spec_eq
           (congrArg (fun z ↦ Y.presheaf.stalk z) hpoint).symm ≫ k ≫
             (U.stalkIso qx).hom) hmapPoint).symm
       _ = eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) hpoint).symm ≫
-          f.stalkMap q ≫ Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) := by
+          f.stalkMap q ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo (U.fromSpecStalkOfMem x hxU) := by
         rw [← hsource']
       _ = φ := hfacCat
   simpa only [CommRingCat.hom_comp, RingHom.comp_assoc, qx] using
@@ -197,7 +199,7 @@ lemma finish_local_extension_of_spec_eq
 
 /-- Compatibility over the base, restated as an equality of morphisms of stalks. -/
 lemma localHom_compat
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     {s : S} (x : X) (y : Y) (hx : pX x = s) (hy : pY y = s)
     (phi : Y.presheaf.stalk y →+* X.presheaf.stalk x)
     (hphiS : phi.comp
@@ -228,7 +230,7 @@ lemma localHom_compat
 target is locally of finite type over the base and the germ map of the source is injective at
 the point. -/
 lemma exists_open_morphism_inducing_localHom_of_isGermInjectiveAt
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     (s : S) (x : X) (y : Y) (hx : pX x = s) (hy : pY y = s)
     (phi : Y.presheaf.stalk y →+* X.presheaf.stalk x)
     (hphi : IsLocalHom phi)
@@ -237,8 +239,8 @@ lemma exists_open_morphism_inducing_localHom_of_isGermInjectiveAt
           (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hy).symm).hom) =
       (pX.stalkMap x).hom.comp
         (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hx).symm).hom)
-    (hft : LocallyOfFiniteType pY) (hgerm : X.IsGermInjectiveAt x) :
-    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : Scheme.{u}) ⟶ Y)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType pY) (hgerm : X.IsGermInjectiveAt x) :
+    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
       (_hf : f ≫ pY = U.ι ≫ pX)
       (hfy : f ⟨x, hxU⟩ = y),
       ((U.stalkIso ⟨x, hxU⟩).hom.hom.comp
@@ -246,7 +248,7 @@ lemma exists_open_morphism_inducing_localHom_of_isGermInjectiveAt
             (eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) hfy).symm).hom)) = phi := by
   let φ : Y.presheaf.stalk y ⟶ X.presheaf.stalk x := CommRingCat.ofHom phi
   have : IsLocalHom φ.hom := hphi
-  obtain ⟨U, hxU, f, hspec, hf⟩ := spread_out_of_isGermInjective pX pY (hx.trans hy.symm) φ
+  obtain ⟨U, hxU, f, hspec, hf⟩ := AlgebraicGeometry.spread_out_of_isGermInjective pX pY (hx.trans hy.symm) φ
     (localHom_compat pX pY x y hx hy phi hphiS)
   exact ⟨U, hxU, f, hf, finish_local_extension_of_spec_eq pX pY x y φ hphi U hxU f hspec hf⟩
 
@@ -255,7 +257,7 @@ target is locally of finite type and the source is reduced with finitely many ir
 components. -/
 @[stacks 0BX6 "local_extension", ega "I 6.5.1" "(ii), X reduced case"]
 lemma exists_open_morphism_inducing_localHom_of_isReduced
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     (s : S) (x : X) (y : Y) (hx : pX x = s) (hy : pY y = s)
     (phi : Y.presheaf.stalk y →+* X.presheaf.stalk x)
     (hphi : IsLocalHom phi)
@@ -264,15 +266,15 @@ lemma exists_open_morphism_inducing_localHom_of_isReduced
           (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hy).symm).hom) =
       (pX.stalkMap x).hom.comp
         (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hx).symm).hom)
-    (hft : LocallyOfFiniteType pY) (hred : IsReduced X)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType pY) (hred : AlgebraicGeometry.IsReduced X)
     (hcomp : (irreducibleComponents X).Finite) :
-    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : Scheme.{u}) ⟶ Y)
+    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
       (_hf : f ≫ pY = U.ι ≫ pX)
       (hfy : f ⟨x, hxU⟩ = y),
       ((U.stalkIso ⟨x, hxU⟩).hom.hom.comp
           ((f.stalkMap ⟨x, hxU⟩).hom.comp
             (eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) hfy).symm).hom)) = phi := by
-  have := X.isGermInjective_of_isReduced_of_finite_irreducibleComponents hcomp
+  have := (AlgebraicGeometry.Scheme.isGermInjective_of_isReduced_of_finite_irreducibleComponents X hcomp)
   exact exists_open_morphism_inducing_localHom_of_isGermInjectiveAt pX pY s x y hx hy phi
     hphi hphiS hft inferInstance
 
@@ -280,7 +282,7 @@ lemma exists_open_morphism_inducing_localHom_of_isReduced
 target is locally of finite type over the base and the source is integral. -/
 @[stacks 0BX6 "local_extension, Y locally of finite type and X integral"]
 lemma exists_open_morphism_inducing_localHom_of_isIntegral
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     (s : S) (x : X) (y : Y) (hx : pX x = s) (hy : pY y = s)
     (phi : Y.presheaf.stalk y →+* X.presheaf.stalk x)
     (hphi : IsLocalHom phi)
@@ -289,8 +291,8 @@ lemma exists_open_morphism_inducing_localHom_of_isIntegral
           (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hy).symm).hom) =
       (pX.stalkMap x).hom.comp
         (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hx).symm).hom)
-    (hft : LocallyOfFiniteType pY) (hint : IsIntegral X) :
-    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : Scheme.{u}) ⟶ Y)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType pY) (hint : AlgebraicGeometry.IsIntegral X) :
+    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
       (_hf : f ≫ pY = U.ι ≫ pX)
       (hfy : f ⟨x, hxU⟩ = y),
       ((U.stalkIso ⟨x, hxU⟩).hom.hom.comp
@@ -303,7 +305,7 @@ lemma exists_open_morphism_inducing_localHom_of_isIntegral
 target is locally of finite type over the base and the source is locally Noetherian. -/
 @[stacks 0BX6 "local_extension, Y locally of finite type and X locally Noetherian"]
 lemma exists_open_morphism_inducing_localHom_of_isLocallyNoetherian
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     (s : S) (x : X) (y : Y) (hx : pX x = s) (hy : pY y = s)
     (phi : Y.presheaf.stalk y →+* X.presheaf.stalk x)
     (hphi : IsLocalHom phi)
@@ -312,8 +314,8 @@ lemma exists_open_morphism_inducing_localHom_of_isLocallyNoetherian
           (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hy).symm).hom) =
       (pX.stalkMap x).hom.comp
         (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) hx).symm).hom)
-    (hft : LocallyOfFiniteType pY) (hnoeth : IsLocallyNoetherian X) :
-    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : Scheme.{u}) ⟶ Y)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType pY) (hnoeth : AlgebraicGeometry.IsLocallyNoetherian X) :
+    ∃ (U : X.Opens) (hxU : x ∈ U) (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
       (_hf : f ≫ pY = U.ι ≫ pX)
       (hfy : f ⟨x, hxU⟩ = y),
       ((U.stalkIso ⟨x, hxU⟩).hom.hom.comp
@@ -325,3 +327,4 @@ lemma exists_open_morphism_inducing_localHom_of_isLocallyNoetherian
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,9 +39,10 @@ extension of `K`. This file provides the steps of such an argument.
 * [Stacks Project, Tag 089F](https://stacks.math.columbia.edu/tag/089F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -207,3 +208,4 @@ end ValuativeSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

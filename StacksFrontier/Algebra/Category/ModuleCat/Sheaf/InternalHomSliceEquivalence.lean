@@ -45,7 +45,7 @@ of `f`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open CategoryTheory Opposite _root_.Stacks.AlgebraicGeometry
 open Stacks.PresheafOfModules.InternalHom
 
 universe u v w m
@@ -66,7 +66,7 @@ abbrev sliceEquiv (W : Y.C) : Over W ≌ Over (F.obj W) :=
 /-- The slice functor `C/W ⥤ D/u(W)` is continuous. -/
 instance sliceEquiv_functor_isContinuous (W : Y.C) :
     (sliceEquiv F W).functor.IsContinuous (Y.J.over W) (X.J.over (F.obj W)) :=
-  Functor.isContinuous_overPost Y.J X.J F W
+  CategoryTheory.Functor.isContinuous_overPost Y.J X.J F W
 
 /-- The inverse `D/u(W) ⥤ C/W` of the slice equivalence is continuous. -/
 instance sliceEquiv_inverse_isContinuous (W : Y.C) :

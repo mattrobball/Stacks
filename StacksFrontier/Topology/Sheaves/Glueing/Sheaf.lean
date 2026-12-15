@@ -38,11 +38,13 @@ isomorphisms `φ i j : (F i)|_{U i ⊓ U j} ≅ (F j)|_{U i ⊓ U j}` satisfying
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}}
 
@@ -128,7 +130,7 @@ end LocalPresheaf
 /-! ### Restricting a sheaf on `X` to an open subset -/
 
 /-- The restriction of a presheaf on `X` to the opens contained in `U`. -/
-def _root_.TopCat.Presheaf.toLocalPresheaf (F : X.Presheaf (Type u)) (U : Opens X) :
+def _root_.Stacks.TopCat.Presheaf.toLocalPresheaf (F : X.Presheaf (Type u)) (U : Opens X) :
     LocalPresheaf X U where
   obj V _ := F.obj (op V)
   map hWV s := F.map (homOfLE hWV).op s
@@ -142,8 +144,8 @@ def _root_.TopCat.Presheaf.toLocalPresheaf (F : X.Presheaf (Type u)) (U : Opens 
 
 /-- The restriction of a sheaf on `X` to an open `U` is a sheaf on `U`. -/
 @[ega "0 3.1.5" "set-valued sheaves"]
-theorem _root_.TopCat.Presheaf.isSheaf_toLocalPresheaf {F : X.Presheaf (Type u)} (hF : F.IsSheaf)
-    (U : Opens X) : (F.toLocalPresheaf U).IsSheaf := by
+theorem _root_.Stacks.TopCat.Presheaf.isSheaf_toLocalPresheaf {F : X.Presheaf (Type u)} (hF : F.IsSheaf)
+    (U : Opens X) : ((Stacks.TopCat.Presheaf.toLocalPresheaf F U)).IsSheaf := by
   intro ι V hV W hWV hcov s hs
   refine TopCat.Sheaf.existsUnique_gluing' ⟨F, hF⟩ W V (fun k => homOfLE (hWV k)) hcov s
     fun k l => ?_
@@ -324,3 +326,4 @@ theorem trans_sectionsEquiv (D : GlueData X U) (i j : ι) {V : Opens X} (hi : V 
 end GlueData
 
 end TopCat.Sheaf
+end Stacks

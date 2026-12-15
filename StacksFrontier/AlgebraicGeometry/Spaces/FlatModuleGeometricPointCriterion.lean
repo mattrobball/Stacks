@@ -103,9 +103,10 @@ is not an isomorphism for a general module.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -148,7 +149,7 @@ chart of `X` meets every point of `|X|` already sees all of Stacks 05VV.
 This is the reduction performed by the proof of Stacks 05VW. -/
 theorem isFlatOver_of_isFlatOverOnChartDiagram_of_surjective
     {Xs Ys : AlgebraicSpaces B S hS} (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (d : ChartDiagram B S hS Xs.obj Ys.obj f.hom)
     (hd : Function.Surjective
       (pointsMap B S hS (yoneda.obj d.U.obj.left) d.U.obj.hom))
@@ -168,7 +169,7 @@ The right-hand condition mentions no chart, so this is also the independence of 
 condition from the charts — which for a general, not necessarily quasi-coherent, `𝒪_X`-module is
 false; see the implementation notes. -/
 theorem isFlatOver_iff_forall_isFlatOverAtGeometricPoint {Xs Ys : AlgebraicSpaces B S hS}
-    (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite] :
+    (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)] :
     IsFlatOver B S hS Xs.property f.hom F ↔
       ∀ xbar : GeometricPoint B S hS Xs.obj, IsFlatOverAtGeometricPoint B S hS f F xbar := by
   constructor
@@ -190,3 +191,4 @@ theorem isFlatOver_iff_forall_isFlatOverAtGeometricPoint {Xs Ys : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

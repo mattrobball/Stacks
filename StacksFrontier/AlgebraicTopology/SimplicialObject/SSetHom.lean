@@ -50,13 +50,15 @@ simplicial sets `U ⟶ sHom W V` into the simplicial enrichment of `Simp(C)`.
 * [Stacks, Tag 017I](https://stacks.math.columbia.edu/tag/017I)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory SimplicialCategory Opposite
+open _root_.CategoryTheory SimplicialCategory Opposite
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -120,11 +122,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -133,7 +136,7 @@ every `U_n` finite and nonempty. -/
 @[implicit_reducible]
 noncomputable def prodSSetFunctor (U : SSet.{0}) [∀ n, Finite (U.obj n)] [∀ n, Nonempty (U.obj n)]
     [HasBinaryCoproducts C] : SimplicialObject C ⥤ SimplicialObject C where
-  obj V := V.copower U
+  obj V := (Functor.copower V U)
   map η := Functor.copowerMap η (𝟙 U)
   map_id V := Functor.copowerMap_id V U
   map_comp η θ := by rw [Functor.copowerMap_comp, Category.comp_id]
@@ -271,7 +274,7 @@ theorem simpHomEquiv_naturality
   dsimp only [simpHomFamilyEquiv, simpHomLimitEquiv, Equiv.coe_fn_mk, NatTrans.comp_app]
   rw [← Category.assoc, Sigma.ι_comp_desc]
   dsimp only [Functor.comp_map, prodSSetFunctor]
-  rw [Functor.ι_copowerMap_app, Category.assoc (((const C).map α).app n), Sigma.ι_comp_desc]
+  rw [Functor.ι_copowerMap_app, Category.assoc (((CategoryTheory.SimplicialObject.const C).map α).app n), Sigma.ι_comp_desc]
   simp
 
 /-- The object `simpHomRepObj U V` represents `simpHomFromSSet U V`. -/
@@ -331,11 +334,12 @@ morphism `X × U ⟶ V` of simplicial objects is exactly a cone with vertex `X` 
 
 section
 
-open CategoryTheory CategoryTheory.Limits Simplicial SimplexCategory Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Simplicial SimplexCategory Opposite
 
 universe w v u
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- If `φ₁ : ⦋n + 1⦌ ⟶ ⦋k₁⦌` and `φ₂ : ⦋n + 1⦌ ⟶ ⦋k₂⦌` with `k₁ + k₂ < n + 1`, then
 there is an index `i` at which both `φ₁` and `φ₂` are constant. -/
@@ -541,11 +545,12 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -577,7 +582,7 @@ public noncomputable def simpHomRepresentableByOfHasLimit [HasBinaryCoproducts C
       Equiv.coe_fn_mk, NatTrans.comp_app]
     rw [← Category.assoc, Sigma.ι_comp_desc]
     dsimp only [Functor.comp_map, prodSSetFunctor]
-    rw [Functor.ι_copowerMap_app, Category.assoc (((const C).map α).app n), Sigma.ι_comp_desc]
+    rw [Functor.ι_copowerMap_app, Category.assoc (((CategoryTheory.SimplicialObject.const C).map α).app n), Sigma.ι_comp_desc]
     simp
 
 /-- **Stacks 017K**. Let `C` be a category with coproducts of any two objects and with finite
@@ -644,7 +649,7 @@ gives the terms of `Hom(U, V)` together with its structure maps, and the morphis
 
 section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialCategory
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SimplicialCategory
   MonoidalCategory Opposite
 
 open scoped Simplicial
@@ -652,6 +657,7 @@ open scoped Simplicial
 universe v v' u u'
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 
 variable {C : Type u} [Category.{v} C] [HasFiniteLimits C]
@@ -1049,11 +1055,12 @@ An `X`-point of the fibre product is a pair of morphisms `V ⟶ T ⋙ coyoneda.o
 
 section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe v u u₁ u₂
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 section InducedHom
 
@@ -1187,11 +1194,12 @@ simplicial objects induced by the pushout square is cartesian in `Simp(C)`.
 
 section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe w v u
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- A simplicial set `X` with `X_n` finite for all `n` and all of whose `n`-simplices are
 degenerate for `n ≫ 0` is finite, i.e. has finitely many nondegenerate simplices. -/
@@ -1206,23 +1214,24 @@ the images of `V` and `W`. -/
 private lemma finite_of_isPushout {U V W P : SSet.{w}} {a : U ⟶ V} {b : U ⟶ W} {f : V ⟶ P}
     {g : W ⟶ P} (h : IsPushout a b f g) [V.Finite] [W.Finite] : P.Finite := by
   have htop : (⊤ : P.Subcomplex) =
-      ⨆ i : Bool, cond i (Subcomplex.range f) (Subcomplex.range g) := by
+      ⨆ i : Bool, cond i (_root_.SSet.Subcomplex.range f) (_root_.SSet.Subcomplex.range g) := by
     refine le_antisymm (fun n x _ ↦ ?_) le_top
     obtain ⟨j, y, rfl⟩ :=
       Types.jointly_surjective_of_isColimit (h.map ((evaluation _ _).obj n)).isColimit x
     obtain (_ | _ | _) := j
-    · exact (le_iSup (fun i : Bool ↦ cond i (Subcomplex.range f) (Subcomplex.range g)) true) n
+    · exact (le_iSup (fun i : Bool ↦ cond i (_root_.SSet.Subcomplex.range f) (_root_.SSet.Subcomplex.range g)) true) n
         ⟨a.app n y, by simp; rfl⟩
-    · exact (le_iSup (fun i : Bool ↦ cond i (Subcomplex.range f) (Subcomplex.range g)) true) n
+    · exact (le_iSup (fun i : Bool ↦ cond i (_root_.SSet.Subcomplex.range f) (_root_.SSet.Subcomplex.range g)) true) n
         ⟨y, rfl⟩
-    · exact (le_iSup (fun i : Bool ↦ cond i (Subcomplex.range f) (Subcomplex.range g)) false) n
+    · exact (le_iSup (fun i : Bool ↦ cond i (_root_.SSet.Subcomplex.range f) (_root_.SSet.Subcomplex.range g)) false) n
         ⟨y, rfl⟩
-  rw [← finite_subcomplex_top_iff, htop, finite_iSup_iff]
+  rw [← _root_.SSet.finite_subcomplex_top_iff, htop, _root_.SSet.finite_iSup_iff]
   rintro (_ | _) <;> dsimp only [cond] <;> infer_instance
 
 end SSet
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- Under the hypotheses of `exists_representableBy_sHom` ([Stacks, Tag 017L]), the simplicial
 object `Hom(U, T)` exists. -/
@@ -1268,9 +1277,9 @@ public theorem isPullback_homFromSSet_of_isPushout {C : Type u} [Category.{v} C]
         (hW.homEquiv.symm (g ≫ hP.homEquiv (𝟙 HP)))
         (hU.homEquiv.symm (a ≫ hV.homEquiv (𝟙 HV)))
         (hU.homEquiv.symm (b ≫ hW.homEquiv (𝟙 HW))) := by
-  have := U.finite_of_degenerate hUdeg
-  have := V.finite_of_degenerate hVdeg
-  have := W.finite_of_degenerate hWdeg
+  have := (Stacks.SSet.finite_of_degenerate U hUdeg)
+  have := (Stacks.SSet.finite_of_degenerate V hVdeg)
+  have := (Stacks.SSet.finite_of_degenerate W hWdeg)
   have := SSet.finite_of_isPushout h
   exact ⟨⟨exists_isHomFromSSet U T, exists_isHomFromSSet V T, exists_isHomFromSSet W T,
     exists_isHomFromSSet P T⟩, fun hU hV hW hP ↦
@@ -1280,3 +1289,4 @@ public theorem isPullback_homFromSSet_of_isPushout {C : Type u} [Category.{v} C]
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

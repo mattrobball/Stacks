@@ -21,20 +21,22 @@ public import StacksFrontier.AlgebraicGeometry.Varieties.KunnethDegreeZeroGlobal
 * [Stacks Project, Tag 0FLQ](https://stacks.math.columbia.edu/tag/0FLQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 universe u
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace RingTheory.TorProducts
+open scoped _root_.RingTheory
 
 open CochainComplex.DerivedTensor
 
@@ -47,7 +49,7 @@ private instance projective_self : Projective (ModuleCat.of R R) := by
   have : Module.Projective R (ModuleCat.of R R) := inferInstanceAs (Module.Projective R R)
   exact ModuleCat.projective_of_categoryTheory_projective _
 
-private theorem kFlat_singleR (n : ℤ) : (singleR (R := R) n).KFlat := by
+private theorem kFlat_singleR (n : ℤ) : (CochainComplex.KFlat (singleR (R := R) n)) := by
   have h (m : ℤ) : Module.Flat R ((singleR (R := R) n).X m) := by
     by_cases hm : m = n
     · exact Module.Flat.of_linearEquiv
@@ -138,25 +140,26 @@ theorem cohomologyTensorProduct_naturality {K K' L L' : DObj R} (u : K ⟶ K') (
 end RingTheory.TorProducts
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
-variable (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The degree-zero Künneth map is natural in both variables.** -/
 theorem degreeZeroKunnethMap_naturality {K K' : DerivedCategory X.Modules}
     {M M' : DerivedCategory Y.Modules} (u : K ⟶ K') (v : M ⟶ M') :
     ((DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
           ((sectionsOverBase f.toLRSHom.toShHom).map u) ⊗ₘ
         (DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
           ((sectionsOverBase g.toLRSHom.toShHom).map v)) ≫ degreeZeroKunnethMap k f g K' M' =
       degreeZeroKunnethMap k f g K M ≫
         (DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
           ((sectionsOverBase (Limits.pullback.fst f g ≫ f).toLRSHom.toShHom).map
             (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
                 ((derivedPullback (Limits.pullback.fst f g).toLRSHom.toShHom).map u)).app
@@ -178,3 +181,5 @@ theorem degreeZeroKunnethMap_naturality {K K' : DerivedCategory X.Modules}
   exact (congrArg (DerivedCategory.homologyFunctor _ (0 + 0)).map hk).trans (Functor.map_comp _ _ _)
 
 end AlgebraicGeometry
+end
+end Stacks

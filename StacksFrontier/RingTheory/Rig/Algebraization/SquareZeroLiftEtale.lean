@@ -16,11 +16,12 @@ In the setting of `StacksFrontier.RingTheory.Rig.Algebraization.SquareZeroLiftRi
 * `Rig.SquareZeroLift.isEtaleOutside_glued`: `T` is étale away from `V(f)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open _root_.TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -254,3 +255,4 @@ theorem isEtaleOutside_glued [IsNoetherianRing S]
 end Rig.SquareZeroLift
 
 end
+end Stacks

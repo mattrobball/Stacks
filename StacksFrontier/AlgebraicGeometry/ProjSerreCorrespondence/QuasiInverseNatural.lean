@@ -39,7 +39,7 @@ one of the two natural isomorphisms of the equivalence of Stacks 0BXF.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.ProjTrivialization (projRingSheaf)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistedGlobalSectionsGrading
   twistedGlobalSectionsModule twistedSectionsLinearMap
@@ -177,7 +177,7 @@ variable {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S] [AddSubgroupClas
 `X = Proj A`, for a Noetherian graded ring `A`: the counit of the equivalence of Stacks 0BXF. -/
 public def coherentQuasiInverseCounit (k : ℤ) :
     coherentTruncatedTwistedSectionsFunctor.{u} 𝒮 k ⋙ coherentAssociatedSheafFunctor.{u, u} 𝒮 ≅
-      𝟭 (_root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :=
+      𝟭 (AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :=
   NatIso.ofComponents (fun F => coherentTruncatedTwistedSectionsObj_iso 𝒮 k F) <| by
     intro F G ψ
     exact ObjectProperty.hom_ext _

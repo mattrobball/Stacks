@@ -78,18 +78,20 @@ determined up to proof irrelevance, so nothing is strengthened. This follows the
 * [Stacks Project, Tag 04TC](https://stacks.math.columbia.edu/tag/04TC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The presheaf of isomorphism classes of a fibred category with thin, essentially small
 fibres is `u`-small.** Its value at `V` is the skeleton of the fibre over `V`, and for a thin
@@ -99,13 +101,13 @@ theorem small_isoClassPresheaf_of_isThin_fiber {D : Type (u + 1)} [Category.{u} 
     (p : D ⥤ BigFppfOver B S hS) [p.IsFibered]
     (hthin : ∀ V : BigFppfOver B S hS, Quiver.IsThin (p.Fiber V))
     (hess : ∀ V : BigFppfOver B S hS, EssentiallySmall.{u} (p.Fiber V)) :
-    CategoryTheory.FunctorToTypes.Small.{u} p.isoClassPresheaf := fun V =>
+    CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf p) := fun V =>
   (CategoryTheory.Functor.small_isoClassPresheaf_obj_iff_essentiallySmall.{u} p V.unop
     (hthin V.unop)).2 (hess V.unop)
 
 section Engine
 
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **A stack in setoids with a flat presentation is representable by an algebraic space.**
 
@@ -119,7 +121,7 @@ used, only the presentation data it provides. The last step is the bootstrap the
 Stacks 04S6 part (3), `AlgebraicGeometry.Space.isBootstrapAlgebraicSpaceAlongFlatSurjection`,
 applied to the model of the presheaf of isomorphism classes of `𝒳`. -/
 theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_flatPresentation (f : 𝒰 ⟶ 𝒳)
-    (h𝒳 : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hess : ∀ V : BigFppfOver B S hS, EssentiallySmall.{u} (𝒳.val.p.Fiber V))
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
@@ -141,12 +143,12 @@ theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_flatPresentation 
     (Space.isFlat_isLocalAtTarget_fpqc B S hS).of_le
       (Space.fppfPrecoverage_le_fpqcPrecoverage B S hS)
   obtain ⟨h𝒰set, h𝒰iso⟩ := (isRepresentableByAlgebraicSpace_iff B S hS 𝒰).1 h𝒰
-  have h𝒳set : 𝒳.val.p.IsFiberedInSetoids := ⟨𝒳.isFiberedInGroupoids, h𝒳.fiber_isThin⟩
+  have h𝒳set : (CategoryTheory.Functor.IsFiberedInSetoids 𝒳.val.p) := ⟨𝒳.isFiberedInGroupoids, h𝒳.fiber_isThin⟩
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   have : 𝒰.val.p.IsFibered := 𝒰.isFiberedInGroupoids.isFibered
-  have : CategoryTheory.FunctorToTypes.Small.{u} 𝒳.val.p.isoClassPresheaf :=
+  have : CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf 𝒳.val.p) :=
     small_isoClassPresheaf_of_isThin_fiber B S hS 𝒳.val.p h𝒳.fiber_isThin hess
-  have : CategoryTheory.FunctorToTypes.Small.{u} 𝒰.val.p.isoClassPresheaf :=
+  have : CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf 𝒰.val.p) :=
     small_isoClassPresheaf_of_isAlgebraicSpaceIsoClassPresheaf B S hS _ h𝒰iso
   have h𝒰model : IsAlgebraicSpace B S hS
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒰.val.p) :=
@@ -154,13 +156,13 @@ theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_flatPresentation 
       h𝒰iso
   have h𝒳sheaf := isSheaf_isoClassPresheafModel B S hS 𝒳.val.p h𝒳
   -- the two categories as categories fibred in setoids, and the induced map of models
-  let 𝒳s : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk 𝒳.val h𝒳set
-  let 𝒰s : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk 𝒰.val h𝒰set
+  let 𝒳s : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk 𝒳.val h𝒳set
+  let 𝒰s : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk 𝒰.val h𝒰set
   let fs : 𝒰s ⟶ 𝒳s := Bicategory.InducedBicategory.mkHom f.hom
   let a := CategoryTheory.Functor.isoClassPresheafModelMap.{u} 𝒰s.val.p 𝒳s.val.p
-    (CatFiberedInGroupoids.homFunctor_comp_p fs)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p fs)
   have ha : IsoClassCompatible B S hS fs
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒰s.val.p)
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒳s.val.p)
@@ -168,7 +170,7 @@ theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_flatPresentation 
       (CategoryTheory.Functor.isoClassPresheafModelEquiv.{u} 𝒳s.val.p) a := fun W z =>
     CategoryTheory.Functor.isoClassPresheafModelMap_app_isoClassMk.{u} 𝒰s.val.p 𝒳s.val.p _ z
   have hfrep : IsRepresentableByAlgebraicSpaces B S hS
-      (CatFiberedInSetoids.inclusion.map fs).hom := hf
+      (CategoryTheory.CatFiberedInSetoids.inclusion.map fs).hom := hf
   have harep := (isoClassMap_isRepresentableByAlgebraicSpaces_iff_model.{u, u, u + 1}
     B S hS fs a ha).2 hfrep
   -- Stacks 04S6 part (3) on the model of the presheaf of isomorphism classes of `𝒳`
@@ -186,7 +188,7 @@ end Engine
 
 section AlgebraicStack
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **The implication (1) ⟹ (3) of Stacks 04SZ.** An algebraic stack over the big fppf site of
 `S` which is a stack in setoids for the fppf topology is representable by an algebraic space over
@@ -199,7 +201,7 @@ the `Type u` model of the presheaf of isomorphism classes available. The bootstr
 Stacks 04S6 part (3) then makes that model an algebraic space. -/
 theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids
     (halg : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (h𝒳 : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS)) :
+    (h𝒳 : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS))) :
     IsRepresentableByAlgebraicSpace B S hS 𝒳 := by
   have hess : ∀ V : BigFppfOver B S hS, EssentiallySmall.{u} (𝒳.val.p.Fiber V) :=
     essentiallySmall_fiber_algebraicStack B S hS ⟨𝒳, halg⟩
@@ -228,8 +230,8 @@ implication (1) ⟹ (3) is
 @[stacks 04SZ]
 theorem isStackInSetoids_tfae (halg : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     List.TFAE
-      [𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS),
-        (RelativeInertia.π 𝒳.val.p : AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence,
+      [(CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)),
+        (CategoryTheory.RelativeInertia.π 𝒳.val.p : CategoryTheory.AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence,
         IsRepresentableByAlgebraicSpace B S hS 𝒳] := by
   tfae_have 1 ↔ 2 :=
     isStackInSetoids_iff_inertiaProjection_isEquivalence_of_isAlgebraicStack B S hS 𝒳 halg
@@ -242,3 +244,4 @@ end AlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

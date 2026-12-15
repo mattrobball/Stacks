@@ -28,16 +28,18 @@ The proof is that of the base's absolute statement with the terminal scheme repl
 * [Stacks Project, Tag 075S](https://stacks.math.columbia.edu/tag/075S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : Scheme.{u}) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
 
 /-- The view over `T`, along `g : S ⟶ T`, of an algebraic stack over `S` (Stacks 04X6). -/
 noncomputable abbrev viewAlong (𝒳 : AlgebraicStacks.{u, w} B S hS) :
@@ -112,3 +114,4 @@ theorem isQuasiCompactMorphism_of_isQuasiCompactStack_of_isQuasiSeparatedAbs
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

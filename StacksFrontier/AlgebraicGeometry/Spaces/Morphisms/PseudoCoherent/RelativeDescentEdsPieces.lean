@@ -43,29 +43,31 @@ recovered from its own source data by `withSource`, definitionally.
 * [Stacks Project, Tag 08GN](https://stacks.math.columbia.edu/tag/08GN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_RelativeDescentEdsPieces {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_RelativeDescentEdsPieces
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 section EdsPreimageMaps
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
@@ -96,9 +98,9 @@ theorem edsPreimageOpenMap_hom_comp_fromPreimage :
     (edsPreimageOpenMap hsq p p' q hq).hom ≫ U₀.fromPreimage p.hom = U₀.fromPreimage p'.hom := by
   refine (cancel_mono U₀.ι).1 ?_
   have h₁ : U₀.fromPreimage p.hom ≫ U₀.ι = (U₀.preimage p.hom).ι ≫ p.hom :=
-    (Subfunctor.isPullback_preimage p.hom U₀).w
+    (CategoryTheory.Subfunctor.isPullback_preimage p.hom U₀).w
   have h₂ : U₀.fromPreimage p'.hom ≫ U₀.ι = (U₀.preimage p'.hom).ι ≫ p'.hom :=
-    (Subfunctor.isPullback_preimage p'.hom U₀).w
+    (CategoryTheory.Subfunctor.isPullback_preimage p'.hom U₀).w
   have h₃ := edsPreimageOpenMap_hom_comp_ι hsq p p' q hq
   have h₄ : q.hom ≫ p.hom = p'.hom := congrArg (fun φ => φ.hom) hq
   exact ((Category.assoc _ _ _).trans (congrArg _ h₁)).trans
@@ -160,8 +162,8 @@ end EdsPreimageMaps
 
 namespace RelativeDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-! ### Source data above a fixed inverse system -/
 
@@ -336,7 +338,7 @@ abbrev edsOpenSource (hfp : IsFinitePresentation B S hS Uo.ι) :
   toX₀ i hi := Uo.fromPreimage (D.toX₀ i hi)
   toYᵢ i hi := (Uo.preimage (D.toX₀ i hi)).ι ≫ D.toYᵢ i hi
   stage_isPullback i hi :=
-    (Subfunctor.isPullback_preimage (D.toX₀ i hi) Uo).flip.paste_horiz (D.stage_isPullback i hi)
+    (CategoryTheory.Subfunctor.isPullback_preimage (D.toX₀ i hi) Uo).flip.paste_horiz (D.stage_isPullback i hi)
   fᵢⱼ i j hi hj hij := (edsPreimageOpenMap (W₀ := D.initialSource) hsq (D.stageToInitial ⟨i, hi⟩)
     (D.stageToInitial ⟨j, hj⟩) (D.sourceTransition (i := ⟨i, hi⟩) (j := ⟨j, hj⟩) hij)
     (D.sourceTransition_comp_stageToInitial _)).hom
@@ -353,7 +355,7 @@ abbrev edsOpenSource (hfp : IsFinitePresentation B S hS Uo.ι) :
   toInitial := Uo.fromPreimage D.toInitial
   toLimit := (Uo.preimage D.toInitial).ι ≫ D.toLimit
   limit_isPullback :=
-    (Subfunctor.isPullback_preimage D.toInitial Uo).flip.paste_horiz D.limit_isPullback
+    (CategoryTheory.Subfunctor.isPullback_preimage D.toInitial Uo).flip.paste_horiz D.limit_isPullback
   fᵢ i hi := (edsPreimageOpenMap (W₀ := D.initialSource) hsq (D.stageToInitial ⟨i, hi⟩)
     D.limitToInitial (D.sourceProjection ⟨i, hi⟩) (D.sourceProjection_comp_stageToInitial _)).hom
   fᵢ_toYᵢ i hi :=
@@ -418,7 +420,7 @@ the square, with the transitions and projections of
 `AlgebraicGeometry.Space.edsPreimageInterMap`. -/
 abbrev edsInterSource (hfp : IsFinitePresentation B S hS (pullback.fst Uo.ι fV ≫ Uo.ι)) :
     SourceData B S hS D.Y D.limitCone D.i₀ where
-  X₀ := pullback Uo.ι fV
+  X₀ := Limits.pullback Uo.ι fV
   p₀ := (pullback.fst Uo.ι fV ≫ Uo.ι) ≫ D.p₀
   initial_isAlgebraicSpace := (edsInter B S hS (W := D.initialSource) hsq).property
   initial_isFlat := isFlat_comp B S hS (edsInter B S hS (W := D.initialSource) hsq).property
@@ -473,3 +475,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

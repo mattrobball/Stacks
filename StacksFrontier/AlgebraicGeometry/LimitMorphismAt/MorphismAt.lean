@@ -56,17 +56,19 @@ rather than eventually.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 
 namespace MorphismAt
 
-variable {D : LimitNoetherianSituation.{v, u} I} {X Y : Scheme.{u}}
+variable {D : LimitNoetherianSituation.{v, u} I} {X Y : AlgebraicGeometry.Scheme.{u}}
   {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
   {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
   {i₀ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀}
@@ -75,9 +77,9 @@ variable {D : LimitNoetherianSituation.{v, u} I} {X Y : Scheme.{u}}
 good diagram is separated over its stage, then two morphisms of image systems inducing the same
 morphism `f` on the limits agree at every stage above `i₀` — not merely at all sufficiently late
 stages, as Stacks 0CNR asserts in general. -/
-theorem app_eq [IsSeparated GY.modelMap] (F F' : MorphismAt D f GX GY i₀ hX hY)
+theorem app_eq [AlgebraicGeometry.IsSeparated GY.modelMap] (F F' : MorphismAt D f GX GY i₀ hX hY)
     (j : Over (op i₀))
-    [QuasiCompact (GX.stageMap ((Over.map (homOfLE hX).op).obj j))] :
+    [AlgebraicGeometry.QuasiCompact (GX.stageMap ((Over.map (homOfLE hX).op).obj j))] :
     F.maps.app j = F'.maps.app j :=
   eq_of_isSchemeTheoreticallyDominant
     (GX.isSchemeTheoreticallyDominant_π ((Over.map (homOfLE hX).op).obj j))
@@ -87,9 +89,9 @@ theorem app_eq [IsSeparated GY.modelMap] (F F' : MorphismAt D f GX GY i₀ hX hY
 
 /-- In the separated case the two morphisms of image systems are equal, not merely equal at each
 stage. -/
-theorem ext_of_isSeparated [IsSeparated GY.modelMap] (F F' : MorphismAt D f GX GY i₀ hX hY)
+theorem ext_of_isSeparated [AlgebraicGeometry.IsSeparated GY.modelMap] (F F' : MorphismAt D f GX GY i₀ hX hY)
     (hqc : ∀ j : Over (op i₀),
-      QuasiCompact (GX.stageMap ((Over.map (homOfLE hX).op).obj j))) :
+      AlgebraicGeometry.QuasiCompact (GX.stageMap ((Over.map (homOfLE hX).op).obj j))) :
     F.maps = F'.maps := by
   ext j
   have := hqc j
@@ -98,3 +100,4 @@ theorem ext_of_isSeparated [IsSeparated GY.modelMap] (F F' : MorphismAt D f GX G
 end MorphismAt
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

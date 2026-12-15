@@ -54,11 +54,13 @@ isomorphic as well.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 04HD "cocontinuity"
   CategoryTheory.GrothendieckTopology.instIsCocontinuousOverMapOver
@@ -88,7 +90,7 @@ private instance bigSyntomicOver_hasEqualizers (B : BigSyntomicSite.{u})
 variable (B : BigSyntomicSite.{u}) {T S : B.category} (f : T ⟶ S)
 
 private instance bigSyntomicOverMap_preservesLimitsOfConnectedShape
-    {I : Type*} [SmallCategory I] [IsConnected I]
+    {I : Type*} [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over T)] [HasLimitsOfShape I (Over S)] :
     PreservesLimitsOfShape I (Over.map f) := by
   have h : PreservesLimitsOfShape I ((Over.map f) ⋙ Over.forget S) := by
@@ -118,12 +120,12 @@ public noncomputable def bigSyntomicMorphismOfTopoi : MorphismOfTopoi
     { pushforward := F.sheafPushforwardCocontinuous (Type (u + 1))
         (BigSyntomicOver.topology B T.obj T.property)
         (BigSyntomicOver.topology B S.obj S.property)
-      inverseImage := F.sheafPullbackCocontinuous (Type (u + 1))
+      inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous F (Type (u + 1))
         (BigSyntomicOver.topology B T.obj T.property)
-        (BigSyntomicOver.topology B S.obj S.property)
-      adj := F.sheafAdjunctionPullbackCocontinuous (Type (u + 1))
+        (BigSyntomicOver.topology B S.obj S.property))
+      adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous F (Type (u + 1))
         (BigSyntomicOver.topology B T.obj T.property)
-        (BigSyntomicOver.topology B S.obj S.property)
+        (BigSyntomicOver.topology B S.obj S.property))
       preservesFiniteLimits := inferInstance }
 
 /-- **Stacks Project, Tag 04HD.** The big syntomic morphism of topoi defined by postcomposition
@@ -135,7 +137,7 @@ public noncomputable def bigSyntomicMorphismPushforwardIso :
       (Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (BigSyntomicOver.topology B S.obj S.property)
         (BigSyntomicOver.topology B T.obj T.property) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
 
 /-- **Stacks Project, Tag 04HD.** The lower shriek on big syntomic sheaves is left adjoint to
 inverse image. -/
@@ -145,15 +147,15 @@ public noncomputable def bigSyntomicLowerShriekAdjunction :
       (BigSyntomicOver.topology B T.obj T.property)
       (BigSyntomicOver.topology B S.obj S.property) ⊣
         (bigSyntomicMorphismOfTopoi B f).inverseImage :=
-  (((Over.map f).sheafAdjunctionLowerShriek (Type (u + 1))
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (Over.map f) (Type (u + 1))
       (BigSyntomicOver.topology B T.obj T.property)
-      (BigSyntomicOver.topology B S.obj S.property)).ofNatIsoLeft
+      (BigSyntomicOver.topology B S.obj S.property))).ofNatIsoLeft
     (Functor.sheafPullbackConstruction.sheafPullbackIso (Over.map f) (Type (u + 1))
       (BigSyntomicOver.topology B T.obj T.property)
       (BigSyntomicOver.topology B S.obj S.property)).symm).ofNatIsoRight
-    ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1))
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f) (Type (u + 1))
       (BigSyntomicOver.topology B T.obj T.property)
-      (BigSyntomicOver.topology B S.obj S.property)).symm
+      (BigSyntomicOver.topology B S.obj S.property))).symm
 
 /-- **Stacks Project, Tag 04HD.** The lower shriek preserves fibre products. -/
 @[stacks 04HD "lower_shriek", instance]
@@ -162,7 +164,7 @@ public theorem bigSyntomicLowerShriek_preservesPullbacks :
       ((Over.map f).sheafPullback (Type (u + 1))
         (BigSyntomicOver.topology B T.obj T.property)
         (BigSyntomicOver.topology B S.obj S.property)) :=
-  Functor.preservesLimitsOfShape_sheafPullback
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (Over.map f) (BigSyntomicOver.topology B T.obj T.property)
     (BigSyntomicOver.topology B S.obj S.property) (I := WalkingCospan)
 
@@ -173,8 +175,9 @@ public theorem bigSyntomicLowerShriek_preservesEqualizers :
       ((Over.map f).sheafPullback (Type (u + 1))
         (BigSyntomicOver.topology B T.obj T.property)
         (BigSyntomicOver.topology B S.obj S.property)) :=
-  Functor.preservesLimitsOfShape_sheafPullback
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (Over.map f) (BigSyntomicOver.topology B T.obj T.property)
     (BigSyntomicOver.topology B S.obj S.property) (I := WalkingParallelPair)
 
 end AlgebraicGeometry
+end Stacks

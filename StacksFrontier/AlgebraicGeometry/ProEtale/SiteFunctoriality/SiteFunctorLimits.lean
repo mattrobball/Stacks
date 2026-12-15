@@ -29,20 +29,22 @@ faithful.
 * [Stacks Project, Tag 098Q](https://stacks.math.columbia.edu/tag/098Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Composing the structure morphism of a slice object with `f : T ⟶ S` preserves connected
 limits, since the slice-forgetful functor of `S` creates them and sends composition along `f`
 to the slice-forgetful functor of `T`. -/
 public instance overMap_preservesLimitsOfShape_of_isConnected
     (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
-    {I : Type*} [Category I] [IsConnected I] :
+    {I : Type*} [Category I] [CategoryTheory.IsConnected I] :
     PreservesLimitsOfShape I (Over.map f) := by
   have h : PreservesLimitsOfShape I ((Over.map f) ⋙ Over.forget S) := by
     rw [Over.mapForget_eq]
@@ -53,7 +55,7 @@ public instance overMap_preservesLimitsOfShape_of_isConnected
 big pro-étale slice. -/
 @[stacks 098Q "preservation of fibre products"]
 public instance smallProetaleInclusion_preservesPullbacks
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     PreservesLimitsOfShape WalkingCospan (SmallProetale.inclusion B S hS) := by
   let : CreatesLimitsOfShape WalkingCospan (SmallProetale.toScheme B S hS) :=
     smallProetale_createsPullbacks B S hS
@@ -78,7 +80,7 @@ public instance smallProetaleInclusion_preservesPullbacks
 
 /-- Equalizers in the small pro-étale site remain equalizers in the big pro-étale slice. -/
 public instance smallProetaleInclusion_preservesEqualizers
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     PreservesLimitsOfShape WalkingParallelPair (SmallProetale.inclusion B S hS) := by
   have hscheme : PreservesLimitsOfShape WalkingParallelPair
       (SmallProetale.inclusion B S hS ⋙
@@ -103,3 +105,4 @@ public instance smallProetaleInclusion_preservesEqualizers
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

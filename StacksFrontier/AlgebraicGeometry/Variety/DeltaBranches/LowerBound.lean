@@ -31,11 +31,13 @@ the one defined using a strict henselization.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- For a strictly henselian local ring the number of geometric branches is the number of its
 own minimal primes. -/
@@ -48,8 +50,8 @@ public theorem numberOfGeometricBranchesOfLocalRing_eq_encard_minimalPrimes_of_s
   let : CommRing T := D.commRing
   let : IsLocalRing T := D.isLocalRing
   let : Algebra S T := D.algebra
-  let : IsHenselization S L T := D.isHenselization
-  let : IsHenselization S (ResidueField S) S :=
+  let : IsLocalRing.IsHenselization S L T := D.isHenselization
+  let : IsLocalRing.IsHenselization S (ResidueField S) S :=
     .of_ind_etale inferInstance
       ((CommAlgCat.etale S).le_ind _ (show Algebra.Etale S S from inferInstance))
       ⟨RingEquiv.refl _, fun _ ↦ rfl⟩
@@ -72,12 +74,12 @@ public lemma deltaInvariant_ge_numberOfGeometricBranches_sub_one
   let : CommRing Ash := D.commRing
   let : IsLocalRing Ash := D.isLocalRing
   let : Algebra A Ash := D.algebra
-  let : IsHenselization A (SeparableClosure (ResidueField A)) Ash := D.isHenselization
+  let : IsLocalRing.IsHenselization A (SeparableClosure (ResidueField A)) Ash := D.isHenselization
   let : IsReduced Ash :=
-    strictHenselization_isReduced
+    IsLocalRing.strictHenselization_isReduced
       (A := A) (Ash := Ash) (SeparableClosure (ResidueField A))
   have hNagataAsh : IsNagataRing Ash :=
-    strictHenselization_isNagataRing
+    IsLocalRing.strictHenselization_isNagataRing
       (A := A) (Ash := Ash) (SeparableClosure (ResidueField A)) hA
   have hdelta := Stacks.Curves.deltaInvariant_strictHenselization
     A Ash (SeparableClosure (ResidueField A)) hA hdim
@@ -94,3 +96,4 @@ public lemma deltaInvariant_ge_numberOfGeometricBranches_sub_one
       Ash hNagataAsh
 
 end Ring
+end Stacks

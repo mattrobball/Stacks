@@ -9,7 +9,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.EtalePermanence
 public import StacksFrontier.AlgebraicGeometry.Spaces.FinitePresentationSliceGlueing
 public import StacksFrontier.AlgebraicGeometry.Spaces.ThickeningMorphisms
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -71,14 +73,15 @@ spaces-étale site of `Y` whose base change is the given object.
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Morphism
 
@@ -144,3 +147,4 @@ end Subspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

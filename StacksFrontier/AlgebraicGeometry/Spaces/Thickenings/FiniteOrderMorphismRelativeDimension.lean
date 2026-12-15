@@ -84,17 +84,19 @@ inserts the coercion.
 * [Stacks Project, Tag 09ZZ](https://stacks.math.columbia.edu/tag/09ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CartesianFiniteOrderMorphismOfThickenings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- In a cartesian morphism of thickenings of algebraic spaces whose ambient morphism `f'` is
 locally of finite type, `f` has relative dimension `d` exactly when `f'` does.
@@ -148,3 +150,4 @@ end CartesianFiniteOrderMorphismOfThickenings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

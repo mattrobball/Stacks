@@ -49,14 +49,14 @@ universe u
 
 namespace Stacks.Groupoids
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **An internal equivalence relation induces an equivalence relation on points.** For an
 internal equivalence relation `p, q : R ⟶ U` and any object `T`, the relation on `T ⟶ U` which
 holds of `x` and `y` when some `T ⟶ R` has images `x` and `y` is an equivalence relation. -/
 theorem equivalence_of_equivalenceRelation_hom {C : Type*} [Category C] {R U : C}
     {p q : R ⟶ U} (e : EquivalenceRelation p q) (T : C) :
-    Equivalence (fun x y : T ⟶ U => ∃ r : T ⟶ R, r ≫ p = x ∧ r ≫ q = y) := by
+    _root_.Equivalence (fun x y : T ⟶ U => ∃ r : T ⟶ R, r ≫ p = x ∧ r ≫ q = y) := by
   constructor
   · intro x
     exact ⟨x ≫ e.r, by simp, by simp⟩

@@ -42,9 +42,10 @@ represented by an object of the site.
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -70,16 +71,16 @@ private theorem exists_isPullback_affine_of_factorsThroughStage
     (U : BigFppfOver B S hS)
     (g : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I)) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
       IsPullback q
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA f)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
           formalSpectrumInclusion D I) ∧
       IsAffineHom ((BigFppfOver.toScheme B S hS).map p) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let T := BigAffineFppf.inclusion B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : PreservesLimitsOfShape WalkingCospan F :=
@@ -114,11 +115,11 @@ theorem exists_isPullback_formalSpectrumMap_of_factorsThroughStage
     (U : BigFppfOver B S hS)
     (g : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I)) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
       IsPullback q
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA f)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
           formalSpectrumInclusion D I) := by
   obtain ⟨V, p, q, hpb, -⟩ :=
     exists_isPullback_affine_of_factorsThroughStage B S hS hA hC D E f hf I U g
@@ -138,11 +139,11 @@ theorem exists_isPullback_formalSpectrumMap_of_factorsThroughStage'
     (U : BigFppfOver B S hS)
     (g : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I)) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
       IsPullback q
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA f)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
           formalSpectrumInclusion D I) ∧
       IsAffineHom ((BigFppfOver.toScheme B S hS).map p) := by
   exact exists_isPullback_affine_of_factorsThroughStage B S hS hA hC D E f hf I U g
@@ -152,14 +153,14 @@ quotient stage.** -/
 theorem exists_factorsThroughStage_of_isQuasiCompactObject
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
     (U : BigFppfOver B S hS)
-    (hU : (BigFppfOver.topology B S hS).IsQuasiCompactObject U)
-    (ξ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) U))
+    (ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
       (g : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I)),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
         formalSpectrumInclusion D I = ξ := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : Nonempty (OrderDual { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :=
     ⟨OrderDual.toDual ⟨hA.1.choose, hA.1.choose_spec⟩⟩
@@ -181,12 +182,12 @@ theorem exists_isPullback_formalSpectrumMap_of_isQuasiCompactObject
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
     (hf : RingHom.IsTaut f.toRingHom) (U : BigFppfOver B S hS)
-    (hU : (BigFppfOver.topology B S hS).IsQuasiCompactObject U)
-    (ξ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) U))
+    (ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
       IsPullback q
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA f) ξ ∧
       IsAffineHom ((BigFppfOver.toScheme B S hS).map p) := by
   obtain ⟨I, g, hg⟩ := exists_factorsThroughStage_of_isQuasiCompactObject B S hS hA D U hU ξ
@@ -202,11 +203,11 @@ theorem exists_isPullback_formalSpectrumMap_of_isAffine
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
     (hf : RingHom.IsTaut f.toRingHom) (U : BigFppfOver B S hS)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj U)]
-    (ξ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
+    (ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
       IsPullback q
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA f) ξ ∧
       IsAffineHom ((BigFppfOver.toScheme B S hS).map p) :=
   exists_isPullback_formalSpectrumMap_of_isQuasiCompactObject B S hS hA hC D E f hf U
@@ -219,21 +220,21 @@ theorem exists_isPullback_formalSpectrumMap_of_isAffine
 theorem small_formalSpectrum_sections_of_isQuasiCompactObject
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
     (U : BigFppfOver B S hS)
-    (hU : (BigFppfOver.topology B S hS).IsQuasiCompactObject U) :
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) U)) :
     Small.{u} ((formalSpectrum D).obj.obj (Opposite.op U)) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let T := BigAffineFppf.inclusion B S hS
   apply small_of_surjective
     (f := fun p : Σ I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I },
           (U ⟶ T.obj (D.stage I)) =>
-      Sheaf.sectionEquiv J (F.map p.2 ≫ formalSpectrumInclusion D p.1))
+      CategoryTheory.Sheaf.sectionEquiv J (F.map p.2 ≫ formalSpectrumInclusion D p.1))
   intro x
   obtain ⟨I, g, hg⟩ := exists_factorsThroughStage_of_isQuasiCompactObject B S hS hA D U hU
-    ((Sheaf.sectionEquiv J).symm x)
-  exact ⟨⟨I, g⟩, (congrArg (Sheaf.sectionEquiv J) hg).trans
-    ((Sheaf.sectionEquiv J).apply_symm_apply x)⟩
+    ((CategoryTheory.Sheaf.sectionEquiv J).symm x)
+  exact ⟨⟨I, g⟩, (congrArg (CategoryTheory.Sheaf.sectionEquiv J) hg).trans
+    ((CategoryTheory.Sheaf.sectionEquiv J).apply_symm_apply x)⟩
 
 /-- **The sections of a formal spectrum over an arbitrary object of the site are
 `u`-small.** -/
@@ -269,3 +270,4 @@ theorem small_formalSpectrum_sections
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

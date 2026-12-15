@@ -55,12 +55,12 @@ universe u
 
 namespace Stacks.AbelMap
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
 
 /-- Every fibre `X_t` of the base change `X_T ⟶ T` carries the restriction of `ℒ` with Euler
 characteristic `n`: `dim_{κ(t)} H⁰(X_t, ℒ_t) - dim_{κ(t)} H¹(X_t, ℒ_t) = n` for all `t ∈ T`. -/
-def HasFibreEuler (T : BigFppfOver B (Spec (.of k)) hk) (L : (baseChange B hX hk f T).Modules)
+def HasFibreEuler (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (L : (PicardFunctor.baseChange B hX hk f T).Modules)
     (n : ℤ) : Prop :=
   ∀ t : B.inclusion.obj T.left,
     (Module.finrank ((B.inclusion.obj T.left).residueField t)
@@ -73,14 +73,14 @@ of an invertible module `ℒ` on a base change `X_T` exactly when every fibre of
 characteristic `d + 1 - g`, where `g` is the genus of `X`. This is how [Stacks, Tag 0BA0] describes
 `Pic^d_{X/k}`, by way of [Stacks, Tag 0B9T]. -/
 def IsDegreeComponent (d : ℤ) (P : Subfunctor (picardFunctor B hX hk f)) : Prop :=
-  ∀ (T : BigFppfOver B (Spec (.of k)) hk) (L : (baseChange B hX hk f T).Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible (baseChange B hX hk f T).presheaf
-      (Stacks.RingedSpace.structureIsSheaf (baseChange B hX hk f T).toRingedSpace) L),
+  ∀ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (L : (PicardFunctor.baseChange B hX hk f T).Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible (PicardFunctor.baseChange B hX hk f T).presheaf
+      (Stacks.RingedSpace.structureIsSheaf (PicardFunctor.baseChange B hX hk f T).toRingedSpace) L),
     (toPicardFunctor B hX hk f).app (op T)
         (Stacks.SheafOfModules.picardClass _ _ L hL) ∈ P.obj (op T) ↔
-      HasFibreEuler B hX hk f T L (d + 1 - genus (B.inclusion.map f))
+      HasFibreEuler B hX hk f T L (d + 1 - AlgebraicGeometry.genus (B.inclusion.map f))
 
-variable [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+variable [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
 
 /-- A smooth curve is smooth of relative dimension one. -/
@@ -89,10 +89,10 @@ instance smoothOfRelativeDimension_one :
   AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k _
 
 /-- **Every fibre of the sheaf of a degree-`d` family has Euler characteristic `d + 1 - g`.** -/
-theorem hasFibreEuler_hilbertFamily {d : ℕ} (T : BigFppfOver B (Spec (.of k)) hk)
+theorem hasFibreEuler_hilbertFamily {d : ℕ} (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (D : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map f))
       (Over.mk (B.inclusion.map T.hom)) d) :
-    HasFibreEuler B hX hk f T (divisorSheaf D.ideal) (d + 1 - genus (B.inclusion.map f)) :=
+    HasFibreEuler B hX hk f T (divisorSheaf D.ideal) (d + 1 - AlgebraicGeometry.genus (B.inclusion.map f)) :=
   fun t => fibreEuler_divisorSheaf (B.inclusion.map f) D t
 
 variable {d : ℕ} {P : Subfunctor (picardFunctor B hX hk f)}
@@ -100,7 +100,7 @@ variable {d : ℕ} {P : Subfunctor (picardFunctor B hX hk f)}
 
 include hP in
 /-- **The class of `𝒪(D)` of a degree-`d` family lies in the degree-`d` component.** -/
-theorem toPicardFunctor_picardClass_mem (T : BigFppfOver B (Spec (.of k)) hk)
+theorem toPicardFunctor_picardClass_mem (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (D : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map f))
       (Over.mk (B.inclusion.map T.hom)) d) :
     (toPicardFunctor B hX hk f).app (op T) D.picardClass ∈ P.obj (op T) :=
@@ -109,15 +109,15 @@ theorem toPicardFunctor_picardClass_mem (T : BigFppfOver B (Spec (.of k)) hk)
     (by exact_mod_cast hasFibreEuler_hilbertFamily B hX hk f T D)
 
 /-- The class of `𝒪(D)` of a degree-`d` family, as a point of the degree-`d` component. -/
-def familyPoint (T : BigFppfOver B (Spec (.of k)) hk)
+def familyPoint (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (D : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map f))
       (Over.mk (B.inclusion.map T.hom)) d) : P.toFunctor.obj (op T) :=
   ⟨_, toPicardFunctor_picardClass_mem B hX hk f hP T D⟩
 
-variable (H : BigFppfOver B (Spec (.of k)) hk)
+variable (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
   (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
     (Over.mk (B.inclusion.map H.hom)) d)
-  {Pd : BigFppfOver B (Spec (.of k)) hk} (R : P.toFunctor.RepresentableBy Pd)
+  {Pd : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (R : P.toFunctor.RepresentableBy Pd)
 
 /-- **Stacks Project, Tag 0BA0, clause (4): the morphism `γ_d : Hilb^d_{X/k} ⟶ Pic^d_{X/k}`.**
 The morphism that the Yoneda lemma assigns to the class of the invertible sheaf `𝒪(D_univ)` of
@@ -125,10 +125,10 @@ the universal degree-`d` family on `X ×_k H`, which lies in the degree-`d` comp
 def abelMap : H ⟶ Pd :=
   R.homEquiv.symm (familyPoint B hX hk f hP H (hH.family (𝟙 _)))
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)] in
 /-- Restricting the class of the universal family along a `T`-point of `H` gives the class of
 the family that point classifies. -/
-theorem picardMap_universal {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
+theorem picardMap_universal {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
     picardMap B hX hk f t (hH.family (𝟙 _)).picardClass =
       (hH.family (testMap B hk t)).picardClass := by
   refine Stacks.Hilbert.HilbertFamily.schemePullbackClass_picardClass
@@ -140,7 +140,7 @@ theorem picardMap_universal {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) 
 /-- **Stacks Project, Tag 0BA0, clause (4): the defining property of `γ_d`.** The point of
 `Pic^d_{X/k}` that `γ_d` assigns to a `T`-point of `Hilb^d_{X/k}`, that is to a degree-`d` family
 `D` on `X ×_k T`, is the class of the invertible sheaf `𝒪(D)`. -/
-theorem homEquiv_comp_abelMap {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
+theorem homEquiv_comp_abelMap {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
     R.homEquiv (t ≫ abelMap B hX hk f hP H hH R) =
       familyPoint B hX hk f hP T (hH.family (testMap B hk t)) := by
   rw [R.homEquiv_comp, abelMap, Equiv.apply_symm_apply]

@@ -26,15 +26,17 @@ the identity of `QCoh(𝒪_𝒳)`.  For `L = LQCoh^fbc(𝒪_𝒳)` this is **Sta
 * [Stacks Project, Tag 0781](https://stacks.math.columbia.edu/tag/0781)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (L : ObjectProperty (Stack.fppfModules B S hS 𝒳))
   (hL : ∀ M : quasicoherentModules B S hS 𝒳, L ((quasicoherentInclusion B S hS 𝒳).obj M))
   (hsep : HasSeparator (quasicoherentModules B S hS 𝒳))
@@ -65,3 +67,4 @@ def subcategoryCoheratorCompIsoOfSeparator :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

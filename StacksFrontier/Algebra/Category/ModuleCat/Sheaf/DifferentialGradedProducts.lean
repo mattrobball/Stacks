@@ -47,11 +47,13 @@ a ringed site `X` is the case `R := X.ringSheaf`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe t a m w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -254,3 +256,4 @@ end
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

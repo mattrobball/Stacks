@@ -150,7 +150,7 @@ registered on this theorem; it is registered on
 `completedLocalCohomologyDerivedCompletionIsoLimit` below, where nothing is assumed. -/
 theorem isIso_completedLocalCohomologyToLimit_of_isMittagLeffler
     (I J : Ideal A) (hJ : J.FG) (M : ModuleCat.{u} A) (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (Dualizing.adicQuotientLocalCohomologySystem A I J hJ M) K) (i : ℤ)
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (Dualizing.adicQuotientLocalCohomologySystem A I J hJ M) K) (i : ℤ)
     (hML : IsMittagLefflerCategorical
       (Dualizing.adicQuotientLocalCohomologySystem A I J hJ M ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (i - 1))) :
@@ -176,7 +176,7 @@ sequence vanishes because the system `n ↦ H^{i-1}_𝔪(M/IⁿM)` is Mittag-Lef
 theorem isIso_completedLocalCohomologyToLimit
     [IsLocalRing A] [IsNoetherianRing A] (I : Ideal A) (M : ModuleCat.{u} A)
     [Module.Finite A M] (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (Dualizing.adicQuotientLocalCohomologySystem A I
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (Dualizing.adicQuotientLocalCohomologySystem A I
       (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal A).fg_of_isNoetherianRing M) K)
     (i : ℤ) :
     IsIso (Dualizing.completedLocalCohomologyToLimit A I (IsLocalRing.maximalIdeal A)
@@ -189,7 +189,7 @@ theorem isIso_completedLocalCohomologyToLimit
 tower `n ↦ RΓ_𝔪(M/IⁿM)` is isomorphic to the inverse limit of the modules `Hⁱ_𝔪(M/IⁿM)`. -/
 def completedLocalCohomologyIsoLimit [IsLocalRing A] [IsNoetherianRing A] (I : Ideal A)
     (M : ModuleCat.{u} A) [Module.Finite A M] (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (Dualizing.adicQuotientLocalCohomologySystem A I
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (Dualizing.adicQuotientLocalCohomologySystem A I
       (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal A).fg_of_isNoetherianRing M) K)
     (i : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K ≅

@@ -45,9 +45,9 @@ namespace Stacks.DerivedIndexing
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.natTransCommShiftRightDerivedFunctorPlusUnit
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] commShiftRightDerivedFunctorPlus
+  natTransCommShiftRightDerivedFunctorPlusUnit
+  isTriangulated_rightDerivedFunctorPlus
 
 variable {A A' B : Type*} [Category* A] [Category* A'] [Category* B] [Abelian A] [Abelian A']
   [Abelian B] [EnoughInjectives A] [EnoughInjectives A'] (P : A' ⥤ A) (Q : A ⥤ B)
@@ -66,7 +66,7 @@ private theorem derivedDeltaFunctorStructure_δ_eq {C D : Type*} [Category* C] [
 instance isIso_rightDerivedPlusUnitSingle_app_of_exact (X : A') :
     IsIso ((rightDerivedPlusUnitSingle P).app X) :=
   haveI := Stacks.Cohomology.LerayDegreewise.isIso_rightDerivedPlusUnitSingle P
-    (Functor.rightAcyclic_of_exact P)
+    (CategoryTheory.Functor.rightAcyclic_of_exact P)
   inferInstance
 
 /-- **The map `R(Q ∘ P)(X[0]) ⟶ RQ(P(X)[0])`** for an exact `P`: the canonical transformation

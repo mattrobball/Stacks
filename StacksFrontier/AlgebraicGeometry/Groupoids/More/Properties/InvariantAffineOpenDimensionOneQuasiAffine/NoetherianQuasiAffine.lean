@@ -85,18 +85,20 @@ stalk.
 * [Stacks Project, Tag 0ABF](https://stacks.math.columbia.edu/tag/0ABF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map of the canonical restriction sends the transport of `x'` along
 `objects_eq` to the image of `x'`. -/
-private lemma restrict_mapObjects_eqToHom_apply {S : Scheme.{u}}
+private lemma restrict_mapObjects_eqToHom_apply {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) (x' : U'.left) :
     (AlgebraicGeometry.GroupoidScheme.restrict G g).hom.mapObjects.left
       ((eqToHom (AlgebraicGeometry.GroupoidScheme.restrict G g).objects_eq.symm).left x') =
@@ -113,19 +115,19 @@ morphism meeting every orbit that corresponds to a point `x'` of the restricting
 invariant affine open neighbourhood of the image of `x'`. This is
 `AlgebraicGeometry.exists_invariant_affine_open_of_restriction_integral` stated for
 `AlgebraicGeometry.GroupoidScheme.restrict` and for a point of the restricting scheme. -/
-private lemma exists_invariant_affineOpen_of_integral_restrict {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) [IsIntegralHom G.source.left]
-    [IsIntegralHom G.target.left] {U' : Over S} (g : U' ⟶ G.objects) [IsIntegralHom g.left]
+private lemma exists_invariant_affineOpen_of_integral_restrict {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsIntegralHom G.source.left]
+    [AlgebraicGeometry.IsIntegralHom G.target.left] {U' : Over S} (g : U' ⟶ G.objects) [AlgebraicGeometry.IsIntegralHom g.left]
     (hOrbit : ∀ x : G.objects.left, ∃ x' : U'.left,
       ∃ r : G.arrows.left, G.source.left r = x ∧ G.target.left r = g.left x')
     (x' : U'.left)
     (hW : ∃ W' : (AlgebraicGeometry.GroupoidScheme.restrict G g).groupoid.objects.left.Opens,
       Stacks.Groupoids.IsInvariantOpen
           (AlgebraicGeometry.GroupoidScheme.restrict G g).groupoid W' ∧
-        IsAffineOpen W' ∧
+        AlgebraicGeometry.IsAffineOpen W' ∧
           ((AlgebraicGeometry.GroupoidScheme.restrict G g).objects_eq.symm ▸ x') ∈ W') :
     ∃ W : G.objects.left.Opens,
-      Stacks.Groupoids.IsInvariantOpen G W ∧ IsAffineOpen W ∧ g.left x' ∈ W := by
+      Stacks.Groupoids.IsInvariantOpen G W ∧ AlgebraicGeometry.IsAffineOpen W ∧ g.left x' ∈ W := by
   obtain ⟨W', hW'inv, hW'aff, hx'⟩ := hW
   have hx'' :
       (eqToHom (AlgebraicGeometry.GroupoidScheme.restrict G g).objects_eq.symm).left x' ∈ W' := by
@@ -150,20 +152,20 @@ moved into that image by the choice of a point of its orbit in the closure of `W
 resulting invariant affine open is pushed back along the restriction by
 [Stacks, Tag 0ABE]. -/
 private lemma exists_invariant_affineOpen_of_isNoetherian_isQuasiAffine
-    (H06AD : ∀ (Y Y' : Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → IsAffine Y → IsAffine Y')
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
-    [IsNoetherian G.objects.left] [G.objects.left.IsQuasiAffine]
+    (H06AD : ∀ (Y Y' : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsAffine Y')
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [AlgebraicGeometry.IsNoetherian G.objects.left] [G.objects.left.IsQuasiAffine]
     (x : G.objects.left)
     (hdim : ∀ y, (∃ r : G.arrows.left, G.source.left r = x ∧ G.target.left r = y) →
       Ring.KrullDimLE 1 (G.objects.left.presheaf.stalk y)) :
     ∃ V : G.objects.left.Opens, Stacks.Groupoids.IsInvariantOpen G V ∧
-      IsAffineOpen V ∧ x ∈ V := by
+      AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V := by
   classical
   obtain ⟨W, W', i, hmono, hWinv, _, hsat, hi, hfree⟩ :=
     AlgebraicGeometry.exists_invariant_thickening_finiteLocallyFree_restriction G
-  have : IsClosedImmersion i := hi.1
-  have : IsLocallyNoetherian W' := LocallyOfFiniteType.isLocallyNoetherian i
+  have : AlgebraicGeometry.IsClosedImmersion i := hi.1
+  have : AlgebraicGeometry.IsLocallyNoetherian W' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
   let m := i ≫ W.ι
   have : NoetherianSpace W' := m.isEmbedding.isInducing.noetherianSpace
   let g : Over.mk (m ≫ G.objects.hom) ⟶ G.objects := Over.homMk m
@@ -171,51 +173,51 @@ private lemma exists_invariant_affineOpen_of_isNoetherian_isQuasiAffine
   have : IsIso (eqToHom K.objects_eq).left := isIso_over_eqToHom_left _
   have : IsIso (eqToHom K.objects_eq.symm).left := isIso_over_eqToHom_left _
   have : IsIso (eqToHom K.arrows_eq).left := isIso_over_eqToHom_left _
-  have : MorphismProperty.RespectsIso @IsImmersion :=
-    MorphismProperty.RespectsIso.mk _ (fun e q _ => IsImmersion.comp e.hom q)
-      (fun e q _ => IsImmersion.comp q e.hom)
-  have hKimm : IsImmersion K.hom.mapObjects.left :=
-    (restriction_mapObjects_property_iff G g K @IsImmersion).2
-      (show IsImmersion m from inferInstance)
-  have : IsLocallyNoetherian K.groupoid.objects.left :=
-    LocallyOfFiniteType.isLocallyNoetherian K.hom.mapObjects.left
-  have hWnoeth : IsLocallyNoetherian (Over.mk (m ≫ G.objects.hom)).left :=
-    show IsLocallyNoetherian W' from inferInstance
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.IsImmersion :=
+    MorphismProperty.RespectsIso.mk _ (fun e q _ => AlgebraicGeometry.IsImmersion.comp e.hom q)
+      (fun e q _ => AlgebraicGeometry.IsImmersion.comp q e.hom)
+  have hKimm : AlgebraicGeometry.IsImmersion K.hom.mapObjects.left :=
+    (restriction_mapObjects_property_iff G g K @AlgebraicGeometry.IsImmersion).2
+      (show AlgebraicGeometry.IsImmersion m from inferInstance)
+  have : AlgebraicGeometry.IsLocallyNoetherian K.groupoid.objects.left :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian K.hom.mapObjects.left
+  have hWnoeth : AlgebraicGeometry.IsLocallyNoetherian (Over.mk (m ≫ G.objects.hom)).left :=
+    show AlgebraicGeometry.IsLocallyNoetherian W' from inferInstance
   obtain ⟨_, _⟩ := (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_of_isLocallyNoetherian
     (AlgebraicGeometry.restrictionSource G g).left).1 hfree.1
   obtain ⟨_, _⟩ := (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_of_isLocallyNoetherian
     (AlgebraicGeometry.restrictionTarget G g).left).1 hfree.2
-  obtain ⟨_, _, _, _⟩ : IsFinite K.groupoid.source.left ∧ Flat K.groupoid.source.left ∧
-      IsFinite K.groupoid.target.left ∧ Flat K.groupoid.target.left := by
+  obtain ⟨_, _, _, _⟩ : AlgebraicGeometry.IsFinite K.groupoid.source.left ∧ AlgebraicGeometry.Flat K.groupoid.source.left ∧
+      AlgebraicGeometry.IsFinite K.groupoid.target.left ∧ AlgebraicGeometry.Flat K.groupoid.target.left := by
     rw [K.source_eq, K.target_eq]
     simp only [Over.comp_left]
     exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
   let gZ : Over.mk (m.imageι ≫ G.objects.hom) ⟶ G.objects := Over.homMk m.imageι
   let R := AlgebraicGeometry.GroupoidScheme.restrict G gZ
-  have : IsClosedImmersion gZ.left := show IsClosedImmersion m.imageι from inferInstance
-  have hRimm : IsClosedImmersion R.hom.mapObjects.left :=
-    (restriction_mapObjects_property_iff G gZ R @IsClosedImmersion).2 inferInstance
-  have : IsLocallyNoetherian R.groupoid.objects.left :=
-    LocallyOfFiniteType.isLocallyNoetherian R.hom.mapObjects.left
+  have : AlgebraicGeometry.IsClosedImmersion gZ.left := show AlgebraicGeometry.IsClosedImmersion m.imageι from inferInstance
+  have hRimm : AlgebraicGeometry.IsClosedImmersion R.hom.mapObjects.left :=
+    (restriction_mapObjects_property_iff G gZ R @AlgebraicGeometry.IsClosedImmersion).2 inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian R.groupoid.objects.left :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian R.hom.mapObjects.left
   have : CompactSpace R.groupoid.objects.left :=
-    QuasiCompact.compactSpace_of_compactSpace R.hom.mapObjects.left
-  have : IsNoetherian R.groupoid.objects.left := ⟨⟩
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace R.hom.mapObjects.left
+  have : AlgebraicGeometry.IsNoetherian R.groupoid.objects.left := ⟨⟩
   have : R.groupoid.objects.left.IsQuasiAffine :=
-    Scheme.IsQuasiAffine.of_isImmersion R.hom.mapObjects.left
+    AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion R.hom.mapObjects.left
   have hfinite := finite_restriction_maps G gZ R
-  have : IsFinite R.groupoid.source.left := hfinite.1
-  have : IsFinite R.groupoid.target.left := hfinite.2
+  have : AlgebraicGeometry.IsFinite R.groupoid.source.left := hfinite.1
+  have : AlgebraicGeometry.IsFinite R.groupoid.target.left := hfinite.2
   have : IsIso (eqToHom R.objects_eq.symm).left := isIso_over_eqToHom_left _
   let k₀ : Over.mk (m ≫ G.objects.hom) ⟶ Over.mk (m.imageι ≫ G.objects.hom) :=
     Over.homMk m.toImage (by simp)
   let k : K.groupoid.objects ⟶ R.groupoid.objects :=
     eqToHom K.objects_eq ≫ k₀ ≫ eqToHom R.objects_eq.symm
-  have : IsOpenImmersion k.left := by
-    change IsOpenImmersion ((eqToHom K.objects_eq).left ≫ m.toImage ≫
+  have : AlgebraicGeometry.IsOpenImmersion k.left := by
+    change AlgebraicGeometry.IsOpenImmersion ((eqToHom K.objects_eq).left ≫ m.toImage ≫
       (eqToHom R.objects_eq.symm).left)
     infer_instance
-  have : IsDominant k.left := by
-    change IsDominant ((eqToHom K.objects_eq).left ≫ m.toImage ≫
+  have : AlgebraicGeometry.IsDominant k.left := by
+    change AlgebraicGeometry.IsDominant ((eqToHom K.objects_eq).left ≫ m.toImage ≫
       (eqToHom R.objects_eq.symm).left)
     infer_instance
   have hk : k ≫ R.hom.mapObjects = K.hom.mapObjects := by
@@ -255,7 +257,7 @@ private lemma exists_invariant_affineOpen_of_isNoetherian_isQuasiAffine
   obtain ⟨a, sq, hat, _⟩ := source_isPullback_of_open_fullyFaithful_factor
     K.hom R.hom K.evaluation_fullyFaithful R.evaluation_fullyFaithful k hk hkinv
   have himage : Set.range m.imageι = closure (W : Set G.objects.left) := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.Hom.support_ker, hmRange]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.Hom.support_ker, hmRange]
   have hOrbit : ∀ y : G.objects.left, ∃ z : m.image, ∃ r : G.arrows.left,
       G.source.left r = y ∧ G.target.left r = m.imageι z := by
     intro y
@@ -273,7 +275,7 @@ private lemma exists_invariant_affineOpen_of_isNoetherian_isQuasiAffine
     obtain ⟨c, hcs, hct⟩ := exists_comp_point G q r (hqs.trans (hzR.trans hrt.symm))
     exact hdim y ⟨c, hcs.trans hrs, hct.trans hqt⟩
   obtain ⟨V, hVi, hVa, hzV⟩ := exists_invariant_affineOpen_of_dense_flat_open H06AD
-    R.groupoid K.groupoid k a sq hat ((isDominant_iff k.left).1 inferInstance) zR hdimR
+    R.groupoid K.groupoid k a sq hat ((AlgebraicGeometry.isDominant_iff k.left).1 inferInstance) zR hdimR
   obtain ⟨V, hVi, hVa, hzV⟩ := exists_invariant_affineOpen_of_integral_restrict G gZ
     hOrbit z ⟨V, hVi, hVa, (over_eqToHom_apply_in_restriction R.objects_eq z) ▸ hzV⟩
   exact ⟨V, hVi, hVa, mem_of_mem_orbit_invariant_open G V hVi ⟨r, hrs, hrt⟩ hzV⟩
@@ -293,49 +295,49 @@ affine open it produces is carried back along the open immersion of `V`.
 The hypothesis `H06AD` is [Stacks, Tag 06AD] -- a thickening of an affine scheme is affine --
 and is the only thing assumed. -/
 theorem exists_isInvariantOpen_isAffineOpen_mem_of_le_isAffineOpen
-    (H06AD : ∀ (Y Y' : Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → IsAffine Y → IsAffine Y')
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
-    [G.objects.left.IsSeparated] [IsLocallyNoetherian G.objects.left]
+    (H06AD : ∀ (Y Y' : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsAffine Y')
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [G.objects.left.IsSeparated] [AlgebraicGeometry.IsLocallyNoetherian G.objects.left]
     (V U' : G.objects.left.Opens) (hVinv : Stacks.Groupoids.IsInvariantOpen G V)
-    (hU'aff : IsAffineOpen U') (hVU' : V ≤ U') (u : G.objects.left) (huV : u ∈ V)
+    (hU'aff : AlgebraicGeometry.IsAffineOpen U') (hVU' : V ≤ U') (u : G.objects.left) (huV : u ∈ V)
     (hdim : ∀ u' : G.objects.left,
       (∃ r : G.arrows.left, G.source.left.base r = u ∧ G.target.left.base r = u') →
         Ring.KrullDimLE 1 (G.objects.left.presheaf.stalk u')) :
     ∃ W : G.objects.left.Opens,
-      Stacks.Groupoids.IsInvariantOpen G W ∧ IsAffineOpen W ∧ u ∈ W := by
+      Stacks.Groupoids.IsInvariantOpen G W ∧ AlgebraicGeometry.IsAffineOpen W ∧ u ∈ W := by
   classical
-  have : IsAffine U'.toScheme := hU'aff
-  have : IsNoetherian U'.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsAffine U'.toScheme := hU'aff
+  have : AlgebraicGeometry.IsNoetherian U'.toScheme := ⟨⟩
   let g : Over.mk (V.ι ≫ G.objects.hom) ⟶ G.objects := Over.homMk V.ι
   let R := AlgebraicGeometry.GroupoidScheme.restrict G g
-  have : IsOpenImmersion g.left := show IsOpenImmersion V.ι from inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion g.left := show AlgebraicGeometry.IsOpenImmersion V.ι from inferInstance
   have hginv : Stacks.Groupoids.IsInvariantSet G (Set.range g.left) := by
     change Stacks.Groupoids.IsInvariantSet G (Set.range V.ι)
     rw [V.range_ι]
     exact hVinv
-  have : IsOpenImmersion R.hom.mapObjects.left :=
-    (restriction_mapObjects_property_iff G g R @IsOpenImmersion).2 inferInstance
-  have : MorphismProperty.RespectsIso @IsFinite :=
+  have : AlgebraicGeometry.IsOpenImmersion R.hom.mapObjects.left :=
+    (restriction_mapObjects_property_iff G g R @AlgebraicGeometry.IsOpenImmersion).2 inferInstance
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.IsFinite :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : IsFinite R.groupoid.source.left :=
-    (restriction_source_property_iff_of_invariant_open G g hginv R @IsFinite).2
+  have : AlgebraicGeometry.IsFinite R.groupoid.source.left :=
+    (restriction_source_property_iff_of_invariant_open G g hginv R @AlgebraicGeometry.IsFinite).2
       (finite_over_pullback_snd G.source g)
-  have : IsFinite R.groupoid.target.left :=
-    (groupoid_source_property_iff_target R.groupoid @IsFinite).1 inferInstance
+  have : AlgebraicGeometry.IsFinite R.groupoid.target.left :=
+    (groupoid_source_property_iff_target R.groupoid @AlgebraicGeometry.IsFinite).1 inferInstance
   have hRrange : Set.range R.hom.mapObjects.left = (V : Set G.objects.left) := by
     rw [range_restriction_mapObjects G g R]
     exact V.range_ι
   have hRU : Set.range R.hom.mapObjects.left ⊆ Set.range U'.ι := by
     simpa only [hRrange, U'.range_ι] using SetLike.coe_subset_coe.mpr hVU'
-  let j := IsOpenImmersion.lift U'.ι R.hom.mapObjects.left hRU
-  have hj : j ≫ U'.ι = R.hom.mapObjects.left := IsOpenImmersion.lift_fac ..
-  have : IsOpenImmersion (j ≫ U'.ι) := hj.symm ▸ inferInstance
-  have : IsOpenImmersion j := IsOpenImmersion.of_comp j U'.ι
-  have : IsLocallyNoetherian R.groupoid.objects.left := LocallyOfFiniteType.isLocallyNoetherian j
+  let j := AlgebraicGeometry.IsOpenImmersion.lift U'.ι R.hom.mapObjects.left hRU
+  have hj : j ≫ U'.ι = R.hom.mapObjects.left := AlgebraicGeometry.IsOpenImmersion.lift_fac ..
+  have : AlgebraicGeometry.IsOpenImmersion (j ≫ U'.ι) := hj.symm ▸ inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion j := AlgebraicGeometry.IsOpenImmersion.of_comp j U'.ι
+  have : AlgebraicGeometry.IsLocallyNoetherian R.groupoid.objects.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian j
   have : NoetherianSpace R.groupoid.objects.left := j.isEmbedding.isInducing.noetherianSpace
-  have : IsNoetherian R.groupoid.objects.left := ⟨⟩
-  have : R.groupoid.objects.left.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion j
+  have : AlgebraicGeometry.IsNoetherian R.groupoid.objects.left := ⟨⟩
+  have : R.groupoid.objects.left.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion j
   obtain ⟨y, hy⟩ := (show u ∈ Set.range R.hom.mapObjects.left by rwa [hRrange])
   have hdimR := orbit_stalk_dimension_le_one_of_groupoidHom R.groupoid G R.hom y
     (by simpa only [hy] using hdim)
@@ -347,3 +349,4 @@ theorem exists_isInvariantOpen_isAffineOpen_mem_of_le_isAffineOpen
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

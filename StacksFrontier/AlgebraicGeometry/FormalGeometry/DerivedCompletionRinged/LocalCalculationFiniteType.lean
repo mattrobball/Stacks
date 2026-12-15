@@ -78,6 +78,7 @@ compatibility of the identity with the canonical maps in that case.
 * [Stacks Project, Tag 0G3E](https://stacks.math.columbia.edu/tag/0G3E)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -86,11 +87,12 @@ attribute [local instance] AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDeri
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] hasSheafCompose_forget₂_ringCat
@@ -104,7 +106,7 @@ variable {X : RingedSite.{u, u, u}}
 agree.** Each is characterised by containing the restrictions of the generators and being least
 among the sheaves of ideals that do. -/
 theorem generatedIdealSheaf_eq_idealOfGlobalSections {r : ℕ}
-    (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     generatedIdealSheaf g = idealOfGlobalSections X g :=
   le_antisymm (generatedIdealSheaf_le g (globalSectionVal_mem_idealOfGlobalSections X g))
     (idealOfGlobalSections_le X g fun i V => globalSectionVal_mem_generatedIdealSheaf g i V)
@@ -202,3 +204,4 @@ end Tag0CQI
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

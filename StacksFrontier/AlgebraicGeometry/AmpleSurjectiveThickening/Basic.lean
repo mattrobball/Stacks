@@ -75,7 +75,7 @@ through the long exact sequence of `0 → 𝓘 ⊗ L^{⊗ m} → L^{⊗ m} → i
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -104,7 +104,7 @@ inducing a homeomorphism of underlying spaces, ampleness of an invertible `𝒪_
 ampleness of `i^* L` ([Stacks, Tag 0892]). The proof is
 `Stacks.AmpleClosedImmersion.isAmple_modulePullback_of_surjective_isClosedImmersion`. -/
 @[stacks 09MS "the implication `L` ample ⟹ `i^* L` ample"]
-theorem isAmple_modulePullback [IsClosedImmersion i] [Surjective i] [IsNoetherian X]
+theorem isAmple_modulePullback [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X]
     (hL : IsAmple X L) :
     IsAmple Z ((modulePullback i.toLRSHom.toShHom).obj L) :=
   Stacks.AmpleClosedImmersion.isAmple_modulePullback_of_surjective_isClosedImmersion i L hL
@@ -132,7 +132,7 @@ theorem isAmple_of_isAmple_modulePullback [IsClosedImmersion i] [Surjective i]
 /-- **`i^* L` ample `⟺` `L` ample, through `Stacks.AmpleClosedImmersion.SectionsLiftAfterPower`.**
 This is `Stacks.AmpleClosedImmersion.isAmple_modulePullback_iff` with its first input supplied by
 `Stacks.AmpleSurjectiveThickening.affineOfSurjectiveClosedImmersion`. -/
-theorem isAmple_modulePullback_iff [IsClosedImmersion i] [Surjective i] [IsNoetherian X]
+theorem isAmple_modulePullback_iff [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X]
     (hlift : Stacks.AmpleClosedImmersion.SectionsLiftAfterPower i L) :
     IsAmple Z ((modulePullback i.toLRSHom.toShHom).obj L) ↔ IsAmple X L :=
   Stacks.AmpleClosedImmersion.isAmple_modulePullback_iff i L
@@ -236,7 +236,7 @@ theorem isAmple_of_isAmple_modulePullback_of_isZero_h1 [IsClosedImmersion i] [Su
 /-- **`i^* L` ample `⟺` `L` ample when `H¹(X, 𝓘 ⊗ L^{⊗ m})` vanishes in arbitrarily high
 degrees `m`.** -/
 theorem isAmple_modulePullback_iff_of_isZero_h1 [IsClosedImmersion i] [Surjective i]
-    [IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian X]
     (hvan : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 ≤ m ∧ n ∣ m ∧
       Limits.IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -251,7 +251,7 @@ homeomorphism of underlying topological spaces, and let `L` be an invertible `�
 `i^* L` is ample on `Z` if and only if `L` is ample on `X`. Noetherianness of `Z` follows from that
 of `X`, since `i` is a closed immersion, and is not assumed. -/
 @[stacks 09MS]
-theorem isAmple_modulePullback_iff_isAmple_of_isHomeomorph [IsClosedImmersion i] [IsNoetherian X]
+theorem isAmple_modulePullback_iff_isAmple_of_isHomeomorph [IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian X]
     (hi : IsHomeomorph i.base) :
     IsAmple Z ((modulePullback i.toLRSHom.toShHom).obj L) ↔ IsAmple X L :=
   have : Surjective i := ⟨hi.surjective⟩

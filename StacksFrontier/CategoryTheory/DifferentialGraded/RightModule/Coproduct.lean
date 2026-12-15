@@ -57,6 +57,7 @@ need a decidable equality on the index type, which is why the inclusion and the 
 a `DecidableEq α` hypothesis; the direct sum itself does not.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -226,3 +227,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

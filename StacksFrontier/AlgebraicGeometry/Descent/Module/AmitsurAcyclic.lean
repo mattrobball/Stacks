@@ -68,16 +68,16 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] (X : CosimplicialObject C
 /-- The alternating sum of all coface maps of a cosimplicial object except the zeroth one. Under
 the identification of the Čech conerve in degree `n + 1` with the base change of its degree-`n`
 part, this is the differential of the base change of the alternating coface map complex. -/
-noncomputable def shiftedCofaceSum (n : ℕ) : X.obj (.mk n) ⟶ X.obj (.mk (n + 1)) :=
+noncomputable def _root_.Stacks.AlgebraicTopology.shiftedCofaceSum (n : ℕ) : X.obj (.mk n) ⟶ X.obj (.mk (n + 1)) :=
   ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) • X.δ i.succ
 
 /-- In degree zero the only coface map of positive index is the one of index one. -/
-lemma shiftedCofaceSum_zero : shiftedCofaceSum X 0 = X.δ (Fin.succ 0) := by
-  rw [shiftedCofaceSum, Fin.sum_univ_one, Fin.val_zero, pow_zero, one_zsmul]
+lemma _root_.Stacks.AlgebraicTopology.shiftedCofaceSum_zero : Stacks.AlgebraicTopology.shiftedCofaceSum X 0 = X.δ (Fin.succ 0) := by
+  rw [Stacks.AlgebraicTopology.shiftedCofaceSum, Fin.sum_univ_one, Fin.val_zero, pow_zero, one_zsmul]
 
 omit [Preadditive C] in
 /-- The zeroth codegeneracy is a retraction of the coface map of index one. -/
-lemma delta_succ_comp_sigma_self {n : ℕ} :
+lemma _root_.Stacks.AlgebraicTopology.delta_succ_comp_sigma_self {n : ℕ} :
     X.δ (0 : Fin (n + 1)).succ ≫ X.σ 0 = 𝟙 (X.obj (.mk n)) := by
   dsimp only [CosimplicialObject.δ, CosimplicialObject.σ]
   rw [← X.map_comp, SimplexCategory.δ_comp_σ_succ, CategoryTheory.Functor.map_id]
@@ -85,7 +85,7 @@ lemma delta_succ_comp_sigma_self {n : ℕ} :
 omit [Preadditive C] in
 /-- A coface map of index at least two commutes past the zeroth codegeneracy, with its index
 lowered by one. -/
-lemma delta_succ_succ_comp_sigma_zero {n : ℕ} (j : Fin (n + 1)) :
+lemma _root_.Stacks.AlgebraicTopology.delta_succ_succ_comp_sigma_zero {n : ℕ} (j : Fin (n + 1)) :
     X.δ j.succ.succ ≫ X.σ 0 = X.σ 0 ≫ X.δ j.succ := by
   dsimp only [CosimplicialObject.δ, CosimplicialObject.σ]
   rw [← X.map_comp, ← X.map_comp,
@@ -93,26 +93,26 @@ lemma delta_succ_succ_comp_sigma_zero {n : ℕ} (j : Fin (n + 1)) :
     SimplexCategory.δ_comp_σ_of_gt (by rw [Fin.castSucc_zero]; exact Fin.succ_pos j)]
 
 /-- In degree zero the zeroth codegeneracy is a retraction of `shiftedCofaceSum`. -/
-lemma shiftedCofaceSum_zero_comp_sigma :
-    shiftedCofaceSum X 0 ≫ X.σ 0 = 𝟙 (X.obj (.mk 0)) := by
-  rw [shiftedCofaceSum_zero, delta_succ_comp_sigma_self]
+lemma _root_.Stacks.AlgebraicTopology.shiftedCofaceSum_zero_comp_sigma :
+    Stacks.AlgebraicTopology.shiftedCofaceSum X 0 ≫ X.σ 0 = 𝟙 (X.obj (.mk 0)) := by
+  rw [Stacks.AlgebraicTopology.shiftedCofaceSum_zero, Stacks.AlgebraicTopology.delta_succ_comp_sigma_self]
 
 /-- **The contracting homotopy.** The zeroth codegeneracy is a contracting homotopy for the
 complex of the coface maps of positive index: this is the fourth simplicial identity for the
 terms of positive index and the third one for the term of index one. -/
-lemma shiftedCofaceSum_comp_sigma_add (n : ℕ) :
-    shiftedCofaceSum X (n + 1) ≫ X.σ 0 + X.σ 0 ≫ shiftedCofaceSum X n =
+lemma _root_.Stacks.AlgebraicTopology.shiftedCofaceSum_comp_sigma_add (n : ℕ) :
+    Stacks.AlgebraicTopology.shiftedCofaceSum X (n + 1) ≫ X.σ 0 + X.σ 0 ≫ Stacks.AlgebraicTopology.shiftedCofaceSum X n =
       𝟙 (X.obj (.mk (n + 1))) := by
   have htail : ∑ j : Fin (n + 1), ((-1 : ℤ) ^ (j.succ : ℕ) • X.δ j.succ.succ) ≫ X.σ 0 =
-      -(X.σ 0 ≫ shiftedCofaceSum X n) := by
-    rw [shiftedCofaceSum, Preadditive.comp_sum, ← Finset.sum_neg_distrib]
+      -(X.σ 0 ≫ Stacks.AlgebraicTopology.shiftedCofaceSum X n) := by
+    rw [Stacks.AlgebraicTopology.shiftedCofaceSum, Preadditive.comp_sum, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Preadditive.zsmul_comp, Preadditive.comp_zsmul, delta_succ_succ_comp_sigma_zero,
+    rw [Preadditive.zsmul_comp, Preadditive.comp_zsmul, Stacks.AlgebraicTopology.delta_succ_succ_comp_sigma_zero,
       Fin.val_succ, pow_succ, mul_neg_one, neg_zsmul]
-  have key : shiftedCofaceSum X (n + 1) ≫ X.σ 0 =
-      𝟙 (X.obj (.mk (n + 1))) - X.σ 0 ≫ shiftedCofaceSum X n := by
-    rw [shiftedCofaceSum, Preadditive.sum_comp, Fin.sum_univ_succ, Fin.val_zero, pow_zero,
-      one_zsmul, delta_succ_comp_sigma_self, htail, ← sub_eq_add_neg]
+  have key : Stacks.AlgebraicTopology.shiftedCofaceSum X (n + 1) ≫ X.σ 0 =
+      𝟙 (X.obj (.mk (n + 1))) - X.σ 0 ≫ Stacks.AlgebraicTopology.shiftedCofaceSum X n := by
+    rw [Stacks.AlgebraicTopology.shiftedCofaceSum, Preadditive.sum_comp, Fin.sum_univ_succ, Fin.val_zero, pow_zero,
+      one_zsmul, Stacks.AlgebraicTopology.delta_succ_comp_sigma_self, htail, ← sub_eq_add_neg]
   rw [key, sub_add_cancel]
 
 end Cosimplicial
@@ -123,7 +123,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- The differential of the alternating coface map complex is the alternating sum of the coface
 maps. -/
-lemma alternatingCofaceMapComplex_obj_d (X : CosimplicialObject C) (n : ℕ) :
+lemma _root_.Stacks.AlgebraicTopology.alternatingCofaceMapComplex_obj_d (X : CosimplicialObject C) (n : ℕ) :
     ((alternatingCofaceMapComplex C).obj X).d n (n + 1) =
       AlternatingCofaceMapComplex.objD X n := by
   change (CochainComplex.of _ _ (AlternatingCofaceMapComplex.d_squared X)).d n (n + 1) = _
@@ -132,18 +132,18 @@ lemma alternatingCofaceMapComplex_obj_d (X : CosimplicialObject C) (n : ℕ) :
 
 /-- Away from the augmentation, the differentials of the extended complex are those of the
 alternating coface map complex. -/
-lemma extendedAlternatingCofaceMapComplex_d_succ_succ (X : CosimplicialObject.Augmented C) (Y : C)
+lemma _root_.Stacks.AlgebraicTopology.extendedAlternatingCofaceMapComplex_d_succ_succ (X : CosimplicialObject.Augmented C) (Y : C)
     (e : Y ⟶ X.left) (n : ℕ) :
-    (extendedAlternatingCofaceMapComplex X Y e).d (n + 1) (n + 2) =
+    (Stacks.AlgebraicTopology.extendedAlternatingCofaceMapComplex X Y e).d (n + 1) (n + 2) =
       AlternatingCofaceMapComplex.objD X.right n :=
   (CochainComplex.augment_d_succ_succ _ _ _ n (n + 1)).trans
-    (alternatingCofaceMapComplex_obj_d X.right n)
+    (Stacks.AlgebraicTopology.alternatingCofaceMapComplex_obj_d X.right n)
 
 variable {D : Type*} [Category.{v} D] [Preadditive D]
 
 /-- An additive functor carries the alternating coface map differential of a cosimplicial object
 to that of its image. -/
-lemma objD_comp (X : CosimplicialObject C) (F : C ⥤ D) [F.Additive] (n : ℕ) :
+lemma _root_.Stacks.AlgebraicTopology.objD_comp (X : CosimplicialObject C) (F : C ⥤ D) [F.Additive] (n : ℕ) :
     AlternatingCofaceMapComplex.objD (X ⋙ F) n =
       F.map (AlternatingCofaceMapComplex.objD X n) := by
   rw [AlternatingCofaceMapComplex.objD, AlternatingCofaceMapComplex.objD, F.map_sum]
@@ -191,11 +191,11 @@ lemma exact_of_lTensor_ladder (R : Type*) [CommRing R] (A : Type*) [CommRing A] 
 
 /-- The contraction of the complex of the coface maps of positive index, read on elements. -/
 lemma exists_shiftedCofaceSum_eq {R : Type u} [Ring R] (X : CosimplicialObject (ModuleCat.{v} R))
-    (n : ℕ) (x : X.obj (.mk (n + 1))) (hx : shiftedCofaceSum X (n + 1) x = 0) :
-    ∃ y, shiftedCofaceSum X n y = x := by
+    (n : ℕ) (x : X.obj (.mk (n + 1))) (hx : AlgebraicTopology.shiftedCofaceSum X (n + 1) x = 0) :
+    ∃ y, AlgebraicTopology.shiftedCofaceSum X n y = x := by
   refine ⟨X.σ 0 x, ?_⟩
-  have h : (shiftedCofaceSum X (n + 1) ≫ X.σ 0) x + (X.σ 0 ≫ shiftedCofaceSum X n) x = x := by
-    simpa using congr($(shiftedCofaceSum_comp_sigma_add X n) x)
+  have h : (AlgebraicTopology.shiftedCofaceSum X (n + 1) ≫ X.σ 0) x + (X.σ 0 ≫ AlgebraicTopology.shiftedCofaceSum X n) x = x := by
+    simpa using congr($(AlgebraicTopology.shiftedCofaceSum_comp_sigma_add X n) x)
   rwa [ModuleCat.comp_apply, ModuleCat.comp_apply, hx, map_zero, zero_add] at h
 
 section SameUniverse
@@ -206,26 +206,26 @@ variable (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A]
 /-- The cosimplicial `R`-module `(A/R)• ⊗[R] M`, whose alternating coface map complex is the
 Amitsur complex of `R → A` with coefficients in `M`. -/
 noncomputable abbrev amitsurCosimplicial : CosimplicialObject (ModuleCat.{max u w} R) :=
-  (algebraArrow R A).cechConerve ⋙ tensorModuleFunctor R M
+  (algebraArrow R A).cechConerve ⋙ AlgebraicTopology.tensorModuleFunctor R M
 
 /-- The retraction of the zeroth Čech coprojection in degree zero. -/
 noncomputable def cechConerveZeroInv :
     (algebraArrow R A).cechConerve.obj (.mk 0) ⟶ CommAlgCat.of R A :=
-  WidePushout.desc (arrows := cechLegs (algebraArrow R A) (.mk 0))
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (algebraArrow R A) (.mk 0))
     (algebraArrow R A).hom (fun _ => 𝟙 _) (fun _ => Category.comp_id _)
 
 /-- The degree-zero part of the Čech conerve of `R ⟶ A` is `A` itself, by the zeroth
 coprojection. -/
 noncomputable def cechConerveZeroIso :
     CommAlgCat.of R A ≅ (algebraArrow R A).cechConerve.obj (.mk 0) where
-  hom := cechι (f := algebraArrow R A) (.mk 0) 0
+  hom := CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk 0) 0
   inv := cechConerveZeroInv R A
   hom_inv_id := WidePushout.ι_desc _ _ _ _ 0
   inv_hom_id := by
-    apply cech_hom_ext (f := algebraArrow R A)
+    apply CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow R A)
     intro i
     obtain rfl : i = 0 := Subsingleton.elim (α := Fin 1) i 0
-    have h : cechι (f := algebraArrow R A) (.mk 0) 0 ≫ cechConerveZeroInv R A =
+    have h : CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk 0) 0 ≫ cechConerveZeroInv R A =
         𝟙 (CommAlgCat.of R A) := WidePushout.ι_desc _ _ _ _ 0
     rw [← Category.assoc, h]
     simp
@@ -236,7 +236,7 @@ noncomputable def amitsurShiftIso (n : ℕ) :
     (lTensorFunctor R A).obj ((amitsurCosimplicial R A M).obj (.mk n)) ≅
       (amitsurCosimplicial R A M).obj (.mk (n + 1)) :=
   (TensorProduct.assoc R A ((algebraArrow R A).cechConerve.obj (.mk n)) M).symm.toModuleIso ≪≫
-    (tensorModuleFunctor R M).mapIso (cechShiftIso R A n).symm
+    (AlgebraicTopology.tensorModuleFunctor R M).mapIso (cechShiftIso R A n).symm
 
 /-- The value of `amitsurShiftIso` on a pure tensor. -/
 lemma amitsurShiftIso_hom_tmul (n : ℕ) (a : A)
@@ -253,7 +253,7 @@ noncomputable def amitsurShiftZeroEquiv :
 /-- The value of `amitsurShiftZeroEquiv` on a pure tensor. -/
 lemma amitsurShiftZeroEquiv_tmul (a : A) (m : M) :
     amitsurShiftZeroEquiv R A M (a ⊗ₜ m) =
-      (cechι (f := algebraArrow R A) (.mk 0) 0).hom a ⊗ₜ m := rfl
+      (CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk 0) 0).hom a ⊗ₜ m := rfl
 
 /-- `cechShiftIso` is natural for the structure maps fixing the leading index, in the direction
 of `cechShiftBwd`. -/
@@ -296,8 +296,8 @@ alternating sum of the coface maps of positive index. -/
 lemma amitsurShiftIso_ladder (n : ℕ) :
     (lTensorFunctor R A).map (AlternatingCofaceMapComplex.objD (amitsurCosimplicial R A M) n) ≫
         (amitsurShiftIso R A M (n + 1)).hom =
-      (amitsurShiftIso R A M n).hom ≫ shiftedCofaceSum (amitsurCosimplicial R A M) (n + 1) := by
-  rw [AlternatingCofaceMapComplex.objD, shiftedCofaceSum, Functor.map_sum, Preadditive.sum_comp,
+      (amitsurShiftIso R A M n).hom ≫ AlgebraicTopology.shiftedCofaceSum (amitsurCosimplicial R A M) (n + 1) := by
+  rw [AlternatingCofaceMapComplex.objD, AlgebraicTopology.shiftedCofaceSum, Functor.map_sum, Preadditive.sum_comp,
     Preadditive.comp_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Functor.map_zsmul, Preadditive.zsmul_comp, Preadditive.comp_zsmul,
@@ -309,16 +309,16 @@ lemma amitsurShiftZeroEquiv_ladder :
     (amitsurShiftIso R A M 0).toLinearEquiv.toLinearMap ∘ₗ
         LinearMap.lTensor A (TensorProduct.mk R
           ((algebraArrow R A).cechConerve.obj (.mk 0) : Type u) M 1) =
-      (shiftedCofaceSum (amitsurCosimplicial R A M) 0).hom ∘ₗ
+      (AlgebraicTopology.shiftedCofaceSum (amitsurCosimplicial R A M) 0).hom ∘ₗ
         (amitsurShiftZeroEquiv R A M).toLinearMap := by
-  rw [shiftedCofaceSum_zero]
+  rw [AlgebraicTopology.shiftedCofaceSum_zero]
   refine TensorProduct.ext' fun a m => ?_
   have hidx : (SimplexCategory.δ (Fin.succ (0 : Fin 1))).toOrderHom 0 = 0 := by
     simp [SimplexCategory.δ]
-  have k2 : cechι (f := algebraArrow R A) (.mk 0) 0 ≫
+  have k2 : CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk 0) 0 ≫
       (algebraArrow R A).cechConerve.map (SimplexCategory.δ (Fin.succ (0 : Fin 1))) =
-      cechι (f := algebraArrow R A) (.mk 1) 0 := by
-    rw [cechι_comp_map, hidx]
+      CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk 1) 0 := by
+    rw [CategoryTheory.Arrow.cechι_comp_map, hidx]
   exact congrArg (fun z => z ⊗ₜ m)
     ((congr($(includeLeft_comp_cechShiftBwd R A 0) a)).trans (congr($k2 a)).symm)
 
@@ -351,8 +351,8 @@ theorem exact_objD_objD (n : ℕ) :
       (AlternatingCofaceMapComplex.objD (amitsurCosimplicial R A M) (n + 1)).hom :=
   exact_of_lTensor_ladder R A _ _ (amitsurShiftIso R A M n).toLinearEquiv
     (amitsurShiftIso R A M (n + 1)).toLinearEquiv (amitsurShiftIso R A M (n + 2)).toLinearEquiv
-    (shiftedCofaceSum (amitsurCosimplicial R A M) (n + 1)).hom
-    (shiftedCofaceSum (amitsurCosimplicial R A M) (n + 2)).hom
+    (AlgebraicTopology.shiftedCofaceSum (amitsurCosimplicial R A M) (n + 1)).hom
+    (AlgebraicTopology.shiftedCofaceSum (amitsurCosimplicial R A M) (n + 2)).hom
     (fun x => congr($(amitsurShiftIso_ladder R A M n) x))
     (fun x => congr($(amitsurShiftIso_ladder R A M (n + 1)) x))
     (fun p => congr($(AlternatingCofaceMapComplex.d_squared (amitsurCosimplicial R A M) n) p))
@@ -365,8 +365,8 @@ theorem exact_mk_objD :
       (AlternatingCofaceMapComplex.objD (amitsurCosimplicial R A M) 0).hom :=
   exact_of_lTensor_ladder R A _ _ (amitsurShiftZeroEquiv R A M)
     (amitsurShiftIso R A M 0).toLinearEquiv (amitsurShiftIso R A M 1).toLinearEquiv
-    (shiftedCofaceSum (amitsurCosimplicial R A M) 0).hom
-    (shiftedCofaceSum (amitsurCosimplicial R A M) 1).hom
+    (AlgebraicTopology.shiftedCofaceSum (amitsurCosimplicial R A M) 0).hom
+    (AlgebraicTopology.shiftedCofaceSum (amitsurCosimplicial R A M) 1).hom
     (fun x => congr($(amitsurShiftZeroEquiv_ladder R A M) x))
     (fun x => congr($(amitsurShiftIso_ladder R A M 0) x))
     (objD_zero_mk_one R A M) (fun x hx => exists_shiftedCofaceSum_eq _ 0 x hx)
@@ -406,21 +406,21 @@ theorem faithfullyFlat_ulift [Module.FaithfullyFlat R A] :
 /-- Away from the augmentation, the differential of the extended Amitsur complex is the
 alternating sum of the coface maps of `(A/R)• ⊗[R] M`. -/
 lemma amitsurExtendedCochainComplex_d_succ_succ (n : ℕ) :
-    (amitsurExtendedCochainComplex R A M).d (n + 1) (n + 2) =
+    (AlgebraicTopology.amitsurExtendedCochainComplex R A M).d (n + 1) (n + 2) =
       (ModuleCat.restrictScalars (algebraMap R (ULift.{v} R))).map
         (AlternatingCofaceMapComplex.objD
           (amitsurCosimplicial (ULift.{v} R) (ULift.{u} A) M) n) :=
-  (extendedAlternatingCofaceMapComplex_d_succ_succ _ _ _ n).trans
-    (objD_comp (amitsurCosimplicial (ULift.{v} R) (ULift.{u} A) M)
+  (AlgebraicTopology.extendedAlternatingCofaceMapComplex_d_succ_succ _ _ _ n).trans
+    (AlgebraicTopology.objD_comp (amitsurCosimplicial (ULift.{v} R) (ULift.{u} A) M)
       (ModuleCat.restrictScalars (algebraMap R (ULift.{v} R))) n)
 
 /-- The augmentation of the extended Amitsur complex is `m ↦ 1 ⊗ₜ m`. -/
 lemma amitsurExtendedCochainComplex_d_zero_one_apply (x : ULift.{max u v} M) :
-    (amitsurExtendedCochainComplex R A M).d 0 1 x =
+    (AlgebraicTopology.amitsurExtendedCochainComplex R A M).d 0 1 x =
       TensorProduct.mk (ULift.{v} R)
         ((algebraArrow (ULift.{v} R) (ULift.{u} A)).cechConerve.obj (.mk 0) :
           Type (max u v)) M 1 x.down := by
-  change (cechHead (f := algebraArrow (ULift.{v} R) (ULift.{u} A)) (.mk 0)).hom 1 ⊗ₜ x.down = _
+  change (CategoryTheory.Arrow.cechHead (f := algebraArrow (ULift.{v} R) (ULift.{u} A)) (.mk 0)).hom 1 ⊗ₜ x.down = _
   rw [map_one]
   rfl
 
@@ -433,7 +433,7 @@ is exact in every degree. -/
   stacks 03O9 "the case M = R",
   sga "1 VIII 1.7" "affine case"]
 theorem amitsurExtendedCochainComplex_acyclic_of_faithfullyFlat [Module.FaithfullyFlat R A] :
-    (amitsurExtendedCochainComplex R A M).Acyclic := by
+    (AlgebraicTopology.amitsurExtendedCochainComplex R A M).Acyclic := by
   have hff : Module.FaithfullyFlat (ULift.{v} R) (ULift.{u} A) := faithfullyFlat_ulift R A
   rw [HomologicalComplex.acyclic_iff]
   intro n

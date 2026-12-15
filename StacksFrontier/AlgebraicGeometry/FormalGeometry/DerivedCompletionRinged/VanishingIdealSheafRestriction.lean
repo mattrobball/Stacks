@@ -121,11 +121,11 @@ namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
 
-attribute [local instance] isMulCommutative_over overCatCenterLinear
-  overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
-  hasProductsOfShape_nat_derivedCategory_over
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isMulCommutative_over Stacks.AlgebraicGeometry.RingedSite.overCatCenterLinear
+  Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over
 
 /-- **Derived restriction to a slice site of a ringed site preserves countable products**, in
 the spelling the derived-completeness predicate of [Stacks, Tag 0999] is stated at:
@@ -135,7 +135,7 @@ This is `Stacks.Cohomology.Localization.preservesProducts_mapDerivedCategory_ove
 structure sheaf of a ringed site, recorded here because this is where the predicate's consumers
 live. The companion statement for the restriction between two slices is what
 `IsDerivedCompleteAtSection.restrict` below consumes. -/
-theorem preservesProducts_mapDerivedCategory_overFunctor (U : X.C) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.preservesProducts_mapDerivedCategory_overFunctor (U : X.C) :
     PreservesLimitsOfShape (Discrete ℕ)
       (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         U).mapDerivedCategory :=
@@ -154,11 +154,11 @@ on derived categories preserves the countable products
 (`Stacks.Cohomology.Localization.preservesProducts_mapDerivedCategory_overMap`), and restricting
 to `𝒞/U` and then along `Over.map a` is restricting to `𝒞/V`
 (`SheafOfModules.overFunctorMap`). -/
-theorem IsDerivedCompleteAtSection.restrict
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.restrict
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     {V U : X.C} (a : V ⟶ U) (f : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op U))
-    (hf : IsDerivedCompleteAtSection X K U f) :
-    IsDerivedCompleteAtSection X K V
+    (hf : Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K U f) :
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K V
       (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map a.op f) := by
   let Φ := SheafOfModules.overMap.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) a
   have hΦlim : PreservesFiniteLimits Φ :=
@@ -175,9 +175,9 @@ theorem IsDerivedCompleteAtSection.restrict
   let := hpl
   -- the two scalars, and the fact that `Φ` matches them
   let aU : CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :=
-    overTerminalRingHom X U f
+    Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X U f
   let aV : CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)) :=
-    overTerminalRingHom X V (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map a.op f)
+    Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X V (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map a.op f)
   have hmap : ∀ M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U),
       Φ.map (aU.asHom.app M) = aV.asHom.app (Φ.obj M) :=
     Stacks.SheafOfModules.overMap_map_terminalSectionToEnd
@@ -198,21 +198,21 @@ theorem IsDerivedCompleteAtSection.restrict
     (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U ⋙ Φ)
     (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) V)
     (SheafOfModules.overFunctorMap.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) a)
-  exact (isDerivedCompleteAt_iff_of_iso ((i₁.app K).symm ≪≫ i₂.app K) aV).mp
-    (isDerivedCompleteAt_map_of_smul_id Φ.mapDerivedCategory (hsmulD _) hf)
+  exact (Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_iff_of_iso ((i₁.app K).symm ≪≫ i₂.app K) aV).mp
+    (Stacks.isDerivedCompleteAt_map_of_smul_id Φ.mapDerivedCategory (hsmulD _) hf)
 
 /-- **The ideals of `AlgebraicGeometry.RingedSite.derivedCompleteIdealAt` form a submodule of the
 presheaf of modules underlying `𝒪`**, in the form the submodule structure asks for: the ideal at
 `U` is carried into the ideal at `V` by restriction along any `a : V ⟶ U`. -/
-theorem derivedCompleteIdealAt_le_comap
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealAt_le_comap
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     {V U : X.C} (a : V ⟶ U) :
-    derivedCompleteIdealAt X K U ≤
-      (derivedCompleteIdealAt X K V).comap
+    Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealAt X K U ≤
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealAt X K V).comap
         (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map a.op).hom :=
-  fun f hf ↦ (mem_derivedCompleteIdealAt_iff X K V _).2
-    (IsDerivedCompleteAtSection.restrict X K a f
-      ((mem_derivedCompleteIdealAt_iff X K U f).1 hf))
+  fun f hf ↦ (Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealAt_iff X K V _).2
+    (Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.restrict X K a f
+      ((Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealAt_iff X K U f).1 hf))
 
 end AlgebraicGeometry.RingedSite
 

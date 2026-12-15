@@ -156,7 +156,7 @@ def fiberFreeTorsorIso :
     (Φ.sheafFiber (A := ModuleCat.{u + 1} (ZMod ℓ))).obj (freeTorsor (i := i) (ε := ε) (w := w)) ≅
       (ModuleCat.freeSplit.{u + 1, 0} (ZMod ℓ)).obj
         ((Φ.presheafFiber (A := Type (u + 1))).obj (torsor i ε w).obj) :=
-  (Φ.freeSheafFiberIso (ZMod ℓ)).app (torsor i ε w)
+  ((CategoryTheory.GrothendieckTopology.Point.freeSheafFiberIso Φ (ZMod ℓ))).app (torsor i ε w)
 
 /-- On the fibre, `s` is `σ_* - 1` for the translation `σ` of the fibre of the torsor. -/
 theorem sheafFiber_map_shift_comp :
@@ -165,7 +165,7 @@ theorem sheafFiber_map_shift_comp :
       (fiberFreeTorsorIso Φ).hom ≫
         ((ModuleCat.freeSplit.{u + 1, 0} (ZMod ℓ)).map (TypeCat.ofHom (fiberShift hS Φ)) -
           𝟙 _) := by
-  have h := (Φ.freeSheafFiberIso (ZMod ℓ)).hom.naturality (translation hS).asHom
+  have h := ((CategoryTheory.GrothendieckTopology.Point.freeSheafFiberIso Φ (ZMod ℓ))).hom.naturality (translation hS).asHom
   rw [shift, End.sub_asHom, Functor.mapEnd_apply_asHom, End.one_asHom, Functor.map_sub,
     CategoryTheory.Functor.map_id, Preadditive.sub_comp, Category.id_comp,
     Preadditive.comp_sub, Category.comp_id]
@@ -244,7 +244,7 @@ theorem cokernelPowShortComplex_shift_shortExact {j : ℕ} (hj : j < ℓ) :
     (Stacks.Abelian.cokernelPowShortComplex (shift hS) j).ShortExact := by
   have := etaleModules_AB5OfSize.{u} (ZMod ℓ)
   have : GrothendieckTopology.HasEnoughPoints.{u + 1} X.smallEtaleTopology :=
-    Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} X
+    AlgebraicGeometry.Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} X
   obtain ⟨P, _, hP⟩ :=
     GrothendieckTopology.HasEnoughPoints.exists_objectProperty X.smallEtaleTopology
   let Φ : P.FullSubcategory → EtaleModules.{u, 0} (ZMod ℓ) X ⥤ ModuleCat.{u + 1} (ZMod ℓ) :=

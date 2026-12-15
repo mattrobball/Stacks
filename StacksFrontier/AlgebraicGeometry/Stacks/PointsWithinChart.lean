@@ -81,15 +81,17 @@ product square over the cospan
 * [Stacks Project, Tag 06M3](https://stacks.math.columbia.edu/tag/06M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The locus of a set of points, read on a chart -/
 
@@ -110,7 +112,7 @@ theorem range_spacePointMap_subset_of_pointsWithin {𝒳 : AlgebraicStacks.{u, w
   obtain ⟨pp, rfl⟩ := Quot.exists_rep wq
   rw [Function.comp_apply, Space.pointsMap_class, spacePointMap_class]
   refine h _ (a.toFunctor.map ?_)
-  exact (PresheafOfCategories.homEquiv (U ⋙ typeToCat) _ _).symm
+  exact (CategoryTheory.PresheafOfCategories.homEquiv (U ⋙ typeToCat) _ _).symm
     ⟨pp.value, eqToHom (congrArg Discrete.mk (by
       change U.map pp.value.op s = (yonedaEquiv.symm s).app (Opposite.op pp.siteObject) pp.value
       simp))⟩
@@ -127,7 +129,7 @@ theorem pointsWithin_of_range_spacePointMap_subset {𝒳 : AlgebraicStacks.{u, w
       Space.pointsMap B S hS (yoneda.obj A) (yonedaEquiv.symm s)) ⊆ Ω) :
     pointsWithin 𝒳 Ω (a.toFunctor.obj ⟨A, Discrete.mk s⟩) := by
   intro q φ
-  have hfib : 𝒳.val.val.p.IsFiberedInGroupoids := 𝒳.val.property
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := 𝒳.val.property
   have hxbase : 𝒳.val.val.p.obj (a.toFunctor.obj
       (⟨A, Discrete.mk s⟩ : (fibredCategory B S hS U).val.obj)) = A := a.w_obj _
   set ψ : q.base ⟶ A := eqToHom q.over.symm ≫ 𝒳.val.val.p.map φ ≫ eqToHom hxbase with hψdef
@@ -153,7 +155,7 @@ theorem pointsWithin_of_range_spacePointMap_subset {𝒳 : AlgebraicStacks.{u, w
             (Opposite.op (spectrumSiteObject B S hS q)) pval)⟩ :
         (fibredCategory B S hS U).val.obj) ⟶
         (⟨A, Discrete.mk s⟩ : (fibredCategory B S hS U).val.obj) :=
-      (PresheafOfCategories.homEquiv (U ⋙ typeToCat) _ _).symm
+      (CategoryTheory.PresheafOfCategories.homEquiv (U ⋙ typeToCat) _ _).symm
         ⟨pval, eqToHom (congrArg Discrete.mk hval)⟩ with hχdef
     have hχ : (fibredCategory B S hS U).val.p.IsHomLift pval χ :=
       IsHomLift.of_fac' _ pval χ rfl rfl (by rfl)
@@ -223,8 +225,8 @@ theorem pointsWithin_obj_of_pointsWithin_preimage {𝒜 ℬ : AlgebraicStacks.{u
       (pointsMap B S hS 𝒜.val.val 𝒜.val.property ℬ.val.property F ⁻¹' Ω) x) :
     pointsWithin ℬ Ω (F.obj x) := by
   intro q φ
-  have hA : 𝒜.val.val.p.IsFiberedInGroupoids := 𝒜.val.property
-  have hB : ℬ.val.val.p.IsFiberedInGroupoids := ℬ.val.property
+  have hA : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒜.val.val.p) := 𝒜.val.property
+  have hB : (CategoryTheory.Functor.IsFiberedInGroupoids ℬ.val.val.p) := ℬ.val.property
   have hxbase : ℬ.val.val.p.obj (F.obj x) = 𝒜.val.val.p.obj x := F.w_obj x
   set ψ : q.base ⟶ 𝒜.val.val.p.obj x :=
     eqToHom q.over.symm ≫ ℬ.val.val.p.map φ ≫ eqToHom hxbase with hψdef
@@ -252,3 +254,4 @@ theorem pointsWithin_obj_of_pointsWithin_preimage {𝒜 ℬ : AlgebraicStacks.{u
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

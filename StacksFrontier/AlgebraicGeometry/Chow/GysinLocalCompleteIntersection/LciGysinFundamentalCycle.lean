@@ -115,17 +115,17 @@ regular immersion whose conormal sheaf has rank `r_a` at `ξ`
 (`Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_add_fiberRank_conormalModule`) and `𝒪_{X, ξ}`
 has dimension zero. -/
 theorem SmoothFactorization.exists_hasCapFundamentalFormula_gysinMap (F : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     ∃ d : _root_.ConnectedComponents X → ℤ,
       completedBivariantGroup.HasCapFundamentalFormula C (F.gysinMap C sX sY hf hlci) d ∧
       ∀ ξ : X, ξ ∈ genericPoints X → ∀ nY : ℤ,
-        (∀ W : irreducibleComponents (Y.connectedComponentOpens
-            (f.continuous.connectedComponentsMap (_root_.ConnectedComponents.mk ξ))),
-          deltaDimension C ((Y.connectedComponentOpens
-              (f.continuous.connectedComponentsMap (_root_.ConnectedComponents.mk ξ))).ι ≫ sY)
+        (∀ W : irreducibleComponents ((AlgebraicGeometry.Scheme.connectedComponentOpens Y
+            (f.continuous.connectedComponentsMap (_root_.ConnectedComponents.mk ξ)))),
+          deltaDimension C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y
+              (f.continuous.connectedComponentsMap (_root_.ConnectedComponents.mk ξ)))).ι ≫ sY)
             ⟨W, W.property.1,
-                isClosed_of_mem_irreducibleComponents (W : Set (Y.connectedComponentOpens
-              (f.continuous.connectedComponentsMap (_root_.ConnectedComponents.mk ξ))))
+                isClosed_of_mem_irreducibleComponents (W : Set ((AlgebraicGeometry.Scheme.connectedComponentOpens Y
+              (f.continuous.connectedComponentsMap (_root_.ConnectedComponents.mk ξ)))))
                   W.property⟩ =
             nY) →
         d (_root_.ConnectedComponents.mk ξ) = nY - relativeDimension C.dimensionFunction sX ξ := by
@@ -144,21 +144,21 @@ theorem SmoothFactorization.exists_hasCapFundamentalFormula_gysinMap (F : Smooth
   set c := F.imm.continuous.connectedComponentsMap a
   set t := smoothComponentRelativeDimension F.proj c
   have he : f.continuous.connectedComponentsMap a = F.proj.continuous.connectedComponentsMap c := by
-    rw [← Scheme.Hom.connectedComponentsMap_comp, F.imm_proj]
+    rw [← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp, F.imm_proj]
   rw [he] at hY
   -- the connected component `P_c` is pure of `δ`-dimension `nY + t`
-  have hPc : ∀ W : irreducibleComponents (F.ambient.connectedComponentOpens c),
+  have hPc : ∀ W : irreducibleComponents ((AlgebraicGeometry.Scheme.connectedComponentOpens F.ambient c)),
       relativeDimension C.dimensionFunction
-        ((F.ambient.connectedComponentOpens c).ι ≫ F.proj ≫
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens F.ambient c)).ι ≫ F.proj ≫
             sY) W.property.1.genericPoint = nY + t := by
     intro W
     obtain ⟨V, hV⟩ := exists_irreducibleComponent_map_genericPoint
-      (F.proj.resConnectedComponent c) W
-    have h := deltaDimension_irreducibleComponent_eq_add C (F.proj.resConnectedComponent c)
-      ((Y.connectedComponentOpens (F.proj.continuous.connectedComponentsMap c)).ι ≫ sY) t
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent F.proj c)) W
+    have h := deltaDimension_irreducibleComponent_eq_add C ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent F.proj c))
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (F.proj.continuous.connectedComponentsMap c))).ι ≫ sY) t
       (relativeDimension_smoothComponentRelativeDimension F.proj c) W V hV
     rw [hY V] at h
-    simp only [F.proj.resConnectedComponent_comp_ι_comp (sY := sY) rfl c] at h
+    simp only [_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp F.proj (sY := sY) rfl c] at h
     rwa [deltaDimension_eq_of_isGenericPoint C _ _ _
       (W.property.1.isGenericPoint_genericPoint
           (isClosed_of_mem_irreducibleComponents _ W.property))] at h
@@ -172,11 +172,11 @@ theorem SmoothFactorization.exists_hasCapFundamentalFormula_gysinMap (F : Smooth
       (F.proj ≫ sY) (F.imm.liftCoborder ξ)
     rw [← Scheme.Hom.comp_apply, hfac] at h2
     rw [← h2, ← h1, ← Category.assoc, hfac, F.imm_comp_structureMorphism C sX sY hf]
-  have hmem : F.imm ξ ∈ F.ambient.connectedComponentOpens c :=
-    F.imm.connectedComponentOpens_le_preimage a (mem_connectedComponentOpens_mk ξ)
-  set pt : (F.ambient.connectedComponentOpens c : Scheme.{u}) := ⟨F.imm ξ, hmem⟩
+  have hmem : F.imm ξ ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens F.ambient c) :=
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage F.imm a (mem_connectedComponentOpens_mk ξ))
+  set pt : ((AlgebraicGeometry.Scheme.connectedComponentOpens F.ambient c) : Scheme.{u}) := ⟨F.imm ξ, hmem⟩
   have hpt : relativeDimension C.dimensionFunction
-      ((F.ambient.connectedComponentOpens c).ι ≫ F.proj ≫ sY) pt =
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens F.ambient c)).ι ≫ F.proj ≫ sY) pt =
         relativeDimension C.dimensionFunction sX ξ := by
     rw [relativeDimension_comp_isOpenImmersion, ← hδ]
     rfl
@@ -185,18 +185,18 @@ theorem SmoothFactorization.exists_hasCapFundamentalFormula_gysinMap (F : Smooth
   -- `dim 𝒪_{P, i ξ} = nY + t - δ(ξ)` and `dim 𝒪_{P, i ξ} = r_a`
   have hdim₁ := ringKrullDim_stalk_eq_toNat_sub_relativeDimension C _ hPc pt
   rw [hpt, ringKrullDim_eq_of_ringEquiv
-    (asIso ((F.ambient.connectedComponentOpens c).ι.stalkMap pt)).commRingCatIsoToRingEquiv.symm]
+    (asIso (((AlgebraicGeometry.Scheme.connectedComponentOpens F.ambient c)).ι.stalkMap pt)).commRingCatIsoToRingEquiv.symm]
     at hdim₁
   have hdim₂ := Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_add_fiberRank_conormalModule
     F.imm hreg ξ
   rw [AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints X ξ hξ, zero_add] at hdim₂
   have hrank : (componentRank (𝒩.toOpenFactor F.imm.liftCoborder_ι).bundle a : ℤ) =
-      Scheme.Modules.fiberRank (conormalModule F.imm) ξ := by
+      AlgebraicGeometry.Scheme.Modules.fiberRank (conormalModule F.imm) ξ := by
     rw [← fiberRank_eq_componentRank _ a ξ (mem_connectedComponentOpens_mk ξ)]
-    exact congrArg _ (Scheme.Modules.fiberRank_dualSheaf (conormalModule F.imm)
+    exact congrArg _ (AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf (conormalModule F.imm)
       (isFiniteLocallyFree_conormalModule F.imm hreg) ξ)
   have hnat : ((nY + t - relativeDimension C.dimensionFunction sX ξ).toNat : ℤ) =
-      Scheme.Modules.fiberRank (conormalModule F.imm) ξ := by
+      AlgebraicGeometry.Scheme.Modules.fiberRank (conormalModule F.imm) ξ := by
     have h := hdim₁.symm.trans hdim₂
     exact_mod_cast h
   rw [Int.toNat_of_nonneg (by omega)] at hnat
@@ -228,7 +228,7 @@ private theorem bivariantConnectedComponentRestriction_completedBivariantSequenc
 is that at the image of `ξ` in the base change along `g`. -/
 private theorem relativeDimension_baseChangeMapOfEq_of_isOpenImmersion
     (C : ChowSituation.{u}) {X Y T T' : Scheme.{u}} (sX : X ⟶ C.S) (f : X ⟶ Y) (g : T ⟶ Y)
-    (h : T' ⟶ T) [IsOpenImmersion h] (ξ : (pullback f (h ≫ g) : Scheme.{u})) :
+    (h : T' ⟶ T) [IsOpenImmersion h] (ξ : (Limits.pullback f (h ≫ g) : Scheme.{u})) :
     relativeDimension C.dimensionFunction (pullback.fst f (h ≫ g) ≫ sX) ξ =
       relativeDimension C.dimensionFunction (pullback.fst f g ≫ sX)
         (baseChangeMapOfEq f g h (h ≫ g) rfl ξ) := by
@@ -243,7 +243,7 @@ section Restriction
 variable (C : ChowSituation.{u}) {X Y Y' : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f]
   (hf : f ≫ sY = sX) (g : Y' ⟶ Y) [LocallyOfFiniteType g] [IsLocallyNoetherian X]
-  [IsLocallyNoetherian Y] [IsLocallyNoetherian Y'] [IsLocallyNoetherian (pullback f g)]
+  [IsLocallyNoetherian Y] [IsLocallyNoetherian Y'] [IsLocallyNoetherian (Limits.pullback f g)]
 
 /-- **The restriction of a completed class, capped with the fundamental class of a connected
 component of the base.** Let `c ∈ A^*(X ⟶ Y)^∧` (Stacks 0FE0), let `g : Y' ⟶ Y`, let `X'_w` be a
@@ -255,41 +255,41 @@ connected component of `X' = X ×_Y Y'`, lying over the connected components `X_
 degree `p` of `res(c)` (Stacks 0F9Z) on `X'_w` caps `[Y'_b]_n` to `[X'_w]_{n - p}`. -/
 theorem cap_fundamentalChowClass_completedBivariantRestriction_apply
     (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf)
-    (w : _root_.ConnectedComponents (pullback f g : Scheme.{u})) {p n : ℤ}
+    (w : _root_.ConnectedComponents (Limits.pullback f g : Scheme.{u})) {p n : ℤ}
     (hc : (c ((pullback.fst f g).continuous.connectedComponentsMap w) p).CapFundamentalFormula C
-      _ _ _ (f.resConnectedComponent _) (f.resConnectedComponent_comp_ι_comp hf _) n)
-    (hT : ∀ W : irreducibleComponents (Y'.connectedComponentOpens
-        ((pullback.snd f g).continuous.connectedComponentsMap w)),
-      deltaDimension C ((Y'.connectedComponentOpens
-          ((pullback.snd f g).continuous.connectedComponentsMap w)).ι ≫ g ≫ sY)
-        ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set (Y'.connectedComponentOpens
-          ((pullback.snd f g).continuous.connectedComponentsMap w))) W.property⟩ = n)
-    (hdim : ∀ x : (pullback f g : Scheme.{u}),
-      pullback.snd f g x ∈ Y'.connectedComponentOpens
-        ((pullback.snd f g).continuous.connectedComponentsMap w) →
-      pullback.fst f g x ∈ X.connectedComponentOpens
-        ((pullback.fst f g).continuous.connectedComponentsMap w) →
+      _ _ _ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f _)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf _) n)
+    (hT : ∀ W : irreducibleComponents ((AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+        ((pullback.snd f g).continuous.connectedComponentsMap w))),
+      deltaDimension C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+          ((pullback.snd f g).continuous.connectedComponentsMap w))).ι ≫ g ≫ sY)
+        ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set ((AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+          ((pullback.snd f g).continuous.connectedComponentsMap w)))) W.property⟩ = n)
+    (hdim : ∀ x : (Limits.pullback f g : Scheme.{u}),
+      pullback.snd f g x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+        ((pullback.snd f g).continuous.connectedComponentsMap w)) →
+      pullback.fst f g x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X
+        ((pullback.fst f g).continuous.connectedComponentsMap w)) →
       relativeDimension C.dimensionFunction (pullback.fst f g ≫ sX) x ≤ n - p)
-    (hCM : ∀ x : (pullback f g : Scheme.{u}),
-      pullback.snd f g x ∈ Y'.connectedComponentOpens
-        ((pullback.snd f g).continuous.connectedComponentsMap w) →
-      pullback.fst f g x ∈ X.connectedComponentOpens
-        ((pullback.fst f g).continuous.connectedComponentsMap w) →
+    (hCM : ∀ x : (Limits.pullback f g : Scheme.{u}),
+      pullback.snd f g x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+        ((pullback.snd f g).continuous.connectedComponentsMap w)) →
+      pullback.fst f g x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X
+        ((pullback.fst f g).continuous.connectedComponentsMap w)) →
       relativeDimension C.dimensionFunction (pullback.fst f g ≫ sX) x = n - p →
       IsCohenMacaulayLocalRing (Y'.presheaf.stalk (pullback.snd f g x))) :
     (completedBivariantRestrictionViaSequence C sX sY f hf g c w p).cap (𝟙 _) n
-        (fundamentalChowClass C (𝟙 _ ≫ ((Y'.connectedComponentOpens
-          ((pullback.snd f g).continuous.connectedComponentsMap w)).ι ≫ (g ≫ sY))) n) =
-      fundamentalChowClass C (pullback.fst ((pullback.snd f g).resConnectedComponent w) (𝟙 _) ≫
-        (((pullback f g : Scheme.{u}).connectedComponentOpens w).ι ≫ (pullback.fst f g ≫ sX)))
+        (fundamentalChowClass C (𝟙 _ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+          ((pullback.snd f g).continuous.connectedComponentsMap w))).ι ≫ (g ≫ sY))) n) =
+      fundamentalChowClass C (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (pullback.snd f g) w)) (𝟙 _) ≫
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f g : Scheme.{u}) w)).ι ≫ (pullback.fst f g ≫ sX)))
         (n - p) := by
   set a := (pullback.fst f g).continuous.connectedComponentsMap w
   set b := (pullback.snd f g).continuous.connectedComponentsMap w
-  set h := 𝟙 (Y'.connectedComponentOpens b : Scheme.{u}) ≫ (Y'.connectedComponentOpens b).ι
+  set h := 𝟙 ((AlgebraicGeometry.Scheme.connectedComponentOpens Y' b) : Scheme.{u}) ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y' b)).ι
   have hc' : (bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sY f hf p
       (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
       (completedBivariantSequenceOfInvertible C sX sY f hf c p) a).CapFundamentalFormula C _ _ _
-        (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a) n := by
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) n := by
     rw [bivariantConnectedComponentRestriction_completedBivariantSequenceOfInvertible]
     exact hc
   set m := baseChangeMapOfEq f g h (h ≫ g) rfl
@@ -300,7 +300,7 @@ theorem cap_fundamentalChowClass_completedBivariantRestriction_apply
   have hmsnd : ∀ ξ, pullback.snd f g (m ξ) = h (pullback.snd f (h ≫ g) ξ) := by
     intro ξ
     rw [← Scheme.Hom.comp_apply, baseChangeMapOfEq_snd, Scheme.Hom.comp_apply]
-  have hmemb : ∀ ξ, pullback.snd f g (m ξ) ∈ Y'.connectedComponentOpens b := by
+  have hmemb : ∀ ξ, pullback.snd f g (m ξ) ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y' b) := by
     intro ξ
     rw [hmsnd]
     exact (pullback.snd f (h ≫ g) ξ).property
@@ -313,8 +313,8 @@ theorem cap_fundamentalChowClass_completedBivariantRestriction_apply
   rw [← chowGroupRestrict_eq_chowPushforwardOfIso_inv C _ _ _ hL, chowGroupRestrict_comp]
   refine chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula C sX sY f hf
     (completedBivariantSequenceOfInvertible C sX sY f hf c p) a hc' (h ≫ g) ?_ ?_ ?_ _ _ _
-    (pullback.fst ((pullback.snd f g).resConnectedComponent w) (𝟙 _) ≫
-      (pullback.fst f g).resConnectedComponent w) ?_
+    (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (pullback.snd f g) w)) (𝟙 _) ≫
+      (AlgebraicGeometry.Scheme.Hom.resConnectedComponent (pullback.fst f g) w)) ?_
   · intro W
     simpa only [h, Category.id_comp, Category.assoc] using hT W
   · intro ξ hξ
@@ -325,7 +325,7 @@ theorem cap_fundamentalChowClass_completedBivariantRestriction_apply
     rw [hmsnd] at hx
     exact (isCohenMacaulayLocalRing_iff_of_ringEquiv
       (asIso (h.stalkMap (pullback.snd f (h ≫ g) ξ))).commRingCatIsoToRingEquiv).mp hx
-  · rw [Category.assoc, Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc,
+  · rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc,
       pullbackLeftPullbackSndIso_hom_fst, ← Category.assoc _ (pullback.fst _ _),
       opensPullbackComparison_fst, Category.assoc]
 
@@ -346,14 +346,14 @@ theorem completedCapFundamentalClass_restriction_of_hasCapFundamentalFormula
     (hX' : HasDimensionDecomposition
       (relativeDimension C.dimensionFunction (pullback.fst f g ≫ sX)))
     (hY' : HasDimensionDecomposition (relativeDimension C.dimensionFunction (g ≫ sY)))
-    (hn : ∀ x : (pullback f g : Scheme.{u}),
+    (hn : ∀ x : (Limits.pullback f g : Scheme.{u}),
       componentDeltaDimension C (pullback.fst f g ≫ sX) hX' (_root_.ConnectedComponents.mk x) -
           componentDeltaDimension C (g ≫ sY) hY'
             (_root_.ConnectedComponents.mk (pullback.snd f g x)) =
         componentDeltaDimension C sX hX (_root_.ConnectedComponents.mk (pullback.fst f g x)) -
           componentDeltaDimension C sY hY
             (_root_.ConnectedComponents.mk (f (pullback.fst f g x))))
-    (hCM : ∀ ξ : (pullback f g : Scheme.{u}), ξ ∈ genericPoints (pullback f g : Scheme.{u}) →
+    (hCM : ∀ ξ : (Limits.pullback f g : Scheme.{u}), ξ ∈ genericPoints (Limits.pullback f g : Scheme.{u}) →
       IsCohenMacaulayLocalRing (Y'.presheaf.stalk (pullback.snd f g ξ)))
     {c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf}
     {d : _root_.ConnectedComponents X → ℤ}
@@ -370,8 +370,8 @@ theorem completedCapFundamentalClass_restriction_of_hasCapFundamentalFormula
   set b := (pullback.snd f g).continuous.connectedComponentsMap w
   set nb := componentDeltaDimension C (g ≫ sY) hY' b
   -- the `δ`-dimension of the connected components of `X'` over `X_a` and `Y'_b`
-  have hpts : ∀ x : (pullback f g : Scheme.{u}), pullback.snd f g x ∈ Y'.connectedComponentOpens b →
-      pullback.fst f g x ∈ X.connectedComponentOpens a →
+  have hpts : ∀ x : (Limits.pullback f g : Scheme.{u}), pullback.snd f g x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y' b) →
+      pullback.fst f g x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X a) →
       componentDeltaDimension C (pullback.fst f g ≫ sX) hX' (_root_.ConnectedComponents.mk x) =
         nb - d a := by
     intro x hxb hxa
@@ -415,13 +415,13 @@ theorem completedCapFundamentalClass_restriction_of_hasCapFundamentalFormula
     (fun hq ↦ by rw [DFinsupp.notMem_support_iff.mp hq, map_zero, map_zero]),
     capFundamentalClassAt_apply, hcap, componentFundamentalClassDirectSum, hw]
   have hpush : chowGroupPullbackIdEquiv C
-        (((pullback f g : Scheme.{u}).connectedComponentOpens w).ι ≫ (pullback.fst f g ≫ sX))
-        ((pullback.snd f g).resConnectedComponent w) (nb - d a)
-        (fundamentalChowClass C (pullback.fst ((pullback.snd f g).resConnectedComponent w) (𝟙 _) ≫
-          (((pullback f g : Scheme.{u}).connectedComponentOpens w).ι ≫ (pullback.fst f g ≫ sX)))
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f g : Scheme.{u}) w)).ι ≫ (pullback.fst f g ≫ sX))
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (pullback.snd f g) w)) (nb - d a)
+        (fundamentalChowClass C (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (pullback.snd f g) w)) (𝟙 _) ≫
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f g : Scheme.{u}) w)).ι ≫ (pullback.fst f g ≫ sX)))
           (nb - d a)) =
       fundamentalChowClass C
-        (((pullback f g : Scheme.{u}).connectedComponentOpens w).ι ≫ (pullback.fst f g ≫ sX))
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f g : Scheme.{u}) w)).ι ≫ (pullback.fst f g ≫ sX))
         (nb - d a) :=
     chowPushforwardOfIso_fundamentalChowClass C _ _ _ _ _
   rw [hpush]
@@ -441,7 +441,7 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 components of `Y` and of `X`. -/
 theorem SmoothFactorization.exists_hasCapFundamentalFormula_gysinMap_of_hasDimensionDecomposition
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (F : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
     (hX : HasDimensionDecomposition (relativeDimension C.dimensionFunction sX))
     (hY : HasDimensionDecomposition (relativeDimension C.dimensionFunction sY)) :
     ∃ d : _root_.ConnectedComponents X → ℤ,
@@ -468,14 +468,14 @@ images `x`, `y'`, `y`, and if `𝒪_{Y', f'(ξ)}` is Cohen–Macaulay at every g
 `X'`, then `res(f^!) ∩ [Y'] = [X']` for the fundamental classes of Stacks 0FE4, read on the
 connected components. -/
 theorem SmoothFactorization.completedCapFundamentalClass_restriction_gysinMap
-    (F : SmoothFactorization f) (hlci : IsLocalCompleteIntersectionMorphism f) {Y' : Scheme.{u}}
+    (F : SmoothFactorization f) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) {Y' : Scheme.{u}}
     (g : Y' ⟶ Y) [LocallyOfFiniteType g]
     (hX : HasDimensionDecomposition (relativeDimension C.dimensionFunction sX))
     (hY : HasDimensionDecomposition (relativeDimension C.dimensionFunction sY))
     (hX' : HasDimensionDecomposition
       (relativeDimension C.dimensionFunction (pullback.fst f g ≫ sX)))
     (hY' : HasDimensionDecomposition (relativeDimension C.dimensionFunction (g ≫ sY)))
-    (hn : ∀ x : (pullback f g : Scheme.{u}),
+    (hn : ∀ x : (Limits.pullback f g : Scheme.{u}),
       componentDeltaDimension C (pullback.fst f g ≫ sX) hX' (_root_.ConnectedComponents.mk x) -
           componentDeltaDimension C (g ≫ sY) hY'
             (_root_.ConnectedComponents.mk (pullback.snd f g x)) =
@@ -483,12 +483,12 @@ theorem SmoothFactorization.completedCapFundamentalClass_restriction_gysinMap
           componentDeltaDimension C sY hY
             (_root_.ConnectedComponents.mk (f (pullback.fst f g x))))
     (hCM : haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-      ∀ ξ : (pullback f g : Scheme.{u}), ξ ∈ genericPoints (pullback f g : Scheme.{u}) →
+      ∀ ξ : (Limits.pullback f g : Scheme.{u}), ξ ∈ genericPoints (Limits.pullback f g : Scheme.{u}) →
         IsCohenMacaulayLocalRing (Y'.presheaf.stalk (pullback.snd f g ξ))) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-    haveI : IsLocallyNoetherian (pullback f g) :=
+    haveI : IsLocallyNoetherian (Limits.pullback f g) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
     completedCapFundamentalClass C (gysinSystemOfInvertible C) (pullback.fst f g ≫ sX) (g ≫ sY)
         (pullback.snd f g) (pullbackSnd_comp_structureMorphism_eq C sX sY f hf g) hY'
@@ -497,7 +497,7 @@ theorem SmoothFactorization.completedCapFundamentalClass_restriction_gysinMap
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-  have : IsLocallyNoetherian (pullback f g) :=
+  have : IsLocallyNoetherian (Limits.pullback f g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
   obtain ⟨d, hd, hdeg⟩ :=
     F.exists_hasCapFundamentalFormula_gysinMap_of_hasDimensionDecomposition C sX sY hf hlci hX hY
@@ -538,14 +538,14 @@ to `Y'` and to the connected components of `X'` is
 `Stacks.Chow.completedCapFundamentalClass_restriction_of_hasCapFundamentalFormula`. -/
 @[stacks 0FF7]
 theorem completedCapFundamentalClass_completedBivariantRestriction_lciGysinMap
-    (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {Y' : Scheme.{u}}
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {Y' : Scheme.{u}}
     (g : Y' ⟶ Y) [LocallyOfFiniteType g]
     (hX : HasDimensionDecomposition (relativeDimension C.dimensionFunction sX))
     (hY : HasDimensionDecomposition (relativeDimension C.dimensionFunction sY))
     (hX' : HasDimensionDecomposition
       (relativeDimension C.dimensionFunction (pullback.fst f g ≫ sX)))
     (hY' : HasDimensionDecomposition (relativeDimension C.dimensionFunction (g ≫ sY)))
-    (hn : ∀ x : (pullback f g : Scheme.{u}),
+    (hn : ∀ x : (Limits.pullback f g : Scheme.{u}),
       componentDeltaDimension C (pullback.fst f g ≫ sX) hX' (_root_.ConnectedComponents.mk x) -
           componentDeltaDimension C (g ≫ sY) hY'
             (_root_.ConnectedComponents.mk (pullback.snd f g x)) =
@@ -553,12 +553,12 @@ theorem completedCapFundamentalClass_completedBivariantRestriction_lciGysinMap
           componentDeltaDimension C sY hY
             (_root_.ConnectedComponents.mk (f (pullback.fst f g x))))
     (hCM : haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-      ∀ ξ : (pullback f g : Scheme.{u}), ξ ∈ genericPoints (pullback f g : Scheme.{u}) →
+      ∀ ξ : (Limits.pullback f g : Scheme.{u}), ξ ∈ genericPoints (Limits.pullback f g : Scheme.{u}) →
         IsCohenMacaulayLocalRing (Y'.presheaf.stalk (pullback.snd f g ξ))) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-    haveI : IsLocallyNoetherian (pullback f g) :=
+    haveI : IsLocallyNoetherian (Limits.pullback f g) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
     completedCapFundamentalClass C (gysinSystemOfInvertible C) (pullback.fst f g ≫ sX) (g ≫ sY)
         (pullback.snd f g) (pullbackSnd_comp_structureMorphism_eq C sX sY f hf g) hY'
@@ -581,7 +581,7 @@ The Gysin map `f^!` is homogeneous of degree `m - n` on every connected componen
 components of `X`, on each of which it is the fundamental class by
 `Stacks.Chow.chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula`. -/
 theorem cap_completedBivariantSequenceOfInvertible_lciGysinMap_fundamentalChowClass
-    (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {T : Scheme.{u}}
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {T : Scheme.{u}}
     (t : T ⟶ Y) [LocallyOfFiniteType t] {n m m' : ℤ}
     (hXn : ∀ W : irreducibleComponents X,
       deltaDimension C sX
@@ -592,9 +592,9 @@ theorem cap_completedBivariantSequenceOfInvertible_lciGysinMap_fundamentalChowCl
     (hTm' : ∀ W : irreducibleComponents T,
       deltaDimension C (t ≫ sY)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set T) W.property⟩ = m')
-    (hdim : ∀ ξ : (pullback f t : Scheme.{u}),
+    (hdim : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ ≤ m' - (m - n))
-    (hCM : ∀ ξ : (pullback f t : Scheme.{u}),
+    (hCM : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ = m' - (m - n) →
       letI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (t ≫ sY)
       IsCohenMacaulayLocalRing (T.presheaf.stalk (pullback.snd f t ξ))) :
@@ -628,8 +628,8 @@ theorem cap_completedBivariantSequenceOfInvertible_lciGysinMap_fundamentalChowCl
   exact chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula C sX sY f hf _ a
     (by rw [bivariantConnectedComponentRestriction_completedBivariantSequenceOfInvertible]
         exact hca) t hTm' (fun ξ _ ↦ hdim ξ) (fun ξ _ hξ ↦ hCM ξ hξ) _ _ rfl
-    ((pullback.fst f t).resLE (X.connectedComponentOpens a)
-      (pullback.fst f t ⁻¹ᵁ X.connectedComponentOpens a) le_rfl)
+    ((pullback.fst f t).resLE ((AlgebraicGeometry.Scheme.connectedComponentOpens X a))
+      (pullback.fst f t ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) a) le_rfl)
     (Scheme.Hom.resLE_comp_ι _ _)
 
 /-- **Stacks 0FF7 in a single degree.** In the situation of Stacks 0FF7, assume `X`, `Y`, `X'`,
@@ -645,7 +645,7 @@ degree. The cap of `res(f^!)` with `[Y']` is that of `f^!` at the test scheme `Y
 `Stacks.Chow.cap_completedBivariantSequenceOfInvertible_lciGysinMap_fundamentalChowClass`: every
 point of `X ×_Y Y'` has `δ` at most `n'`, and one where `δ = n'` is a generic point. -/
 theorem capFundamentalClassAt_completedBivariantSequenceOfInvertible_lciGysinMap
-    (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {Y' : Scheme.{u}}
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {Y' : Scheme.{u}}
     (g : Y' ⟶ Y) [LocallyOfFiniteType g] {n m n' m' : ℤ}
     (hXn : ∀ W : irreducibleComponents X,
       deltaDimension C sX
@@ -653,21 +653,21 @@ theorem capFundamentalClassAt_completedBivariantSequenceOfInvertible_lciGysinMap
     (hYm : ∀ W : irreducibleComponents Y,
       deltaDimension C sY
           ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y) W.property⟩ = m)
-    (hX'n' : ∀ W : irreducibleComponents (pullback f g : Scheme.{u}),
+    (hX'n' : ∀ W : irreducibleComponents (Limits.pullback f g : Scheme.{u}),
       deltaDimension C (pullback.fst f g ≫ sX) ⟨W, W.property.1,
-        isClosed_of_mem_irreducibleComponents (W : Set (pullback f g : Scheme.{u}))
+        isClosed_of_mem_irreducibleComponents (W : Set (Limits.pullback f g : Scheme.{u}))
             W.property⟩ = n')
     (hY'm' : ∀ W : irreducibleComponents Y',
       deltaDimension C (g ≫ sY)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y') W.property⟩ = m')
     (hdim : n' - m' = n - m)
     (hCM : haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-      ∀ ξ : (pullback f g : Scheme.{u}), ξ ∈ genericPoints (pullback f g : Scheme.{u}) →
+      ∀ ξ : (Limits.pullback f g : Scheme.{u}), ξ ∈ genericPoints (Limits.pullback f g : Scheme.{u}) →
         IsCohenMacaulayLocalRing (Y'.presheaf.stalk (pullback.snd f g ξ))) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-    haveI : IsLocallyNoetherian (pullback f g) :=
+    haveI : IsLocallyNoetherian (Limits.pullback f g) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
     capFundamentalClassAt C (gysinSystemOfInvertible C) (pullback.fst f g ≫ sX) (g ≫ sY)
         (pullback.snd f g) (pullbackSnd_comp_structureMorphism_eq C sX sY f hf g) (m - n) m'
@@ -680,12 +680,12 @@ theorem capFundamentalClassAt_completedBivariantSequenceOfInvertible_lciGysinMap
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-  have : IsLocallyNoetherian (pullback f g) :=
+  have : IsLocallyNoetherian (Limits.pullback f g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
   set t := 𝟙 Y' ≫ g
   set mm := baseChangeMapOfEq f g (𝟙 Y') t rfl
   have hmrel := relativeDimension_baseChangeMapOfEq_of_isOpenImmersion C sX f g (𝟙 Y')
-  have hX'gen : ∀ W : irreducibleComponents (pullback f g : Scheme.{u}),
+  have hX'gen : ∀ W : irreducibleComponents (Limits.pullback f g : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst f g ≫
           sX) W.property.1.genericPoint = n' := by
     intro W
@@ -699,11 +699,11 @@ theorem capFundamentalClassAt_completedBivariantSequenceOfInvertible_lciGysinMap
     exact (relativeDimension_le_of_forall_genericPoint C _ hX'gen _).trans (le_of_eq (by omega))
   have hX'dim : schemeDeltaDimension C (pullback.fst f g ≫ sX) ≤ (n' : EInt) :=
     iSup_le fun W ↦ (congrArg (fun z : ℤ ↦ (z : EInt)) (hX'n' W)).le
-  have hCMt : ∀ ξ : (pullback f t : Scheme.{u}),
+  have hCMt : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ = m' - (m - n) →
       IsCohenMacaulayLocalRing (Y'.presheaf.stalk (pullback.snd f t ξ)) := by
     intro ξ hξ
-    have hgen : mm ξ ∈ genericPoints (pullback f g : Scheme.{u}) := by
+    have hgen : mm ξ ∈ genericPoints (Limits.pullback f g : Scheme.{u}) := by
       obtain ⟨W, hW⟩ := isGenericPoint_component_of_relativeDimension_eq C
         (pullback.fst f g ≫ sX) (𝟙 _) (by simpa using hX'dim) (mm ξ)
         (by rw [← Scheme.Hom.comp_apply, Category.comp_id, ← hmrel, hξ]; omega)

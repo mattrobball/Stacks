@@ -34,6 +34,7 @@ is a pointwise quotient of a direct sum of linearly adequate functors.
 * [Stacks Project, Tag 06UX](https://stacks.math.columbia.edu/tag/06UX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor
@@ -1203,3 +1204,4 @@ end
 end AdequateFunctor
 
 end
+end Stacks

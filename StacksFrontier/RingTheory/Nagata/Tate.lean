@@ -111,6 +111,7 @@ Faithfulness.
 * [Stacks Project, Tag 032P](https://stacks.math.columbia.edu/tag/032P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -680,3 +681,4 @@ public theorem IsJapaneseRing.of_quotient_span_singleton {R : Type u} [CommRing 
 
 
 end
+end Stacks

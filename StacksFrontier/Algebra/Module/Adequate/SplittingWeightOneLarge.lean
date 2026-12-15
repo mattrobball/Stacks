@@ -57,6 +57,7 @@ at these universes. No Ext vanishing is used.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped DirectSum TensorProduct
 
@@ -579,3 +580,4 @@ public lemma adequate_hasWeightOneCoproduct_large {A : Type u} [CommRing A]
       ⟨xy.1, xy.2, z₁, z₂, hx, hy, hz₁, hz₂, rfl⟩
 
 end AdequateFunctor
+end Stacks

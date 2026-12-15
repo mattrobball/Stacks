@@ -38,27 +38,29 @@ the dimension is `r` (`Stacks.Chow.topologicalKrullDim_zeroScheme_eq_of_ne_zero`
 Krull's principal ideal theorem through Tag 02RK).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.GoodNeighbourhood
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image of a zero scheme along an open immersion is an open subscheme of it: the
 comparison map of the closed subschemes is an open immersion. -/
-theorem isOpenImmersion_subschemeMap_comap_of_isOpenImmersion {X Y : Scheme.{u}}
+theorem isOpenImmersion_subschemeMap_comap_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
     (I : Y.IdealSheafData)
-    (j : X ⟶ Y) [IsOpenImmersion j] :
-    IsOpenImmersion (Scheme.IdealSheafData.subschemeMap (I.comap j) I j (I.le_map_comap j)) :=
+    (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] :
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap (I.comap j) I j (I.le_map_comap j)) :=
   MorphismProperty.of_isPullback (Scheme.IdealSheafData.isPullback_comap I j)
-    ‹IsOpenImmersion j›
+    ‹AlgebraicGeometry.IsOpenImmersion j›
 
 /-- **The closure of the image of the generic point of an irreducible scheme under an open
 immersion is an irreducible component.** -/
-theorem closure_singleton_mem_irreducibleComponents_of_isOpenImmersion {N G : Scheme.{u}}
-    (j : N ⟶ G) [IsOpenImmersion j] [IrreducibleSpace N] :
+theorem closure_singleton_mem_irreducibleComponents_of_isOpenImmersion {N G : AlgebraicGeometry.Scheme.{u}}
+    (j : N ⟶ G) [AlgebraicGeometry.IsOpenImmersion j] [IrreducibleSpace N] :
     closure ({j (genericPoint N)} : Set G) ∈ irreducibleComponents G := by
   have hirrR : IsIrreducible (Set.range j.base) := by
     have := (IrreducibleSpace.isIrreducible_univ N).image _ j.continuous.continuousOn
@@ -81,52 +83,52 @@ theorem closure_singleton_mem_irreducibleComponents_of_isOpenImmersion {N G : Sc
 
 /-- **On an integral open of a smooth scheme of relative dimension `r + 1` the zero scheme of a
 section not vanishing at the generic point has dimension `r`**, as soon as it is nonempty. -/
-theorem topologicalKrullDim_comap_zeroScheme {k : Type u} [Field k] {G : Scheme.{u}}
-    (f : G ⟶ Spec (.of k)) (r : ℕ) [SmoothOfRelativeDimension (r + 1) f] (M : G.Modules)
+theorem topologicalKrullDim_comap_zeroScheme {k : Type u} [Field k] {G : AlgebraicGeometry.Scheme.{u}}
+    (f : G ⟶ AlgebraicGeometry.Spec (.of k)) (r : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension (r + 1) f] (M : G.Modules)
     [SheafOfModules.IsInvertible G.sheaf.obj G.ringCatSheaf.property M] (t : Γ(M, ⊤))
-    {N : Scheme.{u}} (j : N ⟶ G) [IsOpenImmersion j] [IsIntegral N]
+    {N : AlgebraicGeometry.Scheme.{u}} (j : N ⟶ G) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsIntegral N]
     (hgen : j (genericPoint N) ∉ (zeroScheme G M t).support)
     (hne : Nonempty ((zeroScheme G M t).comap j).subscheme) :
     topologicalKrullDim ((zeroScheme G M t).comap j).subscheme = (r : WithBot ℕ∞) := by
   set t' := pullbackGlobalSections j M t
-  have hZ : (zeroScheme G M t).comap j = zeroScheme N ((Scheme.Modules.pullback j).obj M) t' :=
+  have hZ : (zeroScheme G M t).comap j = zeroScheme N ((AlgebraicGeometry.Scheme.Modules.pullback j).obj M) t' :=
     (Stacks.Divisors.zeroScheme_pullback j M t).symm
   have ht' : t' ≠ 0 := by
     intro h0
     apply hgen
     have hmem : genericPoint N ∈ ((zeroScheme G M t).comap j).support := by
-      rw [hZ, h0, zeroScheme_zero, Scheme.IdealSheafData.support_bot]
+      rw [hZ, h0, zeroScheme_zero, AlgebraicGeometry.Scheme.IdealSheafData.support_bot]
       trivial
-    rwa [Scheme.IdealSheafData.support_comap] at hmem
-  have h0 : SmoothOfRelativeDimension (0 + (r + 1)) (j ≫ f) := inferInstance
-  have : SmoothOfRelativeDimension (r + 1) (j ≫ f) := by rwa [zero_add] at h0
-  have : Smooth (j ≫ f) := SmoothOfRelativeDimension.smooth (r + 1) _
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hmem
+  have h0 : AlgebraicGeometry.SmoothOfRelativeDimension (0 + (r + 1)) (j ≫ f) := inferInstance
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (r + 1) (j ≫ f) := by rwa [zero_add] at h0
+  have : AlgebraicGeometry.Smooth (j ≫ f) := AlgebraicGeometry.SmoothOfRelativeDimension.smooth (r + 1) _
   have hdimN : topologicalKrullDim N = ((r + 1 : ℕ) : WithBot ℕ∞) :=
     topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (r + 1) (j ≫ f)
-  have : LocallyOfFiniteType (show N ⟶ (Stacks.Chow.fieldChowSituation k).S from j ≫ f) :=
-    (inferInstance : LocallyOfFiniteType (j ≫ f))
+  have : AlgebraicGeometry.LocallyOfFiniteType (show N ⟶ (Stacks.Chow.fieldChowSituation k).S from j ≫ f) :=
+    (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (j ≫ f))
   rw [hZ] at hne ⊢
   exact Stacks.Chow.topologicalKrullDim_zeroScheme_eq_of_ne_zero
     (show N ⟶ (Stacks.Chow.fieldChowSituation k).S from j ≫ f) _ t' ht' hdimN
 
 /-- **A smooth zero scheme in a smooth scheme of relative dimension `r + 1` over a field, of a
 section vanishing at no generic point, is smooth of relative dimension `r`.** -/
-theorem smoothOfRelativeDimension_zeroScheme {k : Type u} [Field k] {G : Scheme.{u}}
-    (f : G ⟶ Spec (.of k)) (r : ℕ) [SmoothOfRelativeDimension (r + 1) f] (M : G.Modules)
+theorem smoothOfRelativeDimension_zeroScheme {k : Type u} [Field k] {G : AlgebraicGeometry.Scheme.{u}}
+    (f : G ⟶ AlgebraicGeometry.Spec (.of k)) (r : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension (r + 1) f] (M : G.Modules)
     [SheafOfModules.IsInvertible G.sheaf.obj G.ringCatSheaf.property M] (t : Γ(M, ⊤))
     (ht : ∀ η : G, closure ({η} : Set G) ∈ irreducibleComponents G →
       η ∉ (zeroScheme G M t).support)
-    (hsm : Smooth ((zeroScheme G M t).subschemeι ≫ f)) :
-    SmoothOfRelativeDimension r ((zeroScheme G M t).subschemeι ≫ f) := by
+    (hsm : AlgebraicGeometry.Smooth ((zeroScheme G M t).subschemeι ≫ f)) :
+    AlgebraicGeometry.SmoothOfRelativeDimension r ((zeroScheme G M t).subschemeι ≫ f) := by
   set Z := zeroScheme G M t with hZdef
-  have hsub : Subsingleton (Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
-  have : Smooth f := SmoothOfRelativeDimension.smooth (r + 1) f
-  have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNormal (Spec (.of k)) :=
+  have hsub : Subsingleton (AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth (r + 1) f
+  have : AlgebraicGeometry.IsLocallyNoetherian G := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : IsNormal (AlgebraicGeometry.Spec (.of k)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
   have : IsNormal G := isNormal_of_smooth f
-  have : IsLocallyNoetherian Z.subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian (Z.subschemeι ≫ f)
+  have : AlgebraicGeometry.IsLocallyNoetherian Z.subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Z.subschemeι ≫ f)
   have : IsNormal Z.subscheme := isNormal_of_smooth (Z.subschemeι ≫ f)
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq _ r fun w => ?_
   rw [topologicalKrullDimAt_fiber_eq_of_subsingleton]
@@ -143,21 +145,21 @@ theorem smoothOfRelativeDimension_zeroScheme {k : Type u} [Field k] {G : Scheme.
   have : Nonempty V := ⟨⟨_, hwV⟩⟩
   set j : V.toScheme ⟶ G := V.ι ≫ N₀.ι
   -- the open `Z(t) ∩ N` of `Z(t)`, which lies in `O`
-  set e := Scheme.IdealSheafData.subschemeMap (Z.comap j) Z j (Z.le_map_comap j)
-  have : IsOpenImmersion e := isOpenImmersion_subschemeMap_comap_of_isOpenImmersion Z j
+  set e := AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap (Z.comap j) Z j (Z.le_map_comap j)
+  have : AlgebraicGeometry.IsOpenImmersion e := isOpenImmersion_subschemeMap_comap_of_isOpenImmersion Z j
   have he : e ≫ Z.subschemeι = (Z.comap j).subschemeι ≫ j :=
-    Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _
   have hcomp : ∀ q, Z.subschemeι (e q) = j ((Z.comap j).subschemeι q) := fun q => by
-    rw [← Scheme.Hom.comp_apply, he, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he, AlgebraicGeometry.Scheme.Hom.comp_apply]
   obtain ⟨w', hw'⟩ : w ∈ Set.range e.base := by
     set y : V.toScheme := ⟨⟨Z.subschemeι w, hwN₀⟩, hwV⟩
     have hy : j y = Z.subschemeι w := rfl
     have hysupp : y ∈ ((Z.comap j).support : Set V.toScheme) := by
-      rw [Scheme.IdealSheafData.support_comap]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
       change j y ∈ (Z.support : Set G)
-      rw [hy, ← Scheme.IdealSheafData.range_subschemeι]
+      rw [hy, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       exact ⟨w, rfl⟩
-    rw [← Scheme.IdealSheafData.range_subschemeι] at hysupp
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hysupp
     obtain ⟨w', hw'⟩ := hysupp
     exact ⟨w', Z.subschemeι.isClosedEmbedding.injective (by rw [hcomp, hw', hy])⟩
   have hrangeO : Set.range e.base ⊆ (O : Set Z.subscheme) := by
@@ -172,7 +174,7 @@ theorem smoothOfRelativeDimension_zeroScheme {k : Type u} [Field k] {G : Scheme.
     have hpre := hR.preimage e.isOpenEmbedding
     rw [Set.preimage_range] at hpre
     exact (irreducibleSpace_def _).2 ⟨⟨w', trivial⟩, hpre⟩
-  rw [← hw', e.isOpenEmbedding.topologicalKrullDimAt_eq w',
+  rw [← hw', (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq e.isOpenEmbedding w'),
     topologicalKrullDimAt_eq_topologicalKrullDim_of_equidimensional k _
       ((Z.comap j).subschemeι ≫ j ≫ f)
       (TopologicalSpace.Equidimensional.of_preirreducibleSpace _) w']
@@ -182,3 +184,4 @@ theorem smoothOfRelativeDimension_zeroScheme {k : Type u} [Field k] {G : Scheme.
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

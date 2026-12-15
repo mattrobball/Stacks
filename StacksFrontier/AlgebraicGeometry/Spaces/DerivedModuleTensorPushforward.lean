@@ -107,9 +107,10 @@ the derived tensor products are the same ones.
 * [Stacks Project, Tag 04G0](https://stacks.math.columbia.edu/tag/04G0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.DerivedPullbackOnRingedTopoi (derivedAdjunction)
 open Stacks.DerivedTensor.RingedSite
@@ -141,7 +142,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **Stacks 0DK5, the invertibility clause**, reduced to the derived adjunction of Stacks 07A6:
 the canonical map `Rf_*M ⊗^L_{𝒪_D} K ⟶ Rf_*(M ⊗^L_{𝒪_C} Lf^*K)` of Equation 21.50.0.1 is an
@@ -241,3 +242,4 @@ def derivedProjectionFormulaIsoSourceOrder
 end AlgebraicGeometry.Space
 
 end
+end Stacks

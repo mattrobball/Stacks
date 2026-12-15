@@ -20,12 +20,13 @@ dual-number pairs, and the infinitesimal automorphisms of an object (Tag 06JQ).
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Relative infinitesimal automorphisms -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
@@ -193,7 +194,7 @@ end
 /-! ### Infinitesimal automorphisms of an object -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂ u v w
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
@@ -381,3 +382,4 @@ public theorem existsUnique_retraction
 end
 
 end Deformation
+end Stacks

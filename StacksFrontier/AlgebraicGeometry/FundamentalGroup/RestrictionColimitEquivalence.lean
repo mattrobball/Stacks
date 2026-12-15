@@ -126,7 +126,7 @@ induced on a colimit of that diagram by the cocone that restricts a cover to the
 subscheme. -/
 public def FiniteEtaleColimitPresentation.restrictionFunctor {X : Scheme.{u}}
     {Y : X.IdealSheafData} (P : FiniteEtaleColimitPresentation X Y) [HasColimit P.diagram] :
-    (colimit P.diagram : Cat.{u, u + 1}) ⥤ FiniteEtaleOver Y.subscheme :=
+    (colimit P.diagram : Cat.{u, u + 1}) ⥤ AlgebraicGeometry.FiniteEtaleOver Y.subscheme :=
   (colimit.desc P.diagram P.cocone).toFunctor ⋙ P.coconePointIso.hom.toFunctor
 
 /-- The restriction functor out of the colimit agrees, on the image of the stage `W`, with
@@ -146,16 +146,16 @@ of the closed subscheme is isomorphic to the restriction of a finite étale cove
 open neighbourhoods. -/
 public theorem essSurj_restrictionFunctor_of_essentialImage {X : Scheme.{u}}
     {Y : X.IdealSheafData} (P : FiniteEtaleColimitPresentation X Y) [HasColimit P.diagram]
-    (h : ∀ A : FiniteEtaleOver Y.subscheme, ∃ (W : Neighborhood X Y)
-      (U : FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
-      Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A)) :
+    (h : ∀ A : AlgebraicGeometry.FiniteEtaleOver Y.subscheme, ∃ (W : Neighborhood X Y)
+      (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
+      Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A)) :
     P.restrictionFunctor.EssSurj where
   mem_essImage A := by
     obtain ⟨W, U, ⟨e⟩⟩ := h A
     refine ⟨(colimit.ι P.diagram W).toFunctor.obj ((P.stage W).inverse.obj U), ⟨?_⟩⟩
     exact eqToIso (P.restrictionFunctor_obj_colimit_ι W ((P.stage W).inverse.obj U)) ≪≫
       ((P.restriction W).app ((P.stage W).inverse.obj U)).symm ≪≫
-      (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).mapIso
+      (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).mapIso
         ((P.stage W).counitIso.app U) ≪≫ e
 
 /-! ### The three sectionwise conditions of Tag 0EK0 -/
@@ -213,12 +213,12 @@ conclusion in the hom-set form, is
 `Stacks.FundamentalGroup.restriction_isEquivalence_of_completionEquivalence`; its second conjunct
 is the hypothesis `hessImage` here. -/
 public theorem isEquivalence_restrictionFunctor_of_fullyFaithful_of_essentialImage
-    {X : Scheme.{u}} [IsNoetherian X] (Y : X.IdealSheafData)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (Y : X.IdealSheafData)
     (P : FiniteEtaleColimitPresentation X Y) [HasColimit P.diagram]
     (hff : Nonempty P.restrictionFunctor.FullyFaithful)
-    (hessImage : ∀ A : FiniteEtaleOver Y.subscheme, ∃ (W : Neighborhood X Y)
-      (U : FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
-      Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A)) :
+    (hessImage : ∀ A : AlgebraicGeometry.FiniteEtaleOver Y.subscheme, ∃ (W : Neighborhood X Y)
+      (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
+      Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A)) :
     P.restrictionFunctor.IsEquivalence where
   faithful := hff.some.faithful
   full := hff.some.full

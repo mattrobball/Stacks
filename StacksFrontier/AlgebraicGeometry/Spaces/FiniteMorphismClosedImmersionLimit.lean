@@ -42,19 +42,21 @@ Stacks 086Z is rerun here with its colimit assertion kept at that level.
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section AlgebraSheafSystem
 
@@ -76,7 +78,7 @@ theorem exists_idealQuotient_algSystem_of_epi (A : QuasicoherentAlgebra B S hS Y
     {G : Modules.{u, u} B S hS Y.obj Y.property} (p : G ⟶ AlgebraSheaf.underlyingModule A.obj)
     (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj)
-    (hA : A.obj.IsFinite) (hGqc : G.IsQuasicoherentOnSite)
+    (hA : A.obj.IsFinite) (hGqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hGfp : SheafOfModules.IsFinitePresentationOnSite G) (hp : Epi p) :
     ∃ (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A.obj) (J : Type u)
       (inst : SmallCategory J),
@@ -112,7 +114,7 @@ theorem exists_idealQuotient_algSystem_of_epi (A : QuasicoherentAlgebra B S hS Y
   have hkill : ∀ (j) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       a ∈ (ι j).obj U → (f.right.hom.app U).hom a = 0 := fun j U a ha =>
     apply_eq_zero_of_le_kerIdeal f (kernelSubmoduleIdeal_le_kerIdeal f _) U a ha
-  have hIqc : ∀ j, (idealModule ℬ (ι j)).IsQuasicoherentOnSite := fun j =>
+  have hIqc : ∀ j, (SheafOfModules.IsQuasicoherentOnSite (idealModule ℬ (ι j))) := fun j =>
     isQuasicoherentOnSite_idealModule_generatedIdeal ℬ hℬ (e.inverse.obj j).property.1 _
   have hqcoh : ∀ j, (ℬ.idealQuotient (ι j)).IsQuasicoherent := fun j =>
     isQuasicoherent_idealQuotient ℬ (ι j) hℬ (hIqc j)
@@ -163,7 +165,7 @@ theorem exists_directed_algebraSheaf_isFinite_isFinitePresentation_locallySurjec
   have := isFiniteTypeOnSite_underlyingModule_of_isFinite B S hS A.obj A.property hA
   obtain ⟨G, hGfp, p, hp⟩ := exists_epi_of_isFinitePresentationOnSite_of_isFiniteType B S hS
     B.contains_terminal Y.property hqc hqs (AlgebraSheaf.underlyingModule A.obj) A.property
-  have hGqc : G.IsQuasicoherentOnSite :=
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) :=
     SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite G
   obtain ⟨ℬ, f, J, instJ, hfilt, ι, hι, hkill, hqcoh, hfp, ⟨j₀, hj₀⟩, ⟨hcol⟩⟩ :=
     exists_idealQuotient_algSystem_of_epi A p hqc hqs hA hGqc hGfp hp
@@ -265,7 +267,7 @@ theorem exists_integralFiniteSystem_isClosedImmersion_of_isFinite
     exists_directed_algebraSheaf_isFinite_isFinitePresentation_locallySurjective (Y := Ya)
       ⟨pushforwardAlgebra B S hS (Over.mk fa), hAqc⟩ hYqc hYqs hAfin
   have : IsFiltered I := inferInstance
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   have := isIso_toRelativeSpecPoints B S hS (f := fa) haff
   have hspec : ∀ i : I,
       IsAlgebraicSpace B S hS (relativeSpecPoints B S hS (X := Ya) (D.obj i)) ∧
@@ -333,3 +335,4 @@ theorem exists_integralFiniteSystem_isClosedImmersion_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

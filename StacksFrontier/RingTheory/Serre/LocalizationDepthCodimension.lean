@@ -82,11 +82,11 @@ because the maximal ideal has height `dim(A)` and coheight zero. -/
 @[ega "0 16.1.4" "Noetherian local rings"]
 theorem ringKrullDim_eq_height_add_ringKrullDim_quotient_of_equidimensional (A : Type u)
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A] (hcat : Ring.IsCatenary A)
-    (hequi' : Equidimensional (PrimeSpectrum A)) (p : Ideal A) [p.IsPrime] :
+    (hequi' : TopologicalSpace.Equidimensional (PrimeSpectrum A)) (p : Ideal A) [p.IsPrime] :
     ringKrullDim A = (p.height : WithBot ℕ∞) + ringKrullDim (A ⧸ p) := by
   obtain ⟨r, hr, -⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := p) bot_le
   let rSpec : PrimeSpectrum A := ⟨r, hr.1.1⟩
-  have hcov := coheight_covby_of_catenary (_root_.isCatenaryRingSaturated_of_isCatenary hcat)
+  have hcov := coheight_covby_of_catenary (isCatenaryRingSaturated_of_isCatenary hcat)
   have hequi : SpecEquidimensional A := specEquidimensional_iff_equidimensional.mpr hequi'
   have hsum : ∀ q : PrimeSpectrum A,
       q.asIdeal.height + Order.coheight q = Order.coheight rSpec := fun q => by

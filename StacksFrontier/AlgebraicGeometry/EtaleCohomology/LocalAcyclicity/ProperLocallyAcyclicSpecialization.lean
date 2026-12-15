@@ -50,10 +50,11 @@ at the image of `t` in `S`, as the source does.
 * [Stacks Project, Tag 095T](https://stacks.math.columbia.edu/tag/095T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -142,3 +143,4 @@ theorem isIso_specializationStalk_and_cospecializationMap_of_isProper [IsProper 
 end AlgebraicGeometry
 
 end
+end Stacks

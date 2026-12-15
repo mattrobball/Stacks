@@ -91,7 +91,7 @@ arguments, and they appear in the statements below as the instances that `haveI`
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StrictlyPerfect StacksDraft.TorAmplitude
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.StacksDraft.TorAmplitude
 
 universe u
 
@@ -147,7 +147,7 @@ private theorem iSup_opensCongr_eq_top {X X' : Scheme.{u}} {i : X ⟶ X'} (hi : 
 
 /-! ### The Tor-dimension conjunct of Stacks 0DJY -/
 
-open AlgebraicGeometry.Scheme.Hom in
+open _root_.AlgebraicGeometry.Scheme.Hom in
 /-- **The Tor-dimension conjunct of Stacks 0DJY.** In a cartesian diagram of schemes with
 `i : X ⟶ X'`, `f : X ⟶ Y`, `f' : X' ⟶ Y'` and `j : Y ⟶ Y'`, with `f'` flat and `j` a finite-order
 thickening, let `E'` be an object of `D(𝒪_{X'})`. If `Li^*E'`, read over `f^{-1}𝒪_Y`, locally has
@@ -163,44 +163,44 @@ public theorem locallyHasFiniteTorDimension_of_isPullback_of_isFiniteOrderThicke
     {X X' Y Y' : Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y} {f' : X' ⟶ Y'} {j : Y ⟶ Y'}
     (hpb : IsPullback i f f' j) (hj : IsFiniteOrderThickening j) [Flat f']
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage Y.toRingedSpace f.base).carrier,
-      RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage Y.toRingedSpace f.base).restrict U.isOpenEmbedding))
+        (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base).carrier,
+      AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base).restrict U.isOpenEmbedding))
     (hD : AlgebraicGeometry.Scheme.Hom.IsGenuineRelativeTensorFamily f D)
     (D' : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage Y'.toRingedSpace f'.base).carrier,
-      RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage Y'.toRingedSpace f'.base).restrict U.isOpenEmbedding))
+        (AlgebraicGeometry.RingedSpace.inverseImage Y'.toRingedSpace f'.base).carrier,
+      AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage Y'.toRingedSpace f'.base).restrict U.isOpenEmbedding))
     (hD' : AlgebraicGeometry.Scheme.Hom.IsGenuineRelativeTensorFamily f' D')
     (E' : DerivedCategory (OXMod.{u, u} X'.toRingedSpace))
-    (hE : RingedSpace.LocallyHasFiniteTorDimension
-      (RingedSpace.inverseImage Y.toRingedSpace f.base) D
+    (hE : AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension
+      (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base) D
       ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           i.toLRSHom.toShHom).obj E'))) :
-    RingedSpace.LocallyHasFiniteTorDimension
-      (RingedSpace.inverseImage Y'.toRingedSpace f'.base) D'
+    AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension
+      (AlgebraicGeometry.RingedSpace.inverseImage Y'.toRingedSpace f'.base) D'
       ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f').obj E') := by
   have hthick : IsThickening i := (isFiniteOrderThickening_of_isPullback hpb hj).isThickening
   have hpt : ∀ z : X, j.base (f.base z) = f'.base (i.base z) := fun z => by
     simpa using (congrArg (fun φ : X ⟶ Y' => φ.base z) hpb.w).symm
   obtain ⟨I, U, hUtop, hbnd⟩ :=
-    (locallyHasFiniteTorDimension_derivedScalarRestriction_iff_exists_cover f D hD _).mp hE
-  refine (locallyHasFiniteTorDimension_derivedScalarRestriction_iff_exists_cover
+    (AlgebraicGeometry.Scheme.Hom.locallyHasFiniteTorDimension_derivedScalarRestriction_iff_exists_cover f D hD _).mp hE
+  refine (AlgebraicGeometry.Scheme.Hom.locallyHasFiniteTorDimension_derivedScalarRestriction_iff_exists_cover
     f' D' hD' E').mpr ⟨I, fun k => hthick.opensCongr (U k), ?_, fun k => ?_⟩
   · exact iSup_opensCongr_eq_top hthick U hUtop
   · obtain ⟨a, b, hab⟩ := hbnd k
     refine ⟨a, b, fun z hz => ?_⟩
     obtain ⟨y, rfl⟩ := hthick.2 z
-    have h₁ := (hasTorAmplitudeCanonical_derivedStalk_relative_iff f y _ a b).mp
+    have h₁ := (AlgebraicGeometry.Scheme.Hom.hasTorAmplitudeCanonical_derivedStalk_relative_iff f y _ a b).mp
       (hab y ((mem_opensCongr_iff hthick (U k) y).mp hz))
     have h₂ :=
-      (hasTorAmplitudeCanonical_derivedStalk_iff_structureSheafOfRings f y _ a b).mpr h₁
+      (AlgebraicGeometry.Scheme.Hom.hasTorAmplitudeCanonical_derivedStalk_iff_structureSheafOfRings f y _ a b).mpr h₁
     have h₃ := hasTorAmplitudeCanonical_derivedStalk_of_isPullback hpb hj y (hpt y) E' a b h₂
     have h₄ := (hasTorAmplitudeCanonical_stalkCongr_iff (hpt y)
       (f'.stalkMap (i.base y)).hom _ a b).mp (by simpa only [CommRingCat.hom_comp] using h₃)
-    exact (hasTorAmplitudeCanonical_derivedStalk_relative_iff f' (i.base y) E' a b).mpr
-      ((hasTorAmplitudeCanonical_derivedStalk_iff_structureSheafOfRings
+    exact (AlgebraicGeometry.Scheme.Hom.hasTorAmplitudeCanonical_derivedStalk_relative_iff f' (i.base y) E' a b).mpr
+      ((AlgebraicGeometry.Scheme.Hom.hasTorAmplitudeCanonical_derivedStalk_iff_structureSheafOfRings
         f' (i.base y) E' a b).mp h₄)
 
 /-! ### Stacks 0DJY -/
@@ -221,23 +221,23 @@ public theorem isPerfectRelativeTo_of_isPullback_of_isFiniteOrderThickening
     (hpb : IsPullback i f f' j) (hj : IsFiniteOrderThickening j)
     [Flat f'] [LocallyOfFinitePresentation f']
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage Y.toRingedSpace f.base).carrier,
-      RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage Y.toRingedSpace f.base).restrict U.isOpenEmbedding))
+        (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base).carrier,
+      AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base).restrict U.isOpenEmbedding))
     (hD : AlgebraicGeometry.Scheme.Hom.IsGenuineRelativeTensorFamily f D)
     (D' : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage Y'.toRingedSpace f'.base).carrier,
-      RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage Y'.toRingedSpace f'.base).restrict U.isOpenEmbedding))
+        (AlgebraicGeometry.RingedSpace.inverseImage Y'.toRingedSpace f'.base).carrier,
+      AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage Y'.toRingedSpace f'.base).restrict U.isOpenEmbedding))
     (hD' : AlgebraicGeometry.Scheme.Hom.IsGenuineRelativeTensorFamily f' D')
     (E' : DerivedCategory (OXMod.{u, u} X'.toRingedSpace)) :
     haveI : Flat f := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
     haveI : LocallyOfFinitePresentation f :=
       MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
-    f.IsPerfectRelativeTo D
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f) D
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           i.toLRSHom.toShHom).obj E') →
-      f'.IsPerfectRelativeTo D' E' := fun hE =>
+      (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f' D' E') := fun hE =>
   ⟨isPseudoCoherent_of_isPullback_of_isFiniteOrderThickening i f f' j hpb hj E' hE.1,
     locallyHasFiniteTorDimension_of_isPullback_of_isFiniteOrderThickening hpb hj D hD D' hD' E'
       hE.2⟩
@@ -257,10 +257,10 @@ public theorem isRelativelyPerfect_of_isPullback_of_isFiniteOrderThickening
     haveI : Flat f := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
     haveI : LocallyOfFinitePresentation f :=
       MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
-    f.IsRelativelyPerfect
+    (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f)
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           i.toLRSHom.toShHom).obj E') →
-      f'.IsRelativelyPerfect E' := fun hE =>
+      (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f' E') := fun hE =>
   isPerfectRelativeTo_of_isPullback_of_isFiniteOrderThickening hpb hj _
     (AlgebraicGeometry.Scheme.Hom.isGenuineRelativeTensorFamily_canonical f) _
     (AlgebraicGeometry.Scheme.Hom.isGenuineRelativeTensorFamily_canonical f') E' hE

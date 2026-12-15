@@ -45,21 +45,21 @@ section Finite
 
 /-- The spectrum of an algebraic extension of a finite field is an object of every big étale
 site: the extension is countable. -/
-theorem _root_.AlgebraicGeometry.BigEtaleSite.contains_spec_of_isAlgebraic (B : BigEtaleSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.BigEtaleSite.contains_spec_of_isAlgebraic (B : AlgebraicGeometry.BigEtaleSite.{u})
     (k : Type u) [Field k] [Finite k] (K : Type u) [Field K] [Algebra k K]
     [Algebra.IsAlgebraic k K] :
     B.Contains (Spec (.of K)) := by
   have hk : Cardinal.mk K ≤ Cardinal.aleph0 :=
     (Algebra.IsAlgebraic.cardinalMk_le_max k K).trans
       (max_le (Cardinal.mk_le_aleph0) le_rfl)
-  change (Spec (.of K)).size < B.cutoff
-  rw [Scheme.size_Spec]
+  change (AlgebraicGeometry.Scheme.size (Spec (.of K))) < B.cutoff
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact (max_le le_rfl hk).trans_lt B.aleph0_lt_cutoff
 
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] [Finite k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] [Finite k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
 
 /-- **`Hⁱ_c(X_k̄, G)` is finite** for a constructible sheaf `G` of `ℤ/ℓ^m`-modules on a scheme
@@ -68,7 +68,7 @@ separated of finite type over a finite field, in any dimension: it is `Hⁱ_c` o
 theorem finite_compactSupportSheafCohomology_zmod_of_isConstructible (ℓ m : ℕ) [Fact ℓ.Prime]
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (G : EtaleModules.{u, 0} (ZMod (ℓ ^ m)) X.obj)
     (hG : IsBigSiteConstructibleEtaleModule B X (ZMod (ℓ ^ m)) G) (i : ℤ) :
@@ -77,9 +77,9 @@ theorem finite_compactSupportSheafCohomology_zmod_of_isConstructible (ℓ m : �
   let Λ := ZMod (ℓ ^ m)
   let gX := pullback.fst f (specAlgebraMap k kbar)
   let fX := pullback.snd f (specAlgebraMap k kbar)
-  have hY : B.Contains (pullback f (specAlgebraMap k kbar)) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fX
-      (BigEtaleSite.contains_spec_of_isAlgebraic B k kbar)
+  have hY : B.Contains (Limits.pullback f (specAlgebraMap k kbar)) :=
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fX
+      (AlgebraicGeometry.BigEtaleSite.contains_spec_of_isAlgebraic B k kbar)
   let XB : B.Scheme := B.obj _ hY
   let gB : XB ⟶ X := ObjectProperty.homMk gX
   have hc := isConstructibleEtaleModule_inverseImage B Λ gB hG
@@ -111,7 +111,7 @@ end Finite
 
 namespace LAdicSheaf
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
 
 /-- **`LAdicSheaf.TorsionCompactSupportFinitenessInput` from Stacks 0GKV**: for `X` separated of
 finite type over a finite field `k`, `k̄` an algebraic closure of `k` and `F` a constructible sheaf
@@ -124,7 +124,7 @@ commutes with restriction of scalars
 theorem torsionCompactSupportFinitenessInput_of_0GKV
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ))) :
     LAdicSheaf.TorsionCompactSupportFinitenessInput B ℓ := by
   intro k _ _ kbar _ _ _ p q _ _ _ _ X _ f _ _ _ j F hF ⟨N, hN⟩ a

@@ -242,7 +242,7 @@ add_to_ega "0 9.1.12" Topology.IsLocallyConstructible.isConstructible
 add_to_ega "0 9.1.12" "more general"
   Topology.IsLocallyConstructible.isConstructible_of_subset_of_isCompact
 add_to_ega "0 9.2.1" "more general" Topology.IsConstructible.preimage
-add_to_ega "0 9.2.1" "more general" isConstructibleSet_preimage
+add_to_ega "0 9.2.1" "more general" Stacks.isConstructibleSet_preimage
 add_to_ega "0 10.1.2" "(b) ⇒ (a), special case" Module.free_of_maximalIdeal_rTensor_injective
 add_to_ega "0 10.1.2" "special case" Module.free_quotSMulTop_iff_free
 add_to_ega "0 10.1.3" "a ⇒ c" Module.Flat.of_free
@@ -301,20 +301,20 @@ add_to_ega "0 10.3.1.4" "algebraic successor" AdjoinRoot.isLocalHom_of_monic_of_
 add_to_ega "0 10.3.1.4" "1°" Field.Emb.Cardinal.filtration_succ
 add_to_ega "0 10.3.1.4" "3°: the tower exhausts K" Field.Emb.Cardinal.iSup_adjoin_eq_top
 add_to_ega "0 10.3.1.4" Field.Emb.Cardinal.leastExt
-add_to_ega "0 10.3.1.4" "special case" IsPurelyInseparable.exists_tower
+add_to_ega "0 10.3.1.4" "special case" Stacks.IsPurelyInseparable.exists_tower
 add_to_ega "0 10.3.1.4" Localization.AtPrime
 add_to_ega "0 10.3.1.4" Ring.DirectLimit
 add_to_ega "0 11.1.1" "more general" CategoryTheory.CohomologicalSpectralSequence
 add_to_ega "0 11.1.1" "(a), special case" CategoryTheory.CohomologicalSpectralSequenceFin
 add_to_ega "0 11.1.1" CategoryTheory.E₂CohomologicalSpectralSequence
 add_to_ega "0 11.1.1" "(a), special case" CategoryTheory.E₂CohomologicalSpectralSequenceNat
-add_to_ega "0 11.1.1" "partial" CategoryTheory.FilteredObject.gr
+add_to_ega "0 11.1.1" "partial" Stacks.CategoryTheory.FilteredObject.gr
 add_to_ega "0 11.1.1" "more general" CategoryTheory.SpectralSequence
 add_to_ega "0 11.1.1" "(a)" HomologicalComplex
 add_to_ega "0 11.1.2" "partial" CategoryTheory.SpectralSequence.Hom
 add_to_ega "0 11.1.2" "partial" CategoryTheory.SpectralSequence.instCategory
-add_to_ega "0 11.1.2" "more general" CategoryTheory.SpectralSequence.isIso_hom_of_GE
-add_to_ega "0 11.1.3" CategoryTheory.Filtration.IsExhaustive
+add_to_ega "0 11.1.2" "more general" Stacks.CategoryTheory.SpectralSequence.isIso_hom_of_GE
+add_to_ega "0 11.1.3" Stacks.CategoryTheory.Filtration.IsExhaustive
 add_to_ega "0 11.1.4" CategoryTheory.AB5
 add_to_ega "0 11.1.4" CategoryTheory.AB5OfSize
 add_to_ega "0 11.1.4" CategoryTheory.HasExactColimitsOfShape
@@ -346,7 +346,7 @@ add_to_ega "0 11.2.1" "partial" HomologicalComplex.cyclesIsKernel
 add_to_ega "0 11.2.1" HomologicalComplex.gradedHomologyFunctor
 add_to_ega "0 11.2.1" "partial" HomologicalComplex.iCycles
 add_to_ega "0 11.2.1" "more general" HomologicalComplex₂
-add_to_ega "0 11.2.1" "partial" HomologicalComplex₂.DoubleComplex
+add_to_ega "0 11.2.1" "partial" Stacks.HomologicalComplex₂.DoubleComplex
 add_to_ega "0 11.2.3" "abutment clause" Homotopy.homologyMap_eq
 add_to_ega "0 11.2.4" "special case" instPreservesHomologyFunctorAddCommGrpCatColim
 add_to_ega "0 11.3.1" CategoryTheory.Limits.HasCoproducts
@@ -355,7 +355,7 @@ add_to_ega "0 11.3.1" "special case" HomologicalComplex.HasMapBifunctor
 add_to_ega "0 11.3.1" "Operator d′" HomologicalComplex.homologyMap
 add_to_ega "0 11.3.1" "special case" HomologicalComplex.mapBifunctor.d_eq
 add_to_ega "0 11.3.1" HomologicalComplex₂
-add_to_ega "0 11.3.1" HomologicalComplex₂.DoubleComplex
+add_to_ega "0 11.3.1" Stacks.HomologicalComplex₂.DoubleComplex
 add_to_ega "0 11.3.1" "more general" HomologicalComplex₂.HasTotal
 add_to_ega "0 11.3.1" "more general" HomologicalComplex₂.d_comm
 add_to_ega "0 11.3.1" "partial" HomologicalComplex₂.d₂
@@ -435,8 +435,8 @@ add_to_ega "0 13.1.2" "partial" IsArtinian.set_has_minimal
 add_to_ega "0 13.1.2" "special case" IsArtinianRing
 add_to_ega "0 13.1.2" "Modules" set_has_minimal_iff_artinian
 add_to_ega "0 13.2.3" ComplexShape.up
-add_to_ega "0 13.5.1" "more general" CategoryTheory.FilteredObject.subQuotShortComplex
-add_to_ega "0 13.6.4" CategoryTheory.FilteredObject.gr
+add_to_ega "0 13.5.1" "more general" Stacks.CategoryTheory.FilteredObject.subQuotShortComplex
+add_to_ega "0 13.6.4" Stacks.CategoryTheory.FilteredObject.gr
 add_to_ega "0 13.6.6" "special case" Ideal.Filtration
 add_to_ega "0 13.6.6" "special case" IsModuleFiltration
 add_to_ega "0 13.6.6" "partial" Module

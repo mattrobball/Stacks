@@ -42,66 +42,68 @@ monoid object.
 * [Stacks Project, Tag 093R](https://stacks.math.columbia.edu/tag/093R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.CartesianMonoidalCategory
 
-open scoped MonObj AddMonObj
+open scoped _root_.CategoryTheory.MonObj _root_.CategoryTheory.AddMonObj
 
 namespace RingTypeEquivalenceRing
 
 /-- The additive commutative group underlying a ring object in `Type u`: the zero is the value of
 the zero morphism at the unique point of `𝟙_ (Type u)`, the addition is the addition morphism
 read as a function on `A × A`, and the negation is the negation morphism. -/
-public instance ringObjAddCommGroup (A : Type u) [RingObj A] : AddCommGroup A :=
+public instance ringObjAddCommGroup (A : Type u) [CategoryTheory.RingObj A] : AddCommGroup A :=
   let : Zero A := ⟨ζ[A] PUnit.unit⟩
   let : Add A := ⟨fun x y => σ[A] (x, y)⟩
-  let : Neg A := ⟨fun x => AddGrpObj.neg (X := A) x⟩
+  let : Neg A := ⟨fun x => CategoryTheory.AddGrpObj.neg (X := A) x⟩
   { zero := ζ[A] PUnit.unit
     add x y := σ[A] (x, y)
-    neg x := AddGrpObj.neg (X := A) x
+    neg x := CategoryTheory.AddGrpObj.neg (X := A) x
     nsmul := nsmulRec
     zsmul := zsmulRec
     zero_add x := by
-      convert! ConcreteCategory.congr_hom (CC := fun X ↦ X) (AddMonObj.zero_add A) (PUnit.unit, x)
+      convert! CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.AddMonObj.zero_add A) (PUnit.unit, x)
     add_zero x := by
-      convert! ConcreteCategory.congr_hom (CC := fun X ↦ X) (AddMonObj.add_zero A) (x, PUnit.unit)
+      convert! CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.AddMonObj.add_zero A) (x, PUnit.unit)
     add_assoc x y z := by
-      convert! ConcreteCategory.congr_hom (CC := fun X ↦ X) (AddMonObj.add_assoc A) ((x, y), z)
-    neg_add_cancel x := ConcreteCategory.congr_hom (CC := fun X ↦ X) (AddGrpObj.left_neg A) x
+      convert! CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.AddMonObj.add_assoc A) ((x, y), z)
+    neg_add_cancel x := CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.AddGrpObj.left_neg A) x
     add_comm x y := by
-      convert! ConcreteCategory.congr_hom (CC := fun X ↦ X) (IsCommAddMonObj.add_comm A) (y, x) }
+      convert! CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.IsCommAddMonObj.add_comm A) (y, x) }
 
 /-- **The underlying type of a ring object in `Type u` is a ring.** The multiplicative monoid is
 the one carried by the underlying monoid object, the additive commutative group is
 `CategoryTheory.RingTypeEquivalenceRing.ringObjAddCommGroup`, and the distributivity laws are the
 two distributivity identities of the ring object read off at points. -/
-public instance ringObjRing (A : Type u) [RingObj A] : Ring A :=
+public instance ringObjRing (A : Type u) [CategoryTheory.RingObj A] : Ring A :=
   { MonTypeEquivalenceMon.monMonoid A, ringObjAddCommGroup A with
     left_distrib a b c :=
-      ConcreteCategory.congr_hom (CC := fun X ↦ X) (RingObj.mul_add A) (a, (b, c))
+      CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.RingObj.mul_add A) (a, (b, c))
     right_distrib a b c :=
-      ConcreteCategory.congr_hom (CC := fun X ↦ X) (RingObj.add_mul A) ((a, b), c)
+      CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.RingObj.add_mul A) ((a, b), c)
     zero_mul a := by
       have h : ∀ x y z : A, (x + y) * z = x * z + y * z := fun x y z =>
-        ConcreteCategory.congr_hom (CC := fun X ↦ X) (RingObj.add_mul A) ((x, y), z)
+        CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.RingObj.add_mul A) ((x, y), z)
       refine add_left_cancel (a := (0 : A) * a) ?_
       rw [add_zero, ← h 0 0 a, zero_add]
     mul_zero a := by
       have h : ∀ x y z : A, x * (y + z) = x * y + x * z := fun x y z =>
-        ConcreteCategory.congr_hom (CC := fun X ↦ X) (RingObj.mul_add A) (x, (y, z))
+        CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.RingObj.mul_add A) (x, (y, z))
       refine add_left_cancel (a := a * (0 : A)) ?_
       rw [add_zero, ← h a 0 0, zero_add] }
 
-attribute [local simp] types_tensorObj_def types_tensorUnit_def in
+attribute [local simp] CategoryTheory.types_tensorObj_def CategoryTheory.types_tensorUnit_def in
 /-- **The underlying type of a bundled ring is a ring object in `Type u`**, with the four
 structure morphisms the ring operations read as functions on `PUnit` and on `A × A`. -/
 @[instance_reducible]
-public def ringObjOfRing (A : Type u) [Ring A] : RingObj A where
+public def ringObjOfRing (A : Type u) [Ring A] : CategoryTheory.RingObj A where
   one := ↾fun _ => (1 : A)
   mul := ↾fun p => p.1 * p.2
   zero := ↾fun _ => (0 : A)
@@ -120,30 +122,30 @@ public def ringObjOfRing (A : Type u) [Ring A] : RingObj A where
   add_mul := by ext ⟨⟨x, y⟩, z⟩; exact _root_.add_mul x y z
 
 /-- Converting a ring object in `Type u` into a bundled ring. -/
-public noncomputable def functor : RingObjCat (Type u) ⥤ RingCat.{u} where
+public noncomputable def functor : CategoryTheory.RingObjCat (Type u) ⥤ RingCat.{u} where
   obj A := RingCat.of A.X
   map f := RingCat.ofHom
     { toFun := f.hom
-      map_one' := ConcreteCategory.congr_hom (IsMonHom.one_hom f.hom) PUnit.unit
+      map_one' := CategoryTheory.ConcreteCategory.congr_hom (CategoryTheory.IsMonHom.one_hom f.hom) PUnit.unit
       map_mul' x y :=
-        ConcreteCategory.congr_hom (CC := fun X ↦ X) (IsMonHom.mul_hom f.hom) (x, y)
-      map_zero' := ConcreteCategory.congr_hom (IsAddMonHom.zero_hom f.hom) PUnit.unit
+        CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.IsMonHom.mul_hom f.hom) (x, y)
+      map_zero' := CategoryTheory.ConcreteCategory.congr_hom (CategoryTheory.IsAddMonHom.zero_hom f.hom) PUnit.unit
       map_add' x y :=
-        ConcreteCategory.congr_hom (CC := fun X ↦ X) (IsAddMonHom.add_hom f.hom) (x, y) }
+        CategoryTheory.ConcreteCategory.congr_hom (CC := fun X ↦ X) (CategoryTheory.IsAddMonHom.add_hom f.hom) (x, y) }
 
 /-- Converting a bundled ring into a ring object in `Type u`. -/
-public noncomputable def inverse : RingCat.{u} ⥤ RingObjCat (Type u) where
+public noncomputable def inverse : RingCat.{u} ⥤ CategoryTheory.RingObjCat (Type u) where
   obj A := letI := ringObjOfRing (A : Type u); { X := (A : Type u) }
   map {A B} f :=
     letI := ringObjOfRing (A : Type u)
     letI := ringObjOfRing (B : Type u)
-    haveI : IsMonHom (↾(f.hom : A → B)) :=
+    haveI : CategoryTheory.IsMonHom (↾(f.hom : A → B)) :=
       { one_hom := by ext _; exact map_one f.hom
         mul_hom := by ext ⟨x, y⟩; exact map_mul f.hom x y }
-    haveI : IsAddMonHom (↾(f.hom : A → B)) :=
+    haveI : CategoryTheory.IsAddMonHom (↾(f.hom : A → B)) :=
       { zero_hom := by ext _; exact map_zero f.hom
         add_hom := by ext ⟨x, y⟩; exact map_add f.hom x y }
-    haveI : IsRingHom (↾(f.hom : A → B)) := ⟨⟩
+    haveI : CategoryTheory.IsRingHom (↾(f.hom : A → B)) := ⟨⟩
     { hom := ↾(f.hom : A → B) }
 
 end RingTypeEquivalenceRing
@@ -152,11 +154,11 @@ open RingTypeEquivalenceRing
 
 /-- **A ring object in `Type u` is the same thing as a bundled ring:** the category of ring
 objects in the cartesian monoidal category `Type u` is equivalent to the category of rings. -/
-public noncomputable def ringTypeEquivalenceRing : RingObjCat (Type u) ≌ RingCat.{u} where
+public noncomputable def ringTypeEquivalenceRing : CategoryTheory.RingObjCat (Type u) ≌ RingCat.{u} where
   functor := functor
   inverse := inverse
-  unitIso := Iso.refl _
-  counitIso := NatIso.ofComponents
+  unitIso := CategoryTheory.Iso.refl _
+  counitIso := CategoryTheory.NatIso.ofComponents
     (fun A => RingEquiv.toRingCatIso
       { Equiv.refl _ with
         map_mul' := fun _ _ => rfl
@@ -166,9 +168,10 @@ public noncomputable def ringTypeEquivalenceRing : RingObjCat (Type u) ≌ RingC
 /-- The equivalence `RingObjCat (Type u) ≌ RingCat.{u}` is naturally compatible with the
 forgetful functors to `Type u`. -/
 public noncomputable def ringTypeEquivalenceRingForget :
-    RingTypeEquivalenceRing.functor ⋙ forget RingCat ≅ RingObjCat.forget (Type u) :=
-  Iso.refl _
+    RingTypeEquivalenceRing.functor ⋙ CategoryTheory.forget RingCat ≅ CategoryTheory.RingObjCat.forget (Type u) :=
+  CategoryTheory.Iso.refl _
 
 end CategoryTheory
 
 end
+end Stacks

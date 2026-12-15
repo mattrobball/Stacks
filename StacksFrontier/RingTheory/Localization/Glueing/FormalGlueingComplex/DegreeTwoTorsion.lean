@@ -24,6 +24,7 @@ value on a three-element index set, and the fact that for a degree-two cocycle `
 
 /-! ### The glueing complex one step further: exactness at its third term -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -32,7 +33,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open TensorProduct Cech
+open TensorProduct Cech _root_.Stacks.Root.Cech
 
 /-- The two-element index set `{a, b}` for `a ≠ b`. -/
 public abbrev pairIndex {r : ℕ} {a b : Fin r} (hab : a ≠ b) :
@@ -395,3 +396,4 @@ end FormalGlueing
 end
 
 end
+end Stacks

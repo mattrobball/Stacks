@@ -36,6 +36,7 @@ in finitely many variables; over a Noetherian base the objects are Noetherian, q
 objects are objects, and the completed polynomial algebras are objects.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -344,3 +345,4 @@ end
 end Rig
 
 end
+end Stacks

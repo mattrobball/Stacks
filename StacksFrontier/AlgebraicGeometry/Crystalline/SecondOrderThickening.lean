@@ -138,10 +138,11 @@ of that and sets up the two-step route that would realize `T''` over `T'`.
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -1372,12 +1373,12 @@ public def secondOrderThickeningQ₂ :
 public def firstOrderSndHom (W : (Opens ↑T.scheme)ᵒᵖ) :
     ↑((firstOrderThickeningPresheaf T Y f).obj W) →+
       ↑((dpDifferentialsModules T Y f).obj W) :=
-  AddMonoidHom.mk' sqZeroExtSnd (fun x y => sqZeroExtSnd_add x y)
+  AddMonoidHom.mk' Stacks.PresheafOfModules.sqZeroExtSnd (fun x y => Stacks.PresheafOfModules.sqZeroExtSnd_add x y)
 
 /-- `firstOrderSndHom` sends a section of `𝒪_{T'}` to its differential coordinate. -/
 @[simp] public theorem firstOrderSndHom_apply (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    firstOrderSndHom T Y f W x = sqZeroExtSnd x := rfl
+    firstOrderSndHom T Y f W x = Stacks.PresheafOfModules.sqZeroExtSnd x := rfl
 
 /-- **The map `q₀₁ : 𝒪_{T'} → 𝒪_{T''}`**, `(f, ω) ↦ (f, ω, 0, 0)`. -/
 @[stacks 07J3 "the map q₀₁"]
@@ -1385,8 +1386,8 @@ public def secondOrderThickeningQ₀₁ :
     firstOrderThickeningPresheaf T Y f ⟶ secondOrderThickeningPresheaf T Y f :=
   secondOrderExtLiftPresheafHom (dpWedge T Y f) (firstOrderThickeningProj T Y f)
     (firstOrderSndHom T Y f) (fun _ => 0)
-    (fun _ x y => sqZeroExtSnd_mul x y) (fun _ x y => by simp) (fun _ x y => by simp)
-    (fun i x => (sqZeroExtSnd_map i x).symm) (fun i x => map_zero _)
+    (fun _ x y => Stacks.PresheafOfModules.sqZeroExtSnd_mul x y) (fun _ x y => by simp) (fun _ x y => by simp)
+    (fun i x => (Stacks.PresheafOfModules.sqZeroExtSnd_map i x).symm) (fun i x => map_zero _)
 
 /-- **The map `q₀₂ : 𝒪_{T'} → 𝒪_{T''}`**, `(f, ω) ↦ (f, ω, ω, 0)`.  It is multiplicative
 because the exterior product is antisymmetric. -/
@@ -1395,9 +1396,9 @@ public def secondOrderThickeningQ₀₂ :
     firstOrderThickeningPresheaf T Y f ⟶ secondOrderThickeningPresheaf T Y f :=
   secondOrderExtLiftPresheafHom (dpWedge T Y f) (firstOrderThickeningProj T Y f)
     (firstOrderSndHom T Y f) (firstOrderSndHom T Y f)
-    (fun _ x y => sqZeroExtSnd_mul x y) (fun _ x y => sqZeroExtSnd_mul x y)
-    (fun W x y => dpWedge_add_swap T Y f W (sqZeroExtSnd x) (sqZeroExtSnd y))
-    (fun i x => (sqZeroExtSnd_map i x).symm) (fun i x => (sqZeroExtSnd_map i x).symm)
+    (fun _ x y => Stacks.PresheafOfModules.sqZeroExtSnd_mul x y) (fun _ x y => Stacks.PresheafOfModules.sqZeroExtSnd_mul x y)
+    (fun W x y => dpWedge_add_swap T Y f W (Stacks.PresheafOfModules.sqZeroExtSnd x) (Stacks.PresheafOfModules.sqZeroExtSnd y))
+    (fun i x => (Stacks.PresheafOfModules.sqZeroExtSnd_map i x).symm) (fun i x => (Stacks.PresheafOfModules.sqZeroExtSnd_map i x).symm)
 
 /-! ### Compatibility with the divided power structures -/
 
@@ -1451,8 +1452,8 @@ public theorem secondOrderThickeningQ₀₁_isDPMorphism (W : (Opens ↑T.scheme
   isDPMorphism_secondOrderExt_of_graph (dpWedge T Y f) W (T.dividedPowers.dividedPowers W)
     (firstOrderThickeningDividedPowers T Y f W) _
     (firstOrderThickeningProj_isDPMorphism T Y f W) (fun _ _ => rfl)
-    (fun k _ hx => (congrArg sqZeroExtSnd
-      (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (sqZeroExtSnd_mk _ _))
+    (fun k _ hx => (congrArg Stacks.PresheafOfModules.sqZeroExtSnd
+      (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (Stacks.PresheafOfModules.sqZeroExtSnd_mk _ _))
     (fun _ _ _ => (smul_zero _).symm) (fun _ _ => bilinearApp_zero_right _)
 
 /-- **`q₀₂` is compatible with the divided power structures on `J'` and `J''`**, because the
@@ -1465,11 +1466,11 @@ public theorem secondOrderThickeningQ₀₂_isDPMorphism (W : (Opens ↑T.scheme
   isDPMorphism_secondOrderExt_of_graph (dpWedge T Y f) W (T.dividedPowers.dividedPowers W)
     (firstOrderThickeningDividedPowers T Y f W) _
     (firstOrderThickeningProj_isDPMorphism T Y f W) (fun _ _ => rfl)
-    (fun k _ hx => (congrArg sqZeroExtSnd
-      (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (sqZeroExtSnd_mk _ _))
-    (fun k _ hx => (congrArg sqZeroExtSnd
-      (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (sqZeroExtSnd_mk _ _))
-    (fun x _ => dpWedge_self T Y f W (sqZeroExtSnd x))
+    (fun k _ hx => (congrArg Stacks.PresheafOfModules.sqZeroExtSnd
+      (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (Stacks.PresheafOfModules.sqZeroExtSnd_mk _ _))
+    (fun k _ hx => (congrArg Stacks.PresheafOfModules.sqZeroExtSnd
+      (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (Stacks.PresheafOfModules.sqZeroExtSnd_mk _ _))
+    (fun x _ => dpWedge_self T Y f W (Stacks.PresheafOfModules.sqZeroExtSnd x))
 
 /-! ### The composition relations -/
 
@@ -1506,3 +1507,4 @@ end Thickening
 end Crystalline
 
 end
+end Stacks

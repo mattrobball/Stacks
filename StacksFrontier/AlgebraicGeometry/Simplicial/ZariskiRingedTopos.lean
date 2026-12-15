@@ -93,30 +93,32 @@ object as a hypothesis instead of deriving it from terminality.
 * [Stacks Project, Tag 09VN](https://stacks.math.columbia.edu/tag/09VN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- The simplicial topological space underlying a simplicial scheme. -/
-public abbrev zariskiSpace (X : SimplicialObject Scheme.{u}) : SimplicialObject TopCat.{u} :=
-  X ⋙ Scheme.forgetToTop
+public abbrev zariskiSpace (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) : SimplicialObject TopCat.{u} :=
+  X ⋙ AlgebraicGeometry.Scheme.forgetToTop
 
 /-- An object of the total Zariski site of a simplicial scheme: an open subset of the scheme in
 one simplicial degree. -/
-public abbrev ZariskiOpen (X : SimplicialObject Scheme.{u}) := SimplicialOpen (zariskiSpace X)
+public abbrev ZariskiOpen (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) := SimplicialOpen (zariskiSpace X)
 
 /-- The topology of levelwise Zariski open coverings on the total Zariski site. -/
-public abbrev zariskiTopology (X : SimplicialObject Scheme.{u}) :=
+public abbrev zariskiTopology (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :=
   SimplicialOpen.grothendieckTopology (zariskiSpace X)
 
 /-- The presheaf of section rings `Γ(X n, W)` on the total Zariski site, with restriction maps
 induced by the morphisms of the simplicial scheme. -/
-public def structurePresheaf (X : SimplicialObject Scheme.{u}) :
+public def structurePresheaf (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     (ZariskiOpen X)ᵒᵖ ⥤ CommRingCat.{u} where
   obj U := (X.obj U.unop.degree).presheaf.obj (op U.unop.toOpens)
   map {U V} f := (X.map f.unop.base).appLE U.unop.toOpens V.unop.toOpens
@@ -129,11 +131,11 @@ public def structurePresheaf (X : SimplicialObject Scheme.{u}) :
   map_comp {U V W} f g :=
     (Stacks.AffineAlgebraEquivalence.appLE_congr_hom
         (X.map_comp g.unop.base f.unop.base) _ _).trans
-      (Scheme.Hom.appLE_comp_appLE (X.map g.unop.base) (X.map f.unop.base) _ _ _ _ _).symm
+      (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE (X.map g.unop.base) (X.map f.unop.base) _ _ _ _ _).symm
 
 /-- In each simplicial degree the presheaf of section rings is the structure presheaf of the
 scheme in that degree. -/
-public def structureComponentIso (X : SimplicialObject Scheme.{u}) (n : SimplexCategoryᵒᵖ) :
+public def structureComponentIso (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (n : SimplexCategoryᵒᵖ) :
     componentPresheaf (structurePresheaf X) n ≅ (X.obj n).presheaf :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun {U V} f => by
     change (X.map (𝟙 n)).appLE _ _ _ ≫ 𝟙 _ = 𝟙 _ ≫ _
@@ -143,7 +145,7 @@ public def structureComponentIso (X : SimplicialObject Scheme.{u}) (n : SimplexC
 
 /-- The degreewise structure sheaves of a simplicial scheme, with transition maps induced by the
 morphisms of the simplicial scheme: a system of sheaves in the sense of Stacks 09VM. -/
-public def structureSystem (X : SimplicialObject Scheme.{u}) :
+public def structureSystem (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     SimplicialSheafSystem (zariskiSpace X) CommRingCat.{u} where
   component n := (X.obj n).sheaf
   transition φ := StacksFMap.ofPresheafHom (X.map φ).c
@@ -159,7 +161,7 @@ public def structureSystem (X : SimplicialObject Scheme.{u}) :
 
 /-- The presheaf reconstructed from the system of degreewise structure sheaves is the presheaf
 of section rings. -/
-public noncomputable def reconstructedStructureIso (X : SimplicialObject Scheme.{u}) :
+public noncomputable def reconstructedStructureIso (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     (sheafEquivalenceSimplicialSheafSystem (zariskiSpace X) CommRingCat.{u}).toPresheaf.obj
       (structureSystem X) ≅ structurePresheaf X := by
   let E := sheafEquivalenceSimplicialSheafSystem (zariskiSpace X) CommRingCat.{u}
@@ -198,7 +200,7 @@ public noncomputable def reconstructedStructureIso (X : SimplicialObject Scheme.
               (congrArg (fun k => θU ≫ k) hlast))))))
 
 /-- The presheaf of section rings on the total Zariski site is a sheaf. -/
-public theorem structurePresheaf_isSheaf (X : SimplicialObject Scheme.{u}) :
+public theorem structurePresheaf_isSheaf (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     Presheaf.IsSheaf (zariskiTopology X) (structurePresheaf X) := by
   let E := sheafEquivalenceSimplicialSheafSystem (zariskiSpace X) CommRingCat.{u}
   let S := structureSystem X
@@ -209,13 +211,13 @@ public theorem structurePresheaf_isSheaf (X : SimplicialObject Scheme.{u}) :
   exact (Presheaf.isSheaf_of_iso_iff e).mp Q.property
 
 /-- The structure sheaf `𝒪_X` of the total Zariski site of a simplicial scheme. -/
-public noncomputable def structureSheaf (X : SimplicialObject Scheme.{u}) :
+public noncomputable def structureSheaf (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     Sheaf (zariskiTopology X) CommRingCat.{u} :=
   ⟨structurePresheaf X, structurePresheaf_isSheaf X⟩
 
 /-- The total Zariski site of a simplicial scheme is essentially small in the universe of the
 schemes: it has a type of objects in that universe and all its morphism types are small. -/
-public instance essentiallySmall_zariskiOpen (X : SimplicialObject Scheme.{u}) :
+public instance essentiallySmall_zariskiOpen (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     EssentiallySmall.{u} (ZariskiOpen X) :=
   essentiallySmall_of_small_of_locallySmall (ZariskiOpen X)
 
@@ -228,7 +230,7 @@ Zariski site is stated at `zariskiTopology X` on `ZariskiOpen X`; the two are de
 equal, instance synthesis runs at a transparency that does not unfold a plain `def`, and an
 instance stated in one spelling is then never found for a goal in the other. -/
 @[reducible]
-public noncomputable def zariskiRingedTopos (X : SimplicialObject Scheme.{u}) :
+public noncomputable def zariskiRingedTopos (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     RingedSite.{u, 0, u} where
   C := ZariskiOpen X
   J := zariskiTopology X
@@ -236,21 +238,21 @@ public noncomputable def zariskiRingedTopos (X : SimplicialObject Scheme.{u}) :
 
 /-- The structure sheaf of the Zariski ringed topos of `X` is `structureSheaf X`. -/
 @[simp]
-public theorem zariskiRingedTopos_O (X : SimplicialObject Scheme.{u}) :
+public theorem zariskiRingedTopos_O (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     (zariskiRingedTopos X).O = structureSheaf X := rfl
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- The degreewise inverse image of open subsets along a morphism of simplicial schemes. -/
 public def zariskiPullback (f : V ⟶ U) : ZariskiOpen U ⥤ ZariskiOpen V :=
-  SimplicialOpen.pullback (Functor.whiskerRight f Scheme.forgetToTop)
+  SimplicialOpen.pullback (Functor.whiskerRight f AlgebraicGeometry.Scheme.forgetToTop)
 
 /-- Degreewise inverse image of opens is continuous for the levelwise Zariski topologies; it is
 in fact a morphism of sites, by Stacks 09VN. -/
 public instance zariskiPullback_isContinuous (f : V ⟶ U) :
     (zariskiPullback f).IsContinuous (zariskiTopology U) (zariskiTopology V) :=
   (SimplicialOpen.pullback_isMorphismOfSites
-    (Functor.whiskerRight f Scheme.forgetToTop)).toIsContinuous
+    (Functor.whiskerRight f AlgebraicGeometry.Scheme.forgetToTop)).toIsContinuous
 
 /-- The structure map `f♯ : 𝒪_U ⟶ f_*𝒪_V` of a morphism of simplicial schemes: on the open
 `(n, W)` it is the map `f n` induces on sections. -/
@@ -262,9 +264,9 @@ public noncomputable def zariskiSharp (f : V ⟶ U) :
       naturality A B g := by
         change (U.map g.unop.base).appLE _ _ _ ≫ (f.app B.unop.degree).app _ =
           (f.app A.unop.degree).app _ ≫ (V.map g.unop.base).appLE _ _ _
-        rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.app_eq_appLE]
-        refine (Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _).trans
-          (Eq.trans ?_ (Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _).symm)
+        rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
+        refine (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _).trans
+          (Eq.trans ?_ (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _).symm)
         exact Stacks.AffineAlgebraEquivalence.appLE_congr_hom
           (f.naturality g.unop.base).symm _ _ }
 
@@ -275,7 +277,7 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-public theorem zariski_hasSheafify (X : SimplicialObject Scheme.{u}) :
+public theorem zariski_hasSheafify (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     HasSheafify (zariskiTopology X) AddCommGrpCat.{u} := by
   let : CategoryTheory.Limits.PreservesLimits (forget AddCommGrpCat.{u}) :=
     AddCommGrpCat.forget_preservesLimits
@@ -288,7 +290,7 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-public theorem zariski_wEqualsLocallyBijective (X : SimplicialObject Scheme.{u}) :
+public theorem zariski_wEqualsLocallyBijective (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     (zariskiTopology X).WEqualsLocallyBijective AddCommGrpCat.{u} := by
   let : CategoryTheory.Limits.PreservesLimits (forget AddCommGrpCat.{u}) :=
     AddCommGrpCat.forget_preservesLimits
@@ -301,12 +303,12 @@ degreewise inverse image of opens, and the structure map is `f♯`. -/
 public noncomputable def zariskiRingedToposHom (f : V ⟶ U) :
     RingedToposHom (zariskiRingedTopos V) (zariskiRingedTopos U) where
   toToposHom := (SimplicialOpen.pullback_isMorphismOfSites.{u}
-    (Functor.whiskerRight f Scheme.forgetToTop)).morphismOfTopoi
+    (Functor.whiskerRight f AlgebraicGeometry.Scheme.forgetToTop)).morphismOfTopoi
   fSharp := zariskiSharp f ≫ (Stacks.Sheaves.ToposPullback.restrictionCommRingIso
     (zariskiTopology U) (zariskiTopology V) (zariskiPullback f) (structureSheaf V)).inv
 
 /-- Sheaves of modules on the Zariski ringed topos of a simplicial scheme. -/
-public noncomputable abbrev Modules (X : SimplicialObject Scheme.{u}) :=
+public noncomputable abbrev Modules (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :=
   SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)
 
 /-- Pullback of sheaves of modules along a morphism of simplicial schemes: the inverse image
@@ -325,10 +327,11 @@ localization 04J0 of a morphism of ringed sites at an object on the equi-univers
 total Zariski site; this is the direct specialization of 03DO, which needs no localization"]
 public theorem isQuasicoherentOnSite_modulePullback_of_presentation (f : V ⟶ U)
     {F : Modules U} (P : F.Presentation) :
-    ((modulePullback f).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback f).obj F)) :=
   Stacks.Sheaves.Quasicoherence.isQuasicoherentOnSite_pullbackModules_of_presentation
     (zariskiRingedToposHom f).toRingedToposModulesHom P
 
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

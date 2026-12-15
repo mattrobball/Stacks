@@ -40,33 +40,35 @@ formally unramified, hence finite. The chosen point is closed in the ambient sch
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map of the residue field at `x` over `k`, for `f ≫ g`, factors through the one
 for `g` at `f x` followed by `f.residueFieldMap x`. -/
-private theorem algebraMap_comp_residueFieldMap {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) (f : X ⟶ Y) (x : X) :
-    (Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ g).appTop ≫ X.Γevaluation x =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)) ≫ f.residueFieldMap x := by
-  rw [Scheme.Hom.comp_appTop]
-  simp only [Category.assoc, Scheme.Γevaluation_naturality]
+private theorem algebraMap_comp_residueFieldMap {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (f : X ⟶ Y) (x : X) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ g).appTop ≫ X.Γevaluation x =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)) ≫ f.residueFieldMap x := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.Γevaluation_naturality]
 
 /-- If the residue field of `Y` at `f x` is finite separable over `k`, then so is the residue
 field of `X` at `x`, for an étale morphism `f : X ⟶ Y` over `k`. -/
-private theorem finite_isSeparable_residueField_of_etale {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) (f : X ⟶ Y) [Etale f] (x : X)
-    (h : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
+private theorem finite_isSeparable_residueField_of_etale {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (f : X ⟶ Y) [AlgebraicGeometry.Etale f] (x : X)
+    (h : letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
       Module.Finite k (Y.residueField (f x)) ∧ Algebra.IsSeparable k (Y.residueField (f x))) :
-    letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ g).appTop ≫ X.Γevaluation x).hom.toAlgebra
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ g).appTop ≫ X.Γevaluation x).hom.toAlgebra
     Module.Finite k (X.residueField x) ∧ Algebra.IsSeparable k (X.residueField x) := by
   rw [algebraMap_comp_residueFieldMap]
-  let := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
   let := (f.residueFieldMap x).hom.toAlgebra
-  let := (((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)) ≫
+  let := (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation (f x)) ≫
     f.residueFieldMap x).hom.toAlgebra
   have : IsScalarTower k (Y.residueField (f x)) (X.residueField x) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -77,7 +79,7 @@ private theorem finite_isSeparable_residueField_of_etale {k : Type u} [Field k] 
         inferInstanceAs <| IsLocalHom (f.stalkMap x).hom
       have : Algebra.EssFiniteType (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := by
         rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-        exact LocallyOfFiniteType.stalkMap f x
+        exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
       have : Algebra.EssFiniteType (Y.presheaf.stalk (f x))
           (IsLocalRing.ResidueField (X.presheaf.stalk x)) :=
         Algebra.EssFiniteType.comp (Y.presheaf.stalk (f x))
@@ -103,13 +105,13 @@ private theorem finite_isSeparable_residueField_of_etale {k : Type u} [Field k] 
 /-- Finiteness and separability of the residue field over `k` are transported along an open
 immersion `m : U ⟶ X` over `k`. -/
 private theorem finite_isSeparable_residueField_of_isOpenImmersion {k : Type u} [Field k]
-    {U X : Scheme.{u}} (m : U ⟶ X) [IsOpenImmersion m] (f : X ⟶ Spec (.of k)) (y : U)
-    (h : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ (m ≫ f).appTop ≫ U.Γevaluation y).hom.toAlgebra
+    {U X : AlgebraicGeometry.Scheme.{u}} (m : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion m] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (y : U)
+    (h : letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (m ≫ f).appTop ≫ U.Γevaluation y).hom.toAlgebra
       Module.Finite k (U.residueField y) ∧ Algebra.IsSeparable k (U.residueField y)) :
-    letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (m y)).hom.toAlgebra
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (m y)).hom.toAlgebra
     Module.Finite k (X.residueField (m y)) ∧ Algebra.IsSeparable k (X.residueField (m y)) := by
-  let := ((Scheme.ΓSpecIso (.of k)).inv ≫ (m ≫ f).appTop ≫ U.Γevaluation y).hom.toAlgebra
-  let := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (m y)).hom.toAlgebra
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (m ≫ f).appTop ≫ U.Γevaluation y).hom.toAlgebra
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (m y)).hom.toAlgebra
   obtain ⟨_, hsep⟩ := h
   let e : X.residueField (m y) ≃ₐ[k] U.residueField y :=
     AlgEquiv.ofCommutes (RingEquiv.ofBijective (m.residueFieldMap y).hom
@@ -120,18 +122,18 @@ private theorem finite_isSeparable_residueField_of_isOpenImmersion {k : Type u} 
       (by ext a; simp [AlgEquiv.commutes])).mp hsep⟩
 
 /-- A point of a scheme over a field `k` whose residue field is finite over `k` is closed. -/
-private theorem mem_closedPoints_of_finite_residueField {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X)
-    (h : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+private theorem mem_closedPoints_of_finite_residueField {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (h : letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Module.Finite k (X.residueField x)) :
     x ∈ closedPoints X := by
-  let := ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
   let := (f.residueFieldMap x).hom.toAlgebra
-  let := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  have : IsScalarTower k ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  have : IsScalarTower k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
     IsScalarTower.of_algebraMap_eq fun a =>
-      congrArg (fun q => ((Scheme.ΓSpecIso (.of k)).inv ≫ q).hom a)
-        (Scheme.Γevaluation_naturality f x).symm
+      congrArg (fun q => ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q).hom a)
+        (AlgebraicGeometry.Scheme.Γevaluation_naturality f x).symm
   have := h
   exact isClosed_of_isAlgebraic_residueField f x
     (Algebra.IsAlgebraic.tower_top (K := k) _) isClosed_singleton
@@ -140,18 +142,18 @@ private theorem mem_closedPoints_of_finite_residueField {k : Type u} [Field k] {
 `X` whose residue fields are finite separable extensions of `k` are dense in `X`. -/
 @[stacks 056U]
 theorem dense_closedPoints_with_finite_separable_residueField_of_smooth
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] :
     Dense {x : X | x ∈ closedPoints X ∧
-      letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Module.Finite k (X.residueField x) ∧
         Algebra.IsSeparable k (X.residueField x)} := by
   rw [dense_iff_inter_open]
   intro O hO ⟨x, hx⟩
   let V : X.Opens := ⟨O, hO⟩
   let X' := V.toScheme
-  let g : X' ⟶ Spec (.of k) := V.ι ≫ f
+  let g : X' ⟶ AlgebraicGeometry.Spec (.of k) := V.ι ≫ f
   let x' : X' := ⟨x, hx⟩
-  have htop : IsAffineOpen (⊤ : (Spec (.of k)).Opens) := isAffineOpen_top _
+  have htop : AlgebraicGeometry.IsAffineOpen (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) := AlgebraicGeometry.isAffineOpen_top _
   obtain ⟨U₀, ⟨U₀, hU₀, rfl⟩, hxU₀, -⟩ :=
     X'.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x') isOpen_univ
   have hxg : InfinitesimalLifting.SmoothAt g x' :=
@@ -159,32 +161,32 @@ theorem dense_closedPoints_with_finite_separable_residueField_of_smooth
       ⟨U₀, ⊤, hU₀, htop, hxU₀, le_top, g.smooth_appLE htop hU₀ le_top⟩
   obtain ⟨d, U, hU, hxU, hUV, π, hπ, hcomp⟩ :=
     exists_affine_open_etale_affineSpace g x' ⊤ htop (by simp) hxg
-  let S := Spec (.of k)
+  let S := AlgebraicGeometry.Spec (.of k)
   let T := (⊤ : S.Opens).toScheme
-  let A := AffineSpace (ULift.{u} (Fin d)) T
-  let A₀ := AffineSpace (ULift.{u} (Fin d)) S
+  let A := AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) T
+  let A₀ := AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) S
   let e : A ≅ A₀ :=
-    { hom := AffineSpace.map _ (Scheme.topIso S).hom
-      inv := AffineSpace.map _ (Scheme.topIso S).inv
+    { hom := AlgebraicGeometry.AffineSpace.map _ (AlgebraicGeometry.Scheme.topIso S).hom
+      inv := AlgebraicGeometry.AffineSpace.map _ (AlgebraicGeometry.Scheme.topIso S).inv
       hom_inv_id := by
-        rw [← AffineSpace.map_comp, (Scheme.topIso S).hom_inv_id, AffineSpace.map_id]
+        rw [← AlgebraicGeometry.AffineSpace.map_comp, (AlgebraicGeometry.Scheme.topIso S).hom_inv_id, AlgebraicGeometry.AffineSpace.map_id]
       inv_hom_id := by
-        rw [← AffineSpace.map_comp, (Scheme.topIso S).inv_hom_id, AffineSpace.map_id] }
+        rw [← AlgebraicGeometry.AffineSpace.map_comp, (AlgebraicGeometry.Scheme.topIso S).inv_hom_id, AlgebraicGeometry.AffineSpace.map_id] }
   let W : Set A := (fun z : U.toScheme => π z) '' (Set.univ : Set U.toScheme)
   have hWnonempty : W.Nonempty := ⟨π ⟨x', hxU⟩, ⟨⟨x', hxU⟩, Set.mem_univ _, rfl⟩⟩
-  let : MorphismProperty.ContainsIdentities @UniversallyOpen :=
-    ⟨fun Y => by let : IsOpenImmersion (𝟙 Y) := inferInstance; infer_instance⟩
+  let : MorphismProperty.ContainsIdentities @AlgebraicGeometry.UniversallyOpen :=
+    ⟨fun Y => by let : AlgebraicGeometry.IsOpenImmersion (𝟙 Y) := inferInstance; infer_instance⟩
   let : IsIso e.hom := e.isIso_hom
-  have : UniversallyOpen e.hom := MorphismProperty.of_isIso _ e.hom
+  have : AlgebraicGeometry.UniversallyOpen e.hom := MorphismProperty.of_isIso _ e.hom
   obtain ⟨_, ⟨_, ⟨y, -, rfl⟩, rfl⟩, -, hwfin, hwsep⟩ :=
     exists_closedPoint_finite_separable_residueField (e.hom '' W)
       (e.hom.isOpenMap _ (π.isOpenMap _ isOpen_univ)) (hWnonempty.image _)
   let π₀ : U.toScheme ⟶ A₀ := π ≫ e.hom
   have hchart : π₀ ≫ (A₀ ↘ S) = U.ι ≫ g := by
     dsimp only [π₀, A₀, S, e]
-    rw [Category.assoc, AffineSpace.map_over, ← Category.assoc, hcomp]
-    exact Scheme.Hom.resLE_comp_ι g hUV
-  have : Etale π₀ := inferInstanceAs (Etale (π ≫ e.hom))
+    rw [Category.assoc, AlgebraicGeometry.AffineSpace.map_over, ← Category.assoc, hcomp]
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g hUV
+  have : AlgebraicGeometry.Etale π₀ := inferInstanceAs (AlgebraicGeometry.Etale (π ≫ e.hom))
   have hy := finite_isSeparable_residueField_of_etale (A₀ ↘ S) π₀ y ⟨hwfin, hwsep⟩
   rw [hchart] at hy
   obtain ⟨hfin, hsep⟩ := finite_isSeparable_residueField_of_isOpenImmersion V.ι f _
@@ -192,3 +194,4 @@ theorem dense_closedPoints_with_finite_separable_residueField_of_smooth
   exact ⟨_, (U.ι y).property, mem_closedPoints_of_finite_residueField f _ hfin, hfin, hsep⟩
 
 end AlgebraicGeometry
+end Stacks

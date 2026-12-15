@@ -37,28 +37,30 @@ underlying schemes are literally those fibre products.
 * [Stacks Project, Tag 047S](https://stacks.math.columbia.edu/tag/047S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The fibre product of two morphisms of schemes over `S`, as a scheme over `S`, formed from
 the fibre product of the underlying schemes. -/
-private noncomputable def overPullback {S : Scheme} {A B C : Over S}
+private noncomputable def overPullback {S : AlgebraicGeometry.Scheme} {A B C : Over S}
     (f : A ⟶ C) (g : B ⟶ C) : Over S :=
   Over.mk (Limits.pullback.fst f.left g.left ≫ A.hom)
 
 /-- The first projection of `overPullback`. -/
-private noncomputable def overPullbackFst {S : Scheme} {A B C : Over S}
+private noncomputable def overPullbackFst {S : AlgebraicGeometry.Scheme} {A B C : Over S}
     (f : A ⟶ C) (g : B ⟶ C) : overPullback f g ⟶ A :=
   Over.homMk (Limits.pullback.fst f.left g.left)
 
 /-- The second projection of `overPullback`. -/
-private noncomputable def overPullbackSnd {S : Scheme} {A B C : Over S}
+private noncomputable def overPullbackSnd {S : AlgebraicGeometry.Scheme} {A B C : Over S}
     (f : A ⟶ C) (g : B ⟶ C) : overPullback f g ⟶ B := by
   refine Over.homMk (Limits.pullback.snd f.left g.left) ?_
   change Limits.pullback.snd f.left g.left ≫ B.hom =
@@ -66,20 +68,20 @@ private noncomputable def overPullbackSnd {S : Scheme} {A B C : Over S}
   rw [← Over.w g, ← Over.w f, ← Category.assoc, ← Category.assoc,
     Limits.pullback.condition]
 
-private lemma overPullback_condition {S : Scheme} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
+private lemma overPullback_condition {S : AlgebraicGeometry.Scheme} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
     overPullbackFst f g ≫ f = overPullbackSnd f g ≫ g := by
   apply Over.OverMorphism.ext
   change Limits.pullback.fst f.left g.left ≫ f.left = Limits.pullback.snd f.left g.left ≫ g.left
   exact Limits.pullback.condition
 
-private lemma range_overPullbackFst {S : Scheme} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
+private lemma range_overPullbackFst {S : AlgebraicGeometry.Scheme} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
     Set.range (overPullbackFst f g).left.base = f.left.base ⁻¹' Set.range g.left.base := by
   change Set.range (Limits.pullback.fst f.left g.left).base = _
-  exact Scheme.Pullback.range_fst f.left g.left
+  exact AlgebraicGeometry.Scheme.Pullback.range_fst f.left g.left
 
 /-- If `z` avoids the image of a homomorphism `ψ` of group schemes, so does the product of `z`
 with any morphism factoring through `ψ`. -/
-private theorem notMem_range_mul_comp {S : Scheme} {G' G : Grp (Over S)} (ψ : G' ⟶ G) {Q : Over S}
+private theorem notMem_range_mul_comp {S : AlgebraicGeometry.Scheme} {G' G : Grp (Over S)} (ψ : G' ⟶ G) {Q : Over S}
     (z : Q ⟶ G.X) (h : Q ⟶ G'.X) (hz : ∀ q, z.left.base q ∉ Set.range ψ.hom.hom.left.base)
     (q : Q.left) :
     (z * (h ≫ ψ.hom.hom)).left.base q ∉ Set.range ψ.hom.hom.left.base := by
@@ -105,7 +107,7 @@ private theorem notMem_range_mul_comp {S : Scheme} {G' G : Grp (Over S)} (ψ : G
     exact ⟨(rH / (rQ ≫ h)).left.base r, rfl⟩
   exact hz (rQ.left.base r) hin
 
-private lemma range_subset_range_overPullbackFst_comp_mul {S : Scheme} {G' G : Grp (Over S)}
+private lemma range_subset_range_overPullbackFst_comp_mul {S : AlgebraicGeometry.Scheme} {G' G : Grp (Over S)}
     (ψ : G' ⟶ G) {T : Over S} (inc : T ⟶ G.X) :
     Set.range inc.left.base ⊆ Set.range (overPullbackFst (snd T G.X) ψ.hom.hom ≫
       lift (fst T G.X ≫ inc) (snd T G.X) ≫ μ[G.X]).left.base := by
@@ -139,14 +141,14 @@ private lemma range_subset_range_overPullbackFst_comp_mul {S : Scheme} {G' G : G
 field is closed. -/
 @[stacks 047S]
 theorem isClosed_range_of_isOpen {k : Type u} [Field k]
-    {G' G : Grp (Over (Spec (.of k)))} (ψ : G' ⟶ G)
+    {G' G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (ψ : G' ⟶ G)
     (hopen : IsOpen (Set.range ψ.hom.hom.left.base)) :
     IsClosed (Set.range ψ.hom.hom.left.base) := by
   let U : G.X.left.Opens := ⟨Set.range ψ.hom.hom.left.base, hopen⟩
   let Z : TopologicalSpace.Closeds G.X.left :=
     ⟨(Set.range ψ.hom.hom.left.base)ᶜ, hopen.isClosed_compl⟩
-  let I := Scheme.IdealSheafData.vanishingIdeal Z
-  let T : Over (Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
+  let T : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
   let inc : T ⟶ G.X := Over.homMk I.subschemeι
   let m : T ⊗ G.X ⟶ G.X := lift (fst T G.X ≫ inc) (snd T G.X) ≫ μ[G.X]
   let qP := overPullbackFst (snd T G.X) ψ.hom.hom
@@ -162,7 +164,7 @@ theorem isClosed_range_of_isOpen {k : Type u} [Field k]
     rfl
   have hrangeInc : Set.range inc.left.base = (Z : Set G.X.left) := by
     change Set.range I.subschemeι.base = (Z : Set G.X.left)
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     simp [I]
   have hz : ∀ q, (qP ≫ fst T G.X ≫ inc).left.base q ∉ Set.range ψ.hom.hom.left.base := by
     intro q
@@ -178,7 +180,7 @@ theorem isClosed_range_of_isOpen {k : Type u} [Field k]
     hbRangeSub.antisymm (hrangeInc.symm.subset.trans
       (range_subset_range_overPullbackFst_comp_mul ψ inc))
   have hcomp : b.left.base = m.left.base ∘ qP.left.base := by
-    simp [b, Over.comp_left, Scheme.Hom.comp_base]
+    simp [b, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_base]
   have hopenZ : IsOpen (Z : Set G.X.left) := by
     rw [← hbRangeEq, hcomp, Set.range_comp, hqRange]
     exact isOpen_image_mul_of_open G.X T inc U
@@ -187,3 +189,4 @@ theorem isClosed_range_of_isOpen {k : Type u} [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

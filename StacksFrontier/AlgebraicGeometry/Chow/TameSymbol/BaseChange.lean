@@ -136,49 +136,49 @@ variable {A : Type u} {A' : Type v} {B : Type w} [CommRing A] [CommRing A'] [Com
   {r : ℕ} {a : Fin r → A}
 
 /-- The ideal of `B` under an ideal of `A' ⊗_A B`. -/
-def underIdeal (Q : Ideal (A' ⊗[A] B)) : Ideal B :=
+def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal (Q : Ideal (A' ⊗[A] B)) : Ideal B :=
   Q.comap (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := B)).toRingHom
 
 omit [IsLocalRing A] [IsLocalRing A'] [IsLocalHom (algebraMap A A')] in
 /-- For `x : A`, the images of `x` in `A' ⊗_A B` through `B` and through `A'` agree. -/
-theorem includeRight_algebraMap (x : A) :
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.includeRight_algebraMap (x : A) :
     Algebra.TensorProduct.includeRight (R := A) (A := A') (B := B) (algebraMap A B x) =
       algebraMap A' (A' ⊗[A] B) (algebraMap A A' x) := by
   rw [AlgHom.commutes, IsScalarTower.algebraMap_apply A A' (A' ⊗[A] B)]
 
 /-- Over a finite extension, the ideal of `B` under a maximal ideal of `A' ⊗_A B` is maximal. -/
-theorem underIdeal_isMaximal (P : TameSymbolPreparation a B) (Q : Ideal (A' ⊗[A] B))
-    [Q.IsMaximal] : (underIdeal Q).IsMaximal := by
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal_isMaximal (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (Q : Ideal (A' ⊗[A] B))
+    [Q.IsMaximal] : (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q).IsMaximal := by
   let := P.finite
   have hA' : Q.comap (algebraMap A' (A' ⊗[A] B)) = maximalIdeal A' :=
     IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A') Q)
-  have hA : (underIdeal Q).comap (algebraMap A B) = maximalIdeal A := by
-    have h : (underIdeal Q).comap (algebraMap A B) =
+  have hA : (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q).comap (algebraMap A B) = maximalIdeal A := by
+    have h : (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q).comap (algebraMap A B) =
         (Q.comap (algebraMap A' (A' ⊗[A] B))).comap (algebraMap A A') := by
       ext x
       change Algebra.TensorProduct.includeRight (algebraMap A B x) ∈ Q ↔ _
-      rw [includeRight_algebraMap]
+      rw [Stacks.AlgebraicGeometry.TameSymbolPreparation.includeRight_algebraMap]
       rfl
     rw [h, hA']
     exact IsLocalRing.maximalIdeal_comap (algebraMap A A')
-  have : (underIdeal Q).IsPrime := Ideal.comap_isPrime _ _
+  have : (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q).IsPrime := Ideal.comap_isPrime _ _
   exact Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := A) _
     (by rw [Ideal.under_def, hA]; infer_instance)
 
 /-- The local homomorphism `B_{𝔮 ∩ B} → (A' ⊗_A B)_𝔮` at a maximal ideal `𝔮` of `A' ⊗_A B`. -/
-noncomputable def localMap (P : TameSymbolPreparation a B) (Q : Ideal (A' ⊗[A] B))
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.localMap (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (Q : Ideal (A' ⊗[A] B))
     [Q.IsMaximal] :
     haveI := P.underIdeal_isMaximal Q
-    Localization.AtPrime (underIdeal Q) →+* Localization.AtPrime Q :=
+    Localization.AtPrime (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q) →+* Localization.AtPrime Q :=
   haveI := P.underIdeal_isMaximal Q
-  Localization.localRingHom (underIdeal Q) Q _ rfl
+  Localization.localRingHom (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q) Q _ rfl
 
 /-- `localMap` sends the image of `b : B` in `B_{𝔮 ∩ B}` to the image of `1 ⊗ b` in
 `(A' ⊗_A B)_𝔮`. -/
-theorem localMap_algebraMap (P : TameSymbolPreparation a B) (Q : Ideal (A' ⊗[A] B))
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.localMap_algebraMap (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (Q : Ideal (A' ⊗[A] B))
     [Q.IsMaximal] (b : B) :
     haveI := P.underIdeal_isMaximal Q
-    P.localMap Q (algebraMap B (Localization.AtPrime (underIdeal Q)) b) =
+    P.localMap Q (algebraMap B (Localization.AtPrime (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q)) b) =
       algebraMap (A' ⊗[A] B) (Localization.AtPrime Q)
         (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := B) b) :=
   have := P.underIdeal_isMaximal Q
@@ -186,7 +186,7 @@ theorem localMap_algebraMap (P : TameSymbolPreparation a B) (Q : Ideal (A' ⊗[A
 
 omit [IsLocalRing A] [IsLocalRing A'] [IsLocalHom (algebraMap A A')] in
 /-- `B → A' ⊗_A B` is flat when `A'` is flat over `A`. -/
-theorem flat_includeRight [Module.Flat A A'] :
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.flat_includeRight [Module.Flat A A'] :
     (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := B)).toRingHom.Flat := by
   let : Algebra B (A' ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
   have : Module.Flat B (A' ⊗[A] B) :=
@@ -194,21 +194,21 @@ theorem flat_includeRight [Module.Flat A A'] :
   exact RingHom.flat_algebraMap_iff.mpr this
 
 /-- `localMap` sends nonzerodivisors to nonzerodivisors. -/
-theorem isRegular_localMap [Module.Flat A A'] (P : TameSymbolPreparation a B)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.isRegular_localMap [Module.Flat A A'] (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
     (Q : Ideal (A' ⊗[A] B)) [Q.IsMaximal]
-    {x : haveI := P.underIdeal_isMaximal Q; Localization.AtPrime (underIdeal Q)}
+    {x : haveI := P.underIdeal_isMaximal Q; Localization.AtPrime (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q)}
     (hx : IsRegular x) : IsRegular (P.localMap Q x) := by
   have := P.underIdeal_isMaximal Q
-  have hf : (P.localMap Q).Flat := RingHom.Flat.localRingHom flat_includeRight Q _ rfl
+  have hf : (P.localMap Q).Flat := RingHom.Flat.localRingHom Stacks.AlgebraicGeometry.TameSymbolPreparation.flat_includeRight Q _ rfl
   let := (P.localMap Q).toAlgebra
   have : Module.Flat _ _ := hf
   exact isRegular_iff_mem_nonZeroDivisors.mpr
-    (algebraMap_mem_nonZeroDivisors_of_flat (isRegular_iff_mem_nonZeroDivisors.mp hx))
+    (Stacks.algebraMap_mem_nonZeroDivisors_of_flat (isRegular_iff_mem_nonZeroDivisors.mp hx))
 
 omit [IsLocalRing A] [IsLocalRing A'] [IsLocalHom (algebraMap A A')] in
 /-- The base change `A' ⊗_A A → A' ⊗_A B` of `A → B` is the composite of `A' ⊗_A A ≃ A'` with
 `A' → A' ⊗_A B`. -/
-theorem baseChange_linearMap_apply (x : A' ⊗[A] A) :
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.baseChange_linearMap_apply (x : A' ⊗[A] A) :
     (LinearMap.baseChange A' (Algebra.linearMap A B)) x =
       algebraMap A' (A' ⊗[A] B) ((TensorProduct.rid A A') x) := by
   induction x using TensorProduct.inductionOn with
@@ -222,7 +222,7 @@ theorem baseChange_linearMap_apply (x : A' ⊗[A] A) :
 
 omit [IsLocalHom (algebraMap A A')] in
 /-- If `𝔪'^k ⊆ 𝔪A'`, then `(A' ⊗_A B) / A'` is annihilated by a power of `𝔪'`. -/
-theorem exists_baseChange_annihilated (P : TameSymbolPreparation a B)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.exists_baseChange_annihilated (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
     (hk : ∃ k : ℕ, maximalIdeal A' ^ k ≤ Ideal.map (algebraMap A A') (maximalIdeal A)) :
     ∃ k : ℕ, maximalIdeal A' ^ k • (⊤ : Submodule A' (A' ⊗[A] B)) ≤
       LinearMap.range (Algebra.linearMap A' (A' ⊗[A] B)) := by
@@ -234,42 +234,42 @@ theorem exists_baseChange_annihilated (P : TameSymbolPreparation a B)
     gcongr
   have h2 : Ideal.map (algebraMap A A') (maximalIdeal A ^ n) • (⊤ : Submodule A' (A' ⊗[A] B)) ≤
       LinearMap.range (LinearMap.baseChange A' (Algebra.linearMap A B)) := by
-    rw [ArtinReesBaseChange.ideal_smul_top, LinearMap.range_baseChange]
+    rw [Stacks.ArtinReesBaseChange.ideal_smul_top, LinearMap.range_baseChange]
     exact Submodule.baseChange_mono _ hn
   have h3 : LinearMap.range (LinearMap.baseChange A' (Algebra.linearMap A B)) ≤
       LinearMap.range (Algebra.linearMap A' (A' ⊗[A] B)) := by
     rintro _ ⟨c, rfl⟩
-    exact ⟨TensorProduct.rid A A' c, (baseChange_linearMap_apply c).symm⟩
+    exact ⟨TensorProduct.rid A A' c, (Stacks.AlgebraicGeometry.TameSymbolPreparation.baseChange_linearMap_apply c).symm⟩
   exact (Submodule.smul_mono h1 le_rfl).trans (h2.trans h3)
 
 /-- **The base change of a preparation along a flat local homomorphism.** Let `A → A'` be flat
 and local with `𝔪'^k ⊆ 𝔪A'` for some `k`, and let `a'_i` be the image of `a_i`. At a maximal
 ideal `𝔮` of `A' ⊗_A B`, lying over the maximal ideal `𝔮 ∩ B` of `B`, the parameter, the unit
 parts and the exponents are the images of those of `P` at `𝔮 ∩ B`. -/
-noncomputable def baseChange [Module.Flat A A'] (P : TameSymbolPreparation a B)
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.baseChange [Module.Flat A A'] (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
     (a' : Fin r → A') (ha' : ∀ i, algebraMap A A' (a i) = a' i)
     (hk : ∃ k : ℕ, maximalIdeal A' ^ k ≤ Ideal.map (algebraMap A A') (maximalIdeal A)) :
-    TameSymbolPreparation a' (A' ⊗[A] B) where
+    Stacks.AlgebraicGeometry.TameSymbolPreparation a' (A' ⊗[A] B) where
   finite := by let := P.finite; infer_instance
   algebraMap_injective :=
     Algebra.TensorProduct.includeLeft_injective (S := A') P.algebraMap_injective
   quotient_annihilated_by_maximalIdeal_power := P.exists_baseChange_annihilated hk
   parameter Q _ :=
     haveI := P.underIdeal_isMaximal Q
-    P.localMap Q (P.parameter (underIdeal Q))
+    P.localMap Q (P.parameter (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q))
   parameter_isRegular Q _ :=
     haveI := P.underIdeal_isMaximal Q
     P.isRegular_localMap Q (P.parameter_isRegular _)
   factorUnit Q _ i :=
     haveI := P.underIdeal_isMaximal Q
-    Units.map (P.localMap Q).toMonoidHom (P.factorUnit (underIdeal Q) i)
+    Units.map (P.localMap Q).toMonoidHom (P.factorUnit (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q) i)
   exponent Q _ i :=
     haveI := P.underIdeal_isMaximal Q
-    P.exponent (underIdeal Q) i
+    P.exponent (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q) i
   factorization Q _ i := by
     have := P.underIdeal_isMaximal Q
-    have h := congrArg (P.localMap Q) (P.factorization (underIdeal Q) i)
-    rw [map_mul, map_pow, localMap_algebraMap, includeRight_algebraMap, ha' i] at h
+    have h := congrArg (P.localMap Q) (P.factorization (Stacks.AlgebraicGeometry.TameSymbolPreparation.underIdeal Q) i)
+    rw [map_mul, map_pow, Stacks.AlgebraicGeometry.TameSymbolPreparation.localMap_algebraMap, Stacks.AlgebraicGeometry.TameSymbolPreparation.includeRight_algebraMap, ha' i] at h
     exact h
 
 end BaseChange

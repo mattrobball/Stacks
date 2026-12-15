@@ -88,7 +88,7 @@ attribute [-instance] CategoryTheory.uniformProd CategoryTheory.prod' CategoryTh
 attribute [local simp] trans_mk
 
 private theorem directedSystem_trans :
-    DirectedSystem (sys R M) fun i j h ↦ (trans R M i j h : _ → _) where
+    DirectedSystem (sys R M) fun i j h ↦ (PresentingSystem.trans R M i j h : _ → _) where
   map_self i x := by
     obtain ⟨y, rfl⟩ := (rels R M i).mkQ_surjective x
     exact congrArg _ (Subtype.ext rfl)
@@ -107,11 +107,11 @@ private theorem exists_isColimit_finitePresentation_system :
   classical
   have : DecidableEq (Idx R M) := Classical.decEq _
   have := directedSystem_trans R M
-  have key : ∀ ψ : Module.DirectLimit (sys R M) (trans R M) →ₗ[R] M,
+  have key : ∀ ψ : Module.DirectLimit (sys R M) (PresentingSystem.trans R M) →ₗ[R] M,
       (∀ z, ψ z = 0 → z = 0) → Function.Injective ψ := fun ψ h a b hab ↦
     eq_of_sub_eq_zero <| h (a - b) <| by rw [map_sub, hab, sub_self]
-  set φ : Module.DirectLimit (sys R M) (trans R M) →ₗ[R] M :=
-    Module.DirectLimit.lift R (Idx R M) (sys R M) (trans R M) (toM R M)
+  set φ : Module.DirectLimit (sys R M) (PresentingSystem.trans R M) →ₗ[R] M :=
+    Module.DirectLimit.lift R (Idx R M) (sys R M) (PresentingSystem.trans R M) (toM R M)
       (toM_trans R M) with hφ
   have hsurj : Function.Surjective φ := by
     intro x
@@ -120,7 +120,7 @@ private theorem exists_isColimit_finitePresentation_system :
         Finsupp.single_mem_supported R _ (by simp)⟩), ?_⟩
     rw [hφ, Module.DirectLimit.lift_of, toM_mk]
     simp
-  have hzero : ∀ z : Module.DirectLimit (sys R M) (trans R M), φ z = 0 → z = 0 := by
+  have hzero : ∀ z : Module.DirectLimit (sys R M) (PresentingSystem.trans R M), φ z = 0 → z = 0 := by
     intro z hz
     obtain ⟨i, w, rfl⟩ := Module.DirectLimit.exists_of z
     obtain ⟨y, rfl⟩ := (rels R M i).mkQ_surjective w
@@ -128,7 +128,7 @@ private theorem exists_isColimit_finitePresentation_system :
     rw [hφ, Module.DirectLimit.lift_of] at hz
     set j : Idx R M := (i.1, insert (↑y : M →₀ Shrink.{v} R) i.2)
     have hij : i ≤ j := ⟨le_rfl, Finset.subset_insert _ _⟩
-    have hzz : trans R M i j hij (Submodule.Quotient.mk y) = 0 := by
+    have hzz : PresentingSystem.trans R M i j hij (Submodule.Quotient.mk y) = 0 := by
       rw [trans_mk]
       exact (Submodule.Quotient.mk_eq_zero _).2
         (Submodule.subset_span ⟨Finset.mem_insert_self _ _, hz⟩)
@@ -136,17 +136,17 @@ private theorem exists_isColimit_finitePresentation_system :
   refine ⟨Idx R M, inferInstance, ⟨fun a b ↦ ⟨(a.1 ∪ b.1, a.2 ∪ b.2),
       ⟨Finset.subset_union_left, Finset.subset_union_left⟩,
       ⟨Finset.subset_union_right, Finset.subset_union_right⟩⟩⟩, inferInstance,
-    ModuleCat.directLimitDiagram (sys R M) (trans R M),
+    ModuleCat.directLimitDiagram (sys R M) (PresentingSystem.trans R M),
     fun i ↦ Stacks.MittagLeffler.FlatDescent.finitePresentation_sys R M i,
     { app := fun i ↦ ModuleCat.ofHom (toM R M i)
       naturality := fun i j h ↦ by
         ext y
         exact toM_trans R M i j h.le y }, ⟨?_⟩⟩
-  refine IsColimit.ofIsoColimit (ModuleCat.directLimitIsColimit (sys R M) (trans R M))
+  refine IsColimit.ofIsoColimit (ModuleCat.directLimitIsColimit (sys R M) (PresentingSystem.trans R M))
     (Cocone.ext (LinearEquiv.toModuleIso (LinearEquiv.ofBijective φ ⟨key φ hzero, hsurj⟩)) ?_)
   intro i
   ext y
-  exact Module.DirectLimit.lift_of (f := trans R M) (g := toM R M)
+  exact Module.DirectLimit.lift_of (f := PresentingSystem.trans R M) (g := toM R M)
     (Hg := toM_trans R M) (x := y)
 
 end System
@@ -269,7 +269,7 @@ family `(c.ι.app i)` in `lim C` has a preimage in `lim B`: a compatible family 
 `hc.desc` splits `p`. -/
 private theorem projective_of_isColimit {J : Type v} [Preorder J] [IsDirectedOrder J] [Nonempty J]
     [Countable J] {F : J ⥤ ModuleCat.{v} R} {c : Cocone F} (hc : IsColimit c)
-    (hMLsys : F.IsMittagLefflerSystem) [Module.Flat R (c.pt : Type v)] :
+    (hMLsys : (CategoryTheory.Functor.IsMittagLefflerSystem F)) [Module.Flat R (c.pt : Type v)] :
     Module.Projective R (c.pt : Type v) := by
   have := hMLsys.1
   have : Module.Projective R ((c.pt : Type v) →₀ Shrink.{v} R) :=
@@ -329,7 +329,7 @@ public theorem solution (R : Type u) [CommRing R] [Small.{v} R] (M : Type v) [Ad
     obtain ⟨Q, _, _, _, g, hg⟩ := hML P f.hom
     exact ⟨ModuleCat.of R Q, ‹_›, ModuleCat.ofHom g, fun T ↦ hg T⟩
   -- condition (3): the system factors eventually
-  have hfac := ((F.tfae_isMittagLefflerSystem hc).out 1 3).mp hone
+  have hfac := (((CategoryTheory.Functor.tfae_isMittagLefflerSystem F hc)).out 1 3).mp hone
   -- Stacks 059W: shrink the index set to a countable directed subset
   obtain ⟨s, hsne, hscount, hsdir, ⟨hc'⟩⟩ :=
     ModuleCat.exists_countable_directedOn_isColimit_whisker hfac hc hcg
@@ -340,7 +340,7 @@ public theorem solution (R : Type u) [CommRing R] [Small.{v} R] (M : Type v) [Ad
     exact ⟨⟨k, hk⟩, hak, hbk⟩⟩
   set F' : ↥s ⥤ ModuleCat.{v} R := (Set.subtypeVal_monotone s).functor ⋙ F
   have : ∀ i, Module.FinitePresentation R (F'.obj i) := fun i ↦ hfp _
-  have hMLsys := ((F'.tfae_isMittagLefflerSystem hc').out 1 4).mp hone
+  have hMLsys := (((CategoryTheory.Functor.tfae_isMittagLefflerSystem F' hc')).out 1 4).mp hone
   have : Module.Flat R ((c.whisker (Set.subtypeVal_monotone s).functor).pt : Type v) :=
     ‹Module.Flat R M›
   exact projective_of_isColimit hc' hMLsys
@@ -436,12 +436,12 @@ presented modules and test modules taken in the universe of `M`; countable gener
 `Module.CountablyGenerated` (from Tag 0GVD), both cited by name; the companion statements write them
 out inline, `isMittagLeffler_def_iff` identifying the two forms. Test data in the universe of `M`,
 whence `Small.{v} R`. See the module docstring."]
-public theorem Module.Flat.projective_of_isMittagLeffler_of_countablyGenerated
+public theorem _root_.Stacks.Module.Flat.projective_of_isMittagLeffler_of_countablyGenerated
     (R : Type u) [CommRing R] [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M]
-    [Module.Flat R M] (hML : IsMittagLeffler.{u, v, v, v, v} R M)
-    (hcg : Module.CountablyGenerated R M) :
+    [Module.Flat R M] (hML : Stacks.IsMittagLeffler.{u, v, v, v, v} R M)
+    (hcg : Stacks.Module.CountablyGenerated R M) :
     Module.Projective R M :=
   Stacks.MittagLeffler.FlatIsProjective.solution R M hcg fun P _ _ _ f ↦
-    (isMittagLeffler_def_iff R M).1 hML P f
+    (Stacks.isMittagLeffler_def_iff R M).1 hML P f
 
 end

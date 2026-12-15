@@ -79,10 +79,11 @@ transparency, so the elementwise lemmas are stated with their binders at the bar
   resolutions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum ZeroObject
 
 universe u
 
@@ -1269,3 +1270,4 @@ end General
 end DifferentialGradedModule
 
 end
+end Stacks

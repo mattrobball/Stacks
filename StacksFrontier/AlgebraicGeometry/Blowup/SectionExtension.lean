@@ -55,36 +55,38 @@ declaration is [Stacks, Tag 0CP1].
 * [Stacks Project, Tag 0CNG](https://stacks.math.columbia.edu/tag/0CNG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An admissible blowup is an isomorphism over the open it is admissible for.** The centre of
 a `V`-admissible blowup is supported away from `V`, and a blowup is an isomorphism over the
 complement of the support of its centre. -/
-private lemma isIso_morphismRestrict_of_isAdmissibleBlowup {Y Y' : Scheme.{u}} {V : Y.Opens}
+private lemma isIso_morphismRestrict_of_isAdmissibleBlowup {Y Y' : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens}
     {g : Y' ⟶ Y} (hg : Stacks.Blowup.IsAdmissibleBlowup V g) : IsIso (g ∣_ V) := by
   obtain ⟨I, -, hdisj, e, he⟩ := hg
   have h : IsIso (Stacks.Blowup.blowUpToBase I ∣_ V) :=
     Stacks.Blowup.isIso_blowUpToBase_restrict_of_subset_compl_support_reesData I V
       fun _ hz ↦ Set.disjoint_left.mp hdisj hz
   have h' : IsIso (e.hom ∣_ Stacks.Blowup.blowUpToBase I ⁻¹ᵁ V) := inferInstance
-  rw [← he, morphismRestrict_comp]
+  rw [← he, AlgebraicGeometry.morphismRestrict_comp]
   exact IsIso.comp_isIso' h' h
 
 /-- **A morphism which is an isomorphism over an open is monic on morphisms through that open.**
 If `q` restricts to an isomorphism over `V` and two morphisms `m`, `n` have the same composite
 with `q`, which factors through `V`, then `m = n`. -/
-private lemma eq_of_comp_eq_of_isIso_morphismRestrict {A Y : Scheme.{u}} (q : A ⟶ Y)
-    (V : Y.Opens) [IsIso (q ∣_ V)] {Z : Scheme.{u}} (u : Z ⟶ V.toScheme) (m n : Z ⟶ A)
+private lemma eq_of_comp_eq_of_isIso_morphismRestrict {A Y : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ Y)
+    (V : Y.Opens) [IsIso (q ∣_ V)] {Z : AlgebraicGeometry.Scheme.{u}} (u : Z ⟶ V.toScheme) (m n : Z ⟶ A)
     (hm : u ≫ V.ι = m ≫ q) (hn : u ≫ V.ι = n ≫ q) : m = n := by
-  have hpb := isPullback_morphismRestrict q V
+  have hpb := AlgebraicGeometry.isPullback_morphismRestrict q V
   have heq : hpb.lift u m hm = hpb.lift u n hn := by
     refine (cancel_mono (q ∣_ V)).1 ?_
     rw [hpb.lift_fst, hpb.lift_fst]
@@ -106,11 +108,11 @@ in `AlgebraicGeometry.exists_isAdmissibleBlowup_extending_section_of_qcqs`, whic
 [Stacks, Tag 0CP1]. -/
 theorem exists_isAdmissibleBlowup_extending_section [CompactSpace S] [QuasiSeparatedSpace S]
     (W : S.Opens) (U : W.toScheme.Opens) (hW : IsCompact (W : Set S))
-    (hU : IsCompact (U : Set W.toScheme)) (f : X ⟶ W.toScheme) [IsProper f]
+    (hU : IsCompact (U : Set W.toScheme)) (f : X ⟶ W.toScheme) [AlgebraicGeometry.IsProper f]
     (s : U.toScheme ⟶ X) (hs : s ≫ f = U.ι)
     (hcartier : CartierBoundaryReduction W.toScheme U)
     (hstrict : StrictTransformOpenImmersion (s.imageι ≫ f) U) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ S),
       Stacks.Blowup.IsAdmissibleBlowup (W.ι ''ᵁ U) b ∧
         ∃ s' : (b ⁻¹ᵁ W).toScheme ⟶ X,
           s' ≫ f = b ∣_ W ∧
@@ -121,8 +123,8 @@ theorem exists_isAdmissibleBlowup_extending_section [CompactSpace S] [QuasiSepar
   have hqIso : IsIso ((s.imageι ≫ f) ∣_ U) := by
     have hpb : IsIso (pullback.snd (s.imageι ≫ f) U.ι) :=
       isIso_pullback_snd_imageι_comp_of_section f U (hU.isRetrocompact U.is_open') s hs
-    refine (isIso_comp_left_iff (pullbackRestrictIsoRestrict (s.imageι ≫ f) U).hom _).mp ?_
-    rw [pullbackRestrictIsoRestrict_hom_morphismRestrict]
+    refine (isIso_comp_left_iff (AlgebraicGeometry.pullbackRestrictIsoRestrict (s.imageι ≫ f) U).hom _).mp ?_
+    rw [AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
     exact hpb
   -- Hence it is dominated by a `U`-admissible blowup of `W`.
   obtain ⟨B, b₀, hb₀, g₀, hg₀⟩ :=
@@ -136,18 +138,18 @@ theorem exists_isAdmissibleBlowup_extending_section [CompactSpace S] [QuasiSepar
   have : IsIso (b₀ ∣_ U) := isIso_morphismRestrict_of_isAdmissibleBlowup hb₀
   obtain ⟨uB, huB⟩ : ∃ u : U.toScheme ⟶ B, u ≫ b₀ = U.ι :=
     ⟨inv (b₀ ∣_ U) ≫ (b₀ ⁻¹ᵁ U).ι, by
-      rw [Category.assoc, ← morphismRestrict_ι b₀ U, IsIso.inv_hom_id_assoc]⟩
+      rw [Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι b₀ U, IsIso.inv_hom_id_assoc]⟩
   have hcompat : U.ι ≫ W.ι = (uB ≫ g) ≫ b := by
     rw [Category.assoc, ← hcart.w, ← Category.assoc, huB]
   obtain ⟨t, htB, htW⟩ : ∃ t : U.toScheme ⟶ (b ⁻¹ᵁ W).toScheme,
       t ≫ b ∣_ W = U.ι ∧ t ≫ (b ⁻¹ᵁ W).ι = uB ≫ g :=
-    ⟨(isPullback_morphismRestrict b W).lift U.ι (uB ≫ g) hcompat,
-      (isPullback_morphismRestrict b W).lift_fst _ _ _,
-      (isPullback_morphismRestrict b W).lift_snd _ _ _⟩
+    ⟨(AlgebraicGeometry.isPullback_morphismRestrict b W).lift U.ι (uB ≫ g) hcompat,
+      (AlgebraicGeometry.isPullback_morphismRestrict b W).lift_fst _ _ _,
+      (AlgebraicGeometry.isPullback_morphismRestrict b W).lift_snd _ _ _⟩
   -- Read `b⁻¹(W)` as the blowup of `W`, through the cartesian square of the extension.
   obtain ⟨v, hvb, hvg⟩ : ∃ v : (b ⁻¹ᵁ W).toScheme ⟶ B,
       v ≫ b₀ = b ∣_ W ∧ v ≫ g = (b ⁻¹ᵁ W).ι :=
-    ⟨hcart.lift (b ∣_ W) (b ⁻¹ᵁ W).ι (morphismRestrict_ι b W),
+    ⟨hcart.lift (b ∣_ W) (b ⁻¹ᵁ W).ι (AlgebraicGeometry.morphismRestrict_ι b W),
       hcart.lift_fst _ _ _, hcart.lift_snd _ _ _⟩
   refine ⟨S', b, hb, v ≫ g₀ ≫ s.imageι, ?_, t, htB, ?_⟩
   · simp only [Category.assoc]
@@ -162,12 +164,13 @@ theorem exists_isAdmissibleBlowup_extending_section [CompactSpace S] [QuasiSepar
     have hmap : uB ≫ g₀ = s.toImage :=
       eq_of_comp_eq_of_isIso_morphismRestrict (s.imageι ≫ f) U (𝟙 _) (uB ≫ g₀) s.toImage
         (by rw [Category.id_comp, Category.assoc, hg₀, huB])
-        (by rw [Category.id_comp, ← Category.assoc, Scheme.Hom.toImage_imageι, hs])
+        (by rw [Category.id_comp, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, hs])
     calc t ≫ v ≫ g₀ ≫ s.imageι
         = (t ≫ v) ≫ g₀ ≫ s.imageι := (Category.assoc t v (g₀ ≫ s.imageι)).symm
       _ = (uB ≫ g₀) ≫ s.imageι := by rw [htv, Category.assoc]
-      _ = s := by rw [hmap, Scheme.Hom.toImage_imageι]
+      _ = s := by rw [hmap, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,31 +45,31 @@ universe u v w d
 
 namespace Stacks.Sites
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 variable [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) (ComplexShape.up ℤ)]
   (I : IdealSubsheaf.{v, u, w} X.O)
   (T : Stacks.SheafOfModules.DerivedTensorProduct.{u, v, w, d} X)
-  (K : RingedSite.DerivedModules.{u, v, w, d} X)
+  (K : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X)
 
 omit [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) (ComplexShape.up ℤ)] in
 /-- **The product with `I` carries each stage of the adic filtration into the next.**  This is
 the Artin–Rees inclusion `Iᵏ · (Iⁿ · N) ⊆ Iᵏ⁺ⁿ · N` at `k = 1`. -/
-theorem idealSmul_idealPowSmul_le_succ {M : RingedSite.Modules.{u, v, w} X}
+theorem idealSmul_idealPowSmul_le_succ {M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X}
     (N : M.Submodule) (n : ℕ) :
     idealSmul I (idealPowSmul.{w, v, u, w} I n N : M.Submodule) ≤
       (idealPowSmul.{w, v, u, w} I (n + 1) N : M.Submodule) := by
@@ -86,9 +86,9 @@ The submodules `Iᵏ M` are the filtration of
 `M`, they decrease, and the product with `I` carries each into the next. -/
 @[sga "1 IV 5.3" "more general"]
 theorem isZero_homologyTensorSingle_of_isZero_idealPowSmul (i : ℤ) (n : ℕ)
-    {M : RingedSite.Modules.{u, v, w} X}
+    {M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X}
     (hm : IsZero ((idealPowSmul.{w, v, u, w} I n (⊤ : M.Submodule)).toSheafOfModules))
-    (hG : ∀ G : RingedSite.Modules.{u, v, w} X,
+    (hG : ∀ G : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X,
       (∀ (U : X.Cᵒᵖ) (a : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U),
         a ∈ I.obj U → ∀ g : G.val.obj U, a • g = 0) →
       IsZero (Stacks.SheafOfModules.DerivedTensorProduct.homologyTensorSingle T K i G)) :

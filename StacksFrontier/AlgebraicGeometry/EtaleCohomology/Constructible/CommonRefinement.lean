@@ -71,13 +71,15 @@ least one of the two coordinates.
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConstructibleStratification
 
@@ -124,32 +126,32 @@ public theorem range_interInclusion (i : Fin s.n) (j : Fin t.n) :
     Set.range (B.inclusion.map (interInclusion s t i j)).base =
       Set.range (B.inclusion.map (s.inclusion i)).base ∩
         Set.range (B.inclusion.map (t.inclusion j)).base :=
-  Scheme.Pullback.range_fst_comp (B.inclusion.map (s.inclusion i))
+  AlgebraicGeometry.Scheme.Pullback.range_fst_comp (B.inclusion.map (s.inclusion i))
     (B.inclusion.map (t.inclusion j))
 
 /-- The projection of an intersection stratum onto a stratum of `s` is itself an immersion, being
 the base change of the immersion cutting out the stratum of `t`. -/
 public theorem isImmersion_interFst (i : Fin s.n) (j : Fin t.n) :
-    IsImmersion (B.inclusion.map (interFst s t i j)) := by
+    AlgebraicGeometry.IsImmersion (B.inclusion.map (interFst s t i j)) := by
   have ht := t.isImmersion j
-  exact (inferInstance : IsImmersion
+  exact (inferInstance : AlgebraicGeometry.IsImmersion
     (pullback.fst (B.inclusion.map (s.inclusion i)) (B.inclusion.map (t.inclusion j))))
 
 /-- The projection of an intersection stratum onto a stratum of `t` is itself an immersion, being
 the base change of the immersion cutting out the stratum of `s`. -/
 public theorem isImmersion_interSnd (i : Fin s.n) (j : Fin t.n) :
-    IsImmersion (B.inclusion.map (interSnd s t i j)) := by
+    AlgebraicGeometry.IsImmersion (B.inclusion.map (interSnd s t i j)) := by
   have hs := s.isImmersion i
-  exact (inferInstance : IsImmersion
+  exact (inferInstance : AlgebraicGeometry.IsImmersion
     (pullback.snd (B.inclusion.map (s.inclusion i)) (B.inclusion.map (t.inclusion j))))
 
 /-- An intersection stratum is immersed in the ambient scheme: its inclusion is the base change
 of one immersion followed by the other. -/
 public theorem isImmersion_interInclusion (i : Fin s.n) (j : Fin t.n) :
-    IsImmersion (B.inclusion.map (interInclusion s t i j)) := by
+    AlgebraicGeometry.IsImmersion (B.inclusion.map (interInclusion s t i j)) := by
   have hs := s.isImmersion i
   have ht := t.isImmersion j
-  exact (inferInstance : IsImmersion
+  exact (inferInstance : AlgebraicGeometry.IsImmersion
     (pullback.fst (B.inclusion.map (s.inclusion i)) (B.inclusion.map (t.inclusion j)) ≫
       B.inclusion.map (s.inclusion i)))
 
@@ -196,7 +198,7 @@ contains it, compatibly with the inclusions into the ambient scheme, and the map
 immersion. -/
 public theorem inf_factorsThrough_fst (k : Fin (s.inf t).n) :
     ∃ (i : Fin s.n) (a : (s.inf t).piece k ⟶ s.piece i),
-      IsImmersion (B.inclusion.map a) ∧ a ≫ s.inclusion i = (s.inf t).inclusion k :=
+      AlgebraicGeometry.IsImmersion (B.inclusion.map a) ∧ a ≫ s.inclusion i = (s.inf t).inclusion k :=
   ⟨_, interFst s t _ _, isImmersion_interFst s t _ _, rfl⟩
 
 /-- Each stratum of the common refinement maps to the stratum of the second stratification which
@@ -204,7 +206,7 @@ contains it, compatibly with the inclusions into the ambient scheme, and the map
 immersion. -/
 public theorem inf_factorsThrough_snd (k : Fin (s.inf t).n) :
     ∃ (j : Fin t.n) (b : (s.inf t).piece k ⟶ t.piece j),
-      IsImmersion (B.inclusion.map b) ∧ b ≫ t.inclusion j = (s.inf t).inclusion k :=
+      AlgebraicGeometry.IsImmersion (B.inclusion.map b) ∧ b ≫ t.inclusion j = (s.inf t).inclusion k :=
   ⟨_, interSnd s t _ _, isImmersion_interSnd s t _ _, (interInclusion_eq_snd s t _ _).symm⟩
 
 /-- **Any two constructible stratifications of the same open subscheme have a common
@@ -214,9 +216,9 @@ constructible sheaves being compared on a single stratification adapted to both 
 public theorem exists_common_refinement :
     ∃ r : ConstructibleStratification B X U, ∀ k : Fin r.n,
       (∃ (i : Fin s.n) (a : r.piece k ⟶ s.piece i),
-          IsImmersion (B.inclusion.map a) ∧ a ≫ s.inclusion i = r.inclusion k) ∧
+          AlgebraicGeometry.IsImmersion (B.inclusion.map a) ∧ a ≫ s.inclusion i = r.inclusion k) ∧
         ∃ (j : Fin t.n) (b : r.piece k ⟶ t.piece j),
-          IsImmersion (B.inclusion.map b) ∧ b ≫ t.inclusion j = r.inclusion k :=
+          AlgebraicGeometry.IsImmersion (B.inclusion.map b) ∧ b ≫ t.inclusion j = r.inclusion k :=
   ⟨s.inf t, fun k => ⟨inf_factorsThrough_fst s t k, inf_factorsThrough_snd s t k⟩⟩
 
 end ConstructibleStratification
@@ -224,3 +226,4 @@ end ConstructibleStratification
 end AlgebraicGeometry
 
 end
+end Stacks

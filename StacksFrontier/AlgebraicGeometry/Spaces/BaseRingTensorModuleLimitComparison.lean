@@ -45,6 +45,7 @@ This file proves the first two parts, with the generator and its product propert
 * [Stacks Project, Tag 09IY](https://stacks.math.columbia.edu/tag/09IY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
 attribute [local instance] AlgebraicGeometry.Space.qcohDerivedProp_isTriangulated
@@ -53,17 +54,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [-instance] CategoryTheory.Limits.hasProduct_comp_obj
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The proof of Stacks 0D3F, given the generator and its product property.** Let `X` be a
 quasi-compact and quasi-separated algebraic space, `f : X ⟶ Spec(R)` flat with `R = Γ(T, 𝒪_T)` for
@@ -77,9 +79,9 @@ object `E` of `D_QCoh(𝒪_X)`.
 In the source the generator is the perfect generator of Stacks 09IY and the product property is
 Stacks 08IN, 0CTM and 0CYB applied to it, for `f` proper, flat and of finite presentation. -/
 theorem bijective_comp_single_limitComparison_baseRingTensorModule
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
@@ -87,7 +89,7 @@ theorem bijective_comp_single_limitComparison_baseRingTensorModule
       (baseRingTensorModule B S hS X (baseRingHomOfMap f)).obj (Msys.obj ⟨n⟩)]
     [HasLimit (Msys ⋙ baseRingTensorModule B S hS X (baseRingHomOfMap f))]
     (G : (qcohDerivedProp B S hS X).FullSubcategory)
-    (hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator)
+    (hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)))
     (hGprod : ∀ k : ℤ, Function.Bijective
       (fun a : G.obj⟦k⟧ ⟶ (DerivedCategory.singleFunctor _ 0).obj
           ((baseRingTensorModule B S hS X (baseRingHomOfMap f)).obj
@@ -108,22 +110,22 @@ theorem bijective_comp_single_limitComparison_baseRingTensorModule
     ⟨(DerivedCategory.singleFunctor _ 0).obj (Φ.obj (limit Msys)),
       derivedCategoryB_singleFunctor_obj B S hS X.obj X.property _
         (isQuasicoherentOnSite_baseRingTensorModule B S hS X _ _)⟩
-  have hrow := bijective_comp_single_limitComparison Φ Msys
+  have hrow := CategoryTheory.Limits.bijective_comp_single_limitComparison Φ Msys
     (shortExact_map_inverseLimitSequence_baseRingTensorModule f hflat hT Msys hsurj)
     (shortExact_inverseLimitSequence_baseRingTensorModule B S hS X _ Msys hsurj) G.obj
     (fun k => bijective_comp_single_piComparison_baseRingTensorModule B S hS X _ Msys _
       (hGprod k))
-  exact (Adjunction.ofIsLeftAdjoint (qcohDerivedProp B S hS X).ι)
-    |>.bijective_comp_of_bijective_comp_generator_shift G hG (A := A)
+  exact CategoryTheory.Adjunction.bijective_comp_of_bijective_comp_generator_shift
+    (adj := Adjunction.ofIsLeftAdjoint (qcohDerivedProp B S hS X).ι) G hG (A := A)
     ((DerivedCategory.singleFunctor _ 0).map (limit.post Msys Φ))
-    (fun n => (Pretriangulated.bijective_comp_iff_of_source_iso
+    (fun n => (CategoryTheory.Pretriangulated.bijective_comp_iff_of_source_iso
       (((qcohDerivedProp B S hS X).ι.commShiftIso n).app G).symm _).1 (hrow n)) ⟨E, hE⟩
 
 /-- An algebraic space of finite presentation over an affine scheme is quasi-compact and
 quasi-separated: the affine target is quasi-compact and separated (Stacks 06G5). -/
-theorem qcqs_of_isFinitePresentation_schemeSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem qcqs_of_isFinitePresentation_schemeSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS} (f : X ⟶ schemeSpace T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hfp : IsFinitePresentation B S hS f.hom) :
     IsQuasiCompactSpace B S hS X.obj ∧ IsAbsolutelyQuasiSeparated B S hS hZ X.obj :=
   have hTaff : IsAffineSpace B S hS (schemeSpace T).obj := isAffineSpace_yoneda B S hS T hT
@@ -135,17 +137,17 @@ theorem qcqs_of_isFinitePresentation_schemeSpace (hZ : B.Contains (⊤_ Scheme.{
 /-- `AlgebraicGeometry.Space.bijective_comp_single_limitComparison_baseRingTensorModule` for
 `f : X ⟶ Spec(R)` of finite presentation, which makes `X` quasi-compact and quasi-separated. -/
 theorem bijective_comp_single_limitComparison_baseRingTensorModule_of_isFinitePresentation
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ =>
       (baseRingTensorModule B S hS X (baseRingHomOfMap f)).obj (Msys.obj ⟨n⟩)]
     [HasLimit (Msys ⋙ baseRingTensorModule B S hS X (baseRingHomOfMap f))]
     (G : (qcohDerivedProp B S hS X).FullSubcategory)
-    (hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator)
+    (hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)))
     (hGprod : ∀ k : ℤ, Function.Bijective
       (fun a : G.obj⟦k⟧ ⟶ (DerivedCategory.singleFunctor _ 0).obj
           ((baseRingTensorModule B S hS X (baseRingHomOfMap f)).obj
@@ -167,3 +169,4 @@ theorem bijective_comp_single_limitComparison_baseRingTensorModule_of_isFinitePr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

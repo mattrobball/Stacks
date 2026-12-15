@@ -120,8 +120,8 @@ has an ample family of invertible modules, then so does its source.
 The structure sheaf of the source is ample relative to the morphism, an affine morphism being
 quasi-affine, so this is the case `L = 𝒪_X` of [Stacks, Tag 0GTP]. -/
 theorem exists_isAmpleFamily_of_isAffineHom {A B : Scheme.{u}} (g : A ⟶ B) [IsAffineHom g]
-    {I : Type v} (N : I → B.Modules) (hN : B.IsAmpleFamily N) :
-    ∃ (J : Type v) (M : J → A.Modules), A.IsAmpleFamily M :=
+    {I : Type v} (N : I → B.Modules) (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily B N)) :
+    ∃ (J : Type v) (M : J → A.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily A M) :=
   Stacks.AmpleFamilyRelativeAmple.exists_isAmpleFamily g N hN
     ⟨Stacks.Ample.unitModule A, Stacks.Ample.isInvertibleModule_unit A,
       Stacks.AmplePullback.isRelativelyAmple_of_isQuasiAffineHom_of_iso_unitModule g
@@ -157,18 +157,18 @@ theorem exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily_of_f
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (hFiniteTypeCase : ∀ X₀ : Scheme.{u}, LocallyOfFiniteType (terminal.from X₀) →
       QuasiCompact (terminal.from X₀) →
-      ∃ (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ X₀), FinitePresentation f₀ ∧ IsProper f₀ ∧
-        IsCompletelyDecomposed f₀ ∧
-        ∃ (J : Type u) (N : J → Y₀.Modules), Y₀.IsAmpleFamily N) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), FinitePresentation f ∧ IsProper f ∧
-      IsCompletelyDecomposed f ∧ ∃ (J : Type u) (N : J → Y.Modules), Y.IsAmpleFamily N := by
+      ∃ (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ X₀), AlgebraicGeometry.FinitePresentation f₀ ∧ IsProper f₀ ∧
+        AlgebraicGeometry.IsCompletelyDecomposed f₀ ∧
+        ∃ (J : Type u) (N : J → Y₀.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily Y₀ N)) :
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), AlgebraicGeometry.FinitePresentation f ∧ IsProper f ∧
+      AlgebraicGeometry.IsCompletelyDecomposed f ∧ ∃ (J : Type u) (N : J → Y.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily Y N) := by
   obtain ⟨X₀, g, hg, hftX₀, hqcX₀⟩ := exists_isAffineHom_finiteType_target X
   obtain ⟨Y₀, f₀, ⟨hlfp, hqcf, hqsf⟩, hproper, hcd, J, N, hN⟩ := hFiniteTypeCase X₀ hftX₀ hqcX₀
   have hfst : IsAffineHom (pullback.fst f₀ g) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
       (IsPullback.of_hasPullback f₀ g).flip hg
-  exact ⟨pullback f₀ g, pullback.snd f₀ g, ⟨inferInstance, inferInstance, inferInstance⟩,
-    inferInstance, isCompletelyDecomposed_pullback f₀ g hcd,
+  exact ⟨Limits.pullback f₀ g, pullback.snd f₀ g, ⟨inferInstance, inferInstance, inferInstance⟩,
+    inferInstance, AlgebraicGeometry.isCompletelyDecomposed_pullback f₀ g hcd,
     exists_isAmpleFamily_of_isAffineHom (pullback.fst f₀ g) N hN⟩
 
 end Stacks.BlowupAmpleFamily

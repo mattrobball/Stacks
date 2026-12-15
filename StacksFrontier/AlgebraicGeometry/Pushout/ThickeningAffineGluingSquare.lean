@@ -50,13 +50,15 @@ cocartesian squares with no hypothesis beyond the thickening and the affine morp
 * [Stacks Project, Tag 07RV](https://stacks.math.columbia.edu/tag/07RV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The situation of Tag 07RV on an arbitrary cocartesian square -/
 
@@ -68,8 +70,8 @@ morphism `f : X ⟶ Y`, the sections form the fibre product of the sections on `
 over those on `X`.  This is
 `Stacks.Pushout.pushout_structureSheaf_isPullback'` transported along
 `CategoryTheory.Limits.IsPushout.isoPushout`. -/
-theorem sections_isPullback_of_isPushout {X X' Y Y' : Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y}
-    {inX' : X' ⟶ Y'} {inY : Y ⟶ Y'} (hi : IsThickening i) [IsAffineHom f]
+theorem sections_isPullback_of_isPushout {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y}
+    {inX' : X' ⟶ Y'} {inY : Y ⟶ Y'} (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f]
     (hpo : IsPushout i f inX' inY) (O : Y'.Opens) :
     IsPullback (inY.app O) (inX'.app O) (f.app (inY ⁻¹ᵁ O))
       (i.app (inX' ⁻¹ᵁ O) ≫ eqToHom (congrArg (fun W ↦ Γ(X, W))
@@ -90,15 +92,15 @@ theorem sections_isPullback_of_isPushout {X X' Y Y' : Scheme.{u}} {i : X ⟶ X'}
           (congrArg (fun k : X ⟶ Y' ↦ k ⁻¹ᵁ O) hw))) := by
     intro _
     refine hpb.of_iso' (asIso (e.hom.app O)) (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
-    all_goals simp [Scheme.Hom.comp_app]
+    all_goals simp [AlgebraicGeometry.Scheme.Hom.comp_app]
   rw [hl, hr] at key
   exact key hpo.w
 
 /-- A cocartesian square on a thickening `i : X ⟶ X'` and an affine morphism `f : X ⟶ Y` is a
 `AlgebraicGeometry.ThickeningAffinePushoutSituation`: the affineness of its two other legs and
 the description of its sections are the assertions of [Stacks Project, Tag 07RT]. -/
-def ofIsThickening {X X' Y Y' : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y)
-    (inX' : X' ⟶ Y') (inY : Y ⟶ Y') (hi : IsThickening i) [IsAffineHom f]
+def ofIsThickening {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y)
+    (inX' : X' ⟶ Y') (inY : Y ⟶ Y') (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f]
     (hpo : IsPushout i f inX' inY) : ThickeningAffinePushoutSituation.{u} where
   X := X
   X' := X'
@@ -124,18 +126,18 @@ end ThickeningAffinePushoutSituation
 
 namespace ThickeningAffineGluing
 
-variable {X X' Y Y' U U' V V' : Scheme.{u}}
+variable {X X' Y Y' U U' V V' : AlgebraicGeometry.Scheme.{u}}
   {i : X ⟶ X'} {f : X ⟶ Y} {inX' : X' ⟶ Y'} {inY : Y ⟶ Y'}
   {iT : U ⟶ U'} {fT : U ⟶ V} {inU' : U' ⟶ V'} {inV : V ⟶ V'}
   {toX : U ⟶ X} {toX' : U' ⟶ X'} {toY : V ⟶ Y} {g : V' ⟶ Y'}
 
 /-- The triple `(V, U', φ)` of [Stacks Project, Tag 07RV] carried by two cocartesian squares and
 the two cartesian squares identifying `U` with `V ×_Y X` and with `U' ×_{X'} X`. -/
-def triple (hi : IsThickening i) [IsAffineHom f] (hpo : IsPushout i f inX' inY)
+def triple (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f] (hpo : IsPushout i f inX' inY)
     (hpoT : IsPushout iT fT inU' inV) (hpbi : IsPullback iT toX toX' i)
     (hpbf : IsPullback fT toX toY f) :
     (ThickeningAffinePushoutSituation.ofIsThickening i f inX' inY hi hpo).Triple :=
-  haveI : IsAffineHom fT := MorphismProperty.of_isPullback hpbf.flip inferInstance
+  haveI : AlgebraicGeometry.IsAffineHom fT := MorphismProperty.of_isPullback hpbf.flip inferInstance
   { T := ThickeningAffinePushoutSituation.ofIsThickening iT fT inU' inV
       (isThickening_of_isPullback hpbi hi) hpoT
     toX' := toX'
@@ -146,7 +148,7 @@ def triple (hi : IsThickening i) [IsAffineHom f] (hpo : IsPushout i f inX' inY)
 
 /-- The morphism `V' ⟶ Y'` of a triple is the one induced by the universal property of the
 pushout `V' = V ⨿_U U'`. -/
-theorem triple_induced (hi : IsThickening i) [IsAffineHom f] (hpo : IsPushout i f inX' inY)
+theorem triple_induced (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f] (hpo : IsPushout i f inX' inY)
     (hpoT : IsPushout iT fT inU' inV) (hpbi : IsPullback iT toX toX' i)
     (hpbf : IsPullback fT toX toY f) (hl : inU' ≫ g = toX' ≫ inX')
     (hr : inV ≫ g = toY ≫ inY) :
@@ -158,21 +160,21 @@ theorem triple_induced (hi : IsThickening i) [IsAffineHom f] (hpo : IsPushout i 
 /-- **[Stacks Project, Tag 07RX], clause (1), on arbitrary cocartesian squares.**  The morphism
 `V' ⟶ Y'` glued from a triple is locally of finite type if and only if both `V ⟶ Y` and
 `U' ⟶ X'` are. -/
-theorem locallyOfFiniteType_induced_iff_of_isPushout (hi : IsThickening i) [IsAffineHom f]
+theorem locallyOfFiniteType_induced_iff_of_isPushout (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f]
     (hpo : IsPushout i f inX' inY) (hpoT : IsPushout iT fT inU' inV)
     (hpbi : IsPullback iT toX toX' i) (hpbf : IsPullback fT toX toY f)
     (hl : inU' ≫ g = toX' ≫ inX') (hr : inV ≫ g = toY ≫ inY) :
-    LocallyOfFiniteType g ↔ LocallyOfFiniteType toY ∧ LocallyOfFiniteType toX' := by
+    AlgebraicGeometry.LocallyOfFiniteType g ↔ AlgebraicGeometry.LocallyOfFiniteType toY ∧ AlgebraicGeometry.LocallyOfFiniteType toX' := by
   exact triple_induced hi hpo hpoT hpbi hpbf hl hr ▸
     (triple hi hpo hpoT hpbi hpbf).locallyOfFiniteType_induced_iff
 
 /-- **[Stacks Project, Tag 07RX], clause (2), on arbitrary cocartesian squares.**  The morphism
 `V' ⟶ Y'` glued from a triple is flat if and only if both `V ⟶ Y` and `U' ⟶ X'` are. -/
-theorem flat_induced_iff_of_isPushout (hi : IsThickening i) [IsAffineHom f]
+theorem flat_induced_iff_of_isPushout (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f]
     (hpo : IsPushout i f inX' inY) (hpoT : IsPushout iT fT inU' inV)
     (hpbi : IsPullback iT toX toX' i) (hpbf : IsPullback fT toX toY f)
     (hl : inU' ≫ g = toX' ≫ inX') (hr : inV ≫ g = toY ≫ inY) :
-    Flat g ↔ Flat toY ∧ Flat toX' := by
+    AlgebraicGeometry.Flat g ↔ AlgebraicGeometry.Flat toY ∧ AlgebraicGeometry.Flat toX' := by
   exact triple_induced hi hpo hpoT hpbi hpbf hl hr ▸
     (triple hi hpo hpoT hpbi hpbf).flat_induced_iff
 
@@ -180,32 +182,32 @@ theorem flat_induced_iff_of_isPushout (hi : IsThickening i) [IsAffineHom f]
 `V' ⟶ Y'` glued from a triple is flat and locally of finite presentation if and only if both
 `V ⟶ Y` and `U' ⟶ X'` are. -/
 theorem flat_and_locallyOfFinitePresentation_induced_iff_of_isPushout (hi : IsThickening i)
-    [IsAffineHom f] (hpo : IsPushout i f inX' inY) (hpoT : IsPushout iT fT inU' inV)
+    [AlgebraicGeometry.IsAffineHom f] (hpo : IsPushout i f inX' inY) (hpoT : IsPushout iT fT inU' inV)
     (hpbi : IsPullback iT toX toX' i) (hpbf : IsPullback fT toX toY f)
     (hl : inU' ≫ g = toX' ≫ inX') (hr : inV ≫ g = toY ≫ inY) :
-    (Flat g ∧ LocallyOfFinitePresentation g) ↔
-      ((Flat toY ∧ LocallyOfFinitePresentation toY) ∧
-        (Flat toX' ∧ LocallyOfFinitePresentation toX')) := by
+    (AlgebraicGeometry.Flat g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g) ↔
+      ((AlgebraicGeometry.Flat toY ∧ AlgebraicGeometry.LocallyOfFinitePresentation toY) ∧
+        (AlgebraicGeometry.Flat toX' ∧ AlgebraicGeometry.LocallyOfFinitePresentation toX')) := by
   exact triple_induced hi hpo hpoT hpbi hpbf hl hr ▸
     (triple hi hpo hpoT hpbi hpbf).flat_and_locallyOfFinitePresentation_induced_iff
 
 /-- **[Stacks Project, Tag 07RX], clause (4), on arbitrary cocartesian squares.**  The morphism
 `V' ⟶ Y'` glued from a triple is smooth if and only if both `V ⟶ Y` and `U' ⟶ X'` are. -/
-theorem smooth_induced_iff_of_isPushout (hi : IsThickening i) [IsAffineHom f]
+theorem smooth_induced_iff_of_isPushout (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f]
     (hpo : IsPushout i f inX' inY) (hpoT : IsPushout iT fT inU' inV)
     (hpbi : IsPullback iT toX toX' i) (hpbf : IsPullback fT toX toY f)
     (hl : inU' ≫ g = toX' ≫ inX') (hr : inV ≫ g = toY ≫ inY) :
-    Smooth g ↔ Smooth toY ∧ Smooth toX' := by
+    AlgebraicGeometry.Smooth g ↔ AlgebraicGeometry.Smooth toY ∧ AlgebraicGeometry.Smooth toX' := by
   exact triple_induced hi hpo hpoT hpbi hpbf hl hr ▸
     (triple hi hpo hpoT hpbi hpbf).smooth_induced_iff
 
 /-- **[Stacks Project, Tag 07RX], clause (5), on arbitrary cocartesian squares.**  The morphism
 `V' ⟶ Y'` glued from a triple is étale if and only if both `V ⟶ Y` and `U' ⟶ X'` are. -/
-theorem etale_induced_iff_of_isPushout (hi : IsThickening i) [IsAffineHom f]
+theorem etale_induced_iff_of_isPushout (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f]
     (hpo : IsPushout i f inX' inY) (hpoT : IsPushout iT fT inU' inV)
     (hpbi : IsPullback iT toX toX' i) (hpbf : IsPullback fT toX toY f)
     (hl : inU' ≫ g = toX' ≫ inX') (hr : inV ≫ g = toY ≫ inY) :
-    Etale g ↔ Etale toY ∧ Etale toX' := by
+    AlgebraicGeometry.Etale g ↔ AlgebraicGeometry.Etale toY ∧ AlgebraicGeometry.Etale toX' := by
   exact triple_induced hi hpo hpoT hpbi hpbf hl hr ▸
     (triple hi hpo hpoT hpbi hpbf).etale_induced_iff
 
@@ -214,3 +216,4 @@ end ThickeningAffineGluing
 end AlgebraicGeometry
 
 end
+end Stacks

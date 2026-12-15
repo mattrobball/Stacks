@@ -79,7 +79,7 @@ the comparisons `f_{i'i}⁻¹ g_i⁻¹ ≅ g_{i'}⁻¹`.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 
 universe u
 
@@ -316,7 +316,7 @@ theorem hypercohomologySurjective_truncGE (hι : F.IsPullbackCocone c ι) (n q :
   let ψ' := fun i : Iᵒᵖ => stupidTruncGEShortComplexMapOfHom (smallEtalePullbackAb (c.π.app i))
     (ι i) n
   intro b
-  exact IsSystemColimit.exists_eq_of_exact
+  exact CategoryTheory.Limits.IsSystemColimit.exists_eq_of_exact
     (A₂ := fun i => AddCommGrpCat.of
       (etaleHypercohomology (D.obj i) (DerivedCategory.Q.obj (S i).X₁) q))
     (A₃ := fun i => AddCommGrpCat.of
@@ -351,11 +351,11 @@ theorem hypercohomologySurjective_truncGE (hι : F.IsPullbackCocone c ι) (n q :
     (fun i x => etaleHypercohomologyPullback_comp_Q_map_g _ (ψ' i) q x)
     (fun i x => (etaleHypercohomologyPullback_comp_triangleOfSESδ _ (hS i) hS' (ψ' i)
       (add_comm 1 q) x).symm)
-    (fun i x hx => Pretriangulated.Triangle.shiftedHom_exact₃ _
+    (fun i x hx => CategoryTheory.Pretriangulated.Triangle.shiftedHom_exact₃ _
       (DerivedCategory.triangleOfSES_distinguished (hS i)) _ x hx)
-    (fun b hb => Pretriangulated.Triangle.shiftedHom_exact₂ _
+    (fun b hb => CategoryTheory.Pretriangulated.Triangle.shiftedHom_exact₂ _
       (DerivedCategory.triangleOfSES_distinguished hS') b hb)
-    (fun b => Pretriangulated.Triangle.shiftedHom_comp_mor₂_comp_mor₃ _
+    (fun b => CategoryTheory.Pretriangulated.Triangle.shiftedHom_comp_mor₂_comp_mor₃ _
       (DerivedCategory.triangleOfSES_distinguished hS') _ b)
     h₂ h₄ h₅ b
 
@@ -377,7 +377,7 @@ theorem hypercohomologyInjective_truncGE (hι : F.IsPullbackCocone c ι) (n q : 
     (ι i) n
   have hq : 1 + (q - 1) = q := by omega
   intro i x hx
-  exact IsSystemColimit.exists_eq_zero_of_exact
+  exact CategoryTheory.Limits.IsSystemColimit.exists_eq_zero_of_exact
     (A₁ := fun i => AddCommGrpCat.of
       (etaleHypercohomology (D.obj i) (DerivedCategory.Q.obj (S i).X₃) (q - 1)))
     (A₂ := fun i => AddCommGrpCat.of
@@ -416,11 +416,11 @@ theorem hypercohomologyInjective_truncGE (hι : F.IsPullbackCocone c ι) (n q : 
     (fun i y => (etaleHypercohomologyPullback_comp_triangleOfSESδ _ (hS i) hS' (ψ' i) hq y).symm)
     (fun i y => etaleHypercohomologyPullback_comp_Q_map_f _ (ψ' i) q y)
     (fun i y => etaleHypercohomologyPullback_comp_Q_map_g _ (ψ' i) q y)
-    (fun i y => Pretriangulated.Triangle.shiftedHom_comp_mor₃_comp_mor₁ _
+    (fun i y => CategoryTheory.Pretriangulated.Triangle.shiftedHom_comp_mor₃_comp_mor₁ _
       (DerivedCategory.triangleOfSES_distinguished (hS i)) hq y)
-    (fun i y hy => Pretriangulated.Triangle.shiftedHom_exact₂ _
+    (fun i y hy => CategoryTheory.Pretriangulated.Triangle.shiftedHom_exact₂ _
       (DerivedCategory.triangleOfSES_distinguished (hS i)) y hy)
-    (fun b hb => Pretriangulated.Triangle.shiftedHom_exact₁ _
+    (fun b hb => CategoryTheory.Pretriangulated.Triangle.shiftedHom_exact₁ _
       (DerivedCategory.triangleOfSES_distinguished hS') hq b hb)
     h₁ h₂ h₄ i x hx
 
@@ -439,7 +439,7 @@ the system of the `H^p(X_i, ℱ_i^•)`. -/
 abbrev IsHypercohomologyColimit
     (ι : ∀ i : Iᵒᵖ, ((smallEtalePullbackAb (c.π.app i)).mapHomologicalComplex _).obj (F.obj i) ⟶ 𝓕)
     (p : ℤ) : Prop :=
-  IsSystemColimit
+  CategoryTheory.Limits.IsSystemColimit
     (fun i => AddCommGrpCat.of (etaleHypercohomology (D.obj i) (DerivedCategory.Q.obj (F.obj i)) p))
     (fun a => AddCommGrpCat.ofHom (etaleHypercohomologyPullback (D.map a) (F.map a) p))
     (AddCommGrpCat.of (etaleHypercohomology c.pt (DerivedCategory.Q.obj 𝓕) p))
@@ -484,7 +484,7 @@ lemma isHypercohomologyColimit_of_surjective_of_injective
     {ι : ∀ i : Iᵒᵖ, ((smallEtalePullbackAb (c.π.app i)).mapHomologicalComplex _).obj (F.obj i) ⟶ 𝓕}
     (hι : F.IsPullbackCocone c ι) {p : ℤ} (hs : F.HypercohomologySurjective c ι p)
     (hi : F.HypercohomologyInjective c ι p) : F.IsHypercohomologyColimit c ι p :=
-  IsSystemColimit.of_forall_exists.{u, u + 2} (F.ofHom_etaleHypercohomologyPullback_map_comp · · p)
+  CategoryTheory.Limits.IsSystemColimit.of_forall_exists.{u, u + 2} (F.ofHom_etaleHypercohomologyPullback_map_comp · · p)
     (ofHom_etaleHypercohomologyPullback_π_comp hι · p) hs hi
 
 omit [IsDirected I (· ≤ ·)] in
@@ -525,11 +525,11 @@ lemma isHypercohomologyColimit_single_iff (n m : ℤ) (h : 1 + n = m) (p q : ℤ
   have heB : ∀ i x, eB (etaleHypercohomologyPullback (c.π.app i) (singleι G ιG n i) p x) =
       etaleHypercohomologyPullback (c.π.app i) (singleι G ιG m i) q (e i x) := fun i x =>
     etaleHypercohomologyPullback_singleShiftAddEquiv (c.π.app i) (ιG i) n m h p q hpq x
-  refine ⟨fun hc => IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
+  refine ⟨fun hc => CategoryTheory.Limits.IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
       ((single D G n).ofHom_etaleHypercohomologyPullback_map_comp · · p)
       (ofHom_etaleHypercohomologyPullback_π_comp (isPullbackCocone_single G hιG n) · p) hc
       e eB he heB, fun hc => ?_⟩
-  refine IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
+  refine CategoryTheory.Limits.IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
       ((single D G m).ofHom_etaleHypercohomologyPullback_map_comp · · q)
       (ofHom_etaleHypercohomologyPullback_π_comp (isPullbackCocone_single G hιG m) · q) hc
       (fun i => (e i).symm) eB.symm (fun a y => ?_) (fun i y => ?_)
@@ -559,7 +559,7 @@ lemma isHypercohomologyColimit_single_zero {c : Cone D} (hc : IsLimit c)
     exact isHypercohomologyColimit_of_surjective_of_injective
       (isPullbackCocone_single G hιG 0) hs hi
   · obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hp
-    exact IsSystemColimit.of_addEquiv.{u, u + 1, u + 2}
+    exact CategoryTheory.Limits.IsSystemColimit.of_addEquiv.{u, u + 1, u + 2}
       (fun a b => AddCommGrpCat.ext fun x => G.etaleCohomologyPullback_map_comp a b q x)
       (fun a => AddCommGrpCat.ext fun x => G.etaleCohomologyPullback_π_comp c hιG a q x)
       (EtaleSheafSystem.isSystemColimit_etaleCohomologyPullback hc q G 𝓖 ιG hιG hpres)
@@ -656,7 +656,7 @@ theorem isSystemColimit_etaleHypercohomologyPullback (a : ℤ) [∀ i, (F.obj i)
     (hι : F.IsPullbackCocone c ι)
     (hpres : ∀ n, LimitHigherDirectImage.IsPullbackColimitPresentation c (𝓕.X n) (F.term n)
       (fun i => (ι i).f n)) (p : ℤ) :
-    IsSystemColimit
+    CategoryTheory.Limits.IsSystemColimit
       (fun i => AddCommGrpCat.of
         (etaleHypercohomology (D.obj i) (DerivedCategory.Q.obj (F.obj i)) p))
       (fun a => AddCommGrpCat.ofHom (etaleHypercohomologyPullback (D.map a) (F.map a) p))
@@ -670,7 +670,7 @@ theorem isSystemColimit_etaleHypercohomologyPullback (a : ℤ) [∀ i, (F.obj i)
     (asIso (HomologicalComplex.ιStupidTrunc (F.obj i) (ComplexShape.embeddingUpIntGE a)))) p
   let eB := etaleHypercohomologyPostcompAddEquiv (DerivedCategory.Q.mapIso
     (asIso (HomologicalComplex.ιStupidTrunc 𝓕 (ComplexShape.embeddingUpIntGE a)))) p
-  refine IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
+  refine CategoryTheory.Limits.IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
     ((F.truncGE a).ofHom_etaleHypercohomologyPullback_map_comp · · p)
     (ofHom_etaleHypercohomologyPullback_π_comp (hι.truncGE a) · p) hσ e eB
     (fun b x => ?_) (fun i x => ?_)
@@ -761,16 +761,16 @@ theorem isSystemColimit_etaleHypercohomologyMap_of_isLimit (ι : ∀ i, D.obj i 
     (hι : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), D.map a ≫ ι j = ι i) (g : c.pt ⟶ S)
     (hg : ∀ i, c.π.app i ≫ ι i = g)
     (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology S) Ab.{u + 1})) (p : ℤ) :
-    IsSystemColimit
+    CategoryTheory.Limits.IsSystemColimit
       (fun i => AddCommGrpCat.of (etaleHypercohomology (D.obj i)
         ((smallEtalePullbackAb (ι i)).mapDerivedCategory.obj K.obj) p))
       (fun {i j} a => AddCommGrpCat.ofHom (etaleHypercohomologyMap (D.map a)
-        ((Functor.mapDerivedCategoryIsoComp _ _ _
+        ((CategoryTheory.Functor.mapDerivedCategoryIsoComp _ _ _
           (smallEtalePullbackAbComp' (D.map a) (ι j) (ι i) (hι a).symm)).inv.app K.obj) p))
       (AddCommGrpCat.of (etaleHypercohomology c.pt
         ((smallEtalePullbackAb g).mapDerivedCategory.obj K.obj) p))
       (fun i => AddCommGrpCat.ofHom (etaleHypercohomologyMap (c.π.app i)
-        ((Functor.mapDerivedCategoryIsoComp _ _ _
+        ((CategoryTheory.Functor.mapDerivedCategoryIsoComp _ _ _
           (smallEtalePullbackAbComp' (c.π.app i) (ι i) g (hg i).symm)).inv.app K.obj) p)) := by
   obtain ⟨a, ha⟩ := K.property
   have : K.obj.IsGE a := ha
@@ -795,28 +795,28 @@ theorem isSystemColimit_etaleHypercohomologyMap_of_isLimit (ι : ∀ i, D.obj i 
             (smallEtalePullbackAbComp' f h₁ h₂ hf) (ComplexShape.up ℤ)).hom.app G) ≫
             (θ h₂).hom =
         (smallEtalePullbackAb f).mapDerivedCategory.map (θ h₁).hom ≫
-          (Functor.mapDerivedCategoryIsoComp _ _ _
+          (CategoryTheory.Functor.mapDerivedCategoryIsoComp _ _ _
             (smallEtalePullbackAbComp' f h₁ h₂ hf)).inv.app K.obj := by
     intro T T' f h₁ h₂ hf
-    have hn := (Functor.mapDerivedCategoryIsoComp _ _ _
+    have hn := (CategoryTheory.Functor.mapDerivedCategoryIsoComp _ _ _
       (smallEtalePullbackAbComp' f h₁ h₂ hf)).inv.naturality eK.inv
     simp only [Functor.comp_map] at hn
     simp only [θ, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_inv, Functor.map_comp,
       Category.assoc]
-    rw [hn, Functor.mapDerivedCategoryIsoComp_inv_app_Q]
+    rw [hn, CategoryTheory.Functor.mapDerivedCategoryIsoComp_inv_app_Q]
     simp only [← Functor.map_comp_assoc, Iso.inv_hom_id_app, Category.assoc]
     exact ((congrArg (· ≫ _) ((smallEtalePullbackAb f).mapDerivedCategory.map_id _)).trans
       (Category.id_comp _)).symm
-  refine IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
+  refine CategoryTheory.Limits.IsSystemColimit.of_addEquiv.{u, u + 2, u + 2}
     (F.ofHom_etaleHypercohomologyPullback_map_comp · · p)
     (EtaleComplexSystem.ofHom_etaleHypercohomologyPullback_π_comp
       (EtaleComplexSystem.isPullbackCocone_ofCocone ι hι G c g hg) · p) h
     (fun i => etaleHypercohomologyPostcompAddEquiv (θ (ι i)) p)
     (etaleHypercohomologyPostcompAddEquiv (θ g) p) (fun b x => ?_) (fun i x => ?_) <;>
-  exact (ShiftedHom.mapAlong_comp_shift_map _ _ _ _ x).trans
-    ((congrArg (fun t => ShiftedHom.mapAlong _ _ t x)
+  exact (CategoryTheory.ShiftedHom.mapAlong_comp_shift_map _ _ _ _ x).trans
+    ((congrArg (fun t => CategoryTheory.ShiftedHom.mapAlong _ _ t x)
       ((Category.assoc _ _ _).trans (key _ _ _ _))).trans
-        (ShiftedHom.mapAlong_shift_map _ _ _ _ x).symm)
+        (CategoryTheory.ShiftedHom.mapAlong_shift_map _ _ _ _ x).symm)
 
 end Restriction
 

@@ -67,9 +67,10 @@ universe of the schemes subject only to `UnivLE`.
 * [Stacks Project, Tag 0765](https://stacks.math.columbia.edu/tag/0765)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -80,7 +81,7 @@ variable (B : BigFppfSite.{max v w v' w'}) (E : BigEtaleSite.{max v w v' w'})
   (S : Scheme.{max v w v' w'}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   [HasWeakSheafify (associatedTopology B S hS p τ) AddCommGrpCat.{max v w v' w'}]
@@ -108,3 +109,4 @@ theorem hasFlatBaseChangeProperty_moduleSheafHigherDirectImage_zero_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

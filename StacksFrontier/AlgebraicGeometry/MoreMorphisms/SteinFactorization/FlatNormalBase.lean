@@ -47,7 +47,7 @@ private theorem subsingleton_sections_of_isEmpty (U : X.Opens) (h : IsEmpty U) :
 
 /-- **Over an integral base, the image of a nonzero section over an affine open is a
 nonzerodivisor on the sections over its preimage, for a flat morphism.** -/
-theorem eq_zero_of_mul_eq_zero_of_flat (f : X ⟶ Y) [Flat f] [IsIntegral Y] {U : Y.Opens}
+theorem eq_zero_of_mul_eq_zero_of_flat (f : X ⟶ Y) [Flat f] [AlgebraicGeometry.IsIntegral Y] {U : Y.Opens}
     (hU : IsAffineOpen U) {a : Γ(Y, U)} (ha : a ≠ 0) {b : Γ(X, f ⁻¹ᵁ U)}
     (hab : f.app U a * b = 0) : b = 0 := by
   have hne : Nonempty U := by
@@ -75,7 +75,7 @@ theorem eq_zero_of_mul_eq_zero_of_flat (f : X ⟶ Y) [Flat f] [IsIntegral Y] {U 
 surjective onto an integral normal locally Noetherian scheme, as soon as it is one on all opens
 inside a nonempty open `V`.** -/
 theorem isIso_app_of_flat_of_isIntegral (f : X ⟶ Y) [Flat f] [IsProper f] [Surjective f]
-    [IsIntegral Y] [IsNormal Y] [IsLocallyNoetherian Y] (V : Y.Opens) [Nonempty V]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] [IsLocallyNoetherian Y] (V : Y.Opens) [Nonempty V]
     (hV : ∀ W : Y.Opens, W ≤ V → IsIso (f.app W)) (U : Y.Opens) (hU : IsAffineOpen U) :
     IsIso (f.app U) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -87,7 +87,7 @@ theorem isIso_app_of_flat_of_isIntegral (f : X ⟶ Y) [Flat f] [IsProper f] [Sur
     exact ⟨0, Subsingleton.elim _ _⟩
   have : Nonempty U := not_isEmpty_iff.mp hUe
   let R := Γ(Y, U)
-  have hRint : IsIntegrallyClosed R := isIntegrallyClosed_sections Y U hU
+  have hRint : IsIntegrallyClosed R := AlgebraicGeometry.isIntegrallyClosed_sections Y U hU
   have hfin : (f.app U).hom.Finite := finite_app_of_isProper f U hU
   obtain ⟨y, hyV, hyU⟩ : ((V : Set Y) ∩ U).Nonempty :=
     nonempty_preirreducible_inter V.isOpen U.isOpen
@@ -127,7 +127,7 @@ theorem isIso_app_of_flat_of_isIntegral (f : X ⟶ Y) [Flat f] [IsProper f] [Sur
         (algebraMap Γ(X, f ⁻¹ᵁ U) Γ(X, X.basicOpen a')).comp (f.app U).hom :=
       RingHom.ext hcomm
     rw [hcomp, ← Polynomial.hom_eval₂, hPb, map_zero]
-  have hcint : IsIntegral R c := ⟨P, hPm, hPc⟩
+  have hcint : _root_.IsIntegral R c := ⟨P, hPm, hPc⟩
   let K := FractionRing R
   have hunit : ∀ y : Submonoid.powers a, IsUnit (algebraMap R K y) := by
     rintro ⟨_, n, rfl⟩
@@ -158,7 +158,7 @@ theorem isIso_app_of_flat_of_isIntegral (f : X ⟶ Y) [Flat f] [IsProper f] [Sur
 Noetherian scheme.** If `Γ(Y, W) ⟶ Γ(X, f⁻¹W)` is an isomorphism for every open `W` inside a dense
 open `V`, then `f_*𝒪_X = 𝒪_Y`. -/
 theorem isIso_c_of_flat_of_isNormal (f : X ⟶ Y) [Flat f] [IsProper f] [Surjective f]
-    [IsNoetherian Y] [IsNormal Y] (V : Y.Opens) (hVd : Dense (V : Set Y))
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNormal Y] (V : Y.Opens) (hVd : Dense (V : Set Y))
     (hV : ∀ W : Y.Opens, W ≤ V → IsIso (f.app W)) : IsIso f.c := by
   obtain ⟨ι, -, Z, -, hZint, -, -, hcov⟩ := Stacks.EtaleCohomology.exists_integral_isCompl_cover Y
   have hrestr : ∀ (i : ι) (W' : (Z i).toScheme.Opens),
@@ -183,7 +183,7 @@ theorem isIso_c_of_flat_of_isNormal (f : X ⟶ Y) [Flat f] [IsProper f] [Surject
     exact Opens.mem_iSup.mpr ⟨⟨i, ⟨U, hU⟩⟩, (Scheme.Opens.mem_ι_image_iff (x := ⟨y, hi⟩)).mpr hyU⟩
   · rintro ⟨i, U⟩ r
     have := hZint i
-    have : IsNormal (Z i).toScheme := isNormal_of_isOpenImmersion (Z i).ι
+    have : AlgebraicGeometry.IsNormal (Z i).toScheme := AlgebraicGeometry.isNormal_of_isOpenImmersion (Z i).ι
     have : Surjective (f ∣_ Z i) :=
       MorphismProperty.of_isPullback (P := @Surjective) (isPullback_morphismRestrict f (Z i)).flip
         ‹_›

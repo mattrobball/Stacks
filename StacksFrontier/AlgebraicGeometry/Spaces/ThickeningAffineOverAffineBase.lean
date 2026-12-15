@@ -23,23 +23,25 @@ The proof has two steps.
 * `AlgebraicGeometry.Space.isAffineSpace_of_isAffineSpace_pullback_of_isThickening`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **An algebraic space over an affine base whose base change to a thickening of the base is
 affine is affine.** -/
 theorem isAffineSpace_of_isAffineSpace_pullback_of_isThickening
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
-    {T₀ T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    {T₀ T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (k : T₀ ⟶ T) (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
     (π : U ⟶ yoneda.obj T)
-    (hU₀ : IsAffineSpace B S hS (pullback π (yoneda.map k))) :
+    (hU₀ : IsAffineSpace B S hS (Limits.pullback π (yoneda.map k))) :
     IsAffineSpace B S hS U := by
   have := hT
   obtain ⟨_, ι, hι, hUι⟩ :=
@@ -49,3 +51,4 @@ theorem isAffineSpace_of_isAffineSpace_pullback_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

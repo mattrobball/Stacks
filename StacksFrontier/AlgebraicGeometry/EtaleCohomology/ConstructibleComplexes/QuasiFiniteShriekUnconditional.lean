@@ -82,11 +82,11 @@ attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_s
 
 namespace Stacks.EtaleCohomology
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SmallEtale
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 section
 
@@ -110,11 +110,11 @@ public def moduleFShriekDerivedCompHomologyFunctorIsoUniv
   let := preservesFiniteLimits_of_forgetModuleSheafIso B Λ f fShriekMod hlift
   let := isLeftAdjoint_of_forgetModuleSheafIso B Λ f fShriekMod hlift
   let : PreservesFiniteColimits fShriekMod := ⟨fun _ _ _ => inferInstance⟩
-  fShriekMod.mapDerivedCategoryCompHomologyFunctorIso i
+  (CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso fShriekMod) i
 
 end
 
-attribute [local instance 2000] smallEtaleHasSheafifyModuleMax Sheaf.instHasColimitsOfShape
+attribute [local instance 2000] AlgebraicGeometry.smallEtaleHasSheafifyModuleMax Sheaf.instHasColimitsOfShape
   Sheaf.instHasFiniteCoproducts
 
 section Sheaves
@@ -126,13 +126,13 @@ variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 along `j`, the second because the abelian `j_!` of Stacks 0F6R is extension by zero (Stacks 0F6Q,
 `AlgebraicGeometry.SmallEtale.fShriekAdjunctionRestriction`) and the lift of a left adjoint of
 the abelian restriction is a left adjoint of the `Λ`-linear one. -/
-public def moduleExtensionByZeroIsoFShriekMod (X : B.Scheme) (U : SmallEtale B X.obj X.property) :
-    moduleExtensionByZero.{u, u + 1} B X.obj X.property U Λ ≅
+public def moduleExtensionByZeroIsoFShriekMod (X : B.Scheme) (U : AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    AlgebraicGeometry.moduleExtensionByZero.{u, u + 1} B X.obj X.property U Λ ≅
       fShriekMod.{u, u, u + 1} B Λ U.obj.hom :=
-  have := smallEtalePostcompose_isContinuous B X.obj X.property U
+  have := AlgebraicGeometry.smallEtalePostcompose_isContinuous B X.obj X.property U
   Stacks.ModuleCatLift.leftAdjointIsoModuleLift.{u + 1} Λ
-    (smallEtalePostcompose B X.obj X.property U) _ _
-    (moduleExtensionByZeroAdjunction B X.obj X.property U Λ)
+    (AlgebraicGeometry.smallEtalePostcompose B X.obj X.property U) _ _
+    (AlgebraicGeometry.moduleExtensionByZeroAdjunction B X.obj X.property U Λ)
     (fShriekAdjunctionRestriction B X.obj X.property U)
 
 /-- **The separated case over an affine base.** For a locally quasi-finite morphism of finite
@@ -143,14 +143,14 @@ immersion `j : U ⟶ T` followed by a finite morphism of finite presentation `π
 constructibility by Stacks 095R. -/
 private theorem isConstructibleModuleSheaf_fShriekMod_constant_of_isAffine {U V : B.Scheme}
     (h : U ⟶ V) [LocallyQuasiFinite (B.inclusion.map h)]
-    [LocallyOfFinitePresentation (B.inclusion.map h)] [IsAffine U.obj] [IsAffine V.obj] :
-    letI := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B U Λ
-    IsConstructibleModuleSheaf B V Λ ((fShriekMod.{u, u, u + 1} B Λ h).obj
-      ((constantSheaf (SmallEtale.topology B U.obj U.property) (ModuleCat.{u + 1} Λ)).obj
+    [LocallyOfFinitePresentation (B.inclusion.map h)] [AlgebraicGeometry.IsAffine U.obj] [AlgebraicGeometry.IsAffine V.obj] :
+    letI := hasSheafify_moduleCat.{u, u + 1, u + 1} B U Λ
+    AlgebraicGeometry.IsConstructibleModuleSheaf B V Λ ((fShriekMod.{u, u, u + 1} B Λ h).obj
+      ((constantSheaf (topology B U.obj U.property) (ModuleCat.{u + 1} Λ)).obj
         (ModuleCat.of Λ (ULift.{u + 1} Λ)))) := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B U Λ
-  have : IsAffine (B.inclusion.obj U) := ‹IsAffine U.obj›
-  have : IsAffine (B.inclusion.obj V) := ‹IsAffine V.obj›
+  let := hasSheafify_moduleCat.{u, u + 1, u + 1} B U Λ
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj U) := ‹AlgebraicGeometry.IsAffine U.obj›
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj V) := ‹AlgebraicGeometry.IsAffine V.obj›
   have : IsSeparated (B.inclusion.map h) := IsSeparated.of_isAffineHom _
   obtain ⟨T, j, π, hj, hjqc, hπ, hπfp, hfac⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_finitePresentation_factorization
@@ -158,65 +158,65 @@ private theorem isConstructibleModuleSheaf_fShriekMod_constant_of_isAffine {U V 
   have : IsOpenImmersion j := hj
   have : IsFinite π := hπ
   have hT : B.Contains T :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact π V.property
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact π V.property
   let Tb : B.Scheme := B.obj T hT
   let jb : U ⟶ Tb := ObjectProperty.homMk j
   let πb : Tb ⟶ V := ObjectProperty.homMk π
   have : IsOpenImmersion (B.inclusion.map jb) := ‹IsOpenImmersion j›
   have : IsFinite (B.inclusion.map πb) := ‹IsFinite π›
-  have : IsAffine Tb.obj := isAffine_of_isAffineHom π
+  have : AlgebraicGeometry.IsAffine Tb.obj := isAffine_of_isAffineHom π
   have hhb : h = jb ≫ πb := ObjectProperty.hom_ext _ hfac
   subst hhb
-  let W := SmallEtale.ofEtaleHom B jb
+  let W := ofEtaleHom B jb
   have : IsOpenImmersion (B.inclusion.map W.obj.hom) := ‹IsOpenImmersion j›
-  have := smallEtalePostcompose_isContinuous B Tb.obj Tb.property W
+  have := AlgebraicGeometry.smallEtalePostcompose_isContinuous B Tb.obj Tb.property W
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B πb
-  have := abelianExtensionByZero_additive B Tb.obj Tb.property W
+  have := AlgebraicGeometry.abelianExtensionByZero_additive B Tb.obj Tb.property W
   -- Stacks 0F52 for sheaves of `Λ`-modules
   let Φ : fShriekMod.{u, u, u + 1} B Λ (jb ≫ πb) ≅
-      moduleExtensionByZero.{u, u + 1} B Tb.obj Tb.property W Λ ⋙
+      AlgebraicGeometry.moduleExtensionByZero.{u, u + 1} B Tb.obj Tb.property W Λ ⋙
         B.smallPushforward πb (ModuleCat.{u + 1} Λ) :=
     Stacks.ModuleCatLift.moduleLiftNatIso.{u + 1} Λ _ _ _ _
         (fShriekFunctorIsoCompactification B πb W) ≪≫
       eqToIso (Stacks.ModuleCatLift.moduleLift_comp.{u + 1} Λ _ _ _ _ _) ≪≫
       Functor.isoWhiskerRight (Stacks.ModuleCatLift.leftAdjointIsoModuleLift.{u + 1} Λ
-          (smallEtalePostcompose B Tb.obj Tb.property W) _ _
-          (moduleExtensionByZeroAdjunction B Tb.obj Tb.property W Λ)
-          (abelianExtensionByZeroAdjunction B Tb.obj Tb.property W)).symm _ ≪≫
+          (AlgebraicGeometry.smallEtalePostcompose B Tb.obj Tb.property W) _ _
+          (AlgebraicGeometry.moduleExtensionByZeroAdjunction B Tb.obj Tb.property W Λ)
+          (AlgebraicGeometry.abelianExtensionByZeroAdjunction B Tb.obj Tb.property W)).symm _ ≪≫
       Functor.isoWhiskerLeft _
         (Stacks.ModuleCatLift.sheafPushforwardContinuousIsoModuleLift.{u + 1} Λ
           (AlgebraicGeometry.smallEtaleBaseChange B πb) _ _).symm
   have hU : CompactSpace W.obj.left.obj := inferInstanceAs (CompactSpace U.obj)
   have hU' : QuasiSeparatedSpace W.obj.left.obj := inferInstanceAs (QuasiSeparatedSpace U.obj)
-  refine isConstructibleModuleSheaf_congr B Λ V (Φ.app _).symm ?_
-  exact isConstructibleModuleSheaf_smallPushforward_of_isFinite B πb Λ hπfp _
-    (isConstructibleModuleSheaf_moduleShriekConstant.{u, u + 1} B Tb Λ W)
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ V (Φ.app _).symm ?_
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_smallPushforward_of_isFinite B πb Λ hπfp _
+    (AlgebraicGeometry.isConstructibleModuleSheaf_moduleShriekConstant.{u, u + 1} B Tb Λ W)
 
 /-- The generators `j_{U!}Λ` of Stacks 095N, at an affine étale object `U`, have constructible
 image under `f_!` when the target of `f` is affine: `f_! j_{U!}Λ = (f ∘ j_U)_! Λ` by Stacks 0F6T,
 and `f ∘ j_U` is a morphism between affine schemes. -/
 private theorem isConstructibleModuleSheaf_fShriekMod_moduleShriekConstant {X Y : B.Scheme}
     (f : X ⟶ Y) [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFinitePresentation (B.inclusion.map f)] [IsAffine Y.obj]
-    (U : SmallEtale B X.obj X.property) (hU : SmallEtale.IsAffine B X.obj X.property U) :
-    IsConstructibleModuleSheaf B Y Λ ((fShriekMod.{u, u, u + 1} B Λ f).obj
-      (moduleShriekConstant.{u, u + 1, u + 1} B X Λ U)) := by
-  have : IsAffine U.obj.left.obj := hU
+    [LocallyOfFinitePresentation (B.inclusion.map f)] [AlgebraicGeometry.IsAffine Y.obj]
+    (U : AlgebraicGeometry.SmallEtale B X.obj X.property) (hU : AlgebraicGeometry.SmallEtale.IsAffine B X.obj X.property U) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ ((fShriekMod.{u, u, u + 1} B Λ f).obj
+      (AlgebraicGeometry.moduleShriekConstant.{u, u + 1, u + 1} B X Λ U)) := by
+  have : AlgebraicGeometry.IsAffine U.obj.left.obj := hU
   have : Etale (B.inclusion.map U.obj.hom) := U.property
   have : LocallyOfFinitePresentation (B.inclusion.map (U.obj.hom ≫ f)) := by
     rw [Functor.map_comp]; infer_instance
   have : LocallyQuasiFinite (B.inclusion.map (U.obj.hom ≫ f)) := by
     rw [Functor.map_comp]; infer_instance
-  let := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B U.obj.left Λ
-  let c := (constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+  let := hasSheafify_moduleCat.{u, u + 1, u + 1} B U.obj.left Λ
+  let c := (constantSheaf (topology B U.obj.left.obj U.obj.left.property)
     (ModuleCat.{u + 1} Λ)).obj (ModuleCat.of Λ (ULift.{u + 1} Λ))
   have e : (fShriekMod.{u, u, u + 1} B Λ f).obj
-      ((moduleExtensionByZero.{u, u + 1} B X.obj X.property U Λ).obj c) ≅
+      ((AlgebraicGeometry.moduleExtensionByZero.{u, u + 1} B X.obj X.property U Λ).obj c) ≅
       (fShriekMod.{u, u, u + 1} B Λ (U.obj.hom ≫ f)).obj c :=
     (fShriekMod.{u, u, u + 1} B Λ f).mapIso
         ((moduleExtensionByZeroIsoFShriekMod B Λ X U).app c) ≪≫
       ((fShriekModCompIso.{u, u, u + 1} B Λ U.obj.hom f).app c).symm
-  exact isConstructibleModuleSheaf_congr B Λ Y e.symm
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ Y e.symm
     (isConstructibleModuleSheaf_fShriekMod_constant_of_isAffine B Λ (U.obj.hom ≫ f))
 
 /-- **The case of an affine base.** Let `f : X ⟶ Y` be locally quasi-finite and of finite
@@ -227,10 +227,10 @@ presentation with `Y` affine, so that `X` is quasi-compact and quasi-separated. 
 the separated case applies, and constructible sheaves form a weak Serre class (Stacks 03RZ). -/
 private theorem isConstructibleModuleSheaf_fShriekMod_of_isAffine {X Y : B.Scheme} (f : X ⟶ Y)
     [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)]
-    [QuasiCompact (B.inclusion.map f)] [QuasiSeparated (B.inclusion.map f)] [IsAffine Y.obj]
-    (G : ModuleSheaf.{u, u, u + 1} B X Λ) (hG : IsConstructibleModuleSheaf B X Λ G) :
-    IsConstructibleModuleSheaf B Y Λ ((fShriekMod.{u, u, u + 1} B Λ f).obj G) := by
-  have : IsAffine (B.inclusion.obj Y) := ‹IsAffine Y.obj›
+    [QuasiCompact (B.inclusion.map f)] [QuasiSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsAffine Y.obj]
+    (G : ModuleSheaf.{u, u, u + 1} B X Λ) (hG : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ G) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ ((fShriekMod.{u, u, u + 1} B Λ f).obj G) := by
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj Y) := ‹AlgebraicGeometry.IsAffine Y.obj›
   have : CompactSpace (B.inclusion.obj X) :=
     QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map f)
   have : QuasiSeparatedSpace (B.inclusion.obj X) :=
@@ -238,24 +238,24 @@ private theorem isConstructibleModuleSheaf_fShriekMod_of_isAffine {X Y : B.Schem
   have : CompactSpace X.obj := ‹CompactSpace (B.inclusion.obj X)›
   have : QuasiSeparatedSpace X.obj := ‹QuasiSeparatedSpace (B.inclusion.obj X)›
   let P : ObjectProperty (ModuleSheaf.{u, u, u + 1} B Y Λ) :=
-    fun F => IsConstructibleModuleSheaf B Y Λ F
-  have : P.IsWeakSerreClass :=
-    SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B Y Λ
+    fun F => AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ F
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
+    isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B Y Λ
   have := CategoryTheory.ObjectProperty.isClosedUnderFiniteProducts_of_isWeakSerreClass P
   have : HasFiniteBiproducts (ModuleSheaf.{u, u, u + 1} B Y Λ) :=
     HasFiniteBiproducts.of_hasFiniteCoproducts
   let := isLeftAdjoint_of_forgetModuleSheafIso B Λ f (fShriekMod.{u, u, u + 1} B Λ f)
     (fShriekModForgetIso.{u, u, u + 1} B Λ f)
   obtain ⟨n, m, U, V, hU, hV, φ, ⟨e⟩⟩ :=
-    (isConstructibleModuleSheaf_iff_hasFiniteAffineShriekPresentation B X Λ G).1 hG
+    (AlgebraicGeometry.isConstructibleModuleSheaf_iff_hasFiniteAffineShriekPresentation B X Λ G).1 hG
   let eG : cokernel φ ≅ G :=
-    (sheafToPresheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)).preimageIso
+    (sheafToPresheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ)).preimageIso
       (e ≪≫ Functor.isoWhiskerLeft G.obj (ModuleCat.uliftFunctorSelfIso.{u + 1, u + 1} Λ) ≪≫
         G.obj.rightUnitor)
   let F := fShriekMod.{u, u, u + 1} B Λ f
-  have hcop : ∀ {n : ℕ} (W : Fin n → SmallEtale B X.obj X.property),
-      (∀ i, SmallEtale.IsAffine B X.obj X.property (W i)) →
-      P (F.obj (∐ fun i => moduleShriekConstant.{u, u + 1, u + 1} B X Λ (W i))) := fun W hW =>
+  have hcop : ∀ {n : ℕ} (W : Fin n → AlgebraicGeometry.SmallEtale B X.obj X.property),
+      (∀ i, AlgebraicGeometry.SmallEtale.IsAffine B X.obj X.property (W i)) →
+      P (F.obj (∐ fun i => AlgebraicGeometry.moduleShriekConstant.{u, u + 1, u + 1} B X Λ (W i))) := fun W hW =>
     P.prop_of_iso (PreservesCoproduct.iso F _).symm <|
       P.prop_of_iso ((biproduct.isoProduct _).symm ≪≫ biproduct.isoCoproduct _) <|
         P.prop_product fun i =>
@@ -274,11 +274,11 @@ The question is local on `Y` (Stacks 095F), and `f_!` commutes with restriction 
 public theorem isConstructibleModuleSheaf_fShriekMod {X Y : B.Scheme} (f : X ⟶ Y)
     [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)]
     [QuasiCompact (B.inclusion.map f)] [QuasiSeparated (B.inclusion.map f)]
-    (G : ModuleSheaf.{u, u, u + 1} B X Λ) (hG : IsConstructibleModuleSheaf B X Λ G) :
-    IsConstructibleModuleSheaf B Y Λ ((fShriekMod.{u, u, u + 1} B Λ f).obj G) := by
-  obtain ⟨I, W, j, hj, hWaff, hcover⟩ := exists_affine_openCover_of_bigEtaleSite B Y
-  refine isConstructibleModuleSheaf_of_openCover B Λ Y _ W j hj hcover fun k => ?_
-  have : IsAffine (W k).obj := hWaff k
+    (G : ModuleSheaf.{u, u, u + 1} B X Λ) (hG : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ G) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ ((fShriekMod.{u, u, u + 1} B Λ f).obj G) := by
+  obtain ⟨I, W, j, hj, hWaff, hcover⟩ := AlgebraicGeometry.exists_affine_openCover_of_bigEtaleSite B Y
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_openCover B Λ Y _ W j hj hcover fun k => ?_
+  have : AlgebraicGeometry.IsAffine (W k).obj := hWaff k
   have : IsOpenImmersion (B.inclusion.map (j k)) := hj k
   let sq := IsPullback.of_hasPullback f (j k)
   have : LocallyQuasiFinite (B.inclusion.map (pullback.snd f (j k))) :=
@@ -292,9 +292,9 @@ public theorem isConstructibleModuleSheaf_fShriekMod {X Y : B.Scheme} (f : X ⟶
   let A := ModuleCat.{u + 1} Λ
   let pullIso : ∀ {S T : B.Scheme} (q : T ⟶ S),
       (AlgebraicGeometry.smallEtaleBaseChange B q).sheafPullback A
-          (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property) ≅
-        Stacks.ModuleCatLift.moduleLift.{u + 1} Λ (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property) (abPullback.{u, u + 1} B q) := fun q =>
+          (topology B S.obj S.property) (topology B T.obj T.property) ≅
+        Stacks.ModuleCatLift.moduleLift.{u + 1} Λ (topology B S.obj S.property)
+          (topology B T.obj T.property) (abPullback.{u, u + 1} B q) := fun q =>
     have := additive_abPullback.{u, u + 1} B q
     Stacks.ModuleCatLift.leftAdjointIsoModuleLift.{u + 1} Λ
       (AlgebraicGeometry.smallEtaleBaseChange B q) _ _
@@ -303,11 +303,11 @@ public theorem isConstructibleModuleSheaf_fShriekMod {X Y : B.Scheme} (f : X ⟶
   -- Stacks 0F5J for sheaves of `Λ`-modules
   let bcF : fShriekMod.{u, u, u + 1} B Λ f ⋙
         (AlgebraicGeometry.smallEtaleBaseChange B (j k)).sheafPullback A
-          (SmallEtale.topology B Y.obj Y.property)
-          (SmallEtale.topology B (W k).obj (W k).property) ≅
+          (topology B Y.obj Y.property)
+          (topology B (W k).obj (W k).property) ≅
       (AlgebraicGeometry.smallEtaleBaseChange B (pullback.fst f (j k))).sheafPullback A
-          (SmallEtale.topology B X.obj X.property)
-          (SmallEtale.topology B (pullback f (j k)).obj (pullback f (j k)).property) ⋙
+          (topology B X.obj X.property)
+          (topology B (Limits.pullback f (j k)).obj (Limits.pullback f (j k)).property) ⋙
         fShriekMod.{u, u, u + 1} B Λ (pullback.snd f (j k)) :=
     Functor.isoWhiskerLeft _ (pullIso (j k)) ≪≫
       eqToIso (Stacks.ModuleCatLift.moduleLift_comp.{u + 1} Λ _ _ _
@@ -319,9 +319,9 @@ public theorem isConstructibleModuleSheaf_fShriekMod {X Y : B.Scheme} (f : X ⟶
         (abPullback.{u, u + 1} B (pullback.fst f (j k)))
         (fShriekFunctor.{u, u + 1} B (pullback.snd f (j k)))) ≪≫
       Functor.isoWhiskerRight (pullIso (pullback.fst f (j k))).symm _
-  exact isConstructibleModuleSheaf_congr B Λ (W k) (bcF.app G).symm
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ (W k) (bcF.app G).symm
     (isConstructibleModuleSheaf_fShriekMod_of_isAffine B Λ (pullback.snd f (j k)) _
-      (isConstructibleModuleSheaf_pullback B Λ (pullback.fst f (j k)) G hG))
+      (AlgebraicGeometry.isConstructibleModuleSheaf_pullback B Λ (pullback.fst f (j k)) G hG))
 
 end Sheaves
 
@@ -344,7 +344,7 @@ public theorem isConstructible_moduleFShriekDerivedFunctor_general
     (K : DerivedCategory (ModuleSheaf.{u, u, u + 1} B X Λ)) (hK : IsConstructible B X Λ K) :
     IsConstructible B Y Λ ((moduleFShriekDerivedFunctor B Λ f (fShriekMod.{u, u, u + 1} B Λ f)
       (fShriekModForgetIso.{u, u, u + 1} B Λ f)).obj K) :=
-  fun i => isConstructibleModuleSheaf_congr B Λ Y
+  fun i => AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ Y
     ((moduleFShriekDerivedCompHomologyFunctorIsoUniv B Λ f (fShriekMod.{u, u, u + 1} B Λ f)
       (fShriekModForgetIso.{u, u, u + 1} B Λ f) i).app K).symm
     (isConstructibleModuleSheaf_fShriekMod B Λ f _ (hK i))

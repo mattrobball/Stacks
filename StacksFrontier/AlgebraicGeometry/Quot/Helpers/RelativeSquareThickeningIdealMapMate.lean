@@ -36,7 +36,8 @@ Stacks 08WA). This module is a helper and carries no `@[stacks]` attribute.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -45,8 +46,9 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The mate identity of a map of pulled-back modules, transported along equal data.** Let
 `t₁ : T ⟶ T₁`, `t₂ : T ⟶ T₂`, `γ : T₂ ⟶ T₁` with `t₂ ≫ γ = t₁`, `κ : N₁ ⟶ γ_*N₂` and
@@ -110,14 +112,14 @@ theorem homEquiv_spaceModuleAdj_eq_comp_map_unit_comp_of_heq
 
 section Spelling
 
-variable {U U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (h : U ⟶ U')
+variable {U U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (h : U ⟶ U')
   (hiso : IsIso (Subfunctor.toRange ((schemeSpaceFunctor B S hS).map h).hom))
   (hfo : IsFirstOrderThickening B S hS ((schemeSpaceFunctor B S hS).obj U')
     (Subfunctor.range ((schemeSpaceFunctor B S hS).map h).hom))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- The pulled-back ideal `t^*𝒥` of a first order thickening `t : U ⟶ U'`, in the spelling of
 `AlgebraicGeometry.schemeSpaceFunctor` (the source of
 `AlgebraicGeometry.Space.thickeningIdealMap`), is the one in the spelling of the represented
@@ -136,9 +138,9 @@ end Spelling
 
 section IdealMapMate
 
-variable {U U'₁ U'₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)]
+variable {U U'₁ U'₂ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)]
   (h₁ : U ⟶ U'₁) (h₂ : U ⟶ U'₂) (g : U'₂ ⟶ U'₁) (hg : h₂ ≫ g = h₁)
   (hiso₁ : IsIso (Subfunctor.toRange ((schemeSpaceFunctor B S hS).map h₁).hom))
   (hfo₁ : IsFirstOrderThickening B S hS ((schemeSpaceFunctor B S hS).obj U'₁)
@@ -149,9 +151,9 @@ variable {U U'₁ U'₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B
   (hh₁ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₁))
   (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₂))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)] in
 /-- `κ_g : 𝒥₁ ⟶ g_*𝒥₂` (`AlgebraicGeometry.Space.thickeningIdealPushforwardMap`), with `g_*` in
 the spelling of the represented spaces and in that of `AlgebraicGeometry.schemeSpaceFunctor`. -/
 theorem thickeningIdealPushforwardMap_heq_schemeSpaceFunctor :
@@ -259,9 +261,9 @@ variable {D : CoherentSituation B S hS}
   (g : T'₂ ⟶ T'₁) (hg : h₂ ≫ g = h₁)
   (hh₁ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₁.left))
   (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₂.left))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 /-- **`λ_g` is the mate of `κ_g` on the bottom of the cube of the relative squares.** For
 morphisms `h₁ : T ⟶ T'₁`, `h₂ : T ⟶ T'₂`, `g : T'₂ ⟶ T'₁` of affine first order thickenings with
@@ -327,3 +329,4 @@ theorem relativeSquare_homEquiv_thickeningIdealMap
 end CoherentSituation
 
 end AlgebraicGeometry.Space
+end Stacks

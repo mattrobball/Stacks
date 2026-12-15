@@ -41,10 +41,11 @@ one made by `obstructionExtension`.
 * [Stacks Project, Tag 08MD](https://stacks.math.columbia.edu/tag/08MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -289,3 +290,4 @@ theorem obstructionClass_eq_zero_iff
 end Deformation.ToposThickening
 
 end
+end Stacks

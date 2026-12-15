@@ -46,6 +46,7 @@ itself a tag of the source.
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -53,21 +54,22 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of a finitely generated algebra is locally of finite type over the spectrum of
 its base. -/
 theorem locallyOfFiniteType_specMap_algebraMap (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B] [Algebra.FiniteType A B] :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr ‹Algebra.FiniteType A B›
 
 /-- The standard hypersurface model of Step D of Stacks Tag 0559 is a finitely generated
 algebra, hence its spectrum is locally of finite type over the base. -/
 theorem locallyOfFiniteType_specMap_mvPolynomialQuotient (A : Type u) [CommRing A] (n : ℕ)
     (I : Ideal (MvPolynomial (Fin n) A)) :
-    LocallyOfFiniteType
-      (Spec.map (CommRingCat.ofHom (algebraMap A (MvPolynomial (Fin n) A ⧸ I)))) :=
+    AlgebraicGeometry.LocallyOfFiniteType
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (MvPolynomial (Fin n) A ⧸ I)))) :=
   locallyOfFiniteType_specMap_algebraMap _ _
 
 /-- **Stacks Project, Tag 0552 over a field base**, in the form Step D of Tag 0559 uses it. Let
@@ -81,16 +83,16 @@ The hypothesis of
 `X` lies over the generic point of the base is absent: the spectrum of a field is a single
 point. -/
 theorem exists_nonempty_open_iso_spec_of_isFractionRing_of_field (K : Type u) [Field K]
-    {S : CommRingCat.{u}} [IsDomain S] (f : CommRingCat.of K ⟶ S) {X : Scheme.{u}} [IsIntegral X]
-    (sX : X ⟶ Spec (CommRingCat.of K)) [LocallyOfFiniteType sX]
-    [LocallyOfFiniteType (Spec.map f)] [Algebra S (X.residueField (genericPoint X))]
+    {S : CommRingCat.{u}} [IsDomain S] (f : CommRingCat.of K ⟶ S) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    (sX : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.LocallyOfFiniteType sX]
+    [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map f)] [Algebra S (X.residueField (genericPoint X))]
     (hfrac : IsFractionRing S (X.residueField (genericPoint X)))
     (hcompat : f ≫ CommRingCat.ofHom (algebraMap S (X.residueField (genericPoint X))) =
-      (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) :
-    ∃ (U : X.Opens) (V : (Spec S).Opens), (U : Set X).Nonempty ∧
-      (V : Set (Spec S)).Nonempty ∧
-      ∃ e' : U.toScheme ≅ V.toScheme, e'.hom ≫ V.ι ≫ Spec.map f = U.ι ≫ sX := by
-  have hpt : Subsingleton (Spec (CommRingCat.of K)) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) :
+    ∃ (U : X.Opens) (V : (AlgebraicGeometry.Spec S).Opens), (U : Set X).Nonempty ∧
+      (V : Set (AlgebraicGeometry.Spec S)).Nonempty ∧
+      ∃ e' : U.toScheme ≅ V.toScheme, e'.hom ≫ V.ι ≫ AlgebraicGeometry.Spec.map f = U.ι ≫ sX := by
+  have hpt : Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of K)) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum K))
   exact exists_nonempty_open_iso_spec_of_isFractionRing f f.hom.injective sX
     (Subsingleton.elim _ _) hfrac hcompat
@@ -98,3 +100,4 @@ theorem exists_nonempty_open_iso_spec_of_isFractionRing_of_field (K : Type u) [F
 end AlgebraicGeometry
 
 end
+end Stacks

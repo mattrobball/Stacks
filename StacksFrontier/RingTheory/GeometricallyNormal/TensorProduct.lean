@@ -54,7 +54,8 @@ in independent universes.
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -93,7 +94,7 @@ theorem Algebra.TensorProduct.range_map_eq_inf_of_injective {k A B C D : Type*} 
       (Algebra.TensorProduct.map f (AlgHom.id k D)).range ⊓
       (Algebra.TensorProduct.map (AlgHom.id k B) g).range :=
   Subalgebra.toSubmodule_injective <|
-    _root_.TensorProduct.range_map_eq_inf_of_injective f.toLinearMap g.toLinearMap hf
+    Stacks.TensorProduct.range_map_eq_inf_of_injective f.toLinearMap g.toLinearMap hf
 
 /-- When `f` is injective, an element in the images of both `id ⊗ g` and `f ⊗ id` lies in the image
 of `f ⊗ g`. -/
@@ -118,6 +119,7 @@ theorem Algebra.EssFiniteType.small_of_field (k : Type u) (K : Type v) [Field k]
     (Algebra.EssFiniteType.submonoid k K))
 
 namespace Algebra.IsGeometricallyNormal
+open scoped _root_.Algebra
 
 variable {k : Type u} {A : Type v} [Field k] [CommRing A] [Algebra k A]
 
@@ -141,6 +143,7 @@ theorem isNormalRing_tensorProduct_of_field [Algebra.IsGeometricallyNormal k A] 
 end Algebra.IsGeometricallyNormal
 
 namespace Algebra.IsGeometricallyNormal.TensorProductOfNormal
+open scoped _root_.Algebra
 
 /-- The base change of a normal ring to a geometrically reduced field extension is normal: over a
 finitely generated subextension `F/k`, separable by Lemma 030W, `F` is the fraction field of a
@@ -482,3 +485,4 @@ theorem Algebra.IsGeometricallyNormal.isNormalRing_tensorProduct_of_isNormalRing
     (Algebra.TensorProduct.comm k (Localization.AtPrime p) (Localization.AtPrime q)).toRingEquiv
     (isNormalRing_tensorProduct_of_isDomain
       (hB.isLocalization q.primeCompl (Localization.AtPrime q)))
+end Stacks

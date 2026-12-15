@@ -63,18 +63,20 @@ is added, as `CategoryTheory.SpectralSequence.AbutsTo.map` asks.
 * [Stacks Project, Tag 01F2](https://stacks.math.columbia.edu/tag/01F2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u v' u' v'' u''
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {C : Type u'} [Category.{v'} C] [Abelian C]
   (ι : A ⥤ C) [ι.Full] [ι.Faithful] [ι.Additive] [ι.PreservesHomology]
-  [ι.essImage.IsWeakSerreClass]
+  [(ObjectProperty.IsWeakSerreClass ι.essImage)]
 
 variable {r₀ : ℤ}
 
@@ -147,38 +149,38 @@ lemma descend_page_d_eq_zero_iff (r : ℤ) (hr : r₀ ≤ r) (pq pq' : κ) :
   simpa using (descendPageXIso ι E hE r hr pq).inv ≫= h =≫ (descendPageXIso ι E hE r hr pq').hom
 
 /-- The descent has an infinity page wherever `E` has one. -/
-theorem hasPageInfinityAt_descend (pq : κ) [E.HasPageInfinityAt pq] :
-    (descend ι E hE).HasPageInfinityAt pq := by
+theorem hasPageInfinityAt_descend (pq : κ) [(HasPageInfinityAt E pq)] :
+    (HasPageInfinityAt (descend ι E hE) pq) := by
   constructor
-  · obtain ⟨r, hr⟩ := E.nonempty_hasEdgeMonoSet pq
+  · obtain ⟨r, hr⟩ := (nonempty_hasEdgeMonoSet E pq)
     refine ⟨r, hr.1, fun r' hrr' => ?_⟩
     have := hr.2 r' hrr'
-    exact ⟨E.le₀_of_hasEdgeMonoAt pq r', fun pq' =>
+    exact ⟨(le₀_of_hasEdgeMonoAt E pq r'), fun pq' =>
       (descend_page_d_eq_zero_iff ι E hE r' _ pq' pq).2
-        (E.d_eq_zero_of_hasEdgeMonoAt pq' pq r')⟩
-  · obtain ⟨r, hr⟩ := E.nonempty_hasEdgeEpiSet pq
+        ((d_eq_zero_of_hasEdgeMonoAt E pq' pq r'))⟩
+  · obtain ⟨r, hr⟩ := (nonempty_hasEdgeEpiSet E pq)
     refine ⟨r, hr.1, fun r' hrr' => ?_⟩
     have := hr.2 r' hrr'
-    exact ⟨E.le₀_of_hasEdgeEpiAt pq r', fun pq' =>
+    exact ⟨(le₀_of_hasEdgeEpiAt E pq r'), fun pq' =>
       (descend_page_d_eq_zero_iff ι E hE r' _ pq pq').2
-        (E.d_eq_zero_of_hasEdgeEpiAt pq pq' r')⟩
+        ((d_eq_zero_of_hasEdgeEpiAt E pq pq' r'))⟩
 
 /-- `ι` of the infinity page of the descent is the infinity page of `E`. -/
-def descendPageInfinityIso (pq : κ) [E.HasPageInfinityAt pq] :
+def descendPageInfinityIso (pq : κ) [(HasPageInfinityAt E pq)] :
     haveI := hasPageInfinityAt_descend ι E hE pq
-    ι.obj ((descend ι E hE).pageInfinity pq) ≅ E.pageInfinity pq := by
+    ι.obj ((pageInfinity (descend ι E hE) pq)) ≅ (pageInfinity E pq) := by
   haveI := hasPageInfinityAt_descend ι E hE pq
-  let r := max (E.rMin pq) ((descend ι E hE).rMin pq)
-  have : E.HasEdgeMonoAtFrom pq r :=
-    E.hasEdgeMonoAtFrom_of_GE pq (E.rMin pq) r (le_max_left _ _)
-  have : E.HasEdgeEpiAtFrom pq r :=
-    E.hasEdgeEpiAtFrom_of_GE pq (E.rMin pq) r (le_max_left _ _)
-  have : (descend ι E hE).HasEdgeMonoAtFrom pq r :=
-    (descend ι E hE).hasEdgeMonoAtFrom_of_GE pq ((descend ι E hE).rMin pq) r (le_max_right _ _)
-  have : (descend ι E hE).HasEdgeEpiAtFrom pq r :=
-    (descend ι E hE).hasEdgeEpiAtFrom_of_GE pq ((descend ι E hE).rMin pq) r (le_max_right _ _)
-  exact ι.mapIso ((descend ι E hE).pageInfinityIso pq r) ≪≫
-    descendPageXIso ι E hE r _ pq ≪≫ (E.pageInfinityIso pq r).symm
+  let r := max ((rMin E pq)) ((rMin (descend ι E hE) pq))
+  have : (HasEdgeMonoAtFrom E pq r) :=
+    (hasEdgeMonoAtFrom_of_GE E pq ((rMin E pq)) r (le_max_left _ _))
+  have : (HasEdgeEpiAtFrom E pq r) :=
+    (hasEdgeEpiAtFrom_of_GE E pq ((rMin E pq)) r (le_max_left _ _))
+  have : (HasEdgeMonoAtFrom (descend ι E hE) pq r) :=
+    (hasEdgeMonoAtFrom_of_GE (descend ι E hE) pq ((rMin (descend ι E hE) pq)) r (le_max_right _ _))
+  have : (HasEdgeEpiAtFrom (descend ι E hE) pq r) :=
+    (hasEdgeEpiAtFrom_of_GE (descend ι E hE) pq ((rMin (descend ι E hE) pq)) r (le_max_right _ _))
+  exact ι.mapIso ((pageInfinityIso (descend ι E hE) pq r)) ≪≫
+    descendPageXIso ι E hE r _ pq ≪≫ ((pageInfinityIso E pq r)).symm
 
 end Descend
 
@@ -192,8 +194,8 @@ omit [Abelian A] [ι.Full] [ι.Faithful] [ι.Additive] [ι.PreservesHomology] in
 include hE in
 /-- The infinity page lies in the essential image once the first page does:
 `CategoryTheory.SpectralSequence.prop_pageInfinity_of_prop_page`. -/
-theorem essImage_pageInfinity (pq : ℤ × ℤ) [E.HasPageInfinityAt pq] :
-    ι.essImage (E.pageInfinity pq) :=
+theorem essImage_pageInfinity (pq : ℤ × ℤ) [(HasPageInfinityAt E pq)] :
+    ι.essImage ((pageInfinity E pq)) :=
   prop_pageInfinity_of_prop_page E ι.essImage le_rfl hE pq
 
 omit [Abelian A] [ι.Full] [ι.Faithful] [ι.Additive] [ι.PreservesHomology] in
@@ -201,10 +203,10 @@ include hE in
 /-- **The terms of a finite filtration whose graded pieces are the terms of the infinity page lie
 in the weak Serre subcategory**, by descending induction from the bottom, the filtration being
 finite and each step an extension. -/
-theorem essImage_filtration (hinf : ∀ p q : ℤ, E.HasPageInfinityAt (p, q))
+theorem essImage_filtration (hinf : ∀ p q : ℤ, (HasPageInfinityAt E (p, q)))
     (F : ∀ n : ℤ, ℤ → Subobject (H n)) (hF : ∀ n : ℤ, Antitone (F n))
     (hbounds : ∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥)
-    (hgr : ∀ p q : ℤ, Nonempty (E.pageInfinity (p, q) ≅
+    (hgr : ∀ p q : ℤ, Nonempty ((pageInfinity E (p, q)) ≅
       cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
         (hF (p + q) (Int.le_add_one le_rfl)))))
     (n p : ℤ) : ι.essImage (F n p : C) := by
@@ -257,7 +259,7 @@ def descendSubobjectIso {X : A} {Y : C} (eX : ι.obj X ≅ Y) (T : Subobject Y)
     ι.mono_of_mono_map (by rw [Functor.map_preimage]; infer_instance)
   ι.mapIso (Subobject.underlyingIso _) ≪≫ hT.getIso
 
-omit [Abelian A] [Abelian C] [ι.Additive] [ι.PreservesHomology] [ι.essImage.IsWeakSerreClass] in
+omit [Abelian A] [Abelian C] [ι.Additive] [ι.PreservesHomology] [(ObjectProperty.IsWeakSerreClass ι.essImage)] in
 /-- The identification `CategoryTheory.SpectralSequence.descendSubobjectIso` commutes with the
 inclusions into `ι X` and `Y`. -/
 lemma descendSubobjectIso_hom_arrow {X : A} {Y : C} (eX : ι.obj X ≅ Y) (T : Subobject Y)
@@ -271,7 +273,7 @@ lemma descendSubobjectIso_hom_arrow {X : A} {Y : C} (eX : ι.obj X ≅ Y) (T : S
   rw [← Subobject.underlyingIso_hom_comp_eq_mk, Functor.map_comp, Functor.map_preimage]
   simp
 
-omit [Abelian A] [Abelian C] [ι.Additive] [ι.PreservesHomology] [ι.essImage.IsWeakSerreClass] in
+omit [Abelian A] [Abelian C] [ι.Additive] [ι.PreservesHomology] [(ObjectProperty.IsWeakSerreClass ι.essImage)] in
 /-- Pulling back subobjects is monotone. -/
 lemma descendSubobject_mono {X : A} {Y : C} (eX : ι.obj X ≅ Y) {T₁ T₂ : Subobject Y}
     (h : T₁ ≤ T₂) (hT₁ : ι.essImage (T₁ : C)) (hT₂ : ι.essImage (T₂ : C)) :
@@ -353,17 +355,17 @@ end AbutsTo
 
 section WeakSerre
 
-variable {C : Type u'} [Category.{v'} C] [Abelian C] (P : ObjectProperty C) [P.IsWeakSerreClass]
+variable {C : Type u'} [Category.{v'} C] [Abelian C] (P : ObjectProperty C) [(ObjectProperty.IsWeakSerreClass P)]
   {D : Type u''} [Category.{v''} D] [Abelian D]
 
-omit [Abelian C] [P.IsWeakSerreClass] in
+omit [Abelian C] [(ObjectProperty.IsWeakSerreClass P)] in
 /-- The essential image of the inclusion of a strictly full subcategory is the subcategory. -/
 theorem essImage_ι_eq [P.IsClosedUnderIsomorphisms] : P.ι.essImage = P := by
   ext Y
   exact ⟨fun ⟨X, ⟨e⟩⟩ => P.prop_of_iso e X.property, fun h => ⟨⟨Y, h⟩, ⟨Iso.refl _⟩⟩⟩
 
 /-- The essential image of the inclusion of a weak Serre subcategory is a weak Serre class. -/
-instance isWeakSerreClass_essImage_ι : P.ι.essImage.IsWeakSerreClass := by
+instance isWeakSerreClass_essImage_ι : (ObjectProperty.IsWeakSerreClass P.ι.essImage) := by
   rw [essImage_ι_eq]
   infer_instance
 
@@ -396,7 +398,7 @@ theorem exists_map_abutsTo_of_isWeakSerreClass (G : P.FullSubcategory ⥤ D) [G.
   have hH : ∀ n, P (H n) := by
     rw [← essImage_ι_eq P]
     exact essImage_of_abutsTo P.ι hE' habuts
-  refine ⟨hpage, hH, (descend P.ι E hE').map G, fun r hr pq =>
+  refine ⟨hpage, hH, (map (E := (descend P.ι E hE')) G), fun r hr pq =>
     ⟨G.mapIso (P.fullyFaithfulι.preimageIso (descendPageXIso P.ι E hE' r hr pq))⟩,
     (abutsTo_descend P.ι hE' habuts (H' := fun n => ⟨H n, hH n⟩)
       fun n => Iso.refl _).map G⟩
@@ -424,3 +426,4 @@ end WeakSerre
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

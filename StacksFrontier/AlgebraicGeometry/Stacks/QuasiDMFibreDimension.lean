@@ -50,15 +50,17 @@ cutting out the scheme theoretic image `𝒵` of `f` — together with `f` quasi
 * [Stacks Project, Tag 0DS5](https://stacks.math.columbia.edu/tag/0DS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : 𝒯 ⟶ 𝒳` be a quasi-DM 1-morphism of algebraic stacks over `S`, locally of finite type,
 and let `p` be a field-valued point of `𝒳` with field spectrum `Spec k`. Then the fibre
@@ -118,3 +120,4 @@ theorem zero_le_relativeStackDimensionAt_and_closedSubstackDimension_le_dimensio
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

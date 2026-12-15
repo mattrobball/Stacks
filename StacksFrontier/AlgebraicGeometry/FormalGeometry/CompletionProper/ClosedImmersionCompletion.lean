@@ -91,7 +91,7 @@ open scoped AlgebraicGeometry
 
 universe u v
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 attribute [local instance] Stacks.Algebraization.zeroHomOfSheafOfModules
 
 namespace Stacks.Algebraization
@@ -253,26 +253,26 @@ variable [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
 /-- The direct image of a coherent module along a closed immersion into a locally Noetherian
 scheme is coherent. This is the object half of [Stacks, Tag 087T], re-enabled as an instance so
 that the completion functor may be applied to `i_* G`. -/
-public instance isCoherent_pushforward_closedImmersion (G : Z.Modules) [G.IsCoherent] :
-    ((Scheme.Modules.pushforward i).obj G).IsCoherent :=
-  have _ : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
+public instance isCoherent_pushforward_closedImmersion (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G)) :=
+  have _ : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite i G
 
 /-- **The comparison map is an isomorphism.** -/
 public theorem isIso_pushforwardAdicQuotientMap (I : X.IdealSheafData) (n : ℕ) (G : Z.Modules)
-    [G.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent G)] :
     IsIso (C := X.Modules) (pushforwardAdicQuotientMap i I (n + 1) G) := by
-  have hGq : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
+  have hGq : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   set M := (Scheme.Modules.pushforward i).obj G
-  have hMcoh : M.IsCoherent := isCoherent_pushforward_closedImmersion i G
+  have hMcoh : (Root.SheafOfModules.IsCoherent M) := isCoherent_pushforward_closedImmersion i G
   have hMann : Stacks.AlgebraicGeometry.Tag087TCoherentImage.AnnihilatedByKer i M :=
     Stacks.AlgebraicGeometry.Tag087TCoherentImage.annihilatedByKer_pushforward i G
-  have hMq : M.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent M
+  have hMq : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   set N := idealPowerQuotient I (n + 1) M
   set piX := cokernel.π (C := X.Modules) (idealPowerMultiple I (n + 1) M).ι
   have hNprop : Stacks.Coherent.coherentAnnihilatedBy I (n + 1) N :=
     Stacks.Coherent.coherentAnnihilatedBy_idealPowerQuotient I n M hMcoh
-  have hNcoh : N.IsCoherent := hNprop.1
+  have hNcoh : (Root.SheafOfModules.IsCoherent N) := hNprop.1
   have hMann1 : idealPowerMultiple i.ker 1 M = ⊥ :=
     idealPowerMultiple_eq_bot_of_affine_sections_annihilated fun U a ha x =>
       hMann U a (by rwa [pow_one] at ha) x
@@ -330,7 +330,7 @@ public theorem completionProjection_eq {Y : Scheme.{u}} [IsLocallyNoetherian Y]
 public def pushforwardCoherentObj
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
-  haveI : G.obj.IsCoherent := G.property
+  haveI : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   ⟨(Scheme.Modules.pushforward i).obj G.obj,
     isCoherent_pushforward_closedImmersion i G.obj⟩
 
@@ -348,7 +348,7 @@ public def pushforwardCompletionComponentIso (I : X.IdealSheafData)
     ((completionFunctor X I).obj (pushforwardCoherentObj i G)).obj.obj (op n) ≅
       (((completionFunctor Z (I.comap i)).obj G).obj ⋙
         Scheme.Modules.pushforward i).obj (op n) :=
-  haveI : G.obj.IsCoherent := G.property
+  haveI : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   haveI hiso : IsIso (C := X.Modules) (pushforwardAdicQuotientMap i I (n + 1) G.obj) :=
     isIso_pushforwardAdicQuotientMap i I n G.obj
   eqToIso (completionFunctor_obj X I (pushforwardCoherentObj i G) n) ≪≫

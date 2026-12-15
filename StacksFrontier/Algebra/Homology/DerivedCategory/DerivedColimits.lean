@@ -178,7 +178,7 @@ section Sigma
 variable {C : Type*} [Category C] {D : Type*} [Category D]
 
 /-- `Limits.ι_comp_sigmaComparison` for a family of the form `(F ⋙ G).obj`. -/
-private lemma ι_comp_sigmaComparison' (F : ℕ ⥤ C) [HasCoproduct F.obj] (G : C ⥤ D)
+private lemma _root_.Stacks.CategoryTheory.ι_comp_sigmaComparison' (F : ℕ ⥤ C) [HasCoproduct F.obj] (G : C ⥤ D)
     [HasColimitsOfShape (Discrete ℕ) D] (n : ℕ) :
     Sigma.ι (F ⋙ G).obj n ≫ sigmaComparison G F.obj = G.map (Sigma.ι F.obj n) :=
   ι_comp_sigmaComparison G F.obj n
@@ -191,7 +191,7 @@ variable {C : Type*} [Category C] [Preadditive C] {D : Type*} [Category D] [Prea
 
 /-- `Stacks.CountableCoproducts.oneSubShift_comp_sigmaComparison` with the map of the image system
 written as `Stacks.CountableCoproducts.oneSubShift (F ⋙ G)`; it is the same morphism. -/
-private lemma oneSubShift_comp_sigmaComparison' (G : C ⥤ D) [G.Additive] (F : ℕ ⥤ C)
+private lemma _root_.Stacks.CategoryTheory.oneSubShift_comp_sigmaComparison' (G : C ⥤ D) [G.Additive] (F : ℕ ⥤ C)
     [HasCoproduct F.obj] [HasColimitsOfShape (Discrete ℕ) D] :
     Stacks.CountableCoproducts.oneSubShift (F ⋙ G) ≫ sigmaComparison G F.obj
       = sigmaComparison G F.obj ≫ G.map (Stacks.CountableCoproducts.oneSubShift F) :=
@@ -199,25 +199,25 @@ private lemma oneSubShift_comp_sigmaComparison' (G : C ⥤ D) [G.Additive] (F : 
 
 /-- `G (1 - f)` is conjugate, along the comparison isomorphism, to the map `1 - f` of the image
 system `n ↦ G (Kₙ)`. -/
-private lemma map_oneSubShift_eq (F : ℕ ⥤ C) [HasCoproduct F.obj] (G : C ⥤ D) [G.Additive]
+private lemma _root_.Stacks.CategoryTheory.map_oneSubShift_eq (F : ℕ ⥤ C) [HasCoproduct F.obj] (G : C ⥤ D) [G.Additive]
     [HasColimitsOfShape (Discrete ℕ) D] [PreservesColimitsOfShape (Discrete ℕ) G] :
     G.map (Stacks.CountableCoproducts.oneSubShift F) = inv (sigmaComparison G F.obj) ≫
       Stacks.CountableCoproducts.oneSubShift (F ⋙ G) ≫ sigmaComparison G F.obj := by
-  rw [oneSubShift_comp_sigmaComparison']
+  rw [Stacks.CategoryTheory.oneSubShift_comp_sigmaComparison']
   simp
 
 end OneSubShift
 
 /-- If `G` is additive and commutes with countable direct sums, then `G (1 - f)` is a
 monomorphism, by Lemma 093W applied to the image system `n ↦ G (Kₙ)`. -/
-private lemma mono_map_oneSubShift {C : Type*} [Category C] [Preadditive C] {D : Type*}
+private lemma _root_.Stacks.CategoryTheory.mono_map_oneSubShift {C : Type*} [Category C] [Preadditive C] {D : Type*}
     [Category D] [Abelian D] [HasColimitsOfShape ℕ D] [HasColimitsOfShape (Discrete ℕ) D]
     (hexact : PreservesFiniteLimits (colim : (ℕ ⥤ D) ⥤ D)) (F : ℕ ⥤ C) [HasCoproduct F.obj]
     (G : C ⥤ D) [G.Additive] [PreservesColimitsOfShape (Discrete ℕ) G] :
     Mono (G.map (Stacks.CountableCoproducts.oneSubShift F)) := by
   have : Mono (Stacks.CountableCoproducts.oneSubShift (F ⋙ G)) :=
     Stacks.CountableCoproducts.mono_oneSubShift hexact _
-  rw [map_oneSubShift_eq]
+  rw [Stacks.CategoryTheory.map_oneSubShift_eq]
   infer_instance
 
 end CategoryTheory
@@ -240,7 +240,7 @@ direct sums. If `K` is a derived colimit of the system with structure map `p : �
 `e : colim H (K n) ≅ H K` such that for every `n` the `n`-th coprojection of the colimit followed
 by `e` is `H` applied to the coprojection `K n ⟶ K` of the derived colimit. -/
 @[stacks 0CRK]
-public theorem exists_iso_colimit_of_isHomotopyColimit
+public theorem _root_.Stacks.CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit
     (F : ℕ ⥤ D) [HasCoproduct F.obj] (H : D ⥤ A) [H.IsHomological]
     [PreservesColimitsOfShape (Discrete ℕ) H]
     {K : D} (p : ∐ F.obj ⟶ K) (q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧)
@@ -272,7 +272,7 @@ public theorem exists_iso_colimit_of_isHomotopyColimit
   -- and `H p` is an epimorphism presenting `H K` as the cokernel of `1 - H f`.
   have hq : H.map q = 0 := by
     have : Mono (H.map ((Stacks.CountableCoproducts.oneSubShift F)⟦(1 : ℤ)⟧')) :=
-      mono_map_oneSubShift hexact F (shiftFunctor D (1 : ℤ) ⋙ H)
+      Stacks.CategoryTheory.mono_map_oneSubShift hexact F (shiftFunctor D (1 : ℤ) ⋙ H)
     refine hex₃.mono_g_iff.1 ?_
     change Mono (H.map (-((Stacks.CountableCoproducts.oneSubShift F)⟦(1 : ℤ)⟧')))
     rw [H.map_neg]
@@ -283,12 +283,12 @@ public theorem exists_iso_colimit_of_isHomotopyColimit
   -- The two presentations of `H K` and of `colim H (K n)` as cokernels of `1 - H f`, each
   -- factored through the other; the factorizations are inverse because both maps cancel.
   obtain ⟨α, hα⟩ := hSE.exact.desc' (sigmaComparison H F.obj ≫ H.map p) (by
-    rw [← Category.assoc, oneSubShift_comp_sigmaComparison', Category.assoc, ← H.map_comp, h₁₂,
+    rw [← Category.assoc, Stacks.CategoryTheory.oneSubShift_comp_sigmaComparison', Category.assoc, ← H.map_comp, h₁₂,
       H.map_zero, comp_zero])
   obtain ⟨β, hβ⟩ := hex.desc' (inv (sigmaComparison H F.obj) ≫ Stacks.CountableCoproducts.piMap (F ⋙
     H)) (by
     change H.map (Stacks.CountableCoproducts.oneSubShift F) ≫ inv (sigmaComparison H F.obj) ≫ _ = 0
-    rw [map_oneSubShift_eq]
+    rw [Stacks.CategoryTheory.map_oneSubShift_eq]
     simp [w])
   refine ⟨⟨α, β, ?_, ?_⟩, fun n ↦ ?_⟩
   · refine (cancel_epi (Stacks.CountableCoproducts.piMap (F ⋙ H))).1 ?_
@@ -298,7 +298,7 @@ public theorem exists_iso_colimit_of_isHomotopyColimit
     rw [Category.comp_id, ← Category.assoc, hβ, Category.assoc, hα]
     simp
   · rw [← Stacks.CountableCoproducts.ι_piMap, Category.assoc, hα, ← Category.assoc,
-    ι_comp_sigmaComparison',
+    Stacks.CategoryTheory.ι_comp_sigmaComparison',
       ← H.map_comp]
 
 end Homological
@@ -309,7 +309,7 @@ Mathlib's AB5 instance for `AddCommGrpCat.{v}` serves shapes in `Type v`
 (`AB5OfSize.{v, v} AddCommGrpCat.{v}`), and a category with exact filtered colimits of one size
 has them for every smaller size (`AB5OfSize_of_univLE`); here the shape `J` is in `Type 0`. -/
 @[sga "3 I 3.1.1" "special case", sga "6 II 3.1" "special case"]
-private lemma hasExactColimitsOfShape_addCommGrpCat (J : Type) [SmallCategory J] [IsFiltered J] :
+private lemma _root_.Stacks.CategoryTheory.Pretriangulated.hasExactColimitsOfShape_addCommGrpCat (J : Type) [SmallCategory J] [IsFiltered J] :
     HasExactColimitsOfShape J AddCommGrpCat.{v} :=
   (AB5OfSize_of_univLE.{0, 0, v, v} AddCommGrpCat.{v}).ofShape J
 
@@ -324,7 +324,7 @@ followed by `e` is composition with the coprojection `L n ⟶ L` of the derived 
 
 This is Lemma 0CRK for the homological functor `H = Hom(K, -)`. -/
 @[stacks 094A]
-public theorem exists_iso_colimit_preadditiveCoyoneda_of_isHomotopyColimit
+public theorem _root_.Stacks.CategoryTheory.Pretriangulated.exists_iso_colimit_preadditiveCoyoneda_of_isHomotopyColimit
     (F : ℕ ⥤ D) [HasCoproduct F.obj] (K : D)
     [PreservesColimitsOfShape (Discrete ℕ) (preadditiveCoyoneda.obj (Opposite.op K))]
     {L : D} (p : ∐ F.obj ⟶ L) (q : L ⟶ (∐ F.obj)⟦(1 : ℤ)⟧)
@@ -335,8 +335,8 @@ public theorem exists_iso_colimit_preadditiveCoyoneda_of_isHomotopyColimit
       colimit.ι (F ⋙ preadditiveCoyoneda.obj (Opposite.op K)) n ≫ e.hom =
         (preadditiveCoyoneda.obj (Opposite.op K)).map (Limits.Sigma.ι F.obj n ≫ p) :=
   have : HasExactColimitsOfShape ℕ AddCommGrpCat.{v} :=
-    hasExactColimitsOfShape_addCommGrpCat ℕ
-  exists_iso_colimit_of_isHomotopyColimit F (preadditiveCoyoneda.obj (Opposite.op K)) p q hL
+    Stacks.CategoryTheory.Pretriangulated.hasExactColimitsOfShape_addCommGrpCat ℕ
+  Stacks.CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F (preadditiveCoyoneda.obj (Opposite.op K)) p q hL
 
 end CategoryTheory.Pretriangulated
 
@@ -348,7 +348,7 @@ variable (A : Type u) [Category.{v} A] [Abelian A]
 
 /-- If colimits over `ℕ` exist in `A`, then countable direct sums exist: a countable coproduct is
 the sequential colimit of the finite subsums. -/
-private theorem hasCountableCoproducts_of_hasColimitsOfShape_nat [HasColimitsOfShape ℕ A] :
+private theorem _root_.Stacks.ExactCountableDirectSums.hasCountableCoproducts_of_hasColimitsOfShape_nat [HasColimitsOfShape ℕ A] :
     HasCountableCoproducts A := by
   refine ⟨fun J _ => ?_⟩
   have : HasColimitsOfShape (Finset (Discrete J)) A :=
@@ -358,10 +358,10 @@ private theorem hasCountableCoproducts_of_hasColimitsOfShape_nat [HasColimitsOfS
 
 /-- If colimits over `ℕ` exist and are exact in `A`, then countable direct sums exist and are
 exact, which is the hypothesis Lemma 0A5L consumes. -/
-private theorem hasExactCountableDirectSums_of_hasExactColimitsOfShape_nat
+private theorem _root_.Stacks.ExactCountableDirectSums.hasExactCountableDirectSums_of_hasExactColimitsOfShape_nat
     [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A] :
-    HasExactCountableDirectSums A := by
-  have hc : HasCountableCoproducts A := hasCountableCoproducts_of_hasColimitsOfShape_nat A
+    Stacks.HasExactCountableDirectSums A := by
+  have hc : HasCountableCoproducts A := Stacks.ExactCountableDirectSums.hasCountableCoproducts_of_hasColimitsOfShape_nat A
   have : HasFiniteBiproducts A := HasFiniteBiproducts.of_hasFiniteProducts
   have := CountableAB4.of_countableAB5 A
   exact ⟨hc, fun J _ => ⟨inferInstance, inferInstance⟩⟩
@@ -376,18 +376,18 @@ under `Q : CochainComplex A ℤ ⥤ D(A)` of the termwise colimit `colimit L` is
 colimit coprojections `Lₙ ⟶ colim Lₙ` as its coprojections**: the second map of the defining
 triangle is the image of the canonical `⊕ Lₙ ⟶ colim Lₙ`, whose restriction to the `n`-th
 summand is the coprojection of the colimit. -/
-public theorem DerivedCategory.isHomotopyColimitWith_Q_obj_colimit {A : Type u} [Category.{v} A]
+public theorem _root_.Stacks.DerivedCategory.isHomotopyColimitWith_Q_obj_colimit {A : Type u} [Category.{v} A]
     [Abelian A] [HasDerivedCategory.{w} A] [HasColimitsOfShape ℕ A]
     [HasExactColimitsOfShape ℕ A] (L : ℕ ⥤ CochainComplex A ℤ)
     [HasCoproduct (L ⋙ DerivedCategory.Q).obj] :
-    IsHomotopyColimitWith (L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj (colimit L))
+    Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith (L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj (colimit L))
       (fun n ↦ DerivedCategory.Q.map (colimit.ι L n)) := by
-  have hA : HasExactCountableDirectSums A :=
-    hasExactCountableDirectSums_of_hasExactColimitsOfShape_nat A
+  have hA : Stacks.HasExactCountableDirectSums A :=
+    Stacks.ExactCountableDirectSums.hasExactCountableDirectSums_of_hasExactColimitsOfShape_nat A
   have : HasCountableCoproducts A := hA.hasCoproducts
   have : HasCoproduct fun n => DerivedCategory.Q.obj (L.obj n) :=
     ‹HasCoproduct (L ⋙ DerivedCategory.Q).obj›
-  have := derivedCategory_Q_preservesCoproductsOfShape A hA ℕ
+  have := Stacks.derivedCategory_Q_preservesCoproductsOfShape A hA ℕ
   -- The short exact sequence `0 → ⊕ Lₙ → ⊕ Lₙ → colim Lₙ → 0` of complexes (Lemma 093W, applied
   -- in the abelian category of complexes, where colimits are computed termwise).
   obtain ⟨w, hSE⟩ := Stacks.CountableCoproducts.shortExact_oneSubShift_piMap
@@ -422,12 +422,12 @@ exact, and let `L : ℕ ⥤ CochainComplex A ℤ` be a system of complexes of `A
 under `Q : CochainComplex A ℤ ⥤ D(A)` of the termwise colimit `colimit L` is a derived colimit
 (homotopy colimit, Definition 090Z) of the system `L ⋙ Q` in `D(A)`. -/
 @[stacks 0949]
-public theorem DerivedCategory.isHomotopyColimit_Q_obj_colimit {A : Type u} [Category.{v} A]
+public theorem _root_.Stacks.DerivedCategory.isHomotopyColimit_Q_obj_colimit {A : Type u} [Category.{v} A]
     [Abelian A] [HasDerivedCategory.{w} A] [HasColimitsOfShape ℕ A]
     [HasExactColimitsOfShape ℕ A] (L : ℕ ⥤ CochainComplex A ℤ)
     [HasCoproduct (L ⋙ DerivedCategory.Q).obj] :
-    IsHomotopyColimit (L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj (colimit L)) :=
-  (DerivedCategory.isHomotopyColimitWith_Q_obj_colimit L).isHomotopyColimit
+    Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimit (L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj (colimit L)) :=
+  (Stacks.DerivedCategory.isHomotopyColimitWith_Q_obj_colimit L).isHomotopyColimit
 
 /-! ### Functoriality of derived colimits -/
 
@@ -440,7 +440,7 @@ omit [HasZeroObject D] [HasShift D ℤ] [∀ (n : ℤ), (shiftFunctor D n).Addit
   [Pretriangulated D] in
 /-- The endomorphism `1 - shift` of the coproduct of a sequential system is natural in the
 system. -/
-private lemma oneSubShift_naturality {F G : ℕ ⥤ D} [HasCoproduct F.obj]
+private lemma _root_.Stacks.CategoryTheory.Pretriangulated.oneSubShift_naturality {F G : ℕ ⥤ D} [HasCoproduct F.obj]
     [HasCoproduct G.obj] (a : F ⟶ G) :
     Stacks.CountableCoproducts.oneSubShift F ≫ Limits.Sigma.map (fun n ↦ a.app n) =
       Limits.Sigma.map (fun n ↦ a.app n) ≫ Stacks.CountableCoproducts.oneSubShift G := by
@@ -458,7 +458,7 @@ private lemma oneSubShift_naturality {F G : ℕ ⥤ D} [HasCoproduct F.obj]
 homotopy colimits. It commutes with every canonical coprojection and completes the morphism of
 the two defining distinguished triangles. -/
 @[stacks 0CRI]
-public theorem exists_hom_of_isHomotopyColimit {F G : ℕ ⥤ D} [HasCoproduct F.obj]
+public theorem _root_.Stacks.CategoryTheory.Pretriangulated.exists_hom_of_isHomotopyColimit {F G : ℕ ⥤ D} [HasCoproduct F.obj]
     [HasCoproduct G.obj] (a : F ⟶ G) {K L : D}
     (p : ∐ F.obj ⟶ K) (q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧)
     (hK : Triangle.mk (Stacks.CountableCoproducts.oneSubShift F) p q ∈ distTriang D)
@@ -471,7 +471,7 @@ public theorem exists_hom_of_isHomotopyColimit {F G : ℕ ⥤ D} [HasCoproduct F
     (Triangle.mk (Stacks.CountableCoproducts.oneSubShift F) p q)
     (Triangle.mk (Stacks.CountableCoproducts.oneSubShift G) p' q') hK hL
     (Limits.Sigma.map (fun n ↦ a.app n)) (Limits.Sigma.map (fun n ↦ a.app n))
-    (oneSubShift_naturality a)
+    (Stacks.CategoryTheory.Pretriangulated.oneSubShift_naturality a)
   refine ⟨b, ?_, hb₂.symm⟩
   change p ≫ b = Limits.Sigma.map (fun n ↦ a.app n) ≫ p' at hb₁
   intro n
@@ -828,7 +828,7 @@ and `K'` is a derived colimit of the subsystem `(K (n i))` with structure map `p
 that for every `i` the composition `K (n i) ⟶ K' ⟶ K` of the coprojection with `e` is the
 coprojection `K (n i) ⟶ K`. -/
 @[stacks 0CRJ]
-public theorem exists_iso_of_isHomotopyColimit_of_strictMono
+public theorem _root_.Stacks.CategoryTheory.Pretriangulated.exists_iso_of_isHomotopyColimit_of_strictMono
     (F : ℕ ⥤ D) [HasCoproduct F.obj] {n : ℕ → ℕ} (hn : StrictMono n)
     [HasCoproduct (hn.monotone.functor ⋙ F).obj]
     {K : D} (p : ∐ F.obj ⟶ K) (q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧)

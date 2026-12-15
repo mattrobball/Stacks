@@ -34,32 +34,34 @@ of `D_QCoh(𝒪_X)`: its only nonzero cohomology sheaf is `ℳ` itself.
   quasi-coherent module placed in degree zero lies in `D_QCoh`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- `QcohDerived` is stated at the standard model of the derived category.
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A quasi-coherent module placed in degree zero lies in `D_QCoh`.** -/
 theorem qcohDerived_singleFunctor_obj_of_isQuasicoherentOnSite (X : AlgebraicSpaces B S hS)
-    (M : Modules.{u, u} B S hS X.obj X.property) [M.IsQuasicoherentOnSite] :
+    (M : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite M)] :
     QcohDerived B S hS X ((DerivedCategory.singleFunctor _ 0).obj M) := by
   intro i
   by_cases hi : i = 0
   · subst hi
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app _).symm
-      (inferInstance : M.IsQuasicoherentOnSite)
+      (inferInstance : (SheafOfModules.IsQuasicoherentOnSite M))
   · rcases lt_or_gt_of_ne hi with hi | hi
     · exact SheafOfModules.IsQuasicoherentOnSite.of_isZero
         (DerivedCategory.isZero_of_isGE _ 0 i hi)
@@ -69,3 +71,4 @@ theorem qcohDerived_singleFunctor_obj_of_isQuasicoherentOnSite (X : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,24 +64,26 @@ scheme-level reach map through the comparison isomorphism.
 * [Stacks Project, Tag 04N0](https://stacks.math.columbia.edu/tag/04N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison of the fibre product of `Over S` defining the source of the reach map with
 the fibre product of schemes. -/
-noncomputable def reachSourceIso {S : Scheme.{u}} {G : GroupoidScheme S} {U' : Over S}
+noncomputable def reachSourceIso {S : AlgebraicGeometry.Scheme.{u}} {G : GroupoidScheme S} {U' : Over S}
     (g : U' ⟶ G.objects) :
-    (pullback g G.target).left ≅ pullback g.left G.target.left :=
+    (Limits.pullback g G.target).left ≅ Limits.pullback g.left G.target.left :=
   (overFibreProduct_isPullback g G.target).isoPullback
 
 /-- The reach map of `Over S`, read through `AlgebraicGeometry.reachSourceIso`, is the reach
 map of schemes. -/
-theorem reachSourceIso_hom_comp {S : Scheme.{u}} {G : GroupoidScheme S} {U' : Over S}
+theorem reachSourceIso_hom_comp {S : AlgebraicGeometry.Scheme.{u}} {G : GroupoidScheme S} {U' : Over S}
     (g : U' ⟶ G.objects) :
     (reachSourceIso g).hom ≫ pullback.snd g.left G.target.left ≫ G.source.left =
       (GroupoidScheme.restrictionReachMap G g).left := by
@@ -90,8 +92,8 @@ theorem reachSourceIso_hom_comp {S : Scheme.{u}} {G : GroupoidScheme S} {U' : Ov
 
 /-- Every property of morphisms of schemes which respects isomorphisms passes from the reach
 map of schemes to the reach map of `Over S`. -/
-theorem restrictionReachMap_left_mem {S : Scheme.{u}} {G : GroupoidScheme S} {U' : Over S}
-    (g : U' ⟶ G.objects) (P : MorphismProperty Scheme.{u}) (hP : P.RespectsIso)
+theorem restrictionReachMap_left_mem {S : AlgebraicGeometry.Scheme.{u}} {G : GroupoidScheme S} {U' : Over S}
+    (g : U' ⟶ G.objects) (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : P.RespectsIso)
     (h : P (pullback.snd g.left G.target.left ≫ G.source.left)) :
     P (GroupoidScheme.restrictionReachMap G g).left := by
   have _ := hP
@@ -100,10 +102,10 @@ theorem restrictionReachMap_left_mem {S : Scheme.{u}} {G : GroupoidScheme S} {U'
 
 /-- The source of the reach map belongs to the site as soon as the restricting scheme and the
 arrow scheme do. -/
-theorem contains_reachSource (B : BigFppfSite.{u}) {S : Scheme.{u}} {G : GroupoidScheme S}
+theorem contains_reachSource (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} {G : GroupoidScheme S}
     {U' : Over S} (g : U' ⟶ G.objects) (hU' : B.Contains U'.left)
-    (hR : B.Contains G.arrows.left) : B.Contains (pullback g G.target).left := by
-  change (pullback g G.target).left.size < B.cutoff
+    (hR : B.Contains G.arrows.left) : B.Contains (Limits.pullback g G.target).left := by
+  change (AlgebraicGeometry.Scheme.size (Limits.pullback g G.target).left) < B.cutoff
   rw [Scheme.size_congr (reachSourceIso g)]
   exact Scheme.size_pullback_lt _ _ hU' hR
 
@@ -121,30 +123,30 @@ properties are the output of [Stacks Project, Tag 04N0] carried along
 `AlgebraicGeometry.reachMap_sigmaDesc_mem`, the surjectivity is
 `AlgebraicGeometry.surjective_reachMap_sigmaDesc_of_finiteTypePoints`, and the site-theoretic
 data is the footnote. -/
-noncomputable def quasiFiniteRefinementOfReachMap (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def quasiFiniteRefinementOfReachMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {G : GroupoidScheme S} {U' : Over S} (g : U' ⟶ G.objects)
     (hU : B.Contains G.objects.left) (hU' : B.Contains U'.left)
     (hR : B.Contains G.arrows.left)
-    (hflat : Flat (pullback.snd g.left G.target.left ≫ G.source.left))
-    (hlfp : LocallyOfFinitePresentation (pullback.snd g.left G.target.left ≫ G.source.left))
-    (hlqf : LocallyQuasiFinite (pullback.snd g.left G.target.left ≫ G.source.left))
-    (hsurj : Surjective (pullback.snd g.left G.target.left ≫ G.source.left)) :
+    (hflat : AlgebraicGeometry.Flat (pullback.snd g.left G.target.left ≫ G.source.left))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd g.left G.target.left ≫ G.source.left))
+    (hlqf : AlgebraicGeometry.LocallyQuasiFinite (pullback.snd g.left G.target.left ≫ G.source.left))
+    (hsurj : AlgebraicGeometry.Surjective (pullback.snd g.left G.target.left ≫ G.source.left)) :
     GroupoidScheme.QuasiFiniteRefinement (BigFppfOver.topology B S hS)
       (Over.post (X := B.obj hS) B.inclusion) G := by
   classical
-  have hri : ∀ P : MorphismProperty Scheme.{u}, P.IsStableUnderBaseChange → P.RespectsIso :=
+  have hri : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u}, P.IsStableUnderBaseChange → P.RespectsIso :=
     fun _ h => h.respectsIso
-  have hflat' : Flat (GroupoidScheme.restrictionReachMap G g).left :=
+  have hflat' : AlgebraicGeometry.Flat (GroupoidScheme.restrictionReachMap G g).left :=
     restrictionReachMap_left_mem g _ (hri _ inferInstance) hflat
-  have hlfp' : LocallyOfFinitePresentation
+  have hlfp' : AlgebraicGeometry.LocallyOfFinitePresentation
       (GroupoidScheme.restrictionReachMap G g).left :=
     restrictionReachMap_left_mem g _ (hri _ inferInstance) hlfp
-  have hlqf' : LocallyQuasiFinite (GroupoidScheme.restrictionReachMap G g).left :=
+  have hlqf' : AlgebraicGeometry.LocallyQuasiFinite (GroupoidScheme.restrictionReachMap G g).left :=
     restrictionReachMap_left_mem g _ (hri _ inferInstance) hlqf
-  have hsurj' : Surjective (GroupoidScheme.restrictionReachMap G g).left :=
+  have hsurj' : AlgebraicGeometry.Surjective (GroupoidScheme.restrictionReachMap G g).left :=
     restrictionReachMap_left_mem g _ (hri _ inferInstance) hsurj
-  have hP : B.Contains (pullback g G.target).left := contains_reachSource B g hU' hR
-  have hmap : ∃ a : siteObject B S hS hP (pullback g G.target).hom ⟶
+  have hP : B.Contains (Limits.pullback g G.target).left := contains_reachSource B g hU' hR
+  have hmap : ∃ a : siteObject B S hS hP (Limits.pullback g G.target).hom ⟶
       siteObject B S hS hU G.objects.hom,
       (Over.post (X := B.obj hS) B.inclusion).map a =
         GroupoidScheme.restrictionReachMap G g :=
@@ -163,3 +165,4 @@ noncomputable def quasiFiniteRefinementOfReachMap (B : BigFppfSite.{u}) (S : Sch
 end AlgebraicGeometry
 
 end
+end Stacks

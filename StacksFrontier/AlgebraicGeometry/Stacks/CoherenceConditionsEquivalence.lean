@@ -105,9 +105,10 @@ Stacks 04YG at `AlgebraicGeometry.IsLocallyNoetherian`, as in the statements of 
 * [Stacks Project, Tag 073M](https://stacks.math.columbia.edu/tag/073M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite Stacks.PresheafOfModules
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite Stacks.PresheafOfModules
 
 universe u t
 
@@ -162,14 +163,14 @@ variable (𝒳 : AlgebraicStacks.{u, t} B S hS)
 noncomputable abbrev spaceChartFunctor : Space.SmallEtale B S hS F ⥤ 𝒳.val.val.obj :=
   Space.etaleChartToFibred (U := ⟨F, hF⟩) B S hS
     (algebraicSpaceStack.{u, t} B S hS F hF).val.val.p
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (CatFiberedInGroupoids.homFunctor f.hom)
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
 
 /-- The chart functor lies over the underlying-object functor of the small étale site. -/
 theorem spaceChartFunctor_comp :
     spaceChartFunctor B S hS 𝒳 F hF f ⋙ 𝒳.val.val.p = Space.SmallEtale.toOver B S hS F :=
   Space.etaleChartToFibred_comp (U := ⟨F, hF⟩) B S hS
     (algebraicSpaceStack.{u, t} B S hS F hF).val.val.p 𝒳.val.val.p
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (CatFiberedInGroupoids.homFunctor f.hom)
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
 
 /-- The image of an affine étale chart under the chart functor lies over an affine scheme. -/
@@ -188,7 +189,7 @@ noncomputable abbrev spaceChartStructureHom :=
     (algebraicSpaceStack.{u, t} B S hS F hF).val.val.p 𝒳.val.val.p
     (algebraicSpaceStack.{u, t} B S hS F hF).val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (CatFiberedInGroupoids.homFunctor f.hom)
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
 
 /-- The coefficient homomorphism of the restriction is an isomorphism at every chart. -/
@@ -199,7 +200,7 @@ theorem isIso_spaceChartStructureHom_app (Z : (Space.SmallEtale B S hS F)ᵒᵖ)
     (algebraicSpaceStack.{u, t} B S hS F hF).val.val.p 𝒳.val.val.p
     (algebraicSpaceStack.{u, t} B S hS F hF).val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (CatFiberedInGroupoids.homFunctor f.hom)
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) W
   change IsIso ((spaceChartStructureHom B S hS 𝒳 F hF f).hom.app (op W))
   rw [h]
@@ -231,7 +232,7 @@ cartesian between affine objects and of finite type. -/
 theorem moduleFinite_spaceChartRestriction
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-    (hM : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids M) (hft : M.IsFiniteTypeOnSite)
+    (hM : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids M) (hft : (SheafOfModules.IsFiniteTypeOnSite M))
     (A : Space.SmallEtale B S hS F) (hA : IsAffine (Space.chartScheme A)) :
     Module.Finite (Space.chartRing B S hS F hF A)
       ((spaceChartRestriction B S hS 𝒳 F hF f M).val.obj (op A)) := by
@@ -290,7 +291,7 @@ theorem affineChartSieve_mem_of_hom {y : 𝒳.val.val.obj} {V : Space.SmallEtale
   have := Space.etaleChartToFibred_isContinuous (U := ⟨F, hF⟩) B S hS
     (algebraicSpaceStack.{u, t} B S hS F hF).val.val.p 𝒳.val.val.p
     (algebraicSpaceStack.{u, t} B S hS F hF).val.isFiberedInGroupoids
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (CatFiberedInGroupoids.homFunctor f.hom)
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
   obtain ⟨I, Y, a, hYaff, hcov, -⟩ := Space.SmallEtale.exists_affine_etale_ofArrows B S hS F V
   have hpull := (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf).pullback_stable δ
@@ -319,9 +320,9 @@ theorem affineChartSieve_mem_of_forall {x : 𝒳.val.val.obj} {R : Sieve x}
 étale charts. -/
 theorem affineChartSieve_mem_homFunctor
     (z : (algebraicSpaceStack.{u, t} B S hS F hF).val.val.obj) :
-    affineChartSieve B S hS 𝒳 F hF f ((CatFiberedInGroupoids.homFunctor f.hom).obj z) ∈
+    affineChartSieve B S hS 𝒳 F hF f ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z) ∈
       BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf
-        ((CatFiberedInGroupoids.homFunctor f.hom).obj z) := by
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z) := by
   have := (algebraicSpaceStack.{u, t} B S hS F hF).val.isFiberedInGroupoids.isFibered
   have := (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom).isContinuous_inheritedTopology
     (BigFppfOver.baseOverTopology B S hS .etale)
@@ -330,9 +331,9 @@ theorem affineChartSieve_mem_homFunctor
     (algebraicSpaceStack.{u, t} B S hS F hF).val.isFiberedInGroupoids hF
     (StacksRepresentableCFG.EquivalenceOver.refl _) z
   refine affineChartSieve_mem_of_forall B S hS 𝒳 F hF f
-    (functorPushforward_mem_fppf B S hS 𝒳 _ (CatFiberedInGroupoids.homFunctor f.hom) hT) ?_
+    (functorPushforward_mem_fppf B S hS 𝒳 _ (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) hT) ?_
   rintro y h ⟨w, t', h', ⟨σ⟩, rfl⟩
-  exact ⟨σ.right, ⟨h' ≫ (CatFiberedInGroupoids.homFunctor f.hom).map σ.hom⟩⟩
+  exact ⟨σ.right, ⟨h' ≫ (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map σ.hom⟩⟩
 
 /-- **For a surjective, flat, locally finitely presented chart, every object of `𝒳` is covered by
 objects mapping to images of affine étale charts.** -/
@@ -347,7 +348,7 @@ theorem affineChartSieve_mem (hsurj : IsSurjective B S hS f)
       (𝒳.val.val.p.obj x) (Functor.Fiber.mk rfl)
   have hgen : Sieve.generate (Presieve.singleton α) ∈
       BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf x := by
-    refine Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
+    refine CategoryTheory.Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
       (BigFppfOver.baseOverTopology B S hS .fppf) α
       (𝒳.val.isFiberedInGroupoids.isStronglyCartesian α) _ hα
       (mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
@@ -400,7 +401,7 @@ theorem isFinitePresentationOnSite_of_isCoherentOnSomeFlatSpaceChart
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
     (hM : IsCoherentOnSomeFlatSpaceChart.{u, u, t} B S hS 𝒳 M) :
-    M.IsFinitePresentationOnSite := by
+    (SheafOfModules.IsFinitePresentationOnSite M) := by
   obtain ⟨hqc, F, hF, f, hlft, hflat, hsurj, hcoh⟩ := hM
   have hcart := isCartesianBetweenAffines_of_isQuasicoherentOnSite _ M hqc
   have hlfp := AlgebraicStacks.isLocallyOfFinitePresentation_of_isLocallyOfFiniteType
@@ -441,7 +442,7 @@ theorem tfae_coherenceConditions (𝒳 : AlgebraicStacks.{u, t} B S hS)
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)) :
-    [IsQuasicoherentFiniteTypeModule B S hS 𝒳 M, M.IsFinitePresentationOnSite,
+    [IsQuasicoherentFiniteTypeModule B S hS 𝒳 M, (SheafOfModules.IsFinitePresentationOnSite M),
       IsCoherentOnNoetherianSpaceCharts.{u, u, t} B S hS 𝒳 M,
       IsCoherentOnSomeFlatSpaceChart.{u, u, t} B S hS 𝒳 M].TFAE := by
   tfae_have 2 → 1 := isQuasicoherentFiniteTypeModule_of_isFinitePresentationOnSite B S hS 𝒳 h𝒳 M
@@ -460,7 +461,7 @@ theorem isCoherent_tfae (𝒳 : AlgebraicStacks.{u, t} B S hS)
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)) :
     [IsCoherent B S hS 𝒳 M, IsQuasicoherentFiniteTypeModule B S hS 𝒳 M,
-      M.IsFinitePresentationOnSite, IsCoherentOnNoetherianSpaceCharts.{u, u, t} B S hS 𝒳 M,
+      (SheafOfModules.IsFinitePresentationOnSite M), IsCoherentOnNoetherianSpaceCharts.{u, u, t} B S hS 𝒳 M,
       IsCoherentOnSomeFlatSpaceChart.{u, u, t} B S hS 𝒳 M].TFAE := by
   have h := tfae_coherenceConditions B S hS 𝒳 h𝒳 M
   tfae_have 1 ↔ 3 := isCoherent_iff_isCoherentModule B S hS 𝒳 h𝒳 M
@@ -472,3 +473,4 @@ theorem isCoherent_tfae (𝒳 : AlgebraicStacks.{u, t} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

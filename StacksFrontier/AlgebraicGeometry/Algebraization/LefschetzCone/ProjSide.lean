@@ -104,25 +104,25 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
   (hL : Stacks.Ample.IsAmple X L) [IsOpenImmersion (projHomOfIsAmple L hL)]
 
 /-- The restriction of the sheaf associated to a graded module is quasi-coherent. -/
-public theorem isQuasicoherent_restrictedTilde (M : GradedModuleCat.{u, u, u} (grading L)) :
+public theorem isQuasicoherent_restrictedTilde (M : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) :
     (restrictedTilde L hL M).IsQuasicoherent := by
   have : ((Stacks.SectionRingProjQuasicoherent.associatedSchemeFunctor L).obj M).IsQuasicoherent :=
-    AlgebraicGeometry.associatedModuleSheaf_isQuasicoherent (grading L) M.grade
+    AlgebraicGeometry.associatedModuleSheaf_isQuasicoherent (AmpleFiniteAvoidance.grading L) M.grade
   exact Scheme.Modules.isQuasicoherent_restrictFunctor _ _
 
 /-- **The functor `Φ : M ↦ f^* M̃ = M̃|_X`** from graded `Γ_*(X, L)`-modules to quasi-coherent
 `𝒪_X`-modules, `f : X ⟶ Proj Γ_*(X, L)` the canonical morphism of Stacks 01PZ. -/
 public def sheafFunctor :
-    GradedModuleCat.{u, u, u} (grading L) ⥤ Scheme.QuasicoherentModules X :=
+    GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L) ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X :=
   ObjectProperty.lift _ (restrictedTildeFunctor L hL) (isQuasicoherent_restrictedTilde L hL)
 
 /-- **`Φ` inverts the maps with `A₊`-power torsion kernel and cokernel.** -/
 public theorem isInvertedBy_sheafFunctor :
-    (GradedModuleCat.isoModTorsion (grading L)
-      (HomogeneousIdeal.irrelevant (grading L)).toIdeal).IsInvertedBy (sheafFunctor L hL) := by
+    (GradedModuleCat.isoModTorsion (AmpleFiniteAvoidance.grading L)
+      (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal).IsInvertedBy (sheafFunctor L hL) := by
   intro M N φ hφ
   have h : IsIso ((Stacks.SectionRingProjQuasicoherent.associatedSchemeFunctor L).map φ) :=
-    isIso_associatedModuleSheafFunctor_map (grading L) φ hφ
+    isIso_associatedModuleSheafFunctor_map (AmpleFiniteAvoidance.grading L) φ hφ
   have h' : IsIso ((Scheme.Modules.restrictFunctor (projHomOfIsAmple L hL)).map
       ((Stacks.SectionRingProjQuasicoherent.associatedSchemeFunctor L).map φ)) :=
     Functor.map_isIso _ _
@@ -144,7 +144,7 @@ public def restrictedTildeTwistedSectionsIso :
 /-- **`Φ(Γ_*(X, L, ℱₙ)) ≅ ℱₙ`** for an inverse system of quasi-coherent modules, naturally in `n`:
 the isomorphism of Stacks 01QJ, applied termwise, as an isomorphism of inverse systems of
 `𝒪_X`-modules. -/
-public def sheafFunctorTwistedSectionsIso (F : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X) :
+public def sheafFunctorTwistedSectionsIso (F : ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X) :
     ((F ⋙ ObjectProperty.ι _ ⋙
       Stacks.SectionRingProjQuasicoherent.gradedTwistedSectionsFunctor L) ⋙ sheafFunctor L hL) ⋙
         ObjectProperty.ι _ ≅ F ⋙ ObjectProperty.ι _ :=

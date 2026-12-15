@@ -85,15 +85,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
     (hf' : yoneda.relativelyRepresentable f'.hom)
@@ -181,23 +183,23 @@ This is the ring-level content of the base-change clause of Stacks 02KG at a dia
 charts.  Affineness of `d.U ×_{Y'} X'` is not assumed: for a cartesian square of schemes with
 three affine corners the fourth is affine. -/
 theorem isPushout_appTop_chartSquare (sq : IsPullback i f' f g)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
-    (hW : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       ((smallBaseChange B S hS f hf).obj d.V))) :
     IsPushout ((BigFppfOver.toScheme B S hS).map (hf.snd d.V.obj.hom)).appTop
       ((BigFppfOver.toScheme B S hS).map d.g).appTop
       ((BigFppfOver.toScheme B S hS).map
         (baseChangeChartSquareMap B S hS i f' f g hf hf' d sq.w)).appTop
       ((BigFppfOver.toScheme B S hS).map (hf'.snd d.U.obj.hom)).appTop := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hU
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hV
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hV
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Y'.obj).obj d.U)) := hU
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Y.obj).obj d.V)) := hV
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback d.V.obj.hom)) := hW
-  exact isPushout_appTop_of_isPullback
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback d.V.obj.hom)) := hW
+  exact AlgebraicGeometry.isPushout_appTop_of_isPullback
     (isPullback_baseChangeChartSquare_scheme B S hS i f' f g hf hf' d sq)
 
 /-- `AlgebraicGeometry.Space.isPushout_appTop_chartSquare` with affineness of the base-changed
@@ -205,8 +207,8 @@ chart of `X` supplied by affineness of `f`: the base change of an affine chart a
 morphism is affine, Stacks 03WF. -/
 theorem isPushout_appTop_chartSquare_of_isAffineHom (sq : IsPullback i f' f g)
     (haff : IsAffineHom B S hS f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     IsPushout ((BigFppfOver.toScheme B S hS).map (hf.snd d.V.obj.hom)).appTop
       ((BigFppfOver.toScheme B S hS).map d.g).appTop
       ((BigFppfOver.toScheme B S hS).map
@@ -218,3 +220,4 @@ theorem isPushout_appTop_chartSquare_of_isAffineHom (sq : IsPullback i f' f g)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

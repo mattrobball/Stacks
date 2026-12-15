@@ -36,9 +36,10 @@ the system `(𝓘^n𝓕)` of ideal powers of a coherent `𝒪_X`-module `𝓕`.
 * [Stacks Project, Tag 0G4Q](https://stacks.math.columbia.edu/tag/0G4Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open InverseSequence
 
 attribute [local instance] CategoryTheory.uliftCategory
@@ -47,8 +48,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.DeligneSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X]
+variable {U X : AlgebraicGeometry.Scheme.{u}} {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The cohomology systems of a Deligne system.** For a Deligne system `(K_n)` and any
 quasi-coherent sheaf of ideals `𝓘` cutting out `X ∖ U`, the system `(H^p(K_n))` is
@@ -68,7 +70,7 @@ public theorem nonempty_proIso_homology (D : DeligneSystem j) (I : X.IdealSheafD
   obtain ⟨e₂⟩ := Stacks.Duality.nonempty_proIso_idealPowerSystem
     (TopologicalSpace.Closeds.ext (D.support_idealSheaf.trans hI.symm))
     (Iso.refl (D.complex.homology p))
-  exact ⟨Pro.proIsoTrans (Pro.proIsoOfNatIso (D.homologySystemIso p)) (Pro.proIsoTrans e₁ e₂)⟩
+  exact ⟨CategoryTheory.Pro.proIsoTrans (CategoryTheory.Pro.proIsoOfNatIso (D.homologySystemIso p)) (CategoryTheory.Pro.proIsoTrans e₁ e₂)⟩
 
 /-- **[Stacks, Tag 0G4S], (1) ⇒ (2).** If an inverse system `(K_n)` of `D^b_{Coh}(𝒪_X)` is
 pro-isomorphic to a Deligne system, then for every quasi-coherent sheaf of ideals `𝓘` cutting
@@ -77,25 +79,25 @@ out `X ∖ U` and every `p`, the system `(H^p(K_n))` is pro-isomorphic to `(𝓘
 public theorem exists_proIso_homology_of_proIso (I : X.IdealSheafData)
     (hI : (I.support : Set X) = (Set.range j.base)ᶜ) (K : ℕᵒᵖ ⥤ BoundedCoherentDerived X)
     (hK : ProIsoDeligneSystem j K) (p : ℤ) :
-    ∃ F : X.Modules, F.IsCoherent ∧
-      Nonempty (ProSeq.of ((K ⋙ (boundedCoherentDerived X).ι) ⋙
+    ∃ F : X.Modules, (Root.SheafOfModules.IsCoherent F) ∧
+      Nonempty (CategoryTheory.ProSeq.of ((K ⋙ (boundedCoherentDerived X).ι) ⋙
         DerivedCategory.homologyFunctor X.Modules p) ≅
-          ProSeq.of (Stacks.Duality.idealPowerSystem I F)) := by
+          CategoryTheory.ProSeq.of (Stacks.Duality.idealPowerSystem I F)) := by
   obtain ⟨D, ⟨i⟩⟩ := hK
   obtain ⟨e⟩ := D.nonempty_proIso_homology I hI p
   exact ⟨D.complex.homology p, D.isCoherent_homology p,
-    ⟨ProSeq.isoOfProIso (Pro.proIsoTrans (Pro.proIsoWhiskerRight (ProSeq.proIsoOfIso i)
+    ⟨CategoryTheory.ProSeq.isoOfProIso (CategoryTheory.Pro.proIsoTrans (CategoryTheory.Pro.proIsoWhiskerRight (CategoryTheory.ProSeq.proIsoOfIso i)
       ((boundedCoherentDerived X).ι ⋙ DerivedCategory.homologyFunctor X.Modules p)) e)⟩⟩
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The complex `𝓕[-p]`, a coherent module placed in degree `p`, has coherent terms. -/
-public lemma isCoherent_single_X (F : X.Modules) [F.IsCoherent] (p i : ℤ) :
-    (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) p).obj F).X i).IsCoherent := by
-  let P : ObjectProperty X.Modules := fun M => M.IsCoherent
+public lemma isCoherent_single_X (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p i : ℤ) :
+    (Root.SheafOfModules.IsCoherent (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) p).obj F).X i)) := by
+  let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
   by_cases h : i = p
   · subst h
     exact P.prop_of_iso (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) i F).symm
-      (inferInstanceAs F.IsCoherent)
+      (inferInstanceAs (Root.SheafOfModules.IsCoherent F))
   · exact P.prop_of_isZero (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) p F i h)
 
 /-- **The base case of [Stacks, Tag 0G4S], (2) ⇒ (1).** Let `(G_n)` be an inverse system of
@@ -112,7 +114,7 @@ public theorem exists_proIso_of_single (G : ℕᵒᵖ ⥤ BoundedCoherentDerived
     (S : ℕᵒᵖ ⥤ X.Modules)
     (eG : G ⋙ (boundedCoherentDerived X).ι ≅ S ⋙ DerivedCategory.singleFunctor X.Modules p)
     (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range j.base)ᶜ) (F : X.Modules)
-    [F.IsCoherent] (e : ProIso S (Stacks.Duality.idealPowerSystem I F)) :
+    [(Root.SheafOfModules.IsCoherent F)] (e : ProIso S (Stacks.Duality.idealPowerSystem I F)) :
     ProIsoDeligneSystem j G := by
   let C := (HomologicalComplex.single X.Modules (ComplexShape.up ℤ) p).obj F
   have hCGE : CochainComplex.IsStrictlyGE C p := inferInstanceAs _
@@ -126,17 +128,17 @@ public theorem exists_proIso_of_single (G : ℕᵒᵖ ⥤ BoundedCoherentDerived
   obtain ⟨e₃⟩ := Stacks.Duality.nonempty_proIso_idealPowerSystem (I := I) (J := I) rfl
     (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) p F).symm
   obtain ⟨e₄⟩ := D.nonempty_proIso_truncGELE_system p
-  refine ⟨D, ⟨ProSeq.isoOfProIso (ProIso.ofFullyFaithful
+  refine ⟨D, ⟨CategoryTheory.ProSeq.isoOfProIso (ProIso.ofFullyFaithful
     (boundedCoherentDerived X).fullyFaithfulι ?_)⟩⟩
-  exact Pro.proIsoTrans (Pro.proIsoOfNatIso eG) <|
-    Pro.proIsoTrans (Pro.proIsoWhiskerRight e (DerivedCategory.singleFunctor X.Modules p)) <|
-      Pro.proIsoTrans (Pro.proIsoWhiskerRight e₃ (DerivedCategory.singleFunctor X.Modules p)) <|
-        Pro.proIsoTrans e₄.symm <| Pro.proIsoOfNatIso <|
+  exact CategoryTheory.Pro.proIsoTrans (CategoryTheory.Pro.proIsoOfNatIso eG) <|
+    CategoryTheory.Pro.proIsoTrans (CategoryTheory.Pro.proIsoWhiskerRight e (DerivedCategory.singleFunctor X.Modules p)) <|
+      CategoryTheory.Pro.proIsoTrans (CategoryTheory.Pro.proIsoWhiskerRight e₃ (DerivedCategory.singleFunctor X.Modules p)) <|
+        CategoryTheory.Pro.proIsoTrans e₄.symm <| CategoryTheory.Pro.proIsoOfNatIso <|
           Functor.isoWhiskerRight
-            ((boundedCoherentTStructure X).truncGELESelfIso D.system p hGE hLE).symm
+            ((CategoryTheory.Triangulated.TStructure.truncGELESelfIso (boundedCoherentTStructure X) D.system p hGE hLE)).symm
             (boundedCoherentDerived X).ι
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- Cohomology in the range `[a, b]` is the degree range `[a, b]` for the `t`-structure of
 `D^b_{Coh}(𝒪_X)`: lower bound. -/
 public lemma isGE_of_isZero_homology (L : BoundedCoherentDerived X) (a : ℤ)
@@ -146,7 +148,7 @@ public lemma isGE_of_isZero_homology (L : BoundedCoherentDerived X) (a : ℤ)
   (ObjectProperty.tStructure_isGE_iff (boundedCoherentDerived X) DerivedCategory.TStructure.t
     L a).mpr ((DerivedCategory.isGE_iff _ a).mpr h)
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- Cohomology in the range `[a, b]` is the degree range `[a, b]` for the `t`-structure of
 `D^b_{Coh}(𝒪_X)`: upper bound. -/
 public lemma isLE_of_isZero_homology (L : BoundedCoherentDerived X) (b : ℤ)
@@ -173,19 +175,19 @@ public theorem proIsoDeligneSystem_of_homology (I : X.IdealSheafData)
     (hK : ∀ (n : ℕ) (i : ℤ), i < a ∨ b < i →
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj
         ((boundedCoherentDerived X).ι.obj (K.obj (op n)))))
-    (H : ∀ p : ℤ, ∃ F : X.Modules, F.IsCoherent ∧
-      Nonempty (ProSeq.of ((K ⋙ (boundedCoherentDerived X).ι) ⋙
+    (H : ∀ p : ℤ, ∃ F : X.Modules, (Root.SheafOfModules.IsCoherent F) ∧
+      Nonempty (CategoryTheory.ProSeq.of ((K ⋙ (boundedCoherentDerived X).ι) ⋙
         DerivedCategory.homologyFunctor X.Modules p) ≅
-          ProSeq.of (Stacks.Duality.idealPowerSystem I F))) :
+          CategoryTheory.ProSeq.of (Stacks.Duality.idealPowerSystem I F))) :
     ProIsoDeligneSystem j K := by
-  refine (boundedCoherentTStructure X).prop_of_truncGELE (ProIsoDeligneSystem j)
+  refine (CategoryTheory.Triangulated.TStructure.prop_of_truncGELE (boundedCoherentTStructure X) (ProIsoDeligneSystem j)
     ProIsoDeligneSystem.of_natIso proIsoDeligneSystem_π₂ hab K
     (fun n => isGE_of_isZero_homology _ a fun i hi => hK n.unop i (Or.inl hi))
     (fun n => isLE_of_isZero_homology _ b fun i hi => hK n.unop i (Or.inr hi))
-    (fun p _ _ => ?_)
+    (fun p _ _ => ?_))
   obtain ⟨F, hF, ⟨e⟩⟩ := H p
   exact exists_proIso_of_single (K ⋙ (boundedCoherentTStructure X).truncGELE p p) p _
-    (truncGELECompιIsoSingleFunctor K p) I hI F (ProSeq.proIsoOfIso e)
+    (truncGELECompιIsoSingleFunctor K p) I hI F (CategoryTheory.ProSeq.proIsoOfIso e)
 
 /-- **Stacks Project, Tag 0G4S.** Let `j : U ⟶ X` be an open immersion of Noetherian schemes and
 `𝓘 ⊆ 𝒪_X` a quasi-coherent sheaf of ideals with `V(𝓘) = X ∖ U`. Let `a ≤ b` be integers and
@@ -207,13 +209,14 @@ public theorem proIsoDeligneSystem_iff_homology (I : X.IdealSheafData)
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj
         ((boundedCoherentDerived X).ι.obj (K.obj (op n))))) :
     ProIsoDeligneSystem j K ↔
-      ∀ p : ℤ, ∃ F : X.Modules, F.IsCoherent ∧
-        Nonempty (ProSeq.of ((K ⋙ (boundedCoherentDerived X).ι) ⋙
+      ∀ p : ℤ, ∃ F : X.Modules, (Root.SheafOfModules.IsCoherent F) ∧
+        Nonempty (CategoryTheory.ProSeq.of ((K ⋙ (boundedCoherentDerived X).ι) ⋙
           DerivedCategory.homologyFunctor X.Modules p) ≅
-            ProSeq.of (Stacks.Duality.idealPowerSystem I F)) :=
+            CategoryTheory.ProSeq.of (Stacks.Duality.idealPowerSystem I F)) :=
   ⟨exists_proIso_homology_of_proIso I hI K,
     proIsoDeligneSystem_of_homology I hI hab K hK⟩
 
 end AlgebraicGeometry.DeligneSystem
 
 end
+end Stacks

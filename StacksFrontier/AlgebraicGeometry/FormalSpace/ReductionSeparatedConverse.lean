@@ -65,14 +65,16 @@ diagonal of the base (Stacks 01KR).
 * [Stacks Project, Tag 0AJ6](https://stacks.math.columbia.edu/tag/0AJ6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The global-sections map of a pair of morphisms is surjective after enlarging the two
 targets along maps surjective on global sections.** If `Γ(U, ⊤) ⊗_ℤ Γ(V, ⊤) ⟶ Γ(P, ⊤)` is
@@ -82,7 +84,7 @@ surjective and `iu : U ⟶ U'`, `iv : V ⟶ V'` are surjective on global section
 Every element of `Γ(P, ⊤)` is the image of a tensor, and a pure tensor `x ⊗ y` is the image of
 any pair of preimages of `x` and `y`; the range of the second map is closed under addition, so
 the induction over tensors goes through. -/
-theorem surjective_globalSectionsTensorLift_comp {U V U' V' P : Scheme.{u}}
+theorem surjective_globalSectionsTensorLift_comp {U V U' V' P : AlgebraicGeometry.Scheme.{u}}
     (p : P ⟶ U) (q : P ⟶ V) (iu : U ⟶ U') (iv : V ⟶ V')
     (hsurj : Function.Surjective (globalSectionsTensorLift p q))
     (hu : Function.Surjective iu.appTop.hom) (hv : Function.Surjective iv.appTop.hom) :
@@ -97,9 +99,9 @@ theorem surjective_globalSectionsTensorLift_comp {U V U' V' P : Scheme.{u}}
         obtain ⟨y', hy'⟩ := hv y
         refine ⟨x' ⊗ₜ[ℤ] y', ?_⟩
         have e₁ : (p ≫ iu).appTop.hom x' = p.appTop.hom (iu.appTop.hom x') := by
-          rw [Scheme.Hom.comp_appTop]; rfl
+          rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl
         have e₂ : (q ≫ iv).appTop.hom y' = q.appTop.hom (iv.appTop.hom y') := by
-          rw [Scheme.Hom.comp_appTop]; rfl
+          rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl
         rw [globalSectionsTensorLift_tmul, globalSectionsTensorLift_tmul, e₁, e₂, hx', hy']
     | add s₁ s₂ h₁ h₂ =>
         obtain ⟨w₁, hw₁⟩ := h₁
@@ -112,25 +114,25 @@ theorem surjective_globalSectionsTensorLift_comp {U V U' V' P : Scheme.{u}}
 
 /-- **The canonical morphism from a fibre product to the product over the terminal scheme is an
 immersion.** This is Stacks 01KR: the morphism is a base change of the diagonal of the base. -/
-private theorem isImmersion_pullbackMapTerminal {W₁ W₂ Z : Scheme.{u}}
-    (f : W₁ ⟶ Z) (g : W₂ ⟶ Z) {f' : W₁ ⟶ ⊤_ Scheme.{u}} {g' : W₂ ⟶ ⊤_ Scheme.{u}}
+private theorem isImmersion_pullbackMapTerminal {W₁ W₂ Z : AlgebraicGeometry.Scheme.{u}}
+    (f : W₁ ⟶ Z) (g : W₂ ⟶ Z) {f' : W₁ ⟶ ⊤_ AlgebraicGeometry.Scheme.{u}} {g' : W₂ ⟶ ⊤_ AlgebraicGeometry.Scheme.{u}}
     (h₁ : f ≫ terminal.from Z = 𝟙 W₁ ≫ f') (h₂ : g ≫ terminal.from Z = 𝟙 W₂ ≫ g') :
-    IsImmersion (pullback.map f g f' g' (𝟙 W₁) (𝟙 W₂) (terminal.from Z) h₁ h₂) := by
+    AlgebraicGeometry.IsImmersion (pullback.map f g f' g' (𝟙 W₁) (𝟙 W₂) (terminal.from Z) h₁ h₂) := by
   obtain rfl : f ≫ terminal.from Z = f' := by simpa using h₁
   obtain rfl : g ≫ terminal.from Z = g' := by simpa using h₂
-  exact inferInstanceAs (IsImmersion (pullback.mapDesc f g (terminal.from Z)))
+  exact inferInstanceAs (AlgebraicGeometry.IsImmersion (pullback.mapDesc f g (terminal.from Z)))
 
 /-- A thickening with affine target has affine source and is surjective on global sections. -/
-private theorem isAffine_and_surjective_appTop_of_isThickening {X Y : Scheme.{u}} [IsAffine Y]
+private theorem isAffine_and_surjective_appTop_of_isThickening {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) (hf : Stacks.Thickenings.IsThickening f) :
-    IsAffine X ∧ Function.Surjective f.appTop.hom :=
-  have _ : IsClosedImmersion f := hf.1
-  IsClosedImmersion.isAffine_surjective_of_isAffine f
+    AlgebraicGeometry.IsAffine X ∧ Function.Surjective f.appTop.hom :=
+  have _ : AlgebraicGeometry.IsClosedImmersion f := hf.1
+  AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine f
 
 /-- Precomposing `pullback.lift` into the product over the terminal scheme with a morphism. -/
-private theorem comp_pullback_lift_terminal {T W U V : Scheme.{u}} (h : T ⟶ W) (a : W ⟶ U)
+private theorem comp_pullback_lift_terminal {T W U V : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ W) (a : W ⟶ U)
     (b : W ⟶ V) : h ≫ (pullback.lift a b (terminal.hom_ext _ _) :
-        W ⟶ pullback (terminal.from U) (terminal.from V)) =
+        W ⟶ Limits.pullback (terminal.from U) (terminal.from V)) =
       pullback.lift (h ≫ a) (h ≫ b) (terminal.hom_ext _ _) :=
   pullback.hom_ext (by rw [Category.assoc, pullback.lift_fst, pullback.lift_fst])
     (by rw [Category.assoc, pullback.lift_snd, pullback.lift_snd])
@@ -148,42 +150,42 @@ two thickenings, which are closed immersions of affine schemes, makes `PP' ⟶ U
 a closed immersion, and `AlgebraicGeometry.isClosedImmersion_of_isThickening_of_mono` transfers
 that to `Q' ⟶ U' ×_{Spec ℤ} V'`. -/
 private theorem isAffine_and_surjective_globalSectionsTensorLift_of_isThickening
-    {U' V' Q' PP' Ur' Vr' : Scheme.{u}} [IsAffine U'] [IsAffine V']
+    {U' V' Q' PP' Ur' Vr' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U'] [AlgebraicGeometry.IsAffine V']
     (p' : Q' ⟶ U') (q' : Q' ⟶ V') (u' : Ur' ⟶ U') (v' : Vr' ⟶ V')
     (pP' : PP' ⟶ Ur') (qP' : PP' ⟶ Vr') (j' : PP' ⟶ Q')
     (hu : Stacks.Thickenings.IsThickening u') (hv : Stacks.Thickenings.IsThickening v')
     (hj : Stacks.Thickenings.IsThickening j')
     (hjp : j' ≫ p' = pP' ≫ u') (hjq : j' ≫ q' = qP' ≫ v')
     (hmono : Mono (pullback.lift p' q' (terminal.hom_ext _ _) :
-      Q' ⟶ pullback (terminal.from U') (terminal.from V')))
-    (hlft : LocallyOfFiniteType (pullback.lift p' q' (terminal.hom_ext _ _) :
-      Q' ⟶ pullback (terminal.from U') (terminal.from V')))
-    (hPaff : IsAffine PP')
+      Q' ⟶ Limits.pullback (terminal.from U') (terminal.from V')))
+    (hlft : AlgebraicGeometry.LocallyOfFiniteType (pullback.lift p' q' (terminal.hom_ext _ _) :
+      Q' ⟶ Limits.pullback (terminal.from U') (terminal.from V')))
+    (hPaff : AlgebraicGeometry.IsAffine PP')
     (hPsurj : Function.Surjective (globalSectionsTensorLift pP' qP')) :
-    IsAffine Q' ∧ Function.Surjective (globalSectionsTensorLift p' q') := by
+    AlgebraicGeometry.IsAffine Q' ∧ Function.Surjective (globalSectionsTensorLift p' q') := by
   have _ := hPaff
   obtain ⟨-, hUsurj⟩ := isAffine_and_surjective_appTop_of_isThickening u' hu
   obtain ⟨-, hVsurj⟩ := isAffine_and_surjective_appTop_of_isThickening v' hv
   have hsurj' : Function.Surjective (globalSectionsTensorLift (pP' ≫ u') (qP' ≫ v')) :=
     surjective_globalSectionsTensorLift_comp pP' qP' u' v' hPsurj hUsurj hVsurj
-  have hci : IsClosedImmersion
+  have hci : AlgebraicGeometry.IsClosedImmersion
       (pullback.lift (pP' ≫ u') (qP' ≫ v') (terminal.hom_ext _ _) :
-        PP' ⟶ pullback (terminal.from U') (terminal.from V')) :=
+        PP' ⟶ Limits.pullback (terminal.from U') (terminal.from V')) :=
     (isClosedImmersion_pullbackLift_terminal_iff _ _).mpr ⟨hPaff, hsurj'⟩
   have _ := hmono
   have _ := hlft
-  have hci' : IsClosedImmersion
+  have hci' : AlgebraicGeometry.IsClosedImmersion
       (j' ≫ (pullback.lift p' q' (terminal.hom_ext _ _) :
-        Q' ⟶ pullback (terminal.from U') (terminal.from V'))) := by
+        Q' ⟶ Limits.pullback (terminal.from U') (terminal.from V'))) := by
     rw [comp_pullback_lift_terminal, hjp, hjq]; exact hci
   exact (isClosedImmersion_pullbackLift_terminal_iff p' q').mp
     (isClosedImmersion_of_isThickening_of_mono
       (pullback.lift p' q' (terminal.hom_ext _ _) :
-        Q' ⟶ pullback (terminal.from U') (terminal.from V')) hj hci')
+        Q' ⟶ Limits.pullback (terminal.from U') (terminal.from V')) hj hci')
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A cartesian square of two morphisms out of universe-lifted Yoneda presheaves is a base
 change of the absolute diagonal.** This is `Stacks.Spaces.isPullback_diag_prodMap` with the
@@ -216,12 +218,12 @@ product over the site's terminal object, which the structure functor to schemes 
 the morphism from a fibre product to the product over the terminal scheme is an immersion. -/
 private theorem isImmersion_toScheme_prodLiftTerminal
     [HasBinaryProducts (BigFppfOver B S hS)] (U V : BigFppfOver B S hS) :
-    IsImmersion (pullback.lift
+    AlgebraicGeometry.IsImmersion (pullback.lift
       ((BigFppfOver.toScheme B S hS).map (prod.fst : U ⨯ V ⟶ U))
       ((BigFppfOver.toScheme B S hS).map (prod.snd : U ⨯ V ⟶ V))
       (terminal.hom_ext _ _) :
         (BigFppfOver.toScheme B S hS).obj (U ⨯ V) ⟶
-          pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj U))
+          Limits.pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj U))
             (terminal.from ((BigFppfOver.toScheme B S hS).obj V))) := by
   have _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
@@ -357,13 +359,13 @@ theorem hasAffineIntersectionsULift_of_isReduction
   have hmono1 : Mono (prod.lift p q) := (uliftYoneda.{u + 1}).mono_of_mono_map hmono0
   have hmono2 : Mono ((BigFppfOver.toScheme B S hS).map (prod.lift p q)) :=
     preserves_mono_of_preservesLimit _ _
-  have hlft2 : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (prod.lift p q)) :=
+  have hlft2 : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (prod.lift p q)) :=
     hlft.property _ _ (prod.lift p q) hprod
   have himm := isImmersion_toScheme_prodLiftTerminal B S hS U V
   have hfac2 : (pullback.lift ((BigFppfOver.toScheme B S hS).map p)
         ((BigFppfOver.toScheme B S hS).map q) (terminal.hom_ext _ _) :
         (BigFppfOver.toScheme B S hS).obj Q ⟶
-          pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj U))
+          Limits.pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj U))
             (terminal.from ((BigFppfOver.toScheme B S hS).obj V))) =
       (BigFppfOver.toScheme B S hS).map (prod.lift p q) ≫
         pullback.lift ((BigFppfOver.toScheme B S hS).map (prod.fst : U ⨯ V ⟶ U))
@@ -386,7 +388,7 @@ theorem hasAffineIntersectionsULift_of_isReduction
 
 /-! ### Stacks 0AJ6 -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0AJ6.** Let `X` be a formal algebraic space over `S` and let `i : X_red ⟶ X` be a
 reduction of `X`, presented by a presheaf `Xred` of `Type u` together with an isomorphism from
@@ -469,3 +471,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

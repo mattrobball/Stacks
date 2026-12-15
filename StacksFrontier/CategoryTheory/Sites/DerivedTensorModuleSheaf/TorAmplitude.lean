@@ -61,7 +61,7 @@ section Preadditive
 variable [Preadditive 𝒜] [Linear R 𝒜]
 
 /-- An object killed by the elements of a set is killed by the ideal they generate. -/
-theorem smul_id_eq_zero_of_mem_span {s : Set R} {X : 𝒜} (hX : ∀ x ∈ s, x • 𝟙 X = 0) {x : R}
+theorem _root_.Stacks.CategoryTheory.Linear.smul_id_eq_zero_of_mem_span {s : Set R} {X : 𝒜} (hX : ∀ x ∈ s, x • 𝟙 X = 0) {x : R}
     (hx : x ∈ Ideal.span s) : x • 𝟙 X = 0 := by
   induction hx using Submodule.span_induction with
   | mem x hx => exact hX x hx
@@ -75,7 +75,7 @@ variable [Abelian 𝒜] [Linear R 𝒜]
 
 /-- **An object killed by `Iⁿ⁺¹` is an extension of an object killed by `Iⁿ` by an object killed
 by `I`**, for a finitely generated ideal `I`. -/
-theorem exists_shortExact_smul_id_eq_zero {I : Ideal R} (hI : I.FG) {n : ℕ} {X : 𝒜}
+theorem _root_.Stacks.CategoryTheory.Linear.exists_shortExact_smul_id_eq_zero {I : Ideal R} (hI : I.FG) {n : ℕ} {X : 𝒜}
     (hX : ∀ x ∈ I ^ (n + 1), x • 𝟙 X = 0) :
     ∃ S : ShortComplex 𝒜, S.ShortExact ∧ S.X₂ = X ∧ (∀ x ∈ I, x • 𝟙 S.X₁ = 0) ∧
       ∀ x ∈ I ^ n, x • 𝟙 S.X₃ = 0 := by
@@ -85,7 +85,7 @@ theorem exists_shortExact_smul_id_eq_zero {I : Ideal R} (hI : I.FG) {n : ℕ} {X
     ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _))
       inferInstance inferInstance, rfl, ?_, ?_⟩
   · rw [← hs]
-    refine fun x hx => smul_id_eq_zero_of_mem_span (fun x hx => ?_) hx
+    refine fun x hx => Stacks.CategoryTheory.Linear.smul_id_eq_zero_of_mem_span (fun x hx => ?_) hx
     refine (cancel_mono (kernel.ι φ)).1 ?_
     have h : kernel.ι φ ≫ φ ≫ Pi.π (fun _ : s => X) ⟨x, hx⟩ = 0 := by
       rw [← Category.assoc, kernel.condition, zero_comp]
@@ -270,7 +270,7 @@ theorem isZero_homology_tensor_of_smul_id_eq_zero (hI : I.FG)
     exact (DerivedCategory.homologyFunctor _ i).map_isZero
       ((tensorRight K).map_isZero ((DerivedCategory.singleFunctor _ 0).map_isZero hz))
   | succ n ih =>
-    obtain ⟨S, hS, rfl, h₁, h₃⟩ := Linear.exists_shortExact_smul_id_eq_zero hI hG
+    obtain ⟨S, hS, rfl, h₁, h₃⟩ := CategoryTheory.Linear.exists_shortExact_smul_id_eq_zero hI hG
     obtain ⟨_, _, _, hT⟩ :=
       Stacks.ConstantSheaf.exists_distTriang_map_singleTriangle (tensorRight K) S hS
     exact ((DerivedCategory.homologyFunctor _ 0).homologySequence_exact₂ _ hT i).isZero_X₂
@@ -289,7 +289,7 @@ theorem nonempty_restrictScalars_homology_tensor_derivedExtendScalars_iso (f : �
   let R := restrictScalars J f
   obtain ⟨e⟩ := nonempty_restrictScalars_tensor_derivedExtendScalars_iso f
     ((DerivedCategory.singleFunctor _ 0).obj F) K
-  exact ⟨((R.mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+  exact ⟨(((CategoryTheory.Functor.mapDerivedCategoryHomologyIso R i)).app _).symm ≪≫
     (DerivedCategory.homologyFunctor _ i).mapIso
       (e ≪≫ ((R.mapDerivedCategorySingleFunctor 0).app F ⊗ᵢ Iso.refl K))⟩
 

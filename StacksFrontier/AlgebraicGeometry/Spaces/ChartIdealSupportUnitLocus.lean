@@ -83,17 +83,19 @@ support appears carry none.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
 
@@ -211,7 +213,7 @@ theorem forall_mem_chartUnitLocusPreimage_openChart (A : SmallEtale B S hS X.obj
     (x : chartScheme (openChart B S hS X.obj A V)) :
     x ∈ chartUnitLocusPreimage B S hS X I (openChart B S hS X.obj A V) := by
   have hmem := (mem_chartUnitLocusPreimage_iff B S hS X I A _).1
-    (hV ((Scheme.Opens.range_ι V).le ⟨x, rfl⟩))
+    (hV ((AlgebraicGeometry.Scheme.Opens.range_ι V).le ⟨x, rfl⟩))
   rwa [mem_chartUnitLocusPreimage_iff, ← chartSchemeToPoints_ι_openChart]
 
 /-- **`ℐ` is the whole structure sheaf over the étale chart cut out by a Zariski open of the
@@ -263,7 +265,7 @@ theorem mem_chartUnitLocusPreimage_of_mem_support_compl (A : SmallEtale B S hS X
       (chartScheme A).Opens)) :
     x ∈ chartUnitLocusPreimage B S hS X I A := by
   obtain ⟨V, hxV, hV⟩ := (mem_support_compl_iff_exists_affineOpen B S hS X I hI A x).1 hx
-  obtain ⟨x', hx'⟩ := (Scheme.Opens.range_ι V.val).ge hxV
+  obtain ⟨x', hx'⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι V.val).ge hxV
   have h2 : chartSchemeToPoints B S hS X.obj A x =
       chartSchemeToPoints B S hS X.obj (openChart B S hS X.obj A V.val) x' := by
     subst hx'
@@ -310,3 +312,4 @@ theorem exists_mem_support_compl_chartSchemeToPoints_eq (A : SmallEtale B S hS X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

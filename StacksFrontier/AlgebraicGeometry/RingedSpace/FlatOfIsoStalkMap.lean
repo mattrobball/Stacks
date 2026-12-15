@@ -29,13 +29,15 @@ the skyscraper functor.
   injective `𝒪_X`-module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of ringed spaces is flat at `x` as soon as its germ map at `x` is invertible:
 a bijective ring homomorphism is flat. -/
@@ -49,6 +51,7 @@ theorem isFlat_of_isIso_stalkMap {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f
   fun x => isFlatAt_of_isIso_stalkMap f x (h x)
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **The inverse-image projection is flat.** For any continuous map `i : Z ⟶ X` of topological
 spaces, the canonical morphism of ringed spaces `(Z, i⁻¹𝒪_X) ⟶ (X, 𝒪_X)` is flat: its germ map
@@ -81,3 +84,4 @@ theorem preservesInjectiveObjects_modulePushforward_inverseImageProjection
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

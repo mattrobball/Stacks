@@ -37,7 +37,7 @@ in the statement shape of `Stacks.Duality.singleFunctorExteriorPowerIsoRelativeD
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,11 +62,11 @@ theorem nonempty_singleFunctor_exteriorPower_iso_relativeDualizingComplex_of_isP
     haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace h
     haveI : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated h
     ((DerivedCategory.singleFunctor Y.Modules (-d)).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials h) d) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials h) d) ≅
       (relativeDualizingComplex h (isQuasicoherent_homology_derivedPushforward_of_qcqs h)
         (DerivedPushforward.derivedStructureSheaf T)).obj) →
     Nonempty ((DerivedCategory.singleFunctor X.Modules (-d)).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f) d) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d) ≅
       (relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf S)).obj) := by
   intro ψ₀
@@ -77,11 +77,11 @@ theorem nonempty_singleFunctor_exteriorPower_iso_relativeDualizingComplex_of_isP
   have : Smooth h := SmoothOfRelativeDimension.smooth d h
   have h0 := isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat sq
     (DerivedPushforward.derivedStructureSheaf T)
-  have := Scheme.Hom.isIso_relativeDifferentialFormsMap_of_isPullback q' h f q sq (d : ℤ)
+  have := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_isPullback q' h f q sq (d : ℤ)
   exact ⟨(DerivedCategory.singleFunctor X.Modules (-d)).mapIso
-      (asIso (Scheme.Hom.relativeDifferentialFormsMap q' h f q sq.w (d : ℤ))).symm ≪≫
+      (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap q' h f q sq.w (d : ℤ))).symm ≪≫
     (derivedPullbackSingleIsoOfIsFlat q' _
-      (ProperSmoothDeRham.isFlat_relativeDifferentialForms h d) (-d)).symm ≪≫
+      (AlgebraicGeometry.ProperSmoothDeRham.isFlat_relativeDifferentialForms h d) (-d)).symm ≪≫
     (derivedPullback q').mapIso ψ₀ ≪≫
     (ι _).mapIso (@asIso _ _ _ _ _ h0) ≪≫
     (ι _).mapIso ((twistedInverseImage f _).mapIso
@@ -93,22 +93,22 @@ relative dimension `d` over a Noetherian scheme, to which `H` applies. -/
 theorem nonempty_singleFunctor_exteriorPower_iso_relativeDualizingComplex_of_noetherian
     {X S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) (d : ℕ)
     [SmoothOfRelativeDimension d f] [IsProper f]
-    (H : ∀ {Y T : Scheme.{u}} [IsNoetherian T] (h : Y ⟶ T) [SmoothOfRelativeDimension d h]
+    (H : ∀ {Y T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] (h : Y ⟶ T) [SmoothOfRelativeDimension d h]
       [IsProper h],
       haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace h
       haveI : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated h
       Nonempty ((DerivedCategory.singleFunctor Y.Modules (-d)).obj
-          (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials h) d) ≅
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials h) d) ≅
         (relativeDualizingComplex h (isQuasicoherent_homology_derivedPushforward_of_qcqs h)
           (DerivedPushforward.derivedStructureSheaf T)).obj)) :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
     Nonempty ((DerivedCategory.singleFunctor X.Modules (-d)).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f) d) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d) ≅
       (relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf S)).obj) := by
   obtain ⟨T, Y, h, q, q', hT, hh, hs, sq⟩ :=
-    exists_isPullback_isNoetherian_smoothOfRelativeDimension f d
+    AlgebraicGeometry.exists_isPullback_isNoetherian_smoothOfRelativeDimension f d
   obtain ⟨ψ₀⟩ := H h
   exact nonempty_singleFunctor_exteriorPower_iso_relativeDualizingComplex_of_isPullback sq d ψ₀
 

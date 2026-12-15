@@ -25,11 +25,13 @@ and formally unramified, the last because the kernel of the diagonal is idempote
 * [Stacks Project, Tag 08WD](https://stacks.math.columbia.edu/tag/08WD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -98,7 +100,7 @@ end StageEtale
 
 section ChartEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [TopologicalSpace A]
   [IsTopologicalRing A] [IsLinearTopology A A] (D : QuotientSystem B S hS A)
 
@@ -181,7 +183,7 @@ theorem isRepresentableEtale_comp_of_isRigEtale_of_isRigSurjective_diagonal
   have hmap : (a ≫ q) ≫ 𝟙 _ = eU.hom ≫ formalSpectrumMap hAw c := (Category.comp_id _).trans heq
   let m := pullback.map (a ≫ q) (a ≫ q) (formalSpectrumMap hAw c) (formalSpectrumMap hAw c)
     eU.hom eU.hom (𝟙 _) hmap hmap
-  let epres : pullback (formalSpectrumMap hAw c) (formalSpectrumMap hAw c) ≅ formalSpectrum EP :=
+  let epres : Limits.pullback (formalSpectrumMap hAw c) (formalSpectrumMap hAw c) ≅ formalSpectrum EP :=
     (asIso m).symm ≪≫ eP
   have hepres₁ : formalSpectrumMap hBuw ρ₁ =
       epres.inv ≫ pullback.fst (formalSpectrumMap hAw c) (formalSpectrumMap hAw c) := by
@@ -196,7 +198,7 @@ theorem isRepresentableEtale_comp_of_isRigEtale_of_isRigSurjective_diagonal
   obtain ⟨hε₁, hε₂⟩ := hε ρ₁ ρ₂ hepres₁ hepres₂
   let μ' := μ.toRingHom.comp ε.toRingHom
   have hμ'c : Continuous μ' := μ.continuous.comp hεc
-  have hμε : ∀ (ρ : ContinuousHom EU EP) (pr : pullback (a ≫ q) (a ≫ q) ⟶ U)
+  have hμε : ∀ (ρ : ContinuousHom EU EP) (pr : Limits.pullback (a ≫ q) (a ≫ q) ⟶ U)
       (ι : Bu →+* _),
       pullback.diagonal (a ≫ q) ≫ pr = 𝟙 U →
       formalSpectrumMap hBuw ρ = eP.inv ≫ pr ≫ eU.hom →
@@ -248,3 +250,4 @@ end ChartEtale
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

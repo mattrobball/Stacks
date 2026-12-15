@@ -93,17 +93,19 @@ against `1` — so no separate bridge is required and the registration is uncond
 * [Stacks Project, Tag 0CWA](https://stacks.math.columbia.edu/tag/0CWA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An element of `\ker(R ⟶ A) • N` dies in `N ⊗[R] A`. -/
 private theorem tmul_eq_zero_of_mem_ker_smul_top {R A N : Type*} [CommRing R] [CommRing A]
@@ -128,7 +130,7 @@ theorem BigFppfOver.appTop_appTop {T T' : BigFppfOver B S hS} (g : T' ⟶ T) (r 
       B.inclusion.map T'.hom := by
     change B.inclusion.map g.left ≫ B.inclusion.map T.hom = B.inclusion.map T'.hom
     rw [← Functor.map_comp, Over.w]
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using
     congrArg (fun k : (BigFppfOver.toScheme B S hS).obj T' ⟶ B.inclusion.obj (B.obj hS) =>
       k.appTop.hom r) hw
 
@@ -142,27 +144,27 @@ contained in the site, and their open immersions are morphisms over `S`. -/
 theorem BigFppfOver.exists_finite_affine_cover_appTop_injective (T : BigFppfOver B S hS)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj T)] :
     ∃ (ι : Type u) (_ : Fintype ι) (A : ι → BigFppfOver B S hS)
-      (_ : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (A i)))
+      (_ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (A i)))
       (g : ∀ i, A i ⟶ T),
       ∀ x : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤),
         (∀ i, ((BigFppfOver.toScheme B S hS).map (g i)).appTop.hom x = 0) → x = 0 := by
   classical
-  let 𝒰 : Scheme.OpenCover.{u, u} ((BigFppfOver.toScheme B S hS).obj T) :=
+  let 𝒰 : AlgebraicGeometry.Scheme.OpenCover.{u, u} ((BigFppfOver.toScheme B S hS).obj T) :=
     ((BigFppfOver.toScheme B S hS).obj T).affineCover.finiteSubcover
   have hc : ∀ i, B.Contains (𝒰.X i) := fun i =>
     B.contains_of_isOpenImmersion (𝒰.f i) T.left.property
   exact ⟨𝒰.I₀, inferInstance,
     fun i => BigFppfOver.mk B S hS (hc i) (𝒰.f i ≫ B.inclusion.map T.hom),
-    fun i => show IsAffine (𝒰.X i) from inferInstance,
+    fun i => show AlgebraicGeometry.IsAffine (𝒰.X i) from inferInstance,
     fun i => Over.homMk (ObjectProperty.homMk (X := B.obj (hc i)) (Y := T.left) (𝒰.f i))
       (by apply ObjectProperty.hom_ext; rfl),
-    fun x hx => Scheme.zero_of_zero_cover x 𝒰 hx⟩
+    fun x hx => AlgebraicGeometry.Scheme.zero_of_zero_cover x 𝒰 hx⟩
 
 namespace Space
 
 namespace ModuleMapFlatTargetSituation
 
-variable [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
+variable [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
 
 /-! ### Transferring the vanishing along a morphism of the site -/
 
@@ -218,8 +220,8 @@ the members into the vanishing over `T`, and
 `Stacks.Flattening.mem_ker_smul_top_of_tmul_eq_zero` reads it back as membership in the single
 ideal of `T`. -/
 theorem val_app_mem_ker_smul_top_of_isZeroAt_of_quasiCompact (T : BigFppfOver B S hS)
-    (hqc : QuasiCompact (B.inclusion.map T.hom)) (V : SmallEtale B S hS D.X.obj)
-    (hV : IsAffine (chartScheme V))
+    (hqc : AlgebraicGeometry.QuasiCompact (B.inclusion.map T.hom)) (V : SmallEtale B S hS D.X.obj)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T)) :
     letI : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
@@ -233,9 +235,9 @@ theorem val_app_mem_ker_smul_top_of_isZeroAt_of_quasiCompact (T : BigFppfOver B 
   let : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
     Module.compHom _ (chartToBaseRingHom B S hS D.X V)
   have : Module.Flat Γ(S, ⊤) (D.G.val.obj (op V) : Type u) := flat_sections_G B S hS D V hV
-  have : IsAffine (B.inclusion.obj (B.obj hS)) := ‹IsAffine S›
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (B.obj hS)) := ‹AlgebraicGeometry.IsAffine S›
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) :=
-    QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map T.hom)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map T.hom)
   obtain ⟨ι, hι, A, hAaff, g, hginj⟩ :=
     BigFppfOver.exists_finite_affine_cover_appTop_injective B S hS T
   let : Algebra Γ(S, ⊤) (Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) : Type u) :=
@@ -271,7 +273,7 @@ and
 turns that into `u_Z = 0`. -/
 @[stacks 083K "main clause"]
 theorem exists_closedSubscheme_isZeroAt_of_isZeroAt_of_quasiCompact (T : BigFppfOver B S hS)
-    (hqc : QuasiCompact (B.inclusion.map T.hom))
+    (hqc : AlgebraicGeometry.QuasiCompact (B.inclusion.map T.hom))
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T)) :
     ∃ Z : BigFppfOver B S hS,
@@ -311,11 +313,11 @@ shape the source states. -/
 theorem exists_fg_ideal_isZeroAt_specQuotient_of_quasiCompact
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F)
     (hcpt : CompactSpace (points B S hS (schemeTheoreticSupport B S hS D.X D.F).toFunctor))
-    (T : BigFppfOver B S hS) (hqc : QuasiCompact (B.inclusion.map T.hom))
+    (T : BigFppfOver B S hS) (hqc : AlgebraicGeometry.QuasiCompact (B.inclusion.map T.hom))
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T)) :
     ∃ J : Ideal Γ(S, ⊤), J.FG ∧
-      LocallyOfFinitePresentation (specQuotientToBase S J) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (specQuotientToBase S J) ∧
       Nonempty (T ⟶ specQuotientOver B S hS J) ∧
       (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
         (D.specQuotientTest B S hS J) := by
@@ -349,12 +351,12 @@ with `Z = \Spec(\Gamma(S, ⊤)/J)`, whose closed immersion into `S` is
 theorem exists_closedSubscheme_isZeroAt_locallyOfFinitePresentation_of_isZeroAt_of_quasiCompact
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F)
     (hcpt : CompactSpace (points B S hS (schemeTheoreticSupport B S hS D.X D.F).toFunctor))
-    (T : BigFppfOver B S hS) (hqc : QuasiCompact (B.inclusion.map T.hom))
+    (T : BigFppfOver B S hS) (hqc : AlgebraicGeometry.QuasiCompact (B.inclusion.map T.hom))
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T)) :
     ∃ Z : BigFppfOver B S hS,
       _root_.AlgebraicGeometry.IsClosedImmersion (B.inclusion.map Z.hom) ∧
-        LocallyOfFinitePresentation (B.inclusion.map Z.hom) ∧ Nonempty (T ⟶ Z) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map Z.hom) ∧ Nonempty (T ⟶ Z) ∧
         (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
           (D.baseTest B S hS Z) := by
   obtain ⟨J, -, hJfp, hJT, hJ⟩ :=
@@ -368,3 +370,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

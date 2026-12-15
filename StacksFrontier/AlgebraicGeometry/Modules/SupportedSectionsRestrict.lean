@@ -47,13 +47,15 @@ is imported rather than restated here, along with the submodule transport
 * [Stacks Project, Tag 080D](https://stacks.math.columbia.edu/tag/080D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -79,23 +81,23 @@ corresponding section of `F` over the image open is supported in `Z`. -/
 public lemma mem_supportedSectionsSubmodule_restrict_iff {Y : Scheme.{u}} (j : Y ⟶ X)
     [IsOpenImmersion j] (Z : Set X) (F : X.Modules) (U : Y.Opens) (s : Γ(F.restrict j, U)) :
     s ∈ (supportedSectionsSubmodule (j.base ⁻¹' Z) (F.restrict j)).toSubmodule.obj (op U) ↔
-      (restrictAppIso j F U).hom s ∈
+      (AlgebraicGeometry.Scheme.Modules.restrictAppIso j F U).hom s ∈
         (supportedSectionsSubmodule Z F).toSubmodule.obj (op (j ''ᵁ U)) := by
   rw [mem_supportedSectionsSubmodule_iff, mem_supportedSectionsSubmodule_iff]
   have key (x : Y) (hx : x ∈ U) :
-      (restrictStalkNatIso j x).hom.app F ((F.restrict j).presheaf.germ U x hx s) =
-        F.presheaf.germ (j ''ᵁ U) (j.base x) ⟨x, hx, rfl⟩ ((restrictAppIso j F U).hom s) :=
-    ConcreteCategory.congr_hom (germ_restrictStalkNatIso_hom_app j x F hx) s
+      (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x).hom.app F ((F.restrict j).presheaf.germ U x hx s) =
+        F.presheaf.germ (j ''ᵁ U) (j.base x) ⟨x, hx, rfl⟩ ((AlgebraicGeometry.Scheme.Modules.restrictAppIso j F U).hom s) :=
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Modules.germ_restrictStalkNatIso_hom_app j x F hx) s
   constructor
   · intro hs y hy hyZ
     obtain ⟨x, hx, rfl⟩ := hy
     refine (key x hx).symm.trans ?_
     refine Eq.trans (congrArg (ConcreteCategory.hom
-      ((restrictStalkNatIso j x).hom.app F)) (hs x hx hyZ)) ?_
+      ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x).hom.app F)) (hs x hx hyZ)) ?_
     exact map_zero _
   · intro hs x hx hxZ
     refine (ConcreteCategory.bijective_of_isIso
-      ((restrictStalkNatIso j x).hom.app F)).injective ?_
+      ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x).hom.app F)).injective ?_
     exact ((key x hx).trans (hs (j.base x) ⟨x, hx, rfl⟩ hxZ)).trans (map_zero _).symm
 
 /-- `AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_restrict_iff` with the
@@ -104,7 +106,7 @@ public lemma mem_supportedSectionsSubmodule_restrict_iff' {Y : Scheme.{u}} (j : 
     [IsOpenImmersion j] (Z : Set X) (Z' : Set Y) (hZ : Z' = j.base ⁻¹' Z) (F : X.Modules)
     (U : Y.Opens) (s : Γ(F.restrict j, U)) :
     s ∈ (supportedSectionsSubmodule Z' (F.restrict j)).toSubmodule.obj (op U) ↔
-      (restrictAppIso j F U).hom s ∈
+      (AlgebraicGeometry.Scheme.Modules.restrictAppIso j F U).hom s ∈
         (supportedSectionsSubmodule Z F).toSubmodule.obj (op (j ''ᵁ U)) := by
   subst hZ
   exact mem_supportedSectionsSubmodule_restrict_iff j Z F U s
@@ -143,7 +145,7 @@ public lemma supportedSectionsRestrictIso_hom_ι {Y : Scheme.{u}} (j : Y ⟶ X)
     [IsOpenImmersion j] (Z : Set X) (F : X.Modules) :
     (supportedSectionsRestrictIso j Z F).hom ≫
         supportedSectionsι (j.base ⁻¹' Z) (F.restrict j) =
-      (restrictFunctor j).map (supportedSectionsι Z F) :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map (supportedSectionsι Z F) :=
   rfl
 
 /-- **The quotient by the sections supported in a subset commutes with pullback along an open
@@ -152,14 +154,14 @@ public def pullbackSupportedQuotientIso {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenIm
     (Z : Set X) (F : X.Modules) :
     (Scheme.Modules.pullback j).obj (cokernel (supportedSectionsι Z F)) ≅
       cokernel (supportedSectionsι (j.base ⁻¹' Z) ((Scheme.Modules.pullback j).obj F)) :=
-  ((restrictFunctorIsoPullback j).app (cokernel (supportedSectionsι Z F))).symm ≪≫
-    PreservesCokernel.iso (restrictFunctor j) (supportedSectionsι Z F) ≪≫
-    cokernel.mapIso ((restrictFunctor j).map (supportedSectionsι Z F))
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app (cokernel (supportedSectionsι Z F))).symm ≪≫
+    PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.restrictFunctor j) (supportedSectionsι Z F) ≪≫
+    cokernel.mapIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map (supportedSectionsι Z F))
       (supportedSectionsι (j.base ⁻¹' Z) (F.restrict j))
       (supportedSectionsRestrictIso j Z F) (Iso.refl _)
       (by rw [Iso.refl_hom, Category.comp_id, supportedSectionsRestrictIso_hom_ι]) ≪≫
     _root_.Stacks.SupportedQuotient.supportedSectionsCokernelIso (j.base ⁻¹' Z)
-      ((restrictFunctorIsoPullback j).app F)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app F)
 
 /-- **The quotient by the sections supported in a subset is computed on an open.** This is
 `AlgebraicGeometry.Scheme.Modules.pullbackSupportedQuotientIso` with the subset on the source
@@ -176,3 +178,4 @@ public def supportedQuotientRestrictIso {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenIm
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

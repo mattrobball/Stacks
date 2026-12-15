@@ -50,11 +50,13 @@ from.
 
 @[expose] public section
 
-open CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-variable {C : Type*} [Category* C] [Abelian C]
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
 
 /-- The quotient of the source of a morphism by its kernel maps to the target of the morphism:
 the morphism factors through the projection onto that quotient. -/
@@ -73,10 +75,10 @@ theorem cokernel_π_cokernelKernelSubobjectDesc {X Y : C} (f : X ⟶ Y) :
 factorization through the projection onto that quotient is a monomorphism. -/
 @[sga "3 IV 5.2.6" "abelian case"]
 instance mono_cokernelKernelSubobjectDesc {X Y : C} (f : X ⟶ Y) :
-    Mono (cokernelKernelSubobjectDesc f) := by
-  let e : cokernel (kernelSubobject f).arrow ≅ Abelian.coimage f :=
-    cokernel.mapIso _ _ (kernelSubobjectIso f) (Iso.refl _) (by simp)
-  have he : e.hom ≫ Abelian.factorThruCoimage f = cokernelKernelSubobjectDesc f := by
+    CategoryTheory.Mono (cokernelKernelSubobjectDesc f) := by
+  let e : cokernel (kernelSubobject f).arrow ≅ CategoryTheory.Abelian.coimage f :=
+    cokernel.mapIso _ _ (kernelSubobjectIso f) (CategoryTheory.Iso.refl _) (by simp)
+  have he : e.hom ≫ CategoryTheory.Abelian.factorThruCoimage f = cokernelKernelSubobjectDesc f := by
     apply coequalizer.hom_ext
     simp [e, cokernelKernelSubobjectDesc, cokernel.mapIso, cokernel.map]
   rw [← he]
@@ -85,38 +87,39 @@ instance mono_cokernelKernelSubobjectDesc {X Y : C} (f : X ⟶ Y) :
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-variable {D₁ : Type*} {D₂ : Type*} [Category* D₁] [Category* D₂] [Abelian D₁] [Abelian D₂]
+variable {D₁ : Type*} {D₂ : Type*} [Category* D₁] [Category* D₂] [CategoryTheory.Abelian D₁] [CategoryTheory.Abelian D₂]
   {L : D₂ ⥤ D₁} {R : D₁ ⥤ D₂}
 
 /-- **The quotient of `M` attached to a quotient of `N ≅ R M`**, for a fully faithful right
 adjoint `R` of `L`: the composite `M ≅ L R M ≅ L N ⟶ L(N / K)`, whose first map is the inverse of
 the counit. -/
 noncomputable def preimageQuotientMap (adj : L ⊣ R) [R.Full] [R.Faithful] {M : D₁} {N : D₂}
-    (c : N ≅ R.obj M) (K : Subobject N) : M ⟶ L.obj (cokernel K.arrow) :=
+    (c : N ≅ R.obj M) (K : CategoryTheory.Subobject N) : M ⟶ L.obj (cokernel K.arrow) :=
   CategoryTheory.inv (adj.counit.app M) ≫ L.map (c.inv ≫ cokernel.π K.arrow)
 
 /-- **The quotient of `M` attached to a quotient of `N ≅ R M`**, recorded by its kernel: the
 kernel of `CategoryTheory.Adjunction.preimageQuotientMap`. -/
 noncomputable def preimageQuotient (adj : L ⊣ R) [R.Full] [R.Faithful] {M : D₁} {N : D₂}
-    (c : N ≅ R.obj M) (K : Subobject N) : Subobject M :=
-  kernelSubobject (adj.preimageQuotientMap c K)
+    (c : N ≅ R.obj M) (K : CategoryTheory.Subobject N) : CategoryTheory.Subobject M :=
+  kernelSubobject ((Adjunction.preimageQuotientMap adj c K))
 
 /-- The quotient map attached to a quotient is an epimorphism, `L` being a left adjoint. -/
 instance epi_preimageQuotientMap (adj : L ⊣ R) [R.Full] [R.Faithful] {M : D₁} {N : D₂}
-    (c : N ≅ R.obj M) (K : Subobject N) : Epi (adj.preimageQuotientMap c K) := by
+    (c : N ≅ R.obj M) (K : CategoryTheory.Subobject N) : CategoryTheory.Epi ((Adjunction.preimageQuotientMap adj c K)) := by
   have := adj.isLeftAdjoint
   unfold preimageQuotientMap
   infer_instance
 
-omit [Abelian D₁] in
+omit [CategoryTheory.Abelian D₁] in
 /-- **The image under `R` of the quotient map attached to a quotient**, read through `c`, is the
 quotient map followed by the unit of the adjunction at the quotient. -/
 theorem comp_map_preimageQuotientMap (adj : L ⊣ R) [R.Full] [R.Faithful] {M : D₁} {N : D₂}
-    (c : N ≅ R.obj M) (K : Subobject N) :
-    c.hom ≫ R.map (adj.preimageQuotientMap c K) =
+    (c : N ≅ R.obj M) (K : CategoryTheory.Subobject N) :
+    c.hom ≫ R.map ((Adjunction.preimageQuotientMap adj c K)) =
       cokernel.π K.arrow ≫ adj.unit.app (cokernel K.arrow) := by
-  rw [preimageQuotientMap, Functor.map_comp, Functor.map_inv, adj.inv_counit_map]
+  rw [preimageQuotientMap, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv, adj.inv_counit_map]
   simp
 
 /-- **The image quotient of the quotient attached to a quotient** is the quotient followed by the
@@ -124,59 +127,59 @@ unit: the projection `N ≅ R M ⟶ R(M / K')` onto the image of the quotient by
 `CategoryTheory.Adjunction.preimageQuotientMap`, followed by the image under `R` of the
 identification of `M / K'` with `L(N / K)`, is `N ⟶ N / K ⟶ R L (N / K)`. -/
 theorem comp_map_cokernel_π_preimageQuotientMap (adj : L ⊣ R) [R.Full] [R.Faithful] {M : D₁}
-    {N : D₂} (c : N ≅ R.obj M) (K : Subobject N) :
-    (c.hom ≫ R.map (cokernel.π (kernelSubobject (adj.preimageQuotientMap c K)).arrow)) ≫
-        R.map (Abelian.cokernelKernelSubobjectIso (adj.preimageQuotientMap c K)).hom =
+    {N : D₂} (c : N ≅ R.obj M) (K : CategoryTheory.Subobject N) :
+    (c.hom ≫ R.map (cokernel.π (kernelSubobject ((Adjunction.preimageQuotientMap adj c K))).arrow)) ≫
+        R.map (Abelian.cokernelKernelSubobjectIso ((Adjunction.preimageQuotientMap adj c K))).hom =
       cokernel.π K.arrow ≫ adj.unit.app (cokernel K.arrow) := by
-  rw [Category.assoc, ← Functor.map_comp, ← Abelian.cokernelKernelSubobjectIso_inv_comp,
-    Category.assoc, Iso.inv_hom_id, Category.comp_id, comp_map_preimageQuotientMap]
+  rw [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, ← Abelian.cokernelKernelSubobjectIso_inv_comp,
+    CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id, comp_map_preimageQuotientMap]
 
 /-- The quotient of `M` by the kernel of the quotient map attached to `N ⟶ N / K` is
 `L(N / K)`. -/
 noncomputable def preimageQuotientCokernelIso (adj : L ⊣ R) [R.Full] [R.Faithful] {M : D₁}
-    {N : D₂} (c : N ≅ R.obj M) (K : Subobject N) :
-    cokernel (adj.preimageQuotient c K).arrow ≅ L.obj (cokernel K.arrow) :=
-  Abelian.cokernelKernelSubobjectIso (adj.preimageQuotientMap c K)
+    {N : D₂} (c : N ≅ R.obj M) (K : CategoryTheory.Subobject N) :
+    cokernel ((Adjunction.preimageQuotient adj c K)).arrow ≅ L.obj (cokernel K.arrow) :=
+  Abelian.cokernelKernelSubobjectIso ((Adjunction.preimageQuotientMap adj c K))
 
 /-- **A quotient whose unit is a monomorphism is the image of a quotient.**  If the unit
 `N / K ⟶ R L (N / K)` is a monomorphism, the kernel of the image quotient
 `N ≅ R M ⟶ R(M / K')` of the kernel `K'` of the quotient map
 `CategoryTheory.Adjunction.preimageQuotientMap` attached to `K` is `K`. -/
 theorem kernelSubobject_map_cokernel_π_preimageQuotientMap (adj : L ⊣ R) [R.Full] [R.Faithful]
-    {M : D₁} {N : D₂} (c : N ≅ R.obj M) (K : Subobject N)
-    (hK : Mono (adj.unit.app (cokernel K.arrow))) :
+    {M : D₁} {N : D₂} (c : N ≅ R.obj M) (K : CategoryTheory.Subobject N)
+    (hK : CategoryTheory.Mono (adj.unit.app (cokernel K.arrow))) :
     kernelSubobject
-        (c.hom ≫ R.map (cokernel.π (kernelSubobject (adj.preimageQuotientMap c K)).arrow)) =
+        (c.hom ≫ R.map (cokernel.π (kernelSubobject ((Adjunction.preimageQuotientMap adj c K))).arrow)) =
       K :=
   have := hK
-  (kernelSubobject_eq_of_comp_mono _ _ _
+  (Limits.kernelSubobject_eq_of_comp_mono _ _ _
     (comp_map_cokernel_π_preimageQuotientMap adj c K)).symm.trans
-    ((kernelSubobject_eq_of_comp_mono _ _ _ rfl).trans (kernelSubobject_cokernel_π K))
+    ((Limits.kernelSubobject_eq_of_comp_mono _ _ _ rfl).trans (Limits.kernelSubobject_cokernel_π K))
 
 /-- **The quotient attached to an image quotient is the quotient one started from**, when `L`
 preserves monomorphisms: for a quotient `M ⟶ M / K`, the quotient of `M` attached to the image
 quotient `N ≅ R M ⟶ R(M / K)` has kernel `K`. -/
 theorem preimageQuotient_kernelSubobject (adj : L ⊣ R) [R.Full] [R.Faithful]
-    [L.PreservesMonomorphisms] {M : D₁} {N : D₂} (c : N ≅ R.obj M) (K : Subobject M) :
-    adj.preimageQuotient c (kernelSubobject (c.hom ≫ R.map (cokernel.π K.arrow))) = K := by
+    [L.PreservesMonomorphisms] {M : D₁} {N : D₂} (c : N ≅ R.obj M) (K : CategoryTheory.Subobject M) :
+    (Adjunction.preimageQuotient adj c (kernelSubobject (c.hom ≫ R.map (cokernel.π K.arrow)))) = K := by
   set f := c.hom ≫ R.map (cokernel.π K.arrow)
-  have hfac : adj.preimageQuotientMap c (kernelSubobject f) ≫
+  have hfac : (Adjunction.preimageQuotientMap adj c (kernelSubobject f)) ≫
       L.map (Abelian.cokernelKernelSubobjectDesc f) ≫ adj.counit.app (cokernel K.arrow) =
         cokernel.π K.arrow := by
     have hnat := adj.counit.naturality (cokernel.π K.arrow)
-    simp only [Functor.comp_map, Functor.id_map] at hnat
-    rw [preimageQuotientMap, Category.assoc, ← Category.assoc (L.map _), ← L.map_comp,
-      Category.assoc, Abelian.cokernel_π_cokernelKernelSubobjectDesc, Iso.inv_hom_id_assoc,
-      hnat, IsIso.inv_hom_id_assoc]
-  rw [preimageQuotient, ← kernelSubobject_eq_of_comp_mono _ _ _ hfac, kernelSubobject_cokernel_π]
+    simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.id_map] at hnat
+    rw [preimageQuotientMap, CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc (L.map _), ← L.map_comp,
+      CategoryTheory.Category.assoc, Abelian.cokernel_π_cokernelKernelSubobjectDesc, CategoryTheory.Iso.inv_hom_id_assoc,
+      hnat, CategoryTheory.IsIso.inv_hom_id_assoc]
+  rw [preimageQuotient, ← Limits.kernelSubobject_eq_of_comp_mono _ _ _ hfac, Limits.kernelSubobject_cokernel_π]
 
 /-- For a comparison `e : P₂ ≅ P₁ ⋙ R` of functors into the two abelian categories, if the unit at
 the quotient `P₂ M / K` is a monomorphism then the conjugate of the kernel of the quotient map
 attached to `K` through `e` is `K`. -/
 theorem conjSubobject_kernelSubobject_preimageQuotientMap {C : Type*} [Category* C]
     {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} (adj : L ⊣ R) [R.Full] [R.Faithful] (e : P₂ ≅ P₁ ⋙ R)
-    {M : C} (K : Subobject (P₂.obj M)) (hK : Mono (adj.unit.app (cokernel K.arrow))) :
-    Functor.conjSubobject e (adj.preimageQuotient (e.app M) K) = K :=
+    {M : C} (K : CategoryTheory.Subobject (P₂.obj M)) (hK : CategoryTheory.Mono (adj.unit.app (cokernel K.arrow))) :
+    Functor.conjSubobject e ((Adjunction.preimageQuotient adj (e.app M) K)) = K :=
   kernelSubobject_map_cokernel_π_preimageQuotientMap adj (e.app M) K hK
 
 /-- For a comparison morphism `e : P₂ ⟶ P₁ ⋙ R` invertible at `M`, if the unit at the quotient
@@ -184,18 +187,19 @@ theorem conjSubobject_kernelSubobject_preimageQuotientMap {C : Type*} [Category*
 of the quotient attached to `K` through `e` is `K`. -/
 theorem conjSubobjectOfHom_preimageQuotient {C : Type*} [Category* C] {P₁ : C ⥤ D₁}
     {P₂ : C ⥤ D₂} (adj : L ⊣ R) [R.Full] [R.Faithful] (e : P₂ ⟶ P₁ ⋙ R) {M : C}
-    (he : IsIso (e.app M)) (K : Subobject (P₂.obj M))
-    (hK : Mono (adj.unit.app (cokernel K.arrow))) :
-    Functor.conjSubobjectOfHom e (adj.preimageQuotient (@asIso _ _ _ _ (e.app M) he) K) = K :=
-  kernelSubobject_map_cokernel_π_preimageQuotientMap adj (@asIso _ _ _ _ (e.app M) he) K hK
+    (he : CategoryTheory.IsIso (e.app M)) (K : CategoryTheory.Subobject (P₂.obj M))
+    (hK : CategoryTheory.Mono (adj.unit.app (cokernel K.arrow))) :
+    Functor.conjSubobjectOfHom e ((Adjunction.preimageQuotient adj (@CategoryTheory.asIso _ _ _ _ (e.app M) he) K)) = K :=
+  kernelSubobject_map_cokernel_π_preimageQuotientMap adj (@CategoryTheory.asIso _ _ _ _ (e.app M) he) K hK
 
 /-- For a comparison morphism `e : P₂ ⟶ P₁ ⋙ R` invertible at `M`, with `L` preserving
 monomorphisms, the quotient attached to the image quotient
 `CategoryTheory.Functor.conjSubobjectOfHom e K'` is `K'`. -/
 theorem preimageQuotient_conjSubobjectOfHom {C : Type*} [Category* C] {P₁ : C ⥤ D₁}
     {P₂ : C ⥤ D₂} (adj : L ⊣ R) [R.Full] [R.Faithful] [L.PreservesMonomorphisms]
-    (e : P₂ ⟶ P₁ ⋙ R) {M : C} (he : IsIso (e.app M)) (K' : Subobject (P₁.obj M)) :
-    adj.preimageQuotient (@asIso _ _ _ _ (e.app M) he) (Functor.conjSubobjectOfHom e K') = K' :=
-  preimageQuotient_kernelSubobject adj (@asIso _ _ _ _ (e.app M) he) K'
+    (e : P₂ ⟶ P₁ ⋙ R) {M : C} (he : CategoryTheory.IsIso (e.app M)) (K' : CategoryTheory.Subobject (P₁.obj M)) :
+    (Adjunction.preimageQuotient adj (@CategoryTheory.asIso _ _ _ _ (e.app M) he) (Functor.conjSubobjectOfHom e K')) = K' :=
+  preimageQuotient_kernelSubobject adj (@CategoryTheory.asIso _ _ _ _ (e.app M) he) K'
 
 end CategoryTheory.Adjunction
+end Stacks

@@ -85,7 +85,7 @@ theorem modulesPullbackUnit_smul {X Y : Scheme.{u}} (g : X ⟶ Y) (F : Y.Modules
 argument. -/
 theorem externalTensorSection_smul_left {S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S)
     (F : P.Modules) (G : Q.Modules) {U : P.Opens} {V : Q.Opens} (r : Γ(P, U)) (x : Γ(F, U))
-    (y : Γ(G, V)) (W : (pullback p q).Opens) (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
+    (y : Γ(G, V)) (W : (Limits.pullback p q).Opens) (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd p q ⁻¹ᵁ V) :
     externalTensorSection p q F G (r • x) y W hW₁ hW₂
       = (pullback.fst p q).appLE U W hW₁ r • externalTensorSection p q F G x y W hW₁ hW₂ := by
@@ -97,7 +97,7 @@ theorem externalTensorSection_smul_left {S P Q : Scheme.{u}} (p : P ⟶ S) (q : 
 argument. -/
 theorem externalTensorSection_smul_right {S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S)
     (F : P.Modules) (G : Q.Modules) {U : P.Opens} {V : Q.Opens} (r : Γ(Q, V)) (x : Γ(F, U))
-    (y : Γ(G, V)) (W : (pullback p q).Opens) (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
+    (y : Γ(G, V)) (W : (Limits.pullback p q).Opens) (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd p q ⁻¹ᵁ V) :
     externalTensorSection p q F G x (r • y) W hW₁ hW₂
       = (pullback.snd p q).appLE V W hW₂ r • externalTensorSection p q F G x y W hW₁ hW₂ := by
@@ -112,82 +112,82 @@ namespace AlgebraicGeometry
 variable (k : Type u) [Field k] {X Y : Scheme.{u}} (a : X ⟶ Spec (.of k)) (b : Y ⟶ Spec (.of k))
 
 /-- The structure morphism of the fibre product `X ×_k Y` over `Spec k`. -/
-abbrev boxBase : pullback a b ⟶ Spec (.of k) := pullback.fst a b ≫ a
+abbrev _root_.Stacks.AlgebraicGeometry.boxBase : pullback a b ⟶ Spec (.of k) := pullback.fst a b ≫ a
 
 /-- The first projection carries the `k`-structure of `X` to that of `X ×_k Y`. -/
-theorem appLE_fst_comp_scalars :
+theorem _root_.Stacks.AlgebraicGeometry.appLE_fst_comp_scalars :
     ((Scheme.ΓSpecIso (.of k)).inv ≫ a.appLE ⊤ ⊤ (by simp)) ≫
         (pullback.fst a b).appLE ⊤ ⊤ (by simp)
-      = (Scheme.ΓSpecIso (.of k)).inv ≫ (boxBase k a b).appLE ⊤ ⊤ (by simp) := by
+      = (Scheme.ΓSpecIso (.of k)).inv ≫ (Stacks.AlgebraicGeometry.boxBase k a b).appLE ⊤ ⊤ (by simp) := by
   rw [Category.assoc, Scheme.Hom.appLE_comp_appLE]
 
 /-- The second projection carries the `k`-structure of `Y` to that of `X ×_k Y`. -/
-theorem appLE_snd_comp_scalars :
+theorem _root_.Stacks.AlgebraicGeometry.appLE_snd_comp_scalars :
     ((Scheme.ΓSpecIso (.of k)).inv ≫ b.appLE ⊤ ⊤ (by simp)) ≫
         (pullback.snd a b).appLE ⊤ ⊤ (by simp)
-      = (Scheme.ΓSpecIso (.of k)).inv ≫ (boxBase k a b).appLE ⊤ ⊤ (by simp) := by
-  rw [Category.assoc, Scheme.Hom.appLE_comp_appLE, boxBase, pullback.condition]
+      = (Scheme.ΓSpecIso (.of k)).inv ≫ (Stacks.AlgebraicGeometry.boxBase k a b).appLE ⊤ ⊤ (by simp) := by
+  rw [Category.assoc, Scheme.Hom.appLE_comp_appLE, Stacks.AlgebraicGeometry.boxBase, pullback.condition]
 
 /-- The whole of `X ×_k Y` lies in the preimage of the whole of `X`. -/
-theorem boxTopFst : (⊤ : (pullback a b).Opens) ≤ pullback.fst a b ⁻¹ᵁ (⊤ : X.Opens) :=
+theorem _root_.Stacks.AlgebraicGeometry.boxTopFst : (⊤ : (pullback a b).Opens) ≤ pullback.fst a b ⁻¹ᵁ (⊤ : X.Opens) :=
   (Scheme.Hom.preimage_top (pullback.fst a b)).ge
 
 /-- The whole of `X ×_k Y` lies in the preimage of the whole of `Y`. -/
-theorem boxTopSnd : (⊤ : (pullback a b).Opens) ≤ pullback.snd a b ⁻¹ᵁ (⊤ : Y.Opens) :=
+theorem _root_.Stacks.AlgebraicGeometry.boxTopSnd : (⊤ : (pullback a b).Opens) ≤ pullback.snd a b ⁻¹ᵁ (⊤ : Y.Opens) :=
   (Scheme.Hom.preimage_top (pullback.snd a b)).ge
 
 variable (P : X.Modules) (Q : Y.Modules)
 
 /-- The ring map along which `AlgebraicGeometry.globalSectionsOverField` restricts scalars:
 the ground field into the global functions of `X`. -/
-abbrev globalSectionsScalars : CommRingCat.of k ⟶ Γ(X, ⊤) :=
+abbrev _root_.Stacks.AlgebraicGeometry.globalSectionsScalars : CommRingCat.of k ⟶ Γ(X, ⊤) :=
   (Scheme.ΓSpecIso (.of k)).inv ≫ a.appLE ⊤ ⊤ (by simp)
 
 /-- **The global box section is `k`-linear in its first argument.** -/
-theorem externalTensorSection_top_smul_left (c : k) (s : ↑Γ(P, ⊤)) (t : ↑Γ(Q, ⊤)) :
-    externalTensorSection a b P Q (globalSectionsScalars k a c • s) t ⊤
-        (boxTopFst k a b) (boxTopSnd k a b)
-      = globalSectionsScalars k (boxBase k a b) c
-          • externalTensorSection a b P Q s t ⊤ (boxTopFst k a b) (boxTopSnd k a b) := by
+theorem _root_.Stacks.AlgebraicGeometry.externalTensorSection_top_smul_left (c : k) (s : ↑Γ(P, ⊤)) (t : ↑Γ(Q, ⊤)) :
+    externalTensorSection a b P Q (Stacks.AlgebraicGeometry.globalSectionsScalars k a c • s) t ⊤
+        (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b)
+      = Stacks.AlgebraicGeometry.globalSectionsScalars k (Stacks.AlgebraicGeometry.boxBase k a b) c
+          • externalTensorSection a b P Q s t ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b) := by
   rw [Stacks.Tag01VSPullbackTensor.externalTensorSection_smul_left]
-  exact congrArg (· • externalTensorSection a b P Q s t ⊤ (boxTopFst k a b) (boxTopSnd k a b))
-    (ConcreteCategory.congr_hom (appLE_fst_comp_scalars k a b) c)
+  exact congrArg (· • externalTensorSection a b P Q s t ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b))
+    (ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.appLE_fst_comp_scalars k a b) c)
 
 /-- **The global box section is `k`-linear in its second argument.** -/
-theorem externalTensorSection_top_smul_right (c : k) (s : ↑Γ(P, ⊤)) (t : ↑Γ(Q, ⊤)) :
-    externalTensorSection a b P Q s (globalSectionsScalars k b c • t) ⊤
-        (boxTopFst k a b) (boxTopSnd k a b)
-      = globalSectionsScalars k (boxBase k a b) c
-          • externalTensorSection a b P Q s t ⊤ (boxTopFst k a b) (boxTopSnd k a b) := by
+theorem _root_.Stacks.AlgebraicGeometry.externalTensorSection_top_smul_right (c : k) (s : ↑Γ(P, ⊤)) (t : ↑Γ(Q, ⊤)) :
+    externalTensorSection a b P Q s (Stacks.AlgebraicGeometry.globalSectionsScalars k b c • t) ⊤
+        (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b)
+      = Stacks.AlgebraicGeometry.globalSectionsScalars k (Stacks.AlgebraicGeometry.boxBase k a b) c
+          • externalTensorSection a b P Q s t ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b) := by
   rw [Stacks.Tag01VSPullbackTensor.externalTensorSection_smul_right]
-  exact congrArg (· • externalTensorSection a b P Q s t ⊤ (boxTopFst k a b) (boxTopSnd k a b))
-    (ConcreteCategory.congr_hom (appLE_snd_comp_scalars k a b) c)
+  exact congrArg (· • externalTensorSection a b P Q s t ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b))
+    (ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.appLE_snd_comp_scalars k a b) c)
 
 /-- **The canonical pairing of global sections into the global sections of a box product.** -/
-def globalBoxSectionBilin :
-    ↑(globalSectionsOverField k a P) →ₗ[k] ↑(globalSectionsOverField k b Q) →ₗ[k]
-      ↑(globalSectionsOverField k (boxBase k a b) (externalTensorProduct a b P Q)) :=
+def _root_.Stacks.AlgebraicGeometry.globalBoxSectionBilin :
+    ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k a P) →ₗ[k] ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k b Q) →ₗ[k]
+      ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k (Stacks.AlgebraicGeometry.boxBase k a b) (Stacks.AlgebraicGeometry.externalTensorProduct a b P Q)) :=
   LinearMap.mk₂ k
-    (fun s t => externalTensorSection a b P Q s t ⊤ (boxTopFst k a b) (boxTopSnd k a b))
+    (fun s t => externalTensorSection a b P Q s t ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b))
     (fun s s' t => Stacks.Tag01VSPullbackTensor.externalTensorSection_add_left
-      a b P Q s s' t ⊤ (boxTopFst k a b) (boxTopSnd k a b))
-    (fun c s t => externalTensorSection_top_smul_left k a b P Q c s t)
+      a b P Q s s' t ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b))
+    (fun c s t => Stacks.AlgebraicGeometry.externalTensorSection_top_smul_left k a b P Q c s t)
     (fun s t t' => Stacks.Tag01VSPullbackTensor.externalTensorSection_add_right
-      a b P Q s t t' ⊤ (boxTopFst k a b) (boxTopSnd k a b))
-    (fun c s t => externalTensorSection_top_smul_right k a b P Q c s t)
+      a b P Q s t t' ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b))
+    (fun c s t => Stacks.AlgebraicGeometry.externalTensorSection_top_smul_right k a b P Q c s t)
 
 /-- **The canonical comparison map `Γ(X, P) ⊗_k Γ(Y, Q) ⟶ Γ(X ×_k Y, P ⊠ Q)`.** -/
-def globalBoxSectionMap :
-    TensorProduct k ↑(globalSectionsOverField k a P) ↑(globalSectionsOverField k b Q) →ₗ[k]
-      ↑(globalSectionsOverField k (boxBase k a b) (externalTensorProduct a b P Q)) :=
-  TensorProduct.lift (globalBoxSectionBilin k a b P Q)
+def _root_.Stacks.AlgebraicGeometry.globalBoxSectionMap :
+    TensorProduct k ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k a P) ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k b Q) →ₗ[k]
+      ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k (Stacks.AlgebraicGeometry.boxBase k a b) (Stacks.AlgebraicGeometry.externalTensorProduct a b P Q)) :=
+  TensorProduct.lift (Stacks.AlgebraicGeometry.globalBoxSectionBilin k a b P Q)
 
 /-- The comparison map `globalBoxSectionMap` sends `s ⊗ t` to the external tensor product
 section `s ⊠ t` over the whole box product. -/
-@[simp] theorem globalBoxSectionMap_tmul (s : ↑(globalSectionsOverField k a P))
-    (t : ↑(globalSectionsOverField k b Q)) :
-    globalBoxSectionMap k a b P Q (s ⊗ₜ[k] t)
-      = externalTensorSection a b P Q s t ⊤ (boxTopFst k a b) (boxTopSnd k a b) := rfl
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.globalBoxSectionMap_tmul (s : ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k a P))
+    (t : ↑(Stacks.AlgebraicGeometry.globalSectionsOverField k b Q)) :
+    Stacks.AlgebraicGeometry.globalBoxSectionMap k a b P Q (s ⊗ₜ[k] t)
+      = externalTensorSection a b P Q s t ⊤ (Stacks.AlgebraicGeometry.boxTopFst k a b) (Stacks.AlgebraicGeometry.boxTopSnd k a b) := rfl
 
 end AlgebraicGeometry
 

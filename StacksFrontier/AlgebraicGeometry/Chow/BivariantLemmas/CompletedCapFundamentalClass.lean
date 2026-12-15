@@ -89,7 +89,7 @@ omit [LocallyOfFiniteType sY] in
 /-- A connected component is contained in the piece of the dimension decomposition indexed by its
 `δ`-dimension: the piece is open and closed, and meets the component. -/
 theorem connectedComponentOpens_le_dimensionDecomposition (b : _root_.ConnectedComponents Y) :
-    Y.connectedComponentOpens b ≤ Classical.choose hY (componentDeltaDimension C sY hY b) := by
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y b) ≤ Classical.choose hY (componentDeltaDimension C sY hY b) := by
   set x₀ := (_root_.ConnectedComponents.surjective_coe b).choose
   have hx₀ : (x₀ : _root_.ConnectedComponents Y) = b :=
     (_root_.ConnectedComponents.surjective_coe b).choose_spec
@@ -99,7 +99,7 @@ theorem connectedComponentOpens_le_dimensionDecomposition (b : _root_.ConnectedC
   intro x hx
   have hxc : x ∈ connectedComponent x₀ := by
     rw [← connectedComponents_preimage_singleton]
-    exact ((Scheme.mem_connectedComponentOpens Y).1 hx).trans hx₀.symm
+    exact ((AlgebraicGeometry.Scheme.mem_connectedComponentOpens Y).1 hx).trans hx₀.symm
   exact hclopen.connectedComponent_subset hmem hxc
 
 /-- **Stacks 0FE4, on connected components.** The fundamental class `[Y] = ∑_n [Y_n]_n` of a scheme
@@ -108,9 +108,9 @@ fundamental class `[Y_b]_{n_b}`, placed in degree `n_b`
 (`Stacks.Chow.chowGroupRestrict_fundamentalClass`). -/
 def componentFundamentalClassDirectSum :
     ∀ b : _root_.ConnectedComponents Y,
-      DirectSum ℤ fun k ↦ chowGroup C ((Y.connectedComponentOpens b).ι ≫ sY) k :=
+      DirectSum ℤ fun k ↦ chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY) k :=
   fun b ↦ DirectSum.of _ (componentDeltaDimension C sY hY b)
-    (fundamentalChowClass C ((Y.connectedComponentOpens b).ι ≫ sY)
+    (fundamentalChowClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY)
       (componentDeltaDimension C sY hY b))
 
 /-- **The fundamental class of Stacks 0FE4 restricts to the fundamental class of a connected
@@ -118,11 +118,11 @@ component.** The `n_b`-th coordinate `[Y_{n_b}]_{n_b}` of `[Y]`, restricted to t
 component `Y_b ⊆ Y_{n_b}`, is `[Y_b]_{n_b}`. -/
 theorem chowGroupRestrict_fundamentalClass (b : _root_.ConnectedComponents Y) :
     chowGroupRestrict C ((Classical.choose hY (componentDeltaDimension C sY hY b)).ι ≫ sY)
-        ((Y.connectedComponentOpens b).ι ≫ sY)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY)
         (Y.homOfLE (connectedComponentOpens_le_dimensionDecomposition C sY hY b))
         (by rw [← Category.assoc, Scheme.homOfLE_ι]) (componentDeltaDimension C sY hY b)
         (fundamentalClass C sY hY (componentDeltaDimension C sY hY b)) =
-      fundamentalChowClass C ((Y.connectedComponentOpens b).ι ≫ sY)
+      fundamentalChowClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY)
         (componentDeltaDimension C sY hY b) := by
   set n := componentDeltaDimension C sY hY b
   set U := Classical.choose hY n
@@ -151,11 +151,11 @@ connected component `X_w` of `X`, lying over `Y_b`, it is the finite sum
 (`Stacks.Chow.capFundamentalClassAt`). -/
 def completedCapFundamentalClass (c : completedBivariantGroup C G sX sY f hf) :
     ∀ w : _root_.ConnectedComponents X,
-      DirectSum ℤ fun k ↦ chowGroup C ((X.connectedComponentOpens w).ι ≫ sX) k :=
+      DirectSum ℤ fun k ↦ chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX) k :=
   fun w ↦ ∑ p ∈ (c w).support, DirectSum.of _
     (componentDeltaDimension C sY hY (f.continuous.connectedComponentsMap w) - p)
-    (capFundamentalClassAt C G _ _ (f.resConnectedComponent w)
-      (f.resConnectedComponent_comp_ι_comp hf w) p
+    (capFundamentalClassAt C G _ _ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w) p
       (componentDeltaDimension C sY hY (f.continuous.connectedComponentsMap w)) (c w p))
 
 end Cap

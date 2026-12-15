@@ -80,15 +80,17 @@ representable étale map to `V₀`, and descends to `U₀ ⟶ V₀` (axioms (2) 
 * [Stacks Project, Tag 0GCZ](https://stacks.math.columbia.edu/tag/0GCZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `t : U ⟶ V` of fppf sheaves *corresponds to a rig-étale map in `WAdm^{Noeth}`*:
 `V` and `U` are formal spectra of Noetherian adic rings `A` and `R`, and `t` is the formal
@@ -201,7 +203,7 @@ theorem exists_noetherian_completion_cover_of_isRepresentableEtale {A : Type u} 
       (∀ k, IsRepresentableEtale B S hS (w k)) ∧
       (∀ k, IsAffineFormalAlgebraicSpace B S hS (formalSpectrum (Q k))) ∧
       (∀ k, IsNoetherianAdic (CompletionOver (f k))) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc w) := by
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have : IsNoetherianRing A := hCA.2
   have hAw := hCA.1.isWeaklyAdmissible
@@ -241,7 +243,7 @@ abbrev CorrespondsToRigEtaleMapAfterTargetCover {X Y : FppfSheaf B S hS} (f : X 
   ∃ (J : Type (u + 1)) (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y),
     IsAffineEtaleCover B S hS V v ∧
       ∀ j, ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS)
-        (w : ∀ i, U i ⟶ pullback (v j) f),
+        (w : ∀ i, U i ⟶ Limits.pullback (v j) f),
         IsAffineEtaleCover B S hS U w ∧
           ∀ i, CorrespondsToRigEtaleMap B S hS (w i ≫ pullback.fst (v j) f)
 
@@ -260,16 +262,16 @@ a covering of `X`. -/
 private theorem isLocallySurjective_sigmaDesc_comp_pullback_snd {X Y : FppfSheaf B S hS}
     (f : X ⟶ Y) {J : Type (u + 1)} {V : J → FppfSheaf B S hS} (v : ∀ j, V j ⟶ Y)
     (hv : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
-      Sheaf.instHasColimitsOfSize; Sheaf.IsLocallySurjective (Sigma.desc v))
+      Sheaf.instHasColimitsOfSize; Sheaf.IsLocallySurjective (Limits.Sigma.desc v))
     {K : J → Type (u + 1)} {U : (j : J) → K j → FppfSheaf B S hS}
-    (w : ∀ j k, U j k ⟶ pullback (v j) f)
+    (w : ∀ j k, U j k ⟶ Limits.pullback (v j) f)
     (hw : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
-      Sheaf.instHasColimitsOfSize; ∀ j, Sheaf.IsLocallySurjective (Sigma.desc (w j))) :
+      Sheaf.instHasColimitsOfSize; ∀ j, Sheaf.IsLocallySurjective (Limits.Sigma.desc (w j))) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     Sheaf.IsLocallySurjective
-      (Sigma.desc fun x : Σ j, K j ↦ w x.1 x.2 ≫ pullback.snd (v x.1) f) :=
+      (Limits.Sigma.desc fun x : Σ j, K j ↦ w x.1 x.2 ≫ pullback.snd (v x.1) f) :=
   isLocallySurjective_sigmaDesc_comp_sigma B S hS (fun j ↦ pullback.snd (v j) f)
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hv) (fun x ↦ w x.1 x.2) hw
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hv) (fun x ↦ w x.1 x.2) hw
 
 attribute [-instance] CategoryTheory.catToReflQuiver in
 /-- **Stacks 0GCZ, (4) ⟹ (2).** If the members of an affine étale covering of `X` factor through
@@ -303,7 +305,7 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_correspondsToRigEtaleMapAfterSou
   choose Kz Cz instCz fz hfz Qz gz hgz wz hwz hwzet hZaff hZnoeth hZsurj using fun i ↦
     exists_noetherian_completion_cover_of_isRepresentableEtale B S hS hCA D _ (hφ i)
   -- the map `Uᵢ ×_X U₀ ⟶ Vᵢ ×_Y V₀`
-  let π : ∀ i, pullback (u i) a ⟶ pullback (v i) b := fun i ↦
+  let π : ∀ i, Limits.pullback (u i) a ⟶ Limits.pullback (v i) b := fun i ↦
     pullback.lift (pullback.fst (u i) a ≫ t i) (pullback.snd (u i) a ≫ τ) (by
       rw [Category.assoc, Category.assoc, ← hsq i, ← hτ, ← Category.assoc, ← Category.assoc,
         pullback.condition])
@@ -327,8 +329,8 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_correspondsToRigEtaleMapAfterSou
     simp only [p, Category.assoc]
     exact hww x.1 x.2.1 x.2.2
   -- joint surjectivity
-  have hsurjP : Sheaf.IsLocallySurjective (Sigma.desc p) := by
-    have hstage : ∀ i, Sheaf.IsLocallySurjective (Sigma.desc fun y : Σ k : Kz i, Kw i k ↦
+  have hsurjP : Sheaf.IsLocallySurjective (Limits.Sigma.desc p) := by
+    have hstage : ∀ i, Sheaf.IsLocallySurjective (Limits.Sigma.desc fun y : Σ k : Kz i, Kw i k ↦
         ww i y.1 y.2 ≫ pullback.snd (wz i y.1) (π i)) := fun i ↦
       isLocallySurjective_sigmaDesc_comp_pullback_snd B S hS (π i) (wz i) (hZsurj i)
         (fun k l ↦ ww i k l) (hWsurj i)
@@ -337,9 +339,9 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_correspondsToRigEtaleMapAfterSou
       (fun i y ↦ ww i y.1 y.2 ≫ pullback.snd (wz i y.1) (π i)) hstage
     simpa only [p, Category.assoc] using h
   have hsurjE : Sheaf.IsLocallySurjective
-      (Sigma.desc fun x : Ix ↦ formalSpectrumMap hRw (gw x.1 x.2.1 x.2.2)) := by
-    have hfac : Sigma.desc p ≫ eU.hom =
-        Sigma.desc fun x : Ix ↦ formalSpectrumMap hRw (gw x.1 x.2.1 x.2.2) :=
+      (Limits.Sigma.desc fun x : Ix ↦ formalSpectrumMap hRw (gw x.1 x.2.1 x.2.2)) := by
+    have hfac : Limits.Sigma.desc p ≫ eU.hom =
+        Limits.Sigma.desc fun x : Ix ↦ formalSpectrumMap hRw (gw x.1 x.2.1 x.2.2) :=
       Sigma.hom_ext _ _ fun x ↦ by rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, hpE]
     rw [← hfac]
     have := (Sheaf.isLocallySurjective_iff_epi _).1 hsurjP
@@ -436,10 +438,10 @@ theorem correspondsToRigEtaleMapAfterTargetCover_of_hasPropertyOnEveryAffineEtal
   have hPsnd : IsRepresentableEtale B S hS (pullback.snd (vj j) f) :=
     isRepresentableEtale_pullback_snd B S hS (vj j) f (hYet j)
   have hcharts : ∀ i : IX, ∃ (K : Type (u + 1)) (W : K → FppfSheaf B S hS)
-      (w : ∀ k, W k ⟶ pullback (ui i) (pullback.snd (vj j) f)),
+      (w : ∀ k, W k ⟶ Limits.pullback (ui i) (pullback.snd (vj j) f)),
       (∀ k, IsAffineFormalAlgebraicSpace B S hS (W k)) ∧
       (∀ k, IsRepresentableEtale B S hS (w k)) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc w) ∧
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w) ∧
       ∀ k, CorrespondsToRigEtaleMap B S hS
         (w k ≫ pullback.snd (ui i) (pullback.snd (vj j) f) ≫ pullback.fst (vj j) f) := by
     intro i
@@ -505,3 +507,4 @@ theorem isRigEtale_tfae_of_isLocallyNoetherian {X Y : FppfSheaf B S hS} (f : X �
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

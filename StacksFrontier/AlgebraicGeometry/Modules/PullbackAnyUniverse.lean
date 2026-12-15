@@ -32,27 +32,29 @@ At `v = u` nothing new is defined: `SheafOfModules.pullback.{u} f.toRingCatSheaf
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Presheaves of abelian groups with sections in `max u v` on the opens of a scheme in
 `Scheme.{u}` admit a sheafification. -/
-theorem hasWeakSheafify_opens_anyUniverse (X : Scheme.{u}) :
+theorem hasWeakSheafify_opens_anyUniverse (X : AlgebraicGeometry.Scheme.{u}) :
     HasWeakSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v} :=
-  have : EssentiallySmall.{max u v} (TopologicalSpace.Opens X) := essentiallySmall_lift.{v, u} _
-  hasWeakSheafify_addCommGrpCat_of_essentiallySmall.{max u v} _
+  have : EssentiallySmall.{max u v} (TopologicalSpace.Opens X) := CategoryTheory.essentiallySmall_lift.{v, u} _
+  CategoryTheory.hasWeakSheafify_addCommGrpCat_of_essentiallySmall.{max u v} _
 
 /-- Sheafification of presheaves of abelian groups with sections in `max u v` on the opens of a
 scheme in `Scheme.{u}` inverts exactly the locally bijective morphisms. -/
-theorem wEqualsLocallyBijective_opens_anyUniverse (X : Scheme.{u}) :
+theorem wEqualsLocallyBijective_opens_anyUniverse (X : AlgebraicGeometry.Scheme.{u}) :
     (Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v} :=
-  have : EssentiallySmall.{max u v} (TopologicalSpace.Opens X) := essentiallySmall_lift.{v, u} _
-  wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max u v} _
+  have : EssentiallySmall.{max u v} (TopologicalSpace.Opens X) := CategoryTheory.essentiallySmall_lift.{v, u} _
+  CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max u v} _
 
 /-- **The pushforward of sheaves of modules along a morphism of schemes has a left adjoint**,
 for sheaves whose sections lie in any universe `max u v` containing that of the schemes. The
@@ -66,12 +68,12 @@ instance pushforward_isRightAdjoint_anyUniverse (f : X ⟶ Y) :
 /-- At the universe of the schemes the pullback is Mathlib's pullback of sheaves of modules on
 schemes. -/
 theorem pullback_anyUniverse_eq (f : X ⟶ Y) :
-    SheafOfModules.pullback.{u} f.toRingCatSheafHom = Scheme.Modules.pullback f :=
+    SheafOfModules.pullback.{u} f.toRingCatSheafHom = AlgebraicGeometry.Scheme.Modules.pullback f :=
   rfl
 
 /-- The pushforward of sheaves of modules along a composite of morphisms of schemes is the
 composite of the pushforwards. -/
-def pushforwardCompIso {Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+def pushforwardCompIso {Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     SheafOfModules.pushforward.{max u v} f.toRingCatSheafHom ⋙
         SheafOfModules.pushforward.{max u v} g.toRingCatSheafHom ≅
       SheafOfModules.pushforward.{max u v} (f ≫ g).toRingCatSheafHom :=
@@ -84,8 +86,8 @@ def pushforwardEqIso {f g : X ⟶ Y} (h : f = g) :
   eqToIso (congrArg (fun k : X ⟶ Y ↦ SheafOfModules.pushforward.{max u v} k.toRingCatSheafHom) h)
 
 /-- The pushforward of sheaves of modules along the identity of a scheme is the identity. -/
-def pushforwardIdIso (X : Scheme.{u}) :
-    SheafOfModules.pushforward.{max u v} (Scheme.Hom.toRingCatSheafHom (𝟙 X)) ≅ 𝟭 _ :=
+def pushforwardIdIso (X : AlgebraicGeometry.Scheme.{u}) :
+    SheafOfModules.pushforward.{max u v} (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom (𝟙 X)) ≅ 𝟭 _ :=
   SheafOfModules.pushforwardId _
 
 /-- **Along an isomorphism of schemes, the pushforward of sheaves of modules is an equivalence**,
@@ -112,3 +114,4 @@ instance isIso_pullbackPushforwardAdjunction_counit (f : X ⟶ Y) [IsIso f] :
   inferInstance
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

@@ -25,11 +25,13 @@ whose fibres have dimension at most one
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For every ring `A`, every torsion abelian sheaf `𝒢` on the small étale site of `ℙ¹_A` and
 every `q > 2`, the higher direct image `R^q g_* 𝒢` along the structure morphism
@@ -40,9 +42,10 @@ public theorem isZero_rightDerived_etaleAbelianDirectImage_projectiveLine (A : T
     (hG : Stacks.Torsion.torsionSheafProperty (projectiveLine A).smallEtaleTopology G)
     (q : ℕ) (hq : 2 < q) :
     IsZero (((Stacks.EtaleCohomology.etaleAbelianDirectImage.{u, 0}
-      (projectiveLine A ↘ Spec (.of A))).rightDerived q).obj G) :=
-  Stacks.EtaleCohomology.properDirectImageVanishingStatement (projectiveLine A ↘ Spec (.of A)) 1
+      (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A))).rightDerived q).obj G) :=
+  Stacks.EtaleCohomology.properDirectImageVanishingStatement (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) 1
     (topologicalKrullDim_fiber_projectiveLine_le_one A) G hG q
     (by exact_mod_cast (show 2 * 1 < q by lia))
 
 end AlgebraicGeometry
+end Stacks

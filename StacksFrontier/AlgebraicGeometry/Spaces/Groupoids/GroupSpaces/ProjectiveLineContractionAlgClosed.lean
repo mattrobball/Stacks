@@ -57,18 +57,20 @@ compose on the nose.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (K : Type u) [Field K] [IsAlgClosed K] (B : BigFppfSite.{u})
-  (hK : B.Contains (Spec (CommRingCat.of K)))
+  (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
 
 /-! ### One contraction step -/
 
@@ -80,15 +82,15 @@ projection onto a *proper* subset of the coordinates.
 The subset is the set of coordinates on which the two distinct rational points of the contracted
 piece agree. -/
 theorem exists_coordinateProjection_ne_univ_of_not_forall_finite (m : ℕ)
-    {Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
     (z : Z ⟶ baseFunctor K B hK)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of K)) hK z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
     (g : projectiveLinePower K B hK (Fin m) ⟶ Z)
-    (hnot : ¬ ∀ w : points B (Spec (CommRingCat.of K)) hK Z,
-      {p : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) |
-        pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) g p =
+    (hnot : ¬ ∀ w : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z,
+      {p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) g p =
           w}.Finite) :
     ∃ S : Finset (Fin m), S ≠ Finset.univ ∧
       ∃ g' : projectiveLinePower K B hK S ⟶ Z, g = coordinateProjection K B hK m S ≫ g' := by
@@ -102,22 +104,22 @@ theorem exists_coordinateProjection_ne_univ_of_not_forall_finite (m : ℕ)
   obtain ⟨lx, hlx⟩ := hx
   obtain ⟨ζ, hζ⟩ := exists_rationalPoint_comp_eq_of_range_pointsMap_subset_singleton K B hK hZ z
     hz_lft
-    (isAlgebraicSpace_reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (isAlgebraicSpace_reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) C hCclosed)
-    (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) C hCclosed)
     (_ ≫ g) w hwclosed hCrange lx
   have hagree := fun M => comp_matrixAut_eq_of_contractedPiece K B hK m z g
-    (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) C hCclosed) ζ x y hZ hz_sep hz_lft
-    (isClosedSubspace_reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) C hCclosed)
     hζ
-    (preirreducibleSpace_points_reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (preirreducibleSpace_points_reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) C hCclosed hCirr.2)
     ⟨lx, hlx⟩ hy M
@@ -155,15 +157,15 @@ mutually inverse reindexing morphisms; the subset of `Fin (Nat.card I)` the step
 produces is carried back to a subset of `I` of the same cardinality, which is therefore a proper
 subset, and the projections compose on the nose. -/
 theorem exists_subsetProjection_ne_of_not_forall_finite {n : ℕ} (I : Finset (Fin n))
-    {Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
     (z : Z ⟶ baseFunctor K B hK)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of K)) hK z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
     (g : projectiveLinePower K B hK I ⟶ Z)
-    (hnot : ¬ ∀ w : points B (Spec (CommRingCat.of K)) hK Z,
-      {p : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) |
-        pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) g p =
+    (hnot : ¬ ∀ w : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z,
+      {p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) g p =
           w}.Finite) :
     ∃ (J : Finset (Fin n)) (hJI : J ⊆ I), J ≠ I ∧
       ∃ g' : projectiveLinePower K B hK J ⟶ Z, g = subsetProjection K B hK hJI ≫ g' := by
@@ -185,38 +187,38 @@ theorem exists_subsetProjection_ne_of_not_forall_finite {n : ℕ} (I : Finset (F
     rw [Category.assoc, Pi.map'_comp_π, Category.comp_id, Pi.map'_comp_π, Category.comp_id,
       Category.id_comp, e.apply_symm_apply]
   -- the fibres of the reindexed morphism are not all finite either
-  have hnot' : ¬ ∀ w : points B (Spec (CommRingCat.of K)) hK Z,
-      {p : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) |
-        pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))
+  have hnot' : ¬ ∀ w : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z,
+      {p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))
           (Pi.map' (fun i : I => e i) (fun _ => 𝟙 (projectiveLineFunctor K B hK)) ≫ g) p =
             w}.Finite := by
     intro hfin
     refine hnot fun w => ?_
-    have hid := pointsMap_comp B (Spec (CommRingCat.of K)) hK
+    have hid := pointsMap_comp B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK I)
       (Pi.map' (fun i : Fin m => e.symm i) (fun _ => 𝟙 (projectiveLineFunctor K B hK)))
       (Pi.map' (fun i : I => e i) (fun _ => 𝟙 (projectiveLineFunctor K B hK)))
     rw [hPQ, pointsMap_id] at hid
-    have hsub : {p : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) |
-          pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) g p = w} ⊆
-        pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))
+    have hsub : {p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) |
+          pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) g p = w} ⊆
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))
             (Pi.map' (fun i : I => e i) (fun _ => 𝟙 (projectiveLineFunctor K B hK))) ''
-          {p : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) |
-            pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))
+          {p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m)) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))
               (Pi.map' (fun i : I => e i) (fun _ => 𝟙 (projectiveLineFunctor K B hK)) ≫ g) p =
                 w} := by
       intro p hp
-      refine ⟨pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I)
+      refine ⟨pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I)
         (Pi.map' (fun i : Fin m => e.symm i)
           (fun _ => 𝟙 (projectiveLineFunctor K B hK))) p, ?_, ?_⟩
-      · change pointsMap B (Spec (CommRingCat.of K)) hK _ _ _ = w
-        rw [pointsMap_comp B (Spec (CommRingCat.of K)) hK _ _ g, Function.comp_apply,
-          ← Function.comp_apply (f := pointsMap B (Spec (CommRingCat.of K)) hK
+      · change pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ _ _ = w
+        rw [pointsMap_comp B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ _ g, Function.comp_apply,
+          ← Function.comp_apply (f := pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
             (projectiveLinePower K B hK (Fin m))
             (Pi.map' (fun i : I => e i) (fun _ => 𝟙 (projectiveLineFunctor K B hK)))),
           ← hid]
         exact hp
-      · rw [← Function.comp_apply (f := pointsMap B (Spec (CommRingCat.of K)) hK
+      · rw [← Function.comp_apply (f := pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (projectiveLinePower K B hK (Fin m))
           (Pi.map' (fun i : I => e i) (fun _ => 𝟙 (projectiveLineFunctor K B hK)))), ← hid]
         rfl
@@ -282,17 +284,17 @@ This is
 hypothesis `step` discharged by
 `AlgebraicGeometry.Space.exists_subsetProjection_ne_of_not_forall_finite`. -/
 theorem exists_coordinateProjection_finite_fibres_of_isAlgClosed (n : ℕ)
-    {Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
     (z : Z ⟶ baseFunctor K B hK)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of K)) hK z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
     (w : projectiveLinePower K B hK (Fin n) ⟶ Z) :
     ∃ (I : Finset (Fin n)) (g : projectiveLinePower K B hK I ⟶ Z),
       w = coordinateProjection K B hK n I ≫ g ∧
-        ∀ y : points B (Spec (CommRingCat.of K)) hK Z,
-          {p : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) |
-            pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) g p =
+        ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z,
+          {p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK I) g p =
               y}.Finite :=
   exists_coordinateProjection_finite_fibres_of_contraction_step
     (fun I g hg => exists_subsetProjection_ne_of_not_forall_finite K B hK I hZ z hz_sep hz_lft g
@@ -302,3 +304,4 @@ theorem exists_coordinateProjection_finite_fibres_of_isAlgClosed (n : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

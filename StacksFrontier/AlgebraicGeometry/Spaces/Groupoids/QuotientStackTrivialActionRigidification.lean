@@ -42,28 +42,30 @@ convention of `CategoryTheory.Functor.Rigidification` is the opposite one, so th
 arrow is the inverse of its component.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_QuotientStackTrivialActionRigidification
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_QuotientStackTrivialActionRigidification
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   hasPullbacks_presheaf_QuotientStackTrivialActionRigidification.has_limit _
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   (G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS))
 
 /-- The action groupoid of the trivial action of a group algebraic space `G` over `S` on `S`
@@ -180,8 +182,8 @@ lemma GroupAlgebraicSpace.pointsGrpPresheaf_map_apply {T T' : BigFppfOver 𝒞 S
 over `f : T ⟶ T'` is the inverse of its `G`-component, a point of `G` over `T`; every point of `G`
 over `T` is the element of exactly one arrow over `f` between any two given objects. -/
 def trivialActionRigidification :
-    (Stack.quotientPrestack (baseTrivialActionGroupoid G)).p.Rigidification
-      (GroupAlgebraicSpace.pointsGrpPresheaf G) where
+    (CategoryTheory.Functor.Rigidification (Stack.quotientPrestack (baseTrivialActionGroupoid G)).p
+      (GroupAlgebraicSpace.pointsGrpPresheaf G)) where
   elt φ := (trivialActionComponent G φ)⁻¹
   elt_comp φ χ := by
     change (trivialActionComponent G (φ ≫ χ))⁻¹ = (trivialActionComponent G φ)⁻¹ *
@@ -236,7 +238,7 @@ abbrev trivialStackObject :
 /-- The arrow underlying a section of the slice fibre product given by a morphism into the
 fibre product. -/
 lemma arrowFiberOverSectionArrow_yonedaEquiv (V : Over T)
-    (L : yoneda.obj V.left ⟶ pullback
+    (L : yoneda.obj V.left ⟶ Limits.pullback
       (prod.lift (yonedaEquiv.symm (trivialActionObjectPoint G T))
         (yonedaEquiv.symm (trivialActionObjectPoint G T)))
       (prod.lift (baseTrivialActionGroupoid G).target.hom
@@ -295,8 +297,8 @@ bijection with the points of `G` over `V`. The bijection is the canonical identi
 `AlgebraicGeometry.Stack.isomPresheafPullbackIso`, followed by the description of that fibre
 product for the trivial action. -/
 def trivialStackObjectIsomEquiv (V : Over T) :
-    ((Stack.quotientStack (baseTrivialActionGroupoid G)).p.isomPresheaf (trivialStackObject G T)
-      (trivialStackObject G T)).obj (op V) ≃
+    ((CategoryTheory.Functor.isomPresheaf (Stack.quotientStack (baseTrivialActionGroupoid G)).p (trivialStackObject G T)
+      (trivialStackObject G T))).obj (op V) ≃
       ((yonedaOverBaseS 𝒞 S hS).obj V.left ⟶ G.obj.X) :=
   ((Stack.isomPresheafPullbackIso (baseTrivialActionGroupoid G) T (trivialActionObjectPoint G T)
     (trivialActionObjectPoint G T) (trivialStackObject G T) (trivialStackObject G T) rfl rfl).app
@@ -330,3 +332,4 @@ end Automorphisms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

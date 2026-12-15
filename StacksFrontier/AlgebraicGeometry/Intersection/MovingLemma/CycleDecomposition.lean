@@ -53,13 +53,15 @@ this bookkeeping.
 * [Stacks Project, Tag 0AZ9](https://stacks.math.columbia.edu/tag/0AZ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.AlgebraicCycle
+open scoped _root_.AlgebraicGeometry.AlgebraicCycle
 
 variable {X : Scheme.{u}}
 
@@ -109,16 +111,16 @@ public theorem exists_finset_eq_single_add_sum [DecidableEq X] (α : AlgebraicCy
 closed subset of a sober space is unique. -/
 @[ega "I 1.1.14" "(ii)", ega "I 2.1.5" "partial"]
 public theorem genericPoint_closureSingleton (x : X) :
-    (IrreducibleCloseds.closureSingleton x).isIrreducible.genericPoint = x :=
+    (TopologicalSpace.IrreducibleCloseds.closureSingleton x).isIrreducible.genericPoint = x :=
   (IsIrreducible.isGenericPoint_genericPoint
-      (IrreducibleCloseds.closureSingleton x).isIrreducible
-      (IrreducibleCloseds.closureSingleton x).isClosed').eq isGenericPoint_closure
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton x).isIrreducible
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton x).isClosed').eq isGenericPoint_closure
 
 /-- An irreducible closed subset is the closure of its generic point. -/
 public theorem closureSingleton_genericPoint (W : IrreducibleCloseds X) :
-    IrreducibleCloseds.closureSingleton W.isIrreducible.genericPoint = W :=
+    TopologicalSpace.IrreducibleCloseds.closureSingleton W.isIrreducible.genericPoint = W :=
   IrreducibleCloseds.ext (by
-    rw [IrreducibleCloseds.coe_closureSingleton]
+    rw [TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
     exact W.isIrreducible.closure_genericPoint W.isClosed')
 
 /-- **The decomposition `α = [Z] + ∑ m_j [W_j]` indexed by closed subvarieties.** Let `α` be a
@@ -140,17 +142,17 @@ public theorem exists_finset_irreducibleCloseds_eq_single_add_sum [DecidableEq X
   classical
   obtain ⟨T, hTsub, hTξ, hTne, hTeq⟩ := exists_finset_eq_single_add_sum α hα hZ
   have hpoint : ∀ x : X, ∀ W : IrreducibleCloseds X,
-      IrreducibleCloseds.closureSingleton x = W → W.isIrreducible.genericPoint = x :=
+      TopologicalSpace.IrreducibleCloseds.closureSingleton x = W → W.isIrreducible.genericPoint = x :=
     fun x _ h => h ▸ genericPoint_closureSingleton x
   have hinj : ∀ x ∈ T, ∀ y ∈ T,
-      IrreducibleCloseds.closureSingleton x = IrreducibleCloseds.closureSingleton y → x = y :=
+      TopologicalSpace.IrreducibleCloseds.closureSingleton x = TopologicalSpace.IrreducibleCloseds.closureSingleton y → x = y :=
     fun x _ y _ h => (hpoint x _ h).symm.trans (hpoint y _ rfl)
-  have hmem : ∀ W ∈ T.image IrreducibleCloseds.closureSingleton,
+  have hmem : ∀ W ∈ T.image TopologicalSpace.IrreducibleCloseds.closureSingleton,
       W.isIrreducible.genericPoint ∈ T := by
     intro W hW
     obtain ⟨x, hxT, hx⟩ := Finset.mem_image.mp hW
     exact hpoint x W hx ▸ hxT
-  refine ⟨T.image IrreducibleCloseds.closureSingleton,
+  refine ⟨T.image TopologicalSpace.IrreducibleCloseds.closureSingleton,
     fun W => α W.isIrreducible.genericPoint, ?_, ?_, ?_, ?_⟩
   · conv_lhs => rw [hTeq]
     congr 1
@@ -188,3 +190,4 @@ public theorem intersectProperly_single_genericPoint [DecidableEq X] {C D : Irre
 end AlgebraicGeometry.AlgebraicCycle
 
 end
+end Stacks

@@ -44,10 +44,11 @@ resulting fibre products with the spectra of the two tensor products.
 * [Stacks Project, Tag 03BK](https://stacks.math.columbia.edu/tag/03BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -688,3 +689,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

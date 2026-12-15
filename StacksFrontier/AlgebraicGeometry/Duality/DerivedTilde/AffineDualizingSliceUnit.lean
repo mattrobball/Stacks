@@ -71,8 +71,8 @@ composition for which the homothety is a left unit.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -98,14 +98,14 @@ theorem nonempty_restrictDDerivedSheafHomSelfUnitIso_of_iso
         ((SheafOfModules.overFunctor.{u} W.ringCatSheaf V).mapDerivedCategory.obj K) ≅
       (tilde.functor Γ(W, V) ⋙
         Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.obj ω) :
-    letI := RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
-    Nonempty (((RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
+    Nonempty (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
           (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD
             (ringedSite W.sheaf) V).obj K))).obj
             ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K) ≅
       𝟙_ (DerivedCategory (_root_.SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite W.sheaf).over V).O)))) := by
-  let := RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
   have a := i ≪≫ (Dualizing.mapDerivedCategoryComp (tilde.functor Γ(W, V))
       (Scheme.Modules.restrictFunctor hV.isoSpec.hom)).app ω ≪≫
     (PullbackIsoTensor.restrictFunctorDerivedIsoPullback hV.isoSpec.hom).app
@@ -138,8 +138,8 @@ carried to the slice site along the pullback by `U ≅ Spec Γ(X, U)` and, refle
 theorem nonempty_restrictDDerivedSheafHomSelfUnitIso
     {W : Scheme.{u}} [IsLocallyNoetherian W] (V : W.Opens) (hV : IsAffineOpen V)
     (K : DerivedCategory W.Modules) (hK : IsDualizingComplex K) :
-    letI := RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
-    Nonempty (((RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
+    Nonempty (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
           (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD
             (ringedSite W.sheaf) V).obj K))).obj
             ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K) ≅
@@ -156,8 +156,8 @@ shape the restricted homothety consumes: it is the last parameter of
 `Stacks.SheafOfModules.isIso_map_derivedSheafHomothety_of_iso_derivedSheafHom`. -/
 def restrictDDerivedSheafHomSelfUnitIso {W : Scheme.{u}} [IsLocallyNoetherian W] (V : W.Opens)
     (hV : IsAffineOpen V) (K : DerivedCategory W.Modules) (hK : IsDualizingComplex K) :
-    letI := RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
-    ((RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V)
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
           (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD
             (ringedSite W.sheaf) V).obj K))).obj
           ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K) ≅

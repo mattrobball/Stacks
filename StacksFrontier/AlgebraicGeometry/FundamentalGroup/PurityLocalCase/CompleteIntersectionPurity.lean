@@ -67,14 +67,16 @@ one because the basic open it defines is finite.
 * [Stacks Project, Tag 09Q3](https://stacks.math.columbia.edu/tag/09Q3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing RingTheory.Sequence
+open _root_.CategoryTheory _root_.IsLocalRing _root_.RingTheory.Sequence
 open Stacks.LocalCohomology (localCohomologyModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Vanishing of the low local cohomology of a quotient of depth at least three -/
 
@@ -527,3 +529,4 @@ theorem hasPurity_of_isCompleteIntersectionRing
 end AlgebraicGeometry
 
 end
+end Stacks

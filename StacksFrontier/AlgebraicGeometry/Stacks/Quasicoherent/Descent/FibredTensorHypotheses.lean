@@ -82,15 +82,17 @@ this development's encoding, not a statement of the source.
 * [Stacks Project, Tag 06WY](https://stacks.math.columbia.edu/tag/06WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The three conditions the fibred fppf site satisfies -/
 
@@ -145,7 +147,7 @@ public abbrev twoLabelProjection : TwoLabel B S hS ⥤ BigFppfOver B S hS :=
 over `S`: a base morphism lifts by keeping the tag, and a fill-in is unique because the tag
 component of a morphism of a discrete category is determined by its endpoints. -/
 public theorem isFiberedInGroupoids_twoLabelProjection :
-    (twoLabelProjection B S hS).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (twoLabelProjection B S hS)) where
   exists_lift := by
     rintro V U f x rfl
     exact ⟨(V, x.2), (f, 𝟙 x.2), CategoryTheory.IsHomLift.of_fac _ _ _ rfl rfl (by simp)⟩
@@ -186,3 +188,4 @@ public theorem not_hasBinaryProducts_twoLabel : ¬ HasBinaryProducts (TwoLabel B
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

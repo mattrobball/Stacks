@@ -46,7 +46,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {W V Z : Scheme.{u}}
-  (fW : W ⟶ Spec (.of k)) (jWb : CompactificationOf (Over.mk fW))
+  (fW : W ⟶ Spec (.of k)) (jWb : AlgebraicGeometry.CompactificationOf (Over.mk fW))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
   (jW : V ⟶ W) [IsOpenImmersion jW] (iZ : Z ⟶ W) [IsClosedImmersion iZ]

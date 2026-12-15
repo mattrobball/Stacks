@@ -58,14 +58,16 @@ and the corepresentation above is built from the second adjunction directly.
   the functor of relative derivations.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open AlgebraicGeometry.SheafOfModules (derivationsFunctor)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationsFunctor)
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -76,8 +78,8 @@ comonad at `B`. -/
 theorem standardResolution_obj_free (n : ℕ) :
     (standardResolution J f).left.obj (op ⦋n⦌) =
       (freeAlgebraSheaf J A).obj ((forgetAlgebraSheaf J A).obj
-        ((((standardResolutionComonad J A : Comonad (Under A)) :
-          Under A ⥤ Under A).iterate n).obj (Under.mk f))) := by
+        (((Functor.iterate ((standardResolutionComonad J A : Comonad (Under A)) :
+          Under A ⥤ Under A) n)).obj (Under.mk f))) := by
   rw [standardResolution_obj]; rfl
 
 /-- **The sheaf of relative differentials of a term of the standard resolution is flat.** The
@@ -171,3 +173,4 @@ theorem isFlat_cotangentSimplicialModule_obj (n : ℕ) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

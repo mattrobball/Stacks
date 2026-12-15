@@ -135,7 +135,7 @@ variable (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCategory.{t} A]
 short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is `ShortComplex.ShortExact.singleδ`, and the
 resulting triangle `F₁[0] ⟶ F₂[0] ⟶ F₃[0] ⟶ F₁[1]` is distinguished. -/
 def singleDeltaFunctorStructure :
-    (DerivedCategory.singleFunctor A 0).DeltaFunctorStructure A (DerivedCategory A) where
+    (CategoryTheory.Functor.DeltaFunctorStructure (G := (DerivedCategory.singleFunctor A 0)) A (DerivedCategory A)) where
   δ hS := hS.singleδ
   distinguished hS := hS.singleTriangle_distinguished
   δ_naturality h₁ h₂ φ := (ShortComplex.ShortExact.singleTriangle.map h₁ h₂ φ).comm₃
@@ -150,7 +150,7 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 /-- The morphism of triangles that a δ-functor attaches to a morphism of short exact
 sequences: the functor applied to the three components. -/
-def deltaFunctorMapTriangleHom (d : G.DeltaFunctorStructure 𝒜 𝒟) {S S' : ShortComplex 𝒜}
+def deltaFunctorMapTriangleHom (d : (CategoryTheory.Functor.DeltaFunctorStructure (G := G) 𝒜 𝒟)) {S S' : ShortComplex 𝒜}
     (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S') :
     Triangle.mk (G.map S.f) (G.map S.g) (d.δ hS) ⟶
       Triangle.mk (G.map S'.f) (G.map S'.g) (d.δ hS') :=
@@ -223,10 +223,11 @@ variable [s.derivedAbelianLowerShriek.CommShift ℤ] [s.derivedAbelianLowerShrie
 /-- The δ-functor structure on `F ↦ Lπ_!(F[0])`: the one on `F ↦ F[0]` composed with the exact
 functor `Lπ_!`. -/
 abbrev derivedLowerShriekDeltaFunctorStructure :
-    (DerivedCategory.singleFunctor (Sheaf s.topology AddCommGrpCat.{max w uD vD uC vC}) 0 ⋙
-        s.derivedAbelianLowerShriek).DeltaFunctorStructure
+    Stacks.CategoryTheory.Functor.DeltaFunctorStructure
       (Sheaf s.topology AddCommGrpCat.{max w uD vD uC vC})
-      (DerivedCategory (Sheaf s.base.J AddCommGrpCat.{max w uD vD uC vC})) :=
+      (DerivedCategory (Sheaf s.base.J AddCommGrpCat.{max w uD vD uC vC}))
+      (DerivedCategory.singleFunctor (Sheaf s.topology AddCommGrpCat.{max w uD vD uC vC}) 0 ⋙
+        s.derivedAbelianLowerShriek) :=
   (singleDeltaFunctorStructure
     (Sheaf s.topology AddCommGrpCat.{max w uD vD uC vC})).comp s.derivedAbelianLowerShriek
 

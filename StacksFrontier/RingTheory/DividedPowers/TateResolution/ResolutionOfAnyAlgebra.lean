@@ -35,9 +35,11 @@ would have to be transported up before it could be used.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u
 
@@ -58,3 +60,4 @@ public theorem exists_tateResolution (R S : Type u) [CommRing R] [CommRing S] [A
 end DividedPowers.TateResolution
 
 end
+end Stacks

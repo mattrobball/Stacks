@@ -57,15 +57,16 @@ the first.
 * [Stacks Project, Tag 06BC](https://stacks.math.columbia.edu/tag/06BC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison
   pullbackComparison_trans_hom)
 
 universe u
@@ -73,10 +74,11 @@ universe u
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Descending sections along relatively limit preserving morphisms -/
 
@@ -90,8 +92,8 @@ theorem exists_stage_lift_of_relativelyLimitPreserving
     (ha : RelativelyLimitPreserving.{u, u, u, u} B S hS a)
     {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ BigFppfOver B S hS) (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     (x : F.obj (op c.pt)) (i : I) (y : G.obj (op (D.obj i)))
     (hxy : a.app (op c.pt) x = G.map (c.π.app i).op y) :
     ∃ (j : I) (e : j ⟶ i) (z : F.obj (op (D.obj j))),
@@ -143,12 +145,12 @@ theorem exists_stage_mem_of_isOpenImmersion {V : BigFppfOver B S hS}
     (U : Subfunctor (yoneda.obj V)) (hU : IsOpenImmersion B S hS U.ι)
     {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ BigFppfOver B S hS) (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     (i : I) (t : D.obj i ⟶ V) (ht : c.π.app i ≫ t ∈ U.obj (op c.pt)) :
     ∃ (j : I) (e : j ⟶ i), D.map e ≫ t ∈ U.obj (op (D.obj j)) := by
   have hlfp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf U.ι :=
     MorphismProperty.relative_monotone (MorphismProperty.monotone_inverseImage _
       (fun _ _ f hf => by
@@ -167,15 +169,15 @@ theorem moduleHomRestrict_eq_comp {Z : AlgebraicSpaces B S hS}
     (p : P ⟶ Z) (q : Q ⟶ Z) (h : g ≫ p = q)
     (x : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N) :
     moduleHomRestrict M N g p q h x =
-      (pullbackComparison B S hS g p q h M).hom ≫ (modulePullback B S hS g).map x ≫
-        (pullbackComparison B S hS g p q h N).inv :=
+      (QuasiCoherentDescent.pullbackComparison B S hS g p q h M).hom ≫ (modulePullback B S hS g).map x ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS g p q h N).inv :=
   rfl
 
 /-- The comparison `modulePullbackTriangle` at a module is the comparison `pullbackComparison` of
 Stacks 03LU. -/
 theorem modulePullbackTriangle_app_eq {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y ⟶ Z}
     {k : X ⟶ Z} (hk : f ≫ g = k) (M : Modules.{u, u} B S hS Z.obj Z.property) :
-    (modulePullbackTriangle B S hS hk).app M = pullbackComparison B S hS f g k hk M := by
+    (modulePullbackTriangle B S hS hk).app M = QuasiCoherentDescent.pullbackComparison B S hS f g k hk M := by
   subst hk
   rw [QuasiCoherentDescent.pullbackComparison_rfl]
   ext
@@ -186,8 +188,8 @@ stage: if the projection `T ⟶ T_i` lands in `U ⊆ h_{T_i}`, so does a transit
 theorem exists_stage_map_mem_of_isOpenImmersion
     {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ BigFppfOver B S hS) (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
     (U : Subfunctor (yoneda.obj (D.obj i))) (hU : IsOpenImmersion B S hS U.ι)
     (ht : c.π.app i ∈ U.obj (op c.pt)) :
     ∃ (j : I) (e : j ⟶ i), D.map e ∈ U.obj (op (D.obj j)) := by
@@ -205,13 +207,13 @@ variable (D : QuotSituation B S hS)
 /-- The identification `F_{T'} ≅ (X_{T'} ⟶ X_T)^* F_T` is the comparison of Stacks 03LU for the
 triangle `X_{T'} ⟶ X_T ⟶ X`. -/
 theorem baseChangeComparison_app {T' T : SchemesOver D.Y} (h : T' ⟶ T) :
-    (D.baseChangeComparison h).app D.F = pullbackComparison B S hS (D.relativeMap h)
+    (D.baseChangeComparison h).app D.F = QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap h)
       (D.sourceProjection T) (D.sourceProjection T') (baseChangeMap_comp_projection D.f h) D.F :=
-  _root_.AlgebraicGeometry.Space.modulePullbackTriangle_app_eq _ _
+  Space.modulePullbackTriangle_app_eq _ _
 
 /-- `AlgebraicGeometry.Space.QuotSituation.baseChangeComparison_app` on forward morphisms. -/
 theorem baseChangeComparison_hom_app {T' T : SchemesOver D.Y} (h : T' ⟶ T) :
-    (D.baseChangeComparison h).hom.app D.F = (pullbackComparison B S hS (D.relativeMap h)
+    (D.baseChangeComparison h).hom.app D.F = (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap h)
       (D.sourceProjection T) (D.sourceProjection T') (baseChangeMap_comp_projection D.f h)
         D.F).hom :=
   congrArg Iso.hom (D.baseChangeComparison_app h)
@@ -219,7 +221,7 @@ theorem baseChangeComparison_hom_app {T' T : SchemesOver D.Y} (h : T' ⟶ T) :
 /-- **The situation of Stacks 083F attached to a map `F_T ⟶ G` of modules on a base change
 `X_T`**, over the test scheme `T`. -/
 abbrev stageMapSituation (T : SchemesOver D.Y)
-    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : G.IsQuasicoherentOnSite)
+    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (v : D.baseChangeModule T ⟶ G) : ModuleMapSituation.{u, u} B S hS where
   X := D.space T
   Y := (schemeSpaceFunctor B S hS).obj T.left
@@ -234,14 +236,14 @@ abbrev stageMapSituation (T : SchemesOver D.Y)
 /-- The test scheme over `T` of the situation attached to a map on `X_T`, for a morphism of test
 schemes into `T`. -/
 abbrev stageMapTest {T T' : SchemesOver D.Y}
-    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : G.IsQuasicoherentOnSite)
+    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (v : D.baseChangeModule T ⟶ G) (g : T' ⟶ T) : (D.stageMapSituation T hG v).SchemesOver :=
   CostructuredArrow.mk (Y := T'.left) ((schemeSpaceFunctor B S hS).map g.left)
 
 /-- The map of the situation attached to `v` is `v`, read in either spelling of the base
 change. -/
 theorem epi_map_stageMapSituation_u_iff {T : SchemesOver D.Y}
-    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : G.IsQuasicoherentOnSite)
+    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (v : D.baseChangeModule T ⟶ G) {W : AlgebraicSpaces B S hS}
     (b : W ⟶ (D.stageMapSituation T hG v).X) :
     Epi ((modulePullback B S hS (Y := (D.stageMapSituation T hG v).X) b).map
@@ -252,7 +254,7 @@ theorem epi_map_stageMapSituation_u_iff {T : SchemesOver D.Y}
 /-- **Surjectivity in the sense of Stacks 083F at a test scheme over `T` is surjectivity of the
 inverse image along the morphism of base changes.** -/
 theorem isSurjectiveAt_stageMapTest_iff {T T' : SchemesOver D.Y}
-    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : G.IsQuasicoherentOnSite)
+    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (v : D.baseChangeModule T ⟶ G) (g : T' ⟶ T) :
     (D.stageMapSituation T hG v).IsSurjectiveAt (modulePullbackSystem B S hS)
         (D.stageMapTest hG v g) ↔
@@ -279,7 +281,7 @@ theorem isSurjectiveAt_stageMapTest_iff {T T' : SchemesOver D.Y}
 open subspace `U` of `T` such that, for every morphism `g : T' ⟶ T` of test schemes over `B`, the
 inverse image of `v` along `X_{T'} ⟶ X_T` is surjective exactly when `g` lands in `U`. -/
 theorem exists_isOpenSubspace_epi_modulePullback_iff (T : SchemesOver D.Y)
-    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : G.IsQuasicoherentOnSite)
+    {G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hGft : SheafOfModules.IsFiniteTypeOnSite G)
     (hGp : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
       (hU : IsClosed (D.support T G)),
@@ -305,7 +307,7 @@ theorem pullMapOf_eq {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     {M' : Modules.{u, u} B S hS (D.space T').obj (D.space T').property}
     (α : (modulePullback B S hS (D.relativeMap h)).obj M ⟶ M')
     (v : D.baseChangeModule T ⟶ M) :
-    D.pullMapOf h α v = (pullbackComparison B S hS (D.relativeMap h) (D.sourceProjection T)
+    D.pullMapOf h α v = (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap h) (D.sourceProjection T)
         (D.sourceProjection T') (baseChangeMap_comp_projection D.f h) D.F).hom ≫
       (modulePullback B S hS (D.relativeMap h)).map v ≫ α := by
   rw [pullMapOf_def, D.baseChangeComparison_hom_app]
@@ -315,14 +317,14 @@ theorem pullMapOf_eq {T' T : SchemesOver D.Y} (h : T' ⟶ T)
 theorem pullbackComparison_sourceProjection_trans {T₀ T₁ T : SchemesOver D.Y} (e : T₁ ⟶ T₀)
     (πₗ : T ⟶ T₁) (πⱼ : T ⟶ T₀)
     (hh : D.relativeMap πₗ ≫ D.relativeMap e = D.relativeMap πⱼ) :
-    (pullbackComparison B S hS (D.relativeMap πₗ) (D.sourceProjection T₁) (D.sourceProjection T)
+    (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πₗ) (D.sourceProjection T₁) (D.sourceProjection T)
         (baseChangeMap_comp_projection D.f πₗ) D.F).hom ≫
-      (modulePullback B S hS (D.relativeMap πₗ)).map (pullbackComparison B S hS (D.relativeMap e)
+      (modulePullback B S hS (D.relativeMap πₗ)).map (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap e)
         (D.sourceProjection T₀) (D.sourceProjection T₁) (baseChangeMap_comp_projection D.f e)
           D.F).hom =
-    (pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀) (D.sourceProjection T)
+    (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀) (D.sourceProjection T)
         (baseChangeMap_comp_projection D.f πⱼ) D.F).hom ≫
-      (pullbackComparison B S hS (D.relativeMap πₗ) (D.relativeMap e) (D.relativeMap πⱼ) hh
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πₗ) (D.relativeMap e) (D.relativeMap πⱼ) hh
         ((modulePullback B S hS (D.sourceProjection T₀)).obj D.F)).hom :=
   pullbackComparison_trans_hom B S hS (D.relativeMap πₗ) (D.relativeMap e)
     (D.sourceProjection T₀) (D.sourceProjection T₁) (baseChangeMap_comp_projection D.f e)
@@ -344,14 +346,14 @@ theorem comp_map_stageMap {T₀ T₁ T : SchemesOver D.Y} (e : T₁ ⟶ T₀)
         ((modulePullback B S hS (D.sourceProjection T₀)).obj D.F) ⟶
       (modulePullback B S hS (D.relativeMap πⱼ)).obj Q)
     (hψ : moduleHomRestrict _ Q (D.relativeMap πₗ) (D.relativeMap e) (D.relativeMap πⱼ) hh ψ = χ) :
-    (pullbackComparison B S hS (D.relativeMap πₗ) (D.sourceProjection T₁) (D.sourceProjection T)
+    (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πₗ) (D.sourceProjection T₁) (D.sourceProjection T)
         (baseChangeMap_comp_projection D.f πₗ) D.F).hom ≫
       (modulePullback B S hS (D.relativeMap πₗ)).map
-        ((pullbackComparison B S hS (D.relativeMap e) (D.sourceProjection T₀)
+        ((QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap e) (D.sourceProjection T₀)
           (D.sourceProjection T₁) (baseChangeMap_comp_projection D.f e) D.F).hom ≫ ψ) ≫
-      (pullbackComparison B S hS (D.relativeMap πₗ) (D.relativeMap e)
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πₗ) (D.relativeMap e)
         (D.relativeMap πⱼ) hh Q).inv =
-      (pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀) (D.sourceProjection T)
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀) (D.sourceProjection T)
         (baseChangeMap_comp_projection D.f πⱼ) D.F).hom ≫ χ := by
   rw [← hψ, moduleHomRestrict_eq_comp, Functor.map_comp, Category.assoc,
     reassoc_of% (D.pullbackComparison_sourceProjection_trans e πₗ πⱼ hh)]
@@ -368,11 +370,11 @@ theorem pullMapOf_stageMap {T₀ T₁ T : SchemesOver D.Y} (e : T₁ ⟶ T₀)
         ((modulePullback B S hS (D.sourceProjection T₀)).obj D.F) ⟶
       (modulePullback B S hS (D.relativeMap πⱼ)).obj Q)
     (hψ : moduleHomRestrict _ Q (D.relativeMap πₗ) (D.relativeMap e) (D.relativeMap πⱼ) hh ψ = χ) :
-    D.pullMapOf πₗ (pullbackComparison B S hS (D.relativeMap πₗ) (D.relativeMap e)
+    D.pullMapOf πₗ (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πₗ) (D.relativeMap e)
         (D.relativeMap πⱼ) hh Q).inv
-        ((pullbackComparison B S hS (D.relativeMap e) (D.sourceProjection T₀)
+        ((QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap e) (D.sourceProjection T₀)
           (D.sourceProjection T₁) (baseChangeMap_comp_projection D.f e) D.F).hom ≫ ψ) =
-      (pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀) (D.sourceProjection T)
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀) (D.sourceProjection T)
         (baseChangeMap_comp_projection D.f πⱼ) D.F).hom ≫ χ :=
   (D.pullMapOf_eq _ _ _).trans (D.comp_map_stageMap e ψ πₗ πⱼ hh χ hψ)
 
@@ -428,7 +430,7 @@ theorem kernelSubobject_comp_map_of_epi {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     {M' : Modules.{u, u} B S hS (D.space T').obj (D.space T').property}
     (α : (modulePullback B S hS (D.relativeMap h)).obj M ⟶ M') [IsIso α]
     (v : D.baseChangeModule T ⟶ M) [Epi v] :
-    kernelSubobject ((pullbackComparison B S hS (D.relativeMap h) (D.sourceProjection T)
+    kernelSubobject ((QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap h) (D.sourceProjection T)
         (D.sourceProjection T') (baseChangeMap_comp_projection D.f h) D.F).hom ≫
       (modulePullback B S hS (D.relativeMap h)).map v ≫ α) =
       D.quotientPullback h (kernelSubobject v) :=
@@ -451,19 +453,19 @@ theorem quotientPullback_kernelSubobject_stageMap {T₀ T₁ T : SchemesOver D.Y
     (χ : (modulePullback B S hS (D.relativeMap πⱼ)).obj
         ((modulePullback B S hS (D.sourceProjection T₀)).obj D.F) ⟶
       (modulePullback B S hS (D.relativeMap πⱼ)).obj Q)
-    (hχ : χ = (pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀)
+    (hχ : χ = (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πⱼ) (D.sourceProjection T₀)
         (D.sourceProjection T) (baseChangeMap_comp_projection D.f πⱼ) D.F).inv ≫
           D.quotientProjection T K ≫ α'.inv)
     (hψ : moduleHomRestrict _ Q (D.relativeMap πₗ) (D.relativeMap e) (D.relativeMap πⱼ) hh ψ = χ)
-    [Epi ((pullbackComparison B S hS (D.relativeMap e) (D.sourceProjection T₀)
+    [Epi ((QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap e) (D.sourceProjection T₀)
       (D.sourceProjection T₁) (baseChangeMap_comp_projection D.f e) D.F).hom ≫ ψ)] :
-    D.quotientPullback πₗ (kernelSubobject ((pullbackComparison B S hS (D.relativeMap e)
+    D.quotientPullback πₗ (kernelSubobject ((QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap e)
       (D.sourceProjection T₀) (D.sourceProjection T₁) (baseChangeMap_comp_projection D.f e)
         D.F).hom ≫ ψ)) = K := by
   subst hχ
   have h₁ := D.comp_map_stageMap e ψ πₗ πⱼ hh _ hψ
   rw [Iso.hom_inv_id_assoc] at h₁
-  refine (D.kernelSubobject_comp_map_of_epi πₗ ((pullbackComparison B S hS (D.relativeMap πₗ)
+  refine (D.kernelSubobject_comp_map_of_epi πₗ ((QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πₗ)
     (D.relativeMap e) (D.relativeMap πⱼ) hh Q).inv ≫ α'.hom) _).symm.trans ?_
   simp only [reassoc_of% h₁, Iso.inv_hom_id, Category.comp_id]
   exact D.kernelSubobject_quotientProjection T K
@@ -472,7 +474,7 @@ theorem quotientPullback_kernelSubobject_stageMap {T₀ T₁ T : SchemesOver D.Y
 with support proper over `T`, is a member of `Quot_{F/X/B}(T)`.** -/
 theorem kernelSubobject_mem_of_isFlatWithProperSupport (T : SchemesOver D.Y)
     {G : Modules.{u, u} B S hS (D.space T).obj (D.space
-        T).property} (hG : G.IsFinitePresentationOnSite)
+        T).property} (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (hGf : D.toCoherentSituation.IsFlatWithProperSupport T G) (v : D.baseChangeModule T ⟶ G)
     (hv : Epi v) : kernelSubobject v ∈ D.properlySupportedQuotients T :=
   D.kernelSubobject_mem_properlySupportedQuotients
@@ -501,7 +503,7 @@ theorem exists_stage_epi_of_epi_limit {i : I}
     (l : Over i)
     {G : Modules.{u, u} B S hS (D.space ((D.toCoherentSituation.stageTestSystem E g).obj l)).obj
       (D.space ((D.toCoherentSituation.stageTestSystem E g).obj l)).property}
-    (hG : G.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (hGf : D.toCoherentSituation.IsFlatWithProperSupport
       ((D.toCoherentSituation.stageTestSystem E g).obj l) G)
     (u : D.baseChangeModule ((D.toCoherentSituation.stageTestSystem E g).obj l) ⟶ G)
@@ -510,7 +512,7 @@ theorem exists_stage_epi_of_epi_limit {i : I}
     ∃ (m : Over i) (e : m ⟶ l),
       Epi ((modulePullback B S hS
         (D.relativeMap ((D.toCoherentSituation.stageTestSystem E g).map e))).map u) := by
-  have hGq : G.IsQuasicoherentOnSite := by
+  have hGq : (SheafOfModules.IsQuasicoherentOnSite G) := by
     have := hG
     infer_instance
   obtain ⟨U, hU, hiff⟩ := D.exists_isOpenSubspace_epi_modulePullback_iff _ hGq
@@ -530,7 +532,7 @@ Let `F` be of finite presentation, let `T = lim T_k` be a cofiltered limit of af
 site, taken in schemes, `g : T_i ⟶ B` a morphism from a stage, and `K` a member of
 `Quot_{F/X/B}(T)` over `T ⟶ T_i ⟶ B`. Then `K` is the pullback of a member of
 `Quot_{F/X/B}(T_m)` over `T_m ⟶ T_i ⟶ B` for some later stage `T_m`. -/
-theorem exists_stage_quotientPullback_eq (hF : D.F.IsFinitePresentationOnSite) {i : I}
+theorem exists_stage_quotientPullback_eq (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) {i : I}
     (g : (schemeSpaceFunctor B S hS).obj ((BigAffineFppf.inclusion B S hS).obj (E.obj i)) ⟶ D.Y)
     (K : Subobject (D.baseChangeModule (D.toCoherentSituation.stageTestCone E c g).pt))
     (hK : K ∈ D.properlySupportedQuotients (D.toCoherentSituation.stageTestCone E c g).pt) :
@@ -554,9 +556,9 @@ theorem exists_stage_quotientPullback_eq (hF : D.F.IsFinitePresentationOnSite) {
       ((D.toCoherentSituation.stageTestCone E c g).π.app j))).obj Qj ≅
       D.quotientModule (D.toCoherentSituation.stageTestCone E c g).pt K :=
     eqToIso (congrArg (fun t => (modulePullback B S hS (D.relativeMap t)).obj Qj) hext.symm) ≪≫ α
-  have hFj : ((modulePullback B S hS
+  have hFj : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS
       (D.sourceProjection ((D.toCoherentSituation.stageTestSystem E g).obj j))).obj
-      D.F).IsFinitePresentationOnSite :=
+      D.F)) :=
     isFinitePresentationOnSite_modulePullback B S hS _ D.F hF
   let χ : (modulePullback B S hS (X := D.space (D.toCoherentSituation.stageTestCone E c g).pt)
       (D.relativeMap (T := (D.toCoherentSituation.stageTestCone E c g).pt)
@@ -566,7 +568,7 @@ theorem exists_stage_quotientPullback_eq (hF : D.F.IsFinitePresentationOnSite) {
       (modulePullback B S hS (X := D.space (D.toCoherentSituation.stageTestCone E c g).pt)
         (D.relativeMap (T := (D.toCoherentSituation.stageTestCone E c g).pt)
         ((D.toCoherentSituation.stageTestCone E c g).π.app j))).obj Qj :=
-    (pullbackComparison B S hS (T := D.space (D.toCoherentSituation.stageTestCone E c g).pt)
+    (QuasiCoherentDescent.pullbackComparison B S hS (T := D.space (D.toCoherentSituation.stageTestCone E c g).pt)
       (D.relativeMap (T := (D.toCoherentSituation.stageTestCone E c g).pt)
       ((D.toCoherentSituation.stageTestCone E c g).π.app j))
       (D.sourceProjection ((D.toCoherentSituation.stageTestSystem E g).obj j))
@@ -588,13 +590,13 @@ theorem exists_stage_quotientPullback_eq (hF : D.F.IsFinitePresentationOnSite) {
       ((D.toCoherentSituation.stageTestCone E c g).π.app j)
     (D.toCoherentSituation.relativeMap_cone_comp (D.toCoherentSituation.stageTestSystem E g)
       (D.toCoherentSituation.stageTestCone E c g) e') χ hψ
-  generalize hu : (pullbackComparison B S hS
+  generalize hu : (QuasiCoherentDescent.pullbackComparison B S hS
       (D.relativeMap ((D.toCoherentSituation.stageTestSystem E g).map e'))
     (D.sourceProjection ((D.toCoherentSituation.stageTestSystem E g).obj j))
       (D.sourceProjection ((D.toCoherentSituation.stageTestSystem E g).obj l))
     (baseChangeMap_comp_projection D.f
       ((D.toCoherentSituation.stageTestSystem E g).map e')) D.F).hom ≫ ψ = u_l at hT₀
-  have hχ : (pullbackComparison B S hS (T := D.space (D.toCoherentSituation.stageTestCone E c g).pt)
+  have hχ : (QuasiCoherentDescent.pullbackComparison B S hS (T := D.space (D.toCoherentSituation.stageTestCone E c g).pt)
       (D.relativeMap (T := (D.toCoherentSituation.stageTestCone E c g).pt)
       ((D.toCoherentSituation.stageTestCone E c g).π.app j))
       (D.sourceProjection ((D.toCoherentSituation.stageTestSystem E g).obj j))
@@ -676,7 +678,7 @@ By Stacks 0CM6 it suffices that a quotient over a cofiltered limit `T = lim T_i`
 whose morphism to `B` comes from a stage comes itself from a later stage, which is
 `AlgebraicGeometry.Space.QuotSituation.exists_stage_quotientPullback_eq`. -/
 theorem isLocallyOfFinitePresentation_toBase (N : QuotSitePresheafModel D)
-    (hN : IsAlgebraicSpace B S hS N.presheaf) (hF : D.F.IsFinitePresentationOnSite) :
+    (hN : IsAlgebraicSpace B S hS N.presheaf) (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) :
     IsLocallyOfFinitePresentation B S hS N.toBase := by
   refine isLocallyOfFinitePresentation_of_affineLimit_surjective B S hS hN D.Y.property N.toBase ?_
   intro I _ _ Dg c hc haff haffc x y hxy
@@ -757,3 +759,4 @@ end QuotSitePresheafModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -370,17 +370,17 @@ variable [IsDomain R] [UniqueFactorizationMonoid R] {π : R} {n : ℕ}
 /-- Each chart of `X'` is at-worst-nodal of relative dimension one over `S`. -/
 public theorem isAtWorstNodalOfRelativeDimensionOne_nodalModelBlowupChart_comp
     (hπ : π ≠ 0) (hn : 2 ≤ n) (i : Fin 3) :
-    IsAtWorstNodalOfRelativeDimensionOne
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne
       (nodalModelBlowupChart R π n i ≫ nodalModelBlowupToBase R π n) := by
   obtain ⟨h, e, he⟩ := exists_param_nodalModelBlowupChart hπ hn i
   have hresp : MorphismProperty.RespectsIso
-      (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hiso : IsIso (Spec.map (CommRingCat.ofHom e.symm.toRingHom)) :=
     inferInstanceAs (IsIso (Spec.map e.symm.toCommRingCatIso.hom))
   rw [nodalModelBlowupChart_comp_toBase, specMap_algebraMap_eq_of_ringEquiv e he,
     MorphismProperty.cancel_left_of_respectsIso
-      (P := @IsAtWorstNodalOfRelativeDimensionOne.{u})]
+      (P := @AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u})]
   exact isAtWorstNodalOfRelativeDimensionOne_specMap_nodalChartRing h
 
 /-- **`X' ⟶ S` is at-worst-nodal of relative dimension one.** The three charts cover `X'`, an
@@ -389,7 +389,7 @@ parameter `π^(n-2)`, the two outer ones with parameter `π`. -/
 @[stacks 0CDC "thus we see that X' → S is at-worst-nodal of relative dimension 1"]
 public theorem isAtWorstNodalOfRelativeDimensionOne_nodalModelBlowupToBase
     (hπ : π ≠ 0) (hn : 2 ≤ n) :
-    IsAtWorstNodalOfRelativeDimensionOne (nodalModelBlowupToBase R π n) := by
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (nodalModelBlowupToBase R π n) := by
   have hcov : Presieve.ofArrows
       (fun i : Fin 3 => Spec (CommRingCat.of
         (affineBlowup (nodalCenter R π (π ^ n)) (nodalCenterGen R π n i))))
@@ -398,7 +398,7 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_nodalModelBlowupToBase
     refine (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mpr
       ⟨fun z => exists_mem_range_nodalModelBlowupChart π n z, fun i => ?_⟩
     infer_instance
-  exact (isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering _ _ hcov).mpr
+  exact (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering _ _ hcov).mpr
     (isAtWorstNodalOfRelativeDimensionOne_nodalModelBlowupChart_comp hπ hn)
 
 end AtWorstNodal
@@ -459,8 +459,8 @@ public theorem isRegularRing_nodalChartRing_one (R : Type u) [CommRing R] [IsReg
 
 /-- **The exponent zero standard nodal model is regular over a regular base.** -/
 public theorem isRegular_nodalModel_zero (R : Type u) [CommRing R] [IsRegularRing R] (π : R) :
-    IsRegular (nodalModel R π 0) := by
-  change IsRegular (Spec (CommRingCat.of (nodalChartRing R (π ^ 0))))
+    AlgebraicGeometry.IsRegular (nodalModel R π 0) := by
+  change AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (nodalChartRing R (π ^ 0))))
   rw [pow_zero]
   exact @isRegular_spec_of_isRegularRing (nodalChartRing R 1) _
     (isRegularRing_nodalChartRing_one R)
@@ -489,13 +489,13 @@ an open cover of `X'` by spectra of those algebras. -/
 public theorem isRegular_nodalModelBlowup (hπ : π ≠ 0) (hn : 2 ≤ n)
     (hc : IsRegularRing (nodalChartRing R (π ^ (n - 2))))
     (ho : IsRegularRing (nodalChartRing R π)) :
-    IsRegular (nodalModelBlowup R π n) := by
-  refine ((isRegular_tfae_cover (nodalModelBlowup R π n)).out 4 1 rfl rfl).mp
+    AlgebraicGeometry.IsRegular (nodalModelBlowup R π n) := by
+  refine ((AlgebraicGeometry.isRegular_tfae_cover (nodalModelBlowup R π n)).out 4 1 rfl rfl).mp
     ⟨ULift.{u} (Fin 3), fun i => (nodalModelBlowupChart R π n i.down).opensRange, ?_, fun i => ?_⟩
   · rw [← iSup_opensRange_nodalModelBlowupChart π n]
     exact le_antisymm (iSup_le fun i => le_iSup_of_le i.down le_rfl)
       (iSup_le fun i => le_iSup_of_le (ULift.up i) le_rfl)
-  · exact IsRegular.of_iso (Scheme.Hom.isoOpensRange (nodalModelBlowupChart R π n i.down)).symm
+  · exact AlgebraicGeometry.IsRegular.of_iso (Scheme.Hom.isoOpensRange (nodalModelBlowupChart R π n i.down)).symm
       (@isRegular_spec_of_isRegularRing _ _
         (isRegularRing_affineBlowup_nodalCenterGen hπ hn hc ho i.down))
 
@@ -514,7 +514,7 @@ blowup `b : X' ⟶ X`, and `X' ⟶ S` is at-worst-nodal of relative dimension on
 @[stacks 0CDC "using induction on n: for 2 ≤ n ≤ 3 the sequence of blowing ups in closed points \
 X_{⌊n/2⌋} → … → X₁ → X₀ = X is the single blowup b : X' → X, and X_{⌊n/2⌋} = X' is regular"]
 public theorem isRegular_nodalModelBlowup_of_le_three {π : R} (hπ : Irreducible π) {n : ℕ}
-    (h2 : 2 ≤ n) (h3 : n ≤ 3) : IsRegular (nodalModelBlowup R π n) := by
+    (h2 : 2 ≤ n) (h3 : n ≤ 3) : AlgebraicGeometry.IsRegular (nodalModelBlowup R π n) := by
   refine isRegular_nodalModelBlowup hπ.ne_zero h2 ?_ (isRegularRing_nodalChartRing hπ)
   interval_cases n
   · rw [show (2 : ℕ) - 2 = 0 from rfl, pow_zero]

@@ -33,13 +33,15 @@ coefficient universes.
   compatibility for sheaves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w v' u' t
 
 namespace CategoryTheory.CategoryOfElements
+open scoped _root_.CategoryTheory.CategoryOfElements
 
 variable {C : Type v} [Category.{w} C] {P Q : C ⥤ Type u}
 
@@ -91,8 +93,9 @@ public lemma ι_sheafColimIsoOfNatIso_hom_general (J : GrothendieckTopology C) (
 end CategoryTheory.CategoryOfElements
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.CategoryOfElements
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.CategoryOfElements _root_.CategoryTheory.CategoryOfElements
 
 variable {C : Type v} [Category.{w} C] {J : GrothendieckTopology C}
     {A : Type u'} [Category.{v'} A] [HasColimitsOfSize.{u, u} A]
@@ -101,3 +104,4 @@ end CategoryTheory.GrothendieckTopology.Point
 
 
 end
+end Stacks

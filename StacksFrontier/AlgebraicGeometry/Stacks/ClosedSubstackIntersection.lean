@@ -71,15 +71,17 @@ intersection is formed only on the schemes the closed subspaces are base changed
 * [Stacks Project, Tag 0CPU](https://stacks.math.columbia.edu/tag/0CPU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Membership of a closed substack is inherited along morphisms.** If `Q` cuts out a closed
 substack of `𝒳` and `φ : a ⟶ b` is a morphism of `𝒳` with `Q b`, then `Q a`: the full subcategory
@@ -170,3 +172,4 @@ theorem isClosedSubstack_sInf (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

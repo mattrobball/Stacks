@@ -60,15 +60,17 @@ square of stalk rings is a pushout along a surjection with nilpotent kernel.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section RingLevel
 
@@ -139,7 +141,7 @@ theorem hasTorAmplitudeCanonical_of_extendScalars_of_isNilpotent
     [Module.Flat R' A']
     (hsurj : Function.Surjective (algebraMap R' R))
     (hnil : IsNilpotent (RingHom.ker (algebraMap R' R)))
-    (K : CochainComplex (ModuleCat.{u} A') ℤ) (hK : K.KFlat) (a b : ℤ)
+    (K : CochainComplex (ModuleCat.{u} A') ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (a b : ℤ)
     (h : HasTorAmplitudeCanonical R
       (DerivedCategory.Q.obj
         (((ModuleCat.restrictScalars (algebraMap R A)).mapHomologicalComplex (.up ℤ)).obj
@@ -158,7 +160,7 @@ theorem hasTorAmplitudeCanonical_of_extendScalars_of_isNilpotent
 
 end RingLevel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Precomposing with a ring isomorphism keeps a homomorphism surjective with nilpotent kernel. -/
 theorem surjective_and_isNilpotent_ker_comp_ringEquiv {A B' C : Type*} [CommRing A] [CommRing B']
@@ -270,19 +272,19 @@ end Stalks
 
 section Nilpotent
 
-open CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory.GrothendieckTopology Opposite
 
 variable {V U : AlgebraicSpaces B S hS}
 
 /-- Pulling a regular function on an étale chart of `U` back to the base change along a
 representable `h : V ⟶ U` commutes with restriction along a morphism of charts. -/
-theorem structurePresheaf_map_snd (h : V ⟶ U) (hh : yoneda.relativelyRepresentable h.hom)
+theorem structurePresheaf_map_snd (h : V ⟶ U) (hh : CategoryTheory.yoneda.relativelyRepresentable h.hom)
     {W W' : SmallEtale B S hS U.obj} (g : W' ⟶
         W) (s : (structurePresheaf B S hS U.obj).obj (op W)) :
-    (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W'.obj.hom))))
+    (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W'.obj.hom))))
         ((structurePresheaf B S hS U.obj).map g.op s) =
       ((structurePresheaf B S hS V.obj).map ((smallBaseChange B S hS h hh).map g).op)
-        (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W.obj.hom))) s) := by
+        (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W.obj.hom))) s) := by
   have key : (BigFppfOver.toScheme B S hS).map ((smallBaseChange B S hS h hh).map
         g).hom.left ≫ (BigFppfOver.toScheme B S hS).map (hh.snd W.obj.hom) =
       (BigFppfOver.toScheme B S hS).map (hh.snd W'.obj.hom) ≫
@@ -291,13 +293,13 @@ theorem structurePresheaf_map_snd (h : V ⟶ U) (hh : yoneda.relativelyRepresent
       ((congrArg (fun m => (BigFppfOver.toScheme B S hS).map m)
         (smallBaseChange_map_snd B S hS h hh g)).trans
         ((BigFppfOver.toScheme B S hS).map_comp _ _))
-  change (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g.hom.left)) ≫
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W'.obj.hom)))) s =
-    (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W.obj.hom))) ≫
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g.hom.left)) ≫
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W'.obj.hom)))) s =
+    (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.snd W.obj.hom))) ≫
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
         ((smallBaseChange B S hS h hh).map g).hom.left))) s
   rw [← Functor.map_comp, ← Functor.map_comp]
-  exact congrArg (fun m => (Scheme.Γ.map m) s) (congrArg Quiver.Hom.op key.symm)
+  exact congrArg (fun m => (AlgebraicGeometry.Scheme.Γ.map m) s) (congrArg Quiver.Hom.op key.symm)
 
 /-- **The kernel of the stalk map of a closed immersion is made of germs killed on a base
 change.**  Let `h : V ⟶ U` be a closed immersion of algebraic spaces and `ȳ` a geometric point of
@@ -316,7 +318,7 @@ theorem exists_germ_eq_of_smallEtaleStalkPullbackRingMap_eq_zero (h : V ⟶ U)
     ∃ (W : SmallEtale B S hS U.obj)
       (w : (etaleSitePoint B S hS U.obj (geometricPointMap h.hom y) U.property).fiber.obj W)
       (s : (structurePresheaf B S hS U.obj).obj (op W)),
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.rep.snd W.obj.hom))) s = 0 ∧
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hh.rep.snd W.obj.hom))) s = 0 ∧
         (etaleSitePoint B S hS U.obj (geometricPointMap h.hom y) U.property).toPresheafFiber W w
           (smallEtaleRingedTopos B S hS U).O.obj s = z := by
   obtain ⟨W, w, s, rfl⟩ :=
@@ -349,11 +351,11 @@ theorem exists_germ_eq_of_smallEtaleStalkPullbackRingMap_eq_zero (h : V ⟶ U)
     ?_, ?_⟩
   · have e1 := structurePresheaf_map_snd B S hS h hh.rep b.hom s
     have hfz' : (structurePresheaf B S hS V.obj).map f.op
-        (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) = 0 := hfz
+        (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) = 0 := hfz
     rw [e1, ← hab']
     change (structurePresheaf B S hS V.obj).map ((smallBaseChange B S hS h hh.rep).map a.hom).op
         ((structurePresheaf B S hS V.obj).map k.hom.op ((structurePresheaf B S hS V.obj).map f.op
-          (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s))) = 0
+          (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s))) = 0
     rw [hfz', map_zero]
     exact map_zero _
   · have hw : (etaleSitePoint B S hS U.obj (geometricPointMap h.hom y) U.property).fiber.map b.hom
@@ -373,7 +375,7 @@ theorem isClosedImmersion_of_presheaf_thickOrder {F G : (BigFppfOver B S hS)ᵒ�
   MorphismProperty.relative_monotone
     (P := MorphismProperty.inverseImage (thickOrder.{u} n) (BigFppfOver.toScheme B S hS))
     (P' := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     (fun _ _ _ hg => hg.1) _ hf
 
@@ -411,7 +413,7 @@ theorem ker_smallEtaleStalkPullbackRingMap_pow_eq_bot (h : V ⟶ U) {n : ℕ}
   let O := (smallEtaleRingedTopos B S hS U).O.obj
   let J : ∀ W : SmallEtale B S hS U.obj, Ideal ((structurePresheaf B S hS U.obj).obj (op W)) :=
     fun W => RingHom.ker
-      (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hci.rep.snd W.obj.hom)))).hom
+      (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hci.rep.snd W.obj.hom)))).hom
   let Q : ℕ → geometricStalkRing B S hS (X := U) (geometricPointMap h.hom y) → Prop := fun m x =>
     ∃ (W : SmallEtale B S hS U.obj) (w : Φ.fiber.obj W)
       (s : (structurePresheaf B S hS U.obj).obj (op W)),
@@ -424,10 +426,10 @@ theorem ker_smallEtaleStalkPullbackRingMap_pow_eq_bot (h : V ⟶ U) {n : ℕ}
     have hle : Ideal.map ((structurePresheaf B S hS U.obj).map g.op).hom (J W) ≤ J W' := by
       rw [Ideal.map_le_iff_le_comap]
       intro t ht
-      change Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hci.rep.snd W'.obj.hom)))
+      change AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hci.rep.snd W'.obj.hom)))
         ((structurePresheaf B S hS U.obj).map g.op t) = 0
       rw [structurePresheaf_map_snd B S hS h hci.rep g t]
-      have ht' : Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hci.rep.snd W.obj.hom))) t
+      have ht' : AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (hci.rep.snd W.obj.hom))) t
           = 0 := ht
       rw [ht']
       exact map_zero _
@@ -512,3 +514,4 @@ end Nilpotent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

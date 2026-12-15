@@ -26,9 +26,10 @@ square-zero immersion `Spec A ⟶ Spec A[M]`.
   and arrows restricting to `x`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation.Artin
 
@@ -160,7 +161,7 @@ public def overLiftIso (t : (Under.post (Over.forget U)).Fiber (Under.mk (eqToHo
 `x : V ⟶ U` along `a : V ⟶ V'` are in bijection with the arrows `g : V' ⟶ U` with
 `a ≫ g = x`. -/
 public def overLiftClassEquiv :
-    Quotient (isIsomorphicSetoid
+    _root_.Quotient (isIsomorphicSetoid
         ((Under.post (Over.forget U)).Fiber (Under.mk (eqToHom hx ≫ aa)))) ≃
       { g : V' ⟶ U // aa ≫ g = eqToHom hx.symm ≫ x.hom } where
   toFun := Quotient.lift (fun t => ⟨overLiftHom U hx aa t, overLiftHom_spec U hx aa t⟩)
@@ -196,3 +197,4 @@ end OverLift
 end Deformation.Artin
 
 end
+end Stacks

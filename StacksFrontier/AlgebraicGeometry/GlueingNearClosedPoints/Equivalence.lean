@@ -24,13 +24,15 @@ open complement, which is all of `S`.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe v u w₁ w₂ w₃
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If every morphism of `C` lies in a `Unique` hom-type, every morphism of `C` is an
 isomorphism. -/
@@ -73,7 +75,7 @@ private instance uniqueHomPiOfIsEmpty {J : Type w₁} [IsEmpty J] {C : J → Typ
   change Unique (∀ j, X j ⟶ Y j)
   infer_instance
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S) (hs : ∀ i, s i ∈ closedPoints S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S) (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- For an empty family of points, the projection of a gluing datum to its component over the
 open complement is an equivalence of categories. -/
@@ -81,7 +83,7 @@ theorem openComponent_isEquivalence_of_isEmpty [IsEmpty I] :
     (openComponent s hs).IsEquivalence := by
   have huniqHomC := fun X Y : (i : I) → FinitePresentationOver (puncturedLocalScheme s hs i) ↦
     uniqueHomPiOfIsEmpty X Y
-  have : ∀ X Y : (i : I) → FinitePresentationOver (Spec (S.presheaf.stalk (s i))),
+  have : ∀ X Y : (i : I) → FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk (s i))),
       Subsingleton (X ⟶ Y) := fun X Y ↦ (uniqueHomPiOfIsEmpty X Y).instSubsingleton
   let P : ObjectProperty (Comma (restrictOpenToPuncturedLocals s hs)
       (restrictLocalsToPuncturedLocals s hs)) := fun X ↦ IsIso X.hom
@@ -123,3 +125,4 @@ theorem canonicalRestrictionFunctor_isEquivalence_of_isEmpty [IsEmpty I] :
 end AlgebraicGeometry
 
 end
+end Stacks

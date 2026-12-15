@@ -26,6 +26,7 @@ over `R`, and over the residue field `κ(s)` of `Spec R` at `s = f x`.
   proof
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -33,70 +34,71 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a morphism to an affine scheme which is locally of finite type, the sections over an
 affine open of the source form a finite type algebra over the base ring. -/
-theorem finiteType_appLE_top (R : CommRingCat.{u}) {X : Scheme.{u}} (f : X ⟶ Spec R)
-    [LocallyOfFiniteType f] {U : X.Opens} (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ ⊤) :
-    ((Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.FiniteType := by
-  have hsurj : Function.Surjective (Scheme.ΓSpecIso R).inv.hom :=
-    (Scheme.ΓSpecIso R).symm.commRingCatIsoToRingEquiv.surjective
+theorem finiteType_appLE_top (R : CommRingCat.{u}) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ ⊤) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.FiniteType := by
+  have hsurj : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).symm.commRingCatIsoToRingEquiv.surjective
   exact RingHom.finiteType_stableUnderComposition _ _
     (RingHom.FiniteType.of_surjective _ hsurj)
-    (f.finiteType_appLE (isAffineOpen_top (Spec R)) hU e)
+    (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)) hU e)
 
 /-- The tower `R ⟶ Γ(X, U) ⟶ 𝒪_{X,x}` for a point `x` of an open `U` of a scheme over
 `Spec R`. -/
-theorem isScalarTower_sections_stalk (R : CommRingCat.{u}) {X : Scheme.{u}} (f : X ⟶ Spec R)
+theorem isScalarTower_sections_stalk (R : CommRingCat.{u}) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
     (x : X) (U : X.Opens) (hxU : x ∈ U) (e : U ≤ f ⁻¹ᵁ ⊤) :
-    letI : Algebra R Γ(X, U) := ((Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.toAlgebra
+    letI : Algebra R Γ(X, U) := ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.toAlgebra
     letI : Algebra R (X.presheaf.stalk x) :=
-      ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
     letI : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
     IsScalarTower R Γ(X, U) (X.presheaf.stalk x) := by
-  let : Algebra R Γ(X, U) := ((Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.toAlgebra
+  let : Algebra R Γ(X, U) := ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.toAlgebra
   let : Algebra R (X.presheaf.stalk x) :=
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
   let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a ↦ ?_)
-  change X.presheaf.germ ⊤ x trivial (f.appTop ((Scheme.ΓSpecIso R).inv.hom a)) =
-    X.presheaf.germ U x hxU (f.appLE ⊤ U e ((Scheme.ΓSpecIso R).inv.hom a))
+  change X.presheaf.germ ⊤ x trivial (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom a)) =
+    X.presheaf.germ U x hxU (f.appLE ⊤ U e ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom a))
   exact (X.presheaf.germ_res_apply (homOfLE (show U ≤ ⊤ from le_top)) x hxU
-    (f.appTop ((Scheme.ΓSpecIso R).inv.hom a))).symm
+    (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom a))).symm
 
 /-- The tower `R ⟶ 𝒪_{X,x} ⟶ κ(x)` for a point `x` of a scheme over `Spec R`. -/
-theorem isScalarTower_stalk_residueField (R : CommRingCat.{u}) {X : Scheme.{u}} (f : X ⟶ Spec R)
+theorem isScalarTower_stalk_residueField (R : CommRingCat.{u}) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
     (x : X) :
     letI : Algebra R (X.presheaf.stalk x) :=
-      ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
     letI : Algebra R (X.residueField x) :=
-      ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     letI : Algebra (X.presheaf.stalk x) (X.residueField x) := (X.residue x).hom.toAlgebra
     IsScalarTower R (X.presheaf.stalk x) (X.residueField x) := by
   let : Algebra R (X.presheaf.stalk x) :=
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
   let : Algebra R (X.residueField x) :=
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let : Algebra (X.presheaf.stalk x) (X.residueField x) := (X.residue x).hom.toAlgebra
   exact IsScalarTower.of_algebraMap_eq' (RingHom.ext fun _ ↦ rfl)
 
 /-- The residue field of a scheme locally of finite type over `Spec R` at any point is
 essentially of finite type over `R`. -/
-theorem essFiniteType_residueField (R : CommRingCat.{u}) {X : Scheme.{u}} (f : X ⟶ Spec R)
-    [LocallyOfFiniteType f] (x : X) :
+theorem essFiniteType_residueField (R : CommRingCat.{u}) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     letI : Algebra R (X.residueField x) :=
-      ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Algebra.EssFiniteType R (X.residueField x) := by
   let U : X.Opens := (X.affineCover.f (X.affineCover.idx x)).opensRange
-  have hU : IsAffineOpen U := isAffineOpen_opensRange _
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_opensRange _
   have hxU : x ∈ U := X.affineCover.covers x
   have e : U ≤ f ⁻¹ᵁ ⊤ := le_top
-  let : Algebra R Γ(X, U) := ((Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.toAlgebra
+  let : Algebra R Γ(X, U) := ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ U e).hom.toAlgebra
   let : Algebra R (X.presheaf.stalk x) :=
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
   let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
   let : Algebra R (X.residueField x) :=
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let : Algebra (X.presheaf.stalk x) (X.residueField x) := (X.residue x).hom.toAlgebra
   have : IsScalarTower R Γ(X, U) (X.presheaf.stalk x) :=
     isScalarTower_sections_stalk R f x U hxU e
@@ -115,20 +117,21 @@ theorem essFiniteType_residueField (R : CommRingCat.{u}) {X : Scheme.{u}} (f : X
 /-- For `f : X ⟶ Spec R` locally of finite type, a point `x` of `X` and a point `s` of `Spec R`
 equal to `f x`, the residue field of `X` at `x` is essentially of finite type over the residue
 field of `Spec R` at `s`. -/
-theorem essFiniteType_specResidueField_residueField (R : CommRingCat.{u}) {X : Scheme.{u}}
-    (f : X ⟶ Spec R) [LocallyOfFiniteType f] {x : X} {s : Spec R} (hs : f x = s) :
+theorem essFiniteType_specResidueField_residueField (R : CommRingCat.{u}) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType f] {x : X} {s : AlgebraicGeometry.Spec R} (hs : f x = s) :
     letI := specResidueFieldAlgebra R s
     letI := residueFieldAlgebraOfEq f hs
-    Algebra.EssFiniteType ((Spec R).residueField s) (X.residueField x) := by
+    Algebra.EssFiniteType ((AlgebraicGeometry.Spec R).residueField s) (X.residueField x) := by
   let := specResidueFieldAlgebra R s
   let := residueFieldAlgebraOfEq f hs
   let : Algebra R (X.residueField x) :=
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  have : IsScalarTower R ((Spec R).residueField s) (X.residueField x) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  have : IsScalarTower R ((AlgebraicGeometry.Spec R).residueField s) (X.residueField x) :=
     isScalarTower_specResidueField R f hs
   have : Algebra.EssFiniteType R (X.residueField x) := essFiniteType_residueField R f x
-  exact Algebra.EssFiniteType.of_comp R ((Spec R).residueField s) (X.residueField x)
+  exact Algebra.EssFiniteType.of_comp R ((AlgebraicGeometry.Spec R).residueField s) (X.residueField x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

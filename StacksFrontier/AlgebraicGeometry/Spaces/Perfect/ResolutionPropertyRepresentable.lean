@@ -74,15 +74,17 @@ property of a scheme, has no free module universe.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- **A finite locally free quotient on the small étale site descends to the Zariski site.**
 Let `𝓕` be a quasi-coherent `𝒪_X`-module and let `E` be a module on the small étale site of `X`
@@ -99,13 +101,13 @@ objects at which the counit is invertible. -/
 theorem exists_isFiniteLocallyFree_epi_of_isFiniteLocallyFreeOnSite_epi
     (𝓕 : X.Modules) (h𝓕 : SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) 𝓕)
     (E : _root_.SheafOfModules.{u} (structureSheaf B X hX))
-    (hE : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite E)
+    (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (f : E ⟶ (associatedModule B X hX).obj 𝓕) (hf : Epi f) :
     ∃ (E' : X.Modules) (_ : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E')
       (φ : E' ⟶ 𝓕), Epi φ := by
-  have := _root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hE
-  have hEqc : E.IsQuasicoherentOnSite := inferInstance
-  have hAqc : ((associatedModule B X hX).obj 𝓕).IsQuasicoherentOnSite :=
+  have := SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hE
+  have hEqc : (SheafOfModules.IsQuasicoherentOnSite E) := inferInstance
+  have hAqc : (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B X hX).obj 𝓕)) :=
     isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B X hX 𝓕 h𝓕
   have := isIso_counit B X hX E hEqc (isQuasicoherent_restrictModule B X hX E hEqc)
   have := isIso_counit B X hX ((associatedModule B X hX).obj 𝓕) hAqc
@@ -131,8 +133,9 @@ theorem exists_isFiniteLocallyFree_epi_of_isFiniteLocallyFreeOnSite_epi
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The scheme underlying `U` has the resolution property as soon as the algebraic space
 `yoneda.obj U` does.**
@@ -146,7 +149,7 @@ the comparison having left it a quotient of the associated module of the origina
 theorem hasResolutionProperty_scheme_of_hasResolutionProperty_yoneda
     (h : HasResolutionProperty.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :
-    _root_.AlgebraicGeometry.HasResolutionProperty
+    AlgebraicGeometry.HasResolutionProperty
       ((BigFppfOver.toScheme B S hS).obj U) := by
   refine ⟨fun 𝓕 h𝓕qc h𝓕ft => ?_⟩
   obtain ⟨E, hE, f, hf⟩ :=
@@ -161,7 +164,7 @@ theorem hasResolutionProperty_scheme_of_hasResolutionProperty_yoneda
       ((representedSmallEtaleModuleEquivalence B S hS U).functor.preimage
         (((representedSmallEtaleModuleEquivalence B S hS U).counitIso.app E).hom ≫ f)) ?_
   · exact (isFiniteLocallyFreeOnSite_representedSmallEtaleModule_iff B S hS U _).mp <|
-        _root_.SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
+        SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
         ((representedSmallEtaleModuleEquivalence B S hS U).counitIso.app E).symm hE
   · refine (Functor.reflectsEpimorphisms_of_faithful
       (representedSmallEtaleModuleEquivalence B S hS U).functor).reflects _ ?_
@@ -171,3 +174,4 @@ theorem hasResolutionProperty_scheme_of_hasResolutionProperty_yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

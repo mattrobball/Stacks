@@ -40,13 +40,15 @@ it is zero.
 * [Stacks Project, Tag 0AYI](https://stacks.math.columbia.edu/tag/0AYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On a reduced scheme dominating an integral scheme, a nonzero function of the base pulls
 back to a nonzerodivisor.**  Let `g : U ⟶ V` with `U` reduced and `V` integral, every generic
@@ -54,10 +56,10 @@ point of an irreducible component of `U` mapping to the generic point of `V`.  I
 and `g^* a · t = 0` on `U`, then `t = 0`: the basic open of `t` is disjoint from that of
 `g^* a`, which contains every generic point of `U`, and a nonempty open of `U` contains a
 generic point. -/
-theorem Scheme.eq_zero_of_appTop_mul_eq_zero {U V : Scheme.{u}} [IsReduced U] [IsIntegral V]
+theorem Scheme.eq_zero_of_appTop_mul_eq_zero {U V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced U] [AlgebraicGeometry.IsIntegral V]
     (g : U ⟶ V) (hg : ∀ u ∈ genericPoints U, g u = genericPoint V) {a : Γ(V, ⊤)} (ha : a ≠ 0)
     {t : Γ(U, ⊤)} (h : g.appTop a * t = 0) : t = 0 := by
-  refine eq_zero_of_basicOpen_eq_bot t ?_
+  refine AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot t ?_
   by_contra hne
   obtain ⟨x, hx⟩ := (TopologicalSpace.Opens.ne_bot_iff_nonempty _).1 hne
   obtain ⟨Z, hZ, hxZ⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
@@ -70,23 +72,23 @@ theorem Scheme.eq_zero_of_appTop_mul_eq_zero {U V : Scheme.{u}} [IsReduced U] [I
     rwa [hgenZ.def]
   have hzt : hZ.1.genericPoint ∈ U.basicOpen t :=
     (hgenZ.specializes (hxZ rfl)).mem_open (U.basicOpen t).isOpen hx
-  have hVa : V.basicOpen a ≠ ⊥ := fun h0 => ha (eq_zero_of_basicOpen_eq_bot a h0)
+  have hVa : V.basicOpen a ≠ ⊥ := fun h0 => ha (AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot a h0)
   have hηa : genericPoint V ∈ V.basicOpen a := by
     obtain ⟨y, hy⟩ := (TopologicalSpace.Opens.ne_bot_iff_nonempty _).1 hVa
     exact ((genericPoint_spec V).mem_open_set_iff (V.basicOpen a).isOpen).2
       ⟨y, Set.mem_univ y, hy⟩
   have hza : hZ.1.genericPoint ∈ U.basicOpen (g.appTop a) := by
-    rw [← Scheme.preimage_basicOpen_top]
+    rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
     change g hZ.1.genericPoint ∈ V.basicOpen a
     rwa [hg _ hz]
   have hmem : hZ.1.genericPoint ∈ U.basicOpen (g.appTop a * t) := by
-    rw [Scheme.basicOpen_mul]
+    rw [AlgebraicGeometry.Scheme.basicOpen_mul]
     exact ⟨hza, hzt⟩
-  rwa [h, Scheme.basicOpen_zero] at hmem
+  rwa [h, AlgebraicGeometry.Scheme.basicOpen_zero] at hmem
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The global functions of a reduced algebraic space dominating an integral scheme are
 torsion free.**  Let `p : W ⟶ V` be a morphism from a reduced algebraic space to an integral
@@ -98,10 +100,10 @@ Restriction of global functions to a reduced étale chart `U` of `W` is injectiv
 (`AlgebraicGeometry.Space.exists_isReduced_chart_injective_globalFunctions`), and on `U` the
 statement is `AlgebraicGeometry.Scheme.eq_zero_of_appTop_mul_eq_zero`. -/
 theorem eq_zero_of_mul_eq_zero_of_forall_genericPoints {W : AlgebraicSpaces B S hS}
-    {V : BigFppfOver B S hS} [IsIntegral ((BigFppfOver.toScheme B S hS).obj V)]
+    {V : BigFppfOver B S hS} [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj V)]
     (p : W.obj ⟶ yoneda.obj V)
     (hred : HasEtaleLocalProperty B S hS W.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     (hgen : ∀ c : SmallEtale B S hS W.obj,
       ∀ u ∈ genericPoints
           ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj c)),
@@ -143,7 +145,7 @@ theorem chartBaseChange_map_genericPoint_eq (f : X ⟶ Y) (hXdec : IsDecentSpace
     (hξ : IsGenericPoint ξ Set.univ)
     (h5 : ∀ x ∈ genericPoints (points B S hS X.obj), pointsMap B S hS X.obj f.hom x = ξ)
     (V : SmallEtale B S hS Y.obj)
-    [IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))]
+    [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))]
     (c : SmallEtale B S hS (chartBaseChangeSpace B S hS f V).obj)
     (u : (BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS (chartBaseChangeSpace B S hS f V).obj).obj c))
@@ -218,12 +220,12 @@ generic point of `V` by `AlgebraicGeometry.Space.chartBaseChange_map_genericPoin
 is `AlgebraicGeometry.Space.eq_zero_of_mul_eq_zero_of_forall_genericPoints`. -/
 theorem eq_zero_of_mul_eq_zero_chartBaseChange (f : X ⟶ Y) (hXdec : IsDecentSpace B S hS X.obj)
     (hXred : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     (hYint : IsIntegralSpace B S hS Y.obj) {ξ : points B S hS Y.obj}
     (hξ : IsGenericPoint ξ Set.univ)
     (h5 : ∀ x ∈ genericPoints (points B S hS X.obj), pointsMap B S hS X.obj f.hom x = ξ)
     (V : SmallEtale B S hS Y.obj)
-    [IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))]
+    [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))]
     (ψ : Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V), ⊤) →+*
       globalFunctions B S hS (chartBaseChangeSpace B S hS f V).obj)
     (hψ : ∀ c : SmallEtale B S hS (chartBaseChangeSpace B S hS f V).obj,
@@ -234,7 +236,7 @@ theorem eq_zero_of_mul_eq_zero_chartBaseChange (f : X ⟶ Y) (hXdec : IsDecentSp
     (ha : a ≠ 0) {s : globalFunctions B S hS (chartBaseChangeSpace B S hS f V).obj}
     (h : ψ a * s = 0) : s = 0 := by
   have hWred : HasEtaleLocalProperty B S hS (chartBaseChangeSpace B S hS f V).obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := by
     refine (exists_atlas_iff_forall_etale B S hS _ _ (chartBaseChangeSpace B S hS f V).property).2
       fun U g hg => ?_
     refine (exists_atlas_iff_forall_etale B S hS _ _ X.property).1 hXred U
@@ -242,9 +244,9 @@ theorem eq_zero_of_mul_eq_zero_chartBaseChange (f : X ⟶ Y) (hXdec : IsDecentSp
     exact (isEtale_iff_presheaf_of_yoneda B S hS _).1
       (isEtale_comp B S hS ((isEtale_iff_presheaf_of_yoneda B S hS g).2 hg)
         (isEtale_chartBaseChangeInclusion B S hS f V))
-  have : IsIntegral ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.inclusion B S hS Y.obj).obj V).left) :=
-    ‹IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))›
+    ‹AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))›
   exact eq_zero_of_mul_eq_zero_of_forall_genericPoints B S hS
     (chartBaseChangeProjection B S hS f V).hom hWred
     (chartBaseChange_map_genericPoint_eq B S hS f hXdec hYint hξ h5 V) ψ hψ ha h
@@ -254,3 +256,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,19 +68,21 @@ coequalizers, as in Stacks 0AGI.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Properness of a morphism out of a binary coproduct -/
 
 section Coproduct
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The two summands of a binary coproduct, as a family indexed by `ULift Bool`. -/
 def binarySummand (A C : AlgebraicSpaces B S hS) : ULift.{u} Bool → AlgebraicSpaces B S hS
@@ -128,7 +130,7 @@ end Coproduct
 
 section Section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of an algebraic space over `X`, as a morphism over `X` to `X` itself. -/
 abbrev toIdOver {X : AlgebraicSpaces B S hS} (Q : Over X) : Q ⟶ Over.mk (𝟙 X) :=
@@ -284,7 +286,7 @@ def closedIdeal : IdealSheaves T.B T.S T.hS T.X T.hX :=
 
 /-- The ideal `𝓘` of `Z` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_closedIdeal :
-    T.closedIdeal.toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite T.closedIdeal.toSheafOfModules) :=
   isQuasicoherentOnSite_kernelIdealSheaf T.B T.S T.hS _
     (isQuasiCompact_of_isClosedImmersion' T.B T.S T.hS T.hi)
 
@@ -294,9 +296,9 @@ def neighbourhoodIdeal (n : ℕ) : IdealSheaves T.B T.S T.hS T.X T.hX :=
 
 /-- The powers of the ideal of `Z` are quasi-coherent, because `X` is locally Noetherian. -/
 theorem isQuasicoherentOnSite_neighbourhoodIdeal (n : ℕ) :
-    (T.neighbourhoodIdeal n).toSheafOfModules.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (T.neighbourhoodIdeal n).toSheafOfModules) := by
   have : Fact (HasEtaleLocalProperty T.B T.S T.hS T.X
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨T.locallyNoetherian⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨T.locallyNoetherian⟩
   have h := (isCoherent_idealPowModule_of_isQuasicoherentOnSite T.B T.S T.hS T.X T.hX
     T.closedIdeal (n + 1)
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -472,3 +474,4 @@ end CoequalizerGlueSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

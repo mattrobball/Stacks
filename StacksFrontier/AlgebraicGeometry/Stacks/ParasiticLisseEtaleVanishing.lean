@@ -70,9 +70,10 @@ smooth surjective morphism (**Stacks 055V**).
 * [Stacks Project, Tag 07AR](https://stacks.math.columbia.edu/tag/07AR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w m
 
@@ -116,8 +117,8 @@ theorem flatObject_schemeStack_iff (U : BigFppfOver B S hS) (x : Over U) :
     flatObject B S hS (schemeStack.{u, w} B S hS U).val x ↔
       Flat ((BigFppfOver.toScheme B S hS).map x.hom) := by
   have heq := representingMap_eq_yoneda_map_baseMap B S hS
-    (Functor.TwoYoneda.liftBased (Over.forget U)
-      (Functor.IsFiberedInGroupoids.over_forget U) x.left (Functor.Fiber.mk (a := x) rfl))
+    (CategoryTheory.Functor.TwoYoneda.liftBased (Over.forget U)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U) x.left (Functor.Fiber.mk (a := x) rfl))
   rw [baseMapOfBasedFunctor_liftBased] at heq
   have key := hasPropertyOnSomeSmoothDiagram_iff_represented.{u, w} B S hS
     (fun _ _ k => Space.IsFlat B S hS k)
@@ -126,8 +127,8 @@ theorem flatObject_schemeStack_iff (U : BigFppfOver B S hS) (x : Over U) :
     (schemeStack.{u, w} B S hS U).property
     (yoneda.obj x.left) (yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS x.left) (isAlgebraicSpace_yoneda B S hS U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver x.left)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver x.left)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (objectMorphism B S hS (schemeFibredCategory B S hS U)
       (Functor.Fiber.mk (a := x) rfl))
   exact key.trans ((Iff.of_eq (congrArg (fun k => Space.IsFlat B S hS k) heq)).trans
@@ -137,10 +138,10 @@ theorem flatObject_schemeStack_iff (U : BigFppfOver B S hS) (x : Over U) :
 object.**  A 2-morphism is a morphism of the underlying functors, so a 2-isomorphism has an
 isomorphism for each of its components. -/
 def homFunctorIsoApp
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {F G : 𝒜 ⟶ ℬ} (e : F ≅ G) (x : 𝒜.val.obj) :
-    (CatFiberedInGroupoids.homFunctor F).obj x ≅
-      (CatFiberedInGroupoids.homFunctor G).obj x where
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor F).obj x ≅
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G).obj x where
   hom := e.hom.hom.toNatTrans.app x
   inv := e.inv.hom.toNatTrans.app x
   hom_inv_id := congrArg (fun t : F ⟶ F => t.hom.toNatTrans.app x) e.hom_inv_id
@@ -169,7 +170,7 @@ theorem isSurjective_ambientSquare_fst (y : FlatFppf B S hS 𝒴)
     (hf : IsSurjective B S hS f) :
     IsSurjective B S hS (ambientSquare B S hS f y).fst :=
   isSurjective_of_isTwoFibreProduct B S hS (ambientSquare B S hS f y).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (ambientSliceMorphism B S hS y) f)) hf
 
@@ -181,9 +182,9 @@ comparison isomorphism of the object, which is vertical, followed by the chosen 
 `y`, which lies over the structure morphism. -/
 theorem isHomLift_ambientArrow {𝒞 : Type (u + 1)} [Category.{u} 𝒞]
     {A C : Type (u + 1)} [Category.{u} A] [Category.{u} C]
-    (p𝒳 : A ⥤ 𝒞) (p𝒴 : C ⥤ 𝒞) (F : A ⥤ C) (c : p𝒴.ChoiceOfPullbacks)
+    (p𝒳 : A ⥤ 𝒞) (p𝒴 : C ⥤ 𝒞) (F : A ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p𝒴))
     {Q : ObjectProperty C} (y : Q.FullSubcategory)
-    (d : SubsitePushforward.ambientTwoFibreProduct p𝒳 p𝒴 F c y) :
+    (d : CategoryTheory.SubsitePushforward.ambientTwoFibreProduct p𝒳 p𝒴 F c y) :
     p𝒴.IsHomLift d.x.hom
       (d.iso.inv ≫ c.map d.x.hom (Functor.Fiber.mk (a := y.obj) rfl)) := by
   obtain ⟨base, dx, dy, hx, hy, iso, vert⟩ := d
@@ -207,13 +208,13 @@ theorem exists_covering_flat_arrow_atlas_of_flatObject (𝒳 : AlgebraicStacks.{
     (hasm : AlgebraicStacks.IsSmooth B S hS a) (hasurj : IsSurjective B S hS a)
     {z : 𝒳.val.val.obj} (hz : flatObject B S hS 𝒳.val z) :
     ∃ (t : 𝒳.val.val.obj) (α : t ⟶ z)
-      (ψ : t ⟶ (CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U))),
+      (ψ : t ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U))),
       Flat (B.inclusion.map (𝒳.val.val.p.map ψ).left) ∧
       Sieve.generate (Presieve.singleton α) ∈
         associatedTopology B S hS 𝒳.val.val.p (etaleTopology B) z := by
   let y : FlatFppf B S hS 𝒳 := ⟨z, hz⟩
   obtain ⟨U₀, a₀, h0sm, h0surj, hP⟩ := FlatFppf.exists_primed_atlas.{u, w} B S hS a y
-  let d := (CatFiberedInGroupoids.homFunctor a₀.hom).obj (Over.mk (𝟙 U₀))
+  let d := (CategoryTheory.CatFiberedInGroupoids.homFunctor a₀.hom).obj (Over.mk (𝟙 U₀))
   have hgsm : AlgebraicStacks.IsSmooth B S hS (a₀ ≫ (ambientSquare.{u, w} B S hS a y).fst) :=
     AlgebraicStacks.isSmooth_comp.{u, w} B S hS a₀ _ h0sm
       (isSmooth_ambientSquare_fst.{u, w} B S hS a y hasm)
@@ -226,23 +227,23 @@ theorem exists_covering_flat_arrow_atlas_of_flatObject (𝒳 : AlgebraicStacks.{
     homFunctorIsoApp B S hS e (Over.mk (𝟙 U₀))
   have hqsm' : Smooth (B.inclusion.map q.left) := hqsm
   have hqsurj' : Surjective (B.inclusion.map q.left) := hqsurj
-  refine ⟨(CatFiberedInGroupoids.homFunctor a.hom).obj d.y,
+  refine ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj d.y,
     d.iso.inv ≫ (ambientChoiceOfPullbacks.{u, w} B S hS 𝒳).map d.x.hom
       (Functor.Fiber.mk (a := y.obj) rfl),
-    (CatFiberedInGroupoids.homFunctor a.hom).map
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map
       (Over.homMk d.y.hom (Category.comp_id _) : d.y ⟶ Over.mk (𝟙 U)), ?_, ?_⟩
   · have hfl : Flat ((BigFppfOver.toScheme B S hS).map d.y.hom) :=
       (flatObject_schemeStack_iff.{u, w} B S hS U d.y).1 hP
     have hl0 := isHomLift_map_toUnit.{u, w} (a := a) d.y
     have hl := IsHomLift.fac' 𝒳.val.val.p d.y.hom
-      ((CatFiberedInGroupoids.homFunctor a.hom).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map
         (Over.homMk d.y.hom (Category.comp_id _) : d.y ⟶ Over.mk (𝟙 U)))
     change Flat ((BigFppfOver.toScheme B S hS).map _)
     rw [hl]
     simp only [Functor.map_comp]
     infer_instance
   · have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-    refine Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
+    refine CategoryTheory.Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
       (BigFppfOver.baseOverTopology B S hS .etale) _
       (𝒳.val.isFiberedInGroupoids.isStronglyCartesian _) d.x.hom
       (isHomLift_ambientArrow _ 𝒳.val.val.p _ (ambientChoiceOfPullbacks.{u, w} B S hS 𝒳) y d)
@@ -477,3 +478,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -58,15 +58,17 @@ is identified with the mapping cone of `d` placed in degree `0`
 `Ω → (𝒥 → Ω) → 𝒥[1]` is what turns `Lπ_!(𝒥) = 0` into `Lπ_!(Ω) ≅ Lπ_!(𝒥 → Ω)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology Simplicial
 
 universe u
 
 /-! ### Two-term complexes -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   {X₀ X₁ : C} (f : X₀ ⟶ X₁)
@@ -79,14 +81,14 @@ abbrev doubleNegOneZero : CochainComplex C ℤ :=
 zero. -/
 def doubleToMappingConeSingle :
     doubleNegOneZero f ⟶
-      mappingCone ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map f) :=
+      CochainComplex.mappingCone ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map f) :=
   HomologicalComplex.mkHomFromDouble _ (by norm_num)
     ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 X₀).inv ≫
-      (mappingCone.inl _).v 0 (-1) (by norm_num))
+      (CochainComplex.mappingCone.inl _).v 0 (-1) (by norm_num))
     ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 X₁).inv ≫
-      (mappingCone.inr _).f 0)
+      (CochainComplex.mappingCone.inr _).f 0)
     (by
-      rw [Category.assoc, mappingCone.inl_v_d _ 0 (-1) 1 (by norm_num) (by norm_num),
+      rw [Category.assoc, CochainComplex.mappingCone.inl_v_d _ 0 (-1) 1 (by norm_num) (by norm_num),
         HomologicalComplex.single_obj_d, zero_comp, sub_zero,
         HomologicalComplex.single_map_f_self, Category.assoc, Category.assoc,
         Iso.inv_hom_id_assoc])
@@ -94,7 +96,7 @@ def doubleToMappingConeSingle :
       intro k hk
       have hk' : k = 1 := by simpa using hk.symm
       subst hk'
-      refine ((mappingCone.isZero_X_iff _ 1).2 ⟨?_, ?_⟩).eq_of_tgt _ _
+      refine ((CochainComplex.mappingCone.isZero_X_iff _ 1).2 ⟨?_, ?_⟩).eq_of_tgt _ _
       · exact HomologicalComplex.isZero_single_obj_X _ _ _ _ (by norm_num)
       · exact HomologicalComplex.isZero_single_obj_X _ _ _ _ (by norm_num))
 
@@ -108,28 +110,28 @@ instance isIso_doubleToMappingConeSingle : IsIso (doubleToMappingConeSingle f) :
   · subst h₀
     rw [doubleToMappingConeSingle, HomologicalComplex.mkHomFromDouble_f₀]
     refine IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' inferInstance ⟨⟨
-      (mappingCone.fst _).val.v (-1) 0 (by norm_num), mappingCone.inl_v_fst_v _ _ _ _, ?_⟩⟩)
-    rw [← mappingCone.id_X _ (-1) 0 (by norm_num),
+      (CochainComplex.mappingCone.fst _).val.v (-1) 0 (by norm_num), CochainComplex.mappingCone.inl_v_fst_v _ _ _ _, ?_⟩⟩)
+    rw [← CochainComplex.mappingCone.id_X _ (-1) 0 (by norm_num),
       (HomologicalComplex.isZero_single_obj_X _ _ _ _ (by norm_num)).eq_zero_of_tgt
-        ((mappingCone.snd _).v (-1) (-1) (by norm_num)), zero_comp, add_zero]
+        ((CochainComplex.mappingCone.snd _).v (-1) (-1) (by norm_num)), zero_comp, add_zero]
   by_cases h₁ : n = 0
   · subst h₁
     rw [doubleToMappingConeSingle, HomologicalComplex.mkHomFromDouble_f₁]
     refine IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' inferInstance ⟨⟨
-      (mappingCone.snd _).v 0 0 (by norm_num), mappingCone.inr_f_snd_v _ _, ?_⟩⟩)
-    rw [← mappingCone.id_X _ 0 1 (by norm_num),
+      (CochainComplex.mappingCone.snd _).v 0 0 (by norm_num), CochainComplex.mappingCone.inr_f_snd_v _ _, ?_⟩⟩)
+    rw [← CochainComplex.mappingCone.id_X _ 0 1 (by norm_num),
       (HomologicalComplex.isZero_single_obj_X _ _ _ _ (by norm_num)).eq_zero_of_tgt
-        ((mappingCone.fst _).val.v 0 1 (by norm_num)), zero_comp]
+        ((CochainComplex.mappingCone.fst _).val.v 0 1 (by norm_num)), zero_comp]
     exact (zero_add _).symm
   · refine ⟨⟨0, (HomologicalComplex.isZero_double_X _ _ _ h₀ h₁).eq_of_src _ _, ?_⟩⟩
-    refine ((mappingCone.isZero_X_iff _ n).2 ⟨?_, ?_⟩).eq_of_src _ _
+    refine ((CochainComplex.mappingCone.isZero_X_iff _ n).2 ⟨?_, ?_⟩).eq_of_src _ _
     · exact HomologicalComplex.isZero_single_obj_X _ _ _ _ (by omega)
     · exact HomologicalComplex.isZero_single_obj_X _ _ _ _ h₁
 
 /-- **The two-term complex `X₀ → X₁` is the mapping cone of `f` placed in degree zero.** -/
 def doubleIsoMappingConeSingle :
     doubleNegOneZero f ≅
-      mappingCone ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map f) :=
+      CochainComplex.mappingCone ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map f) :=
   asIso (doubleToMappingConeSingle f)
 
 variable {D : Type*} [Category* D] [Preadditive D] [HasZeroObject D] (F : C ⥤ D) [F.Additive]
@@ -177,6 +179,7 @@ def mapDoubleNegOneZeroIso :
 end CochainComplex
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 open Stacks.CategoryHomology
 
@@ -514,3 +517,4 @@ def idealComplexToCotangentComplex (U : polynomialSite A B) :
 end CommAlgCat
 
 end
+end Stacks

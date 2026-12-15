@@ -45,27 +45,29 @@ of the fibres of a proper morphism (Stacks 0D4I) the bound spreads to every poin
 * [Stacks Project, Tag 0E86](https://stacks.math.columbia.edu/tag/0E86)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibre dimension bound spreads to generizations.** For a universally closed morphism
 locally of finite type, the set of points of the target over which the fibre has dimension at
 most `n` is open (Stacks 0D4I), so it contains every generization of each of its points. -/
-theorem Scheme.Hom.fiberDimension_le_of_specializes {Y T : Scheme.{u}} (g : Y ⟶ T)
-    [UniversallyClosed g] [LocallyOfFiniteType g] (n : ℕ) {t t₀ : T} (h : t ⤳ t₀)
-    (h₀ : g.fiberDimension t₀ ≤ ((n : ℕ∞) : WithBot ℕ∞)) :
-    g.fiberDimension t ≤ ((n : ℕ∞) : WithBot ℕ∞) := by
-  have hlt : g.fiberDimension t₀ < (((n + 1 : ℕ) : ℕ∞) : WithBot ℕ∞) :=
+theorem Scheme.Hom.fiberDimension_le_of_specializes {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T)
+    [AlgebraicGeometry.UniversallyClosed g] [AlgebraicGeometry.LocallyOfFiniteType g] (n : ℕ) {t t₀ : T} (h : t ⤳ t₀)
+    (h₀ : (fiberDimension g t₀) ≤ ((n : ℕ∞) : WithBot ℕ∞)) :
+    (fiberDimension g t) ≤ ((n : ℕ∞) : WithBot ℕ∞) := by
+  have hlt : (fiberDimension g t₀) < (((n + 1 : ℕ) : ℕ∞) : WithBot ℕ∞) :=
     h₀.trans_lt (WithBot.coe_lt_coe.mpr (by exact_mod_cast Nat.lt_succ_self n))
   have hev := upperSemicontinuous_fiberDimension g t₀ _ hlt
-  have ht : g.fiberDimension t < (((n + 1 : ℕ) : ℕ∞) : WithBot ℕ∞) :=
+  have ht : (fiberDimension g t) < (((n + 1 : ℕ) : ℕ∞) : WithBot ℕ∞) :=
     (hev.filter_mono (specializes_iff_nhds.mp h)).self_of_nhds
-  generalize g.fiberDimension t = d at ht ⊢
+  generalize (fiberDimension g) t = d at ht ⊢
   induction d using WithBot.recBotCoe with
   | bot => exact bot_le
   | coe c =>
@@ -79,31 +81,31 @@ constant coefficient `Spec k ⟶ Spec k⟦t⟧`) isomorphic over `Spec k` to a s
 at most one. Then every fibre of `g` has dimension at most one: the fibre over the closed point is
 `X`, and every point of `Spec k⟦t⟧` specializes to the closed point. -/
 theorem fiberDimension_le_one_of_specialFibre {k : Type u} [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (hdim : topologicalKrullDim X ≤ 1)
-    (g : Y ⟶ Spec (.of (PowerSeries k))) [UniversallyClosed g] [LocallyOfFiniteType g]
-    (e : X ≅ pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hdim : topologicalKrullDim X ≤ 1)
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of (PowerSeries k))) [AlgebraicGeometry.UniversallyClosed g] [AlgebraicGeometry.LocallyOfFiniteType g]
+    (e : X ≅ Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))))
     (he : e.hom ≫ pullback.snd g
-      (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f)
-    (t : Spec (.of (PowerSeries k))) : g.fiberDimension t ≤ ((1 : ℕ∞) : WithBot ℕ∞) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f)
+    (t : AlgebraicGeometry.Spec (.of (PowerSeries k))) : (AlgebraicGeometry.Scheme.Hom.fiberDimension g t) ≤ ((1 : ℕ∞) : WithBot ℕ∞) := by
   have h1 := Scheme.Hom.fiberDimension_eq_of_over_iso (Over.isoMk e he : Over.mk f ≅ Over.mk
-    (pullback.snd g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))))))
-  let pt : Spec (.of k) := IsLocalRing.closedPoint k
-  have hf : f.fiberDimension pt ≤ ((1 : ℕ∞) : WithBot ℕ∞) :=
+    (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))))))
+  let pt : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint k
+  have hf : (AlgebraicGeometry.Scheme.Hom.fiberDimension f pt) ≤ ((1 : ℕ∞) : WithBot ℕ∞) :=
     ((Topology.IsInducing.topologicalKrullDim_le (f.fiberι pt).isEmbedding.isInducing).trans
       hdim).trans (by simp)
   have h2 := congrFun (Scheme.Hom.fiberDimension_pullback_snd g
-    (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))))) pt
-  have hc : g.fiberDimension
-      (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))) pt) ≤
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))))) pt
+  have hc : (AlgebraicGeometry.Scheme.Hom.fiberDimension g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))) pt)) ≤
         ((1 : ℕ∞) : WithBot ℕ∞) := by
-    have h1pt : f.fiberDimension pt = (pullback.snd g
-        (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))))).fiberDimension pt :=
+    have h1pt : (AlgebraicGeometry.Scheme.Hom.fiberDimension f pt) = (AlgebraicGeometry.Scheme.Hom.fiberDimension (pullback.snd g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))))) pt) :=
       congrFun h1 pt
     rwa [h1pt, h2] at hf
   have : IsLocalHom (PowerSeries.constantCoeff (R := k)) :=
     ⟨fun _ ha => PowerSeries.isUnit_iff_constantCoeff.mpr ha⟩
-  have hsp : t ⤳ Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))) pt := by
-    have hcpt : Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))) pt =
+  have hsp : t ⤳ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))) pt := by
+    have hcpt : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))) pt =
         IsLocalRing.closedPoint (PowerSeries k) :=
       IsLocalRing.comap_closedPoint (PowerSeries.constantCoeff (R := k))
     rw [hcpt]
@@ -113,11 +115,11 @@ theorem fiberDimension_le_one_of_specialFibre {k : Type u} [Field k]
 /-- **The fibres of a smoothing over `k⟦t⟧` have local dimension at most one** at every point
 of the total space (`AlgebraicGeometry.fiberDimension_le_one_of_specialFibre`). -/
 theorem topologicalKrullDimAt_fiber_le_one_of_specialFibre {k : Type u} [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (hdim : topologicalKrullDim X ≤ 1)
-    (g : Y ⟶ Spec (.of (PowerSeries k))) [UniversallyClosed g] [LocallyOfFiniteType g]
-    (e : X ≅ pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hdim : topologicalKrullDim X ≤ 1)
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of (PowerSeries k))) [AlgebraicGeometry.UniversallyClosed g] [AlgebraicGeometry.LocallyOfFiniteType g]
+    (e : X ≅ Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))))
     (he : e.hom ≫ pullback.snd g
-      (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f)
     (y : Y) : topologicalKrullDimAt (g.fiber (g y)) (g.asFiber y) ≤ 1 := by
   simpa using (Scheme.Hom.topologicalKrullDimAt_fiber_le_fiberDimension g rfl).trans
     (fiberDimension_le_one_of_specialFibre f hdim g e he (g y))
@@ -131,9 +133,9 @@ one, is a family of curves (Stacks 0D4Z): the relative-dimension condition of a 
 is exactly that bound, read in every étale chart (Stacks 04NC, 04NL). The space-level
 quasi-compactness, separatedness and quasi-separatedness are those of the morphism of schemes. -/
 def curveFamilyOfFiberDimensionLE {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hfib : ∀ x, topologicalKrullDimAt
       (((BigFppfOver.toScheme B integerBase hZ).map g).fiber
         (((BigFppfOver.toScheme B integerBase hZ).map g) x))
@@ -156,7 +158,7 @@ def curveFamilyOfFiberDimensionLE {T U : BigFppfOver B integerBase hZ} (g : T �
           (isAlgebraicSpace_yoneda B integerBase hZ T)
           (isAlgebraicSpace_yoneda B integerBase hZ U) hrep).1
         (Space.presheaf_yoneda_map_of_inverseImage B integerBase hZ
-          (P := @UniversallyClosed.{u}) inferInstance g inferInstance)
+          (P := @AlgebraicGeometry.UniversallyClosed.{u}) inferInstance g inferInstance)
   finitePresentation :=
     ⟨(Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
         LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget g).2 hlfp,
@@ -183,3 +185,4 @@ def curveFamilyOfFiberDimensionLE {T U : BigFppfOver B integerBase hZ} (g : T �
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,7 +37,8 @@ its inverse images.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.PullbackData
 
@@ -243,7 +244,7 @@ theorem transport_isCoherent (hP : P'.IsCoherent) : (transport P' pull' ε).IsCo
     have n₁ := (P'.idIso a).inv.naturality ((ε g).hom.app X)
     dsimp at n₁ ⊢
     simp only [Category.id_comp]
-    rw [reassoc_of% n₁, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, Functor.map_id,
+    rw [reassoc_of% n₁, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
       Category.id_comp]
   triangle_comp {a b d e} f g p k q r hk hq hr hkr := by
     rw [transport_triangle, transport_triangle, transport_triangle, transport_triangle]
@@ -264,7 +265,7 @@ theorem transport_isCoherent (hP : P'.IsCoherent) : (transport P' pull' ε).IsCo
     rw [Iso.inv_hom_id_app_assoc, reassoc_of% n₁, reassoc_of% hX, ← n₂]
     simp only [Functor.map_comp, Category.assoc]
     rw [← (P'.pull f).map_comp_assoc ((ε q).inv.app X) ((ε q).hom.app X), Iso.inv_hom_id_app,
-      Functor.map_id, Category.id_comp]
+      CategoryTheory.Functor.map_id, Category.id_comp]
 
 end Transport
 
@@ -433,3 +434,4 @@ theorem toHomotopy_isCoherent (hP : P'.IsCoherent) : (toHomotopy P').IsCoherent 
 end Homotopy
 
 end CategoryTheory.PullbackData
+end Stacks

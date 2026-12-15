@@ -80,13 +80,15 @@ because `l.op` is fully faithful.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ w w' u₁' u₂' u₃' u₄'
 
 section FullyFaithfulPushforward
 
-variable {C : Type u₁'} [Category.{v₁} C] {D : Type u₂'} [Category.{v₂} D]
+variable {C : Type u₁'} [CategoryTheory.Category.{v₁} C] {D : Type u₂'} [CategoryTheory.Category.{v₂} D]
 
 /-- For a fully faithful cocontinuous functor `l : C ⥤ D` between sites, the pushforward
 `{}_s l : Sh(C) ⥤ Sh(D)` is fully faithful.
@@ -98,12 +100,12 @@ is fully faithful; so `l.op.ran` is fully faithful, hence so is `{}_s l` compose
 fully faithful inclusion of sheaves into presheaves, hence so is `{}_s l`. -/
 @[sga "4 I 5.6" "i⇒iv", sga "4 I 5.7" "more general", sga "4 V 7.1.0" "partial"]
 noncomputable def Functor.fullyFaithfulSheafPushforwardCocontinuous (l : C ⥤ D)
-    (A : Type w) [Category.{w'} A] (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+    (A : Type w) [CategoryTheory.Category.{w'} A] (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
     [l.IsCocontinuous J K] [l.Full] [l.Faithful]
     [∀ F : Cᵒᵖ ⥤ A, l.op.HasPointwiseRightKanExtension F] :
     (l.sheafPushforwardCocontinuous A J K).FullyFaithful := by
-  letI := (fullyFaithfulSheafToPresheaf K A).faithful
-  exact (((fullyFaithfulSheafToPresheaf J A).comp
+  letI := (CategoryTheory.fullyFaithfulSheafToPresheaf K A).faithful
+  exact (((CategoryTheory.fullyFaithfulSheafToPresheaf J A).comp
     (l.op.ranAdjunction A).fullyFaithfulROfIsIsoCounit).ofIso
       (l.sheafPushforwardCocontinuousCompSheafToPresheafIso A J K).symm).ofCompFaithful
 
@@ -111,11 +113,11 @@ end FullyFaithfulPushforward
 
 section Square
 
-variable {C₁ : Type u₁'} [Category.{v₁} C₁] {C₂ : Type u₂'} [Category.{v₂} C₂]
-  {D₁ : Type u₃'} [Category.{v₃} D₁] {D₂ : Type u₄'} [Category.{v₄} D₂]
-  (A : Type w) [Category.{w'} A]
-  (J₁ : GrothendieckTopology C₁) (J₂ : GrothendieckTopology C₂)
-  (K₁ : GrothendieckTopology D₁) (K₂ : GrothendieckTopology D₂)
+variable {C₁ : Type u₁'} [CategoryTheory.Category.{v₁} C₁] {C₂ : Type u₂'} [CategoryTheory.Category.{v₂} C₂]
+  {D₁ : Type u₃'} [CategoryTheory.Category.{v₃} D₁] {D₂ : Type u₄'} [CategoryTheory.Category.{v₄} D₂]
+  (A : Type w) [CategoryTheory.Category.{w'} A]
+  (J₁ : CategoryTheory.GrothendieckTopology C₁) (J₂ : CategoryTheory.GrothendieckTopology C₂)
+  (K₁ : CategoryTheory.GrothendieckTopology D₁) (K₂ : CategoryTheory.GrothendieckTopology D₂)
   {u₁ : C₁ ⥤ D₁} {u₂ : C₂ ⥤ D₂} {q : D₂ ⥤ D₁} {l : C₁ ⥤ C₂} {b : C₂ ⥤ C₁}
   [u₁.IsContinuous J₁ K₁] [u₂.IsContinuous J₂ K₂] [q.IsContinuous K₂ K₁]
   [b.IsContinuous J₂ J₁] [l.IsCocontinuous J₁ J₂]
@@ -132,12 +134,12 @@ noncomputable def sheafPushforwardContinuousIsoOfCocontinuousLift
     (adj : l ⊣ b) (e : u₂ ⋙ q ≅ b ⋙ u₁) :
     q.sheafPushforwardContinuous A K₂ K₁ ⋙ u₂.sheafPushforwardContinuous A J₂ K₂ ≅
       u₁.sheafPushforwardContinuous A J₁ K₁ ⋙ l.sheafPushforwardCocontinuous A J₁ J₂ := by
-  letI : (u₂ ⋙ q).IsContinuous J₂ K₁ := Functor.isContinuous_comp u₂ q J₂ K₂ K₁
-  letI : (b ⋙ u₁).IsContinuous J₂ K₁ := Functor.isContinuous_comp b u₁ J₂ J₁ K₁
-  exact Functor.sheafPushforwardContinuousComp u₂ q A J₂ K₂ K₁ ≪≫
-    Functor.sheafPushforwardContinuousIso e A J₂ K₁ ≪≫
-    (Functor.sheafPushforwardContinuousComp b u₁ A J₂ J₁ K₁).symm ≪≫
-    Functor.isoWhiskerLeft _ (adj.sheafPushforwardCocontinuousIso A).symm
+  letI : (u₂ ⋙ q).IsContinuous J₂ K₁ := CategoryTheory.Functor.isContinuous_comp u₂ q J₂ K₂ K₁
+  letI : (b ⋙ u₁).IsContinuous J₂ K₁ := CategoryTheory.Functor.isContinuous_comp b u₁ J₂ J₁ K₁
+  exact CategoryTheory.Functor.sheafPushforwardContinuousComp u₂ q A J₂ K₂ K₁ ≪≫
+    CategoryTheory.Functor.sheafPushforwardContinuousIso e A J₂ K₁ ≪≫
+    (CategoryTheory.Functor.sheafPushforwardContinuousComp b u₁ A J₂ J₁ K₁).symm ≪≫
+    CategoryTheory.Functor.isoWhiskerLeft _ ((Adjunction.sheafPushforwardCocontinuousIso (adj := adj) A)).symm
 
 /-- **Full faithfulness of the direct image.** If the cocontinuous lift `l` is fully faithful
 and the two subsite restrictions are equivalences, then restriction along `q` is fully
@@ -151,20 +153,20 @@ noncomputable def fullyFaithfulSheafPushforwardContinuousOfCocontinuousLift
     [(u₁.sheafPushforwardContinuous A J₁ K₁).IsEquivalence]
     [(u₂.sheafPushforwardContinuous A J₂ K₂).IsEquivalence] :
     (q.sheafPushforwardContinuous A K₂ K₁).FullyFaithful :=
-  (((Functor.FullyFaithful.ofFullyFaithful _).comp
-    (l.fullyFaithfulSheafPushforwardCocontinuous A J₁ J₂)).ofIso
+  (((CategoryTheory.Functor.FullyFaithful.ofFullyFaithful _).comp
+    ((Functor.fullyFaithfulSheafPushforwardCocontinuous l A J₁ J₂))).ofIso
       (sheafPushforwardContinuousIsoOfCocontinuousLift A J₁ J₂ K₁ K₂ adj e).symm).ofCompFaithful
 
 /-- **Invertibility of the counit.** In the situation of
 `CategoryTheory.fullyFaithfulSheafPushforwardContinuousOfCocontinuousLift`, the counit of any
 adjunction exhibiting restriction along `q` as a right adjoint — that is, of the morphism of
 topoi attached to `q` — is a natural isomorphism. -/
-theorem isIso_counit_of_cocontinuousLift {P : Sheaf K₂ A ⥤ Sheaf K₁ A}
+theorem isIso_counit_of_cocontinuousLift {P : CategoryTheory.Sheaf K₂ A ⥤ CategoryTheory.Sheaf K₁ A}
     (adjM : P ⊣ q.sheafPushforwardContinuous A K₂ K₁)
     (adj : l ⊣ b) (e : u₂ ⋙ q ≅ b ⋙ u₁) [l.Full] [l.Faithful]
     [(u₁.sheafPushforwardContinuous A J₁ K₁).IsEquivalence]
     [(u₂.sheafPushforwardContinuous A J₂ K₂).IsEquivalence] :
-    IsIso adjM.counit := by
+    CategoryTheory.IsIso adjM.counit := by
   have h := fullyFaithfulSheafPushforwardContinuousOfCocontinuousLift A J₁ J₂ K₁ K₂ adj e
   have := h.full
   have := h.faithful
@@ -182,24 +184,25 @@ rewriting `(l ⋙ u₂).sheafPullbackCocontinuous` as `u₂^s` followed by
 is identified with `(u₁^s)⁻¹ ⋙ q^s` by
 `CategoryTheory.sheafPushforwardContinuousIsoOfCocontinuousLift`. -/
 @[sga "4 III 2.5" "v^* ≅ u^s"]
-noncomputable def sheafPullbackIsoOfCocontinuousLift [HasWeakSheafify J₁ A]
-    {P : Sheaf K₂ A ⥤ Sheaf K₁ A} (adjM : P ⊣ q.sheafPushforwardContinuous A K₂ K₁)
+noncomputable def sheafPullbackIsoOfCocontinuousLift [CategoryTheory.HasWeakSheafify J₁ A]
+    {P : CategoryTheory.Sheaf K₂ A ⥤ CategoryTheory.Sheaf K₁ A} (adjM : P ⊣ q.sheafPushforwardContinuous A K₂ K₁)
     (adj : l ⊣ b) (e : u₂ ⋙ q ≅ b ⋙ u₁)
     [(u₁.sheafPushforwardContinuous A J₁ K₁).IsEquivalence]
     [(u₂.sheafPushforwardContinuous A J₂ K₂).IsEquivalence] :
     P ⋙ u₁.sheafPushforwardContinuous A J₁ K₁ ≅
-      (l ⋙ u₂).sheafPullbackCocontinuous A J₁ K₂ := by
+      (Functor.sheafPullbackCocontinuous (l ⋙ u₂) A J₁ K₂) := by
   let e₁ := (u₁.sheafPushforwardContinuous A J₁ K₁).asEquivalence
   let e₂ := (u₂.sheafPushforwardContinuous A J₂ K₂).asEquivalence
   let hRight : e₁.inverse ⋙ q.sheafPushforwardContinuous A K₂ K₁ ≅
       l.sheafPushforwardCocontinuous A J₁ J₂ ⋙ e₂.inverse :=
-    Iso.inverseCompIso (Iso.isoCompInverse (H := e₂)
+    CategoryTheory.Iso.inverseCompIso (CategoryTheory.Iso.isoCompInverse (H := e₂)
       (sheafPushforwardContinuousIsoOfCocontinuousLift A J₁ J₂ K₁ K₂ adj e) ≪≫
-      Functor.associator _ _ _)
+      CategoryTheory.Functor.associator _ _ _)
   exact (adjM.comp e₁.toAdjunction).leftAdjointUniq
-    ((e₂.toAdjunction.comp (l.sheafAdjunctionPullbackCocontinuous A J₁ J₂)).ofNatIsoRight
+    ((e₂.toAdjunction.comp ((Functor.sheafAdjunctionPullbackCocontinuous l A J₁ J₂))).ofNatIsoRight
       hRight.symm)
 
 end Square
 
 end CategoryTheory
+end Stacks

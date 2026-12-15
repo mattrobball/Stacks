@@ -47,11 +47,13 @@ refinement factors through a member of the family one started with, which lies i
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,14 +69,14 @@ the same category, and it is proved by reading the étale subcollection as the b
 documentation. -/
 @[stacks 0218 "for the étale subcollection of a big fppf site, inside a covering sieve"]
 theorem exists_finite_affine_etaleCovering_le_of_mem_etaleTopology (B : BigFppfSite.{u})
-    {X : B.Schemes} (hX : IsAffine (B.inclusion.obj X))
+    {X : B.Schemes} (hX : AlgebraicGeometry.IsAffine (B.inclusion.obj X))
     {R : Sieve X} (hR : R ∈ etaleTopology B X) :
     ∃ E : PreZeroHypercover.{u + 1} X, etaleCovering B ⟨X, E⟩ ∧ Finite E.I₀ ∧
-      (∀ i, IsAffine (B.inclusion.obj (E.X i))) ∧ E.presieve₀ ≤ R.arrows := by
+      (∀ i, AlgebraicGeometry.IsAffine (B.inclusion.obj (E.X i))) ∧ E.presieve₀ ≤ R.arrows := by
   obtain ⟨E, hE, hle⟩ := exists_etaleCovering_le_of_mem_etaleTopology B hR
   have hE' : B.toBigEtaleSite.IsCovering ⟨X, E⟩ :=
     (BigFppfSite.toBigEtaleSite_isCovering_iff B ⟨X, E⟩).mpr hE
-  let _ : IsAffine (B.toBigEtaleSite.inclusion.obj X) := hX
+  let _ : AlgebraicGeometry.IsAffine (B.toBigEtaleSite.inclusion.obj X) := hX
   obtain ⟨F, hF, hfin, haff, hrefine, -⟩ :=
     BigEtaleSite.exists_finite_affine_refinement B.toBigEtaleSite X E hE'
   refine ⟨F, (BigFppfSite.toBigEtaleSite_isCovering_iff B ⟨X, F⟩).mp hF, hfin, haff, ?_⟩
@@ -86,3 +88,4 @@ theorem exists_finite_affine_etaleCovering_le_of_mem_etaleTopology (B : BigFppfS
 end AlgebraicGeometry
 
 end
+end Stacks

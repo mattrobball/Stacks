@@ -54,14 +54,16 @@ nothing here compares objects of different categories.
 * [Stacks Project, Tag 04E6](https://stacks.math.columbia.edu/tag/04E6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {A : Type u₃} [Category.{v₃} A] {L : C ⥤ D} {R : D ⥤ C}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {A : Type u₃} [CategoryTheory.Category.{v₃} A] {L : C ⥤ D} {R : D ⥤ C}
 
 /-- **A diagram inverting the unit is recovered from its restriction along `R.op`.**  If
 `F : Cᵒᵖ ⥤ A` sends every opposed unit component `(adj.unit.app X).op` to an isomorphism, then
@@ -70,8 +72,8 @@ being `F.map (adj.unit.app Z.unop).op`.
 
 Naturality is naturality of the unit, transported through `F` after taking opposites. -/
 noncomputable def natIsoOfInvertsUnit (adj : L ⊣ R) (F : Cᵒᵖ ⥤ A)
-    (hF : ∀ X : C, IsIso (F.map (adj.unit.app X).op)) : L.op ⋙ R.op ⋙ F ≅ F :=
-  NatIso.ofComponents (fun Z => haveI := hF Z.unop; asIso (F.map (adj.unit.app Z.unop).op))
+    (hF : ∀ X : C, CategoryTheory.IsIso (F.map (adj.unit.app X).op)) : L.op ⋙ R.op ⋙ F ≅ F :=
+  CategoryTheory.NatIso.ofComponents (fun Z => haveI := hF Z.unop; CategoryTheory.asIso (F.map (adj.unit.app Z.unop).op))
     (fun f => by
       dsimp
       rw [← F.map_comp, ← F.map_comp]
@@ -87,25 +89,25 @@ The proof has two halves.  The functor `L.op` is final, being the right adjoint 
 the claim to `(c.whisker R.op).whisker L.op` being a colimit cocone on `L.op ⋙ R.op ⋙ F`.  That
 cocone is `c` precomposed with `natIsoOfInvertsUnit`, which is a colimit cocone because `c` is:
 here is where inverting the unit is used. -/
-noncomputable def isColimitWhiskerOfInvertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} (c : Cocone F)
-    (hc : IsColimit c) (hF : ∀ X : C, IsIso (F.map (adj.unit.app X).op)) :
-    IsColimit (c.whisker R.op) :=
-  haveI : L.op.Final := Functor.final_of_adjunction adj.op
-  Functor.Final.isColimitWhiskerEquiv L.op (c.whisker R.op)
-    (((IsColimit.precomposeHomEquiv (natIsoOfInvertsUnit adj F hF) c).symm hc).ofIsoColimit
-      (Cocone.ext (Iso.refl _) (fun j => by
+noncomputable def isColimitWhiskerOfInvertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} (c : CategoryTheory.Limits.Cocone F)
+    (hc : CategoryTheory.Limits.IsColimit c) (hF : ∀ X : C, CategoryTheory.IsIso (F.map (adj.unit.app X).op)) :
+    CategoryTheory.Limits.IsColimit (c.whisker R.op) :=
+  haveI : L.op.Final := CategoryTheory.Functor.final_of_adjunction adj.op
+  CategoryTheory.Functor.Final.isColimitWhiskerEquiv L.op (c.whisker R.op)
+    (((CategoryTheory.Limits.IsColimit.precomposeHomEquiv (natIsoOfInvertsUnit adj F hF) c).symm hc).ofIsoColimit
+      (CategoryTheory.Limits.Cocone.ext (CategoryTheory.Iso.refl _) (fun j => by
         dsimp [natIsoOfInvertsUnit]
-        rw [Category.comp_id]
+        rw [CategoryTheory.Category.comp_id]
         exact c.w (adj.unit.app j.unop).op)))
 
 /-- **Existence of the colimit transfers along `R.op`.**  If `F : Cᵒᵖ ⥤ A` inverts the opposed
 unit of `adj : L ⊣ R` and has a colimit, then so does its restriction `R.op ⋙ F`, the colimit
 cocone being the whiskering of a colimit cocone on `F`. -/
-theorem hasColimit_whisker_of_invertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} [HasColimit F]
-    (hF : ∀ X : C, IsIso (F.map (adj.unit.app X).op)) : HasColimit (R.op ⋙ F) :=
-  HasColimit.mk
-    { cocone := (colimit.cocone F).whisker R.op
-      isColimit := isColimitWhiskerOfInvertsUnit adj _ (colimit.isColimit F) hF }
+theorem hasColimit_whisker_of_invertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} [CategoryTheory.Limits.HasColimit F]
+    (hF : ∀ X : C, CategoryTheory.IsIso (F.map (adj.unit.app X).op)) : CategoryTheory.Limits.HasColimit (R.op ⋙ F) :=
+  CategoryTheory.Limits.HasColimit.mk
+    { cocone := (CategoryTheory.Limits.colimit.cocone F).whisker R.op
+      isColimit := isColimitWhiskerOfInvertsUnit adj _ (CategoryTheory.Limits.colimit.isColimit F) hF }
 
 /-- **The comparison isomorphism of colimits.**  For `F : Cᵒᵖ ⥤ A` inverting the opposed unit of
 `adj : L ⊣ R`, the colimit of the restriction `R.op ⋙ F` over `Dᵒᵖ` agrees with the colimit of
@@ -113,21 +115,22 @@ theorem hasColimit_whisker_of_invertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} [H
 
 See `ι_colimitIsoOfInvertsUnit` for the compatibility with the cocone legs, which is what makes
 this the comparison map and not merely some isomorphism. -/
-noncomputable def colimitIsoOfInvertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} [HasColimit F]
-    [HasColimit (R.op ⋙ F)] (hF : ∀ X : C, IsIso (F.map (adj.unit.app X).op)) :
-    colimit (R.op ⋙ F) ≅ colimit F :=
-  (colimit.isColimit (R.op ⋙ F)).coconePointUniqueUpToIso
-    (isColimitWhiskerOfInvertsUnit adj (colimit.cocone F) (colimit.isColimit F) hF)
+noncomputable def colimitIsoOfInvertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} [CategoryTheory.Limits.HasColimit F]
+    [CategoryTheory.Limits.HasColimit (R.op ⋙ F)] (hF : ∀ X : C, CategoryTheory.IsIso (F.map (adj.unit.app X).op)) :
+    CategoryTheory.Limits.colimit (R.op ⋙ F) ≅ CategoryTheory.Limits.colimit F :=
+  (CategoryTheory.Limits.colimit.isColimit (R.op ⋙ F)).coconePointUniqueUpToIso
+    (isColimitWhiskerOfInvertsUnit adj (CategoryTheory.Limits.colimit.cocone F) (CategoryTheory.Limits.colimit.isColimit F) hF)
 
 /-- **The comparison isomorphism respects the cocone legs.**  The leg of `colimit (R.op ⋙ F)` at
 `X : Dᵒᵖ`, followed by `colimitIsoOfInvertsUnit`, is the leg of `colimit F` at `R.op.obj X`.
 Since the legs jointly determine a morphism out of a colimit, this characterises
 `colimitIsoOfInvertsUnit` completely. -/
-theorem ι_colimitIsoOfInvertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} [HasColimit F]
-    [HasColimit (R.op ⋙ F)] (hF : ∀ X : C, IsIso (F.map (adj.unit.app X).op)) (X : Dᵒᵖ) :
-    colimit.ι (R.op ⋙ F) X ≫ (colimitIsoOfInvertsUnit adj hF).hom = colimit.ι F (R.op.obj X) :=
-  IsColimit.comp_coconePointUniqueUpToIso_hom _ _ X
+theorem ι_colimitIsoOfInvertsUnit (adj : L ⊣ R) {F : Cᵒᵖ ⥤ A} [CategoryTheory.Limits.HasColimit F]
+    [CategoryTheory.Limits.HasColimit (R.op ⋙ F)] (hF : ∀ X : C, CategoryTheory.IsIso (F.map (adj.unit.app X).op)) (X : Dᵒᵖ) :
+    CategoryTheory.Limits.colimit.ι (R.op ⋙ F) X ≫ (colimitIsoOfInvertsUnit adj hF).hom = CategoryTheory.Limits.colimit.ι F (R.op.obj X) :=
+  CategoryTheory.Limits.IsColimit.comp_coconePointUniqueUpToIso_hom _ _ X
 
 end CategoryTheory.Limits
 
 end
+end Stacks

@@ -157,24 +157,24 @@ morphism of the restriction to `U` of the inverse image of the structure sheaf o
 the inverse-image section of a section of `𝒪_S` and restrict it. -/
 noncomputable def baseComparison :
     V.toScheme.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u}
-      (f.resLE V U e).base).obj ((restrictRingSheaf U).obj (f.inverseImageStructureSheaf)) where
+      (f.resLE V U e).base).obj ((restrictRingSheaf U).obj ((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f))) where
   hom :=
   { app W := (baseUnit f).app (op (V.ι ''ᵁ W.unop)) ≫
-      (f.inverseImageStructureSheaf).presheaf.map
+      ((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f)).presheaf.map
         (homOfLE (image_resLE_preimage_le f V U e W.unop)).op
     naturality := by
       intro W W' g
       refine (Category.assoc _ _ _).symm.trans ?_
-      refine (congrArg (fun t => t ≫ (f.inverseImageStructureSheaf).presheaf.map
+      refine (congrArg (fun t => t ≫ ((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f)).presheaf.map
         (homOfLE (image_resLE_preimage_le f V U e W'.unop)).op)
         ((baseUnit f).naturality (V.ι.opensFunctor.op.map g))).trans ?_
       refine (Category.assoc _ _ _).trans ?_
       refine Eq.trans ?_ (Category.assoc _ _ _).symm
       refine congrArg (fun t => (baseUnit f).app (op (V.ι ''ᵁ W.unop)) ≫ t) ?_
-      exact (((f.inverseImageStructureSheaf).presheaf.map_comp
+      exact ((((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f)).presheaf.map_comp
           ((Opens.map f.base).op.map (V.ι.opensFunctor.op.map g))
           (homOfLE (image_resLE_preimage_le f V U e W'.unop)).op).symm.trans
-        ((f.inverseImageStructureSheaf).presheaf.map_comp
+        (((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f)).presheaf.map_comp
           (homOfLE (image_resLE_preimage_le f V U e W.unop)).op
           (U.ι.opensFunctor.op.map ((Opens.map (f.resLE V U e).base).op.map g)))) }
 
@@ -182,9 +182,9 @@ noncomputable def baseComparison :
 sheaf of `V` to the restriction to `U` of the inverse image of the structure sheaf of `S`. -/
 noncomputable def basePullbackComparison :
     (TopCat.Sheaf.pullback CommRingCat.{u} (f.resLE V U e).base).obj V.toScheme.sheaf ⟶
-      (restrictRingSheaf U).obj (f.inverseImageStructureSheaf) :=
+      (restrictRingSheaf U).obj ((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f)) :=
   ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} (f.resLE V U e).base).homEquiv
-    V.toScheme.sheaf ((restrictRingSheaf U).obj (f.inverseImageStructureSheaf))).symm
+    V.toScheme.sheaf ((restrictRingSheaf U).obj ((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f)))).symm
       (baseComparison f V U e)
 
 /-- The comorphism of `f` on an open of the base is the inverse-image section map followed by
@@ -243,7 +243,7 @@ theorem structuralMap_comp_restrictStructureMapSheaf :
   have h3 : adj.homEquiv V.toScheme.sheaf U.toScheme.sheaf
       (inverseImageStructureMap (f.resLE V U e)) = fc :=
     (adj.homEquiv V.toScheme.sheaf U.toScheme.sheaf).apply_symm_apply fc
-  have h4 : adj.homEquiv V.toScheme.sheaf ((restrictRingSheaf U).obj (f.inverseImageStructureSheaf))
+  have h4 : adj.homEquiv V.toScheme.sheaf ((restrictRingSheaf U).obj ((AlgebraicGeometry.Scheme.Hom.inverseImageStructureSheaf f)))
       (basePullbackComparison f V U e) = baseComparison f V U e :=
     (adj.homEquiv V.toScheme.sheaf _).apply_symm_apply (baseComparison f V U e)
   refine (adj.homEquiv V.toScheme.sheaf ((restrictRingSheaf U).obj X.sheaf)).injective

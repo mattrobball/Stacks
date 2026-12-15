@@ -51,16 +51,18 @@ extension together with the faithfulness of the forgetful functor to presheaves.
 * [Stacks Project, Tag 09BL](https://stacks.math.columbia.edu/tag/09BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- **Stacks 09BL.** The direct image of the small pro-étale morphism of a closed immersion of
 affine schemes, read through the restriction equivalences to the affine ind-étale sites, is the
@@ -94,7 +96,7 @@ def affineIndEtalePushforwardIso :
   letI : aZ.IsContinuous JZ KZ := AffineIndEtaleProetale.inclusion_isContinuous B Z
   have hAdj : l.sheafPushforwardCocontinuous (Type (u + 1)) JZ JX ≅
       b.sheafPushforwardContinuous (Type (u + 1)) JX JZ :=
-    adj.sheafPushforwardCocontinuousIso (Type (u + 1))
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := adj) (Type (u + 1)))
   have hSite : aX ⋙ q ≅ b ⋙ aZ := by
     let e₁ := Classical.choice (affineIndEtaleBaseChange_comp_forget B i)
     have hq : q ⋙ sZ = sX ⋙ Over.pullback i :=
@@ -238,3 +240,4 @@ def proetaleInverseImage_sheafify_affineIndEtaleLift :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

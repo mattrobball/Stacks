@@ -48,7 +48,7 @@ invertible because `𝒪_{Z',w} = 𝒪_{Z,gw} ⊗ 𝒪_{X',i'w}`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 
 noncomputable section
@@ -183,7 +183,7 @@ theorem isIso_stalk_unit_app_pullback_pushforward (sq : IsPullback i' g f i)
       ((Scheme.Modules.pullbackPushforwardAdjunction i').unit.app
         ((Scheme.Modules.pullback f).obj ((Scheme.Modules.pushforward i).obj F)))) := by
   have := isClosedImmersion_of_isPullback sq
-  have := isIso_pushStalkMap_of_isClosedImmersion i' w
+  have := AlgebraicGeometry.isIso_pushStalkMap_of_isClosedImmersion i' w
   let N := (Scheme.Modules.pullback f).obj ((Scheme.Modules.pushforward i).obj F)
   have h : (Stacks.ModuleSkyscraper.modulesStalkFunctor X' (i' w)).map
         ((Scheme.Modules.pullbackPushforwardAdjunction i').unit.app N) ≫

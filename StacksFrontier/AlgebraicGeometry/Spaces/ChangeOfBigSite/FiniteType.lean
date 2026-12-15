@@ -26,26 +26,28 @@ in the essential image of `G`.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on a big fppf site, given directly: instance search for them times
 out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_ChangeOfBigSiteFiniteType
-    (C : BigFppfSite.{u}) (T : Scheme.{u}) (hT : C.Contains T) :
+    (C : BigFppfSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : C.Contains T) :
     HasPullbacks ((BigFppfOver C T hT)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_ChangeOfBigSiteFiniteType
-    {C : BigFppfSite.{u}} {T : Scheme.{u}} {hT : C.Contains T}
+    {C : BigFppfSite.{u}} {T : AlgebraicGeometry.Scheme.{u}} {hT : C.Contains T}
     {X Y Z : (BigFppfOver C T hT)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_ChangeOfBigSiteFiniteType C T hT).has_limit _
@@ -70,12 +72,12 @@ theorem mem_essentialImage_changeBigSite_of_isFiniteType {X : AlgebraicSpaces B 
   let : HasLimit (cospan q' p) := hasPullback_presheaf_ChangeOfBigSiteFiniteType q' p
   have hq'S := presheaf_surjective_changeBigSiteChart B B' h S hS X hqS hqE'
   have hq'E : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T') q' :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T') q' :=
     isEtaleChart_changeBigSiteChart B B' h S hS X hqE'
-  have hP : IsAlgebraicSpace B' S hS' (pullback q' p) :=
+  have hP : IsAlgebraicSpace B' S hS' (Limits.pullback q' p) :=
     isAlgebraicSpace_pullback B' S hS' q' p (isAlgebraicSpace_yoneda B' S hS' _) Y'.property
       ((changeBigSite B B' h S hS).obj X).property
-  have hPqc : IsQuasiCompactSpace B' S hS' (pullback q' p) :=
+  have hPqc : IsQuasiCompactSpace B' S hS' (Limits.pullback q' p) :=
     hp.2 _ (isAlgebraicSpace_yoneda B' S hS' _)
       (isQuasiCompactSpace_yoneda_of_isAffine B' S hS' ((inclusionOver h S hS).obj U) hUaff) q'
   obtain ⟨W, w, hWaff, hwS, hwE⟩ :=
@@ -92,11 +94,11 @@ theorem mem_essentialImage_changeBigSite_of_isFiniteType {X : AlgebraicSpaces B 
   have hc : yoneda.map c ≫ q' = a ≫ p :=
     (congrArg (· ≫ q') (Functor.map_preimage yoneda _)).trans ((Category.assoc _ _ _).trans
       ((congrArg (w ≫ ·) pullback.condition).trans (Category.assoc _ _ _).symm))
-  have hcft : LocallyOfFiniteType (T'.map c) := hp.1 _ _ a q' c haE hq'E hc
-  have hcqc : QuasiCompact (T'.map c) :=
-    @quasiCompact_of_compactSpace _ _ _ (@Scheme.compactSpace_of_isAffine _ hWaff)
-      (@quasiSeparatedSpace_of_isAffine _ hUaff)
-  have hWsize : (T'.obj W).size < B.cutoff :=
+  have hcft : AlgebraicGeometry.LocallyOfFiniteType (T'.map c) := hp.1 _ _ a q' c haE hq'E hc
+  have hcqc : AlgebraicGeometry.QuasiCompact (T'.map c) :=
+    @AlgebraicGeometry.quasiCompact_of_compactSpace _ _ _ (@AlgebraicGeometry.Scheme.compactSpace_of_isAffine _ hWaff)
+      (@AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _ hUaff)
+  have hWsize : (AlgebraicGeometry.Scheme.size (T'.obj W)) < B.cutoff :=
     (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact (T'.map c)).trans_lt U.left.property
   let W₀ : BigFppfOver B S hS := BigFppfOver.mk B S hS hWsize (B'.inclusion.map W.hom)
   exact mem_essentialImage_changeBigSite_of_etale_surjective B B' h S hS Y' W₀ a haS haE
@@ -104,3 +106,4 @@ theorem mem_essentialImage_changeBigSite_of_isFiniteType {X : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

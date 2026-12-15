@@ -29,26 +29,28 @@ lying over `Spec A'` is `Spec` of exactly one map of `A'`-algebras `C → E`.
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.SquareZeroLift
+open _root_.CategoryTheory Opposite Stacks.SquareZeroLift
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A' : Type u} [CommRing A'] {s₀ : Spec (.of A') ⟶ S} {hA' : B.Contains (Spec (.of A'))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A' : Type u} [CommRing A'] {s₀ : AlgebraicGeometry.Spec (.of A') ⟶ S} {hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))}
 
 /-- The map `g ↦ specOverHom g` from maps of `A'`-algebras `R → R'` to morphisms of the site
 `Spec R' ⟶ Spec R` is injective. -/
 theorem specOverHom_injective {R R' : Type u} [CommRing R] [CommRing R'] [Algebra A' R]
-    [Algebra A' R'] {hR : B.Contains (Spec (.of R))} {hR' : B.Contains (Spec (.of R'))}
+    [Algebra A' R'] {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {hR' : B.Contains (AlgebraicGeometry.Spec (.of R'))}
     {g g' : R →ₐ[A'] R'}
     (h : specOverHom B S hS s₀ hR hR' g = specOverHom B S hS s₀ hR hR' g') : g = g' := by
   have h' := congrArg (BigFppfOver.toScheme B S hS).map h
   rw [toScheme_map_specOverHom, toScheme_map_specOverHom] at h'
-  have h'' := Spec.map_injective h'
+  have h'' := AlgebraicGeometry.Spec.map_injective h'
   exact AlgHom.toRingHom_injective (congrArg CommRingCat.Hom.hom h'')
 
 /-- **A morphism of spectra of `A'`-algebras lying over `Spec A'` is `Spec` of a unique map of
@@ -59,13 +61,13 @@ theorem existsUnique_specOverHom {E C : Type u} [CommRing E] [CommRing C] [Algeb
     (hu : u ≫ specOverHom B S hS s₀ hA' hC.out (Algebra.ofId A' C) =
       specOverHom B S hS s₀ hA' hE.out (Algebra.ofId A' E)) :
     ∃! q : C →ₐ[A'] E, specOverHom B S hS s₀ hC.out hE.out q = u := by
-  let φ : CommRingCat.of C ⟶ CommRingCat.of E := Spec.preimage ((BigFppfOver.toScheme B S hS).map u)
-  have hφ : Spec.map φ = (BigFppfOver.toScheme B S hS).map u := Spec.map_preimage _
+  let φ : CommRingCat.of C ⟶ CommRingCat.of E := AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B S hS).map u)
+  have hφ : AlgebraicGeometry.Spec.map φ = (BigFppfOver.toScheme B S hS).map u := AlgebraicGeometry.Spec.map_preimage _
   have hcomm : φ.hom.comp (algebraMap A' C) = algebraMap A' E := by
     have h := congrArg (BigFppfOver.toScheme B S hS).map hu
     rw [Functor.map_comp, toScheme_map_specOverHom, toScheme_map_specOverHom, ← hφ,
-      ← Spec.map_comp] at h
-    have h' := Spec.map_injective h
+      ← AlgebraicGeometry.Spec.map_comp] at h
+    have h' := AlgebraicGeometry.Spec.map_injective h
     exact congrArg CommRingCat.Hom.hom h'
   let q : C →ₐ[A'] E := { φ.hom with commutes' := fun a => RingHom.congr_fun hcomm a }
   refine ⟨q, ?_, fun q' hq' => specOverHom_injective (hq'.trans ?_)⟩
@@ -124,7 +126,7 @@ theorem chartUniqueLifts_of_formallyEtale {C : Type u} [CommRing C] [Algebra A' 
     rw [← chartSection_map c hcp ζ]
     exact (congrArg Subtype.val hz).symm
   obtain ⟨u, ⟨hu₁, hu₂⟩, huniq⟩ := hc (specOver B S hS s₀ F hF.out) (specOver B S hS s₀ E hE.out)
-    (inferInstanceAs (IsAffine (Spec (.of F)))) (inferInstanceAs (IsAffine (Spec (.of E)))) _
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of F)))) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of E)))) _
     hi _ z.val hxy
   have hover : u ≫ specOverHom B S hS s₀ hA' hC.out (Algebra.ofId A' C) =
       specOverHom B S hS s₀ hA' hE.out (Algebra.ofId A' E) := by
@@ -145,3 +147,4 @@ theorem chartUniqueLifts_of_formallyEtale {C : Type u} [CommRing C] [Algebra A' 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

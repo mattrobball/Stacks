@@ -165,17 +165,17 @@ a neighbourhood of `x`, then over an affine open inside that neighbourhood the i
 `1`, so `x` is outside the support. Conversely, if `x` is outside the support then over some
 affine open the ideal contains a section not vanishing at `x`; that section is a unit on its
 basic open, and dividing by it produces a section of `N` pairing with `s` to `1` there. -/
-theorem coe_support_idealSheafDataOfHom_pairingSheafHom {X : Scheme.{u}} {M N : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.coe_support_idealSheafDataOfHom_pairingSheafHom {X : Scheme.{u}} {M N : X.Modules}
     [N.IsQuasicoherent]
     (ψ : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj M).obj N ≅
-      _root_.SheafOfModules.unit (structureSheafRing X.toRingedSpace))
+      _root_.SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace))
     (s : M.sections) :
-    ((idealSheafDataOfHom N (pairingSheafHom ψ s)).support : Set X)
-      = (X.nonvanishingSet M s)ᶜ := by
-  have key : ∀ x : X, x ∈ X.nonvanishingSet M s ↔
+    ((Stacks.AlgebraicGeometry.idealSheafDataOfHom N (pairingSheafHom ψ s)).support : Set X)
+      = ((Stacks.AlgebraicGeometry.Scheme.nonvanishingSet X M s))ᶜ := by
+  have key : ∀ x : X, x ∈ (Stacks.AlgebraicGeometry.Scheme.nonvanishingSet X M s) ↔
       ∃ (W : X.Opens) (_ : x ∈ W) (b : Γ(N, W)),
-        structureAppₗ (A := N) (pairingSheafHom ψ s) W b = (1 : Γ(X, W)) :=
+        Stacks.AlgebraicGeometry.structureAppₗ (A := N) (pairingSheafHom ψ s) W b = (1 : Γ(X, W)) :=
     fun x => mem_nonvanishingLocus_iff ψ s x
   ext x
   simp only [SetLike.mem_coe, Set.mem_compl_iff]
@@ -184,9 +184,9 @@ theorem coe_support_idealSheafDataOfHom_pairingSheafHom {X : Scheme.{u}} {M N : 
     obtain ⟨W, hxW, b, hb⟩ := (key x).mp hxs
     obtain ⟨-, ⟨V, hVaff, rfl⟩, hxV, hVW⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (show x ∈ (W : Set X) from hxW) W.isOpen
-    have h1 : (1 : Γ(X, V)) ∈ idealOfHom N (pairingSheafHom ψ s) V :=
+    have h1 : (1 : Γ(X, V)) ∈ Stacks.AlgebraicGeometry.idealOfHom N (pairingSheafHom ψ s) V :=
       ⟨N.presheaf.map (homOfLE hVW).op b,
-        (map_structureAppₗ (pairingSheafHom ψ s) hVW b).symm.trans
+        (Stacks.AlgebraicGeometry.map_structureAppₗ (pairingSheafHom ψ s) hVW b).symm.trans
           (by rw [hb, map_one])⟩
     have hz := (Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVaff⟩) hxV).mp hx
     rw [Scheme.mem_zeroLocus_iff] at hz
@@ -197,13 +197,13 @@ theorem coe_support_idealSheafDataOfHom_pairingSheafHom {X : Scheme.{u}} {M N : 
     refine (Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVaff⟩) hxV).mpr ?_
     rw [Scheme.mem_zeroLocus_iff]
     rintro f ⟨b, rfl⟩ hxf
-    set g := structureAppₗ (A := N) (pairingSheafHom ψ s) V b
+    set g := Stacks.AlgebraicGeometry.structureAppₗ (A := N) (pairingSheafHom ψ s) V b
     have hle : X.basicOpen g ≤ V := X.basicOpen_le g
     have hu : IsUnit ((X.presheaf.map (homOfLE hle).op).hom g) :=
       X.toRingedSpace.isUnit_res_basicOpen g
     refine hxs ((key x).mpr ⟨X.basicOpen g, hxf,
       (↑hu.unit⁻¹ : Γ(X, X.basicOpen g)) • N.presheaf.map (homOfLE hle).op b, ?_⟩)
-    rw [map_smul, ← map_structureAppₗ (pairingSheafHom ψ s) hle b, smul_eq_mul]
+    rw [map_smul, ← Stacks.AlgebraicGeometry.map_structureAppₗ (pairingSheafHom ψ s) hle b, smul_eq_mul]
     exact hu.val_inv_mul
 
 /-- **The sheaf of ideals cut out by a global section of an invertible module.**  This is
@@ -220,43 +220,43 @@ morphism into the structure sheaf is a sheaf of ideals
 (`AlgebraicGeometry.isFiniteType_idealSheafDataOfHom`) and a quotient of `N`
 (`AlgebraicGeometry.epi_toIdealPowOfHom`); its vanishing locus is the complement of `X_s` by
 `AlgebraicGeometry.coe_support_idealSheafDataOfHom_pairingSheafHom`. -/
-theorem exists_sectionImageIdeal_of_tensorIsoUnit {X : Scheme.{u}} (M N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.exists_sectionImageIdeal_of_tensorIsoUnit {X : Scheme.{u}} (M N : X.Modules)
     (hqc : N.IsQuasicoherent) (hft : SheafOfModules.IsFiniteType.{u, u, u} N)
-    (hflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) N)
+    (hflf : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) N)
     (ψ : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj M).obj N ≅
-      _root_.SheafOfModules.unit (structureSheafRing X.toRingedSpace))
+      _root_.SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace))
     (s : M.sections) :
     ∃ I : X.IdealSheafData,
-      ((I.support : Set X) = (X.nonvanishingSet M s)ᶜ) ∧ (idealPow I 1).IsFiniteType ∧
+      ((I.support : Set X) = ((Stacks.AlgebraicGeometry.Scheme.nonvanishingSet X M s))ᶜ) ∧ (idealPow I 1).IsFiniteType ∧
         ∃ (E : X.Modules)
-          (_ : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
+          (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
           (q : E ⟶ idealPow I 1), Epi q := by
   have := hqc
   have := hft
-  exact ⟨idealSheafDataOfHom N (pairingSheafHom ψ s),
-    coe_support_idealSheafDataOfHom_pairingSheafHom ψ s,
+  exact ⟨Stacks.AlgebraicGeometry.idealSheafDataOfHom N (pairingSheafHom ψ s),
+    Stacks.AlgebraicGeometry.coe_support_idealSheafDataOfHom_pairingSheafHom ψ s,
     Stacks.AlgebraicGeometry.FiniteTypeBridge.isFiniteType_idealPow _ 1
-      (isFiniteType_idealSheafDataOfHom N (pairingSheafHom ψ s)),
-    N, hflf, toIdealPowOfHom N (pairingSheafHom ψ s),
-    epi_toIdealPowOfHom N (pairingSheafHom ψ s)⟩
+      (Stacks.AlgebraicGeometry.isFiniteType_idealSheafDataOfHom N (pairingSheafHom ψ s)),
+    N, hflf, Stacks.AlgebraicGeometry.toIdealPowOfHom N (pairingSheafHom ψ s),
+    Stacks.AlgebraicGeometry.epi_toIdealPowOfHom N (pairingSheafHom ψ s)⟩
 
 /-- For a global section `s` of an invertible `𝒪_X`-module `M` there is a sheaf of ideals of
 finite type, the quotient of a finite locally free module, whose vanishing locus is the
 complement of the nonvanishing locus `X_s`. -/
-theorem existsSectionImageIdeal : ExistsSectionImageIdeal.{u} := by
+theorem _root_.Stacks.AlgebraicGeometry.existsSectionImageIdeal : Stacks.AlgebraicGeometry.ExistsSectionImageIdeal.{u} := by
   intro X M hM s
   have inv_iff := Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit
     (O := X.presheaf) (hO := Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)
   obtain ⟨N, ⟨ψ⟩⟩ := (inv_iff M).mp hM
   have hN : Stacks.Ample.IsInvertibleModule X N :=
     (inv_iff N).mpr ⟨M, ⟨Stacks.SheafOfModules.tensorSheafBraiding _ _ N M ≪≫ ψ⟩⟩
-  have hrk : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := X.ringCatSheaf) N 1 :=
+  have hrk : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := X.ringCatSheaf) N 1 :=
     Stacks.InvertibleRankOneScheme.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule X N
-  exact exists_sectionImageIdeal_of_tensorIsoUnit M N
+  exact Stacks.AlgebraicGeometry.exists_sectionImageIdeal_of_tensorIsoUnit M N
     (Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule N)
     (Stacks.AmpleEventualGeneration.isFiniteType_of_isInvertibleModule N)
-    (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (R := X.ringCatSheaf) N 1) ψ s
+    (Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (R := X.ringCatSheaf) N 1) ψ s
 
 end AlgebraicGeometry
 

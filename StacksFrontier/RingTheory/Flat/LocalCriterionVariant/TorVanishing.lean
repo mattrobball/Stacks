@@ -113,7 +113,7 @@ surjection followed by a map whose composite is injective has the second map inj
 
 `σ` is built with `TensorProduct.liftAddHom` rather than `TensorProduct.lift`, since `↥(IA) ⊗[A] N`
 carries no `R`-module structure. -/
-public theorem rTensor_subtype_map_injective {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Ideal.rTensor_subtype_map_injective {R : Type*} [CommRing R]
     (A : Type*) [CommRing A] [Algebra R A] (I : Ideal R)
     (N : Type*) [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
     (h : Function.Injective (LinearMap.rTensor N I.subtype)) :

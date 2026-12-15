@@ -66,7 +66,7 @@ open CategoryTheory AlgebraicGeometry
 open Stacks.SheafOfModules (IsInvertible InvertibleModules PicardGroup isInvertible_tensorSheaf
   picardClass picardClass_eq_iff picardClass_tensorSheaf)
 
-open RingedSpaceModuleAdjunction (modulePullback structureSheafHom modulePushforward_isRightAdjoint)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback structureSheafHom modulePushforward_isRightAdjoint)
 
 open Stacks.RingedSpace (pullbackFunctor)
 

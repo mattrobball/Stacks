@@ -139,7 +139,7 @@ theorem isLocalizedModule_restrictₗ_of_range_eq_colon (N : X.Modules)
 
 /-! ### The denominator ideal -/
 
-variable (L : SheafOfModules.{u} (O X)) (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (L : SheafOfModules.{u} (O X)) (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- The inclusion of the denominator ideal in the structure sheaf is injective on the sections
 over every open set: it is a monomorphism of sheaves of modules by

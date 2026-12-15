@@ -80,16 +80,18 @@ theorem and the statement becomes the cokernel half of Stacks 03M1(3) outright.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -113,7 +115,7 @@ theorem isClosedUnderCokernels_isQuasicoherentOnSite_of_ulift
   cokernels_le := by
     have := h
     have _ : HasSheafify J AddCommGrpCat.{max u v r m} :=
-      GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
+      CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
     have _ : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
       AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m, u, v} J
     have _ : PreservesFiniteColimits
@@ -131,8 +133,9 @@ theorem isClosedUnderCokernels_isQuasicoherentOnSite_of_ulift
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- Presheaves of abelian groups whose sections lie in a universe containing the
@@ -145,7 +148,7 @@ not unfold.  In the universe of the schemes the finer statement is
 the site there. -/
 theorem smallEtaleRingedSite_hasSheafify_above :
     HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{max (u + 1) m} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
 
 attribute [local instance 100] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_above
 
@@ -175,8 +178,8 @@ theorem isQuasicoherentOnSite_cokernel_of_isClosedUnderCokernels
     (h : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels)
-    {M N : Modules.{u, u} B S hS F hF} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (f : M ⟶ N) : (cokernel f).IsQuasicoherentOnSite :=
+    {M N : Modules.{u, u} B S hS F hF} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (f : M ⟶ N) : (SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   have := SheafOfModules.isClosedUnderCokernels_isQuasicoherentOnSite_of_ulift.{u + 1, u, u, u}
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) h
   (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -186,3 +189,4 @@ theorem isQuasicoherentOnSite_cokernel_of_isClosedUnderCokernels
 end AlgebraicGeometry.Space
 
 end
+end Stacks

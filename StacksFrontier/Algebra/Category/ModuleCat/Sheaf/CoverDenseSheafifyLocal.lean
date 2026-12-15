@@ -71,11 +71,13 @@ the bridge lemmas below are `rfl`.
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 universe w v₁ u₁ v₂ u₂
 
@@ -88,14 +90,14 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- Restriction of a presheaf of modules along `G` is, on underlying presheaves of abelian
 groups, precomposition with `G.op`. -/
 theorem presheaf_pushforward₀Obj (M : PresheafOfModules.{w} R₀) :
-    ((pushforward₀ G R₀).obj M).presheaf = G.op ⋙ M.presheaf := rfl
+    ((_root_.PresheafOfModules.pushforward₀ G R₀).obj M).presheaf = G.op ⋙ M.presheaf := rfl
 
 /-- Restriction along `G` of a map of presheaves of modules is, on underlying presheaves of
 abelian groups, the whiskering of the underlying map. -/
 theorem toPresheaf_map_pushforward₀_map {M N : PresheafOfModules.{w} R₀} (φ : M ⟶ N) :
-    (toPresheaf (G.op ⋙ R₀)).map ((pushforward₀ G R₀).map φ) =
+    (_root_.PresheafOfModules.toPresheaf (G.op ⋙ R₀)).map ((_root_.PresheafOfModules.pushforward₀ G R₀).map φ) =
       ((Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ AddCommGrpCat.{w}).obj G.op).map
-        ((toPresheaf R₀).map φ) := rfl
+        ((_root_.PresheafOfModules.toPresheaf R₀).map φ) := rfl
 
 /-- Semilinearity of the restriction maps of a presheaf of modules, read on the underlying
 presheaf of abelian groups. -/
@@ -124,9 +126,9 @@ two sides of the linearity equation are sections of a sheaf with the same restri
 arrow out of the image of `G`. -/
 theorem app_smul_of_whiskerLeft_eq {M N : PresheafOfModules.{w} R₀}
     (hN : Presheaf.IsSheaf K N.presheaf) {δ : M.presheaf ⟶ N.presheaf}
-    {u : (pushforward₀ G R₀).obj M ⟶ (pushforward₀ G R₀).obj N}
+    {u : (_root_.PresheafOfModules.pushforward₀ G R₀).obj M ⟶ (_root_.PresheafOfModules.pushforward₀ G R₀).obj N}
     (hδ : ((Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ AddCommGrpCat.{w}).obj G.op).map δ =
-      (toPresheaf (G.op ⋙ R₀)).map u)
+      (_root_.PresheafOfModules.toPresheaf (G.op ⋙ R₀)).map u)
     (X : Dᵒᵖ) (r : R₀.obj X) (m : M.presheaf.obj X) :
     δ.app X (r • m) = r • δ.app X m := by
   refine ext_of_isSheaf_presheaf (G := G) hN _ _ fun Z p ↦ ?_
@@ -149,30 +151,30 @@ theorem app_smul_of_whiskerLeft_eq {M N : PresheafOfModules.{w} R₀}
 modules into one whose underlying presheaf is a sheaf.** -/
 theorem bijective_pushforward₀_map {M N : PresheafOfModules.{w} R₀}
     (hN : Presheaf.IsSheaf K N.presheaf) :
-    Function.Bijective (fun φ : M ⟶ N ↦ (pushforward₀ G R₀).map φ) := by
+    Function.Bijective (fun φ : M ⟶ N ↦ (_root_.PresheafOfModules.pushforward₀ G R₀).map φ) := by
   have hbij := Functor.whiskerLeft_obj_map_bijective_of_isCoverDense
     (K := K) G (A := AddCommGrpCat.{w}) M.presheaf N.presheaf hN
-  refine ⟨fun φ ψ h ↦ (toPresheaf R₀).map_injective (hbij.1 ?_), fun u ↦ ?_⟩
+  refine ⟨fun φ ψ h ↦ (_root_.PresheafOfModules.toPresheaf R₀).map_injective (hbij.1 ?_), fun u ↦ ?_⟩
   · exact (toPresheaf_map_pushforward₀_map (G := G) φ).symm.trans
-      ((congrArg (toPresheaf (G.op ⋙ R₀)).map h).trans
+      ((congrArg (_root_.PresheafOfModules.toPresheaf (G.op ⋙ R₀)).map h).trans
         (toPresheaf_map_pushforward₀_map (G := G) ψ))
-  · obtain ⟨δ, hδ⟩ := hbij.2 ((toPresheaf (G.op ⋙ R₀)).map u)
-    refine ⟨homMk δ (app_smul_of_whiskerLeft_eq hN hδ), ?_⟩
-    refine (toPresheaf (G.op ⋙ R₀)).map_injective ?_
+  · obtain ⟨δ, hδ⟩ := hbij.2 ((_root_.PresheafOfModules.toPresheaf (G.op ⋙ R₀)).map u)
+    refine ⟨_root_.PresheafOfModules.homMk δ (app_smul_of_whiskerLeft_eq hN hδ), ?_⟩
+    refine (_root_.PresheafOfModules.toPresheaf (G.op ⋙ R₀)).map_injective ?_
     rw [toPresheaf_map_pushforward₀_map]
     exact hδ
 
 /-- **Restriction along a cover-dense, locally full functor is a bijection on maps of presheaves
 of modules into one whose underlying presheaf is a sheaf.** -/
 def pushforwardHomEquiv {M N : PresheafOfModules.{w} R₀} (hN : Presheaf.IsSheaf K N.presheaf) :
-    (M ⟶ N) ≃ ((pushforward₀ G R₀).obj M ⟶ (pushforward₀ G R₀).obj N) :=
+    (M ⟶ N) ≃ ((_root_.PresheafOfModules.pushforward₀ G R₀).obj M ⟶ (_root_.PresheafOfModules.pushforward₀ G R₀).obj N) :=
   Equiv.ofBijective _ (bijective_pushforward₀_map hN)
 
 /-- `pushforwardHomEquiv` sends a map to its restriction along `G`. -/
 @[simp]
 theorem pushforwardHomEquiv_apply {M N : PresheafOfModules.{w} R₀}
     (hN : Presheaf.IsSheaf K N.presheaf) (φ : M ⟶ N) :
-    pushforwardHomEquiv (G := G) hN φ = (pushforward₀ G R₀).map φ := rfl
+    pushforwardHomEquiv (G := G) hN φ = (_root_.PresheafOfModules.pushforward₀ G R₀).map φ := rfl
 
 end CoverDense
 
@@ -188,75 +190,75 @@ omit [HasWeakSheafify K AddCommGrpCat] [K.WEqualsLocallyBijective AddCommGrpCat]
 is a sheaf, since restriction of scalars does not change it. -/
 theorem isSheaf_presheaf_forget (T : SheafOfModules.{w} R) :
     Presheaf.IsSheaf K
-      ((SheafOfModules.forget R ⋙ restrictScalars (𝟙 R.obj)).obj T).presheaf :=
+      ((SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars (𝟙 R.obj)).obj T).presheaf :=
   T.isSheaf
 
 /-- Two maps out of a sheafification into a sheaf of modules agree as soon as the corresponding
 maps of presheaves agree after restriction along `G`. -/
 theorem sheafification_hom_ext_of_pushforward₀ {M : PresheafOfModules.{w} R.obj}
     {T : SheafOfModules.{w} R}
-    (a b : (sheafification (𝟙 R.obj)).obj M ⟶ T)
-    (h : (pushforward₀ G R.obj).map ((sheafificationAdjunction (𝟙 R.obj)).homEquiv M T a) =
-      (pushforward₀ G R.obj).map ((sheafificationAdjunction (𝟙 R.obj)).homEquiv M T b)) :
+    (a b : (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).obj M ⟶ T)
+    (h : (_root_.PresheafOfModules.pushforward₀ G R.obj).map ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).homEquiv M T a) =
+      (_root_.PresheafOfModules.pushforward₀ G R.obj).map ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).homEquiv M T b)) :
     a = b :=
-  ((sheafificationAdjunction (𝟙 R.obj)).homEquiv M T).injective
+  ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).homEquiv M T).injective
     ((pushforwardHomEquiv (G := G) (isSheaf_presheaf_forget T)).injective h)
 
 /-- **The map of sheafifications attached to a map of the restrictions along `G`.** -/
 def sheafifyLiftRes {M N : PresheafOfModules.{w} R.obj}
-    (u : (pushforward₀ G R.obj).obj M ⟶ (pushforward₀ G R.obj).obj N) :
-    (sheafification (𝟙 R.obj)).obj M ⟶ (sheafification (𝟙 R.obj)).obj N :=
-  ((sheafificationAdjunction (𝟙 R.obj)).homEquiv M _).symm
+    (u : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N) :
+    (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).obj M ⟶ (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).obj N :=
+  ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).homEquiv M _).symm
     ((pushforwardHomEquiv (G := G) (isSheaf_presheaf_forget _)).symm
-      (u ≫ (pushforward₀ G R.obj).map
-        ((sheafificationAdjunction (𝟙 R.obj)).unit.app N)))
+      (u ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map
+        ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app N)))
 
 /-- The characterising property of `PresheafOfModules.sheafifyLiftRes`. -/
 theorem pushforward₀_map_homEquiv_sheafifyLiftRes {M N : PresheafOfModules.{w} R.obj}
-    (u : (pushforward₀ G R.obj).obj M ⟶ (pushforward₀ G R.obj).obj N) :
-    (pushforward₀ G R.obj).map ((sheafificationAdjunction (𝟙 R.obj)).homEquiv M _
+    (u : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N) :
+    (_root_.PresheafOfModules.pushforward₀ G R.obj).map ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).homEquiv M _
         (sheafifyLiftRes (G := G) u)) =
-      u ≫ (pushforward₀ G R.obj).map
-        ((sheafificationAdjunction (𝟙 R.obj)).unit.app N) := by
+      u ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map
+        ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app N) := by
   rw [sheafifyLiftRes, Equiv.apply_symm_apply]
   exact (pushforwardHomEquiv (G := G) (isSheaf_presheaf_forget _)).apply_symm_apply _
 
 /-- `sheafifyLiftRes` of the restriction of an actual map of presheaves of modules is the
 sheafification of that map. -/
 theorem sheafifyLiftRes_pushforward₀_map {M N : PresheafOfModules.{w} R.obj} (φ : M ⟶ N) :
-    sheafifyLiftRes (G := G) ((pushforward₀ G R.obj).map φ) =
-      (sheafification (𝟙 R.obj)).map φ := by
-  have hnat : (sheafificationAdjunction (𝟙 R.obj)).unit.app M ≫
-      (SheafOfModules.forget R ⋙ restrictScalars (𝟙 R.obj)).map
-        ((sheafification (𝟙 R.obj)).map φ) =
-      φ ≫ (sheafificationAdjunction (𝟙 R.obj)).unit.app N :=
-    ((sheafificationAdjunction (𝟙 R.obj)).unit.naturality φ).symm
+    sheafifyLiftRes (G := G) ((_root_.PresheafOfModules.pushforward₀ G R.obj).map φ) =
+      (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).map φ := by
+  have hnat : (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app M ≫
+      (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars (𝟙 R.obj)).map
+        ((_root_.PresheafOfModules.sheafification (𝟙 R.obj)).map φ) =
+      φ ≫ (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app N :=
+    ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.naturality φ).symm
   refine sheafification_hom_ext_of_pushforward₀ (G := G) _ _ ?_
   rw [pushforward₀_map_homEquiv_sheafifyLiftRes, Adjunction.homEquiv_unit, hnat,
     CategoryTheory.Functor.map_comp]
 
 /-- `sheafifyLiftRes` preserves identities. -/
 theorem sheafifyLiftRes_id (M : PresheafOfModules.{w} R.obj) :
-    sheafifyLiftRes (G := G) (𝟙 ((pushforward₀ G R.obj).obj M)) = 𝟙 _ := by
+    sheafifyLiftRes (G := G) (𝟙 ((_root_.PresheafOfModules.pushforward₀ G R.obj).obj M)) = 𝟙 _ := by
   have h := sheafifyLiftRes_pushforward₀_map (G := G) (𝟙 M)
   rwa [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id] at h
 
 /-- The unit of sheafification absorbs a `sheafifyLiftRes`, by its characterising property. -/
 theorem pushforward₀_map_unit_comp {N P : PresheafOfModules.{w} R.obj}
-    (v : (pushforward₀ G R.obj).obj N ⟶ (pushforward₀ G R.obj).obj P) :
-    (pushforward₀ G R.obj).map ((sheafificationAdjunction (𝟙 R.obj)).unit.app N) ≫
-        (pushforward₀ G R.obj).map
-          ((SheafOfModules.forget R ⋙ restrictScalars (𝟙 R.obj)).map
+    (v : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj P) :
+    (_root_.PresheafOfModules.pushforward₀ G R.obj).map ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app N) ≫
+        (_root_.PresheafOfModules.pushforward₀ G R.obj).map
+          ((SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars (𝟙 R.obj)).map
             (sheafifyLiftRes (G := G) v)) =
-      v ≫ (pushforward₀ G R.obj).map
-        ((sheafificationAdjunction (𝟙 R.obj)).unit.app P) := by
+      v ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map
+        ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app P) := by
   have h := pushforward₀_map_homEquiv_sheafifyLiftRes (G := G) v
   rwa [Adjunction.homEquiv_unit, CategoryTheory.Functor.map_comp] at h
 
 /-- `sheafifyLiftRes` preserves composition. -/
 theorem sheafifyLiftRes_comp {M N P : PresheafOfModules.{w} R.obj}
-    (u : (pushforward₀ G R.obj).obj M ⟶ (pushforward₀ G R.obj).obj N)
-    (v : (pushforward₀ G R.obj).obj N ⟶ (pushforward₀ G R.obj).obj P) :
+    (u : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N)
+    (v : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj P) :
     sheafifyLiftRes (G := G) (u ≫ v) =
       sheafifyLiftRes (G := G) u ≫ sheafifyLiftRes (G := G) v := by
   refine sheafification_hom_ext_of_pushforward₀ (G := G) _ _ ?_
@@ -266,7 +268,7 @@ theorem sheafifyLiftRes_comp {M N P : PresheafOfModules.{w} R.obj}
 
 /-- The map of sheafifications induced by an isomorphism of restrictions is an isomorphism. -/
 instance isIso_sheafifyLiftRes {M N : PresheafOfModules.{w} R.obj}
-    (u : (pushforward₀ G R.obj).obj M ⟶ (pushforward₀ G R.obj).obj N) [IsIso u] :
+    (u : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N) [IsIso u] :
     IsIso (sheafifyLiftRes (G := G) u) := by
   refine ⟨sheafifyLiftRes (G := G) (inv u), ?_, ?_⟩
   · rw [← sheafifyLiftRes_comp, IsIso.hom_inv_id, sheafifyLiftRes_id]
@@ -277,19 +279,19 @@ is compatible with the restrictions of two maps into a common presheaf of module
 induced map of sheafifications is compatible with their sheafifications. This is the form of
 compatibility [Stacks, Tag 099E] asks for, "compatible with maps to `𝒪_U`". -/
 theorem sheafifyLiftRes_comp_sheafification_map {M N P : PresheafOfModules.{w} R.obj}
-    (u : (pushforward₀ G R.obj).obj M ⟶ (pushforward₀ G R.obj).obj N)
+    (u : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N)
     (a : M ⟶ P) (b : N ⟶ P)
-    (h : u ≫ (pushforward₀ G R.obj).map b = (pushforward₀ G R.obj).map a) :
-    sheafifyLiftRes (G := G) u ≫ (sheafification (𝟙 R.obj)).map b =
-      (sheafification (𝟙 R.obj)).map a := by
+    (h : u ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map b = (_root_.PresheafOfModules.pushforward₀ G R.obj).map a) :
+    sheafifyLiftRes (G := G) u ≫ (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).map b =
+      (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).map a := by
   rw [← sheafifyLiftRes_pushforward₀_map (G := G) b, ← sheafifyLiftRes_comp, h,
     sheafifyLiftRes_pushforward₀_map]
 
 /-- **Two presheaves of modules whose restrictions along a cover-dense, locally full functor are
 isomorphic have isomorphic sheafifications.** -/
 def sheafifyIsoOfRes {M N : PresheafOfModules.{w} R.obj}
-    (e : (pushforward₀ G R.obj).obj M ≅ (pushforward₀ G R.obj).obj N) :
-    (sheafification (𝟙 R.obj)).obj M ≅ (sheafification (𝟙 R.obj)).obj N where
+    (e : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ≅ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N) :
+    (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).obj M ≅ (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).obj N where
   hom := sheafifyLiftRes (G := G) e.hom
   inv := sheafifyLiftRes (G := G) e.inv
   hom_inv_id := by rw [← sheafifyLiftRes_comp, e.hom_inv_id, sheafifyLiftRes_id]
@@ -298,13 +300,13 @@ def sheafifyIsoOfRes {M N : PresheafOfModules.{w} R.obj}
 /-- The forward map of `sheafifyIsoOfRes e` is `sheafifyLiftRes e.hom`. -/
 @[simp]
 theorem sheafifyIsoOfRes_hom {M N : PresheafOfModules.{w} R.obj}
-    (e : (pushforward₀ G R.obj).obj M ≅ (pushforward₀ G R.obj).obj N) :
+    (e : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ≅ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N) :
     (sheafifyIsoOfRes (G := G) e).hom = sheafifyLiftRes (G := G) e.hom := rfl
 
 /-- The inverse map of `sheafifyIsoOfRes e` is `sheafifyLiftRes e.inv`. -/
 @[simp]
 theorem sheafifyIsoOfRes_inv {M N : PresheafOfModules.{w} R.obj}
-    (e : (pushforward₀ G R.obj).obj M ≅ (pushforward₀ G R.obj).obj N) :
+    (e : (_root_.PresheafOfModules.pushforward₀ G R.obj).obj M ≅ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj N) :
     (sheafifyIsoOfRes (G := G) e).inv = sheafifyLiftRes (G := G) e.inv := rfl
 
 end Sheafify
@@ -322,16 +324,16 @@ variable {ι : Type*} {c : ComplexShape ι}
 differentials, induces a map of the degreewise sheafifications.** -/
 def sheafifyComplexLiftRes
     {F F' : HomologicalComplex (PresheafOfModules.{w} R.obj) c}
-    (u : ∀ n, (pushforward₀ G R.obj).obj (F.X n) ⟶ (pushforward₀ G R.obj).obj (F'.X n))
+    (u : ∀ n, (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F.X n) ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F'.X n))
     (hu : ∀ n m, c.Rel n m →
-      u n ≫ (pushforward₀ G R.obj).map (F'.d n m) =
-        (pushforward₀ G R.obj).map (F.d n m) ≫ u m) :
-    ((sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F ⟶
-      ((sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F' where
+      u n ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F'.d n m) =
+        (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F.d n m) ≫ u m) :
+    ((_root_.PresheafOfModules.sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F ⟶
+      ((_root_.PresheafOfModules.sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F' where
   f n := sheafifyLiftRes (G := G) (u n)
   comm' n m h := by
-    change sheafifyLiftRes (G := G) (u n) ≫ (sheafification (𝟙 R.obj)).map (F'.d n m) =
-      (sheafification (𝟙 R.obj)).map (F.d n m) ≫ sheafifyLiftRes (G := G) (u m)
+    change sheafifyLiftRes (G := G) (u n) ≫ (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).map (F'.d n m) =
+      (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).map (F.d n m) ≫ sheafifyLiftRes (G := G) (u m)
     rw [← sheafifyLiftRes_pushforward₀_map (G := G) (F'.d n m),
       ← sheafifyLiftRes_pushforward₀_map (G := G) (F.d n m), ← sheafifyLiftRes_comp,
       ← sheafifyLiftRes_comp, hu n m h]
@@ -340,20 +342,20 @@ def sheafifyComplexLiftRes
 @[simp]
 theorem sheafifyComplexLiftRes_f
     {F F' : HomologicalComplex (PresheafOfModules.{w} R.obj) c}
-    (u : ∀ n, (pushforward₀ G R.obj).obj (F.X n) ⟶ (pushforward₀ G R.obj).obj (F'.X n))
+    (u : ∀ n, (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F.X n) ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F'.X n))
     (hu : ∀ n m, c.Rel n m →
-      u n ≫ (pushforward₀ G R.obj).map (F'.d n m) =
-        (pushforward₀ G R.obj).map (F.d n m) ≫ u m) (n : ι) :
+      u n ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F'.d n m) =
+        (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F.d n m) ≫ u m) (n : ι) :
     (sheafifyComplexLiftRes (G := G) u hu).f n = sheafifyLiftRes (G := G) (u n) := rfl
 
 /-- The map of degreewise sheafifications induced by a degreewise family of isomorphisms is an
 isomorphism. -/
 instance isIso_sheafifyComplexLiftRes
     {F F' : HomologicalComplex (PresheafOfModules.{w} R.obj) c}
-    (u : ∀ n, (pushforward₀ G R.obj).obj (F.X n) ⟶ (pushforward₀ G R.obj).obj (F'.X n))
+    (u : ∀ n, (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F.X n) ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F'.X n))
     (hu : ∀ n m, c.Rel n m →
-      u n ≫ (pushforward₀ G R.obj).map (F'.d n m) =
-        (pushforward₀ G R.obj).map (F.d n m) ≫ u m) [∀ n, IsIso (u n)] :
+      u n ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F'.d n m) =
+        (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F.d n m) ≫ u m) [∀ n, IsIso (u n)] :
     IsIso (sheafifyComplexLiftRes (G := G) u hu) :=
   have : ∀ n, IsIso ((sheafifyComplexLiftRes (G := G) u hu).f n) := fun n ↦
     isIso_sheafifyLiftRes (G := G) (u n)
@@ -363,12 +365,12 @@ instance isIso_sheafifyComplexLiftRes
 functor are isomorphic have isomorphic degreewise sheafifications.** -/
 def sheafifyComplexIsoOfRes
     {F F' : HomologicalComplex (PresheafOfModules.{w} R.obj) c}
-    (u : ∀ n, (pushforward₀ G R.obj).obj (F.X n) ⟶ (pushforward₀ G R.obj).obj (F'.X n))
+    (u : ∀ n, (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F.X n) ⟶ (_root_.PresheafOfModules.pushforward₀ G R.obj).obj (F'.X n))
     (hu : ∀ n m, c.Rel n m →
-      u n ≫ (pushforward₀ G R.obj).map (F'.d n m) =
-        (pushforward₀ G R.obj).map (F.d n m) ≫ u m) [∀ n, IsIso (u n)] :
-    ((sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F ≅
-      ((sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F' :=
+      u n ≫ (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F'.d n m) =
+        (_root_.PresheafOfModules.pushforward₀ G R.obj).map (F.d n m) ≫ u m) [∀ n, IsIso (u n)] :
+    ((_root_.PresheafOfModules.sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F ≅
+      ((_root_.PresheafOfModules.sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F' :=
   asIso (sheafifyComplexLiftRes (G := G) u hu)
 
 end Complexes
@@ -376,3 +378,4 @@ end Complexes
 end PresheafOfModules
 
 end
+end Stacks

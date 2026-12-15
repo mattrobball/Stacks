@@ -93,7 +93,7 @@ public theorem mapDomain_eq_top_of_section (ψ : 𝒜 →+*ᵍ ℬ)
     (p : AlgebraicGeometry.Proj ℬ ⟶ (mapDomain 𝒜 ℬ ψ).toScheme)
     (hpi : p ≫ (mapDomain 𝒜 ℬ ψ).ι = 𝟙 (AlgebraicGeometry.Proj ℬ)) :
     mapDomain 𝒜 ℬ ψ = ⊤ :=
-  eq_top_iff.mpr fun y _ => mem_mapDomain_of_section 𝒜 ℬ ψ p hpi y
+  _root_.eq_top_iff.mpr fun y _ => mem_mapDomain_of_section 𝒜 ℬ ψ p hpi y
 
 /-- **A section of the inclusion of the domain of definition identifies the transition morphism
 with `AlgebraicGeometry.Proj.map`.** The section is unique, the inclusion of an open being a
@@ -145,9 +145,9 @@ public theorem twistTranspose_eq_pushforwardTwistMap (ψ : 𝒜 →+*ᵍ ℬ) (h
     (hpi : p ≫ (mapDomain 𝒜 ℬ ψ).ι = 𝟙 (AlgebraicGeometry.Proj ℬ))
     (hgm : AlgebraicGeometry.Proj.map ψ hψ = g) :
     twistTranspose p (mapHom 𝒜 ℬ ψ) (mapDomain 𝒜 ℬ ψ).ι g hg hpi
-        (twistingSheaf 𝒜 n) (twistingSheaf ℬ n) (twistMap 𝒜 ℬ ψ n)
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) (twistMap 𝒜 ℬ ψ n)
       = Stacks.ProjTwistComparison.pushforwardTwistMap ψ hψ n ≫
-        (Scheme.Modules.pushforwardCongr hgm).hom.app (twistingSheaf ℬ n) := by
+        (Scheme.Modules.pushforwardCongr hgm).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) := by
   refine hom_ext_val_app fun T a => Subtype.ext (funext fun y => ?_)
   have hm := mem_mapDomain_of_section 𝒜 ℬ ψ p hpi y.val
   have hbp0 : basePoint 𝒜 ℬ ψ ⟨y.val, hm⟩ = g.base y.val :=
@@ -196,13 +196,13 @@ as `twistTranspose`, and
 with the explicit transpose of the `Proj.map`-indexed comparison. -/
 public theorem transpose_projInclusionTwistIso_eq (A : SheafGradedAlgebra S) (U V : S.Opens)
     (hUV : U ≤ V) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (n : ℤ) :
-    transpose (projInclusionMap A U V hUV hU hV) (twistingSheaf (A.grading V) n)
+    transpose (projInclusionMap A U V hUV hU hV) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n)
         (ProjInclusionTwist.projInclusionTwistIso A U V hUV hU hV n).hom
       = Stacks.ProjTwistComparison.pushforwardTwistMap (A.res hUV)
             (irrelevant_le_map_res A U V hUV hU hV) n ≫
         (Scheme.Modules.pushforwardCongr
             (projMap_res_eq_projInclusionMap A U V hUV hU hV)).hom.app
-          (twistingSheaf (A.grading U) n) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   (transpose_projInclusionTwistIso A U V hUV hU hV n).trans
     (twistTranspose_eq_pushforwardTwistMap (A.grading V) (A.grading U) (A.res hUV)
       (irrelevant_le_map_res A U V hUV hU hV) n (projInclusionTopSection A U V hUV hU hV)

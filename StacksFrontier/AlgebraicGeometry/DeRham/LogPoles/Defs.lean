@@ -31,15 +31,17 @@ point `y` of `Y` and for every local equation `t ∈ 𝒪_{X, y}` of `Y`
 * [Stacks Project, Tag 0FMV](https://stacks.math.columbia.edu/tag/0FMV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The *de Rham complex of log poles is defined* for an effective Cartier divisor `Y ⊆ X`,
 recorded by its ideal sheaf `I`, over a base `S` if for every point `y` of `Y` and every local
@@ -106,3 +108,4 @@ theorem HasLogPolesDeRhamComplex.isSMulRegular {f : X ⟶ S} {I : X.IdealSheafDa
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

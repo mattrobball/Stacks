@@ -173,9 +173,10 @@ upper shriek complex by
 * [Stacks Project, Tag 0E1U](https://stacks.math.columbia.edu/tag/0E1U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
@@ -496,3 +497,4 @@ end
 end Dualizing
 
 end
+end Stacks

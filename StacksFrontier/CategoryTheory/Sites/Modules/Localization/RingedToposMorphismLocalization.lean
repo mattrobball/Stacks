@@ -135,9 +135,10 @@ structure sheaves lie in one universe `v`, and the objects of the two sites in u
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe v u u'
@@ -211,6 +212,7 @@ theorem inverseImageCompToOverIso_hom_app_comp_counit (K : E) :
 end MorphismOfTopoi
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {C : Type*} [Category C] {D : Type*} [Category D]
 
@@ -228,7 +230,7 @@ theorem unitIso_hom_app_comp_map₃ (e : C ≌ D) {A B : C} {Z₁ Z₂ : D}
     e.unitIso.hom.app A ≫ e.inverse.map n ≫ e.inverse.map p ≫ e.inverse.map c ≫
         e.unitIso.inv.app B = g := by
   rw [← e.inverse.map_comp_assoc, ← e.inverse.map_comp_assoc, Category.assoc, h]
-  exact e.unitIso_hom_app_comp_inverse_map_functor_map g
+  exact (Equivalence.unitIso_hom_app_comp_inverse_map_functor_map e g)
 
 /-- The transpose of the previous transport: the functor of an equivalence carries a morphism
 assembled out of the unit and the inverse back to the morphism it came from. -/
@@ -470,7 +472,7 @@ theorem inverseImageCompLocalizationIso_hom_app_comp_counit (K : X.Topos) :
               (f.toToposHom.inverseImage.obj G)).inv.app K) :=
     Eq.trans (congrArg (fun z => (Y.localizationEquivalence G).functor.map z ≫ _)
         (localizationCompPushforwardIso_inv_app f G K))
-      ((Y.localizationEquivalence G).functor_map_unitIso_hom_app_comp_counitIso _)
+      ((CategoryTheory.Equivalence.functor_map_unitIso_hom_app_comp_counitIso (Y.localizationEquivalence G) _))
   have hnat := (X.localizationInverseImageIso
     (f.toToposHom.inverseImage.obj G)).hom.naturality (f.toToposHom.adj.counit.app K)
   have hslice := f.toToposHom.inverseImageCompToOverIso_hom_app_comp_counit G K
@@ -546,8 +548,8 @@ theorem inverseImageCompLocalizationIso_hom_app_comp_counit (K : X.Topos) :
       ((X.sheafLocalizationMorphism
         (f.toToposHom.inverseImage.obj G)).toToposHom.inverseImage.obj K))) ?_
   simp only [Category.assoc]
-  refine (X.localizationEquivalence
-    (f.toToposHom.inverseImage.obj G)).unitIso_hom_app_comp_map₃ _ _ _ _ ?_
+  refine (CategoryTheory.Equivalence.unitIso_hom_app_comp_map₃ (X.localizationEquivalence
+    (f.toToposHom.inverseImage.obj G)) _ _ _ _) ?_
   simp only [Category.assoc]
   refine Eq.trans (congrArg (fun z => _ ≫ _ ≫ _ ≫ z) (Category.assoc _ _ _).symm) ?_
   refine Eq.trans (congrArg (fun z => _ ≫ _ ≫ _ ≫ z ≫ _) hP) ?_
@@ -758,3 +760,4 @@ theorem localized_fSharpInverseImage_forget :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

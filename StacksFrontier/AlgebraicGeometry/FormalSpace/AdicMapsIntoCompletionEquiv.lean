@@ -81,9 +81,10 @@ the converse direction does not use them.
 * [Stacks Project, Tag 0AQH](https://stacks.math.columbia.edu/tag/0AQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -229,7 +230,7 @@ def formalSpectrumIsoCompletion [IsNoetherianRing R]
   have := isIso_supportComparison B S hS hRS q (IsLocalRing.maximalIdeal R)
   (HasColimit.isoOfNatIso (Functor.isoWhiskerRight (weakIdealDiagramIso D hRS q hq hrad)
       (BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))).symm ≪≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))).symm ≪≫
     Functor.Final.colimitIso (weakIdealSupportIndex hrad)
       (supportSheafDiagram B S hS hRS q (IsLocalRing.maximalIdeal R)) ≪≫
     asIso (supportComparison B S hS hRS q (IsLocalRing.maximalIdeal R))
@@ -248,13 +249,13 @@ theorem formalSpectrumInclusion_comp_formalSpectrumIsoCompletion_hom [IsNoetheri
     (J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }) :
     formalSpectrumInclusion D (OrderDual.toDual J) ≫
         (formalSpectrumIsoCompletion D hRS q hq hrad hD).hom =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (stageIsoSupportStage D hRS q hq hrad J).hom) ≫
         supportStageToCompletion B S hS hRS q (IsLocalRing.maximalIdeal R) ⟨J.val, hrad J⟩ := by
   have := final_weakIdealSupportIndex hD hrad
   have := isIso_supportComparison B S hS hRS q (IsLocalRing.maximalIdeal R)
   let w := Functor.isoWhiskerRight (weakIdealDiagramIso D hRS q hq hrad)
-    (BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
   have h1 := HasColimit.ι_isoOfNatIso_inv w (OrderDual.toDual J)
   have h2 := Functor.Final.ι_colimitIso_hom (weakIdealSupportIndex hrad)
     (supportSheafDiagram B S hS hRS q (IsLocalRing.maximalIdeal R)) (OrderDual.toDual J)
@@ -328,16 +329,16 @@ def adicOfAlgebraization {R : Type u} [CommRing R] [TopologicalSpace R]
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (T : Set (Space.points B S hS X))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX)
     (hg : PreimageEqClosedPoint hR T hRS q
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
     formalSpectrum D ⟶ Space.completionSheaf B S hS X T :=
   let := hR.isLocal
   let := hR.isNoetherian
   (formalSpectrumIsoCompletion D hRS q hq (radical_weakIdeal_eq hD₁ hD) hD).hom ≫
     Space.completionSheafRestrict B S hS
-      (yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)
+      (yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)
       (zeroLocusPoints B S hS hRS q (IsLocalRing.maximalIdeal R)) T
       (zeroLocusPoints_maximalIdeal_eq hR T hRS q _ hg).le
 
@@ -378,17 +379,17 @@ theorem formalSpectrumToSpec_comp_eq_adicOfAlgebraization_comp
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (T : Set (Space.points B S hS X))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX)
     (hg : PreimageEqClosedPoint hR T hRS q
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
     formalSpectrumToSpec D hRS q hq ≫ g =
       adicOfAlgebraization hR D hD₁ hD hRS q hq hX T g hg ≫ completionToUpliftedSheaf X hX T := by
   let := hR.isLocal
   let := hR.isNoetherian
   let J := BigFppfOver.topology B S hS
   let U := (BigAffineFppf.inclusion B S hS).obj (specOver hRS q)
-  let s := (Sheaf.sectionEquiv J g).down
+  let s := (CategoryTheory.Sheaf.sectionEquiv J g).down
   let g₀ : yoneda.obj U ⟶ X := yonedaEquiv.symm s
   let hrad := radical_weakIdeal_eq hD₁ hD
   let Z : Set (Space.points B S hS (yoneda.obj U)) :=
@@ -400,14 +401,14 @@ theorem formalSpectrumToSpec_comp_eq_adicOfAlgebraization_comp
   intro K
   let K' := OrderDual.ofDual K
   have hL : formalSpectrumInclusion D (OrderDual.toDual K') ≫ formalSpectrumToSpec D hRS q hq ≫ g =
-      (Sheaf.sheafifiedYoneda J).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map
         ((BigAffineFppf.inclusion B S hS).map (stageToSpec D hRS q K' (hq K'))) ≫ g :=
     (Category.assoc _ _ _).symm.trans
       (congrArg (· ≫ g) (formalSpectrumToSpec_spec D hRS q hq K'))
   have hst := formalSpectrumInclusion_comp_formalSpectrumIsoCompletion_hom D hRS q hq hrad hD K'
   have hR' : formalSpectrumInclusion D (OrderDual.toDual K') ≫
         adicOfAlgebraization hR D hD₁ hD hRS q hq hX T g hg ≫ completionToUpliftedSheaf X hX T =
-      (Sheaf.sheafifiedYoneda J).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map
           ((BigAffineFppf.inclusion B S hS).map (stageIsoSupportStage D hRS q hq hrad K').hom) ≫
         supportStageToCompletion B S hS hRS q (IsLocalRing.maximalIdeal R) ⟨K'.val, hrad K'⟩ ≫
           ρ ≫ completionToUpliftedSheaf X hX T :=
@@ -417,14 +418,14 @@ theorem formalSpectrumToSpec_comp_eq_adicOfAlgebraization_comp
           (formalSpectrumIsoCompletion D hRS q hq hrad hD).hom ρ).symm.trans
           (congrArg (· ≫ ρ) hst))).trans ((Category.assoc _ _ _).trans (Category.assoc _ _ _))
   refine hL.trans (Eq.trans ?_ hR'.symm)
-  apply (Sheaf.sectionEquiv J).injective
-  rw [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_map_comp]
+  apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+  rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_map_comp]
   have hnat := Space.completionSheafRestrict_comp_completionSheafToAmbient B S hS g₀ Z T hZ
     (upliftedSheaf (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).property
     (upliftedSheaf X hX).property
   have hamb := Space.toSheafify_comp_completionSheafToAmbient B S hS (yoneda.obj U)
     (upliftedSheaf (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).property Z
-  have hsec : Sheaf.sectionEquiv J
+  have hsec : CategoryTheory.Sheaf.sectionEquiv J
         (supportStageToCompletion B S hS hRS q (IsLocalRing.maximalIdeal R) ⟨K'.val, hrad K'⟩ ≫
           ρ ≫ completionToUpliftedSheaf X hX T) =
       ULift.up (X.map (supportStageToAffine B S hS hRS q (IsLocalRing.maximalIdeal R)
@@ -435,9 +436,9 @@ theorem formalSpectrumToSpec_comp_eq_adicOfAlgebraization_comp
     let x : C.toFunctor.obj (op V) :=
       ⟨⟨supportStageToAffine B S hS hRS q (IsLocalRing.maximalIdeal R) ⟨K'.val, hrad K'⟩⟩,
         supportStage_hasImageIn B S hS hRS q (IsLocalRing.maximalIdeal R) ⟨K'.val, hrad K'⟩⟩
-    refine (Sheaf.sectionEquiv_comp J _ _).trans ?_
+    refine (CategoryTheory.Sheaf.sectionEquiv_comp J _ _).trans ?_
     refine (congrArg ((ρ ≫ completionToUpliftedSheaf X hX T).hom.app (op V))
-      ((Sheaf.sectionEquiv J).apply_symm_apply _)).trans ?_
+      ((CategoryTheory.Sheaf.sectionEquiv J).apply_symm_apply _)).trans ?_
     exact (congrArg (fun φ => φ.app (op V) ((J.toSheafify C.toFunctor).app (op V) x)) hnat).trans
       (congrArg (fun φ => (Functor.whiskerRight g₀ uliftFunctor.{u + 1}).app (op V)
         (φ.app (op V) x)) hamb)
@@ -466,17 +467,17 @@ theorem isRepresentableByAlgebraicSpacesULift_adicOfAlgebraization
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (T : Set (Space.points B S hS X))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX)
     (hg : PreimageEqClosedPoint hR T hRS q
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
       (adicOfAlgebraization hR D hD₁ hD hRS q hq hX T g hg).hom := by
   let := hR.isLocal
   let := hR.isNoetherian
   let U := (BigAffineFppf.inclusion B S hS).obj (specOver hRS q)
   let g₀ : yoneda.obj U ⟶ X :=
-    yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down
+    yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down
   have hZ := zeroLocusPoints_maximalIdeal_eq hR T hRS q _ hg
   let e := formalSpectrumIsoCompletion D hRS q hq (radical_weakIdeal_eq hD₁ hD) hD ≪≫
     eqToIso (congrArg (Space.completionSheaf B S hS (yoneda.obj U)) hZ)
@@ -524,10 +525,10 @@ theorem existsUnique_adic_of_preimageEqClosedPoint
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (T : Set (Space.points B S hS X))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX)
     (hg : PreimageEqClosedPoint hR T hRS q
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
     ∃! P : formalSpectrum D ⟶ Space.completionSheaf B S hS X T,
       Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS P.hom ∧
         formalSpectrumToSpec D hRS q hq ≫ g = P ≫ completionToUpliftedSheaf X hX T := by
@@ -578,7 +579,7 @@ def algebraizationOfAdic
         ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι)
     (P : formalSpectrum D ⟶ Space.completionSheaf B S hS X T)
     (hP : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS P.hom) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX :=
   (existsUnique_algebraization_of_adic_into_completion hR D hD₁ hD hRS q hq X hX T hT hTqc P
     hP).exists.choose
@@ -607,7 +608,7 @@ theorem algebraizationOfAdic_spec
     formalSpectrumToSpec D hRS q hq ≫
         algebraizationOfAdic hR D hD₁ hD hRS q hq X hX T hT hTqc P hP =
       P ≫ completionToUpliftedSheaf X hX T ∧
-    PreimageEqClosedPoint hR T hRS q (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    PreimageEqClosedPoint hR T hRS q (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
       (algebraizationOfAdic hR D hD₁ hD hRS q hq X hX T hT hTqc P hP)).down :=
   (existsUnique_algebraization_of_adic_into_completion hR D hD₁ hD hRS q hq X hX T hT hTqc P
     hP).exists.choose_spec
@@ -645,10 +646,10 @@ def adicCompletionHomEquiv
         ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι) :
     { p : formalSpectrum D ⟶ Space.completionSheaf B S hS X T //
         Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS p.hom } ≃
-      { g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      { g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX //
         PreimageEqClosedPoint hR T hRS q
-          (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down } where
+          (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down } where
   toFun p := ⟨algebraizationOfAdic hR D hD₁ hD hRS q hq X hX T hT hTqc p.val p.property,
     (algebraizationOfAdic_spec hR D hD₁ hD hRS q hq X hX T hT hTqc p.val p.property).2⟩
   invFun g := ⟨adicOfAlgebraization hR D hD₁ hD hRS q hq hX T g.val g.property,
@@ -722,10 +723,10 @@ theorem adicCompletionHomEquiv_apply_eq_iff
         ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι)
     (p : { p : formalSpectrum D ⟶ Space.completionSheaf B S hS X T //
         Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS p.hom })
-    (g : { g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : { g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX //
         PreimageEqClosedPoint hR T hRS q
-          (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down }) :
+          (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down }) :
     adicCompletionHomEquiv hR D hD₁ hD hRS q hq X hX T hT hTqc p = g ↔
       formalSpectrumToSpec D hRS q hq ≫ g.val = p.val ≫ completionToUpliftedSheaf X hX T := by
   refine ⟨fun h => h ▸ formalSpectrumToSpec_comp_adicCompletionHomEquiv hR D hD₁ hD hRS q hq X
@@ -740,3 +741,4 @@ end Bijection
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

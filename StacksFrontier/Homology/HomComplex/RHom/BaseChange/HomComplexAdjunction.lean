@@ -43,14 +43,14 @@ naturality of the canonical Hom model, the chain-level tensor--Hom adjunction fo
 and its scalar-extension form `Stacks.DerivedHom.BaseChangeIso.tensorExtendScalarsIso`.
 -/
 
-open StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
+open _root_.Stacks.StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
     postcomp_bijective postcomp_quasiIso_of_homotopyEquivalence precomp_bijective
     precomp_quasiIso_of_homotopyEquivalence)
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex CochainComplex.HomComplex StacksDraft.DerivedHom
+open CochainComplex CochainComplex.HomComplex _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
@@ -65,7 +65,7 @@ open DiagonalModel
 
 section HomComplexBaseChange
 
-open CochainComplex CochainComplex.HomComplex
+open _root_.CochainComplex CochainComplex.HomComplex
 open scoped TensorProduct ChangeOfRings
 
 set_option backward.isDefEq.respectTransparency false
@@ -105,12 +105,12 @@ private def extendCochainLinearMap
 /-- The coefficient map from the Hom complex commutes with its differential. -/
 private def homComplexExtendScalarsMap
     (K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ) :
-    HomComplexR R K L ⟶ (CochainComplex.restrictScalarsLarge.{uM, uR, uA} f).obj
-      (HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K)
+    Stacks.CochainComplex.HomComplexR R K L ⟶ (CochainComplex.restrictScalarsLarge.{uM, uR, uA} f).obj
+      (Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K)
         ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj L)) where
   f n := ModuleCat.ofHom
     (Y := (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).obj
-      ((HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K)
+      ((Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K)
         ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj L)).X n))
     (extendCochainLinearMap.{uR, uA, uM} f K L n)
   comm' n m _ := ModuleCat.hom_ext (LinearMap.ext fun z ↦
@@ -119,11 +119,11 @@ private def homComplexExtendScalarsMap
 /-- Scalar extension of Hom complexes is the adjoint of extension of coefficients. -/
 private def homComplexBaseChange
     (K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ) :
-    (CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj (HomComplexR R K L) ⟶
-      HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K)
+    (CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj (Stacks.CochainComplex.HomComplexR R K L) ⟶
+      Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K)
         ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj L) :=
-  (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-    (.up ℤ)).homEquiv _ _).symm (homComplexExtendScalarsMap.{uR, uA, uM} f K L)
+  (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+    (.up ℤ))).homEquiv _ _).symm (homComplexExtendScalarsMap.{uR, uA, uM} f K L)
 
 /-- On a tensor with scalar one, base change extends each component of the cochain. -/
 private lemma homComplexBaseChange_f_one_tmul
@@ -132,8 +132,8 @@ private lemma homComplexBaseChange_f_one_tmul
     (homComplexBaseChange.{uR, uA, uM} f K L).f n ((1 : A) ⊗ₜ[R,f] z) =
       z.map (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f) :=
   congrArg (fun g => g.f n z)
-    ((((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-      (.up ℤ)).homEquiv _ _).apply_symm_apply (homComplexExtendScalarsMap.{uR, uA, uM} f K L))
+    ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+      (.up ℤ))).homEquiv _ _).apply_symm_apply (homComplexExtendScalarsMap.{uR, uA, uM} f K L))
 
 /-- The base-change map sends a pure tensor to the scalar multiple of the extended cochain. -/
 private lemma homComplexBaseChange_f_tmul
@@ -187,7 +187,7 @@ section HomComplexProjection
 
 universe u
 
-open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
 open scoped TensorProduct ChangeOfRings
 
 set_option backward.isDefEq.respectTransparency false
@@ -205,7 +205,7 @@ private lemma homComplexBaseChange_projection
         (homComplexBaseChange f K L ≫
           Stacks.HomComplex.TensorHomMap.postcomp A _ _ J j) ≫
         Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q =
-      (extensionRestrictionComplexIso f).hom.app (HomComplexR R K L) ≫
+      (extensionRestrictionComplexIso f).hom.app (Stacks.CochainComplex.HomComplexR R K L) ≫
         Stacks.HomComplex.TensorHomComparison.theta B L K ≫
         Stacks.HomComplex.TensorHomMap.postcomp R K (B ⊗ L) I
           ((extensionRestrictionComplexIso f).inv.app L ≫
@@ -233,7 +233,7 @@ private lemma homComplexBaseChange_projection
     ((extensionRestrictionComplexIso f).inv.app L ≫
       (CochainComplex.restrictScalarsLarge f).map j ≫ q)).f n
       ((Stacks.HomComplex.TensorHomComparison.theta B L K).f n
-        ((HomologicalComplex.ιTensorObj B (HomComplexR R K L) 0 n n (zero_add n))
+        ((HomologicalComplex.ιTensorObj B (Stacks.CochainComplex.HomComplexR R K L) 0 n n (zero_add n))
           (TensorProduct.tmul R (show B.X 0 from a) z)))).v p r hpr) x
   change _ = ((((Stacks.HomComplex.TensorHomComparison.theta B L K).f n _).comp
     (Cochain.ofHom ((extensionRestrictionComplexIso f).inv.app L ≫
@@ -242,7 +242,7 @@ private lemma homComplexBaseChange_projection
   change _ = ((extensionRestrictionComplexIso f).inv.app L ≫
     (CochainComplex.restrictScalarsLarge f).map j ≫ q).f r
       (((Stacks.HomComplex.TensorHomComparison.thetaDeg B L K n)
-        ((HomologicalComplex.ιTensorObj B (HomComplexR R K L) 0 n n (zero_add n))
+        ((HomologicalComplex.ιTensorObj B (Stacks.CochainComplex.HomComplexR R K L) 0 n n (zero_add n))
           (TensorProduct.tmul R (show B.X 0 from a) z))).v p r hpr x)
   rw [Stacks.HomComplex.TensorHomComparison.theta_apply]
   simp only [Stacks.HomComplex.TensorHomComparison.canonicalC_apply]
@@ -282,7 +282,7 @@ private theorem homModelIso_naturality
     (a : K' ⟶ K) (b : I ⟶ I') (g : X' ⟶ X) (h : Y ⟶ Y')
     (hg : g ≫ eK.hom = eK'.hom ≫ DerivedCategory.Q.map a)
     (hh : h ≫ eI'.hom = eI.hom ≫ DerivedCategory.Q.map b) :
-    (_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).map (CategoryTheory.Prod.mkHom
+    (DerivedInternalHom.Model.hom R).map (CategoryTheory.Prod.mkHom
       g.op h) ≫
       (Stacks.DerivedHom.BaseChange.homModelIso K' I' eK' eI').hom =
     (Stacks.DerivedHom.BaseChange.homModelIso K I eK eI).hom ≫
@@ -298,13 +298,13 @@ private theorem homModelIso_naturality
       (eK.symm.op.prod eI).hom ≫ ((DerivedCategory.Q.map a).op, DerivedCategory.Q.map b) :=
     Prod.ext (congrArg Quiver.Hom.op hg') hh
   rw [hp, Functor.map_comp_assoc]
-  simpa only [Category.assoc, _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom,
+  simpa only [Category.assoc, DerivedInternalHom.Model.hom,
     Stacks.DerivedHom.ScalarTransportedInternalHom.Model.homComplexIso,
       StacksDraft.DerivedHom.Model.homComplexFunctor,
     CategoryTheory.Prod.mkHom, Quiver.Hom.unop_op] using
-    congrArg (fun z => (_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).map
+    congrArg (fun z => (DerivedInternalHom.Model.hom R).map
     (eK.symm.op.prod eI).hom ≫ z)
-    ((_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso_naturality a b)
+    ((DerivedInternalHom.Model.adjunction R).homIso_naturality a b)
 
 end HomModelComparison
 
@@ -312,7 +312,7 @@ section ComplexAdjunction
 
 universe u
 
-open CochainComplex HomComplex CategoryTheory.MonoidalCategory
+open _root_.CochainComplex HomComplex CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
@@ -332,7 +332,7 @@ private lemma chainTranspose_apply {R : Type u} [CommRing R]
   exact congrArg (h.f t).hom (Phiv_v_apply R K L r x s t hrs y)
 
 private lemma ofHom_homComplex_apply {R : Type u} [CommRing R]
-    {K L I : CochainComplex (ModuleCat.{u} R) ℤ} (f : K ⟶ HomComplexR R L I)
+    {K L I : CochainComplex (ModuleCat.{u} R) ℤ} (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I)
     (r q s t : ℤ) (hrq : r + 0 = q) (hqt : s + q = t) (x : K.X r) (y : L.X s) :
     ((((Cochain.ofHom f).v r q hrq).hom x).v s t hqt).hom y =
       (((f.f r).hom x).v s t (by omega)).hom y := by
@@ -361,14 +361,14 @@ private lemma curry_chainTranspose {R : Type u} [CommRing R]
   exact chainTranspose_apply h r s t (by omega) x y
 
 private def chainUntranspose {R : Type u} [CommRing R] {K L I : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : K ⟶ HomComplexR R L I) : K ⊗ L ⟶ I :=
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I) : K ⊗ L ⟶ I :=
   Cocycle.homOf (StacksDraft.DerivedHom.Construction.homCocyclesMap
       (Stacks.HomComplex.Currying.curryIso K L I).hom 0
     (Cocycle.ofHom f))
 
 private lemma chainTranspose_untranspose {R : Type u} [CommRing R]
     {K L I : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : K ⟶ HomComplexR R L I) : chainTranspose (chainUntranspose f) = f := by
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I) : chainTranspose (chainUntranspose f) = f := by
   apply Cochain.ofHom_injective
   apply (ConcreteCategory.bijective_of_isIso
     ((HomologicalComplex.eval _ _ 0).map (Stacks.HomComplex.Currying.curryIso K L I).hom)).injective
@@ -379,7 +379,7 @@ private lemma chainTranspose_untranspose {R : Type u} [CommRing R]
 
 private lemma chainUntranspose_apply {R : Type u} [CommRing R]
     {K L I : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : K ⟶ HomComplexR R L I) (r s t : ℤ) (hrs : r + s = t)
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I) (r s t : ℤ) (hrs : r + s = t)
     (x : K.X r) (y : L.X s) :
     ((chainUntranspose f).f t).hom
       ((HomologicalComplex.ιTensorObj K L r s t hrs).hom (x ⊗ₜ[R] y)) =
@@ -399,7 +399,7 @@ private lemma chainTranspose_injective {R : Type u} [CommRing R]
 into the Hom complex. -/
 private def chainHomEquiv {R : Type u} [CommRing R]
     (K L I : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (K ⊗ L ⟶ I) ≃ (K ⟶ HomComplexR R L I) where
+    (K ⊗ L ⟶ I) ≃ (K ⟶ Stacks.CochainComplex.HomComplexR R L I) where
   toFun := chainTranspose
   invFun := chainUntranspose
   left_inv h := chainTranspose_injective (chainTranspose_untranspose (chainTranspose h))
@@ -428,7 +428,7 @@ private lemma homComplexFunctor_map_id_apply {R : Type u} [CommRing R]
 
 /-- Chain maps into a Hom complex are equal when they agree on all components of all values. -/
 private lemma hom_ext_homComplex {R : Type u} [CommRing R]
-    {K L I : CochainComplex (ModuleCat.{u} R) ℤ} {φ ψ : K ⟶ HomComplexR R L I}
+    {K L I : CochainComplex (ModuleCat.{u} R) ℤ} {φ ψ : K ⟶ Stacks.CochainComplex.HomComplexR R L I}
     (h : ∀ (n : ℤ) (x : K.X n) (p q : ℤ) (hpq : p + n = q) (y : L.X p),
       (((φ.f n).hom x).v p q hpq).hom y = (((ψ.f n).hom x).v p q hpq).hom y) : φ = ψ := by
   ext n : 1
@@ -611,7 +611,7 @@ def tensorExtendScalarsIso
     tensorRight K ⋙ CochainComplex.extendScalarsLarge f ≅
       CochainComplex.extendScalarsLarge f ⋙ tensorRight ((CochainComplex.extendScalarsLarge f).obj
         K) := by
-  let a := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex (.up ℤ)
+  let a := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f) (.up ℤ))
   exact ((tensorHomComplexAdjunction K).comp a).leftAdjointUniq
     ((a.comp (tensorHomComplexAdjunction ((CochainComplex.extendScalarsLarge f).obj
       K))).ofNatIsoRight
@@ -626,12 +626,12 @@ private lemma tensorExtendScalarsIso_homEquiv
     (g : (CochainComplex.extendScalarsLarge f).obj P ⊗ (CochainComplex.extendScalarsLarge f).obj K ⟶
       J) :
     chainTranspose
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex (.up ℤ)).homEquiv
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f) (.up ℤ))).homEquiv
           (P ⊗ K) J ((tensorExtendScalarsIso f K).hom.app P ≫ g)) =
-      (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex (.up ℤ)).homEquiv
-        P (HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J) (chainTranspose g)) ≫
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f) (.up ℤ))).homEquiv
+        P (Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J) (chainTranspose g)) ≫
           homComplexScalarAdjunction f K J := by
-  let a := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex (.up ℤ)
+  let a := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f) (.up ℤ))
   let b := (tensorHomComplexAdjunction K).comp a
   let c := (a.comp (tensorHomComplexAdjunction ((CochainComplex.extendScalarsLarge f).obj
     K))).ofNatIsoRight
@@ -665,7 +665,7 @@ lemma tensorExtendScalarsIso_hom_app_f_one_tmul
   let J := (CochainComplex.extendScalarsLarge f).obj P ⊗ (CochainComplex.extendScalarsLarge f).obj K
   have h := tensorExtendScalarsIso_homEquiv f P K J (𝟙 J)
   erw [Category.comp_id] at h
-  have h' := congrArg (fun w : P ⟶ HomComplexR R K ((CochainComplex.restrictScalarsLarge f).obj J)
+  have h' := congrArg (fun w : P ⟶ Stacks.CochainComplex.HomComplexR R K ((CochainComplex.restrictScalarsLarge f).obj J)
     =>
     (((w.f r).hom x).v s n (by omega)).hom y) h
   rw [chainTranspose_apply] at h'

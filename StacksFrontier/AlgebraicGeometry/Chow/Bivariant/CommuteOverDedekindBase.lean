@@ -85,7 +85,7 @@ variable {C : ChowSituation.{u}} {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) (sZ : Z �
 
 /-- The projection `X ×_S (Y ×_Z T) ⟶ X ×_S T` forgetting the point of `Y`. -/
 def mixedCommuteSnd {T : Scheme.{u}} (t : T ⟶ Z) :
-    pullback sX (pullback.fst w t ≫ (w ≫ sZ)) ⟶ pullback sX (t ≫ sZ) :=
+    Limits.pullback sX (pullback.fst w t ≫ (w ≫ sZ)) ⟶ Limits.pullback sX (t ≫ sZ) :=
   pullback.lift (pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)))
     (pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ pullback.snd w t)
     (by
@@ -111,7 +111,7 @@ theorem mixedCommuteSnd_snd {T : Scheme.{u}} (t : T ⟶ Z) :
 /-- The canonical morphism `X ×_S (Y ×_Z T) ⟶ Y ×_Z (X ×_S T)` over a test scheme `t : T ⟶ Z`:
 it reads the same triple of points of `X`, `Y` and `T` in the other order. -/
 def mixedCommuteHom {T : Scheme.{u}} (t : T ⟶ Z) :
-    pullback sX (pullback.fst w t ≫ (w ≫ sZ)) ⟶ pullback w (pullback.snd sX (t ≫ sZ) ≫ t) :=
+    Limits.pullback sX (pullback.fst w t ≫ (w ≫ sZ)) ⟶ Limits.pullback w (pullback.snd sX (t ≫ sZ) ≫ t) :=
   pullback.lift (pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ pullback.fst w t)
     (mixedCommuteSnd sX sZ w t)
     (by
@@ -134,7 +134,7 @@ theorem mixedCommuteHom_snd {T : Scheme.{u}} (t : T ⟶ Z) :
 
 /-- The projection `Y ×_Z (X ×_S T) ⟶ Y ×_Z T` forgetting the point of `X`. -/
 def mixedCommuteInvSnd {T : Scheme.{u}} (t : T ⟶ Z) :
-    pullback w (pullback.snd sX (t ≫ sZ) ≫ t) ⟶ pullback w t :=
+    Limits.pullback w (pullback.snd sX (t ≫ sZ) ≫ t) ⟶ Limits.pullback w t :=
   pullback.lift (pullback.fst w (pullback.snd sX (t ≫ sZ) ≫ t))
     (pullback.snd w (pullback.snd sX (t ≫ sZ) ≫ t) ≫ pullback.snd sX (t ≫ sZ))
     (by simp only [Category.assoc, pullback.condition])
@@ -156,7 +156,7 @@ theorem mixedCommuteInvSnd_snd {T : Scheme.{u}} (t : T ⟶ Z) :
 /-- The canonical morphism `Y ×_Z (X ×_S T) ⟶ X ×_S (Y ×_Z T)` over a test scheme `t : T ⟶ Z`,
 inverse to `Stacks.Chow.mixedCommuteHom`. -/
 def mixedCommuteInv {T : Scheme.{u}} (t : T ⟶ Z) :
-    pullback w (pullback.snd sX (t ≫ sZ) ≫ t) ⟶ pullback sX (pullback.fst w t ≫ (w ≫ sZ)) :=
+    Limits.pullback w (pullback.snd sX (t ≫ sZ) ≫ t) ⟶ Limits.pullback sX (pullback.fst w t ≫ (w ≫ sZ)) :=
   pullback.lift
     (pullback.snd w (pullback.snd sX (t ≫ sZ) ≫ t) ≫ pullback.fst sX (t ≫ sZ))
     (mixedCommuteInvSnd sX sZ w t)
@@ -182,14 +182,14 @@ theorem mixedCommuteInv_snd {T : Scheme.{u}} (t : T ⟶ Z) :
 @[simp]
 theorem mixedCommuteHom_comp_mixedCommuteInv {T : Scheme.{u}} (t : T ⟶ Z) :
     mixedCommuteHom sX sZ w t ≫ mixedCommuteInv sX sZ w t =
-      𝟙 (pullback sX (pullback.fst w t ≫ (w ≫ sZ))) := by
+      𝟙 (Limits.pullback sX (pullback.fst w t ≫ (w ≫ sZ))) := by
   refine pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_) <;> simp
 
 /-- `mixedCommuteInv` is a right inverse of `mixedCommuteHom`. -/
 @[simp]
 theorem mixedCommuteInv_comp_mixedCommuteHom {T : Scheme.{u}} (t : T ⟶ Z) :
     mixedCommuteInv sX sZ w t ≫ mixedCommuteHom sX sZ w t =
-      𝟙 (pullback w (pullback.snd sX (t ≫ sZ) ≫ t)) := by
+      𝟙 (Limits.pullback w (pullback.snd sX (t ≫ sZ) ≫ t)) := by
   refine pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_) <;> simp
 
 /-- The comparison morphism `mixedCommuteHom` is an isomorphism, with inverse
@@ -343,7 +343,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : 
 flat pullback along the base change `X ×_S U ⟶ U`. This is the class of Stacks 0B78 for the
 structure morphism of `X`. -/
 def IsFlatPullbackOverBase : Prop :=
-  ∀ {U : Scheme.{u}} (u : U ⟶ C.S) [LocallyOfFiniteType u] (sU' : pullback sX u ⟶ C.S)
+  ∀ {U : Scheme.{u}} (u : U ⟶ C.S) [LocallyOfFiniteType u] (sU' : Limits.pullback sX u ⟶ C.S)
     [LocallyOfFiniteType sU'] [LocallyOfFiniteType (pullback.snd sX u)]
     [Flat (pullback.snd sX u)] (hsU' : pullback.snd sX u ≫ u = sU')
     (hr : AlgebraicGeometry.RelativeDimension (pullback.snd sX u) r) (k : ℤ)
@@ -415,7 +415,7 @@ theorem bivariantCommuteOverBase_of_isFlatPullbackOverBase
   have h02RG := flatPullbackChow_chowPushforwardOfIso C
     (pullback.fst w t ≫ (w ≫ sZ)) (pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ sX)
     (pullback.fst w t ≫ (w ≫ sZ)) (pullback.fst w (pullback.snd sX (t ≫ sZ) ≫ t) ≫ (w ≫ sZ))
-    (𝟙 (pullback w t)) (Category.id_comp _) (mixedCommuteHom sX sZ w t)
+    (𝟙 (Limits.pullback w t)) (Category.id_comp _) (mixedCommuteHom sX sZ w t)
     (mixedCommuteHom_comp_structureMorphism sX sZ w t)
     (pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ))) hdW
     (bivariantBaseChangeMap w t (pullback.snd sX (t ≫ sZ))) hbase'

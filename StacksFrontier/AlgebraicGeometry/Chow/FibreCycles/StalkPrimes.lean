@@ -112,7 +112,7 @@ Both sides are computed on an affine open `U` containing `ξ`, through the facto
 @[ega "IV 5.1.12" "S ∩ Spec(O_{X"]
 theorem preimage_fromSpecStalk_support_eq_zeroLocus (Z : X.IdealSheafData) (ξ : X) :
     X.fromSpecStalk ξ ⁻¹' (Z.support : Set X) =
-      PrimeSpectrum.zeroLocus (IdealSheafData.stalk Z ξ : Set (X.presheaf.stalk ξ)) := by
+      PrimeSpectrum.zeroLocus (AlgebraicGeometry.IdealSheafData.stalk Z ξ : Set (X.presheaf.stalk ξ)) := by
   obtain ⟨U, hξU⟩ := Stacks.Divisors.exists_affineOpens_mem ξ
   set g := (X.presheaf.germ (U : X.Opens) ξ hξU).hom with hg
   have haff : ⇑U.property.fromSpec ⁻¹' (Z.support : Set X) =
@@ -122,9 +122,9 @@ theorem preimage_fromSpecStalk_support_eq_zeroLocus (Z : X.IdealSheafData) (ξ :
       Set.preimage_inter_range, U.property.fromSpec_preimage_zeroLocus]
   have hstalk : PrimeSpectrum.comap g ⁻¹'
         PrimeSpectrum.zeroLocus (Z.ideal U : Set Γ(X, (U : X.Opens))) =
-      PrimeSpectrum.zeroLocus (IdealSheafData.stalk Z ξ : Set (X.presheaf.stalk ξ)) := by
+      PrimeSpectrum.zeroLocus (AlgebraicGeometry.IdealSheafData.stalk Z ξ : Set (X.presheaf.stalk ξ)) := by
     rw [PrimeSpectrum.preimage_comap_zeroLocus,
-      IdealSheafData.stalk_eq_map_germ Z ξ U hξU, hg, Ideal.map,
+      AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ Z ξ U hξU, hg, Ideal.map,
       PrimeSpectrum.zeroLocus_span]
   ext q
   rw [Set.mem_preimage, fromSpecStalk_eq_fromSpec_comap_germ hξU q, ← hstalk]
@@ -141,7 +141,7 @@ private theorem fromSpecStalk_specializes_iff {ξ : X}
 corresponding point of `X` lies in the support of `Z`. -/
 theorem le_iff_fromSpecStalk_mem_support (Z : X.IdealSheafData) (ξ : X)
     (q : PrimeSpectrum (X.presheaf.stalk ξ)) :
-    IdealSheafData.stalk Z ξ ≤ q.asIdeal ↔ X.fromSpecStalk ξ q ∈ (Z.support : Set X) :=
+    AlgebraicGeometry.IdealSheafData.stalk Z ξ ≤ q.asIdeal ↔ X.fromSpecStalk ξ q ∈ (Z.support : Set X) :=
   (Set.ext_iff.mp (preimage_fromSpecStalk_support_eq_zeroLocus Z ξ) q).symm
 
 /-! ### Minimal primes and maximal points of the support -/
@@ -161,7 +161,7 @@ topological embedding, and that under it the order on primes is the specializati
 theorem fromSpecStalk_mem_componentGenericPointsThrough_iff (Z : X.IdealSheafData) (ξ : X)
     (q : PrimeSpectrum (X.presheaf.stalk ξ)) :
     X.fromSpecStalk ξ q ∈ componentGenericPointsThrough Z ξ ↔
-      q.asIdeal ∈ (IdealSheafData.stalk Z ξ).minimalPrimes := by
+      q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk Z ξ).minimalPrimes := by
   have hgen : X.fromSpecStalk ξ q ⤳ ξ := X.range_fromSpecStalk.subset ⟨q, rfl⟩
   constructor
   · rintro ⟨hqZ, -, hmax⟩
@@ -186,7 +186,7 @@ stalk of `Z` at `ξ` onto the maximal points of the support of `Z` specializing 
 theorem bijOn_fromSpecStalk_minimalPrimes (Z : X.IdealSheafData) (ξ : X) :
     Set.BijOn ⇑(X.fromSpecStalk ξ)
       {q : PrimeSpectrum (X.presheaf.stalk ξ) |
-        q.asIdeal ∈ (IdealSheafData.stalk Z ξ).minimalPrimes}
+        q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk Z ξ).minimalPrimes}
       (componentGenericPointsThrough Z ξ) := by
   refine ⟨fun q hq => (fromSpecStalk_mem_componentGenericPointsThrough_iff Z ξ q).mpr hq,
     (X.fromSpecStalk ξ).isEmbedding.injective.injOn, fun η hη => ?_⟩
@@ -201,8 +201,8 @@ theorem componentGenericPointsThrough_nonempty (Z : X.IdealSheafData) (ξ : X)
     (hξ : ξ ∈ (Z.support : Set X)) :
     (componentGenericPointsThrough Z ξ).Nonempty ∧
       {q : PrimeSpectrum (X.presheaf.stalk ξ) |
-        q.asIdeal ∈ (IdealSheafData.stalk Z ξ).minimalPrimes}.Nonempty := by
-  have hmax : IdealSheafData.stalk Z ξ ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk ξ) := by
+        q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk Z ξ).minimalPrimes}.Nonempty := by
+  have hmax : AlgebraicGeometry.IdealSheafData.stalk Z ξ ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk ξ) := by
     refine (le_iff_fromSpecStalk_mem_support Z ξ
       (IsLocalRing.closedPoint (X.presheaf.stalk ξ))).mpr ?_
     rwa [Scheme.fromSpecStalk_closedPoint]
@@ -233,7 +233,7 @@ theorem maximal_isIrreducible_closure_of_mem_componentGenericPointsThrough
 /-- A prime of the local ring at `ξ` containing the stalk of `Z` at `ξ` comes from a point of the
 closed subscheme cut out by `Z`. -/
 theorem exists_subschemeι_eq_fromSpecStalk (Z : X.IdealSheafData) (ξ : X)
-    (q : PrimeSpectrum (X.presheaf.stalk ξ)) (hq : IdealSheafData.stalk Z ξ ≤ q.asIdeal) :
+    (q : PrimeSpectrum (X.presheaf.stalk ξ)) (hq : AlgebraicGeometry.IdealSheafData.stalk Z ξ ≤ q.asIdeal) :
     ∃ y : Z.subscheme, Z.subschemeι y = X.fromSpecStalk ξ q := by
   have h := (le_iff_fromSpecStalk_mem_support Z ξ q).mp hq
   rwa [← Z.range_subschemeι] at h
@@ -314,11 +314,11 @@ theorem isLocalization_stalk_of_specializes {ξ η : X} (h : η ⤳ ξ)
 stalk at `ξ`: both are read on one affine open, where the two germ maps differ by
 `TopCat.Presheaf.stalkSpecializes`. -/
 theorem idealStalk_eq_map_stalkSpecializes (Z : X.IdealSheafData) {ξ η : X} (h : η ⤳ ξ) :
-    IdealSheafData.stalk Z η =
-      (IdealSheafData.stalk Z ξ).map (X.presheaf.stalkSpecializes h).hom := by
+    AlgebraicGeometry.IdealSheafData.stalk Z η =
+      (AlgebraicGeometry.IdealSheafData.stalk Z ξ).map (X.presheaf.stalkSpecializes h).hom := by
   obtain ⟨U, hξU⟩ := Stacks.Divisors.exists_affineOpens_mem ξ
   have hηU : η ∈ (U : X.Opens) := h.mem_open (U : X.Opens).is_open' hξU
-  rw [IdealSheafData.stalk_eq_map_germ Z η U hηU, IdealSheafData.stalk_eq_map_germ Z ξ U hξU,
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ Z η U hηU, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ Z ξ U hξU,
     Ideal.map_map]
   congr 1
   rw [← CommRingCat.hom_comp, X.presheaf.germ_stalkSpecializes hξU h]
@@ -327,7 +327,7 @@ theorem idealStalk_eq_map_stalkSpecializes (Z : X.IdealSheafData) {ξ η : X} (h
 
 /-- The kernel of the map on stalks of `Z.subschemeι` at `y` is the stalk of `Z` there. -/
 private theorem ker_stalkMap_subschemeι_eq_idealStalk (Z : X.IdealSheafData) (y : Z.subscheme) :
-    RingHom.ker (Z.subschemeι.stalkMap y).hom = IdealSheafData.stalk Z (Z.subschemeι y) := by
+    RingHom.ker (Z.subschemeι.stalkMap y).hom = AlgebraicGeometry.IdealSheafData.stalk Z (Z.subschemeι y) := by
   rw [ker_stalkMap_eq_idealStalk_ker, Scheme.IdealSheafData.ker_subschemeι]
 
 /-- Localizing `A ⧸ I` at a prime `q` gives the quotient of the localization of `A` at `q` by the
@@ -376,7 +376,7 @@ theorem length_localizedModule_quotient_idealStalk_eq_length_stalk (Z : X.IdealS
     (hq : X.fromSpecStalk ξ q = Z.subschemeι y) :
     Module.length (Localization.AtPrime q.asIdeal)
         (LocalizedModule q.asIdeal.primeCompl
-          (X.presheaf.stalk ξ ⧸ IdealSheafData.stalk Z ξ)) =
+          (X.presheaf.stalk ξ ⧸ AlgebraicGeometry.IdealSheafData.stalk Z ξ)) =
       Module.length (Z.subscheme.presheaf.stalk y) (Z.subscheme.presheaf.stalk y) := by
   have h : Z.subschemeι y ⤳ ξ := X.range_fromSpecStalk.subset ⟨q, hq⟩
   let _ : Algebra (X.presheaf.stalk ξ) (X.presheaf.stalk (Z.subschemeι y)) :=
@@ -386,21 +386,21 @@ theorem length_localizedModule_quotient_idealStalk_eq_length_stalk (Z : X.IdealS
   -- the localization of `A` at `q` is the local ring at the corresponding point
   let E := IsLocalization.algEquiv q.asIdeal.primeCompl (Localization.AtPrime q.asIdeal)
     (X.presheaf.stalk (Z.subschemeι y))
-  have hmapE : (IdealSheafData.stalk Z ξ).map
+  have hmapE : (AlgebraicGeometry.IdealSheafData.stalk Z ξ).map
         (algebraMap (X.presheaf.stalk ξ) (X.presheaf.stalk (Z.subschemeι y))) =
       Ideal.map (E : Localization.AtPrime q.asIdeal →+* _)
-        ((IdealSheafData.stalk Z ξ).map
+        ((AlgebraicGeometry.IdealSheafData.stalk Z ξ).map
           (algebraMap (X.presheaf.stalk ξ) (Localization.AtPrime q.asIdeal))) := by
     rw [Ideal.map_map]
     congr 1
     exact (E.toAlgHom.comp_algebraMap).symm
   -- the ideal generated by the stalk at `ξ` is the stalk at the corresponding point
-  have hstalk : IdealSheafData.stalk Z (Z.subschemeι y) =
-      (IdealSheafData.stalk Z ξ).map
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk Z (Z.subschemeι y) =
+      (AlgebraicGeometry.IdealSheafData.stalk Z ξ).map
         (algebraMap (X.presheaf.stalk ξ) (X.presheaf.stalk (Z.subschemeι y))) :=
     idealStalk_eq_map_stalkSpecializes Z h
   -- the quotient by that stalk is the local ring of the subscheme
-  rw [length_localizedModule_quotient_eq (IdealSheafData.stalk Z ξ) q.asIdeal,
+  rw [length_localizedModule_quotient_eq (AlgebraicGeometry.IdealSheafData.stalk Z ξ) q.asIdeal,
     Module.length_eq_of_ringEquiv (Ideal.quotientEquiv _ _ E.toRingEquiv hmapE),
     ← hstalk, ← ker_stalkMap_subschemeι_eq_idealStalk Z y,
     Module.length_eq_of_ringEquiv (RingHom.quotientKerEquivOfSurjective
@@ -413,7 +413,7 @@ theorem length_localizedModule_quotient_idealStalk_eq_componentMultiplicity
     (y : genericPoints Z.subscheme) (hq : X.fromSpecStalk ξ q = Z.subschemeι y.val) :
     ((Module.length (Localization.AtPrime q.asIdeal)
           (LocalizedModule q.asIdeal.primeCompl
-            (X.presheaf.stalk ξ ⧸ IdealSheafData.stalk Z ξ))).toNat : ℤ) =
+            (X.presheaf.stalk ξ ⧸ AlgebraicGeometry.IdealSheafData.stalk Z ξ))).toNat : ℤ) =
       componentMultiplicity Z.subschemeι y := by
   rw [componentMultiplicity_eq_length_stalk,
     length_localizedModule_quotient_idealStalk_eq_length_stalk Z q y.val hq]
@@ -424,8 +424,8 @@ theorem length_localizedModule_quotient_idealStalk_eq_componentMultiplicity
 subscheme: the quotient of the local ring of `X` by that stalk is the local ring of the
 subscheme, which is a domain. -/
 private theorem isPrime_idealStalk_of_isIntegral (W : X.IdealSheafData)
-    [IsIntegral W.subscheme] (y : W.subscheme) :
-    (IdealSheafData.stalk W (W.subschemeι y)).IsPrime := by
+    [AlgebraicGeometry.IsIntegral W.subscheme] (y : W.subscheme) :
+    (AlgebraicGeometry.IdealSheafData.stalk W (W.subschemeι y)).IsPrime := by
   have hsurj : Function.Surjective (W.subschemeι.stalkMap y).hom :=
     SurjectiveOnStalks.stalkMap_surjective W.subschemeι y
   rw [← ker_stalkMap_subschemeι_eq_idealStalk W y, ← Ideal.Quotient.isDomain_iff_prime]
@@ -446,15 +446,15 @@ stalk is prime because `W_η` has integral subscheme
 (`AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure`). -/
 theorem idealStalk_vanishingIdeal_closure_fromSpecStalk (ξ : X)
     (q : PrimeSpectrum (X.presheaf.stalk ξ)) :
-    IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({X.fromSpecStalk ξ q} : Set X))) ξ = q.asIdeal := by
-  have hint := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure
+  have hint := AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure
     (X.fromSpecStalk ξ q)
   set W := Scheme.IdealSheafData.vanishingIdeal
     (Closeds.closure ({X.fromSpecStalk ξ q} : Set X)) with hW
   have hsupp : (W.support : Set X) = closure ({X.fromSpecStalk ξ q} : Set X) := by
     rw [hW, Scheme.IdealSheafData.coe_support_vanishingIdeal, Closeds.coe_closure]
-  have hzl : PrimeSpectrum.zeroLocus (IdealSheafData.stalk W ξ : Set (X.presheaf.stalk ξ)) =
+  have hzl : PrimeSpectrum.zeroLocus (AlgebraicGeometry.IdealSheafData.stalk W ξ : Set (X.presheaf.stalk ξ)) =
       PrimeSpectrum.zeroLocus (q.asIdeal : Set (X.presheaf.stalk ξ)) := by
     rw [← preimage_fromSpecStalk_support_eq_zeroLocus W ξ, hsupp]
     exact Set.Subset.antisymm
@@ -463,9 +463,9 @@ theorem idealStalk_vanishingIdeal_closure_fromSpecStalk (ξ : X)
   obtain ⟨y, hy⟩ : ∃ y : W.subscheme, W.subschemeι y = ξ := by
     rw [← Set.mem_range, W.range_subschemeι, hsupp]
     exact (X.range_fromSpecStalk.subset ⟨q, rfl⟩ : X.fromSpecStalk ξ q ⤳ ξ).mem_closure
-  have hprime : (IdealSheafData.stalk W ξ).IsPrime :=
+  have hprime : (AlgebraicGeometry.IdealSheafData.stalk W ξ).IsPrime :=
     hy ▸ isPrime_idealStalk_of_isIntegral W y
-  have hrad : (IdealSheafData.stalk W ξ).radical = q.asIdeal.radical := by
+  have hrad : (AlgebraicGeometry.IdealSheafData.stalk W ξ).radical = q.asIdeal.radical := by
     rw [← PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical,
       ← PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, hzl]
   rwa [hprime.radical, q.isPrime.radical] at hrad

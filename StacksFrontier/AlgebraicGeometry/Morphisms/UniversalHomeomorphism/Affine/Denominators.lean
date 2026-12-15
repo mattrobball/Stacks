@@ -31,9 +31,11 @@ membership in the range of its canonical map to the localization of `B`. A famil
 * [Stacks Project, Tag 0CN9](https://stacks.math.columbia.edu/tag/0CN9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 universe u
 
@@ -139,3 +141,4 @@ theorem exists_numerator_not_mem_of_localization
 end IsLocalization
 
 end
+end Stacks

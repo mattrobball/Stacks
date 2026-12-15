@@ -48,13 +48,15 @@ using that `L` commutes with the shift to identify `L (E⟦n⟧)` with `(L E)⟦
   representability*, Example 4.2][Neeman-Grothendieck]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [Preadditive C] [Preadditive D] [HasZeroObject C] [HasZeroObject D]
@@ -68,7 +70,7 @@ compactness of a weak generator.** Let `L ⊣ R` with `L` additive and compatibl
 let `E` be a compact weak generator of the target of `R`, and suppose `L E` is compact. Then `R`
 preserves direct sums indexed by any type of the universe in which compactness is tested. -/
 theorem preservesColimitsOfShape_discrete_of_isCompactObject_map (adj : L ⊣ R) (E : D)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hcompact : IsCompactObject.{w} E) (hmap : IsCompactObject.{w} (L.obj E)) (I : Type w) :
     PreservesColimitsOfShape (Discrete I) R := by
   classical
@@ -120,7 +122,7 @@ theorem preservesColimitsOfShape_discrete_of_isCompactObject_map (adj : L ⊣ R)
 compactness of a weak generator** — the previous statement for every index type at once, which is
 the shape Brown representability ([Stacks, Tag 0A8G]) asks for. -/
 theorem preservesCoproducts_of_isCompactObject_map (adj : L ⊣ R) (E : D)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hcompact : IsCompactObject.{w} E) (hmap : IsCompactObject.{w} (L.obj E)) :
     ∀ I : Type w, PreservesColimitsOfShape (Discrete I) R :=
   preservesColimitsOfShape_discrete_of_isCompactObject_map adj E hE hcompact hmap
@@ -128,3 +130,4 @@ theorem preservesCoproducts_of_isCompactObject_map (adj : L ⊣ R) (E : D)
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

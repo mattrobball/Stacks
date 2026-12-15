@@ -28,6 +28,7 @@ boundedness from the columns of `C`.
 * `CechEnvelope.isZero_homology_derivedBigModuleGlobalSections_of_neg`
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,7 +41,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.AlgebraicTopology
 
 universe v₂ v₃ u
 
@@ -54,7 +55,7 @@ variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.S.scheme]
   (L : ∀ i, SmoothLift S (U i).ι) (hI : (baseSectionsRing S).ideal = ⊥) {d : ι → ℕ}
   (t : ∀ i, Fin (d i) → (L i).ring)
   (ht : ∀ i, (MvPolynomial.aeval (R := baseSectionsRing S) (t i)).toRingHom.Etale)
-  (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+  (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
   [HasDerivedCategory.{v₂} (BigModuleSheaf S)]
   [HasDerivedCategory.{v₃} (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
 
@@ -126,3 +127,5 @@ theorem isZero_homology_derivedBigModuleGlobalSections_of_neg (j : ℤ) (hj : j 
     (Stacks.CechSite.FinalCover.isZero_cechIntFunctor_X _ _ _ _ j hj)
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

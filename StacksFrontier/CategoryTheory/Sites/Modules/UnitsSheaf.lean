@@ -39,7 +39,8 @@ has a right inverse, and its group law is multiplication.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -93,7 +94,7 @@ end AlgebraicGeometry.RingedSite
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -107,3 +108,5 @@ theorem unitsSheafι_hom_app_mul (X : RingedSite.{u, v, w}) (U : X.Cᵒᵖ)
   rfl
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

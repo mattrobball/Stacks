@@ -36,9 +36,11 @@ of the derived functor; this file compares two derived functors which both exist
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section
 
@@ -51,15 +53,15 @@ variable {C₁ C₂ D₁ D₂ H₁ H₂ : Type*} [Category* C₁] [Category* C�
 
 /-- The counit exhibiting `G' ⋙ LF₂` as a right Kan extension of `F₁ ⋙ E` along `L₁`. -/
 def rightKanExtensionConjugateCounit : L₁ ⋙ G' ⋙ LF₂ ⟶ F₁ ⋙ E :=
-  whiskerLeft L₁ (Iso.refl (G' ⋙ LF₂)).inv ≫ (associator _ _ _).inv ≫
-    whiskerRight iso.inv LF₂ ≫ (associator _ _ _).hom ≫ whiskerLeft G α₂ ≫ β.inv
+  Functor.whiskerLeft L₁ (Iso.refl (G' ⋙ LF₂)).inv ≫ (Functor.associator _ _ _).inv ≫
+    Functor.whiskerRight iso.inv LF₂ ≫ (Functor.associator _ _ _).hom ≫ Functor.whiskerLeft G α₂ ≫ β.inv
 
 include iso in
 omit [E.IsEquivalence] in
 /-- `G' ⋙ LF₂` is a right Kan extension of `F₁ ⋙ E` along `L₁`. -/
 theorem isRightKanExtension_rightKanExtensionConjugateCounit [LF₂.IsRightKanExtension α₂] :
     (G' ⋙ LF₂).IsRightKanExtension (rightKanExtensionConjugateCounit LF₂ α₂ E iso β) :=
-  (isRightKanExtension_iff_precomp_equivalence (rightKanExtensionConjugateCounit LF₂ α₂ E iso β)
+  (Functor.isRightKanExtension_iff_precomp_equivalence (rightKanExtensionConjugateCounit LF₂ α₂ E iso β)
     α₂ iso β (Iso.refl _) rfl).1 inferInstance
 
 /-- **Right Kan extensions are conjugate under equivalences.** If `LF₁`, `LF₂` are right Kan
@@ -67,10 +69,10 @@ extensions of `F₁`, `F₂` along `L₁`, `L₂`, and the equivalences `G`, `G'
 `G ⋙ L₂ ≅ L₁ ⋙ G'` and `F₁ ⋙ E ≅ G ⋙ F₂`, then `LF₁ ⋙ E ≅ G' ⋙ LF₂`. -/
 noncomputable def rightKanExtensionConjugateIso [LF₁.IsRightKanExtension α₁]
     [LF₂.IsRightKanExtension α₂] : LF₁ ⋙ E ≅ G' ⋙ LF₂ :=
-  haveI : (LF₁ ⋙ E).IsRightKanExtension ((associator _ _ _).inv ≫ whiskerRight α₁ E) :=
-    (isRightKanExtension_postcompose₂_iff LF₁ α₁ E).2 inferInstance
+  haveI : (LF₁ ⋙ E).IsRightKanExtension ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight α₁ E) :=
+    (Functor.isRightKanExtension_postcompose₂_iff LF₁ α₁ E).2 inferInstance
   haveI := isRightKanExtension_rightKanExtensionConjugateCounit LF₂ α₂ E iso β
-  rightKanExtensionUnique (LF₁ ⋙ E) ((associator _ _ _).inv ≫ whiskerRight α₁ E)
+  Functor.rightKanExtensionUnique (LF₁ ⋙ E) ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight α₁ E)
     (G' ⋙ LF₂) (rightKanExtensionConjugateCounit LF₂ α₂ E iso β)
 
 end
@@ -91,9 +93,9 @@ noncomputable def totalLeftDerivedConjugateIso (L₁ : C₁ ⥤ D₁) (L₂ : C�
     [L₂.IsLocalization W₂] (F₁ : C₁ ⥤ H₁) (F₂ : C₂ ⥤ H₂) [F₁.HasLeftDerivedFunctor W₁]
     [F₂.HasLeftDerivedFunctor W₂] (iso : G ⋙ L₂ ≅ L₁ ⋙ G') (β : F₁ ⋙ E ≅ G ⋙ F₂) :
     F₁.totalLeftDerived L₁ W₁ ⋙ E ≅ G' ⋙ F₂.totalLeftDerived L₂ W₂ :=
-  haveI := IsLeftDerivedFunctor.isRightKanExtension (F₁.totalLeftDerived L₁ W₁)
+  haveI := Functor.IsLeftDerivedFunctor.isRightKanExtension (F₁.totalLeftDerived L₁ W₁)
     (F₁.totalLeftDerivedCounit L₁ W₁) W₁
-  haveI := IsLeftDerivedFunctor.isRightKanExtension (F₂.totalLeftDerived L₂ W₂)
+  haveI := Functor.IsLeftDerivedFunctor.isRightKanExtension (F₂.totalLeftDerived L₂ W₂)
     (F₂.totalLeftDerivedCounit L₂ W₂) W₂
   rightKanExtensionConjugateIso _ (F₁.totalLeftDerivedCounit L₁ W₁) _
     (F₂.totalLeftDerivedCounit L₂ W₂) E iso β
@@ -101,3 +103,4 @@ noncomputable def totalLeftDerivedConjugateIso (L₁ : C₁ ⥤ D₁) (L₂ : C�
 end
 
 end CategoryTheory.Functor
+end Stacks

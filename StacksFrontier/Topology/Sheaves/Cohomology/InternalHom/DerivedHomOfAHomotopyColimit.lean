@@ -185,7 +185,7 @@ of `D(O_X)` and an object `E` of `D(O_X)`. -/
 abbrev derivedSheafHomSystem (F : ℕ ⥤ DerivedCategory (StructureSheafModules Rc))
     (E : DerivedCategory (StructureSheafModules Rc)) :
     ℕᵒᵖ ⥤ DerivedCategory (StructureSheafModules Rc) :=
-  RingedSite.derivedSheafHomSystem (ringedSite Rc) F E
+  AlgebraicGeometry.RingedSite.derivedSheafHomSystem (ringedSite Rc) F E
 
 /-- **Derived internal Hom out of a derived colimit is the derived limit of the derived internal
 Homs out of the terms**: if `K = hocolim Kₙ` then
@@ -202,10 +202,10 @@ morphism of that triangle into the difference morphism of the system `n ↦ RShe
 theorem isDerivedLimit_derivedSheafHom_of_isHomotopyColimit
     (F : ℕ ⥤ DerivedCategory (StructureSheafModules Rc))
     (E : DerivedCategory (StructureSheafModules Rc))
-    {K : DerivedCategory (StructureSheafModules Rc)} (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (derivedSheafHomSystem Rc F E)
+    {K : DerivedCategory (StructureSheafModules Rc)} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (derivedSheafHomSystem Rc F E)
       (((derivedSheafHom Rc).flip.obj E).obj (op K)) :=
-  RingedSite.isDerivedLimit_derivedSheafHom_of_isHomotopyColimit' (ringedSite Rc) F E hK
+  AlgebraicGeometry.RingedSite.isDerivedLimit_derivedSheafHom_of_isHomotopyColimit' (ringedSite Rc) F E hK
 
 variable
   [(Tensor.sheafTensor.{u, u, u, u, u} Rc).Additive]
@@ -219,7 +219,7 @@ the derived tensor product with `E`. -/
 abbrev tensorDerivedDualSystem (F : ℕ ⥤ DerivedCategory (StructureSheafModules Rc))
     (E : DerivedCategory (StructureSheafModules Rc)) :
     ℕᵒᵖ ⥤ DerivedCategory (StructureSheafModules Rc) :=
-  RingedSite.tensorDerivedDualSystem (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.tensorDerivedDualSystem (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) F E
 
 /-- **The derived internal hom out of a homotopy colimit, as a derived limit of tensor duals.**
@@ -239,10 +239,10 @@ theorem isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit
     (F : ℕ ⥤ DerivedCategory (StructureSheafModules Rc))
     (E : DerivedCategory (StructureSheafModules Rc))
     (hdual : ∀ n : ℕ, IsIso (derivedTensorDualToSheafHom Rc (F.obj n) E))
-    {K : DerivedCategory (StructureSheafModules Rc)} (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (tensorDerivedDualSystem Rc F E)
+    {K : DerivedCategory (StructureSheafModules Rc)} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem Rc F E)
       (((derivedSheafHom Rc).flip.obj E).obj (op K)) :=
-  RingedSite.isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit' (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit' (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) F E hdual hK
 
 /-- **Stacks 0DJI.** Let `(X, O_X)` be a ringed space, let `(Kₙ)` be a system of **perfect**
@@ -259,8 +259,8 @@ theorem isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit_of_isPerfect
     (F : ℕ ⥤ DerivedCategory (StructureSheafModules Rc))
     (E : DerivedCategory (StructureSheafModules Rc))
     (hperf : ∀ n : ℕ, (ringedSite Rc).IsPerfect (F.obj n))
-    {K : DerivedCategory (StructureSheafModules Rc)} (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (tensorDerivedDualSystem Rc F E)
+    {K : DerivedCategory (StructureSheafModules Rc)} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem Rc F E)
       (((derivedSheafHom Rc).flip.obj E).obj (op K)) :=
   isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit Rc F E
     (fun n ↦ isIso_derivedTensorDualToSheafHom_of_isPerfect Rc (F.obj n) E (hperf n)) hK

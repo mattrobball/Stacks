@@ -106,7 +106,7 @@ proof the surrounding context fixes the elaboration order and it goes through.
 
 open CategoryTheory MonoidalCategory Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistScalarSheafMap twistSheafScalarMap)
 open Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection (pullbackTwistIso)
@@ -369,14 +369,14 @@ public theorem exists_forall_mem_degreeOneSections_reesGrading {A : Type u} [Com
         (surjective_reesPresentation I x hx hspan))) :=
     isClosedImmersion_blowUpSpecToProjSpace I x hx hspan
   have : IsLocallyNoetherian (blowUpSpec I) :=
-    isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
-  have : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+  have : Root.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit (blowUpSpec I)
   obtain ⟨B, hB⟩ :=
     Stacks.ProjectiveSpace.Cohomology.exists_forall_mem_degreeOneSections_of_isCoherent A m
       ((Scheme.Modules.pushforward (blowUpSpecToProjSpace I x hx hspan)).obj
         (SheafOfModules.unit (blowUpSpec I).ringCatSheaf))
-      (isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+      (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
         (SheafOfModules.unit (blowUpSpec I).ringCatSheaf))
   refine ⟨B, fun d hd u => ?_⟩
   obtain ⟨s, rfl⟩ := twistedSectionsUnitMap_surjective (polyGrading A m) (reesGrading I)

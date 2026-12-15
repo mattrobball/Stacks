@@ -153,17 +153,19 @@ modules of the standing datum with theirs.
 * [Stacks Project, Tag 03XR](https://stacks.math.columbia.edu/tag/03XR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Binary products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -406,20 +408,20 @@ theorem coherentIsom_point_comp_eq {U : BigFppfOver B S hS}
     (i : letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
       letI : (coherentSiteProjection D.categoryData).IsFibered :=
         D.isFiberedInGroupoids_siteProjection.isFibered
-      ((coherentSiteProjection D.categoryData).isomPresheaf x y).obj (op a)) :
+      ((CategoryTheory.Functor.isomPresheaf (coherentSiteProjection D.categoryData) x y)).obj (op a)) :
     (schemeSpaceFunctor B S hS).map a.hom ≫ coherentFiberPoint D x =
       (schemeSpaceFunctor B S hS).map a.hom ≫ coherentFiberPoint D y := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   let : (coherentSiteProjection D.categoryData).IsFibered :=
     D.isFiberedInGroupoids_siteProjection.isFibered
   have key := fun z : (coherentSiteProjection D.categoryData).Fiber U =>
-    coherentFiberPoint_naturality D ((coherentSiteProjection D.categoryData).pullbackFiber z a.hom)
+    coherentFiberPoint_naturality D ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) z a.hom))
       z a.hom (Functor.IsPreFibered.pullbackMap z.property a.hom) inferInstance
-  have hm : (coherentSiteProjection D.categoryData).pullbackFiber x a.hom ⟶
-      (coherentSiteProjection D.categoryData).pullbackFiber y a.hom := i.val
+  have hm : (CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom) ⟶
+      (CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) y a.hom) := i.val
   have hi := coherentFiberPoint_naturality D
-    ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom)
-    ((coherentSiteProjection D.categoryData).pullbackFiber y a.hom) (𝟙 a.left)
+    ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom))
+    ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) y a.hom)) (𝟙 a.left)
     (Functor.Fiber.fiberInclusion.map hm) hm.property
   rw [CategoryTheory.Functor.map_id, Category.id_comp] at hi
   rw [key x, key y]
@@ -437,7 +439,7 @@ theorem existsUnique_factor_coherentEqualizer {U : BigFppfOver B S hS}
     (i : letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
       letI : (coherentSiteProjection D.categoryData).IsFibered :=
         D.isFiberedInGroupoids_siteProjection.isFibered
-      ((coherentSiteProjection D.categoryData).isomPresheaf x y).obj (op a)) :
+      ((CategoryTheory.Functor.isomPresheaf (coherentSiteProjection D.categoryData) x y)).obj (op a)) :
     ∃! b : a.left ⟶ coherentEqualizer D x.val y.val x.property y.property,
       b ≫ coherentEqualizerMap D x.val y.val x.property y.property = a.hom := by
   have : Mono (coherentEqualizerMap D x.val y.val x.property y.property) :=
@@ -537,3 +539,4 @@ end EqualizerHomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,8 +47,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} (g : U ⟶ W)
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} (g : U ⟶ W)
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
 
 /-- **A complex functor computing `Rg_!` lands in the complexes with torsion cohomology in degrees
 `≥ 0`**: `Hⁿ(C K) = Rⁿ g_! K` vanishes for `n < 0` and is killed by the power of `ℓ` killing
@@ -69,7 +69,7 @@ def LAdicSheaf.lerayComplexLift
       Functor.map_zero]
 
 variable {k : Type u} [Field k] [Fintype k] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
-  [QuasiCompact fW] (jW : CompactificationOf (Over.mk fW))
+  [QuasiCompact fW] (jW : AlgebraicGeometry.CompactificationOf (Over.mk fW))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
   [CharP k p] (hcard : Fintype.card k = p ^ q)
 
@@ -81,7 +81,7 @@ the geometric Frobenius. -/
 theorem LAdicSheaf.exists_lowerShriekHomology_compactSupportSheafCohomology_iso
     (hdim : topologicalKrullDim W.obj ≤ 0)
     (hL : LAdicSheaf.LerayFrobeniusComparison B ℓ g jg fW jW kbar p q hcard) :
-    ∃ jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)), ∀ r : ℕ,
+    ∃ jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)), ∀ r : ℕ,
       ∃ Ψ : (IsLPowerTorsion ℓ U.obj).ι ⋙ lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg r ⋙
           compactSupportSheafCohomology ℤ_[ℓ] fW jW kbar 0 ≅
         (IsLPowerTorsion ℓ U.obj).ι ⋙

@@ -69,14 +69,14 @@ namespace Stacks.ChaoticSite.SimplexValued
 /-- **`Δ` is connected.** The object `⦋0⦌` is terminal in `Δ` — a monotone map to a one-point
 linear order is unique — so every object is joined to `⦋0⦌` by a single morphism, and any two
 objects by a zigzag of length two through it. -/
-theorem isConnected_simplexCategory : IsConnected SimplexCategory :=
+theorem isConnected_simplexCategory : CategoryTheory.IsConnected SimplexCategory :=
   have : Nonempty SimplexCategory := ⟨⦋0⦌⟩
   zigzag_isConnected fun m n =>
     Relation.ReflTransGen.head (Or.inl ⟨SimplexCategory.const m ⦋0⦌ 0⟩)
       (Relation.ReflTransGen.single (Or.inr ⟨SimplexCategory.const n ⦋0⦌ 0⟩))
 
 /-- **`Δᵒᵖ` is connected**, the opposite of a connected category being connected. -/
-theorem isConnected_simplexCategoryOp : IsConnected SimplexCategoryᵒᵖ :=
+theorem isConnected_simplexCategoryOp : CategoryTheory.IsConnected SimplexCategoryᵒᵖ :=
   have := isConnected_simplexCategory
   isConnected_op
 

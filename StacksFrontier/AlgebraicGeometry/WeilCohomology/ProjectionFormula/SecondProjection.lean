@@ -87,7 +87,7 @@ open AlgebraicGeometry
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGraded
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.DifferentialGraded
 
 open scoped DirectSum TensorProduct
 
@@ -97,7 +97,7 @@ namespace ExternallyGradedAlgebra
 
 /-- Heterogeneously equal left factors of equal degrees have heterogeneously equal products with
 a common right factor. -/
-theorem mul_congr_left_heq {R : Type v} [CommRing R] {A : ExternallyGradedAlgebra.{v, w} R}
+theorem _root_.Stacks.ExternallyGradedAlgebra.mul_congr_left_heq {R : Type v} [CommRing R] {A : Stacks.ExternallyGradedAlgebra.{v, w} R}
     {i i' j : ℤ} (h : i = i') {x : A.piece i} {y : A.piece i'} (hxy : x ≍ y) (z : A.piece j) :
     A.mul i j x z ≍ A.mul i' j y z := by
   subst h
@@ -108,15 +108,15 @@ end ExternallyGradedAlgebra
 namespace ExternallyGraded
 
 /-- Two transports of heterogeneously equal elements into the same graded piece agree. -/
-theorem degreeCast_eq_degreeCast {R : Type v} [CommRing R] {P : ℤ → Type w}
+theorem _root_.Stacks.ExternallyGraded.degreeCast_eq_degreeCast {R : Type v} [CommRing R] {P : ℤ → Type w}
     [∀ n, AddCommGroup (P n)] [∀ n, Module R (P n)] {i i' j : ℤ} (h : i = j) (h' : i' = j)
     {x : P i} {y : P i'} (hxy : x ≍ y) :
-    degreeCast (R := R) (X := P) h x = degreeCast (R := R) (X := P) h' y :=
-  eq_of_heq ((degreeCast_heq (R := R) (X := P) h x).trans
-    (hxy.trans (degreeCast_heq (R := R) (X := P) h' y).symm))
+    Stacks.ExternallyGraded.degreeCast (R := R) (X := P) h x = Stacks.ExternallyGraded.degreeCast (R := R) (X := P) h' y :=
+  eq_of_heq ((Stacks.ExternallyGraded.degreeCast_heq (R := R) (X := P) h x).trans
+    (hxy.trans (Stacks.ExternallyGraded.degreeCast_heq (R := R) (X := P) h' y).symm))
 
 /-- The zero elements of two graded pieces of equal degree agree heterogeneously. -/
-theorem zero_heq_zero {P : ℤ → Type w} [∀ n, Zero (P n)] {i j : ℤ} (h : i = j) :
+theorem _root_.Stacks.ExternallyGraded.zero_heq_zero {P : ℤ → Type w} [∀ n, Zero (P n)] {i j : ℤ} (h : i = j) :
     (0 : P i) ≍ (0 : P j) := by
   subst h
   rfl
@@ -126,7 +126,7 @@ end ExternallyGraded
 namespace DifferentialGraded
 
 /-- The Koszul sign of an even degree is `1`. -/
-theorem gradedSign_two_mul {R : Type u} [Ring R] (n : ℤ) : gradedSign R (2 * n) = 1 := by
+theorem _root_.Stacks.DifferentialGraded.gradedSign_two_mul {R : Type u} [Ring R] (n : ℤ) : gradedSign R (2 * n) = 1 := by
   rw [two_mul, gradedSign_add, gradedSign, ← pow_add, ← two_mul, pow_mul]
   simp
 

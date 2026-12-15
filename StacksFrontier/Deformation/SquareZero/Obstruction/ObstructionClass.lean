@@ -520,7 +520,7 @@ public def obstructionClass
       v₁, v₂, v₃, v₄, w₁, w₂}) :
     let K := ((ModuleCat.uliftFunctor.{v₄} D.S₁.B).mapHomologicalComplex
       (ComplexShape.down ℕ)).obj (Algebra.naiveCotangentComplex D.S₁.A D.S₁.B)
-    {o : DerivedCategory.Ext
+    {o : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj
           (HomologicalComplex.double (K.d 1 0)
             (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl)))

@@ -135,7 +135,7 @@ keep it affordable, in the order in which they matter:
 
 open CategoryTheory Polynomial DirectSum
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading integerGrading
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading integerGrading
   homogeneousSubmodule associatedModuleSheaf ModuleFiber)
 open Stacks.GradedModule
 open Stacks.GradedLocalization

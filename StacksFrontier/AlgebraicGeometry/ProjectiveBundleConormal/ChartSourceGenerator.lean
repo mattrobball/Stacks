@@ -253,7 +253,7 @@ theorem restrictKernelIsoTilde_inv_unit_toOpen
           (tilde (specModule (kernel Q.q) hU))).val.app (op ⊤)
         (tilde.toOpen (specModule (kernel Q.q) hU) ⊤
           ((specModuleChartKerIso Q U e hU).inv k)) :=
-    (Scheme.Modules.unit_app_val_app_naturality hU.isoSpec.hom
+    (AlgebraicGeometry.Scheme.Modules.unit_app_val_app_naturality hU.isoSpec.hom
         ((tilde.functor Γ(X, U)).map (specModuleChartKerIso Q U e hU).inv) ⊤
         (tilde.toOpen (chartKerModule Q U e) ⊤ k)).trans
       (congrArg (fun w =>

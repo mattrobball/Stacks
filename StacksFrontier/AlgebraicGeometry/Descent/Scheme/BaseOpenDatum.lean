@@ -76,6 +76,7 @@ open is given rather than descended.
 * [Stacks Project, Tag 0BTM](https://stacks.math.columbia.edu/tag/0BTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -83,12 +84,13 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 attribute [local implicit_reducible] restrictOpen
 
@@ -107,7 +109,7 @@ components are the inclusion into `V` followed by the structure morphism and the
 morphism of `V` over `S` restricted to `T`. -/
 def basePart : (D.baseOpens T).toScheme ⟶ pullback f T.ι :=
   pullback.lift ((D.baseOpens T).ι ≫ D.over.hom) ((D.over.hom ≫ f) ∣_ T) (by
-    rw [morphismRestrict_ι, Category.assoc])
+    rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc])
 
 /-- The first component of `basePart` is the inclusion into `V` followed by the structure
 morphism. -/
@@ -130,7 +132,7 @@ lemma isPullback_basePart :
     IsPullback (D.baseOpens T).ι (D.basePart T) D.over.hom (pullback.fst f T.ι) := by
   refine IsPullback.of_bot ?_ (D.basePart_comp_fst T).symm (IsPullback.of_hasPullback f T.ι)
   rw [D.basePart_comp_snd T]
-  exact (isPullback_morphismRestrict (D.over.hom ≫ f) T).flip
+  exact (AlgebraicGeometry.isPullback_morphismRestrict (D.over.hom ≫ f) T).flip
 
 /-! ### The pullback of the datum to the part of `X` over an open of the base -/
 
@@ -175,7 +177,7 @@ lemma baseDatumIso_inv_comp_ι :
 
 /-- The inverse of `baseDatumIso` followed by `basePart` is the structure morphism of the
 pulled-back datum, also after any further morphism. -/
-private theorem baseDatumIso_inv_comp_basePart_comp {Z : Scheme.{u}} (g : pullback f T.ι ⟶ Z) :
+private theorem baseDatumIso_inv_comp_basePart_comp {Z : AlgebraicGeometry.Scheme.{u}} (g : pullback f T.ι ⟶ Z) :
     (D.baseDatumIso T).inv ≫ D.basePart T ≫ g = (D.baseDatum T).over.hom ≫ g := by
   rw [← D.baseDatumIso_hom_comp_over_hom T, Category.assoc, Iso.inv_hom_id_assoc]
 
@@ -213,7 +215,7 @@ def baseSourcePart :
     (by
       have h := pullback.condition (f := (D.restrictBaseOpens T).over.hom ≫ f) (g := f)
       rw [D.restrictBaseOpens_over_hom T, Category.assoc] at h
-      rw [Category.assoc, morphismRestrict_ι]
+      rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
       exact h.symm)
 
 /-- The first component of `baseSourcePart` is the projection of `V_T ×_S X` to `X`. -/
@@ -399,8 +401,8 @@ lemma baseDatumIso_inv_comp_basePart :
 
 /-- The scheme of the pulled-back datum is étale over `X ×_S T` when the scheme of the datum is
 étale over `X`, being a base change of it. -/
-instance etale_baseDatum_over_hom [Etale D.over.hom] : Etale (D.baseDatum T).over.hom := by
-  have h1 : Etale (D.basePart T) :=
+instance etale_baseDatum_over_hom [AlgebraicGeometry.Etale D.over.hom] : AlgebraicGeometry.Etale (D.baseDatum T).over.hom := by
+  have h1 : AlgebraicGeometry.Etale (D.basePart T) :=
     MorphismProperty.of_isPullback (D.isPullback_basePart T) inferInstance
   have h2 : (D.baseDatum T).over.hom = (D.baseDatumIso T).inv ≫ D.basePart T := by
     rw [← D.baseDatumIso_hom_comp_over_hom T, Iso.inv_hom_id_assoc]
@@ -414,7 +416,7 @@ lemma baseOpens_mono {T' : S.Opens} (hle : T' ≤ T) : D.baseOpens T' ≤ D.base
 
 /-- The invariance of a morphism out of the part of `V` over `T` is the same condition for the
 restriction of the datum over `T` and for the pulled-back datum. -/
-lemma proj_invariant_baseDatum_iff {Y : Scheme.{u}} (q : (D.baseDatum T).over.left ⟶ Y) :
+lemma proj_invariant_baseDatum_iff {Y : AlgebraicGeometry.Scheme.{u}} (q : (D.baseDatum T).over.left ⟶ Y) :
     ((D.baseDatum T).transitionPullbackIso.hom ≫
           pullback.snd (pullback.snd f T.ι)
             ((D.baseDatum T).over.hom ≫ pullback.snd f T.ι) ≫ q =
@@ -487,7 +489,7 @@ def toDescended (C : D.BaseChart T) : (D.baseDatum T).Descended where
   isPullback := by
     have hw : ((D.over.hom ≫ f) ∣_ T) = C.proj ≫ C.base.hom := by
       refine (cancel_mono T.ι).mp ?_
-      rw [morphismRestrict_ι, Category.assoc, ← C.isPullback.w, Category.assoc]
+      rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc, ← C.isPullback.w, Category.assoc]
     have s : IsPullback (D.basePart T) C.proj (pullback.snd f T.ι) C.base.hom := by
       refine IsPullback.of_right ?_ ?_ (IsPullback.of_hasPullback f T.ι)
       · rw [D.basePart_comp_fst T]; exact C.isPullback
@@ -513,7 +515,7 @@ lemma proj_comp_toBase : C.proj ≫ C.toBase = (D.baseOpens T).ι ≫ D.over.hom
 
 /-- A chart over `T` lies entirely over `T`. -/
 lemma toBase_preimage_self : C.toBase ⁻¹ᵁ T = ⊤ := by
-  rw [toBase, Scheme.Hom.comp_preimage, Scheme.Opens.ι_preimage_self, Scheme.Hom.preimage_top]
+  rw [toBase, AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Opens.ι_preimage_self, AlgebraicGeometry.Scheme.Hom.preimage_top]
 
 variable {T' : S.Opens} (hle : T' ≤ T)
 
@@ -521,22 +523,22 @@ variable {T' : S.Opens} (hle : T' ≤ T)
 over that open. -/
 lemma proj_preimage_toBase_preimage :
     C.proj ⁻¹ᵁ (C.toBase ⁻¹ᵁ T') = (D.baseOpens T).ι ⁻¹ᵁ D.baseOpens T' := by
-  rw [← Scheme.Hom.comp_preimage, C.proj_comp_toBase, Scheme.Hom.comp_preimage]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, C.proj_comp_toBase, AlgebraicGeometry.Scheme.Hom.comp_preimage]
 
 /-- The part of `V` over the smaller open, identified with the part of `V_T` lying in the part
 of the chart over that open. -/
 def restrictIso :
     (D.baseOpens T').toScheme ≅ (C.proj ⁻¹ᵁ (C.toBase ⁻¹ᵁ T')).toScheme :=
-  IsOpenImmersion.isoOfRangeEq (D.over.left.homOfLE (D.baseOpens_mono T hle))
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (D.over.left.homOfLE (D.baseOpens_mono T hle))
     (C.proj ⁻¹ᵁ (C.toBase ⁻¹ᵁ T')).ι
-    (by simp only [← Scheme.Hom.coe_opensRange, Scheme.Opens.opensRange_ι,
-      Scheme.opensRange_homOfLE, C.proj_preimage_toBase_preimage])
+    (by simp only [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
+      AlgebraicGeometry.Scheme.opensRange_homOfLE, C.proj_preimage_toBase_preimage])
 
 /-- That identification is the inclusion of the part of `V` over the smaller open. -/
 lemma restrictIso_hom_comp_ι :
     (C.restrictIso hle).hom ≫ (C.proj ⁻¹ᵁ (C.toBase ⁻¹ᵁ T')).ι =
       D.over.left.homOfLE (D.baseOpens_mono T hle) :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The projection of the chart over a smaller open of the base. -/
 @[implicit_reducible]
@@ -550,7 +552,7 @@ followed by the projection. -/
 lemma restrictProj_comp_ι :
     C.restrictProj hle ≫ (C.toBase ⁻¹ᵁ T').ι =
       D.over.left.homOfLE (D.baseOpens_mono T hle) ≫ C.proj := by
-  rw [restrictProj, Category.assoc, morphismRestrict_ι, ← Category.assoc,
+  rw [restrictProj, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc,
     C.restrictIso_hom_comp_ι hle]
 
 /-- **The chart over a smaller open of the base**, cut out of the given one. -/
@@ -561,16 +563,16 @@ def restrict : D.BaseChart T' where
   isPullback := by
     have s : IsPullback (C.restrictProj hle) (D.over.left.homOfLE (D.baseOpens_mono T hle))
         (C.toBase ⁻¹ᵁ T').ι C.proj :=
-      (isPullback_morphismRestrict C.proj (C.toBase ⁻¹ᵁ T')).of_iso'
+      (AlgebraicGeometry.isPullback_morphismRestrict C.proj (C.toBase ⁻¹ᵁ T')).of_iso'
         (C.restrictIso hle) (Iso.refl _) (Iso.refl _) (Iso.refl _)
         (by rw [Iso.refl_hom, Category.comp_id]; rfl)
         (by rw [Iso.refl_hom, Category.comp_id]; exact C.restrictIso_hom_comp_ι hle)
         (by simp only [Iso.refl_hom, Category.id_comp, Category.comp_id])
         (by simp only [Iso.refl_hom, Category.id_comp, Category.comp_id])
     have h := s.paste_vert C.isPullback.flip
-    rw [← Category.assoc, Scheme.homOfLE_ι] at h
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι] at h
     have heq : (C.toBase ∣_ T') ≫ T'.ι = (C.toBase ⁻¹ᵁ T').ι ≫ C.toBase :=
-      morphismRestrict_ι C.toBase T'
+      AlgebraicGeometry.morphismRestrict_ι C.toBase T'
     exact heq ▸ h.flip
   proj_invariant := by
     refine (cancel_mono (C.toBase ⁻¹ᵁ T').ι).mp ?_
@@ -590,8 +592,8 @@ lemma restrict_base_hom : (C.restrict hle).base.hom = C.toBase ∣_ T' := rfl
 lemma restrict_proj : (C.restrict hle).proj = C.restrictProj hle := rfl
 
 /-- The chart over a smaller open of the base is again étale over that open. -/
-instance etale_restrict_base_hom [Etale C.base.hom] : Etale (C.restrict hle).base.hom :=
-  MorphismProperty.of_isPullback (isPullback_morphismRestrict C.toBase T').flip inferInstance
+instance etale_restrict_base_hom [AlgebraicGeometry.Etale C.base.hom] : AlgebraicGeometry.Etale (C.restrict hle).base.hom :=
+  MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict C.toBase T').flip inferInstance
 
 end BaseChart
 
@@ -602,3 +604,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

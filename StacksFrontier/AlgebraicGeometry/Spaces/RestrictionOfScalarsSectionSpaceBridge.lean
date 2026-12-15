@@ -80,18 +80,20 @@ of `W₀` (`AlgebraicGeometry.Space.fibreLiftEquiv`).
 * [Stacks Project, Tag 05YA](https://stacks.math.columbia.edu/tag/05YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks in presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_RestrictionOfScalarsSectionSpaceBridge
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -99,12 +101,12 @@ local instance (priority := high) hasPullback_presheaf_RestrictionOfScalarsSecti
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_RestrictionOfScalarsSectionSpaceBridge
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 section Bridge
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
   (Z₀ : BigFppfOver B U.left.obj U.left.property)
   (W₀ : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u) (w₀ : W₀ ⟶ yoneda.obj Z₀)
 
@@ -122,15 +124,15 @@ def relocalizedBaseHom : relocalizedBase B S hS U Z₀ ⟶ U := Over.homMk Z₀.
 /-- The morphism `Λ W₀ ⟶ h_{Z_U}` obtained from `w₀ : W₀ ⟶ h_{Z₀}` by relocalizing and using
 that relocalization carries representables to representables. -/
 noncomputable def relocalizedTotalHom :
-    (OverShriek.relocalizePresheafFunctor U.hom).obj W₀ ⟶
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀ ⟶
       yoneda.obj (relocalizedBase B S hS U Z₀) :=
-  (OverShriek.relocalizePresheafFunctor U.hom).map w₀ ≫
-    (OverShriek.relocalizeYonedaIso U.hom).hom.app Z₀
+  (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map w₀ ≫
+    (CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).hom.app Z₀
 
 /-- On a section `x` of `Λ W₀`, the underlying morphism of schemes of the image of `x` in
 `h_{Z_U}` is that of the image under `w₀` of the section of `W₀` carried by `x`. -/
 theorem relocalizedTotalHom_app_left {T : BigFppfOver B S hS}
-    (x : ((OverShriek.relocalizePresheafFunctor U.hom).obj W₀).obj (op T)) :
+    (x : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀).obj (op T)) :
     ((relocalizedTotalHom B S hS U Z₀ W₀ w₀).app (op T) x).left =
       (w₀.app (op (Over.mk x.val.1)) x.val.2).left := rfl
 
@@ -197,7 +199,7 @@ theorem isPullback_fibre {T : BigFppfOver B S hS} (τ : T ⟶ U) :
     Over.OverMorphism.ext (by simpa using pullback.condition)
   have h0 : IsPullback (fibreProj₁ B S hS U Z₀ τ) (fibreProj₂ B S hS U Z₀ τ) τ
       (relocalizedBaseHom B S hS U Z₀) := by
-    rw [Over.isPullback_iff_left _ _ _ _ hw]
+    rw [CategoryTheory.Over.isPullback_iff_left _ _ _ _ hw]
     simpa using IsPullback.of_hasPullback τ.left Z₀.hom
   exact h0.map yoneda
 
@@ -273,8 +275,8 @@ theorem fibreSectionsEquiv_apply {T : BigFppfOver B S hS} (τ : T ⟶ U)
 noncomputable def fibreLift {T : BigFppfOver B S hS} (τ : T ⟶ U)
     (t : W₀.obj (op (fibreObj B S hS U Z₀ τ))) :
     yoneda.obj (fibreObjOver B S hS U Z₀ τ) ⟶
-      (OverShriek.relocalizePresheafFunctor U.hom).obj W₀ :=
-  yonedaEquiv.symm (OverShriek.relocalizeMk U.hom W₀
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀ :=
+  yonedaEquiv.symm (CategoryTheory.OverShriek.relocalizeMk U.hom W₀
     (W := op (fibreObjOver B S hS U Z₀ τ)) (fibreObj B S hS U Z₀ τ).hom t rfl)
 
 /-- Under the Yoneda bijection, `fibreLift τ t` is the section of `Λ W₀` over `V_τ` given by `t`
@@ -282,7 +284,7 @@ with the tautological factorization through `U`. -/
 theorem yonedaEquiv_fibreLift {T : BigFppfOver B S hS} (τ : T ⟶ U)
     (t : W₀.obj (op (fibreObj B S hS U Z₀ τ))) :
     yonedaEquiv (fibreLift B S hS U Z₀ W₀ τ t) =
-      OverShriek.relocalizeMk U.hom W₀ (W := op (fibreObjOver B S hS U Z₀ τ))
+      CategoryTheory.OverShriek.relocalizeMk U.hom W₀ (W := op (fibreObjOver B S hS U Z₀ τ))
         (fibreObj B S hS U Z₀ τ).hom t rfl :=
   yonedaEquiv.apply_symm_apply _
 
@@ -305,7 +307,7 @@ noncomputable def fibreLiftEquiv {T : BigFppfOver B S hS} (τ : T ⟶ U) :
     {t : W₀.obj (op (fibreObj B S hS U Z₀ τ)) //
         w₀.app (op (fibreObj B S hS U Z₀ τ)) t = fibreSnd B S hS U Z₀ τ} ≃
       {m : yoneda.obj (fibreObjOver B S hS U Z₀ τ) ⟶
-          (OverShriek.relocalizePresheafFunctor U.hom).obj W₀ //
+          (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀ //
         m ≫ relocalizedTotalHom B S hS U Z₀ W₀ w₀ =
           yoneda.map (fibreProj₂ B S hS U Z₀ τ)} :=
   Equiv.ofBijective
@@ -323,7 +325,7 @@ noncomputable def fibreLiftEquiv {T : BigFppfOver B S hS} (τ : T ⟶ U) :
         simpa using h3
       · rintro ⟨m, hm⟩
         obtain ⟨⟨⟨χ, t⟩, hχ⟩, hp⟩ :
-            ∃ p : ((OverShriek.relocalizePresheafFunctor U.hom).obj W₀).obj
+            ∃ p : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀).obj
               (op (fibreObjOver B S hS U Z₀ τ)), yonedaEquiv m = p := ⟨_, rfl⟩
         have hx0 := congrArg yonedaEquiv hm
         rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map, hp] at hx0
@@ -368,7 +370,7 @@ theorem fibreSection_injective {T : BigFppfOver B S hS} (τ : T ⟶ U) :
 /-- The morphism of fibre products over the scheme underlying `U` induced by a morphism of test
 objects. -/
 noncomputable def fibreMapLeft {T T' : BigFppfOver B S hS} (k : T' ⟶ T) (τ : T ⟶ U) :
-    pullback (k ≫ τ).left Z₀.hom ⟶ pullback τ.left Z₀.hom :=
+    Limits.pullback (k ≫ τ).left Z₀.hom ⟶ Limits.pullback τ.left Z₀.hom :=
   pullback.map (k ≫ τ).left Z₀.hom τ.left Z₀.hom k.left (𝟙 Z₀.left) (𝟙 U.left)
     (by simp) (by simp)
 
@@ -473,7 +475,7 @@ abbrev relocalizedTargetSpace : AlgebraicSpaces B S hS :=
 
 /-- `Λ W₀` as an algebraic space over `S`, by Stacks 03I4 part (3). -/
 noncomputable abbrev relocalizedTotalSpace : AlgebraicSpaces B S hS :=
-  ⟨(OverShriek.relocalizePresheafFunctor U.hom).obj W₀,
+  ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀,
     isAlgebraicSpace_relocalizePresheaf B S hS U W₀ hW₀⟩
 
 /-- `Z_U ⟶ U`, as a morphism of algebraic spaces over `S`. -/
@@ -489,8 +491,8 @@ noncomputable abbrev relocalizedTotalSpaceHom :
 /-- The second component of the pair determined by a test morphism and a section. -/
 noncomputable def relocalizedLift {T : BigFppfOver B S hS} (τ : T ⟶ U)
     (s : (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀).obj (op (Over.mk τ.left))) :
-    pullback (yoneda.map τ) (yoneda.map (relocalizedBaseHom B S hS U Z₀)) ⟶
-      (OverShriek.relocalizePresheafFunctor U.hom).obj W₀ :=
+    Limits.pullback (yoneda.map τ) (yoneda.map (relocalizedBaseHom B S hS U Z₀)) ⟶
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀ :=
   (isPullback_fibre B S hS U Z₀ τ).isoPullback.inv ≫
     fibreLift B S hS U Z₀ W₀ τ (fibreSection B S hS U Z₀ W₀ w₀ τ
       (sectionSpaceEquiv B U.left.obj U.left.property Z₀ (Over.mk τ.left) W₀ w₀ s))
@@ -545,10 +547,10 @@ theorem relocalizedPairOf_restrict {T T' : BigFppfOver B S hS} (k : T' ⟶ T) (�
     refine yonedaEquiv.injective ?_
     rw [yonedaEquiv_fibreLift, ← yonedaEquiv_naturality, yonedaEquiv_fibreLift]
     refine Subtype.ext ?_
-    exact OverShriek.sigmaMk_eq W₀ _ (fibreMap B S hS U Z₀ k τ)
+    exact CategoryTheory.OverShriek.sigmaMk_eq W₀ _ (fibreMap B S hS U Z₀ k τ)
       (Over.homMk (fibreMapOver B S hS U Z₀ k τ).left rfl) rfl
-  obtain ⟨φ, hφ⟩ : ∃ φ : pullback (yoneda.map (k ≫ τ))
-        (yoneda.map (relocalizedBaseHom B S hS U Z₀)) ⟶ pullback (yoneda.map τ)
+  obtain ⟨φ, hφ⟩ : ∃ φ : Limits.pullback (yoneda.map (k ≫ τ))
+        (yoneda.map (relocalizedBaseHom B S hS U Z₀)) ⟶ Limits.pullback (yoneda.map τ)
         (yoneda.map (relocalizedBaseHom B S hS U Z₀)), φ =
       (pullback.congrHom hbase (rfl : yoneda.map (relocalizedBaseHom B S hS U Z₀) =
         yoneda.map (relocalizedBaseHom B S hS U Z₀))).hom ≫
@@ -561,11 +563,11 @@ theorem relocalizedPairOf_restrict {T T' : BigFppfOver B S hS} (k : T' ⟶ T) (�
       yoneda.map (fibreMapOver B S hS U Z₀ k τ) := by
     subst hφ
     refine (isPullback_fibre B S hS U Z₀ τ).hom_ext ?_ ?_
-    · simp only [Category.assoc, IsPullback.isoPullback_inv_fst, pullback.map_fst,
-        pullback.congrHom_hom_fst_assoc, IsPullback.isoPullback_hom_fst_assoc,
+    · simp only [Category.assoc, IsPullback.isoPullback_inv_fst, CategoryTheory.Limits.pullback.map_fst,
+        CategoryTheory.Limits.pullback.congrHom_hom_fst_assoc, IsPullback.isoPullback_hom_fst_assoc,
         ← yoneda.map_comp, fibreMapOver_comp_fibreProj₁]
-    · simp only [Category.assoc, IsPullback.isoPullback_inv_snd, pullback.map_snd,
-        Category.comp_id, pullback.congrHom_hom_snd, IsPullback.isoPullback_hom_snd,
+    · simp only [Category.assoc, IsPullback.isoPullback_inv_snd, CategoryTheory.Limits.pullback.map_snd,
+        Category.comp_id, CategoryTheory.Limits.pullback.congrHom_hom_snd, IsPullback.isoPullback_hom_snd,
         ← yoneda.map_comp, fibreMapOver_comp_fibreProj₂]
   have key : relocalizedLift B S hS U Z₀ W₀ w₀ (k ≫ τ)
         ((sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀).map
@@ -578,7 +580,7 @@ theorem relocalizedPairOf_restrict {T T' : BigFppfOver B S hS} (k : T' ⟶ T) (�
 
 /-- The family of pairs attached to the sections of the relocalized space of sections. -/
 noncomputable def relocalizedPair (T : (BigFppfOver B S hS)ᵒᵖ)
-    (v : ((OverShriek.relocalizePresheafFunctor U.hom).obj
+    (v : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
       (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)).obj T) :
     RestrictionPair B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
       (relocalizedBaseSpaceHom B S hS U Z₀) (yoneda.obj T.unop) :=
@@ -587,10 +589,10 @@ noncomputable def relocalizedPair (T : (BigFppfOver B S hS)ᵒᵖ)
 /-- The family `relocalizedPair` is compatible with restriction along morphisms of test
 objects. -/
 theorem relocalizedPair_restrict {T T' : (BigFppfOver B S hS)ᵒᵖ} (f : T ⟶ T')
-    (v : ((OverShriek.relocalizePresheafFunctor U.hom).obj
+    (v : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
       (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)).obj T) :
     relocalizedPair B S hS U Z₀ W₀ w₀ hW₀ T'
-        (((OverShriek.relocalizePresheafFunctor U.hom).obj
+        (((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
           (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)).map f v) =
       RestrictionPair.restrict (yoneda.map f.unop)
         (relocalizedPair B S hS U Z₀ W₀ w₀ hW₀ T v) :=
@@ -611,7 +613,7 @@ theorem bijective_relocalizedPair (T : (BigFppfOver B S hS)ᵒᵖ) :
     have hid : (pullback.congrHom (congrArg RestrictionPair.base h)
         (rfl : (relocalizedBaseSpaceHom B S hS U Z₀).hom =
           (relocalizedBaseSpaceHom B S hS U Z₀).hom)).hom = 𝟙 _ :=
-      pullback.congrHom_rfl _ _
+      CategoryTheory.Limits.pullback.congrHom_rfl _ _
     have hl' : (isPullback_fibre B S hS U Z₀ (Over.homMk ψ₁ h₁ : T.unop ⟶ U)).isoPullback.inv ≫
           fibreLift B S hS U Z₀ W₀ (Over.homMk ψ₁ h₁ : T.unop ⟶ U)
             (fibreSection B S hS U Z₀ W₀ w₀ (Over.homMk ψ₁ h₁ : T.unop ⟶ U)
@@ -637,7 +639,7 @@ theorem bijective_relocalizedPair (T : (BigFppfOver B S hS)ᵒᵖ) :
         pullback.snd (yoneda.map (yoneda.preimage p.base))
           (yoneda.map (relocalizedBaseHom B S hS U Z₀)) :=
       (Category.assoc _ _ _).trans
-        ((congrArg (fun x => _ ≫ x) hover).trans (pullback.congrHom_hom_snd _ _))
+        ((congrArg (fun x => _ ≫ x) hover).trans (CategoryTheory.Limits.pullback.congrHom_hom_snd _ _))
     have hm : ((isPullback_fibre B S hS U Z₀ (yoneda.preimage p.base)).isoPullback.hom ≫
           (pullback.congrHom hb (rfl : yoneda.map (relocalizedBaseHom B S hS U Z₀) =
             yoneda.map (relocalizedBaseHom B S hS U Z₀))).hom ≫ p.lift) ≫
@@ -677,7 +679,7 @@ theorem bijective_relocalizedPair (T : (BigFppfOver B S hS)ᵒᵖ) :
 /-- The comparison morphism: a section of the relocalized space of sections of `w₀` names a
 pair of Stacks 05Y9, hence a point of the restriction of scalars of the relocalized data. -/
 noncomputable def relocalizeSectionSpaceHom :
-    (OverShriek.relocalizePresheafFunctor U.hom).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
         (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀) ⟶
       (restrictionOfScalars B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
         (relocalizedBaseSpaceHom B S hS U Z₀)).presheaf :=
@@ -690,7 +692,7 @@ noncomputable def relocalizeSectionSpaceHom :
 /-- The pair of Stacks 05Y9 named by the image of `v` under `relocalizeSectionSpaceHom` is
 `relocalizedPair T v`. -/
 theorem pairEquiv_relocalizeSectionSpaceHom (T : (BigFppfOver B S hS)ᵒᵖ)
-    (v : ((OverShriek.relocalizePresheafFunctor U.hom).obj
+    (v : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
       (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)).obj T) :
     (restrictionOfScalars B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
           (relocalizedBaseSpaceHom B S hS U Z₀)).pairEquiv T.unop
@@ -715,7 +717,7 @@ instance isIso_relocalizeSectionSpaceHom :
 relocalization along the structural morphism of `U` of the space of sections of `w₀ : W₀ ⟶ h_{Z₀}`
 formed on the big fppf site of the scheme underlying `U`. -/
 noncomputable def relocalizeSectionSpaceIso :
-    (OverShriek.relocalizePresheafFunctor U.hom).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
         (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀) ≅
       (restrictionOfScalars B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
         (relocalizedBaseSpaceHom B S hS U Z₀)).presheaf :=
@@ -724,12 +726,12 @@ noncomputable def relocalizeSectionSpaceIso :
 /-- **`relocalizeSectionSpaceHom` is compatible with the two projections to `h_U`**, on
 sections over `T`. -/
 theorem projection_relocalizeSectionSpaceHom (T : BigFppfOver B S hS)
-    (v : ((OverShriek.relocalizePresheafFunctor U.hom).obj
+    (v : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
       (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)).obj (op T)) :
     (restrictionOfScalars B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
           (relocalizedBaseSpaceHom B S hS U Z₀)).projection.app (op T)
         ((relocalizeSectionSpaceHom B S hS U Z₀ W₀ w₀ hW₀).app (op T) v) =
-      (OverShriek.relocalizeToYoneda U.hom
+      (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)).app (op T) v := by
   rw [(restrictionOfScalars B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
       (relocalizedBaseSpaceHom B S hS U Z₀)).projection_pairEquiv T _,
@@ -744,7 +746,7 @@ theorem relocalizeSectionSpaceHom_comp_projection :
     relocalizeSectionSpaceHom B S hS U Z₀ W₀ w₀ hW₀ ≫
         (restrictionOfScalars B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
           (relocalizedBaseSpaceHom B S hS U Z₀)).projection =
-      OverShriek.relocalizeToYoneda U.hom (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀) :=
+      CategoryTheory.OverShriek.relocalizeToYoneda U.hom (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀) :=
   NatTrans.ext (funext fun T => ConcreteCategory.hom_ext _ _ fun v =>
     projection_relocalizeSectionSpaceHom B S hS U Z₀ W₀ w₀ hW₀ T.unop v)
 
@@ -773,7 +775,7 @@ theorem isEtale_projection_restrictionOfScalars_relocalize
       (restrictionOfScalars B S hS (relocalizedTotalSpaceHom B S hS U Z₀ W₀ w₀ hW₀)
         (relocalizedBaseSpaceHom B S hS U Z₀)).projection := by
   have h1 : IsEtale B S hS
-      (OverShriek.relocalizeToYoneda U.hom (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)) :=
+      (CategoryTheory.OverShriek.relocalizeToYoneda U.hom (sectionSpace B U.left.obj U.left.property Z₀ W₀ w₀)) :=
     isEtale_relocalizeToYoneda B U.left.obj S U.left.property hS U.hom hss hsset
   rw [← relocalizeSectionSpaceHom_comp_projection B S hS U Z₀ W₀ w₀ hW₀] at h1
   exact IsEtale.of_iso_comp (relocalizeSectionSpaceIso B S hS U Z₀ W₀ w₀ hW₀) h1
@@ -783,3 +785,4 @@ end Bridge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

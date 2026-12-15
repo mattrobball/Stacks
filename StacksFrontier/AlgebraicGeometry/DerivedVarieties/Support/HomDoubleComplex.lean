@@ -33,6 +33,7 @@ periodicity statements.
 * [Stacks Project, Tag 0H8B](https://stacks.math.columbia.edu/tag/0H8B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -190,3 +191,4 @@ end HomDoubleComplexSetup
 end AlgebraicGeometry
 
 end
+end Stacks

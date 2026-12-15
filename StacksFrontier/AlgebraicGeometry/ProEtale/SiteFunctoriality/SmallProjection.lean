@@ -51,15 +51,17 @@ filtered colimit, and filtered colimits of types are exact.
 * [Stacks Project, Tag 098Q](https://stacks.math.columbia.edu/tag/098Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- NO `lanEvaluationIsoColimit` HERE. It stated exactly `CategoryTheory.lanEvaluationIsoColimit`
 -- (`StacksFrontier/AlgebraicGeometry/Topologies/BigSites/LeftKanExtensionExactness.lean`:41),
@@ -98,7 +100,7 @@ public instance smallProetaleInclusion_preservesTerminal :
 slice to the small pro-étale site. -/
 @[stacks 098Q "the morphism of sites"]
 public instance smallProetaleInclusion_isMorphismOfSites :
-    _root_.IsMorphismOfSites.{u + 1} (SmallProetale.inclusion B S hS)
+    IsMorphismOfSites.{u + 1} (SmallProetale.inclusion B S hS)
       (SmallProetale.topology B S hS) (BigProetaleOver.topology B S hS) := by
   let v := smallProetaleToBigProetaleFunctor B (⟨S, hS⟩ : B.Scheme)
     (⟨S, hS⟩ : B.Scheme) (𝟙 (⟨S, hS⟩ : B.Scheme))
@@ -122,7 +124,7 @@ public instance smallProetaleInclusion_isMorphismOfSites :
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : PreservesLimitsOfShape (Discrete PEmpty.{1})
       (SmallProetale.inclusion B S hS) :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal (SmallProetale.inclusion B S hS)
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal (SmallProetale.inclusion B S hS)
       (smallIdentity_isTerminal B S hS) hterm
   let : PreservesFiniteLimits (SmallProetale.inclusion B S hS) :=
     preservesFiniteLimits_of_preservesTerminal_and_pullbacks
@@ -209,7 +211,7 @@ public noncomputable def projectionCompInclusionPushforwardIso :
     infer_instance
   letI : IsIso (v.sheafAdjunctionCocontinuous (Type (u + 1))
       (SmallProetale.topology B S hS) (BigProetaleOver.topology B S hS)).counit :=
-    Functor.isIso_sheafAdjunctionCocontinuous_counit v (Type (u + 1))
+    CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit v (Type (u + 1))
       (SmallProetale.topology B S hS) (BigProetaleOver.topology B S hS)
   let e' := Functor.sheafPushforwardContinuousIso (eqToIso e) (Type (u + 1))
     (SmallProetale.topology B S hS) (BigProetaleOver.topology B S hS)
@@ -252,10 +254,11 @@ public noncomputable def inclusionInverseImageIsoProjectionPushforward :
   simpa [smallProetaleToBigProetaleMorphism,
     smallProetaleToBigProetaleFunctor,
     bigProetaleToSmallProetaleMorphism] using
-    ((v.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    (((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous v
         (Type (u + 1)) (SmallProetale.topology B S hS)
-        (BigProetaleOver.topology B S hS)).trans e')
+        (BigProetaleOver.topology B S hS))).trans e')
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

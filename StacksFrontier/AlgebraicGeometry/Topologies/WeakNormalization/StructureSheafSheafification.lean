@@ -67,11 +67,13 @@ sheaf criterion of Stacks 0EU5.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Factoring a map of presheaves of rings through a locally bijective map -/
 
@@ -87,7 +89,7 @@ private theorem hom_ext_of_isLocallySurjective (J : GrothendieckTopology C) (φ 
     {χ₁ χ₂ : Q ⟶ R} (h : φ ≫ χ₁ = φ ≫ χ₂) : χ₁ = χ₂ := by
   refine NatTrans.ext ?_
   ext X x
-  refine Presheaf.eq_of_restrict_eq J hR (Presheaf.imageSieve_mem J φ x) ?_
+  refine CategoryTheory.Presheaf.eq_of_restrict_eq J hR (Presheaf.imageSieve_mem J φ x) ?_
   intro Y f hf
   have ha := Presheaf.app_localPreimage φ x f hf
   change (R.map f.op) ((χ₁.app X).hom x) = (R.map f.op) ((χ₂.app X).hom x)
@@ -104,7 +106,7 @@ private theorem existsUnique_hom_of_isLocallyBijective (J : GrothendieckTopology
     (hR : Presheaf.IsSheaf J R) (ψ : P ⟶ R) : ∃! χ : Q ⟶ R, φ ≫ χ = ψ := by
   have := CommRingCat.adj.rightAdjoint_preservesLimits.{v, max v w}
   have hR' := Presheaf.isSheaf_comp_of_isSheaf J R (forget CommRingCat.{u}) hR
-  obtain ⟨χ, hχ, huniq⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J
+  obtain ⟨χ, hχ, huniq⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J
     (Functor.whiskerRight φ (forget CommRingCat.{u}))
     (Functor.whiskerRight ψ (forget CommRingCat.{u})) hR'
   let val (X : Cᵒᵖ) : Q.obj X → R.obj X := χ.app X
@@ -119,7 +121,7 @@ private theorem existsUnique_hom_of_isLocallyBijective (J : GrothendieckTopology
       (h : ∀ (Y : C) (f : X ⟶ op Y) (a' b' : P.obj (op Y)),
         (φ.app (op Y)).hom a' = (Q.map f).hom a → (φ.app (op Y)).hom b' = (Q.map f).hom b →
           (R.map f).hom u = (R.map f).hom v) : u = v := by
-    refine Presheaf.eq_of_restrict_eq J hR'
+    refine CategoryTheory.Presheaf.eq_of_restrict_eq J hR'
       (J.intersection_covering (Presheaf.imageSieve_mem J φ a)
         (Presheaf.imageSieve_mem J φ b)) ?_
     rintro Y f ⟨⟨a', ha⟩, b', hb⟩
@@ -166,19 +168,19 @@ variable {C : Type w} [Category.{v} C]
 
 /-- The presheaf of rings on `C` assigning to an object the ring of global functions on the
 absolute weak normalization of its underlying scheme. -/
-def absoluteWeakNormalizationSectionsOver (T : C ⥤ Scheme.{u}) : Cᵒᵖ ⥤ CommRingCat.{u} :=
-  (T ⋙ absoluteWeakNormalizationFunctor).op ⋙ Scheme.Γ
+def absoluteWeakNormalizationSectionsOver (T : C ⥤ AlgebraicGeometry.Scheme.{u}) : Cᵒᵖ ⥤ CommRingCat.{u} :=
+  (T ⋙ absoluteWeakNormalizationFunctor).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- Pullback along the absolute weak normalization morphism, as a map from the structure sheaf
 to the presheaf of global functions on absolute weak normalizations. -/
-def absoluteWeakNormalizationSectionsMap (T : C ⥤ Scheme.{u}) :
-    T.op ⋙ Scheme.Γ ⟶ absoluteWeakNormalizationSectionsOver T where
-  app X := Scheme.Γ.map (T.obj X.unop).absoluteWeakNormalizationHom.op
+def absoluteWeakNormalizationSectionsMap (T : C ⥤ AlgebraicGeometry.Scheme.{u}) :
+    T.op ⋙ AlgebraicGeometry.Scheme.Γ ⟶ absoluteWeakNormalizationSectionsOver T where
+  app X := AlgebraicGeometry.Scheme.Γ.map (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (T.obj X.unop)).op
   naturality X Y f := by
-    change Scheme.Γ.map (T.map f.unop).op ≫
-        Scheme.Γ.map (T.obj Y.unop).absoluteWeakNormalizationHom.op =
-      Scheme.Γ.map (T.obj X.unop).absoluteWeakNormalizationHom.op ≫
-        Scheme.Γ.map (absoluteWeakNormalizationMap (T.map f.unop)).op
+    change AlgebraicGeometry.Scheme.Γ.map (T.map f.unop).op ≫
+        AlgebraicGeometry.Scheme.Γ.map (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (T.obj Y.unop)).op =
+      AlgebraicGeometry.Scheme.Γ.map (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (T.obj X.unop)).op ≫
+        AlgebraicGeometry.Scheme.Γ.map (absoluteWeakNormalizationMap (T.map f.unop)).op
     rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp,
       absoluteWeakNormalizationMap_spec (T.map f.unop)]
 
@@ -189,9 +191,9 @@ end Map
 /-- A ring element killed by a ring map whose spectrum is a universal homeomorphism is
 nilpotent. -/
 private theorem isNilpotent_of_universalHomeomorphism {A R : Type u} [CommRing A] [CommRing R]
-    (f : A →+* R) (hf : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom f).op))
+    (f : A →+* R) (hf : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op))
     {x : A} (hx : f x = 0) : IsNilpotent x := by
-  have hhomeo : IsHomeomorph (Scheme.Spec.map (CommRingCat.ofHom f).op) :=
+  have hhomeo : IsHomeomorph (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op) :=
     hf.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   have hsurj : Function.Surjective (PrimeSpectrum.comap (CommRingCat.ofHom f).hom) :=
     fun p ↦ hhomeo.surjective p
@@ -204,26 +206,26 @@ homeomorphism onto the spectrum. -/
 private theorem universalHomeomorphism_Spec_quotient (A : Type u) [CommRing A] (I : Ideal A)
     (hI : I ≤ nilradical A) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)).op) := by
   let φ : CommRingCat.of A ⟶ CommRingCat.of (A ⧸ I) := CommRingCat.ofHom (Ideal.Quotient.mk I)
-  have hs : Surjective (Spec.map φ) :=
+  have hs : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) :=
     ⟨(PrimeSpectrum.comap_quotientMk_bijective_of_le_nilradical hI).2⟩
-  have hc : IsClosedImmersion (Spec.map φ) :=
-    IsClosedImmersion.spec_of_surjective φ Ideal.Quotient.mk_surjective
-  have hi : IsIntegralHom (Spec.map φ) := by
-    rw [IsIntegralHom.SpecMap_iff]
+  have hc : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective φ Ideal.Quotient.mk_surjective
+  have hi : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map φ) := by
+    rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff]
     exact RingHom.isIntegral_of_surjective φ.hom Ideal.Quotient.mk_surjective
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective
-    (Spec.map φ)).2 ⟨hi, inferInstance, hs⟩
+    (AlgebraicGeometry.Spec.map φ)).2 ⟨hi, inferInstance, hs⟩
 
 /-- An element of a ring whose spectrum is a universal homeomorphism over a base ring comes
 from a finitely presented stage with the same property. -/
 private theorem exists_finitePresentation_stage {A R : Type u} [CommRing A] [CommRing R]
-    (f : A →+* R) (hf : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom f).op))
+    (f : A →+* R) (hf : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op))
     (x : R) :
     ∃ (D : Under (CommRingCat.of A)) (g : D.right ⟶ CommRingCat.of R),
       D.hom.hom.FinitePresentation ∧
-        UniversalHomeomorphism (Scheme.Spec.map D.hom.op) ∧
+        UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map D.hom.op) ∧
         D.hom ≫ g = CommRingCat.ofHom f ∧ ∃ b : D.right, g.hom b = x := by
   obtain ⟨J, _, _, p, hp⟩ :=
     isFilteredColimit_finitePresentation_universalHomeomorphism f hf
@@ -232,97 +234,97 @@ private theorem exists_finitePresentation_stage {A R : Type u} [CommRing A] [Com
   exact ⟨p.diag.obj i, (p.ι.app i).right, (hp i).1, (hp i).2, Under.w _, b, hb⟩
 
 /-- The absolute weak normalization of an affine scheme is affine. -/
-theorem isAffine_absoluteWeakNormalization (X : Scheme.{u}) [IsAffine X] :
-    IsAffine X.absoluteWeakNormalization := by
-  have : IsIntegralHom X.absoluteWeakNormalizationHom :=
+theorem isAffine_absoluteWeakNormalization (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
+    AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := by
+  have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
     ((universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp
       (universalHomeomorphism_absoluteWeakNormalizationHom X)).1
-  exact isAffine_of_isAffineHom X.absoluteWeakNormalizationHom
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)
 
 /-- A universal homeomorphism of affine schemes induces a universal homeomorphism on the
 spectra of its rings of global functions. -/
-private theorem universalHomeomorphism_Spec_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+private theorem universalHomeomorphism_Spec_appTop {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) (hf : UniversalHomeomorphism f) :
-    UniversalHomeomorphism (Scheme.Spec.map f.appTop.op) :=
-  ⟨((topologically @IsHomeomorph).universally.arrow_mk_iso_iff
-    (arrowIsoSpecΓOfIsAffine f)).mp hf.universally_isHomeomorph⟩
+    UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map f.appTop.op) :=
+  ⟨((AlgebraicGeometry.topologically @IsHomeomorph).universally.arrow_mk_iso_iff
+    (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f)).mp hf.universally_isHomeomorph⟩
 
 /-- A universal homeomorphism of spectra, followed by the inverse of the canonical isomorphism
 onto an affine scheme, is a universal homeomorphism. -/
-private theorem universalHomeomorphism_comp_isoSpec_inv {Y : Scheme.{u}} [IsAffine Y]
+private theorem universalHomeomorphism_comp_isoSpec_inv {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     {R : CommRingCat.{u}} (φ : CommRingCat.of Γ(Y, ⊤) ⟶ R)
-    (hφ : UniversalHomeomorphism (Spec.map φ)) :
-    UniversalHomeomorphism (Spec.map φ ≫ Y.isoSpec.inv) :=
-  ⟨((topologically @IsHomeomorph).universally.cancel_right_of_respectsIso
-    (Spec.map φ) Y.isoSpec.inv).mpr hφ.universally_isHomeomorph⟩
+    (hφ : UniversalHomeomorphism (AlgebraicGeometry.Spec.map φ)) :
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map φ ≫ Y.isoSpec.inv) :=
+  ⟨((AlgebraicGeometry.topologically @IsHomeomorph).universally.cancel_right_of_respectsIso
+    (AlgebraicGeometry.Spec.map φ) Y.isoSpec.inv).mpr hφ.universally_isHomeomorph⟩
 
 /-- A global function on the source of a universal homeomorphism of affine schemes is pulled
 back from a finitely presented universal homeomorphism over the target. -/
-private theorem exists_lift_section_of_universalHomeomorphism {X Y : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] (f : X ⟶ Y) (hf : UniversalHomeomorphism f) (x : Γ(X, ⊤)) :
-    ∃ (Z : Scheme.{u}) (g : Z ⟶ Y) (k : X ⟶ Z) (b : Γ(Z, ⊤)),
-      IsAffine Z ∧ UniversalHomeomorphism g ∧ LocallyOfFinitePresentation g ∧
+private theorem exists_lift_section_of_universalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (hf : UniversalHomeomorphism f) (x : Γ(X, ⊤)) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ Y) (k : X ⟶ Z) (b : Γ(Z, ⊤)),
+      AlgebraicGeometry.IsAffine Z ∧ UniversalHomeomorphism g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧
         k ≫ g = f ∧ k.appTop.hom b = x := by
   obtain ⟨D, h, hfp, hD, hh, b, hb⟩ :=
     exists_finitePresentation_stage f.appTop.hom (universalHomeomorphism_Spec_appTop f hf) x
-  let g := Spec.map D.hom ≫ Y.isoSpec.inv
-  let k := X.isoSpec.hom ≫ Spec.map h
+  let g := AlgebraicGeometry.Spec.map D.hom ≫ Y.isoSpec.inv
+  let k := X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map h
   have hg : UniversalHomeomorphism g := universalHomeomorphism_comp_isoSpec_inv D.hom hD
-  have hlfp : LocallyOfFinitePresentation g := by
-    have : LocallyOfFinitePresentation (Spec.map D.hom) :=
-      (LocallyOfFinitePresentation.SpecMap_iff D.hom).mpr hfp
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation g := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map D.hom) :=
+      (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff D.hom).mpr hfp
     dsimp only [g]
     infer_instance
   have hkg : k ≫ g = f := by
-    change (X.isoSpec.hom ≫ Spec.map h) ≫ Spec.map D.hom ≫ Y.isoSpec.inv = f
-    rw [Category.assoc, ← Category.assoc (Spec.map h), ← Spec.map_comp, hh]
-    change X.isoSpec.hom ≫ Spec.map f.appTop ≫ Y.isoSpec.inv = f
-    rw [← Category.assoc, Scheme.isoSpec_hom_naturality]
+    change (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map h) ≫ AlgebraicGeometry.Spec.map D.hom ≫ Y.isoSpec.inv = f
+    rw [Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map h), ← AlgebraicGeometry.Spec.map_comp, hh]
+    change X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map f.appTop ≫ Y.isoSpec.inv = f
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
     simp
-  refine ⟨Scheme.Spec.obj (op D.right), g, k, (Scheme.ΓSpecIso D.right).inv.hom b,
+  refine ⟨AlgebraicGeometry.Scheme.Spec.obj (op D.right), g, k, (AlgebraicGeometry.Scheme.ΓSpecIso D.right).inv.hom b,
     inferInstance, hg, hlfp, hkg, ?_⟩
-  have heq : (Scheme.ΓSpecIso D.right).inv ≫ k.appTop = h := by
-    change (Scheme.ΓSpecIso D.right).inv ≫ (Spec.map h).appTop ≫ X.isoSpec.hom.appTop = h
-    rw [← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-      Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop]
+  have heq : (AlgebraicGeometry.Scheme.ΓSpecIso D.right).inv ≫ k.appTop = h := by
+    change (AlgebraicGeometry.Scheme.ΓSpecIso D.right).inv ≫ (AlgebraicGeometry.Spec.map h).appTop ≫ X.isoSpec.hom.appTop = h
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+      AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     simp
   exact (congrArg (fun φ : D.right ⟶ CommRingCat.of Γ(X, ⊤) => φ.hom b) heq).trans hb
 
 /-- Two morphisms from an absolute weak normalization into a universal homeomorphism over the
 same scheme which agree there are equal. -/
-private theorem absoluteWeakNormalization_hom_ext {X Y Z : Scheme.{u}} (f : X ⟶ Z) (p : Y ⟶ Z)
-    (hp : UniversalHomeomorphism p) (g h : X.absoluteWeakNormalization ⟶ Y)
-    (hg : g ≫ p = X.absoluteWeakNormalizationHom ≫ f)
-    (hh : h ≫ p = X.absoluteWeakNormalizationHom ≫ f) : g = h := by
+private theorem absoluteWeakNormalization_hom_ext {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (p : Y ⟶ Z)
+    (hp : UniversalHomeomorphism p) (g h : (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) ⟶ Y)
+    (hg : g ≫ p = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ≫ f)
+    (hh : h ≫ p = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ≫ f) : g = h := by
   let W : UniversalHomeomorphismOver X :=
     UniversalHomeomorphismOver.pullback f ⟨Over.mk p, hp⟩
-  let a (k : X.absoluteWeakNormalization ⟶ Y)
-      (hk : k ≫ p = X.absoluteWeakNormalizationHom ≫ f) :
+  let a (k : (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) ⟶ Y)
+      (hk : k ≫ p = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ≫ f) :
       initial (UniversalHomeomorphismOver X) ⟶ W :=
-    ⟨Over.homMk (pullback.lift X.absoluteWeakNormalizationHom k hk.symm) (by
-      change pullback.lift _ _ _ ≫ pullback.fst f p = X.absoluteWeakNormalizationHom
+    ⟨Over.homMk (pullback.lift (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) k hk.symm) (by
+      change pullback.lift _ _ _ ≫ pullback.fst f p = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)
       exact pullback.lift_fst _ _ _)⟩
   have he := initialIsInitial.hom_ext (a g hg) (a h hh)
   have hkey := congrArg
     (fun q : initial (UniversalHomeomorphismOver X) ⟶ W => q.hom.left ≫ pullback.snd f p) he
-  change pullback.lift X.absoluteWeakNormalizationHom g hg.symm ≫ pullback.snd f p =
-    pullback.lift X.absoluteWeakNormalizationHom h hh.symm ≫ pullback.snd f p at hkey
+  change pullback.lift (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) g hg.symm ≫ pullback.snd f p =
+    pullback.lift (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) h hh.symm ≫ pullback.snd f p at hkey
   simpa only [pullback.lift_snd] using hkey
 
 /-- A global function on the absolute weak normalization of an affine scheme is pulled back
 from a global function on a finitely presented universal homeomorphism over it. -/
-private theorem exists_universalHomeomorphism_lift_of_isAffine (X : Scheme.{u}) [IsAffine X]
-    (x : Γ(X.absoluteWeakNormalization, ⊤)) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (y : Γ(Y, ⊤)),
-      UniversalHomeomorphism f ∧ LocallyOfFinitePresentation f ∧ IsAffine Y ∧
-        Y.absoluteWeakNormalizationHom.appTop.hom y =
+private theorem exists_universalHomeomorphism_lift_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
+    (x : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization X), ⊤)) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) (y : Γ(Y, ⊤)),
+      UniversalHomeomorphism f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f ∧ AlgebraicGeometry.IsAffine Y ∧
+        (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y).appTop.hom y =
           (absoluteWeakNormalizationMap f).appTop.hom x := by
-  have : IsAffine X.absoluteWeakNormalization := isAffine_absoluteWeakNormalization X
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := isAffine_absoluteWeakNormalization X
   obtain ⟨Y, f, k, b, _, hf, hfp, hk, hb⟩ :=
-    exists_lift_section_of_universalHomeomorphism X.absoluteWeakNormalizationHom
+    exists_lift_section_of_universalHomeomorphism (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)
       (universalHomeomorphism_absoluteWeakNormalizationHom X) x
   refine ⟨Y, f, b, hf, hfp, inferInstance, ?_⟩
-  have he : Y.absoluteWeakNormalizationHom = absoluteWeakNormalizationMap f ≫ k := by
+  have he : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) = absoluteWeakNormalizationMap f ≫ k := by
     refine absoluteWeakNormalization_hom_ext f f hf _ _ rfl ?_
     rw [Category.assoc, hk]
     exact absoluteWeakNormalizationMap_spec f
@@ -332,13 +334,13 @@ private theorem exists_universalHomeomorphism_lift_of_isAffine (X : Scheme.{u}) 
 
 /-- A global function on an affine scheme dying on its absolute weak normalization dies on a
 finitely presented universal homeomorphism over it. -/
-private theorem exists_universalHomeomorphism_kill_of_isAffine (X : Scheme.{u}) [IsAffine X]
-    (x : Γ(X, ⊤)) (hx : X.absoluteWeakNormalizationHom.appTop.hom x = 0) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X),
-      UniversalHomeomorphism f ∧ LocallyOfFinitePresentation f ∧ IsAffine Y ∧
+private theorem exists_universalHomeomorphism_kill_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
+    (x : Γ(X, ⊤)) (hx : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X).appTop.hom x = 0) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X),
+      UniversalHomeomorphism f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f ∧ AlgebraicGeometry.IsAffine Y ∧
         f.appTop.hom x = 0 := by
-  have : IsAffine X.absoluteWeakNormalization := isAffine_absoluteWeakNormalization X
-  have hn := isNilpotent_of_universalHomeomorphism X.absoluteWeakNormalizationHom.appTop.hom
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := isAffine_absoluteWeakNormalization X
+  have hn := isNilpotent_of_universalHomeomorphism (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X).appTop.hom
     (universalHomeomorphism_Spec_appTop _
       (universalHomeomorphism_absoluteWeakNormalizationHom X)) hx
   let I : Ideal Γ(X, ⊤) := Ideal.span {x}
@@ -347,41 +349,41 @@ private theorem exists_universalHomeomorphism_kill_of_isAffine (X : Scheme.{u}) 
   have hI : I ≤ nilradical Γ(X, ⊤) := by
     refine Ideal.span_le.mpr ?_
     simpa using mem_nilradical.mpr hn
-  let f := Spec.map q ≫ X.isoSpec.inv
+  let f := AlgebraicGeometry.Spec.map q ≫ X.isoSpec.inv
   have hf : UniversalHomeomorphism f :=
     universalHomeomorphism_comp_isoSpec_inv q (universalHomeomorphism_Spec_quotient _ I hI)
-  have : LocallyOfFinitePresentation (Spec.map q) := by
-    rw [LocallyOfFinitePresentation.SpecMap_iff]
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map q) := by
+    rw [AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff]
     change (algebraMap Γ(X, ⊤) (Γ(X, ⊤) ⧸ I)).FinitePresentation
     rw [RingHom.finitePresentation_algebraMap]
     exact Algebra.FinitePresentation.quotient (Submodule.fg_span_singleton x)
-  have hlfp : LocallyOfFinitePresentation f := by
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation f := by
     dsimp only [f]
     infer_instance
   refine ⟨_, f, hf, hlfp, inferInstance, ?_⟩
-  have he : Scheme.Γ.mapIso X.isoSpec.op = Scheme.ΓSpecIso Γ(X, ⊤) := by
+  have he : AlgebraicGeometry.Scheme.Γ.mapIso X.isoSpec.op = AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤) := by
     refine Iso.ext ?_
     change X.isoSpec.hom.appTop = _
-    rw [Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop]
-  have hmap : f.appTop = q ≫ (Scheme.ΓSpecIso (CommRingCat.of (Γ(X, ⊤) ⧸ I))).inv := by
-    change X.isoSpec.inv.appTop ≫ (Spec.map q).appTop = _
-    rw [show X.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(X, ⊤)).inv from congrArg Iso.inv he,
-      ← Scheme.ΓSpecIso_inv_naturality]
+    rw [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+  have hmap : f.appTop = q ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Γ(X, ⊤) ⧸ I))).inv := by
+    change X.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Spec.map q).appTop = _
+    rw [show X.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv from congrArg Iso.inv he,
+      ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rw [hmap]
-  change (Scheme.ΓSpecIso (CommRingCat.of (Γ(X, ⊤) ⧸ I))).inv.hom (Ideal.Quotient.mk I x) = 0
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Γ(X, ⊤) ⧸ I))).inv.hom (Ideal.Quotient.mk I x) = 0
   rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton x)), map_zero]
 
 /-- A universal homeomorphism of schemes which is locally of finite presentation is finite. -/
-private theorem isFinite_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : UniversalHomeomorphism f) [LocallyOfFinitePresentation f] : IsFinite f :=
-  (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mpr
+private theorem isFinite_of_universalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : UniversalHomeomorphism f) [AlgebraicGeometry.LocallyOfFinitePresentation f] : AlgebraicGeometry.IsFinite f :=
+  (AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mpr
     ⟨((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf).1,
       inferInstance⟩
 
 /-- A universal homeomorphism of schemes which is locally of finite presentation is a one
 member ph covering. -/
-private theorem isPHCovering_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : UniversalHomeomorphism f) [LocallyOfFinitePresentation f] :
+private theorem isPHCovering_of_universalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : UniversalHomeomorphism f) [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     IsPHCovering (fun _ : PUnit.{u + 2} ↦ X) (fun _ ↦ f) := by
   have := isFinite_of_universalHomeomorphism f hf
   obtain ⟨-, -, _⟩ :=
@@ -391,9 +393,9 @@ private theorem isPHCovering_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X
 
 /-- The source of a universal homeomorphism locally of finite presentation onto a scheme of
 size below a cutoff again has size below that cutoff. -/
-private theorem size_lt_of_universalHomeomorphism {κ : Cardinal.{u}} {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (hf : UniversalHomeomorphism f) [LocallyOfFinitePresentation f]
-    (hY : Y.size < κ) : X.size < κ := by
+private theorem size_lt_of_universalHomeomorphism {κ : Cardinal.{u}} {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (hf : UniversalHomeomorphism f) [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hY : (AlgebraicGeometry.Scheme.size Y) < κ) : (AlgebraicGeometry.Scheme.size X) < κ := by
   have := isFinite_of_universalHomeomorphism f hf
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hY
 
@@ -401,13 +403,13 @@ private theorem size_lt_of_universalHomeomorphism {κ : Cardinal.{u}} {X Y : Sch
 
 section Values
 
-variable {C : Type w} [Category.{v} C] (T : C ⥤ Scheme.{u})
+variable {C : Type w} [Category.{v} C] (T : C ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- The canonical map sends a global function to its pullback along the absolute weak
 normalization morphism. -/
 private theorem absoluteWeakNormalizationSectionsMap_app_apply (X : C) (x : Γ(T.obj X, ⊤)) :
     (absoluteWeakNormalizationSectionsMap T).app (op X) x =
-      (T.obj X).absoluteWeakNormalizationHom.appTop.hom x :=
+      (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (T.obj X)).appTop.hom x :=
   rfl
 
 end Values
@@ -419,24 +421,24 @@ section OverSlice
 variable {κ : Cardinal.{u}} (T : SchemeBelow κ)
 
 /-- The canonical functor from a slice of a size-bounded category of schemes to schemes. -/
-private abbrev overToScheme : Over T ⥤ Scheme.{u} :=
+private abbrev overToScheme : Over T ⥤ AlgebraicGeometry.Scheme.{u} :=
   Over.forget T ⋙ schemeBelowInclusion κ
 
 /-- An object of a slice of a size-bounded category of schemes, built from a morphism of
 schemes into the underlying scheme of a given object. -/
-private def overOfHom {X : Over T} {Y : Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X)
-    (hY : Y.size < κ) : Over T :=
+private def overOfHom {X : Over T} {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X)
+    (hY : (AlgebraicGeometry.Scheme.size Y) < κ) : Over T :=
   Over.mk ((⟨f⟩ : (⟨Y, hY⟩ : SchemeBelow κ) ⟶ X.left) ≫ X.hom)
 
 /-- The structure morphism of `AlgebraicGeometry.overOfHom`. -/
-private def overHomOfHom {X : Over T} {Y : Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X)
-    (hY : Y.size < κ) : overOfHom T f hY ⟶ X :=
+private def overHomOfHom {X : Over T} {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X)
+    (hY : (AlgebraicGeometry.Scheme.size Y) < κ) : overOfHom T f hY ⟶ X :=
   Over.homMk (⟨f⟩ : (⟨Y, hY⟩ : SchemeBelow κ) ⟶ X.left) rfl
 
 /-- The one member family on a morphism of schemes into an object of a slice of a size-bounded
 category of schemes, as a family in that slice. -/
-private def singletonFamily {X : Over T} {Y : Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X)
-    (hY : Y.size < κ) : PreZeroHypercover.{u + 1} X where
+private def singletonFamily {X : Over T} {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X)
+    (hY : (AlgebraicGeometry.Scheme.size Y) < κ) : PreZeroHypercover.{u + 1} X where
   I₀ := PUnit.{u + 2}
   X _ := overOfHom T f hY
   f _ := overHomOfHom T f hY
@@ -452,40 +454,40 @@ private def affineOpenFamily (X : Over T) : PreZeroHypercover.{u + 1} X where
 
 /-- The underlying scheme of a member of the affine open family is affine. -/
 private theorem isAffine_affineOpenFamily (X : Over T) (i : (affineOpenFamily T X).I₀) :
-    IsAffine ((overToScheme T).obj ((affineOpenFamily T X).X i)) :=
+    AlgebraicGeometry.IsAffine ((overToScheme T).obj ((affineOpenFamily T X).X i)) :=
   i.down.property
 
 /-- The one member family on a universal homeomorphism locally of finite presentation is a ph
 covering. -/
-private theorem isPHCovering_singletonFamily {X : Over T} {Y : Scheme.{u}}
-    (f : Y ⟶ (overToScheme T).obj X) (hY : Y.size < κ) (hf : UniversalHomeomorphism f)
-    [LocallyOfFinitePresentation f] :
+private theorem isPHCovering_singletonFamily {X : Over T} {Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ (overToScheme T).obj X) (hY : (AlgebraicGeometry.Scheme.size Y) < κ) (hf : UniversalHomeomorphism f)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     IsPHCovering (fun i ↦ (overToScheme T).obj ((singletonFamily T f hY).X i))
       (fun i ↦ (overToScheme T).map ((singletonFamily T f hY).f i)) :=
   isPHCovering_of_universalHomeomorphism f hf
 
 /-- The member of the one member family on a morphism locally of finite presentation is
 locally of finite presentation. -/
-private theorem locallyOfFinitePresentation_singletonFamily {X : Over T} {Y : Scheme.{u}}
-    (f : Y ⟶ (overToScheme T).obj X) (hY : Y.size < κ) [LocallyOfFinitePresentation f]
+private theorem locallyOfFinitePresentation_singletonFamily {X : Over T} {Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ (overToScheme T).obj X) (hY : (AlgebraicGeometry.Scheme.size Y) < κ) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (i : (singletonFamily T f hY).I₀) :
-    LocallyOfFinitePresentation ((overToScheme T).map ((singletonFamily T f hY).f i)) :=
-  inferInstanceAs (LocallyOfFinitePresentation f)
+    AlgebraicGeometry.LocallyOfFinitePresentation ((overToScheme T).map ((singletonFamily T f hY).f i)) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation f)
 
 /-- The affine open family of an object is a ph covering. -/
 private theorem isPHCovering_affineOpenFamily (X : Over T) :
     IsPHCovering (fun i ↦ (overToScheme T).obj ((affineOpenFamily T X).X i))
       (fun i ↦ (overToScheme T).map ((affineOpenFamily T X).f i)) :=
   IsPHCovering.reindex (IsPHCovering.of_openCover
-    (((overToScheme T).obj X).openCoverOfIsOpenCover _ (iSup_affineOpens_eq_top _)))
+    (((overToScheme T).obj X).openCoverOfIsOpenCover _ (AlgebraicGeometry.iSup_affineOpens_eq_top _)))
     Equiv.ulift
 
 /-- The members of the affine open family are open immersions, hence locally of finite
 presentation. -/
 private theorem locallyOfFinitePresentation_affineOpenFamily (X : Over T)
     (i : (affineOpenFamily T X).I₀) :
-    LocallyOfFinitePresentation ((overToScheme T).map ((affineOpenFamily T X).f i)) :=
-  inferInstanceAs (LocallyOfFinitePresentation (Scheme.Opens.ι i.down.val))
+    AlgebraicGeometry.LocallyOfFinitePresentation ((overToScheme T).map ((affineOpenFamily T X).f i)) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Scheme.Opens.ι i.down.val))
 
 end OverSlice
 
@@ -499,8 +501,8 @@ variable {κ : Cardinal.{u}} {T : SchemeBelow κ} (J : GrothendieckTopology (Ove
 every universal homeomorphism locally of finite presentation onto the underlying scheme of an
 object. -/
 private abbrev CoversUniversalHomeomorphisms : Prop :=
-  ∀ (X : Over T) (Y : Scheme.{u}) (f : Y ⟶ (overToScheme T).obj X) (hY : Y.size < κ),
-    UniversalHomeomorphism f → LocallyOfFinitePresentation f →
+  ∀ (X : Over T) (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ (overToScheme T).obj X) (hY : (AlgebraicGeometry.Scheme.size Y) < κ),
+    UniversalHomeomorphism f → AlgebraicGeometry.LocallyOfFinitePresentation f →
       (singletonFamily T f hY).sieve₀ ∈ J X
 
 /-- A topology on a slice of a size-bounded category of schemes sees the family of affine
@@ -511,9 +513,9 @@ private abbrev CoversAffineOpens : Prop :=
 /-- A sieve containing the one member family on a universal homeomorphism locally of finite
 presentation onto an object is covering. -/
 private theorem mem_of_singletonFamily (hJ : CoversUniversalHomeomorphisms J) {X : Over T}
-    (S : Sieve X) {Y : Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X) (hf : UniversalHomeomorphism f)
-    [LocallyOfFinitePresentation f]
-    (hS : ∀ hY : Y.size < κ, S.arrows (overHomOfHom T f hY)) : S ∈ J X := by
+    (S : Sieve X) {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (overToScheme T).obj X) (hf : UniversalHomeomorphism f)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hS : ∀ hY : (AlgebraicGeometry.Scheme.size Y) < κ, S.arrows (overHomOfHom T f hY)) : S ∈ J X := by
   have hY := size_lt_of_universalHomeomorphism f hf X.left.property
   refine J.superset_covering ?_ (hJ X Y f hY hf inferInstance)
   rw [Sieve.generate_le_iff]
@@ -524,7 +526,7 @@ private theorem mem_of_singletonFamily (hJ : CoversUniversalHomeomorphisms J) {X
 affine underlying scheme, is. -/
 private theorem mem_of_affineOpenFamily (hJ' : CoversAffineOpens J) {X : Over T} (S : Sieve X)
     (h : ∀ i : (affineOpenFamily T X).I₀,
-      IsAffine ((overToScheme T).obj ((affineOpenFamily T X).X i)) →
+      AlgebraicGeometry.IsAffine ((overToScheme T).obj ((affineOpenFamily T X).X i)) →
         S.pullback ((affineOpenFamily T X).f i) ∈ J _) : S ∈ J X := by
   refine J.transitive (hJ' X) _ ?_
   intro V p hp
@@ -535,8 +537,8 @@ private theorem mem_of_affineOpenFamily (hJ' : CoversAffineOpens J) {X : Over T}
 /-- Over an object with affine underlying scheme, a global function on the absolute weak
 normalization lifts to the structure sheaf along a covering. -/
 private theorem imageSieve_mem_of_isAffine (hJ : CoversUniversalHomeomorphisms J) (X : Over T)
-    [IsAffine ((overToScheme T).obj X)]
-    (s : Γ(((overToScheme T).obj X).absoluteWeakNormalization, ⊤)) :
+    [AlgebraicGeometry.IsAffine ((overToScheme T).obj X)]
+    (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((overToScheme T).obj X)), ⊤)) :
     Presheaf.imageSieve (absoluteWeakNormalizationSectionsMap (overToScheme T)) (U := X) s
       ∈ J X := by
   obtain ⟨Y, f, y, hf, hfp, _, hy⟩ :=
@@ -546,18 +548,18 @@ private theorem imageSieve_mem_of_isAffine (hJ : CoversUniversalHomeomorphisms J
 /-- Over an object with affine underlying scheme, two global functions with the same pullback
 to the absolute weak normalization agree along a covering. -/
 private theorem equalizerSieve_mem_of_isAffine (hJ : CoversUniversalHomeomorphisms J)
-    (X : Over T) [IsAffine ((overToScheme T).obj X)] (x y : Γ((overToScheme T).obj X, ⊤))
+    (X : Over T) [AlgebraicGeometry.IsAffine ((overToScheme T).obj X)] (x y : Γ((overToScheme T).obj X, ⊤))
     (h : (absoluteWeakNormalizationSectionsMap (overToScheme T)).app (op X) x =
       (absoluteWeakNormalizationSectionsMap (overToScheme T)).app (op X) y) :
-    Presheaf.equalizerSieve (F := (overToScheme T).op ⋙ Scheme.Γ) (X := op X) x y ∈ J X := by
+    Presheaf.equalizerSieve (F := (overToScheme T).op ⋙ AlgebraicGeometry.Scheme.Γ) (X := op X) x y ∈ J X := by
   rw [absoluteWeakNormalizationSectionsMap_app_apply,
     absoluteWeakNormalizationSectionsMap_app_apply] at h
-  have hz : ((overToScheme T).obj X).absoluteWeakNormalizationHom.appTop.hom (x - y) = 0 := by
+  have hz : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom ((overToScheme T).obj X)).appTop.hom (x - y) = 0 := by
     rw [map_sub, h, sub_self]
   obtain ⟨Z, f, hf, hfp, _, hzero⟩ :=
     exists_universalHomeomorphism_kill_of_isAffine ((overToScheme T).obj X) _ hz
   exact mem_of_singletonFamily J hJ _ f hf fun _ ↦
-    sub_eq_zero.mp ((map_sub (Scheme.Hom.appTop f).hom x y).symm.trans hzero)
+    sub_eq_zero.mp ((map_sub (AlgebraicGeometry.Scheme.Hom.appTop f).hom x y).symm.trans hzero)
 
 /-- **Clause (2) of Stacks 0EVU.** Every global function on the absolute weak normalization of
 an object is, along a covering of that object, pulled back from global functions on the
@@ -587,7 +589,7 @@ end Slice
 
 section Sieves
 
-variable (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A ph covering family of an object of a big ph site generates a covering sieve, because the
 site contains a combinatorially equivalent family. -/
@@ -598,7 +600,7 @@ private theorem sieve₀_mem_topology {X : B.Schemes} (E : PreZeroHypercover.{u 
   change X = Vbase at he
   subst he
   change Sieve.generate E.presieve₀ ∈ B.topology X
-  rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
+  rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
   exact Precoverage.generate_mem_toGrothendieck ((B.mem_precoverage_iff).2 ⟨Vfam, rfl, hV⟩)
 
 /-- A family in the big ph category over `S` whose underlying family of schemes is a ph
@@ -634,7 +636,7 @@ end Sieves
 
 section LocallyBijective
 
-variable (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clause (2) of Stacks 0EVU.** Every global function on the absolute weak normalization of
 an object of a big ph site is, along a ph covering of that object, pulled back from a global
@@ -661,7 +663,7 @@ of the statement, that the target is a sheaf, is Stacks 0EVT. -/
 theorem existsUnique_hom_absoluteWeakNormalizationSections
     (G : (BigPHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u})
     (hG : Presheaf.IsSheaf (BigPHOver.topology B S hS) G)
-    (α : (BigPHOver.toScheme B S hS).op ⋙ Scheme.Γ ⟶ G) :
+    (α : (BigPHOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⟶ G) :
     ∃! χ : absoluteWeakNormalizationSections B S hS ⟶ G,
       absoluteWeakNormalizationSectionsMap (BigPHOver.toScheme B S hS) ≫ χ = α :=
   existsUnique_hom_of_isLocallyBijective (BigPHOver.topology B S hS) _
@@ -674,7 +676,7 @@ end LocallyBijective
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The one member family on a universal homeomorphism locally of finite presentation onto an
 object of the big h category over `S` generates a covering sieve: it is a ph covering whose
@@ -740,9 +742,9 @@ theorem isSheaf_absoluteWeakNormalizationSections :
   refine isSheaf_of_isZariskiSheaf_of_isProperFinitePresentationSheaf hz
     (isProperFinitePresentationSheaf_of_affine hz ?_)
   intro X Y f hX hproper hsurj _
-  have _ : IsAffine (F.obj X) := hX
-  have _ : IsProper (F.map f) := hproper
-  have _ : Surjective (F.map f) := hsurj
+  have _ : AlgebraicGeometry.IsAffine (F.obj X) := hX
+  have _ : AlgebraicGeometry.IsProper (F.map f) := hproper
+  have _ : AlgebraicGeometry.Surjective (F.map f) := hsurj
   rw [← Presieve.ofArrows_pUnit,
     Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks F
       absoluteWeakNormalizationSectionTypes, Presieve.map_ofArrows]
@@ -758,7 +760,7 @@ structure sheaf on the big h site. -/
 theorem existsUnique_hom_absoluteWeakNormalizationSections
     (G : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u})
     (hG : Presheaf.IsSheaf (BigHOver.topology B S hS) G)
-    (α : (BigHOver.toScheme B S hS).op ⋙ Scheme.Γ ⟶ G) :
+    (α : (BigHOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⟶ G) :
     ∃! χ : absoluteWeakNormalizationSectionsOver (BigHOver.toScheme B S hS) ⟶ G,
       absoluteWeakNormalizationSectionsMap (BigHOver.toScheme B S hS) ≫ χ = α :=
   existsUnique_hom_of_isLocallyBijective (BigHOver.topology B S hS) _
@@ -768,3 +770,4 @@ theorem existsUnique_hom_absoluteWeakNormalizationSections
 end BigHOver
 
 end AlgebraicGeometry
+end Stacks

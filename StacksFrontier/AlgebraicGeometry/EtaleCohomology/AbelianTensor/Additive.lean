@@ -42,8 +42,8 @@ images of total complexes of the tensor product.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -53,24 +53,24 @@ universe w u v
 
 namespace AddCommGrpCat
 
-attribute [local instance] AddCommGrpCat.monoidalCategory
+attribute [local instance] Stacks.AddCommGrpCat.monoidalCategory
 
 /-- **The tensor product of abelian groups is additive in each variable**, at any universe: the
 equivalence with modules over a copy of `ℤ` is monoidal, faithful and additive, and the tensor
 product of modules is additive in each variable. -/
-instance monoidalPreadditive_general : MonoidalPreadditive AddCommGrpCat.{w} := by
-  let : (uliftIntEquivalence.{w}).inverse.Monoidal := by
-    change (Monoidal.equivalenceTransported (uliftIntEquivalence.{w})).inverse.Monoidal
+instance _root_.Stacks.AddCommGrpCat.monoidalPreadditive_general : MonoidalPreadditive AddCommGrpCat.{w} := by
+  let : (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}).inverse.Monoidal := by
+    change (Monoidal.equivalenceTransported (Stacks.AddCommGrpCat.uliftIntEquivalence.{w})).inverse.Monoidal
     infer_instance
-  let : (uliftIntEquivalence.{w}).inverse.Additive :=
-    (uliftIntEquivalence.{w}).inverse.additive_of_preserves_binary_products
-  exact monoidalPreadditive_of_faithful (uliftIntEquivalence.{w}).inverse
+  let : (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}).inverse.Additive :=
+    (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}).inverse.additive_of_preserves_binary_products
+  exact monoidalPreadditive_of_faithful (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}).inverse
 
 end AddCommGrpCat
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 attribute [local instance] AddCommGrpCat.monoidalCategory AddCommGrpCat.braidedCategoryGeneral
   AddCommGrpCat.monoidalClosedGeneral etaleAbelianMonoidalCategory
@@ -81,9 +81,9 @@ variable (X : Scheme.{u})
 variable.** -/
 instance etaleAbelianMonoidalPreadditive :
     MonoidalPreadditive (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   letI := isMonoidal_W_smallEtale.{u, v} X
-  Sheaf.monoidalPreadditive X.smallEtaleTopology
+  CategoryTheory.Sheaf.monoidalPreadditive X.smallEtaleTopology
 
 /-- **Every double complex of abelian étale sheaves has a total complex**: the antidiagonals of
 `ℤ × ℤ` are countable, and abelian sheaves on the small étale site have countable coproducts. -/
@@ -91,7 +91,7 @@ instance etaleAbelian_hasTotal
     (K : HomologicalComplex₂ (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)) :
     K.HasTotal (ComplexShape.up ℤ) :=
-  fun _ ↦ Scheme.hasColimit_sheaf_smallEtaleTopology.{u, v} X _
+  fun _ ↦ Stacks.AlgebraicGeometry.Scheme.hasColimit_sheaf_smallEtaleTopology.{u, v} X _
 
 /-- Total complexes of the tensor product of two complexes of abelian étale sheaves exist. -/
 instance etaleAbelianTensor_hasMapBifunctor

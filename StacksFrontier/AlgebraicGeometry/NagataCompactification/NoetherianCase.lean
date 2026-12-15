@@ -48,23 +48,25 @@ and the affine members of the cover are both handled by
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Compactifiability passes from an open to a smaller open.** If `V ≤ W` are opens of `X` and
 `V` is compactifiable over `S`, then the inverse image of `V` in `W` — which is `V` again — is
 compactifiable over `S` as an open of `W`. -/
-theorem hasCompactification_restrict_of_le {X S : Scheme.{u}} (f : X ⟶ S) {V W : X.Opens}
-    (hVW : V ≤ W) [QuasiCompact (Scheme.Opens.isoOfLE hVW).hom]
+theorem hasCompactification_restrict_of_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {V W : X.Opens}
+    (hVW : V ≤ W) [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.isoOfLE hVW).hom]
     (h : HasCompactification (V.ι ≫ f)) :
     HasCompactification ((W.ι ⁻¹ᵁ V).ι ≫ (W.ι ≫ f)) := by
-  have : IsOpenImmersion (Scheme.Opens.isoOfLE hVW).hom := IsOpenImmersion.of_isIso _
+  have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.isoOfLE hVW).hom := AlgebraicGeometry.IsOpenImmersion.of_isIso _
   refine HasCompactification.of_eq ?_
-    (HasCompactification.of_isOpenImmersion (Scheme.Opens.isoOfLE hVW).hom h)
-  rw [← Category.assoc, Scheme.Opens.isoOfLE_hom_ι, Category.assoc]
+    (HasCompactification.of_isOpenImmersion (AlgebraicGeometry.Scheme.Opens.isoOfLE hVW).hom h)
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoOfLE_hom_ι, Category.assoc]
 
 /-- **Nagata compactification over a Noetherian base.** A separated morphism of finite type to a
 Noetherian scheme is compactifiable.
@@ -74,20 +76,20 @@ open. Each member is affine, hence quasi-affine, hence compactifiable; adding th
 time, the union so far and the next member are two opens with dense intersection, so
 [Stacks, Tag 0F40] compactifies their union. -/
 @[sga "4 XVII 3.2.2" "(ii)", sga "4½ Arcata 4.5.1" "more general", sga "7 XIII 2.1.6"]
-theorem hasCompactification_of_isNoetherian {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S]
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] : HasCompactification f := by
+theorem hasCompactification_of_isNoetherian {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f] : HasCompactification f := by
   classical
-  have hX : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hX : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   obtain ⟨F, U, hFaffine, hFcover, hFle, hUdense⟩ :=
     exists_finite_dense_affine_open_cover (X := X)
   -- The empty open: empty, hence affine, hence quasi-affine.
   have hbot : HasCompactification ((⊥ : X.Opens).ι ≫ f) := by
-    have : IsEmpty ((⊥ : X.Opens) : Scheme.{u}) := ⟨fun x => x.property⟩
+    have : IsEmpty ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}) := ⟨fun x => x.property⟩
     exact HasCompactification.of_isQuasiAffine _
   -- A member of the cover: affine, hence quasi-affine.
   have hmem : ∀ V ∈ F, HasCompactification (V.ι ≫ f) := by
     intro V hV
-    have : IsAffine ((V : X.Opens) : Scheme.{u}) := hFaffine V hV
+    have : AlgebraicGeometry.IsAffine ((V : X.Opens) : AlgebraicGeometry.Scheme.{u}) := hFaffine V hV
     exact HasCompactification.of_isQuasiAffine _
   -- Compactifiability of an open depends only on the open.
   have hcongr : ∀ {V W : X.Opens}, V = W → HasCompactification (V.ι ≫ f) →
@@ -139,9 +141,10 @@ theorem hasCompactification_of_isNoetherian {X S : Scheme.{u}} (f : X ⟶ S) [Is
     exact Finset.le_sup (f := id) hVF hxV
   have htop : HasCompactification ((⊤ : X.Opens).ι ≫ f) :=
     hcongr hFtop (key F Finset.Subset.rfl)
-  have : IsOpenImmersion X.topIso.inv := IsOpenImmersion.of_isIso _
+  have : AlgebraicGeometry.IsOpenImmersion X.topIso.inv := AlgebraicGeometry.IsOpenImmersion.of_isIso _
   refine HasCompactification.of_eq ?_
     (HasCompactification.of_isOpenImmersion X.topIso.inv htop)
-  rw [← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.id_comp]
 
 end AlgebraicGeometry
+end Stacks

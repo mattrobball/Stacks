@@ -108,9 +108,10 @@ at that hom universe the covering class is
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -134,9 +135,9 @@ universe is `u + 1` because that is where the covering families of the big fppf 
 indexed; at hom universe `u`, on an essentially small site, the same class is
 `AlgebraicGeometry.Stack.hasEnoughObjects_isAffineOver_of_essentiallySmall`. -/
 theorem hasEnoughObjects_isAffineOver {𝒳 : Type v} [Category.{u + 1} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) :
-    (BigFppfOver.associatedTopology B S hS p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (p.obj x)) := by
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (BigFppfOver.associatedTopology B S hS p .fppf)
+      (fun x => IsAffineOver B S hS (p.obj x))) := by
   intro x
   obtain ⟨I, y, φ, hyaff, hcov⟩ := FibredSite.exists_affine_ofArrows B S hS p hp x
   exact ⟨I, y, φ, hcov, hyaff⟩
@@ -144,7 +145,7 @@ theorem hasEnoughObjects_isAffineOver {𝒳 : Type v} [Category.{u + 1} 𝒳]
 section
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The structure sheaf of rings on the fppf site of a category fibred in groupoids: the sheaf of
 **Stacks 06TV** at the fppf topology, read through the forgetful functor to rings so that module
@@ -182,7 +183,7 @@ def HasAffineAcyclicLqcFbcModules : Prop :=
   ∀ F : fppfSiteModules B S hS p hp,
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp F.val →
     ∀ x : 𝒳, IsAffineOver B S hS (p.obj x) → ∀ i : ℕ, 0 < i →
-      IsZero (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
+      IsZero (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
         (.op x)).rightDerived i).obj F)
 
 /-- **The convergence criterion of Stacks 0D6P with `d = 0` on the fppf site of a category fibred
@@ -201,8 +202,8 @@ theorem isIso_to_isDerivedLimit_truncGETower_of_lqcFbc
     (K : DerivedCategory (fppfSiteModules B S hS p hp))
     (hK : ∀ i : ℤ, IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp
       ((DerivedCategory.homologyFunctor (fppfSiteModules B S hS p hp) i).obj K).val)
-    (hB : (BigFppfOver.associatedTopology B S hS p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (p.obj x)))
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (BigFppfOver.associatedTopology B S hS p .fppf)
+      (fun x => IsAffineOver B S hS (p.obj x))))
     (hvan : HasAffineAcyclicLqcFbcModules B E h S hS p hp)
     [HasProduct fun n : ℕ ↦ (fppfTruncGETower B S hS p hp K).obj ⟨n⟩]
     (L : DerivedCategory (fppfSiteModules B S hS p hp)) (c : K ⟶ L)
@@ -236,11 +237,11 @@ theorem exists_isDerivedLimit_truncGETower_of_lqcFbc
     (K : DerivedCategory (fppfSiteModules B S hS p hp))
     (hK : ∀ i : ℤ, IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp
       ((DerivedCategory.homologyFunctor (fppfSiteModules B S hS p hp) i).obj K).val)
-    (hB : (BigFppfOver.associatedTopology B S hS p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (p.obj x)))
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (BigFppfOver.associatedTopology B S hS p .fppf)
+      (fun x => IsAffineOver B S hS (p.obj x))))
     (hvan : HasAffineAcyclicLqcFbcModules B E h S hS p hp) :
     ∃ _ : HasProduct fun n : ℕ ↦ (fppfTruncGETower B S hS p hp K).obj ⟨n⟩,
-      IsDerivedLimit (fppfTruncGETower B S hS p hp K) K := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit (fppfTruncGETower B S hS p hp K) K := by
   have hprod := Stacks.Cohomology.HypercohomologyEdge.hasProduct_truncGETower
     (fppfSiteRingSheaf B S hS p hp) K
   refine ⟨hprod, ?_⟩
@@ -267,7 +268,7 @@ class of the source's proof discharged by
 statement of Stacks 08IY with every hypothesis discharged is
 `AlgebraicGeometry.Stack.exists_isDerivedLimit_truncGETower_of_lqcFbc_of_essentiallySmall`. -/
 theorem exists_isDerivedLimit_truncGETower_of_lqcFbc' {𝒳 : Type v} [Category.{u + 1} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
     [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [EnoughInjectives (fppfSiteModules B S hS p hp)]
@@ -276,7 +277,7 @@ theorem exists_isDerivedLimit_truncGETower_of_lqcFbc' {𝒳 : Type v} [Category.
       ((DerivedCategory.homologyFunctor (fppfSiteModules B S hS p hp) i).obj K).val)
     (hvan : HasAffineAcyclicLqcFbcModules B E h S hS p hp) :
     ∃ _ : HasProduct fun n : ℕ ↦ (fppfTruncGETower B S hS p hp K).obj ⟨n⟩,
-      IsDerivedLimit (fppfTruncGETower B S hS p hp K) K :=
+      CategoryTheory.Pretriangulated.IsDerivedLimit (fppfTruncGETower B S hS p hp K) K :=
   exists_isDerivedLimit_truncGETower_of_lqcFbc B E h S hS p hp K hK
     (hasEnoughObjects_isAffineOver B S hS p hp) hvan
 
@@ -284,7 +285,7 @@ theorem exists_isDerivedLimit_truncGETower_of_lqcFbc' {𝒳 : Type v} [Category.
 section Satisfiable
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) [UnivLE.{v, u}] [UnivLE.{w, u}]
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [UnivLE.{v, u}] [UnivLE.{w, u}]
   [HasWeakSheafify (associatedTopology B S hS p B.topology) AddCommGrpCat.{u}]
   [(associatedTopology B S hS p B.topology).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -311,3 +312,4 @@ end Satisfiable
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

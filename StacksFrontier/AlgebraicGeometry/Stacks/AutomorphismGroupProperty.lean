@@ -77,15 +77,17 @@ than a theorem. The same remark applies verbatim to smooth and proper.
 * [Stacks Project, Tag 04XG](https://stacks.math.columbia.edu/tag/04XG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0DTU.** Let `P` be a property of algebraic spaces over fields and let `q` be a point
@@ -160,3 +162,4 @@ end AlgebraicGeometry.Stack
 
 end
 
+end Stacks

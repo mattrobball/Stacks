@@ -45,9 +45,10 @@ a finite power.
 * [Stacks Project, Tag 03TO](https://stacks.math.columbia.edu/tag/03TO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -462,7 +463,7 @@ end FreeExact
 
 section Total
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {C₁ C₂ E : Type*} [Category* C₁] [Category* C₂] [Category* E]
   [Abelian C₁] [Abelian C₂] [Abelian E] (G : C₁ ⥤ C₂ ⥤ E) [G.Additive]
@@ -548,7 +549,7 @@ end Total
 
 section Columns
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {C₁ C₂ E : Type*} [Category* C₁] [Category* C₂] [Category* E]
   [Abelian C₁] [Abelian C₂] [Abelian E] (G : C₁ ⥤ C₂ ⥤ E) [G.Additive]
@@ -600,7 +601,7 @@ end Columns
 
 section ThreeDegrees
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 /-- A morphism of cochain complexes which is an isomorphism in the degrees `i - 1`, `i` and
 `i + 1` is an isomorphism on `Hⁱ`. -/
@@ -637,7 +638,7 @@ end ThreeDegrees
 
 section Projective
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 /-- **A finitely generated module is projective when tensoring a free presentation of it with
 every finite right module stays exact.** This is the projectivity criterion of the proof of
@@ -758,7 +759,7 @@ end Projective
 
 section Criterion
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -967,7 +968,7 @@ lemma isZero_homology_ordinary_of_isZero_homology_mapBifunctor [Finite Λ] [Smal
         (𝟙 F) D.ordinary (ComplexShape.up ℤ)) i).1 h₂)
   have h₄ : IsZero ((((D.ordinary.obj M).mapHomologicalComplex (ComplexShape.up ℤ)).obj F).homology
       i) :=
-    h₃.of_iso ((homologyFunctor _ _ i).mapIso (singleLeftIsoMapBifunctor D.ordinary M F))
+    h₃.of_iso ((homologyFunctor _ _ i).mapIso (HomologicalComplex.singleLeftIsoMapBifunctor D.ordinary M F))
   have : QuasiIso (T.πTruncGE 0) := inferInstance
   let eD : DerivedCategory.Q.obj ((single _ (ComplexShape.up ℤ) 0).obj M) ≅ K :=
     DerivedCategory.Q.mapIso eU.symm ≪≫ (asIso (DerivedCategory.Q.map (T.πTruncGE 0))).symm ≪≫
@@ -1078,3 +1079,4 @@ end Criterion
 end StacksDraft.Perfect.TorTotal
 
 end
+end Stacks

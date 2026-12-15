@@ -49,9 +49,10 @@ topoi at `RingedSite.{u, u, u}`, as for the map of Stacks 08JF it is built from
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.SiteModules
 
@@ -143,3 +144,4 @@ def globalDerivedHomPullbackMap
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

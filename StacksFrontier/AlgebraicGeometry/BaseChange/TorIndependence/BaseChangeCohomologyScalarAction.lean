@@ -53,15 +53,17 @@ multiplication.
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section RestrictSmul
 
@@ -124,3 +126,4 @@ end MapSmul
 end RingTheory.TorIndependence
 
 end
+end Stacks

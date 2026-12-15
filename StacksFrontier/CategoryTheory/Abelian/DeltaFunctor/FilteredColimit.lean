@@ -68,9 +68,10 @@ applied to the pointwise exact short complexes of diagrams.
 * [Stacks Project, Tag 079H](https://stacks.math.columbia.edu/tag/079H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty ZeroObject
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty ZeroObject
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ w
 
@@ -274,3 +275,4 @@ end DeltaFunctor
 end CategoryTheory
 
 end
+end Stacks

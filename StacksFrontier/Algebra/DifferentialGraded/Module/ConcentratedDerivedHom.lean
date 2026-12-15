@@ -80,10 +80,11 @@ the `R`-linearity the differential graded structure asks for is the restriction 
   category computed by a resolution.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped DirectSum
+open _root_.CategoryTheory
+open scoped _root_.DirectSum
 
 universe u
 
@@ -958,3 +959,4 @@ end Augmentation
 end DifferentialGradedModule
 
 end
+end Stacks

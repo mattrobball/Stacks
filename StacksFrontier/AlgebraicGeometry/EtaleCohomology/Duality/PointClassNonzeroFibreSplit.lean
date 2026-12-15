@@ -55,7 +55,7 @@ attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 /-- `Rf₁_! ≅ Rf₂_!` for equal morphisms, through the transported compactification. -/
 def derivedLowerShriekIsoOfEq {X Y : Scheme.{u}} {f₁ f₂ : X ⟶ Y} (h : f₁ = f₂)
-    (j₂ : CompactificationOf (Over.mk f₂)) (Λ : Type) [Ring Λ] :
+    (j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f₂)) (Λ : Type) [Ring Λ] :
     derivedLowerShriek.{u, 0} f₁ (h.symm ▸ j₂) Λ ≅ derivedLowerShriek.{u, 0} f₂ j₂ Λ := by
   subst h
   exact Iso.refl _
@@ -91,7 +91,7 @@ theorem exists_nsmul_eq_id_of_ne_zero {S : Scheme.{u}} (i : Spec (.of k) ⟶ S)
 
 variable {U S : Scheme.{u}} (g : U ⟶ S) [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g]
   [CompactSpace S] [QuasiSeparatedSpace S]
-  (jg : CompactificationOf (Over.mk g))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
   (hf : ∀ y : S, topologicalKrullDim (jg.toBase.fiber y) ≤ 1)
   (ν : etaleModuleInverseImage.{u, 0} (ZMod ℓ) g ⋙ DerivedCategory.Plus.singleFunctor _ 0 ⋙
     derivedLowerShriek.{u, 0} g jg (ZMod ℓ) ⋙ DerivedCategory.Plus.homologyFunctor _ 2 ≅
@@ -113,8 +113,8 @@ def derivedLowerShriekDirectImageSingleIso (i' : Spec (.of k) ⟶ S) [IsClosedIm
       ((Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso
         (etaleModuleDirectImage.{u, 0} (ZMod ℓ) p) 0).app _) ≪≫
     ((derivedLowerShriekCompDirectImageIsoOfIsFinite (ZMod ℓ) p g jg
-      (hp.symm ▸ CompactificationOf.ofProper i')).app ⟨L₀, hL₀⟩).symm ≪≫
-    (derivedLowerShriekIsoOfEq hp (CompactificationOf.ofProper i') (ZMod ℓ)).app L₀ ≪≫
+      (hp.symm ▸ AlgebraicGeometry.CompactificationOf.ofProper i')).app ⟨L₀, hL₀⟩).symm ≪≫
+    (derivedLowerShriekIsoOfEq hp (AlgebraicGeometry.CompactificationOf.ofProper i') (ZMod ℓ)).app L₀ ≪≫
     (derivedLowerShriekOfProperIso (ZMod ℓ) i').app L₀ ≪≫
     ((Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso
       (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i') 0).app _).symm
@@ -127,7 +127,7 @@ the closed `k`-point `i' = g ∘ p` and `δ ∈ Ext²_U(p_* Λ, g⁻¹ i'_* Λ)`
 `H⁰(Rg_!(δ)) ≠ 0`, some `σ : i'_* Λ ⟶ Rg_!(p_* Λ)` has `t ∘ Rg_!(δ) ∘ σ = 𝟙`. -/
 theorem exists_section_of_homology_map_ne_zero (i' : Spec (.of k) ⟶ S) [IsClosedImmersion i']
     (p : Spec (.of k) ⟶ U) [IsClosedImmersion p] (hp : p ≫ g = i')
-    (δ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := Spec (.of k)) ℓ))
+    (δ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := Spec (.of k)) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) g).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i').obj (unitSheaf (X := Spec (.of k)) ℓ))) 2)
     (hδ : (DerivedCategory.Plus.homologyFunctor _ 0).map

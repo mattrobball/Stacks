@@ -75,11 +75,13 @@ sections of the restriction to the slice at `V` with sections at `V.left`, which
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,7 +93,7 @@ attribute [local instance] isGrothendieckAbelian_modules
   abelian_chartLocalizationModules abelian_chartModules
   additive_chartLocalizationReindex additive_representedSchemeReindex
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-- **Sections cross the comparison of a representable algebraic space with its scheme.**  For
@@ -104,9 +106,9 @@ identity structure map, so this is an equality and not merely an isomorphism. -/
 theorem sections_representedSchemeReindex_eq (V : BigFppfOver B S hS)
     (Z : (representedSchemeRingedSite B S hS V).C) :
     representedSchemeReindex B S hS V ⋙
-        SheafOfModules.evaluation.{u}
+        _root_.SheafOfModules.evaluation.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS V).O) (op Z) =
-      SheafOfModules.evaluation.{u}
+      _root_.SheafOfModules.evaluation.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (representedRingedSite B S hS V).O)
         (op ((representedSmallEtaleEquivalence B S hS V).inverse.obj Z)) := rfl
 
@@ -119,9 +121,9 @@ As for the other reindexing this is an equality: the reindexing is `SheafOfModul
 along the comparison with the identity structure map. -/
 theorem sections_chartLocalizationReindex_eq (W : (chartRingedSite B S hS X U).C) :
     chartLocalizationReindex B S hS X U ⋙
-        SheafOfModules.evaluation.{u}
+        _root_.SheafOfModules.evaluation.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf (chartRingedSite B S hS X U).O) (op W) =
-      SheafOfModules.evaluation.{u}
+      _root_.SheafOfModules.evaluation.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
             ((smallEtaleRingedSite B S hS X.obj X.property).over U).O)
         (op ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj W)) := rfl
@@ -139,11 +141,11 @@ theorem sections_chartSchemeReindex_eq (Z : (representedSchemeRingedSite B S hS
     ((SmallEtale.toOver B S hS X.obj).obj U)).C) :
     chartLocalizationReindex B S hS X U ⋙
         (representedSchemeReindex B S hS ((SmallEtale.toOver B S hS X.obj).obj U) ⋙
-          SheafOfModules.evaluation.{u}
+          _root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS
               ((SmallEtale.toOver B S hS X.obj).obj U)).O)
             (op Z)) =
-      SheafOfModules.evaluation.{u}
+      _root_.SheafOfModules.evaluation.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
             ((smallEtaleRingedSite B S hS X.obj X.property).over U).O)
         (op ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj
@@ -176,10 +178,10 @@ def chartTransportSectionsIso (Z : (representedSchemeRingedSite B S hS
             (smallEtaleRingedSite B S hS X.obj X.property).O) U ⋙
         (chartLocalizationReindex B S hS X U ⋙
           (representedSchemeReindex B S hS ((SmallEtale.toOver B S hS X.obj).obj U) ⋙
-            SheafOfModules.evaluation.{u}
+            _root_.SheafOfModules.evaluation.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS
                 ((SmallEtale.toOver B S hS X.obj).obj U)).O) (op Z))) ≅
-      SheafOfModules.evaluation.{u}
+      _root_.SheafOfModules.evaluation.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
         (op ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj
           ((representedSmallEtaleEquivalence B S hS
@@ -191,13 +193,13 @@ def chartTransportSectionsIso (Z : (representedSchemeRingedSite B S hS
     (Iso.refl _ : SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedSite B S hS X.obj X.property).O) U ⋙
-        SheafOfModules.evaluation.{u}
+        _root_.SheafOfModules.evaluation.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
               ((smallEtaleRingedSite B S hS X.obj X.property).over U).O)
           (op ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj
             ((representedSmallEtaleEquivalence B S hS
               ((SmallEtale.toOver B S hS X.obj).obj U)).inverse.obj Z))) ≅
-      SheafOfModules.evaluation.{u}
+      _root_.SheafOfModules.evaluation.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
         (op ((SmallEtale.chartLocalizationEquivalence B S hS X.obj U).functor.obj
           ((representedSmallEtaleEquivalence B S hS
@@ -208,3 +210,4 @@ end ChartTransport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

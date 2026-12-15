@@ -109,7 +109,7 @@ of Tag 03RW (2), is stated on the small étale site of Tag 021B, which is cut ou
 subsite inclusion, so the two sites have the same abelian sheaves
 (`AlgebraicGeometry.SmallEtale.sheafEquiv`), and a sheaf on Mathlib's site is declared
 constructible when its counterpart on the site of Tag 021B is. -/
-def IsConstructibleEtaleAbelianSheaf (B : BigEtaleSite.{u}) (X : Scheme.{u})
+def IsConstructibleEtaleAbelianSheaf (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u})
     (hX : B.Contains X)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) : Prop :=
   @AlgebraicGeometry.IsConstructibleAbelianSheaf B (B.obj X hX)
@@ -127,10 +127,10 @@ The source states this as one entry of the list of eight statements that Situati
 for, not as an assertion, so it is a predicate on the data of the situation. -/
 @[stacks 0A57 "statement (5) of Situation 0A52, as a predicate on the situation"]
 def TorsionSheafSituation.FiniteCohomologyOfIsProper (S : TorsionSheafSituation.{u, v})
-    (B : BigEtaleSite.{u}) (hX : B.Contains S.X)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X;
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains S.X)
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X;
       HasExt.{w} (Sheaf S.X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] : Prop :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
   IsProper S.structureMorphism →
     IsConstructibleEtaleAbelianSheaf.{u, v} B S.X hX S.F →
       ∀ q : ℕ, Finite (Sheaf.H.{w} S.F q)

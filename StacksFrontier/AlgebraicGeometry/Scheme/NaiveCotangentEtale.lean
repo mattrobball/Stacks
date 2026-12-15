@@ -41,7 +41,7 @@ cohomology sheaves `H⁻¹(NL_{X/S})` and `H⁰(NL_{X/S})` vanish.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 open Stacks.RelativeDifferentialStalk (algebraStalk)
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 
 universe u
 
@@ -111,7 +111,7 @@ theorem injective_stalkFunctor_map_naiveCotangentComplex_d (x : X)
     Function.Injective ((stalkFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology X.toRingedSpace.carrier) X.toRingedSpace.sheaf) x).map
-      ((Scheme.naiveCotangentComplex f).d (-1) 0)) := by
+      ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).d (-1) 0)) := by
   let A := inverseImageSheaf f.toLRSHom.toShHom
   let B := X.toRingedSpace.sheaf
   let a := inverseImageStructureMap f.toLRSHom.toShHom
@@ -129,7 +129,7 @@ theorem injective_cotangentComplex_stalk (x : X)
     (h : Function.Injective ((stalkFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology X.toRingedSpace.carrier) X.toRingedSpace.sheaf) x).map
-      ((Scheme.naiveCotangentComplex f).d (-1) 0))) :
+      ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).d (-1) 0))) :
     letI := algebraStalk (inverseImageStructureMap f.toLRSHom.toShHom).hom x
     Function.Injective (Algebra.Generators.self
       (ToType (TopCat.Presheaf.stalk (inverseImageSheaf f.toLRSHom.toShHom).obj x))
@@ -151,7 +151,7 @@ theorem injective_stalkFunctor_map_naiveCotangentComplex_d_iff (x : X) :
     (Function.Injective ((stalkFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (J := Opens.grothendieckTopology X.toRingedSpace.carrier) X.toRingedSpace.sheaf) x).map
-        ((Scheme.naiveCotangentComplex f).d (-1) 0)) ↔
+        ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).d (-1) 0)) ↔
       Function.Injective (Algebra.Generators.self
         (ToType (TopCat.Presheaf.stalk (inverseImageSheaf f.toLRSHom.toShHom).obj x))
         (ToType (TopCat.Presheaf.stalk
@@ -161,7 +161,7 @@ theorem injective_stalkFunctor_map_naiveCotangentComplex_d_iff (x : X) :
 /-- **`NL_{X/S}` is exact in degree `-1` exactly when the cotangent complex of every stalk
 algebra is injective.** -/
 theorem exactAt_negOne_naiveCotangentComplex_iff :
-    (Scheme.naiveCotangentComplex f).ExactAt (-1) ↔
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex f).ExactAt (-1) ↔
       ∀ x : X, letI := algebraStalk (inverseImageStructureMap f.toLRSHom.toShHom).hom x
         Function.Injective (Algebra.Generators.self
           (ToType (TopCat.Presheaf.stalk (inverseImageSheaf f.toLRSHom.toShHom).obj x))
@@ -174,14 +174,14 @@ theorem exactAt_negOne_naiveCotangentComplex_iff :
   refine forall_congr' fun x => ?_
   rw [HomologicalComplex.exactAt_iff' _ (-2) (-1) 0 (by simp) (by simp),
     ShortComplex.exact_iff_mono _ (((stalkFunctor _ x).map_isZero
-      (Scheme.naiveCotangentComplex_isZero_X f (-2) (by decide) (by decide))).eq_zero_of_src _),
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f (-2) (by decide) (by decide))).eq_zero_of_src _),
     ModuleCat.mono_iff_injective]
   exact injective_stalkFunctor_map_naiveCotangentComplex_d_iff f x
 
 /-- **`H⁻¹(NL_{X/S}) = 0` exactly when the cotangent complex of every stalk algebra is
 injective.** -/
 theorem isZero_homology_negOne_naiveCotangentComplex_iff :
-    IsZero ((Scheme.naiveCotangentComplex f).homology (-1)) ↔
+    IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)) ↔
       ∀ x : X, letI := algebraStalk (inverseImageStructureMap f.toLRSHom.toShHom).hom x
         Function.Injective (Algebra.Generators.self
           (ToType (TopCat.Presheaf.stalk (inverseImageSheaf f.toLRSHom.toShHom).obj x))
@@ -193,9 +193,9 @@ theorem isZero_homology_negOne_naiveCotangentComplex_iff :
 /-- **`H⁰(NL_{X/S}) = 0` is formal unramifiedness.** A morphism `f` is formally unramified if
 and only if the degree-zero cohomology sheaf of `NL_{X/S}` vanishes. -/
 theorem formallyUnramified_iff_isZero_homology_zero :
-    FormallyUnramified f ↔ IsZero ((Scheme.naiveCotangentComplex f).homology 0) :=
-  (Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials f).trans
-    (Scheme.naiveCotangentComplexHomologyZeroIso f).isZero_iff.symm
+    FormallyUnramified f ↔ IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0) :=
+  (AlgebraicGeometry.Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials f).trans
+    (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso f).isZero_iff.symm
 
 /-- **The stalk criterion for formal smoothness of the stalk map.** For a formally unramified
 `f`, the stalk map of `f` at `x` is formally smooth exactly when the cotangent complex of the
@@ -236,11 +236,11 @@ variable {X S : Scheme.{u}}
 étale if and only if it is locally of finite presentation and both cohomology sheaves
 `H⁻¹(NL_{X/S})` and `H⁰(NL_{X/S})` of its naive cotangent complex vanish. -/
 @[stacks 0G7Z]
-theorem etale_iff_locallyOfFinitePresentation_and_isZero_naiveCotangentHomology (f : X ⟶ S) :
+theorem _root_.Stacks.AlgebraicGeometry.etale_iff_locallyOfFinitePresentation_and_isZero_naiveCotangentHomology (f : X ⟶ S) :
     Etale f ↔
       (LocallyOfFinitePresentation f ∧
-        IsZero ((Scheme.naiveCotangentComplex f).homology (-1)) ∧
-        IsZero ((Scheme.naiveCotangentComplex f).homology 0)) := by
+        IsZero ((Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)) ∧
+        IsZero ((Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0)) := by
   constructor
   · intro _
     exact ⟨inferInstance,

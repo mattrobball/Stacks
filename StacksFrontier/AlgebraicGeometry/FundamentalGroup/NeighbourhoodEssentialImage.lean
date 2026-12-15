@@ -65,12 +65,12 @@ universe u
 
 namespace Stacks.FundamentalGroup
 
-variable {X : Scheme.{u}} [IsNoetherian X] (Y : X.IdealSheafData) (W : Neighborhood X Y)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (Y : X.IdealSheafData) (W : Neighborhood X Y)
 
 /-- **A neighbourhood of a closed subscheme of a Noetherian scheme is Noetherian.** It is an open
 subscheme, so this is `Stacks.Coherent.isNoetherian_of_isOpenImmersion` for its inclusion. -/
 public theorem isNoetherian_neighborhood_open :
-    IsNoetherian (Neighborhood.open X Y W).toScheme :=
+    AlgebraicGeometry.IsNoetherian (Neighborhood.open X Y W).toScheme :=
   Stacks.Coherent.isNoetherian_of_isOpenImmersion (Neighborhood.open X Y W).ι
 
 /-- **Restriction from a neighbourhood at which completion is an equivalence is an equivalence.**

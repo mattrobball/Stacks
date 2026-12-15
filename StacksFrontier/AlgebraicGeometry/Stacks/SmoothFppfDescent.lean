@@ -46,15 +46,17 @@ There are no new definitions.
 * [Stacks Project, Tag 0DN7](https://stacks.math.columbia.edu/tag/0DN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DN7.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S` and let
 `g : 𝒵 ⟶ 𝒴` be surjective, flat and locally of finite presentation. If the base change
@@ -73,3 +75,4 @@ theorem isSmooth_of_baseChange
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -49,7 +49,7 @@ public def pt1 : PrimeSpectrum Poly := ⟨p1, prime_p1⟩
 /-- An open containing a point of the line contains the generic point of the line. -/
 public lemma ptL_mem_of_mem {W : Opens (PrimeSpectrum.Top Poly)} {q : PrimeSpectrum Poly}
     (hq : q ∈ W) (hqL : pL ≤ q.asIdeal) : ptL ∈ W :=
-  mem_of_le_of_mem hq hqL
+  FractionValue.mem_of_le_of_mem hq hqL
 
 /-- An open containing the generic point of the line contains the generic point of the plane.
 -/

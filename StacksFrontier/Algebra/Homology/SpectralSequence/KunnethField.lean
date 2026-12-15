@@ -40,14 +40,16 @@ sequence through the canonical comparison of `CochainComplex.DerivedTensor`.
 * [The Stacks Project, Tag 0H80](https://stacks.math.columbia.edu/tag/0H80)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CochainComplex.Kunneth
+open scoped _root_.CochainComplex
 
 universe u v w
 
@@ -100,3 +102,4 @@ public theorem nonempty_kunnethIso_of_field (k : Type u) [Field k] :
 end CochainComplex.Kunneth
 
 end
+end Stacks

@@ -187,7 +187,7 @@ isomorphism has `baseChangeAlgebraHom` for its components. -/
 public noncomputable def baseChangeIsoOfHyps {T S : Scheme.{u}} (g : T ⟶ S) :
     (affineQuasicoherentEquivalence S).functor ⋙
         ObjectProperty.lift _ ((IsQuasicoherentAlgebra S).ι ⋙ algebraPullback g) (hqc g) ≅
-      (affineBaseChange g).op ⋙ (affineQuasicoherentEquivalence T).functor :=
+      (AlgebraicGeometry.affineBaseChange g).op ⋙ (affineQuasicoherentEquivalence T).functor :=
   NatIso.ofComponents
     (fun X ↦ ObjectProperty.isoMk _
       (@asIso _ _ _ _ (baseChangeAlgebraHom g X.unop.obj)
@@ -196,11 +196,11 @@ public noncomputable def baseChangeIsoOfHyps {T S : Scheme.{u}} (g : T ⟶ S) :
       intro X Y f
       apply (IsQuasicoherentAlgebra T).ι.map_injective
       simp only [CategoryTheory.Functor.map_comp]
-      exact baseChangeAlgebraHom_naturality g ((IsAffineHomOver S).ι.map f.unop))
+      exact baseChangeAlgebraHom_naturality g ((AlgebraicGeometry.IsAffineHomOver S).ι.map f.unop))
 
 /-- The components of `baseChangeIsoOfHyps`, read in the category of all algebra sheaves, are
 the canonical base-change morphisms. -/
-public theorem baseChangeIsoOfHyps_hom_app {T S : Scheme.{u}} (g : T ⟶ S) (X : AffineOver S) :
+public theorem baseChangeIsoOfHyps_hom_app {T S : Scheme.{u}} (g : T ⟶ S) (X : AlgebraicGeometry.AffineOver S) :
     (IsQuasicoherentAlgebra T).ι.map ((baseChangeIsoOfHyps hqc hbc g).hom.app (op X)) =
       baseChangeAlgebraHom g X.obj :=
   rfl

@@ -138,7 +138,7 @@ theorem exists_affineChart_basis_conormalPiece (i : Z ⟶ X) [IsImmersion i]
     @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _
       (conormalDegreeOneIso i) hflf
   obtain ⟨UZ, hzUZ, I, hIfin, ⟨e⟩⟩ :=
-    (Scheme.Modules.isFiniteLocallyFree_iff (conormalPiece i 1)).mpr inferInstance z
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff (conormalPiece i 1)).mpr inferInstance z
   obtain ⟨U, hzU, hUle, hUcob⟩ := exists_affineChart_mem i (UZ ⊓ V) z ⟨hzUZ, hz⟩
   have hU := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val hUcob
   have hVaff : IsAffineOpen (i ⁻¹ᵁ U.val) := isAffineOpen_preimage_affineChart i U hU
@@ -295,7 +295,7 @@ theorem isQuasiRegularImmersion_of_exists_quasiRegular_affineChart (i : Z ⟶ X)
       (f : Fin c → Γ(X, U.val)), chartIdeal i U = Ideal.span (Set.range f) ∧
         RingTheory.Sequence.IsQuasiRegular Γ(X, U.val) (List.ofFn f)) :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i := by
-  refine (_root_.AlgebraicGeometry.isQuasiRegularIdealSheaf_iff_kerGeneratedBy
+  refine (AlgebraicGeometry.isQuasiRegularIdealSheaf_iff_kerGeneratedBy
     i.liftCoborder).mpr fun x hx => ?_
   rw [i.liftCoborder.isClosedEmbedding.isClosed_range.closure_eq] at hx
   obtain ⟨z, rfl⟩ := hx

@@ -90,9 +90,11 @@ a vanishing product with `f` is inherited by every homogeneous component.
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w x z
 
@@ -636,3 +638,4 @@ end Lift
 end DividedPowers.TateResolution
 
 end
+end Stacks

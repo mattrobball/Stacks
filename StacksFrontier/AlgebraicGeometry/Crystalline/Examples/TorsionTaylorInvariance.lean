@@ -43,6 +43,7 @@ The computations are done once for an arbitrary divided power ideal, for the ele
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,7 +53,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 namespace Crystalline
 
@@ -338,3 +339,4 @@ end TorsionExample
 end Crystalline
 
 end
+end Stacks

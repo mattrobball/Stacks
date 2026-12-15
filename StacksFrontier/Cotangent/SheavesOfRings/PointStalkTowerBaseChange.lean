@@ -42,14 +42,16 @@ triangle of the stalk rings.
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B D : Sheaf J CommRingCat.{max u v w}} (g : A ⟶ B) (h : B ⟶ D)
@@ -180,7 +182,7 @@ theorem pointStalkSquare_id_eq_idSquare :
       CommAlgCat.idSquare (pointStalkAlgHom J g h Φ) := by
   refine (CommAlgCat.AlgebraSquare.mk.injEq _ _ _ _ _ _).mpr ⟨?_, rfl⟩
   change ((Φ.presheafFiber (A := CommRingCat)).map (𝟙 A.obj)).hom = RingHom.id _
-  rw [Functor.map_id]
+  rw [CategoryTheory.Functor.map_id]
   rfl
 
 /-- Through the interchange `(L_{B/A} ⊗_B D)_Φ ≅ D_Φ ⊗_{B_Φ} (L_{B/A})_Φ` and the
@@ -220,3 +222,4 @@ end Stalk
 end CategoryTheory.Sheaf
 
 end
+end Stacks

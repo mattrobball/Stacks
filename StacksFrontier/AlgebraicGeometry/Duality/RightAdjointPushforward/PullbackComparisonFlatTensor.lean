@@ -31,7 +31,7 @@ sums ([Stacks, Tag 0E4I]), and the dévissage of [Stacks, Tag 0A9U] in `K` appli
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -84,15 +84,15 @@ theorem isIso_twistedInverseImageCompareWithPullbackTensor_of_flat
   have : ∀ J : Type u, PreservesColimitsOfShape (Discrete J) (twistedInverseImage f hpush) :=
     preservesColimitsOfShape_rightAdjoint_quasiCoherentDerivedPushforward_of_flat f adj
   have : ∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
-      IsIso (MonoidalProjectionFormula.projectionFormulaMap
+      IsIso (CategoryTheory.MonoidalProjectionFormula.projectionFormulaMap
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
         E K) := fun E K => by
     rw [← projectionFormulaMap_pullbackCotensorator]
     infer_instance
   obtain ⟨ι, G, hGc, hG⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory Y
-  exact MonoidalProjectionFormula.isIso_comparison_app _ adj L G hGc hG
+  exact CategoryTheory.MonoidalProjectionFormula.isIso_comparison_app _ adj L G hGc hG
     (fun i n => (nonempty_hasRightDual_of_isCompactObject Y _
-      (isCompactObject_shift (hGc i) n)).some) K
+      (CategoryTheory.isCompactObject_shift (hGc i) n)).some) K
 
 /-- **[Stacks, Tag 0E4K], for the monoidal-functor form of Equation 48.8.0.1.** Let `Y` be a
 quasi-compact and quasi-separated scheme and let `f : X ⟶ Y` be proper, flat and of finite

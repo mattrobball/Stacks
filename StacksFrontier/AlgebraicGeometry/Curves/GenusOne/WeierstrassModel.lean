@@ -29,9 +29,10 @@ plane cubic.
 * `AlgebraicGeometry.GenusOne.weierstrassModelHom_projectionOf`: it is a morphism over `k`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace MvPolynomial
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.MvPolynomial
 open Stacks.GradedSections (powSections sectionRing mul mulMap)
 open Stacks.SectionProduct (globalSection)
 open Stacks.TensorPowers (natTensorPow)
@@ -44,6 +45,7 @@ open AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -59,7 +61,7 @@ attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
 attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections.sectionAlgebra
 
-variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
+variable {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
 /-- **The comparison of the degree-zero part with the functions inverts the inclusion of
 functions**: the function `r`, read as a degree-zero element of `Γ_*(X, L)`, is sent back to
@@ -79,15 +81,15 @@ theorem degZeroRingHom_degreeZeroHom (r : Γ(X, ⊤)) :
   rw [Stacks.SectionRingProjMorphism.ToSpecZero.resTop_top,
     Stacks.SectionRingProjMorphism.ToSpecZero.resTop_top, h]
 
-variable (k : Type u) [Field k] [X.Over (Spec (.of k))]
+variable (k : Type u) [Field k] [X.Over (AlgebraicGeometry.Spec (.of k))]
 
 /-- The structure morphism of a scheme over `k`, through `Spec Γ(X, 𝒪_X)`. -/
 theorem over_eq_toSpecΓ_comp :
-    X ↘ Spec (.of k) = X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (baseRingHom k X)) := by
+    X ↘ AlgebraicGeometry.Spec (.of k) = X.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseRingHom k X)) := by
   rw [show CommRingCat.ofHom (baseRingHom k X) =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop from rfl, Spec.map_comp,
-    ← Category.assoc, ← Scheme.toSpecΓ_naturality (X ↘ Spec (.of k)), Category.assoc,
-    toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop from rfl, AlgebraicGeometry.Spec.map_comp,
+    ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality (X ↘ AlgebraicGeometry.Spec (.of k)), Category.assoc,
+    AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
 variable (hL : Stacks.Ample.IsAmple X L) (C : WeierstrassCurve k)
   (φ : MvPolynomial (Fin 3) k →ₐ[k] sectionRing L)
@@ -104,21 +106,21 @@ theorem algebraMap_mem_grading_zero [Stacks.Ample.IsInvertibleModule X L] (c : k
 /-- **The morphism `X ⟶ projOf C`**: the canonical morphism `X ⟶ Proj Γ_*(X, L)` of Stacks Tag
 01PZ followed by `Proj` of the Weierstrass presentation. -/
 def weierstrassModelHom : X ⟶ projOf C :=
-  projHomOfIsAmple L hL ≫ Proj.map (weierstrassGradedHom (Stacks.AmpleFiniteAvoidance.grading L)
+  projHomOfIsAmple L hL ≫ AlgebraicGeometry.Proj.map (weierstrassGradedHom (Stacks.AmpleFiniteAvoidance.grading L)
     C φ hker (algebraMap_mem_grading_zero L k) hv)
       (Proj.irrelevant_le_map_of_surjective _ (bijective_weierstrassRingHom C φ hker hsurj).2)
 
 /-- **The morphism `X ⟶ projOf C` lies over `k`.** -/
 theorem weierstrassModelHom_projectionOf :
-    weierstrassModelHom L k hL C φ hker hv hsurj ≫ projectionOf C = X ↘ Spec (.of k) := by
-  change (projHomOfIsAmple L hL ≫ (Proj.map (weierstrassGradedHom
+    weierstrassModelHom L k hL C φ hker hv hsurj ≫ projectionOf C = X ↘ AlgebraicGeometry.Spec (.of k) := by
+  change (projHomOfIsAmple L hL ≫ (AlgebraicGeometry.Proj.map (weierstrassGradedHom
       (Stacks.AmpleFiniteAvoidance.grading L) C φ hker (algebraMap_mem_grading_zero L k) hv)
       (Proj.irrelevant_le_map_of_surjective _ (bijective_weierstrassRingHom C φ hker hsurj).2) :
-        Proj (Stacks.AmpleFiniteAvoidance.grading L) ⟶ Proj (gradingOf C))) ≫
-      Proj.toSpecZero (gradingOf C) ≫ Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) = _
+        AlgebraicGeometry.Proj (Stacks.AmpleFiniteAvoidance.grading L) ⟶ AlgebraicGeometry.Proj (gradingOf C))) ≫
+      AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) = _
   rw [Category.assoc, Proj.map_toSpecZero_assoc,
     ← Category.assoc, Stacks.SectionRingProjMorphism.ToSpecZero.projHomOfIsAmple_toSpecZero,
-    Category.assoc, ← Spec.map_comp, ← Spec.map_comp, over_eq_toSpecΓ_comp k]
+    Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, over_eq_toSpecΓ_comp k]
   congr 2
   refine CommRingCat.hom_ext (RingHom.ext fun c => ?_)
   change degZeroRingHom L (GradedRingHom.gradedZeroRingHom _ (toGradingZeroOf C c)) =
@@ -134,15 +136,15 @@ theorem weierstrassModelHom_projectionOf :
 
 /-- **The morphism `X ⟶ projOf C` is an isomorphism** when `X ⟶ Spec Γ(X, 𝒪_X)` is universally
 closed. -/
-theorem isIso_weierstrassModelHom (hX : UniversallyClosed X.toSpecΓ) :
+theorem isIso_weierstrassModelHom (hX : AlgebraicGeometry.UniversallyClosed X.toSpecΓ) :
     IsIso (weierstrassModelHom L k hL C φ hker hv hsurj) := by
   have := Stacks.SectionRingProjMorphism.ToSpecZero.isIso_projHomOfIsAmple L hL hX
   have := isIso_map_weierstrassGradedHom (Stacks.AmpleFiniteAvoidance.grading L) C φ hker
     (algebraMap_mem_grading_zero L k) hv hsurj
-  exact IsIso.comp_isIso' (f := projHomOfIsAmple L hL) (h := (Proj.map (weierstrassGradedHom
+  exact IsIso.comp_isIso' (f := projHomOfIsAmple L hL) (h := (AlgebraicGeometry.Proj.map (weierstrassGradedHom
       (Stacks.AmpleFiniteAvoidance.grading L) C φ hker (algebraMap_mem_grading_zero L k) hv)
       (Proj.irrelevant_le_map_of_surjective _ (bijective_weierstrassRingHom C φ hker hsurj).2) :
-        Proj (Stacks.AmpleFiniteAvoidance.grading L) ⟶ Proj (gradingOf C))) inferInstance
+        AlgebraicGeometry.Proj (Stacks.AmpleFiniteAvoidance.grading L) ⟶ AlgebraicGeometry.Proj (gradingOf C))) inferInstance
     inferInstance
 
 section ZeroSection
@@ -152,7 +154,7 @@ variable {k}
 /-- The point of `Spec (Spec.map β)` at the closed point of a field is the kernel of `β`, so it
 lies in `D(r)` exactly when `β r ≠ 0`. -/
 theorem SpecMap_closedPoint_mem_basicOpen_iff {R : Type u} [CommRing R] (β : R →+* k) (r : R) :
-    Spec.map (CommRingCat.ofHom β) (IsLocalRing.closedPoint k) ∈
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) (IsLocalRing.closedPoint k) ∈
         PrimeSpectrum.basicOpen r ↔ β r ≠ 0 := by
   change r ∉ (PrimeSpectrum.comap β (IsLocalRing.closedPoint k)).asIdeal ↔ _
   rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, IsLocalRing.closedPoint,
@@ -161,7 +163,7 @@ theorem SpecMap_closedPoint_mem_basicOpen_iff {R : Type u} [CommRing R] (β : R 
 /-- **A rational point of the plane cubic outside the chart `D₊(z)` is the point at infinity**:
 a section `σ` of the plane cubic of `C` over `k` whose point does not lie in `D₊(z)` is the zero
 section `(0 : 1 : 0)`. -/
-theorem eq_zeroOf_of_notMem_basicOpenOf (C' : WeierstrassCurve k) (σ : Spec (.of k) ⟶ projOf C')
+theorem eq_zeroOf_of_notMem_basicOpenOf (C' : WeierstrassCurve k) (σ : AlgebraicGeometry.Spec (.of k) ⟶ projOf C')
     (hσ : σ ≫ projectionOf C' = 𝟙 _)
     (hpt : σ (IsLocalRing.closedPoint k) ∉ basicOpenOf C' (coordOf C' 2)) : σ = zeroOf C' := by
   have hrange : Set.range σ ⊆ Set.range (chartY C') := by
@@ -172,16 +174,16 @@ theorem eq_zeroOf_of_notMem_basicOpenOf (C' : WeierstrassCurve k) (σ : Spec (.o
       exact hpt
     rw [← hq, zeroOf_eq_chartY]
     exact ⟨_, rfl⟩
-  set τ := IsOpenImmersion.lift (chartY C') σ hrange
-  have hτσ : τ ≫ chartY C' = σ := IsOpenImmersion.lift_fac _ _ _
-  set β := (Spec.preimage τ).hom
-  have hτβ : τ = Spec.map (CommRingCat.ofHom β) := (Spec.map_preimage τ).symm
+  set τ := AlgebraicGeometry.IsOpenImmersion.lift (chartY C') σ hrange
+  have hτσ : τ ≫ chartY C' = σ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  set β := (AlgebraicGeometry.Spec.preimage τ).hom
+  have hτβ : τ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) := (AlgebraicGeometry.Spec.map_preimage τ).symm
   -- `β` is a `k`-algebra map
   have halg : ∀ a : k, β (algebraMap k (ChartYRing C') a) = a := by
-    have h1 : Spec.map (CommRingCat.ofHom β) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (ChartYRing C'))) = 𝟙 _ := by
+    have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (ChartYRing C'))) = 𝟙 _ := by
       rw [← hτβ, ← chartY_projectionOf, ← Category.assoc, hτσ, hσ]
-    rw [← Spec.map_comp, ← Spec.map_id, Spec.map_inj] at h1
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_inj] at h1
     intro a
     exact congrArg (fun g : CommRingCat.of k ⟶ CommRingCat.of k => g.hom a) h1
   -- the coordinates `X` and `Z` vanish
@@ -211,3 +213,4 @@ end ZeroSection
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

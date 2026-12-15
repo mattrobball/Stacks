@@ -32,18 +32,20 @@ Under this translation, the system of derived homomorphism sets of a relative de
   derived homomorphisms of a relative descent situation is the colimit statement for its system.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- The derived category of `𝒪`-modules on an algebraic space, in the spelling of the small étale
@@ -61,7 +63,7 @@ variable (P : DerivedPullbackComposition B S hS)
 category of algebraic spaces, with fibre `D(𝒪_X)` over `X`: the inverse image along `f` is `Lf^*`,
 the unit law is the identification `L(𝟙)^* ≅ 𝟭` and the composition comparison is the inverse of
 the identification `Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*`. -/
-def toPullbackData : PullbackData (AlgebraicSpaces B S hS) (derivedToposModules B S hS) where
+def toPullbackData : CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (derivedToposModules B S hS) where
   pull f := smallEtaleDerivedModulePullback B S hS f
   idIso X := P.idIso X
   compIso f g := (P.iso f g (f ≫ g) rfl).symm
@@ -122,12 +124,12 @@ theorem factorHom_toPullbackData {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y} 
     (φ : (smallEtaleDerivedModulePullback B S hS g).obj K ⟶
       (smallEtaleDerivedModulePullback B S hS g).obj L) :
     P.toPullbackData.factorHom h φ = P.factorHom f g k h K L φ := by
-  have key := Functor.conjHom_symm (P.iso f g k h) φ
+  have key := CategoryTheory.Functor.conjHom_symm (P.iso f g k h) φ
   have e : P.factorHom f g k h K L φ = ((P.iso f g k h).app K).inv ≫
       (smallEtaleDerivedModulePullback B S hS f).map φ ≫ ((P.iso f g k h).app L).hom :=
     Iso.homCongr_apply _ _ _
   rw [e, key]
-  unfold PullbackData.factorHom
+  unfold CategoryTheory.PullbackData.factorHom
   rw [triangle_toPullbackData]
   rfl
 
@@ -137,14 +139,14 @@ end DerivedPullbackComposition
 
 namespace RelativeDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- **The base changes of a relative descent situation, as a directed system over the chosen
 space**: the stages are the base changes `Xᵢ` at the indices at or beyond the chosen one, with
 their projections to `X₀` and their transition morphisms, and the cone is the base change `X` at
 the limit with its projections. -/
-def toLimitSystem : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) D.initialSource
+def toLimitSystem : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) D.initialSource
     D.LaterIndex where
   stage := D.stageSource
   toBase := D.stageToInitial
@@ -189,7 +191,7 @@ theorem homDescent_iff_isColim :
     D.HomDescent P K₀ L₀ ↔ D.toLimitSystem.IsColim P.toPullbackData K₀ L₀ := by
   constructor
   · rintro ⟨hsurj, hinj⟩
-    refine ⟨fun _ _ h φ => PullbackData.LimitSystem.projHom_trans (S := D.toLimitSystem)
+    refine ⟨fun _ _ h φ => CategoryTheory.PullbackData.LimitSystem.projHom_trans (S := D.toLimitSystem)
       P.isCoherent_toPullbackData K₀ L₀ h φ, fun ψ => ?_, fun i φ φ' hφ => ?_⟩
     · obtain ⟨i, φ, hφ⟩ := hsurj ψ
       exact ⟨i, φ, (projHom_toLimitSystem D P K₀ L₀ i φ).trans hφ⟩
@@ -213,3 +215,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

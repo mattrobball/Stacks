@@ -134,14 +134,14 @@ variable {CC : Type u₁} [Category.{v₁} CC] {DD : Type u₂} [Category.{v₂}
 
 /-- The unit of an adjunction transported along a natural isomorphism of its left adjoint, at
 a single object. -/
-theorem ofNatIsoLeft_unit_app {F F' : CC ⥤ DD} {G : DD ⥤ CC} (adj : F ⊣ G) (iso : F ≅ F')
+theorem _root_.Stacks.CategoryTheory.Adjunction.ofNatIsoLeft_unit_app {F F' : CC ⥤ DD} {G : DD ⥤ CC} (adj : F ⊣ G) (iso : F ≅ F')
     (X : CC) :
     (adj.ofNatIsoLeft iso).unit.app X = adj.unit.app X ≫ G.map (iso.hom.app X) := by
   rw [ofNatIsoLeft_unit, NatTrans.comp_app, Functor.whiskerRight_app]
 
 /-- The unit of an adjunction transported along a natural isomorphism of its right adjoint, at
 a single object. -/
-theorem ofNatIsoRight_unit_app {F : CC ⥤ DD} {G G' : DD ⥤ CC} (adj : F ⊣ G) (iso : G ≅ G')
+theorem _root_.Stacks.CategoryTheory.Adjunction.ofNatIsoRight_unit_app {F : CC ⥤ DD} {G G' : DD ⥤ CC} (adj : F ⊣ G) (iso : G ≅ G')
     (X : CC) :
     (adj.ofNatIsoRight iso).unit.app X = adj.unit.app X ≫ iso.hom.app (F.obj X) := by
   rw [ofNatIsoRight_unit, NatTrans.comp_app, Functor.whiskerLeft_app]
@@ -155,7 +155,7 @@ universe v₁ v₂ u₁ u₂
 /-- The image of a four-factor composite under a functor, with each factor's image named.
 Stated on variables, so that the three applications of `CategoryTheory.Functor.map_comp` are
 paid once and not inside a concrete term. -/
-theorem map_comp₄ {CC : Type u₁} [Category.{v₁} CC] {DD : Type u₂} [Category.{v₂} DD]
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp₄ {CC : Type u₁} [Category.{v₁} CC] {DD : Type u₂} [Category.{v₂} DD]
     (F : CC ⥤ DD) {W X Y Z T : CC} {u : W ⟶ T} (e : W ⟶ X) (g : X ⟶ Y) (c : Y ⟶ Z) (d : Z ⟶ T)
     (hu : u = ((e ≫ g) ≫ c) ≫ d) {e' : F.obj W ⟶ F.obj X} {g' : F.obj X ⟶ F.obj Z}
     {d' : F.obj Z ⟶ F.obj T} (he : F.map e = e') (hgc : F.map (g ≫ c) = g')
@@ -166,7 +166,7 @@ theorem map_comp₄ {CC : Type u₁} [Category.{v₁} CC] {DD : Type u₂} [Cate
 /-- A composite with the images of two composable morphisms, with their composite's image
 named.  Stated on variables, so that the two spellings of the middle object are identified once
 and not inside a concrete term. -/
-theorem comp_map_comp {CC : Type u₁} [Category.{v₁} CC] {DD : Type u₂} [Category.{v₂} DD]
+theorem _root_.Stacks.CategoryTheory.Functor.comp_map_comp {CC : Type u₁} [Category.{v₁} CC] {DD : Type u₂} [Category.{v₂} DD]
     (F : CC ⥤ DD) {V : DD} {X Y Z : CC} (a : V ⟶ F.obj X) (b : X ⟶ Y) (c : Y ⟶ Z)
     {bc : X ⟶ Z} (hbc : b ≫ c = bc) :
     a ≫ F.map b ≫ F.map c = a ≫ F.map bc := by
@@ -181,7 +181,7 @@ universe w v₁ u₁
 variable {CC : Type u₁} [Category.{v₁} CC] {JJ : GrothendieckTopology CC}
 
 /-- Equal morphisms of sheaves of types agree on a section. -/
-theorem hom_app_congr {P Q : Sheaf JJ (Type w)} {a b : P ⟶ Q} (h : a = b) (W : CCᵒᵖ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_app_congr {P Q : Sheaf JJ (Type w)} {a b : P ⟶ Q} (h : a = b) (W : CCᵒᵖ)
     (x : P.obj.obj W) : a.hom.app W x = b.hom.app W x := by rw [h]
 
 universe w' v₂ u₂
@@ -192,17 +192,17 @@ variable {DD : Type u₂} [Category.{v₂} DD] {KK : GrothendieckTopology DD}
 section: it is the images of the two factors in turn, each with its value on the section
 named.  Stated on variables, so that the regrouping and the identification of the middle
 object are paid once and not inside a concrete term. -/
-theorem map_comp_hom_app_apply (F : Sheaf JJ (Type w) ⥤ Sheaf KK (Type w'))
+theorem _root_.Stacks.CategoryTheory.Sheaf.map_comp_hom_app_apply (F : Sheaf JJ (Type w) ⥤ Sheaf KK (Type w'))
     {P Q R : Sheaf JJ (Type w)} (a : P ⟶ Q) (b : Q ⟶ R) (W : DDᵒᵖ) (x : (F.obj P).obj.obj W)
     {y : (F.obj Q).obj.obj W} (ha : (F.map a).hom.app W x = y) {t : (F.obj R).obj.obj W}
     (hb : (F.map b).hom.app W y = t) :
     (F.map (a ≫ b)).hom.app W x = t := by
-  rw [F.map_comp, comp_hom_app_apply, ha, hb]
+  rw [F.map_comp, Stacks.CategoryTheory.Sheaf.comp_hom_app_apply, ha, hb]
 
 /-- Equal morphisms of sheaves of types have equal images under a functor of sheaves of types,
 read on a section.  Stated on variables, so that the identification of the two spellings of the
 source and of the target is paid once and not inside a concrete term. -/
-theorem map_hom_app_congr (F : Sheaf JJ (Type w) ⥤ Sheaf KK (Type w'))
+theorem _root_.Stacks.CategoryTheory.Sheaf.map_hom_app_congr (F : Sheaf JJ (Type w) ⥤ Sheaf KK (Type w'))
     {P Q : Sheaf JJ (Type w)} {a b : P ⟶ Q} (h : a = b) (W : DDᵒᵖ)
     (x : (F.obj P).obj.obj W) :
     (F.map a).hom.app W x = (F.map b).hom.app W x := by rw [h]
@@ -210,42 +210,42 @@ theorem map_hom_app_congr (F : Sheaf JJ (Type w) ⥤ Sheaf KK (Type w'))
 /-- A morphism of sheaves of types takes equal sections to equal sections.  Stated on
 variables, so that the identification of the two spellings of the section's sheaf is paid once
 and not inside a concrete term. -/
-theorem hom_app_apply_congr {P Q : Sheaf JJ (Type w)} (a : P ⟶ Q) (W : CCᵒᵖ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_app_apply_congr {P Q : Sheaf JJ (Type w)} (a : P ⟶ Q) (W : CCᵒᵖ)
     {x y : P.obj.obj W} (h : x = y) : a.hom.app W x = a.hom.app W y := by rw [h]
 
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {A C D : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {A C D : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The unit of Stacks 03D7 for the morphism of small étale ringed topoi, decomposed into the
 unit of Stacks 03D3 and the unit of the extension of scalars. -/
-theorem pullbackAdjPushforwardModules_unit_app (f : D ⟶ A)
-    (M : Modules.{u, u} B S hS A.obj A.property) :
-    (pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS D)
-        (Y := smallEtaleRingedTopos B S hS A)
-        (smallEtaleRingedToposModulesHom B S hS f)).unit.app M =
-      (inverseImageAdjDirectImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A)).unit.app M ≫
-        (directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A)).map
-          ((extendScalarsFSharpAdjunction B S hS f).unit.app
-            ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).obj M)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackAdjPushforwardModules_unit_app (f : D ⟶ A)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj A.property) :
+    (pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS D)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS A)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f)).unit.app M =
+      (inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).unit.app M ≫
+        (directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+          ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+            ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M)) := by
   simp only [pullbackAdjPushforwardModules]
   rfl
 
 /-- Restriction of scalars does not change the underlying morphism of sheaves of sets. -/
-theorem moduleSheafFunctor_map_restrictScalars_map (f : D ⟶ A)
-    {N N' : Modules.{u, u} B S hS D.obj D.property} (φ : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-          (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A))).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_restrictScalars_map (f : D ⟶ A)
+    {N N' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS D.obj D.property} (φ : N ⟶ N') :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).map
         ((SheafOfModules.restrictScalars
-          (smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage).map φ) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D)).map φ := rfl
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage).map φ) =
+      (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D)).map φ := rfl
 
 /-- **The extension-of-scalars unit, followed by the identification of Stacks 03LW, is the
 comparison of Stacks 03LQ**, on underlying sheaves of sets.
@@ -253,72 +253,72 @@ comparison of Stacks 03LQ**, on underlying sheaves of sets.
 On sections the first composite is the transport half of Stacks 03LW by
 `AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app`, and that transport is
 the comparison of Stacks 03LQ on underlying sheaves. -/
-theorem moduleSheafFunctor_map_extendScalarsFSharpAdjunction_unit_app_comp (f : D ⟶ A)
-    (hf : IsEtale B S hS f.hom) (M : Modules.{u, u} B S hS A.obj A.property) :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-            (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A))).map
-          ((extendScalarsFSharpAdjunction B S hS f).unit.app
-            ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).obj M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D)).map
-          ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M) =
-      (smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj M) :=
-  Sheaf.hom_ext_sections fun U m ↦
-    modulePullbackIsoEtaleModulePullback_unit_app B S hS f hf M U m
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_extendScalarsFSharpAdjunction_unit_app_comp (f : D ⟶ A)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj A.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).map
+          ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+            ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M)) ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D)).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M) :=
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun U m ↦
+    Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app B S hS f hf M U m
 
 /-- The direct image of Stacks 03D3 on underlying sheaves of sets, read with the direct image of
 the small étale topoi. -/
-theorem moduleSheafFunctor_map_directImageModules_map' (f : D ⟶ A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_directImageModules_map' (f : D ⟶ A)
     {N N' : SheafOfModules.{u} (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-      (smallEtaleRingedToposHom B S hS f).toToposHom (structureRingSheaf B S hS A))}
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))}
     (ψ : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).map
-        ((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A)).map ψ) =
-      (smallEtaleDirectImage B S hS f).map
-        ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-          (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A))).map ψ) :=
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+        ((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map ψ) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).map ψ) :=
   moduleSheafFunctor_map_directImageModules_map
-    (smallEtaleRingedToposHom B S hS f).toToposHom (structureRingSheaf B S hS A) ψ
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A) ψ
 
 /-- The unit of Stacks 03D3 on underlying sheaves of sets, read with the adjunction of the small
 étale topoi. -/
-theorem moduleSheafFunctor_map_inverseImageAdj_unit_app (f : D ⟶ A)
-    (M : Modules.{u, u} B S hS A.obj A.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).map
-        ((inverseImageAdjDirectImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A)).unit.app M) =
-      (smallToposMorphismTypeU B S hS f).adj.unit.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj M) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_inverseImageAdj_unit_app (f : D ⟶ A)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj A.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+        ((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).unit.app M) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).adj.unit.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M) :=
   moduleSheafFunctor_map_inverseImageAdjDirectImageModules_unit_app
-    (smallEtaleRingedToposHom B S hS f).toToposHom (structureRingSheaf B S hS A) M
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A) M
 
 /-- The unit of étale restriction, decomposed into the unit of Stacks 03D3, the unit of the
 extension of scalars, the comparison of the two direct images and the identification of
 Stacks 03LW. -/
-theorem etaleModulePullbackAdjunction_unit_app_decomp (f : D ⟶ A)
-    (hf : IsEtale B S hS f.hom) (M : Modules.{u, u} B S hS A.obj A.property) :
-    (etaleModulePullbackAdjunction B S hS f hf).unit.app M =
-      (((inverseImageAdjDirectImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).unit.app M ≫
-            (directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-                (structureRingSheaf B S hS A)).map
-              ((extendScalarsFSharpAdjunction B S hS f).unit.app
-                ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-                  (structureRingSheaf B S hS A)).obj M))) ≫
-          (modulePushforwardIso B S hS f).hom.app ((modulePullback B S hS f).obj M)) ≫
-        (modulePushforward B S hS f).map
-          ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M) :=
-  (etaleModulePullbackAdjunction_unit_app B S hS f hf M).trans
-    (congrArg (fun x ↦ x ≫ (modulePushforward B S hS f).map
-          ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M))
-      ((unit_modulePullbackAdjunction_app B S hS f M).trans
-        (congrArg (fun y ↦ y ≫ (modulePushforwardIso B S hS f).hom.app
-            ((modulePullback B S hS f).obj M))
-          (pullbackAdjPushforwardModules_unit_app B S hS f M))))
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_app_decomp (f : D ⟶ A)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj A.property) :
+    (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS f hf).unit.app M =
+      (((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).unit.app M ≫
+            (directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+              ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+                ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+                  (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))) ≫
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M)) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M) :=
+  (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_app B S hS f hf M).trans
+    (congrArg (fun x ↦ x ≫ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M))
+      ((Stacks.AlgebraicGeometry.Space.unit_modulePullbackAdjunction_app B S hS f M).trans
+        (congrArg (fun y ↦ y ≫ (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M))
+          (Stacks.AlgebraicGeometry.Space.pullbackAdjPushforwardModules_unit_app B S hS f M))))
 
 /-! ### The unit on sections -/
 
@@ -332,54 +332,54 @@ This is not `AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_
 `StacksFrontier/AlgebraicGeometry/Spaces/SmallEtaleModulePullbackCompUnit.lean`, which identifies
 that unit with the unit of étale restriction of sheaves of sets for a *representable* `f`.  This
 one decomposes it, and assumes no representability. -/
-theorem etaleModulePullbackAdjunction_unit_val_app_decomp (f : D ⟶ A) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS A.obj
-        A.property) (W : (SmallEtale B S hS A.obj)ᵒᵖ) (s : M.val.obj W) :
-    ((etaleModulePullbackAdjunction B S hS f hf).unit.app M).val.app W s =
-      ((modulePushforward B S hS f).map
-          ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
-        (((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).map
-            ((extendScalarsFSharpAdjunction B S hS f).unit.app
-              ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-                (structureRingSheaf B S hS A)).obj M))).val.app W
-          (((inverseImageAdjDirectImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A)).unit.app M).val.app W s)) :=
-  (modulesHom_val_app_congr (etaleModulePullbackAdjunction_unit_app B S hS f hf M) W s).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_decomp (f : D ⟶ A) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj
+        A.property) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS A.obj)ᵒᵖ) (s : M.val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS f hf).unit.app M).val.app W s =
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
+        (((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+            ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+              ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).val.app W
+          (((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).unit.app M).val.app W s)) :=
+  (Stacks.AlgebraicGeometry.Space.modulesHom_val_app_congr (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_app B S hS f hf M) W s).trans
     ((Stacks.Sheaves.RingedToposModules.comp_val_app_apply _ _ W s).trans
       (congrArg
-        (fun z ↦ ((modulePushforward B S hS f).map
-            ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W z)
-        ((modulePullbackAdjunction_unit_val_app B S hS f M W s).trans
-          ((modulesHom_val_app_congr (pullbackAdjPushforwardModules_unit_app B S hS f M) W s).trans
+        (fun z ↦ ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W z)
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_val_app B S hS f M W s).trans
+          ((Stacks.AlgebraicGeometry.Space.modulesHom_val_app_congr (Stacks.AlgebraicGeometry.Space.pullbackAdjPushforwardModules_unit_app B S hS f M) W s).trans
             (Stacks.Sheaves.RingedToposModules.comp_val_app_apply _ _ W s)))))
 
 /-- The direct image of Stacks 03D3 on a section is the direct image of the underlying morphism
 of sheaves of sets, read on that section. -/
-theorem smallEtaleDirectImage_map_moduleSheafFunctor_hom_app (f : D ⟶ A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_moduleSheafFunctor_hom_app (f : D ⟶ A)
     {N N' : SheafOfModules.{u} (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-      (smallEtaleRingedToposHom B S hS f).toToposHom (structureRingSheaf B S hS A))}
-    (ψ : N ⟶ N') (W : (SmallEtale B S hS A.obj)ᵒᵖ)
-    (y : ((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-      (structureRingSheaf B S hS A)).obj N).val.obj W) :
-    ((smallEtaleDirectImage B S hS f).map
-        ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-          (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A))).map ψ)).hom.app W y =
-      ((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-        (structureRingSheaf B S hS A)).map ψ).val.app W y :=
-  (Sheaf.hom_app_congr (moduleSheafFunctor_map_directImageModules_map' B S hS f ψ).symm W y).trans
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))}
+    (ψ : N ⟶ N') (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS A.obj)ᵒᵖ)
+    (y : ((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj N).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).map ψ)).hom.app W y =
+      ((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map ψ).val.app W y :=
+  (Stacks.CategoryTheory.Sheaf.hom_app_congr (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_directImageModules_map' B S hS f ψ).symm W y).trans
     (moduleSheafFunctor_map_hom_app _ W y)
 
 /-- The direct image of modules on a section is the direct image of the underlying morphism of
 sheaves of sets, read on that section. -/
-theorem smallEtaleDirectImage_map_moduleSheafFunctor_modulePushforward_hom_app (f : D ⟶ A)
-    {N N' : Modules.{u, u} B S hS D.obj D.property} (φ : N ⟶ N') (W : (SmallEtale B S hS A.obj)ᵒᵖ)
-    (y : ((modulePushforward B S hS f).obj N).val.obj W) :
-    ((smallEtaleDirectImage B S hS f).map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D)).map φ)).hom.app W y =
-      ((modulePushforward B S hS f).map φ).val.app W y :=
-  (Sheaf.hom_app_congr (moduleSheafFunctor_map_modulePushforward_map B S hS f φ).symm W y).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_moduleSheafFunctor_modulePushforward_hom_app (f : D ⟶ A)
+    {N N' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS D.obj D.property} (φ : N ⟶ N') (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS A.obj)ᵒᵖ)
+    (y : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj N).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D)).map φ)).hom.app W y =
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map φ).val.app W y :=
+  (Stacks.CategoryTheory.Sheaf.hom_app_congr (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_map B S hS f φ).symm W y).trans
     (moduleSheafFunctor_map_hom_app _ W y)
 
 /-- The unit of étale restriction of sheaves of sets is the unit of the adjunction of the small
@@ -390,27 +390,27 @@ Distinct from `AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_a
 decomposes the same unit over the equivalence
 `AlgebraicGeometry.Space.smallEtaleComparisonRestriction` instead, at an arbitrary sheaf of
 sets; the suffix names the adjunction this one decomposes it over. -/
-theorem smallEtaleSetRestrictionAdjunction_unit_app_eq_smallToposMorphismTypeU (f : D ⟶ A)
-    (hf : IsEtale B S hS f.hom) (M : Modules.{u, u} B S hS A.obj A.property) :
-    (smallEtaleSetRestrictionAdjunction B S hS f hf).unit.app
-          (moduleSetSheaf B S hS A M) =
-      (smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS A M) ≫
-        (smallEtaleDirectImage B S hS f).map
-          ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
-            (moduleSetSheaf B S hS A M)) :=
-  (Adjunction.unit_leftAdjointUniq_hom_app (smallToposMorphismTypeU B S hS f).adj
-    (smallEtaleSetRestrictionAdjunction B S hS f hf) (moduleSetSheaf B S hS A M)).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_app_eq_smallToposMorphismTypeU (f : D ⟶ A)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj A.property) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS f hf).unit.app
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).adj.unit.app (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
+            (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M)) :=
+  (Adjunction.unit_leftAdjointUniq_hom_app (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).adj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS f hf) (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M)).symm
 
 /-- The unit of Stacks 03D3 on a section is the unit of the adjunction of the small étale topoi
 on that section. -/
-theorem inverseImageAdj_unit_val_app (f : D ⟶ A)
-    (M : Modules.{u, u} B S hS A.obj
-        A.property) (W : (SmallEtale B S hS A.obj)ᵒᵖ) (s : M.val.obj W) :
-    ((smallToposMorphismTypeU B S hS f).adj.unit.app
-        (moduleSetSheaf B S hS A M)).hom.app W s =
-      (((inverseImageAdjDirectImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-        (structureRingSheaf B S hS A)).unit.app M).val.app W s) :=
-  (Sheaf.hom_app_congr (moduleSheafFunctor_map_inverseImageAdj_unit_app B S hS f M).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.inverseImageAdj_unit_val_app (f : D ⟶ A)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj
+        A.property) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS A.obj)ᵒᵖ) (s : M.val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).adj.unit.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M)).hom.app W s =
+      (((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).unit.app M).val.app W s) :=
+  (Stacks.CategoryTheory.Sheaf.hom_app_congr (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_inverseImageAdj_unit_app B S hS f M).symm
       W s).trans
     (moduleSheafFunctor_map_hom_app _ W s)
 
@@ -418,8 +418,8 @@ theorem inverseImageAdj_unit_val_app (f : D ⟶ A)
 
 section SetStep
 
-variable (f : D ⟶ A) (hf : IsEtale B S hS f.hom) (M : Modules.{u, u} B S hS A.obj A.property)
-  (W : (SmallEtale B S hS A.obj)ᵒᵖ)
+variable (f : D ⟶ A) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS A.obj A.property)
+  (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS A.obj)ᵒᵖ)
 
 /-- The direct image along `f` of the unit of the extension of scalars followed by the
 identification of Stacks 03LW, read on a section: the two readings
@@ -427,41 +427,41 @@ identification of Stacks 03LW, read on a section: the two readings
 `AlgebraicGeometry.Space.smallEtaleDirectImage_map_moduleSheafFunctor_modulePushforward_hom_app`
 in turn.  The second half of
 `AlgebraicGeometry.Space.smallEtaleDirectImage_map_inverseImageIso_hom_app`. -/
-private theorem smallEtaleDirectImage_map_unit_comp_hom_app
-    (z : ((smallEtaleDirectImage B S hS f).obj
-      ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-            (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A))).obj
-        ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A)).obj M))).obj.obj W) :
-    ((smallEtaleDirectImage B S hS f).map
-        ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-              (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A))).map
-            ((extendScalarsFSharpAdjunction B S hS f).unit.app
-              ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-                (structureRingSheaf B S hS A)).obj M)) ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D)).map
-            ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M))).hom.app W z =
-      ((modulePushforward B S hS f).map
-          ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
-        (((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).map
-            ((extendScalarsFSharpAdjunction B S hS f).unit.app
-              ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-                (structureRingSheaf B S hS A)).obj M))).val.app W z) :=
-  Sheaf.map_comp_hom_app_apply (smallEtaleDirectImage B S hS f) _ _ W z
-    (smallEtaleDirectImage_map_moduleSheafFunctor_hom_app B S hS f
-      ((extendScalarsFSharpAdjunction B S hS f).unit.app
-        ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A)).obj M)) W z)
-    (smallEtaleDirectImage_map_moduleSheafFunctor_modulePushforward_hom_app B S hS f
-      ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M) W
-      (((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A)).map
-          ((extendScalarsFSharpAdjunction B S hS f).unit.app
-            ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).obj M))).val.app W z))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_unit_comp_hom_app
+    (z : ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).obj
+      ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).obj
+        ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).obj.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).map
+            ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+              ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M)) ≫
+          (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D)).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M))).hom.app W z =
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
+        (((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+            ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+              ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).val.app W z) :=
+  Stacks.CategoryTheory.Sheaf.map_comp_hom_app_apply (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) _ _ W z
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_moduleSheafFunctor_hom_app B S hS f
+      ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+        ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M)) W z)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_moduleSheafFunctor_modulePushforward_hom_app B S hS f
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M) W
+      (((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+          ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+            ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).val.app W z))
 
 /-- **The direct image along `f` of the comparison of Stacks 03LQ, read on a section.**  It is
 the direct image of Stacks 03D3 of the unit of the extension of scalars, followed by the direct
@@ -472,50 +472,50 @@ modules; that is the spelling in which neither step has to identify the two read
 source, each identification being paid once in
 `CategoryTheory.Sheaf.map_hom_app_congr` and `CategoryTheory.Sheaf.map_comp_hom_app_apply`,
 which are stated on variables. -/
-theorem smallEtaleDirectImage_map_inverseImageIso_hom_app
-    (z : ((smallEtaleDirectImage B S hS f).obj
-      ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-            (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A))).obj
-        ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A)).obj M))).obj.obj W) :
-    ((smallEtaleDirectImage B S hS f).map
-        ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj M))).hom.app W z =
-      ((modulePushforward B S hS f).map
-          ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
-        (((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).map
-            ((extendScalarsFSharpAdjunction B S hS f).unit.app
-              ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-                (structureRingSheaf B S hS A)).obj M))).val.app W z) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_inverseImageIso_hom_app
+    (z : ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).obj
+      ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).obj
+        ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).obj.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).hom.app W z =
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
+        (((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+            ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+              ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).val.app W z) :=
   -- The reading of the composite is a separate private lemma: since the extension of scalars
   -- ends in the sealed sheafification, identifying the spellings of the sections costs more than
   -- one declaration's heartbeat budget when the two halves are elaborated together.
-  (Sheaf.map_hom_app_congr (smallEtaleDirectImage B S hS f)
-    (moduleSheafFunctor_map_extendScalarsFSharpAdjunction_unit_app_comp B S hS f hf M).symm W
-      z).trans (smallEtaleDirectImage_map_unit_comp_hom_app B S hS f hf M W z)
+  (Stacks.CategoryTheory.Sheaf.map_hom_app_congr (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f)
+    (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_extendScalarsFSharpAdjunction_unit_app_comp B S hS f hf M).symm W
+      z).trans (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_unit_comp_hom_app B S hS f hf M W z)
 
 /-- The direct image of the comparison of Stacks 03LQ on a section, with the underlying sheaf
 of sets of `M` written `AlgebraicGeometry.Space.moduleSetSheaf`. -/
-private theorem setStep₃
-    (z : ((smallEtaleDirectImage B S hS f).obj
-      ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
-            (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS A))).obj
-        ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS A)).obj M))).obj.obj W) :
-    ((smallEtaleDirectImage B S hS f).map
-        ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
-          (moduleSetSheaf B S hS A M))).hom.app W z =
-      ((modulePushforward B S hS f).map
-          ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
-        (((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS A)).map
-            ((extendScalarsFSharpAdjunction B S hS f).unit.app
-              ((inverseImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-                (structureRingSheaf B S hS A)).obj M))).val.app W z) :=
-  smallEtaleDirectImage_map_inverseImageIso_hom_app B S hS f hf M W z
+private theorem _root_.Stacks.AlgebraicGeometry.Space.setStep₃
+    (z : ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).obj
+      ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A))).obj
+        ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).obj.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M))).hom.app W z =
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M)).val.app W
+        (((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).map
+            ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+              ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS A)).obj M))).val.app W z) :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_inverseImageIso_hom_app B S hS f hf M W z
 
 /-- **The unit of étale restriction of modules is the unit of étale restriction of sheaves of
 sets**, read on a section.
@@ -530,25 +530,25 @@ and the two are joined by the direct image of the comparison of Stacks 03LQ.
 `StacksFrontier/AlgebraicGeometry/Spaces/SmallEtaleModulePullbackCompUnit.lean` is this same
 identification for a *representable* `f`, proved there through the chart projection; this one
 assumes no representability. -/
-theorem etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction (s : M.val.obj W) :
-    ((etaleModulePullbackAdjunction B S hS f hf).unit.app M).val.app W s =
-      ((smallEtaleSetRestrictionAdjunction B S hS f hf).unit.app
-        (moduleSetSheaf B S hS A M)).hom.app W s :=
-  ((Sheaf.hom_app_congr
-        (smallEtaleSetRestrictionAdjunction_unit_app_eq_smallToposMorphismTypeU
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction (s : M.val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS f hf).unit.app M).val.app W s =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS f hf).unit.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M)).hom.app W s :=
+  ((Stacks.CategoryTheory.Sheaf.hom_app_congr
+        (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_app_eq_smallToposMorphismTypeU
           B S hS f hf M) W s).trans
-    ((Sheaf.comp_hom_app_apply
-          ((smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS A M))
-          ((smallEtaleDirectImage B S hS f).map
-            ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
-              (moduleSetSheaf B S hS A M))) W s).trans
-      ((Sheaf.hom_app_apply_congr
-            ((smallEtaleDirectImage B S hS f).map
-              ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
-                (moduleSetSheaf B S hS A M))) W
-            (inverseImageAdj_unit_val_app B S hS f M W s)).trans
-        ((setStep₃ B S hS f hf M W _).trans
-          (etaleModulePullbackAdjunction_unit_val_app_decomp B S hS f hf M W s).symm)))).symm
+    ((Stacks.CategoryTheory.Sheaf.comp_hom_app_apply
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).adj.unit.app (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M))
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+            ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
+              (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M))) W s).trans
+      ((Stacks.CategoryTheory.Sheaf.hom_app_apply_congr
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+              ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
+                (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A M))) W
+            (Stacks.AlgebraicGeometry.Space.inverseImageAdj_unit_val_app B S hS f M W s)).trans
+        ((Stacks.AlgebraicGeometry.Space.setStep₃ B S hS f hf M W _).trans
+          (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_decomp B S hS f hf M W s).symm)))).symm
 
 end SetStep
 

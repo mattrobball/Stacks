@@ -43,6 +43,7 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -56,18 +57,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Perfect objects on an affine represented space -/
 
@@ -75,7 +77,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 For `U` with affine underlying scheme and `E ∈ D(𝒪_{h_U})` perfect, `E ≅ Φ(RΓ(E))` with `RΓ(E)`
 perfect in `D(Γ(U))`. -/
 theorem exists_isPerfect_iso_representedAffineDerivedAssociated (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (E : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)))
     (hE : (smallEtaleRingedSite B S hS (yoneda.obj U)
@@ -92,7 +94,7 @@ theorem exists_isPerfect_iso_representedAffineDerivedAssociated (U : BigFppfOver
 /-- **`Φ` reflects `D^{≥ m}`.** If the cohomology of `Φ(X)` vanishes in degrees `< m`, then
 `X ∈ D^{≥ m}`. -/
 theorem isGE_of_isZero_homology_representedAffineDerivedAssociated_obj (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (X : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) (m : ℤ)
     (h : ∀ i < m, IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((representedAffineDerivedAssociated B S hS U).obj X))) :
@@ -102,7 +104,7 @@ theorem isGE_of_isZero_homology_representedAffineDerivedAssociated_obj (U : BigF
   let Φ₀ := representedAffineAssociated B S hS U
   have := (representedAffineAssociatedFullyFaithful B S hS U).faithful
   have h₁ : IsZero (Φ₀.obj ((DerivedCategory.homologyFunctor _ i).obj X)) :=
-    (h i hi).of_iso ((Φ₀.mapDerivedCategoryHomologyIso i).app X).symm
+    (h i hi).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ i)).app X).symm
   rw [IsZero.iff_id_eq_zero]
   exact Φ₀.map_injective (h₁.eq_of_src _ _)
 
@@ -116,7 +118,7 @@ complex of finite projective modules in degrees `≥ m`. -/
 theorem exists_mem_basicOpen_isStrictlyGE_model_of_forall_fieldValuedPoint_isGE
     {Y : AlgebraicSpaces B S hS}
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-    (W : SmallEtale B S hS Y.obj) [IsAffine (chartScheme W)]
+    (W : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme W)]
     (M : DerivedCategory (ModuleCat.{u} Γ(chartScheme W, ⊤)))
     (hM : StacksDraft.Perfect.IsPerfect M)
     (eW : (smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS Y W)).obj E ≅
@@ -139,12 +141,12 @@ theorem exists_mem_basicOpen_isStrictlyGE_model_of_forall_fieldValuedPoint_isGE
   let q := FieldValuedPoint.map B S hS (yoneda.obj T) (chartToSpace B S hS Y W).hom r
   have hq : q.toSpace = representedSpaceMap B S hS r.siteHom ≫ chartToSpace B S hS Y W :=
     ObjectProperty.hom_ext _ (fieldMorphism_map_yoneda B S hS Y.obj _ r)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj r.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of r.carrier)))
-  let φ := (Scheme.Hom.appTop (B.inclusion.map r.siteHom.left)).hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj r.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of r.carrier)))
+  let φ := (AlgebraicGeometry.Scheme.Hom.appTop (B.inclusion.map r.siteHom.left)).hom
   have hL : IsField Γ((BigFppfOver.toScheme B S hS).obj r.siteObject, ⊤) :=
     MulEquiv.isField (Field.toIsField r.carrier)
-      (Scheme.ΓSpecIso (CommRingCat.of r.carrier)).commRingCatIsoToRingEquiv.toMulEquiv
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of r.carrier)).commRingCatIsoToRingEquiv.toMulEquiv
   obtain ⟨eD⟩ := nonempty_smallEtaleDerivedModulePullback_representedAffineDerivedAssociated_iso
     r.siteHom (totalDerivedExtensionScalars.{u, u, u} φ) M hM
   have h' := h q
@@ -163,19 +165,19 @@ theorem exists_mem_basicOpen_isStrictlyGE_model_of_forall_fieldValuedPoint_isGE
   refine ⟨f, ?_, hall⟩
   let := hL.toField
   have hu : IsUnit (φ f) := (isUnit_iff_ne_zero).2 fun h0 => hf (RingHom.mem_ker.2 h0)
-  have hpre := Scheme.preimage_basicOpen_top (B.inclusion.map r.siteHom.left) f
-  rw [Scheme.basicOpen_of_isUnit _ hu] at hpre
+  have hpre := AlgebraicGeometry.Scheme.preimage_basicOpen_top (B.inclusion.map r.siteHom.left) f
+  rw [AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ hu] at hpre
   have hι : B.inclusion.map r.siteHom.left = (chartScheme W).fromSpecResidueField w :=
     toScheme_map_siteHom_schemePointRepresentative B S hS T w
   let pt : (BigFppfOver.toScheme B S hS).obj r.siteObject :=
     show PrimeSpectrum r.carrier from IsLocalRing.closedPoint r.carrier
   have hpt : pt ∈ (B.inclusion.map r.siteHom.left) ⁻¹ᵁ (chartScheme W).basicOpen f := by
-    have htop : pt ∈ (⊤ : (Scheme.Opens _)) := trivial
+    have htop : pt ∈ (⊤ : (AlgebraicGeometry.Scheme.Opens _)) := trivial
     rw [← hpre] at htop
     exact htop
   have hw : (B.inclusion.map r.siteHom.left) pt = w := by
     rw [hι]
-    exact Scheme.fromSpecResidueField_apply w _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply w _
   rw [← hw]
   exact hpt
 
@@ -187,7 +189,7 @@ chart `D(f)` of `W` is isomorphic to a bounded complex of retracts of finite fre
 concentrated in degrees `≥ m`. -/
 theorem exists_isStrictlyGE_model_openChart_basicOpen {Y : AlgebraicSpaces B S hS}
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-    (W : SmallEtale B S hS Y.obj) [IsAffine (chartScheme W)]
+    (W : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme W)]
     (M : DerivedCategory (ModuleCat.{u} Γ(chartScheme W, ⊤)))
     (hM : StacksDraft.Perfect.IsPerfect M)
     (eW : (smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS Y W)).obj E ≅
@@ -203,7 +205,7 @@ theorem exists_isStrictlyGE_model_openChart_basicOpen {Y : AlgebraicSpaces B S h
                 (algebraMap Γ(chartScheme W, ⊤) S')).functor.obj M)) :
     ∃ P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
         (chartSpace B S hS Y (openChart B S hS Y.obj W ((chartScheme W).basicOpen f))))) ℤ,
-      (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
+      (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
         (chartSpace B S hS Y (openChart B S hS Y.obj W ((chartScheme W).basicOpen f))))) (P.X j)) ∧
       {i : ℤ | ¬ IsZero (P.X i)}.Finite ∧ P.IsStrictlyGE m ∧
       Nonempty ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS Y
@@ -212,9 +214,9 @@ theorem exists_isStrictlyGE_model_openChart_basicOpen {Y : AlgebraicSpaces B S h
   let O := (chartScheme W).basicOpen f
   let T := (SmallEtale.toOver B S hS Y.obj).obj W
   let g := openSubHom T O
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (openSub T O)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openSub T O)) :=
     isAffine_chartScheme_openChart_basicOpen B S hS Y.obj W inferInstance f
-  let ψ := (Scheme.Hom.appTop (B.inclusion.map g.left)).hom
+  let ψ := (AlgebraicGeometry.Scheme.Hom.appTop (B.inclusion.map g.left)).hom
   obtain ⟨eD⟩ := nonempty_smallEtaleDerivedModulePullback_representedAffineDerivedAssociated_iso
     g (totalDerivedExtensionScalars.{u, u, u} ψ) M hM
   have hψ : ψ = algebraMap Γ(chartScheme W, ⊤) Γ(O, ⊤) :=
@@ -243,7 +245,7 @@ theorem exists_isStrictlyGE_model_openChart_basicOpen {Y : AlgebraicSpaces B S h
     let eb : SheafOfModules.free (R := R₁) (ULift.{u} (Fin n)) ≅ ⨁ fun _ : Fin n => O₁ :=
       (Sigma.reindex Equiv.ulift.symm (fun _ : ULift.{u} (Fin n) => O₁)).symm ≪≫
         (biproduct.isoCoproduct _).symm
-    have hret : IsRetractOfFiniteFree O₁ (P'.X j |> Φ₀.obj) :=
+    have hret : CategoryTheory.IsRetractOfFiniteFree O₁ (P'.X j |> Φ₀.obj) :=
       ⟨n, i ≫ eb.hom, eb.inv ≫ r, by rw [Category.assoc, Iso.hom_inv_id_assoc, hir]⟩
     exact hret
   · refine (Set.finite_Icc m b).subset fun i hi => ⟨?_, ?_⟩
@@ -269,7 +271,7 @@ theorem isLE_smallEtaleDerivedDual_of_forall_fieldValuedPoint_isGE (Y : Algebrai
   let R : Presieve U := fun V _ =>
     ∃ P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
         (chartSpace B S hS Y V))) ℤ,
-      (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
+      (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
         (chartSpace B S hS Y V))) (P.X j)) ∧
       {i : ℤ | ¬ IsZero (P.X i)}.Finite ∧ P.IsStrictlyGE m ∧
       Nonempty ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS Y V)).obj E ≅
@@ -280,8 +282,8 @@ theorem isLE_smallEtaleDerivedDual_of_forall_fieldValuedPoint_isGE (Y : Algebrai
     obtain ⟨O, hO, hzO, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
       (chartScheme U).isBasis_affineOpens) (TopologicalSpace.Opens.mem_top z)
     let W := openChart B S hS Y.obj U O
-    have : IsAffine (chartScheme W) := hO
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W)) :=
+    have : AlgebraicGeometry.IsAffine (chartScheme W) := hO
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W)) :=
       hO
     obtain ⟨M, hM, ⟨eW⟩⟩ := exists_isPerfect_iso_representedAffineDerivedAssociated
       ((SmallEtale.toOver B S hS Y.obj).obj W)
@@ -307,3 +309,4 @@ theorem isLE_smallEtaleDerivedDual_of_forall_fieldValuedPoint_isGE (Y : Algebrai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

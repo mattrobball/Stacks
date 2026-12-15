@@ -102,7 +102,7 @@ variable {T Y W W' : Scheme.{u}} (p : Y ⟶ T) (t : T) (b : W ⟶ T) (b' : W' �
     (r.appLE W₀ ⊤ hrW).hom (eD.symm d) = (r'.appLE W₀' ⊤ hrW').hom (eD'.symm d))
   (P : PresentedChart p T₀ C eC → Prop)
 
-variable [LocallyOfFiniteType p] [IsNoetherian T]
+variable [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T]
 
 include hfst hsnd hfst' hsnd' hrW hrW' in
 omit [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T] in
@@ -212,7 +212,7 @@ end SubFamily
 
 section Denominator
 
-variable {T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [IsNoetherian T] (t : T)
+variable {T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T] (t : T)
   {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) {C : Type u} [CommRing C] (eC : Γ(T, T₀) ≃+* C)
   {D : Type u} [CommRing D] (sigma sigma' : C →+* D) (I : Ideal D)
 
@@ -348,7 +348,7 @@ end Denominator
 
 /-- If `σ = τ ∘ g` and `τ - τ'` lands in `𝔪_s^N ⬝ 𝒪^∧_{S,s}` for `N ≥ 1`, then `σ - τ' ∘ g` lands
 in the maximal ideal of `𝒪^∧_{S,s}`. -/
-private theorem sub_comp_pointedStalkMap_mem_maximalIdeal {S T T₁ : Scheme.{u}} [IsNoetherian S]
+private theorem sub_comp_pointedStalkMap_mem_maximalIdeal {S T T₁ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (s : S) (t : T) {sigma : T.presheaf.stalk t →+* completedStalk S s} (g : T₁ ⟶ T) {t₁ : T₁}
     (hgt : g t₁ = t) {tau tau' : T₁.presheaf.stalk t₁ →+* completedStalk S s}
     (hfact : sigma = tau.comp (pointedStalkMap g hgt)) {N : ℕ} (hN : 1 ≤ N)
@@ -365,8 +365,8 @@ private theorem sub_comp_pointedStalkMap_mem_maximalIdeal {S T T₁ : Scheme.{u}
 
 section Completed
 
-variable {S T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [IsNoetherian T]
-  [IsNoetherian S] (s : S) (t : T) {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) (ht : t ∈ T₀)
+variable {S T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T]
+  [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T) {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) (ht : t ∈ T₀)
   (sigma sigma' : T.presheaf.stalk t →+* completedStalk S s)
 
 include hT₀ ht in
@@ -427,7 +427,7 @@ eliminates: the sub-family may be taken to be the charts at which the denominato
 holds, and by `Stacks.ConormalApproximation.sameDenominator_of_localization` that family is
 refinement-closed and, given finitely many charts covering the fibre, rich. -/
 theorem hasConormalBoundAlongExtension_of_subChartGradedAlgEquiv
-    {T₁ : Scheme.{u}} (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) [IsNoetherian T₁]
+    {T₁ : Scheme.{u}} (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) [AlgebraicGeometry.IsNoetherian T₁]
     [LocallyOfFiniteType g] [QuasiCompact g]
     (tau : T₁.presheaf.stalk t₁ →+* completedStalk S s) (htau : IsLocalHom tau)
     (hfact : sigma = tau.comp (pointedStalkMap g hgt))
@@ -477,7 +477,7 @@ type extension and an Artin-Rees bound per presentation, and
 those. The fibre is covered by finitely many presented charts by
 `Stacks.ConormalApproximation.exists_finite_presentedChart_cover`. -/
 theorem hasConormalBoundAlongExtension_of_finiteCoverSameDenominator
-    {T₁ : Scheme.{u}} (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) [IsNoetherian T₁]
+    {T₁ : Scheme.{u}} (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) [AlgebraicGeometry.IsNoetherian T₁]
     [LocallyOfFiniteType g] [QuasiCompact g]
     (tau : T₁.presheaf.stalk t₁ →+* completedStalk S s) (htau : IsLocalHom tau)
     (hfact : sigma = tau.comp (pointedStalkMap g hgt))
@@ -516,7 +516,7 @@ end Completed
 section Discharge
 
 variable {S T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [QuasiCompact p]
-  [IsNoetherian T] [IsNoetherian S] (s : S) (t : T)
+  [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T)
   {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) (ht : t ∈ T₀)
 
 include hT₀ ht in
@@ -697,7 +697,7 @@ by uniqueness". -/
 @[stacks 0CAY]
 theorem exists_finiteType_pointed_extension_conormalAlgebra_iso_of_isLocalHom
     {S T Y : Scheme.{u}} (f : T ⟶ S) (p : Y ⟶ T)
-    [IsNoetherian S] [IsNoetherian T] [IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNoetherian Y]
     [LocallyOfFiniteType f] [QuasiCompact f]
     [LocallyOfFiniteType p] [QuasiCompact p]
     (s : S) (t : T) (ht : f t = s)

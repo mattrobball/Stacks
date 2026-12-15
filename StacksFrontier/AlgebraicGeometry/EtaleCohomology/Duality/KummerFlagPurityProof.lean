@@ -121,7 +121,7 @@ theorem exists_purityClassFun_fibre_origin (hℓ : IsUnit (ℓ : K)) (d : ℕ)
     {U T : Scheme.{u}} (ψ : U ⟶ 𝔸(ULift.{u} (Fin d); Spec (.of K))) [Etale ψ] (k : T ⟶ U)
     [IsClosedImmersion k] (p : T ⟶ Spec (.of K))
     (h : IsPullback k p ψ (AlgebraicGeometry.GoodNeighbourhood.origin (k := K) d)) :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) k).obj (unitSheaf (X := T) ℓ))
+    ∃ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) k).obj (unitSheaf (X := T) ℓ))
         (unitSheaf (X := U) ℓ) (2 * d),
       Purity.IsPurityClassFun ℓ (etaleModuleDirectImage.{u, 0} (ZMod ℓ) k)
         (unitSheaf (X := U) ℓ) γ := by
@@ -233,7 +233,7 @@ private theorem isIso_pullback_snd_reindex_origin {d : ℕ} {U : Scheme.{u}} [Is
   let R := AffineSpace.reindex (fun j : ULift.{u} (Fin d) => (⟨j.down.rev⟩ : ULift.{u} (Fin d)))
     (Spec (.of K))
   have : IsIso R := isIso_reindex_rev _ d
-  let T := pullback (ψ ≫ R) (AlgebraicGeometry.GoodNeighbourhood.origin (k := K) d)
+  let T := Limits.pullback (ψ ≫ R) (AlgebraicGeometry.GoodNeighbourhood.origin (k := K) d)
   let k : T ⟶ U := pullback.fst _ _
   have hrange : Set.range k.base = {y} :=
     range_eq_singleton_of_isPullback_reindex_origin K ψ y hy k _ (IsPullback.of_hasPullback _ _)
@@ -296,7 +296,7 @@ private theorem eq_zero_of_mapExactFunctor_inverseImage_stdDatum {d : ℕ} {U T 
     (ψ : U ⟶ 𝔸(ULift.{u} (Fin d); Spec (.of K))) [Etale ψ] (k : T ⟶ U) [IsClosedImmersion k]
     (p : T ⟶ Spec (.of K)) [IsIso p]
     (sq : IsPullback k p ψ (AlgebraicGeometry.GoodNeighbourhood.origin (k := K) d))
-    (w : Ext (flagSheaf (N := ℓ) (stdDatum K d))
+    (w : Abelian.Ext (flagSheaf (N := ℓ) (stdDatum K d))
       (unitSheaf (X := 𝔸(ULift.{u} (Fin d); Spec (.of K))) ℓ) (2 * d))
     (hw : w.mapExactFunctor (etaleModuleInverseImage.{u, 0} (ZMod ℓ) ψ) = 0) : w = 0 := by
   obtain ⟨eA⟩ := nonempty_flagSheaf_stdDatum_iso K ℓ d
@@ -414,7 +414,7 @@ theorem kummerFlagPurity (ℓ : ℕ) [Fact ℓ.Prime] : KummerFlagPurity K ℓ :
     (Spec (.of K))
   let ψ' := ψ ≫ R
   let z := AlgebraicGeometry.GoodNeighbourhood.origin (k := K) d
-  let T := pullback ψ' z
+  let T := Limits.pullback ψ' z
   let k : T ⟶ U := pullback.fst _ _
   let pT : T ⟶ Spec (.of K) := pullback.snd _ _
   have sq : IsPullback k pT ψ' z := IsPullback.of_hasPullback _ _

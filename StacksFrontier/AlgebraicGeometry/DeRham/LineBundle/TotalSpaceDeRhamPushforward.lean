@@ -86,7 +86,7 @@ of the de Rham tree offers competing choices of derived category, and unificatio
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -112,7 +112,7 @@ for the square whose horizontal arrows are the projection `π : 𝕃 ⟶ X` and 
 base. [Stacks, Tag 0FUI] asserts that it is a quasi-isomorphism when `ℚ` acts on the base; that
 is not proved here. -/
 def Situation.deRhamPushforward :=
-  Scheme.Hom.deRhamAbelianPushforwardMap D.totalSpaceToBase D.f
+  AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap D.totalSpaceToBase D.f
     (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp
 
 section Acyclic
@@ -127,9 +127,9 @@ attribute [local instance] RingedSpaceModuleAdjunction.modulePushforward_isRight
 bundle is right acyclic for the direct image along the projection to the base.** The forms are
 quasi-coherent in every degree and the projection is affine, so [Stacks, Tag 01XC] applies. -/
 theorem Situation.rightAcyclic_pushforward_totalSpaceForms (p : ℕ) :
-    (Scheme.Modules.pushforward D.totalSpaceToBase).rightAcyclic
-      (Scheme.Hom.relativeDifferentialForms (D.totalSpaceToBase ≫ D.f) (p : ℤ)) :=
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward D.totalSpaceToBase)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.totalSpaceToBase ≫ D.f) (p : ℤ))) :=
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
     (D.totalSpaceToBase ≫ D.f) p
   Stacks.AffineHigherDirectImage.rightAcyclic_pushforward _ _
 
@@ -141,9 +141,9 @@ the degreewise form of the identification that the de Rham cohomology half of
 theorem Situation.isIso_rightDerivedFunctorPlusUnit_totalSpaceForms (p : ℕ) :
     IsIso ((Scheme.Modules.pushforward D.totalSpaceToBase).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor D.totalSpace.Modules 0).obj
-        (Scheme.Hom.relativeDifferentialForms (D.totalSpaceToBase ≫ D.f) (p : ℤ)))) := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.totalSpaceToBase ≫ D.f) (p : ℤ)))) := by
   have hac := D.rightAcyclic_pushforward_totalSpaceForms p
-  unfold Functor.rightAcyclic at hac
+  unfold CategoryTheory.Functor.rightAcyclic at hac
   have : IsIso
       ((Scheme.Modules.pushforward D.totalSpaceToBase).rightDerivedFunctorPlus.rightDerivedDesc
       (Scheme.Modules.pushforward D.totalSpaceToBase).rightDerivedFunctorPlusUnith

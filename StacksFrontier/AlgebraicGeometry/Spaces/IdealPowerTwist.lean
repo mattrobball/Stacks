@@ -22,21 +22,23 @@ images to images (`Stacks.Abelian.subobjectIsoOfJointlyEpi`).
 * `AlgebraicGeometry.Space.idealPowGradedPieceTwistIso`: `Φ (IⁿM/Iⁿ⁺¹M) ≅ Iⁿ(Φ M)/Iⁿ⁺¹(Φ M)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules (globalSmul)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 section
 
@@ -45,7 +47,7 @@ variable (I : IdealSheaves B S hS X.obj X.property) {r : ℕ}
       RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj)
   (hx : ∀ i (W : SmallEtale B S hS X.obj), (x i).val (op W) ∈ I.obj (op W))
   (hgen : ∀ A : SmallEtale B S hS X.obj,
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
     ∀ b ∈ I.obj (op A),
         ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
       (op A), b = ∑ i, c i * (x i).val (op A))
@@ -59,7 +61,7 @@ variable (I : IdealSheaves B S hS X.obj X.property) {r : ℕ}
 
 /-- The inclusion of `I⁰ M = M` has a section. -/
 def idealPowZeroSection : M ⟶ (idealPowSubmodule I 0 M).toSheafOfModules :=
-  (idealPowSubmodule I 0 M).factorThru (𝟙 M) fun W y => by
+  (SheafOfModules.Submodule.factorThru (idealPowSubmodule I 0 M) (𝟙 M)) fun W y => by
     rw [idealPowSubmodule_zero]
     exact Stacks.SheafOfModules.mem_top_obj y
 
@@ -67,7 +69,7 @@ def idealPowZeroSection : M ⟶ (idealPowSubmodule I 0 M).toSheafOfModules :=
 `M`. -/
 @[reassoc (attr := simp)]
 theorem idealPowZeroSection_ι : idealPowZeroSection I M ≫ (idealPowSubmodule I 0 M).ι = 𝟙 M :=
-  (idealPowSubmodule I 0 M).factorThru_ι _ _
+  (SheafOfModules.Submodule.factorThru_ι (idealPowSubmodule I 0 M) _ _)
 
 /-- The inclusion `I⁰ M ⟶ M` composed with `idealPowZeroSection` is the identity of `I⁰ M`. -/
 theorem ι_idealPowZeroSection :
@@ -144,3 +146,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

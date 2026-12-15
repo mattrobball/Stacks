@@ -318,7 +318,7 @@ end Refine
 
 section IndexUniverse
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
   [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] (c : Cone D)
@@ -343,7 +343,7 @@ theorem exists_map_of_pullback_upToIso_of_isLimit' (hc : IsLimit c)
       (Scheme.Modules.pullback (c.π.app j)).map φj ≫ iG.hom = iF.hom ≫ φ := by
   obtain ⟨j, e, φj, iF, iG, hφ⟩ := exists_map_of_pullback_upToIso_of_isLimit
     (ι D) (cone D c) (isLimitCone D hc) ⟨i⟩ F G hF hG φ
-  refine ⟨j.as, hom D e, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D e, ?_⟩
   rw [map_hom D e]
   exact ⟨φj, iF, iG, hφ⟩
 

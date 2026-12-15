@@ -82,15 +82,17 @@ tensor comparison asked for only on a full subcategory containing the invertible
 * [Stacks Project, Tag 03P8](https://stacks.math.columbia.edu/tag/03P8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaf condition for the structure presheaf of rings of `S`, in the packaging that
 `Stacks.SheafOfModules.Picard.PicardGroup` and the tensor product sheaf of Tag 01CA are stated
@@ -185,3 +187,4 @@ theorem associatedModulePicardHom_classOf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

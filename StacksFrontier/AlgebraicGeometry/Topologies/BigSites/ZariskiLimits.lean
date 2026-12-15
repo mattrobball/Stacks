@@ -54,13 +54,15 @@ closed under fibre products.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private noncomputable instance createsPullbacks_bigZariskiSite :
     CreatesLimitsOfShape WalkingCospan B.inclusion where
@@ -73,19 +75,19 @@ private noncomputable instance createsPullbacks_bigZariskiSite :
 
 /-- Morphisms of a big Zariski site whose image in schemes is an open immersion. -/
 private abbrev OpenInBigZariskiSite (B : BigZariskiSite.{u}) :
-    MorphismProperty B.Schemes := MorphismProperty.inverseImage (@IsOpenImmersion) B.inclusion
+    MorphismProperty B.Schemes := MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion) B.inclusion
 
 private instance openInBigZariskiSite_isStableUnderBaseChange (B : BigZariskiSite.{u}) :
     (OpenInBigZariskiSite B).IsStableUnderBaseChange where
   of_isPullback h hg := by
-    change IsOpenImmersion (B.inclusion.map _) at hg ⊢
-    exact MorphismProperty.of_isPullback (P := @IsOpenImmersion) (h.map B.inclusion) hg
+    change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map _) at hg ⊢
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) (h.map B.inclusion) hg
 
 private instance openInBigZariskiSite_hasOfPostcompProperty (B : BigZariskiSite.{u}) :
     (OpenInBigZariskiSite B).HasOfPostcompProperty (OpenInBigZariskiSite B) where
   of_postcomp f g hg hfg := by
-    change IsOpenImmersion (B.inclusion.map (f ≫ g)) at hfg
-    apply MorphismProperty.of_postcomp @IsOpenImmersion (B.inclusion.map f)
+    change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (f ≫ g)) at hfg
+    apply MorphismProperty.of_postcomp @AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f)
       (B.inclusion.map g) hg
     simpa only [Functor.map_comp] using hfg
 
@@ -217,3 +219,4 @@ public instance preservesTerminal_smallZariskiInclusion :
   exact preservesLimitsOfShape_pempty_of_preservesTerminal i
 
 end AlgebraicGeometry
+end Stacks

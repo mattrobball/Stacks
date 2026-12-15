@@ -37,20 +37,22 @@ section of `f^*L`.
 * [Stacks Project, Tag 0B8P](https://stacks.math.columbia.edu/tag/0B8P)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The charts carrying a unit presentation -/
 
@@ -312,3 +314,4 @@ theorem isRegularMeromorphicSection_pullbackMeromorphicSection (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

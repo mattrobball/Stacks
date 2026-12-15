@@ -53,8 +53,9 @@ cohomologically bounded-above object whose degree-`i` cohomology is `(m - i)`-ps
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 namespace StacksDraft.PseudoCoherence
@@ -116,7 +117,7 @@ private theorem finite_of_modulePseudoCoherentFrom
     {m : ℤ} (hN : IsModulePseudoCoherentFrom (R := R) N m) (hm : m ≤ 0) :
     Module.Finite R N := by
   have h0 := IsPseudoCoherentFrom.mono hN hm
-  have hfin := _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
+  have hfin := PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
     ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 0 h0
     (fun i hi => DerivedCategory.isZero_of_isLE _ 0 i hi)
   have : Module.Finite R
@@ -131,7 +132,7 @@ private theorem finitePresentation_of_modulePseudoCoherentFrom
     [HasDerivedCategory (ModuleCat.{v} R)] (N : ModuleCat.{v} R)
     (hN : IsModulePseudoCoherentFrom (R := R) N (-1)) :
     Module.FinitePresentation R N := by
-  have hfin := _root_.PseudoCoherence.finitePresentation_homology_succ_of_isPseudoCoherentFrom
+  have hfin := PseudoCoherence.finitePresentation_homology_succ_of_isPseudoCoherentFrom
     ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) (-1) hN
     (fun i hi => DerivedCategory.isZero_of_isLE _ 0 i (by omega))
   have : Module.FinitePresentation R
@@ -167,7 +168,7 @@ private theorem kernel_modulePseudoCoherentFrom
     (hN : IsModulePseudoCoherentFrom (R := R) N m) :
     IsModulePseudoCoherentFrom (R := R) (kernel p : ModuleCat.{v} R) (m + 1) := by
   have hS := shortExact_kernel_ι p
-  exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_three m hS.singleTriangle
+  exact PseudoCoherence.isPseudoCoherent_of_distinguished_three m hS.singleTriangle
     hS.singleTriangle_distinguished (modulePseudoCoherentFrom_of_finiteFree P (m + 1)) hN
 
 /-- Postcomposing the last map of a short complex with a monomorphism does not change
@@ -339,7 +340,7 @@ private theorem modulePseudoCoherentFrom_of_kernel
     (hK : IsModulePseudoCoherentFrom (R := R) (kernel p : ModuleCat.{v} R) (m + 1)) :
     IsModulePseudoCoherentFrom (R := R) N m := by
   have hS := shortExact_kernel_ι p
-  exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_one m hS.singleTriangle
+  exact PseudoCoherence.isPseudoCoherent_of_distinguished_one m hS.singleTriangle
     hS.singleTriangle_distinguished hK (modulePseudoCoherentFrom_of_finiteFree P m)
 
 /-- A finitely presented module is `(-1)`-pseudo-coherent. -/
@@ -526,11 +527,11 @@ private lemma exists_distinguished_single_stupidTrunc
     intro i
     by_cases hi : i = b
     · subst hi
-      exact ShortComplex.shortExact_of_isIso_f_of_isZero_X₃ _ hιb hMb
-    · exact ShortComplex.shortExact_of_isZero_X₁_of_isIso_g _
+      exact CategoryTheory.ShortComplex.shortExact_of_isIso_f_of_isZero_X₃ _ hιb hMb
+    · exact CategoryTheory.ShortComplex.shortExact_of_isZero_X₁_of_isIso_g _
         (HomologicalComplex.isZero_single_obj_X
           (ComplexShape.up ℤ) b (L.X b) i hi) (hπ i hi)
-  exact ⟨_, _, _, Pretriangulated.mk_mem_distTriang_of_iso _
+  exact ⟨_, _, _, CategoryTheory.Pretriangulated.mk_mem_distTriang_of_iso _
     (DerivedCategory.triangleOfSES_distinguished hSE)
     ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{v} R) b).app (L.X b))⟩
 
@@ -601,7 +602,7 @@ private lemma pseudoCoherentFrom_of_bound (m : ℤ) :
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) b).obj (K.X b)) m :=
         isPseudoCoherentFrom_single _ b m (hterms b)
       have htrunc : IsPseudoCoherentFrom (DerivedCategory.Q.obj L) m := ih L hL hLterms
-      exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m
+      exact PseudoCoherence.isPseudoCoherent_of_distinguished_two m
         (Triangle.mk f g h) hT hsingle (by simpa [L] using htrunc)
 
 /-- A bounded-above complex with suitably pseudo-coherent terms is pseudo-coherent in the
@@ -727,7 +728,7 @@ private theorem isPseudoCoherentFrom_of_finitePresentation_next_homology
       (DerivedCategory.Q.obj (L.shortComplexTruncLE m).X₃) m :=
     IsPseudoCoherentFrom.ofIso hhigh
       (asIso (DerivedCategory.Q.map (L.shortComplexTruncLEX₃ToTruncGE m (m + 1)))).symm
-  have hmiddle := _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m
+  have hmiddle := PseudoCoherence.isPseudoCoherent_of_distinguished_two m
     (DerivedCategory.triangleOfSES (L.shortComplexTruncLE_shortExact m))
     (DerivedCategory.triangleOfSES_distinguished (L.shortComplexTruncLE_shortExact m))
     hlow hthird
@@ -845,7 +846,7 @@ private lemma pseudoCoherentFrom_boundedAbove_aux (m : ℤ) (n : ℕ)
       have h₁ : IsPseudoCoherentFrom T.obj₁ m :=
         isPseudoCoherentFrom_of_homology_isZero T.obj₁ m
           (fun i hi => DerivedCategory.isZero_of_isLE T.obj₁ (m - 1) i (by omega))
-      exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT h₁
+      exact PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT h₁
         (pseudoCoherentFrom_truncGE X m m (by simpa using h m))
   | succ n ih =>
       let d : ℤ := m + n + 1
@@ -869,7 +870,7 @@ private lemma pseudoCoherentFrom_boundedAbove_aux (m : ℤ) (n : ℕ)
         apply DerivedCategory.TStructure.t.isLE_of_le _ (m + (n + 1 : ℕ)) d (by
           dsimp [d]
           omega)
-      exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT h₁
+      exact PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT h₁
         (pseudoCoherentFrom_truncGE X d m (h d))
 
 /-- A cohomologically bounded-above derived object whose cohomology modules are
@@ -906,3 +907,4 @@ theorem pseudoCoherentFrom_and_pseudoCoherent_of_boundedAbove_cohomology
 end Cohomology
 
 end StacksDraft.PseudoCoherence
+end Stacks

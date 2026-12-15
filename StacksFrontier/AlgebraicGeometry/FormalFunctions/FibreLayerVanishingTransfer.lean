@@ -97,7 +97,7 @@ theorem isZero_rightDerived_pushforward_iff_isZero_hgroup {Z X : Scheme.{u}} (v 
     [IsClosedImmersion v] (G : Z.Modules) (p : ℕ) :
     IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
         ((Scheme.Modules.pushforward v).obj G)) ↔
-      IsZero (_root_.Hgroup Z.ringCatSheaf ⊤ p G) :=
+      IsZero (Hgroup Z.ringCatSheaf ⊤ p G) :=
   (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
       X.ringCatSheaf ⊤ p ((Scheme.Modules.pushforward v).obj G)).trans
     (Stacks.Cohomology.ClosedImmersion.isZero_hgroup_iff_pushforward v G p).symm

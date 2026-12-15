@@ -81,8 +81,8 @@ variable (f) [LocallyOfFiniteType f]
 /-- **The different of `f` is the annihilator for every relative dualizing module.** For every
 relative dualizing module datum `ω` of `f` and every trace element `τ` of it, the annihilator of
 `Coker(τ : 𝒪_Y → ω)` is the different `𝔇_f` of [Stacks, Tag 0BW4]. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.different_eq (ω : RelativeDualizingModuleData f)
-    (τ : RelativeTraceSection ω) : f.different = Stacks.Discriminant.different ω τ :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.different_eq (ω : RelativeDualizingModuleData f)
+    (τ : RelativeTraceSection ω) : (AlgebraicGeometry.Scheme.Hom.different f) = Stacks.Discriminant.different ω τ :=
   different_eq_different (relativeDualizingModuleData f) ω
     (RelativeTraceSection.canonical (relativeDualizingModuleData f)) τ
 

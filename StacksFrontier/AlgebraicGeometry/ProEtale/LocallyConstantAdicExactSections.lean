@@ -168,7 +168,7 @@ end Stacks.WeaklyContractible
 
 namespace AlgebraicGeometry.ProEtale
 
-open ProetaleWContractible
+open _root_.Stacks.ProetaleWContractible
 
 /-- **Weak contractibility of the terminal object of the small pro-étale site.** If `X` is affine
 with w-contractible ring of global sections, then a locally surjective morphism of sheaves of
@@ -177,22 +177,22 @@ sets on `X.ProEt` is surjective on sections over the terminal object, in any uni
 The weak-contractibility input speaks about the identity of `X`, which is terminal by
 `AlgebraicGeometry.ProEtale.isTerminalProEtId`; the conclusion is transported to `⊤_ X.ProEt`
 along the canonical isomorphism of terminal objects. -/
-theorem surjective_sections_terminal_of_isWContractible.{m', u'} (X : Scheme.{u'}) [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.surjective_sections_terminal_of_isWContractible.{m', u'} (X : Scheme.{u'}) [IsAffine X]
     (hX : IsWContractible.{u', u'} Γ(X, ⊤))
     (F G : Sheaf (Scheme.ProEt.topology X) (Type m')) (φ : F ⟶ G)
     (hφ : Sheaf.IsLocallySurjective φ) :
     Function.Surjective (φ.hom.app (op (⊤_ X.ProEt))) := by
   have : IsAffine (Scheme.ProEt.mk (𝟙 X)).left := inferInstanceAs (IsAffine X)
   exact Stacks.WeaklyContractible.surjective_app_of_iso φ
-    ((isTerminalProEtId X).uniqueUpToIso terminalIsTerminal)
-    (Scheme.ProEt.surjective_sections_of_isWContractible (Scheme.ProEt.mk (𝟙 X)) hX F G φ hφ)
+    ((Stacks.AlgebraicGeometry.ProEtale.isTerminalProEtId X).uniqueUpToIso terminalIsTerminal)
+    (Stacks.AlgebraicGeometry.Scheme.ProEt.surjective_sections_of_isWContractible (Scheme.ProEt.mk (𝟙 X)) hX F G φ hφ)
 
 /-- **Weak contractibility of an affine scheme as an object of the big pro-étale site gives
 w-contractibility of its ring of global sections.** Stacks 098H
 (`ProetaleWContractible.main_theorem`) is the equivalence of the two conditions for the spectrum
 of a ring; this transports the big-site condition from `X` to `Spec Γ(X, ⊤)` along
 `AlgebraicGeometry.Scheme.isoSpec` first, so that it applies to any affine `X`. -/
-theorem isWContractible_globalSections_of_isWeaklyContractibleObj (X : Scheme.{u}) [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.isWContractible_globalSections_of_isWeaklyContractibleObj (X : Scheme.{u}) [IsAffine X]
     (hX : IsWeaklyContractibleObj X) : IsWContractible.{u, u} Γ(X, ⊤) := by
   refine ((main_theorem (Γ(X, ⊤) : Type u)).out 2 1).mp ?_
   intro F G φ hφ
@@ -203,21 +203,21 @@ variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
   [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{max (u + 1) r w} Λ)]
 
 /-- **Global sections over a weakly contractible affine scheme are right exact.** -/
-theorem preservesFiniteColimits_sheafSections_terminal [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.preservesFiniteColimits_sheafSections_terminal [IsAffine X]
     (hX : IsWContractible.{u, u} Γ(X, ⊤)) :
     PreservesFiniteColimits
       ((sheafSections (Scheme.ProEt.topology X)
         (ModuleCat.{max (u + 1) r w} Λ)).obj (op (⊤_ X.ProEt))) :=
   Stacks.WeaklyContractible.preservesFiniteColimits_sheafSections_moduleCat.{max r w, r, u, u + 1}
     (Scheme.ProEt.topology X) Λ (⊤_ X.ProEt)
-    (surjective_sections_terminal_of_isWContractible.{max (u + 1) r w, u} X hX)
+    (Stacks.AlgebraicGeometry.ProEtale.surjective_sections_terminal_of_isWContractible.{max (u + 1) r w, u} X hX)
 
 variable (I : Ideal Λ)
 
 /-- **The functor `V : M ↦ Γ(X, \underline{M})` of Stacks 09C5.** A `Λ^∧`-module is read as a
 `Λ`-module along `Λ → Λ^∧`, made into the constant sheaf of `Λ`-modules on the small pro-étale
 site of `X`, and evaluated on the terminal object of that site. -/
-def constantGlobalSections :
+def _root_.Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections :
     ModuleCat.{max (u + 1) r w} (AdicCompletion I Λ) ⥤ ModuleCat.{max (u + 1) r w} Λ :=
   ModuleCat.restrictScalars (algebraMap Λ (AdicCompletion I Λ)) ⋙
     constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ⋙
@@ -225,24 +225,24 @@ def constantGlobalSections :
         (ModuleCat.{max (u + 1) r w} Λ)).obj (op (⊤_ X.ProEt))
 
 /-- `V` is additive. -/
-instance additive_constantGlobalSections :
-    (constantGlobalSections.{u, r, w} X Λ I).Additive := by
-  unfold constantGlobalSections
+instance _root_.Stacks.AlgebraicGeometry.ProEtale.additive_constantGlobalSections :
+    (Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections.{u, r, w} X Λ I).Additive := by
+  unfold Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections
   infer_instance
 
 /-- `V` is left exact: each of its three factors is. -/
-instance preservesFiniteLimits_constantGlobalSections :
-    PreservesFiniteLimits (constantGlobalSections.{u, r, w} X Λ I) := by
-  unfold constantGlobalSections
+instance _root_.Stacks.AlgebraicGeometry.ProEtale.preservesFiniteLimits_constantGlobalSections :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections.{u, r, w} X Λ I) := by
+  unfold Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections
   exact comp_preservesFiniteLimits _ _
 
 /-- **`V` is right exact, hence exact.** Restriction of scalars is exact, the constant sheaf
 functor is a left adjoint, and sections over the terminal object are right exact because `X` is
 weakly contractible. This is the exactness of `Γ(X, \underline{-})` that the proof of
 Stacks 09C5 uses, and the only use that proof makes of weak contractibility of `X`. -/
-theorem preservesFiniteColimits_constantGlobalSections [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.preservesFiniteColimits_constantGlobalSections [IsAffine X]
     (hX : IsWContractible.{u, u} Γ(X, ⊤)) :
-    PreservesFiniteColimits (constantGlobalSections.{u, r, w} X Λ I) := by
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections.{u, r, w} X Λ I) := by
   let _ : PreservesFiniteColimits
       (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) := by
     refine ⟨fun K _ _ => ?_⟩
@@ -256,8 +256,8 @@ theorem preservesFiniteColimits_constantGlobalSections [IsAffine X]
   let _ : PreservesFiniteColimits
       ((sheafSections (Scheme.ProEt.topology X)
         (ModuleCat.{max (u + 1) r w} Λ)).obj (op (⊤_ X.ProEt))) :=
-    preservesFiniteColimits_sheafSections_terminal.{u, r, w} X Λ hX
-  unfold constantGlobalSections
+    Stacks.AlgebraicGeometry.ProEtale.preservesFiniteColimits_sheafSections_terminal.{u, r, w} X Λ hX
+  unfold Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections
   exact comp_preservesFiniteColimits _ _
 
 /-- **`V` is exact under the big-site form of weak contractibility.** This is
@@ -267,11 +267,11 @@ Stacks 090L, which is how the chapter's statements about weakly contractible sch
 hypothesis `_hX` of
 `AlgebraicGeometry.ProEtale.isMittagLefflerCategorical_reductionSectionsSystem` among them — are
 phrased in this library. -/
-theorem preservesFiniteColimits_constantGlobalSections_of_isWeaklyContractibleObj [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.preservesFiniteColimits_constantGlobalSections_of_isWeaklyContractibleObj [IsAffine X]
     (hX : IsWeaklyContractibleObj X) :
-    PreservesFiniteColimits (constantGlobalSections.{u, r, w} X Λ I) :=
-  preservesFiniteColimits_constantGlobalSections.{u, r, w} X Λ I
-    (isWContractible_globalSections_of_isWeaklyContractibleObj X hX)
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.ProEtale.constantGlobalSections.{u, r, w} X Λ I) :=
+  Stacks.AlgebraicGeometry.ProEtale.preservesFiniteColimits_constantGlobalSections.{u, r, w} X Λ I
+    (Stacks.AlgebraicGeometry.ProEtale.isWContractible_globalSections_of_isWeaklyContractibleObj X hX)
 
 end AlgebraicGeometry.ProEtale
 

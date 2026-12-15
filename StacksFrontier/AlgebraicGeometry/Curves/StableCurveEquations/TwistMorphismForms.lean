@@ -32,14 +32,16 @@ This is the form in which the multiplication maps of [Stacks, Tag 08A7] are read
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -71,20 +73,20 @@ end Proj
 isomorphism `f : X ⟶ Y` of schemes, identifications `e₁ : f^* M ≅ M'`, `e₂ : f^* N ≅ N'` and a
 morphism `ψ : M ⟶ N`, transporting `ψ(t)` is applying the transported morphism
 `e₁⁻¹ ≫ f^* ψ ≫ e₂` to the transport of `t`. -/
-theorem gammaTopIsoOfPullbackIso_hom_app_top {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
-    {M N : Y.Modules} {M' N' : X.Modules} (e₁ : (Scheme.Modules.pullback f).obj M ≅ M')
-    (e₂ : (Scheme.Modules.pullback f).obj N ≅ N') (ψ : M ⟶ N) (t : Γ(M, ⊤)) :
+theorem gammaTopIsoOfPullbackIso_hom_app_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+    {M N : Y.Modules} {M' N' : X.Modules} (e₁ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ M')
+    (e₂ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ N') (ψ : M ⟶ N) (t : Γ(M, ⊤)) :
     (Scheme.Modules.gammaTopIsoOfPullbackIso f e₂).hom (ψ.app ⊤ t) =
-      (e₁.inv ≫ (Scheme.Modules.pullback f).map ψ ≫ e₂.hom).app ⊤
+      (e₁.inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback f).map ψ ≫ e₂.hom).app ⊤
         ((Scheme.Modules.gammaTopIsoOfPullbackIso f e₁).hom t) := by
   rw [Scheme.Modules.gammaTopIsoOfPullbackIso_hom_apply,
     Scheme.Modules.gammaTopIsoOfPullbackIso_hom_apply]
   have hnat := ConcreteCategory.congr_hom
     (Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality_app f ψ) t
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at hnat
-  rw [← hnat, Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply,
-    CategoryTheory.comp_apply, ← CategoryTheory.comp_apply (Scheme.Modules.Hom.app e₁.hom ⊤),
-    ← Scheme.Modules.Hom.comp_app, Iso.hom_inv_id, Scheme.Modules.Hom.id_app,
+  rw [← hnat, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply,
+    CategoryTheory.comp_apply, ← CategoryTheory.comp_apply (AlgebraicGeometry.Scheme.Modules.Hom.app e₁.hom ⊤),
+    ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, Iso.hom_inv_id, AlgebraicGeometry.Scheme.Modules.Hom.id_app,
     CategoryTheory.id_apply]
 
 /-- The canonical comparison of the two models of `ℙⁿ_A` carries the global section attached to a
@@ -102,7 +104,7 @@ every morphism of modules `ψ : 𝒪(d) ⟶ 𝒪(d + 1)` on the base-change mode
 there is a linear form `p` with `ψ(b) = p b` for every form `b` of degree `d`, forms being read as
 global sections by `AlgebraicGeometry.formsLinearEquivTwistOverSections`. -/
 theorem exists_mul_eq_app_formsLinearEquivTwistOverSections (A : Type u) [CommRing A] (n d : ℕ)
-    (ψ : twistOver n (Spec (.of A)) (d : ℤ) ⟶ twistOver n (Spec (.of A)) ((d + 1 : ℕ) : ℤ)) :
+    (ψ : twistOver n (AlgebraicGeometry.Spec (.of A)) (d : ℤ) ⟶ twistOver n (AlgebraicGeometry.Spec (.of A)) ((d + 1 : ℕ) : ℤ)) :
     ∃ p : MvPolynomial (Fin (n + 1)) A, p ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A 1 ∧
       ∀ (b : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A d)
         (hb : p * (b : MvPolynomial (Fin (n + 1)) A) ∈
@@ -113,13 +115,13 @@ theorem exists_mul_eq_app_formsLinearEquivTwistOverSections (A : Type u) [CommRi
   let κ := fun m : ℤ =>
     Stacks.ProjectiveCohomology.canonicalPullbackProjModelIsoHomTwistOverIso A n m
   let Θ := fun m : ℤ => Stacks.ProjectiveCohomology.canonicalTwistGammaTopIso A n m
-  let ψ' := (κ (d : ℤ)).inv ≫ (Scheme.Modules.pullback c.hom).map ψ ≫ (κ ((d + 1 : ℕ) : ℤ)).hom
+  let ψ' := (κ (d : ℤ)).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback c.hom).map ψ ≫ (κ ((d + 1 : ℕ) : ℤ)).hom
   obtain ⟨p, hp, hpψ⟩ := Stacks.AlgebraicGeometry.ProjectiveGenerator.exists_twistMul_eq A n
     (c := 1) (d := d) (e := ((d + 1 : ℕ) : ℤ)) (by push_cast; ring) (Or.inl zero_le_one) ψ'
   have hp1 : p ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A 1 := by
     rwa [show (1 : ℤ) = ((1 : ℕ) : ℤ) from rfl, ProjectiveSpectrum.Proj.integerGrading_natCast,
       ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hp
-  have key : ∀ t : Γ(twistOver n (Spec (.of A)) (d : ℤ), ⊤),
+  have key : ∀ t : Γ(twistOver n (AlgebraicGeometry.Spec (.of A)) (d : ℤ), ⊤),
       (Θ ((d + 1 : ℕ) : ℤ)).hom (ψ.app ⊤ t) = ψ'.app ⊤ ((Θ (d : ℤ)).hom t) :=
     gammaTopIsoOfPullbackIso_hom_app_top c.hom (κ (d : ℤ)) (κ ((d + 1 : ℕ) : ℤ)) ψ
   refine ⟨p, hp1, fun b hb => ?_⟩
@@ -134,3 +136,4 @@ theorem exists_mul_eq_app_formsLinearEquivTwistOverSections (A : Type u) [CommRi
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -15,9 +15,10 @@ endomorphisms along an invertible arrow, lifts transported along a vertical arro
 `A`-linear map on tangent spaces induced by a vertical isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -28,13 +29,13 @@ namespace Deformation.Artin
 /-! ### The zero of the infinitesimal invariants -/
 
 section ZeroElement
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v w
 
 /-- A map of trivial square-zero extensions whose module map vanishes is the retraction
 followed by the square-zero immersion: on rings, `(a, m) ↦ (a, 0)` factors through `A`. -/
 public theorem squareZeroOverMap_eq_of_hom_apply_eq_zero (A : Type u) [CommRing A]
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
     {M N : SiteModule A B} (f : M ⟶ N) (hf : ∀ m : M.obj, f.hom.hom m = 0) :
@@ -53,12 +54,12 @@ public theorem squareZeroOverMap_eq_of_hom_apply_eq_zero (A : Type u) [CommRing 
   · simp [hf]
 
 /-- The zero morphism of site modules has the zero linear map underneath it. -/
-public theorem siteModule_zero_hom_apply (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem siteModule_zero_hom_apply (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (M N : SiteModule A B) (m : M.obj) : (0 : M ⟶ N).hom.hom m = 0 := rfl
 
 /-- The map of trivial square-zero extensions induced by the zero module map is the retraction
 followed by the square-zero immersion. -/
-public theorem squareZeroOverMap_zero (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem squareZeroOverMap_zero (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
     (M : SiteModule A B) :
@@ -68,10 +69,10 @@ public theorem squareZeroOverMap_zero (A : Type u) [CommRing A] (B : BigFppfSite
     (siteModule_zero_hom_apply A B M M)
 
 /-- The square-zero immersion, read as a morphism of thickenings of `Spec A` under `x`. -/
-public def liftBaseInclusion (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+public def liftBaseInclusion (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (_hp : p.IsFiberedInGroupoids)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (_hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (M : SiteModule A B) :
     liftBaseId A B S hS toS hA p x hx ⟶ (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M) :
       Under (p.obj x)) :=
@@ -79,11 +80,11 @@ public def liftBaseInclusion (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S 
 
 /-- The arrow of base thickenings induced by the zero module map factors through the trivial
 thickening. -/
-public theorem liftBaseThickeningMap_zero (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem liftBaseThickeningMap_zero (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
       :
     liftBaseThickeningMap A B S hS toS hA p x hx (0 : M ⟶ M) =
       liftBaseSection A B S hS toS hA p x hx M ≫ liftBaseInclusion A B S hS toS hA p x hx hp M :=
@@ -91,39 +92,39 @@ public theorem liftBaseThickeningMap_zero (A : Type u) [CommRing A] (B : BigFppf
 
 /-- The structure arrow of the trivial deformation, read as an arrow of lifts out of `x`
 itself. -/
-public def liftIdToTrivial (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+public def liftIdToTrivial (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
       :
     (liftId A B S hS toS hA p x hx).val ⟶ (trivialDeformation A B S hS toS hA p x hx hp M).val :=
   Under.homMk (trivialDeformation A B S hS toS hA p x hx hp M).val.hom (Category.id_comp _)
 
 @[simp]
-public theorem liftBaseInclusion_right (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem liftBaseInclusion_right (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
       :
     (liftBaseInclusion A B S hS toS hA p x hx hp M).right = squareZeroArrow A B S hS toS hA M := rfl
 
 @[simp]
-public theorem liftIdToTrivial_right (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem liftIdToTrivial_right (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
       :
     (liftIdToTrivial A B S hS toS hA p x hx hp M).right = (trivialDeformation A B S hS toS hA p x hx
       hp M).val.hom := rfl
 
 /-- That arrow lies over the square-zero immersion. -/
-public theorem liftIdToTrivial_isHomLift (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem liftIdToTrivial_isHomLift (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
       :
     (Under.post p).IsHomLift (liftBaseInclusion A B S hS toS hA p x hx hp M)
       (liftIdToTrivial A B S hS toS hA p x hx hp M) := by
@@ -145,11 +146,11 @@ public theorem liftIdToTrivial_isHomLift (A : Type u) [CommRing A] (B : BigFppfS
 /-- Composing that arrow with the chosen cartesian arrow of the trivial deformation gives the
 identity: the retraction is a section of the structure arrow. -/
 public theorem liftIdToTrivial_comp_trivialDeformationMap (A : Type u) [CommRing A]
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
       :
     liftIdToTrivial A B S hS toS hA p x hx hp M ≫ trivialDeformationMap A B S hS toS hA p x hx hp M
       = 𝟙 _ :=
@@ -157,11 +158,11 @@ public theorem liftIdToTrivial_comp_trivialDeformationMap (A : Type u) [CommRing
 
 /-- `x` has no nontrivial automorphisms as a lift of itself along the trivial thickening: the
 structure arrow of that lift is the identity. -/
-public theorem liftId_fiber_end_eq_id (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem liftId_fiber_end_eq_id (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (_hp : p.IsFiberedInGroupoids)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (_hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (η : liftId A B S hS toS hA p x hx ⟶ liftId A B S hS toS hA p x hx) : η = 𝟙 _ := by
   have h : (𝟙 x : x ⟶ x) ≫ η.val.right = (𝟙 x : x ⟶ x) := Under.w η.val
   exact Functor.Fiber.hom_ext (Under.UnderMorphism.ext
@@ -169,7 +170,7 @@ public theorem liftId_fiber_end_eq_id (A : Type u) [CommRing A] (B : BigFppfSite
 
 /-- Restriction of the identity endomorphism is the identity. -/
 public theorem fiberEndRestrict_id_source {C : Type*} [Category C] {Y : Type*} [Category Y]
-    (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids) {U V : C} {g : V ⟶ U} {a : q.Fiber U}
+    (q : Y ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {U V : C} {g : V ⟶ U} {a : q.Fiber U}
     {b : q.Fiber V} (φ : b.val ⟶ a.val) (hφ : q.IsHomLift g φ) :
     fiberEndRestrict q hq φ hφ (𝟙 a) = 𝟙 b :=
   (fiberEndRestrict_eq q hq φ hφ (𝟙 a) (𝟙 b)
@@ -177,11 +178,11 @@ public theorem fiberEndRestrict_id_source {C : Type*} [Category C] {Y : Type*} [
 
 /-- The transition arrow of the trivial deformations along the zero module map is the chosen
 cartesian arrow down to `x` followed by the structure arrow back up. -/
-public theorem trivialTransitionUnder_zero (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem trivialTransitionUnder_zero (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
       :
     trivialTransitionUnder A B S hS toS hA p x hx hp (0 : M ⟶ M) =
       trivialDeformationMap A B S hS toS hA p x hx hp M ≫ liftIdToTrivial A B S hS toS hA p x hx hp
@@ -194,7 +195,7 @@ public theorem trivialTransitionUnder_zero (A : Type u) [CommRing A] (B : BigFpp
   have hfac : trivialTransitionUnder A B S hS toS hA p x hx hp (0 : M ⟶ M) ≫
       trivialDeformationMap A B S hS toS hA p x hx hp M = trivialDeformationMap A B S hS toS hA p x
         hx hp M :=
-    Functor.pullbackFiberMap_fac (Under.post p) (liftId A B S hS toS hA p x hx)
+    CategoryTheory.Functor.pullbackFiberMap_fac (Under.post p) (liftId A B S hS toS hA p x hx)
       (liftBaseOverMap A B S hS toS hA p x hx (0 : M ⟶ M))
   have hl : (Under.post p).IsHomLift (liftBaseThickeningMap A B S hS toS hA p x hx (0 : M ⟶ M))
       (trivialTransitionUnder A B S hS toS hA p x hx hp (0 : M ⟶ M)) :=
@@ -224,11 +225,11 @@ public theorem trivialTransitionUnder_zero (A : Type u) [CommRing A] (B : BigFpp
 
 /-- **The transition map of `Inf_x` along the zero module map is trivial.** -/
 public theorem infinitesimalAutomorphismSetFunctor_map_zero (A : Type u) [CommRing A]
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids) (M : SiteModule A B)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B)
     (θ : trivialDeformation A B S hS toS hA p x hx hp M ⟶ trivialDeformation A B S hS toS hA p x hx
       hp M) :
     (infinitesimalAutomorphismSetFunctor A B S hS toS hA p x hx hp).map (0 : M ⟶ M) θ = 𝟙 _ := by
@@ -267,10 +268,10 @@ public theorem infinitesimalAutomorphismSetFunctor_map_zero (A : Type u) [CommRi
   exact h0.trans h1
 
 /-- **The zero of `Inf_x(M)` is the identity automorphism of the trivial deformation.** -/
-public theorem autEquiv_zero (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem autEquiv_zero (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (Inf : InfinitesimalAutomorphismFunctorData A B S hS toS hA p x hx hp) (M : SiteModule A B) :
     Inf.autEquiv M 0 = 𝟙 (trivialDeformation A B S hS toS hA p x hx hp M) := by
   have hmap : Inf.functor.map (0 : M ⟶ M) = 0 := Inf.functor.map_zero M M
@@ -282,10 +283,10 @@ public theorem autEquiv_zero (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S 
   exact infinitesimalAutomorphismSetFunctor_map_zero A B S hS toS hA p x hx hp M (Inf.autEquiv M 0)
 
 /-- **The zero of `T_x(M)` is the class of the trivial deformation.** -/
-public theorem liftEquiv_zero (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem liftEquiv_zero (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+    (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (T : TangentFunctorData A B S hS toS hA p x hx) (M : SiteModule A B) :
     T.liftEquiv M 0 = Quotient.mk _ (trivialDeformation A B S hS toS hA p x hx hp M) := by
   have hmap : T.functor.map (0 : M ⟶ M) = 0 := T.functor.map_zero M M
@@ -319,7 +320,7 @@ end ZeroElement
 /-! ### Injectivity of restriction of endomorphisms along an invertible arrow -/
 
 section FiberEndInjective
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {Y : Type u₂} [Category.{v₂} Y]
@@ -327,7 +328,7 @@ variable {C : Type u₁} [Category.{v₁} C] {Y : Type u₂} [Category.{v₂} Y]
 /-- **Restriction of endomorphisms along an invertible arrow is injective.**  The defining
 square of `Deformation.Artin.fiberEndRestrict` reads the restricted endomorphism against the
 original one through that arrow, so cancelling the arrow recovers the original. -/
-public theorem fiberEndRestrict_injective_of_isIso (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids)
+public theorem fiberEndRestrict_injective_of_isIso (q : Y ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {U V : C} {g : V ⟶ U} {a : q.Fiber U} {b : q.Fiber V}
     (φ : b.val ⟶ a.val) (hφ : q.IsHomLift g φ) (hiso : IsIso φ) :
     Function.Injective (fiberEndRestrict q hq φ hφ) := by
@@ -358,7 +359,7 @@ end FiberEndInjective
 /-! ### Lifts transported along a vertical arrow -/
 
 section UnderFiberTransport
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
@@ -450,12 +451,12 @@ end UnderFiberTransport
 /-! ### The tangent functor along a vertical isomorphism -/
 
 section TransportTangent
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v w
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS) (y₁ y₂ : Y)
+variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (y₁ y₂ : Y)
   (hy₁ : p.obj y₁ = algebraOver A B S hS toS hA)
   (hy₂ : p.obj y₂ = algebraOver A B S hS toS hA)
   (ι : y₁ ≅ y₂) (hι : p.IsHomLift (𝟙 (algebraOver A B S hS toS hA)) ι.hom)
@@ -515,7 +516,7 @@ public theorem liftEquiv_tangentMapOfTransport (M : SiteModule A B) (z : T₂.fu
   (T₁.liftEquiv M).apply_symm_apply _
 
 /-- The induced map is natural in the coordinate module. -/
-public theorem tangentMapOfTransport_natural (hp : p.IsFiberedInGroupoids)
+public theorem tangentMapOfTransport_natural (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {M N : SiteModule A B} (f : M ⟶ N) (z : T₂.functor.obj M) :
     tangentMapOfTransport A B S hS toS hA p y₁ y₂ hy₁ hy₂ ι hι T₂ T₁ N (T₂.functor.map f z) =
       T₁.functor.map f
@@ -530,7 +531,7 @@ public theorem tangentMapOfTransport_natural (hp : p.IsFiberedInGroupoids)
   exact isPullbackOfSquareZeroLift_unique A B S hS toS hA p y₁ hy₁ hp f h2 h3
 
 /-- **The map induced on tangent functors by a vertical isomorphism is `A`-linear.** -/
-public theorem isLinearMap_tangentMapOfTransport (hp : p.IsFiberedInGroupoids)
+public theorem isLinearMap_tangentMapOfTransport (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (M : SiteModule A B) :
     IsLinearMap A (tangentMapOfTransport A B S hS toS hA p y₁ y₂ hy₁ hy₂ ι hι T₂ T₁ M) :=
   isLinearMap_of_natural_siteModule A B hA T₂.functor T₁.functor
@@ -540,13 +541,13 @@ public theorem isLinearMap_tangentMapOfTransport (hp : p.IsFiberedInGroupoids)
 
 /-- The map `T_{y₂}(M) ⟶ T_{y₁}(M)` induced by a vertical isomorphism, as an `A`-linear
 map. -/
-public def tangentLinearMapOfTransport (hp : p.IsFiberedInGroupoids) (M : SiteModule A B) :
+public def tangentLinearMapOfTransport (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (M : SiteModule A B) :
     T₂.functor.obj M →ₗ[A] T₁.functor.obj M :=
   IsLinearMap.mk' (tangentMapOfTransport A B S hS toS hA p y₁ y₂ hy₁ hy₂ ι hι T₂ T₁ M)
     (isLinearMap_tangentMapOfTransport A B S hS toS hA p y₁ y₂ hy₁ hy₂ ι hι T₂ T₁ hp M)
 
 @[simp]
-public theorem tangentLinearMapOfTransport_apply (hp : p.IsFiberedInGroupoids)
+public theorem tangentLinearMapOfTransport_apply (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (M : SiteModule A B) (z : T₂.functor.obj M) :
     tangentLinearMapOfTransport A B S hS toS hA p y₁ y₂ hy₁ hy₂ ι hι T₂ T₁ hp M z =
       tangentMapOfTransport A B S hS toS hA p y₁ y₂ hy₁ hy₂ ι hι T₂ T₁ M z := rfl
@@ -556,3 +557,4 @@ end TransportTangent
 end Deformation.Artin
 
 end
+end Stacks

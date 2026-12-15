@@ -40,15 +40,17 @@ and the second Adams operation commutes with it: `ψ²_Y ∘ f^* = f^* ∘ ψ²_
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FiniteLocallyFree TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FiniteLocallyFree _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Pullback preserves short exact sequences of finite locally free modules -/
 
@@ -97,9 +99,9 @@ theorem isSplitEpi_stalkFunctor_map_of_isFiniteLocallyFree {E G : X.Modules} (q 
 finite locally free. -/
 theorem shortExact_map_pullback_of_isFiniteLocallyFree (f : Y ⟶ X) {S : ShortComplex X.Modules}
     (hS : S.ShortExact) (hG : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) S.X₃) :
-    (S.map (Scheme.Modules.pullback f)).ShortExact := by
+    (S.map (AlgebraicGeometry.Scheme.Modules.pullback f)).ShortExact := by
   have := hS.epi_g
-  have hk : Mono ((Scheme.Modules.pullback f).map (kernel.ι S.g)) :=
+  have hk : Mono ((AlgebraicGeometry.Scheme.Modules.pullback f).map (kernel.ι S.g)) :=
     Stacks.RingedSpace.mono_modulePullback_map_kernel_ι_of_isSplitEpi_stalk
       f.toLRSHom.toShHom S.g fun y =>
         isSplitEpi_stalkFunctor_map_of_isFiniteLocallyFree S.g hS.epi_g hG _
@@ -109,7 +111,7 @@ theorem shortExact_map_pullback_of_isFiniteLocallyFree (f : Y ⟶ X) {S : ShortC
     exact mono_of_mono_fac he
   have : Epi (kernel.lift S.g S.f S.zero) := (ShortComplex.exact_iff_epi_kernel_lift S).1 hS.exact
   have : IsIso (kernel.lift S.g S.f S.zero) := isIso_of_mono_of_epi _
-  have hm : Mono ((Scheme.Modules.pullback f).map S.f) := by
+  have hm : Mono ((AlgebraicGeometry.Scheme.Modules.pullback f).map S.f) := by
     rw [← he, Functor.map_comp]
     infer_instance
   exact shortExact_map_pullback_of_mono f hS hm
@@ -120,12 +122,12 @@ theorem shortExact_map_pullback_of_isFiniteLocallyFree (f : Y ⟶ X) {S : ShortC
 def classOfPullback (f : Y ⟶ X) (M : X.Modules) : VectorBundleKZero Y :=
   open scoped Classical in
   if IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M then
-    classOf Y ((Scheme.Modules.pullback f).obj M) else 0
+    classOf Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) else 0
 
 /-- For a finite locally free module `M`, `classOfPullback f M` is the class `[f^*M]`. -/
 theorem classOfPullback_of_isFiniteLocallyFree (f : Y ⟶ X) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    classOfPullback f M = classOf Y ((Scheme.Modules.pullback f).obj M) := by
+    classOfPullback f M = classOf Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) := by
   simp only [classOfPullback, hM, ite_true]
 
 /-- The additive map `f^* : K₀(Vect(X)) → K₀(Vect(Y))`. -/
@@ -145,7 +147,7 @@ def pullbackAddHom (f : Y ⟶ X) : VectorBundleKZero X →+ VectorBundleKZero Y 
 /-- The additive map `f^*` satisfies `f^*[M] = [f^*M]` for a finite locally free module `M`. -/
 theorem pullbackAddHom_classOf (f : Y ⟶ X) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    pullbackAddHom f (classOf X M) = classOf Y ((Scheme.Modules.pullback f).obj M) :=
+    pullbackAddHom f (classOf X M) = classOf Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) :=
   (liftAddHom_classOf _ _ _ M).trans (classOfPullback_of_isFiniteLocallyFree f M hM)
 
 /-- `f^*([M] * [N]) = f^*[M] * f^*[N]` for finite locally free modules `M` and `N`. -/
@@ -188,7 +190,7 @@ def pullbackRingHom (f : Y ⟶ X) : VectorBundleKZero X →+* VectorBundleKZero 
 /-- `f^*[ℰ] = [f^*ℰ]` on finite locally free modules. -/
 theorem pullbackRingHom_classOf (f : Y ⟶ X) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    pullbackRingHom f (classOf X M) = classOf Y ((Scheme.Modules.pullback f).obj M) :=
+    pullbackRingHom f (classOf X M) = classOf Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) :=
   pullbackAddHom_classOf f M hM
 
 /-! ### The second Adams operator commutes with `f^*` -/
@@ -210,15 +212,15 @@ invertible modules, and compatible with pullbacks: for every morphism `f : Y ⟶
   locally free `ℰ`, compatible with pullbacks: `ψ²_Y ∘ f^* = f^* ∘ ψ²_X` for every morphism \
   `f : Y ⟶ X`, with `f^*` the ring map `pullbackRingHom f`"]
 theorem exists_secondAdamsOperator_pullbackRingHom :
-    ∃ ψ : ∀ X : Scheme.{u}, VectorBundleKZero X →+* VectorBundleKZero X,
-      (∀ (X : Scheme.{u}) (E : X.Modules),
+    ∃ ψ : ∀ X : AlgebraicGeometry.Scheme.{u}, VectorBundleKZero X →+* VectorBundleKZero X,
+      (∀ (X : AlgebraicGeometry.Scheme.{u}) (E : X.Modules),
           IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
             ψ X (classOf X E) =
               classOf X (secondSymmetricPower X E) - classOf X (secondExteriorPower X E)) ∧
-        (∀ (X : Scheme.{u}) (L : X.Modules),
+        (∀ (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules),
           Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L →
             ψ X (classOf X L) = classOf X (Scheme.Modules.tensorObjRingedSpace X L L)) ∧
-        (∀ {X Y : Scheme.{u}} (f : Y ⟶ X),
+        (∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X),
           (ψ Y).comp (pullbackRingHom f) = (pullbackRingHom f).comp (ψ X)) :=
   ⟨fun X => secondAdamsRingHom (squarePowersData X),
     fun X E hE => secondAdamsAddHom_classOf (squarePowersData X) E hE,
@@ -228,3 +230,4 @@ theorem exists_secondAdamsOperator_pullbackRingHom :
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

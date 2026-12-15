@@ -41,13 +41,15 @@ The multiplicities `m_V` are those of `f^*[W]`.  So the two sides agree term by 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -782,3 +784,4 @@ end NonContained
 end AlgebraicGeometry.Space
 
 end
+end Stacks

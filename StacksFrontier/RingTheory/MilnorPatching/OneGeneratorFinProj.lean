@@ -85,9 +85,10 @@ definition makes `finProjComparison_comp_π₁`, `finProjComparison_comp_π₂` 
 * [Stacks Project, Tag 0EVG](https://stacks.math.columbia.edu/tag/0EVG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -328,6 +329,7 @@ end Precompose
 end ModuleGlueing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -440,7 +442,7 @@ end AlgebraicGeometry
 
 namespace MilnorPatching.OneGeneratorFrobenius
 
-open AlgebraicGeometry ModuleGlueing
+open AlgebraicGeometry _root_.AlgebraicGeometry ModuleGlueing
 
 universe u
 
@@ -509,7 +511,7 @@ theorem exists_oneGeneratorFinProjEquivalence (A : Type u) [CommRing A] (f : A) 
   obtain ⟨q₀, ⟨iso₀⟩⟩ := MilnorPatching.finiteProjectiveModulesEquivalenceOverFibreProduct
     (toBase f J) (surjection f J) (Ideal.map (Ideal.Quotient.mk (Ideal.span {f})) J)
     (situation f J)
-  let c := categoricalPullbackFullSubcategoryEquiv
+  let c := CategoryTheory.Limits.categoricalPullbackFullSubcategoryEquiv
     (ModuleCat.extendScalars.{u, u, u} (toBase f J))
     (ModuleCat.extendScalars.{u, u, u} (surjection f J))
     (finiteProjectiveProperty (CommRingCat.of (A ⧸ J)))
@@ -568,7 +570,7 @@ abbrev finProjPairProperty (A : Type u) [CommRing A] (f : A) (J : Ideal A) :
     ObjectProperty (CategoricalPullback
       (ModuleCat.extendScalars.{u, u, u} (CommRingCat.ofHom (toBase f J)).hom)
       (ModuleCat.extendScalars.{u, u, u} (CommRingCat.ofHom (surjection f J)).hom)) :=
-  categoricalPullbackProperty _ _
+  CategoryTheory.Limits.categoricalPullbackProperty _ _
     (finiteProjectiveProperty (CommRingCat.of (A ⧸ J)))
     (finiteProjectiveProperty (CommRingCat.of (A ⧸ Ideal.span {f})))
 
@@ -583,7 +585,7 @@ noncomputable def finProjPairEquiv (A : Type u) [CommRing A] (f : A) (J : Ideal 
       CategoricalPullback
         (FinProj.extendScalars (CommRingCat.ofHom (toBase f J)))
         (FinProj.extendScalars (CommRingCat.ofHom (surjection f J))) :=
-  categoricalPullbackFullSubcategoryEquiv
+  CategoryTheory.Limits.categoricalPullbackFullSubcategoryEquiv
     (ModuleCat.extendScalars.{u, u, u} (CommRingCat.ofHom (toBase f J)).hom)
     (ModuleCat.extendScalars.{u, u, u} (CommRingCat.ofHom (surjection f J)).hom)
     (finiteProjectiveProperty (CommRingCat.of (A ⧸ J)))
@@ -640,7 +642,7 @@ lemma finProjComparison_obj_iso_hom_hom (A : Type u) [CommRing A] (f : A) (J : I
     (L : FinProj (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))) :
     (((finProjComparison A f J).obj L).iso.hom).hom =
       (((moduleComparison A f J).obj L.obj).iso).hom :=
-  categoricalPullbackFullSubcategoryFunctor_obj_iso_hom_hom _ _ _ _ _
+  CategoryTheory.Limits.categoricalPullbackFullSubcategoryFunctor_obj_iso_hom_hom _ _ _ _ _
     (finiteProjectiveProperty_toBase f J) (finiteProjectiveProperty_surjection f J) _
 
 /-- **Stacks Tag 0D2J for the square of Stacks Example 0EVG, with the canonical comparison.**
@@ -703,3 +705,4 @@ theorem exists_oneGeneratorFinProj_obj (A : Type u) [CommRing A] (f : A) (J : Id
 end MilnorPatching.OneGeneratorFrobenius
 
 end
+end Stacks

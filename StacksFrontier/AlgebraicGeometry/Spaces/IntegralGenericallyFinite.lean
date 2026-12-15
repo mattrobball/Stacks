@@ -80,17 +80,19 @@ locally quasi-finite by Stacks 040Z and finite by Stacks 0A4X, being also proper
 * [Stacks Project, Tag 06RX](https://stacks.math.columbia.edu/tag/06RX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A generic point of a topological space lies in every nonempty open set. -/
@@ -144,8 +146,8 @@ theorem isQuasiFiniteAt_iff_forall_eq_of_pointsMap_eq
 /-- The residue field extension of a morphism of schemes which is locally of finite type and
 locally quasi-finite has transcendence degree zero at every point of the source: the extension
 is finite, hence algebraic. -/
-private theorem toENat_trdeg_residueField_eq_zero_of_locallyQuasiFinite {U V : Scheme.{u}}
-    (p : U ⟶ V) [LocallyOfFiniteType p] [LocallyQuasiFinite p] (u : U) :
+private theorem toENat_trdeg_residueField_eq_zero_of_locallyQuasiFinite {U V : AlgebraicGeometry.Scheme.{u}}
+    (p : U ⟶ V) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyQuasiFinite p] (u : U) :
     letI : Algebra (V.residueField (p u)) (U.residueField u) :=
       (p.residueFieldMap u).hom.toAlgebra
     Cardinal.toENat (Algebra.trdeg (V.residueField (p u)) (U.residueField u)) = 0 := by
@@ -173,8 +175,8 @@ theorem hasTranscendenceDegreeAt_zero_of_isQuasiFiniteAt
     obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS hU.1 hY (U.ι ≫ f) x'
     rw [hasTranscendenceDegreeAt_iff_of_chart B S hS 0 (U.ι ≫ f) x' c]
     have hP := hqf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
-    have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hP.1
-    have : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map c.h) := hP.2
+    have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hP.1
+    have : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map c.h) := hP.2
     exact toENat_trdeg_residueField_eq_zero_of_locallyQuasiFinite _ (c.sourcePoint B S hS)
   have hx := (hasTranscendenceDegreeAt_comp_iff_of_isLocallyQuasiFinite B S hS hU.1 hX hY
     U.ι f (isLocallyQuasiFinite_of_isEtale B S hS hX (isEtale_ι_of_isOpenSubspace hU)) x' 0).1
@@ -248,7 +250,7 @@ theorem exists_isFinite_fromPreimage_of_isQuasiFiniteAt
     exact hyE
   refine ⟨V, hV, ⟨hyV.choose⟩, ?_⟩
   have hsq : IsPullback (V.fromPreimage f) (V.preimage f).ι V.ι f :=
-    Subfunctor.isPullback_preimage f V
+    CategoryTheory.Subfunctor.isPullback_preimage f V
   have hP : IsOpenSubspace B S hS (V.preimage f) := isOpenSubspace_preimage B S hS f V hY hX hV
   -- Every point of the inverse image is one where `f` is quasi-finite.
   have hpts : ∀ p : points B S hS (V.preimage f).toFunctor,
@@ -280,3 +282,4 @@ theorem exists_isFinite_fromPreimage_of_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

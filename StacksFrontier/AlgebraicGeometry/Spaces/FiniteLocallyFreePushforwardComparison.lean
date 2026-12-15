@@ -74,13 +74,15 @@ affineness hypothesis on `f`, since `Stacks.Morphisms.IsFiniteLocallyFreeOfRank`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w
 
 /-! ### Finite local freeness on a site is invariant under isomorphism -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -100,8 +102,9 @@ theorem IsFiniteLocallyFreeOnSite.of_iso {F G : SheafOfModules.{w} R} (e : F ≅
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-! ### Affineness from the represented base changes -/
@@ -114,7 +117,7 @@ after weakening the property along `Stacks.Morphisms.IsFiniteLocallyFree.toIsAff
 theorem isAffineHom_of_presheaf_isFiniteLocallyFree
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (h : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) :
     IsAffineHom B S hS p := by
   refine isAffineHom_of_presheaf ⟨h.rep, ?_⟩
@@ -216,3 +219,4 @@ theorem isFiniteLocallyFreeOfRank_baseChange_iff (sq : IsPullback i f' f g)
     isFiniteLocallyFreeOfRank_pushforwardStructureModule_baseChange_iff B S hS i f' f g sq hg r
 
 end AlgebraicGeometry.Space
+end Stacks

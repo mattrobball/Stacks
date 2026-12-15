@@ -98,14 +98,16 @@ strictness of the `ε_i` in degree `0` pasted with that summandwise intersection
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite FilteredObject
+open _root_.CategoryTheory Limits Opposite FilteredObject
 open CochainComplex.FilteredInjective.Degreewise CochainComplex.FilteredInjective.TermwiseSplit
 
 universe v u
 
 namespace CochainComplex.FilteredInjectiveResolution
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -121,7 +123,7 @@ the filtration is the given one, and `HomologicalComplex.single` preserves isomo
 objects. This is the whole-filtration finiteness [Stacks, Tag 05TT] takes, of which
 `CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil` is the degreewise consequence. -/
 private lemma isFinite_singleFil (j : ℤ) {A : FilteredObject 𝒜 ℤᵒᵖ}
-    (hA : A.filtration.IsFinite) : ((singleFil j).obj A).filtration.IsFinite := by
+    (hA : (CategoryTheory.Filtration.IsFinite A.filtration)) : (CategoryTheory.Filtration.IsFinite ((CategoryTheory.FilteredObject.singleFil j).obj A).filtration) := by
   refine .of_exists ?_ ?_
   · obtain ⟨p, hp⟩ := hA.exists_isIso_ι
     have := hp
@@ -231,9 +233,9 @@ private structure ResolutionSystem (K : FilteredObject (CochainComplex 𝒜 ℤ)
     IsZero (((obj i).filtration.obj (op q)).X n)
   /-- Every term of every `I_i^•` is filtered injective. -/
   injective : ∀ i p n : ℤ,
-    Injective (((FilteredObject.gr p).obj (obj i)).X n)
+    Injective (((CategoryTheory.FilteredObject.gr p).obj (obj i)).X n)
   /-- The resolutions `ε_i : K^i[0] ⟶ I_i^•` of the terms. -/
-  ε : ∀ i : ℤ, (singleFil 0).obj (evalFil K i) ⟶ obj i
+  ε : ∀ i : ℤ, (CategoryTheory.FilteredObject.singleFil 0).obj (evalFil K i) ⟶ obj i
   /-- Each `ε_i` is a filtered quasi-isomorphism. -/
   filteredQuasiIso_ε : ∀ i : ℤ, CochainComplex.filteredQuasiIso 𝒜 (ε i)
   /-- Each `ε_i` is strict. -/
@@ -245,7 +247,7 @@ private structure ResolutionSystem (K : FilteredObject (CochainComplex 𝒜 ℤ)
   /-- The differentials square to zero. -/
   d_comp_d : ∀ i : ℤ, (d i).hom ≫ (d (i + 1)).hom = 0
   /-- The resolutions form a morphism of complexes of complexes. -/
-  comm : ∀ i : ℤ, ε i ≫ d i = (singleFil 0).map (evalD K i) ≫ ε (i + 1)
+  comm : ∀ i : ℤ, ε i ≫ d i = (CategoryTheory.FilteredObject.singleFil 0).map (evalD K i) ≫ ε (i + 1)
 
 /-- The differentials of a `ResolutionSystem` compose to zero on every filtration step: the
 structure maps `F^p I_i^• ⟶ I_i^•` are monomorphisms and the squares commute, so this follows
@@ -347,7 +349,7 @@ private lemma ResolutionSystem.stepMap_comp_stepι
   intro i
   dsimp only [doubleComplexStep, doubleComplex, stepMap, stepι, CochainComplex.of,
     HomologicalComplex.comp_f]
-  exact (S.obj i).filtration.diagram_map_comp_ι_app h
+  exact (CategoryTheory.Filtration.diagram_map_comp_ι_app (S.obj i).filtration h)
 
 /-- The total complex of `F^p I^{•, •}` is a subcomplex of the total complex of `I^{•, •}`: the
 antidiagonals of the support are finite, so `mono_totalMap_of_isZero` applies. -/
@@ -430,7 +432,7 @@ private lemma ResolutionSystem.εZero_comp
     S.εZero n ≫ (S.d n).hom.f 0 = K.X.d n (n + 1) ≫ S.εZero (n + 1) := by
   refine singleDesc_comp _ _ _ _ ?_
   have h := congrArg FilteredObject.Hom.hom (S.comm n)
-  simp only [FilteredObject.comp_hom, singleFil_map_hom, evalD_hom] at h
+  simp only [FilteredObject.comp_hom, CategoryTheory.FilteredObject.singleFil_map_hom, evalD_hom] at h
   exact h
 
 /-- The `comm` field of a `ResolutionSystem` on the `p`-th filtration step. -/
@@ -440,7 +442,7 @@ private lemma ResolutionSystem.ε_natTrans_comm
       (HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).map ((K.filtration.obj p).d n (n + 1)) ≫
         (S.ε (n + 1)).natTrans.app p := by
   have h := congrArg (fun f => FilteredObject.Hom.natTrans f |>.app p) (S.comm n)
-  simp only [FilteredObject.comp_natTrans, NatTrans.comp_app, singleFil_map_natTrans_app,
+  simp only [FilteredObject.comp_natTrans, NatTrans.comp_app, CategoryTheory.FilteredObject.singleFil_map_natTrans_app,
     evalD_natTrans_app] at h
   exact h
 
@@ -458,7 +460,7 @@ private lemma ResolutionSystem.εZeroStep_comp_ι
       (K.filtration.ι.app p).f n ≫ S.εZero n := by
   refine singleDesc_comp _ _ _ _ ?_
   have h := (S.ε n).comm p
-  simp only [singleFil_filtration_ι_app, evalFil_ι_app] at h
+  simp only [CategoryTheory.FilteredObject.singleFil_filtration_ι_app, evalFil_ι_app] at h
   exact h
 
 /-- The map `X^• ⟶ Tot(L^{•, •})` into the corner summands attached to a family of maps
@@ -605,7 +607,7 @@ degree, is the structure map of the smaller step. -/
 private lemma filtration_diagram_map_f_comp_ι_app_f {X : CochainComplex 𝒜 ℤ}
     (F : Filtration X ℤᵒᵖ) {i j : ℤᵒᵖ} (h : i ⟶ j) (n : ℤ) :
     (F.diagram.map h).f n ≫ (F.ι.app j).f n = (F.ι.app i).f n := by
-  rw [← HomologicalComplex.comp_f, F.diagram_map_comp_ι_app]
+  rw [← HomologicalComplex.comp_f, (CategoryTheory.Filtration.diagram_map_comp_ι_app F)]
 
 /-- A filtration of a complex which exhausts a degree at some index exhausts it at every smaller
 index: the transition map `F^p ⟶ F^{p'}` followed by `F^{p'} ⟶ X` is `F^p ⟶ X`, so `F^{p'} ⟶ X`
@@ -870,7 +872,7 @@ private lemma mono_filtrationStep_f (J : FilteredObject (CochainComplex 𝒜 ℤ
 /-- `gr^p X^•` is in each degree the cokernel of the transition map read in that degree: cokernels
 of complexes are computed degreewise. -/
 private noncomputable def gradedPieceXIso (J : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (p n : ℤ) :
-    ((FilteredObject.gr p).obj J).X n ≅
+    ((CategoryTheory.FilteredObject.gr p).obj J).X n ≅
       cokernel ((filtrationStep J p).f n) :=
   Limits.PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
     (filtrationStep J p)
@@ -881,7 +883,7 @@ step is an extension of the injective graded piece `gr^p` by the step above it, 
 an injective object splits, so injectivity propagates. This is what makes the terms of
 `Tot(F^p I^{•, •})` injective, and hence the graded pieces of `Tot(I^{•, •})` injective. -/
 private lemma injective_filtration_obj_X (J : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (n : ℤ)
-    (hinj : ∀ p : ℤ, Injective (((FilteredObject.gr p).obj J).X n))
+    (hinj : ∀ p : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj J).X n))
     {q : ℤ} (hq : IsZero ((J.filtration.obj (op q)).X n)) (p : ℤ) :
     Injective ((J.filtration.obj (op p)).X n) := by
   suffices h : ∀ k : ℕ, ∀ r : ℤ, q ≤ r + k → Injective ((J.filtration.obj (op r)).X n) by
@@ -924,7 +926,7 @@ piece is the cokernel of `Tot(F^{p + 1} I^{•, •})^n ⟶ Tot(F^p I^{•, •}
 injective objects, hence injective. -/
 private lemma ResolutionSystem.injective_gradedPiece_totalObj
     {K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} {a : ℤ} (S : ResolutionSystem K a) (p n : ℤ) :
-    Injective (((FilteredObject.gr p).obj S.totalObj).X n) := by
+    Injective (((CategoryTheory.FilteredObject.gr p).obj S.totalObj).X n) := by
   have h1 : Injective ((S.totalObj.filtration.obj (op (p + 1))).X n) :=
     S.injective_total_doubleComplexStep (p + 1) n
   have h2 : Injective ((S.totalObj.filtration.obj (op p)).X n) :=
@@ -976,7 +978,7 @@ resolution system. Strictness of `ε_i` in degree `0` makes `F^p K^i` the inters
 zero at an index where that filtration vanishes, `K^i` being a subobject of `I_i^0`. -/
 private lemma ResolutionSystem.isFinite_eval
     {K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} {a : ℤ} (S : ResolutionSystem K a) (i : ℤ) :
-    (evalFil K i).filtration.IsFinite := by
+    (CategoryTheory.Filtration.IsFinite (evalFil K i).filtration) := by
   obtain ⟨p, q, hp, hq⟩ := S.isFinite i 0
   refine .of_exists ⟨p, ?_⟩ ⟨q, ?_⟩
   · have := hp
@@ -997,7 +999,7 @@ private lemma ResolutionSystem.quasiIso_ε_natTrans_app
     {K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} {a : ℤ} (S : ResolutionSystem K a) (i : ℤ)
     (p : ℤᵒᵖ) : QuasiIso ((S.ε i).natTrans.app p) :=
   CochainComplex.quasiIso_natTrans_app_of_filteredQuasiIso (S.ε i) (S.filteredQuasiIso_ε i)
-    (isDegreewiseFinite_singleFil 0 (S.isFinite_eval i)) (S.isFinite i) p
+    (CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (S.isFinite_eval i)) (S.isFinite i) p
 
 /-- The complex `F^p K^•` placed in second degree `0` has a total complex: it is supported in
 `i ≥ a`, `n ≥ 0`. -/
@@ -1072,10 +1074,10 @@ private noncomputable def ResolutionSystem.gradedPieceSESMap
     gradedPieceSES K p ⟶ gradedPieceSES S.totalObj p where
   τ₁ := S.totalα.natTrans.app (op (p + 1))
   τ₂ := S.totalα.natTrans.app (op p)
-  τ₃ := (FilteredObject.gr p).map S.totalα
+  τ₃ := (CategoryTheory.FilteredObject.gr p).map S.totalα
   comm₁₂ :=
     (S.totalα.natTrans.naturality (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op).symm
-  comm₂₃ := (grMapπ_map _ _).symm
+  comm₂₃ := (CategoryTheory.FilteredObject.grMapπ_map _ _).symm
 
 /-- **Step (3).** The comparison map is a filtered quasi-isomorphism: it is a morphism of the two
 short exact sequences `F^{p + 1} → F^p → gr^p`, a quasi-isomorphism on the two left-hand terms by
@@ -1143,7 +1145,7 @@ private lemma isZero_cokernel_X_of_isZero {C₁ C₂ : CochainComplex 𝒜 ℤ} 
 /-- A graded piece of a zero filtered complex vanishes in every degree. -/
 private lemma isZero_gradedPiece_X_of_isZero {J : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
     (hJ : IsZero J.X) (p n : ℤ) :
-    IsZero (((FilteredObject.gr p).obj J).X n) :=
+    IsZero (((CategoryTheory.FilteredObject.gr p).obj J).X n) :=
   isZero_cokernel_X_of_isZero _ (isZero_filtration_obj_X_of_isZero
     (Functor.map_isZero (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n) hJ) _)
 
@@ -1151,8 +1153,8 @@ private lemma isZero_gradedPiece_X_of_isZero {J : FilteredObject (CochainComplex
 concentrated in degree `0` is a pullback: the induced map of quotients is a quasi-isomorphism, so a
 monomorphism in degree `0`, and in every other degree its source vanishes. -/
 private lemma isPullback_diagram_map (b : B ⟶ M) (hB : ∀ n : ℤ, n ≠ 0 → IsZero (B.X.X n))
-    (hMm : IsZero (M.X.X (-1))) (hBfin : B.filtration.IsDegreewiseFinite)
-    (hMfin : M.filtration.IsDegreewiseFinite) (hb : CochainComplex.filteredQuasiIso 𝒜 b)
+    (hMm : IsZero (M.X.X (-1))) (hBfin : (CategoryTheory.Filtration.IsDegreewiseFinite B.filtration))
+    (hMfin : (CategoryTheory.Filtration.IsDegreewiseFinite M.filtration)) (hb : CochainComplex.filteredQuasiIso 𝒜 b)
     {i j : ℤᵒᵖ} (f : i ⟶ j) :
     IsPullback (b.natTrans.app i) (B.filtration.diagram.map f) (M.filtration.diagram.map f)
       (b.natTrans.app j) := by
@@ -1162,8 +1164,8 @@ private lemma isPullback_diagram_map (b : B ⟶ M) (hB : ∀ n : ℤ, n ≠ 0 �
     CochainComplex.quasiIso_natTrans_app_of_filteredQuasiIso b hb hBfin hMfin j
   have hτ₃ : QuasiIso (cokernel.map (B.filtration.diagram.map f) (M.filtration.diagram.map f)
       (b.natTrans.app i) (b.natTrans.app j) (b.natTrans.naturality f).symm) :=
-    HomologicalComplex.HomologySequence.quasiIso_τ₃ (stepShortComplexMap f b)
-      (stepShortComplex_shortExact f B) (stepShortComplex_shortExact f M) hq₁ hq₂
+    HomologicalComplex.HomologySequence.quasiIso_τ₃ (CategoryTheory.FilteredObject.stepShortComplexMap f b)
+      (CategoryTheory.FilteredObject.stepShortComplex_shortExact f B) (CategoryTheory.FilteredObject.stepShortComplex_shortExact f M) hq₁ hq₂
   have hzB : ∀ n : ℤ, n ≠ 0 → IsZero ((cokernel (B.filtration.diagram.map f)).X n) := fun n hn =>
     isZero_cokernel_X_of_isZero _ (isZero_filtration_obj_X_of_isZero (hB n hn) j)
   refine isPullback_of_mono_cokernel_map (b.natTrans.naturality f)
@@ -1180,8 +1182,8 @@ concentrated in degree `0`: the square of `isPullback_diagram_map` for an index 
 and an index exhausting the filtration of `B^0`, evaluated in degree `0` and pasted with the square
 at `q`, whose left edge is then an isomorphism. -/
 private lemma isPullback_natTrans_app_f_zero (b : B ⟶ M) (hB : ∀ n : ℤ, n ≠ 0 → IsZero (B.X.X n))
-    (hMm : IsZero (M.X.X (-1))) (hBfin : B.filtration.IsDegreewiseFinite)
-    (hMfin : M.filtration.IsDegreewiseFinite) (hb : CochainComplex.filteredQuasiIso 𝒜 b)
+    (hMm : IsZero (M.X.X (-1))) (hBfin : (CategoryTheory.Filtration.IsDegreewiseFinite B.filtration))
+    (hMfin : (CategoryTheory.Filtration.IsDegreewiseFinite M.filtration)) (hb : CochainComplex.filteredQuasiIso 𝒜 b)
     (i : ℤᵒᵖ) :
     IsPullback ((b.natTrans.app i).f 0) ((B.filtration.ι.app i).f 0)
       ((M.filtration.ι.app i).f 0) (b.hom.f 0) := by
@@ -1207,7 +1209,7 @@ private lemma isPullback_natTrans_app_f_zero (b : B ⟶ M) (hB : ∀ n : ℤ, n 
 of the square vanish, so its left edge is an isomorphism. -/
 private lemma isStrictHom_of_filteredQuasiIso (b : B ⟶ M)
     (hB : ∀ n : ℤ, n ≠ 0 → IsZero (B.X.X n)) (hMm : IsZero (M.X.X (-1)))
-    (hBfin : B.filtration.IsDegreewiseFinite) (hMfin : M.filtration.IsDegreewiseFinite)
+    (hBfin : (CategoryTheory.Filtration.IsDegreewiseFinite B.filtration)) (hMfin : (CategoryTheory.Filtration.IsDegreewiseFinite M.filtration))
     (hb : CochainComplex.filteredQuasiIso 𝒜 b) : FilteredObject.IsStrictHom b where
   isPullback i := by
     refine isPullback_of_degreewise (b.comm i) (fun n => inferInstance) (fun n => ?_)
@@ -1222,8 +1224,8 @@ private lemma isStrictHom_of_filteredQuasiIso (b : B ⟶ M)
 degree `0`: it is so on the filtration step where the filtration of `B^0` is exhausted, that step
 being a quasi-isomorphism out of a complex concentrated in degree `0`. -/
 private lemma mono_hom_f_zero (b : B ⟶ M) (hB : ∀ n : ℤ, n ≠ 0 → IsZero (B.X.X n))
-    (hMm : IsZero (M.X.X (-1))) (hBfin : B.filtration.IsDegreewiseFinite)
-    (hMfin : M.filtration.IsDegreewiseFinite) (hb : CochainComplex.filteredQuasiIso 𝒜 b) :
+    (hMm : IsZero (M.X.X (-1))) (hBfin : (CategoryTheory.Filtration.IsDegreewiseFinite B.filtration))
+    (hMfin : (CategoryTheory.Filtration.IsDegreewiseFinite M.filtration)) (hb : CochainComplex.filteredQuasiIso 𝒜 b) :
     Mono (b.hom.f 0) := by
   obtain ⟨r, -, hr, -⟩ := hBfin 0
   have hq : QuasiIso (b.natTrans.app (op r)) :=
@@ -1276,63 +1278,63 @@ private theorem exists_resolutionSystem [EnoughInjectives 𝒜]
       IsZero ((K.filtration.obj (op q)).X n)) :
     Nonempty (ResolutionSystem K a) := by
   classical
-  have hfin : ∀ i : ℤ, (evalFil K i).filtration.IsFinite := isFinite_eval hK
-  have hker : ∀ i : ℤ, (kernelFil (evalD K i)).filtration.IsFinite := fun i =>
-    kernelFil_filtration_isFinite _ (hfin i)
-  have hcoim : ∀ i : ℤ, (coimageFil (evalD K i)).filtration.IsFinite := fun i =>
-    coimageFil_filtration_isFinite _ (hfin i)
+  have hfin : ∀ i : ℤ, (CategoryTheory.Filtration.IsFinite (evalFil K i).filtration) := isFinite_eval hK
+  have hker : ∀ i : ℤ, (CategoryTheory.Filtration.IsFinite (CategoryTheory.FilteredObject.kernelFil (evalD K i)).filtration) := fun i =>
+    CategoryTheory.FilteredObject.kernelFil_filtration_isFinite _ (hfin i)
+  have hcoim : ∀ i : ℤ, (CategoryTheory.Filtration.IsFinite (CategoryTheory.FilteredObject.coimageFil (evalD K i)).filtration) := fun i =>
+    CategoryTheory.FilteredObject.coimageFil_filtration_isFinite _ (hfin i)
   -- the composite `Ker(d^i) ⟶ K^i ⟶ Coim(d^i)` vanishes
   have hcompz : ∀ i : ℤ,
-      (kernelFilι (evalD K i) ≫ coimageFilπ (evalD K i)).hom = 0 := fun i => by
-    rw [FilteredObject.comp_hom, coimageFilπ_hom]
+      (CategoryTheory.FilteredObject.kernelFilι (evalD K i) ≫ CategoryTheory.FilteredObject.coimageFilπ (evalD K i)).hom = 0 := fun i => by
+    rw [FilteredObject.comp_hom, CategoryTheory.FilteredObject.coimageFilπ_hom]
     exact cokernel.condition _
-  have hcomp : ∀ i : ℤ, ((singleFil 0).map (kernelFilι (evalD K i))).hom ≫
-      ((singleFil 0).map (coimageFilπ (evalD K i))).hom = 0 := fun i => by
-    rw [singleFil_map_hom, singleFil_map_hom, ← Functor.map_comp, ← FilteredObject.comp_hom,
+  have hcomp : ∀ i : ℤ, ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.kernelFilι (evalD K i))).hom ≫
+      ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimageFilπ (evalD K i))).hom = 0 := fun i => by
+    rw [CategoryTheory.FilteredObject.singleFil_map_hom, CategoryTheory.FilteredObject.singleFil_map_hom, ← Functor.map_comp, ← FilteredObject.comp_hom,
       hcompz i, Functor.map_zero]
-  have hgr : ∀ (i p : ℤ) (h : (gr p).map
-        ((singleFil 0).map (kernelFilι (evalD K i))) ≫
-      (gr p).map
-        ((singleFil 0).map (coimageFilπ (evalD K i))) = 0),
+  have hgr : ∀ (i p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map
+        ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.kernelFilι (evalD K i))) ≫
+      (CategoryTheory.FilteredObject.gr p).map
+        ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimageFilπ (evalD K i))) = 0),
       (ShortComplex.mk _ _ h).ShortExact := fun i p h =>
-    shortExact_gradedPiece_singleFil_map 0 _ _ (hcompz i)
-      (fun p _ => shortExact_gradedPiece_kernelFilι_coimageFilπ _ p) p h
+    CategoryTheory.FilteredObject.shortExact_gradedPiece_singleFil_map 0 _ _ (hcompz i)
+      (fun p _ => CategoryTheory.FilteredObject.shortExact_gradedPiece_kernelFilι_coimageFilπ _ p) p h
   -- 05TT, applied to the kernels and to the coimages
-  have hres : ∀ A : FilteredObject 𝒜 ℤᵒᵖ, A.filtration.IsFinite →
-      ∃ (I : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : (singleFil 0).obj A ⟶ I),
+  have hres : ∀ A : FilteredObject 𝒜 ℤᵒᵖ, (CategoryTheory.Filtration.IsFinite A.filtration) →
+      ∃ (I : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : (CategoryTheory.FilteredObject.singleFil 0).obj A ⟶ I),
         CochainComplex.filteredQuasiIso 𝒜 α ∧ I.X.IsStrictlyGE 0 ∧
         (∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
           IsZero ((I.filtration.obj (op q)).X n)) ∧
-        ∀ p n : ℤ, Injective (((gr p).obj I).X n) := by
+        ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n) := by
     intro A hA
     obtain ⟨I, α, hqis, hge, hI⟩ :=
       CochainComplex.exists_filteredQuasiIso_isStrictlyGE_injective_gradedPiece
-        ((singleFil 0).obj A) (isFinite_singleFil 0 hA)
+        ((CategoryTheory.FilteredObject.singleFil 0).obj A) (isFinite_singleFil 0 hA)
     exact ⟨I, α, hqis, hge, fun n => ((isFilteredInjective_evalFil_iff I n).1 (hI n)).1,
       fun p n => ((isFilteredInjective_evalFil_iff I n).1 (hI n)).2 p⟩
   choose IK αK hIKqis hIKge hIKfin hIKinj using fun i : ℤ => hres _ (hker i)
   choose JC γC hJCqis hJCge hJCfin hJCinj using fun i : ℤ => hres _ (hcoim i)
   -- 05TV and its post-processing, applied to the short exact sequence of the `i`-th term
   have hstage : ∀ i : ℤ, ∃ (M : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (u : IK i ⟶ M)
-      (v : M ⟶ JC i) (ε : (singleFil 0).obj (evalFil K i) ⟶ M),
+      (v : M ⟶ JC i) (ε : (CategoryTheory.FilteredObject.singleFil 0).obj (evalFil K i) ⟶ M),
       M.X.IsStrictlyGE 0 ∧ (i < a → IsZero M.X) ∧
       (∀ n : ℤ, ∃ p q : ℤ, IsIso ((M.filtration.ι.app (op p)).f n) ∧
         IsZero ((M.filtration.obj (op q)).X n)) ∧
-      (∀ p n : ℤ, Injective (((gr p).obj M).X n)) ∧
+      (∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj M).X n)) ∧
       CochainComplex.filteredQuasiIso 𝒜 ε ∧ FilteredObject.IsStrictHom ε ∧
       Mono (ε.hom.f 0) ∧ u.hom ≫ v.hom = 0 ∧
-      (singleFil 0).map (kernelFilι (evalD K i)) ≫ ε = αK i ≫ u ∧
-      ε ≫ v = (singleFil 0).map (coimageFilπ (evalD K i)) ≫ γC i := by
+      (CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.kernelFilι (evalD K i)) ≫ ε = αK i ≫ u ∧
+      ε ≫ v = (CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimageFilπ (evalD K i)) ≫ γC i := by
     intro i
     by_cases hia : i < a
-    · have hz : IsZero ((singleFil 0).obj (evalFil K i)).X :=
+    · have hz : IsZero ((CategoryTheory.FilteredObject.singleFil 0).obj (evalFil K i)).X :=
         Functor.map_isZero (HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0)
           (K.X.isZero_of_isStrictlyGE a i hia)
-      refine ⟨(singleFil 0).obj (evalFil K i),
+      refine ⟨(CategoryTheory.FilteredObject.singleFil 0).obj (evalFil K i),
         FilteredObject.homMk 0 (fun _ => 0) (fun _ => hz.eq_of_tgt _ _),
         FilteredObject.homMk 0 (fun _ => 0)
           (fun x => (isZero_filtration_obj_of_isZero hz x).eq_of_src _ _), 𝟙 _,
-        inferInstance, fun _ => hz, isDegreewiseFinite_singleFil 0 (hfin i),
+        inferInstance, fun _ => hz, CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (hfin i),
         fun p n => (isZero_gradedPiece_X_of_isZero hz p n).injective,
         fun p => by rw [CategoryTheory.Functor.map_id]; infer_instance, inferInstance,
         (Functor.map_isZero (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) 0) hz).mono _,
@@ -1342,35 +1344,35 @@ private theorem exists_resolutionSystem [EnoughInjectives 𝒜]
       have := hJCge i
       obtain ⟨M, u, v, ε, huv, hSE, hαb, hbv, hsplit⟩ :=
         CochainComplex.exists_termwiseSplit_shortExact_of_filteredQuasiIso_of_injective_gr
-          ((singleFil 0).map (kernelFilι (evalD K i)))
-          ((singleFil 0).map (coimageFilπ (evalD K i))) (αK i) (γC i) (hcomp i)
+          ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.kernelFilι (evalD K i)))
+          ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimageFilπ (evalD K i))) (αK i) (γC i) (hcomp i)
           (fun p => hgr i p _) (hIKqis i) (hJCqis i)
-          (isDegreewiseFinite_singleFil 0 (hker i)) (isDegreewiseFinite_singleFil 0 (hfin i))
-          (isDegreewiseFinite_singleFil 0 (hcoim i)) (hJCfin i)
+          (CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (hker i)) (CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (hfin i))
+          (CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (hcoim i)) (hJCfin i)
           (fun n => (isFilteredInjective_evalFil_iff _ n).2 ⟨hIKfin i n, fun p => hIKinj i p n⟩)
       obtain ⟨hMge, hMfin, hMinj, hεqis⟩ :=
         isStrictlyGE_isDegreewiseFinite_injective_gr_filteredQuasiIso_of_termwiseSplit
-          ((singleFil 0).map (kernelFilι (evalD K i)))
-          ((singleFil 0).map (coimageFilπ (evalD K i))) (αK i) (γC i) u v ε (hcomp i) (hgr i)
+          ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.kernelFilι (evalD K i)))
+          ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimageFilπ (evalD K i))) (αK i) (γC i) u v ε (hcomp i) (hgr i)
           (hIKqis i) (hJCqis i) (hIKfin i) (hJCfin i) (hIKinj i) (hJCinj i) huv hSE hαb hbv hsplit
       have := hMge
-      have hBz : ∀ n : ℤ, n ≠ 0 → IsZero (((singleFil 0).obj (evalFil K i)).X.X n) := fun n hn =>
+      have hBz : ∀ n : ℤ, n ≠ 0 → IsZero (((CategoryTheory.FilteredObject.singleFil 0).obj (evalFil K i)).X.X n) := fun n hn =>
         HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ n hn
       have hMm : IsZero (M.X.X (-1)) := M.X.isZero_of_isStrictlyGE 0 (-1) (by norm_num)
       exact ⟨M, u, v, ε, hMge, fun h => absurd h hia, hMfin, hMinj, hεqis,
         isStrictHom_of_filteredQuasiIso ε hBz hMm
-          (isDegreewiseFinite_singleFil 0 (hfin i)) hMfin hεqis,
-        mono_hom_f_zero ε hBz hMm (isDegreewiseFinite_singleFil 0 (hfin i)) hMfin hεqis,
+          (CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (hfin i)) hMfin hεqis,
+        mono_hom_f_zero ε hBz hMm (CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (hfin i)) hMfin hεqis,
         huv, hαb, hbv⟩
   choose M u v ε hMge hMzero hMfin hMinj hεqis hεstrict hεmono huv hαb hbv using hstage
   -- 05TU: the lift of the connecting map to the chosen resolutions
   have hlift : ∀ i : ℤ, ∃ g : JC i ⟶ IK (i + 1),
-      γC i ≫ g = (singleFil 0).map (coimKer K i) ≫ αK (i + 1) := by
+      γC i ≫ g = (CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimKer K i) ≫ αK (i + 1) := by
     intro i
     have := hIKge (i + 1)
     exact CochainComplex.exists_hom_comp_eq_of_filteredQuasiIso_of_injective_gradedPiece
-      ((singleFil 0).map (coimKer K i)) (γC i) (αK (i + 1)) (hJCqis i)
-      (isDegreewiseFinite_singleFil 0 (hcoim i)) (hJCfin i) (fun n =>
+      ((CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimKer K i)) (γC i) (αK (i + 1)) (hJCqis i)
+      (CategoryTheory.FilteredObject.isDegreewiseFinite_singleFil 0 (hcoim i)) (hJCfin i) (fun n =>
         (isFilteredInjective_evalFil_iff _ n).2 ⟨hIKfin (i + 1) n, fun p => hIKinj (i + 1) p n⟩)
   choose g hg using hlift
   refine ⟨{ obj := M
@@ -1391,9 +1393,9 @@ private theorem exists_resolutionSystem [EnoughInjectives 𝒜]
   · have h1 := hbv i
     have h2 := hg i
     have h3 := hαb (i + 1)
-    have key : (singleFil 0).map (coimageFilπ (evalD K i)) ≫ (singleFil 0).map (coimKer K i) ≫
-        (singleFil 0).map (kernelFilι (evalD K (i + 1))) = (singleFil 0).map (evalD K i) := by
-      rw [← Functor.map_comp, ← Functor.map_comp, coimageFilπ_comp_coimKer_comp_kernelFilι]
+    have key : (CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimageFilπ (evalD K i)) ≫ (CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.coimKer K i) ≫
+        (CategoryTheory.FilteredObject.singleFil 0).map (CategoryTheory.FilteredObject.kernelFilι (evalD K (i + 1))) = (CategoryTheory.FilteredObject.singleFil 0).map (evalD K i) := by
+      rw [← Functor.map_comp, ← Functor.map_comp, CategoryTheory.FilteredObject.coimageFilπ_comp_coimKer_comp_kernelFilι]
     rw [← key]
     simp only [Category.assoc, reassoc_of% h1, reassoc_of% h2]
     rw [← h3]
@@ -1443,7 +1445,7 @@ injective objects `Tot(F^{p + 1} I^{•, •})^n` and `Tot(F^p I^{•, •})^n`;
 private theorem gradedPiece_totalα
     (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (a : ℤ) (S : ResolutionSystem K a) :
     CochainComplex.filteredQuasiIso 𝒜 S.totalα ∧ FilteredObject.IsStrictHom S.totalα ∧
-      ∀ p n : ℤ, Injective (((FilteredObject.gr p).obj
+      ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj
         S.totalObj).X n) :=
   ⟨(filteredQuasiIso_isStrictHom_totalα K a S).1,
     (filteredQuasiIso_isStrictHom_totalα K a S).2,
@@ -1461,7 +1463,7 @@ private theorem exists_of_resolutionSystem
       (_ : FilteredObject.IsStrictHom α) (_ : I.X.IsStrictlyGE a)
       (_ : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
             IsZero ((I.filtration.obj (op q)).X n)),
-      ∀ p n : ℤ, Injective (((FilteredObject.gr p).obj I).X n) := by
+      ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n) := by
   obtain ⟨hqis, hstrict, hinj⟩ := gradedPiece_totalα K a S
   exact ⟨S.totalObj, S.totalα, hqis, S.mono_totalα_hom, hstrict, S.isStrictlyGE_totalObj,
     S.isDegreewiseFinite_totalObj, hinj⟩
@@ -1469,6 +1471,7 @@ private theorem exists_of_resolutionSystem
 end CochainComplex.FilteredInjectiveResolution
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [EnoughInjectives 𝒜]
 
@@ -1489,7 +1492,7 @@ public theorem exists_mono_isStrictHom_filteredQuasiIso_isStrictlyGE_injective_g
     ∃ (I : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : K ⟶ I)
       (_ : CochainComplex.filteredQuasiIso 𝒜 α) (_ : Mono α.hom)
       (_ : FilteredObject.IsStrictHom α) (_ : I.X.IsStrictlyGE a),
-      ∀ n : ℤ, (evalFil I n).IsFilteredInjective := by
+      ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)) := by
   obtain ⟨S⟩ := exists_resolutionSystem K a hK
   obtain ⟨I, α, h₁, h₂, h₃, h₄, hfin, hinj⟩ := exists_of_resolutionSystem K a S
   exact ⟨I, α, h₁, h₂, h₃, h₄,
@@ -1498,3 +1501,4 @@ public theorem exists_mono_isStrictHom_filteredQuasiIso_isStrictlyGE_injective_g
 end CochainComplex
 
 end
+end Stacks

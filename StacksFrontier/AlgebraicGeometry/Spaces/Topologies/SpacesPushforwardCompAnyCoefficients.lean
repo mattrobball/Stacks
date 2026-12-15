@@ -23,15 +23,17 @@ set-valued comparisons by definition.
   restriction along the comparison of the two composites of base change on the sites.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison between the composite of two spaces-étale direct images and the direct image
 along the composite, for sheaves with values in any category `A`, induced by the
@@ -104,13 +106,14 @@ theorem spacesPushforwardCompSquare_anyCoefficients_eq (w : i ≫ f = f' ≫ g) 
   rw [spacesPushforwardCompSquare_anyCoefficients,
     spacesBaseChange_pushforward_comp_anyCoefficients,
     spacesBaseChange_pushforward_comp_anyCoefficients,
-    Functor.sheafPushforwardContinuousComp'_hom_eq,
-    Functor.sheafPushforwardContinuousComp'_inv_eq, spacesBaseChangeCompSquare,
-    Functor.sheafPushforwardContinuousNatTrans_comp,
-    Functor.sheafPushforwardContinuousNatTrans_comp,
-    Functor.sheafPushforwardContinuousNatTrans_eqToHom, Category.assoc]
+    CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_eq,
+    CategoryTheory.Functor.sheafPushforwardContinuousComp'_inv_eq, spacesBaseChangeCompSquare,
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp,
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp,
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_eqToHom, Category.assoc]
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

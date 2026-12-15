@@ -39,14 +39,16 @@ scheme locally of finite type is more general than the source's.
 * [Stacks Project, Tag 0CCF](https://stacks.math.columbia.edu/tag/0CCF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CCF.** For a reduced scheme `X` locally of finite type over a field
 `k` of characteristic `p > 0`, the following are equivalent: the Frobenius twist of `X` is
@@ -55,13 +57,13 @@ reduced, `X` is geometrically reduced over `k`, and `X` has a dense open subsche
 @[stacks 0CCF "reduced_twist_tfae"]
 theorem isReduced_frobeniusTwist_tfae
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsReduced X] [LocallyOfFiniteType f] :
-    let hS : IsInCharacteristic (Spec (.of k)) p :=
-      Stacks.Frobenius.isInCharacteristic_of_over (Over.mk (𝟙 (Spec (.of k))))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    let hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
+      Stacks.Frobenius.isInCharacteristic_of_over (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))))
     List.TFAE
-      [IsReduced (((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk f)).left),
-        GeometricallyReduced f,
-        ∃ U : X.Opens, Dense (U : Set X) ∧ Smooth (U.ι ≫ f)] := by
+      [AlgebraicGeometry.IsReduced (((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk f)).left),
+        AlgebraicGeometry.GeometricallyReduced f,
+        ∃ U : X.Opens, Dense (U : Set X) ∧ AlgebraicGeometry.Smooth (U.ι ≫ f)] := by
   intro hS
   tfae_have 1 ↔ 2 := (geometricallyReduced_iff_isReduced_frobeniusTwist p f).symm
   tfae_have 2 ↔ 3 := geometricallyReduced_iff_exists_dense_open_smooth f
@@ -71,11 +73,11 @@ theorem isReduced_frobeniusTwist_tfae
 Frobenius twist if and only if it contains a dense open subscheme smooth over the field. -/
 theorem isReduced_frobeniusTwist_iff_exists_dense_open_smooth
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsReduced X] [LocallyOfFiniteType f] :
-    let hS : IsInCharacteristic (Spec (.of k)) p :=
-      Stacks.Frobenius.isInCharacteristic_of_over (Over.mk (𝟙 (Spec (.of k))))
-    IsReduced (((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk f)).left) ↔
-      ∃ U : X.Opens, Dense (U : Set X) ∧ Smooth (U.ι ≫ f) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    let hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
+      Stacks.Frobenius.isInCharacteristic_of_over (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))))
+    AlgebraicGeometry.IsReduced (((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk f)).left) ↔
+      ∃ U : X.Opens, Dense (U : Set X) ∧ AlgebraicGeometry.Smooth (U.ι ≫ f) :=
   (isReduced_frobeniusTwist_tfae p f).out 1 3
 
 /-- **Stacks Project, Tag 0CCF.** For a variety `X` over a field `k` of characteristic `p > 0`,
@@ -84,13 +86,13 @@ over `k`, and there is a nonempty open subscheme of `X` smooth over `k`. -/
 @[stacks 0CCF "reduced_twist_tfae, the variety form with a nonempty smooth open"]
 theorem isReduced_frobeniusTwist_tfae_of_isVariety
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] :
-    let hS : IsInCharacteristic (Spec (.of k)) p :=
-      Stacks.Frobenius.isInCharacteristic_of_over (Over.mk (𝟙 (Spec (.of k))))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] :
+    let hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
+      Stacks.Frobenius.isInCharacteristic_of_over (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))))
     List.TFAE
-      [IsReduced (((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk f)).left),
-        GeometricallyReduced f,
-        ∃ U : X.Opens, (U : Set X).Nonempty ∧ Smooth (U.ι ≫ f)] := by
+      [AlgebraicGeometry.IsReduced (((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk f)).left),
+        AlgebraicGeometry.GeometricallyReduced f,
+        ∃ U : X.Opens, (U : Set X).Nonempty ∧ AlgebraicGeometry.Smooth (U.ι ≫ f)] := by
   intro hS
   have h23 := geometricallyReduced_iff_exists_dense_open_smooth f
   tfae_have 1 ↔ 2 := (geometricallyReduced_iff_isReduced_frobeniusTwist p f).symm
@@ -101,3 +103,4 @@ theorem isReduced_frobeniusTwist_tfae_of_isVariety
 end AlgebraicGeometry
 
 end
+end Stacks

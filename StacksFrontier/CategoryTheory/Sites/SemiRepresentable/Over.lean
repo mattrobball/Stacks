@@ -68,11 +68,12 @@ universe is pinned.
 * [Stacks Project, Tag 09W7](https://stacks.math.columbia.edu/tag/09W7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SemiRepresentable
 
@@ -399,7 +400,7 @@ lemma componentwiseRelocalization_hasCoverPullbacks
     {K L : FormalCoproduct.{w} (Over X)} (f : K ⟶ L)
     [J.toCoverage.HasPullbacks] :
     let S := componentwiseLocalizationSitesOver J X f
-    S.relocalizationFunctor.HasCoverPullbacks
+    (Functor.HasCoverPullbacks S.relocalizationFunctor)
       (fun 𝒰 ↦ 𝒰.2.presieve₀ ∈ S.sourceTopology.toCoverage 𝒰.1)
       (fun 𝒱 ↦ 𝒱.2.presieve₀ ∈ S.targetTopology.toCoverage 𝒱.1) :=
   LocalizationSites.relocalizationFunctor_hasCoverPullbacks _
@@ -412,3 +413,4 @@ add_to_stacks 0D89 "site" CategoryTheory.SemiRepresentable.ComponentOver
 add_to_stacks 0D89 "site" CategoryTheory.SemiRepresentable.componentwiseTopology
 add_to_stacks 0D89 "product"
   CategoryTheory.SemiRepresentable.formalCoproductSliceSheavesEquivalence
+end Stacks

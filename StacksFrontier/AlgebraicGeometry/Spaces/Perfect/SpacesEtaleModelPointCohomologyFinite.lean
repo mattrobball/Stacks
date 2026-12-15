@@ -51,6 +51,7 @@ concludes.
 * [Stacks Project, Tag 066E](https://stacks.math.columbia.edu/tag/066E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_baseRingPointModulesEquiv_functor
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -66,12 +67,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
@@ -107,7 +109,7 @@ theorem isSerreClass_moduleFinite (R : Type u) [CommRing R] [IsNoetherianRing R]
 
 /-! ### `Rf_*` read in `D(R)` as a right derived functor of global sections -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
 
 /-- Direct image to the point followed by the `R`-module at the point is global sections of the
@@ -178,7 +180,7 @@ theorem isIso_pointModulesTransportUnit_app (I : CochainComplex
         (ComplexShape.up ℤ)).obj I))) := by
     obtain ⟨Rs⟩ := Stacks.Injectives.exists_functorial_quasiIso_isKInjective.{u}
       (spacesEtaleModelRingedTopos B S hS X).Modules
-    exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((spacesEtaleModelToBaseRing B S hS X φ).pushforwardTopos.mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (fun K ↦ ⟨Rs.functor.obj K, Rs.inclusion.app K, Rs.isKInjective K, Rs.quasiIso K⟩)).2
@@ -222,7 +224,7 @@ coherent `𝓕` placed in one degree, which is finite (Stacks 08AS over `T`); an
 carries to objects with finite cohomology form a triangulated subcategory, which contains `K` by
 dévissage along the canonical truncations. -/
 theorem moduleFinite_homology_rightDerived_spacesEtaleModelToBaseRing_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     [IsNoetherianRing (baseRing B S hS T)] (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
     (Rf : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules ⥤
@@ -283,7 +285,7 @@ theorem moduleFinite_homology_rightDerived_spacesEtaleModelToBaseRing_of_isPrope
     (Stacks.SheafOfModules.DerivedTensorProduct.isLE_of_hasTorAmplitude
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, u + 1}
         (spacesEtaleModelRingedTopos B S hS X)) E hamp)
-  have hXN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+  have hXN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property (schemeSpace
         T).property f.hom hf.2.1.1
       (hasEtaleLocalProperty_isLocallyNoetherian_schemeSpace B S hS hT)
@@ -305,7 +307,7 @@ theorem moduleFinite_homology_rightDerived_spacesEtaleModelToBaseRing_of_isPrope
     rcases lt_or_ge p 0 with hp | hp
     · exact Q.prop_of_iso
         ((ModuleCat.isZero_of_subsingleton (ModuleCat.of (baseRing B S hS T) PUnit)).isoZero.trans
-          (Functor.isZero_rightDerivedPlus_of_neg _ _ p hp).isoZero.symm)
+          (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg _ _ p hp).isoZero.symm)
         (show Module.Finite (baseRing B S hS T) PUnit.{u + 1} from inferInstance)
     · lift p to ℕ using hp
       exact Q.prop_of_iso
@@ -313,7 +315,7 @@ theorem moduleFinite_homology_rightDerived_spacesEtaleModelToBaseRing_of_isPrope
         (moduleFinite_rightDerived_baseRingGlobalSectionsModule_of_isProper B S hS hT f hf _
           (hcoh q) p)
   have hK : Pd K := by
-    refine Pd.prop_of_isGE_of_isLE a (b - a).toNat K hKGE ?_ fun q _ _ ↦ hsingle q
+    refine (CategoryTheory.ObjectProperty.prop_of_isGE_of_isLE Pd a (b - a).toNat K hKGE) ?_ fun q _ _ ↦ hsingle q
     have hn : ((b - a).toNat : ℤ) = b - a := Int.toNat_of_nonneg (by omega)
     rw [hn]
     exact DerivedCategory.TStructure.t.isLE_of_le K b (a + (b - a)) (by omega)
@@ -328,7 +330,7 @@ theorem moduleFinite_homology_rightDerived_spacesEtaleModelToBaseRing_of_isPrope
 /-- **The cohomology of `Rf_*E` is finite for `f` proper over a Noetherian affine `T` and `E`
 perfect**, for the chosen derived direct image `derivedPushforward`. -/
 theorem moduleFinite_homology_derivedPushforward_spacesEtaleModelToBaseRing_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     [IsNoetherianRing (baseRing B S hS T)] (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
@@ -348,7 +350,7 @@ Noetherian and `f : X ⟶ T` proper and flat, read as the morphism
 punctual ringed topos for every perfect `E`: it has finite Tor amplitude, and its cohomology
 modules are finite (Stacks 066E). -/
 theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_isProper_of_isNoetherianRing
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     [IsNoetherianRing (baseRing B S hS T)] (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
@@ -366,7 +368,7 @@ theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_isProper_of_i
 above and its cohomology modules are finite (Stacks 066E). This is the input of the Noetherian
 approximation step of Stacks 0A1P, where it is base changed to the limit ring (Stacks 0650). -/
 theorem isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_isProper_of_isNoetherianRing
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     [IsNoetherianRing (baseRing B S hS T)] (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
@@ -392,3 +394,4 @@ end Finite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

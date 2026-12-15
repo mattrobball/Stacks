@@ -21,6 +21,7 @@ directly to a morphism known to be integral and locally of finite type.
 * [Stacks Project, Tag 01WJ](https://stacks.math.columbia.edu/tag/01WJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -28,12 +29,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 01WJ "A finite morphism is integral, and an integral morphism which is locally
   of finite type is finite." AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType
 add_to_ega "II 6.1.1" AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- An integral morphism of schemes which is locally of finite type is finite. -/
 @[stacks 01WJ "only the second assertion, that an integral morphism which is locally of finite
@@ -41,9 +43,10 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
   is part of `AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType`",
   ega "II 6.1.1" "partial"]
 theorem IsFinite.of_isIntegralHom_of_locallyOfFiniteType
-    [IsIntegralHom f] [LocallyOfFiniteType f] : IsFinite f :=
-  (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mpr ⟨‹_›, ‹_›⟩
+    [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.LocallyOfFiniteType f] : AlgebraicGeometry.IsFinite f :=
+  (AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mpr ⟨‹_›, ‹_›⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

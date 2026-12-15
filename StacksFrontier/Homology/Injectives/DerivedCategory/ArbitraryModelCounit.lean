@@ -56,7 +56,7 @@ theorem adjunctionOfExact_counit_fac (K : HomotopyCategory A (ComplexShape.up �
     (derivedFunctorOfExactFac G QSource QTarget).hom.app
         ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
       (homotopyLocalization QSource).map
-        ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app K) := by
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app K) := by
   unfold adjunctionOfExact
   dsimp only
   generalize_proofs
@@ -79,7 +79,7 @@ isomorphism if and only if the counit of `Adjunction.mapHomologicalComplexAdjunc
 quasi-isomorphism. -/
 theorem isIso_adjunctionOfExact_counit_app_iff (J : CochainComplex A ℤ) (hJ : J.IsKInjective) :
     IsIso ((adjunctionOfExact G QSource QTarget adj R α).counit.app (QSource.obj J)) ↔
-      QuasiIso ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app
+      QuasiIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app
         J) := by
   have hβ := isIso_homotopyUnit_app_quotient F QSource QTarget R α J
   rw [← NatTrans.isIso_app_iff_of_iso _ ((homotopyLocalizationQuotientIso QSource).app J),
@@ -87,7 +87,7 @@ theorem isIso_adjunctionOfExact_counit_app_iff (J : CochainComplex A ℤ) (hJ : 
     ← NatIso.isIso_map_iff (homotopyLocalizationQuotientIso QSource), Functor.comp_map]
   have hfac := adjunctionOfExact_counit_fac G QSource QTarget adj R α
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj J)
-  rw [Adjunction.mapHomotopyCategoryAdjunction_counit_app_quotient] at hfac
+  rw [CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_counit_app_quotient] at hfac
   have := ((derivedFunctorOfExactFac G QSource QTarget).app
     ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
       ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj J))).isIso_hom

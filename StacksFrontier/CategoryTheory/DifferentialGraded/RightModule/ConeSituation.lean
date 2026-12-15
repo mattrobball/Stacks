@@ -40,6 +40,7 @@ degree on either side have been absorbed.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
@@ -104,3 +105,4 @@ theorem rightModuleHomotopyCategory_isTriangulated (C : DGCategory.{v, u} R) :
   homotopyCategory_isTriangulated (rightModuleCategory.{w} C) (rightModuleConeSituation.{w} C)
 
 end DGCategory
+end Stacks

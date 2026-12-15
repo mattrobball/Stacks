@@ -44,9 +44,10 @@ quasi-coherent, and those two memberships, `hK` and `hK'`, are hypotheses of
 * [Stacks Project, Tag 0DJA](https://stacks.math.columbia.edu/tag/0DJA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeTensorComparison)
@@ -56,6 +57,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -98,9 +100,9 @@ cartesian square the map
 
 of `tensorFlatBaseChangeMap` is an isomorphism, granted that the two derived tensor products have
 quasi-coherent cohomology (`hK`, `hK'`), which is what Stacks 0DJ9 asks of them. -/
-theorem isIso_tensorFlatBaseChangeMap_of_isPullback_of_tensorQuasicoherent {X X' S S' : Scheme.{u}}
+theorem isIso_tensorFlatBaseChangeMap_of_isPullback_of_tensorQuasicoherent {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (hsq : IsPullback g' f' f g)
-    (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
+    (hqc : AlgebraicGeometry.QuasiCompact f) (hqs : AlgebraicGeometry.QuasiSeparated f)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
     (E : DerivedCategory X.Modules) (G : CochainComplex X.Modules ℤ)
@@ -123,3 +125,4 @@ theorem isIso_tensorFlatBaseChangeMap_of_isPullback_of_tensorQuasicoherent {X X'
 end AlgebraicGeometry
 
 end
+end Stacks

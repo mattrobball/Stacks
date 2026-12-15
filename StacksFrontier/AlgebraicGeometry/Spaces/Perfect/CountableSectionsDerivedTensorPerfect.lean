@@ -37,6 +37,7 @@ cohomology sheaves have countable sets of sections over every affine étale char
 * [Stacks Project, Tag 0CRU](https://stacks.math.columbia.edu/tag/0CRU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_chartSlice
 attribute [local instance] AlgebraicGeometry.Space.hasWeakSheafify_chartSlice
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -56,12 +57,13 @@ attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_chart
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AddCommGrpCat (HasCountableCohomology)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.Stacks.AddCommGrpCat (HasCountableCohomology)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -81,7 +83,7 @@ local instance : PreservesFiniteLimits AddCommGrpCat.uliftFunctor.{u + 1, u} :=
 local instance : PreservesFiniteColimits AddCommGrpCat.uliftFunctor.{u + 1, u} :=
   PreservesColimitsOfSize.preservesFiniteColimits.{0, 0} _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Countability across the universe lift -/
 
@@ -111,15 +113,15 @@ sheaves (Stacks 0BKZ). -/
 def derivedSectionsAbAtHomologyIso (v : SmallEtale B S hS X.obj)
     (hv : IsAffineChart B S hS X.obj v) (L : DerivedCategory
         (Modules.{u, u} B S hS X.obj X.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj L).IsQuasicoherentOnSite) (q : ℤ) :
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj L))) (q : ℤ) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} q).obj
         ((derivedSectionsAbAt B S hS v).obj L) ≅
       (forget₂ (ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op v)))
                 AddCommGrpCat.{u}).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q ⋙
-          SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+          _root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS X.obj X.property).O) (op v)).obj L) :=
   let O := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O
   have hedge :=
@@ -129,7 +131,7 @@ def derivedSectionsAbAtHomologyIso (v : SmallEtale B S hS X.obj)
         (hqc m) V hV p hp) hv q
   (DerivedCategory.homologyFunctor AddCommGrpCat.{u} q).mapIso
       ((Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedMapDerivedCategoryIso
-        (SheafOfModules.evaluation O (op v)) (forget₂ _ AddCommGrpCat.{u})).app L).symm ≪≫
+        (_root_.SheafOfModules.evaluation O (op v)) (forget₂ _ AddCommGrpCat.{u})).app L).symm ≪≫
     (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
       (forget₂ (ModuleCat.{u} (O.obj.obj (op v))) AddCommGrpCat.{u}) q).app
       ((Stacks.Cohomology.HypercohomologyEdge.derivedSections O v).obj L) ≪≫
@@ -141,8 +143,8 @@ the cohomology over that chart is**, for a complex with quasi-coherent cohomolog
 theorem countable_sections_of_hasCountableCohomology_derivedSectionsAbAt
     (v : SmallEtale B S hS X.obj) (hv : IsAffineChart B S hS X.obj v)
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj L).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj L)))
     (h : HasCountableCohomology ((derivedSectionsAbAt B S hS v).obj L)) (q : ℤ) :
     Countable (((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS X.obj X.property) q).obj L).val.obj (op v)) :=
@@ -324,8 +326,8 @@ theorem hasCountableCohomology_derivedSectionsAbAt_derivedTensor_of_sliceModel
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, u + 1}
       (smallEtaleRingedSite B S hS X.obj X.property))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqcK : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj K).IsQuasicoherentOnSite)
+    (hqcK : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj K)))
     (hcountK : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS X.obj X.property) q).obj K).val.obj (op v)))
@@ -384,16 +386,16 @@ theorem countable_sections_homology_derivedTensor_of_isPerfect
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, u + 1}
       (smallEtaleRingedSite B S hS X.obj X.property))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqcK : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj K).IsQuasicoherentOnSite)
+    (hqcK : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj K)))
     (hcountK : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS X.obj X.property) q).obj K).val.obj (op v)))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect.{u + 1, u, u, u, u + 1} E)
     (hqcL : ∀ q : ℤ,
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
-      ((T.tensor.obj K).obj E)).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
+      ((T.tensor.obj K).obj E))))
     (v : SmallEtale B S hS X.obj) (hv : IsAffineChart B S hS X.obj v) (q : ℤ) :
     Countable (((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
       ((T.tensor.obj K).obj E)).val.obj (op v)) := by
@@ -424,12 +426,12 @@ theorem countable_sections_homology_derivedTensor_of_isPerfect
 is countable for every quasi-compact quasi-separated `U` étale over `X` and every `i`. -/
 @[stacks 0CRU "the sets H^i(U, K ⊗^𝐋 E)"]
 theorem hasCountableCohomology_derivedTensor_restrict_of_isPerfect
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, u + 1}
       (smallEtaleRingedSite B S hS X.obj X.property))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqcK : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj K).IsQuasicoherentOnSite)
+    (hqcK : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj K)))
     (hcountK : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS X.obj X.property) q).obj K).val.obj (op v)))
@@ -440,9 +442,9 @@ theorem hasCountableCohomology_derivedTensor_restrict_of_isPerfect
     HasCountableCohomology ((derivedGlobalSectionsAb B S hS U.obj.left).obj
       ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj
         ((T.tensor.obj K).obj E))) :=
-  have hqcL : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
+  have hqcL : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS X.obj X.property) q).obj
-      ((T.tensor.obj K).obj E)).IsQuasicoherentOnSite :=
+      ((T.tensor.obj K).obj E))) :=
     qcohDerived_derivedTensor_of_isPerfect B S hS X T ⟨K, hqcK⟩ E hE
   hasCountableCohomology_derivedGlobalSectionsAb_restrict B S hS hZ X
     ((T.tensor.obj K).obj E) hqcL
@@ -452,3 +454,4 @@ theorem hasCountableCohomology_derivedTensor_restrict_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

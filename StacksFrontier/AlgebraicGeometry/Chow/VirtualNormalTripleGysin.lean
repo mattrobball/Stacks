@@ -258,10 +258,10 @@ theorem isTrivializedNear_pullback_inclusion (W : X.IdealSheafData) (h : D ≤ W
 
 /-- **The class `c₁(𝒩|_W) ∩ [W] ∈ A_k(W)`** for an integral closed subscheme `W ⊆ D` of
 delta-dimension `k + 1`: the class of the divisor of a nonzero meromorphic section of `𝒩|_W`. -/
-def virtualNormalChernClass (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+def virtualNormalChernClass (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : D ≤ W) :
     chowGroup C (W.subschemeι ≫ p) k :=
-  letI : IsIntegral W.subscheme := hW
+  letI : AlgebraicGeometry.IsIntegral W.subscheme := hW
   letI : IsLocallyNoetherian W.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W.subschemeι ≫ p)
   QuotientAddGroup.mk (chernComponentCycle C (W.subschemeι ≫ p) hDim
@@ -271,9 +271,9 @@ def virtualNormalChernClass (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
 
 /-- The class `c₁(𝒩|_W) ∩ [W]` is the class of the divisor of every nonzero meromorphic section
 of `𝒩|_W` (Stacks 02SJ (2)), so it does not depend on the section chosen. -/
-theorem virtualNormalChernClass_eq_mk (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem virtualNormalChernClass_eq_mk (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : D ≤ W)
-    [IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
     (t : ((Scheme.Modules.pullback (Scheme.IdealSheafData.inclusion h)).obj N).presheaf.stalk
       (genericPoint W.subscheme)) (ht : t ≠ 0) :
     virtualNormalChernClass C p k D N W hW hDim h =
@@ -291,7 +291,7 @@ def virtualNormalChernRule : FirstChernComponentClassRule C p k := fun W hW hDim
   if h : D ≤ W then virtualNormalChernClass C p k D N W hW hDim h else 0
 
 /-- On `W ⊆ D` the component rule of `𝒩` is `c₁(𝒩|_W) ∩ [W]`. -/
-theorem virtualNormalChernRule_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem virtualNormalChernRule_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : D ≤ W) :
     virtualNormalChernRule C p k D N W hW hDim = virtualNormalChernClass C p k D N W hW hDim h := by
   classical
@@ -300,7 +300,7 @@ theorem virtualNormalChernRule_of_le (W : X.IdealSheafData) (hW : IsIntegral W.s
 /-- The Gysin component cycle of Stacks 02T8, with the zero scheme abstracted into a closed
 subscheme `D`, is supported over `W`. -/
 theorem support_gysinComponentCycleOfIdeal_subset (chern : FirstChernComponentClassRule C p k)
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     Function.support (gysinComponentCycleOfIdeal C p k chern D W hW hDim).val ⊆
       D.subschemeι.base ⁻¹' (W.support : Set X) := by
@@ -333,7 +333,7 @@ def virtualNormalGysinOfIdeal : CycleGroup C p (k + 1) →+ chowGroup C (D.subsc
 
 /-- The Gysin map of `(D, 𝒩)` sends `[W]` to the class of the Gysin component cycle of `W`. -/
 private theorem virtualNormalGysinOfIdeal_apply_cycle (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     virtualNormalGysinOfIdeal C p k D N
         (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
@@ -348,7 +348,7 @@ private theorem virtualNormalGysinOfIdeal_apply_cycle (W : X.IdealSheafData)
   rfl
 
 /-- For `W ⊄ D`, `i^*[W] = [D ∩ W]_k`. -/
-theorem virtualNormalGysinOfIdeal_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem virtualNormalGysinOfIdeal_of_not_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : ¬ D ≤ W) :
     virtualNormalGysinOfIdeal C p k D N
         (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
@@ -359,7 +359,7 @@ theorem virtualNormalGysinOfIdeal_of_not_le (W : X.IdealSheafData) (hW : IsInteg
   rw [gysinComponentCycleOfIdeal, dite_eq_right h]
 
 /-- For `W ⊆ D`, `i^*[W] = i'_*(c₁(𝒩|_W) ∩ [W])`. -/
-theorem virtualNormalGysinOfIdeal_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem virtualNormalGysinOfIdeal_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : D ≤ W) :
     virtualNormalGysinOfIdeal C p k D N
         (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
@@ -377,7 +377,7 @@ theorem virtualNormalGysinOfIdeal_of_le (W : X.IdealSheafData) (hW : IsIntegral 
 
 /-- The locally finite component formula for the Gysin map of `(D, 𝒩)`. -/
 theorem virtualNormalGysinOfIdeal_finsum {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite (fun j ↦ ((W j).support : Set X))) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))
@@ -398,10 +398,10 @@ theorem virtualNormalGysinOfIdeal_finsum {J : Type u} (W : J → X.IdealSheafDat
 theorem virtualNormalChernClass_eq_firstChernComponentClass (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (ψ : N ≅ (Scheme.Modules.pullback D.subschemeι).obj L)
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : D ≤ W) :
     virtualNormalChernClass C p k D N W hW hDim h = firstChernComponentClass C p k L W hW hDim := by
-  let : IsIntegral W.subscheme := hW
+  let : AlgebraicGeometry.IsIntegral W.subscheme := hW
   let : IsLocallyNoetherian W.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W.subschemeι ≫ p)
   have hL : ∀ x : W.subscheme,
@@ -479,7 +479,7 @@ def gysin : CycleGroup C p (k + 1) →+ chowGroup C (T.D.subschemeι ≫ p) k :=
 /-- **Remark 0B70, rule (1)(a) of Definition 02T8 for a triple.** For an integral closed
 subscheme `W ⊆ X` of delta-dimension `k + 1` with `W ⊄ D`, `i^*[W] = [D ∩ W]_k`. -/
 @[stacks 0B70 "rule (1)(a) of Definition 02T8 for a triple: W not contained in D"]
-theorem gysin_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysin_of_not_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : ¬ T.D ≤ W) :
     T.gysin C p k (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
       QuotientAddGroup.mk
@@ -491,7 +491,7 @@ theorem gysin_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
 subscheme `W ⊆ D` of delta-dimension `k + 1`, `i^*[W] = i'_*(c₁(𝒩|_W) ∩ [W])`, where
 `i' : W ⟶ D` is the induced closed immersion. -/
 @[stacks 0B70 "rule (1)(b) of Definition 02T8 for a triple: W contained in D, with c_1(N|_W)"]
-theorem gysin_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysin_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (h : T.D ≤ W) :
     T.gysin C p k (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
       properChowPushforward C (W.subschemeι ≫ p) (T.D.subschemeι ≫ p)
@@ -506,7 +506,7 @@ theorem gysin_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
 finite, `i^*α = ∑ n_j i^*[W_j]`. -/
 @[stacks 0B70 "rule (2) of Definition 02T8 for a triple: locally finite sums"]
 theorem gysin_finsum {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite (fun j ↦ ((W j).support : Set X))) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))
@@ -563,7 +563,7 @@ theorem chowPushforwardOfIso_eqToHom_cycleGroupHom_apply_of_heq (C : ChowSituati
     (α : CycleGroup C p (k + 1)) :
     chowPushforwardOfIso C (D.subschemeι ≫ p) (D'.subschemeι ≫ p)
         (eqToHom (congrArg Scheme.IdealSheafData.subscheme hD))
-        (by rw [← Category.assoc, eqToHom_subscheme_comp_subschemeι _ _ hD]) k (F α) = G α := by
+        (by rw [← Category.assoc, AlgebraicGeometry.eqToHom_subscheme_comp_subschemeι _ _ hD]) k (F α) = G α := by
   subst hD
   cases hFG
   exact chowPushforwardOfIso_id C (D.subschemeι ≫ p) k (F α)
@@ -585,7 +585,7 @@ theorem chowPushforwardOfIso_gysinHomomorphismOfInvertible_divisorSheaf
           (divisorSheafGlobalSection T.D)).subschemeι ≫ p) (T.D.subschemeι ≫ p)
         (eqToHom (congrArg Scheme.IdealSheafData.subscheme
           (@zeroScheme_canonicalSection X T.D hD)))
-        (by rw [← Category.assoc, eqToHom_subscheme_comp_subschemeι _ _
+        (by rw [← Category.assoc, AlgebraicGeometry.eqToHom_subscheme_comp_subschemeι _ _
           (@zeroScheme_canonicalSection X T.D hD)]) k
         (@gysinHomomorphismOfInvertible C X p _ k (divisorSheaf T.D)
           (@isInvertible_divisorSheaf X T.D hD) (divisorSheafGlobalSection T.D) α) =
@@ -614,14 +614,14 @@ theorem virtualNormalTriple_remark (C : ChowSituation.{u}) {X : Scheme.{u}} (p :
       Nonempty (T.N ≅ (Scheme.Modules.pullback T.D.subschemeι).obj (divisorSheaf T.D))) ∧
     (∀ D : X.IdealSheafData, IsEffectiveCartierDivisor D →
       ∃ T : VirtualNormalTriple X, T.D = D) ∧
-    (∀ (k : ℤ) (T : VirtualNormalTriple X) (W : X.IdealSheafData), IsIntegral W.subscheme →
+    (∀ (k : ℤ) (T : VirtualNormalTriple X) (W : X.IdealSheafData), AlgebraicGeometry.IsIntegral W.subscheme →
       schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) →
       ¬ T.D ≤ W →
       T.gysin C p k (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
         QuotientAddGroup.mk
           (cycleAssociatedToClosedSubscheme C (T.D.subschemeι ≫ p)
             ((W.comap T.D.subschemeι).subschemeι) k)) ∧
-    (∀ (k : ℤ) (T : VirtualNormalTriple X) (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (∀ (k : ℤ) (T : VirtualNormalTriple X) (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
       (h : T.D ≤ W),
       T.gysin C p k (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
@@ -632,7 +632,7 @@ theorem virtualNormalTriple_remark (C : ChowSituation.{u}) {X : Scheme.{u}} (p :
             (by simp) k)
           (virtualNormalChernClass C p k T.D T.N W hW hDim h)) ∧
     (∀ (k : ℤ) (T : VirtualNormalTriple X) {J : Type u} (W : J → X.IdealSheafData)
-      (hW : ∀ j, IsIntegral (W j).subscheme)
+      (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
       (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       LocallyFinite (fun j ↦ ((W j).support : Set X)) → ∀ (n : J → ℤ)
       (α : CycleGroup C p (k + 1)),

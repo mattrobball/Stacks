@@ -58,9 +58,10 @@ semireducible and a projection of it is opaque to instance search.
 * [Stacks Project, Tag 06R5](https://stacks.math.columbia.edu/tag/06R5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
 
@@ -78,23 +79,23 @@ The base change of `f : 𝒳 ⟶ 𝒴` along `g : 𝒴' ⟶ 𝒴` is the first p
 @[stacks 0DUB "the inertia map of a base change"]
 theorem nonempty_inertiaPullbackComparison_isEquivalenceOver_baseChange
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
     Nonempty (CategoryTheory.IsEquivalenceOver
-      (RelativeInertia.toBase P.pt.val.val.p)
-      (TwoFibreProductOver.structureFunctor (RelativeInertia.toBase 𝒴'.val.val.p)
-        P.pt.val.val.p 𝒴'.val.val.p (RelativeInertia.π 𝒴'.val.val.p)
-        (CatFiberedInGroupoids.homFunctor P.fst.hom))
+      (CategoryTheory.RelativeInertia.toBase P.pt.val.val.p)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (CategoryTheory.RelativeInertia.toBase 𝒴'.val.val.p)
+        P.pt.val.val.p 𝒴'.val.val.p (CategoryTheory.RelativeInertia.π 𝒴'.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor P.fst.hom))
       (CategoryTheory.inertiaPullbackComparison P.pt.val.val.p 𝒴'.val.val.p
-        (CatFiberedInGroupoids.homFunctor P.fst.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p P.fst.hom))) := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor P.fst.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P.fst.hom))) := by
   -- the filler of the square, read in the 2-category of categories fibred in groupoids
-  let t : (CatFiberedInGroupoids.homFunctor P.fst.hom ⋙
-      CatFiberedInGroupoids.homFunctor g.hom) ≅
-      (CatFiberedInGroupoids.homFunctor P.snd.hom ⋙
-        CatFiberedInGroupoids.homFunctor f.hom) :=
+  let t : (CategoryTheory.CatFiberedInGroupoids.homFunctor P.fst.hom ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) ≅
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) :=
     { hom := P.iso.hom.hom.hom.toNatTrans
       inv := P.iso.inv.hom.hom.toNatTrans
       hom_inv_id := congrArg (fun m => m.hom.hom.toNatTrans) P.iso.hom_inv_id
@@ -103,39 +104,40 @@ theorem nonempty_inertiaPullbackComparison_isEquivalenceOver_baseChange
     fun a => P.iso.hom.hom.hom.isHomLift' a
   -- the comparison to the concrete 2-fibre product is the mediating functor of a pre-morphism
   -- of 2-commutative squares into the canonical one, hence an equivalence
-  let J := TwoFibreProductOver.lift 𝒴'.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor f.hom)
-    P.pt.val.val.p (CatFiberedInGroupoids.homFunctor P.fst.hom)
-    (CatFiberedInGroupoids.homFunctor P.snd.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p P.fst.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p P.snd.hom) t ht
+  let J := CategoryTheory.TwoFibreProductOver.lift 𝒴'.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    P.pt.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor P.fst.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P.fst.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P.snd.hom) t ht
   have hJ : J.IsEquivalence := by
-    refine Bicategory.isEquivalence_of_isTwoFibreProduct
+    refine CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct
       (AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS P hP)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         g.hom f.hom)
       { hom := Bicategory.InducedBicategory.mkHom
           { toFunctor := J
-            w := TwoFibreProductOver.lift_comp_structureFunctor .. }
+            w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. }
         isoFst := Iso.refl _
         isoSnd := Iso.refl _
         compat := ?_ }
     refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext ?_))
     funext a
-    exact CatFiberedInGroupoids.map_id_comp_id_eq
-      (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor f.hom)
+    exact CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
       (P.iso.hom.hom.hom.toNatTrans.app a)
   exact CategoryTheory.nonempty_inertiaPullbackComparison_isEquivalenceOver_baseChange
     𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p P.pt.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom)
-    (CatFiberedInGroupoids.homFunctor P.fst.hom)
-    (CatFiberedInGroupoids.homFunctor P.snd.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p P.fst.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p P.snd.hom) t ht
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor P.fst.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P.fst.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P.snd.hom) t ht
     (Functor.FullyFaithful.ofFullyFaithful _) hf
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

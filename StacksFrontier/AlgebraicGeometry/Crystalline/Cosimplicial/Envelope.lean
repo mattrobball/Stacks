@@ -81,9 +81,10 @@ them — 07L4, 07L9, 07LA — are already placed where those are proved.
 * [Stacks Project, Lemma 60.21.2, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite Simplicial
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory Opposite Simplicial
 
 universe u v w
 
@@ -727,3 +728,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

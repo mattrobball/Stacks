@@ -77,15 +77,17 @@ of `X'`, with values in the defining ideal there.  Turning it into a section of 
 * [Stacks Project, Tag 04CT](https://stacks.math.columbia.edu/tag/04CT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The bundling -/
@@ -225,3 +227,4 @@ end Restrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -25,12 +25,13 @@ K-flat; that is the situation of
   diagonal `Dualizing.derivedTensorHomDiagonalOverRing`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -196,3 +197,4 @@ end
 end Dualizing
 
 end
+end Stacks

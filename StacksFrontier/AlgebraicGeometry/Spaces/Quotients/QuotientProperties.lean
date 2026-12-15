@@ -109,15 +109,17 @@ without a projection API.
 * [Stacks Project, Tag 04AE](https://stacks.math.columbia.edu/tag/04AE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
 
 /-! ### Invariance read in the slice of presheaves -/
 
@@ -298,3 +300,4 @@ abbrev IsGeometricQuotient {B : AlgebraicSpaces site S hS} {R U X : Over B}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,10 +31,11 @@ the complement of the zero section identifies them with the forms of positive we
 * [Stacks Project, Tag 0FU9](https://stacks.math.columbia.edu/tag/0FU9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open KaehlerDifferential Polynomial LaurentPolynomial
-open scoped LaurentPolynomial
+open _root_.KaehlerDifferential _root_.Polynomial _root_.LaurentPolynomial
+open scoped _root_.LaurentPolynomial
 
 universe u
 
@@ -46,7 +47,7 @@ variable {R B C : Type u} [CommRing R] [CommRing B] [CommRing C] [Algebra R B] [
 /-- **The transport of forms along a structure map is the map of Kähler forms of the algebra.** -/
 theorem formsₛₗ_toAlgHom (p : ℕ) (x : ⋀[B]^p (Ω[B⁄R])) :
     formsₛₗ (IsScalarTower.toAlgHom R B C) p x = mapExteriorPower R B C p x := by
-  have hmap : ∀ y : Ω[B⁄R], mapₛₗ (IsScalarTower.toAlgHom R B C) y = map R R B C y := by
+  have hmap : ∀ y : Ω[B⁄R], mapₛₗ (IsScalarTower.toAlgHom R B C) y = KaehlerDifferential.map R R B C y := by
     intro y
     have hy : y ∈ Submodule.span B (Set.range (D R B)) := by
       rw [span_range_derivation]; trivial
@@ -66,7 +67,7 @@ theorem formsₛₗ_toAlgHom (p : ℕ) (x : ⋀[B]^p (Ω[B⁄R])) :
   | mem z hz =>
       obtain ⟨v, rfl⟩ := hz
       rw [formsₛₗ_ιMulti, mapExteriorPower_ιMulti]
-      exact congrArg _ (funext fun i => hmap (v i))
+      exact congrArg _ (_root_.funext fun i => hmap (v i))
   | zero => rw [map_zero, map_zero]
   | add z w _ _ hz hw => rw [map_add, map_add, hz, hw]
   | smul b z _ hz =>
@@ -125,7 +126,7 @@ theorem isInternal_weightGrading : DirectSum.IsInternal (weightGrading R A) := b
 /-- **The forms of `A[X]` are the internal direct sum of their weight components.** -/
 theorem isInternal_weightComponent (p : ℕ) :
     DirectSum.IsInternal fun n => weightComponent R A n p :=
-  isInternal_gradedDifferentialFormComponent (weightGrading R A) (isInternal_weightGrading R A) p
+  KaehlerDifferential.isInternal_gradedDifferentialFormComponent (weightGrading R A) (isInternal_weightGrading R A) p
 
 end PolynomialDeRham
 
@@ -146,7 +147,7 @@ theorem isInternal_weightGrading : DirectSum.IsInternal (weightGrading R A) :=
 /-- **The forms of `A[T;T⁻¹]` are the internal direct sum of their weight components.** -/
 theorem isInternal_weightComponent (p : ℕ) :
     DirectSum.IsInternal fun g => weightComponent R A g p :=
-  isInternal_gradedDifferentialFormComponent (weightGrading R A) (isInternal_weightGrading R A) p
+  KaehlerDifferential.isInternal_gradedDifferentialFormComponent (weightGrading R A) (isInternal_weightGrading R A) p
 
 end LaurentDeRham
 
@@ -182,11 +183,11 @@ theorem toLaurentR_comp_inclAlg :
 
 /-- **A form of positive weight on `E[X]` vanishes on the zero section.** -/
 theorem formsₛₗ_evalZero_eq_zero_of_pos {n p : ℕ} (hn : 0 < n) {x : ⋀[E[X]]^p (Ω[E[X]⁄R])}
-    (hx : x ∈ weightComponent R E n p) : formsₛₗ (evalZeroAlg R E) p x = 0 := by
-  have hle : weightComponent R E n p ≤ LinearMap.ker (formsₗ (evalZeroAlg R E) p) := by
-    rw [weightComponent, gradedDifferentialFormComponent_le_iff]
+    (hx : x ∈ weightComponent R E n p) : KaehlerDifferential.formsₛₗ (evalZeroAlg R E) p x = 0 := by
+  have hle : weightComponent R E n p ≤ LinearMap.ker (KaehlerDifferential.formsₗ (evalZeroAlg R E) p) := by
+    rw [weightComponent, KaehlerDifferential.gradedDifferentialFormComponent_le_iff]
     intro degree a hsum
-    rw [LinearMap.mem_ker, formsₗ_apply, formsₛₗ_smul_ιMulti_D]
+    rw [LinearMap.mem_ker, KaehlerDifferential.formsₗ_apply, KaehlerDifferential.formsₛₗ_smul_ιMulti_D]
     obtain ⟨i, hi⟩ : ∃ i, 0 < degree i := by
       by_contra h
       push Not at h
@@ -205,10 +206,10 @@ theorem formsₛₗ_evalZero_eq_zero_of_pos {n p : ℕ} (hn : 0 < n) {x : ⋀[E[
 
 /-- The weight-zero forms of `E[X]` are pulled back from `E`. -/
 theorem exists_formsₛₗ_inclAlg_eq {p : ℕ} {x : ⋀[E[X]]^p (Ω[E[X]⁄R])}
-    (hx : x ∈ weightComponent R E 0 p) : ∃ z, formsₛₗ (inclAlg R E) p z = x := by
+    (hx : x ∈ weightComponent R E 0 p) : ∃ z, KaehlerDifferential.formsₛₗ (inclAlg R E) p z = x := by
   rw [weightComponent_zero_eq_range] at hx
   obtain ⟨z, rfl⟩ := hx
-  exact ⟨z, formsₛₗ_toAlgHom p z⟩
+  exact ⟨z, KaehlerDifferential.formsₛₗ_toAlgHom p z⟩
 
 /-- Every form on `E[X]` is a finite sum of forms of the weights `n ∈ s`. -/
 theorem exists_sum_weightComponent (p : ℕ) (x : ⋀[E[X]]^p (Ω[E[X]⁄R])) :
@@ -223,13 +224,13 @@ theorem exists_sum_weightComponent (p : ℕ) (x : ⋀[E[X]]^p (Ω[E[X]⁄R])) :
 /-- Restricting a form of weight `n` on `E[X]` to `E[T;T⁻¹]` gives a form of weight `n`. -/
 private theorem formsₛₗ_toLaurentR_mem_weightComponent (n p : ℕ) {x : ⋀[E[X]]^p (Ω[E[X]⁄R])}
     (hx : x ∈ weightComponent R E n p) :
-    formsₛₗ (toLaurentR R E) p x ∈ LaurentDeRham.weightComponent R E (n : ℤ) p := by
+    KaehlerDifferential.formsₛₗ (toLaurentR R E) p x ∈ LaurentDeRham.weightComponent R E (n : ℤ) p := by
   rcases n with _ | k
   · obtain ⟨z, rfl⟩ := exists_formsₛₗ_inclAlg_eq hx
-    rw [formsₛₗ_comp, toLaurentR_comp_inclAlg, formsₛₗ_toAlgHom]
+    rw [KaehlerDifferential.formsₛₗ_comp, toLaurentR_comp_inclAlg, KaehlerDifferential.formsₛₗ_toAlgHom]
     exact LaurentDeRham.mapExteriorPower_mem_weightComponent R E p z
   · rw [← map_weightComponent_eq_laurentWeightComponent R E (k + 1) p (Nat.succ_pos k)]
-    exact ⟨x, hx, (formsₛₗ_toAlgHom p _).symm⟩
+    exact ⟨x, hx, (KaehlerDifferential.formsₛₗ_toAlgHom p _).symm⟩
 
 /-! ### The local computation, transported -/
 
@@ -242,7 +243,7 @@ variable {C D : Type u} [CommRing C] [CommRing D] [Algebra R C] [Algebra R D]
 components, `n ≥ 1`, of the forms on `E[T;T⁻¹]`. -/
 def posForms (p : ℕ) : Submodule R (⋀[D]^p (Ω[D⁄R])) :=
   ⨆ n : ℕ, (LaurentDeRham.weightComponent R E ((n + 1 : ℕ) : ℤ) p).map
-    (formsₗ (eL : E[T;T⁻¹] →ₐ[R] D) p)
+    (KaehlerDifferential.formsₗ (eL : E[T;T⁻¹] →ₐ[R] D) p)
 
 variable {eP eL ρ ε}
 
@@ -250,33 +251,33 @@ variable {eP eL ρ ε}
 `ρ` is the transport along `eL` of the restriction to `E[T;T⁻¹]` of its transport along `eP⁻¹`. -/
 theorem formsₛₗ_restrict_eq (hρ : ρ.comp (eP : E[X] →ₐ[R] C) =
       (eL : E[T;T⁻¹] →ₐ[R] D).comp (toLaurentR R E)) (p : ℕ) (ω : ⋀[C]^p (Ω[C⁄R])) :
-    formsₛₗ ρ p ω = formsₛₗ (eL : E[T;T⁻¹] →ₐ[R] D) p
-      (formsₛₗ (toLaurentR R E) p (formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω)) := by
-  rw [formsₛₗ_comp, ← hρ, ← formsₛₗ_comp, formsₛₗ_apply_symm]
+    KaehlerDifferential.formsₛₗ ρ p ω = KaehlerDifferential.formsₛₗ (eL : E[T;T⁻¹] →ₐ[R] D) p
+      (KaehlerDifferential.formsₛₗ (toLaurentR R E) p (KaehlerDifferential.formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω)) := by
+  rw [KaehlerDifferential.formsₛₗ_comp, ← hρ, ← KaehlerDifferential.formsₛₗ_comp, KaehlerDifferential.formsₛₗ_apply_symm]
 
 /-- If `ε` corresponds to the zero section under `eP`, then the pullback of a form along `ε` is
 the restriction to the zero section of its transport to `E[X]` along `eP⁻¹`. -/
 theorem formsₛₗ_zero_eq (hε : ε.comp (eP : E[X] →ₐ[R] C) = evalZeroAlg R E) (p : ℕ)
     (ω : ⋀[C]^p (Ω[C⁄R])) :
-    formsₛₗ ε p ω = formsₛₗ (evalZeroAlg R E) p (formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω) := by
-  rw [← hε, ← formsₛₗ_comp, formsₛₗ_apply_symm]
+    KaehlerDifferential.formsₛₗ ε p ω = KaehlerDifferential.formsₛₗ (evalZeroAlg R E) p (KaehlerDifferential.formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω) := by
+  rw [← hε, ← KaehlerDifferential.formsₛₗ_comp, KaehlerDifferential.formsₛₗ_apply_symm]
 
 /-- **A form on `C` vanishing on the zero section restricts to a form of positive weight on
 `D`.** -/
 theorem mem_posForms (hρ : ρ.comp (eP : E[X] →ₐ[R] C) =
       (eL : E[T;T⁻¹] →ₐ[R] D).comp (toLaurentR R E))
     (hε : ε.comp (eP : E[X] →ₐ[R] C) = evalZeroAlg R E) {p : ℕ} {ω : ⋀[C]^p (Ω[C⁄R])}
-    (h : formsₛₗ ε p ω = 0) : formsₛₗ ρ p ω ∈ posForms eL p := by
+    (h : KaehlerDifferential.formsₛₗ ε p ω = 0) : KaehlerDifferential.formsₛₗ ρ p ω ∈ posForms eL p := by
   classical
   rw [formsₛₗ_restrict_eq hρ]
   rw [formsₛₗ_zero_eq hε] at h
-  obtain ⟨s, y, hy, hx⟩ := exists_sum_weightComponent p (formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω)
+  obtain ⟨s, y, hy, hx⟩ := exists_sum_weightComponent p (KaehlerDifferential.formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω)
   rw [hx] at h ⊢
   have hy0 (h0 : 0 ∈ s) : y 0 = 0 := by
     obtain ⟨z, hz⟩ := exists_formsₛₗ_inclAlg_eq (hy 0)
     rw [map_sum, Finset.sum_eq_single_of_mem 0 h0 fun n _ hn =>
-      formsₛₗ_evalZero_eq_zero_of_pos (Nat.pos_of_ne_zero hn) (hy n), ← hz, formsₛₗ_comp,
-      evalZeroAlg_comp_inclAlg, formsₛₗ_id] at h
+      formsₛₗ_evalZero_eq_zero_of_pos (Nat.pos_of_ne_zero hn) (hy n), ← hz, KaehlerDifferential.formsₛₗ_comp,
+      evalZeroAlg_comp_inclAlg, KaehlerDifferential.formsₛₗ_id] at h
     rw [← hz, h, map_zero]
   rw [map_sum, map_sum]
   refine Submodule.sum_mem _ fun n hn => ?_
@@ -284,7 +285,7 @@ theorem mem_posForms (hρ : ρ.comp (eP : E[X] →ₐ[R] C) =
   · rw [hy0 hn, map_zero, map_zero]
     exact zero_mem _
   · exact Submodule.mem_iSup_of_mem k
-      ⟨formsₛₗ (toLaurentR R E) p (y (k + 1)),
+      ⟨KaehlerDifferential.formsₛₗ (toLaurentR R E) p (y (k + 1)),
         formsₛₗ_toLaurentR_mem_weightComponent (k + 1) p (hy (k + 1)), rfl⟩
 
 /-- **Every form of positive weight on `D` is the restriction of a form on `C` vanishing on the
@@ -292,17 +293,17 @@ zero section.** -/
 theorem exists_of_mem_posForms (hρ : ρ.comp (eP : E[X] →ₐ[R] C) =
       (eL : E[T;T⁻¹] →ₐ[R] D).comp (toLaurentR R E))
     (hε : ε.comp (eP : E[X] →ₐ[R] C) = evalZeroAlg R E) {p : ℕ} {η : ⋀[D]^p (Ω[D⁄R])}
-    (hη : η ∈ posForms eL p) : ∃ ω, formsₛₗ ε p ω = 0 ∧ formsₛₗ ρ p ω = η := by
+    (hη : η ∈ posForms eL p) : ∃ ω, KaehlerDifferential.formsₛₗ ε p ω = 0 ∧ KaehlerDifferential.formsₛₗ ρ p ω = η := by
   induction hη using Submodule.iSup_induction' with
   | mem k η hη =>
       obtain ⟨ζ, hζ, rfl⟩ := hη
       rw [← map_weightComponent_eq_laurentWeightComponent R E (k + 1) p (Nat.succ_pos k)] at hζ
       obtain ⟨ξ, hξ, rfl⟩ := hζ
-      refine ⟨formsₛₗ (eP : E[X] →ₐ[R] C) p ξ, ?_, ?_⟩
-      · rw [formsₛₗ_comp, hε]
+      refine ⟨KaehlerDifferential.formsₛₗ (eP : E[X] →ₐ[R] C) p ξ, ?_, ?_⟩
+      · rw [KaehlerDifferential.formsₛₗ_comp, hε]
         exact formsₛₗ_evalZero_eq_zero_of_pos (Nat.succ_pos k) hξ
-      · rw [formsₛₗ_comp, hρ, ← formsₛₗ_comp, formsₗ_apply]
-        exact congrArg _ (formsₛₗ_toAlgHom p ξ)
+      · rw [KaehlerDifferential.formsₛₗ_comp, hρ, ← KaehlerDifferential.formsₛₗ_comp, KaehlerDifferential.formsₗ_apply]
+        exact congrArg _ (KaehlerDifferential.formsₛₗ_toAlgHom p ξ)
   | zero => exact ⟨0, map_zero _, map_zero _⟩
   | add η η' _ _ h h' =>
       obtain ⟨ω, hω, rfl⟩ := h
@@ -312,17 +313,17 @@ theorem exists_of_mem_posForms (hρ : ρ.comp (eP : E[X] →ₐ[R] C) =
 /-- **Restriction of forms along `C → D` is injective.** -/
 theorem injective_formsₛₗ_restrict (hρ : ρ.comp (eP : E[X] →ₐ[R] C) =
       (eL : E[T;T⁻¹] →ₐ[R] D).comp (toLaurentR R E)) (p : ℕ) :
-    Function.Injective (formsₛₗ ρ p) := by
+    Function.Injective (KaehlerDifferential.formsₛₗ ρ p) := by
   classical
   rw [injective_iff_map_eq_zero]
   intro ω hω
-  rw [formsₛₗ_restrict_eq hρ, ← map_zero (formsₛₗ (eL : E[T;T⁻¹] →ₐ[R] D) p)] at hω
-  replace hω := formsₛₗ_injective eL p hω
-  obtain ⟨s, y, hy, hx⟩ := exists_sum_weightComponent p (formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω)
+  rw [formsₛₗ_restrict_eq hρ, ← map_zero (KaehlerDifferential.formsₛₗ (eL : E[T;T⁻¹] →ₐ[R] D) p)] at hω
+  replace hω := KaehlerDifferential.formsₛₗ_injective eL p hω
+  obtain ⟨s, y, hy, hx⟩ := exists_sum_weightComponent p (KaehlerDifferential.formsₛₗ (eP.symm : C →ₐ[R] E[X]) p ω)
   rw [hx, map_sum] at hω
   have hind := (iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero _).1
     (LaurentDeRham.isInternal_weightComponent R E p).submodule_iSupIndep
-    (s.map Nat.castEmbedding) (fun g => formsₛₗ (toLaurentR R E) p (y g.toNat))
+    (s.map Nat.castEmbedding) (fun g => KaehlerDifferential.formsₛₗ (toLaurentR R E) p (y g.toNat))
     (fun g hg => by
       obtain ⟨n, -, rfl⟩ := Finset.mem_map.1 hg
       simpa using formsₛₗ_toLaurentR_mem_weightComponent n p (hy n))
@@ -333,15 +334,16 @@ theorem injective_formsₛₗ_restrict (hρ : ρ.comp (eP : E[X] →ₐ[R] C) =
     simp only [Int.toNat_natCast] at h
     rcases n with _ | k
     · obtain ⟨z, hz⟩ := exists_formsₛₗ_inclAlg_eq (hy 0)
-      rw [← hz, formsₛₗ_comp, toLaurentR_comp_inclAlg, formsₛₗ_toAlgHom,
+      rw [← hz, KaehlerDifferential.formsₛₗ_comp, toLaurentR_comp_inclAlg, KaehlerDifferential.formsₛₗ_toAlgHom,
         ← LaurentDeRham.weightPullback_zero_apply] at h
       rw [← hz, LaurentDeRham.eq_zero_of_weightPullback_eq_zero R E 0 p h, map_zero]
     · refine eq_zero_of_mem_weightComponent_of_mapExteriorPower_eq_zero R E (k + 1) p (hy _) ?_
-      rwa [← formsₛₗ_toAlgHom]
-  rw [← formsₛₗ_apply_symm eP p ω, hx, Finset.sum_eq_zero hzero, map_zero]
+      rwa [← KaehlerDifferential.formsₛₗ_toAlgHom]
+  rw [← KaehlerDifferential.formsₛₗ_apply_symm eP p ω, hx, Finset.sum_eq_zero hzero, map_zero]
 
 end Chart
 
 end PolynomialDeRham
 
 end
+end Stacks

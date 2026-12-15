@@ -51,11 +51,13 @@ with unobstructedness is Lemma 0DZK.
 * [Stacks Project, Tag 0DZR](https://stacks.math.columbia.edu/tag/0DZR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -63,17 +65,17 @@ universe u w
 
 /-- For a local ring `A` and `φ : Spec A ⟶ X`, the local homomorphism `𝒪_{X, φ(𝔪_A)} ⟶ A` is
 formally smooth for the `𝔪_A`-adic topology. This is condition (2) of Stacks 0DZS. -/
-abbrev IsFormallySmoothAtClosedPoint {X : Scheme.{u}} {A : Type u} [CommRing A] [IsLocalRing A]
-    (φ : Spec (.of A) ⟶ X) : Prop :=
-  RingHom.FormallySmoothNAdic.{u} (Scheme.stalkClosedPointTo φ).hom (maximalIdeal A)
+abbrev IsFormallySmoothAtClosedPoint {X : AlgebraicGeometry.Scheme.{u}} {A : Type u} [CommRing A] [IsLocalRing A]
+    (φ : AlgebraicGeometry.Spec (.of A) ⟶ X) : Prop :=
+  RingHom.FormallySmoothNAdic.{u} (AlgebraicGeometry.Scheme.stalkClosedPointTo φ).hom (maximalIdeal A)
 
 /-- Precomposing with the spectrum of a local homomorphism `g : A ⟶ B` composes the local
 homomorphism at the closed point with `g`. -/
-theorem isFormallySmoothAtClosedPoint_specMap_comp_iff {X : Scheme.{u}} {A B : Type u}
+theorem isFormallySmoothAtClosedPoint_specMap_comp_iff {X : AlgebraicGeometry.Scheme.{u}} {A B : Type u}
     [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B] (g : A →+* B) [IsLocalHom g]
-    (φ : Spec (.of A) ⟶ X) :
-    IsFormallySmoothAtClosedPoint (Spec.map (CommRingCat.ofHom g) ≫ φ) ↔
-      RingHom.FormallySmoothNAdic.{u} (g.comp (Scheme.stalkClosedPointTo φ).hom)
+    (φ : AlgebraicGeometry.Spec (.of A) ⟶ X) :
+    IsFormallySmoothAtClosedPoint (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ φ) ↔
+      RingHom.FormallySmoothNAdic.{u} (g.comp (AlgebraicGeometry.Scheme.stalkClosedPointTo φ).hom)
         (maximalIdeal B) := by
   have : IsLocalHom (CommRingCat.ofHom g).hom := ‹IsLocalHom g›
   unfold IsFormallySmoothAtClosedPoint
@@ -82,21 +84,21 @@ theorem isFormallySmoothAtClosedPoint_specMap_comp_iff {X : Scheme.{u}} {A B : T
 
 /-- Adjoining formal power series variables does not change formal smoothness at the closed
 point. -/
-theorem isFormallySmoothAtClosedPoint_specMap_C_comp_iff {X : Scheme.{u}} {A : Type u}
-    [CommRing A] [IsLocalRing A] (r : ℕ) (φ : Spec (.of A) ⟶ X) :
+theorem isFormallySmoothAtClosedPoint_specMap_C_comp_iff {X : AlgebraicGeometry.Scheme.{u}} {A : Type u}
+    [CommRing A] [IsLocalRing A] (r : ℕ) (φ : AlgebraicGeometry.Spec (.of A) ⟶ X) :
     IsFormallySmoothAtClosedPoint
-        (Spec.map (CommRingCat.ofHom (MvPowerSeries.C (σ := Fin r) (R := A))) ≫ φ) ↔
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPowerSeries.C (σ := Fin r) (R := A))) ≫ φ) ↔
       IsFormallySmoothAtClosedPoint φ := by
   have : IsLocalHom (MvPowerSeries.C (σ := Fin r) (R := A)) :=
     ⟨fun a ha => by simpa using MvPowerSeries.isUnit_iff_constantCoeff.mp ha⟩
   rw [isFormallySmoothAtClosedPoint_specMap_comp_iff]
   let : Algebra (X.presheaf.stalk (φ (closedPoint (CommRingCat.of A)))) A :=
-    (Scheme.stalkClosedPointTo φ).hom.toAlgebra
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo φ).hom.toAlgebra
   have h := RingHom.formallySmoothNAdic_algebraMap_mvPowerSeries_iff
     (Λ := X.presheaf.stalk (φ (closedPoint (CommRingCat.of A)))) (A := A) r
   have hC : algebraMap (X.presheaf.stalk (φ (closedPoint (CommRingCat.of A))))
       (MvPowerSeries (Fin r) A) =
-        (MvPowerSeries.C (σ := Fin r) (R := A)).comp (Scheme.stalkClosedPointTo φ).hom :=
+        (MvPowerSeries.C (σ := Fin r) (R := A)).comp (AlgebraicGeometry.Scheme.stalkClosedPointTo φ).hom :=
     RingHom.ext fun a => MvPowerSeries.algebraMap_apply (σ := Fin r) (A := A) (r := a)
   rw [hC] at h
   exact h.symm
@@ -105,17 +107,17 @@ theorem isFormallySmoothAtClosedPoint_specMap_C_comp_iff {X : Scheme.{u}} {A : T
 which is formally smooth for the adic topology of the target does not change formal smoothness at
 the closed point, over a locally Noetherian scheme. -/
 theorem isFormallySmoothAtClosedPoint_specMap_comp_iff_of_formallySmoothNAdic
-    {X : Scheme.{u}} [IsLocallyNoetherian X] {A A' : Type u}
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {A A' : Type u}
     [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsAdicComplete (maximalIdeal A) A]
     [CommRing A'] [IsLocalRing A'] [IsNoetherianRing A'] [IsAdicComplete (maximalIdeal A') A']
     (f : A →+* A') [IsLocalHom f] (hf : RingHom.FormallySmoothNAdic.{u} f (maximalIdeal A'))
-    (φ : Spec (.of A) ⟶ X) :
-    IsFormallySmoothAtClosedPoint (Spec.map (CommRingCat.ofHom f) ≫ φ) ↔
+    (φ : AlgebraicGeometry.Spec (.of A) ⟶ X) :
+    IsFormallySmoothAtClosedPoint (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ φ) ↔
       IsFormallySmoothAtClosedPoint φ := by
   rw [isFormallySmoothAtClosedPoint_specMap_comp_iff]
   set O := X.presheaf.stalk (φ (closedPoint (CommRingCat.of A)))
-  let : Algebra O A := (Scheme.stalkClosedPointTo φ).hom.toAlgebra
-  let : Algebra O A' := (f.comp (Scheme.stalkClosedPointTo φ).hom).toAlgebra
+  let : Algebra O A := (AlgebraicGeometry.Scheme.stalkClosedPointTo φ).hom.toAlgebra
+  let : Algebra O A' := (f.comp (AlgebraicGeometry.Scheme.stalkClosedPointTo φ).hom).toAlgebra
   let fO : A →ₐ[O] A' := { f with commutes' := fun _ => rfl }
   have : IsLocalHom fO.toRingHom := ‹IsLocalHom f›
   exact (RingHom.formallySmoothNAdic_algebraMap_iff_of_formallySmoothNAdic fO hf).symm
@@ -123,14 +125,14 @@ theorem isFormallySmoothAtClosedPoint_specMap_comp_iff_of_formallySmoothNAdic
 /-- A point `x` lies in the smooth locus of `f : X ⟶ Y`, locally of finite type over a locally
 Noetherian `Y`, exactly when `Spec R ⟶ Y` through `𝒪^∧_{X, x} ≃ R` is formally smooth at the
 closed point. -/
-private theorem mem_smoothLocus_iff_isFormallySmoothAtClosedPoint_of_ringEquiv {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (x : X) {R : Type u}
-    [CommRing R] [IsLocalRing R] (e : X.completedLocalRing x ≃+* R) (φ : Spec (.of R) ⟶ Y)
-    (hφ : φ = Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x))) ≫
+private theorem mem_smoothLocus_iff_isFormallySmoothAtClosedPoint_of_ringEquiv {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) {R : Type u}
+    [CommRing R] [IsLocalRing R] (e : (AlgebraicGeometry.Scheme.completedLocalRing X x) ≃+* R) (φ : AlgebraicGeometry.Spec (.of R) ⟶ Y)
+    (hφ : φ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x)))) ≫
         X.fromSpecStalk x ≫ f) :
     x ∈ f.smoothLocus ↔ IsFormallySmoothAtClosedPoint φ := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := Scheme.completedLocalRing_isLocal X x
   subst hφ
   exact (mem_smoothLocus_iff_formallySmoothNAdic_completedLocalRing f x).trans
@@ -141,34 +143,34 @@ private theorem mem_smoothLocus_iff_isFormallySmoothAtClosedPoint_of_ringEquiv {
 variable (D : VersalSituation.{u, w})
 
 /-- The structure morphism `Spec A ⟶ Spec Λ ⟶ S` of a complete local `Λ`-algebra. -/
-abbrev versalRingToBase {Λ : Type u} [CommRing Λ] (iΛ : Spec (.of Λ) ⟶ D.S) (A : Type u)
-    [CommRing A] [Algebra Λ A] : Spec (.of A) ⟶ D.S :=
-  Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ
+abbrev versalRingToBase {Λ : Type u} [CommRing Λ] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (A : Type u)
+    [CommRing A] [Algebra Λ A] : AlgebraicGeometry.Spec (.of A) ⟶ D.S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ
 
 /-- Comparing algebra structures along a ring map `g` factors the structure morphism to the base
 through `Spec g`. -/
 private theorem versalRingToBase_eq_specMap_comp {Λ : Type u} [CommRing Λ] {A₁ A₂ : Type u}
-    [CommRing A₁] [CommRing A₂] [Algebra Λ A₁] [Algebra Λ A₂] (iΛ : Spec (.of Λ) ⟶ D.S)
+    [CommRing A₁] [CommRing A₂] [Algebra Λ A₁] [Algebra Λ A₂] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S)
     (g : A₁ →+* A₂) (h : algebraMap Λ A₂ = g.comp (algebraMap Λ A₁)) :
-    versalRingToBase D iΛ A₂ = Spec.map (CommRingCat.ofHom g) ≫ versalRingToBase D iΛ A₁ := by
-  rw [versalRingToBase, versalRingToBase, h, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
+    versalRingToBase D iΛ A₂ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ versalRingToBase D iΛ A₁ := by
+  rw [versalRingToBase, versalRingToBase, h, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc]
 
 /-- **Stacks 0DZS, independence of the versal ring.** Two versal rings at the same point, for any
 two presentations of it, satisfy condition (2) of Stacks 0DZS together: by Stacks 0DQX one is
 isomorphic over `S` to a formal power series ring over the other. -/
 theorem isFormallySmoothAtClosedPoint_iff_of_isVersalRingAt
     {Λ Λ' k : Type u} [CommRing Λ] [CommRing Λ'] [Field k] [Algebra Λ k] [Algebra Λ' k]
-    (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
-    (iΛ' : Spec (.of Λ') ⟶ D.S) (hiΛ' : _root_.AlgebraicGeometry.IsOpenImmersion iΛ')
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ' : AlgebraicGeometry.Spec (.of Λ') ⟶ D.S) (hiΛ' : _root_.AlgebraicGeometry.IsOpenImmersion iΛ')
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hx₀' : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ'))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite' : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ') ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ'))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ'))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite' : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ') ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ'))
     (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k)
     (A' : Deformation.CompleteLocalAlgCat.{u, u, u} Λ' k)
     (hA : IsVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite A)
@@ -176,18 +178,18 @@ theorem isFormallySmoothAtClosedPoint_iff_of_isVersalRingAt
     IsFormallySmoothAtClosedPoint (versalRingToBase D iΛ A) ↔
       IsFormallySmoothAtClosedPoint (versalRingToBase D iΛ' A') := by
   have key : ∀ {Λ₁ Λ₂ : Type u} [CommRing Λ₁] [CommRing Λ₂] [Algebra Λ₁ k] [Algebra Λ₂ k]
-      (i₁ : Spec (.of Λ₁) ⟶ D.S) (i₂ : Spec (.of Λ₂) ⟶ D.S)
+      (i₁ : AlgebraicGeometry.Spec (.of Λ₁) ⟶ D.S) (i₂ : AlgebraicGeometry.Spec (.of Λ₂) ⟶ D.S)
       (A₁ : Deformation.CompleteLocalAlgCat.{u, u, u} Λ₁ k)
       (A₂ : Deformation.CompleteLocalAlgCat.{u, u, u} Λ₂ k) (r : ℕ)
       (e : A₁ ≃+* MvPowerSeries (Fin r) A₂),
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫ versalRingToBase D i₁ A₁ =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ versalRingToBase D i₁ A₁ =
         versalRingToBase D i₂ (MvPowerSeries (Fin r) A₂) →
       (IsFormallySmoothAtClosedPoint (versalRingToBase D i₁ A₁) ↔
         IsFormallySmoothAtClosedPoint (versalRingToBase D i₂ A₂)) := by
     intro Λ₁ Λ₂ _ _ _ _ i₁ i₂ A₁ A₂ r e he
     refine (formallySmoothNAdic_stalkClosedPointTo_specMap_ringEquiv_comp_iff e
       (versalRingToBase D i₁ A₁)).symm.trans ?_
-    change IsFormallySmoothAtClosedPoint (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ _) ↔ _
+    change IsFormallySmoothAtClosedPoint (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ _) ↔ _
     rw [he, versalRingToBase_eq_specMap_comp D i₂ (MvPowerSeries.C (σ := Fin r) (R := A₂))
       (RingHom.ext fun a => MvPowerSeries.algebraMap_apply (σ := Fin r) (A := A₂) (r := a))]
     exact isFormallySmoothAtClosedPoint_specMap_C_comp_iff r _
@@ -199,12 +201,12 @@ theorem isFormallySmoothAtClosedPoint_iff_of_isVersalRingAt
 /-- **Condition (2) of Stacks 0DZS at a point**, for every presentation of the point over an
 affine open of `S` and every versal ring at it. -/
 def VersalRingsFormallySmoothAt (x₀ : D.𝒳.val.val.obj) (k : Type u) [Field k] : Prop :=
-  ∀ (Λ : Type u) [CommRing Λ] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ D.S)
+  ∀ (Λ : Type u) [CommRing Λ] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S)
     (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k),
     IsVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite A →
       IsFormallySmoothAtClosedPoint (versalRingToBase D iΛ A)
@@ -213,12 +215,12 @@ def VersalRingsFormallySmoothAt (x₀ : D.𝒳.val.val.obj) (k : Type u) [Field 
 one. -/
 theorem versalRingsFormallySmoothAt_iff
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k)
     (hA : IsVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite A) :
     VersalRingsFormallySmoothAt D x₀ k ↔
@@ -235,19 +237,19 @@ ascends and descends along it. -/
 theorem versalRingsFormallySmoothAt_iff_of_fieldExtension
     {Λ k l : Type u} [CommRing Λ] [Field k] [Field l] [Algebra Λ k] [Algebra k l]
     [Algebra Λ l] [IsScalarTower Λ k l] [Module.Finite k l]
-    (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (xₗ : D.𝒳.val.val.obj)
     (hxₗ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xₗ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
     (η : xₗ ⟶ x₀)
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).map η).left ≫
-      eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap k l))) :
+      eqToHom (congrArg Over.left hx₀) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k l))) :
     VersalRingsFormallySmoothAt D x₀ k ↔ VersalRingsFormallySmoothAt D xₗ l := by
   obtain ⟨A, hA⟩ := exists_isVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite
   obtain ⟨A', f, hA', hloc, -, hsm⟩ :=
@@ -257,14 +259,14 @@ theorem versalRingsFormallySmoothAt_iff_of_fieldExtension
   have hcomp := versalRingToBase_eq_specMap_comp D iΛ f.toRingHom
     (RingHom.ext fun a => (f.commutes a).symm)
   have : IsLocalHom f.toRingHom := hloc
-  have : IsLocallyNoetherian D.S := D.locallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian D.S := D.locallyNoetherian
   rw [hcomp]
   exact (isFormallySmoothAtClosedPoint_specMap_comp_iff_of_formallySmoothNAdic f.toRingHom hsm
     _).symm
 
 /-! ### Membership of a point in the smooth locus -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The smooth locus is cut out by its points.** An object of `𝒳` lies in the smooth locus of a
 1-morphism as soon as every point it sees lies in the point set of the smooth locus: the open
@@ -303,7 +305,7 @@ scheme `y` lies over is mapped by `τ` into the smooth locus of `U ⟶ S`. -/
 theorem IsSmoothLocus.property_iff_of_smoothObject {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {W : OpenSubstack 𝒳} (hW : IsSmoothLocus B S hS (structureMorphism B S hS 𝒳) W)
     {x : 𝒳.val.val.obj} (hx : smoothObject.{u, w} B S hS 𝒳 x)
-    [LocallyOfFinitePresentation (B.inclusion.map (𝒳.val.val.p.obj x).hom)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (𝒳.val.val.p.obj x).hom)]
     {y : 𝒳.val.val.obj} (τ : y ⟶ x) :
     W.property y ↔ ∀ t : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y),
       (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map τ) t ∈
@@ -318,7 +320,7 @@ theorem IsSmoothLocus.property_iff_of_smoothObject {𝒳 : AlgebraicStacks.{u, w
   refine Iff.trans ?_ hS1
   -- the image of `z` under `x : (Sch/U) ⟶ 𝒳` is a pullback of `x` along `p τ`, isomorphic to `y`
   have hp := 𝒳.val.isFiberedInGroupoids
-  let c := Functor.TwoYoneda.chosenLift 𝒳.val.val.p hp (𝒳.val.val.p.obj x)
+  let c := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p hp (𝒳.val.val.p.obj x)
     (Functor.Fiber.mk (a := x) rfl) z
   change W.property y ↔ W.property c.y
   have : 𝒳.val.val.p.IsStronglyCartesian (𝒳.val.val.p.map τ) τ :=
@@ -353,29 +355,29 @@ theorem IsSmoothLocus.property_iff_isFormallySmoothAtClosedPoint
     {W : OpenSubstack D.𝒳}
     (hW : IsSmoothLocus D.B D.S D.hS (structureMorphism D.B D.S D.hS D.𝒳) W)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k)
     (hA : IsVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite A) :
     W.property x₀ ↔
-      IsFormallySmoothAtClosedPoint (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := by
+      IsFormallySmoothAtClosedPoint (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := by
   change W.property x₀ ↔ IsFormallySmoothAtClosedPoint (versalRingToBase D iΛ A)
   rw [← versalRingsFormallySmoothAt_iff D iΛ hiΛ x₀ hx₀ hfinite A hA]
   obtain ⟨l, _, _, _, _, hkl, xₗ, hxₗ, η, hη, xR, ξ, -, alg, hΛ,
     ⟨x', τ, hx'sm, hlft, u₀', hpt, e, hbase⟩, -, -, hξversal, _, _, hfin, η', hη'⟩ :=
     exists_chartPoint_closedFibre_completedLocalRing D iΛ hiΛ x₀ hx₀ hfinite
-  have : IsLocallyNoetherian (D.B.inclusion.obj (D.B.obj D.hS)) := D.locallyNoetherian
-  have : LocallyOfFiniteType (D.B.inclusion.map (D.𝒳.val.val.p.obj x').hom) := hlft
+  have : AlgebraicGeometry.IsLocallyNoetherian (D.B.inclusion.obj (D.B.obj D.hS)) := D.locallyNoetherian
+  have : AlgebraicGeometry.LocallyOfFiniteType (D.B.inclusion.map (D.𝒳.val.val.p.obj x').hom) := hlft
   -- the smooth locus of the chart at `u₀'` is read on the versal ring of the chart
   have hiff : (∀ t : (BigFppfOver.toScheme D.B D.S D.hS).obj (D.𝒳.val.val.p.obj xₗ),
       (BigFppfOver.toScheme D.B D.S D.hS).map (D.𝒳.val.val.p.map τ) t ∈
         (D.B.inclusion.map (D.𝒳.val.val.p.obj x').hom).smoothLocus) ↔
       IsFormallySmoothAtClosedPoint
-        (Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ) := by
     let t₀ : (BigFppfOver.toScheme D.B D.S D.hS).obj (D.𝒳.val.val.p.obj xₗ) :=
       (eqToHom (congrArg Over.left hxₗ).symm).base (closedPoint l)
     have hL : (∀ t : (BigFppfOver.toScheme D.B D.S D.hS).obj (D.𝒳.val.val.p.obj xₗ),
@@ -422,35 +424,35 @@ together with the observation that `𝒪_{S, s}` is a localization of `Λ`. -/
 topology iff the predeformation category of x₀ is unobstructed", sga "7 VI 1.14" "special case"]
 theorem isFormallySmoothAtClosedPoint_iff_isSmooth_baseProjection
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k)
     (hA : IsVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite A) :
-    IsFormallySmoothAtClosedPoint (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) ↔
+    IsFormallySmoothAtClosedPoint (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) ↔
       let C := Deformation.Artin.predeformationCategory iΛ
         (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) x₀ hx₀
       letI : Category C.carrier := C.category
       Deformation.IsSmooth (Deformation.baseProjection C.projection) := by
-  have : IsLocallyNoetherian (Spec (.of Λ)) :=
-    isLocallyNoetherian_of_isOpenImmersion iΛ
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of Λ)) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion iΛ
   have : IsNoetherianRing Λ :=
-    (isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp inferInstance
+    (AlgebraicGeometry.isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp inferInstance
   let : _root_.AlgebraicGeometry.IsOpenImmersion iΛ := hiΛ
   -- `𝒪_{S, s}` is a localization of `Λ`
   obtain ⟨c, hloc, hc⟩ := exists_isLocalization_stalk_comp_stalkClosedPointTo iΛ (A := A)
   let := c.toAlgebra
-  let : Algebra (D.S.presheaf.stalk ((Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)
+  let : Algebra (D.S.presheaf.stalk ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)
       (closedPoint (CommRingCat.of A)))) A :=
-    (Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)).hom.toAlgebra
-  have : IsScalarTower Λ (D.S.presheaf.stalk ((Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)).hom.toAlgebra
+  have : IsScalarTower Λ (D.S.presheaf.stalk ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫
       iΛ) (closedPoint (CommRingCat.of A)))) A :=
     IsScalarTower.of_algebraMap_eq fun a => (congrArg (fun g => g a) hc).symm
   have hL := RingHom.formallySmoothNAdic_algebraMap_iff_of_isLocalization
-    (R := Λ) (R' := D.S.presheaf.stalk ((Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)
+    (R := Λ) (R' := D.S.presheaf.stalk ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)
       (closedPoint (CommRingCat.of A)))) (A := A)
     ((maximalIdeal A).comap (algebraMap Λ A)).primeCompl (maximalIdeal A)
   change _ ↔ _ at hL
@@ -472,16 +474,16 @@ theorem tfae_smoothLocus_formallySmooth_unobstructed
     {W : OpenSubstack D.𝒳}
     (hW : IsSmoothLocus D.B D.S D.hS (structureMorphism D.B D.S D.hS D.𝒳) W)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k)
     (hA : IsVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite A) :
     List.TFAE [W.property x₀,
-      IsFormallySmoothAtClosedPoint (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ),
+      IsFormallySmoothAtClosedPoint (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ),
       let C := Deformation.Artin.predeformationCategory iΛ
         (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) x₀ hx₀
       letI : Category C.carrier := C.category
@@ -494,3 +496,4 @@ theorem tfae_smoothLocus_formallySmooth_unobstructed
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

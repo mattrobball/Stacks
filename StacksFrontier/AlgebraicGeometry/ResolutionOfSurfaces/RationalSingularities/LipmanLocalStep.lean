@@ -37,11 +37,12 @@ of [Stacks, Tag 0B64] (`hepi`), and the stalk argument (`hinj`, `hstalk`).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,10 +68,10 @@ theorem isDualizingRingModule_map_stalk_normalizedBlowUp_of
       letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       Epi ((rationalSingularitySituationBlowUp S).normalizedPullbackMap hωA N.normalizedIso))
-    (hinj : ∀ {B : Type u} [CommRing B] [IsDomain B] {X : Scheme.{u}} [IsIntegral X]
+    (hinj : ∀ {B : Type u} [CommRing B] [IsDomain B] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
       (f : X ⟶ Spec (.of B)) [IsDominant f] (x : X), Function.Injective (baseToStalk f x))
     (hstalk : ∀ {B : Type u} [CommRing B] [IsDomain B] [IsNoetherianRing B] {X : Scheme.{u}}
-      [IsIntegral X] [IsLocallyNoetherian X] (f : X ⟶ Spec (.of B)) [IsDominant f]
+      [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (f : X ⟶ Spec (.of B)) [IsDominant f]
       (J : Ideal B) (_ : J ≠ ⊥) (ω : X.Modules) (_ : Stacks.Duality.IsDualizingModule ω)
       (π : (Scheme.Modules.pullback f).obj ((tilde.functor (.of B)).obj (ModuleCat.of B J)) ⟶ ω)
       (_ : Epi π) (x : X), ∃ _ : IsNoetherianRing (X.presheaf.stalk x),
@@ -101,7 +102,7 @@ theorem isDualizingRingModule_map_stalk_normalizedBlowUp_of
   have : IsLocallyNoetherian (blowUp (Stacks.Blowup.residuePoint B).ker) :=
     isLocallyNoetherian_blowUpScheme B
   have : IsNormal (blowUp (Stacks.Blowup.residuePoint B).ker) := S'.normalSource
-  have : IsIntegral (blowUp (Stacks.Blowup.residuePoint B).ker) :=
+  have : AlgebraicGeometry.IsIntegral (blowUp (Stacks.Blowup.residuePoint B).ker) :=
     S'.modification.source_isIntegral
   have : IsDominant (blowUpToBase (Stacks.Blowup.residuePoint B).ker) :=
     S'.modification.isBirational.isDominant
@@ -183,3 +184,5 @@ theorem isDualizingRingModule_map_stalk_normalizedBlowUp_of_epi
       exact isDualizingRingModule_stalk_of_epi f J hJ ω hω π x)
 
 end AlgebraicGeometry
+end
+end Stacks

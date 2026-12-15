@@ -98,26 +98,28 @@ not visible from here, and is `private` here too.
 * [Stacks Project, Tag 075V](https://stacks.math.columbia.edu/tag/075V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Auxiliaries -/
 
 /-- The morphism from the spectrum of the residue field at a closed point of a scheme is locally
 of finite type: it is a closed immersion. -/
-private theorem locallyOfFiniteType_fromSpecResidueField {Z : Scheme.{u}} {z : Z}
-    (hz : IsClosed ({z} : Set Z)) : LocallyOfFiniteType (Z.fromSpecResidueField z) :=
+private theorem locallyOfFiniteType_fromSpecResidueField {Z : AlgebraicGeometry.Scheme.{u}} {z : Z}
+    (hz : IsClosed ({z} : Set Z)) : AlgebraicGeometry.LocallyOfFiniteType (Z.fromSpecResidueField z) :=
   have : _root_.AlgebraicGeometry.IsClosedImmersion (Z.fromSpecResidueField z) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hz
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hz
   inferInstance
 
 /-- A field-valued point of the presheaf represented by a scheme `U` of the site, read as a
@@ -156,7 +158,7 @@ private theorem toScheme_map_fieldValuedPointSchemeArrow_slicePoint_apply
         (fieldValuedPointSchemeArrow B S hS
           (slicePoint B S hS U (Space.schemePointRepresentative B S hS U y))) w = y := by
   rw [toScheme_map_fieldValuedPointSchemeArrow_slicePoint]
-  exact Scheme.fromSpecResidueField_apply _ _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
 
 /-! ### Smooth 1-morphisms are locally of finite type -/
 
@@ -344,9 +346,9 @@ theorem isLocallyOfFiniteType_representingMap
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f) :
     Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom) :=
@@ -370,7 +372,7 @@ private theorem eq_pointClass_atBase (𝒳 : AlgebraicStacks.{u, w} B S hS)
     y = pointClass B S hS (schemeFibredCategory B S hS p.base).val
       (schemeFibredCategory B S hS p.base).property p.atBase :=
   have := subsingleton_points_schemeStack.{u, w} B S hS p.base
-    (Scheme.homeoOfIso p.isSpec).injective.subsingleton
+    (AlgebraicGeometry.Scheme.homeoOfIso p.isSpec).injective.subsingleton
   Subsingleton.elim _ _
 
 /-! ### Stacks 06FX, condition (1) implies condition (2) -/
@@ -385,10 +387,10 @@ is needed, only 2-commutativity. -/
 private theorem pointsMap_representingMap_fst_eq
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (p : FieldValuedPoint B S hS 𝒳.val.val)
     (U₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS U₀ ⟶ 𝒳)
-    (Q : Bicategory.TwoCommSq a (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p))
+    (Q : CategoryTheory.Bicategory.TwoCommSq a (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p))
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
+      Q.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
     (v : Space.points B S hS R) :
     pointsMap B S hS (schemeFibredCategory B S hS U₀).val
         (schemeFibredCategory B S hS U₀).property 𝒳.val.property a.hom.hom
@@ -465,11 +467,11 @@ private theorem isLocallyOfFiniteType_representingMap_fst
     (hplft : AlgebraicStacks.IsLocallyOfFiniteType B S hS
       (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p))
     (U₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS U₀ ⟶ 𝒳)
-    (Q : Bicategory.TwoCommSq a (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq a (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hR : IsAlgebraicSpace B S hS R)
     (eR : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p) :
+      Q.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p) :
     Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS Q.pt.val (schemeStack.{u, w} B S hS U₀).val R (yoneda.obj U₀)
         eR (representedChart B S hS U₀) Q.fst.hom) :=
@@ -487,17 +489,17 @@ private theorem nonempty_points_representingSpace
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (p : FieldValuedPoint B S hS 𝒳.val.val)
     (U₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS U₀ ⟶ 𝒳)
     (hasurj : IsSurjective B S hS a)
-    (Q : Bicategory.TwoCommSq a (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq a (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p) :
+      Q.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p) :
     Nonempty (Space.points B S hS R) :=
   ⟨(isSurjective_representingMap_of_isSurjective B S hS R (yoneda.obj p.base) eR
       (representedChart B S hS p.base) Q.snd
       (isSurjective_of_isTwoFibreProduct B S hS Q hQ hasurj)
     ((Space.schemePointRepresentative B S hS p.base
-      ((Scheme.homeoOfIso p.isSpec).symm (IsLocalRing.closedPoint p.carrier))).class B S hS
+      ((AlgebraicGeometry.Scheme.homeoOfIso p.isSpec).symm (IsLocalRing.closedPoint p.carrier))).class B S hS
         (yoneda.obj p.base))).choose⟩
 
 /-- **The 2-fibre product of a smooth surjective scheme chart of an algebraic stack over `S` with
@@ -575,7 +577,7 @@ private theorem exists_smoothChart_isFiniteTypePoint
 /-- The scheme morphism underlying an étale morphism of represented presheaves is étale. -/
 private theorem etale_map_preimage_of_isEtale {U V : BigFppfOver B S hS}
     (ψ : yoneda.obj V ⟶ yoneda.obj U) (hψ : Space.IsEtale B S hS ψ) :
-    Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage ψ)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage ψ)) :=
   (Space.presheaf_yoneda_map_etale_iff B S hS (yoneda.preimage ψ)).1
     ((Space.isEtale_iff_presheaf_of_yoneda B S hS _).1 (by rwa [yoneda.map_preimage]))
 
@@ -700,16 +702,16 @@ theorem exists_isClosed_smoothChart_size_le_of_isFiniteTypePoint
           Set ((BigFppfOver.toScheme B S hS).obj U)) ∧
         pointsMap B S hS (schemeFibredCategory B S hS U).val
           (schemeFibredCategory B S hS U).property 𝒳.val.property φ.hom.hom z = x ∧
-        ((BigFppfOver.toScheme B S hS).obj U).size ≤
-          ((BigFppfOver.toScheme B S hS).obj U₀).size ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨p, hpx, hplft⟩ := hx
   obtain ⟨y, hyft, hyx⟩ :=
     exists_isFiniteTypePoint_over_chart.{u, w} B S hS 𝒳 p x hpx hplft U₀ a hasurj
   obtain ⟨V, ψ, t, hVaff, hψ, hclosed, hψy⟩ :=
     (Space.isFiniteTypePoint_iff_exists_isAffine_isClosed_etaleChart B S hS (yoneda.obj U₀)
       (isAlgebraicSpace_yoneda B S hS U₀) y).1 hyft
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   have := etale_map_preimage_of_isEtale B S hS ψ hψ
   obtain ⟨φ, z, hφ, hz, hzx⟩ :=
     exists_isClosed_smoothChart_of_etaleChart.{u, w} B S hS 𝒳 U₀ a hasm x y hyx ψ t hψ hclosed hψy
@@ -722,3 +724,4 @@ theorem exists_isClosed_smoothChart_size_le_of_isFiniteTypePoint
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -30,7 +30,8 @@ the opens of `X` through the homeomorphisms of the thickenings, the comorphism o
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite RingedSpaceModuleAdjunction
 
 universe u
 
@@ -205,3 +206,4 @@ theorem eqToHom_comp_comorphismOnOpens_adjoint_congr
   rfl
 
 end AlgebraicGeometry.RingedSpaceThickening.DeformationSolution
+end Stacks

@@ -76,7 +76,7 @@ on every open subset. Taking `U = ⊤` gives acyclicity for global sections. -/
 public lemma rightAcyclic_evaluation_of_isFlasque
     (hF : TopCat.Presheaf.IsFlasque (X := TopCat.of X)
       ((SheafOfModules.toSheaf R).obj F).obj) :
-    (SheafOfModules.evaluation R (op U)).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation R (op U)) F) := by
   let I : ObjectProperty (SheafOfModules R) := fun G ↦
     TopCat.Presheaf.IsFlasque (X := TopCat.of X)
       ((SheafOfModules.toSheaf R).obj G).obj
@@ -113,7 +113,7 @@ public lemma rightAcyclic_evaluation_of_isFlasque
     change Function.Surjective (S'.g.hom.app (op U))
     exact (AddCommGrpCat.epi_iff_surjective _).1
       (TopCat.Sheaf.IsFlasque.epi_of_shortExact (U := U) hS')
-  exact Functor.le_rightAcyclic (SheafOfModules.evaluation R (op U)) I hI₁ hI₂ F hF
+  exact CategoryTheory.Functor.le_rightAcyclic (SheafOfModules.evaluation R (op U)) I hI₁ hI₂ F hF
 
 end Stacks.Cohomology.FlasqueAcyclic
 

@@ -23,15 +23,18 @@ and the counit.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Sheaves for two equal Grothendieck topologies are the same: the equivalence leaves the
 underlying presheaf of every sheaf unchanged. -/
-def sheafEquivOfTopologyEq {C : Type*} [Category C] {J K : GrothendieckTopology C} (h : J = K)
-    (A : Type*) [Category A] : Sheaf J A ≌ Sheaf K A where
-  functor := ObjectProperty.ιOfLE fun _ hF ↦ h ▸ hF
-  inverse := ObjectProperty.ιOfLE fun _ hF ↦ h ▸ hF
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+def sheafEquivOfTopologyEq {C : Type*} [CategoryTheory.Category C] {J K : CategoryTheory.GrothendieckTopology C} (h : J = K)
+    (A : Type*) [CategoryTheory.Category A] : CategoryTheory.Sheaf J A ≌ CategoryTheory.Sheaf K A where
+  functor := CategoryTheory.ObjectProperty.ιOfLE fun _ hF ↦ h ▸ hF
+  inverse := CategoryTheory.ObjectProperty.ιOfLE fun _ hF ↦ h ▸ hF
+  unitIso := CategoryTheory.Iso.refl _
+  counitIso := CategoryTheory.Iso.refl _
 
 end CategoryTheory
+end Stacks

@@ -6,6 +6,7 @@ public import StacksFrontier.Homology.Tor.DerivedTensorUniverse
 public import StacksFrontier.RingTheory.Dualizing.BaseChangeComparison.TensorBifunctorIsoGeneral
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -78,7 +79,7 @@ and `derivedTensorFlipIso` is its value in the second variable at a fixed object
 * [The Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -226,3 +227,4 @@ end ExtensionTensor
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

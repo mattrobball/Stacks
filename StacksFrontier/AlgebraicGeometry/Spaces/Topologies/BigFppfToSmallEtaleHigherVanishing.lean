@@ -47,13 +47,15 @@ The scheme case, Stacks 0DDS (1), enters as the hypothesis
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The vanishing of the higher direct images of `ε_Z` on pullbacks from the small étale
 site, for schemes** (the second half of Stacks 0DDS, part (1)): for every scheme `Z` of the big
@@ -74,8 +76,9 @@ def SchemeFppfEtaleHigherVanishing (B : BigFppfSite.{u}) : Prop :=
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
   (A : BigEtaleOver (associatedBigEtaleSite E.fppfSite) S E.fppf_mem)
   (s : (BigEtaleSpaceSite.schemeInclusion E).obj A ⟶ etaleSpace T E h X)
@@ -282,7 +285,7 @@ def schemeSliceToBigFppfRestriction_abelianInverseImageIso :
     refine @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ ?_ ?_
     · exact CategoryTheory.Sites.abelianInverseImage_preservesFiniteLimits _
     · exact @PreservesLimits.preservesFiniteLimits _ _ _ _ _
-        (Functor.preservesLimits_sheafPushforwardContinuous _ _ _ _)
+        (CategoryTheory.Functor.preservesLimits_sheafPushforwardContinuous _ _ _ _)
   have _ : (schemeChartSheafAb T E h X A s).Additive :=
     Functor.additive_of_preserves_binary_products _
   have _ : (CategoryTheory.Sites.abelianInverseImage
@@ -318,7 +321,7 @@ def fppfToSmallEtale_abelianInverseImage_comp_pushforwardIso :
     refine @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ ?_ ?_
     · exact CategoryTheory.Sites.abelianInverseImage_preservesFiniteLimits _
     · exact @PreservesLimits.preservesFiniteLimits _ _ _ _ _
-        (Functor.preservesLimits_sheafPushforwardContinuous _ _ _ _)
+        (CategoryTheory.Functor.preservesLimits_sheafPushforwardContinuous _ _ _ _)
   have _ : (CategoryTheory.Sites.abelianInverseImage (fppfToSmallEtaleMorphism T E h X) ⋙
       (Over.postEquiv (canonicalSpaceEquivalence T E h).val
           (X := X)).inverse.sheafPushforwardContinuous
@@ -443,3 +446,4 @@ theorem isZero_rightDerived_fppfToBigEtale_abelianInverseImage_of
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

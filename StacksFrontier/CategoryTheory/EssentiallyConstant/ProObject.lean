@@ -44,7 +44,8 @@ and their equivalence keep `I : Type v` with `SmallCategory I`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.EssentiallyConstantPro
 
@@ -193,3 +194,4 @@ theorem essentiallyConstantPro_tfae [IsCofiltered I] (M : I ⥤ C) :
 end SmallIndex
 
 end CategoryTheory.EssentiallyConstantPro
+end Stacks

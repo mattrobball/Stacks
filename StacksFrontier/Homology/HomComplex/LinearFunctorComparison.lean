@@ -62,7 +62,7 @@ variable (K L : CochainComplex (ModuleCat.{v} R) ℤ) (n : ℤ)
 /-- Evaluation of the component `K^p → L^q` of a degree-`n` cochain at an element `m` of `K^p`,
 as a morphism of `R`-modules `Hom^n(K, L) ⟶ L^q`. -/
 def cochainEval {p q : ℤ} (hpq : p + n = q) (m : K.X p) :
-    (HomComplexR R K L).X n ⟶ L.X q :=
+    (Stacks.CochainComplex.HomComplexR R K L).X n ⟶ L.X q :=
   ModuleCat.ofHom
     { toFun z := (z.v p q hpq).hom m
       map_add' z z' := by simp
@@ -71,7 +71,7 @@ def cochainEval {p q : ℤ} (hpq : p + n = q) (m : K.X p) :
 /-- `cochainEval K L n hpq m` sends a cochain `z` to `z.v p q hpq m`. -/
 @[simp]
 lemma cochainEval_apply {p q : ℤ} (hpq : p + n = q) (m : K.X p)
-    (z : (HomComplexR R K L).X n) :
+    (z : (Stacks.CochainComplex.HomComplexR R K L).X n) :
     (cochainEval K L n hpq m).hom z = (Cochain.v (z : Cochain K L n) p q hpq).hom m :=
   rfl
 
@@ -90,7 +90,7 @@ lemma cochainEval_smul {p q : ℤ} (hpq : p + n = q) (r : R) (m : K.X p) :
 /-- The evaluation of the differential of a cochain, by the formula for the differential of the
 Hom complex. -/
 lemma δ_comp_cochainEval {m : ℤ} (hnm : n + 1 = m) {p q : ℤ} (hpq : p + m = q) (x : K.X p) :
-    (HomComplexR R K L).d n m ≫ cochainEval K L m hpq x =
+    (Stacks.CochainComplex.HomComplexR R K L).d n m ≫ cochainEval K L m hpq x =
       cochainEval K L n (show p + n = q - 1 by omega) x ≫ L.d (q - 1) q +
         ((m.negOnePow : ℤˣ) : ℤ) •
           cochainEval K L n (show p + 1 + n = q by omega) ((K.d p (p + 1)).hom x) := by
@@ -118,7 +118,7 @@ variable (K L : CochainComplex (ModuleCat.{v} R) ℤ) (n : ℤ)
 
 /-- The cochain `E(Hom^n(K, L)) → Hom^n(K, E(L))` attached to `x`: its component `K^p → E(L^q)`
 is `m ↦ E(ev_m)(x)`. -/
-def comparisonCochain (x : E.obj ((HomComplexR R K L).X n)) :
+def comparisonCochain (x : E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n)) :
     Cochain K ((E.mapHomologicalComplex _).obj L) n :=
   Cochain.mk fun p q hpq => ModuleCat.ofHom
     { toFun m := (E.map (cochainEval K L n hpq m)).hom x
@@ -127,14 +127,14 @@ def comparisonCochain (x : E.obj ((HomComplexR R K L).X n)) :
 
 /-- The component `K^p → E(L^q)` of `comparisonCochain K L n E x` sends `m` to `E(ev_m)(x)`. -/
 @[simp]
-lemma comparisonCochain_v_apply (x : E.obj ((HomComplexR R K L).X n)) {p q : ℤ}
+lemma comparisonCochain_v_apply (x : E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n)) {p q : ℤ}
     (hpq : p + n = q) (m : K.X p) :
     ((comparisonCochain K L n E x).v p q hpq).hom m = (E.map (cochainEval K L n hpq m)).hom x := by
   simp [comparisonCochain]
 
 /-- The comparison `E(Hom^n(K, L)) → Hom^n(K, E(L))` in degree `n`, as an `R`-linear map. -/
 def comparisonLinearMap :
-    E.obj ((HomComplexR R K L).X n) →ₗ[R] Cochain K ((E.mapHomologicalComplex _).obj L) n
+    E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n) →ₗ[R] Cochain K ((E.mapHomologicalComplex _).obj L) n
     where
   toFun := comparisonCochain K L n E
   map_add' x y := by
@@ -150,7 +150,7 @@ def comparisonLinearMap :
 
 /-- `comparisonLinearMap K L n E` sends `x` to `comparisonCochain K L n E x`. -/
 @[simp]
-lemma comparisonLinearMap_apply (x : E.obj ((HomComplexR R K L).X n)) :
+lemma comparisonLinearMap_apply (x : E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n)) :
     comparisonLinearMap K L n E x = comparisonCochain K L n E x :=
   rfl
 
@@ -158,15 +158,15 @@ lemma comparisonLinearMap_apply (x : E.obj ((HomComplexR R K L).X n)) :
 `E(Hom^•(K, L)) ⟶ Hom^•(K, E(L))` sending `x` to the cochain with components
 `m ↦ E(ev_m)(x)`. -/
 def comparison :
-    (E.mapHomologicalComplex _).obj (HomComplexR R K L) ⟶
-      HomComplexR R K ((E.mapHomologicalComplex _).obj L) where
+    (E.mapHomologicalComplex _).obj (Stacks.CochainComplex.HomComplexR R K L) ⟶
+      Stacks.CochainComplex.HomComplexR R K ((E.mapHomologicalComplex _).obj L) where
   f n := ModuleCat.ofHom (comparisonLinearMap K L n E)
   comm' n m hnm := by
     have hnm' : n + 1 = m := hnm
-    refine ModuleCat.hom_ext (LinearMap.ext fun (x : E.obj ((HomComplexR R K L).X n)) =>
+    refine ModuleCat.hom_ext (LinearMap.ext fun (x : E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n)) =>
       Cochain.ext _ _ fun p q hpq => ModuleCat.hom_ext (LinearMap.ext fun y => ?_))
     change ((δ n m (comparisonCochain K L n E x)).v p q hpq).hom y =
-      (E.map (cochainEval K L m hpq y)).hom ((E.map ((HomComplexR R K L).d n m)).hom x)
+      (E.map (cochainEval K L m hpq y)).hom ((E.map ((Stacks.CochainComplex.HomComplexR R K L).d n m)).hom x)
     have key := congrArg (fun f => (E.map f).hom x) (δ_comp_cochainEval K L n hnm' hpq y)
     simp only [E.map_comp, E.map_add, E.map_zsmul, ModuleCat.hom_comp, ModuleCat.hom_add,
       ModuleCat.hom_zsmul, LinearMap.comp_apply, LinearMap.add_apply,
@@ -177,7 +177,7 @@ def comparison :
 
 /-- The degree-`n` component of `comparison K L E` sends `x` to `comparisonCochain K L n E x`. -/
 @[simp]
-lemma comparison_f_apply (x : E.obj ((HomComplexR R K L).X n)) :
+lemma comparison_f_apply (x : E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n)) :
     ((comparison K L E).f n).hom x = comparisonCochain K L n E x :=
   rfl
 
@@ -187,7 +187,7 @@ lemma comparison_naturality {L L' : CochainComplex (ModuleCat.{v} R) ℤ} (h : L
     (E.mapHomologicalComplex _).map (postcomp R K L L' h) ≫ comparison K L' E =
       comparison K L E ≫ postcomp R K _ _ ((E.mapHomologicalComplex _).map h) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ModuleCat.hom_ext (LinearMap.ext
-    fun (x : E.obj ((HomComplexR R K L).X n)) =>
+    fun (x : E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n)) =>
       Cochain.ext _ _ fun p q hpq => ModuleCat.hom_ext (LinearMap.ext fun y => ?_))
   change (E.map (cochainEval K L' n hpq y)).hom ((E.map ((postcomp R K L L' h).f n)).hom x) =
     (((comparisonCochain K L n E x).comp (Cochain.ofHom ((E.mapHomologicalComplex _).map h))
@@ -199,10 +199,10 @@ lemma comparison_naturality {L L' : CochainComplex (ModuleCat.{v} R) ℤ} (h : L
 @[reassoc]
 lemma comparison_natTrans {E' : ModuleCat.{v} R ⥤ ModuleCat.{v} R} [E'.Additive] [E'.Linear R]
     (α : E ⟶ E') :
-    (NatTrans.mapHomologicalComplex α _).app (HomComplexR R K L) ≫ comparison K L E' =
+    (NatTrans.mapHomologicalComplex α _).app (Stacks.CochainComplex.HomComplexR R K L) ≫ comparison K L E' =
       comparison K L E ≫ postcomp R K _ _ ((NatTrans.mapHomologicalComplex α _).app L) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ModuleCat.hom_ext (LinearMap.ext
-    fun (x : E.obj ((HomComplexR R K L).X n)) =>
+    fun (x : E.obj ((Stacks.CochainComplex.HomComplexR R K L).X n)) =>
       Cochain.ext _ _ fun p q hpq => ModuleCat.hom_ext (LinearMap.ext fun y => ?_))
   change (E'.map (cochainEval K L n hpq y)).hom ((α.app _).hom x) =
     (((comparisonCochain K L n E x).comp
@@ -220,7 +220,7 @@ variable {K : CochainComplex (ModuleCat.{v} R) ℤ} (L : CochainComplex (ModuleC
 /-- The degree-`n` cochain with the single component `K^p → L^{p+n}`, `m ↦ φ(m) w`, as a
 function of `w`. -/
 def singleSmulRight {p : ℤ} (φ : Module.Dual R (K.X p)) :
-    L.X (p + n) ⟶ (HomComplexR R K L).X n :=
+    L.X (p + n) ⟶ (Stacks.CochainComplex.HomComplexR R K L).X n :=
   ModuleCat.ofHom
     { toFun w := Cochain.single (ModuleCat.ofHom (φ.smulRight w)) n
       map_add' w w' := by
@@ -309,7 +309,7 @@ lemma sum_cochainEval_comp_singleSmulRight (a b : ℤ) [K.IsStrictlyGE a] [K.IsS
     (φ : ∀ p, Fin (k p) → Module.Dual R (K.X p))
     (he : ∀ p m, ∑ i, φ p i m • e p i = m) :
     ∑ p ∈ Finset.Icc a b, ∑ i, cochainEval K L n rfl (e p i) ≫ singleSmulRight L n (φ p i) =
-      𝟙 ((HomComplexR R K L).X n) := by
+      𝟙 ((Stacks.CochainComplex.HomComplexR R K L).X n) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun z => Cochain.ext _ _ fun p' q' hpq' =>
     ModuleCat.hom_ext (LinearMap.ext fun m => ?_))
   subst hpq'

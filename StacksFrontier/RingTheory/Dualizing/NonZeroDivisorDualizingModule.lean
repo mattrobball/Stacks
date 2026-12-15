@@ -61,9 +61,10 @@ the module universe of the ring and at the standard model of the derived categor
 * [Stacks Project, Tag 0310](https://stacks.math.columbia.edu/tag/0310)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -144,3 +145,4 @@ theorem isSMulRegular_of_isDualizingComplex_single (M : ModuleCat.{u} A) (n : â„
 end Dualizing
 
 end
+end Stacks

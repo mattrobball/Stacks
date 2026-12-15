@@ -77,19 +77,21 @@ equality `AlgebraicGeometry.Scheme.nonvanishingSet_eq`.
 * [Stacks Project, Tag 01PH](https://stacks.math.columbia.edu/tag/01PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme.IsAmpleFamily
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {ι : Type v} {X : Scheme.{u}} {L : ι → X.Modules}
+variable {ι : Type v} {X : AlgebraicGeometry.Scheme.{u}} {L : ι → X.Modules}
 
 /-- Every tensor power of a member of an ample family of invertible modules is invertible. -/
-theorem isInvertibleModule_tensorPow (hL : X.IsAmpleFamily L) (i : ι) (n : ℕ) :
-    Stacks.Ample.IsInvertibleModule X (X.tensorPow (L i) n) :=
+theorem isInvertibleModule_tensorPow (hL : (IsAmpleFamily X L)) (i : ι) (n : ℕ) :
+    Stacks.Ample.IsInvertibleModule X ((tensorPow X (L i) n)) :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
     X.presheaf X.ringCatSheaf.property _).mp
       (Stacks.AlgebraicGeometry.ProjRepresentsF1.isInvertible_tensorPowerNat (L i)
@@ -99,39 +101,39 @@ theorem isInvertibleModule_tensorPow (hL : X.IsAmpleFamily L) (i : ι) (n : ℕ)
 subset of [Stacks, Tag 01CY] attached to the section it takes over `⊤`. -/
 theorem nonvanishingSet_eq_coe_nonvanishingOpen (M : X.Modules)
     [Stacks.Ample.IsInvertibleModule X M] (s : M.sections) :
-    X.nonvanishingSet M s =
+    (nonvanishingSet X M s) =
       (Stacks.NonvanishingOpen.nonvanishingOpen X M (s.eval (op ⊤)) : Set X) :=
   Stacks.AmplePredicateBridge.coe_nonvanishingOpen_eval X M s
 
 /-- An open subset equal to the nonvanishing locus of a section is the open subset attached to the
 section it takes over `⊤`. -/
 private theorem coe_eq_coe_nonvanishingOpen {M : X.Modules} [Stacks.Ample.IsInvertibleModule X M]
-    {s : M.sections} {U : X.Opens} (h : (U : Set X) = X.nonvanishingSet M s) :
+    {s : M.sections} {U : X.Opens} (h : (U : Set X) = (nonvanishingSet X M s)) :
     (U : Set X) = (Stacks.NonvanishingOpen.nonvanishingOpen X M (s.eval (op ⊤)) : Set X) :=
   h.trans (nonvanishingSet_eq_coe_nonvanishingOpen _ _)
 
 /-- **A scheme carrying an ample family of invertible modules is quasi-separated.** The members
 of the finite affine covering it supplies are nonvanishing loci of sections of invertible
 modules, so their pairwise intersections are affine by [Stacks, Tag 01PV]. -/
-theorem quasiSeparatedSpace (hL : X.IsAmpleFamily L) : QuasiSeparatedSpace X := by
+theorem quasiSeparatedSpace (hL : (IsAmpleFamily X L)) : QuasiSeparatedSpace X := by
   obtain ⟨m, i, n, U, s, hcover, hdata⟩ :=
     AlgebraicGeometry.Scheme.exists_finite_affine_nonvanishing_cover X L hL
-  refine Scheme.quasiSeparatedSpace_of_isOpenCover U hcover (fun k => (hdata k).2.1) ?_
+  refine AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isOpenCover U hcover (fun k => (hdata k).2.1) ?_
   intro k l
   have hinv := hL.isInvertibleModule_tensorPow (i l) (n l)
   have hinter : (U k : Set X) ∩ (U l : Set X) =
-      ((U k ⊓ Stacks.NonvanishingOpen.nonvanishingOpen X (X.tensorPow (L (i l)) (n l))
+      ((U k ⊓ Stacks.NonvanishingOpen.nonvanishingOpen X ((tensorPow X (L (i l)) (n l)))
         ((s l).eval (op ⊤)) : X.Opens) : Set X) := by
     rw [coe_eq_coe_nonvanishingOpen (hdata l).2.2]
     rfl
   rw [hinter]
   exact (Stacks.NonvanishingAffineIntersection.isAffineOpen_inf_nonvanishingOpen
-    (X.tensorPow (L (i l)) (n l)) ((s l).eval (op ⊤)) (hdata k).2.1).isCompact
+    ((tensorPow X (L (i l)) (n l))) ((s l).eval (op ⊤)) (hdata k).2.1).isCompact
 
 /-- **The hypotheses of [Stacks, Tag 0F89] on a scheme with an ample family of invertible
 modules.** Such a scheme has a finite affine open covering, and the complement of each member is
 the vanishing locus of a finite type quasi-coherent sheaf of ideals. -/
-theorem exists_isIdealAffineCovering (hL : X.IsAmpleFamily L) :
+theorem exists_isIdealAffineCovering (hL : (IsAmpleFamily X L)) :
     ∃ (m : ℕ) (U : Fin m → X.Opens) (J : Fin m → X.IdealSheafData),
       IsIdealAffineCovering X U J := by
   have hcompact : CompactSpace X := hL.compactSpace
@@ -146,6 +148,7 @@ theorem exists_isIdealAffineCovering (hL : X.IsAmpleFamily L) :
 end AlgebraicGeometry.Scheme.IsAmpleFamily
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
@@ -160,7 +163,7 @@ direction of Tag 0F89 that this development proves.  It is stated for all scheme
 that assuming it is assuming the machinery of Tag 0F89 rather than the resolution property of
 any particular scheme. -/
 abbrev IdealCoveringImpliesResolutionProperty : Prop :=
-  ∀ (X : Scheme.{u}) (m : ℕ) (U : Fin m → X.Opens) (I : Fin m → X.IdealSheafData),
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) (m : ℕ) (U : Fin m → X.Opens) (I : Fin m → X.IdealSheafData),
     IsIdealAffineCovering X U I →
     (∀ j, ∃ (E : X.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
@@ -177,9 +180,9 @@ module `M^∨`; it is of finite type because `M^∨` is, and it is the unit idea
 points where `s` generates `M`, which are the points of `X_s`.  This is the construction with
 which [Stacks, Tag 0GMM] enters [Stacks, Tag 0F89]. -/
 abbrev ExistsSectionImageIdeal : Prop :=
-  ∀ (X : Scheme.{u}) (M : X.Modules), Stacks.Ample.IsInvertibleModule X M →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) (M : X.Modules), Stacks.Ample.IsInvertibleModule X M →
     ∀ s : M.sections, ∃ I : X.IdealSheafData,
-      ((I.support : Set X) = (X.nonvanishingSet M s)ᶜ) ∧ (idealPow I 1).IsFiniteType ∧
+      ((I.support : Set X) = ((AlgebraicGeometry.Scheme.nonvanishingSet X M s))ᶜ) ∧ (idealPow I 1).IsFiniteType ∧
         ∃ (E : X.Modules)
           (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
           (q : E ⟶ idealPow I 1), Epi q
@@ -194,13 +197,13 @@ hence finite locally free, dual, is a finite type quasi-coherent sheaf of ideals
 locus is the complement of `U k`, and it is a quotient of `M k ^∨`.  The substantial direction
 of [Stacks, Tag 0F89] then gives the resolution property. -/
 @[stacks 0GMM, ega "III 7.7.9" "(ii)"]
-theorem Scheme.IsAmpleFamily.hasResolutionProperty {ι : Type v} {X : Scheme.{u}}
-    {L : ι → X.Modules} (hL : X.IsAmpleFamily L) : HasResolutionProperty X := by
+theorem Scheme.IsAmpleFamily.hasResolutionProperty {ι : Type v} {X : AlgebraicGeometry.Scheme.{u}}
+    {L : ι → X.Modules} (hL : (IsAmpleFamily X L)) : HasResolutionProperty X := by
   obtain ⟨m, i, n, U, s, hcover, hdata⟩ :=
     AlgebraicGeometry.Scheme.exists_finite_affine_nonvanishing_cover X L hL
   have hinv := fun k => hL.isInvertibleModule_tensorPow (i k) (n k)
   refine hasResolutionProperty_of_coe_support_idealSheafDataOfHom U
-    (fun k => Scheme.Modules.dual (X.tensorPow (L (i k)) (n k)))
+    (fun k => Scheme.Modules.dual ((tensorPow X (L (i k)) (n k))))
     (fun k => have := hinv k; Scheme.Modules.isFiniteLocallyFree_dual _)
     (fun k => Scheme.Modules.evalGlobalHom _ ((s k).eval (op ⊤)))
     (fun k => have := hinv k; inferInstance)
@@ -226,14 +229,14 @@ quasi-compactness makes the covering finite, and
 `AlgebraicGeometry.hasResolutionProperty_of_isNoetherian_of_isEffectiveCartierDivisor` concludes.
 -/
 @[stacks 0F8A, sga "3 VIB 13.3" "more general"]
-theorem IsRegular.hasResolutionProperty (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom
+theorem IsRegular.hasResolutionProperty (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom
       (CategoryTheory.Limits.pullback.diagonal (CategoryTheory.Limits.terminal.from X))]
     (hX : IsRegular X) : HasResolutionProperty X := by
   classical
   have hreg := ((isRegular_tfae X).out 1 2).mp hX
-  have : IsLocallyNoetherian X := hreg.1
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := hreg.1
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hUFD : ∀ y : X, UniqueFactorizationMonoid (X.presheaf.stalk y) := fun y =>
     have := hreg.2 y
     IsRegularLocalRing.uniqueFactorizationMonoid _
@@ -267,12 +270,12 @@ quotient of a finite locally free module, and `h0F89` concludes.  Without `h0F89
 this is `AlgebraicGeometry.Scheme.IsAmpleFamily.hasResolutionProperty`. -/
 theorem hasResolutionProperty_of_isAmpleFamily
     (h0F89 : IdealCoveringImpliesResolutionProperty.{u})
-    (hideal : ExistsSectionImageIdeal.{u}) {ι : Type v} {X : Scheme.{u}}
-    {L : ι → X.Modules} (hL : X.IsAmpleFamily L) : HasResolutionProperty X := by
+    (hideal : ExistsSectionImageIdeal.{u}) {ι : Type v} {X : AlgebraicGeometry.Scheme.{u}}
+    {L : ι → X.Modules} (hL : (AlgebraicGeometry.Scheme.IsAmpleFamily X L)) : HasResolutionProperty X := by
   obtain ⟨m, i, n, U, s, hcover, hdata⟩ :=
     AlgebraicGeometry.Scheme.exists_finite_affine_nonvanishing_cover X L hL
   choose J hJsupport hJft hJquot using fun k : Fin m =>
-    hideal X (X.tensorPow (L (i k)) (n k))
+    hideal X ((AlgebraicGeometry.Scheme.tensorPow X (L (i k)) (n k)))
       (hL.isInvertibleModule_tensorPow (i k) (n k)) (s k)
   refine h0F89 X m U J ⟨fun k => (hdata k).2.1, hcover.iSup_eq_top, hJft, fun k => ?_⟩ hJquot
   rw [hJsupport k, (hdata k).2.2]
@@ -287,8 +290,8 @@ Such a scheme carries an ample family of invertible modules
 `hideal` this is `AlgebraicGeometry.IsRegular.hasResolutionProperty`. -/
 theorem hasResolutionProperty_of_isRegular
     (h0F89 : IdealCoveringImpliesResolutionProperty.{u})
-    (hideal : ExistsSectionImageIdeal.{u}) (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom
+    (hideal : ExistsSectionImageIdeal.{u}) (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom
       (CategoryTheory.Limits.pullback.diagonal (CategoryTheory.Limits.terminal.from X))]
     (hX : IsRegular X) : HasResolutionProperty X := by
   obtain ⟨_, _, hL⟩ := exists_isAmpleFamily_of_isRegular X hX
@@ -297,3 +300,4 @@ theorem hasResolutionProperty_of_isRegular
 end AlgebraicGeometry
 
 end
+end Stacks

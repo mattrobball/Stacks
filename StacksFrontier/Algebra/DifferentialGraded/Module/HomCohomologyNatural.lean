@@ -59,9 +59,10 @@ freshly elaborated.
 * [Stacks Project, Tag 09LC](https://stacks.math.columbia.edu/tag/09LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -240,3 +241,4 @@ def gradedCohomologyFunctorIso (A : DifferentialGradedAlgebra R) (n : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

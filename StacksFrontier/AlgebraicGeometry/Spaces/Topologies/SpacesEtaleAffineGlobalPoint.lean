@@ -113,142 +113,142 @@ end Stacks.DenseSubsiteBaseChange
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
 
-open EtaleAffineSchemesOver
+open _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.EtaleAffineSchemesOver
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
+variable {S : Scheme.{u}} (T : Stacks.AlgebraicGeometry.BigFppfSpaceSite S) (X : T.Spaces)
 
 /-- The ring sheaf of the ringed spaces-étale site of `X`. -/
-abbrev spacesEtaleRing :
-    Sheaf (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X) RingCat.{u + 1} :=
+abbrev _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X) RingCat.{u + 1} :=
   Stacks.SheafOfModules.Tensor.ringSheaf
-    (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O
+    (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O
 
 /-- **Modules on `X_{spaces,étale}` are modules on its slice at the final object.** -/
-def finalSliceModuleEquivalence :
-    SheafOfModules.{u + 1} (spacesEtaleRing T X) ≌
-      SheafOfModules.{u + 1} (sliceRingSheaf (W := Space.SpacesEtale.final T.schemeSite S
+def _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence :
+    SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X) ≌
+      SheafOfModules.{u + 1} (sliceRingSheaf (W := Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S
         T.scheme_mem X)) :=
-  haveI := GrothendieckTopology.isDenseSubsite_overForget
-    (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
-    (Space.SpacesEtale.final_isTerminal T.schemeSite S T.scheme_mem X)
-  moduleRestrictionEquivalence _ _ (Over.forget (Space.SpacesEtale.final T.schemeSite S
-    T.scheme_mem X)) (spacesEtaleRing T X)
+  haveI := Stacks.CategoryTheory.GrothendieckTopology.isDenseSubsite_overForget
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.final_isTerminal T.schemeSite S T.scheme_mem X)
+  moduleRestrictionEquivalence _ _ (Over.forget (Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S
+    T.scheme_mem X)) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X)
 
 variable {X} (V₀ : T.Schemes)
-  (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
-  (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ X)
+  (hV₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+  (e : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ X)
 
 /-- The affine scheme `V₀`, as the terminal affine scheme étale over the final object. -/
-abbrev affineChartTerminal :
-    EtaleAffineSchemesOver (Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) :=
+abbrev _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineChartTerminal :
+    Stacks.AlgebraicGeometry.BigFppfSpaceSite.EtaleAffineSchemesOver (Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) :=
   ofIso V₀ hV₀ e
 
 /-- **The final object of `X_{spaces,étale}` presented by `V₀`**: the algebraic space of `V₀`,
 étale over `X` through the identification `e`. -/
-abbrev affinePoint : Space.SpacesEtale T.schemeSite S T.scheme_mem X :=
-  ((toSmallSlice (Space.SpacesEtale.final T.schemeSite S T.scheme_mem X)).obj
-    (affineChartTerminal T V₀ hV₀ e)).left
+abbrev _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint : Stacks.AlgebraicGeometry.Space.SpacesEtale T.schemeSite S T.scheme_mem X :=
+  ((toSmallSlice (Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X)).obj
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineChartTerminal T V₀ hV₀ e)).left
 
 /-- `affinePoint` is final in `X_{spaces,étale}`. -/
-def isTerminal_affinePoint : IsTerminal (affinePoint T V₀ hV₀ e) :=
-  (Space.SpacesEtale.final_isTerminal T.schemeSite S T.scheme_mem X).ofIso
-    (ObjectProperty.isoMk _ (Over.isoMk (show (affinePoint T V₀ hV₀ e).obj.left ≅
-      (Space.SpacesEtale.final T.schemeSite S T.scheme_mem X).obj.left from e)
+def _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint : IsTerminal (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e) :=
+  (Stacks.AlgebraicGeometry.Space.SpacesEtale.final_isTerminal T.schemeSite S T.scheme_mem X).ofIso
+    (ObjectProperty.isoMk _ (Over.isoMk (show (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e).obj.left ≅
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X).obj.left from e)
       (by rfl))).symm
 
 /-- **The associated module `M ↦ M^a`** on `X_{spaces,étale}`, for a module `M` over the ring of
 sections over `affinePoint`: on an affine scheme `U` étale over `X` its sections are
 `𝒪(U) ⊗ M`. -/
-def affineAssociated :
-    ModuleCat.{u + 1} ((spacesEtaleRing T X).obj.obj (op (affinePoint T V₀ hV₀ e))) ⥤
-      SheafOfModules.{u + 1} (spacesEtaleRing T X) :=
-  associatedSheaf (baseChangeIsSheaf (W := Space.SpacesEtale.final T.schemeSite S T.scheme_mem X)
-    V₀ hV₀ e) ⋙ (finalSliceModuleEquivalence T X).inverse
+def _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated :
+    ModuleCat.{u + 1} ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X).obj.obj (op (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e))) ⥤
+      SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X) :=
+  associatedSheaf (baseChangeIsSheaf (W := Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X)
+    V₀ hV₀ e) ⋙ (Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence T X).inverse
 
 /-- **`M ↦ M^a` is left adjoint to sections over `affinePoint`.** -/
-def affineAssociatedAdjunction :
-    affineAssociated T V₀ hV₀ e ⊣
-      SheafOfModules.evaluation (spacesEtaleRing T X) (op (affinePoint T V₀ hV₀ e)) :=
+def _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedAdjunction :
+    Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e ⊣
+      SheafOfModules.evaluation (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X) (op (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e)) :=
   ((associatedSheafAdj (baseChangeIsSheaf
-    (W := Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) V₀ hV₀ e)).comp
-    (finalSliceModuleEquivalence T X).symm.toAdjunction).ofNatIsoRight
+    (W := Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) V₀ hV₀ e)).comp
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence T X).symm.toAdjunction).ofNatIsoRight
       (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
 
 /-- **`M ↦ M^a` is fully faithful.** -/
-def affineAssociatedFullyFaithful : (affineAssociated T V₀ hV₀ e).FullyFaithful :=
+def _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedFullyFaithful : (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e).FullyFaithful :=
   (associatedSheafFullyFaithful (baseChangeIsSheaf
-    (W := Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) V₀ hV₀ e)).comp
-    (finalSliceModuleEquivalence T X).fullyFaithfulInverse
+    (W := Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) V₀ hV₀ e)).comp
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence T X).fullyFaithfulInverse
 
 /-! ### Exactness of `M ↦ M^a` -/
 
 section Flat
 
-variable {T} {W : Space.SpacesEtale T.schemeSite S T.scheme_mem X}
-  (e' : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left)
+variable {T} {W : Stacks.AlgebraicGeometry.Space.SpacesEtale T.schemeSite S T.scheme_mem X}
+  (e' : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left)
 
 /-- **An affine scheme étale over `X` is étale over `V₀`**: the morphism of schemes underlying
 the unique map to the terminal affine scheme étale over `W` is étale. -/
-theorem etale_from_isTerminalOfIso (A : EtaleAffineSchemesOver W) :
-    Etale ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.etale_from_isTerminalOfIso (A : Stacks.AlgebraicGeometry.BigFppfSpaceSite.EtaleAffineSchemesOver W) :
+    Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map
       ((isTerminalOfIso V₀ hV₀ e').from A).hom.hom.left) := by
   let φ := ((isTerminalOfIso V₀ hV₀ e').from A).hom.hom.left
-  have het : Space.IsEtale T.schemeSite S T.scheme_mem (yoneda.map φ) :=
-    Space.isEtale_of_isEtale_over T.schemeSite S T.scheme_mem
-      ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A.obj.obj.left).property
-      ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀).property X.property
+  have het : Stacks.AlgebraicGeometry.Space.IsEtale T.schemeSite S T.scheme_mem (yoneda.map φ) :=
+    Stacks.AlgebraicGeometry.Space.isEtale_of_isEtale_over T.schemeSite S T.scheme_mem
+      ((Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A.obj.obj.left).property
+      ((Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀).property X.property
       (yoneda.map φ) _ _ A.property (ofIso V₀ hV₀ e').property
       (congrArg (fun k ↦ (k ≫ W.obj.hom).hom)
         (CostructuredArrow.w ((isTerminalOfIso V₀ hV₀ e').from A).hom.hom))
-  exact (Space.presheaf_yoneda_map_etale_iff T.schemeSite S T.scheme_mem φ).1
-    ((Space.isEtale_iff_presheaf_of_yoneda T.schemeSite S T.scheme_mem (yoneda.map φ)).1 het)
+  exact (Stacks.AlgebraicGeometry.Space.presheaf_yoneda_map_etale_iff T.schemeSite S T.scheme_mem φ).1
+    ((Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda T.schemeSite S T.scheme_mem (yoneda.map φ)).1 het)
 
 /-- **The ring maps of the base change are flat**: for an affine scheme `U` étale over `W`, the
 ring of `U` is flat over the ring of `V₀`. -/
-theorem flat_rho_isTerminalOfIso (Y : (EtaleAffineSchemesOver W)ᵒᵖ) :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.flat_rho_isTerminalOfIso (Y : (Stacks.AlgebraicGeometry.BigFppfSpaceSite.EtaleAffineSchemesOver W)ᵒᵖ) :
     (Stacks.TerminalBaseChange.rho (ringPresheaf (W := W)) (isTerminalOfIso V₀ hV₀ e') Y).Flat := by
   have : Stacks.TerminalBaseChange.CommSections
-      ((IsEtaleAffineSchemeOver W).ι.op ⋙ AffineSchemesOver.ringPresheaf (T := T) (V := W.obj)) :=
+      ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.IsEtaleAffineSchemeOver W).ι.op ⋙ Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.ringPresheaf (T := T) (V := W.obj)) :=
     ⟨fun U ↦ Stacks.TerminalBaseChange.CommSections.mul_comm
-      (O := AffineSchemesOver.ringPresheaf (T := T) (V := W.obj)) _⟩
+      (O := Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.ringPresheaf (T := T) (V := W.obj)) _⟩
   refine (Stacks.TerminalBaseChange.flat_rho_iff_of_eq (isTerminalOfIso V₀ hV₀ e')
-    (O' := (IsEtaleAffineSchemeOver W).ι.op ⋙ AffineSchemesOver.ringPresheaf (T := T) (V := W.obj))
+    (O' := (Stacks.AlgebraicGeometry.BigFppfSpaceSite.IsEtaleAffineSchemeOver W).ι.op ⋙ Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.ringPresheaf (T := T) (V := W.obj))
     rfl Y).2 ?_
-  have := etale_from_isTerminalOfIso V₀ hV₀ e' Y.unop
-  exact AffineSchemesOver.flat_ringFunctor_map_of_flat
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.etale_from_isTerminalOfIso V₀ hV₀ e' Y.unop
+  exact Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.flat_ringFunctor_map_of_flat
     ((isTerminalOfIso V₀ hV₀ e').from Y.unop).hom inferInstance
 
 /-- **`M ↦ M^a` on the slice at `W` is exact.** -/
-theorem preservesFiniteLimits_associatedSheaf_isTerminalOfIso :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_associatedSheaf_isTerminalOfIso :
     PreservesFiniteLimits (associatedSheaf (baseChangeIsSheaf (W := W) V₀ hV₀ e')) :=
-  preservesFiniteLimits_associatedSheaf_of_flat _ (flat_rho_isTerminalOfIso V₀ hV₀ e')
+  preservesFiniteLimits_associatedSheaf_of_flat _ (Stacks.AlgebraicGeometry.BigFppfSpaceSite.flat_rho_isTerminalOfIso V₀ hV₀ e')
 
 end Flat
 
 /-- **`M ↦ M^a` is exact.** -/
-theorem preservesFiniteLimits_affineAssociated :
-    PreservesFiniteLimits (affineAssociated T V₀ hV₀ e) := by
-  have h₁ := preservesFiniteLimits_associatedSheaf_isTerminalOfIso V₀ hV₀
-    (W := Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) e
-  have := (finalSliceModuleEquivalence T X).toAdjunction.rightAdjoint_preservesLimits
-  have h₂ : PreservesFiniteLimits (finalSliceModuleEquivalence T X).inverse := inferInstance
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_affineAssociated :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e) := by
+  have h₁ := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_associatedSheaf_isTerminalOfIso V₀ hV₀
+    (W := Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) e
+  have := (Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence T X).toAdjunction.rightAdjoint_preservesLimits
+  have h₂ : PreservesFiniteLimits (Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence T X).inverse := inferInstance
   exact @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ h₁ h₂
 
 /-! ### Quasi-coherent modules are associated modules -/
 
 section Quasicoherent
 
-variable {T} {W : Space.SpacesEtale T.schemeSite S T.scheme_mem X}
-  (e' : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left)
+variable {T} {W : Stacks.AlgebraicGeometry.Space.SpacesEtale T.schemeSite S T.scheme_mem X}
+  (e' : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left)
 
 /-- **Over an affine object `W` of the spaces-étale site, the direct image `a_{X,*}H` of a locally
 presented module is `M^a`** for its module `M` of sections over `W`. -/
-theorem nonempty_iso_associatedSheaf_pushforward_over
-    (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
-    (hH : ∀ Z : BigFppfSpaceOver T X,
-      Sieve.generate (fun (Z' : BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
-        (H.over Z').HasGlobalPresentation) ∈ BigFppfSpaceOver.topology T X Z) :
-    ∃ M, Nonempty ((((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.nonempty_iso_associatedSheaf_pushforward_over
+    (H : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X))
+    (hH : ∀ Z : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X,
+      Sieve.generate (fun (Z' : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
+        (Stacks.SheafOfModules.HasGlobalPresentation (H.over Z'))) ∈ Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X Z) :
+    ∃ M, Nonempty ((((Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj
         H).over W) ≅ (associatedSheaf (baseChangeIsSheaf V₀ hV₀ e')).obj M) := by
   let hs := baseChangeIsSheaf V₀ hV₀ e'
   let N := pushforwardRestriction (W := W) H
@@ -264,38 +264,38 @@ theorem nonempty_iso_associatedSheaf_pushforward_over
       (@asIso _ _ _ _ (Stacks.TerminalBaseChange.baseChangeComparison.{u + 1}
         (ringPresheaf (W := W)) (isTerminalOfIso V₀ hV₀ e') N.val) hc)
   let E := Stacks.DenseSubsiteModules.moduleRestrictionEquivalence
-    (EtaleAffineSchemesOver.topology W)
-    ((Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X).over W) (toSmallSlice W)
+    (topology W)
+    ((Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X).over W) (toSmallSlice W)
     sliceRingSheaf
   exact ⟨M, ⟨E.unitIso.app _ ≪≫ E.inverse.mapIso i₁.symm⟩⟩
 
 /-- `M^a` on the slice at `W` has a global presentation. -/
-theorem hasGlobalPresentation_associatedSheaf_isTerminalOfIso (M) :
-    ((associatedSheaf (baseChangeIsSheaf V₀ hV₀ e')).obj M).HasGlobalPresentation := by
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasGlobalPresentation_associatedSheaf_isTerminalOfIso (M) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((associatedSheaf (baseChangeIsSheaf V₀ hV₀ e')).obj M)) := by
   obtain ⟨p⟩ := nonempty_presentation_associatedSheaf (baseChangeIsSheaf V₀ hV₀ e')
     (isTerminal_toSmallSlice_ofIso V₀ hV₀ e') M
-  exact SheafOfModules.HasGlobalPresentation.of_presentation' p
+  exact Stacks.SheafOfModules.HasGlobalPresentation.of_presentation' p
 
 end Quasicoherent
 
 /-- **Every quasi-coherent module on the spaces-étale site of the affine `X` is some `M^a`**
 (Stacks 03DX (2)). -/
-theorem exists_iso_affineAssociated_of_isQuasicoherentOnSite
-    (N : SheafOfModules.{u + 1} (spacesEtaleRing T X)) (hN : N.IsQuasicoherentOnSite) :
-    ∃ M, Nonempty (N ≅ (affineAssociated T V₀ hV₀ e).obj M) := by
-  let a := (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom
-  have := isIso_unit_app_of_isQuasicoherentOnSite N
-  obtain ⟨M, ⟨i⟩⟩ := nonempty_iso_associatedSheaf_pushforward_over V₀ hV₀
-    (W := Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) e (a.pullbackTopos.obj N)
-    (generate_hasGlobalPresentation_pullback_mem N)
-  let E := finalSliceModuleEquivalence T X
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.exists_iso_affineAssociated_of_isQuasicoherentOnSite
+    (N : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    ∃ M, Nonempty (N ≅ (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e).obj M) := by
+  let a := (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_unit_app_of_isQuasicoherentOnSite N
+  obtain ⟨M, ⟨i⟩⟩ := Stacks.AlgebraicGeometry.BigFppfSpaceSite.nonempty_iso_associatedSheaf_pushforward_over V₀ hV₀
+    (W := Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) e (a.pullbackTopos.obj N)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.generate_hasGlobalPresentation_pullback_mem N)
+  let E := Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence T X
   exact ⟨M, ⟨asIso (a.pullbackPushforwardAdjunctionTopos.unit.app N) ≪≫
     E.unitIso.app _ ≪≫ E.inverse.mapIso (Iso.refl _ ≪≫ i)⟩⟩
 
 /-- **`M^a` is quasi-coherent.** -/
-theorem isQuasicoherentOnSite_affineAssociated_obj
-    (M : ModuleCat.{u + 1} ((spacesEtaleRing T X).obj.obj (op (affinePoint T V₀ hV₀ e)))) :
-    ((affineAssociated T V₀ hV₀ e).obj M).IsQuasicoherentOnSite where
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isQuasicoherentOnSite_affineAssociated_obj
+    (M : ModuleCat.{u + 1} ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X).obj.obj (op (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e)))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e).obj M)) where
   locally_hasGlobalPresentation U := by
     refine ⟨ULift.{u + 1} PUnit.{1}, fun _ ↦ U, fun _ ↦ 𝟙 U, ?_, fun _ ↦ ?_⟩
     · refine GrothendieckTopology.superset_covering _ (fun Z g _ ↦ ?_)
@@ -303,75 +303,75 @@ theorem isQuasicoherentOnSite_affineAssociated_obj
       rw [Sieve.mem_ofArrows_iff]
       exact ⟨ULift.up PUnit.unit, g, by simp⟩
     · exact Stacks.SheafOfModules.GlobalPresentationTransport.hasGlobalPresentation_overMap _
-        ((Space.SpacesEtale.final_isTerminal T.schemeSite S T.scheme_mem X).from U) <|
-        SheafOfModules.HasGlobalPresentation.of_iso
-        ((finalSliceModuleEquivalence T X).counitIso.app _).symm
-        (hasGlobalPresentation_associatedSheaf_isTerminalOfIso V₀ hV₀
-          (W := Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) e M)
+        ((Stacks.AlgebraicGeometry.Space.SpacesEtale.final_isTerminal T.schemeSite S T.scheme_mem X).from U) <|
+        Stacks.SheafOfModules.HasGlobalPresentation.of_iso
+        ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.finalSliceModuleEquivalence T X).counitIso.app _).symm
+        (Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasGlobalPresentation_associatedSheaf_isTerminalOfIso V₀ hV₀
+          (W := Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X) e M)
 
 /-! ### The morphism to the ringed point of global sections -/
 
 /-- **The morphism `p : (X_{spaces,étale}, 𝒪_X) ⟶ (pt, Γ(X, 𝒪_X))`** to the ringed point of
 global sections, at the final object `affinePoint`. -/
-abbrev affinePointHom :
-    RingedToposSiteHom
-      (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X))
-      (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (RingedSite.globalPoint
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X) (affinePoint T V₀ hV₀ e))) :=
-  (RingedSite.toGlobalPoint (isTerminal_affinePoint T V₀ hV₀ e)).toRingedToposSiteHom
+abbrev _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom :
+    Stacks.AlgebraicGeometry.RingedToposSiteHom
+      (Stacks.AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X))
+      (Stacks.AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (Stacks.AlgebraicGeometry.RingedSite.globalPoint
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e))) :=
+  (Stacks.AlgebraicGeometry.RingedSite.toGlobalPoint (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint T V₀ hV₀ e)).toRingedToposSiteHom
 
 /-- **The pullback along `p` is `M ↦ M^a`** after evaluation at the point. -/
-def affinePointHomPullbackIso :
-    (affinePointHom T V₀ hV₀ e).pullbackTopos ≅
-      RingedSite.globalPointEvaluation _ _ ⋙ affineAssociated T V₀ hV₀ e :=
-  RingedSite.toGlobalPointPullbackIso (isTerminal_affinePoint T V₀ hV₀ e)
-    (affineAssociatedAdjunction T V₀ hV₀ e) (affineAssociatedFullyFaithful T V₀ hV₀ e)
+def _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHomPullbackIso :
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackTopos ≅
+      Stacks.AlgebraicGeometry.RingedSite.globalPointEvaluation _ _ ⋙ Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e :=
+  Stacks.AlgebraicGeometry.RingedSite.toGlobalPointPullbackIso (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint T V₀ hV₀ e)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedAdjunction T V₀ hV₀ e) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedFullyFaithful T V₀ hV₀ e)
 
 /-- **The pullback along `p` is exact.** -/
-instance preservesFiniteLimits_affinePointHom_pullbackTopos :
-    PreservesFiniteLimits (affinePointHom T V₀ hV₀ e).pullbackTopos := by
-  have h₁ := preservesFiniteLimits_affineAssociated T V₀ hV₀ e
-  have h₂ : PreservesFiniteLimits (RingedSite.globalPointEvaluation
-      (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X) (affinePoint T V₀ hV₀ e)) := by
-    rw [← RingedSite.globalPointEvaluationEquivalence_functor (isTerminal_affinePoint T V₀ hV₀ e)
-      (affineAssociatedAdjunction T V₀ hV₀ e) (affineAssociatedFullyFaithful T V₀ hV₀ e)]
+instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_affinePointHom_pullbackTopos :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackTopos := by
+  have h₁ := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_affineAssociated T V₀ hV₀ e
+  have h₂ : PreservesFiniteLimits (Stacks.AlgebraicGeometry.RingedSite.globalPointEvaluation
+      (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e)) := by
+    rw [← Stacks.AlgebraicGeometry.RingedSite.globalPointEvaluationEquivalence_functor (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint T V₀ hV₀ e)
+      (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedAdjunction T V₀ hV₀ e) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedFullyFaithful T V₀ hV₀ e)]
     infer_instance
   have h₃ := @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ h₂ h₁
-  exact preservesFiniteLimits_of_natIso (affinePointHomPullbackIso T V₀ hV₀ e).symm
+  exact preservesFiniteLimits_of_natIso (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHomPullbackIso T V₀ hV₀ e).symm
 
 /-- The pullback along `p` is right exact, being a left adjoint. -/
-theorem preservesFiniteColimits_affinePointHom_pullbackTopos :
-    PreservesFiniteColimits (affinePointHom T V₀ hV₀ e).pullbackTopos :=
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointHom_pullbackTopos :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackTopos :=
   have :=
-    (affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.leftAdjoint_preservesColimits
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.leftAdjoint_preservesColimits
   PreservesColimitsOfSize.preservesFiniteColimits.{0, 0} _
 
 attribute [local instance]
-  AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointHom_pullbackTopos
+  Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointHom_pullbackTopos
 
 /-- **The unit `M ⟶ p_*p^*M` is invertible.** -/
-theorem isIso_affinePointHom_unit :
-    IsIso (affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.unit :=
-  RingedSite.isIso_toGlobalPoint_unit (isTerminal_affinePoint T V₀ hV₀ e)
-    (affineAssociatedAdjunction T V₀ hV₀ e) (affineAssociatedFullyFaithful T V₀ hV₀ e)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_affinePointHom_unit :
+    IsIso (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.unit :=
+  Stacks.AlgebraicGeometry.RingedSite.isIso_toGlobalPoint_unit (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint T V₀ hV₀ e)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedAdjunction T V₀ hV₀ e) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedFullyFaithful T V₀ hV₀ e)
 
 /-- **The counit `p^*p_*𝓕 ⟶ 𝓕` is invertible at every quasi-coherent `𝓕`.** -/
-theorem isIso_affinePointHom_counit_app (N : SheafOfModules.{u + 1} (spacesEtaleRing T X))
-    (hN : N.IsQuasicoherentOnSite) :
-    IsIso ((affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.counit.app N) := by
-  obtain ⟨M, ⟨i⟩⟩ := exists_iso_affineAssociated_of_isQuasicoherentOnSite T V₀ hV₀ e N hN
-  exact RingedSite.isIso_toGlobalPoint_counit_app_of_iso (isTerminal_affinePoint T V₀ hV₀ e)
-    (affineAssociatedAdjunction T V₀ hV₀ e) (affineAssociatedFullyFaithful T V₀ hV₀ e) N M i
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_affinePointHom_counit_app (N : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X))
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    IsIso ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.counit.app N) := by
+  obtain ⟨M, ⟨i⟩⟩ := Stacks.AlgebraicGeometry.BigFppfSpaceSite.exists_iso_affineAssociated_of_isQuasicoherentOnSite T V₀ hV₀ e N hN
+  exact Stacks.AlgebraicGeometry.RingedSite.isIso_toGlobalPoint_counit_app_of_iso (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint T V₀ hV₀ e)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedAdjunction T V₀ hV₀ e) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedFullyFaithful T V₀ hV₀ e) N M i
 
 /-- **The pullback `p^*M` is quasi-coherent.** -/
-theorem isQuasicoherentOnSite_affinePointHom_pullbackTopos_obj
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isQuasicoherentOnSite_affinePointHom_pullbackTopos_obj
     (M : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.globalPoint (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X)
-        (affinePoint T V₀ hV₀ e)).O)) :
-    ((affinePointHom T V₀ hV₀ e).pullbackTopos.obj M).IsQuasicoherentOnSite :=
-  SheafOfModules.IsQuasicoherentOnSite.of_iso ((affinePointHomPullbackIso T V₀ hV₀ e).app M).symm
-    (isQuasicoherentOnSite_affineAssociated_obj T V₀ hV₀ e _)
+      (Stacks.AlgebraicGeometry.RingedSite.globalPoint (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X)
+        (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e)).O)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackTopos.obj M)) :=
+  Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHomPullbackIso T V₀ hV₀ e).app M).symm
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isQuasicoherentOnSite_affineAssociated_obj T V₀ hV₀ e _)
 
 end AlgebraicGeometry.BigFppfSpaceSite
 

@@ -63,15 +63,17 @@ is why it is made here rather than in
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct-image functor `Y ↦ Y.hom_* 𝒪_Y` from the algebraic spaces affine over `X`,
 contravariantly, to the quasi-coherent sheaves of commutative `𝒪_X`-algebras.
@@ -96,3 +98,4 @@ def affineQuasicoherentPushforwardAlgebraFunctorCompι (X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,13 +56,15 @@ in Section 0BH9" of the proof of (4) `⇒` (3) of [Stacks, Tag 0BHY].
 * [Stacks Project, Tag 03K2](https://stacks.math.columbia.edu/tag/03K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -100,14 +102,14 @@ theorem two_le_ringKrullDim_of_not_isRegularLocalRing (R : Type u) [CommRing R]
       ((isDiscreteValuationRing_tfae R).out 5 3).mp hinput
     exact hout.1
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale chart has dimension at most that of the space.** The local dimension of a chart
 at each of its points is the dimension of the space at the image point (Stacks 04N5). -/
 theorem topologicalKrullDim_le_dimension_of_etale {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a) :
     topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) ≤ dimension B S hS X hX := by
   have hsup : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) =
       ⨆ u, topologicalKrullDimAt ((BigFppfOver.toScheme B S hS).obj U) u := by
@@ -123,7 +125,7 @@ theorem topologicalKrullDim_le_dimension_of_etale {X : (BigFppfOver B S hS)ᵒ�
 theorem isRegularLocalRing_stalk_iff_isRegularAt {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (w : points B S hS (yoneda.obj U)) :
     IsRegularLocalRing (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk
         (pointsToScheme B S hS U w)) ↔
@@ -137,18 +139,18 @@ every chart point above it.** -/
 theorem ringKrullDim_stalk_eq_two_of_not_isRegularAt {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hXnormal : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T))
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal T))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXdim : dimension B S hS X hX ≤ 2) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (w : points B S hS (yoneda.obj U))
     (hw : ¬ IsRegularAt B S hS X (pointsMap B S hS (yoneda.obj U) a w)) :
     ringKrullDim (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk
       (pointsToScheme B S hS U w)) = 2 := by
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X _ hX).mp hXnoeth U a ha
-  have : _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) :=
+  have : AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X _ hX).mp hXnormal U a ha
   have : IsIntegrallyClosed (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk
       (pointsToScheme B S hS U w)) := IsNormal.stalk_normal _
@@ -166,8 +168,8 @@ specialization. -/
 theorem isClosed_singleton_of_not_isRegularAt {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
     (hXnormal : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T))
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal T))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXdim : dimension B S hS X hX ≤ 2) (y : points B S hS X)
     (hy : ¬ IsRegularAt B S hS X y) : IsClosed ({y} : Set (points B S hS X)) := by
   refine isClosed_of_closure_subset fun z hz => ?_
@@ -227,13 +229,13 @@ private theorem presheaf_etale_toSpace_of_elementaryEtaleNeighborhood
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X) {x : points B S hS X}
     (E : ElementaryEtaleNeighborhood B S hS X hX x) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) E.toSpace :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) E.toSpace :=
   (isEtale_iff_presheaf_of_yoneda B S hS E.toSpace).mp E.etale_toSpace
 
 /-- An étale local property of `X` holds for the scheme of an elementary étale neighbourhood. -/
 private theorem of_hasEtaleLocalProperty_elementaryEtaleNeighborhood
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    {P : ObjectProperty Scheme.{u}} [P.IsLocal Scheme.etalePrecoverage]
+    {P : ObjectProperty AlgebraicGeometry.Scheme.{u}} [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
     (hP : HasEtaleLocalProperty B S hS X P) {x : points B S hS X}
     (E : ElementaryEtaleNeighborhood B S hS X hX x) : P E.scheme.left.obj :=
   (exists_atlas_iff_forall_etale B S hS X _ hX).mp hP _ _
@@ -246,14 +248,14 @@ integral, normal and locally Noetherian, which carries a single point over `x` a
 theorem exists_elementaryEtaleNeighborhood_avoiding {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXint : IsIntegralSpace B S hS X)
     (hXnormal : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T))
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal T))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (T : Set (points B S hS X)) (hT : T.Finite)
     (hTc : ∀ t ∈ T, IsClosed ({t} : Set (points B S hS X))) (hxT : x ∉ T) :
     ∃ E : ElementaryEtaleNeighborhood B S hS X hX x,
-      IsAffine E.scheme.left.obj ∧ IsIntegral E.scheme.left.obj ∧
-      _root_.AlgebraicGeometry.IsNormal E.scheme.left.obj ∧
-      IsLocallyNoetherian E.scheme.left.obj ∧
+      AlgebraicGeometry.IsAffine E.scheme.left.obj ∧ AlgebraicGeometry.IsIntegral E.scheme.left.obj ∧
+      AlgebraicGeometry.IsNormal E.scheme.left.obj ∧
+      AlgebraicGeometry.IsLocallyNoetherian E.scheme.left.obj ∧
       (∀ y : points B S hS (yoneda.obj E.scheme),
         pointsMap B S hS (yoneda.obj E.scheme) E.toSpace y = x →
           y = presheafPoint B S hS E.scheme E.point E.residueField_contained) ∧
@@ -264,7 +266,7 @@ theorem exists_elementaryEtaleNeighborhood_avoiding {X : (BigFppfOver B S hS)ᵒ
     (hXint.isDecentSpace B S hS X) x
   have hEet := presheaf_etale_toSpace_of_elementaryEtaleNeighborhood B S hS hX E
   let Es := E.scheme.left.obj
-  have : _root_.AlgebraicGeometry.IsNormal Es :=
+  have : AlgebraicGeometry.IsNormal Es :=
     of_hasEtaleLocalProperty_elementaryEtaleNeighborhood B S hS hX hXnormal E
   obtain ⟨W₀, hW₀, hW₀aff, -, hW₀int⟩ :=
     exists_isAffineOpen_isNormal_isIntegral_of_isAffine_etaleChart B S hS hX hXnormal hXint
@@ -294,16 +296,16 @@ theorem exists_elementaryEtaleNeighborhood_avoiding {X : (BigFppfOver B S hS)ᵒ
     rfl
   have : Nonempty W.toScheme := ⟨⟨E.point, hfmem⟩⟩
   refine ⟨E', ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact (hW₀aff.basicOpen f : IsAffineOpen W)
+  · exact (hW₀aff.basicOpen f : AlgebraicGeometry.IsAffineOpen W)
   · have : Nonempty E'.scheme.left.obj := ⟨E'.point⟩
-    have : IsIntegral W₀.toScheme := hW₀int
-    exact isIntegral_of_isOpenImmersion (Es.homOfLE (Es.basicOpen_le f))
+    have : AlgebraicGeometry.IsIntegral W₀.toScheme := hW₀int
+    exact AlgebraicGeometry.isIntegral_of_isOpenImmersion (Es.homOfLE (Es.basicOpen_le f))
   · exact of_hasEtaleLocalProperty_elementaryEtaleNeighborhood B S hS hX hXnormal E'
   · exact of_hasEtaleLocalProperty_elementaryEtaleNeighborhood B S hS hX hXnoeth E'
   · exact eq_presheafPoint_of_openRestrictionNeighborhood B S hS hX x E W hfmem huniq
   · intro y hy
     rw [hpts] at hy
-    exact hfle ((Scheme.Opens.range_ι W).subset (Set.mem_range_self _)) hy
+    exact hfle ((AlgebraicGeometry.Scheme.Opens.range_ι W).subset (Set.mem_range_self _)) hy
 
 /-- **The singular locus of a neighbourhood avoiding the other singular points.** If an
 elementary étale neighbourhood `E` of a singular point `x` has a single point over `x` and no
@@ -342,8 +344,8 @@ dimension two, with normal completed local ring. -/
 theorem exists_closedPointNeighborhoods_singularPoints (X : AlgebraicSpaces B S hS)
     (hXint : IsIntegralSpace B S hS X.obj)
     (hXnormal : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T))
-    (hXnoeth : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal T))
+    (hXnoeth : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXdim : dimension B S hS X.obj X.property ≤ 2)
     (hsing : {y : points B S hS X.obj | ¬ IsRegularAt B S hS X.obj y}.Finite)
     (hcompl : ∀ y, ¬ IsRegularAt B S hS X.obj y →
@@ -356,10 +358,10 @@ theorem exists_closedPointNeighborhoods_singularPoints (X : AlgebraicSpaces B S 
           (hXint.isDecentSpace B S hS X.obj) : Type (u + 1)))) :
     ∃ (n : ℕ) (D : ClosedPointNeighborhoods B S hS n), D.space = X ∧
       Set.range D.point = {y | ¬ IsRegularAt B S hS D.space.obj y} ∧
-      ∀ i, IsAffine (D.neighborhood i).scheme.left.obj ∧
-        IsIntegral (D.neighborhood i).scheme.left.obj ∧
-        _root_.AlgebraicGeometry.IsNormal (D.neighborhood i).scheme.left.obj ∧
-        IsLocallyNoetherian (D.neighborhood i).scheme.left.obj ∧
+      ∀ i, AlgebraicGeometry.IsAffine (D.neighborhood i).scheme.left.obj ∧
+        AlgebraicGeometry.IsIntegral (D.neighborhood i).scheme.left.obj ∧
+        AlgebraicGeometry.IsNormal (D.neighborhood i).scheme.left.obj ∧
+        AlgebraicGeometry.IsLocallyNoetherian (D.neighborhood i).scheme.left.obj ∧
         singularLocus (D.neighborhood i).scheme.left.obj = {(D.neighborhood i).point} ∧
         ringKrullDim ((D.neighborhood i).scheme.left.obj.presheaf.stalk
           (D.neighborhood i).point) = 2 ∧
@@ -418,3 +420,4 @@ theorem exists_closedPointNeighborhoods_singularPoints (X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

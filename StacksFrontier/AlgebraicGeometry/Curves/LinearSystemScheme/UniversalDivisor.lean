@@ -126,7 +126,7 @@ def pieceDivisor (j : Fin (n + 1)) :
 theorem pieceDivisor_compat (i l : Fin (n + 1)) :
     (pieceDivisor k f L w i).comap (pullback.fst (chartMap k f i) (chartMap k f l)) =
       (pieceDivisor k f L w l).comap (pullback.snd (chartMap k f i) (chartMap k f l)) := by
-  set W := pullback (chartMap k f (n := n) i) (chartMap k f l)
+  set W := Limits.pullback (chartMap k f (n := n) i) (chartMap k f l)
   set a : W ⟶ (chartOver k (n := n) i).left :=
     pullback.fst (chartMap k f i) (chartMap k f l) ≫ pullback.snd f (chartOver k i).hom
   set b : W ⟶ (chartOver k (n := n) l).left :=
@@ -167,7 +167,7 @@ theorem pieceDivisor_compat (i l : Fin (n + 1)) :
     exact coordMor_congr_struct k hW'.symm _ _
   have hBl : B l = 1 := by simp [B, chartFun_self]
   have hAl : IsUnit (A l) := by
-    refine Scheme.isUnit_of_basicOpen_eq_top _ ?_
+    refine AlgebraicGeometry.Scheme.isUnit_of_basicOpen_eq_top _ ?_
     rw [← coordMor_preimage_basicOpen hW A hA l, eA, hab, Scheme.Hom.comp_preimage,
       awayι_preimage_basicOpen_self one_pos (X_mem_coordGrading l)]
     rfl
@@ -179,7 +179,7 @@ theorem pieceDivisor_compat (i l : Fin (n + 1)) :
     𝟙 W ≫ a from (Category.id_comp _).symm, coordSection_comp]
   rw [show pullback.snd (chartMap k f i) (chartMap k f l) ≫ pullback.snd f (chartOver k l).hom =
     𝟙 W ≫ b from (Category.id_comp _).symm, coordSection_comp]
-  change zeroScheme W _ (coordSection _ (𝟙 W) L w A) = zeroScheme W _ (coordSection Pl (𝟙 W) L w B)
+  change AlgebraicGeometry.zeroScheme W _ (coordSection _ (𝟙 W) L w A) = AlgebraicGeometry.zeroScheme W _ (coordSection Pl (𝟙 W) L w B)
   rw [hprop, show (fun m => (↑hAl.unit⁻¹ : Γ(W, ⊤)) * A m) = (↑hAl.unit⁻¹ : Γ(W, ⊤)) • A from rfl,
     coordSection_smul, zeroScheme_unit_smul _ _ (by simp)]
   revert hP

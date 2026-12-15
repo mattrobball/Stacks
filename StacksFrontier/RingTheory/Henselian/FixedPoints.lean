@@ -259,7 +259,7 @@ variable {M : Type*} [Monoid M] {T : Type*} [Ring T] [MulSemiringAction M T]
 
 /-- A subring stable under a `MulSemiringAction` carries the restricted action. -/
 @[instance_reducible, sga "3 IV 3.2.2" "special case"]
-def _root_.Subring.mulSemiringActionOfStable (U : Subring T)
+def _root_.Stacks.Subring.mulSemiringActionOfStable (U : Subring T)
     (h : ∀ (σ : M) (x : T), x ∈ U → σ • x ∈ U) : MulSemiringAction M U where
   smul σ x := ⟨σ • (x : T), h σ x x.property⟩
   one_smul x := Subtype.ext (one_smul M (x : T))
@@ -272,14 +272,14 @@ def _root_.Subring.mulSemiringActionOfStable (U : Subring T)
 /-- The restricted action on a stable subring is the ambient one. -/
 theorem coe_smul_of_stable (U : Subring T) (h : ∀ (σ : M) (x : T), x ∈ U → σ • x ∈ U)
     (σ : M) (x : U) :
-    letI := U.mulSemiringActionOfStable h
+    letI := (Stacks.Subring.mulSemiringActionOfStable U h)
     ((σ • x : U) : T) = σ • (x : T) := rfl
 
 /-- The fixed points of the restricted action on a stable subring are the elements of the
 subring fixed in the ambient ring. -/
 theorem mem_fixedPoints_subring_of_stable (U : Subring T)
     (h : ∀ (σ : M) (x : T), x ∈ U → σ • x ∈ U) (x : U) :
-    letI := U.mulSemiringActionOfStable h
+    letI := (Stacks.Subring.mulSemiringActionOfStable U h)
     x ∈ _root_.FixedPoints.subring U M ↔ ∀ σ : M, σ • (x : T) = (x : T) :=
   ⟨fun hx σ => congrArg Subtype.val (hx σ), fun hx σ => Subtype.ext (hx σ)⟩
 

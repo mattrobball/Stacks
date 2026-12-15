@@ -102,7 +102,7 @@ theorem isPullback_isoRight {V W Y Z : 𝒞} (i : V ≅ W) (f : Z ⟶ Y) (q : V 
 /-- **Base change along an isomorphism on the left.** -/
 noncomputable def pullbackIsoOfIsoLeft {V W Y Z : 𝒞} (i : V ≅ W) (q : V ⟶ Y) (f : W ⟶ Y)
     (g : Z ⟶ Y) (hq : i.hom ≫ f = q) [HasPullback q g] [HasPullback f g] :
-    pullback q g ≅ pullback f g :=
+    Limits.pullback q g ≅ Limits.pullback f g :=
   (IsPullback.of_hasPullback q g).isoIsPullback _ _ (isPullback_isoLeft i q f g hq)
 
 theorem pullbackIsoOfIsoLeft_hom_fst_comp_inv {V W Y Z : 𝒞} (i : V ≅ W) (q : V ⟶ Y)
@@ -126,7 +126,7 @@ theorem pullbackIsoOfIsoLeft_hom_snd {V W Y Z : 𝒞} (i : V ≅ W) (q : V ⟶ Y
 /-- **Base change along an isomorphism on the right.** -/
 noncomputable def pullbackIsoOfIsoRight {V W Y Z : 𝒞} (i : V ≅ W) (f : Z ⟶ Y) (q : V ⟶ Y)
     (g : W ⟶ Y) (hq : i.hom ≫ g = q) [HasPullback f q] [HasPullback f g] :
-    pullback f q ≅ pullback f g :=
+    Limits.pullback f q ≅ Limits.pullback f g :=
   (IsPullback.of_hasPullback f q).isoIsPullback _ _ (isPullback_isoRight i f q g hq)
 
 theorem pullbackIsoOfIsoRight_hom_fst {V W Y Z : 𝒞} (i : V ≅ W) (f : Z ⟶ Y) (q : V ⟶ Y)
@@ -156,17 +156,17 @@ namespace Stacks.Groupoids.GroupoidScheme
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 instance (priority := high) hasPullbacks_presheaf_restrictionArrows :
-    HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
+    HasPullbacks ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 instance (priority := high) hasPullback_presheaf_restrictionArrows
-    {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {X Y Z : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_restrictionArrows C hS).has_limit _
 
@@ -175,13 +175,13 @@ instance (priority := high) hasPullback_presheaf_restrictionArrows
 include hR in
 /-- The site contains the fibre product of the restricting morphism with the target. -/
 theorem contains_pullback_target_left {X : Over S} (hX : C.Contains X.left)
-    (p : X ⟶ G.objects) : C.Contains (pullback p G.target).left :=
+    (p : X ⟶ G.objects) : C.Contains (Limits.pullback p G.target).left :=
   C.contains_pullback_left p G.target hX hR
 
 include hR in
 /-- The site contains the fibre product of the source with the restricting morphism. -/
 theorem contains_pullback_source_left {X : Over S} (hX : C.Contains X.left)
-    (p : X ⟶ G.objects) : C.Contains (pullback G.source p).left :=
+    (p : X ⟶ G.objects) : C.Contains (Limits.pullback G.source p).left :=
   C.contains_pullback_left G.source p hR hX
 
 include hR in
@@ -193,8 +193,8 @@ theorem contains_restrictionArrows_left {X : Over S} (hX : C.Contains X.left)
 
 /-! ### The two inner fibre products -/
 
-variable (hP : C.Contains (pullback G.source G.target).left) {X : Over S}
-  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicSpaces C S hS)
+variable (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S}
+  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicGeometry.AlgebraicSpaces C S hS)
   (g : U' ⟶ (G.realization C hS hU hR hP).objects)
   (e : yoneda.obj (schemeSiteObject C hS hX) ≅ U'.obj)
   (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hX hU p))
@@ -202,9 +202,9 @@ variable (hP : C.Contains (pullback G.source G.target).left) {X : Over S}
 include he in
 /-- The comparison of the two readings of the fibre product on the target side. -/
 noncomputable def targetLegIso :
-    pullback (yoneda.map (schemeSiteMap C hS hX hU p))
+    Limits.pullback (yoneda.map (schemeSiteMap C hS hX hU p))
         (yoneda.map (schemeSiteMap C hS hR hU G.target)) ≅
-      pullback g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)) :=
+      Limits.pullback g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)) :=
   Stacks.Groupoids.pullbackIsoOfIsoLeft e (yoneda.map (schemeSiteMap C hS hX hU p)) g.hom
     (yoneda.map (schemeSiteMap C hS hR hU G.target)) he
 
@@ -225,9 +225,9 @@ theorem targetLegIso_hom_snd :
 include he in
 /-- The comparison of the two readings of the fibre product on the source side. -/
 noncomputable def sourceLegIso :
-    pullback (yoneda.map (schemeSiteMap C hS hR hU G.source))
+    Limits.pullback (yoneda.map (schemeSiteMap C hS hR hU G.source))
         (yoneda.map (schemeSiteMap C hS hX hU p)) ≅
-      pullback (yoneda.map (schemeSiteMap C hS hR hU G.source)) g.hom :=
+      Limits.pullback (yoneda.map (schemeSiteMap C hS hR hU G.source)) g.hom :=
   Stacks.Groupoids.pullbackIsoOfIsoRight e (yoneda.map (schemeSiteMap C hS hR hU G.source))
     (yoneda.map (schemeSiteMap C hS hX hU p)) g.hom he
 
@@ -247,20 +247,20 @@ theorem sourceLegIso_hom_snd :
 
 /-! ### The outer fibre product -/
 
-variable (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+variable (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
 
 /-- The comparison on the target side, read from the represented fibre product. -/
 noncomputable def targetLegCompare :
-    pullback g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)) ≅
+    Limits.pullback g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)) ≅
       yoneda.obj (schemeSiteObject C hS hA) :=
   (targetLegIso G C hS hU hR hP hX p U' g e he).symm ≪≫
     yonedaSchemePullbackIso C hS hX hR hU p G.target hA
 
 /-- The comparison on the source side, read from the represented fibre product. -/
 noncomputable def sourceLegCompare :
-    pullback (yoneda.map (schemeSiteMap C hS hR hU G.source)) g.hom ≅
+    Limits.pullback (yoneda.map (schemeSiteMap C hS hR hU G.source)) g.hom ≅
       yoneda.obj (schemeSiteObject C hS hB) :=
   (sourceLegIso G C hS hU hR hP hX p U' g e he).symm ≪≫
     yonedaSchemePullbackIso C hS hR hX hU G.source p hB
@@ -309,7 +309,7 @@ morphism out of an algebraic space identified with a represented one is the spac
 the arrow scheme of the restriction of the groupoid scheme. -/
 noncomputable def restrictionArrowsIsoOfIso :
     yoneda.obj (schemeSiteObject C hS hRA) ≅
-      pullback (pullback.snd g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)))
+      Limits.pullback (pullback.snd g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)))
         (pullback.fst (yoneda.map (schemeSiteMap C hS hR hU G.source)) g.hom) :=
   (isPullback_restrictionArrowsOfIso G C hS hU hR hP hX p U' g e he hA hB hRA).isoIsPullback _ _
     (IsPullback.of_hasPullback _ _)
@@ -317,8 +317,8 @@ noncomputable def restrictionArrowsIsoOfIso :
 /-- The arrow space of the restriction of a realization along such a `g` is that iterated fibre
 product. -/
 theorem restrictionArrows_obj_ofIso :
-    (GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj =
-      pullback (pullback.snd g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)))
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj =
+      Limits.pullback (pullback.snd g.hom (yoneda.map (schemeSiteMap C hS hR hU G.target)))
         (pullback.fst (yoneda.map (schemeSiteMap C hS hR hU G.source)) g.hom) :=
   rfl
 
@@ -348,7 +348,7 @@ include he in
 /-- **De-realization of the projection to the ambient arrows.** -/
 theorem restrictionArrowsIsoOfIso_hom_comp_arrowsToArrows :
     (restrictionArrowsIsoOfIso G C hS hU hR hP hX p U' g e he hA hB hRA).hom ≫
-        (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom =
       yoneda.map (schemeSiteMap C hS hRA hR
         (AlgebraicGeometry.restrictionArrowsToArrows G p)) := by
@@ -368,7 +368,7 @@ include he in
 /-- **De-realization of the source of a restriction**, up to the comparison isomorphism. -/
 theorem restrictionArrowsIsoOfIso_hom_comp_source :
     (restrictionArrowsIsoOfIso G C hS hU hR hP hX p U' g e he hA hB hRA).hom ≫
-        (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP) g).hom =
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP) g).hom =
       yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionSource G p)) ≫
         e.hom := by
   have hleg : (sourceLegCompare G C hS hU hR hP hX p U' g e he hB).inv ≫
@@ -393,7 +393,7 @@ include he in
 /-- **De-realization of the target of a restriction**, up to the comparison isomorphism. -/
 theorem restrictionArrowsIsoOfIso_hom_comp_target :
     (restrictionArrowsIsoOfIso G C hS hU hR hP hX p U' g e he hA hB hRA).hom ≫
-        (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP) g).hom =
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP) g).hom =
       yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionTarget G p)) ≫
         e.hom := by
   have hleg : (targetLegCompare G C hS hU hR hP hX p U' g e he hA).inv ≫

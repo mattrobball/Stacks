@@ -77,17 +77,19 @@ commutes with the small-site inclusion, and is not separately constructed.
 * [Stacks Project, Tag 03FG](https://stacks.math.columbia.edu/tag/03FG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
-variable (B : BigFppfSite.{u}) {τ : CoveringTopology} {S T : Scheme.{u}} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {τ : CoveringTopology} {S T : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {hT : B.Contains T}
 
 /-- **Stacks 070R, entries (16)–(19) of the change-of-topologies list.**  For `τ` finer than the
@@ -134,10 +136,11 @@ The target is the opens model of the small Zariski site of `S`, which is the mod
 public noncomputable def smallEtaleToSmallZariskiRingedSiteHom (B : BigEtaleSite.{u})
     {X Y : B.Scheme} (a : X ⟶ Y) :
     RingedSite.HomGeneral (smallEtaleRingedSite B X.obj X.property)
-      Y.obj.zariskiRingedSite :=
+      (AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj) :=
   (smallEtaleRingedSiteHom B a).comp
     (SmallEtale.toZariskiRingedSiteHom B Y.obj Y.property)
 
 end AlgebraicGeometry
 
 end
+end Stacks

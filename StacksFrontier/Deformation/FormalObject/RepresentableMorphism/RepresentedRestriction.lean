@@ -30,9 +30,10 @@ cofibered set is the category of elements.
 * [Stacks Project, Tag 06SK](https://stacks.math.columbia.edu/tag/06SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w uF vF
 
@@ -190,7 +191,7 @@ public def basedIsoWhiskerRight
 /-- The equivalence `representedRestrictionEquivalence R` as an equivalence of based categories. -/
 public noncomputable def representedRestrictionBasedEquivalence
     (R : CompleteLocalAlgCat.{u, v, w} Λ k) :
-    BasedCategory.Equivalence
+    CategoryTheory.BasedCategory.Equivalence
       (BasedCategory.ofFunctor (Functor.Elements.π (restrictedCoyoneda R)))
       (BasedCategory.ofFunctor
         (Restriction.projection (p := representedProjection R))) where
@@ -203,7 +204,7 @@ public noncomputable def representedRestrictionBasedEquivalence
 `htriangle` is an equivalence of the categories of based functors. -/
 public noncomputable def basedPrecompositionEquivalence
     {S : Type*} [Category S] {A B C : BasedCategory S}
-    (e : BasedCategory.Equivalence A B)
+    (e : CategoryTheory.BasedCategory.Equivalence A B)
     (htriangle : ∀ X : A.obj,
       e.counitIso.inv.toNatTrans.app (e.functor.obj X) ≫
         e.functor.map (e.unitIso.hom.toNatTrans.app X) =
@@ -336,7 +337,7 @@ universe u v w uF vF
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -407,7 +408,7 @@ public theorem representedRestrictionInverse_adicLevel_eq
     exact hpoint.trans hquot
   simpa [P, L, X, representedIdentityElement] using heq
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -423,3 +424,4 @@ public theorem formalObject_transition_transport
 
 end
 end Deformation
+end Stacks

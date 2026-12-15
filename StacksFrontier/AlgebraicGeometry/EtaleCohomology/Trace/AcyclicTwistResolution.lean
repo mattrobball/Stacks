@@ -45,7 +45,8 @@ The statements involve `CategoryTheory.Functor.derivedTwistEndo` and
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁ v₁ w
 
@@ -53,6 +54,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Twist
 
@@ -64,7 +66,7 @@ variable {C D : Type u₁} {E : Type*} [Category.{v₁} C] [Category.{v₁} D] [
 /-- The comparison `F₂(F₁(K)) ⟶ RF₂(RF₁(K))` is invertible on a bounded below complex of
 `F₁`-acyclic objects whose images are `F₂`-acyclic (Leray's acyclicity lemma, twice). -/
 lemma isIso_twistComparison_of_rightAcyclic (K : CochainComplex.Plus C)
-    (h₁ : ∀ n, F₁.rightAcyclic (K.obj.X n)) (h₂ : ∀ n, F₂.rightAcyclic (F₁.obj (K.obj.X n))) :
+    (h₁ : ∀ n, (rightAcyclic F₁ (K.obj.X n))) (h₂ : ∀ n, (rightAcyclic F₂ (F₁.obj (K.obj.X n)))) :
     IsIso (twistComparison F₁ F₂ K) := by
   have := Stacks.EtaleCohomology.isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic F₁ K h₁
   have := Stacks.EtaleCohomology.isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic F₂
@@ -75,7 +77,7 @@ lemma isIso_twistComparison_of_rightAcyclic (K : CochainComplex.Plus C)
 /-- The comparison `RF₂(RF₁(K)) ≅ F₂(F₁(T))` attached to a quasi-isomorphism `K ⟶ T` into a
 bounded below complex of `F₁`-acyclic objects with `F₂`-acyclic images. -/
 def twistAcyclicResolutionIso {K T : CochainComplex.Plus C} (ψ : K ⟶ T) [QuasiIso ψ.hom]
-    (h₁ : ∀ n, F₁.rightAcyclic (T.obj.X n)) (h₂ : ∀ n, F₂.rightAcyclic (F₁.obj (T.obj.X n))) :
+    (h₁ : ∀ n, (rightAcyclic F₁ (T.obj.X n))) (h₂ : ∀ n, (rightAcyclic F₂ (F₁.obj (T.obj.X n)))) :
     DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
         (F₁.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj K))) ≅
       DerivedCategory.Q.obj (F₂.mapCochainComplexPlus.obj (F₁.mapCochainComplexPlus.obj T)).obj :=
@@ -92,8 +94,8 @@ def twistAcyclicResolutionIso {K T : CochainComplex.Plus C} (ψ : K ⟶ T) [Quas
 /-- **The acyclic resolution comparison intertwines the twisted endomorphism with its chain
 model.** -/
 lemma twistAcyclicResolutionIso_hom_comp {K T : CochainComplex.Plus C} (ψ : K ⟶ T)
-    [QuasiIso ψ.hom] (h₁ : ∀ n, F₁.rightAcyclic (T.obj.X n))
-    (h₂ : ∀ n, F₂.rightAcyclic (F₁.obj (T.obj.X n)))
+    [QuasiIso ψ.hom] (h₁ : ∀ n, (rightAcyclic F₁ (T.obj.X n)))
+    (h₂ : ∀ n, (rightAcyclic F₂ (F₁.obj (T.obj.X n))))
     (τ : K ⟶ P.mapCochainComplexPlus.obj K) (g : T ⟶ P.mapCochainComplexPlus.obj T)
     (h : DerivedCategory.Plus.Q.map (τ ≫ P.mapCochainComplexPlus.map ψ) =
       DerivedCategory.Plus.Q.map (ψ ≫ g)) :
@@ -166,11 +168,11 @@ def mapHomotopyEquivIso {J P : CochainComplex (ModuleCat.{w} R) ℤ} (α : J ⟶
   inv := DerivedCategory.Q.map ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).map α)
   hom_inv_id := by
     rw [← DerivedCategory.Q.map_comp, ← Functor.map_comp, ← DerivedCategory.Q.map_id,
-      ← Functor.map_id (Φ.mapHomologicalComplex (ComplexShape.up ℤ))]
+      ← CategoryTheory.Functor.map_id (Φ.mapHomologicalComplex (ComplexShape.up ℤ))]
     exact DerivedCategory.Q_map_eq_of_homotopy _ (Φ.mapHomotopy h₂)
   inv_hom_id := by
     rw [← DerivedCategory.Q.map_comp, ← Functor.map_comp, ← DerivedCategory.Q.map_id,
-      ← Functor.map_id (Φ.mapHomologicalComplex (ComplexShape.up ℤ))]
+      ← CategoryTheory.Functor.map_id (Φ.mapHomologicalComplex (ComplexShape.up ℤ))]
     exact DerivedCategory.Q_map_eq_of_homotopy _ (Φ.mapHomotopy h₁)
 
 include hΦ hinj hJ hperf a in
@@ -201,3 +203,4 @@ theorem perfectDerivedTrace_map_of_injective (t : J ⟶ J)
   · simp [mapHomotopyEquivIso, NatTrans.mapHomologicalComplex_id]
 
 end CategoryTheory.FilteredDerived
+end Stacks

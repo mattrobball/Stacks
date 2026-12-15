@@ -54,20 +54,22 @@ Conditions (1) and (2) of Stacks 05WB are
 * [Stacks Project, Tag 02VO](https://stacks.math.columbia.edu/tag/02VO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace FiniteHilbert
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 -- The base object of a quintuple agrees with its image under the projection by unfolding.
@@ -105,7 +107,7 @@ theorem isIso_g {P Q : Object B S hS 𝒳 𝒴 F d} (φ : P ⟶ Q) [IsIso φ] : 
 factorization it is taken along, read through the identifications of the base objects. -/
 private theorem restriction_hom_f {U V : BigFppfOver B S hS} {f : V ⟶ U}
     {P : Object B S hS 𝒳 𝒴 F d} {hP : P.U = U}
-    (r : Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (r : CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) f P hP) :
     r.hom.f = eqToHom r.hpt ≫ f ≫ eqToHom hP.symm := by
   have := r.isHomLift_hom
@@ -116,7 +118,7 @@ private theorem restriction_hom_f {U V : BigFppfOver B S hS} {f : V ⟶ U}
 as a base change.** -/
 theorem restriction_isPullback {U V : BigFppfOver B S hS} {f : V ⟶ U}
     {P : Object B S hS 𝒳 𝒴 F d} {hP : P.U = U}
-    (r : Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (r : CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) f P hP) :
     IsPullback r.hom.g (r.pt.q ≫ eqToHom r.hpt) (P.q ≫ eqToHom hP) f := by
   have hf := restriction_hom_f r
@@ -128,21 +130,21 @@ theorem restriction_isPullback {U V : BigFppfOver B S hS} {f : V ⟶ U}
 relative finite Hilbert category is `g`, read through the identifications of the base objects. -/
 theorem restriction_compTo_f {U V W : BigFppfOver B S hS} (g : W ⟶ V) (f : V ⟶ U)
     {m : W ⟶ U} (hm : m = g ≫ f) {P : Object B S hS 𝒳 𝒴 F d} {hP : P.U = U}
-    (r : Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (r : CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) f P hP)
-    (s : Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (s : CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) m P hP) :
-    (Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (CategoryTheory.Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
         (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) g f hm r s).f =
       eqToHom s.hpt ≫ g ≫ eqToHom r.hpt.symm := by
-  exact Restriction.compTo_map (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+  exact CategoryTheory.Functor.Restriction.compTo_map (finiteHilbertProjection (B := B) (S := S) (hS := hS)
     (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) g f hm r s
 
 /-- The cover component of a fibre morphism of the relative finite Hilbert category commutes with
 the two covers, read over the common base object. -/
 theorem fibreHom_g_comp_q {U : BigFppfOver B S hS} {P Q : Object B S hS 𝒳 𝒴 F d}
     (hP : P.U = U) (hQ : Q.U = U) (φ : P ⟶ Q)
-    (hφ : FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (hφ : CategoryTheory.Functor.FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) P Q hP hQ φ) :
     φ.g ≫ (Q.q ≫ eqToHom hQ) = P.q ≫ eqToHom hP := by
   rw [← Category.assoc, φ.square.w, Hom.f_eq_of_fibreHom hP hQ φ hφ]
@@ -152,7 +154,7 @@ theorem fibreHom_g_comp_q {U : BigFppfOver B S hS} {P Q : Object B S hS 𝒳 �
 the common base object.** -/
 def fibreIsoSource {U : BigFppfOver B S hS} {P Q : Object B S hS 𝒳 𝒴 F d}
     (hP : P.U = U) (hQ : Q.U = U) (φ : P ⟶ Q)
-    (hφ : FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (hφ : CategoryTheory.Functor.FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) P Q hP hQ φ) (hi : IsIso φ) :
     Over.mk (P.q ≫ eqToHom hP) ≅ Over.mk (Q.q ≫ eqToHom hQ) := by
   have : IsIso φ.g := isIso_g φ
@@ -367,7 +369,7 @@ local instance : (finiteHilbertProjection (B := B) (S := S) (hS := hS)
   (isFiberedInGroupoids_finiteHilbertProjection (B := B) (S := S) (hS := hS)
     (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).isFibered
 
-variable (D : SieveDescentDatum (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+variable (D : CategoryTheory.Functor.SieveDescentDatum (finiteHilbertProjection (B := B) (S := S) (hS := hS)
   (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) R)
 
 /-- The base component of a transition morphism of a descent datum relative to a sieve is the
@@ -402,7 +404,7 @@ theorem sieve_exists_fpqc_cocone {ι : Type*} {V : ι → BigFppfOver B S hS} (f
     (hR : ∀ i, R (f i))
     (hf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (V i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
     ∃ (Z : BigFppfOver B S hS) (q : Z ⟶ U)
       (g : ∀ i, (sourceDiagram D).obj (f i) (hR i) ⟶ Z),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
@@ -425,7 +427,7 @@ theorem sieve_exists_fpqc_cocone {ι : Type*} {V : ι → BigFppfOver B S hS} (f
   let e (i j : ι) := sieveDatumMap D (hR j) (h₂ i j) (r i j) pullback.condition.symm
   let f' (i : ι) := eqToHom (D.obj (f i) (hR i)).property ≫ f i
   have hfpqc : Presieve.ofArrows (fun i => H.obj (P i).U) (fun i => H.map (f' i)) ∈
-      Scheme.fpqcPrecoverage (H.obj U) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (H.obj U) := by
     have he {X Y : ι → BigFppfOver B S hS} (h : ∀ i, X i = Y i) (a : ∀ i, Y i ⟶ U) :
         Presieve.ofArrows (fun i => H.obj (X i)) (fun i => H.map (eqToHom (h i) ≫ a i)) =
           Presieve.ofArrows (fun i => H.obj (Y i)) (fun i => H.map (a i)) := by
@@ -644,36 +646,36 @@ theorem descentDatum_exists_source_cocone
   let a₁ (i j k : I) := (D.wi i j k).hom
   let a₂ (i j k : I) := D.αij i j k ≫ (D.wj i j k).hom
   let a₃ (i j k : I) := D.αik i j k ≫ (D.wk i j k).hom
-  let b₁₂ (i j k : I) := Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+  let b₁₂ (i j k : I) := CategoryTheory.Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
     (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (s₁₂ i j k) (pr₁ i j) (hq₁ i j k)
     (D.xrij i j) (D.wi i j k)
   let b₂₃ (i j k : I) := D.αij i j k ≫
-    Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    CategoryTheory.Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (s₂₃ i j k) (pr₁ j k)
       ((hq₂ i j k).trans (hVijk i j k).w) (D.xrij j k) (D.wj i j k)
-  let b₁₃ (i j k : I) := Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+  let b₁₃ (i j k : I) := CategoryTheory.Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
     (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (D.s₁₃ i j k) (pr₁ i k) (D.hs₁₃₁ i j k).symm
     (D.xrij i k) (D.wi i j k)
-  have h₁₂₁ (i j k : I) : b₁₂ i j k ≫ c i j = a₁ i j k := Restriction.compTo_hom _ _ _ _ _ _
+  have h₁₂₁ (i j k : I) : b₁₂ i j k ≫ c i j = a₁ i j k := CategoryTheory.Functor.Restriction.compTo_hom _ _ _ _ _ _
   have h₁₂₂ (i j k : I) : b₁₂ i j k ≫ e i j = a₂ i j k := by
     have h := D.αij_restr i j k
     change D.αij i j k ≫ _ = b₁₂ i j k ≫ D.φ i j at h
     dsimp only [e, a₂]
-    rw [← Category.assoc, ← h, Category.assoc, Restriction.compTo_hom]
+    rw [← Category.assoc, ← h, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
   have h₂₃₂ (i j k : I) : b₂₃ i j k ≫ c j k = a₂ i j k := by
     dsimp only [b₂₃, c, a₂]
-    rw [Category.assoc, Restriction.compTo_hom]
+    rw [Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
   have h₂₃₃ (i j k : I) : b₂₃ i j k ≫ e j k = a₃ i j k := by
     have h := D.αjk_restr i j k
     dsimp only [b₂₃, e, a₃]
     rw [Category.assoc, ← Category.assoc _ (D.φ j k), ← h, Category.assoc,
-      Restriction.compTo_hom, ← Category.assoc, ← D.cocycle]
-  have h₁₃₁ (i j k : I) : b₁₃ i j k ≫ c i k = a₁ i j k := Restriction.compTo_hom _ _ _ _ _ _
+      CategoryTheory.Functor.Restriction.compTo_hom, ← Category.assoc, ← D.cocycle]
+  have h₁₃₁ (i j k : I) : b₁₃ i j k ≫ c i k = a₁ i j k := CategoryTheory.Functor.Restriction.compTo_hom _ _ _ _ _ _
   have h₁₃₃ (i j k : I) : b₁₃ i j k ≫ e i k = a₃ i j k := by
     have h := D.αik_restr i j k
     change D.αik i j k ≫ _ = b₁₃ i j k ≫ D.φ i k at h
     dsimp only [e, a₃]
-    rw [← Category.assoc, ← h, Category.assoc, Restriction.compTo_hom]
+    rw [← Category.assoc, ← h, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
   have hc (i j : I) : (c i j).f =
       eqToHom (D.xrij i j).hpt ≫ pr₁ i j ≫ eqToHom (D.hx i).symm := by
     exact restriction_hom_f (D.xrij i j)
@@ -875,7 +877,7 @@ theorem descentDatum_isEffective
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).isFibered
   have hex : ∀ (W : BigFppfOver B S hS) (h : W ⟶ U), (Sieve.ofArrows V f).arrows h →
       ∃ (i : I) (a : W ⟶ V i), a ≫ f i = h :=
-    fun _ _ hh => exists_factorization_of_ofArrows hh
+    fun _ _ hh => CategoryTheory.Functor.exists_factorization_of_ofArrows hh
   choose idx arr harr using hex
   let SD := D.toSieve idx arr harr
   obtain ⟨E, hE, hER, hEfpqc⟩ := exists_fpqc_cover_refining B S hS V f hf
@@ -903,28 +905,28 @@ theorem descentDatum_isEffective
       hs.paste_horiz (hζsq (f i) (Sieve.ofArrows_mk V f i))
   refine descentDatum_isEffective_of_scheme_cocone hf D Z q hq ν hνsq fun i j => ?_
   have hA : Fiber.fiberInclusion.map ((D.xrij i j).fiberIso.symm ≪≫
-        pullbackFiberIso (D.kappa idx arr harr i) (pr₁ i j)).hom ≫
+        CategoryTheory.Functor.pullbackFiberIso (D.kappa idx arr harr i) (pr₁ i j)).hom ≫
       IsPreFibered.pullbackMap (SD.obj (f i) (Sieve.ofArrows_mk V f i)).property (pr₁ i j) =
       (D.xrij i j).hom ≫ κ i := by
-    simp [κ, SD, Iso.trans_hom, Iso.symm_hom, pullbackFiberIso_hom, Functor.map_comp,
-      Category.assoc, pullbackFiberHom_fac, Restriction.fiberIso_inv_fac_assoc]
-  have hB : Fiber.fiberInclusion.map (fibreIsoMk (D.φ_fibreHom i j) (D.φ_iso i j) ≪≫
+    simp [κ, SD, Iso.trans_hom, Iso.symm_hom, CategoryTheory.Functor.pullbackFiberIso_hom, Functor.map_comp,
+      Category.assoc, CategoryTheory.Functor.pullbackFiberHom_fac, CategoryTheory.Functor.Restriction.fiberIso_inv_fac_assoc]
+  have hB : Fiber.fiberInclusion.map (CategoryTheory.Functor.fibreIsoMk (D.φ_fibreHom i j) (D.φ_iso i j) ≪≫
         (D.xrji i j).fiberIso.symm ≪≫
-        pullbackFiberIso (D.kappa idx arr harr j) (pr₂ i j)).hom ≫
+        CategoryTheory.Functor.pullbackFiberIso (D.kappa idx arr harr j) (pr₂ i j)).hom ≫
       IsPreFibered.pullbackMap (SD.obj (f j) (Sieve.ofArrows_mk V f j)).property (pr₂ i j) =
       D.φ i j ≫ (D.xrji i j).hom ≫ κ j := by
-    simp [κ, SD, Iso.trans_hom, Iso.symm_hom, pullbackFiberIso_hom, Functor.map_comp,
-      Category.assoc, pullbackFiberHom_fac, Restriction.fiberIso_inv_fac_assoc,
-      fibreIsoMk_hom, fiberInclusion_map_fibreHomMk]
-  have hC : (fibreIsoMk (D.φ_fibreHom i j) (D.φ_iso i j) ≪≫ (D.xrji i j).fiberIso.symm ≪≫
-        pullbackFiberIso (D.kappa idx arr harr j) (pr₂ i j)).hom =
+    simp [κ, SD, Iso.trans_hom, Iso.symm_hom, CategoryTheory.Functor.pullbackFiberIso_hom, Functor.map_comp,
+      Category.assoc, CategoryTheory.Functor.pullbackFiberHom_fac, CategoryTheory.Functor.Restriction.fiberIso_inv_fac_assoc,
+      CategoryTheory.Functor.fibreIsoMk_hom, CategoryTheory.Functor.fiberInclusion_map_fibreHomMk]
+  have hC : (CategoryTheory.Functor.fibreIsoMk (D.φ_fibreHom i j) (D.φ_iso i j) ≪≫ (D.xrji i j).fiberIso.symm ≪≫
+        CategoryTheory.Functor.pullbackFiberIso (D.kappa idx arr harr j) (pr₂ i j)).hom =
       ((D.xrij i j).fiberIso.symm ≪≫
-          pullbackFiberIso (D.kappa idx arr harr i) (pr₁ i j)).hom ≫
+          CategoryTheory.Functor.pullbackFiberIso (D.kappa idx arr harr i) (pr₁ i j)).hom ≫
         (SD.iso (Sieve.ofArrows_mk V f i) (Sieve.ofArrows_mk V f j)
           (pr₁ i j) (pr₂ i j) (hVij i j).w).hom := by
-    simp only [Iso.trans_hom, Iso.symm_hom, pullbackFiberIso_hom, fibreIsoMk_hom, Category.assoc]
+    simp only [Iso.trans_hom, Iso.symm_hom, CategoryTheory.Functor.pullbackFiberIso_hom, CategoryTheory.Functor.fibreIsoMk_hom, Category.assoc]
     rw [← D.glueIso_comp_kappa idx arr harr i j,
-      CategoryTheory.Functor.DescentDatum.glueIso_hom, Restriction.fiberMor]
+      CategoryTheory.Functor.DescentDatum.glueIso_hom, CategoryTheory.Functor.Restriction.fiberMor]
     simp [Category.assoc, Iso.inv_hom_id_assoc]
   have hcompat := sourceSieve_compatible SD ζ hζnat
     (Sieve.ofArrows_mk V f i) (Sieve.ofArrows_mk V f j) (pr₁ i j) (pr₂ i j) (hVij i j).w
@@ -940,7 +942,7 @@ theorem descentDatum_isEffective
   rw [← hA'', ← hB'', hC']
   simp only [Category.assoc]
   exact (congrArg (fun z => G.map (Fiber.fiberInclusion.map
-    ((D.xrij i j).fiberIso.symm ≪≫ pullbackFiberIso (D.kappa idx arr harr i) (pr₁ i j)).hom) ≫ z)
+    ((D.xrij i j).fiberIso.symm ≪≫ CategoryTheory.Functor.pullbackFiberIso (D.kappa idx arr harr i) (pr₁ i j)).hom) ≫ z)
     hcompat).symm
 
 end Effectivity
@@ -949,8 +951,8 @@ end FiniteHilbert
 
 /-! ### Stacks 05WB -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 /-- The relative finite Hilbert category `ℋ_d(𝒳/𝒴)` of a 1-morphism `F : 𝒳 ⟶ 𝒴` of stacks in
@@ -958,8 +960,8 @@ groupoids over the big fppf site of a scheme `S`, endowed with its forgetful fun
 is a stack in groupoids over `(Sch/S)_fppf`. -/
 @[stacks 05WB]
 theorem isStackInGroupoids_finiteHilbertProjection :
-    (finiteHilbertProjection (B := B) (S := S) (hS := hS)
-      (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).IsStackInGroupoids.{w}
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+      (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)))
       (BigFppfOver.topology B S hS) := by
   refine ⟨isFiberedInGroupoids_finiteHilbertProjection, ?_, ?_⟩
   · intro U P Q hP hQ I V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij
@@ -972,3 +974,4 @@ end AlgebraicGeometry.Stack
 end
 
 end
+end Stacks

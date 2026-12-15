@@ -6,6 +6,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -531,3 +532,4 @@ theorem isGlobalDiffOpOfOrder_comp (φ : O₁ ⟶ O₂)
 
 end DiffOp
 
+end Stacks

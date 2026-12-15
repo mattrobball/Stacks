@@ -48,7 +48,7 @@ the maximal ideal: `Hⁱ_J(N) ≅ Hⁱ_{J + I}(N) ≅ Hⁱ_𝔪(N)`, which is Ar
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 

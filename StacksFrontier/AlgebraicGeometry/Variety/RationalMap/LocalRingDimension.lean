@@ -37,12 +37,14 @@ transcendence degrees are compared with them through `Cardinal.toENat`.
 * [Stacks Project, Tag 0C4Z](https://stacks.math.columbia.edu/tag/0C4Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -52,24 +54,24 @@ invariant under that base change. -/
 @[sga "3 VIB 4.2" "more general"]
 lemma topologicalKrullDimAt_baseChange_eq
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     topologicalKrullDimAt
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) y =
+        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}) y =
       topologicalKrullDimAt X
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y) := by
-  let Y := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
-  let g : Y ⟶ X := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y) := by
+  let Y := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})
+  let g : Y ⟶ X := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let x := g.base y
   obtain ⟨U, hU, hxU, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
   let : Algebra k Γ(X, U) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
   have : Algebra.FiniteType k Γ(X, U) := by
-    change (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom).FiniteType
-    exact (f.finiteType_appLE (isAffineOpen_top _) hU _).comp
+    change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom).FiniteType
+    exact (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU _).comp
       (RingHom.FiniteType.of_surjective _
-        (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
   let V : Y.Opens := g ⁻¹ᵁ U
   have hyV : y ∈ V := hxU
   obtain ⟨_, e, _hfst, _hsnd, hprime, _harrow⟩ :=
@@ -91,10 +93,10 @@ lemma topologicalKrullDimAt_baseChange_eq
 
 /-- A scheme locally of finite type over a field is locally Noetherian. -/
 private theorem isLocallyNoetherian_of_locallyOfFiniteType_field
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
-    IsLocallyNoetherian X :=
-  have : IsLocallyNoetherian (Spec (.of k)) := isLocallyNoetherian_Spec.mpr inferInstance
-  LocallyOfFiniteType.isLocallyNoetherian f
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.IsLocallyNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
 
 /-- **Stacks Project, Tag 0C4Z.** After extension of the ground field, the dimension of the local
 fibre ring plus the dimension of the original local ring is the dimension of the new local
@@ -102,10 +104,10 @@ ring. -/
 @[stacks 0C4Z "local-ring dimension equality"]
 theorem fiberLocalRing_dimension_add_localRing_dimension_eq
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
-    let Y := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
-    let g : Y ⟶ X := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
+    let Y := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})
+    let g : Y ⟶ X := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
     let x := g.base y
     ringKrullDim
           ((Y.presheaf.stalk y) ⧸
@@ -114,16 +116,16 @@ theorem fiberLocalRing_dimension_add_localRing_dimension_eq
         ringKrullDim (X.presheaf.stalk x) =
       ringKrullDim (Y.presheaf.stalk y) := by
   dsimp
-  let Y := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
-  let g : Y ⟶ X := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let Y := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})
+  let g : Y ⟶ X := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let R := X.presheaf.stalk (g.base y)
   let S := Y.presheaf.stalk y
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_locallyOfFiniteType_field k X f
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_locallyOfFiniteType_field K Y
-    (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap k K)) :
-      Spec (.of K) ⟶ Spec (.of k)) :=
-    Flat.SpecMap_iff.mpr (RingHom.Flat.of_isField (Field.toIsField k) _)
+  have : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_locallyOfFiniteType_field k X f
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := isLocallyNoetherian_of_locallyOfFiniteType_field K Y
+    (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) :
+      AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.Flat.of_isField (Field.toIsField k) _)
   let : Algebra R S := (g.stalkMap y).hom.toAlgebra
   have : Module.Flat R S := by
     change (g.stalkMap y).hom.Flat
@@ -141,11 +143,11 @@ the original residue field. -/
 @[stacks 0C4Z "transcendence degree equality"]
 theorem fiberLocalRing_dimension_add_trdeg_eq
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
-    let Y := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
-    let g : Y ⟶ X := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-    let h : Y ⟶ Spec (.of K) := pullback.snd f (Spec.map
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
+    let Y := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})
+    let g : Y ⟶ X := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    let h : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K)))
     let x := g.base y
     letI : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
@@ -157,10 +159,10 @@ theorem fiberLocalRing_dimension_add_trdeg_eq
         (Cardinal.toENat (Algebra.trdeg K (Y.residueField y)) : WithBot ℕ∞) =
       (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) := by
   dsimp
-  let Y := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
-  let g : Y ⟶ X := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  let h : Y ⟶ Spec (.of K) :=
-    pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let Y := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})
+  let g : Y ⟶ X := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let h : Y ⟶ AlgebraicGeometry.Spec (.of K) :=
+    pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let x := g.base y
   let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
   let : Algebra K (Y.residueField y) := (fieldToResidue h y).hom.toAlgebra
@@ -175,7 +177,7 @@ theorem fiberLocalRing_dimension_add_trdeg_eq
       ringKrullDim (Y.presheaf.stalk y) at hY
   have hsum := hY.symm.trans (htop.trans hX)
   rw [← fiberLocalRing_dimension_add_localRing_dimension_eq k K X f y] at hsum
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_locallyOfFiniteType_field k X f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_locallyOfFiniteType_field k X f
   apply Stacks.KrullDimension.LocalBaseChange.add_right_cancel_coe
     (c := Ideal.height (IsLocalRing.maximalIdeal (X.presheaf.stalk x)))
     Ideal.height_ne_top_of_isPrime
@@ -186,3 +188,4 @@ theorem fiberLocalRing_dimension_add_trdeg_eq
 end AlgebraicGeometry
 
 end
+end Stacks

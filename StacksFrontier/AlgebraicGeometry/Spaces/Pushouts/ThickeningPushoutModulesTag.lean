@@ -37,18 +37,20 @@ the statement binds.
 * [Stacks Project, Tag 07VX](https://stacks.math.columbia.edu/tag/07VX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.PushoutModules
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y)
     (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
 
@@ -81,7 +83,7 @@ theorem isEquivalence_flatRestrictionFunctor_and_finiteness_iff_restrict :
     letI := hasPushout_of_isThickeningHom_of_isAffineHom B S hS i f hi hf
     ∀ {V' : AlgebraicSpaces B S hS} (g : V' ⟶ pushout i f),
       ((((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-          (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+          (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
             (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
             (commonToAmbient_comp_eq i f g))))
         fun M => flatQuasicoherentTriple_restrict i f g M.obj M.property) :
@@ -90,13 +92,13 @@ theorem isEquivalence_flatRestrictionFunctor_and_finiteness_iff_restrict :
       (∀ (M : (FlatQuasicoherentOver g).FullSubcategory),
         M.obj.IsFiniteType ↔
           (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-            (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+            (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
               (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
               (commonToAmbient_comp_eq i f g))))
             fun M => flatQuasicoherentTriple_restrict i f g M.obj
               M.property).obj M).obj.target.IsFiniteType ∧
           (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-            (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+            (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
               (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
               (commonToAmbient_comp_eq i f g))))
             fun M => flatQuasicoherentTriple_restrict i f g M.obj
@@ -106,13 +108,13 @@ theorem isEquivalence_flatRestrictionFunctor_and_finiteness_iff_restrict :
         (SheafOfModules.IsFinitePresentationOnSite M.obj ↔
           SheafOfModules.IsFinitePresentationOnSite
             (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-              (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+              (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
                 (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
                 (commonToAmbient_comp_eq i f g))))
               fun M => flatQuasicoherentTriple_restrict i f g M.obj M.property).obj M).obj.target ∧
           SheafOfModules.IsFinitePresentationOnSite
             (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-              (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+              (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
                 (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
                 (commonToAmbient_comp_eq i f g))))
               fun M => flatQuasicoherentTriple_restrict i f g M.obj
@@ -124,3 +126,4 @@ theorem isEquivalence_flatRestrictionFunctor_and_finiteness_iff_restrict :
 end AlgebraicGeometry.Space.PushoutModules
 
 end
+end Stacks

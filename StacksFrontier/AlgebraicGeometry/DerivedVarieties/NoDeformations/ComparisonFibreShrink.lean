@@ -53,18 +53,20 @@ picks out lies in `W`. The underlying one-point fact enters as
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section ConstantFamily
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- **The range of the comparison morphism is the fibre of `X ×_S Y ⟶ S` over `s`.**
 
@@ -75,23 +77,23 @@ theorem range_fibreSquareToProductComparison (hs : s ≫ q = 𝟙 _) :
     Set.range (fibreSquareToProductComparison q g s hs).base =
       (constantFamilyProductToBase q g s).base ⁻¹' Set.range s.base := by
   have h := isPullback_fibreSquareToProductComparison q g s hs
-  rw [← Scheme.Pullback.range_fst (constantFamilyProductToBase q g s) s, ← h.isoPullback_hom_fst,
-    Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+  rw [← AlgebraicGeometry.Scheme.Pullback.range_fst (constantFamilyProductToBase q g s) s, ← h.isoPullback_hom_fst,
+    AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
     Set.range_eq_univ.mpr (show Function.Surjective h.isoPullback.hom.base from
       h.isoPullback.hom.homeomorph.surjective), Set.image_univ]
 
 /-- A property stable under base change and composition passes from `g` and the constant family
 `X ⟶ S` to `X ×_S Y ⟶ S`. -/
-private theorem constantFamilyProductToBase_of_property (P : MorphismProperty Scheme.{u})
+private theorem constantFamilyProductToBase_of_property (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
     (hX : P (constantFamilyπ q g s)) (hg : P g) : P (constantFamilyProductToBase q g s) :=
   P.comp_mem _ _ (MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback (constantFamilyπ q g s) g) hX) hg
 
 /-- `X ×_S Y ⟶ S` is proper when `g : Y ⟶ S` is. -/
-theorem isProper_constantFamilyProductToBase [IsProper g] :
-    IsProper (constantFamilyProductToBase q g s) :=
-  constantFamilyProductToBase_of_property q g s @IsProper
+theorem isProper_constantFamilyProductToBase [AlgebraicGeometry.IsProper g] :
+    AlgebraicGeometry.IsProper (constantFamilyProductToBase q g s) :=
+  constantFamilyProductToBase_of_property q g s @AlgebraicGeometry.IsProper
     (by dsimp only [constantFamilyπ, fibreAtRationalPointπ]; infer_instance) inferInstance
 
 /-- **`X ×_S Y ⟶ S` is flat when `g : Y ⟶ S` is smooth.** The fibre `Y_s ⟶ Spec k` is a base
@@ -101,30 +103,30 @@ smooth, keeps it flat.
 
 This is the flatness of the base morphism that [Stacks, Tag 0G0N] needs at a point `z` of the
 fibre, applied to `𝒪_{S,s} ⟶ 𝒪_{X ×_S Y, z}`. -/
-theorem flat_constantFamilyProductToBase [Smooth g] : Flat (constantFamilyProductToBase q g s) :=
-  constantFamilyProductToBase_of_property q g s @Flat
+theorem flat_constantFamilyProductToBase [AlgebraicGeometry.Smooth g] : AlgebraicGeometry.Flat (constantFamilyProductToBase q g s) :=
+  constantFamilyProductToBase_of_property q g s @AlgebraicGeometry.Flat
     (by dsimp only [constantFamilyπ, fibreAtRationalPointπ]; infer_instance) inferInstance
 
 /-- **`X ×_S Y` is locally Noetherian** when `S` is of finite type over a field and `g` is
 proper: `X ×_S Y ⟶ S` is then proper, hence locally of finite type, over a locally Noetherian
 base. -/
-theorem isLocallyNoetherian_fibreProduct [LocallyOfFiniteType q] [IsProper g] :
-    IsLocallyNoetherian (Limits.pullback (constantFamilyπ q g s) g) := by
-  have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : IsProper (constantFamilyProductToBase q g s) := isProper_constantFamilyProductToBase q g s
-  exact LocallyOfFiniteType.isLocallyNoetherian (constantFamilyProductToBase q g s)
+theorem isLocallyNoetherian_fibreProduct [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.IsProper g] :
+    AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback (constantFamilyπ q g s) g) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian S := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+  have : AlgebraicGeometry.IsProper (constantFamilyProductToBase q g s) := isProper_constantFamilyProductToBase q g s
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (constantFamilyProductToBase q g s)
 
 /-- **`X ×_S Y` is Noetherian** when `S` is of finite type over a field and `g` is proper: it is
 locally Noetherian and quasi-compact, the latter because `X ×_S Y ⟶ S` is proper and `S` is
 quasi-compact over `Spec k`. -/
-theorem isNoetherian_fibreProduct [LocallyOfFiniteType q] [QuasiCompact q] [IsProper g] :
-    IsNoetherian (Limits.pullback (constantFamilyπ q g s) g) := by
-  have : IsLocallyNoetherian (Limits.pullback (constantFamilyπ q g s) g) :=
+theorem isNoetherian_fibreProduct [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.IsProper g] :
+    AlgebraicGeometry.IsNoetherian (Limits.pullback (constantFamilyπ q g s) g) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback (constantFamilyπ q g s) g) :=
     isLocallyNoetherian_fibreProduct q g s
-  have : CompactSpace S := QuasiCompact.compactSpace_of_compactSpace q
-  have : IsProper (constantFamilyProductToBase q g s) := isProper_constantFamilyProductToBase q g s
-  have : QuasiCompact (constantFamilyProductToBase q g s) := inferInstance
-  have := QuasiCompact.compactSpace_of_compactSpace (constantFamilyProductToBase q g s)
+  have : CompactSpace S := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
+  have : AlgebraicGeometry.IsProper (constantFamilyProductToBase q g s) := isProper_constantFamilyProductToBase q g s
+  have : AlgebraicGeometry.QuasiCompact (constantFamilyProductToBase q g s) := inferInstance
+  have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (constantFamilyProductToBase q g s)
   exact ⟨⟩
 
 /-- **The properness shrink of [Stacks, Tag 0G0R].** Let `g : Y ⟶ S` be proper, let
@@ -136,12 +138,12 @@ comparison morphism. Then some open neighbourhood `W` of `s` in `S` has its enti
 This is the source's "since `X ×_S Y → S` is proper, after replacing `S` by an open neighbourhood
 of `s` we may assume `U = X ×_S Y`". -/
 theorem exists_opens_preimage_subset_of_range_fibreSquareToProductComparison_subset
-    [IsProper g] (hs : s ≫ q = 𝟙 _)
+    [AlgebraicGeometry.IsProper g] (hs : s ≫ q = 𝟙 _)
     (O : (Limits.pullback (constantFamilyπ q g s) g).Opens)
     (hO : Set.range (fibreSquareToProductComparison q g s hs).base ⊆ (O : Set _)) :
     ∃ W : S.Opens, Set.range s.base ⊆ (W : Set S) ∧
       (constantFamilyProductToBase q g s).base ⁻¹' (W : Set S) ⊆ (O : Set _) := by
-  have : IsProper (constantFamilyProductToBase q g s) := isProper_constantFamilyProductToBase q g s
+  have : AlgebraicGeometry.IsProper (constantFamilyProductToBase q g s) := isProper_constantFamilyProductToBase q g s
   have hfib : (constantFamilyProductToBase q g s).base ⁻¹' {s.base (IsLocalRing.closedPoint k)} ⊆
       (O : Set _) := by
     refine fun z hz => hO ?_
@@ -159,3 +161,4 @@ end ConstantFamily
 end AlgebraicGeometry
 
 end
+end Stacks

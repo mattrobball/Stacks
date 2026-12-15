@@ -29,15 +29,17 @@ followed by a morphism of finite presentation `X' ⟶ Y`.
 * [Stacks Project, Tag 0871](https://stacks.math.columbia.edu/tag/0871)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is locally of finite type,
 with `X` and `Y` quasi-compact and quasi-separated. Then there are a morphism of finite
@@ -88,3 +90,4 @@ theorem exists_isClosedImmersion_isFinitePresentation_of_isLocallyOfFiniteType
 end AlgebraicGeometry.Space
 
 end
+end Stacks

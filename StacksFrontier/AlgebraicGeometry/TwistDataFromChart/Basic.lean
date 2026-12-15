@@ -74,7 +74,7 @@ public theorem heq_of_eqRec_eq {k l : ℤ} (e : k = l) {V : (relativeProj A).sch
 public theorem piece_resLE_eqRec {k l : ℤ} (e : k = l)
     {V W : (relativeProj A).scheme.Opens} (h : W ≤ V)
     (x : (algebra.piece k).val.obj (op V)) :
-    (algebra.piece l).val.resLE h (e ▸ x) = e ▸ ((algebra.piece k).val.resLE h x) := by
+    (PresheafOfModules.resLE (algebra.piece l).val h (e ▸ x)) = e ▸ ((PresheafOfModules.resLE (algebra.piece k).val h x)) := by
   subst e
   rfl
 
@@ -86,17 +86,17 @@ variable {R : Type u} {σ : Type u} [CommRing R] [SetLike σ R] [AddSubgroupClas
 /-- Transport of a section of an absolute twist along an equality of degrees does not change its
 values. -/
 public theorem eqRec_val {k l : ℤ} (e : k = l) {V : (AlgebraicGeometry.Proj 𝒜).Opens}
-    (s : (twistingSheaf 𝒜 k).val.obj (op V)) :
-    (e ▸ s : (twistingSheaf 𝒜 l).val.obj (op V)).val = s.val := by
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val.obj (op V)) :
+    (e ▸ s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 l).val.obj (op V)).val = s.val := by
   subst e
   rfl
 
 /-- The canonical product of two local sections of the absolute twists is commutative, as an
 equation of sections in degree `j + i` after transport along `add_comm i j`. -/
 public theorem absoluteTwistProduct_eqRec (i j : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj (op V)) (b : (twistingSheaf 𝒜 j).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V)) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op V)) :
     (add_comm i j ▸ absoluteTwistProduct 𝒜 i j V a b :
-        (twistingSheaf 𝒜 (j + i)).val.obj (op V)) =
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (j + i)).val.obj (op V)) =
       absoluteTwistProduct 𝒜 j i V b a := by
   refine Subtype.ext (funext fun x => ?_)
   refine Eq.trans (congrFun (eqRec_val 𝒜 (add_comm i j) (absoluteTwistProduct 𝒜 i j V a b)) x) ?_
@@ -105,7 +105,7 @@ public theorem absoluteTwistProduct_eqRec (i j : ℤ) (V : (AlgebraicGeometry.Pr
 /-- The unit section of the degree-zero twist on the whole space is the homogeneous section
 attached to `1`. -/
 public theorem absoluteTwistUnit_top :
-    absoluteTwistUnit 𝒜 ⊤ = degreeSection 𝒜 0 ⟨1, SetLike.one_mem_graded 𝒜⟩ := by
+    absoluteTwistUnit 𝒜 ⊤ = ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨1, SetLike.one_mem_graded 𝒜⟩ := by
   refine Subtype.ext (funext fun x => ?_)
   refine (ThetaMultiplicative.absoluteTwistUnit_apply 𝒜 ⊤ x).trans ?_
   exact ((degreeSection_apply 𝒜 0 ⟨1, SetLike.one_mem_graded 𝒜⟩ x).trans
@@ -114,8 +114,8 @@ public theorem absoluteTwistUnit_top :
 /-- The canonical product of the homogeneous sections attached to `a` and `b` over the whole space
 is the homogeneous section attached to `a * b`, transported along `Int.natCast_add n m`. -/
 public theorem absoluteTwistProduct_degreeSection (n m : ℕ) (a : 𝒜 n) (b : 𝒜 m) :
-    absoluteTwistProduct 𝒜 (n : ℤ) (m : ℤ) ⊤ (degreeSection 𝒜 n a) (degreeSection 𝒜 m b) =
-      Int.natCast_add n m ▸ degreeSection 𝒜 (n + m)
+    absoluteTwistProduct 𝒜 (n : ℤ) (m : ℤ) ⊤ (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a) (ProjectiveSpectrum.Proj.degreeSection 𝒜 m b) =
+      Int.natCast_add n m ▸ ProjectiveSpectrum.Proj.degreeSection 𝒜 (n + m)
         ⟨(a : R) * (b : R), SetLike.mul_mem_graded a.property b.property⟩ := by
   set c : 𝒜 (n + m) := ⟨(a : R) * (b : R), SetLike.mul_mem_graded a.property b.property⟩
   refine Subtype.ext (funext fun x => ?_)
@@ -125,7 +125,7 @@ public theorem absoluteTwistProduct_degreeSection (n m : ℕ) (a : 𝒜 n) (b : 
   refine Eq.trans (LocalizedModule.mk_mul_mk.trans
     (congrArg (LocalizedModule.mk ((a : R) * (b : R))) (one_mul _))) ?_
   exact (degreeSection_apply 𝒜 (n + m) c x).symm.trans
-    (congrFun (eqRec_val 𝒜 (Int.natCast_add n m) (degreeSection 𝒜 (n + m) c)) x).symm
+    (congrFun (eqRec_val 𝒜 (Int.natCast_add n m) (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n + m) c)) x).symm
 
 end Absolute
 
@@ -136,7 +136,7 @@ image of the preimage of `V` in the chart, followed by the chart identification 
 public def chartPull (D : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ)
     (V : (relativeProj A).scheme.Opens) (x : (algebra.piece n).val.obj (op V)) :
     letI := D.chart_isOpenImmersion U hU
-    (twistingSheaf (A.grading U) n).val.obj (op ((relativeProj A).chart U hU ⁻¹ᵁ V)) :=
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op ((relativeProj A).chart U hU ⁻¹ᵁ V)) :=
   letI := D.chart_isOpenImmersion U hU
   (D.chartIso U hU n).hom.val.app (op ((relativeProj A).chart U hU ⁻¹ᵁ V))
     ((algebra.piece n).val.map
@@ -219,7 +219,7 @@ public theorem mul_comm_of_le {D : ChartData A algebra} (hD : IsGradedChartIso D
   refine chartPull_injective D U hU (j + i) W hW ?_
   refine Eq.trans (chartPull_eqRec D U hU (add_comm i j) W _) ?_
   refine Eq.trans (congrArg (fun z => (add_comm i j ▸ z :
-      (twistingSheaf (A.grading U) (j + i)).val.obj
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (j + i)).val.obj
         (op ((relativeProj A).chart U hU ⁻¹ᵁ W))))
     (chartPull_mul hD U hU i j W x y)) ?_
   refine Eq.trans (absoluteTwistProduct_eqRec (A.grading U) i j _ _ _) ?_
@@ -272,7 +272,7 @@ public def mk (B : SchemeGradedAlgebra (relativeProj A).scheme) (D : ChartData A
     (psi_chart : ∀ (U : S.Opens) (hU : IsAffineOpen U) (n : ℕ) (a : A.sectionPieces U n),
       letI := D.chart_isOpenImmersion U hU
       D.mapSection U hU (n : ℤ) ⊤
-        (degreeSection (A.grading U) n
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩) =
         (D.chart_range U hU).symm ▸ ((psi n).val.app (op U) a)) :
     TwistData A where

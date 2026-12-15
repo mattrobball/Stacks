@@ -34,13 +34,15 @@ affine base `T`.
 * [Stacks Project, Tag 0DSQ](https://stacks.math.columbia.edu/tag/0DSQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -91,7 +93,7 @@ theorem isQuasiCompact_isomFunctorProjection_of_affine (F G : CurveFamily B hZ)
     (halg : IsAlgebraicSpace B integerBase hZ
       (isomFunctor F G (G.toBase.hom ≫ yoneda.map (eqToHom hb))).toFunctor)
     (hT : ∀ (F' G' : CurveFamily B hZ) (hb' : G'.base = F'.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
         Space.IsQuasiCompactSpace B integerBase hZ
           (isomFunctor F' G' (G'.toBase.hom ≫ yoneda.map (eqToHom hb'))).toFunctor) :
     Space.IsQuasiCompact B integerBase hZ
@@ -114,7 +116,7 @@ theorem isQuasiCompact_isomFunctorProjection_of_affine (F G : CurveFamily B hZ)
     hpb.of_iso (Iso.refl _) (Iso.refl _) (yoneda.mapIso (eqToIso h)) (Iso.refl _)
       (by simp) (by simp) (by simp)
       (by rw [hφ, Functor.map_comp, Iso.refl_hom]; erw [Category.comp_id])
-  have haff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) := by
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) := by
     rw [h]
     exact hZaff
   exact Space.isQuasiCompactSpace_of_iso B integerBase hZ hpb'.isoPullback (hT F' G' hb' haff)
@@ -160,12 +162,12 @@ theorem isQuasiCompactSpace_isomFunctor_of_isLimitPreserving
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B integerBase hZ
       (curvesFiberedCategory B hZ))
     (hN : ∀ (F' G' : CurveFamily B hZ) (hb' : G'.base = F'.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
         Space.IsQuasiCompact B integerBase hZ
           (isomFunctorProjection F' G' (G'.toBase.hom ≫ yoneda.map (eqToHom hb'))))
     (F G : CurveFamily B hZ) (hb : G.base = F.base)
-    (haff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F.base)) :
+    (haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F.base)) :
     Space.IsQuasiCompactSpace B integerBase hZ
       (isomFunctor F G (G.toBase.hom ≫ yoneda.map (eqToHom hb))).toFunctor := by
   classical
@@ -202,10 +204,10 @@ theorem isQuasiCompactSpace_isomFunctor_of_isLimitPreserving
     rw [hχ, hχ']
     exact eqToHom_comp_eqToHom_aux h₀' h₀ hb _ hyk hxk hbk
   obtain ⟨g, hpb⟩ := exists_isPullback_isomFunctorProjection_eqToHom χ χ' hbk hb hφψ
-  have hkaff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj xk.base) := by
+  have hkaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj xk.base) := by
     rw [hxk]
     exact (D.obj k).property
-  have hknoeth : IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj xk.base) := by
+  have hknoeth : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj xk.base) := by
     rw [hxk]
     exact isNoetherian_affineSiteStageDiagram_obj B hZ F.base k
   have hqc := hN xk yk hbk hkaff hknoeth (yoneda.obj F.base)
@@ -219,3 +221,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

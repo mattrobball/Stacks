@@ -27,7 +27,8 @@ coefficients are torsion. They vanish when the coefficient module is a rational 
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated
 open _root_.DerivedCategory
 
 universe u v
@@ -174,19 +175,19 @@ private noncomputable def invariantsUnitAppSingle {C D : Type*} [Category C] [Ca
 private noncomputable def invariantsRightDerivedZeroIso {C D : Type*} [Category C]
     [Category D] [Abelian C] [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D]
     [EnoughInjectives C] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] :
-    F ≅ F.rightDerivedPlus 0 := by
+    F ≅ (CategoryTheory.Functor.rightDerivedPlus F 0) := by
   have hunit : IsIso (invariantsUnitAppSingle F) := by
     have : ∀ X, IsIso ((invariantsUnitAppSingle F).app X) :=
-      (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+      (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
         F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith).2.2.2 inferInstance
     exact NatIso.isIso_of_isIso_app _
   exact
-    (Functor.isoWhiskerRight (Functor.mapSingleFunctorCompQhIso F)
+    (Functor.isoWhiskerRight (CategoryTheory.Functor.mapSingleFunctorCompQhIso F)
       (DerivedCategory.Plus.homologyFunctor D 0) ≪≫
       Functor.isoWhiskerLeft F (DerivedCategory.singleFunctorCompHomologyFunctorIso D 0) ≪≫
       Functor.rightUnitor F).symm ≪≫
     asIso (invariantsUnitAppSingle F) ≪≫
-    (Functor.isoWhiskerRight (Functor.singleFunctorPlusIsoCompQh 0)
+    (Functor.isoWhiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0)
       (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor D 0)).symm
 
 @[instance_reducible]
@@ -212,7 +213,7 @@ private lemma derivedRightDerivedTriangulated {C D : Type*} [Category C] [Catego
     [Abelian C] [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D]
     (F : C ⥤ D) [F.Additive] [EnoughInjectives C] :
     F.rightDerivedFunctorPlus.IsTriangulated :=
-  Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
+  CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
     F.rightDerivedFunctorPlusUnith
 
 attribute [local instance] derivedRightDerivedTriangulated
@@ -303,8 +304,8 @@ private lemma exists_preimage_derivedDelta_of_injective
     {S : ShortComplex C} (hS : S.ShortExact) [Injective S.X₂] (n : ℤ) (hn : n + 1 ≠ 0)
     (c : ↑(derivedDeltaShortComplex F hS n).X₂) :
     ∃ y, (derivedDeltaShortComplex F hS n).f.hom y = c := by
-  have hJ : IsZero ((F.rightDerivedPlus (n + 1)).obj S.X₂) :=
-    Functor.isZero_rightDerivedPlus_obj_injective F (n + 1) hn S.X₂
+  have hJ : IsZero (((CategoryTheory.Functor.rightDerivedPlus F (n + 1))).obj S.X₂) :=
+    CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F (n + 1) hn S.X₂
   exact exists_preimage_of_exact_addCommGrpCat (derivedDeltaShortComplex_exact F hS n) c
     (ConcreteCategory.congr_hom (hJ.eq_of_tgt (derivedDeltaShortComplex F hS n).g 0) c)
 
@@ -312,7 +313,7 @@ private lemma exists_annihilator_degree_one
     {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (hG : Stacks.Chapter05.Tag_0BR1.IsProfiniteTop G)
     (M : ContinuousGModule.{u, max u v} G)
-    (c : ↑(((continuousGModuleInvariants G).rightDerivedPlus (1 : ℤ)).obj M)) :
+    (c : ↑(((CategoryTheory.Functor.rightDerivedPlus (continuousGModuleInvariants G) (1 : ℤ))).obj M)) :
     ∃ n : ℕ, 0 < n ∧ (n : ℤ) • c = 0 := by
   let P₁ := ContAction.IsDiscrete (V := ModuleCat.{max u v} ℤ) (G := G)
   let P₂ := Action.IsContinuous (V := ModuleCat.{max u v} ℤ) (G := G)
@@ -373,13 +374,13 @@ private lemma exists_annihilator_degree_one
     rw [hgz, hx']
     rfl
   have hcomp : F.map S.g ≫ (e.app S.X₃).hom ≫ T.f = 0 := by
-    have hδR : (F.rightDerivedPlus (0 : ℤ)).map S.g ≫ T.f = 0 :=
+    have hδR : ((CategoryTheory.Functor.rightDerivedPlus F (0 : ℤ))).map S.g ≫ T.f = 0 :=
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat 0).comp_homologySequenceδ
         (derivedSingleTriangle F hS) (derivedSingleTriangle_distinguished F hS) (0 : ℤ) (1 : ℤ) rfl
     have hnat : F.map S.g ≫ (e.app S.X₃).hom =
-        (e.app S.X₂).hom ≫ (F.rightDerivedPlus (0 : ℤ)).map S.g := e.hom.naturality S.g
+        (e.app S.X₂).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus F (0 : ℤ))).map S.g := e.hom.naturality S.g
     calc F.map S.g ≫ (e.app S.X₃).hom ≫ T.f
-      _ = (e.app S.X₂).hom ≫ (F.rightDerivedPlus (0 : ℤ)).map S.g ≫ T.f :=
+      _ = (e.app S.X₂).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus F (0 : ℤ))).map S.g ≫ T.f :=
         (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ T.f) hnat).trans (Category.assoc _ _ _))
       _ = 0 := by rw [hδR, comp_zero]
   have hm : T.f.hom ((e.app S.X₃).hom.hom ((F.map S.g).hom z0)) = 0 :=
@@ -394,8 +395,8 @@ private lemma isTorsion_rightDerivedPlus_succ
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     [EnoughInjectives C] (F : C ⥤ AddCommGrpCat.{v}) [F.Additive]
     (i : ℤ) (hi : i + 1 ≠ 0)
-    (h : ∀ M, Module.IsTorsion ℤ ((F.rightDerivedPlus i).obj M))
-    (M : C) : Module.IsTorsion ℤ ((F.rightDerivedPlus (i + 1)).obj M) := by
+    (h : ∀ M, Module.IsTorsion ℤ (((CategoryTheory.Functor.rightDerivedPlus F i)).obj M))
+    (M : C) : Module.IsTorsion ℤ (((CategoryTheory.Functor.rightDerivedPlus F (i + 1))).obj M) := by
   obtain ⟨J, f, _, hS⟩ := exists_shortExact_injective_presentation M
   let S := ShortComplex.mk f (cokernel.π f) (cokernel.condition f)
   let T := derivedDeltaShortComplex F hS i
@@ -432,7 +433,7 @@ private lemma isTorsion_rightDerivedPlus_nat
     (hG : Stacks.Chapter05.Tag_0BR1.IsProfiniteTop G) (i : ℕ) (hi : 0 < i)
     (M : ContinuousGModule.{u, max u v} G) :
     Module.IsTorsion ℤ
-      (((continuousGModuleInvariants G).rightDerivedPlus (i : ℤ)).obj M) := by
+      (((CategoryTheory.Functor.rightDerivedPlus (continuousGModuleInvariants G) (i : ℤ))).obj M) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hi)
   clear hi
   induction k generalizing M with
@@ -461,7 +462,7 @@ public theorem isZero_continuousGroupCohomology_of_module_rat
     IsZero (continuousGroupCohomology G i M) := by
   let F := continuousGroupCohomologyFunctor G i
   have : F.Additive := by
-    dsimp [F, continuousGroupCohomologyFunctor, Functor.rightDerivedPlus,
+    dsimp [F, continuousGroupCohomologyFunctor, CategoryTheory.Functor.rightDerivedPlus,
       DerivedCategory.Plus.homologyFunctor]
     infer_instance
   apply (IsZero.iff_id_eq_zero _).mpr
@@ -477,3 +478,4 @@ public theorem isZero_continuousGroupCohomology_of_module_rat
   change (n : ℤ) • x = (n : ℤ) • 0
   rwa [smul_zero]
 
+end Stacks

@@ -31,7 +31,8 @@ finite level is an object of the little crystalline category `Cris(C/A)`
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -532,3 +533,4 @@ public noncomputable def levelCrystallineThickening
 end FiniteLevelEnvelope
 
 end Crystalline
+end Stacks

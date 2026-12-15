@@ -76,7 +76,7 @@ functor's termwise extension to derived categories is already a right derived fu
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedSectionsLeray
 

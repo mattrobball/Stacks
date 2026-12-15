@@ -52,22 +52,24 @@ the families of sections over the `X_i`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible SheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible _root_.SheafOfModules
 
 universe t t' u
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {X : Scheme.{u}} {R : Sheaf (ProEt.topology X) RingCat.{t}}
+variable {X : AlgebraicGeometry.Scheme.{u}} {R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) RingCat.{t}}
 
 /-- The morphism from an object of `X_proét` to its final object `X`. -/
-def toMkId (V : X.ProEt) : V ⟶ ProEt.mk (𝟙 X) :=
+def toMkId (V : X.ProEt) : V ⟶ AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X) :=
   MorphismProperty.Over.homMk V.hom (Category.comp_id _) trivial
 
 /-- Morphisms to the final object `X` of `X_proét` are unique. -/
-theorem hom_ext_mkId {V : X.ProEt} (f g : V ⟶ ProEt.mk (𝟙 X)) : f = g := by
+theorem hom_ext_mkId {V : X.ProEt} (f g : V ⟶ AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) : f = g := by
   apply (MorphismProperty.Comma.forgetFullyFaithful
-    (Functor.id Scheme.{u}) (Functor.fromPUnit X) _).map_injective
+    (Functor.id AlgebraicGeometry.Scheme.{u}) (Functor.fromPUnit X) _).map_injective
   refine CommaMorphism.ext ?_ (Subsingleton.elim _ _)
   exact ((Category.comp_id f.left).symm.trans f.w).trans
     ((Category.comp_id g.left).symm.trans g.w).symm
@@ -76,7 +78,7 @@ theorem hom_ext_mkId {V : X.ProEt} (f g : V ⟶ ProEt.mk (𝟙 X)) : f = g := by
 final object `X`. -/
 noncomputable def sectionsOfMkId {A : (X.ProEt)ᵒᵖ ⥤ RingCat.{t}}
     (M : _root_.PresheafOfModules.{t'} A)
-    (x : M.obj (op (ProEt.mk (𝟙 X)))) : M.sections :=
+    (x : M.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) : M.sections :=
   PresheafOfModules.sectionsMk (fun V => M.map (toMkId V.unop).op x)
     (fun V V' f => by
       rw [← PresheafOfModules.map_comp_apply]
@@ -85,7 +87,7 @@ noncomputable def sectionsOfMkId {A : (X.ProEt)ᵒᵖ ⥤ RingCat.{t}}
 /-- The value of `sectionsOfMkId M x` over an object is the restriction of `x` to it. -/
 theorem sectionsOfMkId_eval {A : (X.ProEt)ᵒᵖ ⥤ RingCat.{t}}
     (M : _root_.PresheafOfModules.{t'} A)
-    (x : M.obj (op (ProEt.mk (𝟙 X)))) {V : X.ProEt} (g : V ⟶ ProEt.mk (𝟙 X)) :
+    (x : M.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) {V : X.ProEt} (g : V ⟶ AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) :
     (sectionsOfMkId M x).eval (op V) = M.map g.op x :=
   M.congr_map_apply (congrArg Quiver.Hom.op (hom_ext_mkId _ _)) x
 
@@ -97,44 +99,44 @@ sets is a sheaf, and which is of finite type in the sense of sections
 such that every section over any object is, on a covering sieve, an `A`-linear combination of
 their restrictions. The ring `A` need not be a sheaf: for the constant presheaf of rings this
 is the statement for sheaves of modules over a fixed ring. -/
-theorem exists_sections_forall_exists_mem_span_of_isFiniteTypeSections [IsAffine X]
+theorem exists_sections_forall_exists_mem_span_of_isFiniteTypeSections [AlgebraicGeometry.IsAffine X]
     (hX : IsWeaklyContractibleObj X) {A : (X.ProEt)ᵒᵖ ⥤ RingCat.{t}}
     (M : _root_.PresheafOfModules.{t'} A)
-    (hM : Presheaf.IsSheaf (ProEt.topology X)
+    (hM : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (M.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{t'}))
-    [Stacks.SheafOfModules.IsFiniteTypeSections (ProEt.topology X) M] :
+    [Stacks.SheafOfModules.IsFiniteTypeSections (AlgebraicGeometry.Scheme.ProEt.topology X) M] :
     ∃ (n : ℕ) (s : Fin n → M.sections), ∀ (V : X.ProEt) (m : M.obj (op V)),
-      ∃ S ∈ ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
+      ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
         M.restrictₛₗ g.op m ∈ Submodule.span (A.obj (op W))
           (Set.range fun i => (s i).eval (op W)) := by
   classical
   obtain ⟨I, U, hU, hgen⟩ :=
-    Stacks.SheafOfModules.IsFiniteTypeSections.exists_generators (J := ProEt.topology X) (M := M)
+    Stacks.SheafOfModules.IsFiniteTypeSections.exists_generators (J := AlgebraicGeometry.Scheme.ProEt.topology X) (M := M)
   choose k σ hσ using hgen
-  have : IsAffine (ProEt.mk (𝟙 X)).left := inferInstanceAs (IsAffine X)
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)).left := inferInstanceAs (AlgebraicGeometry.IsAffine X)
   obtain ⟨n, V, f, hdec, hf, hR⟩ := exists_clopenDecomposition_of_isWContractible
-    (ProEt.mk (𝟙 X)) (isWContractible_of_isWeaklyContractible X hX) _ (hU _)
-  have hR' : ∀ i, ∃ j, Nonempty (clopenDecompositionObj (ProEt.mk (𝟙 X)) f hf i ⟶ U j) := hR
+    (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) (isWContractible_of_isWeaklyContractible X hX) _ (hU _)
+  have hR' : ∀ i, ∃ j, Nonempty (clopenDecompositionObj (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hf i ⟶ U j) := hR
   choose j a using hR'
   let ι := Σ i : Fin n, Fin (k (j i))
-  let t : (p : ι) → M.obj (op (clopenDecompositionObj (ProEt.mk (𝟙 X)) f hf p.1)) :=
+  let t : (p : ι) → M.obj (op (clopenDecompositionObj (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hf p.1)) :=
     fun p => M.map (a p.1).some.op (σ (j p.1) p.2)
-  let G : Sheaf (ProEt.topology X) (Type t') :=
+  let G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (Type t') :=
     ⟨M.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{t'}, hM⟩
-  have hext : ∀ p : ι, ∃ x : M.obj (op (ProEt.mk (𝟙 X))),
-      M.map (clopenDecompositionHom (ProEt.mk (𝟙 X)) f hf p.1).op x = t p := by
+  have hext : ∀ p : ι, ∃ x : M.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))),
+      M.map (clopenDecompositionHom (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hf p.1).op x = t p := by
     intro p
-    let y : (i : Fin n) → M.obj (op (clopenDecompositionObj (ProEt.mk (𝟙 X)) f hf i)) :=
+    let y : (i : Fin n) → M.obj (op (clopenDecompositionObj (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hf i)) :=
       Function.update (fun _ => 0) p.1 (t p)
-    obtain ⟨x, hx⟩ := (bijective_restrict_clopenDecomposition G (ProEt.mk (𝟙 X)) f hdec hf).2 y
+    obtain ⟨x, hx⟩ := (bijective_restrict_clopenDecomposition G (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hdec hf).2 y
     exact ⟨x, (congrFun hx p.1).trans (Function.update_self _ _ _)⟩
   choose x hx using hext
   let e := Fintype.equivFin ι
   refine ⟨Fintype.card ι, fun q => sectionsOfMkId M (x (e.symm q)), fun V₀ m => ?_⟩
   have key : ∀ (Y : X.ProEt) (g : Y ⟶ V₀),
-      ((Sieve.ofArrows _ (clopenDecompositionHom (ProEt.mk (𝟙 X)) f hf)).pullback
+      ((Sieve.ofArrows _ (clopenDecompositionHom (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hf)).pullback
         (toMkId V₀)).arrows g →
-      ∃ S ∈ ProEt.topology X Y, ∀ ⦃W : X.ProEt⦄ (h : W ⟶ Y), S h →
+      ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X Y, ∀ ⦃W : X.ProEt⦄ (h : W ⟶ Y), S h →
         M.restrictₛₗ (h ≫ g).op m ∈ Submodule.span (A.obj (op W))
           (Set.range fun q => (sectionsOfMkId M (x (e.symm q))).eval (op W)) := by
     intro Y g hg
@@ -151,15 +153,15 @@ theorem exists_sections_forall_exists_mem_span_of_isFiniteTypeSections [IsAffine
       (Submodule.subset_span ⟨e ⟨i, l⟩, ?_⟩)
     change (sectionsOfMkId M (x (e.symm (e ⟨i, l⟩)))).eval (op W) = _
     rw [Equiv.symm_apply_apply, sectionsOfMkId_eval M _ (h ≫ b ≫
-      clopenDecompositionHom (ProEt.mk (𝟙 X)) f hf i)]
+      clopenDecompositionHom (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hf i)]
     have e2 := PresheafOfModules.map_comp_apply M
-      (clopenDecompositionHom (ProEt.mk (𝟙 X)) f hf i).op (h ≫ b).op (x ⟨i, l⟩)
+      (clopenDecompositionHom (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) f hf i).op (h ≫ b).op (x ⟨i, l⟩)
     have e3 := PresheafOfModules.map_comp_apply M (a i).some.op (h ≫ b).op (σ (j i) l)
     rw [← op_comp, Category.assoc] at e2 e3
     exact e2.trans ((congrArg (M.map (h ≫ b).op) (hx ⟨i, l⟩)).trans e3.symm)
   choose S hS hSm using key
-  exact ⟨_, (ProEt.topology X).bind_covering
-    ((ProEt.topology X).pullback_stable _
+  exact ⟨_, (AlgebraicGeometry.Scheme.ProEt.topology X).bind_covering
+    ((AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable _
       (sieve_ofArrows_clopenDecomposition_mem_topology _ f hdec hf)) hS,
     fun W g ⟨Y, h, g', hg', hh, hcomp⟩ => hcomp ▸ hSm Y g' hg' h hh⟩
 
@@ -170,16 +172,16 @@ many global sections of `M` such that every section over any object is, on a cov
 `R`-linear combination of their restrictions. This is
 `AlgebraicGeometry.Scheme.ProEt.exists_sections_forall_exists_mem_span_of_isFiniteTypeSections`
 for the underlying presheaf of modules. -/
-theorem exists_sections_forall_exists_mem_span_of_isFiniteType [IsAffine X]
+theorem exists_sections_forall_exists_mem_span_of_isFiniteType [AlgebraicGeometry.IsAffine X]
     (hX : IsWeaklyContractibleObj X)
-    [∀ V : X.ProEt, HasSheafify ((ProEt.topology X).over V) AddCommGrpCat.{t}]
-    [∀ V : X.ProEt, ((ProEt.topology X).over V).WEqualsLocallyBijective AddCommGrpCat.{t}]
+    [∀ V : X.ProEt, HasSheafify ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) AddCommGrpCat.{t}]
+    [∀ V : X.ProEt, ((AlgebraicGeometry.Scheme.ProEt.topology X).over V).WEqualsLocallyBijective AddCommGrpCat.{t}]
     (M : SheafOfModules.{t} R) [M.IsFiniteType] :
     ∃ (n : ℕ) (s : Fin n → M.sections), ∀ (V : X.ProEt) (m : M.val.obj (op V)),
-      ∃ S ∈ ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
+      ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
         M.val.restrictₛₗ g.op m ∈ Submodule.span (R.obj.obj (op W))
           (Set.range fun i => (s i).eval (op W)) :=
-  have := Stacks.SheafOfModules.isFiniteTypeSections_of_isFiniteType (J := ProEt.topology X) M
+  have := Stacks.SheafOfModules.isFiniteTypeSections_of_isFiniteType (J := AlgebraicGeometry.Scheme.ProEt.topology X) M
   exists_sections_forall_exists_mem_span_of_isFiniteTypeSections hX M.val
     ((SheafOfModules.toSheaf R ⋙
       sheafCompose _ (CategoryTheory.forget AddCommGrpCat.{t})).obj M).property
@@ -195,11 +197,11 @@ private theorem range_eval_ulift {M : SheafOfModules.{t} R} {n : ℕ} (s : Fin n
 private theorem span_range_eval_ulift_of_forall_exists_mem_span
     {M : SheafOfModules.{t} R} {n : ℕ} (s : Fin n → M.sections)
     (hs : ∀ (V : X.ProEt) (m : M.val.obj (op V)),
-      ∃ S ∈ ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
+      ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
         M.val.restrictₛₗ g.op m ∈ Submodule.span (R.obj.obj (op W))
           (Set.range fun i => (s i).eval (op W))) :
     ∀ (V : X.ProEt) (m : M.val.obj (op V)),
-      ∃ S ∈ ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
+      ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
         M.val.restrictₛₗ g.op m ∈ Submodule.span (R.obj.obj (op W))
           (Set.range fun i : ULift.{t} (Fin n) => (s i.down).eval (op W)) := by
   intro V m
@@ -214,19 +216,19 @@ is weakly contractible and `M` a sheaf of modules of finite type on `X_proét`. 
 many global sections of `M` which generate it locally, and whose values generate the module of
 sections of `M` over every affine object of `X_proét` with w-contractible ring of global
 sections. -/
-theorem exists_sections_span_eq_top_of_isFiniteType [IsAffine X]
+theorem exists_sections_span_eq_top_of_isFiniteType [AlgebraicGeometry.IsAffine X]
     (hX : IsWeaklyContractibleObj X)
-    [HasWeakSheafify (ProEt.topology X) AddCommGrpCat.{t}]
-    [(ProEt.topology X).WEqualsLocallyBijective AddCommGrpCat.{t}]
-    [(ProEt.topology X).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{t})]
-    [∀ V : X.ProEt, HasSheafify ((ProEt.topology X).over V) AddCommGrpCat.{t}]
-    [∀ V : X.ProEt, ((ProEt.topology X).over V).WEqualsLocallyBijective AddCommGrpCat.{t}]
+    [HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{t}]
+    [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective AddCommGrpCat.{t}]
+    [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{t})]
+    [∀ V : X.ProEt, HasSheafify ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) AddCommGrpCat.{t}]
+    [∀ V : X.ProEt, ((AlgebraicGeometry.Scheme.ProEt.topology X).over V).WEqualsLocallyBijective AddCommGrpCat.{t}]
     (M : SheafOfModules.{t} R) [M.IsFiniteType] :
     ∃ (n : ℕ) (s : Fin n → M.sections), (∀ (V : X.ProEt) (m : M.val.obj (op V)),
-      ∃ S ∈ ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
+      ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (g : W ⟶ V), S g →
         M.val.restrictₛₗ g.op m ∈ Submodule.span (R.obj.obj (op W))
           (Set.range fun i => (s i).eval (op W))) ∧
-      ∀ (W : X.ProEt) [IsAffine W.left], IsWContractible.{u, u} Γ(W.left, ⊤) →
+      ∀ (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left], IsWContractible.{u, u} Γ(W.left, ⊤) →
         Submodule.span (R.obj.obj (op W)) (Set.range fun i => (s i).eval (op W)) = ⊤ := by
   obtain ⟨n, s, hs⟩ := exists_sections_forall_exists_mem_span_of_isFiniteType hX M
   refine ⟨n, s, hs, fun W _ hW => ?_⟩
@@ -240,21 +242,21 @@ weakly contractible and `π : F ⟶ G` an epimorphism of sheaves of modules on `
 of finite type. There is a morphism `α : R^{⊕ n} ⟶ F` from a finite free sheaf of modules whose
 composite with `π` is an epimorphism: the finitely many global generators of `G` lift to global
 sections of `F`, global sections being exact on `X_proét`. -/
-theorem exists_epi_comp_of_isFiniteType [IsAffine X] (hX : IsWeaklyContractibleObj X)
-    [HasSheafify (ProEt.topology X) AddCommGrpCat.{t}]
-    [(ProEt.topology X).WEqualsLocallyBijective AddCommGrpCat.{t}]
-    [(ProEt.topology X).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{t})]
-    [∀ V : X.ProEt, HasSheafify ((ProEt.topology X).over V) AddCommGrpCat.{t}]
-    [∀ V : X.ProEt, ((ProEt.topology X).over V).WEqualsLocallyBijective AddCommGrpCat.{t}]
+theorem exists_epi_comp_of_isFiniteType [AlgebraicGeometry.IsAffine X] (hX : IsWeaklyContractibleObj X)
+    [HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{t}]
+    [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective AddCommGrpCat.{t}]
+    [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{t})]
+    [∀ V : X.ProEt, HasSheafify ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) AddCommGrpCat.{t}]
+    [∀ V : X.ProEt, ((AlgebraicGeometry.Scheme.ProEt.topology X).over V).WEqualsLocallyBijective AddCommGrpCat.{t}]
     {F G : SheafOfModules.{t} R} (π : F ⟶ G) [Epi π] [G.IsFiniteType] :
     ∃ (n : ℕ) (α : SheafOfModules.free (R := R) (ULift.{t} (Fin n)) ⟶ F), Epi (α ≫ π) := by
   obtain ⟨n, s, hs⟩ := exists_sections_forall_exists_mem_span_of_isFiniteType hX G
   have hπ : Sheaf.IsLocallySurjective ((SheafOfModules.toSheaf R).map π) :=
     ⟨fun {V} m => by
       obtain ⟨S, hS, h⟩ := Stacks.SheafOfModules.EpiMono.exists_covering_of_epi π m
-      exact (ProEt.topology X).superset_covering (fun W g hg => h g hg) hS⟩
-  have hlift : ∀ i, ∃ y : F.val.obj (op (ProEt.mk (𝟙 X))),
-      π.val.app (op (ProEt.mk (𝟙 X))) y = (s i).eval (op (ProEt.mk (𝟙 X))) := fun i =>
+      exact (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering (fun W g hg => h g hg) hS⟩
+  have hlift : ∀ i, ∃ y : F.val.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))),
+      π.val.app (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))) y = (s i).eval (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))) := fun i =>
     surjective_app_mk_id_of_isWeaklyContractibleObj hX ((SheafOfModules.toSheaf R).map π) hπ _
   choose y hy using hlift
   have hsec : ∀ i, SheafOfModules.sectionsMap π (sectionsOfMkId F.val (y i)) = s i := fun i => by
@@ -277,3 +279,4 @@ theorem exists_epi_comp_of_isFiniteType [IsAffine X] (hX : IsWeaklyContractibleO
   exact span_range_eval_ulift_of_forall_exists_mem_span s hs V m
 
 end AlgebraicGeometry.Scheme.ProEt
+end Stacks

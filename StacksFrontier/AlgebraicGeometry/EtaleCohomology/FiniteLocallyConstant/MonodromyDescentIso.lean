@@ -20,20 +20,22 @@ trivializing the sheaf.
 * `AlgebraicGeometry.exists_iso_monodromyDescentSheaf`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
 
 universe u r v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.GroupCohomology
 
 attribute [local instance] Stacks.DiscreteModuleTopology.hasForget₂ModuleCatTopCat
   Stacks.DiscreteModuleTopology.actionDiscreteTopology
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
   (x : GeometricPoint X) {Λ : Type r} [Ring Λ]
 
 /-- **A finite type locally constant sheaf is the descent sheaf of its monodromy module along a
@@ -87,7 +89,7 @@ theorem exists_iso_monodromyDescentSheaf
 
 namespace EtaleGaloisCovering
 
-variable {X : Scheme.{u}} {H H' : Type*} [Group H] [Group H'] (G : EtaleGaloisCovering X H)
+variable {X : AlgebraicGeometry.Scheme.{u}} {H H' : Type*} [Group H] [Group H'] (G : EtaleGaloisCovering X H)
   (e : H' ≃* H)
 
 /-- **A Galois covering with group `H` is a Galois covering with any group isomorphic to `H`.** -/
@@ -150,7 +152,7 @@ theorem exists_etaleGaloisCovering_iso_descentSheaf
     ∃ (H : Type) (_ : Group H) (_ : Fintype H) (G : EtaleGaloisCovering X H)
       (N : Type (max (u + 1) r)) (_ : AddCommGroup N) (_ : Module Λ N)
       (ρ : H →* Module.End Λ N),
-      Module.Finite Λ N ∧ IsFinite G.cover.hom ∧ ConnectedSpace G.cover.left ∧
+      Module.Finite Λ N ∧ AlgebraicGeometry.IsFinite G.cover.hom ∧ ConnectedSpace G.cover.left ∧
         Nonempty (F ≅ G.descentSheaf Λ N ρ) := by
   obtain ⟨A, N, hN, hfin, ⟨eF⟩⟩ := exists_iso_monodromyDescentSheaf hX x F hF
   let G₀ := A.etaleGaloisCovering hX
@@ -160,10 +162,11 @@ theorem exists_etaleGaloisCovering_iso_descentSheaf
   refine ⟨Shrink.{0} (Aut A.obj), inferInstance, inferInstance, G₀.comapMulEquiv e, N.V,
     inferInstance, inferInstance, (autRepresentation A (actionLinearRepr N) hN).comp e.toMonoidHom,
     hfin, ?_, A.connectedSpace, ⟨eF ≪≫ (G₀.descentSheafComapMulEquivIso e Λ N.V _).symm⟩⟩
-  exact inferInstanceAs (IsFinite A.obj.hom)
+  exact inferInstanceAs (AlgebraicGeometry.IsFinite A.obj.hom)
 
 end Small
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -103,22 +103,22 @@ Over each object it is the `j`-th coordinate form of the natural basis
 `Stacks.SheafOfModules.freeCoordBasis` of the sections, and it is compatible with restriction
 because that basis is. -/
 def coordExteriorFunctional (j : ι) :
-    ExteriorFunctional.{v, u, w, w}
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι).val where
-  dual V := (freeCoordBasis (toRingCat J Osharp).property V).coord j
+    PresheafOfModules.ExteriorFunctional.{v, u, w, w}
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val where
+  dual V := (freeCoordBasis (CategoryTheory.Sheaf.toRingCat J Osharp).property V).coord j
   naturality {V W} f m :=
     (Module.Basis.repr_map_of_map_basis
-      (freeCoordBasis (toRingCat J Osharp).property V)
-      (freeCoordBasis (toRingCat J Osharp).property W)
-      ((_root_.SheafOfModules.free (R := toRingCat J Osharp) ι).val.restrictₛₗ f)
-      (fun i => freeCoordBasis_map (toRingCat J Osharp).property f i) m j).symm
+      (freeCoordBasis (CategoryTheory.Sheaf.toRingCat J Osharp).property V)
+      (freeCoordBasis (CategoryTheory.Sheaf.toRingCat J Osharp).property W)
+      ((_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val.restrictₛₗ f)
+      (fun i => freeCoordBasis_map (CategoryTheory.Sheaf.toRingCat J Osharp).property f i) m j).symm
 
 /-- **The `j`-th coordinate functional reads off the `j`-th coordinate of a local section**, the
 coordinates being those of `Stacks.SheafOfModules.freeCoordBasis`. -/
 theorem coordExteriorFunctional_dual_apply (j : ι) (V : Cᵒᵖ)
-    (m : ((_root_.SheafOfModules.free (R := toRingCat J Osharp) ι).val.obj V : Type w)) :
+    (m : ((_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val.obj V : Type w)) :
     (coordExteriorFunctional (Osharp := Osharp) j).dual V m =
-      (freeCoordBasis (toRingCat J Osharp).property V).repr m j :=
+      (freeCoordBasis (CategoryTheory.Sheaf.toRingCat J Osharp).property V).repr m j :=
   rfl
 
 section Contraction
@@ -129,11 +129,11 @@ of degree `q`, for degrees with `q + 1 = p`. It is the Koszul differential of St
 the `j`-th coordinate functional, so it satisfies every law proved there, in particular the graded
 Leibniz rule `SheafOfModules.koszulD_mul`. -/
 def coordKoszulD (j : ι) {p q : ℤ} (h : q + 1 = p) :
-    (_root_.SheafOfModules.sheafifiedExteriorAlgebra J
-        (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι)).piece p ⟶
-      (_root_.SheafOfModules.sheafifiedExteriorAlgebra J
-        (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι)).piece q :=
-  _root_.SheafOfModules.koszulD J _ (coordExteriorFunctional j) h
+    (sheafifiedExteriorAlgebra J
+        (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)).piece p ⟶
+      (sheafifiedExteriorAlgebra J
+        (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)).piece q :=
+  koszulD J _ (coordExteriorFunctional j) h
 
 /-- **Contraction by two coordinate functionals anticommutes:** `δⱼ δₖ = - δₖ δⱼ`. For `k = j`
 the two sides are equal to each other and the identity is vacuous; the vanishing of `δⱼ δⱼ` is
@@ -142,35 +142,35 @@ theorem coordKoszulD_comp_coordKoszulD_comm (j k : ι) {p q r : ℤ} (h : q + 1 
     (h' : r + 1 = q) :
     coordKoszulD (Osharp := Osharp) k h ≫ coordKoszulD j h' =
       -(coordKoszulD (Osharp := Osharp) j h ≫ coordKoszulD k h') :=
-  _root_.SheafOfModules.koszulD_comp_koszulD_comm J _ (coordExteriorFunctional j)
+  koszulD_comp_koszulD_comm J _ (coordExteriorFunctional j)
     (coordExteriorFunctional k) h h'
 
 /-- **The square of a single coordinate contraction is zero.** This is
 `SheafOfModules.koszulD_comp_koszulD`, not a consequence of the anticommutation identity. -/
 theorem coordKoszulD_comp_coordKoszulD_self (j : ι) {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     coordKoszulD (Osharp := Osharp) j h ≫ coordKoszulD j h' = 0 :=
-  _root_.SheafOfModules.koszulD_comp_koszulD J _ (coordExteriorFunctional j) h h'
+  koszulD_comp_koszulD J _ (coordExteriorFunctional j) h h'
 
 /-- **The coordinate contraction `δⱼ` anticommutes with the Koszul differential of an arbitrary
 functional `φ`**, applied first. Taking `φ` to be the functional whose Koszul complex is the
 resolution under study, this is one half of the identity `δⱼ d + d δⱼ = 0`. -/
 theorem coordKoszulD_comp_koszulD_comm (j : ι)
-    (φ : ExteriorFunctional.{v, u, w, w}
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
-    _root_.SheafOfModules.koszulD J _ φ h ≫ coordKoszulD j h' =
-      -(coordKoszulD (Osharp := Osharp) j h ≫ _root_.SheafOfModules.koszulD J _ φ h') :=
-  _root_.SheafOfModules.koszulD_comp_koszulD_comm J _ (coordExteriorFunctional j) φ h h'
+    koszulD J _ φ h ≫ coordKoszulD j h' =
+      -(coordKoszulD (Osharp := Osharp) j h ≫ koszulD J _ φ h') :=
+  koszulD_comp_koszulD_comm J _ (coordExteriorFunctional j) φ h h'
 
 /-- **The coordinate contraction `δⱼ` anticommutes with the Koszul differential of an arbitrary
 functional `φ`**, applied second. This is the other half of `δⱼ d + d δⱼ = 0`. -/
 theorem koszulD_comp_coordKoszulD_comm (j : ι)
-    (φ : ExteriorFunctional.{v, u, w, w}
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
-    coordKoszulD (Osharp := Osharp) j h ≫ _root_.SheafOfModules.koszulD J _ φ h' =
-      -(_root_.SheafOfModules.koszulD J _ φ h ≫ coordKoszulD j h') :=
-  _root_.SheafOfModules.koszulD_comp_koszulD_comm J _ φ (coordExteriorFunctional j) h h'
+    coordKoszulD (Osharp := Osharp) j h ≫ koszulD J _ φ h' =
+      -(koszulD J _ φ h ≫ coordKoszulD j h') :=
+  koszulD_comp_koszulD_comm J _ φ (coordExteriorFunctional j) h h'
 
 end Contraction
 

@@ -37,17 +37,19 @@ Stacks 03D7 and the extension-of-scalars half of Stacks 03LW.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### From the module unit to the set unit -/
@@ -70,7 +72,7 @@ theorem smallToposMorphismTypeU_adj_unit_comp_inverseImageIso_app
 of scalars of the identification of Stacks 03LW is the comparison of Stacks 03LQ. -/
 private theorem extendScalarsUnit_comp_etaleRestriction (G : Modules.{u, u} B S hS Y.obj
     Y.property) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map
@@ -81,7 +83,7 @@ private theorem extendScalarsUnit_comp_etaleRestriction (G : Modules.{u, u} B S 
         (smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage).map
           ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G)) =
       ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app (moduleSetSheaf B S hS Y G)) :=
-  Sheaf.hom_ext_sections fun U x ↦
+  CategoryTheory.Sheaf.hom_ext_sections fun U x ↦
     ((moduleSheafFunctor_map_hom_app
             (((extendScalarsFSharpAdjunction B S hS f).unit.app
               ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
@@ -113,7 +115,7 @@ private theorem pullbackAdjPushforwardModules_unit_app_eq (G : Modules.{u, u} B 
 topoi, on underlying sheaves of sets. -/
 private theorem moduleSheafFunctor_map_inverseImageAdj_unit (G : Modules.{u, u} B S hS Y.obj
     Y.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
       ((inverseImageAdjDirectImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y)).unit.app G) =
@@ -125,14 +127,14 @@ private theorem moduleSheafFunctor_map_inverseImageAdj_unit (G : Modules.{u, u} 
 direct image of sheaves of sets. -/
 private theorem moduleSheafFunctor_map_directImage_extendScalarsUnit
     (G : Modules.{u, u} B S hS Y.obj Y.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
       ((directImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y)).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
             ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y)).obj G))) =
-      (smallToposMorphismTypeU B S hS f).pushforward.map ((Sheaf.moduleSheafFunctor
+      (smallToposMorphismTypeU B S hS f).pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
@@ -150,11 +152,11 @@ private theorem moduleSheafFunctor_map_directImage_extendScalarsUnit
 étale topoi followed by the direct image of the extension-of-scalars unit. -/
 private theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit
     (G : Modules.{u, u} B S hS Y.obj Y.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map ((pullbackAdjPushforwardModules
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map ((pullbackAdjPushforwardModules
       (smallEtaleRingedToposModulesHom B S hS f)).unit.app G) =
       ((smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS Y G)) ≫
         (smallToposMorphismTypeU B S hS f).pushforward.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
@@ -171,29 +173,29 @@ private theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit
 étale topoi followed by the direct image of the extension-of-scalars unit. -/
 private theorem moduleSheafFunctor_map_modulePullbackAdjunction_unit
     (G : Modules.{u, u} B S hS Y.obj Y.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
       ((modulePullbackAdjunction B S hS f).unit.app G) =
       ((smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS Y G)) ≫
         (smallToposMorphismTypeU B S hS f).pushforward.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
             ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y)).obj G))) :=
-  (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+  (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
     (unit_modulePullbackAdjunction_app B S hS f G)).trans
-    (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map_comp
+    (((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map_comp
       ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS f)).unit.app G)
       ((modulePushforwardIso B S hS f).hom.app ((modulePullback B S hS f).obj G))).trans
-      ((congrArg (fun m ↦ m ≫ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+      ((congrArg (fun m ↦ m ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardIso B S hS f).hom.app ((modulePullback B S hS f).obj G)))
             (moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit B S hS f G)).trans
         ((congrArg (fun m ↦ (((smallToposMorphismTypeU B S hS f).adj.unit.app
           (moduleSetSheaf B S hS Y G)) ≫
         (smallToposMorphismTypeU B S hS f).pushforward.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
@@ -205,7 +207,7 @@ private theorem moduleSheafFunctor_map_modulePullbackAdjunction_unit
           (Category.comp_id (((smallToposMorphismTypeU B S hS f).adj.unit.app
             (moduleSetSheaf B S hS Y G)) ≫
         (smallToposMorphismTypeU B S hS f).pushforward.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
@@ -217,13 +219,13 @@ private theorem moduleSheafFunctor_map_modulePullbackAdjunction_unit
 sheaves of sets, is the comparison of Stacks 03LQ. -/
 private theorem moduleSheafFunctor_map_extendScalarsUnit_comp (G : Modules.{u, u} B S hS Y.obj
     Y.property) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
             ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS Y)).obj G)) ≫ (Sheaf.moduleSheafFunctor
+          (structureRingSheaf B S hS Y)).obj G)) ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
             (structureRingSheaf B S hS X)).map
             ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G) =
             ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
@@ -238,19 +240,19 @@ codomain left in the module-side spelling. -/
 private theorem moduleSheafFunctor_map_extendScalarsUnit_comp_setDomain
     (G : Modules.{u, u} B S hS Y.obj Y.property) :
     (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
       ((etaleModulePullback.{u, u} B S hS f hf).obj G) from
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
             ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS Y)).obj G)) ≫ (Sheaf.moduleSheafFunctor
+          (structureRingSheaf B S hS Y)).obj G)) ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
             (structureRingSheaf B S hS X)).map
             ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G)) =
             (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
             ((etaleModulePullback.{u, u} B S hS f hf).obj G)
             from ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
             (moduleSetSheaf B S hS Y G))) :=
@@ -261,35 +263,35 @@ extension-of-scalars unit followed by the direct image of Stacks 03LW. -/
 private theorem pushforward_map_inverseImageIso_eq (G : Modules.{u, u} B S hS Y.obj Y.property) :
     (smallToposMorphismTypeU B S hS f).pushforward.map
       (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
       ((etaleModulePullback.{u, u} B S hS f hf).obj G)
       from ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
       (moduleSetSheaf B S hS Y G))) =
       (smallToposMorphismTypeU B S hS f).pushforward.map
         (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
-        ((modulePullback B S hS f).obj G) from (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+        ((modulePullback B S hS f).obj G) from (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
             ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y)).obj G))) ≫
-            (smallToposMorphismTypeU B S hS f).pushforward.map ((Sheaf.moduleSheafFunctor
+            (smallToposMorphismTypeU B S hS f).pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor
             (structureRingSheaf B S hS X)).map
             ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G)) :=
   (congrArg (smallToposMorphismTypeU B S hS f).pushforward.map
       (moduleSheafFunctor_map_extendScalarsUnit_comp_setDomain B S hS f hf G)).symm.trans
     ((smallToposMorphismTypeU B S hS f).pushforward.map_comp
       (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj ((modulePullback B S hS f).obj G)
-      from (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj ((modulePullback B S hS f).obj G)
+      from (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
             ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS Y)).obj G))) ((Sheaf.moduleSheafFunctor
+          (structureRingSheaf B S hS Y)).obj G))) ((CategoryTheory.Sheaf.moduleSheafFunctor
             (structureRingSheaf B S hS X)).map
             ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G)))
 
@@ -297,13 +299,13 @@ private theorem pushforward_map_inverseImageIso_eq (G : Modules.{u, u} B S hS Y.
 étale topoi followed by the direct image of the extension-of-scalars unit, ascribed to the
 geometric spelling of the domain of Stacks 03LQ. -/
 private theorem unit_pushforward_extendScalarsUnit (G : Modules.{u, u} B S hS Y.obj Y.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
       ((modulePullbackAdjunction B S hS f).unit.app G) =
       ((smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS Y G)) ≫
       (smallToposMorphismTypeU B S hS f).pushforward.map
       (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj ((modulePullback B S hS f).obj G)
-      from (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj ((modulePullback B S hS f).obj G)
+      from (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
@@ -316,34 +318,34 @@ private theorem unit_pushforward_extendScalarsUnit (G : Modules.{u, u} B S hS Y.
 03LW is the unit of the morphism of small étale topoi followed by the direct image of the
 comparison of Stacks 03LQ. -/
 private theorem unit_comp_eq_comp_inverseImageIso (G : Modules.{u, u} B S hS Y.obj Y.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
       ((modulePullbackAdjunction B S hS f).unit.app G) ≫
-      (smallToposMorphismTypeU B S hS f).pushforward.map ((Sheaf.moduleSheafFunctor
+      (smallToposMorphismTypeU B S hS f).pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor
       (structureRingSheaf B S hS X)).map
       ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G)) =
       ((smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS Y G)) ≫
       (smallToposMorphismTypeU B S hS f).pushforward.map
       (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
       ((etaleModulePullback.{u, u} B S hS f hf).obj G)
       from ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
       (moduleSetSheaf B S hS Y G))) :=
   (congrArg (fun m ↦ m ≫ (smallToposMorphismTypeU B S hS f).pushforward.map
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
     ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G)))
         (unit_pushforward_extendScalarsUnit B S hS f G)).trans
     ((Category.assoc ((smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS Y G))
       ((smallToposMorphismTypeU B S hS f).pushforward.map
       (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj ((modulePullback B S hS f).obj G)
-      from (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj ((modulePullback B S hS f).obj G)
+      from (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y))).map ((extendScalarsFSharpAdjunction B S hS f).unit.app
             ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposHom B S hS f).toToposHom
           (structureRingSheaf B S hS Y)).obj G))))
-            ((smallToposMorphismTypeU B S hS f).pushforward.map ((Sheaf.moduleSheafFunctor
+            ((smallToposMorphismTypeU B S hS f).pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor
             (structureRingSheaf B S hS X)).map
             ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app G)))).trans
       (congrArg (fun m ↦ ((smallToposMorphismTypeU B S hS f).adj.unit.app
@@ -355,7 +357,7 @@ private theorem comp_inverseImageIso_eq_setUnit (G : Modules.{u, u} B S hS Y.obj
     ((smallToposMorphismTypeU B S hS f).adj.unit.app (moduleSetSheaf B S hS Y G)) ≫
       (smallToposMorphismTypeU B S hS f).pushforward.map
       (show (smallToposMorphismTypeU B S hS f).inverseImage.obj (moduleSetSheaf B S hS Y G) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
       ((etaleModulePullback.{u, u} B S hS f hf).obj G)
       from ((smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
       (moduleSetSheaf B S hS Y G))) = (smallEtaleSetRestrictionAdjunction B S hS f hf).unit.app
@@ -368,3 +370,4 @@ end UnitBridge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

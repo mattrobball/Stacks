@@ -42,6 +42,7 @@ object of `D(𝒪_X)` supported on `g⁻¹T₀`.
 * [Stacks Project, Tag 08II](https://stacks.math.columbia.edu/tag/08II)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_cohomologySupportedOn
@@ -57,18 +58,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 
 /-- **The derived direct image along an affine morphism preserves supports.** For an affine
@@ -220,3 +222,4 @@ theorem prop_of_isPerfect_of_cohomologySupportedOn_preimage {X X₀ : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

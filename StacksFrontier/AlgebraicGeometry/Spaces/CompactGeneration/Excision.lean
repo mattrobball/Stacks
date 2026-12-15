@@ -28,22 +28,24 @@ its extension by zero to `W`.
 * [Stacks Project, Tag 08GG](https://stacks.math.columbia.edu/tag/08GG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
@@ -147,8 +149,8 @@ theorem isIso_derivedUnit_edsEtale_of_isZero_restrict
         (Modules.{u, u} B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property))
     (hE : ∀ i : ℤ, IsZero ((etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
       (isEtale_edsSnd B S hS hsq)).obj ((DerivedCategory.homologyFunctor _ i).obj E))) :
-    IsIso ((etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.unit.app E) :=
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))).unit.app E) :=
   Dualizing.PowerTorsionBaseChange.mapDerivedAdjunction_unit_isIso _ E
     fun i => isIso_edsEtale_unit_of_isZero_restrict B S hS hsq _ (hE i)
 
@@ -163,8 +165,8 @@ theorem forall_isZero_restrict_homology_iff
         (isEtale_edsSnd B S hS hsq)).mapDerivedCategory.obj E) := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   exact forall_congr' fun i => Iso.isZero_iff
-    (((etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
-      (isEtale_edsSnd B S hS hsq)).mapDerivedCategoryHomologyIso i).app E).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
+      (isEtale_edsSnd B S hS hsq)) i)).app E).symm
 
 end Derived
 
@@ -173,3 +175,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

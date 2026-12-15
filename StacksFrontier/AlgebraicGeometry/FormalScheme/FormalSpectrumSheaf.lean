@@ -43,12 +43,14 @@ of `A` enters the source's remaining deferred verifications, namely that the sta
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -125,7 +127,7 @@ theorem prespectralSpace_spfSpace (hA : IsPreAdmissible A) : PrespectralSpace (s
 of a sheaf along a continuous map is a sheaf. -/
 theorem isSheaf_spfComponentOn (I : SpfIndex A P) : (spfComponentOn A I).IsSheaf :=
   (Opens.map (spfOfQuotientOn A I)).op_comp_isSheaf _ _
-    ⟨_, (Spec (spfQuotientOn A I)).IsSheaf⟩
+    ⟨_, (AlgebraicGeometry.Spec (spfQuotientOn A I)).IsSheaf⟩
 
 /-- The structure sheaf of `Spec (A/I)`, viewed on `Spf A`, is a sheaf of rings: the pushforward
 of a sheaf along a continuous map is a sheaf.
@@ -171,7 +173,7 @@ variable (P) in
 /-- The formal spectrum taken along a weak ideal system, as a sheafed space of topological
 rings. -/
 noncomputable def spfSheafedSpaceOn (hA : IsWeaklyPreAdmissible A) :
-    SheafedSpace TopCommRingCat.{u} where
+    AlgebraicGeometry.SheafedSpace TopCommRingCat.{u} where
   carrier := spfSpace A
   presheaf := spfPresheafOn A P
   IsSheaf := isSheaf_spfPresheafOn A P hA
@@ -179,7 +181,7 @@ noncomputable def spfSheafedSpaceOn (hA : IsWeaklyPreAdmissible A) :
 /-- The formal spectrum `(Spf A, 𝒪_{Spf A})` of a pre-admissible topological ring as a sheafed
 space of topological rings. -/
 @[reducible, ega "I 10.1.2"] noncomputable def spfSheafedSpace (hA : IsPreAdmissible A) :
-    SheafedSpace TopCommRingCat.{u} :=
+    AlgebraicGeometry.SheafedSpace TopCommRingCat.{u} :=
   spfSheafedSpaceOn A IsIdealOfDefinition (isWeaklyPreAdmissible_of_isPreAdmissible hA)
 
 /-- The presheafed space underlying the sheafed space of the formal spectrum taken along a weak
@@ -194,3 +196,4 @@ theorem spfSheafedSpace_toPresheafedSpace (hA : IsPreAdmissible A) :
     (spfSheafedSpace A hA).toPresheafedSpace = Spf A := rfl
 
 end AlgebraicGeometry
+end Stacks

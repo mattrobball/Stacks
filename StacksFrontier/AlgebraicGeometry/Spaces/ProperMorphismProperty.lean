@@ -74,15 +74,17 @@ once and all three conjuncts are then read off it.
 * [Stacks Project, Tag 04XY](https://stacks.math.columbia.edu/tag/04XY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04WP** at the packaged spelling: properness, as a morphism property of algebraic
 spaces over `S`, is stable under base change. -/
@@ -104,10 +106,10 @@ for properness itself, i.e. no Stacks 0422 and no Stacks 0APL, is needed. -/
 theorem properMorphismProperty_of_pullbackSnd_atlas {X Y : AlgebraicSpaces B S hS} (k : X ⟶ Y)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ Y.obj}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : properProperty B S hS (Limits.pullback.snd k (ObjectProperty.homMk a :
       (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y))) :
@@ -128,3 +130,4 @@ theorem properMorphismProperty_of_pullbackSnd_atlas {X Y : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

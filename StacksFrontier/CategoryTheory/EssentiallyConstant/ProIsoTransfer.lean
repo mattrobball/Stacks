@@ -38,9 +38,10 @@ and functors), and `InverseSequence.ProIso.whiskerRight` (pro-isomorphisms under
 * [Stacks Project, Tag 05PU](https://stacks.math.columbia.edu/tag/05PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.EssentiallyConstantPro
 
@@ -149,3 +150,4 @@ def shiftSuccInv (X : ℕᵒᵖ ⥤ D) : ProIso (succFunctor.op ⋙ X) X where
 end InverseSequence.ProIso
 
 end
+end Stacks

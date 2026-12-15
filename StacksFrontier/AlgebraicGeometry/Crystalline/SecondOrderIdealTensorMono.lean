@@ -111,9 +111,10 @@ clause's proof uses — and not that clause; the clause itself is
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory
 
 universe u
 
@@ -294,3 +295,4 @@ end Crystalline
 end
 
 end
+end Stacks

@@ -90,7 +90,7 @@ universe u
 
 namespace Stacks.Cohomology.NaiveCupProductSummand
 
-open _root_.PresheafOfModules CategoryTheory.Sheaf RingedSpaceModuleAdjunction
+open _root_.PresheafOfModules _root_.CategoryTheory.Sheaf RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf (coefficientPoint)
 open Stacks.Cech.ModuleCupProduct (CoeffRing sectionsFunctor)
 open Stacks.Cech.SheafTensorPairing (sheafTensorComplexPairing)
@@ -351,7 +351,7 @@ theorem naiveCupProduct_sheafTensorComplexPairing (S : RingedSpace.{u, u})
             (op ⊤) (x ⊗ₜ y))) =
       (((sheafTensorComplexPairing S.sheaf ⊤ K M).μ a b n h).app
         (op (Over.mk (𝟙 (⊤ : Opens S.carrier))))).hom (x ⊗ₜ y) :=
-  (hom_congr_apply' (congrArg (fun z ↦ SheafOfModules.Hom.val z)
+  (PresheafOfModules.hom_congr_apply' (congrArg (fun z ↦ SheafOfModules.Hom.val z)
       (ι_naiveCupProduct (toCoeffPoint S) K M a b n h)) (op ⊤) _).trans
     (congrArg
       (fun z => Hom.app ((pushforwardFunctor (toCoeffPoint S)).map

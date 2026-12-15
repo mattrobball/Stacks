@@ -125,7 +125,7 @@ Tag 03DS. -/
 def pullbackSectionsDiagram (d : DescentSituation.{v, u} I)
     (F₀ : (d.system.obj (op d.base)).Modules) [F₀.IsQuasicoherent] :
     {i : I // d.base ≤ i} ⥤ AddCommGrpCat.{max v u} :=
-  (schemesOverBase d ⋙ quasiCoherentPresheafFunctor _ F₀) ⋙
+  (schemesOverBase d ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor _ F₀) ⋙
     AddCommGrpCat.uliftFunctor.{v, u}
 
 /-- The limiting scheme, regarded as a scheme over the chosen base stage. -/
@@ -152,14 +152,14 @@ def schemesOverBaseToLimit (d : DescentSituation.{v, u} I) :
 def pullbackSectionsLimitCocone (d : DescentSituation.{v, u} I)
     (F₀ : (d.system.obj (op d.base)).Modules) [F₀.IsQuasicoherent] :
     Cocone (pullbackSectionsDiagram d F₀) :=
-  let c : Cocone (schemesOverBase d ⋙ quasiCoherentPresheafFunctor _ F₀) :=
+  let c : Cocone (schemesOverBase d ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor _ F₀) :=
     Cocone.mk
       Γ((Scheme.Modules.pullback (d.limitCone.π.app (op d.base))).obj F₀, ⊤)
       (Functor.whiskerRight (schemesOverBaseToLimit d)
-          (quasiCoherentPresheafFunctor _ F₀) ≫
+          (AlgebraicGeometry.quasiCoherentPresheafFunctor _ F₀) ≫
         (Functor.constComp _ _ _).hom ≫
         (Functor.const {i : I // d.base ≤ i}).map
-          ((quasiCoherentPresheaf _ F₀).objIso (op (limitOverBase d))).hom)
+          ((AlgebraicGeometry.quasiCoherentPresheaf _ F₀).objIso (op (limitOverBase d))).hom)
   AddCommGrpCat.uliftFunctor.{v, u}.mapCocone c
 
 end Card

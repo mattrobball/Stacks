@@ -27,15 +27,17 @@ checked on an affine étale atlas, where it holds at a later stage, and descends
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -58,15 +60,15 @@ the projection an isomorphism there. -/
 theorem isIso_of_stage_section {I : Type u} [Category.{u} I] (E : I ⥤ BigFppfOver B S hS)
     (i : I) {N : BigFppfOver B S hS} (n₀ : N ⟶ E.obj i) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (p : Y ⟶ yoneda.obj (E.obj i)) (k₁ : Over i)
-    (b' : yoneda.obj (pullback (E.map k₁.hom) n₀) ⟶ Y)
+    (b' : yoneda.obj (Limits.pullback (E.map k₁.hom) n₀) ⟶ Y)
     (hb' : b' ≫ p = yoneda.map (pullback.snd (E.map k₁.hom) n₀ ≫ n₀))
     {M : BigFppfOver B S hS}
-    (m : yoneda.obj M ⟶ pullback (yoneda.map (pullback.snd (E.map k₁.hom) n₀ ≫ n₀)) p)
-    (hmsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (m : yoneda.obj M ⟶ Limits.pullback (yoneda.map (pullback.snd (E.map k₁.hom) n₀ ≫ n₀)) p)
+    (hmsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf m)
-    (hmet' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hmet' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf m)
-    (n₁ : M ⟶ pullback (E.map k₁.hom) n₀) (hn₁ : yoneda.map n₁ = m ≫ pullback.fst _ _)
+    (n₁ : M ⟶ Limits.pullback (E.map k₁.hom) n₀) (hn₁ : yoneda.map n₁ = m ≫ pullback.fst _ _)
     (k₂ : Over k₁.left)
     (hg' : yoneda.map (pullback.snd (E.map k₂.hom) (n₁ ≫ pullback.fst (E.map k₁.hom) n₀)) ≫ m =
       yoneda.map (pullback.snd (E.map k₂.hom) (n₁ ≫ pullback.fst (E.map k₁.hom) n₀)) ≫
@@ -74,8 +76,8 @@ theorem isIso_of_stage_section {I : Type u} [Category.{u} I] (E : I ⥤ BigFppfO
     IsIso (pullback.fst (yoneda.map (pullback.snd (E.map (k₂.hom ≫ k₁.hom)) n₀ ≫ n₀)) p) := by
   let T := BigFppfOver.toScheme B S hS
   have hVi := isAlgebraicSpace_yoneda B S hS (E.obj i)
-  let s₁ : yoneda.obj (pullback (E.map k₁.hom) n₀) ⟶
-      (pullback (yoneda.map (pullback.snd (E.map k₁.hom) n₀ ≫ n₀)) p) :=
+  let s₁ : yoneda.obj (Limits.pullback (E.map k₁.hom) n₀) ⟶
+      (Limits.pullback (yoneda.map (pullback.snd (E.map k₁.hom) n₀ ≫ n₀)) p) :=
     pullback.lift (𝟙 _) b' (by rw [Category.id_comp, hb'])
   have hs₁' : s₁ ≫ pullback.snd _ _ = b' := pullback.lift_snd _ _ _
   let n₂ : M ⟶ E.obj k₁.left := n₁ ≫ pullback.fst (E.map k₁.hom) n₀
@@ -86,20 +88,20 @@ theorem isIso_of_stage_section {I : Type u} [Category.{u} I] (E : I ⥤ BigFppfO
       pullback.snd (E.map k₃.hom) n₀ ≫ n₀ := by
     rw [← Functor.map_comp]
     exact pullback.condition
-  let τ : (pullback (E.map k₃.hom) n₀) ⟶ (pullback (E.map k₁.hom) n₀) :=
+  let τ : (Limits.pullback (E.map k₃.hom) n₀) ⟶ (Limits.pullback (E.map k₁.hom) n₀) :=
     pullback.lift (pullback.fst _ _ ≫ E.map k₂.hom) (pullback.snd _ _)
     (by rw [Category.assoc, hτ])
   have hτψ : τ ≫ (pullback.snd (E.map k₁.hom) n₀ ≫ n₀) = (pullback.snd (E.map k₃.hom) n₀ ≫ n₀) := by
     simp only [τ, pullback.lift_snd_assoc]
   have hτf : τ ≫ pullback.fst (E.map k₁.hom) n₀ =
       pullback.fst (E.map k₃.hom) n₀ ≫ E.map k₂.hom := pullback.lift_fst _ _ _
-  let s₃ : yoneda.obj (pullback (E.map k₃.hom) n₀) ⟶
-      pullback (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p :=
+  let s₃ : yoneda.obj (Limits.pullback (E.map k₃.hom) n₀) ⟶
+      Limits.pullback (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p :=
     pullback.lift (𝟙 _) (yoneda.map τ ≫ b') (by
       rw [Category.id_comp, Category.assoc, hb', ← Functor.map_comp, hτψ])
   have hs₃ : s₃ ≫ pullback.fst _ _ = 𝟙 _ := pullback.lift_fst _ _ _
-  let ρ : pullback (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p ⟶
-      (pullback (yoneda.map (pullback.snd (E.map k₁.hom) n₀ ≫ n₀)) p) :=
+  let ρ : Limits.pullback (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p ⟶
+      (Limits.pullback (yoneda.map (pullback.snd (E.map k₁.hom) n₀ ≫ n₀)) p) :=
     pullback.lift (pullback.fst _ _ ≫ yoneda.map τ) (pullback.snd _ _) (by
       rw [Category.assoc, ← Functor.map_comp, hτψ, pullback.condition])
   have hρs : ρ ≫ pullback.snd _ _ =
@@ -109,7 +111,7 @@ theorem isIso_of_stage_section {I : Type u} [Category.{u} I] (E : I ⥤ BigFppfO
       pullback.fst (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p ≫ yoneda.map τ :=
     pullback.lift_fst _ _ _
   have hP₃ :
-      IsAlgebraicSpace B S hS (pullback (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p) :=
+      IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p) :=
     isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS _) hY hVi
   have hid : pullback.fst (yoneda.map (pullback.snd (E.map k₃.hom) n₀ ≫ n₀)) p ≫ s₃ = 𝟙 _ := by
     refine hom_ext_yoneda fun W z => ?_
@@ -117,7 +119,7 @@ theorem isIso_of_stage_section {I : Type u} [Category.{u} I] (E : I ⥤ BigFppfO
     let z₁ := z ≫ ρ
     obtain ⟨W', c₁, μ, hμ, hc₁s, hc₁e⟩ : ∃ (W' : BigFppfOver B S hS) (c₁ : W' ⟶ W)
         (μ : yoneda.obj W' ⟶ yoneda.obj M), μ ≫ m = yoneda.map c₁ ≫ z₁ ∧
-          Surjective (T.map c₁) ∧ Etale (T.map c₁) :=
+          AlgebraicGeometry.Surjective (T.map c₁) ∧ AlgebraicGeometry.Etale (T.map c₁) :=
       ⟨_, hmet'.rep.snd z₁, hmet'.rep.fst z₁, hmet'.rep.w z₁, hmsurj.property_snd z₁,
         hmet'.property_snd z₁⟩
     let μ' := yoneda.preimage μ
@@ -127,7 +129,7 @@ theorem isIso_of_stage_section {I : Type u} [Category.{u} I] (E : I ⥤ BigFppfO
     have hμn : μ' ≫ n₁ = t' ≫ τ := yoneda.map_injective (by
       rw [Functor.map_comp, Functor.map_comp, hμ', hn₁, ← Category.assoc, hμ, ht']
       simp only [z₁, Category.assoc, hρf])
-    let lam : _ ⟶ pullback (E.map k₂.hom) n₂ :=
+    let lam : _ ⟶ Limits.pullback (E.map k₂.hom) n₂ :=
       pullback.lift (t' ≫ pullback.fst (E.map k₃.hom) n₀) μ' (by
         rw [Category.assoc, ← hτf, ← Category.assoc, ← hμn, Category.assoc])
     have hlam : lam ≫ pullback.snd (E.map k₂.hom) n₂ = μ' := pullback.lift_snd _ _ _
@@ -160,10 +162,10 @@ theorem isIso_of_stage_section {I : Type u} [Category.{u} I] (E : I ⥤ BigFppfO
 theorem exists_stage_isIso_of_isLimit_baseChange
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
-    {N : BigFppfOver B S hS} (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N))
-    (n₀ : N ⟶ E.obj i) (hn₀ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map n₀))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
+    {N : BigFppfOver B S hS} (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N))
+    (n₀ : N ⟶ E.obj i) (hn₀ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map n₀))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (p : Y ⟶ yoneda.obj (E.obj i)) (hp : IsProper B S hS p)
     (hpf : IsLocallyOfFinitePresentation B S hS p)
@@ -172,13 +174,13 @@ theorem exists_stage_isIso_of_isLimit_baseChange
   let T := BigFppfOver.toScheme B S hS
   have hVi := isAlgebraicSpace_yoneda B S hS (E.obj i)
   have hrel := relativelyLimitPreserving_of_isLocallyOfFinitePresentation B S hS hY hVi hpf
-  have : ∀ j, IsAffine (T.obj (E.obj j)) := hE
-  have : IsAffine (T.obj N) := hN
-  have hO : ∀ {j : I} (g : j ⟶ i), IsAffine (T.obj (pullback (E.map g) n₀)) := fun g =>
-    IsAffine.of_isIso (PreservesPullback.iso T (E.map g) n₀).hom
+  have : ∀ j, AlgebraicGeometry.IsAffine (T.obj (E.obj j)) := hE
+  have : AlgebraicGeometry.IsAffine (T.obj N) := hN
+  have hO : ∀ {j : I} (g : j ⟶ i), AlgebraicGeometry.IsAffine (T.obj (Limits.pullback (E.map g) n₀)) := fun g =>
+    AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso T (E.map g) n₀).hom
   -- the section over the limit, and its lift to a stage
   let ψL := pullback.snd (c.π.app i) n₀ ≫ n₀
-  let b : yoneda.obj (pullback (c.π.app i) n₀) ⟶ Y :=
+  let b : yoneda.obj (Limits.pullback (c.π.app i) n₀) ⟶ Y :=
     inv (pullback.fst (yoneda.map ψL) p) ≫ pullback.snd (yoneda.map ψL) p
   have hb : b ≫ p = yoneda.map (pullback.snd (c.π.app i) n₀ ≫ n₀) := by
     simp only [b, Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc, ψL]
@@ -186,7 +188,7 @@ theorem exists_stage_isIso_of_isLimit_baseChange
     exists_stage_lift_of_isLimit_baseChange hc hE hpt i p hrel hN n₀ b hb
   -- uniqueness of lifts over the limit
   have huniq : ∀ {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-      (ν : W ⟶ yoneda.obj (pullback (c.π.app i) n₀)) (z z' : W ⟶ Y),
+      (ν : W ⟶ yoneda.obj (Limits.pullback (c.π.app i) n₀)) (z z' : W ⟶ Y),
       z ≫ p = ν ≫ yoneda.map ψL → z' ≫ p = ν ≫ yoneda.map ψL → z = z' := by
     intro W ν z z' hz hz'
     have e : pullback.lift ν z hz.symm = pullback.lift ν z' hz'.symm :=
@@ -195,9 +197,9 @@ theorem exists_stage_isIso_of_isLimit_baseChange
     simpa only [pullback.lift_snd] using congrArg (· ≫ pullback.snd (yoneda.map ψL) p) e
   -- the section at the stage `k₁`
   let j₁ := k₁.left
-  let O₁ := pullback (E.map k₁.hom) n₀
+  let O₁ := Limits.pullback (E.map k₁.hom) n₀
   let ψ₁ := pullback.snd (E.map k₁.hom) n₀ ≫ n₀
-  let P₁ := pullback (yoneda.map ψ₁) p
+  let P₁ := Limits.pullback (yoneda.map ψ₁) p
   let s₁ : yoneda.obj O₁ ⟶ P₁ := pullback.lift (𝟙 _) b' (by rw [Category.id_comp, hb'])
   have hs₁ : s₁ ≫ pullback.fst _ _ = 𝟙 _ := pullback.lift_fst _ _ _
   have hs₁' : s₁ ≫ pullback.snd _ _ = b' := pullback.lift_snd _ _ _
@@ -236,17 +238,17 @@ theorem exists_stage_isIso_of_isLimit_baseChange
   have hrel₁ := relativelyLimitPreserving_of_isLocallyOfFinitePresentation B S hS hP₁
     (isAlgebraicSpace_yoneda B S hS _) hp₁
   let k₀ : Over j₁ := Over.mk (𝟙 j₁)
-  let β₁ : yoneda.obj (pullback (E.map k₀.hom) n₂) ⟶ P₁ :=
+  let β₁ : yoneda.obj (Limits.pullback (E.map k₀.hom) n₂) ⟶ P₁ :=
     yoneda.map (pullback.snd (E.map k₀.hom) n₂) ≫ m
-  let β₂ : yoneda.obj (pullback (E.map k₀.hom) n₂) ⟶ P₁ :=
+  let β₂ : yoneda.obj (Limits.pullback (E.map k₀.hom) n₂) ⟶ P₁ :=
     yoneda.map (pullback.snd (E.map k₀.hom) n₂) ≫ yoneda.map n₁ ≫ s₁
   have hβ₁ : β₁ ≫ p₁ = yoneda.map (pullback.snd (E.map k₀.hom) n₂ ≫ n₂) := by
     simp only [β₁, p₁, n₂, Category.assoc, ← reassoc_of% hn₁, Functor.map_comp]
   have hβ₂ : β₂ ≫ p₁ = yoneda.map (pullback.snd (E.map k₀.hom) n₂ ≫ n₂) := by
     simp only [β₂, p₁, n₂, Category.assoc, reassoc_of% hs₁, Functor.map_comp]
-  have hlim : yoneda.map ((overBaseChangeCone E c j₁ n₂).π.app k₀) ≫ β₁ =
-      yoneda.map ((overBaseChangeCone E c j₁ n₂).π.app k₀) ≫ β₂ := by
-    have hF : yoneda.map ((overBaseChangeCone E c j₁ n₂).π.app k₀) ≫
+  have hlim : yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c j₁ n₂).π.app k₀) ≫ β₁ =
+      yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c j₁ n₂).π.app k₀) ≫ β₂ := by
+    have hF : yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c j₁ n₂).π.app k₀) ≫
         yoneda.map (pullback.snd (E.map k₀.hom) n₂) =
           yoneda.map (pullback.snd (c.π.app j₁) n₂) := by
       rw [← Functor.map_comp, pullback.lift_snd]
@@ -258,7 +260,7 @@ theorem exists_stage_isIso_of_isLimit_baseChange
       rw [← c.w k₁.hom, ← Category.assoc, pullback.condition, Category.assoc, Category.assoc,
         Category.assoc, pullback.condition]
       rfl
-    let ν : pullback (c.π.app j₁) n₂ ⟶ pullback (c.π.app i) n₀ :=
+    let ν : Limits.pullback (c.π.app j₁) n₂ ⟶ Limits.pullback (c.π.app i) n₀ :=
       pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ n₁ ≫ pullback.snd (E.map k₁.hom) n₀)
         hcond
     have hν : yoneda.map ν ≫ yoneda.map ψL = F₀ ≫ yoneda.map n₁ ≫ yoneda.map ψ₁ := by
@@ -273,7 +275,7 @@ theorem exists_stage_isIso_of_isLimit_baseChange
     exists_stage_eq_of_isLimit_baseChange hc hE hpt j₁ p₁ hrel₁ hM n₂ k₀ β₁ β₂ hβ₁ hβ₂ hlim
   have hg' : yoneda.map (pullback.snd (E.map k₂.hom) n₂) ≫ m =
       yoneda.map (pullback.snd (E.map k₂.hom) n₂) ≫ yoneda.map n₁ ≫ s₁ := by
-    have e : (overBaseChangeDiagram E j₁ n₂).map g ≫ pullback.snd (E.map k₀.hom) n₂ =
+    have e : (CategoryTheory.Limits.overBaseChangeDiagram E j₁ n₂).map g ≫ pullback.snd (E.map k₀.hom) n₂ =
         pullback.snd (E.map k₂.hom) n₂ := pullback.lift_snd _ _ _
     simp only [β₁, β₂, ← Category.assoc, ← Functor.map_comp, e] at hg
     simpa only [Functor.map_comp, Category.assoc] using hg
@@ -283,3 +285,4 @@ theorem exists_stage_isIso_of_isLimit_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

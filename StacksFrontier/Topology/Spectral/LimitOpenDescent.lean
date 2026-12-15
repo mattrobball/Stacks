@@ -33,6 +33,7 @@ transition maps are all spectral. Write `X = lim F` with projections `p i = limi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v
@@ -290,7 +291,7 @@ private lemma exists_section_in_Ui_not_Uj
   have hcont_all : ∀ ⦃s t : J⦄ (f : s ⟶ t),
       @Continuous (F.obj s) (F.obj t) (constructibleTopology (F.obj s))
         (constructibleTopology (F.obj t)) (F.map f) :=
-    fun {_ _} f ↦ (hF f).continuous_constructibleTopology
+    fun {_ _} f ↦ (Stacks.IsSpectralMap.continuous_constructibleTopology (hF f))
   have hUi_clopen := hUi_cpt.isClopen_constructibleTopology_of_isOpen hUi_open
   have hUj_clopen := hUj_cpt.isClopen_constructibleTopology_of_isOpen hUj_open
   let : ∀ t : J, TopologicalSpace (F.obj t) := fun t ↦ constructibleTopology (F.obj t)
@@ -432,3 +433,4 @@ theorem descent_of_finite_intersections
   exact ⟨j, a, ha.trans Set.preimage_iInter⟩
 
 end SpectralLimits
+end Stacks

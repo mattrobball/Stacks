@@ -42,6 +42,7 @@ at least two points no singleton is open (Mathlib's `Pi.discreteTopology` is ava
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
@@ -245,3 +246,4 @@ theorem exists_presheaf_topCat_isSheaf_forget_not_isSheaf :
   ⟨TopCat.of ℕ, presheafToDiscreteTypes (TopCat.of ℕ) (fun _ => Bool),
     isSheaf_presheafToDiscreteTypes_comp_forget _ _,
     not_isSheaf_presheafToDiscreteTypes _ _⟩
+end Stacks

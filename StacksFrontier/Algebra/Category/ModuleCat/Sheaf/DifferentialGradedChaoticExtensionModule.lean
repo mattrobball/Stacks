@@ -42,14 +42,16 @@ exact.
 * [Stacks Project, Lemma 24.34.1 (Tag 0GZE)](https://stacks.math.columbia.edu/tag/0GZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
-open DifferentialGradedModule (forgetToCochainComplex acyclic' toHomotopyCategory)
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
+open _root_.Stacks.DifferentialGradedModule (forgetToCochainComplex acyclic' toHomotopyCategory)
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -93,7 +95,7 @@ restriction of `M` are the sections `M(F U')` of `M` over `F U'`, read over
 `A'(U') = A(F U')` through `restrictSectionHom`. -/
 def restriction_sectionModuleIso (M : DifferentialGradedModule.{u, u, u} A) (U' : C'ᵒᵖ) :
     ((restriction F A).obj M).sectionModule U' ≅
-      _root_.DifferentialGradedModule.restrictScalars (A.restrictSectionHom F U')
+      Stacks.DifferentialGradedModule.restrictScalars (A.restrictSectionHom F U')
         (M.sectionModule (F.op.obj U')) :=
   ((ofAlong F A).obj ((restrictFunctor F A).obj ((sectionSystemFunctor A).obj M))).sectionsIso U'
 
@@ -105,7 +107,7 @@ theorem restriction_sectionModuleIso_naturality {M N : DifferentialGradedModule.
     (f : M ⟶ N) (U' : C'ᵒᵖ) :
     sectionMap ((restriction F A).map f) U' ≫ (restriction_sectionModuleIso F A N U').hom =
       (restriction_sectionModuleIso F A M U').hom ≫
-        _root_.DifferentialGradedModule.restrictScalarsHom (A.restrictSectionHom F U')
+        Stacks.DifferentialGradedModule.restrictScalarsHom (A.restrictSectionHom F U')
           (sectionMap f (F.op.obj U')) :=
   SectionSystem.sectionsIso_naturality _ U'
 
@@ -215,7 +217,7 @@ theorem quasiIso_extension_map {M N : DifferentialGradedModule.{u, u, u} (A.rest
       ((toHomotopyCategory ((A.restrict F).sectionAlgebra U')).obj (N.sectionModule U'))) :
     QuasiIso ((extension F A).map f).toHomologicalComplex :=
   SectionSystem.quasiIso_realizeMap _ fun _ =>
-    _root_.DifferentialGradedModule.FilteredColimit.quasiIso_map _ fun j =>
+    Stacks.DifferentialGradedModule.FilteredColimit.quasiIso_map _ fun j =>
       DifferentialGraded.Bimodule.quasiIso_tensorCompFunctor_map_of_leftOrthogonal _ _
         (quasiIso_sectionMap f (Opposite.op j.unop.right) hf)
         (DifferentialGraded.Bimodule.leftOrthogonal_restrictScalars_of_inverse
@@ -296,3 +298,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

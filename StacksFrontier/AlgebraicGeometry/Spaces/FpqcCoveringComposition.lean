@@ -39,11 +39,13 @@ Stacks 06ER needs it.
 * [Stacks Project, Tag 03MR](https://stacks.math.columbia.edu/tag/03MR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -51,7 +53,7 @@ universe u v w
 over `S` with fpqc coverings of each of its members gives an fpqc covering. -/
 @[stacks 03MR "composition"]
 theorem isFpqcCovering_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {J : I → Type w}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Xi : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -78,9 +80,9 @@ theorem isFpqcCovering_comp
   let : Finite U.I₀ := hUfinite
   have (j : U.I₀) : Finite (V j).I₀ := hVfinite j
   refine ⟨W, inferInstance, ?_, ?_⟩
-  · change Presieve.map F W.presieve₀ ∈ Scheme.fpqcPrecoverage (F.obj T)
+  · change Presieve.map F W.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (F.obj T)
     simpa [W, PreZeroHypercover.presieve₀_map, Functor.map_comp] using
-      (Precoverage.comp_mem_coverings (J := Scheme.fpqcPrecoverage)
+      (Precoverage.comp_mem_coverings (J := AlgebraicGeometry.Scheme.fpqcPrecoverage)
         (f := fun j => F.map (U.f j))
         (by simpa [F, PreZeroHypercover.presieve₀] using hUcover)
         (g := fun j l => F.map ((V j).f l)) (fun j => by
@@ -96,3 +98,4 @@ theorem isFpqcCovering_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

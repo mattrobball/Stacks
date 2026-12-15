@@ -59,9 +59,10 @@ characterisations apply directly.  Mathlib characterises the two unitors only on
 inverses, so `ι_leftUnitor_hom` and `ι_rightUnitor_hom` invert those by hand.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits MonoidalCategory
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v v' u u'
@@ -69,6 +70,7 @@ universe v v' u u'
 /-! ## Bridge lemmas for the induced monoidal structure on `HomologicalComplex` -/
 
 namespace HomologicalComplex.Monoidal
+open scoped _root_.HomologicalComplex _root_.HomologicalComplex.Monoidal
 
 private theorem comp_eq_hom_of_inv_comp_eq_id {A : Type*} [Category A]
     {X Y T : A} (e : Y ≅ X) (ι : Y ⟶ T) (H : T ⟶ X) (h : e.inv ≫ ι ≫ H = 𝟙 X) :
@@ -232,6 +234,7 @@ public lemma isZero_tensorObj_of_isZero_right (X : E) {Y : E} (hY : IsZero Y) :
 end HomologicalComplex.Monoidal
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D] [Preadditive C] [Preadditive D]
@@ -603,14 +606,14 @@ public noncomputable def mapHomologicalComplexCoreMonoidal :
       (mapHomologicalComplexTensorComparison F) c c (c := c)
       (mapHomologicalComplexTensorComparison_naturality_left F)
       (mapHomologicalComplexTensorComparison_naturality_right F) _ _ _ _ f (𝟙 X')
-    simp only [Functor.map_id] at h
+    simp only [CategoryTheory.Functor.map_id] at h
     exact h
   μIso_hom_natural_right X' f := by
     have h := mapBifunctorTotalIso_inv_naturality (curriedTensor C) (curriedTensor D) F F F
       (mapHomologicalComplexTensorComparison F) c c (c := c)
       (mapHomologicalComplexTensorComparison_naturality_left F)
       (mapHomologicalComplexTensorComparison_naturality_right F) _ _ _ _ (𝟙 X') f
-    simp only [Functor.map_id] at h
+    simp only [CategoryTheory.Functor.map_id] at h
     exact h
   associativity := mapHomologicalComplexTensorator_associativity F
   left_unitality := mapHomologicalComplexTensorator_left_unitality F
@@ -626,3 +629,4 @@ end
 end CategoryTheory.Functor
 
 end
+end Stacks

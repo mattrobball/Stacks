@@ -51,7 +51,7 @@ The Fourier transform lives in the standard model `HasDerivedCategory.standard`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
   Polynomial Stacks.GroupCohomology
 
 universe u v w
@@ -98,8 +98,8 @@ section Generic
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj
     (Stacks.ArtinSchreier.cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => Stacks.ArtinSchreier.affineLineStructureMap k
@@ -114,15 +114,15 @@ constant (it is constructible), the monodromy of `H¹(Φ(ℱ_P[0]))` satisfies t
 `N, c₀` (`Stacks.EtaleCohomology.fourier_monodromy_level_dichotomy`), hence so does that of
 `ℒ|_{V''}` at `N + c, c₀ + c`, hence that of `ℒ`, and the monodromy of `ℱ_{P'}` is `P'`. -/
 theorem continuousModuleLevelDichotomy_of_isogeny_fourierTransform (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k))))
-    (x₁ : GeometricPoint (Spec (.of (Polynomial k))))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k))))
+    (x₁ : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k))))
     (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-      (EtaleFundamentalGroup (Spec (.of (Polynomial k))) x₁))
-    (hPf : Module.Free Λ P.obj.obj.obj.V) (V' : B.Scheme) [IsNoetherian V'.obj]
+      (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k))) x₁))
+    (hPf : Module.Free Λ P.obj.obj.obj.V) (V' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj]
     [ConnectedSpace V'.obj] (jV' : V'.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jV']
-    (xV : GeometricPoint V'.obj)
-    (P' : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup V'.obj xV))
+    (xV : AlgebraicGeometry.GeometricPoint V'.obj)
+    (P' : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV))
     (f : (etaleModuleInverseImage.{u, 0} Λ jV').obj
         ((DerivedCategory.Plus.homologyFunctor _ 1).obj ((fourierTransform k Λ ψ B p₀ j).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -148,12 +148,12 @@ theorem continuousModuleLevelDichotomy_of_isogeny_fourierTransform (hψ : ∑ a 
       (isConstructibleEtaleModule_homology_fourierTransform k Λ ψ B p₀ j F
         (isConstructibleEtaleModule_of_isFiniteTypeLocallyConstant Λ
           (isFiniteTypeLocallyConstant_lisseEtaleSheaf B X₁ x₁ P)) 1)
-  have : IsReduced V'.obj := isReduced_of_isOpenImmersion jV'
+  have : AlgebraicGeometry.IsReduced V'.obj := isReduced_of_isOpenImmersion jV'
   have : Nonempty V'.obj := ⟨xV.hom.base (IsLocalRing.closedPoint xV.residueField)⟩
   -- the lisse locus `V''`
   obtain ⟨U, hUne, hU, -⟩ :=
     exists_opens_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule Λ hHc hHc
-  let VB : B.Scheme := B.obj U ((Scheme.size_coe_opens_le _ U).trans_lt V'.property)
+  let VB : B.Scheme := B.obj U ((AlgebraicGeometry.Scheme.size_coe_opens_le _ U).trans_lt V'.property)
   let ι : VB ⟶ V' := ObjectProperty.homMk U.ι
   have : IrreducibleSpace V'.obj := jV'.isOpenEmbedding.irreducibleSpace
   have : Nonempty U := hUne.to_subtype
@@ -165,14 +165,14 @@ theorem continuousModuleLevelDichotomy_of_isogeny_fourierTransform (hψ : ∑ a 
   have hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ jV).obj H) :=
     Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ Λ e.symm hU
-  let v : GeometricPoint VB.obj := GeometricPoint.ofPoint VB.obj ⟨_, hUne.some_mem⟩
-  obtain ⟨jQ, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace
+  let v : AlgebraicGeometry.GeometricPoint VB.obj := AlgebraicGeometry.GeometricPoint.ofPoint VB.obj ⟨_, hUne.some_mem⟩
+  obtain ⟨jQ, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace
     (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)
   have hdich := continuousModuleLevelDichotomy_lisseEtaleSheaf B X₁ x₁ P hP x₁
     (isFiniteTypeLocallyConstant_of_isLocallyConstantWith F hF)
   -- the dichotomy for the Fourier transform on `V''` (S6)
   have hS6 : ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
       ℓ N c₀ := fun W hW hne =>
     (fourier_monodromy_level_dichotomy k Λ ψ B p₀ hψ hq j jQ F hF VB jV v hG ℓ N c₀ x₁ hdich W
       hW).resolve_left fun h0 => by
@@ -211,61 +211,61 @@ additive character `ψ_N : k' → Λ`, and the Fourier transform `Φ` attached t
 `ℓᶜ`-isogenous as sheaves of `Λ`-modules. The Fourier transform lives in the standard model of the
 derived category. -/
 def LaumonFourierLevelIsogenyInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
     (k' : Type u) [Field k'] [Fintype k'] (p : ℕ) [Fact p.Prime] [CharP k' p], ℓ ≠ p →
     ∀ (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
     (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ' : AddChar k' E), ψ' ≠ 1 →
     (∃ ζ : E, IsPrimitiveRoot ζ p) → ∀ (n : ℕ) (a : k')
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (p₀ : (finiteEtaleFiberFunctor z).obj
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonFourierKernel k' n a)))
     {m : ℕ}
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁))
-    (p₁ : (finiteEtaleFiberFunctor (z.map (laumonFamilyPr₁ k'))).obj
+    (p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor (z.map (laumonFamilyPr₁ k'))).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial k') (Polynomial.C a * Polynomial.X ^ n))),
-    ∀ (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj] [ConnectedSpace V'.obj]
+    ∀ (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj] [ConnectedSpace V'.obj]
       (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
       (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
       [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-      [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+      [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
     IsOpenImmersion (B.inclusion.map jV') →
     IsPullback (B.inclusion.map jU) (B.inclusion.map g')
       (B.inclusion.map (laumonFamilyProjection k' B hS hL)) (B.inclusion.map jV') →
-    ∀ (xV : GeometricPoint V'.obj) {r : ℕ}
-      (ρ : EtaleFundamentalGroup V'.obj xV →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+    ∀ (xV : AlgebraicGeometry.GeometricPoint V'.obj) {r : ℕ}
+      (ρ : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
       (φ : (laumonFourierRestrictedHigherDirectImage k' B hS ℓ b ψ' n a z p₀ σ₁ hσ₁ jU g'
           jg').toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B V' xV ρ hρ)
       (ψ₀ : LAdicSheaf.representationSheaf B V' xV ρ hρ ⟶
         (laumonFourierRestrictedHigherDirectImage k' B hS ℓ b ψ' n a z p₀ σ₁ hσ₁ jU g'
           jg').toLAdicSheaf) (N : ℕ)
       (hφψ : φ ≫ ψ₀ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ₀ ≫ φ = (ℓ ^ N) • 𝟙 _) {mτ : ℕ}
-      (τ : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) E)
+      (τ : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) E)
       (P : Matrix (Fin r) (Fin (mτ * d)) ℚ_[ℓ]) (Q : Matrix (Fin (mτ * d)) (Fin r) ℚ_[ℓ]),
       P * Q = 1 →
       (∀ e' : E, Q * isogenyCoefficientAlgHom B V' xV
         (laumonFourierRestrictedHigherDirectImage k' B hS ℓ b ψ' n a z p₀ σ₁ hσ₁ jU g' jg')
         ρ hρ φ ψ₀ N E hφψ hψφ (algebraMap_conjIntegralSubring_algebraMap _ _) e' * P =
           restrictScalarsMatrix b (Matrix.scalar (Fin mτ) e')) →
-      (∀ g : EtaleFundamentalGroup V'.obj xV,
-        haveI := compactSpace_etaleFundamentalGroup V'.obj xV
+      (∀ g : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV,
+        haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V'.obj xV
         Q * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ g)).val * P = (restrictScalarsRep b τ g).val) →
       Q * P = 1 →
       ∀ (E'' : IntermediateField E (AlgebraicClosure E)) [FiniteDimensional E E'']
-        (σO : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+        (σO : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
           GL (Fin m) (integralClosure ℤ_[ℓ] E'')) (T₁ : GL (Fin m) E''),
         (∀ g, (σO g).val.map (algebraMap (integralClosure ℤ_[ℓ] E'') E'') =
           (T₁⁻¹ : GL (Fin m) E'').val * (characterTwist σ₁
@@ -274,20 +274,20 @@ def LaumonFourierLevelIsogenyInput : Prop :=
               p₁) g).val.map (algebraMap E E'') * T₁.val) →
         ∀ (hσO : ∀ k : ℕ, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
             (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E'') ^ (k)}))).comp σO).ker :
-            Set (EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
-          (τO : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) (integralClosure ℤ_[ℓ] E''))
+            Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
+          (τO : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) (integralClosure ℤ_[ℓ] E''))
               (T : GL (Fin mτ) E''),
         (∀ g, (τO g).val.map (algebraMap (integralClosure ℤ_[ℓ] E'') E'') =
           (T⁻¹ : GL (Fin mτ) E'').val * (τ g).val.map (algebraMap E E'') * T.val) →
         ∀ (hτO : ∀ k : ℕ, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
             (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E'') ^ (k)}))).comp τO).ker : Set
-            (EtaleFundamentalGroup V'.obj xV))),
+            (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV))),
         ∃ c : ℕ, ∀ N' : ℕ,
           ∃ (ψN : AddChar k' (integralClosure ℤ_[ℓ] E'' ⧸ Ideal.span
               {(ℓ : integralClosure ℤ_[ℓ] E'') ^ (N' + 1)})) (_ : ∑ x, ψN x = 0)
-            (p₀' : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+            (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
               (Stacks.ArtinSchreier.cover k' (Polynomial k') Polynomial.X))
-            (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
+            (j : AlgebraicGeometry.CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
             (f : (etaleModuleInverseImage.{u, 0} (integralClosure ℤ_[ℓ] E'' ⧸ Ideal.span
                 {(ℓ : integralClosure ℤ_[ℓ] E'') ^ (N' + 1)}) (B.inclusion.map jV')).obj
                 ((DerivedCategory.Plus.homologyFunctor _ 1).obj
@@ -347,8 +347,8 @@ theorem laumonLatticeLevelDichotomyInput_of_levelIsogeny
   intro B ℓ _ _ _ _ k' _ _ p _ _ hℓp E _ _ _ d b ψ' hψ' hζ n a hS hL z p₀ m σ₁ hσ₁ p₁ hirr V' U'
     _ _ _ jV' jU g' _ _ _ jg' hjV hpb xV r ρ hρ φ ψ₀ N hφψ hψφ mτ τ P Q hPQ hα hτ hQP E'' hE''
   have : FiniteDimensional E E'' := hE''
-  have := compactSpace_etaleFundamentalGroup V'.obj xV
-  have := compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial k')))
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V'.obj xV
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial k')))
     (z.map (laumonFamilyPr₁ k'))
   -- the integral models of `σ' = σ₁ ⊗ L_{ψ'}(a xⁿ)` and of `τ`
   -- over `O'' = integralClosure ℤ_ℓ E''`
@@ -358,7 +358,7 @@ theorem laumonLatticeLevelDichotomyInput_of_levelIsogeny
     refine continuous_restrictScalarsRep b τ ?_
     have : (fun g => restrictScalarsMatrix b (τ g).val) = fun g => Q *
         (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
-          (integralModel ρ hρ g)).val * P := funext fun g => by
+          (integralModel ρ hρ g)).val * P := _root_.funext fun g => by
       rw [hτ g, restrictScalarsRep_val]
     rw [this]
     exact (continuous_const.matrix_mul ((Units.continuous_val.comp

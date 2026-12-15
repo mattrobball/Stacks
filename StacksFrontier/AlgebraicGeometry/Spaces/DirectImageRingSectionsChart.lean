@@ -51,16 +51,18 @@ therefore the sections of `O` over the base-changed chart `V ×_Y X`, as rings.
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The chart projection for an arbitrary sheaf of rings -/
@@ -129,9 +131,9 @@ theorem bijective_directImageChartProjection_of_isIso_hom (f : X ⟶ Y)
       (fun a ↦ ((smallEtaleDirectImageRanIso B S hS f).hom.app F).hom.app (op V) a) :=
     Function.bijective_iff_has_inverse.2
       ⟨fun b ↦ ((smallEtaleDirectImageRanIso B S hS f).inv.app F).hom.app (op V) b,
-        fun a ↦ Sheaf.hom_congr_app_apply
+        fun a ↦ CategoryTheory.Sheaf.hom_congr_app_apply
           (((smallEtaleDirectImageRanIso B S hS f).app F).hom_inv_id) (op V) a,
-        fun b ↦ Sheaf.hom_congr_app_apply
+        fun b ↦ CategoryTheory.Sheaf.hom_congr_app_apply
           (((smallEtaleDirectImageRanIso B S hS f).app F).inv_hom_id) (op V) b⟩
   have hstep : ∀ a, (directImageChartProjection B S hS f V j).app F a =
       (ranChartCone B S hS X F.obj (chartBaseChange B S hS f V)).π.app j
@@ -202,3 +204,4 @@ theorem directImageRingSectionsRingEquiv_apply (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

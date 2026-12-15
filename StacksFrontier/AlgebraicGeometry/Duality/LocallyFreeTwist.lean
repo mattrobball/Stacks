@@ -46,8 +46,8 @@ isomorphic by the symmetry to `ℰ ⊗ -`, the right adjoint of `ℰ^∨ ⊗ -`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -180,7 +180,7 @@ theorem isFlat_dual :
 /-- The derived adjunction `(- ⊗ E)~ ⊣ (- ⊗ E^∨)~` on `D(𝒪_X)`. -/
 def derivedTwistAdjunction :
     (twist X E).mapDerivedCategory ⊣ (twist X (dual E)).mapDerivedCategory :=
-  (twistAdjunction E).mapDerivedCategory
+  (CategoryTheory.Adjunction.mapDerivedCategory (twistAdjunction E))
 
 variable {X : Scheme.{u}}
 
@@ -209,9 +209,9 @@ variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
 /-- **`- ⊗ N` commutes with the action of `k`**: a scalar acts on a sheaf of modules through
 its image in `Γ(X, 𝒪_X)`, and the tensor product is `𝒪_X`-bilinear on local sections. -/
 theorem twist_map_smul (N : Mod X) (a : k) {A B : Mod X} (g : A ⟶ B) :
-    letI : Linear k (Mod X) := Scheme.Modules.linearOverBase f
+    letI : Linear k (Mod X) := AlgebraicGeometry.Scheme.Modules.linearOverBase f
     (twist X N).map (a • g) = a • (twist X N).map g := by
-  let : Linear k (Mod X) := Scheme.Modules.linearOverBase f
+  let : Linear k (Mod X) := AlgebraicGeometry.Scheme.Modules.linearOverBase f
   rw [twist_map_eq, twist_map_eq]
   apply tensor_hom_ext X.toRingedSpace
   intro U x y
@@ -228,9 +228,9 @@ theorem twist_map_smul (N : Mod X) (a : k) {A B : Mod X} (g : A ⟶ B) :
 
 /-- **`- ⊗ N` is a `k`-linear functor** for the `k`-linear structure over the base. -/
 theorem twist_linear (N : Mod X) :
-    letI : Linear k (Mod X) := Scheme.Modules.linearOverBase f
+    letI : Linear k (Mod X) := AlgebraicGeometry.Scheme.Modules.linearOverBase f
     (twist X N).Linear k :=
-  let : Linear k (Mod X) := Scheme.Modules.linearOverBase f
+  let : Linear k (Mod X) := AlgebraicGeometry.Scheme.Modules.linearOverBase f
   ⟨fun g a => twist_map_smul f N a g⟩
 
 end Linear

@@ -66,6 +66,7 @@ lets it be pulled out of that functor's action. Both are needed for the coherenc
 comparison and for the cancellation of two twists.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits Pretriangulated
@@ -312,6 +313,7 @@ end Comp
 /-! ### Transfer of the compatibilities -/
 
 namespace NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasShift C ℤ]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
@@ -363,6 +365,7 @@ theorem commShift_signTwist' (L : C ⥤ H) [L.CommShift ℤ] (F' : H ⥤ D) [F'.
 end NatTrans
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasShift C ℤ]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
@@ -396,7 +399,7 @@ compatible with `CategoryTheory.Adjunction.signTwistComp`: each of the two compa
 equations acquires the sign of the shift twice, and the sign is its own inverse. -/
 instance commShift_signTwistComp {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.CommShift ℤ]
     [F.Additive] [G.CommShift ℤ] [G.Additive] [adj.CommShift ℤ] :
-    adj.signTwistComp.CommShift ℤ where
+    (Adjunction.signTwistComp adj).CommShift ℤ where
   commShift_unit :=
     { shift_comm := fun n => by
         ext X
@@ -422,7 +425,7 @@ omit [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] in
 two, with the roles of the two functors exchanged. -/
 instance commShift_compSignTwist {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.CommShift ℤ]
     [F.Additive] [G.CommShift ℤ] [G.Additive] [adj.CommShift ℤ] :
-    adj.compSignTwist.CommShift ℤ where
+    (Adjunction.compSignTwist adj).CommShift ℤ where
   commShift_unit :=
     { shift_comm := fun n => by
         ext X
@@ -447,3 +450,4 @@ end Adjunction
 end CategoryTheory
 
 end
+end Stacks

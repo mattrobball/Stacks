@@ -33,41 +33,43 @@ For `G` finite and `S` quasi-compact, the big fppf site containing `S` contains 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (G : Type) [Small.{u} G] [Group G]
 
 /-- The structure morphism `∐_G Spec ℤ ⟶ Spec ℤ` of the constant group scheme over the integers
 is étale: it is a coproduct of identities. -/
 instance etale_terminal_from_constantSchemeOverIntegers :
-    Etale (terminal.from (constantSchemeOverIntegers.{u} G)) := by
+    AlgebraicGeometry.Etale (terminal.from (constantSchemeOverIntegers.{u} G)) := by
   rw [show terminal.from (constantSchemeOverIntegers.{u} G) =
-    Sigma.desc (fun _ : G => 𝟙 (⊤_ Scheme.{u})) from terminal.hom_ext _ _]
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale)
-  exact IsZariskiLocalAtSource.sigmaDesc (fun _ => inferInstance)
+    Limits.Sigma.desc (fun _ : G => 𝟙 (⊤_ AlgebraicGeometry.Scheme.{u})) from terminal.hom_ext _ _]
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale)
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (fun _ => inferInstance)
 
 /-- **The constant group scheme `G_S ⟶ S` is étale**, as a base change of the étale morphism
 `∐_G Spec ℤ ⟶ Spec ℤ`. -/
-instance etale_constantGroupScheme (S : Scheme.{u}) :
-    Etale (constantGroupScheme.{u} G S).X.hom :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale)
+instance etale_constantGroupScheme (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Etale (constantGroupScheme.{u} G S).X.hom :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale)
     (IsPullback.of_hasPullback (terminal.from (constantSchemeOverIntegers.{u} G))
       (terminal.from S))
     (etale_terminal_from_constantSchemeOverIntegers G)
 
 /-- For a finite group `G` the constant group scheme `G_S ⟶ S` is finite. -/
-theorem isFinite_constantGroupScheme [Finite G] (S : Scheme.{u}) :
-    IsFinite (constantGroupScheme.{u} G S).X.hom :=
+theorem isFinite_constantGroupScheme [Finite G] (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsFinite (constantGroupScheme.{u} G S).X.hom :=
   ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mp
     inferInstance).1
 
 namespace Space
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} (hS : 𝒞.Contains S)
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} (hS : 𝒞.Contains S)
   (hG : 𝒞.Contains (constantGroupScheme.{u} G S).X.left)
 
 /-- The underlying algebraic space of the constant group algebraic space over the final
@@ -88,7 +90,7 @@ private theorem constantGroupSpace_terminal_hom_eq :
 /-- A property of morphisms of schemes which is étale local on source and target and holds for
 `G_S ⟶ S` holds on every étale chart of the constant group algebraic space over the final
 algebraic space. -/
-theorem holdsOnEveryEtaleChart_constantGroupSpace_terminal {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_constantGroupSpace_terminal {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) (hproj : P (constantGroupScheme.{u} G S).X.hom) :
     HoldsOnEveryEtaleChart 𝒞 S hS P (constantGroupSpace 𝒞 S hS G (terminalSpace 𝒞 S hS).obj
       (terminalSpace 𝒞 S hS).property hG).obj.X.hom := by
@@ -123,10 +125,11 @@ theorem contains_constantGroupScheme [Finite G] [CompactSpace S] :
     𝒞.Contains (constantGroupScheme.{u} G S).X.left := by
   have := isFinite_constantGroupScheme (S := S) G
   have : CompactSpace (constantGroupScheme.{u} G S).X.left :=
-    QuasiCompact.compactSpace_of_compactSpace (constantGroupScheme.{u} G S).X.hom
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (constantGroupScheme.{u} G S).X.hom
   exact contains_of_locallyOfFiniteType 𝒞 (U := 𝒞.obj hS)
     (constantGroupScheme.{u} G S).X.hom
 
 end Space
 
 end AlgebraicGeometry
+end Stacks

@@ -45,13 +45,15 @@ goodness — makes that branch apply at every point, by
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0EDT.** An algebraic space over the fixed base is *good* when its structure
 morphism is quasi-separated and locally of finite type. -/
@@ -69,3 +71,4 @@ add_to_stacks 0EDT "induced_delta" AlgebraicGeometry.Space.inducedDimensionValue
 add_to_stacks 0EDT "induced_delta" AlgebraicGeometry.Space.inducedDimensionValue_eq
 
 end
+end Stacks

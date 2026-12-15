@@ -74,13 +74,15 @@ standing convention that a site admits sheafification.
 * [Stacks Project, Tag 05R7](https://stacks.math.columbia.edu/tag/05R7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -110,3 +112,4 @@ instance derivedZerothCohomologyFunctor_isHomological :
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

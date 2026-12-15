@@ -58,15 +58,17 @@ the chart.
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 
 /-- **From one surjective chart to every chart.** If the restriction of a quasi-coherent
@@ -77,7 +79,7 @@ The fibre product `W` of the two charts maps to both; `M|_W` is the Zariski pull
 hence of finite presentation, and it is also the pullback of `M|_{A'}` along a surjective étale,
 hence fpqc, covering, so Stacks 05B0 descends finite presentation to `A'`. -/
 theorem isFinitePresentation_restrictToChartScheme_of_isSurjective
-    (M : Modules.{u, u} B S hS Z hZ) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Z hZ) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (A : SmallEtale B S hS Z) (hsurj : IsSurjective B S hS A.obj.hom)
     (hA : (restrictToChartScheme B S hS Z hZ M A).IsFinitePresentation)
     (A' : SmallEtale B S hS Z) :
@@ -92,14 +94,14 @@ theorem isFinitePresentation_restrictToChartScheme_of_isSurjective
         (restrictToChartScheme B S hS Z hZ M A)) eb
   have : (restrictToChartScheme B S hS Z hZ M A').IsQuasicoherent :=
     isQuasicoherent_restrictToChartScheme B S hS ⟨Z, hZ⟩ M hM A'
-  let 𝒰etale : (chartScheme A').Cover.{0} (Scheme.precoverage @Etale) :=
-    Scheme.Cover.mkOfCovers PUnit.{1} (fun _ => chartScheme W) (fun _ => chartSchemeMap a)
+  let 𝒰etale : (chartScheme A').Cover.{0} (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers PUnit.{1} (fun _ => chartScheme W) (fun _ => chartSchemeMap a)
       (fun y => ⟨PUnit.unit, (hsurja.surj y).choose, (hsurja.surj y).choose_spec⟩)
       (fun _ => hetalea)
-  let 𝒰 : (chartScheme A').Cover.{0} Scheme.fpqcPrecoverage :=
+  let 𝒰 : (chartScheme A').Cover.{0} AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     { __ := 𝒰etale.toPreZeroHypercover
       mem₀ := ofArrows_mem_fpqcPrecoverage_of_surjective_etale (chartSchemeMap a) hsurja hetalea }
-  exact _root_.AlgebraicGeometry.isFinitePresentation_of_pullback_fpqcCover _ 𝒰
+  exact isFinitePresentation_of_pullback_fpqcCover _ 𝒰
     fun _ => SheafOfModules.IsFinitePresentation.of_iso hW ea.symm
 
 /-- **Finite presentation of a chart restriction may be read on one surjective chart.** The
@@ -112,7 +114,7 @@ The implication from one chart to all of them is
 converse needs only that an algebraic space has a chart surjective on points at all, namely its
 atlas. -/
 theorem exists_surjective_isFinitePresentation_iff_forall (M : Modules.{u, u} B S hS Z hZ)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (∃ A : SmallEtale B S hS Z, IsSurjective B S hS A.obj.hom ∧
         (restrictToChartScheme B S hS Z hZ M A).IsFinitePresentation) ↔
       ∀ A : SmallEtale B S hS Z, (restrictToChartScheme B S hS Z hZ M A).IsFinitePresentation := by
@@ -125,3 +127,4 @@ theorem exists_surjective_isFinitePresentation_iff_forall (M : Modules.{u, u} B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

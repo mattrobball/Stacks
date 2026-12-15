@@ -50,30 +50,32 @@ Both are morphisms `L~ ⋙ L(Spec c)^* ⋙ (−)_y ⟶ − ⊗ᴸ_A 𝒪_{Spec A
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedExtensionScalarsComp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSkyscraper
 
-variable {A A' : CommRingCat.{u}} (c : A ⟶ A') (y : (Spec A').carrier)
+variable {A A' : CommRingCat.{u}} (c : A ⟶ A') (y : (AlgebraicGeometry.Spec A').carrier)
 
 /-- **The first route: through `Spec A'`.** The derived stalk at `y` of `L(Spec c)^*(M̃^•)`,
 computed by the affine comparison square of Stacks 08DW part (2) and then by the derived stalk
 formula of Stacks 01HV at `A'`, as a morphism of functors on `D(A)` into derived extension of
 scalars along `A ⟶ 𝒪_{Spec A',y}`. -/
 public def derivedAffineTildeStalkLeft :
-    (tilde.functor A).mapDerivedCategory ⋙
-        (Stacks.Duality.derivedPullback (Spec.map c) ⋙ derivedStalkFunctor y) ⟶
+    (AlgebraicGeometry.tilde.functor A).mapDerivedCategory ⋙
+        (Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map c) ⋙ derivedStalkFunctor y) ⟶
       (totalDerivedExtensionScalars.{u, u, u} ((specGermRingHom A' y).comp c.hom)).functor :=
   (Functor.associator _ _ _).inv ≫
     Functor.whiskerRight (affinePullbackComparison A A' c).hom (derivedStalkFunctor y) ≫
@@ -87,16 +89,16 @@ computed by the derived stalk formula of Stacks 0098 for `Spec c` and then by St
 with the two extensions of scalars merged and transported along
 `AlgebraicGeometry.specGermRingHom_stalkMap`. -/
 public def derivedAffineTildeStalkRight :
-    (tilde.functor A).mapDerivedCategory ⋙
-        (Stacks.Duality.derivedPullback (Spec.map c) ⋙ derivedStalkFunctor y) ⟶
+    (AlgebraicGeometry.tilde.functor A).mapDerivedCategory ⋙
+        (Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map c) ⋙ derivedStalkFunctor y) ⟶
       (totalDerivedExtensionScalars.{u, u, u} ((specGermRingHom A' y).comp c.hom)).functor :=
-  Functor.whiskerLeft (tilde.functor A).mapDerivedCategory
-      (derivedPullbackStalkIso (Spec.map c) y).hom ≫
+  Functor.whiskerLeft (AlgebraicGeometry.tilde.functor A).mapDerivedCategory
+      (derivedPullbackStalkIso (AlgebraicGeometry.Spec.map c) y).hom ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (derivedTildeStalkIso A ((Spec.map c).base y)).inv
-      (totalDerivedExtensionScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).functor ≫
-    (derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((Spec.map c).base y))
-      ((Spec.map c).stalkMap y).hom).hom ≫
+    Functor.whiskerRight (derivedTildeStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).inv
+      (totalDerivedExtensionScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).functor ≫
+    (derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y))
+      ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).hom ≫
     eqToHom (congrArg (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor)
       (specGermRingHom_stalkMap c y))
 
@@ -135,3 +137,4 @@ public theorem derivedAffineTildeStalk_eq_of_comparison
 end AlgebraicGeometry
 
 end
+end Stacks

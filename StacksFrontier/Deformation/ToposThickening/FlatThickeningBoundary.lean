@@ -180,10 +180,11 @@ Nothing below asserts the content of 08MQ.
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u v₂ u₂ w vB uB wB vB' uB' wB' v' u' vS' uS' wS' e
@@ -219,7 +220,7 @@ def IsFlatOfFixedActionIdentity {X : RingedSite.{u, v, w}} {X' : RingedSite.{u',
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing j))) : Prop :=
   f'.IsFlat → (MorphismOfThickenings.ofFirstOrderThickenings j t f f' hj ht comm).IsStrict →
     IsFlatOverBase j f F →
-      ∀ E : Abelian.YonedaExtension ((structureRestrict j).obj F)
+      ∀ E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict j).obj F)
           ((structureRestrict j).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
               j)).flip.obj F).obj hj.I)) 0,
         (extensionActionMap hj E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -384,14 +385,14 @@ theorem boundary_underlyingExtensionClass_eq_obstruction
     (commh₃₂ : f₃.comp S.upperHorizontalHom = T.upperHorizontalHom.comp f₂)
     (hF : IsFlatOverBase i f F)
     (hMQ : S.IsIdealTensorShortExact T f f₁ f₂ f₃ commf₁ commf₂ commf₃ F hS)
-    (E₂ : Abelian.YonedaExtension
+    (E₂ : CategoryTheory.Abelian.YonedaExtension
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).obj
             S.lower.second.I)) 0)
     (hE₂ : (extensionActionMap S.lower.second E₂).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).obj S.lower.second.I))
-    (E₁ : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj S.lower.first.I)) 0)
     (u : E₂.Z.left ⟶ (S.lower.restrictedExtension E₁).Z.left)
@@ -494,3 +495,4 @@ end FirstOrderThickeningComplex
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -56,7 +56,7 @@ variable (A : Type u) [CommRing A] (I a : Ideal A)
 
 /-! ### The displayed map, and the colimit inclusion -/
 
-variable [IsNoetherianRing A] [F.IsCoherent] {V : OpensNearVanishing A I a}
+variable [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)] {V : OpensNearVanishing A I a}
 
 /-- The displayed map sends the colimit inclusion of a section on `V` to its comparison at `V`. -/
 private theorem comparisonMap_colimit_ι_apply {B : Type u} [CommRing B] (J b : Ideal B)
@@ -129,7 +129,7 @@ public def colimitιModuleMap (V : OpensNearVanishing A I a) :
         (sectionsNearVanishing A I a F).obj V => φ ≫
           colimit.ι (sectionsNearVanishing A I a F) V) rfl)
 
-omit [IsNoetherianRing A] [F.IsCoherent] in
+omit [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)] in
 /-- The linear map `colimitιModuleMap V` acts on sections as the colimit inclusion of `V`. -/
 public theorem colimitιModuleMap_apply (V : OpensNearVanishing A I a)
     (x : ToType ((sectionsNearVanishing A I a F).obj V)) :

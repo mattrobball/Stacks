@@ -2,6 +2,8 @@
 
 # The Stacks Project in Lean
 
+This fork of [AxiomMath’s Stacks library](https://github.com/AxiomMath/Stacks) places its Lean declarations under the `Stacks` namespace for use by the Hodge atoms project. The upstream license and attribution are retained.
+
 * [Website](https://stacks.axiommath.ai/)
 
 A Lean 4 (v4.37.0-rc1) formalization of [the Stacks Project](https://stacks.math.columbia.edu/), the open-source reference work on algebraic geometry, built on [Mathlib](https://github.com/leanprover-community/mathlib4). We have formalized every tag of the Stacks Project with formalizable content, and declarations are also tagged with the items of Grothendieck's *Éléments de géométrie algébrique* (EGA) and *Séminaire de géométrie algébrique* (SGA) that they prove (see §[EGA and SGA references](#ega-and-sga-references)). Examples, exercises and remarks that are not yet formalized are left as tasks for contributors (see §[Contributing](#contributing)). Lean's kernel checks every proof. There is no `sorry` and no `native_decide`.

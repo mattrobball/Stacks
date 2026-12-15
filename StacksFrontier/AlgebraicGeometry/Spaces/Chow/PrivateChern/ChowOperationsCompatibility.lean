@@ -39,13 +39,15 @@ The Chow groups are those whose rational equivalences are indexed in the univers
 * [Stacks Project, Tag 0EPA](https://stacks.math.columbia.edu/tag/0EPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -251,3 +253,4 @@ end Composition
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

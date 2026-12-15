@@ -32,13 +32,15 @@ cohomology ring `A^*(X)` (`AlgebraicGeometry.Space.ChowCohomologyAlgebra`) on `C
 * [Stacks Project, Tag 0ERZ](https://stacks.math.columbia.edu/tag/0ERZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PrivateChern
 
@@ -168,3 +170,4 @@ end Chern
 end AlgebraicGeometry.Space
 
 end
+end Stacks

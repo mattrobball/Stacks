@@ -122,14 +122,16 @@ source's `I𝒪` in `GlobalSectionsCompletionGenerated.lean`. The whole tag is
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -239,7 +241,7 @@ def derivedGlobalSectionsOver :
 `𝒪`-modules, as an `A`-module. This is [Stacks, Tag 015A] for `A`-linear global sections. -/
 def siteCohomologyOver (j : ℤ) :
     SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤ ModuleCat.{u} A :=
-  (moduleGlobalSectionsOver X A ρ).rightDerivedPlus j
+  (CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSectionsOver X A ρ) j)
 
 /-- `RΓ(𝒞, ℱ)` read in the unbounded derived category `D(A)`, which is where its derived
 completion along an ideal of `A` lives. -/
@@ -290,7 +292,7 @@ theorem exists_spectralSequence_derivedCompletion_globalSections
     (ρ : A →+* RingCat.sectionsSubring ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj)
     (F : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
-      fun L ↦ _root_.IsDerivedComplete I L
+      fun L ↦ Stacks.IsDerivedComplete I L
     ∃ (completion : DerivedCategory (ModuleCat.{u} A) ⥤ P.FullSubcategory)
       (M : CochainComplex.Filtered (ModuleCat.{u} A))
       (E : E₂CohomologicalSpectralSequence (ModuleCat.{u} A))
@@ -409,7 +411,7 @@ theorem exists_pages_derivedCompletion_globalSections
     (eK : DerivedCategory.Q.obj K ≅ (derivedCompletion X 𝓘).obj
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj F))
-    (Ires : K.CartanEilenbergResolution)
+    (Ires : (CochainComplex.CartanEilenbergResolution K))
     [HomologicalComplex₂.HasTotal
       ((((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex
         (ComplexShape.up ℤ)).mapHomologicalComplex (ComplexShape.up ℤ)).obj Ires.bicomplex)
@@ -447,3 +449,4 @@ end SecondSpectralSequence
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

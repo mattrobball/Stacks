@@ -50,18 +50,20 @@ instance `Stacks.Cohomology.SiteModules.moduleSheavesAbelian`, whose module univ
 * [Stacks Project, Tag 0CU0](https://stacks.math.columbia.edu/tag/0CU0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- A global section of a quasi-coherent `𝒪_X`-module `F` vanishing on an étale chart `U` whose
@@ -76,7 +78,7 @@ points of `U`, so `F'` is a submodule of that subsheaf, which has no weakly asso
 no weakly associated point (Stacks 0CTZ) and vanishes by Stacks 0CU0, and so does the section,
 which is the image of `1`. -/
 theorem eval_eq_zero_of_eval_eq_zero
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (U : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (U : SmallEtale B S
         hS X.obj)
     (hU : weaklyAssociatedPoints B S hS X F ⊆ Set.range (chartSchemeToPoints B S hS X.obj U))
     (s : F.sections) (hs : s.eval (op U) = 0) (W : SmallEtale B S hS X.obj) :
@@ -87,7 +89,7 @@ theorem eval_eq_zero_of_eval_eq_zero
   have hψ : F.unitHomEquiv (φ ≫ N.ι) = s := by
     rw [SheafOfModules.unitHomEquiv_comp_apply, Equiv.apply_symm_apply]
     rfl
-  have hI : (image (φ ≫ N.ι)).IsQuasicoherentOnSite :=
+  have hI : (SheafOfModules.IsQuasicoherentOnSite (image (φ ≫ N.ι))) :=
     isQuasicoherentOnSite_image_unconditional B S hS X.obj X.property (φ ≫ N.ι) inferInstance ‹_›
   have hzero : IsZero (image (φ ≫ N.ι)) :=
     isZero_of_weaklyAssociatedPoints_eq_empty B S hS X _
@@ -106,7 +108,7 @@ the image of `|U| → |X|`.  Then the restriction `Γ(X, F) → Γ(U, F)` of glo
 chart is injective. -/
 @[stacks 0CUP]
 theorem injective_sections_eval_of_weaklyAssociatedPoints_subset
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (U : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (U : SmallEtale B S
         hS X.obj)
     (weakAss_subset :
       weaklyAssociatedPoints B S hS X F ⊆ Set.range (chartSchemeToPoints B S hS X.obj U)) :
@@ -125,3 +127,4 @@ theorem injective_sections_eval_of_weaklyAssociatedPoints_subset
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -175,7 +175,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -200,8 +200,8 @@ This is the companion of [Stacks, Tag 0CYP] for a proper morphism over a fixed b
 for a base change of that base. -/
 @[ega "II 5.4.10" "more general", ega "III 5.3.5" "partial"]
 public theorem isProperOver_preimage_of_isProper {Y X S : Scheme.{u}} (π : Y ⟶ X) [IsProper π]
-    (f : X ⟶ S) [LocallyOfFiniteType f] (Z : Closeds X) (hZ : IsProperOver f Z) :
-    IsProperOver (π ≫ f) (Z.preimage π.continuous) := by
+    (f : X ⟶ S) [LocallyOfFiniteType f] (Z : Closeds X) (hZ : AlgebraicGeometry.IsProperOver f Z) :
+    AlgebraicGeometry.IsProperOver (π ≫ f) (Z.preimage π.continuous) := by
   let Iv := Scheme.IdealSheafData.vanishingIdeal Z
   let J := Iv.comap π
   let m : J.subscheme ⟶ Iv.subscheme := (Iv.comapIso π).hom ≫ pullback.snd π Iv.subschemeι
@@ -212,7 +212,7 @@ public theorem isProperOver_preimage_of_isProper {Y X S : Scheme.{u}} (π : Y �
   have hJproper : IsProper (J.subschemeι ≫ π ≫ f) := by
     rw [← Category.assoc, hcomap.w, Category.assoc]
     infer_instance
-  refine (isProperOver_iff_exists_isProper (π ≫ f) (Z.preimage π.continuous)).2
+  refine (AlgebraicGeometry.isProperOver_iff_exists_isProper (π ≫ f) (Z.preimage π.continuous)).2
     ⟨J, ?_, hJproper⟩
   rw [show J = Iv.comap π from rfl, Scheme.IdealSheafData.support_comap]
   exact Closeds.ext (by simpa using Scheme.IdealSheafData.coe_support_vanishingIdeal Z ▸ rfl)
@@ -272,7 +272,7 @@ public theorem exists_iso_of_bijective_completionFunctor_map {X : Scheme.{u}}
 section Comparison
 
 variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-  {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Spec (.of A))
+  {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Spec (.of A))
   [LocallyOfFiniteType f] (π : Y ⟶ X) [IsProper π]
 
 /-- **The descent of the source's `β`, over a base morphism that is not proper.** Let `A` be a
@@ -308,10 +308,10 @@ public theorem exists_pullbackCompletionDescent_of_hasProperSupport
         ((completionFunctor X (baseIdealSheaf A I f)).obj 𝒜) ≅
       (completionFunctor Y ((baseIdealSheaf A I f).comap π)).obj 𝓕) :
     Nonempty ((Scheme.Modules.pullback π).obj 𝒜.obj ≅ 𝓕.obj) := by
-  have : 𝒜.obj.IsCoherent := 𝒜.property
-  have : 𝓕.obj.IsCoherent := 𝓕.property
-  have : 𝒜.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := 𝒜.obj)
-  have : ((pullbackCoherentModules π).obj 𝒜).obj.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent 𝒜.obj) := 𝒜.property
+  have : (Root.SheafOfModules.IsCoherent 𝓕.obj) := 𝓕.property
+  have : 𝒜.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := 𝒜.obj)
+  have : (Root.SheafOfModules.IsCoherent ((pullbackCoherentModules π).obj 𝒜).obj) :=
     ((pullbackCoherentModules π).obj 𝒜).property
   -- the pullback of the algebraization still has support proper over `A`
   -- one closed subscheme of `Y` proper over `A` carries both modules
@@ -437,7 +437,7 @@ machine-checked — the defect is a fact about the `hc` phrasing, and the module
 of why that phrasing cannot travel with the deletion of properness of the base morphism is only
 worth as much as a proof. Nothing in the library depends on it. -/
 public def IsDirectImageComparisonDefective : Prop :=
-  ∀ {Y X : Scheme.{u}} [IsNoetherian Y] [IsNoetherian X]
+  ∀ {Y X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian X]
     (π : Y ⟶ X) [IsProper π] (𝓙 𝒦 : X.IdealSheafData)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf)
     (𝓖 : CoherentAdicSystems 𝓙),
@@ -476,7 +476,7 @@ See the module docstring for where the defect comes from, why
 which the live `Stacks.Algebraization.IsDirectImageComparison` now carries, so that what is
 refuted below is the locally restated pre-repair form. -/
 public theorem essImage_of_isDirectImageComparison (h : IsDirectImageComparisonDefective.{u})
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (π : Y ⟶ X) [IsProper π]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (π : Y ⟶ X) [IsProper π]
     (𝓙 : X.IdealSheafData) (𝓖 : CoherentAdicSystems 𝓙)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf)
     (β : (coherentAdicPullback π 𝓙).obj 𝓖 ≅ (completionFunctor Y (𝓙.comap π)).obj 𝓕) :
@@ -485,7 +485,7 @@ public theorem essImage_of_isDirectImageComparison (h : IsDirectImageComparisonD
   -- at `𝒦 = ⊤` the condition `hc` asks for nothing, there being no algebraization
   obtain ⟨α, t, ht, hkc⟩ := h π 𝓙 ⊤ 𝓕 𝓖 β (fun 𝒜 e => absurd ⟨𝒜, ⟨e.symm⟩⟩ hE)
   -- annihilation by a power of the unit ideal sheaf is vanishing
-  have hzero : ∀ (M : X.Modules) [M.IsCoherent],
+  have hzero : ∀ (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)],
       idealPowerMultiple (⊤ : X.IdealSheafData) t M = ⊥ → IsZero M := by
     intro M _ hann
     have hsupp := (AlgebraicGeometry.exists_idealPowerMultiple_eq_bot_iff_supp_subset
@@ -495,14 +495,16 @@ public theorem essImage_of_isDirectImageComparison (h : IsDirectImageComparisonD
       (Set.subset_empty_iff.1 (by simpa using hsupp))
   have hiso : ∀ k : ℕ, IsIso (α.app (op k)) := by
     intro k
-    have : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op k)) := 𝓖.property.1 k
-    have : _root_.SheafOfModules.IsCoherent.{u}
+    have : Root.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op k)) := 𝓖.property.1 k
+    have : Root.SheafOfModules.IsCoherent.{u}
         (((completionFunctor X 𝓙).obj (properPushforwardCoherent π 𝓕)).obj.obj (op k)) :=
       ((completionFunctor X 𝓙).obj (properPushforwardCoherent π 𝓕)).property.1 k
-    have := AlgebraicGeometry.isCoherent_kernel (α.app (op k))
-    have := AlgebraicGeometry.isCoherent_cokernel (α.app (op k))
-    have : Mono (α.app (op k)) := (Preadditive.mono_iff_isZero_kernel _).2 (hzero _ (hkc k).1)
-    have : Epi (α.app (op k)) := Preadditive.epi_of_isZero_cokernel _ (hzero _ (hkc k).2)
+    have hKernel := AlgebraicGeometry.isCoherent_kernel (α.app (op k))
+    have hCokernel := AlgebraicGeometry.isCoherent_cokernel (α.app (op k))
+    have : Mono (α.app (op k)) :=
+      (Preadditive.mono_iff_isZero_kernel _).2 (@hzero _ hKernel (hkc k).1)
+    have : Epi (α.app (op k)) :=
+      Preadditive.epi_of_isZero_cokernel _ (@hzero _ hCokernel (hkc k).2)
     exact isIso_of_mono_of_epi _
   have : ∀ n : ℕᵒᵖ, IsIso (α.app n) := fun n => hiso n.unop
   have : IsIso α := NatIso.isIso_of_isIso_app α

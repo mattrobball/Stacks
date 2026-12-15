@@ -132,7 +132,7 @@ universe u v w t
 /-- Flatness over a base ring survives localization at a multiplicative subset of an
 intermediate algebra:  if `N` is an `S`-module flat over `R` and `T ⊆ S` is a submonoid, then
 the localization `T⁻¹N` is again flat over `R`. -/
-theorem Module.Flat.of_isLocalizedModule_tower
+theorem _root_.Stacks.Module.Flat.of_isLocalizedModule_tower
     {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S]
     {N : Type w} [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Flat R N] (T : Submonoid S) {N' : Type t} [AddCommGroup N'] [Module S N']
@@ -152,7 +152,7 @@ theorem Module.Flat.of_isLocalizedModule_tower
 
 namespace Stacks.WeaklyAssociatedPrimes
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 section Localized
 
@@ -367,7 +367,7 @@ used a second time, to make `q` finitely generated modulo `𝔪_R S`. -/
 theorem isAssociatedPrimeStacks_quotient_of_isWeaklyAssociatedPrime_tensorProduct
     [Module.FinitePresentation S N] [Module.Flat R N]
     [IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     {q : Ideal S} [q.IsPrime]
     (hIq : Ideal.map (algebraMap R S) (maximalIdeal R) ≤ q)
     (hq : IsWeaklyAssociatedPrime S (N ⊗[R] M) q) :
@@ -389,7 +389,7 @@ theorem isAssociatedPrimeStacks_quotient_of_isWeaklyAssociatedPrime_tensorProduc
     exact IsLocalization.isNoetherianRing
       (Algebra.algebraMapSubmonoid (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))
         q.primeCompl) _ inferInstance
-  have hRB : (algebraMap R (Localization.AtPrime q)).EssentiallyOfFinitePresentation := by
+  have hRB : (RingHom.EssentiallyOfFinitePresentation (algebraMap R (Localization.AtPrime q))) := by
     rw [IsScalarTower.algebraMap_eq R S (Localization.AtPrime q)]
     exact essFinitePresentation_comp hS
       (RingHom.EssentiallyOfFinitePresentation.of_isLocalization (C := S) q.primeCompl)
@@ -426,7 +426,7 @@ not proved:  it needs `N` to be projective over `R`, for which the source invoke
 theorem isWeaklyAssociatedPrime_maximalIdeal_and_isAssociatedPrimeStacks_fibre
     [Module.FinitePresentation S N] [Module.Flat R N]
     [IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (hfin : (weaklyAssociatedPrimes R M).Finite) {q : Ideal S} [q.IsPrime]
     (hIq : Ideal.map (algebraMap R S) (maximalIdeal R) ≤ q)
     (hq : IsWeaklyAssociatedPrime S (N ⊗[R] M) q) :
@@ -442,7 +442,7 @@ hypothesis on `WeakAss_R(M)` traded for finite generation of the maximal ideal o
 theorem isWeaklyAssociatedPrime_maximalIdeal_and_isAssociatedPrimeStacks_fibre_of_fg
     [Module.FinitePresentation S N] [Module.Flat R N]
     [IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (hfg : (maximalIdeal R).FG) {q : Ideal S} [q.IsPrime]
     (hIq : Ideal.map (algebraMap R S) (maximalIdeal R) ≤ q)
     (hq : IsWeaklyAssociatedPrime S (N ⊗[R] M) q) :
@@ -515,7 +515,7 @@ Noetherian with the closed fibre finite over it, so there are finitely many such
 ([Stacks, Tag 00LC]);  a prime containing `𝔪_A B` is recovered from its image. -/
 theorem finite_isWeaklyAssociatedPrime_map_maximalIdeal_le
     {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Algebra A B]
-    [Algebra.FiniteType A B] (hAB : (algebraMap A B).EssentiallyOfFinitePresentation)
+    [Algebra.FiniteType A B] (hAB : (RingHom.EssentiallyOfFinitePresentation (algebraMap A B)))
     {N : Type w} [AddCommGroup N] [Module B N] [Module A N] [IsScalarTower A B N]
     [Module.FinitePresentation B N] [Module.Flat A N] :
     {J : Ideal B | IsWeaklyAssociatedPrime B N J ∧

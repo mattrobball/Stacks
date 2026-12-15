@@ -27,6 +27,7 @@ that each point merely has *some* quasi-compact neighbourhood.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0068 "a locally quasi-compact space" LocallyCompactSpace
 
 /-- A continuous open surjection carries a fundamental system of quasi-compact open
@@ -46,3 +47,4 @@ theorem IsOpenMap.hasBasis_nhds_isOpen_isCompact {X Y : Type*} [TopologicalSpace
     exact ⟨f '' U, ⟨hopen U hU, hUc.image hcont, ⟨x, hxU, rfl⟩⟩, Set.Subset.rfl⟩
   · rintro V ⟨hV, -, hxV⟩
     exact hV.mem_nhds hxV
+end Stacks

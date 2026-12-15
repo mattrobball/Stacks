@@ -45,15 +45,17 @@ For the vector bundle `p : E = \underline{Spec}_W(Sym(ℰ)) ⟶ W` of a finite l
 * [Stacks Project, Tag 03KP](https://stacks.math.columbia.edu/tag/03KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sections of a relative spectrum -/
 
@@ -194,3 +196,4 @@ def vectorBundleZeroLocus : ClosedSubspaces B S hS (vectorBundle B S hS W F).obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

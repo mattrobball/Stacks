@@ -28,6 +28,7 @@ domain or a nonzero module; the statement here needs neither, and over the zero 
 are empty.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **The support of a commutative ring as a module over itself is its whole prime spectrum**:
@@ -106,3 +107,4 @@ public theorem Module.supportDim_eq_of_semilinearEquiv {A B : Type*} [CommRing A
   exact Order.krullDim_eq_of_orderIso τ
 
 end
+end Stacks

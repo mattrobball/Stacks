@@ -33,15 +33,17 @@ in both directions exist.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The values of the terminal presheaf on the big fppf site of `S` are subsingletons. -/
 theorem subsingleton_terminal_obj (V : (BigFppfOver B S hS)ᵒᵖ) :
@@ -194,3 +196,4 @@ theorem solution_of_isClosedSubspace (c : ContractionSituation B S hS)
   exact hX.2
 
 end AlgebraicGeometry.Artin.ContractionSituation
+end Stacks

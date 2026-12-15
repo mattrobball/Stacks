@@ -231,7 +231,7 @@ def torEulerCharacteristic (A : Type u) [CommRing A] (M N : Type u)
 characteristic of the pair `(A ⧸ I, M)`. -/
 theorem localIntersectionMultiplicity_eq_torEulerCharacteristic {A : Type u} [CommRing A]
     (I : Ideal A) (M : Type u) [AddCommGroup M] [Module A M] :
-    I.localIntersectionMultiplicity M = torEulerCharacteristic A (A ⧸ I) M :=
+    (Stacks.Ideal.localIntersectionMultiplicity I M) = torEulerCharacteristic A (A ⧸ I) M :=
   rfl
 
 /-- A module supported in the closed point has support of dimension at most zero. -/

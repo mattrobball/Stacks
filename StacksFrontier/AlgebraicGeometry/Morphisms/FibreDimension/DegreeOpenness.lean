@@ -52,9 +52,10 @@ at all, and the source's convention that such a fibre has infinite degree has to
 * [Stacks Project, Tag 086R](https://stacks.math.columbia.edu/tag/086R)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
@@ -496,3 +497,4 @@ public theorem exists_antitone_opens_iff_fiber_degree_ge {X S : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

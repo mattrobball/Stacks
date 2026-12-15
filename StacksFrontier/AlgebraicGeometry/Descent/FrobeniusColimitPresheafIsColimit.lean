@@ -56,16 +56,18 @@ nose.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **The Frobenius tower of the structure sheaf, read as a diagram of presheaves of rings.**
 Its colimit is `AlgebraicGeometry.frobeniusRingPresheaf`, the objectwise filtered colimit
@@ -79,8 +81,8 @@ noncomputable def frobeniusRingPresheafDiagram :
 lemma frobeniusRingPresheafDiagram_map_succ (m : ℕ) :
     (frobeniusRingPresheafDiagram X p hX).map (homOfLE (Nat.le_add_right m 1)) =
       (frobeniusRingSheafHom X p hX).hom :=
-  congrArg (fun t : X.ringSheafOnOpens ⟶ X.ringSheafOnOpens ↦ t.hom)
-    (endoSequence_map_succ (frobeniusRingSheafHom X p hX) m)
+  congrArg (fun t : (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶ (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ↦ t.hom)
+    (CategoryTheory.Limits.endoSequence_map_succ (frobeniusRingSheafHom X p hX) m)
 
 /-- **The `j`-th power of Frobenius followed by any transition of the tower, read on presheaves
 of rings, is the power at the target index.** This is the compatibility which makes the powers
@@ -98,7 +100,7 @@ lemma frobeniusRingSheafIter_hom_comp_frobeniusRingPresheafDiagram_map (n : ℕ)
     exact Category.comp_id _
   | succ j' h ih =>
     intro g
-    exact comp_map_succ_step (frobeniusRingPresheafDiagram X p hX)
+    exact CategoryTheory.Limits.comp_map_succ_step (frobeniusRingPresheafDiagram X p hX)
       (frobeniusRingSheafIter X p hX j).hom (homOfLE (Nat.add_le_add_left h n))
       (homOfLE (Nat.le_add_right (n + j') 1)) g (Subsingleton.elim _ _)
       (frobeniusRingSheafIter X p hX j').hom (ih (homOfLE (Nat.add_le_add_left h n)))
@@ -111,8 +113,8 @@ lemma frobeniusRingSheafIter_hom_comp_frobeniusRingPresheafDiagram_map (n : ℕ)
 is the stage-`n + j` coprojection `𝒪_X ⟶ colim_j 𝒪_X`, which is the leg 0EXB's cocone is built
 from. -/
 noncomputable def frobeniusRingPresheafShiftedCocone (n : ℕ) :
-    Cocone (natShift n ⋙ frobeniusRingPresheafDiagram X p hX) :=
-  (colimit.cocone (frobeniusRingPresheafDiagram X p hX)).whisker (natShift n)
+    Cocone (CategoryTheory.Limits.natShift n ⋙ frobeniusRingPresheafDiagram X p hX) :=
+  (colimit.cocone (frobeniusRingPresheafDiagram X p hX)).whisker (CategoryTheory.Limits.natShift n)
 
 /-- The leg at `j` of `AlgebraicGeometry.frobeniusRingPresheafShiftedCocone` at `n` is the
 coprojection `AlgebraicGeometry.frobeniusRingPresheafι` at stage `n + j`. -/
@@ -125,26 +127,26 @@ lemma frobeniusRingPresheafShiftedCocone_ι_app (n j : ℕ) :
 `ℕ`. -/
 noncomputable def isColimitFrobeniusRingPresheafShiftedCocone (n : ℕ) :
     IsColimit (frobeniusRingPresheafShiftedCocone X p hX n) :=
-  isColimitWhiskerNatShift (frobeniusRingPresheafDiagram X p hX)
+  CategoryTheory.Limits.isColimitWhiskerNatShift (frobeniusRingPresheafDiagram X p hX)
     (colimit.isColimit (frobeniusRingPresheafDiagram X p hX)) n
 
 /-- The powers of Frobenius are a family of morphisms over the shifted tower. -/
 lemma frobeniusRingSheafIter_hom_comp_shifted_map (n : ℕ) {j j' : ℕ} (f : j ⟶ j') :
     (frobeniusRingSheafIter X p hX j).hom ≫
-        (natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map f =
+        (CategoryTheory.Limits.natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map f =
       (frobeniusRingSheafIter X p hX j').hom :=
   frobeniusRingSheafIter_hom_comp_frobeniusRingPresheafDiagram_map X p hX n (leOfHom f)
-    ((natShift n).map f)
+    ((CategoryTheory.Limits.natShift n).map f)
 
 /-- A single step of the shifted tower is Frobenius. -/
 lemma frobeniusRingPresheafShifted_map_succ (n j : ℕ) :
-    (natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map (homOfLE (Nat.le_add_right j 1)) =
+    (CategoryTheory.Limits.natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map (homOfLE (Nat.le_add_right j 1)) =
       (frobeniusRingSheafHom X p hX).hom := by
-  rw [Functor.comp_map, Subsingleton.elim ((natShift n).map (homOfLE (Nat.le_add_right j 1)))
+  rw [Functor.comp_map, Subsingleton.elim ((CategoryTheory.Limits.natShift n).map (homOfLE (Nat.le_add_right j 1)))
     (homOfLE (Nat.le_add_right (n + j) 1))]
   exact frobeniusRingPresheafDiagram_map_succ X p hX (n + j)
 
-variable (M : PresheafOfModules.{u} X.ringSheafOnOpens.obj)
+variable (M : PresheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
 
 /-- **The transition morphism of 0EXB's diagram is the base change along the transition of the
 shifted tower.** The two differ only in which of the two equal morphisms `𝒪_X ⟶ 𝒪_X` the base
@@ -153,14 +155,14 @@ lemma frobeniusPresheafExtendIterMap_eq_baseChangeTo (n j : ℕ) :
     frobeniusPresheafExtendIterMap X p hX M j =
       Stacks.NoncommChangeOfRings.Presheaf.baseChangeTo
         (frobeniusRingSheafIter X p hX j).hom
-        ((natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map
+        ((CategoryTheory.Limits.natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map
           (homOfLE (Nat.le_add_right j 1))) M
         (frobeniusRingSheafIter X p hX (j + 1)).hom
         (frobeniusRingSheafIter_hom_comp_shifted_map X p hX n
           (homOfLE (Nat.le_add_right j 1))) :=
   Stacks.NoncommChangeOfRings.Presheaf.baseChangeTo_congr
     (frobeniusRingSheafIter X p hX j).hom (frobeniusRingSheafHom X p hX).hom M
-    ((natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map
+    ((CategoryTheory.Limits.natShift n ⋙ frobeniusRingPresheafDiagram X p hX).map
       (homOfLE (Nat.le_add_right j 1)))
     (frobeniusRingPresheafShifted_map_succ X p hX n j).symm
     (frobeniusRingSheafIter X p hX (j + 1)).hom
@@ -195,7 +197,7 @@ coprojections at stage `n + j`. This is the last mathematical input of Stacks Ta
 noncomputable def isColimit_frobeniusPresheafCocone (n : ℕ) :
     IsColimit (frobeniusPresheafCocone X p hX M n) :=
   Stacks.NoncommChangeOfRings.Presheaf.isColimitNatSeqCocone
-    (𝔅 := natShift n ⋙ frobeniusRingPresheafDiagram X p hX)
+    (𝔅 := CategoryTheory.Limits.natShift n ⋙ frobeniusRingPresheafDiagram X p hX)
     (c := frobeniusRingPresheafShiftedCocone X p hX n)
     (fun j ↦ (frobeniusRingSheafIter X p hX j).hom)
     (fun {_ _} f ↦ frobeniusRingSheafIter_hom_comp_shifted_map X p hX n f)
@@ -210,3 +212,4 @@ noncomputable def isColimit_frobeniusPresheafCocone (n : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

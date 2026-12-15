@@ -47,11 +47,13 @@ representability of `f` by Stacks 04SY, as the source says.
 * [Stacks Project, Tag 04TC](https://stacks.math.columbia.edu/tag/04TC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -64,23 +66,23 @@ the categories fibred in setoids of interest (see the implementation notes); the
 by `AlgebraicGeometry.Stack.isoClassMap_holdsOnEverySchemePoint_iff_model`, at an arbitrary
 universe of total objects. -/
 theorem isoClassMap_holdsOnEverySchemePoint_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    {𝒳 𝒴 : CatFiberedInSetoids.{u, v, u + 1, u} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (a : 𝒳.val.p.isoClassPresheaf ⟶ 𝒴.val.p.isoClassPresheaf)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInSetoids.{u, v, u + 1, u} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    (a : (CategoryTheory.Functor.isoClassPresheaf 𝒳.val.p) ⟶ (CategoryTheory.Functor.isoClassPresheaf 𝒴.val.p))
     (ha : ∀ (U : BigFppfOver B S hS) (x : 𝒳.val.p.Fiber U),
-      a.app (Opposite.op U) (Functor.isoClassMk 𝒳.val.p x) =
-        Functor.isoClassMk 𝒴.val.p
-          ((Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p
-            (CatFiberedInGroupoids.homFunctor f)
-            (CatFiberedInGroupoids.homFunctor_comp_p f) U).obj x))
+      a.app (Opposite.op U) (CategoryTheory.Functor.isoClassMk 𝒳.val.p x) =
+        CategoryTheory.Functor.isoClassMk 𝒴.val.p
+          ((CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) U).obj x))
     (hf : IsRepresentableByAlgebraicSpaces B S hS
-      (CatFiberedInSetoids.inclusion.map f).hom) :
+      (CategoryTheory.CatFiberedInSetoids.inclusion.map f).hom) :
     Space.HasProperty B S hS P a
         ((isoClassMap_isRepresentableByAlgebraicSpaces_iff B S hS f a ha).mpr hf) ↔
-      HasRelativeProperty B S hS P (CatFiberedInSetoids.inclusion.map f) hf := by
+      HasRelativeProperty B S hS P (CategoryTheory.CatFiberedInSetoids.inclusion.map f) hf := by
   have harep := (isoClassMap_isRepresentableByAlgebraicSpaces_iff B S hS f a ha).mpr hf
   have hX : Functor.IsEquivalence (isoClassBasedFunctor B S hS 𝒳).toFunctor :=
     (isoClassEquivalenceOver B S hS 𝒳).toEquivalence.isEquivalence_functor
@@ -88,10 +90,10 @@ theorem isoClassMap_holdsOnEverySchemePoint_iff
     (isoClassEquivalenceOver B S hS 𝒴).toEquivalence.isEquivalence_functor
   exact (holdsOnEverySchemePoint_iff_hasRelativeProperty B S hS P a harep).trans
     (@hasRelativeProperty_iff_of_equivalences' B S hS
-      (CatFiberedInSetoids.inclusion.obj 𝒳) (CatFiberedInSetoids.inclusion.obj 𝒴)
-      (fibredCategory B S hS 𝒳.val.p.isoClassPresheaf)
-      (fibredCategory B S hS 𝒴.val.p.isoClassPresheaf) P _ _
-      (CatFiberedInSetoids.inclusion.map f) (associatedMap B S hS a).val
+      (CategoryTheory.CatFiberedInSetoids.inclusion.obj 𝒳) (CategoryTheory.CatFiberedInSetoids.inclusion.obj 𝒴)
+      (fibredCategory B S hS (CategoryTheory.Functor.isoClassPresheaf 𝒳.val.p))
+      (fibredCategory B S hS (CategoryTheory.Functor.isoClassPresheaf 𝒴.val.p)) P _ _
+      (CategoryTheory.CatFiberedInSetoids.inclusion.map f) (associatedMap B S hS a).val
       (isoClassBasedFunctor B S hS 𝒳) (isoClassBasedFunctor B S hS 𝒴)
       (isoClassComparisonIso B S hS f a ha) hX hY
       ((isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS a).mp harep) hf)
@@ -99,3 +101,4 @@ theorem isoClassMap_holdsOnEverySchemePoint_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

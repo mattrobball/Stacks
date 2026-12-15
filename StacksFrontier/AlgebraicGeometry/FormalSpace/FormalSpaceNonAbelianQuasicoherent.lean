@@ -55,9 +55,10 @@ the registered site of Stacks 06WG. The variant
 * [Stacks Project, Tag 06WG](https://stacks.math.columbia.edu/tag/06WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -78,6 +79,7 @@ theorem not_nonempty_abelian_of_equivalence {Q : Type u₁} [Category.{v₁} Q]
 end CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v w m r s
 
@@ -98,9 +100,9 @@ The universe of the complete modules is carried by an auxiliary module `E` with 
 equivalence `E ≃ₗ[R] R`, exactly as in Stacks 07JR; see
 `Stacks.Examples.not_abelian_iAdicallyCompleteModuleCat_of_principal`. -/
 theorem not_abelian_quasicoherentModules_of_equivalence
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (R : Type r) [CommRing R] [IsNoetherianRing R] [NoZeroDivisors R]
     (I : Ideal R) (hR : IsAdicComplete I R) (π : R) (hIspan : I = Ideal.span {π})
     (hπ : π ≠ 0) (hπnonunit : ¬ IsUnit π)
@@ -108,10 +110,11 @@ theorem not_abelian_quasicoherentModules_of_equivalence
     (e : FibredSite.quasicoherentModules.{u, v, w, m} B S hS p hp ≌
       Stacks.Examples.IAdicallyCompleteModuleCat.{s} R I) :
     ¬ Nonempty (Abelian (FibredSite.quasicoherentModules.{u, v, w, m} B S hS p hp)) :=
-  not_nonempty_abelian_of_equivalence e
+  CategoryTheory.not_nonempty_abelian_of_equivalence e
     (Stacks.Examples.not_abelian_iAdicallyCompleteModuleCat_of_principal R I hR π hIspan
       hπ hπnonunit E eER)
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

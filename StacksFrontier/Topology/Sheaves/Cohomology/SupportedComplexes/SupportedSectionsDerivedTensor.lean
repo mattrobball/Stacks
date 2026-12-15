@@ -122,7 +122,7 @@ the composite passes through it in both directions.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula

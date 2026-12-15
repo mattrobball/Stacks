@@ -39,19 +39,21 @@ first projections.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two generalities about base change in an over category -/
 
 /-- **A morphism into a base change is determined by its first projection.** The second
 projection of such a morphism is its structure morphism, so the first is all that is free. -/
-lemma overPullback_hom_ext {T S' : Scheme.{u}} {r : S' ⟶ T} {W : Over T} {A : Over S'}
+lemma overPullback_hom_ext {T S' : AlgebraicGeometry.Scheme.{u}} {r : S' ⟶ T} {W : Over T} {A : Over S'}
     {m n : A ⟶ (Over.pullback r).obj W}
     (h : m.left ≫ pullback.fst W.hom r = n.left ≫ pullback.fst W.hom r) : m = n := by
   apply Over.OverMorphism.ext
@@ -60,7 +62,7 @@ lemma overPullback_hom_ext {T S' : Scheme.{u}} {r : S' ⟶ T} {W : Over T} {A : 
 
 /-- **The first projection of a reindexing isomorphism between two iterated base changes along
 the same composite.** -/
-lemma overPullbackCompIso_trans_symm_hom_left_fst {S₁ S₂ S₃ T : Scheme.{u}} (p₁ : S₁ ⟶ T)
+lemma overPullbackCompIso_trans_symm_hom_left_fst {S₁ S₂ S₃ T : AlgebraicGeometry.Scheme.{u}} (p₁ : S₁ ⟶ T)
     (q₁ : S₃ ⟶ S₁) (p₂ : S₂ ⟶ T) (q₂ : S₃ ⟶ S₂) (r : S₃ ⟶ T) (h₁ : q₁ ≫ p₁ = r)
     (h₂ : q₂ ≫ p₂ = r) (W : Over T) :
     (overPullbackCompIso p₁ q₁ r h₁ W ≪≫
@@ -72,7 +74,7 @@ lemma overPullbackCompIso_trans_symm_hom_left_fst {S₁ S₂ S₃ T : Scheme.{u}
 
 namespace LimitDatum
 
-variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
+variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ AlgebraicGeometry.Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
   {cX : Cone 𝒳} {cS : Cone 𝒮} (f : cX.pt ⟶ cS.pt)
   (hf : ∀ i, cX.π.app i ≫ φ.app i = f ≫ cS.π.app i)
 
@@ -134,8 +136,8 @@ abbrev sqReindexIso {i j : I} (m : j ⟶ i) (V : Over (𝒳.obj i))
 /-! ### Reindexing along the triple fibre product -/
 
 /-- Precomposing the cone leg of the triple fibre product with its first projection. -/
-private theorem triCone_π_comp_fst_comp {Z : Scheme.{u}} (i : I)
-    (k : pullback (φ.app i) (φ.app i) ⟶ Z) :
+private theorem triCone_π_comp_fst_comp {Z : AlgebraicGeometry.Scheme.{u}} (i : I)
+    (k : Limits.pullback (φ.app i) (φ.app i) ⟶ Z) :
     (triCone φ f hf).π.app i ≫ pullback.fst ((sqToBase φ).app i) (φ.app i) ≫ k =
       pullback.fst (sqToBaseLimit φ f hf) f ≫ (sqCone φ f hf).π.app i ≫ k := by
   rw [← Category.assoc,
@@ -172,8 +174,8 @@ theorem triCone_π_comp_tripleBaseThd (i : I) :
     (sqCone_π_comp_sqToBase φ f hf) hf i
 
 /-- Precomposing a transition morphism of the triple fibre products with the first projection. -/
-private theorem triDiagram_map_comp_fst_comp {Z : Scheme.{u}} {i j : I} (e : j ⟶ i)
-    (k : pullback (φ.app i) (φ.app i) ⟶ Z) :
+private theorem triDiagram_map_comp_fst_comp {Z : AlgebraicGeometry.Scheme.{u}} {i j : I} (e : j ⟶ i)
+    (k : Limits.pullback (φ.app i) (φ.app i) ⟶ Z) :
     (triDiagram φ).map e ≫ pullback.fst ((sqToBase φ).app i) (φ.app i) ≫ k =
       pullback.fst ((sqToBase φ).app j) (φ.app j) ≫ (sqDiagram φ).map e ≫ k := by
   rw [← Category.assoc, FibreProductLimit.diagram_map_fst (sqToBase φ) φ e, Category.assoc]
@@ -358,3 +360,4 @@ end LimitDatum
 end AlgebraicGeometry
 
 end
+end Stacks

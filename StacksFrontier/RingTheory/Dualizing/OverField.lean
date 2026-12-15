@@ -41,9 +41,10 @@ machinery of `Dualizing.Complex` has enough injectives.
 * [Stacks Project, Tag 0A7L](https://stacks.math.columbia.edu/tag/0A7L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -102,7 +103,7 @@ theorem simple_bounded_iso_shift_field
     exact Simple.not_isZero (∐ G)
       ((IsZero.iff_id_eq_zero _).mpr (Sigma.hom_ext _ _ fun n => by simp [h]))
   have : IsSplitMono (Sigma.ι G n) := IsSplitMono.mk'
-    ⟨Sigma.desc (Pi.single n (𝟙 (G n))), by simp⟩
+    ⟨Limits.Sigma.desc (Pi.single n (𝟙 (G n))), by simp⟩
   have : IsIso (Sigma.ι G n) := isIso_of_mono_of_ne_zero hn
   let j : M ≅ G n := e ≪≫ (asIso (Sigma.ι G n)).symm
   have : Simple (G n) := Simple.of_iso j.symm
@@ -132,3 +133,4 @@ theorem simple_bounded_iso_shift_field
 end Dualizing
 
 end
+end Stacks

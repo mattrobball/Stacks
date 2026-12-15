@@ -27,6 +27,7 @@ Stacks 0E5T and Stacks 0E5Q.
 * `AlgebraicGeometry.Space.isIso_quasicoherentDerivedCompareWithPullback_app_of_preservesCoproducts`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
@@ -41,19 +42,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated.K0
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated.K0
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
   Stacks.SmallDerivedCategory.hasColimitsOfShape_discrete_derivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The map of Stacks 0E5P is invertible as soon as it is on perfect objects and `a` commutes
 with direct sums** (the argument of Stacks 0E5U). Let `f : X ⟶ Y` be a morphism of quasi-compact
@@ -181,3 +183,4 @@ theorem isIso_quasicoherentDerivedCompareWithPullback_app_of_preservesCoproducts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

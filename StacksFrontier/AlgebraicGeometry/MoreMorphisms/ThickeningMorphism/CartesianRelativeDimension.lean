@@ -90,7 +90,7 @@ private theorem image_mem_irreducibleComponents_of_homeomorph {A B : Type*} [Top
 /-- Equidimensionality is invariant under a homeomorphism: the homeomorphism matches the
 irreducible components of the two spaces and preserves their dimensions. -/
 private theorem equidimensional_iff_of_homeomorph {A B : Type*} [TopologicalSpace A]
-    [TopologicalSpace B] (e : A ≃ₜ B) : Equidimensional A ↔ Equidimensional B := by
+    [TopologicalSpace B] (e : A ≃ₜ B) : Stacks.TopologicalSpace.Equidimensional A ↔ Stacks.TopologicalSpace.Equidimensional B := by
   constructor
   · intro h W hW W' hW'
     rw [topologicalKrullDim_image_eq e.symm W, topologicalKrullDim_image_eq e.symm W']
@@ -112,7 +112,7 @@ of the two morphisms has relative dimension `d` exactly when the other does. No 
 condition on the thickening is used. -/
 theorem relativeDimension_iff_of_isThickening (hj : IsThickening j)
     (hcart : IsPullback i f f' j) [LocallyOfFiniteType f] [LocallyOfFiniteType f'] (d : ℕ) :
-    RelativeDimension f d ↔ RelativeDimension f' d := by
+    AlgebraicGeometry.RelativeDimension f d ↔ AlgebraicGeometry.RelativeDimension f' d := by
   have hiso : ∀ s : S, IsIso (fiberMapOfIsPullback hcart s) :=
     fun s => isIso_fiberMapOfIsPullback hj hcart s
   have he : ∀ s : S, (f.fiber s) ≃ₜ (f'.fiber (j s)) :=
@@ -121,9 +121,9 @@ theorem relativeDimension_iff_of_isThickening (hj : IsThickening j)
     IsHomeomorph.topologicalKrullDim_eq _ (he s).isHomeomorph
   have hne (s : S) : Nonempty (f.fiber s) ↔ Nonempty (f'.fiber (j s)) :=
     (he s).toEquiv.nonempty_congr
-  have hequi (s : S) : Equidimensional (f.fiber s) ↔ Equidimensional (f'.fiber (j s)) :=
+  have hequi (s : S) : Stacks.TopologicalSpace.Equidimensional (f.fiber s) ↔ Stacks.TopologicalSpace.Equidimensional (f'.fiber (j s)) :=
     equidimensional_iff_of_homeomorph (he s)
-  rw [relativeDimension_iff f d, relativeDimension_iff f' d]
+  rw [AlgebraicGeometry.relativeDimension_iff f d, AlgebraicGeometry.relativeDimension_iff f' d]
   constructor
   · intro h s' hs'
     obtain ⟨s, rfl⟩ := hj.2 s'
@@ -143,8 +143,8 @@ statement is that conjunction; its first half is part (2) of the same tag. -/
 theorem locallyOfFiniteType_and_relativeDimension_iff_of_isFiniteOrderThickening
     (i : X ⟶ X') (j : S ⟶ S') (f : X ⟶ S) (f' : X' ⟶ S')
     (hj : IsFiniteOrderThickening j) (hcart : IsPullback i f f' j) (d : ℕ) :
-    (∃ _ : LocallyOfFiniteType f, RelativeDimension f d) ↔
-      (∃ _ : LocallyOfFiniteType f', RelativeDimension f' d) := by
+    (∃ _ : LocallyOfFiniteType f, AlgebraicGeometry.RelativeDimension f d) ↔
+      (∃ _ : LocallyOfFiniteType f', AlgebraicGeometry.RelativeDimension f' d) := by
   constructor
   · rintro ⟨hft, hd⟩
     have := (locallyOfFiniteType_iff_of_isFiniteOrderThickening i j f f' hj hcart).mp hft

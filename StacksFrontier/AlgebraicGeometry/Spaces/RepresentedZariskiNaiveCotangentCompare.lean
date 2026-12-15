@@ -112,13 +112,15 @@ Lemma 08TZ.
   of ringed topoi.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
@@ -171,10 +173,11 @@ theorem TwoIso.inverseImageCommRingMate_inv_app_fSharpInverseImage
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-! ### The missing half of the square -/
@@ -193,18 +196,18 @@ def representedEpsilonBaseRingIso :
       (inverseImageCommRingFunctor
           (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).obj
         ((representedZariskiInverseImageCommRing B S hS V).obj
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O) :=
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O) :=
   (inverseImageCommRingComp (representedZariskiSchemeHom B S hS φ).toToposHom
         (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom).app
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ≪≫
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ≪≫
     ((AlgebraicGeometry.RingedToposHom.inverseImageCommRingMate
           (representedZariskiEpsilonCompLeft B S hS φ)
           (representedZariskiEpsilonCompRight B S hS φ)
           (representedEpsilonSquareTwoIso B S hS φ).e).app
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).symm ≪≫
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O).symm ≪≫
     ((inverseImageCommRingComp (representedToSchemeZariskiRingedToposHom B S hS V).toToposHom
           (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).app
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).symm
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O).symm
 
 /-- **The bottom edge `ε⁻¹f_0^{-1}𝒪_{Y₀} ⟶ f_{small}^{-1}𝒪_Y`** of the square of sheaves of
 commutative rings on the small étale site of `X = h_U` that the chain map of Stacks 08TX is
@@ -227,16 +230,16 @@ theorem representedEpsilonBaseRingMap_eq :
     representedEpsilonBaseRingMap B S hS φ =
       (inverseImageCommRingComp (representedZariskiSchemeHom B S hS φ).toToposHom
             (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom).hom.app
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ≫
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ≫
         (AlgebraicGeometry.RingedToposHom.inverseImageCommRingMate
               (representedZariskiEpsilonCompLeft B S hS φ)
               (representedZariskiEpsilonCompRight B S hS φ)
               (representedEpsilonSquareTwoIso B S hS φ).e).inv.app
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ≫
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ≫
           (inverseImageCommRingComp (representedToSchemeZariskiRingedToposHom B S hS V).toToposHom
                 (smallEtaleRingedToposHom B S hS
                   (representedSpaceMap B S hS φ)).toToposHom).inv.app
-              ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ≫
+              (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ≫
             (inverseImageCommRingFunctor
                 (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).map
               (representedZariskiStructureSharpInverseImage B S hS V) :=
@@ -285,14 +288,14 @@ theorem representedEpsilonNaiveCotangentSquare_commutes :
   have hL : (representedZariskiEpsilonCompLeft B S hS φ).fSharpInverseImage =
       (inverseImageCommRingComp (representedZariskiSchemeHom B S hS φ).toToposHom
             (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom).inv.app
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ≫
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ≫
         representedZariskiBaseStructureMap B S hS φ :=
     representedZariskiBaseStructureMap_eq B S hS φ
   have hR : (representedZariskiEpsilonCompRight B S hS φ).fSharpInverseImage =
       (inverseImageCommRingComp (representedToSchemeZariskiRingedToposHom B S hS V).toToposHom
             (smallEtaleRingedToposHom B S hS
               (representedSpaceMap B S hS φ)).toToposHom).inv.app
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ≫
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ≫
         (inverseImageCommRingFunctor
               (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).map
             (representedZariskiStructureSharpInverseImage B S hS V) ≫
@@ -366,7 +369,7 @@ def representedZariskiNaiveCotangentComplexCompare :
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
     (representedZariskiInverseImageBaseRing B S hS φ)
     ((representedZariskiInverseImageCommRing B S hS U).obj
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)
     (representedZariskiInverseImageSchemeSharp B S hS φ)
     ((inverseImageCommRingFunctor
         (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).obj
@@ -380,3 +383,4 @@ def representedZariskiNaiveCotangentComplexCompare :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

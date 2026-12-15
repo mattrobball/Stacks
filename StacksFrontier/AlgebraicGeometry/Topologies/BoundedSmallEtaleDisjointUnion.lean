@@ -42,15 +42,17 @@ object through which a standard covering inside the sieve factors.
 * [Stacks Project, Tag 03X9](https://stacks.math.columbia.edu/tag/03X9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The coproduct of the underlying schemes of a countable family of objects of the size-bounded
 small étale site is again below the size cutoff. -/
@@ -62,10 +64,10 @@ public theorem contains_sigma_toScheme {ι : Type u} (hι : #ι ≤ ℵ₀)
 /-- The morphism to `S` induced on the coproduct of the underlying schemes of a family of
 objects of the size-bounded small étale site is étale, étaleness being local on the source. -/
 public theorem etale_sigmaDesc_hom {ι : Type u} (V : ι → SmallEtale B S hS) :
-    Etale (Sigma.desc fun i ↦ (V i).obj.hom.hom) :=
-  have _ : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  IsZariskiLocalAtSource.sigmaDesc fun i ↦ (V i).property
+    AlgebraicGeometry.Etale (Limits.Sigma.desc fun i ↦ (V i).obj.hom.hom) :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun i ↦ (V i).property
 
 /-- **The disjoint union of a countable family of objects of the size-bounded small étale site**,
 as an object of that site. -/
@@ -73,7 +75,7 @@ as an object of that site. -/
 public noncomputable def sigmaObj {ι : Type u} (hι : #ι ≤ ℵ₀) (V : ι → SmallEtale B S hS) :
     SmallEtale B S hS :=
   objOfEtale B S hS (contains_sigma_toScheme B S hS hι V)
-    (Sigma.desc fun i ↦ (V i).obj.hom.hom) (etale_sigmaDesc_hom B S hS V)
+    (Limits.Sigma.desc fun i ↦ (V i).obj.hom.hom) (etale_sigmaDesc_hom B S hS V)
 
 /-- The inclusion of a member of `AlgebraicGeometry.SmallEtale.sigmaObj`. -/
 @[implicit_reducible]
@@ -102,15 +104,15 @@ public theorem sieve₀_sigmaι_mem_topology {ι : Type u} (hι : #ι ≤ ℵ₀
     (V : ι → SmallEtale B S hS) :
     Sieve.ofArrows V (sigmaι B S hS hι V) ∈ topology B S hS (sigmaObj B S hS hι V) :=
   generate_ofArrows_mem_topology_of_jointlySurjective B S hS V (sigmaι B S hS hι V) fun x ↦
-    ⟨(sigmaOpenCover fun i ↦ (toScheme B S hS).obj (V i)).idx x,
-      (sigmaOpenCover fun i ↦ (toScheme B S hS).obj (V i)).covers x⟩
+    ⟨(AlgebraicGeometry.sigmaOpenCover fun i ↦ (toScheme B S hS).obj (V i)).idx x,
+      (AlgebraicGeometry.sigmaOpenCover fun i ↦ (toScheme B S hS).obj (V i)).covers x⟩
 
 /-- An inclusion of a member of a disjoint union is a monomorphism. -/
 public instance mono_sigmaι {ι : Type u} (hι : #ι ≤ ℵ₀) (V : ι → SmallEtale B S hS) (i : ι) :
     Mono (sigmaι B S hS hι V i) := by
   have : _root_.AlgebraicGeometry.IsOpenImmersion
       ((toScheme B S hS).map (sigmaι B S hS hι V i)) :=
-    (sigmaOpenCover fun i ↦ (toScheme B S hS).obj (V i)).map_prop i
+    (AlgebraicGeometry.sigmaOpenCover fun i ↦ (toScheme B S hS).obj (V i)).map_prop i
   exact (toScheme B S hS).mono_of_mono_map inferInstance
 
 /-- **The empty sieve covers an object of the size-bounded small étale site whose total space is
@@ -128,7 +130,7 @@ public theorem bot_mem_topology_of_commSq_sigmaι_of_ne {ι : Type u} (hι : #ι
     (hcomm : gi ≫ sigmaι B S hS hι V i = gj ≫ sigmaι B S hS hι V j) :
     (⊥ : Sieve Z) ∈ topology B S hS Z := by
   refine bot_mem_topology_of_isEmpty_toScheme B S hS Z
-    (isEmpty_of_commSq_sigmaι_of_ne (g := fun i ↦ (toScheme B S hS).obj (V i))
+    (AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne (g := fun i ↦ (toScheme B S hS).obj (V i))
       (a := (toScheme B S hS).map gi) (b := (toScheme B S hS).map gj) ⟨?_⟩ hij)
   simpa only [Functor.map_comp, toScheme_map_sigmaι] using congrArg (toScheme B S hS).map hcomm
 
@@ -157,17 +159,17 @@ public theorem exists_affine_sigma_refinement (T : SmallEtale B S hS)
   have hcard : #𝒱.I₀ ≤ ℵ₀ := mk_le_aleph0
   have hVaff : ∀ i, _root_.AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (𝒱.X i)) :=
     (IsSmallEtaleStandardCovering.isAffine S h𝒱).2
-  have hdesc : (Sigma.desc fun i ↦ (toScheme B S hS).map (𝒱.f i)) ≫ T.obj.hom.hom =
+  have hdesc : (Limits.Sigma.desc fun i ↦ (toScheme B S hS).map (𝒱.f i)) ≫ T.obj.hom.hom =
       (sigmaObj B S hS hcard 𝒱.X).obj.hom.hom := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     rw [← Category.assoc, Sigma.ι_comp_desc]
-    change _ = Sigma.ι _ i ≫ Sigma.desc fun i ↦ (𝒱.X i).obj.hom.hom
+    change _ = Sigma.ι _ i ≫ Limits.Sigma.desc fun i ↦ (𝒱.X i).obj.hom.hom
     rw [Sigma.ι_comp_desc]
     exact congrArg (fun k ↦ k.hom)
       (CategoryTheory.Over.w ((inclusion B S hS).map (𝒱.f i)))
   refine ⟨𝒱, sigmaObj B S hS hcard 𝒱.X,
     homMk B S hS (X := sigmaObj B S hS hcard 𝒱.X) (Y := T)
-      (Sigma.desc fun i ↦ (toScheme B S hS).map (𝒱.f i)) hdesc,
+      (Limits.Sigma.desc fun i ↦ (toScheme B S hS).map (𝒱.f i)) hdesc,
     sigmaι B S hS hcard 𝒱.X, h𝒱,
     fun i ↦ hle (𝒱.f i) (𝒱.sieve₀_f i),
     isAffine_sigmaObj B S hS hcard 𝒱.X hVaff, fun i ↦ ?_,
@@ -182,3 +184,4 @@ public theorem exists_affine_sigma_refinement (T : SmallEtale B S hS)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

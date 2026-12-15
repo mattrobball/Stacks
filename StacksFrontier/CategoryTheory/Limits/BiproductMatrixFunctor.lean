@@ -31,6 +31,7 @@ the images, with the matrix of the differential unchanged.
   morphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory.Limits
@@ -38,10 +39,11 @@ open CategoryTheory.Limits
 universe v v' u u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Limits
 
-variable {C : Type u} [Category.{v} C] [Limits.HasZeroMorphisms C] [HasFiniteBiproducts C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C] [HasFiniteBiproducts C]
   {J K : Type} [Finite J] [Finite K] {f : J → C} {g : K → C}
 
 /-- **Composing a matrix with a diagonal morphism on the right** multiplies each column of the
@@ -61,9 +63,10 @@ theorem biproduct.map_comp_matrix {f' : J → C} (h : ∀ j, f j ⟶ f' j) (m : 
 end Limits
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
-  {D : Type u'} [Category.{v'} D] [Preadditive D] [HasFiniteBiproducts D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [HasFiniteBiproducts C]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Preadditive D] [HasFiniteBiproducts D]
   (F : C ⥤ D) [F.Additive]
 
 omit [HasFiniteBiproducts D] in
@@ -85,7 +88,7 @@ theorem mapBiproduct_inv_map_matrix {J K : Type} [Finite J] [Finite K] {f : J �
   have h : (F.mapBiproduct f).inv ≫ F.map (biproduct.matrix m) ≫ (F.mapBiproduct g).hom =
       (biproduct.desc fun j => F.map (biproduct.lift fun k => m j k)) ≫
         (F.mapBiproduct g).hom := by
-    rw [← Category.assoc, ← biproduct.mapBiproduct_inv_map_desc]
+    rw [← CategoryTheory.Category.assoc, ← biproduct.mapBiproduct_inv_map_desc]
     rfl
   rw [h]
   refine biproduct.hom_ext' _ _ fun j => ?_
@@ -96,3 +99,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

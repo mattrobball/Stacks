@@ -214,7 +214,7 @@ universe w u u₁ v₁
 
 namespace Stacks.PullbackTensor
 
-open PresheafOfModules Stacks.PullbackModel
+open _root_.PresheafOfModules Stacks.PullbackModel
 
 -- A filtered category is sifted: `CategoryTheory.IsFiltered.isSifted`.  Mathlib keeps it a
 -- theorem rather than an instance on purpose, so it is activated here for this file only.
@@ -264,8 +264,8 @@ variable {C : Type u₁} [Category.{v₁} C] {R R' : Cᵒᵖ ⥤ CommRingCat.{u}
 /-- **Extension of scalars commutes with the objectwise tensor product** of presheaves of
 modules. -/
 noncomputable def extendScalarsTensorObjIso :
-    (extendScalars α).obj (tensorObj M N) ≅
-      tensorObj ((extendScalars α).obj M) ((extendScalars α).obj N) :=
+    (extendScalars α).obj (Stacks.PresheafOfModules.tensorObj M N) ≅
+      Stacks.PresheafOfModules.tensorObj ((extendScalars α).obj M) ((extendScalars α).obj N) :=
   PresheafOfModules.isoMk
     (fun V => extendScalarsTensorIso (α.app V).hom (M.obj V) (N.obj V))
     (fun {V W} g => by
@@ -334,9 +334,9 @@ lemma colimitPullback_map_germ_one (ψ : A ⟶ B) {U : Dᵒᵖ} (T : Costructure
     (a : A.obj T.left) :
     Hom.app ((colimitPullback F R).map ψ) U (germ F R A T 1 a)
       = germ F R B T 1 (Hom.app ψ T.left a) := by
-  change descMap F R (ψ ≫ homEquiv F R B (obj F R B) (𝟙 _)) U (germ F R A T 1 a) = _
+  change descMap F R (ψ ≫ homEquiv F R B (PullbackColimit.obj F R B) (𝟙 _)) U (germ F R A T 1 a) = _
   rw [descMap_germ]
-  change (obj F R B).map T.hom (PullbackColimit.unit F R B T.left (Hom.app ψ T.left a)) = _
+  change (PullbackColimit.obj F R B).map T.hom (PullbackColimit.unit F R B T.left (Hom.app ψ T.left a)) = _
   rw [PullbackColimit.unit, obj_map_germ, map_one]
   exact germ_congr F R B (Category.id_comp T.hom) 1 (Hom.app ψ T.left a)
 
@@ -348,8 +348,8 @@ syntactically `(tensorObj A B)(V)`, so a rewrite rule mentioning it directly can
 by `rw`.  Through this single head symbol the lemmas below are ordinary rewrite rules. -/
 noncomputable def germTmul (U : Dᵒᵖ) (T : CostructuredArrow F.op U) (r : ↑(R.obj U))
     (a : A.obj T.left) (b : B.obj T.left) :
-    ↑(colimit (diagram F R (tensorObj A B) U)) :=
-  germ F R (tensorObj A B) T r (a ⊗ₜ b)
+    ↑(colimit (diagram F R (Stacks.PresheafOfModules.tensorObj A B) U)) :=
+  germ F R (Stacks.PresheafOfModules.tensorObj A B) T r (a ⊗ₜ b)
 
 /-- The pure tensor of the germ of `r ⊗ a` and the germ of `1 ⊗ b`, as a section over `U` of the
 objectwise tensor product of the two pullbacks.  This is the counterpart of
@@ -357,7 +357,7 @@ objectwise tensor product of the two pullbacks.  This is the counterpart of
 definition for the same reason. -/
 noncomputable def tmulGerm (U : Dᵒᵖ) (T : CostructuredArrow F.op U) (r : ↑(R.obj U))
     (a : A.obj T.left) (b : B.obj T.left) :
-    ↑((tensorObj (obj F R A) (obj F R B)).obj U) :=
+    ↑((Stacks.PresheafOfModules.tensorObj (PullbackColimit.obj F R A) (PullbackColimit.obj F R B)).obj U) :=
   germ F R A T r a ⊗ₜ germ F R B T 1 b
 
 section Functoriality
@@ -368,19 +368,19 @@ variable {A B} (A' B' : PresheafOfModules.{w} ((F.op ⋙ R) ⋙ forget₂ CommRi
 tensor. -/
 lemma colimitPullback_map_germTmul (u : A ⟶ A') (v : B ⟶ B') (U : Dᵒᵖ)
     (T : CostructuredArrow F.op U) (a : A.obj T.left) (b : B.obj T.left) :
-    Hom.app ((colimitPullback F R).map (tensorHom u v)) U (germTmul F R A B U T 1 a b)
+    Hom.app ((colimitPullback F R).map (Stacks.PresheafOfModules.tensorHom u v)) U (germTmul F R A B U T 1 a b)
       = germTmul F R A' B' U T 1 (Hom.app u T.left a) (Hom.app v T.left b) :=
-  (colimitPullback_map_germ_one F R (tensorHom u v) T (a ⊗ₜ b)).trans
-    (congrArg (germ F R (tensorObj A' B') T 1) (tensorHom_tmul u v T.left a b))
+  (colimitPullback_map_germ_one F R (Stacks.PresheafOfModules.tensorHom u v) T (a ⊗ₜ b)).trans
+    (congrArg (germ F R (Stacks.PresheafOfModules.tensorObj A' B') T 1) (Stacks.PresheafOfModules.tensorHom_tmul u v T.left a b))
 
 /-- The objectwise tensor product of `L₀` applied to two morphisms, on a pure tensor of
 germs. -/
 lemma tensorHom_tmulGerm (u : A ⟶ A') (v : B ⟶ B') (U : Dᵒᵖ)
     (T : CostructuredArrow F.op U) (a : A.obj T.left) (b : B.obj T.left) :
-    Hom.app (tensorHom ((colimitPullback F R).map u) ((colimitPullback F R).map v)) U
+    Hom.app (Stacks.PresheafOfModules.tensorHom ((colimitPullback F R).map u) ((colimitPullback F R).map v)) U
         (tmulGerm F R A B U T 1 a b)
       = tmulGerm F R A' B' U T 1 (Hom.app u T.left a) (Hom.app v T.left b) := by
-  refine (tensorHom_tmul ((colimitPullback F R).map u) ((colimitPullback F R).map v) U
+  refine (Stacks.PresheafOfModules.tensorHom_tmul ((colimitPullback F R).map u) ((colimitPullback F R).map v) U
     (germ F R A T 1 a) (germ F R B T 1 b)).trans ?_
   rw [colimitPullback_map_germ_one, colimitPullback_map_germ_one]
   rfl
@@ -390,7 +390,7 @@ end Functoriality
 /-- A morphism out of the colimit computing the pullback of an objectwise tensor product is
 determined by its values on the germs of `1 ⊗ (a ⊗ b)`. -/
 lemma germ_tensor_hom_ext {U : Dᵒᵖ} {P : ModuleCat.{w} ↑(R.obj U)}
-    {x y : colimit (diagram F R (tensorObj A B) U) ⟶ P}
+    {x y : colimit (diagram F R (Stacks.PresheafOfModules.tensorObj A B) U) ⟶ P}
     (h : ∀ (T : CostructuredArrow F.op U) (a : A.obj T.left) (b : B.obj T.left),
       x (germTmul F R A B U T 1 a b) = y (germTmul F R A B U T 1 a b)) : x = y :=
   colimit.hom_ext fun T => extendScalars_tensor_hom_ext _ fun a b => h T a b
@@ -398,26 +398,26 @@ lemma germ_tensor_hom_ext {U : Dᵒᵖ} {P : ModuleCat.{w} ↑(R.obj U)}
 /-- The restriction maps of the pullback, on the germ of a pure tensor. -/
 lemma germTmul_restrict {U U' : Dᵒᵖ} (g : U ⟶ U') (T : CostructuredArrow F.op U)
     (r : ↑(R.obj U)) (a : A.obj T.left) (b : B.obj T.left) :
-    (obj F R (tensorObj A B)).map g (germTmul F R A B U T r a b)
+    (PullbackColimit.obj F R (Stacks.PresheafOfModules.tensorObj A B)).map g (germTmul F R A B U T r a b)
       = germTmul F R A B U' (CostructuredArrow.mk (T.hom ≫ g)) ((R.map g).hom r) a b :=
-  obj_map_germ F R (tensorObj A B) g T r (a ⊗ₜ b)
+  obj_map_germ F R (Stacks.PresheafOfModules.tensorObj A B) g T r (a ⊗ₜ b)
 
 /-- The restriction maps of the objectwise tensor product of the two pullbacks, on a pure tensor
 of germs. -/
 lemma tmulGerm_restrict {U U' : Dᵒᵖ} (g : U ⟶ U') (T : CostructuredArrow F.op U)
     (r : ↑(R.obj U)) (a : A.obj T.left) (b : B.obj T.left) :
-    (tensorObj (obj F R A) (obj F R B)).map g (tmulGerm F R A B U T r a b)
+    (Stacks.PresheafOfModules.tensorObj (PullbackColimit.obj F R A) (PullbackColimit.obj F R B)).map g (tmulGerm F R A B U T r a b)
       = tmulGerm F R A B U' (CostructuredArrow.mk (T.hom ≫ g)) ((R.map g).hom r) a b := by
-  refine Eq.trans (tensorObj_restrictₛₗ_tmul (F := obj F R A) (G := obj F R B) g
+  refine Eq.trans (Stacks.PresheafOfModules.tensorObj_restrictₛₗ_tmul (F := PullbackColimit.obj F R A) (G := PullbackColimit.obj F R B) g
     (germ F R A T r a) (germ F R B T 1 b)) ?_
-  change (obj F R A).map g (germ F R A T r a) ⊗ₜ (obj F R B).map g (germ F R B T 1 b) = _
+  change (PullbackColimit.obj F R A).map g (germ F R A T r a) ⊗ₜ (PullbackColimit.obj F R B).map g (germ F R B T 1 b) = _
   rw [obj_map_germ, obj_map_germ, map_one]
   rfl
 
 /-- The diagram computing the pullback of an objectwise tensor product is the tensor product of
 the diagrams computing the two pullbacks. -/
 noncomputable def diagramTensorIso (U : Dᵒᵖ) :
-    diagram F R (tensorObj A B) U ≅
+    diagram F R (Stacks.PresheafOfModules.tensorObj A B) U ≅
       MonoidalCategory.tensorObj (diagram F R A U) (diagram F R B U) :=
   NatIso.ofComponents
     (fun T => extendScalarsTensorIso (R.map T.hom).hom (A.obj T.left) (B.obj T.left))
@@ -429,7 +429,7 @@ variable [RepresentablyFlat F]
 
 /-- The tensor product of the two colimit cocones, read as a cocone on the diagram computing
 the pullback of the objectwise tensor product. -/
-noncomputable abbrev tensorCocone (U : Dᵒᵖ) : Cocone (diagram F R (tensorObj A B) U) :=
+noncomputable abbrev tensorCocone (U : Dᵒᵖ) : Cocone (diagram F R (Stacks.PresheafOfModules.tensorObj A B) U) :=
   (Cocone.precompose (diagramTensorIso F R A B U).hom).obj
     (Cocone.tensor (colimit.cocone (diagram F R A U)) (colimit.cocone (diagram F R B U)))
 
@@ -446,14 +446,14 @@ noncomputable def isColimit_tensorCocone (U : Dᵒᵖ) :
 /-- The sections of the pullback of an objectwise tensor product, over `U`, are the tensor
 product of the sections of the two pullbacks. -/
 noncomputable def colimitTensorIso (U : Dᵒᵖ) :
-    colimit (diagram F R (tensorObj A B) U) ≅
+    colimit (diagram F R (Stacks.PresheafOfModules.tensorObj A B) U) ≅
       MonoidalCategory.tensorObj (colimit (diagram F R A U)) (colimit (diagram F R B U)) :=
   IsColimit.coconePointUniqueUpToIso (colimit.isColimit _) (isColimit_tensorCocone F R A B U)
 
 /-- The colimit inclusion at `T` followed by `colimitTensorIso` is the component of
 `diagramTensorIso` at `T` followed by the tensor product of the two colimit inclusions at `T`. -/
 lemma colimitTensorIso_ι (U : Dᵒᵖ) (T : CostructuredArrow F.op U) :
-    colimit.ι (diagram F R (tensorObj A B) U) T ≫ (colimitTensorIso F R A B U).hom =
+    colimit.ι (diagram F R (Stacks.PresheafOfModules.tensorObj A B) U) T ≫ (colimitTensorIso F R A B U).hom =
       (diagramTensorIso F R A B U).hom.app T ≫
         MonoidalCategory.tensorHom (colimit.ι (diagram F R A U) T)
           (colimit.ι (diagram F R B U) T) :=
@@ -472,12 +472,12 @@ lemma colimitTensorIso_hom_germTmul (U : Dᵒᵖ) (T : CostructuredArrow F.op U)
 /-- **The left adjoint `L₀` of `PresheafOfModules.pushforward₀ F R` commutes with the objectwise
 tensor product**, on objects. -/
 noncomputable def objTensorIso :
-    obj F R (tensorObj A B) ≅ tensorObj (obj F R A) (obj F R B) :=
+    PullbackColimit.obj F R (Stacks.PresheafOfModules.tensorObj A B) ≅ Stacks.PresheafOfModules.tensorObj (PullbackColimit.obj F R A) (PullbackColimit.obj F R B) :=
   PresheafOfModules.isoMk (fun U => colimitTensorIso F R A B U)
     (fun {U U'} g => germ_tensor_hom_ext F R A B fun T a b => by
       change (colimitTensorIso F R A B U').hom
-            ((obj F R (tensorObj A B)).map g (germTmul F R A B U T 1 a b))
-          = (tensorObj (obj F R A) (obj F R B)).map g
+            ((PullbackColimit.obj F R (Stacks.PresheafOfModules.tensorObj A B)).map g (germTmul F R A B U T 1 a b))
+          = (Stacks.PresheafOfModules.tensorObj (PullbackColimit.obj F R A) (PullbackColimit.obj F R B)).map g
             ((colimitTensorIso F R A B U).hom (germTmul F R A B U T 1 a b))
       rw [germTmul_restrict, colimitTensorIso_hom_germTmul, colimitTensorIso_hom_germTmul,
         tmulGerm_restrict])
@@ -501,15 +501,15 @@ noncomputable def colimitPullbackTensorIso :
   NatIso.ofComponents (fun P => objTensorIso F R P.1 P.2)
     (fun {P Q} uv => by
       have comparison :
-          (colimitPullback F R).map (tensorHom uv.1 uv.2) ≫ (objTensorIso F R Q.1 Q.2).hom =
+          (colimitPullback F R).map (Stacks.PresheafOfModules.tensorHom uv.1 uv.2) ≫ (objTensorIso F R Q.1 Q.2).hom =
             (objTensorIso F R P.1 P.2).hom ≫
-              tensorHom ((colimitPullback F R).map uv.1) ((colimitPullback F R).map uv.2) :=
+              Stacks.PresheafOfModules.tensorHom ((colimitPullback F R).map uv.1) ((colimitPullback F R).map uv.2) :=
         PresheafOfModules.hom_ext fun U =>
           germ_tensor_hom_ext F R P.1 P.2 fun T a b => by
             change Hom.app (objTensorIso F R Q.1 Q.2).hom U
-                  (Hom.app ((colimitPullback F R).map (tensorHom uv.1 uv.2)) U
+                  (Hom.app ((colimitPullback F R).map (Stacks.PresheafOfModules.tensorHom uv.1 uv.2)) U
                     (germTmul F R P.1 P.2 U T 1 a b))
-                = Hom.app (tensorHom ((colimitPullback F R).map uv.1)
+                = Hom.app (Stacks.PresheafOfModules.tensorHom ((colimitPullback F R).map uv.1)
                     ((colimitPullback F R).map uv.2)) U
                   (Hom.app (objTensorIso F R P.1 P.2).hom U
                     (germTmul F R P.1 P.2 U T 1 a b))
@@ -544,8 +544,8 @@ tensor product**: extension of scalars does (`extendScalarsTensorObjIso`) and th
 colimit does (`objTensorIso`). -/
 noncomputable def modelPullbackTensorObjIso
     (M N : PresheafOfModules.{w} (S ⋙ forget₂ CommRingCat RingCat)) :
-    (extendScalars α ⋙ colimitPullback F R).obj (tensorObj M N) ≅
-      tensorObj ((extendScalars α ⋙ colimitPullback F R).obj M)
+    (extendScalars α ⋙ colimitPullback F R).obj (Stacks.PresheafOfModules.tensorObj M N) ≅
+      Stacks.PresheafOfModules.tensorObj ((extendScalars α ⋙ colimitPullback F R).obj M)
         ((extendScalars α ⋙ colimitPullback F R).obj N) :=
   (colimitPullback F R).mapIso (extendScalarsTensorObjIso α M N) ≪≫
     objTensorIso F R ((extendScalars α).obj M) ((extendScalars α).obj N)
@@ -583,8 +583,8 @@ end Pullback
 
 section RingedSpace
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackColimit
-open CategoryTheory.Sheaf
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackColimit
+open _root_.CategoryTheory.Sheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
@@ -603,7 +603,7 @@ identity.  This is `Functor.map_id` for the forgetful functor, and it is needed 
 `Stacks.SheafOfModules.Tensor.sheafTensor` and `SheafOfModules.pullbackIso` are stated for
 `𝟙 (toRingCat J Osharp).obj`; the two are equal but not definitionally so. -/
 lemma toRingCatMap_id :
-    toRingCatMap (Opens.grothendieckTopology X.carrier) (𝟙 X.sheaf.obj)
+    CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology X.carrier) (𝟙 X.sheaf.obj)
       = 𝟙 (structureRingSheaf X).obj := by
   ext V
   simp

@@ -124,10 +124,10 @@ public theorem pushNested_comp_aux (n : ℤ) (W W' U : S.Opens)
     (hU : IsAffineOpen U)
     (hcoc : (Scheme.Modules.pullbackCongr
             (projInclusionMap_comp' A W W' U hWW' hW'U hWU hW hW' hU)).inv.app
-          (twistingSheaf (A.grading U) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
         (Scheme.Modules.pullbackComp (projInclusionMap A W W' hWW' hW hW')
             (projInclusionMap A W' U hW'U hW' hU)).inv.app
-          (twistingSheaf (A.grading U) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
         (Scheme.Modules.pullback (projInclusionMap A W W' hWW' hW hW')).map
           (ProjInclusionTwist.projInclusionTwistIso A W' U hW'U hW' hU n).hom ≫
         (ProjInclusionTwist.projInclusionTwistIso A W W' hWW' hW hW' n).hom =
@@ -143,8 +143,8 @@ public theorem pushNested_comp_aux (n : ℤ) (W W' U : S.Opens)
     ((relativeProj A).chart_transition W' U hW'U hW' hU)
     ((relativeProj A).chart_transition W W' hWW' hW hW')
     ((relativeProj A).chart_transition W U hWU hW hU)
-    (twistingSheaf (A.grading U) n) (twistingSheaf (A.grading W') n)
-    (twistingSheaf (A.grading W) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W') n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
     (ProjInclusionTwist.projInclusionTwistIso A W' U hW'U hW' hU n)
     (ProjInclusionTwist.projInclusionTwistIso A W W' hWW' hW hW' n)
     (ProjInclusionTwist.projInclusionTwistIso A W U hWU hW hU n)
@@ -159,19 +159,19 @@ public theorem pushNested_comp_aux (n : ℤ) (W W' U : S.Opens)
       (pushComparisonTail_eq (projInclusionMap A W' U hW'U hW' hU)
         ((relativeProj A).chart U hU)
         ((relativeProj A).chart_transition W' U hW'U hW' hU)
-        (twistingSheaf (A.grading U) n) (twistingSheaf (A.grading W') n)
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W') n)
         (ProjInclusionTwist.projInclusionTwistIso A W' U hW'U hW' hU n)).symm)
     ((pushNestedTail_eq A W W' hWW' hW hW' n).trans
       (pushComparisonTail_eq (projInclusionMap A W W' hWW' hW hW')
         ((relativeProj A).chart W' hW')
         ((relativeProj A).chart_transition W W' hWW' hW hW')
-        (twistingSheaf (A.grading W') n) (twistingSheaf (A.grading W) n)
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W') n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
         (ProjInclusionTwist.projInclusionTwistIso A W W' hWW' hW hW' n)).symm)
     ((pushNestedTail_eq A W U hWU hW hU n).trans
       (pushComparisonTail_eq (projInclusionMap A W U hWU hW hU)
         ((relativeProj A).chart U hU)
         ((relativeProj A).chart_transition W U hWU hW hU)
-        (twistingSheaf (A.grading U) n) (twistingSheaf (A.grading W) n)
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
         (ProjInclusionTwist.projInclusionTwistIso A W U hWU hW hU n)).symm)
     hcoc
 
@@ -184,10 +184,10 @@ public theorem pushNested_comp_of (n : ℤ) (W W' U : S.Opens)
     (hU : IsAffineOpen U)
     (hcoc : (Scheme.Modules.pullbackCongr
             (projInclusionMap_comp' A W W' U hWW' hW'U hWU hW hW' hU)).inv.app
-          (twistingSheaf (A.grading U) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
         (Scheme.Modules.pullbackComp (projInclusionMap A W W' hWW' hW hW')
             (projInclusionMap A W' U hW'U hW' hU)).inv.app
-          (twistingSheaf (A.grading U) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
         (Scheme.Modules.pullback (projInclusionMap A W W' hWW' hW hW')).map
           (ProjInclusionTwist.projInclusionTwistIso A W' U hW'U hW' hU n).hom ≫
         (ProjInclusionTwist.projInclusionTwistIso A W W' hWW' hW hW' n).hom =

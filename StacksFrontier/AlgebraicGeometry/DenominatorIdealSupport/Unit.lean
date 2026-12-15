@@ -85,7 +85,7 @@ theorem exists_toK_app_eq_iff (U : (Opens X)ᵒᵖ) (y : (kAsOModule X L).val.ob
       (∃ t : L.val.obj U, (toKExplicit X L).val.app U t = y) :=
   Iff.rfl
 
-variable (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- **The denominator rule of Stacks Tag 02P0 through the explicit map.**  A section `f` of
 `𝒪_X` over `U` is a denominator of the meromorphic section `s` exactly when `f · s` is

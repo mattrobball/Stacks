@@ -108,7 +108,7 @@ namespace Stacks.Conormal
 section Sections
 
 variable {Z X Y X' : Scheme.{u}} (i : Z ⟶ X) (i' : Y ⟶ X') (f : Z ⟶ Y)
-  [IsImmersion i] [IsImmersion i'] (H : ConormalAlgebraHom i i' f)
+  [IsImmersion i] [IsImmersion i'] (H : AlgebraicGeometry.ConormalAlgebraHom i i' f)
 
 /-- The sheafification unit intertwines `Stacks.Conormal.conormalUngradedPushforwardHom` with the
 morphism of presheaves of rings its unital homomorphism determines. This is the universal
@@ -272,8 +272,8 @@ theorem exists_mem_chartIdealPow (U : X.affineOpens) (n : ℕ) (b : Γ(Y, g ⁻�
 /-- **The canonical morphism of conormal graded algebras `𝒞_{Z/X,*} ⟶ 𝒞_{Z/Y,*}** of a chain of
 closed immersions `Z ⟶ Y ⟶ X`, written with the composite `fZ ≫ g` for the outer immersion so
 that the conormal charts of the two ends agree by `rfl`. -/
-abbrev nestedConormalHom : ConormalAlgebraHom fZ (fZ ≫ g) (𝟙 Z) :=
-  (conormalAlgebraHom fZ (fZ ≫ g) (𝟙 Z) g (Category.id_comp _)).hom
+abbrev nestedConormalHom : AlgebraicGeometry.ConormalAlgebraHom fZ (fZ ≫ g) (𝟙 Z) :=
+  (AlgebraicGeometry.conormalAlgebraHom fZ (fZ ≫ g) (𝟙 Z) g (Category.id_comp _)).hom
 
 /-- **`Stacks.Conormal.nestedConormalHom` is surjective on sections over a conormal chart in
 every nonnegative degree.** Every section of `𝒞_{Z/Y,n}` over the chart is the class of an
@@ -291,7 +291,7 @@ theorem surjective_nestedConormalHom_map_nat (U : X.affineOpens) (n : ℕ)
   obtain ⟨a, ha, hab⟩ := exists_mem_chartIdealPow fZ g U n b.val b.property
   refine ⟨(conormalAlgebra (fZ ≫ g)).localMap U
     (isClosedImmersion_resLE_self (fZ ≫ g) _) n ⟨a, ha⟩, Eq.trans ?_ hb⟩
-  refine (conormalAlgebraHom fZ (fZ ≫ g) (𝟙 Z) g (Category.id_comp _)).chart
+  refine (AlgebraicGeometry.conormalAlgebraHom fZ (fZ ≫ g) (𝟙 Z) g (Category.id_comp _)).chart
     ⟨g ⁻¹ᵁ U.val, U.property.preimage g⟩ U le_rfl (isClosedImmersion_resLE_self fZ _)
     (isClosedImmersion_resLE_self (fZ ≫ g) _) hFU n ⟨a, ha⟩ b ?_
   rw [Stacks.RelativeSpec.map_homOfLE_self]

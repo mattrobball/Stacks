@@ -15,6 +15,7 @@ An isolated point has an open neighbourhood with one element, so the infimum def
   space at an isolated point is `0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -38,3 +39,4 @@ theorem topologicalKrullDimAt_eq_zero_of_isIsolatedPoint {X : Type*} [Topologica
     exact hdim ▸ Order.krullDim_nonneg
 
 end
+end Stacks

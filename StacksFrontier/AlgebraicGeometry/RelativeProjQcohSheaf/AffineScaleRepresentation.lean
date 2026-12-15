@@ -152,15 +152,15 @@ carries the degree-`p` value of the transposed map of `ψ` to the degree-`q` val
 transposed map of the transition `ψ^{(a)}`, on the same section read in the degree `q (a d)`. -/
 theorem powPairIso_sectionHom (ψ : Twisting f A d L) {a p q : ℤ} (hp : p = q * a)
     (U : (Opens S.toRingedSpace.carrier)ᵒᵖ) (x : (A.piece (p * d)).val.obj U) :
-    (powPairIso L a hp).hom.val.app ((opensMap (ringedSpaceHom f)).op.obj U)
+    (powPairIso L a hp).hom.val.app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)
         (ψ.sectionHom p U x)
       = (ψ.scale a).sectionHom q U
           ((eqToHom (congrArg A.piece
             (show p * d = q * (a * d) by rw [hp]; ring))).val.app U x) := by
-  have h0 : (powPairIso L a hp).hom.val.app ((opensMap (ringedSpaceHom f)).op.obj U)
+  have h0 : (powPairIso L a hp).hom.val.app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)
         (ψ.sectionHom p U x)
       = (ψ.app p ≫ (powPairIso L a hp).hom).val.app
-          ((opensMap (ringedSpaceHom f)).op.obj U)
+          ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)
           (pullbackUnit (ringedSpaceHom f) (A.piece (p * d)) U x) :=
     (SheafOfModules.comp_val_app_apply (ψ.app p) (powPairIso L a hp).hom _ _).symm
   rw [h0, app_comp_powPairIso ψ hp, SheafOfModules.comp_val_app_apply,

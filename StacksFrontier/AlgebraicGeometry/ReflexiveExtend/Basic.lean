@@ -159,16 +159,16 @@ The tag is **withheld**: the three hypotheses are the content the library still 
 (Tag 0EBF clause (1)), invertibility of the unit (Tag 0E9I) and invertibility of the counit are
 all discharged here. -/
 public noncomputable def reflexiveCoherentEquivalenceOfPreservation (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (hpullback : ∀ F : X.Modules, F.IsCoherent → IsReflexive F →
+    (hpullback : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsReflexive F →
       IsReflexive ((Scheme.Modules.pullback U.ι).obj F))
-    (hpushforward : ∀ G : U.toScheme.Modules, G.IsCoherent → IsReflexive G →
-      ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+    (hpushforward : ∀ G : U.toScheme.Modules, (Root.SheafOfModules.IsCoherent G) → IsReflexive G →
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
         IsReflexive ((Scheme.Modules.pushforward U.ι).obj G))
-    (hdepthStalk : ∀ F : X.Modules, F.IsCoherent → IsReflexive F → ∀ x : X,
+    (hdepthStalk : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsReflexive F → ∀ x : X,
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) →
         letI : Module (X.presheaf.stalk x)
@@ -181,28 +181,28 @@ public noncomputable def reflexiveCoherentEquivalenceOfPreservation (X : Scheme.
     Σ e : ReflexiveCoherentModules X ≌ ReflexiveCoherentModules U.toScheme,
       (e.functor ⋙ ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ≅
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ⋙
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pullback U.ι) ×
       (e.inverse ⋙ ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ≅
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ⋙
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pushforward U.ι) := by
   have hLN : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
   refine openRestrictEquivalenceOfProperties U
-    (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F)
-    (fun F : U.toScheme.Modules => F.IsCoherent ∧ IsReflexive F) ?_ ?_ ?_
+    (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F)
+    (fun F : U.toScheme.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ?_ ?_ ?_
   · intro F
-    have hcoh : F.obj.IsCoherent := F.property.1
+    have hcoh : (Root.SheafOfModules.IsCoherent F.obj) := F.property.1
     exact ⟨AlgebraicGeometry.isCoherent_pullback U.ι F.obj,
       hpullback F.obj F.property.1 F.property.2⟩
   · intro G
     exact hpushforward G.obj G.property.1 G.property.2
   · intro F
-    have hcoh : F.obj.IsCoherent := F.property.1
+    have hcoh : (Root.SheafOfModules.IsCoherent F.obj) := F.property.1
     exact AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X F.obj U
       (fun x hx => hdepthStalk F.obj F.property.1 F.property.2 x (hdepth x hx))
 

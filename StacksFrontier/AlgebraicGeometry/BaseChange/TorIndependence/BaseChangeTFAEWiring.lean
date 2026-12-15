@@ -56,22 +56,24 @@ a quantifier exchange away from being immediate.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0DJ8, granted the one-point bridge.** If at every Cartesian affine-open chart, every
 point `y` of `Spec 𝒪_{X'}(U')` and every degree, the chart's ring-level map of Stacks 0DJ7 base
 changed along the germ map at `y` is invertible exactly when the pointwise map of Stacks 0DJ7 at
 `ch.incU' y` is, then the three conditions of Stacks 0DJ8 are equivalent. -/
-public theorem baseChange_tfae_of_bridge {X X' S S' : Scheme.{u}}
+public theorem baseChange_tfae_of_bridge {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (sq : IsPullback g' f' f g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (Stacks.Duality.derivedPullback g').obj K ⟶ K')
@@ -97,7 +99,7 @@ public theorem baseChange_tfae_of_bridge {X X' S S' : Scheme.{u}}
        ∀ ch : BaseChangeChart f g f' g', IsIso (ch.comparison K K' φ),
        ∃ 𝒞 : Set (BaseChangeChart f g f' g'),
          (∀ ch ∈ 𝒞, IsIso (ch.comparison K K' φ)) ∧
-           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : Spec ch.A', ch.incU' y = x'] := by
+           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : AlgebraicGeometry.Spec ch.A', ch.incU' y = x'] := by
   refine baseChange_tfae_of_chartCriterion f g f' g' sq K K' φ fun ch => ?_
   rw [ch.isIso_comparison_iff_forall_germ K K' φ]
   exact ⟨fun h y n => (hbridge ch n y).mp (h n y), fun h n y => (hbridge ch n y).mpr (h y n)⟩
@@ -124,7 +126,7 @@ The inverse of the germ comparison at `y` is taken as data — a ring map `ε'` 
 equations inverting it — exactly as `AlgebraicGeometry.derivedStalkAffineSectionsRestrictIso`
 takes it, rather than as `CategoryTheory.inv` of the comparison. The proof instantiates it at
 that categorical inverse, which `ch.isOpenImmersion_incU' sq` makes available. -/
-public theorem baseChange_tfae_of_sourceBridge {X X' S S' : Scheme.{u}}
+public theorem baseChange_tfae_of_sourceBridge {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (sq : IsPullback g' f' f g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj K').IsQuasicoherent)
@@ -139,7 +141,7 @@ public theorem baseChange_tfae_of_sourceBridge {X X' S S' : Scheme.{u}}
       haveI : IsScalarTower ch.R ch.R' ch.A' :=
         IsScalarTower.of_algebraMap_eq fun r => DFunLike.congr_fun ch.isPushout_hom r
       ∀ (n : ℤ) (y : PrimeSpectrum (ch.A' : Type u))
-          (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+          (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
           (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
           (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z),
         ∃ θ : _ → _, Function.Bijective θ ∧
@@ -158,7 +160,7 @@ public theorem baseChange_tfae_of_sourceBridge {X X' S S' : Scheme.{u}}
        ∀ ch : BaseChangeChart f g f' g', IsIso (ch.comparison K K' φ),
        ∃ 𝒞 : Set (BaseChangeChart f g f' g'),
          (∀ ch ∈ 𝒞, IsIso (ch.comparison K K' φ)) ∧
-           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : Spec ch.A', ch.incU' y = x'] := by
+           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : AlgebraicGeometry.Spec ch.A', ch.incU' y = x'] := by
   refine baseChange_tfae_of_bridge f g f' g' sq K K' φ fun ch => ?_
   intro n y
   have := ch.isOpenImmersion_incU' sq
@@ -173,3 +175,4 @@ public theorem baseChange_tfae_of_sourceBridge {X X' S S' : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

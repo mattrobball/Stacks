@@ -43,15 +43,17 @@ depends on the witness it is given, so the witness for the composite cannot be l
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2), parts (2) and (4).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Base change of étale scheme charts is compatible with composition.**  Base change
 along a composite `g ≫ h` of representable morphisms of algebraic spaces is base change
@@ -113,3 +115,4 @@ theorem smallBaseChangeComp_comparison {X Y Z : AlgebraicSpaces B S hS} (g : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

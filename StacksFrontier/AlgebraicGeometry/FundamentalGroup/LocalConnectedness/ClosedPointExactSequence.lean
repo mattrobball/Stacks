@@ -79,27 +79,29 @@ all strict henselizations.
 * [Stacks Project, Tag 0EY3](https://stacks.math.columbia.edu/tag/0EY3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.Divisors
 open Stacks.FundamentalGroup
 open AlgebraicGeometry.GlueingNearPoint
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transferring a property of the structure morphism along isomorphisms -/
 
 /-- A property of the structure morphism of a scheme over a base is invariant under isomorphism
 in the slice category. -/
-private lemma prop_iff_of_overIso {T : Scheme.{u}} (P : MorphismProperty Scheme.{u})
+private lemma prop_iff_of_overIso {T : AlgebraicGeometry.Scheme.{u}} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] {A B : Over T} (e : A ≅ B) : P A.hom ↔ P B.hom :=
   P.arrow_mk_iso_iff (Arrow.isoMk ((Over.forget T).mapIso e) (Iso.refl T) (by simp))
 
 /-- Base change along an isomorphism does not change whether the structure morphism has a given
 property: the first projection of the base change is then an isomorphism too. -/
-private lemma prop_pullback_iff_of_isIso {T S : Scheme.{u}} (P : MorphismProperty Scheme.{u})
+private lemma prop_pullback_iff_of_isIso {T S : AlgebraicGeometry.Scheme.{u}} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] (g : T ⟶ S) [IsIso g] (A : Over S) :
     P ((Over.pullback g).obj A).hom ↔ P A.hom :=
   P.arrow_mk_iso_iff (Arrow.isoMk (asIso (pullback.fst A.hom g)) (asIso g)
@@ -112,16 +114,16 @@ private alias notMem_puncturedOpen' := GlueingNearPoint.notMem_puncturedOpen
 
 /-- The open complement of a closed point is retrocompact as soon as its inclusion is
 quasi-compact. -/
-private lemma isRetrocompact_puncturedOpen {S : Scheme.{u}} {s : S}
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+private lemma isRetrocompact_puncturedOpen {S : AlgebraicGeometry.Scheme.{u}} {s : S}
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     IsRetrocompact ((puncturedOpen hs : S.Opens) : Set S) := by
   intro W hWc hWo
   have h := (hqc.isCompact_preimage W hWo hWc).image (puncturedOpen hs).ι.continuous
-  rwa [Set.image_preimage_eq_range_inter, Scheme.Opens.range_ι] at h
+  rwa [Set.image_preimage_eq_range_inter, AlgebraicGeometry.Scheme.Opens.range_ι] at h
 
 /-- An open containing both the complement of a closed point and the point itself is
 everything. -/
-private lemma eq_top_of_puncturedOpen_le {S : Scheme.{u}} {s : S} (hs : IsClosed ({s} : Set S))
+private lemma eq_top_of_puncturedOpen_le {S : AlgebraicGeometry.Scheme.{u}} {s : S} (hs : IsClosed ({s} : Set S))
     (V : S.Opens) (hUV : puncturedOpen hs ≤ V) (hsV : s ∈ V) : V = ⊤ := by
   refine top_unique fun z _ ↦ ?_
   by_cases hz : z = s
@@ -130,26 +132,26 @@ private lemma eq_top_of_puncturedOpen_le {S : Scheme.{u}} {s : S} (hs : IsClosed
 
 /-- A scheme of finite presentation over `S`, viewed as a scheme of finite presentation over the
 open neighbourhood `⊤` of the complement of a point together with that point. -/
-private def neighborhoodModelOfFinitePresentation {S : Scheme.{u}} (U : S.Opens) (s : S)
+private def neighborhoodModelOfFinitePresentation {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (s : S)
     (Y : FinitePresentationOver S) : FinitePresentationNeighborhoodModel S U s where
   neighborhood := ⟨⊤, le_top, by simp⟩
   source := Y.obj.left
   hom := Y.obj.hom ≫ S.topIso.inv
   finitePresentation := by
-    let : LocallyOfFinitePresentation Y.obj.hom := Y.property.1
-    let : QuasiCompact Y.obj.hom := Y.property.2.1
-    let : QuasiSeparated Y.obj.hom := Y.property.2.2
+    let : AlgebraicGeometry.LocallyOfFinitePresentation Y.obj.hom := Y.property.1
+    let : AlgebraicGeometry.QuasiCompact Y.obj.hom := Y.property.2.1
+    let : AlgebraicGeometry.QuasiSeparated Y.obj.hom := Y.property.2.2
     exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- The neighbourhood model of a scheme of finite presentation over `S`, read back as a scheme
 over `S`, is the scheme one started with. -/
-private def neighborhoodModelOfFinitePresentationIso {S : Scheme.{u}} (U : S.Opens) (s : S)
+private def neighborhoodModelOfFinitePresentationIso {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (s : S)
     (Y : FinitePresentationOver S) :
     (neighborhoodModelToAmbient S U s).obj (neighborhoodModelOfFinitePresentation U s Y) ≅
       Y.obj := by
   refine Over.isoMk (Iso.refl Y.obj.left) ?_
   dsimp [neighborhoodModelOfFinitePresentation, neighborhoodModelToAmbient]
-  rw [Category.id_comp, Category.assoc, Scheme.toIso_inv_ι, Category.comp_id]
+  rw [Category.id_comp, Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.comp_id]
 
 /-- **A property of the structure morphism is detected at a closed point.** Let `s` be a closed
 point of `S` and `U = S ∖ {s}`. Suppose a property `P` of morphisms, invariant under isomorphism,
@@ -157,8 +159,8 @@ can be spread out from the restrictions to `U` and to `Spec 𝒪_{S,s}` of a sch
 presentation over a neighbourhood of `U ∪ {s}` to some smaller such neighbourhood. Then it holds
 for the structure morphism of any scheme of finite presentation over `S` whose restrictions to
 `U` and to `Spec 𝒪_{S,s}` have it. -/
-private theorem prop_of_restrictions_at_closedPoint {S : Scheme.{u}} {s : S}
-    (hs : IsClosed ({s} : Set S)) (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+private theorem prop_of_restrictions_at_closedPoint {S : AlgebraicGeometry.Scheme.{u}} {s : S}
+    (hs : IsClosed ({s} : Set S)) (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (Y : FinitePresentationOver S)
     (hopen : P ((Over.pullback (puncturedOpen hs).ι).obj Y.obj).hom)
     (hlocal : P ((Over.pullback (S.fromSpecStalk s)).obj Y.obj).hom)
@@ -177,7 +179,7 @@ private theorem prop_of_restrictions_at_closedPoint {S : Scheme.{u}} {s : S}
     ((prop_iff_of_overIso P ((Over.pullback (puncturedOpen hs).ι).mapIso e)).mpr hopen)
     ((prop_iff_of_overIso P ((Over.pullback (S.fromSpecStalk s)).mapIso e)).mpr hlocal)
   obtain rfl := eq_top_of_puncturedOpen_le hs V hUV hsV
-  have : IsIso (⊤ : S.Opens).ι := (Scheme.topIso S).isIso_hom
+  have : IsIso (⊤ : S.Opens).ι := (AlgebraicGeometry.Scheme.topIso S).isIso_hom
   exact (prop_iff_of_overIso P e).mp ((prop_pullback_iff_of_isIso P (⊤ : S.Opens).ι _).mp hPV)
 
 /-- **A scheme of finite presentation over `S` which is finite étale over the complement of a
@@ -185,41 +187,41 @@ closed point and over the local scheme there is finite étale.** Let `s` be a cl
 whose open complement `U = S ∖ {s}` has quasi-compact inclusion, and let `Y ⟶ S` be of finite
 presentation. If the restrictions of `Y` to `U` and to `Spec 𝒪_{S,s}` are both finite and étale,
 then `Y ⟶ S` is finite and étale. -/
-theorem finiteEtale_of_restrictions_at_closedPoint {S : Scheme.{u}} {s : S}
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem finiteEtale_of_restrictions_at_closedPoint {S : AlgebraicGeometry.Scheme.{u}} {s : S}
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     (Y : FinitePresentationOver S)
     (hopen : finiteEtale ((Over.pullback (puncturedOpen hs).ι).obj Y.obj).hom)
     (hlocal : finiteEtale ((Over.pullback (S.fromSpecStalk s)).obj Y.obj).hom) :
     finiteEtale Y.obj.hom := by
-  have _ : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : MorphismProperty.RespectsIso (@IsFinite.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact ⟨prop_of_restrictions_at_closedPoint hs (@IsFinite) Y hopen.1 hlocal.1
+  exact ⟨prop_of_restrictions_at_closedPoint hs (@AlgebraicGeometry.IsFinite) Y hopen.1 hlocal.1
       (exists_open_isFinite S (puncturedOpen hs) s (notMem_puncturedOpen' hs)
         (isRetrocompact_puncturedOpen hs hqc)),
-    prop_of_restrictions_at_closedPoint hs (@Etale) Y hopen.2 hlocal.2
+    prop_of_restrictions_at_closedPoint hs (@AlgebraicGeometry.Etale) Y hopen.2 hlocal.2
       (exists_open_etale S (puncturedOpen hs) s (notMem_puncturedOpen' hs)
         (isRetrocompact_puncturedOpen hs hqc))⟩
 
 /-! ### Glueing a finite étale cover at a closed point -/
 
 /-- A finite étale cover, viewed as a scheme of finite presentation over the same base. -/
-private def finiteEtaleToFinitePresentation {T : Scheme.{u}} (V : FiniteEtaleOver T) :
+private def finiteEtaleToFinitePresentation {T : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver T) :
     FinitePresentationOver T :=
   ⟨Over.mk V.hom, finitePresentation_of_finiteEtale V⟩
 
 /-- An isomorphism of finite étale covers, read as an isomorphism in the slice category. -/
-private def finiteEtaleOverIso {T : Scheme.{u}} {V W : FiniteEtaleOver T} (α : V ≅ W) :
+private def finiteEtaleOverIso {T : AlgebraicGeometry.Scheme.{u}} {V W : FiniteEtaleOver T} (α : V ≅ W) :
     (finiteEtaleToFinitePresentation V).obj ≅ (finiteEtaleToFinitePresentation W).obj :=
-  (MorphismProperty.Over.forget (finiteEtale : MorphismProperty Scheme.{u}) ⊤ T).mapIso α
+  (MorphismProperty.Over.forget (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ T).mapIso α
 
 /-- The glueing datum attached to a finite étale cover of the complement of a closed point, a
 finite étale cover of the local scheme there, and an isomorphism of their restrictions to the
 overlap. -/
-private def glueingDatumOfFiniteEtale {X : Scheme.{u}} {x : X} (hs : IsClosed ({x} : Set X))
+private def glueingDatumOfFiniteEtale {X : AlgebraicGeometry.Scheme.{u}} {x : X} (hs : IsClosed ({x} : Set X))
     (V : FiniteEtaleOver (puncturedOpen hs).toScheme)
-    (W : FiniteEtaleOver (Spec (X.presheaf.stalk x)))
+    (W : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)))
     (α : (finiteEtaleBaseChange (X.fromSpecStalk x ∣_ puncturedOpen hs)).obj V ≅
       (finiteEtaleBaseChange (X.fromSpecStalk x ⁻¹ᵁ puncturedOpen hs).ι).obj W) :
     glueingDataNearPoint X (puncturedOpen hs) x :=
@@ -228,14 +230,14 @@ private def glueingDatumOfFiniteEtale {X : Scheme.{u}} {x : X} (hs : IsClosed ({
     (ObjectProperty.isoMk _ (finiteEtaleOverIso α)).isIso_hom⟩
 
 /-- The component of a glueing datum over the open complement. -/
-private def glueingDatumOpenComponent (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private def glueingDatumOpenComponent (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     glueingDataNearPoint S U s ⥤ FinitePresentationOver U.toScheme :=
   (show ObjectProperty (Comma (restrictOpenToPuncturedLocal S U s)
     (restrictLocalToPuncturedLocal S U s)) from fun Z ↦ IsIso Z.hom).ι ⋙ Comma.fst _ _
 
 /-- The component of a glueing datum over the local scheme. -/
-private def glueingDatumLocalComponent (S : Scheme.{u}) (U : S.Opens) (s : S) :
-    glueingDataNearPoint S U s ⥤ FinitePresentationOver (Spec (S.presheaf.stalk s)) :=
+private def glueingDatumLocalComponent (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
+    glueingDataNearPoint S U s ⥤ FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk s)) :=
   (show ObjectProperty (Comma (restrictOpenToPuncturedLocal S U s)
     (restrictLocalToPuncturedLocal S U s)) from fun Z ↦ IsIso Z.hom).ι ⋙ Comma.snd _ _
 
@@ -244,10 +246,10 @@ whose open complement `U = X ∖ {x}` has quasi-compact inclusion. Let `V` be a 
 of `U`, let `W` be a finite étale cover of `Spec 𝒪_{X,x}`, and let `α` be an isomorphism of their
 restrictions to the overlap `Spec 𝒪_{X,x} ∩ U`. Then `V` is the restriction to `U` of a finite
 étale cover of `X`. -/
-theorem essImage_finiteEtaleBaseChange_of_glueing_at_closedPoint {X : Scheme.{u}} {x : X}
-    (hs : IsClosed ({x} : Set X)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem essImage_finiteEtaleBaseChange_of_glueing_at_closedPoint {X : AlgebraicGeometry.Scheme.{u}} {x : X}
+    (hs : IsClosed ({x} : Set X)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     (V : FiniteEtaleOver (puncturedOpen hs).toScheme)
-    (W : FiniteEtaleOver (Spec (X.presheaf.stalk x)))
+    (W : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)))
     (α : (finiteEtaleBaseChange (X.fromSpecStalk x ∣_ puncturedOpen hs)).obj V ≅
       (finiteEtaleBaseChange (X.fromSpecStalk x ⁻¹ᵁ puncturedOpen hs).ι).obj W) :
     (finiteEtaleBaseChange (puncturedOpen hs).ι).essImage V := by
@@ -266,7 +268,7 @@ theorem essImage_finiteEtaleBaseChange_of_glueing_at_closedPoint {X : Scheme.{u}
     (ObjectProperty.ι _).mapIso εL
   have εR' : (Over.pullback (X.fromSpecStalk x)).obj Y.obj ≅ Over.mk W.hom :=
     (ObjectProperty.ι _).mapIso εR
-  have _ : MorphismProperty.RespectsIso (finiteEtale : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hfe : finiteEtale Y.obj.hom :=
     finiteEtale_of_restrictions_at_closedPoint hs hqc Y
@@ -281,22 +283,22 @@ strictly henselian local ring.** Let `h : Spec Aˢʰ ⟶ X` with `Aˢʰ` henseli
 separably closed residue field, let `U ⊆ X` be open and let `Uˢʰ = h⁻¹(U)`. Then the restriction
 to `Uˢʰ` of the restriction to `U` of a finite étale cover of `X` is a finite coproduct of copies
 of `Uˢʰ`. -/
-theorem isFiniteCoproductOfTerminal_finiteEtaleBaseChange_of_henselian {X : Scheme.{u}}
+theorem isFiniteCoproductOfTerminal_finiteEtaleBaseChange_of_henselian {X : AlgebraicGeometry.Scheme.{u}}
     (U : X.Opens) (Ash : Type u) [CommRing Ash] [HenselianLocalRing Ash]
     [IsSepClosed (ResidueField Ash)]
-    (h : Spec (.of Ash) ⟶ X) [ConnectedSpace X] [ConnectedSpace U.toScheme]
+    (h : AlgebraicGeometry.Spec (.of Ash) ⟶ X) [ConnectedSpace X] [ConnectedSpace U.toScheme]
     [ConnectedSpace (h ⁻¹ᵁ U)] (w : GeometricPoint (h ⁻¹ᵁ U).toScheme) (Y : FiniteEtaleOver X) :
-    IsFiniteCoproductOfTerminal
+    CategoryTheory.IsFiniteCoproductOfTerminal
       ((finiteEtaleBaseChange (h ∣_ U)).obj ((finiteEtaleBaseChange U.ι).obj Y)) := by
-  have : ConnectedSpace (Spec (.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
-  have heq : (h ∣_ U) ≫ U.ι = (h ⁻¹ᵁ U).ι ≫ h := morphismRestrict_ι h U
+  have : ConnectedSpace (AlgebraicGeometry.Spec (.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
+  have heq : (h ∣_ U) ≫ U.ι = (h ⁻¹ᵁ U).ι ≫ h := AlgebraicGeometry.morphismRestrict_ι h U
   let e₁ : finiteEtaleBaseChange ((h ∣_ U) ≫ U.ι) ≅
       finiteEtaleBaseChange U.ι ⋙ finiteEtaleBaseChange (h ∣_ U) :=
     MorphismProperty.Over.pullbackComp (h ∣_ U) U.ι
   let e₂ : finiteEtaleBaseChange ((h ∣_ U) ≫ U.ι) ≅
       finiteEtaleBaseChange h ⋙ finiteEtaleBaseChange (h ⁻¹ᵁ U).ι :=
     MorphismProperty.Over.pullbackComp (h ⁻¹ᵁ U).ι h ((h ∣_ U) ≫ U.ι) heq
-  have hsplit : IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange h).obj Y) :=
+  have hsplit : CategoryTheory.IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange h).obj Y) :=
     isFiniteCoproductOfTerminal_of_henselian_isSepClosed Ash _
   have : PreservesFiniteLimits (finiteEtaleBaseChange (h ⁻¹ᵁ U).ι) :=
     (exactFunctor_finiteEtaleBaseChange (h ⁻¹ᵁ U).ι w).1
@@ -309,7 +311,7 @@ theorem isFiniteCoproductOfTerminal_finiteEtaleBaseChange_of_henselian {X : Sche
 
 /-- At a closed point `x` of `X` the local scheme meets `U = X ∖ {x}` exactly in the punctured
 spectrum of `𝒪_{X,x}`. -/
-private lemma preimage_fromSpecStalk_puncturedOpen {X : Scheme.{u}} {x : X}
+private lemma preimage_fromSpecStalk_puncturedOpen {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (hs : IsClosed ({x} : Set X)) :
     X.fromSpecStalk x ⁻¹ᵁ puncturedOpen hs = puncturedSpectrum ↥(X.presheaf.stalk x) := by
   refine preimage_fromSpecStalk_eq_puncturedSpectrum (puncturedOpen hs) x
@@ -319,16 +321,16 @@ private lemma preimage_fromSpecStalk_puncturedOpen {X : Scheme.{u}} {x : X}
 /-- **`Uˢʰ` is connected.** If the punctured spectrum of a strict henselization `Aˢʰ` of
 `𝒪_{X,x}` is connected, then so is the preimage of `U = X ∖ {x}` under
 `Spec Aˢʰ ⟶ Spec 𝒪_{X,x} ⟶ X`, which is that punctured spectrum. -/
-theorem connectedSpace_preimage_puncturedOpen_of_isStrictHenselization {X : Scheme.{u}} {x : X}
+theorem connectedSpace_preimage_puncturedOpen_of_isStrictHenselization {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (hs : IsClosed ({x} : Set X)) (κsep : Type u) [Field κsep]
     [Algebra (maximalIdeal ↥(X.presheaf.stalk x)).ResidueField κsep]
     [IsSepClosure (maximalIdeal ↥(X.presheaf.stalk x)).ResidueField κsep]
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra ↥(X.presheaf.stalk x) Ash]
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization ↥(X.presheaf.stalk x) κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash))) :
-    ConnectedSpace ((Spec.map (CommRingCat.ofHom (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫
+    ConnectedSpace ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫
       X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hs) := by
-  rw [Scheme.Hom.comp_preimage, preimage_fromSpecStalk_puncturedOpen hs,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, preimage_fromSpecStalk_puncturedOpen hs,
     preimage_puncturedSpectrum_of_isStrictHenselization _ κsep Ash hAsh]
   exact isConnected_iff_connectedSpace.mp hconnected
 
@@ -338,8 +340,8 @@ let `Aˢʰ` be a strict henselization of `A = 𝒪_{X,x}` and let `Uˢʰ` be the
 `Spec Aˢʰ ⟶ Spec A ⟶ X`. Granted the descent hypothesis `hdescent` of Stacks 0BSB for `A`, a
 finite étale cover of `U` is the restriction of a finite étale cover of `X` exactly when its base
 change to `Uˢʰ` is a finite coproduct of copies of `Uˢʰ`. -/
-theorem essImage_finiteEtaleBaseChange_puncturedOpen_iff {X : Scheme.{u}} {x : X}
-    (hs : IsClosed ({x} : Set X)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem essImage_finiteEtaleBaseChange_puncturedOpen_iff {X : AlgebraicGeometry.Scheme.{u}} {x : X}
+    (hs : IsClosed ({x} : Set X)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     [ConnectedSpace X] [ConnectedSpace (puncturedOpen hs).toScheme]
     (κsep : Type u) [Field κsep]
     [Algebra (maximalIdeal ↥(X.presheaf.stalk x)).ResidueField κsep]
@@ -348,23 +350,23 @@ theorem essImage_finiteEtaleBaseChange_puncturedOpen_iff {X : Scheme.{u}} {x : X
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization ↥(X.presheaf.stalk x) κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
     (hdescent : ∀ V : FiniteEtaleOver (puncturedSpectrum ↥(X.presheaf.stalk x)).toScheme,
-      IsFiniteCoproductOfTerminal
-          ((finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom
+      CategoryTheory.IsFiniteCoproductOfTerminal
+          ((finiteEtaleBaseChange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap ↥(X.presheaf.stalk x) Ash)) ∣_
               puncturedSpectrum ↥(X.presheaf.stalk x))).obj V) →
         (finiteEtaleBaseChange (puncturedSpectrum ↥(X.presheaf.stalk x)).ι).essImage V)
-    (w : GeometricPoint ((Spec.map (CommRingCat.ofHom
+    (w : GeometricPoint ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ⁻¹ᵁ
         puncturedOpen hs).toScheme)
     (V : FiniteEtaleOver (puncturedOpen hs).toScheme) :
-    letI : ConnectedSpace ((Spec.map (CommRingCat.ofHom
+    letI : ConnectedSpace ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hs) :=
       connectedSpace_preimage_puncturedOpen_of_isStrictHenselization hs κsep Ash hAsh hconnected
     (finiteEtaleBaseChange (puncturedOpen hs).ι).essImage V ↔
-      IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange ((Spec.map (CommRingCat.ofHom
+      CategoryTheory.IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ∣_
           puncturedOpen hs)).obj V) := by
-  have : ConnectedSpace ((Spec.map (CommRingCat.ofHom
+  have : ConnectedSpace ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hs) :=
     connectedSpace_preimage_puncturedOpen_of_isStrictHenselization hs κsep Ash hAsh hconnected
   have : HenselianLocalRing Ash := hAsh.henselian
@@ -373,22 +375,22 @@ theorem essImage_finiteEtaleBaseChange_puncturedOpen_iff {X : Scheme.{u}} {x : X
   have hP : X.fromSpecStalk x ⁻¹ᵁ puncturedOpen hs =
     puncturedSpectrum ↥(X.presheaf.stalk x) := preimage_fromSpecStalk_puncturedOpen hs
   rw [← hP] at hdescent
-  let e : finiteEtaleBaseChange ((Spec.map (CommRingCat.ofHom
+  let e : finiteEtaleBaseChange ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ∣_ puncturedOpen hs) ≅
       finiteEtaleBaseChange (X.fromSpecStalk x ∣_ puncturedOpen hs) ⋙
-        finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom
+        finiteEtaleBaseChange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap ↥(X.presheaf.stalk x) Ash)) ∣_
             (X.fromSpecStalk x ⁻¹ᵁ puncturedOpen hs)) :=
-    MorphismProperty.Over.pullbackComp (Spec.map (CommRingCat.ofHom
+    MorphismProperty.Over.pullbackComp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↥(X.presheaf.stalk x) Ash)) ∣_ (X.fromSpecStalk x ⁻¹ᵁ puncturedOpen hs))
-      (X.fromSpecStalk x ∣_ puncturedOpen hs) ((Spec.map (CommRingCat.ofHom
+      (X.fromSpecStalk x ∣_ puncturedOpen hs) ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ∣_ puncturedOpen hs)
-      (morphismRestrict_comp _ _ _)
+      (AlgebraicGeometry.morphismRestrict_comp _ _ _)
   refine ⟨fun hV ↦ ?_, fun hV ↦ ?_⟩
   · obtain ⟨Y, ⟨eY⟩⟩ := hV
     exact isFiniteCoproductOfTerminal_of_iso (Functor.mapIso _ eY)
       (isFiniteCoproductOfTerminal_finiteEtaleBaseChange_of_henselian (puncturedOpen hs) Ash
-        (Spec.map (CommRingCat.ofHom (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫
           X.fromSpecStalk x) w Y)
   · obtain ⟨W, ⟨α⟩⟩ := hdescent
       ((finiteEtaleBaseChange (X.fromSpecStalk x ∣_ puncturedOpen hs)).obj V)
@@ -411,8 +413,8 @@ restriction of a finite étale cover of `Spec A`, then
 is exact in the sense of `Stacks.FundamentalGroup.IsExactSequence`: the second map is surjective,
 the composite is trivial, and the kernel of the second map is the smallest closed normal subgroup
 containing the image of the first. -/
-theorem isExactSequence_etaleFundamentalGroupMap_puncturedOpen {X : Scheme.{u}} {x : X}
-    (hs : IsClosed ({x} : Set X)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem isExactSequence_etaleFundamentalGroupMap_puncturedOpen {X : AlgebraicGeometry.Scheme.{u}} {x : X}
+    (hs : IsClosed ({x} : Set X)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     [ConnectedSpace X] [ConnectedSpace (puncturedOpen hs).toScheme]
     (hconn : IsConnectedPuncturedStrictHenselization ↥(X.presheaf.stalk x))
     (κsep : Type u) [Field κsep]
@@ -421,30 +423,30 @@ theorem isExactSequence_etaleFundamentalGroupMap_puncturedOpen {X : Scheme.{u}} 
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra ↥(X.presheaf.stalk x) Ash]
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization ↥(X.presheaf.stalk x) κsep Ash)
     (hdescent : ∀ V : FiniteEtaleOver (puncturedSpectrum ↥(X.presheaf.stalk x)).toScheme,
-      IsFiniteCoproductOfTerminal
-          ((finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom
+      CategoryTheory.IsFiniteCoproductOfTerminal
+          ((finiteEtaleBaseChange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap ↥(X.presheaf.stalk x) Ash)) ∣_
               puncturedSpectrum ↥(X.presheaf.stalk x))).obj V) →
         (finiteEtaleBaseChange (puncturedSpectrum ↥(X.presheaf.stalk x)).ι).essImage V)
-    (w : GeometricPoint ((Spec.map (CommRingCat.ofHom
+    (w : GeometricPoint ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ⁻¹ᵁ
         puncturedOpen hs).toScheme) :
-    letI : ConnectedSpace ((Spec.map (CommRingCat.ofHom
+    letI : ConnectedSpace ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hs) :=
       connectedSpace_preimage_puncturedOpen_of_isStrictHenselization hs κsep Ash hAsh
         (hconn κsep Ash hAsh)
     IsExactSequence
-      (etaleFundamentalGroupMap ((Spec.map (CommRingCat.ofHom
+      (etaleFundamentalGroupMap ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ∣_ puncturedOpen hs) w)
       (etaleFundamentalGroupMap (puncturedOpen hs).ι
-        (w.map ((Spec.map (CommRingCat.ofHom (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫
+        (w.map ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫
           X.fromSpecStalk x) ∣_ puncturedOpen hs))) := by
-  have : ConnectedSpace ((Spec.map (CommRingCat.ofHom
+  have : ConnectedSpace ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap ↥(X.presheaf.stalk x) Ash)) ≫ X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hs) :=
     connectedSpace_preimage_puncturedOpen_of_isStrictHenselization hs κsep Ash hAsh
       (hconn κsep Ash hAsh)
   have hrange : (Set.range (puncturedOpen hs).ι.base)ᶜ = ({x} : Set X) := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     simp [puncturedOpen]
   have hx : ∀ y : X, y ∉ Set.range (puncturedOpen hs).ι.base → y = x :=
     fun y hy ↦ (hrange ▸ hy : y ∈ ({x} : Set X))
@@ -453,10 +455,10 @@ theorem isExactSequence_etaleFundamentalGroupMap_puncturedOpen {X : Scheme.{u}} 
   have hconn' : ∀ y : X, y ∉ Set.range (puncturedOpen hs).ι.base →
       IsConnectedPuncturedStrictHenselization ↥(X.presheaf.stalk y) :=
     fun y hy ↦ hx y hy ▸ hconn
-  have : IsDominant (puncturedOpen hs).ι :=
+  have : AlgebraicGeometry.IsDominant (puncturedOpen hs).ι :=
     isDominant_of_finite_isClosed_compl (puncturedOpen hs).ι
       (by rw [hrange]; exact Set.finite_singleton x) hclosed
-  have : QuasiCompact (puncturedOpen hs).ι := hqc
+  have : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι := hqc
   exact isExactSequence_etaleFundamentalGroupMap _ (puncturedOpen hs).ι w
     (fullyFaithful_finiteEtaleBaseChange_of_quasiCompact_of_isClosed_compl
       (puncturedOpen hs).ι hclosed hconn')
@@ -466,3 +468,4 @@ theorem isExactSequence_etaleFundamentalGroupMap_puncturedOpen {X : Scheme.{u}} 
 end AlgebraicGeometry
 
 end
+end Stacks

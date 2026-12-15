@@ -39,9 +39,11 @@ derived functor, and `derivedBifunctor F` is identified with it, because both re
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category* A] [Category* B] [Category* D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -54,20 +56,20 @@ variable {A B D : Type*} [Category* A] [Category* B] [Category* D]
 quasi-isomorphisms, as soon as every object has a K-flat resolution. -/
 instance kFlatLocalizer_isLeftDerivabilityStructure [(kFlatLocalizer F).HasLeftResolutions] :
     (kFlatLocalizer F).IsLeftDerivabilityStructure :=
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) (kFlatObjects F)).HasLeftResolutions :=
     ‹(kFlatLocalizer F).HasLeftResolutions›
-  LeftDerivedByResolutions.isLeftDerivabilityStructure_inclusionLocalizerMorphism _ _
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivabilityStructure_inclusionLocalizerMorphism _ _
 
 /-- The inclusion of the left K-flat objects of `K(A)` is a left derivability structure for the
 quasi-isomorphisms, as soon as every object has a left K-flat resolution. -/
 instance kFlatLocalizerLeft_isLeftDerivabilityStructure
     [(kFlatLocalizerLeft F).HasLeftResolutions] :
     (kFlatLocalizerLeft F).IsLeftDerivabilityStructure :=
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) (kFlatObjectsLeft F)).HasLeftResolutions :=
     ‹(kFlatLocalizerLeft F).HasLeftResolutions›
-  LeftDerivedByResolutions.isLeftDerivabilityStructure_inclusionLocalizerMorphism _ _
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivabilityStructure_inclusionLocalizerMorphism _ _
 
 variable [HasDerivedCategory D]
 
@@ -158,3 +160,4 @@ instance derivedBifunctor_isLeftDerivedFunctor₂ :
   infer_instance
 
 end CochainComplex.KFlatBifunctor
+end Stacks

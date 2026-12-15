@@ -34,6 +34,7 @@ primes of the integral closure of `F[s]` not containing `s`, for a point of a fi
 * `AlgebraicGeometry.TameMultiplicativeGroup.isUnramifiedAt_of_cover_of_not_mem`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -209,3 +210,4 @@ theorem isUnramifiedAt_of_cover_of_not_mem {F A C Ω : Type*} [Field F] [CommRin
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

@@ -53,7 +53,7 @@ public noncomputable def fullyFaithfulAffineQuasicoherentPushforwardFunctor (S :
 between the schemes affine over `S` and the quasi-coherent `𝒪_S`-algebras. -/
 public noncomputable def equivalenceOfEssSurj (S : Scheme.{u})
     [(affineQuasicoherentPushforwardFunctor S).EssSurj] :
-    (AffineOver S)ᵒᵖ ≌ QuasicoherentAlgebra S :=
+    (AlgebraicGeometry.AffineOver S)ᵒᵖ ≌ QuasicoherentAlgebra S :=
   have : (affineQuasicoherentPushforwardFunctor S).IsEquivalence := { }
   (affineQuasicoherentPushforwardFunctor S).asEquivalence
 
@@ -62,16 +62,16 @@ public noncomputable def equivalenceOfEssSurj (S : Scheme.{u})
 /-- The value of the functor `X ↦ f_* 𝒪_X` on an object affine over `S`, read in the ambient
 category of algebra sheaves, *is* `f_* 𝒪_X`. So the identification of the anti-equivalence with
 pushforward of structure sheaves is the identity isomorphism. -/
-public theorem pushforwardIso_rfl (S : Scheme.{u}) (X : AffineOver S) :
+public theorem pushforwardIso_rfl (S : Scheme.{u}) (X : AlgebraicGeometry.AffineOver S) :
     (IsQuasicoherentAlgebra S).ι.obj ((affineQuasicoherentPushforwardFunctor S).obj (.op X)) =
       pushforwardAlgebra X.obj.hom :=
   rfl
 
 /-- Under the preceding identification, the functor `X ↦ f_* 𝒪_X` acts on a morphism over `S`
 by the canonical contravariant map on pushed-forward structure sheaves. -/
-public theorem pushforwardIso_rfl_naturality (S : Scheme.{u}) {X Y : AffineOver S} (f : X ⟶ Y) :
+public theorem pushforwardIso_rfl_naturality (S : Scheme.{u}) {X Y : AlgebraicGeometry.AffineOver S} (f : X ⟶ Y) :
     (IsQuasicoherentAlgebra S).ι.map ((affineQuasicoherentPushforwardFunctor S).map f.op) =
-      pushforwardAlgebraMap ((IsAffineHomOver S).ι.map f) :=
+      pushforwardAlgebraMap ((AlgebraicGeometry.IsAffineHomOver S).ι.map f) :=
   rfl
 
 end Stacks.AffineAlgebraEquivalence

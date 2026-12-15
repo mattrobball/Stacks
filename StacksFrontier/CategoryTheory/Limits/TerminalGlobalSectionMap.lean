@@ -35,11 +35,13 @@ that the image of a global section along a composite does not depend on the fact
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D E : Type*} [Category C] [Category D] [Category E]
   [HasTerminal C] [HasTerminal D] [HasTerminal E]
@@ -95,6 +97,7 @@ theorem globalSectionMap_comp_inv_app {F : C ⥤ D} {G : D ⥤ E} {H : C ⥤ E}
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] [HasTerminal C] [HasTerminal D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [IsIso (terminalComparison F)]
@@ -104,7 +107,7 @@ adjoint**: for `x : ⊤ ⟶ X`, `⊤ ≅ F ⊤ ⟶ Y` adjunct to `x ≫ η_X : �
 `CategoryTheory.Functor.globalSectionMap F x`. -/
 theorem homEquiv_symm_comp_unit_app_globalSection {X : C} (x : ⊤_ C ⟶ X) :
     CategoryTheory.inv (terminalComparison F) ≫ (adj.homEquiv _ _).symm (x ≫ adj.unit.app X) =
-      F.globalSectionMap x := by
+      (Functor.globalSectionMap F x) := by
   rw [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
     Adjunction.left_triangle_components, Category.comp_id]
   rfl
@@ -121,12 +124,13 @@ image of that section**: if `w : ⊤ ⟶ F X` satisfies `e ≫ G.map w = x ≫ �
 `e : ⊤ ⟶ G ⊤`, then `w` is `CategoryTheory.Functor.globalSectionMap F x`. -/
 theorem eq_globalSectionMap_of_comp_map_eq {X : C} (x : ⊤_ C ⟶ X) (w : ⊤_ D ⟶ F.obj X)
     (e : ⊤_ C ⟶ G.obj (⊤_ D)) (h : e ≫ G.map w = x ≫ adj.unit.app X) :
-    w = F.globalSectionMap x := by
+    w = (Functor.globalSectionMap F x) := by
   have he : (adj.homEquiv _ _).symm e = terminalComparison F :=
     (IsTerminal.ofIso terminalIsTerminal (Iso.refl _)).hom_ext _ _
-  rw [← adj.homEquiv_symm_comp_unit_app_globalSection x, ← h,
+  rw [← (Adjunction.homEquiv_symm_comp_unit_app_globalSection adj x), ← h,
     Adjunction.homEquiv_naturality_right_symm, he, IsIso.inv_hom_id_assoc]
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

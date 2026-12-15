@@ -72,6 +72,7 @@ therefore introduces them with `letI` in its own statement, exactly as
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace Deformation.Artin
@@ -169,7 +170,7 @@ end Deformation.Artin
 
 namespace Deformation.ArtinianLocalAlgCat
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -204,3 +205,4 @@ public theorem isEssentialSurjection_iff_bijective_differentialsBaseChangeMap
   rfl
 
 end Deformation.ArtinianLocalAlgCat
+end Stacks

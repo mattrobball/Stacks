@@ -54,44 +54,46 @@ datum, and effectivity transports back by
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étaleness and separatedness of a stage object descend -/
 
 section Descend
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i : I, CompactSpace (D.obj i)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i : I, CompactSpace (D.obj i)]
   [∀ i : I, QuasiSeparatedSpace (D.obj i)] (i₀ : I) (V : Over (D.obj i₀))
 
 /-- A base-change-stable property of the structure morphism of an object `Z` of finite
 presentation over `S` descends along a family of base changes, once it descends for the morphism
 from `Z` to the terminal object of the over category. -/
-private theorem exists_overPullback_obj_of_baseChange {S : Scheme.{u}} [CompactSpace S]
-    [QuasiSeparatedSpace S] (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    (Z : Over S) (hZ : FinitePresentation Z.hom) {T₀ : Scheme.{u}} (b₀ : T₀ ⟶ S) {ι : Type*}
-    {κ : ι → Type*} {T : ι → Scheme.{u}} (b : ∀ j, κ j → (T j ⟶ S))
+private theorem exists_overPullback_obj_of_baseChange {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S]
+    [QuasiSeparatedSpace S] (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    (Z : Over S) (hZ : FinitePresentation Z.hom) {T₀ : AlgebraicGeometry.Scheme.{u}} (b₀ : T₀ ⟶ S) {ι : Type*}
+    {κ : ι → Type*} {T : ι → AlgebraicGeometry.Scheme.{u}} (b : ∀ j, κ j → (T j ⟶ S))
     (hP : P ((Over.pullback b₀).obj Z).hom)
-    (H : ∀ t : Z ⟶ Over.mk (𝟙 S), [LocallyOfFinitePresentation t.left] → [CompactSpace Z.left] →
+    (H : ∀ t : Z ⟶ Over.mk (𝟙 S), [AlgebraicGeometry.LocallyOfFinitePresentation t.left] → [CompactSpace Z.left] →
       [QuasiSeparatedSpace Z.left] → [CompactSpace (Over.mk (𝟙 S)).left] →
       [QuasiSeparatedSpace (Over.mk (𝟙 S)).left] → P ((Over.pullback b₀).map t).left →
         ∃ (j : ι) (k : κ j), P ((Over.pullback (b j k)).map t).left) :
     ∃ (j : ι) (k : κ j), P ((Over.pullback (b j k)).obj Z).hom := by
   have hRI : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : QuasiCompact Z.hom := hZ.2.1
-  have : QuasiSeparated Z.hom := hZ.2.2
-  have : CompactSpace Z.left := QuasiCompact.compactSpace_of_compactSpace Z.hom
-  have : QuasiSeparatedSpace Z.left := quasiSeparatedSpace_of_quasiSeparated Z.hom
+  have : AlgebraicGeometry.QuasiCompact Z.hom := hZ.2.1
+  have : AlgebraicGeometry.QuasiSeparated Z.hom := hZ.2.2
+  have : CompactSpace Z.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Z.hom
+  have : QuasiSeparatedSpace Z.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Z.hom
   have : CompactSpace (Over.mk (𝟙 S)).left := inferInstanceAs (CompactSpace S)
   have : QuasiSeparatedSpace (Over.mk (𝟙 S)).left := inferInstanceAs (QuasiSeparatedSpace S)
-  have : LocallyOfFinitePresentation (Over.homMk Z.hom (Category.comp_id Z.hom) :
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Over.homMk Z.hom (Category.comp_id Z.hom) :
       Z ⟶ Over.mk (𝟙 S)).left := hZ.1
   obtain ⟨j, k, hj⟩ := H (Over.homMk Z.hom (Category.comp_id Z.hom))
     ((overPullback_map_terminal_iff P b₀ Z).mpr hP)
@@ -104,45 +106,45 @@ omit [EssentiallySmall.{u, u, u} I] in
 descends to a finite stage.** This is Tag 07RP, read on structure morphisms through
 `AlgebraicGeometry.overPullback_map_terminal_iff`. -/
 theorem exists_etale_overPullback_obj_of_isLimit (hV : FinitePresentation V.hom)
-    (hEt : Etale ((Over.pullback (c.π.app i₀)).obj V).hom) :
-    ∃ (j : I) (m : j ⟶ i₀), Etale ((Over.pullback (D.map m)).obj V).hom :=
-  exists_overPullback_obj_of_baseChange @Etale V hV (c.π.app i₀)
-    (fun _ m ↦ D.map m) hEt fun t _ _ _ _ _ (_ : Etale _) ↦
+    (hEt : AlgebraicGeometry.Etale ((Over.pullback (c.π.app i₀)).obj V).hom) :
+    ∃ (j : I) (m : j ⟶ i₀), AlgebraicGeometry.Etale ((Over.pullback (D.map m)).obj V).hom :=
+  exists_overPullback_obj_of_baseChange @AlgebraicGeometry.Etale V hV (c.π.app i₀)
+    (fun _ m ↦ D.map m) hEt fun t _ _ _ _ _ (_ : AlgebraicGeometry.Etale _) ↦
     (exists_etale_pullback_of_isLimit D c hc i₀ V _ t).elim fun j hj ↦ ⟨j.left, j.hom, hj⟩
 
 /-- **Separatedness of the structure morphism of an object of finite presentation over a stage
 descends to a finite stage.** This is Tag 01ZQ, read on structure morphisms. -/
 theorem exists_isSeparated_overPullback_obj_of_isLimit (hV : FinitePresentation V.hom)
-    (hSep : IsSeparated ((Over.pullback (c.π.app i₀)).obj V).hom) :
-    ∃ (j : I) (m : j ⟶ i₀), IsSeparated ((Over.pullback (D.map m)).obj V).hom :=
-  exists_overPullback_obj_of_baseChange @IsSeparated V hV (c.π.app i₀)
-    (fun _ m ↦ D.map m) hSep fun t _ _ _ _ _ (_ : IsSeparated _) ↦
+    (hSep : AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app i₀)).obj V).hom) :
+    ∃ (j : I) (m : j ⟶ i₀), AlgebraicGeometry.IsSeparated ((Over.pullback (D.map m)).obj V).hom :=
+  exists_overPullback_obj_of_baseChange @AlgebraicGeometry.IsSeparated V hV (c.π.app i₀)
+    (fun _ m ↦ D.map m) hSep fun t _ _ _ _ _ (_ : AlgebraicGeometry.IsSeparated _) ↦
     exists_isSeparated_baseChange_of_isLimit D c i₀ V _ t hc
 
 /-- **Finiteness of the structure morphism of an object of finite presentation over a stage
 descends to a finite stage.** This is Tag 01ZO, read on structure morphisms. -/
 theorem exists_isFinite_overPullback_obj_of_isLimit (hV : FinitePresentation V.hom)
-    (hFin : IsFinite ((Over.pullback (c.π.app i₀)).obj V).hom) :
-    ∃ (j : I) (m : j ⟶ i₀), IsFinite ((Over.pullback (D.map m)).obj V).hom :=
-  exists_overPullback_obj_of_baseChange @IsFinite V hV (c.π.app i₀)
-    (fun _ m ↦ D.map m) hFin fun t _ _ _ _ _ (_ : IsFinite _) ↦
+    (hFin : AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i₀)).obj V).hom) :
+    ∃ (j : I) (m : j ⟶ i₀), AlgebraicGeometry.IsFinite ((Over.pullback (D.map m)).obj V).hom :=
+  exists_overPullback_obj_of_baseChange @AlgebraicGeometry.IsFinite V hV (c.π.app i₀)
+    (fun _ m ↦ D.map m) hFin fun t _ _ _ _ _ (_ : AlgebraicGeometry.IsFinite _) ↦
     exists_isFinite_baseChange_of_isLimit D c hc i₀ V _ t
 
 omit [EssentiallySmall.{u, u, u} I] in
 /-- **Surjectivity of the structure morphism of an object of finite presentation over a stage
 descends to a finite stage.** This is Tag 07RR, read on structure morphisms. -/
 theorem exists_surjective_overPullback_obj_of_isLimit (hV : FinitePresentation V.hom)
-    (hSurj : Surjective ((Over.pullback (c.π.app i₀)).obj V).hom) :
-    ∃ (j : I) (m : j ⟶ i₀), Surjective ((Over.pullback (D.map m)).obj V).hom :=
-  exists_overPullback_obj_of_baseChange @Surjective V hV (c.π.app i₀)
-    (fun _ m ↦ D.map m) hSurj fun t _ _ _ _ _ (_ : Surjective _) ↦
+    (hSurj : AlgebraicGeometry.Surjective ((Over.pullback (c.π.app i₀)).obj V).hom) :
+    ∃ (j : I) (m : j ⟶ i₀), AlgebraicGeometry.Surjective ((Over.pullback (D.map m)).obj V).hom :=
+  exists_overPullback_obj_of_baseChange @AlgebraicGeometry.Surjective V hV (c.π.app i₀)
+    (fun _ m ↦ D.map m) hSurj fun t _ _ _ _ _ (_ : AlgebraicGeometry.Surjective _) ↦
     exists_surjective_baseChange_of_surjective_limitBaseChange D c hc i₀ V _ t
 
 end Descend
 
 namespace LimitDatum
 
-variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
+variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ AlgebraicGeometry.Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
   {cX : Cone 𝒳} {cS : Cone 𝒮} (f : cX.pt ⟶ cS.pt)
   (hf : ∀ i, cX.π.app i ≫ φ.app i = f ≫ cS.π.app i)
 
@@ -204,43 +206,43 @@ quasi-compact and separated over the stage and whose candidate gluing isomorphis
 cocycle condition.** Each of the three requirements is met after passing to a later stage, and
 the reindexing of a model to a later stage is again a model. -/
 theorem exists_good_stageModel [IsCofiltered I] [EssentiallySmall.{u} I]
-    [∀ i, IsAffine (𝒳.obj i)] [∀ i, IsAffine (𝒮.obj i)]
-    (hX : IsLimit cX) (hS : IsLimit cS) (D : DescentDatum f) (hD : Etale D.over.hom)
-    (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom) :
+    [∀ i, AlgebraicGeometry.IsAffine (𝒳.obj i)] [∀ i, AlgebraicGeometry.IsAffine (𝒮.obj i)]
+    (hX : IsLimit cX) (hS : IsLimit cS) (D : DescentDatum f) (hD : AlgebraicGeometry.Etale D.over.hom)
+    (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom) :
     ∃ (k : I) (V : Over (𝒳.obj k))
       (ψ : (Over.pullback (pullback.fst (φ.app k) (φ.app k))).obj V ≅
         (Over.pullback (pullback.snd (φ.app k) (φ.app k))).obj V)
       (e : D.over ≅ (Over.pullback (cX.π.app k)).obj V),
-      Etale V.hom ∧ QuasiCompact V.hom ∧ IsSeparated V.hom ∧
+      AlgebraicGeometry.Etale V.hom ∧ AlgebraicGeometry.QuasiCompact V.hom ∧ AlgebraicGeometry.IsSeparated V.hom ∧
         DescentDatum.ActPullbackLaw V
           (DescentDatum.pullbackIsoOfBaseChangeIso (φ.app k) V ψ).hom ∧
         IsStageModel φ f hf D k V ψ e := by
-  have hRI : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+  have hRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hRS : MorphismProperty.RespectsIso (@IsSeparated : MorphismProperty Scheme.{u}) :=
+  have hRS : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsSeparated : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hBE : MorphismProperty.IsStableUnderBaseChange (@Etale : MorphismProperty Scheme.{u}) :=
+  have hBE : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     inferInstance
   have hBS : MorphismProperty.IsStableUnderBaseChange
-      (@IsSeparated : MorphismProperty Scheme.{u}) := inferInstance
+      (@AlgebraicGeometry.IsSeparated : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
   have := hD
   have := hqc
   have := hsep
   have hfp : FinitePresentation D.over.hom := ⟨inferInstance, hqc, inferInstance⟩
-  have hA {p q : I} (n : p ⟶ q) : IsAffineHom (𝒳.map n) := inferInstance
+  have hA {p q : I} (n : p ⟶ q) : AlgebraicGeometry.IsAffineHom (𝒳.map n) := inferInstance
   have hC (p : I) : CompactSpace (𝒳.obj p) := inferInstance
   have hQ (p : I) : QuasiSeparatedSpace (𝒳.obj p) := inferInstance
   obtain ⟨i, V, ψ, e, hV, hm⟩ := exists_stageModel φ f hf hX hS D hfp
   -- étale over a later stage
   obtain ⟨j₁, m₁, hEt₁⟩ := exists_etale_overPullback_obj_of_isLimit 𝒳 cX hX i V hV
-    (prop_of_overIso @Etale e hD)
+    (prop_of_overIso @AlgebraicGeometry.Etale e hD)
   have hV₁ : FinitePresentation ((Over.pullback (𝒳.map m₁)).obj V).hom :=
     LimitFPObjectDescent.finitePresentation_overPullback _ V hV
   have hm₁ := isStageModel_reindex φ f hf D V ψ e hm m₁
   -- separated over a yet later stage
   obtain ⟨j₂, m₂, hSep₂⟩ := exists_isSeparated_overPullback_obj_of_isLimit 𝒳 cX hX j₁
     ((Over.pullback (𝒳.map m₁)).obj V) hV₁
-    (prop_of_overIso @IsSeparated
+    (prop_of_overIso @AlgebraicGeometry.IsSeparated
       (e ≪≫ (overPullbackCompIso (𝒳.map m₁) (cX.π.app j₁) (cX.π.app i) (cX.w m₁) V).symm) hsep)
   have hV₂ : FinitePresentation
       ((Over.pullback (𝒳.map m₂)).obj ((Over.pullback (𝒳.map m₁)).obj V)).hom :=
@@ -256,16 +258,16 @@ theorem exists_good_stageModel [IsCofiltered I] [EssentiallySmall.{u} I]
       ((Over.pullback (𝒳.map m₂)).obj ((Over.pullback (𝒳.map m₁)).obj V))
       (sqReindexIso φ m₂ ((Over.pullback (𝒳.map m₁)).obj V) (sqReindexIso φ m₁ V ψ)) _ hm₂ m₃⟩
   · have h₁ := hEt₁
-    have h₂ : Etale ((Over.pullback (𝒳.map m₂)).obj
+    have h₂ : AlgebraicGeometry.Etale ((Over.pullback (𝒳.map m₂)).obj
         ((Over.pullback (𝒳.map m₁)).obj V)).hom := by
-      change Etale (pullback.snd ((Over.pullback (𝒳.map m₁)).obj V).hom (𝒳.map m₂))
+      change AlgebraicGeometry.Etale (pullback.snd ((Over.pullback (𝒳.map m₁)).obj V).hom (𝒳.map m₂))
       infer_instance
-    change Etale (pullback.snd ((Over.pullback (𝒳.map m₂)).obj
+    change AlgebraicGeometry.Etale (pullback.snd ((Over.pullback (𝒳.map m₂)).obj
       ((Over.pullback (𝒳.map m₁)).obj V)).hom (𝒳.map m₃))
     infer_instance
   · exact (LimitFPObjectDescent.finitePresentation_overPullback _ _ hV₂).2.1
   · have h₁ := hSep₂
-    change IsSeparated (pullback.snd ((Over.pullback (𝒳.map m₂)).obj
+    change AlgebraicGeometry.IsSeparated (pullback.snd ((Over.pullback (𝒳.map m₂)).obj
       ((Over.pullback (𝒳.map m₁)).obj V)).hom (𝒳.map m₃))
     infer_instance
 
@@ -273,18 +275,18 @@ theorem exists_good_stageModel [IsCofiltered I] [EssentiallySmall.{u} I]
 
 /-- **Effectivity of quasi-compact separated étale descent passes to the limit.** -/
 theorem qcSepEtaleEffective_of_forall_stage [IsCofiltered I] [EssentiallySmall.{u} I]
-    [∀ i, IsAffine (𝒳.obj i)] [∀ i, IsAffine (𝒮.obj i)]
+    [∀ i, AlgebraicGeometry.IsAffine (𝒳.obj i)] [∀ i, AlgebraicGeometry.IsAffine (𝒮.obj i)]
     (hX : IsLimit cX) (hS : IsLimit cS) (H : ∀ i, QcSepEtaleEffective (φ.app i)) :
     QcSepEtaleEffective f := by
   refine qcSepEtaleEffective_of_isEtaleEffective fun D hD hqc hsep ↦ ?_
   obtain ⟨k, V, ψ, e, hEt, hQc, hSep, hcoc, hm⟩ :=
     exists_good_stageModel φ f hf hX hS D hD hqc hsep
-  have hEtk : Etale (stageDatum φ k V ψ hcoc).over.hom := hEt
+  have hEtk : AlgebraicGeometry.Etale (stageDatum φ k V ψ hcoc).over.hom := hEt
   have hEff := (H k).isEtaleEffective (stageDatum φ k V ψ hcoc) hQc hSep
   have := hD
-  have hEtp : Etale (DescentDatum.pullbackSquareDatum (stagePullbackFunctor φ f hf k)
+  have hEtp : AlgebraicGeometry.Etale (DescentDatum.pullbackSquareDatum (stagePullbackFunctor φ f hf k)
       (stageDatum φ k V ψ hcoc)).over.hom :=
-    DescentDatum.property_pullbackSquare_over_hom _ @Etale _ hEt
+    DescentDatum.property_pullbackSquare_over_hom _ @AlgebraicGeometry.Etale _ hEt
   have hEff2 := DescentDatum.isEtaleEffective_pullbackSquare
     (stagePullbackFunctor φ f hf k) hEff
   exact Functor.essImage.ofIso
@@ -295,3 +297,4 @@ end LimitDatum
 end AlgebraicGeometry
 
 end
+end Stacks

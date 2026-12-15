@@ -19,17 +19,19 @@ In Situation [Stacks, Tag 0CX4] the identification
   through `Aₙ₊₁`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -47,7 +49,7 @@ namespace FlatSheafExistenceSituation
 
 variable (D : FlatSheafExistenceSituation.{u}) (n : ℕ)
   {H H' : Modules.{u, u} D.B D.S D.containsLimitBase (D.stage n).obj (D.stage n).property}
-  (hH : H.IsQuasicoherentOnSite) (hH' : H'.IsQuasicoherentOnSite) (w : H ⟶ H')
+  (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (hH' : (SheafOfModules.IsQuasicoherentOnSite H')) (w : H ⟶ H')
 
 omit hH hH' in
 /-- **The ring maps of the affine bases compose**: `A ⟶ Aₙ` is `A ⟶ Aₙ₊₁` followed by
@@ -218,3 +220,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

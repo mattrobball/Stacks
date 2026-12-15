@@ -143,12 +143,12 @@ public theorem two_le_depth_puncturedSections_of_isInvertible (A : Type u) [Comm
     letI := puncturedSectionsModule A F
     2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) Γ(F, ⊤) := by
   let := puncturedSectionsModule A F
-  have hcoh : _root_.SheafOfModules.IsCoherent
+  have hcoh : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj F) :=
     (isCoherent_isReflexive_pushforward_puncturedSpectrum A F hdepth).1
   have : ((Scheme.Modules.pushforward
       (Stacks.Divisors.puncturedSpectrum A).ι).obj F).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   rw [Module.depth_eq_depth_of_linearEquiv (IsLocalRing.maximalIdeal A)
     (puncturedSectionsPushforwardEquiv A F)]
   exact two_le_depth_globalSections_of_isIso_unit A
@@ -228,7 +228,7 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
   have hd2 : (2 : ℕ∞) ≤ Module.depth A (IsLocalRing.maximalIdeal A) A :=
     (show (2 : ℕ∞) ≤ 3 by decide).trans hdepth
   obtain ⟨P, hP⟩ := exists_preparedExtension_pushforward A f hf hreg T hdepth
-  have : _root_.SheafOfModules.IsCoherent P.F' := P.coherent
+  have : Root.SheafOfModules.IsCoherent P.F' := P.coherent
   have : P.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent P.F'
   have : Module.Finite A ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj P.F') :=
     finite_globalSections_of_isCoherent P.F' P.coherent
@@ -251,7 +251,7 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
     ((Scheme.Modules.pullback (Stacks.Divisors.puncturedSpectrum A).ι).obj P.F')
   let Φ₁ : ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj P.F' : Type u) →ₗ[A]
       Γ((Scheme.Modules.pullback (Stacks.Divisors.puncturedSpectrum A).ι).obj P.F', ⊤) :=
-    { toFun := pullbackGlobalSections (Stacks.Divisors.puncturedSpectrum A).ι P.F'
+    { toFun := AlgebraicGeometry.pullbackGlobalSections (Stacks.Divisors.puncturedSpectrum A).ι P.F'
       map_add' := map_add _
       map_smul' := fun a x =>
         AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul
@@ -275,7 +275,7 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
         (Stacks.Divisors.puncturedSpectrum A).ι P.F').surjective (P.alpha'.inv.app ⊤ y)
       refine ⟨s, ?_⟩
       change P.alpha'.hom.app ⊤
-        (pullbackGlobalSections (Stacks.Divisors.puncturedSpectrum A).ι P.F' s) = y
+        (AlgebraicGeometry.pullbackGlobalSections (Stacks.Divisors.puncturedSpectrum A).ι P.F' s) = y
       rw [hs]
       exact AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app P.alpha' y
   let Φ := LinearEquiv.ofBijective Φlin hΦbij
@@ -284,12 +284,12 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
       ((ModuleCat.restrictScalars (Ideal.Quotient.mk (Ideal.span {f}))).obj
         ((moduleSpecΓFunctor (R := CommRingCat.of (A ⧸ Ideal.span {f}))).obj
           ((Scheme.Modules.pullback (closedImmersion A f)).obj P.F')) : Type u) :=
-    { toFun := pullbackGlobalSections (closedImmersion A f) P.F'
+    { toFun := AlgebraicGeometry.pullbackGlobalSections (closedImmersion A f) P.F'
       map_add' := map_add _
       map_smul' := fun a s =>
         (AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul
             (closedImmersion A f) P.F' ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a) s).trans
-          (congrArg (fun r => r • pullbackGlobalSections (closedImmersion A f) P.F' s)
+          (congrArg (fun r => r • AlgebraicGeometry.pullbackGlobalSections (closedImmersion A f) P.F' s)
             (closedFibreScalars_eq A f a).symm) }
   have hρsurj : Function.Surjective ρ :=
     surjective_pullbackGlobalSections_specMap (CommRingCat.of A)
@@ -326,11 +326,11 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
   -- the comparison of the two routes on global sections
   have hkey : ∀ s : ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj P.F' : Type u),
       globalSectionsMap A f T (Φ s) =
-        pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀
-          (P.alpha₀'.app ⊤ (pullbackGlobalSections (closedImmersion A f) P.F' s)) := fun s =>
+        AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀
+          (P.alpha₀'.app ⊤ (AlgebraicGeometry.pullbackGlobalSections (closedImmersion A f) P.F' s)) := fun s =>
     (globalSectionsMap_apply A f T _).trans (preparedExtension_globalSections_comm A f T P s)
   have hρ₀inj : Function.Injective
-      (pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀) :=
+      (AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀) :=
     (bijective_pullbackGlobalSections_of_isIso_unit (puncturedClosedFibre A f).ι T.F₀).injective
   have hcfm : Function.Injective P.closedFibreMap :=
     injective_closedFibreMap_of_pushforward A f hf T P hP hd2
@@ -339,8 +339,8 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
   refine le_antisymm ?_ ?_
   · intro x hx
     obtain ⟨s, rfl⟩ := Φ.surjective x
-    have h1 : pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀
-        (P.alpha₀'.app ⊤ (pullbackGlobalSections (closedImmersion A f) P.F' s)) = 0 :=
+    have h1 : AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀
+        (P.alpha₀'.app ⊤ (AlgebraicGeometry.pullbackGlobalSections (closedImmersion A f) P.F' s)) = 0 :=
       (hkey s).symm.trans (LinearMap.mem_ker.mp hx)
     have h2 : ρ s = 0 := hcfm' _ (hρ₀inj (h1.trans (map_zero _).symm))
     have h3 : s ∈ f • (⊤ : Submodule A

@@ -51,9 +51,10 @@ of topoi.
 * [Stacks Project, Tag 0D96](https://stacks.math.columbia.edu/tag/0D96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -209,7 +210,7 @@ private theorem squareMate_app_hom_eq (hq : i ⋙ T = v ⋙ i') (F : Sheaf JB (T
   simp only [sheafPushforwardCocontinuousSquareMate, mateEquiv, Equiv.coe_fn_symm_mk,
     NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.leftUnitor_inv_app, Functor.rightUnitor_hom_app, Functor.associator_hom_app,
-    Functor.associator_inv_app, Functor.comp_map, Category.id_comp, Functor.map_id,
+    Functor.associator_inv_app, Functor.comp_map, Category.id_comp, CategoryTheory.Functor.map_id,
     ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.id_hom]
   rfl
 
@@ -360,3 +361,4 @@ end Square
 end CategoryTheory
 
 end
+end Stacks

@@ -43,41 +43,43 @@ a cofan of direct summands, say — then needs no comparison isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 universe w' w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {D : Type w} [Category.{w'} D] {A : Type u} [Category.{v} A]
+variable {D : Type w} [CategoryTheory.Category.{w'} D] {A : Type u} [CategoryTheory.Category.{v} A]
 
 /-- The evaluation functors of a functor category jointly reflect isomorphisms: a natural
 transformation which is an isomorphism at every object is an isomorphism. -/
 lemma jointlyReflectIsomorphisms_evaluation :
-    JointlyReflectIsomorphisms (fun d : D ↦ (evaluation D A).obj d) :=
+    CategoryTheory.JointlyReflectIsomorphisms (fun d : D ↦ (CategoryTheory.evaluation D A).obj d) :=
   ⟨fun f h ↦ by
-    have : ∀ d : D, IsIso (f.app d) := h
-    exact NatIso.isIso_of_isIso_app f⟩
+    have : ∀ d : D, CategoryTheory.IsIso (f.app d) := h
+    exact CategoryTheory.NatIso.isIso_of_isIso_app f⟩
 
-variable [Abelian A]
+variable [CategoryTheory.Abelian A]
 
 /-- A short complex of functors which is exact at every object of the source category is
 exact. -/
-lemma ShortComplex.exact_of_app (S : ShortComplex (D ⥤ A))
-    (h : ∀ d : D, (S.map ((evaluation D A).obj d)).Exact) : S.Exact :=
+lemma ShortComplex.exact_of_app (S : CategoryTheory.ShortComplex (D ⥤ A))
+    (h : ∀ d : D, (S.map ((CategoryTheory.evaluation D A).obj d)).Exact) : S.Exact :=
   (jointlyReflectIsomorphisms_evaluation.exact_iff S).2 h
 
 /-- A short complex of functors which is short exact at every object of the source category is
 short exact. -/
 @[sga "3 I 5.2" "partial"]
-lemma ShortComplex.shortExact_of_app (S : ShortComplex (D ⥤ A))
-    (h : ∀ d : D, (S.map ((evaluation D A).obj d)).ShortExact) : S.ShortExact :=
+lemma ShortComplex.shortExact_of_app (S : CategoryTheory.ShortComplex (D ⥤ A))
+    (h : ∀ d : D, (S.map ((CategoryTheory.evaluation D A).obj d)).ShortExact) : S.ShortExact :=
   (jointlyReflectIsomorphisms_evaluation.shortExact_iff S).2 h
 
 namespace Limits
 
-variable [HasColimitsOfShape D A] [HasExactColimitsOfShape D A] {S : ShortComplex (D ⥤ A)}
-  (hS : ∀ d : D, (S.map ((evaluation D A).obj d)).ShortExact)
+variable [HasColimitsOfShape D A] [CategoryTheory.HasExactColimitsOfShape D A] {S : CategoryTheory.ShortComplex (D ⥤ A)}
+  (hS : ∀ d : D, (S.map ((CategoryTheory.evaluation D A).obj d)).ShortExact)
   {c₁ : Cocone S.X₁} (hc₁ : IsColimit c₁) {c₂ : Cocone S.X₂} (hc₂ : IsColimit c₂)
   {c₃ : Cocone S.X₃} (hc₃ : IsColimit c₃) (f : c₁.pt ⟶ c₂.pt) (g : c₂.pt ⟶ c₃.pt)
   (hf : ∀ d : D, c₁.ι.app d ≫ f = S.f.app d ≫ c₂.ι.app d)
@@ -89,10 +91,10 @@ provided `D`-shaped colimits in `A` are exact. The three colimit cocones are arb
 maps between their points are only required to be compatible with the sequence. -/
 lemma colim.shortExact_mapShortComplex :
     (colim.mapShortComplex S hc₁ c₂ c₃ f g hf hg).ShortExact := by
-  have hmono : ∀ d : D, Mono (S.f.app d) := fun d ↦ (hS d).mono_f
-  have : Mono S.f := NatTrans.mono_of_mono_app _
-  have hepi : ∀ d : D, Epi (S.g.app d) := fun d ↦ (hS d).epi_g
-  exact ShortComplex.ShortExact.mk'
+  have hmono : ∀ d : D, CategoryTheory.Mono (S.f.app d) := fun d ↦ (hS d).mono_f
+  have : CategoryTheory.Mono S.f := CategoryTheory.NatTrans.mono_of_mono_app _
+  have hepi : ∀ d : D, CategoryTheory.Epi (S.g.app d) := fun d ↦ (hS d).epi_g
+  exact CategoryTheory.ShortComplex.ShortExact.mk'
     (colim.exact_mapShortComplex (ShortComplex.exact_of_app S fun d ↦ (hS d).exact)
       hc₁ hc₂ hc₃ f g hf hg)
     (colim.map_mono' S.f hc₁ hc₂ f hf) (colim.map_epi' S.g c₂ hc₃ g hg)
@@ -100,3 +102,4 @@ lemma colim.shortExact_mapShortComplex :
 end Limits
 
 end CategoryTheory
+end Stacks

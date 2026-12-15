@@ -53,12 +53,13 @@ of modules.
 * [Stacks Project, Tag 09LV](https://stacks.math.columbia.edu/tag/09LV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -164,3 +165,4 @@ end BaseRing
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

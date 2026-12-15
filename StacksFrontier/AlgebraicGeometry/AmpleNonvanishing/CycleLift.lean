@@ -78,7 +78,7 @@ theorem exists_tensorPow_section_comp_ne_zero {Z H : X.Modules} [Z.IsQuasicohere
     Stacks.AmpleTheory.IsAmple.exists_affine_nonvanishingOpen X L hL x
   obtain ⟨t, ht⟩ :=
     Stacks.AmpleNonvanishingChart.exists_section_ne_zero_of_isAffineOpen H _ haff x hxs hx
-  obtain ⟨t', rfl⟩ := surjective_app_of_epi_of_isAffineOpen π haff t
+  obtain ⟨t', rfl⟩ := AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen π haff t
   obtain ⟨p, σ, τ, hopen, heq⟩ :=
     Stacks.ModuleSectionExtension.exists_tensorPow_tensorSection_of_isAmple L hL Z hn s t'
   refine ⟨p, τ, fun hτ => ht (Stacks.SectionProduct.eq_zero_of_tensorSection_eq_zero H

@@ -54,6 +54,7 @@ category.
 * [Stacks Project, Tag 09LC](https://stacks.math.columbia.edu/tag/09LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -200,6 +201,7 @@ end DGFunctor
 end DGCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex
 
@@ -234,3 +236,4 @@ theorem dgCategoryLinear_homComplexModules_d_apply {R : Type*} [CommRing R] [Lin
 end CochainComplex
 
 end
+end Stacks

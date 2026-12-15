@@ -70,26 +70,28 @@ between the models of the derived category.
 * [Stacks Project, Tag 0CYL](https://stacks.math.columbia.edu/tag/0CYL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed subscheme proper over the base carrying the support gives a closed subset proper
 over the base containing it.** If `i : Z ⟶ X` is a closed immersion whose range is the support
 of `ℱ` and `Z` is proper over `S`, then the closed subset `i(Z)` of `X` is proper over `S`
 ([Stacks, Tag 0CYL]) and contains the support of `ℱ`. This converts the proper-support condition
 of Situation [Stacks, Tag 0CTC] into the one of [Stacks, Tag 0A1H]. -/
-theorem exists_closeds_isProperOver_supp_of_isClosedImmersion {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules)
-    (hsupp : ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧
+theorem exists_closeds_isProperOver_supp_of_isClosedImmersion {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules)
+    (hsupp : ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i ∧
       Set.range i = RingedSpace.ModuleSheaf.supp (SheafOfModules.moduleSheafOfModules F) ∧
-      IsProper (i ≫ f)) :
+      AlgebraicGeometry.IsProper (i ≫ f)) :
     ∃ Z : Closeds X, IsProperOver f Z ∧ SheafOfModules.supp F ⊆ (Z : Set X) := by
   obtain ⟨Z, i, hi, hrange, hprop⟩ := hsupp
   refine ⟨⟨Set.range i, i.isClosedEmbedding.isClosed_range⟩,
@@ -103,12 +105,12 @@ Situation [Stacks, Tag 0CTC].** If `ℱ` is of finite presentation, flat over `S
 is the range of a closed immersion `Z ⟶ X` with `Z` proper over `S`, then `ℱ` placed in degree
 `0` is a bounded complex of finitely presented modules, flat over `S`, with support proper over
 `S` (`AlgebraicGeometry.FlatProperSupportFinitelyPresented`). -/
-theorem flatProperSupportFinitelyPresented_single_of_properSupport {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsFinitePresentation]
+theorem flatProperSupportFinitelyPresented_single_of_properSupport {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules) [F.IsFinitePresentation]
     (hflat : IsFlatOver f.toLRSHom.toShHom F)
-    (hsupp : ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧
+    (hsupp : ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i ∧
       Set.range i = RingedSpace.ModuleSheaf.supp (SheafOfModules.moduleSheafOfModules F) ∧
-      IsProper (i ≫ f)) :
+      AlgebraicGeometry.IsProper (i ≫ f)) :
     FlatProperSupportFinitelyPresented f ((CochainComplex.singleFunctor X.Modules 0).obj F) :=
   flatProperSupportFinitelyPresented_singleDegreeComplex' f F inferInstance hflat
     (exists_closeds_isProperOver_supp_of_isClosedImmersion f F hsupp)
@@ -127,17 +129,17 @@ All derived categories are taken at `CategoryTheory.HasDerivedCategory.standard`
 declaration: [Stacks, Tag 0A1H] and the derived pushforward of ringed spaces exist only at that
 model (see the module documentation). -/
 theorem isPerfect_derivedGlobalSectionsOver_tensor_single {R : Type u} [CommRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) (hf : FinitePresentation f)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (hf : FinitePresentation f)
     (F : X.Modules) [F.IsFinitePresentation] (hflat : IsFlatOver f.toLRSHom.toShHom F)
-    (hsupp : ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧
+    (hsupp : ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i ∧
       Set.range i = RingedSpace.ModuleSheaf.supp (SheafOfModules.moduleSheafOfModules F) ∧
-      IsProper (i ≫ f))
+      AlgebraicGeometry.IsProper (i ≫ f))
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
     StacksDraft.Perfect.IsPerfect ((derivedGlobalSectionsOver f).obj
       (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj F)).obj E)) := by
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   have hG : FlatProperSupportFinitelyPresented f (ProperFlatBaseChange.singleDegreeComplex F) :=
     flatProperSupportFinitelyPresented_single_of_properSupport f F hflat hsupp
   let K : DerivedCategory X.Modules := ((derivedTensorProductFunctor X.sheaf).obj E).obj
@@ -158,26 +160,26 @@ theorem isPerfect_derivedGlobalSectionsOver_tensor_single {R : Type u} [CommRing
         ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app F)
   -- `RΓ(Spec R, Rf_* K)` is perfect: `Rf_* K` has quasi-coherent cohomology, so it is the
   -- sheafification of its derived global sections, and Tag 08EB applies
-  let Ri : DerivedCategory X.Modules ⥤ DerivedCategory (Spec (.of R)).Modules :=
+  let Ri : DerivedCategory X.Modules ⥤ DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules :=
     derivedPushforward f.toLRSHom.toShHom
-  let Gq : (DerivedCategoryB.derivedCategoryB (A := (Spec (.of R)).Modules)
-      (SheafOfModules.isQuasicoherent (Spec (.of R)).ringCatSheaf)).FullSubcategory :=
+  let Gq : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec (.of R)).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (.of R)).ringCatSheaf)).FullSubcategory :=
     ⟨Ri.obj K, fun n => PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ _ h1 n⟩
   have : IsIso ((derivedTildeGlobalSectionsAdjunction (CommRingCat.of R)).val.counit.app
       (Ri.obj K)) :=
     isIso_derivedTildeGlobalSectionsAdjunction_counit_app (CommRingCat.of R) Gq
-  let N := (derivedGlobalSectionsOver (𝟙 (Spec (.of R)))).obj (Ri.obj K)
+  let N := (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of R)))).obj (Ri.obj K)
   have hN : StacksDraft.Perfect.IsPerfect N :=
     (isPerfect_tilde_iff_of_model N).1
       (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-        (X := (Spec (.of R)).toRingedSpace)
+        (X := (AlgebraicGeometry.Spec (.of R)).toRingedSpace)
         (((derivedTildeCompι (CommRingCat.of R)).app N).symm ≪≫
           asIso ((derivedTildeGlobalSectionsAdjunction (CommRingCat.of R)).val.counit.app
             (Ri.obj K))).symm h1)
   -- `RΓ_R(X, K) ≅ RΓ(Spec R, Rf_* K)`, the Leray identification for `f ≫ 𝟙 = f ≫ Spec(𝟙)`
-  have hsq : f ≫ 𝟙 (Spec (.of R)) = f ≫ Spec.map (CommRingCat.ofHom (RingHom.id R)) := by
-    rw [show CommRingCat.ofHom (RingHom.id R) = 𝟙 (CommRingCat.of R) from rfl, Spec.map_id]
-  let αi : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  have hsq : f ≫ 𝟙 (AlgebraicGeometry.Spec (.of R)) = f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id R)) := by
+    rw [show CommRingCat.ofHom (RingHom.id R) = 𝟙 (CommRingCat.of R) from rfl, AlgebraicGeometry.Spec.map_id]
+  let αi : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Ri :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardUnit f.toLRSHom.toShHom
   have : Ri.IsRightDerivedFunctor αi (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
@@ -189,10 +191,11 @@ theorem isPerfect_derivedGlobalSectionsOver_tensor_single {R : Type u} [CommRing
     ((Stacks.Homology.mapDerivedCategoryIdIso.app _).symm ≪≫
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
         (ModuleCat.restrictScalarsId R).symm).app _) ≪≫
-      ((derivedGlobalSectionsOverPushforwardRestrictScalarsIso f (𝟙 (Spec (.of R))) f
+      ((derivedGlobalSectionsOverPushforwardRestrictScalarsIso f (𝟙 (AlgebraicGeometry.Spec (.of R))) f
         (RingHom.id R) Ri αi hsq).app K).symm
   exact StacksDraft.Perfect.isPerfect_of_iso ((derivedGlobalSectionsOver f).mapIso eK ≪≫ eL) hN
 
 end AlgebraicGeometry
 
 end
+end Stacks

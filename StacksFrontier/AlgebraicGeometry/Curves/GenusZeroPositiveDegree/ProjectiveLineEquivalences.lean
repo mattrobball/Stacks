@@ -21,15 +21,17 @@ Gorenstein case, of odd degree, under one of several hypotheses forcing `H⁰(X,
 * [Stacks Project, Tag 0C6T](https://stacks.math.columbia.edu/tag/0C6T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Stacks Project, Tag 0C6U.** Let `X` be a proper curve over a field `k`. The following are
 equivalent:
@@ -50,23 +52,23 @@ equivalent:
 For `(4) ⇒ (6)`: `ω_X` is invertible of degree `2g - 2 = -2` ([Stacks, Tag 0C19]), and the degrees
 of invertible modules form a subgroup of `ℤ`. -/
 @[stacks 0C6U "the final item (9) of the source is the placeholder `add more here`"]
-theorem projectiveLine_tfae [IsCurve k f] [IsProper f] :
+theorem projectiveLine_tfae [IsCurve k f] [AlgebraicGeometry.IsProper f] :
     List.TFAE [
       ∃ e : X ≅ AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1),
         e.hom ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1 = f,
-      Smooth f ∧ GeometricallyIrreducible f ∧ genus f = 0 ∧
+      AlgebraicGeometry.Smooth f ∧ AlgebraicGeometry.GeometricallyIrreducible f ∧ genus f = 0 ∧
         ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
           Odd (invertibleCurveDegree k f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L),
-      GeometricallyIntegral f ∧ genus f = 0 ∧ IsGorenstein X ∧
+      AlgebraicGeometry.GeometricallyIntegral f ∧ genus f = 0 ∧ IsGorenstein X ∧
         ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
           Odd (invertibleCurveDegree k f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L),
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧ IsGorenstein X ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧ IsGorenstein X ∧
         ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
           Odd (invertibleCurveDegree k f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L),
-      GeometricallyIntegral f ∧ genus f = 0 ∧
+      AlgebraicGeometry.GeometricallyIntegral f ∧ genus f = 0 ∧
         ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
           invertibleCurveDegree k f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 1,
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧
         ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
           invertibleCurveDegree k f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 1,
       IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
@@ -76,7 +78,7 @@ theorem projectiveLine_tfae [IsCurve k f] [IsProper f] :
         ∃ (n : ℕ) (x : Fin n → X), (∀ i, IsClosed ({x i} : Set X)) ∧
           (∀ i, IsIntegrallyClosed (X.presheaf.stalk (x i))) ∧
           Finset.univ.gcd (fun i => letI : Algebra k (X.residueField (x i)) :=
-              ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
+              ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
             Module.finrank k (X.residueField (x i))) = 1] := by
   have hdim1 : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (f := f)
   tfae_have 1 → 2 := fun ⟨e, he⟩ =>
@@ -117,3 +119,4 @@ theorem projectiveLine_tfae [IsCurve k f] [IsProper f] :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,7 +39,7 @@ stated.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace (structureRingSheaf pullbackUnit pullbackUnit_naturality)
 
 universe u

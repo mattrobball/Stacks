@@ -51,13 +51,13 @@ applied with `exact`, never by rewriting. No `@[stacks]` attribute is attached h
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.Cohomology.HigherDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.Cohomology.HigherDirectImage
 
 universe u
 
@@ -109,22 +109,22 @@ under the wedge map `⋀^kF ⊗ ⋀^qH ⟶ ⋀^{k+q}H`, is the wedge map applied
 exterior algebra of `H` is associative and `⋀F ⟶ ⋀H` is multiplicative. -/
 theorem mul_prodWedgeHom_unit_heq {Xt : TopCat.{u}}
     {Osharp : Sheaf (Opens.grothendieckTopology ↥Xt) CommRingCat.{u}}
-    {F H : _root_.SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥Xt) Osharp)}
-    (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥Xt) F)
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥Xt) H)
+    {F H : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Xt) Osharp)}
+    (AF : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥Xt) F)
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥Xt) H)
     (iF : F ⟶ H) (p k q : ℕ) (W : (Opens Xt)ᵒᵖ) (a : (AF.exteriorPower p).val.obj W)
     (x : (AF.exteriorPower k).val.obj W) (y : (A.exteriorPower q).val.obj W) :
     (A.exterior.mul (p : ℤ) ((k + q : ℕ) : ℤ)).app W
         (((AF.exterior_isExteriorAlgebra.map A.exterior_isExteriorAlgebra iF).app
           (p : ℤ)).val.app W a)
-        ((prodWedgeHom AF A A iF (𝟙 H) k q).val.app W
+        ((SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k q).val.app W
           ((PresheafOfModules.tensorSheafUnit (AF.exteriorPower k) (A.exteriorPower q)).app W
             (x ⊗ₜ y))) ≍
-      (prodWedgeHom AF A A iF (𝟙 H) (p + k) q).val.app W
+      (SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (p + k) q).val.app W
         ((PresheafOfModules.tensorSheafUnit (AF.exteriorPower (p + k)) (A.exteriorPower q)).app W
           ((AF.exterior.mul (p : ℤ) (k : ℤ)).app W a x ⊗ₜ y)) := by
-  have h1 := prodWedgeHomIdRight_val_app_tensorSheafUnit AF A iF k q W x y
-  have h2 := prodWedgeHomIdRight_val_app_tensorSheafUnit AF A iF (p + k) q W
+  have h1 := SheafOfModules.prodWedgeHomIdRight_val_app_tensorSheafUnit AF A iF k q W x y
+  have h2 := SheafOfModules.prodWedgeHomIdRight_val_app_tensorSheafUnit AF A iF (p + k) q W
     ((AF.exterior.mul (p : ℤ) (k : ℤ)).app W a x) y
   have h3 := (AF.exterior_isExteriorAlgebra.map A.exterior_isExteriorAlgebra iF).map_mul
     (p : ℤ) (k : ℤ) W a x
@@ -191,32 +191,32 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
 /-- The relative de Rham complex `Ω^•_{X/S}` as a sheaf of differential graded algebras. -/
 abbrev deRhamDGA :=
   AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
 
 /-- **The wedge map `⋀^k(f^*Ω_{Y/S}) ⊗_{𝒪_X} Ω^q_{X/S} ⟶ Ω^m_{X/S}`**, for `k + q = m`, whose
 image is the degree-`m` step at `k` of the filtration of `Ω^m_{X/S}` by the forms pulled back
 from `Y`. -/
 abbrev stepProdWedge (k q m : ℕ) (h : k + q = m) :=
-  _root_.SheafOfModules.prodWedgeHomOfEq
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-    (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k q m h
+  SheafOfModules.prodWedgeHomOfEq
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k q m h
 
 /-- **The identification of the degree-`m` term of the `k`-th step of the filtration with the
 step at `k` of the filtration of `Ω^m_{X/S}`**, read over `(f∘g)^{-1}𝒪_S`. -/
 def stepXIsoExteriorStep (k m : ℕ) (hk : k ≤ m) :
     ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).X (m : ℤ) ≅
       (deRhamSmoothRestrictScalars f g).obj
-        (Subobject.underlying.obj (Scheme.Hom.relativeDifferentialsExteriorFiltration f g m k)) :=
+        (Subobject.underlying.obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g m k)) :=
   (Subobject.underlyingIso
       (((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f (m : ℤ))).symm ≪≫
     Subobject.isoOfEq _ _ (mk_ι_app_f_eq f g k m hk) ≪≫
-    Subobject.mapObjIso (deRhamSmoothExtendXIso f g m).inv _ ≪≫
+    CategoryTheory.Subobject.mapObjIso (deRhamSmoothExtendXIso f g m).inv _ ≪≫
     Stacks.GradedPieceImage.mapSubobjectsObjIso (deRhamSmoothRestrictScalars f g) _
 
 /-- **The factorization of the wedge map through the degree-`m` term of the `k`-th step**: the
@@ -226,7 +226,7 @@ def stepWedgeFactor (k q m : ℕ) (h : k + q = m) :=
   (deRhamSmoothRestrictScalars f g).map
       (@factorThruImageSubobject _ _ _ _ (stepProdWedge f g k q m h) _ ≫
         (Subobject.isoOfEq _ _
-          (_root_.SheafOfModules.exteriorImageFiltration_eq_imageSubobject _ _ _ k q m h)).inv) ≫
+          (SheafOfModules.exteriorImageFiltration_eq_imageSubobject _ _ _ k q m h)).inv) ≫
     (stepXIsoExteriorStep f g k m (by omega)).inv
 
 /-- **The wedge map onto the degree-`m` term of `Ω^•_{X/S}`**, read over `(f∘g)^{-1}𝒪_S`. -/
@@ -258,7 +258,7 @@ theorem stepWedgeFactor_comp_stepι (k q m : ℕ) (h : k + q = m) :
   refine Eq.trans (congrArg (fun u => _ ≫ _ ≫ u) (Subobject.ofLE_arrow _)) ?_
   refine Eq.trans (congrArg (fun u => _ ≫ u) (Category.assoc _ _ _)) ?_
   refine Eq.trans (congrArg (fun u => _ ≫ _ ≫ u)
-    (Subobject.mapObjIso_inv_arrow (deRhamSmoothExtendXIso f g m).inv _)) ?_
+    (CategoryTheory.Subobject.mapObjIso_inv_arrow (deRhamSmoothExtendXIso f g m).inv _)) ?_
   refine Eq.trans (congrArg (fun u => _ ≫ u)
     (mapSubobjectsObjIso_inv_exteriorPowerRestriction_arrow_assoc f g m _
       (deRhamSmoothExtendXIso f g m).inv)) ?_
@@ -285,19 +285,19 @@ def pulledBackOpen : Opens (inverseImageBase (f ≫ g)).carrier := f ⁻¹ᵁ U
 
 /-- **The pull back `ρ(f⁻¹ω)` of a `p`-form `ω` on `U ⊆ Y`**, as a section of `Ω^p_{X/S}` over
 `f⁻¹(U)`, in the `ℤ`-graded complex of the differential graded algebra. -/
-def pulledBackForm (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
+def pulledBackForm (p : ℕ) (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
     ((deRhamDGA f g).complex.X (p : ℤ)).val.obj (op (pulledBackOpen f g U)) :=
-  ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
+  ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso ComplexShape.embeddingUpNat
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso ComplexShape.embeddingUpNat
       (rfl : ComplexShape.embeddingUpNat.f p = (p : ℤ))).inv.val.app (op (f ⁻¹ᵁ U))
     (((Stacks.DeRhamPullback.deRhamPullbackChain f g).f p).val.app
       ((opensMap (relativeBase f g)).op.obj (op U))
-      (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
+      (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
 
 /-- The cochain of left multiplication by `ρ(f⁻¹ω)` on a local section, by definition. -/
-theorem cochain_v_app_eq (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U))
+theorem cochain_v_app_eq (p : ℕ) (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U))
     (n m : ℤ) (h : n + (p : ℤ) = m) (W : Opens ((Opens.toTopCat (X : TopCat)).obj
       (pulledBackOpen f g U)))
     (x : ((deRhamDGA f g).complex.X n).val.obj (op (openOfRestrict (pulledBackOpen f g U) W))) :
@@ -338,7 +338,7 @@ theorem XIsoOfEq_hom_val_app_heq {C₀ : Type u} [Category.{u} C₀] {J₀ : Gro
 
 /-- The graded multiplication is congruent in its second degree, up to `HEq`. -/
 theorem gradedMul_heq_right {C₀ : Type u} [Category.{u} C₀] {J₀ : GrothendieckTopology C₀}
-    {R₀ : Sheaf J₀ RingCat.{u}} (Bg : _root_.SheafOfModules.GradedAlgebra.{u, u} R₀)
+    {R₀ : Sheaf J₀ RingCat.{u}} (Bg : SheafOfModules.GradedAlgebra.{u, u} R₀)
     (i : ℤ) {j j' : ℤ} (hj : j = j') (W : C₀ᵒᵖ) (a : (Bg.piece i).val.obj W)
     (b : (Bg.piece j).val.obj W) (b' : (Bg.piece j').val.obj W) (hb : b ≍ b') :
     (Bg.mul i j).app W a b ≍ (Bg.mul i j').app W a b' := by
@@ -348,37 +348,37 @@ theorem gradedMul_heq_right {C₀ : Type u} [Category.{u} C₀] {J₀ : Grothend
 
 /-- **The pull back `ρ(f⁻¹ω)` restricted to an open of `f⁻¹(U)` is the image of a section of
 `⋀^p(f^*Ω_{Y/S})`.** -/
-theorem pulledBackForm_res_heq (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U))
+theorem pulledBackForm_res_heq (p : ℕ) (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U))
     (W : Opens ((Opens.toTopCat (X : TopCat)).obj (pulledBackOpen f g U))) :
     ((deRhamDGA f g).complex.X (p : ℤ)).val.map
         (homOfLE (openOfRestrict_le (pulledBackOpen f g U) W)).op (pulledBackForm f g U p ω) ≍
       ((((pulledBackDifferentialsAlgebras f g).exterior_isExteriorAlgebra.map
-          (Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
-          (Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (p : ℤ)).val.app
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (p : ℤ)).val.app
         (op (openOfRestrict (pulledBackOpen f g U) W))
         (((pulledBackDifferentialsAlgebras f g).exteriorPower p).val.map
           (homOfLE (openOfRestrict_le (pulledBackOpen f g U) W)).op
           ((pulledBackFormsComparison f g p).val.app ((opensMap (relativeBase f g)).op.obj (op U))
-            (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-              ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)))) := by
+            (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+              ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)))) := by
   have hρ := congrArg (fun φ => φ.val.app ((opensMap (relativeBase f g)).op.obj (op U))
-      (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
+      (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
     (deRhamPullbackChain_f_eq_pulledBackFormsComparison_comp f g p)
   have h1 := PresheafOfModules.naturality_apply (deRhamSmoothExtendXIso f g p).inv.val
     (homOfLE (openOfRestrict_le (pulledBackOpen f g U) W)).op
     (((Stacks.DeRhamPullback.deRhamPullbackChain f g).f p).val.app
       ((opensMap (relativeBase f g)).op.obj (op U))
-      (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
+      (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
   have h2 := PresheafOfModules.naturality_apply
     (((pulledBackDifferentialsAlgebras f g).exterior_isExteriorAlgebra.map
-          (Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
-          (Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exterior_isExteriorAlgebra
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f).app (p : ℤ)).val
     (homOfLE (openOfRestrict_le (pulledBackOpen f g U) W)).op
     ((pulledBackFormsComparison f g p).val.app ((opensMap (relativeBase f g)).op.obj (op U))
-      (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
+      (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))
   refine (heq_of_eq h1.symm).trans ?_
   refine (extendXIso_inv_val_app_heq _ _ _ _).trans ?_
   refine heq_of_eq ?_
@@ -387,22 +387,22 @@ theorem pulledBackForm_res_heq (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p
 
 /-- The section `a = c_p(f⁻¹ω)` of `⋀^p(f^*Ω_{Y/S})` over `f⁻¹(U)` whose image is `ρ(f⁻¹ω)`. -/
 abbrev pulledBackExteriorSection (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
     ((pulledBackDifferentialsAlgebras f g).exteriorPower p).val.obj (op (pulledBackOpen f g U)) :=
   (pulledBackFormsComparison f g p).val.app ((opensMap (relativeBase f g)).op.obj (op U))
-    (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-      ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)
+    (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)
 
 /-- **Left multiplication by `ρ(f⁻¹ω)` on the image of a pure tensor.** On the image under the
 wedge map of `x ⊗ y`, with `x` a section of `⋀^k(f^*Ω_{Y/S})` and `y` of `Ω^q_{X/S}`, left
 multiplication by `ρ(f⁻¹ω)` is the wedge map applied to `(a ∧ x) ⊗ y`, where `a` is the section of
 `⋀^p(f^*Ω_{Y/S})` whose image is `ρ(f⁻¹ω)`. -/
 theorem restrictedLeftMulCochain_stepWedge (p k q n : ℕ) (hn : k + q = n)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U))
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U))
     (W : Opens ((Opens.toTopCat (X : TopCat)).obj (pulledBackOpen f g U)))
     (x : ((pulledBackDifferentialsAlgebras f g).exteriorPower k).val.obj
       (op (openOfRestrict (pulledBackOpen f g U) W)))
-    (y : ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q).val.obj
+    (y : ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q).val.obj
       (op (openOfRestrict (pulledBackOpen f g U) W))) :
     ((SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain
         (X := inverseImageBase (f ≫ g)) (pulledBackOpen f g U)
@@ -411,13 +411,13 @@ theorem restrictedLeftMulCochain_stepWedge (p k q n : ℕ) (hn : k + q = n)
       ((stepWedge f g k q n hn).val.app (op (openOfRestrict (pulledBackOpen f g U) W))
         ((PresheafOfModules.tensorSheafUnit
           ((pulledBackDifferentialsAlgebras f g).exteriorPower k)
-          ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
+          ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
             (op (openOfRestrict (pulledBackOpen f g U) W)) (x ⊗ₜ y))) =
     (stepWedge f g (p + k) q (p + n) (by omega)).val.app
         (op (openOfRestrict (pulledBackOpen f g U) W))
       ((PresheafOfModules.tensorSheafUnit
           ((pulledBackDifferentialsAlgebras f g).exteriorPower (p + k))
-          ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
+          ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
             (op (openOfRestrict (pulledBackOpen f g U) W))
         (((pulledBackDifferentialsAlgebras f g).exterior.mul (p : ℤ) (k : ℤ)).app
             (op (openOfRestrict (pulledBackOpen f g U) W))
@@ -430,17 +430,17 @@ theorem restrictedLeftMulCochain_stepWedge (p k q n : ℕ) (hn : k + q = n)
   have hz : (stepWedge f g k q n hn).val.app (op (openOfRestrict (pulledBackOpen f g U) W))
         ((PresheafOfModules.tensorSheafUnit
           ((pulledBackDifferentialsAlgebras f g).exteriorPower k)
-          ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
+          ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
             (op (openOfRestrict (pulledBackOpen f g U) W)) (x ⊗ₜ y)) ≍
       (stepProdWedge f g k q n hn).val.app (op (openOfRestrict (pulledBackOpen f g U) W))
         ((PresheafOfModules.tensorSheafUnit
           ((pulledBackDifferentialsAlgebras f g).exteriorPower k)
-          ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
+          ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q)).app
             (op (openOfRestrict (pulledBackOpen f g U) W)) (x ⊗ₜ y)) :=
     extendXIso_inv_val_app_heq _ _ _ _
   refine (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_mul
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
     p n (op (openOfRestrict (pulledBackOpen f g U) W)) _ _ _ _
     (pulledBackForm_res_heq f g U p ω W) hz).trans ?_
   refine (gradedMul_heq_right _ (p : ℤ) (show (n : ℤ) = ((k + q : ℕ) : ℤ) by rw [hn]) _ _ _ _
@@ -448,8 +448,8 @@ theorem restrictedLeftMulCochain_stepWedge (p k q n : ℕ) (hn : k + q = n)
   refine (mul_prodWedgeHom_unit_heq _ _ _ p k q _ _ x y).trans ?_
   exact ((extendXIso_inv_val_app_heq _ _ _ _).trans
     (eqToHom_val_app_heq_of_eq (C₀ := Opens X)
-      (congrArg (fun m : ℕ => (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPower m)
+      (congrArg (fun m : ℕ => (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPower m)
         (show p + k + q = p + n by omega)) _ _)).symm
 
 /-- The wedge map at `k` followed by the projection onto the cokernel of a lower step of the
@@ -460,15 +460,15 @@ theorem cokernelπ_stepWedge_apply (k q m : ℕ) (h : k + q = m) (k' : ℤ) (hk'
       (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
         ((pulledBackDifferentialsAlgebras f g).exteriorPower k)).obj
-        ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q))).val.obj W) :
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q))).val.obj W) :
     (cokernel.π ((deRhamSmoothFiltration f g).stepι k' (m : ℤ))).val.app W
       ((stepWedge f g k q m h).val.app W t) = 0 := by
   have hs := congrArg (fun φ => φ.f (m : ℤ))
-    ((deRhamSmoothFiltration f g).filtration.step_comp_ι_app (homOfLE hk').op)
+    ((CategoryTheory.Filtration.step_comp_ι_app (deRhamSmoothFiltration f g).filtration (homOfLE hk').op))
   have hE := congrArg (fun φ => φ.val.app W t) (stepWedgeFactor_comp_stepι f g k q m h)
   have hS := congrArg (fun φ => φ.val.app W ((stepWedgeFactor f g k q m h).val.app W t)) hs
   have hC := congrArg (fun φ => φ.val.app W
-      (((deRhamSmoothFiltration f g).filtration.step (homOfLE hk').op).f (m : ℤ) |>.val.app W
+      (((CategoryTheory.Filtration.step (deRhamSmoothFiltration f g).filtration (homOfLE hk').op)).f (m : ℤ) |>.val.app W
         ((stepWedgeFactor f g k q m h).val.app W t)))
     (cokernel.condition ((deRhamSmoothFiltration f g).stepι k' (m : ℤ)))
   refine Eq.trans (congrArg _ hE.symm) ?_
@@ -478,7 +478,7 @@ theorem cokernelπ_stepWedge_apply (k q m : ℕ) (h : k + q = m) (k' : ℤ) (hk'
 /-- **Left multiplication by `ρ(f⁻¹ω)` carries the degree-`n` term of `F^k` into `F^{k'}`, for
 `k' ≤ p + k`**, at `0 ≤ k ≤ n`. -/
 theorem stepι_comp_restrictedLeftMulCochain_comp_cokernelπ (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k q n : ℕ) (hn : k + q = n)
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k q n : ℕ) (hn : k + q = n)
     (k' : ℤ) (hk' : k' ≤ ((p + k : ℕ) : ℤ)) :
     (moduleRestriction (inverseImageBase (f ≫ g)) (pulledBackOpen f g U)).map
         ((deRhamSmoothFiltration f g).stepι (k : ℤ) (n : ℤ)) ≫
@@ -503,7 +503,7 @@ theorem stepι_comp_restrictedLeftMulCochain_comp_cokernelπ (p : ℕ)
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).unit.app
         (PresheafOfModules.tensorObj
           ((pulledBackDifferentialsAlgebras f g).exteriorPower k).val
-          ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q).val)))
+          ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower q).val)))
     (isLocallySurjective_sheafificationForgetAdjunction_unit_app
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩ _) ?_
   intro W r
@@ -522,7 +522,7 @@ For `f : X ⟶ Y` over `S`, an open `U ⊆ Y` and a `p`-form `ω` on `U`, left m
 `CochainComplex.Filtered.RespectsFiltration`. This is the input of the Katz–Oda description of
 the Gauss–Manin connection, [Stacks, Tag 0FMN]. -/
 theorem respectsFiltration_restrictedLeftMulCochain (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
     CochainComplex.Filtered.RespectsFiltration
       (moduleRestriction (inverseImageBase (f ≫ g)) (pulledBackOpen f g U))
       (deRhamSmoothFiltration f g : CochainComplex.Filtered
@@ -570,25 +570,25 @@ theorem respectsFiltration_restrictedLeftMulCochain (p : ℕ)
 the pull back of its image: naturality of the unit of `f⁻¹ ⊣ f_*`, on a local section. -/
 theorem pullback_map_unit_apply {Ar Br : RingedSpace.{u}} (h : Ar ⟶ Br) {M N : Modules Br}
     (φ : M ⟶ N) (V : Opens Br) (x : M.val.obj (op V)) :
-    ((_root_.pullback h).map φ).val.app (op ((Opens.map h.hom.base).obj V))
-        (((_root_.pullbackPushforwardAdjunction h).unit.app M).val.app (op V) x) =
-      ((_root_.pullbackPushforwardAdjunction h).unit.app N).val.app (op V) (φ.val.app (op V) x) :=
+    ((pullback h).map φ).val.app (op ((Opens.map h.hom.base).obj V))
+        (((pullbackPushforwardAdjunction h).unit.app M).val.app (op V) x) =
+      ((pullbackPushforwardAdjunction h).unit.app N).val.app (op V) (φ.val.app (op V) x) :=
   (congrArg (fun ψ => ψ.val.app (op V) x)
-    ((_root_.pullbackPushforwardAdjunction h).unit.naturality φ)).symm
+    ((pullbackPushforwardAdjunction h).unit.naturality φ)).symm
 
 /-- **The pull back of forms commutes with the de Rham differentials**: `d ρ(f⁻¹ω) = ρ(f⁻¹dω)`.
 `ρ` is a morphism of complexes, the unit of `f⁻¹ ⊣ f_*` is natural, and the extension by zero
 carries the differential of `Ω^•_{X/S}` to itself. -/
-theorem d_pulledBackForm (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
+theorem d_pulledBackForm (p : ℕ) (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
     ((deRhamDGA f g).complex.d (p : ℤ) ((p : ℤ) + 1)).val.app (op (pulledBackOpen f g U))
         (pulledBackForm f g U p ω) =
       pulledBackForm f g U (p + 1)
-        (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) := by
+        (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) := by
   have hD : (deRhamSmoothExtendXIso f g p).inv ≫
         (deRhamDGA f g).complex.d (p : ℤ) ((p : ℤ) + 1) =
-      (AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras (f ≫ g)))).d p (p + 1) ≫
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).d p (p + 1) ≫
         (deRhamSmoothExtendXIso f g (p + 1)).inv := by
     rw [show (deRhamDGA f g).complex.d (p : ℤ) ((p : ℤ) + 1) = _ from
       HomologicalComplex.extend_d_eq _ ComplexShape.embeddingUpNat (i := p) (j := p + 1) rfl rfl]
@@ -597,35 +597,35 @@ theorem d_pulledBackForm (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.
   have eA := congrArg (fun φ => φ.val.app (op (pulledBackOpen f g U))
     (((Stacks.DeRhamPullback.deRhamPullbackChain f g).f p).val.app
       ((opensMap (relativeBase f g)).op.obj (op U))
-      (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))) hD
+      (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))) hD
   have eB := congrArg (fun φ => φ.val.app ((opensMap (relativeBase f g)).op.obj (op U))
-    (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)) hρ
-  have eC := pullback_map_unit_apply (relativeBase f g) ((Scheme.Hom.deRhamComplex g).d p (p + 1))
+    (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)) hρ
+  have eC := pullback_map_unit_apply (relativeBase f g) ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1))
     U ω
   have eC' : ((pulledBackDeRhamComplex f g).d p (p + 1)).val.app
         ((opensMap (relativeBase f g)).op.obj (op U))
-        (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-          ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω) =
-      ((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-          ((Scheme.Hom.deRhamComplex g).X (p + 1))).val.app (op U)
-        (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) := eC
+        (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω) =
+      ((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X (p + 1))).val.app (op U)
+        (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) := eC
   have eB' : (((AlgebraicGeometry.SheafOfModules.deRhamComplex
-        (Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras (f ≫ g)))).d p (p + 1)).val.app
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).d p (p + 1)).val.app
         ((opensMap (relativeBase f g)).op.obj (op U))
         (((Stacks.DeRhamPullback.deRhamPullbackChain f g).f p).val.app
           ((opensMap (relativeBase f g)).op.obj (op U))
-          (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-            ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))) =
+          (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω))) =
       ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f (p + 1)).val.app
         ((opensMap (relativeBase f g)).op.obj (op U))
         (((pulledBackDeRhamComplex f g).d p (p + 1)).val.app
           ((opensMap (relativeBase f g)).op.obj (op U))
-          (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-            ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)) := eB
+          (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)) := eB
   have eBC := eB'.trans (congrArg
     (((Stacks.DeRhamPullback.deRhamPullbackChain f g).f (p + 1)).val.app
       ((opensMap (relativeBase f g)).op.obj (op U))) eC')
@@ -635,14 +635,14 @@ theorem d_pulledBackForm (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.
         (deRhamDGA f g).complex.d (p : ℤ) ((p : ℤ) + 1)).val.app (op (pulledBackOpen f g U))
         (((Stacks.DeRhamPullback.deRhamPullbackChain f g).f p).val.app
           ((opensMap (relativeBase f g)).op.obj (op U))
-          (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-            ((Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)) =
+          (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p)).val.app (op U) ω)) =
       (deRhamSmoothExtendXIso f g (p + 1)).inv.val.app (op (pulledBackOpen f g U))
         (((Stacks.DeRhamPullback.deRhamPullbackChain f g).f (p + 1)).val.app
           ((opensMap (relativeBase f g)).op.obj (op U))
-          (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-            ((Scheme.Hom.deRhamComplex g).X (p + 1))).val.app (op U)
-            (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω))) :=
+          (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X (p + 1))).val.app (op U)
+            (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω))) :=
     eA.trans eF
   exact key
 
@@ -652,7 +652,7 @@ of Section 50.12.** The coboundary of left multiplication by `ρ(f⁻¹ω)` is l
 `Stacks.DeRhamSmooth.d_pulledBackForm`), so this is
 `Stacks.DeRhamSmooth.respectsFiltration_restrictedLeftMulCochain` at the `(p + 1)`-form `dω`. -/
 theorem respectsFiltration_δ_restrictedLeftMulCochain (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
     CochainComplex.Filtered.RespectsFiltration
       (moduleRestriction (inverseImageBase (f ≫ g)) (pulledBackOpen f g U))
       (deRhamSmoothFiltration f g : CochainComplex.Filtered
@@ -672,7 +672,7 @@ theorem respectsFiltration_δ_restrictedLeftMulCochain (p : ℕ)
       (deRhamSmoothFiltration f g : CochainComplex.Filtered
         (_root_.SheafOfModules.{u} (structureSheafRing (inverseImageBase (f ≫ g))))) c) e.symm)
     (respectsFiltration_restrictedLeftMulCochain f g U (p + 1)
-      (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω))
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω))
 
 end Stacks.DeRhamSmooth
 

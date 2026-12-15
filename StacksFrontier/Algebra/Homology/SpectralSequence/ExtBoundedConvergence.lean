@@ -97,9 +97,9 @@ private noncomputable def shrinkQuotientIso
     [HasDerivedCategory.{w} A] (M : CochainComplex.Filtered A) (p : ℤ) :
     DerivedCategory.Q.obj
         (((ShrinkHoms.equivalence.{w} A).mapHomologicalComplex (ComplexShape.up ℤ)).functor.obj
-          ((FilteredObject.quot (op p)).obj M)) ≅
+          ((CategoryTheory.FilteredObject.quot (op p)).obj M)) ≅
       DerivedCategory.Q.obj
-        ((FilteredObject.quot (op p)).obj
+        ((CategoryTheory.FilteredObject.quot (op p)).obj
           (shrinkFilteredComplex M)) := by
   let eC := (ShrinkHoms.equivalence.{w} A).mapHomologicalComplex (ComplexShape.up ℤ)
   let := eC.isEquivalence_functor
@@ -115,25 +115,25 @@ private theorem shrinkQuotientIso_naturality
     let e := ShrinkHoms.equivalence.{w} A
     let G := e.functor.mapDerivedCategory
     let M' := shrinkFilteredComplex M
-    let L := (FilteredObject.quot (op q)).obj M
-    G.map (DerivedCategory.Q.map (FilteredObject.quotπ (op q) M)) ≫
+    let L := (CategoryTheory.FilteredObject.quot (op q)).obj M
+    G.map (DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op q) M)) ≫
       (e.functor.mapDerivedCategoryFactors.app L ≪≫ shrinkQuotientIso M q).hom =
       (e.functor.mapDerivedCategoryFactors.app M.X).hom ≫
-        DerivedCategory.Q.map (FilteredObject.quotπ (op q) M') := by
+        DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op q) M') := by
   dsimp only
   let e := ShrinkHoms.equivalence.{w} A
   let M' := shrinkFilteredComplex M
-  let L := (FilteredObject.quot (op q)).obj M
+  let L := (CategoryTheory.FilteredObject.quot (op q)).obj M
   let hqx := PreservesCokernel.iso
     (e.functor.mapHomologicalComplex (ComplexShape.up ℤ))
     (M.filtration.ι.app (op q))
   have hquotMap : (e.functor.mapHomologicalComplex (ComplexShape.up ℤ)).map
-      (FilteredObject.quotπ (op q) M) ≫ hqx.hom =
-      FilteredObject.quotπ (op q) M' := by
-    rw [FilteredObject.quotπ, PreservesCokernel.π_iso_hom]
+      (CategoryTheory.FilteredObject.quotπ (op q) M) ≫ hqx.hom =
+      CategoryTheory.FilteredObject.quotπ (op q) M' := by
+    rw [CategoryTheory.FilteredObject.quotπ, PreservesCokernel.π_iso_hom]
     rfl
   have hn := e.functor.mapDerivedCategoryFactors_hom_naturality
-    (FilteredObject.quotπ (op q) M)
+    (CategoryTheory.FilteredObject.quotπ (op q) M)
   have hx : (e.functor.mapDerivedCategoryFactors.app L ≪≫ shrinkQuotientIso M q).hom =
       e.functor.mapDerivedCategoryFactors.hom.app L ≫ DerivedCategory.Q.map hqx.hom := by
     change e.functor.mapDerivedCategoryFactors.hom.app L ≫
@@ -155,11 +155,11 @@ private theorem shrinkQuotientIso_naturality
 public noncomputable def extFromFilteredQuotient
     {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) (M : CochainComplex.Filtered A) (p n : ℤ) :
-    AddCommGrpCat.of (DerivedCategory.Ext
-      (DerivedCategory.Q.obj ((FilteredObject.quot (op p)).obj M)) K n) ⟶
-      AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n) :=
+    AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
+      (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op p)).obj M)) K n) ⟶
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n) :=
   AddCommGrpCat.ofHom
-    { toFun := fun f ↦ DerivedCategory.Q.map (FilteredObject.quotπ (op p) M) ≫ f
+    { toFun := fun f ↦ DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op p) M) ≫ f
       map_zero' := by simp
       map_add' := by simp }
 
@@ -175,8 +175,8 @@ private theorem extFilteredHom_eventual_properties
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) (M : CochainComplex.Filtered A)
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p ≤ p₀ →
-      IsZero (AddCommGrpCat.of (DerivedCategory.Ext
-        (DerivedCategory.Q.obj ((FilteredObject.quot (op p)).obj M)) K n)))
+      IsZero (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
+        (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op p)).obj M)) K n)))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p₁ ≤ p →
       IsIso (extFromFilteredQuotient K M p n)) :
     (∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
@@ -208,16 +208,16 @@ private theorem extFilteredHom_eventual_properties
     intro p hp
     let q := -p + 1
     have hq : q ≤ q₀ := by dsimp [q]; omega
-    let L := (FilteredObject.quot (op q)).obj M
-    let L' := (FilteredObject.quot (op q)).obj M'
+    let L := (CategoryTheory.FilteredObject.quot (op q)).obj M
+    let L' := (CategoryTheory.FilteredObject.quot (op q)).obj M'
     let eX : G.obj (DerivedCategory.Q.obj L) ≅ DerivedCategory.Q.obj L' :=
       e.functor.mapDerivedCategoryFactors.app L ≪≫ shrinkQuotientIso M q
     let bridge := equivShiftHom G eX kIso n
     have hExtOrig : Subsingleton
-        (DerivedCategory.Ext (DerivedCategory.Q.obj L) K n) :=
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K n) :=
       AddCommGrpCat.isZero_iff_subsingleton.mp (hq₀ q hq)
     have hExt : Subsingleton
-        (DerivedCategory.Ext (DerivedCategory.Q.obj L') K' n) :=
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L') K' n) :=
       ⟨fun x y => bridge.symm.injective (hExtOrig.elim _ _)⟩
     let eStep := filteredHomComplexStepHomologyAddEquivExt
       (ShrinkHoms A) K' M' p n
@@ -237,26 +237,26 @@ private theorem extFilteredHom_eventual_properties
     intro p hp
     let q := -p + 1
     have hq : q₁ ≤ q := by dsimp [q]; omega
-    let L := (FilteredObject.quot (op q)).obj M
-    let L' := (FilteredObject.quot (op q)).obj M'
+    let L := (CategoryTheory.FilteredObject.quot (op q)).obj M
+    let L' := (CategoryTheory.FilteredObject.quot (op q)).obj M'
     let eX : G.obj (DerivedCategory.Q.obj L) ≅ DerivedCategory.Q.obj L' :=
       e.functor.mapDerivedCategoryFactors.app L ≪≫ shrinkQuotientIso M q
     let eY := baseIso
     let bridgeX := equivShiftHom G eX kIso n
     let bridgeY := equivShiftHom G eY kIso n
-    let f := DerivedCategory.Q.map (FilteredObject.quotπ (op q) M)
-    let f' := DerivedCategory.Q.map (FilteredObject.quotπ (op q) M')
+    let f := DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op q) M)
+    let f' := DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op q) M')
     have hnat : G.map f ≫ eX.hom = eY.hom ≫ f' :=
       shrinkQuotientIso_naturality M q
-    let fShrink : AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj L') K' n) ⟶
-        AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj M'.X) K' n) :=
+    let fShrink : AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L') K' n) ⟶
+        AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M'.X) K' n) :=
       AddCommGrpCat.ofHom
         { toFun := fun x => f' ≫ x
           map_zero' := by simp
           map_add' := by simp }
     let fOrig := extFromFilteredQuotient K M q n
     have : IsIso (extFromFilteredQuotient K M q n) := hq₁ q hq
-    have hmapNat (x : DerivedCategory.Ext (DerivedCategory.Q.obj L) K n) :
+    have hmapNat (x : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K n) :
         bridgeY (fOrig.hom x) = fShrink.hom (bridgeX x) := by
       change bridgeY (f ≫ x) = f' ≫ bridgeX x
       exact equivShiftHom_precomp G eY eX kIso f f' hnat n x
@@ -299,7 +299,7 @@ private noncomputable def extHomologyEquiv
     let K' := DerivedCategory.Q.obj (eC.functor.obj (DerivedCategory.Q.objPreimage K))
     let M' := shrinkFilteredComplex M
     let N := filteredHomFilteredComplex (ShrinkHoms A) K' M'
-    N.X.homology n ≃+ DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n := by
+    N.X.homology n ≃+ CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n := by
   dsimp
   let e := ShrinkHoms.equivalence.{w} A
   let eC := e.mapHomologicalComplex (ComplexShape.up ℤ)
@@ -331,7 +331,7 @@ private theorem extQuotientFiltration_eq_homologyImage
     let N := filteredHomFilteredComplex (ShrinkHoms A) K' M'
     Subobject.mapIsoToOrderIso (AddEquiv.toAddCommGrpIso
       (X := AddCommGrpCat.of (N.X.homology n))
-      (Y := AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n))
+      (Y := AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n))
       (extHomologyEquiv K M n))
         (imageSubobject (HomologicalComplex.homologyMap (N.filtration.ι.app (op p)) n)) =
           imageSubobject (extFromFilteredQuotient K M (-p + 1) n) := by
@@ -354,26 +354,26 @@ private theorem extQuotientFiltration_eq_homologyImage
       DerivedCategory.Q.obj (eC.functor.obj M.X) :=
     e.functor.mapDerivedCategoryFactors.app M.X
   let q := -p + 1
-  let L := (FilteredObject.quot (op q)).obj M
-  let L' := (FilteredObject.quot (op q)).obj M'
+  let L := (CategoryTheory.FilteredObject.quot (op q)).obj M
+  let L' := (CategoryTheory.FilteredObject.quot (op q)).obj M'
   let eX : G.obj (DerivedCategory.Q.obj L) ≅ DerivedCategory.Q.obj L' :=
     e.functor.mapDerivedCategoryFactors.app L ≪≫ shrinkQuotientIso M q
   let eY := baseIso
-  let f := DerivedCategory.Q.map (FilteredObject.quotπ (op q) M)
-  let f' := DerivedCategory.Q.map (FilteredObject.quotπ (op q) M')
+  let f := DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op q) M)
+  let f' := DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op q) M')
   have hnat : G.map f ≫ eX.hom = eY.hom ≫ f' :=
     shrinkQuotientIso_naturality M q
   let bridgeX := equivShiftHom G eX kIso n
   let bridgeY := equivShiftHom G baseIso kIso n
   let fOrig := extFromFilteredQuotient K M q n
-  let fShrink : AddCommGrpCat.of (DerivedCategory.Ext
+  let fShrink : AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj L') K' n) ⟶
-      AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj M'.X) K' n) :=
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M'.X) K' n) :=
     AddCommGrpCat.ofHom
       { toFun := fun x => f' ≫ x
         map_zero' := by simp
         map_add' := by simp }
-  have hmapNat (x : DerivedCategory.Ext (DerivedCategory.Q.obj L) K n) :
+  have hmapNat (x : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K n) :
       bridgeY (fOrig.hom x) = fShrink.hom (bridgeX x) := by
     change bridgeY (f ≫ x) = f' ≫ bridgeX x
     exact equivShiftHom_precomp G baseIso eX kIso f f' hnat n x
@@ -408,11 +408,11 @@ private theorem extQuotientFiltration_eq_homologyImage
           _ = fOrig.hom (bridgeX.symm (eStepShrunk x)) := by simp
   let eWholeCat := AddEquiv.toAddCommGrpIso
     (X := AddCommGrpCat.of (N.X.homology n))
-    (Y := AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n)) eWhole
+    (Y := AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n)) eWhole
   let eStepCat := AddEquiv.toAddCommGrpIso
     (X := AddCommGrpCat.of ((N.filtration.obj (op p)).homology n))
-    (Y := AddCommGrpCat.of (DerivedCategory.Ext
-      (DerivedCategory.Q.obj ((FilteredObject.quot (op q)).obj M)) K n)) eStep
+    (Y := AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
+      (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op q)).obj M)) K n)) eStep
   have hmap : homMap ≫ eWholeCat.hom = eStepCat.hom ≫ fOrig :=
     AddCommGrpCat.hom_ext (AddMonoidHom.ext hcomm)
   have heWhole : eWhole = extHomologyEquiv K M n := rfl
@@ -421,7 +421,7 @@ private theorem extQuotientFiltration_eq_homologyImage
     imageSubobject fOrig
   calc
     (Subobject.map eWholeCat.hom).obj (imageSubobject homMap) =
-        imageSubobject (homMap ≫ eWholeCat.hom) := Subobject.map_imageSubobject _ eWholeCat
+        imageSubobject (homMap ≫ eWholeCat.hom) := CategoryTheory.Subobject.map_imageSubobject _ eWholeCat
     _ = imageSubobject (eStepCat.hom ≫ fOrig) :=
       congrArg (fun f => imageSubobject f) hmap
     _ = imageSubobject fOrig := imageSubobject_iso_comp eStepCat.hom fOrig
@@ -433,8 +433,8 @@ lemma nonempty_cokernel_sup_iso {C : Type*} [Category* C] [Abelian C]
     {X : C} (A B F : Subobject X) (hBA : B ≤ A) (hAF : A ⊓ F ≤ B) :
     Nonempty (cokernel (Subobject.ofLE B A hBA) ≅
       cokernel (Subobject.ofLE (B ⊔ F) (A ⊔ F) (sup_le_sup_right hBA F))) :=
-  (Subobject.nonempty_cokernelOfLE_inf_sup_iso A F B hBA).map fun e =>
-    Subobject.cokernelOfLEIsoOfEq hBA (sup_le inf_le_left hBA)
+  (CategoryTheory.Subobject.nonempty_cokernelOfLE_inf_sup_iso A F B hBA).map fun e =>
+    CategoryTheory.Subobject.cokernelOfLEIsoOfEq hBA (sup_le inf_le_left hBA)
       (sup_eq_right.mpr hAF).symm rfl ≪≫ e
 
 /-- An isomorphism `e : X ≅ Y` carries the quotient `Q / P` of two subobjects `P ≤ Q` of `X`
@@ -448,22 +448,22 @@ public noncomputable def subobjectQuotientMapIso
   cokernel.mapIso (P.ofLE Q h)
     ((Subobject.mapIsoToOrderIso e P).ofLE (Subobject.mapIsoToOrderIso e Q)
       ((Subobject.mapIsoToOrderIso e).map_rel_iff'.2 h))
-    (Subobject.underlyingMapIso e P) (Subobject.underlyingMapIso e Q)
-    (Subobject.underlyingMapIso_ofLE e P Q h)
+    (CategoryTheory.Subobject.underlyingMapIso e P) (CategoryTheory.Subobject.underlyingMapIso e Q)
+    (CategoryTheory.Subobject.underlyingMapIso_ofLE e P Q h)
 
 /-- The canonical increasing filtration on Ext, given by the images of the quotient maps. -/
 public noncomputable def extQuotientFiltration
     {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) (M : CochainComplex.Filtered A) (n p : ℤ) :
-    Subobject (AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n)) :=
+    Subobject (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n)) :=
   imageSubobject (extFromFilteredQuotient K M p n)
 
 private theorem filteredHom_convergence_data
     {A : Type u} [Category.{v} A] [Abelian A] [IsGrothendieckAbelian.{w} A]
     [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) (M : CochainComplex.Filtered A)
-    (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p ≤ p₀ → IsZero (AddCommGrpCat.of (DerivedCategory.Ext
-      (DerivedCategory.Q.obj ((FilteredObject.quot (op p)).obj M)) K n)))
+    (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p ≤ p₀ → IsZero (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
+      (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op p)).obj M)) K n)))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p₁ ≤ p → IsIso (extFromFilteredQuotient K M p n)) :
     letI NC := extFilteredHom K M
     letI FF : ∀ (_p n : ℤ), Subobject (NC.X.X n) := CochainComplex.filtrationSubobject NC
@@ -532,8 +532,8 @@ public theorem extSpectralSequence_isBounded
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) (M : CochainComplex.Filtered A)
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p ≤ p₀ →
-      IsZero (AddCommGrpCat.of (DerivedCategory.Ext
-        (DerivedCategory.Q.obj ((FilteredObject.quot (op p)).obj M)) K n)))
+      IsZero (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
+        (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op p)).obj M)) K n)))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p₁ ≤ p →
       IsIso (extFromFilteredQuotient K M p n)) :
     IsBounded (extSpectralSequence K M).1 := by
@@ -550,17 +550,17 @@ public theorem extSpectralSequence_convergesToExt
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) (M : CochainComplex.Filtered A)
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p ≤ p₀ →
-      IsZero (AddCommGrpCat.of (DerivedCategory.Ext
-        (DerivedCategory.Q.obj ((FilteredObject.quot (op p)).obj M)) K n)))
+      IsZero (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
+        (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op p)).obj M)) K n)))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p₁ ≤ p →
       IsIso (extFromFilteredQuotient K M p n)) :
     let E := (extSpectralSequence K M).1
     ∃ hF : ∀ n : ℤ, Monotone (extQuotientFiltration K M n),
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ extQuotientFiltration K M n a = ⊥ ∧
         extQuotientFiltration K M n b = ⊤) ∧
-      (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+      (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
       ∀ p q : ℤ, Nonempty
-        (E.pageInfinity (p, q) ≅
+        ((CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
           cokernel (Subobject.ofLE (extQuotientFiltration K M (p + q) (-p))
             (extQuotientFiltration K M (p + q) (-p + 1)) (hF (p + q) (by omega)))) := by
   dsimp only
@@ -598,7 +598,7 @@ public theorem extSpectralSequence_convergesToExt
         HomologicalComplex.homologyMap (N.filtration.ι.app (op p')) n := by
     rw [← HomologicalComplex.homologyMap_comp]
     congr 1
-    exact N.filtration.diagram_map_comp_ι_app (homOfLE hp).op
+    exact (CategoryTheory.Filtration.diagram_map_comp_ι_app N.filtration (homOfLE hp).op)
   have hFHanti : ∀ n p p' : ℤ, p ≤ p' → FH n p' ≤ FH n p := by
     intro n p p' hp
     rw [show FH n p' = imageSubobject
@@ -606,7 +606,7 @@ public theorem extSpectralSequence_convergesToExt
     exact imageSubobject_comp_le _ _
   let ψ (n : ℤ) := AddEquiv.toAddCommGrpIso
     (X := AddCommGrpCat.of (N.X.homology n))
-    (Y := AddCommGrpCat.of (DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n))
+    (Y := AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n))
     (extHomologyEquiv K M n)
   let φ (n : ℤ) := Subobject.mapIsoToOrderIso (ψ n)
   have hFilEq (n k : ℤ) : φ n (FH n k) =
@@ -632,10 +632,10 @@ public theorem extSpectralSequence_convergesToExt
       exact (φ n).map_bot
     · rw [← hFilEq n a, ha]
       exact (φ n).map_top
-  have hInfinity0 (p q : ℤ) : E0.HasPageInfinityAt (p, q) :=
+  have hInfinity0 (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E0 (p, q)) :=
     CategoryTheory.SpectralSequence.hasPageInfinityAt_of_finite_page E0 1 (by omega)
       hpageFinite (p, q)
-  have hInfinity1 (p q : ℤ) : E1.HasPageInfinityAt (p, q) :=
+  have hInfinity1 (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E1 (p, q)) :=
     CategoryTheory.SpectralSequence.hasPageInfinityAt_of_finite_page E1 1 (by omega)
       hpageFinite1 (p, q)
   refine ⟨hF, hfiniteExt, hInfinity1, ?_⟩
@@ -680,24 +680,24 @@ public theorem extSpectralSequence_convergesToExt
       _ = eP.hom ≫ (extQuotientFiltration K M n (-p)).arrow := heP.symm
       _ = (eP.hom ≫ g) ≫ (extQuotientFiltration K M n (-p + 1)).arrow := by
         rw [Category.assoc, Subobject.ofLE_arrow]
-  let eImg := Subobject.cokernelImagePreCompIso transition inclusion
+  let eImg := CategoryTheory.Subobject.cokernelImagePreCompIso transition inclusion
   obtain ⟨_, _, eStable, _, _, _⟩ := hcompat p n
   let Zinf := kernelSubobject (N.X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n
   let Binf := imageSubobject (N.X.d (n - 1) n) ⊓ F p n ⊔ F (p + 1) n
-  let : E0.HasPageInfinityAt (p, q) := hInfinity0 p q
-  let : E1.HasPageInfinityAt (p, q) := hInfinity1 p q
-  let R := max (E0.rMin (p, q)) (E1.rMin (p, q))
-  have hR0 : E0.rMin (p, q) ≤ R := le_max_left _ _
-  have hR1 : E1.rMin (p, q) ≤ R := le_max_right _ _
+  let : (CategoryTheory.SpectralSequence.HasPageInfinityAt E0 (p, q)) := hInfinity0 p q
+  let : (CategoryTheory.SpectralSequence.HasPageInfinityAt E1 (p, q)) := hInfinity1 p q
+  let R := max ((CategoryTheory.SpectralSequence.rMin E0 (p, q))) ((CategoryTheory.SpectralSequence.rMin E1 (p, q)))
+  have hR0 : (CategoryTheory.SpectralSequence.rMin E0 (p, q)) ≤ R := le_max_left _ _
+  have hR1 : (CategoryTheory.SpectralSequence.rMin E1 (p, q)) ≤ R := le_max_right _ _
   obtain ⟨b, hb⟩ := hzeroN (n + 1)
   obtain ⟨a, ha⟩ := hisoN n
   let S := max R (max (b - p) (p + 1 - a))
-  have hS0 : E0.rMin (p, q) ≤ S := le_trans hR0 (le_max_left _ _)
-  have hS1 : E1.rMin (p, q) ≤ S := le_trans hR1 (le_max_left _ _)
+  have hS0 : (CategoryTheory.SpectralSequence.rMin E0 (p, q)) ≤ S := le_trans hR0 (le_max_left _ _)
+  have hS1 : (CategoryTheory.SpectralSequence.rMin E1 (p, q)) ≤ S := le_trans hR1 (le_max_left _ _)
   have hSb : b ≤ p + S := by dsimp [S]; omega
   have hSa : p - S + 1 ≤ a := by dsimp [S]; omega
   have hSpos : 1 ≤ S := by
-    have h : 1 ≤ E1.rMin (p, q) := by simpa using E1.LE_rMin (p, q)
+    have h : 1 ≤ (CategoryTheory.SpectralSequence.rMin E1 (p, q)) := by simpa using (CategoryTheory.SpectralSequence.LE_rMin E1 (p, q))
     omega
   have hcycleSup : Z S p n ⊔ F (p + 1) n =
       kernelSubobject (N.X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n := by
@@ -791,18 +791,18 @@ public theorem extSpectralSequence_convergesToExt
   obtain ⟨eAdd⟩ := nonempty_cokernel_sup_iso U (D S p n ⊓ U) H inf_le_right hHUle'
   have eStablePage : cokernel (Subobject.ofLE (D S p n ⊓ U) U inf_le_right) ≅
       cokernel (Subobject.ofLE (Binf ⊓ Zinf) Zinf inf_le_right) :=
-    eAdd ≪≫ Subobject.cokernelOfLEIsoOfEq
+    eAdd ≪≫ CategoryTheory.Subobject.cokernelOfLEIsoOfEq
       (sup_le_sup_right inf_le_right H) inf_le_right hBinfStable.symm hZinf.symm
   have hEStable : (E0.page S (by omega)).X (p, q) ≅
       cokernel (Subobject.ofLE (D S p n ⊓ Z S p n) (Z S p n) inf_le_right) := by
     dsimp [n]
     exact FilteredComplexSpectralSequence.eIso N.X F hanti S p q (p + q) (by omega) rfl
-  have hpageEq : (E1.page R ((E1.LE_rMin (p, q)).trans hR1)).X (p, q) =
-      (E0.page R ((E0.LE_rMin (p, q)).trans hR0)).X (p, q) := rfl
-  let eInfinity : E1.pageInfinity (p, q) ≅ E0.pageInfinity (p, q) :=
-    E1.pageInfinityIso (p, q) R ≪≫ eqToIso hpageEq ≪≫
-      (E0.pageInfinityIso (p, q) R).symm
-  let eStableToFH := E0.pageInfinityIso (p, q) S ≪≫ hEStable ≪≫
+  have hpageEq : (E1.page R (((CategoryTheory.SpectralSequence.LE_rMin E1 (p, q))).trans hR1)).X (p, q) =
+      (E0.page R (((CategoryTheory.SpectralSequence.LE_rMin E0 (p, q))).trans hR0)).X (p, q) := rfl
+  let eInfinity : (CategoryTheory.SpectralSequence.pageInfinity E1 (p, q)) ≅ (CategoryTheory.SpectralSequence.pageInfinity E0 (p, q)) :=
+    (CategoryTheory.SpectralSequence.pageInfinityIso E1 (p, q) R) ≪≫ eqToIso hpageEq ≪≫
+      ((CategoryTheory.SpectralSequence.pageInfinityIso E0 (p, q) R)).symm
+  let eStableToFH := (CategoryTheory.SpectralSequence.pageInfinityIso E0 (p, q) S) ≪≫ hEStable ≪≫
     eStablePage ≪≫ eStable ≪≫ eImg
   let eFHToExt := subobjectQuotientMapIso (ψ n) P Q hPQ ≪≫
     cokernel.mapIso
@@ -815,13 +815,13 @@ public theorem extSpectralSequence_abutsToExt
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) (M : CochainComplex.Filtered A)
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p ≤ p₀ →
-      IsZero (AddCommGrpCat.of (DerivedCategory.Ext
-        (DerivedCategory.Q.obj ((FilteredObject.quot (op p)).obj M)) K n)))
+      IsZero (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
+        (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op p)).obj M)) K n)))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p₁ ≤ p →
       IsIso (extFromFilteredQuotient K M p n)) :
-    SpectralSequence.AbutsTo (extSpectralSequence K M).1
+    CategoryTheory.SpectralSequence.AbutsTo (extSpectralSequence K M).1
       (fun n ↦ AddCommGrpCat.of
-        (DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n)) := by
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj M.X) K n)) := by
   obtain ⟨hF, hfinite, hInf, hgraded⟩ := extSpectralSequence_convergesToExt K M hzero hiso
   refine ⟨hInf, (fun n p => extQuotientFiltration K M n (-p + 1)),
     (fun n p q hpq => hF n (by omega)), ?_, ?_⟩

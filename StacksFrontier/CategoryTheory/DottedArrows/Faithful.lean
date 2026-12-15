@@ -32,9 +32,10 @@ moreover **thin**, hence a setoid.
 * [Stacks Project, Tag 02XZ](https://stacks.math.columbia.edu/tag/02XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory
 
@@ -88,3 +89,4 @@ theorem isSetoidCategory_dottedArrow_of_faithful [f.hom.toFunctor.Faithful] :
 end CategoryTheory
 
 end
+end Stacks

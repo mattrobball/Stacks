@@ -411,7 +411,7 @@ open Stacks.SheafOfModules
 
 section Preservation
 
-variable {X Y : RingedSpace.{u, v}} (F : OXMod.{u, u, v} X ⥤ OXMod.{u, u, v} Y) [F.Additive]
+variable {X Y : RingedSpace.{u, v}} (F : Stacks.StrictlyPerfect.OXMod.{u, u, v} X ⥤ Stacks.StrictlyPerfect.OXMod.{u, u, v} Y) [F.Additive]
 
 section PreservesLimits
 
@@ -419,11 +419,11 @@ variable [PreservesFiniteLimits F]
 
 /-- An exact functor of `O_X`-module categories which takes the structure sheaf to the
 structure sheaf takes `O_X^{⊕n}` to `O_Y^{⊕n}`. -/
-def mapFiniteFreeIso (e : F.obj (structureModule X) ≅ structureModule Y) (n : ℕ) :
-    F.obj (finiteFree X n) ≅ finiteFree Y n :=
-  letI : PreservesBiproduct (fun _ : Fin n => structureModule X) F :=
+def _root_.Stacks.StrictlyPerfect.mapFiniteFreeIso (e : F.obj (Stacks.StrictlyPerfect.structureModule X) ≅ Stacks.StrictlyPerfect.structureModule Y) (n : ℕ) :
+    F.obj (Stacks.StrictlyPerfect.finiteFree X n) ≅ Stacks.StrictlyPerfect.finiteFree Y n :=
+  letI : PreservesBiproduct (fun _ : Fin n => Stacks.StrictlyPerfect.structureModule X) F :=
     preservesBiproduct_of_preservesProduct F
-  (F.mapBiproduct (fun _ : Fin n => structureModule X)).trans
+  (F.mapBiproduct (fun _ : Fin n => Stacks.StrictlyPerfect.structureModule X)).trans
     (biproduct.mapIso (fun _ : Fin n => e))
 
 end PreservesLimits
@@ -440,23 +440,23 @@ of a retract is a retract. When `F` is moreover exact the comparison is an isomo
 The module universe is the ring universe on both sides, so
 `isDirectSummandOfFiniteFree_iff_retract` converts the predicate to retract data and back and
 the universe-lifting functor of the definition never meets `F`. -/
-theorem isDirectSummandOfFiniteFree_map (e : F.obj (structureModule X) ≅ structureModule Y)
-    {E : OXMod.{u, u, v} X} (hE : IsDirectSummandOfFiniteFree E) :
-    IsDirectSummandOfFiniteFree (F.obj E) := by
-  obtain ⟨n, ⟨ρ⟩⟩ := (isDirectSummandOfFiniteFree_iff_retract E).mp hE
-  exact (isDirectSummandOfFiniteFree_iff_retract _).mpr
-    ⟨n, ⟨(ρ.map F).trans ((F.retractMapBiproduct fun _ : Fin n => structureModule X).trans
+theorem _root_.Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_map (e : F.obj (Stacks.StrictlyPerfect.structureModule X) ≅ Stacks.StrictlyPerfect.structureModule Y)
+    {E : Stacks.StrictlyPerfect.OXMod.{u, u, v} X} (hE : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree E) :
+    Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree (F.obj E) := by
+  obtain ⟨n, ⟨ρ⟩⟩ := (Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract E).mp hE
+  exact (Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract _).mpr
+    ⟨n, ⟨(ρ.map F).trans (((Stacks.CategoryTheory.Functor.retractMapBiproduct F) fun _ : Fin n => Stacks.StrictlyPerfect.structureModule X).trans
       (Retract.ofIso (biproduct.mapIso fun _ : Fin n => e)))⟩⟩
 
 /-- Hence it preserves strict perfection of a complex: it takes a zero term to a zero term, so
 the complex stays bounded. -/
-theorem isStrictlyPerfect_map (e : F.obj (structureModule X) ≅ structureModule Y)
-    {P : CochainComplex (OXMod.{u, u, v} X) ℤ} (hP : IsStrictlyPerfect P) :
-    IsStrictlyPerfect ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) where
+theorem _root_.Stacks.StrictlyPerfect.isStrictlyPerfect_map (e : F.obj (Stacks.StrictlyPerfect.structureModule X) ≅ Stacks.StrictlyPerfect.structureModule Y)
+    {P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ} (hP : Stacks.StrictlyPerfect.IsStrictlyPerfect P) :
+    Stacks.StrictlyPerfect.IsStrictlyPerfect ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) where
   bounded := hP.bounded.subset (fun i hi => by
     simp only [Set.mem_ofPred_eq] at hi ⊢
     exact fun hz => hi (F.map_isZero hz))
-  directSummand i := isDirectSummandOfFiniteFree_map F e (hP.directSummand i)
+  directSummand i := Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_map F e (hP.directSummand i)
 
 end Preservation
 
@@ -464,37 +464,37 @@ end Preservation
 
 section Exact
 
-variable {X Y : RingedSpace.{u, v}} (F : OXMod.{u, u, v} X ⥤ OXMod.{u, u, v} Y) [F.Additive]
+variable {X Y : RingedSpace.{u, v}} (F : Stacks.StrictlyPerfect.OXMod.{u, u, v} X ⥤ Stacks.StrictlyPerfect.OXMod.{u, u, v} Y) [F.Additive]
   [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-  [CategoryWithHomology (OXMod.{u, u, v} X)] [CategoryWithHomology (OXMod.{u, u, v} Y)]
+  [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{u, u, v} X)] [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{u, u, v} Y)]
 
 /-- An exact functor commutes with the cycles of a complex. -/
-def mapCyclesIso (P : CochainComplex (OXMod.{u, u, v} X) ℤ) (k : ℤ) :
+def _root_.Stacks.StrictlyPerfect.mapCyclesIso (P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ) (k : ℤ) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P).cycles k ≅ F.obj (P.cycles k) :=
   ShortComplex.mapCyclesIso (P.sc k) F
 
 /-- The cycles comparison `mapCyclesIso` is compatible with the inclusions of cycles. -/
 @[reassoc]
-lemma mapCyclesIso_hom_iCycles (P : CochainComplex (OXMod.{u, u, v} X) ℤ) (k : ℤ) :
-    (mapCyclesIso F P k).hom ≫ F.map (P.iCycles k) =
+lemma _root_.Stacks.StrictlyPerfect.mapCyclesIso_hom_iCycles (P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ) (k : ℤ) :
+    (Stacks.StrictlyPerfect.mapCyclesIso F P k).hom ≫ F.map (P.iCycles k) =
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P).iCycles k :=
   ShortComplex.mapCyclesIso_hom_iCycles (P.sc k) F
 
 /-- The cycles comparison is compatible with `toCycles`. -/
-lemma toCycles_comp_mapCyclesIso_hom (P : CochainComplex (OXMod.{u, u, v} X) ℤ) (i j : ℤ) :
+lemma _root_.Stacks.StrictlyPerfect.toCycles_comp_mapCyclesIso_hom (P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ) (i j : ℤ) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P).toCycles i j ≫
-        (mapCyclesIso F P j).hom = F.map (P.toCycles i j) := by
+        (Stacks.StrictlyPerfect.mapCyclesIso F P j).hom = F.map (P.toCycles i j) := by
   have hmono : Mono (F.map (P.iCycles j)) := inferInstance
-  rw [← cancel_mono (F.map (P.iCycles j)), Category.assoc, mapCyclesIso_hom_iCycles,
+  rw [← cancel_mono (F.map (P.iCycles j)), Category.assoc, Stacks.StrictlyPerfect.mapCyclesIso_hom_iCycles,
     HomologicalComplex.toCycles_i, ← F.map_comp, HomologicalComplex.toCycles_i]
   rfl
 
 /-- An exact functor preserves the property of being an epimorphism on a cohomology sheaf. -/
-theorem epi_homologyMap_map {P Q : CochainComplex (OXMod.{u, u, v} X) ℤ} (α : P ⟶ Q) (m : ℤ)
+theorem _root_.Stacks.StrictlyPerfect.epi_homologyMap_map {P Q : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ} (α : P ⟶ Q) (m : ℤ)
     (hα : Epi (HomologicalComplex.homologyMap α m)) :
     Epi (HomologicalComplex.homologyMap
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map α) m) := by
-  set φ := (HomologicalComplex.shortComplexFunctor (OXMod.{u, u, v} X)
+  set φ := (HomologicalComplex.shortComplexFunctor (Stacks.StrictlyPerfect.OXMod.{u, u, v} X)
     (ComplexShape.up ℤ) m).map α with hφ
   have hα' : Epi (ShortComplex.homologyMap φ) := hα
   have h2 : Epi (ShortComplex.homologyMap (F.mapShortComplex.map φ) ≫
@@ -517,49 +517,49 @@ variable {X : RingedSpace.{u, v}} {V U : Opens X.carrier}
 
 /-- Restriction along `V ≤ U` takes the structure sheaf of `X|_U` to the structure sheaf of
 `X|_V`. -/
-def restrictModulesOfLEStructureModuleIso (h : V ≤ U) :
-    (restrictModulesOfLE.{u, u, v} h).obj (structureModule (X.restrict U.isOpenEmbedding)) ≅
-      structureModule (X.restrict V.isOpenEmbedding) :=
-  restrictSheafOfModulesOfLEUnitIso (structureSheafOfRings X) h
+def _root_.Stacks.StrictlyPerfect.restrictModulesOfLEStructureModuleIso (h : V ≤ U) :
+    (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).obj (Stacks.StrictlyPerfect.structureModule (X.restrict U.isOpenEmbedding)) ≅
+      Stacks.StrictlyPerfect.structureModule (X.restrict V.isOpenEmbedding) :=
+  restrictSheafOfModulesOfLEUnitIso (Stacks.StrictlyPerfect.structureSheafOfRings X) h
 
 /-- Restriction to `U` takes the structure sheaf of `X` to the structure sheaf of `X|_U`; this
 one holds on the nose (`restrictModules_obj_structureModule`). -/
-def restrictModulesStructureModuleIso (U : Opens X.carrier) :
-    (restrictModules.{u, u, v} X U).obj (structureModule X) ≅
-      structureModule (X.restrict U.isOpenEmbedding) :=
-  eqToIso (restrictModules_obj_structureModule U)
+def _root_.Stacks.StrictlyPerfect.restrictModulesStructureModuleIso (U : Opens X.carrier) :
+    (Stacks.StrictlyPerfect.restrictModules.{u, u, v} X U).obj (Stacks.StrictlyPerfect.structureModule X) ≅
+      Stacks.StrictlyPerfect.structureModule (X.restrict U.isOpenEmbedding) :=
+  eqToIso (Stacks.StrictlyPerfect.restrictModules_obj_structureModule U)
 
 /-- Restricting along `V ≤ U` and then along `W ≤ V` is restricting along `W ≤ U`. -/
-def restrictComplexOfLETrans {W : Opens X.carrier} (h₁ : W ≤ V) (h₂ : V ≤ U)
-    (E : CochainComplex (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ) :
-    restrictComplexOfLE.{u, u, v} h₁ (restrictComplexOfLE.{u, u, v} h₂ E) ≅
-      restrictComplexOfLE.{u, u, v} (h₁.trans h₂) E :=
+def _root_.Stacks.StrictlyPerfect.restrictComplexOfLETrans {W : Opens X.carrier} (h₁ : W ≤ V) (h₂ : V ≤ U)
+    (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ) :
+    Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h₁ (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h₂ E) ≅
+      Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans h₂) E :=
   (NatIso.mapHomologicalComplex
-    (restrictSheafOfModulesOfLETrans.{u, u, v} (structureSheafOfRings X) h₁ h₂)
+    (restrictSheafOfModulesOfLETrans.{u, u, v} (Stacks.StrictlyPerfect.structureSheafOfRings X) h₁ h₂)
     (ComplexShape.up ℤ)).app E
 
 /-- Restriction along `V ≤ U` preserves the property of being a direct summand of a finite
 free module. -/
-theorem isDirectSummandOfFiniteFree_restrictModulesOfLE (h : V ≤ U)
-    {E : OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)}
-    (hE : IsDirectSummandOfFiniteFree E) :
-    IsDirectSummandOfFiniteFree ((restrictModulesOfLE.{u, u, v} h).obj E) :=
-  let := preservesFiniteLimits_restrictModulesOfLE.{u} (X := X) h
-  isDirectSummandOfFiniteFree_map _ (restrictModulesOfLEStructureModuleIso h) hE
+theorem _root_.Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_restrictModulesOfLE (h : V ≤ U)
+    {E : Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)}
+    (hE : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree E) :
+    Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree ((Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).obj E) :=
+  let := Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModulesOfLE.{u} (X := X) h
+  Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_map _ (Stacks.StrictlyPerfect.restrictModulesOfLEStructureModuleIso h) hE
 
 /-- Restriction along `V ≤ U` preserves strict perfection. -/
-theorem isStrictlyPerfect_restrictComplexOfLE (h : V ≤ U)
-    {P : CochainComplex (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ}
-    (hP : IsStrictlyPerfect P) : IsStrictlyPerfect (restrictComplexOfLE.{u, u, v} h P) :=
-  let := preservesFiniteLimits_restrictModulesOfLE.{u} (X := X) h
-  isStrictlyPerfect_map _ (restrictModulesOfLEStructureModuleIso h) hP
+theorem _root_.Stacks.StrictlyPerfect.isStrictlyPerfect_restrictComplexOfLE (h : V ≤ U)
+    {P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ}
+    (hP : Stacks.StrictlyPerfect.IsStrictlyPerfect P) : Stacks.StrictlyPerfect.IsStrictlyPerfect (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h P) :=
+  let := Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModulesOfLE.{u} (X := X) h
+  Stacks.StrictlyPerfect.isStrictlyPerfect_map _ (Stacks.StrictlyPerfect.restrictModulesOfLEStructureModuleIso h) hP
 
 /-- Restriction to an open preserves strict perfection. -/
-theorem isStrictlyPerfect_restrictComplex (U : Opens X.carrier)
-    {P : CochainComplex (OXMod.{u, u, v} X) ℤ} (hP : IsStrictlyPerfect P) :
-    IsStrictlyPerfect (restrictComplex.{u, u, v} P U) :=
-  let := preservesFiniteLimits_restrictModules.{u} (X := X) U
-  isStrictlyPerfect_map _ (restrictModulesStructureModuleIso U) hP
+theorem _root_.Stacks.StrictlyPerfect.isStrictlyPerfect_restrictComplex (U : Opens X.carrier)
+    {P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ} (hP : Stacks.StrictlyPerfect.IsStrictlyPerfect P) :
+    Stacks.StrictlyPerfect.IsStrictlyPerfect (Stacks.StrictlyPerfect.restrictComplex.{u, u, v} P U) :=
+  let := Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModules.{u} (X := X) U
+  Stacks.StrictlyPerfect.isStrictlyPerfect_map _ (Stacks.StrictlyPerfect.restrictModulesStructureModuleIso U) hP
 
 end Restrict
 
@@ -579,22 +579,22 @@ about an open subspace of a ringed space needs. The proofs are those of the cite
 
 namespace Truncation
 
-variable {X : RingedSpace.{u, v}} [CategoryWithHomology (OXMod.{u, u, v} X)]
-  {P G : CochainComplex (OXMod.{u, u, v} X) ℤ}
+variable {X : RingedSpace.{u, v}} [CategoryWithHomology (Stacks.StrictlyPerfect.OXMod.{u, u, v} X)]
+  {P G : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ}
 
 /-- The canonical truncation in degrees `≤ r` has no terms above degree `r`. -/
-theorem isZero_truncLE_X (P : CochainComplex (OXMod.{u, u, v} X) ℤ) (r : ℤ) {i : ℤ}
+theorem _root_.Stacks.StrictlyPerfect.Truncation.isZero_truncLE_X (P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ) (r : ℤ) {i : ℤ}
     (hi : r < i) : IsZero ((P.truncLE r).X i) :=
   (P.truncLE r).isZero_of_isStrictlyLE r i hi
 
 /-- The map `P^k ⟶ Z^{k+1}(P)` is an epimorphism when the cohomology in degree `k + 1`
 vanishes: that cohomology is by definition its cokernel. -/
-theorem epi_toCycles_of_isZero_homology (P : CochainComplex (OXMod.{u, u, v} X) ℤ) (k : ℤ)
+theorem _root_.Stacks.StrictlyPerfect.Truncation.epi_toCycles_of_isZero_homology (P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ) (k : ℤ)
     (h : IsZero (P.homology (k + 1))) : Epi (P.toCycles k (k + 1)) :=
   Preadditive.epi_of_isZero_cokernel' _ (P.homologyIsCokernel k (k + 1) (by simp)) h
 
 /-- A section of `P^k ⟶ Z^{k+1}(P)` exhibits the degree-`k` cycles as a retract of `P^k`. -/
-def retractCyclesOfSection (k : ℤ) (s : P.cycles (k + 1) ⟶ P.X k)
+def _root_.Stacks.StrictlyPerfect.Truncation.retractCyclesOfSection (k : ℤ) (s : P.cycles (k + 1) ⟶ P.X k)
     (hs : s ≫ P.toCycles k (k + 1) = 𝟙 (P.cycles (k + 1))) :
     Retract (P.cycles k) (P.X k) := by
   have hiz : P.iCycles k ≫ P.toCycles k (k + 1) = 0 := by
@@ -611,7 +611,7 @@ def retractCyclesOfSection (k : ℤ) (s : P.cycles (k + 1) ⟶ P.X k)
 
 /-- If `α` is an isomorphism on the cohomology in degree `i`, the source has no cohomology there
 as soon as the target has none. -/
-private theorem isZero_homology_of_isIso_homologyMap {C : Type*} [Category C] [Preadditive C]
+private theorem _root_.Stacks.StrictlyPerfect.Truncation.isZero_homology_of_isIso_homologyMap {C : Type*} [Category C] [Preadditive C]
     {c : ComplexShape ℤ} {A B : HomologicalComplex C c} (α : A ⟶ B) (i : ℤ)
     [A.HasHomology i] [B.HasHomology i] [IsIso (HomologicalComplex.homologyMap α i)]
     (h : IsZero (B.homology i)) : IsZero (A.homology i) :=
@@ -619,20 +619,20 @@ private theorem isZero_homology_of_isIso_homologyMap {C : Type*} [Category C] [P
 
 /-- An approximation in degrees `≥ m` of a complex without cohomology above `r ≥ m` has
 itself no cohomology above `r`. -/
-theorem isLE_of_isIso_homologyMap (m r : ℤ) (hmr : m ≤ r) (α : P ⟶ G)
+theorem _root_.Stacks.StrictlyPerfect.Truncation.isLE_of_isIso_homologyMap (m r : ℤ) (hmr : m ≤ r) (α : P ⟶ G)
     (hiso : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j))
     (hG : ∀ i : ℤ, r < i → IsZero (G.homology i)) : P.IsLE r := by
   rw [CochainComplex.isLE_iff]
   intro i hi
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   have := hiso i (lt_of_le_of_lt hmr hi)
-  exact isZero_homology_of_isIso_homologyMap α i (hG i hi)
+  exact Stacks.StrictlyPerfect.Truncation.isZero_homology_of_isIso_homologyMap α i (hG i hi)
 
 /-- The canonical truncation in degrees `≤ r` of a strictly perfect complex is strictly
 perfect, provided its degree-`r` cycles are a direct summand of a finite free module. -/
-theorem isStrictlyPerfect_truncLE (hP : IsStrictlyPerfect P) (r : ℤ)
-    (hcyc : IsDirectSummandOfFiniteFree (P.cycles r)) :
-    IsStrictlyPerfect (P.truncLE r) where
+theorem _root_.Stacks.StrictlyPerfect.Truncation.isStrictlyPerfect_truncLE (hP : Stacks.StrictlyPerfect.IsStrictlyPerfect P) (r : ℤ)
+    (hcyc : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree (P.cycles r)) :
+    Stacks.StrictlyPerfect.IsStrictlyPerfect (P.truncLE r) where
   bounded := by
     refine Set.Finite.subset (hP.bounded.union (Set.finite_singleton r)) ?_
     intro i hi
@@ -640,33 +640,33 @@ theorem isStrictlyPerfect_truncLE (hP : IsStrictlyPerfect P) (r : ℤ)
     rcases lt_trichotomy i r with h | h | h
     · exact Or.inl fun hz => hi (hz.of_iso (P.truncLEXIso r i h))
     · exact Or.inr (by simp [h])
-    · exact absurd (isZero_truncLE_X P r h) hi
+    · exact absurd (Stacks.StrictlyPerfect.Truncation.isZero_truncLE_X P r h) hi
   directSummand i := by
     rcases lt_trichotomy i r with h | h | h
-    · exact isDirectSummandOfFiniteFree_of_iso (P.truncLEXIso r i h) (hP.directSummand i)
+    · exact Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_of_iso (P.truncLEXIso r i h) (hP.directSummand i)
     · subst h
-      exact isDirectSummandOfFiniteFree_of_iso (P.truncLEXIsoCycles i) hcyc
-    · exact isDirectSummandOfFiniteFree_of_isZero (isZero_truncLE_X P r h)
+      exact Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_of_iso (P.truncLEXIsoCycles i) hcyc
+    · exact Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_of_isZero (Stacks.StrictlyPerfect.Truncation.isZero_truncLE_X P r h)
 
 /-- Truncating an approximation: if `α : P ⟶ G` is an approximation in degrees `≥ m` of a
 complex `G` with no cohomology above `r ≥ m`, if `P` is strictly perfect and if the degree-`r`
 cycles of `P` are a direct summand of a finite free module, then `G` admits an approximation
 in degrees `≥ m` by a strictly perfect complex with no terms above degree `r`. -/
-theorem exists_isStrictlyPerfect_boundedAbove_of_approximation
-    (hP : IsStrictlyPerfect P) (m r : ℤ) (hmr : m ≤ r)
+theorem _root_.Stacks.StrictlyPerfect.Truncation.exists_isStrictlyPerfect_boundedAbove_of_approximation
+    (hP : Stacks.StrictlyPerfect.IsStrictlyPerfect P) (m r : ℤ) (hmr : m ≤ r)
     (hG : ∀ i : ℤ, r < i → IsZero (G.homology i)) (α : P ⟶ G)
     (hiso : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j))
     (hepi : Epi (HomologicalComplex.homologyMap α m))
-    (hcyc : IsDirectSummandOfFiniteFree (P.cycles r)) :
-    ∃ Q : CochainComplex (OXMod.{u, u, v} X) ℤ, IsStrictlyPerfect Q ∧
+    (hcyc : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree (P.cycles r)) :
+    ∃ Q : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ, Stacks.StrictlyPerfect.IsStrictlyPerfect Q ∧
       (∀ i : ℤ, r < i → IsZero (Q.X i)) ∧
       ∃ β : Q ⟶ G, (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap β j)) ∧
         Epi (HomologicalComplex.homologyMap β m) := by
-  have : P.IsLE r := isLE_of_isIso_homologyMap m r hmr α hiso hG
+  have : P.IsLE r := Stacks.StrictlyPerfect.Truncation.isLE_of_isIso_homologyMap m r hmr α hiso hG
   have hι : ∀ j : ℤ, IsIso (HomologicalComplex.homologyMap (P.ιTruncLE r) j) := fun j =>
     (quasiIsoAt_iff_isIso_homologyMap _ j).1 (QuasiIso.quasiIsoAt (f := P.ιTruncLE r) j)
-  refine ⟨P.truncLE r, isStrictlyPerfect_truncLE hP r hcyc,
-    fun i hi => isZero_truncLE_X P r hi, P.ιTruncLE r ≫ α, fun j hj => ?_, ?_⟩
+  refine ⟨P.truncLE r, Stacks.StrictlyPerfect.Truncation.isStrictlyPerfect_truncLE hP r hcyc,
+    fun i hi => Stacks.StrictlyPerfect.Truncation.isZero_truncLE_X P r hi, P.ιTruncLE r ≫ α, fun j hj => ?_, ?_⟩
   · rw [HomologicalComplex.homologyMap_comp]
     exact IsIso.comp_isIso' (hι j) (hiso j hj)
   · rw [HomologicalComplex.homologyMap_comp]
@@ -688,7 +688,7 @@ variable {X : RingedSpace.{u, v}}
       AddCommGrpCat.{u}]
 
 /-- Sheafification of abelian presheaves exists on the open subspace `X.restrict U`. -/
-local instance hasSheafifyRestrict (U : Opens X.carrier) :
+local instance _root_.Stacks.StrictlyPerfect.hasSheafifyRestrict (U : Opens X.carrier) :
     HasSheafify (Opens.grothendieckTopology (X.restrict U.isOpenEmbedding).carrier)
       AddCommGrpCat.{u} :=
   (inferInstance : ∀ U : Opens X.carrier,
@@ -697,7 +697,7 @@ local instance hasSheafifyRestrict (U : Opens X.carrier) :
 
 /-- On the open subspace `X.restrict U`, the morphisms of abelian presheaves inverted by
 sheafification are exactly the locally bijective ones. -/
-local instance wEqualsLocallyBijectiveRestrict (U : Opens X.carrier) :
+local instance _root_.Stacks.StrictlyPerfect.wEqualsLocallyBijectiveRestrict (U : Opens X.carrier) :
     (Opens.grothendieckTopology (X.restrict U.isOpenEmbedding).carrier).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
   (inferInstance : ∀ U : Opens X.carrier,
@@ -706,62 +706,62 @@ local instance wEqualsLocallyBijectiveRestrict (U : Opens X.carrier) :
 
 /-- Sheafification of abelian presheaves exists on the open `U`, regarded as a topological
 space. -/
-local instance hasSheafifyOpen (U : Opens X.carrier) :
+local instance _root_.Stacks.StrictlyPerfect.hasSheafifyOpen (U : Opens X.carrier) :
     HasSheafify (Opens.grothendieckTopology ((Opens.toTopCat X.carrier).obj U))
       AddCommGrpCat.{u} :=
-  hasSheafifyRestrict U
+  Stacks.StrictlyPerfect.hasSheafifyRestrict U
 
 /-- On the open `U`, regarded as a topological space, the morphisms of abelian presheaves
 inverted by sheafification are exactly the locally bijective ones. -/
-local instance wEqualsLocallyBijectiveOpen (U : Opens X.carrier) :
+local instance _root_.Stacks.StrictlyPerfect.wEqualsLocallyBijectiveOpen (U : Opens X.carrier) :
     (Opens.grothendieckTopology ((Opens.toTopCat X.carrier).obj U)).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
-  wEqualsLocallyBijectiveRestrict U
+  Stacks.StrictlyPerfect.wEqualsLocallyBijectiveRestrict U
 
 /-- Modules over the restriction of the structure sheaf to `U` have finite biproducts. -/
-local instance hasFiniteBiproductsRestrictSheafOfRings (U : Opens X.carrier) :
+local instance _root_.Stacks.StrictlyPerfect.hasFiniteBiproductsRestrictSheafOfRings (U : Opens X.carrier) :
     HasFiniteBiproducts (_root_.SheafOfModules.{u}
-      (restrictSheafOfRings U.isOpenEmbedding (structureSheafOfRings X))) :=
-  inferInstanceAs (HasFiniteBiproducts (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)))
+      (restrictSheafOfRings U.isOpenEmbedding (Stacks.StrictlyPerfect.structureSheafOfRings X))) :=
+  inferInstanceAs (HasFiniteBiproducts (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)))
 
 /-- Restriction of modules along `V ≤ U` preserves finite limits. -/
-local instance preservesFiniteLimitsOfLE {V U : Opens X.carrier} (h : V ≤ U) :
-    PreservesFiniteLimits (restrictModulesOfLE.{u, u, v} h (X := X)) :=
-  preservesFiniteLimits_restrictModulesOfLE.{u} h
+local instance _root_.Stacks.StrictlyPerfect.preservesFiniteLimitsOfLE {V U : Opens X.carrier} (h : V ≤ U) :
+    PreservesFiniteLimits (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h (X := X)) :=
+  Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModulesOfLE.{u} h
 
 /-- Restriction of modules along `V ≤ U` preserves finite colimits. -/
-local instance preservesFiniteColimitsOfLE {V U : Opens X.carrier} (h : V ≤ U) :
-    PreservesFiniteColimits (restrictModulesOfLE.{u, u, v} h (X := X)) :=
-  preservesFiniteColimits_restrictModulesOfLE.{u} h
+local instance _root_.Stacks.StrictlyPerfect.preservesFiniteColimitsOfLE {V U : Opens X.carrier} (h : V ≤ U) :
+    PreservesFiniteColimits (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h (X := X)) :=
+  Stacks.StrictlyPerfect.preservesFiniteColimits_restrictModulesOfLE.{u} h
 
 /-- The cycles of the restriction `restrictComplexOfLE h P` of a complex along `V ≤ U` are
 isomorphic to the restriction of the cycles of `P`. -/
-def restrictCyclesOfLEIso {V U : Opens X.carrier} (h : V ≤ U)
-    (P : CochainComplex (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ) (k : ℤ) :
-    (restrictComplexOfLE.{u, u, v} h P).cycles k ≅
-      (restrictModulesOfLE.{u, u, v} h).obj (P.cycles k) :=
-  mapCyclesIso (restrictModulesOfLE.{u, u, v} h) P k
+def _root_.Stacks.StrictlyPerfect.restrictCyclesOfLEIso {V U : Opens X.carrier} (h : V ≤ U)
+    (P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ) (k : ℤ) :
+    (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h P).cycles k ≅
+      (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).obj (P.cycles k) :=
+  Stacks.StrictlyPerfect.mapCyclesIso (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h) P k
 
 /-- The cycles comparison `restrictCyclesOfLEIso` is compatible with `toCycles`. -/
-lemma toCycles_comp_restrictCyclesOfLEIso_hom {V U : Opens X.carrier} (h : V ≤ U)
-    (P : CochainComplex (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ) (i j : ℤ) :
-    (restrictComplexOfLE.{u, u, v} h P).toCycles i j ≫ (restrictCyclesOfLEIso h P j).hom =
-      (restrictModulesOfLE.{u, u, v} h).map (P.toCycles i j) :=
-  toCycles_comp_mapCyclesIso_hom (restrictModulesOfLE.{u, u, v} h) P i j
+lemma _root_.Stacks.StrictlyPerfect.toCycles_comp_restrictCyclesOfLEIso_hom {V U : Opens X.carrier} (h : V ≤ U)
+    (P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ) (i j : ℤ) :
+    (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h P).toCycles i j ≫ (Stacks.StrictlyPerfect.restrictCyclesOfLEIso h P j).hom =
+      (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).map (P.toCycles i j) :=
+  Stacks.StrictlyPerfect.toCycles_comp_mapCyclesIso_hom (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h) P i j
 
 /-- **Stacks 08C6 along an inclusion of opens**, for `O_X`-modules on an open subspace of a
 ringed space: a morphism out of a direct summand of a finite free module factors through an
 epimorphism after shrinking `U` to a smaller open `V` of `X` (not of `U`). -/
-theorem exists_le_local_lift_of_isDirectSummandOfFiniteFree {U : Opens X.carrier}
-    {E F G : OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)}
-    (hE : IsDirectSummandOfFiniteFree E) (α : E ⟶ F) (p : G ⟶ F) (hp : Epi p)
+theorem _root_.Stacks.StrictlyPerfect.exists_le_local_lift_of_isDirectSummandOfFiniteFree {U : Opens X.carrier}
+    {E F G : Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)}
+    (hE : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree E) (α : E ⟶ F) (p : G ⟶ F) (hp : Epi p)
     (x : X.carrier) (hx : x ∈ U) :
     ∃ V : Opens X.carrier, ∃ h : V ≤ U, x ∈ V ∧
-      ∃ β : (restrictModulesOfLE.{u, u, v} h).obj E ⟶ (restrictModulesOfLE.{u, u, v} h).obj G,
-        β ≫ (restrictModulesOfLE.{u, u, v} h).map p =
-          (restrictModulesOfLE.{u, u, v} h).map α := by
-  obtain ⟨n, ⟨ρ⟩⟩ := (isDirectSummandOfFiniteFree_iff_retract E).mp hE
-  exact exists_le_restrict_lift_of_retract (structureSheafOfRings X) p ρ α hp x hx
+      ∃ β : (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).obj E ⟶ (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).obj G,
+        β ≫ (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).map p =
+          (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h).map α := by
+  obtain ⟨n, ⟨ρ⟩⟩ := (Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract E).mp hE
+  exact exists_le_restrict_lift_of_retract (Stacks.StrictlyPerfect.structureSheafOfRings X) p ρ α hp x hx
 
 /-- **The shrinking induction.** Let `P` be a strictly perfect complex on an open `U` of a
 ringed space `X` whose cohomology vanishes above `r`. Then every point of `U` has a
@@ -775,28 +775,28 @@ smaller open — which is exactly what exhibits `Z^k(P)` as a retract of `P^k`. 
 produced are opens of `X` below the previous one, so the finitely many shrinking steps compose
 through `restrictSheafOfModulesOfLETrans` instead of descending into a subspace of a
 subspace. -/
-theorem exists_le_isDirectSummandOfFiniteFree_cycles {U : Opens X.carrier}
-    {P : CochainComplex (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ}
-    (hP : IsStrictlyPerfect P) (r : ℤ)
+theorem _root_.Stacks.StrictlyPerfect.exists_le_isDirectSummandOfFiniteFree_cycles {U : Opens X.carrier}
+    {P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ}
+    (hP : Stacks.StrictlyPerfect.IsStrictlyPerfect P) (r : ℤ)
     (hzero : ∀ i : ℤ, r < i → IsZero (P.homology i)) (x : X.carrier) (hx : x ∈ U) :
     ∃ V : Opens X.carrier, ∃ h : V ≤ U, x ∈ V ∧
-      IsDirectSummandOfFiniteFree ((restrictComplexOfLE.{u, u, v} h P).cycles r) := by
+      Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h P).cycles r) := by
   obtain ⟨N, hN⟩ : ∃ N : ℤ, ∀ i : ℤ, N < i → IsZero (P.X i) := by
     obtain ⟨N, hN⟩ := hP.bounded.bddAbove
     refine ⟨N, fun i hi => ?_⟩
     by_contra hcon
     exact absurd (hN hcon) (not_le.2 hi)
   have hzeroCyc : ∀ (W : Opens X.carrier) (hWU : W ≤ U) (k : ℤ), N < k →
-      IsDirectSummandOfFiniteFree ((restrictComplexOfLE.{u, u, v} hWU P).cycles k) := by
+      Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} hWU P).cycles k) := by
     intro W hWU k hk
-    refine isDirectSummandOfFiniteFree_of_isZero
-      (IsZero.of_mono ((restrictComplexOfLE.{u, u, v} hWU P).iCycles k) ?_)
-    exact (restrictModulesOfLE.{u, u, v} hWU).map_isZero (hN k hk)
+    refine Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_of_isZero
+      (IsZero.of_mono ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} hWU P).iCycles k) ?_)
+    exact (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} hWU).map_isZero (hN k hk)
   have main : ∀ j : ℕ, ∀ (W : Opens X.carrier) (hWU : W ≤ U) (k : ℤ), r ≤ k →
       N + 1 - k ≤ (j : ℤ) → x ∈ W →
       ∃ V : Opens X.carrier, ∃ h : V ≤ W, x ∈ V ∧
-        IsDirectSummandOfFiniteFree
-          ((restrictComplexOfLE.{u, u, v} (h.trans hWU) P).cycles k) := by
+        Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree
+          ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h.trans hWU) P).cycles k) := by
     intro j
     induction j with
     | zero =>
@@ -807,43 +807,43 @@ theorem exists_le_isDirectSummandOfFiniteFree_cycles {U : Opens X.carrier}
       rcases lt_or_ge N k with hNk | hNk
       · exact ⟨W, le_rfl, hxW, hzeroCyc W (le_rfl.trans hWU) k hNk⟩
       obtain ⟨V₁, h₁, hxV₁, hcyc⟩ := ih W hWU (k + 1) (by omega) (by omega) hxW
-      have hQsp : IsStrictlyPerfect (restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P) :=
-        isStrictlyPerfect_restrictComplexOfLE (h₁.trans hWU) hP
-      have hQz : IsZero ((restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).homology (k + 1)) :=
-        isZero_homology_restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P (k + 1)
+      have hQsp : Stacks.StrictlyPerfect.IsStrictlyPerfect (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P) :=
+        Stacks.StrictlyPerfect.isStrictlyPerfect_restrictComplexOfLE (h₁.trans hWU) hP
+      have hQz : IsZero ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).homology (k + 1)) :=
+        Stacks.StrictlyPerfect.isZero_homology_restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P (k + 1)
           (hzero (k + 1) (by omega))
-      have hepi : Epi ((restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).toCycles k (k + 1)) :=
-        Truncation.epi_toCycles_of_isZero_homology _ k hQz
+      have hepi : Epi ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).toCycles k (k + 1)) :=
+        Stacks.StrictlyPerfect.Truncation.epi_toCycles_of_isZero_homology _ k hQz
       obtain ⟨V₂, h₂₁, hxV₂, β, hβ⟩ :=
-        exists_le_local_lift_of_isDirectSummandOfFiniteFree hcyc
-          (𝟙 ((restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).cycles (k + 1)))
-          ((restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).toCycles k (k + 1)) hepi x hxV₁
+        Stacks.StrictlyPerfect.exists_le_local_lift_of_isDirectSummandOfFiniteFree hcyc
+          (𝟙 ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).cycles (k + 1)))
+          ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).toCycles k (k + 1)) hepi x hxV₁
       -- Re-ascribe the lift so that its codomain is spelled as a term of the restricted
       -- complex; the two spellings are definitionally equal but a rewrite cannot cross them.
-      obtain ⟨β', hβ'⟩ : ∃ β' : (restrictModulesOfLE.{u, u, v} h₂₁).obj
-            ((restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).cycles (k + 1)) ⟶
-          (restrictComplexOfLE.{u, u, v} h₂₁
-            (restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P)).X k,
-          β' ≫ (restrictModulesOfLE.{u, u, v} h₂₁).map
-            ((restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).toCycles k (k + 1)) = 𝟙 _ :=
-        ⟨β, hβ.trans ((restrictModulesOfLE.{u, u, v} h₂₁).map_id _)⟩
-      have hsec : ((restrictCyclesOfLEIso h₂₁
-            (restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P) (k + 1)).hom ≫ β') ≫
-          (restrictComplexOfLE.{u, u, v} h₂₁
-            (restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P)).toCycles k (k + 1) = 𝟙 _ := by
-        rw [← cancel_mono (restrictCyclesOfLEIso h₂₁
-          (restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P) (k + 1)).hom, Category.id_comp,
-          Category.assoc, Category.assoc, toCycles_comp_restrictCyclesOfLEIso_hom, hβ',
+      obtain ⟨β', hβ'⟩ : ∃ β' : (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h₂₁).obj
+            ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).cycles (k + 1)) ⟶
+          (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h₂₁
+            (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P)).X k,
+          β' ≫ (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h₂₁).map
+            ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P).toCycles k (k + 1)) = 𝟙 _ :=
+        ⟨β, hβ.trans ((Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h₂₁).map_id _)⟩
+      have hsec : ((Stacks.StrictlyPerfect.restrictCyclesOfLEIso h₂₁
+            (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P) (k + 1)).hom ≫ β') ≫
+          (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h₂₁
+            (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P)).toCycles k (k + 1) = 𝟙 _ := by
+        rw [← cancel_mono (Stacks.StrictlyPerfect.restrictCyclesOfLEIso h₂₁
+          (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P) (k + 1)).hom, Category.id_comp,
+          Category.assoc, Category.assoc, Stacks.StrictlyPerfect.toCycles_comp_restrictCyclesOfLEIso_hom, hβ',
           Category.comp_id]
-      have hret := Truncation.retractCyclesOfSection k _ hsec
-      have hXk : IsDirectSummandOfFiniteFree ((restrictComplexOfLE.{u, u, v} h₂₁
-          (restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P)).X k) :=
-        (isStrictlyPerfect_restrictComplexOfLE h₂₁ hQsp).directSummand k
+      have hret := Stacks.StrictlyPerfect.Truncation.retractCyclesOfSection k _ hsec
+      have hXk : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree ((Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} h₂₁
+          (Stacks.StrictlyPerfect.restrictComplexOfLE.{u, u, v} (h₁.trans hWU) P)).X k) :=
+        (Stacks.StrictlyPerfect.isStrictlyPerfect_restrictComplexOfLE h₂₁ hQsp).directSummand k
       refine ⟨V₂, h₂₁.trans h₁, hxV₂, ?_⟩
-      refine isDirectSummandOfFiniteFree_of_iso
+      refine Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_of_iso
         (HomologicalComplex.cyclesMapIso
-          (restrictComplexOfLETrans h₂₁ (h₁.trans hWU) P) k).symm ?_
-      exact isDirectSummandOfFiniteFree_of_retract hret hXk
+          (Stacks.StrictlyPerfect.restrictComplexOfLETrans h₂₁ (h₁.trans hWU) P) k).symm ?_
+      exact Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_of_retract hret hXk
   obtain ⟨V, h, hxV, hV⟩ := main (N + 1 - r).toNat U le_rfl r le_rfl (Int.self_le_toNat _) hx
   exact ⟨V, h.trans le_rfl, hxV, hV⟩
 
@@ -864,7 +864,7 @@ variable {X : RingedSpace.{u, v}}
       AddCommGrpCat.{u}]
 
 /-- Sheafification of abelian presheaves exists on the open subspace `X.restrict U`. -/
-local instance hasSheafifyRestrict' (U : Opens X.carrier) :
+local instance _root_.Stacks.StrictlyPerfect.hasSheafifyRestrict' (U : Opens X.carrier) :
     HasSheafify (Opens.grothendieckTopology (X.restrict U.isOpenEmbedding).carrier)
       AddCommGrpCat.{u} :=
   (inferInstance : ∀ U : Opens X.carrier,
@@ -873,7 +873,7 @@ local instance hasSheafifyRestrict' (U : Opens X.carrier) :
 
 /-- On the open subspace `X.restrict U`, the morphisms of abelian presheaves inverted by
 sheafification are exactly the locally bijective ones. -/
-local instance wEqualsLocallyBijectiveRestrict' (U : Opens X.carrier) :
+local instance _root_.Stacks.StrictlyPerfect.wEqualsLocallyBijectiveRestrict' (U : Opens X.carrier) :
     (Opens.grothendieckTopology (X.restrict U.isOpenEmbedding).carrier).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
   (inferInstance : ∀ U : Opens X.carrier,
@@ -881,32 +881,32 @@ local instance wEqualsLocallyBijectiveRestrict' (U : Opens X.carrier) :
       AddCommGrpCat.{u}) U
 
 /-- Restriction of modules along `V ≤ U` preserves finite limits. -/
-local instance preservesFiniteLimitsOfLE' {V U : Opens X.carrier} (h : V ≤ U) :
-    PreservesFiniteLimits (restrictModulesOfLE.{u, u, v} h (X := X)) :=
-  preservesFiniteLimits_restrictModulesOfLE.{u} h
+local instance _root_.Stacks.StrictlyPerfect.preservesFiniteLimitsOfLE' {V U : Opens X.carrier} (h : V ≤ U) :
+    PreservesFiniteLimits (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h (X := X)) :=
+  Stacks.StrictlyPerfect.preservesFiniteLimits_restrictModulesOfLE.{u} h
 
 /-- Restriction of modules along `V ≤ U` preserves finite colimits. -/
-local instance preservesFiniteColimitsOfLE' {V U : Opens X.carrier} (h : V ≤ U) :
-    PreservesFiniteColimits (restrictModulesOfLE.{u, u, v} h (X := X)) :=
-  preservesFiniteColimits_restrictModulesOfLE.{u} h
+local instance _root_.Stacks.StrictlyPerfect.preservesFiniteColimitsOfLE' {V U : Opens X.carrier} (h : V ≤ U) :
+    PreservesFiniteColimits (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} h (X := X)) :=
+  Stacks.StrictlyPerfect.preservesFiniteColimits_restrictModulesOfLE.{u} h
 
 /-- **Stacks 08CB, part (1).** A complex of `O_X`-modules is `m`-pseudo-coherent if every point
 has an open neighbourhood on which the complex receives a map from a strictly perfect complex
 which is an isomorphism on cohomology in degrees `> m` and an epimorphism in degree `m`. -/
-abbrev IsPseudoCoherentComplexFrom (E : CochainComplex (OXMod.{u, u, v} X) ℤ) (m : ℤ) : Prop :=
+abbrev _root_.Stacks.StrictlyPerfect.IsPseudoCoherentComplexFrom (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ) (m : ℤ) : Prop :=
   ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
-    ∃ P : CochainComplex (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ,
-      IsStrictlyPerfect P ∧
-      ∃ α : P ⟶ restrictComplex.{u, u, v} E U,
+    ∃ P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ,
+      Stacks.StrictlyPerfect.IsStrictlyPerfect P ∧
+      ∃ α : P ⟶ Stacks.StrictlyPerfect.restrictComplex.{u, u, v} E U,
         (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j)) ∧
         Epi (HomologicalComplex.homologyMap α m)
 
 /-- **Stacks 08CB, part (3).** An object of the derived category is `m`-pseudo-coherent if it
 is represented by an `m`-pseudo-coherent complex. -/
-abbrev IsPseudoCoherentFrom [HasDerivedCategory.{d} (OXMod.{u, u, v} X)]
-    (E : DerivedCategory (OXMod.{u, u, v} X)) (m : ℤ) : Prop :=
-  ∃ K : CochainComplex (OXMod.{u, u, v} X) ℤ,
-    IsPseudoCoherentComplexFrom K m ∧ Nonempty (DerivedCategory.Q.obj K ≅ E)
+abbrev _root_.Stacks.StrictlyPerfect.IsPseudoCoherentFrom [HasDerivedCategory.{d} (Stacks.StrictlyPerfect.OXMod.{u, u, v} X)]
+    (E : DerivedCategory (Stacks.StrictlyPerfect.OXMod.{u, u, v} X)) (m : ℤ) : Prop :=
+  ∃ K : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ,
+    Stacks.StrictlyPerfect.IsPseudoCoherentComplexFrom K m ∧ Nonempty (DerivedCategory.Q.obj K ≅ E)
 
 /-- **A pseudo-coherent derived object whose cohomology vanishes above `r` has local strictly
 perfect approximations concentrated in degrees at most `r`.**
@@ -919,57 +919,57 @@ the truncation `Truncation.exists_isStrictlyPerfect_boundedAbove_of_approximatio
 approximation is transported to the smaller open by the exactness of restriction: the
 isomorphisms on cohomology by `isIso_homologyMap_restrictComplexOfLE` and the epimorphism in
 degree `m` by `epi_homologyMap_map`. -/
-theorem exists_local_isStrictlyPerfect_approximation_boundedAbove
-    [HasDerivedCategory.{d} (OXMod.{u, u, v} X)]
-    (K : DerivedCategory (OXMod.{u, u, v} X)) (m r : ℤ) (hmr : m ≤ r)
-    (hK : IsPseudoCoherentFrom K m)
+theorem _root_.Stacks.StrictlyPerfect.exists_local_isStrictlyPerfect_approximation_boundedAbove
+    [HasDerivedCategory.{d} (Stacks.StrictlyPerfect.OXMod.{u, u, v} X)]
+    (K : DerivedCategory (Stacks.StrictlyPerfect.OXMod.{u, u, v} X)) (m r : ℤ) (hmr : m ≤ r)
+    (hK : Stacks.StrictlyPerfect.IsPseudoCoherentFrom K m)
     (hzero : ∀ i : ℤ, r < i →
-      IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u, v} X) i).obj K)) :
-    ∃ C : CochainComplex (OXMod.{u, u, v} X) ℤ,
+      IsZero ((DerivedCategory.homologyFunctor (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) i).obj K)) :
+    ∃ C : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) ℤ,
       Nonempty (DerivedCategory.Q.obj C ≅ K) ∧
       ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
-        ∃ P : CochainComplex (OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ,
-          IsStrictlyPerfect P ∧ (∀ i : ℤ, r < i → IsZero (P.X i)) ∧
-          ∃ α : P ⟶ restrictComplex.{u, u, v} C U,
+        ∃ P : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u, v} (X.restrict U.isOpenEmbedding)) ℤ,
+          Stacks.StrictlyPerfect.IsStrictlyPerfect P ∧ (∀ i : ℤ, r < i → IsZero (P.X i)) ∧
+          ∃ α : P ⟶ Stacks.StrictlyPerfect.restrictComplex.{u, u, v} C U,
             (∀ i : ℤ, m < i → IsIso (HomologicalComplex.homologyMap α i)) ∧
             Epi (HomologicalComplex.homologyMap α m) := by
   obtain ⟨C, hC, ⟨eC⟩⟩ := hK
   refine ⟨C, ⟨eC⟩, fun x => ?_⟩
   have hCzero : ∀ i : ℤ, r < i → IsZero (C.homology i) := fun i hi =>
     (hzero i hi).of_iso
-      (((DerivedCategory.homologyFunctorFactors (OXMod.{u, u, v} X) i).app C).symm.trans
-        ((DerivedCategory.homologyFunctor (OXMod.{u, u, v} X) i).mapIso eC))
+      (((DerivedCategory.homologyFunctorFactors (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) i).app C).symm.trans
+        ((DerivedCategory.homologyFunctor (Stacks.StrictlyPerfect.OXMod.{u, u, v} X) i).mapIso eC))
   obtain ⟨U, hxU, P, hP, α, hiso, hepi⟩ := hC x
   have hPz : ∀ i : ℤ, r < i → IsZero (P.homology i) := by
     intro i hi
     have := hiso i (lt_of_le_of_lt hmr hi)
-    exact Truncation.isZero_homology_of_isIso_homologyMap α i
-      (isZero_homology_restrictComplex.{u, u, v} C i (hCzero i hi))
-  obtain ⟨V, hVU, hxV, hcyc⟩ := exists_le_isDirectSummandOfFiniteFree_cycles hP r hPz x hxU
+    exact Stacks.StrictlyPerfect.Truncation.isZero_homology_of_isIso_homologyMap α i
+      (Stacks.StrictlyPerfect.isZero_homology_restrictComplex.{u, u, v} C i (hCzero i hi))
+  obtain ⟨V, hVU, hxV, hcyc⟩ := Stacks.StrictlyPerfect.exists_le_isDirectSummandOfFiniteFree_cycles hP r hPz x hxU
   refine ⟨V, hxV, ?_⟩
   -- Re-ascribe the comparison isomorphism in the `mapHomologicalComplex` spelling, so that
   -- composing it with the restricted approximation is type-correct at `implicit`
   -- transparency and `homologyMap_comp` applies.
-  obtain ⟨e⟩ : Nonempty (((restrictModulesOfLE.{u, u, v} hVU).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj (restrictComplex.{u, u, v} C U) ≅
-      restrictComplex.{u, u, v} C V) := ⟨restrictComplexOfLEIso.{u, u, v} hVU C⟩
-  set αV := ((restrictModulesOfLE.{u, u, v} hVU).mapHomologicalComplex
+  obtain ⟨e⟩ : Nonempty (((Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} hVU).mapHomologicalComplex
+        (ComplexShape.up ℤ)).obj (Stacks.StrictlyPerfect.restrictComplex.{u, u, v} C U) ≅
+      Stacks.StrictlyPerfect.restrictComplex.{u, u, v} C V) := ⟨Stacks.StrictlyPerfect.restrictComplexOfLEIso.{u, u, v} hVU C⟩
+  set αV := ((Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} hVU).mapHomologicalComplex
     (ComplexShape.up ℤ)).map α ≫ e.hom with hαV
   have he : ∀ j : ℤ, IsIso (HomologicalComplex.homologyMap e.hom j) := fun j =>
     (HomologicalComplex.homologyMapIso e j).isIso_hom
   have hisoV : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap αV j) := by
     intro j hj
-    have := isIso_homologyMap_restrictComplexOfLE.{u, u, v} hVU α j (hiso j hj)
+    have := Stacks.StrictlyPerfect.isIso_homologyMap_restrictComplexOfLE.{u, u, v} hVU α j (hiso j hj)
     rw [hαV, HomologicalComplex.homologyMap_comp]
     infer_instance
   have hepiV : Epi (HomologicalComplex.homologyMap αV m) := by
-    have := epi_homologyMap_map (restrictModulesOfLE.{u, u, v} hVU) α m hepi
+    have := Stacks.StrictlyPerfect.epi_homologyMap_map (Stacks.StrictlyPerfect.restrictModulesOfLE.{u, u, v} hVU) α m hepi
     rw [hαV, HomologicalComplex.homologyMap_comp]
     infer_instance
   obtain ⟨Q, hQsp, hQzero, β, hβiso, hβepi⟩ :=
-    Truncation.exists_isStrictlyPerfect_boundedAbove_of_approximation
-      (isStrictlyPerfect_restrictComplexOfLE hVU hP) m r hmr
-      (fun i hi => isZero_homology_restrictComplex.{u, u, v} C i (hCzero i hi))
+    Stacks.StrictlyPerfect.Truncation.exists_isStrictlyPerfect_boundedAbove_of_approximation
+      (Stacks.StrictlyPerfect.isStrictlyPerfect_restrictComplexOfLE hVU hP) m r hmr
+      (fun i hi => Stacks.StrictlyPerfect.isZero_homology_restrictComplex.{u, u, v} C i (hCzero i hi))
       αV hisoV hepiV hcyc
   exact ⟨Q, hQsp, hQzero, β, hβiso, hβepi⟩
 

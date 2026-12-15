@@ -67,72 +67,72 @@ end Stacks.DerivedCategoryComparisons
 namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
-  additive_overFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.additive_overFunctor
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
 
 /-- Restriction to the slice is left adjoint to the direct image along the localization
 morphism. -/
-def overFunctorAdjPushforwardModules :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.overFunctorAdjPushforwardModules :
     SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U ⊣
-      RingedToposHom.pushforwardModules (X := ringedTopos (X.over U)) (Y := ringedTopos X)
+      Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U)) (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos X)
         (X.localizationRingedToposHom U) :=
-  (RingedToposHom.pullbackAdjPushforwardModules (X := ringedTopos (X.over U))
-      (Y := ringedTopos X) (X.localizationRingedToposHom U)).ofNatIsoLeft
+  (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+      (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos X) (X.localizationRingedToposHom U)).ofNatIsoLeft
     (X.localizationPullbackToposIsoRestriction U)
 
 /-- The derived direct image `Rj_*` along the localization morphism `j` at `U`. -/
-abbrev localizationDerivedPushforward :=
-  Stacks.Cohomology.DerivedPushforward.derivedPushforward (X := ringedTopos (X.over U))
-    (Y := ringedTopos X) (X.localizationRingedToposHom U)
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward :=
+  Stacks.Cohomology.DerivedPushforward.derivedPushforward (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+    (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos X) (X.localizationRingedToposHom U)
 
 /-- The pullback of sheaves of modules along the localization morphism preserves finite limits:
 it is restriction to the slice. -/
-theorem preservesFiniteLimits_localizationPullbackModules :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimits_localizationPullbackModules :
     PreservesFiniteLimits (X.localizationRingedToposHom U).toModulesHom.pullbackModules :=
   @preservesFiniteLimits_of_natIso _ _ _ _ _ _ (X.localizationPullbackToposIsoRestriction U).symm
     (Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U)
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteLimits_localizationPullbackModules
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimits_localizationPullbackModules
 
 /-- The pullback of sheaves of modules along the localization morphism preserves finite
 colimits: it is restriction to the slice. -/
-theorem preservesFiniteColimits_localizationPullbackModules :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_localizationPullbackModules :
     PreservesFiniteColimits (X.localizationRingedToposHom U).toModulesHom.pullbackModules :=
   @preservesFiniteColimits_of_natIso _ _ _ _ _ _ (X.localizationPullbackToposIsoRestriction U).symm
     (Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U)
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_localizationPullbackModules
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_localizationPullbackModules
 
 /-- **Stacks 07A6 for the localization morphism, with `Lj^*` the derived pullback of an exact
 functor**: the pullback along `j` induces on derived categories a left adjoint of `Rj_*`. -/
-def localizationPullbackDerivedAdjunction :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.localizationPullbackDerivedAdjunction :
     (X.localizationRingedToposHom U).toModulesHom.pullbackModules.mapDerivedCategory ⊣
-      localizationDerivedPushforward X U :=
+      Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U :=
   Stacks.Cohomology.SupportedComplexes.derivedAdjunctionOfExactLeftAdjoint
-    (RingedToposHom.pullbackAdjPushforwardModules (X := ringedTopos (X.over U))
-      (Y := ringedTopos X) (X.localizationRingedToposHom U))
-    (localizationDerivedPushforward X U)
-    ((Stacks.Cohomology.DerivedPushforward.pushforwardOnHomotopy (X := ringedTopos (X.over U))
-      (Y := ringedTopos X) (X.localizationRingedToposHom U)).totalRightDerivedUnit
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+      (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos X) (X.localizationRingedToposHom U))
+    (Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U)
+    ((Stacks.Cohomology.DerivedPushforward.pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+      (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos X) (X.localizationRingedToposHom U)).totalRightDerivedUnit
         DerivedCategory.Qh (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)))
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.exists_quasiIso_isKInjective
-      (ringedTopos.{u, u, u} (X.over U)))
+      (Stacks.AlgebraicGeometry.RingedSite.ringedTopos.{u, u, u} (X.over U)))
 
 /-- **Restriction to the slice is left adjoint to `Rj_*` on derived categories**, `j` the
 localization morphism: `localizationPullbackDerivedAdjunction` with the derived pullback `Lj^*`
 replaced by the functor that restriction, to which the pullback is isomorphic, induces. -/
-def overFunctorDerivedAdjunction :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.overFunctorDerivedAdjunction :
     (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory ⊣
-      localizationDerivedPushforward X U :=
+      Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U :=
   Stacks.DerivedCategoryComparisons.adjunctionOfNatIsoLeft _ _
     (X.localizationPullbackToposIsoRestriction U) ⟨rfl⟩
     (Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U)
     (Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U)
-    (localizationPullbackDerivedAdjunction X U)
+    (Stacks.AlgebraicGeometry.RingedSite.localizationPullbackDerivedAdjunction X U)
 
 end AlgebraicGeometry.RingedSite

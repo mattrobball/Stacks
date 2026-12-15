@@ -28,13 +28,14 @@ function `t` of `X_{R'}` and global functions `sᵢ` of `X_R` with `ψ♯ sᵢ =
 * `AlgebraicGeometry.Space.exists_algebraImageDegreeMap`: the factorization `IᵐN₀ ⟶ π_*G`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules (globalSmul)
 
@@ -43,10 +44,11 @@ open Stacks.Cohomology.SiteModules (globalSmul)
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
   [Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
@@ -197,7 +199,7 @@ variable (F : Modules.{u, u} B S hS X.obj X.property) (N₀ : F.Submodule)
       RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj)
   (ha : ∀ i (W : SmallEtale B S hS X.obj), (a i).val (op W) ∈ I.obj (op W))
   (hgen : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       ∀ b ∈ I.obj (op A),
           ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         (op A), b = ∑ i, c i * (a i).val (op A))
@@ -224,7 +226,7 @@ abbrev algebraImageDegreeComposite (m : ℕ) :
 include ha hgen hs in
 /-- **The degree-`m` map `IᵐN₀ ⟶ π_*G`**: the map `IᵐN₀ ⟶ N₀ ⟶ V` followed by `ρ(tᵐ)` factors
 through `π_*G ⊆ V`. -/
-theorem exists_algebraImageDegreeMap (hN : N₀.toSheafOfModules.IsQuasicoherentOnSite) (m : ℕ) :
+theorem exists_algebraImageDegreeMap (hN : (SheafOfModules.IsQuasicoherentOnSite N₀.toSheafOfModules)) (m : ℕ) :
     ∃ w, w ≫ algebraImageModuleι B S hS T f R R' φ N₀.toSheafOfModules =
         algebraImageDegreeComposite B S hS T f R R' φ F N₀ I t m := by
   refine exists_comp_eq_idealPowSmul_homOfLE_comp
@@ -258,3 +260,4 @@ end Degree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

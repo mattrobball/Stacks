@@ -24,7 +24,9 @@ definition.
 
 @[expose] public section
 
+namespace Stacks
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A ring map from an adic ring to a discrete ring is continuous iff it kills a positive power
 of the ideal of definition. -/
@@ -85,3 +87,4 @@ theorem formallySmoothTop_iff_formallySmoothNAdic.{u, v, w}
   exact ⟨g, hqg, hgf⟩
 
 end RingHom
+end Stacks

@@ -46,13 +46,15 @@ case of Stacks 0AJH that both use is
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (P : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
     [CommRing R₂] [TopologicalSpace R₂] [IsTopologicalRing R₂], (R₁ →+* R₂) → Prop)
 
@@ -97,3 +99,4 @@ theorem hasProperty_tfae_of_isLocallyCountablyIndexed_of_isLocal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

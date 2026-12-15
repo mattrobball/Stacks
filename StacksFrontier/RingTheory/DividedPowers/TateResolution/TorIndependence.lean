@@ -56,9 +56,11 @@ over the identity of `S`).
 * [Stacks Project, Tag 09PP](https://stacks.math.columbia.edu/tag/09PP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open TensorProduct
 
@@ -366,7 +368,7 @@ end BaseChangeMap
 
 section ComplexMap
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 attribute [local instance] Resolution.ring Resolution.algebra Resolution.graded
   Resolution.strict Resolution.dga Resolution.compatible
@@ -438,7 +440,7 @@ end ComplexMap
 
 section HomologyElement
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {R : Type u} [CommRing R] {K L : ChainComplex (ModuleCat.{u} R) ℕ} (ψ : K ⟶ L) (n : ℕ)
 
@@ -461,7 +463,7 @@ end HomologyElement
 
 section GradedMap
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {R : Type u} {B : Type v} {B' : Type v} [CommRing R] [Ring B] [Ring B'] [Algebra R B]
   [Algebra R B'] (ℬ : ℕ → Submodule R B) (ℬ' : ℕ → Submodule R B') [GradedAlgebra ℬ]
@@ -530,7 +532,7 @@ end GradedMap
 
 section TorComparisonSquare
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {R : Type u} [CommRing R] {K' K L' L : ChainComplex (ModuleCat.{v} R) ℕ}
 
@@ -557,7 +559,7 @@ end TorComparisonSquare
 
 section ClassMapComparison
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 attribute [local instance] Resolution.ring Resolution.algebra Resolution.graded
   Resolution.strict Resolution.dga Resolution.compatible
@@ -990,3 +992,4 @@ end TorAlgebra
 end DividedPowers.TateResolution
 
 end
+end Stacks

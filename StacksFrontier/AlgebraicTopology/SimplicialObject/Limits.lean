@@ -60,15 +60,17 @@ object only up to `CategoryTheory.Limits.pullbackObjIso` — is in the implement
 * [Stacks, Tag 0172](https://stacks.math.columbia.edu/tag/0172)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] {U V W : SimplicialObject C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {U V W : CategoryTheory.SimplicialObject C}
 
 /-- **Stacks 016T.** The fibre product `V ×_U W` of two simplicial objects `V`, `W` of a category
 `C` over a third one `U`, along morphisms `a : V ⟶ U` and `b : W ⟶ U`, when the fibre product
@@ -79,7 +81,7 @@ that `V φ`, `W φ` and `U φ` induce on the pullbacks, so that `d^n_i = (d^n_i,
 @[stacks 016T "the case `D = SimplexCategoryᵒᵖ` of `CategoryTheory.Limits.pointwisePullback`, \
   Tag 0172, which is stated for an arbitrary index category `D`"]
 noncomputable abbrev fibreProduct (a : V ⟶ U) (b : W ⟶ U)
-    [∀ n, Limits.HasPullback (a.app n) (b.app n)] : SimplicialObject C :=
+    [∀ n, CategoryTheory.Limits.HasPullback (a.app n) (b.app n)] : CategoryTheory.SimplicialObject C :=
   Limits.pointwisePullback a b
 
 end CategoryTheory.SimplicialObject
@@ -133,11 +135,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Limits.PullbackCone
+open scoped _root_.CategoryTheory.Limits.PullbackCone
 
 variable {𝒜 : Type u} [Category.{v} 𝒜]
 
@@ -183,6 +186,7 @@ theorem canonicalEquiv_apply {U V W T : 𝒜} (a : V ⟶ U) (b : W ⟶ U)
 end CategoryTheory.Limits.PullbackCone
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -196,8 +200,8 @@ fibre product; the source's statement, about the degreewise fibre product `fibre
 theorem isBijective_canonicalMap
     {U V W T : SimplicialObject C} (a : V ⟶ U) (b : W ⟶ U)
     (c : PullbackCone a b) (hc : IsLimit c) :
-    Function.Bijective (PullbackCone.canonicalMap a b c (T := T)) :=
-  PullbackCone.isBijective_canonicalMap a b c hc
+    Function.Bijective (Limits.PullbackCone.canonicalMap a b c (T := T)) :=
+  Limits.PullbackCone.isBijective_canonicalMap a b c hc
 
 namespace fibreProduct
 
@@ -288,8 +292,8 @@ projections, is a bijection
   map `h ↦ (h ≫ p, h ≫ q)` given by the degreewise projections `fibreProduct.fst`, \
   `fibreProduct.snd`; the limit structure itself is `fibreProduct.isLimit`"]
 theorem isBijective_canonicalMap (T : SimplicialObject C) :
-    Function.Bijective (PullbackCone.canonicalMap a b (cone a b) (T := T)) :=
-  PullbackCone.isBijective_canonicalMap a b _ (isLimit a b)
+    Function.Bijective (Limits.PullbackCone.canonicalMap a b (cone a b) (T := T)) :=
+  Limits.PullbackCone.isBijective_canonicalMap a b _ (isLimit a b)
 
 end fibreProduct
 
@@ -342,6 +346,7 @@ section
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- **Stacks 016X** (for a pushout square in an arbitrary category, elementwise).
 For a pushout square
@@ -361,8 +366,8 @@ in a category `C` and an object `T` of `C`, composition with `f` and with `g` id
   `V ∐_U W` of simplicial objects, and elementwise: an element of the fibre product \
   `Mor(V, T) ×_{Mor(U, T)} Mor(W, T)` is a pair `(p, q)` with `a ≫ p = b ≫ q`, and \
   bijectivity of `φ ↦ (f ≫ φ, g ≫ φ)` is existence and uniqueness of `φ`"]
-public theorem IsPushout.existsUnique_desc {C : Type u} [Category.{v} C] {U V W P : C}
-    {a : U ⟶ V} {b : U ⟶ W} {f : V ⟶ P} {g : W ⟶ P} (h : IsPushout a b f g) {T : C}
+public theorem IsPushout.existsUnique_desc {C : Type u} [CategoryTheory.Category.{v} C] {U V W P : C}
+    {a : U ⟶ V} {b : U ⟶ W} {f : V ⟶ P} {g : W ⟶ P} (h : CategoryTheory.IsPushout a b f g) {T : C}
     (p : V ⟶ T) (q : W ⟶ T) (w : a ≫ p = b ≫ q) :
     ∃! φ : P ⟶ T, f ≫ φ = p ∧ g ≫ φ = q := by
   refine ⟨h.desc p q w, ⟨h.inl_desc p q w, h.inr_desc p q w⟩, fun φ ⟨hφ₁, hφ₂⟩ => ?_⟩
@@ -413,9 +418,10 @@ every cosimplicial object `T` the Hom-set `Mor(T, P)` is the fibre product of `M
 * [Stacks, Tag 0173](https://stacks.math.columbia.edu/tag/0173)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 /-- Let `C` be a category, `U V W` cosimplicial objects of `C`, and `a : V ⟶ U`, `b : W ⟶ U`
 morphisms of cosimplicial objects. If `P`, with projections `p` and `q`, is a fibre product of
@@ -436,3 +442,4 @@ end CategoryTheory.CosimplicialObject
 end
 
 end
+end Stacks

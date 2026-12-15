@@ -154,11 +154,11 @@ theorem singlePlusδ_eq {S : ShortComplex A} (hS : S.ShortExact)
     CechDelta.singlePlusδ hS ≫ ((resolutionDerivedIso I₁).hom)⟦(1 : ℤ)⟧' =
       (resolutionDerivedIso I₃).hom ≫
         resolutionPlusδ (ShortComplex.mk f g zero) hR := by
-  refine Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
+  refine CategoryTheory.Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
   have hnat := DerivedCategory.triangleOfSESδ_naturality
     (hS.map_of_exact (HomologicalComplex.single A (up ℤ) 0)) hR
     (augmentationShortComplexHom I₁ I₂ I₃ f g zero comm_f comm_g)
-  have hsingle : Functor.mapδ DerivedCategory.Plus.ι (CechDelta.singlePlusδ hS) =
+  have hsingle : CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι (CechDelta.singlePlusδ hS) =
       DerivedCategory.triangleOfSESδ
         (hS.map_of_exact (HomologicalComplex.single A (up ℤ) 0)) :=
     CechDelta.ι_map_singlePlusδ hS
@@ -219,12 +219,12 @@ theorem comm₃_resolutionDerivedComparison {S : ShortComplex A} (hS : S.ShortEx
       (F.mapHomologicalComplex (up ℕ))).ShortExact) :
     (resolutionDerivedComparison F I₃).hom ≫
         mapExtendSESδ F (R := ShortComplex.mk f g zero) hFR =
-      Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+      CategoryTheory.Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
           (CechDelta.singlePlusδ hS) ≫
         ((resolutionDerivedComparison F I₁).hom)⟦(1 : ℤ)⟧' := by
   set R : ShortComplex (CochainComplex A ℕ) := ShortComplex.mk f g zero with hRdef
   have hRext : (extendShortComplex R).ShortExact :=
-    ComplexShape.embeddingUpNat.shortExact_map_extendFunctor hR
+    (ComplexShape.Embedding.shortExact_map_extendFunctor ComplexShape.embeddingUpNat hR)
   have hFRext : ((extendShortComplex R).map (F.mapHomologicalComplex (up ℤ))).ShortExact :=
     shortExact_mapExtend F hFR
   -- the degreewise `F`-image of `descShortComplex` is a quasi-isomorphism
@@ -251,7 +251,7 @@ theorem comm₃_resolutionDerivedComparison {S : ShortComplex A} (hS : S.ShortEx
         (DerivedCategory.quotientCompQhIso B).hom.app
           ((F.mapHomologicalComplex (up ℤ)).obj (extendShortComplex R).X₃) ≫
         DerivedCategory.triangleOfSESδ hFRext =
-      Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+      CategoryTheory.Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
           (resolutionPlusδ R hRext) ≫
         (@inv _ _ _ _ (DerivedCategory.Plus.ι.map (F.rightDerivedFunctorPlusUnith.app
               ((HomotopyCategory.Plus.quotient A).obj (resolutionCochainPlus I₁)))) hε₁ι ≫
@@ -279,7 +279,7 @@ theorem comm₃_resolutionDerivedComparison {S : ShortComplex A} (hS : S.ShortEx
     refine Eq.trans (Category.assoc _ _ _) ?_
     exact whisker_eq _ (Category.assoc _ _ _)
   have hsq1 := singlePlusδ_eq hS I₁ I₂ I₃ f g zero comm_f comm_g hRext
-  have hnat := Functor.mapδ_naturality
+  have hnat := CategoryTheory.Functor.mapδ_naturality
     (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
     (CechDelta.singlePlusδ hS) (resolutionPlusδ R hRext)
     (resolutionDerivedIso I₃).hom (resolutionDerivedIso I₁).hom hsq1
@@ -321,7 +321,7 @@ in the full derived category of `ℬ`, is `CategoryTheory.Functor.mapδ` of
 `Stacks.Cohomology.CechDelta.singlePlusδ` along `RF` followed by the inclusion of `D⁺(ℬ)`. -/
 theorem mapδ_rightDerivedFunctorPlus_comp_ι_singlePlusδ
     {S : ShortComplex A} (hS : S.ShortExact) :
-    Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+    CategoryTheory.Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
         (CechDelta.singlePlusδ hS) =
       DerivedCategory.Plus.ι.map ((CechDelta.derivedDeltaFunctorStructure F).δ hS) ≫
         (DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app
@@ -331,7 +331,7 @@ theorem mapδ_rightDerivedFunctorPlus_comp_ι_singlePlusδ
       F.rightDerivedFunctorPlus.map (CechDelta.singlePlusδ hS) ≫
         (F.rightDerivedFunctorPlus.commShiftIso (1 : ℤ)).hom.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj S.X₁) := rfl
-  dsimp only [Functor.mapδ]
+  dsimp only [CategoryTheory.Functor.mapδ]
   rw [hδ, CategoryTheory.Functor.map_comp,
     Functor.commShiftIso_comp_hom_app F.rightDerivedFunctorPlus DerivedCategory.Plus.ι,
     Category.assoc]
@@ -558,7 +558,7 @@ theorem rightDerivedPlusδ_eq_of_comm₃ {S : ShortComplex (Modules.{u} O)}
             ((cechCohomologyZeroFunctor.{u} O 𝒰).rightDerivedFunctorPlus.obj
               ((DerivedCategory.Plus.singleFunctor (Modules.{u} O) 0).obj S.X₁)))
         (n : ℤ) ((n + 1 : ℕ) : ℤ) (by push_cast; ring) :=
-    Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
+    CategoryTheory.Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
   have key : (resolutionDerivedComparison (cechCohomologyZeroFunctor.{u} O 𝒰) J.J₃).inv ≫
       (DerivedCategory.Plus.ι.map
             ((CechDelta.derivedDeltaFunctorStructure (cechCohomologyZeroFunctor.{u} O 𝒰)).δ hS) ≫

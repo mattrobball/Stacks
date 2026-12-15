@@ -89,13 +89,13 @@ theorem isCompletionOfCoherent_of_flat_of_isCoherent
       ((baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).comap U.ι))
     (hflat : ∀ n : ℕ, StalksFlatOverQuotient R (baseToStalk R (U.ι ≫ p))
       (IsLocalRing.maximalIdeal R ^ (n + 1)) (F.obj.obj (op n)))
-    (h0 : ((Scheme.Modules.pushforward U.ι).obj (F.obj.obj (op 0))).IsCoherent)
-    (h1 : (((Scheme.Modules.pushforward U.ι).rightDerived 1).obj (F.obj.obj (op 0))).IsCoherent) :
+    (h0 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (F.obj.obj (op 0)))))
+    (h1 : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward U.ι).rightDerived 1).obj (F.obj.obj (op 0))))) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
     IsCompletionOfCoherent ((baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).comap U.ι) F := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have hU' : ((U : Set X))ᶜ ⊆ (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).support := by
     rw [hU, compl_compl]
     exact hZ

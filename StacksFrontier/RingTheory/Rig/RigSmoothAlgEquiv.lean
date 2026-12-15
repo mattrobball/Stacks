@@ -65,6 +65,7 @@ isomorphic object is not a clause of either source.
 * [Stacks Project, Tag 0GBW](https://stacks.math.columbia.edu/tag/0GBW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Rig
@@ -194,3 +195,4 @@ end Trivial
 end Rig
 
 end
+end Stacks

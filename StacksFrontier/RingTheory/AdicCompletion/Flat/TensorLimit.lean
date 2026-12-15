@@ -15,15 +15,16 @@ flat over `R/Iⁿ`, this file proves that `lim M_n` is flat over `R` and that
 * `flat_limit_and_tensor_limit_of_flat_quotients`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 section FlatLimit
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
-open TensorProduct
+open _root_.TensorProduct
 
 private theorem flat_kernel_lift {S U X Y : Type*} [CommRing S]
     [AddCommGroup U] [Module S U] [Module.Flat S U]
@@ -395,3 +396,4 @@ theorem flat_limit_and_tensor_limit_of_flat_quotients
 end FlatLimit
 
 end
+end Stacks

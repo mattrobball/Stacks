@@ -166,15 +166,17 @@ refinement step and the transfer as hypotheses is
 * [Stacks Project, Tag 0GXS](https://stacks.math.columbia.edu/tag/0GXS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves on the big fppf site of `S` which is étale in the sense of
 **Stacks 03FR** and whose target is a universe-lifted Yoneda presheaf is flat on every étale
@@ -185,14 +187,14 @@ theorem flat_holdsOnEveryEtaleChartULift_of_isEtaleULift_of_uliftYoneda
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} {T : BigFppfOver B S hS}
     (g : F ⟶ (uliftYoneda.{w}).obj T) (hg : IsEtaleULift.{w} B S hS g) :
     HoldsOnEveryEtaleChartULift.{w} B S hS
-      (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) g := by
+      (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) g := by
   intro U V a b h ha hb hsq
   obtain ⟨β, rfl⟩ : ∃ β : V ⟶ T, (uliftYoneda.{w}).map β = b :=
     ⟨(uliftYoneda.{w}).preimage b, by simp⟩
   have hβ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map β) :=
     (relative_etale_uliftYoneda_map_iff B S hS β).mp hb
   have key : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
         ((uliftYoneda.{w}).map (h ≫ β)) := by
     rw [Functor.map_comp, hsq]
@@ -207,10 +209,11 @@ theorem flat_holdsOnEveryEtaleChartULift_of_isEtaleULift_of_uliftYoneda
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Representable affine and representable flat morphisms -/
 
@@ -220,9 +223,9 @@ of it is affine. This is the conclusion of Stacks 0AKN and the hypothesis of the
 Stacks 0AKP which this library carries. -/
 abbrev IsRepresentableAffine {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   MorphismProperty.relative
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
     (MorphismProperty.inverseImage
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f
 
 /-- A morphism of fppf sheaves on the big fppf site of `S` is *representable flat* when it is
@@ -233,7 +236,7 @@ abbrev IsRepresentableFlat {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∃ hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom,
     Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) g.hom) f.hom hf
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) g.hom) f.hom hf
 
 /-- A morphism of fppf sheaves on the big fppf site of `S` which is representable by algebraic
 spaces and étale is representable flat: the morphism of algebraic spaces cut out by a
@@ -244,7 +247,7 @@ theorem isRepresentableFlat_of_isRepresentableEtale {X Y : FppfSheaf B S hS} (f 
   obtain ⟨hrep, hetale⟩ := hf
   refine ⟨hrep, fun U ξ => ?_⟩
   change Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-    (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) (pullback.fst ξ f.hom)
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (pullback.fst ξ f.hom)
   exact Space.flat_holdsOnEveryEtaleChartULift_of_isEtaleULift_of_uliftYoneda B S hS
     (pullback.fst ξ f.hom) (hetale U ξ)
 
@@ -648,7 +651,7 @@ def HasAffineEtaleRefinementWithProperty (P : FppfSheaf B S hS → Prop) : Prop 
   ∀ {X : FppfSheaf B S hS} (I : Type (u + 1)) (Xi : I → FppfSheaf B S hS)
       (fi : ∀ i, Xi i ⟶ X), (∀ i, IsAffineFormalAlgebraicSpace B S hS (Xi i)) →
       (∀ i, IsRepresentableEtale B S hS (fi i)) →
-      Sheaf.IsLocallySurjective (Sigma.desc fi) → (∀ i, P (Xi i)) →
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fi) → (∀ i, P (Xi i)) →
     ∀ (Y : FppfSheaf B S hS) (g : Y ⟶ X), IsAffineFormalAlgebraicSpace B S hS Y →
       IsRepresentableEtale B S hS g →
       ∃ (W : FppfSheaf B S hS) (w : W ⟶ Y), IsAffineFormalAlgebraicSpace B S hS W ∧ P W ∧
@@ -728,9 +731,9 @@ theorem exists_surjective_flat_over_chart_of_hasAffineEtaleAtlasWithProperty
   let : Finite σ := hσ
   obtain ⟨hsubaff, hsubet, hsubcov⟩ := hsub
   -- the disjoint union of the finite subfamily
-  have hWet : IsRepresentableEtale B S hS (Sigma.desc fun s ↦ w (k s)) :=
+  have hWet : IsRepresentableEtale B S hS (Limits.Sigma.desc fun s ↦ w (k s)) :=
     coproductsRepresentableEtale B S hS σ (fun s ↦ U (k s)) Y (fun s ↦ w (k s)) hσ hsubet
-  exact ⟨∐ fun s ↦ U (k s), Sigma.desc fun s ↦ w (k s),
+  exact ⟨∐ fun s ↦ U (k s), Limits.Sigma.desc fun s ↦ w (k s),
     isAffineFormalAlgebraicSpace_sigma B S hS _ hsubaff,
     hsigma _ hsubaff fun s ↦ hUP (k s),
     hWet.1, isSurjective_of_isLocallySurjective B S hS hsubcov,
@@ -823,3 +826,4 @@ theorem hasAffineEtaleChartProperty_iff_hasAffineEtaleAtlasWithProperty
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

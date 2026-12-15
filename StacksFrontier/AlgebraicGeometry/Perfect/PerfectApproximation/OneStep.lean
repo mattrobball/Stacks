@@ -74,7 +74,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 /-- The middle vertex of a distinguished triangle whose outer vertices have vanishing
 cohomology in degree `n` has vanishing cohomology in degree `n`. -/
-theorem isZero_homology_obj₂_of_distinguished (T : Triangle (DerivedCategory C))
+theorem _root_.Stacks.DerivedCategory.isZero_homology_obj₂_of_distinguished (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang (DerivedCategory C)) (n : ℤ)
     (h₁ : IsZero ((homologyFunctor C n).obj T.obj₁))
     (h₃ : IsZero ((homologyFunctor C n).obj T.obj₃)) :
@@ -87,7 +87,7 @@ theorem isZero_homology_obj₂_of_distinguished (T : Triangle (DerivedCategory C
 /-- Finitely many morphisms to `F` from objects of a class `R` containing the zero objects and
 stable in the middle of a distinguished triangle all factor through a single morphism to `F`
 from an object of `R`, namely the biproduct of their sources. -/
-theorem exists_comp_eq_of_fin {F : DerivedCategory C} (R : DerivedCategory C → Prop)
+theorem _root_.Stacks.DerivedCategory.exists_comp_eq_of_fin {F : DerivedCategory C} (R : DerivedCategory C → Prop)
     (hR₀ : ∀ Z : DerivedCategory C, IsZero Z → R Z)
     (hR₂ : ∀ T : Triangle (DerivedCategory C), T ∈ distTriang (DerivedCategory C) →
       R T.obj₁ → R T.obj₃ → R T.obj₂)
@@ -107,7 +107,7 @@ theorem exists_comp_eq_of_fin {F : DerivedCategory C} (R : DerivedCategory C →
     refine ⟨P 0 ⊞ Z', ?_, ?_, biprod.desc (α 0) γ', ?_⟩
     · exact hR₂ _ (binaryBiproductTriangle_distinguished (P 0) Z') (hP 0) hZ'
     · intro i hi
-      exact isZero_homology_obj₂_of_distinguished _
+      exact Stacks.DerivedCategory.isZero_homology_obj₂_of_distinguished _
         (binaryBiproductTriangle_distinguished (P 0) Z') i (hvan 0 i hi) (hZ'van i hi)
     · refine Fin.cases ⟨biprod.inl, by simp⟩ (fun k => ?_)
       obtain ⟨u, hu⟩ := hγ' k
@@ -115,7 +115,7 @@ theorem exists_comp_eq_of_fin {F : DerivedCategory C} (R : DerivedCategory C →
 
 /-- A jointly epimorphic finite family of morphisms to `F` is dominated, in degree `t`, by a
 single morphism to `F` from an object of `R`. -/
-theorem exists_epi_homology_of_fin {F : DerivedCategory C} (R : DerivedCategory C → Prop)
+theorem _root_.Stacks.DerivedCategory.exists_epi_homology_of_fin {F : DerivedCategory C} (R : DerivedCategory C → Prop)
     (hR₀ : ∀ Z : DerivedCategory C, IsZero Z → R Z)
     (hR₂ : ∀ T : Triangle (DerivedCategory C), T ∈ distTriang (DerivedCategory C) →
       R T.obj₁ → R T.obj₃ → R T.obj₂)
@@ -128,7 +128,7 @@ theorem exists_epi_homology_of_fin {F : DerivedCategory C} (R : DerivedCategory 
     ∃ Z : DerivedCategory C, R Z ∧
       (∀ i : ℤ, t < i → IsZero ((homologyFunctor C i).obj Z)) ∧
         ∃ γ : Z ⟶ F, Epi ((homologyFunctor C t).map γ) := by
-  obtain ⟨Z, hZ, hZvan, γ, hγ⟩ := exists_comp_eq_of_fin R hR₀ hR₂ t n P hP hvan α
+  obtain ⟨Z, hZ, hZvan, γ, hγ⟩ := Stacks.DerivedCategory.exists_comp_eq_of_fin R hR₀ hR₂ t n P hP hvan α
   refine ⟨Z, hZ, hZvan, γ, ⟨fun {Y} g₁ g₂ hg => hjoint Y g₁ g₂ fun j => ?_⟩⟩
   obtain ⟨u, hu⟩ := hγ j
   rw [← hu, Functor.map_comp, Category.assoc, Category.assoc, hg]
@@ -144,11 +144,11 @@ attribute [local instance] HasDerivedCategory.standard
 variable (X : Scheme.{u})
 
 /-- A zero object of the derived category of `𝒪_X`-modules is admissible for every subset. -/
-theorem isAdmissible_of_isZero (T : Set X) {P : DerivedCategory.{u + 1} X.Modules}
-    (hP : IsZero P) : IsAdmissible X T P := by
-  refine ⟨RingedSpace.isPerfect_of_isZero.{u, u + 1} (X := X.toRingedSpace) hP,
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.isAdmissible_of_isZero (T : Set X) {P : DerivedCategory.{u + 1} X.Modules}
+    (hP : IsZero P) : Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T P := by
+  refine ⟨Stacks.AlgebraicGeometry.RingedSpace.isPerfect_of_isZero.{u, u + 1} (X := X.toRingedSpace) hP,
     fun i x _ => ?_⟩
-  refine (SheafOfModules.isZero_stalkFunctor_obj_iff X.ringCatSheaf x _).1 ?_
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff X.ringCatSheaf x _).1 ?_
   have hzero : IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj P) :=
     Functor.map_isZero _ hP
   exact Functor.map_isZero _ hzero
@@ -161,9 +161,9 @@ epimorphism on `H^t`.
 
 This is the conclusion required by the hypothesis `hstep` of
 `AlgebraicGeometry.PerfectApproximation.approximationHolds_of_oneStep`. -/
-theorem exists_isAdmissible_epi_homology_of_fin (T : Set X) (t : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.exists_isAdmissible_epi_homology_of_fin (T : Set X) (t : ℤ)
     (F : DerivedCategory.{u + 1} X.Modules) (n : ℕ)
-    (P : Fin n → DerivedCategory.{u + 1} X.Modules) (hP : ∀ j, IsAdmissible X T (P j))
+    (P : Fin n → DerivedCategory.{u + 1} X.Modules) (hP : ∀ j, Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T (P j))
     (hvan : ∀ (j : Fin n) (i : ℤ), t < i →
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj (P j)))
     (α : ∀ j, P j ⟶ F)
@@ -171,19 +171,19 @@ theorem exists_isAdmissible_epi_homology_of_fin (T : Set X) (t : ℤ)
       (g₁ g₂ : (DerivedCategory.homologyFunctor X.Modules t).obj F ⟶ Y),
       (∀ j, (DerivedCategory.homologyFunctor X.Modules t).map (α j) ≫ g₁ =
         (DerivedCategory.homologyFunctor X.Modules t).map (α j) ≫ g₂) → g₁ = g₂) :
-    ∃ P' : DerivedCategory.{u + 1} X.Modules, IsAdmissible X T P' ∧
+    ∃ P' : DerivedCategory.{u + 1} X.Modules, Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T P' ∧
       (∀ i : ℤ, t < i → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj P')) ∧
         ∃ α' : P' ⟶ F, Epi ((DerivedCategory.homologyFunctor X.Modules t).map α') :=
-  DerivedCategory.exists_epi_homology_of_fin (IsAdmissible X T)
-    (fun _ hZ => isAdmissible_of_isZero X T hZ)
-    (fun S hS h₁ h₃ => isAdmissible_obj₂_of_distinguished X T S hS h₁ h₃)
+  Stacks.DerivedCategory.exists_epi_homology_of_fin (Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T)
+    (fun _ hZ => Stacks.AlgebraicGeometry.PerfectApproximation.isAdmissible_of_isZero X T hZ)
+    (fun S hS h₁ h₃ => Stacks.AlgebraicGeometry.PerfectApproximation.isAdmissible_obj₂_of_distinguished X T S hS h₁ h₃)
     t n P hP hvan α hjoint
 
 end AlgebraicGeometry.PerfectApproximation
 
 namespace Stacks.AffineTilde
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -299,7 +299,7 @@ theorem isZero_homology_Q_obj_tildeComplex_extend_seqComplex (f : Fin r → R) (
 /-- **The sheafified Koszul complex is supported on the zero locus of its sequence.** Away from
 that locus one of the `f i` is invertible, and it annihilates every Koszul homology module. -/
 theorem cohomologySupportedOn_Q_obj_tildeComplex_extend_seqComplex (f : Fin r → R) :
-    CohomologySupportedOn (Spec R).ringCatSheaf (PrimeSpectrum.zeroLocus (Set.range f))
+    AlgebraicGeometry.CohomologySupportedOn (Spec R).ringCatSheaf (PrimeSpectrum.zeroLocus (Set.range f))
       (DerivedCategory.Q.obj
         (tildeComplex ((Koszul.seqComplex f).extend ComplexShape.embeddingDownNat))) := by
   classical
@@ -330,13 +330,13 @@ theorem isPerfect_Q_obj_tildeComplex_extend_seqComplex (f : Fin r → R) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace)
       (DerivedCategory.Q.obj
         (tildeComplex ((Koszul.seqComplex f).extend ComplexShape.embeddingDownNat))) :=
-  RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect.{u, u + 1} (X := (Spec R).toRingedSpace)
+  AlgebraicGeometry.RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect.{u, u + 1} (X := (Spec R).toRingedSpace)
     (isStrictlyPerfect_tildeComplex_extend_seqComplex f)
 
 /-- **The sheafified Koszul complex is an admissible approximating object for the zero locus of
 its sequence**: it is perfect and its cohomology is supported on `V(f₁, …, f_r)`. -/
 theorem isAdmissible_Q_obj_tildeComplex_extend_seqComplex (f : Fin r → R) :
-    PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
+    AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
       (DerivedCategory.Q.obj
         (tildeComplex ((Koszul.seqComplex f).extend ComplexShape.embeddingDownNat))) :=
   ⟨isPerfect_Q_obj_tildeComplex_extend_seqComplex f,

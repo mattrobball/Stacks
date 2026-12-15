@@ -102,17 +102,17 @@ theorem eq_zero_of_mul_pull_bundleProj_eq_zero (hA3 : 𝔇.ProjectiveBundleAxiom
     (X : (SmoothProjectiveScheme k).FullSubcategory) (E : ((toScheme k).obj X).Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1)]
     (hr : 1 ≤ r) (w z : 𝔇.H X)
-    (h : (-𝔇.bundleClassU X E r + 𝔇.pull (bundleProj X E r) w) *
-      𝔇.pull (bundleProj X E r) z = 0) : z = 0 := by
+    (h : (-𝔇.bundleClassU X E r + 𝔇.pull (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r) w) *
+      𝔇.pull (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r) z = 0) : z = 0 := by
   classical
   set i₀ : Fin (r + 1) := ⟨0, by omega⟩
   set i₁ : Fin (r + 1) := ⟨1, by omega⟩
   have h01 : i₀ ≠ i₁ := by simp [i₀, i₁, Fin.ext_iff]
   set a : Fin (r + 1) → 𝔇.H X := fun i ↦ if i = i₀ then w * z else if i = i₁ then -z else 0
   have hsum : (∑ i : Fin (r + 1), 𝔇.bundleClassU X E r ^ (i : ℕ) *
-      𝔇.pull (bundleProj X E r) (a i)) =
+      𝔇.pull (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r) (a i)) =
       ∑ i : Fin (r + 1), 𝔇.bundleClassU X E r ^ (i : ℕ) *
-        𝔇.pull (bundleProj X E r) ((0 : Fin (r + 1) → 𝔇.H X) i) := by
+        𝔇.pull (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r) ((0 : Fin (r + 1) → 𝔇.H X) i) := by
     rw [Fintype.sum_eq_add i₀ i₁ h01 fun x hx ↦ by simp [a, hx.1, hx.2]]
     simp only [a, ite_eq_left rfl, ite_eq_right h01.symm, ite_true,
       Pi.zero_apply, map_zero, mul_zero,

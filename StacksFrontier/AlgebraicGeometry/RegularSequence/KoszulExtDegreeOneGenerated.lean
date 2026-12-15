@@ -141,7 +141,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ)
 
 /-- The quotient, as a cochain complex concentrated in degree zero. -/
@@ -163,16 +163,16 @@ instance quasiIso_augSingle [QuasiIso K.augmentation] : QuasiIso (augSingle Rc K
 endomorphism complex of the Koszul cochain complex to the Hom complex into the quotient. -/
 noncomputable def homAug :
     endComplex Rc (cochain Rc K) ⟶
-      (RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
         (quotientSingle Rc (φ := φ))).obj :=
-  RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)
+  AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)
 
 /-- **The Koszul cochain complex vanishes below `-r`**, because the Koszul chain complex
 vanishes above the rank. -/
 theorem isZero_cochain_X_of_lt_neg (i : ℤ) (hi : i < -(r : ℤ)) :
     IsZero ((cochain Rc K).X i) :=
   (Stacks.ChainComplex.isZero_asCochain_X_iff K.chain i).2
-    (IsZero.of_iso (RingedSite.isZero_exteriorPiece_of_card_lt (ringedSite Rc) A
+    (IsZero.of_iso (AlgebraicGeometry.RingedSite.isZero_exteriorPiece_of_card_lt (ringedSite Rc) A
         (ULift.{u} (Fin r)) (Iso.refl _) (-i) (by simpa using (by omega : (r : ℤ) < -i)))
       (eqToIso (K.chain_X (-i))))
 
@@ -185,7 +185,7 @@ augmentation.
 This is what makes a comparison of degree-one cocycles possible: the induced map on the first
 cohomology sheaves is an isomorphism, hence injective on local sections. -/
 instance quasiIso_homAug [QuasiIso K.augmentation] : QuasiIso (homAug Rc K) :=
-  @RingedSite.homMap_quasiIso_of_boundedAbove_isFiniteFreeSummand (ringedSite Rc)
+  @AlgebraicGeometry.RingedSite.homMap_quasiIso_of_boundedAbove_isFiniteFreeSummand (ringedSite Rc)
     (cochain Rc K) (cochain Rc K) (quotientSingle Rc (φ := φ)) (-(r : ℤ))
     (isZero_cochain_X_of_lt_neg Rc K)
     (fun i hi => isZero_single_obj_X _ 0 _ i (by omega))
@@ -201,17 +201,17 @@ theorem homAug_f_one_ext (W : Opens ↥X)
     (f g : ((endComplex Rc (cochain Rc K)).X 1).val.obj (op W))
     (h : ∀ (W' : Opens ↥X) (i : W' ⟶ W) (x : ((cochain Rc K).X (-1)).val.obj (op W')),
       ((augSingle Rc K).f 0).val.app (op W')
-          (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
+          (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
             (by omega) f x) =
         ((augSingle Rc K).f 0).val.app (op W')
-          (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
+          (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
             (by omega) g x)) :
     ((homAug Rc K).f 1).val.app (op W) f = ((homAug Rc K).f 1).val.app (op W) g := by
-  refine RingedSite.homSection_ext (ringedSite Rc)
-    (RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (quotientSingle Rc (φ := φ)))
+  refine AlgebraicGeometry.RingedSite.homSection_ext (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (quotientSingle Rc (φ := φ)))
     W 1 ?_
   intro p q hpq W' i x
-  rw [homAug, RingedSite.applyHomSectionOver_homMap, RingedSite.applyHomSectionOver_homMap]
+  rw [homAug, AlgebraicGeometry.RingedSite.applyHomSectionOver_homMap, AlgebraicGeometry.RingedSite.applyHomSectionOver_homMap]
   rcases eq_or_ne q 0 with rfl | hq
   · obtain rfl : p = -1 := by omega
     exact h W' i x
@@ -277,7 +277,7 @@ cohomology class of `δⱼ`. -/
 theorem extGenerator_val_app_freeSection (U : (Opens ↥X)ᵒᵖ) (k : ULift.{u} (Fin r)) :
     (extGenerator Rc K).val.app U
         ((SheafOfModules.freeSection
-          (R := toRingCat (Opens.grothendieckTopology ↥X) Rc) k).val U) =
+          (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc) k).val U) =
       contractionClassOn Rc K k U :=
   congrArg (fun t : ((endComplex Rc (cochain Rc K)).homology 1).sections => t.val U)
     (congrFun (((endComplex Rc (cochain Rc K)).homology 1).freeHomEquiv.apply_symm_apply
@@ -286,7 +286,7 @@ theorem extGenerator_val_app_freeSection (U : (Opens ↥X)ᵒᵖ) (k : ULift.{u}
 /-- The `l`-th coordinate of a local section of the free sheaf of modules. -/
 noncomputable def koszulCoord (V : (Opens ↥X)ᵒᵖ) (e : (koszulFreeSheaf Rc r).val.obj V)
     (l : ULift.{u} (Fin r)) : (structureSheaf Rc).obj.obj V :=
-  Stacks.SheafOfModules.freeCoord (S := toRingCat (Opens.grothendieckTopology ↥X) Rc) V e l
+  Stacks.SheafOfModules.freeCoord (S := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc) V e l
 
 /-- The `j`-th coordinate functional of the free sheaf of modules reads off the `j`-th
 coordinate. -/
@@ -297,7 +297,7 @@ theorem coordExteriorFunctional_dual_eq_koszulCoord (j : ULift.{u} (Fin r))
       koszulCoord Rc V m j := by
   refine Eq.trans (Stacks.SheafOfModules.coordExteriorFunctional_dual_apply j V m) ?_
   refine Eq.trans ?_ (congrFun (Stacks.SheafOfModules.freeCoordLinearEquiv_apply
-    (toRingCat (Opens.grothendieckTopology ↥X) Rc).property V m) j)
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc).property V m) j)
   simp [Stacks.SheafOfModules.freeCoordBasis, Module.Basis.map_repr]
 
 /-- **The degree-one generator on a local section of `(O♯)ʳ`:** it is the combination of the
@@ -324,7 +324,7 @@ noncomputable def cochainOneBasis (l : ULift.{u} (Fin r)) (V : (Opens ↥X)ᵒ�
     ((cochain Rc K).X (-1)).val.obj V :=
   K.chainXOneIso.inv.val.app V
     (PresheafOfModules.sections.eval (SheafOfModules.freeSection
-      (R := toRingCat (Opens.grothendieckTopology ↥X) Rc) l) V)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc) l) V)
 
 /-- The `l`-th coordinate of a local section of the degree `-1` term. -/
 noncomputable def cochainOneCoord (V : (Opens ↥X)ᵒᵖ)
@@ -358,10 +358,10 @@ theorem eq_sum_smul_cochainOneBasis (V : (Opens ↥X)ᵒᵖ)
   refine Finset.sum_congr rfl fun l _ => ?_
   exact (map_smul (ConcreteCategory.hom (K.chainXOneIso.inv.val.app V))
     (Stacks.SheafOfModules.freeCoord
-      (S := toRingCat (Opens.grothendieckTopology ↥X) Rc) V
+      (S := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc) V
       (K.chainXOneIso.hom.val.app V (ofCochainOne Rc K V x)) l)
     (PresheafOfModules.sections.eval (SheafOfModules.freeSection
-      (R := toRingCat (Opens.grothendieckTopology ↥X) Rc) l) V)).symm
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc) l) V)).symm
 
 /-- **The composite of `δⱼ` with the augmentation reads off the `j`-th coordinate**, through the
 quotient map. This is where the Koszul-specific input enters: `δⱼ` is the `j`-th coordinate
@@ -374,7 +374,7 @@ theorem augSingle_f_zero_coordKoszulD (l : ULift.{u} (Fin r)) (V : (Opens ↥X)�
       (quotientPi Rc K).val.app V (cochainOneCoord Rc K V x l) := by
   refine Eq.trans (SheafOfModules.hom_congr_app_apply
     (chainXZeroIsoUnit_comp_quotientPi Rc K).symm V _) ?_
-  refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ V _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
   refine congrArg (fun z => (quotientPi Rc K).val.app V z) ?_
   refine Eq.trans (congrArg (fun z => K.chainXZeroIsoUnit.hom.val.app V
       ((K.coordKoszulD l (show (0 : ℤ) + 1 = 1 by norm_num)).val.app V z))
@@ -406,7 +406,7 @@ theorem homologyπ_eq_of_homAug [QuasiIso K.augmentation] (W : Opens ↥X)
   have hcy : (HomologicalComplex.cyclesMap (homAug Rc K) 1).val.app (op W) y
       = (HomologicalComplex.cyclesMap (homAug Rc K) 1).val.app (op W) z := by
     refine injective_app_of_mono
-      ((RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
+      ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
         (quotientSingle Rc (φ := φ))).obj.iCycles 1) (op W) ?_
     rw [app_comp_eq_app_comp _ _ _ _ (HomologicalComplex.cyclesMap_i (homAug Rc K) 1),
       app_comp_eq_app_comp _ _ _ _ (HomologicalComplex.cyclesMap_i (homAug Rc K) 1)]
@@ -419,7 +419,7 @@ theorem homologyπ_eq_of_homAug [QuasiIso K.augmentation] (W : Opens ↥X)
 the contraction from exterior degree one to exterior degree zero. -/
 theorem applyHomSectionOver_contractionSection_degreeOne (l : ULift.{u} (Fin r))
     (U V : Opens ↥X) (i : V ⟶ U) (x : ((cochain Rc K).X (-1)).val.obj (op V)) :
-    RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V i 1 (-1) 0 (by omega)
+    AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V i 1 (-1) 0 (by omega)
         (contractionSection Rc K l U) x =
       (K.coordKoszulD l (show (0 : ℤ) + 1 = 1 by norm_num)).val.app (op V)
         (ofCochainOne Rc K (op V) x) :=
@@ -460,13 +460,13 @@ theorem eval_contractionCombination (W : Opens ↥X)
     (a : ULift.{u} (Fin r) → (structureSheaf Rc).obj.obj (op W))
     (W' : Opens ↥X) (i : W' ⟶ W) (x : ((cochain Rc K).X (-1)).val.obj (op W')) :
     ((augSingle Rc K).f 0).val.app (op W')
-        (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
+        (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
           (∑ l, a l • contractionSection Rc K l W) x) =
       ∑ l, (structureSheaf Rc).obj.map i.op (a l) •
         (quotientPi Rc K).val.app (op W') (cochainOneCoord Rc K (op W') x l) := by
-  rw [RingedSite.applyHomSectionOver_sum_left, map_sum]
+  rw [AlgebraicGeometry.RingedSite.applyHomSectionOver_sum_left, map_sum]
   refine Finset.sum_congr rfl fun l _ => ?_
-  rw [RingedSite.applyHomSectionOver_smul_left, map_smul,
+  rw [AlgebraicGeometry.RingedSite.applyHomSectionOver_smul_left, map_smul,
     applyHomSectionOver_contractionSection_degreeOne, augSingle_f_zero_coordKoszulD]
   rfl
 
@@ -477,25 +477,25 @@ theorem eval_section_eq_sum (W : Opens ↥X)
     (s : ((endComplex Rc (cochain Rc K)).X 1).val.obj (op W))
     (W' : Opens ↥X) (i : W' ⟶ W) (x : ((cochain Rc K).X (-1)).val.obj (op W')) :
     ((augSingle Rc K).f 0).val.app (op W')
-        (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
+        (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
           s x) =
       ∑ l, cochainOneCoord Rc K (op W') x l •
         ((augSingle Rc K).f 0).val.app (op W')
-          (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
+          (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
             (by omega) s (cochainOneBasis Rc K l (op W'))) := by
   refine Eq.trans (congrArg (fun z => ((augSingle Rc K).f 0).val.app (op W')
-    (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
+    (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
       s z)) (eq_sum_smul_cochainOneBasis Rc K (op W') x).symm) ?_
-  rw [RingedSite.applyHomSectionOver_sum_right, map_sum]
+  rw [AlgebraicGeometry.RingedSite.applyHomSectionOver_sum_right, map_sum]
   refine Finset.sum_congr rfl fun l _ => ?_
-  rw [RingedSite.applyHomSectionOver_smul_right, map_smul]
+  rw [AlgebraicGeometry.RingedSite.applyHomSectionOver_smul_right, map_smul]
 
 /-- The `l`-th value of the augmented cocycle on the basis sections. -/
 noncomputable def cocycleAugValue (V : Opens ↥X)
     (c : ((endComplex Rc (cochain Rc K)).cycles 1).val.obj (op V))
     (l : ULift.{u} (Fin r)) : ((quotientSingle Rc (φ := φ)).X 0).val.obj (op V) :=
   ((augSingle Rc K).f 0).val.app (op V)
-    (RingedSite.applyHomSection (ringedSite Rc) (endHom Rc K) V 1 (-1) 0 (by omega)
+    (AlgebraicGeometry.RingedSite.applyHomSection (ringedSite Rc) (endHom Rc K) V 1 (-1) 0 (by omega)
       (((endComplex Rc (cochain Rc K)).iCycles 1).val.app (op V) c)
       (cochainOneBasis Rc K l (op V)))
 
@@ -506,29 +506,29 @@ theorem eval_restrict_cochainOneBasis (V : Opens ↥X)
     (c : ((endComplex Rc (cochain Rc K)).cycles 1).val.obj (op V))
     (W : Opens ↥X) (g : W ⟶ V) (W' : Opens ↥X) (i : W' ⟶ W) (l : ULift.{u} (Fin r)) :
     ((augSingle Rc K).f 0).val.app (op W')
-        (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
+        (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0 (by omega)
           (((endComplex Rc (cochain Rc K)).X 1).val.map g.op
             (((endComplex Rc (cochain Rc K)).iCycles 1).val.app (op V) c))
           (cochainOneBasis Rc K l (op W'))) =
       ((quotientSingle Rc (φ := φ)).X 0).val.map i.op
         (((quotientSingle Rc (φ := φ)).X 0).val.map g.op (cocycleAugValue Rc K V c l)) := by
   refine Eq.trans (congrArg (fun z => ((augSingle Rc K).f 0).val.app (op W') z)
-    (RingedSite.applyHomSectionOver_restrict_comp (ringedSite Rc) (endHom Rc K) V W W' g i
+    (AlgebraicGeometry.RingedSite.applyHomSectionOver_restrict_comp (ringedSite Rc) (endHom Rc K) V W W' g i
       1 (-1) 0 (by omega)
       (((endComplex Rc (cochain Rc K)).iCycles 1).val.app (op V) c)
       (cochainOneBasis Rc K l (op W'))).symm) ?_
   refine Eq.trans (congrArg (fun z => ((augSingle Rc K).f 0).val.app (op W')
-    (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) V W' (i ≫ g) 1 (-1) 0
+    (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) V W' (i ≫ g) 1 (-1) 0
       (by omega) (((endComplex Rc (cochain Rc K)).iCycles 1).val.app (op V) c) z))
     (cochainOneBasis_map Rc K (i ≫ g).op l).symm) ?_
   refine Eq.trans (congrArg (fun z => ((augSingle Rc K).f 0).val.app (op W') z)
-    (RingedSite.applyHomSectionOver_map (ringedSite Rc) (endHom Rc K) V W' (i ≫ g) 1 (-1) 0
+    (AlgebraicGeometry.RingedSite.applyHomSectionOver_map (ringedSite Rc) (endHom Rc K) V W' (i ≫ g) 1 (-1) 0
       (by omega) (((endComplex Rc (cochain Rc K)).iCycles 1).val.app (op V) c)
       (cochainOneBasis Rc K l (op V)))) ?_
   exact (PresheafOfModules.naturality_apply ((augSingle Rc K).f 0).val (i ≫ g).op _).trans
     (((quotientSingle Rc (φ := φ)).X 0).val.map_comp_apply g.op i.op _)
 
-attribute [local instance] RingedSite.ringSheafSectionsCommRing
+attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
 
 /-- **The class of a degree-one cocycle is, on a covering of its domain, an `O♯`-linear
 combination of the classes of the coordinate contractions.**
@@ -572,12 +572,12 @@ theorem imageSieve_extGenerator_homologyπ_mem [QuasiIso K.augmentation] (V : Op
   refine homAug_f_one_ext Rc K W _ _ ?_
   intro W' i x
   refine Eq.trans (congrArg (fun z => ((augSingle Rc K).f 0).val.app (op W')
-      (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
+      (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
         (by omega) z x))
     (iCycles_contractionCombinationCycle Rc K W a)) ?_
   refine Eq.trans (eval_contractionCombination Rc K W a W' i x) ?_
   refine Eq.trans ?_ (congrArg (fun z => ((augSingle Rc K).f 0).val.app (op W')
-      (RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
+      (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) W W' i 1 (-1) 0
         (by omega) z x))
     (PresheafOfModules.naturality_apply
       ((endComplex Rc (cochain Rc K)).iCycles 1).val g.op c).symm)

@@ -118,16 +118,18 @@ form a type in `Type (u + 1)`; there is no second module universe to be polymorp
 * [Stacks Project, Tag 0D25](https://stacks.math.columbia.edu/tag/0D25)
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The comparisons of inverse images along morphisms of base changes -/
@@ -181,7 +183,7 @@ theorem baseChangeIdComparison_comp_fac (hc : ModulePushforwardCoherence B S hS)
     hc.modulePullbackCompIso_id_left (baseChangeMap f g)]
   simp only [baseChangeIdComparison]
   rw [Functor.isoWhiskerLeft_trans]
-  simp only [← Iso.trans_assoc, Functor.trans_isoWhiskerLeft_trans, eqToIso_trans, eqToIso_refl,
+  simp only [← Iso.trans_assoc, CategoryTheory.Functor.trans_isoWhiskerLeft_trans, eqToIso_trans, eqToIso_refl,
     Iso.refl_trans, Iso.trans_refl, Functor.isoWhiskerLeft_refl, baseChangeMapComparison]
   simp only [Iso.trans_assoc, Iso.symm_self_id, Iso.trans_refl]
 
@@ -297,7 +299,7 @@ first, read through the comparison of Stacks 03LU for the composite. -/
 @[stacks 0372 "the composition"]
 def comp (m : PicardHom A C) (n : PicardHom C D) : PicardHom A D where
   base := m.base ≫ n.base
-  fibre := Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre
+  fibre := CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre
   isIso_fibre := by
     have h : IsIso ((baseChangeCompComparison s.f m.base n.base).hom.app D.lineBundle ≫
       (modulePullback B S hS (baseChangeMap s.f m.base)).map n.fibre ≫ m.fibre) := inferInstance
@@ -343,3 +345,4 @@ structure PicardCategoryData (hc : ModulePushforwardCoherence B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,9 +55,10 @@ and the application then fails to typecheck rather than being inferred.
 * [Stacks Project, Tag 05VD](https://stacks.math.columbia.edu/tag/05VD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -74,28 +75,28 @@ module of the inverse image of the morphism
 `CategoryTheory.SimplicialSiteSituation.isFlat_of_forall_isFlat_componentPullbackModule`. -/
 theorem isFlatMap_of_forall_isFlatMap_componentInverseImage
     (R : Sheaf S.totalTopology CommRingCat.{u}) (φ : R ⟶ O)
-    (h : ∀ n : SimplexCategory, SheafOfModules.IsFlatMap.{u, u, u}
+    (h : ∀ n : SimplexCategory, AlgebraicGeometry.SheafOfModules.IsFlatMap.{u, u, u}
       ((inverseImageCommRingFunctor (componentMorphism S n)).map φ)) :
-    SheafOfModules.IsFlatMap.{u, u, u} φ := by
+    AlgebraicGeometry.SheafOfModules.IsFlatMap.{u, u, u} φ := by
   refine isFlat_of_forall_isFlat_componentPullbackModule S R
     ((_root_.SheafOfModules.restrictScalars
         ((sheafCompose S.totalTopology (forget₂ CommRingCat.{u} RingCat.{u})).map φ)).obj
       (_root_.SheafOfModules.unit (totalRingSheafOf S O))) fun n => ?_
-  have hn : SheafOfModules.IsFlat.{u, u, u, u}
+  have hn : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := pullbackCommRingSheaf.{u, u, u, u, u, u} (S.componentTopology n)
         ((componentMorphism S n).inverseImage) R)
       (Stacks.Sheaves.ToposPullback.AnyUniverse.pullbackRestrictUnitTarget
         ((componentMorphism S n).inverseImage) φ) := h n
-  exact SheafOfModules.isFlat_of_iso.{u, u, u}
+  exact AlgebraicGeometry.SheafOfModules.isFlat_of_iso.{u, u, u}
     (Stacks.Sheaves.ToposPullback.AnyUniverse.pullbackRestrictUnitIso
       ((componentMorphism S n).inverseImage) φ).symm hn
 
 section Augmentation
 
-variable {D : RingedSite.{u, u, u}}
+variable {D : AlgebraicGeometry.RingedSite.{u, u, u}}
   [D.J.HasSheafCompose (forget RingCat.{u})]
   [D.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
-  (a : RingedToposHom (totalRingedTopos S O) D)
+  (a : AlgebraicGeometry.RingedToposHom (totalRingedTopos S O) D)
 
 /-- **Stacks 0DH3, the converse implication.** If the augmentation `a_n` of every simplicial
 component is flat, then the augmentation `a` of the total ringed topos is flat. -/
@@ -105,8 +106,8 @@ theorem componentRingedAugmentation_isFlat_of_forall
   have hsheafify : HasWeakSheafify S.totalTopology AddCommGrpCat.{u} :=
     (GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} S.totalTopology).isRightAdjoint
   have hbijective : S.totalTopology.WEqualsLocallyBijective AddCommGrpCat.{u} :=
-    SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} S.totalTopology
-  exact (SheafOfModules.isFlatMapULift_iff_isFlatMap a.fSharpInverseImage).mpr
+    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} S.totalTopology
+  exact (AlgebraicGeometry.SheafOfModules.isFlatMapULift_iff_isFlatMap a.fSharpInverseImage).mpr
     (isFlatMap_of_forall_isFlatMap_componentInverseImage S O _ a.fSharpInverseImage
       fun n => (componentRingedAugmentation_isFlat_iff S O a n).1 (h n))
 
@@ -123,3 +124,4 @@ end Augmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

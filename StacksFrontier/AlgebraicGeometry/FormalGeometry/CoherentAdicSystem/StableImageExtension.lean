@@ -84,7 +84,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -479,7 +479,7 @@ theorem idealPowerMultiple_stableImageQuotient (n : ℕ) :
 def stableImageQuotientMap (n : ℕ) :
     stableImageQuotient I P m k hmk (n + 1) ⟶ stableImageQuotient I P m k hmk n :=
   idealPowerQuotientMap I I (n + 1 + 1) (n + 1)
-    (Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.le_succ _)) (stableImageMap P m k hm hk hmk n)
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.le_succ _)) (stableImageMap P m k hm hk hmk n)
 
 /-- The descent `G_{n+1} / ℐ ⁿ⁺¹ G_{n+1} ⟶ G_n` of the transition. -/
 def stableImageQuotientDesc (n : ℕ) :
@@ -622,7 +622,7 @@ theorem isCoherentAdicSystem_stableImageQuotientSystem [IsLocallyNoetherian X]
     IsCoherentAdicSystem I (stableImageQuotientSystem I P m k hm hk hmk) := by
   refine ⟨fun n => ?_, fun n => idealPowerMultiple_stableImageQuotient I P m k hmk n,
     fun n => ?_⟩
-  · change _root_.SheafOfModules.IsCoherent.{u} (stableImageQuotient I P m k hmk n)
+  · change Root.SheafOfModules.IsCoherent.{u} (stableImageQuotient I P m k hmk n)
     refine isCoherent_of_exists_affineOpenCover_isFiniteTildeOn _
         ⟨ι, fun i => (T i : X.Opens), IsOpenCover.mk hT, fun i => ⟨(T i).property, ?_⟩⟩
     exact isFiniteTildeOn_of_moduleFinite_sections _ (T i)
@@ -778,7 +778,7 @@ Mittag-Leffler, the kernels of the projections out of its limit `M` are eventual
 `ℐ(T i)ⁿ⁺¹ M`, and the images of `M` in its terms are finite: the three conditions (a), (b), (c)
 of the Mittag-Leffler criterion of Stacks 0EHH. Then there is an object `G` of `Coh(X, ℐ)` which
 agrees with `P` on every open `W` on which `P` is itself a coherent adic system. -/
-theorem exists_coherentAdicSystem_restrict_iso_of_affineCover [IsNoetherian X]
+theorem exists_coherentAdicSystem_restrict_iso_of_affineCover [AlgebraicGeometry.IsNoetherian X]
     {ι : Type u} [Finite ι] (T : ι → X.affineOpens) (hT : ⨆ i, (T i : X.Opens) = ⊤)
     (hML : ∀ i, IsMittagLefflerCategorical (P ⋙ affineSectionFunctor (T i)))
     (hker : ∀ i, ∀ n : ℕ, ∃ a : ℕ,
@@ -828,7 +828,7 @@ sections `Γ(V, P_n)` is Mittag-Leffler, the limit topology on its limit is the 
 the sense of `IsStableAdicSystem`, and its terms are finite.
 Then there is an object `G` of `Coh(X, ℐ)` which agrees with `P` on every open `W` on which `P`
 is itself a coherent adic system. -/
-theorem exists_coherentAdicSystem_restrict_iso [IsNoetherian X]
+theorem exists_coherentAdicSystem_restrict_iso [AlgebraicGeometry.IsNoetherian X]
     (hP : ∀ V : X.affineOpens,
       IsStableAdicSystem (P ⋙ affineSectionFunctor V) (I.ideal V)) :
     ∃ G : CoherentAdicSystems I, ∀ {W : Scheme.{u}} (j : W ⟶ X) [IsOpenImmersion j]

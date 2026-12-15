@@ -54,25 +54,27 @@ The statement for `AlgebraicGeometry.Space.cohomologyOverBase`, at the module un
 * [Stacks Project, Tag 08AN](https://stacks.math.columbia.edu/tag/08AN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (hA : B.Contains (Spec (.of A)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 section Finite
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits _root_.Opposite
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪`-modules on the small étale site of an algebraic space, at the universe of the
 structure rings, have enough injectives. -/
@@ -93,8 +95,8 @@ the long exact sequence of the right derived functors over the Noetherian ring o
 `V`; a retract of a module with the property has it; and the witness is
 `AlgebraicGeometry.Space.hasCoherentWitnessOnIntegralSubspaces_hasFiniteCohomologyOver`. -/
 theorem hasFiniteCohomologyOver_of_isProper (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
     (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS))
     (hf : IsProper B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hF : IsCoherent B S hS X.obj X.property F) : HasFiniteCohomologyOver B S hS V f F := by
@@ -102,14 +104,14 @@ theorem hasFiniteCohomologyOver_of_isProper (V : BigFppfOver B S hS)
       (idEtaleChart B S hS V)) :=
     have := hV
     have h : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-      IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+      AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
     h
   have := modulePushforward_additive B S hS f
-  have : (SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf
+  have : (_root_.SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf
     (smallEtaleRingedSite B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).O))
       (op (idEtaleChart B S hS V))).Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
-  let Q := modulePushforward B S hS f ⋙ SheafOfModules.evaluation
+  let Q := modulePushforward B S hS f ⋙ _root_.SheafOfModules.evaluation
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj V)
       (isAlgebraicSpace_yoneda B S hS V)).O)) (op (idEtaleChart B S hS V))
   refine property_of_isCoherent_of_devissage B S hS B.contains_terminal
@@ -136,9 +138,9 @@ end Finite
 
 section General
 
-open CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
-variable {B} {S : Scheme.{u}} {hS : B.Contains S} (V : BigFppfOver B S hS)
+variable {B} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (V : BigFppfOver B S hS)
 
 /-- The direct image of sections of modules along a morphism of algebraic spaces is natural in
 the module, in its inverse form. -/
@@ -196,46 +198,46 @@ end General
 
 section ProperFinite
 
-open CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
-variable {A B hA} (V : BigFppfOver B (Spec (.of A)) hA)
+variable {A B hA} (V : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)
 
 /-- The ring map from `A` to the functions on an object `V` of the site, read on the identity
 chart of `V`. -/
 abbrev idEtaleChartBaseRingHom :
-    A →+* ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA
-      (yoneda.obj V) (isAlgebraicSpace_yoneda B (Spec (.of A)) hA V)).O)).obj.obj
-      (op (idEtaleChart B (Spec (.of A)) hA V)) :=
-  (globalSectionEval _ (op (idEtaleChart B (Spec (.of A)) hA V))).comp
-    (baseRingHom A B hA (yoneda.obj V) (isAlgebraicSpace_yoneda B (Spec (.of A)) hA V))
+    A →+* ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA
+      (yoneda.obj V) (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V)).O)).obj.obj
+      (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V)) :=
+  (globalSectionEval _ (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))).comp
+    (baseRingHom A B hA (yoneda.obj V) (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V))
 
 /-- On `Spec A` itself, the functions on the identity chart are `A`. -/
 theorem bijective_baseChartRingHom_baseObject :
     Function.Bijective (idEtaleChartBaseRingHom (baseObject A B hA)) := by
-  change Function.Bijective ((Scheme.ΓSpecIso (.of A)).inv ≫ Scheme.Γ.map (B.inclusion.map
+  change Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
     (𝟙 (B.obj hA))).op).hom
-  exact (ConcreteCategory.bijective_of_isIso (Scheme.Γ.map (B.inclusion.map
-    (𝟙 (B.obj hA))).op)).comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv)
+  exact (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
+    (𝟙 (B.obj hA))).op)).comp (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv)
 
 /-- The global sections of an `𝒪_X`-module, read as an `A`-module. -/
-abbrev globalSectionsOverBase (X : AlgebraicSpaces B (Spec (.of A)) hA) :
-    Modules.{u, u} B (Spec (.of A)) hA X.obj X.property ⥤ ModuleCat.{u + 1} A :=
+abbrev globalSectionsOverBase (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) :
+    Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property ⥤ ModuleCat.{u + 1} A :=
   globalSectionsFunctor.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⋙
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)) ⋙
     ModuleCat.restrictScalars (baseRingHom A B hA X.obj X.property)
 
 /-- The sections over `V` of the direct image along `f : X ⟶ V`, read as an `A`-module and
 lifted to the universe of global sections. -/
-abbrev pushforwardSectionsOverBase {X : AlgebraicSpaces B (Spec (.of A)) hA}
-    (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (Spec (.of A)) hA V⟩ :
-      AlgebraicSpaces B (Spec (.of A)) hA)) :
-    Modules.{u, u} B (Spec (.of A)) hA X.obj X.property ⥤ ModuleCat.{u + 1} A :=
-  (modulePushforward B (Spec (.of A)) hA f ⋙
-    SheafOfModules.evaluation.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA (yoneda.obj V)
-        (isAlgebraicSpace_yoneda B (Spec (.of A)) hA V)).O))
-      (op (idEtaleChart B (Spec (.of A)) hA V))) ⋙
+abbrev pushforwardSectionsOverBase {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
+    (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V⟩ :
+      AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)) :
+    Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property ⥤ ModuleCat.{u + 1} A :=
+  (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA f ⋙
+    _root_.SheafOfModules.evaluation.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj V)
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V)).O))
+      (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))) ⋙
     (ModuleCat.restrictScalars.{u} (idEtaleChartBaseRingHom V) ⋙ ModuleCat.uliftFunctor.{u + 1} A)
 
 /-- **The global sections of an `𝒪_X`-module are the sections of its direct image over `V`**,
@@ -243,17 +245,17 @@ abbrev pushforwardSectionsOverBase {X : AlgebraicSpaces B (Spec (.of A)) hA}
 `AlgebraicGeometry.Space.globalSectionsEquivPushforwardSections`; it is `A`-linear because `f_*`
 carries multiplication by `a ∈ A` to multiplication by `a`
 (`AlgebraicGeometry.Space.modulePushforward_map_globalSmul_baseRingHom`). -/
-def globalSectionsLinearEquivPushforwardSections {X : AlgebraicSpaces B (Spec (.of A)) hA}
-    (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (Spec (.of A)) hA V⟩ :
-      AlgebraicSpaces B (Spec (.of A)) hA)) (M : Modules.{u, u} B (Spec (.of A)) hA X.obj
+def globalSectionsLinearEquivPushforwardSections {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
+    (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V⟩ :
+      AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)) (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj
           X.property) :
     (globalSectionsOverBase X).obj M ≃ₗ[A] (pushforwardSectionsOverBase V f).obj M where
   toEquiv := globalSectionsEquivPushforwardSections V f M
   map_add' s t := by
-    have h := (((globalSectionsModulePushforwardIso B (Spec (.of A)) hA f).app M).inv.hom).map_add
+    have h := (((globalSectionsModulePushforwardIso B (AlgebraicGeometry.Spec (.of A)) hA f).app M).inv.hom).map_add
       s t
-    exact congrArg ULift.up (congrArg (fun z : ((modulePushforward B (Spec (.of A)) hA f).obj
-      M).sections => z.eval (op (idEtaleChart B (Spec (.of A)) hA V))) h)
+    exact congrArg ULift.up (congrArg (fun z : ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA f).obj
+      M).sections => z.eval (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))) h)
   map_smul' a s := by
     have hs : (a • s : (globalSectionsOverBase X).obj M) =
         SheafOfModules.sectionsMap (globalSmul _ (baseRingHom A B hA X.obj X.property a) M) s :=
@@ -265,9 +267,9 @@ def globalSectionsLinearEquivPushforwardSections {X : AlgebraicSpaces B (Spec (.
 
 /-- `AlgebraicGeometry.Space.globalSectionsLinearEquivPushforwardSections`, natural in the
 module. -/
-def globalSectionsOverBaseIso {X : AlgebraicSpaces B (Spec (.of A)) hA}
-    (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (Spec (.of A)) hA V⟩ :
-      AlgebraicSpaces B (Spec (.of A)) hA)) :
+def globalSectionsOverBaseIso {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
+    (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V⟩ :
+      AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)) :
     globalSectionsOverBase X ≅ pushforwardSectionsOverBase V f :=
   NatIso.ofComponents
     (fun M => (globalSectionsLinearEquivPushforwardSections V f M).toModuleIso)
@@ -294,31 +296,31 @@ Stacks 08AR), and `Γ(Spec A, f_* −)` is `Γ(X, −)` as a functor to `A`-modu
 lift are exact, so they pass through the right derived functors. -/
 @[stacks 08AS]
 theorem moduleFinite_cohomology_of_isProper [IsNoetherianRing A]
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X hX) [IsCoherent B (Spec (.of A)) hA X hX F]
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX F]
     (i : ℕ) :
     Module.Finite A ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
       (((globalSectionsFunctor.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived
           i).obj F)) := by
   let V := baseObject A B hA
-  let g : (⟨X, hX⟩ : AlgebraicSpaces B (Spec (.of A)) hA) ⟶
-      (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (Spec (.of A)) hA V⟩ :
-        AlgebraicSpaces B (Spec (.of A)) hA) := ObjectProperty.homMk f
-  have hV : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V) := by
-    change IsAffine (Spec (.of A))
+  let g : (⟨X, hX⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) ⟶
+      (⟨yoneda.obj V, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V⟩ :
+        AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) := ObjectProperty.homMk f
+  have hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj V) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A))
     infer_instance
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V) := by
-    change IsLocallyNoetherian (Spec (.of A))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj V) := by
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A))
     infer_instance
-  have hfin := hasFiniteCohomologyOver_of_isProper B (Spec (.of A)) hA V hV g hf F inferInstance i
-  have := modulePushforward_additive B (Spec (.of A)) hA g
-  let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA
-    (yoneda.obj V) (isAlgebraicSpace_yoneda B (Spec (.of A)) hA V)).O)
-  have : (SheafOfModules.evaluation.{u} O (op (idEtaleChart B (Spec (.of A)) hA V))).Additive :=
+  have hfin := hasFiniteCohomologyOver_of_isProper B (AlgebraicGeometry.Spec (.of A)) hA V hV g hf F inferInstance i
+  have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA g
+  let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA
+    (yoneda.obj V) (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V)).O)
+  have : (_root_.SheafOfModules.evaluation.{u} O (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))).Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
   obtain ⟨_, _⟩ := restrictScalars_preservesFinite.{u + 1} (baseRingHom A B hA X hX)
   have : (ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X hX)).PreservesHomology :=
@@ -329,16 +331,16 @@ theorem moduleFinite_cohomology_of_isProper [IsNoetherianRing A]
   have : PreservesFiniteLimits E := comp_preservesFiniteLimits _ _
   have : PreservesFiniteColimits E := comp_preservesFiniteColimits _ _
   have : E.PreservesHomology := Functor.preservesHomologyOfExact _
-  let Q := modulePushforward B (Spec (.of A)) hA g ⋙
-    SheafOfModules.evaluation.{u} O (op (idEtaleChart B (Spec (.of A)) hA V))
+  let Q := modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA g ⋙
+    _root_.SheafOfModules.evaluation.{u} O (op (idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V))
   let Γ := globalSectionsFunctor.{u + 1, u, u, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
-  have e₁ := (Functor.rightDerivedCompIso Γ
+    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)
+  have e₁ := (CategoryTheory.Functor.rightDerivedCompIso Γ
     (ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X hX)) i).app F
-  have e₂ := (Functor.rightDerivedIsoOfNatIso
+  have e₂ := (CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (F := Γ ⋙ ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X hX)) (G := Q ⋙ E)
     (globalSectionsOverBaseIso V g) i).app F
-  have e₃ := (Functor.rightDerivedCompIso Q E i).app F
+  have e₃ := (CategoryTheory.Functor.rightDerivedCompIso Q E i).app F
   have h₁ : Module.Finite A ((ModuleCat.restrictScalars.{u} (idEtaleChartBaseRingHom V)).obj
       ((Q.rightDerived i).obj F)) := by
     let l : ((ModuleCat.restrictScalars.{u} (idEtaleChartBaseRingHom V)).obj
@@ -363,3 +365,4 @@ end ProperFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

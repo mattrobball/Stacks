@@ -68,18 +68,20 @@ geometric and the ring-theoretic sides.
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local flattening situation of Stacks Tag 05MK attached to a pointed morphism of
 schemes and a module on the source: the base is the local ring of the target at `s`, the
 algebra is the local ring of the source at `x`, and the module is the stalk of `F` at `x`. -/
-def stalkFlatAtPointSituation {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+def stalkFlatAtPointSituation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x : X) (s : S) (hxs : f x = s) : Module.FlatAtPointSituation.{u, u, u} :=
   letI : Algebra (S.presheaf.stalk s) (X.presheaf.stalk x) :=
     ((eqToHom (congrArg S.presheaf.stalk hxs).symm ≫ f.stalkMap x).hom).toAlgebra
@@ -95,26 +97,26 @@ def stalkFlatAtPointSituation {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
 
 /-- The base of `stalkFlatAtPointSituation` is the local ring of the target at `s`. -/
 @[simp]
-lemma stalkFlatAtPointSituation_A {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+lemma stalkFlatAtPointSituation_A {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x : X) (s : S) (hxs : f x = s) :
     (stalkFlatAtPointSituation f F x s hxs).A = S.presheaf.stalk s := rfl
 
 /-- The algebra of `stalkFlatAtPointSituation` is the local ring of the source at `x`. -/
 @[simp]
-lemma stalkFlatAtPointSituation_B {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+lemma stalkFlatAtPointSituation_B {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x : X) (s : S) (hxs : f x = s) :
     (stalkFlatAtPointSituation f F x s hxs).B = X.presheaf.stalk x := rfl
 
 /-- The module of `stalkFlatAtPointSituation` is the stalk of `F` at `x`. -/
 @[simp]
-lemma stalkFlatAtPointSituation_M {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+lemma stalkFlatAtPointSituation_M {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x : X) (s : S) (hxs : f x = s) :
     (stalkFlatAtPointSituation f F x s hxs).M =
       TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F.val.presheaf x := rfl
 
 /-- The local ring of a pointed scheme over `(S, s)`, as an object of the category of local
 `𝒪_{S,s}`-algebras with local structure homomorphism. -/
-def pointedStalkLocalAlgebra {S T : Scheme.{u}} (g : T ⟶ S) (s : S) (t : T) (ht : g t = s) :
+def pointedStalkLocalAlgebra {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (s : S) (t : T) (ht : g t = s) :
     LocalAlgCat.{u, u} (S.presheaf.stalk s) :=
   letI : Algebra (S.presheaf.stalk s) (T.presheaf.stalk t) :=
     ((eqToHom (congrArg S.presheaf.stalk ht).symm ≫ g.stalkMap t).hom).toAlgebra
@@ -125,13 +127,13 @@ def pointedStalkLocalAlgebra {S T : Scheme.{u}} (g : T ⟶ S) (s : S) (t : T) (h
 
 /-- The carrier of `pointedStalkLocalAlgebra` is the local ring of `T` at `t`. -/
 @[simp]
-lemma pointedStalkLocalAlgebra_carrier {S T : Scheme.{u}} (g : T ⟶ S) (s : S) (t : T)
+lemma pointedStalkLocalAlgebra_carrier {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (s : S) (t : T)
     (ht : g t = s) :
     (pointedStalkLocalAlgebra g s t ht).carrier = T.presheaf.stalk t := rfl
 
 /-- The comparison morphism from the spectrum of the tensor product of the two local rings
 over the local ring of the base into the fibre product of the two schemes. -/
-def stalkTensorToPullback {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+def stalkTensorToPullback {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (x : X) (t : T) (s : S) (hxs : f x = s) (ht : g t = s) :
     let A := S.presheaf.stalk s
     let B := X.presheaf.stalk x
@@ -140,7 +142,7 @@ def stalkTensorToPullback {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
       ((eqToHom (congrArg S.presheaf.stalk hxs).symm ≫ f.stalkMap x).hom).toAlgebra
     letI : Algebra A R :=
       ((eqToHom (congrArg S.presheaf.stalk ht).symm ≫ g.stalkMap t).hom).toAlgebra
-    Spec (.of (TensorProduct A B R)) ⟶ pullback f g := by
+    AlgebraicGeometry.Spec (.of (TensorProduct A B R)) ⟶ pullback f g := by
   let A := S.presheaf.stalk s
   let B := X.presheaf.stalk x
   let R := T.presheaf.stalk t
@@ -148,16 +150,16 @@ def stalkTensorToPullback {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     ((eqToHom (congrArg S.presheaf.stalk hxs).symm ≫ f.stalkMap x).hom).toAlgebra
   letI : Algebra A R :=
     ((eqToHom (congrArg S.presheaf.stalk ht).symm ≫ g.stalkMap t).hom).toAlgebra
-  exact (pullbackSpecIso A B R).inv ≫
-    pullback.map (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-      (Spec.map (CommRingCat.ofHom (algebraMap A R))) f g
+  exact (AlgebraicGeometry.pullbackSpecIso A B R).inv ≫
+    pullback.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R))) f g
       (X.fromSpecStalk x) (T.fromSpecStalk t) (S.fromSpecStalk s)
       (BaseChangeStalk.specMap_eqToHom_stalkMap_fromSpecStalk f x hxs.symm)
       (BaseChangeStalk.specMap_eqToHom_stalkMap_fromSpecStalk g t ht.symm)
 
 /-- The comparison morphism followed by the first projection is the first inclusion into the
 tensor product followed by the canonical morphism out of the spectrum of the local ring. -/
-lemma stalkTensorToPullback_fst {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+lemma stalkTensorToPullback_fst {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (x : X) (t : T) (s : S) (hxs : f x = s) (ht : g t = s) :
     let A := S.presheaf.stalk s
     let B := X.presheaf.stalk x
@@ -167,16 +169,16 @@ lemma stalkTensorToPullback_fst {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     letI : Algebra A R :=
       ((eqToHom (congrArg S.presheaf.stalk ht).symm ≫ g.stalkMap t).hom).toAlgebra
     stalkTensorToPullback f g x t s hxs ht ≫ pullback.fst f g =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom : B →+* TensorProduct A B R)) ≫
         X.fromSpecStalk x := by
   dsimp only [stalkTensorToPullback]
-  rw [Category.assoc, pullback.lift_fst, ← Category.assoc, pullbackSpecIso_inv_fst]
+  rw [Category.assoc, pullback.lift_fst, ← Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst]
 
 /-- The comparison morphism followed by the second projection is the second inclusion into
 the tensor product followed by the canonical morphism out of the spectrum of the local
 ring. -/
-lemma stalkTensorToPullback_snd {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+lemma stalkTensorToPullback_snd {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (x : X) (t : T) (s : S) (hxs : f x = s) (ht : g t = s) :
     let A := S.presheaf.stalk s
     let B := X.presheaf.stalk x
@@ -186,51 +188,51 @@ lemma stalkTensorToPullback_snd {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     letI : Algebra A R :=
       ((eqToHom (congrArg S.presheaf.stalk ht).symm ≫ g.stalkMap t).hom).toAlgebra
     stalkTensorToPullback f g x t s hxs ht ≫ pullback.snd f g =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeRight.toRingHom : R →+* TensorProduct A B R)) ≫
         T.fromSpecStalk t := by
   dsimp only [stalkTensorToPullback]
-  rw [Category.assoc, pullback.lift_snd, ← Category.assoc, pullbackSpecIso_inv_snd]
+  rw [Category.assoc, pullback.lift_snd, ← Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd]
   rfl
 
 /-- The comparison morphism from the spectrum of the tensor product of the local rings is a
 preimmersion. -/
-lemma isPreimmersion_stalkTensorToPullback {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+lemma isPreimmersion_stalkTensorToPullback {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (x : X) (t : T) (s : S) (hxs : f x = s) (ht : g t = s) :
-    IsPreimmersion (stalkTensorToPullback f g x t s hxs ht) := by
+    AlgebraicGeometry.IsPreimmersion (stalkTensorToPullback f g x t s hxs ht) := by
   let : Algebra (S.presheaf.stalk s) (X.presheaf.stalk x) :=
     ((eqToHom (congrArg S.presheaf.stalk hxs).symm ≫ f.stalkMap x).hom).toAlgebra
   let : Algebra (S.presheaf.stalk s) (T.presheaf.stalk t) :=
     ((eqToHom (congrArg S.presheaf.stalk ht).symm ≫ g.stalkMap t).hom).toAlgebra
-  have : Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
-  have : Flat (T.fromSpecStalk t) := flat_fromSpecStalk T t
+  have : AlgebraicGeometry.Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
+  have : AlgebraicGeometry.Flat (T.fromSpecStalk t) := flat_fromSpecStalk T t
   have hpre := (BaseChangeStalk.flat_isPreimmersion_pullbackMap_of_comp_mono
-    (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (X.presheaf.stalk x))))
-    (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (T.presheaf.stalk t))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (X.presheaf.stalk x))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (T.presheaf.stalk t))))
     (S.fromSpecStalk s) (X.fromSpecStalk x) (T.fromSpecStalk t) f g
     (BaseChangeStalk.specMap_eqToHom_stalkMap_fromSpecStalk f x hxs.symm)
     (BaseChangeStalk.specMap_eqToHom_stalkMap_fromSpecStalk g t ht.symm)).2
-  have : IsPreimmersion (pullback.map
-      (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (X.presheaf.stalk x))))
-      (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (T.presheaf.stalk t))))
+  have : AlgebraicGeometry.IsPreimmersion (pullback.map
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (X.presheaf.stalk x))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) (T.presheaf.stalk t))))
       f g (X.fromSpecStalk x) (T.fromSpecStalk t) (S.fromSpecStalk s)
       (BaseChangeStalk.specMap_eqToHom_stalkMap_fromSpecStalk f x hxs.symm)
       (BaseChangeStalk.specMap_eqToHom_stalkMap_fromSpecStalk g t ht.symm)) := hpre
-  exact inferInstanceAs (IsPreimmersion ((pullbackSpecIso _ _ _).inv ≫ _))
+  exact inferInstanceAs (AlgebraicGeometry.IsPreimmersion ((AlgebraicGeometry.pullbackSpecIso _ _ _).inv ≫ _))
 
 /-- If a morphism out of `Spec Q` restricts along a map from the stalk at `y` to the canonical
 morphism, then a prime containing the extension of the maximal ideal is sent over `y`. -/
-private lemma apply_eq_of_comp_eq_specMap_fromSpecStalk {Z Y : Scheme.{u}} (p : Z ⟶ Y) (y : Y)
+private lemma apply_eq_of_comp_eq_specMap_fromSpecStalk {Z Y : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) (y : Y)
     {Q : Type u} [CommRing Q] (ι : Y.presheaf.stalk y →+* Q) (q : Ideal Q) (hq : q.IsPrime)
-    (hle : Ideal.map ι (IsLocalRing.maximalIdeal _) ≤ q) (Φ : Spec (.of Q) ⟶ Z)
-    (h : Φ ≫ p = Spec.map (CommRingCat.ofHom ι) ≫ Y.fromSpecStalk y) : p (Φ ⟨q, hq⟩) = y := by
-  let pt : ↥(Spec (.of Q)) := ⟨q, hq⟩
-  have hpoint : Spec.map (CommRingCat.ofHom ι) pt = IsLocalRing.closedPoint _ :=
+    (hle : Ideal.map ι (IsLocalRing.maximalIdeal _) ≤ q) (Φ : AlgebraicGeometry.Spec (.of Q) ⟶ Z)
+    (h : Φ ≫ p = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) ≫ Y.fromSpecStalk y) : p (Φ ⟨q, hq⟩) = y := by
+  let pt : ↥(AlgebraicGeometry.Spec (.of Q)) := ⟨q, hq⟩
+  have hpoint : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) pt = IsLocalRing.closedPoint _ :=
     PrimeSpectrum.ext ((IsLocalRing.maximalIdeal.isMaximal _).eq_of_le (hq.comap ι).ne_top
       (Ideal.map_le_iff_le_comap.mp hle)).symm
   change p (Φ pt) = y
-  rw [← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply, hpoint,
-    Scheme.fromSpecStalk_closedPoint]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h, AlgebraicGeometry.Scheme.Hom.comp_apply, hpoint,
+    AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 /-- A prime of `Q` at which a local map `Q → C` pulls back the maximal ideal contains the
 extension of the maximal ideal along any `ι : B → Q` factoring a local map `B → C`. -/
@@ -242,20 +244,20 @@ private lemma map_maximalIdeal_le_comap_maximalIdeal {B Q C : Type u} [CommRing 
   exact (IsLocalRing.maximalIdeal_comap ψ).ge
 
 /-- The two ways of mapping `Spec C` into the base through the stalk of `p` at `z` agree. -/
-private lemma specMap_comp_specMap_comp_fromSpecStalk {P Y : Scheme.{u}} (p : P ⟶ Y) (z : P)
+private lemma specMap_comp_specMap_comp_fromSpecStalk {P Y : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ Y) (z : P)
     {Q : Type u} [CommRing Q] (ι : Y.presheaf.stalk (p z) →+* Q) (φ : Q →+* P.presheaf.stalk z)
     (h : φ.comp ι = (p.stalkMap z).hom) :
-    Spec.map (CommRingCat.ofHom φ) ≫ Spec.map (CommRingCat.ofHom ι) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) ≫
       Y.fromSpecStalk (p z) = P.fromSpecStalk z ≫ p := by
-  rw [← Category.assoc, ← Spec.map_comp,
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
     show CommRingCat.ofHom ι ≫ CommRingCat.ofHom φ = p.stalkMap z from CommRingCat.hom_ext h]
-  exact Scheme.SpecMap_stalkMap_fromSpecStalk p
+  exact AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk p
 
 /-- A prime of the tensor product of the two local rings which contains the extensions of
 both maximal ideals is carried by the comparison morphism to a point of the fibre product
 lying over `x` and over `t`. -/
 lemma stalkTensorToPullback_projections_of_maximal_comap
-    {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+    {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (x : X) (t : T) (s : S) (hxs : f x = s) (ht : g t = s) :
     let A := S.presheaf.stalk s
     let B := X.presheaf.stalk x
@@ -326,7 +328,7 @@ the fibre product at such a point is a localization of the tensor product of the
 rings at a prime containing the extensions of both maximal ideals, that prime is carried to
 the point by the comparison morphism, and the two flatness conditions correspond. -/
 lemma exists_tensorPrime_over_pullback_point
-    {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (F : X.Modules)
+    {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (F : X.Modules)
     (x : X) (s : S) (t : T) (hxs : f x = s) (ht : g t = s)
     (y : ↥(pullback f g))
     (hyT : pullback.snd f g y = t) (hyX : pullback.fst f g y = x) :
@@ -349,7 +351,7 @@ lemma exists_tensorPrime_over_pullback_point
           (IsLocalRing.maximalIdeal (T.presheaf.stalk t)) ≤ q ∧
       stalkTensorToPullback f g x t s hxs ht ⟨q, hq⟩ = y ∧
       (IsFlatOverAt (pullback.snd f g).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj F) y ↔
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) y ↔
         Module.Flat (T.presheaf.stalk t)
           (LocalizedModule q.primeCompl
             (TensorProduct (X.presheaf.stalk x)
@@ -411,7 +413,7 @@ lemma exists_tensorPrime_over_pullback_point
       (IsLocalRing.maximalIdeal ((pullback f g).presheaf.stalk y))).primeCompl
       ((pullback f g).presheaf.stalk y) :=
     isLocalization_primeCompl_of_comap_maximalIdeal N _ rfl
-  have hfac : Spec.map (CommRingCat.ofHom φ) ≫
+  have hfac : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
       stalkTensorToPullback f g (pullback.fst f g y) (pullback.snd f g y)
         (f (pullback.fst f g y)) rfl ht =
       (pullback f g).fromSpecStalk y := by
@@ -426,18 +428,18 @@ lemma exists_tensorPrime_over_pullback_point
       exact key
   have hpoint : stalkTensorToPullback f g (pullback.fst f g y) (pullback.snd f g y)
       (f (pullback.fst f g y)) rfl ht ⟨_, hqprime⟩ = y := by
-    change (Spec.map (CommRingCat.ofHom φ) ≫
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
       stalkTensorToPullback f g (pullback.fst f g y) (pullback.snd f g y)
         (f (pullback.fst f g y)) rfl ht)
       (IsLocalRing.closedPoint ((pullback f g).presheaf.stalk y)) = y
     rw [hfac]
-    exact Scheme.fromSpecStalk_closedPoint
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   refine ⟨_, hqprime, hqB, hqR, hpoint, ?_⟩
   let : Module ((pullback f g).presheaf.stalk y)
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj F).val y
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F).val y
   let : Algebra (X.presheaf.stalk (pullback.fst f g y))
       ((pullback f g).presheaf.stalk y) :=
     ((pullback.fst f g).stalkMap y).hom.toAlgebra
@@ -458,17 +460,17 @@ lemma exists_tensorPrime_over_pullback_point
     IsScalarTower.of_algebraMap_eq' hright.symm
   let : Module (T.presheaf.stalk (pullback.snd f g y))
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y) :=
     Module.compHom _ ((pullback.snd f g).stalkMap y).hom
   have : IsScalarTower (T.presheaf.stalk (pullback.snd f g y))
       ((pullback f g).presheaf.stalk y)
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y) :=
     IsScalarTower.of_compHom _ _ _
   obtain ⟨e₀, -⟩ := RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
     (pullback.fst f g).toLRSHom.toShHom F y
   let e : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y ≃ₗ[
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F).val.presheaf y ≃ₗ[
         (pullback f g).presheaf.stalk y]
       TensorProduct (X.presheaf.stalk (pullback.fst f g y))
         ((pullback f g).presheaf.stalk y)
@@ -490,13 +492,13 @@ of the pulled-back module along the distinguished fibre.** For a pointed morphis
 `(x, s)` tested on the local ring of `T` at `t` holds exactly when the pullback of `F` to
 `X ×_S T` is flat over `T` at every point above both `x` and `t`. -/
 lemma condition_iff_forall_isFlatOverAt
-    {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (F : X.Modules)
+    {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (F : X.Modules)
     (x : X) (s : S) (t : T) (hxs : f x = s) (ht : g t = s) :
     (stalkFlatAtPointSituation f F x s hxs).Condition
         (pointedStalkLocalAlgebra g s t ht) ↔
       ∀ y : ↥(pullback f g), pullback.snd f g y = t → pullback.fst f g y = x →
         IsFlatOverAt (pullback.snd f g).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj F) y := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) y := by
   let : Algebra (S.presheaf.stalk s) (X.presheaf.stalk x) :=
     ((eqToHom (congrArg S.presheaf.stalk hxs).symm ≫ f.stalkMap x).hom).toAlgebra
   let : Algebra (S.presheaf.stalk s) (T.presheaf.stalk t) :=
@@ -531,16 +533,17 @@ lemma condition_iff_forall_isFlatOverAt
     exact he.mpr (hc q hq (sup_le hqR hqB))
   · intro hflat q hq hqBR
     let := hq
-    have hpre : IsPreimmersion (stalkTensorToPullback f g x t s hxs ht) :=
+    have hpre : AlgebraicGeometry.IsPreimmersion (stalkTensorToPullback f g x t s hxs ht) :=
       isPreimmersion_stalkTensorToPullback f g x t s hxs ht
     obtain ⟨hyX, hyT⟩ := stalkTensorToPullback_projections_of_maximal_comap f g x t s hxs ht
       q hq (le_sup_right.trans hqBR) (le_sup_left.trans hqBR)
     obtain ⟨q', hq', -, -, hp, he⟩ := exists_tensorPrime_over_pullback_point f g F x s t
       hxs ht (stalkTensorToPullback f g x t s hxs ht ⟨q, hq⟩) hyT hyX
     obtain rfl : q' = q := congrArg PrimeSpectrum.asIdeal
-      ((IsPreimmersion.isEmbedding (stalkTensorToPullback f g x t s hxs ht)).injective hp)
+      ((AlgebraicGeometry.IsPreimmersion.isEmbedding (stalkTensorToPullback f g x t s hxs ht)).injective hp)
     exact he.mp (hflat _ hyT hyX)
 
 end AlgebraicGeometry
 
 end
+end Stacks

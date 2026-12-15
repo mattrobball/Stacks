@@ -43,26 +43,28 @@ proved outright; the second is reduced to a single topological statement.
 * [Stacks Project, Tag 01Y9](https://stacks.math.columbia.edu/tag/01Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The closed subscheme of an exceptional curve of the first kind is reduced**, being
 isomorphic to a projective line over a field. -/
-public theorem isReduced_subscheme_of_projectiveLineProj_iso {X : Scheme.{u}}
+public theorem isReduced_subscheme_of_projectiveLineProj_iso {X : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme) :
-    IsReduced D.subscheme :=
-  isReduced_of_isOpenImmersion (Y := projectiveLineProj k) e.inv
+    AlgebraicGeometry.IsReduced D.subscheme :=
+  AlgebraicGeometry.isReduced_of_isOpenImmersion (Y := projectiveLineProj k) e.inv
 
 /-- A point lies in the support of the ideal sheaf of the closed point `y` iff it equals `y`. -/
-private theorem mem_support_vanishingIdeal_singleton_iff {Y : Scheme.{u}} {y : Y}
+private theorem mem_support_vanishingIdeal_singleton_iff {Y : AlgebraicGeometry.Scheme.{u}} {y : Y}
     (hy : IsClosed ({y} : Set Y)) (z : Y) :
-    z ∈ (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).support ↔ z = y := by
-  rw [← Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
+    z ∈ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).support ↔ z = y := by
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
     supportSet_vanishingIdeal_singleton hy]
   rfl
 
@@ -76,28 +78,28 @@ such a subscheme the containment is equivalent to the set-theoretic one
 (`AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal`), which `hmaps`
 gives. -/
 @[ega "I 5.2.4" "special case"]
-public theorem comap_vanishingIdeal_singleton_le_of_isReduced_subscheme {X Y : Scheme.{u}}
-    (D : X.IdealSheafData) [IsReduced D.subscheme] (f : X ⟶ Y) (y : Y)
+public theorem comap_vanishingIdeal_singleton_le_of_isReduced_subscheme {X Y : AlgebraicGeometry.Scheme.{u}}
+    (D : X.IdealSheafData) [AlgebraicGeometry.IsReduced D.subscheme] (f : X ⟶ Y) (y : Y)
     (hy : IsClosed ({y} : Set Y))
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y) :
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f ≤ D := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f ≤ D := by
   have hsupp : ∀ x ∈ (D.support : Set X), f.base x = y :=
-    (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hmaps
-  have hD : D = Scheme.IdealSheafData.vanishingIdeal D.support :=
-    D.eq_vanishingIdeal_of_isReduced_subscheme D.support rfl
-  rw [hD, ← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
-    Scheme.IdealSheafData.support_comap]
+    ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hmaps
+  have hD : D = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal D.support :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme D D.support rfl)
+  rw [hD, ← AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
+    AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   intro x hx
   exact (mem_support_vanishingIdeal_singleton_iff hy _).2 (hsupp x hx)
 
 /-- **`Eₘ ⊆ X ×_Y Spec (𝒪_{Y, y}/𝔪_y ᵐ)`**, the first inclusion of step 3 of
 [Stacks, Tag 0C2L] in every degree.  The inverse-image ideal sheaf is multiplicative
 (`Stacks.IdealSheaf.comap_pow`), so the degree-one inclusion raises to the `m`-th power. -/
-public theorem comap_pow_vanishingIdeal_singleton_le_pow {X Y : Scheme.{u}}
-    (D : X.IdealSheafData) [IsReduced D.subscheme] (f : X ⟶ Y) (y : Y)
+public theorem comap_pow_vanishingIdeal_singleton_le_pow {X Y : AlgebraicGeometry.Scheme.{u}}
+    (D : X.IdealSheafData) [AlgebraicGeometry.IsReduced D.subscheme] (f : X ⟶ Y) (y : Y)
     (hy : IsClosed ({y} : Set Y))
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y) (m : ℕ) :
-    ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) ^ m).comap f ≤ D ^ m := by
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) ^ m).comap f ≤ D ^ m := by
   rw [Stacks.IdealSheaf.comap_pow]
   exact pow_le_pow_left'
     (comap_vanishingIdeal_singleton_le_of_isReduced_subscheme D f y hy hmaps) m
@@ -109,15 +111,15 @@ The ideal-sheaf consequence of [Stacks, Tag 01Y9] —
 sheaf lies below another exactly when the first lies below the second's radical — turns this into
 the purely topological `hfib`, that the set-theoretic fibre over `y` is contained in the support
 of `D`.  In the source `hfib` comes from the fibres of `f` being geometrically connected. -/
-public theorem exists_pow_le_comap_vanishingIdeal_singleton {X Y : Scheme.{u}} [IsNoetherian X]
+public theorem exists_pow_le_comap_vanishingIdeal_singleton {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (D : X.IdealSheafData) (f : X ⟶ Y) (y : Y) (hy : IsClosed ({y} : Set Y))
     (hfib : f.base ⁻¹' ({y} : Set Y) ⊆ (D.support : Set X)) :
     ∃ n : ℕ, D ^ n ≤
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f := by
   rw [Scheme.IdealSheafData.exists_pow_le_iff_le_radical,
-    ← Scheme.IdealSheafData.vanishingIdeal_support,
-    ← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
-    Scheme.IdealSheafData.support_comap]
+    ← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support,
+    ← AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
+    AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   intro x hx
   exact hfib ((mem_support_vanishingIdeal_singleton_iff hy _).1 hx)
 
@@ -129,15 +131,15 @@ public theorem exists_pow_le_comap_vanishingIdeal_singleton {X Y : Scheme.{u}} [
 that is, `E_{n m} ⊇ X ×_Y Spec (𝒪_{Y, y}/𝔪_y ᵐ) ⊇ Eₘ`.  The right-hand inclusion is
 `AlgebraicGeometry.comap_pow_vanishingIdeal_singleton_le_pow` and the left-hand one is
 `AlgebraicGeometry.exists_pow_le_comap_vanishingIdeal_singleton` raised to the `m`-th power. -/
-public theorem exists_forall_pow_le_comap_pow_vanishingIdeal_singleton {X Y : Scheme.{u}}
-    [IsNoetherian X] (D : X.IdealSheafData) [IsReduced D.subscheme] (f : X ⟶ Y) (y : Y)
+public theorem exists_forall_pow_le_comap_pow_vanishingIdeal_singleton {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] (D : X.IdealSheafData) [AlgebraicGeometry.IsReduced D.subscheme] (f : X ⟶ Y) (y : Y)
     (hy : IsClosed ({y} : Set Y))
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hfib : f.base ⁻¹' ({y} : Set Y) ⊆ (D.support : Set X)) :
     ∃ n : ℕ, ∀ m : ℕ,
       D ^ (n * m) ≤
-          ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) ^ m).comap f ∧
-        ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) ^ m).comap f ≤ D ^ m := by
+          ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) ^ m).comap f ∧
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) ^ m).comap f ≤ D ^ m := by
   obtain ⟨n, hn⟩ := exists_pow_le_comap_vanishingIdeal_singleton D f y hy hfib
   refine ⟨n, fun m => ⟨?_, comap_pow_vanishingIdeal_singleton_le_pow D f y hy hmaps m⟩⟩
   rw [pow_mul, Stacks.IdealSheaf.comap_pow]
@@ -146,3 +148,4 @@ public theorem exists_forall_pow_le_comap_pow_vanishingIdeal_singleton {X Y : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

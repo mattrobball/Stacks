@@ -90,7 +90,8 @@ isomorphism.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits MonoidalClosed
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits MonoidalClosed
 open scoped MonObj
 
 namespace CategoryTheory.Limits
@@ -142,6 +143,7 @@ noncomputable def imageIsoOfConj (u : A ≅ B) (h : f ≫ u.hom = u.hom ≫ g) :
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Mon
+open scoped _root_.CategoryTheory.Mon
 
 variable {𝒜 : Type*} [Category 𝒜] [MonoidalCategory 𝒜]
 
@@ -301,7 +303,7 @@ variable {C} {D : Mon 𝒜} (e : C ≅ D) {p} {q : 𝟙_ 𝒜 ⟶ D.X} (h : p �
 /-- **An isomorphism of monoid objects carrying one point to the other carries the image of
 right multiplication to the image of right multiplication.** -/
 noncomputable def imageIso : image (rightMul C p) ≅ image (rightMul D q) :=
-  imageIsoOfConj _ (rightMul_conj e h)
+  Limits.imageIsoOfConj _ (rightMul_conj e h)
 
 omit [MonoidalClosed 𝒜] in
 /-- The comparison of the images of right multiplication is compatible with the two image
@@ -309,7 +311,7 @@ inclusions. -/
 @[reassoc (attr := simp)]
 theorem imageIso_hom_comp_ι :
     (imageIso e h).hom ≫ image.ι (rightMul D q) = image.ι (rightMul C p) ≫ e.hom.hom :=
-  imageHomOfConj_comp_ι (homIso e) (rightMul_conj e h)
+  Limits.imageHomOfConj_comp_ι (homIso e) (rightMul_conj e h)
 
 /-- **The comparison of the images of right multiplication intertwines the two left actions.** -/
 theorem imageAction_comp_imageIso_hom :
@@ -406,7 +408,7 @@ instance isMonHom_imageRepHom : IsMonHom (imageRepHom C p) where
     change μ[C.X] ≫ _ = _ ≫ MonoidalClosed.comp _ _ _
     apply uncurry_injective
     rw [uncurry_natural_left, imageRepHom, uncurry_curry, uncurry_natural_left,
-      MonoidalClosed.comp_eq, uncurry_curry, whiskerLeft_tensorHom_compTranspose,
+      MonoidalClosed.comp_eq, uncurry_curry, CategoryTheory.MonoidalClosed.whiskerLeft_tensorHom_compTranspose,
       imageActionRight_mul, uncurry_curry]
 
 /-- **The morphism of monoid objects from `C` to the internal endomorphism monoid of the image
@@ -423,7 +425,7 @@ variable {C} {D : Mon 𝒜} (e : C ≅ D) {p} {q : 𝟙_ 𝒜 ⟶ D.X} (h : p �
 /-- **An isomorphism of monoid objects carrying one point to the other carries the image of
 left multiplication to the image of left multiplication.** -/
 noncomputable def imageIsoLeft : image (leftMul C p) ≅ image (leftMul D q) :=
-  imageIsoOfConj _ (leftMul_conj e h)
+  Limits.imageIsoOfConj _ (leftMul_conj e h)
 
 omit [BraidedCategory 𝒜] [MonoidalClosed 𝒜] in
 /-- The comparison of the images of left multiplication is compatible with the two image
@@ -431,7 +433,7 @@ inclusions. -/
 @[reassoc (attr := simp)]
 theorem imageIsoLeft_hom_comp_ι :
     (imageIsoLeft e h).hom ≫ image.ι (leftMul D q) = image.ι (leftMul C p) ≫ e.hom.hom :=
-  imageHomOfConj_comp_ι (homIso e) (leftMul_conj e h)
+  Limits.imageHomOfConj_comp_ι (homIso e) (leftMul_conj e h)
 
 /-- **The comparison of the images of left multiplication intertwines the two right actions.** -/
 theorem imageActionRight_comp_imageIsoLeft_hom :
@@ -445,12 +447,12 @@ theorem imageActionRight_comp_imageIsoLeft_hom :
 /-- **An isomorphism of monoid objects carrying one point to the other carries the induced
 representation to the induced representation**, conjugated by the comparison of the images. -/
 theorem imageRep_naturality :
-    e.hom ≫ imageRep D q = imageRep C p ≫ (internalEndCongr (imageIsoLeft e h)).hom := by
+    e.hom ≫ imageRep D q = imageRep C p ≫ (CategoryTheory.MonoidalClosed.internalEndCongr (imageIsoLeft e h)).hom := by
   apply Mon.Hom.ext'
-  change e.hom.hom ≫ imageRepHom D q = imageRepHom C p ≫ internalEndCongrHom (imageIsoLeft e h)
+  change e.hom.hom ≫ imageRepHom D q = imageRepHom C p ≫ CategoryTheory.MonoidalClosed.internalEndCongrHom (imageIsoLeft e h)
   apply uncurry_injective
   rw [uncurry_natural_left, uncurry_natural_left, imageRepHom, imageRepHom, uncurry_curry,
-    uncurry_internalEndCongrHom, whisker_exchange_assoc,
+    CategoryTheory.MonoidalClosed.uncurry_internalEndCongrHom, whisker_exchange_assoc,
     whiskerLeft_curry_ihom_ev_app_assoc, imageActionRight_comp_imageIsoLeft_hom, tensorHom_def]
   simp only [Category.assoc, ← comp_whiskerRight_assoc, Iso.inv_hom_id, id_whiskerRight,
     Category.id_comp]
@@ -458,3 +460,4 @@ theorem imageRep_naturality :
 end LeftMul
 
 end CategoryTheory.Mon
+end Stacks

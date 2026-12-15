@@ -65,15 +65,17 @@ loci of the numerical polynomials partition `T`, and the locus of `P` is the 2-f
 * [Stacks Project, Tag 09DS](https://stacks.math.columbia.edu/tag/09DS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
   (L : Modules.{u, u} B S hS D.X.obj D.X.property)
   [Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -86,7 +88,7 @@ respect to `L`: the full subcategory of `Coh_{X/B}` of the objects `(T, 𝓕)` w
 the big fppf site of `S`.  The condition is inherited along the morphisms of `Coh_{X/B}`, the
 twisted Euler characteristics being constant along them
 (`AlgebraicGeometry.Space.CoherentHom.twistedEuler_eq`). -/
-def hilbertPolynomialCFG : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+def hilbertPolynomialCFG : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
   D.conditionCFG (CoherentObject.HasHilbertPolynomial L P)
     (fun φ h t n => (h (φ.baseScheme t) n).trans (φ.twistedEuler_eq L t n).symm)
 
@@ -102,14 +104,14 @@ every `t ∈ T`. -/
 @[stacks 0DNF "an object `(T ⟶ B, 𝓕)` of `Coh_{X/B}` lies in `Coh^P_{X/B}` iff
 `P(n) = χ(X_t, 𝓕_t ⊗ L_t^{⊗ n})` for all `n ∈ ℤ` and `t ∈ T`"]
 theorem exists_hilbertPolynomialι_obj_eq_iff (A : CoherentObject D) :
-    (∃ X, (CatFiberedInGroupoids.homFunctor (D.hilbertPolynomialι L P)).obj X = A) ↔
+    (∃ X, (CategoryTheory.CatFiberedInGroupoids.homFunctor (D.hilbertPolynomialι L P)).obj X = A) ↔
       ∀ (n : ℤ) (t : A.testScheme), P n = CoherentObject.twistedEuler L A t n :=
   ⟨by rintro ⟨X, rfl⟩ n t; exact X.property t n, fun h => ⟨⟨A, fun t n => h n t⟩, rfl⟩⟩
 
 /-- Every object of `Coh^{P, L}_{X/B}` has Hilbert polynomial `P`. -/
 theorem hasHilbertPolynomial_hilbertPolynomialι_obj (X : (D.hilbertPolynomialCFG L P).val.obj) :
     CoherentObject.HasHilbertPolynomial L P
-      ((CatFiberedInGroupoids.homFunctor (D.hilbertPolynomialι L P)).obj X) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor (D.hilbertPolynomialι L P)).obj X) :=
   X.property
 
 /-- `Coh^P_{X/B} ⊆ Coh_{X/B}` is an open and closed substack: the inclusion
@@ -157,7 +159,7 @@ theorem hilbertPolynomialLocus_decomposition (A : CoherentObject D) :
     (∀ P : ℤ → ℤ, IsClopen (A.hilbertPolynomialLocus L P)) ∧
       (⋃ P : {P : ℤ → ℤ // ∃ p : Polynomial ℚ, ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)},
         A.hilbertPolynomialLocus L P.val) = Set.univ ∧
-      Pairwise (fun P Q : ℤ → ℤ =>
+      _root_.Pairwise (fun P Q : ℤ → ℤ =>
         Disjoint (A.hilbertPolynomialLocus L P) (A.hilbertPolynomialLocus L Q)) ∧
       ∀ (P : ℤ → ℤ) (A' : CoherentObject D) (φ : CoherentHom A' A),
         CoherentObject.HasHilbertPolynomial L P A' ↔
@@ -174,3 +176,4 @@ theorem hilbertPolynomialLocus_decomposition (A : CoherentObject D) :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

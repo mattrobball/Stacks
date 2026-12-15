@@ -41,13 +41,15 @@ supported at an isolated point form a semisimple category: every epimorphism bet
 * [Stacks Project, Tag 0G0C](https://stacks.math.columbia.edu/tag/0G0C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open ExtensionByZeroModules
 
@@ -55,7 +57,7 @@ open ExtensionByZeroModules
 
 section IsolatedPoints
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- **The isolated points of `X`**: the points `x` for which `{x}` is open and closed. -/
 def isolatedPoints : Set X := {x | IsClopen ({x} : Set X)}
@@ -118,7 +120,7 @@ end IsolatedPoints
 
 section Pieces
 
-variable (X : Scheme.{u}) [IsNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
 
 /-- A Noetherian scheme has finitely many isolated points. -/
 instance finite_isolatedPoints : Finite (isolatedPoints X) :=
@@ -161,7 +163,7 @@ lemma eq_of_mem_cohDecompositionOpen {y : X} {i k : Option (Fin (Nat.card (isola
   · exact (hk (hi ▸ (isolatedPointsEnum X i).property)).elim
   · exact congrArg some ((isolatedPointsEnum X).injective (Subtype.ext (hi.symm.trans hk)))
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The support is invariant under isomorphism. -/
 lemma supp_eq_of_iso {M N : X.Modules} (e : M ≅ N) :
     SheafOfModules.supp M = SheafOfModules.supp N := by
@@ -171,7 +173,7 @@ lemma supp_eq_of_iso {M N : X.Modules} (e : M ≅ N) :
   exact ((Scheme.Modules.stalkFunctor X y).mapIso e).isZero_iff
 
 /-- **A morphism between coherent modules with disjoint supports is zero.** -/
-lemma eq_zero_of_disjoint_supp {M N : X.Modules} (hM : M.IsCoherent) (hN : N.IsCoherent)
+lemma eq_zero_of_disjoint_supp {M N : X.Modules} (hM : (Root.SheafOfModules.IsCoherent M)) (hN : (Root.SheafOfModules.IsCoherent N))
     (h : Disjoint (SheafOfModules.supp M) (SheafOfModules.supp N)) (f : M ⟶ N) : f = 0 := by
   have := GroupoidScheme.isQuasicoherent_of_isCoherent M hM
   have := GroupoidScheme.isQuasicoherent_of_isCoherent N hN
@@ -190,13 +192,13 @@ abbrev pieceSummand (i : Option (Fin (Nat.card (isolatedPoints X)))) (M : X.Modu
 /-- The counit `j_! j^* M ⟶ M` for the `i`-th piece. -/
 abbrev pieceSummandCounit (i : Option (Fin (Nat.card (isolatedPoints X)))) (M : X.Modules) :
     pieceSummand i M ⟶ M :=
-  (jShriekAdjunction (cohDecompositionOpen X i) X.ringCatSheaf).counit.app M
+  (ExtensionByZeroModules.jShriekAdjunction (cohDecompositionOpen X i) X.ringCatSheaf).counit.app M
 
 /-- The stalk of `pieceSummand i M` vanishes off the `i`-th piece. -/
 lemma isZero_stalk_pieceSummand (i : Option (Fin (Nat.card (isolatedPoints X)))) (M : X.Modules)
     (y : X) (hy : y ∉ cohDecompositionOpen X i) :
     IsZero ((Scheme.Modules.stalkFunctor X y).obj (pieceSummand i M)) :=
-  (_root_.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff X.ringCatSheaf y _).2
+  (SheafOfModules.isZero_stalkFunctor_obj_iff X.ringCatSheaf y _).2
     (isZero_stalk_jShriek (cohDecompositionOpen X i) X.ringCatSheaf _ y hy)
 
 /-- On the `i`-th piece the counit `pieceSummandCounit i M` is an isomorphism on stalks. -/
@@ -225,8 +227,8 @@ instance isIso_biproduct_desc_pieceSummandCounit (M : X.Modules) :
     ιff.isIso_of_isIso_map _
   have : ι.Additive := ⟨rfl⟩
   let Φ : ∀ y : X, X.Modules ⥤ _ := fun y =>
-    ι ⋙ _root_.AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf y
-  rw [_root_.AlgebraicGeometry.SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map]
+    ι ⋙ SheafOfModules.stalkFunctor X.ringCatSheaf y
+  rw [SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map]
   intro y
   change IsIso ((Φ y).map (biproduct.desc fun i => pieceSummandCounit i M))
   obtain ⟨i, hi⟩ := exists_mem_cohDecompositionOpen y
@@ -238,7 +240,7 @@ instance isIso_biproduct_desc_pieceSummandCounit (M : X.Modules) :
 
 /-- The extension by zero from a piece of the restriction of a coherent module is coherent. -/
 lemma isCoherent_pieceSummand (i : Option (Fin (Nat.card (isolatedPoints X)))) (M : X.Modules)
-    (hM : M.IsCoherent) : (pieceSummand i M).IsCoherent := by
+    (hM : (Root.SheafOfModules.IsCoherent M)) : (Root.SheafOfModules.IsCoherent (pieceSummand i M)) := by
   let p : M ⟶ pieceSummand i M :=
     inv (biproduct.desc fun i => pieceSummandCounit i M) ≫ biproduct.π _ i
   have hsp : pieceSummandCounit i M ≫ p = 𝟙 _ := by
@@ -257,11 +259,11 @@ section IsolatedPoint
 open Stacks.AlgebraicGeometry.DerivedVarieties.Orlov in
 /-- **A module supported at a closed point `x` is the skyscraper of its stalk**: the unit of the
 stalk-skyscraper adjunction is an isomorphism. -/
-lemma isIso_stalkSkyscraperAdjunction_unit_app {X : Scheme.{u}} (x : X)
+lemma isIso_stalkSkyscraperAdjunction_unit_app {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (hx : IsClosed ({x} : Set X)) (M : SheafOfModules.{u} X.ringCatSheaf)
     (hM : SheafOfModules.supp M ⊆ {x}) :
     IsIso ((SheafOfModules.stalkSkyscraperAdjunction X.ringCatSheaf x).unit.app M) := by
-  rw [_root_.AlgebraicGeometry.SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map]
+  rw [SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map]
   intro y
   by_cases hy : y = x
   · subst hy
@@ -275,12 +277,12 @@ lemma isIso_stalkSkyscraperAdjunction_unit_app {X : Scheme.{u}} (x : X)
     exact h0.isIso h1 _
 
 /-- An isolated point is maximal for the specialization order. -/
-lemma isMax_of_isClopen {X : Scheme.{u}} {x : X} (hx : IsClopen ({x} : Set X)) : IsMax x := by
+lemma isMax_of_isClopen {X : AlgebraicGeometry.Scheme.{u}} {x : X} (hx : IsClopen ({x} : Set X)) : IsMax x := by
   intro y hxy
   rw [Set.mem_singleton_iff.mp ((show y ⤳ x from hxy).mem_open hx.isOpen rfl)]
 
 /-- **The local ring at an isolated point of a reduced scheme is a field.** -/
-lemma isField_stalk_of_isClopen {X : Scheme.{u}} [IsReduced X] {x : X}
+lemma isField_stalk_of_isClopen {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] {x : X}
     (hx : IsClopen ({x} : Set X)) :
     IsField (TopCat.Presheaf.stalk (C := RingCat.{u}) X.ringCatSheaf.obj x) :=
   MulEquiv.isField (isField_stalk_of_isMax (isMax_of_isClopen hx))
@@ -288,7 +290,7 @@ lemma isField_stalk_of_isClopen {X : Scheme.{u}} [IsReduced X] {x : X}
 
 /-- **On a reduced scheme, an epimorphism between modules supported at an isolated point
 splits.** -/
-lemma exists_section_of_supp_subset_singleton {X : Scheme.{u}} [IsReduced X] {x : X}
+lemma exists_section_of_supp_subset_singleton {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] {x : X}
     (hx : IsClopen ({x} : Set X)) {M M' : SheafOfModules.{u} X.ringCatSheaf}
     (hM : SheafOfModules.supp M ⊆ {x}) (hM' : SheafOfModules.supp M' ⊆ {x}) (p : M ⟶ M')
     [Epi p] : ∃ s : M' ⟶ M, s ≫ p = 𝟙 M' := by
@@ -320,13 +322,13 @@ section Decomposition
 attribute [local instance 100000] CoherentAbelian.coherentModulesAbelian
 
 /-- The finite biproducts of `Coh(𝒪_X)`, from its abelian structure. -/
-abbrev cohHasFiniteBiproducts (X : Scheme.{u}) :
+abbrev cohHasFiniteBiproducts (X : AlgebraicGeometry.Scheme.{u}) :
     HasFiniteBiproducts (SheafOfModules.CoherentModules X.ringCatSheaf) :=
   Abelian.hasFiniteBiproducts
 
 attribute [local instance] cohHasFiniteBiproducts
 
-variable (X : Scheme.{u}) [IsNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
 
 /-- The pieces of `Coh(𝒪_X)`: the coherent modules supported in one of the open and closed
 pieces of `X`. -/
@@ -383,3 +385,4 @@ end Decomposition
 end AlgebraicGeometry
 
 end
+end Stacks

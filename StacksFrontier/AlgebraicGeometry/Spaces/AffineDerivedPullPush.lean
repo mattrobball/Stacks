@@ -34,25 +34,27 @@ map `E ⊗^L f_*𝒪_X ⟶ Rf_*Lf^*E` is an isomorphism.
 * [Stacks Project, Tag 08GE](https://stacks.math.columbia.edu/tag/08GE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
   Stacks.SmallDerivedCategory.hasColimitsOfShape_discrete_derivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- A bifunctor carries a pair of isomorphisms to an isomorphism. -/
 private lemma isIso_map_prodMk {C D E : Type*} [Category C] [Category D] [Category E]
@@ -222,3 +224,5 @@ def affinePullPushIso (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
   (asIso (affinePullPushMap f hf E)).symm
 
 end AlgebraicGeometry.Space
+end
+end Stacks

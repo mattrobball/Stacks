@@ -37,13 +37,13 @@ has at `y` the coefficient of the pushforward to `X` of `div(fW)` at `j y`. -/
 theorem properPushforward_principalDivisorCycle_apply_of_isOpenImmersion (C : ChowSituation.{u})
     {U X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sU : U ⟶ C.S)
     [LocallyOfFiniteType sU] (j : U ⟶ X) [IsOpenImmersion j] (hU : j ≫ sX = sU)
-    (Wx : X.IdealSheafData) [IsIntegral Wx.subscheme] (I : U.IdealSheafData)
-    [IsIntegral I.subscheme] (hI : I = Wx.comap j) {n m : ℤ}
+    (Wx : X.IdealSheafData) [AlgebraicGeometry.IsIntegral Wx.subscheme] (I : U.IdealSheafData)
+    [AlgebraicGeometry.IsIntegral I.subscheme] (hI : I = Wx.comap j) {n m : ℤ}
     (hnW : schemeDeltaDimension C (Wx.subschemeι ≫ sX) = (n : EInt))
     (hnI : schemeDeltaDimension C (I.subschemeι ≫ sU) = (m : EInt))
     (fW : Wx.subscheme.functionField) (fI : I.subscheme.functionField)
     (hf : ∀ (μ : I.subscheme ⟶ Wx.subscheme) [IsOpenImmersion μ] [IsDominant μ],
-      μ ≫ Wx.subschemeι = I.subschemeι ≫ j → dominantFunctionFieldMap μ fW = fI)
+      μ ≫ Wx.subschemeι = I.subschemeι ≫ j → AlgebraicGeometry.dominantFunctionFieldMap μ fW = fI)
     (y : U) :
     (properPushforward C (I.subschemeι ≫ sU) sU I.subschemeι rfl (m - 1)
         (principalDivisorCycle C (I.subschemeι ≫ sU) hnI fI)).val y =

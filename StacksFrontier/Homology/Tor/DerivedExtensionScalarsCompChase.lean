@@ -26,13 +26,15 @@ under an exact functor with the image of the complex.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Uniqueness of maps into a left derived functor, moved across an isomorphism, tested on the
 objects in the image of a functor surjective on objects. -/
@@ -55,7 +57,7 @@ end CategoryTheory.Functor
 
 /-- A diagram chase in a category: the shape of the composition law of the derived pullback-stalk
 comparison on the image of the homotopy category. -/
-theorem _root_.CategoryTheory.comp_chase_of_eq {E : Type*} [Category* E]
+theorem _root_.Stacks.CategoryTheory.comp_chase_of_eq {E : Type*} [Category* E]
     {A B₁ B₂ B₃ M N Z C₁ C₂ D₁ : E} (lhs : A ⟶ Z) (Γ : A ⟶ M) (θ : M ⟶ N) (α : N ⟶ Z)
     (m₁ : A ⟶ B₁) (m₂ : B₁ ⟶ B₂) (m₃ : B₂ ⟶ B₃) (m₄ : B₃ ⟶ M)
     (hΓ : Γ = m₁ ≫ m₂ ≫ m₃ ≫ m₄)
@@ -92,6 +94,7 @@ theorem comp_chase_of_eq₂ {C : Type*} [Category* C] {A₀ A₁ A₂ B₁ B₂ 
 end CategoryTheory
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- The composition law of the comparison of derived with degreewise extension of scalars,
 followed by identifications of complexes: the chase behind the composition law of the derived
@@ -200,6 +203,7 @@ theorem comparison_comp_chase {R₀ R' R'' : CommRingCat.{u}}
 end CochainComplex.DerivedExtensionScalars
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- A degreewise composition law for the extension-of-scalars comparisons of three functors to
 modules gives the composition law of the induced comparisons of complexes. -/
@@ -264,6 +268,7 @@ theorem mapHomologicalComplex_comp_inv_app_eq {R₀ R' R'' : CommRingCat.{u}}
 end CochainComplex.DerivedExtensionScalars
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 
 /-- A composite of two functors sends an identity, given as any morphism equal to it, to an
@@ -408,3 +413,4 @@ theorem mapDerivedCategoryFactors_inv_app_comp_map {𝒜 𝒜' 𝒜'' ℬ : Type
   exact mapDerivedCategoryFactors_inv_app_comp_quotient_map F _ _ _ w₁ hw₁ w₁₂ hw₁₂ _ rfl
 
 end CategoryTheory.Functor
+end Stacks

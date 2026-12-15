@@ -32,13 +32,15 @@ require `g` to be quasi-compact and quasi-separated, which the source does not a
 * [Stacks Project, Tag 05PD](https://stacks.math.columbia.edu/tag/05PD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `g : X' ⟶ X` is flat and its image contains every weakly associated point of a
 quasi-coherent `𝒪_X`-module `F`, then the canonical map `F ⟶ g_* g^* F` is injective.
@@ -48,9 +50,9 @@ At a weakly associated point `x = g x'` the stalk of the map is injective by
 at the weakly associated points of the source suffices by
 `AlgebraicGeometry.mono_of_stalk_injective_on_weaklyAssociatedPoints_of_source_quasicoherent`. -/
 theorem mono_pullbackPushforwardUnit_of_weaklyAssociatedPoints_subset_range
-    {X' X : Scheme.{u}} (g : X' ⟶ X) [Flat g] (F : X.Modules) [F.IsQuasicoherent]
+    {X' X : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) [AlgebraicGeometry.Flat g] (F : X.Modules) [F.IsQuasicoherent]
     (hWA : Stacks.Divisors.weaklyAssociatedPoints F ⊆ Set.range g.base) :
-    Mono ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F) := by
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F) := by
   let : ((𝟭 X.Modules).obj F).IsQuasicoherent := inferInstanceAs F.IsQuasicoherent
   apply mono_of_stalk_injective_on_weaklyAssociatedPoints_of_source_quasicoherent
   intro x hx
@@ -62,3 +64,4 @@ theorem mono_pullbackPushforwardUnit_of_weaklyAssociatedPoints_subset_range
 end AlgebraicGeometry
 
 end
+end Stacks

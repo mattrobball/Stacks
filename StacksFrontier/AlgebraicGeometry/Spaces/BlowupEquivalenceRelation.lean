@@ -118,9 +118,10 @@ universal property before the uniqueness statement is applied.
 * [Stacks Project, Tag 01O3](https://stacks.math.columbia.edu/tag/01O3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -303,3 +304,4 @@ theorem normalisation_of_isEquivalenceRelation_post_reesProj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,23 +39,23 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- An isomorphism `Q₁(E) ≅ Q₁(F)` between the classes of two cochain complexes in one chosen
 derived category gives an isomorphism `Q₂(E) ≅ Q₂(F)` in another, by conjugating with the
 identification `StacksDraft.DerivedModel.modelCompQIso` of the two localization functors. -/
-def qObjIsoOfModel (h₁ : HasDerivedCategory.{w} C) (h₂ : HasDerivedCategory.{z} C)
+def _root_.Stacks.StacksDraft.DerivedModel.qObjIsoOfModel (h₁ : HasDerivedCategory.{w} C) (h₂ : HasDerivedCategory.{z} C)
     {E F : CochainComplex C ℤ}
     (e : (@DerivedCategory.Q C _ _ h₁).obj E ≅ (@DerivedCategory.Q C _ _ h₁).obj F) :
     (@DerivedCategory.Q C _ _ h₂).obj E ≅ (@DerivedCategory.Q C _ _ h₂).obj F :=
-  ((modelCompQIso h₁ h₂).app E).symm ≪≫ (modelEquiv h₁ h₂).functor.mapIso e ≪≫
-    (modelCompQIso h₁ h₂).app F
+  ((Stacks.StacksDraft.DerivedModel.modelCompQIso h₁ h₂).app E).symm ≪≫ (Stacks.StacksDraft.DerivedModel.modelEquiv h₁ h₂).functor.mapIso e ≪≫
+    (Stacks.StacksDraft.DerivedModel.modelCompQIso h₁ h₂).app F
 
 /-- Being isomorphic to the class of a fixed cochain complex `F` does not depend on the chosen
 derived category, for objects `K`, `L` represented by the same complex `E`. -/
-private theorem nonempty_iso_iff_of_model (h₁ : HasDerivedCategory.{w} C)
+private theorem _root_.Stacks.StacksDraft.DerivedModel.nonempty_iso_iff_of_model (h₁ : HasDerivedCategory.{w} C)
     (h₂ : HasDerivedCategory.{z} C) {E F : CochainComplex C ℤ}
     {K : @DerivedCategory C _ _ h₁} {L : @DerivedCategory C _ _ h₂}
     (e₁ : (@DerivedCategory.Q C _ _ h₁).obj E ≅ K) (e₂ : (@DerivedCategory.Q C _ _ h₂).obj E ≅ L) :
     Nonempty (K ≅ (@DerivedCategory.Q C _ _ h₁).obj F) ↔
       Nonempty (L ≅ (@DerivedCategory.Q C _ _ h₂).obj F) :=
-  ⟨fun ⟨e⟩ => ⟨e₂.symm ≪≫ qObjIsoOfModel h₁ h₂ (e₁ ≪≫ e)⟩,
-    fun ⟨e⟩ => ⟨e₁.symm ≪≫ qObjIsoOfModel h₂ h₁ (e₂ ≪≫ e)⟩⟩
+  ⟨fun ⟨e⟩ => ⟨e₂.symm ≪≫ Stacks.StacksDraft.DerivedModel.qObjIsoOfModel h₁ h₂ (e₁ ≪≫ e)⟩,
+    fun ⟨e⟩ => ⟨e₁.symm ≪≫ Stacks.StacksDraft.DerivedModel.qObjIsoOfModel h₂ h₁ (e₂ ≪≫ e)⟩⟩
 
 end StacksDraft.DerivedModel
 
@@ -64,14 +64,14 @@ namespace StacksDraft.Perfect
 /-- **Perfectness over a ring does not depend on the chosen derived category.** If an object `K`
 of one chosen derived category of `R`-modules and an object `L` of another are both represented by
 the same cochain complex `E`, then `K` is perfect if and only if `L` is. -/
-theorem isPerfect_iff_of_model {R : Type u} [Ring R]
+theorem _root_.Stacks.StacksDraft.Perfect.isPerfect_iff_of_model {R : Type u} [Ring R]
     (h₁ : HasDerivedCategory.{w} (ModuleCat.{v} R))
     (h₂ : HasDerivedCategory.{z} (ModuleCat.{v} R)) {E : CochainComplex (ModuleCat.{v} R) ℤ}
     {K : @DerivedCategory (ModuleCat.{v} R) _ _ h₁} {L : @DerivedCategory (ModuleCat.{v} R) _ _ h₂}
     (e₁ : (@DerivedCategory.Q (ModuleCat.{v} R) _ _ h₁).obj E ≅ K)
     (e₂ : (@DerivedCategory.Q (ModuleCat.{v} R) _ _ h₂).obj E ≅ L) :
-    @IsPerfect R _ h₁ K ↔ @IsPerfect R _ h₂ L := by
-  simp only [IsPerfect, DerivedModel.nonempty_iso_iff_of_model h₁ h₂ e₁ e₂]
+    @Stacks.StacksDraft.Perfect.IsPerfect R _ h₁ K ↔ @Stacks.StacksDraft.Perfect.IsPerfect R _ h₂ L := by
+  simp only [Stacks.StacksDraft.Perfect.IsPerfect, Stacks.StacksDraft.DerivedModel.nonempty_iso_iff_of_model h₁ h₂ e₁ e₂]
 
 end StacksDraft.Perfect
 

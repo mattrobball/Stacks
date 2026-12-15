@@ -161,8 +161,8 @@ theorem rankPullbackData {X Y : TopCat.{u}} (f : X ⟶ Y)
     (φ : S ⟶ ((Opens.map f).sheafPushforwardContinuous RingCat _ _).obj R)
     [(SheafOfModules.pushforward φ).IsRightAdjoint]
     (M : SheafOfModules.{u} S) (r : ℕ)
-    (h : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((SheafOfModules.pullback φ).obj M) r := by
   obtain ⟨q, hq, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
   choose G hG eUnit eM using fun i ↦ exists_pullbackOver f φ M (q.X i)

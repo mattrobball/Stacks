@@ -32,9 +32,10 @@ shift leaves a dualizing complex dualizing.
 * [Stacks Project, Tag 0BZL](https://stacks.math.columbia.edu/tag/0BZL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -72,3 +73,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

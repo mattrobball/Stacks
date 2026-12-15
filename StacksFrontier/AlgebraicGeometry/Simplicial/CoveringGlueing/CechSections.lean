@@ -18,13 +18,15 @@ the Čech object given by the constant maps `[0] ⟶ [1]`.
 * `AlgebraicGeometry.RingedSite.CoveringGlueing.cechEdgeLift`: the arrow `u_{ij}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite.CoveringGlueing
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, u, u}} [HasPullbacks X.C] {X₀ : X.C} {ι : Type u} {U : ι → X.C}
   (f : ∀ i, U i ⟶ X₀)
@@ -62,7 +64,7 @@ def cechEdgeCone (i j : ι) :
 
 /-- The arrow from the fibre product `U_i ×_X U_j` to the twofold product. -/
 def cechEdgeLift (i j : ι) :
-    pullback (f i) (f j) ⟶ (((cechLift f).obj (op ⦋1⦌)).obj (cechEdge f i j)).V.left :=
+    Limits.pullback (f i) (f j) ⟶ (((cechLift f).obj (op ⦋1⦌)).obj (cechEdge f i j)).V.left :=
   (Pi.lift (cechEdgeCone f i j) :
     Over.mk (pullback.fst (f i) (f j) ≫ f i) ⟶ ∏ᶜ ((family f).obj ∘ cechEdge f i j)).left
 
@@ -125,3 +127,4 @@ theorem cechEdgeLift_comp_face_one (i j : ι) :
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

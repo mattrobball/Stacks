@@ -41,10 +41,11 @@ below.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u w t vF uF vG uG
 
 /-! ### Fibres of a category of elements -/
@@ -438,3 +439,4 @@ public theorem isIso_of_isSmooth_of_tangent_bijective
 end
 
 end Deformation
+end Stacks

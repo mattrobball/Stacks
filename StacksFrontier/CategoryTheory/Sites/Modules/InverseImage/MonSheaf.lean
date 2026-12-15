@@ -54,14 +54,16 @@ identity on sections.
 * [Stacks Project, Tag 00YV](https://stacks.math.columbia.edu/tag/00YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- Internal algebraic objects in sheaves of sets are taken for the `⨯` products.
 open scoped Stacks.SheafLimitsProd
 
 namespace CategoryTheory.Sites
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
 
 universe v u v' u' w
@@ -322,3 +324,4 @@ end MonSheaf
 end CategoryTheory.Sites
 
 end
+end Stacks

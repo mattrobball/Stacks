@@ -60,15 +60,17 @@ structures.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe v w u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The map of global functions induced by a composite `f ≫ h` of morphisms of the slice is the
@@ -78,7 +80,7 @@ theorem appTopGamma_comp_apply {x : 𝒳} {U V W : Over x} (f : U ⟶ V) (h : V 
     ((BigFppfOver.toScheme B S hS).map (p.map f.left)).appTop.hom
         (((BigFppfOver.toScheme B S hS).map (p.map h.left)).appTop.hom b) =
       ((BigFppfOver.toScheme B S hS).map (p.map (f ≫ h).left)).appTop.hom b := by
-  rw [Over.comp_left, p.map_comp, CategoryTheory.Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [Over.comp_left, p.map_comp, CategoryTheory.Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- The map of global functions induced by an identity of the slice is the identity. -/
@@ -100,7 +102,7 @@ theorem appTopGamma_comp_apply_of_eq {x : 𝒳} {U V W : Over x} (f : U ⟶ V) (
 /-- Restriction of sections of a sheaf of modules along a morphism `f : U ⟶ V` of the slice is
 semilinear along the map of global functions induced by `f`, for module structures over the rings
 of global functions whose actions agree with those of the rings of sections by `hV` and `hU`. -/
-theorem restrictₛₗ_smul_appTopGamma (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem restrictₛₗ_smul_appTopGamma (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     (N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
     {U V : Over x} (f : U ⟶ V)
     [Module Γ((BigFppfOver.toScheme B S hS).obj (p.obj V.left), ⊤) (N.val.obj (op V))]
@@ -120,7 +122,7 @@ theorem restrictₛₗ_smul_appTopGamma (hp : p.IsFiberedInGroupoids) {x : 𝒳}
 a sheaf of modules over `U` are a module over the global functions on `V` through `f` and over
 those on `W` through `k`, and the algebra structure of the global functions on `V` over those on
 `W` is the map induced by `h`, then these structures form a scalar tower. -/
-theorem isScalarTower_appTopGamma (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem isScalarTower_appTopGamma (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     (N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
     {U V W : Over x} (f : U ⟶ V) (h : V ⟶ W) (k : U ⟶ W) (hk : f ≫ h = k)
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
@@ -148,7 +150,7 @@ affine, there is a ring isomorphism from the tensor product of the rings of glob
 `Yi` and `Yj` over that on `T` to the ring of global functions on the fibre product, taking
 `b ⊗ₜ 1` to the image of `b` along the first projection and `1 ⊗ₜ c` to the image of `c` under
 the algebra structure given by the second projection. -/
-theorem exists_ringEquivTensorGamma_of_isPullback (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem exists_ringEquivTensorGamma_of_isPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     {T Yi Yj Pb : Over x} {fst : Pb ⟶ Yi} {snd : Pb ⟶ Yj} {gi : Yi ⟶ T} {gj : Yj ⟶ T}
     (h : IsPullback fst snd gi gj)
     (hT : IsAffineOver B S hS (p.obj T.left)) (hYi : IsAffineOver B S hS (p.obj Yi.left))
@@ -210,7 +212,7 @@ theorem exists_ringEquivTensorGamma_of_isPullback (hp : p.IsFiberedInGroupoids) 
 linear map, over the ring of global functions on `T`, from the sections over `T` to the product of
 the sections over the `Y i`, where the sections over `Y i` are a module over that ring through
 the map induced by `g i` as `hY` says. -/
-theorem exists_piRestrictₛₗ_linear (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem exists_piRestrictₛₗ_linear (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     (N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
     {T : Over x} {ι : Type*} (Y : ι → Over x) (g : ∀ i, Y i ⟶ T)
     [Module Γ((BigFppfOver.toScheme B S hS).obj (p.obj T.left), ⊤) (N.val.obj (op T))]
@@ -234,3 +236,4 @@ theorem exists_piRestrictₛₗ_linear (hp : p.IsFiberedInGroupoids) {x : 𝒳}
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

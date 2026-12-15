@@ -36,25 +36,27 @@ This is the first half of the proof of Stacks 0CWC: the chart over which purity 
 * [Stacks Project, Tag 0CWC](https://stacks.math.columbia.edu/tag/0CWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 private local instance (priority := high) hasPullbacks_presheaf_elementaryChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 private local instance (priority := high) hasPullback_presheaf_elementaryChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_elementaryChart B S hS).has_limit _
@@ -68,26 +70,26 @@ isomorphism of residue fields at the point `a₀` of `A`, which lies over `y`, a
 fibre product `P` of `f` and `q ≫ b₀` and every morphism `s : h_{Y'} ⟶ P` over `r` and `h`,
 every point of `|P|` over `a₀` lies in the image of `s`. -/
 theorem exists_elementary_chart_projective_sections_covering_baseChange_fibre
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (𝓕 : Modules.{u, u} B S hS X hX) (y : points B S hS Y)
     (hfp : IsFinitePresentation B S hS f)
-    (hqc : 𝓕.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite 𝓕))
     (h𝓕fp : SheafOfModules.IsFinitePresentationOnSite 𝓕)
     (hflat : IsFlatOver B S hS hX f 𝓕) :
     ∃ (V₀ : BigFppfOver B S hS) (b₀ : yoneda.obj V₀ ⟶ Y) (U : SmallEtale B S hS X)
       (A Y' : BigFppfOver B S hS) (q : A ⟶ V₀) (r : Y' ⟶ (SmallEtale.toOver B S hS X).obj U)
       (h : Y' ⟶ A) (a₀ : (BigFppfOver.toScheme B S hS).obj A),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b₀ ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
       IsIso (((BigFppfOver.toScheme B S hS).map q).residueFieldMap a₀) ∧
       pointsMap B S hS _ (yoneda.map q ≫ b₀)
         ((pointsEquivScheme B S hS A).symm a₀) = y ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y') ∧
-      Etale ((BigFppfOver.toScheme B S hS).map r) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y') ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) ∧
       (yoneda.map r ≫ U.obj.hom) ≫ f = yoneda.map h ≫ yoneda.map q ≫ b₀ ∧
       (∀ {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : P ⟶ X} {pA : P ⟶ yoneda.obj A}
         (_ : IsPullback pX pA f (yoneda.map q ≫ b₀)) (s : yoneda.obj Y' ⟶ P)
@@ -95,7 +97,7 @@ theorem exists_elementary_chart_projective_sections_covering_baseChange_fibre
         (ξ : points B S hS P),
         pointsToScheme B S hS A (pointsMap B S hS P pA ξ) = a₀ →
         ξ ∈ Set.range (pointsMap B S hS _ s)) ∧
-      (let M := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+      (let M := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
            (restrictToChart B S hS hX 𝓕 U)
        letI : Module Γ((BigFppfOver.toScheme B S hS).obj A, ⊤) Γ(M, ⊤) :=
          Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map h).appTop.hom
@@ -108,9 +110,9 @@ theorem exists_elementary_chart_projective_sections_covering_baseChange_fibre
   -- The base change `W₀ = X ×_Y V₀` and an affine étale chart of it covering the fibre.
   have sq : IsPullback (pullback.fst f b₀) (pullback.snd f b₀) f b₀ :=
     IsPullback.of_hasPullback f b₀
-  have hW : IsAlgebraicSpace B S hS (pullback f b₀) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback f b₀) :=
     isAlgebraicSpace_pullback B S hS f b₀ hX (isAlgebraicSpace_yoneda B S hS V₀) hY
-  have hpr₁E : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hpr₁E : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst f b₀) :=
     presheaf_of_isPullback B S hS sq.flip hbE
   have hpr₂qc : IsQuasiCompact B S hS (pullback.snd f b₀) :=
@@ -119,9 +121,9 @@ theorem exists_elementary_chart_projective_sections_covering_baseChange_fibre
     isCompact_setFibre_of_isQuasiCompact B S hS hW (isAlgebraicSpace_yoneda B S hS V₀)
       (pullback.snd f b₀) hpr₂qc pv
   obtain ⟨Z, c, hZaff, hcE, hcover⟩ :=
-    exists_affine_etale_chart_of_isCompact B S hS (pullback f b₀) hW hTcompact
+    exists_affine_etale_chart_of_isCompact B S hS (Limits.pullback f b₀) hW hTcompact
   have hmul := isMultiplicative_presheaf_etale B S hS
-  have hgE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hgE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (c ≫ pullback.fst f b₀) :=
     MorphismProperty.comp_mem _ _ _ hcE hpr₁E
   let U : SmallEtale B S hS X := ⟨CostructuredArrow.mk (c ≫ pullback.fst f b₀), hgE⟩
@@ -131,14 +133,14 @@ theorem exists_elementary_chart_projective_sections_covering_baseChange_fibre
   have hsq : U.obj.hom ≫ f = yoneda.map k₀ ≫ V.obj.hom := by
     change (c ≫ pullback.fst f b₀) ≫ f = yoneda.map k₀ ≫ b₀
     rw [hk₀, Category.assoc, Category.assoc, sq.w]
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X).obj U)) := hZaff
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y).obj V)) := hV₀aff
   -- The morphism of charts is of finite presentation.
   have hk₀fp : FinitePresentation ((BigFppfOver.toScheme B S hS).map k₀) :=
     ⟨hfp.1 _ _ U.obj.hom V.obj.hom k₀ U.property V.property hsq.symm,
-      (quasiCompact_iff_compactSpace _).mpr inferInstance, inferInstance⟩
+      (AlgebraicGeometry.quasiCompact_iff_compactSpace _).mpr inferInstance, inferInstance⟩
   set vs := pointsToScheme B S hS V₀ v with hvs
   -- The pointed elementary form of Stacks 05KW on the chart morphism.
   obtain ⟨Y', A, r, q, h, a₀, hrE, hqE, hcomm, hqa, hres, hY'aff, hAaff, hcov, hproj⟩ :=
@@ -165,7 +167,7 @@ theorem exists_elementary_chart_projective_sections_covering_baseChange_fibre
   · rw [pointsMap_comp_apply, hqv, hv]
   -- The fibre of an arbitrary base change over `a₀` is covered.
   intro P pX pA sqP s hsX hsA ξ hξ
-  let φ : P ⟶ pullback f b₀ := pullback.lift pX (pA ≫ yoneda.map q) (by
+  let φ : P ⟶ Limits.pullback f b₀ := pullback.lift pX (pA ≫ yoneda.map q) (by
     rw [sqP.w, Category.assoc])
   have hφ₁ : φ ≫ pullback.fst f b₀ = pX := pullback.lift_fst _ _ _
   have hφ₂ : φ ≫ pullback.snd f b₀ = pA ≫ yoneda.map q := pullback.lift_snd _ _ _
@@ -201,3 +203,4 @@ theorem exists_elementary_chart_projective_sections_covering_baseChange_fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

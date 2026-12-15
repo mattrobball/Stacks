@@ -27,7 +27,7 @@ an algebraic space.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open CategoryTheory.Localization _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d c u
 
@@ -72,7 +72,7 @@ instance : (KFlatComplexes R).IsMonoidal where
 abbrev kFlatQuotient :
     (KFlatComplexes R).FullSubcategory ⥤
       (kFlatObjects (curriedTensor (Mod R))).FullSubcategory :=
-  ObjectProperty.complexSubcategoryQuotient (kFlatObjects (curriedTensor (Mod R)))
+  CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects (curriedTensor (Mod R)))
 
 end Stacks.SheafOfModules.DerivedMonoidalGeneral
 

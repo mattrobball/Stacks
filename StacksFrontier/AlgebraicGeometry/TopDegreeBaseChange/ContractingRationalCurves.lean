@@ -97,12 +97,12 @@ variable {X Y : Scheme.{u}}
 
 /-- `R¹ f_* 𝒪_X`, the first higher direct image of the structure sheaf. -/
 abbrev firstDirectImageStructureSheaf (f : X ⟶ Y) : Y.Modules :=
-  ((Scheme.Modules.pushforward f).rightDerivedPlus 1).obj (SheafOfModules.unit X.ringCatSheaf)
+  ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 1)).obj (SheafOfModules.unit X.ringCatSheaf)
 
 /-- `H¹(Z, 𝒪_Z)`, the first cohomology of the structure sheaf of a scheme, as a module over
 `Γ(Z, ⊤)`. -/
 abbrev firstCohomologyStructureSheaf (Z : Scheme.{u}) : ModuleCat.{u} Γ(Z, ⊤) :=
-  ((moduleGlobalSections Z).rightDerivedPlus 1).obj (SheafOfModules.unit Z.ringCatSheaf)
+  ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections Z) 1)).obj (SheafOfModules.unit Z.ringCatSheaf)
 
 /-- **The base-change clause quoted by [Stacks, Tags 0E7F] and [0E7G]**: the formation of
 `R¹ f_* 𝒪_X` commutes with an arbitrary base change `g : Y' ⟶ Y`, so that the pullback of
@@ -264,13 +264,13 @@ theorem isZero_firstDirectImage_structureSheaf_restrict {X Y : Scheme.{u}} (f : 
     IsZero (firstDirectImageStructureSheaf (f ∣_ V)) := by
   have h1 : IsZero ((Scheme.Modules.restrictFunctor V.ι).obj
       (firstDirectImageStructureSheaf f)) := Functor.map_isZero _ h
-  have h2 : IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus ((1 : ℕ) : ℤ)).obj
+  have h2 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) ((1 : ℕ) : ℤ))).obj
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj (SheafOfModules.unit X.ringCatSheaf))) :=
     IsZero.of_iso h1
       (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f V 1
         (SheafOfModules.unit X.ringCatSheaf))
   exact IsZero.of_iso h2
-    (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus 1).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) 1)).mapIso
       (Scheme.Modules.restrictUnitIso (f ⁻¹ᵁ V).ι)).symm
 
 end

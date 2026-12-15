@@ -44,7 +44,7 @@ A section `u` of `L ^⊗ n` over an open `U ⊆ X` has, for every `j`, a `(j+1)`
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.ModuleStalk
 open Stacks.AmpleEventualGeneration (tensorPowAdd)
 open Stacks.NonvanishingLocusRestrict (nonvanishingLocusOn mem_nonvanishingLocusOn_iff

@@ -84,6 +84,7 @@ the two global sections functors identified across the equivalence — is
 `StacksFrontier/AlgebraicGeometry/Crystalline/SmallSite/Formula07MKRestrictSections.lean`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -93,7 +94,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -346,3 +347,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

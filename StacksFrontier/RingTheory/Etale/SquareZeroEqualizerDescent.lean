@@ -70,11 +70,13 @@ base change over `A` that Stacks 05YT asks for.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {B B₀ : Type*} [CommRing B] [CommRing B₀] {q : B →+* B₀} (hq : Function.Surjective q)
 
@@ -103,6 +105,7 @@ lemma moduleOfKerSMul_smul (Q : Type*) [AddCommGroup Q] [Module B Q]
 end RingHom
 
 namespace Module.FaithfullyFlat
+open scoped _root_.Module _root_.Module.FaithfullyFlat
 
 variable {R S N : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup N]
 
@@ -255,6 +258,7 @@ end Descent
 end Module.FaithfullyFlat
 
 namespace RingHom
+open scoped _root_.RingHom
 
 section FlatKernel
 
@@ -997,3 +1001,4 @@ theorem RingHom.eqLocus_etale_faithfullyFlat_isPushout {A₀ B B₀ C C₀ D D�
       (RingHom.ext fun a => a.property) hfd₀ qB qC hqB ψ hψ φ hφψ hsq
       (SquareZeroEqualizerDescent.ker_eq_map_of_comp_eq hφff.injective hφψ hJs _ hN hdesc hqB)
       d₀' d₁' hd₀ hd₁ hC hK₀
+end Stacks

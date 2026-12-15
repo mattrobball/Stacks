@@ -81,6 +81,7 @@ No tag attribute is placed: this is the form of [Stacks, Tag 07L2] the proof of
 * [Stacks Project, Tag 07H6](https://stacks.math.columbia.edu/tag/07H6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -93,6 +94,7 @@ attribute [local instance high]
 universe u v w
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 /-! ### Base change of a divided power polynomial algebra along a divided power morphism -/
 
@@ -266,7 +268,7 @@ end DividedPowers
 
 namespace Crystalline
 
-open CategoryTheory DividedPowers Simplicial
+open _root_.CategoryTheory DividedPowers _root_.DividedPowers Simplicial
 
 /-! ### Divided power morphisms out of the envelope of a polynomial presentation -/
 
@@ -816,3 +818,4 @@ end Degree
 end Crystalline
 
 end
+end Stacks

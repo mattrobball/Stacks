@@ -10,6 +10,7 @@ Every `b : ℕ → ℕ` is dominated termwise by a strictly monotone sequence.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksDraft.InverseSystem
 
 /-- Every sequence of naturals is dominated termwise by a strictly monotone one. -/
@@ -23,3 +24,4 @@ theorem exists_strict_majorant (b : ℕ → ℕ) :
   | succ n => exact le_max_right _ _
 
 end StacksDraft.InverseSystem
+end Stacks

@@ -5,6 +5,7 @@ public import StacksFrontier.Homology.Perfect.DerivedReduction
 public import StacksFrontier.RingTheory.Flat.ShortExact
 import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -62,7 +63,7 @@ the degreewise short exactness of the Mayer–Vietoris sequence is the module-th
 
 universe u v
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -242,13 +243,13 @@ private theorem bijective_cofanMap_quotient (I : Ideal R)
     {P : ι → CochainComplex (ModuleCat.{max u v} R) ℤ}
     {S : CochainComplex (ModuleCat.{max u v} R) ℤ} (j : ∀ i, P i ⟶ S)
     (hc : IsColimit (Cofan.mk S j)) :
-    Function.Bijective (cofanMap K fun i => DerivedCategory.Q.map
+    Function.Bijective (CategoryTheory.cofanMap K fun i => DerivedCategory.Q.map
       (((quotientFunctor I).mapHomologicalComplex (ComplexShape.up ℤ)).map (j i))) := by
   let D := totalDerivedExtensionScalars.{u, u, v} (Ideal.Quotient.mk I)
   let adj := @derivedExtensionScalarsAdjunction.{u, u, v} R (R ⧸ I) _ _
     (Ideal.Quotient.mk I) _ _ D.functor D.comparison D.isLeftDerived
   have : D.functor.Additive := adj.left_adjoint_additive
-  have hcomp : IsCompactObject.{max u v} (D.functor.obj K) :=
+  have hcomp : CategoryTheory.IsCompactObject.{max u v} (D.functor.obj K) :=
     (isPerfect_iff_isCompactObject_max _).mp hK
   have : PreservesColimitsOfShape (Discrete ι)
       (DerivedCategory.Q (C := ModuleCat.{max u v} (R ⧸ I))) :=
@@ -259,8 +260,8 @@ private theorem bijective_cofanMap_quotient (I : Ideal R)
     (Ideal.Quotient.mk I)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q
   have hc' : IsColimit (Cofan.mk (H.obj S) fun i => H.map (j i)) :=
     (isColimitMapCoconeCofanMkEquiv H P j) (isColimitOfPreserves H hc)
-  exact bijective_cofanMap_of_natIso K (ordinaryReductionRestrictionIso I) j
-    (bijective_cofanMap_of_adjunction adj K hcomp _ hc')
+  exact CategoryTheory.bijective_cofanMap_of_natIso K (ordinaryReductionRestrictionIso I) j
+    (CategoryTheory.bijective_cofanMap_of_adjunction adj K hcomp _ hc')
 
 /-- The shifted form of `bijective_cofanMap_quotient`, obtained by pushing the colimit cofan
 through the shift functor. -/
@@ -272,14 +273,14 @@ private theorem bijective_cofanMap_quotient_shift (I : Ideal R)
     {P : ι → CochainComplex (ModuleCat.{max u v} R) ℤ}
     {S : CochainComplex (ModuleCat.{max u v} R) ℤ} (j : ∀ i, P i ⟶ S)
     (hc : IsColimit (Cofan.mk S j)) (n : ℤ) :
-    Function.Bijective (cofanMap K fun i => (DerivedCategory.Q.map
+    Function.Bijective (CategoryTheory.cofanMap K fun i => (DerivedCategory.Q.map
       (((quotientFunctor I).mapHomologicalComplex (ComplexShape.up ℤ)).map (j i)))⟦n⟧') := by
   let F := shiftFunctor (CochainComplex (ModuleCat.{max u v} R) ℤ) n
   let H := (quotientFunctor.{u, max u v} I).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
     DerivedCategory.Q
   have hc' : IsColimit (Cofan.mk (F.obj S) fun i => F.map (j i)) :=
     (isColimitMapCoconeCofanMkEquiv F P j) (isColimitOfPreserves F hc)
-  exact bijective_cofanMap_of_natIso K (H.commShiftIso n) j
+  exact CategoryTheory.bijective_cofanMap_of_natIso K (H.commShiftIso n) j
     (bijective_cofanMap_quotient I K hK _ hc')
 
 /-! ### The termwise binary product of complexes -/
@@ -361,10 +362,10 @@ target using the two projections and reassemble with `productComplex_id`. -/
 private theorem surjective_cofanMap_productComplex (K : DerivedCategory (ModuleCat.{v} R))
     {ι : Type*} [DecidableEq ι] {P Q : ι → CochainComplex (ModuleCat.{v} R) ℤ}
     {S T : CochainComplex (ModuleCat.{v} R) ℤ} (j : ∀ i, P i ⟶ S) (k : ∀ i, Q i ⟶ T)
-    (hj : Function.Surjective (cofanMap K fun i => DerivedCategory.Q.map (j i)))
-    (hk : Function.Surjective (cofanMap K fun i => DerivedCategory.Q.map (k i))) :
+    (hj : Function.Surjective (CategoryTheory.cofanMap K fun i => DerivedCategory.Q.map (j i)))
+    (hk : Function.Surjective (CategoryTheory.cofanMap K fun i => DerivedCategory.Q.map (k i))) :
     Function.Surjective
-      (cofanMap K fun i => DerivedCategory.Q.map (productComplexMap (j i) (k i))) := by
+      (CategoryTheory.cofanMap K fun i => DerivedCategory.Q.map (productComplexMap (j i) (k i))) := by
   intro f
   obtain ⟨a, ha⟩ := hj (f ≫ DerivedCategory.Q.map (productComplexFst S T))
   obtain ⟨b, hb⟩ := hk (f ≫ DerivedCategory.Q.map (productComplexSnd S T))
@@ -384,7 +385,7 @@ private theorem surjective_cofanMap_productComplex (K : DerivedCategory (ModuleC
       Preadditive.rightComp K (DerivedCategory.Q.map (productComplexInl (P i) (Q i)))) a +
     DirectSum.map (fun i =>
       Preadditive.rightComp K (DerivedCategory.Q.map (productComplexInr (P i) (Q i)))) b, ?_⟩
-  rw [map_add, cofanMap_naturality K _ _ _ _ hl, cofanMap_naturality K _ _ _ _ hr, ha, hb,
+  rw [map_add, CategoryTheory.cofanMap_naturality K _ _ _ _ hl, CategoryTheory.cofanMap_naturality K _ _ _ _ hr, ha, hb,
     Category.assoc, Category.assoc, ← Preadditive.comp_add, ← Functor.map_comp,
     ← Functor.map_comp, ← Functor.map_add, productComplex_id, CategoryTheory.Functor.map_id,
     Category.comp_id]
@@ -502,7 +503,7 @@ private theorem surjective_cofanMap_sigma_ι_of_reductions (I J : Ideal R) (hIJ 
       ((totalDerivedExtensionScalars.{u, u, v} (Ideal.Quotient.mk (I ⊔ J))).functor.obj K))
     {ι : Type (max u v)} [DecidableEq ι] (P : ι → CochainComplex (ModuleCat.{max u v} R) ℤ)
     [∀ i n, Module.Flat R ((P i).X n)] :
-    Function.Surjective (cofanMap K fun i => DerivedCategory.Q.map (Sigma.ι P i)) := by
+    Function.Surjective (CategoryTheory.cofanMap K fun i => DerivedCategory.Q.map (Sigma.ι P i)) := by
   have : ∀ n, Module.Flat R ((∐ P).X n) := flat_coproduct_complex P
   let T (i : ι) := DerivedCategory.triangleOfSES
     (quotientComplexShortComplex_shortExact I J hIJ (P i))
@@ -512,7 +513,7 @@ private theorem surjective_cofanMap_sigma_ι_of_reductions (I J : Ideal R) (hIJ 
     (quotientComplexShortComplex_shortExact I J hIJ (P i))
     (quotientComplexShortComplex_shortExact I J hIJ (∐ P))
     (quotientComplexShortComplexMap I J (Sigma.ι P i))
-  apply surjective_cofanMap_of_triangleHom K T U φ
+  apply CategoryTheory.surjective_cofanMap_of_triangleHom K T U φ
     (fun i => DerivedCategory.triangleOfSES_distinguished _)
     (DerivedCategory.triangleOfSES_distinguished _)
   · exact surjective_cofanMap_productComplex K _ _
@@ -529,8 +530,8 @@ theorem bijective_cofanMap_sigma_ι_of_surjective (K : DerivedCategory (ModuleCa
     {ι : Type (max u v)} [DecidableEq ι] (E : ι → DerivedCategory (ModuleCat.{max u v} R))
     [HasCoproduct E] (P : ι → CochainComplex (ModuleCat.{max u v} R) ℤ)
     (e : ∀ i, E i ≅ DerivedCategory.Q.obj (P i))
-    (hsurj : Function.Surjective (cofanMap K fun i => DerivedCategory.Q.map (Sigma.ι P i))) :
-    Function.Bijective (cofanMap K (Limits.Sigma.ι E)) := by
+    (hsurj : Function.Surjective (CategoryTheory.cofanMap K fun i => DerivedCategory.Q.map (Sigma.ι P i))) :
+    Function.Bijective (CategoryTheory.cofanMap K (Limits.Sigma.ι E)) := by
   have : PreservesColimitsOfShape (Discrete ι)
       (DerivedCategory.Q (C := ModuleCat.{max u v} R)) :=
     preservesColimitsOfShape_discrete_Q_moduleCat.{u, v} ι
@@ -551,12 +552,12 @@ theorem bijective_cofanMap_sigma_ι_of_surjective (K : DerivedCategory (ModuleCa
     exact congrArg (fun f => (e i).hom ≫ f)
       (IsColimit.comp_coconePointUniqueUpToIso_hom
         (coproductIsCoproduct fun i => DerivedCategory.Q.obj (P i)) hc ⟨i⟩)
-  exact bijective_cofanMap_of_iso K _ _ (fun i => (e i).symm) eSum.symm
+  exact CategoryTheory.bijective_cofanMap_of_iso K _ _ (fun i => (e i).symm) eSum.symm
     (fun i => by
       apply (cancel_mono eSum.hom).mp
       simp only [Iso.symm_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id, heSum,
         Iso.inv_hom_id_assoc])
-    ⟨injective_cofanMap K _ hc, hsurj⟩
+    ⟨CategoryTheory.injective_cofanMap K _ hc, hsurj⟩
 
 /-- **The case `I ∩ J = 0` of [stacks 09AS].** If `I ∩ J = 0` and the derived reductions of `K`
 modulo `I` and modulo `J` are perfect, then `K` is itself perfect. -/
@@ -578,7 +579,7 @@ theorem isPerfect_of_isPerfect_reductions (I J : Ideal R) (hIJ : I ⊓ J = ⊥)
   intro ι _ E _
   choose P hP hflat e₀ using fun i => exists_kFlat_representative.{u, v} (R := R) (E i)
   have : ∀ i n, Module.Flat R ((P i).X n) := hflat
-  change Function.Bijective (cofanMap K (Limits.Sigma.ι E))
+  change Function.Bijective (CategoryTheory.cofanMap K (Limits.Sigma.ι E))
   exact bijective_cofanMap_sigma_ι_of_surjective K E P (fun i => (e₀ i).some)
     (surjective_cofanMap_sigma_ι_of_reductions I J hIJ K hI hJ hS P)
 
@@ -640,3 +641,4 @@ end Product
 end StacksDraft.Perfect
 
 end
+end Stacks

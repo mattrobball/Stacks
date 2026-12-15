@@ -32,21 +32,23 @@ conclusion is stated for such solutions
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionEqualizer
+open scoped _root_.AlgebraicGeometry
 
 open ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
-    (d : ContractionEqualizer c V) (hVN : IsLocallyNoetherian V.left.obj)
+    (d : ContractionEqualizer c V) (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
 
 /-- **Stacks 0GHD, the final conclusion.** For the data of Stacks 0GHD over a locally Noetherian
 scheme `V`, a solution `E ⟶ V` of the situation of assertion (4) whose open subspace `U` is the
@@ -68,3 +70,4 @@ noncomputable def morIsoDiagonalFibre
 end AlgebraicGeometry.Artin.ContractionEqualizer
 
 end
+end Stacks

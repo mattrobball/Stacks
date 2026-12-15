@@ -79,9 +79,10 @@ memberships are stated at the latter.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open scoped nonZeroDivisors
 
@@ -284,3 +285,4 @@ theorem denominatorIdealData_support_isNowhereDense
 end AlgebraicGeometry
 
 end
+end Stacks

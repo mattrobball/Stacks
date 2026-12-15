@@ -22,9 +22,10 @@ map `Ω^i_{P/A} ⟶ H^i(F_*Ω^•_{P/A})` is bijective.
   isomorphism for a polynomial algebra over a perfect ring**.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open KaehlerDifferential MvPolynomial
+open _root_.KaehlerDifferential MvPolynomial
 
 universe u
 
@@ -164,3 +165,4 @@ theorem inverseCartier_bijective_mvPolynomial (i : ℕ) :
 end KaehlerDifferential.Cartier
 
 end
+end Stacks

@@ -84,7 +84,7 @@ theorem exists_isFiniteLocallyFreeOfRank_restrict {P : Scheme.{u}} (F : P.Module
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F) (x : P) :
     ∃ (U : P.Opens) (_ : x ∈ U) (r : ℕ),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.restrict U.ι) r := by
-  obtain ⟨U, hx, I, hI, ⟨ε⟩⟩ := (Scheme.Modules.isFiniteLocallyFree_iff F).mpr hF x
+  obtain ⟨U, hx, I, hI, ⟨ε⟩⟩ := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).mpr hF x
   have := hI
   exact ⟨U, hx, Nat.card I,
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} ε.symm
@@ -120,12 +120,12 @@ theorem rank_restrict_kernel_eq_pred {P : Scheme.{u}} {M L : P.Modules} (q : M �
       (PreservesKernel.iso (Scheme.Modules.restrictFunctor U.ι) q) hker
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (ShortComplex.mk (kernel.ι q') q' (kernel.condition q')).X₂ (m + 1) :=
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
-      (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff M (m + 1)).mpr hM).restrict U.ι)
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
+      (((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M (m + 1)).mpr hM).restrict U.ι)
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (ShortComplex.mk (kernel.ι q') q' (kernel.condition q')).X₃ 1 :=
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
-      (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff L 1).mpr
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
+      (((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff L 1).mpr
         (isFiniteLocallyFreeOfRank_one_of_isInvertible L hL)).restrict U.ι)
   have h := AlgebraicGeometry.SheafOfModules.rank_add_of_shortExact
     (ShortComplex.mk (kernel.ι q') q' (kernel.condition q')) hS r (m + 1) 1
@@ -156,14 +156,14 @@ theorem isFiniteLocallyFreeOfRank_kernel_of_epi_isInvertible_pred {P : Scheme.{u
   have hfl : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (kernel q) :=
     isFiniteLocallyFree_kernel_of_epi_isInvertible q hq hM.isFiniteLocallyFree hL
   choose U hx r hr using fun x : P ↦ exists_isFiniteLocallyFreeOfRank_restrict (kernel q) hfl x
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff (kernel q) m).mp ?_
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff (kernel q) m).mp ?_
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x ↦ ?_
   · refine eq_top_iff.mpr fun y _ ↦ ?_
     rw [TopologicalSpace.Opens.mem_iSup]
     exact ⟨y, hx y⟩
   · have hrx : r x = m :=
       rank_restrict_kernel_eq_pred q hq hL m (r x) hM (U x) x (hx x) (hr x)
-    exact (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hrx ▸ hr x)
+    exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hrx ▸ hr x)
 
 /-- **On an open over which the kernel has a constant rank, that rank is `m + 1`.** Restriction
 along the inclusion of the open preserves the epimorphism and the kernel, so the restricted

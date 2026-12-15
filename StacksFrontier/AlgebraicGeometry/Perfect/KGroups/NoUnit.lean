@@ -56,14 +56,15 @@ the alternating sum of lengths is a homomorphism `K₀(D_{Z, perf}(𝒪_X)) → 
 * [Stacks Project, Tag 0FCR](https://stacks.math.columbia.edu/tag/0FCR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry StrictlyPerfect
 
 universe u
 
@@ -166,7 +167,7 @@ section over `Spec R` vanishing at a point `y` is killed by a nonzero function, 
 quasi-coherence; every element of the stalk at `x` is the germ of such a section up to a unit,
 so it is killed by a nonzero element of the local ring at `x`, which is a Noetherian domain of
 dimension at most one. -/
-theorem isFiniteLength_stalk (F : (Spec R).Modules) [F.IsCoherent] (y : Spec R)
+theorem isFiniteLength_stalk (F : (Spec R).Modules) [(Root.SheafOfModules.IsCoherent F)] (y : Spec R)
     (hy : Subsingleton (F.presheaf.stalk y)) (x : Spec R) :
     letI := Stacks.ModuleStalkSpecialization.stalkModule F x
     IsFiniteLength ((Spec R).presheaf.stalk x) (F.presheaf.stalk x) := by
@@ -246,7 +247,7 @@ theorem subsingleton_stalk_cohomologyModule (E : supportedPerfectDerivedCategory
 when `Z` misses a point. -/
 theorem isFiniteLength_stalkHomology (E : supportedPerfectDerivedCategory i) :
     ModuleCat.isFiniteLength _ ((stalkHomology x).obj E.obj) := by
-  have : (cohomologyModule E.obj 0).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (cohomologyModule E.obj 0)) :=
     Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_homology (Spec R) E.obj E.property.1 0
   exact isFiniteLength_stalk (cohomologyModule E.obj 0) y
     (subsingleton_stalk_cohomologyModule i hy E 0) x
@@ -267,10 +268,10 @@ instance : (supportedStalkHomology i hy x).PreservesZeroMorphisms where
 /-- **The stalk of degree-zero cohomology is a homological functor on `D_{Z, perf}(𝒪_X)`.** -/
 instance : (supportedStalkHomology i hy x).IsHomological where
   exact T hT := by
-    have := (ModuleCat.isFiniteLength
-      ((Spec R).presheaf.stalk x)).preservesFiniteLimits_ι_of_isWeakSerreClass
-    have := (ModuleCat.isFiniteLength
-      ((Spec R).presheaf.stalk x)).preservesFiniteColimits_ι_of_isWeakSerreClass
+    have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (ModuleCat.isFiniteLength
+      ((Spec R).presheaf.stalk x)))
+    have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (ModuleCat.isFiniteLength
+      ((Spec R).presheaf.stalk x)))
     rw [← ShortComplex.exact_map_iff_of_faithful _ (ModuleCat.isFiniteLength _).ι]
     exact (Functor.map_distinguished_exact (ObjectProperty.ι _ ⋙
       DerivedCategory.homologyFunctor (OXMod.{u, u} (Spec R).toRingedSpace) 0) T hT).map
@@ -414,7 +415,7 @@ derived tensor product with `A` is exact, so it carries the Koszul triangle
 `[A ⊗ 𝒪_X] = [A ⊗ 𝒪_X] + [A ⊗ (R ⧸ (f))^~]` in `K₀`. -/
 theorem cls_supportedPerfectTensorObj_koszulSupported
     (A : supportedPerfectDerivedCategory i) :
-    K0.cls (supportedPerfectTensorObj i A (koszulSupported hf i hi)) = 0 := by
+    CategoryTheory.Pretriangulated.K0.cls (supportedPerfectTensorObj i A (koszulSupported hf i hi)) = 0 := by
   let T := (RingedSpace.derivedTensorStructure (Spec R).toRingedSpace
     (canonicalDerivedTensorProduct (Spec R).toRingedSpace.sheaf)).toNonUnitalTensorStructure
   let := T.commShiftRight A.obj
@@ -424,7 +425,7 @@ theorem cls_supportedPerfectTensorObj_koszulSupported
   have hprop {B} (hB : RingedSpace.IsPerfect.{u, u + 1} B) :
       supportedPerfectProperty i ((T.tensor.obj A.obj).obj B) :=
     supportedPerfect_canonicalDerivedTensorProduct _ _ _ A.property hB
-  have h := K0.cls_eq_add_of_distinguished_of_prop (supportedPerfectProperty i)
+  have h := CategoryTheory.Pretriangulated.K0.cls_eq_add_of_distinguished_of_prop (supportedPerfectProperty i)
     (hprop isPerfect_structureObj) (hprop isPerfect_structureObj)
     (hprop (isPerfect_koszulObj hf)) _ _ _ hT
   exact (left_eq_add.1 h :)
@@ -456,7 +457,7 @@ some point `x`. The alternating sum of the lengths of the stalks at `x` of the c
 sheaves is additive on distinguished triangles, by Tag 0FCR, and takes the value
 `length (R ⧸ (f))_x > 0` on `(R ⧸ (f))^~[0]`. -/
 theorem cls_koszulSupported_ne_zero (x : Spec R) (hx : f ∈ (x : PrimeSpectrum R).asIdeal) :
-    K0.cls (koszulSupported hf i hi) ≠ 0 := by
+    CategoryTheory.Pretriangulated.K0.cls (koszulSupported hf i hi) ≠ 0 := by
   intro h
   have hy := genericPt_notMem_range hf i hi
   obtain ⟨φ, hφ⟩ := K0_homomorphism_of_homological _ _
@@ -512,9 +513,9 @@ theorem add_mul_of_toAddCommGroup_eq {K : Type*} (r : NonUnitalCommRing K)
 objects. -/
 theorem mul_left_eq_zero_of_cls {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ]
     [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
-    (mul : K0 C → K0 C → K0 C) (hadd : ∀ a b c, mul (a + b) c = mul a c + mul b c)
-    (c : K0 C) (h : ∀ A : C, mul (K0.cls A) c = 0) (a : K0 C) : mul a c = 0 :=
-  DFunLike.congr_fun (K0.hom_ext (f := AddMonoidHom.mk' (fun a => mul a c) fun a b => hadd a b c)
+    (mul : CategoryTheory.Pretriangulated.K0 C → CategoryTheory.Pretriangulated.K0 C → CategoryTheory.Pretriangulated.K0 C) (hadd : ∀ a b c, mul (a + b) c = mul a c + mul b c)
+    (c : CategoryTheory.Pretriangulated.K0 C) (h : ∀ A : C, mul (CategoryTheory.Pretriangulated.K0.cls A) c = 0) (a : CategoryTheory.Pretriangulated.K0 C) : mul a c = 0 :=
+  DFunLike.congr_fun (CategoryTheory.Pretriangulated.K0.hom_ext (f := AddMonoidHom.mk' (fun a => mul a c) fun a b => hadd a b c)
     (g := 0) h) a
 
 section NoUnit
@@ -533,17 +534,17 @@ the triangle `𝒪_X --f--> 𝒪_X --> (R ⧸ (f))^~` gives `[A ⊗ (R ⧸ (f))^
 A unit `e` would give `[(R ⧸ (f))^~] = e · [(R ⧸ (f))^~] = 0`. -/
 theorem not_exists_unit {f : R} (hf : f ≠ 0) (hfu : ¬ IsUnit f)
     (hi : Set.range i.base = PrimeSpectrum.zeroLocus {f})
-    (r : NonUnitalCommRing (K0 (supportedPerfectDerivedCategory i)))
+    (r : NonUnitalCommRing (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)))
     (hr : r.toAddCommGroup =
-      (inferInstance : AddCommGroup (K0 (supportedPerfectDerivedCategory i))))
+      (inferInstance : AddCommGroup (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i))))
     (hmul : ∀ K L : supportedPerfectDerivedCategory i,
-      r.mul (K0.cls K) (K0.cls L) = K0.cls (supportedPerfectTensorObj i K L)) :
+      r.mul (CategoryTheory.Pretriangulated.K0.cls K) (CategoryTheory.Pretriangulated.K0.cls L) = CategoryTheory.Pretriangulated.K0.cls (supportedPerfectTensorObj i K L)) :
     ¬ ∃ e, ∀ a, r.mul e a = a := by
   rintro ⟨e, he⟩
   obtain ⟨m, hm, hfm⟩ := Ideal.exists_le_maximal (Ideal.span {f})
     (fun h => hfu (Ideal.span_singleton_eq_top.1 h))
   let x : Spec R := (⟨m, hm.isPrime⟩ : PrimeSpectrum R)
-  let c := K0.cls (koszulSupported hf i hi)
+  let c := CategoryTheory.Pretriangulated.K0.cls (koszulSupported hf i hi)
   have hc := mul_left_eq_zero_of_cls r.mul
     (fun a b d => @add_mul_of_toAddCommGroup_eq _ r _ hr a b d) c
     (fun A => (hmul A _).trans (cls_supportedPerfectTensorObj_koszulSupported hf i hi A))
@@ -586,14 +587,14 @@ multiplication on `K_0(D_{Z, perf}(O_X))` distributive over its addition and com
 derived tensor product on classes has a unit"]
 theorem exists_supportedPerfect_not_exists_unit :
     ∃ (X Z : Scheme.{u}) (i : Z ⟶ X) (_ : IsClosedImmersion i),
-      (∃ r : NonUnitalCommRing (K0 (supportedPerfectDerivedCategory i)),
-        r.toAddCommGroup = (inferInstance : AddCommGroup (K0 (supportedPerfectDerivedCategory i))) ∧
+      (∃ r : NonUnitalCommRing (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)),
+        r.toAddCommGroup = (inferInstance : AddCommGroup (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i))) ∧
           ∀ K L : supportedPerfectDerivedCategory i,
-            r.mul (K0.cls K) (K0.cls L) = K0.cls (supportedPerfectTensorObj i K L)) ∧
-      ∀ r : NonUnitalCommRing (K0 (supportedPerfectDerivedCategory i)),
-        r.toAddCommGroup = (inferInstance : AddCommGroup (K0 (supportedPerfectDerivedCategory i))) →
+            r.mul (CategoryTheory.Pretriangulated.K0.cls K) (CategoryTheory.Pretriangulated.K0.cls L) = CategoryTheory.Pretriangulated.K0.cls (supportedPerfectTensorObj i K L)) ∧
+      ∀ r : NonUnitalCommRing (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)),
+        r.toAddCommGroup = (inferInstance : AddCommGroup (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i))) →
           (∀ K L : supportedPerfectDerivedCategory i,
-            r.mul (K0.cls K) (K0.cls L) = K0.cls (supportedPerfectTensorObj i K L)) →
+            r.mul (CategoryTheory.Pretriangulated.K0.cls K) (CategoryTheory.Pretriangulated.K0.cls L) = CategoryTheory.Pretriangulated.K0.cls (supportedPerfectTensorObj i K L)) →
           ¬ ∃ e, ∀ a, r.mul e a = a :=
   have := isClosedImmersion_zeroLocusImmersion (R := CommRingCat.of (ULift.{u} ℤ)) 2
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
@@ -604,3 +605,5 @@ theorem exists_supportedPerfect_not_exists_unit :
       (range_zeroLocusImmersion _) r hr hmul⟩
 
 end AlgebraicGeometry
+end
+end Stacks

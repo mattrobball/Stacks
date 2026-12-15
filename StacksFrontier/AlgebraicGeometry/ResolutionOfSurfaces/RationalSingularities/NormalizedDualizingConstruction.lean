@@ -62,7 +62,7 @@ degree at all is [Stacks, Tag 0AWT], `X` being connected and Cohen–Macaulay.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -102,31 +102,31 @@ end Stacks.Duality
 
 namespace AlgebraicGeometry.RationalSingularitySituation
 
-variable (S : RationalSingularitySituation.{u})
+variable (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u})
 
 /-- The source of the modification is integral. -/
-instance isIntegral_X : IsIntegral S.X :=
+instance _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.isIntegral_X : IsIntegral S.X :=
   S.modification.source_isIntegral
 
 /-- The source of the modification is locally Noetherian: it is of finite type over the
 Noetherian ring `A`. -/
-instance isLocallyNoetherian_X : IsLocallyNoetherian S.X := by
+instance _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.isLocallyNoetherian_X : IsLocallyNoetherian S.X := by
   have : IsProper S.f := S.modification.isProper
   exact LocallyOfFiniteType.isLocallyNoetherian S.f
 
 /-- `X` has dimension two: a modification preserves dimension. -/
-theorem topologicalKrullDim_X : topologicalKrullDim S.X = 2 := by
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.topologicalKrullDim_X : topologicalKrullDim S.X = 2 := by
   have : IsProper S.f := S.modification.isProper
   rw [S.modification.isBirational.topologicalKrullDim_eq_of_isClosedMap S.f.isClosedMap]
   exact (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (R := S.A)).trans S.dimension_two
 
 /-- **`X` is Cohen–Macaulay**: it is normal of dimension two, [Stacks, Tag 0B3D]. -/
-theorem isCohenMacaulay_X : IsCohenMacaulay S.X :=
-  isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two S.X S.topologicalKrullDim_X.le
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.isCohenMacaulay_X : Stacks.AlgebraicGeometry.IsCohenMacaulay S.X :=
+  Stacks.AlgebraicGeometry.isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two S.X S.topologicalKrullDim_X.le
 
 /-- The generic point of `X` lies over the punctured spectrum: it maps to the generic point of
 `Spec(A)`, which is not the closed point, `A` not being a field. -/
-theorem genericPoint_mem_preimage_puncturedSpectrumOpen :
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.genericPoint_mem_preimage_puncturedSpectrumOpen :
     genericPoint S.X ∈ S.f ⁻¹ᵁ S.puncturedSpectrumOpen := by
   have hmem := S.modification.isBirational.bijOn.mapsTo
     (show genericPoint S.X ∈ genericPoints S.X by simp [genericPoints_eq_singleton])
@@ -144,11 +144,11 @@ theorem genericPoint_mem_preimage_puncturedSpectrumOpen :
 /-- **An open of `X` over the punctured spectrum is a preimage.** `f` is an isomorphism over
 the punctured spectrum `U` (`isIso_morphismRestrict_puncturedSpectrum_of_isModification`), so an
 open `W ⊆ f⁻¹(U)` is `f⁻¹(f(W))`. -/
-theorem exists_preimage_eq_of_le_preimage_puncturedSpectrumOpen (W : S.X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.exists_preimage_eq_of_le_preimage_puncturedSpectrumOpen (W : S.X.Opens)
     (hW : W ≤ S.f ⁻¹ᵁ S.puncturedSpectrumOpen) :
     ∃ V : S.base.Opens, S.f ⁻¹ᵁ V = W := by
   have hiso : IsIso (S.f ∣_ S.puncturedSpectrumOpen) :=
-    isIso_morphismRestrict_puncturedSpectrum_of_isModification S.A S.dimension_two S.f
+    Stacks.AlgebraicGeometry.isIso_morphismRestrict_puncturedSpectrum_of_isModification S.A S.dimension_two S.f
       S.modification
   let h : (S.f ⁻¹ᵁ S.puncturedSpectrumOpen).toScheme ⟶ S.base :=
     (S.f ⁻¹ᵁ S.puncturedSpectrumOpen).ι ≫ S.f
@@ -172,7 +172,7 @@ theorem exists_preimage_eq_of_le_preimage_puncturedSpectrumOpen (W : S.X.Opens)
 /-- **The relative dualizing complex is not a module in a negative degree, when it is a dualizing
 complex.** If `f^!(ω_A)` is a dualizing complex isomorphic to `M[-n]`, then `n ≥ 0`. See the
 module documentation for the argument. -/
-theorem zero_le_of_iso_singleFunctor (ωA : ModuleCat.{u} S.A)
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.zero_le_of_iso_singleFunctor (ωA : ModuleCat.{u} S.A)
     (hK : Stacks.Duality.IsDualizingComplex (S.relativeDualizingComplex ωA).obj)
     (M : S.X.Modules) (n : ℤ)
     (e : (S.relativeDualizingComplex ωA).obj ≅
@@ -181,8 +181,8 @@ theorem zero_le_of_iso_singleFunctor (ωA : ModuleCat.{u} S.A)
   by_contra hn
   push Not at hn
   let O : S.X.Modules := SheafOfModules.unit S.X.ringCatSheaf
-  have hO : O.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
-  have hH1 : IsZero (((moduleGlobalSections S.X).rightDerived 1).obj O) := by
+  have hO : O.IsQuasicoherent := Stacks.isQuasicoherent_of_isCoherent _
+  have hH1 : IsZero (((Stacks.AlgebraicGeometry.moduleGlobalSections S.X).rightDerived 1).obj O) := by
     let := HasDerivedCategory.standard S.X.Modules
     let := HasDerivedCategory.standard (ModuleCat.{u} Γ(S.X, ⊤))
     exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ 1 _).2
@@ -236,13 +236,13 @@ theorem zero_le_of_iso_singleFunctor (ωA : ModuleCat.{u} S.A)
     rw [hOM φ, hOM ψ]
   -- `M` is quasi-coherent, and so is `f_*M`.
   have hM : M.IsQuasicoherent :=
-    isQuasicoherent_of_iso S.X _ _
+    Stacks.AlgebraicGeometry.isQuasicoherent_of_iso S.X _ _
       ((DerivedCategory.homologyFunctor S.X.Modules n).mapIso e ≪≫
         (DerivedCategory.singleFunctorCompHomologyFunctorIso S.X.Modules n).app M)
       ((S.relativeDualizingComplex ωA).property n)
   let G := (Scheme.Modules.pushforward S.f).obj M
   have : G.IsQuasicoherent :=
-    isQuasicoherent_of_iso S.base _ _ (S.derivedPushforwardSingleIso.app M)
+    Stacks.AlgebraicGeometry.isQuasicoherent_of_iso S.base _ _ (S.derivedPushforwardSingleIso.app M)
       ((isQuasicoherent_homology_derivedPushforward_of_qcqs S.f) (singleQuasiCoherent M hM 0) 0)
   -- `f_*M = 0`.
   have hG : IsZero G :=
@@ -280,7 +280,7 @@ variable (ωA : ModuleCat.{u} S.A)
 
 /-- **`H⁰(f^!(ω_A))`**, which is the dualizing module of `X` normalized relative to `ω_A` once
 `f^!(ω_A)` is a dualizing complex. -/
-def normalizedDualizingSheaf : S.X.Modules :=
+def _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.normalizedDualizingSheaf : S.X.Modules :=
   (DerivedCategory.homologyFunctor S.X.Modules 0).obj (S.relativeDualizingComplex ωA).obj
 
 variable {ωA} (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
@@ -291,9 +291,9 @@ include hωA hK in
 It is a coherent module placed in a single degree `n` by [Stacks, Tag 0AWT] (`X` is connected and
 Cohen–Macaulay), and `n ≤ 0` (`le_zero_of_iso_singleFunctor`) and `n ≥ 0`
 (`zero_le_of_iso_singleFunctor`). -/
-theorem isZero_homology_relativeDualizingComplex_and_isCoherent :
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.isZero_homology_relativeDualizingComplex_and_isCoherent :
     (∀ j : ℤ, j ≠ 0 → IsZero ((DerivedCategory.homologyFunctor S.X.Modules j).obj
-      (S.relativeDualizingComplex ωA).obj)) ∧ (S.normalizedDualizingSheaf ωA).IsCoherent := by
+      (S.relativeDualizingComplex ωA).obj)) ∧ (Stacks.Root.SheafOfModules.IsCoherent (S.normalizedDualizingSheaf ωA)) := by
   obtain ⟨n, hcoh, -, ⟨e⟩⟩ :=
     Stacks.Duality.exists_coherent_cohenMacaulay_iso_single_of_connected _ hK S.isCohenMacaulay_X
   have := hωA.nontrivial
@@ -310,15 +310,15 @@ theorem isZero_homology_relativeDualizingComplex_and_isCoherent :
 include hωA hK in
 /-- **The normalization isomorphism `f^!(ω_A) ≅ H⁰(f^!(ω_A))[0]`**, when `f^!(ω_A)` is a
 dualizing complex. -/
-def normalizedDualizingSheafIso :
+def _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.normalizedDualizingSheafIso :
     (S.relativeDualizingComplex ωA).obj ≅
       (DerivedCategory.singleFunctor S.X.Modules 0).obj (S.normalizedDualizingSheaf ωA) :=
-  (DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero _ 0
+  (Stacks.DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero _ 0
     (S.isZero_homology_relativeDualizingComplex_and_isCoherent hωA hK).1).some
 
 /-- **[Stacks, Remark 0B4R], given that `f^!(ω_A)` is a dualizing complex.** `H⁰(f^!(ω_A))` is
 a dualizing module on `X` normalized relative to `ω_A`. -/
-def dualizingNormalizationOfIsDualizingComplex :
+def _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.dualizingNormalizationOfIsDualizingComplex :
     S.DualizingNormalization ωA (S.normalizedDualizingSheaf ωA) where
   isDualizing := ⟨(S.isZero_homology_relativeDualizingComplex_and_isCoherent hωA hK).2, 0,
     (Stacks.Duality.isDualizingComplex_singleFunctor_model_iff inferInstance

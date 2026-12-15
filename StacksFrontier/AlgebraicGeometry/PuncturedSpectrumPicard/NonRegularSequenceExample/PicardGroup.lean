@@ -68,7 +68,7 @@ private theorem specMap_preimage_puncturedSpectrum {A B : Type u} [CommRing A] [
   rw [← IsLocalRing.comap_closedPoint q]
   exact not_congr ((PrimeSpectrum.comap_injective_of_surjective q hq).eq_iff)
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -465,19 +465,19 @@ private theorem nontrivial_sheafH_one_unit_complementZeroLocus_of_depth_eq_two
           (IsLocalRing.maximalIdeal A) : Scheme).ringCatSheaf).obj
         (SheafOfModules.unit (Stacks.LocalCohomology.complementZeroLocus A
           (IsLocalRing.maximalIdeal A) : Scheme).ringCatSheaf)) 1) := by
-  let hnt : Nontrivial (_root_.Hgroup
+  let hnt : Nontrivial (Hgroup
       (Stacks.LocalCohomology.complementZeroLocus A
         (IsLocalRing.maximalIdeal A) : Scheme).ringCatSheaf ⊤ 1
       (SheafOfModules.unit (Stacks.LocalCohomology.complementZeroLocus A
         (IsLocalRing.maximalIdeal A) : Scheme).ringCatSheaf)) := by
     rw [← not_subsingleton_iff_nontrivial, ← AddCommGrpCat.isZero_iff_subsingleton]
     intro h
-    have h2 : IsZero (_root_.Hgroup
+    have h2 : IsZero (Hgroup
         (Stacks.LocalCohomology.complementZeroLocus A
           (IsLocalRing.maximalIdeal A) : Scheme).ringCatSheaf ⊤ 1
         (Stacks.LocalCohomology.complementTilde A (IsLocalRing.maximalIdeal A)
           (ModuleCat.of A A))) :=
-      h.of_iso ((_root_.Hfunctor (Stacks.LocalCohomology.complementZeroLocus A
+      h.of_iso ((Hfunctor (Stacks.LocalCohomology.complementZeroLocus A
         (IsLocalRing.maximalIdeal A) : Scheme).ringCatSheaf ⊤ 1).mapIso
           (Stacks.LocalCohomology.complementTildeRingIsoUnit A (IsLocalRing.maximalIdeal A)))
     have h3 :=
@@ -586,7 +586,7 @@ private theorem not_subsingleton_picardGroup_of_firstOrderThickening
     (hH1 : Nontrivial (CategoryTheory.Sheaf.H.{u}
       (Stacks.Thickenings.idealAddSheafOnSub i) 1)) :
     ¬ Subsingleton (Stacks.SheafOfModules.Picard.PicardGroup X'.sheaf.obj
-      (_root_.structureSheaf X'.sheaf).property) := by
+      (structureSheaf X'.sheaf).property) := by
   intro hsub
   have hb0 : ∀ b, Stacks.Thickenings.thickeningBoundary i hi 0 b = 0 := by
     intro b
@@ -698,7 +698,7 @@ public theorem exampleRing_picardGroup_puncturedSpectrum_not_subsingleton'
     (k : Type u) [Field k] :
     ¬ Subsingleton (Stacks.SheafOfModules.Picard.PicardGroup
       (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme.sheaf.obj
-      (_root_.structureSheaf
+      (structureSheaf
         (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme.sheaf).property) := by
   let : Nontrivial (intermediateRing k) := intermediateRing_nontrivial k
   let : IsNoetherianRing (intermediateRing k) := inferInstance
@@ -730,7 +730,7 @@ public theorem exampleRing_picardGroup_puncturedSpectrum_not_subsingleton
       (Stacks.Thickenings.idealAddSheafOnSub i) 1)) :
     ¬ Subsingleton (Stacks.SheafOfModules.Picard.PicardGroup
       (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme.sheaf.obj
-      (_root_.structureSheaf
+      (structureSheaf
         (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme.sheaf).property) :=
   not_subsingleton_picardGroup_of_firstOrderThickening i hthick hunits hH1
 
@@ -759,11 +759,11 @@ of that proposition's conclusion for this A"]
 public theorem exampleRing_scheme_picardGroup_puncturedSpectrum_not_subsingleton
     (k : Type u) [Field k] :
     ¬ Subsingleton
-      (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme.picardGroup := by
+      (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme) := by
   intro hPic
   have e := (Stacks.SheafOfModules.picardGroupShrinkAddEquiv
       (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme.ringCatIsSheaf).symm.toEquiv
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Stacks.Divisors.puncturedSpectrum (exampleRing k)).toScheme)).symm.toEquiv
   exact exampleRing_picardGroup_puncturedSpectrum_not_subsingleton' k
     (e.subsingleton_congr.mpr hPic)
 

@@ -116,7 +116,7 @@ Stacks 0FN3 itself.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open ModuleSheafCohomology
+open _root_.Stacks.ModuleSheafCohomology
 
 namespace Stacks.Cohomology.CocontinuousForgetModule
 
@@ -352,7 +352,7 @@ private theorem quasiIso_inverseImage_cocontinuousPushforward_of_square
           (ComplexShape.up ℤ)).map φ)) := by
   open Functor in
   obtain ⟨e⟩ :=
-    (nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
+    (CategoryTheory.Functor.nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
       AddCommGrpCat.{u} J' J K' K u' u v' v hsq hfinal).1
   have η : (v'.sheafPushforwardContinuous AddCommGrpCat.{u} J' J).mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙

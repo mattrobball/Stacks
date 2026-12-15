@@ -33,13 +33,15 @@ base of Situation 0EDT:
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -68,7 +70,7 @@ subspace of `X` with a nonzero `div(f)`-coefficient is a prime divisor, hence ha
 `n - 1` by Stacks 0EPZ. -/
 theorem deltaDimension_eq_of_principalDivisorCycleCoefficients_ne_zero
     (hintX : IsIntegralSpace D.site D.base D.base_mem X)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x) {n : ℤ}
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
@@ -87,7 +89,7 @@ theorem deltaDimension_eq_of_principalDivisorCycleCoefficients_ne_zero
 where `Z_x` is the integral closed subspace of `X` with generic point `x`. -/
 theorem properPushforwardCoeff_principalDivisorCycleCoefficients_eq_finsum_fibre
     (hintX : IsIntegralSpace D.site D.base D.base_mem X)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x) {n : ℤ}
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) (p : X ⟶ Y)
     (Z' : IntegralClosedSubspace D.site D.base D.base_mem Y)
@@ -119,7 +121,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
     (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY : Y ⟶ D.space) (hY : D.IsGood sY)
     (hintX : IsIntegralSpace D.site D.base D.base_mem X)
     (hintY : IsIntegralSpace D.site D.base D.base_mem Y)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x)
 
 include dX hdX in
@@ -171,3 +173,4 @@ end GenericFibrePoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

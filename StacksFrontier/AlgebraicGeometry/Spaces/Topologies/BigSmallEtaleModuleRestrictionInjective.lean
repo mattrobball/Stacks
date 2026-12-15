@@ -74,25 +74,27 @@ over `2` is any maximal ideal containing `2`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Torsion-freeness of regular functions on a flat scheme -/
 
 /-- Let `g : Y ⟶ Z` be a flat morphism of schemes and `n` an integer which is a nonzerodivisor
 in every local ring of `Z`. Then multiplication by `n` is injective on the global regular
 functions of `Y`. -/
-theorem Scheme.eq_zero_of_intCast_mul_eq_zero_of_flat {Y Z : Scheme.{u}} (g : Y ⟶ Z) [Flat g]
+theorem Scheme.eq_zero_of_intCast_mul_eq_zero_of_flat {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) [AlgebraicGeometry.Flat g]
     (n : ℤ) (hreg : ∀ z : Z, IsRegular (n : Z.presheaf.stalk z))
     (s : Γ(Y, ⊤)) (hs : (n : Γ(Y, ⊤)) * s = 0) : s = 0 := by
   refine TopCat.Presheaf.section_ext Y.sheaf ⊤ s 0 fun y hy => ?_
   change (Y.presheaf.germ ⊤ y hy) s = (Y.presheaf.germ ⊤ y hy) 0
   rw [map_zero]
   let := (g.stalkMap y).hom.toAlgebra
-  have : Module.Flat (Z.presheaf.stalk (g y)) (Y.presheaf.stalk y) := Flat.stalkMap g y
+  have : Module.Flat (Z.presheaf.stalk (g y)) (Y.presheaf.stalk y) := AlgebraicGeometry.Flat.stalkMap g y
   have hr := Module.Flat.isSMulRegular_of_isRegular (M := Y.presheaf.stalk y) (hreg (g y))
   have hmul : (n : Y.presheaf.stalk y) * (Y.presheaf.germ ⊤ y hy) s = 0 := by
     have h0 : (Y.presheaf.germ ⊤ y hy) ((n : Γ(Y, ⊤)) * s) = 0 := by rw [hs, map_zero]
@@ -106,24 +108,24 @@ theorem Scheme.eq_zero_of_intCast_mul_eq_zero_of_flat {Y Z : Scheme.{u}} (g : Y 
 /-- On the spectrum of a domain, an integer which is nonzero in the ring is a nonzerodivisor in
 every local ring. -/
 theorem isRegular_intCast_stalk_Spec {R : CommRingCat.{u}} [IsDomain R] (n : ℤ)
-    (hn : (n : R) ≠ 0) (z : Spec R) : IsRegular (n : (Spec R).presheaf.stalk z) := by
+    (hn : (n : R) ≠ 0) (z : AlgebraicGeometry.Spec R) : IsRegular (n : (AlgebraicGeometry.Spec R).presheaf.stalk z) := by
   have : z.asIdeal.IsPrime := z.isPrime
-  let : Algebra R ((Spec R).presheaf.stalk z) := StructureSheaf.stalkAlgebra R z
-  have : IsLocalization.AtPrime ((Spec R).presheaf.stalk z) z.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk R z
+  let : Algebra R ((AlgebraicGeometry.Spec R).presheaf.stalk z) := AlgebraicGeometry.StructureSheaf.stalkAlgebra R z
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec R).presheaf.stalk z) z.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R z
   have hle : z.asIdeal.primeCompl ≤ nonZeroDivisors R :=
     Ideal.primeCompl_le_nonZeroDivisors _
-  have : IsDomain ((Spec R).presheaf.stalk z) :=
+  have : IsDomain ((AlgebraicGeometry.Spec R).presheaf.stalk z) :=
     IsLocalization.isDomain_of_le_nonZeroDivisors _ hle
-  have hne : (n : (Spec R).presheaf.stalk z) ≠ 0 := by
-    rw [← map_intCast (algebraMap R ((Spec R).presheaf.stalk z))]
+  have hne : (n : (AlgebraicGeometry.Spec R).presheaf.stalk z) ≠ 0 := by
+    rw [← map_intCast (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk z))]
     exact IsLocalization.to_map_ne_zero_of_mem_nonZeroDivisors _ hle
       (mem_nonZeroDivisors_of_ne_zero hn)
   exact IsRegular.of_ne_zero hne
 
 namespace BigEtaleSpaceSite
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- Sheaves of `𝒪`-modules on the big étale site of `X` have enough injectives. -/
 instance enoughInjectives_bigEtaleModules (X : T.Spaces) :
@@ -238,16 +240,16 @@ theorem eq_zero_of_intCast_mul_eq_zero_of_spacesEtale
     congrArg (fun b : Space.globalFunctions' T.fppfSite S T.fppf_mem U.obj.left.obj => b.val j) ha
   let ψ : yoneda.obj j.unop.obj.left ⟶ yoneda.obj (Over.mk (𝟙 (T.fppfSite.obj T.fppf_mem))) :=
     j.unop.obj.hom ≫ U.obj.hom.hom
-  have hψ : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+  have hψ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T.fppfSite S T.fppf_mem)).presheaf ψ :=
     U.property _ _ j.unop.property
-  have hg : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+  have hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T.fppfSite S T.fppf_mem)) (yoneda.preimage ψ) :=
     MorphismProperty.of_relative_map (F := yoneda)
-      (P := MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+      (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme T.fppfSite S T.fppf_mem))
       (by rw [Functor.map_preimage]; exact hψ)
-  have : Etale ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).map (yoneda.preimage ψ)) := hg
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).map (yoneda.preimage ψ)) := hg
   exact Scheme.eq_zero_of_intCast_mul_eq_zero_of_flat
     ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).map (yoneda.preimage ψ)) n hS s hs
 
@@ -276,8 +278,8 @@ theorem intCast_globalFunctions_residuePoint :
   let W := residuePointSite T z
   let g : j.unop.obj.left ⟶ W := yoneda.preimage j.unop.obj.hom
   have h0 : (n : Γ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W, ⊤)) = 0 := by
-    change (n : Γ(Spec (S.residueField z), ⊤)) = 0
-    rw [← map_intCast (Scheme.ΓSpecIso (S.residueField z)).inv.hom, hz, map_zero]
+    change (n : Γ(AlgebraicGeometry.Spec (S.residueField z), ⊤)) = 0
+    rw [← map_intCast (AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField z)).inv.hom, hz, map_zero]
   have h1 : (n : Γ(Y, ⊤)) = 0 := by
     rw [← map_intCast ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).map g).appTop.hom, h0,
       map_zero]
@@ -292,8 +294,8 @@ theorem one_ne_zero_globalFunctions_residuePoint :
   have h10 : (1 : Γ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W, ⊤)) = 0 :=
     congrArg (fun b : Space.globalFunctions' T.fppfSite S T.fppf_mem
       (residuePoint T z).left.obj => b.val (op (Space.idEtaleChart T.fppfSite S T.fppf_mem W))) h
-  have h10' : (1 : Γ(Spec (S.residueField z), ⊤)) = 0 := h10
-  have := congrArg (Scheme.ΓSpecIso (S.residueField z)).hom.hom h10'
+  have h10' : (1 : Γ(AlgebraicGeometry.Spec (S.residueField z), ⊤)) = 0 := h10
+  have := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField z)).hom.hom h10'
   rw [map_one, map_zero] at this
   exact one_ne_zero this
 
@@ -313,7 +315,7 @@ end Base
 /-! ### The counterexample over `Spec ℤ` -/
 
 /-- `Spec ℤ`, in the universe `u`. -/
-noncomputable abbrev specInt : Scheme.{u} := Spec (CommRingCat.of (ULift.{u} ℤ))
+noncomputable abbrev specInt : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))
 
 /-- The integer `2` is a nonzerodivisor in every local ring of `Spec ℤ`. -/
 theorem isRegular_two_stalk_specInt (z : specInt.{u}) :
@@ -334,9 +336,9 @@ theorem exists_two_residueField_specInt_eq_zero :
   let z : specInt.{u} := (⟨m, hm.isPrime⟩ : PrimeSpectrum R)
   refine ⟨z, ?_⟩
   have : z.asIdeal.IsPrime := z.isPrime
-  let : Algebra R (specInt.{u}.presheaf.stalk z) := StructureSheaf.stalkAlgebra R z
+  let : Algebra R (specInt.{u}.presheaf.stalk z) := AlgebraicGeometry.StructureSheaf.stalkAlgebra R z
   have : IsLocalization.AtPrime (specInt.{u}.presheaf.stalk z) z.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk R z
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R z
   have hmem : ((2 : ℤ) : R) ∈ z.asIdeal := hle (Ideal.mem_span_singleton_self _)
   have h1 : algebraMap R (specInt.{u}.presheaf.stalk z) ((2 : ℤ) : R) ∈
       IsLocalRing.maximalIdeal (specInt.{u}.presheaf.stalk z) :=
@@ -417,3 +419,4 @@ theorem exists_isKInjective_not_isKInjective_restrictModulesAlong :
 end BigEtaleSpaceSite
 
 end AlgebraicGeometry
+end Stacks

@@ -101,16 +101,18 @@ inverse trace needs.
 * [Stacks Project, Tag 0AXD](https://stacks.math.columbia.edu/tag/0AXD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.AffineBase
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -118,7 +120,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The ring map `A ⟶ Γ(X, 𝒪_X)` induced by the modification `f : X ⟶ Spec(A)`. -/
 public def structureRingHom : S.A →+* Γ(S.X, ⊤) :=
-  ((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom
 
 /-- The global sections of a module on `X`, as a module over `A` through `f`. -/
 public def globalSectionsModule (F : S.X.Modules) : ModuleCat.{u} S.A :=
@@ -128,7 +130,7 @@ public def globalSectionsModule (F : S.X.Modules) : ModuleCat.{u} S.A :=
 module whose associated quasi-coherent module is `R¹f_*𝒪_X`. -/
 public def firstCohomologyStructureSheafModule : ModuleCat.{u} S.A :=
   (ModuleCat.restrictScalars S.structureRingHom).obj
-    (((moduleGlobalSections S.X).rightDerivedPlus 1).obj (SheafOfModules.unit S.X.ringCatSheaf))
+    (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj (SheafOfModules.unit S.X.ringCatSheaf))
 
 /-- In Situation [Stacks, Tag 0B4W] the first cohomology of the structure sheaf vanishes, because
 `A` defines a rational singularity. -/
@@ -193,7 +195,7 @@ in the vanishing situation of [Stacks, Tag 0AX8], and Tag 0B4S is
 `isReductionToRationalSingularitiesPossible_of_smul_traceCokernel_eq_zero` in the namespace
 `Stacks.ResolutionOfSurfaces`, under a `TraceCokernelDuality` datum and a uniform bound. Neither
 is stated in this situation, so neither produces `D`. -/
-public theorem bijective_trace [IsLocallyNoetherian S.X] (ωA : ModuleCat.{u} S.A)
+public theorem bijective_trace [AlgebraicGeometry.IsLocallyNoetherian S.X] (ωA : ModuleCat.{u} S.A)
     (_hωA : Stacks.Duality.IsDualizingRingModule S.A ωA) (ωX : S.X.Modules)
     (_hωX : Stacks.Duality.IsDualizingModule ωX) (D : S.DualizingTraceSequence ωA ωX) :
     Function.Bijective D.trace.hom :=
@@ -204,3 +206,4 @@ end AlgebraicGeometry.RationalSingularitySituation
 end
 
 end
+end Stacks

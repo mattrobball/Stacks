@@ -64,15 +64,17 @@ The corrected statement therefore has two halves:
 * [Stacks Project, Tag 0CM9](https://stacks.math.columbia.edu/tag/0CM9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0H1Y, the implications that hold without decency.** Let `f : X ⟶ Y` be a morphism of
 finite type of algebraic spaces over `S`, with `Y` locally Noetherian. Number the conditions of
@@ -109,7 +111,7 @@ theorem universallyClosed_implications_of_isLocallyNoetherian
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X_alg : IsAlgebraicSpace B S hS X) (Y_alg : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (ft : IsFiniteType B S hS f)
-    (noeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
+    (noeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
     (ValuativeCriterion.Existence f →
         ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
           ∃ e : q.DominatingExtension,
@@ -174,7 +176,7 @@ theorem universallyClosed_implications_and_tfae_of_isLocallyNoetherian
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X_alg : IsAlgebraicSpace B S hS X) (Y_alg : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (ft : IsFiniteType B S hS f)
-    (noeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
+    (noeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
     ((ValuativeCriterion.Existence f →
         ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
           ∃ e : q.DominatingExtension,
@@ -222,3 +224,4 @@ theorem universallyClosed_implications_and_tfae_of_isLocallyNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

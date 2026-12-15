@@ -47,9 +47,10 @@ file is the representable-and-smooth clause.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -59,7 +60,7 @@ namespace AlgebraicGeometry.BigFppfOver
 by schemes is formally smooth.** -/
 public theorem isRelativelyFormallySmooth_of_isRelativelySmooth
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
     (hsmooth : Stack.IsRelativelySmooth B S hS p)
     (hrep : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -67,10 +68,10 @@ public theorem isRelativelyFormallySmooth_of_isRelativelySmooth
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (_hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor p))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
-      yoneda.relativelyRepresentable (OverShriek.relocalizeToYoneda U.hom F)) :
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+      yoneda.relativelyRepresentable (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F)) :
     IsRelativelyFormallySmooth B S hS p := by
   have : (Space.smoothMorphismProperty B S hS).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -91,9 +92,9 @@ the big fppf site of `U` is relatively representable, then `Λ_U F` is itself re
 public theorem isRepresentable_of_relativelyRepresentable_relocalizeToYoneda
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
-    (hF : yoneda.relativelyRepresentable (OverShriek.relocalizeToYoneda U.hom F)) :
-    ((OverShriek.relocalizePresheafFunctor U.hom).obj F).IsRepresentable :=
-  Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hF
+    (hF : yoneda.relativelyRepresentable (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F)) :
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).IsRepresentable :=
+  CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hF
 
 end AlgebraicGeometry.BigFppfOver
 
@@ -107,25 +108,25 @@ finite type field-valued point of the source. -/
 @[stacks 07XW "the representable-and-smooth clause, for a 1-morphism whose base changes along
 scheme-valued points of the target are representable by schemes"]
 public theorem isSmoothOnPredeformationCategories_of_isRelativelySmooth_of_representable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
-    (hsmooth : Stack.IsRelativelySmooth B S hS p)
-    (hrep : ∀ (U : BigFppfOver B S hS)
-      (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
+    (hsmooth : AlgebraicGeometry.Stack.IsRelativelySmooth B S hS p)
+    (hrep : ∀ (U : AlgebraicGeometry.BigFppfOver B S hS)
+      (y : AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
       (_hy : y ⋙ 𝒴.val.p = Over.map U.hom)
-      (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
-      (_hF : IsAlgebraicSpace B U.left.obj U.left.property F),
+      (F : (AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
+      (_hF : AlgebraicGeometry.IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor p))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
-      yoneda.relativelyRepresentable (OverShriek.relocalizeToYoneda U.hom F)) :
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+      yoneda.relativelyRepresentable (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F)) :
     IsSmoothOnPredeformationCategories B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p)
-      (CatFiberedInGroupoids.homFunctor_comp_p p) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) :=
   isSmoothOnPredeformationCategories_of_isRelativelyFormallySmooth B S hS p
     (hsmooth.elim fun hr _ => hr)
-    (BigFppfOver.isRelativelyFormallySmooth_of_isRelativelySmooth B S hS p hsmooth hrep)
+    (AlgebraicGeometry.BigFppfOver.isRelativelyFormallySmooth_of_isRelativelySmooth B S hS p hsmooth hrep)
 
 namespace OpennessOfVersality
 
@@ -134,3 +135,4 @@ end OpennessOfVersality
 end Deformation.Artin
 
 end
+end Stacks

@@ -149,13 +149,15 @@ instead.
 * [Stacks Project, Tag 08PU](https://stacks.math.columbia.edu/tag/08PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -224,3 +226,4 @@ def polynomialSiteHomologyOneConormalIso :
 end CommAlgCat
 
 end
+end Stacks

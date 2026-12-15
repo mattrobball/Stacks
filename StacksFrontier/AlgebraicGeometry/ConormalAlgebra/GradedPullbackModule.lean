@@ -82,9 +82,9 @@ the whole preimage of an open `U`, is the pullback of the action. -/
 lemma gradedPullbackModule_smul_pullbackSection (M : SheafOfModules.GradedModule.{u, u, u} A)
     (n i : ℤ) (U : X.Opens) (x : (M.piece n).val.obj (op U)) (a : (A.piece i).val.obj (op U)) :
     (gradedPullbackModule g M).smul n i (op (g ⁻¹ᵁ U))
-        (Scheme.Modules.pullbackSection g (M.piece n) U (g ⁻¹ᵁ U) le_rfl x)
-        (Scheme.Modules.pullbackSection g (A.piece i) U (g ⁻¹ᵁ U) le_rfl a) =
-      Scheme.Modules.pullbackSection g (M.piece (n + i)) U (g ⁻¹ᵁ U) le_rfl
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (M.piece n) U (g ⁻¹ᵁ U) le_rfl x)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (A.piece i) U (g ⁻¹ᵁ U) le_rfl a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (M.piece (n + i)) U (g ⁻¹ᵁ U) le_rfl
         (M.smul n i (op U) x a) := by
   rw [pullbackSection_self g (M.piece n) U x, pullbackSection_self g (A.piece i) U a,
     pullbackSection_self g (M.piece (n + i)) U (M.smul n i (op U) x a)]
